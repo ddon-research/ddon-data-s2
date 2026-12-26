@@ -38,8 +38,8 @@ const MtDTI& rGUI::getDTI() const {
     return rGUI::DTI;
 }
 
-__attribute__((noinline)) rGUI::~rGUI() {
-        clear();
+rGUI::~rGUI() {
+    this->rGUI::clear();
 }
 
 bool rGUI::load(MtStream& in) {
@@ -88,7 +88,7 @@ template <>
 inline MtStlVector<rGUI::ObjectSearch, MtStlAllocator<rGUI::ObjectSearch> >::MtStlVector() {
 }
 
-__attribute__((weak)) bool rGUI::loadEnd() {
+bool rGUI::loadEnd() {
         MtStlVector<rGUI::AnimationSearch, MtStlAllocator<rGUI::AnimationSearch> > FoundAnimationIdArray;
         FoundAnimationIdArray.reserve(mpHeader->objectNum);
         nGUI::INSTANCE* pInstance = mpHeader->pInstance;
@@ -333,79 +333,79 @@ MT_CTSTR rGUI::getExt() const {
     return "gui";
 }
 
-__attribute__((weak)) void rGUI::clear() {
-        if (mpHeader) {
-            if (mIsSetData) {
-                nGUI::TEXTURE* pTexture = mpHeader->pTexture;
-                for (u32 i = 0; i < mpHeader->textureNum; ++i, ++pTexture) {
-                    if (pTexture->pTexture) {
-                        pTexture->pTexture->release();
-                        pTexture->pTexture = nullptr;
-                    }
+void rGUI::clear() {
+    if (mpHeader) {
+        if (mIsSetData) {
+            nGUI::TEXTURE* pTexture = mpHeader->pTexture;
+            for (u32 i = 0; i < mpHeader->textureNum; ++i, ++pTexture) {
+                if (pTexture->pTexture) {
+                    pTexture->pTexture->release();
+                    pTexture->pTexture = nullptr;
                 }
-                nGUI::FONT* pFont = mpHeader->pFont;
-                for (u32 i = 0; i < mpHeader->fontNum; ++i, ++pFont) {
-                    rGUIFont* pResource = pFont->pFont;
-                    if (pResource) pResource->release();
-                }
-                nGUI::MESSAGE* pMessage = mpHeader->pMessage;
-                for (u32 i = 0; i < mpHeader->messageNum; ++i, ++pMessage) {
-                    cResource* pResource = static_cast<cResource*>(pMessage->pMessage);
-                    if (pResource) pResource->release();
-                }
-                nGUI::GUIRESOURCE* pGUIResource = mpHeader->pGUIResource;
-                for (u32 i = 0; i < mpHeader->guiResourceNum; ++i, ++pGUIResource) {
-                    cResource* pResource = static_cast<cResource*>(pGUIResource->pResource);
-                    if (pResource) pResource->release();
-                }
-                nGUI::GENERALRESOURCE* pGeneralResource = mpHeader->pGeneralResource;
-                for (u32 i = 0; i < mpHeader->generalResourceNum; ++i, ++pGeneralResource) {
-                    cResource* pResource = static_cast<cResource*>(pGeneralResource->pResource);
-                    if (pResource) pResource->release();
-                }
-                for (u32 i = 0; i < mpHeader->fontFilterNum; ++i) {
-                    if (mpFontFilter[i]) {
-                        delete mpFontFilter[i];
-                        mpFontFilter[i] = nullptr;
-                    }
-                }
-                memFree(mpFontFilter);
-                mpFontFilter = nullptr;
-                mIsSetData = 0;
             }
-            memFree(mpHeader);
-            mpHeader = nullptr;
+            nGUI::FONT* pFont = mpHeader->pFont;
+            for (u32 i = 0; i < mpHeader->fontNum; ++i, ++pFont) {
+                rGUIFont* pResource = pFont->pFont;
+                if (pResource) pResource->release();
+            }
+            nGUI::MESSAGE* pMessage = mpHeader->pMessage;
+            for (u32 i = 0; i < mpHeader->messageNum; ++i, ++pMessage) {
+                cResource* pResource = static_cast<cResource*>(pMessage->pMessage);
+                if (pResource) pResource->release();
+            }
+            nGUI::GUIRESOURCE* pGUIResource = mpHeader->pGUIResource;
+            for (u32 i = 0; i < mpHeader->guiResourceNum; ++i, ++pGUIResource) {
+                cResource* pResource = static_cast<cResource*>(pGUIResource->pResource);
+                if (pResource) pResource->release();
+            }
+            nGUI::GENERALRESOURCE* pGeneralResource = mpHeader->pGeneralResource;
+            for (u32 i = 0; i < mpHeader->generalResourceNum; ++i, ++pGeneralResource) {
+                cResource* pResource = static_cast<cResource*>(pGeneralResource->pResource);
+                if (pResource) pResource->release();
+            }
+            for (u32 i = 0; i < mpHeader->fontFilterNum; ++i) {
+                if (mpFontFilter[i]) {
+                    delete mpFontFilter[i];
+                    mpFontFilter[i] = nullptr;
+                }
+            }
+            memFree(mpFontFilter);
+            mpFontFilter = nullptr;
+            mIsSetData = 0;
         }
-        if (mpInstanceNeedObjectInfo) {
-            memFree(mpInstanceNeedObjectInfo);
-            mpInstanceNeedObjectInfo = nullptr;
-        }
-        mInstanceNullNeedNum = 0;
-        mInstanceScissorMaskNeedNum = 0;
-        mInstanceAnimationNeedNum = 0;
-        mInstanceAnimVariableNeedNum = 0;
-        mInstanceAnimControlNeedNum = 0;
-        mGUIObjTextNeedNum = 0;
-        mGUIObjMessageNeedNum = 0;
-        mGUIObjChildAnimationRootNeedNum = 0;
-        mGUIObjNullNeedNum = 0;
-        mGUIObjTextureSetNeedNum = 0;
-        mGUIObjTextureNeedNum = 0;
-        mGUIObjPolygonNeedNum = 0;
-        mGUIObjScissorMaskNeedNum = 0;
-        mGUIObjColorAdjustNeedNum = 0;
-        mGUIObjRootNeedNum = 0;
-        mGUIVarIntNeedNum = 0;
-        mGUIVarFloatNeedNum = 0;
-        mCreateAnimationBufferSize = 0;
-        mObjRootNeedSetObjectBufferSize = 0;
-        if (mpVertexBuffer) {
-            mpVertexBuffer->release();
-            mpVertexBuffer = nullptr;
-        }
+        memFree(mpHeader);
+        mpHeader = nullptr;
+    }
+    if (mpInstanceNeedObjectInfo) {
+        memFree(mpInstanceNeedObjectInfo);
+        mpInstanceNeedObjectInfo = nullptr;
+    }
+    mInstanceNullNeedNum = 0;
+    mInstanceScissorMaskNeedNum = 0;
+    mInstanceAnimationNeedNum = 0;
+    mInstanceAnimVariableNeedNum = 0;
+    mInstanceAnimControlNeedNum = 0;
+    mGUIObjTextNeedNum = 0;
+    mGUIObjMessageNeedNum = 0;
+    mGUIObjChildAnimationRootNeedNum = 0;
+    mGUIObjNullNeedNum = 0;
+    mGUIObjTextureSetNeedNum = 0;
+    mGUIObjTextureNeedNum = 0;
+    mGUIObjPolygonNeedNum = 0;
+    mGUIObjScissorMaskNeedNum = 0;
+    mGUIObjColorAdjustNeedNum = 0;
+    mGUIObjRootNeedNum = 0;
+    mGUIVarIntNeedNum = 0;
+    mGUIVarFloatNeedNum = 0;
+    mCreateAnimationBufferSize = 0;
+    mObjRootNeedSetObjectBufferSize = 0;
+    if (mpVertexBuffer) {
+        mpVertexBuffer->release();
+        mpVertexBuffer = nullptr;
+    }
 }
 
-__attribute__((weak)) bool rGUI::setData() {
+bool rGUI::setData() {
     mViewSize.w = mpHeader->viewSize.w;
     mViewSize.h = mpHeader->viewSize.h;
     mBaseZ = mpHeader->baseZ;
@@ -859,31 +859,38 @@ nGUI::ANIMATION* rGUI::getAnimation(u32 id) const {
 }
 
 nGUI::TEXTURE* rGUI::getTextureFromId(u32 id) const {
-    // Approximate from the ELF
-    if (mpHeader->pTexture != nullptr) {
-        u32 v0_2 = mpHeader->textureNum;
-        if (v0_2 != 0) {
-            nGUI::TEXTURE* pTexture = mpHeader->pTexture;
-            for (unsigned int i0_1 = 0;;) {
-                if (pTexture->id == id) {
-                    return pTexture;
-                } else {
-                    if ((i0_1 + 1u) < v0_2) {
-                        pTexture += 1;
-                        i0_1 += 1u;
-                    } else {
-                        break;
-                    }
-                }
-            }
+    nGUI::TEXTURE* pTexture = mpHeader->pTexture;
+    if (pTexture == nullptr) {
+        return nullptr;
+    }
+    for (u32 i = 0; i < mpHeader->textureNum; i++) {
+        if (pTexture->id == id) {
+            return pTexture;
         }
+        pTexture++;
     }
     return nullptr;
 }
 
-__attribute__((weak)) rTexture* rGUI::replaceTexture(u32 id, rTexture* pTexture) {
-    DDON_STUB("rGUI::replaceTexture")
-    return nullptr;
+rTexture* rGUI::replaceTexture(u32 id, rTexture* pTexture) {
+    rTexture* pOldTexture = nullptr;
+    nGUI::TEXTURE* pTEXTURE = getTextureFromId(id);
+    if (pTEXTURE != nullptr) {
+        pOldTexture = pTEXTURE->pTexture;
+        pTEXTURE->pTexture = pTexture;
+        if (pTexture != nullptr) {
+            if (pOldTexture->mOrgWidth != pTexture->mOrgWidth || pOldTexture->mOrgHeight != pTexture->mOrgHeight) {
+                pTEXTURE->resize = 1;
+            }
+            pTEXTURE->invSize[0] = pTexture->mOrgInvWidth;
+            pTEXTURE->invSize[1] = pTexture->mOrgInvHeight;
+            pTEXTURE->clamp[0] = pTEXTURE->l * pTEXTURE->invSize[0];
+            pTEXTURE->clamp[1] = pTEXTURE->t * pTEXTURE->invSize[1];
+            pTEXTURE->clamp[2] = pTEXTURE->r * pTEXTURE->invSize[0];
+            pTEXTURE->clamp[3] = pTEXTURE->b * pTEXTURE->invSize[1];
+        }
+    }
+    return pOldTexture;
 }
 
 nGUI::FONT* rGUI::getFontFromId(u32 id) const {
@@ -914,7 +921,6 @@ u32 rGUI::getFontFilterNum() const {
 }
 
 cGUIFontFilter* rGUI::getFontFilterFromId(u32 id) const {
-    // Approximate from the ELF
     cGUIFontFilter* v2_0;
     if (mpFontFilter == nullptr) {
         v2_0 = nullptr;
@@ -1011,12 +1017,10 @@ nGUI::GENERALRESOURCE* rGUI::getGeneralResourceFromId(u32 id) const {
 }
 
 bool rGUI::isUseAlphaMask() const {
-    // Approximate from the ELF
     return static_cast<bool>(mAttr & 1u);
 }
 
 bool rGUI::is3D() const {
-    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 120)) & 2) >> 1);
 }
 
@@ -1074,7 +1078,7 @@ void rGUI::memFree(void* p_addr) {
     MtMemoryAllocator::getAllocator(rGUI::DTI)->memFree(p_addr);
 }
 
-__attribute__((weak)) void rGUI::createFontFilter() {
+void rGUI::createFontFilter() {
     if (mpHeader != nullptr && mpHeader->fontFilterNum != 0) {
         mpFontFilter = static_cast<cGUIFontFilter**>(memAlloc(sizeof(cGUIFontFilter*) * mpHeader->fontFilterNum));
         memset(mpFontFilter, 0, sizeof(cGUIFontFilter*) * mpHeader->fontFilterNum);
@@ -1143,7 +1147,6 @@ inline rGUI::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u
 rGUI::MyDTI rGUI::DTI("rGUI", &::cResource::DTI, 248ul, 0u, 0u);
 
 MtObject* rGUI::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) rGUI;
 }
 

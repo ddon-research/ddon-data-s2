@@ -220,6 +220,9 @@ inline MT_CTSTR via::module::network::utility::HttpDownloadManager::taskGetAuthS
     return this->mAuthUriStrPtr;
 }
 
+inline via::module::network::utility::HttpDownloadManager::Task::~Task() {
+}
+
 inline via::module::network::utility::HttpDownloadManager::Listener::Listener() {
 }
 
@@ -230,6 +233,40 @@ inline void* via::module::network::utility::HttpDownloadManager::UriTbl::Uri::op
 // Included after the classes: the generic bodies below need these complete.
 #include "../../../../../MT/MtAllocator.h"
 #include "../../../../../MT/MtMemoryAllocator.h"
+
+inline void via::module::network::utility::HttpDownloadManager::taskReceiveHeader(size_t task_index, size_t uri_index, const MtString& uri_path_str, const HttpClient::ResponseHeader& header, HttpClient::RecvBuf& next_buf) {
+    if (mListenerPtr != nullptr) {
+        mListenerPtr->onReceiveHeader(task_index, uri_index, uri_path_str, header, next_buf);
+    }
+}
+
+inline void via::module::network::utility::HttpDownloadManager::Task::abort() {
+    if (mHttpPtr != nullptr) {
+        mHttpPtr->abort();
+    }
+}
+
+inline void via::module::network::utility::HttpDownloadManager::Task::clear() {
+    MtNetSubObject::ScopedLock asl(this);
+    mManagerPtr = nullptr;
+    mIndex = 0u;
+    mHttpPtr = nullptr;
+    mUriStr = "";
+    mIsEnd = false;
+    mCbEcType = HPDE_None;
+    mCbStatusCode = 0u;
+    mCbContentLength = 0u;
+    mCbReceiveLength = 0u;
+}
+
+inline void via::module::network::utility::HttpDownloadManager::UriTbl::abort() {
+    MtNetSubObject::ScopedLock lock(this);
+    mIsAbort = true;
+}
+
+inline void via::module::network::utility::HttpDownloadManager::UriTbl::Uri::operator delete[](void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::via::module::network::utility::HttpDownloadManager::UriTbl::Uri::DTI)->memFree(p_addr);
+}
 
 inline void via::module::network::utility::HttpDownloadManager::UriTbl::Uri::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::via::module::network::utility::HttpDownloadManager::UriTbl::Uri::DTI)->memFree(p_addr);

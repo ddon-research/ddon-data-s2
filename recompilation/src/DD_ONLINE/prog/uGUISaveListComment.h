@@ -182,6 +182,14 @@ inline const cStorageDataBase::UserHeader& uGUISaveListComment::getUserHeader() 
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline s32 uGUISaveListComment::getSelectPos() const {
+    return mpCtrlV != nullptr ? mpCtrlV->getCurrentPos() : 0;
+}
+
+inline bool uGUISaveListComment::isEnd() const {
+    return mIsEnd;
+}
+
 inline MtAllocator* uGUISaveListComment::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUISaveListComment::DTI);
 }

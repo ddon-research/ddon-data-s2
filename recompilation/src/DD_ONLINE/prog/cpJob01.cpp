@@ -1,11 +1,13 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include <ymath.h>
 #include "cpJob01.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
 #include "../../MT/MtObject.h"
+#include "cActList.h"
 #include "cComponentManager.h"
 #include "cContextPlayerInfo.h"
 #include "cGuardInfo.h"
@@ -24,8 +26,11 @@
 #include "cpShakeCtrl.h"
 #include "../../generated/shared/nDDOMath.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nHumanMsg.h"
 #include "nKeyCommand.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rAttackParam.h"
 #include "../../XFramework/sMain.h"
 #include "../../XFramework/sSound.h"
@@ -36,6 +41,9 @@
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
+
+namespace nHuman { extern const cActList HumanJob01BaseActList[29]; }
+namespace nHuman { extern const cActList HumanJob01CustomActList[50]; }
 
 nKeyCommand::stKeyCommand Job01BaseActCommand[21] = {
     {8194, 8193, 1, 1, 0, 1, 4294967296, 1, 2, 0, 0, 0, 255, false},
@@ -114,10 +122,6 @@ void* cpJob01::operator new(size_t sz, u32 align) {
     return cpJob01::getAllocator()->memAlloc(sz, align, cpJob01::DTI.getID());
 }
 
-cpJob01::~cpJob01() {
-    // Approximate from the ELF
-}
-
 void cpJob01::setup() {
     this->cpJobBase::setup();
 }
@@ -130,12 +134,36 @@ void cpJob01::update() {
     updateGuardInfo();
 }
 
-__attribute__((weak)) void cpJob01::setupJobData() {
-    DDON_STUB("cpJob01::setupJobData")
-    /* stub */
+void cpJob01::setupJobData() {
+    this->cpJobBase::setupJobData();
+    if (mpHuman == nullptr) {
+        return;
+    }
+    mpHuman->getActMgrPtr()->setActionList(1u, nHuman::HumanJob01CustomActList, static_cast<rActionParam*>(nullptr));
+    mpHuman->getActMgrPtr()->setActionList(2u, nHuman::HumanJob01BaseActList, static_cast<rActionParam*>(nullptr));
+    setJobMotion("job01", "RES_ID_M0001_CO_LMT", 768u);
+    setJobMotion("job01", "RES_ID_M0001_AT_LMT", 1024u);
+    setJobMotionParam("job01", "RES_ID_M0001_CO_MOTPARAM", 768u);
+    setJobMotionParam("job01", "RES_ID_M0001_AT_MOTPARAM", 1024u);
+    setJobParam("job01", "RES_ID_JOB01PARAM_AJP");
+    setJumpParam("job01", "RES_ID_JOB01JMPPARAM_JMP");
+    setCollision("job01", "RES_ID_JOB01_ATK_COL", 1u);
+    setShlParam("job01", "RES_ID_JOB01_SHL");
+    setEpvData("job01", "RES_ID_P_PL0001_EPV");
+    setJobSe("job01", "RES_ID_JOB_01_SRQR");
+    setStaminaParam("job01", "RES_ID_JOB01_SDT");
+    if (mpHuman->mpKeyCommand != nullptr) {
+        mpHuman->mpKeyCommand->setCommandTbl(1, Job01BaseActCommand);
+        mpHuman->mpKeyCommand->setCommandTbl(0, Job01CustomSkillCommand);
+        mpHuman->mpKeyCommand->mpFuncCmdTbl.elems[0] = Job01FuncCommandTbl;
+    }
+    if (!mpHuman->isMaster()) {
+        return;
+    }
+    setCameraParam("job01", "RES_ID_PL01_CPL");
 }
 
-__attribute__((weak)) void cpJob01::callbackHitLand() {
+void cpJob01::callbackHitLand() {
 }
 
 __attribute__((weak)) void cpJob01::callbackGuard(cHitInfo* pHitInfo) {
@@ -148,7 +176,7 @@ void cpJob01::callbackGuard_calc(cHitInfo* pHitInfo) {
         return;
     }
     if (mJustGuardTimer > 0.0f) {
-        if ((mpHuman->uDDOModel::mUnitId & 1024u) == 0) {
+        if (!mpHuman->uDDOModel::mIsHumanEnemy) {
             pHitInfo->mpGuardInfo->mIsJustGuardSuccess = true;
         }
     }
@@ -183,11 +211,10 @@ void cpJob01::callbackReplaceHitInfo_Atk(cHitInfo* pHitInfo) {
     }
 }
 
-__attribute__((weak)) void cpJob01::callbackReplaceHitInfo_Def(cHitInfo* pHitInfo) {
+void cpJob01::callbackReplaceHitInfo_Def(cHitInfo* pHitInfo) {
 }
 
 void cpJob01::callbackAttack(cHitInfo* pHitInfo) {
-    // Approximate from the ELF
     uHuman* t0 = mpHuman;
     if (t0 == nullptr) {
         return;
@@ -195,7 +222,7 @@ void cpJob01::callbackAttack(cHitInfo* pHitInfo) {
     if (!t0->isMaster()) {
         return;
     }
-    if ((t0->uDDOModel::mUnitId & 8u) == 0) {
+    if (!t0->uDDOModel::mIsPlayer) {
         return;
     }
     u32 actNo = mpHuman->getActMgrPtr()->getActionNo();
@@ -208,16 +235,76 @@ void cpJob01::callbackAttack(cHitInfo* pHitInfo) {
     nDDOUtility::requestOnTutorialFlg(2);
 }
 
-__attribute__((weak)) void cpJob01::callbackCatch(cHitInfo* pHitInfo) {
+void cpJob01::callbackCatch(cHitInfo* pHitInfo) {
 }
 
-__attribute__((weak)) void cpJob01::checkReplaceInfo(cHitInfoAfter& HitInfo) {
-    DDON_STUB("cpJob01::checkReplaceInfo")
-    /* stub */
+void cpJob01::checkReplaceInfo(cHitInfoAfter& HitInfo) {
+    if (!mpHuman->checkCanCounter(HitInfo)) {
+        return;
+    }
+    u32 actNo = mpHuman->getActMgrPtr()->getActionNo();
+    bool isSuccess = false;
+    switch (actNo) {
+    case 0x101f:
+        if (mIsCaounterWait) {
+            if (mpHuman->mIsHumanEnemy) {
+                isSuccess = true;
+            } else {
+                f32 angle = mpHuman->getJobAdjustParam(44);
+                f32 comp = cos(angle * 0.0174532942f);
+                MtVector3 dmDir = HitInfo.mCommonInfo.mDamageDir;
+                dmDir.y = 0.0f;
+                if (dmDir.length() > 0.001f) {
+                    dmDir = dmDir.normalize();
+                }
+                f32 dmAngle = nDDOMath::calcAngle(dmDir, mpHuman->mQuat.getDirection());
+                f32 cosign = cos(dmAngle);
+                if (cosign >= comp) {
+                    isSuccess = true;
+                }
+            }
+        }
+        break;
+    case 0x102d:
+        if (mIsCaounterWait) {
+            f32 angle = mpHuman->getJobAdjustParam(59);
+            f32 comp = cos(angle * 0.0174532942f);
+            MtVector3 dmDir = HitInfo.mCommonInfo.mDamageDir;
+            dmDir.y = 0.0f;
+            if (dmDir.length() > 0.001f) {
+                dmDir = dmDir.normalize();
+            }
+            f32 dmAngle = nDDOMath::calcAngle(dmDir, mpHuman->mQuat.getDirection());
+            f32 cosign = cos(dmAngle);
+            if (cosign >= comp) {
+                if (mpHuman->mGuardComponent.mpObjCollision != nullptr && HitInfo.mCommonInfo.getAttckerPtr() != nullptr) {
+                    mpHuman->mGuardComponent.mpObjCollision->mGripAttackOnly.add(HitInfo.mCommonInfo.getAttckerPtr());
+                }
+                isSuccess = true;
+            }
+        }
+        break;
+    }
+    if (isSuccess) {
+        MtMatrix mat;
+        nDDOMath::calcRotateVectorYZPos(mat, MtVector3::AxisY, HitInfo.mCommonInfo.mDamageDir, MtVector3::Zero);
+        mpHuman->mDamageQuat.setRotationMatrix(mat);
+        if (mpHuman->isMaster()) {
+            mIsSuccessCounter = true;
+        }
+        mpHuman->clearHitEffectFlag(HitInfo);
+        mpHuman->clearHitSEFlag(HitInfo);
+        mpHuman->clearHitStop(HitInfo);
+        mpHuman->clearPhysAttack(HitInfo);
+        mpHuman->clearMgcAttack(HitInfo);
+        mpHuman->clearShrinkDamage(HitInfo);
+        mpHuman->clearBlowDamage(HitInfo);
+        mpHuman->clearDownDamage(HitInfo);
+        mpHuman->setAnyFlag(HitInfo, 0x18000);
+    }
 }
 
 bool cpJob01::checkCndEnableDelayCombo() const {
-    // Approximate from the ELF
     if (mpHuman != nullptr) {
         nHuman::GROW_NORMAL_SKILL_ENUM skillID = cHumanActId::getNormalSkillId(8217u, nHuman::JOB_ID_TOP);
         unsigned long t0 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpHuman) + 13376);
@@ -238,7 +325,6 @@ bool cpJob01::checkCndEnableDelayCombo() const {
 }
 
 bool cpJob01::isCanCustom13() {
-    // Approximate from the ELF
     if (mpHuman != nullptr) {
         if ((mpHuman->getActMgrPtr() != nullptr) && ((mpHuman->getActMgrPtr()->getActionNo() & 0xFFFFFFFCu) != 4136)) {
             return true;

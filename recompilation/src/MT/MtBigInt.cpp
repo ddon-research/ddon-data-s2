@@ -11,16 +11,14 @@ MtBigInt::MtBigInt() {
 }
 
 MtBigInt::MtBigInt(s64 num) {
-    DDON_STUB("MtBigInt::MtBigInt")
-    /* stub */
+    setLongLong(num);
 }
 
-__attribute__((noinline)) MtBigInt::MtBigInt(const MtBigInt& bi) {
+MtBigInt::MtBigInt(const MtBigInt& bi) {
     memcpy(mNumArray, bi.mNumArray, sizeof(mNumArray));
 }
 
 MtBigInt::operator unsigned int() const {
-    // Approximate from the ELF
     return *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this) + 0);
 }
 
@@ -29,9 +27,18 @@ __attribute__((weak)) MtBigInt& MtBigInt::addBigInt(const MtBigInt& num) {
     __builtin_unreachable();
 }
 
-__attribute__((weak)) MtBigInt& MtBigInt::subBigInt(const MtBigInt& num) {
-    DDON_STUB("MtBigInt::subBigInt")
-    __builtin_unreachable();
+MtBigInt& MtBigInt::subBigInt(const MtBigInt& num) {
+    if (this == &num) {
+        setZero();
+    } else {
+        u8 t0 = 0;
+        for (u32 i = 0; i < BI_ARRAY_MAX; i++) {
+            word t1 = mNumArray[i];
+            mNumArray[i] = t1 - num.mNumArray[i] - t0;
+            t0 = (mNumArray[i] > t1) | (mNumArray[i] == t1 ? t0 : 0);
+        }
+    }
+    return *this;
 }
 
 __attribute__((weak)) MtBigInt& MtBigInt::mulBigInt(const MtBigInt& num) {
@@ -44,24 +51,57 @@ __attribute__((weak)) MtBigInt& MtBigInt::divBigInt(const MtBigInt& num) {
     __builtin_unreachable();
 }
 
-__attribute__((weak)) MtBigInt& MtBigInt::operator<<=(u32 shift_num) {
-    DDON_STUB("MtBigInt::operator<<=")
-    __builtin_unreachable();
+MtBigInt& MtBigInt::operator<<=(u32 shift_num) {
+    u32 q = shift_num / BI_WORD_SIZE;
+    u32 mod = shift_num % BI_WORD_SIZE;
+    if (mod != 0) {
+        for (u32 i = BI_ARRAY_MAX - q; i > 1; i--) {
+            mNumArray[i + q - 1] = mNumArray[i - 1] << mod;
+            mNumArray[i + q - 1] |= mNumArray[i - 2] >> (BI_WORD_SIZE - mod);
+        }
+        mNumArray[q] = mNumArray[0] << mod;
+    } else if (q != 0) {
+        for (u32 i = BI_ARRAY_MAX - q; i > 0; i--) {
+            mNumArray[i + q - 1] = mNumArray[i - 1];
+        }
+    }
+    for (u32 i = q; i > 0; i--) {
+        mNumArray[i - 1] = 0;
+    }
+    return *this;
 }
 
-__attribute__((weak)) MtBigInt& MtBigInt::operator>>=(u32 shift_num) {
-    DDON_STUB("MtBigInt::operator>>=")
-    __builtin_unreachable();
+MtBigInt& MtBigInt::operator>>=(u32 shift_num) {
+    u32 q = shift_num / BI_WORD_SIZE;
+    u32 mod = shift_num % BI_WORD_SIZE;
+    if (mod != 0) {
+        for (u32 i = 0; i < BI_ARRAY_MAX - q - 1; i++) {
+            mNumArray[i] = mNumArray[i + q] >> mod;
+            mNumArray[i] |= mNumArray[i + q + 1] << (BI_WORD_SIZE - mod);
+        }
+        mNumArray[BI_ARRAY_MAX - q - 1] = mNumArray[BI_ARRAY_MAX - 1] >> mod;
+    } else if (q != 0) {
+        for (u32 i = 0; i < BI_ARRAY_MAX - q; i++) {
+            mNumArray[i] = mNumArray[i + q];
+        }
+    }
+    for (u32 i = BI_ARRAY_MAX - q; i < BI_ARRAY_MAX; i++) {
+        mNumArray[i] = 0;
+    }
+    return *this;
 }
 
-__attribute__((weak)) MtBigInt& MtBigInt::operator&=(const MtBigInt& num) {
-    DDON_STUB("MtBigInt::operator&=")
-    __builtin_unreachable();
+MtBigInt& MtBigInt::operator&=(const MtBigInt& num) {
+    for (u32 i = 0; i < BI_ARRAY_MAX; i++) {
+        mNumArray[i] &= num.mNumArray[i];
+    }
+    return *this;
 }
 
-__attribute__((weak)) MtBigInt MtBigInt::operator&(const MtBigInt& num) const {
-    DDON_STUB("MtBigInt::operator&")
-    __builtin_unreachable();
+MtBigInt MtBigInt::operator&(const MtBigInt& num) const {
+    MtBigInt res(*this);
+    res &= num;
+    return res;
 }
 
 __attribute__((weak)) void MtBigInt::square() {
@@ -69,13 +109,11 @@ __attribute__((weak)) void MtBigInt::square() {
     /* stub */
 }
 
-__attribute__((weak)) bool MtBigInt::isZero() const {
-    DDON_STUB("MtBigInt::isZero")
-    return {};
+bool MtBigInt::isZero() const {
+    return getUsedWordSize() == 0;
 }
 
 u32 MtBigInt::getUsedByteSize() const {
-    // Approximate from the ELF
     unsigned int i0_1 = 132;
     long unsigned int v1_0;
     unsigned int v1_1;
@@ -108,7 +146,6 @@ u32 MtBigInt::getUsedByteSize() const {
 }
 
 u32 MtBigInt::getUsedBitSize() const {
-    // Approximate from the ELF
     unsigned int i0_1 = 132;
     unsigned int v1_0;
     long unsigned int v1_1;
@@ -148,5 +185,35 @@ __attribute__((weak)) void MtBigInt::getFromBuffer(const u8* in, u32 size) {
 __attribute__((weak)) void MtBigInt::set2Buffer(u8* out, u32 size) const {
     DDON_STUB("MtBigInt::set2Buffer")
     /* stub */
+}
+
+inline u32 MtBigInt::getUsedWordSize() const {
+    for (u32 i = BI_ARRAY_MAX; i > 0; i--) {
+        if (mNumArray[i - 1] != 0) {
+            return i;
+        }
+    }
+    return 0;
+}
+
+inline void MtBigInt::setLongLong(s64 num) {
+    setZero();
+    if (num < 0) {
+        setNot();
+    }
+    mNumArray[0] = num;
+}
+
+inline void MtBigInt::setNot() {
+    // unproven
+    for (u32 i = 0; i < BI_ARRAY_MAX; i++) {
+        mNumArray[i] = ~mNumArray[i];
+    }
+}
+
+inline void MtBigInt::setZero() {
+    for (u32 i = 0; i < BI_ARRAY_MAX; i++) {
+        mNumArray[i] = 0;
+    }
 }
 

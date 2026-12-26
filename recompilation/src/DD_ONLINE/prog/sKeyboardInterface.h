@@ -158,6 +158,10 @@ inline sKeyboardInterface* sKeyboardInterface::getInstance() {
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../generated/shared/nUnicode.h"
 
+inline MT_CTSTR sKeyboardInterface::getResultText() {
+    return mOutputText_utf8;
+}
+
 inline MtAllocator* sKeyboardInterface::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::sKeyboardInterface::DTI);
 }

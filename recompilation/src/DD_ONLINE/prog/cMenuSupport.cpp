@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cMenuSupport.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -11,7 +12,10 @@
 #include "cNetGameServer.h"
 #include "../../XFramework/cUnit.h"
 #include "nGUIExt.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nMenu.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/sGUI.h"
 #include "sGUIExt.h"
 #include "sMenu.h"
@@ -32,7 +36,6 @@ void* cMenuDialogFlow::operator new(size_t sz, u32 align) {
 }
 
 cMenuDialogFlow::cMenuDialogFlow() {
-    // Approximate from the ELF
     mpGUISystemMsg = nullptr;
     mDialogId = 0;
     mRno = 0;
@@ -76,9 +79,36 @@ void cMenuDialogFlow::initialize(u32 attr) {
     mpGUISystemMsg = nullptr;
 }
 
-__attribute__((weak)) void cMenuDialogFlow::setDialog(nGUIExt::REQ_DIALOG_TYPE dialogType, MT_CTSTR mainMsg, s32 defPos, MT_CTSTR choice1, MT_CTSTR choice2, MT_CTSTR choice3, MT_CTSTR choice4, bool isCancelOff) {
-    DDON_STUB("cMenuDialogFlow::setDialog")
-    /* stub */
+void cMenuDialogFlow::setDialog(nGUIExt::REQ_DIALOG_TYPE dialogType, MT_CTSTR mainMsg, s32 defPos, MT_CTSTR choice1, MT_CTSTR choice2, MT_CTSTR choice3, MT_CTSTR choice4, bool isCancelOff) {
+    // Approximate from the ELF
+    uGUISystemMsg* t0 = cGUIUtility::reqDialog(dialogType, mainMsg, defPos, isCancelOff, choice1, choice2, choice3, choice4, static_cast<sGUIExt*>(sGUI::getInstance())->isChatMenuUISubMenu());
+    mpGUISystemMsg = t0;
+    mChoice = -1;
+    mNextPointerPriority = 10;
+    if (mpGUISystemMsg != nullptr) {
+        t0->mBasePointerPrio = mpParentMenu->getNextBasePointerPrio();
+        mNextPointerPriority = mpGUISystemMsg->mBasePointerPrio - mpGUISystemMsg->mPointerPrioRange;
+        mpGUISystemMsg->mIsAnalyzeMsg = static_cast<bool>((((mAttr >> 3) * 255u) + 255u) & 1u);
+    }
+    if (mRno != 2) {
+        if (mRno == 1) {
+            if ((mAttr & 1u) != 0) {
+                if (mComId != -1) {
+                    mRno = 2;
+                } else {
+                    mRno = 4;
+                }
+            } else {
+                mRno = ((~mAttr) & 2u) + 3u;
+            }
+        } else {
+            if (mRno == 0) {
+                mRno = 1;
+            }
+        }
+    } else {
+        mRno = ((~mAttr) & 2u) + 3u;
+    }
 }
 
 void cMenuDialogFlow::setDialogNoCancel(nGUIExt::REQ_DIALOG_TYPE dialogType, MT_CTSTR mainMsg, s32 defPos, MT_CTSTR choice1, MT_CTSTR choice2, MT_CTSTR choice3, MT_CTSTR choice4) {
@@ -113,34 +143,105 @@ void cMenuDialogFlow::setChoiceErrorMsg(u32 idx, MT_CTSTR pErrorMsg, s32 sPage) 
     mpGUISystemMsg->setChoiceErrorMsg(idx, pErrorMsg, sPage);
 }
 
-__attribute__((weak)) void cMenuDialogFlow::setComWait(s32 comId) {
-    DDON_STUB("cMenuDialogFlow::setComWait")
-    /* stub */
+void cMenuDialogFlow::setComWait(s32 comId) {
+    mComId = comId;
+    if (mRno != 2) {
+        if (mRno == 1) {
+            if ((mAttr & 1u) != 0) {
+                if (comId != -1) {
+                    mRno = 2;
+                } else {
+                    mRno = 4;
+                }
+            } else {
+                mRno = ((~mAttr) & 2u) + 3u;
+            }
+        } else {
+            if (mRno == 0) {
+                mRno = 1;
+            }
+        }
+    } else {
+        mRno = ((~mAttr) & 2u) + 3u;
+    }
 }
 
-__attribute__((weak)) cMenuDialogFlow::RET cMenuDialogFlow::moveFlow() {
-    DDON_STUB("cMenuDialogFlow::moveFlow")
-    return {};
+cMenuDialogFlow::RET cMenuDialogFlow::moveFlow() {
+    switch (mRno) {
+    case RNO_INIT:
+        return RET_DLG_SET_DLG;
+    case RNO_SELECT:
+        if (mpCloseCallBack != nullptr && (mpParentMenu->*mpCloseCallBack)()) {
+            if (mpGUISystemMsg != nullptr) {
+                mpGUISystemMsg->kill();
+                mpGUISystemMsg = nullptr;
+            }
+        }
+        if (mpGUISystemMsg != nullptr) {
+            if (mpGUISystemMsg->getResult() != uGUIBase::RESULT_EXIT) {
+                return RET_DLG_CONTINUE;
+            }
+            mChoice = mpGUISystemMsg->getChoicePos(-1);
+            if (mpGUISystemMsg != nullptr) {
+                mpGUISystemMsg->kill();
+                mpGUISystemMsg = nullptr;
+            }
+        }
+        return RET_DLG_CHOICE;
+    case RNO_WAIT:
+        switch (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getStatus(mComId)) {
+        case sNetworkExt::NET_STAT_REQ:
+            break;
+        case sNetworkExt::NET_STAT_ERROR:
+            mRno = RNO_ERROR;
+            break;
+        default:
+            return (mAttr & ATTR_RESULT) ? RET_DLG_SET_RESULT : RET_DLG_EXIT;
+        }
+        break;
+    case RNO_RESULT:
+        if (mpGUISystemMsg != nullptr) {
+            if (mpGUISystemMsg->getResult() != uGUIBase::RESULT_EXIT) {
+                return RET_DLG_CONTINUE;
+            }
+            mChoice = mpGUISystemMsg->getChoicePos(-1);
+            if (mpGUISystemMsg != nullptr) {
+                mpGUISystemMsg->kill();
+                mpGUISystemMsg = nullptr;
+            }
+        }
+        return RET_DLG_EXIT;
+    case RNO_ERROR:
+        if (static_cast<sNetworkExt*>(sNetwork::getInstance())->isDispErrorDialog()) {
+            break;
+        }
+        return (mAttr & ATTR_ERROR_RET) ? RET_DLG_ERROR : RET_DLG_EXIT;
+    case RNO_END:
+        return RET_DLG_EXIT;
+    }
+    return RET_DLG_CONTINUE;
 }
 
 void cMenuDialogFlow::pushFlow() {
-        switch (mRno) {
-        case RNO_SELECT:
-            if (mAttr & ATTR_COM_WAIT) {
-                if (mComId == -1) {
-                    mRno = RNO_ERROR;
+    if (mRno != 2) {
+        if (mRno == 1) {
+            if ((mAttr & 1u) != 0) {
+                if (mComId != -1) {
+                    mRno = 2;
                 } else {
-                    mRno = RNO_WAIT;
+                    mRno = 4;
                 }
-                break;
+            } else {
+                mRno = ((~mAttr) & 2u) + 3u;
             }
-        case RNO_WAIT:
-            mRno = (mAttr & ATTR_RESULT) ? RNO_RESULT : RNO_END;
-            break;
-        case RNO_INIT:
-            mRno = RNO_SELECT;
-            break;
+        } else {
+            if (mRno == 0) {
+                mRno = 1;
+            }
         }
+    } else {
+        mRno = ((~mAttr) & 2u) + 3u;
+    }
 }
 
 void cMenuDialogFlow::retryFlow(s32 dialogId) {
@@ -158,12 +259,7 @@ void cMenuDialogFlow::setDialogSE(u32 reason, u32 seId, rSoundRequest* pRes) {
     mpGUISystemMsg->setSE(static_cast<nGUIExt::MSG_REASON>(reason), seId, pRes);
 }
 
-inline cMenuDialogFlow::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cMenuDialogFlow::MyDTI cMenuDialogFlow::DTI("cMenuDialogFlow", &::cMenuSupport::DTI, 64ul, 0u, 0u);
-
 MtObject* cMenuDialogFlow::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cMenuDialogFlow;
 }
 
@@ -182,10 +278,6 @@ const MtDTI& cMenuSupport::getDTI() const {
     return cMenuSupport::DTI;
 }
 
-inline cMenuSupport::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cMenuSupport::MyDTI cMenuSupport::DTI("cMenuSupport", &::MtObject::DTI, 16ul, 0u, 0u);
-
 MtObject* cMenuSupport::MyDTI::newInstance() const {
     return new (16u) cMenuSupport;
 }
@@ -199,27 +291,56 @@ void* cMenuSupportList::operator new(size_t sz, u32 align) {
 }
 
 cMenuSupportList::cMenuSupportList() {
-    DDON_STUB("cMenuSupportList::cMenuSupportList")
-    /* stub */
+    mpMenuList = nullptr;
+    mpSortList = nullptr;
+    mpAddMenu = nullptr;
+    initialize(0u, 0u, 0u);
 }
 
 cMenuSupportList::~cMenuSupportList() {
-    // Approximate from the ELF
     releaseList();
 }
 
-__attribute__((weak)) void cMenuSupportList::initialize(u32 listMax, u32 pageElemMax, u32 pageMenuMax) {
-    DDON_STUB("cMenuSupportList::initialize")
-    /* stub */
+void cMenuSupportList::initialize(u32 listMax, u32 pageElemMax, u32 pageMenuMax) {
+    releaseList();
+    mListMax = listMax;
+    if (pageElemMax == 0) {
+        pageElemMax = listMax;
+    }
+    mPageElemMax = pageElemMax;
+    if (pageMenuMax == 0) {
+        pageMenuMax = pageElemMax;
+    }
+    if (pageMenuMax < pageElemMax) {
+        pageMenuMax = pageElemMax;
+    }
+    cMenuSupportMenu::initialize(pageMenuMax);
+    mAddMenuNum = mMenuMax - mPageElemMax;
+    if (mListMax != 0) {
+        mpSortList = static_cast<s32*>(getAllocator()->memAlloc(sizeof(s32) * mListMax, 16u));
+        if (mAddMenuNum != 0) {
+            mpAddMenu = static_cast<stAddMenu*>(getAllocator()->memAlloc(sizeof(stAddMenu) * mAddMenuNum, 16u));
+            clearAddMenu();
+        }
+    }
+    mMenuTopId = 0;
+    mListCursor = 0;
+    createList(0u);
 }
 
-__attribute__((weak)) void cMenuSupportList::moveList(u32 listNum) {
-    DDON_STUB("cMenuSupportList::moveList")
-    /* stub */
+void cMenuSupportList::moveList(u32 listNum) {
+    if (mReqRemake) {
+        createList(listNum);
+    }
+    cCursor cursor;
+    cursor.setupX(0, getPageNum() - 1, true, false, true, true);
+    mpParentMenu->updateCursorX(cursor, mPageNo, -1);
+    createMenuList();
+    cursor.setupY(0, mMenuNum - 1, true, false, true, true);
+    mpParentMenu->updateCursorY(cursor, mListCursor, -1);
 }
 
 void cMenuSupportList::createList(u32 listNum) {
-    // Approximate from the ELF
     mSortListCount = 0;
     mListNum = listNum;
     mMenuNum = 0;
@@ -271,7 +392,7 @@ void cMenuSupportList::createList(u32 listNum) {
     }
 }
 
-__attribute__((weak)) void cMenuSupportList::createMenuList() {
+void cMenuSupportList::createMenuList() {
     // Approximate from the ELF
     mMenuNum = 0;
     s32* v0_3 = mpMenuList;
@@ -442,9 +563,8 @@ s32 cMenuSupportList::getBaseListIndexNow() {
     return -1;
 }
 
-__attribute__((weak)) u32 cMenuSupportList::getPageNum() {
-    DDON_STUB("cMenuSupportList::getPageNum")
-    return {};
+u32 cMenuSupportList::getPageNum() {
+    return ((((mPageElemMax + mSortListCount) - 1u) / mPageElemMax) == 0) ? 1u : (((mPageElemMax + mSortListCount) - 1u) / mPageElemMax);
 }
 
 void cMenuSupportList::addBelowMenu(s32 menuId) {
@@ -474,7 +594,7 @@ void cMenuSupportList::addBelowMenu(s32 menuId) {
     }
 }
 
-__attribute__((weak)) void cMenuSupportList::releaseList() {
+void cMenuSupportList::releaseList() {
     MtMemoryAllocator::getAllocator(cMenuSupportMenu::DTI)->memFree(static_cast<void*>(mpMenuList));
     MtMemoryAllocator::getAllocator(cMenuSupportMenu::DTI)->memFree(static_cast<void*>(mpMenuParts));
     mpMenuList = nullptr;
@@ -488,13 +608,8 @@ __attribute__((weak)) void cMenuSupportList::releaseList() {
     mpSortList = nullptr;
 }
 
-inline cMenuSupportList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cMenuSupportList::MyDTI cMenuSupportList::DTI("cMenuSupportList", &::cMenuSupportMenu::DTI, 96ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cMenuSupportList::MyDTI::newInstance() const {
-    DDON_STUB("cMenuSupportList::MyDTI::newInstance")
-    return nullptr;
+MtObject* cMenuSupportList::MyDTI::newInstance() const {
+    return new (16u) cMenuSupportList;
 }
 
 const MtDTI& cMenuSupportMenu::getDTI() const {
@@ -521,9 +636,29 @@ cMenuSupportMenu::cMenuSupportMenu() {
     mListCursor = 0;
 }
 
-__attribute__((weak)) void cMenuSupportMenu::initialize(u32 menuMax) {
-    DDON_STUB("cMenuSupportMenu::initialize")
-    /* stub */
+void cMenuSupportMenu::initialize(u32 menuMax) {
+    getAllocator()->memFree(mpMenuList);
+    getAllocator()->memFree(mpMenuParts);
+    mpMenuList = nullptr;
+    mpMenuParts = nullptr;
+    if (mpParentMenu != nullptr) {
+        mpParentMenu->setMenuList(nullptr);
+    }
+    mMenuMax = menuMax;
+    mMenuNum = 0;
+    if (mMenuMax != 0) {
+        mpMenuList = static_cast<s32*>(getAllocator()->memAlloc(sizeof(s32) * mMenuMax, 16u));
+        mpMenuParts = static_cast<nMenu::MENU_PARTS*>(getAllocator()->memAlloc(sizeof(nMenu::MENU_PARTS) * mMenuMax, 16u));
+        if (mpMenuParts != nullptr) {
+            for (u32 i = 0; i < mMenuMax; i++) {
+                mpMenuParts[i] = sMenu::mDefMenuParts;
+            }
+        }
+        if (mpParentMenu != nullptr) {
+            mpParentMenu->setMenuList(mpMenuList);
+        }
+    }
+    mListCursor = 0;
 }
 
 void cMenuSupportMenu::updateMenu() {
@@ -555,7 +690,6 @@ void cMenuSupportMenu::moveMenu(s32 cursorOrderId) {
 }
 
 void cMenuSupportMenu::createMenuListSimple() {
-    // Approximate from the ELF
     mMenuNum = mMenuMax;
     if (mMenuMax != 0) {
         s32* v0_0 = mpMenuList;
@@ -570,9 +704,13 @@ void cMenuSupportMenu::createMenuListSimple() {
     }
 }
 
-__attribute__((weak)) void cMenuSupportMenu::createMenuListTbl(const s32* pTbl, u32 menuNum) {
-    DDON_STUB("cMenuSupportMenu::createMenuListTbl")
-    /* stub */
+void cMenuSupportMenu::createMenuListTbl(const s32* pTbl, u32 menuNum) {
+    u32 t0 = mMenuMax;
+    u32 t1 = t0 < menuNum ? t0 : menuNum;
+    mMenuNum = t1;
+    for (u32 i = 0; i < mMenuNum; i++) {
+        mpMenuList[i] = pTbl[i];
+    }
 }
 
 void cMenuSupportMenu::addMenuList(s32 menuId) {
@@ -583,7 +721,6 @@ void cMenuSupportMenu::addMenuList(s32 menuId) {
 }
 
 void cMenuSupportMenu::convertMenuId(s32 from, s32 to) {
-    // Approximate from the ELF
     if (mMenuNum != 0) {
         s32* v0_1 = mpMenuList;
         unsigned int i0_0 = 0;
@@ -629,7 +766,6 @@ const nMenu::MENU_PARTS& cMenuSupportMenu::getMenuParts(s32 index) {
 }
 
 s32 cMenuSupportMenu::getMenuId(s32 index) {
-    // Approximate from the ELF
     if (index <= -1) {
         return mpMenuList[getCursor()];
     } else {
@@ -637,12 +773,23 @@ s32 cMenuSupportMenu::getMenuId(s32 index) {
     }
 }
 
+MtObject* cMenuSupportMenu::MyDTI::newInstance() const {
+    return new (16u) cMenuSupportMenu;
+}
+
+inline cMenuSupport::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cMenuSupport::MyDTI cMenuSupport::DTI("cMenuSupport", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline cMenuDialogFlow::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cMenuDialogFlow::MyDTI cMenuDialogFlow::DTI("cMenuDialogFlow", &::cMenuSupport::DTI, 64ul, 0u, 0u);
+
 inline cMenuSupportMenu::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cMenuSupportMenu::MyDTI cMenuSupportMenu::DTI("cMenuSupportMenu", &::cMenuSupport::DTI, 48ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cMenuSupportMenu::MyDTI::newInstance() const {
-    DDON_STUB("cMenuSupportMenu::MyDTI::newInstance")
-    return nullptr;
-}
+inline cMenuSupportList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cMenuSupportList::MyDTI cMenuSupportList::DTI("cMenuSupportList", &::cMenuSupportMenu::DTI, 96ul, 0u, 0u);
 

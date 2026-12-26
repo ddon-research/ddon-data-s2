@@ -428,8 +428,16 @@ inline void* cErosionSuperInfoRes::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline s32 cErosionSuperInfoRes::getCorePointType() const {
+    return this->mCorepointType;
+}
+
 inline f32 cErosionSuperInfoRes::getAdjustDamageRate() const {
     return this->mAdjustDamageRate;
+}
+
+inline f32 cErosionSuperInfoRes::getApearTime() const {
+    return this->mApearTime;
 }
 
 inline void* rErosionInfoRes::operator new(size_t sz, void* p_addr) {
@@ -458,6 +466,54 @@ inline void cErosionInfoRes::operator delete[](void* p_addr) {
 
 inline void* cErosionInfoRes::operator new[](size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cErosionInfoRes::DTI)->memAlloc(sz, align, ::cErosionInfoRes::DTI.::MtDTI::getID());
+}
+
+inline s32 cErosionRegionRes::getBreakShlIndex() const {
+    return mBreakShlIndex;
+}
+
+inline s32 cErosionRegionRes::getBreakShlIndex2() const {
+    return mBreakShlIndex2;
+}
+
+inline s32 cErosionRegionRes::getBreakShlIndex3() const {
+    return mBreakShlIndex3;
+}
+
+inline s32 cErosionRegionRes::getGenerateShlIndex() const {
+    return mGenerateShlIndex;
+}
+
+inline s32 cErosionRegionRes::getGenerateShlIndex2() const {
+    return mGenerateShlIndex2;
+}
+
+inline s32 cErosionRegionRes::getGenerateShlIndex3() const {
+    return mGenerateShlIndex3;
+}
+
+inline s32 cErosionRegionRes::getJointNo() const {
+    return mJointNo;
+}
+
+inline s32 cErosionRegionRes::getJointNo2() const {
+    return mJointNo2;
+}
+
+inline s32 cErosionRegionRes::getJointNo3() const {
+    return mJointNo3;
+}
+
+inline s32 cErosionRegionRes::getScaleChangeType() const {
+    return mScaleChangeType;
+}
+
+inline s32 cErosionRegionRes::getScaleJointNo() const {
+    return mScaleJointNo;
+}
+
+inline s32 cErosionRegionRes::getScaleJointNo2() const {
+    return mScaleJointNo2;
 }
 
 inline void cErosionRegionRes::operator delete[](void* p_addr) {

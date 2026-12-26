@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uShlFuwaFuwa2.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtObject.h"
@@ -11,6 +12,9 @@
 #include "../../XFramework/cUnit.h"
 #include "cpLockOn.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "sSetManager.h"
 #include "uDDOModel.h"
 #include "uShlBase.h"
@@ -51,10 +55,6 @@ void cShlParamFuwaFuwa2::copy(const cShlParamBase* pParamBase) {
     mSeqNoMax = pParam->mSeqNoMax;
 }
 
-inline cShlParamFuwaFuwa2::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cShlParamFuwaFuwa2::MyDTI cShlParamFuwaFuwa2::DTI("cShlParamFuwaFuwa2", &::cShlParamSpeed::DTI, 768ul, 0u, 0u);
-
 MtObject* cShlParamFuwaFuwa2::MyDTI::newInstance() const {
     return new (16u) cShlParamFuwaFuwa2;
 }
@@ -82,7 +82,7 @@ void uShlFuwaFuwa2::draw(cDraw* pDraw) {
     this->uDDOModel::draw(pDraw);
 }
 
-__attribute__((weak)) void uShlFuwaFuwa2::initSub() {
+void uShlFuwaFuwa2::initSub() {
     this->uShlSpeed::initSub();
     
     uDDOModel* pTgt = static_cast<uDDOModel*>(sSetManager::getInstance()->getLayoutUnit(
@@ -106,11 +106,15 @@ __attribute__((weak)) void uShlFuwaFuwa2::updateSub() {
     /* stub */
 }
 
+MtObject* uShlFuwaFuwa2::MyDTI::newInstance() const {
+    return new (16u) uShlFuwaFuwa2;
+}
+
 inline uShlFuwaFuwa2::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uShlFuwaFuwa2::MyDTI uShlFuwaFuwa2::DTI("uShlFuwaFuwa2", &::uShlSpeed::DTI, 11360ul, 0u, 0u);
 
-MtObject* uShlFuwaFuwa2::MyDTI::newInstance() const {
-    return new (16u) uShlFuwaFuwa2;
-}
+inline cShlParamFuwaFuwa2::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cShlParamFuwaFuwa2::MyDTI cShlParamFuwaFuwa2::DTI("cShlParamFuwaFuwa2", &::cShlParamSpeed::DTI, 768ul, 0u, 0u);
 

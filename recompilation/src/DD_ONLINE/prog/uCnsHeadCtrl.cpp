@@ -41,16 +41,73 @@ uCnsHeadCtrl::uCnsHeadCtrl() {
 uCnsHeadCtrl::~uCnsHeadCtrl() {
 }
 
-__attribute__((weak)) void uCnsHeadCtrl::setResource(cResource* pRes) {
+void uCnsHeadCtrl::setResource(cResource* pRes) {
 }
 
 cResource* uCnsHeadCtrl::getResource() {
     return nullptr;
 }
 
-__attribute__((weak)) void uCnsHeadCtrl::adjust(uModel::Joint* pJnt, uModel* pModel) {
-    DDON_STUB("uCnsHeadCtrl::adjust")
-    /* stub */
+void uCnsHeadCtrl::adjust(uModel::Joint* pJnt, uModel* pModel) {
+        if (!mEnable) {
+            return;
+        }
+        if (mpHeadCtrl == nullptr) {
+            return;
+        }
+        if (mpHeadCtrl->isSleep()) {
+            return;
+        }
+        f32 angleY = mpHeadCtrl->getAngleY() * mAngleBlend;
+        if (angleY < mRightLimit) {
+            angleY = mRightLimit;
+        } else if (angleY > mLeftLimit) {
+            angleY = mLeftLimit;
+        }
+        f32 pitch = mpHeadCtrl->getPitch() * mPitchBlend;
+        if (pitch < mUpperLimit) {
+            pitch = mUpperLimit;
+        } else if (pitch > mLowerLimit) {
+            pitch = mLowerLimit;
+        }
+        MtMatrix OrgMat = pJnt->mWmat;
+        MtVector3 Scl(OrgMat.m[0].length(), OrgMat.m[1].length(), OrgMat.m[2].length());
+        OrgMat.m[0].setLength(1.0f);
+        OrgMat.m[1].setLength(1.0f);
+        OrgMat.m[2].setLength(1.0f);
+        MtMatrix WMat, RMat, PitchMat;
+        PitchMat.setRotateX(pitch);
+        if (mLocal) {
+            switch (mLocalAxis) {
+            case 0:
+                RMat.setRotateX(angleY);
+                break;
+            case 1:
+                RMat.setRotateY(angleY);
+                break;
+            case 2:
+                RMat.setRotateZ(angleY);
+                break;
+            case 3:
+                RMat.setRotateX(-angleY);
+                break;
+            case 4:
+                RMat.setRotateY(-angleY);
+                break;
+            case 5:
+                RMat.setRotateZ(-angleY);
+                break;
+            }
+            WMat = PitchMat * RMat * OrgMat;
+        } else {
+            RMat.setRotateY(angleY);
+            WMat = PitchMat * OrgMat * RMat;
+        }
+        WMat.m[0].setLength(Scl.x);
+        WMat.m[1].setLength(Scl.y);
+        WMat.m[2].setLength(Scl.z);
+    WMat.m[3] = OrgMat.m[3];
+        pJnt->mWmat = WMat;
 }
 
 void uCnsHeadCtrl::remove() {
@@ -86,7 +143,7 @@ MtUI* uCnsHeadCtrl::createUI(MtProperty& prop) {
     return this->uConstraint::createUI(prop);
 }
 
-__attribute__((weak)) void uCnsHeadCtrl::draw(cDraw* pDraw) {
+void uCnsHeadCtrl::draw(cDraw* pDraw) {
 }
 
 void uCnsHeadCtrl::set(uModel* pModel, u32 JntNo, u32 Pri) {

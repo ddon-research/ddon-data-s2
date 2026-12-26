@@ -2,6 +2,7 @@
 #include <new>
 #include <stdlib.h>
 #include <string.h>
+#include <system_error>
 #include "uGUICaplinkTopMenu.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -18,10 +19,14 @@
 #include "../../XFramework/cCaplinkDataDef.h"
 #include "cControl.h"
 #include "../../XFramework/cGUIInstance.h"
+#include "../../XFramework/cGUIObject.h"
 #include "cGUIUtility.h"
 #include "../../XFramework/cResource.h"
 #include "cUIObject.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "sCaplinkManager.h"
@@ -52,10 +57,6 @@ const MtDTI& cCaptrophyContentData::getDTI() const {
     return cCaptrophyContentData::DTI;
 }
 
-inline cCaptrophyContentData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cCaptrophyContentData::MyDTI cCaptrophyContentData::DTI("cCaptrophyContentData", &::cUIObject::DTI, 608ul, 0u, 0u);
-
 MtObject* cCaptrophyContentData::MyDTI::newInstance() const {
     return new (16u) cCaptrophyContentData;
 }
@@ -63,10 +64,6 @@ MtObject* cCaptrophyContentData::MyDTI::newInstance() const {
 const MtDTI& cCaptrophyData::getDTI() const {
     return cCaptrophyData::DTI;
 }
-
-inline cCaptrophyData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cCaptrophyData::MyDTI cCaptrophyData::DTI("cCaptrophyData", &::cUIObject::DTI, 800ul, 0u, 0u);
 
 MtObject* cCaptrophyData::MyDTI::newInstance() const {
     return new (16u) cCaptrophyData;
@@ -76,10 +73,6 @@ const MtDTI& cCaptrophyRelationData::getDTI() const {
     return cCaptrophyRelationData::DTI;
 }
 
-inline cCaptrophyRelationData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cCaptrophyRelationData::MyDTI cCaptrophyRelationData::DTI("cCaptrophyRelationData", &::cUIObject::DTI, 840ul, 0u, 0u);
-
 MtObject* cCaptrophyRelationData::MyDTI::newInstance() const {
     return new (16u) cCaptrophyRelationData;
 }
@@ -87,10 +80,6 @@ MtObject* cCaptrophyRelationData::MyDTI::newInstance() const {
 const MtDTI& cCaptrophyRewardData::getDTI() const {
     return cCaptrophyRewardData::DTI;
 }
-
-inline cCaptrophyRewardData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cCaptrophyRewardData::MyDTI cCaptrophyRewardData::DTI("cCaptrophyRewardData", &::cUIObject::DTI, 24ul, 0u, 0u);
 
 MtObject* cCaptrophyRewardData::MyDTI::newInstance() const {
     return new (16u) cCaptrophyRewardData;
@@ -101,7 +90,6 @@ const MtDTI& uGUICaplinkTopMenu::getDTI() const {
 }
 
 uGUICaplinkTopMenu::~uGUICaplinkTopMenu() {
-    // Approximate from the ELF
     if (mpGUIRes == nullptr) {
         return;
     }
@@ -134,7 +122,6 @@ __attribute__((weak)) void uGUICaplinkTopMenu::setup() {
 }
 
 void uGUICaplinkTopMenu::kill() {
-    // Approximate from the ELF
     if (mpGUISystemMsg != nullptr) {
         mpGUISystemMsg->kill();
         mpGUISystemMsg = nullptr;
@@ -180,7 +167,6 @@ void uGUICaplinkTopMenu::move() {
 }
 
 void uGUICaplinkTopMenu::updatePtr() {
-    // Approximate from the ELF
     if (mpGUISystemMsg != nullptr) {
         if (!mpGUISystemMsg->isEnable()) {
             mpGUISystemMsg = nullptr;
@@ -229,14 +215,13 @@ void uGUICaplinkTopMenu::updatePtr() {
 }
 
 void uGUICaplinkTopMenu::setChatInfo(s32 id_type, MT_CTSTR id) {
-    // Approximate from the ELF
     mChatIdType = static_cast<s8>(static_cast<unsigned char>(id_type));
     if (id != nullptr) {
         if (id != (&mChatId.mStr[0])) {
             size_t t0 = strlen(id);
             mChatId.mLength = (static_cast<int>(t0) <= 32) ? static_cast<unsigned int>(t0) : 32u;
             if (((static_cast<int>(t0) <= 32) ? static_cast<unsigned int>(t0) : 32u) != 0) {
-                memcpy(static_cast<void*>(&mChatId.mStr[0]), static_cast<const void*>(id), static_cast<size_t>((static_cast<int>(t0) <= 32) ? static_cast<unsigned int>(t0) : 32u));
+                memcpy(static_cast<void*>(&mChatId.mStr[0]), static_cast<const void*>(id), (static_cast<int>(t0) <= 32) ? static_cast<unsigned int>(t0) : 32u);
                 mChatId.mStr[(static_cast<int>(t0) <= 32) ? static_cast<unsigned int>(t0) : 32u] = 0;
             } else {
                 mChatId.mStr[0] = 0;
@@ -249,13 +234,13 @@ void uGUICaplinkTopMenu::setChatInfo(s32 id_type, MT_CTSTR id) {
 }
 
 cCaptrophyData* uGUICaplinkTopMenu::getCaptrophyData(s32 id) {
-    // Approximate from the ELF
     if (mCaptrophyData.mLength != 0) {
         u32 i = 0;
         do {
-            if (mCaptrophyData.getBuffer()[static_cast<int>(i)] != nullptr) {
-                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mCaptrophyData.getBuffer()[static_cast<int>(i)]) + 792)) == static_cast<unsigned int>(id)) {
-                    return static_cast<cCaptrophyData*>(mCaptrophyData.getBuffer()[static_cast<int>(i)]);
+            cCaptrophyData* pData = static_cast<cCaptrophyData*>(mCaptrophyData.getBuffer()[static_cast<int>(i)]);
+            if (pData != nullptr) {
+                if (pData->mId == id) {
+                    return pData;
                 }
             }
             i += 1u;
@@ -264,13 +249,52 @@ cCaptrophyData* uGUICaplinkTopMenu::getCaptrophyData(s32 id) {
     return nullptr;
 }
 
-__attribute__((weak)) cCaptrophyContentData* uGUICaplinkTopMenu::getCaptrophyContentData(MT_CTSTR content_id) {
-    DDON_STUB("uGUICaplinkTopMenu::getCaptrophyContentData")
-    return nullptr;
+cCaptrophyContentData* uGUICaplinkTopMenu::getCaptrophyContentData(MT_CTSTR content_id) {
+    MtObject* v2_8;
+    if (content_id == nullptr) {
+        v2_8 = nullptr;
+    } else {
+        u32 v0_9 = mCaptrophyContentData.mLength;
+        if (v0_9 == 0) {
+            v2_8 = nullptr;
+        } else {
+            MtObject* * v0_8 = mCaptrophyContentData.getBuffer();
+            for (unsigned int i0_3 = 0;;) {
+                cCaptrophyContentData* pData = static_cast<cCaptrophyContentData*>(v0_8[static_cast<int>(i0_3)]);
+                if (pData != nullptr) {
+                    if (content_id == (&pData->mContentId.mStr[0])) {
+                        v2_8 = pData;
+                        break;
+                    } else {
+                        if (strcmp(&pData->mContentId.mStr[0], content_id) == 0) {
+                            v2_8 = pData;
+                            break;
+                        }
+                    }
+                }
+                if ((i0_3 + 1u) < v0_9) {
+                    i0_3 += 1u;
+                } else {
+                    v2_8 = nullptr;
+                    break;
+                }
+            }
+        }
+    }
+    return static_cast<cCaptrophyContentData*>(v2_8);
 }
 
-__attribute__((weak)) cCaptrophyRelationData* uGUICaplinkTopMenu::getCaptrophyRelationData(MT_CTSTR content_id, s32 id) {
-    DDON_STUB("uGUICaplinkTopMenu::getCaptrophyRelationData")
+cCaptrophyRelationData* uGUICaplinkTopMenu::getCaptrophyRelationData(MT_CTSTR content_id, s32 id) {
+    cCaptrophyContentData* pContent = getCaptrophyContentData(content_id);
+    if (pContent != nullptr) {
+        MtTypedArray<cCaptrophyRelationData>& list = pContent->mTrophy;
+        for (u32 i = 0; i < list.length(); i++) {
+            cCaptrophyRelationData* pList = list[i];
+            if (pList != nullptr && pList->mTrophy.mId == id) {
+                return pList;
+            }
+        }
+    }
     return nullptr;
 }
 
@@ -290,15 +314,15 @@ __attribute__((weak)) void uGUICaplinkTopMenu::setupCaptrophyRelationInfo() {
 }
 
 void uGUICaplinkTopMenu::getCaptrophyCompleteNum(u32& out_num, u32& out_total) {
-    // Approximate from the ELF
     out_num = 0;
     out_total = 0;
     if (mCaptrophyData.mLength != 0) {
         u32 i = 0;
         do {
-            if (mCaptrophyData.getBuffer()[static_cast<int>(i)] != nullptr) {
+            const cCaptrophyData* pTrophy = static_cast<const cCaptrophyData*>(mCaptrophyData.getBuffer()[static_cast<int>(i)]);
+            if (pTrophy != nullptr) {
                 out_total = (out_total) + 1u;
-                if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mCaptrophyData.getBuffer()[static_cast<int>(i)]) + 797)) == 1) {
+                if (pTrophy->mComplete == 1) {
                     out_num = (out_num) + 1u;
                 }
             }
@@ -308,7 +332,6 @@ void uGUICaplinkTopMenu::getCaptrophyCompleteNum(u32& out_num, u32& out_total) {
 }
 
 void uGUICaplinkTopMenu::getCaptrophyCompleteNum(const cCaptrophyContentData* pContent, u32& out_num, u32& out_total, u32& out_receive) {
-    // Approximate from the ELF
     out_num = 0;
     out_total = 0;
     out_receive = 0;
@@ -320,12 +343,13 @@ void uGUICaplinkTopMenu::getCaptrophyCompleteNum(const cCaptrophyContentData* pC
     }
     u32 i = 0;
     do {
-        if (pContent->mTrophy.mpArray[i] != nullptr) {
+        const cCaptrophyRelationData* pTrophy = static_cast<const cCaptrophyRelationData*>(pContent->mTrophy.mpArray[i]);
+        if (pTrophy != nullptr) {
             out_total = (out_total) + 1u;
-            if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(pContent->mTrophy.mpArray[i]) + 805)) == 1) {
+            if (pTrophy->mTrophy.mComplete == 1) {
                 out_num = (out_num) + 1u;
             }
-            if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(pContent->mTrophy.mpArray[i]) + 806)) == 1) {
+            if (pTrophy->mTrophy.mReceive == 1) {
                 out_receive = (out_receive) + 1u;
             }
         }
@@ -385,17 +409,46 @@ void uGUICaplinkTopMenu::updateExit() {
     end();
 }
 
-__attribute__((weak)) void uGUICaplinkTopMenu::setupList() {
-    DDON_STUB("uGUICaplinkTopMenu::setupList")
-    /* stub */
+void uGUICaplinkTopMenu::setupList() {
+    cGUIObjMessage* t0 = mMain.mList[0].mpObjMsg;
+    setObjectMessage(static_cast<cGUIObject*>(t0), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 5u), 0u, false);
+    cGUIObjMessage* t1 = mMain.mList[1].mpObjMsg;
+    setObjectMessage(static_cast<cGUIObject*>(t1), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 1u), 0u, false);
+    cGUIObjMessage* t2 = mMain.mList[2].mpObjMsg;
+    setObjectMessage(static_cast<cGUIObject*>(t2), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 2u), 0u, false);
+    cGUIObjMessage* t3 = mMain.mList[3].mpObjMsg;
+    setObjectMessage(static_cast<cGUIObject*>(t3), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 3u), 0u, false);
+    cGUIObjMessage* t4 = mMain.mList[4].mpObjMsg;
+    setObjectMessage(static_cast<cGUIObject*>(t4), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 4u), 0u, false);
+    cGUIObjMessage* t5 = mMain.mList[5].mpObjMsg;
+    setObjectMessage(static_cast<cGUIObject*>(t5), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 0u), 0u, false);
+    if (mpListCtrl != nullptr) {
+        mMain.mCursor.setCtrlPos(mpListCtrl->getCurrentPos(), true);
+    } else {
+        mMain.mCursor.setCtrlPos(0, true);
+    }
+    if (mMain.mCursor.mpInstance != nullptr) {
+        mMain.mCursor.mpInstance->setVisible(true);
+    }
+    createProf(&(sCaplinkManager::mpInstance)->mMyProfile.mUniqueId.mStr[0], 0u);
+    mMain.mGuide.setDispBit(1u);
 }
 
-__attribute__((weak)) void uGUICaplinkTopMenu::adjustListCursor() {
-    DDON_STUB("uGUICaplinkTopMenu::adjustListCursor")
-    /* stub */
+void uGUICaplinkTopMenu::adjustListCursor() {
+    const u32 select = mpListCtrl != nullptr ? mpListCtrl->getCurrentPos() : 0;
+    mMain.mCursor.setCtrlPos(select, false);
+    for (u32 i = 0; i < MENU_NUM; i++) {
+        stListItem& list = mMain.mList[i];
+        const bool isFocus = i == select;
+        const u32 seq_id = isFocus ? 4 : 1;
+        setSequenceId(list.mpInstAnim, seq_id, false);
+    }
+    const bool isFocus = select == MENU_TROPHY;
+    const MtColor color(isFocus ? 0xFF64AABC : 0xFF508C9E);
+    setMessageColor(mMain.mList[MENU_TROPHY].mpObjMsg, color);
 }
 
-__attribute__((weak)) void uGUICaplinkTopMenu::createProf(MT_CTSTR unique_id, u32 mode) {
+void uGUICaplinkTopMenu::createProf(MT_CTSTR unique_id, u32 mode) {
     if (unique_id == nullptr) {
         return;
     }
@@ -421,7 +474,7 @@ __attribute__((weak)) void uGUICaplinkTopMenu::createProf(MT_CTSTR unique_id, u3
         getBasePointerPriority() - *reinterpret_cast<const u32*>(reinterpret_cast<const u8*>(static_cast<const uGUIBase*>(this)) + 0x6a0);
 }
 
-__attribute__((weak)) void uGUICaplinkTopMenu::setupFriend() {
+void uGUICaplinkTopMenu::setupFriend() {
     if (mpGUICaplinkFriendList != nullptr) {
         mpGUICaplinkFriendList->kill();
         mpGUICaplinkFriendList = nullptr;
@@ -450,7 +503,7 @@ __attribute__((weak)) void uGUICaplinkTopMenu::setupFriend() {
     }
 }
 
-__attribute__((weak)) void uGUICaplinkTopMenu::setupTalk() {
+void uGUICaplinkTopMenu::setupTalk() {
     if (mpGUICaplinkTalk != nullptr) {
         mpGUICaplinkTalk->kill();
         mpGUICaplinkTalk = nullptr;
@@ -501,7 +554,7 @@ __attribute__((weak)) void uGUICaplinkTopMenu::setupTalk() {
     }
 }
 
-__attribute__((weak)) void uGUICaplinkTopMenu::setupChat() {
+void uGUICaplinkTopMenu::setupChat() {
     if (mpGUICaplinkChat != nullptr) {
         mpGUICaplinkChat->kill();
         mpGUICaplinkChat = nullptr;
@@ -529,7 +582,7 @@ __attribute__((weak)) void uGUICaplinkTopMenu::setupChat() {
     }
 }
 
-__attribute__((weak)) void uGUICaplinkTopMenu::setupSearch() {
+void uGUICaplinkTopMenu::setupSearch() {
     if (mpGUICaplinkFriendList != nullptr) {
         mpGUICaplinkFriendList->kill();
         mpGUICaplinkFriendList = nullptr;
@@ -559,12 +612,27 @@ __attribute__((weak)) void uGUICaplinkTopMenu::setupSearch() {
     }
 }
 
-__attribute__((weak)) void uGUICaplinkTopMenu::updateTrophy() {
-    DDON_STUB("uGUICaplinkTopMenu::updateTrophy")
-    /* stub */
+void uGUICaplinkTopMenu::updateTrophy() {
+    if (mpGUICaplinkTrophyTop != nullptr) {
+        if (mpGUICaplinkTrophyTop->mResult != uGUIBase::RESULT_EXIT) {
+            return;
+        }
+        mpGUICaplinkTrophyTop->exitGUI();
+    }
+    mpGUICaplinkTrophyTop = nullptr;
+    static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(this);
+    u32 flow_id = FLOW_LIST;
+    if (mContentId.length() != 0) {
+        if (mContentId.compare(sCaplinkManager::getInstance()->getContentId()) == 0) {
+            flow_id = FLOW_TROPHY_LIST;
+        } else {
+            flow_id = FLOW_TROPHY_GET;
+        }
+    }
+    setFlowId(flow_id, true);
 }
 
-__attribute__((weak)) void uGUICaplinkTopMenu::eventDecide() {
+void uGUICaplinkTopMenu::eventDecide() {
     if (mFlowId != 2) {
         return;
     }
@@ -660,6 +728,26 @@ __attribute__((weak)) MtObject* uGUICaplinkTopMenu::MyDTI::newInstance() const {
     DDON_STUB("uGUICaplinkTopMenu::MyDTI::newInstance")
     return nullptr;
 }
+
+inline uGUICaplinkTopMenu::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUICaplinkTopMenu::MyDTI uGUICaplinkTopMenu::DTI("uGUICaplinkTopMenu", &::uGUIBase::DTI, 3488ul, 0u, 0u);
+
+inline cCaptrophyData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cCaptrophyData::MyDTI cCaptrophyData::DTI("cCaptrophyData", &::cUIObject::DTI, 800ul, 0u, 0u);
+
+inline cCaptrophyRewardData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cCaptrophyRewardData::MyDTI cCaptrophyRewardData::DTI("cCaptrophyRewardData", &::cUIObject::DTI, 24ul, 0u, 0u);
+
+inline cCaptrophyRelationData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cCaptrophyRelationData::MyDTI cCaptrophyRelationData::DTI("cCaptrophyRelationData", &::cUIObject::DTI, 840ul, 0u, 0u);
+
+inline cCaptrophyContentData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cCaptrophyContentData::MyDTI cCaptrophyContentData::DTI("cCaptrophyContentData", &::cUIObject::DTI, 608ul, 0u, 0u);
 
 template MtTypedArray<cCaptrophyContentData>::~MtTypedArray();
 

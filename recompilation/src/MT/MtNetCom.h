@@ -661,3 +661,13 @@ inline MtNetCom::CEntitlementPS4::CEntitlementPS4() {
 
 inline MtNetCom::IRichPresence::Handler::Handler() {
 }
+
+inline MtNetCom::IPartyPS4::PartyMemberInfo::PartyMemberInfo() {
+    // unproven
+    clear();
+}
+
+inline void MtNetCom::IPartyPS4::PartyMemberInfo::clear() {
+    mUniqueId.clear();
+    mMemberId = 0;
+}

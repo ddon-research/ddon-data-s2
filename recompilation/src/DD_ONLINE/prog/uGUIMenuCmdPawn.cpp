@@ -3,6 +3,7 @@
 #include <_pthread.h>
 #include <stdlib.h>
 #include <string.h>
+#include <system_error>
 #include "uGUIMenuCmdPawn.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -19,6 +20,9 @@
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cSystem.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -90,23 +94,80 @@ void uGUIMenuCmdPawn::updateExit() {
     end();
 }
 
-__attribute__((weak)) void uGUIMenuCmdPawn::moveInput() {
-    DDON_STUB("uGUIMenuCmdPawn::moveInput")
-    /* stub */
+void uGUIMenuCmdPawn::moveInput() {
+    if (static_cast<sGUIExt*>(sGUI::getInstance())->mSCM.mRno0 == 2) {
+        return;
+    }
+    mCloseBtn.execute();
+    if ((this->cUnit::mRno & 254u) <= 1u) {
+        mScrollList.executeCtrl();
+        if (mpCtrlVLCtgr != nullptr) {
+            mpCtrlVLCtgr->execute();
+        }
+        if (mpCtrl != nullptr) {
+            mpCtrl->execute();
+        }
+    }
 }
 
-__attribute__((weak)) void uGUIMenuCmdPawn::moveEvent() {
-    DDON_STUB("uGUIMenuCmdPawn::moveEvent")
-    /* stub */
+void uGUIMenuCmdPawn::moveEvent() {
+    if (mScrollList.moveEvent()) {
+        setScrollPos();
+        switch (getInputEvent()) {
+        case 14:
+            switch (this->cUnit::mRno0) {
+            case FLOWSUB_CTGR:
+                evCtgrDecide();
+            case FLOWSUB_MSG:
+                evDecide();
+                break;
+            }
+            break;
+        case 13:
+            if (this->cUnit::mRno0 == FLOWSUB_CTGR) {
+                evCtgrDecide();
+            }
+            break;
+        }
+        return;
+    }
+    switch (getInputEvent()) {
+    case INPUTEVENT_MSG_CANCEL:
+        evCancel();
+        break;
+    case INPUTEVENT_END:
+        evEnd();
+        break;
+    case INPUTEVENT_CTGR_MOVE:
+        evCtgrMove();
+        break;
+    case INPUTEVENT_CTGR_CLICK:
+        evCancel();
+        evCtgrMove();
+        break;
+    case INPUTEVENT_CTGR_DECIDE:
+        evCtgrDecide();
+        break;
+    case INPUTEVENT_MSG_DECIDE:
+        evDecide();
+        break;
+    }
 }
 
 void uGUIMenuCmdPawn::evEnd() {
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIMenuCmdPawn::updateExit);
 }
 
-__attribute__((weak)) void uGUIMenuCmdPawn::evDecide() {
-    DDON_STUB("uGUIMenuCmdPawn::evDecide")
-    /* stub */
+void uGUIMenuCmdPawn::evDecide() {
+    s32 sPosCtgr = mpCtrlVLCtgr != nullptr ? mpCtrlVLCtgr->getCurrentPos() : 0;
+    s32 sPosMsg = mScrollList.getCurrentPos();
+    u32 uOrderId = static_cast<sGUIExt*>(sGUI::getInstance())->getPawnOrderOrderId(sPosCtgr, sPosMsg);
+    if (uOrderId == 0xFFFFFFFFu) {
+        return;
+    }
+    sAIPawnSys::getInstance()->reqPawnOrder(uOrderId);
+    sChat::getInstance()->addMessage(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgPawnOrderMessage(sPosCtgr, sPosMsg), 20, nullptr, true, nullptr, nullptr, 0, 0, 0, 0, nullptr, nullptr, nullptr, 0);
+    updateDisp();
 }
 
 u32 uGUIMenuCmdPawn::evCtrlEnd(cControl::Message* msg) {
@@ -154,9 +215,31 @@ __attribute__((weak)) void uGUIMenuCmdPawn::updateDisp() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIMenuCmdPawn::initScrollList() {
-    DDON_STUB("uGUIMenuCmdPawn::initScrollList")
-    /* stub */
+void uGUIMenuCmdPawn::initScrollList() {
+    mScrollList.clearInfo();
+    cGUIInstance* pInstScrollBar = getInstance(0x1e, false);
+    cGUIInstance* pInstNullScroll = getInstance(0x1d, false);
+    cGUIObject* pObjWheelArea = getObjectFromId(0x1c, 3);
+    mScrollList.mpOwner = this;
+    mScrollList.mpSetupFunc = static_cast<cScrollList::SetupFunc>(&uGUIMenuCmdPawn::updateScrollListDisp);
+    mScrollList.mpHideFunc = static_cast<cScrollList::HideFunc>(&uGUIMenuCmdPawn::updateScrollListHide);
+    mScrollList.cScrollCtrl::setup(this, pInstScrollBar, pInstNullScroll, pObjWheelArea);
+    if (pInstScrollBar != nullptr) {
+        pInstScrollBar->setVisible(false);
+    }
+    for (u32 idx = 0; idx < MSGLISTVISIBLE_NUM; ++idx) {
+        mScrollDispList[idx].mpInstBase = static_cast<cGUIInstNull*>(mpInstListMsg[idx]);
+        mScrollDispList[idx].mpInstMouseCollision = mpInstListMsgAnm[idx];
+        mScrollDispList[idx].mpObjMouseCollision = getObjectFromId(mpInstListMsgAnm[idx], 4);
+        mScrollDispList[idx].setFocusInstance(static_cast<cGUIInstAnimation*>(mpInstListMsgAnm[idx]), 1000005, 1000006, 5, 7);
+        mScrollList.addItem(&mScrollDispList[idx]);
+    }
+    mScrollList.setAutoDispPointer(true);
+    const f32 fCsrLW = getVariableInitParamS32FromId(8);
+    const f32 fCsrH = getVariableInitParamS32FromId(7);
+    const f32 fDistCursorMsg = getVariableInitParamS32FromId(4);
+    const MtFloat2 Rect(fCsrLW, fCsrH);
+    mScrollList.setupCursor(getInstance(0x82, false), Rect, fDistCursorMsg);
 }
 
 __attribute__((weak)) void uGUIMenuCmdPawn::updateScrollList() {
@@ -169,8 +252,12 @@ __attribute__((weak)) void uGUIMenuCmdPawn::updateScrollListDisp(uGUIBase::cScro
     /* stub */
 }
 
-__attribute__((weak)) void uGUIMenuCmdPawn::updateScrollListHide(uGUIBase::cScrollListItemBase* pDispItem) {
+void uGUIMenuCmdPawn::updateScrollListHide(uGUIBase::cScrollListItemBase* pDispItem) {
 }
+
+inline uGUIMenuCmdPawn::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIMenuCmdPawn::MyDTI uGUIMenuCmdPawn::DTI("uGUIMenuCmdPawn", &::uGUIBase::DTI, 0x1FF0ul, 0u, 0u);
 
 MtObject* uGUIMenuCmdPawn::MyDTI::newInstance() const {
     return new (16u) uGUIMenuCmdPawn;

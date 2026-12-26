@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "nNetworkSessionDriver.h"
 #include "../MT/MtDTI.h"
 #include "../MT/MtNetDevice.h"
@@ -13,6 +14,7 @@
 #include "nNetworkDatabase.h"
 #include "nNetworkMatch.h"
 #include "nNetworkMember.h"
+#include "nNetworkRemoteCalls.h"
 #include "nNetworkSession.h"
 #include "nNetworkTagChecker.h"
 #include "nNetworkUtil.h"
@@ -23,6 +25,28 @@
 
 const MtDTI& nNetwork::SessionDriver::getDTI() const {
     return nNetwork::SessionDriver::DTI;
+}
+
+nNetwork::SessionDriver::SessionDriver() : mBinaryPtr(mBinary) {
+    mpDriver = nullptr;
+    mState = 0;
+    mDrop = false;
+    mFinal = false;
+    mCanHost = true;
+    mCanHostOld = true;
+    mCoreSeq = 0;
+    mSelfSeq = 0;
+    mJoinNumMax = 8;
+    mPrivateNumMax = 4;
+    mSearchNumMax = 8;
+    mSearchOption = 0;
+    memset(&mKeyList, 0, sizeof(mKeyList));
+    memset(&mBinary, 0, sizeof(mBinary));
+    memset(&mKeyFilterList, 0, sizeof(mKeyFilterList));
+    memset(&mJoinInfo, 0, sizeof(mJoinInfo));
+    mKeyListPtr.init(mKeyList);
+    mKeyFilterListPtr.init(mKeyFilterList);
+    mJoinInfoPtr.init(mJoinInfo);
 }
 
 nNetwork::SessionDriver::~SessionDriver() {
@@ -38,9 +62,27 @@ MtUI* nNetwork::SessionDriver::createUI(MtProperty& prop) {
     return this->::MtObject::createUI(prop);
 }
 
-__attribute__((weak)) void nNetwork::SessionDriver::move() {
-    DDON_STUB("nNetwork::SessionDriver::move")
-    /* stub */
+void nNetwork::SessionDriver::move() {
+    if (mpDriver != nullptr) {
+        if (mCanHost != mCanHostOld) {
+            mpDriver->canHost(mCanHost);
+            mCanHostOld = mCanHost;
+        }
+        mpDriver->move();
+    }
+    if (mState == Session::STATE_FINAL) {
+        if (mFinalTime != 0) {
+            if (mFinalTime <= MtNetTime::mInstance.getTotalTime() && mFinalCount <= 0) {
+                mpDriver->reqFinalize(&mCoreSeq);
+                mFinalTime = 0;
+                mFinal = true;
+            }
+            --mFinalCount;
+        }
+        if (mpParent->mpConnect->tryFinal() && mFinalTime == 0 && !mFinal && !mDrop) {
+            mpParent->removeDriver();
+        }
+    }
 }
 
 void nNetwork::SessionDriver::setup(nNetwork::Session* parent) {
@@ -60,9 +102,24 @@ void nNetwork::SessionDriver::removeDriver() {
     mState = 0;
 }
 
-__attribute__((weak)) bool nNetwork::SessionDriver::tryFinal() {
-    DDON_STUB("nNetwork::SessionDriver::tryFinal")
-    return {};
+bool nNetwork::SessionDriver::tryFinal() {
+    if (mpDriver == nullptr) {
+        return false;
+    }
+    if (mState == 6) {
+        return false;
+    }
+    mFinalTime = MtNetTime::mInstance.getTotalTime();
+    mFinalCount = 0;
+    if (mpParent->mpDatabase->mSessionInfo.mSlotNum.mTotalUse >= 2) {
+        nNetwork::RpcNetSystem_Leave rpc;
+        mpParent->sendMessage(192, rpc);
+        mFinalTime += 200;
+        mFinalCount = 10;
+    }
+    mpParent->mpDatabase->mAttribute &= ~1u;
+    mState = 6;
+    return true;
 }
 
 bool nNetwork::SessionDriver::tryAbort() {
@@ -75,7 +132,7 @@ bool nNetwork::SessionDriver::tryAbort() {
     return false;
 }
 
-__attribute__((weak)) void nNetwork::SessionDriver::onNtcDestruct() {
+void nNetwork::SessionDriver::onNtcDestruct() {
 }
 
 void nNetwork::SessionDriver::onNtcFinalize() {
@@ -83,7 +140,6 @@ void nNetwork::SessionDriver::onNtcFinalize() {
 }
 
 void nNetwork::SessionDriver::onNtcDrop(MtNetError* err) {
-    // Approximate from the ELF
     mDrop = true;
     mFinal = false;
     mFinalTime = 0;
@@ -235,7 +291,6 @@ void nNetwork::SessionDriver::onAnsLockSucceed(u32 req_seq, bool is_lock) {
 }
 
 void nNetwork::SessionDriver::onAnsLockFail(u32 req_seq, MtNetError* err) {
-    // Approximate from the ELF
     if (static_cast<unsigned int>(mState - 9) <= 1) {
         mState = 2;
     }
@@ -258,7 +313,6 @@ void nNetwork::SessionDriver::onAnsStart(u32 req_seq) {
 }
 
 void nNetwork::SessionDriver::onAnsEnd(u32 req_seq) {
-    // Approximate from the ELF
     mpParent->mpDatabase->mAttribute = mpParent->mpDatabase->mAttribute & 0xFFFFFFFBu;
     if (mState == 8) {
         mState = 2;
@@ -277,4 +331,6 @@ nNetwork::SessionDriver::MyDTI nNetwork::SessionDriver::DTI("nNetwork::SessionDr
 MtObject* nNetwork::SessionDriver::MyDTI::newInstance() const {
     return new (16u) ::nNetwork::SessionDriver;
 }
+
+template void nNetwork::Receiver<nNetwork::SessionDriver>::receive(int, const void*, unsigned int);
 

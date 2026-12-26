@@ -47,12 +47,15 @@ void cpFsmItem::setOwner(MtObject* pOwner) {
     mpModel = static_cast<uDDOModel*>(pOwner);
 }
 
-__attribute__((weak)) void cpFsmItem::setup() {
-    DDON_STUB("cpFsmItem::setup")
-    /* stub */
+void cpFsmItem::setup() {
+    this->cpComponent::setup();
+    if (mpModel == nullptr) {
+        return;
+    }
+    mpModel->after.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpFsmItem::after, "");
 }
 
-__attribute__((weak)) void cpFsmItem::move() {
+void cpFsmItem::move() {
 }
 
 void cpFsmItem::kill() {
@@ -80,7 +83,6 @@ void cpFsmItem::updatePtr() {
 }
 
 void cpFsmItem::after() {
-    // Approximate from the ELF
     if (mpItem != nullptr) {
         const MtDTI& t0 = mpItem->getDTI();
         MT_CTSTR v0_1 = uWeapon::DTI.mName;
@@ -107,7 +109,6 @@ void cpFsmItem::createProperty(MtPropertyList& s) {
 }
 
 uWeapon* cpFsmItem::getFsmItem() {
-    // Approximate from the ELF
     uDDOModel* v2_0;
     if (mpItem == nullptr) {
         v2_0 = nullptr;
@@ -134,7 +135,6 @@ uWeapon* cpFsmItem::getFsmItem() {
 }
 
 void cpFsmItem::setFsmItem(u16 item) {
-    // Approximate from the ELF
     if (mpModel == nullptr) {
         return;
     }
@@ -174,7 +174,6 @@ void cpFsmItem::setItemMotion(u16 motion) {
 }
 
 void cpFsmItem::setDispItem(bool disp) {
-    // Approximate from the ELF
     if (mpItem == nullptr) {
         return;
     }

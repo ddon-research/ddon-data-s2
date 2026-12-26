@@ -15,7 +15,6 @@ nShlBase::cShlFuwaMove::~cShlFuwaMove() {
 }
 
 void nShlBase::cShlFuwaMove::update(f32 deltaTime) {
-    // Approximate from the ELF
     f32 t0 = mInitPeriod.x;
     f32 t1 = mInitScale.x;
     f32 t2 = mInitRandom.x;
@@ -187,7 +186,7 @@ void* nShlBase::cShlStickContextInfo::operator new(size_t sz, u32 align) {
     return ::nShlBase::cShlStickContextInfo::getAllocator()->memAlloc(sz, align, ::nShlBase::cShlStickContextInfo::DTI.getID());
 }
 
-__attribute__((weak)) void nShlBase::cShlStickContextInfo::operator delete(void* p_addr) {
+void nShlBase::cShlStickContextInfo::operator delete(void* p_addr) {
     ::nShlBase::cShlStickContextInfo::getAllocator()->memFree(p_addr);
 }
 

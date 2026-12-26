@@ -49,7 +49,7 @@ void rObjCollision::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mpAttackParam", reinterpret_cast<MtObject* *>(&mpAttackParam), 0u, 0u);
 }
 
-__attribute__((weak)) bool rObjCollision::load(MtStream& in) {
+bool rObjCollision::load(MtStream& in) {
     if (mpCollIndex != nullptr) {
         mpCollIndex->release();
         mpCollIndex = nullptr;

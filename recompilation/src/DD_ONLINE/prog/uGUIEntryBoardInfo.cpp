@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIEntryBoardInfo.h"
 #include "Protocol/PacketData/EntryBoard.h"
 #include "../../MT/MtAllocator.h"
@@ -25,7 +26,10 @@
 #include "../../XFramework/cResource.h"
 #include "nCharacterData.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nNet.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -43,13 +47,22 @@
 #define DDON_STUB(name)
 #endif
 
+namespace {
+static const u32 SEQ_LIST[2][3] = {
+    {1, 4, 5},
+    {1000002, 1000005, 1000006},
+};
+}
+
 const MtDTI& uGUIEntryBoardInfo::getDTI() const {
     return uGUIEntryBoardInfo::DTI;
 }
 
 uGUIEntryBoardInfo::~uGUIEntryBoardInfo() {
-    DDON_STUB("uGUIEntryBoardInfo::~uGUIEntryBoardInfo")
-    /* stub */
+    if (mpGUIRes != nullptr) {
+        mpGUIRes->release();
+        mpGUIRes = nullptr;
+    }
 }
 
 bool uGUIEntryBoardInfo::loadResource() {
@@ -74,46 +87,18 @@ void uGUIEntryBoardInfo::kill() {
 }
 
 bool uGUIEntryBoardInfo::setProc(uGUIEntryBoardInfo::PR proc, bool force) {
-    // Approximate from the ELF
-    if (mProc == proc) {
-        if (!force) {
-            return false;
-        }
+    if (mProc == proc && !force) {
+        return false;
     }
     mProc = proc;
     if (proc == PR_SELECT) {
-        if (mpVCtrl != nullptr) {
-            u32 v0_4 = mDataArray.size();
-            if (v0_4 != 0) {
-                s32 v0_5 = mpVCtrl->getCurrentPos();
-                MtObject* * v0_2 = mDataArray.getBuffer();
-                for (unsigned int i0_3 = 0;;) {
-                    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_2[static_cast<int>(i0_3)]) + 1048) = static_cast<unsigned int>(i0_3 == static_cast<unsigned int>(v0_5));
-                    if (v0_4 != (i0_3 + 1u)) {
-                        i0_3 += 1u;
-                    } else {
-                        break;
-                    }
-                }
-            }
-        }
-    } else {
-        if (proc == PR_VIEW) {
-            u32 v2_0 = mDataArray.size();
-            if (v2_0 != 0) {
-                MtObject* * v2_1 = mDataArray.getBuffer();
-                for (unsigned int i2_2 = 0;;) {
-                    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v2_1[static_cast<int>(i2_2)]) + 1048) = 0;
-                    if ((i2_2 + 1u) < v2_0) {
-                        i2_2 += 1u;
-                    } else {
-                        break;
-                    }
-                }
-            }
+        evAdjustCursor();
+    } else if (proc == PR_VIEW) {
+        for (u32 i = 0; i < mDataArray.size(); i++) {
+            mDataArray[i]->mCursorState = CURSOR_UNFOCUS;
         }
     }
-    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIEntryBoardInfo::updateInit);
+    setNextFunc<uGUIEntryBoardInfo>(&uGUIEntryBoardInfo::updateInit);
     return true;
 }
 
@@ -127,7 +112,7 @@ __attribute__((weak)) void uGUIEntryBoardInfo::updatePartyMember() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIEntryBoardInfo::updatePtr() {
+void uGUIEntryBoardInfo::updatePtr() {
 }
 
 __attribute__((weak)) void uGUIEntryBoardInfo::updateInit() {
@@ -187,14 +172,100 @@ __attribute__((weak)) void uGUIEntryBoardInfo::changeDispList(u8 index, uGUIEntr
     /* stub */
 }
 
-__attribute__((weak)) void uGUIEntryBoardInfo::moveInput() {
-    DDON_STUB("uGUIEntryBoardInfo::moveInput")
-    /* stub */
+void uGUIEntryBoardInfo::moveInput() {
+    // Approximate from the ELF
+    mReqChangeWindow = false;
+    if (mReqCancel) {
+        if (mProc == PR_SELECT) {
+            setInputEvent(67u);
+        }
+        mReqCancel = false;
+    }
+    if (mIsExecuteCtrl) {
+        if (mProc != PR_POPUP) {
+            if (static_cast<unsigned int>(mProc) <= 1) {
+                if (mpVCtrl != nullptr) {
+                    if (mpButtonCtrl != nullptr) {
+                        mpVCtrl->execute();
+                        mpButtonCtrl->execute();
+                    }
+                }
+            }
+            return;
+        } else {
+            nMenu::MENU_RET t0 = sMenu::getInstance()->mMenuSubMenu.moveSubMenu();
+            if (static_cast<unsigned int>(t0 - 2) <= 1) {
+                setWindowActive(true);
+                if (mProc == PR_SELECT) {
+                    return;
+                } else {
+                    mProc = PR_SELECT;
+                    if (mpVCtrl != nullptr) {
+                        u32 v0_5 = mDataArray.size();
+                        if (v0_5 != 0) {
+                            s32 v0_1 = mpVCtrl->getCurrentPos();
+                            MtObject* * v0_2 = mDataArray.getBuffer();
+                            for (unsigned int i0_3 = 0;;) {
+                                *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_2[static_cast<int>(i0_3)]) + 1048) = static_cast<unsigned int>(v0_1 == static_cast<int>(i0_3));
+                                if (v0_5 != (i0_3 + 1u)) {
+                                    i0_3 += 1u;
+                                } else {
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+            } else {
+                if (t0 != nMenu::MENU_RET_SUCCESS) {
+                    return;
+                } else {
+                    setWindowActive(true);
+                    if (mProc == PR_SELECT) {
+                        return;
+                    } else {
+                        mProc = PR_SELECT;
+                        if (mpVCtrl != nullptr) {
+                            u32 v2_5 = mDataArray.size();
+                            if (v2_5 != 0) {
+                                s32 v2_1 = mpVCtrl->getCurrentPos();
+                                MtObject* * v2_2 = mDataArray.getBuffer();
+                                for (unsigned int i2_3 = 0;;) {
+                                    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v2_2[static_cast<int>(i2_3)]) + 1048) = static_cast<unsigned int>(v2_1 == static_cast<int>(i2_3));
+                                    if (v2_5 != (i2_3 + 1u)) {
+                                        i2_3 += 1u;
+                                    } else {
+                                        break;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    } else {
+        return;
+    }
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIEntryBoardInfo::updateInit);
 }
 
-__attribute__((weak)) void uGUIEntryBoardInfo::moveEvent() {
-    DDON_STUB("uGUIEntryBoardInfo::moveEvent")
-    /* stub */
+void uGUIEntryBoardInfo::moveEvent() {
+    switch (getInputEvent()) {
+    case INPUTEVENT_DECIDE:
+        evAdjustCursor();
+        evDecide();
+        break;
+    case INPUTEVENT_CANCEL:
+        evCancel();
+        break;
+    case INPUTEVENT_ADJUST_CURSOR:
+        evAdjustCursor();
+        break;
+    case INPUTEVENT_CHANGE_WINDOW:
+        evChangeWindow();
+        break;
+    }
 }
 
 u32 uGUIEntryBoardInfo::evCtrlClick(cControl::Message* msg) {
@@ -282,7 +353,7 @@ inline uGUIEntryBoardInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 
 uGUIEntryBoardInfo::MyDTI uGUIEntryBoardInfo::DTI("uGUIEntryBoardInfo", &::uGUIsMenuBase::DTI, 3424ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIEntryBoardInfo::MyDTI::newInstance() const {
+MtObject* uGUIEntryBoardInfo::MyDTI::newInstance() const {
     return new (16u) uGUIEntryBoardInfo;
 }
 
@@ -294,9 +365,8 @@ inline uGUIEntryBoardInfo::cData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, s
 
 uGUIEntryBoardInfo::cData::MyDTI uGUIEntryBoardInfo::cData::DTI("uGUIEntryBoardInfo::cData", &::MtObject::DTI, 1064ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIEntryBoardInfo::cData::MyDTI::newInstance() const {
-    DDON_STUB("uGUIEntryBoardInfo::cData::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIEntryBoardInfo::cData::MyDTI::newInstance() const {
+    return new (16u) uGUIEntryBoardInfo::cData;
 }
 
 template MtTypedArray<uGUIEntryBoardInfo::cData>::~MtTypedArray();

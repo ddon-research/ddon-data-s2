@@ -108,6 +108,16 @@ inline void* uGUILoading::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../XFramework/cGUIInstance.h"
 
+inline void uGUILoading::changeUVSize() {
+    MtVector4 v4UV;
+    if (sGUI::getInstance()->getPlatform() == 2) {
+        v4UV = MtVector4(0.0f, 0.0f, 1024.0f, 720.0f);
+    } else {
+        v4UV = MtVector4(0.0f, 0.0f, 2048.0f, 1440.0f);
+    }
+    mpObjTexRefBack->setTextureRect(v4UV);
+}
+
 inline MtAllocator* uGUILoading::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUILoading::DTI);
 }

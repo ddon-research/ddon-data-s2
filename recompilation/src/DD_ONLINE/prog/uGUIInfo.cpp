@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIInfo.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -17,7 +18,10 @@
 #include "cNetSessionManager.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nNet.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -43,8 +47,13 @@ void* uGUIInfo::operator new(size_t sz, u32 align) {
     return uGUIInfo::getAllocator()->memAlloc(sz, align, uGUIInfo::DTI.getID());
 }
 
-__attribute__((noinline)) uGUIInfo::~uGUIInfo() {
-    // Approximate from the ELF
+uGUIInfo::uGUIInfo() : uGUIBase(0u, false), mpGUIRes(nullptr), mInfoResult(INFO_RESULT_NONE), mFlowId(FLOW_NONE), mSubFlowId(ANNOUNCE_NONE), mpButtonCtrl(nullptr), mpMouseCtrl(nullptr), mScrollCounter(0.0f), mIsAnalyzeAnnounce(true), mIsTouchSingle(false) {
+    orBaseF(BASEF_HUD);
+    setEndType(ENDTYPE_EXIT);
+    setArcTag(rArchiveListArray::convTagId("uGUIInfo"), 0, false);
+}
+
+uGUIInfo::~uGUIInfo() {
     if (mpGUIRes != nullptr) {
         mpGUIRes->release();
         mpGUIRes = nullptr;
@@ -75,13 +84,16 @@ void uGUIInfo::move() {
     this->uGUIBase::move();
 }
 
-__attribute__((weak)) void uGUIInfo::beginAnnounce(u32 flag, MT_CTSTR msg, MT_CTSTR pAnalyzerMsg0, MT_CTSTR pAnalyzerMsg1, bool isAnalyze) {
-    DDON_STUB("uGUIInfo::beginAnnounce")
-    /* stub */
+void uGUIInfo::beginAnnounce(u32 flag, MT_CTSTR msg, MT_CTSTR pAnalyzerMsg0, MT_CTSTR pAnalyzerMsg1, bool isAnalyze) {
+    mMsg = msg;
+    mAnalyzerMsg[0] = pAnalyzerMsg0;
+    mAnalyzerMsg[1] = pAnalyzerMsg1;
+    mIsAnalyzeAnnounce = isAnalyze;
+    mMain.mFlag = flag;
+    setFlowId(FLOW_ANNOUNCE);
 }
 
 bool uGUIInfo::isEnableAnnounce() {
-    // Approximate from the ELF
     if (mFlowId != 0) {
         if (mFlowId == 1) {
             if (mSubFlowId != 0) {
@@ -103,7 +115,7 @@ __attribute__((weak)) u32 uGUIInfo::setFlagList(uGUIInfo::stList* pList) {
     return {};
 }
 
-__attribute__((weak)) void uGUIInfo::updateMove() {
+void uGUIInfo::updateMove() {
     if (mFlowId == FLOW_SINGLE || mFlowId == FLOW_LIST) {
         checkListUpdate();
     }
@@ -136,9 +148,116 @@ __attribute__((weak)) void uGUIInfo::updateMove() {
     }
 }
 
-__attribute__((weak)) void uGUIInfo::setFlowId(u32 flow_id) {
-    DDON_STUB("uGUIInfo::setFlowId")
-    /* stub */
+void uGUIInfo::setFlowId(u32 flow_id) {
+    mFlowId = flow_id;
+    if (mpButtonCtrl != nullptr) {
+        mpButtonCtrl->mCtrlF = mpButtonCtrl->mCtrlF | 8u;
+    }
+    if (mList.mListCtrl.getCtrl() != nullptr) {
+        mList.mListCtrl.getCtrl()->mCtrlF = mList.mListCtrl.getCtrl()->mCtrlF | 8u;
+    }
+    if (mpMouseCtrl != nullptr) {
+        mpMouseCtrl->setFocus(false);
+    }
+    u32 v3_0;
+    if (mList.mListCtrl.mpOwner == nullptr) {
+        v3_0 = 10;
+    } else {
+        v3_0 = mList.mListCtrl.mpOwner->getBasePointerPriority();
+    }
+    mList.mListCtrl.mIsAutoDispPointer = false;
+    mList.mListCtrl.mPointerPrio = v3_0;
+    mInfoResult = 0;
+    mIsTouchSingle = false;
+    switch (mFlowId) {
+        case 0:
+        {
+            unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFF7FFu;
+            if ((t0 & 18439u) == 18434) {
+                callbackChangeVisibleTrueToFalse();
+                return;
+            } else {
+                return;
+            }
+            break;
+        }
+        case 1:
+        {
+            unsigned int t1 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t1 & 0xFFFFF7FFu;
+            if ((t1 & 18439u) != 18434) {
+                goto region_ac28a2;
+            } else {
+                callbackChangeVisibleTrueToFalse();
+                goto region_ac28a2;
+            }
+            break;
+        }
+        case 2:
+        {
+            unsigned int t2 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t2 | 2048u;
+            if ((t2 & 18439u) != 18434) {
+                goto region_ac28e1;
+            } else {
+                if (((t2 | 2048u) & 18439u) == 18434) {
+                    goto region_ac28e1;
+                } else {
+                    callbackChangeVisibleTrueToFalse();
+                    goto region_ac28e1;
+                }
+            }
+            break;
+        }
+        case 3:
+        {
+            unsigned int t3 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t3 | 2048u;
+            if ((t3 & 18439u) == 18434) {
+                if (((t3 | 2048u) & 18439u) != 18434) {
+                    callbackChangeVisibleTrueToFalse();
+                }
+            }
+            break;
+        }
+        default:
+        {
+            return;
+        }
+    }
+    setWindowActive(true);
+    if (mpButtonCtrl != nullptr) {
+        mpButtonCtrl->mCtrlF = mpButtonCtrl->mCtrlF & 0xFFFFFFF7u;
+    }
+    if (mList.mListCtrl.getCtrl() != nullptr) {
+        mList.mListCtrl.getCtrl()->mCtrlF = mList.mListCtrl.getCtrl()->mCtrlF & 0xFFFFFFF7u;
+    }
+    if (mpMouseCtrl != nullptr) {
+        mpMouseCtrl->setFocus(true);
+    }
+    u32 v8_0;
+    if (mList.mListCtrl.mpOwner == nullptr) {
+        v8_0 = 10;
+    } else {
+        v8_0 = mList.mListCtrl.mpOwner->getBasePointerPriority();
+    }
+    mList.mListCtrl.mIsAutoDispPointer = true;
+    mList.mListCtrl.mPointerPrio = v8_0;
+    static_cast<sGUIExt*>(sGUI::getInstance())->clearInfomation(false);
+    initList();
+    mList.mListCtrl.setListPos(false);
+    return;
+    region_ac28e1:;
+    if (mpMouseCtrl != nullptr) {
+        mpMouseCtrl->setFocus(true);
+    }
+    uGUIInfo::setFlagList(&mList);
+    createList();
+    initSingle();
+    return;
+    region_ac28a2:;
+    initAnnounce();
 }
 
 void uGUIInfo::moveInput() {
@@ -160,7 +279,6 @@ void uGUIInfo::moveInput() {
 }
 
 void uGUIInfo::moveEvent() {
-    // Approximate from the ELF
     mInfoResult = 0;
     const u32 input_event = getInputEvent();
     bool t0 = mList.mListCtrl.moveEvent();
@@ -220,23 +338,73 @@ __attribute__((weak)) void uGUIInfo::initAnnounce() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIInfo::updateAnnounce() {
-    DDON_STUB("uGUIInfo::updateAnnounce")
-    /* stub */
+void uGUIInfo::updateAnnounce() {
+    const f32 delta_time = getDeltaTime();
+    switch (mSubFlowId) {
+    case ANNOUNCE_IN:
+        setDraw(true);
+        if (mSlideCtrl.update(delta_time)) {
+            cGUIUtility::setPosX(mMain.mpInstNull, mSlideCtrl.getPos());
+        } else {
+            mSubFlowId = ANNOUNCE_WAIT;
+        }
+        break;
+    case ANNOUNCE_WAIT:
+        if (!mMain.mTextSlider.update(delta_time)) {
+            mSlideCtrl.start(800.0f, 12.0f);
+            mSubFlowId = ANNOUNCE_OUT;
+        }
+        break;
+    case ANNOUNCE_OUT:
+        if (mSlideCtrl.update(delta_time)) {
+            cGUIUtility::setPosX(mMain.mpInstNull, mSlideCtrl.getPos());
+        } else {
+            setDraw(false);
+            mMsg = static_cast<MT_CTSTR>(nullptr);
+            mSubFlowId = ANNOUNCE_NONE;
+            setFlowId(FLOW_NONE);
+        }
+        break;
+    }
 }
 
-__attribute__((weak)) void uGUIInfo::checkListUpdate() {
-    DDON_STUB("uGUIInfo::checkListUpdate")
-    /* stub */
+void uGUIInfo::checkListUpdate() {
+    u32 flagTemp[stList::LIST_MAX];
+    u32 IDTemp[stList::LIST_MAX];
+    memcpy(flagTemp, mList.mFlag, sizeof(flagTemp));
+    memcpy(IDTemp, mList.mID, sizeof(IDTemp));
+    createFlagList();
+    for (u32 i = 0; i < stList::LIST_MAX; ++i) {
+        if (mList.mFlag[i] != flagTemp[i] || mList.mID[i] != IDTemp[i]) {
+            createList();
+            if (mList.mListCtrl.getInfoNum() > 0) {
+                setFlowId(mFlowId);
+            } else {
+                eventCancel();
+                endInfoWindow();
+            }
+            break;
+        }
+    }
 }
 
-__attribute__((weak)) void uGUIInfo::createList() {
-    DDON_STUB("uGUIInfo::createList")
-    /* stub */
+void uGUIInfo::createList() {
+    mList.mListCtrl.clearInfo();
+    for (u32 i = 0; i < uGUIInfo::stList::LIST_MAX; ++i) {
+        if (mList.mFlag[i] == 0xFFFFFFFFu) {
+            break;
+        }
+        const u32 current = mList.mListCtrl.length();
+        uGUIInfo::cListInfo& info = mList.mListInfo[current];
+        info.mFlag = mList.mFlag[i];
+        info.mID = mList.mID[i];
+        info.mTopPos = current * mList.mListDist;
+        info.mBottomPos = info.mTopPos + mList.mListDist;
+        mList.mListCtrl.addInfo(&info);
+    }
 }
 
 void uGUIInfo::initSingle() {
-    // Approximate from the ELF
     setPlayingFlow(getFlow(3u), true);
     play(0.0f);
     if (mMain.mpInstNull != nullptr) {
@@ -274,9 +442,20 @@ __attribute__((weak)) void uGUIInfo::setupListMessage(cGUIObjMessage* pObj, u32 
     /* stub */
 }
 
-__attribute__((weak)) void uGUIInfo::initList() {
-    DDON_STUB("uGUIInfo::initList")
-    /* stub */
+void uGUIInfo::initList() {
+    setPlayingFlow(getFlow(5u), true);
+    play(0.0f);
+    setInstanceVisible(static_cast<cGUIInstance*>(mMain.mpInstAnimBtn), false);
+    setInstanceVisible(static_cast<cGUIInstance*>(mList.mpInstAnimSmallIcon), static_cast<sGUIExt*>(sGUI::getInstance())->mMouse.mIsMouseMode);
+    s32 t0 = getVariableInitParamS32FromId(8u);
+    mList.mListCtrl.setupList(static_cast<float>(t0), static_cast<float>(static_cast<int>(mList.mListDist * ((static_cast<int>(mList.mListCtrl.length()) <= 6) ? mList.mListCtrl.length() : 6u))), 0.0f, static_cast<float>(static_cast<int>(mList.mListDist * ((static_cast<int>(mList.mListCtrl.length()) <= 6) ? mList.mListCtrl.length() : 6u))), 0, 0.0f, true);
+    if (mList.mListCtrl.length() == 0) {
+        return;
+    }
+    if (mMain.mpInstAnimWindow == nullptr) {
+        return;
+    }
+    mMain.mpInstAnimWindow->setCurrentFrame(static_cast<float>(mList.mListCtrl.length() - 1u), true);
 }
 
 void uGUIInfo::setupListItem(uGUIBase::cScrollListItemBase* pItemBase, uGUIBase::cScrollListInfoBase* pInfoBase, u32 index) {
@@ -290,12 +469,9 @@ void uGUIInfo::setupListItem(uGUIBase::cScrollListItemBase* pItemBase, uGUIBase:
     setInstanceVisible(static_cast<cGUIInstance*>(pItem->mpInstNull), true);
     if (pItem->mpInstNull != nullptr) {
         pItem->mpInstNull->setPositionY(mList.mListBasePos + static_cast<float>(index * mList.mListDist));
-        cListInfo* pInfo = static_cast<cListInfo*>(pInfoBase);
-        setupListMessage(pItem->mpObjMsg, pInfo->mFlag, pInfo->mID);
-    } else {
-        cListInfo* pInfo = static_cast<cListInfo*>(pInfoBase);
-        setupListMessage(pItem->mpObjMsg, pInfo->mFlag, pInfo->mID);
     }
+    cListInfo* pInfo = static_cast<cListInfo*>(pInfoBase);
+    setupListMessage(pItem->mpObjMsg, pInfo->mFlag, pInfo->mID);
 }
 
 void uGUIInfo::hideListItem(uGUIBase::cScrollListItemBase* pItemBase) {
@@ -342,9 +518,8 @@ inline uGUIInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 i
 
 uGUIInfo::MyDTI uGUIInfo::DTI("uGUIInfo", &::uGUIBase::DTI, 7264ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIInfo::MyDTI::newInstance() const {
-    DDON_STUB("uGUIInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIInfo;
 }
 
 const MtDTI& uGUIInfo::cListItem::getDTI() const {
@@ -359,11 +534,6 @@ MtObject* uGUIInfo::cListItem::MyDTI::newInstance() const {
     return new (16u) uGUIInfo::cListItem;
 }
 
-uGUIInfo::stList::stList() {
-    DDON_STUB("uGUIInfo::stList::stList")
-    /* stub */
-}
-
 const MtDTI& uGUIInfo::cListInfo::getDTI() const {
     return uGUIInfo::cListInfo::DTI;
 }
@@ -372,8 +542,7 @@ inline uGUIInfo::cListInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 
 uGUIInfo::cListInfo::MyDTI uGUIInfo::cListInfo::DTI("uGUIInfo::cListInfo", &::uGUIBase::cScrollListInfoBase::DTI, 48ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIInfo::cListInfo::MyDTI::newInstance() const {
-    DDON_STUB("uGUIInfo::cListInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIInfo::cListInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIInfo::cListInfo;
 }
 

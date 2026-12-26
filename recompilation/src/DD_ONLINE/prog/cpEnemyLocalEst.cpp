@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cpEnemyLocalEst.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -11,6 +12,9 @@
 #include "cpEnemyMaterial.h"
 #include "cpEnemySound.h"
 #include "cpStatusChange.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rEnemyLocalEst.h"
 #include "uDDOModel.h"
 #include "uEnemy.h"
@@ -73,8 +77,8 @@ void cpEnemyLocalEst::checkStatusPartsNo(uDDOModel* pDDoModel, bool setUp) {
                         cEnemyLocalEstTable* t1 = mpEnemyLocalEstTableRes->getData(i3_3);
                         if (t1 != nullptr) {
                             if (t1->mStatus == 10) {
-                                if (!(!t1->mCheckBit && (((static_cast<unsigned long>(pDDoModel->mPartsDisp[t1->mBitNo >> 5]) >> static_cast<unsigned long>(t1->mBitNo & 31u)) & 1ul) == 0))) {
-                                    if ((!t1->mCheckBit || (((static_cast<unsigned long>(pDDoModel->mPartsDisp[t1->mBitNo >> 5]) >> static_cast<unsigned long>(t1->mBitNo & 31u)) & 1ul) == 0)) == false) {
+                                if (!(!t1->mCheckBit && (((pDDoModel->mPartsDisp[t1->mBitNo >> 5] >> (t1->mBitNo & 31u)) & 1u) == 0))) {
+                                    if ((!t1->mCheckBit || (((pDDoModel->mPartsDisp[t1->mBitNo >> 5] >> (t1->mBitNo & 31u)) & 1u) == 0)) == false) {
                                         setPlay(t1, false);
                                     }
                                 } else {
@@ -94,8 +98,8 @@ void cpEnemyLocalEst::checkStatusPartsNo(uDDOModel* pDDoModel, bool setUp) {
                         if (t0 != nullptr) {
                             if (!t0->mSetUpOff) {
                                 if (t0->mStatus == 10) {
-                                    if (!(!t0->mCheckBit && (((static_cast<unsigned long>(pDDoModel->mPartsDisp[t0->mBitNo >> 5]) >> static_cast<unsigned long>(t0->mBitNo & 31u)) & 1ul) == 0))) {
-                                        if ((!t0->mCheckBit || (((static_cast<unsigned long>(pDDoModel->mPartsDisp[t0->mBitNo >> 5]) >> static_cast<unsigned long>(t0->mBitNo & 31u)) & 1ul) == 0)) == false) {
+                                    if (!(!t0->mCheckBit && (((pDDoModel->mPartsDisp[t0->mBitNo >> 5] >> (t0->mBitNo & 31u)) & 1u) == 0))) {
+                                        if ((!t0->mCheckBit || (((pDDoModel->mPartsDisp[t0->mBitNo >> 5] >> (t0->mBitNo & 31u)) & 1u) == 0)) == false) {
                                             setPlay(t0, true);
                                         }
                                     } else {

@@ -21,6 +21,8 @@ class cSetInfoOmRange;
 class cSetInfoOmTreasureBox;
 class cShopGoods;
 class cStorageDataEdit;
+namespace nCollision { class cCollisionNode; }
+namespace nCollision { class cCollisionNodeObject; }
 namespace nCollision { class cObjectBase; }
 namespace nZone { class ShapeInfoAABB; }
 namespace nZone { class ShapeInfoArea; }
@@ -41,6 +43,7 @@ class sInputManager;
 
 // Declarations
 class MtDataWriter;
+class MtREDataWriter;
 
 // Type aliases from DWARF
 using MT_CHAR = char;
@@ -75,6 +78,8 @@ class MtDataWriter
     friend class cSetInfoOmTreasureBox;
     friend class cShopGoods;
     friend class cStorageDataEdit;
+    friend class nCollision::cCollisionNode;
+    friend class nCollision::cCollisionNodeObject;
     friend class nCollision::cObjectBase;
     friend class nZone::ShapeInfoAABB;
     friend class nZone::ShapeInfoArea;
@@ -165,6 +170,24 @@ protected:
     static const s32 FRAME_MAX = 64;
 };
 
+class MtREDataWriter : public MtDataWriter
+{
+public:
+    MtREDataWriter(MtStream& out, u32 bufsiz, u32 labelsiz);
+    virtual ~MtREDataWriter();
+    virtual void writeU16(u16 n);  // vtable slot 2
+    virtual void writeU32(u32 n);  // vtable slot 3
+    virtual void writeU64(u64 n);  // vtable slot 4
+    virtual void writeS16(s16 n);  // vtable slot 5
+    virtual void writeS32(s32 n);  // vtable slot 6
+    virtual void writeS64(s64 n);  // vtable slot 7
+    virtual void writeF32(f32 n);  // vtable slot 8
+    virtual void writeF64(f64 _n);  // vtable slot 9
+    virtual void writeFormat(const void* ptr, MT_CTSTR format, u32 count);  // vtable slot 13
+protected:
+    virtual void setU32(u32 bufofs, u32 n);  // vtable slot 20
+};
+
 inline bool MtDataWriter::isWritable() const {
     return mStream.isWritable();
 }
@@ -173,7 +196,7 @@ inline void MtDataWriter::writeU8(u8 n) {
     if (mSeekPt >= mBufsiz) {
         flush();
     }
-    mBuffer[mSeekPt] = n;
+    *(mBuffer + mSeekPt) = n;
     mSeekPt = mSeekPt + 1u;
 }
 

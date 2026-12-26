@@ -126,6 +126,27 @@ inline u32 cTalkMsgData::getDispPageNo() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "rMsgSet.h"
+
+inline u32 cTalkMsgData::getTalkNpcId(u32 Idx) {
+    if (mpMsgSetData != nullptr && mpMsgData != nullptr) {
+        rMsgSet::cMsgGroup* pGrpData = mpMsgSetData->getGroupData(Idx);
+        if (pGrpData != nullptr) {
+            return pGrpData->getNpcId();
+        }
+    }
+    return 0;
+}
+
+inline void cTalkMsgData::initData(rGUIMessage* pMsgData, rMsgSet* pMsgSetData) {
+    setMsgData(pMsgData);
+    setMsgSetData(pMsgSetData);
+}
+
+inline cVoiceReqTbl::cVoiceReqTbl() {
+    mpRequest = nullptr;
+    mNpcId = 0;
+}
 
 inline MtAllocator* cTalkMsgData::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cTalkMsgData::DTI);

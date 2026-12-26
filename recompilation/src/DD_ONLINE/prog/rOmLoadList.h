@@ -164,9 +164,16 @@ inline void* rOmLoadList::operator new(size_t sz, void* p_addr) {
 inline rOmLoadList::rOmLoadList() {
 }
 
+inline rOmLoadList::~rOmLoadList() {
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline void cOmLoadList::addOmList(cOmLoadList::cOmList* p) {
+    mOmList.add(p);
+}
 
 inline void cOmLoadList::operator delete[](void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cOmLoadList::DTI)->memFree(p_addr);
@@ -174,6 +181,11 @@ inline void cOmLoadList::operator delete[](void* p_addr) {
 
 inline void* cOmLoadList::operator new[](size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cOmLoadList::DTI)->memAlloc(sz, align, ::cOmLoadList::DTI.::MtDTI::getID());
+}
+
+inline bool cOmLoadList::cOmList::load(MtDataReader& r) {
+    mOmId = r.readU32();
+    return true;
 }
 
 inline void* cOmLoadList::operator new(size_t sz, u32 align) {

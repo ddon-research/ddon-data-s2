@@ -326,3 +326,267 @@ namespace nNetwork {
 inline void* nNetwork::Route::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
+
+// Included after the classes: the generic bodies below need these complete.
+#include "../MT/MtAllocator.h"
+#include "../MT/MtMemoryAllocator.h"
+
+#include <string.h>
+inline s32 nNetwork::Route::getMemberIndex() const {
+    return mMemberIndex;
+}
+
+inline u32 nNetwork::Route::getPeerElapse() const {
+    return mPeerRecvElapse < mPeerAckElapse ? mPeerAckElapse : mPeerRecvElapse;
+}
+
+inline u32 nNetwork::Route::getRecoveryTime() const {
+    return mRecoveryTime;
+}
+
+inline u32 nNetwork::Route::getRecvSequence() const {
+    return mRecvSequence;
+}
+
+inline u32 nNetwork::Route::getReqSession() const {
+    return mReqSession;
+}
+
+inline u32 nNetwork::Route::getRttQ3() const {
+    return mRtt.mRttQ3;
+}
+
+inline const MtNetUniqueId& nNetwork::Route::getUniqueId() const {
+    return mUniqueId;
+}
+
+inline f32 nNetwork::Route::getUtilization() const {
+    return mUtilization;
+}
+
+inline bool nNetwork::Route::isActive() const {
+    return mActive;
+}
+
+inline bool nNetwork::Route::isFatal() const {
+    return mFatal.mNo != 0;
+}
+
+inline void nNetwork::Route::lock() {
+    mCS.lock();
+}
+
+inline void nNetwork::Route::recRtt(u32 rtt) {
+    mRtt.record(rtt);
+}
+
+inline void nNetwork::Route::recSendLoss(f32 loss) {
+    // unproven
+    mSendLoss.record(loss);
+}
+
+inline void nNetwork::Route::resetPeerAckElapse() {
+    mPeerAckElapse = 0;
+}
+
+inline void nNetwork::Route::setBandwidth(u32 width) {
+    mBandwidth = width;
+}
+
+inline void nNetwork::Route::setConnectTime(MtNetTime::Total time) {
+    // unproven
+    mConnectTime = time;
+}
+
+inline void nNetwork::Route::setHealthCheckWait(s32 wait) {
+    // unproven
+    mHealthCheckWait = wait;
+}
+
+inline void nNetwork::Route::setInitConfig(const void* bin) {
+    memcpy(mInitConfig, bin, sizeof(mInitConfig));
+}
+
+inline void nNetwork::Route::setLinkstateWait(s32 wait) {
+    // unproven
+    mLinkStateWait = wait;
+}
+
+inline void nNetwork::Route::setRecvSequence(u32 seq) {
+    mRecvSequence = seq;
+}
+
+inline void nNetwork::Route::setSearchTime(MtNetTime::Total time) {
+    // unproven
+    mSearchTime = time;
+}
+
+inline void nNetwork::Route::setUtilization(f32 util) {
+    mUtilization = util;
+}
+
+inline void nNetwork::Route::unlock() {
+    mCS.unlock();
+}
+
+inline void nNetwork::Route::RTT::clear() {
+    // unproven
+    mRttQ1 = 256;
+    mRttQ2 = 256;
+    mRttQ3 = 256;
+    mRtt = 256;
+    mIqr = 0;
+    mCount = 0;
+    memset(mRttHistory, 0, sizeof(mRttHistory));
+    memset(mRttHistogram, 0, sizeof(mRttHistogram));
+}
+
+inline void nNetwork::Route::RTT::record(u32 rtt) {
+    // unproven
+    mRtt = (mRtt * 15 + rtt) / 16;
+    u32 index = mCount % RTT_NUM;
+    if (mRttHistory[index] != 0) {
+        mRttHistogram[mRttHistory[index] - 1]--;
+    }
+    u32 level = rtt / 32;
+    if (level > RTT_LEVEL) {
+        level = RTT_LEVEL;
+    }
+    if (level == 0) {
+        level = 1;
+    }
+    mRttHistory[index] = level;
+    mRttHistogram[level - 1]++;
+    mCount = mCount == 0xffffffff ? RTT_NUM : mCount + 1;
+}
+
+inline void nNetwork::Route::RTT::update() {
+    if (mCount < 16) {
+        mRttQ1 = mRtt;
+        mRttQ2 = mRtt;
+        mRttQ3 = mRtt;
+        mIqr = 0;
+        return;
+    }
+    const u32 num = (mCount <= RTT_NUM) ? mCount : RTT_NUM;
+    u32 q1 = num / 4;
+    u32 q2 = num / 2;
+    u32 q3 = q1 + q2;
+    u32 sum = 0;
+    u32 i = 0;
+    while (i < RTT_LEVEL) {
+        const u32 level = i++;
+        sum += mRttHistogram[level];
+        if (q1 < sum) {
+            mRttQ1 = level * 32 + 64;
+            q1 = num;
+        }
+        if (q2 < sum) {
+            mRttQ2 = level * 32 + 64;
+            q2 = num;
+        }
+        if (q3 < sum) {
+            mRttQ3 = level * 32 + 64;
+            q3 = num;
+        }
+    }
+    if (mRttQ1 >= 1025) {
+        mIqr = mRttQ3 - 1024;
+    } else {
+        mIqr = mRttQ3 - mRttQ1;
+    }
+}
+
+inline void nNetwork::Route::Rate::clear() {
+    // unproven
+    for (u32 i = 0; i < RECORD_NUM; i++) {
+        mRecord[i].clear();
+    }
+    mTotalLength = 0;
+    mTotalCount = 0;
+    mWait = 0;
+    mHead = 0;
+    mRate = 0;
+    mIval = 0;
+}
+
+inline void nNetwork::Route::Rate::record(u32 length) {
+    mTotalLength += length;
+    mTotalCount++;
+    Record& rec = mRecord[mHead];
+    rec.mTotal += length;
+    rec.mCount++;
+}
+
+inline void nNetwork::Route::Rate::update(u32 delta) {
+    mWait -= delta;
+    while (mWait < 0) {
+        mRate = mTotalLength * 4;
+        mIval = (mTotalCount != 0) ? RECORD_NUM * UPDATE_IVAL / mTotalCount : 0;
+        mHead = (mHead + 1) % RECORD_NUM;
+        mTotalLength -= mRecord[mHead].mTotal;
+        mTotalCount -= mRecord[mHead].mCount;
+        mRecord[mHead].clear();
+        mWait += UPDATE_IVAL;
+    }
+}
+
+inline void nNetwork::Route::Rate::Record::clear() {
+    // unproven
+    mCount = 0;
+    mTotal = 0;
+}
+
+inline void nNetwork::Route::RecvLoss::clear() {
+    memset(this, 0, sizeof(*this));
+}
+
+inline void nNetwork::Route::RecvLoss::record(u32 seq) {
+    mRecord[mHead].mStart = seq;
+    mRecord[mHead].mCount++;
+    mLast = seq;
+    mTotalCount++;
+    u32 start = mStart;
+    if (start == 0) {
+        start = mBase - 1;
+    }
+    if (mTotalCount >= 20 && start < mLast) {
+        mLoss = 1.0f - static_cast<f32>(mTotalCount) / static_cast<f32>(mLast - start);
+    } else {
+        mLoss = 0.0f;
+    }
+}
+
+inline void nNetwork::Route::RecvLoss::update() {
+    mHead = (mHead + 1) % RECORD_NUM;
+    mStart = mRecord[mHead].mStart;
+    mTotalCount -= mRecord[mHead].mCount;
+    mRecord[mHead].clear();
+}
+
+inline void nNetwork::Route::RecvLoss::Record::clear() {
+    // unproven
+    mStart = 0;
+    mCount = 0;
+}
+
+inline void nNetwork::Route::SendLoss::record(f32 loss) {
+    // unproven
+    mRecord[mHead++] = loss;
+    mHead &= 7;
+    mLoss = loss;
+}
+
+inline void nNetwork::Route::SendLoss::update() {
+    f32 loss = 1.0f;
+    for (u32 i = 0; i < RECORD_NUM; i++) {
+        if (mRecord[i] < loss) {
+            loss = mRecord[i];
+        }
+    }
+    mBase = loss;
+}
+
+inline void nNetwork::Route::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nNetwork::Route::DTI)->memFree(p_addr);
+}

@@ -32,6 +32,7 @@ using u32 = unsigned int;
 
 class cGUIPageList : public cUIObject
 {
+    friend class uGUIBase;
 public:
     enum FLAG
     {
@@ -119,9 +120,43 @@ inline void* cGUIPageList::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline s32 cGUIPageList::getItemIndex() const {
+    return this->mItemIndex;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline s32 cGUIPageList::getDispItemNum(s32 pageIndex) const {
+    s32 disp_item_num = 0;
+    if (pageIndex >= 0) {
+        const s32 item_num = getItemNum();
+        const s32 page_item_num = getPageItemNum();
+        if (item_num > 0 && page_item_num > 0) {
+            const s32 page_top_item_index = page_item_num * pageIndex;
+            disp_item_num = item_num - page_top_item_index;
+            if (disp_item_num <= 0) {
+                disp_item_num = 0;
+            } else if (disp_item_num > page_item_num) {
+                disp_item_num = page_item_num;
+            }
+        }
+    }
+    return disp_item_num;
+}
+
+inline bool cGUIPageList::isFlag(cGUIPageList::FLAG flag) const {
+    return (mFlags & (1u << flag)) != 0;
+}
+
+inline void cGUIPageList::setFlag(cGUIPageList::FLAG flag, bool isOn) {
+    if (isOn) {
+        this->mFlags |= 1u << flag;
+    } else {
+        this->mFlags &= ~(1u << flag);
+    }
+}
 
 inline void cGUIPageList::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cGUIPageList::DTI)->memFree(p_addr);

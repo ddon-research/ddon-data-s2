@@ -73,14 +73,12 @@ __attribute__((weak)) void cFSMCore::addFSMAction(MT_CTSTR toolName, MT_CTSTR na
     /* stub */
 }
 
-__attribute__((weak)) void cFSMCore::addFSMAction(MT_CTSTR name, const MtDTI* pOwner, const MtDTI* pParam, cFSMCore::PROCESS_FUNC updateFunc, cFSMCore::PROCESS_FUNC stateFunc) {
-    DDON_STUB("cFSMCore::addFSMAction")
-    /* stub */
+void cFSMCore::addFSMAction(MT_CTSTR name, const MtDTI* pOwner, const MtDTI* pParam, cFSMCore::PROCESS_FUNC updateFunc, cFSMCore::PROCESS_FUNC stateFunc) {
+    cAISvUserProcess::getInstance(nullptr)->addContainer(new (16) cAIFSMProcessContainer(name, pOwner, updateFunc, stateFunc, pParam, nullptr));
 }
 
-__attribute__((weak)) void cFSMCore::addFSMAction(MT_CTSTR name, const MtDTI* pOwner, const MtDTI* pParam, cFSMCore::PROCESS_FUNC updateFunc, cFSMCore::PROCESS_FUNC stateFunc, cFSMCore::PROCESS_FUNC exitFunc) {
-    DDON_STUB("cFSMCore::addFSMAction")
-    /* stub */
+void cFSMCore::addFSMAction(MT_CTSTR name, const MtDTI* pOwner, const MtDTI* pParam, cFSMCore::PROCESS_FUNC updateFunc, cFSMCore::PROCESS_FUNC stateFunc, cFSMCore::PROCESS_FUNC exitFunc) {
+    cAISvUserProcess::getInstance(nullptr)->addContainer(new (16) cAIFSMProcessContainer(name, pOwner, updateFunc, stateFunc, exitFunc, pParam, nullptr));
 }
 
 f32 cFSMCore::getCountState() {
@@ -119,8 +117,7 @@ inline cFSMCore::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 i
 
 cFSMCore::MyDTI cFSMCore::DTI("cFSMCore", &::cAIObject::DTI, 144ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cFSMCore::MyDTI::newInstance() const {
-    DDON_STUB("cFSMCore::MyDTI::newInstance")
-    return nullptr;
+MtObject* cFSMCore::MyDTI::newInstance() const {
+    return new (16u) cFSMCore;
 }
 

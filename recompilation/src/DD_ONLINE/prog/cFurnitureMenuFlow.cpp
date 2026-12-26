@@ -1,10 +1,10 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "cFurnitureMenuFlow.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtString.h"
 #include "cFurniture.h"
@@ -12,7 +12,10 @@
 #include "cUIObject.h"
 #include "../../XFramework/cUnit.h"
 #include "nFurnitureMenuFlow.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nGUIMyRoom.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rFurnitureItem.h"
 #include "../../XFramework/rGUIMessage.h"
 #include "../../XFramework/sCamera.h"
@@ -30,14 +33,11 @@ const MtDTI& cFurnitureMenuFlow::getDTI() const {
     return cFurnitureMenuFlow::DTI;
 }
 
-cFurnitureMenuFlow::cFurnitureMenuFlow() {
-    DDON_STUB("cFurnitureMenuFlow::cFurnitureMenuFlow")
-    /* stub */
+cFurnitureMenuFlow::cFurnitureMenuFlow() : mStateId(), mFurnitureGroups(nullptr), mFurnitureGroupNames(nullptr), mFurnitureLayouts(nullptr), mFurnitureLayoutNames(nullptr), mGUIMyRoom(nullptr), mGUIMyRoomPopup(nullptr), mPawnJobId(255), mPawnJobLevel(0), mPawnCraftLevel(0), mCameraNo(0xffffffff), mItemId(0xffffffff), mItemIdRequest(0xffffffff) {
 }
 
 cFurnitureMenuFlow::~cFurnitureMenuFlow() {
-    DDON_STUB("cFurnitureMenuFlow::~cFurnitureMenuFlow")
-    /* stub */
+    end();
 }
 
 void cFurnitureMenuFlow::updatePtr() {
@@ -60,7 +60,7 @@ __attribute__((weak)) void cFurnitureMenuFlow::start(cFurniture& furniture, rFur
     /* stub */
 }
 
-__attribute__((weak)) void cFurnitureMenuFlow::end() {
+void cFurnitureMenuFlow::end() {
     if (mGUIMyRoomPopup != nullptr) {
         mGUIMyRoomPopup->kill();
         mGUIMyRoomPopup = nullptr;
@@ -107,7 +107,7 @@ void cFurnitureMenuFlow::onListInputEventSelect(uGUIMyRoom& guiMyRoom, u32 itemI
     mCameraNo = mFurnitureGroupListItems.getCameraNo(itemIndex);
 }
 
-__attribute__((weak)) void cFurnitureMenuFlow::onListInputEventDecide(uGUIMyRoom& guiMyRoom, u32 itemIndex) {
+void cFurnitureMenuFlow::onListInputEventDecide(uGUIMyRoom& guiMyRoom, u32 itemIndex) {
     uGUIMyRoomPopup* const gui_my_room_popup = new (16u) uGUIMyRoomPopup();
     if (gui_my_room_popup == nullptr) {
         return;
@@ -148,17 +148,25 @@ void cFurnitureMenuFlow::onPopupListInputEventCancel(uGUIMyRoomPopup& guiMyRoomP
     mStateId = STATE_ID_MYROOM_POPUP_CANCEL;
 }
 
-__attribute__((weak)) void cFurnitureMenuFlow::moveStateMyRoomPopupLoad(uGUIMyRoomPopup& guiMyRoomPopup, uGUIMyRoom& guiMyRoom, cFurniture& furniture) {
-    DDON_STUB("cFurnitureMenuFlow::moveStateMyRoomPopupLoad")
-    /* stub */
+void cFurnitureMenuFlow::moveStateMyRoomPopupLoad(uGUIMyRoomPopup& guiMyRoomPopup, uGUIMyRoom& guiMyRoom, cFurniture& furniture) {
+    if (guiMyRoomPopup.isAttachedResource()) {
+        const u32 furniture_group_list_item_index = guiMyRoom.getItemIndex();
+        const MT_CTSTR furniture_group_name = mFurnitureGroupListItems.getItemString(furniture_group_list_item_index);
+        const u32 furniture_group_id = mFurnitureGroupListItems.getGroupId(furniture_group_list_item_index);
+        mFurnitureListItems.init(furniture_group_id, furniture, mFurnitureLayouts, mFurnitureLayoutNames);
+        guiMyRoomPopup.setTitle(furniture_group_name);
+        guiMyRoomPopup.setListItems(mFurnitureListItems);
+        guiMyRoomPopup.setInputEventHandler(this);
+        guiMyRoomPopup.show();
+        mStateId = STATE_ID_MYROOM_POPUP_INPUT;
+    }
 }
 
 inline cFurnitureMenuFlow::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cFurnitureMenuFlow::MyDTI cFurnitureMenuFlow::DTI("cFurnitureMenuFlow", &::cUIObject::DTI, 232ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cFurnitureMenuFlow::MyDTI::newInstance() const {
-    DDON_STUB("cFurnitureMenuFlow::MyDTI::newInstance")
-    return nullptr;
+MtObject* cFurnitureMenuFlow::MyDTI::newInstance() const {
+    return new (16u) cFurnitureMenuFlow;
 }
 

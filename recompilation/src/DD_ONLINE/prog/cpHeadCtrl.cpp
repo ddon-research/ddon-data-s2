@@ -29,7 +29,6 @@ void* cpHeadCtrl::operator new(size_t sz, u32 align) {
 }
 
 cpHeadCtrl::cpHeadCtrl() {
-    // Approximate from the ELF
     mTargetPos.pad_ = 0.0f;
     mTargetPos.x = MtVector3::Zero.x;
     mTargetPos.y = MtVector3::Zero.y;
@@ -55,8 +54,7 @@ cpHeadCtrl::cpHeadCtrl() {
     mEnable = false;
 }
 
-__attribute__((noinline)) cpHeadCtrl::~cpHeadCtrl() {
-    // Approximate from the ELF
+cpHeadCtrl::~cpHeadCtrl() {
     if (mCnsHeadCtrlArray.mLength != 0) {
         u32 v0_0 = mCnsHeadCtrlArray.mLength;
         unsigned int i0_3 = 0;
@@ -122,11 +120,10 @@ void cpHeadCtrl::setOwner(MtObject* pOwner) {
     mpModel = static_cast<uDDOModel*>(pOwner);
 }
 
-__attribute__((weak)) void cpHeadCtrl::setupComponentPtr() {
+void cpHeadCtrl::setupComponentPtr() {
 }
 
-__attribute__((weak)) void cpHeadCtrl::initHeadCtrl() {
-    // Approximate from the ELF
+void cpHeadCtrl::initHeadCtrl() {
     if (mpResource != nullptr) {
         if (mCnsHeadCtrlArray.mLength != 0) {
             u32 v0_0 = mCnsHeadCtrlArray.mLength;
@@ -219,9 +216,86 @@ __attribute__((weak)) void cpHeadCtrl::updateHeadCtrl() {
     /* stub */
 }
 
-__attribute__((weak)) void cpHeadCtrl::adjustYaw() {
-    DDON_STUB("cpHeadCtrl::adjustYaw")
-    /* stub */
+void cpHeadCtrl::adjustYaw() {
+    if (mpResource == nullptr) {
+        return;
+    }
+    if (mpModel == nullptr) {
+        return;
+    }
+    mAngleYOld = mAngleY;
+    MtMatrix PMat;
+    PMat = mpModel->getWorldMatrix(-1);
+    if (mpResource->mBaseJntNo != -1) {
+        uModel::Joint* pJnt = mpModel->getJointFromNo(mpResource->mBaseJntNo);
+        if (pJnt != nullptr) {
+            PMat.m[3] = pJnt->mWmat.m[3];
+        }
+    }
+    PMat.m[0].setLength(1.0f);
+    PMat.m[1].setLength(1.0f);
+    PMat.m[2].setLength(1.0f);
+    MtMatrix TgtMatA;
+    MtVector3 TgtDir = getTargetPos() - PMat.m[3];
+    MtVector3 TgtDirXZ = TgtDir;
+    TgtDirXZ.y = 0.0f;
+    if (TgtDir.lengthSq() < 0.01f) {
+        return;
+    }
+    nDDOMath::calcRotateVectorYZ(TgtMatA, MtVector3::AxisY, TgtDir);
+    MtMatrix LTgtMat;
+    LTgtMat = TgtMatA * PMat.inverseFast();
+    mTgtAngleY = nDDOMath::getAngleFromVector(MtVector3(LTgtMat.m[2]));
+    bool InRange = true;
+    if (mTgtAngleY < mAngleYMin || mTgtAngleY > mAngleYMax) {
+        InRange = false;
+        if (mAngleYDiff < 0.0f) {
+            mTgtAngleY = mAngleYMin;
+        } else {
+            mTgtAngleY = mAngleYMax;
+        }
+    }
+    f32 SafeRange = mpResource->mSafeRange.x - mpResource->mSafeRange.y;
+    f32 SafeRate = 1.0f;
+    if (SafeRange > 1.0f) {
+        f32 len = TgtDirXZ.length();
+        if (len < mpResource->mSafeRange.x) {
+            SafeRate = (len - mpResource->mSafeRange.y) / SafeRange;
+            if (len < mpResource->mSafeRange.y) {
+                SafeRate = 0.0f;
+            }
+        }
+    }
+    if (!mEnable) {
+        mTgtAngleY = 0.0f;
+    }
+    f32 SlowDownAngle = (mAngleYMax - mAngleYMin) * 0.5f;
+    f32 speed = mpResource->mBaseAngleSpeed * 0.017453294f * mAngleSpeedRate;
+    speed *= SafeRate;
+    if (mTgtAngleY > mAngleY) {
+        f32 dist = mAngleYMax - mAngleY;
+        if (dist < SlowDownAngle) {
+            speed = speed * dist / SlowDownAngle;
+        }
+        mAngleY += speed * mpModel->getDeltaTime();
+        mAngleY = mTgtAngleY <= mAngleY ? mTgtAngleY : mAngleY;
+        if (mAngleY >= mAngleYMax) {
+            mAngleY = mAngleYMax;
+        }
+    } else if (mTgtAngleY <= mAngleY) {
+        f32 dist = mAngleY - mAngleYMin;
+        if (dist < SlowDownAngle) {
+            speed = speed * dist / SlowDownAngle;
+        }
+        mAngleY -= speed * mpModel->getDeltaTime();
+        mAngleY = mAngleY <= mTgtAngleY ? mTgtAngleY : mAngleY;
+        if (mAngleY <= mAngleYMin) {
+            mAngleY = mAngleYMin;
+        }
+    }
+    if (InRange) {
+        mAngleYDiff = mAngleY - mAngleYOld;
+    }
 }
 
 __attribute__((weak)) void cpHeadCtrl::adjustPitch() {
@@ -250,7 +324,6 @@ inline cpHeadCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32
 cpHeadCtrl::MyDTI cpHeadCtrl::DTI("cpHeadCtrl", &::cpComponent::DTI, 208ul, 0u, 0u);
 
 MtObject* cpHeadCtrl::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cpHeadCtrl;
 }
 

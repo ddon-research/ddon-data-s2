@@ -18,12 +18,17 @@ class MtProperty;
 class MtPropertyList;
 class MtUI;
 class cContextInstance;
+class cFSMUnit;
+class cQuestUnitGroup;
 namespace nLayout { struct stLayoutID; }
 class sNpcManager;
+class sSetManager;
+class sTalkManager;
 class uControl;
 class uControlEnemy;
 class uControlNpc;
 class uDDOModel;
+class uStageRevivalPawn;
 
 // Declarations
 class sControlManager;
@@ -45,7 +50,12 @@ using uintptr = __uintptr_t;
 
 class sControlManager : public cSystem
 {
+    friend class cFSMUnit;
+    friend class cQuestUnitGroup;
     friend class sNpcManager;
+    friend class sSetManager;
+    friend class sTalkManager;
+    friend class uStageRevivalPawn;
 public:
     enum
     {
@@ -290,6 +300,31 @@ inline sControlManager::cDispPriorityData::cDispPriorityData() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../XFramework/sArea.h"
+#include "sAreaExt.h"
+#include "sContextManager.h"
+
+inline uControl* sControlManager::getUnitDirect(u32 index) {
+    return static_cast<uControl*>(this->mRefArray.getBuffer()[static_cast<s32>(index)]);
+}
+
+inline bool sControlManager::isMySelfCtrl(uControl* pCtrl) {
+    cContextInstance* pContext = pCtrl->getContextInst();
+    if (pContext == nullptr) {
+        return false;
+    }
+    bool isMySelf = false;
+    if (static_cast<sAreaExt*>(sArea::getInstance())->isLobby()) {
+        if (sContextManager::getInstance()->getContextMyPlayer() == pContext) {
+            isMySelf = true;
+        }
+    } else {
+        if (sGame::getInstance()->isMySelfCharacterId(cContextInterface::getPlCharacterId(pContext))) {
+            isMySelf = true;
+        }
+    }
+    return isMySelf;
+}
 
 inline MtAllocator* sControlManager::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::sControlManager::DTI);

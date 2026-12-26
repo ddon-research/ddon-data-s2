@@ -179,6 +179,22 @@ inline s32 cGUIFloorManager::cParam::getFloorGroupNo() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline s32 cGUIFloorManager::getFloorId() {
+    return mFloorId;
+}
+
+inline s32 cGUIFloorManager::getHitFloorGroupNo() {
+    return mHitGroupNo;
+}
+
+inline u32 cGUIFloorManager::getPartsLength() {
+    return mParamArray.length();
+}
+
+inline s32 cGUIFloorManager::cParam::getFloorBaseIdOfs() {
+    return mFloorBaseIdOfs;
+}
+
 inline MtAllocator* cGUIFloorManager::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cGUIFloorManager::DTI);
 }

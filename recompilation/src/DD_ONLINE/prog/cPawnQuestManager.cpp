@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "cPawnQuestManager.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -14,7 +15,10 @@
 #include "cQuestSvRequest.h"
 #include "cQuestSvRequestManager.h"
 #include "cQuestTask.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nQuest.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/sArea.h"
 #include "../../XFramework/sNetwork.h"
 #include "sNetworkExt.h"
@@ -35,8 +39,18 @@ u32 cPawnQuestManager::getQuestManagerType() const {
     return 10;
 }
 
-__attribute__((weak)) cPawnQuestManager::cPawnQuestInfo* cPawnQuestManager::getPawnQuestInfo(nQuest::SCHEDULE_ID scheduleId) const {
-    DDON_STUB("cPawnQuestManager::getPawnQuestInfo")
+cPawnQuestManager::cPawnQuestInfo* cPawnQuestManager::getPawnQuestInfo(nQuest::SCHEDULE_ID scheduleId) const {
+    const u32 num = mPawnQuestInfoList.length();
+    for (u32 i = 0; i < num; i++) {
+        cPawnQuestInfo* pInfo = mPawnQuestInfoList[i];
+        if (pInfo == nullptr) {
+            continue;
+        }
+        if (pInfo->getScheduleId() != scheduleId) {
+            continue;
+        }
+        return pInfo;
+    }
     return nullptr;
 }
 
@@ -54,7 +68,6 @@ __attribute__((weak)) void cPawnQuestManager::getQuestList() {
 }
 
 void cPawnQuestManager::release() {
-    // Approximate from the ELF
     this->cQuestManagerBase::release();
     if (mPawnQuestInfoList.mLength != 0) {
         u32 v0_0 = mPawnQuestInfoList.mLength;
@@ -93,14 +106,41 @@ __attribute__((weak)) void cPawnQuestManager::registTask(const LotQuestOrderList
     /* stub */
 }
 
-__attribute__((weak)) void cPawnQuestManager::requestOrderQuest(nQuest::SCHEDULE_ID scheduleId) {
-    DDON_STUB("cPawnQuestManager::requestOrderQuest")
-    /* stub */
+void cPawnQuestManager::requestOrderQuest(nQuest::SCHEDULE_ID scheduleId) {
+    cQuestSvReqQuestOrder* pQuestOrder = static_cast<cQuestSvReqQuestOrder*>(cQuestSvRequestManager::pushRequest(cQuestSvReqQuestOrder::DTI));
+    if (pQuestOrder != nullptr) {
+        pQuestOrder->setFromClass(this);
+        pQuestOrder->setFromClass(this);
+        pQuestOrder->setCallbackFunc(static_cast<cQuestSvRequest::PCallbackFunc>(&cPawnQuestManager::callbackOrder));
+        pQuestOrder->setScheduleId(scheduleId);
+    }
+    mIsReqOrderQuest = true;
 }
 
-__attribute__((weak)) void cPawnQuestManager::callbackOrder(u32 errorCode) {
-    DDON_STUB("cPawnQuestManager::callbackOrder")
-    /* stub */
+void cPawnQuestManager::callbackOrder(u32 errorCode) {
+    const bool isSucceeded = errorCode == 0;
+    mIsReqOrderQuest = false;
+    if (isSucceeded) {
+        switchTalk(-1);
+        QuestProcessStateVec* pProcessList = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getQuestProcessStateList();
+        if (pProcessList) {
+            const u32 listNum = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getLightQuestListRef().length();
+            for (u32 i = 0; i < listNum; i++) {
+                CDataLightQuestList* pNode = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getLightQuestListRef()[i];
+                if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getRequestQuestScheduleId() == pNode->m_Param.m_unQuestScheduleId) {
+                    cQuestTask* pTask = getQuestTask(nQuest::SCHEDULE_ID(pNode->m_Param.m_unQuestScheduleId));
+                    if (pTask) {
+                        const u32 processNum = pProcessList->length();
+                        for (u32 j = 0; j < processNum; j++) {
+                            CDataQuestProcessState* pProcess = pProcessList->at(j);
+                            pTask->addProcessState(pProcess);
+                        }
+                    }
+                }
+            }
+        }
+        sQuestManagerExt::getInstance()->notifyOrderPawnQuest();
+    }
 }
 
 cPawnQuestManager::cPawnQuestManager() : cQuestManagerBase("Pawn quest") {
@@ -109,7 +149,6 @@ cPawnQuestManager::cPawnQuestManager() : cQuestManagerBase("Pawn quest") {
 }
 
 cPawnQuestManager::~cPawnQuestManager() {
-    // Approximate from the ELF
     if (mPawnQuestInfoList.mLength != 0) {
         u32 v0_0 = mPawnQuestInfoList.mLength;
         unsigned int i0_3 = 0;

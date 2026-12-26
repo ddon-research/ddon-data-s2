@@ -11,9 +11,12 @@ cGameMoonAge::cGameMoonAge() {
     mReqOn = false;
 }
 
-__attribute__((weak)) void cGameMoonAge::updateGameMoonAge() {
-    DDON_STUB("cGameMoonAge::updateGameMoonAge")
-    /* stub */
+void cGameMoonAge::updateGameMoonAge() {
+    if (mReqOn) {
+        mGameMoonAge = mReqMoonAge;
+        mReqOn = false;
+    }
+    mGameMoonAge = mGameMoonAge % 30;
 }
 
 void cGameMoonAge::reqMoonAge(s32 age) {

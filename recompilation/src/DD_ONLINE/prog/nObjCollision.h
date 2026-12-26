@@ -232,6 +232,23 @@ namespace nObjCollision {
 }  // namespace nObjCollision
 
 namespace nObjCollision {
+    enum HIT_GROUP_ID
+    {
+        HIT_GROUP_PLAYER = 0,
+        HIT_GROUP_ENEMY = 1,
+        HIT_GROUP_BIG_ENEMY = 2,
+        HIT_GROUP_NPC = 3,
+        HIT_GROUP_OM = 4,
+        HIT_GROUP_TRAP_OM = 5,
+        HIT_GROUP_TARU_OM = 6,
+        HIT_GROUP_PL_KIBAKU = 7,
+        HIT_GROUP_EM_KIBAKU = 8,
+        HIT_GROUP_NUM = 9,
+        HIT_GROUP_NONE = 9999,
+    };
+}  // namespace nObjCollision
+
+namespace nObjCollision {
     enum HIT_INFO_TYPE
     {
         HIT_INFO_TYPE_NORMAL = 0,
@@ -535,10 +552,42 @@ namespace nObjCollision {
 }  // namespace nObjCollision
 
 // Declarations
+namespace nObjCollision { class cGuardCalcDamageMode; }
+namespace nObjCollision { class cGuardHitTable; }
 namespace nObjCollision { struct stDmageVecInfo; }
 
 // Type aliases from DWARF
 using f32 = float;
+using u32 = unsigned int;
+using u8 = unsigned char;
+
+namespace nObjCollision {
+    class cGuardCalcDamageMode
+    {
+    public:
+        cGuardCalcDamageMode(nObjCollision::CALC_DAMADE_MODE KindCalcDmage, nObjCollision::CALC_DAMADE_MODE KindCalcHeal, nObjCollision::CALC_DAMADE_MODE KindCallSeEff, nObjCollision::CALC_DAMADE_MODE KindDispGui, nObjCollision::CALC_DAMADE_MODE KindHitStop, nObjCollision::CALC_DAMADE_MODE KindApplyEndurance);
+        nObjCollision::CALC_DAMADE_MODE getMode(nObjCollision::CALC_DAMADE_KIND kind) const;
+    private:
+        nObjCollision::CALC_DAMADE_MODE getModePrivate(u32 index) const;
+        void setModePrivate(nObjCollision::CALC_DAMADE_MODE NewValue, u32 index);
+    private:
+        nObjCollision::CALC_DAMADE_MODE mModes[6];  // offset: 0x0
+    };
+}  // namespace nObjCollision
+
+namespace nObjCollision {
+    class cGuardHitTable
+    {
+    public:
+        cGuardHitTable(u8 pl, u8 em, u8 bem, u8 npc, u8 om, u8 trap, u8 taru, u8 pl_kibaku, u8 em_kibaku_defender);
+        u8 getFlag(nObjCollision::HIT_GROUP_ID id) const;
+    private:
+        u8 getFlagPrivate(u32 index) const;
+        void setFlagPrivate(u8 NewValue, u32 index);
+    private:
+        u8 mFlags[9];  // offset: 0x0
+    };
+}  // namespace nObjCollision
 
 namespace nObjCollision {
     struct stDmageVecInfo

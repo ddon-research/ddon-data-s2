@@ -80,6 +80,19 @@ inline void* cLayoutSetGeneralPoint::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline s32 cLayoutSetGeneralPoint::geGptArrayNum() const {
+    return mGpArrayNum;
+}
+
+inline bool cLayoutSetGeneralPoint::isCreated(u32 no) const {
+    for (u32 i = 0; i < 32; i++) {
+        if (static_cast<u32>(mGpNoArray[i] - 1) == no) {
+            return true;
+        }
+    }
+    return false;
+}
+
 inline MtAllocator* cLayoutSetGeneralPoint::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cLayoutSetGeneralPoint::DTI);
 }

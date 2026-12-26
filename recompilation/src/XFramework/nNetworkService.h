@@ -155,6 +155,16 @@ inline void* nNetwork::Context::operator new(size_t sz, void* p_addr) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline void nNetwork::Context::getServiceError(MtNetError* err) const {
+    if (err != nullptr) {
+        *err = mServiceError;
+    }
+}
+
+inline void* nNetwork::Context::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nNetwork::Context::DTI)->memAlloc(sz, align, ::nNetwork::Context::DTI.::MtDTI::mID);
+}
+
 inline void nNetwork::Context::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nNetwork::Context::DTI)->memFree(p_addr);
 }

@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uGUIBaseExt.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -11,6 +12,9 @@
 #include "cGUIUtility.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "sArchiveManager.h"
@@ -29,9 +33,8 @@ uGUIBaseExt::~uGUIBaseExt() {
     releaseResources();
 }
 
-__attribute__((weak)) void uGUIBaseExt::setAutoShow(bool isAutoShow) {
-    DDON_STUB("uGUIBaseExt::setAutoShow")
-    /* stub */
+void uGUIBaseExt::setAutoShow(bool isAutoShow) {
+    mFlags.IsAutoShow = isAutoShow;
 }
 
 bool uGUIBaseExt::isShowable() const {
@@ -69,9 +72,9 @@ __attribute__((weak)) bool uGUIBaseExt::hide() {
     return {};
 }
 
-__attribute__((weak)) void uGUIBaseExt::pauseInput(bool isPauseInput) {
-    DDON_STUB("uGUIBaseExt::pauseInput")
-    /* stub */
+void uGUIBaseExt::pauseInput(bool isPauseInput) {
+    onPauseInput(isPauseInput);
+    *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 2248) = static_cast<unsigned char>(static_cast<int>(static_cast<unsigned int>(isPauseInput) * 4) | ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 2248)) & 251));
 }
 
 MT_CTSTR uGUIBaseExt::getLoadArcTagName(u32 arcIndex) const {
@@ -114,53 +117,65 @@ cResource* uGUIBaseExt::getRes(u32 resIndex) const {
     }
 }
 
-__attribute__((weak)) void uGUIBaseExt::setupAfterLoad() {
+void uGUIBaseExt::setupAfterLoad() {
 }
 
 bool uGUIBaseExt::isDrawable() const {
     return true;
 }
 
-__attribute__((weak)) void uGUIBaseExt::onSetup() {
+void uGUIBaseExt::onSetup() {
 }
 
-__attribute__((weak)) void uGUIBaseExt::onKill() {
+void uGUIBaseExt::onKill() {
 }
 
-__attribute__((weak)) void uGUIBaseExt::onMoveInput() {
+void uGUIBaseExt::onMoveInput() {
 }
 
-__attribute__((weak)) void uGUIBaseExt::onMoveEvent() {
+void uGUIBaseExt::onMoveEvent() {
 }
 
-__attribute__((weak)) void uGUIBaseExt::onShow() {
+void uGUIBaseExt::onShow() {
 }
 
-__attribute__((weak)) void uGUIBaseExt::onHide() {
+void uGUIBaseExt::onHide() {
 }
 
-__attribute__((weak)) void uGUIBaseExt::onPauseInput(bool isPauseInput) {
+void uGUIBaseExt::onPauseInput(bool isPauseInput) {
 }
 
-__attribute__((weak)) void uGUIBaseExt::onPauseDraw(bool isPauseDraw) {
+void uGUIBaseExt::onPauseDraw(bool isPauseDraw) {
 }
 
-__attribute__((weak)) void uGUIBaseExt::onUpdateShow() {
+void uGUIBaseExt::onUpdateShow() {
 }
 
-__attribute__((weak)) void uGUIBaseExt::onUpdateHide() {
+void uGUIBaseExt::onUpdateHide() {
 }
 
-__attribute__((weak)) void uGUIBaseExt::onAfterUpdate() {
+void uGUIBaseExt::onAfterUpdate() {
 }
 
-__attribute__((weak)) bool uGUIBaseExt::loadArchive() {
-    DDON_STUB("uGUIBaseExt::loadArchive")
-    return {};
+bool uGUIBaseExt::loadArchive() {
+    const bool is_loading = uGUIBase::loadArchive();
+    if (is_loading) {
+        for (u32 i = 0; i < 5; i++) {
+            const ARC_TAGID arc_tag_id = getArcTag(i);
+            if (arc_tag_id == 0) {
+                continue;
+            }
+            const u32 tag_load_state = sArchiveManager::getInstance()->getTagLoadState(arc_tag_id);
+            if (tag_load_state == 2 || tag_load_state == 4 || tag_load_state == 5) {
+                end();
+                break;
+            }
+        }
+    }
+    return is_loading;
 }
 
 bool uGUIBaseExt::loadResource() {
-    // Approximate from the ELF
     const nGUIBaseExt::ResInfo* t0 = getGuiResInfo();
     if (t0 != nullptr) {
         const MT_CTSTR t1 = t0->mSearchName;
@@ -214,9 +229,52 @@ bool uGUIBaseExt::loadResource() {
     return true;
 }
 
-__attribute__((weak)) void uGUIBaseExt::setup() {
-    DDON_STUB("uGUIBaseExt::setup")
-    /* stub */
+void uGUIBaseExt::setup() {
+    MT_CTSTR t0 = getLoadArcTagName(0u);
+    if (t0 != nullptr) {
+        ARC_TAGID t1 = rArchiveListArray::convTagId(t0);
+        setArcTag(t1, isLoadArcKeep(0u), false);
+    }
+    MT_CTSTR t2 = getLoadArcTagName(1u);
+    if (t2 != nullptr) {
+        ARC_TAGID t3 = rArchiveListArray::convTagId(t2);
+        setArcTag(t3, isLoadArcKeep(1u), false);
+    }
+    MT_CTSTR t4 = getLoadArcTagName(2u);
+    if (t4 != nullptr) {
+        ARC_TAGID t5 = rArchiveListArray::convTagId(t4);
+        setArcTag(t5, isLoadArcKeep(2u), false);
+    }
+    MT_CTSTR t6 = getLoadArcTagName(3u);
+    if (t6 != nullptr) {
+        ARC_TAGID t7 = rArchiveListArray::convTagId(t6);
+        setArcTag(t7, isLoadArcKeep(3u), false);
+    }
+    MT_CTSTR t8 = getLoadArcTagName(4u);
+    if (t8 != nullptr) {
+        ARC_TAGID t9 = rArchiveListArray::convTagId(t8);
+        setArcTag(t9, isLoadArcKeep(4u), false);
+    }
+    u32 t10 = getResNum();
+    if (t10 != 0) {
+        mResources.resize(t10);
+    }
+    this->uGUIBase::setup();
+    if ((mFlags.IsFirstSetup & 1u) != 0) {
+        onSetup();
+        *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 2248) = (*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 2248)) & 254;
+    }
+    if (isEndLoadResource()) {
+        setupAfterLoad();
+        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIBaseExt::updateMain);
+        if ((mFlags.IsAutoShow & 1u) != 0) {
+            if (mUpdateMode != UPDATE_MODE_SHOW) {
+                mUpdateMode = UPDATE_MODE_SHOW;
+                onShow();
+                return;
+            }
+        }
+    }
 }
 
 void uGUIBaseExt::kill() {
@@ -225,18 +283,45 @@ void uGUIBaseExt::kill() {
     onKill();
 }
 
-__attribute__((weak)) void uGUIBaseExt::moveInput() {
-    DDON_STUB("uGUIBaseExt::moveInput")
-    /* stub */
+void uGUIBaseExt::moveInput() {
+    if ((mBaseF & 64u) == 0) {
+        return;
+    }
+    if (!isWindowActive()) {
+        return;
+    }
+    if ((mFlags.IsPauseInput & 1u) != 0) {
+        return;
+    }
+    if (!isAttachedResource()) {
+        return;
+    }
+    if (mUpdateMode != UPDATE_MODE_SHOW) {
+        return;
+    }
+    onMoveInput();
 }
 
-__attribute__((weak)) void uGUIBaseExt::moveEvent() {
-    DDON_STUB("uGUIBaseExt::moveEvent")
-    /* stub */
+void uGUIBaseExt::moveEvent() {
+    if ((mBaseF & 64u) == 0) {
+        return;
+    }
+    if (!isWindowActive()) {
+        return;
+    }
+    if ((mFlags.IsPauseInput & 1u) != 0) {
+        return;
+    }
+    if (!isAttachedResource()) {
+        return;
+    }
+    if (mUpdateMode != UPDATE_MODE_SHOW) {
+        return;
+    }
+    onMoveEvent();
 }
 
-__attribute__((weak)) void uGUIBaseExt::releaseResources() {
-    // Approximate from the ELF
+void uGUIBaseExt::releaseResources() {
     if (mpGUIRes != nullptr) {
         mpGUIRes->release();
         mpGUIRes = nullptr;
@@ -270,9 +355,15 @@ __attribute__((weak)) void uGUIBaseExt::releaseResources() {
     mResources.mLength = 0;
 }
 
-__attribute__((weak)) void uGUIBaseExt::updateMain() {
-    DDON_STUB("uGUIBaseExt::updateMain")
-    /* stub */
+void uGUIBaseExt::updateMain() {
+    if (mUpdateMode == UPDATE_MODE_HIDE) {
+        onUpdateHide();
+    } else if (mUpdateMode == UPDATE_MODE_SHOW) {
+        onUpdateShow();
+    }
+    onAfterUpdate();
+    const bool is_draw = mUpdateMode != UPDATE_MODE_NONE && !mFlags.IsPauseDraw && isDrawable();
+    setDraw(is_draw);
 }
 
 inline uGUIBaseExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -287,11 +378,14 @@ const MtDTI& uGUIBaseExtHud::getDTI() const {
     return uGUIBaseExtHud::DTI;
 }
 
-uGUIBaseExtHud::~uGUIBaseExtHud() {
-    // Approximate from the ELF
+uGUIBaseExtHud::uGUIBaseExtHud() : uGUIBaseExt(0, false), mAlpha(0.0f), mIsDrawable(false) {
+    orBaseF(BASEF_HUD);
 }
 
-__attribute__((weak)) void uGUIBaseExtHud::onSetupAfterLoad() {
+uGUIBaseExtHud::~uGUIBaseExtHud() {
+}
+
+void uGUIBaseExtHud::onSetupAfterLoad() {
 }
 
 __attribute__((weak)) void uGUIBaseExtHud::onShow() {
@@ -303,7 +397,7 @@ void uGUIBaseExtHud::onHide() {
     mAlpha = 1.0f;
 }
 
-__attribute__((weak)) void uGUIBaseExtHud::onUpdateHide() {
+void uGUIBaseExtHud::onUpdateHide() {
     if (mAlpha > 0.0f) {
         f32 alpha = mAlpha * 0.6f;
         if (alpha < 0.1f) {
@@ -329,9 +423,8 @@ __attribute__((weak)) void uGUIBaseExtHud::onUpdateHide() {
     }
 }
 
-__attribute__((weak)) bool uGUIBaseExtHud::isDrawable() const {
-    DDON_STUB("uGUIBaseExtHud::isDrawable")
-    return {};
+bool uGUIBaseExtHud::isDrawable() const {
+    return mIsDrawable && (static_cast<sGUIExt*>(sGUI::getInstance())->mSpecialUIF & 1u) == 0;
 }
 
 void uGUIBaseExtHud::setupAfterLoad() {
@@ -358,8 +451,11 @@ const MtDTI& uGUIBaseExtWindow::getDTI() const {
     return uGUIBaseExtWindow::DTI;
 }
 
+uGUIBaseExtWindow::uGUIBaseExtWindow(u32 initFlags, bool isChatSubMenu) : uGUIBaseExt(initFlags, isChatSubMenu) {
+    orBaseF(BASEF_AAM | BASEF_WINDOW);
+}
+
 uGUIBaseExtWindow::~uGUIBaseExtWindow() {
-    // Approximate from the ELF
 }
 
 inline uGUIBaseExtWindow::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

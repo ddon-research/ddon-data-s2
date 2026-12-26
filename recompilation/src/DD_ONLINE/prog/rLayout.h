@@ -271,6 +271,22 @@ inline void* rLayout::SetInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline s32 rLayout::SetInfo::getSplitX() const {
+    return static_cast<s32>(this->mSplitID.mSplitX);
+}
+
+inline s32 rLayout::SetInfo::getSplitZ() const {
+    return static_cast<s32>(this->mSplitID.mSplitZ);
+}
+
+inline void rLayout::SetInfo::setSplitX(u32 x) {
+    this->mSplitID.mSplitX = x;
+}
+
+inline void rLayout::SetInfo::setSplitZ(u32 z) {
+    this->mSplitID.mSplitZ = z;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"

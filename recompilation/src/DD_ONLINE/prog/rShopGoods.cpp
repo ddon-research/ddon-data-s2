@@ -47,7 +47,7 @@ inline cShopGoods::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32
 
 cShopGoods::MyDTI cShopGoods::DTI("cShopGoods", &::MtObject::DTI, 96ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cShopGoods::MyDTI::newInstance() const {
+MtObject* cShopGoods::MyDTI::newInstance() const {
     return new (16u) cShopGoods;
 }
 
@@ -69,7 +69,6 @@ bool cShopGoods::rDate::load(MtDataReader& in) {
 }
 
 bool cShopGoods::rDate::save(MtDataWriter& out) {
-    // Approximate from the ELF
     out.writeU16(mYear);
     u8 t0 = mMonth;
     if (out.mSeekPt >= out.mBufsiz) {
@@ -131,7 +130,7 @@ bool rShopGoods::load(MtStream& in) {
     return loadData(r);
 }
 
-__attribute__((weak)) bool rShopGoods::loadData(MtDataReader& in) {
+bool rShopGoods::loadData(MtDataReader& in) {
     bool ret = false;
     u32 magic = in.readU32();
     u32 version = in.readU16();
@@ -150,36 +149,36 @@ __attribute__((weak)) bool rShopGoods::loadData(MtDataReader& in) {
     return ret;
 }
 
-__attribute__((weak)) bool rShopGoods::save(MtStream& out) {
+bool rShopGoods::save(MtStream& out) {
     MtDataWriter w(out, MtDataWriter::DEFAULT_BUFFERSIZE, MtDataWriter::DEFAULT_LABELSIZE);
     return saveData(w);
 }
 
 bool rShopGoods::loadData(MtDataReader& in, cShopGoods* pData) {
-        nDDOIO::readData(in, pData->mCategory);
-        nDDOIO::readData(in, pData->mID);
-        nDDOIO::readData(in, pData->mPrice);
-        nDDOIO::readData(in, pData->mGoldType);
-        nDDOIO::readData(in, pData->mSaleType);
-        nDDOIO::readData(in, pData->mRequiedFavorite);
-        nDDOIO::readData(in, pData->mStartDate.mYear);
-        nDDOIO::readData(in, pData->mStartDate.mMonth);
-        nDDOIO::readData(in, pData->mStartDate.mDay);
-        nDDOIO::readData(in, pData->mEndDate.mYear);
-        nDDOIO::readData(in, pData->mEndDate.mMonth);
-        nDDOIO::readData(in, pData->mEndDate.mDay);
-        nDDOIO::readData(in, pData->mStockNum);
-        nDDOIO::readData(in, pData->mMaxStockNum);
-        nDDOIO::readData(in, pData->mReplenishRate);
-        nDDOIO::readData(in, pData->mReplenishType);
-        nDDOIO::readData(in, pData->mInGameDays);
-        nDDOIO::readData(in, pData->mRealDate.mYear);
-        nDDOIO::readData(in, pData->mRealDate.mMonth);
-        nDDOIO::readData(in, pData->mRealDate.mDay);
-        return true;
+    nDDOIO::readData(in, pData->mCategory);
+    nDDOIO::readData(in, pData->mID);
+    nDDOIO::readData(in, pData->mPrice);
+    nDDOIO::readData(in, pData->mGoldType);
+    nDDOIO::readData(in, pData->mSaleType);
+    nDDOIO::readData(in, pData->mRequiedFavorite);
+    nDDOIO::readData(in, pData->mStartDate.mYear);
+    nDDOIO::readData(in, pData->mStartDate.mMonth);
+    nDDOIO::readData(in, pData->mStartDate.mDay);
+    nDDOIO::readData(in, pData->mEndDate.mYear);
+    nDDOIO::readData(in, pData->mEndDate.mMonth);
+    nDDOIO::readData(in, pData->mEndDate.mDay);
+    nDDOIO::readData(in, pData->mStockNum);
+    nDDOIO::readData(in, pData->mMaxStockNum);
+    nDDOIO::readData(in, pData->mReplenishRate);
+    nDDOIO::readData(in, pData->mReplenishType);
+    nDDOIO::readData(in, pData->mInGameDays);
+    nDDOIO::readData(in, pData->mRealDate.mYear);
+    nDDOIO::readData(in, pData->mRealDate.mMonth);
+    nDDOIO::readData(in, pData->mRealDate.mDay);
+    return true;
 }
 
-__attribute__((weak)) bool rShopGoods::saveData(MtDataWriter& out, cShopGoods* pData) {
+bool rShopGoods::saveData(MtDataWriter& out, cShopGoods* pData) {
     out.writeU8(pData->mCategory);
     out.writeU32(pData->mID);
     out.writeU64(pData->mPrice);

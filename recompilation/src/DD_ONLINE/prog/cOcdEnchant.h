@@ -19,6 +19,7 @@ class cHitInfoAfter;
 
 // Declarations
 class cOcdEnchant;
+class cOcdEnchantEnemy;
 
 // Type aliases from DWARF
 using MT_CHAR = char;
@@ -84,6 +85,45 @@ public:
     static MyDTI DTI;
 };
 
+class cOcdEnchantEnemy : public cOcdBase
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    cOcdEnchantEnemy();
+    virtual ~cOcdEnchantEnemy() {}
+    virtual void setup();  // vtable slot 6
+    virtual void init(bool initFlag);  // vtable slot 9
+    virtual void move();  // vtable slot 10
+    virtual void final();  // vtable slot 11
+private:
+    void initEnchant(bool initFlag);
+    void finalEnchant();
+    s32 getElemType();
+public:
+    static MyDTI DTI;
+};
+
 inline void* cOcdEnchant::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -91,9 +131,34 @@ inline void* cOcdEnchant::operator new(size_t sz, void* p_addr) {
 inline cOcdEnchant::cOcdEnchant() {
 }
 
+inline void* cOcdEnchantEnemy::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline cOcdEnchantEnemy::cOcdEnchantEnemy() {
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cOcdDamageInfo.h"
+
+inline s32 cOcdEnchant::getElemType() {
+    switch (mOcdUID) {
+    case nObjCondition::OCD_ENCHANT_FIRE:
+        return nDDOGame::ELEMENT_TYPE_FIRE;
+    case nObjCondition::OCD_ENCHANT_ICE:
+        return nDDOGame::ELEMENT_TYPE_ICE;
+    case nObjCondition::OCD_ENCHANT_THUNDER:
+        return nDDOGame::ELEMENT_TYPE_THUNDER;
+    case nObjCondition::OCD_ENCHANT_HOLY:
+        return nDDOGame::ELEMENT_TYPE_HOLY;
+    case nObjCondition::OCD_ENCHANT_DARK:
+        return nDDOGame::ELEMENT_TYPE_DARK;
+    default:
+        return nDDOGame::ELEMENT_TYPE_NONE;
+    }
+}
 
 inline void* cOcdEnchant::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cOcdEnchant::DTI)->memAlloc(sz, align, ::cOcdEnchant::DTI.::MtDTI::getID());
@@ -101,4 +166,12 @@ inline void* cOcdEnchant::operator new(size_t sz, u32 align) {
 
 inline void cOcdEnchant::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cOcdEnchant::DTI)->memFree(p_addr);
+}
+
+inline void* cOcdEnchantEnemy::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cOcdEnchantEnemy::DTI)->memAlloc(sz, align, ::cOcdEnchantEnemy::DTI.::MtDTI::getID());
+}
+
+inline void cOcdEnchantEnemy::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cOcdEnchantEnemy::DTI)->memFree(p_addr);
 }

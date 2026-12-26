@@ -165,6 +165,12 @@ inline void* MtGeomTriangle::operator new(size_t sz, void* p_addr) {
 #include "MtAllocator.h"
 #include "MtMemoryAllocator.h"
 
+inline MtGeomTriangle::MtGeomTriangle() : MtGeomConvex(MtGeometry::TYPE_TRIANGLE) {
+}
+
+inline MtGeomTriangle::MtGeomTriangle(const MtVector3& ip0, const MtVector3& ip1, const MtVector3& ip2) : MtGeomConvex(TYPE_TRIANGLE), mTriangle(ip0, ip1, ip2) {
+}
+
 inline void MtGeomTriangle::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::MtGeomTriangle::DTI)->memFree(p_addr);
 }

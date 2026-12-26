@@ -2,6 +2,7 @@
 #include <new>
 #include <sce_atomic.h>
 #include <string.h>
+#include <system_error>
 #include "rItemList.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -17,6 +18,9 @@
 #include "../../XFramework/cResource.h"
 #include "nCharacterData.h"
 #include "../../generated/shared/nDDOIO.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../generated/shared/nWeapon.h"
 #include "../../XFramework/rGUIMessage.h"
 #include "../../XFramework/sGUI.h"
@@ -35,7 +39,7 @@ rItemList::~rItemList() {
     mpIndexTbl = nullptr;
 }
 
-__attribute__((weak)) bool rItemList::load(MtStream& in) {
+bool rItemList::load(MtStream& in) {
     MtDataReader r(in, 4096u);
     if (r.readU32() != 0x617069u) {
         return false;
@@ -130,7 +134,7 @@ u32 rItemList::getListNum() const {
     return mArrayDataNum;
 }
 
-__attribute__((weak)) void rItemList::releaseWork() {
+void rItemList::releaseWork() {
     u32 i = 0;
     if (mArrayDataNum != 0) {
         do {
@@ -159,7 +163,6 @@ __attribute__((weak)) void rItemList::releaseWork() {
 }
 
 rItemList::rItemParam* rItemList::getItemList(u32 no) const {
-    // Approximate from the ELF
     if (mpIndexTbl != nullptr) {
         if (mMaxId >= no) {
             u16 t0 = mpIndexTbl[no];
@@ -185,7 +188,6 @@ rItemList::rItemParam* rItemList::getItemListByIndex(u32 index) const {
 }
 
 rItemList::rItemParam* rItemList::getItemListByArcTagNo(u32 arcTagNo) const {
-    // Approximate from the ELF
     rItemParam* v2_0;
     if (getListNum() == 0) {
         v2_0 = nullptr;
@@ -222,7 +224,7 @@ rItemList::rItemParam* rItemList::getItemListByArcTagNo(u32 arcTagNo) const {
     return v2_0;
 }
 
-__attribute__((weak)) void rItemList::createIndexTable() {
+void rItemList::createIndexTable() {
     u32 listNum = getListNum();
     u32 maxId = 0;
     for (u32 i = 0; i < listNum; ++i) {
@@ -246,10 +248,6 @@ __attribute__((weak)) void rItemList::createIndexTable() {
     }
 }
 
-inline rItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rItemList::MyDTI rItemList::DTI("rItemList", &::cResource::DTI, 224ul, 0u, 0u);
-
 MtObject* rItemList::MyDTI::newInstance() const {
     return new (16u) rItemList;
 }
@@ -258,7 +256,7 @@ const MtDTI& rItemList::rItemParam::getDTI() const {
     return rItemList::rItemParam::DTI;
 }
 
-__attribute__((noinline)) rItemList::rItemParam::~rItemParam() {
+rItemList::rItemParam::~rItemParam() {
     releaseWork();
 }
 
@@ -271,7 +269,7 @@ MtUI* rItemList::rItemParam::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-__attribute__((weak)) bool rItemList::rItemParam::load(MtDataReader& in, void* pWeaponListData, u32* pWeaponNum, void* pProtectorListData, u32* pProtectorNum, void* pVsListData, u32* pVsNum, void* pParamListData, u32* pParamNum, void* pEquipParamS8List, u32* pEquipParamS8Num) {
+bool rItemList::rItemParam::load(MtDataReader& in, void* pWeaponListData, u32* pWeaponNum, void* pProtectorListData, u32* pProtectorNum, void* pVsListData, u32* pVsNum, void* pParamListData, u32* pParamNum, void* pEquipParamS8List, u32* pEquipParamS8Num) {
     mItemId = in.readU32();
     mNameId = in.readU32();
     mCategory2.mCategory = in.readU32();
@@ -335,7 +333,7 @@ __attribute__((weak)) bool rItemList::rItemParam::load(MtDataReader& in, void* p
     return true;
 }
 
-__attribute__((weak)) bool rItemList::rItemParam::save(MtDataWriter& out) {
+bool rItemList::rItemParam::save(MtDataWriter& out) {
     out.writeU32(mItemId);
     out.writeU32(mNameId);
     out.writeU32(mCategory2.mCategory);
@@ -383,7 +381,6 @@ MT_CTSTR rItemList::rItemParam::getItemName() const {
 }
 
 void rItemList::rItemParam::getItemInfo(MtString& retStr) const {
-    // Approximate from the ELF
     if ((sGUI::mpInstance) == nullptr) {
         return;
     }
@@ -437,13 +434,14 @@ __attribute__((weak)) u32 rItemList::rItemParam::getStackMax(nCharacterData::ITE
 }
 
 bool rItemList::rItemParam::getUseJob(u32 jobType) const {
-    // Approximate from the ELF
-    return ((static_cast<unsigned long>(mIsUseJob) >> static_cast<unsigned long>(jobType & 31u)) & 1ul) != 0;
+    return ((mIsUseJob >> (jobType & 31u)) & 1u) != 0;
 }
 
-__attribute__((weak)) rItemList::USE_CATEGORY rItemList::rItemParam::getUseType() const {
-    DDON_STUB("rItemList::rItemParam::getUseType")
-    return {};
+rItemList::USE_CATEGORY rItemList::rItemParam::getUseType() const {
+    if (mCategory == CATEGORY_USE_ITEM) {
+        return mCategory2.mUseCategory;
+    }
+    return USE_CATEGORY_DUMMY;
 }
 
 u32 rItemList::rItemParam::getWepCategory() const {
@@ -455,17 +453,15 @@ u32 rItemList::rItemParam::getWepCategory() const {
 }
 
 u32 rItemList::rItemParam::getEquipCategory() const {
-    // Approximate from the ELF
     if (mCategory == 3) {
         if ((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 16)) <= 12) {
-            return static_cast<u32>(((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 16)) == 12) ? static_cast<unsigned char>(4) : (*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 16)));
+            return ((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 16)) == 12) ? static_cast<unsigned char>(4) : (*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 16));
         }
     }
     return 13;
 }
 
 rItemList::rItemParam::EQUIP_SUB_CATEGORY rItemList::rItemParam::getEquipSubCategory() const {
-    // Approximate from the ELF
     if (mCategory == 3) {
         return static_cast<EQUIP_SUB_CATEGORY>(*reinterpret_cast<const unsigned short*>(reinterpret_cast<const char*>(this) + 18));
     } else {
@@ -473,13 +469,20 @@ rItemList::rItemParam::EQUIP_SUB_CATEGORY rItemList::rItemParam::getEquipSubCate
     }
 }
 
-__attribute__((weak)) bool rItemList::rItemParam::isCanEquip(u32 slotType) {
-    DDON_STUB("rItemList::rItemParam::isCanEquip")
-    return {};
+bool rItemList::rItemParam::isCanEquip(u32 slotType) {
+    static const u32 equipTbl[13][5] = {{0, 0, 0, 0, 0}, {1, 1, 1, 1, 1}, {2, 2, 2, 2, 2}, {3, 3, 3, 3, 3}, {4, 4, 4, 4, 4}, {5, 5, 5, 5, 5}, {6, 6, 6, 6, 6}, {7, 7, 7, 7, 7}, {8, 8, 8, 8, 8}, {9, 9, 9, 9, 9}, {10, 11, 12, 13, 14}, {15, 15, 15, 15, 15}, {4, 4, 4, 4, 4}};
+    if (mCategory == 3) {
+        const u8 equip = mCategory2.mEquipCategory;
+        for (u32 i = 0; i < 5; i++) {
+            if (equipTbl[equip][i] == slotType) {
+                return true;
+            }
+        }
+    }
+    return false;
 }
 
 bool rItemList::rItemParam::isWeapon() const {
-    // Approximate from the ELF
     if (mCategory == 3) {
         if ((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 16)) <= 12) {
             return sItemManager::getInstance()->isWeaponCategory(static_cast<nCharacterData::EQUIP_CATEGORY>(((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 16)) == 12) ? static_cast<unsigned char>(4) : (*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 16))));
@@ -489,7 +492,6 @@ bool rItemList::rItemParam::isWeapon() const {
 }
 
 bool rItemList::rItemParam::isArmor() const {
-    // Approximate from the ELF
     if (mCategory == 3) {
         if ((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 16)) <= 12) {
             return sItemManager::getInstance()->isArmorCategory(static_cast<nCharacterData::EQUIP_CATEGORY>(((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 16)) == 12) ? static_cast<unsigned char>(4) : (*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 16))));
@@ -499,7 +501,6 @@ bool rItemList::rItemParam::isArmor() const {
 }
 
 bool rItemList::rItemParam::isCostume() const {
-    // Approximate from the ELF
     if ((mCategory == 3) && ((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 16)) == 12)) {
         return true;
     }
@@ -562,7 +563,6 @@ u8 rItemList::rItemParam::getEleSlot() const {
 }
 
 s8 rItemList::rItemParam::getMaterialColNo() const {
-    // Approximate from the ELF
     if (mpWeaponParam != nullptr) {
         return static_cast<s8>(mpWeaponParam->mColorNo);
     } else {
@@ -714,9 +714,113 @@ u16 rItemList::rItemParam::getMaxStRev() const {
     }
 }
 
-__attribute__((weak)) void rItemList::rItemParam::getKindParamList(MtTypedArray<rItemList::rEquipParamS8>& list) {
-    DDON_STUB("rItemList::rItemParam::getKindParamList")
-    /* stub */
+void rItemList::rItemParam::getKindParamList(MtTypedArray<rItemList::rEquipParamS8>& list) {
+    // Approximate from the ELF
+    unsigned char v0_2;
+    if (mCategory != 3) {
+        v0_2 = 13;
+    } else {
+        if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 16)) > 12) {
+            v0_2 = 13;
+        } else {
+            v0_2 = ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 16)) == 12) ? static_cast<unsigned char>(4) : (*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 16));
+        }
+    }
+    if (sItemManager::getInstance()->isWeaponCategory(static_cast<nCharacterData::EQUIP_CATEGORY>(v0_2))) {
+        if (mpWeaponParam != nullptr) {
+            if (mpWeaponParam->mpEquipParamS8List != nullptr) {
+                if (mpWeaponParam->mEquipParamS8Num != 0) {
+                    u32 v1_0 = list.mLength;
+                    rEquipParamS8* v1_1 = mpWeaponParam->mpEquipParamS8List;
+                    u32 v1_3 = list.mBufsiz;
+                    unsigned int i1_11 = 0;
+                    u32 v2_0;
+                    u32 v2_3;
+                    for (;;) {
+                        if (v1_0 < v1_3) {
+                            list.mLength = v1_0 + 1u;
+                            list.mpArray[v1_0] = static_cast<MtObject*>(&v1_1[i1_11]);
+                            v2_0 = v1_0 + 1u;
+                            v2_3 = v1_3;
+                        } else {
+                            void* t0 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(v1_3 + 32u) * 8, 16u);
+                            memset(t0, 0, static_cast<size_t>(v1_3 + 32u) * 8);
+                            memcpy(t0, static_cast<const void*>(list.mpArray), static_cast<size_t>(list.mLength) * 8);
+                            MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(list.mpArray));
+                            list.mpArray = static_cast<MtObject* *>(t0);
+                            list.mBufsiz = v1_3 + 32u;
+                            u32 t1 = list.mLength;
+                            list.mLength = t1 + 1u;
+                            list.mpArray[t1] = static_cast<MtObject*>(&v1_1[i1_11]);
+                            v2_0 = t1 + 1u;
+                            v2_3 = v1_3 + 32u;
+                        }
+                        if ((i1_11 + 1u) >= mpWeaponParam->mEquipParamS8Num) {
+                            break;
+                        } else {
+                            v1_0 = v2_0;
+                            v1_1 = mpWeaponParam->mpEquipParamS8List;
+                            v1_3 = v2_3;
+                            i1_11 += 1u;
+                        }
+                    }
+                }
+            }
+        }
+    } else {
+        unsigned char v4_3;
+        if (mCategory != 3) {
+            v4_3 = 13;
+        } else {
+            if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 16)) > 12) {
+                v4_3 = 13;
+            } else {
+                v4_3 = ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 16)) == 12) ? static_cast<unsigned char>(4) : (*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 16));
+            }
+        }
+        if (sItemManager::getInstance()->isArmorCategory(static_cast<nCharacterData::EQUIP_CATEGORY>(v4_3))) {
+            if (mpProtectorParam != nullptr) {
+                if (mpProtectorParam->mpEquipParamS8List != nullptr) {
+                    if (mpProtectorParam->mEquipParamS8Num != 0) {
+                        u32 v5_0 = list.mLength;
+                        rEquipParamS8* v5_1 = mpProtectorParam->mpEquipParamS8List;
+                        u32 v5_3 = list.mBufsiz;
+                        unsigned int i5_10 = 0;
+                        u32 v6_0;
+                        u32 v6_3;
+                        for (;;) {
+                            if (v5_0 < v5_3) {
+                                list.mLength = v5_0 + 1u;
+                                list.mpArray[v5_0] = static_cast<MtObject*>(&v5_1[i5_10]);
+                                v6_0 = v5_0 + 1u;
+                                v6_3 = v5_3;
+                            } else {
+                                void* t2 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(v5_3 + 32u) * 8, 16u);
+                                memset(t2, 0, static_cast<size_t>(v5_3 + 32u) * 8);
+                                memcpy(t2, static_cast<const void*>(list.mpArray), static_cast<size_t>(list.mLength) * 8);
+                                MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(list.mpArray));
+                                list.mpArray = static_cast<MtObject* *>(t2);
+                                list.mBufsiz = v5_3 + 32u;
+                                u32 t3 = list.mLength;
+                                list.mLength = t3 + 1u;
+                                list.mpArray[t3] = static_cast<MtObject*>(&v5_1[i5_10]);
+                                v6_0 = t3 + 1u;
+                                v6_3 = v5_3 + 32u;
+                            }
+                            if ((i5_10 + 1u) >= mpProtectorParam->mEquipParamS8Num) {
+                                break;
+                            } else {
+                                v5_0 = v6_0;
+                                v5_1 = mpProtectorParam->mpEquipParamS8List;
+                                v5_3 = v6_3;
+                                i5_10 += 1u;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
 u32 rItemList::rItemParam::getChanceNum() const {
@@ -778,13 +882,8 @@ rItemList::rParam* rItemList::rItemParam::getItemParam(rItemList::rParam::PARAM_
     return v2_0;
 }
 
-inline rItemList::rItemParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rItemList::rItemParam::MyDTI rItemList::rItemParam::DTI("rItemList::rItemParam", &::MtObject::DTI, 104ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* rItemList::rItemParam::MyDTI::newInstance() const {
-    DDON_STUB("rItemList::rItemParam::MyDTI::newInstance")
-    return nullptr;
+MtObject* rItemList::rItemParam::MyDTI::newInstance() const {
+    return new (16u) rItemList::rItemParam;
 }
 
 const MtDTI& rItemList::rParam::getDTI() const {
@@ -792,7 +891,6 @@ const MtDTI& rItemList::rParam::getDTI() const {
 }
 
 void rItemList::rParam::createProperty(MtPropertyList& s) {
-    // Approximate from the ELF
     s << MtProperty(static_cast<MtObject*>(this), "mKindType", &mKindType, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mParam1", &(*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(this) + 10)), 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mParam2", &(*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(this) + 12)), 0u, 0u);
@@ -812,7 +910,6 @@ bool rItemList::rParam::load(MtDataReader& in) {
 }
 
 bool rItemList::rParam::save(MtDataWriter& out) {
-    // Approximate from the ELF
     out.writeU16(static_cast<u16>(mKindType));
     out.writeU16(*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(this) + 10));
     out.writeU16(*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(this) + 12));
@@ -820,13 +917,8 @@ bool rItemList::rParam::save(MtDataWriter& out) {
     return true;
 }
 
-inline rItemList::rParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rItemList::rParam::MyDTI rItemList::rParam::DTI("rItemList::rParam", &::MtObject::DTI, 16ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* rItemList::rParam::MyDTI::newInstance() const {
-    DDON_STUB("rItemList::rParam::MyDTI::newInstance")
-    return nullptr;
+MtObject* rItemList::rParam::MyDTI::newInstance() const {
+    return new (16u) rParam(0, 0u, 0u, 0u);
 }
 
 const MtDTI& rItemList::rVsEnemyParam::getDTI() const {
@@ -849,7 +941,6 @@ bool rItemList::rVsEnemyParam::load(MtDataReader& in) {
 }
 
 bool rItemList::rVsEnemyParam::save(MtDataWriter& out) {
-    // Approximate from the ELF
     u8 t0 = mKindType;
     if (out.mSeekPt >= out.mBufsiz) {
         out.flush();
@@ -859,10 +950,6 @@ bool rItemList::rVsEnemyParam::save(MtDataWriter& out) {
     out.writeU16(mParam);
     return true;
 }
-
-inline rItemList::rVsEnemyParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rItemList::rVsEnemyParam::MyDTI rItemList::rVsEnemyParam::DTI("rItemList::rVsEnemyParam", &::MtObject::DTI, 16ul, 0u, 0u);
 
 MtObject* rItemList::rVsEnemyParam::MyDTI::newInstance() const {
     return new (16u) rItemList::rVsEnemyParam(rItemList::rVsEnemyParam::EM_PHYLOGENY_KIND_NONE, static_cast<u16>(0));
@@ -882,16 +969,34 @@ rItemList::rWeaponParam::~rWeaponParam() {
     mEquipParamS8Num = 0;
 }
 
-__attribute__((weak)) void rItemList::rWeaponParam::createProperty(MtPropertyList& s) {
-    DDON_STUB("rItemList::rWeaponParam::createProperty")
-    /* stub */
+void rItemList::rWeaponParam::createProperty(MtPropertyList& s) {
+    s << MtProperty(this, "mModelTagId", &mModelTagId, 0, 0);
+    s << MtProperty(this, "mPowerRev", &mPowerRev, 0, 0);
+    s << MtProperty(this, "mChance", &mChance, 0, 0);
+    s << MtProperty(this, "mDefense", &mDefense, 0, 0);
+    s << MtProperty(this, "mMagicDefense", &mMagicDefense, 0, 0);
+    s << MtProperty(this, "mDurability", &mDurability, 0, 0);
+    s << MtProperty(this, "mAttack", &mAttack, 0, 0);
+    s << MtProperty(this, "mMagicAttack", &mMagicAttack, 0, 0);
+    s << MtProperty(this, "mWeight", &mWeight, 0, 0);
+    s << MtProperty(this, "mMaxHpRev", &mMaxHpRev, 0, 0);
+    s << MtProperty(this, "mMaxStRev", &mMaxStRev, 0, 0);
+    s << MtProperty(this, "mColorNo", &mColorNo, 0, 0);
+    s << MtProperty(this, "mSex", &mSex, 0, 0);
+    s << MtProperty(this, "mModelParts", &mModelParts, 0, 0);
+    s << MtProperty(this, "mEleSlot", &mEleSlot, 0, 0);
+    s << MtProperty(this, "mWepCategory", reinterpret_cast<s32*>(&mWepCategory), 0, 0);
+    s << MtProperty(this, "mShieldStagger", &mShieldStagger, 0, 0);
+    s << MtProperty(this, "mPhysicalType", &mPhysicalType, 0, 0);
+    s << MtProperty(this, "mElementType", &mElementType, 0, 0);
+    s << MtProperty(this, "mEquipParamS8Num", &mEquipParamS8Num, 0, 0);
 }
 
 MtUI* rItemList::rWeaponParam::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-__attribute__((weak)) bool rItemList::rWeaponParam::load(MtDataReader& in, rItemList::rEquipParamS8* pArray, u32* pUseNum) {
+bool rItemList::rWeaponParam::load(MtDataReader& in, rItemList::rEquipParamS8* pArray, u32* pUseNum) {
     mModelTagId = in.readU32();
     mPowerRev = in.readU32();
     mChance = in.readU32();
@@ -920,7 +1025,7 @@ __attribute__((weak)) bool rItemList::rWeaponParam::load(MtDataReader& in, rItem
     return true;
 }
 
-__attribute__((weak)) bool rItemList::rWeaponParam::save(MtDataWriter& out) {
+bool rItemList::rWeaponParam::save(MtDataWriter& out) {
     out.writeU32(mModelTagId);
     out.writeU32(mPowerRev);
     out.writeU32(mChance);
@@ -948,10 +1053,6 @@ __attribute__((weak)) bool rItemList::rWeaponParam::save(MtDataWriter& out) {
     return true;
 }
 
-inline rItemList::rWeaponParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rItemList::rWeaponParam::MyDTI rItemList::rWeaponParam::DTI("rItemList::rWeaponParam", &::MtObject::DTI, 72ul, 0u, 0u);
-
 MtObject* rItemList::rWeaponParam::MyDTI::newInstance() const {
     return new (16u) rItemList::rWeaponParam;
 }
@@ -960,16 +1061,20 @@ const MtDTI& rItemList::rEquipParamS8::getDTI() const {
     return rItemList::rEquipParamS8::DTI;
 }
 
-__attribute__((weak)) void rItemList::rEquipParamS8::createProperty(MtPropertyList& s) {
-    DDON_STUB("rItemList::rEquipParamS8::createProperty")
-    /* stub */
+void rItemList::rEquipParamS8::createProperty(MtPropertyList& s) {
+    s << MtProperty(this, "mKindType", &mKindType, 0, 0);
+    s << MtProperty(this, "mForm", &mForm, 0, 0);
+    s << MtProperty(this, "mValueS8", &mValue.mValueS8, 0, 0);
+    s << MtProperty(this, "mValueU8", &mValue.mValueU8, 0, 0);
+    s << MtProperty(this, "mValueS16", &mValue.mValueS16, 0, 0);
+    s << MtProperty(this, "mValueU16", &mValue.mValueU16, 0, 0);
 }
 
 MtUI* rItemList::rEquipParamS8::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-__attribute__((weak)) bool rItemList::rEquipParamS8::load(MtDataReader& in) {
+bool rItemList::rEquipParamS8::load(MtDataReader& in) {
     mKindType = in.readU8();
     mForm = in.readU8();
     switch (mForm) {
@@ -989,7 +1094,7 @@ __attribute__((weak)) bool rItemList::rEquipParamS8::load(MtDataReader& in) {
     return true;
 }
 
-__attribute__((weak)) bool rItemList::rEquipParamS8::save(MtDataWriter& out) {
+bool rItemList::rEquipParamS8::save(MtDataWriter& out) {
     out.writeU8(mKindType);
     out.writeU8(mForm);
     switch (mForm) {
@@ -1009,13 +1114,8 @@ __attribute__((weak)) bool rItemList::rEquipParamS8::save(MtDataWriter& out) {
     return true;
 }
 
-inline rItemList::rEquipParamS8::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rItemList::rEquipParamS8::MyDTI rItemList::rEquipParamS8::DTI("rItemList::rEquipParamS8", &::MtObject::DTI, 16ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* rItemList::rEquipParamS8::MyDTI::newInstance() const {
-    DDON_STUB("rItemList::rEquipParamS8::MyDTI::newInstance")
-    return nullptr;
+MtObject* rItemList::rEquipParamS8::MyDTI::newInstance() const {
+    return new (16u) rItemList::rEquipParamS8;
 }
 
 const MtDTI& rItemList::rItemParamXml::getDTI() const {
@@ -1159,10 +1259,6 @@ MtUI* rItemList::rItemParamXml::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-inline rItemList::rItemParamXml::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rItemList::rItemParamXml::MyDTI rItemList::rItemParamXml::DTI("rItemList::rItemParamXml", &::MtObject::DTI, 352ul, 0u, 0u);
-
 MtObject* rItemList::rItemParamXml::MyDTI::newInstance() const {
     return new (16u) rItemList::rItemParamXml;
 }
@@ -1204,7 +1300,7 @@ MtUI* rItemList::rProtectorParam::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-__attribute__((weak)) bool rItemList::rProtectorParam::load(MtDataReader& in, rItemList::rEquipParamS8* pArray, u32* pUseNum) {
+bool rItemList::rProtectorParam::load(MtDataReader& in, rItemList::rEquipParamS8* pArray, u32* pUseNum) {
     mModelTagId = in.readU32();
     mPowerRev = in.readU32();
     mChance = in.readU32();
@@ -1230,7 +1326,6 @@ __attribute__((weak)) bool rItemList::rProtectorParam::load(MtDataReader& in, rI
 }
 
 bool rItemList::rProtectorParam::save(MtDataWriter& out) {
-    // Approximate from the ELF
     out.writeU32(mModelTagId);
     out.writeU32(mPowerRev);
     out.writeU32(mChance);
@@ -1297,10 +1392,6 @@ bool rItemList::rProtectorParam::save(MtDataWriter& out) {
     return true;
 }
 
-inline rItemList::rProtectorParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rItemList::rProtectorParam::MyDTI rItemList::rProtectorParam::DTI("rItemList::rProtectorParam", &::MtObject::DTI, 64ul, 0u, 0u);
-
 MtObject* rItemList::rProtectorParam::MyDTI::newInstance() const {
     return new (16u) rItemList::rProtectorParam;
 }
@@ -1309,21 +1400,32 @@ const MtDTI& rItemList::rEquipParamS32::getDTI() const {
     return rItemList::rEquipParamS32::DTI;
 }
 
-__attribute__((weak)) void rItemList::rEquipParamS32::createProperty(MtPropertyList& s) {
-    DDON_STUB("rItemList::rEquipParamS32::createProperty")
-    /* stub */
+void rItemList::rEquipParamS32::createProperty(MtPropertyList& s) {
+    s << MtProperty(this, "mKindType", &mKindType, 0, 0);
+    s << MtProperty(this, "mForm", &mForm, 0, 0);
+    s << MtProperty(this, "mValueS32", &mValue.mValueS32, 0, 0);
+    s << MtProperty(this, "mValueU32", &mValue.mValueU32, 0, 0);
 }
 
 MtUI* rItemList::rEquipParamS32::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-__attribute__((weak)) bool rItemList::rEquipParamS32::load(MtDataReader& in) {
-    DDON_STUB("rItemList::rEquipParamS32::load")
-    return {};
+bool rItemList::rEquipParamS32::load(MtDataReader& in) {
+    nDDOIO::readData(in, mKindType);
+    nDDOIO::readData(in, mForm);
+    switch (mForm) {
+        case FORM_TYPE_S32:
+            nDDOIO::readData(in, mValue.mValueS32);
+            break;
+        case FORM_TYPE_U32:
+            nDDOIO::readData(in, mValue.mValueU32);
+            break;
+    }
+    return true;
 }
 
-__attribute__((weak)) bool rItemList::rEquipParamS32::save(MtDataWriter& out) {
+bool rItemList::rEquipParamS32::save(MtDataWriter& out) {
     out.writeU8(mKindType);
     out.writeU8(mForm);
     switch (mForm) {
@@ -1337,14 +1439,45 @@ __attribute__((weak)) bool rItemList::rEquipParamS32::save(MtDataWriter& out) {
     return true;
 }
 
+MtObject* rItemList::rEquipParamS32::MyDTI::newInstance() const {
+    return new (16u) rItemList::rEquipParamS32;
+}
+
 inline rItemList::rEquipParamS32::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 rItemList::rEquipParamS32::MyDTI rItemList::rEquipParamS32::DTI("rItemList::rEquipParamS32", &::MtObject::DTI, 16ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* rItemList::rEquipParamS32::MyDTI::newInstance() const {
-    DDON_STUB("rItemList::rEquipParamS32::MyDTI::newInstance")
-    return nullptr;
-}
+inline rItemList::rEquipParamS8::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rItemList::rEquipParamS8::MyDTI rItemList::rEquipParamS8::DTI("rItemList::rEquipParamS8", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline rItemList::rWeaponParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rItemList::rWeaponParam::MyDTI rItemList::rWeaponParam::DTI("rItemList::rWeaponParam", &::MtObject::DTI, 72ul, 0u, 0u);
+
+inline rItemList::rProtectorParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rItemList::rProtectorParam::MyDTI rItemList::rProtectorParam::DTI("rItemList::rProtectorParam", &::MtObject::DTI, 64ul, 0u, 0u);
+
+inline rItemList::rItemParamXml::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rItemList::rItemParamXml::MyDTI rItemList::rItemParamXml::DTI("rItemList::rItemParamXml", &::MtObject::DTI, 352ul, 0u, 0u);
+
+inline rItemList::rParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rItemList::rParam::MyDTI rItemList::rParam::DTI("rItemList::rParam", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline rItemList::rVsEnemyParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rItemList::rVsEnemyParam::MyDTI rItemList::rVsEnemyParam::DTI("rItemList::rVsEnemyParam", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline rItemList::rItemParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rItemList::rItemParam::MyDTI rItemList::rItemParam::DTI("rItemList::rItemParam", &::MtObject::DTI, 104ul, 0u, 0u);
+
+inline rItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rItemList::MyDTI rItemList::DTI("rItemList", &::cResource::DTI, 224ul, 0u, 0u);
 
 template MtTypedArray<rItemList::rParam>::~MtTypedArray();
 

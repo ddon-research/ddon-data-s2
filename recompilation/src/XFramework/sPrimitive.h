@@ -23,6 +23,7 @@ class MtVector4;
 class cBlendState;
 class cDraw;
 class cPrim;
+class cPrimBuffer;
 class cPrimBufferManager;
 class cPrimTagManager;
 class cPrimTexHandle;
@@ -56,6 +57,7 @@ namespace nPrim { s32 endBranch(cDraw* p_draw, cDraw* sub_draw, u32 nsub_draw); 
 
 class sPrimitive : public cSystem
 {
+    friend class cPrimBuffer;
     friend class cPrimTexHandle;
     friend s32 nPrim::beginBranch(cDraw* p_draw, cDraw* sub_draw, u32 nsub_draw, bool use_vscr);
     friend s32 nPrim::endBranch(cDraw* p_draw, cDraw* sub_draw, u32 nsub_draw);
@@ -317,6 +319,18 @@ inline sPrimitive::sPrimitive() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline sPrimitive* sPrimitive::getInstance() {
+    return mpInstance;
+}
+
+inline cBlendState* sPrimitive::getPrimBlendState() {
+    return &mBlendState;
+}
+
+inline u32 sPrimitive::getPrimModelLtNum() const {
+    return mPrimModelLtNum;
+}
 
 inline void sPrimitive::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sPrimitive::DTI)->memFree(p_addr);

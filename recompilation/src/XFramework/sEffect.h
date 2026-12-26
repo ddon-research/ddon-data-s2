@@ -24,17 +24,24 @@ class MtRangeF;
 class MtSize;
 class MtUI;
 class MtVector3;
+class cOcdEnchant;
+class cOmComponent;
 class cParticleGeneratorModel;
 class cParticleManager;
+class cWeatherScriptIO;
 class cWind;
+class cpEfcSequenceGeneral;
+class cpEffectStatusManager;
 class cpErosionSuperEnemy;
 namespace nDraw { class Material; }
 class rTexture;
 class uBaseEffect;
 class uEffect;
 class uEffect2D;
+class uEffectExt;
 class uMultiFilter;
 class uSimpleEffect;
+class uSynchroAdhesion;
 
 // Declarations
 class sEffect;
@@ -54,12 +61,19 @@ using uintptr = __uintptr_t;
 
 class sEffect : public cSystem
 {
+    friend class cOcdEnchant;
+    friend class cOmComponent;
     friend class cParticleGeneratorModel;
     friend class cParticleManager;
+    friend class cWeatherScriptIO;
+    friend class cpEfcSequenceGeneral;
+    friend class cpEffectStatusManager;
     friend class cpErosionSuperEnemy;
     friend class uBaseEffect;
     friend class uEffect;
     friend class uEffect2D;
+    friend class uEffectExt;
+    friend class uSynchroAdhesion;
 public:
     class MyDTI;
     class MultiFilterControl;
@@ -379,12 +393,36 @@ inline void sEffect::setMultiBlurFilterDrawPriority(u32 DrawPriority) {
     this->mMultiBlurFilterControl.mDrawPriority = DrawPriority;
 }
 
+inline u32 sEffect::getMultiBlurFilterPass() const {
+    return this->mMultiBlurFilterControl.mFilterPass;
+}
+
+inline u32 sEffect::getMultiBlurFilterNum() const {
+    return this->mMultiBlurFilterControl.mFilterNum;
+}
+
+inline u32 sEffect::getMultiBlurFilterDrawMax() const {
+    return this->mMultiBlurFilterControl.mDrawMax;
+}
+
 inline u32 sEffect::getMultiColorCorrectFilterDrawPriority() const {
     return this->mMultiColorCorrectFilterControl.mDrawPriority;
 }
 
 inline void sEffect::setMultiColorCorrectFilterDrawPriority(u32 DrawPriority) {
     this->mMultiColorCorrectFilterControl.mDrawPriority = DrawPriority;
+}
+
+inline u32 sEffect::getMultiColorCorrectFilterPass() const {
+    return this->mMultiColorCorrectFilterControl.mFilterPass;
+}
+
+inline u32 sEffect::getMultiColorCorrectFilterNum() const {
+    return this->mMultiColorCorrectFilterControl.mFilterNum;
+}
+
+inline u32 sEffect::getMultiColorCorrectFilterDrawMax() const {
+    return this->mMultiColorCorrectFilterControl.mDrawMax;
 }
 
 inline u32 sEffect::getMultiGodRaysFilterDrawPriority() const {
@@ -395,12 +433,36 @@ inline void sEffect::setMultiGodRaysFilterDrawPriority(u32 DrawPriority) {
     this->mMultiGodRaysFilterControl.mDrawPriority = DrawPriority;
 }
 
+inline u32 sEffect::getMultiGodRaysFilterPass() const {
+    return this->mMultiGodRaysFilterControl.mFilterPass;
+}
+
+inline u32 sEffect::getMultiGodRaysFilterNum() const {
+    return this->mMultiGodRaysFilterControl.mFilterNum;
+}
+
+inline u32 sEffect::getMultiGodRaysFilterDrawMax() const {
+    return this->mMultiGodRaysFilterControl.mDrawMax;
+}
+
 inline u32 sEffect::getMultiBloomFilterDrawPriority() const {
     return this->mMultiBloomFilterControl.mDrawPriority;
 }
 
 inline void sEffect::setMultiBloomFilterDrawPriority(u32 DrawPriority) {
     this->mMultiBloomFilterControl.mDrawPriority = DrawPriority;
+}
+
+inline u32 sEffect::getMultiBloomFilterPass() const {
+    return this->mMultiBloomFilterControl.mFilterPass;
+}
+
+inline u32 sEffect::getMultiBloomFilterNum() const {
+    return this->mMultiBloomFilterControl.mFilterNum;
+}
+
+inline u32 sEffect::getMultiBloomFilterDrawMax() const {
+    return this->mMultiBloomFilterControl.mDrawMax;
 }
 
 inline u32 sEffect::getAdhesionDivideMax() const {
@@ -418,6 +480,62 @@ inline void sEffect::setCollisionParamFilter(u32 Filter) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline bool sEffect::checkKillNo(u32 KillNo) {
+    return mKillNoMax >= KillNo && mKillNoMin <= KillNo;
+}
+
+inline const sCollision::Param sEffect::getCollisionParam() const {
+    return mCollisionParam;
+}
+
+inline f32 sEffect::getCullingDistSq(u32 No) const {
+    // unproven
+    return mCullingDist[No][1];
+}
+
+inline MtSize sEffect::getDefaultScreenSize() const {
+    return mDefaultScreenSize;
+}
+
+inline u32 sEffect::getExclusionTrait() const {
+    return mExclusionTrait;
+}
+
+inline f32 sEffect::getLensFlareScale(u32 View) const {
+    return mLensFlareScale[View < 8 ? View : 0];
+}
+
+inline u32 sEffect::getTimer() const {
+    // unproven
+    return mTimer;
+}
+
+inline cWind* sEffect::getWind() {
+    return &mWind;
+}
+
+__attribute__((used)) inline void sEffect::setAdhesionDivideMax(u32 Max) {
+    if (Max == 0) {
+        return;
+    }
+    if (Max <= 255) {
+        mAdhesionDivideMax = Max;
+    }
+}
+
+inline void sEffect::setDefaultScreenSize(const MtSize& DefaultScreenSize) {
+    mDefaultScreenSize = DefaultScreenSize;
+}
+
+inline void sEffect::setLifeRateCurveFlag(bool LifeRateCurveFlag) {
+    mLifeRateCurveFlag = LifeRateCurveFlag;
+}
+
+inline void sEffect::MultiFilterControl::setDrawPriority(u32 DrawPriority) {
+    // unproven
+    mDrawPriority = DrawPriority;
+}
 
 inline void* sEffect::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::sEffect::DTI)->memAlloc(sz, align, ::sEffect::DTI.::MtDTI::mID);

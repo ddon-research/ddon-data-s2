@@ -165,6 +165,27 @@ inline void* uGUIGaugeArts::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void uGUIGaugeArts::addGaugeCursorOffset(MtVector2& pos) {
+    mGaugeCursorOffset += pos;
+    adjustGaugeCursorOffsetLimit();
+}
+
+inline void uGUIGaugeArts::adjustGaugeCursorOffsetLimit() {
+    if (mGaugeCursorOffset.length() > mGaugeLimitLength) {
+        mGaugeCursorOffset = mGaugeCursorOffset.normalize();
+        mGaugeCursorOffset *= mGaugeLimitLength;
+    }
+}
+
+inline MtVector2& uGUIGaugeArts::getGaugeCursorOffset() {
+    // unproven
+    return mGaugeCursorOffset;
+}
+
+inline bool uGUIGaugeArts::getGaugeMouseInputMode() {
+    return mGaugeMouseInputMode;
+}
+
 inline MtAllocator* uGUIGaugeArts::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIGaugeArts::DTI);
 }

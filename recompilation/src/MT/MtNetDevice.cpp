@@ -3,6 +3,7 @@
 #include <_kernel.h>
 #include <_pthread.h>
 #include <stdlib.h>
+#include <string.h>
 #include "MtNetDevice.h"
 #include "MtAllocator.h"
 #include "MtDTI.h"
@@ -14,23 +15,122 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) s32 MtNetBase64Url::encode(const void* pIn, u32 cIn, void* pOut, u32 cOut) {
-    DDON_STUB("MtNetBase64Url::encode")
+__attribute__((weak)) s32 MtNetBase64::encode(const void* pIn, u32 cIn, void* pOut, u32 cOut) {
+    DDON_STUB("MtNetBase64::encode")
     return {};
 }
 
-__attribute__((weak)) s32 MtNetBase64Url::decode(const void* pIn, u32 cIn, void* pOut, u32 cOut) {
-    DDON_STUB("MtNetBase64Url::decode")
-    return {};
+s32 MtNetBase64Url::encode(const void* pIn, u32 cIn, void* pOut, u32 cOut) {
+    if (pIn == nullptr || cIn == 0) {
+        return -1;
+    }
+    
+    static const u8 base64trans[65] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+    const u8* pIn8 = static_cast<const u8*>(pIn);
+    u8* pOut8 = static_cast<u8*>(pOut);
+    u32 ri = 0;
+    u32 wi = 0;
+    s32 size = 0;
+    do {
+        u8 tmpIn[3] = {};
+        u8 tmpOut[4] = {};
+        u32 bytes = 4;
+        for (u32 i = 0; i < 3; ++i) {
+            if (ri + i < cIn) {
+                tmpIn[i] = pIn8[ri + i];
+            } else {
+                --bytes;
+            }
+        }
+        if (bytes >= 1) {
+            tmpOut[0] = base64trans[tmpIn[0] >> 2];
+        }
+        if (bytes >= 2) {
+            tmpOut[1] = base64trans[((tmpIn[0] << 4) & 0x30) | (tmpIn[1] >> 4)];
+        }
+        if (bytes >= 3) {
+            tmpOut[2] = base64trans[((tmpIn[1] << 2) & 0x3c) | (tmpIn[2] >> 6)];
+        }
+        if (bytes >= 4) {
+            tmpOut[3] = base64trans[tmpIn[2] & 0x3f];
+        }
+        for (u32 i = 0; i < bytes; ++i) {
+            if (pOut8 != nullptr && wi + i < cOut) {
+                pOut8[wi + i] = tmpOut[i];
+            }
+            ++size;
+        }
+            ri += 3;
+        wi += 4;
+    } while (ri < cIn);
+    return size;
+}
+
+s32 MtNetBase64Url::decode(const void* pIn, u32 cIn, void* pOut, u32 cOut) {
+    if (pIn == nullptr || cIn == 0) {
+        return -1;
+    }
+    
+    const u8* pIn8 = static_cast<const u8*>(pIn);
+    u8* pOut8 = static_cast<u8*>(pOut);
+    u32 ri = 0;
+    u32 wi = 0;
+    s32 size = 0;
+    do {
+        u8 tmpIn[4] = {};
+        u8 tmpOut[3] = {};
+        u32 bytes = 3;
+        for (u8 i = 0; i < 4; ++i) {
+            if (ri + i < cIn) {
+                u8 c = pIn8[ri + i];
+                u8 code;
+                if (c >= 'A' && c <= 'Z') {
+                    code = c - 'A';
+                } else if (c >= 'a' && c <= 'z') {
+                    code = c - 'a' + 26;
+                } else if (c >= '0' && c <= '9') {
+                    code = c - '0' + 52;
+                } else if (c == '-') {
+                    code = 62;
+                } else if (c == '_') {
+                    code = 63;
+                } else {
+                    code = 0xff;
+                }
+                tmpIn[i] = code;
+            } else {
+                --bytes;
+            }
+            if (tmpIn[i] == 0xff) {
+                return -1;
+            }
+        }
+        if (bytes >= 1) {
+            tmpOut[0] = (tmpIn[0] << 2) | (tmpIn[1] >> 4);
+        }
+        if (bytes >= 2) {
+            tmpOut[1] = (tmpIn[1] << 4) | (tmpIn[2] >> 2);
+        }
+        if (bytes >= 3) {
+            tmpOut[2] = (tmpIn[2] << 6) | tmpIn[3];
+        }
+        for (u32 i = 0; i < bytes; ++i) {
+            if (pOut8 != nullptr && wi + i < cOut) {
+                pOut8[wi + i] = tmpOut[i];
+            }
+            ++size;
+        }
+            ri += 4;
+        wi += 3;
+    } while (ri < cIn);
+    return size;
 }
 
 u16 MtNetByteOrder::netToHost16(u16 net_u16) {
-    // Approximate from the ELF
     return __builtin_bswap16(static_cast<unsigned short>(net_u16));
 }
 
 u16 MtNetByteOrder::hostToNet16(u16 host_u16) {
-    // Approximate from the ELF
     return __builtin_bswap16(static_cast<unsigned short>(host_u16));
 }
 
@@ -61,6 +161,11 @@ s32 MtNetLog::getLevel() {
 MtNetLog::~MtNetLog() {
 }
 
+MtNetRandom::~MtNetRandom() {
+    DDON_STUB("MtNetRandom::~MtNetRandom")
+    /* stub */
+}
+
 const MtDTI& MtNetServiceError::getDTI() const {
     return MtNetServiceError::DTI;
 }
@@ -69,13 +174,70 @@ void* MtNetServiceError::operator new(size_t sz, u32 align) {
     return MtMemoryAllocator::getAllocator(MtNetServiceError::DTI)->memAlloc(sz, align, MtNetServiceError::DTI.mID);
 }
 
+MtNetServiceError::MtNetServiceError() {
+    mpInstance = this;
+    mSupportService = 0xffffffff;
+    memset(mInfo, 0, sizeof(mInfo));
+    for (s32 idx = 0; idx < MAX_NUM_TARGET; idx++) {
+        mTarget[idx].mpObject = nullptr;
+        mTarget[idx].mIndex = -1;
+    }
+    clearInternalError();
+}
+
 MtNetServiceError::~MtNetServiceError() {
     MtNetServiceError::mpInstance = nullptr;
 }
 
-__attribute__((weak)) void MtNetServiceError::add(s32 level, MtNetError* err, const void* obj) {
-    DDON_STUB("MtNetServiceError::add")
-    /* stub */
+void MtNetServiceError::add(s32 level, MtNetError* err, const void* obj) {
+    if (err == nullptr || level == LEVEL_NONE || obj == nullptr) {
+        return;
+    }
+    Target* tgt = nullptr;
+    if (obj != TARGET_ANYBODY) {
+        for (s32 idx = 0; idx < MAX_NUM_TARGET; idx++) {
+            if (mTarget[idx].mpObject == obj) {
+                tgt = &mTarget[idx];
+                break;
+            }
+        }
+        if (tgt == nullptr) {
+            return;
+        }
+    }
+    switch (err->mNo & 0xff0000) {
+    case 0x0:
+        if ((mSupportService & SERVICE_CONTEXT) == 0) {
+            return;
+        }
+        break;
+    case 0x50000:
+        if ((mSupportService & SERVICE_SESSION) == 0) {
+            return;
+        }
+        break;
+    case 0x90000:
+        if ((mSupportService & SERVICE_RANKING) == 0) {
+            return;
+        }
+        break;
+    default:
+        return;
+    }
+    lock();
+    for (s32 i = 0; i < MAX_NUM_INFO; i++) {
+        s32 infoLv = mInfo[i].mLevel;
+        if (infoLv >= level) {
+            break;
+        }
+        if (!mInfo[i].mIsGot) {
+            mInfo[i].mLevel = level;
+            mInfo[i].mError = *err;
+            mInfo[i].mIndex = tgt != nullptr ? tgt->mIndex : -1;
+            break;
+        }
+    }
+    unlock();
 }
 
 bool MtNetServiceError::isExist() {
@@ -83,131 +245,62 @@ bool MtNetServiceError::isExist() {
 }
 
 s32 MtNetServiceError::get(MtNetError* err, s32* index) {
-    // Approximate from the ELF
-    if (mIsThreadSafe) {
-        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
-            abort();
+    s32 level = LEVEL_NONE;
+    lock();
+    if (mInfo[0].mLevel != LEVEL_NONE) {
+        mInfo[0].mIsGot = true;
+        if (err != nullptr) {
+            *err = mInfo[0].mError;
         }
-        s32 t0 = mLockCount;
-        mLockCount = t0 + 1;
-        s32 t1 = mInfo[0].mLevel;
-        if (t1 != 0) {
-            mInfo[0].mIsGot = true;
-            if (err != nullptr) {
-                *err = mInfo[0].mError;
-                s32 t2 = mInfo[0].mLevel;
-                if (index != nullptr) {
-                    *index = mInfo[0].mIndex;
-                }
-                if (mIsThreadSafe) {
-                    mLockCount = mLockCount - 1;
-                    if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                        abort();
-                    }
-                }
-                return t2;
-            } else {
-                if (index != nullptr) {
-                    *index = mInfo[0].mIndex;
-                    if (mIsThreadSafe) {
-                        mLockCount = mLockCount - 1;
-                        if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                            abort();
-                        }
-                    }
-                } else {
-                    if (mIsThreadSafe) {
-                        mLockCount = t0;
-                        if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                            abort();
-                        }
-                    }
-                }
-                return t1;
-            }
-        } else {
-            if (mIsThreadSafe) {
-                mLockCount = t0;
-                if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                    abort();
-                }
-            }
-            return 0;
+        level = mInfo[0].mLevel;
+        if (index != nullptr) {
+            *index = mInfo[0].mIndex;
         }
-    } else {
-        s32 t1 = mInfo[0].mLevel;
-        if (t1 != 0) {
-            mInfo[0].mIsGot = true;
-            if (err != nullptr) {
-                *err = mInfo[0].mError;
-                s32 t2 = mInfo[0].mLevel;
-                if (index != nullptr) {
-                    *index = mInfo[0].mIndex;
-                }
-                if (mIsThreadSafe) {
-                    mLockCount = mLockCount - 1;
-                    if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                        abort();
-                    }
-                }
-                return t2;
+    }
+    unlock();
+    return level;
+}
+
+void MtNetServiceError::clear() {
+    lock();
+    if (mInfo[0].mLevel != LEVEL_NONE) {
+        for (s32 i = 0; i < MAX_NUM_INFO; i++) {
+            if (i == MAX_NUM_INFO - 1) {
+                mInfo[i].mIsGot = false;
+                mInfo[i].mLevel = LEVEL_NONE;
+                mInfo[i].mError.mNo = 0;
+                mInfo[i].mError.mCause = 0;
+                mInfo[i].mError.mNative = 0;
+                mInfo[i].mIndex = -1;
             } else {
-                if (index != nullptr) {
-                    *index = mInfo[0].mIndex;
-                }
-                if (mIsThreadSafe) {
-                    mLockCount = mLockCount - 1;
-                    if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                        abort();
-                    }
-                }
-                return t1;
+                mInfo[i].mIsGot = mInfo[i + 1].mIsGot;
+                mInfo[i].mLevel = mInfo[i + 1].mLevel;
+                mInfo[i].mError = mInfo[i + 1].mError;
+                mInfo[i].mIndex = mInfo[i + 1].mIndex;
             }
-        } else {
-            if (mIsThreadSafe) {
-                mLockCount = mLockCount - 1;
-                if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                    abort();
-                }
-            }
-            return 0;
+        }
+    }
+    unlock();
+}
+
+void MtNetServiceError::addTarget(const void* obj) {
+    for (s32 idx = 0; idx < MAX_NUM_TARGET; idx++) {
+        if (mTarget[idx].mpObject == nullptr) {
+            mTarget[idx].mpObject = obj;
+            mTarget[idx].mIndex = -1;
+            break;
         }
     }
 }
 
-__attribute__((weak)) void MtNetServiceError::clear() {
-    DDON_STUB("MtNetServiceError::clear")
-    /* stub */
-}
-
-void MtNetServiceError::addTarget(const void* obj) {
-    // Approximate from the ELF
-    s32 idx = 0;
-    Target* p1 = &mTarget[0];
-    do {
-        if (p1->mpObject == nullptr) {
-            p1->mpObject = obj;
-            mTarget[idx].mIndex = -1;
-            return;
-        }
-        idx += 1;
-        p1 += static_cast<int>(1);
-    } while (idx <= 15);
-}
-
 void MtNetServiceError::removeTarget(const void* obj) {
-    // Approximate from the ELF
-    s32 idx = 0;
-    Target* p1 = &mTarget[0];
-    do {
-        if (obj == p1->mpObject) {
-            p1->mpObject = nullptr;
+    for (s32 idx = 0; idx < MAX_NUM_TARGET; idx++) {
+        if (mTarget[idx].mpObject == obj) {
+            mTarget[idx].mpObject = nullptr;
             mTarget[idx].mIndex = -1;
-            return;
+            break;
         }
-        idx += 1;
-        p1 += static_cast<int>(1);
-    } while (idx <= 15);
+    }
 }
 
 inline MtNetServiceError::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -220,7 +313,7 @@ MtObject* MtNetServiceError::MyDTI::newInstance() const {
     return new (16u) MtNetServiceError;
 }
 
-__attribute__((weak)) void MtNetTime::updateTime() {
+void MtNetTime::updateTime() {
     mCS.lock();
     SceKernelTimespec tp;
     sceKernelClockGettime(4, &tp);
@@ -238,7 +331,11 @@ MtNetTime::Total MtNetTime::getTotalTime() const {
 }
 
 MtNetTime::~MtNetTime() {
-    DDON_STUB("MtNetTime::~MtNetTime")
-    /* stub */
+}
+
+inline void MtNetServiceError::clearInternalError() {
+    lock();
+    memset(&mInternalError, 0, sizeof(mInternalError));
+    unlock();
 }
 

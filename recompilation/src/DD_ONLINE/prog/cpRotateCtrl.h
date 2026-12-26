@@ -15,6 +15,15 @@ class MtObject;
 class MtPropertyList;
 class MtQuaternion;
 class MtVector3;
+class cEmActAtkDashEnd;
+class cEmActAtkDashFinish;
+class cEmActDamageBase;
+class cHumanActBlow;
+class cHumanActShrinkBase;
+class cJob01Custom01;
+class cJob02Custom01;
+class cJob09DelayAttack;
+class cJob10Custom02;
 class uDDOModel;
 
 // Declarations
@@ -30,6 +39,15 @@ using u32 = unsigned int;
 
 class cpRotateCtrl : public cpComponent
 {
+    friend class cEmActAtkDashEnd;
+    friend class cEmActAtkDashFinish;
+    friend class cEmActDamageBase;
+    friend class cHumanActBlow;
+    friend class cHumanActShrinkBase;
+    friend class cJob01Custom01;
+    friend class cJob02Custom01;
+    friend class cJob09DelayAttack;
+    friend class cJob10Custom02;
     friend class uDDOModel;
 public:
     enum INTER_MODE
@@ -131,6 +149,10 @@ inline void cpRotateCtrl::setBusy(bool enable) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline bool cpRotateCtrl::isBusy() {
+    return mIsBusy;
+}
 
 inline MtAllocator* cpRotateCtrl::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpRotateCtrl::DTI);

@@ -46,6 +46,117 @@ namespace nObjCondition {
     };
 }  // namespace nObjCondition
 
+namespace nObjCondition {
+    enum OCD_BANK
+    {
+        OCD_BANK0 = 0,
+        OCD_BANK1 = 1,
+        OCD_BANK2 = 2,
+        OCD_BANK3 = 3,
+        OCD_BANK4 = 4,
+        OCD_BANK5 = 5,
+        OCD_BANK6 = 6,
+        OCD_BANK_NUM = 7,
+        OCD_BANK_SHIFT = 12,
+        OCD_BANK0_B = 0,
+        OCD_BANK1_B = 4096,
+        OCD_BANK2_B = 8192,
+        OCD_BANK3_B = 12288,
+        OCD_BANK4_B = 16384,
+        OCD_BANK5_B = 20480,
+        OCD_BANK6_B = 24576,
+    };
+}  // namespace nObjCondition
+
+namespace nObjCondition {
+    enum OCD_COMMON_BANK
+    {
+        OCD_COMMON_BANK_INIT = 0,
+        OCD_BANK_GOOD = 0,
+        OCD_BANK_BAD = 1,
+        OCD_BANK_ENCHANT = 2,
+        OCD_BANK_HUMAN = 3,
+        OCD_BANK_ENEMY = 4,
+        OCD_BANK_USE_NUM = 5,
+    };
+}  // namespace nObjCondition
+
+namespace nObjCondition {
+    enum OCD_ENCHANT_TYPE
+    {
+        OCD_ENCHANT_TYPE_INIT = 8193,
+        OCD_ENCHANT_FIRE = 8193,
+        OCD_ENCHANT_ICE = 8194,
+        OCD_ENCHANT_THUNDER = 8195,
+        OCD_ENCHANT_HOLY = 8196,
+        OCD_ENCHANT_DARK = 8197,
+        OCD_ENCHANT_TYPE_END = 8198,
+    };
+}  // namespace nObjCondition
+
+namespace nObjCondition {
+    enum OCD_ENEMY_TYPE
+    {
+        OCD_ENEMY_TYPE_INIT = 16385,
+        OCD_ENEMY_PHYS_MAGIC_CHANGE = 16385,
+        OCD_ENEMY_EROSION_CANCEL = 16386,
+        OCD_ENEMY_RAGE_SHRINK_AFTER_CHANCE = 16387,
+        OCD_ENEMY_TYPE_END = 16388,
+    };
+}  // namespace nObjCondition
+
+namespace nObjCondition {
+    enum OCD_GOOD_TYPE
+    {
+        OCD_GOOD_TYPE_INIT = 1,
+        OCD_GOOD_PHYS_ATK = 1,
+        OCD_GOOD_PHYS_DEF = 2,
+        OCD_GOOD_MGC_ATK = 3,
+        OCD_GOOD_MGC_DEF = 4,
+        OCD_GOOD_POWER = 5,
+        OCD_GOOD_ENDURANCE = 6,
+        OCD_GOOD_GUTS = 7,
+        OCD_GOOD_FIRE_DEF = 8,
+        OCD_GOOD_ICE_DEF = 9,
+        OCD_GOOD_ELECTRIC_DEF = 10,
+        OCD_GOOD_HOLY_DEF = 11,
+        OCD_GOOD_DARK_DEF = 12,
+        OCD_GOOD_ABILITY098 = 13,
+        OCD_GOOD_ICE_ATK = 14,
+        OCD_GOOD_ELECTRIC_ATK = 15,
+        OCD_GOOD_HORY_ATK = 16,
+        OCD_GOOD_DARK_ATK = 17,
+        OCD_GOOD_HIT_POINT = 18,
+        OCD_GOOD_STAMINA = 19,
+        OCD_GOOD_MIND_WEAK = 20,
+        OCD_GOOD_WEIGHT = 21,
+        OCD_GOOD_CRAFT_TIME = 22,
+        OCD_GOOD_CRAFT_LUCK = 23,
+        OCD_GOOD_EXP_LUCK = 24,
+        OCD_GOOD_MONEY_LUCK = 25,
+        OCD_GOOD_EROSION_ENDURANCE = 26,
+        OCD_GOOD_ABILITY370 = 27,
+        OCD_GOOD_TYPE_END = 28,
+    };
+}  // namespace nObjCondition
+
+namespace nObjCondition {
+    enum OCD_HUMAN_TYPE
+    {
+        OCD_HUMAN_TYPE_INIT = 12289,
+        OCD_HUMAN_ATTACK_CIRCLE = 12289,
+        OCD_HUMAN_DEFENSE_CIRCLE = 12290,
+        OCD_HUMAN_LANTHANUM = 12291,
+        OCD_HUMAN_EXPLOSIVE_ARROW = 12292,
+        OCD_HUMAN_ELEMENT_COVER = 12293,
+        OCD_HUMAN_WEAKENING = 12294,
+        OCD_HUMAN_GOLD_STONE_BUFF = 12295,
+        OCD_HUMAN_IRON_CIRCLE = 12296,
+        OCD_HUMAN_SOLACE_CIRCLE = 12297,
+        OCD_HUMAN_TYPE_END = 12298,
+    };
+}  // namespace nObjCondition
+
 // Declarations
 namespace nObjCondition { struct stHolyAbsorpReqInfo; }
 namespace nObjCondition { struct stHolyAbsorpReqMsg; }
@@ -56,6 +167,41 @@ namespace nObjCondition { struct stOcdActiveMsg; }
 using u16 = unsigned short;
 using u32 = unsigned int;
 using u8 = unsigned char;
+
+namespace nObjCondition {
+
+    enum
+    {
+        OCD_GOOD_TYPE_INIT_INDEX = 0,
+        OCD_GOOD_TYPE_END_INDEX = 28,
+        OCD_BAD_TYPE_INIT_INDEX = 28,
+        OCD_BAD_TYPE_END_INDEX = 60,
+        OCD_ENCHANT_TYPE_INIT_INDEX = 60,
+        OCD_ENCHANT_TYPE_END_INDEX = 66,
+        OCD_HUMAN_TYPE_INIT_INDEX = 60,
+        OCD_HUMAN_TYPE_END_INDEX = 70,
+        OCD_ENEMY_TYPE_INIT_INDEX = 70,
+        OCD_ENEMY_TYPE_END_INDEX = 74,
+        OCD_GOOD_TYPE_NUM = 27,
+        OCD_BAD_TYPE_NUM = 31,
+        OCD_ENCHANT_TYPE_NUM = 5,
+        OCD_HUMAN_TYPE_NUM = 9,
+        OCD_ENEMY_TYPE_NUM = 3,
+        OCD_ALL_NUM = 75,
+    };
+
+    enum
+    {
+        OCD_DAMAGE_EFECTSE_SPAN_HIT = 10,
+        OCD_DAMAGE_EFECTSE_SPAN_SCROLL = 60,
+        OCD_DAMAGE_EFECTSE_SPAN_NONE = -1,
+        OCD_ACTIVE_SPAN_HIT = 60,
+        OCD_ACTIVE_SPAN_SCROLL = 60,
+        OCD_ACTIVE_SPAN_ZONE = 30,
+        OCD_ACTIVE_SPAN_NONE = -1,
+    };
+
+}  // namespace nObjCondition
 
 namespace nObjCondition {
     struct stHolyAbsorpReqMsg
@@ -129,4 +275,44 @@ namespace nObjCondition {
 
 inline bool nObjCondition::stHolyAbsorpReqInfo::isSeted() const {
     return this->mIsSeted;
+}
+
+inline void nObjCondition::stHolyAbsorpReqInfo::clear() {
+    mReqMsg.clear();
+    mIsSeted = false;
+}
+
+inline void nObjCondition::stHolyAbsorpReqInfo::setReqMsg(const nObjCondition::stHolyAbsorpReqMsg& msg) {
+    mReqMsg.copy(msg);
+    mIsSeted = true;
+}
+
+inline nObjCondition::stHolyAbsorpReqInfo::stHolyAbsorpReqInfo() {
+    clear();
+}
+
+inline void nObjCondition::stHolyAbsorpReqMsg::clear() {
+    mAtkUID = 0;
+    mDfdUID = 0;
+    mHealVal = 0;
+}
+
+inline void nObjCondition::stHolyAbsorpReqMsg::copy(const nObjCondition::stHolyAbsorpReqMsg& msg) {
+    mAtkUID = msg.mAtkUID;
+    mDfdUID = msg.mDfdUID;
+    mHealVal = msg.mHealVal;
+}
+
+inline nObjCondition::stHolyAbsorpReqMsg::stHolyAbsorpReqMsg() {
+    clear();
+}
+
+inline void nObjCondition::stOcdActiveMsg::reset() {
+    // unproven
+    mOcdUIDMsg = 0u;
+    mOcdActiveLvMsg = 0u;
+    mIsStandby = false;
+}
+
+inline nObjCondition::stOcdActiveMsg::stOcdActiveMsg() : mOcdUIDMsg(0), mOcdActiveLvMsg(0), mIsStandby(false) {
 }

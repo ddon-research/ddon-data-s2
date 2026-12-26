@@ -23,7 +23,6 @@ const MtDTI& rStageAdjoinList::getDTI() const {
 }
 
 rStageAdjoinList::cAdjoinInfo* rStageAdjoinList::getNextStageAdjoinInfo(s32 destinationStageNo) const {
-    // Approximate from the ELF
     if (mAdjoinInfo.mLength != 0) {
         unsigned int i2 = 0;
         do {
@@ -50,8 +49,7 @@ MT_CTSTR rStageAdjoinList::getExt() const {
     return "sal";
 }
 
-__attribute__((noinline)) rStageAdjoinList::~rStageAdjoinList() {
-    // Approximate from the ELF
+rStageAdjoinList::~rStageAdjoinList() {
     if (mAdjoinInfo.mLength != 0) {
         u32 v0_0 = mAdjoinInfo.mLength;
         unsigned int i0_3 = 0;
@@ -117,30 +115,30 @@ bool rStageAdjoinList::load(MtStream& in) {
     return false;
 }
 
-__attribute__((weak)) bool rStageAdjoinList::save(MtStream& out) {
-        MtDataWriter w(out, 4096u, 4096u);
-        (&w)->writeU32(0x4C4153);
-        (&w)->writeU32(4);
-        (&w)->writeU16(mStageNo);
-        nDDOIO::writeMtArray(w, mAdjoinInfo);
-        (&w)->writeU32(mJumpPosition.mLength);
-        MtFloat3 t3;
-        if (mJumpPosition.mLength != 0) {
-            u32 t1 = 0;
-            do {
-                cJumpPosition* t2 = static_cast<cJumpPosition*>(mJumpPosition.mpArray[(int)t1]);
-                t3.x = t2->mPos.x;
-                t3.y = t2->mPos.y;
-                t3.z = t2->mPos.z;
-                (&w)->writeV3(t3);
-                u32 t4 = t2->mQuestId;
-                (&w)->writeU32(t4);
-                u32 t5 = t2->mFlagId;
-                (&w)->writeU32(t5);
-                ++t1;
-            } while (t1 < mJumpPosition.mLength);
-        }
-        return true;
+bool rStageAdjoinList::save(MtStream& out) {
+    MtDataWriter w(out, 4096u, 4096u);
+    (&w)->writeU32(0x4C4153);
+    (&w)->writeU32(4);
+    (&w)->writeU16(mStageNo);
+    nDDOIO::writeMtArray(w, mAdjoinInfo);
+    (&w)->writeU32(mJumpPosition.mLength);
+    MtFloat3 t3;
+    if (mJumpPosition.mLength != 0) {
+        u32 t1 = 0;
+        do {
+            cJumpPosition* t2 = static_cast<cJumpPosition*>(mJumpPosition.mpArray[(int)t1]);
+            t3.x = t2->mPos.x;
+            t3.y = t2->mPos.y;
+            t3.z = t2->mPos.z;
+            (&w)->writeV3(t3);
+            u32 t4 = t2->mQuestId;
+            (&w)->writeU32(t4);
+            u32 t5 = t2->mFlagId;
+            (&w)->writeU32(t5);
+            ++t1;
+        } while (t1 < mJumpPosition.mLength);
+    }
+    return true;
 }
 
 inline rStageAdjoinList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -156,7 +154,6 @@ const MtDTI& rStageAdjoinList::cAdjoinInfo::getDTI() const {
 }
 
 rStageAdjoinList::cAdjoinInfo::~cAdjoinInfo() {
-    // Approximate from the ELF
     if (mIndex.mLength != 0) {
         u32 v0_0 = mIndex.mLength;
         unsigned int i0_3 = 0;

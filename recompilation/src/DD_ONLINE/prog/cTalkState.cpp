@@ -1,9 +1,13 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cTalkState.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtPropertyList.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "nTalk.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
@@ -59,13 +63,13 @@ void cTalkState::initialize() {
     mNextState = getState();
 }
 
-__attribute__((weak)) void cTalkState::finalize() {
+void cTalkState::finalize() {
 }
 
-__attribute__((weak)) void cTalkState::update() {
+void cTalkState::update() {
 }
 
-__attribute__((weak)) void cTalkState::updateUnitPtr() {
+void cTalkState::updateUnitPtr() {
 }
 
 void cTalkState::talkEnd() {
@@ -89,7 +93,7 @@ cTalkState::cTalkState(u8 r0) {
 cTalkState::~cTalkState() {
 }
 
-__attribute__((weak)) void cTalkState::createProperty(MtPropertyList& s) {
+void cTalkState::createProperty(MtPropertyList& s) {
 }
 
 inline cTalkState::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

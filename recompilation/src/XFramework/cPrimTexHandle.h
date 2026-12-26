@@ -76,6 +76,13 @@ inline void* cPrimTexHandle::operator new(size_t sz, void* p_addr) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline void cPrimTexHandle::clear() {
+    mCurrentIdx = 0;
+    mTextureSize = 0;
+    mTextureNum = 0;
+    mpTexture = nullptr;
+}
+
 inline void* cPrimTexHandle::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cPrimTexHandle::DTI)->memAlloc(sz, align, ::cPrimTexHandle::DTI.::MtDTI::mID);
 }

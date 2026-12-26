@@ -488,6 +488,10 @@ inline void* cContext::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline u8 cContext::getId() {
+    return this->mId;
+}
+
 inline void* cContextCharacter::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -876,12 +880,24 @@ inline void cContextCharacter::setBowNetUpdateFlag(u32 flag) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void cContext::setId(u8 id) {
+    mId = id;
+}
+
+inline void cContextCharacter::clrIsReqAction(u32 idx) {
+    mIsReqAction &= ~(1 << idx);
+}
+
 inline MtAllocator* cContextCharacter::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cContextCharacter::DTI);
 }
 
 inline void* cContextCharacter::operator new(size_t sz, u32 align) {
     return cContextCharacter::getAllocator()->memAlloc(sz, align, cContextCharacter::DTI.getID());
+}
+
+inline void cContextCharacter::setIsReqAction(u32 idx) {
+    mIsReqAction |= 1 << idx;
 }
 
 inline void cContext::operator delete(void* p_addr) {

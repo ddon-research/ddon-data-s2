@@ -42,8 +42,19 @@ __attribute__((weak)) nPhysics::SHAPES nPhysics::SHAPES::transform(const nPhysic
     __builtin_unreachable();
 }
 
-__attribute__((weak)) void nPhysics::SHAPES::operator=(const nPhysics::SHAPES& source) {
-    DDON_STUB("nPhysics::SHAPES::operator=")
-    /* stub */
+void nPhysics::SHAPES::operator=(const nPhysics::SHAPES& source) {
+    const u32 t1 = source.NumShape;
+    const u32 t2 = source.Status;
+    const u32 t3 = source.ScrollType;
+    const u32 t4 = source.ScrollFilter;
+    NumShape = t1;
+    Status = t2;
+    ScrollType = t3;
+    ScrollFilter = t4;
+    CircumscribedAABB.operator=(source.CircumscribedAABB);
+    Velocity.load(source.Velocity);
+    for (u32 i = 0; i < NumShape; i++) {
+        Shape[i].operator=(source.Shape[i]);
+    }
 }
 

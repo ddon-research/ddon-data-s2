@@ -2,6 +2,7 @@
 #include <new>
 #include <_pthread.h>
 #include <stdlib.h>
+#include <system_error>
 #include "sAIPawnSys.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCRC.h"
@@ -25,6 +26,9 @@
 #include "cpPawnThink.h"
 #include "../../generated/shared/nDDOMath.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rAIPawnOrder.h"
 #include "rAIPawnSkillParam.h"
 #include "rEffectProvider.h"
@@ -67,37 +71,230 @@ void* sAIPawnSys::operator new(size_t sz, u32 align) {
 }
 
 sAIPawnSys::sAIPawnSys() {
-    DDON_STUB("sAIPawnSys::sAIPawnSys")
-    /* stub */
+    if (sAIPawnSys::mpInstance == nullptr) sAIPawnSys::mpInstance = this;
+    mAIPawnRotateNo = 1;
+    mReqPawnOrder.elems[0] = 0u;
+    mReqPawnOrder.elems[1] = 0u;
+    mReqPawnOrder.elems[2] = 0u;
+    mAIPawnOrderTargetTime = 0.0f;
+    mAIPawnRotateDisable = false;
+    mAIPawnRotateFourceUpdate = false;
+    mAIPawnRotateTbl.elems[2] = 0u;
+    mAIPawnRotateTbl.elems[3] = 0u;
+    mAIPawnRotateTbl.elems[0] = 0u;
+    mAIPawnRotateTbl.elems[1] = 0u;
+    mpPawnOrderTarget = nullptr;
+    mpPawnOwnerTargetOld = nullptr;
+    mpPawnOwnerTarget = nullptr;
+    mNetMsgPawnOrder = 0xffffffff;
+    mNetMsgPawnPartyIndex = 0xffffffff;
+    mNetMsgNgTimer = 0.0f;
+    mAIPawnReqPartyInDeployLimit = 0.0f;
+    mIsDispPawnTargetUi = false;
 }
 
 sAIPawnSys::~sAIPawnSys() {
-    DDON_STUB("sAIPawnSys::~sAIPawnSys")
-    /* stub */
+    if (mpInstance == this) {
+        mpInstance = nullptr;
+    }
 }
 
-__attribute__((weak)) void sAIPawnSys::move() {
-    DDON_STUB("sAIPawnSys::move")
-    /* stub */
+void sAIPawnSys::move() {
+    mAIPawnRotateNo = mAIPawnRotateNo % 3u + 1u;
+    mAIPawnRotateFourceUpdate = sMain::getInstance()->mDeltaTime >= 3.0f;
+    mAIPawnRotateFourceUpdate = mAIPawnRotateFourceUpdate || mAIPawnRotateDisable;
+    updatePawnOrder();
+    if (mAIPawnReqPartyInDeployLimit > 0.0f) {
+        mAIPawnReqPartyInDeployLimit -= sMain::getInstance()->mDeltaTime;
+    }
+    if (mpPawnOwnerTarget != nullptr && !mpPawnOwnerTarget->isEnable()) {
+        mpPawnOwnerTarget = nullptr;
+    }
+    if (mpPawnOwnerTargetOld != nullptr && !mpPawnOwnerTargetOld->isEnable()) {
+        mpPawnOwnerTargetOld = nullptr;
+    }
+    if (mpPawnOrderTarget != nullptr && !mpPawnOrderTarget->isEnable()) {
+        mpPawnOrderTarget = nullptr;
+    }
 }
 
-__attribute__((weak)) void sAIPawnSys::reset() {
-    DDON_STUB("sAIPawnSys::reset")
-    /* stub */
+void sAIPawnSys::reset() {
+    mpPawnWarpEpv.releasePtr();
+    mpAIPawnSkillParamTbl.releasePtr();
+    mpAIPawnParam.releasePtr();
+    mpAIPawnOrderRes.releasePtr();
 }
 
-__attribute__((weak)) void sAIPawnSys::initGame() {
-    DDON_STUB("sAIPawnSys::initGame")
-    /* stub */
+void sAIPawnSys::initGame() {
+    rEffectProvider* p_res_epv = static_cast<rEffectProvider*>(sArchiveManager::getInstance()->createRes("pawn_sys", "RES_ID_PW_WARPEPV", 1u, false));
+    rAIPawnSkillParamTbl* p_aps_res = reinterpret_cast<rAIPawnSkillParamTbl*>(p_res_epv);
+    rFreeF32Tbl* p_res_prm = reinterpret_cast<rFreeF32Tbl*>(p_res_epv);
+    rAIPawnOrder* p_pao_res = reinterpret_cast<rAIPawnOrder*>(p_res_epv);
+    mpPawnWarpEpv.setPtr(p_res_epv);
+    if (p_res_epv != nullptr) {
+        p_res_epv->release();
+        cResource* t0 = sArchiveManager::getInstance()->createRes("pawn_sys", "RES_ID_SKL_PRM", 1u, false);
+        mpAIPawnSkillParamTbl.setPtr(static_cast<rAIPawnSkillParamTbl*>(t0));
+        if (t0 != nullptr) {
+            t0->release();
+            cResource* t1 = sArchiveManager::getInstance()->createRes("pawn_sys", "RES_ID_PW_INFO", 1u, false);
+            mpAIPawnParam.setPtr(static_cast<rFreeF32Tbl*>(t1));
+            if (t1 != nullptr) {
+                t1->release();
+                cResource* t2 = sArchiveManager::getInstance()->createRes("pawn_sys", "RES_ID_PW_ODR", 1u, false);
+                mpAIPawnOrderRes.setPtr(static_cast<rAIPawnOrder*>(t2));
+                if (t2 != nullptr) {
+                    t2->release();
+                }
+                mReqPawnOrder.elems[0] = 0;
+                mReqPawnOrder.elems[1] = 0;
+                mReqPawnOrder.elems[2] = 0;
+                mAIPawnOrderTargetTime = 0.0f;
+                mAIPawnReqPartyInDeployLimit = 0.0f;
+                mpPawnOrderTarget = nullptr;
+                mpPawnOwnerTargetOld = nullptr;
+                mpPawnOwnerTarget = nullptr;
+            } else {
+                cResource* t2 = sArchiveManager::getInstance()->createRes("pawn_sys", "RES_ID_PW_ODR", 1u, false);
+                mpAIPawnOrderRes.setPtr(static_cast<rAIPawnOrder*>(t2));
+                if (t2 != nullptr) {
+                    t2->release();
+                }
+                mReqPawnOrder.elems[0] = 0;
+                mReqPawnOrder.elems[1] = 0;
+                mReqPawnOrder.elems[2] = 0;
+                mAIPawnOrderTargetTime = 0.0f;
+                mAIPawnReqPartyInDeployLimit = 0.0f;
+                mpPawnOrderTarget = nullptr;
+                mpPawnOwnerTargetOld = nullptr;
+                mpPawnOwnerTarget = nullptr;
+            }
+        } else {
+            cResource* t1 = sArchiveManager::getInstance()->createRes("pawn_sys", "RES_ID_PW_INFO", 1u, false);
+            mpAIPawnParam.setPtr(static_cast<rFreeF32Tbl*>(t1));
+            if (t1 != nullptr) {
+                t1->release();
+                cResource* t2 = sArchiveManager::getInstance()->createRes("pawn_sys", "RES_ID_PW_ODR", 1u, false);
+                mpAIPawnOrderRes.setPtr(static_cast<rAIPawnOrder*>(t2));
+                if (t2 != nullptr) {
+                    t2->release();
+                }
+                mReqPawnOrder.elems[0] = 0;
+                mReqPawnOrder.elems[1] = 0;
+                mReqPawnOrder.elems[2] = 0;
+                mAIPawnOrderTargetTime = 0.0f;
+                mAIPawnReqPartyInDeployLimit = 0.0f;
+                mpPawnOrderTarget = nullptr;
+                mpPawnOwnerTargetOld = nullptr;
+                mpPawnOwnerTarget = nullptr;
+            } else {
+                cResource* t2 = sArchiveManager::getInstance()->createRes("pawn_sys", "RES_ID_PW_ODR", 1u, false);
+                mpAIPawnOrderRes.setPtr(static_cast<rAIPawnOrder*>(t2));
+                if (t2 != nullptr) {
+                    t2->release();
+                }
+                mReqPawnOrder.elems[0] = 0;
+                mReqPawnOrder.elems[1] = 0;
+                mReqPawnOrder.elems[2] = 0;
+                mAIPawnOrderTargetTime = 0.0f;
+                mAIPawnReqPartyInDeployLimit = 0.0f;
+                mpPawnOrderTarget = nullptr;
+                mpPawnOwnerTargetOld = nullptr;
+                mpPawnOwnerTarget = nullptr;
+            }
+        }
+    } else {
+        cResource* t0 = sArchiveManager::getInstance()->createRes("pawn_sys", "RES_ID_SKL_PRM", 1u, false);
+        mpAIPawnSkillParamTbl.setPtr(static_cast<rAIPawnSkillParamTbl*>(t0));
+        if (t0 != nullptr) {
+            t0->release();
+            cResource* t1 = sArchiveManager::getInstance()->createRes("pawn_sys", "RES_ID_PW_INFO", 1u, false);
+            mpAIPawnParam.setPtr(static_cast<rFreeF32Tbl*>(t1));
+            if (t1 != nullptr) {
+                t1->release();
+                cResource* t2 = sArchiveManager::getInstance()->createRes("pawn_sys", "RES_ID_PW_ODR", 1u, false);
+                mpAIPawnOrderRes.setPtr(static_cast<rAIPawnOrder*>(t2));
+                if (t2 != nullptr) {
+                    t2->release();
+                }
+                mReqPawnOrder.elems[0] = 0;
+                mReqPawnOrder.elems[1] = 0;
+                mReqPawnOrder.elems[2] = 0;
+                mAIPawnOrderTargetTime = 0.0f;
+                mAIPawnReqPartyInDeployLimit = 0.0f;
+                mpPawnOrderTarget = nullptr;
+                mpPawnOwnerTargetOld = nullptr;
+                mpPawnOwnerTarget = nullptr;
+            } else {
+                cResource* t2 = sArchiveManager::getInstance()->createRes("pawn_sys", "RES_ID_PW_ODR", 1u, false);
+                mpAIPawnOrderRes.setPtr(static_cast<rAIPawnOrder*>(t2));
+                if (t2 != nullptr) {
+                    t2->release();
+                }
+                mReqPawnOrder.elems[0] = 0;
+                mReqPawnOrder.elems[1] = 0;
+                mReqPawnOrder.elems[2] = 0;
+                mAIPawnOrderTargetTime = 0.0f;
+                mAIPawnReqPartyInDeployLimit = 0.0f;
+                mpPawnOrderTarget = nullptr;
+                mpPawnOwnerTargetOld = nullptr;
+                mpPawnOwnerTarget = nullptr;
+            }
+        } else {
+            cResource* t1 = sArchiveManager::getInstance()->createRes("pawn_sys", "RES_ID_PW_INFO", 1u, false);
+            mpAIPawnParam.setPtr(static_cast<rFreeF32Tbl*>(t1));
+            if (t1 != nullptr) {
+                t1->release();
+                cResource* t2 = sArchiveManager::getInstance()->createRes("pawn_sys", "RES_ID_PW_ODR", 1u, false);
+                mpAIPawnOrderRes.setPtr(static_cast<rAIPawnOrder*>(t2));
+                if (t2 != nullptr) {
+                    t2->release();
+                }
+                mReqPawnOrder.elems[0] = 0;
+                mReqPawnOrder.elems[1] = 0;
+                mReqPawnOrder.elems[2] = 0;
+                mAIPawnOrderTargetTime = 0.0f;
+                mAIPawnReqPartyInDeployLimit = 0.0f;
+                mpPawnOrderTarget = nullptr;
+                mpPawnOwnerTargetOld = nullptr;
+                mpPawnOwnerTarget = nullptr;
+            } else {
+                cResource* t2 = sArchiveManager::getInstance()->createRes("pawn_sys", "RES_ID_PW_ODR", 1u, false);
+                mpAIPawnOrderRes.setPtr(static_cast<rAIPawnOrder*>(t2));
+                if (t2 != nullptr) {
+                    t2->release();
+                }
+                mReqPawnOrder.elems[0] = 0;
+                mReqPawnOrder.elems[1] = 0;
+                mReqPawnOrder.elems[2] = 0;
+                mAIPawnOrderTargetTime = 0.0f;
+                mAIPawnReqPartyInDeployLimit = 0.0f;
+                mpPawnOrderTarget = nullptr;
+                mpPawnOwnerTargetOld = nullptr;
+                mpPawnOwnerTarget = nullptr;
+            }
+        }
+    }
 }
 
 void sAIPawnSys::clear() {
     clearPawnOrder();
 }
 
-__attribute__((weak)) void sAIPawnSys::getAIPawnRotateNo(u32* pDst) {
-    DDON_STUB("sAIPawnSys::getAIPawnRotateNo")
-    /* stub */
+void sAIPawnSys::getAIPawnRotateNo(u32* pDst) {
+    if (pDst != nullptr) {
+        releaseAIPawnRotateNo(pDst);
+        lock();
+        u32 min_idx = 1;
+        for (u32 i = 2; i < 4; i++) {
+            if (mAIPawnRotateTbl[i] < mAIPawnRotateTbl[min_idx]) {
+                min_idx = i;
+            }
+        }
+        mAIPawnRotateTbl[min_idx]++;
+        unlock();
+        *pDst = min_idx;
+    }
 }
 
 bool sAIPawnSys::isAIPawnRotateEnable(u32 no) const {
@@ -110,7 +307,6 @@ bool sAIPawnSys::isAIPawnRotateEnable(u32 no) const {
 }
 
 void sAIPawnSys::releaseAIPawnRotateNo(u32* pDst) {
-    // Approximate from the ELF
     if (pDst == nullptr) {
         return;
     }
@@ -149,7 +345,6 @@ u32 sAIPawnSys::getPawnOrderNum() const {
 }
 
 cAIPawnOrderParam* sAIPawnSys::getPawnOrderFormId(u32 id) {
-    // Approximate from the ELF
     rAIPawnOrder* p_ptr = mpAIPawnOrderRes.mpPtr;
     cAIPawnOrderParam* v1_0;
     if (p_ptr == nullptr) {
@@ -182,9 +377,41 @@ uDDOModel* sAIPawnSys::getPawnOrderTarget() {
     return mpPawnOrderTarget;
 }
 
-__attribute__((weak)) void sAIPawnSys::reqPawnOrder(u32 order) {
-    DDON_STUB("sAIPawnSys::reqPawnOrder")
-    /* stub */
+void sAIPawnSys::reqPawnOrder(u32 order) {
+    // Approximate from the ELF
+    rAIPawnOrder* v0_10 = mpAIPawnOrderRes.mpPtr;
+    if (v0_10 != nullptr) {
+        u32 v0_11 = v0_10->getDataNum();
+        if (v0_11 != 0) {
+            for (unsigned int i0_12 = 0;;) {
+                cAIPawnOrderParam* t0 = v0_10->getData(i0_12);
+                if (t0->mID == order) {
+                    if (t0 != nullptr) {
+                        u32 t1 = t0->mOrderGroup;
+                        if (t1 <= 2u) {
+                            if (t0->mOrderType == 2) {
+                                mIsDispPawnTargetUi = false;
+                                if ((t0->mOrderAttrFlag & 0x780000u) == 0) {
+                                    mIsDispPawnTargetUi = true;
+                                }
+                                mpPawnOrderTarget = calcPawnOrderTarget();
+                                mAIPawnOrderTargetTime = t0->mEnableFrame;
+                            }
+                            mReqPawnOrder.elems[t1] = order;
+                            sendPawnOrder(order);
+                        }
+                    }
+                    return;
+                } else {
+                    if ((i0_12 + 1u) < v0_11) {
+                        i0_12 += 1u;
+                    } else {
+                        break;
+                    }
+                }
+            }
+        }
+    }
 }
 
 __attribute__((weak)) uDDOModel* sAIPawnSys::calcPawnOrderTarget() {
@@ -192,14 +419,56 @@ __attribute__((weak)) uDDOModel* sAIPawnSys::calcPawnOrderTarget() {
     return nullptr;
 }
 
-__attribute__((weak)) void sAIPawnSys::receivePawnOrder(u32 party_index, u32 order) {
-    DDON_STUB("sAIPawnSys::receivePawnOrder")
-    /* stub */
+void sAIPawnSys::receivePawnOrder(u32 party_index, u32 order) {
+    for (u32 i = 0; i < 8; i++) {
+        const cContextInstHm* pContextHm = sContextManager::getInstance()->getContextPartyPlayerIndex(i, true);
+        if (pContextHm == nullptr) {
+            continue;
+        }
+        if (cContextInterface::getPlCharacterId(pContextHm) != party_index) {
+            continue;
+        }
+        if (cContextInterface::getStageNo(pContextHm, nullptr) != sGame::getInstance()->mStageNo) {
+            continue;
+        }
+        MtString full_name;
+        cGUIUtility::makeCharName(full_name, nGUIExt::NAME_TYPE_FULL_FULL, cContextInterface::getFirstName(pContextHm), cContextInterface::getLastName(pContextHm), nullptr);
+        sChat::getInstance()->addMessage(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgSystemLog(), 223), 20, nullptr, true, full_name, nullptr, 0, order, 0, 0, nullptr, nullptr, nullptr, 0);
+    }
 }
 
-__attribute__((weak)) void sAIPawnSys::sendPawnOrder(u32 order) {
-    DDON_STUB("sAIPawnSys::sendPawnOrder")
-    /* stub */
+void sAIPawnSys::sendPawnOrder(u32 order) {
+    if (mNetMsgNgTimer > 0.0f) {
+    } else {
+        rAIPawnOrder* v0_11 = mpAIPawnOrderRes.mpPtr;
+        if (v0_11 != nullptr) {
+            u32 v0_10 = v0_11->getDataNum();
+            if (v0_10 != 0) {
+                for (unsigned int i0_3 = 0;;) {
+                    cAIPawnOrderParam* t0 = v0_11->getData(i0_3);
+                    if (t0->mID != order) {
+                        if ((i0_3 + 1u) < v0_10) {
+                            i0_3 += 1u;
+                        } else {
+                            break;
+                        }
+                    } else {
+                        if (t0 != nullptr) {
+                            if (sPlayerManager::getInstance()->mpMyPlayer != nullptr) {
+                                mNetMsgPawnPartyIndex = cContextInterface::getPlCharacterId(sContextManager::getInstance()->getContextMyPlayer());
+                                mNetMsgPawnOrder = order;
+                                sGame::getInstance()->sendPawnOrder();
+                                mNetMsgPawnPartyIndex = 0xFFFFFFFF;
+                                mNetMsgPawnOrder = 0xFFFFFFFF;
+                                mNetMsgNgTimer = 60.0f;
+                            }
+                        }
+                        return;
+                    }
+                }
+            }
+        }
+    }
 }
 
 void sAIPawnSys::setPawnOwnerTarget(uDDOModel* pOwner, uDDOModel* pTarget) {
@@ -209,7 +478,7 @@ void sAIPawnSys::setPawnOwnerTarget(uDDOModel* pOwner, uDDOModel* pTarget) {
     if (!pOwner->isMaster()) {
         return;
     }
-    if ((pOwner->mUnitId & 8u) == 0) {
+    if (!pOwner->mIsPlayer) {
         return;
     }
     if (pTarget == mpPawnOwnerTarget) {
@@ -239,13 +508,22 @@ __attribute__((weak)) bool sAIPawnSys::isPawnGroupThinkEnableAct(uCharacter& cha
     return {};
 }
 
-__attribute__((weak)) void sAIPawnSys::createPawnWarpEpv(uHuman* pModel, const MtVector3& ofsPos) {
-    DDON_STUB("sAIPawnSys::createPawnWarpEpv")
-    /* stub */
+void sAIPawnSys::createPawnWarpEpv(uHuman* pModel, const MtVector3& ofsPos) {
+    rEffectProvider* p_res_epv = mpPawnWarpEpv.mpPtr;
+    if (p_res_epv != nullptr) {
+        cpCharacterEdit* p_edit = pModel->mpCharacterEdit;
+        f32 height = p_edit != nullptr ? p_edit->getHeightScale() : 1.0f;
+        MtVector3 pos = ofsPos;
+        pos.y += height * 120.0f;
+        MtVector3 scale(height, height, height);
+        sEffectExt::EfcParam param;
+        param.setPos(pos);
+        param.setScale(scale);
+        static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(p_res_epv, 0, 10, param, nullptr);
+    }
 }
 
 cAIPawnSkillParamNode* sAIPawnSys::findAIPawnSkillParamNode(s32 job, s32 actNo) {
-    // Approximate from the ELF
     rAIPawnSkillParamTbl* p_aps_res = mpAIPawnSkillParamTbl.mpPtr;
     cAIPawnSkillParamNode* v2_10;
     if (p_aps_res == nullptr) {
@@ -312,12 +590,15 @@ MtVector3 sAIPawnSys::getPawnPrmVec3(MT_CTSTR tag, const MtVector3& def) {
     }
 }
 
-__attribute__((weak)) MtVector4 sAIPawnSys::getPawnPrmVec4(MT_CTSTR tag, const MtVector4& def) {
-    DDON_STUB("sAIPawnSys::getPawnPrmVec4")
-    __builtin_unreachable();
+MtVector4 sAIPawnSys::getPawnPrmVec4(MT_CTSTR tag, const MtVector4& def) {
+    rFreeF32Tbl* p_pw_info = mpAIPawnParam.getResPtr();
+    if (p_pw_info != nullptr) {
+        return p_pw_info->getTagVec4(tag, def);
+    }
+    return def;
 }
 
-__attribute__((weak)) void sAIPawnSys::createProperty(MtPropertyList& s) {
+void sAIPawnSys::createProperty(MtPropertyList& s) {
 }
 
 inline sAIPawnSys::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -326,8 +607,7 @@ sAIPawnSys::MyDTI sAIPawnSys::DTI("sAIPawnSys", &::cSystem::DTI, 144ul, 0u, 0u);
 
 sAIPawnSys* sAIPawnSys::mpInstance;
 
-__attribute__((weak)) MtObject* sAIPawnSys::MyDTI::newInstance() const {
-    DDON_STUB("sAIPawnSys::MyDTI::newInstance")
-    return nullptr;
+MtObject* sAIPawnSys::MyDTI::newInstance() const {
+    return new (16u) sAIPawnSys;
 }
 

@@ -48,6 +48,7 @@ using u8 = unsigned char;
 
 class cShlParamMultiLock : public cShlParamGenerator
 {
+    friend class uShlEmMultiLock;
 public:
     enum RANGE
     {
@@ -71,6 +72,7 @@ public:
 public:
     class cRangePointTbl : public MtObject
     {
+        friend class cShlParamMultiLock;
     public:
         class MyDTI;
     public:
@@ -324,6 +326,50 @@ inline u32 uShlEmMultiLock::cTargetList::getPrio() const {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline u32 cShlParamMultiLock::getAnglePoint(f32 range) const {
+    u32 point = 0;
+    for (u32 i = 0; i < 4; i++) {
+        point = mAngle[i].getPoint(range);
+        if (point != 0) {
+            break;
+        }
+    }
+    return point;
+}
+
+inline u32 cShlParamMultiLock::getDistPoint(f32 range) const {
+    u32 point = 0;
+    for (u32 i = 0; i < 4; i++) {
+        point = mDist[i].getPoint(range);
+        if (point != 0) {
+            break;
+        }
+    }
+    return point;
+}
+
+inline u32 cShlParamMultiLock::getEvalPoint(f32 range) const {
+    u32 point = 0;
+    for (u32 i = 0; i < 4; i++) {
+        point = mEval[i].getPoint(range);
+        if (point != 0) {
+            break;
+        }
+    }
+    return point;
+}
+
+inline u32 cShlParamMultiLock::cRangePointTbl::getPoint(f32 range) const {
+    if (range <= mRange) {
+        return mPoint;
+    }
+    return 0;
+}
+
+inline void* cShlParamMultiLock::cShootCtrlParamMultiLock::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cShlParamMultiLock::cShootCtrlParamMultiLock::DTI)->memAlloc(sz, align, ::cShlParamMultiLock::cShootCtrlParamMultiLock::DTI.::MtDTI::getID());
+}
 
 inline void* cShlParamMultiLock::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cShlParamMultiLock::DTI)->memAlloc(sz, align, ::cShlParamMultiLock::DTI.::MtDTI::getID());

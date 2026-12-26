@@ -29,6 +29,7 @@ using u32 = unsigned int;
 
 class cShlParamNotifyCatch : public cShlParamSpeed
 {
+    friend class uShlNotifyCatch;
 public:
     enum NOTIFY_ATTR
     {
@@ -142,6 +143,18 @@ inline uShlNotifyCatch::uShlNotifyCatch() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "uShlBase.h"
+
+inline bool cShlParamNotifyCatch::isNotifyAttrFlagOn(u32 attr) const {
+    return (mNotifyAttrFlag & attr) != 0;
+}
+
+inline bool uShlNotifyCatch::checkStateClutch() const {
+    return mpOwner != nullptr && mpOwner->getActionStateNo() == 262;
+}
+
+inline bool uShlNotifyCatch::isNotifyAttrFlagOn(u32 attr) const {
+    return static_cast<const cShlParamNotifyCatch*>(getShlParamBase())->isNotifyAttrFlagOn(attr);
+}
 
 inline void* uShlNotifyCatch::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uShlNotifyCatch::DTI)->memAlloc(sz, align, ::uShlNotifyCatch::DTI.::MtDTI::getID());

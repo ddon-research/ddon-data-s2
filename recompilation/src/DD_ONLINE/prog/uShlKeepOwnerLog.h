@@ -17,6 +17,7 @@ class MtObject;
 class MtPropertyList;
 class MtVector3;
 class cDraw;
+class cShlParamBakuensen;
 class uDDOModel;
 class uShlBakuensen;
 
@@ -96,6 +97,8 @@ public:
 
 class cShlParamKeepLog : public cShlParamBase
 {
+    friend class cShlParamBakuensen;
+    friend class uShlKeepOwnerLog;
 public:
     class MyDTI;
 public:
@@ -226,6 +229,22 @@ inline void uShlKeepOwnerLog::clearRequestTrace() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline void* cShlLogNode::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cShlLogNode::DTI)->memAlloc(sz, align, ::cShlLogNode::DTI.::MtDTI::getID());
+}
+
+inline void uShlKeepOwnerLog::resetLogParam() {
+    const cShlParamKeepLog* pParam = getShlParam();
+    if (pParam == nullptr) {
+        return;
+    }
+    if (mpOwner == nullptr) {
+        return;
+    }
+    mKeepLogTimer = pParam->mExeLogTime;
+    mKeepLogPosLast = mpOwner->mPos;
+}
 
 inline void cShlLogNode::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cShlLogNode::DTI)->memFree(p_addr);

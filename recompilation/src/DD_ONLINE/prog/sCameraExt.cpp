@@ -2,6 +2,7 @@
 #include <new>
 #include <_pthread.h>
 #include <stdlib.h>
+#include <system_error>
 #include "sCameraExt.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtColor.h"
@@ -17,6 +18,9 @@
 #include "../../XFramework/cSystem.h"
 #include "../../XFramework/cUnit.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rCameraParamList.h"
 #include "rCameraQuakeList.h"
 #include "rLargeCameraParam.h"
@@ -31,6 +35,7 @@
 #include "uCameraBase.h"
 #include "uCameraGame.h"
 #include "uDDOModel.h"
+#include "../../XFramework/uFreeCamera.h"
 #include "uPlayer.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
@@ -44,9 +49,11 @@ void* sCameraExt::operator new(size_t sz, u32 align) {
     return sCameraExt::getAllocator()->memAlloc(sz, align, sCameraExt::DTI.getID());
 }
 
-sCameraExt::sCameraExt() {
-    DDON_STUB("sCameraExt::sCameraExt")
-    /* stub */
+sCameraExt::sCameraExt() : mpGameCamera(nullptr), mRecoilCurve(0.0f, 0.532787f, 0.237273f, 0.836066f, 0.484848f, 0.836066f, 0.772727f, 0.762295f, 1.0f, 0.713115f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f), mpOldCamera(nullptr), mpGameFreeCamera(nullptr), mpPlayerCamera(nullptr), mprParamListTemplate(nullptr), mprQuakeList(nullptr), mprLargeCameraParam(nullptr), mRequestStop(0u), mPushDist(0.0f), mRecoilFrameX(0.0f), mRecoilScaleX(0.0f), mRecoilFrameY(0.0f), mRecoilScaleY(0.0f), mExtendAnimationTime(0.0f), mDefaultPreset(2), mSetBehindPlayer(false), mPhotoMode(false), mPhotoModeException(false), mIsWallAdjust(false), mRateFix(false), mCameraOffsetX(0.0f), mIsCtrlLStick(false) {
+    mprParamListJob = nullptr;
+    mprParamListCmnAct = nullptr;
+    mprParamListCmnEvt = nullptr;
+    clear();
 }
 
 sCameraExt::~sCameraExt() {
@@ -94,9 +101,50 @@ void sCameraExt::reset() {
     this->sCamera::reset();
 }
 
-__attribute__((weak)) void sCameraExt::clear() {
-    DDON_STUB("sCameraExt::clear")
-    /* stub */
+void sCameraExt::clear() {
+    if (mprParamListJob != nullptr) {
+        mprParamListJob->release();
+        mprParamListJob = nullptr;
+    }
+    if (mprParamListCmnAct != nullptr) {
+        mprParamListCmnAct->release();
+        mprParamListCmnAct = nullptr;
+    }
+    if (mprParamListCmnEvt != nullptr) {
+        mprParamListCmnEvt->release();
+        mprParamListCmnEvt = nullptr;
+    }
+    if (mpGameFreeCamera != nullptr) {
+        mpGameFreeCamera->kill();
+        mpGameFreeCamera = nullptr;
+    }
+    if (mpGameCamera != nullptr) {
+        mpGameCamera->kill();
+        mpGameCamera = nullptr;
+    }
+    if (mpPlayerCamera != nullptr) {
+        delete mpPlayerCamera;
+        mpPlayerCamera = nullptr;
+    }
+    if (mprParamListTemplate != nullptr) {
+        mprParamListTemplate->release();
+        mprParamListTemplate = nullptr;
+    }
+    if (mprLargeCameraParam != nullptr) {
+        mprLargeCameraParam->release();
+        mprLargeCameraParam = nullptr;
+    }
+    if (mprQuakeList != nullptr) {
+        mprQuakeList->release();
+        mprQuakeList = nullptr;
+    }
+    mpOldCamera = nullptr;
+    mGameScreenRectVRatio = 9.0f / 16.0f;
+    mSetBehindPlayer = false;
+    mPhotoMode = false;
+    mPhotoModeException = false;
+    mRateFix = false;
+    mGcf.clear();
 }
 
 void sCameraExt::init() {
@@ -116,7 +164,7 @@ void sCameraExt::applyWorldOffset(const MtVector3& offset, const MtVector3& abso
     mpPlayerCamera->applyWorldOffset(offset, absolute_offset);
 }
 
-__attribute__((weak)) void sCameraExt::setGameCamera(u32 id) {
+void sCameraExt::setGameCamera(u32 id) {
     if (mpGameCamera == nullptr) {
         mpGameCamera = new (16u) uCameraGame;
         if (mpGameCamera != nullptr) {
@@ -145,7 +193,6 @@ __attribute__((weak)) void sCameraExt::setGameCamera(u32 id) {
 }
 
 void sCameraExt::setMotionCamera(uCamera* pCam) {
-    // Approximate from the ELF
     if (mpOldCamera != nullptr) {
         return;
     }
@@ -168,7 +215,6 @@ void sCameraExt::setMotionCamera(uCamera* pCam) {
 }
 
 void sCameraExt::cancelMotionCamera(f32 interFrame) {
-    // Approximate from the ELF
     uCamera* t0 = mpOldCamera;
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
@@ -202,9 +248,10 @@ bool sCameraExt::isPlayerTargetCamera() {
             return false;
         } else {
             if (mpGameCamera->getCamType() == nCameraGame::TYPE_SDR) {
-                if (mpGameCamera->getCamImp() != nullptr) {
-                    if (static_cast<const cCamImpSdr*>(mpGameCamera->getCamImp())->getCamImp() != nullptr) {
-                        if ((static_cast<const cCamImpSdr*>(mpGameCamera->getCamImp())->getCamImp()->getParam() != nullptr) && (static_cast<const cCamImpSdr*>(mpGameCamera->getCamImp())->getCamImp()->getParam()->mCameraTarget == nCameraGame::TARGET_TYPE_PLAYER)) {
+                const cCamImpSdr* pImpSdr = static_cast<const cCamImpSdr*>(mpGameCamera->getCamImp());
+                if (pImpSdr != nullptr) {
+                    if (pImpSdr->getCamImp() != nullptr) {
+                        if ((pImpSdr->getCamImp()->getParam() != nullptr) && (pImpSdr->getCamImp()->getParam()->mCameraTarget == nCameraGame::TARGET_TYPE_PLAYER)) {
                             return true;
                         }
                     }
@@ -284,7 +331,6 @@ void sCameraExt::createQuakeList() {
 }
 
 void sCameraExt::setQuake(u32 resIndex, uintptr task) {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -315,7 +361,6 @@ void sCameraExt::setQuake(u32 resIndex, uintptr task) {
 }
 
 void sCameraExt::setQuakePos(u32 resIndex, uintptr task, const MtVector3& pos) {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -346,7 +391,6 @@ void sCameraExt::setQuakePos(u32 resIndex, uintptr task, const MtVector3& pos) {
 }
 
 void sCameraExt::cancelQuake(u32 resIndex, uintptr task) {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -377,7 +421,6 @@ void sCameraExt::cancelQuake(u32 resIndex, uintptr task) {
 }
 
 void sCameraExt::cancelQuakeTask(uintptr task) {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -408,7 +451,6 @@ void sCameraExt::cancelQuakeTask(uintptr task) {
 }
 
 void sCameraExt::cancelQuakeAll() {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -446,7 +488,6 @@ void sCameraExt::cancelQuakeAll() {
 }
 
 void sCameraExt::resetGameCamera() {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -463,13 +504,28 @@ void sCameraExt::resetGameCamera() {
     }
 }
 
-__attribute__((weak)) bool sCameraExt::requestExGameCamera(const cCamExParam* pParam, const uDDOModel* pRsrcOwner, const uDDOModel* pReqOwner, bool isForceSet) {
-    DDON_STUB("sCameraExt::requestExGameCamera")
-    return {};
+bool sCameraExt::requestExGameCamera(const cCamExParam* pParam, const uDDOModel* pRsrcOwner, const uDDOModel* pReqOwner, bool isForceSet) {
+    if (pParam == nullptr || pRsrcOwner == nullptr) {
+        return false;
+    }
+    if (!pRsrcOwner->isEnable()) {
+        return false;
+    }
+    if (mRequestStop != 0) {
+        return false;
+    }
+    bool ret = false;
+    if (mpGameCamera != nullptr) {
+        lock();
+        if (isForceSet || mpGameCamera->canChangeExCamera(pParam, pReqOwner)) {
+            ret = mpGameCamera->requestExCamera(pParam, pRsrcOwner, pReqOwner, true);
+        }
+        unlock();
+    }
+    return ret;
 }
 
 bool sCameraExt::requestExGameCameraCmnActResource(u32 no, const uDDOModel* pReqOwner, bool isForceSet) {
-    // Approximate from the ELF
     if (sPlayerManager::getInstance()->mpMyPlayer != nullptr) {
         if (mprParamListCmnAct != nullptr) {
             if (mRequestStop != 0) {
@@ -549,7 +605,6 @@ bool sCameraExt::requestExGameCameraCmnActResource(u32 no, const uDDOModel* pReq
 }
 
 bool sCameraExt::requestExGameCameraCmnEvtResource(u32 no, const uDDOModel* pReqOwner, bool isForceSet) {
-    // Approximate from the ELF
     if (sPlayerManager::getInstance()->mpMyPlayer != nullptr) {
         if (mprParamListCmnEvt != nullptr) {
             if (mRequestStop != 0) {
@@ -832,7 +887,6 @@ bool sCameraExt::requestExGameCameraJobResource(u32 no, const uDDOModel* pReqOwn
 }
 
 void sCameraExt::requestRecoil(f32 scaleX, f32 frameX, f32 scaleY, f32 frameY) {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -850,12 +904,39 @@ void sCameraExt::requestRecoil(f32 scaleX, f32 frameX, f32 scaleY, f32 frameY) {
     }
 }
 
-__attribute__((weak)) void sCameraExt::clearExtendAnimationTimeForSS() {
+void sCameraExt::clearExtendAnimationTimeForSS() {
 }
 
-__attribute__((weak)) u32 sCameraExt::getLargeCameraRange(u32 emid, f32& range1, f32& range2, bool& isGroup) {
-    DDON_STUB("sCameraExt::getLargeCameraRange")
-    return {};
+u32 sCameraExt::getLargeCameraRange(u32 emid, f32& range1, f32& range2, bool& isGroup) {
+    u32 v3_8;
+    if (mprLargeCameraParam == nullptr) {
+        v3_8 = 0xFFFFFFFF;
+    } else {
+        u32 v0_10 = mprLargeCameraParam->getDataNum();
+        if (v0_10 == 0) {
+            v3_8 = 0xFFFFFFFF;
+        } else {
+            for (unsigned int i0_9 = 0;;) {
+                cLargeCameraParam* t0 = mprLargeCameraParam->getData(i0_9);
+                if (t0 != nullptr) {
+                    if (t0->mEmId == emid) {
+                        range1 = t0->mRange1;
+                        range2 = t0->mRange2;
+                        isGroup = t0->mGroup;
+                        v3_8 = t0->mCamera;
+                        return v3_8;
+                    }
+                }
+                if ((i0_9 + 1u) < v0_10) {
+                    i0_9 += 1u;
+                } else {
+                    break;
+                }
+            }
+            v3_8 = 0xFFFFFFFF;
+        }
+    }
+    return v3_8;
 }
 
 void sCameraExt::setPhotoMode() {
@@ -898,7 +979,6 @@ void sCameraExt::resetPhotoModeException() {
 }
 
 void sCameraExt::resetFallinstantdeath() {
-    // Approximate from the ELF
     if (mpGameCamera == nullptr) {
         return;
     }
@@ -922,7 +1002,6 @@ void sCameraExt::resetFallinstantdeath() {
 }
 
 bool sCameraExt::isCtrlCameraPhotoMode() {
-    // Approximate from the ELF
     if (mPhotoMode) {
         if (mpGameCamera != nullptr) {
             if (!mpGameCamera->mIsCtrlX) {
@@ -943,17 +1022,33 @@ __attribute__((weak)) bool sCameraExt::isUseblePhotoMode() {
     return {};
 }
 
-__attribute__((weak)) bool sCameraExt::isDispPoint4AndLength(f32 length, MtVector3* pCkPos) {
-    DDON_STUB("sCameraExt::isDispPoint4AndLength")
-    return {};
+bool sCameraExt::isDispPoint4AndLength(f32 length, MtVector3* pCkPos) {
+    if (mpGameCamera == nullptr) {
+        return false;
+    }
+    if (mViewport[0].mpCamera != mpGameCamera) {
+        return false;
+    }
+    MtVector3 camPos = mpGameCamera->mCameraPos;
+    MtSphere sp;
+    sp.r = 5.0f;
+    for (u32 i = 0; i < 4; i++, pCkPos++) {
+        if ((camPos - *pCkPos).length() > length) {
+            return false;
+        }
+        sp.pos = *pCkPos;
+        if (!isDispSphere(VIEWPORT_0, sp)) {
+            return false;
+        }
+    }
+    return true;
 }
 
 inline sCameraExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 sCameraExt::MyDTI sCameraExt::DTI("sCameraExt", &::sCamera::DTI, 3632ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* sCameraExt::MyDTI::newInstance() const {
-    DDON_STUB("sCameraExt::MyDTI::newInstance")
-    return nullptr;
+MtObject* sCameraExt::MyDTI::newInstance() const {
+    return new (16u) sCameraExt;
 }
 

@@ -217,6 +217,17 @@ inline void* uConstraint::cConstraint::operator new(size_t sz, void* p_addr) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline void uConstraint::setBlend(f32 Blend, f32 Speed) {
+    // unproven
+    mBlend = Blend;
+    mBlendSpeed = Speed;
+}
+
+inline void uConstraint::setEnable(bool flg) {
+    // unproven
+    mEnable = flg;
+}
+
 inline void uConstraint::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uConstraint::DTI)->memFree(p_addr);
 }

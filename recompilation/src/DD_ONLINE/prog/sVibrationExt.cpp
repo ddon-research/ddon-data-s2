@@ -1,10 +1,14 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "sVibrationExt.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtObject.h"
 #include "../../XFramework/cResource.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/rVibration.h"
 #include "sInputManager.h"
 #include "../../XFramework/sPad.h"
@@ -59,7 +63,6 @@ void sVibrationExt::createProperty(MtPropertyList& s) {
 }
 
 void sVibrationExt::move() {
-    // Approximate from the ELF
     if (static_cast<sPadExt*>(sPad::getInstance())->mPadInfo[0].isVibration()) {
         sPad::getInstance()->mPad[static_cast<unsigned int>(static_cast<sPadExt*>(sPad::getInstance())->mGamePadId)].Info.Input_attr = sPad::getInstance()->mPad[static_cast<unsigned int>(static_cast<sPadExt*>(sPad::getInstance())->mGamePadId)].Info.Input_attr & 0xFFFFFFFDu;
     } else {
@@ -73,9 +76,23 @@ __attribute__((weak)) void sVibrationExt::reqVibration(u32 ListNo, u32 Priority,
     /* stub */
 }
 
-__attribute__((weak)) sVibration::VibFlag sVibrationExt::getGamePadVibFlag() {
-    DDON_STUB("sVibrationExt::getGamePadVibFlag")
-    __builtin_unreachable();
+sVibration::VibFlag sVibrationExt::getGamePadVibFlag() {
+    sVibration::VibFlag vibFlag;
+    switch (static_cast<sPadExt*>(sPad::getInstance())->getGamePadId()) {
+    default:
+        vibFlag = sVibration::VibFlag::Pad1;
+        break;
+    case 1:
+        vibFlag = sVibration::VibFlag::Pad2;
+        break;
+    case 2:
+        vibFlag = sVibration::VibFlag::Pad3;
+        break;
+    case 3:
+        vibFlag = sVibration::VibFlag::Pad4;
+        break;
+    }
+    return vibFlag;
 }
 
 inline sVibrationExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

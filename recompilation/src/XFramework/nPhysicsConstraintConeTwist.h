@@ -107,6 +107,24 @@ inline void* nPhysics::Constraint::ConeTwist::operator new(size_t sz, void* p_ad
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline nPhysics::Constraint::ConeTwist::INITIALIZER::INITIALIZER() {
+    Position = MtVector3::Zero;
+    RigidBody[0] = nullptr;
+    RigidBody[1] = nullptr;
+    SpringPower = 0.0f;
+    DampingPower = 0.0f;
+    LocalRotation[0] = MtQuaternion::Identity;
+    LocalRotation[1] = MtQuaternion::Identity;
+    SwingLimit = 0.0f;
+    MinTwistLimit = 0.0f;
+    MaxTwistLimit = 0.0f;
+    Stiffness = 0.0f;
+}
+
+inline nPhysics::Constraint::ConeTwist::INITIALIZER::~INITIALIZER() {
+    // unproven
+}
+
 inline void nPhysics::Constraint::ConeTwist::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nPhysics::Constraint::ConeTwist::DTI)->memFree(p_addr);
 }

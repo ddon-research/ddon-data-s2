@@ -22,7 +22,7 @@ MtUI* cAIObject::createUI(MtProperty& prop) {
     return nullptr;
 }
 
-__attribute__((weak)) void cAIObject::createProperty(MtPropertyList& s) {
+void cAIObject::createProperty(MtPropertyList& s) {
 }
 
 inline cAIObject::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -47,7 +47,7 @@ MtUI* cAIResource::createUI(MtProperty& prop) {
     return nullptr;
 }
 
-__attribute__((weak)) void cAIResource::createProperty(MtPropertyList& s) {
+void cAIResource::createProperty(MtPropertyList& s) {
 }
 
 inline cAIResource::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

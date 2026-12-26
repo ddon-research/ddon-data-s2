@@ -16,7 +16,7 @@ void* cCorePointMsg::operator new(size_t sz, u32 align) {
     return cCorePointMsg::getAllocator()->memAlloc(sz, align, cCorePointMsg::DTI.getID());
 }
 
-__attribute__((weak)) void cCorePointMsg::operator delete(void* p_addr) {
+void cCorePointMsg::operator delete(void* p_addr) {
     cCorePointMsg::getAllocator()->memFree(p_addr);
 }
 

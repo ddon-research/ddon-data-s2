@@ -25,13 +25,26 @@ const MtDTI& sKeyboard::getDTI() const {
 }
 
 sKeyboard::sKeyboard() {
-    DDON_STUB("sKeyboard::sKeyboard")
-    /* stub */
+    mpInstance = this;
+    mRepeatStartTime = 500;
+    mRepeatTime = 100;
+    mActive = true;
+    memset(mVKTable, 0, sizeof(mVKTable));
+    memset(mState, 0, sizeof(mState));
+    s32 ret = sceSysmoduleLoadModule(SCE_SYSMODULE_LIBIME);
+    memset(&mKeyboardParam, 0, sizeof(mKeyboardParam));
+    mKeyboardParam.option = 0x1fu;
+    mKeyboardParam.arg = this;
+    mKeyboardParam.handler = keyboardEvent;
+    memset(mState, 0, sizeof(mState));
+    mIsDisconnected = false;
+    mTryConnection = true;
+    mIsSystemIntercepted = false;
 }
 
-__attribute__((noinline)) sKeyboard::~sKeyboard() {
-    DDON_STUB("sKeyboard::~sKeyboard")
-    /* stub */
+sKeyboard::~sKeyboard() {
+    s32 ret = sceSysmoduleUnloadModule(SCE_SYSMODULE_LIBIME);
+    mpInstance = nullptr;
 }
 
 __attribute__((weak)) void sKeyboard::move() {
@@ -76,8 +89,12 @@ alignas(1) unsigned char sKeyboard_mKbAssign_bytes[144] __asm__("_ZN9sKeyboard9m
 
 sKeyboard* sKeyboard::mpInstance;
 
-__attribute__((weak)) MtObject* sKeyboard::MyDTI::newInstance() const {
-    DDON_STUB("sKeyboard::MyDTI::newInstance")
-    return nullptr;
+MtObject* sKeyboard::MyDTI::newInstance() const {
+    return new (16u) sKeyboard;
+}
+
+inline void* sKeyboard::operator new(size_t sz, u32 align) {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::sKeyboard::DTI)->memAlloc(sz, align, ::sKeyboard::DTI.getID());
 }
 

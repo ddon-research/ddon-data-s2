@@ -6,6 +6,6 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) void nGUIKeyConfig::cInputEventHandler::onApply(uGUIKeyConfig& guiKeyConfig, u32 categoryListIndex) {
+void nGUIKeyConfig::cInputEventHandler::onApply(uGUIKeyConfig& guiKeyConfig, u32 categoryListIndex) {
 }
 

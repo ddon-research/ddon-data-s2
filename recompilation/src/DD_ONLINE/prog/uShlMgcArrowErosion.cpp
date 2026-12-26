@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uShlMgcArrowErosion.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -21,6 +22,9 @@
 #include "cpLockOn.h"
 #include "cpObjCollision.h"
 #include "cpShlShotCtrl.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rEffectProvider.h"
 #include "../../XFramework/sCollision.h"
 #include "sCollisionExt.h"
@@ -67,10 +71,6 @@ void cShlParamConstErosion::createPropertyEffect(MtPropertyList& s) {
     this->cShlParamBase::createPropertyEffect(s);
 }
 
-inline cShlParamConstErosion::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cShlParamConstErosion::MyDTI cShlParamConstErosion::DTI("cShlParamConstErosion", &::cShlParamBase::DTI, 368ul, 0u, 0u);
-
 MtObject* cShlParamConstErosion::MyDTI::newInstance() const {
     return new (16u) cShlParamConstErosion;
 }
@@ -87,7 +87,7 @@ MtDTI& cShlParamMgcArrowErosion::getShlDTI() const {
     return uShlMgcArrowErosion::DTI;
 }
 
-__attribute__((weak)) void cShlParamMgcArrowErosion::copy(const cShlParamBase* pParamBase) {
+void cShlParamMgcArrowErosion::copy(const cShlParamBase* pParamBase) {
     // workaround
     this->cShlParamSpeed::copy(pParamBase);
     const cShlParamMgcArrowErosion* pParam = static_cast<const cShlParamMgcArrowErosion*>(pParamBase);
@@ -149,11 +149,7 @@ void cShlParamMgcArrowErosion::createPropertySE(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mEffectTimesPerLandSe", &mEffectTimesPerLandSe, 0u, 0u);
 }
 
-inline cShlParamMgcArrowErosion::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cShlParamMgcArrowErosion::MyDTI cShlParamMgcArrowErosion::DTI("cShlParamMgcArrowErosion", &::cShlParamHoming::DTI, 624ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cShlParamMgcArrowErosion::MyDTI::newInstance() const {
+MtObject* cShlParamMgcArrowErosion::MyDTI::newInstance() const {
     return new (MtMemoryAllocator::getAllocator(cShlParamMgcArrowErosion::DTI)->memAlloc(sizeof(cShlParamMgcArrowErosion), 16u, cShlParamMgcArrowErosion::DTI.getID())) cShlParamMgcArrowErosion;
 }
 
@@ -169,9 +165,19 @@ MtDTI& cShlParamMgcArrowErosionCtrl::getShlDTI() const {
     return uShlMgcArrowErosionCtrl::DTI;
 }
 
-__attribute__((weak)) void cShlParamMgcArrowErosionCtrl::copy(const cShlParamBase* pParamBase) {
-    DDON_STUB("cShlParamMgcArrowErosionCtrl::copy")
-    /* stub */
+void cShlParamMgcArrowErosionCtrl::copy(const cShlParamBase* pParamBase) {
+    this->cShlParamBase::copy(pParamBase);
+    const cShlParamMgcArrowErosionCtrl* pParam = static_cast<const cShlParamMgcArrowErosionCtrl*>(pParamBase);
+    mShlNoShoot = pParam->mShlNoShoot;
+    mShlNoErosionNext = pParam->mShlNoErosionNext;
+    mShlNoErosionNextSameTarget = pParam->mShlNoErosionNextSameTarget;
+    mSearchDistance = pParam->mSearchDistance;
+    mErosionMaxCountForSameTarget = pParam->mErosionMaxCountForSameTarget;
+    mErosionMaxCount = pParam->mErosionMaxCount;
+    mSameTargetErosionWaitTimer = pParam->mSameTargetErosionWaitTimer;
+    mBeforeErosionShlTime = pParam->mBeforeErosionShlTime;
+    mBeforeErosionShlTimeArrow = pParam->mBeforeErosionShlTimeArrow;
+    mAfterErosionShlTime = pParam->mAfterErosionShlTime;
 }
 
 void cShlParamMgcArrowErosionCtrl::createProperty(MtPropertyList& s) {
@@ -188,10 +194,6 @@ void cShlParamMgcArrowErosionCtrl::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mErosionMaxCount", &mErosionMaxCount, 0u, 0u);
 }
 
-inline cShlParamMgcArrowErosionCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cShlParamMgcArrowErosionCtrl::MyDTI cShlParamMgcArrowErosionCtrl::DTI("cShlParamMgcArrowErosionCtrl", &::cShlParamBase::DTI, 400ul, 0u, 0u);
-
 MtObject* cShlParamMgcArrowErosionCtrl::MyDTI::newInstance() const {
     return new (16u) cShlParamMgcArrowErosionCtrl;
 }
@@ -203,43 +205,43 @@ const MtDTI& uShlConstErosion::getDTI() const {
 void uShlConstErosion::setup() {
     // Approximate from the ELF
     this->uShlBase::setup();
-    const cShlParamBase* t0 = getShlParamBase();
-    if (t0 == nullptr) {
+    const cShlParamConstErosion* pParam = static_cast<const cShlParamConstErosion*>(getShlParamBase());
+    if (pParam == nullptr) {
         return;
     }
-    if ((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(t0) + 352)) != 0) {
+    if (pParam->mOnlyAttackLockOnTarget) {
         if (mLockOnTarget.get() != nullptr) {
-            uDDOModel* t1 = mLockOnTarget.get()->getDDOModelOwner();
-            if (t1 != nullptr) {
-                getObjCollisionPtr()->mGripAttackOnly.add(t1);
+            uDDOModel* t0 = mLockOnTarget.get()->getDDOModelOwner();
+            if (t0 != nullptr) {
+                getObjCollisionPtr()->mGripAttackOnly.add(t0);
             }
-            if ((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(t0) + 353)) != 0) {
-                cGeneralPoint* t2 = mLockOnTarget.get();
-                if (t2 != nullptr) {
-                    uDDOModel* t3 = t2->getDDOModelOwner();
-                    if (t3 != nullptr) {
-                        setParent(static_cast<uCoord*>(t3), static_cast<s32>(t2->mJntNo));
+            if (pParam->mIsConstLockOnTarget) {
+                cGeneralPoint* t1 = mLockOnTarget.get();
+                if (t1 != nullptr) {
+                    uDDOModel* t2 = t1->getDDOModelOwner();
+                    if (t2 != nullptr) {
+                        setParent(static_cast<uCoord*>(t2), static_cast<s32>(t1->mJntNo));
                     }
                 }
             }
         } else {
-            if ((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(t0) + 353)) != 0) {
-                cGeneralPoint* t2 = mLockOnTarget.get();
-                if (t2 != nullptr) {
-                    uDDOModel* t3 = t2->getDDOModelOwner();
-                    if (t3 != nullptr) {
-                        setParent(static_cast<uCoord*>(t3), static_cast<s32>(t2->mJntNo));
+            if (pParam->mIsConstLockOnTarget) {
+                cGeneralPoint* t1 = mLockOnTarget.get();
+                if (t1 != nullptr) {
+                    uDDOModel* t2 = t1->getDDOModelOwner();
+                    if (t2 != nullptr) {
+                        setParent(static_cast<uCoord*>(t2), static_cast<s32>(t1->mJntNo));
                     }
                 }
             }
         }
     } else {
-        if ((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(t0) + 353)) != 0) {
-            cGeneralPoint* t2 = mLockOnTarget.get();
-            if (t2 != nullptr) {
-                uDDOModel* t3 = t2->getDDOModelOwner();
-                if (t3 != nullptr) {
-                    setParent(static_cast<uCoord*>(t3), static_cast<s32>(t2->mJntNo));
+        if (pParam->mIsConstLockOnTarget) {
+            cGeneralPoint* t1 = mLockOnTarget.get();
+            if (t1 != nullptr) {
+                uDDOModel* t2 = t1->getDDOModelOwner();
+                if (t2 != nullptr) {
+                    setParent(static_cast<uCoord*>(t2), static_cast<s32>(t1->mJntNo));
                 }
             }
         }
@@ -257,10 +259,6 @@ void uShlConstErosion::updateSub() {
     }
 }
 
-inline uShlConstErosion::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uShlConstErosion::MyDTI uShlConstErosion::DTI("uShlConstErosion", &::uShlBase::DTI, 10928ul, 0u, 0u);
-
 MtObject* uShlConstErosion::MyDTI::newInstance() const {
     return new (16u) uShlConstErosion;
 }
@@ -269,9 +267,30 @@ const MtDTI& uShlMgcArrowErosion::getDTI() const {
     return uShlMgcArrowErosion::DTI;
 }
 
-__attribute__((weak)) void uShlMgcArrowErosion::setup() {
-    DDON_STUB("uShlMgcArrowErosion::setup")
-    /* stub */
+void uShlMgcArrowErosion::setup() {
+    uShlHoming::setup();
+    const cShlParamMgcArrowErosion* pParam = getShlParam();
+    if (pParam != nullptr) {
+        if (pParam->mOnlyAttackLockOnTarget) {
+            cGeneralPoint* pLockOn = mLockOnTarget.get();
+            if (pLockOn != nullptr) {
+                uDDOModel* pModel = pLockOn->getDDOModelOwner();
+                if (pModel != nullptr) {
+                    getObjCollisionPtr()->mGripAttackOnly.add(pModel);
+                }
+            }
+        }
+        if (pParam->mIsConstLockOnTarget) {
+            cGeneralPoint* pLockOn = mLockOnTarget.get();
+            if (pLockOn != nullptr) {
+                uDDOModel* pModel = pLockOn->getDDOModelOwner();
+                if (pModel != nullptr) {
+                    setParent(pModel, pLockOn->mJntNo);
+                }
+            }
+        }
+    }
+    mOldEffectPos = getWorldPos();
 }
 
 void uShlMgcArrowErosion::updatePtr() {
@@ -286,15 +305,15 @@ void uShlMgcArrowErosion::updatePtr() {
 }
 
 void uShlMgcArrowErosion::updateSub() {
-    // Approximate from the ELF
     this->uShlSpeed::updateSub();
     const cShlParamBase* t0 = getShlParamBase();
     if (t0 != nullptr) {
         if (mpOwner->isMaster()) {
-            if ((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(t0) + 584)) != 0) {
+            const cShlParamMgcArrowErosion* pParam = static_cast<const cShlParamMgcArrowErosion*>(t0);
+            if (pParam->mUpdateKill) {
                 if (mpShlCtrl != nullptr) {
                     if (mFlgHitAttackTest) {
-                        if ((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(t0) + 597)) != 0) {
+                        if (pParam->mIsConstLockOnTarget) {
                             updateLandEffect();
                         } else {
                             requestKill();
@@ -307,7 +326,7 @@ void uShlMgcArrowErosion::updateSub() {
                 }
             } else {
                 if (mFlgHitAttackTest) {
-                    if ((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(t0) + 597)) != 0) {
+                    if (pParam->mIsConstLockOnTarget) {
                         updateLandEffect();
                     } else {
                         requestKill();
@@ -318,7 +337,8 @@ void uShlMgcArrowErosion::updateSub() {
             }
         } else {
             if (mFlgHitAttackTest) {
-                if ((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(t0) + 597)) != 0) {
+                const cShlParamMgcArrowErosion* pParam = static_cast<const cShlParamMgcArrowErosion*>(t0);
+                if (pParam->mIsConstLockOnTarget) {
                     updateLandEffect();
                 } else {
                     requestKill();
@@ -332,9 +352,36 @@ void uShlMgcArrowErosion::updateSub() {
     }
 }
 
-__attribute__((weak)) void uShlMgcArrowErosion::callbackAttack(cHitInfo* pInfo) {
-    DDON_STUB("uShlMgcArrowErosion::callbackAttack")
-    /* stub */
+void uShlMgcArrowErosion::callbackAttack(cHitInfo* pInfo) {
+    this->uShlSpeed::callbackAttack(pInfo);
+    if (mFlgHitAttackTest) {
+        return;
+    }
+    if (mpOwner->isMaster()) {
+        uShlMgcArrowErosionCtrl* t0 = mpShlCtrl;
+        if (t0 != nullptr) {
+            if (pInfo != nullptr) {
+                cpLockOn::cLockOnTarget* t1 = sLockOnManager::getInstance()->sLockOnManager::getLockOnTargetCustomFunc<uShlMgcArrowErosionCtrl>(static_cast<uDDOModel*>(t0), pInfo->mHitPos, 1000.0f, -1.0f, t0, &::uShlMgcArrowErosionCtrl::searchFuncAttack, static_cast<s32>(t0->getGpCategory()), pInfo->mpDfdModel);
+                if (t1 != nullptr) {
+                    if (t1->getDDOModelOwner() != nullptr) {
+                        t0->mReqErosionInfo.mIsActive = true;
+                        t0->mReqErosionInfo.mLockedOnNum = 1;
+                        t0->mReqErosionInfo.mTargetUID = t1->getDDOModelOwner()->getUnitParam();
+                        t0->mReqErosionInfo.mLockOnIndex[0] = t1->mObjectID;
+                        t0->mReqErosionJnt = static_cast<s32>(t1->mJntNo);
+                        t0->mPos = getWorldPos();
+                        mFlgHitAttackTest = true;
+                    }
+                }
+            } else {
+                mFlgHitAttackTest = true;
+            }
+        } else {
+            mFlgHitAttackTest = true;
+        }
+    } else {
+        mFlgHitAttackTest = true;
+    }
 }
 
 void uShlMgcArrowErosion::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
@@ -344,17 +391,65 @@ void uShlMgcArrowErosion::applyWorldOffset(const MtVector3& offset, const MtVect
     mOldEffectPos.z = offset.z + mOldEffectPos.z;
 }
 
-__attribute__((weak)) void uShlMgcArrowErosion::updateLandEffect() {
-    DDON_STUB("uShlMgcArrowErosion::updateLandEffect")
-    /* stub */
+void uShlMgcArrowErosion::updateLandEffect() {
+    const cShlParamMgcArrowErosion* pParam = getShlParam();
+    if (pParam == nullptr) {
+        return;
+    }
+    if (!pParam->mLandEffect) {
+        return;
+    }
+    mLandEffectTimer -= getDeltaTime();
+    if (mLandEffectTimer > 0.0f) {
+        return;
+    }
+    mLandEffectTimer = pParam->mLandEffectTimer;
+    if (pParam->mLandEffectNo < 0) {
+        return;
+    }
+    MtLineSegment ls;
+    ls.p0 = mPos;
+    ls.p1 = mPos;
+    ls.p1.y -= 5000.0f;
+    sCollision::Param param(0x7FFFFFFFu, 0x3FFFFFFFu, nullptr, 0u, 10u, nullptr, true, 1u, 0u, true);
+    sCollision::TriangleInfo info;
+    param.setCollisionTarget(1u, 0x20070101u, 1u, true);
+    if (static_cast<sCollisionExt*>(sCollision::getInstance())->findIntersectionEx(ls, false, &info, param) == 0) {
+        return;
+    }
+    MtVector3 angle = mShlMoveDir;
+    MtVector3 normal = info.hit_plane.getNormal();
+    if (normal.lengthSq() <= 1.1920929e-07f) {
+        return;
+    }
+    f32 k = -(angle.x * normal.x + angle.y * normal.y + angle.z * normal.z) / normal.lengthSq();
+    MtVector3 end_pos(angle.x + normal.x * k, angle.y + normal.y * k, angle.z + normal.z * k);
+    sEffectExt::EfcParam efl_param;
+    efl_param.setPos(info.hit_pos);
+    efl_param.setDir(end_pos, 4u);
+    uDDOModel* pOrigin = this;
+    if ((getShlParam()->efOption & 0x20u) != 0) {
+        pOrigin = mpOwner;
+    }
+    efl_param.setMaterialFlag(mMaterialFlag);
+    ls.p0 = mOldEffectPos;
+    ls.p1 = info.hit_pos;
+    ls.p0.y += pParam->mScrCheckHeight;
+    ls.p1.y += pParam->mScrCheckHeight;
+    mOldEffectPos = info.hit_pos;
+    sCollision::TriangleInfo info2;
+    if (static_cast<sCollisionExt*>(sCollision::getInstance())->findIntersectionEx(ls, false, &info2, param) != 0) {
+        requestKill();
+        return;
+    }
+    static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(getEpvResource(), getEpvIndex(), pParam->mLandEffectNo, efl_param, pOrigin);
+    if (--mLandEffectCount <= 0) {
+        mLandEffectCount = pParam->mEffectTimesPerLandSe;
+        requestSE(pParam->mLandSeNo, info.hit_pos);
+    }
 }
 
-inline uShlMgcArrowErosion::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uShlMgcArrowErosion::MyDTI uShlMgcArrowErosion::DTI("uShlMgcArrowErosion", &::uShlHoming::DTI, 11280ul, 0u, 0u);
-
 MtObject* uShlMgcArrowErosion::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) uShlMgcArrowErosion;
 }
 
@@ -367,9 +462,18 @@ void uShlMgcArrowErosionCtrl::setup() {
     mErosionRno = 1;
 }
 
-__attribute__((weak)) void uShlMgcArrowErosionCtrl::updateSub() {
-    DDON_STUB("uShlMgcArrowErosionCtrl::updateSub")
-    /* stub */
+void uShlMgcArrowErosionCtrl::updateSub() {
+    // Approximate from the ELF
+    this->uShlBase::updateSub();
+    if (isMaster()) {
+        bool flg_kill = false;
+        moveErosionCtrl(flg_kill);
+        if (flg_kill) {
+            requestKill();
+        }
+    } else {
+        requestKill();
+    }
 }
 
 void uShlMgcArrowErosionCtrl::updatePtr() {
@@ -384,7 +488,6 @@ void uShlMgcArrowErosionCtrl::updatePtr() {
 }
 
 void uShlMgcArrowErosionCtrl::moveAfter() {
-    // Approximate from the ELF
     this->uShlBase::moveAfter();
     if (!isMaster()) {
         return;
@@ -416,9 +519,47 @@ void uShlMgcArrowErosionCtrl::moveAfter() {
     mReqErosionJnt = -1;
 }
 
-__attribute__((weak)) bool uShlMgcArrowErosionCtrl::searchFunc(cpLockOn::cLockOnTarget* pLockOnTarget) {
-    DDON_STUB("uShlMgcArrowErosionCtrl::searchFunc")
-    return {};
+bool uShlMgcArrowErosionCtrl::searchFunc(cpLockOn::cLockOnTarget* pLockOnTarget) {
+    if (pLockOnTarget == nullptr) {
+        return false;
+    }
+    uDDOModel* pTargetModel = pLockOnTarget->getDDOModelOwner();
+    if (pTargetModel == nullptr) {
+        return false;
+    }
+    u32 uid = pTargetModel->getUnitParam();
+    const cShlParamMgcArrowErosionCtrl* pParam = getShlParam();
+    if (pParam == nullptr) {
+        return false;
+    }
+    if (mNowErosionInfo.mTargetUID == uid) {
+        return false;
+    }
+    u32 max_count = 1;
+    if (pTargetModel->isEnemy()) {
+        uEnemy* pEnemy = static_cast<uEnemy*>(pTargetModel);
+        nEnemy::ENEMY_BODY_SIZE size = pEnemy->getBodySize();
+        if (size != nEnemy::SIZE_SMALL) {
+            max_count = pParam->mErosionMaxCountForSameTarget;
+        }
+    }
+    for (u32 i = 0; i < 10; i++) {
+        if (!mErosionInfo[i].mIsActive) {
+            continue;
+        }
+        if (mErosionInfo[i].mTargetUID != uid) {
+            continue;
+        }
+        if (mErosionInfo[i].mLockedOnNum >= max_count) {
+            return false;
+        }
+        for (u32 j = 0; j < mErosionInfo[i].mLockedOnNum; j++) {
+            if (pLockOnTarget->mObjectID == mErosionInfo[i].mLockOnIndex[j]) {
+                return false;
+            }
+        }
+    }
+    return true;
 }
 
 static auto ddon_emit_0x01b1e570 __attribute__((used)) = &uShlMgcArrowErosionCtrl::searchFuncAttack;
@@ -433,12 +574,31 @@ __attribute__((weak)) s32 uShlMgcArrowErosionCtrl::getNowTargetNextLockOnID(s32&
     return {};
 }
 
+MtObject* uShlMgcArrowErosionCtrl::MyDTI::newInstance() const {
+    return new (16u) uShlMgcArrowErosionCtrl;
+}
+
+inline uShlMgcArrowErosion::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uShlMgcArrowErosion::MyDTI uShlMgcArrowErosion::DTI("uShlMgcArrowErosion", &::uShlHoming::DTI, 11280ul, 0u, 0u);
+
+inline cShlParamMgcArrowErosion::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cShlParamMgcArrowErosion::MyDTI cShlParamMgcArrowErosion::DTI("cShlParamMgcArrowErosion", &::cShlParamHoming::DTI, 624ul, 0u, 0u);
+
 inline uShlMgcArrowErosionCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uShlMgcArrowErosionCtrl::MyDTI uShlMgcArrowErosionCtrl::DTI("uShlMgcArrowErosionCtrl", &::uShlBase::DTI, 11648ul, 0u, 0u);
 
-MtObject* uShlMgcArrowErosionCtrl::MyDTI::newInstance() const {
-    // Approximate from the ELF
-    return new (16u) uShlMgcArrowErosionCtrl;
-}
+inline cShlParamMgcArrowErosionCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cShlParamMgcArrowErosionCtrl::MyDTI cShlParamMgcArrowErosionCtrl::DTI("cShlParamMgcArrowErosionCtrl", &::cShlParamBase::DTI, 400ul, 0u, 0u);
+
+inline uShlConstErosion::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uShlConstErosion::MyDTI uShlConstErosion::DTI("uShlConstErosion", &::uShlBase::DTI, 10928ul, 0u, 0u);
+
+inline cShlParamConstErosion::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cShlParamConstErosion::MyDTI cShlParamConstErosion::DTI("cShlParamConstErosion", &::cShlParamBase::DTI, 368ul, 0u, 0u);
 

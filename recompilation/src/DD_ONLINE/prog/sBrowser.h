@@ -25,6 +25,7 @@ class MtSize;
 class MtString;
 class cArcLoaderBase;
 class cBrowserPS4;
+class cBrowserRenderDevicePS4;
 class cDraw;
 namespace nDraw { class RasterizerState; }
 namespace nDraw { class Texture; }
@@ -53,6 +54,7 @@ using u8 = unsigned char;
 
 class cBrowserRequest : public MtObject
 {
+    friend class sBrowser;
 public:
     cBrowserRequest();
     cBrowserRequest(u32 Request, u32 Status);
@@ -79,6 +81,7 @@ public:
 class sBrowser : public cSystem
 {
     friend class cBrowserPS4;
+    friend class cBrowserRenderDevicePS4;
     friend class sGUIExt;
     friend class uGUIBrowserBG;
     friend class uGUIGPConfirm;
@@ -455,6 +458,56 @@ inline u32 sBrowser::getFunctionButton() const {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "Browser/cBrowserPS4_h.h"
+#include "../../XFramework/nDrawBuffer.h"
+#include "../../XFramework/nDrawTexture.h"
+
+#include <jpeg_enc.h>
+#include <sce_atomic.h>
+inline cBrowserRequest::cBrowserRequest(u32 Request, u32 Status) : mString() {
+    mRequest = Request;
+    mStatus = Status;
+}
+
+inline MtString& cBrowserRequest::getStringParam() {
+    return this->mString;
+}
+
+inline void sBrowser::setDrawBufferAlpha() {
+    if (mpDrawTexture == nullptr) {
+        return;
+    }
+    nDraw::MAPPED_TEXTURE map = mpDrawTexture->map(0, nDraw::MAP_READ_WRITE, nullptr);
+    mpBrowser->setDrawBuffer(map.pdata, map.pitch, mpDrawTexture->getWidth(), mpDrawTexture->getHeight(), 2);
+    mpDrawTexture->unmap(0);
+}
+
+inline void sBrowser::setInputEnable(const bool isEnable) {
+    mIsInputEnable = isEnable;
+}
+
+inline bool sBrowser::setPos(const MtPoint pos) {
+    bool ret = true;
+    mPos = pos;
+    if (mPos.x < 0) {
+        mPos.x = 0;
+        ret = false;
+    }
+    if (mPos.y < 0) {
+        mPos.y = 0;
+        ret = false;
+    }
+    if (mpBrowser != nullptr) {
+        mpBrowser->setPos(mPos.x, mPos.y);
+    }
+    return ret;
+}
+
+inline void sBrowser::setTextureAccessEnable(bool isEnable) {
+    this->lock();
+    this->mIsTextureAccessEnable = isEnable;
+    this->unlock();
+}
 
 inline MtAllocator* sBrowser::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::sBrowser::DTI);

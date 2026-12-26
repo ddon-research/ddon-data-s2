@@ -26,8 +26,11 @@ class MtAllocator;
 class MtDTI;
 class MtObject;
 class MtString;
+class aTitle;
+class cNetGameServer;
 class cNetLoginServer;
 class cSeedLoginSvConnection;
+class sCaplinkManager;
 class sGame;
 
 // Declarations
@@ -417,7 +420,7 @@ namespace nLoginSession {
 namespace nLoginSession {
     class CPacket_L2C_GET_ERROR_MESSAGE_LIST_NTC : public ::CPacketDataBase
     {
-        friend class ::cSeedLoginSvConnection;
+        friend class ::cNetGameServer;
     public:
         class MyDTI;
     public:
@@ -592,7 +595,9 @@ namespace nLoginSession {
 namespace nLoginSession {
     class CPacket_L2C_GET_LOGIN_SETTING_RES : public ::CPacketDataBase
     {
+        friend class ::aTitle;
         friend class ::cSeedLoginSvConnection;
+        friend class ::sCaplinkManager;
     public:
         class MyDTI;
     public:
@@ -1441,6 +1446,7 @@ inline s32 nLoginSession::CPacket_L2C_GET_GAME_SERVER_LIST_RES::Result() const {
 }
 
 inline nLoginSession::CPacket_L2C_GET_GAME_SESSION_KEY_RES::CPacket_L2C_GET_GAME_SESSION_KEY_RES() {
+    // unproven
     this->m_usError = 0;
     this->m_nResult = 0;
     this->m_usGameServerUniqueID = 0;
@@ -1448,10 +1454,12 @@ inline nLoginSession::CPacket_L2C_GET_GAME_SESSION_KEY_RES::CPacket_L2C_GET_GAME
 }
 
 inline u16 nLoginSession::CPacket_L2C_GET_GAME_SESSION_KEY_RES::Error() const {
+    // unproven
     return m_usError;
 }
 
 inline s32 nLoginSession::CPacket_L2C_GET_GAME_SESSION_KEY_RES::ReadPacket(CPacket* pPacket) {
+    // unproven
     if (::nPacket::Read(*pPacket, m_usError) != 0) {
         if (::nPacket::Read(*pPacket, m_nResult) != 0) {
             if (::nPacket::Read(*pPacket, m_wstrSessionKey) != 0) {
@@ -1473,11 +1481,20 @@ inline s32 nLoginSession::CPacket_L2C_GET_GAME_SESSION_KEY_RES::ReadPacket(CPack
 }
 
 inline const char* nLoginSession::CPacket_L2C_GET_GAME_SESSION_KEY_RES::SessionKey() const {
+    // unproven
     return m_wstrSessionKey.ptr();
+}
+
+inline void* nLoginSession::CPacket_L2C_GET_GAME_SESSION_KEY_RES::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::nLoginSession::CPacket_L2C_GET_GAME_SESSION_KEY_RES::DTI.getID());
 }
 
 inline u16 nLoginSession::CPacket_L2C_GET_LOGIN_SETTING_RES::Error() const {
     return m_usError;
+}
+
+inline CLoginSetting& nLoginSession::CPacket_L2C_GET_LOGIN_SETTING_RES::LoginSetting() {
+    return m_LoginSetting;
 }
 
 inline s32 nLoginSession::CPacket_L2C_GET_LOGIN_SETTING_RES::ReadPacket(CPacket* pPacket) {
@@ -1499,14 +1516,17 @@ inline s32 nLoginSession::CPacket_L2C_GET_LOGIN_SETTING_RES::Result() const {
 }
 
 inline u16 nLoginSession::CPacket_L2C_LOGIN_RES::Error() const {
+    // unproven
     return m_usError;
 }
 
 inline const char* nLoginSession::CPacket_L2C_LOGIN_RES::OnetimeToken() const {
+    // unproven
     return m_wstrOnetimeToken.ptr();
 }
 
 inline s32 nLoginSession::CPacket_L2C_LOGIN_RES::ReadPacket(CPacket* pPacket) {
+    // unproven
     if (::nPacket::Read(*pPacket, m_usError) != 0) {
         if (::nPacket::Read(*pPacket, m_nResult) != 0) {
             if (::nPacket::Read(*pPacket, m_wstrOnetimeToken) != 0) {

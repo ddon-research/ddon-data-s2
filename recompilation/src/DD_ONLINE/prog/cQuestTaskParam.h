@@ -282,6 +282,11 @@ inline void* cQuestTaskParam::operator new(size_t sz, u32 align) {
     return cQuestTaskParam::getAllocator()->memAlloc(sz, align, cQuestTaskParam::DTI.getID());
 }
 
+inline cQuestTaskParam::cQuestPoint::cQuestPoint(u32 idx, s32 value) {
+    mIdx = idx;
+    mValue = value;
+}
+
 inline void cQuestTaskParam::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cQuestTaskParam::DTI)->memFree(p_addr);
 }

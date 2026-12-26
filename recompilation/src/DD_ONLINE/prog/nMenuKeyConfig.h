@@ -98,3 +98,9 @@ namespace nMenuKeyConfig {
         const rKeyConfigTextTable* mResTextTable;  // offset: 0x20
     };
 }  // namespace nMenuKeyConfig
+
+inline nMenuKeyConfig::CategoryListItems::CategoryListItems(nMenuKeyConfig::KeyCustomManagers& keyCustomManagers, nMenuKeyConfig::KeyCustomManagers* baseKeyCustomManagers) : mKeyCustomManagers(keyCustomManagers), mBaseKeyCustomManagers(baseKeyCustomManagers) {
+}
+
+inline nMenuKeyConfig::KeyListItems::KeyListItems(nMenuKeyConfig::KeyCustomManagers& keyCustomManagers, const rGUIMessage* resMsgGroup, const rGUIMessage* resMsgDetail, const rKeyConfigTextTable* resTextTable) : mKeyCustomManagers(keyCustomManagers), mResMsgGroup(resMsgGroup), mResMsgDetail(resMsgDetail), mResTextTable(resTextTable) {
+}

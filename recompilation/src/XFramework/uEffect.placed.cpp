@@ -12,7 +12,6 @@
 #endif
 
 uEffect::uEffect() {
-    // Approximate from the ELF
     mStatus = 0x100001;
     mParticle3DScale.x = MtVector3::One.x;
     mParticle3DScale.y = MtVector3::One.y;

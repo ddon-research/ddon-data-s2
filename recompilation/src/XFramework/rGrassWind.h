@@ -240,6 +240,44 @@ inline rGrassWind::cParams::cParams() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline MtArray* rGrassWind::getArray() {
+    return &mParamSetArray;
+}
+
+inline bool rGrassWind::getAutoDeath() const {
+    return mAutoDeath;
+}
+
+inline bool rGrassWind::getLoop() const {
+    return mLoop;
+}
+
+inline u32 rGrassWind::getMaxFrame() const {
+    return mMaxFrame;
+}
+
+inline f32 rGrassWind::cParamSet::getMax() const {
+    return mMax;
+}
+
+inline f32 rGrassWind::cParamSet::getMin() const {
+    return mMin;
+}
+
+inline MT_CTSTR rGrassWind::cParamSet::getName() const {
+    return mName;
+}
+
+inline u32 rGrassWind::cParams::getFrameNo() const {
+    // unproven
+    return mFrameNo;
+}
+
+inline f32 rGrassWind::cParams::getValue() const {
+    // unproven
+    return mValue / 65535.0f;
+}
+
 inline void* rGrassWind::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rGrassWind::DTI)->memAlloc(sz, align, ::rGrassWind::DTI.::MtDTI::mID);
 }

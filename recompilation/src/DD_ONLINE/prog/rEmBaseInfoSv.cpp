@@ -1,9 +1,13 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "rEmBaseInfoSv.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtObject.h"
 #include "../../generated/shared/nDDOIO.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rTbl2.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
@@ -51,13 +55,11 @@ template cEmBaseInfoSv* rTbl2<cEmBaseInfoSv>::getData(unsigned int);
 
 template bool rTbl2<cEmBaseInfoSv>::load(MtStream&);
 
-// Approximate from the ELF
 template bool rTbl2<cEmBaseInfoSv>::loadCore(MtDataReader&);
 
 template const cEmBaseInfoSv* rTbl2<cEmBaseInfoSv>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cEmBaseInfoSv>::getDataNum() const;
 
-// Approximate from the ELF
 template rTbl2<cEmBaseInfoSv>::~rTbl2();
 

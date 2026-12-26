@@ -141,8 +141,55 @@ inline void uGUIDialogTextBox::evCancel() {
 }
 
 // Included after the classes: the generic bodies below need these complete.
+#include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline void uGUIDialogTextBox::endInput() {
+    mTextBox.closeKeyboard(true);
+    if (mCheckNGWord) {
+        MtString replaceWord;
+        cGUIUtility::replaceNGWord(replaceWord, mTextBox.getMessage(), 0);
+        mTextBox.setMessage(replaceWord.ptr());
+    }
+}
+
+inline MT_CTSTR uGUIDialogTextBox::getMsg() {
+    return mMsg;
+}
+
+inline bool uGUIDialogTextBox::isCancel() {
+    return mIsCancel;
+}
+
+inline void uGUIDialogTextBox::setKIType(s32 sType) {
+    mKIType = sType;
+}
+
+inline void uGUIDialogTextBox::setMsgMax(u32 uMax) {
+    mMsgMax = uMax;
+}
+
+inline void uGUIDialogTextBox::setTitle(MT_CTSTR msg) {
+    mTitle = msg;
+}
+
+inline void uGUIDialogTextBox::updateDisp() {
+    for (u32 i = 0; i < mRefrenceUIArray.length(); i++) {
+        mRefrenceUIArray[i]->setFocus(false);
+    }
+    if (mpVL == nullptr || mpVL->getCurrentPos() == 0) {
+        mTextBox.setFocus(true);
+    } else if (mpHL == nullptr || mpHL->getCurrentPos() == 0) {
+        mBtnY.setFocus(true);
+    } else {
+        mBtnN.setFocus(true);
+    }
+}
 
 inline MtAllocator* uGUIDialogTextBox::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIDialogTextBox::DTI);
+}
+
+inline void uGUIDialogTextBox::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uGUIDialogTextBox::DTI)->memFree(p_addr);
 }

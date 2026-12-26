@@ -3,6 +3,7 @@
 #include <_pthread.h>
 #include <stdlib.h>
 #include <string.h>
+#include <system_error>
 #include "sHttpClient.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -19,6 +20,7 @@
 #include "../../XFramework/cHttpClient.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cSystem.h"
+#include "../../generated/shared/nGUIExt.constants.h"
 #include "../../XFramework/sMain.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
@@ -28,12 +30,10 @@ const MtDTI& cGameHttpClient::getDTI() const {
     return cGameHttpClient::DTI;
 }
 
-__attribute__((noinline)) cGameHttpClient::~cGameHttpClient() {
-    DDON_STUB("cGameHttpClient::~cGameHttpClient")
-    /* stub */
+cGameHttpClient::~cGameHttpClient() {
 }
 
-__attribute__((weak)) void cGameHttpClient::createProperty(MtPropertyList& s) {
+void cGameHttpClient::createProperty(MtPropertyList& s) {
 }
 
 MtUI* cGameHttpClient::createUI(MtProperty& prop) {
@@ -54,9 +54,20 @@ __attribute__((weak)) void cGameHttpClient::sendReq() {
     /* stub */
 }
 
-__attribute__((weak)) void cGameHttpClient::separateURI(MT_CTSTR uri, MtString& urn, MtString& url) {
-    DDON_STUB("cGameHttpClient::separateURI")
-    /* stub */
+void cGameHttpClient::separateURI(MT_CTSTR uri, MtString& urn, MtString& url) {
+    MT_STR ptr = const_cast<MT_STR>(MtString::strstr(uri, "//"));
+    if (ptr == nullptr) {
+        return;
+    }
+    ptr += 2;
+    ptr = const_cast<MT_STR>(MtString::strstr(ptr, "/"));
+    if (ptr == nullptr) {
+        return;
+    }
+    *ptr = '\0';
+    urn = uri;
+    *ptr = '/';
+    url = ptr;
 }
 
 __attribute__((weak)) void cGameHttpClient::openingServerFlow() {
@@ -70,7 +81,6 @@ __attribute__((weak)) void cGameHttpClient::setDownloadPic(MT_CTSTR addr, void* 
 }
 
 s32 cGameHttpClient::analyzeDownloadPic() {
-    // Approximate from the ELF
     if (mStream.MtMemoryStream::getPosition() <= 1u) {
         if (mHandle <= 8u) {
             sHttpClient::getInstance()->mClientList[mHandle].mErrorCode = 268435506;
@@ -87,35 +97,19 @@ s32 cGameHttpClient::analyzeDownloadPic() {
     }
 }
 
-inline cGameHttpClient::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cGameHttpClient::MyDTI cGameHttpClient::DTI("cGameHttpClient", &::cHttpClient::DTI, 33232ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cGameHttpClient::MyDTI::newInstance() const {
-    DDON_STUB("cGameHttpClient::MyDTI::newInstance")
-    return nullptr;
+MtObject* cGameHttpClient::MyDTI::newInstance() const {
+    return new (16u) cGameHttpClient;
 }
 
 const MtDTI& cGameHttpClient::cLoginBackDoorInfo::getDTI() const {
     return cGameHttpClient::cLoginBackDoorInfo::DTI;
 }
 
-cGameHttpClient::cLoginBackDoorInfo::~cLoginBackDoorInfo() {
-    DDON_STUB("cGameHttpClient::cLoginBackDoorInfo::~cLoginBackDoorInfo")
-    /* stub */
-}
-
-inline cGameHttpClient::cLoginBackDoorInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cGameHttpClient::cLoginBackDoorInfo::MyDTI cGameHttpClient::cLoginBackDoorInfo::DTI("cGameHttpClient::cLoginBackDoorInfo", &::MtObject::DTI, 40ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cGameHttpClient::cLoginBackDoorInfo::MyDTI::newInstance() const {
-    DDON_STUB("cGameHttpClient::cLoginBackDoorInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* cGameHttpClient::cLoginBackDoorInfo::MyDTI::newInstance() const {
+    return new (16u) cLoginBackDoorInfo;
 }
 
 void cGameHttpClient::MyListener::onReceiveHeader(const cHttpClient::ResponseHeader* pHeader) {
-    // Approximate from the ELF
     getOwner()->mStatusCode = static_cast<u32>(pHeader->mStatusCode);
     getOwner()->mContentLength = pHeader->mContentLength;
     (&getOwner()->mStream)->seek(0, MtStream::ORG_BEGIN);
@@ -126,9 +120,13 @@ void cGameHttpClient::MyListener::onReceiveHeader(const cHttpClient::ResponseHea
     }
 }
 
-__attribute__((weak)) void cGameHttpClient::MyListener::onReceiveData(void* pData, s32 cData) {
-    DDON_STUB("cGameHttpClient::MyListener::onReceiveData")
-    /* stub */
+void cGameHttpClient::MyListener::onReceiveData(void* pData, s32 cData) {
+    if (cData > 0) {
+        (&getOwner()->mStream)->write(pData, static_cast<u32>(cData));
+    } else {
+        MT_CHAR term = 0;
+        (&getOwner()->mStream)->write(static_cast<const void*>(&term), 1u);
+    }
 }
 
 void cGameHttpClient::MyListener::onErrorEncounterd(s32 error) {
@@ -150,12 +148,7 @@ const MtDTI& cGameHttpClient::cServerEnvironmentInfo::getDTI() const {
     return cGameHttpClient::cServerEnvironmentInfo::DTI;
 }
 
-inline cGameHttpClient::cServerEnvironmentInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cGameHttpClient::cServerEnvironmentInfo::MyDTI cGameHttpClient::cServerEnvironmentInfo::DTI("cGameHttpClient::cServerEnvironmentInfo", &::MtObject::DTI, 40ul, 0u, 0u);
-
 MtObject* cGameHttpClient::cServerEnvironmentInfo::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cGameHttpClient::cServerEnvironmentInfo;
 }
 
@@ -168,13 +161,16 @@ void* sHttpClient::operator new(size_t sz, u32 align) {
 }
 
 sHttpClient::sHttpClient() {
-    DDON_STUB("sHttpClient::sHttpClient")
-    /* stub */
+    setThreadSafe(true);
+    mpInstance = this;
+    mServerEnvironmentIndex = 0;
 }
 
-__attribute__((noinline)) sHttpClient::~sHttpClient() {
-    DDON_STUB("sHttpClient::~sHttpClient")
-    /* stub */
+sHttpClient::~sHttpClient() {
+    mpInstance = nullptr;
+    for (u32 i = 0; i < 9; i++) {
+        mClientList[i].release();
+    }
 }
 
 void sHttpClient::createProperty(MtPropertyList& s) {
@@ -186,12 +182,19 @@ MtUI* sHttpClient::createUI(MtProperty& prop) {
     return this->cSystem::createUI(prop);
 }
 
-__attribute__((weak)) void sHttpClient::reset() {
+void sHttpClient::reset() {
 }
 
-__attribute__((weak)) void sHttpClient::move() {
-    DDON_STUB("sHttpClient::move")
-    /* stub */
+void sHttpClient::move() {
+    for (u32 i = 0; i < 8; i++) {
+        cGameHttpClient* pClient = getClient(i + 1);
+        if (pClient != nullptr) {
+            pClient->move();
+            if (pClient->mRno == 8) {
+                mClientList[i + 1].release();
+            }
+        }
+    }
 }
 
 u32 sHttpClient::getConnectServerNo() {
@@ -208,16 +211,27 @@ __attribute__((weak)) u32 sHttpClient::createClient() {
     return {};
 }
 
+sHttpClient* sHttpClient::mpInstance;
+
+MtObject* sHttpClient::MyDTI::newInstance() const {
+    return new (16u) sHttpClient;
+}
+
 inline sHttpClient::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 sHttpClient::MyDTI sHttpClient::DTI("sHttpClient", &::cSystem::DTI, 248ul, 0u, 0u);
 
-sHttpClient* sHttpClient::mpInstance;
+inline cGameHttpClient::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-__attribute__((weak)) MtObject* sHttpClient::MyDTI::newInstance() const {
-    DDON_STUB("sHttpClient::MyDTI::newInstance")
-    return nullptr;
-}
+cGameHttpClient::MyDTI cGameHttpClient::DTI("cGameHttpClient", &::cHttpClient::DTI, 33232ul, 0u, 0u);
+
+inline cGameHttpClient::cServerEnvironmentInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cGameHttpClient::cServerEnvironmentInfo::MyDTI cGameHttpClient::cServerEnvironmentInfo::DTI("cGameHttpClient::cServerEnvironmentInfo", &::MtObject::DTI, 40ul, 0u, 0u);
+
+inline cGameHttpClient::cLoginBackDoorInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cGameHttpClient::cLoginBackDoorInfo::MyDTI cGameHttpClient::cLoginBackDoorInfo::DTI("cGameHttpClient::cLoginBackDoorInfo", &::MtObject::DTI, 40ul, 0u, 0u);
 
 template MtTypedArray<cGameHttpClient::cServerEnvironmentInfo>::~MtTypedArray();
 

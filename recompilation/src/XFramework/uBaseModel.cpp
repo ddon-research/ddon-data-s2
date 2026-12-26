@@ -1,5 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <algorithm>
+#include <sce_atomic.h>
 #include <string.h>
 #include "uBaseModel.h"
 #include "../MT/MtAllocator.h"
@@ -15,6 +17,7 @@
 #include "cDraw.h"
 #include "cResource.h"
 #include "cUnit.h"
+#include "nDraw.h"
 #include "nDrawCommandCache.h"
 #include "nDrawConstantTable.h"
 #include "nDrawMaterial.h"
@@ -33,7 +36,7 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) void uBaseModel::usage() {
+void uBaseModel::usage() {
 }
 
 const MtDTI& uBaseModel::getDTI() const {
@@ -44,33 +47,32 @@ void* uBaseModel::operator new(size_t sz, u32 align) {
     return MtMemoryAllocator::getAllocator(uBaseModel::DTI)->memAlloc(sz, align, uBaseModel::DTI.mID);
 }
 
-__attribute__((noinline)) uBaseModel::~uBaseModel() {
-    DDON_STUB("uBaseModel::~uBaseModel")
-    /* stub */
+uBaseModel::~uBaseModel() {
+    releaseMaterial();
+    if (mpMaterialData != nullptr) {
+        mpMaterialData->release();
+        mpMaterialData = nullptr;
+    }
+    if (mpModel != nullptr) {
+        mpModel->release();
+        mpModel = nullptr;
+    }
+    clearCommandCache();
 }
 
 MT_CTSTR uBaseModel::getName() {
-    // Approximate from the ELF
-    rModel* v0_0 = mpModel;
-    unsigned int i0_1;
-    int v0_3;
-    if (v0_0 == nullptr) {
-        return this->cUnit::getName();
-    } else {
-        i0_1 = 0;
-        v0_3 = 0;
-    }
-    for (;;) {
-        if (v0_0->mPath[i0_1] == 0) {
-            break;
-        } else {
-            if (v0_0->mPath[i0_1] == 92) {
-                v0_3 = static_cast<int>(i0_1 + 1u);
+    if (mpModel != nullptr) {
+        MT_CTSTR path = mpModel->getPath();
+        s32 i;
+        s32 p = 0;
+        for (i = 0; path[i] != '\0'; i++) {
+            if (path[i] == '\\') {
+                p = i + 1;
             }
-            i0_1 = i0_1 + 1u;
         }
+        return &path[p];
     }
-    return &v0_0->mPath[v0_3];
+    return cUnit::getName();
 }
 
 u64 uBaseModel::getSystemUnitGroup() const {
@@ -84,13 +86,12 @@ void uBaseModel::move() {
     updateCommandCacheLevel();
 }
 
-__attribute__((weak)) void uBaseModel::setup() {
-    DDON_STUB("uBaseModel::setup")
-    /* stub */
+void uBaseModel::setup() {
+    this->cUnit::setup();
+    mMaxLightNum = getHitLightToModel();
 }
 
 void uBaseModel::moveAfter() {
-    // Approximate from the ELF
     if (mpModel != nullptr) {
         if (mMaterialNum != 0) {
             u32 v0_0 = mMaterialNum;
@@ -121,9 +122,30 @@ __attribute__((weak)) void uBaseModel::draw(cDraw* pdraw) {
     /* stub */
 }
 
-__attribute__((weak)) void uBaseModel::cancelState(cDraw* pdraw) {
-    DDON_STUB("uBaseModel::cancelState")
-    /* stub */
+void uBaseModel::cancelState(cDraw* pdraw) {
+    if ((((*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(&pdraw->mObjectInfos[pdraw->mContext.states[1489].crc & 4095u]) + 0)) * 4096u) | (pdraw->mContext.states[1489].crc & 4095u)) == 0x782055D1) {
+        return;
+    }
+    if ((*reinterpret_cast<const unsigned long*>(reinterpret_cast<const char*>(pdraw->mDefaultStates) + 23824)) == (*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(pdraw) + 24632))) {
+        return;
+    }
+    if ((pdraw->mES & 128u) != 0) {
+        u32 t0 = pdraw->mStateCuePt;
+        pdraw->mStateCue[t0].index = 1489;
+        pdraw->mStateCue[t0].layout = 0;
+        unsigned long t1 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(pdraw) + 24632);
+        pdraw->mStateCue[t0].state = pdraw->mContext.states[1489];
+        pdraw->mStateCuePt = pdraw->mStateCuePt + 1u;
+        *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(pdraw) + 24632) = *reinterpret_cast<const unsigned long*>(reinterpret_cast<const char*>(pdraw->mDefaultStates) + 23824);
+        pdraw->mContext.states[1489].crc = 1489;
+        pdraw->mContext.sstate.modified = 1;
+        pdraw->mContext.sstate.modifiedcrc = 1;
+    } else {
+        *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(pdraw) + 24632) = *reinterpret_cast<const unsigned long*>(reinterpret_cast<const char*>(pdraw->mDefaultStates) + 23824);
+        pdraw->mContext.states[1489].crc = 1489;
+        pdraw->mContext.sstate.modified = 1;
+        pdraw->mContext.sstate.modifiedcrc = 1;
+    }
 }
 
 __attribute__((weak)) void uBaseModel::createProperty(MtPropertyList& s) {
@@ -135,9 +157,55 @@ MtUI* uBaseModel::createUI(MtProperty& prop) {
     return this->uCoord::createUI(prop);
 }
 
-__attribute__((weak)) void uBaseModel::setModel(rModel* pmod) {
-    DDON_STUB("uBaseModel::setModel")
-    /* stub */
+void uBaseModel::setModel(rModel* pmod) {
+    if (mpModel == pmod) {
+        return;
+    }
+    
+    if (mpModel != nullptr) {
+        mpModel->release();
+        mpModel = nullptr;
+    }
+    clearCommandCache();
+    if (pmod != nullptr) {
+        pmod->addRef();
+    }
+    releaseMaterial();
+    
+    nDraw::Material** pmaterials = nullptr;
+    u32 material_num = 0;
+    if (pmod != nullptr) {
+        material_num = pmod->getMaterialNum();
+        if (material_num <= 4) {
+            pmaterials = mpMaterialStack;
+        } else {
+            pmaterials = static_cast<nDraw::Material**>(getAllocator()->memAlloc(sizeof(nDraw::Material*) * material_num, 16));
+        }
+        memset(pmaterials, 0, sizeof(nDraw::Material*) * material_num);
+    
+        u32 no = 0;
+        for (u32 i = 0; i < pmod->mPartsNum; i++) {
+            no = std::max(no, pmod->mPartsInfo[i].no);
+        }
+        mPartsDispMax = std::min((no / 32 + 1) * 4, 64u);
+    
+        rModel::MODEL_INFO* pmi = &pmod->mModelInfo;
+        mLODLowDist = static_cast<s32>(pmi->lowdist * 1.7f);
+        mLODMidDist = static_cast<s32>(pmi->middist * 1.7f);
+        mMatrixPalletEnable = 0;
+    } else {
+        mMatrixPalletEnable = 0;
+        mPartsDispMax = 0;
+        mLODLowDist = 1000.0f;
+        mLODMidDist = 3000.0f;
+    }
+    mpMaterials = pmaterials;
+    mMaterialNum = material_num;
+    mpModel = pmod;
+    
+    for (u32 i = 0; i < mMaterialNum; i++) {
+        resetMaterial(i);
+    }
 }
 
 static auto ddon_emit_0x01b5d290 __attribute__((used)) = &uBaseModel::getModel;
@@ -166,18 +234,58 @@ void uBaseModel::setMaterialData(rMaterial* pmat) {
 
 static auto ddon_emit_0x01b5d2a0 __attribute__((used)) = &uBaseModel::getMaterialData;
 
-__attribute__((weak)) void uBaseModel::updateWorldMatrix() {
-    DDON_STUB("uBaseModel::updateWorldMatrix")
-    /* stub */
+void uBaseModel::updateWorldMatrix() {
+    uCoord::updateWorldMatrix();
+    if (mWmat.m[0] == MtVector4::AxisX && mWmat.m[1] == MtVector4::AxisY && mWmat.m[2] == MtVector4::AxisZ) {
+        mVFCullScale = 0;
+        mVFCullRotate = 0;
+        if (mWmat.m[3] == MtVector4::AxisW) {
+            mVFCullTranslate = 0;
+        } else {
+            mVFCullTranslate = 1;
+        }
+    } else {
+        mVFCullScale = 1;
+        mVFCullRotate = 1;
+        if (mWmat.m[3] == MtVector4::AxisW) {
+            mVFCullTranslate = 0;
+        } else {
+            mVFCullTranslate = 1;
+        }
+    }
+    if (mpModel != nullptr) {
+        const MtAABB aabb = mpModel->getBoundingBox();
+        MtVector3 pos;
+        pos = mpModel->getBoundingSphere().getPosFast().transform(mWmat);
+        mBoundingSphere.pos = pos;
+        const f32 scale_xy = mScale.x < mScale.y ? mScale.y : mScale.x;
+        mBoundingSphere.r = mpModel->getBoundingSphere().r * (scale_xy < mScale.z ? mScale.z : scale_xy);
+        const MtVector4 center = aabb.getCenter().transform(mWmat);
+        MtMatrix coord = mWmat;
+        coord.m[3] = MtVector4(center.x, center.y, center.z, 1.0f);
+        mBoundingBox = MtOBB(aabb.getExtent(), coord);
+        mLightReciver.pos = pos;
+    }
 }
 
-__attribute__((weak)) void uBaseModel::updateBoundary() {
-    DDON_STUB("uBaseModel::updateBoundary")
-    /* stub */
+void uBaseModel::updateBoundary() {
+    if (mpModel != nullptr) {
+        MtVector3 pos = mpModel->getBoundingSphere().pos;
+        MtAABB aabb = mpModel->getBoundingBox();
+        pos = pos.transform(mWmat);
+        mBoundingSphere.pos = pos;
+        f32 scale = mScale.y > mScale.x ? mScale.y : mScale.x;
+        scale = mScale.z > scale ? mScale.z : scale;
+        mBoundingSphere.r = mpModel->getBoundingSphere().r * scale;
+        MtMatrix m = mWmat;
+        m.setPos(aabb.getCenter().transform(mWmat));
+        mBoundingBox.extent = aabb.getExtent();
+        mBoundingBox.coord = m;
+        mLightReciver.pos = pos;
+    }
 }
 
 bool uBaseModel::getBoundary(MtSphere* pdst) {
-    // Approximate from the ELF
     if (mpModel != nullptr) {
         pdst->pos.x = mBoundingSphere.pos.x;
         pdst->pos.y = mBoundingSphere.pos.y;
@@ -189,61 +297,9 @@ bool uBaseModel::getBoundary(MtSphere* pdst) {
     }
 }
 
-bool uBaseModel::isPartsDisp(u32 no) const {
-    // Approximate from the ELF
-    return ((static_cast<unsigned long>(mPartsDisp[no >> 5]) >> static_cast<unsigned long>(no & 31u)) & 1ul) != 0;
-}
-
-void uBaseModel::setPartsDisp(bool disp, u32 no) {
-    // Approximate from the ELF
-    mPartsDisp[no >> 5] = static_cast<unsigned int>(static_cast<unsigned long>(mPartsDisp[no >> 5] & (static_cast<unsigned int>(1ul << (no & 31u)) ^ 0xFFFFFFFFu)) | (static_cast<unsigned long>(disp) << static_cast<unsigned long>(no & 31u)));
-}
-
-void uBaseModel::setPartsDispAll(bool disp) {
-    // Approximate from the ELF
-    if (disp) {
-        mPartsDisp[14] = 0xFFFFFFFF;
-        mPartsDisp[15] = 0xFFFFFFFF;
-        mPartsDisp[12] = 0xFFFFFFFF;
-        mPartsDisp[13] = 0xFFFFFFFF;
-        mPartsDisp[10] = 0xFFFFFFFF;
-        mPartsDisp[11] = 0xFFFFFFFF;
-        mPartsDisp[8] = 0xFFFFFFFF;
-        mPartsDisp[9] = 0xFFFFFFFF;
-        mPartsDisp[6] = 0xFFFFFFFF;
-        mPartsDisp[7] = 0xFFFFFFFF;
-        mPartsDisp[4] = 0xFFFFFFFF;
-        mPartsDisp[5] = 0xFFFFFFFF;
-        mPartsDisp[2] = 0xFFFFFFFF;
-        mPartsDisp[3] = 0xFFFFFFFF;
-        mPartsDisp[0] = 0xFFFFFFFF;
-        mPartsDisp[1] = 0xFFFFFFFF;
-    } else {
-        mPartsDisp[14] = 0;
-        mPartsDisp[15] = 0;
-        mPartsDisp[12] = 0;
-        mPartsDisp[13] = 0;
-        mPartsDisp[10] = 0;
-        mPartsDisp[11] = 0;
-        mPartsDisp[8] = 0;
-        mPartsDisp[9] = 0;
-        mPartsDisp[6] = 0;
-        mPartsDisp[7] = 0;
-        mPartsDisp[4] = 0;
-        mPartsDisp[5] = 0;
-        mPartsDisp[2] = 0;
-        mPartsDisp[3] = 0;
-        mPartsDisp[0] = 0;
-        mPartsDisp[1] = 0;
-    }
-}
-
 static auto ddon_emit_0x01b5d4e0 __attribute__((used)) = &uBaseModel::setVFCullLevel;
 
-__attribute__((weak)) uBaseModel::VFCULL_LEVEL uBaseModel::getVFCullLevel() const {
-    DDON_STUB("uBaseModel::getVFCullLevel")
-    return {};
-}
+static auto ddon_emit_0x01b5d4d0 __attribute__((used)) = &uBaseModel::getVFCullLevel;
 
 static auto ddon_emit_0x01b5d550 __attribute__((used)) = &uBaseModel::getZPrepassDist;
 
@@ -251,9 +307,13 @@ static auto ddon_emit_0x01b5d560 __attribute__((used)) = &uBaseModel::setZPrepas
 
 static auto ddon_emit_0x01b5d570 __attribute__((used)) = &uBaseModel::getDrawPriority;
 
-__attribute__((weak)) bool uBaseModel::isPrioAttrTransparency(cDraw* pDraw) {
-    DDON_STUB("uBaseModel::isPrioAttrTransparency")
-    return {};
+bool uBaseModel::isPrioAttrTransparency(cDraw* pDraw) {
+    if ((pDraw->mContext.pass & 31u) != 15) {
+        if ((pDraw->mContext.pass & 31u) != 17) {
+            return false;
+        }
+    }
+    return true;
 }
 
 u32 uBaseModel::getAddTransparentDrawPriority() {
@@ -295,9 +355,18 @@ void uBaseModel::resetAllMaterial() {
     }
 }
 
-__attribute__((weak)) void uBaseModel::setMaterial(nDraw::Material* pmaterial, u32 index) {
-    DDON_STUB("uBaseModel::setMaterial")
-    /* stub */
+void uBaseModel::setMaterial(nDraw::Material* pmaterial, u32 index) {
+    if (mpMaterials[index] != pmaterial) {
+        if (mpMaterials[index] != nullptr) {
+            mpMaterials[index]->release();
+            mpMaterials[index] = nullptr;
+        }
+        mpMaterials[index] = pmaterial;
+        if (pmaterial != nullptr) {
+            pmaterial->addRef();
+        }
+        clearCommandCache();
+    }
 }
 
 static auto ddon_emit_0x01b5d260 __attribute__((used)) = &uBaseModel::setDissolveEnable;
@@ -316,25 +385,33 @@ static auto ddon_emit_0x01b5d620 __attribute__((used)) = &uBaseModel::setFlatTra
 
 static auto ddon_emit_0x01b5d610 __attribute__((used)) = &uBaseModel::isFlatTransparency;
 
-__attribute__((weak)) void uBaseModel::clearCommandCache() {
-    DDON_STUB("uBaseModel::clearCommandCache")
-    /* stub */
+void uBaseModel::clearCommandCache() {
+    for (u32 i = 0; i < 96; i++) {
+        if (mCache[i].p_command != nullptr) {
+            mCache[i].p_command->release();
+            mCache[i].p_command = nullptr;
+        }
+    }
+    memset(mCache, 0, sizeof(mCache));
+    mUseCacheNum = 0;
+    mMsxUseCacheNum = 0;
+    for (u32 i = 0; i < 96; i++) {
+        mCache[i].lock_key = CACHE::UNLOCK_KEY;
+    }
 }
 
 static auto ddon_emit_0x01b5d6e0 __attribute__((used)) = &uBaseModel::getCacheMode;
 
-__attribute__((weak)) void uBaseModel::setCacheMode(uBaseModel::CACHE_MODE v) {
-    DDON_STUB("uBaseModel::setCacheMode")
-    /* stub */
+void uBaseModel::setCacheMode(uBaseModel::CACHE_MODE v) {
+    if (mCacheMode != v) {
+        mCacheMode = v;
+        clearCommandCache();
+    }
 }
 
 static auto ddon_emit_0x01b5d3d0 __attribute__((used)) = &uBaseModel::setLightAttr;
 
 static auto ddon_emit_0x01b5d3c0 __attribute__((used)) = &uBaseModel::getLightAttr;
-
-void uBaseModel::setMaxLightNum(u32 n) {
-    mMaxLightNum = n;
-}
 
 static auto ddon_emit_0x01b5d3f0 __attribute__((used)) = &uBaseModel::getMaxLightNum;
 
@@ -364,19 +441,316 @@ static auto ddon_emit_0x01b5d700 __attribute__((used)) = &uBaseModel::setDebugFl
 
 static auto ddon_emit_0x01b5d2b0 __attribute__((used)) = &uBaseModel::getViewDraw;
 
-__attribute__((weak)) void uBaseModel::setCommonState(cDraw* pdraw) {
-    DDON_STUB("uBaseModel::setCommonState")
-    /* stub */
+void uBaseModel::setCommonState(cDraw* pdraw) {
+    u32 old_frame_count = sceAtomicCompareAndSwap32(reinterpret_cast<volatile s32*>(&mMaterialAnimationFlag), mMaterialAnimationFlag, sRender::getInstance()->getFrameCount());
+    if (mMaterialAnimationFlag != old_frame_count) {
+        nDraw::Material** pmaterials = mpMaterials;
+        for (u32 im = 0; im < mMaterialNum; im++) {
+            pmaterials[im]->duplicateAnimationCBuffer();
+        }
+    }
+    
+    if (mFixPosition) {
+        pdraw->setFunction(0x50au, 0x50au);
+    } else {
+        pdraw->setFunction(0x50au, 0xd3d3750bu);
+        nDraw::ConstantTable* pct = pdraw->beginConstantBuffer(0x173u, false);
+        if (pct != nullptr) {
+            pct->setMatrixF(0xE00u, mWmat.transpose());
+        }
+        pdraw->endConstantBuffer(0x173u);
+    }
+    pdraw->setFunction(0x61cu, 0x61cu);
+    
+    if (pdraw->getScene() != nullptr) {
+        pdraw->setTexture(0xc496e377u, pdraw->getScene()->getTexture(nDraw::PASS_LIGHT_MASK));
+    } else {
+        pdraw->setTexture(0xc496e377u, nullptr);
+    }
+    
+    if (pdraw->getDrawMode() & (nDraw::MODE_DEFAULT | nDraw::MODE_REFLECTION | nDraw::MODE_ENV | nDraw::MODE_REFRACTION)) {
+        MtSphere bsphere = mLightReciver;
+        if (mLightAttr & LIGHT_PARENT_RECIVER) {
+            if (mpParent != nullptr) {
+                bsphere = static_cast<uBaseModel*>(mpParent)->mLightReciver;
+            }
+        }
+        u32 ambient_type = 5;
+        if (mLightAttr & LIGHT_SHADOW_REGION) {
+            ambient_type |= 2;
+        }
+        sScene::getInstance()->setAmbientState(pdraw, mLightGroup, ambient_type, bsphere);
+        sScene::getInstance()->setLightState(pdraw, mLightGroup, mMaxLightNum, mBoundingSphere);
+    }
+    
+    pdraw->setTransparency(mTransparency);
+    if (pdraw->getScene() != nullptr) {
+        pdraw->setTexture(0x377b633au, pdraw->getScene()->getDepthTexture());
+    } else {
+        pdraw->setTexture(0x377b633au, nullptr);
+    }
+    pdraw->setFunction(0x5dbu, 0x950a65ddu);
+    pdraw->setTexture(0x45fbb386u, sScene::getInstance()->getSysTextureHandle(8u));
+    {
+        nDraw::ConstantTable* pct = pdraw->beginConstantBuffer(0x23au, true);
+        pct->setScalarF(0x2000u, 0.0f);
+        pdraw->endConstantBuffer(0x23au);
+    }
+    
+    if (mDissolveEnable && !(pdraw->getDrawMode() & (nDraw::MODE_SHADOW0_CAST | nDraw::MODE_SHADOW1_CAST))) {
+        nDraw::ConstantTable* pct = pdraw->beginConstantBuffer(0x23au, true);
+        pct->setScalarF(0x2000u, 1.0f);
+        pdraw->endConstantBuffer(0x23au);
+        pdraw->setFunction(0x5dbu, 0x950a65ddu);
+        pdraw->setTexture(0x45fbb386u, sScene::getInstance()->getSysTextureHandle(8u));
+    }
+    pdraw->setFunction(0x625u, 0x625u);
+    
+    if (mVtxDisplacementWaveEnable) {
+        for (u32 im = 0; im < mMaterialNum; im++) {
+            if (mpMaterials[im] != nullptr) {
+                const nDraw::ConstantTable* pCBVertexDisplacementWave = mpMaterials[im]->getConstantBuffer(0xceb0f249u);
+                f32 startTime[8] = {0.0f};
+                f32 fVtxDispWAnimLength = 120.0f;
+                if (pCBVertexDisplacementWave != nullptr) {
+                    startTime[0] = pCBVertexDisplacementWave->getScalarF(0x0u);
+                    startTime[1] = pCBVertexDisplacementWave->getScalarF(0x1000u);
+                    startTime[2] = pCBVertexDisplacementWave->getScalarF(0x2000u);
+                    startTime[3] = pCBVertexDisplacementWave->getScalarF(0x3000u);
+                    startTime[4] = pCBVertexDisplacementWave->getScalarF(0x4000u);
+                    startTime[5] = pCBVertexDisplacementWave->getScalarF(0x5000u);
+                    startTime[6] = pCBVertexDisplacementWave->getScalarF(0x6000u);
+                    startTime[7] = pCBVertexDisplacementWave->getScalarF(0x7000u);
+                    fVtxDispWAnimLength = pCBVertexDisplacementWave->getScalarF(0x29000u);
+                }
+    
+                MtFloat2 rand_uv[8];
+                for (u32 i = 0; i < 8; i++) {
+                    f32 noiseAnim0 = floorf((static_cast<f32>(sMain::getInstance()->getFrameTimer()) + startTime[i]) / fVtxDispWAnimLength);
+                    f32 noiseAnim1 = noiseAnim0 * 7.0f;
+                    f32 noiseScale = static_cast<f32>(i + 1);
+                    MtVector3 noisePos0(noiseScale * noiseAnim0, noiseScale * noiseAnim1, noiseScale * noiseAnim0);
+                    MtVector3 noisePos1(noiseScale * noiseAnim1, noiseScale * noiseAnim0, noiseScale * noiseAnim1);
+                    rand_uv[i].x = 0.0f;
+                    rand_uv[i].y = 0.0f;
+                    rand_uv[i].x = fVtxDispPerlinNoiseTurbulence(noisePos0, 4u, 2.0f, 0.5f);
+                    rand_uv[i].y = fVtxDispPerlinNoiseTurbulence(noisePos1, 4u, 2.0f, 0.5f);
+                }
+    
+                nDraw::ConstantTable* pct = mpMaterials[im]->getConstantBuffer(0x65ba724bu);
+                if (pct != nullptr) {
+                    pct->setVectorArrayF(0xC00u, &rand_uv[0].x, 4u);
+                }
+            }
+        }
+    }
+    
+    if (mVtxDisplacementExpEnable) {
+        MtMatrix worldmat = mWmat;
+        MtMatrix worldmatinv = worldmat.inverse();
+        const MtVector3 offset = mpModel->getQuantPosOffset();
+        const f32 scale = mpModel->getQuantPosScale();
+        nDraw::ConstantTable* pct = pdraw->beginConstantBuffer(0x24cu, false);
+        if (pct != nullptr) {
+            pct->setVectorF(0x800u, &offset.x);
+            pct->setScalarF(0x3000u, scale);
+            pct->setMatrixF(0x4E00u, worldmat.transpose());
+            pct->setMatrixF(0x10E00u, worldmatinv.transpose());
+        }
+        pdraw->endConstantBuffer(0x24cu);
+    }
 }
 
-__attribute__((weak)) void uBaseModel::drawModel(cDraw* pdraw, rModel* pmod, nDraw::Material* * pmaterials, const MtVector3& cpos, s32 basecullmask, s32 shadow_cullmask) {
-    DDON_STUB("uBaseModel::drawModel")
-    /* stub */
+void uBaseModel::drawModel(cDraw* pdraw, rModel* pmod, nDraw::Material* * pmaterials, const MtVector3& cpos, s32 basecullmask, s32 shadow_cullmask) {
+    if (pdraw->getDrawMode() & nDraw::MODE_MOTIONBLUR) {
+        return;
+    }
+    
+    const rModel::PRIMITIVE_INFO* pprim = pmod->getPrimitives();
+    u32 prim_num = pmod->getPrimitiveNum();
+    nDraw::VertexBuffer* pvbuf = pmod->getVertexBuffer();
+    if (prim_num == 0) {
+        return;
+    }
+    
+    s32 material = -1;
+    pdraw->setIndexBuffer(pmod->getIndexBuffer(), 0);
+    
+    f32 bias = mPriorityBias;
+    f32 vdist = pdraw->getViewDistance(cpos);
+    u32 lod = getLODLevel(static_cast<s32>(pdraw->getLODDistance(cpos)));
+    u32 vpri = pdraw->getTransparentPriority(bias + vdist + mBoundingSphere.r);
+    s32 dist = static_cast<s32>(vdist + mBoundingSphere.r);
+    if (dist > 0xffffff) {
+        dist = 0xffffff;
+    }
+    if (dist < 0) {
+        dist = 0;
+    }
+    u32 spri = dist | (mDrawPriority << 24);
+    nDraw::RenderTargetView* pbackupTarget = pdraw->getRenderTarget(0);
+    nDraw::DepthStencilView* pbackupDSView = pdraw->getDepthStencil();
+    
+    bool light_cull = false;
+    if (mLightAttr & LIGHT_PARTS_CULLING) {
+        light_cull = (pdraw->getDrawMode() & (nDraw::MODE_DEFAULT | nDraw::MODE_REFLECTION | nDraw::MODE_ENV | nDraw::MODE_REFRACTION)) != 0;
+    }
+    
+    for (u32 i = 0; i < prim_num; i++) {
+        const rModel::PRIMITIVE_INFO* pp = &pprim[i];
+    
+        if (isPartsDisp(pp->parts_no) == false || pp->disp == 0) {
+            continue;
+        }
+        if ((pp->lod & lod) == 0) {
+            continue;
+        }
+    
+        u32 mode = pp->draw_mode;
+        if (mbFilpShadowCast && mIgnoreFilpShadowPartNo != pp->parts_no) {
+            mode ^= nDraw::MODE_SHADOW0_CAST | nDraw::MODE_SHADOW1_CAST;
+        }
+        if ((mode & pdraw->getDrawMode()) == 0) {
+            continue;
+        }
+        if (basecullmask != 0x3f && cullingNonSkin(pdraw, pp, basecullmask) < 0) {
+            continue;
+        }
+    
+        if (material != pp->material_no) {
+            if (material >= 0) {
+                pdraw->endMaterial();
+            }
+            material = pp->material_no;
+            pdraw->beginMaterial(pmaterials[material]);
+            if (pdraw->getDrawMode() == nDraw::MODE_ZPREPASS) {
+                pdraw->setBlendState(0x193u, MtColor::White);
+            }
+        }
+    
+        setPrimState(pdraw, pp);
+        pdraw->setVertexBuffer(0, pvbuf, pp->vertex_stride, pp->vertex_base);
+    
+        if (isPrioAttrTransparency(pdraw)) {
+                        if (pp->sort) {
+                MtVector3 wpos = MtVector3(pp->boundary->sphere.pos).transform(mWmat);
+                pdraw->setDrawPriority((pdraw->getTransparentPriority(bias + pdraw->getViewDistance(wpos)) | pp->alphapri) + getAddTransparentDrawPriority());
+            } else {
+                pdraw->setDrawPriority((vpri | pp->alphapri) + getAddTransparentDrawPriority());
+            }
+        } else {
+            pdraw->setDrawPriority(spri + pp->alphapri);
+        }
+    
+        if (light_cull) {
+            MtSphere bs = pp->boundary->sphere.transform(mWmat);
+            sScene::getInstance()->setLightState(pdraw, mLightGroup, mMaxLightNum, bs);
+        }
+    
+        pdraw->beginDraw();
+        pdraw->drawIndexed(pp->index_num, pp->index_ofs, pp->index_base);
+        pdraw->endDraw();
+    }
+    
+    if (material >= 0) {
+        pdraw->endMaterial();
+    }
+    if (pbackupTarget != nullptr && pbackupTarget->getWidth() != pdraw->getRenderTargetSize().w) {
+        pdraw->setRenderTarget(pbackupTarget, pbackupDSView, 0, 0);
+    }
 }
 
-__attribute__((weak)) void uBaseModel::setPrimState(cDraw* pdraw, const rModel::PRIMITIVE_INFO* pp) {
-    DDON_STUB("uBaseModel::setPrimState")
-    /* stub */
+void uBaseModel::setPrimState(cDraw* pdraw, const rModel::PRIMITIVE_INFO* pp) {
+    static const SO_HANDLE lightmask[4] = {0x795f9593u, 0x6ae3d791u, 0x19eab792u, 0xd4a85793u};
+    
+    if (pdraw->getScene() != nullptr && (mDrawMode & pp->draw_mode & (nDraw::MODE_SHADOW0_RECV | nDraw::MODE_SHADOW1_RECV))) {
+        u32 func_pos = 0;
+        bool transparent = false;
+        nDraw::PASS_TYPE pass = pdraw->getDrawPass();
+        if (pdraw->getScene()->getAttributes() & 4) {
+            if (pass == nDraw::PASS_TRANSPARENT) {
+                if (mMultiShadowReceive) {
+                    if (mDrawMode & nDraw::MODE_SHADOW0_RECV) {
+                        func_pos = (mDrawMode & nDraw::MODE_SHADOW1_RECV) ? 3 : 1;
+                    } else {
+                        func_pos = 2;
+                    }
+                } else {
+                    transparent = true;
+                }
+            }
+            pdraw->setFunction(0xea1ac58cu, lightmask[func_pos]);
+    
+            nDraw::ConstantTable* pct = pdraw->beginConstantBuffer(0x227u, false);
+            if (pct != nullptr) {
+                                MtVector3 selector;
+                selector.x = (mDrawMode & nDraw::MODE_SHADOW0_RECV) ? 1.0f : 0.0f;
+                selector.y = (mDrawMode & nDraw::MODE_SHADOW1_RECV) ? 1.0f : 0.0f;
+                selector.z = transparent ? 1.0f : 0.0f;
+                pct->setVectorF(0x800u, &selector.x);
+                pct->setScalarF(0x3000u, 1.0f);
+            }
+            pdraw->endConstantBuffer(0x227u);
+        } else if (pass == nDraw::PASS_TRANSPARENT) {
+            if (mDrawMode & nDraw::MODE_SHADOW0_RECV) {
+                pdraw->setFunction(0xea1ac58cu, 0xb9fe26f1u);
+            } else {
+                pdraw->setFunction(0xea1ac58cu, 0xcaf746f2u);
+            }
+        } else {
+            if (mDrawMode & nDraw::MODE_SHADOW0_RECV) {
+                pdraw->setFunction(0xea1ac58cu, 0x6e49a6efu);
+            } else {
+                pdraw->setFunction(0xea1ac58cu, 0x1d40c6f0u);
+            }
+        }
+    } else {
+        pdraw->setFunction(0xea1ac58cu, lightmask[0]);
+    
+        nDraw::ConstantTable* pct = pdraw->beginConstantBuffer(0x227u, false);
+        if (pct != nullptr) {
+            MtVector3 selector(0.0f, 0.0f, 0.0f);
+            pct->setVectorF(0x800u, &selector.x);
+            pct->setScalarF(0x3000u, 0.0f);
+        }
+        pdraw->endConstantBuffer(0x227u);
+    }
+    
+    pdraw->setInputLayout(pp->inputlayout, 0);
+    pdraw->setPrimitiveTopology(static_cast<nDraw::PRIMITIVE_TOPOLOGY>(pp->topology));
+    
+    if (pp->inputlayout == 0x2f55c03du || pp->inputlayout == 0x4325a03eu) {
+        pdraw->setFunction(0x61au, 0x5cc2d61bu);
+    } else {
+        pdraw->setFunction(0x61au, 0x61au);
+    }
+    
+    switch (pp->weight_num) {
+        case 0:
+            break;
+        case 1:
+            pdraw->setFunction(0x50au, 0xf68ac50cu);
+            pdraw->setFunction(0x512u, 0xc2efc514u);
+            break;
+        case 2:
+            pdraw->setFunction(0x50au, 0x7723150du);
+            pdraw->setFunction(0x512u, 0x43461515u);
+            break;
+        case 3:
+        case 4:
+            pdraw->setFunction(0x50au, 0x21d7b50fu);
+            pdraw->setFunction(0x512u, 0x21770517u);
+            break;
+        default:
+            if (pp->inputlayout == 0x2f55c03du) {
+                pdraw->setFunction(0x50au, 0x21d7b50fu);
+                pdraw->setFunction(0x512u, 0x21770517u);
+            } else {
+                pdraw->setFunction(0x50au, 0x8a480511u);
+                pdraw->setFunction(0x512u, 0x8ae8b519u);
+            }
+            break;
+    }
 }
 
 __attribute__((weak)) void uBaseModel::cullingCommandCache(cDraw* pdraw, nDraw::CommandCache* pcache, rModel* pmod, s32 basecullmask, u32 lod) {
@@ -384,14 +758,45 @@ __attribute__((weak)) void uBaseModel::cullingCommandCache(cDraw* pdraw, nDraw::
     /* stub */
 }
 
-__attribute__((weak)) MtVector3 uBaseModel::calcBaseCenterPos() {
-    DDON_STUB("uBaseModel::calcBaseCenterPos")
-    __builtin_unreachable();
+MtVector3 uBaseModel::calcBaseCenterPos() {
+    MtVector3 cpos = mBoundingSphere.pos;
+    uCoord* pp = mpParent;
+    while (pp != nullptr) {
+        uCoord* pnp = pp->getParent();
+        if (pnp == nullptr) {
+            MtSphere sphere;
+            if (pp->getBoundary(&sphere)) {
+                cpos = sphere.pos;
+            }
+            break;
+        }
+        pp = pnp;
+    }
+    return cpos;
 }
 
-__attribute__((weak)) s32 uBaseModel::cullingModel(cDraw* pdraw) {
-    DDON_STUB("uBaseModel::cullingModel")
-    return {};
+s32 uBaseModel::cullingModel(cDraw* pdraw) {
+    if (static_cast<s32>(mVFCullLevel) == 0) {
+        return 63;
+    }
+    s32 cullmask = pdraw->intersectSphere(mBoundingSphere);
+    if (cullmask >= 0) {
+        if (pdraw->cullingSphere(mBoundingSphere)) {
+            return -1;
+        }
+        if (cullmask > 0 && cullmask != 63) {
+            cullmask = pdraw->intersectOBB(mBoundingBox, cullmask);
+        }
+        if (cullmask >= 0) {
+            if (pdraw->cullingOBB(mBoundingBox)) {
+                return -1;
+            }
+            if (cullmask > 0 && static_cast<s32>(mVFCullLevel) == 1) {
+                return 63;
+            }
+        }
+    }
+    return cullmask;
 }
 
 __attribute__((weak)) s32 uBaseModel::cullingNonSkin(cDraw* pdraw, const rModel::PRIMITIVE_INFO* pp, s32 basecullmask) {
@@ -415,19 +820,34 @@ u32 uBaseModel::getLODLevel(s32 dist) {
     }
 }
 
-__attribute__((weak)) void uBaseModel::updateViewDraw() {
-    DDON_STUB("uBaseModel::updateViewDraw")
-    /* stub */
+void uBaseModel::updateViewDraw() {
+    if (!isDraw()) {
+        mViewDraw = 0;
+        mViewDrawNew = getDrawView();
+        mViewDrawUpdate = 0;
+        return;
+    }
+    if (mViewDrawUpdate) {
+        mViewDraw = mViewDrawNew;
+        mViewDrawNew = getDrawView();
+        mViewDrawUpdate = 0;
+    }
+    mViewDraw &= getDrawView();
+    for (u32 i = 0; i < 8; i++) {
+        if (!sCamera::getInstance()->getViewport(static_cast<sCamera::VIEWPORT_NO>(i))->isVisible()) {
+            mViewDraw &= ~(1u << i);
+        }
+    }
 }
 
 u32 uBaseModel::getPartsNum() {
     return 512;
 }
 
-__attribute__((weak)) void uBaseModel::setPartsNum(u32) {
+void uBaseModel::setPartsNum(u32) {
 }
 
-__attribute__((weak)) void uBaseModel::setMaterialNum(u32) {
+void uBaseModel::setMaterialNum(u32) {
 }
 
 u32 uBaseModel::getUseCommandCacheNum() {
@@ -438,14 +858,33 @@ u32 uBaseModel::getUseMaxCommandCacheNum() {
     return mMsxUseCacheNum;
 }
 
-__attribute__((weak)) uBaseModel::CACHE_TYPE uBaseModel::getCommandCache(cDraw* pdraw) {
-    DDON_STUB("uBaseModel::getCommandCache")
-    return {};
+uBaseModel::CACHE_TYPE uBaseModel::getCommandCache(cDraw* pdraw) {
+    CACHE_TYPE cache = MAX_CACHE;
+    if (mCacheMode != CACHE_NONE) {
+        if (pdraw->getDrawMode() & nDraw::MODE_DEFAULT) {
+            cache = CACHE_DEFAULT;
+        } else if (pdraw->getDrawMode() & nDraw::MODE_SHADOW0_CAST) {
+            cache = CACHE_SHADOW0_CAST;
+        } else if (pdraw->getDrawMode() & nDraw::MODE_SHADOW1_CAST) {
+            cache = CACHE_SHADOW1_CAST;
+        } else if (pdraw->getDrawMode() & nDraw::MODE_SHADOW0_RECV) {
+            cache = CACHE_SHADOW0_RECV;
+        } else if (pdraw->getDrawMode() & nDraw::MODE_SHADOW1_RECV) {
+            cache = CACHE_SHADOW1_RECV;
+        }
+    }
+    return cache;
 }
 
-__attribute__((weak)) void uBaseModel::updateCommandCacheLevel() {
-    DDON_STUB("uBaseModel::updateCommandCacheLevel")
-    /* stub */
+void uBaseModel::updateCommandCacheLevel() {
+    if (!mCommandCacheOffOld && mCommandCacheOffNow) {
+        setCacheMode(CACHE_NONE);
+    }
+    if (mCommandCacheOffOld && !mCommandCacheOffNow) {
+        setCacheMode(CACHE_LEVEL1);
+    }
+    mCommandCacheOffOld = mCommandCacheOffNow;
+    mCommandCacheOffNow = false;
 }
 
 u32 uBaseModel::getHitLightToModel() {
@@ -458,5 +897,19 @@ uBaseModel::MyDTI uBaseModel::DTI("uBaseModel", &::uCoord::DTI, 4528ul, 0u, 0u);
 
 MtObject* uBaseModel::MyDTI::newInstance() const {
     return new (16u) uBaseModel;
+}
+
+inline void uBaseModel::releaseMaterial() {
+    for (u32 i = 0; i < mMaterialNum; i++) {
+        if (mpMaterials[i] != nullptr) {
+            mpMaterials[i]->release();
+            mpMaterials[i] = nullptr;
+        }
+    }
+    if (mMaterialNum > 4) {
+        getAllocator()->memFree(mpMaterials);
+    }
+    mpMaterials = nullptr;
+    mMaterialNum = 0;
 }
 

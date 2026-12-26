@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uShlArrowRainCtrl.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -13,7 +14,10 @@
 #include "../../XFramework/cUnit.h"
 #include "cpOcdCtrl.h"
 #include "../../generated/shared/nDDOMath.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nHumanMsg.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "uDDOModel.h"
 #include "uShlBase.h"
 #include "uShlGenerator.h"
@@ -34,7 +38,6 @@ void cShlParamArrowRainCtrl::createProperty(MtPropertyList& s) {
 }
 
 void cShlParamArrowRainCtrl::copy(const cShlParamBase* pParamBase) {
-    // Approximate from the ELF
     this->cShlParamBase::copy(pParamBase);
     isOwnerScaleOffset = *reinterpret_cast<const bool*>(reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(pParamBase) + 352));
     generatorOption = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(pParamBase) + 392);
@@ -66,14 +69,14 @@ void cShlParamArrowRainCtrl::copy(const cShlParamBase* pParamBase) {
     addShlList(static_cast<const cShlParamGenerator*>(pParamBase));
 }
 
-__attribute__((weak)) void cShlParamArrowRainCtrl::addShlList(const cShlParamGenerator* pParam) {
-    DDON_STUB("cShlParamArrowRainCtrl::addShlList")
-    /* stub */
+void cShlParamArrowRainCtrl::addShlList(const cShlParamGenerator* pParam) {
+    for (u32 i = 0; i < pParam->shlList.length(); i++) {
+        cShootCtrlParamArrowRainCtrl* pDest = new (16) cShootCtrlParamArrowRainCtrl;
+        cShootCtrlParamArrowRainCtrl* pSrc = static_cast<cShootCtrlParamArrowRainCtrl*>(pParam->shlList[i]);
+        *pDest = *pSrc;
+        shlList.add(pDest);
+    }
 }
-
-inline cShlParamArrowRainCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cShlParamArrowRainCtrl::MyDTI cShlParamArrowRainCtrl::DTI("cShlParamArrowRainCtrl", &::cShlParamGenerator::DTI, 400ul, 0u, 0u);
 
 MtObject* cShlParamArrowRainCtrl::MyDTI::newInstance() const {
     return new (16u) cShlParamArrowRainCtrl;
@@ -90,11 +93,7 @@ void cShlParamArrowRainCtrl::cShootCtrlParamArrowRainCtrl::createProperty(MtProp
     s << MtProperty(static_cast<MtObject*>(this), "radiusRate", &radiusRate, 0u, 0u);
 }
 
-inline cShlParamArrowRainCtrl::cShootCtrlParamArrowRainCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cShlParamArrowRainCtrl::cShootCtrlParamArrowRainCtrl::MyDTI cShlParamArrowRainCtrl::cShootCtrlParamArrowRainCtrl::DTI("cShlParamArrowRainCtrl::cShootCtrlParamArrowRainCtrl", &::cShlParamGenerator::cShootCtrlParam::DTI, 80ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cShlParamArrowRainCtrl::cShootCtrlParamArrowRainCtrl::MyDTI::newInstance() const {
+MtObject* cShlParamArrowRainCtrl::cShootCtrlParamArrowRainCtrl::MyDTI::newInstance() const {
     return new (MtMemoryAllocator::getAllocator(cShlParamArrowRainCtrl::cShootCtrlParamArrowRainCtrl::DTI)->memAlloc(sizeof(cShlParamArrowRainCtrl::cShootCtrlParamArrowRainCtrl), 16u, cShlParamArrowRainCtrl::cShootCtrlParamArrowRainCtrl::DTI.getID())) cShlParamArrowRainCtrl::cShootCtrlParamArrowRainCtrl;
 }
 
@@ -106,14 +105,13 @@ uShlArrowRainCtrl::~uShlArrowRainCtrl() {
 }
 
 void uShlArrowRainCtrl::setup() {
-    // Approximate from the ELF
     this->uShlGenerator::setup();
     uDDOModel* t0 = mpOwner;
     if (t0 == nullptr) {
         return;
     }
     if (t0->isEnable()) {
-        if ((t0->mUnitId & 16u) != 0) {
+        if (t0->mIsHuman) {
             if (t0->getOcdCtrlPtr()->isOcdActive(12292u)) {
                 unsigned long t1 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t0) + 13376);
                 if (t1 != 0) {
@@ -131,7 +129,7 @@ void uShlArrowRainCtrl::setup() {
     }
 }
 
-__attribute__((weak)) void uShlArrowRainCtrl::initSub() {
+void uShlArrowRainCtrl::initSub() {
 }
 
 __attribute__((weak)) void uShlArrowRainCtrl::updateSub() {
@@ -143,16 +141,29 @@ void uShlArrowRainCtrl::updateEfcHandle() {
     this->uShlBase::updateEfcHandle();
 }
 
-__attribute__((weak)) void uShlArrowRainCtrl::setShl(u32 shlNo, const MtVector3& offset, f32 degX, f32 degY) {
-    DDON_STUB("uShlArrowRainCtrl::setShl")
-    /* stub */
+void uShlArrowRainCtrl::setShl(u32 shlNo, const MtVector3& offset, f32 degX, f32 degY) {
+    if (static_cast<const cShlParamArrowRainCtrl*>(mpShlParam2)->shlList.mpArray[mShlSetNum] == nullptr) {
+        return;
+    }
+    if (mUseArrowNum < static_cast<cShlParamArrowRainCtrl::cShootCtrlParamArrowRainCtrl*>(static_cast<const cShlParamArrowRainCtrl*>(mpShlParam2)->shlList.mpArray[mShlSetNum])->getUnderArrowNum()) {
+    } else {
+        this->uShlGenerator::setShl(shlNo, offset, degX, degY);
+    }
+}
+
+MtObject* uShlArrowRainCtrl::MyDTI::newInstance() const {
+    return new (16u) uShlArrowRainCtrl;
 }
 
 inline uShlArrowRainCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uShlArrowRainCtrl::MyDTI uShlArrowRainCtrl::DTI("uShlArrowRainCtrl", &::uShlGenerator::DTI, 10976ul, 0u, 0u);
 
-MtObject* uShlArrowRainCtrl::MyDTI::newInstance() const {
-    return new (16u) uShlArrowRainCtrl;
-}
+inline cShlParamArrowRainCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cShlParamArrowRainCtrl::MyDTI cShlParamArrowRainCtrl::DTI("cShlParamArrowRainCtrl", &::cShlParamGenerator::DTI, 400ul, 0u, 0u);
+
+inline cShlParamArrowRainCtrl::cShootCtrlParamArrowRainCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cShlParamArrowRainCtrl::cShootCtrlParamArrowRainCtrl::MyDTI cShlParamArrowRainCtrl::cShootCtrlParamArrowRainCtrl::DTI("cShlParamArrowRainCtrl::cShootCtrlParamArrowRainCtrl", &::cShlParamGenerator::cShootCtrlParam::DTI, 80ul, 0u, 0u);
 

@@ -200,3 +200,85 @@ private:
 
 inline MtNetAchievement::Listener::Listener() {
 }
+
+inline void MtNetAchievement::cbAnsAwardFail(MtNetRequest* req, MtNetError* net_err, s32 user_index, s32 id) {
+    if (req->isNeedAnswer()) {
+        lock();
+        if (mpListener != nullptr) {
+            mpListener->onAnsAwardFail(req->getSequence(), net_err, user_index, id);
+        }
+        unlock();
+    }
+}
+
+inline void MtNetAchievement::cbAnsAwardList(MtNetRequest* req, s32 user_index) {
+    if (req->isNeedAnswer()) {
+        lock();
+        if (mpListener != nullptr) {
+            mpListener->onAnsAwardList(req->getSequence(), user_index);
+        }
+        unlock();
+    }
+}
+
+inline void MtNetAchievement::cbAnsAwardSucceed(MtNetRequest* req, s32 user_index, s32 id) {
+    if (req->isNeedAnswer()) {
+        lock();
+        if (mpListener != nullptr) {
+            mpListener->onAnsAwardSucceed(req->getSequence(), user_index, id);
+        }
+        unlock();
+    }
+}
+
+inline void MtNetAchievement::cbAnsGetInfoList(MtNetRequest* req, s32 user_index) {
+    if (req->isNeedAnswer()) {
+        lock();
+        if (mpListener != nullptr) {
+            mpListener->onAnsGetInfoList(req->getSequence(), user_index);
+        }
+        unlock();
+    }
+}
+
+inline void MtNetAchievement::cbNtcAwardListFail(MtNetError* net_err, s32 user_index, s32 id) {
+    lock();
+    if (mpListener != nullptr) {
+        mpListener->onNtcAwardListFail(net_err, user_index, id);
+    }
+    unlock();
+}
+
+inline void MtNetAchievement::cbNtcAwardListSucceed(s32 user_index, s32 id) {
+    lock();
+    if (mpListener != nullptr) {
+        mpListener->onNtcAwardListSucceed(user_index, id);
+    }
+    unlock();
+}
+
+inline void MtNetAchievement::cbNtcGetInfoListFail(MtNetError* net_err, s32 user_index, s32 id) {
+    lock();
+    if (mpListener != nullptr) {
+        mpListener->onNtcGetInfoListFail(net_err, user_index, id);
+    }
+    unlock();
+}
+
+inline void MtNetAchievement::cbNtcGetInfoListSucceed(s32 user_index, s32 id, bool is_award) {
+    lock();
+    if (mpListener != nullptr) {
+        mpListener->onNtcGetInfoListSucceed(user_index, id, is_award);
+    }
+    unlock();
+}
+
+inline MtNetAchievement* MtNetAchievement::getInstance() {
+    return ::MtNetAchievement::mpInstance;
+}
+
+inline MtNetAchievement::cTrophyReadThread::cTrophyReadThread(void* pcontext) : MtThread(0x40000, pcontext, "Trophy read thread") {
+}
+
+inline MtNetAchievement::cTrophyWriteThread::cTrophyWriteThread(void* pcontext) : MtThread(0x40000, pcontext, "Trophy write thread") {
+}

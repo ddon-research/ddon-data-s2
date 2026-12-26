@@ -2,6 +2,7 @@
 #include <new>
 #include <_kernel.h>
 #include <_pthread.h>
+#include <sce_atomic.h>
 #include <stdlib.h>
 #include "sCoprocessor.h"
 #include "../MT/MtAllocator.h"
@@ -14,9 +15,29 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) u32 sCoprocessor::coprocessorLoop(sCoprocessor::COPROCESSOR_THREAD* ph) {
-    DDON_STUB("sCoprocessor::coprocessorLoop")
-    return {};
+u32 sCoprocessor::coprocessorLoop(sCoprocessor::COPROCESSOR_THREAD* ph) {
+    while (!ph->exit) {
+        QUEUE_WORK32* pqueue = nullptr;
+        if (ph->queue_id != QUEUE_INITIALIZE) {
+            pqueue = getCoprocessorJob(static_cast<QUEUE_KIND>(ph->queue_id));
+        }
+        if (pqueue == nullptr) {
+            sceKernelUsleep(1000);
+            continue;
+        }
+        CO_FUNC pfunc = pqueue->pfunc;
+        pqueue->pfunc = nullptr;
+        if (pfunc != nullptr) {
+            pfunc(pqueue->ptr, pqueue->size);
+        }
+        // workaround
+        if (ph->queue_id == QUEUE_DRAW) {
+            sceAtomicDecrement32(&mDrawSyncQueue);
+        } else if (ph->queue_id == QUEUE_FRAME) {
+            sceAtomicDecrement32(&mFrameSyncQueue);
+        }
+    }
+    return 0;
 }
 
 sCoprocessor::QUEUE_WORK32* sCoprocessor::getCoprocessorJob(sCoprocessor::QUEUE_KIND kind) {
@@ -141,8 +162,7 @@ sCoprocessor::sCoprocessor() {
 }
 
 sCoprocessor::~sCoprocessor() {
-    DDON_STUB("sCoprocessor::~sCoprocessor")
-    /* stub */
+    return;
 }
 
 void sCoprocessor::createProperty(MtPropertyList& s) {
@@ -153,13 +173,13 @@ MtUI* sCoprocessor::createUI(MtProperty& prop) {
     return this->cSystem::createUI(prop);
 }
 
-__attribute__((weak)) void sCoprocessor::begin() {
+void sCoprocessor::begin() {
 }
 
-__attribute__((weak)) void sCoprocessor::move() {
+void sCoprocessor::move() {
 }
 
-__attribute__((weak)) void sCoprocessor::end() {
+void sCoprocessor::end() {
 }
 
 inline sCoprocessor::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

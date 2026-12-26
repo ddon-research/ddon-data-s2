@@ -11,6 +11,7 @@
 #include "../../MT/MtSynchronize.h"
 #include "../../XFramework/cResource.h"
 #include "cUIObject.h"
+#include "../../generated/shared/nGUIExt.constants.h"
 #include "rAcquirement.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -27,14 +28,12 @@ void* cAcquirement::cCustomSkillData::operator new(size_t sz, u32 align) {
     return ::cAcquirement::cCustomSkillData::getAllocator()->memAlloc(sz, align, ::cAcquirement::cCustomSkillData::DTI.getID());
 }
 
-cAcquirement::cCustomSkillData::cCustomSkillData() {
-    DDON_STUB("cAcquirement::cCustomSkillData::cCustomSkillData")
-    /* stub */
+cAcquirement::cCustomSkillData::cCustomSkillData() : mpData(nullptr), mpMsgInfo(nullptr), mpMsgCommand(nullptr) {
+    mTagStr = "custom_skill_data_%02d";
 }
 
-__attribute__((noinline)) cAcquirement::cCustomSkillData::~cCustomSkillData() {
-    DDON_STUB("cAcquirement::cCustomSkillData::~cCustomSkillData")
-    /* stub */
+cAcquirement::cCustomSkillData::~cCustomSkillData() {
+    releaseResource();
 }
 
 bool cAcquirement::cCustomSkillData::isComplete() const {
@@ -47,7 +46,6 @@ bool cAcquirement::cCustomSkillData::isComplete() const {
 }
 
 const rAcquirement::cCustomSkillData* cAcquirement::cCustomSkillData::getDataFromId(u32 skill_id) const {
-    // Approximate from the ELF
     rAcquirement::cCustomSkillData* v2_0;
     if (mpData == nullptr) {
         v2_0 = nullptr;
@@ -93,18 +91,65 @@ u32 cAcquirement::cCustomSkillData::length() const {
     }
 }
 
-__attribute__((weak)) u32 cAcquirement::cCustomSkillData::getIconId(u32 skill_id) const {
-    DDON_STUB("cAcquirement::cCustomSkillData::getIconId")
-    return {};
+u32 cAcquirement::cCustomSkillData::getIconId(u32 skill_id) const {
+    u16 v3_9;
+    if (mpData == nullptr) {
+        v3_9 = 0xFFFF;
+    } else {
+        u32 v0_10 = mpData->getDataNum();
+        if (v0_10 == 0) {
+            v3_9 = 0xFFFF;
+        } else {
+            for (unsigned int i0_3 = 0;;) {
+                rAcquirement::cCustomSkillData* t0 = mpData->getData(i0_3);
+                if (t0 != nullptr) {
+                    if (t0->mId == skill_id) {
+                        v3_9 = t0->mIconId;
+                        return static_cast<u32>(v3_9);
+                    }
+                }
+                if ((i0_3 + 1u) < v0_10) {
+                    i0_3 += 1u;
+                } else {
+                    break;
+                }
+            }
+            v3_9 = 0xFFFF;
+        }
+    }
+    return static_cast<u32>(v3_9);
 }
 
-__attribute__((weak)) u32 cAcquirement::cCustomSkillData::getNameIndex(u32 skill_id) const {
-    DDON_STUB("cAcquirement::cCustomSkillData::getNameIndex")
-    return {};
+u32 cAcquirement::cCustomSkillData::getNameIndex(u32 skill_id) const {
+    u16 v3_9;
+    if (mpData == nullptr) {
+        v3_9 = 0;
+    } else {
+        u32 v0_10 = mpData->getDataNum();
+        if (v0_10 == 0) {
+            v3_9 = 0;
+        } else {
+            for (unsigned int i0_3 = 0;;) {
+                rAcquirement::cCustomSkillData* t0 = mpData->getData(i0_3);
+                if (t0 != nullptr) {
+                    if (t0->mId == skill_id) {
+                        v3_9 = t0->mMsgNameIndex;
+                        return static_cast<u32>(v3_9);
+                    }
+                }
+                if ((i0_3 + 1u) < v0_10) {
+                    i0_3 += 1u;
+                } else {
+                    break;
+                }
+            }
+            v3_9 = 0;
+        }
+    }
+    return static_cast<u32>(v3_9);
 }
 
 MT_CTSTR cAcquirement::cCustomSkillData::getInfoMsg(u32 skill_id, u32 lv) const {
-    // Approximate from the ELF
     if (mpData != nullptr) {
         u32 v0_10 = mpData->getDataNum();
         if (v0_10 != 0) {
@@ -132,7 +177,6 @@ MT_CTSTR cAcquirement::cCustomSkillData::getInfoMsg(u32 skill_id, u32 lv) const 
 }
 
 MT_CTSTR cAcquirement::cCustomSkillData::getCommandMsg(u32 skill_id, u32 lv) const {
-    // Approximate from the ELF
     if (mpData != nullptr) {
         u32 v0_10 = mpData->getDataNum();
         if (v0_10 != 0) {
@@ -176,7 +220,6 @@ void cAcquirement::cCustomSkillData::releaseResource() {
 }
 
 void cAcquirement::cCustomSkillData::loadResource() {
-    // Approximate from the ELF
     if (mpData == nullptr) {
         sArchiveManager* t0 = ::sArchiveManager::getInstance();
         ARC_TAGID t1 = mTag;
@@ -217,13 +260,8 @@ void cAcquirement::cCustomSkillData::loadResource() {
     }
 }
 
-inline cAcquirement::cCustomSkillData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cAcquirement::cCustomSkillData::MyDTI cAcquirement::cCustomSkillData::DTI("cAcquirement::cCustomSkillData", &::cAcquirement::cSkillDataBase::DTI, 72ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cAcquirement::cCustomSkillData::MyDTI::newInstance() const {
-    DDON_STUB("cAcquirement::cCustomSkillData::MyDTI::newInstance")
-    return nullptr;
+MtObject* cAcquirement::cCustomSkillData::MyDTI::newInstance() const {
+    return new (16u) cAcquirement::cCustomSkillData;
 }
 
 const MtDTI& cAcquirement::cNormalSkillData::getDTI() const {
@@ -234,14 +272,12 @@ void* cAcquirement::cNormalSkillData::operator new(size_t sz, u32 align) {
     return ::cAcquirement::cNormalSkillData::getAllocator()->memAlloc(sz, align, ::cAcquirement::cNormalSkillData::DTI.getID());
 }
 
-cAcquirement::cNormalSkillData::cNormalSkillData() {
-    DDON_STUB("cAcquirement::cNormalSkillData::cNormalSkillData")
-    /* stub */
+cAcquirement::cNormalSkillData::cNormalSkillData() : mpData(nullptr), mpMsgInfo(nullptr), mpMsgCommand(nullptr) {
+    mTagStr = "normal_skill_data_%02d";
 }
 
-__attribute__((noinline)) cAcquirement::cNormalSkillData::~cNormalSkillData() {
-    DDON_STUB("cAcquirement::cNormalSkillData::~cNormalSkillData")
-    /* stub */
+cAcquirement::cNormalSkillData::~cNormalSkillData() {
+    releaseResource();
 }
 
 bool cAcquirement::cNormalSkillData::isComplete() const {
@@ -254,7 +290,6 @@ bool cAcquirement::cNormalSkillData::isComplete() const {
 }
 
 const rAcquirement::cNormalSkillData* cAcquirement::cNormalSkillData::getDataFromSkillIndex(u32 skill_index) const {
-    // Approximate from the ELF
     rAcquirement::cNormalSkillData* v2_0;
     if (mpData == nullptr) {
         v2_0 = nullptr;
@@ -284,7 +319,6 @@ const rAcquirement::cNormalSkillData* cAcquirement::cNormalSkillData::getDataFro
 }
 
 const rAcquirement::cNormalSkillData* cAcquirement::cNormalSkillData::getDataFromPreIndex(u32 pre_index) const {
-    // Approximate from the ELF
     rAcquirement::cNormalSkillData* v2_0;
     if (mpData == nullptr) {
         v2_0 = nullptr;
@@ -330,14 +364,62 @@ u32 cAcquirement::cNormalSkillData::length() const {
     }
 }
 
-__attribute__((weak)) u32 cAcquirement::cNormalSkillData::getMsgIndex(u32 skill_index) const {
-    DDON_STUB("cAcquirement::cNormalSkillData::getMsgIndex")
-    return {};
+u32 cAcquirement::cNormalSkillData::getMsgIndex(u32 skill_index) const {
+    u8 v3_9;
+    if (mpData == nullptr) {
+        v3_9 = 0;
+    } else {
+        u32 v0_10 = mpData->getDataNum();
+        if (v0_10 == 0) {
+            v3_9 = 0;
+        } else {
+            for (unsigned int i0_3 = 0;;) {
+                rAcquirement::cNormalSkillData* t0 = mpData->getData(i0_3);
+                if (t0 != nullptr) {
+                    if (t0->mIndex == skill_index) {
+                        v3_9 = t0->mMsgIndex;
+                        return static_cast<u32>(v3_9);
+                    }
+                }
+                if ((i0_3 + 1u) < v0_10) {
+                    i0_3 += 1u;
+                } else {
+                    break;
+                }
+            }
+            v3_9 = 0;
+        }
+    }
+    return static_cast<u32>(v3_9);
 }
 
-__attribute__((weak)) u32 cAcquirement::cNormalSkillData::getIconId(u32 skill_index) const {
-    DDON_STUB("cAcquirement::cNormalSkillData::getIconId")
-    return {};
+u32 cAcquirement::cNormalSkillData::getIconId(u32 skill_index) const {
+    u16 v3_9;
+    if (mpData == nullptr) {
+        v3_9 = 0xFFFF;
+    } else {
+        u32 v0_10 = mpData->getDataNum();
+        if (v0_10 == 0) {
+            v3_9 = 0xFFFF;
+        } else {
+            for (unsigned int i0_3 = 0;;) {
+                rAcquirement::cNormalSkillData* t0 = mpData->getData(i0_3);
+                if (t0 != nullptr) {
+                    if (t0->mIndex == skill_index) {
+                        v3_9 = t0->mIconId;
+                        return static_cast<u32>(v3_9);
+                    }
+                }
+                if ((i0_3 + 1u) < v0_10) {
+                    i0_3 += 1u;
+                } else {
+                    break;
+                }
+            }
+            v3_9 = 0xFFFF;
+        }
+    }
+    return static_cast<u32>(v3_9);
 }
 
 void cAcquirement::cNormalSkillData::releaseResource() {
@@ -357,7 +439,6 @@ void cAcquirement::cNormalSkillData::releaseResource() {
 }
 
 void cAcquirement::cNormalSkillData::loadResource() {
-    // Approximate from the ELF
     if (mpData == nullptr) {
         sArchiveManager* t0 = ::sArchiveManager::getInstance();
         ARC_TAGID t1 = mTag;
@@ -398,13 +479,8 @@ void cAcquirement::cNormalSkillData::loadResource() {
     }
 }
 
-inline cAcquirement::cNormalSkillData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cAcquirement::cNormalSkillData::MyDTI cAcquirement::cNormalSkillData::DTI("cAcquirement::cNormalSkillData", &::cAcquirement::cSkillDataBase::DTI, 72ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cAcquirement::cNormalSkillData::MyDTI::newInstance() const {
-    DDON_STUB("cAcquirement::cNormalSkillData::MyDTI::newInstance")
-    return nullptr;
+MtObject* cAcquirement::cNormalSkillData::MyDTI::newInstance() const {
+    return new (16u) cAcquirement::cNormalSkillData;
 }
 
 const MtDTI& cAcquirement::cSkillDataBase::getDTI() const {
@@ -412,8 +488,10 @@ const MtDTI& cAcquirement::cSkillDataBase::getDTI() const {
 }
 
 cAcquirement::cSkillDataBase::~cSkillDataBase() {
-    DDON_STUB("cAcquirement::cSkillDataBase::~cSkillDataBase")
-    /* stub */
+    if (mTicket != sArchiveManager::INVALID_TICKET) {
+        sArchiveManager::getInstance()->returnTicket(mTicket);
+        mTicket = sArchiveManager::INVALID_TICKET;
+    }
 }
 
 void cAcquirement::cSkillDataBase::release() {
@@ -427,7 +505,7 @@ void cAcquirement::cSkillDataBase::release() {
     mJobId = 0;
 }
 
-__attribute__((weak)) void cAcquirement::cSkillDataBase::load(u32 job_id) {
+void cAcquirement::cSkillDataBase::load(u32 job_id) {
     mCS.lock();
     if (mJobId != job_id) {
         releaseResource();
@@ -458,7 +536,6 @@ __attribute__((weak)) void cAcquirement::cSkillDataBase::load(u32 job_id) {
 }
 
 bool cAcquirement::cSkillDataBase::updateLoad() {
-    // Approximate from the ELF
     cArcLoaderBase* const t0 = ::sArchiveManager::INVALID_TICKET;
     if (mTicket != t0) {
         if (::sArchiveManager::getInstance()->isTicketLoadFinish(mTicket)) {
@@ -495,12 +572,19 @@ MT_CTSTR cAcquirement::cSkillDataBase::getMsg(rGUIMessage* pRes, u32 index) cons
     return "";
 }
 
+MtObject* cAcquirement::cSkillDataBase::MyDTI::newInstance() const {
+    return new (16u) cAcquirement::cSkillDataBase;
+}
+
 inline cAcquirement::cSkillDataBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cAcquirement::cSkillDataBase::MyDTI cAcquirement::cSkillDataBase::DTI("cAcquirement::cSkillDataBase", &::cUIObject::DTI, 48ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cAcquirement::cSkillDataBase::MyDTI::newInstance() const {
-    DDON_STUB("cAcquirement::cSkillDataBase::MyDTI::newInstance")
-    return nullptr;
-}
+inline cAcquirement::cCustomSkillData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cAcquirement::cCustomSkillData::MyDTI cAcquirement::cCustomSkillData::DTI("cAcquirement::cCustomSkillData", &::cAcquirement::cSkillDataBase::DTI, 72ul, 0u, 0u);
+
+inline cAcquirement::cNormalSkillData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cAcquirement::cNormalSkillData::MyDTI cAcquirement::cNormalSkillData::DTI("cAcquirement::cNormalSkillData", &::cAcquirement::cSkillDataBase::DTI, 72ul, 0u, 0u);
 

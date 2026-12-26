@@ -2,6 +2,7 @@
 #include <new>
 #include <_pthread.h>
 #include <stdlib.h>
+#include <string.h>
 #include "sNetwork.h"
 #include "../MT/MtDTI.h"
 #include "../MT/MtMemoryAllocator.h"
@@ -34,8 +35,28 @@ const MtDTI& sNetwork::getDTI() const {
 }
 
 sNetwork::sNetwork(MtNetCore::InitParam* param) {
-    DDON_STUB("sNetwork::sNetwork")
-    /* stub */
+    mThreadSafe = true;
+    sNetwork::mpInstance = this;
+    mpStorage = nullptr;
+    mpAchievement = nullptr;
+    memset(mpSharedMemory, 0, sizeof(mpSharedMemory));
+    mpVoiceChat = nullptr;
+    mpRanking = nullptr;
+    memset(mpSession, 0, sizeof(mpSession));
+    mFatal.mNative = 0;
+    mFatal.mNo = 0;
+    mFatal.mCause = 0;
+    if (param != nullptr) {
+        mpCore = new (16u) MtNetCore(param);
+    } else {
+        mpCore = new (16u) MtNetCore(nullptr);
+    }
+    if (mpCore == nullptr) {
+        mFatal.mNo = 0x80000013;
+        mFatal.mNative = 0x80000000;
+        mFatal.mCause = 0;
+    }
+    reset();
 }
 
 sNetwork::~sNetwork() {
@@ -47,7 +68,7 @@ sNetwork::~sNetwork() {
     sNetwork::mpInstance = nullptr;
 }
 
-__attribute__((weak)) void sNetwork::reset() {
+void sNetwork::reset() {
     if ((sMain::mpInstance)->mExit) {
         MtNetCore::onGuideAppShutdown();
     }
@@ -100,7 +121,6 @@ MtUI* sNetwork::createUI(MtProperty& prop) {
 }
 
 u32 sNetwork::getServiceUserIndex() const {
-    // Approximate from the ELF
     unsigned int i0_1 = 0;
     unsigned int v1_1;
     for (;;) {
@@ -120,7 +140,6 @@ u32 sNetwork::getServiceUserIndex() const {
 }
 
 bool sNetwork::isServiceStart() const {
-    // Approximate from the ELF
     const nNetwork::Context* p0_0 = &mContext[0];
     unsigned int i0_1 = 0;
     unsigned int v1_1;
@@ -141,7 +160,6 @@ bool sNetwork::isServiceStart() const {
 }
 
 s32 sNetwork::getServiceState(u32 user_index, s32 service) const {
-    // Approximate from the ELF
     s32 v5_3;
     if (mpCore == nullptr) {
         v5_3 = 7;
@@ -193,9 +211,21 @@ s32 sNetwork::getServiceState(u32 user_index, s32 service) const {
     return v5_3;
 }
 
-__attribute__((weak)) void sNetwork::getServiceError(u32 user_index, MtNetError* err, s32 service) const {
-    DDON_STUB("sNetwork::getServiceError")
-    /* stub */
+void sNetwork::getServiceError(u32 user_index, MtNetError* err, s32 service) const {
+    if (isFatal()) {
+        if (err != nullptr) {
+            *err = mFatal;
+        }
+        return;
+    }
+    s32 index = getServiceIndex(user_index, service);
+    if (index >= 0) {
+        mContext[index].getServiceError(err);
+    } else {
+        err->mNative = 0;
+        err->mCause = 0;
+        err->mNo = 0;
+    }
 }
 
 void sNetwork::procError(const MtNetError* err) {
@@ -208,7 +238,6 @@ void sNetwork::procError(const MtNetError* err) {
 }
 
 void sNetwork::bootupContext(u32 user_index, s32 sign_in_level, s32 service, s32 option) {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -335,13 +364,63 @@ void sNetwork::bootupContext(u32 user_index, s32 sign_in_level, s32 service, s32
     }
 }
 
-__attribute__((weak)) void sNetwork::shutdownContext(u32 user_index, s32 service) {
-    DDON_STUB("sNetwork::shutdownContext")
-    /* stub */
+void sNetwork::shutdownContext(u32 user_index, s32 service) {
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+            goto region_124b69c;
+        }
+    }
+    if (service != 0) {
+        if (mContext[0].mUserIndex == user_index) {
+            if (mContext[0].mService == service) {
+                mContext[0].shutdown();
+            }
+        }
+        if (mContext[1].mUserIndex == user_index) {
+            if (mContext[1].mService == service) {
+                mContext[1].shutdown();
+            }
+        }
+        if (mContext[2].mUserIndex == user_index) {
+            if (mContext[2].mService == service) {
+                mContext[2].shutdown();
+            }
+        }
+        if (mContext[3].mUserIndex == user_index) {
+            if (mContext[3].mService == service) {
+                goto region_124b66e;
+            }
+        }
+        goto region_124b67a;
+    } else {
+        if (mContext[0].mUserIndex == user_index) {
+            mContext[0].shutdown();
+        }
+        if (mContext[1].mUserIndex == user_index) {
+            mContext[1].shutdown();
+        }
+        if (mContext[2].mUserIndex == user_index) {
+            mContext[2].shutdown();
+        }
+        if (mContext[3].mUserIndex != user_index) {
+            goto region_124b67a;
+        }
+    }
+    region_124b66e:;
+    mContext[3].shutdown();
+    region_124b67a:;
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexUnlock(&mCS.mCSection) == 0) {
+            return;
+        }
+    } else {
+        return;
+    }
+    region_124b69c:;
+    abort();
 }
 
 MtNetContext* sNetwork::getContext() {
-    // Approximate from the ELF
     unsigned int i0_1 = 0;
     unsigned int v1_1;
     for (;;) {
@@ -361,7 +440,6 @@ MtNetContext* sNetwork::getContext() {
 }
 
 MtNetFriendList* sNetwork::getFriendList() {
-    // Approximate from the ELF
     unsigned int i0_1 = 0;
     unsigned int v1_0;
     unsigned int v1_2;
@@ -390,8 +468,19 @@ MtNetFriendList* sNetwork::getFriendList() {
     }
 }
 
-__attribute__((weak)) MtNetContext* sNetwork::getContext(u32 user_index, s32 service) {
-    DDON_STUB("sNetwork::getContext")
+MtNetContext* sNetwork::getContext(u32 user_index, s32 service) {
+    for (u32 i = 0; i < MAX_NUM_CONTEXT; i++) {
+        if (mContext[i].mState == 0) {
+            continue;
+        }
+        if (mContext[i].mUserIndex != user_index) {
+            continue;
+        }
+        if (service != 0 && mContext[i].mService != service) {
+            continue;
+        }
+        return mContext[i].mpContext;
+    }
     return nullptr;
 }
 
@@ -558,9 +647,28 @@ void sNetwork::clearReceiveCallback(u32 callback_index) {
     mpSession[0]->mCallback.nNetwork::Callback::clear(static_cast<s32>(callback_index));
 }
 
-__attribute__((weak)) void sNetwork::bootupSessionEx(u32 session_num, const MtDTI& dti) {
-    DDON_STUB("sNetwork::bootupSessionEx")
-    /* stub */
+void sNetwork::bootupSessionEx(u32 session_num, const MtDTI& dti) {
+    if (!mTransportPool.isInit()) {
+        mTransportPool.init(MtMemoryAllocator::getAllocator(sNetwork::DTI), TRANSPORT_BUFFER_SIZE * 1024);
+    }
+    for (u32 i = 0; i < MAX_NUM_SESSION && session_num != 0; i++) {
+        if (mpSession[i] != nullptr) {
+            continue;
+        }
+        mpSession[i] = static_cast<nNetwork::Session*>(dti.newInstance());
+        mpSession[i]->setup();
+        if (i == 0) {
+            for (u32 j = 0; j < MAX_NUM_CALLBACK; j++) {
+                if (mCallbackEntry[j].mpObject != nullptr) {
+                    mpSession[0]->mCallback.set(j, &mCallbackEntry[j], true, false);
+                }
+            }
+        }
+        session_num--;
+    }
+    if (mpSession[0] == nullptr) {
+        mTransportPool.final();
+    }
 }
 
 void sNetwork::bootupRanking() {
@@ -637,7 +745,7 @@ void sNetwork::shutdownVoiceChat() {
     mpVoiceChat = nullptr;
 }
 
-__attribute__((weak)) void sNetwork::bootupSharedMemory(s32 type) {
+void sNetwork::bootupSharedMemory(s32 type) {
     if (type > 1 || mpSharedMemory[type] == nullptr) {
         mpSharedMemory[type] = new(16) nNetwork::nSharedMemory2::Object();
         mpSharedMemory[type]->init(type);
@@ -656,10 +764,10 @@ void sNetwork::shutdownSharedMemory(s32 type) {
     }
 }
 
-__attribute__((weak)) void sNetwork::onServiceStateChange(u32 user_index, s32 state, const MtNetError* err) {
+void sNetwork::onServiceStateChange(u32 user_index, s32 state, const MtNetError* err) {
 }
 
-__attribute__((weak)) void sNetwork::handleErrorMessage(const MtNetError& err) {
+void sNetwork::handleErrorMessage(const MtNetError& err) {
 }
 
 s32 sNetwork::getLogLevel() const {
@@ -670,8 +778,7 @@ void sNetwork::setLogLevel(s32 level) {
     MtNetLog::mInstance.setLevel(level);
 }
 
-__attribute__((weak)) void sNetwork::forceSingleService(s32 service, s32 option) {
-    // Approximate from the ELF
+void sNetwork::forceSingleService(s32 service, s32 option) {
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -730,8 +837,22 @@ sNetwork::MyDTI sNetwork::DTI("sNetwork", &::cSystem::DTI, 3384ul, 0u, 0u);
 
 sNetwork* sNetwork::mpInstance;
 
-__attribute__((weak)) MtObject* sNetwork::MyDTI::newInstance() const {
-    DDON_STUB("sNetwork::MyDTI::newInstance")
-    return nullptr;
+MtObject* sNetwork::MyDTI::newInstance() const {
+    return new (16u) sNetwork(static_cast<MtNetCore::InitParam*>(nullptr));
+}
+
+inline s32 sNetwork::getServiceIndex(u32 user_index, s32 service) const {
+    for (u32 i = 0; i < MAX_NUM_CONTEXT; i++) {
+        if (mContext[i].mUserIndex != user_index) {
+            continue;
+        }
+        if (service != 0 && mContext[i].mService != service) {
+            continue;
+        }
+        if (mContext[i].mState != 0) {
+            return i;
+        }
+    }
+    return -1;
 }
 

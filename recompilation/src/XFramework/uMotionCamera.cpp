@@ -11,11 +11,12 @@
 #include "nMotion.h"
 #include "rCameraList.h"
 #include "uCamera.h"
+#include "uCoord.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) void uMotionCamera::usage() {
+void uMotionCamera::usage() {
 }
 
 const MtDTI& uMotionCamera::getDTI() const {
@@ -23,7 +24,6 @@ const MtDTI& uMotionCamera::getDTI() const {
 }
 
 uMotionCamera::uMotionCamera() {
-    // Approximate from the ELF
     mpCameraList = nullptr;
     mCut = 0;
     mFrame = 0.0f;
@@ -92,14 +92,53 @@ void uMotionCamera::setCameraList(rCameraList* pcam) {
 
 static auto ddon_emit_0x01b63880 __attribute__((used)) = &uMotionCamera::getCameraList;
 
-__attribute__((weak)) MtMatrix uMotionCamera::getViewMat() {
-    DDON_STUB("uMotionCamera::getViewMat")
-    __builtin_unreachable();
+MtMatrix uMotionCamera::getViewMat() {
+    MtVector3 pos = mCameraPos + mOffsetPos;
+    MtVector3 tgt = mTargetPos + mOffsetPos;
+    MtVector3 up = mCameraUp;
+    if (mpParent != nullptr) {
+        MtMatrix wmat = mpParent->getWorldMatrix(mParentNo);
+        pos = pos.transform(wmat);
+        tgt = tgt.transform(wmat);
+        up = up.transformNormal(wmat);
+    }
+    MtMatrix mv;
+    mv.setLookAtRH(pos, tgt, up);
+    mv = mv.inverseFast();
+    pos += MtVector3(mv.m[0] * mTrackPos.x);
+    pos += MtVector3(mv.m[1] * mTrackPos.y);
+    pos += MtVector3(mv.m[2] * mTrackPos.z);
+    tgt += MtVector3(mv.m[0] * mTrackTarget.x);
+    tgt += MtVector3(mv.m[1] * mTrackTarget.y);
+    tgt += MtVector3(mv.m[2] * mTrackTarget.z);
+    mv.setLookAtRH(pos, tgt, up);
+    mv = mv.inverseFast();
+    MtQuaternion q;
+    q.setRotationAxis(MtVector3(mv.m[2]), mRoll * 0.017453294f);
+    MtMatrix rm;
+    rm.setRotateQuaternion(q);
+    MtVector4 trans = mv.m[3];
+    mv *= rm;
+    mv.m[3] = trans;
+    mv = mv.inverseFast();
+    return mv;
 }
 
-__attribute__((weak)) MtMatrix uMotionCamera::getProjMat() {
-    DDON_STUB("uMotionCamera::getProjMat")
-    __builtin_unreachable();
+MtMatrix uMotionCamera::getProjMat() {
+    f32 fov = mFov + mZoom;
+    if (fov < 0.01f) {
+        fov = 0.01f;
+    }
+    if (fov > 179.99f) {
+        fov = 179.99f;
+    }
+    MtMatrix pj;
+    pj.setPerspectiveFovRH(mNearPlane, mFarPlane, fov * 0.017453294f, mAspect);
+    if (mFovType != FOV_VERT) {
+        pj.m[0].x /= 1.0f / mAspect;
+        pj.m[1].y *= mAspect;
+    }
+    return pj;
 }
 
 MtUI* uMotionCamera::createUI(MtProperty& prop) {
@@ -127,9 +166,17 @@ void uMotionCamera::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mShowLineOfSight", &mShowLineOfSight, 0u, 0u);
 }
 
-__attribute__((weak)) f32 uMotionCamera::getFrameMax() {
-    DDON_STUB("uMotionCamera::getFrameMax")
-    return {};
+f32 uMotionCamera::getFrameMax() {
+    if (mpCameraList == nullptr) {
+        return 0.0f;
+    }
+    const u32 t0 = mCut;
+    const rCameraList::CAMERA_LIST_HDR* t1 = mpCameraList->mpHdr;
+    const rCameraList::CAMERA_INFO* pcam = t1 != nullptr && t0 < t1->camera_num ? t1->pcamera[t0] : nullptr;
+    if (pcam == nullptr) {
+        return 0.0f;
+    }
+    return pcam->frame_num;
 }
 
 inline uMotionCamera::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -137,7 +184,6 @@ inline uMotionCamera::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 uMotionCamera::MyDTI uMotionCamera::DTI("uMotionCamera", &::uCamera::DTI, 416ul, 0u, 0u);
 
 MtObject* uMotionCamera::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) uMotionCamera;
 }
 

@@ -18,6 +18,7 @@ class MtPropertyList;
 class MtStream;
 class MtUI;
 class rSoundRequest;
+class uSimSoftBody;
 
 // Declarations
 class rSoundPhysicsSoftBody;
@@ -33,6 +34,7 @@ using u32 = unsigned int;
 
 class rSoundPhysicsSoftBody : public cResource
 {
+    friend class uSimSoftBody;
 public:
     class MyDTI;
     class cSoundPhysicsRequestData;
@@ -166,6 +168,22 @@ inline rSoundRequest* rSoundPhysicsSoftBody::cSoundPhysicsRequestData::getSoundR
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline MtTypedArray<rSoundPhysicsSoftBody::cSoundPhysicsRequestData>& rSoundPhysicsSoftBody::getSoundPhysicsDataArray() {
+    return mSoundPhysicsDataArray;
+}
+
+inline f32 rSoundPhysicsSoftBody::cSoundPhysicsRequestData::getDistance() const {
+    return mData.Distance;
+}
+
+inline u32 rSoundPhysicsSoftBody::cSoundPhysicsRequestData::getId() const {
+    return mData.Id;
+}
+
+inline u32 rSoundPhysicsSoftBody::cSoundPhysicsRequestData::getReqNo() const {
+    return mData.ReqNo;
+}
 
 inline void rSoundPhysicsSoftBody::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::rSoundPhysicsSoftBody::DTI)->memFree(p_addr);

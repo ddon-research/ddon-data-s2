@@ -107,6 +107,14 @@ inline void* sMouseExt::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline u32 sMouseExt::getOn(sMouse::TYPE type) const {
+    return mState[type].on | mStateExt.on;
+}
+
+inline u32 sMouseExt::getTrigger(sMouse::TYPE type) const {
+    return mState[type].trg | mStateExt.trg;
+}
+
 inline MtAllocator* sMouseExt::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::sMouseExt::DTI);
 }

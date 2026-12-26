@@ -2,6 +2,7 @@
 #include <new>
 #include <stdio.h>
 #include <string.h>
+#include <system_error>
 #include "uGUICaplinkTalk.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -22,6 +23,9 @@
 #include "cGUIUtility.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "sCaplinkManager.h"
@@ -49,9 +53,25 @@ void* uGUICaplinkTalk::operator new(size_t sz, u32 align) {
     return uGUICaplinkTalk::getAllocator()->memAlloc(sz, align, uGUICaplinkTalk::DTI.getID());
 }
 
-__attribute__((noinline)) uGUICaplinkTalk::~uGUICaplinkTalk() {
-    DDON_STUB("uGUICaplinkTalk::~uGUICaplinkTalk")
-    /* stub */
+uGUICaplinkTalk::uGUICaplinkTalk() : uGUICaplinkMenuBase(0u), mpGUIRes(nullptr), mFlowId(FLOW_NONE), mSubFlowId(0u), mMode(MODE_TALK), mListNum(0u), mIsSelectList(false), mpMyInfo(nullptr), mpChatTarget(nullptr), mChatIdType(0), mpDecideCtrl(nullptr), mpCancelCtrl(nullptr), mpListCtrl(nullptr), mpPageCtrl(nullptr), mpGUICaplinkFriendList(nullptr), mpGUICaplinkProfileEdit(nullptr) {
+    setEndType(ENDTYPE_EXIT);
+    orBaseF(BASEF_AAM | BASEF_WINDOW);
+    setArcTag(rArchiveListArray::convTagId("uGUICaplinkTalk"), 0u, false);
+}
+
+uGUICaplinkTalk::~uGUICaplinkTalk() {
+    if (mpMyInfo != nullptr) {
+        delete mpMyInfo;
+        mpMyInfo = nullptr;
+    }
+    if (mpChatTarget != nullptr) {
+        delete mpChatTarget;
+        mpChatTarget = nullptr;
+    }
+    if (mpGUIRes != nullptr) {
+        mpGUIRes->release();
+        mpGUIRes = nullptr;
+    }
 }
 
 void uGUICaplinkTalk::createProperty(MtPropertyList& s) {
@@ -71,7 +91,6 @@ __attribute__((weak)) void uGUICaplinkTalk::setup() {
 }
 
 void uGUICaplinkTalk::kill() {
-    // Approximate from the ELF
     if (mpGUICaplinkFriendList != nullptr) {
         mpGUICaplinkFriendList->mEndType = 0;
         mpGUICaplinkFriendList->mpCheckExitGUIFunc = &::uGUIBase::forceExitFunc;
@@ -139,48 +158,44 @@ void uGUICaplinkTalk::draw(cDraw* pDraw) {
 }
 
 void uGUICaplinkTalk::setMemberListInfo(s32 id_type, MT_CTSTR id) {
-    // Approximate from the ELF
     sCaplinkManager* t0 = sCaplinkManager::getInstance();
     u32 t1 = t0->getGroupChatIndex(static_cast<signed char>(id_type), id);
     if (t1 < t0->mGroupChatData.mLength) {
-        MtObject* t3 = t0->mGroupChatData.mpArray[static_cast<int>(t1)];
+        MtObject* t3 = t0->mGroupChatData.getBuffer()[static_cast<int>(t1)];
         if (t3 != nullptr) {
-            snprintf(&mGroupData.mId[0], 33ul, "%s", &static_cast<sCaplinkManager::cGroupChatData*>(t3)->mId[0]);
-            snprintf(&mGroupData.mGroupName[0], 81ul, "%s", &static_cast<sCaplinkManager::cGroupChatData*>(t3)->mGroupName[0]);
-            snprintf(&mGroupData.mOwnerUniqueId[0], 33ul, "%s", &static_cast<sCaplinkManager::cGroupChatData*>(t3)->mOwnerUniqueId[0]);
-            snprintf(&mGroupData.mOwnerNickname[0], 81ul, "%s", &static_cast<sCaplinkManager::cGroupChatData*>(t3)->mOwnerNickname[0]);
-            mGroupData.mOwnerIconIndex = static_cast<sCaplinkManager::cGroupChatData*>(t3)->mOwnerIconIndex;
-            mGroupData.mUpdatedAt.mYear = static_cast<sCaplinkManager::cGroupChatData*>(t3)->mUpdatedAt.mYear;
-            mGroupData.mUpdatedAt.mMonth = static_cast<sCaplinkManager::cGroupChatData*>(t3)->mUpdatedAt.mMonth;
-            mGroupData.mUpdatedAt.mDay = static_cast<sCaplinkManager::cGroupChatData*>(t3)->mUpdatedAt.mDay;
-            mGroupData.mUpdatedAt.mHour = static_cast<sCaplinkManager::cGroupChatData*>(t3)->mUpdatedAt.mHour;
-            mGroupData.mUpdatedAt.mMin = static_cast<sCaplinkManager::cGroupChatData*>(t3)->mUpdatedAt.mMin;
-            mGroupData.mUpdatedAt.mSec = static_cast<sCaplinkManager::cGroupChatData*>(t3)->mUpdatedAt.mSec;
-            mGroupData.mGroupSkinId = static_cast<sCaplinkManager::cGroupChatData*>(t3)->mGroupSkinId;
-            mGroupData.mLastChatId = static_cast<sCaplinkManager::cGroupChatData*>(t3)->mLastChatId;
-            mGroupData.mReadChatId = static_cast<sCaplinkManager::cGroupChatData*>(t3)->mReadChatId;
-            mGroupData.mMemberTotal = static_cast<sCaplinkManager::cGroupChatData*>(t3)->mMemberTotal;
-            mGroupData.mMemberLimit = static_cast<sCaplinkManager::cGroupChatData*>(t3)->mMemberLimit;
-            s8 t4 = static_cast<sCaplinkManager::cGroupChatData*>(t3)->mIdType;
+            const sCaplinkManager::cGroupChatData* pData = static_cast<const sCaplinkManager::cGroupChatData*>(t3);
+            snprintf(&mGroupData.mId[0], 33ul, "%s", &pData->mId[0]);
+            snprintf(&mGroupData.mGroupName[0], 81ul, "%s", &pData->mGroupName[0]);
+            snprintf(&mGroupData.mOwnerUniqueId[0], 33ul, "%s", &pData->mOwnerUniqueId[0]);
+            snprintf(&mGroupData.mOwnerNickname[0], 81ul, "%s", &pData->mOwnerNickname[0]);
+            mGroupData.mOwnerIconIndex = pData->mOwnerIconIndex;
+            mGroupData.mUpdatedAt.mYear = pData->mUpdatedAt.mYear;
+            mGroupData.mUpdatedAt.mMonth = pData->mUpdatedAt.mMonth;
+            mGroupData.mUpdatedAt.mDay = pData->mUpdatedAt.mDay;
+            mGroupData.mUpdatedAt.mHour = pData->mUpdatedAt.mHour;
+            mGroupData.mUpdatedAt.mMin = pData->mUpdatedAt.mMin;
+            mGroupData.mUpdatedAt.mSec = pData->mUpdatedAt.mSec;
+            mGroupData.mGroupSkinId = pData->mGroupSkinId;
+            mGroupData.mLastChatId = pData->mLastChatId;
+            mGroupData.mReadChatId = pData->mReadChatId;
+            mGroupData.mMemberTotal = pData->mMemberTotal;
+            mGroupData.mMemberLimit = pData->mMemberLimit;
+            const s8 t4 = pData->mIdType;
             mGroupData.mIdType = t4;
-            mGroupData.mStatus = static_cast<sCaplinkManager::cGroupChatData*>(t3)->mStatus;
+            mGroupData.mStatus = pData->mStatus;
             size_t t5 = strlen(&mGroupData.mId[0]);
             mChatId.mLength = (static_cast<int>(t5) <= 32) ? static_cast<unsigned int>(t5) : 32u;
             if (((static_cast<int>(t5) <= 32) ? static_cast<unsigned int>(t5) : 32u) != 0) {
-                memcpy(static_cast<void*>(&mChatId.mStr[0]), static_cast<const void*>(&mGroupData.mId[0]), static_cast<size_t>((static_cast<int>(t5) <= 32) ? static_cast<unsigned int>(t5) : 32u));
+                memcpy(static_cast<void*>(&mChatId.mStr[0]), static_cast<const void*>(&mGroupData.mId[0]), (static_cast<int>(t5) <= 32) ? static_cast<unsigned int>(t5) : 32u);
                 mChatId.mStr[(static_cast<int>(t5) <= 32) ? static_cast<unsigned int>(t5) : 32u] = 0;
                 mChatIdType = mGroupData.mIdType;
             } else {
                 mChatId.mStr[0] = 0;
                 mChatIdType = t4;
             }
-            mMode = 1;
-        } else {
-            mMode = 1;
         }
-    } else {
-        mMode = 1;
     }
+    mMode = 1;
 }
 
 __attribute__((weak)) void uGUICaplinkTalk::setFlowId(u32 flow_id, bool isInit) {
@@ -287,10 +302,13 @@ void uGUICaplinkTalk::updateExit() {
     end();
 }
 
-__attribute__((weak)) void uGUICaplinkTalk::updateGroupData() {
+void uGUICaplinkTalk::updateGroupData() {
     sCaplinkManager* t1 = sCaplinkManager::getInstance();
-    const sCaplinkManager::cGroupChatData* pData =
-        t1->mGroupChatData.at(t1->getGroupChatIndex(mGroupData.mIdType, mGroupData.mId));
+    const sCaplinkManager::cGroupChatData* pData = nullptr;
+    const u32 t2 = t1->getGroupChatIndex(mGroupData.mIdType, mGroupData.mId);
+    if (t2 < t1->mGroupChatData.length()) {
+        pData = t1->mGroupChatData[t2];
+    }
     if (pData == nullptr) {
         return;
     }
@@ -325,14 +343,34 @@ __attribute__((weak)) void uGUICaplinkTalk::setupTalkListItem(u32 list_index, u3
     /* stub */
 }
 
-__attribute__((weak)) void uGUICaplinkTalk::adjustTalkListCursor() {
-    DDON_STUB("uGUICaplinkTalk::adjustTalkListCursor")
-    /* stub */
+void uGUICaplinkTalk::adjustTalkListCursor() {
+    const s32 item_num = mpListCtrl != nullptr ? mpListCtrl->getItemNum() : 0;
+    const u32 select = mpListCtrl != nullptr ? mpListCtrl->getCurrentPos() : 0;
+    mMain.mCursor.setVisible(false);
+    mMain.mButton.setFocus(false);
+    mpInstNullPointer = nullptr;
+    mSubMenuPos = MtVector3::Zero;
+    if (static_cast<s32>(select) < item_num - 1) {
+        const bool isImmediate = (mpListCtrl != nullptr ? mpListCtrl->getOldPos() : 0) + 1 == item_num;
+        mMain.mCursor.setCtrlPos(select, isImmediate);
+        mMain.mCursor.setVisible(true);
+        if (select < 15) {
+            mpInstNullPointer = mMain.mTalk[select].mpInstNullPointer;
+        }
+        const sCaplinkManager::cGroupChatData* pData = sCaplinkManager::getInstance()->getGroupChatData(getListIndex());
+        if (pData != nullptr) {
+            mChatIdType = pData->mIdType;
+            mChatId = pData->mId;
+        }
+    } else {
+        mMain.mButton.setFocus(true);
+        mChatIdType = -1;
+        mChatId = "";
+    }
 }
 
-__attribute__((weak)) void uGUICaplinkTalk::returnFlow() {
-    DDON_STUB("uGUICaplinkTalk::returnFlow")
-    /* stub */
+void uGUICaplinkTalk::returnFlow() {
+    setTopFlow(false);
 }
 
 void uGUICaplinkTalk::returnEnd() {
@@ -355,7 +393,6 @@ __attribute__((weak)) void uGUICaplinkTalk::initMemberList() {
 }
 
 void uGUICaplinkTalk::setupMemberListItem(u32 list_index, u32 index) {
-    // Approximate from the ELF
     if (list_index <= 7u) {
         if (mGroupData.mIdType == 1) {
             if (index != 0) {
@@ -407,9 +444,28 @@ void uGUICaplinkTalk::setupMemberListItem(u32 list_index, u32 index) {
     }
 }
 
-__attribute__((weak)) void uGUICaplinkTalk::adjustMemberListCursor() {
-    DDON_STUB("uGUICaplinkTalk::adjustMemberListCursor")
-    /* stub */
+void uGUICaplinkTalk::adjustMemberListCursor() {
+    s32 sPos = 0;
+    s32 sNum = 0;
+    if (mpListCtrl != nullptr) {
+        sNum = mpListCtrl->getItemNum();
+        sPos = mpListCtrl->getCurrentPos();
+    }
+    mMain.mCursor.setVisible(false);
+    mMain.mButton.setFocus(false);
+    mpInstNullPointer = nullptr;
+    mSubMenuPos = MtVector3::Zero;
+    if (sPos < sNum - 1) {
+        mMain.mCursor.setCtrlPos(sPos, (mpListCtrl != nullptr ? mpListCtrl->getOldPos() : 0) + 1 == sNum);
+        mMain.mCursor.setVisible(true);
+        if (static_cast<u32>(sPos) < 8) {
+            mpInstNullPointer = mMain.mMember[static_cast<u32>(sPos)].mpInstNullPointer;
+            MtVector2 vPos = getInstanceScreenPos(mMain.mMember[static_cast<u32>(sPos)].mpInstNullSubMenu, getPos());
+            mSubMenuPos = MtVector3(vPos.x, vPos.y, 0.0f);
+        }
+    } else {
+        mMain.mButton.setFocus(true);
+    }
 }
 
 __attribute__((weak)) void uGUICaplinkTalk::updateMemberListReq() {
@@ -422,9 +478,83 @@ __attribute__((weak)) void uGUICaplinkTalk::initMemberListSubMenu() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUICaplinkTalk::updateKick() {
-    DDON_STUB("uGUICaplinkTalk::updateKick")
-    /* stub */
+void uGUICaplinkTalk::updateKick() {
+    enum {
+        RNO_DIALOG = 0,
+        RNO_DIALOG_WAIT = 1,
+        RNO_REQ = 2,
+        RNO_REQ_WAIT = 3,
+        RNO_UPDATE_REQ = 4,
+        RNO_UPDATE_REQ_WAIT = 5,
+        RNO_NOTICE = 6,
+        RNO_NOTICE_WAIT = 7,
+        RNO_END = 8,
+    };
+    switch (mRnoSubMenu) {
+        case RNO_DIALOG:
+            mRnoSubMenu = RNO_END;
+            {
+                const nCaplink::cUserBaseInfo* pInfo = getMemberInfo();
+                if (pInfo != nullptr) {
+                    mName = pInfo->getNickname();
+                    mUniqueId = pInfo->getUniqueId();
+                    reqDialog(getGMDMsg(121, 0), mName.ptr(), mGroupData.mGroupName, 0);
+                    mRnoSubMenu = RNO_DIALOG_WAIT;
+                }
+            }
+            break;
+        case RNO_DIALOG_WAIT:
+            switch (updateDialog()) {
+                case 0:
+                    mRnoSubMenu = RNO_REQ;
+                    break;
+                case 1:
+                    mRnoSubMenu = RNO_END;
+                    break;
+            }
+            break;
+        case RNO_REQ:
+            sCaplinkManager::getInstance()->chatGroupMemberReject(mGroupData.mId, mUniqueId.ptr());
+            mRnoSubMenu = RNO_REQ_WAIT;
+            break;
+        case RNO_REQ_WAIT:
+            switch (sCaplinkManager::getInstance()->mChatGroupMemberRejectAns.getStatus()) {
+                case nCaplink::ContextListener::STATUS_FINISH:
+                    mRnoSubMenu = RNO_UPDATE_REQ;
+                    break;
+                case nCaplink::ContextListener::STATUS_NONE:
+                case nCaplink::ContextListener::STATUS_ERROR:
+                    mRnoSubMenu = RNO_END;
+                    break;
+            }
+            break;
+        case RNO_UPDATE_REQ:
+            sCaplinkManager::getInstance()->reqGroupChatListUpdate(true);
+            mRnoSubMenu = RNO_UPDATE_REQ_WAIT;
+            break;
+        case RNO_UPDATE_REQ_WAIT:
+            if (sCaplinkManager::getInstance()->isCompleteRequest()) {
+                updateGroupData();
+                mRnoSubMenu = RNO_NOTICE;
+            }
+            break;
+        case RNO_NOTICE:
+            reqNotice(getGMDMsg(120, 0), mName.ptr(), mGroupData.mGroupName);
+            mRnoSubMenu = RNO_NOTICE_WAIT;
+            break;
+        case RNO_NOTICE_WAIT:
+            if (isEndNotice()) {
+                mSubResult = SUB_RESULT_SUCCESS;
+                mRnoSubMenu = RNO_END;
+            }
+            break;
+        default: {
+            clearString();
+            const bool isInit = mSubResult == SUB_RESULT_SUCCESS;
+            setTopFlow(isInit);
+            break;
+        }
+    }
 }
 
 __attribute__((weak)) void uGUICaplinkTalk::updateAdd() {
@@ -432,9 +562,26 @@ __attribute__((weak)) void uGUICaplinkTalk::updateAdd() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUICaplinkTalk::clearList() {
-    DDON_STUB("uGUICaplinkTalk::clearList")
-    /* stub */
+void uGUICaplinkTalk::clearList() {
+    for (u32 i = 0; i < 15; i++) {
+        stTalkItem& list = mMain.mTalk[i];
+        setInstanceVisible(list.mpInstNull, false);
+        setObjectMessage(list.mpObjMsgName, "", 0, false);
+        setObjectMessage(list.mpObjMsgGroup, "", 0, false);
+        setObjectMessage(list.mpObjMsgNumber, "", 0, false);
+        setObjectMessage(list.mpObjMsgState, "", 0, false);
+        setObjectMessage(list.mpObjMsgDate, "", 0, false);
+        list.mIcon.setVisible(false);
+    }
+    for (u32 i = 0; i < 8; i++) {
+        stMemberItem& list = mMain.mMember[i];
+        setInstanceVisible(list.mpInstNull, false);
+        setObjectMessage(list.mpObjMsgName, "", 0, false);
+        setObjectMessage(list.mpObjMsgPass, "", 0, false);
+        setObjectMessage(list.mpObjMsgDate, "", 0, false);
+        list.mProfIcon.clear();
+        list.mIcon.setVisible(false);
+    }
 }
 
 __attribute__((weak)) void uGUICaplinkTalk::setupList() {
@@ -447,12 +594,27 @@ __attribute__((weak)) void uGUICaplinkTalk::initPage(u32 list_num) {
     /* stub */
 }
 
-__attribute__((weak)) void uGUICaplinkTalk::adjustListPage() {
-    DDON_STUB("uGUICaplinkTalk::adjustListPage")
-    /* stub */
+void uGUICaplinkTalk::adjustListPage() {
+    if (mFlowId == 10) {
+        setupList();
+        cGUIObjMessage* t0 = mMain.mpObjMsgSort;
+        setObjectMessage(static_cast<cGUIObject*>(t0), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 116u), 0u, false);
+        MtStringEx<16> str;
+        str.format("%d/%d", mListNum, 16);
+        setObjectMessage(static_cast<cGUIObject*>(mMain.mpObjMsgMemberNum), &str.mStr[0], 0u, false);
+        mMain.mButton.setEnable(mListNum <= 15u);
+        adjustMemberListCursor();
+    } else {
+        if (mFlowId == 2) {
+            setupList();
+            setObjectMessage(static_cast<cGUIObject*>(mMain.mpObjMsgSort), "", 0u, false);
+            setObjectMessage(static_cast<cGUIObject*>(mMain.mpObjMsgMemberNum), "", 0u, false);
+            adjustTalkListCursor();
+        }
+    }
 }
 
-__attribute__((weak)) void uGUICaplinkTalk::eventDecide() {
+void uGUICaplinkTalk::eventDecide() {
     if (mFlowId == 10) {
         if (mpListCtrl != nullptr) {
             if (mpListCtrl->mCurrentPos == (mpListCtrl->mItemNum - 1)) {
@@ -478,7 +640,7 @@ __attribute__((weak)) void uGUICaplinkTalk::eventDecide() {
     }
 }
 
-__attribute__((weak)) u32 uGUICaplinkTalk::evCtrlDecide(cControl::Message* msg) {
+u32 uGUICaplinkTalk::evCtrlDecide(cControl::Message* msg) {
     if (mMain.mButton.uGUIBase::cReferenceUIButton::isFocus() && !mMain.mButton.mIsEnable) {
         sGUI* t0 = sGUI::getInstance();
         static_cast<sGUIExt*>(t0)->requestAnnounce(static_cast<sGUIExt*>(t0)->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 204u), 1u, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0u, 0u, true);
@@ -537,13 +699,10 @@ inline uGUICaplinkTalk::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 
 uGUICaplinkTalk::MyDTI uGUICaplinkTalk::DTI("uGUICaplinkTalk", &::uGUICaplinkMenuBase::DTI, 7920ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUICaplinkTalk::MyDTI::newInstance() const {
-    DDON_STUB("uGUICaplinkTalk::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUICaplinkTalk::MyDTI::newInstance() const {
+    return new (16u) uGUICaplinkTalk;
 }
 
-uGUICaplinkTalk::stMain::stMain() {
-    DDON_STUB("uGUICaplinkTalk::stMain::stMain")
-    /* stub */
+uGUICaplinkTalk::stMain::stMain() : mpInstNullProfile(nullptr), mpObjMsgTitle(nullptr), mpObjMsgTitleSub(nullptr), mpObjMsgGroupName(nullptr), mpObjMsgOwnerName(nullptr), mpObjMsgName(nullptr), mpObjMsgGroup(nullptr), mpObjMsgNumber(nullptr), mpObjMsgState(nullptr), mpObjMsgDate(nullptr), mpObjMsgPass(nullptr), mpObjMsgNotice(nullptr), mpObjMsgSort(nullptr), mpObjMsgMemberNum(nullptr) {
 }
 

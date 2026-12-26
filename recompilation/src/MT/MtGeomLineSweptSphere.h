@@ -89,6 +89,10 @@ inline void* MtGeomLineSweptSphere::operator new(size_t sz, void* p_addr) {
 #include "MtAllocator.h"
 #include "MtMemoryAllocator.h"
 
+inline MtGeomLineSweptSphere::MtGeomLineSweptSphere() {
+    mType = MtGeometry::TYPE_LINESWEPTSPHERE;
+}
+
 inline void MtGeomLineSweptSphere::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::MtGeomLineSweptSphere::DTI)->memFree(p_addr);
 }

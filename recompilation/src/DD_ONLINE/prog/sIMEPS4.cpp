@@ -2,12 +2,21 @@
 #include <new>
 #include <string.h>
 #include "sIMEPS4.h"
+#include "../../MT/MtAllocator.h"
+#include "../../MT/MtDTI.h"
+#include "../../MT/MtObject.h"
+#include "cInputTextKeyboardHook.h"
 #include "../../generated/shared/ime_types.h"
 #include "../../generated/shared/nUnicode.h"
 #include "sIME.h"
+#include "../../XFramework/sKeyboard.h"
+#include "sKeyboardExt.h"
+#include "../../XFramework/sUserManager.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
+
+extern "C" int sceImeClose();
 
 nIMEPS4::CandidateDispInfo::CandidateDispInfo() {
     ::memset(static_cast<void*>(&mDispList[0][0]), 0, 1120ul);
@@ -28,15 +37,20 @@ void nIMEPS4::CandidateDispInfo::clear() {
     ::memset(static_cast<void*>(&mDispList[0][0]), 0, 1120ul);
 }
 
-__attribute__((weak)) void nIMEPS4::CandidateDispInfo::setDispString(u32 dispIndex, MT_CWSTR str) {
-    if (dispIndex < 10u && str != nullptr) {
-        nUnicode::Copy(mDispList[dispIndex], str, 55u);
+void nIMEPS4::CandidateDispInfo::setDispString(u32 dispIndex, MT_CWSTR str) {
+    if (dispIndex <= 9u) {
+        if (str != nullptr) {
+            ::nUnicode::Copy(&mDispList[dispIndex][0], str, 55u);
+        }
     }
 }
 
-__attribute__((weak)) MT_CWSTR nIMEPS4::CandidateDispInfo::getDispString(u32 dispIndex) const {
-    DDON_STUB("nIMEPS4::CandidateDispInfo::getDispString")
-    return {};
+MT_CWSTR nIMEPS4::CandidateDispInfo::getDispString(u32 dispIndex) const {
+    if (dispIndex < getDispNum()) {
+        return &mDispList[dispIndex][0];
+    } else {
+        return nullptr;
+    }
 }
 
 u32 nIMEPS4::CandidateDispInfo::getDispNumMax() const {
@@ -63,9 +77,14 @@ nIMEPS4::InputInfo::InputInfo() {
 nIMEPS4::InputInfo::~InputInfo() {
 }
 
-__attribute__((weak)) nIMEPS4::InputInfo& nIMEPS4::InputInfo::operator=(const nIMEPS4::InputInfo& other) {
-    DDON_STUB("nIMEPS4::InputInfo::operator=")
-    __builtin_unreachable();
+nIMEPS4::InputInfo& nIMEPS4::InputInfo::operator=(const nIMEPS4::InputInfo& other) {
+    mEditCaretIndex = other.mEditCaretIndex;
+    mEditAreaNum = other.mEditAreaNum;
+    mEditAreaPropertys[0] = other.mEditAreaPropertys[0];
+    mEditAreaPropertys[1] = other.mEditAreaPropertys[1];
+    mEditAreaPropertys[2] = other.mEditAreaPropertys[2];
+    mEditAreaPropertys[3] = other.mEditAreaPropertys[3];
+    return *this;
 }
 
 void nIMEPS4::InputInfo::clear() {
@@ -89,8 +108,138 @@ u32 nIMEPS4::InputInfo::getCaretIndex() const {
     return mEditCaretIndex;
 }
 
-__attribute__((weak)) nIME::CHARACTER_ATTRIBUTE nIMEPS4::InputInfo::getCharacterAttribute(u32 characterIndex) const {
-    DDON_STUB("nIMEPS4::InputInfo::getCharacterAttribute")
+nIME::CHARACTER_ATTRIBUTE nIMEPS4::InputInfo::getCharacterAttribute(u32 characterIndex) const {
+    uint32_t v0_2 = mEditAreaNum;
+    nIME::CHARACTER_ATTRIBUTE b3_0;
+    if (v0_2 == 0) {
+        b3_0 = ::nIME::CHARACTER_ATTRIBUTE_CONFIRMED;
+    } else {
+        for (unsigned int i0_0 = 0;;) {
+            if (mEditAreaPropertys[i0_0].mode != ::SCE_IME_TEXT_AREA_MODE_DISABLE) {
+                if (mEditAreaPropertys[i0_0].length > 0) {
+                    if (characterIndex >= mEditAreaPropertys[i0_0].index) {
+                        if (characterIndex < (mEditAreaPropertys[i0_0].length + mEditAreaPropertys[i0_0].index)) {
+                            if (mEditAreaPropertys[i0_0].mode == ::SCE_IME_TEXT_AREA_MODE_SELECT) {
+                                return ::nIME::CHARACTER_ATTRIBUTE_SELECTED;
+                            } else {
+                                if (mEditAreaPropertys[i0_0].mode == ::SCE_IME_TEXT_AREA_MODE_PREEDIT) {
+                                    if (characterIndex >= mEditCaretIndex) {
+                                        return ::nIME::CHARACTER_ATTRIBUTE_BEFORE_CONVERT;
+                                    }
+                                    b3_0 = ::nIME::CHARACTER_ATTRIBUTE_CONVERTING;
+                                } else {
+                                    b3_0 = ::nIME::CHARACTER_ATTRIBUTE_CONFIRMED;
+                                }
+                                return b3_0;
+                            }
+                        }
+                    }
+                }
+            }
+            if ((i0_0 + 1u) < v0_2) {
+                i0_0 += 1u;
+            } else {
+                break;
+            }
+        }
+        b3_0 = ::nIME::CHARACTER_ATTRIBUTE_CONFIRMED;
+    }
+    return b3_0;
+}
+
+const MtDTI& sIMEPS4::getDTI() const {
+    return sIMEPS4::DTI;
+}
+
+void* sIMEPS4::operator new(size_t sz, u32 align) {
+    return sIMEPS4::getAllocator()->memAlloc(sz, align, sIMEPS4::DTI.getID());
+}
+
+sIMEPS4::sIMEPS4() : mCandidateListNum(0u), mCandidateSelectIndex(0) {
+    memset(static_cast<void*>(&mCandidateBuffer[0][0]), 0, 11200ul);
+    memset(static_cast<void*>(&mWork[0]), 0, 32834ul);
+}
+
+sIMEPS4::~sIMEPS4() {
+}
+
+__attribute__((weak)) void sIMEPS4::move() {
+    DDON_STUB("sIMEPS4::move")
+    /* stub */
+}
+
+__attribute__((weak)) bool sIMEPS4::start(MT_CWSTR initialString, cInputTextKeyboardHook* keyboardHook) {
+    DDON_STUB("sIMEPS4::start")
     return {};
+}
+
+void sIMEPS4::end() {
+    if (!isActive()) {
+        return;
+    }
+    this->sIME::end();
+    sceImeClose();
+}
+
+bool sIMEPS4::confirm() {
+    if (sceImeClose() != 0) {
+        return false;
+    } else {
+        nUnicode::Copy(&mConfirmBuffer[0], &mEditBuffer[0], 2048u);
+        return true;
+    }
+}
+
+bool sIMEPS4::cancel() {
+    if (sceImeClose() != 0) {
+        return false;
+    } else {
+        mConfirmBuffer[0] = static_cast<wchar_t>(0);
+        return true;
+    }
+}
+
+MT_CWSTR sIMEPS4::getInputString() const {
+    return &mEditBuffer[0];
+}
+
+MT_CWSTR sIMEPS4::getConfirmString() const {
+    return &mConfirmBuffer[0];
+}
+
+void sIMEPS4::clearConfirmString() {
+    mEditBuffer[0] = static_cast<wchar_t>(0);
+    mConfirmBuffer[0] = static_cast<wchar_t>(0);
+}
+
+const nIME::InputInfo& sIMEPS4::refInputInfo() const {
+    return mInputInfo;
+}
+
+const nIME::CandidateDispInfo& sIMEPS4::refCandidateDispInfo() const {
+    return mCandidateDispInfo;
+}
+
+__attribute__((weak)) void sIMEPS4::EventHandler(void* arg, const SceImeEvent* e) {
+    DDON_STUB("sIMEPS4::EventHandler")
+    /* stub */
+}
+
+__attribute__((weak)) void sIMEPS4::eventHandler(const SceImeEvent* e) {
+    DDON_STUB("sIMEPS4::eventHandler")
+    /* stub */
+}
+
+__attribute__((weak)) int sIMEPS4::KeyboardFilter(const SceImeKeycode* srcKeycode, uint16_t* outKeycode, uint32_t* outStatus, void* reserved) {
+    DDON_STUB("sIMEPS4::KeyboardFilter")
+    return {};
+}
+
+inline sIMEPS4::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sIMEPS4::MyDTI sIMEPS4::DTI("sIMEPS4", &::sIME::DTI, 45288ul, 0u, 0u);
+
+__attribute__((flatten)) MtObject* sIMEPS4::MyDTI::newInstance() const {
+    return new (16u) sIMEPS4;
 }
 

@@ -16,13 +16,18 @@ class MtDTI;
 class MtPropertyList;
 class MtString;
 class cGUIUtility;
+class cQuestTask;
 namespace nCharacterData { struct stItemParam; }
 namespace nGUIItem { class cItem; }
 class sItemManager;
 class uGUIBase;
+class uGUICraft;
+class uGUIItem01;
 class uGUIItemBase01;
 class uGUIPopDetail01;
 class uGUIUseItemBase;
+class uHuman;
+class uMockUpModel;
 class uUIMockUp;
 
 // Declarations
@@ -91,12 +96,17 @@ public:
 class cItemParam : public MtObject
 {
     friend class cGUIUtility;
+    friend class cQuestTask;
     friend class nGUIItem::cItem;
     friend class sItemManager;
     friend class uGUIBase;
+    friend class uGUICraft;
+    friend class uGUIItem01;
     friend class uGUIItemBase01;
     friend class uGUIPopDetail01;
     friend class uGUIUseItemBase;
+    friend class uHuman;
+    friend class uMockUpModel;
     friend class uUIMockUp;
 public:
     enum
@@ -219,6 +229,55 @@ inline const rItemList::rItemParam* cItemParam::getItemParamConst() const {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline u8 cItemParam::getColorNo() const {
+    // unproven
+    return this->mColorNo;
+}
+
+inline cCraftParam* cItemParam::getCraftParam() {
+    return &mCraftParam;
+}
+
+inline const cCraftParam* cItemParam::getCraftParam() const {
+    return &this->mCraftParam;
+}
+
+inline u32 cItemParam::getCraftPlusParam() const {
+    return mCraftParam.mCraftPlusParam;
+}
+
+inline u8 cItemParam::getCustomSort() const {
+    return mCustomSort;
+}
+
+inline u32 cItemParam::getElementEquipNum() const {
+    return mCraftParam.getElementEquipNum();
+}
+
+inline rItemList::rItemParam* cItemParam::getItemParam() {
+    return this->mpItemResParam;
+}
+
+inline u32 cItemParam::getSlotNo() const {
+    return mItemParam.mKey;
+}
+
+inline MT_CTSTR cItemParam::getUID() const {
+    return this->mWstrUID;
+}
+
+inline bool cItemParam::isEquip() const {
+    return mEquipCharID != 0;
+}
+
+inline void cItemParam::setColorNo(u8 no) {
+    mColorNo = no;
+}
+
+inline void cItemParam::setItemNo(u32 ItemNo) {
+    mItemParam.mItemNo = ItemNo;
+}
 
 inline void* cCraftParam::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cCraftParam::DTI)->memAlloc(sz, align, ::cCraftParam::DTI.::MtDTI::getID());

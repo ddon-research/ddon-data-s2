@@ -23,6 +23,7 @@
 #include "../../XFramework/nPhysicsRigidBody.h"
 #include "../../XFramework/nPhysicsShapes.h"
 #include "../../XFramework/nPhysicsSystem.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/rCollision.h"
 #include "../../XFramework/rCollisionHeightField.h"
 #include "../../XFramework/rRagdoll.h"
@@ -57,13 +58,11 @@ __attribute__((weak)) uRigidBodyExt* cpRigidBody::setRigidBodyUnit() {
     return nullptr;
 }
 
-cpRigidBody::cpRigidBody() {
-    DDON_STUB("cpRigidBody::cpRigidBody")
-    /* stub */
+cpRigidBody::cpRigidBody() : mpOwnerModel(nullptr), mIsActive(false), mIsMotionConst(false), mIsRootConst(false), mIsMotFixForActive(false), mIsRelocateToMotion(false), mBlendRate(1.0f), mprRigidBody(nullptr), mprRagdoll(nullptr), mpRigidBodyUnit(nullptr), mpRagdollUnit(nullptr), mprSoundPhysicsList(nullptr), mprSoundPhysicsJoint(nullptr), mpCollideCallback(nullptr), mIsSleepFix(false), mIsSleepFixed(false), mForceSleepFixTimer(0.0f) {
+    mListener.setOwnerClass(this);
 }
 
-__attribute__((noinline)) cpRigidBody::~cpRigidBody() {
-    // Approximate from the ELF
+cpRigidBody::~cpRigidBody() {
     if (mpRagdollUnit != nullptr) {
         mpRagdollUnit->setListener(static_cast<nPhysics::Listener::Collision*>(nullptr));
     }
@@ -131,9 +130,13 @@ __attribute__((noinline)) cpRigidBody::~cpRigidBody() {
     }
 }
 
-__attribute__((weak)) void cpRigidBody::setup() {
-    DDON_STUB("cpRigidBody::setup")
-    /* stub */
+void cpRigidBody::setup() {
+    this->cpComponent::setup();
+    cpRootComponent* pRootComponent = static_cast<cpRootComponent*>(getRootComponent());
+    if (pRootComponent == nullptr) {
+        return;
+    }
+    pRootComponent->compMoveAfter.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpRigidBody::compMoveAfter, "");
 }
 
 void cpRigidBody::move() {
@@ -250,8 +253,7 @@ __attribute__((weak)) void cpRigidBody::checkCallback() {
     /* stub */
 }
 
-__attribute__((weak)) void cpRigidBody::resetCallbackAll() {
-    // Approximate from the ELF
+void cpRigidBody::resetCallbackAll() {
     if (mContactArray[0].mLength != 0) {
         u32 v0_0 = mContactArray[0].mLength;
         unsigned int i0_3 = 0;
@@ -308,7 +310,7 @@ void cpRigidBody::setActive(bool IsActive) {
     mIsActive = IsActive;
 }
 
-__attribute__((weak)) void cpRigidBody::setForce() {
+void cpRigidBody::setForce() {
 }
 
 void cpRigidBody::addForceRadial(f32 Force, MtVector3& Pos, f32 ForceTime) {
@@ -362,18 +364,109 @@ void cpRigidBody::setLinearVelocityRadial(f32 velocity, const MtVector3& Pos) {
     mpRigidBodyUnit->setLinearVelocityExt(velocity, Pos);
 }
 
-__attribute__((weak)) void cpRigidBody::setScrollType(u32 Type) {
-    DDON_STUB("cpRigidBody::setScrollType")
-    /* stub */
+void cpRigidBody::setScrollType(u32 Type) {
+    if (mpRagdollUnit != nullptr) {
+        if (mpRagdollUnit->mRigidBodyResource->mHeader.NumRigidBody > 0u) {
+            unsigned int i0_3 = 0;
+            for (uRagdollExt* v0_5 = mpRagdollUnit;;) {
+                if (v0_5 != nullptr) {
+                    nPhysics::RigidBody* t0 = v0_5->getRigidBody(i0_3);
+                    if (t0 != nullptr) {
+                        t0->mShapes->ScrollType = Type;
+                    }
+                }
+                if (mpRigidBodyUnit != nullptr) {
+                    nPhysics::RigidBody* t1 = mpRigidBodyUnit->getRigidBody(i0_3);
+                    if (t1 != nullptr) {
+                        t1->mShapes->ScrollType = Type;
+                    }
+                }
+                if ((i0_3 + 1u) < mpRagdollUnit->mRigidBodyResource->mHeader.NumRigidBody) {
+                    i0_3 += 1u;
+                    v0_5 = mpRagdollUnit;
+                } else {
+                    break;
+                }
+            }
+        }
+    }
+    if (mpRigidBodyUnit != nullptr) {
+        if (mpRigidBodyUnit->getNumRigidBody() != 0) {
+            for (unsigned int i3_3 = 0;;) {
+                if (mpRagdollUnit != nullptr) {
+                    nPhysics::RigidBody* t2 = mpRagdollUnit->getRigidBody(i3_3);
+                    if (t2 != nullptr) {
+                        t2->mShapes->ScrollType = Type;
+                    }
+                }
+                if (mpRigidBodyUnit != nullptr) {
+                    nPhysics::RigidBody* t3 = mpRigidBodyUnit->getRigidBody(i3_3);
+                    if (t3 != nullptr) {
+                        t3->mShapes->ScrollType = Type;
+                    }
+                }
+                if ((i3_3 + 1u) < mpRigidBodyUnit->getNumRigidBody()) {
+                    i3_3 += 1u;
+                } else {
+                    break;
+                }
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void cpRigidBody::setScrollFilter(u32 Filter) {
-    DDON_STUB("cpRigidBody::setScrollFilter")
-    /* stub */
+void cpRigidBody::setScrollFilter(u32 Filter) {
+    if (mpRagdollUnit != nullptr) {
+        if (mpRagdollUnit->mRigidBodyResource->mHeader.NumRigidBody > 0u) {
+            unsigned int i0_3 = 0;
+            for (uRagdollExt* v0_5 = mpRagdollUnit;;) {
+                if (v0_5 != nullptr) {
+                    nPhysics::RigidBody* t0 = v0_5->getRigidBody(i0_3);
+                    if (t0 != nullptr) {
+                        t0->mShapes->ScrollFilter = Filter;
+                    }
+                }
+                if (mpRigidBodyUnit != nullptr) {
+                    nPhysics::RigidBody* t1 = mpRigidBodyUnit->getRigidBody(i0_3);
+                    if (t1 != nullptr) {
+                        t1->mShapes->ScrollFilter = Filter;
+                    }
+                }
+                if ((i0_3 + 1u) < mpRagdollUnit->mRigidBodyResource->mHeader.NumRigidBody) {
+                    i0_3 += 1u;
+                    v0_5 = mpRagdollUnit;
+                } else {
+                    break;
+                }
+            }
+        }
+    }
+    if (mpRigidBodyUnit != nullptr) {
+        if (mpRigidBodyUnit->getNumRigidBody() != 0) {
+            for (unsigned int i3_3 = 0;;) {
+                if (mpRagdollUnit != nullptr) {
+                    nPhysics::RigidBody* t2 = mpRagdollUnit->getRigidBody(i3_3);
+                    if (t2 != nullptr) {
+                        t2->mShapes->ScrollFilter = Filter;
+                    }
+                }
+                if (mpRigidBodyUnit != nullptr) {
+                    nPhysics::RigidBody* t3 = mpRigidBodyUnit->getRigidBody(i3_3);
+                    if (t3 != nullptr) {
+                        t3->mShapes->ScrollFilter = Filter;
+                    }
+                }
+                if ((i3_3 + 1u) < mpRigidBodyUnit->getNumRigidBody()) {
+                    i3_3 += 1u;
+                } else {
+                    break;
+                }
+            }
+        }
+    }
 }
 
 u32 cpRigidBody::getMaterialId(const sCollision::SbcInfo& sbc_info) {
-    // Approximate from the ELF
     u32 UserAttr;
     if (sbc_info.HitHeightFieldHandle != 0xFFFFFFFFu) {
         UserAttr = sCollision::getInstance()->getSbcHeightFieldByHandle(sbc_info.HitHeightFieldHandle)->getHeightFieldResource()->getGridMaterial(static_cast<u32>(sbc_info.HitHeightFieldU), static_cast<u32>(sbc_info.HitHeightFieldV), sbc_info.HitHeightFieldTriID).attr[0];
@@ -395,7 +488,7 @@ u32 cpRigidBody::getMaterialId(const sCollision::SbcInfo& sbc_info) {
     unsigned int i0_1 = 0;
     unsigned int v1_1;
     for (;;) {
-        if (((static_cast<unsigned long>(UserAttr) >> static_cast<unsigned long>(i0_1 & 31u)) & 1ul) != 0) {
+        if (((UserAttr >> (i0_1 & 31u)) & 1u) != 0) {
             v1_1 = i0_1;
             break;
         } else {
@@ -430,9 +523,8 @@ cpRigidBody::MyDTI cpRigidBody::DTI("cpRigidBody", &::cpComponent::DTI, 256ul, 0
 
 u16 cpRigidBody::mUseCounter;
 
-__attribute__((weak)) MtObject* cpRigidBody::MyDTI::newInstance() const {
-    DDON_STUB("cpRigidBody::MyDTI::newInstance")
-    return nullptr;
+MtObject* cpRigidBody::MyDTI::newInstance() const {
+    return new (16u) cpRigidBody;
 }
 
 __attribute__((weak)) void cpRigidBody::Listener::callbackCollide(const nPhysics::Listener::Collision::COLLIDE_EVENT& event) {

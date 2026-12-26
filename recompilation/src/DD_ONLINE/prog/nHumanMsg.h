@@ -226,3 +226,45 @@ namespace nHuman {
 inline bool nHuman::stShellRequestInfo::isSeted() const {
     return this->mIsSeted;
 }
+
+inline void nHuman::stShellRequestInfo::clear() {
+    mReqMsg.clear();
+    mIsSeted = false;
+}
+
+inline const nHuman::stShellRequestMsg& nHuman::stShellRequestInfo::getReqMsg() const {
+    // unproven
+    return mReqMsg;
+}
+
+inline void nHuman::stShellRequestInfo::setReqMsg(const nHuman::stShellRequestMsg& msg) {
+    mReqMsg.copy(msg);
+    mIsSeted = true;
+}
+
+inline nHuman::stShellRequestInfo::stShellRequestInfo() {
+    clear();
+}
+
+inline void nHuman::stShellRequestMsg::clear() {
+    // unproven
+    mShlOwnerUID = 0;
+    mTargetUID = 0;
+    mShotSys = 0;
+    mShotGroup = 0;
+    mShotIndex = 0;
+    mLockOnIndex = 0;
+}
+
+inline void nHuman::stShellRequestMsg::copy(const nHuman::stShellRequestMsg& src) {
+    mShlOwnerUID = src.mShlOwnerUID;
+    mTargetUID = src.mTargetUID;
+    mShotSys = src.mShotSys;
+    mShotGroup = src.mShotGroup;
+    mShotIndex = src.mShotIndex;
+    mLockOnIndex = src.mLockOnIndex;
+}
+
+inline nHuman::stShellRequestMsg::stShellRequestMsg() {
+    clear();
+}

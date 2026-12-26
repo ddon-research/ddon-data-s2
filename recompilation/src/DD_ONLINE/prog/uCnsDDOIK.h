@@ -585,6 +585,67 @@ inline uCnsDDOIK::uCnsJoint::uCnsJoint() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline f32 uCnsDDOIK::solve2BoneIK(f32 LenA, f32 LenB, f32 LenC) {
+    f32 CsA = (LenA * LenA + LenB * LenB - LenC * LenC) / (2.0f * LenA * LenB);
+    if (CsA > 1.0f) CsA = 1.0f;
+    if (CsA < -1.0f) CsA = -1.0f;
+    return CsA;
+}
+
+inline void uCnsDDOIK::updateJointNum() {
+    s32 Num = 0;
+    for (s32 i = 0; i < 4; i++) {
+        if (mJointInfo[i].mJntNo == -1) {
+            break;
+        }
+        Num++;
+    }
+    mJointNum = Num;
+    if (mJointNum != 0) {
+        mEffNo = mJointNum - 1;
+    }
+}
+
+inline uCnsDDOIK::JointInfo::JointInfo() {
+    mIsEffector = false;
+    mJntNo = -1;
+    mpJoint = nullptr;
+    mRotMin = -90.0f;
+    mRotMax = 90.0f;
+    mWMat.identity();
+    mRotMat.identity();
+    mIKWMat.identity();
+    mCnvMat.identity();
+    mMat.identity();
+    mLMat.identity();
+    mIsLimit = false;
+    mLastV = MtVector3::Zero;
+    mLen = 0.0f;
+    mOffset = 0.0f;
+    mScaleOffset = 1.0f;
+    mSclDir = 1.0f;
+    mCnsJoint.mpJointInfo = this;
+    mIdx = 0;
+    mReverse = false;
+}
+
+inline bool uCnsDDOIK::JointInfo::setJntNo(s32 JntNo) {
+    if (JntNo < 0) {
+        JntNo = -1;
+    }
+    mJntNo = JntNo;
+    uModel* pModel = mpCnsIK->getModel();
+    if (pModel != nullptr) {
+        if (mIdx == 0) {
+            mpCnsIK->setConstraint(pModel, JntNo);
+        } else {
+            mCnsJoint.setConstraint(pModel, JntNo);
+        }
+    }
+    mpCnsIK->updateJointNum();
+    return true;
+}
+
 inline MtAllocator* uCnsDDOIK::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uCnsDDOIK::DTI);
 }
@@ -599,65 +660,6 @@ inline void* uCnsDDOIK::JointInfo::operator new(size_t sz, u32 align) {
 
 inline void uCnsDDOIK::JointInfo::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uCnsDDOIK::JointInfo::DTI)->memFree(p_addr);
-}
-
-inline uCnsDDOIK::JointInfo::JointInfo() {
-    this->mIsEffector = false;
-    this->mJntNo = -1;
-    this->mpJoint = nullptr;
-    this->mRotMin = -90.0f;
-    this->mRotMax = 90.0f;
-    this->mWMat.m[0].x = ::MtMatrix::Identity.m[0].x;
-    this->mWMat.m[0].y = ::MtMatrix::Identity.m[0].y;
-    this->mWMat.m[0].z = ::MtMatrix::Identity.m[0].z;
-    this->mWMat.m[0].w = ::MtMatrix::Identity.m[0].w;
-    this->mWMat.m[1] = ::MtMatrix::Identity.m[1];
-    this->mWMat.m[2] = ::MtMatrix::Identity.m[2];
-    this->mWMat.m[3] = ::MtMatrix::Identity.m[3];
-    this->mRotMat.m[0].x = ::MtMatrix::Identity.m[0].x;
-    this->mRotMat.m[0].y = ::MtMatrix::Identity.m[0].y;
-    this->mRotMat.m[0].z = ::MtMatrix::Identity.m[0].z;
-    this->mRotMat.m[0].w = ::MtMatrix::Identity.m[0].w;
-    this->mRotMat.m[1] = ::MtMatrix::Identity.m[1];
-    this->mRotMat.m[2] = ::MtMatrix::Identity.m[2];
-    this->mRotMat.m[3] = ::MtMatrix::Identity.m[3];
-    this->mIKWMat.m[0].x = ::MtMatrix::Identity.m[0].x;
-    this->mIKWMat.m[0].y = ::MtMatrix::Identity.m[0].y;
-    this->mIKWMat.m[0].z = ::MtMatrix::Identity.m[0].z;
-    this->mIKWMat.m[0].w = ::MtMatrix::Identity.m[0].w;
-    this->mIKWMat.m[1] = ::MtMatrix::Identity.m[1];
-    this->mIKWMat.m[2] = ::MtMatrix::Identity.m[2];
-    this->mIKWMat.m[3] = ::MtMatrix::Identity.m[3];
-    this->mCnvMat.m[0].x = ::MtMatrix::Identity.m[0].x;
-    this->mCnvMat.m[0].y = ::MtMatrix::Identity.m[0].y;
-    this->mCnvMat.m[0].z = ::MtMatrix::Identity.m[0].z;
-    this->mCnvMat.m[0].w = ::MtMatrix::Identity.m[0].w;
-    this->mCnvMat.m[1] = ::MtMatrix::Identity.m[1];
-    this->mCnvMat.m[2] = ::MtMatrix::Identity.m[2];
-    this->mCnvMat.m[3] = ::MtMatrix::Identity.m[3];
-    this->mMat.m[0].x = ::MtMatrix::Identity.m[0].x;
-    this->mMat.m[0].y = ::MtMatrix::Identity.m[0].y;
-    this->mMat.m[0].z = ::MtMatrix::Identity.m[0].z;
-    this->mMat.m[0].w = ::MtMatrix::Identity.m[0].w;
-    this->mMat.m[1] = ::MtMatrix::Identity.m[1];
-    this->mMat.m[2] = ::MtMatrix::Identity.m[2];
-    this->mMat.m[3] = ::MtMatrix::Identity.m[3];
-    this->mLMat.m[0].x = ::MtMatrix::Identity.m[0].x;
-    this->mLMat.m[0].y = ::MtMatrix::Identity.m[0].y;
-    this->mLMat.m[0].z = ::MtMatrix::Identity.m[0].z;
-    this->mLMat.m[0].w = ::MtMatrix::Identity.m[0].w;
-    this->mLMat.m[1] = ::MtMatrix::Identity.m[1];
-    this->mLMat.m[2] = ::MtMatrix::Identity.m[2];
-    this->mLMat.m[3] = ::MtMatrix::Identity.m[3];
-    this->mIsLimit = false;
-    this->mLastV = ::MtVector3::Zero;
-    this->mLen = 0.0f;
-    this->mOffset = 0.0f;
-    this->mScaleOffset = 1.0f;
-    this->mSclDir = 1.0f;
-    this->mCnsJoint.mpJointInfo = this;
-    this->mIdx = 0;
-    this->mReverse = false;
 }
 
 inline void* uCnsDDOIK::uCnsJoint::operator new(size_t sz, u32 align) {

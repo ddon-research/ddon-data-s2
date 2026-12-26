@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUICaplinkFilter.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -18,6 +19,9 @@
 #include "cGUIUtility.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -38,8 +42,7 @@ void* uGUICaplinkFilter::operator new(size_t sz, u32 align) {
     return uGUICaplinkFilter::getAllocator()->memAlloc(sz, align, uGUICaplinkFilter::DTI.getID());
 }
 
-__attribute__((noinline)) uGUICaplinkFilter::~uGUICaplinkFilter() {
-    // Approximate from the ELF
+uGUICaplinkFilter::~uGUICaplinkFilter() {
     if (mpGUIRes == nullptr) {
         return;
     }
@@ -71,16 +74,91 @@ void uGUICaplinkFilter::move() {
     this->uGUIBase::move();
 }
 
-__attribute__((weak)) void uGUICaplinkFilter::updatePtr() {
+void uGUICaplinkFilter::updatePtr() {
 }
 
 void uGUICaplinkFilter::draw(cDraw* pDraw) {
     this->uGUIBase::draw(pDraw);
 }
 
-__attribute__((weak)) void uGUICaplinkFilter::setFlowId(u32 flow_id, bool isInit) {
-    DDON_STUB("uGUICaplinkFilter::setFlowId")
-    /* stub */
+void uGUICaplinkFilter::setFlowId(u32 flow_id, bool isInit) {
+    mFlowId = flow_id;
+    if (mpDecideCtrl != nullptr) {
+        mpDecideCtrl->mCtrlF = mpDecideCtrl->mCtrlF | 8u;
+    }
+    if (mpCancelCtrl != nullptr) {
+        mpCancelCtrl->mCtrlF = mpCancelCtrl->mCtrlF | 8u;
+    }
+    if (mpListCtrl != nullptr) {
+        mpListCtrl->mCtrlF = mpListCtrl->mCtrlF | 8u;
+    }
+    if (mpButtonCtrl != nullptr) {
+        mpButtonCtrl->mCtrlF = mpButtonCtrl->mCtrlF | 8u;
+    }
+    mMain.mListCtrl.setEnableKey(false);
+    switch (mFlowId - 1u) {
+        case 0:
+        {
+            if (mpDecideCtrl == nullptr) {
+                goto region_9b449b;
+            } else {
+                mpDecideCtrl->setFocus(true);
+                goto region_9b449b;
+            }
+            break;
+        }
+        case 1:
+        {
+            setupReq();
+            return;
+        }
+        case 2:
+        {
+            if (mpDecideCtrl == nullptr) {
+                goto region_9b449b;
+            } else {
+                mpDecideCtrl->setFocus(true);
+                goto region_9b449b;
+            }
+            break;
+        }
+        case 3:
+        {
+            unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFF7FFu;
+            if ((t0 & 18439u) == 18434) {
+                callbackChangeVisibleTrueToFalse();
+            }
+            break;
+        }
+        default:
+        {
+            return;
+        }
+    }
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUICaplinkFilter::updateExit);
+    return;
+    region_9b449b:;
+    if (mpCancelCtrl != nullptr) {
+        mpCancelCtrl->setFocus(true);
+    }
+    if (mpListCtrl != nullptr) {
+        mpListCtrl->setFocus(true);
+    }
+    if (mpButtonCtrl != nullptr) {
+        mpButtonCtrl->setFocus(true);
+    }
+    if (mpDecideCtrl != nullptr) {
+        mpDecideCtrl->mCtrlF = mpDecideCtrl->mCtrlF & 0xFFFFFFF7u;
+    }
+    if (mpCancelCtrl != nullptr) {
+        mpCancelCtrl->mCtrlF = mpCancelCtrl->mCtrlF & 0xFFFFFFF7u;
+    }
+    mMain.mListCtrl.setEnableKey(true);
+    if (isInit) {
+        setupList();
+    }
+    eventAdjustCursor();
 }
 
 void uGUICaplinkFilter::moveInput() {
@@ -125,7 +203,6 @@ void uGUICaplinkFilter::moveEvent() {
 }
 
 void uGUICaplinkFilter::updateMove() {
-    // Approximate from the ELF
     if (mFlowId != 1) {
         if (mFlowId == 2) {
             updateReq();
@@ -194,9 +271,18 @@ __attribute__((weak)) void uGUICaplinkFilter::setupList() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUICaplinkFilter::addList(s32& pos, u8 category, u32 index, bool isCheck, bool isTop) {
-    DDON_STUB("uGUICaplinkFilter::addList")
-    /* stub */
+void uGUICaplinkFilter::addList(s32& pos, u8 category, u32 index, bool isCheck, bool isTop) {
+    cListInfo* pInfo = new (16) cListInfo();
+    const s32 length = mVar.mParam_list_y + (isTop ? mVar.mParam_section_y : 0);
+    pInfo->mTopPos = pos;
+    pInfo->mBottomPos = pos + length;
+    pInfo->mMouseTopPos = pInfo->mTopPos + mVar.mParam_section_y;
+    pInfo->mMouseBottomPos = pInfo->mBottomPos;
+    pos += length;
+    pInfo->mCate = category;
+    pInfo->mIndex = index;
+    pInfo->mIsCheck = isCheck;
+    mMain.mListCtrl.addInfo(pInfo);
 }
 
 __attribute__((weak)) void uGUICaplinkFilter::setupListItem(uGUIBase::cScrollListItemBase* pItemBase, uGUIBase::cScrollListInfoBase* pInfoBase, u32 index) {
@@ -204,9 +290,20 @@ __attribute__((weak)) void uGUICaplinkFilter::setupListItem(uGUIBase::cScrollLis
     /* stub */
 }
 
-__attribute__((weak)) void uGUICaplinkFilter::hideListItem(uGUIBase::cScrollListItemBase* pItemBase) {
-    DDON_STUB("uGUICaplinkFilter::hideListItem")
-    /* stub */
+void uGUICaplinkFilter::hideListItem(uGUIBase::cScrollListItemBase* pItemBase) {
+    if (pItemBase == nullptr) {
+        return;
+    }
+    cListItem* pItem = static_cast<cListItem*>(pItemBase);
+    setObjectMessage(static_cast<cGUIObject*>(pItem->mpObjMsg), "", 0u, false);
+    if (!pItem->mCheck.mIsForbid) {
+        pItem->mCheck.mCheck = false;
+        pItem->mCheck._update();
+    }
+    if (pItem->mCheck.mpInstance == nullptr) {
+        return;
+    }
+    pItem->mCheck.mpInstance->setVisible(false);
 }
 
 __attribute__((weak)) void uGUICaplinkFilter::setupReq() {
@@ -214,19 +311,111 @@ __attribute__((weak)) void uGUICaplinkFilter::setupReq() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUICaplinkFilter::updateReq() {
-    DDON_STUB("uGUICaplinkFilter::updateReq")
-    /* stub */
+void uGUICaplinkFilter::updateReq() {
+    switch (sCaplinkManager::getInstance()->getFriendTagFreeAns().getStatus()) {
+    case nCaplink::ContextListener::STATUS_FINISH: {
+        const sCaplinkManager::cFriendData* pData = sCaplinkManager::getInstance()->getFriendData(mUniqueId.ptr());
+        if (pData != nullptr) {
+            sCaplinkManager::cFriendData data(*pData);
+            data.mFreeTag = mFreeTag;
+            sCaplinkManager::getInstance()->setFriendData(data);
+            mReqRet = 1;
+        }
+        setFlowId(FLOW_END, false);
+        break;
+    }
+    case nCaplink::ContextListener::STATUS_NONE:
+    case nCaplink::ContextListener::STATUS_ERROR:
+        setFlowId(FLOW_END, false);
+        break;
+    default:
+        break;
+    }
 }
 
-__attribute__((weak)) void uGUICaplinkFilter::applyFilter() {
-    DDON_STUB("uGUICaplinkFilter::applyFilter")
-    /* stub */
+void uGUICaplinkFilter::applyFilter() {
+    const u32 list_num = mMain.mListCtrl.getCtrl() != nullptr ? mMain.mListCtrl.getCtrl()->getItemNum() : 0;
+    for (u32 i = 0; i < list_num; ++i) {
+        cListInfo* pInfo = getListInfo(i);
+        if (pInfo != nullptr) {
+            switch (pInfo->mCate) {
+            case CATE_ATTR:
+                sCaplinkManager::getInstance()->setFriendAttrDisp(pInfo->mIndex, pInfo->mIsCheck);
+                break;
+            case CATE_NONE_TAG:
+                sCaplinkManager::getInstance()->setDispNoneTag(pInfo->mIsCheck);
+                break;
+            case CATE_TAG:
+                sCaplinkManager::getInstance()->setFreeTagDisp(pInfo->mIndex, pInfo->mIsCheck);
+                break;
+            case CATE_NONE_CONTENT:
+                sCaplinkManager::getInstance()->setDispNoneContent(pInfo->mIsCheck);
+                break;
+            case CATE_CONTENT:
+                sCaplinkManager::getInstance()->setContentDisp(pInfo->mIndex, pInfo->mIsCheck);
+                break;
+            }
+        }
+    }
+    mReqRet = 1;
 }
 
-__attribute__((weak)) void uGUICaplinkFilter::eventDecide() {
-    DDON_STUB("uGUICaplinkFilter::eventDecide")
-    /* stub */
+void uGUICaplinkFilter::eventDecide() {
+    if (mpListCtrl != nullptr) {
+        if (mpListCtrl->mCurrentPos != 0) {
+            if (mpButtonCtrl != nullptr) {
+                if (mpButtonCtrl->mCurrentPos == 0) {
+                    if (mMode != 0) {
+                        setFlowId(2u, false);
+                    } else {
+                        applyFilter();
+                        setFlowId(4u, false);
+                    }
+                } else {
+                    setFlowId(4u, false);
+                }
+            } else {
+                if (mMode != 0) {
+                    setFlowId(2u, false);
+                } else {
+                    applyFilter();
+                    setFlowId(4u, false);
+                }
+            }
+        } else {
+            if (mMain.mListCtrl.mListPos < mMain.mListCtrl.mInfoArray.mLength) {
+                MtObject* t0 = mMain.mListCtrl.mInfoArray.mpArray[static_cast<int>(mMain.mListCtrl.mListPos)];
+                if (t0 != nullptr) {
+                    cListInfo* pInfo = static_cast<cListInfo*>(t0);
+                    bool t1 = pInfo->mIsCheck;
+                    pInfo->mIsCheck = !t1;
+                    cListItem* pItem = reinterpret_cast<cListItem*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t0) + 8));
+                    if (pItem != nullptr) {
+                        if (!pItem->mCheck.mIsForbid) {
+                            pItem->mCheck.mCheck = !t1;
+                            pItem->mCheck._update();
+                        }
+                    }
+                }
+            }
+        }
+    } else {
+        if (mMain.mListCtrl.mListPos < mMain.mListCtrl.mInfoArray.mLength) {
+            MtObject* t0 = mMain.mListCtrl.mInfoArray.mpArray[static_cast<int>(mMain.mListCtrl.mListPos)];
+            if (t0 != nullptr) {
+                cListInfo* pInfo = static_cast<cListInfo*>(t0);
+                bool t1 = pInfo->mIsCheck;
+                pInfo->mIsCheck = !t1;
+                cListItem* pItem = reinterpret_cast<cListItem*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t0) + 8));
+                if (pItem != nullptr) {
+                    if (!pItem->mCheck.mIsForbid) {
+                        pItem->mCheck.mCheck = !t1;
+                        pItem->mCheck._update();
+                    }
+                }
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void uGUICaplinkFilter::eventAdjustCursor() {
@@ -350,7 +539,7 @@ const MtDTI& uGUICaplinkFilter::cListInfo::getDTI() const {
     return uGUICaplinkFilter::cListInfo::DTI;
 }
 
-__attribute__((weak)) void uGUICaplinkFilter::cListInfo::addMouseTouchList(cControl* pCtrl, s32 pos) {
+void uGUICaplinkFilter::cListInfo::addMouseTouchList(cControl* pCtrl, s32 pos) {
     if (pCtrl == nullptr) {
         return;
     }

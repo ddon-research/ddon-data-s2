@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uFSMTask.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -16,9 +17,14 @@
 #include "../../XFramework/cAIFSM.h"
 #include "../../XFramework/cArea.h"
 #include "cFSMBase.h"
+#include "cFSMCamEv.h"
 #include "cFSMCore.h"
+#include "cFSMEvent.h"
 #include "cFSMOrder.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/rAIFSM.h"
 #include "../../XFramework/sArea.h"
 #include "sAreaExt.h"
@@ -54,17 +60,46 @@ __attribute__((weak)) bool cFSMTaskCtrl::addFSMTaskOrderFromName(MT_CTSTR filePa
     return {};
 }
 
-__attribute__((weak)) bool cFSMTaskCtrl::addFSMTaskEventFromName(MT_CTSTR filePath) {
-    DDON_STUB("cFSMTaskCtrl::addFSMTaskEventFromName")
-    return {};
+bool cFSMTaskCtrl::addFSMTaskEventFromName(MT_CTSTR filePath) {
+    if (filePath == nullptr) {
+        return false;
+    }
+    if (mpStage == nullptr) {
+        return false;
+    }
+    MT_CTSTR fileName = MtFilePath(filePath).getFileName();
+    if (getFSMTask(fileName) != nullptr) {
+        return false;
+    }
+    uFSMTask* pTask = createFSMTask();
+    cFSMOrder* pOrder = new (16u) cFSMEvent;
+    pOrder->setOwner(pTask);
+    pOrder->setupFSM(filePath);
+    pOrder->setAHStarter(0);
+    pTask->setFSMOrder(pOrder, uFSMTask::TYPE_EVENT);
+    return true;
 }
 
-__attribute__((weak)) bool cFSMTaskCtrl::addFSMTaskCamEvFromName(MT_CTSTR filePath) {
-    DDON_STUB("cFSMTaskCtrl::addFSMTaskCamEvFromName")
-    return {};
+bool cFSMTaskCtrl::addFSMTaskCamEvFromName(MT_CTSTR filePath) {
+    if (filePath == nullptr) {
+        return false;
+    }
+    if (mpStage == nullptr) {
+        return false;
+    }
+    MT_CTSTR fileName = MtFilePath(filePath).getFileName();
+    if (getFSMTask(fileName) != nullptr) {
+        return false;
+    }
+    uFSMTask* pTask = createFSMTask();
+    cFSMCore* pOrder = new (16u) cFSMCamEv;
+    pOrder->setOwner(pTask);
+    pOrder->setupFSM(filePath);
+    pTask->setFSMOrder(pOrder, uFSMTask::TYPE_EVENT);
+    return true;
 }
 
-__attribute__((weak)) uFSMTask* cFSMTaskCtrl::createFSMTask() {
+uFSMTask* cFSMTaskCtrl::createFSMTask() {
     uFSMTask* t1 = new (16) uFSMTask();
     mFSMTaskList.add(t1);
     sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnitExt::ML_PREPROCESS), t1, sUnitExt::GPT_PREPROCESS);
@@ -72,7 +107,6 @@ __attribute__((weak)) uFSMTask* cFSMTaskCtrl::createFSMTask() {
 }
 
 cFSMTaskCtrl::cFSMTaskCtrl() {
-    // Approximate from the ELF
     mIsStopFSM = false;
     mIsStopFSM_mix = false;
     mpStage = nullptr;
@@ -93,7 +127,6 @@ inline cFSMTaskCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u
 cFSMTaskCtrl::MyDTI cFSMTaskCtrl::DTI("cFSMTaskCtrl", &::MtObject::DTI, 56ul, 0u, 0u);
 
 MtObject* cFSMTaskCtrl::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cFSMTaskCtrl;
 }
 
@@ -129,9 +162,22 @@ uFSMTask::~uFSMTask() {
     mpCore = nullptr;
 }
 
-__attribute__((weak)) MT_CTSTR uFSMTask::getName() {
-    DDON_STUB("uFSMTask::getName")
-    return {};
+MT_CTSTR uFSMTask::getName() {
+    if (mpCore != nullptr) {
+        MT_CTSTR filePath = mpCore->getFSMName();
+        if (filePath != nullptr) {
+            s32 i = 0;
+            s32 p = 0;
+            while (filePath[i] != '\0') {
+                if (filePath[i] == '\\') {
+                    p = i + 1;
+                }
+                ++i;
+            }
+            return &filePath[p];
+        }
+    }
+    return cUnit::getName();
 }
 
 void uFSMTask::createProperty(MtPropertyList& s) {
@@ -140,7 +186,6 @@ void uFSMTask::createProperty(MtPropertyList& s) {
 }
 
 void uFSMTask::move() {
-    // Approximate from the ELF
     aStage* t0 = static_cast<sAreaExt*>(sArea::getInstance())->getCurrentStage();
     if (t0 != nullptr) {
         if (t0->isInit()) {

@@ -1,11 +1,15 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uGUIPopBase.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
 #include "../../MT/MtPrimitive2D.h"
 #include "cControl.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/uCoord.h"
 #include "uGUIBase.h"
 #include "uGUIsMenuBase.h"
@@ -17,14 +21,45 @@ const MtDTI& uGUIPopBase::getDTI() const {
     return uGUIPopBase::DTI;
 }
 
-uGUIPopBase::~uGUIPopBase() {
-    DDON_STUB("uGUIPopBase::~uGUIPopBase")
-    /* stub */
+uGUIPopBase::uGUIPopBase(u32 initFlags, bool isChatSubMenu) : uGUIsMenuBase(initFlags, isChatSubMenu) {
+    mpSleepUnit = nullptr;
+    mOffset = MtVector3::Zero;
+    mReverse = false;
+    mInit = false;
+    mOutsidePriorty = 12;
+    mpGUIParent = nullptr;
+    mIsParentKillMode = false;
 }
 
-__attribute__((weak)) void uGUIPopBase::move() {
-    DDON_STUB("uGUIPopBase::move")
-    /* stub */
+uGUIPopBase::~uGUIPopBase() {
+    mpSleepUnit = nullptr;
+    mOffset = MtVector3::Zero;
+    mReverse = false;
+    mInit = false;
+    mOutsidePriorty = 12;
+    mpGUIParent = nullptr;
+    mIsParentKillMode = false;
+}
+
+void uGUIPopBase::move() {
+    uGUIsMenuBase::move();
+    if (!mInit && mIsEndLoadResource) {
+        mInit = true;
+        MtVector3 pos(getPos());
+        MtVector3 offset(mOffset);
+        MtSize size = getWindowSize();
+        if (mReverse) {
+            offset.x += getWindowSize().w;
+            offset.x = -offset.x;
+        }
+        pos += offset;
+        setPos(pos);
+    }
+    if (mIsParentKillMode) {
+        if (mpGUIParent == nullptr) {
+            kill();
+        }
+    }
 }
 
 void uGUIPopBase::updatePtr() {
@@ -48,7 +83,6 @@ void uGUIPopBase::kill() {
 }
 
 void uGUIPopBase::end() {
-    // Approximate from the ELF
     this->uGUIBase::end();
     if (mpSleepUnit != nullptr) {
         mpSleepUnit->setStopAllContol(false);

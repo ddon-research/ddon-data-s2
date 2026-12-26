@@ -16,19 +16,17 @@ nInputText::CandidateList::CandidateList() {
 nInputText::CandidateList::~CandidateList() {
 }
 
-__attribute__((weak)) nInputText::CandidateList& nInputText::CandidateList::operator=(const nInputText::CandidateList& other) {
-    DDON_STUB("nInputText::CandidateList::operator=")
-    __builtin_unreachable();
+nInputText::CandidateList& nInputText::CandidateList::operator=(const nInputText::CandidateList& other) {
+    mCandidateDispInfo = other.mCandidateDispInfo;
+    return *this;
 }
 
-__attribute__((weak)) u32 nInputText::CandidateList::getDispStartIndex() const {
-    DDON_STUB("nInputText::CandidateList::getDispStartIndex")
-    return {};
+u32 nInputText::CandidateList::getDispStartIndex() const {
+    return mCandidateDispInfo.getDispStartIndex();
 }
 
-__attribute__((weak)) u32 nInputText::CandidateList::getDispNum() const {
-    DDON_STUB("nInputText::CandidateList::getDispNum")
-    return {};
+u32 nInputText::CandidateList::getDispNum() const {
+    return mCandidateDispInfo.getDispNum();
 }
 
 MT_CWSTR nInputText::CandidateList::getDispString(u32 dispIndex) const {
@@ -79,7 +77,7 @@ void nInputText::Context::clear() {
     mConversionMode = 0;
 }
 
-__attribute__((weak)) void nInputText::Context::copy(const nInputText::Context& other) {
+void nInputText::Context::copy(const nInputText::Context& other) {
     mState = other.mState;
     mInputString.copy(other.mInputString);
     mConvertInfo.mString.copy(other.mConvertInfo.mString);
@@ -116,9 +114,25 @@ u32 nInputText::ConvertInfo::getCaretPos() const {
     return static_cast<const ::nIMEPS4::InputInfo&>(mInputInfo).::nIMEPS4::InputInfo::getCaretIndex();
 }
 
-__attribute__((weak)) nInputText::CHARACTER_ATTRIBUTE nInputText::ConvertInfo::getCharacterAttribute(u32 charcterIndex) const {
-    DDON_STUB("nInputText::ConvertInfo::getCharacterAttribute")
-    return {};
+nInputText::CHARACTER_ATTRIBUTE nInputText::ConvertInfo::getCharacterAttribute(u32 charcterIndex) const {
+    switch (static_cast<unsigned int>(mInputInfo.::nIMEPS4::InputInfo::getCharacterAttribute(charcterIndex) - 1)) {
+        case 0:
+        {
+            return ::nInputText::CHARACTER_ATTRIBUTE_SELECTED;
+        }
+        case 1:
+        {
+            return ::nInputText::CHARACTER_ATTRIBUTE_BEFORE_CONVERT;
+        }
+        case 2:
+        {
+            return ::nInputText::CHARACTER_ATTRIBUTE_CONVERTING;
+        }
+        default:
+        {
+            return ::nInputText::CHARACTER_ATTRIBUTE_CONFIRMED;
+        }
+    }
 }
 
 nInputText::cUnicodeString::cUnicodeString() {

@@ -134,6 +134,14 @@ inline void* nCaplink::WebsocketServerListGetReqCtx::operator new(size_t sz, voi
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+__attribute__((used)) inline void nCaplink::WebsocketServerListGetAns::init() {
+    nCaplink::ContextListener::init();
+    mTotal = 0;
+    mWebsocketServerInfoTbl.setAutoDelete(true);
+    mWebsocketServerInfoTbl.deleteAll(true);
+    mTotal = 0;
+}
+
 inline void nCaplink::WebsocketServerListGetReqCtx::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCaplink::WebsocketServerListGetReqCtx::DTI)->memFree(p_addr);
 }

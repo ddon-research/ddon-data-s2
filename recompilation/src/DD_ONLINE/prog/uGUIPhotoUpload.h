@@ -251,6 +251,36 @@ inline void* uGUIPhotoUpload::cCate::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "sScreenShot.h"
+
+inline void uGUIPhotoUpload::preUpload() {
+    u32 error = sScreenShot::getInstance()->getTokenKey();
+    switch (error) {
+        case 3:
+        case 4:
+        case 5:
+        case 6:
+        case 7:
+        case 10:
+        case 11:
+            setObjectMessage(mMain.msg_pop01_m_txt01, getGMDMsg(6, 0), 0, false);
+            setProc(PR_UPLOAD_FAILED);
+            break;
+        default:
+            break;
+    }
+}
+
+inline void uGUIPhotoUpload::setupInput() {
+    mReference.mComment.wakeupKeyboard();
+}
+
+inline uGUIPhotoUpload::cCate::cCate(u32 in) : id(in) {
+}
+
+inline void* uGUIPhotoUpload::cCate::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIPhotoUpload::cCate::DTI)->memAlloc(sz, align, ::uGUIPhotoUpload::cCate::DTI.::MtDTI::getID());
+}
 
 inline MtAllocator* uGUIPhotoUpload::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIPhotoUpload::DTI);

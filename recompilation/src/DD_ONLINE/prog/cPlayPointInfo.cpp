@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "cPlayPointInfo.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -9,6 +10,9 @@
 #include "../../MT/MtObject.h"
 #include "cContextInstance.h"
 #include "cContextInterface.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "sContextManager.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
@@ -22,13 +26,11 @@ void* cPlayPointInfo::operator new(size_t sz, u32 align) {
     return cPlayPointInfo::getAllocator()->memAlloc(sz, align, cPlayPointInfo::DTI.getID());
 }
 
-cPlayPointInfo::cPlayPointInfo() {
-    DDON_STUB("cPlayPointInfo::cPlayPointInfo")
-    /* stub */
+cPlayPointInfo::cPlayPointInfo() : mPlayPointLimit(0), mPlayPointJobLevel(0) {
+    mJobPlayPointList.reserve(10);
 }
 
 cPlayPointInfo::~cPlayPointInfo() {
-    // Approximate from the ELF
     if (mJobPlayPointList.mLength != 0) {
         u32 v0_0 = mJobPlayPointList.mLength;
         unsigned int i0_3 = 0;
@@ -56,13 +58,25 @@ cPlayPointInfo::~cPlayPointInfo() {
     mJobPlayPointList.mLength = 0;
 }
 
-__attribute__((weak)) cPlayPointInfo::cPlayPoint* cPlayPointInfo::getPlayPoint(u8 jobId) {
-    DDON_STUB("cPlayPointInfo::getPlayPoint")
+cPlayPointInfo::cPlayPoint* cPlayPointInfo::getPlayPoint(u8 jobId) {
+    for (u8 i = 0; i < mJobPlayPointList.length(); i++) {
+        cPlayPointInfo::cPlayPoint* t0 = mJobPlayPointList[i];
+        if (t0->mJobId == jobId) {
+            return t0;
+        }
+    }
     return nullptr;
 }
 
-__attribute__((weak)) cPlayPointInfo::cPlayPoint* cPlayPointInfo::getMyPlayPoint() {
-    DDON_STUB("cPlayPointInfo::getMyPlayPoint")
+cPlayPointInfo::cPlayPoint* cPlayPointInfo::getMyPlayPoint() {
+    const cContextInstHm* pContext = sContextManager::getInstance()->getContextMyPlayer();
+    const u8 jobId = cContextInterface::getJob(pContext);
+    for (u8 i = 0; i < mJobPlayPointList.length(); i++) {
+        cPlayPoint* t0 = mJobPlayPointList[i];
+        if (t0->mJobId == jobId) {
+            return t0;
+        }
+    }
     return nullptr;
 }
 
@@ -70,28 +84,39 @@ MtTypedArray<cPlayPointInfo::cPlayPoint>& cPlayPointInfo::getPlayPointList() {
     return mJobPlayPointList;
 }
 
-__attribute__((weak)) void cPlayPointInfo::addPlayPoint(u8 jobId, u8 mode, u32 playpoint) {
-    DDON_STUB("cPlayPointInfo::addPlayPoint")
-    /* stub */
+void cPlayPointInfo::addPlayPoint(u8 jobId, u8 mode, u32 playpoint) {
+    if (jobId < 1 || jobId > 10) {
+        return;
+    }
+    cPlayPoint* t1 = getPlayPoint(jobId);
+    if (t1 != nullptr) {
+        t1->mExpMode = mode;
+        t1->mPlayPoint = playpoint;
+        return;
+    }
+    mJobPlayPointList.add(new (16u) cPlayPoint(jobId, mode, playpoint));
 }
 
-__attribute__((weak)) void cPlayPointInfo::updatePlayPointMode(u8 jobId, u8 mode) {
-    DDON_STUB("cPlayPointInfo::updatePlayPointMode")
-    /* stub */
+void cPlayPointInfo::updatePlayPointMode(u8 jobId, u8 mode) {
+    cPlayPoint* pPP = getPlayPoint(jobId);
+    if (pPP != nullptr) {
+        pPP->mExpMode = mode;
+    }
 }
 
-__attribute__((weak)) void cPlayPointInfo::updaptePlayPointValue(u8 jobId, u32 playpoint) {
-    DDON_STUB("cPlayPointInfo::updaptePlayPointValue")
-    /* stub */
+void cPlayPointInfo::updaptePlayPointValue(u8 jobId, u32 playpoint) {
+    cPlayPoint* pPP = getPlayPoint(jobId);
+    if (pPP != nullptr) {
+        pPP->mPlayPoint = playpoint;
+    }
 }
 
 inline cPlayPointInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cPlayPointInfo::MyDTI cPlayPointInfo::DTI("cPlayPointInfo", &::MtObject::DTI, 48ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cPlayPointInfo::MyDTI::newInstance() const {
-    DDON_STUB("cPlayPointInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* cPlayPointInfo::MyDTI::newInstance() const {
+    return new (16u) cPlayPointInfo;
 }
 
 const MtDTI& cPlayPointInfo::cPlayPoint::getDTI() const {

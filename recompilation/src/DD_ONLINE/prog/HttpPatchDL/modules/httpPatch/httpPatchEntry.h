@@ -32,3 +32,8 @@ namespace via {
 
 inline via::HttpPatchModule::HttpPatchModule() {
 }
+
+inline via::HttpPatchModule::~HttpPatchModule() {
+    // unproven
+    terminate();
+}

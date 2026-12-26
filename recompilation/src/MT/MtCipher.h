@@ -8,6 +8,8 @@
 
 // Forward declarations
 class MtBigInt;
+class cNetGameServer;
+class cNetLoginServer;
 
 // Declarations
 class MtCipher;
@@ -25,6 +27,8 @@ using u8 = unsigned char;
 
 class MtCipher
 {
+    friend class cNetGameServer;
+    friend class cNetLoginServer;
 public:
     enum
     {
@@ -158,4 +162,63 @@ inline u32 MtCipher::getKeyLength_Private() const {
 
 inline void MtCipher::setKeyLength_Private(u32 NewValue) {
     this->mKeyLength_Guard = NewValue;
+}
+
+inline u32 MtCipher::getK(s32 t) const {
+    static u32 const_tbl[4] = {0x512f8357, 0x6574116f, 0x84b64612, 0xc1cf3b18};
+    if (t < 20) {
+        return const_tbl[0] ^ 0xbadface;
+    }
+    if (t < 40) {
+        return const_tbl[1] ^ 0xbadface;
+    }
+    if (t < 60) {
+        return const_tbl[2] ^ 0xbadface;
+    }
+    return const_tbl[3] ^ 0xbadface;
+}
+
+inline u32 MtCipher::getf(s32 t, u32 word_b, u32 word_c, u32 word_d) const {
+    if (t < 20) {
+        return (word_b & word_c) | (~word_b & word_d);
+    }
+    if (t < 40) {
+        return word_b ^ word_c ^ word_d;
+    }
+    if (t < 60) {
+        return (word_b & word_c) | (word_b & word_d) | (word_c & word_d);
+    }
+    return word_b ^ word_c ^ word_d;
+}
+
+inline void MtCipher::setBlockSize_Private(const u32& NewValue) {
+    mBlockSize_Guard = NewValue;
+}
+
+inline void MtCipher::setModuloPQ_1_Private(const MtBigInt& NewValue) {
+    mModuloPQ_1_Guard = NewValue;
+}
+
+inline void MtCipher::setModuloP_Private(const MtBigInt& NewValue) {
+    mModuloP_Guard = NewValue;
+}
+
+inline void MtCipher::setModuloQP_1_Private(const MtBigInt& NewValue) {
+    mModuloQP_1_Guard = NewValue;
+}
+
+inline void MtCipher::setModuloQ_Private(const MtBigInt& NewValue) {
+    mModuloQ_Guard = NewValue;
+}
+
+inline void MtCipher::setModulo_Private(const MtBigInt& NewValue) {
+    mModulo_Guard = NewValue;
+}
+
+inline void MtCipher::setOpenExpo_Private(const MtBigInt& NewValue) {
+    mOpenExpo_Guard = NewValue;
+}
+
+inline void MtCipher::setPrivExpo_Private(const MtBigInt& NewValue) {
+    mPrivExpo_Guard = NewValue;
 }

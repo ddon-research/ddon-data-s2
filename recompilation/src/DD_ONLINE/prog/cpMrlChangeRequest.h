@@ -91,6 +91,9 @@ inline void* cpMrlChangeRequest::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline cpMrlChangeRequest::cChangeElementMaterialRequsetInfo::cChangeElementMaterialRequsetInfo() : mRequestType(), mElemType(static_cast<nDDOGame::ELEMENT_TYPE>(1)) {
+}
+
 inline MtAllocator* cpMrlChangeRequest::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpMrlChangeRequest::DTI);
 }

@@ -17,6 +17,7 @@ class MtProperty;
 class MtPropertyList;
 class MtString;
 class MtUI;
+class aTitle;
 namespace via { class HttpPatchModule; }
 namespace via { namespace module { namespace http_patch { class ExeVersionResult; } } }
 namespace via { namespace module { namespace http_patch { class HttpPatchManager; } } }
@@ -41,6 +42,7 @@ using u32 = unsigned int;
 
 class sHttpPatch : public cSystem
 {
+    friend class aTitle;
 public:
     enum Phase
     {
@@ -196,8 +198,16 @@ inline void* sHttpPatch::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline sHttpPatch* sHttpPatch::getInstance() {
+    return ::sHttpPatch::mpInstance;
+}
+
 inline bool sHttpPatch::isAbort() {
     return this->mIsAbort;
+}
+
+inline bool sHttpPatch::isError() {
+    return this->mIsError;
 }
 
 inline s32 sHttpPatch::getErrorCode() {

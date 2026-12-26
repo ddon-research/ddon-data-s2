@@ -30,13 +30,17 @@ class MtVector4;
 class cDraw;
 namespace nDraw { class Material; }
 namespace nDraw { class VertexBuffer; }
+class rNulls;
 class rTexture;
 
 // Declarations
+struct INSTANSING_COLOR;
 class cInstancing;
 class cInstancingCulling;
+class cInstancingDirect;
 class cInstancingDynamic;
 class cInstancingFromMatrices;
+class cInstancingFromNulls;
 template <typename _T, typename _I> class uInstancing;
 
 // Type aliases from DWARF
@@ -48,6 +52,13 @@ using s32 = int;
 using size_t = _Sizet;
 using u32 = unsigned int;
 using u8 = unsigned char;
+
+struct INSTANSING_COLOR
+{
+public:
+    MtFloat3x4 wmat;  // offset: 0x0
+    MtVector4 col;  // offset: 0x30
+};
 
 class cInstancing : public MtObject
 {
@@ -238,6 +249,72 @@ protected:
     static VisibleList mList[32];
 private:
     static MtAllocator* mpAllocator;
+};
+
+class cInstancingDirect : public cInstancingCulling
+{
+public:
+    class MyDTI;
+    struct INSTANSING_COLOR;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    struct INSTANSING_COLOR
+    {
+    public:
+        MtFloat3x4 world;  // offset: 0x0
+        MtVector4 color;  // offset: 0x30
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    cInstancingDirect();
+    virtual ~cInstancingDirect();
+    virtual void release();  // vtable slot 6
+    virtual void setVisible(u32 index, bool enable);  // vtable slot 9
+    virtual bool setupInstancing(const MtOBB& obb, const MtMatrix& world_matrix, const MtMatrix& quant_matrix);  // vtable slot 10
+    void setInstance(u32 instance_count, INSTANSING_COLOR* p_instances);
+    virtual u32 getInstanceNum();  // vtable slot 19
+    virtual MtMatrix getInstanceMatrix(u32 index);  // vtable slot 20
+    virtual MtFloat3x4& getInstanceMatrix3x4(u32 index);  // vtable slot 21
+    void setCulling(bool enable);
+protected:
+    virtual void culling(cDraw* pdraw, u32& list_num, cInstancingCulling::VisibleList* p_list, uBaseModel::LOD_TYPE lod, cInstancingCulling::InstanceInfo* p_instance);  // vtable slot 25
+    virtual u32 getInstancingSize(cDraw* pdraw);  // vtable slot 26
+    virtual MtVector4 getInstanceColor(u32 index, f32 fade);  // vtable slot 27
+    virtual void entryInstance(u32 index, bool fadein);  // vtable slot 22
+    virtual void exitInstance(u32 index);  // vtable slot 23
+    virtual void exitInstaceFilter(u32 filter, u32 mask);  // vtable slot 24
+private:
+    u32 mInstanceCount;  // offset: 0x390
+    INSTANSING_COLOR* mpInstance;  // offset: 0x398
+    bool* mpInstanceVisibleList;  // offset: 0x3a0
+    bool mCulling;  // offset: 0x3a8
+    u32 mVisibleInstanceCount;  // offset: 0x3ac
+    u32 mVertexBufferOffset;  // offset: 0x3b0
+    nDraw::VertexBuffer* mpVertexBuffer;  // offset: 0x3b8
+    MtAABB mBoundaryAABB;  // offset: 0x3c0
+    MtSphere mBoundarySphere;  // offset: 0x3e0
+    MtOBB mReferenceOBB;  // offset: 0x3f0
+    MtAABB mReferenceAABB;  // offset: 0x440
+public:
+    static MyDTI DTI;
 };
 
 class cInstancingDynamic : public cInstancingCulling
@@ -448,6 +525,49 @@ public:
     static const u32 MAX_AREA_NUM = 256;
 };
 
+class cInstancingFromNulls : public cInstancingDynamic
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    cInstancingFromNulls();
+    virtual void release();  // vtable slot 6
+    virtual void createProperty(MtPropertyList& s);  // vtable slot 4
+    virtual MtUI* createUI(MtProperty& prop);  // vtable slot 2
+    void setNulls(rNulls* p_nulls);
+    rNulls* getNulls();
+    virtual u32 getInstanceNum();  // vtable slot 19
+    virtual MtMatrix getInstanceMatrix(u32 index);  // vtable slot 20
+protected:
+    virtual MtFloat3x4& getInstanceMatrix3x4(u32 index);  // vtable slot 21
+protected:
+    rNulls* mpNulls;  // offset: 0x3a8
+    u32 mInstanceNum;  // offset: 0x3b0
+    MtFloat3x4* mpInstanceMatrices3x4;  // offset: 0x3b8
+public:
+    static MyDTI DTI;
+};
+
 template <typename _T, typename _I>
 class uInstancing : public _T
 {
@@ -470,11 +590,19 @@ inline void* cInstancingCulling::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline void* cInstancingDirect::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
 inline void* cInstancingDynamic::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
 inline void* cInstancingFromMatrices::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline void* cInstancingFromNulls::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
@@ -508,6 +636,96 @@ void uInstancing<_T, _I>::setup() {
     (&this->mInstance)->setup();
 }
 
+template <typename _T, typename _I>
+void uInstancing<_T, _I>::sync() {
+    if (this->mpModel != nullptr) {
+        MtOBB obb;
+        this->mpModel->getBoundingBox().convertOBB(obb);
+        MtMatrix quat;
+        const f32 t0 = this->mpModel->getQuantPosScale();
+        quat.setScale(MtVector3(t0, t0, t0));
+        quat.m[3] = MtVector4(this->mpModel->getQuantPosOffset(), 1.0f);
+        mInstance.setupInstancing(obb, this->mWmat, quat);
+    }
+}
+
+template <typename _T, typename _I>
+inline uInstancing<_T, _I>::uInstancing() {
+    this->mVFCullLevel = 0;
+    this->mCacheMode = 0;
+    this->mInstance.setOwner(this);
+    this->mCache = false;
+}
+
+template <typename _T, typename _I>
+inline void uInstancing<_T, _I>::drawInstance(cDraw* pdraw, const rModel::PRIMITIVE_INFO* pp, const nDraw::Material* p_material) {
+    mInstance.drawInstance(pdraw, pp, p_material);
+}
+
+inline cInstancing::cInstancing() {
+    // unproven
+    mSlot = 3;
+    mMaxLightNum = 8;
+    mLightGroup = 0xff;
+    mpOwner = nullptr;
+    mUseLocalWind = false;
+    mUseLodFade = false;
+    mUseCamFade = false;
+    mDebug = false;
+}
+
+inline void cInstancing::setOwner(MtObject* p_owner) {
+    this->mpOwner = p_owner;
+}
+
+inline u32 cInstancingDynamic::Cluster::getInstanceNum() const {
+    return mInstanceNum;
+}
+
+inline cInstancingDynamic::Cluster* cInstancingDynamic::Cluster::getNext() const {
+    return mpNext;
+}
+
+inline void cInstancingDynamic::Cluster::operator delete(void* pObj) {
+    // unproven
+    ::MtMemoryAllocator::getAllocator(::cInstancingDynamic::DTI)->memFree(pObj);
+}
+
+inline void* cInstancingDynamic::Cluster::operator new(size_t s) {
+    // unproven
+    return MtMemoryAllocator::getAllocator(cInstancingDynamic::DTI)->memAlloc(s, 16);
+}
+
+inline void cInstancingDynamic::Cluster::setNext(cInstancingDynamic::Cluster* p_cluster) {
+    mpNext = p_cluster;
+}
+
+inline void cInstancingDynamic::Instance::operator delete[](void* pObj) {
+    // unproven
+    ::MtMemoryAllocator::getAllocator(::cInstancingDynamic::DTI)->memFree(pObj);
+}
+
+inline cInstancingFromMatrices::Area::Area() {
+    // unproven
+    mEmpty = true;
+    mFadeIn = false;
+    mFadeOut = false;
+    mpInstanceMatrices = nullptr;
+}
+
+inline void cInstancingFromMatrices::Area::beginFadeIn() {
+    mFadeIn = 1;
+}
+
+inline u32 cInstancingFromMatrices::Area::getInstanceNum() const {
+    // unproven
+    return mInstanceNum;
+}
+
+inline void cInstancingFromMatrices::Area::setFadeParam(f32 fade) {
+    mFade = fade;
+}
+
 inline void cInstancingCulling::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cInstancingCulling::DTI)->memFree(p_addr);
 }
@@ -518,4 +736,8 @@ inline void cInstancingDynamic::operator delete(void* p_addr) {
 
 inline void cInstancingFromMatrices::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cInstancingFromMatrices::DTI)->memFree(p_addr);
+}
+
+inline void cInstancingFromNulls::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cInstancingFromNulls::DTI)->memFree(p_addr);
 }

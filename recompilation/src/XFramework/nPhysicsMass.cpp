@@ -24,9 +24,14 @@ void nPhysics::Mass::createProperty(MtPropertyList& s) {
     s << ::MtProperty(static_cast<MtObject*>(this), "mInverseMass", &mInverseMass, 0u, 0u);
 }
 
-__attribute__((weak)) void nPhysics::Mass::add(const f32 mass) {
-    DDON_STUB("nPhysics::Mass::add")
-    /* stub */
+void nPhysics::Mass::add(const f32 mass) {
+    f32 t0 = mMass;
+    mMass = t0 + mass;
+    if (mMass != 0.0f) {
+        mInverseMass = 1.0f / (t0 + mass);
+    } else {
+        mInverseMass = 0.0f;
+    }
 }
 
 f32 nPhysics::Mass::calculate(const MtOBB& obb, const f32 density) {
@@ -37,14 +42,12 @@ f32 nPhysics::Mass::calculate(const MtSphere& sphere, const f32 density) {
     return 0.001f * (density * ((sphere.r * (sphere.r * (sphere.r * 12.566371f))) / 3.0f));
 }
 
-__attribute__((weak)) f32 nPhysics::Mass::calculate(const MtCapsule& capsule, const f32 density) {
-    DDON_STUB("nPhysics::Mass::calculate")
-    return {};
+f32 nPhysics::Mass::calculate(const MtCapsule& capsule, const f32 density) {
+    return (0.001f * (density * ((3.1415927f * (capsule.r * capsule.r)) * ::__builtin_sqrtf((((capsule.p0.x - capsule.p1.x) * (capsule.p0.x - capsule.p1.x)) + ((capsule.p0.y - capsule.p1.y) * (capsule.p0.y - capsule.p1.y))) + ((capsule.p0.z - capsule.p1.z) * (capsule.p0.z - capsule.p1.z)))))) + (0.001f * (density * ((capsule.r * (capsule.r * (capsule.r * 12.566371f))) / 3.0f)));
 }
 
-__attribute__((weak)) f32 nPhysics::Mass::calculate(const MtCylinder& cylinder, const f32 density) {
-    DDON_STUB("nPhysics::Mass::calculate")
-    return {};
+f32 nPhysics::Mass::calculate(const MtCylinder& cylinder, const f32 density) {
+    return 0.001f * (density * ((3.1415927f * (cylinder.r * cylinder.r)) * ::__builtin_sqrtf((((cylinder.p0.x - cylinder.p1.x) * (cylinder.p0.x - cylinder.p1.x)) + ((cylinder.p0.y - cylinder.p1.y) * (cylinder.p0.y - cylinder.p1.y))) + ((cylinder.p0.z - cylinder.p1.z) * (cylinder.p0.z - cylinder.p1.z)))));
 }
 
 f32 nPhysics::Mass::getMass() const {

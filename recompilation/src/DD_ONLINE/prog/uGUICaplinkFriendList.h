@@ -437,6 +437,112 @@ inline void* uGUICaplinkFriendList::cIndex::operator new(size_t sz, void* p_addr
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline MT_CTSTR uGUICaplinkFriendList::getDateStr(MT_CTSTR date) {
+    return getDateStr(cDate(date));
+}
+
+inline MT_CTSTR uGUICaplinkFriendList::getDateStr(const uGUICaplinkFriendList::cDate& date) {
+    return date.makeStrYMDHM(mTempStr);
+}
+
+inline const nCaplink::cIgnoreUserInfo* uGUICaplinkFriendList::getIgnoreListInfo(u32 index) {
+    const u32 offset = getListOffset();
+    if (index < offset) {
+        return nullptr;
+    }
+    const nCaplink::UserIgnoreListGetAns& listener = sCaplinkManager::getInstance()->mUserIgnoreListGetAns;
+    index -= offset;
+    if (index < listener.getIgnoreUserCount()) {
+        return listener.getIgnoreUserInfo(index);
+    }
+    return nullptr;
+}
+
+inline const nCaplink::cContentInviteUserInfo* uGUICaplinkFriendList::getInvitedListInfo(u32 index) {
+    const u32 offset = getListOffset();
+    if (index < offset) {
+        return nullptr;
+    }
+    const nCaplink::ContentInviteListGetAns& listener = sCaplinkManager::getInstance()->mContentInviteListGetAns;
+    index -= offset;
+    if (index < listener.getContentInviteUserCount()) {
+        return listener.getContentInviteUserInfo(index);
+    }
+    return nullptr;
+}
+
+inline u32 uGUICaplinkFriendList::getListOffset() {
+    return mMain.mPage.getNum() * 8;
+}
+
+inline const sCaplinkManager::cFriendRecvData* uGUICaplinkFriendList::getReceiveListInfo(u32 index) {
+    if (index < sCaplinkManager::getInstance()->getFriendRecvNum() && index < sCaplinkManager::CAPLINK_FRIEND_RECV_MAX) {
+        return sCaplinkManager::getInstance()->getFriendRecvData(index);
+    }
+    return nullptr;
+}
+
+inline const nCaplink::cFriendEntryInfo* uGUICaplinkFriendList::getRequestListInfo(u32 index) {
+    const u32 offset = getListOffset();
+    if (index < offset) {
+        return nullptr;
+    }
+    const nCaplink::FriendEntrySendListGetAns& listener = sCaplinkManager::getInstance()->mFriendEntrySendListGetAns;
+    index -= offset;
+    if (index < listener.getFriendEntryCount()) {
+        return listener.getFriendEntryInfo(index);
+    }
+    return nullptr;
+}
+
+inline u32 uGUICaplinkFriendList::getTopFlow() {
+    static const u32 top_flow_id[] = {
+        FLOW_NONE,
+        FLOW_FRIEND,
+        FLOW_REQUEST,
+        FLOW_RECEIVE,
+        FLOW_IGNORE,
+        FLOW_INVITED,
+        FLOW_SEARCH,
+        FLOW_END,
+    };
+    for (u32 i = 1; i < 8; i++) {
+        if (top_flow_id[i - 1] <= mFlowId && mFlowId < top_flow_id[i]) {
+            return top_flow_id[i - 1];
+        }
+    }
+    return FLOW_END;
+}
+
+inline void uGUICaplinkFriendList::initPage(u32 num_par_page, bool isReset) {
+    const u32 page_max = cGUIUtility::CalcPageNum(mIndexList.length(), num_par_page);
+    mMain.mPage.setMax(page_max);
+    if (isReset) {
+        mMain.mPage.setNum(0);
+    }
+    if (mpPageCtrl != nullptr) {
+        const bool is_plural = page_max > 1;
+        mpPageCtrl->setFocus(is_plural);
+        if (page_max != 0) {
+            mpPageCtrl->resetItemNum(page_max, nullptr, mMain.mPage.getNum());
+        }
+    }
+}
+
+inline void uGUICaplinkFriendList::setTopFlow(bool isInit) {
+    setFlowId(getTopFlow(), isInit);
+}
+
+inline uGUICaplinkFriendList::cIndex::cIndex(u32 index) : mSortDate(0), mIndex(static_cast<u16>(index)), mSortAttr(0), mSortTag(0), mName() {
+}
+
+inline void* uGUICaplinkFriendList::cIndex::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUICaplinkFriendList::cIndex::DTI)->memAlloc(sz, align, ::uGUICaplinkFriendList::cIndex::DTI.::MtDTI::getID());
+}
+
+inline uGUICaplinkFriendList::stListItem::stListItem() : mpInstNull(nullptr), mpInstNullPointer(nullptr), mpInstAnim(nullptr), mpInstAnimNew(nullptr), mpObjMsgName(nullptr), mpObjMsgPass(nullptr), mpObjMsgContentName(nullptr), mpObjMsgDate(nullptr), mpObjPolyMouseCollision(nullptr) {
+}
+
 inline MtAllocator* uGUICaplinkFriendList::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUICaplinkFriendList::DTI);
 }

@@ -143,6 +143,14 @@ inline cStageCtrl::Area::Area() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline u32 cStageCtrl::getAreaNum() const {
+    return mAreaArray.length();
+}
+
+inline void* cStageCtrl::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cStageCtrl::DTI)->memAlloc(sz, align, ::cStageCtrl::DTI.getID());
+}
+
 inline void cStageCtrl::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cStageCtrl::DTI)->memFree(p_addr);
 }

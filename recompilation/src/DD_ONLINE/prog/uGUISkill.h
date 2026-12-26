@@ -1021,7 +1021,31 @@ inline void* uGUISkill::cListInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline uGUISkill::stHeader::stHeader() {
+inline uGUISkill::cListInfo::cListInfo() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
+    this->mIconId = 0xFFFF;
+    this->mIsNext = false;
+    this->mListIndex = 0;
+    this->mIsEnableJp = false;
+    this->mIsEnableLv = false;
+    this->mIsGetSpecial = false;
+    this->mIndexNext = 0;
+    this->mIndex = 0;
+    this->mSlot = 0;
+    this->mLv = 0;
+    this->mJobId = 0;
+    this->mCategory = 0;
+    this->mPosX = 0;
+    this->mPosY = 0;
+    this->mLvUpJobLv = 0;
+    this->mMsgExpIndex = 0;
+    this->mCost = 0;
+    this->mSortNo = 0;
+    this->mId = 0;
+    this->mLvUpPoint = 0;
+    this->mIsUseEnable = true;
+    this->mIsMaxLv = false;
+    this->mIsPPRelease = false;
+    this->mIsPPMode = false;
 }
 
 inline uGUISkill::stProf::stProf() {
@@ -1029,12 +1053,6 @@ inline uGUISkill::stProf::stProf() {
 
 inline void* uGUISkill::cListItem::operator new(size_t sz, void* p_addr) {
     return p_addr;
-}
-
-inline uGUISkill::stListMsg::stListMsg() {
-}
-
-inline uGUISkill::stLvUpButton::stLvUpButton() {
 }
 
 inline uGUISkill::stSubSet::stSubSet() {
@@ -1091,14 +1109,110 @@ inline uGUISkill::cJobData::cJobData() {
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../XFramework/cGUIInstance.h"
 #include "../../XFramework/cGUIObject.h"
+#include "sContextManager.h"
 #include "uUIMockUp.h"
+
+inline void uGUISkill::clearRequest(u32 flag) {
+    mRequestFlag &= ~(1u << flag);
+}
 
 inline MtAllocator* uGUISkill::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUISkill::DTI);
 }
 
+inline u32 uGUISkill::getChangeJobId() {
+    cListInfo* pInfo = getListInfo();
+    return pInfo != nullptr ? pInfo->mJobId : 0;
+}
+
+inline MT_CTSTR uGUISkill::getCmnMsg(u32 index) {
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), index);
+}
+
+inline const cContextInstHm* uGUISkill::getContext() {
+    if (mPawnId != 0) {
+        return sContextManager::getInstance()->getMyPawnContext(mPawnId, 0);
+    }
+    return sContextManager::getInstance()->getContextMyPlayer();
+}
+
+inline uGUISkill::cListInfo* uGUISkill::getListInfo(u32 index) {
+    return static_cast<cListInfo*>(mList.mListCtrl.getInfo(index));
+}
+
+inline uGUISkill::cListInfo* uGUISkill::getListInfo() {
+    return getListInfo(mList.mListCtrl.getListPos());
+}
+
+inline MT_CTSTR uGUISkill::getMsg(u32 index) {
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, index);
+}
+
 inline void* uGUISkill::operator new(size_t sz, u32 align) {
     return uGUISkill::getAllocator()->memAlloc(sz, align, uGUISkill::DTI.getID());
+}
+
+inline void uGUISkill::requestNext() {
+    clearRequest(mRequestFlagNow);
+    requestServer(mFlowIdNext);
+}
+
+inline void uGUISkill::setInputEvent(u32 eventId) {
+    uGUIBase::setInputEvent(eventId);
+}
+
+inline uGUISkill::cListItem::cListItem() : mpInstNull(nullptr), mpInstAnimGauge(nullptr), mpObjMsgXp(nullptr), mpObjMsgXpVal(nullptr), mpObjTexGauge(nullptr), mMsg(), mButton() {
+}
+
+inline MtAllocator* uGUISkill::cListItem::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUISkill::cListItem::DTI);
+}
+
+inline void* uGUISkill::cListItem::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uGUISkill::cListItem::DTI.getID());
+}
+
+inline uGUISkill::stCheck::stCheck() : mpInstAnim(nullptr), mpObjMsg(nullptr) {
+}
+
+inline uGUISkill::stGuide::stGuide() : mpInstAnim(nullptr), mpObjMsgGuide(nullptr), mpObjMsgBtnL(nullptr), mpObjMsgBtnR(nullptr) {
+}
+
+inline uGUISkill::stHeader::stHeader() : mpInstAnim(nullptr), mpObjMsg00(nullptr), mpObjMsg01(nullptr), mpObjMsg02(nullptr), mpObjMsg03(nullptr) {
+    // unproven
+}
+
+inline uGUISkill::stListMsg::stListMsg() {
+    mpInstAnim = nullptr;
+    mpObjMsgName = nullptr;
+    mpObjMsgNext = nullptr;
+    mpObjMsgLv = nullptr;
+    mpObjMsgLvVal = nullptr;
+    mpObjMsgNeedLv = nullptr;
+    mpObjMsgJp = nullptr;
+    mpObjMsgJpVal = nullptr;
+    mpObjMsgPP = nullptr;
+    mpObjMsgPPVal = nullptr;
+    mpObjMsgPointMode = nullptr;
+    mpObjMsgCost = nullptr;
+    mpObjMsgCostVal = nullptr;
+    mpObjMsgPreset = nullptr;
+    mpObjCARBase = nullptr;
+    mpObjNullPointer = nullptr;
+    mpObjTexCostIcon = nullptr;
+    mpObjTexArrow = nullptr;
+    mpObjPolyMouseCollision = nullptr;
+}
+
+inline uGUISkill::stLvUpButton::stLvUpButton() {
+    mpInstAnim = nullptr;
+    mpColorAdjust = nullptr;
+    mpObjTexFocus = nullptr;
+    mpObjPolyMouseCollision = nullptr;
+    mpObjPointerPos = nullptr;
+}
+
+inline uGUISkill::stSetItem::stSetItem() : mpInstNull(nullptr), mpInfo(nullptr), mPointerPos(MtVector2::Zero) {
 }
 
 inline void uGUISkill::operator delete(void* p_addr) {
@@ -1131,6 +1245,20 @@ inline void uGUISkill::updateMockUp() {
         }
         this->::uGUIBase::setInstanceVisible(static_cast<cGUIInstance*>(this->mTop.mpInstAnimLoad), true);
     }
+}
+
+inline void uGUISkill::adjustSkillTab() {
+    if (this->mpTabCtrl != nullptr) {
+        if (static_cast<unsigned int>(this->mpTabCtrl->::cControl::mCurrentPos) <= 2) {
+            this->mTop.mTab.::uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(this->mpTabCtrl->::cControl::mCurrentPos), true, true);
+        }
+    } else {
+        this->mTop.mTab.::uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+    }
+}
+
+inline void* uGUISkill::cListInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUISkill::cListInfo::DTI)->memAlloc(sz, align, ::uGUISkill::cListInfo::DTI.::MtDTI::getID());
 }
 
 inline void uGUISkill::cListInfo::operator delete(void* p_addr) {

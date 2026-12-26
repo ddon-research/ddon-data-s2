@@ -142,6 +142,13 @@ inline nCaplink::FriendTagContentListGetReqCtx::FriendTagContentListGetReqCtx() 
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+__attribute__((used)) inline void nCaplink::FriendTagContentListGetAns::init() {
+    nCaplink::ContextListener::init();
+    mContentTagInfoTbl.setAutoDelete(true);
+    mContentTagInfoTbl.deleteAll(true);
+    mTotal = 0;
+}
+
 inline void nCaplink::FriendTagContentListGetReqCtx::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCaplink::FriendTagContentListGetReqCtx::DTI)->memFree(p_addr);
 }

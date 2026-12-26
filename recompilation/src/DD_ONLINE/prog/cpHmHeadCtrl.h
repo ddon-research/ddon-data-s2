@@ -167,6 +167,23 @@ inline cpHmHeadCtrl::cActParam::cActParam() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void cpHmHeadCtrl::cActParam::init(const MtHermiteCurve& Curve, s32 targetIndex, u32 nextIndex, f32 moveTime, f32 waitTime) {
+    mCurve = Curve;
+    mTargetIndex = targetIndex;
+    mNextActIndex = nextIndex;
+    mMoveTime = moveTime;
+    mWaitTime = waitTime;
+}
+
+inline cpHmHeadCtrl::cActParam& cpHmHeadCtrl::cActParam::operator=(const cpHmHeadCtrl::cActParam& src) {
+    mCurve = src.mCurve;
+    mTargetIndex = src.mTargetIndex;
+    mNextActIndex = src.mNextActIndex;
+    mMoveTime = src.mMoveTime;
+    mWaitTime = src.mWaitTime;
+    return *this;
+}
+
 inline MtAllocator* cpHmHeadCtrl::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpHmHeadCtrl::DTI);
 }

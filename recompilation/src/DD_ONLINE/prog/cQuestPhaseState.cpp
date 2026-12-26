@@ -312,7 +312,6 @@ bool cQuestPhaseState::isDivideSuccess(cQuestPhaseState* pState) {
 }
 
 bool cQuestPhaseState::isDivideProcess(cQuestPhaseState* pState) {
-    // Approximate from the ELF
     if (pState != nullptr) {
         u32 t0 = pState->getType();
         if (t0 == 2) {
@@ -451,7 +450,7 @@ cQuestPhaseState::cQuestPhaseState() {
 cQuestPhaseState::~cQuestPhaseState() {
 }
 
-__attribute__((weak)) void cQuestPhaseState::createProperty(MtPropertyList& s) {
+void cQuestPhaseState::createProperty(MtPropertyList& s) {
 }
 
 inline cQuestPhaseState::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

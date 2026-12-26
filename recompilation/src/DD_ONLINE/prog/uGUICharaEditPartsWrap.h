@@ -1036,6 +1036,10 @@ inline uGUICharaEditPartsWrap::cDupliObjectBase::cDupliObjectBase() {
     this->mUID = -1;
 }
 
+inline bool uGUICharaEditPartsWrap::cDupliObjectBase::isEnableUID() {
+    return this->mUID == -1;
+}
+
 inline void* uGUICharaEditPartsWrap::cPartsBase::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -1113,6 +1117,10 @@ inline void* uGUICharaEditPartsWrap::cReferenceUIRadioButtonExt::operator new(si
     return p_addr;
 }
 
+inline bool uGUICharaEditPartsWrap::cReferenceUIRadioButtonExt::isSelectForbit() const {
+    return this->mIsSelectForbit;
+}
+
 inline void* uGUICharaEditPartsWrap::cPartsMyName::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -1121,9 +1129,90 @@ inline void* uGUICharaEditPartsWrap::cPartsHList::operator new(size_t sz, void* 
     return p_addr;
 }
 
+inline uGUICharaEditPartsWrap::cPartsHList::cPartsHList() {
+    this->mpInstance = nullptr;
+}
+
+inline uGUICharaEditPartsWrap::cPartsHList::~cPartsHList() {
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+template <typename T>
+T* uGUICharaEditPartsWrap::cPartsBase::addParts(T* p) {
+    mChildArray.add(p);
+    return p;
+}
+
+inline MtAllocator* uGUICharaEditPartsWrap::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUICharaEditPartsWrap::DTI);
+}
+
+inline void* uGUICharaEditPartsWrap::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uGUICharaEditPartsWrap::DTI.getID());
+}
+
+inline uGUICharaEditPartsWrap::uGUICharaEditPartsWrap() : uGUIBase(1u, false) {
+}
+
+inline void uGUICharaEditPartsWrap::cPartsBase::callChildInputParts(u32 childNo, bool isOpenPartsCheck) {
+    cPartsBase* pParts = mChildArray[childNo];
+    if (pParts) {
+        pParts->moveInputParts();
+    }
+}
+
+inline cGUIInstNull* uGUICharaEditPartsWrap::cPartsBase::getOrgInst() {
+    return mpOrgNull;
+}
+
+inline MtAllocator* uGUICharaEditPartsWrap::cPartsDupliBase::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUICharaEditPartsWrap::cPartsDupliBase::DTI);
+}
+
+inline void* uGUICharaEditPartsWrap::cPartsDupliBase::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uGUICharaEditPartsWrap::cPartsDupliBase::DTI.getID());
+}
+
+inline MtAllocator* uGUICharaEditPartsWrap::cPartsHList::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUICharaEditPartsWrap::cPartsHList::DTI);
+}
+
+inline void* uGUICharaEditPartsWrap::cPartsHList::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uGUICharaEditPartsWrap::cPartsHList::DTI.getID());
+}
+
+inline uGUICharaEditPartsWrap::cPartsMask::cPartsMask() {
+    mpInstMask = nullptr;
+    mpTexTop = nullptr;
+    mpTexCenter = nullptr;
+    mpTexBottom = nullptr;
+    mMaskSize = 0;
+    mMoveSize.setPos(0.0f);
+}
+
+inline uGUICharaEditPartsWrap::cPartsPulldown::cPartsPulldown() {
+    mRefPulldown.setUseKey(false);
+    mpCtrlButton = nullptr;
+}
+
+inline uGUICharaEditPartsWrap::cPartsRadioButton::cPartsRadioButton() {
+    mpMsgTitle = nullptr;
+}
+
+inline uGUICharaEditPartsWrap::cReferenceUIRadioButtonExt::cReferenceUIRadioButtonExt() {
+    mIsSelectForbit = false;
+}
+
+inline MtAllocator* uGUICharaEditPartsWrap::cReferenceUIRadioButtonExt::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUICharaEditPartsWrap::cReferenceUIRadioButtonExt::DTI);
+}
+
+inline void* uGUICharaEditPartsWrap::cReferenceUIRadioButtonExt::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uGUICharaEditPartsWrap::cReferenceUIRadioButtonExt::DTI.getID());
+}
 
 inline void uGUICharaEditPartsWrap::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUICharaEditPartsWrap::DTI)->memFree(p_addr);
@@ -1175,6 +1264,19 @@ inline MtAllocator* uGUICharaEditPartsWrap::cPartsImage::cObject::getAllocator()
 
 inline void uGUICharaEditPartsWrap::cPartsImage::cObject::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUICharaEditPartsWrap::cPartsImage::cObject::DTI)->memFree(p_addr);
+}
+
+inline void uGUICharaEditPartsWrap::cPartsDupliBase::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uGUICharaEditPartsWrap::cPartsDupliBase::DTI)->memFree(p_addr);
+}
+
+inline uGUICharaEditPartsWrap::cPartsDupliBase::cPartsDupliBase() {
+    this->mpParentInstance = nullptr;
+    this->mX = 0;
+    this->mY = 0;
+    this->mOffset.x = ::MtVector2::Zero.x;
+    this->mOffset.y = ::MtVector2::Zero.y;
+    this->mArray.::MtArray::mAutoDelete = true;
 }
 
 inline MtAllocator* uGUICharaEditPartsWrap::cPartsColor::getAllocator() {

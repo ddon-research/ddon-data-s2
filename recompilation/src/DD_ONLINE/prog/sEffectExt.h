@@ -1112,16 +1112,289 @@ inline sEffectExt::cEfcCameraQuakeDataSmall::cEfcCameraQuakeDataSmall() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cEfcHandle.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cZoneLayout.h"
+#include "cpEffectProvider.h"
 #include "../../XFramework/rTexture.h"
+#include "sArchiveManager.h"
+#include "uDDOModel.h"
+#include "uEffectExt.h"
 
+#include <string.h>
 inline void cVfxLightInfluence::operator delete[](void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cVfxLightInfluence::DTI)->memFree(p_addr);
 }
 
 inline void* cVfxLightInfluence::operator new[](size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cVfxLightInfluence::DTI)->memAlloc(sz, align, ::cVfxLightInfluence::DTI.::MtDTI::getID());
+}
+
+inline uEffect2DExt* sEffectExt::getEffect2DUnit(cEfcHandle* pHandle, u32 no) {
+    return getEffect2D(pHandle, no);
+}
+
+inline rEffectProvider* sEffectExt::getEpvResourceFromDDOModel(uDDOModel* pModel, u32 type) {
+    rEffectProvider* retEpv = nullptr;
+    cpEffectProvider::EPV_TYPE epvType = static_cast<cpEffectProvider::EPV_TYPE>(type);
+    if (pModel != nullptr) {
+        cpEffectProvider* cpEpv = static_cast<cpEffectProvider*>(pModel->getRootComponent()->find(cpEffectProvider::DTI, true, true));
+        retEpv = cpEpv->getResource(epvType);
+    }
+    return retEpv;
+}
+
+inline MtVector3 sEffectExt::getParentPos(u32 posType, s32 jointNo, uDDOModel* pParent) {
+    if (pParent == nullptr) {
+        return MtVector3::Zero;
+    }
+    MtVector3 pos = pParent->getPos();
+    if (pParent->getParent() != nullptr) {
+        pos = pParent->getWorldPos();
+    }
+    if (posType != rEffectProvider::POS_TYPE_NULL && jointNo >= 0) {
+        uModel::Joint* pJoint = pParent->getJointFromNo(static_cast<u8>(jointNo));
+        if (pJoint != nullptr) {
+            pos = pJoint->getWorldPos();
+        }
+    }
+    return pos;
+}
+
+inline MtQuaternion sEffectExt::getParentQuat(u32 rotType, s32 jointNo, uDDOModel* pParent) {
+    if (pParent == nullptr) {
+        return MtQuaternion::Identity;
+    }
+    MtQuaternion quat = pParent->getQuat();
+    if (pParent->getParent() != nullptr) {
+        quat.setRotationMatrix(pParent->getWorldNullMatrix());
+    }
+    if (rotType != rEffectProvider::ROT_TYPE_NULL && jointNo >= 0) {
+        uModel::Joint* pJoint = pParent->getJointFromNo(static_cast<u8>(jointNo));
+        if (pJoint != nullptr) {
+            MtMatrix wmat = pParent->getWorldMatrix(jointNo);
+            quat.setRotationMatrix(wmat);
+        }
+    }
+    return quat;
+}
+
+inline sEffectExt::cStatusAilmentsTexture* sEffectExt::getStatusAilmentsTextureData(u32 ailments) {
+    return &this->mStatusAilmentsTexture[ailments];
+}
+
+inline rEffectProvider* sEffectExt::getZoneEffectProvider(u32 handle) {
+    u32 num = mZoneEpvArray.length();
+    for (u32 i = 0; i < num; i++) {
+        cZoneEpvStack* p_epv_stack = mZoneEpvArray[i];
+        if (p_epv_stack == nullptr) {
+            continue;
+        }
+        if (p_epv_stack->mHandle == handle) {
+            return p_epv_stack->mpEpv.getResPtr();
+        }
+    }
+    return nullptr;
+}
+
+inline void sEffectExt::removeEffect2D(cEfcHandle* pHandle, u32 endType) {
+    removeEffect2D(pHandle, 0, endType);
+}
+
+inline void sEffectExt::removeEventEffectHandle(cEfcHandle* pHandle) {
+    cEfcHandle* pehBack = nullptr;
+    for (cEfcHandle* t1 = mpEventEffectHandle; t1 != nullptr; t1 = t1->mpNext) {
+        if (t1 == pHandle) {
+            if (pehBack == nullptr) {
+                mpEventEffectHandle = pHandle->mpNext;
+            } else {
+                pehBack->mpNext = pHandle->mpNext;
+            }
+            pHandle->mpNext = nullptr;
+            break;
+        }
+        pehBack = t1;
+    }
+}
+
+inline void sEffectExt::setBoundaryDistance(uEffectExt* target) {
+    rEffectList* pEL = target->getEffectList();
+    if (pEL != nullptr) {
+        rEffectList::EFL_UNIT* pUnit = pEL->getUnitParam();
+        if (pUnit != nullptr) {
+            rEffectList::EFL_PARAM_BOUNDARY* pBoundary = pUnit->getBoundaryParam();
+            if (pBoundary != nullptr) {
+                pBoundary->BoundingDistanceSQ = (pBoundary->BoundingDistanceSQ == 0.0f) ? DDO_EFFECT_EXT_BOUNDARY_DISTANCE * DDO_EFFECT_EXT_BOUNDARY_DISTANCE : pBoundary->BoundingDistanceSQ;
+            }
+        }
+    }
+}
+
+inline void sEffectExt::setEflEffectEPVSetupCustomFlag(u32 SetType, uEffectExt* pDst, u32 customFlag, u32 relationFlag) {
+    switch (SetType) {
+        case rEffectProvider::EFC_SET_TYPE_CONST:
+        case rEffectProvider::EFC_SET_TYPE_STAY:
+        case rEffectProvider::EFC_SET_TYPE_WORLD:
+            pDst->setWorkRateMode((relationFlag & 0x10) != 0);
+            pDst->setFollowSunFlag((customFlag & rEffectProvider::EFC_CUSTOM_FOLLOW_SUN) != 0);
+            pDst->setFollowMoon((customFlag & rEffectProvider::EFC_CUSTOM_FOLLOW_MOON) != 0);
+            break;
+    }
+    pDst->setColorUpdateFlag((customFlag & rEffectProvider::EFC_CUSTOM_COLOR_UPDATE) != 0);
+    pDst->setZoneCheckGeneratorFlag((customFlag & rEffectProvider::EFC_CUSTOM_ZONE_GENERATOR_POS) != 0);
+    pDst->setZoneUnitColorFlag();
+    pDst->setColorUpdateDistCancelFlag((customFlag & rEffectProvider::EFC_CUSTOM_COLOR_UPDATE_DISTANCE_CANCEL) != 0);
+    pDst->setDayNightBlendOffFlag((customFlag & rEffectProvider::EFC_CUSTOM_DAY_OFF) != 0);
+    pDst->setDayNightBlendOffNFlag((customFlag & rEffectProvider::EFC_CUSTOM_NIGHT_OFF) != 0);
+    pDst->setCameraEventOffFlag((customFlag & rEffectProvider::EFC_CUSTOM_CAMERA_EVENT_OFF) != 0);
+}
+
+inline bool sEffectExt::updateEffectHandlePtr(cEfcHandle* * ppHandle) {
+    if (*ppHandle == nullptr) {
+        return false;
+    }
+    if (isInvalidHandle(*ppHandle)) {
+        (*ppHandle)->setOwner(nullptr);
+        *ppHandle = nullptr;
+        return true;
+    }
+    return false;
+}
+
+inline void sEffectExt::updateEffectHandlePtrArray(MtTypedArray<cEfcHandle>* pArray) {
+    u32 i = 0;
+    while (i < pArray->length()) {
+        cEfcHandle* pHandle = pArray->at(i);
+        if (isInvalidHandle(pHandle)) {
+            pHandle->setOwner(nullptr);
+            pArray->erase(i);
+        } else {
+            i++;
+        }
+    }
+}
+
+inline sEffectExt::EfcParam::EfcParam() {
+    mPosition = MtVector3::Zero;
+    mDirection = MtVector3::Zero;
+    mMaterialFlag = 0u;
+    mAxisType = 6u;
+    mOrder = 4u;
+    mScale = MtVector3::One;
+    mExclusionTraits = 0u;
+    mJointNo = -1;
+    mOptionFlag = 0u;
+    mMoveLine = LINE_21;
+    mpParent = nullptr;
+    mCorrectColor.rgba = 0u;
+    mLoopFrame = -1;
+    mMotSync = 0u;
+    mMotSyncLeave = 0u;
+    mMotSyncFreeSpeed = 0u;
+    mMotSyncStartFrame = 0.0f;
+    mMotSyncEndFrame = 0.0f;
+    mMotSyncMotionNo = 0xffffu;
+    mMotSyncBlendIndex = 0xffu;
+    mDispCtrlFlag = 0u;
+}
+
+inline void sEffectExt::EfcParam::setAngle(const MtVector3& angle) {
+    mDirection = angle;
+    mAxisType = 6u;
+    mOptionFlag |= EFC_OPTION_ANGLE_SET;
+}
+
+inline void sEffectExt::EfcParam::setDir(const MtVector3& dir, u32 axisType) {
+    mDirection = dir.normalize();
+    mAxisType = axisType;
+}
+
+inline void sEffectExt::EfcParam::setDispCtrlFlag(u32 set) {
+    mDispCtrlFlag = set;
+}
+
+inline void sEffectExt::EfcParam::setMaterialFlag(u32 flag) {
+    mMaterialFlag = flag;
+}
+
+inline void sEffectExt::EfcParam::setOptionFlag(u32 flag) {
+    mOptionFlag = flag;
+}
+
+inline void sEffectExt::EfcParam::setParent(uDDOModel* pParent, s32 jointNo) {
+    mpParent = pParent;
+    mJointNo = jointNo;
+}
+
+inline void sEffectExt::EfcParam::setPos(const MtVector3& pos) {
+    mPosition = pos;
+}
+
+inline void sEffectExt::EfcParam::setScale(f32 scale) {
+    mScale.x = scale;
+    mScale.y = scale;
+    mScale.z = scale;
+}
+
+inline void sEffectExt::EfcParam::setScale(const MtVector3& scale) {
+    mScale = scale;
+}
+
+inline sEffectExt::cStatusAilmentsTexture::cStatusAilmentsTexture() : mpAlbedoMap(nullptr), mpNormalMap(nullptr), mpSpecularMap(nullptr) {
+}
+
+inline void sEffectExt::cStatusAilmentsTexture::createAlbedoMap(char* defPath) {
+    char path[256] = {};
+    strcat(path, defPath);
+    strcat(path, "_BM");
+    rTexture* tex = static_cast<rTexture*>(sArchiveManager::getInstance()->createRes(rTexture::DTI, path, 1, false));
+    if (tex != nullptr) {
+        setAlbedoMap(tex);
+        tex->release();
+    }
+}
+
+inline void sEffectExt::cStatusAilmentsTexture::createNormalMap(char* defPath) {
+    char path[256] = {};
+    strcat(path, defPath);
+    strcat(path, "_NM");
+    rTexture* tex = static_cast<rTexture*>(sArchiveManager::getInstance()->createRes(rTexture::DTI, path, 1, false));
+    if (tex != nullptr) {
+        setNormalMap(tex);
+        tex->release();
+    }
+}
+
+inline void sEffectExt::cStatusAilmentsTexture::release() {
+    if (mpAlbedoMap != nullptr) {
+        mpAlbedoMap->release();
+        mpAlbedoMap = nullptr;
+    }
+    if (mpNormalMap != nullptr) {
+        mpNormalMap->release();
+        mpNormalMap = nullptr;
+    }
+    if (mpSpecularMap != nullptr) {
+        mpSpecularMap->release();
+        mpSpecularMap = nullptr;
+    }
+}
+
+inline void sEffectExt::cStatusAilmentsTexture::setAlbedoMap(rTexture* tex) {
+    mpAlbedoMap = tex;
+    tex->addRef();
+}
+
+inline void sEffectExt::cStatusAilmentsTexture::setNormalMap(rTexture* tex) {
+    mpNormalMap = tex;
+    tex->addRef();
+}
+
+inline sEffectExt::cZoneEffectUnit::cZoneEffectUnit() : mResourceType(0), mpEffectHandle() {
+}
+
+inline void* sEffectExt::cZoneEffectUnit::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::sEffectExt::cZoneEffectUnit::DTI)->memAlloc(sz, align, ::sEffectExt::cZoneEffectUnit::DTI.::MtDTI::getID());
 }
 
 inline void* cVfxLightInfluence::operator new(size_t sz, u32 align) {

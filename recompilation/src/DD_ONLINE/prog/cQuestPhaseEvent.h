@@ -149,6 +149,9 @@ inline cQuestPhaseEvent::cParam::cParam() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline cQuestPhaseEvent::cParam::cParam(u32 type, u32 idx, u32 value) : mType(type), mIdx(idx), mValue(value) {
+}
+
 inline MtAllocator* cQuestPhaseEvent::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cQuestPhaseEvent::DTI);
 }

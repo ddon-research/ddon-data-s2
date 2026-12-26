@@ -1,7 +1,7 @@
-// One root's hooks, for the test runner's driver and the load/save library's
-// root table alike: how the root is created, loaded, saved and destroyed,
+// One root's hooks, for a program that runs one root and the load/save
+// library's root table alike: how the root is created, loaded, saved and destroyed,
 // and how its file's game path is stored. A unit includes it after `<new>`,
-// `runtime.h` and the root's own header: the hooks name the engine's
+// `host.h` and the root's own header: the hooks name the engine's
 // `MtObject` and `cResource`, and no system header may follow the
 // reconstruction's declarations.
 #pragma once

@@ -265,6 +265,44 @@ inline u32 cEndContentsManager::cEndContentsGroupInfo::getEntryNpcId() const {
 #include "../../MT/MtMemoryAllocator.h"
 #include "cQuestTask.h"
 
+inline bool cEndContentsManager::isFinish() const {
+    return this->mIsClear || this->mIsInterrupt || this->mIsFailed || this->mIsExit;
+}
+
+inline void cEndContentsManager::resetFlag() {
+    mIsClear = false;
+    mIsInterrupt = false;
+    mIsFailed = false;
+    mIsExit = false;
+}
+
+inline void cEndContentsManager::setEndContentsListIndex(s32 index) {
+    mContentsListIndex = index;
+}
+
+inline void cEndContentsManager::setQuestId(u32 id) {
+    mQuestId = id;
+}
+
+inline void cEndContentsManager::setRno0(u8 r0) {
+    mRno0 = r0;
+    mRno1 = 0u;
+}
+
+inline void cEndContentsManager::setScheduleId(u32 id) {
+    mScheduleId = id;
+}
+
+inline cEndContentsManager::cEndContentsGroupInfo::cEndContentsGroupInfo() {
+    // unproven
+}
+
+inline cEndContentsManager::cEndContentsGroupInfo::cEndContentsGroupInfo(s32 GroupNo, s32 NpcId) {
+    // unproven
+    mEndContentsGroupNo = GroupNo;
+    mEntryNpcId = NpcId;
+}
+
 inline MtAllocator* cEndContentsManager::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cEndContentsManager::DTI);
 }

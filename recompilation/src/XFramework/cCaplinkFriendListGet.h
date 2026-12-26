@@ -159,6 +159,54 @@ inline nCaplink::FriendListGetReqCtx::FriendListGetReqCtx() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+#include "cCaplinkDataDef.h"
+
+inline u32 nCaplink::FriendListGetAns::getFriendCount() const {
+    return mFriendInfoTbl.length();
+}
+
+inline nCaplink::cFriendInfo* nCaplink::FriendListGetAns::getFriendInfo(s32 index) const {
+    return static_cast<nCaplink::cFriendInfo*>(mFriendInfoTbl.at(index));
+}
+
+inline u32 nCaplink::FriendListGetAns::getFriendTotal() const {
+    // unproven
+    return mTotal;
+}
+
+__attribute__((used)) inline void nCaplink::FriendListGetAns::init() {
+    nCaplink::ContextListener::init();
+    mFriendInfoTbl.setAutoDelete(true);
+    mFriendInfoTbl.deleteAll(true);
+    mTotal = 0;
+    mLimmit = 0;
+}
+
+inline void nCaplink::FriendListGetAns::setFriendInfoTbl(MtArray& entry_list) {
+    for (u32 i = 0; i < entry_list.length(); i++) {
+        nCaplink::cFriendInfo* info = new (16u) nCaplink::cFriendInfo(*static_cast<nCaplink::cFriendInfo*>(entry_list[i]));
+        if (info != nullptr) {
+            mFriendInfoTbl.add(info);
+        }
+    }
+}
+
+inline void nCaplink::FriendListGetAns::setLimmit(s32 limmit) {
+    mLimmit = limmit;
+}
+
+inline void nCaplink::FriendListGetAns::setTotal(s32 total) {
+    mTotal = total;
+}
+
+inline nCaplink::FriendListGetReqCtx::JsonParser::JsonParser() {
+    // unproven
+}
+
+inline void nCaplink::FriendListGetReqCtx::JsonParser::setParent(nCaplink::FriendListGetReqCtx* parent) {
+    mpParent = parent;
+    mbArray = false;
+}
 
 inline void nCaplink::FriendListGetReqCtx::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCaplink::FriendListGetReqCtx::DTI)->memFree(p_addr);

@@ -43,10 +43,6 @@ void cScenarioData::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mIndex", &mIndex, 1u, 0u);
 }
 
-inline cScenarioData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cScenarioData::MyDTI cScenarioData::DTI("cScenarioData", &::MtObject::DTI, 40ul, 0u, 0u);
-
 MtObject* cScenarioData::MyDTI::newInstance() const {
     return new (16u) cScenarioData;
 }
@@ -56,7 +52,6 @@ const MtDTI& rScenario::getDTI() const {
 }
 
 rScenario::~rScenario() {
-    // Approximate from the ELF
     if (mArray.mLength != 0) {
         u32 v0_0 = mArray.mLength;
         unsigned int i0_3 = 0;
@@ -113,7 +108,6 @@ bool rScenario::save(MtStream& out) {
 }
 
 void rScenario::clear() {
-    // Approximate from the ELF
     if (mArray.mLength != 0) {
         u32 v0_0 = mArray.mLength;
         unsigned int i0_3 = 0;
@@ -141,10 +135,6 @@ void rScenario::clear() {
     mArray.mLength = 0;
 }
 
-inline rScenario::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rScenario::MyDTI rScenario::DTI("rScenario", &::cResource::DTI, 144ul, 0u, 0u);
-
 MT_CTSTR rScenario::mSubExt[4] = {
     "sce",
     "door",
@@ -155,4 +145,12 @@ MT_CTSTR rScenario::mSubExt[4] = {
 MtObject* rScenario::MyDTI::newInstance() const {
     return new (16u) rScenario;
 }
+
+inline rScenario::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rScenario::MyDTI rScenario::DTI("rScenario", &::cResource::DTI, 144ul, 0u, 0u);
+
+inline cScenarioData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cScenarioData::MyDTI cScenarioData::DTI("cScenarioData", &::MtObject::DTI, 40ul, 0u, 0u);
 

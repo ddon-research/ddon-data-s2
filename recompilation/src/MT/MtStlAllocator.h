@@ -24,3 +24,7 @@ public:
     pointer allocate(size_type num);
     void deallocate(pointer block, size_type);
 };
+
+template <typename Type>
+inline MtStlAllocator<Type>::MtStlAllocator() {
+}

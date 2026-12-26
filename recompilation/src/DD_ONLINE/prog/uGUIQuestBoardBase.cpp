@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIQuestBoardBase.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -15,6 +16,9 @@
 #include "../../XFramework/cGUIObject.h"
 #include "cGUIUtility.h"
 #include "../../XFramework/cResource.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -32,8 +36,12 @@ const MtDTI& uGUIQuestBoardBase::getDTI() const {
     return uGUIQuestBoardBase::DTI;
 }
 
-__attribute__((noinline)) uGUIQuestBoardBase::~uGUIQuestBoardBase() {
-    // Approximate from the ELF
+uGUIQuestBoardBase::uGUIQuestBoardBase(u32 initFlags) : uGUIBase(initFlags | 1u, false), mpGUIRes(nullptr), mpGMDQuest(nullptr), mpInstNull(nullptr), mVar() {
+    setEndType(ENDTYPE_EXIT);
+    setArcTag(rArchiveListArray::convTagId("uGUIQuestBoard"), 0u, false);
+}
+
+uGUIQuestBoardBase::~uGUIQuestBoardBase() {
     if (mpGMDQuest != nullptr) {
         mpGMDQuest->release();
         mpGMDQuest = nullptr;
@@ -72,9 +80,13 @@ void uGUIQuestBoardBase::updateExit() {
     end();
 }
 
-__attribute__((weak)) void uGUIQuestBoardBase::clearItem() {
-    DDON_STUB("uGUIQuestBoardBase::clearItem")
-    /* stub */
+void uGUIQuestBoardBase::clearItem() {
+    for (u32 i = 0; i < 9; i++) {
+        hideHeader(&mList.mHeader[i]);
+    }
+    for (u32 i = 0; i < 18; i++) {
+        hideItem(&mList.mList[i]);
+    }
 }
 
 void uGUIQuestBoardBase::hideHeader(uGUIBase::cScrollListItemBase* pItemBase) {
@@ -113,9 +125,15 @@ void uGUIQuestBoardBase::hideListItem(uGUIBase::cScrollListItemBase* pItemBase) 
     }
 }
 
-__attribute__((weak)) void uGUIQuestBoardBase::setupQuestOrderNum() {
-    DDON_STUB("uGUIQuestBoardBase::setupQuestOrderNum")
-    /* stub */
+void uGUIQuestBoardBase::setupQuestOrderNum() {
+    const u32 now_num = sQuestManagerExt::getInstance()->getQuestOrderNowNum();
+    const u32 max_num = sQuestManagerExt::getInstance()->getQuestOrderMaxNum();
+    const bool isMax = now_num >= max_num;
+    const bool isCharge = sGame::getInstance()->isChargeEffect(nGpCourse::GP_COURSE_EFFECT_QUEST_ORDER_LIST_EXTEND);
+    const MtColor color = isMax ? sGUIExt::FONT_COLOR_ERROR : isCharge ? sGUIExt::FONT_COLOR_CHARGE_COURSE : mMain.mMaxDefColor;
+    
+    mTempStr.format("%d/%d", now_num, max_num);
+    setObjectMessageColor(mMain.mpObjMsgOrderVal, mTempStr.ptr(), color, 0u, false);
 }
 
 u32 uGUIQuestBoardBase::evCtrlClose(cControl::Message* msg) {
@@ -127,14 +145,15 @@ inline uGUIQuestBoardBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 
 uGUIQuestBoardBase::MyDTI uGUIQuestBoardBase::DTI("uGUIQuestBoardBase", &::uGUIBase::DTI, 8064ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIQuestBoardBase::MyDTI::newInstance() const {
-    DDON_STUB("uGUIQuestBoardBase::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIQuestBoardBase::MyDTI::newInstance() const {
+    return new (16u) uGUIQuestBoardBase(0u);
 }
 
-uGUIQuestBoardBase::stList::stList() {
-    DDON_STUB("uGUIQuestBoardBase::stList::stList")
-    /* stub */
+uGUIQuestBoardBase::stList::stList() : mpObjPolyMaskTop(nullptr), mpObjPolyMaskCenter(nullptr), mpObjPolyMaskBottom(nullptr) {
+    mItemBasePos = 0.0f;
+    mCursorBasePos = 0.0f;
+    mHeaderBasePos = 0.0f;
+    mHeaderBaseBasePos = 0.0f;
 }
 
 const MtDTI& uGUIQuestBoardBase::cListHeader::getDTI() const {

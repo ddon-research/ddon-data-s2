@@ -107,3 +107,41 @@ namespace nDDOMath {
     template <typename T> T clampValue(T src, T min, T max);
 
 }  // namespace nDDOMath
+
+// Included after the classes: the generic bodies below need these complete.
+#include "../../MT/MtMath.h"
+
+template <typename T>
+T nDDOMath::Sq(T value) {
+    return value * value;
+}
+
+template <typename T>
+T nDDOMath::clampValue(T src, T min, T max) {
+    src = (min > src) ? min : src;
+    return (max < src) ? max : src;
+}
+
+inline bool nDDOMath::calcRotateVectorYX(MtMatrix& mat, const MtVector3& DirY, const MtVector3& UpX) {
+    return calcRotateVectorYX(mat, DirY, UpX, MtVector3::Zero, MtVector3::Zero);
+}
+
+inline bool nDDOMath::calcRotateVectorYXPos(MtMatrix& mat, const MtVector3& DirY, const MtVector3& UpX, const MtVector3& Pos) {
+    return calcRotateVectorYX(mat, DirY, UpX, MtVector3::Zero, Pos);
+}
+
+inline bool nDDOMath::calcRotateVectorYZ(MtMatrix& mat, const MtVector3& DirY, const MtVector3& UpZ) {
+    return calcRotateVectorYZ(mat, DirY, UpZ, MtVector3::Zero, MtVector3::Zero);
+}
+
+inline bool nDDOMath::calcRotateVectorYZPos(MtMatrix& mat, const MtVector3& DirY, const MtVector3& UpZ, const MtVector3& Pos) {
+    return calcRotateVectorYZ(mat, DirY, UpZ, MtVector3::Zero, Pos);
+}
+
+inline bool nDDOMath::calcRotateVectorZY(MtMatrix& mat, const MtVector3& DirZ, const MtVector3& UpY) {
+    return calcRotateVectorZY(mat, DirZ, UpY, MtVector3::Zero, MtVector3::Zero);
+}
+
+inline const MtQuaternion nDDOMath::getQuatAngleY(f32 AngleY) {
+    return calcQuaternionFromRotationY(AngleY);
+}

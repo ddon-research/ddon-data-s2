@@ -42,7 +42,7 @@ void cpJointOrder::setOwner(MtObject* pOwner) {
     mpModel = static_cast<uModel*>(pOwner);
 }
 
-__attribute__((weak)) void cpJointOrder::setupComponentPtr() {
+void cpJointOrder::setupComponentPtr() {
 }
 
 void cpJointOrder::setResource(rJointOrder* pRes) {

@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <float.h>
 #include <math.h>
 #include <ymath.h>
 #include "uFullbodyIKHuman2.h"
@@ -26,7 +27,7 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) void uFullbodyIKHuman2::usage() {
+void uFullbodyIKHuman2::usage() {
 }
 
 const MtDTI& uFullbodyIKHuman2::getDTI() const {
@@ -47,9 +48,22 @@ __attribute__((weak)) void uFullbodyIKHuman2::init(uModel* pModel, rFullbodyIKHu
     /* stub */
 }
 
-__attribute__((weak)) void uFullbodyIKHuman2::assignJoint(u32 jnt_no, uFullbodyIKHuman2::FBIK_JOINT fbik_joint) {
-    DDON_STUB("uFullbodyIKHuman2::assignJoint")
-    /* stub */
+void uFullbodyIKHuman2::assignJoint(u32 jnt_no, uFullbodyIKHuman2::FBIK_JOINT fbik_joint) {
+    if (mpTargetModel == nullptr) {
+        return;
+    }
+    uModel::Joint* pJnt = mpTargetModel->getJointFromNo(jnt_no);
+    if (pJnt != nullptr) {
+        u32 jnt_idx = mpTargetModel->getJointIndexFromNo(pJnt->mNo);
+        u32 fbik_jnt_idx = getFBIKJointIndexFromNo(fbik_joint);
+        if (jnt_idx != 255) {
+            mNode[fbik_jnt_idx].mJntNo = jnt_no;
+            mNode[fbik_jnt_idx].mAssigned = true;
+            mCnsFBIKMatrix[fbik_jnt_idx].set(mpTargetModel, jnt_no, this, fbik_joint, 1000);
+            mCnsFBIKMatrix[fbik_jnt_idx].mEnable = false;
+            mCnsFBIKMatrix[fbik_jnt_idx].setPri(mPri);
+        }
+    }
 }
 
 void uFullbodyIKHuman2::setTargetModel(uModel* pModel) {
@@ -82,15 +96,22 @@ void uFullbodyIKHuman2::move() {
     updateFullbodyIK();
 }
 
-__attribute__((weak)) void uFullbodyIKHuman2::moveAfter() {
+void uFullbodyIKHuman2::moveAfter() {
 }
 
-__attribute__((weak)) void uFullbodyIKHuman2::kill() {
-    DDON_STUB("uFullbodyIKHuman2::kill")
-    /* stub */
+void uFullbodyIKHuman2::kill() {
+    for (u32 i = 0; i < 27; ++i) {
+        mCnsFBIKMatrix[i].remove();
+    }
+    if ((mUnitAttr & UATTR_FIX) != 0) {
+        return;
+    }
+    if (mBeFlag == BEFLAG_PRE_MOVE || mBeFlag == BEFLAG_MOVE) {
+        mBeFlag = BEFLAG_PRE_DELETE;
+    }
 }
 
-__attribute__((weak)) void uFullbodyIKHuman2::draw(cDraw* pDraw) {
+void uFullbodyIKHuman2::draw(cDraw* pDraw) {
 }
 
 void uFullbodyIKHuman2::createProperty(MtPropertyList& s) {
@@ -143,8 +164,7 @@ MtUI* uFullbodyIKHuman2::createUI(MtProperty& prop) {
     return this->uModel::createUI(prop);
 }
 
-__attribute__((weak)) void uFullbodyIKHuman2::updateFullbodyIK() {
-    // Approximate from the ELF
+void uFullbodyIKHuman2::updateFullbodyIK() {
     if (mpTargetModel == nullptr) {
         return;
     }
@@ -256,98 +276,124 @@ void uFullbodyIKHuman2::updateTargetModel(bool Update) {
     mCnsFBIKMatrix[26].mEnable = false;
 }
 
-__attribute__((weak)) uFullbodyIKHuman2::FBIK_JOINT uFullbodyIKHuman2::getFBIKJointNoFromIndex(uFullbodyIKHuman2::FBIK_JOINT_IDX FBIKJntIdx) {
-    FBIK_JOINT JntNo = JT_NULL;
+uFullbodyIKHuman2::FBIK_JOINT uFullbodyIKHuman2::getFBIKJointNoFromIndex(uFullbodyIKHuman2::FBIK_JOINT_IDX FBIKJntIdx) {
     switch (FBIKJntIdx) {
-    case IDX_CENTER:
-        JntNo = JT_CENTER;
-        break;
-    case IDX_RIGHT_SHOULDER:
-        JntNo = JT_RIGHT_SHOULDER;
-        break;
-    case IDX_RIGHT_ELBOW:
-        JntNo = JT_RIGHT_ELBOW;
-        break;
-    case IDX_RIGHT_HAND:
-        JntNo = JT_RIGHT_HAND;
-        break;
-    case IDX_LEFT_SHOULDER:
-        JntNo = JT_LEFT_SHOULDER;
-        break;
-    case IDX_LEFT_ELBOW:
-        JntNo = JT_LEFT_ELBOW;
-        break;
-    case IDX_LEFT_HAND:
-        JntNo = JT_LEFT_HAND;
-        break;
-    case IDX_RIGHT_THIGH:
-        JntNo = JT_RIGHT_THIGH;
-        break;
-    case IDX_RIGHT_KNEE:
-        JntNo = JT_RIGHT_KNEE;
-        break;
-    case IDX_RIGHT_FOOT:
-        JntNo = JT_RIGHT_FOOT;
-        break;
-    case IDX_LEFT_THIGH:
-        JntNo = JT_LEFT_THIGH;
-        break;
-    case IDX_LEFT_KNEE:
-        JntNo = JT_LEFT_KNEE;
-        break;
-    case IDX_LEFT_FOOT:
-        JntNo = JT_LEFT_FOOT;
-        break;
-    case IDX_HEAD:
-        JntNo = JT_HEAD;
-        break;
-    case IDX_NECK:
-        JntNo = JT_NECK;
-        break;
-    case IDX_RIGHT_COLLAR:
-        JntNo = JT_RIGHT_COLLAR;
-        break;
-    case IDX_LEFT_COLLAR:
-        JntNo = JT_LEFT_COLLAR;
-        break;
-    case IDX_SPINE0:
-        JntNo = JT_SPINE0;
-        break;
-    case IDX_SPINE1:
-        JntNo = JT_SPINE1;
-        break;
-    case IDX_SPINE2:
-        JntNo = JT_SPINE2;
-        break;
-    case IDX_SPINE3:
-        JntNo = JT_SPINE3;
-        break;
-    case IDX_SPINE4:
-        JntNo = JT_SPINE4;
-        break;
-    case IDX_UPPER_BODY:
-        JntNo = JT_UPPER_BODY;
-        break;
-    case IDX_LOWER_BODY:
-        JntNo = JT_LOWER_BODY;
-        break;
-    case IDX_CHEST:
-        JntNo = JT_CHEST;
-        break;
-    case IDX_LOOK_AT:
-        JntNo = JT_LOOK_AT;
-        break;
-    case IDX_NULL:
-        JntNo = JT_NULL;
-        break;
-    default:
-        break;
+        case IDX_CENTER:
+        {
+            return JT_CENTER;
+        }
+        case IDX_RIGHT_SHOULDER:
+        {
+            return JT_RIGHT_SHOULDER;
+        }
+        case IDX_RIGHT_ELBOW:
+        {
+            return JT_RIGHT_ELBOW;
+        }
+        case IDX_RIGHT_HAND:
+        {
+            return JT_RIGHT_HAND;
+        }
+        case IDX_LEFT_SHOULDER:
+        {
+            return JT_LEFT_SHOULDER;
+        }
+        case IDX_LEFT_ELBOW:
+        {
+            return JT_LEFT_ELBOW;
+        }
+        case IDX_LEFT_HAND:
+        {
+            return JT_LEFT_HAND;
+        }
+        case IDX_RIGHT_THIGH:
+        {
+            return JT_RIGHT_THIGH;
+        }
+        case IDX_RIGHT_KNEE:
+        {
+            return JT_RIGHT_KNEE;
+        }
+        case IDX_RIGHT_FOOT:
+        {
+            return JT_RIGHT_FOOT;
+        }
+        case IDX_LEFT_THIGH:
+        {
+            return JT_LEFT_THIGH;
+        }
+        case IDX_LEFT_KNEE:
+        {
+            return JT_LEFT_KNEE;
+        }
+        case IDX_LEFT_FOOT:
+        {
+            return JT_LEFT_FOOT;
+        }
+        case IDX_HEAD:
+        {
+            return JT_HEAD;
+        }
+        case IDX_NECK:
+        {
+            return JT_NECK;
+        }
+        case IDX_RIGHT_COLLAR:
+        {
+            return JT_RIGHT_COLLAR;
+        }
+        case IDX_LEFT_COLLAR:
+        {
+            return JT_LEFT_COLLAR;
+        }
+        case IDX_SPINE0:
+        {
+            return JT_SPINE0;
+        }
+        case IDX_SPINE1:
+        {
+            return JT_SPINE1;
+        }
+        case IDX_SPINE2:
+        {
+            return JT_SPINE2;
+        }
+        case IDX_SPINE3:
+        {
+            return JT_SPINE3;
+        }
+        case IDX_SPINE4:
+        {
+            return JT_SPINE4;
+        }
+        case IDX_UPPER_BODY:
+        {
+            return JT_UPPER_BODY;
+        }
+        case IDX_LOWER_BODY:
+        {
+            return JT_LOWER_BODY;
+        }
+        case IDX_CHEST:
+        {
+            return JT_CHEST;
+        }
+        case IDX_LOOK_AT:
+        {
+            return JT_LOOK_AT;
+        }
+        case IDX_NULL:
+        {
+            return JT_NULL;
+        }
+        default:
+        {
+            return JT_NULL;
+        }
     }
-    return JntNo;
 }
 
 uFullbodyIKHuman2::Node* uFullbodyIKHuman2::getNode(uFullbodyIKHuman2::FBIK_JOINT JointNo) {
-    // Approximate from the ELF
     if (static_cast<int>(JointNo) <= 254) {
         if (static_cast<int>(JointNo) <= 9) {
             switch (JointNo) {
@@ -503,9 +549,12 @@ uFullbodyIKHuman2::Node* uFullbodyIKHuman2::getNode(uFullbodyIKHuman2::FBIK_JOIN
     }
 }
 
-__attribute__((weak)) void uFullbodyIKHuman2::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    DDON_STUB("uFullbodyIKHuman2::applyWorldOffset")
-    /* stub */
+void uFullbodyIKHuman2::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    mPos += offset;
+    mWmat.m[3] += MtVector4(offset, 0.0f);
+    for (u32 i = 0; i < 27u; i++) {
+        mNode[i].mEff.m[3] += MtVector4(offset, 0.0f);
+    }
 }
 
 __attribute__((weak)) void uFullbodyIKHuman2::prepare() {
@@ -537,21 +586,21 @@ u32 uFullbodyIKHuman2::getAssignedJointNum() {
     return 24;
 }
 
-__attribute__((weak)) void uFullbodyIKHuman2::setAssignedJointNum(u32 n) {
+void uFullbodyIKHuman2::setAssignedJointNum(u32 n) {
 }
 
 uFullbodyIKHuman2::Node* uFullbodyIKHuman2::getAssignedJoint(u32 idx) {
     return &mNode[idx];
 }
 
-__attribute__((weak)) void uFullbodyIKHuman2::setAssignedJoint(uFullbodyIKHuman2::Node* node, u32 idx) {
+void uFullbodyIKHuman2::setAssignedJoint(uFullbodyIKHuman2::Node* node, u32 idx) {
 }
 
 u32 uFullbodyIKHuman2::getEffectorJointNum() {
     return 6;
 }
 
-__attribute__((weak)) void uFullbodyIKHuman2::setEffectorJointNum(u32 n) {
+void uFullbodyIKHuman2::setEffectorJointNum(u32 n) {
 }
 
 uFullbodyIKHuman2::Node* uFullbodyIKHuman2::getEffectorJoint(u32 idx) {
@@ -587,12 +636,35 @@ uFullbodyIKHuman2::Node* uFullbodyIKHuman2::getEffectorJoint(u32 idx) {
     }
 }
 
-__attribute__((weak)) void uFullbodyIKHuman2::setEffectorJoint(uFullbodyIKHuman2::Node* node, u32 idx) {
+void uFullbodyIKHuman2::setEffectorJoint(uFullbodyIKHuman2::Node* node, u32 idx) {
 }
 
-__attribute__((weak)) MtMatrix uFullbodyIKHuman2::makeRotMatrix(const MtVector3& v1, const MtVector3& v2, f32 rate) {
-    DDON_STUB("uFullbodyIKHuman2::makeRotMatrix")
-    __builtin_unreachable();
+MtMatrix uFullbodyIKHuman2::makeRotMatrix(const MtVector3& v1, const MtVector3& v2, f32 rate) {
+    MtMatrix RotMat;
+    MtVector3 op, vs, ve;
+    f32 rot, ac;
+    if (v1.lengthSq() < FLT_EPSILON || v2.lengthSq() < FLT_EPSILON) {
+        RotMat.identity();
+        return RotMat;
+    }
+    vs = v1.normalizeFast();
+    ve = v2.normalizeFast();
+    op = vs.outerProduct(ve);
+    if (op.length() > 0.001f) {
+        op = op.normalizeFast();
+        ac = vs.innerProduct(ve);
+        if (ac < -1.0f) {
+            ac = -1.0f;
+        }
+        if (ac > 1.0f) {
+            ac = 1.0f;
+        }
+        rot = acosf(ac);
+        RotMat.setRotateAxis(op, rot * rate);
+    } else {
+        RotMat.identity();
+    }
+    return RotMat;
 }
 
 __attribute__((weak)) void uFullbodyIKHuman2::recomputeLocalMatrix() {
@@ -600,14 +672,16 @@ __attribute__((weak)) void uFullbodyIKHuman2::recomputeLocalMatrix() {
     /* stub */
 }
 
-__attribute__((weak)) MtQuaternion uFullbodyIKHuman2::makeRotQuat(const MtVector3& start, const MtVector3& end, f32 blend) const {
-    DDON_STUB("uFullbodyIKHuman2::makeRotQuat")
-    __builtin_unreachable();
+MtQuaternion uFullbodyIKHuman2::makeRotQuat(const MtVector3& start, const MtVector3& end, f32 blend) const {
+    MtVector3 p = start.normalizeFast();
+    MtVector3 q = end.normalizeFast();
+    if (p.lengthSq() < FLT_EPSILON || q.lengthSq() < FLT_EPSILON) {
+        return MtQuaternion::Identity;
+    }
+    MtQuaternion quat(p, q);
+    MtQuaternion rot = MtQuaternion::slerpFast(MtQuaternion::Identity, quat, blend);
+    return rot;
 }
-
-inline uFullbodyIKHuman2::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uFullbodyIKHuman2::MyDTI uFullbodyIKHuman2::DTI("uFullbodyIKHuman2", &::uModel::DTI, 43616ul, 0u, 0u);
 
 MtObject* uFullbodyIKHuman2::MyDTI::newInstance() const {
     return new (16u) uFullbodyIKHuman2;
@@ -638,12 +712,7 @@ MtUI* uFullbodyIKHuman2::Node::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-inline uFullbodyIKHuman2::Node::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uFullbodyIKHuman2::Node::MyDTI uFullbodyIKHuman2::Node::DTI("uFullbodyIKHuman2::Node", &::MtObject::DTI, 272ul, 0u, 0u);
-
 MtObject* uFullbodyIKHuman2::Node::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) uFullbodyIKHuman2::Node;
 }
 
@@ -654,10 +723,10 @@ const MtDTI& uFullbodyIKHuman2::uCnsUpVectorCalc::getDTI() const {
 uFullbodyIKHuman2::uCnsUpVectorCalc::~uCnsUpVectorCalc() {
 }
 
-__attribute__((weak)) void uFullbodyIKHuman2::uCnsUpVectorCalc::draw(cDraw* pDraw) {
+void uFullbodyIKHuman2::uCnsUpVectorCalc::draw(cDraw* pDraw) {
 }
 
-__attribute__((weak)) void uFullbodyIKHuman2::uCnsUpVectorCalc::setResource(cResource* pRes) {
+void uFullbodyIKHuman2::uCnsUpVectorCalc::setResource(cResource* pRes) {
 }
 
 cResource* uFullbodyIKHuman2::uCnsUpVectorCalc::getResource() {
@@ -697,13 +766,8 @@ void uFullbodyIKHuman2::uCnsUpVectorCalc::setJointForProperty(u32 JntNo) {
     setConstraint(getModel(), static_cast<s32>(mJoint));
 }
 
-inline uFullbodyIKHuman2::uCnsUpVectorCalc::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uFullbodyIKHuman2::uCnsUpVectorCalc::MyDTI uFullbodyIKHuman2::uCnsUpVectorCalc::DTI("uFullbodyIKHuman2::uCnsUpVectorCalc", &::uConstraint::DTI, 176ul, 0u, 2u);
-
-__attribute__((weak)) MtObject* uFullbodyIKHuman2::uCnsUpVectorCalc::MyDTI::newInstance() const {
-    DDON_STUB("uFullbodyIKHuman2::uCnsUpVectorCalc::MyDTI::newInstance")
-    return nullptr;
+MtObject* uFullbodyIKHuman2::uCnsUpVectorCalc::MyDTI::newInstance() const {
+    return new (16u) uFullbodyIKHuman2::uCnsUpVectorCalc;
 }
 
 const MtDTI& uFullbodyIKHuman2::uCnsFBIKMatrix::getDTI() const {
@@ -714,10 +778,10 @@ uFullbodyIKHuman2::uCnsFBIKMatrix::~uCnsFBIKMatrix() {
     removeConstraint();
 }
 
-__attribute__((weak)) void uFullbodyIKHuman2::uCnsFBIKMatrix::draw(cDraw* pDraw) {
+void uFullbodyIKHuman2::uCnsFBIKMatrix::draw(cDraw* pDraw) {
 }
 
-__attribute__((weak)) void uFullbodyIKHuman2::uCnsFBIKMatrix::setResource(cResource* pRes) {
+void uFullbodyIKHuman2::uCnsFBIKMatrix::setResource(cResource* pRes) {
 }
 
 cResource* uFullbodyIKHuman2::uCnsFBIKMatrix::getResource() {
@@ -759,12 +823,101 @@ void uFullbodyIKHuman2::uCnsFBIKMatrix::setJointForProperty(u32 JntNo) {
     setConstraint(getModel(), static_cast<s32>(mJoint));
 }
 
+MtObject* uFullbodyIKHuman2::uCnsFBIKMatrix::MyDTI::newInstance() const {
+    return new (16u) uFullbodyIKHuman2::uCnsFBIKMatrix;
+}
+
+inline uFullbodyIKHuman2::Node::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uFullbodyIKHuman2::Node::MyDTI uFullbodyIKHuman2::Node::DTI("uFullbodyIKHuman2::Node", &::MtObject::DTI, 272ul, 0u, 0u);
+
 inline uFullbodyIKHuman2::uCnsFBIKMatrix::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uFullbodyIKHuman2::uCnsFBIKMatrix::MyDTI uFullbodyIKHuman2::uCnsFBIKMatrix::DTI("uFullbodyIKHuman2::uCnsFBIKMatrix", &::uConstraint::DTI, 256ul, 0u, 2u);
 
-__attribute__((weak)) MtObject* uFullbodyIKHuman2::uCnsFBIKMatrix::MyDTI::newInstance() const {
-    DDON_STUB("uFullbodyIKHuman2::uCnsFBIKMatrix::MyDTI::newInstance")
-    return nullptr;
+inline uFullbodyIKHuman2::uCnsUpVectorCalc::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uFullbodyIKHuman2::uCnsUpVectorCalc::MyDTI uFullbodyIKHuman2::uCnsUpVectorCalc::DTI("uFullbodyIKHuman2::uCnsUpVectorCalc", &::uConstraint::DTI, 176ul, 0u, 2u);
+
+inline uFullbodyIKHuman2::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uFullbodyIKHuman2::MyDTI uFullbodyIKHuman2::DTI("uFullbodyIKHuman2", &::uModel::DTI, 43616ul, 0u, 0u);
+
+inline uFullbodyIKHuman2::FBIK_JOINT_IDX uFullbodyIKHuman2::getFBIKJointIndexFromNo(uFullbodyIKHuman2::FBIK_JOINT FBIKJntNo) {
+    FBIK_JOINT_IDX JntIdx;
+    switch (FBIKJntNo) {
+        case JT_HEAD: JntIdx = IDX_HEAD; break;
+        case JT_CENTER: JntIdx = IDX_CENTER; break;
+        case JT_RIGHT_SHOULDER: JntIdx = IDX_RIGHT_SHOULDER; break;
+        case JT_RIGHT_ELBOW: JntIdx = IDX_RIGHT_ELBOW; break;
+        case JT_RIGHT_HAND: JntIdx = IDX_RIGHT_HAND; break;
+        case JT_LEFT_SHOULDER: JntIdx = IDX_LEFT_SHOULDER; break;
+        case JT_LEFT_ELBOW: JntIdx = IDX_LEFT_ELBOW; break;
+        case JT_LEFT_HAND: JntIdx = IDX_LEFT_HAND; break;
+        case JT_RIGHT_THIGH: JntIdx = IDX_RIGHT_THIGH; break;
+        case JT_RIGHT_KNEE: JntIdx = IDX_RIGHT_KNEE; break;
+        case JT_RIGHT_FOOT: JntIdx = IDX_RIGHT_FOOT; break;
+        case JT_LEFT_THIGH: JntIdx = IDX_LEFT_THIGH; break;
+        case JT_LEFT_KNEE: JntIdx = IDX_LEFT_KNEE; break;
+        case JT_LEFT_FOOT: JntIdx = IDX_LEFT_FOOT; break;
+        case JT_NECK: JntIdx = IDX_NECK; break;
+        case JT_RIGHT_COLLAR: JntIdx = IDX_RIGHT_COLLAR; break;
+        case JT_LEFT_COLLAR: JntIdx = IDX_LEFT_COLLAR; break;
+        case JT_SPINE0: JntIdx = IDX_SPINE0; break;
+        case JT_SPINE1: JntIdx = IDX_SPINE1; break;
+        case JT_SPINE2: JntIdx = IDX_SPINE2; break;
+        case JT_SPINE3: JntIdx = IDX_SPINE3; break;
+        case JT_SPINE4: JntIdx = IDX_SPINE4; break;
+        case JT_UPPER_BODY: JntIdx = IDX_UPPER_BODY; break;
+        case JT_LOWER_BODY: JntIdx = IDX_LOWER_BODY; break;
+        case JT_CHEST: JntIdx = IDX_CHEST; break;
+        case JT_LOOK_AT: JntIdx = IDX_LOOK_AT; break;
+        case JT_NULL: JntIdx = IDX_NULL; break;
+        default: JntIdx = IDX_NULL; break;
+    }
+    return JntIdx;
+}
+
+inline void* uFullbodyIKHuman2::uCnsFBIKMatrix::operator new(size_t sz, u32 align) {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uFullbodyIKHuman2::uCnsFBIKMatrix::DTI)->memAlloc(sz, align, ::uFullbodyIKHuman2::uCnsFBIKMatrix::DTI.getID());
+}
+
+inline void uFullbodyIKHuman2::uCnsFBIKMatrix::set(uModel* pModel, u32 DstJntNo, uModel* pFBIKModel, u32 SrcJntNo, u32 Pri) {
+    setModel(pModel);
+    mpFBIKModel = pFBIKModel;
+    mFBIKJntNo = SrcJntNo;
+    setPri(Pri);
+    setJoint(DstJntNo);
+}
+
+inline bool uFullbodyIKHuman2::uCnsFBIKMatrix::setJoint(u32 JntNo) {
+    // unproven
+    mJoint = JntNo;
+    if (getModel() != nullptr) {
+        setConstraint(getModel(), mJoint);
+        return true;
+    }
+    return false;
+}
+
+inline uFullbodyIKHuman2::uCnsFBIKMatrix::uCnsFBIKMatrix() {
+    mMat = MtMatrix::Identity;
+    mJoint = 0;
+    mRot = true;
+    mPos = true;
+    mpFBIKModel = nullptr;
+}
+
+inline void* uFullbodyIKHuman2::uCnsUpVectorCalc::operator new(size_t sz, u32 align) {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uFullbodyIKHuman2::uCnsUpVectorCalc::DTI)->memAlloc(sz, align, ::uFullbodyIKHuman2::uCnsUpVectorCalc::DTI.getID());
+}
+
+inline uFullbodyIKHuman2::uCnsUpVectorCalc::uCnsUpVectorCalc() {
+    mJoint = 0;
+    mpFBIKModel = nullptr;
+    mpCnsIK = nullptr;
+    mIKType = 0;
 }
 

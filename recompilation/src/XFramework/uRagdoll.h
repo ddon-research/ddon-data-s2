@@ -400,6 +400,18 @@ inline uRagdoll::JOINT_INFO::JOINT_INFO() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+#include "rRagdoll.h"
+
+inline u32 uRagdoll::getNumJoint() const {
+    if (mRagdollResource != nullptr) {
+        return mRagdollResource->getNumJoint();
+    }
+    return 0;
+}
+
+inline u8 uRagdoll::JOINT_INFO::getJointNo() {
+    return mJointNo;
+}
 
 inline void cuSoundPhysicsJoint::operator delete(void* address) {
     ::MtMemoryAllocator::getAllocator(::uRagdoll::DTI)->memFree(address);

@@ -45,31 +45,23 @@ void* cHitNode::operator new(size_t sz, u32 align) {
 }
 
 cHitNode::cHitNode() {
-    // Approximate from the ELF
     mpCollNode = nullptr;
     mpCollIndex = nullptr;
     mpAttackParamRes = nullptr;
     mpCollNodeRes = nullptr;
     mpNode = nullptr;
     mpObjCollision = nullptr;
-    mpAttackParam = new (16u) cAttackParam;
+    mpAttackParam = new (16u) cAttackParam();
     mpOrgAttackParam = nullptr;
     mSeqNo = -1;
     mKillReq = false;
     mMotionSync = false;
     mIsActive = true;
-    mUID = 0;
-    mWmat.m[0].x = MtMatrix::Identity.m[0].x;
-    mWmat.m[0].y = MtMatrix::Identity.m[0].y;
-    mWmat.m[0].z = MtMatrix::Identity.m[0].z;
-    mWmat.m[0].w = MtMatrix::Identity.m[0].w;
-    mWmat.m[1] = MtMatrix::Identity.m[1];
-    mWmat.m[2] = MtMatrix::Identity.m[2];
-    mWmat.m[3] = MtMatrix::Identity.m[3];
+    mUID = 0u;
+    mWmat.identity();
 }
 
-__attribute__((noinline)) cHitNode::~cHitNode() {
-    // Approximate from the ELF
+cHitNode::~cHitNode() {
     if (mpCollNodeRes != nullptr) {
         mpCollNodeRes->release();
         mpCollNodeRes = nullptr;
@@ -204,7 +196,6 @@ void cHitNode::setCapsule(u32 index, const MtCapsule& capsule) {
 }
 
 void cHitNode::updateNode() {
-    // Approximate from the ELF
     if (mpObjCollision->getModel() != nullptr) {
         if (mpCollNode != nullptr) {
             setSCollisionNodeAttr(mpObjCollision->getModel()->replaceCollisionAttr(mpCollNode->getAttr(), mpCollNode));
@@ -248,7 +239,18 @@ inline cHitNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 i
 cHitNode::MyDTI cHitNode::DTI("cHitNode", &::MtObject::DTI, 192ul, 0u, 0u);
 
 MtObject* cHitNode::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cHitNode;
+}
+
+const MtDTI& cHitNodeIterator::getDTI() const {
+    return cHitNodeIterator::DTI;
+}
+
+inline cHitNodeIterator::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cHitNodeIterator::MyDTI cHitNodeIterator::DTI("cHitNodeIterator", &::MtObject::DTI, 32ul, 0u, 0u);
+
+MtObject* cHitNodeIterator::MyDTI::newInstance() const {
+    return new (16u) cHitNodeIterator;
 }
 

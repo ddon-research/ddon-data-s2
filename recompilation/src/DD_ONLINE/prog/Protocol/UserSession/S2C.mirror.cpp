@@ -1495,30 +1495,6 @@ s32 nUserSession::CPacket_S2C_GET_ITEM_SET_LIST_RES::WritePacket(CPacket* pPacke
     return 0;
 }
 
-#ifndef DDON_MIRROR_ELEMENT_WRITE_CDataPawnCraftSkill
-#define DDON_MIRROR_ELEMENT_WRITE_CDataPawnCraftSkill
-template <>
-inline int nPacket::Write<CDataPawnCraftSkill>(CPacket& packet, const CDataPawnCraftSkill& d) {
-    if (::nPacket::Write(packet, d.m_ucType) != 0) {
-        if (::nPacket::Write(packet, d.m_unLevel) != 0) {
-            return 1;
-        }
-    }
-    return 0;
-}
-template <>
-inline int nPacket::Write<CDataPawnCraftSkill>(CPacket& packet, const MtTypedArray<CDataPawnCraftSkill>& mtar) {
-    u32 num = mtar.size();
-    int ret = ::nPacket::Write(packet, num);
-    if (ret > 0) {
-        for (u32 i = 0; i < num; i++) {
-            ret = ::nPacket::Write(packet, *mtar[i]);
-        }
-    }
-    return ret;
-}
-#endif
-
 #ifndef DDON_MIRROR_ELEMENT_WRITE_CDataPawnList
 #define DDON_MIRROR_ELEMENT_WRITE_CDataPawnList
 template <>
@@ -1621,30 +1597,6 @@ inline int nPacket::Write<CDataS2CCharacterEquipInfo>(CPacket& packet, const MtT
 }
 #endif
 
-#ifndef DDON_MIRROR_ELEMENT_WRITE_CDataEquipJobItem
-#define DDON_MIRROR_ELEMENT_WRITE_CDataEquipJobItem
-template <>
-inline int nPacket::Write<CDataEquipJobItem>(CPacket& packet, const CDataEquipJobItem& d) {
-    if (::nPacket::Write(packet, d.m_unJobItemID) != 0) {
-        if (::nPacket::Write(packet, d.m_ucEquipSlotNo) != 0) {
-            return 1;
-        }
-    }
-    return 0;
-}
-template <>
-inline int nPacket::Write<CDataEquipJobItem>(CPacket& packet, const MtTypedArray<CDataEquipJobItem>& mtar) {
-    u32 num = mtar.size();
-    int ret = ::nPacket::Write(packet, num);
-    if (ret > 0) {
-        for (u32 i = 0; i < num; i++) {
-            ret = ::nPacket::Write(packet, *mtar[i]);
-        }
-    }
-    return ret;
-}
-#endif
-
 s32 nUserSession::CPacket_S2C_GET_PAWN_EQUIP_LIST_RES::WritePacket(CPacket* pPacket, u32 arg1, u32 arg2, const MtTypedArray<CDataS2CCharacterEquipInfo>& arg3, const MtTypedArray<CDataEquipJobItem>& arg4) {
     if (::nPacket::Write(*pPacket, m_usError) != 0) {
         if (::nPacket::Write(*pPacket, arg1) != 0) {
@@ -1659,32 +1611,6 @@ s32 nUserSession::CPacket_S2C_GET_PAWN_EQUIP_LIST_RES::WritePacket(CPacket* pPac
     }
     return 0;
 }
-
-#ifndef DDON_MIRROR_ELEMENT_WRITE_CDataPawnFeedback
-#define DDON_MIRROR_ELEMENT_WRITE_CDataPawnFeedback
-template <>
-inline int nPacket::Write<CDataPawnFeedback>(CPacket& packet, const CDataPawnFeedback& d) {
-    if (::nPacket::Write(packet, d.m_ucType) != 0) {
-        if (::nPacket::Write(packet, d.m_ucValue) != 0) {
-            if (::nPacket::Write(packet, d.m_ucCommentNo) != 0) {
-                return 1;
-            }
-        }
-    }
-    return 0;
-}
-template <>
-inline int nPacket::Write<CDataPawnFeedback>(CPacket& packet, const MtTypedArray<CDataPawnFeedback>& mtar) {
-    u32 num = mtar.size();
-    int ret = ::nPacket::Write(packet, num);
-    if (ret > 0) {
-        for (u32 i = 0; i < num; i++) {
-            ret = ::nPacket::Write(packet, *mtar[i]);
-        }
-    }
-    return ret;
-}
-#endif
 
 s32 nUserSession::CPacket_S2C_GET_PAWN_TOTAL_SCORE_INFO_NTC::WritePacket(CPacket* pPacket, u32 arg1, u32 arg2, const CPawnTotalScore& arg3) {
     if (::nPacket::Write(*pPacket, m_usError) != 0) {
@@ -2358,28 +2284,6 @@ s32 nUserSession::CPacket_S2C_PAWN_EXPEDITION_GET_REWARD_DROP_ITEM_RES::WritePac
     return 0;
 }
 
-#ifndef DDON_MIRROR_ELEMENT_WRITE_CDataCommonU8
-#define DDON_MIRROR_ELEMENT_WRITE_CDataCommonU8
-template <>
-inline int nPacket::Write<CDataCommonU8>(CPacket& packet, const CDataCommonU8& d) {
-    if (::nPacket::Write(packet, d.m_ucvalue) != 0) {
-        return 1;
-    }
-    return 0;
-}
-template <>
-inline int nPacket::Write<CDataCommonU8>(CPacket& packet, const MtTypedArray<CDataCommonU8>& mtar) {
-    u32 num = mtar.size();
-    int ret = ::nPacket::Write(packet, num);
-    if (ret > 0) {
-        for (u32 i = 0; i < num; i++) {
-            ret = ::nPacket::Write(packet, *mtar[i]);
-        }
-    }
-    return ret;
-}
-#endif
-
 s32 nUserSession::CPacket_S2C_PAWN_EXPEDITION_GET_REWARD_DROP_RES::WritePacket(CPacket* pPacket, s32 arg1, u32 arg2, const MtTypedArray<CDataCommonU32>& arg3, const MtTypedArray<CDataCommonU8>& arg4) {
     if (::nPacket::Write(*pPacket, m_usError) != 0) {
         if (::nPacket::Write(*pPacket, arg1) != 0) {
@@ -2992,30 +2896,6 @@ s32 nUserSession::CPacket_S2C_STAMP_BONUS_GET_LIST_RES::WritePacket(CPacket* pPa
     }
     return 0;
 }
-
-#ifndef DDON_MIRROR_ELEMENT_WRITE_CDataEquipElementParam
-#define DDON_MIRROR_ELEMENT_WRITE_CDataEquipElementParam
-template <>
-inline int nPacket::Write<CDataEquipElementParam>(CPacket& packet, const CDataEquipElementParam& d) {
-    if (::nPacket::Write(packet, d.m_ucSlotNo) != 0) {
-        if (::nPacket::Write(packet, d.m_unItemID) != 0) {
-            return 1;
-        }
-    }
-    return 0;
-}
-template <>
-inline int nPacket::Write<CDataEquipElementParam>(CPacket& packet, const MtTypedArray<CDataEquipElementParam>& mtar) {
-    u32 num = mtar.size();
-    int ret = ::nPacket::Write(packet, num);
-    if (ret > 0) {
-        for (u32 i = 0; i < num; i++) {
-            ret = ::nPacket::Write(packet, *mtar[i]);
-        }
-    }
-    return ret;
-}
-#endif
 
 s32 nUserSession::CPacket_S2C_START_ATTACH_ELEMENT_RES::WritePacket(CPacket* pPacket, s32 arg1, u32 arg2, const MtTypedArray<CDataEquipElementParam>& arg3, const CCurrentEquipInfo& arg4) {
     if (::nPacket::Write(*pPacket, m_usError) != 0) {

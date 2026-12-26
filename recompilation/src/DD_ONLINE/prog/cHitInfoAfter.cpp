@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cHitInfoAfter.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -13,8 +14,11 @@
 #include "cOcdDamageInfo.h"
 #include "cParentRegionStatus.h"
 #include "cpHpDamageCtrl.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nLayout.h"
 #include "nObjCollision.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rAttackParam.h"
 #include "rCalcDamage.h"
 #include "rCollGeom.h"
@@ -30,12 +34,7 @@ const MtDTI& cHealedInfo::getDTI() const {
     return cHealedInfo::DTI;
 }
 
-inline cHealedInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cHealedInfo::MyDTI cHealedInfo::DTI("cHealedInfo", &::MtObject::DTI, 96ul, 0u, 0u);
-
 MtObject* cHealedInfo::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cHealedInfo;
 }
 
@@ -43,18 +42,14 @@ const MtDTI& cHitInfoAfter::getDTI() const {
     return cHitInfoAfter::DTI;
 }
 
-__attribute__((weak)) void cHitInfoAfter::operator delete(void* p_addr) {
+void cHitInfoAfter::operator delete(void* p_addr) {
     cHitInfoAfter::getAllocator()->memFree(p_addr);
 }
 
 cHitInfoAfter::cHitInfoAfter() {
-    DDON_STUB("cHitInfoAfter::cHitInfoAfter")
-    /* stub */
-}
-
-cHitInfoAfter::~cHitInfoAfter() {
-    DDON_STUB("cHitInfoAfter::~cHitInfoAfter")
-    /* stub */
+    setHitInfoType(nObjCollision::HIT_INFO_TYPE_NORMAL);
+    mResultBounusType = nObjCollision::RESULT_BONOUS_NONE;
+    mIsReceiveInfo = false;
 }
 
 void cHitInfoAfter::makeInfoFromDmMsg(const cDamageMsg* pDmMsg, uDDOModel* pReceiver) {
@@ -107,7 +102,6 @@ bool cHitInfoAfter::checkAttackParamAngleFlag(u32 flag) const {
 }
 
 bool cHitInfoAfter::checkAttackParamGuard(nObjCollision::GUARD_ANGLE_TYPE type) const {
-    // Approximate from the ELF
     if (mCommonInfo.mpAttackParam != nullptr) {
         return mCommonInfo.mpAttackParam->mGuardAngle == static_cast<unsigned int>(type);
     } else {
@@ -166,13 +160,8 @@ void cHitInfoAfter::setResultBounusType(nObjCollision::RESULT_BONOUS_TYPE type) 
     mResultBounusType = type;
 }
 
-inline cHitInfoAfter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cHitInfoAfter::MyDTI cHitInfoAfter::DTI("cHitInfoAfter", &::MtObject::DTI, 2464ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cHitInfoAfter::MyDTI::newInstance() const {
-    DDON_STUB("cHitInfoAfter::MyDTI::newInstance")
-    return nullptr;
+MtObject* cHitInfoAfter::MyDTI::newInstance() const {
+    return new (16u) cHitInfoAfter;
 }
 
 const MtDTI& cHitInfoAfterCommon::getDTI() const {
@@ -208,13 +197,8 @@ f32 cHitInfoAfterCommon::getLvAdj(nObjCollision::LV_ADJ_TYPE type) const {
     }
 }
 
-inline cHitInfoAfterCommon::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cHitInfoAfterCommon::MyDTI cHitInfoAfterCommon::DTI("cHitInfoAfterCommon", &::MtObject::DTI, 160ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cHitInfoAfterCommon::MyDTI::newInstance() const {
-    DDON_STUB("cHitInfoAfterCommon::MyDTI::newInstance")
-    return nullptr;
+MtObject* cHitInfoAfterCommon::MyDTI::newInstance() const {
+    return new (16u) cHitInfoAfterCommon;
 }
 
 const MtDTI& cHpDamageInfo::getDTI() const {
@@ -229,22 +213,107 @@ void cHpDamageInfo::addDamageDefenceAdj(nObjCollision::HP_DAMAGE_DEFENCE_ADJ_TYP
     mDamageDefenceAdj[type] = mDamageDefenceAdj[type] + Adj;
 }
 
-__attribute__((weak)) f32 cHpDamageInfo::calcAttackAdjWithType() const {
-    DDON_STUB("cHpDamageInfo::calcAttackAdjWithType")
-    return {};
+f32 cHpDamageInfo::calcAttackAdjWithType() const {
+    f32 attackAdj = 0.0f;
+    for (u32 i = 0; i < nObjCollision::HP_DAMAGE_ATTACK_ADJ_COMMON_NUM; i++) {
+        f32 adj = getDamageAttackAdj(static_cast<nObjCollision::HP_DAMAGE_ATTACK_ADJ_TYPE>(i));
+        f32 max = sObjCollision::getInstance()->getHpDamageAtkAdjMax(static_cast<nObjCollision::HP_DAMAGE_ATTACK_ADJ_TYPE>(i));
+        f32 min = sObjCollision::getInstance()->getHpDamageAtkAdjMin(static_cast<nObjCollision::HP_DAMAGE_ATTACK_ADJ_TYPE>(i));
+        if (adj > max) {
+            adj = max;
+        }
+        if (adj < min) {
+            adj = min;
+        }
+        attackAdj += adj;
+    }
+    {
+        nObjCollision::HP_DAMAGE_ATTACK_ADJ_TYPE PHYS_MAG_TYPE = !mIsPhysDamage ? nObjCollision::HP_DAMAGE_ATTACK_ADJ_MAGIC : nObjCollision::HP_DAMAGE_ATTACK_ADJ_PHYS;
+        f32 adj = getDamageAttackAdj(PHYS_MAG_TYPE);
+        f32 max = sObjCollision::getInstance()->getHpDamageAtkAdjMax(PHYS_MAG_TYPE);
+        f32 min = sObjCollision::getInstance()->getHpDamageAtkAdjMin(PHYS_MAG_TYPE);
+        if (adj > max) {
+            adj = max;
+        }
+        if (adj < min) {
+            adj = min;
+        }
+        attackAdj += adj;
+    }
+    f32 max = sObjCollision::getInstance()->getHpDamageAtkAdjMax(nObjCollision::HP_DAMAGE_ATTACK_ADJ_SUM);
+    f32 min = sObjCollision::getInstance()->getHpDamageAtkAdjMin(nObjCollision::HP_DAMAGE_ATTACK_ADJ_SUM);
+    if (attackAdj > max) {
+        attackAdj = max;
+    }
+    if (attackAdj < min) {
+        attackAdj = min;
+    }
+    attackAdj += 1.0f;
+    if (attackAdj < 1.1920929e-07f) {
+        attackAdj = 0.0f;
+    }
+    return attackAdj;
 }
 
-__attribute__((weak)) f32 cHpDamageInfo::calcDefenceAdjWithType() const {
-    DDON_STUB("cHpDamageInfo::calcDefenceAdjWithType")
-    return {};
+f32 cHpDamageInfo::calcDefenceAdjWithType() const {
+    f32 defenceAdj = 0.0f;
+    for (u32 i = 0; i < nObjCollision::HP_DAMAGE_DEFENCE_ADJ_COMMON_NUM; i++) {
+        f32 adj = getDamageDefenceAdj(static_cast<nObjCollision::HP_DAMAGE_DEFENCE_ADJ_TYPE>(i));
+        f32 max = sObjCollision::getInstance()->getHpDamageDefAdjMax(static_cast<nObjCollision::HP_DAMAGE_DEFENCE_ADJ_TYPE>(i));
+        f32 min = sObjCollision::getInstance()->getHpDamageDefAdjMin(static_cast<nObjCollision::HP_DAMAGE_DEFENCE_ADJ_TYPE>(i));
+        if (adj > max) {
+            adj = max;
+        }
+        if (adj < min) {
+            adj = min;
+        }
+        defenceAdj += adj;
+    }
+    {
+        nObjCollision::HP_DAMAGE_DEFENCE_ADJ_TYPE PHYS_MAG_TYPE = !mIsPhysDamage ? nObjCollision::HP_DAMAGE_DEFENCE_ADJ_MAGIC : nObjCollision::HP_DAMAGE_DEFENCE_ADJ_PHYS;
+        f32 adj = getDamageDefenceAdj(PHYS_MAG_TYPE);
+        f32 max = sObjCollision::getInstance()->getHpDamageDefAdjMax(PHYS_MAG_TYPE);
+        f32 min = sObjCollision::getInstance()->getHpDamageDefAdjMin(PHYS_MAG_TYPE);
+        if (adj > max) {
+            adj = max;
+        }
+        if (adj < min) {
+            adj = min;
+        }
+        defenceAdj += adj;
+    }
+    f32 max = sObjCollision::getInstance()->getHpDamageDefAdjMax(nObjCollision::HP_DAMAGE_DEFENCE_ADJ_SUM);
+    f32 min = sObjCollision::getInstance()->getHpDamageDefAdjMin(nObjCollision::HP_DAMAGE_DEFENCE_ADJ_SUM);
+    if (defenceAdj > max) {
+        defenceAdj = max;
+    }
+    if (defenceAdj < min) {
+        defenceAdj = min;
+    }
+    defenceAdj += 1.0f;
+    if (defenceAdj < 1.1920929e-07f) {
+        defenceAdj = 0.0f;
+    }
+    return defenceAdj;
 }
+
+MtObject* cHpDamageInfo::MyDTI::newInstance() const {
+    return new (16u) cHpDamageInfo;
+}
+
+inline cHitInfoAfter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cHitInfoAfter::MyDTI cHitInfoAfter::DTI("cHitInfoAfter", &::MtObject::DTI, 2464ul, 0u, 0u);
+
+inline cHitInfoAfterCommon::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cHitInfoAfterCommon::MyDTI cHitInfoAfterCommon::DTI("cHitInfoAfterCommon", &::MtObject::DTI, 160ul, 0u, 0u);
 
 inline cHpDamageInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cHpDamageInfo::MyDTI cHpDamageInfo::DTI("cHpDamageInfo", &::MtObject::DTI, 152ul, 0u, 0u);
 
-MtObject* cHpDamageInfo::MyDTI::newInstance() const {
-    // Approximate from the ELF
-    return new (16u) cHpDamageInfo;
-}
+inline cHealedInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cHealedInfo::MyDTI cHealedInfo::DTI("cHealedInfo", &::MtObject::DTI, 96ul, 0u, 0u);
 

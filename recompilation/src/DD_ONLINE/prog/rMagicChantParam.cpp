@@ -18,14 +18,14 @@ const MtDTI& cMagicChantParam::getDTI() const {
     return cMagicChantParam::DTI;
 }
 
-__attribute__((weak)) void cMagicChantParam::createProperty(MtPropertyList& s) {
+void cMagicChantParam::createProperty(MtPropertyList& s) {
 }
 
 inline cMagicChantParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cMagicChantParam::MyDTI cMagicChantParam::DTI("cMagicChantParam", &::MtObject::DTI, 416ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cMagicChantParam::MyDTI::newInstance() const {
+MtObject* cMagicChantParam::MyDTI::newInstance() const {
     return new (16u) cMagicChantParam;
 }
 
@@ -33,7 +33,7 @@ const MtDTI& rMagicChantParam::getDTI() const {
     return rMagicChantParam::DTI;
 }
 
-__attribute__((weak)) bool rMagicChantParam::loadData(MtDataReader& in, cMagicChantParam* pData) {
+bool rMagicChantParam::loadData(MtDataReader& in, cMagicChantParam* pData) {
     f32 time;
     nDDOIO::readData(in, pData->mChantMot);
     nDDOIO::readData(in, time);
@@ -113,13 +113,11 @@ template cMagicChantParam* rTbl2<cMagicChantParam>::getData(unsigned int);
 
 template bool rTbl2<cMagicChantParam>::load(MtStream&);
 
-// Approximate from the ELF
 template bool rTbl2<cMagicChantParam>::loadCore(MtDataReader&);
 
 template const cMagicChantParam* rTbl2<cMagicChantParam>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cMagicChantParam>::getDataNum() const;
 
-// Approximate from the ELF
 template rTbl2<cMagicChantParam>::~rTbl2();
 

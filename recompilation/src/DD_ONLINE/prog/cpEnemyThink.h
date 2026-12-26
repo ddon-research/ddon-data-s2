@@ -18,11 +18,15 @@ class MtDTI;
 class MtDataReader;
 class MtObject;
 class MtVector3;
+namespace cEnemyThinkName { class cEnemyThink; }
 class cFSMUnit;
 namespace cThinkMgrName { class cThinkMgr; }
+class cpNpc;
+class cpReaction;
 class kTHINKDATA;
 class uCharacter;
 class uDDOModel;
+class uEm015010;
 class uEnemy;
 
 // Declarations
@@ -89,8 +93,12 @@ public:
 
 class cpEnemyThink : public cpThinkBase
 {
+    friend class cEnemyThinkName::cEnemyThink;
     friend class cFSMUnit;
+    friend class cpNpc;
+    friend class cpReaction;
     friend class uCharacter;
+    friend class uEm015010;
     friend class uEnemy;
 public:
     class MyDTI;

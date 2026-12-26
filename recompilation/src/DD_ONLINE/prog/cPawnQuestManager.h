@@ -163,6 +163,10 @@ inline cPawnQuestManager::cPawnQuestInfo::cPawnQuestInfo() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline nQuest::SCHEDULE_ID cPawnQuestManager::cPawnQuestInfo::getScheduleId() const {
+    return mScheduleId;
+}
+
 inline MtAllocator* cPawnQuestManager::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cPawnQuestManager::DTI);
 }

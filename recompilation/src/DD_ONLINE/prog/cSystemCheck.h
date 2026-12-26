@@ -140,6 +140,10 @@ inline void* cSystemCheck::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline cSystemCheck::RESULT cSystemCheck::getResult() {
+    return mResult;
+}
+
 inline void* cSystemCheck::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cSystemCheck::DTI)->memAlloc(sz, align, ::cSystemCheck::DTI.::MtDTI::getID());
 }

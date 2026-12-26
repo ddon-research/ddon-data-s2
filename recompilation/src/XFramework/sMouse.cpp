@@ -14,22 +14,98 @@
 #include "sApp.h"
 #include "sMain.h"
 #include "sRender.h"
+#include "sUserManager.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
+
+using __int32_t = int;
+using int32_t = __int32_t;
+extern "C" int sceMouseClose(int32_t);
+extern "C" int sceMouseInit();
 
 const MtDTI& sMouse::getDTI() const {
     return sMouse::DTI;
 }
 
-sMouse::~sMouse() {
-    DDON_STUB("sMouse::~sMouse")
-    /* stub */
+sMouse::sMouse() {
+    // workaround
+    extern int sceMouseOpen(s32, s32, s32, const void*) __asm__("sceMouseOpen");
+    sMouse::mpInstance = this;
+    mCurrentVisible = true;
+    mCurrentClip = false;
+    mActive = true;
+    memset(mState, 0, sizeof(mState));
+    mIsConnected[0] = false;
+    for (u32 i = 0; i < MOUSE_MAX_NUM; i++) {
+        mState[i].visible = true;
+    }
+    mRepeatStartTime = 500;
+    mRepeatTime = 100;
+    mMouseBaseSpeed = 2.0f;
+    s32 ret = ::sceSysmoduleLoadModule(SCE_SYSMODULE_MOUSE);
+    if (ret != 0) {
+        return;
+    }
+    ret = ::sceMouseInit();
+    if (ret != 0) {
+        return;
+    }
+    mMouseHandle = sceMouseOpen(sUserManager::getInstance()->getInitialUserId(), 0, 0, nullptr);
+    if (mMouseHandle < 0) {
+        return;
+    }
+    memset(m_mouseData, 0, sizeof(m_mouseData));
+    mIsSystemIntercepted = false;
 }
 
-__attribute__((weak)) void sMouse::move() {
-    DDON_STUB("sMouse::move")
-    /* stub */
+sMouse::~sMouse() {
+    sceMouseClose(mMouseHandle);
+    sceSysmoduleUnloadModule(static_cast<uint16_t>(169));
+    sMouse::mpInstance = nullptr;
+}
+
+void sMouse::move() {
+    for (u32 i = 0; i < MAX_TYPE; i++) {
+        mState[i].old = mState[i].on;
+        mState[i].ax = mState[i].ay = mState[i].az = 0;
+        mState[i].on = 0;
+    }
+    STATE* pstate = &mState[TYPE_DEFAULT];
+    if (::sApp::getInstance()->isActive() && mActive) {
+        updateState(pstate);
+    }
+    if (pstate->clip) {
+        MtRect crt = ::sRender::getInstance()->getPresentRect();
+        if (pstate->pos.x < crt.l || pstate->pos.x > crt.r || pstate->pos.y < crt.t || pstate->pos.y > crt.b) {
+            pstate->pos.x = ::MtMath::mini(pstate->pos.x, crt.r - 1);
+            pstate->pos.x = ::MtMath::maxi(pstate->pos.x, crt.l);
+            pstate->pos.y = ::MtMath::mini(pstate->pos.y, crt.b - 1);
+            pstate->pos.y = ::MtMath::maxi(pstate->pos.y, crt.t);
+        }
+    }
+    for (u32 i = 0; i < MAX_TYPE; i++) {
+        STATE* ps = &mState[i];
+        ps->change = ps->on ^ ps->old;
+        ps->trg = ps->change & ps->on;
+        ps->release = ps->change & ps->old;
+        ps->rep = 0;
+        for (u32 j = 0; j < 8; j++) {
+            if (ps->on & (1 << j)) {
+                if (ps->rep_timer[j] != 0) {
+                    if (::sMain::getInstance()->getTimer() - ps->rep_timer[j] >= mRepeatStartTime) {
+                        ps->rep_timer[j] = ::sMain::getInstance()->getTimer() + mRepeatTime - mRepeatStartTime;
+                        ps->rep |= 1 << j;
+                    }
+                } else {
+                    ps->rep_timer[j] = ::sMain::getInstance()->getTimer();
+                    ps->rep |= 1 << j;
+                }
+            } else {
+                ps->rep_timer[j] = 0;
+            }
+        }
+    }
 }
 
 void sMouse::createProperty(MtPropertyList& s) {

@@ -2,6 +2,7 @@
 #include <new>
 #include <sce_atomic.h>
 #include <string.h>
+#include <system_error>
 #include "sAIPawnNotice.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -11,6 +12,9 @@
 #include "../../XFramework/cSystem.h"
 #include "cpOcdCtrl.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rCollNode.h"
 #include "uDDOModel.h"
 #ifndef DDON_STUB
@@ -41,9 +45,27 @@ sAIPawnNotice::~sAIPawnNotice() {
     sAIPawnNotice::mpInstance = nullptr;
 }
 
-__attribute__((weak)) void sAIPawnNotice::move() {
-    DDON_STUB("sAIPawnNotice::move")
-    /* stub */
+void sAIPawnNotice::move() {
+    mRefNodeNum = mRefNodeStackIdx > 256 ? 256 : mRefNodeStackIdx;
+    updateCheckNodeNotice();
+    if (mReqDelete) {
+        bool shift_on = false;
+        s32 new_ref_num = 0;
+        s32 ref_num = mRefNodeNum;
+        for (s32 i = 0; i < ref_num; i++) {
+            cHitNode* p_node = mRefNodeStack[i];
+            if (p_node != nullptr) {
+                if (shift_on) {
+                    mRefNodeStack[new_ref_num] = p_node;
+                }
+                new_ref_num++;
+            } else {
+                shift_on = true;
+            }
+        }
+        mRefNodeNum = new_ref_num;
+        mRefNodeStackIdx = new_ref_num;
+    }
 }
 
 void sAIPawnNotice::reset() {
@@ -61,7 +83,6 @@ s32 sAIPawnNotice::getRefNodeNum() const {
 }
 
 const cHitNode* sAIPawnNotice::getRefNode(s32 idx) const {
-    // Approximate from the ELF
     if (idx > -1) {
         if (idx < mRefNodeNum) {
             return mRefNodeStack.elems[(static_cast<unsigned int>(idx) <= 255) ? static_cast<unsigned int>(idx) : 0u];
@@ -71,7 +92,6 @@ const cHitNode* sAIPawnNotice::getRefNode(s32 idx) const {
 }
 
 void sAIPawnNotice::reqAddHitNodeNotice(cHitNode* pNotice) {
-    // Approximate from the ELF
     const cCollNode* p_col_node = pNotice->getCollNode();
     if (p_col_node == nullptr) {
         return;
@@ -85,9 +105,19 @@ void sAIPawnNotice::reqAddHitNodeNotice(cHitNode* pNotice) {
     }
 }
 
-__attribute__((weak)) void sAIPawnNotice::reqDelHitNodeNotice(cHitNode* pNotice) {
-    DDON_STUB("sAIPawnNotice::reqDelHitNodeNotice")
-    /* stub */
+void sAIPawnNotice::reqDelHitNodeNotice(cHitNode* pNotice) {
+    const cCollNode* p_col_node = pNotice->mpCollNode;
+    if (p_col_node == nullptr) {
+        return;
+    }
+    s32 stack_num = mRefNodeStackIdx < 257 ? mRefNodeStackIdx : 256;
+    for (s32 i = 0; i < stack_num; i++) {
+        if (mRefNodeStack[i] == pNotice) {
+            mRefNodeStack[i] = nullptr;
+            mReqDelete = true;
+            return;
+        }
+    }
 }
 
 void sAIPawnNotice::updateCheckNodeNotice() {
@@ -143,7 +173,7 @@ sAIPawnNotice::MyDTI sAIPawnNotice::DTI("sAIPawnNotice", &::cSystem::DTI, 2088ul
 
 sAIPawnNotice* sAIPawnNotice::mpInstance;
 
-__attribute__((weak)) MtObject* sAIPawnNotice::MyDTI::newInstance() const {
+MtObject* sAIPawnNotice::MyDTI::newInstance() const {
     return new (16u) sAIPawnNotice;
 }
 

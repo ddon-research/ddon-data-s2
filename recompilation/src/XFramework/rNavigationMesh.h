@@ -330,6 +330,11 @@ inline rNavigationMesh::nodeInfo::nodeInfo() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* rNavigationMesh::nodeData::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::rNavigationMesh::nodeData::DTI);
+}
+
 inline void* rNavigationMesh::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rNavigationMesh::DTI)->memAlloc(sz, align, ::rNavigationMesh::DTI.::MtDTI::mID);
 }

@@ -275,6 +275,25 @@ inline void* cpInput::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline bool cpInput::isRendaSuccess() const {
+    return mRendaInfo.isSuccess();
+}
+
+inline cpInput::cRendaInfo::cRendaInfo() {
+    init();
+}
+
+inline void cpInput::cRendaInfo::init() {
+    mIsActive = false;
+    mTimeLimit = 0.0f;
+    mTimer = 0.0f;
+    mTimerSpeed = 1.0f;
+    mCountMax = 0u;
+    mCount = 0u;
+    mBtnInfo.raw = 0u;
+    mDecisionType = DEC_NONE;
+}
+
 inline MtAllocator* cpInput::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpInput::DTI);
 }

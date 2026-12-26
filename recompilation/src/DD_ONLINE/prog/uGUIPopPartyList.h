@@ -292,6 +292,12 @@ inline void* uGUIPopPartyList::cJob::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline uGUIPopPartyList::cJob::cJob() {
+    this->mpFixJob01 = nullptr;
+    this->mpSelect = nullptr;
+    this->mpSelectJob = nullptr;
+}
+
 inline void* uGUIQuickPartyCancel::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -300,12 +306,31 @@ inline void* uGUIQuickPartyCancel::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline uGUIPopPartyList::cPulldown::cPulldown() {
+    // unproven
+}
+
+inline MtAllocator* uGUIQuickPartyCancel::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIQuickPartyCancel::DTI);
+}
+
+inline void* uGUIQuickPartyCancel::operator new(size_t sz, u32 align) {
+    return ::uGUIQuickPartyCancel::getAllocator()->memAlloc(sz, align, ::uGUIQuickPartyCancel::DTI.::MtDTI::getID());
+}
+
+inline uGUIQuickPartyCancel::uGUIQuickPartyCancel() : uGUIPopPartyList(PR_QUICK_CANCEL) {
+}
+
 inline MtAllocator* uGUIPopPartyList::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIPopPartyList::DTI);
 }
 
 inline void uGUIPopPartyList::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIPopPartyList::DTI)->memFree(p_addr);
+}
+
+inline void* uGUIPopPartyList::cJob::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIPopPartyList::cJob::DTI)->memAlloc(sz, align, ::uGUIPopPartyList::cJob::DTI.::MtDTI::getID());
 }
 
 inline void uGUIPopPartyList::cJob::operator delete(void* p_addr) {

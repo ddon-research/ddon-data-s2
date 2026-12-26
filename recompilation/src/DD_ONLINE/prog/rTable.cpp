@@ -16,7 +16,6 @@ const MtDTI& rTable::getDTI() const {
 }
 
 rTable::rTable() {
-    // Approximate from the ELF
     mAttr = 16;
     mUParam64[1] = 0;
     mUParam64[0] = 0;
@@ -27,7 +26,6 @@ rTable::rTable() {
 }
 
 rTable::~rTable() {
-    // Approximate from the ELF
     if (mArray.mLength != 0) {
         u32 v0_0 = mArray.mLength;
         unsigned int i0_3 = 0;
@@ -88,7 +86,6 @@ inline rTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id,
 rTable::MyDTI rTable::DTI("rTable", &::cResource::DTI, 176ul, 0u, 0u);
 
 MtObject* rTable::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) rTable;
 }
 

@@ -1,16 +1,22 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uShlAlchemCol.h"
-#include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
 #include "cComponentManager.h"
 #include "cEfcHandle.h"
+#include "cpComponent.h"
 #include "cpJob09.h"
+#include "cpObjCollision.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/sEffect.h"
 #include "sEffectExt.h"
+#include "../../XFramework/uCoord.h"
 #include "uDDOModel.h"
 #include "uHuman.h"
 #include "uShlAlchemyTrap.h"
@@ -20,10 +26,6 @@
 #define DDON_STUB(name)
 #endif
 
-inline void* cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::operator new(size_t sz, u32 align) {
-    return ::MtMemoryAllocator::getAllocator(cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::DTI)->memAlloc(sz, align, cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::DTI.getID());
-}
-
 inline void cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::DTI)->memFree(p_addr);
 }
@@ -31,14 +33,6 @@ inline void cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::operator
 inline cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::MyDTI cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::DTI("cShlParamAlchemColBase", &::cShlParamBase::DTI, 368ul, 0u, 0u);
-
-MtObject* cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::MyDTI::newInstance() const {
-    return new (16u) cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>;
-}
-
-inline void* cShlParamAlchemCol<uShlAlchemCol<uShlEnchant>, cShlParamEnchant>::operator new(size_t sz, u32 align) {
-    return ::MtMemoryAllocator::getAllocator(cShlParamAlchemCol<uShlAlchemCol<uShlEnchant>, cShlParamEnchant>::DTI)->memAlloc(sz, align, cShlParamAlchemCol<uShlAlchemCol<uShlEnchant>, cShlParamEnchant>::DTI.getID());
-}
 
 inline void cShlParamAlchemCol<uShlAlchemCol<uShlEnchant>, cShlParamEnchant>::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(cShlParamAlchemCol<uShlAlchemCol<uShlEnchant>, cShlParamEnchant>::DTI)->memFree(p_addr);
@@ -48,14 +42,6 @@ inline cShlParamAlchemCol<uShlAlchemCol<uShlEnchant>, cShlParamEnchant>::MyDTI::
 
 cShlParamAlchemCol<uShlAlchemCol<uShlEnchant>, cShlParamEnchant>::MyDTI cShlParamAlchemCol<uShlAlchemCol<uShlEnchant>, cShlParamEnchant>::DTI("cShlParamAlchemColEnchant", &::cShlParamEnchant::DTI, 480ul, 0u, 0u);
 
-MtObject* cShlParamAlchemCol<uShlAlchemCol<uShlEnchant>, cShlParamEnchant>::MyDTI::newInstance() const {
-    return new (16u) cShlParamAlchemCol<uShlAlchemCol<uShlEnchant>, cShlParamEnchant>;
-}
-
-inline void* cShlParamAlchemCol<uShlAlchemCol<uShlAlchemyTrapAttack>, cShlParamAlchemyTrapAttack>::operator new(size_t sz, u32 align) {
-    return ::MtMemoryAllocator::getAllocator(cShlParamAlchemCol<uShlAlchemCol<uShlAlchemyTrapAttack>, cShlParamAlchemyTrapAttack>::DTI)->memAlloc(sz, align, cShlParamAlchemCol<uShlAlchemCol<uShlAlchemyTrapAttack>, cShlParamAlchemyTrapAttack>::DTI.getID());
-}
-
 inline void cShlParamAlchemCol<uShlAlchemCol<uShlAlchemyTrapAttack>, cShlParamAlchemyTrapAttack>::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(cShlParamAlchemCol<uShlAlchemCol<uShlAlchemyTrapAttack>, cShlParamAlchemyTrapAttack>::DTI)->memFree(p_addr);
 }
@@ -63,10 +49,6 @@ inline void cShlParamAlchemCol<uShlAlchemCol<uShlAlchemyTrapAttack>, cShlParamAl
 inline cShlParamAlchemCol<uShlAlchemCol<uShlAlchemyTrapAttack>, cShlParamAlchemyTrapAttack>::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cShlParamAlchemCol<uShlAlchemCol<uShlAlchemyTrapAttack>, cShlParamAlchemyTrapAttack>::MyDTI cShlParamAlchemCol<uShlAlchemCol<uShlAlchemyTrapAttack>, cShlParamAlchemyTrapAttack>::DTI("cShlParamAlchemColTrapAttack", &::cShlParamAlchemyTrapAttack::DTI, 368ul, 0u, 0u);
-
-MtObject* cShlParamAlchemCol<uShlAlchemCol<uShlAlchemyTrapAttack>, cShlParamAlchemyTrapAttack>::MyDTI::newInstance() const {
-    return new (16u) cShlParamAlchemCol<uShlAlchemCol<uShlAlchemyTrapAttack>, cShlParamAlchemyTrapAttack>;
-}
 
 const MtDTI& cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::getDTI() const {
     return cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::DTI;
@@ -97,12 +79,25 @@ void cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::createPropertyE
     s << ::MtProperty(static_cast<MtObject*>(this), "mAreaEffectTime", &this->mAreaEffectTime, 0u, 0u);
 }
 
+MtObject* cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::MyDTI::newInstance() const {
+    return new (16u) ::cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>;
+}
+
 const MtDTI& cShlParamAlchemCol<uShlAlchemCol<uShlEnchant>, cShlParamEnchant>::getDTI() const {
     return cShlParamAlchemCol<uShlAlchemCol<uShlEnchant>, cShlParamEnchant>::DTI;
 }
 
 MtDTI& cShlParamAlchemCol<uShlAlchemCol<uShlEnchant>, cShlParamEnchant>::getShlDTI() const {
     return ::uShlAlchemCol<uShlEnchant>::DTI;
+}
+
+void cShlParamAlchemCol<uShlAlchemCol<uShlEnchant>, cShlParamEnchant>::copy(const cShlParamBase* pParamBase) {
+    cShlParamEnchant::copy(pParamBase);
+    const ThisClass* pParam = static_cast<const ThisClass*>(pParamBase);
+    mFlgUseAreaEffect = pParam->mFlgUseAreaEffect;
+    mAreaEffectTime = pParam->mAreaEffectTime;
+    mAttackShlNo = pParam->mAttackShlNo;
+    mAlchemyShlOption = pParam->mAlchemyShlOption;
 }
 
 void cShlParamAlchemCol<uShlAlchemCol<uShlEnchant>, cShlParamEnchant>::createProperty(MtPropertyList& s) {
@@ -115,6 +110,10 @@ void cShlParamAlchemCol<uShlAlchemCol<uShlEnchant>, cShlParamEnchant>::createPro
     this->::cShlParamBase::createPropertyEffect(s);
     s << ::MtProperty(static_cast<MtObject*>(this), "mFlgUseAreaEffect", &this->mFlgUseAreaEffect, 0u, 0u);
     s << ::MtProperty(static_cast<MtObject*>(this), "mAreaEffectTime", &this->mAreaEffectTime, 0u, 0u);
+}
+
+MtObject* cShlParamAlchemCol<uShlAlchemCol<uShlEnchant>, cShlParamEnchant>::MyDTI::newInstance() const {
+    return new (16u) ::cShlParamAlchemCol<uShlAlchemCol<uShlEnchant>, cShlParamEnchant>;
 }
 
 const MtDTI& cShlParamAlchemCol<uShlAlchemCol<uShlAlchemyTrapAttack>, cShlParamAlchemyTrapAttack>::getDTI() const {
@@ -146,11 +145,12 @@ void cShlParamAlchemCol<uShlAlchemCol<uShlAlchemyTrapAttack>, cShlParamAlchemyTr
     s << ::MtProperty(static_cast<MtObject*>(this), "mAreaEffectTime", &this->mAreaEffectTime, 0u, 0u);
 }
 
-const MtDTI& uShlAlchemCol<uShlAlchemyTrapAttack>::getDTI() const {
-    return uShlAlchemCol<uShlAlchemyTrapAttack>::DTI;
+MtObject* cShlParamAlchemCol<uShlAlchemCol<uShlAlchemyTrapAttack>, cShlParamAlchemyTrapAttack>::MyDTI::newInstance() const {
+    return new (16u) ::cShlParamAlchemCol<uShlAlchemCol<uShlAlchemyTrapAttack>, cShlParamAlchemyTrapAttack>;
 }
 
-uShlAlchemCol<uShlAlchemyTrapAttack>::~uShlAlchemCol() {
+const MtDTI& uShlAlchemCol<uShlAlchemyTrapAttack>::getDTI() const {
+    return uShlAlchemCol<uShlAlchemyTrapAttack>::DTI;
 }
 
 void uShlAlchemCol<uShlAlchemyTrapAttack>::updateSub() {
@@ -165,8 +165,30 @@ void uShlAlchemCol<uShlAlchemyTrapAttack>::kill() {
     this->::uShlBase::kill();
 }
 
+void uShlAlchemCol<uShlAlchemyTrapAttack>::callbackAttack(cHitInfo* pHitInfo) {
+    this->::uShlBase::callbackAttack(pHitInfo);
+    if (this->::uShlBase::mpOwner != nullptr) {
+        cpComponent* t0 = this->::uShlBase::mpOwner->mComponentMgr.::cComponentManager::find(::cpJob09::DTI, true);
+        if (t0 != nullptr) {
+            static_cast<cpJob09*>(t0)->::cpJob09::callbackAttackSubShellCommon(pHitInfo);
+        }
+    }
+    const cShlParamBase* t1 = this->::uShlBase::getShlParamBase();
+    if (t1 == nullptr) {
+        return;
+    }
+    const cShlParamAlchemCol<uShlAlchemCol<uShlAlchemyTrapAttack>, cShlParamAlchemyTrapAttack>* pParam = static_cast<const cShlParamAlchemCol<uShlAlchemCol<uShlAlchemyTrapAttack>, cShlParamAlchemyTrapAttack>*>(t1);
+    if (pParam->mAttackShlNo > -1) {
+        uShlBase* pShl = this->::uShlBase::createNextShl(static_cast<u32>(pParam->mAttackShlNo), 0u, true);
+        if (pShl != nullptr) {
+            if ((pParam->mAlchemyShlOption & 1u) != 0) {
+                pShl->setParent(static_cast<uCoord*>(pHitInfo->mpDfdModel), -1);
+            }
+        }
+    }
+}
+
 void uShlAlchemCol<uShlAlchemyTrapAttack>::updateEfcHandle() {
-    // Approximate from the ELF
     this->::uShlBase::updateEfcHandle();
     if (this->mpEfcAreaHandle == nullptr) {
         return;
@@ -178,11 +200,12 @@ void uShlAlchemCol<uShlAlchemyTrapAttack>::updateEfcHandle() {
     this->mpEfcAreaHandle = nullptr;
 }
 
-const MtDTI& uShlAlchemCol<uShlBase>::getDTI() const {
-    return uShlAlchemCol<uShlBase>::DTI;
+MtObject* uShlAlchemCol<uShlAlchemyTrapAttack>::MyDTI::newInstance() const {
+    return new (16u) ::uShlAlchemCol<uShlAlchemyTrapAttack>;
 }
 
-uShlAlchemCol<uShlBase>::~uShlAlchemCol() {
+const MtDTI& uShlAlchemCol<uShlBase>::getDTI() const {
+    return uShlAlchemCol<uShlBase>::DTI;
 }
 
 void uShlAlchemCol<uShlBase>::updateSub() {
@@ -197,8 +220,30 @@ void uShlAlchemCol<uShlBase>::kill() {
     this->::uShlBase::kill();
 }
 
+void uShlAlchemCol<uShlBase>::callbackAttack(cHitInfo* pHitInfo) {
+    this->::uShlBase::callbackAttack(pHitInfo);
+    if (this->::uShlBase::mpOwner != nullptr) {
+        cpComponent* t0 = this->::uShlBase::mpOwner->mComponentMgr.::cComponentManager::find(::cpJob09::DTI, true);
+        if (t0 != nullptr) {
+            static_cast<cpJob09*>(t0)->::cpJob09::callbackAttackSubShellCommon(pHitInfo);
+        }
+    }
+    const cShlParamBase* t1 = this->::uShlBase::getShlParamBase();
+    if (t1 == nullptr) {
+        return;
+    }
+    const cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>* pParam = static_cast<const cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>*>(t1);
+    if (pParam->mAttackShlNo > -1) {
+        uShlBase* pShl = this->::uShlBase::createNextShl(static_cast<u32>(pParam->mAttackShlNo), 0u, true);
+        if (pShl != nullptr) {
+            if ((pParam->mAlchemyShlOption & 1u) != 0) {
+                pShl->setParent(static_cast<uCoord*>(pHitInfo->mpDfdModel), -1);
+            }
+        }
+    }
+}
+
 void uShlAlchemCol<uShlBase>::updateEfcHandle() {
-    // Approximate from the ELF
     this->::uShlBase::updateEfcHandle();
     if (this->mpEfcAreaHandle == nullptr) {
         return;
@@ -210,11 +255,12 @@ void uShlAlchemCol<uShlBase>::updateEfcHandle() {
     this->mpEfcAreaHandle = nullptr;
 }
 
-const MtDTI& uShlAlchemCol<uShlEnchant>::getDTI() const {
-    return uShlAlchemCol<uShlEnchant>::DTI;
+MtObject* uShlAlchemCol<uShlBase>::MyDTI::newInstance() const {
+    return new (16u) ::uShlAlchemCol<uShlBase>;
 }
 
-uShlAlchemCol<uShlEnchant>::~uShlAlchemCol() {
+const MtDTI& uShlAlchemCol<uShlEnchant>::getDTI() const {
+    return uShlAlchemCol<uShlEnchant>::DTI;
 }
 
 void uShlAlchemCol<uShlEnchant>::updateSub() {
@@ -229,8 +275,30 @@ void uShlAlchemCol<uShlEnchant>::kill() {
     this->::uShlBase::kill();
 }
 
+void uShlAlchemCol<uShlEnchant>::callbackAttack(cHitInfo* pHitInfo) {
+    this->::uShlBase::callbackAttack(pHitInfo);
+    if (this->::uShlBase::mpOwner != nullptr) {
+        cpComponent* t0 = this->::uShlBase::mpOwner->mComponentMgr.::cComponentManager::find(::cpJob09::DTI, true);
+        if (t0 != nullptr) {
+            static_cast<cpJob09*>(t0)->::cpJob09::callbackAttackSubShellCommon(pHitInfo);
+        }
+    }
+    const cShlParamBase* t1 = this->::uShlBase::getShlParamBase();
+    if (t1 == nullptr) {
+        return;
+    }
+    const cShlParamAlchemCol<uShlAlchemCol<uShlEnchant>, cShlParamEnchant>* pParam = static_cast<const cShlParamAlchemCol<uShlAlchemCol<uShlEnchant>, cShlParamEnchant>*>(t1);
+    if (pParam->mAttackShlNo > -1) {
+        uShlBase* pShl = this->::uShlBase::createNextShl(static_cast<u32>(pParam->mAttackShlNo), 0u, true);
+        if (pShl != nullptr) {
+            if ((pParam->mAlchemyShlOption & 1u) != 0) {
+                pShl->setParent(static_cast<uCoord*>(pHitInfo->mpDfdModel), -1);
+            }
+        }
+    }
+}
+
 void uShlAlchemCol<uShlEnchant>::updateEfcHandle() {
-    // Approximate from the ELF
     this->::uShlBase::updateEfcHandle();
     if (this->mpEfcAreaHandle == nullptr) {
         return;
@@ -240,5 +308,9 @@ void uShlAlchemCol<uShlEnchant>::updateEfcHandle() {
     }
     *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this->mpEfcAreaHandle) + 96) = 0;
     this->mpEfcAreaHandle = nullptr;
+}
+
+MtObject* uShlAlchemCol<uShlEnchant>::MyDTI::newInstance() const {
+    return new (16u) ::uShlAlchemCol<uShlEnchant>;
 }
 

@@ -14,6 +14,7 @@ class MtObject;
 class MtProperty;
 class MtPropertyList;
 class MtUI;
+class cPrim;
 
 // Declarations
 class cPrimBuffer;
@@ -28,6 +29,7 @@ using u32 = unsigned int;
 
 class cPrimBuffer : public cPrimObj
 {
+    friend class cPrim;
 public:
     class MyDTI;
 public:
@@ -80,6 +82,30 @@ inline void* cPrimBuffer::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+#include "cPrim.h"
+
+inline void* cPrimBuffer::beginWrite(u32 size) {
+    u32 used_size = mUsedVBSize + size;
+    mWriteSize = 0;
+    if (used_size > mVBSize) {
+        reserveBuffer(0x20000);
+        if (mVBSize < size) {
+            return nullptr;
+        }
+    }
+    void* p_vb = mpCurrentVB;
+    mWriteSize = size;
+    return p_vb;
+}
+
+inline s32 cPrimBuffer::endWrite(bool commit) {
+    if (commit && mWriteSize != 0) {
+        mpCurrentVB = static_cast<u8*>(mpCurrentVB) + mWriteSize;
+        mUsedVBSize += mWriteSize;
+        mWriteSize = 0;
+    }
+    return nPrim::PRIM_ERR_NONE;
+}
 
 inline void cPrimBuffer::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cPrimBuffer::DTI)->memFree(p_addr);

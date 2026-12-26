@@ -20,11 +20,40 @@ class cCamImpBase;
 class cContextPlayerInfo;
 class cDamageMsg;
 class cDraw;
+class cEmActAirShrinkBlow;
+class cEmActBlow;
+class cEmActNmlTraceMove;
+class cEmActShrink;
+class cEmActSpBlow;
+class cEmActWind;
+class cFSMUnit;
 class cGUIUtility;
+class cHmActCatchWait;
+class cHmMagicChantCustomNextChant;
+class cHumanActAirCatchLadder;
+class cHumanActBaphometEXMWarp;
+class cHumanActDead;
+class cHumanActDeathWarp;
+class cHumanActDown;
+class cHumanActEm011041Magic;
+class cHumanActEnemyClimbEndure;
+class cHumanActErosionLost;
+class cHumanActStoneLost;
+class cHumanActWallClimbLand;
+class cJob01Custom01;
+class cJob04AttackAirLEnd;
+class cJob05ClimbEnemyAttackLoop;
+class cJob05Custom08_CatchWait;
+class cJob05Custom11Shot;
+class cJob06BackStep;
+class cJob09Custom01Attack;
+class cLightVolumePolyhedron;
+class cLightVolumeRectangle;
 class cMenuKeyConfig;
 class cParticle;
 class cParticleGenerator;
 class cParticleGeneratorFilter;
+class cPawnActInterAutoMotion;
 class cQuestPersonalData;
 class cSynchronization;
 class cpCatchCtrl;
@@ -34,41 +63,66 @@ class cpIKCtrl;
 class cpJob02;
 class cpJob06;
 class cpOmHakuryuu;
+class cpOmText;
+class cpReaction;
 class cpSoftBody;
+class cpWallExitCtrl;
 class cpWorkRate;
 namespace nFsm { class cCameraCtrl; }
+namespace nNetMsg { class cNetMsgCtrlAction; }
 class sCamera;
 class sCollision;
 class sControlManager;
 class sEffect;
 class sEffectExt;
+class sEventManager;
 class sGUIExt;
+class sGame;
+class sGrass;
+class sScene;
 class sSoundExt;
 class sUnit;
 class sUnitManager;
 class uActorModel;
+class uAdhesion;
+class uAmbientShadow;
 class uArmor;
 class uBaseEffect;
 class uBaseModel;
+class uCameraGame;
+class uChain;
+class uCharacter;
 class uCharacterEdit;
 class uCharacterEditBase;
+class uCnsChain;
 class uCnsLookAt;
+class uCnsParentN;
 class uCnsTinyChain;
 class uConstraint;
+class uControl;
 class uDDOActorModelPl;
+class uDDOBaseModel;
 class uDDOModel;
+class uDPEnvMap;
 class uDynamicSbc;
 class uEditSaveLoadFlow;
+class uEfCamNoPause;
 class uEffect;
+class uEffect2D;
 class uEffect2DExt;
+class uEffect2DExtNoPause;
 class uEffectEmitter;
 class uEffectExt;
+class uEffectExtNoPause;
 class uEnemy;
+class uEnvMap;
+class uFacial;
 class uFade;
 class uFilter;
 class uFullbodyIKHuman2;
 class uFullbodyIKHumanDDO;
 class uGUI;
+class uGUIAchievement;
 class uGUIAreaMaster;
 class uGUIArisenCard;
 class uGUIBase;
@@ -82,6 +136,8 @@ class uGUICaplinkProfileEdit;
 class uGUICaplinkTopMenu;
 class uGUICaplinkTrophyReceive;
 class uGUICharacterEdit;
+class uGUICharacterSelect;
+class uGUIClanShop;
 class uGUIClanStatus;
 class uGUICraft;
 class uGUIDogmaOrb;
@@ -90,11 +146,19 @@ class uGUIGPShopDialog;
 class uGUIGameMenu;
 class uGUIGaugeEnemy;
 class uGUIGaugeNpcBase;
+class uGUIGiveAndTake;
+class uGUIJobOrbTree;
+class uGUIMenuAreaInfo;
 class uGUIMissionResult;
 class uGUINewspaper;
 class uGUIOption;
+class uGUIPPShopBuy;
+class uGUIPSStore;
+class uGUIPawnExpedition;
 class uGUIPawnReview;
 class uGUIPointer;
+class uGUIPopBuffBonus;
+class uGUIPopCmd01;
 class uGUIPopRmcQuestInfo;
 class uGUIQuestBoard;
 class uGUIQuestDelivery;
@@ -102,42 +166,65 @@ class uGUIQuestList;
 class uGUIRankUp;
 class uGUIRetry;
 class uGUIRimWarp;
+class uGUIShop;
 class uGUISkill;
 class uGUISkillLvUp;
 class uGUIWarehouseSelect;
+class uGeometry2Collider;
+class uGrassReceiver;
 class uGrassWindDirection;
+class uGrassWindGlobal;
+class uGrassWindLine;
 class uGrassWindPoint;
 class uHuman;
 class uHumanEnemy;
+class uISC;
 class uLantern;
 class uLight;
+class uLightSpaceShadow;
+class uMetaSet;
 class uModel;
 class uMovie;
+class uMovieExt;
+class uOfsMotionCamera;
 class uOmShell;
 class uOmSwingModel;
 class uPointShadowExt;
+class uProjectionShadow;
+class uReflectionMap;
+class uReflectiveShadowMap;
 class uResidingCallDraw;
 class uRigidBody;
 class uScheduler;
+class uScrBaseModelDayNight;
+class uScreenSpace;
 class uScrollCollisionGeometry;
 class uScrollCollisionGeometryGroupModel;
 class uScrollCollisionGeometryModel;
 class uScrollCollisionSbc;
 class uShadow;
+class uShadowRegion;
 class uShlAlchemy;
+class uShlAlchemyObj;
 class uShlAlchemyTrap;
 class uShlBakuensen;
 class uShlBase;
 class uSimSoftBody;
 class uSky;
 class uSkyCloudModel;
+class uSkyInfiniteLight;
 class uSoundGenerator;
+class uStableShadow;
 class uStageJointMdl;
 class uStageMyRoom;
 class uStagePartsCtrl;
 class uStagePartsMdl;
 class uStageRevivalPawn;
+class uSynchroAdhesion;
+class uTextureBlend;
+class uUniformShadow;
 class uWeapon;
+class uWeather;
 
 // Declarations
 class cUnit;
@@ -159,11 +246,40 @@ class cUnit : public MtObject
     friend class cCamImpBase;
     friend class cContextPlayerInfo;
     friend class cDamageMsg;
+    friend class cEmActAirShrinkBlow;
+    friend class cEmActBlow;
+    friend class cEmActNmlTraceMove;
+    friend class cEmActShrink;
+    friend class cEmActSpBlow;
+    friend class cEmActWind;
+    friend class cFSMUnit;
     friend class cGUIUtility;
+    friend class cHmActCatchWait;
+    friend class cHmMagicChantCustomNextChant;
+    friend class cHumanActAirCatchLadder;
+    friend class cHumanActBaphometEXMWarp;
+    friend class cHumanActDead;
+    friend class cHumanActDeathWarp;
+    friend class cHumanActDown;
+    friend class cHumanActEm011041Magic;
+    friend class cHumanActEnemyClimbEndure;
+    friend class cHumanActErosionLost;
+    friend class cHumanActStoneLost;
+    friend class cHumanActWallClimbLand;
+    friend class cJob01Custom01;
+    friend class cJob04AttackAirLEnd;
+    friend class cJob05ClimbEnemyAttackLoop;
+    friend class cJob05Custom08_CatchWait;
+    friend class cJob05Custom11Shot;
+    friend class cJob06BackStep;
+    friend class cJob09Custom01Attack;
+    friend class cLightVolumePolyhedron;
+    friend class cLightVolumeRectangle;
     friend class cMenuKeyConfig;
     friend class cParticle;
     friend class cParticleGenerator;
     friend class cParticleGeneratorFilter;
+    friend class cPawnActInterAutoMotion;
     friend class cQuestPersonalData;
     friend class cSynchronization;
     friend class cpCatchCtrl;
@@ -173,41 +289,66 @@ class cUnit : public MtObject
     friend class cpJob02;
     friend class cpJob06;
     friend class cpOmHakuryuu;
+    friend class cpOmText;
+    friend class cpReaction;
     friend class cpSoftBody;
+    friend class cpWallExitCtrl;
     friend class cpWorkRate;
     friend class nFsm::cCameraCtrl;
+    friend class nNetMsg::cNetMsgCtrlAction;
     friend class sCamera;
     friend class sCollision;
     friend class sControlManager;
     friend class sEffect;
     friend class sEffectExt;
+    friend class sEventManager;
     friend class sGUIExt;
+    friend class sGame;
+    friend class sGrass;
+    friend class sScene;
     friend class sSoundExt;
     friend class sUnit;
     friend class sUnitManager;
     friend class uActorModel;
+    friend class uAdhesion;
+    friend class uAmbientShadow;
     friend class uArmor;
     friend class uBaseEffect;
     friend class uBaseModel;
+    friend class uCameraGame;
+    friend class uChain;
+    friend class uCharacter;
     friend class uCharacterEdit;
     friend class uCharacterEditBase;
+    friend class uCnsChain;
     friend class uCnsLookAt;
+    friend class uCnsParentN;
     friend class uCnsTinyChain;
     friend class uConstraint;
+    friend class uControl;
     friend class uDDOActorModelPl;
+    friend class uDDOBaseModel;
     friend class uDDOModel;
+    friend class uDPEnvMap;
     friend class uDynamicSbc;
     friend class uEditSaveLoadFlow;
+    friend class uEfCamNoPause;
     friend class uEffect;
+    friend class uEffect2D;
     friend class uEffect2DExt;
+    friend class uEffect2DExtNoPause;
     friend class uEffectEmitter;
     friend class uEffectExt;
+    friend class uEffectExtNoPause;
     friend class uEnemy;
+    friend class uEnvMap;
+    friend class uFacial;
     friend class uFade;
     friend class uFilter;
     friend class uFullbodyIKHuman2;
     friend class uFullbodyIKHumanDDO;
     friend class uGUI;
+    friend class uGUIAchievement;
     friend class uGUIAreaMaster;
     friend class uGUIArisenCard;
     friend class uGUIBase;
@@ -221,6 +362,8 @@ class cUnit : public MtObject
     friend class uGUICaplinkTopMenu;
     friend class uGUICaplinkTrophyReceive;
     friend class uGUICharacterEdit;
+    friend class uGUICharacterSelect;
+    friend class uGUIClanShop;
     friend class uGUIClanStatus;
     friend class uGUICraft;
     friend class uGUIDogmaOrb;
@@ -229,11 +372,19 @@ class cUnit : public MtObject
     friend class uGUIGameMenu;
     friend class uGUIGaugeEnemy;
     friend class uGUIGaugeNpcBase;
+    friend class uGUIGiveAndTake;
+    friend class uGUIJobOrbTree;
+    friend class uGUIMenuAreaInfo;
     friend class uGUIMissionResult;
     friend class uGUINewspaper;
     friend class uGUIOption;
+    friend class uGUIPPShopBuy;
+    friend class uGUIPSStore;
+    friend class uGUIPawnExpedition;
     friend class uGUIPawnReview;
     friend class uGUIPointer;
+    friend class uGUIPopBuffBonus;
+    friend class uGUIPopCmd01;
     friend class uGUIPopRmcQuestInfo;
     friend class uGUIQuestBoard;
     friend class uGUIQuestDelivery;
@@ -241,42 +392,65 @@ class cUnit : public MtObject
     friend class uGUIRankUp;
     friend class uGUIRetry;
     friend class uGUIRimWarp;
+    friend class uGUIShop;
     friend class uGUISkill;
     friend class uGUISkillLvUp;
     friend class uGUIWarehouseSelect;
+    friend class uGeometry2Collider;
+    friend class uGrassReceiver;
     friend class uGrassWindDirection;
+    friend class uGrassWindGlobal;
+    friend class uGrassWindLine;
     friend class uGrassWindPoint;
     friend class uHuman;
     friend class uHumanEnemy;
+    friend class uISC;
     friend class uLantern;
     friend class uLight;
+    friend class uLightSpaceShadow;
+    friend class uMetaSet;
     friend class uModel;
     friend class uMovie;
+    friend class uMovieExt;
+    friend class uOfsMotionCamera;
     friend class uOmShell;
     friend class uOmSwingModel;
     friend class uPointShadowExt;
+    friend class uProjectionShadow;
+    friend class uReflectionMap;
+    friend class uReflectiveShadowMap;
     friend class uResidingCallDraw;
     friend class uRigidBody;
     friend class uScheduler;
+    friend class uScrBaseModelDayNight;
+    friend class uScreenSpace;
     friend class uScrollCollisionGeometry;
     friend class uScrollCollisionGeometryGroupModel;
     friend class uScrollCollisionGeometryModel;
     friend class uScrollCollisionSbc;
     friend class uShadow;
+    friend class uShadowRegion;
     friend class uShlAlchemy;
+    friend class uShlAlchemyObj;
     friend class uShlAlchemyTrap;
     friend class uShlBakuensen;
     friend class uShlBase;
     friend class uSimSoftBody;
     friend class uSky;
     friend class uSkyCloudModel;
+    friend class uSkyInfiniteLight;
     friend class uSoundGenerator;
+    friend class uStableShadow;
     friend class uStageJointMdl;
     friend class uStageMyRoom;
     friend class uStagePartsCtrl;
     friend class uStagePartsMdl;
     friend class uStageRevivalPawn;
+    friend class uSynchroAdhesion;
+    friend class uTextureBlend;
+    friend class uUniformShadow;
     friend class uWeapon;
+    friend class uWeather;
 public:
     enum BEFLAG
     {
@@ -556,13 +730,6 @@ inline cUnit::cHardwareDispCtrl* cUnit::getHardwareDispCtrl() {
     return this->mpHardwareDispCtrl;
 }
 
-inline cUnit::cHardwareDispCtrl::cHardwareDispCtrl() {
-    this->mHard = 1;
-    this->mFlag = 0;
-    this->mOldFlag = 0;
-    this->mpOwner = nullptr;
-}
-
 inline void* cUnit::cHardwareDispCtrl::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -570,6 +737,69 @@ inline void* cUnit::cHardwareDispCtrl::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline MtAllocator* cUnit::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cUnit::DTI);
+}
+
+inline cUnit* cUnit::getNextUnit() const {
+    // unproven
+    return mpNextUnit;
+}
+
+inline bool cUnit::isDraw() const {
+    return (mBeFlag == BEFLAG_MOVE) & ((mUnitAttr & (UATTR_DRAW | UATTR_VISIBLE)) == (UATTR_DRAW | UATTR_VISIBLE));
+}
+
+__attribute__((used)) inline bool cUnit::isFix() const {
+    return (mUnitAttr & UATTR_FIX) != 0;
+}
+
+__attribute__((used)) inline void cUnit::kill() {
+    if (isFix()) {
+        return;
+    }
+    if (mBeFlag == BEFLAG_PRE_MOVE || mBeFlag == BEFLAG_MOVE) {
+        mBeFlag = BEFLAG_PRE_DELETE;
+    }
+}
+
+inline void cUnit::setDeltaTime(f32 dt) {
+    mDeltaTime = dt;
+}
+
+__attribute__((used)) inline void cUnit::setDraw(bool draw) {
+    bool IsDraw = isDraw();
+    if (draw) {
+        mUnitAttr |= UATTR_DRAW;
+    } else {
+        mUnitAttr &= ~UATTR_DRAW;
+    }
+    if (IsDraw && !isDraw()) {
+        callbackChangeVisibleTrueToFalse();
+    }
+}
+
+inline void cUnit::setVisible(bool visible) {
+    bool IsDraw = isDraw();
+    if (visible) {
+        mUnitAttr |= UATTR_VISIBLE;
+    } else {
+        mUnitAttr &= ~UATTR_VISIBLE;
+    }
+    if (IsDraw && !isDraw()) {
+        callbackChangeVisibleTrueToFalse();
+    }
+}
+
+inline cUnit::cHardwareDispCtrl::cHardwareDispCtrl() {
+    init();
+}
+
+inline cUnit::cHardwareDispCtrl::cHardwareDispCtrl(cUnit* pOwner) {
+    init();
+    this->mpOwner = pOwner;
+}
 
 inline void cUnit::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cUnit::DTI)->memFree(p_addr);

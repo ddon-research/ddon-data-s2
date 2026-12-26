@@ -9,6 +9,7 @@
 #include "../../MT/MtPropertyList.h"
 #include "../../XFramework/cDraw.h"
 #include "../../XFramework/cResource.h"
+#include "uCnsEdit.h"
 #include "../../XFramework/uConstraint.h"
 #include "../../XFramework/uModel.h"
 #ifndef DDON_STUB
@@ -31,16 +32,23 @@ uCnsScaleFix::uCnsScaleFix() {
 uCnsScaleFix::~uCnsScaleFix() {
 }
 
-__attribute__((weak)) void uCnsScaleFix::setResource(cResource* pRes) {
+void uCnsScaleFix::setResource(cResource* pRes) {
 }
 
 cResource* uCnsScaleFix::getResource() {
     return nullptr;
 }
 
-__attribute__((weak)) void uCnsScaleFix::adjust(uModel::Joint* pJnt, uModel* pModel) {
-    DDON_STUB("uCnsScaleFix::adjust")
-    /* stub */
+void uCnsScaleFix::adjust(uModel::Joint* pJnt, uModel* pModel) {
+    if (!mEnable) {
+        return;
+    }
+    if (mpCnsEdit != nullptr) {
+        MtVector3 Scl = mpCnsEdit->mScl;
+        pJnt->mWmat.m[0].setLength(Scl.x);
+        pJnt->mWmat.m[1].setLength(Scl.y);
+        pJnt->mWmat.m[2].setLength(Scl.z);
+    }
 }
 
 void uCnsScaleFix::remove() {
@@ -71,7 +79,7 @@ MtUI* uCnsScaleFix::createUI(MtProperty& prop) {
     return this->uConstraint::createUI(prop);
 }
 
-__attribute__((weak)) void uCnsScaleFix::draw(cDraw* pDraw) {
+void uCnsScaleFix::draw(cDraw* pDraw) {
 }
 
 void uCnsScaleFix::set(uModel* pModel, u32 JntNo, u32 Pri) {

@@ -4,11 +4,9 @@
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../XFramework/cDraw.h"
 #include "../../XFramework/cResource.h"
-#include "../../XFramework/cUnit.h"
 #include "cpIKCtrl.h"
 #include "../../XFramework/uConstraint.h"
 #include "../../XFramework/uModel.h"
@@ -24,15 +22,13 @@ void* uCnsIKHandle::operator new(size_t sz, u32 align) {
     return uCnsIKHandle::getAllocator()->memAlloc(sz, align, uCnsIKHandle::DTI.getID());
 }
 
-uCnsIKHandle::uCnsIKHandle() {
-    DDON_STUB("uCnsIKHandle::uCnsIKHandle")
-    /* stub */
+uCnsIKHandle::uCnsIKHandle() : mJoint(0), mpIKHandle(nullptr), mpIKCtrl(nullptr) {
 }
 
 uCnsIKHandle::~uCnsIKHandle() {
 }
 
-__attribute__((weak)) void uCnsIKHandle::setResource(cResource* pRes) {
+void uCnsIKHandle::setResource(cResource* pRes) {
 }
 
 cResource* uCnsIKHandle::getResource() {
@@ -71,7 +67,7 @@ MtUI* uCnsIKHandle::createUI(MtProperty& prop) {
     return this->uConstraint::createUI(prop);
 }
 
-__attribute__((weak)) void uCnsIKHandle::draw(cDraw* pDraw) {
+void uCnsIKHandle::draw(cDraw* pDraw) {
 }
 
 void uCnsIKHandle::set(uModel* pModel, u32 JntNo, u32 Pri) {
@@ -88,8 +84,7 @@ inline uCnsIKHandle::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u
 
 uCnsIKHandle::MyDTI uCnsIKHandle::DTI("uCnsIKHandle", &::uConstraint::DTI, 168ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uCnsIKHandle::MyDTI::newInstance() const {
-    DDON_STUB("uCnsIKHandle::MyDTI::newInstance")
-    return nullptr;
+MtObject* uCnsIKHandle::MyDTI::newInstance() const {
+    return new (16u) uCnsIKHandle;
 }
 

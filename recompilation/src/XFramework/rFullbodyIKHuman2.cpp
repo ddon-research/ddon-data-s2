@@ -15,7 +15,7 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) void rFullbodyIKHuman2::usage() {
+void rFullbodyIKHuman2::usage() {
 }
 
 const MtDTI& rFullbodyIKHuman2::getDTI() const {
@@ -104,7 +104,7 @@ MtUI* rFullbodyIKHuman2::createUI(MtProperty& prop) {
 
 static auto ddon_emit_0x01b5b790 __attribute__((used)) = &rFullbodyIKHuman2::getAssignedJointNum;
 
-__attribute__((weak)) void rFullbodyIKHuman2::setAssignedJointNum(u32 Num) {
+void rFullbodyIKHuman2::setAssignedJointNum(u32 Num) {
 }
 
 rFullbodyIKHuman2::JointAssign* rFullbodyIKHuman2::getAssignedJoint(u32 idx) {
@@ -129,10 +129,6 @@ bool rFullbodyIKHuman2::save(MtStream& out) {
     return sz.serializeBinary(out, static_cast<u16>(0), static_cast<MtObject*>(this), MtSerializer::MODE_STATE, static_cast<const MtDTI*>(&rFullbodyIKHuman2::DTI));
 }
 
-inline rFullbodyIKHuman2::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rFullbodyIKHuman2::MyDTI rFullbodyIKHuman2::DTI("rFullbodyIKHuman2", &::cResource::DTI, 1520ul, 0u, 0u);
-
 MtObject* rFullbodyIKHuman2::MyDTI::newInstance() const {
     return new (16u) rFullbodyIKHuman2;
 }
@@ -152,12 +148,15 @@ MtUI* rFullbodyIKHuman2::JointAssign::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
+MtObject* rFullbodyIKHuman2::JointAssign::MyDTI::newInstance() const {
+    return new (16u) rFullbodyIKHuman2::JointAssign;
+}
+
 inline rFullbodyIKHuman2::JointAssign::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 rFullbodyIKHuman2::JointAssign::MyDTI rFullbodyIKHuman2::JointAssign::DTI("rFullbodyIKHuman2::JointAssign", &::MtObject::DTI, 48ul, 0u, 0u);
 
-MtObject* rFullbodyIKHuman2::JointAssign::MyDTI::newInstance() const {
-    // Approximate from the ELF
-    return new (16u) rFullbodyIKHuman2::JointAssign;
-}
+inline rFullbodyIKHuman2::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rFullbodyIKHuman2::MyDTI rFullbodyIKHuman2::DTI("rFullbodyIKHuman2", &::cResource::DTI, 1520ul, 0u, 0u);
 

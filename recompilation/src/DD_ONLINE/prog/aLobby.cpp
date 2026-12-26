@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "aLobby.h"
 #include "../../MT/MtCollection.h"
 #include "../../MT/MtDTI.h"
@@ -7,6 +8,9 @@
 #include "aStage.h"
 #include "cNetGameServer.h"
 #include "cNetSessionManager.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "sArchiveManager.h"
 #include "sClanKyoten.h"
 #include "sDialogBase.h"
@@ -157,7 +161,7 @@ void aLobby::moveMain() {
     }
 }
 
-__attribute__((weak)) void aLobby::execDbgGameMenu() {
+void aLobby::execDbgGameMenu() {
 }
 
 void aLobby::final() {

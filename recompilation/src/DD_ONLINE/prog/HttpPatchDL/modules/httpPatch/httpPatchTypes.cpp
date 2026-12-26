@@ -20,7 +20,7 @@ void* via::module::http_patch::ParallelsFileData::operator new[](size_t sz, u32 
     return ::via::module::http_patch::ParallelsFileData::getAllocator()->memAlloc(sz, align, ::via::module::http_patch::ParallelsFileData::DTI.getID());
 }
 
-__attribute__((weak)) void via::module::http_patch::ParallelsFileData::operator delete(void* p_addr) {
+void via::module::http_patch::ParallelsFileData::operator delete(void* p_addr) {
     ::via::module::http_patch::ParallelsFileData::getAllocator()->memFree(p_addr);
 }
 
@@ -32,8 +32,7 @@ inline via::module::http_patch::ParallelsFileData::MyDTI::MyDTI(MT_CTSTR class_n
 
 via::module::http_patch::ParallelsFileData::MyDTI via::module::http_patch::ParallelsFileData::DTI("ParallelsFileData", &::MtObject::DTI, 376ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* via::module::http_patch::ParallelsFileData::MyDTI::newInstance() const {
-    DDON_STUB("via::module::http_patch::ParallelsFileData::MyDTI::newInstance")
-    return nullptr;
+MtObject* via::module::http_patch::ParallelsFileData::MyDTI::newInstance() const {
+    return new (16u) via::module::http_patch::ParallelsFileData;
 }
 

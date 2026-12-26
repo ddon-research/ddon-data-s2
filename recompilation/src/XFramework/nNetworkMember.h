@@ -15,6 +15,7 @@ class MtDTI;
 class MtProperty;
 class MtPropertyList;
 class MtUI;
+namespace nNetwork { class Match; }
 namespace nNetwork { class SessionDatabase; }
 namespace nNetwork { class SessionDriver; }
 namespace nNetwork { class VoiceChat; }
@@ -36,6 +37,7 @@ using u8 = unsigned char;
 namespace nNetwork {
     class Member : public ::MtObject
     {
+        friend class nNetwork::Match;
         friend class nNetwork::SessionDatabase;
         friend class nNetwork::SessionDriver;
         friend class nNetwork::VoiceChat;
@@ -144,6 +146,9 @@ namespace nNetwork {
     };
 }  // namespace nNetwork
 
+inline nNetwork::Member::~Member() {
+}
+
 inline void* nNetwork::Member::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -176,9 +181,27 @@ inline void nNetwork::Member::setRestrict(bool f) {
     this->mConfiguration = !f ? (this->mConfiguration & 0xFFFFFFBFu) : (this->mConfiguration | 64u);
 }
 
+inline u32 nNetwork::Member::getGroup() const {
+    return this->mGroup;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+#include <string.h>
+inline s32 nNetwork::Member::getRouteIndex() const {
+    return this->mRouteIndex;
+}
+
+inline void nNetwork::Member::setConfig(const void* bin) {
+    memcpy(mConfig, bin, sizeof(mConfig));
+}
+
+inline void nNetwork::Member::setTag(u32 tag) {
+    // unproven
+    mTag = tag;
+}
 
 inline void nNetwork::Member::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nNetwork::Member::DTI)->memFree(p_addr);

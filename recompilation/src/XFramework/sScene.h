@@ -23,8 +23,11 @@ class MtSphere;
 class MtUI;
 class MtVector3;
 class MtVector4;
+class cConeVolume;
 class cDraw;
 class cDynamicBVHCollision;
+class cPrim;
+class cSphereVolume;
 class cSwing;
 class cUnit;
 namespace nDraw { class InputLayout; }
@@ -32,10 +35,13 @@ namespace nDraw { class MaterialStd; }
 namespace nDraw { class Texture; }
 namespace nDraw { class VertexBuffer; }
 class rTexture;
+class sSceneExt;
+class uColorFog;
 class uFog;
 class uGrassWind;
 class uLight;
 class uShadow;
+class uShadowRegion;
 
 // Declarations
 struct LightEnumerationContext;
@@ -67,12 +73,18 @@ public:
 
 class sScene : public cSystem
 {
+    friend class cConeVolume;
+    friend class cPrim;
+    friend class cSphereVolume;
     friend class cSwing;
     friend class nDraw::MaterialStd;
+    friend class sSceneExt;
+    friend class uColorFog;
     friend class uFog;
     friend class uGrassWind;
     friend class uLight;
     friend class uShadow;
+    friend class uShadowRegion;
 public:
     enum GEOM
     {
@@ -413,6 +425,36 @@ inline sScene::TextureInfo::TextureInfo() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline f32 sScene::getCorrectBloomPassageFrame() {
+    return mCorrectBloomPassageFrame;
+}
+
+inline f32 sScene::getCorrectBloomUseFrame() {
+    return mCorrectBloomUseFrame;
+}
+
+inline nDraw::Texture* sScene::getSysTextureHandle(u32 tex) {
+    return this->mpSysTexture[tex];
+}
+
+inline void sScene::setApproximateLightingEnable(bool enable) {
+    this->mUseApproximateLighting = enable;
+}
+
+inline void sScene::setLightRestrictPS4(bool set) {
+    this->mLightRestrictPS4 = set;
+}
+
+inline sScene::Node::Node() {
+    // unproven
+    attr = 0;
+    handle = nullptr;
+}
+
+inline void* sScene::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::sScene::DTI)->memAlloc(sz, align, ::sScene::DTI.::MtDTI::mID);
+}
 
 inline void sScene::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sScene::DTI)->memFree(p_addr);

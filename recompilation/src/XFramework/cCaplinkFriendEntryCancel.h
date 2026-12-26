@@ -105,6 +105,14 @@ inline nCaplink::FriendEntryCancelReqCtx::FriendEntryCancelReqCtx() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline nCaplink::FriendEntryCancelReqCtx::JsonParser::JsonParser() {
+    // unproven
+}
+
+inline void nCaplink::FriendEntryCancelReqCtx::JsonParser::setParent(nCaplink::FriendEntryCancelReqCtx* parent) {
+    mpParent = parent;
+}
+
 inline void nCaplink::FriendEntryCancelReqCtx::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCaplink::FriendEntryCancelReqCtx::DTI)->memFree(p_addr);
 }

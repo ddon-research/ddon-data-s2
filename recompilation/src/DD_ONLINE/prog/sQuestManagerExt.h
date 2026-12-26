@@ -43,7 +43,10 @@ class cActiveQuestManager;
 class cAreaReleaseManager;
 class cCycleQuestManagerBase;
 class cCycleQuestSubCategoryManager;
+class cEmActBaphoFoundationStart;
+class cFSMOrder;
 class cJobMasterCtrl;
+class cMenuEntryBoardItem;
 class cNamedParam;
 class cNetGameServer;
 class cPRTManager;
@@ -62,6 +65,14 @@ class cQuestSvNoticeManager;
 class cQuestSvRequestManager;
 class cQuestTask;
 class cTalkMsgData;
+class cTalkStateEndQuest;
+class cTalkStateGrandMission;
+class cTalkStateJobMaster;
+class cTalkStatePawnQuest;
+class cTalkStateSpecial;
+class cpOmDoor;
+class cpOmEXM;
+class cpOmText;
 namespace nLayout { struct stLayoutID; }
 namespace nNet { struct stEntryBoardItemInfo; }
 namespace nQuest { class QUEST_ID; }
@@ -86,13 +97,18 @@ namespace nQuest { class cQuestDeliverRequestInfo; }
 namespace nQuest { class cQuestDeliveredInfo; }
 namespace nQuest { class cQuestMarker; }
 namespace nQuest { class cTalkData; }
+class sTalkManager;
 class uCharacter;
 class uControl;
+class uGUIAnnounce;
 class uGUIBase;
 class uGUIContentsBoard;
+class uGUIDogmaOrb;
 class uGUIEntryBoardInfo;
 class uGUIMissionInfo;
+class uGUINewspaper;
 class uGUIPopTopSel;
+class uGUIRimWarp;
 class uHuman;
 class uOmModel;
 
@@ -142,12 +158,30 @@ using uintptr = __uintptr_t;
 class sQuestManagerExt : public cSystem
 {
     friend class cCycleQuestManagerBase;
+    friend class cEmActBaphoFoundationStart;
+    friend class cFSMOrder;
+    friend class cMenuEntryBoardItem;
     friend class cNetGameServer;
+    friend class cQuestTask;
+    friend class cTalkStateEndQuest;
+    friend class cTalkStateGrandMission;
+    friend class cTalkStateJobMaster;
+    friend class cTalkStatePawnQuest;
+    friend class cTalkStateSpecial;
+    friend class cpOmDoor;
+    friend class cpOmEXM;
+    friend class cpOmText;
+    friend class sTalkManager;
+    friend class uCharacter;
+    friend class uGUIAnnounce;
     friend class uGUIBase;
     friend class uGUIContentsBoard;
+    friend class uGUIDogmaOrb;
     friend class uGUIEntryBoardInfo;
     friend class uGUIMissionInfo;
+    friend class uGUINewspaper;
     friend class uGUIPopTopSel;
+    friend class uGUIRimWarp;
     friend class uHuman;
 public:
     enum QUEST_RET
@@ -289,6 +323,7 @@ public:
 public:
     class cManagerInfo : public MtObject
     {
+        friend class sQuestManagerExt;
     public:
         class MyDTI;
     public:
@@ -371,6 +406,7 @@ public:
 public:
     class cFunctionInfo : public MtObject
     {
+        friend class sQuestManagerExt;
     public:
         class MyDTI;
     public:
@@ -454,6 +490,7 @@ public:
 public:
     class cTimer : public MtObject
     {
+        friend class sQuestManagerExt;
     public:
         class MyDTI;
         class cCallbackElapsedTime;
@@ -578,6 +615,7 @@ public:
 public:
     class cUnreleasedArea : public MtObject
     {
+        friend class sQuestManagerExt;
     public:
         class MyDTI;
     public:
@@ -1445,8 +1483,16 @@ inline void sQuestManagerExt::setNowCallEntryBoardQuestID(u32 id) {
     this->mNowCallEntryBoardQuestID = id;
 }
 
+inline bool sQuestManagerExt::isSaveRequestEntryInfoSave() {
+    return this->mIsSaveRequestEntryInfoSave;
+}
+
 inline bool sQuestManagerExt::isSaveEntrySearchFilterSave() {
     return this->mIsSaveEntrySearchFilterSave;
+}
+
+inline u32 sQuestManagerExt::getContentEntryNpcId() {
+    return this->mEntryNpcId;
 }
 
 inline sQuestManagerExt* sQuestManagerExt::getInstance() {
@@ -1578,11 +1624,195 @@ inline void* sQuestManagerExt::cSayInfo::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cAreaReleaseManager.h"
+#include "cQuestPartyManager.h"
+#include "cQuestResourceManager.h"
 #include "../../XFramework/sNetwork.h"
 #include "sNetworkExt.h"
 
+inline cAreaReleaseManager* sQuestManagerExt::getAreaReleaseMgr() const {
+    return static_cast<cAreaReleaseManager*>(this->getFunctionManager(nQuest::FUNCTION_TYPE_AREA_RELEASE));
+}
+
+inline cQuestFunctionManagerBase* sQuestManagerExt::getFunctionManager(nQuest::FUNCTION_TYPE type) const {
+    for (u32 i = 0; i < this->mFunctionInfo.mLength; ++i) {
+        sQuestManagerExt::cFunctionInfo* pInfo = static_cast<sQuestManagerExt::cFunctionInfo*>(this->mFunctionInfo.mpArray[i]);
+        if (pInfo != nullptr && pInfo->mType == type) {
+            return pInfo->getFunctionManager();
+        }
+    }
+    return nullptr;
+}
+
+inline MT_CTSTR sQuestManagerExt::getLightQuestPurpose(u32 Idx) const {
+    return getQuestResourceMgr()->getLightQuestPurpose(Idx);
+}
+
+inline nNetSv::E_CONTENT_TYPE sQuestManagerExt::getNowCallEntryBoardContentsType() {
+    // unproven
+    return mNowCallEntryBoardContentsType;
+}
+
+inline u32 sQuestManagerExt::getPartyBonusOrbNum() const {
+    u32 num = 0;
+    const u32 length = mPartyBonusInfoList.length();
+    for (u32 i = 0; i < length; i++) {
+        const nQuest::cPartyBonusInfo* pInfo = static_cast<const nQuest::cPartyBonusInfo*>(mPartyBonusInfoList.MtArray::operator[](i));
+        if (pInfo != nullptr && num < pInfo->getOrbNum()) {
+            num = pInfo->getOrbNum();
+        }
+    }
+    return num;
+}
+
+inline cQuestPartyManager* sQuestManagerExt::getQuestPartyMgr() const {
+    return static_cast<cQuestPartyManager*>(this->getFunctionManager(nQuest::FUNCTION_TYPE_PARTY));
+}
+
+inline bool sQuestManagerExt::isClearedQuest(nQuest::SV_QUEST_TYPE questType, nQuest::QUEST_ID questId) const {
+    const nQuest::QuestIdArray* pList;
+    switch (questType) {
+    case nQuest::SV_QUEST_TYPE_MAIN:
+        pList = &mClearedMainQuestList;
+        break;
+    case nQuest::SV_QUEST_TYPE_TUTORIAL:
+        pList = &mClearedTutorialQuestList;
+        break;
+    default:
+        pList = &mClearedEndContentsQuestList;
+        break;
+    }
+    const u32 questNum = pList->length();
+    for (u32 i = 0; i < questNum; i++) {
+        if (*(*pList)[i] != questId) {
+            continue;
+        }
+        return true;
+    }
+    return false;
+}
+
+inline bool sQuestManagerExt::isEnableNewspaper() {
+    return isEnableContents(7);
+}
+
+inline bool sQuestManagerExt::isGetCycleContentsInfoList() const {
+    return mIsGetCycleContentsInfoList;
+}
+
+inline void sQuestManagerExt::onNoticeType(nQuest::NOTICE_TYPE noticeType) {
+    lock();
+    mNoticeInfo.onoff(noticeType, true);
+    unlock();
+}
+
+inline void sQuestManagerExt::setEndContentsEntryClan(bool flag) {
+    mEntryClan = flag;
+}
+
 inline void sQuestManagerExt::setGetCycleContentsInfoList(bool flag) {
     mIsGetCycleContentsInfoList = flag;
+}
+
+inline void sQuestManagerExt::setNowCallCycleContentsScheduleId(u32 id) {
+    mNowCallCycleContentsScheduleId = id;
+}
+
+inline void sQuestManagerExt::setNowCallEntryBoardContentsType(nNetSv::E_CONTENT_TYPE type) {
+    mNowCallEntryBoardContentsType = type;
+}
+
+inline void sQuestManagerExt::setNowCallEntryBoardScheduleID(u32 id) {
+    mNowCallEntryBoardScheduleID = id;
+}
+
+inline sQuestManagerExt::cCallQuestAnnounce::cCallQuestAnnounce() {
+    mPurposeNo = -1;
+    mIsDelete = false;
+}
+
+inline void* sQuestManagerExt::cCallQuestAnnounce::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::sQuestManagerExt::cCallQuestAnnounce::DTI)->memAlloc(sz, align, ::sQuestManagerExt::cCallQuestAnnounce::DTI.::MtDTI::getID());
+}
+
+inline sQuestManagerExt::cFunctionInfo::cFunctionInfo(nQuest::FUNCTION_TYPE type, cQuestFunctionManagerBase* pMgr) {
+    mType = type;
+    mpFuncMgr = pMgr;
+}
+
+inline bool sQuestManagerExt::cFunctionInfo::isSameType(nQuest::FUNCTION_TYPE type) const {
+    return mType == type;
+}
+
+inline sQuestManagerExt::cManagerInfo::cManagerInfo(nQuest::QUEST_TYPE type, cQuestManagerBase* pMgr) {
+    mType = type;
+    mpMgr = pMgr;
+}
+
+inline bool sQuestManagerExt::cManagerInfo::isSameType(nQuest::QUEST_TYPE type) const {
+    return mType == type;
+}
+
+inline sQuestManagerExt::cQstFunctionCheck::cQstFunctionCheck(u32 FunctionId, nQuest::SCHEDULE_ID ScheduleId, s32 Param) {
+    mFunctionId = FunctionId;
+    mScheduleId = ScheduleId;
+    mParam = Param;
+}
+
+inline sQuestManagerExt::cSayInfo::cSayInfo() : mQuestId(nQuest::INVALID_QUEST_ID), mMsgIdx(0) {
+}
+
+inline u32 sQuestManagerExt::cSayInfo::getMsgIdx() const {
+    return mMsgIdx;
+}
+
+inline nQuest::QUEST_ID sQuestManagerExt::cSayInfo::getQuestId() const {
+    return mQuestId;
+}
+
+inline void* sQuestManagerExt::cSayInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::sQuestManagerExt::cSayInfo::DTI)->memAlloc(sz, align, ::sQuestManagerExt::cSayInfo::DTI.::MtDTI::getID());
+}
+
+inline f32 sQuestManagerExt::cTimer::correctTimer(f32 timer) const {
+    f32 correctTime = static_cast<f32>(mFinishTime - getCurrentTime());
+    if (__builtin_fabsf(correctTime - timer) > 1.0f) {
+        return correctTime;
+    }
+    return timer;
+}
+
+inline void sQuestManagerExt::cTimer::finish(bool isCallbackFinish) {
+    // unproven
+    mHasStarted = false;
+    mRemainingTime = 0.0f;
+    if (isCallbackFinish && mpCalssCallbackFinish != nullptr && mpCallbackFinish != nullptr) {
+        (mpCalssCallbackFinish->*mpCallbackFinish)();
+    }
+}
+
+inline t64 sQuestManagerExt::cTimer::getCurrentTime() const {
+    return static_cast<sNetworkExt*>(sNetwork::getInstance())->getWorldServerTimeSec();
+}
+
+inline bool sQuestManagerExt::cTimer::hasStarted() const {
+    return mHasStarted;
+}
+
+inline void sQuestManagerExt::cTimer::restartTimer(t64 finishTime) {
+    mStopTime = 0;
+    mFinishTime = finishTime;
+    mRemainingTime = correctTimer(mRemainingTime);
+}
+
+inline sQuestManagerExt::cTimer::cCallbackElapsedTime::cCallbackElapsedTime(u32 time, MtObject* pClass, void(MtObject::*pCallback)()) : mpCalss(pClass), mpCallback(pCallback), mTime(time) {
+}
+
+inline sQuestManagerExt::cTouchOmInfo::cTouchOmInfo() : mSetNo(0), mQuestSeq(0) {
+}
+
+inline sQuestManagerExt::cUnreleasedArea::cUnreleasedArea(u32 areaId) {
+    mAreaId = areaId;
 }
 
 inline MtAllocator* sQuestManagerExt::getAllocator() {
@@ -1664,6 +1894,10 @@ inline void sQuestManagerExt::cTimer::operator delete(void* p_addr) {
 
 inline void sQuestManagerExt::cTimer::stopTimer() {
     this->mStopTime = static_cast<sNetworkExt*>(::sNetwork::mpInstance)->mWorldServerTime.mTime;
+}
+
+inline void sQuestManagerExt::cCallQuestAnnounce::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::sQuestManagerExt::cCallQuestAnnounce::DTI)->memFree(p_addr);
 }
 
 inline void* sQuestManagerExt::cUnreleasedArea::operator new(size_t sz, u32 align) {

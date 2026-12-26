@@ -44,10 +44,13 @@ namespace nPhysics { struct CONTACT_INFO; }
 namespace nPhysics { class CONTACT_PAIR; }
 namespace nPhysics { struct CURRENT_RIGID_BODY_DATA; }
 namespace nPhysics { class Callback; }
+namespace nPhysics { namespace Constraint { class BallJoint; } }
+namespace nPhysics { namespace Constraint { class ConeTwist; } }
 namespace nPhysics { namespace Constraint { class Object; } }
 namespace nPhysics { class ID_ARRAY; }
 namespace nPhysics { struct INITIALIZE_PARAMETER; }
 namespace nPhysics { class ISLAND; }
+namespace nPhysics { class InertiaTensor; }
 namespace nPhysics { namespace IoSPU { struct CALCULATE_ISLAND; } }
 namespace nPhysics { namespace IoSPU { struct CALCULATE_VARIANCE; } }
 namespace nPhysics { namespace IoSPU { struct DETECT_COLLISION_PAIR; } }
@@ -110,9 +113,13 @@ using uintptr = __uintptr_t;
 namespace nPhysics {
     class System : public ::cSystem
     {
+        friend class nPhysics::Constraint::BallJoint;
+        friend class nPhysics::Constraint::ConeTwist;
         friend class nPhysics::Constraint::Object;
+        friend class nPhysics::InertiaTensor;
         friend class nPhysics::Listener::Collision;
         friend class nPhysics::RigidBody;
+        friend class nPhysics::StackMemory;
         friend class ::uRagdoll;
         friend class ::uRigidBody;
     public:
@@ -531,6 +538,60 @@ inline void* nPhysics::System::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline MtAllocator* nPhysics::System::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(nPhysics::System::DTI);
+}
+
+inline nPhysics::CONSTRAINT_HEADER* nPhysics::System::getConstraintHeader(const u32 id) {
+    return mConstraintHeader + mConstraintID.get_index_from_id(id);
+}
+
+inline u32 nPhysics::System::getConstraintID(nPhysics::CONSTRAINT* constraint) {
+    return static_cast<u32>((reinterpret_cast<uintptr>(constraint) - reinterpret_cast<uintptr>(mConstraint)) / sizeof(nPhysics::CONSTRAINT));
+}
+
+inline const nPhysics::CONTACT_PAIR& nPhysics::System::getContactPair(const u32 id) {
+    return mContactPair[id];
+}
+
+inline nPhysics::System* nPhysics::System::getInstance() {
+    // unproven
+    return mInstance;
+}
+
+inline u32 nPhysics::System::getMaxRigidBody() const {
+    return mMaxRigidBody;
+}
+
+inline const nPhysics::RIGID_BODY_LINK& nPhysics::System::getNextRigidBodyLink(const u32 id) {
+    return mNextRigidBodyLink[id];
+}
+
+inline u32 nPhysics::System::getNumNextRigidBodyLink(const u32 id) {
+    return mNumNextRigidBodyLink[id];
+}
+
+inline MtVector3 nPhysics::System::getStepGravity() {
+    return mStepGravity;
+}
+
+inline void nPhysics::System::lockCreateEntity() {
+    mCriticalSectionCreateEntity.lock();
+}
+
+inline void* nPhysics::System::memAlloc(size_t size, u32 alignment) {
+    return getAllocator()->memAlloc(size, alignment);
+}
+
+inline void nPhysics::System::memFree(void* address) {
+    getAllocator()->memFree(address);
+}
+
+inline void nPhysics::System::unlockCreateEntity() {
+    mCriticalSectionCreateEntity.unlock();
+}
 
 inline void nPhysics::System::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nPhysics::System::DTI)->memFree(p_addr);

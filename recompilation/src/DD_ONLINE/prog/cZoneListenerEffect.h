@@ -191,6 +191,14 @@ inline void* cZoneListenerEffectEFL::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void* cZoneListenerEffectColor::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cZoneListenerEffectColor::DTI)->memAlloc(sz, align, ::cZoneListenerEffectColor::DTI.::MtDTI::getID());
+}
+
+inline cZCEFLControl::cResourceSet* cZoneListenerEffectEFL::getResourceSet(u32 no) {
+    return mpResourceSet[no];
+}
+
 inline void* cZoneListenerEffect::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cZoneListenerEffect::DTI)->memAlloc(sz, align, ::cZoneListenerEffect::DTI.::MtDTI::getID());
 }
@@ -206,6 +214,10 @@ inline cZoneListenerEffect::cZoneListenerEffect() {
 
 inline void cZoneListenerEffectColor::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cZoneListenerEffectColor::DTI)->memFree(p_addr);
+}
+
+inline void* cZoneListenerEffectEFL::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cZoneListenerEffectEFL::DTI)->memAlloc(sz, align, ::cZoneListenerEffectEFL::DTI.::MtDTI::getID());
 }
 
 inline void cZoneListenerEffectEFL::operator delete(void* p_addr) {

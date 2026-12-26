@@ -140,6 +140,10 @@ inline void cDamageMsg::setAtkAdjustUniqueId(u16 uID) {
     this->mData.mAtkAdjustUniqueId = uID;
 }
 
+inline u32 cDamageMsg::getShlOwnerUID() const {
+    return this->mData.mShlOwnerID;
+}
+
 inline bool cDamageMsg::isReceiveInfo() const {
     return this->mData.mIsReceiveInfo;
 }
@@ -162,6 +166,52 @@ inline u32 cDamageMsg::getShlOwnerIDPrivate() const {
 
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtMemoryAllocator.h"
+
+inline cDamageMsg::cDamageMsg() {
+    setAttackerUIDPrivate(0u);
+    setAttackParamUIDPrivate(0u);
+    setDfdNodeUIDPrivate(0u);
+    setAtkAdjustUniqueIdPrivate(0u);
+    setDamageDirPrivate(MtVector3::Zero);
+    setAttackerShlPrivate(false);
+    setShlOwnerIDPrivate(0u);
+    setReceiveInfoPrivate(false);
+    setAttackAttrPrivate(0u);
+}
+
+inline void cDamageMsg::setAtkAdjustUniqueIdPrivate(u16 NewValue) {
+    mData.mAtkAdjustUniqueId = NewValue;
+}
+
+inline void cDamageMsg::setAttackAttrPrivate(u32 NewValue) {
+    mData.mAttackAttr = NewValue;
+}
+
+inline void cDamageMsg::setAttackParamUIDPrivate(u64 NewValue) {
+    // unproven
+    mData.mAttackParamUID = NewValue;
+}
+
+inline void cDamageMsg::setAttackerShlPrivate(bool NewValue) {
+    mData.mIsAttackerShl = NewValue;
+}
+
+inline void cDamageMsg::setDamageDirPrivate(const MtVector3& NewValue) {
+    mData.mDamageDir = NewValue;
+}
+
+inline void cDamageMsg::setDfdNodeUIDPrivate(u64 NewValue) {
+    // unproven
+    mData.mDfdNodeUID = NewValue;
+}
+
+inline void cDamageMsg::setReceiveInfoPrivate(bool NewValue) {
+    mData.mIsReceiveInfo = NewValue;
+}
+
+inline void cDamageMsg::setShlOwnerIDPrivate(u32 NewValue) {
+    mData.mShlOwnerID = NewValue;
+}
 
 inline MtAllocator* cDamageMsg::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cDamageMsg::DTI);

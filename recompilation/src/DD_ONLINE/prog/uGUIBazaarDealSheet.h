@@ -314,6 +314,15 @@ inline uGUIBazaarDealSheet::cListData::cListData() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "sGUIExt.h"
+
+inline MT_CTSTR uGUIBazaarDealSheet::getCmnMsg(u32 index) {
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), index);
+}
+
+inline MT_CTSTR uGUIBazaarDealSheet::getMsg(u32 index) {
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, index);
+}
 
 inline MtAllocator* uGUIBazaarDealSheet::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIBazaarDealSheet::DTI);

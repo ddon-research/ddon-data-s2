@@ -85,6 +85,10 @@ inline void* rSoundPhysicsList::operator new(size_t sz, void* p_addr) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline u32 rSoundPhysicsList::getNumMaterial() {
+    return mHeader.NumMaterial;
+}
+
 inline void* rSoundPhysicsList::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rSoundPhysicsList::DTI)->memAlloc(sz, align, ::rSoundPhysicsList::DTI.::MtDTI::mID);
 }

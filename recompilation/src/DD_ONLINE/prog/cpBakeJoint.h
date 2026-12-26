@@ -20,6 +20,7 @@ class MtVector4;
 class cDraw;
 class cUnit;
 class rBakeJoint;
+class sNpcManager;
 class uModel;
 
 // Declarations
@@ -36,6 +37,7 @@ using u8 = unsigned char;
 
 class cpBakeJoint : public cpComponent
 {
+    friend class sNpcManager;
 public:
     class MyDTI;
 public:
@@ -128,6 +130,12 @@ inline void* cpBakeJoint::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline void cpBakeJoint::bake() {
+    if (mpResource != nullptr && mpModel != nullptr) {
+        sBakingJointOrder::getInstance()->orderBakeQueue(mHandle, mpModel, sBakingJointOrder::ORDER_PRIORITY::NORMAL);
+    }
+}
 
 inline void cpBakeJoint::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cpBakeJoint::DTI)->memFree(p_addr);

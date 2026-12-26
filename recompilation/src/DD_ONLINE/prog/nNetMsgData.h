@@ -8,7 +8,10 @@
 
 // Forward declarations
 namespace nNetMsg { class cDecoder; }
-namespace nNetMsgData { namespace CtrlAction { struct stShlShot; } }
+namespace nNetMsgData { namespace GameNormal { struct stDoorData; } }
+namespace nNetMsgData { namespace GameNormal { struct stFlagData; } }
+namespace nNetMsgData { namespace SetNormal { struct stMasterReleaseInfo; } }
+namespace nNetMsgData { namespace SetNormal { struct stMasterRequestInfo; } }
 namespace nNetwork { class Coder; }
 namespace nNetwork { class Decoder; }
 namespace nObjCondition { struct stOcdActiveInfo; }
@@ -191,13 +194,29 @@ namespace nTool {
 }  // namespace nNetMsgData
 
 // Declarations
-namespace nNetMsgData { namespace Base { struct stMsgBaseData; } }
 namespace nNetMsgData { namespace CtrlAction { struct stBowActInfo; } }
 namespace nNetMsgData { namespace CtrlAction { struct stCatchInfo; } }
 namespace nNetMsgData { namespace CtrlAction { struct stMsgCtrlActionData; } }
+namespace nNetMsgData { namespace CtrlAction { struct stShlShot; } }
 namespace nNetMsgData { namespace CtrlBase { struct stMsgCtrlBaseData; } }
+namespace nNetMsgData { namespace GameBase { struct stMsgGameBaseData; } }
+namespace nNetMsgData { namespace GameEasy { struct stMsgGameEasyData; } }
+namespace nNetMsgData { namespace GameEasy { struct stPRTData; } }
+namespace nNetMsgData { namespace GameNormal { struct stEmDieData; } }
+namespace nNetMsgData { namespace GameNormal { struct stFreeMarker; } }
+namespace nNetMsgData { namespace GameNormal { struct stMsgGameNormalData; } }
+namespace nNetMsgData { namespace GameNormal { struct stPawnMsg; } }
+namespace nNetMsgData { namespace SetBase { struct stMsgSetBaseData; } }
+namespace nNetMsgData { namespace SetNormal { struct stCreateContext; } }
+namespace nNetMsgData { namespace SetNormal { struct stMasterChangeInfo; } }
+namespace nNetMsgData { namespace SetNormal { struct stMasterInfo; } }
+namespace nNetMsgData { namespace SetNormal { struct stMsgSetNormalData; } }
+namespace nNetMsgData { namespace ToolBase { struct stMsgToolBaseData; } }
+namespace nNetMsgData { namespace ToolEasy { struct stMsgToolEasyData; } }
+namespace nNetMsgData { namespace ToolNormal { struct stMsgToolNormalData; } }
 namespace nNetMsgData { struct stNetPos; }
 namespace nNetMsgData { struct stVector3; }
+namespace nNetMsgData { namespace Base { struct stMsgBaseData; } }
 namespace nNetMsgData { namespace Head { struct stMsgHead; } }
 
 // Type aliases from DWARF
@@ -301,11 +320,19 @@ namespace nNetMsgData {
 
 namespace nNetMsgData {
     namespace Base {
+
+        // Forward declarations
+        struct stMsgBaseData;
+
         struct stMsgBaseData
         {
         public:
             u8 mDummy;  // offset: 0x0
         };
+
+        stMsgBaseData* deserialize(const nNetMsgData::Head::stMsgHead& head, nNetMsg::cDecoder& dec);
+        void freeData(stMsgBaseData* pData);
+
     }  // namespace Base
 }  // namespace nNetMsgData
 
@@ -469,6 +496,27 @@ namespace nNetMsgData {
 }  // namespace nNetMsgData
 
 namespace nNetMsgData {
+    namespace CtrlAction {
+        struct stShlShot
+        {
+        public:
+            stShlShot();
+        public:
+            u8 mIndex;  // offset: 0x0
+            u8 mShlGroup;  // offset: 0x1
+            u8 mShlIndex;  // offset: 0x2
+            u8 mShlLockOnId;  // offset: 0x3
+            u32 mShlStatus;  // offset: 0x4
+            u32 mUid;  // offset: 0x8
+            u32 mId;  // offset: 0xc
+            nNetMsgData::stNetPos mPos;  // offset: 0x10
+            nNetMsgData::stNetPos mTargetPos;  // offset: 0x28
+            nNetMsgData::stVector3 mDir;  // offset: 0x40
+        };
+    }  // namespace CtrlAction
+}  // namespace nNetMsgData
+
+namespace nNetMsgData {
     namespace CtrlBase {
         struct stMsgCtrlBaseData
         {
@@ -478,8 +526,330 @@ namespace nNetMsgData {
     }  // namespace CtrlBase
 }  // namespace nNetMsgData
 
+namespace nNetMsgData {
+    namespace GameBase {
+        struct stMsgGameBaseData
+        {
+        public:
+            s32 dummy;  // offset: 0x0
+        };
+    }  // namespace GameBase
+}  // namespace nNetMsgData
+
+namespace nNetMsgData {
+    namespace GameEasy {
+        struct stMsgGameEasyData
+        {
+        public:
+            u8 mType;  // offset: 0x0
+            u32 mPRTNum;  // offset: 0x4
+            nNetMsgData::GameEasy::stPRTData* mpPRTData;  // offset: 0x8
+            u32 mPRTUniqueId;  // offset: 0x10
+            bool mIsFinalAnswer;  // offset: 0x14
+            bool mIsCancel;  // offset: 0x15
+            bool mIsAdvance;  // offset: 0x16
+            bool mIsReady;  // offset: 0x17
+            bool mIsReadyOK;  // offset: 0x18
+            u32 mAreaReleaseIdNum;  // offset: 0x1c
+            u32* mpAreaReleaseId;  // offset: 0x20
+            u32 mReadyBit;  // offset: 0x28
+            u32 mCancelBit;  // offset: 0x2c
+            u32 mFinishBit;  // offset: 0x30
+            u32 mEventMsgType;  // offset: 0x34
+            u32 mEventQstNo;  // offset: 0x38
+            u32 mEventMsgGrpNo;  // offset: 0x3c
+        };
+    }  // namespace GameEasy
+}  // namespace nNetMsgData
+
+namespace nNetMsgData {
+    namespace GameEasy {
+        struct stPRTData
+        {
+        public:
+            stPRTData();
+        public:
+            u16 mStageNo;  // offset: 0x0
+            u16 mQuestNo;  // offset: 0x2
+            u8 mBlockNo;  // offset: 0x4
+            u8 mProcessNo;  // offset: 0x5
+            u32 mSetMember;  // offset: 0x8
+            nNetMsgData::stVector3 mPos;  // offset: 0xc
+            f32 mScale;  // offset: 0x18
+        };
+    }  // namespace GameEasy
+}  // namespace nNetMsgData
+
+namespace nNetMsgData {
+    namespace GameNormal {
+        struct stEmDieData
+        {
+        public:
+            stEmDieData();
+        public:
+            u16 mArea;  // offset: 0x0
+            u16 mGroup;  // offset: 0x2
+            u16 mSetNo;  // offset: 0x4
+            u16 mCount;  // offset: 0x6
+            u16 mEmId;  // offset: 0x8
+        };
+    }  // namespace GameNormal
+}  // namespace nNetMsgData
+
+namespace nNetMsgData {
+    namespace GameNormal {
+        struct stFreeMarker
+        {
+        public:
+            stFreeMarker();
+        public:
+            f32 mPosXFreeMarker;  // offset: 0x0
+            f32 mPosYFreeMarker;  // offset: 0x4
+            f32 mPosZFreeMarker;  // offset: 0x8
+            s32 mStageNoFreeMarker;  // offset: 0xc
+            s32 mGroupNoFreeMarker;  // offset: 0x10
+            u8 mUpdateIndex;  // offset: 0x14
+        };
+    }  // namespace GameNormal
+}  // namespace nNetMsgData
+
+namespace nNetMsgData {
+    namespace GameNormal {
+        struct stMsgGameNormalData
+        {
+        public:
+            s32 mStageNo;  // offset: 0x0
+            s32 mStartPosNo;  // offset: 0x4
+            u8 mReviveStock;  // offset: 0x8
+            s32 mFlagNum;  // offset: 0xc
+            nNetMsgData::GameNormal::stFlagData* mpFlagData;  // offset: 0x10
+            u32 mPawnMsgNum;  // offset: 0x18
+            nNetMsgData::GameNormal::stPawnMsg* mpPawnMsg;  // offset: 0x20
+            u32 mEmDieNum;  // offset: 0x28
+            nNetMsgData::GameNormal::stEmDieData* mpEmDieData;  // offset: 0x30
+            u32 mDoorNum;  // offset: 0x38
+            nNetMsgData::GameNormal::stDoorData* mpDoorData;  // offset: 0x40
+            u32 mFreeMarkerNum;  // offset: 0x48
+            nNetMsgData::GameNormal::stFreeMarker* mpFreeMarker;  // offset: 0x50
+            u32 mPawnOrderMemberIndex;  // offset: 0x58
+            u32 mPawnOrderNo;  // offset: 0x5c
+        };
+    }  // namespace GameNormal
+}  // namespace nNetMsgData
+
+namespace nNetMsgData {
+    namespace GameNormal {
+        struct stPawnMsg
+        {
+        public:
+            stPawnMsg();
+        public:
+            u32 mMemberIndex;  // offset: 0x0
+            u32 mMsgNo;  // offset: 0x4
+        };
+    }  // namespace GameNormal
+}  // namespace nNetMsgData
+
+namespace nNetMsgData {
+    namespace SetBase {
+        struct stMsgSetBaseData
+        {
+        public:
+            s32 dummy;  // offset: 0x0
+        };
+    }  // namespace SetBase
+}  // namespace nNetMsgData
+
+namespace nNetMsgData {
+    namespace SetNormal {
+        struct stCreateContext
+        {
+        public:
+            u32 mId;  // offset: 0x0
+            u32 mUniqueId;  // offset: 0x4
+            s32 mStageNo;  // offset: 0x8
+            s32 mEncountArea;  // offset: 0xc
+            bool mAdditionalData;  // offset: 0x10
+            s32 mMasterIndex;  // offset: 0x14
+            nNetMsgData::stNetPos mPos;  // offset: 0x18
+            f32 mMoveSpeed;  // offset: 0x30
+            f32 mMoveAngle;  // offset: 0x34
+            f32 mAngleY;  // offset: 0x38
+            u32 mActNo;  // offset: 0x3c
+            u8 mActReqPrio;  // offset: 0x40
+            u16 mActAtkAdjustUniqueId;  // offset: 0x42
+            u32 mActFreeWork;  // offset: 0x44
+            HP_DATATYPE mHp[10];  // offset: 0x48
+            u16 mUseRegionBit;  // offset: 0x98
+            HP_DATATYPE mHpWhite;  // offset: 0xa0
+            u16 mCommonWork;  // offset: 0xa8
+            u16 mCustomWork;  // offset: 0xaa
+            u32 mOcdActiveMsgNum;  // offset: 0xac
+            nObjCondition::stOcdActiveInfo mOcdActiveMsgArray[75];  // offset: 0xb0
+            nNetMsgData::stNetPos mCliffPos;  // offset: 0x1e0
+            nNetMsgData::stVector3 mCliffNormal;  // offset: 0x1f8
+            nNetMsgData::stNetPos mCliffStartPos;  // offset: 0x208
+            nNetMsgData::stNetPos mCliffStartOldPos;  // offset: 0x220
+            nNetMsgData::stNetPos mWallClimbPos;  // offset: 0x238
+            nNetMsgData::stVector3 mWallClimbNormal;  // offset: 0x250
+            nNetMsgData::stNetPos mWallClimbLandPos;  // offset: 0x260
+            u32 mClimbEnemyUId;  // offset: 0x278
+            s32 mJointNo;  // offset: 0x27c
+            nNetMsgData::stVector3 mJointOffset;  // offset: 0x280
+            u16 mNodeIndex;  // offset: 0x28c
+            u16 mGeomIndex;  // offset: 0x28e
+            u32 mTargetUid;  // offset: 0x290
+            nNetMsgData::stNetPos mTargetPos;  // offset: 0x298
+            u32 mStateLive;  // offset: 0x2b0
+            s32 mEncountAreaBuff[3];  // offset: 0x2b4
+            u32 mEnemyStatusGroupNoNum;  // offset: 0x2c0
+            u32 mEnemyStatusGroupNo[16];  // offset: 0x2c4
+            u32 mEnemyStatusSubGroupNo[16];  // offset: 0x304
+            u64 mEnemyBitCtrlCollision;  // offset: 0x348
+            u8 mEnemyCtrlRegionSelectNo;  // offset: 0x350
+            u64 mEnemyBitCtrlParts;  // offset: 0x358
+            u64 mEnemyBitCtrlWorkRate;  // offset: 0x360
+            u64 mEnemyBitCtrlScale;  // offset: 0x368
+            u64 mEnemyBitCtrlMontage;  // offset: 0x370
+            u32 mEnemyBitCtrlSyncBit;  // offset: 0x378
+            u64 mAttackParamUIDForDmVec;  // offset: 0x380
+            f32 mEnchantRate;  // offset: 0x388
+            f32 mAilmentDamage;  // offset: 0x38c
+            f32 mShakeEndurance;  // offset: 0x390
+            f32 mRageShrinkEndurance;  // offset: 0x394
+            bool mEnemyWaitting;  // offset: 0x398
+            bool mEnemyStartWait;  // offset: 0x399
+            u16 mRegionCorePointID;  // offset: 0x39a
+            u16 mActiveTimer;  // offset: 0x39c
+            u8 mCatchType;  // offset: 0x39e
+            u8 mCatchJointNo;  // offset: 0x39f
+            u32 mCatchTargetUID;  // offset: 0x3a0
+        };
+    }  // namespace SetNormal
+}  // namespace nNetMsgData
+
+namespace nNetMsgData {
+    namespace SetNormal {
+        struct stMasterChangeInfo
+        {
+        public:
+            stMasterChangeInfo();
+        public:
+            u32 mUniqueId;  // offset: 0x0
+            s32 mMasterIndex;  // offset: 0x4
+        };
+    }  // namespace SetNormal
+}  // namespace nNetMsgData
+
+namespace nNetMsgData {
+    namespace SetNormal {
+        struct stMasterInfo
+        {
+        public:
+            stMasterInfo();
+        public:
+            u32 mUniqueId;  // offset: 0x0
+            s32 mMasterIndex;  // offset: 0x4
+        };
+    }  // namespace SetNormal
+}  // namespace nNetMsgData
+
+namespace nNetMsgData {
+    namespace SetNormal {
+        struct stMsgSetNormalData
+        {
+        public:
+            s32 mRequestNum;  // offset: 0x0
+            nNetMsgData::SetNormal::stMasterRequestInfo* mpRequestInfo;  // offset: 0x8
+            s32 mChangeNum;  // offset: 0x10
+            nNetMsgData::SetNormal::stMasterChangeInfo* mpChangeInfo;  // offset: 0x18
+            s32 mReleaseNum;  // offset: 0x20
+            nNetMsgData::SetNormal::stMasterReleaseInfo* mpReleaseInfo;  // offset: 0x28
+            s32 mInfoNum;  // offset: 0x30
+            nNetMsgData::SetNormal::stMasterInfo* mpInfo;  // offset: 0x38
+            bool mTerminateFlag;  // offset: 0x40
+            u32 mThrowUniqueId;  // offset: 0x44
+            s32 mThrowIndex;  // offset: 0x48
+            s32 mRequestCreateContextInfoNum;  // offset: 0x4c
+            nNetMsgData::SetNormal::stCreateContext* mpRequestCreateContextInfo;  // offset: 0x50
+            nNetMsgData::SetNormal::stCreateContext mCreateContextInfo;  // offset: 0x58
+        };
+    }  // namespace SetNormal
+}  // namespace nNetMsgData
+
+namespace nNetMsgData {
+    namespace ToolBase {
+        struct stMsgToolBaseData
+        {
+        public:
+            s32 dummy;  // offset: 0x0
+        };
+    }  // namespace ToolBase
+}  // namespace nNetMsgData
+
+namespace nNetMsgData {
+    namespace ToolEasy {
+        struct stMsgToolEasyData
+        {
+        public:
+            u8 mDipData[448];  // offset: 0x0
+            u32 mDpsHandle;  // offset: 0x1c0
+            u32 mProfileTargetID;  // offset: 0x1c4
+            u32 mProfileAttckerID[8];  // offset: 0x1c8
+            u32 mProfileTargetUID;  // offset: 0x1e8
+            u32 mProfileAttackerUID;  // offset: 0x1ec
+            u8 mProfileUnitState;  // offset: 0x1f0
+            u8 mProfileRegionNo_HP;  // offset: 0x1f1
+            u8 mProfileRegionNo_SH;  // offset: 0x1f2
+            HP_DATATYPE mProfileDamage;  // offset: 0x1f8
+            f32 mProfileShrink;  // offset: 0x200
+            f32 mProfileBlow;  // offset: 0x204
+            f32 mProfileShake;  // offset: 0x208
+            f32 mProfileDown;  // offset: 0x20c
+            bool mProfileIsShrink;  // offset: 0x210
+            bool mProfileIsBlow;  // offset: 0x211
+            bool mProfileIsShake;  // offset: 0x212
+            bool mProfileIsDown;  // offset: 0x213
+            bool mProfileIsToMain;  // offset: 0x214
+        };
+    }  // namespace ToolEasy
+}  // namespace nNetMsgData
+
+namespace nNetMsgData {
+    namespace ToolNormal {
+        struct stMsgToolNormalData
+        {
+        public:
+            s32 dummy;  // offset: 0x0
+        };
+    }  // namespace ToolNormal
+}  // namespace nNetMsgData
+
 inline nNetMsgData::CtrlAction::stBowActInfo::stBowActInfo() {
 }
 
 inline nNetMsgData::CtrlAction::stCatchInfo::stCatchInfo() {
+}
+
+inline nNetMsgData::GameEasy::stPRTData::stPRTData() {
+}
+
+inline nNetMsgData::GameNormal::stEmDieData::stEmDieData() {
+}
+
+inline nNetMsgData::GameNormal::stFreeMarker::stFreeMarker() {
+}
+
+inline nNetMsgData::GameNormal::stPawnMsg::stPawnMsg() {
+}
+
+inline nNetMsgData::SetNormal::stMasterChangeInfo::stMasterChangeInfo() {
+}
+
+inline nNetMsgData::SetNormal::stMasterInfo::stMasterInfo() {
+}
+
+template <typename T>
+void nNetMsgData::pop(T& val, nNetMsg::cDecoder& dec) {
+    dec >> val;
 }

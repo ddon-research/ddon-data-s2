@@ -5,6 +5,7 @@
 
 // Dependencies
 #include "../MT/MtDTI.h"
+#include "../MT/MtObject.h"
 #include "../MT/MtString.h"
 #include "cAIObject.h"
 #include "cAIUserProcess.h"
@@ -30,6 +31,7 @@ class cAIFSMLink;
 class cAIFSMNode;
 class cAIFSMNodeProcess;
 class rAIFSM;
+class rAIFSMList;
 
 // Type aliases from DWARF
 using MT_CHAR = char;
@@ -377,6 +379,96 @@ public:
     static MyDTI DTI;
 };
 
+class rAIFSMList : public cResource
+{
+public:
+    class MyDTI;
+    class Info;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    class Info : public MtObject
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        Info(MT_CTSTR n);
+        virtual ~Info();
+        virtual void createProperty(MtPropertyList& s);  // vtable slot 4
+        bool createFSM();
+        void destroyFSM();
+        rAIFSM* getFSM();
+    public:
+        MtString mName;  // offset: 0x8
+        u32 mAttribute;  // offset: 0x10
+        rAIFSM* mpFSM;  // offset: 0x18
+        static MyDTI DTI;
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    rAIFSMList();
+    virtual ~rAIFSMList();
+    virtual MT_CTSTR getExt() const;  // vtable slot 7
+    virtual bool load(MtStream& in);  // vtable slot 11
+    virtual void clear();  // vtable slot 15
+    virtual void setup();  // vtable slot 16
+    virtual void createProperty(MtPropertyList& s);  // vtable slot 4
+    Info* searchInfo(MT_CTSTR n);
+protected:
+    bool createInfoList(u32 num);
+    void clearInfoList();
+    void destroyInfoList();
+    void eraseInfoAll();
+    void eraseInfo(u32 index);
+    u32 getInfoNum();
+    void setInfoNum(u32 num);
+    Info* getInfo(u32 index);
+    void setInfo(Info* pInfo, u32 index);
+protected:
+    u32 mInfoNum;  // offset: 0x70
+    Info* * mpInfoList;  // offset: 0x78
+public:
+    static const u32 DATA_VERSION = 2;
+    static MyDTI DTI;
+};
+
 inline void* cAIFSMCluster::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -447,6 +539,11 @@ inline void* cAIFSMNodeProcess::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline cAIFSMNodeProcess::~cAIFSMNodeProcess() {
+    delete mpParameter;
+    mpParameter = nullptr;
+}
+
 inline cAICopiableParameter* cAIFSMNodeProcess::getParameter() {
     return this->mpParameter;
 }
@@ -462,9 +559,77 @@ inline rAIFSM::rAIFSM() {
     this->mpRootCluster = nullptr;
 }
 
+inline void* rAIFSMList::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline rAIFSMList::rAIFSMList() {
+    this->::cResource::mAttr = 18;
+    this->mInfoNum = 0;
+    this->mpInfoList = nullptr;
+}
+
+inline void* rAIFSMList::Info::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline MtAllocator* cAIFSMCluster::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
+inline u32 cAIFSMCluster::getInitialStateId() {
+    return mInitialStateId;
+}
+
+inline u32 cAIFSMCluster::getOwnerNodeUniqueId() {
+    return mOwnerNodeUniqueId;
+}
+
+inline bool cAIFSMLink::existCondition() {
+    // unproven
+    return mExistCondition;
+}
+
+inline u32 cAIFSMLink::getConditionId() {
+    // unproven
+    return mConditionId;
+}
+
+inline u32 cAIFSMLink::getDestinationNodeId() {
+    // unproven
+    return mDestinationNodeId;
+}
+
+inline u32 cAIFSMNode::checkSetting(u32 s) {
+    return mSetting & s;
+}
+
+inline bool cAIFSMNode::existConditionTrainsitionFromAll() {
+    return mExistConditionTrainsitionFromAll;
+}
+
+inline MtAllocator* cAIFSMNode::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
+inline u32 cAIFSMNode::getConditionTrainsitionFromAllId() {
+    return mConditionTrainsitionFromAllId;
+}
+
+inline cAIFSMCluster* cAIFSMNode::getSubCluster() {
+    // unproven
+    return mpSubCluster;
+}
+
+inline u32 cAIFSMNode::getUniqueId() {
+    return mUniqueId;
+}
 
 inline cAIFSMNodeProcess::cAIFSMNodeProcess(MT_CTSTR pname) {
     mpParameter = nullptr;
@@ -476,6 +641,11 @@ inline cAIFSMNodeProcess::cAIFSMNodeProcess(MT_CTSTR pname) {
     mpImportProcess = nullptr;
     mContainerName = pname;
     mCategoryName = "cAIFSMProcessContainer";
+}
+
+inline void cAIFSMNodeProcess::destroyParameter() {
+    delete mpParameter;
+    mpParameter = nullptr;
 }
 
 inline void* cAIFSMCluster::operator new(size_t sz, u32 align) {
@@ -512,4 +682,16 @@ inline void* rAIFSM::operator new(size_t sz, u32 align) {
 
 inline void rAIFSM::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::rAIFSM::DTI)->memFree(p_addr);
+}
+
+inline void* rAIFSMList::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::rAIFSMList::DTI)->memAlloc(sz, align, ::rAIFSMList::DTI.::MtDTI::mID);
+}
+
+inline void rAIFSMList::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::rAIFSMList::DTI)->memFree(p_addr);
+}
+
+inline void rAIFSMList::Info::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::rAIFSMList::Info::DTI)->memFree(p_addr);
 }

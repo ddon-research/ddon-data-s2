@@ -11,11 +11,12 @@
 #include "../MT/MtPropertyList.h"
 #include "sPad.h"
 #include "uCamera.h"
+#include "uCoord.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) void uFreeCamera::usage() {
+void uFreeCamera::usage() {
 }
 
 const MtDTI& uFreeCamera::getDTI() const {
@@ -27,7 +28,6 @@ void* uFreeCamera::operator new(size_t sz, u32 align) {
 }
 
 uFreeCamera::uFreeCamera() {
-    // Approximate from the ELF
     mpParent = nullptr;
     mParentNo = -1;
     mpTarget = nullptr;
@@ -77,9 +77,23 @@ void uFreeCamera::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mPadControl", &mPadControl, 0u, 0u);
 }
 
-__attribute__((weak)) MtMatrix uFreeCamera::getViewMat() {
-    DDON_STUB("uFreeCamera::getViewMat")
-    __builtin_unreachable();
+MtMatrix uFreeCamera::getViewMat() {
+    MtVector3 pos = mCameraPos;
+    MtVector3 tgt = mTargetPos;
+    if (mpParent != nullptr) {
+        MtMatrix wmat = mpParent->getWorldMatrix(mParentNo);
+        pos = pos.transform(wmat);
+        if (mpTarget == nullptr) {
+            tgt = tgt.transform(wmat);
+        }
+    }
+    if (mpTarget != nullptr) {
+        MtMatrix wmat = mpTarget->getWorldMatrix(mTargetNo);
+        tgt = tgt.transform(wmat);
+    }
+    MtMatrix vm;
+    vm.setLookAtRH(pos, tgt, mCameraUp);
+    return vm;
 }
 
 MtMatrix uFreeCamera::getProjMat() {
@@ -88,9 +102,16 @@ MtMatrix uFreeCamera::getProjMat() {
     return pj;
 }
 
-__attribute__((weak)) MtVector3 uFreeCamera::getWorldTargetPos() {
-    DDON_STUB("uFreeCamera::getWorldTargetPos")
-    __builtin_unreachable();
+MtVector3 uFreeCamera::getWorldTargetPos() {
+    MtVector3 tgt = mTargetPos;
+    if (mpTarget != nullptr) {
+        const MtMatrix& wmat = mpTarget->getWorldMatrix(mTargetNo);
+        tgt = tgt.transform(wmat);
+    } else if (mpParent != nullptr) {
+        const MtMatrix& wmat = mpParent->getWorldMatrix(mParentNo);
+        tgt = tgt.transform(wmat);
+    }
+    return tgt;
 }
 
 inline uFreeCamera::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -98,7 +119,6 @@ inline uFreeCamera::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u3
 uFreeCamera::MyDTI uFreeCamera::DTI("uFreeCamera", &::uCamera::DTI, 240ul, 0u, 0u);
 
 MtObject* uFreeCamera::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) uFreeCamera;
 }
 

@@ -21,11 +21,13 @@ class MtString;
 class MtVector3;
 class MtVector4;
 class cGUIFontFilter;
+class cGUIMessageAnalyzer;
 class cGUIObject;
 namespace nDraw { class Texture; }
 namespace nGUI { class Draw; }
 class rGUIFont;
 class rTexture;
+class sGUI;
 
 namespace nGUI {
     enum ALIGNMENT
@@ -448,6 +450,8 @@ namespace nGUI {
 
     class WrapPoint : public ::MtObject
     {
+        friend class ::cGUIMessageAnalyzer;
+        friend class ::sGUI;
     public:
         class MyDTI;
     public:
@@ -1161,6 +1165,7 @@ namespace nGUI {
     public:
         u32 type : 8;  // offset: 0x0
         u32 attr : 8;  // offset: 0x0
+        u32 : 16;
         nGUI::MTAG* pNext;  // offset: 0x8
         union
         {
@@ -1398,6 +1403,7 @@ namespace nGUI {
 namespace nGUI {
     class SamplerState : public ::MtObject
     {
+        friend class nGUI::Draw;
     public:
         enum SAMPLER_MODE
         {
@@ -1454,7 +1460,7 @@ namespace nGUI {
         u32 id;  // offset: 0x0
         u32 rtype : 2;  // offset: 0x4
         u32 resize : 1;  // offset: 0x4
-        s32 : 0;
+        u32 : 29;
         s32 l : 16;  // offset: 0x8
         s32 t : 16;  // offset: 0x8
         s32 r : 16;  // offset: 0xc
@@ -1565,6 +1571,67 @@ inline nGUI::TEXT_STATUS::TEXT_STATUS() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline void nGUI::calcScale(f32& offsetScale, f32& objectScale, const f32 localScale, const f32 parentScale, const nGUI::SCALING_TYPE type) {
+    switch (type) {
+    case SCALING_TYPE_NONE:
+        offsetScale = 1.0f;
+        objectScale = localScale;
+        break;
+    case SCALING_TYPE_POSITION:
+        offsetScale = parentScale;
+        objectScale = localScale;
+        break;
+    case SCALING_TYPE_SIZE:
+        offsetScale = 1.0f;
+        objectScale = parentScale * localScale;
+        break;
+    default:
+        offsetScale = parentScale;
+        objectScale = parentScale * localScale;
+        break;
+    }
+}
+
+inline u32 nGUI::getUTF8ByteCount(MT_CTSTR pChar) {
+    if ((*pChar & 0x80) == 0) {
+        return 1;
+    }
+    if ((*pChar & 0xe0) == 0xc0) {
+        return 2;
+    }
+    if ((*pChar & 0xf0) == 0xe0) {
+        return 3;
+    }
+    if ((*pChar & 0xf8) == 0xf0) {
+        return 4;
+    }
+    if ((*pChar & 0xfc) == 0xf8) {
+        return 5;
+    }
+    if ((*pChar & 0xfe) == 0xfc) {
+        return 6;
+    }
+    return 1;
+}
+
+inline nGUI::BufferObject::BufferObject() : valid(0), update(0), pBack(nullptr), pNext(nullptr) {
+}
+
+inline void nGUI::MessageDrawState::setColor(u32 col, u32 type) {
+    color = col;
+    switch (type) {
+    case nGUI::ICON_COLOR_NOINFLUENCE:
+        iconColor = 0xffffffff;
+        break;
+    case nGUI::ICON_COLOR_ALPHA:
+        iconColor = col | 0xffffff;
+        break;
+    case nGUI::ICON_COLOR_ALL:
+        iconColor = col;
+        break;
+    }
+}
 
 inline void nGUI::WrapPoint::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nGUI::WrapPoint::DTI)->memFree(p_addr);

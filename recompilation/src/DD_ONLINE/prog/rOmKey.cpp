@@ -18,8 +18,7 @@ const MtDTI& rOmKey::getDTI() const {
     return rOmKey::DTI;
 }
 
-__attribute__((noinline)) rOmKey::~rOmKey() {
-    // Approximate from the ELF
+rOmKey::~rOmKey() {
     if (mOmKey.mAutoDelete) {
         u32 v3_0;
         if (mOmKey.mLength != 0) {
@@ -106,10 +105,6 @@ bool rOmKey::save(MtStream& out) {
     return sz.serializeBinary(out, static_cast<u16>(0), static_cast<MtObject*>(this), MtSerializer::MODE_STATE, static_cast<const MtDTI*>(nullptr));
 }
 
-inline rOmKey::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rOmKey::MyDTI rOmKey::DTI("rOmKey", &::cResource::DTI, 176ul, 0u, 0u);
-
 MtObject* rOmKey::MyDTI::newInstance() const {
     return new (16u) rOmKey;
 }
@@ -128,12 +123,7 @@ void rOmKey::cOmKey::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mbHorizontal", &mbHorizontal, 0u, 0u);
 }
 
-inline rOmKey::cOmKey::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rOmKey::cOmKey::MyDTI rOmKey::cOmKey::DTI("rOmKey::cOmKey", &::MtObject::DTI, 48ul, 0u, 0u);
-
 MtObject* rOmKey::cOmKey::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) rOmKey::cOmKey;
 }
 
@@ -149,13 +139,21 @@ void rOmKey::cItem::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mColor", &mColor, 0u, 0u);
 }
 
+MtObject* rOmKey::cItem::MyDTI::newInstance() const {
+    return new (16u) rOmKey::cItem;
+}
+
+inline rOmKey::cOmKey::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rOmKey::cOmKey::MyDTI rOmKey::cOmKey::DTI("rOmKey::cOmKey", &::MtObject::DTI, 48ul, 0u, 0u);
+
 inline rOmKey::cItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 rOmKey::cItem::MyDTI rOmKey::cItem::DTI("rOmKey::cItem", &::MtObject::DTI, 16ul, 0u, 0u);
 
-MtObject* rOmKey::cItem::MyDTI::newInstance() const {
-    return new (16u) rOmKey::cItem;
-}
+inline rOmKey::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rOmKey::MyDTI rOmKey::DTI("rOmKey", &::cResource::DTI, 176ul, 0u, 0u);
 
 template MtTypedArray<rOmKey::cItem>::~MtTypedArray();
 

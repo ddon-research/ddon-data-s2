@@ -174,12 +174,34 @@ inline void* cSwingModel::operator new(size_t sz, void* p_addr) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline bool cSwingModel::updateCheck(const cSwingModel::SWING_CONTEXT& context) {
+    if (context.state[0].current_base != context.state[0].p_current_quant->vertex_base) {
+        return true;
+    }
+    if (context.state[0].current_stride != context.state[0].p_current_quant->vertex_stride) {
+        return true;
+    }
+    if (context.state[1].p_current_quant != nullptr) {
+        if (context.state[1].current_base != context.state[1].p_current_quant->vertex_base) {
+            return true;
+        }
+        if (context.state[1].current_stride != context.state[1].p_current_quant->vertex_stride) {
+            return true;
+        }
+    }
+    return false;
+}
+
 inline void* cSwing::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cSwing::DTI)->memAlloc(sz, align, ::cSwing::DTI.::MtDTI::mID);
 }
 
 inline void cSwing::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cSwing::DTI)->memFree(p_addr);
+}
+
+inline void* cSwingModel::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cSwingModel::DTI)->memAlloc(sz, align, ::cSwingModel::DTI.::MtDTI::mID);
 }
 
 inline void cSwingModel::operator delete(void* p_addr) {

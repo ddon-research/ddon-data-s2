@@ -154,6 +154,7 @@ public:
 public:
     struct stRegenerateOrder
     {
+        friend class cpErosionEnemy;
     public:
         stRegenerateOrder();
         void clear();
@@ -351,6 +352,10 @@ inline rErosionRegionScaleChange* cpErosionEnemy::getErosionScaleChangeRes() con
     return this->mpErosionScaleChangeRes;
 }
 
+inline bool cpErosionEnemy::stRegenerateOrder::isSeted() const {
+    return this->mIsSeted;
+}
+
 inline void* cpErosionSuperEnemy::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -368,6 +373,17 @@ inline rSoundRequest* cpErosionSuperEnemy::getErosionSuperSoundRes() const {
 #include "sEffectExt.h"
 #include "uCharacter.h"
 #include "uEnemy.h"
+
+inline bool cTentacleInfo::isTentacleActive() const {
+    return mTentacleState == SUB_TENTACLE_STATE_MOVE;
+}
+
+inline void cTentacleInfo::setOwner(uEnemy* pEnemy) {
+    this->mpEnemy = pEnemy;
+}
+
+inline cpErosionEnemy::stRegenerateOrder::stRegenerateOrder() : mRegionIndex(0), mPriority(static_cast<nRegionStatus::REGION_REGENERATE_PRIORITY>(10)), mIsSeted(false) {
+}
 
 inline void* cTentacleInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cTentacleInfo::DTI)->memAlloc(sz, align, ::cTentacleInfo::DTI.::MtDTI::getID());
@@ -422,7 +438,7 @@ inline void cpErosionSuperEnemy::activeCameraEffect() {
     if (this->::cpErosionEnemyBase::mpEnemy == nullptr) {
         return;
     }
-    if ((this->::cpErosionEnemyBase::mpEnemy->::uDDOModel::mUnitId & 2u) == 0) {
+    if (!this->::cpErosionEnemyBase::mpEnemy->::uDDOModel::mIsEnemy) {
         return;
     }
     static_cast<sEffectExt*>(::sEffect::mpInstance)->::sEffectExt::addOnceRequestEffectTypeSuperErosionCamData(&this->mEfcCameraHandleArray, static_cast<uEnemy*>(this->::cpErosionEnemyBase::mpEnemy));
@@ -436,7 +452,7 @@ inline void cpErosionSuperEnemy::disactiveCameraEffect() {
     if (this->::cpErosionEnemyBase::mpEnemy == nullptr) {
         return;
     }
-    if ((this->::cpErosionEnemyBase::mpEnemy->::uDDOModel::mUnitId & 2u) == 0) {
+    if (!this->::cpErosionEnemyBase::mpEnemy->::uDDOModel::mIsEnemy) {
         return;
     }
     static_cast<sEffectExt*>(::sEffect::mpInstance)->::sEffectExt::relOnceRequestEffectTypeSuperErosionCamData(&this->mEfcCameraHandleArray, static_cast<uEnemy*>(this->::cpErosionEnemyBase::mpEnemy));

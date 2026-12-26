@@ -221,6 +221,10 @@ inline void sCapture::setCurrentFrame(u32 frame) {
     this->mCurrentFrame = static_cast<s32>(frame * this->mSubFrameNum);
 }
 
+inline u32 sCapture::getCurrentFrame() const {
+    return static_cast<u32>(this->mCurrentFrame / this->mSubFrameNum);
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"

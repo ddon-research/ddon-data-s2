@@ -32,6 +32,7 @@ class sOmManager;
 class uCamera;
 
 // Declarations
+struct SysVtx;
 class uScreenSpace;
 
 // Type aliases from DWARF
@@ -42,6 +43,13 @@ using f32 = float;
 using s32 = int;
 using size_t = _Sizet;
 using u32 = unsigned int;
+
+struct SysVtx
+{
+public:
+    MtFloat2 pos;  // offset: 0x0
+    MtFloat2 uv;  // offset: 0x8
+};
 
 class uScreenSpace : public cUnit
 {
@@ -212,6 +220,22 @@ inline bool uScreenSpace::isDistortionEnabled() const {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline void uScreenSpace::setCameraPos(const MtVector3& pos) {
+    mCameraPos = pos;
+}
+
+inline void uScreenSpace::setCameraTarget(const MtVector3& tgt) {
+    mCameraTarget = tgt;
+}
+
+inline void uScreenSpace::setCameraUp(const MtVector3& up) {
+    mCameraUp = up;
+}
+
+inline void uScreenSpace::setVertices(u32 idx, const nPrim::PrimVertex& vv) {
+    mVertices[idx] = vv;
+}
 
 inline void uScreenSpace::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uScreenSpace::DTI)->memFree(p_addr);

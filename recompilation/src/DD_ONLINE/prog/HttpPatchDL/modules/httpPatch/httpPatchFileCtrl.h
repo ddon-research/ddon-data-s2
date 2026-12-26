@@ -481,6 +481,68 @@ inline void* via::module::http_patch::FileController::operator new(size_t sz, vo
 // Included after the classes: the generic bodies below need these complete.
 #include "../../../../../MT/MtAllocator.h"
 #include "../../../../../MT/MtMemoryAllocator.h"
+#include "../../../../../MT/MtStream.h"
+#include "../../../../../generated/shared/file.h"
+
+inline void via::module::http_patch::FileController::fileClose(const via::module::http_patch::FileController::CmdClose& cmd) {
+    cmd.hfilestream_ptr->close();
+}
+
+inline void via::module::http_patch::FileController::fileRemove(const via::module::http_patch::FileController::CmdRemove& cmd) {
+    if (::io::file::exist(cmd.src_path)) {
+        ::io::file::remove(cmd.src_path);
+    }
+    returnPathBlockBuffer(cmd.src_path);
+    const_cast<CmdRemove&>(cmd).src_path = nullptr;
+}
+
+inline void via::module::http_patch::FileController::fileUser(const via::module::http_patch::FileController::Command cmd_type, const via::module::http_patch::FileController::CmdUser& cmd) {
+    switch (cmd_type) {
+    case Command_UserCmdStr:
+        if (cmd.str.function != nullptr) {
+            cmd.str.function(cmd.this_ptr, cmd.str.path);
+            returnPathBlockBuffer(cmd.str.path);
+            const_cast<CmdUser&>(cmd).str.path = nullptr;
+        }
+        break;
+    case Command_UserCmdPtr:
+        if (cmd.ptr.function != nullptr) {
+            cmd.ptr.function(cmd.this_ptr, cmd.ptr.data_ptr);
+        }
+        break;
+    case Command_UserCmdValue:
+        if (cmd.value.function != nullptr) {
+            cmd.value.function(cmd.this_ptr, cmd.value.value);
+        }
+        break;
+    case Command_User:
+        if (cmd.none.function != nullptr) {
+            cmd.none.function(cmd.this_ptr);
+        }
+        break;
+    }
+}
+
+inline MtAllocator* via::module::http_patch::FileController::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::via::module::http_patch::FileController::DTI);
+}
+
+inline const via::module::http_patch::FileController::controller_t& via::module::http_patch::FileController::getExecuteLink() {
+    MtAutoCriticalSection lock(&mExecuteMutex);
+    controller_t* req_ptr = mExecuteLinkListTop;
+    mExecuteLinkListTop = req_ptr->next_ptr;
+    if (mExecuteLinkListTop == nullptr) {
+        mExecuteLinkListBottom = nullptr;
+    }
+    mExecuteCount--;
+    return *req_ptr;
+}
+
+inline void via::module::http_patch::FileController::setRequestLink(const via::module::http_patch::FileController::controller_t& controller_ptr) {
+    mRequestMutex.lock();
+    setRequestLinkNext(controller_ptr);
+    mRequestMutex.unlock();
+}
 
 inline void* via::module::http_patch::FileController::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::via::module::http_patch::FileController::DTI)->memAlloc(sz, align, ::via::module::http_patch::FileController::DTI.::MtDTI::getID());

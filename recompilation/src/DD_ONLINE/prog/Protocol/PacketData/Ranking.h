@@ -107,6 +107,17 @@ inline void* CDataRankingBoard::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline CDataRankingBoard::CDataRankingBoard() {
+    this->m_unId = 0;
+    this->m_unQuestId = 0;
+    this->m_ucState = 0;
+    this->m_unRegisterdNum = 0;
+    this->m_llBegin = 0;
+    this->m_llEnd = 0;
+    this->m_llExpire = 0;
+    this->m_llModified = 0;
+}
+
 inline void* CDataRankingData::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }

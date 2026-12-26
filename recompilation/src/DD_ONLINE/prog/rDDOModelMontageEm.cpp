@@ -32,7 +32,7 @@ void rDDOModelMontageEm::clear() {
     mpHeader = nullptr;
 }
 
-__attribute__((weak)) bool rDDOModelMontageEm::load(MtStream& in) {
+bool rDDOModelMontageEm::load(MtStream& in) {
     u32 size = in.getLength();
     mpHeader = static_cast<HEADER*>(getAllocator()->memAlloc(size, 16u));
     in.read(mpHeader, size);
@@ -58,14 +58,73 @@ MT_CTSTR rDDOModelMontageEm::getExt() const {
     return "dme";
 }
 
-__attribute__((weak)) u32 rDDOModelMontageEm::applyMontage(uModel* pmod, u32 no, rDDOModelMontageEm::PARTS_DISP dispType, bool setColor) {
-    DDON_STUB("rDDOModelMontageEm::applyMontage")
-    return {};
+u32 rDDOModelMontageEm::applyMontage(uModel* pmod, u32 no, rDDOModelMontageEm::PARTS_DISP dispType, bool setColor) {
+    if (mpHeader == nullptr || pmod == nullptr) {
+        return no;
+    }
+    no = no % mpHeader->montage_max;
+    if (mpHeader->mindex[no] == nullptr) {
+        no = 0;
+    }
+    rDDOModelMontageEm::MONTAGE* pmtg = mpHeader->mindex[no];
+    if (pmtg == nullptr) {
+        return 0;
+    }
+    applyCore(pmod, pmtg, dispType, setColor);
+    return no;
 }
 
-__attribute__((weak)) u32 rDDOModelMontageEm::applyMontageFirstSet(uModel* pmod, u32 no) {
-    DDON_STUB("rDDOModelMontageEm::applyMontageFirstSet")
-    return {};
+u32 rDDOModelMontageEm::applyMontageFirstSet(uModel* pmod, u32 no) {
+    HEADER* v0_3 = mpHeader;
+    u32 v5_6;
+    if (v0_3 != nullptr) {
+        if (pmod != nullptr) {
+            u32 v0_1 = v0_3->montage_max;
+            unsigned int v3_0;
+            if (no <= 4u) {
+                unsigned int i0_0 = 1;
+                u32 max;
+                for (;;) {
+                    if (i0_0 >= v0_1) {
+                        v3_0 = i0_0;
+                        break;
+                    } else {
+                        if (v0_3->mindex[i0_0] == nullptr) {
+                            v3_0 = i0_0;
+                            break;
+                        }
+                    }
+                    if ((i0_0 + 1u) <= 4u) {
+                        i0_0 = i0_0 + 1u;
+                    } else {
+                        max = i0_0 + 1u;
+                        v3_0 = max;
+                        break;
+                    }
+                }
+            } else {
+                v3_0 = v0_1;
+            }
+            MONTAGE* * v4_0 = v0_3->mindex;
+            unsigned int v4_3;
+            if (v4_0[no % v3_0] == nullptr) {
+                v4_3 = 0;
+            } else {
+                v4_3 = no % v3_0;
+            }
+            if (v4_0[v4_3] == nullptr) {
+                v5_6 = 0;
+            } else {
+                applyCore(pmod, v4_0[v4_3], PARTS_ON, true);
+                v5_6 = v4_3;
+            }
+        } else {
+            v5_6 = no;
+        }
+    } else {
+        v5_6 = no;
+    }
+    return v5_6;
 }
 
 __attribute__((weak)) void rDDOModelMontageEm::applyCore(uModel* pmod, rDDOModelMontageEm::MONTAGE* pmtg, rDDOModelMontageEm::PARTS_DISP dispType, bool setColor) {

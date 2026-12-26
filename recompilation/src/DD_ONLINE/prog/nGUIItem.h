@@ -25,6 +25,7 @@ class cCraftParam;
 class cItemParam;
 class cOmControl;
 class uGUIBase;
+class uGUIItem01;
 class uGUIItemBaggageEx;
 class uGUIItemBase01;
 class uGUIPick01;
@@ -93,6 +94,8 @@ public:
 namespace nGUIItem {
     class cItem : public ::cUIObject
     {
+        friend class nGUIItem::cItemList;
+        friend class ::uGUIItem01;
         friend class ::uGUIItemBaggageEx;
         friend class ::uGUIItemBase01;
     public:
@@ -217,6 +220,7 @@ namespace nGUIItem {
 namespace nGUIItem {
     class cItemList : public ::cUIObject
     {
+        friend class nGUIItem::cItem;
         friend class ::uGUIItemBase01;
         friend class ::uGUIPick01;
         friend class ::uGUIUseItemBase;
@@ -333,33 +337,7 @@ inline void* nGUIItem::cItem::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline nGUIItem::cItem::cItem() {
-    this->mSelect = false;
-    this->mpParent = nullptr;
-    this->mprItemParam = nullptr;
-    this->mpParam = nullptr;
-    this->mUseEnable = true;
-    this->mIsPut = true;
-    this->mCheckMode = false;
-    this->mFirstSelect = false;
-    this->mItemNo = 0;
-    this->mSlotNo = 0;
-    this->mLimitNum2 = 0;
-    this->mLimitNum3 = 0;
-    this->mNum = 0;
-    this->mLimitNum = 0;
-    this->mToSlotNo = -1;
-    this->mOmId = 0;
-    this->mLoadFrom = static_cast<nGUIItem::LOAD_FROM>(0);
-    this->mBagType = static_cast<nItem::E_STORAGE_TYPE>(0);
-    this->mToBagType = static_cast<nItem::E_STORAGE_TYPE>(0);
-}
-
 inline nGUIItem::cItem::~cItem() {
-}
-
-inline u32 nGUIItem::cItem::getItemNo() const {
-    return this->mItemNo;
 }
 
 inline cItemParam* nGUIItem::cItem::getItemParam() {
@@ -390,8 +368,92 @@ inline MoveItemUIDFromToVec& nGUIItem::cItemList::getItemList() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline nGUIItem::cItem::cItem() {
+    init();
+}
+
+inline u32 nGUIItem::cItem::getItemNo() const {
+    return mpParam != nullptr ? mpParam->getItemNo() : mItemNo;
+}
+
+inline MT_CTSTR nGUIItem::cItem::getUID() const {
+    return mpParam != nullptr ? mpParam->getUID() : nullptr;
+}
+
+inline void nGUIItem::cItem::setCheckMode(bool isCheckMode) {
+    mCheckMode = isCheckMode;
+}
+
+inline void nGUIItem::cItem::setToSlotNo(s32 ToSlotNo) {
+    mToSlotNo = ToSlotNo;
+}
+
+inline nGUIItem::cItemList::cItemList() {
+    mWaitFlag = 0u;
+    for (u32 i = 0; i < 7; i++) {
+        mItemArrays.elems[i].setAutoDelete(true);
+    }
+    mExItemArrays.elems[0].setAutoDelete(true);
+    mItemList.setAutoDelete(true);
+    mDeleteItemList.setAutoDelete(true);
+    mCheckList.setAutoDelete(false);
+    mBagType = nItem::STORAGE_TYPE_INVALID;
+    mTargetStorage = nItem::STORAGE_TYPE_INVALID;
+    mChangeStorage = nItem::STORAGE_TYPE_INVALID;
+}
+
+inline MtAllocator* nGUIItem::cItemList::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::nGUIItem::cItemList::DTI);
+}
+
+inline nItem::E_STORAGE_TYPE nGUIItem::cItemList::getBagType() {
+    return mBagType;
+}
+
+inline MtTypedArray<nGUIItem::cItem>& nGUIItem::cItemList::getCheckItemList() {
+    return mCheckList;
+}
+
+inline void* nGUIItem::cItemList::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::nGUIItem::cItemList::DTI.getID());
+}
+
+inline void nGUIItem::cItemList::setWaitFlag(u32 n) {
+    mWaitFlag = n;
+}
+
+inline nGUIItem::cLoadCategory::cLoadCategory() {
+    // unproven
+    init();
+}
+
+inline void nGUIItem::cLoadCategory::fill(bool b) {
+    // unproven
+    mEnableCategory.fill(b);
+}
+
+inline void nGUIItem::cLoadCategory::init() {
+    // unproven
+    fill(true);
+}
+
+inline nGUIItem::cLoadOption::cLoadOption(bool _removeEquip, bool _enableFreeSlot, bool _materialOnly, bool _extreamMission) {
+    // unproven
+    removeEquip = _removeEquip;
+    enableFreeSlot = _enableFreeSlot;
+    materialOnliy = _materialOnly;
+    extreamMission = _extreamMission;
+}
+
+inline nGUIItem::cSwitchStorage::cSwitchStorage(nItem::E_STORAGE_TYPE targetStorage, nItem::E_STORAGE_TYPE changeStorage) : mTargetStorage(targetStorage), mChangeStorage(changeStorage) {
+}
+
 inline void* nGUIItem::cItem::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nGUIItem::cItem::DTI)->memAlloc(sz, align, ::nGUIItem::cItem::DTI.::MtDTI::getID());
+}
+
+inline void nGUIItem::cItem::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nGUIItem::cItem::DTI)->memFree(p_addr);
 }
 
 inline void nGUIItem::cItemList::operator delete(void* p_addr) {

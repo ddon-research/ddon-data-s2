@@ -117,6 +117,14 @@ inline nCaplink::UserProfileModifyReqCtx::UserProfileModifyReqCtx() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline nCaplink::UserProfileModifyReqCtx::JsonParser::JsonParser() {
+    // unproven
+}
+
+inline void nCaplink::UserProfileModifyReqCtx::JsonParser::setParent(nCaplink::UserProfileModifyReqCtx* parent) {
+    mpParent = parent;
+}
+
 inline void nCaplink::UserProfileModifyReqCtx::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCaplink::UserProfileModifyReqCtx::DTI)->memFree(p_addr);
 }

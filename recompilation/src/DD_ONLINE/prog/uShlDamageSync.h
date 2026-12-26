@@ -189,6 +189,7 @@ public:
 
 class uShlDamageSyncBreak : public uShlBase
 {
+    friend class uShlDamageSync;
 public:
     class MyDTI;
 public:
@@ -227,6 +228,7 @@ public:
 
 class uShlDamageSyncCtrl : public uShlBase
 {
+    friend class uShlDamageSync;
     friend class uShlDamageSyncBreak;
 public:
     class MyDTI;
@@ -279,11 +281,17 @@ inline void* cShlParamDamageSync::operator new(size_t sz, void* p_addr) {
 inline cShlParamDamageSync::cShlParamDamageSync() {
 }
 
+inline cShlParamDamageSync::~cShlParamDamageSync() {
+}
+
 inline void* cShlParamDamageSyncBreak::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
 inline cShlParamDamageSyncBreak::cShlParamDamageSyncBreak() {
+}
+
+inline cShlParamDamageSyncBreak::~cShlParamDamageSyncBreak() {
 }
 
 inline void* cShlParamDamageSyncCtrl::operator new(size_t sz, void* p_addr) {
@@ -299,6 +307,9 @@ inline cShlParamDamageSyncCtrl::cShlParamDamageSyncCtrl() {
     this->mFirstIntervalTime = 0.0f;
     this->mPushCollisionNo = -1;
     this->mPushGroup = 0;
+}
+
+inline cShlParamDamageSyncCtrl::~cShlParamDamageSyncCtrl() {
 }
 
 inline void* uShlDamageSync::operator new(size_t sz, void* p_addr) {

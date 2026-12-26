@@ -12,6 +12,9 @@
 class MtAllocator;
 class MtDTI;
 class MtObject;
+class cEmActAirSwayedGetup;
+class cEmActDown;
+class cEmActJumpSwayedGetup;
 class rEmDmgTimerTbl;
 class uDDOModel;
 
@@ -29,6 +32,9 @@ using u32 = unsigned int;
 
 class cpEmDmgTimer : public cpComponent
 {
+    friend class cEmActAirSwayedGetup;
+    friend class cEmActDown;
+    friend class cEmActJumpSwayedGetup;
 public:
     class MyDTI;
 public:
@@ -92,6 +98,26 @@ inline void* cpEmDmgTimer::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "rEmDmgTimerTbl.h"
+
+inline bool cpEmDmgTimer::isEndActiveSwayTimer() {
+    return mSwayTimer <= 0.0f;
+}
+
+inline f32 cpEmDmgTimer::setTimer(nEnemy::DMG_TIMER_TYPE type) {
+    f32 timer = 0.0f;
+    if (mprEmDmgTimer != nullptr) {
+        const u32 num = mprEmDmgTimer->getDataNum();
+        for (u32 i = 0; i < num; ++i) {
+            const cEmDmgTimerTbl* pTbl = mprEmDmgTimer->getData(i);
+            if (pTbl != nullptr && pTbl->mType == type) {
+                timer = pTbl->mTimer;
+                break;
+            }
+        }
+    }
+    return timer;
+}
 
 inline MtAllocator* cpEmDmgTimer::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpEmDmgTimer::DTI);

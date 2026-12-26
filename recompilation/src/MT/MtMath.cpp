@@ -11,6 +11,10 @@ alignas(4) unsigned char MtFloat2_Zero_bytes[8] __asm__("_ZN8MtFloat24ZeroE") = 
 
 alignas(4) unsigned char MtFloat2_One_bytes[8] __asm__("_ZN8MtFloat23OneE") = {0x00, 0x00, 0x80, 0x3f, 0x00, 0x00, 0x80, 0x3f};
 
+alignas(4) unsigned char MtFloat2A_Zero_bytes[8] __asm__("_ZN9MtFloat2A4ZeroE") = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
+
+alignas(4) unsigned char MtFloat2A_One_bytes[8] __asm__("_ZN9MtFloat2A3OneE") = {0x00, 0x00, 0x80, 0x3f, 0x00, 0x00, 0x80, 0x3f};
+
 alignas(4) unsigned char MtFloat3_Zero_bytes[12] __asm__("_ZN8MtFloat34ZeroE") = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
 
 alignas(4) unsigned char MtFloat3_One_bytes[12] __asm__("_ZN8MtFloat33OneE") = {0x00, 0x00, 0x80, 0x3f, 0x00, 0x00, 0x80, 0x3f, 0x00, 0x00, 0x80, 0x3f};
@@ -62,14 +66,38 @@ void MtMatrix::setRotTransXYZ(const MtVector3& v, const MtVector3& trans) {
     m[3].w = 1.0f;
 }
 
-__attribute__((weak)) void MtMatrix::mulRotTransXYZ(const MtVector3& rot, const MtVector3& trans) {
-    DDON_STUB("MtMatrix::mulRotTransXYZ")
-    /* stub */
+void MtMatrix::mulRotTransXYZ(const MtVector3& rot, const MtVector3& trans) {
+    MtMatrix t;
+    t.setRotTransXYZ(rot, trans);
+    *this *= t;
 }
 
-__attribute__((weak)) void MtMatrix::setLookAtRH(const MtVector3& eye, const MtVector3& at, const MtVector3& up) {
-    DDON_STUB("MtMatrix::setLookAtRH")
-    /* stub */
+void MtMatrix::setLookAtRH(const MtVector3& eye, const MtVector3& at, const MtVector3& up) {
+    MtVector3 za = at;
+    MtVector3 pos = eye;
+    za -= pos;
+    za = za.normalize();
+    MtVector3 xa = up;
+    xa = xa.outerProduct(za);
+    xa = xa.normalize();
+    MtVector3 ya = za.outerProduct(xa);
+    MtVector3 e = eye;
+    m[0].x = -xa.x;
+    m[1].x = -xa.y;
+    m[2].x = -xa.z;
+    m[3].x = xa.innerProduct(e);
+    m[0].y = ya.x;
+    m[1].y = ya.y;
+    m[2].y = ya.z;
+    m[3].y = -ya.innerProduct(e);
+    m[0].z = -za.x;
+    m[1].z = -za.y;
+    m[2].z = -za.z;
+    m[3].z = za.innerProduct(e);
+    m[0].w = 0.0f;
+    m[1].w = 0.0f;
+    m[2].w = 0.0f;
+    m[3].w = 1.0f;
 }
 
 __attribute__((weak)) void MtMatrix::setLookAtLH(const MtVector3& eye, const MtVector3& at, const MtVector3& up) {
@@ -77,7 +105,7 @@ __attribute__((weak)) void MtMatrix::setLookAtLH(const MtVector3& eye, const MtV
     /* stub */
 }
 
-__attribute__((weak)) void MtMatrix::setPerspectiveFovRH(f32 near_plane, f32 far_plane, f32 fov, f32 aspect) {
+void MtMatrix::setPerspectiveFovRH(f32 near_plane, f32 far_plane, f32 fov, f32 aspect) {
     f32 h = 1.0f / tanf(fov * 0.5f);
     f32 w = h / aspect;
     f32 q = far_plane / (far_plane - near_plane);
@@ -92,7 +120,6 @@ __attribute__((weak)) void MtMatrix::setPerspectiveFovRH(f32 near_plane, f32 far
 }
 
 void MtMatrix::setPerspectiveFovLH(f32 near_plane, f32 far_plane, f32 fov, f32 aspect) {
-    // Approximate from the ELF
     float t0 = tanf(0.5f * fov);
     m[0].x = MtMatrix::Identity.m[0].x;
     m[0].y = MtMatrix::Identity.m[0].y;
@@ -109,74 +136,328 @@ void MtMatrix::setPerspectiveFovLH(f32 near_plane, f32 far_plane, f32 fov, f32 a
     m[2].w = 1.0f;
 }
 
-__attribute__((weak)) void MtMatrix::setPerspectiveRH(f32 w, f32 h, f32 near_plane, f32 far_plane) {
-    DDON_STUB("MtMatrix::setPerspectiveRH")
-    /* stub */
+void MtMatrix::setPerspectiveRH(f32 w, f32 h, f32 near_plane, f32 far_plane) {
+    float a = far_plane / (near_plane - far_plane);
+    // workaround
+    (&m[0].x)[0] = (near_plane + near_plane) / w;
+    (&m[0].x)[1] = 0.0f;
+    (&m[0].x)[2] = 0.0f;
+    (&m[0].x)[3] = 0.0f;
+    (&m[1].x)[0] = 0.0f;
+    (&m[1].x)[1] = (near_plane + near_plane) / h;
+    (&m[1].x)[2] = 0.0f;
+    (&m[1].x)[3] = 0.0f;
+    (&m[2].x)[0] = 0.0f;
+    (&m[2].x)[1] = 0.0f;
+    (&m[2].x)[2] = a;
+    (&m[2].x)[3] = -1.0f;
+    (&m[3].x)[0] = 0.0f;
+    (&m[3].x)[1] = 0.0f;
+    (&m[3].x)[2] = a * near_plane;
+    (&m[3].x)[3] = 0.0f;
 }
 
-__attribute__((weak)) void MtMatrix::setPerspectiveLH(f32 w, f32 h, f32 near_plane, f32 far_plane) {
-    DDON_STUB("MtMatrix::setPerspectiveLH")
-    /* stub */
+void MtMatrix::setPerspectiveLH(f32 w, f32 h, f32 near_plane, f32 far_plane) {
+    // workaround
+    (&m[0].x)[0] = (near_plane + near_plane) / w;
+    (&m[0].x)[1] = 0.0f;
+    (&m[0].x)[2] = 0.0f;
+    (&m[0].x)[3] = 0.0f;
+    (&m[1].x)[0] = 0.0f;
+    (&m[1].x)[1] = (near_plane + near_plane) / h;
+    (&m[1].x)[2] = 0.0f;
+    (&m[1].x)[3] = 0.0f;
+    (&m[2].x)[0] = 0.0f;
+    (&m[2].x)[1] = 0.0f;
+    (&m[2].x)[2] = far_plane / (far_plane - near_plane);
+    (&m[2].x)[3] = 1.0f;
+    (&m[3].x)[0] = 0.0f;
+    (&m[3].x)[1] = 0.0f;
+    (&m[3].x)[2] = near_plane * far_plane / (near_plane - far_plane);
+    (&m[3].x)[3] = 0.0f;
 }
 
-__attribute__((weak)) void MtMatrix::setOrthoRH(f32 w, f32 h, f32 zn, f32 zf) {
-    DDON_STUB("MtMatrix::setOrthoRH")
-    /* stub */
+void MtMatrix::setOrthoRH(f32 w, f32 h, f32 zn, f32 zf) {
+    // workaround
+    (&m[0].x)[0] = 2.0f / w;
+    (&m[0].x)[1] = 0.0f;
+    (&m[0].x)[2] = 0.0f;
+    (&m[0].x)[3] = 0.0f;
+    (&m[1].x)[0] = 0.0f;
+    (&m[1].x)[1] = 2.0f / h;
+    (&m[1].x)[2] = 0.0f;
+    (&m[1].x)[3] = 0.0f;
+    (&m[2].x)[0] = 0.0f;
+    (&m[2].x)[1] = 0.0f;
+    (&m[2].x)[2] = 1.0f / (zn - zf);
+    (&m[2].x)[3] = 0.0f;
+    (&m[3].x)[0] = 0.0f;
+    (&m[3].x)[1] = 0.0f;
+    (&m[3].x)[2] = zn / (zn - zf);
+    (&m[3].x)[3] = 1.0f;
 }
 
-__attribute__((weak)) void MtMatrix::setOrthoLH(f32 w, f32 h, f32 zn, f32 zf) {
-    DDON_STUB("MtMatrix::setOrthoLH")
-    /* stub */
+void MtMatrix::setOrthoLH(f32 w, f32 h, f32 zn, f32 zf) {
+    // workaround
+    (&m[0].x)[0] = 2.0f / w;
+    (&m[0].x)[1] = 0.0f;
+    (&m[0].x)[2] = 0.0f;
+    (&m[0].x)[3] = 0.0f;
+    (&m[1].x)[0] = 0.0f;
+    (&m[1].x)[1] = 2.0f / h;
+    (&m[1].x)[2] = 0.0f;
+    (&m[1].x)[3] = 0.0f;
+    (&m[2].x)[0] = 0.0f;
+    (&m[2].x)[1] = 0.0f;
+    (&m[2].x)[2] = 1.0f / (zf - zn);
+    (&m[2].x)[3] = 0.0f;
+    (&m[3].x)[0] = 0.0f;
+    (&m[3].x)[1] = 0.0f;
+    (&m[3].x)[2] = zn / (zn - zf);
+    (&m[3].x)[3] = 1.0f;
 }
 
-__attribute__((weak)) void MtMatrix::setAxisZ(const MtVector3& pos, const MtVector3& dir) {
-    DDON_STUB("MtMatrix::setAxisZ")
-    /* stub */
+void MtMatrix::setAxisZ(const MtVector3& pos, const MtVector3& dir) {
+    MtVector3 z = dir;
+    MtVector3 x;
+    MtVector3 y;
+    if (fabsf(z.innerProduct(MtVector3(0.0f, 1.0f, 0.0f))) <= 0.5f) {
+        x = z.outerProduct(MtVector3(0.0f, 1.0f, 0.0f)).normalize();
+        y = x.outerProduct(z);
+    } else {
+        y = z.outerProduct(MtVector3(1.0f, 0.0f, 0.0f)).normalize();
+        x = y.outerProduct(z);
+    }
+    m[0] = MtVector4(x, 0.0f);
+    m[1] = MtVector4(y, 0.0f);
+    m[2] = MtVector4(z, 0.0f);
+    m[3] = MtVector4(pos, 1.0f);
 }
 
-__attribute__((weak)) MtMatrix MtMatrix::inverse() const {
-    DDON_STUB("MtMatrix::inverse")
-    __builtin_unreachable();
+const MtVector3 MtMatrix::eulerAngleXYZ() const {
+    MtVector3 a;
+    a.pad_ = 0.0f;
+    const f32 t0 = m[0].z;
+    if (1.0f > t0) {
+        if (t0 > -1.0f) {
+            float t1 = atan2f(-m[1].z, m[2].z);
+            a.x = -t1;
+            float t2 = asinf(t0);
+            a.y = -t2;
+            float t3 = atan2f(-m[0].y, m[0].x);
+            a.z = -t3;
+            return a;
+        } else {
+            a.x = atan2f(m[1].x, m[1].y);
+            a.y = 1.5707964f;
+            a.z = 0.0f;
+            return a;
+        }
+    } else {
+        float t4 = atan2f(m[1].x, m[1].y);
+        a.x = -t4;
+        a.y = -1.5707964f;
+        a.z = 0.0f;
+        return a;
+    }
 }
 
-__attribute__((weak)) const MtVector3 MtMatrix::eulerAngleXYZ() const {
-    DDON_STUB("MtMatrix::eulerAngleXYZ")
-    __builtin_unreachable();
+const MtVector3 MtMatrix::eulerAngleXZY() const {
+    MtVector3 a;
+    a.pad_ = 0.0f;
+    const f32 t0 = m[0].y;
+    if (1.0f > t0) {
+        if (t0 > -1.0f) {
+            float t1 = atan2f(m[2].y, m[1].y);
+            a.x = -t1;
+            float t2 = asinf(-t0);
+            a.z = -t2;
+            float t3 = atan2f(m[0].z, m[0].x);
+            a.y = -t3;
+            return a;
+        } else {
+            float t5 = atan2f(m[2].x, m[2].z);
+            a.x = -t5;
+            a.y = 0.0f;
+            a.z = -1.5707964f;
+            return a;
+        }
+    } else {
+        float t4 = atan2f(-m[2].x, m[2].z);
+        a.x = -t4;
+        a.y = 0.0f;
+        a.z = 1.5707964f;
+        return a;
+    }
 }
 
-__attribute__((weak)) const MtVector3 MtMatrix::eulerAngleXZY() const {
-    DDON_STUB("MtMatrix::eulerAngleXZY")
-    __builtin_unreachable();
+const MtVector3 MtMatrix::eulerAngleYXZ() const {
+    MtVector3 a;
+    a.pad_ = 0.0f;
+    const f32 t0 = m[1].z;
+    if (1.0f > t0) {
+        if (t0 > -1.0f) {
+            float t1 = atan2f(m[0].z, m[2].z);
+            a.y = -t1;
+            float t2 = asinf(-t0);
+            a.x = -t2;
+            float t3 = atan2f(m[1].x, m[1].y);
+            a.z = -t3;
+            return a;
+        } else {
+            float t5 = atan2f(m[0].y, m[0].x);
+            a.y = -t5;
+            a.x = -1.5707964f;
+            a.z = 0.0f;
+            return a;
+        }
+    } else {
+        float t4 = atan2f(-m[0].y, m[0].x);
+        a.y = -t4;
+        a.x = 1.5707964f;
+        a.z = 0.0f;
+        return a;
+    }
 }
 
-__attribute__((weak)) const MtVector3 MtMatrix::eulerAngleYXZ() const {
-    DDON_STUB("MtMatrix::eulerAngleYXZ")
-    __builtin_unreachable();
+const MtVector3 MtMatrix::eulerAngleYZX() const {
+    MtVector3 a;
+    a.pad_ = 0.0f;
+    const f32 t0 = m[1].x;
+    if (1.0f > t0) {
+        if (t0 > -1.0f) {
+            float t1 = atan2f(-m[2].x, m[0].x);
+            a.y = -t1;
+            float t2 = asinf(t0);
+            a.z = -t2;
+            float t3 = atan2f(-m[1].z, m[1].y);
+            a.x = -t3;
+            return a;
+        } else {
+            a.y = atan2f(m[2].y, m[2].z);
+            a.z = 1.5707964f;
+            a.x = 0.0f;
+            return a;
+        }
+    } else {
+        float t4 = atan2f(m[2].y, m[2].z);
+        a.y = -t4;
+        a.z = -1.5707964f;
+        a.x = 0.0f;
+        return a;
+    }
 }
 
-__attribute__((weak)) const MtVector3 MtMatrix::eulerAngleYZX() const {
-    DDON_STUB("MtMatrix::eulerAngleYZX")
-    __builtin_unreachable();
+const MtVector3 MtMatrix::eulerAngleZXY() const {
+    MtVector3 a;
+    a.pad_ = 0.0f;
+    const f32 t0 = m[2].y;
+    if (1.0f > t0) {
+        if (t0 > -1.0f) {
+            float t1 = atan2f(-m[0].y, m[1].y);
+            a.z = -t1;
+            float t2 = asinf(t0);
+            a.x = -t2;
+            float t3 = atan2f(-m[2].x, m[2].z);
+            a.y = -t3;
+            return a;
+        } else {
+            a.z = atan2f(m[2].x, m[0].x);
+            a.x = 1.5707964f;
+            a.y = 0.0f;
+            return a;
+        }
+    } else {
+        float t4 = atan2f(m[0].z, m[0].x);
+        a.z = -t4;
+        a.x = -1.5707964f;
+        a.y = 0.0f;
+        return a;
+    }
 }
 
-__attribute__((weak)) const MtVector3 MtMatrix::eulerAngleZXY() const {
-    DDON_STUB("MtMatrix::eulerAngleZXY")
-    __builtin_unreachable();
+const MtVector3 MtMatrix::eulerAngleZYX() const {
+    MtVector3 a;
+    a.pad_ = 0.0f;
+    const f32 t0 = m[2].x;
+    if (1.0f > t0) {
+        if (t0 > -1.0f) {
+            float t1 = atan2f(m[1].x, m[0].x);
+            a.z = -t1;
+            float t2 = asinf(-t0);
+            a.y = -t2;
+            float t3 = atan2f(m[2].y, m[2].z);
+            a.x = -t3;
+            return a;
+        } else {
+            a.z = atan2f(m[0].y, m[0].z);
+            a.x = 0.0f;
+            a.y = -1.5707964f;
+            return a;
+        }
+    } else {
+        float t4 = atan2f(-m[0].y, -m[0].z);
+        a.z = -t4;
+        a.x = 0.0f;
+        a.y = 1.5707964f;
+        return a;
+    }
 }
 
-__attribute__((weak)) const MtVector3 MtMatrix::eulerAngleZYX() const {
-    DDON_STUB("MtMatrix::eulerAngleZYX")
-    __builtin_unreachable();
+void MtMatrix::setInterpolationXY(const MtMatrix& _a, const MtMatrix& _s, f32 rate) {
+    MtMatrix a = _a;
+    MtMatrix s = _s;
+    f32 ax = a.m[0].length();
+    f32 ay = a.m[1].length();
+    f32 az = a.m[2].length();
+    f32 sx = s.m[0].length();
+    f32 sy = s.m[1].length();
+    f32 sz = s.m[2].length();
+    a.m[0] = a.m[0].normalize();
+    a.m[1] = a.m[1].normalize();
+    a.m[2] = a.m[2].normalize();
+    s.m[0] = s.m[0].normalize();
+    s.m[1] = s.m[1].normalize();
+    s.m[2] = s.m[2].normalize();
+    m[0] = a.m[0] * rate + s.m[0] * (1.0f - rate);
+    m[2] = a.m[2] * rate + s.m[2] * (1.0f - rate);
+    m[3] = a.m[3] * rate + s.m[3] * (1.0f - rate);
+    m[0] = m[0].normalize();
+    m[2] = m[2].normalize();
+    m[1] = MtVector4(MtVector3(m[2]).outerProduct(m[0]), 0.0f);
+    m[1] = m[1].normalize();
+    m[2] = MtVector4(MtVector3(m[0]).outerProduct(m[1]), 0.0f);
+    m[0] *= ax * rate + sx * (1.0f - rate);
+    m[1] *= ay * rate + sy * (1.0f - rate);
+    m[2] *= az * rate + sz * (1.0f - rate);
 }
 
-__attribute__((weak)) void MtMatrix::setInterpolationXY(const MtMatrix& _a, const MtMatrix& _s, f32 rate) {
-    DDON_STUB("MtMatrix::setInterpolationXY")
-    /* stub */
-}
-
-__attribute__((weak)) void MtMatrix::setReflection(const MtVector4& _plane) {
-    DDON_STUB("MtMatrix::setReflection")
-    /* stub */
+void MtMatrix::setReflection(const MtVector4& _plane) {
+    MtVector3 plane(_plane);
+    f32 l = plane.length();
+    if (!(l < 1.1920929e-07f)) {
+        plane = plane * (1.0f / l);
+    }
+    f32 d = _plane.w / l;
+    f32& a = plane.x;
+    f32& b = plane.y;
+    f32& c = plane.z;
+    m[0].x = -2.0f * a * a + 1.0f;
+    m[0].y = -2.0f * b * a;
+    m[0].z = -2.0f * c * a;
+    m[0].w = 0.0f;
+    m[1].x = -2.0f * a * b;
+    m[1].y = -2.0f * b * b + 1.0f;
+    m[1].z = -2.0f * c * b;
+    m[1].w = 0.0f;
+    m[2].x = -2.0f * a * c;
+    m[2].y = -2.0f * b * c;
+    m[2].z = -2.0f * c * c + 1.0f;
+    m[2].w = 0.0f;
+    m[3].x = -2.0f * a * d;
+    m[3].y = -2.0f * b * d;
+    m[3].z = -2.0f * c * d;
+    m[3].w = 1.0f;
 }
 
 alignas(16) unsigned char MtMatrix_Zero_bytes[64] __asm__("_ZN8MtMatrix4ZeroE") = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
@@ -187,14 +468,63 @@ alignas(16) unsigned char MtMatrix_RGB2YCbCr_bytes[64] __asm__("_ZN8MtMatrix9RGB
 
 alignas(16) unsigned char MtMatrix_YCbCr2RGB_bytes[64] __asm__("_ZN8MtMatrix9YCbCr2RGBE") = {0x00, 0x00, 0x80, 0x3f, 0x00, 0x00, 0x80, 0x3f, 0x00, 0x00, 0x80, 0x3f, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x1e, 0x33, 0xb0, 0xbe, 0xe5, 0xd0, 0xe2, 0x3f, 0x00, 0x00, 0x00, 0x00, 0xbc, 0x74, 0xb3, 0x3f, 0xe1, 0xd1, 0x36, 0xbf, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x80, 0x3f};
 
-__attribute__((weak)) void MtQuaternion::setRotationArc(const MtVector3& v0, const MtVector3& v1) {
-    DDON_STUB("MtQuaternion::setRotationArc")
-    /* stub */
+alignas(16) unsigned char MtMatrix33_Zero_bytes[48] __asm__("_ZN10MtMatrix334ZeroE") = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
+
+alignas(16) unsigned char MtMatrix33_Identity_bytes[48] __asm__("_ZN10MtMatrix338IdentityE") = {0x00, 0x00, 0x80, 0x3f, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x80, 0x3f, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x80, 0x3f, 0x00, 0x00, 0x00, 0x00};
+
+void MtQuaternion::setRotationArc(const MtVector3& v0, const MtVector3& v1) {
+    f32 d = v1.innerProduct(v0);
+    if (d < -0.999f) {
+        MtVector3 axis;
+        if (fabsf(v0.x) < 0.01f) {
+            axis = MtVector3::AxisX;
+        } else if (fabsf(v0.y) < 0.01f) {
+            axis = MtVector3::AxisY;
+        } else {
+            axis = MtVector3::AxisZ;
+        }
+        MtVector3 side = v0.outerProduct(axis).normalizeFast();
+        setRotationAxis(side, 3.1415927f);
+    } else {
+        f32 s = sqrtf((d + 1.0f) * 2.0f);
+        MtVector3 c = v0.outerProduct(v1);
+        f32 rhs = 1.0f / s;
+        x = c.x * rhs;
+        y = c.y * rhs;
+        z = c.z * rhs;
+        w = s * 0.5f;
+    }
 }
 
-__attribute__((weak)) void MtQuaternion::setRotationMatrix(const MtMatrix& mat) {
-    DDON_STUB("MtQuaternion::setRotationMatrix")
-    /* stub */
+void MtQuaternion::setRotationMatrix(const MtMatrix& mat) {
+    static const int ms_iNext[3] = {1, 2, 0};
+    f32 fTrace = mat.m[0][0] + mat.m[1][1] + mat.m[2][2];
+    f32 fRoot;
+    if (fTrace > 0.0f) {
+        fRoot = sqrtf(fTrace + 1.0f);
+        w = 0.5f * fRoot;
+        fRoot = 0.5f / fRoot;
+        x = (mat.m[1][2] - mat.m[2][1]) * fRoot;
+        y = (mat.m[2][0] - mat.m[0][2]) * fRoot;
+        z = (mat.m[0][1] - mat.m[1][0]) * fRoot;
+    } else {
+        int i = 0;
+        if (mat.m[1][1] > mat.m[0][0]) {
+            i = 1;
+        }
+        if (mat.m[2].z > mat.m[i][i]) {
+            i = 2;
+        }
+        int j = ms_iNext[i];
+        int k = ms_iNext[j];
+        fRoot = sqrtf(mat.m[i][i] - mat.m[j][j] - mat.m[k][k] + 1.0f);
+        f32* apfQuat[3] = {&x, &y, &z};
+        *apfQuat[i] = 0.5f * fRoot;
+        fRoot = 0.5f / fRoot;
+        w = (mat.m[j][k] - mat.m[k][j]) * fRoot;
+        *apfQuat[j] = (mat.m[i][j] + mat.m[j][i]) * fRoot;
+        *apfQuat[k] = (mat.m[i][k] + mat.m[k][i]) * fRoot;
+    }
 }
 
 alignas(16) unsigned char MtQuaternion_Identity_bytes[16] __asm__("_ZN12MtQuaternion8IdentityE") = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x80, 0x3f};
@@ -252,4 +582,16 @@ alignas(16) unsigned char MtVector4_Min_bytes[16] __asm__("_ZN9MtVector43MinE") 
 alignas(16) unsigned char MtVector4_Max_bytes[16] __asm__("_ZN9MtVector43MaxE") = {0xff, 0xff, 0x7f, 0x7f, 0xff, 0xff, 0x7f, 0x7f, 0xff, 0xff, 0x7f, 0x7f, 0xff, 0xff, 0x7f, 0x7f};
 
 alignas(16) unsigned char MtVector4_Epsilon_bytes[16] __asm__("_ZN9MtVector47EpsilonE") = {0x00, 0x00, 0x00, 0x34, 0x00, 0x00, 0x00, 0x34, 0x00, 0x00, 0x00, 0x34, 0x00, 0x00, 0x00, 0x34};
+
+inline MtMath::MtMath() {
+    // unproven
+    for (u32 i = 0; i < 4096u; i++) {
+        mTfsin[i] = sinf((f32)i * 6.28318548f / 4096.0f);
+    }
+    for (u32 i = 0; i < 4096u; i++) {
+        MT_IF n;
+        n.f = 0.015625f;
+        mTfsqrt[i] = n.i;
+    }
+}
 

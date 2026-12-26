@@ -36,6 +36,7 @@ struct SceNpPartyRoomLeftInfo;
 struct SceNpSessionInvitationEventParam;
 struct SceRtcTick;
 struct _SceKernelSema;
+class cHttpClient;
 class sGuideBase;
 
 // Declarations
@@ -68,6 +69,7 @@ class MtNetMediator : public MtNetObject
 {
     friend class MtNet::PS4Psn::Context;
     friend class MtNetCore;
+    friend class cHttpClient;
     friend class sGuideBase;
 public:
     enum PresenceFlag
@@ -274,6 +276,15 @@ private:
     static const s32 MAX_NUM_PLAYER_HISTORY = 16;
 };
 
+inline MtNetMediator* MtNetMediator::getInstance() {
+    return ::MtNetMediator::mpInstance;
+}
+
 inline s32 MtNetMediator::getNpScoreGameDataRankThreashold(s32 board_id) {
     return 100;
+}
+
+inline const MtNetCore::InitParam& MtNetMediator::getInitParam() const {
+    // unproven
+    return mInitParam;
 }

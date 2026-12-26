@@ -661,12 +661,32 @@ inline uGUIPartyList::cGUIPageListPlayerSearch::cGUIPageListPlayerSearch() {
 #include "cMenuSupport.h"
 #include "sMenu.h"
 
+inline void uGUIPartyList::evDispChange() {
+    mDispMode = (mDispMode + 1) % DISP_MODE_NUM;
+    mIsDispUpdate = true;
+}
+
 inline MtAllocator* uGUIPartyList::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIPartyList::DTI);
 }
 
+inline bool uGUIPartyList::isShortCutWait() {
+    return mShortCutWaitFrame != 0;
+}
+
 inline void* uGUIPartyList::operator new(size_t sz, u32 align) {
     return uGUIPartyList::getAllocator()->memAlloc(sz, align, uGUIPartyList::DTI.getID());
+}
+
+inline void uGUIPartyList::cGUIPageListCommon::callbackShowItem(s32 dispItemIndex, s32 itemIndex) {
+    uGUIPartyList* const owner = static_cast<uGUIPartyList*>(mOwner);
+    if (owner != nullptr) {
+        reinterpret_cast<uGUIBase::cDupliInstNull*>(&owner->mPlayerInfos[dispItemIndex])->setVisible(true);
+    }
+}
+
+inline uGUIPartyList::cGUIPageListCommon::~cGUIPageListCommon() {
+    // unproven
 }
 
 inline void uGUIPartyList::operator delete(void* p_addr) {

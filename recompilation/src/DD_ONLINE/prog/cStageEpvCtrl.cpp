@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cStageEpvCtrl.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -8,6 +9,9 @@
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "cEfcHandle.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rEffectProvider.h"
 #include "res_ptr.h"
 #include "../../XFramework/sEffect.h"
@@ -21,14 +25,12 @@ const MtDTI& cStageEpvCtrl::getDTI() const {
     return cStageEpvCtrl::DTI;
 }
 
-cStageEpvCtrl::cStageEpvCtrl() {
-    DDON_STUB("cStageEpvCtrl::cStageEpvCtrl")
-    /* stub */
+cStageEpvCtrl::cStageEpvCtrl() : mIndexAlways(-1), mIndexDay(-1), mIndexNight(-1) {
+    mOfsPos = MtVector3::Zero;
 }
 
 cStageEpvCtrl::~cStageEpvCtrl() {
-    DDON_STUB("cStageEpvCtrl::~cStageEpvCtrl")
-    /* stub */
+    cStageEpvCtrl::releaseEpvCtrl();
 }
 
 __attribute__((weak)) void cStageEpvCtrl::move() {
@@ -36,13 +38,13 @@ __attribute__((weak)) void cStageEpvCtrl::move() {
     /* stub */
 }
 
-__attribute__((weak)) void cStageEpvCtrl::updatePtr() {
-    DDON_STUB("cStageEpvCtrl::updatePtr")
-    /* stub */
+void cStageEpvCtrl::updatePtr() {
+    for (u32 i = 0; i < 4; i++) {
+        static_cast<sEffectExt*>(sEffect::getInstance())->updateEffectHandlePtrArray(&mStageEfcHandle[i]);
+    }
 }
 
 void cStageEpvCtrl::deleteEffect() {
-    // Approximate from the ELF
     u32 i = 0;
     u32 v1_0;
     unsigned int i1_9;
@@ -81,14 +83,53 @@ void cStageEpvCtrl::deleteEffect() {
     }
 }
 
-__attribute__((weak)) void cStageEpvCtrl::releaseEpvCtrl() {
-    DDON_STUB("cStageEpvCtrl::releaseEpvCtrl")
-    /* stub */
+void cStageEpvCtrl::releaseEpvCtrl() {
+    deleteEffect();
+    mIndexAlways = -1;
+    mIndexDay = -1;
+    mIndexNight = -1;
+    mOfsPos = MtVector3::Zero;
+    mpEpv.releasePtr();
 }
 
-__attribute__((weak)) void cStageEpvCtrl::setEffectProvider(rEffectProvider* pRes) {
-    DDON_STUB("cStageEpvCtrl::setEffectProvider")
-    /* stub */
+void cStageEpvCtrl::setEffectProvider(rEffectProvider* pRes) {
+    u32 i = 0;
+    u32 v1_0;
+    unsigned int i1_9;
+    u32 v2_0;
+    for (;;) {
+        static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(&mStageEfcHandle[i], 2u);
+        if (mStageEfcHandle[i].mLength != 0) {
+            v1_0 = mStageEfcHandle[i].mLength;
+            i1_9 = 0;
+            for (;;) {
+                if (mStageEfcHandle[i].mpArray[i1_9] == nullptr) {
+                    v2_0 = v1_0;
+                } else {
+                    delete mStageEfcHandle[i].mpArray[i1_9];
+                    v2_0 = mStageEfcHandle[i].mLength;
+                }
+                if ((i1_9 + 1u) < v2_0) {
+                    v1_0 = v2_0;
+                    i1_9 += 1u;
+                } else {
+                    break;
+                }
+            }
+        }
+        if (mStageEfcHandle[i].mpArray != nullptr) {
+            MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mStageEfcHandle[i].mpArray));
+        }
+        mStageEfcHandle[i].mpArray = nullptr;
+        mStageEfcHandle[i].mBufsiz = 0;
+        mStageEfcHandle[i].mLength = 0;
+        if ((i + 1u) != 4) {
+            i = i + 1u;
+        } else {
+            break;
+        }
+    }
+    mpEpv.setPtr(pRes);
 }
 
 void cStageEpvCtrl::setEffectProviderIndex(s32 always, s32 day, s32 night) {
@@ -105,8 +146,7 @@ inline cStageEpvCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 
 cStageEpvCtrl::MyDTI cStageEpvCtrl::DTI("cStageEpvCtrl", &::MtObject::DTI, 176ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cStageEpvCtrl::MyDTI::newInstance() const {
-    DDON_STUB("cStageEpvCtrl::MyDTI::newInstance")
-    return nullptr;
+MtObject* cStageEpvCtrl::MyDTI::newInstance() const {
+    return new (16u) cStageEpvCtrl;
 }
 

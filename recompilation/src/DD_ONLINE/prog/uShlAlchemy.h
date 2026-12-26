@@ -315,6 +315,9 @@ inline cShlParamAlchemy::cShlParamAlchemy() {
     this->mAlchemyEvaMin = 100.0f;
 }
 
+inline cShlParamAlchemy::~cShlParamAlchemy() {
+}
+
 inline void* cShlParamAlchemyCS03::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -372,6 +375,55 @@ inline void uShlAlchemyCS03::requestDeleteDamageAlchemy() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cpDDMrlMgr.h"
+
+inline void cShlParamAlchemyCS03::cDamageAlchemyValueInfo::copy(cShlParamAlchemyCS03::cDamageAlchemyValueInfo* pData) {
+    mMinRate = pData->mMinRate;
+    mMaxRate = pData->mMaxRate;
+    mAlchemyValue = pData->mAlchemyValue;
+}
+
+inline bool uShlAlchemy::getStateBurst() {
+    return mStateBurst;
+}
+
+inline void uShlAlchemy::setStateBurst(const bool flg) {
+    mStateBurst = flg;
+}
+
+inline void uShlAlchemy::updateColor(s32 lv) {
+    if (mpDDMrlMgr != nullptr) {
+        mpDDMrlMgr->requestAlchemyShellLevel(lv);
+    }
+}
+
+inline void uShlAlchemy::updateParts(s32 lv) {
+    if (lv == 5) {
+        setPartsDisp(false, 0);
+        setPartsDisp(false, 1);
+        setPartsDisp(false, 2);
+        setPartsDisp(false, 3);
+        setPartsDisp(false, 4);
+        setPartsDisp(true, 5);
+    } else {
+        for (s32 i = 0; i < 6; i++) {
+            setPartsDisp(i <= lv, i);
+        }
+    }
+}
+
+inline void* uShlAlchemyCS03::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uShlAlchemyCS03::DTI)->memAlloc(sz, align, ::uShlAlchemyCS03::DTI.::MtDTI::getID());
+}
+
+inline uShlAlchemyCS03::uShlAlchemyCS03() {
+    mFlgDamageAlchemy = true;
+    mRno0 = 0u;
+    mSlaveDispOffTimer = -1.0f;
+    mRequestDeleteDamageAlchemy = false;
+    mCS3TransparencyRate = 1.0f;
+    mCS3BaseTransparencyRate = 1.0f;
+}
 
 inline void* cShlParamAlchemy::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cShlParamAlchemy::DTI)->memAlloc(sz, align, ::cShlParamAlchemy::DTI.::MtDTI::getID());

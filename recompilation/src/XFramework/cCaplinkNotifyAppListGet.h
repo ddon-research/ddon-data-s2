@@ -149,6 +149,36 @@ inline nCaplink::NotifyAppListGetReqCtx::NotifyAppListGetReqCtx() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+#include "cCaplinkDataDef.h"
+
+__attribute__((used)) inline void nCaplink::NotifyAppListGetAns::init() {
+    nCaplink::ContextListener::init();
+    mNotifyAppInfoTbl.setAutoDelete(true);
+    mNotifyAppInfoTbl.deleteAll(true);
+    mTotal = 0;
+}
+
+inline void nCaplink::NotifyAppListGetAns::setNotifyAppInfoTbl(MtArray& entry_list) {
+    for (u32 i = 0; i < entry_list.length(); i++) {
+        nCaplink::cNotifyAppInfo* info = new (16u) nCaplink::cNotifyAppInfo(*static_cast<nCaplink::cNotifyAppInfo*>(entry_list[i]));
+        if (info != nullptr) {
+            mNotifyAppInfoTbl.add(info);
+        }
+    }
+}
+
+inline void nCaplink::NotifyAppListGetAns::setTotal(s32 total) {
+    mTotal = total;
+}
+
+inline nCaplink::NotifyAppListGetReqCtx::JsonParser::JsonParser() {
+    // unproven
+}
+
+inline void nCaplink::NotifyAppListGetReqCtx::JsonParser::setParent(nCaplink::NotifyAppListGetReqCtx* parent) {
+    mpParent = parent;
+    mbArray = false;
+}
 
 inline void nCaplink::NotifyAppListGetReqCtx::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCaplink::NotifyAppListGetReqCtx::DTI)->memFree(p_addr);

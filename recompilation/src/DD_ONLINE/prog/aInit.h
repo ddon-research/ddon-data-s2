@@ -88,7 +88,17 @@ inline aInit::~aInit() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "sArchiveManager.h"
+
+inline void* aInit::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::aInit::DTI)->memAlloc(sz, align, ::aInit::DTI.::MtDTI::getID());
+}
 
 inline void aInit::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::aInit::DTI)->memFree(p_addr);
+}
+
+inline aInit::aInit() {
+    this->mArcTicket = ::sArchiveManager::INVALID_TICKET;
+    this->::cArea::mRno0 = 0;
 }

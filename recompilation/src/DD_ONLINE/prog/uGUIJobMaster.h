@@ -542,9 +542,6 @@ inline uGUIJobMaster::cListItem::cListItem() : mpObjMsgMax(static_cast<cGUIObjMe
     this->::uGUIBase::cScrollListItemBase::mItemType = 2;
 }
 
-inline uGUIJobMaster::stTask::stTask() {
-}
-
 inline void* uGUIJobMaster::cOrder::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -592,6 +589,17 @@ inline uGUIJobMaster::cListHeaderInfo::cListHeaderInfo() : uGUIBase::cScrollList
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline bool uGUIJobMaster::isRequest(u32 flag) {
+    return (mRequestFlag & (1 << flag)) != 0;
+}
+
+inline uGUIJobMaster::stInfo::stInfo() : mpInstNull(nullptr), mpInstAnimHeader(nullptr), mpObjMsgJobName(nullptr), mpObjMsgJobCaption(nullptr), mpObjMsgSkillName(nullptr), mpObjMsgSkillLvVal(nullptr), mpObjMsgSkillLvUnit(nullptr), mpObjMsgSkillLvMax(nullptr), mpObjMsgSkillCaption(nullptr), mpObjMsgHeader(nullptr), mpObjMsgComplete(nullptr), mpObjMsgEmpty(nullptr), mpObjTexHeaderIcon(nullptr), mpObjTexStamp(nullptr) {
+}
+
+inline uGUIJobMaster::stTask::stTask() : mpInstAnim(nullptr), mpObjMsgExp(nullptr), mpObjMsgNowNum(nullptr), mpObjMsgSlash(nullptr), mpObjMsgMaxNum(nullptr), mpObjTexCheck(nullptr) {
+    // unproven
+}
 
 inline MtAllocator* uGUIJobMaster::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIJobMaster::DTI);

@@ -12,26 +12,35 @@
 class MtAllocator;
 class MtCriticalSection;
 class MtDTI;
+namespace MtNet { namespace PS4Psn { class Context; } }
 class MtNetContext;
 struct MtNetError;
 class MtNetSession;
 class MtObject;
+class cGameHttpClient;
+class cHttpClient;
 class cNetGameServer;
 class cNetLoginServer;
 class cSeedGameSvConnection;
 class cSeedLoginSvConnection;
+class cSeedServerConnection;
+namespace nNetwork { class Connect; }
 namespace nNetwork { class Member; }
+namespace nNetwork { class SessionDriver; }
+namespace nNetwork { class VoiceChat; }
 class sNetwork;
 class sNetworkExt;
 
 // Declarations
 struct MtNetAddress;
+class MtNetBase64;
 class MtNetBase64Url;
 class MtNetByteOrder;
 struct MtNetIpAddress;
 class MtNetLog;
 struct MtNetPhysicalAddress;
 struct MtNetPort;
+class MtNetRandom;
 class MtNetServiceError;
 class MtNetTime;
 
@@ -49,6 +58,15 @@ using u16 = unsigned short;
 using u32 = unsigned int;
 using u64 = __uint64_t;
 using u8 = unsigned char;
+
+class MtNetBase64
+{
+public:
+    static s32 encode(const void* pIn, u32 cIn, void* pOut, u32 cOut);
+    static s32 decode(const void* pIn, u32 cIn, void* pOut, u32 cOut);
+private:
+    static u8 _charconv(u8 c);
+};
 
 class MtNetBase64Url
 {
@@ -130,8 +148,29 @@ public:
     u16 mData;  // offset: 0x0
 };
 
+class MtNetRandom
+{
+public:
+    static MtNetRandom* getInstance();
+    void init(u32 a, u32 p, u32 q, u32 bits, u32 mask);
+    u32 random();
+private:
+    MtNetRandom(u32 seed);
+    virtual ~MtNetRandom();
+protected:
+    MtCriticalSection mCS;  // offset: 0x8
+    u32 mA;  // offset: 0x10
+    u32 mP;  // offset: 0x14
+    u32 mQ;  // offset: 0x18
+    u32 mShiftBits;  // offset: 0x1c
+    u32 mMask;  // offset: 0x20
+private:
+    static MtNetRandom mInstance;
+};
+
 class MtNetServiceError : public MtNetObject
 {
+    friend class MtNet::PS4Psn::Context;
     friend class MtNetContext;
     friend class MtNetSession;
 public:
@@ -221,11 +260,17 @@ private:
 
 class MtNetTime
 {
+    friend class cGameHttpClient;
+    friend class cHttpClient;
     friend class cNetGameServer;
     friend class cNetLoginServer;
     friend class cSeedGameSvConnection;
     friend class cSeedLoginSvConnection;
+    friend class cSeedServerConnection;
+    friend class nNetwork::Connect;
     friend class nNetwork::Member;
+    friend class nNetwork::SessionDriver;
+    friend class nNetwork::VoiceChat;
     friend class sNetworkExt;
 public:
     using Total = u64;
@@ -261,6 +306,10 @@ inline MtNetServiceError* MtNetServiceError::getInstance() {
 // Included after the classes: the generic bodies below need these complete.
 #include "MtAllocator.h"
 #include "MtMemoryAllocator.h"
+
+inline MtNetTime* MtNetTime::getInstance() {
+    return &::MtNetTime::mInstance;
+}
 
 inline void MtNetServiceError::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::MtNetServiceError::DTI)->memFree(p_addr);

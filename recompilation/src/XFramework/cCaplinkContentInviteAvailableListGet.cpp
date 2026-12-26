@@ -19,37 +19,6 @@
 #define DDON_STUB(name)
 #endif
 
-void nCaplink::ContentInviteAvailableListGetAns::init() {
-    // Approximate from the ELF
-    this->::nCaplink::ContextListener::init();
-    mContentInviteInfoTbl.mAutoDelete = true;
-    if (mContentInviteInfoTbl.mLength != 0) {
-        u32 v0_0 = mContentInviteInfoTbl.mLength;
-        unsigned int i0_3 = 0;
-        u32 v1_0;
-        for (;;) {
-            if (mContentInviteInfoTbl.mpArray[i0_3] == nullptr) {
-                v1_0 = v0_0;
-            } else {
-                delete mContentInviteInfoTbl.mpArray[i0_3];
-                v1_0 = mContentInviteInfoTbl.mLength;
-            }
-            if ((i0_3 + 1u) < v1_0) {
-                v0_0 = v1_0;
-                i0_3 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    if (mContentInviteInfoTbl.mpArray != nullptr) {
-        ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(mContentInviteInfoTbl.mpArray));
-    }
-    mContentInviteInfoTbl.mpArray = nullptr;
-    mContentInviteInfoTbl.mBufsiz = 0;
-    mContentInviteInfoTbl.mLength = 0;
-}
-
 const MtDTI& nCaplink::ContentInviteAvailableListGetReqCtx::getDTI() const {
     return nCaplink::ContentInviteAvailableListGetReqCtx::DTI;
 }
@@ -59,7 +28,6 @@ void* nCaplink::ContentInviteAvailableListGetReqCtx::operator new(size_t sz, u32
 }
 
 nCaplink::ContentInviteAvailableListGetReqCtx::ContentInviteAvailableListGetReqCtx(s32 offset, s32 count) : nCaplink::HttpRequestContext(33) {
-    // Approximate from the ELF
     mOffset = offset;
     mCount = count;
     mContentInviteInfoTbl.mAutoDelete = true;
@@ -70,9 +38,32 @@ __attribute__((weak)) void nCaplink::ContentInviteAvailableListGetReqCtx::update
     /* stub */
 }
 
-__attribute__((weak)) void nCaplink::ContentInviteAvailableListGetReqCtx::request() {
-    DDON_STUB("nCaplink::ContentInviteAvailableListGetReqCtx::request")
-    /* stub */
+void nCaplink::ContentInviteAvailableListGetReqCtx::request() {
+    u32 index_num = 0;
+    mResultCode = 0;
+    if (mpHttpClient != nullptr) {
+        MtString data;
+        MtString tmp;
+        if (mOffset > 0) {
+            data += tmp.format("offset=%d", mOffset);
+            index_num++;
+        }
+        if (mCount > 0) {
+            if (index_num != 0) {
+                data += "&";
+            }
+            data += tmp.format("count=%d", mCount);
+        }
+        s32 ret = mpHttpClient->sendRequest(&mHttpClientListener, nCaplink::Object::sCaplinkUrl, makeRequestBody("/content/invite/available/list", data), cHttpClient::METHOD_GET, nullptr, nullptr, 0);
+        if (ret != 0) {
+            nCaplink::ContentInviteAvailableListGetAns* pListener = static_cast<nCaplink::ContentInviteAvailableListGetAns*>(mpListener);
+            if (pListener != nullptr) {
+                pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                pListener->setError(0, ret, "http send error.");
+            }
+            mIsInProgress = false;
+        }
+    }
 }
 
 inline nCaplink::ContentInviteAvailableListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -80,7 +71,6 @@ inline nCaplink::ContentInviteAvailableListGetReqCtx::MyDTI::MyDTI(MT_CTSTR clas
 nCaplink::ContentInviteAvailableListGetReqCtx::MyDTI nCaplink::ContentInviteAvailableListGetReqCtx::DTI("ContentInviteAvailableListGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 152ul, 0u, 0u);
 
 MtObject* nCaplink::ContentInviteAvailableListGetReqCtx::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nCaplink::ContentInviteAvailableListGetReqCtx;
 }
 
@@ -92,12 +82,16 @@ void nCaplink::ContentInviteAvailableListGetReqCtx::JsonParser::endArray() {
     mbArray = false;
 }
 
-__attribute__((weak)) void nCaplink::ContentInviteAvailableListGetReqCtx::JsonParser::beginObject() {
+void nCaplink::ContentInviteAvailableListGetReqCtx::JsonParser::beginObject() {
 }
 
-__attribute__((weak)) void nCaplink::ContentInviteAvailableListGetReqCtx::JsonParser::endObject() {
-    DDON_STUB("nCaplink::ContentInviteAvailableListGetReqCtx::JsonParser::endObject")
-    /* stub */
+void nCaplink::ContentInviteAvailableListGetReqCtx::JsonParser::endObject() {
+    if (mbArray) {
+        cContentInviteAvailableUserInfo* info = new (16u) cContentInviteAvailableUserInfo(mUniqueId, mNickname, mIcon);
+        if (info != nullptr) {
+            mpParent->mContentInviteInfoTbl.add(info);
+        }
+    }
 }
 
 void nCaplink::ContentInviteAvailableListGetReqCtx::JsonParser::fieldName(MT_CTSTR chars, const u32 length) {
@@ -159,12 +153,19 @@ void nCaplink::ContentInviteAvailableListGetReqCtx::JsonParser::fieldName(MT_CTS
     }
 }
 
-__attribute__((weak)) void nCaplink::ContentInviteAvailableListGetReqCtx::JsonParser::string(MT_CTSTR chars, const u32 length) {
-    DDON_STUB("nCaplink::ContentInviteAvailableListGetReqCtx::JsonParser::string")
-    /* stub */
+void nCaplink::ContentInviteAvailableListGetReqCtx::JsonParser::string(MT_CTSTR chars, const u32 length) {
+    if (mbUniqueId) {
+        mUniqueId = chars;
+    } else if (mbNickname) {
+        mNickname = chars;
+    } else if (mbIcon) {
+        mIcon = chars;
+    } else if (mbDetailMessage) {
+        mpParent->setDetailMessage(chars);
+    }
 }
 
-__attribute__((weak)) void nCaplink::ContentInviteAvailableListGetReqCtx::JsonParser::number(u64 value) {
+void nCaplink::ContentInviteAvailableListGetReqCtx::JsonParser::number(u64 value) {
 }
 
 void nCaplink::ContentInviteAvailableListGetReqCtx::JsonParser::number(s64 value) {
@@ -177,6 +178,6 @@ void nCaplink::ContentInviteAvailableListGetReqCtx::JsonParser::number(s64 value
     }
 }
 
-__attribute__((weak)) void nCaplink::ContentInviteAvailableListGetReqCtx::JsonParser::number(f64 value) {
+void nCaplink::ContentInviteAvailableListGetReqCtx::JsonParser::number(f64 value) {
 }
 

@@ -94,3 +94,26 @@ public:
     HTTPDL_RETRY_PARAMS param;  // offset: 0x0
     HTTPDL_RETRY_STATUS state;  // offset: 0x10
 } HTTPDL_RETRY_INFO;
+
+template <typename type, bool _flag_class_mode, unsigned int _extend_buffer_over_mul>
+MtCollisionUtil::MtArrayTemplateEx<type, _flag_class_mode, _extend_buffer_over_mul>::~MtArrayTemplateEx() {
+}
+
+template <typename type, bool _flag_class_mode, unsigned int _extend_buffer_over_mul>
+inline MtCollisionUtil::MtArrayTemplateEx<type, _flag_class_mode, _extend_buffer_over_mul>::MtArrayTemplateEx() {
+}
+
+template <typename type, bool _flag_class_mode, unsigned int _extend_buffer_over_mul>
+inline type& MtCollisionUtil::MtArrayTemplateEx<type, _flag_class_mode, _extend_buffer_over_mul>::at(u32 index) {
+    return mThis.at(index);
+}
+
+template <typename type, bool _flag_class_mode, unsigned int _extend_buffer_over_mul>
+inline u32 MtCollisionUtil::MtArrayTemplateEx<type, _flag_class_mode, _extend_buffer_over_mul>::length() const {
+    return this->mThis.length();
+}
+
+template <typename type, bool _flag_class_mode, unsigned int _extend_buffer_over_mul>
+inline void MtCollisionUtil::MtArrayTemplateEx<type, _flag_class_mode, _extend_buffer_over_mul>::clear() {
+    this->mThis.clear();
+}

@@ -20,31 +20,16 @@ const MtDTI& cAICopiableParameter::getDTI() const {
     return cAICopiableParameter::DTI;
 }
 
-__attribute__((weak)) void cAICopiableParameter::copy(cAICopiableParameter* pParam) {
-    DDON_STUB("cAICopiableParameter::copy")
-    /* stub */
+void cAICopiableParameter::copy(cAICopiableParameter* pParam) {
+    memcpy(this, pParam, pParam->getDTI().getSize());
 }
 
-inline cAICopiableParameter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cAICopiableParameter::MyDTI cAICopiableParameter::DTI("cAICopiableParameter", &::cAIResource::DTI, 8ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cAICopiableParameter::MyDTI::newInstance() const {
+MtObject* cAICopiableParameter::MyDTI::newInstance() const {
     return new (MtMemoryAllocator::getAllocator(cAICopiableParameter::DTI)->memAlloc(sizeof(cAICopiableParameter), 16u, cAICopiableParameter::DTI.getID())) cAICopiableParameter;
-}
-
-cAIUserProcessCallback::~cAIUserProcessCallback() {
-    DDON_STUB("cAIUserProcessCallback::~cAIUserProcessCallback")
-    /* stub */
 }
 
 const MtDTI& cAIUserProcess::getDTI() const {
     return cAIUserProcess::DTI;
-}
-
-cAIUserProcess::~cAIUserProcess() {
-    DDON_STUB("cAIUserProcess::~cAIUserProcess")
-    /* stub */
 }
 
 void cAIUserProcess::createProperty(MtPropertyList& s) {
@@ -73,7 +58,8 @@ cAIUserProcess::EXAMINE_RESULT cAIUserProcess::examine(MtObject* pOwner, MtObjec
     if (pOwner != nullptr) {
         if (pCaller != nullptr) {
             if (permitsCaller) {
-                if (pCaller->getDTI().mID != mpOwnerDTI->mID) {
+                const MtDTI& t0 = pCaller->getDTI();
+                if (t0.mID != mpOwnerDTI->mID) {
                     if (pParam != nullptr) {
                         if (mpParamDTI == nullptr) {
                             return EXR_FAIL;
@@ -153,13 +139,8 @@ cAIUserProcess::EXAMINE_RESULT cAIUserProcess::examine(MtObject* pOwner, MtObjec
     }
 }
 
-inline cAIUserProcess::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cAIUserProcess::MyDTI cAIUserProcess::DTI("cAIUserProcess", &::cAIObject::DTI, 48ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cAIUserProcess::MyDTI::newInstance() const {
-    DDON_STUB("cAIUserProcess::MyDTI::newInstance")
-    return nullptr;
+MtObject* cAIUserProcess::MyDTI::newInstance() const {
+    return new (16u) cAIUserProcess(nullptr, nullptr, nullptr);
 }
 
 const MtDTI& cAIUserProcessCallback::getDTI() const {
@@ -183,22 +164,12 @@ s32 cAIUserProcessCallback::process(MtObject* pOwner, MtObject* pParam, MtObject
     }
 }
 
-inline cAIUserProcessCallback::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cAIUserProcessCallback::MyDTI cAIUserProcessCallback::DTI("cAIUserProcessCallback", &::cAIUserProcess::DTI, 64ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cAIUserProcessCallback::MyDTI::newInstance() const {
-    DDON_STUB("cAIUserProcessCallback::MyDTI::newInstance")
-    return nullptr;
+MtObject* cAIUserProcessCallback::MyDTI::newInstance() const {
+    return new (16u) cAIUserProcessCallback(nullptr, nullptr, nullptr, nullptr);
 }
 
 const MtDTI& cAIUserProcessContainer::getDTI() const {
     return cAIUserProcessContainer::DTI;
-}
-
-cAIUserProcessContainer::~cAIUserProcessContainer() {
-    DDON_STUB("cAIUserProcessContainer::~cAIUserProcessContainer")
-    /* stub */
 }
 
 void cAIUserProcessContainer::createProperty(MtPropertyList& s) {
@@ -225,22 +196,15 @@ void cAIUserProcessContainer::addProcess(cAIUserProcess* pProc) {
 }
 
 void cAIUserProcessContainer::eraseProcessAll() {
-    // Approximate from the ELF
-    if (mpProcessListTop != nullptr) {
-        for (cAIUserProcess* pdel = mpProcessListTop;;) {
-            cAIUserProcess* t0 = pdel->mpNext;
-            delete pdel;
-            if (t0 != nullptr) {
-                pdel = t0;
-            } else {
-                break;
-            }
-        }
+    cAIUserProcess* pc = mpProcessListTop;
+    while (pc != nullptr) {
+        cAIUserProcess* pdel = pc;
+        pc = pc->mpNext;
+        delete pdel;
     }
 }
 
 u32 cAIUserProcessContainer::getProcessNum() {
-    // Approximate from the ELF
     unsigned int i0_0 = 0;
     for (cAIUserProcess* pc = mpProcessListTop;;) {
         if (pc == nullptr) {
@@ -253,11 +217,10 @@ u32 cAIUserProcessContainer::getProcessNum() {
     return i0_0;
 }
 
-__attribute__((weak)) void cAIUserProcessContainer::setProcessNum(u32 num) {
+void cAIUserProcessContainer::setProcessNum(u32 num) {
 }
 
 cAIUserProcess* cAIUserProcessContainer::getProcess(u32 index) {
-    // Approximate from the ELF
     cAIUserProcess* v1_0;
     if (index == 0) {
         v1_0 = mpProcessListTop;
@@ -286,7 +249,6 @@ cAIUserProcess* cAIUserProcessContainer::getProcess(u32 index) {
 }
 
 cAIUserProcess* cAIUserProcessContainer::searchProcess(MT_CTSTR n) {
-    // Approximate from the ELF
     cAIUserProcess* v2_8;
     if (mpProcessListTop == nullptr) {
         v2_8 = nullptr;
@@ -321,23 +283,15 @@ cAIUserProcess* cAIUserProcessContainer::searchProcess(MT_CTSTR n) {
     return v2_8;
 }
 
-__attribute__((weak)) void cAIUserProcessContainer::setProcess(cAIUserProcess* pc, u32 index) {
+void cAIUserProcessContainer::setProcess(cAIUserProcess* pc, u32 index) {
 }
 
-inline cAIUserProcessContainer::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cAIUserProcessContainer::MyDTI cAIUserProcessContainer::DTI("cAIUserProcessContainer", &::cAIObject::DTI, 48ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cAIUserProcessContainer::MyDTI::newInstance() const {
-    DDON_STUB("cAIUserProcessContainer::MyDTI::newInstance")
-    return nullptr;
+MtObject* cAIUserProcessContainer::MyDTI::newInstance() const {
+    return new (16u) cAIUserProcessContainer(nullptr);
 }
 
 const MtDTI& cAIUserProcessReference::getDTI() const {
     return cAIUserProcessReference::DTI;
-}
-
-cAIUserProcessReference::~cAIUserProcessReference() {
 }
 
 void cAIUserProcessReference::createProperty(MtPropertyList& s) {
@@ -345,7 +299,7 @@ void cAIUserProcessReference::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mCategoryName", &mCategoryName, 0u, 0u);
 }
 
-__attribute__((weak)) cAIUserProcessContainer* cAIUserProcessReference::getProcessContainer() {
+cAIUserProcessContainer* cAIUserProcessReference::getProcessContainer() {
     if (mCategoryName.ptr()[0] != '\0') {
         const MtDTI* pdti = MtDTI::from(mCategoryName.ptr(), cAIUserProcessContainer::DTI);
         if (pdti == nullptr) {
@@ -356,12 +310,37 @@ __attribute__((weak)) cAIUserProcessContainer* cAIUserProcessReference::getProce
     return static_cast<cAISvUserProcess*>(sAI::getInstance()->getService(cAISvUserProcess::DTI, nullptr))->searchContainer(mContainerName.ptr());
 }
 
+MtObject* cAIUserProcessReference::MyDTI::newInstance() const {
+    return new (16u) cAIUserProcessReference;
+}
+
+inline cAIUserProcessContainer::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cAIUserProcessContainer::MyDTI cAIUserProcessContainer::DTI("cAIUserProcessContainer", &::cAIObject::DTI, 48ul, 0u, 0u);
+
+inline cAIUserProcess::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cAIUserProcess::MyDTI cAIUserProcess::DTI("cAIUserProcess", &::cAIObject::DTI, 48ul, 0u, 0u);
+
+inline cAIUserProcessCallback::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cAIUserProcessCallback::MyDTI cAIUserProcessCallback::DTI("cAIUserProcessCallback", &::cAIUserProcess::DTI, 64ul, 0u, 0u);
+
+inline cAICopiableParameter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cAICopiableParameter::MyDTI cAICopiableParameter::DTI("cAICopiableParameter", &::cAIResource::DTI, 8ul, 0u, 0u);
+
 inline cAIUserProcessReference::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cAIUserProcessReference::MyDTI cAIUserProcessReference::DTI("cAIUserProcessReference", &::cAIResource::DTI, 24ul, 0u, 0u);
 
-MtObject* cAIUserProcessReference::MyDTI::newInstance() const {
-    // Approximate from the ELF
-    return new (16u) cAIUserProcessReference;
+inline void* cAIUserProcess::operator new(size_t sz, u32 align) {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::cAIUserProcess::DTI)->memAlloc(sz, align, ::cAIUserProcess::DTI.getID());
+}
+
+inline void* cAIUserProcessContainer::operator new(size_t sz, u32 align) {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::cAIUserProcessContainer::DTI)->memAlloc(sz, align, ::cAIUserProcessContainer::DTI.getID());
 }
 

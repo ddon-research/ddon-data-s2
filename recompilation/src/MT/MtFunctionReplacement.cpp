@@ -5,7 +5,7 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) char* MtReplaceFunc::detail::_strupr(char* string) {
+char* MtReplaceFunc::detail::_strupr(char* string) {
     for (char* c = string; *c != 0; ++c) {
         *c = (char)lookup_table::toupper_table[(signed char)*c];
     }

@@ -1207,9 +1207,6 @@ inline uGUIAreaMaster::stPointList::stPointList() : mpObjTexTipLeft(static_cast<
     this->mIsRequestQuestName = false;
 }
 
-inline uGUIAreaMaster::stVariable::stVariable() {
-}
-
 inline void* uGUIAreaMaster::cDetailInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -1225,6 +1222,20 @@ inline uGUIAreaMaster::cDetailInfo::cDetailInfo() : uGUIBase::cScrollListInfoBas
 
 inline void* uGUIAreaMaster::cListInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline uGUIAreaMaster::cListInfo::cListInfo() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
+    this->::uGUIBase::cScrollListInfoBase::mItemType = 0;
+    this->mIsBought = false;
+    this->mIsBuyable = false;
+    this->mListType = 0;
+    this->mIsNew = false;
+    this->mIsRelease = false;
+    this->mIsHotSpot = false;
+    this->mIR = 0;
+    this->mNum = 0;
+    this->mId = 0;
+    this->mPrice = 0;
 }
 
 inline uGUIAreaMaster::cListInfo::~cListInfo() {
@@ -1269,7 +1280,232 @@ inline uGUIAreaMaster::cSuppliesInfo::cSuppliesInfo() : uGUIBase::cScrollListInf
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "cMenuBase.h"
+#include "rAreaMasterSpotData.h"
 #include "sMenu.h"
+#include "uGUIGiveAndTake.h"
+#include "uGUIPopDetail01.h"
+#include "uGUIPopTopSel.h"
+#include "uGUISystemMsg.h"
+
+inline void uGUIAreaMaster::drawDetail(u32 item_id) {
+    switch (mFlowId) {
+        case FLOW_QUEST_LIST:
+        case FLOW_QUEST_INFO:
+        case FLOW_SPOT_LIST:
+        case FLOW_SPOT_INFO:
+        case FLOW_SUPPLIES_LIST:
+            if (item_id != 0) {
+                if (mpGUIPopDetail != nullptr) {
+                    mpGUIPopDetail->setItemParam(nullptr, sItemManager::getInstance()->getItemParam(item_id), nCharacterData::EQUIP_SLOT_TYPE_START);
+                    mpGUIPopDetail->setDraw(true);
+                    if (mpGUIPopDetail->getMaxPageNum() >= 2) {
+                        mCommon.mGuide.addGuide(uGUIBase::cReferenceUIBtnGuide::GUIDE_TYPE_CHANGE_INFO_RU);
+                    }
+                    mDrawItemId = item_id;
+                }
+            } else {
+                hideDetail();
+            }
+            break;
+    }
+}
+
+inline MT_CTSTR uGUIAreaMaster::getCmnMsg(u32 index) {
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), index);
+}
+
+inline uGUIAreaMaster::cListInfo* uGUIAreaMaster::getListInfo(u32 index) {
+    cScrollListInfoBase* pInfo = mList.mListCtrl.getInfo(index);
+    if (pInfo != nullptr && (pInfo->mItemType == ITEM_TYPE_LIST || pInfo->mItemType == ITEM_TYPE_PAWN)) {
+        return static_cast<cListInfo*>(pInfo);
+    }
+    return nullptr;
+}
+
+inline uGUIAreaMaster::cListInfo* uGUIAreaMaster::getListInfo() {
+    return getListInfo(mList.mListCtrl.mListPos);
+}
+
+inline MT_CTSTR uGUIAreaMaster::getMsg(u32 index) {
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, index);
+}
+
+inline MT_CTSTR uGUIAreaMaster::getMsg(rGUIMessage* pMsg, u32 index) {
+    if (pMsg != nullptr && pMsg->getMessageNum() > index) {
+        return pMsg->getMessage(index);
+    }
+    return "";
+}
+
+inline uGUIAreaMaster::cPointInfo* uGUIAreaMaster::getPointInfo(u32 index) {
+    uGUIBase::cScrollListInfoBase* pInfoBase = mList.mListCtrl.getInfo(index);
+    if (pInfoBase != nullptr && pInfoBase->mItemType == ITEM_TYPE_BONUS) {
+        return static_cast<uGUIAreaMaster::cPointInfo*>(pInfoBase);
+    }
+    return nullptr;
+}
+
+inline uGUIAreaMaster::cPointInfo* uGUIAreaMaster::getPointInfo() {
+    return getPointInfo(mList.mListCtrl.getListPos());
+}
+
+inline u32 uGUIAreaMaster::getRankUpQuestId(u8 rank, const MtTypedArray<CDataAreaRankUpQuestInfo>& list) {
+    for (u32 i = 0; i < list.length(); i++) {
+        const CDataAreaRankUpQuestInfo* pInfo = list[i];
+        if (pInfo != nullptr && pInfo->m_unRank + 1 == rank) {
+            return pInfo->m_unQuestID;
+        }
+    }
+    return 0;
+}
+
+inline u32 uGUIAreaMaster::getSallyNum(u32 spot_id) {
+    const nUserSession::CPacket_S2C_PAWN_EXPEDITION_GET_SALLY_INFO_RES* pData = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getPawnExpeditionSallyInfoPacket();
+    if (pData == nullptr) {
+        return 0;
+    }
+    for (u32 i = 0; i < pData->ClanSallySpotInfoList().length(); i++) {
+        const CDataPawnExpeditionClanSallySpotInfo* pSpot = pData->ClanSallySpotInfoList()[i];
+        if (pSpot != nullptr && pSpot->m_unAreaID == mAreaId && pSpot->m_unSpotID == spot_id) {
+            return pSpot->m_unSallyNum;
+        }
+    }
+    return 0;
+}
+
+inline const cAreaMasterSpotData* uGUIAreaMaster::getSpotData(u32 spot_id) {
+    if (mpSpotRes == nullptr) {
+        return nullptr;
+    }
+    const u32 spot_num = mpSpotRes->getDataNum();
+    for (u32 i = 0; i < spot_num; i++) {
+        const cAreaMasterSpotData* pData = mpSpotRes->getData(i);
+        if (pData != nullptr && pData->mSpotId == spot_id) {
+            return pData;
+        }
+    }
+    return nullptr;
+}
+
+inline const cAreaMasterSpotDetailData* uGUIAreaMaster::getSpotDetailData(u32 spot_id) {
+    if (mpSpotDetailRes == nullptr) {
+        return nullptr;
+    }
+    const u32 spot_num = mpSpotDetailRes->getDataNum();
+    const cAreaMasterSpotDetailData* pSpotData = nullptr;
+    for (u32 i = 0; i < spot_num; i++) {
+        pSpotData = mpSpotDetailRes->getData(i);
+        if (pSpotData != nullptr && pSpotData->mSpotId == spot_id) {
+            return pSpotData;
+        }
+    }
+    return nullptr;
+}
+
+inline s32 uGUIAreaMaster::getStageNoQuestMap(nQuest::SCHEDULE_ID sdlId) {
+    s32 sStageNo = 200;
+    s32 index = static_cast<sGUIExt*>(sGUI::getInstance())->mMap.getQuestMarkerIndexFromSdlId(sdlId);
+    if (index >= 0 && index < static_cast<s32>(static_cast<sQuestManagerExt*>(sQuestManagerExt::getInstance())->getQuestMarkerForMap().length())) {
+        sStageNo = static_cast<sQuestManagerExt*>(sQuestManagerExt::getInstance())->getQuestMarkerForMap()[index]->getStageNo();
+    }
+    return sStageNo;
+}
+
+inline s32 uGUIAreaMaster::getSuppliesTalkNo() {
+    return mSuppliesTalkNo;
+}
+
+inline void uGUIAreaMaster::hideDetail() {
+    if (mpGUIPopDetail != nullptr) {
+        mpGUIPopDetail->setDraw(false);
+    }
+    mDrawItemId = 0;
+    mSelectItemId = 0;
+}
+
+inline void uGUIAreaMaster::inputTop() {
+    if (mpGUIPopTopSel != nullptr) {
+        if (mpGUIPopTopSel->isCancel()) {
+            setInputEvent(INPUTEVENT_CANCEL);
+        } else if (mpGUIPopTopSel->isDecide()) {
+            setInputEvent(INPUTEVENT_DECIDE);
+        }
+    } else {
+        setInputEvent(INPUTEVENT_CANCEL);
+    }
+}
+
+inline bool uGUIAreaMaster::isPawnHotSpot(u32 spot_id) {
+    const nUserSession::CPacket_S2C_PAWN_EXPEDITION_GET_SALLY_INFO_RES* pData = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getPawnExpeditionSallyInfoPacket();
+    if (pData == nullptr) {
+        return false;
+    }
+    for (u32 i = 0; i < pData->HotSpotInfoList().length(); i++) {
+        const CDataAreaSpotSet* pSpot = pData->HotSpotInfoList()[i];
+        if (pSpot != nullptr && pSpot->m_unSpotId == spot_id) {
+            return true;
+        }
+    }
+    return false;
+}
+
+inline bool uGUIAreaMaster::isRequest(u32 flag) {
+    return (mRequestFlag & (1u << flag)) != 0;
+}
+
+inline void uGUIAreaMaster::resetSuppliesTalkNo() {
+    mSuppliesTalkNo = -1;
+}
+
+inline void uGUIAreaMaster::setMapScheduleId(u32 schedule_id) {
+    if (mpGUIMap != nullptr) {
+        static_cast<sGUIExt*>(sGUI::getInstance())->mMap.setQuestFocus(schedule_id, true);
+    }
+}
+
+inline void uGUIAreaMaster::updateQuestConfirm() {
+    if (mpGUISystemMsg != nullptr) {
+        if (mpGUISystemMsg->mResult != RESULT_EXIT) {
+            return;
+        }
+        if (mpGUISystemMsg->getChoicePos(-1) == 0) {
+            setInputEvent(INPUTEVENT_DECIDE);
+        } else {
+            setInputEvent(INPUTEVENT_CANCEL);
+        }
+    } else {
+        setInputEvent(INPUTEVENT_CANCEL);
+    }
+    if (mpGUISystemMsg != nullptr) {
+        mpGUISystemMsg->exitGUI();
+    }
+    mpGUISystemMsg = nullptr;
+    static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(this);
+}
+
+inline void uGUIAreaMaster::updateSuppliesReceive() {
+    if (mpGUIGiveAndTake != nullptr) {
+        if (mpGUIGiveAndTake->mResult == RESULT_EXIT) {
+            switch (mpGUIGiveAndTake->getEndParam()) {
+            case 1:
+                setInputEvent(INPUTEVENT_DECIDE);
+                break;
+            case 2:
+                setInputEvent(INPUTEVENT_CANCEL);
+                break;
+            }
+        }
+    } else {
+        setInputEvent(INPUTEVENT_CANCEL);
+    }
+}
+
+inline uGUIAreaMaster::stPointInfo::stPointInfo() : mpInstNull(nullptr), mpObjMsgTitle(nullptr), mpObjMsgPreWeek(nullptr), mpObjMsgPrePt(nullptr), mpObjMsgPrePtVal(nullptr), mpObjMsgThisWeek(nullptr), mpObjMsgThisPt(nullptr), mpObjMsgThisPtVal(nullptr) {
+}
+
+inline uGUIAreaMaster::stVariable::stVariable() : mParam_questlist(0), mParam_questheader(0), mParam_reward(0), mParam_cr_list00_x(0), mParam_tab00(0), mParam_cr_list01_x(0), mParam_monsterlist(0), mParam_list_goods(0), mParam_spacing_reward(0), mParam_size_questlv(0), mParam_size_condition(0), mParam_ofst_condition(0), mParam_size_caption(0), mParam_ofst_caption(0), mParam_size_monster(0), mParam_size_rewardheader(0), mParam_size_reward(0), mParam_size_reward01(0), mParam_size_spotimg(0), mParam_size_specialtyheader(0), mParam_size_selectreward(0), mParam_size_specialty(0), mParam_charges_size_x(0), mParam_size_suppliesheader(0), mParam_size_supplieslist(0), mParam_tooltip_y(0), mParam_size_bonuslist(0), mParam_ofst_bonuslist(0) {
+    // unproven
+}
 
 inline MtAllocator* uGUIAreaMaster::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIAreaMaster::DTI);
@@ -1329,6 +1565,10 @@ inline void* uGUIAreaMaster::cDetailInfo::operator new(size_t sz, u32 align) {
 
 inline void uGUIAreaMaster::cDetailInfo::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIAreaMaster::cDetailInfo::DTI)->memFree(p_addr);
+}
+
+inline void* uGUIAreaMaster::cListInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIAreaMaster::cListInfo::DTI)->memAlloc(sz, align, ::uGUIAreaMaster::cListInfo::DTI.::MtDTI::getID());
 }
 
 inline void uGUIAreaMaster::cListInfo::operator delete(void* p_addr) {

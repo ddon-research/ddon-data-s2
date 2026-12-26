@@ -157,6 +157,9 @@ inline void* cShlParamBreath::operator new(size_t sz, void* p_addr) {
 inline cShlParamBreath::cShlParamBreath() : FireMatrix(MtMatrix::Identity), mHitEpvIndex(-1), mHitEpvNo(-1), mHitStartSize(1.0f), mHitLimitSize(1.0f), mHitSizeChangeStartDist(0.0f), mHitStepDist(1.0f), mHitStepSize(0.0f), dieDist(0.0f), dieFlag(7u), dirAdjustDist(-1.0f), hitShlNo(-1), floorHitShlNo(-1), isEnchantShotSE(false), epvNoScrHit(-1), scrHitEfType(static_cast<cShlParamBase::HIT_MARK_TYPE>(0)), epvNoHitSlow(-1), seNoScrHit(-1), seNoHitSlow(-1), seNoHitSlowStop(-1), limitAngle(90.0f), mNoneLockOnShopType(false) {
 }
 
+inline cShlParamBreath::~cShlParamBreath() {
+}
+
 inline void* uShlBreath::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }

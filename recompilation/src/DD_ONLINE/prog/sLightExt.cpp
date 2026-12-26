@@ -3,6 +3,7 @@
 #include <_pthread.h>
 #include <stdlib.h>
 #include <string.h>
+#include <system_error>
 #include "sLightExt.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -22,6 +23,9 @@
 #include "../../XFramework/cUnit.h"
 #include "../../generated/shared/nDDOIO.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rTable.h"
 #include "sFlag.h"
 #include "sGame.h"
@@ -63,11 +67,7 @@ MtUI* cActorLight::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-inline cActorLight::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cActorLight::MyDTI cActorLight::DTI("cActorLight", &::MtObject::DTI, 96ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cActorLight::MyDTI::newInstance() const {
+MtObject* cActorLight::MyDTI::newInstance() const {
     return new (16u) cActorLight;
 }
 
@@ -92,7 +92,7 @@ bool rActorLight::load(MtStream& in) {
     return loadData(r);
 }
 
-__attribute__((weak)) bool rActorLight::loadData(MtDataReader& in) {
+bool rActorLight::loadData(MtDataReader& in) {
     bool ret = false;
     u32 magic = in.readU32();
     u32 version = in.readU16();
@@ -112,14 +112,10 @@ __attribute__((weak)) bool rActorLight::loadData(MtDataReader& in) {
     return ret;
 }
 
-__attribute__((weak)) bool rActorLight::save(MtStream& out) {
+bool rActorLight::save(MtStream& out) {
     MtDataWriter w(out, MtDataWriter::DEFAULT_BUFFERSIZE, MtDataWriter::DEFAULT_LABELSIZE);
     return saveData(w);
 }
-
-inline rActorLight::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rActorLight::MyDTI rActorLight::DTI("rActorLight", &::rTable::DTI, 176ul, 0u, 0u);
 
 MtObject* rActorLight::MyDTI::newInstance() const {
     return new (16u) rActorLight;
@@ -149,7 +145,7 @@ sLightExt::~sLightExt() {
     sLightExt::mpInstance = nullptr;
 }
 
-__attribute__((weak)) void sLightExt::reset() {
+void sLightExt::reset() {
 }
 
 __attribute__((weak)) void sLightExt::move() {
@@ -183,7 +179,6 @@ void sLightExt::stageFinal() {
 }
 
 void sLightExt::requestStateTransSpritDragon() {
-    // Approximate from the ELF
     u32 v0_8 = mStateTransSpritDragonArray.mLength;
     if (v0_8 != 0) {
         for (u32 ArrayIdx = 0;;) {
@@ -198,7 +193,6 @@ void sLightExt::requestStateTransSpritDragon() {
 }
 
 void sLightExt::forceStateTransEndSpritDragon() {
-    // Approximate from the ELF
     u32 v0_8 = mStateTransSpritDragonArray.mLength;
     if (v0_8 != 0) {
         for (u32 ArrayIdx = 0;;) {
@@ -274,20 +268,34 @@ void sLightExt::addStateTransSpritDragon(cStateTransitionFromGameInfo* pAdd) {
     }
 }
 
-__attribute__((weak)) void sLightExt::relStateTransSpritDragon(cStateTransitionFromGameInfo* pRel) {
-    DDON_STUB("sLightExt::relStateTransSpritDragon")
-    /* stub */
+void sLightExt::relStateTransSpritDragon(cStateTransitionFromGameInfo* pRel) {
+    lock();
+    for (u32 ArrayIdx = 0; ArrayIdx < mStateTransSpritDragonArray.length(); ArrayIdx++) {
+        if (mStateTransSpritDragonArray.at(ArrayIdx) == pRel) {
+            mStateTransSpritDragonArray.erase(ArrayIdx);
+            ArrayIdx--;
+        }
+    }
+    unlock();
+}
+
+sLightExt* sLightExt::mpInstance;
+
+MtObject* sLightExt::MyDTI::newInstance() const {
+    return new (16u) sLightExt;
 }
 
 inline sLightExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 sLightExt::MyDTI sLightExt::DTI("sLightExt", &::cSystem::DTI, 96ul, 0u, 0u);
 
-sLightExt* sLightExt::mpInstance;
+inline cActorLight::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-__attribute__((weak)) MtObject* sLightExt::MyDTI::newInstance() const {
-    return new (16u) sLightExt;
-}
+cActorLight::MyDTI cActorLight::DTI("cActorLight", &::MtObject::DTI, 96ul, 0u, 0u);
+
+inline rActorLight::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rActorLight::MyDTI rActorLight::DTI("rActorLight", &::rTable::DTI, 176ul, 0u, 0u);
 
 template MtTypedArray<cStateTransitionFromGameInfo>::~MtTypedArray();
 

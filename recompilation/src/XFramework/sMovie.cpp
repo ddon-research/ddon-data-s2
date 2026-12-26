@@ -37,7 +37,7 @@ void sMovie::createProperty(MtPropertyList& s) {
     this->cSystem::createProperty(s);
 }
 
-__attribute__((weak)) void sMovie::move() {
+void sMovie::move() {
 }
 
 inline sMovie::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -46,7 +46,7 @@ sMovie::MyDTI sMovie::DTI("sMovie", &::cSystem::DTI, 24ul, 0u, 0u);
 
 sMovie* sMovie::mpInstance;
 
-__attribute__((weak)) MtObject* sMovie::MyDTI::newInstance() const {
+MtObject* sMovie::MyDTI::newInstance() const {
     return new(16) sMovie(nullptr, 0);
 }
 

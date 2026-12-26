@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cpFlightCtrl.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -14,6 +15,9 @@
 #include "cpOcdCtrl.h"
 #include "cpScrCollision.h"
 #include "cpStateManager.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/sCollision.h"
 #include "sCollisionExt.h"
 #include "../../XFramework/uCoord.h"
@@ -32,7 +36,6 @@ void* cpFlightCtrl::operator new(size_t sz, u32 align) {
 }
 
 cpFlightCtrl::cpFlightCtrl() {
-    // Approximate from the ELF
     mGroundHeight = 0.0f;
     mTargetHeight = 0.0f;
     mEnableFlight = true;
@@ -58,9 +61,17 @@ cpFlightCtrl::~cpFlightCtrl() {
     /* stub */
 }
 
-__attribute__((weak)) void cpFlightCtrl::setup() {
-    DDON_STUB("cpFlightCtrl::setup")
-    /* stub */
+void cpFlightCtrl::setup() {
+    this->cpComponent::setup();
+    if (mpOwner == nullptr) {
+        return;
+    }
+    if (mpOwner->isKindOf(uDDOModel::DTI)) {
+        uDDOModel* pModel = static_cast<uDDOModel*>(mpOwner);
+        if (pModel != nullptr) {
+            pModel->update.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpFlightCtrl::update, "");
+        }
+    }
 }
 
 __attribute__((weak)) void cpFlightCtrl::update() {
@@ -74,7 +85,6 @@ void cpFlightCtrl::setOwner(MtObject* pOwner) {
 }
 
 void cpFlightCtrl::setCharParamEnemyFly(cCharParamEnemy* pParam) {
-    // Approximate from the ELF
     const MtDTI& t0 = pParam->getDTI();
     MT_CTSTR v0_1 = cCharParamEnemyFly::DTI.mName;
     if (v0_1 != t0.mName) {
@@ -120,9 +130,9 @@ void cpFlightCtrl::contextInstanceCustomWork() {
         if (t0->isMaster()) {
             u16 t1 = cContextInterface::getCustomWork(t0->mContextInterface.mpContextInstance, t0->mContextInterface.mpContextCharacter);
             if (mHoveringBaseMode == 0) {
-                cContextInterface::setCustomWork(t0->mContextInterface.mpContextInstance, t0->mContextInterface.mpContextCharacter, static_cast<u16>(((static_cast<unsigned long>(t1 & 63743) | static_cast<unsigned long>((static_cast<long>(*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(this) + 92)) * 256) & 256l)) | static_cast<unsigned long>((static_cast<long>(*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(this) + 92)) * 256) & 512l)) | 1024ul));
+                cContextInterface::setCustomWork(t0->mContextInterface.mpContextInstance, t0->mContextInterface.mpContextCharacter, static_cast<u16>(((static_cast<unsigned long>(t1 & 63743) | static_cast<unsigned long>(((*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(this) + 92)) * 256) & 256)) | static_cast<unsigned long>(((*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(this) + 92)) * 256) & 512)) | 1024ul));
             } else {
-                cContextInterface::setCustomWork(t0->mContextInterface.mpContextInstance, t0->mContextInterface.mpContextCharacter, static_cast<u16>((static_cast<unsigned long>(t1 & 63743) | static_cast<unsigned long>((static_cast<long>(*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(this) + 92)) * 256) & 256l)) | static_cast<unsigned long>((static_cast<long>(*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(this) + 92)) * 256) & 512l)));
+                cContextInterface::setCustomWork(t0->mContextInterface.mpContextInstance, t0->mContextInterface.mpContextCharacter, static_cast<u16>((static_cast<unsigned long>(t1 & 63743) | static_cast<unsigned long>(((*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(this) + 92)) * 256) & 256)) | static_cast<unsigned long>(((*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(this) + 92)) * 256) & 512)));
             }
         } else {
             mHoveringLevel = 0;
@@ -154,12 +164,7 @@ void cpFlightCtrl::contextInstanceCustomWork() {
     }
 }
 
-inline cpFlightCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpFlightCtrl::MyDTI cpFlightCtrl::DTI("cpFlightCtrl", &::cpComponent::DTI, 224ul, 0u, 0u);
-
 MtObject* cpFlightCtrl::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cpFlightCtrl;
 }
 
@@ -170,11 +175,15 @@ const MtDTI& cpFlightCtrl::cSpeedCtrl::getDTI() const {
 cpFlightCtrl::cSpeedCtrl::~cSpeedCtrl() {
 }
 
+MtObject* cpFlightCtrl::cSpeedCtrl::MyDTI::newInstance() const {
+    return new (16u) cpFlightCtrl::cSpeedCtrl;
+}
+
 inline cpFlightCtrl::cSpeedCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cpFlightCtrl::cSpeedCtrl::MyDTI cpFlightCtrl::cSpeedCtrl::DTI("cpFlightCtrl::cSpeedCtrl", &::MtObject::DTI, 24ul, 0u, 0u);
 
-MtObject* cpFlightCtrl::cSpeedCtrl::MyDTI::newInstance() const {
-    return new (16u) cpFlightCtrl::cSpeedCtrl;
-}
+inline cpFlightCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpFlightCtrl::MyDTI cpFlightCtrl::DTI("cpFlightCtrl", &::cpComponent::DTI, 224ul, 0u, 0u);
 

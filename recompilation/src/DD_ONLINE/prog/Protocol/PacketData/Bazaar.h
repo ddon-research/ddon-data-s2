@@ -284,6 +284,20 @@ template <> inline int nPacket::Read<CDataBazaarItemNumOfExhibitionInfo>(CPacket
     return 0;
 }
 
+template <> inline int nPacket::Read<CDataBazaarItemBaseInfo>(CPacket& packet, CDataBazaarItemBaseInfo& d) {
+    // unproven
+    if (::nPacket::Read(packet, d.m_unItemId) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usNum) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unPrice) == 0) {
+        return 0;
+    }
+    return 1;
+}
+
 template <> inline int nPacket::Read<CDataBazaarItemInfo>(CPacket& packet, CDataBazaarItemInfo& d) {
     if (::nPacket::Read(packet, d.m_ullBazaarId) != 0) {
         if (::nPacket::Read(packet, d.m_usSequence) != 0) {
@@ -297,6 +311,22 @@ template <> inline int nPacket::Read<CDataBazaarItemInfo>(CPacket& packet, CData
         }
     }
     return 0;
+}
+
+template <> inline int nPacket::Read<CDataBazaarCharacterInfo>(CPacket& packet, CDataBazaarCharacterInfo& d) {
+    if (::nPacket::Read(packet, d.m_ItemInfo) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucState) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unProceeds) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_llExpire) == 0) {
+        return 0;
+    }
+    return 1;
 }
 
 template <> inline int nPacket::Read<CDataBazaarItemHistoryInfo>(CPacket& packet, CDataBazaarItemHistoryInfo& d) {

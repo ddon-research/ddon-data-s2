@@ -156,6 +156,39 @@ inline void* cEfcMotSync::SyncManageFactor::operator new(size_t sz, void* p_addr
     return p_addr;
 }
 
+inline cEfcMotSync::SyncManageFactor::SyncManageFactor() {
+    this->mMotionNo = 0xFFFF;
+    this->mBlendIndex = 255;
+    this->mStartFrame = 0.0f;
+    this->mEndFrame = 0.0f;
+    this->mInterval = 0.0f;
+    this->mEfcIndexNo = 0xFFFF;
+    this->mEfcElementNo = 0xFFFF;
+    this->mprEPV = nullptr;
+    this->mOldFrame[0] = -1.0f;
+    this->mOldFrame[1] = -1.0f;
+    this->mOldFrame[2] = -1.0f;
+    this->mSetFlag[0] = 0;
+    this->mSetFlag[1] = 0;
+    this->mSetFlag[2] = 0;
+    this->mSetFlag[3] = 0;
+    this->mOldFrame[3] = -1.0f;
+    this->mOldFrame[4] = -1.0f;
+    this->mOldFrame[5] = -1.0f;
+    this->mOldFrame[6] = -1.0f;
+    this->mSetFlag[4] = 0;
+    this->mSetFlag[5] = 0;
+    this->mSetFlag[6] = 0;
+    this->mSetFlag[7] = 0;
+    this->mOldFrame[7] = -1.0f;
+    this->mStartFrameEx = 0.0f;
+    this->mSetOnceFlag = false;
+    this->mLeaveFlag = false;
+    this->mFreeSpeedFlag = false;
+    this->mFreeScaleFlag = false;
+    this->mFreeOffsetFlag = false;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
@@ -166,6 +199,10 @@ inline MtAllocator* cEfcMotSync::getAllocator() {
 
 inline void cEfcMotSync::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cEfcMotSync::DTI)->memFree(p_addr);
+}
+
+inline void* cEfcMotSync::SyncManageFactor::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cEfcMotSync::SyncManageFactor::DTI)->memAlloc(sz, align, ::cEfcMotSync::SyncManageFactor::DTI.::MtDTI::getID());
 }
 
 inline void cEfcMotSync::SyncManageFactor::operator delete(void* p_addr) {

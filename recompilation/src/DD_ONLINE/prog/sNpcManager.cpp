@@ -2,6 +2,7 @@
 #include <new>
 #include <stdio.h>
 #include <string.h>
+#include <system_error>
 #include "sNpcManager.h"
 #include "Protocol/PacketData/JobMaster.h"
 #include "../../MT/MtAllocator.h"
@@ -27,14 +28,18 @@
 #include "cTalkMsgData.h"
 #include "../../XFramework/cUnit.h"
 #include "cpBakeJoint.h"
+#include "cpBakeJointHuman.h"
 #include "cpEquip.h"
 #include "cpObjCollision.h"
 #include "nCastUtility.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nHumanMsg.h"
 #include "nJobParam.h"
 #include "nNpc.h"
 #include "nQuest.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUIMessage.h"
 #include "rHumanEnemyParam.h"
@@ -76,6 +81,11 @@
 #define DDON_STUB(name)
 #endif
 
+using u32 = unsigned int;
+namespace nNpc { extern const u32 PAWN_ID_INVALID; }
+using u32 = unsigned int;
+namespace nNpc { extern const u32 commonVoiceLoadDataNum; }
+
 namespace nNpc {
 extern const nNpc::FuncReleaseTable FuncReleaseTbl[1] = {
     {50, 37},
@@ -83,7 +93,44 @@ extern const nNpc::FuncReleaseTable FuncReleaseTbl[1] = {
 }
 
 namespace nNpc {
-extern const u32 commonVoiceLoadDataNum = 36;
+extern const nNpc::purposeVoiceLoadTbl commonVoiceLoadData[36] = {
+    {1, 0},
+    {35, 0},
+    {36, 0},
+    {2, 1},
+    {37, 1},
+    {38, 1},
+    {3, 2},
+    {39, 2},
+    {40, 2},
+    {67, 3},
+    {87, 3},
+    {88, 3},
+    {68, 4},
+    {89, 4},
+    {90, 4},
+    {69, 5},
+    {91, 5},
+    {92, 5},
+    {4, 6},
+    {41, 6},
+    {42, 6},
+    {5, 7},
+    {43, 7},
+    {44, 7},
+    {6, 8},
+    {45, 8},
+    {46, 8},
+    {70, 9},
+    {93, 9},
+    {94, 9},
+    {71, 10},
+    {95, 10},
+    {96, 10},
+    {72, 11},
+    {97, 11},
+    {98, 11},
+};
 }
 
 namespace nNpc {
@@ -112,7 +159,6 @@ void* sNpcManager::operator new(size_t sz, u32 align) {
 }
 
 sNpcManager::sNpcManager() {
-    // Approximate from the ELF
     mIsDispNpcId = false;
     mDispLineNpcId = 0;
     memset(static_cast<void*>(&mpLedgerList), 0, 288ul);
@@ -179,23 +225,65 @@ MtUI* sNpcManager::createUI(MtProperty& prop) {
     return this->sUnitManager::createUI(prop);
 }
 
-__attribute__((weak)) void sNpcManager::move() {
-    DDON_STUB("sNpcManager::move")
-    /* stub */
+void sNpcManager::move() {
+    if (!mIsRegisterdNoraPawnList && static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getStatus(cNetGameServer::COM_GET_NORA_PAWN_LIST) == sNetworkExt::NET_STAT_SUCCESS) {
+        initNoraPawnIdList();
+    }
+    npcSyncLoad();
+    releaseCommonVoiceArc();
+    sUnitManager::move();
 }
 
-__attribute__((weak)) estUnitType<uDDOModel, void> sNpcManager::createUnit(u32 unique_id, u32 unitID, bool IsCreateLightComp, bool IsPartnerPawn) {
-    DDON_STUB("sNpcManager::createUnit")
-    __builtin_unreachable();
+estUnitType<uDDOModel, void> sNpcManager::createUnit(u32 unique_id, u32 unitID, bool IsCreateLightComp, bool IsPartnerPawn) {
+    cUseCompNpc info;
+    info.mIsCreateLightComp = IsCreateLightComp;
+    info.mIsPartnerPawn = IsPartnerPawn;
+    // workaround
+    uNpc* pNpc = static_cast<uNpc*>(sUnitManager::createUnit(uNpc::DTI, unique_id, sUnitExt::ML_NPC, sUnitExt::GPT_NPC, ADD_TYPE_BOTTOM, &info).mpUnit);
+    return estUnitType<uDDOModel, void>(pNpc);
 }
 
-__attribute__((weak)) MT_CTSTR sNpcManager::getNpcName(u32 NpcId) {
-    DDON_STUB("sNpcManager::getNpcName")
-    return {};
+MT_CTSTR sNpcManager::getNpcName(u32 NpcId) {
+    setUTF8Msg(mNameError, "未登録[No.%04d]", NpcId);
+    if (NpcId == 7100) {
+        u32 v0_0 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mMyPawnList.mLength;
+        if (v0_0 != 0) {
+            u32 v0_1 = sGame::getInstance()->getPartnerPawnId();
+            MtObject* * v0_2 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mMyPawnList.mpArray;
+            for (unsigned int i0_3 = 0;;) {
+                cPawnListParam* pPawnParam = static_cast<cPawnListParam*>(v0_2[static_cast<int>(i0_3)]);
+                if (pPawnParam->m_nPawnId == static_cast<int>(v0_1)) {
+                    if (pPawnParam != nullptr) {
+                        return pPawnParam->m_wstrName.ptr();
+                    } else {
+                        break;
+                    }
+                } else {
+                    if ((i0_3 + 1u) < v0_0) {
+                        i0_3 += 1u;
+                    } else {
+                        break;
+                    }
+                }
+            }
+        }
+    }
+    if (mpLedgerList != nullptr) {
+        const rNpcLedgerList::cItem* t0 = mpLedgerList->searchNpcInfo(NpcId);
+        if (t0 != nullptr) {
+            if (mpNpcNameMsg != nullptr) {
+                u32 t1 = t0->getNameId();
+                rGUIMessage* t2 = mpNpcNameMsg;
+                if (t1 < t2->mMessageNum) {
+                    return t2->getMessage(t0->getNameId());
+                }
+            }
+        }
+    }
+    return mNameError.ptr();
 }
 
 MT_CTSTR sNpcManager::getNpcClassName(u32 NpcId) {
-    // Approximate from the ELF
     if (mpLedgerList != nullptr) {
         const rNpcLedgerList::cItem* pNpcInfo = mpLedgerList->searchNpcInfo(NpcId);
         if (pNpcInfo != nullptr) {
@@ -248,13 +336,32 @@ u32 sNpcManager::getNpcUnitType(u32 NpcId) {
     }
 }
 
-__attribute__((weak)) void sNpcManager::setUTF8Msg(MtString& dst, MT_CTSTR src_format, ...) {
-    DDON_STUB("sNpcManager::setUTF8Msg")
-    /* stub */
+void sNpcManager::setUTF8Msg(MtString& dst, MT_CTSTR src_format, ...) {
+    char src_temp[128];
+    va_list marker;
+    va_start(marker, src_format);
+    vsnprintf(src_temp, sizeof(src_temp), src_format, marker);
+    va_end(marker);
+    const u32 length = static_cast<u32>(strlen(src_temp));
+    if (MtCharset::estimateCharEncoding(src_temp, length) == MtCharset::ET_SJIS) {
+        char buf[128];
+        MtCharset::convertSJIStoUTF8(src_temp, length, buf, sizeof(buf));
+        dst = buf;
+    } else {
+        dst = src_temp;
+    }
 }
 
-__attribute__((weak)) uNpc* sNpcManager::getNpcUnit(u32 npcId) {
-    DDON_STUB("sNpcManager::getNpcUnit")
+uNpc* sNpcManager::getNpcUnit(u32 npcId) {
+    const u32 unitNum = getUnitNum();
+    for (u32 i = 0; i < unitNum; i++) {
+        uNpc* pNpc = getUnit<uNpc>(i);
+        if (pNpc != nullptr) {
+            if (pNpc->getNpcId() == npcId) {
+                return pNpc;
+            }
+        }
+    }
     return nullptr;
 }
 
@@ -290,18 +397,86 @@ void sNpcManager::releaseNpcLedgerList() {
     mpLedgerList = nullptr;
 }
 
-__attribute__((weak)) void sNpcManager::applyNpcInfo(u32 NpcId, cContextInstNpc* pNpc, uControlNpc* pCtrl) {
-    DDON_STUB("sNpcManager::applyNpcInfo")
-    /* stub */
+void sNpcManager::applyNpcInfo(u32 NpcId, cContextInstNpc* pNpc, uControlNpc* pCtrl) {
+    if (pCtrl == nullptr) {
+        return;
+    }
+    if (pNpc == nullptr) {
+        return;
+    }
+    if (mpLedgerList != nullptr) {
+        const rNpcLedgerList::cItem* pInfo = mpLedgerList->searchNpcInfo(NpcId);
+        if (pInfo != nullptr) {
+            u8 t0 = pInfo->getJobId();
+            if (static_cast<unsigned char>(t0 + 255) <= 9) {
+                cContextInterface::setJob(static_cast<cContextInstHm*>(pNpc), t0);
+                pCtrl->mJobId = t0;
+            } else {
+                cContextInterface::setJob(static_cast<cContextInstHm*>(pNpc), static_cast<u8>(1));
+                pCtrl->mJobId = 1;
+            }
+        } else {
+            cContextInterface::setJob(static_cast<cContextInstHm*>(pNpc), static_cast<u8>(1));
+            pCtrl->mJobId = 1;
+        }
+    } else {
+        cContextInterface::setJob(static_cast<cContextInstHm*>(pNpc), static_cast<u8>(1));
+        pCtrl->mJobId = 1;
+    }
 }
 
-__attribute__((weak)) u32 sNpcManager::getNPCMotion(u8 category, u8 no, s32& index, f32& timer, f32& frame, f32& start, bool& dispItem) {
-    DDON_STUB("sNpcManager::getNPCMotion")
-    return {};
+u32 sNpcManager::getNPCMotion(u8 category, u8 no, s32& index, f32& timer, f32& frame, f32& start, bool& dispItem) {
+    rNPCMotionSet::InfoBinary* pInfo = mpNPCMotionSet->getInfo(category, no);
+    if (pInfo == nullptr) {
+        return 0;
+    }
+    if (index >= static_cast<s32>(pInfo->getMotListNum())) {
+        return 0;
+    }
+    u32 motionNo = 0;
+    u8 randVal;
+    s32 newIndex = index;
+    bool decision = false;
+    while (!decision) {
+        randVal = MtRandom::instance.randomU32() % 100;
+        if (randVal <= pInfo->getProbability(newIndex)) {
+            motionNo = pInfo->getMotionNo(newIndex);
+            if (motionNo != 0xffffffff) {
+                s16 wait = pInfo->getWait(newIndex);
+                timer = wait;
+                if (wait > 0) {
+                    s16 random = pInfo->getRandomWait(newIndex);
+                    if (random > 0) {
+                        timer += MtRandom::instance.randomU32() % random;
+                    }
+                }
+                f32 inter = pInfo->getFrame(newIndex);
+                if (inter < 0.0f) {
+                    inter = 8.0f;
+                }
+                frame = inter;
+                start = pInfo->getStartFrame(newIndex);
+                dispItem = pInfo->getDispItem(newIndex);
+                decision = true;
+            }
+            newIndex += pInfo->getNext(newIndex);
+        } else {
+            newIndex++;
+            if (newIndex >= static_cast<s32>(pInfo->getMotListNum())) {
+                newIndex = 0;
+            }
+        }
+    }
+    if (newIndex < 0) {
+        newIndex = 0;
+    } else if (newIndex >= pInfo->getMotListNum()) {
+        newIndex = pInfo->getMotListNum() - 1;
+    }
+    index = newIndex;
+    return motionNo;
 }
 
 bool sNpcManager::isTransOff(u8 category, u8 no) {
-    // Approximate from the ELF
     rNPCMotionSet::InfoBinary* pInfo = mpNPCMotionSet->getInfo(static_cast<s32>(category), static_cast<u32>(no));
     if (pInfo != nullptr) {
         return pInfo->isTransOff();
@@ -311,7 +486,6 @@ bool sNpcManager::isTransOff(u8 category, u8 no) {
 }
 
 bool sNpcManager::isRandomOn(u8 category, u8 no) {
-    // Approximate from the ELF
     rNPCMotionSet::InfoBinary* pInfo = mpNPCMotionSet->getInfo(static_cast<s32>(category), static_cast<u32>(no));
     if (pInfo != nullptr) {
         return pInfo->isRandomOn();
@@ -334,7 +508,6 @@ s16 sNpcManager::getTalkMot(u8 category, u8 no) {
 }
 
 s16 sNpcManager::getHeadCtrl(u8 category, u8 no) {
-    // Approximate from the ELF
     rNPCMotionSet::InfoBinary* pInfo = mpNPCMotionSet->getInfo(static_cast<s32>(category), static_cast<u32>(no));
     if (pInfo != nullptr) {
         return pInfo->getHeadCtrl();
@@ -344,7 +517,6 @@ s16 sNpcManager::getHeadCtrl(u8 category, u8 no) {
 }
 
 u8 sNpcManager::getTurnType(u8 category, u8 no) {
-    // Approximate from the ELF
     rNPCMotionSet::InfoBinary* pInfo = mpNPCMotionSet->getInfo(static_cast<s32>(category), static_cast<u32>(no));
     if (pInfo != nullptr) {
         return pInfo->getTurnType();
@@ -354,7 +526,6 @@ u8 sNpcManager::getTurnType(u8 category, u8 no) {
 }
 
 bool sNpcManager::isDisableCancel(u8 category, u8 no, s32 index) {
-    // Approximate from the ELF
     rNPCMotionSet::InfoBinary* pInfo = mpNPCMotionSet->getInfo(static_cast<s32>(category), static_cast<u32>(no));
     if (pInfo != nullptr) {
         return pInfo->getDisableCancel(static_cast<u32>(index));
@@ -364,7 +535,6 @@ bool sNpcManager::isDisableCancel(u8 category, u8 no, s32 index) {
 }
 
 u32 sNpcManager::getMotionListNum(u8 category, u8 no) {
-    // Approximate from the ELF
     rNPCMotionSet* t0 = mpNPCMotionSet;
     rNPCMotionSet::InfoBinary* pInfo = t0->getInfo(static_cast<s32>(category), static_cast<u32>(no));
     if (pInfo != nullptr) {
@@ -419,7 +589,6 @@ bool sNpcManager::isMotionCancelMyRoom(u8 no, s32 index) {
 }
 
 bool sNpcManager::isMotionFinishMyRoom(u8 no, s32 index) {
-    // Approximate from the ELF
     if (mpNPCMotMyRoom != nullptr) {
         rNPCMotMyRoom::InfoBinary* pInfo = mpNPCMotMyRoom->getInfo(no);
         if (pInfo != nullptr) {
@@ -468,7 +637,6 @@ bool sNpcManager::isTransOffEmoMyRoom(u8 no) {
 }
 
 u32 sNpcManager::getIndexFromUIDEmoMyRoom(u32 uid) {
-    // Approximate from the ELF
     unsigned int v2_8;
     if (mpNPCEmoMyRoom == nullptr) {
         v2_8 = 0;
@@ -517,7 +685,6 @@ bool sNpcManager::isMotionCancelEmoMyRoom(u8 no, s32 index) {
 }
 
 bool sNpcManager::isMotionFinishEmoMyRoom(u8 no, s32 index) {
-    // Approximate from the ELF
     if (mpNPCEmoMyRoom != nullptr) {
         rNPCEmoMyRoom::InfoBinary* pInfo = mpNPCEmoMyRoom->getInfo(no);
         if (pInfo != nullptr) {
@@ -532,7 +699,6 @@ bool sNpcManager::isMotionFinishEmoMyRoom(u8 no, s32 index) {
 }
 
 u32 sNpcManager::getNPCEmoMyRoom(u8 no, s32& index, s32& cancel, s16& fingerMotNo, s16& loop, u8 sex) {
-    // Approximate from the ELF
     if (mpNPCEmoMyRoom != nullptr) {
         rNPCEmoMyRoom::InfoBinary* pInfo = mpNPCEmoMyRoom->getInfo(no);
         if (pInfo != nullptr) {
@@ -557,18 +723,254 @@ u32 sNpcManager::getNPCEmoMyRoom(u8 no, s32& index, s32& cancel, s16& fingerMotN
     }
 }
 
-__attribute__((weak)) void sNpcManager::npcSyncLoad() {
-    DDON_STUB("sNpcManager::npcSyncLoad")
-    /* stub */
+void sNpcManager::npcSyncLoad() {
+    // Approximate from the ELF
+    if (mpChangeEquipNpc != nullptr) {
+        if (!mpChangeEquipNpc->isEnable()) {
+            mpChangeEquipNpc = nullptr;
+        }
+    }
+    if (sArea::getInstance()->mpArea[2] != nullptr) {
+        if (static_cast<aStage*>(sArea::getInstance()->mpArea[2])->isMyRoomStage()) {
+            u32 num = getUnitNum();
+            if (num != 0) {
+                u32 v0_0 = num;
+                for (unsigned int i0_3 = 1;;) {
+                    if ((i0_3 - 1u) < v0_0) {
+                        MtObject* t0 = mRefArray.getBuffer()[static_cast<int>(i0_3 - 1u)];
+                        if (t0 != nullptr) {
+                            uHuman* pNpc = static_cast<uHuman*>(t0);
+                            if (static_cast<uBaseModel*>(t0)->isEnable()) {
+                                if (static_cast<uDDOModel*>(t0)->getCtrl()->getNpcId() == 7100) {
+                                    cContextInstance* t1 = static_cast<uDDOModel*>(t0)->getCtrl()->getContextInst();
+                                    if (t1 != nullptr) {
+                                        cPlayerLoadManager& t2 = cContextInterface::getPlayerLoadMgr(static_cast<cContextInstHm*>(t1));
+                                        switch (t2.mPlayerLoadStatus) {
+                                            case 0:
+                                            {
+                                                if (t0 == mpChangeEquipNpc) {
+                                                    if (mReqChangeEquipMyRoom > -1) {
+                                                        cContextInterface::getPlayerLoadMgr(static_cast<cContextInstHm*>(t1)).mPlayerLoadStatus = 1;
+                                                        if (cContextInterface::getPlayerLoadMgr(static_cast<cContextInstHm*>(t1)).isPlLoad(t1)) {
+                                                            cContextInterface::getPlayerLoadMgr(static_cast<cContextInstHm*>(t1)).mPlayerLoadStatus = 1;
+                                                            if (pNpc->isBaked()) {
+                                                                cContextInterface::getPlayerLoadMgr(static_cast<cContextInstHm*>(t1)).mPlayerLoadStatus = 2;
+                                                                if (pNpc->mpBakeJoint != nullptr) {
+                                                                    pNpc->mpBakeJoint->releaseBake();
+                                                                    return;
+                                                                } else {
+                                                                    return;
+                                                                }
+                                                            } else {
+                                                                return;
+                                                            }
+                                                        } else {
+                                                            return;
+                                                        }
+                                                    } else {
+                                                        if (cContextInterface::getPlayerLoadMgr(static_cast<cContextInstHm*>(t1)).isPlLoad(t1)) {
+                                                            cContextInterface::getPlayerLoadMgr(static_cast<cContextInstHm*>(t1)).mPlayerLoadStatus = 1;
+                                                            if (pNpc->isBaked()) {
+                                                                cContextInterface::getPlayerLoadMgr(static_cast<cContextInstHm*>(t1)).mPlayerLoadStatus = 2;
+                                                                if (pNpc->mpBakeJoint != nullptr) {
+                                                                    pNpc->mpBakeJoint->releaseBake();
+                                                                    return;
+                                                                } else {
+                                                                    return;
+                                                                }
+                                                            } else {
+                                                                return;
+                                                            }
+                                                        } else {
+                                                            return;
+                                                        }
+                                                    }
+                                                } else {
+                                                    if (cContextInterface::getPlayerLoadMgr(static_cast<cContextInstHm*>(t1)).isPlLoad(t1)) {
+                                                        cContextInterface::getPlayerLoadMgr(static_cast<cContextInstHm*>(t1)).mPlayerLoadStatus = 1;
+                                                        if (pNpc->isBaked()) {
+                                                            cContextInterface::getPlayerLoadMgr(static_cast<cContextInstHm*>(t1)).mPlayerLoadStatus = 2;
+                                                            if (pNpc->mpBakeJoint != nullptr) {
+                                                                pNpc->mpBakeJoint->releaseBake();
+                                                                return;
+                                                            } else {
+                                                                return;
+                                                            }
+                                                        } else {
+                                                            return;
+                                                        }
+                                                    } else {
+                                                        return;
+                                                    }
+                                                }
+                                                break;
+                                            }
+                                            case 1:
+                                            {
+                                                if (pNpc->isBaked()) {
+                                                    cContextInterface::getPlayerLoadMgr(static_cast<cContextInstHm*>(t1)).mPlayerLoadStatus = 2;
+                                                    if (pNpc->mpBakeJoint != nullptr) {
+                                                        pNpc->mpBakeJoint->releaseBake();
+                                                        return;
+                                                    } else {
+                                                        return;
+                                                    }
+                                                } else {
+                                                    return;
+                                                }
+                                                break;
+                                            }
+                                            case 2:
+                                            {
+                                                if (pNpc->mpBakeJoint->mBakeReleaseReq) {
+                                                    return;
+                                                } else {
+                                                    if (t0 == mpChangeEquipNpc) {
+                                                        if (mReqChangeEquipMyRoom > -1) {
+                                                            setChangeEquipMyRoom();
+                                                            cContextInterface::getPlayerLoadMgr(static_cast<cContextInstHm*>(t1)).loadRequest(t1, static_cast<rCharacterEdit*>(nullptr), 1u);
+                                                            cContextInterface::getPlayerLoadMgr(static_cast<cContextInstHm*>(t1)).condisionReset(t1);
+                                                            cContextInterface::getPlayerLoadMgr(static_cast<cContextInstHm*>(t1)).mPlayerLoadStatus = 3;
+                                                            return;
+                                                        } else {
+                                                            cContextInterface::getPlayerLoadMgr(static_cast<cContextInstHm*>(t1)).loadRequest(t1, static_cast<rCharacterEdit*>(nullptr), 1u);
+                                                            cContextInterface::getPlayerLoadMgr(static_cast<cContextInstHm*>(t1)).condisionReset(t1);
+                                                            cContextInterface::getPlayerLoadMgr(static_cast<cContextInstHm*>(t1)).mPlayerLoadStatus = 3;
+                                                            return;
+                                                        }
+                                                    } else {
+                                                        cContextInterface::getPlayerLoadMgr(static_cast<cContextInstHm*>(t1)).loadRequest(t1, static_cast<rCharacterEdit*>(nullptr), 1u);
+                                                        cContextInterface::getPlayerLoadMgr(static_cast<cContextInstHm*>(t1)).condisionReset(t1);
+                                                        cContextInterface::getPlayerLoadMgr(static_cast<cContextInstHm*>(t1)).mPlayerLoadStatus = 3;
+                                                        return;
+                                                    }
+                                                }
+                                                break;
+                                            }
+                                            case 3:
+                                            {
+                                                if (!cContextInterface::getPlayerLoadMgr(static_cast<cContextInstHm*>(t1)).isLoadFinish()) {
+                                                    return;
+                                                } else {
+                                                    cContextInterface::getPlayerLoadMgr(static_cast<cContextInstHm*>(t1)).loadComplete(pNpc, static_cast<cContextInstHm*>(t1));
+                                                    cContextInterface::getPlayerLoadMgr(static_cast<cContextInstHm*>(t1)).mPlayerLoadStatus = 4;
+                                                    mpChangeEquipNpc = nullptr;
+                                                    mReqChangeEquipMyRoom = -1;
+                                                    return;
+                                                }
+                                                break;
+                                            }
+                                            case 4:
+                                            {
+                                                if (t0 == mpChangeEquipNpc) {
+                                                    if (mReqChangeEquipMyRoom > -1) {
+                                                        cContextInterface::getPlayerLoadMgr(static_cast<cContextInstHm*>(t1)).mPlayerLoadStatus = 1;
+                                                        if (!cContextInterface::getPlayerLoadMgr(static_cast<cContextInstHm*>(t1)).isPlLoad(t1)) {
+                                                            return;
+                                                        } else {
+                                                            cContextInterface::getPlayerLoadMgr(static_cast<cContextInstHm*>(t1)).killWeapon(pNpc, t1);
+                                                            cContextInterface::getPlayerLoadMgr(static_cast<cContextInstHm*>(t1)).mPlayerLoadStatus = 0;
+                                                            return;
+                                                        }
+                                                    } else {
+                                                        if (!cContextInterface::getPlayerLoadMgr(static_cast<cContextInstHm*>(t1)).isPlLoad(t1)) {
+                                                            return;
+                                                        } else {
+                                                            cContextInterface::getPlayerLoadMgr(static_cast<cContextInstHm*>(t1)).killWeapon(pNpc, t1);
+                                                            cContextInterface::getPlayerLoadMgr(static_cast<cContextInstHm*>(t1)).mPlayerLoadStatus = 0;
+                                                            return;
+                                                        }
+                                                    }
+                                                } else {
+                                                    if (!cContextInterface::getPlayerLoadMgr(static_cast<cContextInstHm*>(t1)).isPlLoad(t1)) {
+                                                        return;
+                                                    } else {
+                                                        cContextInterface::getPlayerLoadMgr(static_cast<cContextInstHm*>(t1)).killWeapon(pNpc, t1);
+                                                        cContextInterface::getPlayerLoadMgr(static_cast<cContextInstHm*>(t1)).mPlayerLoadStatus = 0;
+                                                        return;
+                                                    }
+                                                }
+                                                break;
+                                            }
+                                            default:
+                                            {
+                                                return;
+                                            }
+                                        }
+                                    } else {
+                                        return;
+                                    }
+                                } else {
+                                    if (i0_3 >= num) {
+                                        break;
+                                    } else {
+                                        v0_0 = getUnitNum();
+                                        i0_3 += 1u;
+                                    }
+                                }
+                            } else {
+                                if (i0_3 >= num) {
+                                    break;
+                                } else {
+                                    v0_0 = getUnitNum();
+                                    i0_3 += 1u;
+                                }
+                            }
+                        } else {
+                            if (i0_3 >= num) {
+                                break;
+                            } else {
+                                v0_0 = getUnitNum();
+                                i0_3 += 1u;
+                            }
+                        }
+                    } else {
+                        if (i0_3 >= num) {
+                            break;
+                        } else {
+                            v0_0 = getUnitNum();
+                            i0_3 += 1u;
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
 rkThinkData* sNpcManager::getThinkData(u32 job) const {
     return mpThinkData[job - 1u];
 }
 
-__attribute__((weak)) u32 sNpcManager::getJobId(u32 NpcId) {
-    DDON_STUB("sNpcManager::getJobId")
-    return {};
+u32 sNpcManager::getJobId(u32 NpcId) {
+    u32 b2_8;
+    if (mpLedgerList == nullptr) {
+        b2_8 = 1;
+    } else {
+        if (mpLedgerList->getLedgerSize() == 0) {
+            b2_8 = 1;
+        } else {
+            for (unsigned int i0_3 = 0;;) {
+                if (NpcId != mpLedgerList->getNpcInfo(i0_3)->getNpcId()) {
+                    if ((i0_3 + 1u) < mpLedgerList->getLedgerSize()) {
+                        i0_3 += 1u;
+                    } else {
+                        break;
+                    }
+                } else {
+                    const rNpcLedgerList::cItem* t0 = mpLedgerList->getNpcInfo(i0_3);
+                    if (t0 == nullptr) {
+                        b2_8 = 1;
+                    } else {
+                        b2_8 = t0->getJobId();
+                    }
+                    return b2_8;
+                }
+            }
+            b2_8 = 1;
+        }
+    }
+    return b2_8;
 }
 
 __attribute__((weak)) void sNpcManager::calcJobParam(u32 job, u32 lv, nJobParam::cJobInfo& info, u32& hp, uControlNpc* pCtrlNpc, bool isUseEx) {
@@ -576,13 +978,27 @@ __attribute__((weak)) void sNpcManager::calcJobParam(u32 job, u32 lv, nJobParam:
     /* stub */
 }
 
-__attribute__((weak)) const uControlNpc* sNpcManager::checkPlayNpcMusic(uHuman* pPl) {
-    DDON_STUB("sNpcManager::checkPlayNpcMusic")
+const uControlNpc* sNpcManager::checkPlayNpcMusic(uHuman* pPl) {
+    static const u32 music_npc_tbl[3] = {
+        1213,
+        1622,
+        1814,
+    };
+    for (u32 i = 0; i < sControlManager::getInstance()->getUnitNum(); i++) {
+        uControl* pCtrl = sControlManager::getInstance()->getUnitDirect(i);
+        if (pCtrl != nullptr && pCtrl->mCtrlType == 16) {
+            uControlNpc* pCtrlNpc = static_cast<uControlNpc*>(pCtrl);
+            for (u32 j = 0; j < 3; j++) {
+                if (pCtrlNpc->getNpcId() == music_npc_tbl[j]) {
+                    return pCtrlNpc;
+                }
+            }
+        }
+    }
     return nullptr;
 }
 
 cNpcCustomSkill* sNpcManager::getNpcCustomSkill(u16 thinkIndex) const {
-    // Approximate from the ELF
     cNpcCustomSkill* v2_0;
     if (mpNpcCustomSkill == nullptr) {
         v2_0 = nullptr;
@@ -619,8 +1035,7 @@ cNpcConstItem* sNpcManager::getNpcConstItem(u32 index) const {
     }
 }
 
-__attribute__((weak)) bool sNpcManager::isHaveFunction(u32 NpcId, u32 FunctionId) {
-    // Approximate from the ELF
+bool sNpcManager::isHaveFunction(u32 NpcId, u32 FunctionId) {
     rNpcLedgerList* t0 = mpLedgerList;
     if (t0 != nullptr) {
         const rNpcLedgerList::cItem* pNpcInfo = t0->searchNpcInfo(NpcId);
@@ -665,7 +1080,6 @@ __attribute__((weak)) bool sNpcManager::isHaveFunction(u32 NpcId, u32 FunctionId
 }
 
 bool sNpcManager::isHaveFunction(u32 NpcId) {
-    // Approximate from the ELF
     if (mpLedgerList != nullptr) {
         const rNpcLedgerList::cItem* pNpcInfo = mpLedgerList->searchNpcInfo(NpcId);
         if (pNpcInfo != nullptr) {
@@ -692,12 +1106,28 @@ bool sNpcManager::isHaveEnableFunction(u32 NpcId, u32 FunctionId) {
     }
 }
 
-__attribute__((weak)) bool sNpcManager::isHaveEnableFunction(u32 NpcId) {
-    DDON_STUB("sNpcManager::isHaveEnableFunction")
-    return {};
+bool sNpcManager::isHaveEnableFunction(u32 NpcId) {
+    if (mpLedgerList == nullptr) {
+        return false;
+    }
+    const rNpcLedgerList::cItem* pNpcInfo = mpLedgerList->searchNpcInfo(NpcId);
+    if (pNpcInfo == nullptr) {
+        return false;
+    }
+    if (NpcId == 0x125e || (NpcId >= 9000 && NpcId < 9010)) {
+        return true;
+    }
+    if (pNpcInfo->getInstitutionList().length() != 0) {
+        for (u32 i = 0; i < pNpcInfo->getInstitutionList().length(); i++) {
+            if (isEnableFunction(NpcId, pNpcInfo->getInstitutionList()[i]->mInstitutionId)) {
+                return true;
+            }
+        }
+    }
+    return false;
 }
 
-__attribute__((weak)) u32 sNpcManager::getFunctionId(u32 NpcId, u32 Idx) {
+u32 sNpcManager::getFunctionId(u32 NpcId, u32 Idx) {
     if (mpLedgerList != nullptr) {
         const rNpcLedgerList::cItem* pNpcInfo = mpLedgerList->searchNpcInfo(NpcId);
         if (pNpcInfo != nullptr) {
@@ -709,19 +1139,153 @@ __attribute__((weak)) u32 sNpcManager::getFunctionId(u32 NpcId, u32 Idx) {
     return 0;
 }
 
-__attribute__((weak)) u32 sNpcManager::getFunctionParam(u32 NpcId, u32 FunctionId) {
-    DDON_STUB("sNpcManager::getFunctionParam")
-    return {};
+u32 sNpcManager::getFunctionParam(u32 NpcId, u32 FunctionId) {
+    rNpcLedgerList* t0 = mpLedgerList;
+    u32 v3_9;
+    if (t0 == nullptr) {
+        v3_9 = 0;
+    } else {
+        const rNpcLedgerList::cItem* pNpcInfo = t0->searchNpcInfo(NpcId);
+        if (pNpcInfo == nullptr) {
+            v3_9 = 0;
+        } else {
+            if (FunctionId > 60u) {
+                v3_9 = 0;
+            } else {
+                const MtTypedArray<rNpcLedgerList::cItem::cInstitution>& t2 = pNpcInfo->getInstitutionList();
+                if (t2.mLength == 0) {
+                    v3_9 = 0;
+                } else {
+                    for (unsigned int i0_3 = 0;;) {
+                        const MtTypedArray<rNpcLedgerList::cItem::cInstitution>& t4 = pNpcInfo->getInstitutionList();
+                        MtObject* * t6 = t4.mpArray;
+                        MtObject* t7 = t6[i0_3];
+                        if (t7 != nullptr) {
+                            const MtTypedArray<rNpcLedgerList::cItem::cInstitution>& t8 = pNpcInfo->getInstitutionList();
+                            MtObject* * t10 = t8.mpArray;
+                            MtObject* t11 = t10[i0_3];
+                            u32 t12 = static_cast<rNpcLedgerList::cItem::cInstitution*>(t11)->mInstitutionId;
+                            if (t12 == FunctionId) {
+                                const MtTypedArray<rNpcLedgerList::cItem::cInstitution>& t15 = pNpcInfo->getInstitutionList();
+                                v3_9 = static_cast<rNpcLedgerList::cItem::cInstitution*>(t15.mpArray[i0_3])->mInstitutionParam;
+                                return v3_9;
+                            }
+                        }
+                        const MtTypedArray<rNpcLedgerList::cItem::cInstitution>& t13 = pNpcInfo->getInstitutionList();
+                        if ((i0_3 + 1u) < t13.mLength) {
+                            i0_3 += 1u;
+                        } else {
+                            break;
+                        }
+                    }
+                    v3_9 = 0;
+                }
+            }
+        }
+    }
+    return v3_9;
 }
 
-__attribute__((weak)) rNpcLedgerList::cItem::cInstitutionOpenData* sNpcManager::getFunctionOpenData(u32 NpcId, u32 FunctionId, u32 Idx) {
-    DDON_STUB("sNpcManager::getFunctionOpenData")
-    return nullptr;
+rNpcLedgerList::cItem::cInstitutionOpenData* sNpcManager::getFunctionOpenData(u32 NpcId, u32 FunctionId, u32 Idx) {
+    rNpcLedgerList* t0 = mpLedgerList;
+    MtObject* v3_8;
+    if (t0 == nullptr) {
+        v3_8 = nullptr;
+    } else {
+        const rNpcLedgerList::cItem* pNpcInfo = t0->searchNpcInfo(NpcId);
+        if (pNpcInfo == nullptr) {
+            v3_8 = nullptr;
+        } else {
+            if (FunctionId > 60u) {
+                v3_8 = nullptr;
+            } else {
+                const MtTypedArray<rNpcLedgerList::cItem::cInstitution>& t2 = pNpcInfo->getInstitutionList();
+                if (t2.mLength == 0) {
+                    v3_8 = nullptr;
+                } else {
+                    for (unsigned int i0_3 = 0;;) {
+                        const MtTypedArray<rNpcLedgerList::cItem::cInstitution>& t4 = pNpcInfo->getInstitutionList();
+                        MtObject* * t6 = t4.mpArray;
+                        MtObject* t7 = t6[i0_3];
+                        if (t7 != nullptr) {
+                            const MtTypedArray<rNpcLedgerList::cItem::cInstitution>& t8 = pNpcInfo->getInstitutionList();
+                            MtObject* * t10 = t8.mpArray;
+                            MtObject* t11 = t10[i0_3];
+                            u32 t12 = static_cast<rNpcLedgerList::cItem::cInstitution*>(t11)->mInstitutionId;
+                            if (t12 == FunctionId) {
+                                const MtTypedArray<rNpcLedgerList::cItem::cInstitution>& t15 = pNpcInfo->getInstitutionList();
+                                MtObject* * t17 = t15.mpArray;
+                                MtObject* t18 = t17[i0_3];
+                                u32 t19 = static_cast<rNpcLedgerList::cItem::cInstitution*>(t18)->mInstitutionOpenList.mLength;
+                                if (Idx >= t19) {
+                                    v3_8 = nullptr;
+                                } else {
+                                    const MtTypedArray<rNpcLedgerList::cItem::cInstitution>& t20 = pNpcInfo->getInstitutionList();
+                                    v3_8 = static_cast<rNpcLedgerList::cItem::cInstitution*>(t20.mpArray[i0_3])->mInstitutionOpenList.mpArray[static_cast<int>(Idx)];
+                                }
+                                return static_cast<rNpcLedgerList::cItem::cInstitutionOpenData*>(v3_8);
+                            }
+                        }
+                        const MtTypedArray<rNpcLedgerList::cItem::cInstitution>& t13 = pNpcInfo->getInstitutionList();
+                        if ((i0_3 + 1u) < t13.mLength) {
+                            i0_3 += 1u;
+                        } else {
+                            break;
+                        }
+                    }
+                    v3_8 = nullptr;
+                }
+            }
+        }
+    }
+    return static_cast<rNpcLedgerList::cItem::cInstitutionOpenData*>(v3_8);
 }
 
-__attribute__((weak)) u32 sNpcManager::getFunctionOpenDataNum(u32 NpcId, u32 FunctionId) {
-    DDON_STUB("sNpcManager::getFunctionOpenDataNum")
-    return {};
+u32 sNpcManager::getFunctionOpenDataNum(u32 NpcId, u32 FunctionId) {
+    rNpcLedgerList* t0 = mpLedgerList;
+    u32 v3_9;
+    if (t0 == nullptr) {
+        v3_9 = 0;
+    } else {
+        const rNpcLedgerList::cItem* pNpcInfo = t0->searchNpcInfo(NpcId);
+        if (pNpcInfo == nullptr) {
+            v3_9 = 0;
+        } else {
+            if (FunctionId > 60u) {
+                v3_9 = 0;
+            } else {
+                const MtTypedArray<rNpcLedgerList::cItem::cInstitution>& t2 = pNpcInfo->getInstitutionList();
+                if (t2.mLength == 0) {
+                    v3_9 = 0;
+                } else {
+                    for (unsigned int i0_3 = 0;;) {
+                        const MtTypedArray<rNpcLedgerList::cItem::cInstitution>& t4 = pNpcInfo->getInstitutionList();
+                        MtObject* * t6 = t4.mpArray;
+                        MtObject* t7 = t6[i0_3];
+                        if (t7 != nullptr) {
+                            const MtTypedArray<rNpcLedgerList::cItem::cInstitution>& t8 = pNpcInfo->getInstitutionList();
+                            MtObject* * t10 = t8.mpArray;
+                            MtObject* t11 = t10[i0_3];
+                            u32 t12 = static_cast<rNpcLedgerList::cItem::cInstitution*>(t11)->mInstitutionId;
+                            if (t12 == FunctionId) {
+                                const MtTypedArray<rNpcLedgerList::cItem::cInstitution>& t15 = pNpcInfo->getInstitutionList();
+                                v3_9 = static_cast<rNpcLedgerList::cItem::cInstitution*>(t15.mpArray[i0_3])->mInstitutionOpenList.mLength;
+                                return v3_9;
+                            }
+                        }
+                        const MtTypedArray<rNpcLedgerList::cItem::cInstitution>& t13 = pNpcInfo->getInstitutionList();
+                        if ((i0_3 + 1u) < t13.mLength) {
+                            i0_3 += 1u;
+                        } else {
+                            break;
+                        }
+                    }
+                    v3_9 = 0;
+                }
+            }
+        }
+    }
+    return v3_9;
 }
 
 __attribute__((weak)) bool sNpcManager::isEnableFunction(u32 NpcId, u32 FunctionId) {
@@ -729,9 +1293,43 @@ __attribute__((weak)) bool sNpcManager::isEnableFunction(u32 NpcId, u32 Function
     return {};
 }
 
-__attribute__((weak)) u32 sNpcManager::getJobMasterState(u32 JobId) {
-    DDON_STUB("sNpcManager::getJobMasterState")
-    return {};
+u32 sNpcManager::getJobMasterState(u32 JobId) {
+    cJobMasterCtrl* pData = sQuestManagerExt::getInstance()->getJobMasterCtrlData(JobId);
+    if (pData == nullptr) {
+        return 0;
+    }
+    if (pData->mJobMasterTutorialQuestId == 0) {
+        return 5;
+    }
+    if (sQuestManagerExt::getInstance()->isClearedTutorialQuest(nQuest::QUEST_ID(pData->mJobMasterTutorialQuestId))) {
+        return 5;
+    }
+    if (sQuestManagerExt::getInstance()->getAreaMasterRank(pData->mAreaId) < pData->mAreaRank) {
+        return 0;
+    }
+    if (sQuestManagerExt::getInstance()->isOrderQuest(nQuest::QUEST_ID(pData->mJobMasterTutorialQuestId))) {
+        return 4;
+    }
+    cContextInstHm* pInstHm = sContextManager::getInstance()->getContextMyPlayer();
+    if (pInstHm != nullptr) {
+        if (pData->mStartJobLevel <= cContextInterface::getContextPlayerInfo(pInstHm)->getJobInfo(JobId).getLv()) {
+            return 3;
+        }
+    }
+    for (u32 i = 0; i < static_cast<sGUIExt*>(sGUI::getInstance())->getJobChangeList(0).size(); i++) {
+        if (static_cast<sGUIExt*>(sGUI::getInstance())->getJobChangeList(0)[i]->m_ucJobID == pData->mJobId) {
+            return 2;
+        }
+    }
+    for (u32 i = 0; i < static_cast<sGUIExt*>(sGUI::getInstance())->getJobReleaseList(0).size(); i++) {
+        if (static_cast<sGUIExt*>(sGUI::getInstance())->getJobReleaseList(0)[i]->m_ucJobID == pData->mJobId) {
+            return 0;
+        }
+    }
+    if (sQuestManagerExt::getInstance()->getAreaMasterRank(pData->mAreaId) >= pData->mAreaRank) {
+        return 1;
+    }
+    return 0;
 }
 
 __attribute__((weak)) void sNpcManager::initNoraPawnIdList() {
@@ -739,9 +1337,13 @@ __attribute__((weak)) void sNpcManager::initNoraPawnIdList() {
     /* stub */
 }
 
-__attribute__((weak)) u32 sNpcManager::getNoraPawnId(u32 Idx) {
-    DDON_STUB("sNpcManager::getNoraPawnId")
-    return {};
+u32 sNpcManager::getNoraPawnId(u32 Idx) {
+    if (isRegisterdNoraPawnList()) {
+        if (Idx < mNoraPawnIdNum) {
+            return mpNoraPawnIdList[Idx];
+        }
+    }
+    return nNpc::PAWN_ID_INVALID;
 }
 
 void sNpcManager::clearNoraPawnList() {
@@ -751,21 +1353,21 @@ void sNpcManager::clearNoraPawnList() {
 }
 
 cTalkMsgData* sNpcManager::getPawnTalkMsgData(const uDDOModel* pModel) {
-    // Approximate from the ELF
     if (pModel != nullptr) {
-        if (pModel->getCtrl() != nullptr) {
-            if (pModel->getCtrl()->mCtrlType == 16) {
-                if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(pModel->getCtrl()) + 746)) <= 19) {
-                    if (((0xC3E40ul >> static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(pModel->getCtrl()) + 746)) & 63)) & 1ul) != 0) {
-                        if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(pModel->getCtrl()) + 746)) == 19) {
+        uControlNpc* pCtrlNpc = static_cast<uControlNpc*>(pModel->getCtrl());
+        if (pCtrlNpc != nullptr) {
+            if (pCtrlNpc->mCtrlType == 16) {
+                if (pCtrlNpc->mUnitType <= 19) {
+                    if (((0xC3E40ul >> (pCtrlNpc->mUnitType & 63)) & 1ul) != 0) {
+                        if (pCtrlNpc->mUnitType == 19) {
                             sClanKyoten* t0 = sClanKyoten::getInstance();
-                            return t0->getPawnClanBaseTalkMsgData(cContextInterface::getPawnPersonality(static_cast<const cContextInstHm*>(pModel->getCtrl()->getContextInst())));
+                            return t0->getPawnClanBaseTalkMsgData(cContextInterface::getPawnPersonality(static_cast<const cContextInstHm*>(pCtrlNpc->getContextInst())));
                         } else {
-                            if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(pModel->getCtrl()) + 746)) == 18) {
+                            if (pCtrlNpc->mUnitType == 18) {
                                 sClanKyoten* t1 = sClanKyoten::getInstance();
-                                return t1->getPawnExpeditionTalkMsgData(cContextInterface::getPawnPersonality(static_cast<const cContextInstHm*>(pModel->getCtrl()->getContextInst())));
+                                return t1->getPawnExpeditionTalkMsgData(cContextInterface::getPawnPersonality(static_cast<const cContextInstHm*>(pCtrlNpc->getContextInst())));
                             } else {
-                                return &mPawnTalkData[cContextInterface::getPawnPersonality(static_cast<const cContextInstHm*>(pModel->getCtrl()->getContextInst()))];
+                                return &mPawnTalkData[cContextInterface::getPawnPersonality(static_cast<const cContextInstHm*>(pCtrlNpc->getContextInst()))];
                             }
                         }
                     } else {
@@ -785,9 +1387,23 @@ cTalkMsgData* sNpcManager::getPawnTalkMsgData(const uDDOModel* pModel) {
     }
 }
 
-__attribute__((weak)) void sNpcManager::initPawnTalkMsgDataCore(cTalkMsgData* pTalkData, u32 Personality) {
-    DDON_STUB("sNpcManager::initPawnTalkMsgDataCore")
-    /* stub */
+void sNpcManager::initPawnTalkMsgDataCore(cTalkMsgData* pTalkData, u32 Personality) {
+    if (pTalkData == nullptr) {
+        return;
+    }
+    pTalkData->reset();
+    MtString strGmd, strMss;
+    strGmd.format("RES_ID_NORA_PAWN_TALK_GMD_%02d", Personality);
+    strMss.format("RES_ID_NORA_PAWN_TALK_MSS_%02d", Personality);
+    rGUIMessage* pMsgData = static_cast<rGUIMessage*>(sArchiveManager::getInstance()->createRes("npc_common", strGmd.ptr(), 1, false));
+    rMsgSet* pMsgSetData = static_cast<rMsgSet*>(sArchiveManager::getInstance()->createRes("npc_common", strMss.ptr(), 1, false));
+    pTalkData->initData(pMsgData, pMsgSetData);
+    if (pMsgData != nullptr) {
+        pMsgData->release();
+    }
+    if (pMsgSetData != nullptr) {
+        pMsgSetData->release();
+    }
 }
 
 void sNpcManager::startExMotArcLoad() {
@@ -818,7 +1434,6 @@ void sNpcManager::releaseExMotArc() {
 }
 
 cNpcMeetingPlace* sNpcManager::getMeetingPlace(u32 NpcId) {
-    // Approximate from the ELF
     if (mpNpcMeetingPlace != nullptr) {
         if (mpNpcMeetingPlace->getDataNum() != 0) {
             for (unsigned int i0_3 = 0;;) {
@@ -838,9 +1453,8 @@ cNpcMeetingPlace* sNpcManager::getMeetingPlace(u32 NpcId) {
 }
 
 void sNpcManager::initStage() {
-    // Approximate from the ELF
-    if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()) + 356)) <= 4u) {
-        if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()) + 356)) != 1) {
+    if (static_cast<unsigned int>(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mStatus[87]) <= 4) {
+        if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mStatus[87] != sNetworkExt::NET_STAT_REQ) {
             if (!mIsRegisterdNoraPawnList) {
                 if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mRegisterdPawnList.mLength == 0) {
                     static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getNoraPawnList();
@@ -851,7 +1465,6 @@ void sNpcManager::initStage() {
 }
 
 void sNpcManager::loadCoMotionArc() {
-    // Approximate from the ELF
     s32 t0 = sGame::getInstance()->getStageNo();
     if (!static_cast<aStage*>(sArea::getInstance()->mpArea[2])->isPartyLargeStage()) {
         if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(sArea::getInstance()->mpArea[2]) + 350)) == 0) {
@@ -1126,7 +1739,6 @@ void sNpcManager::releaseCoFullMotionArc() {
 }
 
 bool sNpcManager::isFinishLoadCoMotionArc() {
-    // Approximate from the ELF
     s32 t0 = sGame::getInstance()->getStageNo();
     if (!static_cast<aStage*>(sArea::getInstance()->mpArea[2])->isPartyLargeStage()) {
         if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(sArea::getInstance()->mpArea[2]) + 350)) == 0) {
@@ -1176,7 +1788,6 @@ bool sNpcManager::isFinishLoadCoMotionArc() {
 }
 
 bool sNpcManager::isUseLiteMotionStage(u32 StageNo) {
-    // Approximate from the ELF
     sGame* t0 = sGame::getInstance();
     s32 t1 = t0->mStageNo;
     sArea* t2 = sArea::getInstance();
@@ -1219,7 +1830,6 @@ bool sNpcManager::isUseLiteMotion() {
 }
 
 void sNpcManager::loadFsmMotionArc() {
-    // Approximate from the ELF
     TICKET t0 = mLiteTicket;
     cArcLoaderBase* const t1 = sArchiveManager::INVALID_TICKET;
     if (t0 != t1) {
@@ -1264,7 +1874,6 @@ bool sNpcManager::isFinishLoadFsmMotionArc() {
 }
 
 void sNpcManager::releaseCoMotionArc() {
-    // Approximate from the ELF
     TICKET t0 = mLiteTicket;
     cArcLoaderBase* const t1 = sArchiveManager::INVALID_TICKET;
     if (t0 != t1) {
@@ -1309,7 +1918,6 @@ bool sNpcManager::isExistNpc(u32 NpcId) {
 }
 
 void sNpcManager::checkCheckCollision() {
-    // Approximate from the ELF
     if (sControlManager::getInstance()->mRefArray.mLength != 0) {
         sControlManager* v0_0 = sControlManager::getInstance();
         for (unsigned int i0_3 = 0;;) {
@@ -1340,9 +1948,41 @@ void sNpcManager::reqChangeEquipMyRoom(uNpc* pNpc, s32 req) {
     mReqChangeEquipMyRoom = req;
 }
 
-__attribute__((weak)) void sNpcManager::setChangeEquipMyRoom() {
-    DDON_STUB("sNpcManager::setChangeEquipMyRoom")
-    /* stub */
+void sNpcManager::setChangeEquipMyRoom() {
+        if (mpChangeEquipNpc == nullptr || !mpChangeEquipNpc->isEnable()) {
+            mpChangeEquipNpc = nullptr;
+            mReqChangeEquipMyRoom = -1;
+            return;
+        }
+    uStageMyRoom* pStage = nullptr;
+        if (sArea::getInstance()->getArea(2) != nullptr) {
+            pStage = static_cast<aStage*>(sArea::getInstance()->getArea(2))->getStageMyRoom();
+        }
+        if (pStage == nullptr) {
+            return;
+        }
+        cContextInstHm* pContext = static_cast<cContextInstHm*>(mpChangeEquipNpc->getCtrl()->getContextInst());
+        for (u32 i = nCharacterData::EQUIP_SLOT_PROTECTOR_TOP; i <= nCharacterData::EQUIP_SLOT_ACCESSORY; i++) {
+            u32 idx = i - nCharacterData::EQUIP_SLOT_PROTECTOR_TOP;
+            if (mReqChangeEquipMyRoom == 0) {
+                cItemParam* pItemParam = &pStage->mItemParam[1][idx];
+                cContextInterface::setEquipData(pContext, i, pItemParam, 0);
+                cContextInterface::setEquipData(pContext, i, pItemParam, 1);
+                cContextInterface::getContextEquip(pContext).setEquipCondition(i, true);
+            } else {
+                u16 itemNo = sMyRoom::getInstance()->getResRoomWear(mReqChangeEquipMyRoom - 1, i, mpChangeEquipNpc->getSex());
+                cItemParam itemParam;
+                itemParam.setItemNo(itemNo);
+                cContextInterface::setEquipData(pContext, i, &itemParam, 0);
+                cContextInterface::setEquipData(pContext, i, &itemParam, 1);
+                cContextInterface::getContextEquip(pContext).setEquipCondition(i, true);
+            }
+        }
+        for (u32 i = nCharacterData::EQUIP_SLOT_PROTECTOR_TOP; i <= nCharacterData::EQUIP_SLOT_ACCESSORY; i++) {
+            if (cContextInterface::getContextEquip(pContext).getEquipCondition(i)) {
+                mpChangeEquipNpc->mpEquip->removeEquip(static_cast<nCharacterData::EQUIP_SLOT_TYPE>(i));
+            }
+        }
 }
 
 void sNpcManager::clearChangeEquipMyRoom() {
@@ -1354,13 +1994,20 @@ bool sNpcManager::isReqChangeEquipMyRoom() {
     return mReqChangeEquipMyRoom > -1;
 }
 
-__attribute__((weak)) bool sNpcManager::isNpcUseJobParamEx(u16 stageNo, u16 groupNo, u8 unitNo, u32 questId) {
-    DDON_STUB("sNpcManager::isNpcUseJobParamEx")
-    return {};
+bool sNpcManager::isNpcUseJobParamEx(u16 stageNo, u16 groupNo, u8 unitNo, u32 questId) {
+    if (mpNpcIsUseJobParamEx != nullptr) {
+        const u32 noOfNpcs = mpNpcIsUseJobParamEx->getDataNum();
+        for (u32 i = 0; i < noOfNpcs; i++) {
+            const cNpcIsUseJobParamEx* pNpcData = mpNpcIsUseJobParamEx->getData(i);
+            if (pNpcData != nullptr && pNpcData->hasSameAttributes(stageNo, groupNo, unitNo, questId)) {
+                return true;
+            }
+        }
+    }
+    return false;
 }
 
 bool sNpcManager::isNpcNoSetPS3(u16 stageNo, u16 groupNo, u8 unitNo, u32 questId) {
-    // Approximate from the ELF
     if (mpNpcIsNoSetPS3 != nullptr) {
         const u32 noOfNpcs = mpNpcIsNoSetPS3->getDataNum();
         if (noOfNpcs != 0) {
@@ -1377,14 +2024,30 @@ bool sNpcManager::isNpcNoSetPS3(u16 stageNo, u16 groupNo, u8 unitNo, u32 questId
     return false;
 }
 
-__attribute__((weak)) bool sNpcManager::isCommonVoiceCategory(u32 voiceType) {
-    DDON_STUB("sNpcManager::isCommonVoiceCategory")
-    return {};
+bool sNpcManager::isCommonVoiceCategory(u32 voiceType) {
+    u32 idx = 0;
+    if ((nNpc::commonVoiceLoadDataNum) != 0) {
+        do {
+            if (nNpc::commonVoiceLoadData[idx].Type == voiceType) {
+                return true;
+            }
+            idx += 1u;
+        } while (idx < (nNpc::commonVoiceLoadDataNum));
+    }
+    return false;
 }
 
-__attribute__((weak)) u32 sNpcManager::getCommonVoiceCategory(u32 voiceType) {
-    DDON_STUB("sNpcManager::getCommonVoiceCategory")
-    return {};
+u32 sNpcManager::getCommonVoiceCategory(u32 voiceType) {
+    u32 idx = 0;
+    if ((nNpc::commonVoiceLoadDataNum) != 0) {
+        do {
+            if (nNpc::commonVoiceLoadData[idx].Type == voiceType) {
+                return nNpc::commonVoiceLoadData[idx].Category;
+            }
+            idx += 1u;
+        } while (idx < (nNpc::commonVoiceLoadDataNum));
+    }
+    return 0;
 }
 
 MT_CTSTR sNpcManager::getCommonVoiceArcName(u32 voiceCategory) {
@@ -1414,9 +2077,44 @@ __attribute__((weak)) void sNpcManager::loadCommonVoiceArc(u32 voiceType) {
     /* stub */
 }
 
-__attribute__((weak)) bool sNpcManager::isFinishLoadCommonVoiceArc(u32 voiceType) {
-    DDON_STUB("sNpcManager::isFinishLoadCommonVoiceArc")
-    return {};
+bool sNpcManager::isFinishLoadCommonVoiceArc(u32 voiceType) {
+    u32 v0_1 = nNpc::commonVoiceLoadDataNum;
+    bool v4_0;
+    if (v0_1 == 0) {
+        v4_0 = false;
+    } else {
+        unsigned int i0_0 = 0;
+        unsigned int i2_2;
+        u32 v3_3;
+        for (;;) {
+            if (nNpc::commonVoiceLoadData[i0_0].Type != voiceType) {
+                if ((i0_0 + 1u) < v0_1) {
+                    i0_0 = i0_0 + 1u;
+                } else {
+                    v4_0 = false;
+                    break;
+                }
+            } else {
+                i2_2 = 0;
+                for (;;) {
+                    if (nNpc::commonVoiceLoadData[i2_2].Type != voiceType) {
+                        if ((i2_2 + 1u) < v0_1) {
+                            i2_2 = i2_2 + 1u;
+                        } else {
+                            v3_3 = 0;
+                            break;
+                        }
+                    } else {
+                        v3_3 = nNpc::commonVoiceLoadData[i2_2].Category;
+                        break;
+                    }
+                }
+                v4_0 = sArchiveManager::getInstance()->isTicketLoadFinish(mCommonVoiceTicket[v3_3]);
+                break;
+            }
+        }
+    }
+    return v4_0;
 }
 
 __attribute__((weak)) bool sNpcManager::isUseCommonVoiceArc(u32 voiceCategory) {

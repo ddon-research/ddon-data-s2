@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "cpDDMrlMgr.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -16,6 +17,9 @@
 #include "cpComponent.h"
 #include "cpEquip.h"
 #include "../../XFramework/nDrawMaterial.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rOutlineParamList.h"
 #include "sEffectExt.h"
 #include "uArmor.h"
@@ -40,12 +44,35 @@ void* cpDDMrlMgr::operator new(size_t sz, u32 align) {
 }
 
 cpDDMrlMgr::cpDDMrlMgr() {
-    DDON_STUB("cpDDMrlMgr::cpDDMrlMgr")
-    /* stub */
+    mpDDMrlCtrlEquip[0] = nullptr;
+    mpDDMrlCtrlEquip[1] = nullptr;
+    mpDDMrlCtrlEquip[2] = nullptr;
+    mpDDMrlCtrlEquip[3] = nullptr;
+    mpDDMrlCtrlEquip[4] = nullptr;
+    mpDDMrlCtrlEquip[5] = nullptr;
+    mpDDMrlCtrlEquip[6] = nullptr;
+    mpDDMrlCtrlEquip[7] = nullptr;
+    mpDDMrlCtrlEquip[8] = nullptr;
+    mpDDMrlCtrlEquip[9] = nullptr;
+    mpDDMrlCtrlEquip[10] = nullptr;
+    mpDDMrlCtrlEquip[11] = nullptr;
+    mpDDMrlCtrlEquip[12] = nullptr;
+    mpDDMrlCtrlEquip[13] = nullptr;
+    mpDDMrlCtrlEquip[14] = nullptr;
+    mpDDMrlCtrlEquip[15] = nullptr;
+    mShaderMode = 0;
+    mShaderModePriority = 0;
+    mOwnerModelKind = 0;
+    mSdlOutlineRequestNo = 40;
+    mbDirtyMrlMode = false;
+    mbDirtyOutline = false;
+    mbDirty = false;
+    mbDirtyAnim = false;
+    mbDirtyBaseShaderMode = false;
+    mbDirtyShaderMode = false;
 }
 
-__attribute__((noinline)) cpDDMrlMgr::~cpDDMrlMgr() {
-    // Approximate from the ELF
+cpDDMrlMgr::~cpDDMrlMgr() {
     if (mNowMARD.mLength != 0) {
         u32 v0_0 = mNowMARD.mLength;
         unsigned int i0_3 = 0;
@@ -240,7 +267,6 @@ void cpDDMrlMgr::setOwner(MtObject* pOwner) {
 static auto ddon_emit_0x01a58930 __attribute__((used)) = &cpDDMrlMgr::getDDMrlCtrl;
 
 void cpDDMrlMgr::setDDMrlCtrlEquip(cDDMaterialCtrl* set) {
-    // Approximate from the ELF
     u32 i = 0;
     cDDMaterialCtrl* * p1 = &mpDDMrlCtrlEquip[0];
     do {
@@ -254,7 +280,6 @@ void cpDDMrlMgr::setDDMrlCtrlEquip(cDDMaterialCtrl* set) {
 }
 
 void cpDDMrlMgr::releaseDDMrlCtrlEquip(cDDMaterialCtrl* set) {
-    // Approximate from the ELF
     u32 i = 0;
     cDDMaterialCtrl* * p1 = &mpDDMrlCtrlEquip[0];
     do {
@@ -268,7 +293,6 @@ void cpDDMrlMgr::releaseDDMrlCtrlEquip(cDDMaterialCtrl* set) {
 }
 
 void cpDDMrlMgr::setCommonStateMrlCtrl() {
-    // Approximate from the ELF
     if (mbDirty) {
         if (mpOwner != nullptr) {
             mpDDMrlCtrl.setCommonState();
@@ -286,9 +310,35 @@ __attribute__((weak)) void cpDDMrlMgr::getTargetModelArray(MtTypedArray<uDDOMode
     /* stub */
 }
 
-__attribute__((weak)) void cpDDMrlMgr::getTargetModelArray(MtTypedArray<uDDOModel>* pTargetArray, cpEquip* pEquip) {
-    DDON_STUB("cpDDMrlMgr::getTargetModelArray")
-    /* stub */
+void cpDDMrlMgr::getTargetModelArray(MtTypedArray<uDDOModel>* pTargetArray, cpEquip* pEquip) {
+    if (pEquip == nullptr) {
+        return;
+    }
+    for (u32 wpIndex = 0; wpIndex < 4; wpIndex++) {
+        uWeapon* weapon = pEquip->getWeapon(wpIndex);
+        if (weapon != nullptr) {
+            pTargetArray->add(weapon);
+        }
+    }
+    for (u32 arIndex = 0; arIndex < 7; arIndex++) {
+        uArmor* armor = pEquip->getArmor(arIndex);
+        if (armor != nullptr) {
+            pTargetArray->add(armor);
+        }
+    }
+    uDDOModel* pSpeEquip[6] = {
+        pEquip->getHair(),
+        pEquip->getBeard(),
+        pEquip->getMakeup(),
+        pEquip->getUnderwear(),
+        pEquip->getUnderwear2(),
+        pEquip->getLantern(),
+    };
+    for (u32 i = 0; i < 6; i++) {
+        if (pSpeEquip[i] != nullptr) {
+            pTargetArray->add(pSpeEquip[i]);
+        }
+    }
 }
 
 __attribute__((weak)) void cpDDMrlMgr::requestOutline(sEffectExt::OUTLINE type) {
@@ -297,7 +347,6 @@ __attribute__((weak)) void cpDDMrlMgr::requestOutline(sEffectExt::OUTLINE type) 
 }
 
 void cpDDMrlMgr::requestOutlineMode(u32 mode) {
-    // Approximate from the ELF
     mpDDMrlCtrl.setOutlineMode(mode);
     for (u32 i = 0; i != 16; i = i + 1u) {
         if (mpDDMrlCtrlEquip[i] != nullptr) {
@@ -369,16 +418,16 @@ void cpDDMrlMgr::requestDeadShader() {
     }
 }
 
-__attribute__((weak)) bool cpDDMrlMgr::isEndDeadShader() {
-        mbDirty = true;
-        bool ret = false;
-        if ((mOwnerModelKind & 4) != 0) {
-            ret = static_cast<cDDMaterialCtrl::cShaderDataDamage*>(mpDDMrlCtrl.mBaseShaderData.getBuffer()[2])->isEnd();
-        }
-        if ((mOwnerModelKind & 0x20) != 0) {
-            ret = static_cast<cDDMaterialCtrl::cShaderDataMaterial*>(mpDDMrlCtrl.mMaterialData.getBuffer()[2])->isEnd();
-        }
-        return ret;
+bool cpDDMrlMgr::isEndDeadShader() {
+    mbDirty = true;
+    bool ret = false;
+    if ((mOwnerModelKind & 4) != 0) {
+        ret = static_cast<cDDMaterialCtrl::cShaderDataDamage*>(mpDDMrlCtrl.mBaseShaderData.getBuffer()[2])->isEnd();
+    }
+    if ((mOwnerModelKind & 0x20) != 0) {
+        ret = static_cast<cDDMaterialCtrl::cShaderDataMaterial*>(mpDDMrlCtrl.mMaterialData.getBuffer()[2])->isEnd();
+    }
+    return ret;
 }
 
 __attribute__((weak)) void cpDDMrlMgr::requestAilmentShader(u32 type, u32 prio) {
@@ -387,7 +436,6 @@ __attribute__((weak)) void cpDDMrlMgr::requestAilmentShader(u32 type, u32 prio) 
 }
 
 void cpDDMrlMgr::requestMaterialMode(u32 set) {
-    // Approximate from the ELF
     mbDirtyMrlMode = true;
     mpDDMrlCtrl.setMaterialMode(set);
     for (u32 i = 0; i != 16; i = i + 1u) {
@@ -398,7 +446,6 @@ void cpDDMrlMgr::requestMaterialMode(u32 set) {
 }
 
 void cpDDMrlMgr::resetMaterialMode() {
-    // Approximate from the ELF
     mbDirtyMrlMode = true;
     mpDDMrlCtrl.setMaterialMode(0u);
     for (u32 i = 0; i != 16; i = i + 1u) {
@@ -409,7 +456,6 @@ void cpDDMrlMgr::resetMaterialMode() {
 }
 
 void cpDDMrlMgr::requestBlackModel() {
-    // Approximate from the ELF
     mbDirtyMrlMode = true;
     mpDDMrlCtrl.setMaterialMode(1u);
     mpDDMrlCtrl.setDataMaterialDiffuseColor(MtVector4::Zero);
@@ -423,18 +469,22 @@ void cpDDMrlMgr::requestBlackModel() {
     }
 }
 
-__attribute__((weak)) void cpDDMrlMgr::requestBloodStainPhase(u32 phase) {
-    DDON_STUB("cpDDMrlMgr::requestBloodStainPhase")
-    /* stub */
+void cpDDMrlMgr::requestBloodStainPhase(u32 phase) {
+    if (mpDDMrlCtrl.mBaseShaderMode == 4 || (mOwnerModelKind & 4) == 0) {
+        return;
+    }
+    mbDirtyBaseShaderMode = true;
+    mpDDMrlCtrl.getBloodStainData()->requestPhase(phase);
+    mpDDMrlCtrl.setBaseShaderMode(3);
 }
 
-__attribute__((weak)) void cpDDMrlMgr::requestHakuryuStonePhase(u32 phase) {
-    DDON_STUB("cpDDMrlMgr::requestHakuryuStonePhase")
-    /* stub */
+void cpDDMrlMgr::requestHakuryuStonePhase(u32 phase) {
+    mbDirtyBaseShaderMode = true;
+    mpDDMrlCtrl.getHakuryuStoneData()->requestPhase(phase);
+    mpDDMrlCtrl.setBaseShaderMode(4);
 }
 
 void cpDDMrlMgr::requestEnchantMaterialAnimation(u32 elemType) {
-    // Approximate from the ELF
     if (elemType <= 1u) {
         mbDirtyMrlMode = true;
         mpDDMrlCtrl.setMaterialMode(0u);
@@ -455,7 +505,6 @@ void cpDDMrlMgr::requestEnchantMaterialAnimation(u32 elemType) {
 }
 
 void cpDDMrlMgr::resetEnchantMaterialAnimation() {
-    // Approximate from the ELF
     mbDirtyMrlMode = true;
     mpDDMrlCtrl.setMaterialMode(0u);
     for (u32 i = 0; i != 16; i = i + 1u) {
@@ -465,37 +514,53 @@ void cpDDMrlMgr::resetEnchantMaterialAnimation() {
     }
 }
 
-__attribute__((weak)) void cpDDMrlMgr::requestAlchemyShellLevel(u32 level) {
-    DDON_STUB("cpDDMrlMgr::requestAlchemyShellLevel")
-    /* stub */
+void cpDDMrlMgr::requestAlchemyShellLevel(u32 level) {
+    mbDirtyMrlMode = true;
+    static_cast<cDDMaterialCtrl::cShaderDataMaterialAlchemyShell*>(mpDDMrlCtrl.mMaterialData.mpArray[18])->requestLevel(level);
+    mpDDMrlCtrl.setMaterialMode(18u);
 }
 
 void cpDDMrlMgr::setDefaultMaterialMode(u32 set) {
     mpDDMrlCtrl.mDefMaterialMode = set;
 }
 
-__attribute__((weak)) void cpDDMrlMgr::setStonePassageFrame(f32 set) {
-    DDON_STUB("cpDDMrlMgr::setStonePassageFrame")
-    /* stub */
+void cpDDMrlMgr::setStonePassageFrame(f32 set) {
+    static_cast<cDDMaterialCtrl::cShaderDataStone*>(mpDDMrlCtrl.mShaderData[5])->setPassageFrame(set);
+    for (u32 i = 0; i < 16; i++) {
+        if (mpDDMrlCtrlEquip[i]) {
+            static_cast<cDDMaterialCtrl::cShaderDataStone*>(mpDDMrlCtrlEquip[i]->mShaderData[5])->setPassageFrame(set);
+        }
+    }
 }
 
-__attribute__((weak)) void cpDDMrlMgr::setGoldPassageFrame(f32 set) {
-    DDON_STUB("cpDDMrlMgr::setGoldPassageFrame")
-    /* stub */
+void cpDDMrlMgr::setGoldPassageFrame(f32 set) {
+    static_cast<cDDMaterialCtrl::cShaderDataGold*>(mpDDMrlCtrl.mShaderData[6])->setPassageFrame(set);
+    for (u32 i = 0; i < 16; i++) {
+        if (mpDDMrlCtrlEquip[i]) {
+            static_cast<cDDMaterialCtrl::cShaderDataGold*>(mpDDMrlCtrlEquip[i]->mShaderData[6])->setPassageFrame(set);
+        }
+    }
 }
 
-__attribute__((weak)) void cpDDMrlMgr::setErosionLevel(s32 setLevel) {
-    DDON_STUB("cpDDMrlMgr::setErosionLevel")
-    /* stub */
+void cpDDMrlMgr::setErosionLevel(s32 setLevel) {
+    static_cast<cDDMaterialCtrl::cShaderDataErosion*>(mpDDMrlCtrl.mShaderData.mpArray[7])->requestLevel(setLevel);
+    for (u32 i = 0; i != 16; i = i + 1u) {
+        if (mpDDMrlCtrlEquip[i] != nullptr) {
+            static_cast<cDDMaterialCtrl::cShaderDataErosion*>(mpDDMrlCtrlEquip[i]->mShaderData.::MtArray::mpArray[7])->requestLevel(setLevel);
+        }
+    }
 }
 
-__attribute__((weak)) void cpDDMrlMgr::setToDefaultFrame(u32 set) {
-    DDON_STUB("cpDDMrlMgr::setToDefaultFrame")
-    /* stub */
+void cpDDMrlMgr::setToDefaultFrame(u32 set) {
+    mpDDMrlCtrl.getToDefaultData()->setEndFrame(static_cast<f32>(set));
+    for (u32 i = 0; i < 16; i++) {
+        if (mpDDMrlCtrlEquip[i] != nullptr) {
+            mpDDMrlCtrlEquip[i]->getToDefaultData()->setEndFrame(static_cast<f32>(set));
+        }
+    }
 }
 
 void cpDDMrlMgr::requestElementEmMode(u32 Element) {
-    // Approximate from the ELF
     unsigned int i0_3;
     if (Element != 1) {
         mpDDMrlCtrl.setMaterialMode(Element + 17u);
@@ -522,9 +587,31 @@ __attribute__((weak)) void cpDDMrlMgr::updateMaterialAnimation() {
     /* stub */
 }
 
-__attribute__((weak)) bool cpDDMrlMgr::isActionAnimation(MT_CTSTR name, u32 MaterialId) {
-    DDON_STUB("cpDDMrlMgr::isActionAnimation")
-    return {};
+bool cpDDMrlMgr::isActionAnimation(MT_CTSTR name, u32 MaterialId) {
+    mbDirtyMrlMode = true;
+    uBaseModel* bm = static_cast<uBaseModel*>(getOwner());
+    if (bm == nullptr) {
+        return false;
+    }
+    for (u32 MaterialIndex = 0; MaterialIndex < bm->getMaterialNum(); MaterialIndex++) {
+        nDraw::Material* mate = bm->getMaterial(MaterialIndex);
+        nDraw::Animation* anim = mate->getAnimationData();
+        if (MaterialId == 0 || mate->getID() == MaterialId) {
+            if (anim) {
+                s32 animIndex = anim->getNo(name);
+                if (animIndex == -1) {
+                    continue;
+                }
+                for (u32 SlotIndex = 0; SlotIndex < 4; SlotIndex++) {
+                    s32 animActIdx = mate->getAnimation(static_cast<nDraw::Material::SLOT_TYPE>(SlotIndex));
+                    if (animIndex == animActIdx) {
+                        return true;
+                    }
+                }
+            }
+        }
+    }
+    return false;
 }
 
 __attribute__((weak)) void cpDDMrlMgr::requestMaterialAnimation(MT_CTSTR name, u32 MaterialId, MtTypedArray<cpDDMrlMgr::cMaterialAnimationRequestData>* pTgtArray) {
@@ -592,21 +679,20 @@ void cpDDMrlMgr::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mSdlOutlineRequestNo", reinterpret_cast<MT_MFUNC>(&::cpDDMrlMgr::getOutlineTypeSdl), reinterpret_cast<MT_MFUNC>(&::cpDDMrlMgr::setOutlineTypeSdl), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
 }
 
-__attribute__((weak)) void cpDDMrlMgr::setDDMrlCtrl(cDDMaterialCtrl* ptr, u32 set) {
+void cpDDMrlMgr::setDDMrlCtrl(cDDMaterialCtrl* ptr, u32 set) {
 }
 
 static auto ddon_emit_0x01a58950 __attribute__((used)) = &cpDDMrlMgr::getDDMrlCtrlNum;
 
-__attribute__((weak)) void cpDDMrlMgr::setDDMrlCtrlNum(u32 set) {
+void cpDDMrlMgr::setDDMrlCtrlNum(u32 set) {
 }
 
 inline cpDDMrlMgr::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cpDDMrlMgr::MyDTI cpDDMrlMgr::DTI("cpDDMrlMgr", &::cpComponent::DTI, 5152ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cpDDMrlMgr::MyDTI::newInstance() const {
-    DDON_STUB("cpDDMrlMgr::MyDTI::newInstance")
-    return nullptr;
+MtObject* cpDDMrlMgr::MyDTI::newInstance() const {
+    return new (16u) cpDDMrlMgr;
 }
 
 const MtDTI& cpDDMrlMgr::cMaterialAnimationRequestData::getDTI() const {

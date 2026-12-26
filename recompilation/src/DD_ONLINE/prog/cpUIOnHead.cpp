@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cpUIOnHead.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -9,6 +10,9 @@
 #include "cOmControl.h"
 #include "../../XFramework/cUnit.h"
 #include "cpComponent.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "sOmManager.h"
 #include "../../XFramework/sUnit.h"
 #include "sUnitExt.h"
@@ -71,7 +75,6 @@ void cpUIOnHead::updatePtr() {
 }
 
 void cpUIOnHead::setupOmUI(MT_CTSTR title) {
-    // Approximate from the ELF
     if (mpGUI != nullptr) {
         mpGUI->kill();
         mpGUI = nullptr;

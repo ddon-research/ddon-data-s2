@@ -32,11 +32,13 @@ namespace nGUI { struct BufferObject; }
 namespace nGUI { class Draw; }
 namespace nGUI { struct MTAG; }
 namespace nGUI { struct MessageDrawState; }
+namespace nGUI { struct TEXT_STATUS; }
 class rGUIFont;
 class rGUIMessage;
 
 // Declarations
 class cGUIInstMessage;
+class cGUIInstText;
 
 // Type aliases from DWARF
 using MT_CHAR = char;
@@ -224,6 +226,96 @@ private:
     static const u32 ATTR_NOT_DRAW_FONT = 262144;
 };
 
+class cGUIInstText : public cGUIInstMessage
+{
+public:
+    enum CONDITION
+    {
+        CONDITION_STOP = 0,
+        CONDITION_NORMAL = 1,
+        CONDITION_TIME = 2,
+        CONDITION_STAY = 3,
+        CONDITION_PAGE = 4,
+        CONDITION_DISP = 5,
+        CONDITION_NUM = 6,
+    };
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    cGUIInstText();
+    virtual ~cGUIInstText();
+    virtual MtUI* createUI(MtProperty& prop);  // vtable slot 2
+    virtual void createProperty(MtPropertyList& s);  // vtable slot 4
+    virtual void createEventProperty(MtPropertyList& s);  // vtable slot 7
+    virtual void setTypingSpeed(f32 speed);  // vtable slot 35
+    f32 getTypingSpeed() const;
+    u32 getCondition() const;
+    void setTextStatus(const nGUI::TEXT_STATUS& status);
+    nGUI::TEXT_STATUS getTextStatus() const;
+    void requestStay();
+    void requestStayCancel();
+    void requestNextPage();
+    void requestPlaySkip(bool);
+    void setTypingEvent(bool v);
+    bool isTypingEvent() const;
+    void setTypingCodeEvent(bool);
+    bool isTypingCodeEvent() const;
+    void setPlayingPage(u32 pageIndex, bool play);
+    u32 getPlayingPageIndex() const;
+protected:
+    void setCondition(u32 v);
+    void skipPage();
+    virtual void play(f32 delta);  // vtable slot 11
+    virtual void analyzeMessage(MT_CTSTR msg, u32 length, s32 pageIndex);  // vtable slot 24
+    virtual void analyzeGenderMessage(MT_CTSTR msg, nGUI::GENDER speakerGender, nGUI::GENDER listenerGender, u32 length);  // vtable slot 25
+    virtual void clearMessage();  // vtable slot 26
+    void executeMTag();
+    virtual void executeMTagExtend(void* pData);  // vtable slot 36
+    virtual nGUI::MTAG* getDrawStartMTag() const;  // vtable slot 29
+    virtual nGUI::MTAG* getDrawEndMTag() const;  // vtable slot 30
+    virtual bool isPageEnd() const;  // vtable slot 31
+    void resetRequest();
+private:
+    u32 mTextAttr;  // offset: 0x1d8
+    f32 mTypingSpeed;  // offset: 0x1dc
+    u32 mCondition;  // offset: 0x1e0
+    f32 mTextCurrentFrame;  // offset: 0x1e4
+    f32 mNowTypingSpeed;  // offset: 0x1e8
+    u32 mDrawCharNum;  // offset: 0x1ec
+    nGUI::MTAG* mpStartMTag;  // offset: 0x1f0
+    nGUI::MTAG* mpNowMTag;  // offset: 0x1f8
+public:
+    static MyDTI DTI;
+private:
+    static const u32 ATTR_TYPING_EVENT = 1;
+    static const u32 ATTR_TYPING_CODE_EVENT = 2;
+    static const u32 ATTR_REQ_STAY_CANCEL = 256;
+    static const u32 ATTR_REQ_NEXT_PAGE = 512;
+    static const u32 ATTR_REQ_PLAY_SKIP = 1024;
+    static const u32 ATTR_REQ_PLAY_SKIP2 = 2048;
+    static const u32 ATTR_REQUEST_MASK = 3840;
+};
+
 inline void* cGUIInstMessage::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -274,12 +366,24 @@ inline u32 cGUIInstMessage::getLetterVAlign() const {
     return this->mLetterVAlign;
 }
 
+inline s32 cGUIInstMessage::getLineSpace() const {
+    return this->mLineSpace;
+}
+
+inline s32 cGUIInstMessage::getLetterSpace() const {
+    return this->mLetterSpace;
+}
+
 inline u32 cGUIInstMessage::getMessageId() const {
     return this->mMessageId;
 }
 
 inline MT_CTSTR cGUIInstMessage::getMessageIndexName() const {
     return this->mpMessageIndexName;
+}
+
+inline MtSize cGUIInstMessage::getFontSize() const {
+    return this->mFontSize;
 }
 
 inline const MtFloat2 cGUIInstMessage::getSize() const {
@@ -294,10 +398,57 @@ inline void cGUIInstMessage::setIconColorType(u32 type) {
     this->mIconColorType = type;
 }
 
+inline u32 cGUIInstMessage::getIconColorType() const {
+    return this->mIconColorType;
+}
+
+inline void* cGUIInstText::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline f32 cGUIInstText::getTypingSpeed() const {
+    return this->mTypingSpeed;
+}
+
+inline void cGUIInstText::requestStayCancel() {
+    this->mTextAttr = this->mTextAttr | 256u;
+}
+
+inline void cGUIInstText::requestNextPage() {
+    this->mTextAttr = this->mTextAttr | 512u;
+}
+
+inline void cGUIInstText::setTypingEvent(bool v) {
+    this->mTextAttr = !v ? (this->mTextAttr & 0xFFFFFFFEu) : (this->mTextAttr | 1u);
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+#include <string.h>
+inline MtAllocator* cGUIInstMessage::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::cGUIInstMessage::DTI);
+}
+
+__attribute__((used)) inline bool cGUIInstMessage::isAutoScale() const {
+    // unproven
+    return (mMsgAttr & ATTR_AUTO_SCALE_W) != 0;
+}
+
+inline void cGUIInstMessage::setMessage(MT_CTSTR msg) {
+    if (msg != nullptr) {
+        setMessage(msg, strlen(msg));
+    } else {
+        clearMessage();
+    }
+}
+
 inline void cGUIInstMessage::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cGUIInstMessage::DTI)->memFree(p_addr);
+}
+
+inline void cGUIInstText::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cGUIInstText::DTI)->memFree(p_addr);
 }

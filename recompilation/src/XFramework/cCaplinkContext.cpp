@@ -28,10 +28,6 @@ void nCaplink::Context::end() {
     mpListener = nullptr;
 }
 
-inline nCaplink::Context::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::Context::MyDTI nCaplink::Context::DTI("Context", &::MtObject::DTI, 40ul, 0u, 0u);
-
 MtObject* nCaplink::Context::MyDTI::newInstance() const {
     return new (16u) ::nCaplink::Context;
 }
@@ -40,18 +36,16 @@ const MtDTI& nCaplink::ContextListener::getDTI() const {
     return nCaplink::ContextListener::DTI;
 }
 
-__attribute__((weak)) void nCaplink::ContextListener::operator delete(void* p_addr) {
+void nCaplink::ContextListener::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCaplink::ContextListener::DTI)->memFree(p_addr);
 }
 
 nCaplink::ContextListener::ContextListener() {
-    // Approximate from the ELF
+    mDetailMessage.value = nullptr;
     mStatus = 0;
 }
 
 nCaplink::ContextListener::~ContextListener() {
-    DDON_STUB("nCaplink::ContextListener::~ContextListener")
-    /* stub */
 }
 
 void nCaplink::ContextListener::init() {
@@ -62,7 +56,7 @@ void nCaplink::ContextListener::init() {
     if (mDetailMessage.value == nullptr) {
         return;
     }
-    if (static_cast<const void*>("") == static_cast<const void*>(&mDetailMessage.value->str)) {
+    if (static_cast<const void*>("") == static_cast<const void*>(mDetailMessage.value->str)) {
         return;
     }
     if (::__atomic_fetch_add(&mDetailMessage.value->ref, -1, __ATOMIC_SEQ_CST) == 1) {
@@ -71,12 +65,7 @@ void nCaplink::ContextListener::init() {
     mDetailMessage.value = nullptr;
 }
 
-inline nCaplink::ContextListener::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::ContextListener::MyDTI nCaplink::ContextListener::DTI("ContextListener", &::MtObject::DTI, 32ul, 0u, 0u);
-
 MtObject* nCaplink::ContextListener::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nCaplink::ContextListener;
 }
 
@@ -85,18 +74,23 @@ const MtDTI& nCaplink::HttpRequestContext::getDTI() const {
 }
 
 nCaplink::HttpRequestContext::HttpRequestContext() {
-    DDON_STUB("nCaplink::HttpRequestContext::HttpRequestContext")
-    /* stub */
+    mHttpClientListener.init();
+    mpHttpClient = nullptr;
+    mType = 0;
 }
 
 nCaplink::HttpRequestContext::HttpRequestContext(s32 type) {
-    DDON_STUB("nCaplink::HttpRequestContext::HttpRequestContext")
-    /* stub */
+    mHttpClientListener.init();
+    mpHttpClient = nullptr;
+    mType = type;
 }
 
 nCaplink::HttpRequestContext::~HttpRequestContext() {
-    DDON_STUB("nCaplink::HttpRequestContext::~HttpRequestContext")
-    /* stub */
+    if (mHttpClientListener.mpStream == nullptr) {
+        return;
+    }
+    delete mHttpClientListener.mpStream;
+    mHttpClientListener.mpStream = nullptr;
 }
 
 void nCaplink::HttpRequestContext::start(nCaplink::ContextListener* pListener, cWebsocketClient* pWsc) {
@@ -128,11 +122,10 @@ void nCaplink::HttpRequestContext::update() {
     mpHttpClient->move();
 }
 
-__attribute__((weak)) void nCaplink::HttpRequestContext::request() {
+void nCaplink::HttpRequestContext::request() {
 }
 
 void nCaplink::HttpRequestContext::initHttpClient() {
-    // Approximate from the ELF
     if (mpHttpClient == nullptr) {
         mpHttpClient = new (16u) ::cHttpClient;
         u32 t1 = mHttpClientListener.mpStream->getPosition();
@@ -146,18 +139,27 @@ void nCaplink::HttpRequestContext::initHttpClient() {
     mHttpClientListener.mError = 0;
 }
 
-__attribute__((weak)) MtString nCaplink::HttpRequestContext::makeRequestBody(MtString path, MtString data) {
-    DDON_STUB("nCaplink::HttpRequestContext::makeRequestBody")
-    __builtin_unreachable();
+MtString nCaplink::HttpRequestContext::makeRequestBody(MtString path, MtString data) {
+    MtString body;
+    if (data.length() != 0) {
+        MtString str;
+        s32 ret = nCaplink::Object::encryptString(str, data, nCaplink::Object::getCommonKey());
+        body.format("%s%s?key=%s&e=%s",
+            nCaplink::Object::sCaplinkPath.ptr(),
+            path.ptr(),
+            nCaplink::Object::getAccessKey().ptr(),
+            str.ptr());
+    } else {
+        body.format("%s%s?key=%s",
+            nCaplink::Object::sCaplinkPath.ptr(),
+            path.ptr(),
+            nCaplink::Object::getAccessKey().ptr());
+    }
+    return body;
 }
 
-inline nCaplink::HttpRequestContext::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::HttpRequestContext::MyDTI nCaplink::HttpRequestContext::DTI("HttpRequestContext", &::nCaplink::Context::DTI, 104ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* nCaplink::HttpRequestContext::MyDTI::newInstance() const {
-    DDON_STUB("nCaplink::HttpRequestContext::MyDTI::newInstance")
-    return nullptr;
+MtObject* nCaplink::HttpRequestContext::MyDTI::newInstance() const {
+    return new (16u) nCaplink::HttpRequestContext;
 }
 
 void nCaplink::HttpRequestContext::HttpClientListener::onReceiveHeader(const cHttpClient::ResponseHeader* pHeader) {
@@ -165,7 +167,7 @@ void nCaplink::HttpRequestContext::HttpClientListener::onReceiveHeader(const cHt
     mStatus = 1;
 }
 
-__attribute__((weak)) void nCaplink::HttpRequestContext::HttpClientListener::onReceiveData(void* pData, s32 cData) {
+void nCaplink::HttpRequestContext::HttpClientListener::onReceiveData(void* pData, s32 cData) {
     if (cData > 0) {
         mpStream->write(pData, cData);
     } else {
@@ -184,5 +186,30 @@ __attribute__((weak)) void nCaplink::HttpRequestContext::HttpClientListener::onR
 void nCaplink::HttpRequestContext::HttpClientListener::onErrorEncounterd(s32 error) {
     mStatus = 3;
     mError = error;
+}
+
+inline nCaplink::ContextListener::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nCaplink::ContextListener::MyDTI nCaplink::ContextListener::DTI("ContextListener", &::MtObject::DTI, 32ul, 0u, 0u);
+
+inline nCaplink::Context::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nCaplink::Context::MyDTI nCaplink::Context::DTI("Context", &::MtObject::DTI, 40ul, 0u, 0u);
+
+inline nCaplink::HttpRequestContext::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nCaplink::HttpRequestContext::MyDTI nCaplink::HttpRequestContext::DTI("HttpRequestContext", &::nCaplink::Context::DTI, 104ul, 0u, 0u);
+
+inline void* nCaplink::HttpRequestContext::operator new(size_t sz, u32 align) {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::nCaplink::HttpRequestContext::DTI)->memAlloc(sz, align, ::nCaplink::HttpRequestContext::DTI.getID());
+}
+
+inline void nCaplink::HttpRequestContext::HttpClientListener::init() {
+    mpStream = new (16u) MtMemoryStream(0x2000u, 6u, nullptr);
+    mSeekPt = 0;
+    mStatus = STATUS_NONE;
+    mCode = 0;
+    mError = 0;
 }
 

@@ -18,6 +18,7 @@ class MtObject;
 class cQuestSyncDataManager;
 class cQuestTask;
 namespace nQuest { class SCHEDULE_ID; }
+class sQuestManagerExt;
 
 // Declarations
 class cMainQuestManager;
@@ -34,6 +35,7 @@ using u32 = unsigned int;
 
 class cMainQuestManager : public cQuestManagerBase
 {
+    friend class sQuestManagerExt;
 public:
     class MyDTI;
 public:
@@ -92,6 +94,14 @@ inline cMainQuestManager::~cMainQuestManager() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline bool cMainQuestManager::checkSyncData(u32 ScheduleId, u32 ProcessNo, u32 BlockNo) {
+    return mSyncDataMgr.checkSyncData(ScheduleId, ProcessNo, BlockNo);
+}
+
+inline bool cMainQuestManager::isSyncFlag() {
+    return mSyncDataMgr.isSuccessSync();
+}
 
 inline MtAllocator* cMainQuestManager::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cMainQuestManager::DTI);

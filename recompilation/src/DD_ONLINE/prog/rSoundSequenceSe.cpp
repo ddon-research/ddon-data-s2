@@ -21,8 +21,7 @@ const MtDTI& rSoundSequenceSe::getDTI() const {
     return rSoundSequenceSe::DTI;
 }
 
-__attribute__((noinline)) rSoundSequenceSe::~rSoundSequenceSe() {
-    // Approximate from the ELF
+rSoundSequenceSe::~rSoundSequenceSe() {
     if (mSeqSe.mLength != 0) {
         u32 v0_0 = mSeqSe.mLength;
         unsigned int i0_3 = 0;
@@ -86,7 +85,6 @@ MT_CTSTR rSoundSequenceSe::getExt() const {
 }
 
 rSoundSequenceSe::SequenceSe* rSoundSequenceSe::getSequenceSe(u32 index) {
-    // Approximate from the ELF
     if (mSeqSe.mLength != 0) {
         if (index < mSeqSe.mLength) {
             return static_cast<SequenceSe*>(mSeqSe.getBuffer()[static_cast<int>(index)]);
@@ -122,7 +120,6 @@ const MtDTI& rSoundSequenceSe::SequenceSe::getDTI() const {
 }
 
 rSoundSequenceSe::SequenceSe::~SequenceSe() {
-    // Approximate from the ELF
     if (mCommand.mLength != 0) {
         u32 v0_0 = mCommand.mLength;
         unsigned int i0_3 = 0;
@@ -160,7 +157,6 @@ MtUI* rSoundSequenceSe::SequenceSe::createUI(MtProperty& prop) {
 }
 
 rSoundSequenceSe::SequenceSe::Command* rSoundSequenceSe::SequenceSe::getCommand(u32 index) {
-    // Approximate from the ELF
     if (mCommand.mLength != 0) {
         if (index < mCommand.mLength) {
             return static_cast<Command*>(mCommand.getBuffer()[static_cast<int>(index)]);
@@ -198,7 +194,7 @@ inline rSoundSequenceSe::SequenceSe::Command::MyDTI::MyDTI(MT_CTSTR class_name, 
 
 rSoundSequenceSe::SequenceSe::Command::MyDTI rSoundSequenceSe::SequenceSe::Command::DTI("rSoundSequenceSe::SequenceSe::Command", &::MtObject::DTI, 24ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* rSoundSequenceSe::SequenceSe::Command::MyDTI::newInstance() const {
+MtObject* rSoundSequenceSe::SequenceSe::Command::MyDTI::newInstance() const {
     return new (16u) rSoundSequenceSe::SequenceSe::Command;
 }
 

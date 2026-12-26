@@ -17,6 +17,8 @@ class MtVector3;
 class cHitInfo;
 class cHitInfoAfter;
 class cHitNode;
+class cpErosionEnemy;
+class cpErosionEnemySmall;
 class rAttackParam;
 class rEffectProvider;
 class rSoundRequest;
@@ -37,6 +39,8 @@ using u64 = __uint64_t;
 
 class cpErosionEnemyBase : public cpComponent
 {
+    friend class cpErosionEnemy;
+    friend class cpErosionEnemySmall;
 public:
     class MyDTI;
 public:
@@ -164,8 +168,14 @@ inline void cpErosionEnemyBase::setErosionRealLevel(nErosionEnemyBase::EROSION_L
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../XFramework/cResource.h"
+#include "cpEffectProvider.h"
 #include "rAttackParam.h"
 #include "sObjCollision.h"
+#include "uCharacter.h"
+
+inline rEffectProvider* cpErosionEnemyBase::getErosionEpv() const {
+    return mpEnemy->mpEffectProvider->getResource(cpEffectProvider::EPV_TYPE_ORIGINAL);
+}
 
 inline void cpErosionEnemyBase::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cpErosionEnemyBase::DTI)->memFree(p_addr);

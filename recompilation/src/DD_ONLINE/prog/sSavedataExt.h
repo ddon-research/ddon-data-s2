@@ -484,7 +484,140 @@ inline bool sSavedataExt::isCheckTrophySize() {
 
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
+#include "../../MT/MtDataWriter.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../MT/MtStream.h"
+#include "../../XFramework/sResource.h"
+
+#include <stdio.h>
+#include <string.h>
+inline cStorageData::cStorageData() {
+    mDataU8 = 0;
+    mDataU16 = 0;
+    mDataU32 = 0;
+    mOptionSys.setDefault();
+    mTitle.setDefault();
+    mTutorialGuide.setDefault();
+    mAreaMasterTalk.setDefault();
+}
+
+inline MtAllocator* cStorageData::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cStorageData::DTI);
+}
+
+inline void* cStorageData::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cStorageData::DTI.getID());
+}
+
+inline void cStorageData::stAreaMasterTalk::setDefault() {
+    // unproven
+    memset(mIsFirstTalkEnd, 0, sizeof(mIsFirstTalkEnd));
+}
+
+inline void cStorageData::stTitle::setDefault() {
+    mLookOpMovie = 0;
+    mIsFirstOption = false;
+}
+
+inline void cStorageData::stTutorialGuide::setDefault() {
+    memset(mFinishTutorial, 0, sizeof(mFinishTutorial));
+    memset(mLatestTutorial, 0, sizeof(mLatestTutorial));
+}
+
+inline cStorageDataEdit::cStorageDataEdit() {
+    snprintf(mUserHeader.playerName, sizeof(mUserHeader.playerName), "プレイヤー名");
+    snprintf(mUserHeader.comment, sizeof(mUserHeader.comment), "コメント");
+    mUserHeader.createTime = 0;
+    mUserHeader.bodyType = 0;
+    snprintf(mPlayerName, sizeof(mPlayerName), "プレイヤー名");
+    snprintf(mComment, sizeof(mComment), "コメント");
+    mBodyType = 0;
+    mHair = 0;
+    mBeard = 0;
+    mMakeup = 0;
+    mScar = 0;
+    mWrinkleValue = 0.0f;
+    mEyePresetNo = 0;
+    mEyebrowTexNo = 0;
+    mNosePresetNo = 0;
+    mMouthPresetNo = 0;
+    mSokutoubuValue = 0.0f;
+    mHitaiValue = 0.0f;
+    mMimijyougeValue = 0.0f;
+    mMabisasijyougeValue = 0.0f;
+    mHitomiookisaValue = 0.0f;
+    mMeookisaValue = 0.0f;
+    mMekaitenValue = 0.0f;
+    mKannkakuValue = 0.0f;
+    mEyebrowUVOffsetYValue = 0.0f;
+    mEyebrowUVOffsetXValue = 0.0f;
+    mMayukaitenValue = 0.0f;
+    mMikentakasaValue = 0.0f;
+    mMikenhabaValue = 0.0f;
+    mHanajyougeValue = 0.0f;
+    mHanahabaValue = 0.0f;
+    mHanatakasaValue = 0.0f;
+    mHanakakudoValue = 0.0f;
+    mHohobonejyougeValue = 0.0f;
+    mHohoboneryouValue = 0.0f;
+    mMimiookisaValue = 0.0f;
+    mMimimukiValue = 0.0f;
+    mElfmimi = 0.0f;
+    mHanakuchijyougeValue = 0.0f;
+    mAgozengoValue = 0.0f;
+    mKuchihabaValue = 0.0f;
+    mKuchiatsusaValue = 0.0f;
+    mHohonikuValue = 0.0f;
+    mAgosakijyougeValue = 0.0f;
+    mAgosakihabaValue = 0.0f;
+    mErahonejyougeValue = 0.0f;
+    mErahonehabaValue = 0.0f;
+    mHeightValue = 180.0f;
+    mHeadSizeValue = 1.0f;
+    mNeckOffsetValue = 0.0f;
+    mNeckScaleValue = 1.0f;
+    mUpperBodyScaleXValue = 1.0f;
+    mBellySizeValue = 1.0f;
+    mTeatScaleValue = 1.0f;
+    mTekubiSizeValue = 1.0f;
+    mKoshiOffsetValue = 0.0f;
+    mKoshiSizeValue = 0.0f;
+    mAnkleOffsetValue = 0.0f;
+    mFatValue = 0.0f;
+    mMuscleValue = 0.0f;
+    mMotionFilterValue = 0.0f;
+    mColorSkin = 0;
+    mColorHair = 0;
+    mColorBeard = 0;
+    mColorEyebrow = 0;
+    mColorREye = 0;
+    mColorLEye = 0;
+    mColorMakeup = 0;
+}
+
+inline void sSavedataExt::setSaveData(cStorageDataBase& StorageData, u32 SaveVersion) {
+    MtMemoryStream stream(mpSaveBuff, 0x2800, 2);
+    MtDataWriter writer(stream, 0x1000, 0x1000);
+    StorageData.save(writer, SaveVersion);
+    writer.flush();
+}
+
+inline bool sSavedataExt::setSaveUserHeaderData(cStorageDataBase& StorageData) {
+    if (StorageData.isWriteUserHeader()) {
+        MtMemoryStream stream(mpSaveUserHeaderBuff, 0x400, 2);
+        MtDataWriter writer(stream, 0x1000, 0x1000);
+        StorageData.saveUserHeader(writer);
+        writer.flush();
+    }
+    return true;
+}
+
+inline bool sSavedataExt::setSaveUtilContent() {
+    MtString path;
+    path.format("%s\\system\\contentsps4\\savedata\\icon0.png", sResource::getInstance()->getNativePath());
+    loadIcon(path, path);
+    return true;
+}
 
 inline void cStorageData::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cStorageData::DTI)->memFree(p_addr);

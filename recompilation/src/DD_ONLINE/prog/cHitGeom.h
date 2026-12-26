@@ -209,6 +209,10 @@ inline cNodeGeomIterator::cNodeGeomIterator() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline bool cHitGeom::isInterpolate() const {
+    return mInterpolate != 0;
+}
+
 inline void* cGeomIterator::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cGeomIterator::DTI)->memAlloc(sz, align, ::cGeomIterator::DTI.::MtDTI::getID());
 }

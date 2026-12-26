@@ -21,6 +21,7 @@ class MtUI;
 class cBillboard;
 class cBillboardStrip;
 class cLightShaft;
+class cParticleGeneratorPolygon;
 class cSizeBillboard;
 
 // Declarations
@@ -178,6 +179,7 @@ class cEffectAnim
     friend class cBillboard;
     friend class cBillboardStrip;
     friend class cLightShaft;
+    friend class cParticleGeneratorPolygon;
     friend class cSizeBillboard;
 public:
     cEffectAnim();
@@ -219,6 +221,160 @@ inline rEffectAnim::rEffectAnim() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline cEffectAnim::cEffectAnim() {
+    // unproven
+    clear();
+}
+
+inline void cEffectAnim::clear() {
+    // unproven
+    mAnimFlag = 0;
+    mSeqNo = 0;
+    mPatNum = 0;
+    mPatNoMax = 0;
+    mPatNoRate = 0.0f;
+    mPatSpeed = 0.0f;
+}
+
+inline u32 cEffectAnim::getAnimFlag() const {
+    return mAnimFlag;
+}
+
+inline u32 cEffectAnim::getPatNo(f32 OldPatNoRate, f32 CurPatNoRate, f32 InpRate) const {
+    // unproven
+    if ((mAnimFlag & (rEffectAnim::ANIM_FLAG_MOVE | rEffectAnim::ANIM_FLAG_NO_INP)) != rEffectAnim::ANIM_FLAG_MOVE) {
+        return static_cast<u32>(OldPatNoRate);
+    }
+    f32 patNoRate;
+    if ((mAnimFlag & rEffectAnim::ANIM_FLAG_KEYFRAME) != 0 || ((mAnimFlag & rEffectAnim::ANIM_FLAG_REVERSE) != 0 ? OldPatNoRate > CurPatNoRate : OldPatNoRate < CurPatNoRate)) {
+        patNoRate = OldPatNoRate * (1.0f - InpRate) + CurPatNoRate * InpRate;
+    } else {
+        patNoRate = InpRate < 0.5f ? OldPatNoRate : CurPatNoRate;
+    }
+    u32 patNo = static_cast<u32>(patNoRate);
+    if (patNo > mPatNoMax) {
+        patNo = mPatNoMax;
+    }
+    u32 patNo1;
+    if ((mAnimFlag & rEffectAnim::ANIM_FLAG_LOOP) != 0) {
+        patNo1 = patNo < mPatNoMax ? patNo + 1 : 0;
+    } else {
+        patNo1 = patNo < mPatNoMax ? patNo + 1 : mPatNoMax;
+    }
+    return patNoRate - static_cast<f32>(patNo) < 0.5f ? patNo : patNo1;
+}
+
+inline f32 cEffectAnim::getPatNoRate() const {
+    return mPatNoRate;
+}
+
+inline rEffectAnim::SEQ_PAT* cEffectAnim::getSeqPat(rEffectAnim* pAnim, u32 PatNo) const {
+    return pAnim->getSeqPat(mSeqNo, PatNo);
+}
+
+inline rEffectAnim::SEQ_PAT* cEffectAnim::getSeqPat(rEffectAnim* pAnim, f32 OldPatNoRate, f32 CurPatNoRate, f32 InpRate) const {
+    return pAnim->getSeqPat(mSeqNo, getPatNo(OldPatNoRate, CurPatNoRate, InpRate));
+}
+
+inline void cEffectAnim::init(rEffectAnim* pAnim, u32 SeqNo, f32 PatNoRate, u32 AnimFlag, f32 PatSpeed) {
+    mAnimFlag = AnimFlag;
+    mSeqNo = SeqNo;
+    if (pAnim != nullptr) {
+        mPatNum = pAnim->getSeqIndex(SeqNo)->SeqPatNum;
+    } else {
+        mPatNum = 1;
+    }
+    mPatNoMax = mPatNum - 1;
+    mPatNoRate = PatNoRate;
+    setPatSpeed(PatSpeed);
+}
+
+inline bool cEffectAnim::move() {
+    if ((mAnimFlag & rEffectAnim::ANIM_FLAG_MOVE) == 0) {
+        return true;
+    }
+    if ((mAnimFlag & rEffectAnim::ANIM_FLAG_REVERSE) != 0) {
+        mPatNoRate -= mPatSpeed;
+        if (mPatNoRate < 0.0f) {
+            if ((mAnimFlag & rEffectAnim::ANIM_FLAG_LOOP) != 0) {
+                mPatNoRate += static_cast<f32>(mPatNum);
+            } else {
+                mPatNoRate = 0.0f;
+                if ((mAnimFlag & rEffectAnim::ANIM_FLAG_FINISH) != 0) {
+                    return false;
+                }
+            }
+        }
+    } else {
+        mPatNoRate += mPatSpeed;
+        if (mPatNoRate >= static_cast<f32>(mPatNum)) {
+            if ((mAnimFlag & rEffectAnim::ANIM_FLAG_LOOP) != 0) {
+                mPatNoRate -= static_cast<f32>(mPatNum);
+            } else {
+                mPatNoRate = static_cast<f32>(mPatNoMax) + 0.99999f;
+                if ((mAnimFlag & rEffectAnim::ANIM_FLAG_FINISH) != 0) {
+                    return false;
+                }
+            }
+        }
+    }
+    return true;
+}
+
+inline bool cEffectAnim::move(f32 PatNoRate) {
+    mPatNoRate = PatNoRate;
+    if ((mAnimFlag & rEffectAnim::ANIM_FLAG_LOOP) != 0) {
+        if (mPatNoRate < 0.0f) {
+            mPatNoRate += static_cast<f32>(mPatNum);
+        } else if (mPatNoRate >= static_cast<f32>(mPatNum)) {
+            mPatNoRate -= static_cast<f32>(mPatNum);
+        }
+    } else if ((mAnimFlag & rEffectAnim::ANIM_FLAG_FINISH) != 0) {
+        if (mPatNoRate < 0.0f) {
+            mPatNoRate = 0.0f;
+            return false;
+        }
+        if (mPatNoRate >= static_cast<f32>(mPatNum)) {
+            mPatNoRate = static_cast<f32>(mPatNoMax) + 0.99999f;
+            return false;
+        }
+    } else {
+        if (mPatNoRate < 0.0f) {
+            mPatNoRate = 0.0f;
+        } else if (mPatNoRate >= static_cast<f32>(mPatNum)) {
+            mPatNoRate = static_cast<f32>(mPatNoMax) + 0.99999f;
+        }
+    }
+    return true;
+}
+
+inline void cEffectAnim::setPatSpeed(f32 PatSpeed) {
+    // unproven
+    f32 t0 = static_cast<f32>(mPatNum);
+    mPatSpeed = PatSpeed - static_cast<f32>(static_cast<s32>(PatSpeed / t0)) * t0;
+}
+
+inline void cEffectAnim::setPatSpeedEx(f32 PatSpeed) {
+    mPatSpeed = PatSpeed;
+}
+
+inline void cEffectAnim::stop() {
+    mAnimFlag &= ~rEffectAnim::ANIM_FLAG_MOVE;
+}
+
+inline rEffectAnim::SEQ_INDEX* rEffectAnim::getSeqIndex(u32 SeqNo) const {
+    // unproven
+    return &mSeqIndexArray[SeqNo];
+}
+
+inline rEffectAnim::SEQ_PAT* rEffectAnim::getSeqPat(rEffectAnim::SEQ_INDEX* pSeqIndex, u32 PatNo) const {
+    return reinterpret_cast<rEffectAnim::SEQ_PAT*>(reinterpret_cast<u8*>(mSeqIndexArray) + pSeqIndex->SeqPatTopOffset) + PatNo;
+}
+
+inline rEffectAnim::SEQ_PAT* rEffectAnim::getSeqPat(u32 SeqNo, u32 PatNo) const {
+    return getSeqPat(getSeqIndex(SeqNo), PatNo);
+}
 
 inline void* rEffectAnim::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rEffectAnim::DTI)->memAlloc(sz, align, ::rEffectAnim::DTI.::MtDTI::mID);

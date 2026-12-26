@@ -72,6 +72,7 @@ namespace nNetwork {
         public:
             class DriverListener : public MtNetAchievement::Listener
             {
+                friend class nNetwork::nAchievement::Object;
             public:
                 virtual void onNtcDestruct();  // vtable slot 2
                 virtual void onAnsInitSucceed(u32 req_seq, u64 option);  // vtable slot 3

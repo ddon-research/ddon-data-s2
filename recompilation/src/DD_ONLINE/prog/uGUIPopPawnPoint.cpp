@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIPopPawnPoint.h"
 #include "Protocol/PacketData/CharacterCommon.h"
 #include "../../MT/MtAllocator.h"
@@ -19,6 +20,9 @@
 #include "../../XFramework/cUnit.h"
 #include "nDDOUtility.h"
 #include "nGUIExt.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -51,8 +55,37 @@ const MtDTI& uGUIPopPawnPoint::getDTI() const {
     return uGUIPopPawnPoint::DTI;
 }
 
-__attribute__((noinline)) uGUIPopPawnPoint::~uGUIPopPawnPoint() {
-    // Approximate from the ELF
+uGUIPopPawnPoint::uGUIPopPawnPoint() : uGUIBase(0u, false) {
+    mpGUIRes = nullptr;
+    mpInstNull = nullptr;
+    mpGUISystemMsg = nullptr;
+    mpButtonCtrl = nullptr;
+    mpVCtrl = nullptr;
+    mpHCtrl = nullptr;
+    mpNumBoxCtrl = nullptr;
+    memset(&mMain, 0, sizeof(mMain));
+    memset(&mVariable, 0, sizeof(mVariable));
+    
+    mProc = PR_NONE;
+    mPawnId = 0;
+    mJobArray.fill(0);
+    mJobId = 0;
+    mPawnPointMax = 0;
+    
+    mSupportRateVec.setAutoDelete(true);
+    
+    for (u32 i = 0; i < EBR_BIT_MAX; i++) {
+        memset(&mReference.mTblGuide[i], 0, sizeof(mReference.mTblGuide[i]));
+    }
+    
+    orBaseF(BASEF_AAM | BASEF_WINDOW);
+    setEndType(ENDTYPE_EXIT);
+    setBasePointerPriority(8, 1);
+    
+    setArcTag(rArchiveListArray::convTagId("uGUIPopPawnPoint"), 0, false);
+}
+
+uGUIPopPawnPoint::~uGUIPopPawnPoint() {
     if (mSupportRateVec.mLength != 0) {
         u32 v0_0 = mSupportRateVec.mLength;
         unsigned int i0_3 = 0;
@@ -164,9 +197,41 @@ void uGUIPopPawnPoint::moveInput() {
     }
 }
 
-__attribute__((weak)) void uGUIPopPawnPoint::adjustCursor() {
-    DDON_STUB("uGUIPopPawnPoint::adjustCursor")
-    /* stub */
+void uGUIPopPawnPoint::adjustCursor() {
+    u32 dispBit = 0;
+    const s32 vPos = (mpVCtrl != nullptr) ? mpVCtrl->getCurrentPos() : 0;
+    const s32 hPos = (mpHCtrl != nullptr) ? mpHCtrl->getCurrentPos() : 0;
+    for (u32 i = 0; i < mRefrenceUIArray.length(); i++) {
+        mRefrenceUIArray[i]->setFocus(false);
+    }
+    switch (mProc) {
+    case PR_NONE:
+    case PR_INIT:
+    case PR_EDIT:
+    case PR_EDIT_JOB:
+        switch (vPos) {
+        case 0:
+            mReference.mPulldown.setFocus(true);
+            break;
+        case 1: {
+            s32 index = 1;
+            mReference.mNumBox[index].setFocus(true);
+            dispBit |= EBR_INP_NUM;
+            break;
+        }
+        case 2:
+            if (hPos <= 1) {
+                mReference.mBtn[hPos].setFocus(true);
+            }
+            break;
+        default:
+            break;
+        }
+        break;
+    default:
+        break;
+    }
+    mReference.mBtnGuide.setDispBit(dispBit);
 }
 
 __attribute__((weak)) void uGUIPopPawnPoint::updatePointDisp() {
@@ -179,9 +244,24 @@ __attribute__((weak)) bool uGUIPopPawnPoint::setupPulldownJob() {
     return {};
 }
 
-__attribute__((weak)) void uGUIPopPawnPoint::setupRateData() {
-    DDON_STUB("uGUIPopPawnPoint::setupRateData")
-    /* stub */
+void uGUIPopPawnPoint::setupRateData() {
+    nUserSession::CPacket_S2C_SUPPORT_POINT_GET_RATE_RES* pRate = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getSupportPointRatePacket();
+    if (pRate != nullptr) {
+        mSupportRateVec.setAutoDelete(true);
+        mSupportRateVec.deleteAll(true);
+        MtTypedArray<CDataSupportRate>& list = pRate->m_SupportRate;
+        for (u32 i = 0; i < list.length(); i++) {
+            mSupportRateVec.add(new (16u) CDataSupportRate(list[i]->m_ucStatusType, list[i]->m_unRate));
+        }
+    }
+    u32 rateSize = mSupportRateVec.length();
+    if (rateSize != 0) {
+        for (u32 i = 0; i < rateSize; i++) {
+            if (mSupportRateVec[i]->m_ucStatusType == 1) {
+                mCalcSetPoint[1].mRate.mNow = mSupportRateVec[i]->m_unRate;
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void uGUIPopPawnPoint::moveEvent() {
@@ -194,9 +274,25 @@ __attribute__((weak)) void uGUIPopPawnPoint::evStart() {
     /* stub */
 }
 
-__attribute__((weak)) u32 uGUIPopPawnPoint::evCtrlDecide(cControl::Message* msg) {
-    DDON_STUB("uGUIPopPawnPoint::evCtrlDecide")
-    return {};
+u32 uGUIPopPawnPoint::evCtrlDecide(cControl::Message* msg) {
+    const s32 vPos = mpVCtrl != nullptr ? mpVCtrl->getCurrentPos() : 0;
+    const s32 hPos = mpHCtrl != nullptr ? mpHCtrl->getCurrentPos() : 0;
+    if (vPos == 2) {
+        if (hPos != 0) {
+            if (msg != nullptr) {
+                msg->changeSE = 5;
+            }
+            setInputEvent(69);
+        } else {
+            if (mUsePoint.mNow == 0) {
+                return 0;
+            }
+            setInputEvent(67);
+        }
+    } else if (vPos != 1) {
+        setInputEvent(67);
+    }
+    return 0;
 }
 
 u32 uGUIPopPawnPoint::evCtrlStart(cControl::Message* msg) {
@@ -255,14 +351,46 @@ __attribute__((weak)) void uGUIPopPawnPoint::settingSupportPointUseInfo() {
     /* stub */
 }
 
-__attribute__((weak)) u32 uGUIPopPawnPoint::getConfirmationMessage(MT_STR in_str, u32* analyze) {
-    DDON_STUB("uGUIPopPawnPoint::getConfirmationMessage")
-    return {};
+u32 uGUIPopPawnPoint::getConfirmationMessage(MT_STR in_str, u32* analyze) {
+    u32 analyzeNum = 0;
+    MtStringEx<512> str("");
+    MtStringEx<128> str2("");
+    str.format(getGMDMsg(5, 0));
+    str2.format(getGMDMsg(6, 0));
+    analyze[analyzeNum++] = mUsePoint.mNow;
+    str.concat(str2.ptr());
+    for (u32 i = 0; i < mSupportRateVec.length(); i++) {
+        if (mCalcSetPoint[mSupportRateVec[i]->m_ucStatusType].mPoint.mNow != 0) {
+            MtStringEx<256> strAdd("");
+            if (mSupportRateVec[i]->m_ucStatusType == 1) {
+                strAdd.format(getGMDMsg(7, 0));
+                analyze[analyzeNum++] = mReference.mNumBox[1].getNum();
+                str.concat(strAdd.ptr());
+            }
+        }
+    }
+    strcpy(in_str, str.ptr());
+    return analyzeNum;
 }
 
-__attribute__((weak)) u32 uGUIPopPawnPoint::getResultMessage(MT_STR in_str, u32* analyze) {
-    DDON_STUB("uGUIPopPawnPoint::getResultMessage")
-    return {};
+u32 uGUIPopPawnPoint::getResultMessage(MT_STR in_str, u32* analyze) {
+    u32 analyzeNum = 0;
+    MtStringEx<512> str("");
+    str.format(getGMDMsg(8, 0));
+    const nUserSession::CPacket_S2C_SUPPORT_POINT_USE_RES* pUse = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getSupportPointUsePacket();
+    if (pUse != nullptr) {
+        const MtTypedArray<CDataUseSupportPointRes>& useVec = pUse->m_UsePoint;
+        for (u32 i = 0; i < useVec.length(); i++) {
+            MtStringEx<256> strAdd("");
+            if (mSupportRateVec[i]->m_ucStatusType == 1) {
+                strAdd.format(getGMDMsg(9, 0));
+                analyze[analyzeNum++] = useVec[i]->m_unAdjustPoint;
+                str.concat(strAdd.ptr());
+            }
+        }
+    }
+    strcpy(in_str, str.ptr());
+    return analyzeNum;
 }
 
 __attribute__((weak)) void uGUIPopPawnPoint::resetEdit() {
@@ -274,7 +402,7 @@ inline uGUIPopPawnPoint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 
 uGUIPopPawnPoint::MyDTI uGUIPopPawnPoint::DTI("uGUIPopPawnPoint", &::uGUIBase::DTI, 5968ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIPopPawnPoint::MyDTI::newInstance() const {
+MtObject* uGUIPopPawnPoint::MyDTI::newInstance() const {
     return new (16u) uGUIPopPawnPoint;
 }
 

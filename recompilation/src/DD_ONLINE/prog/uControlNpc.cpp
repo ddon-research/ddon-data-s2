@@ -2,6 +2,7 @@
 #include <new>
 #include <sce_atomic.h>
 #include <string.h>
+#include <system_error>
 #include "uControlNpc.h"
 #include "Protocol/PacketData/Common.h"
 #include "../../MT/MtAllocator.h"
@@ -31,9 +32,12 @@
 #include "cpScrCollision.h"
 #include "nCharacterData.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nHumanMsg.h"
 #include "nJobParam.h"
 #include "nQuest.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rCharacterEdit.h"
 #include "rNpcCustomSkill.h"
 #include "rNpcEditData.h"
@@ -69,9 +73,7 @@ const MtDTI& uControlNpc::getDTI() const {
     return uControlNpc::DTI;
 }
 
-__attribute__((noinline)) uControlNpc::~uControlNpc() {
-    DDON_STUB("uControlNpc::~uControlNpc")
-    /* stub */
+uControlNpc::~uControlNpc() {
 }
 
 void uControlNpc::createProperty(MtPropertyList& s) {
@@ -85,7 +87,7 @@ void uControlNpc::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mIsInvincible", &mIsInvincible, 0u, 0u);
 }
 
-__attribute__((weak)) void uControlNpc::updatePtr() {
+void uControlNpc::updatePtr() {
 }
 
 void uControlNpc::setup() {
@@ -129,7 +131,6 @@ MT_CTSTR uControlNpc::getName() {
 }
 
 bool uControlNpc::isDispClassName() {
-    // Approximate from the ELF
     if (!mIsForceListTalk && (mLayout.mQuestId != 0)) {
         return false;
     }
@@ -147,7 +148,6 @@ bool uControlNpc::isDispClassName() {
 }
 
 MT_CTSTR uControlNpc::getClassName() {
-    // Approximate from the ELF
     if (!mIsForceListTalk && (mLayout.mQuestId != 0)) {
         return "";
     }
@@ -169,9 +169,13 @@ MT_CTSTR uControlNpc::getClassName() {
     }
 }
 
-__attribute__((weak)) void uControlNpc::setNpcName(MT_CTSTR name) {
-    DDON_STUB("uControlNpc::setNpcName")
-    /* stub */
+void uControlNpc::setNpcName(MT_CTSTR name) {
+    mNpcName = name;
+    uDDOModel* pModel = getObjModel();
+    if (pModel != nullptr && pModel->mIsNpc) {
+        uNpc* pNpc = static_cast<uNpc*>(pModel);
+        pNpc->setNpcName(mNpcName);
+    }
 }
 
 __attribute__((weak)) void uControlNpc::setJobParam() {
@@ -263,15 +267,58 @@ __attribute__((weak)) void uControlNpc::moveGetPawnData() {
     /* stub */
 }
 
-__attribute__((weak)) void uControlNpc::setHumanData(u32 type, u32 index) {
-    DDON_STUB("uControlNpc::setHumanData")
-    /* stub */
+void uControlNpc::setHumanData(u32 type, u32 index) {
+    const cContextInstHm* pHumanCon;
+    u32 idx = -1;
+    if (type == 7) {
+        if (index == 0) {
+            idx = sGame::getInstance()->getSelfMemberIndex();
+        } else {
+            for (u32 i = 0; i < index; i++) {
+                do {
+                    idx++;
+                } while (!sGame::getInstance()->isParty(idx) || sGame::getInstance()->isMySelfPartyMemberIndex(idx));
+            }
+        }
+    } else {
+        for (u32 i = 0; i <= index; i++) {
+            do {
+                idx++;
+            } while (!sGame::getInstance()->isParty(idx));
+        }
+    }
+    pHumanCon = sContextManager::getInstance()->getContextPartyPlayerIndex(idx, true);
+    if (pHumanCon == nullptr) {
+        return;
+    }
+    cContextInterface& pCon = mContextInterface;
+    setSex(cContextInterface::getSex(pHumanCon));
+    pCon.setName(cContextInterface::getName(pHumanCon));
+    pCon.setSex(cContextInterface::getSex(pHumanCon));
+    pCon.setJob(cContextInterface::getJob(pHumanCon));
+    const rCharacterEdit* pEdit = cContextInterface::getCharacterEdit(pHumanCon);
+    cContextInstHm* pConHm = static_cast<cContextInstHm*>(getContextInst());
+    cContextInterface::getCharacterEdit(pConHm)->mpEditParam->copy(pEdit->mpEditParam, false);
+    if (mClothType == 100) {
+        cEquipData* pEquip = new (16u) cEquipData;
+        if (mSex != 0) {
+            pEquip->setEquipNoItemParam(5, 0, 9833u);
+        } else {
+            pEquip->setEquipNoItemParam(5, 0, 9819u);
+        }
+        cContextInterface::getContextEquip(pConHm).copyEquipData(pEquip);
+        delete pEquip;
+    } else {
+        cContextInterface::getContextEquip(pConHm).copyEquipData(const_cast<cEquipData*>(&cContextInterface::getContextEquipConst(pHumanCon)));
+    }
+    mJobId = cContextInterface::getJob(pHumanCon);
+    mIsEditData = true;
 }
 
 void uControlNpc::setAttend(bool IsAttend) {
     mIsAttend = IsAttend;
     if (mpModel != nullptr) {
-        if ((mpModel->mUnitId & 128u) != 0) {
+        if (mpModel->mIsNpc) {
             if (IsAttend) {
                 static_cast<uNpc*>(mpModel)->setCheckedCollisionBtl();
             } else {
@@ -326,7 +373,6 @@ bool uControlNpc::isUseMotionListLight() {
 }
 
 bool uControlNpc::isArcLoadFinish() {
-    // Approximate from the ELF
     if (isFsmEventNpc() && !sNpcManager::getInstance()->isFinishLoadFsmMotionArc()) {
         return false;
     }
@@ -338,9 +384,42 @@ bool uControlNpc::isArcLoadFinish() {
     return this->uControl::isArcLoadFinish();
 }
 
-__attribute__((weak)) void uControlNpc::updateDispWeapon() {
-    DDON_STUB("uControlNpc::updateDispWeapon")
-    /* stub */
+void uControlNpc::updateDispWeapon() {
+    if (mpModel == nullptr) {
+        return;
+    }
+    cpEquip* pEquipCp = mpModel->mpEquip;
+    if (pEquipCp == nullptr) {
+        return;
+    }
+    struct {
+        u32 wepType;
+        bool isDisp;
+    } wepParam[] = {
+        {0, mIsDispWepMain},
+        {2, mIsDispWepMain},
+        {1, mIsDispWepSub},
+        {3, mIsDispWepSub},
+    };
+    const u32 wepParamNum = sizeof(wepParam) / sizeof(wepParam[0]);
+    for (u32 i = 0; i < wepParamNum; i++) {
+        uWeapon* pWeapon = pEquipCp->getWeapon(wepParam[i].wepType);
+        if (pWeapon == nullptr) {
+            continue;
+        }
+        pWeapon->offDDOModelFlag(2);
+        if (!mpModel->isDDOModelFlag(1)) {
+            pWeapon->offDDOModelFlag(1);
+            continue;
+        }
+        if (wepParam[i].isDisp != pWeapon->isDDOModelFlag(1)) {
+            if (wepParam[i].isDisp) {
+                pWeapon->onDDOModelFlag(1);
+            } else {
+                pWeapon->offDDOModelFlag(1);
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void uControlNpc::setupNpcLedgerParam() {

@@ -270,6 +270,109 @@ inline void uSimpleEffect::setOfsInvalidMode(bool Mode) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+#include "nDraw.h"
+
+inline void uSimpleEffect::clearEFLParam() {
+    mCreateFlag = 0;
+    mpResourceInfo = nullptr;
+    mpGeneratorParam = nullptr;
+    mpParticleParam = nullptr;
+    mStartRandCtr = 0;
+    mParticleType = rEffectList::PARTICLE_TYPE_NUM;
+    mDrawPass = nDraw::PASS_TRANSPARENT;
+}
+
+inline u32 uSimpleEffect::getRand() {
+    ++mRandCtr;
+    return MtMath::randomT(mRandCtr);
+}
+
+inline f32 uSimpleEffect::getRandF() {
+    ++mRandCtr;
+    return MtMath::randomTF(mRandCtr);
+}
+
+inline void uSimpleEffect::updateParticleBuffSize() {
+    mParticleBuffSize = mParticleNum * sizeof(Particle);
+}
+
+inline uSimpleEffect::Particle::Particle() {
+    mPos = MtVector3::Zero;
+    mpPrev = nullptr;
+    mpNext = nullptr;
+    mParticleNo = 0;
+    mEnableFlag = 0;
+}
+
+inline MtColor uSimpleEffect::Particle::calcCullingColor(rEffectList::EFL_PARAM_CULLING* pCullingParam, f32 CameraDist) {
+    u32 flag = pCullingParam->CullingOptionFlag;
+    MtColor color = mColor;
+    if (CameraDist <= pCullingParam->CullingDistNearStart || CameraDist >= pCullingParam->CullingDistFarEnd) {
+        color.a = 0;
+    } else {
+        if (CameraDist < pCullingParam->CullingDistNearEnd) {
+            if (flag & rEffectList::CULLING_OPTION_FLAG_NEAR_CLIP) {
+                color.a = 0;
+            } else {
+                color.a = static_cast<u8>(color.a * ((CameraDist - pCullingParam->CullingDistNearStart) / (pCullingParam->CullingDistNearEnd - pCullingParam->CullingDistNearStart)));
+            }
+        } else if (CameraDist > pCullingParam->CullingDistFarStart) {
+            if (flag & rEffectList::CULLING_OPTION_FLAG_FAR_CLIP) {
+                color.a = 0;
+            } else {
+                color.a = static_cast<u8>(color.a * (1.0f - (CameraDist - pCullingParam->CullingDistFarStart) / (pCullingParam->CullingDistFarEnd - pCullingParam->CullingDistFarStart)));
+            }
+        }
+    }
+    return color;
+}
+
+inline f32 uSimpleEffect::Particle::getAngle() const {
+    return mParamF32[2];
+}
+
+inline f32 uSimpleEffect::Particle::getHeight() const {
+    return mParamF32[5];
+}
+
+inline MtFloat2 uSimpleEffect::Particle::getPatCenter() const {
+    return MtFloat2(mParamF32[0], mParamF32[1]);
+}
+
+inline MtVector3 uSimpleEffect::Particle::getRot() const {
+    return MtVector3(mParamF32[0], mParamF32[1], mParamF32[2]);
+}
+
+inline rEffectAnim::SEQ_PAT* uSimpleEffect::Particle::getSeqPat(rEffectAnim* pAnim) const {
+    return mAnim.getSeqPat(pAnim, static_cast<u32>(mPatNoRate));
+}
+
+inline MtFloat2 uSimpleEffect::Particle::getSize() const {
+    return MtFloat2(mParamF32[4], mParamF32[5]);
+}
+
+inline f32 uSimpleEffect::Particle::getWidth() const {
+    return mParamF32[4];
+}
+
+inline bool uSimpleEffect::Particle::isDraw() const {
+    // unproven
+    return isEnable() && mColor.a != 0;
+}
+
+inline bool uSimpleEffect::Particle::isEnable() const {
+    // unproven
+    return mEnableFlag;
+}
+
+inline void* uSimpleEffect::Particle::operator new(size_t s) {
+    // unproven
+    return MtMemoryAllocator::getAllocator(uSimpleEffect::DTI)->memAlloc(s, 16);
+}
+
+inline void uSimpleEffect::Particle::setEnable(bool Flag) {
+    mEnableFlag = Flag;
+}
 
 inline void uSimpleEffect::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uSimpleEffect::DTI)->memFree(p_addr);

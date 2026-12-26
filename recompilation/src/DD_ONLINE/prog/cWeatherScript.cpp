@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "cWeatherScript.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -9,6 +10,9 @@
 #include "../../MT/MtObject.h"
 #include "cEfcHandle.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "nWeather.h"
 #include "rWeatherScript.h"
 #include "../../XFramework/sEffect.h"
@@ -23,7 +27,6 @@ const MtDTI& cWeatherScript::getDTI() const {
 }
 
 cWeatherScript::cWeatherScript() {
-    // Approximate from the ELF
     mScriptStepReqOn = false;
     mScriptMoveEnable = false;
     mScriptStepCur = 0;
@@ -36,7 +39,6 @@ cWeatherScript::cWeatherScript() {
 }
 
 cWeatherScript::~cWeatherScript() {
-    // Approximate from the ELF
 }
 
 void cWeatherScript::initScript() {
@@ -71,7 +73,6 @@ void cWeatherScript::endScript() {
 }
 
 void cWeatherScript::releaseScript() {
-    // Approximate from the ELF
     if (mScripts.elems[0].mAutoDelete) {
         u32 v3_0;
         if (mScripts.elems[0].mLength != 0) {
@@ -199,12 +200,7 @@ __attribute__((weak)) bool cWeatherScript::updateScriptCore(cWeatherScriptCmdCtr
     return {};
 }
 
-inline cWeatherScript::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cWeatherScript::MyDTI cWeatherScript::DTI("cWeatherScript", &::cWeatherObjectSys::DTI, 216ul, 0u, 0u);
-
 MtObject* cWeatherScript::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cWeatherScript;
 }
 
@@ -212,13 +208,17 @@ const MtDTI& cWeatherScriptCmdCtrl::getDTI() const {
     return cWeatherScriptCmdCtrl::DTI;
 }
 
+MtObject* cWeatherScriptCmdCtrl::MyDTI::newInstance() const {
+    return new (16u) cWeatherScriptCmdCtrl;
+}
+
 inline cWeatherScriptCmdCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cWeatherScriptCmdCtrl::MyDTI cWeatherScriptCmdCtrl::DTI("cWeatherScriptCmdCtrl", &::cWeatherObjectSys::DTI, 24ul, 0u, 0u);
 
-MtObject* cWeatherScriptCmdCtrl::MyDTI::newInstance() const {
-    return new (16u) cWeatherScriptCmdCtrl;
-}
+inline cWeatherScript::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cWeatherScript::MyDTI cWeatherScript::DTI("cWeatherScript", &::cWeatherObjectSys::DTI, 216ul, 0u, 0u);
 
 template MtTypedArray<cWSCParam>::~MtTypedArray();
 

@@ -131,6 +131,18 @@ inline void* uGUIAnnounce::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../XFramework/cGUIObject.h"
 
+inline void uGUIAnnounce::setType(u32 type) {
+    mType = type;
+}
+
+inline void uGUIAnnounce::start(const sGUIExt::AnnounceString& text, u32 col, bool isAnalyze, s32 frame) {
+    mText = text;
+    mColor = col;
+    mFrame = static_cast<f32>(frame);
+    mIsStart = true;
+    mIsAnalyze = isAnalyze;
+}
+
 inline MtAllocator* uGUIAnnounce::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIAnnounce::DTI);
 }

@@ -140,6 +140,10 @@ inline void* uOmSwingModelInstancing::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void* uOmSwingModelInstancing::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uOmSwingModelInstancing::DTI)->memAlloc(sz, align, ::uOmSwingModelInstancing::DTI.getID());
+}
+
 inline MtAllocator* uOmSwingInstancing::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uOmSwingInstancing::DTI);
 }

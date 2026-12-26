@@ -22,6 +22,7 @@
 #include "../PacketData/Item.h"
 #include "../PacketData/ItemSort.h"
 #include "../../../../MT/MtCollection.h"
+#include "../../../../MT/MtObject.h"
 #include "../../../../MT/MtStream.h"
 #include "../../../../MT/MtString.h"
 #include "../PacketData/Pawn.h"
@@ -32,6 +33,7 @@
 #include "../PacketData/Server.h"
 #include "../PacketData/Stage.h"
 #include "../PacketData/SupportPoint.h"
+#include "../../cPacket.h"
 
 // Forward declarations
 class CDataAchieveRewardCommon;
@@ -736,7 +738,25 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_ACTIVATE_JOB_ORDER_REQ();
-        s32 WritePacket(CPacket* pPacket, u8 in_JobID, u8 in_RewardType, u32 in_RewardNo, u8 in_RewardLv);
+        s32 WritePacket(CPacket* pPacket, u8 in_JobID, u8 in_RewardType, u32 in_RewardNo, u8 in_RewardLv) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(252)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_JobID) != 0) {
+                            if (::nPacket::Write(*pPacket, in_RewardType) != 0) {
+                                if (::nPacket::Write(*pPacket, in_RewardNo) != 0) {
+                                    if (::nPacket::Write(*pPacket, in_RewardLv) != 0) {
+                                        [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                        return 1;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u8 JobID() const;
@@ -849,7 +869,23 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_AREA_WARP_REQ();
-        s32 WritePacket(CPacket* pPacket, u32 in_CurrentAreaID, u32 in_WarpPointID, u32 in_Price);
+        s32 WritePacket(CPacket* pPacket, u32 in_CurrentAreaID, u32 in_WarpPointID, u32 in_Price) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(168)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_CurrentAreaID) != 0) {
+                            if (::nPacket::Write(*pPacket, in_WarpPointID) != 0) {
+                                if (::nPacket::Write(*pPacket, in_Price) != 0) {
+                                    [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                    return 1;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u32 CurrentAreaID() const;
@@ -887,7 +923,27 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_BAZAAR_EXHIBIT_REQ();
-        s32 WritePacket(CPacket* pPacket, u8 in_StorageType, const char* in_strItemUID, u32 in_Num, u32 in_Price, u8 in_Flag);
+        s32 WritePacket(CPacket* pPacket, u8 in_StorageType, const char* in_strItemUID, u32 in_Num, u32 in_Price, u8 in_Flag) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(433)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_StorageType) != 0) {
+                            if (::nPacket::Write(*pPacket, in_strItemUID) != 0) {
+                                if (::nPacket::Write(*pPacket, in_Num) != 0) {
+                                    if (::nPacket::Write(*pPacket, in_Price) != 0) {
+                                        if (::nPacket::Write(*pPacket, in_Flag) != 0) {
+                                            [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                            return 1;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u8 StorageType() const;
@@ -976,7 +1032,48 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_BAZAAR_GET_ITEM_LIST_REQ();
-        s32 WritePacket(CPacket* pPacket, const MtTypedArray<CDataCommonU32>& in_ItemIdList);
+        s32 WritePacket(CPacket* pPacket, const MtTypedArray<CDataCommonU32>& in_ItemIdList) {
+            s32 b3_11;
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                b3_11 = 0;
+            } else {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(430)) == 0) {
+                    b3_11 = 0;
+                } else {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                        b3_11 = 0;
+                    } else {
+                        u32 v0_9 = in_ItemIdList.::MtArray::mLength;
+                        if (in_ItemIdList.::MtArray::mBufsiz < v0_9) {
+                            b3_11 = 0;
+                        } else {
+                            int t0 = ::nPacket::Write(*pPacket, v0_9);
+                            if (t0 > 0) {
+                                if (v0_9 != 0) {
+                                    for (unsigned int i0_10 = 0;;) {
+                                        if (::nPacket::Write(*pPacket, static_cast<CDataCommonU32*>(in_ItemIdList.::MtArray::mpArray[i0_10])->m_unvalue) != 0) {
+                                            [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                        }
+                                        if (v0_9 != (i0_10 + 1u)) {
+                                            i0_10 = i0_10 + 1u;
+                                        } else {
+                                            break;
+                                        }
+                                    }
+                                }
+                            }
+                            if (t0 == 0) {
+                                b3_11 = 0;
+                            } else {
+                                [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                b3_11 = 1;
+                            }
+                        }
+                    }
+                }
+            }
+            return b3_11;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         const MtTypedArray<CDataCommonU32>& ItemIdList() const;
@@ -1011,7 +1108,63 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_BAZAAR_PROCEEDS_REQ();
-        s32 WritePacket(CPacket* pPacket, u64 in_BazaarId, u32 in_ItemId, u16 in_Sequence, const MtTypedArray<CDataItemStorageIndicateNum>& in_ItemStorageIndicateNum);
+        s32 WritePacket(CPacket* pPacket, u64 in_BazaarId, u32 in_ItemId, u16 in_Sequence, const MtTypedArray<CDataItemStorageIndicateNum>& in_ItemStorageIndicateNum) {
+            s32 b3_11;
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                b3_11 = 0;
+            } else {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(436)) == 0) {
+                    b3_11 = 0;
+                } else {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                        b3_11 = 0;
+                    } else {
+                        if (::nPacket::Write(*pPacket, in_BazaarId) == 0) {
+                            b3_11 = 0;
+                        } else {
+                            if (::nPacket::Write(*pPacket, in_ItemId) == 0) {
+                                b3_11 = 0;
+                            } else {
+                                if (::nPacket::Write(*pPacket, in_Sequence) == 0) {
+                                    b3_11 = 0;
+                                } else {
+                                    u32 v0_11 = in_ItemStorageIndicateNum.::MtArray::mLength;
+                                    if (in_ItemStorageIndicateNum.::MtArray::mBufsiz < v0_11) {
+                                        b3_11 = 0;
+                                    } else {
+                                        int t0 = ::nPacket::Write(*pPacket, v0_11);
+                                        if (t0 > 0) {
+                                            if (v0_11 != 0) {
+                                                for (unsigned int i0_3 = 0;;) {
+                                                    MtObject* t1 = in_ItemStorageIndicateNum.::MtArray::mpArray[i0_3];
+                                                    if (::nPacket::Write(*pPacket, static_cast<CDataItemStorageIndicateNum*>(t1)->m_unItemNum) != 0) {
+                                                        if (::nPacket::Write(*pPacket, static_cast<CDataItemStorageIndicateNum*>(t1)->m_ucStorageType) != 0) {
+                                                            [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                                        }
+                                                    }
+                                                    if (v0_11 != (i0_3 + 1u)) {
+                                                        i0_3 = i0_3 + 1u;
+                                                    } else {
+                                                        break;
+                                                    }
+                                                }
+                                            }
+                                        }
+                                        if (t0 == 0) {
+                                            b3_11 = 0;
+                                        } else {
+                                            [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                            b3_11 = 1;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return b3_11;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u64 BazaarId() const;
@@ -1069,7 +1222,25 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_BOX_GACHA_BUY_REQ();
-        s32 WritePacket(CPacket* pPacket, u32 in_Id, u32 in_DrawId, u32 in_SettlementId, u32 in_Price);
+        s32 WritePacket(CPacket* pPacket, u32 in_Id, u32 in_DrawId, u32 in_SettlementId, u32 in_Price) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(545)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_Id) != 0) {
+                            if (::nPacket::Write(*pPacket, in_DrawId) != 0) {
+                                if (::nPacket::Write(*pPacket, in_SettlementId) != 0) {
+                                    if (::nPacket::Write(*pPacket, in_Price) != 0) {
+                                        [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                        return 1;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u32 Id() const;
@@ -1160,7 +1331,25 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_BUY_SHOP_GOODS_REQ();
-        s32 WritePacket(CPacket* pPacket, u32 in_GoodsIndex, u32 in_Num, u8 in_StorageType, u32 in_Price);
+        s32 WritePacket(CPacket* pPacket, u32 in_GoodsIndex, u32 in_Num, u8 in_StorageType, u32 in_Price) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(228)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_GoodsIndex) != 0) {
+                            if (::nPacket::Write(*pPacket, in_Num) != 0) {
+                                if (::nPacket::Write(*pPacket, in_StorageType) != 0) {
+                                    if (::nPacket::Write(*pPacket, in_Price) != 0) {
+                                        [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                        return 1;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u32 GoodsIndex() const;
@@ -1322,7 +1511,55 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_CHANGE_PAWN_EQUIP_JOB_ITEM_REQ();
-        s32 WritePacket(CPacket* pPacket, u32 in_PawnID, const MtTypedArray<CDataChangeEquipJobItem>& in_ChangeCharacterEquipJobItemList);
+        s32 WritePacket(CPacket* pPacket, u32 in_PawnID, const MtTypedArray<CDataChangeEquipJobItem>& in_ChangeCharacterEquipJobItemList) {
+            s32 b3_11;
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                b3_11 = 0;
+            } else {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(314)) == 0) {
+                    b3_11 = 0;
+                } else {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                        b3_11 = 0;
+                    } else {
+                        if (::nPacket::Write(*pPacket, in_PawnID) == 0) {
+                            b3_11 = 0;
+                        } else {
+                            u32 v0_9 = in_ChangeCharacterEquipJobItemList.::MtArray::mLength;
+                            if (in_ChangeCharacterEquipJobItemList.::MtArray::mBufsiz < v0_9) {
+                                b3_11 = 0;
+                            } else {
+                                int t0 = ::nPacket::Write(*pPacket, v0_9);
+                                if (t0 > 0) {
+                                    if (v0_9 != 0) {
+                                        for (unsigned int i0_10 = 0;;) {
+                                            MtObject* t1 = in_ChangeCharacterEquipJobItemList.::MtArray::mpArray[i0_10];
+                                            if (::nPacket::Write(*pPacket, static_cast<CDataChangeEquipJobItem*>(t1)->m_wstrEquipJobItemUID) != 0) {
+                                                if (::nPacket::Write(*pPacket, static_cast<CDataChangeEquipJobItem*>(t1)->m_ucEquipSlotNo) != 0) {
+                                                    [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                                }
+                                            }
+                                            if (v0_9 != (i0_10 + 1u)) {
+                                                i0_10 = i0_10 + 1u;
+                                            } else {
+                                                break;
+                                            }
+                                        }
+                                    }
+                                }
+                                if (t0 == 0) {
+                                    b3_11 = 0;
+                                } else {
+                                    [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                    b3_11 = 1;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return b3_11;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u32 PawnID() const;
@@ -2119,7 +2356,23 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_CLAN_SET_MEMBER_RANK_REQ();
-        s32 WritePacket(CPacket* pPacket, u32 in_CharacterID, u32 in_Rank, u32 in_Permission);
+        s32 WritePacket(CPacket* pPacket, u32 in_CharacterID, u32 in_Rank, u32 in_Permission) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(378)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_CharacterID) != 0) {
+                            if (::nPacket::Write(*pPacket, in_Rank) != 0) {
+                                if (::nPacket::Write(*pPacket, in_Permission) != 0) {
+                                    [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                    return 1;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u32 CharacterID() const;
@@ -2222,7 +2475,33 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_CLIENT_CHALLENGE_REQ();
-        s32 WritePacket(CPacket* pPacket, u8 in_CommonKeySrcSize, const u8(&in_CommonKeyEnc)[259], u8 in_PasswordSrcSize, u8 in_PasswordEncSize, const u8(&in_PasswordEnc)[62]);
+        s32 WritePacket(CPacket* pPacket, u8 in_CommonKeySrcSize, const u8(&in_CommonKeyEnc)[259], u8 in_PasswordSrcSize, u8 in_PasswordEncSize, const u8(&in_PasswordEnc)[62]) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(485)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_CommonKeySrcSize) != 0) {
+                            for (u32 t0 = 0; t0 < 259u; ++t0) {
+                                if (::nPacket::Write(*pPacket, in_CommonKeyEnc[t0]) == 0) {
+                                    return 0;
+                                }
+                            }
+                            if (::nPacket::Write(*pPacket, in_PasswordSrcSize) != 0) {
+                                if (::nPacket::Write(*pPacket, in_PasswordEncSize) != 0) {
+                                    for (u32 t1 = 0; t1 < 62u; ++t1) {
+                                        if (::nPacket::Write(*pPacket, in_PasswordEnc[t1]) == 0) {
+                                            return 0;
+                                        }
+                                    }
+                                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                                    return 1;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u8 CommonKeySrcSize() const;
@@ -2344,7 +2623,68 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_CRAFT_SKILL_ANALYZE_REQ();
-        s32 WritePacket(CPacket* pPacket, u8 in_CraftType, u32 in_RecipeId, u32 in_ItemId, u32 in_PawnId, const MtTypedArray<CDataCommonU32>& in_AssistPawnIds, u32 in_CreateCount);
+        s32 WritePacket(CPacket* pPacket, u8 in_CraftType, u32 in_RecipeId, u32 in_ItemId, u32 in_PawnId, const MtTypedArray<CDataCommonU32>& in_AssistPawnIds, u32 in_CreateCount) {
+            s32 b3_11;
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                b3_11 = 0;
+            } else {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(553)) == 0) {
+                    b3_11 = 0;
+                } else {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                        b3_11 = 0;
+                    } else {
+                        if (::nPacket::Write(*pPacket, in_CraftType) == 0) {
+                            b3_11 = 0;
+                        } else {
+                            if (::nPacket::Write(*pPacket, in_RecipeId) == 0) {
+                                b3_11 = 0;
+                            } else {
+                                if (::nPacket::Write(*pPacket, in_ItemId) == 0) {
+                                    b3_11 = 0;
+                                } else {
+                                    if (::nPacket::Write(*pPacket, in_PawnId) == 0) {
+                                        b3_11 = 0;
+                                    } else {
+                                        u32 v0_10 = in_AssistPawnIds.::MtArray::mLength;
+                                        if (in_AssistPawnIds.::MtArray::mBufsiz < v0_10) {
+                                            b3_11 = 0;
+                                        } else {
+                                            int t0 = ::nPacket::Write(*pPacket, v0_10);
+                                            if (t0 > 0) {
+                                                if (v0_10 != 0) {
+                                                    for (unsigned int i0_9 = 0;;) {
+                                                        if (::nPacket::Write(*pPacket, static_cast<CDataCommonU32*>(in_AssistPawnIds.::MtArray::mpArray[i0_9])->m_unvalue) != 0) {
+                                                            [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                                        }
+                                                        if (v0_10 != (i0_9 + 1u)) {
+                                                            i0_9 = i0_9 + 1u;
+                                                        } else {
+                                                            break;
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                            if (t0 == 0) {
+                                                b3_11 = 0;
+                                            } else {
+                                                if (::nPacket::Write(*pPacket, in_CreateCount) == 0) {
+                                                    b3_11 = 0;
+                                                } else {
+                                                    [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                                    b3_11 = 1;
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return b3_11;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u8 CraftType() const;
@@ -2372,7 +2712,23 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_CRAFT_SKILL_UP_REQ();
-        s32 WritePacket(CPacket* pPacket, u32 in_PawnID, u32 in_SkillType, u32 in_SkillLevel);
+        s32 WritePacket(CPacket* pPacket, u32 in_PawnID, u32 in_SkillType, u32 in_SkillLevel) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(351)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_PawnID) != 0) {
+                            if (::nPacket::Write(*pPacket, in_SkillType) != 0) {
+                                if (::nPacket::Write(*pPacket, in_SkillLevel) != 0) {
+                                    [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                    return 1;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u32 PawnID() const;
@@ -2393,7 +2749,25 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_CRAFT_TIME_SAVE_REQ();
-        s32 WritePacket(CPacket* pPacket, u32 in_PawnID, u8 in_ID, u8 in_Num, b8 in_IsInit);
+        s32 WritePacket(CPacket* pPacket, u32 in_PawnID, u8 in_ID, u8 in_Num, b8 in_IsInit) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(516)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_PawnID) != 0) {
+                            if (::nPacket::Write(*pPacket, in_ID) != 0) {
+                                if (::nPacket::Write(*pPacket, in_Num) != 0) {
+                                    if (::nPacket::Write(*pPacket, in_IsInit) != 0) {
+                                        [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                        return 1;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u32 PawnID() const;
@@ -2598,7 +2972,23 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_DEBUG_QUEST_FORCE_PROGRESS_REQ();
-        s32 WritePacket(CPacket* pPacket, u32 in_ProgressCharacterId, u32 in_QuestScheduleId, u16 in_ProcessNo);
+        s32 WritePacket(CPacket* pPacket, u32 in_ProgressCharacterId, u32 in_QuestScheduleId, u16 in_ProcessNo) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(331)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_ProgressCharacterId) != 0) {
+                            if (::nPacket::Write(*pPacket, in_QuestScheduleId) != 0) {
+                                if (::nPacket::Write(*pPacket, in_ProcessNo) != 0) {
+                                    [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                    return 1;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u32 ProgressCharacterId() const;
@@ -2761,7 +3151,59 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_DELIVER_ITEM_REQ();
-        s32 WritePacket(CPacket* pPacket, u32 in_QuestScheduleId, u16 in_ProcessNo, const MtTypedArray<CDataItemUIDList>& in_ItemUIDList);
+        s32 WritePacket(CPacket* pPacket, u32 in_QuestScheduleId, u16 in_ProcessNo, const MtTypedArray<CDataItemUIDList>& in_ItemUIDList) {
+            s32 b3_12;
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                b3_12 = 0;
+            } else {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(328)) == 0) {
+                    b3_12 = 0;
+                } else {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                        b3_12 = 0;
+                    } else {
+                        if (::nPacket::Write(*pPacket, in_QuestScheduleId) == 0) {
+                            b3_12 = 0;
+                        } else {
+                            if (::nPacket::Write(*pPacket, in_ProcessNo) == 0) {
+                                b3_12 = 0;
+                            } else {
+                                u32 v0_3 = in_ItemUIDList.::MtArray::mLength;
+                                if (in_ItemUIDList.::MtArray::mBufsiz < v0_3) {
+                                    b3_12 = 0;
+                                } else {
+                                    int t0 = ::nPacket::Write(*pPacket, v0_3);
+                                    if (t0 > 0) {
+                                        if (v0_3 != 0) {
+                                            for (unsigned int i0_11 = 0;;) {
+                                                MtObject* t1 = in_ItemUIDList.::MtArray::mpArray[i0_11];
+                                                if (::nPacket::Write(*pPacket, static_cast<CDataItemUIDList*>(t1)->m_wstrUID) != 0) {
+                                                    if (::nPacket::Write(*pPacket, static_cast<CDataItemUIDList*>(t1)->m_unNum) != 0) {
+                                                        [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                                    }
+                                                }
+                                                if (v0_3 != (i0_11 + 1u)) {
+                                                    i0_11 = i0_11 + 1u;
+                                                } else {
+                                                    break;
+                                                }
+                                            }
+                                        }
+                                    }
+                                    if (t0 == 0) {
+                                        b3_12 = 0;
+                                    } else {
+                                        [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                        b3_12 = 1;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return b3_12;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u32 QuestScheduleId() const;
@@ -2860,7 +3302,28 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_ENEMY_BREAK_REGION_NTC();
-        s32 WritePacket(CPacket* pPacket, const CStageLayoutID& in_LayoutId, u32 in_SetId, u32 in_RegionNo);
+        s32 WritePacket(CPacket* pPacket, const CStageLayoutID& in_LayoutId, u32 in_SetId, u32 in_RegionNo) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(143)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_LayoutId.m_unStageID) != 0) {
+                            if (::nPacket::Write(*pPacket, in_LayoutId.m_ucLayerNo) != 0) {
+                                if (::nPacket::Write(*pPacket, in_LayoutId.m_unGroupID) != 0) {
+                                    [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                    if (::nPacket::Write(*pPacket, in_SetId) != 0) {
+                                        if (::nPacket::Write(*pPacket, in_RegionNo) != 0) {
+                                            [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                            return 1;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         const CStageLayoutID& LayoutId() const;
@@ -2882,7 +3345,23 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_ENEMY_GROUP_ENTRY_NOTICE();
-        s32 WritePacket(CPacket* pPacket, const CStageLayoutID& in_LayoutId);
+        s32 WritePacket(CPacket* pPacket, const CStageLayoutID& in_LayoutId) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(140)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_LayoutId.m_unStageID) != 0) {
+                            if (::nPacket::Write(*pPacket, in_LayoutId.m_ucLayerNo) != 0) {
+                                if (::nPacket::Write(*pPacket, in_LayoutId.m_unGroupID) != 0) {
+                                    [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                    return 1;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         const CStageLayoutID& LayoutId() const;
@@ -2900,7 +3379,23 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_ENEMY_GROUP_LEAVE_NOTICE();
-        s32 WritePacket(CPacket* pPacket, const CStageLayoutID& in_LayoutId);
+        s32 WritePacket(CPacket* pPacket, const CStageLayoutID& in_LayoutId) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(141)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_LayoutId.m_unStageID) != 0) {
+                            if (::nPacket::Write(*pPacket, in_LayoutId.m_ucLayerNo) != 0) {
+                                if (::nPacket::Write(*pPacket, in_LayoutId.m_unGroupID) != 0) {
+                                    [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                    return 1;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         const CStageLayoutID& LayoutId() const;
@@ -2918,7 +3413,38 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_ENEMY_KILL_REQ();
-        s32 WritePacket(CPacket* pPacket, const CStageLayoutID& in_LayoutId, u32 in_SetId, u32 in_InnerId, f64 in_DropPosX, f32 in_DropPosY, f64 in_DropPosZ, b8 in_IsNoBattleReword, u32 in_RegionFlag);
+        s32 WritePacket(CPacket* pPacket, const CStageLayoutID& in_LayoutId, u32 in_SetId, u32 in_InnerId, f64 in_DropPosX, f32 in_DropPosY, f64 in_DropPosZ, b8 in_IsNoBattleReword, u32 in_RegionFlag) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(142)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_LayoutId.m_unStageID) != 0) {
+                            if (::nPacket::Write(*pPacket, in_LayoutId.m_ucLayerNo) != 0) {
+                                if (::nPacket::Write(*pPacket, in_LayoutId.m_unGroupID) != 0) {
+                                    [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                    if (::nPacket::Write(*pPacket, in_SetId) != 0) {
+                                        if (::nPacket::Write(*pPacket, in_InnerId) != 0) {
+                                            if (::nPacket::Write(*pPacket, in_DropPosX) != 0) {
+                                                if (::nPacket::Write(*pPacket, in_DropPosY) != 0) {
+                                                    if (::nPacket::Write(*pPacket, in_DropPosZ) != 0) {
+                                                        if (::nPacket::Write(*pPacket, in_IsNoBattleReword) != 0) {
+                                                            if (::nPacket::Write(*pPacket, in_RegionFlag) != 0) {
+                                                                [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                                                return 1;
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         const CStageLayoutID& LayoutId() const;
@@ -2950,7 +3476,23 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_ENTRY_BOARD_ITEM_CREATE_REQ();
-        s32 WritePacket(CPacket* pPacket, u64 in_BoardID, const char* in_strPassword, const CEntryItemParam& in_Param);
+        s32 WritePacket(CPacket* pPacket, u64 in_BoardID, const char* in_strPassword, const CEntryItemParam& in_Param) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(406)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_BoardID) != 0) {
+                            if (::nPacket::Write(*pPacket, in_strPassword) != 0) {
+                                if (::nPacket::Write(*pPacket, in_Param) != 0) {
+                                    [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                    return 1;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u64 BoardID() const;
@@ -2972,7 +3514,23 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_ENTRY_BOARD_ITEM_ENTRY_REQ();
-        s32 WritePacket(CPacket* pPacket, u64 in_BoardID, u32 in_EntryID, const char* in_strPassword);
+        s32 WritePacket(CPacket* pPacket, u64 in_BoardID, u32 in_EntryID, const char* in_strPassword) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(408)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_BoardID) != 0) {
+                            if (::nPacket::Write(*pPacket, in_EntryID) != 0) {
+                                if (::nPacket::Write(*pPacket, in_strPassword) != 0) {
+                                    [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                    return 1;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u64 BoardID() const;
@@ -3094,7 +3652,48 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_ENTRY_BOARD_ITEM_INVITE_REQ();
-        s32 WritePacket(CPacket* pPacket, const MtTypedArray<CDataCommonU32>& in_CharacterIds);
+        s32 WritePacket(CPacket* pPacket, const MtTypedArray<CDataCommonU32>& in_CharacterIds) {
+            s32 b3_11;
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                b3_11 = 0;
+            } else {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(417)) == 0) {
+                    b3_11 = 0;
+                } else {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                        b3_11 = 0;
+                    } else {
+                        u32 v0_9 = in_CharacterIds.::MtArray::mLength;
+                        if (in_CharacterIds.::MtArray::mBufsiz < v0_9) {
+                            b3_11 = 0;
+                        } else {
+                            int t0 = ::nPacket::Write(*pPacket, v0_9);
+                            if (t0 > 0) {
+                                if (v0_9 != 0) {
+                                    for (unsigned int i0_10 = 0;;) {
+                                        if (::nPacket::Write(*pPacket, static_cast<CDataCommonU32*>(in_CharacterIds.::MtArray::mpArray[i0_10])->m_unvalue) != 0) {
+                                            [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                        }
+                                        if (v0_9 != (i0_10 + 1u)) {
+                                            i0_10 = i0_10 + 1u;
+                                        } else {
+                                            break;
+                                        }
+                                    }
+                                }
+                            }
+                            if (t0 == 0) {
+                                b3_11 = 0;
+                            } else {
+                                [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                b3_11 = 1;
+                            }
+                        }
+                    }
+                }
+            }
+            return b3_11;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         const MtTypedArray<CDataCommonU32>& CharacterIds() const;
@@ -3127,7 +3726,25 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_ENTRY_BOARD_ITEM_LIST_REQ();
-        s32 WritePacket(CPacket* pPacket, u64 in_ID, u32 in_Offset, u32 in_Num, const CEntryBoardItemSearchParameter& in_SearchParam);
+        s32 WritePacket(CPacket* pPacket, u64 in_ID, u32 in_Offset, u32 in_Num, const CEntryBoardItemSearchParameter& in_SearchParam) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(405)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_ID) != 0) {
+                            if (::nPacket::Write(*pPacket, in_Offset) != 0) {
+                                if (::nPacket::Write(*pPacket, in_Num) != 0) {
+                                    if (::nPacket::Write(*pPacket, in_SearchParam) != 0) {
+                                        [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                        return 1;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u64 ID() const;
@@ -3166,7 +3783,23 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_ENTRY_BOARD_ITEM_RECREATE_REQ();
-        s32 WritePacket(CPacket* pPacket, u64 in_BoardID, const char* in_strPassword, const CEntryItemParam& in_Param);
+        s32 WritePacket(CPacket* pPacket, u64 in_BoardID, const char* in_strPassword, const CEntryItemParam& in_Param) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(407)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_BoardID) != 0) {
+                            if (::nPacket::Write(*pPacket, in_strPassword) != 0) {
+                                if (::nPacket::Write(*pPacket, in_Param) != 0) {
+                                    [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                    return 1;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u64 BoardID() const;
@@ -3325,7 +3958,25 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_GACHA_BUY_REQ();
-        s32 WritePacket(CPacket* pPacket, u32 in_Id, u32 in_DrawGroupId, u32 in_SettlementId, u32 in_Price);
+        s32 WritePacket(CPacket* pPacket, u32 in_Id, u32 in_DrawGroupId, u32 in_SettlementId, u32 in_Price) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(459)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_Id) != 0) {
+                            if (::nPacket::Write(*pPacket, in_DrawGroupId) != 0) {
+                                if (::nPacket::Write(*pPacket, in_SettlementId) != 0) {
+                                    if (::nPacket::Write(*pPacket, in_Price) != 0) {
+                                        [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                        return 1;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u32 Id() const;
@@ -3610,7 +4261,59 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_GET_AREA_SUPPLY_REQ();
-        s32 WritePacket(CPacket* pPacket, u32 in_AreaID, u8 in_StorageType, const MtTypedArray<CDataSelectItemInfo>& in_SelectItemInfoList);
+        s32 WritePacket(CPacket* pPacket, u32 in_AreaID, u8 in_StorageType, const MtTypedArray<CDataSelectItemInfo>& in_SelectItemInfoList) {
+            s32 b3_12;
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                b3_12 = 0;
+            } else {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(241)) == 0) {
+                    b3_12 = 0;
+                } else {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                        b3_12 = 0;
+                    } else {
+                        if (::nPacket::Write(*pPacket, in_AreaID) == 0) {
+                            b3_12 = 0;
+                        } else {
+                            if (::nPacket::Write(*pPacket, in_StorageType) == 0) {
+                                b3_12 = 0;
+                            } else {
+                                u32 v0_3 = in_SelectItemInfoList.::MtArray::mLength;
+                                if (in_SelectItemInfoList.::MtArray::mBufsiz < v0_3) {
+                                    b3_12 = 0;
+                                } else {
+                                    int t0 = ::nPacket::Write(*pPacket, v0_3);
+                                    if (t0 > 0) {
+                                        if (v0_3 != 0) {
+                                            for (unsigned int i0_11 = 0;;) {
+                                                MtObject* t1 = in_SelectItemInfoList.::MtArray::mpArray[i0_11];
+                                                if (::nPacket::Write(*pPacket, static_cast<CDataSelectItemInfo*>(t1)->m_unIndex) != 0) {
+                                                    if (::nPacket::Write(*pPacket, static_cast<CDataSelectItemInfo*>(t1)->m_ucNum) != 0) {
+                                                        [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                                    }
+                                                }
+                                                if (v0_3 != (i0_11 + 1u)) {
+                                                    i0_11 = i0_11 + 1u;
+                                                } else {
+                                                    break;
+                                                }
+                                            }
+                                        }
+                                    }
+                                    if (t0 == 0) {
+                                        b3_12 = 0;
+                                    } else {
+                                        [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                        b3_12 = 1;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return b3_12;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u32 AreaID() const;
@@ -3679,7 +4382,52 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_GET_CAPLINK_ACHIEVE_REWARD_REQ();
-        s32 WritePacket(CPacket* pPacket, const char* in_strfilteringContentId, const MtTypedArray<CDataCommonU32>& in_AchievementId);
+        s32 WritePacket(CPacket* pPacket, const char* in_strfilteringContentId, const MtTypedArray<CDataCommonU32>& in_AchievementId) {
+            s32 b3_11;
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                b3_11 = 0;
+            } else {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(541)) == 0) {
+                    b3_11 = 0;
+                } else {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                        b3_11 = 0;
+                    } else {
+                        if (::nPacket::Write(*pPacket, in_strfilteringContentId) == 0) {
+                            b3_11 = 0;
+                        } else {
+                            u32 v0_9 = in_AchievementId.::MtArray::mLength;
+                            if (in_AchievementId.::MtArray::mBufsiz < v0_9) {
+                                b3_11 = 0;
+                            } else {
+                                int t0 = ::nPacket::Write(*pPacket, v0_9);
+                                if (t0 > 0) {
+                                    if (v0_9 != 0) {
+                                        for (unsigned int i0_10 = 0;;) {
+                                            if (::nPacket::Write(*pPacket, static_cast<CDataCommonU32*>(in_AchievementId.::MtArray::mpArray[i0_10])->m_unvalue) != 0) {
+                                                [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                            }
+                                            if (v0_9 != (i0_10 + 1u)) {
+                                                i0_10 = i0_10 + 1u;
+                                            } else {
+                                                break;
+                                            }
+                                        }
+                                    }
+                                }
+                                if (t0 == 0) {
+                                    b3_11 = 0;
+                                } else {
+                                    [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                    b3_11 = 1;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return b3_11;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         const char* filteringContentId() const;
@@ -3796,7 +4544,60 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_GET_CRAFT_GRADEUP_RECIPE_REQ();
-        s32 WritePacket(CPacket* pPacket, u8 in_Category, u32 in_Offset, s32 in_Num, const MtTypedArray<CDataCommonU32>& in_ItemList);
+        s32 WritePacket(CPacket* pPacket, u8 in_Category, u32 in_Offset, s32 in_Num, const MtTypedArray<CDataCommonU32>& in_ItemList) {
+            s32 b3_11;
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                b3_11 = 0;
+            } else {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(537)) == 0) {
+                    b3_11 = 0;
+                } else {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                        b3_11 = 0;
+                    } else {
+                        if (::nPacket::Write(*pPacket, in_Category) == 0) {
+                            b3_11 = 0;
+                        } else {
+                            if (::nPacket::Write(*pPacket, in_Offset) == 0) {
+                                b3_11 = 0;
+                            } else {
+                                if (::nPacket::Write(*pPacket, in_Num) == 0) {
+                                    b3_11 = 0;
+                                } else {
+                                    u32 v0_10 = in_ItemList.::MtArray::mLength;
+                                    if (in_ItemList.::MtArray::mBufsiz < v0_10) {
+                                        b3_11 = 0;
+                                    } else {
+                                        int t0 = ::nPacket::Write(*pPacket, v0_10);
+                                        if (t0 > 0) {
+                                            if (v0_10 != 0) {
+                                                for (unsigned int i0_3 = 0;;) {
+                                                    if (::nPacket::Write(*pPacket, static_cast<CDataCommonU32*>(in_ItemList.::MtArray::mpArray[i0_3])->m_unvalue) != 0) {
+                                                        [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                                    }
+                                                    if (v0_10 != (i0_3 + 1u)) {
+                                                        i0_3 = i0_3 + 1u;
+                                                    } else {
+                                                        break;
+                                                    }
+                                                }
+                                            }
+                                        }
+                                        if (t0 == 0) {
+                                            b3_11 = 0;
+                                        } else {
+                                            [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                            b3_11 = 1;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return b3_11;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u8 Category() const;
@@ -3869,7 +4670,23 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_GET_CRAFT_PRODUCT_REQ();
-        s32 WritePacket(CPacket* pPacket, u32 in_CraftMainPawnID, u32 in_StorageType, u8 in_DebugFlag);
+        s32 WritePacket(CPacket* pPacket, u32 in_CraftMainPawnID, u32 in_StorageType, u8 in_DebugFlag) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(345)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_CraftMainPawnID) != 0) {
+                            if (::nPacket::Write(*pPacket, in_StorageType) != 0) {
+                                if (::nPacket::Write(*pPacket, in_DebugFlag) != 0) {
+                                    [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                    return 1;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u32 CraftMainPawnID() const;
@@ -3905,7 +4722,52 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_GET_CRAFT_RECIPE_DESIGNATE_REQ();
-        s32 WritePacket(CPacket* pPacket, u8 in_Category, const MtTypedArray<CDataCommonU32>& in_ItemList);
+        s32 WritePacket(CPacket* pPacket, u8 in_Category, const MtTypedArray<CDataCommonU32>& in_ItemList) {
+            s32 b3_11;
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                b3_11 = 0;
+            } else {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(536)) == 0) {
+                    b3_11 = 0;
+                } else {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                        b3_11 = 0;
+                    } else {
+                        if (::nPacket::Write(*pPacket, in_Category) == 0) {
+                            b3_11 = 0;
+                        } else {
+                            u32 v0_9 = in_ItemList.::MtArray::mLength;
+                            if (in_ItemList.::MtArray::mBufsiz < v0_9) {
+                                b3_11 = 0;
+                            } else {
+                                int t0 = ::nPacket::Write(*pPacket, v0_9);
+                                if (t0 > 0) {
+                                    if (v0_9 != 0) {
+                                        for (unsigned int i0_10 = 0;;) {
+                                            if (::nPacket::Write(*pPacket, static_cast<CDataCommonU32*>(in_ItemList.::MtArray::mpArray[i0_10])->m_unvalue) != 0) {
+                                                [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                            }
+                                            if (v0_9 != (i0_10 + 1u)) {
+                                                i0_10 = i0_10 + 1u;
+                                            } else {
+                                                break;
+                                            }
+                                        }
+                                    }
+                                }
+                                if (t0 == 0) {
+                                    b3_11 = 0;
+                                } else {
+                                    [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                    b3_11 = 1;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return b3_11;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u8 Category() const;
@@ -3925,7 +4787,23 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_GET_CRAFT_RECIPE_REQ();
-        s32 WritePacket(CPacket* pPacket, u8 in_Category, u32 in_Offset, s32 in_Num);
+        s32 WritePacket(CPacket* pPacket, u8 in_Category, u32 in_Offset, s32 in_Num) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(535)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_Category) != 0) {
+                            if (::nPacket::Write(*pPacket, in_Offset) != 0) {
+                                if (::nPacket::Write(*pPacket, in_Num) != 0) {
+                                    [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                    return 1;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u8 Category() const;
@@ -4155,7 +5033,26 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_GET_DROP_ITEM_LIST_REQ();
-        s32 WritePacket(CPacket* pPacket, const CStageLayoutID& in_LayoutId, u32 in_Id);
+        s32 WritePacket(CPacket* pPacket, const CStageLayoutID& in_LayoutId, u32 in_Id) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(148)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_LayoutId.m_unStageID) != 0) {
+                            if (::nPacket::Write(*pPacket, in_LayoutId.m_ucLayerNo) != 0) {
+                                if (::nPacket::Write(*pPacket, in_LayoutId.m_unGroupID) != 0) {
+                                    [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                    if (::nPacket::Write(*pPacket, in_Id) != 0) {
+                                        [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                        return 1;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         const CStageLayoutID& LayoutId() const;
@@ -4175,7 +5072,68 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_GET_DROP_ITEM_REQ();
-        s32 WritePacket(CPacket* pPacket, const CStageLayoutID& in_LayoutId, u32 in_Id, const MtTypedArray<CDataGatheringItemGetRequest>& in_GatheringItemGetRequestList);
+        s32 WritePacket(CPacket* pPacket, const CStageLayoutID& in_LayoutId, u32 in_Id, const MtTypedArray<CDataGatheringItemGetRequest>& in_GatheringItemGetRequestList) {
+            s32 b3_12;
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                b3_12 = 0;
+            } else {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(149)) == 0) {
+                    b3_12 = 0;
+                } else {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                        b3_12 = 0;
+                    } else {
+                        if (::nPacket::Write(*pPacket, in_LayoutId.m_unStageID) == 0) {
+                            b3_12 = 0;
+                        } else {
+                            if (::nPacket::Write(*pPacket, in_LayoutId.m_ucLayerNo) == 0) {
+                                b3_12 = 0;
+                            } else {
+                                if (::nPacket::Write(*pPacket, in_LayoutId.m_unGroupID) == 0) {
+                                    b3_12 = 0;
+                                } else {
+                                    [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                    if (::nPacket::Write(*pPacket, in_Id) == 0) {
+                                        b3_12 = 0;
+                                    } else {
+                                        u32 v0_3 = in_GatheringItemGetRequestList.::MtArray::mLength;
+                                        if (in_GatheringItemGetRequestList.::MtArray::mBufsiz < v0_3) {
+                                            b3_12 = 0;
+                                        } else {
+                                            int t0 = ::nPacket::Write(*pPacket, v0_3);
+                                            if (t0 > 0) {
+                                                if (v0_3 != 0) {
+                                                    for (unsigned int i0_11 = 0;;) {
+                                                        MtObject* t1 = in_GatheringItemGetRequestList.::MtArray::mpArray[i0_11];
+                                                        if (::nPacket::Write(*pPacket, static_cast<CDataGatheringItemGetRequest*>(t1)->m_ulID) != 0) {
+                                                            if (::nPacket::Write(*pPacket, static_cast<CDataGatheringItemGetRequest*>(t1)->m_ulNum) != 0) {
+                                                                [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                                            }
+                                                        }
+                                                        if (v0_3 != (i0_11 + 1u)) {
+                                                            i0_11 = i0_11 + 1u;
+                                                        } else {
+                                                            break;
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                            if (t0 == 0) {
+                                                b3_12 = 0;
+                                            } else {
+                                                [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                                b3_12 = 1;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return b3_12;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         const CStageLayoutID& LayoutId() const;
@@ -4233,7 +5191,26 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_GET_ENEMY_SET_LIST_REQ();
-        s32 WritePacket(CPacket* pPacket, const CStageLayoutID& in_LayoutId, u8 in_SubGroupId);
+        s32 WritePacket(CPacket* pPacket, const CStageLayoutID& in_LayoutId, u8 in_SubGroupId) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(139)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_LayoutId.m_unStageID) != 0) {
+                            if (::nPacket::Write(*pPacket, in_LayoutId.m_ucLayerNo) != 0) {
+                                if (::nPacket::Write(*pPacket, in_LayoutId.m_unGroupID) != 0) {
+                                    [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                    if (::nPacket::Write(*pPacket, in_SubGroupId) != 0) {
+                                        [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                        return 1;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         const CStageLayoutID& LayoutId() const;
@@ -4345,7 +5322,28 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_GET_GATHERING_ITEM_LIST_REQ();
-        s32 WritePacket(CPacket* pPacket, const CStageLayoutID& in_LayoutId, u32 in_PosId, const char* in_strGatheringItemUID);
+        s32 WritePacket(CPacket* pPacket, const CStageLayoutID& in_LayoutId, u32 in_PosId, const char* in_strGatheringItemUID) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(145)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_LayoutId.m_unStageID) != 0) {
+                            if (::nPacket::Write(*pPacket, in_LayoutId.m_ucLayerNo) != 0) {
+                                if (::nPacket::Write(*pPacket, in_LayoutId.m_unGroupID) != 0) {
+                                    [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                    if (::nPacket::Write(*pPacket, in_PosId) != 0) {
+                                        if (::nPacket::Write(*pPacket, in_strGatheringItemUID) != 0) {
+                                            [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                            return 1;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         const CStageLayoutID& LayoutId() const;
@@ -4367,7 +5365,68 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_GET_GATHERING_ITEM_REQ();
-        s32 WritePacket(CPacket* pPacket, const CStageLayoutID& in_LayoutId, u32 in_PosId, const MtTypedArray<CDataGatheringItemGetRequest>& in_GatheringItemGetRequestList);
+        s32 WritePacket(CPacket* pPacket, const CStageLayoutID& in_LayoutId, u32 in_PosId, const MtTypedArray<CDataGatheringItemGetRequest>& in_GatheringItemGetRequestList) {
+            s32 b3_12;
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                b3_12 = 0;
+            } else {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(146)) == 0) {
+                    b3_12 = 0;
+                } else {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                        b3_12 = 0;
+                    } else {
+                        if (::nPacket::Write(*pPacket, in_LayoutId.m_unStageID) == 0) {
+                            b3_12 = 0;
+                        } else {
+                            if (::nPacket::Write(*pPacket, in_LayoutId.m_ucLayerNo) == 0) {
+                                b3_12 = 0;
+                            } else {
+                                if (::nPacket::Write(*pPacket, in_LayoutId.m_unGroupID) == 0) {
+                                    b3_12 = 0;
+                                } else {
+                                    [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                    if (::nPacket::Write(*pPacket, in_PosId) == 0) {
+                                        b3_12 = 0;
+                                    } else {
+                                        u32 v0_3 = in_GatheringItemGetRequestList.::MtArray::mLength;
+                                        if (in_GatheringItemGetRequestList.::MtArray::mBufsiz < v0_3) {
+                                            b3_12 = 0;
+                                        } else {
+                                            int t0 = ::nPacket::Write(*pPacket, v0_3);
+                                            if (t0 > 0) {
+                                                if (v0_3 != 0) {
+                                                    for (unsigned int i0_11 = 0;;) {
+                                                        MtObject* t1 = in_GatheringItemGetRequestList.::MtArray::mpArray[i0_11];
+                                                        if (::nPacket::Write(*pPacket, static_cast<CDataGatheringItemGetRequest*>(t1)->m_ulID) != 0) {
+                                                            if (::nPacket::Write(*pPacket, static_cast<CDataGatheringItemGetRequest*>(t1)->m_ulNum) != 0) {
+                                                                [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                                            }
+                                                        }
+                                                        if (v0_3 != (i0_11 + 1u)) {
+                                                            i0_11 = i0_11 + 1u;
+                                                        } else {
+                                                            break;
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                            if (t0 == 0) {
+                                                b3_12 = 0;
+                                            } else {
+                                                [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                                b3_12 = 1;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return b3_12;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         const CStageLayoutID& LayoutId() const;
@@ -4471,7 +5530,23 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_GET_ITEM_SET_LIST_REQ();
-        s32 WritePacket(CPacket* pPacket, const CStageLayoutID& in_LayoutId);
+        s32 WritePacket(CPacket* pPacket, const CStageLayoutID& in_LayoutId) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(144)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_LayoutId.m_unStageID) != 0) {
+                            if (::nPacket::Write(*pPacket, in_LayoutId.m_ucLayerNo) != 0) {
+                                if (::nPacket::Write(*pPacket, in_LayoutId.m_unGroupID) != 0) {
+                                    [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                    return 1;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         const CStageLayoutID& LayoutId() const;
@@ -4489,7 +5564,48 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_GET_ITEM_SORTDATA_BIN_REQ();
-        s32 WritePacket(CPacket* pPacket, const MtTypedArray<CDataCommonU32>& in_SortList);
+        s32 WritePacket(CPacket* pPacket, const MtTypedArray<CDataCommonU32>& in_SortList) {
+            s32 b3_11;
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                b3_11 = 0;
+            } else {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(506)) == 0) {
+                    b3_11 = 0;
+                } else {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                        b3_11 = 0;
+                    } else {
+                        u32 v0_9 = in_SortList.::MtArray::mLength;
+                        if (in_SortList.::MtArray::mBufsiz < v0_9) {
+                            b3_11 = 0;
+                        } else {
+                            int t0 = ::nPacket::Write(*pPacket, v0_9);
+                            if (t0 > 0) {
+                                if (v0_9 != 0) {
+                                    for (unsigned int i0_10 = 0;;) {
+                                        if (::nPacket::Write(*pPacket, static_cast<CDataCommonU32*>(in_SortList.::MtArray::mpArray[i0_10])->m_unvalue) != 0) {
+                                            [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                        }
+                                        if (v0_9 != (i0_10 + 1u)) {
+                                            i0_10 = i0_10 + 1u;
+                                        } else {
+                                            break;
+                                        }
+                                    }
+                                }
+                            }
+                            if (t0 == 0) {
+                                b3_11 = 0;
+                            } else {
+                                [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                b3_11 = 1;
+                            }
+                        }
+                    }
+                }
+            }
+            return b3_11;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         const MtTypedArray<CDataCommonU32>& SortList() const;
@@ -4507,7 +5623,48 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_GET_ITEM_STORAGE_INFO_REQ();
-        s32 WritePacket(CPacket* pPacket, const MtTypedArray<CDataGameItemStorage>& in_GameItemStorageList);
+        s32 WritePacket(CPacket* pPacket, const MtTypedArray<CDataGameItemStorage>& in_GameItemStorageList) {
+            s32 b3_11;
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                b3_11 = 0;
+            } else {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(509)) == 0) {
+                    b3_11 = 0;
+                } else {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                        b3_11 = 0;
+                    } else {
+                        u32 v0_9 = in_GameItemStorageList.::MtArray::mLength;
+                        if (in_GameItemStorageList.::MtArray::mBufsiz < v0_9) {
+                            b3_11 = 0;
+                        } else {
+                            int t0 = ::nPacket::Write(*pPacket, v0_9);
+                            if (t0 > 0) {
+                                if (v0_9 != 0) {
+                                    for (unsigned int i0_10 = 0;;) {
+                                        if (::nPacket::Write(*pPacket, static_cast<CDataGameItemStorage*>(in_GameItemStorageList.::MtArray::mpArray[i0_10])->m_ucStorageType) != 0) {
+                                            [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                        }
+                                        if (v0_9 != (i0_10 + 1u)) {
+                                            i0_10 = i0_10 + 1u;
+                                        } else {
+                                            break;
+                                        }
+                                    }
+                                }
+                            }
+                            if (t0 == 0) {
+                                b3_11 = 0;
+                            } else {
+                                [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                b3_11 = 1;
+                            }
+                        }
+                    }
+                }
+            }
+            return b3_11;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         const MtTypedArray<CDataGameItemStorage>& GameItemStorageList() const;
@@ -4837,7 +5994,52 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_ITEM_REQ();
-        s32 WritePacket(CPacket* pPacket, u32 in_ListNo, const MtTypedArray<CDataGetRewardBoxItem>& in_GetRewardBoxItemList);
+        s32 WritePacket(CPacket* pPacket, u32 in_ListNo, const MtTypedArray<CDataGetRewardBoxItem>& in_GetRewardBoxItemList) {
+            s32 b3_11;
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                b3_11 = 0;
+            } else {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(327)) == 0) {
+                    b3_11 = 0;
+                } else {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                        b3_11 = 0;
+                    } else {
+                        if (::nPacket::Write(*pPacket, in_ListNo) == 0) {
+                            b3_11 = 0;
+                        } else {
+                            u32 v0_9 = in_GetRewardBoxItemList.::MtArray::mLength;
+                            if (in_GetRewardBoxItemList.::MtArray::mBufsiz < v0_9) {
+                                b3_11 = 0;
+                            } else {
+                                int t0 = ::nPacket::Write(*pPacket, v0_9);
+                                if (t0 > 0) {
+                                    if (v0_9 != 0) {
+                                        for (unsigned int i0_10 = 0;;) {
+                                            if (::nPacket::Write(*pPacket, static_cast<CDataGetRewardBoxItem*>(in_GetRewardBoxItemList.::MtArray::mpArray[i0_10])->m_wstrUID) != 0) {
+                                                [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                            }
+                                            if (v0_9 != (i0_10 + 1u)) {
+                                                i0_10 = i0_10 + 1u;
+                                            } else {
+                                                break;
+                                            }
+                                        }
+                                    }
+                                }
+                                if (t0 == 0) {
+                                    b3_11 = 0;
+                                } else {
+                                    [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                    b3_11 = 1;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return b3_11;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u32 ListNo() const;
@@ -4949,7 +6151,23 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_GET_PARTY_PAWN_DATA_REQ();
-        s32 WritePacket(CPacket* pPacket, u32 in_CharacterId, u32 in_PawnId, b8 in_IsPawnProfile);
+        s32 WritePacket(CPacket* pPacket, u32 in_CharacterId, u32 in_PawnId, b8 in_IsPawnProfile) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(53)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_CharacterId) != 0) {
+                            if (::nPacket::Write(*pPacket, in_PawnId) != 0) {
+                                if (::nPacket::Write(*pPacket, in_IsPawnProfile) != 0) {
+                                    [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                    return 1;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u32 CharacterId() const;
@@ -5377,7 +6595,48 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_GET_REGISTERED_PAWN_LIST_BY_CHARACTER_REQ();
-        s32 WritePacket(CPacket* pPacket, const MtTypedArray<CDataCommonU32>& in_CharacterIdList);
+        s32 WritePacket(CPacket* pPacket, const MtTypedArray<CDataCommonU32>& in_CharacterIdList) {
+            s32 b3_11;
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                b3_11 = 0;
+            } else {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(47)) == 0) {
+                    b3_11 = 0;
+                } else {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                        b3_11 = 0;
+                    } else {
+                        u32 v0_9 = in_CharacterIdList.::MtArray::mLength;
+                        if (in_CharacterIdList.::MtArray::mBufsiz < v0_9) {
+                            b3_11 = 0;
+                        } else {
+                            int t0 = ::nPacket::Write(*pPacket, v0_9);
+                            if (t0 > 0) {
+                                if (v0_9 != 0) {
+                                    for (unsigned int i0_10 = 0;;) {
+                                        if (::nPacket::Write(*pPacket, static_cast<CDataCommonU32*>(in_CharacterIdList.::MtArray::mpArray[i0_10])->m_unvalue) != 0) {
+                                            [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                        }
+                                        if (v0_9 != (i0_10 + 1u)) {
+                                            i0_10 = i0_10 + 1u;
+                                        } else {
+                                            break;
+                                        }
+                                    }
+                                }
+                            }
+                            if (t0 == 0) {
+                                b3_11 = 0;
+                            } else {
+                                [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                b3_11 = 1;
+                            }
+                        }
+                    }
+                }
+            }
+            return b3_11;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         const MtTypedArray<CDataCommonU32>& CharacterIdList() const;
@@ -5552,7 +6811,52 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_GET_REWARD_BOX_ITEM_REQ();
-        s32 WritePacket(CPacket* pPacket, u32 in_ListNo, const MtTypedArray<CDataGetRewardBoxItem>& in_GetRewardBoxItemList);
+        s32 WritePacket(CPacket* pPacket, u32 in_ListNo, const MtTypedArray<CDataGetRewardBoxItem>& in_GetRewardBoxItemList) {
+            s32 b3_11;
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                b3_11 = 0;
+            } else {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(324)) == 0) {
+                    b3_11 = 0;
+                } else {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                        b3_11 = 0;
+                    } else {
+                        if (::nPacket::Write(*pPacket, in_ListNo) == 0) {
+                            b3_11 = 0;
+                        } else {
+                            u32 v0_9 = in_GetRewardBoxItemList.::MtArray::mLength;
+                            if (in_GetRewardBoxItemList.::MtArray::mBufsiz < v0_9) {
+                                b3_11 = 0;
+                            } else {
+                                int t0 = ::nPacket::Write(*pPacket, v0_9);
+                                if (t0 > 0) {
+                                    if (v0_9 != 0) {
+                                        for (unsigned int i0_10 = 0;;) {
+                                            if (::nPacket::Write(*pPacket, static_cast<CDataGetRewardBoxItem*>(in_GetRewardBoxItemList.::MtArray::mpArray[i0_10])->m_wstrUID) != 0) {
+                                                [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                            }
+                                            if (v0_9 != (i0_10 + 1u)) {
+                                                i0_10 = i0_10 + 1u;
+                                            } else {
+                                                break;
+                                            }
+                                        }
+                                    }
+                                }
+                                if (t0 == 0) {
+                                    b3_11 = 0;
+                                } else {
+                                    [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                    b3_11 = 1;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return b3_11;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u32 ListNo() const;
@@ -5812,7 +7116,48 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_GET_STORAGE_ITEM_LIST_REQ();
-        s32 WritePacket(CPacket* pPacket, const MtTypedArray<CDataCommonU8>& in_StorageList);
+        s32 WritePacket(CPacket* pPacket, const MtTypedArray<CDataCommonU8>& in_StorageList) {
+            s32 b3_11;
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                b3_11 = 0;
+            } else {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(78)) == 0) {
+                    b3_11 = 0;
+                } else {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                        b3_11 = 0;
+                    } else {
+                        u32 v0_9 = in_StorageList.::MtArray::mLength;
+                        if (in_StorageList.::MtArray::mBufsiz < v0_9) {
+                            b3_11 = 0;
+                        } else {
+                            int t0 = ::nPacket::Write(*pPacket, v0_9);
+                            if (t0 > 0) {
+                                if (v0_9 != 0) {
+                                    for (unsigned int i0_10 = 0;;) {
+                                        if (::nPacket::Write(*pPacket, static_cast<CDataCommonU8*>(in_StorageList.::MtArray::mpArray[i0_10])->m_ucvalue) != 0) {
+                                            [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                        }
+                                        if (v0_9 != (i0_10 + 1u)) {
+                                            i0_10 = i0_10 + 1u;
+                                        } else {
+                                            break;
+                                        }
+                                    }
+                                }
+                            }
+                            if (t0 == 0) {
+                                b3_11 = 0;
+                            } else {
+                                [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                b3_11 = 1;
+                            }
+                        }
+                    }
+                }
+            }
+            return b3_11;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         const MtTypedArray<CDataCommonU8>& StorageList() const;
@@ -6280,7 +7625,29 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_JOB_VALUE_SHOP_BUY_ITEM_REQ();
-        s32 WritePacket(CPacket* pPacket, u8 in_JobId, u8 in_JobValueType, u32 in_LineupId, u8 in_Num, u8 in_StorageType, u32 in_Price);
+        s32 WritePacket(CPacket* pPacket, u8 in_JobId, u8 in_JobValueType, u32 in_LineupId, u8 in_Num, u8 in_StorageType, u32 in_Price) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(568)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_JobId) != 0) {
+                            if (::nPacket::Write(*pPacket, in_JobValueType) != 0) {
+                                if (::nPacket::Write(*pPacket, in_LineupId) != 0) {
+                                    if (::nPacket::Write(*pPacket, in_Num) != 0) {
+                                        if (::nPacket::Write(*pPacket, in_StorageType) != 0) {
+                                            if (::nPacket::Write(*pPacket, in_Price) != 0) {
+                                                [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                                return 1;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u8 JobId() const;
@@ -6360,7 +7727,27 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_LEADER_QUEST_PROGRESS_REQUEST_REQ();
-        s32 WritePacket(CPacket* pPacket, u32 in_KeyId, u32 in_QuestScheduleId, u16 in_ProcessNo, u16 in_SequenceNo, u16 in_BlockNo);
+        s32 WritePacket(CPacket* pPacket, u32 in_KeyId, u32 in_QuestScheduleId, u16 in_ProcessNo, u16 in_SequenceNo, u16 in_BlockNo) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(98)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_KeyId) != 0) {
+                            if (::nPacket::Write(*pPacket, in_QuestScheduleId) != 0) {
+                                if (::nPacket::Write(*pPacket, in_ProcessNo) != 0) {
+                                    if (::nPacket::Write(*pPacket, in_SequenceNo) != 0) {
+                                        if (::nPacket::Write(*pPacket, in_BlockNo) != 0) {
+                                            [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                            return 1;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u32 KeyId() const;
@@ -6385,7 +7772,23 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_LEARN_ABILITY_REQ();
-        s32 WritePacket(CPacket* pPacket, u8 in_Job, u32 in_AbilityID, u8 in_AbilityLv);
+        s32 WritePacket(CPacket* pPacket, u8 in_Job, u32 in_AbilityID, u8 in_AbilityLv) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(192)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_Job) != 0) {
+                            if (::nPacket::Write(*pPacket, in_AbilityID) != 0) {
+                                if (::nPacket::Write(*pPacket, in_AbilityLv) != 0) {
+                                    [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                    return 1;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u8 Job() const;
@@ -6425,7 +7828,23 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_LEARN_PAWN_ABILITY_REQ();
-        s32 WritePacket(CPacket* pPacket, u32 in_PawnID, u32 in_AbilityID, u8 in_AbilityLv);
+        s32 WritePacket(CPacket* pPacket, u32 in_PawnID, u32 in_AbilityID, u8 in_AbilityLv) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(195)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_PawnID) != 0) {
+                            if (::nPacket::Write(*pPacket, in_AbilityID) != 0) {
+                                if (::nPacket::Write(*pPacket, in_AbilityLv) != 0) {
+                                    [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                    return 1;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u32 PawnID() const;
@@ -6446,7 +7865,23 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_LEARN_PAWN_NORMAL_SKILL_REQ();
-        s32 WritePacket(CPacket* pPacket, u32 in_PawnID, u8 in_Job, u32 in_SkillNo);
+        s32 WritePacket(CPacket* pPacket, u32 in_PawnID, u8 in_Job, u32 in_SkillNo) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(193)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_PawnID) != 0) {
+                            if (::nPacket::Write(*pPacket, in_Job) != 0) {
+                                if (::nPacket::Write(*pPacket, in_SkillNo) != 0) {
+                                    [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                    return 1;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u32 PawnID() const;
@@ -6467,7 +7902,25 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_LEARN_PAWN_SKILL_REQ();
-        s32 WritePacket(CPacket* pPacket, u32 in_PawnID, u8 in_Job, u32 in_SkillID, u8 in_SkillLv);
+        s32 WritePacket(CPacket* pPacket, u32 in_PawnID, u8 in_Job, u32 in_SkillID, u8 in_SkillLv) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(194)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_PawnID) != 0) {
+                            if (::nPacket::Write(*pPacket, in_Job) != 0) {
+                                if (::nPacket::Write(*pPacket, in_SkillID) != 0) {
+                                    if (::nPacket::Write(*pPacket, in_SkillLv) != 0) {
+                                        [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                        return 1;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u32 PawnID() const;
@@ -6490,7 +7943,23 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_LEARN_SKILL_REQ();
-        s32 WritePacket(CPacket* pPacket, u8 in_Job, u32 in_SkillID, u8 in_SkillLv);
+        s32 WritePacket(CPacket* pPacket, u8 in_Job, u32 in_SkillID, u8 in_SkillLv) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(191)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_Job) != 0) {
+                            if (::nPacket::Write(*pPacket, in_SkillID) != 0) {
+                                if (::nPacket::Write(*pPacket, in_SkillLv) != 0) {
+                                    [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                    return 1;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u8 Job() const;
@@ -6543,7 +8012,23 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_LOBBY_CHAT_MSG_REQ();
-        s32 WritePacket(CPacket* pPacket, u8 in_Type, u32 in_TargetID, const char* in_strMessage);
+        s32 WritePacket(CPacket* pPacket, u8 in_Type, u32 in_TargetID, const char* in_strMessage) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(15)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_Type) != 0) {
+                            if (::nPacket::Write(*pPacket, in_TargetID) != 0) {
+                                if (::nPacket::Write(*pPacket, in_strMessage) != 0) {
+                                    [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                    return 1;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u8 Type() const;
@@ -6564,7 +8049,27 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_LOBBY_DATA_MSG_REQ();
-        s32 WritePacket(CPacket* pPacket, u8 in_Type, u32 in_CharacterID, const MtMemoryStream& in_Data);
+        s32 WritePacket(CPacket* pPacket, u8 in_Type, u32 in_CharacterID, const MtMemoryStream& in_Data) {
+            s32 size;
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(17)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_Type) != 0) {
+                            if (::nPacket::Write(*pPacket, in_CharacterID) != 0) {
+                                size = const_cast<MtMemoryStream&>(in_Data).getPosition();
+                                if (::nPacket::Write(*pPacket, size) != 0) {
+                                    if (::nPacket::Write(*pPacket, static_cast<const u8*>(const_cast<MtMemoryStream&>(in_Data).getBuffer()), size) != 0) {
+                                        *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                                        return 1;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u8 Type() const;
@@ -6620,7 +8125,23 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_LOGIN_REQ();
-        s32 WritePacket(CPacket* pPacket, const char* in_strSessionKey, u8 in_Platform, u32 in_ClientVersion);
+        s32 WritePacket(CPacket* pPacket, const char* in_strSessionKey, u8 in_Platform, u32 in_ClientVersion) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(2)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_strSessionKey) != 0) {
+                            if (::nPacket::Write(*pPacket, in_Platform) != 0) {
+                                if (::nPacket::Write(*pPacket, in_ClientVersion) != 0) {
+                                    [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                    return 1;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         const char* SessionKey() const;
@@ -6707,7 +8228,23 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_LOST_PAWN_WALLET_REVIVE_REQ();
-        s32 WritePacket(CPacket* pPacket, u32 in_PawnId, u8 in_Type, u32 in_ReviveCost);
+        s32 WritePacket(CPacket* pPacket, u32 in_PawnId, u8 in_Type, u32 in_ReviveCost) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(66)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_PawnId) != 0) {
+                            if (::nPacket::Write(*pPacket, in_Type) != 0) {
+                                if (::nPacket::Write(*pPacket, in_ReviveCost) != 0) {
+                                    [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                    return 1;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u32 PawnId() const;
@@ -6811,7 +8348,52 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_MAIL_SEND_REQ();
-        s32 WritePacket(CPacket* pPacket, const MtTypedArray<CDataCommonU32>& in_CharacterIdList, const char* in_strMailText);
+        s32 WritePacket(CPacket* pPacket, const MtTypedArray<CDataCommonU32>& in_CharacterIdList, const char* in_strMailText) {
+            s32 b3_10;
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                b3_10 = 0;
+            } else {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(446)) == 0) {
+                    b3_10 = 0;
+                } else {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                        b3_10 = 0;
+                    } else {
+                        u32 v0_9 = in_CharacterIdList.::MtArray::mLength;
+                        if (in_CharacterIdList.::MtArray::mBufsiz < v0_9) {
+                            b3_10 = 0;
+                        } else {
+                            int t0 = ::nPacket::Write(*pPacket, v0_9);
+                            if (t0 > 0) {
+                                if (v0_9 != 0) {
+                                    for (unsigned int i0_10 = 0;;) {
+                                        if (::nPacket::Write(*pPacket, static_cast<CDataCommonU32*>(in_CharacterIdList.::MtArray::mpArray[i0_10])->m_unvalue) != 0) {
+                                            [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                        }
+                                        if (v0_9 != (i0_10 + 1u)) {
+                                            i0_10 = i0_10 + 1u;
+                                        } else {
+                                            break;
+                                        }
+                                    }
+                                }
+                            }
+                            if (t0 == 0) {
+                                b3_10 = 0;
+                            } else {
+                                if (::nPacket::Write(*pPacket, in_strMailText) == 0) {
+                                    b3_10 = 0;
+                                } else {
+                                    [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                    b3_10 = 1;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return b3_10;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         const MtTypedArray<CDataCommonU32>& CharacterIdList() const;
@@ -6849,7 +8431,23 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_MOVE_IN_SERVER_REQ();
-        s32 WritePacket(CPacket* pPacket, const char* in_strSessionKey, u8 in_Platform, u32 in_ClientVersion);
+        s32 WritePacket(CPacket* pPacket, const char* in_strSessionKey, u8 in_Platform, u32 in_ClientVersion) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(5)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_strSessionKey) != 0) {
+                            if (::nPacket::Write(*pPacket, in_Platform) != 0) {
+                                if (::nPacket::Write(*pPacket, in_ClientVersion) != 0) {
+                                    [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                    return 1;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         const char* SessionKey() const;
@@ -6870,7 +8468,61 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_MOVE_ITEM_REQ();
-        s32 WritePacket(CPacket* pPacket, u8 in_SourceGameStorageType, const MtTypedArray<CDataMoveItemUIDFromTo>& in_ItemUIDList);
+        s32 WritePacket(CPacket* pPacket, u8 in_SourceGameStorageType, const MtTypedArray<CDataMoveItemUIDFromTo>& in_ItemUIDList) {
+            s32 b3_11;
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                b3_11 = 0;
+            } else {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(81)) == 0) {
+                    b3_11 = 0;
+                } else {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                        b3_11 = 0;
+                    } else {
+                        if (::nPacket::Write(*pPacket, in_SourceGameStorageType) == 0) {
+                            b3_11 = 0;
+                        } else {
+                            u32 v0_9 = in_ItemUIDList.::MtArray::mLength;
+                            if (in_ItemUIDList.::MtArray::mBufsiz < v0_9) {
+                                b3_11 = 0;
+                            } else {
+                                int t0 = ::nPacket::Write(*pPacket, v0_9);
+                                if (t0 > 0) {
+                                    if (v0_9 != 0) {
+                                        for (unsigned int i0_10 = 0;;) {
+                                            MtObject* t1 = in_ItemUIDList.::MtArray::mpArray[i0_10];
+                                            if (::nPacket::Write(*pPacket, static_cast<CDataMoveItemUIDFromTo*>(t1)->m_wstrUID) != 0) {
+                                                if (::nPacket::Write(*pPacket, static_cast<CDataMoveItemUIDFromTo*>(t1)->m_unNum) != 0) {
+                                                    if (::nPacket::Write(*pPacket, static_cast<CDataMoveItemUIDFromTo*>(t1)->m_ucSrcStorageType) != 0) {
+                                                        if (::nPacket::Write(*pPacket, static_cast<CDataMoveItemUIDFromTo*>(t1)->m_ucDstStorageType) != 0) {
+                                                            if (::nPacket::Write(*pPacket, static_cast<CDataMoveItemUIDFromTo*>(t1)->m_usSlotNo) != 0) {
+                                                                [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                            if (v0_9 != (i0_10 + 1u)) {
+                                                i0_10 = i0_10 + 1u;
+                                            } else {
+                                                break;
+                                            }
+                                        }
+                                    }
+                                }
+                                if (t0 == 0) {
+                                    b3_11 = 0;
+                                } else {
+                                    [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                    b3_11 = 1;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return b3_11;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u8 SourceGameStorageType() const;
@@ -7144,7 +8796,25 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_PARTY_INVITE_REQ();
-        s32 WritePacket(CPacket* pPacket, u16 in_ServerId, u32 in_PartyId, u32 in_Sequence, u8 in_PartyJoinNum);
+        s32 WritePacket(CPacket* pPacket, u16 in_ServerId, u32 in_PartyId, u32 in_Sequence, u8 in_PartyJoinNum) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(22)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_ServerId) != 0) {
+                            if (::nPacket::Write(*pPacket, in_PartyId) != 0) {
+                                if (::nPacket::Write(*pPacket, in_Sequence) != 0) {
+                                    if (::nPacket::Write(*pPacket, in_PartyJoinNum) != 0) {
+                                        [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                        return 1;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u16 ServerId() const;
@@ -7235,7 +8905,23 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_PARTY_SEARCH_REQ();
-        s32 WritePacket(CPacket* pPacket, const CPartySearchParameter& in_SearchParam);
+        s32 WritePacket(CPacket* pPacket, const CPartySearchParameter& in_SearchParam) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(35)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_SearchParam.m_unObjectiveType1) != 0) {
+                            if (::nPacket::Write(*pPacket, in_SearchParam.m_unPlayStyle) != 0) {
+                                if (::nPacket::Write(*pPacket, in_SearchParam.m_CharacterParam) != 0) {
+                                    [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                    return 1;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         const CPartySearchParameter& SearchParam() const;
@@ -7400,7 +9086,55 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_PAWN_EXPEDITION_GET_REWARD_DROP_ITEM_REQ();
-        s32 WritePacket(CPacket* pPacket, u32 in_PawnRewardBoxId, const MtTypedArray<CDataGatheringItemGetRequest>& in_GatheringItemGetRequestList);
+        s32 WritePacket(CPacket* pPacket, u32 in_PawnRewardBoxId, const MtTypedArray<CDataGatheringItemGetRequest>& in_GatheringItemGetRequestList) {
+            s32 b3_11;
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                b3_11 = 0;
+            } else {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(563)) == 0) {
+                    b3_11 = 0;
+                } else {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                        b3_11 = 0;
+                    } else {
+                        if (::nPacket::Write(*pPacket, in_PawnRewardBoxId) == 0) {
+                            b3_11 = 0;
+                        } else {
+                            u32 v0_9 = in_GatheringItemGetRequestList.::MtArray::mLength;
+                            if (in_GatheringItemGetRequestList.::MtArray::mBufsiz < v0_9) {
+                                b3_11 = 0;
+                            } else {
+                                int t0 = ::nPacket::Write(*pPacket, v0_9);
+                                if (t0 > 0) {
+                                    if (v0_9 != 0) {
+                                        for (unsigned int i0_10 = 0;;) {
+                                            MtObject* t1 = in_GatheringItemGetRequestList.::MtArray::mpArray[i0_10];
+                                            if (::nPacket::Write(*pPacket, static_cast<CDataGatheringItemGetRequest*>(t1)->m_ulID) != 0) {
+                                                if (::nPacket::Write(*pPacket, static_cast<CDataGatheringItemGetRequest*>(t1)->m_ulNum) != 0) {
+                                                    [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                                }
+                                            }
+                                            if (v0_9 != (i0_10 + 1u)) {
+                                                i0_10 = i0_10 + 1u;
+                                            } else {
+                                                break;
+                                            }
+                                        }
+                                    }
+                                }
+                                if (t0 == 0) {
+                                    b3_11 = 0;
+                                } else {
+                                    [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                    b3_11 = 1;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return b3_11;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u32 PawnRewardBoxId() const;
@@ -7765,7 +9499,26 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_PL_TOUCH_OM_NOTICE();
-        s32 WritePacket(CPacket* pPacket, const CStageLayoutID& in_LayoutId, u32 in_PosId);
+        s32 WritePacket(CPacket* pPacket, const CStageLayoutID& in_LayoutId, u32 in_PosId) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(150)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_LayoutId.m_unStageID) != 0) {
+                            if (::nPacket::Write(*pPacket, in_LayoutId.m_ucLayerNo) != 0) {
+                                if (::nPacket::Write(*pPacket, in_LayoutId.m_unGroupID) != 0) {
+                                    [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                    if (::nPacket::Write(*pPacket, in_PosId) != 0) {
+                                        [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                        return 1;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         const CStageLayoutID& LayoutId() const;
@@ -7886,7 +9639,25 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_QUEST_PROGRESS_REQ();
-        s32 WritePacket(CPacket* pPacket, u32 in_KeyId, u32 in_ProgressCharacterId, u32 in_QuestScheduleId, u16 in_ProcessNo);
+        s32 WritePacket(CPacket* pPacket, u32 in_KeyId, u32 in_ProgressCharacterId, u32 in_QuestScheduleId, u16 in_ProcessNo) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(97)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_KeyId) != 0) {
+                            if (::nPacket::Write(*pPacket, in_ProgressCharacterId) != 0) {
+                                if (::nPacket::Write(*pPacket, in_QuestScheduleId) != 0) {
+                                    if (::nPacket::Write(*pPacket, in_ProcessNo) != 0) {
+                                        [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                        return 1;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u32 KeyId() const;
@@ -7974,7 +9745,31 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_QUICK_PARTY_REGISTER_REQ();
-        s32 WritePacket(CPacket* pPacket, u32 in_ContentType, u32 in_Num, const CQuickPartyMatching& in_QuickPartyMatching);
+        s32 WritePacket(CPacket* pPacket, u32 in_ContentType, u32 in_Num, const CQuickPartyMatching& in_QuickPartyMatching) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(37)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_ContentType) != 0) {
+                            if (::nPacket::Write(*pPacket, in_Num) != 0) {
+                                if (::nPacket::Write(*pPacket, in_QuickPartyMatching.m_unParam1) != 0) {
+                                    if (::nPacket::Write(*pPacket, in_QuickPartyMatching.m_unParam2) != 0) {
+                                        if (::nPacket::Write(*pPacket, in_QuickPartyMatching.m_bIsJobBalance) != 0) {
+                                            if (::nPacket::Write(*pPacket, in_QuickPartyMatching.m_bIsLevelBalance) != 0) {
+                                                if (::nPacket::Write(*pPacket, in_QuickPartyMatching.m_bIsLeader) != 0) {
+                                                    [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                                    return 1;
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u32 ContentType() const;
@@ -8011,7 +9806,52 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_RANKING_DATA_CHARACTER_ID_REQ();
-        s32 WritePacket(CPacket* pPacket, u32 in_Id, const MtTypedArray<CDataCommonU32>& in_CharacterIdList);
+        s32 WritePacket(CPacket* pPacket, u32 in_Id, const MtTypedArray<CDataCommonU32>& in_CharacterIdList) {
+            s32 b3_11;
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                b3_11 = 0;
+            } else {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(457)) == 0) {
+                    b3_11 = 0;
+                } else {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                        b3_11 = 0;
+                    } else {
+                        if (::nPacket::Write(*pPacket, in_Id) == 0) {
+                            b3_11 = 0;
+                        } else {
+                            u32 v0_9 = in_CharacterIdList.::MtArray::mLength;
+                            if (in_CharacterIdList.::MtArray::mBufsiz < v0_9) {
+                                b3_11 = 0;
+                            } else {
+                                int t0 = ::nPacket::Write(*pPacket, v0_9);
+                                if (t0 > 0) {
+                                    if (v0_9 != 0) {
+                                        for (unsigned int i0_10 = 0;;) {
+                                            if (::nPacket::Write(*pPacket, static_cast<CDataCommonU32*>(in_CharacterIdList.::MtArray::mpArray[i0_10])->m_unvalue) != 0) {
+                                                [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                            }
+                                            if (v0_9 != (i0_10 + 1u)) {
+                                                i0_10 = i0_10 + 1u;
+                                            } else {
+                                                break;
+                                            }
+                                        }
+                                    }
+                                }
+                                if (t0 == 0) {
+                                    b3_11 = 0;
+                                } else {
+                                    [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                    b3_11 = 1;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return b3_11;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u32 Id() const;
@@ -8031,7 +9871,23 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_RANKING_DATA_RANK_BY_QUEST_SCHEDULE_ID_REQ();
-        s32 WritePacket(CPacket* pPacket, u32 in_Id, u32 in_Rank, u8 in_Num);
+        s32 WritePacket(CPacket* pPacket, u32 in_Id, u32 in_Rank, u8 in_Num) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(456)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_Id) != 0) {
+                            if (::nPacket::Write(*pPacket, in_Rank) != 0) {
+                                if (::nPacket::Write(*pPacket, in_Num) != 0) {
+                                    [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                    return 1;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u32 Id() const;
@@ -8052,7 +9908,23 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_RANKING_DATA_RANK_REQ();
-        s32 WritePacket(CPacket* pPacket, u32 in_Id, u32 in_Rank, u8 in_Num);
+        s32 WritePacket(CPacket* pPacket, u32 in_Id, u32 in_Rank, u8 in_Num) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(455)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_Id) != 0) {
+                            if (::nPacket::Write(*pPacket, in_Rank) != 0) {
+                                if (::nPacket::Write(*pPacket, in_Num) != 0) {
+                                    [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                    return 1;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u32 Id() const;
@@ -8251,7 +10123,25 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_RENT_REGISTERED_PAWN_REQ();
-        s32 WritePacket(CPacket* pPacket, u8 in_SlotNo, s32 in_RequestPawnId, u64 in_Updated, u32 in_RentalCost);
+        s32 WritePacket(CPacket* pPacket, u8 in_SlotNo, s32 in_RequestPawnId, u64 in_Updated, u32 in_RentalCost) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(49)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_SlotNo) != 0) {
+                            if (::nPacket::Write(*pPacket, in_RequestPawnId) != 0) {
+                                if (::nPacket::Write(*pPacket, in_Updated) != 0) {
+                                    if (::nPacket::Write(*pPacket, in_RentalCost) != 0) {
+                                        [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                        return 1;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u8 SlotNo() const;
@@ -8306,7 +10196,60 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_RESERVE_SERVER_REQ();
-        s32 WritePacket(CPacket* pPacket, u16 in_GameServerUniqueID, u8 in_Type, u8 in_RotationServerID, const MtTypedArray<CDataCommonU32>& in_ReserveInfoList);
+        s32 WritePacket(CPacket* pPacket, u16 in_GameServerUniqueID, u8 in_Type, u8 in_RotationServerID, const MtTypedArray<CDataCommonU32>& in_ReserveInfoList) {
+            s32 b3_11;
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                b3_11 = 0;
+            } else {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(20)) == 0) {
+                    b3_11 = 0;
+                } else {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                        b3_11 = 0;
+                    } else {
+                        if (::nPacket::Write(*pPacket, in_GameServerUniqueID) == 0) {
+                            b3_11 = 0;
+                        } else {
+                            if (::nPacket::Write(*pPacket, in_Type) == 0) {
+                                b3_11 = 0;
+                            } else {
+                                if (::nPacket::Write(*pPacket, in_RotationServerID) == 0) {
+                                    b3_11 = 0;
+                                } else {
+                                    u32 v0_10 = in_ReserveInfoList.::MtArray::mLength;
+                                    if (in_ReserveInfoList.::MtArray::mBufsiz < v0_10) {
+                                        b3_11 = 0;
+                                    } else {
+                                        int t0 = ::nPacket::Write(*pPacket, v0_10);
+                                        if (t0 > 0) {
+                                            if (v0_10 != 0) {
+                                                for (unsigned int i0_3 = 0;;) {
+                                                    if (::nPacket::Write(*pPacket, static_cast<CDataCommonU32*>(in_ReserveInfoList.::MtArray::mpArray[i0_3])->m_unvalue) != 0) {
+                                                        [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                                    }
+                                                    if (v0_10 != (i0_3 + 1u)) {
+                                                        i0_3 = i0_3 + 1u;
+                                                    } else {
+                                                        break;
+                                                    }
+                                                }
+                                            }
+                                        }
+                                        if (t0 == 0) {
+                                            b3_11 = 0;
+                                        } else {
+                                            [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                            b3_11 = 1;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return b3_11;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u16 GameServerUniqueID() const;
@@ -8410,7 +10353,23 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_SEND_BINARY_MSG_ALL_NOTICE();
-        s32 WritePacket(CPacket* pPacket, const MtMemoryStream& in_Data);
+        s32 WritePacket(CPacket* pPacket, const MtMemoryStream& in_Data) {
+            s32 size;
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(129)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        size = const_cast<MtMemoryStream&>(in_Data).getPosition();
+                        if (::nPacket::Write(*pPacket, size) != 0) {
+                            if (::nPacket::Write(*pPacket, static_cast<const u8*>(const_cast<MtMemoryStream&>(in_Data).getBuffer()), size) != 0) {
+                                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                                return 1;
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         const MtMemoryStream& Data() const;
@@ -8428,7 +10387,36 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_SEND_BINARY_MSG_NOTICE();
-        s32 WritePacket(CPacket* pPacket, const MtTypedArray<CDataCommonU32>& in_CharacterIDList, const MtMemoryStream& in_Data);
+        s32 WritePacket(CPacket* pPacket, const MtTypedArray<CDataCommonU32>& in_CharacterIDList, const MtMemoryStream& in_Data) {
+            s32 size;
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(130)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        u32 t0 = in_CharacterIDList.mLength;
+                        if (t0 <= in_CharacterIDList.mBufsiz) {
+                            s32 t1 = ::nPacket::Write(*pPacket, t0);
+                            if (t1 > 0 && t0 != 0) {
+                                for (u32 t2 = 0; t2 < t0; ++t2) {
+                                    if (::nPacket::Write(*pPacket, static_cast<CDataCommonU32*>(in_CharacterIDList.mpArray[t2])->m_unvalue) != 0) {
+                                        *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                                    }
+                                }
+                            }
+                            if (t1 != 0) {
+                                size = const_cast<MtMemoryStream&>(in_Data).getPosition();
+                                if (::nPacket::Write(*pPacket, size) != 0) {
+                                    if (::nPacket::Write(*pPacket, static_cast<const u8*>(const_cast<MtMemoryStream&>(in_Data).getBuffer()), size) != 0) {
+                                        *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                                        return 1;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         const MtTypedArray<CDataCommonU32>& CharacterIDList() const;
@@ -8467,7 +10455,48 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_SEND_LEADER_WAIT_ORDER_QUEST_LIST_REQ();
-        s32 WritePacket(CPacket* pPacket, const MtTypedArray<CDataCommonU32>& in_QuestScheduleIdList);
+        s32 WritePacket(CPacket* pPacket, const MtTypedArray<CDataCommonU32>& in_QuestScheduleIdList) {
+            s32 b3_11;
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                b3_11 = 0;
+            } else {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(134)) == 0) {
+                    b3_11 = 0;
+                } else {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                        b3_11 = 0;
+                    } else {
+                        u32 v0_9 = in_QuestScheduleIdList.::MtArray::mLength;
+                        if (in_QuestScheduleIdList.::MtArray::mBufsiz < v0_9) {
+                            b3_11 = 0;
+                        } else {
+                            int t0 = ::nPacket::Write(*pPacket, v0_9);
+                            if (t0 > 0) {
+                                if (v0_9 != 0) {
+                                    for (unsigned int i0_10 = 0;;) {
+                                        if (::nPacket::Write(*pPacket, static_cast<CDataCommonU32*>(in_QuestScheduleIdList.::MtArray::mpArray[i0_10])->m_unvalue) != 0) {
+                                            [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                        }
+                                        if (v0_9 != (i0_10 + 1u)) {
+                                            i0_10 = i0_10 + 1u;
+                                        } else {
+                                            break;
+                                        }
+                                    }
+                                }
+                            }
+                            if (t0 == 0) {
+                                b3_11 = 0;
+                            } else {
+                                [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                b3_11 = 1;
+                            }
+                        }
+                    }
+                }
+            }
+            return b3_11;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         const MtTypedArray<CDataCommonU32>& QuestScheduleIdList() const;
@@ -8485,7 +10514,29 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_SEND_TELL_MSG_REQ();
-        s32 WritePacket(CPacket* pPacket, const CCommunityCharacterBaseInfo& in_CharacterInfo, const char* in_strMessage);
+        s32 WritePacket(CPacket* pPacket, const CCommunityCharacterBaseInfo& in_CharacterInfo, const char* in_strMessage) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(16)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_CharacterInfo.m_unCharacterID) != 0) {
+                            if (::nPacket::Write(*pPacket, in_CharacterInfo.m_CharacterName.m_wstrFirstName) != 0) {
+                                if (::nPacket::Write(*pPacket, in_CharacterInfo.m_CharacterName.m_wstrLastName) != 0) {
+                                    [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                    if (::nPacket::Write(*pPacket, in_CharacterInfo.m_wstrClanName) != 0) {
+                                        [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                        if (::nPacket::Write(*pPacket, in_strMessage) != 0) {
+                                            [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                            return 1;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         const CCommunityCharacterBaseInfo& CharacterInfo() const;
@@ -8505,7 +10556,25 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_SERVER_UI_COMMAND_REQ();
-        s32 WritePacket(CPacket* pPacket, u32 in_Id, u32 in_Command, u32 in_ArgNum1, u32 in_ArgNum2);
+        s32 WritePacket(CPacket* pPacket, u32 in_Id, u32 in_Command, u32 in_ArgNum1, u32 in_ArgNum2) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(542)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_Id) != 0) {
+                            if (::nPacket::Write(*pPacket, in_Command) != 0) {
+                                if (::nPacket::Write(*pPacket, in_ArgNum1) != 0) {
+                                    if (::nPacket::Write(*pPacket, in_ArgNum2) != 0) {
+                                        [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                        return 1;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u32 Id() const;
@@ -8528,7 +10597,25 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_SET_ABILITY_REQ();
-        s32 WritePacket(CPacket* pPacket, u8 in_Job, u8 in_SlotNo, u32 in_AbilityID, u8 in_AbilityLv);
+        s32 WritePacket(CPacket* pPacket, u8 in_Job, u8 in_SlotNo, u32 in_AbilityID, u8 in_AbilityLv) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(203)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_Job) != 0) {
+                            if (::nPacket::Write(*pPacket, in_SlotNo) != 0) {
+                                if (::nPacket::Write(*pPacket, in_AbilityID) != 0) {
+                                    if (::nPacket::Write(*pPacket, in_AbilityLv) != 0) {
+                                        [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                        return 1;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u8 Job() const;
@@ -8586,7 +10673,57 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_SET_COMMUNICATION_SHORTCUT_LIST_REQ();
-        s32 WritePacket(CPacket* pPacket, const MtTypedArray<CDataCommunicationShortCut>& in_ShortcutList);
+        s32 WritePacket(CPacket* pPacket, const MtTypedArray<CDataCommunicationShortCut>& in_ShortcutList) {
+            s32 b3_11;
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                b3_11 = 0;
+            } else {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(359)) == 0) {
+                    b3_11 = 0;
+                } else {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                        b3_11 = 0;
+                    } else {
+                        u32 v0_9 = in_ShortcutList.::MtArray::mLength;
+                        if (in_ShortcutList.::MtArray::mBufsiz < v0_9) {
+                            b3_11 = 0;
+                        } else {
+                            int t0 = ::nPacket::Write(*pPacket, v0_9);
+                            if (t0 > 0) {
+                                if (v0_9 != 0) {
+                                    for (unsigned int i0_10 = 0;;) {
+                                        MtObject* t1 = in_ShortcutList.::MtArray::mpArray[i0_10];
+                                        if (::nPacket::Write(*pPacket, static_cast<CDataCommunicationShortCut*>(t1)->m_unPageNo) != 0) {
+                                            if (::nPacket::Write(*pPacket, static_cast<CDataCommunicationShortCut*>(t1)->m_unButtonNo) != 0) {
+                                                if (::nPacket::Write(*pPacket, static_cast<CDataCommunicationShortCut*>(t1)->m_ucType) != 0) {
+                                                    if (::nPacket::Write(*pPacket, static_cast<CDataCommunicationShortCut*>(t1)->m_ucCategory) != 0) {
+                                                        if (::nPacket::Write(*pPacket, static_cast<CDataCommunicationShortCut*>(t1)->m_unId) != 0) {
+                                                            [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                        if (v0_9 != (i0_10 + 1u)) {
+                                            i0_10 = i0_10 + 1u;
+                                        } else {
+                                            break;
+                                        }
+                                    }
+                                }
+                            }
+                            if (t0 == 0) {
+                                b3_11 = 0;
+                            } else {
+                                [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                b3_11 = 1;
+                            }
+                        }
+                    }
+                }
+            }
+            return b3_11;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         const MtTypedArray<CDataCommunicationShortCut>& ShortcutList() const;
@@ -8622,7 +10759,30 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_SET_CONTEXT_NOTICE();
-        s32 WritePacket(CPacket* pPacket, const CContextSetInfo& in_Context);
+        s32 WritePacket(CPacket* pPacket, const CContextSetInfo& in_Context) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(427)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_Context.m_Base.m_unID) != 0) {
+                            if (::nPacket::Write(*pPacket, in_Context.m_Base.m_unUniqueID) != 0) {
+                                if (::nPacket::Write(*pPacket, in_Context.m_Base.m_nStageNo) != 0) {
+                                    if (::nPacket::Write(*pPacket, in_Context.m_Base.m_nEncountArea) != 0) {
+                                        if (::nPacket::Write(*pPacket, in_Context.m_Base.m_nMasterIndex) != 0) {
+                                            [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                            if (::nPacket::Write(*pPacket, in_Context.m_Additional) != 0) {
+                                                [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                                return 1;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         const CContextSetInfo& Context() const;
@@ -8695,7 +10855,24 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_SET_ITEM_SORTDATA_BIN_REQ();
-        s32 WritePacket(CPacket* pPacket, const CDataItemSort& in_SortData);
+        s32 WritePacket(CPacket* pPacket, const CDataItemSort& in_SortData) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(507)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_SortData.m_ucStorageType) != 0) {
+                            for (u32 t0 = 0; t0 < 1024u; ++t0) {
+                                if (::nPacket::Write(*pPacket, in_SortData.m_ucBin[t0]) == 0) {
+                                    return 0;
+                                }
+                            }
+                            *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                            return 1;
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         const CDataItemSort& SortData() const;
@@ -8731,7 +10908,28 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_SET_MESSAGE_SET_REQ();
-        s32 WritePacket(CPacket* pPacket, const MtTypedArray<CDataCharacterMsgSet>& in_MessageSetList);
+        s32 WritePacket(CPacket* pPacket, const MtTypedArray<CDataCharacterMsgSet>& in_MessageSetList) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(361)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        u32 t0 = in_MessageSetList.mLength;
+                        if (t0 <= in_MessageSetList.mBufsiz) {
+                            s32 t1 = ::nPacket::Write(*pPacket, t0);
+                            if (t1 > 0) {
+                                for (u32 t2 = 0; t2 < t0; ++t2) {
+                                    ::nPacket::Write(*pPacket, *static_cast<CDataCharacterMsgSet*>(in_MessageSetList.mpArray[t2]));
+                                }
+                            }
+                            if (t1 != 0) {
+                                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                                return 1;
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         const MtTypedArray<CDataCharacterMsgSet>& MessageSetList() const;
@@ -8804,7 +11002,23 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_SET_OFF_PAWN_SKILL_REQ();
-        s32 WritePacket(CPacket* pPacket, u32 in_PawnID, u8 in_Job, u8 in_SlotNo);
+        s32 WritePacket(CPacket* pPacket, u32 in_PawnID, u8 in_Job, u8 in_SlotNo) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(208)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_PawnID) != 0) {
+                            if (::nPacket::Write(*pPacket, in_Job) != 0) {
+                                if (::nPacket::Write(*pPacket, in_SlotNo) != 0) {
+                                    [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                    return 1;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u32 PawnID() const;
@@ -8881,7 +11095,27 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_SET_PAWN_ABILITY_REQ();
-        s32 WritePacket(CPacket* pPacket, u32 in_PawnID, u8 in_Job, u8 in_SlotNo, u32 in_AbilityID, u8 in_AbilityLv);
+        s32 WritePacket(CPacket* pPacket, u32 in_PawnID, u8 in_Job, u8 in_SlotNo, u32 in_AbilityID, u8 in_AbilityLv) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(205)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_PawnID) != 0) {
+                            if (::nPacket::Write(*pPacket, in_Job) != 0) {
+                                if (::nPacket::Write(*pPacket, in_SlotNo) != 0) {
+                                    if (::nPacket::Write(*pPacket, in_AbilityID) != 0) {
+                                        if (::nPacket::Write(*pPacket, in_AbilityLv) != 0) {
+                                            [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                            return 1;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u32 PawnID() const;
@@ -8925,7 +11159,33 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_SET_PAWN_PROFILE_REQ();
-        s32 WritePacket(CPacket* pPacket, u32 in_PawnId, const CArisenProfile& in_ProfileInfo, const char* in_strComment);
+        s32 WritePacket(CPacket* pPacket, u32 in_PawnId, const CArisenProfile& in_ProfileInfo, const char* in_strComment) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(265)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_PawnId) != 0) {
+                            if (::nPacket::Write(*pPacket, in_ProfileInfo.m_ucBackgroundID) != 0) {
+                                if (::nPacket::Write(*pPacket, in_ProfileInfo.m_Title.m_unUid) != 0) {
+                                    if (::nPacket::Write(*pPacket, in_ProfileInfo.m_Title.m_unIndex) != 0) {
+                                        [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                        if (::nPacket::Write(*pPacket, in_ProfileInfo.m_usMotionID) != 0) {
+                                            if (::nPacket::Write(*pPacket, in_ProfileInfo.m_unMotionFrameNo) != 0) {
+                                                [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                                if (::nPacket::Write(*pPacket, in_strComment) != 0) {
+                                                    [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                                    return 1;
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u32 PawnId() const;
@@ -8947,7 +11207,27 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_SET_PAWN_SKILL_REQ();
-        s32 WritePacket(CPacket* pPacket, u32 in_PawnID, u8 in_Job, u8 in_SlotNo, u32 in_SkillID, u8 in_SkillLv);
+        s32 WritePacket(CPacket* pPacket, u32 in_PawnID, u8 in_Job, u8 in_SlotNo, u32 in_SkillID, u8 in_SkillLv) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(204)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_PawnID) != 0) {
+                            if (::nPacket::Write(*pPacket, in_Job) != 0) {
+                                if (::nPacket::Write(*pPacket, in_SlotNo) != 0) {
+                                    if (::nPacket::Write(*pPacket, in_SkillID) != 0) {
+                                        if (::nPacket::Write(*pPacket, in_SkillLv) != 0) {
+                                            [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                            return 1;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u32 PawnID() const;
@@ -9045,7 +11325,28 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_SET_SHORTCUT_LIST_REQ();
-        s32 WritePacket(CPacket* pPacket, const MtTypedArray<CDataShortCut>& in_ShortcutList);
+        s32 WritePacket(CPacket* pPacket, const MtTypedArray<CDataShortCut>& in_ShortcutList) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(357)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        u32 t0 = in_ShortcutList.mLength;
+                        if (t0 <= in_ShortcutList.mBufsiz) {
+                            s32 t1 = ::nPacket::Write(*pPacket, t0);
+                            if (t1 > 0) {
+                                for (u32 t2 = 0; t2 < t0; ++t2) {
+                                    ::nPacket::Write(*pPacket, *static_cast<CDataShortCut*>(in_ShortcutList.mpArray[t2]));
+                                }
+                            }
+                            if (t1 != 0) {
+                                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                                return 1;
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         const MtTypedArray<CDataShortCut>& ShortcutList() const;
@@ -9063,7 +11364,25 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_SET_SKILL_REQ();
-        s32 WritePacket(CPacket* pPacket, u8 in_Job, u8 in_SlotNo, u32 in_SkillID, u8 in_SkillLv);
+        s32 WritePacket(CPacket* pPacket, u8 in_Job, u8 in_SlotNo, u32 in_SkillID, u8 in_SkillLv) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(202)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_Job) != 0) {
+                            if (::nPacket::Write(*pPacket, in_SlotNo) != 0) {
+                                if (::nPacket::Write(*pPacket, in_SkillID) != 0) {
+                                    if (::nPacket::Write(*pPacket, in_SkillLv) != 0) {
+                                        [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                        return 1;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u8 Job() const;
@@ -9168,7 +11487,83 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_START_ATTACH_ELEMENT_REQ();
-        s32 WritePacket(CPacket* pPacket, const char* in_strEquipItemUID, const MtTypedArray<CDataCraftElement>& in_CraftElementList, u32 in_CraftMainPawnID, const MtTypedArray<CDataCraftSupportPawnID>& in_CraftSupportPawnIDList);
+        s32 WritePacket(CPacket* pPacket, const char* in_strEquipItemUID, const MtTypedArray<CDataCraftElement>& in_CraftElementList, u32 in_CraftMainPawnID, const MtTypedArray<CDataCraftSupportPawnID>& in_CraftSupportPawnIDList) {
+            s32 b6_11;
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                b6_11 = 0;
+            } else {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(348)) == 0) {
+                    b6_11 = 0;
+                } else {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                        b6_11 = 0;
+                    } else {
+                        if (::nPacket::Write(*pPacket, in_strEquipItemUID) == 0) {
+                            b6_11 = 0;
+                        } else {
+                            u32 v0_11 = in_CraftElementList.::MtArray::mLength;
+                            if (in_CraftElementList.::MtArray::mBufsiz < v0_11) {
+                                b6_11 = 0;
+                            } else {
+                                int t0 = ::nPacket::Write(*pPacket, v0_11);
+                                if (t0 > 0) {
+                                    if (v0_11 != 0) {
+                                        for (unsigned int i0_9 = 0;;) {
+                                            MtObject* t1 = in_CraftElementList.::MtArray::mpArray[i0_9];
+                                            if (::nPacket::Write(*pPacket, static_cast<CDataCraftElement*>(t1)->m_wstrItemUID) != 0) {
+                                                if (::nPacket::Write(*pPacket, static_cast<CDataCraftElement*>(t1)->m_ucSlotNo) != 0) {
+                                                    [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                                }
+                                            }
+                                            if (v0_11 != (i0_9 + 1u)) {
+                                                i0_9 = i0_9 + 1u;
+                                            } else {
+                                                break;
+                                            }
+                                        }
+                                    }
+                                }
+                                if (t0 != 0) {
+                                    if (::nPacket::Write(*pPacket, in_CraftMainPawnID) == 0) {
+                                        b6_11 = 0;
+                                    } else {
+                                        u32 v3_10 = in_CraftSupportPawnIDList.::MtArray::mLength;
+                                        if (in_CraftSupportPawnIDList.::MtArray::mBufsiz < v3_10) {
+                                            b6_11 = 0;
+                                        } else {
+                                            int t2 = ::nPacket::Write(*pPacket, v3_10);
+                                            if (t2 > 0) {
+                                                if (v3_10 != 0) {
+                                                    for (unsigned int i3_9 = 0;;) {
+                                                        if (::nPacket::Write(*pPacket, static_cast<CDataCraftSupportPawnID*>(in_CraftSupportPawnIDList.::MtArray::mpArray[i3_9])->m_unPawnID) != 0) {
+                                                            [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                                        }
+                                                        if (v3_10 != (i3_9 + 1u)) {
+                                                            i3_9 = i3_9 + 1u;
+                                                        } else {
+                                                            break;
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                            if (t2 == 0) {
+                                                b6_11 = 0;
+                                            } else {
+                                                [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                                b6_11 = 1;
+                                            }
+                                        }
+                                    }
+                                } else {
+                                    b6_11 = 0;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return b6_11;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         const char* EquipItemUID() const;
@@ -9193,7 +11588,91 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_START_CRAFT_REQ();
-        s32 WritePacket(CPacket* pPacket, u32 in_RecipeID, const MtTypedArray<CDataCraftMaterial>& in_CraftMaterialList, const char* in_strToppingUID, u32 in_CraftMainPawnID, const MtTypedArray<CDataCraftSupportPawnID>& in_CraftSupportPawnIDList, u32 in_CreateCount);
+        s32 WritePacket(CPacket* pPacket, u32 in_RecipeID, const MtTypedArray<CDataCraftMaterial>& in_CraftMaterialList, const char* in_strToppingUID, u32 in_CraftMainPawnID, const MtTypedArray<CDataCraftSupportPawnID>& in_CraftSupportPawnIDList, u32 in_CreateCount) {
+            s32 b6_11;
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                b6_11 = 0;
+            } else {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(343)) == 0) {
+                    b6_11 = 0;
+                } else {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                        b6_11 = 0;
+                    } else {
+                        if (::nPacket::Write(*pPacket, in_RecipeID) == 0) {
+                            b6_11 = 0;
+                        } else {
+                            u32 v0_11 = in_CraftMaterialList.::MtArray::mLength;
+                            if (in_CraftMaterialList.::MtArray::mBufsiz < v0_11) {
+                                b6_11 = 0;
+                            } else {
+                                int t0 = ::nPacket::Write(*pPacket, v0_11);
+                                if (t0 > 0) {
+                                    if (v0_11 != 0) {
+                                        for (unsigned int i0_9 = 0;;) {
+                                            MtObject* t1 = in_CraftMaterialList.::MtArray::mpArray[i0_9];
+                                            if (::nPacket::Write(*pPacket, static_cast<CDataCraftMaterial*>(t1)->m_wstrItemUID) != 0) {
+                                                if (::nPacket::Write(*pPacket, static_cast<CDataCraftMaterial*>(t1)->m_unItemNum) != 0) {
+                                                    [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                                }
+                                            }
+                                            if (v0_11 != (i0_9 + 1u)) {
+                                                i0_9 = i0_9 + 1u;
+                                            } else {
+                                                break;
+                                            }
+                                        }
+                                    }
+                                }
+                                if (t0 != 0) {
+                                    if (::nPacket::Write(*pPacket, in_strToppingUID) == 0) {
+                                        b6_11 = 0;
+                                    } else {
+                                        if (::nPacket::Write(*pPacket, in_CraftMainPawnID) == 0) {
+                                            b6_11 = 0;
+                                        } else {
+                                            u32 v3_10 = in_CraftSupportPawnIDList.::MtArray::mLength;
+                                            if (in_CraftSupportPawnIDList.::MtArray::mBufsiz < v3_10) {
+                                                b6_11 = 0;
+                                            } else {
+                                                int t2 = ::nPacket::Write(*pPacket, v3_10);
+                                                if (t2 > 0) {
+                                                    if (v3_10 != 0) {
+                                                        for (unsigned int i3_9 = 0;;) {
+                                                            if (::nPacket::Write(*pPacket, static_cast<CDataCraftSupportPawnID*>(in_CraftSupportPawnIDList.::MtArray::mpArray[i3_9])->m_unPawnID) != 0) {
+                                                                [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                                            }
+                                                            if (v3_10 != (i3_9 + 1u)) {
+                                                                i3_9 = i3_9 + 1u;
+                                                            } else {
+                                                                break;
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                                if (t2 == 0) {
+                                                    b6_11 = 0;
+                                                } else {
+                                                    if (::nPacket::Write(*pPacket, in_CreateCount) == 0) {
+                                                        b6_11 = 0;
+                                                    } else {
+                                                        [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                                        b6_11 = 1;
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                } else {
+                                    b6_11 = 0;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return b6_11;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u32 RecipeID() const;
@@ -9222,7 +11701,83 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_START_DETACH_ELEMENT_REQ();
-        s32 WritePacket(CPacket* pPacket, const char* in_strEquipItemUID, const MtTypedArray<CDataCraftElement>& in_CraftElementList, u32 in_CraftMainPawnID, const MtTypedArray<CDataCraftSupportPawnID>& in_CraftSupportPawnIDList);
+        s32 WritePacket(CPacket* pPacket, const char* in_strEquipItemUID, const MtTypedArray<CDataCraftElement>& in_CraftElementList, u32 in_CraftMainPawnID, const MtTypedArray<CDataCraftSupportPawnID>& in_CraftSupportPawnIDList) {
+            s32 b6_11;
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                b6_11 = 0;
+            } else {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(349)) == 0) {
+                    b6_11 = 0;
+                } else {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                        b6_11 = 0;
+                    } else {
+                        if (::nPacket::Write(*pPacket, in_strEquipItemUID) == 0) {
+                            b6_11 = 0;
+                        } else {
+                            u32 v0_11 = in_CraftElementList.::MtArray::mLength;
+                            if (in_CraftElementList.::MtArray::mBufsiz < v0_11) {
+                                b6_11 = 0;
+                            } else {
+                                int t0 = ::nPacket::Write(*pPacket, v0_11);
+                                if (t0 > 0) {
+                                    if (v0_11 != 0) {
+                                        for (unsigned int i0_9 = 0;;) {
+                                            MtObject* t1 = in_CraftElementList.::MtArray::mpArray[i0_9];
+                                            if (::nPacket::Write(*pPacket, static_cast<CDataCraftElement*>(t1)->m_wstrItemUID) != 0) {
+                                                if (::nPacket::Write(*pPacket, static_cast<CDataCraftElement*>(t1)->m_ucSlotNo) != 0) {
+                                                    [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                                }
+                                            }
+                                            if (v0_11 != (i0_9 + 1u)) {
+                                                i0_9 = i0_9 + 1u;
+                                            } else {
+                                                break;
+                                            }
+                                        }
+                                    }
+                                }
+                                if (t0 != 0) {
+                                    if (::nPacket::Write(*pPacket, in_CraftMainPawnID) == 0) {
+                                        b6_11 = 0;
+                                    } else {
+                                        u32 v3_10 = in_CraftSupportPawnIDList.::MtArray::mLength;
+                                        if (in_CraftSupportPawnIDList.::MtArray::mBufsiz < v3_10) {
+                                            b6_11 = 0;
+                                        } else {
+                                            int t2 = ::nPacket::Write(*pPacket, v3_10);
+                                            if (t2 > 0) {
+                                                if (v3_10 != 0) {
+                                                    for (unsigned int i3_9 = 0;;) {
+                                                        if (::nPacket::Write(*pPacket, static_cast<CDataCraftSupportPawnID*>(in_CraftSupportPawnIDList.::MtArray::mpArray[i3_9])->m_unPawnID) != 0) {
+                                                            [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                                        }
+                                                        if (v3_10 != (i3_9 + 1u)) {
+                                                            i3_9 = i3_9 + 1u;
+                                                        } else {
+                                                            break;
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                            if (t2 == 0) {
+                                                b6_11 = 0;
+                                            } else {
+                                                [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                                b6_11 = 1;
+                                            }
+                                        }
+                                    }
+                                } else {
+                                    b6_11 = 0;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return b6_11;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         const char* EquipItemUID() const;
@@ -9247,7 +11802,53 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_START_EQUIP_COLOR_CHANGE_REQ();
-        s32 WritePacket(CPacket* pPacket, const char* in_strEquipItemUID, u8 in_Color, const MtTypedArray<CDataCraftColorant>& in_CraftColorantList, u32 in_CraftMainPawnID, const MtTypedArray<CDataCraftSupportPawnID>& in_CraftSupportPawnIDList);
+        s32 WritePacket(CPacket* pPacket, const char* in_strEquipItemUID, u8 in_Color, const MtTypedArray<CDataCraftColorant>& in_CraftColorantList, u32 in_CraftMainPawnID, const MtTypedArray<CDataCraftSupportPawnID>& in_CraftSupportPawnIDList) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(350)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_strEquipItemUID) != 0) {
+                            if (::nPacket::Write(*pPacket, in_Color) != 0) {
+                                u32 t0 = in_CraftColorantList.mLength;
+                                if (t0 <= in_CraftColorantList.mBufsiz) {
+                                    s32 t1 = ::nPacket::Write(*pPacket, t0);
+                                    if (t1 > 0 && t0 != 0) {
+                                        for (u32 t2 = 0; t2 < t0; ++t2) {
+                                            CDataCraftColorant* t3 = static_cast<CDataCraftColorant*>(in_CraftColorantList.mpArray[t2]);
+                                            if (::nPacket::Write(*pPacket, t3->m_wstrItemUID) != 0) {
+                                                if (::nPacket::Write(*pPacket, t3->m_ucItemNum) != 0) {
+                                                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                                                }
+                                            }
+                                        }
+                                    }
+                                    if (t1 == 0) {
+                                        return 0;
+                                    }
+                                    if (::nPacket::Write(*pPacket, in_CraftMainPawnID) != 0) {
+                                        u32 t4 = in_CraftSupportPawnIDList.mLength;
+                                        if (t4 <= in_CraftSupportPawnIDList.mBufsiz) {
+                                            s32 t5 = ::nPacket::Write(*pPacket, t4);
+                                            if (t5 > 0 && t4 != 0) {
+                                                for (u32 t6 = 0; t6 < t4; ++t6) {
+                                                    if (::nPacket::Write(*pPacket, static_cast<CDataCraftSupportPawnID*>(in_CraftSupportPawnIDList.mpArray[t6])->m_unPawnID) != 0) {
+                                                        *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                                                    }
+                                                }
+                                            }
+                                            if (t5 != 0) {
+                                                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                                                return 1;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         const char* EquipItemUID() const;
@@ -9274,7 +11875,83 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_START_EQUIP_GRADE_UP_REQ();
-        s32 WritePacket(CPacket* pPacket, const char* in_strEquipItemUID, const MtTypedArray<CDataCraftMaterial>& in_CraftMaterialList, u32 in_CraftMainPawnID, const MtTypedArray<CDataCraftSupportPawnID>& in_CraftSupportPawnIDList);
+        s32 WritePacket(CPacket* pPacket, const char* in_strEquipItemUID, const MtTypedArray<CDataCraftMaterial>& in_CraftMaterialList, u32 in_CraftMainPawnID, const MtTypedArray<CDataCraftSupportPawnID>& in_CraftSupportPawnIDList) {
+            s32 b6_11;
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                b6_11 = 0;
+            } else {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(347)) == 0) {
+                    b6_11 = 0;
+                } else {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                        b6_11 = 0;
+                    } else {
+                        if (::nPacket::Write(*pPacket, in_strEquipItemUID) == 0) {
+                            b6_11 = 0;
+                        } else {
+                            u32 v0_11 = in_CraftMaterialList.::MtArray::mLength;
+                            if (in_CraftMaterialList.::MtArray::mBufsiz < v0_11) {
+                                b6_11 = 0;
+                            } else {
+                                int t0 = ::nPacket::Write(*pPacket, v0_11);
+                                if (t0 > 0) {
+                                    if (v0_11 != 0) {
+                                        for (unsigned int i0_9 = 0;;) {
+                                            MtObject* t1 = in_CraftMaterialList.::MtArray::mpArray[i0_9];
+                                            if (::nPacket::Write(*pPacket, static_cast<CDataCraftMaterial*>(t1)->m_wstrItemUID) != 0) {
+                                                if (::nPacket::Write(*pPacket, static_cast<CDataCraftMaterial*>(t1)->m_unItemNum) != 0) {
+                                                    [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                                }
+                                            }
+                                            if (v0_11 != (i0_9 + 1u)) {
+                                                i0_9 = i0_9 + 1u;
+                                            } else {
+                                                break;
+                                            }
+                                        }
+                                    }
+                                }
+                                if (t0 != 0) {
+                                    if (::nPacket::Write(*pPacket, in_CraftMainPawnID) == 0) {
+                                        b6_11 = 0;
+                                    } else {
+                                        u32 v3_10 = in_CraftSupportPawnIDList.::MtArray::mLength;
+                                        if (in_CraftSupportPawnIDList.::MtArray::mBufsiz < v3_10) {
+                                            b6_11 = 0;
+                                        } else {
+                                            int t2 = ::nPacket::Write(*pPacket, v3_10);
+                                            if (t2 > 0) {
+                                                if (v3_10 != 0) {
+                                                    for (unsigned int i3_9 = 0;;) {
+                                                        if (::nPacket::Write(*pPacket, static_cast<CDataCraftSupportPawnID*>(in_CraftSupportPawnIDList.::MtArray::mpArray[i3_9])->m_unPawnID) != 0) {
+                                                            [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                                        }
+                                                        if (v3_10 != (i3_9 + 1u)) {
+                                                            i3_9 = i3_9 + 1u;
+                                                        } else {
+                                                            break;
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                            if (t2 == 0) {
+                                                b6_11 = 0;
+                                            } else {
+                                                [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                                b6_11 = 1;
+                                            }
+                                        }
+                                    }
+                                } else {
+                                    b6_11 = 0;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return b6_11;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         const char* EquipItemUID() const;
@@ -9299,7 +11976,63 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_STAY_INN_REQ();
-        s32 WritePacket(CPacket* pPacket, u32 in_InnID, u32 in_Price, u32 in_HpMax, const MtTypedArray<CDataPawnHp>& in_PawnHpMaxList);
+        s32 WritePacket(CPacket* pPacket, u32 in_InnID, u32 in_Price, u32 in_HpMax, const MtTypedArray<CDataPawnHp>& in_PawnHpMaxList) {
+            s32 b3_11;
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                b3_11 = 0;
+            } else {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(231)) == 0) {
+                    b3_11 = 0;
+                } else {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                        b3_11 = 0;
+                    } else {
+                        if (::nPacket::Write(*pPacket, in_InnID) == 0) {
+                            b3_11 = 0;
+                        } else {
+                            if (::nPacket::Write(*pPacket, in_Price) == 0) {
+                                b3_11 = 0;
+                            } else {
+                                if (::nPacket::Write(*pPacket, in_HpMax) == 0) {
+                                    b3_11 = 0;
+                                } else {
+                                    u32 v0_11 = in_PawnHpMaxList.::MtArray::mLength;
+                                    if (in_PawnHpMaxList.::MtArray::mBufsiz < v0_11) {
+                                        b3_11 = 0;
+                                    } else {
+                                        int t0 = ::nPacket::Write(*pPacket, v0_11);
+                                        if (t0 > 0) {
+                                            if (v0_11 != 0) {
+                                                for (unsigned int i0_3 = 0;;) {
+                                                    MtObject* t1 = in_PawnHpMaxList.::MtArray::mpArray[i0_3];
+                                                    if (::nPacket::Write(*pPacket, static_cast<CDataPawnHp*>(t1)->m_unPawnId) != 0) {
+                                                        if (::nPacket::Write(*pPacket, static_cast<CDataPawnHp*>(t1)->m_unHp) != 0) {
+                                                            [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                                        }
+                                                    }
+                                                    if (v0_11 != (i0_3 + 1u)) {
+                                                        i0_3 = i0_3 + 1u;
+                                                    } else {
+                                                        break;
+                                                    }
+                                                }
+                                            }
+                                        }
+                                        if (t0 == 0) {
+                                            b3_11 = 0;
+                                        } else {
+                                            [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                            b3_11 = 1;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return b3_11;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u32 InnID() const;
@@ -9323,7 +12056,59 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_STAY_PENALTY_HEAL_INN_REQ();
-        s32 WritePacket(CPacket* pPacket, u32 in_Price, u32 in_HpMax, const MtTypedArray<CDataPawnHp>& in_PawnHpMaxList);
+        s32 WritePacket(CPacket* pPacket, u32 in_Price, u32 in_HpMax, const MtTypedArray<CDataPawnHp>& in_PawnHpMaxList) {
+            s32 b3_12;
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                b3_12 = 0;
+            } else {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(236)) == 0) {
+                    b3_12 = 0;
+                } else {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                        b3_12 = 0;
+                    } else {
+                        if (::nPacket::Write(*pPacket, in_Price) == 0) {
+                            b3_12 = 0;
+                        } else {
+                            if (::nPacket::Write(*pPacket, in_HpMax) == 0) {
+                                b3_12 = 0;
+                            } else {
+                                u32 v0_3 = in_PawnHpMaxList.::MtArray::mLength;
+                                if (in_PawnHpMaxList.::MtArray::mBufsiz < v0_3) {
+                                    b3_12 = 0;
+                                } else {
+                                    int t0 = ::nPacket::Write(*pPacket, v0_3);
+                                    if (t0 > 0) {
+                                        if (v0_3 != 0) {
+                                            for (unsigned int i0_11 = 0;;) {
+                                                MtObject* t1 = in_PawnHpMaxList.::MtArray::mpArray[i0_11];
+                                                if (::nPacket::Write(*pPacket, static_cast<CDataPawnHp*>(t1)->m_unPawnId) != 0) {
+                                                    if (::nPacket::Write(*pPacket, static_cast<CDataPawnHp*>(t1)->m_unHp) != 0) {
+                                                        [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                                    }
+                                                }
+                                                if (v0_3 != (i0_11 + 1u)) {
+                                                    i0_11 = i0_11 + 1u;
+                                                } else {
+                                                    break;
+                                                }
+                                            }
+                                        }
+                                    }
+                                    if (t0 == 0) {
+                                        b3_12 = 0;
+                                    } else {
+                                        [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                        b3_12 = 1;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return b3_12;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u32 Price() const;
@@ -9360,7 +12145,57 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_SUPPORT_POINT_USE_REQ();
-        s32 WritePacket(CPacket* pPacket, const MtTypedArray<CDataUseSupportPoint>& in_UsePointList);
+        s32 WritePacket(CPacket* pPacket, const MtTypedArray<CDataUseSupportPoint>& in_UsePointList) {
+            s32 b3_11;
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                b3_11 = 0;
+            } else {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(505)) == 0) {
+                    b3_11 = 0;
+                } else {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                        b3_11 = 0;
+                    } else {
+                        u32 v0_9 = in_UsePointList.::MtArray::mLength;
+                        if (in_UsePointList.::MtArray::mBufsiz < v0_9) {
+                            b3_11 = 0;
+                        } else {
+                            int t0 = ::nPacket::Write(*pPacket, v0_9);
+                            if (t0 > 0) {
+                                if (v0_9 != 0) {
+                                    for (unsigned int i0_10 = 0;;) {
+                                        MtObject* t1 = in_UsePointList.::MtArray::mpArray[i0_10];
+                                        if (::nPacket::Write(*pPacket, static_cast<CDataUseSupportPoint*>(t1)->m_ucStatusType) != 0) {
+                                            if (::nPacket::Write(*pPacket, static_cast<CDataUseSupportPoint*>(t1)->m_ucCharType) != 0) {
+                                                if (::nPacket::Write(*pPacket, static_cast<CDataUseSupportPoint*>(t1)->m_ucJobType) != 0) {
+                                                    if (::nPacket::Write(*pPacket, static_cast<CDataUseSupportPoint*>(t1)->m_unUsePoint) != 0) {
+                                                        if (::nPacket::Write(*pPacket, static_cast<CDataUseSupportPoint*>(t1)->m_unCharID) != 0) {
+                                                            [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                        if (v0_9 != (i0_10 + 1u)) {
+                                            i0_10 = i0_10 + 1u;
+                                        } else {
+                                            break;
+                                        }
+                                    }
+                                }
+                            }
+                            if (t0 == 0) {
+                                b3_11 = 0;
+                            } else {
+                                [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                b3_11 = 1;
+                            }
+                        }
+                    }
+                }
+            }
+            return b3_11;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         const MtTypedArray<CDataUseSupportPoint>& UsePointList() const;
@@ -9590,7 +12425,25 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_UPDATE_EQUIP_PRESET_REQ();
-        s32 WritePacket(CPacket* pPacket, u32 in_PresetNo, u32 in_PawnID, u32 in_Type, const char* in_strPresetName);
+        s32 WritePacket(CPacket* pPacket, u32 in_PresetNo, u32 in_PawnID, u32 in_Type, const char* in_strPresetName) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(320)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_PresetNo) != 0) {
+                            if (::nPacket::Write(*pPacket, in_PawnID) != 0) {
+                                if (::nPacket::Write(*pPacket, in_Type) != 0) {
+                                    if (::nPacket::Write(*pPacket, in_strPresetName) != 0) {
+                                        [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                        return 1;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u32 PresetNo() const;
@@ -9716,7 +12569,23 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_UPDATE_PAWN_EDIT_PARAM_REQ();
-        s32 WritePacket(CPacket* pPacket, u8 in_SlotNo, u8 in_UpdateType, const CEditInfo& in_EditInfo);
+        s32 WritePacket(CPacket* pPacket, u8 in_SlotNo, u8 in_UpdateType, const CEditInfo& in_EditInfo) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(481)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_SlotNo) != 0) {
+                            if (::nPacket::Write(*pPacket, in_UpdateType) != 0) {
+                                if (::nPacket::Write(*pPacket, in_EditInfo) != 0) {
+                                    [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                    return 1;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u8 SlotNo() const;
@@ -9738,7 +12607,55 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_UPDATE_PAWN_REACTION_LIST_REQ();
-        s32 WritePacket(CPacket* pPacket, u32 in_PawnID, const MtTypedArray<CDataPawnReaction>& in_PawnReactionList);
+        s32 WritePacket(CPacket* pPacket, u32 in_PawnID, const MtTypedArray<CDataPawnReaction>& in_PawnReactionList) {
+            s32 b3_11;
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                b3_11 = 0;
+            } else {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(68)) == 0) {
+                    b3_11 = 0;
+                } else {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) == 0) {
+                        b3_11 = 0;
+                    } else {
+                        if (::nPacket::Write(*pPacket, in_PawnID) == 0) {
+                            b3_11 = 0;
+                        } else {
+                            u32 v0_9 = in_PawnReactionList.::MtArray::mLength;
+                            if (in_PawnReactionList.::MtArray::mBufsiz < v0_9) {
+                                b3_11 = 0;
+                            } else {
+                                int t0 = ::nPacket::Write(*pPacket, v0_9);
+                                if (t0 > 0) {
+                                    if (v0_9 != 0) {
+                                        for (unsigned int i0_10 = 0;;) {
+                                            MtObject* t1 = in_PawnReactionList.::MtArray::mpArray[i0_10];
+                                            if (::nPacket::Write(*pPacket, static_cast<CDataPawnReaction*>(t1)->m_ucReactionType) != 0) {
+                                                if (::nPacket::Write(*pPacket, static_cast<CDataPawnReaction*>(t1)->m_unMotionNo) != 0) {
+                                                    [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                                }
+                                            }
+                                            if (v0_9 != (i0_10 + 1u)) {
+                                                i0_10 = i0_10 + 1u;
+                                            } else {
+                                                break;
+                                            }
+                                        }
+                                    }
+                                }
+                                if (t0 == 0) {
+                                    b3_11 = 0;
+                                } else {
+                                    [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                    b3_11 = 1;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return b3_11;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u32 PawnID() const;
@@ -9861,7 +12778,23 @@ namespace nUserSession {
     {
     public:
         CPacket_C2S_WARP_REQ();
-        s32 WritePacket(CPacket* pPacket, u32 in_CurrentPointID, u32 in_DestPointID, u32 in_Price);
+        s32 WritePacket(CPacket* pPacket, u32 in_CurrentPointID, u32 in_DestPointID, u32 in_Price) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, static_cast<u16>(162)) != 0) {
+                    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                        if (::nPacket::Write(*pPacket, in_CurrentPointID) != 0) {
+                            if (::nPacket::Write(*pPacket, in_DestPointID) != 0) {
+                                if (::nPacket::Write(*pPacket, in_Price) != 0) {
+                                    [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(::__builtin_bswap16(static_cast<unsigned short>(pPacket->::CPacketBase::m_pWriter - pPacket->::CPacketBase::m_pReader)), &(*pPacket->::CPacketBase::m_pReader));
+                                    return 1;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return 0;
+        }
         s32 ReadPacket(CPacket*);
         u16 Error() const;
         u32 CurrentPointID() const;
@@ -10746,11 +13679,28 @@ inline nUserSession::CPacket_C2S_JOIN_PARTY_RENTED_PAWN_REQ::CPacket_C2S_JOIN_PA
 inline nUserSession::CPacket_C2S_LEARN_NORMAL_SKILL_REQ::CPacket_C2S_LEARN_NORMAL_SKILL_REQ() {
 }
 
+inline nUserSession::CPacket_C2S_LEARN_PAWN_ABILITY_REQ::CPacket_C2S_LEARN_PAWN_ABILITY_REQ() {
+    this->m_usError = 0;
+    this->m_ucAbilityLv = 0;
+    this->m_bIsReceived = false;
+    this->m_unPawnID = 0;
+    this->m_unAbilityID = 0;
+}
+
 inline nUserSession::CPacket_C2S_LEARN_PAWN_NORMAL_SKILL_REQ::CPacket_C2S_LEARN_PAWN_NORMAL_SKILL_REQ() {
     this->m_usError = 0;
     this->m_unPawnID = 0;
     this->m_ucJob = 0;
     this->m_unSkillNo = 0;
+    this->m_bIsReceived = false;
+}
+
+inline nUserSession::CPacket_C2S_LEARN_PAWN_SKILL_REQ::CPacket_C2S_LEARN_PAWN_SKILL_REQ() {
+    this->m_usError = 0;
+    this->m_unPawnID = 0;
+    this->m_ucJob = 0;
+    this->m_unSkillID = 0;
+    this->m_ucSkillLv = 0;
     this->m_bIsReceived = false;
 }
 
@@ -11008,6 +13958,15 @@ inline nUserSession::CPacket_C2S_REMOVE_FRIEND_REQ::CPacket_C2S_REMOVE_FRIEND_RE
 }
 
 inline nUserSession::CPacket_C2S_RENTAL_PAWN_LOST_REQ::CPacket_C2S_RENTAL_PAWN_LOST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_RENT_REGISTERED_PAWN_REQ::CPacket_C2S_RENT_REGISTERED_PAWN_REQ() {
+    this->m_usError = 0;
+    this->m_ucSlotNo = 0;
+    this->m_bIsReceived = false;
+    this->m_nRequestPawnId = 0;
+    this->m_ullUpdated = 0;
+    this->m_unRentalCost = 0;
 }
 
 inline nUserSession::CPacket_C2S_REPORT_JOB_ORDER_PROGRESS_REQ::CPacket_C2S_REPORT_JOB_ORDER_PROGRESS_REQ() {
@@ -11290,6 +14249,9 @@ inline s32 nUserSession::CPacket_C2S_AREA_RANK_UP_REQ::WritePacket(CPacket* pPac
     return 0;
 }
 
+inline nUserSession::CPacket_C2S_AREA_WARP_REQ::CPacket_C2S_AREA_WARP_REQ() : m_usError(0), m_unCurrentAreaID(0), m_unWarpPointID(0), m_unPrice(0), m_bIsReceived(false) {
+}
+
 inline s32 nUserSession::CPacket_C2S_BAZAAR_CANCEL_REQ::WritePacket(CPacket* pPacket, u64 in_BazaarId) {
     if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
         if (::nPacket::Write(*pPacket, static_cast<u16>(435)) != 0) {
@@ -11302,6 +14264,9 @@ inline s32 nUserSession::CPacket_C2S_BAZAAR_CANCEL_REQ::WritePacket(CPacket* pPa
         }
     }
     return 0;
+}
+
+inline nUserSession::CPacket_C2S_BAZAAR_EXHIBIT_REQ::CPacket_C2S_BAZAAR_EXHIBIT_REQ() : m_usError(0), m_ucStorageType(0), m_unNum(0), m_unPrice(0), m_ucFlag(0), m_bIsReceived(false) {
 }
 
 inline s32 nUserSession::CPacket_C2S_BAZAAR_GET_CHARACTER_LIST_REQ::WritePacket(CPacket* pPacket) {
@@ -11356,6 +14321,9 @@ inline s32 nUserSession::CPacket_C2S_BAZAAR_GET_ITEM_INFO_REQ::WritePacket(CPack
     return 0;
 }
 
+inline nUserSession::CPacket_C2S_BAZAAR_GET_ITEM_LIST_REQ::CPacket_C2S_BAZAAR_GET_ITEM_LIST_REQ() : m_usError(0), m_bIsReceived(false) {
+}
+
 inline s32 nUserSession::CPacket_C2S_BAZAAR_GET_ITEM_PRICE_LIMIT_REQ::WritePacket(CPacket* pPacket, u32 in_ItemId) {
     if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
         if (::nPacket::Write(*pPacket, static_cast<u16>(438)) != 0) {
@@ -11368,6 +14336,9 @@ inline s32 nUserSession::CPacket_C2S_BAZAAR_GET_ITEM_PRICE_LIMIT_REQ::WritePacke
         }
     }
     return 0;
+}
+
+inline nUserSession::CPacket_C2S_BAZAAR_PROCEEDS_REQ::CPacket_C2S_BAZAAR_PROCEEDS_REQ() : m_usError(0), m_ullBazaarId(0), m_unItemId(0), m_usSequence(0), m_bIsReceived(false) {
 }
 
 inline s32 nUserSession::CPacket_C2S_BAZAAR_RECEIVE_PROCEEDS_REQ::WritePacket(CPacket* pPacket) {
@@ -11396,6 +14367,9 @@ inline s32 nUserSession::CPacket_C2S_BAZAAR_RE_EXHIBIT_REQ::WritePacket(CPacket*
         }
     }
     return 0;
+}
+
+inline nUserSession::CPacket_C2S_BOX_GACHA_BUY_REQ::CPacket_C2S_BOX_GACHA_BUY_REQ() : m_usError(0), m_unId(0), m_unDrawId(0), m_unSettlementId(0), m_unPrice(0), m_bIsReceived(false) {
 }
 
 inline s32 nUserSession::CPacket_C2S_BOX_GACHA_DRAW_INFO_REQ::WritePacket(CPacket* pPacket, u32 in_Id) {
@@ -11576,6 +14550,9 @@ inline s32 nUserSession::CPacket_C2S_CHANGE_JOB_REQ::WritePacket(CPacket* pPacke
         }
     }
     return 0;
+}
+
+inline nUserSession::CPacket_C2S_CHANGE_PAWN_EQUIP_JOB_ITEM_REQ::CPacket_C2S_CHANGE_PAWN_EQUIP_JOB_ITEM_REQ() : m_usError(0), m_unPawnID(0), m_bIsReceived(false) {
 }
 
 inline nUserSession::CPacket_C2S_CHANGE_PAWN_EQUIP_REQ::CPacket_C2S_CHANGE_PAWN_EQUIP_REQ() {
@@ -12264,6 +15241,9 @@ inline s32 nUserSession::CPacket_C2S_CLAN_UPDATE_REQ::WritePacket(CPacket* pPack
     return 0;
 }
 
+inline nUserSession::CPacket_C2S_CLIENT_CHALLENGE_REQ::CPacket_C2S_CLIENT_CHALLENGE_REQ() : m_usError(0), m_ucCommonKeySrcSize(0), m_ucCommonKeyEnc(), m_ucPasswordSrcSize(0), m_ucPasswordEncSize(0), m_ucPasswordEnc(), m_bIsReceived(false) {
+}
+
 inline s32 nUserSession::CPacket_C2S_COG_GET_ID_REQ::WritePacket(CPacket* pPacket) {
     if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
         if (::nPacket::Write(*pPacket, static_cast<u16>(287)) != 0) {
@@ -12320,6 +15300,12 @@ inline s32 nUserSession::CPacket_C2S_CONSUME_STORAGE_ITEM_REQ::WritePacket(CPack
         }
     }
     return 0;
+}
+
+inline nUserSession::CPacket_C2S_CRAFT_SKILL_ANALYZE_REQ::CPacket_C2S_CRAFT_SKILL_ANALYZE_REQ() : m_usError(0), m_ucCraftType(0), m_unRecipeId(0), m_unItemId(0), m_unPawnId(0), m_unCreateCount(0), m_bIsReceived(false) {
+}
+
+inline nUserSession::CPacket_C2S_CRAFT_TIME_SAVE_REQ::CPacket_C2S_CRAFT_TIME_SAVE_REQ() : m_usError(0), m_unPawnID(0), m_ucID(0), m_ucNum(0), m_bIsInit(false), m_bIsReceived(false) {
 }
 
 inline nUserSession::CPacket_C2S_CREATE_MYPAWN_REQ::CPacket_C2S_CREATE_MYPAWN_REQ() : m_usError(0), m_ucSlotNo(0), m_bIsReceived(false) {
@@ -12379,6 +15365,9 @@ inline s32 nUserSession::CPacket_C2S_DEBUG_MAIN_QUEST_JUMP_REQ::WritePacket(CPac
         }
     }
     return 0;
+}
+
+inline nUserSession::CPacket_C2S_DEBUG_QUEST_FORCE_PROGRESS_REQ::CPacket_C2S_DEBUG_QUEST_FORCE_PROGRESS_REQ() : m_usError(0), m_unProgressCharacterId(0), m_unQuestScheduleId(0), m_usProcessNo(0), m_bIsReceived(false) {
 }
 
 inline s32 nUserSession::CPacket_C2S_DEBUG_QUEST_RESET_ALL_REQ::WritePacket(CPacket* pPacket, u8 in_QuestType) {
@@ -12469,6 +15458,9 @@ inline s32 nUserSession::CPacket_C2S_DELETE_MYPAWN_REQ::WritePacket(CPacket* pPa
     return 0;
 }
 
+inline nUserSession::CPacket_C2S_DELIVER_ITEM_REQ::CPacket_C2S_DELIVER_ITEM_REQ() : m_usError(0), m_unQuestScheduleId(0), m_usProcessNo(0), m_bIsReceived(false) {
+}
+
 inline s32 nUserSession::CPacket_C2S_DLC_GET_BOUGHT_REQ::WritePacket(CPacket* pPacket) {
     if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
         if (::nPacket::Write(*pPacket, static_cast<u16>(495)) != 0) {
@@ -12529,6 +15521,15 @@ inline s32 nUserSession::CPacket_C2S_END_RETURN_PREPARE_NOTICE::WritePacket(CPac
         }
     }
     return 0;
+}
+
+inline nUserSession::CPacket_C2S_ENEMY_KILL_REQ::CPacket_C2S_ENEMY_KILL_REQ() : m_usError(0), m_unSetId(0), m_unInnerId(0), m_dDropPosX(0.0), m_fDropPosY(0.0f), m_dDropPosZ(0.0), m_bIsNoBattleReword(false), m_unRegionFlag(0), m_bIsReceived(false) {
+}
+
+inline nUserSession::CPacket_C2S_ENTRY_BOARD_ITEM_CREATE_REQ::CPacket_C2S_ENTRY_BOARD_ITEM_CREATE_REQ() : m_usError(0), m_ullBoardID(0), m_bIsReceived(false) {
+}
+
+inline nUserSession::CPacket_C2S_ENTRY_BOARD_ITEM_ENTRY_REQ::CPacket_C2S_ENTRY_BOARD_ITEM_ENTRY_REQ() : m_usError(0), m_ullBoardID(0), m_unEntryID(0), m_bIsReceived(false) {
 }
 
 inline s32 nUserSession::CPacket_C2S_ENTRY_BOARD_ITEM_EXTEND_TIMEOUT_REQ::WritePacket(CPacket* pPacket) {
@@ -12605,6 +15606,9 @@ inline s32 nUserSession::CPacket_C2S_ENTRY_BOARD_ITEM_INFO_REQ::WritePacket(CPac
     return 0;
 }
 
+inline nUserSession::CPacket_C2S_ENTRY_BOARD_ITEM_INVITE_REQ::CPacket_C2S_ENTRY_BOARD_ITEM_INVITE_REQ() : m_usError(0), m_bIsReceived(false) {
+}
+
 inline s32 nUserSession::CPacket_C2S_ENTRY_BOARD_ITEM_LEAVE_REQ::WritePacket(CPacket* pPacket) {
     if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
         if (::nPacket::Write(*pPacket, static_cast<u16>(409)) != 0) {
@@ -12617,6 +15621,9 @@ inline s32 nUserSession::CPacket_C2S_ENTRY_BOARD_ITEM_LEAVE_REQ::WritePacket(CPa
     return 0;
 }
 
+inline nUserSession::CPacket_C2S_ENTRY_BOARD_ITEM_LIST_REQ::CPacket_C2S_ENTRY_BOARD_ITEM_LIST_REQ() : m_usError(0), m_ullID(0), m_unOffset(0), m_unNum(0), m_bIsReceived(false) {
+}
+
 inline s32 nUserSession::CPacket_C2S_ENTRY_BOARD_ITEM_READY_REQ::WritePacket(CPacket* pPacket) {
     if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
         if (::nPacket::Write(*pPacket, static_cast<u16>(410)) != 0) {
@@ -12627,6 +15634,9 @@ inline s32 nUserSession::CPacket_C2S_ENTRY_BOARD_ITEM_READY_REQ::WritePacket(CPa
         }
     }
     return 0;
+}
+
+inline nUserSession::CPacket_C2S_ENTRY_BOARD_ITEM_RECREATE_REQ::CPacket_C2S_ENTRY_BOARD_ITEM_RECREATE_REQ() : m_usError(0), m_ullBoardID(0), m_bIsReceived(false) {
 }
 
 inline nUserSession::CPacket_C2S_EVENT_CODE_INPUT_REQ::CPacket_C2S_EVENT_CODE_INPUT_REQ() {
@@ -12719,6 +15729,9 @@ inline s32 nUserSession::CPacket_C2S_FURNITURE_LIST_GET_REQ::WritePacket(CPacket
         }
     }
     return 0;
+}
+
+inline nUserSession::CPacket_C2S_GACHA_BUY_REQ::CPacket_C2S_GACHA_BUY_REQ() : m_usError(0), m_unId(0), m_unDrawGroupId(0), m_unSettlementId(0), m_unPrice(0), m_bIsReceived(false) {
 }
 
 inline s32 nUserSession::CPacket_C2S_GACHA_LIST_REQ::WritePacket(CPacket* pPacket) {
@@ -12877,6 +15890,9 @@ inline s32 nUserSession::CPacket_C2S_GET_AREA_SUPPLY_INFO_REQ::WritePacket(CPack
     return 0;
 }
 
+inline nUserSession::CPacket_C2S_GET_AREA_SUPPLY_REQ::CPacket_C2S_GET_AREA_SUPPLY_REQ() : m_usError(0), m_unAreaID(0), m_ucStorageType(0), m_bIsReceived(false) {
+}
+
 inline s32 nUserSession::CPacket_C2S_GET_AREA_WARP_POINT_LIST_REQ::WritePacket(CPacket* pPacket, u32 in_CurrentAreaID) {
     if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
         if (::nPacket::Write(*pPacket, static_cast<u16>(167)) != 0) {
@@ -12913,6 +15929,10 @@ inline s32 nUserSession::CPacket_C2S_GET_BLACK_LIST_REQ::WritePacket(CPacket* pP
         }
     }
     return 0;
+}
+
+inline nUserSession::CPacket_C2S_GET_CAPLINK_ACHIEVE_REWARD_REQ::CPacket_C2S_GET_CAPLINK_ACHIEVE_REWARD_REQ() : m_usError(0), m_bIsReceived(false) {
+    // unproven
 }
 
 inline s32 nUserSession::CPacket_C2S_GET_CAP_REQ::WritePacket(CPacket* pPacket) {
@@ -12985,6 +16005,9 @@ inline s32 nUserSession::CPacket_C2S_GET_CHEAT_INFO_RES::WritePacket(CPacket* pP
     return 0;
 }
 
+inline nUserSession::CPacket_C2S_GET_CRAFT_GRADEUP_RECIPE_REQ::CPacket_C2S_GET_CRAFT_GRADEUP_RECIPE_REQ() : m_usError(0), m_ucCategory(0), m_unOffset(0), m_nNum(0), m_bIsReceived(false) {
+}
+
 inline s32 nUserSession::CPacket_C2S_GET_CRAFT_IR_COLLECTION_VALUE_LIST_REQ::WritePacket(CPacket* pPacket) {
     if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
         if (::nPacket::Write(*pPacket, static_cast<u16>(518)) != 0) {
@@ -13035,6 +16058,17 @@ inline s32 nUserSession::CPacket_C2S_GET_CRAFT_PROGRESS_LIST_REQ::WritePacket(CP
         }
     }
     return 0;
+}
+
+inline nUserSession::CPacket_C2S_GET_CRAFT_RECIPE_DESIGNATE_REQ::CPacket_C2S_GET_CRAFT_RECIPE_DESIGNATE_REQ() : m_usError(0), m_ucCategory(0), m_bIsReceived(false) {
+}
+
+inline nUserSession::CPacket_C2S_GET_CRAFT_RECIPE_REQ::CPacket_C2S_GET_CRAFT_RECIPE_REQ() {
+    m_usError = 0;
+    m_ucCategory = 0;
+    m_unOffset = 0;
+    m_nNum = 0;
+    m_bIsReceived = false;
 }
 
 inline s32 nUserSession::CPacket_C2S_GET_CRAFT_SETTING_REQ::WritePacket(CPacket* pPacket) {
@@ -13181,6 +16215,10 @@ inline s32 nUserSession::CPacket_C2S_GET_DISPEL_ITEM_SETTING_REQ::WritePacket(CP
     return 0;
 }
 
+inline nUserSession::CPacket_C2S_GET_DROP_ITEM_REQ::CPacket_C2S_GET_DROP_ITEM_REQ() : m_usError(0), m_unId(0), m_bIsReceived(false) {
+    // unproven
+}
+
 inline s32 nUserSession::CPacket_C2S_GET_END_CONTENTS_GROUP_REQ::WritePacket(CPacket* pPacket, u32 in_GroupID) {
     if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
         if (::nPacket::Write(*pPacket, static_cast<u16>(89)) != 0) {
@@ -13193,6 +16231,9 @@ inline s32 nUserSession::CPacket_C2S_GET_END_CONTENTS_GROUP_REQ::WritePacket(CPa
         }
     }
     return 0;
+}
+
+inline nUserSession::CPacket_C2S_GET_ENEMY_SET_LIST_REQ::CPacket_C2S_GET_ENEMY_SET_LIST_REQ() : m_usError(0), m_ucSubGroupId(0), m_bIsReceived(false) {
 }
 
 inline s32 nUserSession::CPacket_C2S_GET_EQUIP_PRESET_LIST_REQ::WritePacket(CPacket* pPacket) {
@@ -13269,6 +16310,13 @@ inline s32 nUserSession::CPacket_C2S_GET_GAME_SETTING_REQ::WritePacket(CPacket* 
     return 0;
 }
 
+inline nUserSession::CPacket_C2S_GET_GATHERING_ITEM_LIST_REQ::CPacket_C2S_GET_GATHERING_ITEM_LIST_REQ() : m_usError(0), m_unPosId(0), m_bIsReceived(false) {
+}
+
+inline nUserSession::CPacket_C2S_GET_GATHERING_ITEM_REQ::CPacket_C2S_GET_GATHERING_ITEM_REQ() : m_usError(0), m_unPosId(0), m_bIsReceived(false) {
+    // unproven
+}
+
 inline s32 nUserSession::CPacket_C2S_GET_GP_DETAIL_REQ::WritePacket(CPacket* pPacket, b8 in_IsAll) {
     if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
         if (::nPacket::Write(*pPacket, static_cast<u16>(282)) != 0) {
@@ -13305,6 +16353,15 @@ inline s32 nUserSession::CPacket_C2S_GET_GP_REQ::WritePacket(CPacket* pPacket) {
         }
     }
     return 0;
+}
+
+inline nUserSession::CPacket_C2S_GET_ITEM_SET_LIST_REQ::CPacket_C2S_GET_ITEM_SET_LIST_REQ() : m_usError(0), m_bIsReceived(false) {
+}
+
+inline nUserSession::CPacket_C2S_GET_ITEM_SORTDATA_BIN_REQ::CPacket_C2S_GET_ITEM_SORTDATA_BIN_REQ() : m_usError(0), m_bIsReceived(false) {
+}
+
+inline nUserSession::CPacket_C2S_GET_ITEM_STORAGE_INFO_REQ::CPacket_C2S_GET_ITEM_STORAGE_INFO_REQ() : m_usError(0), m_bIsReceived(false) {
 }
 
 inline s32 nUserSession::CPacket_C2S_GET_JOB_CHANGE_LIST_REQ::WritePacket(CPacket* pPacket) {
@@ -13533,6 +16590,9 @@ inline s32 nUserSession::CPacket_C2S_GET_NORA_PAWN_LIST_REQ::WritePacket(CPacket
     return 0;
 }
 
+inline nUserSession::CPacket_C2S_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_ITEM_REQ::CPacket_C2S_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_ITEM_REQ() : m_usError(0), m_unListNo(0), m_bIsReceived(false) {
+}
+
 inline s32 nUserSession::CPacket_C2S_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_LIST_REQ::WritePacket(CPacket* pPacket) {
     if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
         if (::nPacket::Write(*pPacket, static_cast<u16>(325)) != 0) {
@@ -13579,6 +16639,9 @@ inline s32 nUserSession::CPacket_C2S_GET_ORB_GAIN_EXTEND_PARAM_REQ::WritePacket(
         }
     }
     return 0;
+}
+
+inline nUserSession::CPacket_C2S_GET_PARTY_PAWN_DATA_REQ::CPacket_C2S_GET_PARTY_PAWN_DATA_REQ() : m_usError(0), m_unCharacterId(0), m_unPawnId(0), m_bIsPawnProfile(false), m_bIsReceived(false) {
 }
 
 inline s32 nUserSession::CPacket_C2S_GET_PARTY_QUEST_PROGRESS_INFO_REQ::WritePacket(CPacket* pPacket) {
@@ -13913,6 +16976,9 @@ inline s32 nUserSession::CPacket_C2S_GET_REGISTERED_PAWN_DATA_REQ::WritePacket(C
     return 0;
 }
 
+inline nUserSession::CPacket_C2S_GET_REGISTERED_PAWN_LIST_BY_CHARACTER_REQ::CPacket_C2S_GET_REGISTERED_PAWN_LIST_BY_CHARACTER_REQ() : m_usError(0), m_bIsReceived(false) {
+}
+
 inline nUserSession::CPacket_C2S_GET_REGISTERED_PAWN_LIST_REQ::CPacket_C2S_GET_REGISTERED_PAWN_LIST_REQ() {
     // unproven
 }
@@ -14029,6 +17095,9 @@ inline s32 nUserSession::CPacket_C2S_GET_REVIVE_CHARGEABLE_TIME_REQ::WritePacket
         }
     }
     return 0;
+}
+
+inline nUserSession::CPacket_C2S_GET_REWARD_BOX_ITEM_REQ::CPacket_C2S_GET_REWARD_BOX_ITEM_REQ() : m_usError(0), m_unListNo(0), m_bIsReceived(false) {
 }
 
 inline s32 nUserSession::CPacket_C2S_GET_REWARD_BOX_LIST_REQ::WritePacket(CPacket* pPacket) {
@@ -14203,6 +17272,9 @@ inline s32 nUserSession::CPacket_C2S_GET_STAY_PRICE_REQ::WritePacket(CPacket* pP
         }
     }
     return 0;
+}
+
+inline nUserSession::CPacket_C2S_GET_STORAGE_ITEM_LIST_REQ::CPacket_C2S_GET_STORAGE_ITEM_LIST_REQ() : m_usError(0), m_bIsReceived(false) {
 }
 
 inline s32 nUserSession::CPacket_C2S_GET_TIME_LIMITED_QUEST_LIST_REQ::WritePacket(CPacket* pPacket) {
@@ -14497,6 +17569,9 @@ inline s32 nUserSession::CPacket_C2S_HP_RECOVERY_COMPLETE_NOTICE::WritePacket(CP
     return 0;
 }
 
+inline nUserSession::CPacket_C2S_JOB_VALUE_SHOP_BUY_ITEM_REQ::CPacket_C2S_JOB_VALUE_SHOP_BUY_ITEM_REQ() : m_usError(0), m_ucJobId(0), m_ucJobValueType(0), m_unLineupId(0), m_ucNum(0), m_ucStorageType(0), m_unPrice(0), m_bIsReceived(false) {
+}
+
 inline s32 nUserSession::CPacket_C2S_JOB_VALUE_SHOP_GET_LINEUP_REQ::WritePacket(CPacket* pPacket, u8 in_JobId, u8 in_JobValueType) {
     if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
         if (::nPacket::Write(*pPacket, static_cast<u16>(567)) != 0) {
@@ -14541,6 +17616,12 @@ inline s32 nUserSession::CPacket_C2S_JOIN_PARTY_RENTED_PAWN_REQ::WritePacket(CPa
     return 0;
 }
 
+inline nUserSession::CPacket_C2S_LEADER_QUEST_PROGRESS_REQUEST_REQ::CPacket_C2S_LEADER_QUEST_PROGRESS_REQUEST_REQ() : m_usError(0), m_unKeyId(0), m_unQuestScheduleId(0), m_usProcessNo(0), m_usSequenceNo(0), m_usBlockNo(0), m_bIsReceived(false) {
+}
+
+inline nUserSession::CPacket_C2S_LEARN_ABILITY_REQ::CPacket_C2S_LEARN_ABILITY_REQ() : m_usError(0), m_ucJob(0), m_unAbilityID(0), m_ucAbilityLv(0), m_bIsReceived(false) {
+}
+
 inline s32 nUserSession::CPacket_C2S_LEARN_NORMAL_SKILL_REQ::WritePacket(CPacket* pPacket, u8 in_Job, u32 in_SkillNo) {
     if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
         if (::nPacket::Write(*pPacket, static_cast<u16>(190)) != 0) {
@@ -14555,6 +17636,14 @@ inline s32 nUserSession::CPacket_C2S_LEARN_NORMAL_SKILL_REQ::WritePacket(CPacket
         }
     }
     return 0;
+}
+
+inline nUserSession::CPacket_C2S_LEARN_SKILL_REQ::CPacket_C2S_LEARN_SKILL_REQ() {
+    m_usError = 0;
+    m_ucJob = 0;
+    m_unSkillID = 0;
+    m_ucSkillLv = 0;
+    m_bIsReceived = false;
 }
 
 inline s32 nUserSession::CPacket_C2S_LIGHT_QUEST_GP_COMPLETE_REQ::WritePacket(CPacket* pPacket, u32 in_BaseID) {
@@ -14583,6 +17672,9 @@ inline s32 nUserSession::CPacket_C2S_LOADING_GET_INFO_REQ::WritePacket(CPacket* 
     return 0;
 }
 
+inline nUserSession::CPacket_C2S_LOBBY_CHAT_MSG_REQ::CPacket_C2S_LOBBY_CHAT_MSG_REQ() : m_usError(0), m_ucType(0), m_unTargetID(0), m_bIsReceived(false) {
+}
+
 inline s32 nUserSession::CPacket_C2S_LOBBY_JOIN_REQ::WritePacket(CPacket* pPacket, u32 in_CharacterID, u32 in_UserListMaxNum) {
     if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
         if (::nPacket::Write(*pPacket, static_cast<u16>(13)) != 0) {
@@ -14609,6 +17701,9 @@ inline s32 nUserSession::CPacket_C2S_LOBBY_LEAVE_REQ::WritePacket(CPacket* pPack
         }
     }
     return 0;
+}
+
+inline nUserSession::CPacket_C2S_LOGIN_REQ::CPacket_C2S_LOGIN_REQ() : m_usError(0), m_ucPlatform(0), m_unClientVersion(0), m_bIsReceived(false) {
 }
 
 inline s32 nUserSession::CPacket_C2S_LOGOUT_REQ::WritePacket(CPacket* pPacket) {
@@ -14663,6 +17758,14 @@ inline s32 nUserSession::CPacket_C2S_LOST_PAWN_REVIVE_REQ::WritePacket(CPacket* 
         }
     }
     return 0;
+}
+
+inline nUserSession::CPacket_C2S_LOST_PAWN_WALLET_REVIVE_REQ::CPacket_C2S_LOST_PAWN_WALLET_REVIVE_REQ() {
+    m_usError = 0;
+    m_unPawnId = 0;
+    m_ucType = 0;
+    m_unReviveCost = 0;
+    m_bIsReceived = false;
 }
 
 inline s32 nUserSession::CPacket_C2S_MAIL_DELETE_REQ::WritePacket(CPacket* pPacket, u64 in_Id) {
@@ -14733,6 +17836,9 @@ inline s32 nUserSession::CPacket_C2S_MAIL_GET_TEXT_REQ::WritePacket(CPacket* pPa
     return 0;
 }
 
+inline nUserSession::CPacket_C2S_MAIL_SEND_REQ::CPacket_C2S_MAIL_SEND_REQ() : m_usError(0), m_bIsReceived(false) {
+}
+
 inline nUserSession::CPacket_C2S_MASTER_THROW_REQ::CPacket_C2S_MASTER_THROW_REQ() {
     // unproven
 }
@@ -14749,6 +17855,12 @@ inline s32 nUserSession::CPacket_C2S_MASTER_THROW_REQ::WritePacket(CPacket* pPac
         }
     }
     return 0;
+}
+
+inline nUserSession::CPacket_C2S_MOVE_IN_SERVER_REQ::CPacket_C2S_MOVE_IN_SERVER_REQ() : m_usError(0), m_ucPlatform(0), m_unClientVersion(0), m_bIsReceived(false) {
+}
+
+inline nUserSession::CPacket_C2S_MOVE_ITEM_REQ::CPacket_C2S_MOVE_ITEM_REQ() : m_usError(0), m_ucSourceGameStorageType(0), m_bIsReceived(false) {
 }
 
 inline s32 nUserSession::CPacket_C2S_MOVE_OUT_SERVER_REQ::WritePacket(CPacket* pPacket) {
@@ -14919,6 +18031,9 @@ inline s32 nUserSession::CPacket_C2S_PARTY_INVITE_REFUSE_REQ::WritePacket(CPacke
     return 0;
 }
 
+inline nUserSession::CPacket_C2S_PARTY_INVITE_REQ::CPacket_C2S_PARTY_INVITE_REQ() : m_usError(0), m_usServerId(0), m_unPartyId(0), m_unSequence(0), m_ucPartyJoinNum(0), m_bIsReceived(false) {
+}
+
 inline s32 nUserSession::CPacket_C2S_PARTY_JOIN_REQ::WritePacket(CPacket* pPacket, u32 in_PartyId) {
     if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
         if (::nPacket::Write(*pPacket, static_cast<u16>(29)) != 0) {
@@ -14973,6 +18088,9 @@ inline s32 nUserSession::CPacket_C2S_PARTY_MEMBER_SET_VALUE_REQ::WritePacket(CPa
         }
     }
     return 0;
+}
+
+inline nUserSession::CPacket_C2S_PARTY_SEARCH_REQ::CPacket_C2S_PARTY_SEARCH_REQ() : m_usError(0), m_bIsReceived(false) {
 }
 
 inline s32 nUserSession::CPacket_C2S_PARTY_WARP_REQ::WritePacket(CPacket* pPacket) {
@@ -15093,6 +18211,9 @@ inline s32 nUserSession::CPacket_C2S_PAWN_EXPEDITION_GET_REWARD_DROP_ITEM_LIST_R
         }
     }
     return 0;
+}
+
+inline nUserSession::CPacket_C2S_PAWN_EXPEDITION_GET_REWARD_DROP_ITEM_REQ::CPacket_C2S_PAWN_EXPEDITION_GET_REWARD_DROP_ITEM_REQ() : m_usError(0), m_unPawnRewardBoxId(0), m_bIsReceived(false) {
 }
 
 inline s32 nUserSession::CPacket_C2S_PAWN_EXPEDITION_GET_REWARD_DROP_REQ::WritePacket(CPacket* pPacket) {
@@ -15367,6 +18488,9 @@ inline s32 nUserSession::CPacket_C2S_PLAY_START_TIMER_REQ::WritePacket(CPacket* 
     return 0;
 }
 
+inline nUserSession::CPacket_C2S_PL_TOUCH_OM_NOTICE::CPacket_C2S_PL_TOUCH_OM_NOTICE() : m_usError(0), m_unPosId(0), m_bIsReceived(false) {
+}
+
 inline nUserSession::CPacket_C2S_PRESENT_FOR_PARTNER_PAWN_REQ::CPacket_C2S_PRESENT_FOR_PARTNER_PAWN_REQ() {
     // unproven
 }
@@ -15453,6 +18577,9 @@ inline s32 nUserSession::CPacket_C2S_QUEST_ORDER_REQ::WritePacket(CPacket* pPack
     return 0;
 }
 
+inline nUserSession::CPacket_C2S_QUEST_PROGRESS_REQ::CPacket_C2S_QUEST_PROGRESS_REQ() : m_usError(0), m_unKeyId(0), m_unProgressCharacterId(0), m_unQuestScheduleId(0), m_usProcessNo(0), m_bIsReceived(false) {
+}
+
 inline s32 nUserSession::CPacket_C2S_QUICK_PARTY_CANCEL_NTC::WritePacket(CPacket* pPacket) {
     if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
         if (::nPacket::Write(*pPacket, static_cast<u16>(39)) != 0) {
@@ -15509,6 +18636,9 @@ inline s32 nUserSession::CPacket_C2S_QUICK_PARTY_REGISTER_QUEST_REQ::WritePacket
     return 0;
 }
 
+inline nUserSession::CPacket_C2S_QUICK_PARTY_REGISTER_REQ::CPacket_C2S_QUICK_PARTY_REGISTER_REQ() : m_usError(0), m_unContentType(0), m_unNum(0), m_bIsReceived(false) {
+}
+
 inline s32 nUserSession::CPacket_C2S_RANKING_BOARD_LIST_REQ::WritePacket(CPacket* pPacket) {
     if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
         if (::nPacket::Write(*pPacket, static_cast<u16>(454)) != 0) {
@@ -15519,6 +18649,9 @@ inline s32 nUserSession::CPacket_C2S_RANKING_BOARD_LIST_REQ::WritePacket(CPacket
         }
     }
     return 0;
+}
+
+inline nUserSession::CPacket_C2S_RANKING_DATA_CHARACTER_ID_REQ::CPacket_C2S_RANKING_DATA_CHARACTER_ID_REQ() : m_usError(0), m_unId(0), m_bIsReceived(false) {
 }
 
 inline s32 nUserSession::CPacket_C2S_REGISTER_FAVORITE_FRIEND_REQ::WritePacket(CPacket* pPacket, u32 in_FriendNo, b8 in_IsFavorite) {
@@ -15695,6 +18828,9 @@ inline s32 nUserSession::CPacket_C2S_REPORT_SITE_GET_ADDRESS_REQ::WritePacket(CP
     return 0;
 }
 
+inline nUserSession::CPacket_C2S_RESERVE_SERVER_REQ::CPacket_C2S_RESERVE_SERVER_REQ() : m_usError(0), m_usGameServerUniqueID(0), m_ucType(0), m_ucRotationServerID(0), m_bIsReceived(false) {
+}
+
 inline s32 nUserSession::CPacket_C2S_RESET_CRAFTPOINT_REQ::WritePacket(CPacket* pPacket, u32 in_PawnID) {
     if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
         if (::nPacket::Write(*pPacket, static_cast<u16>(513)) != 0) {
@@ -15747,6 +18883,14 @@ inline s32 nUserSession::CPacket_C2S_SELL_ITEM_REQ::WritePacket(CPacket* pPacket
     return 0;
 }
 
+inline nUserSession::CPacket_C2S_SEND_BINARY_MSG_ALL_NOTICE::CPacket_C2S_SEND_BINARY_MSG_ALL_NOTICE() : m_usError(0), m_Data(4096, MtMemoryStream::MODE_READ | MtMemoryStream::MODE_WRITE | MtMemoryStream::MODE_EXPAND, MtMemory::getAllocator(18)), m_bIsReceived(false) {
+    // unproven
+}
+
+inline nUserSession::CPacket_C2S_SEND_BINARY_MSG_NOTICE::CPacket_C2S_SEND_BINARY_MSG_NOTICE() : m_usError(0), m_Data(4096, MtMemoryStream::MODE_READ | MtMemoryStream::MODE_WRITE | MtMemoryStream::MODE_EXPAND, MtMemory::getAllocator(18)), m_bIsReceived(false) {
+    // unproven
+}
+
 inline nUserSession::CPacket_C2S_SEND_LEADER_QUEST_ORDER_CONDITION_INFO_REQ::CPacket_C2S_SEND_LEADER_QUEST_ORDER_CONDITION_INFO_REQ() {
     // unproven
 }
@@ -15763,6 +18907,15 @@ inline s32 nUserSession::CPacket_C2S_SEND_LEADER_QUEST_ORDER_CONDITION_INFO_REQ:
         }
     }
     return 0;
+}
+
+inline nUserSession::CPacket_C2S_SEND_LEADER_WAIT_ORDER_QUEST_LIST_REQ::CPacket_C2S_SEND_LEADER_WAIT_ORDER_QUEST_LIST_REQ() : m_usError(0), m_bIsReceived(false) {
+}
+
+inline nUserSession::CPacket_C2S_SEND_TELL_MSG_REQ::CPacket_C2S_SEND_TELL_MSG_REQ() : m_usError(0), m_bIsReceived(false) {
+}
+
+inline nUserSession::CPacket_C2S_SET_ABILITY_REQ::CPacket_C2S_SET_ABILITY_REQ() : m_usError(0), m_ucJob(0), m_ucSlotNo(0), m_unAbilityID(0), m_ucAbilityLv(0), m_bIsReceived(false) {
 }
 
 inline nUserSession::CPacket_C2S_SET_ARISEN_PROFILE_REQ::CPacket_C2S_SET_ARISEN_PROFILE_REQ() {
@@ -15797,6 +18950,9 @@ inline s32 nUserSession::CPacket_C2S_SET_CHARACTER_BIN_SAVEDATA_REQ::WritePacket
     return 0;
 }
 
+inline nUserSession::CPacket_C2S_SET_COMMUNICATION_SHORTCUT_LIST_REQ::CPacket_C2S_SET_COMMUNICATION_SHORTCUT_LIST_REQ() : m_usError(0), m_bIsReceived(false) {
+}
+
 inline nUserSession::CPacket_C2S_SET_CONTEXT_BASE_NOTICE::CPacket_C2S_SET_CONTEXT_BASE_NOTICE() {
     // unproven
 }
@@ -15813,6 +18969,9 @@ inline s32 nUserSession::CPacket_C2S_SET_CONTEXT_BASE_NOTICE::WritePacket(CPacke
         }
     }
     return 0;
+}
+
+inline nUserSession::CPacket_C2S_SET_CONTEXT_NOTICE::CPacket_C2S_SET_CONTEXT_NOTICE() : m_usError(0), m_bIsReceived(false) {
 }
 
 inline s32 nUserSession::CPacket_C2S_SET_FAVORITE_PAWN_REQ::WritePacket(CPacket* pPacket, u32 in_PawnID) {
@@ -15845,6 +19004,9 @@ inline s32 nUserSession::CPacket_C2S_SET_MATCHING_PROFILE_REQ::WritePacket(CPack
         }
     }
     return 0;
+}
+
+inline nUserSession::CPacket_C2S_SET_MESSAGE_SET_REQ::CPacket_C2S_SET_MESSAGE_SET_REQ() : m_usError(0), m_bIsReceived(false) {
 }
 
 inline s32 nUserSession::CPacket_C2S_SET_OFF_ABILITY_REQ::WritePacket(CPacket* pPacket, u8 in_SlotNo) {
@@ -15929,6 +19091,9 @@ inline s32 nUserSession::CPacket_C2S_SET_ONLINE_STATUS_REQ::WritePacket(CPacket*
     return 0;
 }
 
+inline nUserSession::CPacket_C2S_SET_PAWN_ABILITY_REQ::CPacket_C2S_SET_PAWN_ABILITY_REQ() : m_usError(0), m_unPawnID(0), m_ucJob(0), m_ucSlotNo(0), m_unAbilityID(0), m_ucAbilityLv(0), m_bIsReceived(false) {
+}
+
 inline nUserSession::CPacket_C2S_SET_PAWN_PROFILE_COMMENT_REQ::CPacket_C2S_SET_PAWN_PROFILE_COMMENT_REQ() {
     // unproven
 }
@@ -15947,6 +19112,19 @@ inline s32 nUserSession::CPacket_C2S_SET_PAWN_PROFILE_COMMENT_REQ::WritePacket(C
         }
     }
     return 0;
+}
+
+inline nUserSession::CPacket_C2S_SET_PAWN_PROFILE_REQ::CPacket_C2S_SET_PAWN_PROFILE_REQ() : m_usError(0), m_unPawnId(0), m_bIsReceived(false) {
+}
+
+inline nUserSession::CPacket_C2S_SET_PAWN_SKILL_REQ::CPacket_C2S_SET_PAWN_SKILL_REQ() {
+    m_usError = 0;
+    m_unPawnID = 0;
+    m_ucJob = 0;
+    m_ucSlotNo = 0;
+    m_unSkillID = 0;
+    m_ucSkillLv = 0;
+    m_bIsReceived = false;
 }
 
 inline s32 nUserSession::CPacket_C2S_SET_PRESET_ABILITY_LIST_REQ::WritePacket(CPacket* pPacket, u32 in_PawnID, u8 in_PresetNo) {
@@ -15997,6 +19175,12 @@ inline s32 nUserSession::CPacket_C2S_SET_PRIORITY_QUEST_REQ::WritePacket(CPacket
         }
     }
     return 0;
+}
+
+inline nUserSession::CPacket_C2S_SET_SHORTCUT_LIST_REQ::CPacket_C2S_SET_SHORTCUT_LIST_REQ() : m_usError(0), m_bIsReceived(false) {
+}
+
+inline nUserSession::CPacket_C2S_SET_SKILL_REQ::CPacket_C2S_SET_SKILL_REQ() : m_usError(0), m_ucJob(0), m_ucSlotNo(0), m_unSkillID(0), m_ucSkillLv(0), m_bIsReceived(false) {
 }
 
 inline nUserSession::CPacket_C2S_SET_WORLD_INFO_REQ::CPacket_C2S_SET_WORLD_INFO_REQ() : m_usError(0), m_unWorldID(0u), m_bIsReceived(false) {
@@ -16068,6 +19252,27 @@ inline s32 nUserSession::CPacket_C2S_STAMP_BONUS_RECIEVE_REQ::WritePacket(CPacke
     return 0;
 }
 
+inline nUserSession::CPacket_C2S_START_ATTACH_ELEMENT_REQ::CPacket_C2S_START_ATTACH_ELEMENT_REQ() : m_usError(0), m_unCraftMainPawnID(0), m_bIsReceived(false) {
+}
+
+inline nUserSession::CPacket_C2S_START_CRAFT_REQ::CPacket_C2S_START_CRAFT_REQ() : m_usError(0), m_unRecipeID(0), m_unCraftMainPawnID(0), m_unCreateCount(0), m_bIsReceived(false) {
+}
+
+inline nUserSession::CPacket_C2S_START_DETACH_ELEMENT_REQ::CPacket_C2S_START_DETACH_ELEMENT_REQ() : m_usError(0), m_unCraftMainPawnID(0), m_bIsReceived(false) {
+}
+
+inline nUserSession::CPacket_C2S_START_EQUIP_COLOR_CHANGE_REQ::CPacket_C2S_START_EQUIP_COLOR_CHANGE_REQ() : m_usError(0), m_ucColor(0), m_unCraftMainPawnID(0), m_bIsReceived(false) {
+}
+
+inline nUserSession::CPacket_C2S_START_EQUIP_GRADE_UP_REQ::CPacket_C2S_START_EQUIP_GRADE_UP_REQ() : m_usError(0), m_unCraftMainPawnID(0), m_bIsReceived(false) {
+}
+
+inline nUserSession::CPacket_C2S_STAY_INN_REQ::CPacket_C2S_STAY_INN_REQ() : m_usError(0), m_unInnID(0), m_unPrice(0), m_unHpMax(0), m_bIsReceived(false) {
+}
+
+inline nUserSession::CPacket_C2S_STAY_PENALTY_HEAL_INN_REQ::CPacket_C2S_STAY_PENALTY_HEAL_INN_REQ() : m_usError(0), m_unPrice(0), m_unHpMax(0), m_bIsReceived(false) {
+}
+
 inline s32 nUserSession::CPacket_C2S_SUPPORT_POINT_GET_RATE_REQ::WritePacket(CPacket* pPacket) {
     if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
         if (::nPacket::Write(*pPacket, static_cast<u16>(504)) != 0) {
@@ -16078,6 +19283,9 @@ inline s32 nUserSession::CPacket_C2S_SUPPORT_POINT_GET_RATE_REQ::WritePacket(CPa
         }
     }
     return 0;
+}
+
+inline nUserSession::CPacket_C2S_SUPPORT_POINT_USE_REQ::CPacket_C2S_SUPPORT_POINT_USE_REQ() : m_usError(0), m_bIsReceived(false) {
 }
 
 inline s32 nUserSession::CPacket_C2S_SYSTEM_MAIL_DELETE_REQ::WritePacket(CPacket* pPacket, u64 in_Id) {
@@ -16246,6 +19454,9 @@ inline s32 nUserSession::CPacket_C2S_UPDATE_EQUIP_PRESET_NAME_REQ::WritePacket(C
     return 0;
 }
 
+inline nUserSession::CPacket_C2S_UPDATE_EQUIP_PRESET_REQ::CPacket_C2S_UPDATE_EQUIP_PRESET_REQ() : m_usError(0), m_unPresetNo(0), m_unPawnID(0), m_unType(0), m_bIsReceived(false) {
+}
+
 inline nUserSession::CPacket_C2S_UPDATE_EXP_MODE_REQ::CPacket_C2S_UPDATE_EXP_MODE_REQ() {
     // unproven
 }
@@ -16332,6 +19543,16 @@ inline s32 nUserSession::CPacket_C2S_UPDATE_LAST_BASE_NTC::WritePacket(CPacket* 
         }
     }
     return 0;
+}
+
+inline nUserSession::CPacket_C2S_UPDATE_PAWN_EDIT_PARAM_REQ::CPacket_C2S_UPDATE_PAWN_EDIT_PARAM_REQ() {
+    m_usError = 0;
+    m_ucSlotNo = 0;
+    m_ucUpdateType = 0;
+    m_bIsReceived = false;
+}
+
+inline nUserSession::CPacket_C2S_UPDATE_PAWN_REACTION_LIST_REQ::CPacket_C2S_UPDATE_PAWN_REACTION_LIST_REQ() : m_usError(0), m_unPawnID(0), m_bIsReceived(false) {
 }
 
 inline s32 nUserSession::CPacket_C2S_UPDATE_PAWN_SHARE_RANGE_REQ::WritePacket(CPacket* pPacket, u32 in_PawnID, u8 in_ShareRange) {

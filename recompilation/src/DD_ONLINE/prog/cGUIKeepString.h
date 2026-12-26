@@ -12,6 +12,7 @@
 class MtAllocator;
 class MtDTI;
 class MtString;
+class sGUIExt;
 
 // Declarations
 class cGUIKeepString;
@@ -25,6 +26,7 @@ using u32 = unsigned int;
 
 class cGUIKeepString : public MtObject
 {
+    friend class sGUIExt;
 public:
     enum
     {
@@ -79,8 +81,13 @@ inline u32 cGUIKeepString::getArg() {
 }
 
 // Included after the classes: the generic bodies below need these complete.
+#include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
 inline MtAllocator* cGUIKeepString::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cGUIKeepString::DTI);
+}
+
+inline void cGUIKeepString::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cGUIKeepString::DTI)->memFree(p_addr);
 }

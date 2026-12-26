@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUICaplinkProfileEdit.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -16,6 +17,9 @@
 #include "cGUIUtility.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -43,8 +47,7 @@ void* uGUICaplinkProfileEdit::operator new(size_t sz, u32 align) {
     return uGUICaplinkProfileEdit::getAllocator()->memAlloc(sz, align, uGUICaplinkProfileEdit::DTI.getID());
 }
 
-__attribute__((noinline)) uGUICaplinkProfileEdit::~uGUICaplinkProfileEdit() {
-    // Approximate from the ELF
+uGUICaplinkProfileEdit::~uGUICaplinkProfileEdit() {
     if (mpGUIRes == nullptr) {
         return;
     }
@@ -68,7 +71,7 @@ __attribute__((weak)) void uGUICaplinkProfileEdit::setup() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUICaplinkProfileEdit::kill() {
+void uGUICaplinkProfileEdit::kill() {
     if (uGUIBase* t1 = mpSysMsg) {
         t1->*(&uGUICaplinkProfileEdit::mEndType) = ENDTYPE_KILL;
         *reinterpret_cast<decltype(&uGUIBase::forceExitFunc)*>(reinterpret_cast<u8*>(t1) + 0x6a8) = &uGUIBase::forceExitFunc;
@@ -170,14 +173,121 @@ __attribute__((weak)) void uGUICaplinkProfileEdit::initContent(cGUIInstance* pNu
     /* stub */
 }
 
-__attribute__((weak)) void uGUICaplinkProfileEdit::setupContent() {
-    DDON_STUB("uGUICaplinkProfileEdit::setupContent")
-    /* stub */
+void uGUICaplinkProfileEdit::setupContent() {
+    mDetail.mScrollList.clear();
+    mDetail.mScrollList.clearInfo();
+    s32 top = 0;
+    s32 listPos = 0;
+    setupContentSub(getGMDMsg(53, 0), top, listPos, 0, 0);
+    setupContentSub(getGMDMsg(52, 0), top, listPos, 1, 0);
+    setupContentSub(getGMDMsg(51, 0), top, listPos, 1, 1);
+    top += mDetail.mVarHeadMargin;
+    listPos += mDetail.mVarHeadMargin;
+    setupContentSub(getGMDMsg(50, 0), top, listPos, 0, 1);
+    setupContentSub(getGMDMsg(49, 0), top, listPos, 1, 2);
+    setupContentSub(getGMDMsg(48, 0), top, listPos, 1, 3);
+    top += mDetail.mVarHeadMargin;
+    listPos += mDetail.mVarHeadMargin;
+    setupContentSub(getGMDMsg(47, 0), top, listPos, 0, 2);
+    setupContentSub(getGMDMsg(46, 0), top, listPos, 2, 0);
+    setupContentSub(getGMDMsg(45, 0), top, listPos, 1, 4);
+    setupContentSub(getGMDMsg(209, 0), top, listPos, 1, 5);
+    setupContentSub("", top, listPos, 2, 1);
+    const f32 disp_range = cGUIUtility::getSize(mDetail.mpObjPolyMaskCenter).y;
+    const f32 visible_top = -cGUIUtility::getSize(mDetail.mpObjPolyMaskTop).y;
+    const f32 visible_bottom = disp_range + cGUIUtility::getSize(mDetail.mpObjPolyMaskBottom).y;
+    mDetail.mScrollList.setupList(disp_range, disp_range, visible_top, visible_bottom, 0, 0.0f, true);
+    uGUIBase::cVerticalList* pCtrl = mDetail.mScrollList.getCtrl();
+    if (pCtrl != nullptr) {
+        pCtrl->setMessageEvent(&uGUICaplinkProfileEdit::evCtrlAdjustCursor, nGUIExt::TRG_UP, nullptr);
+        pCtrl->setMessageEvent(&uGUICaplinkProfileEdit::evCtrlAdjustCursor, nGUIExt::TRG_DOWN, nullptr);
+        pCtrl->setMessageEvent(&uGUICaplinkProfileEdit::evCtrlMouseClick, nGUIExt::MOUSE_LCLICK, nullptr);
+        pCtrl->setScrollList(false);
+    }
 }
 
-__attribute__((weak)) void uGUICaplinkProfileEdit::setupContentSub(MT_CTSTR pName, s32& top_pos, s32& list_pos, u8 kind, u32 kind_index) {
-    DDON_STUB("uGUICaplinkProfileEdit::setupContentSub")
-    /* stub */
+void uGUICaplinkProfileEdit::setupContentSub(MT_CTSTR pName, s32& top_pos, s32& list_pos, u8 kind, u32 kind_index) {
+    // Approximate from the ELF
+    uGUICaplinkProfileEdit::cListInfo* t0 = new (16u) uGUICaplinkProfileEdit::cListInfo;
+    t0->mTopPos = static_cast<float>(top_pos);
+    s32 t1 = mDetail.mVarList;
+    t0->mBottomPos = static_cast<float>(t1 + (list_pos));
+    t0->mpName = pName;
+    t0->mKind = static_cast<u32>(kind);
+    t0->mKindIndex = kind_index;
+    list_pos = t1 + (list_pos);
+    if (kind != 2) {
+        if (kind != 1) {
+            if (kind == 0) {
+                if (t0 != nullptr) {
+                    u32 t2 = mDetail.mScrollList.mVisualInfoArray.mLength;
+                    u32 t3 = mDetail.mScrollList.mVisualInfoArray.mBufsiz;
+                    if (t2 < t3) {
+                        mDetail.mScrollList.mVisualInfoArray.mLength = t2 + 1u;
+                        mDetail.mScrollList.mVisualInfoArray.mpArray[t2] = static_cast<MtObject*>(t0);
+                    } else {
+                        void* t8 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(t3 + 32u) * 8, 16u);
+                        memset(t8, 0, static_cast<size_t>(t3 + 32u) * 8);
+                        memcpy(t8, static_cast<const void*>(mDetail.mScrollList.mVisualInfoArray.mpArray), static_cast<size_t>(mDetail.mScrollList.mVisualInfoArray.mLength) * 8);
+                        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mDetail.mScrollList.mVisualInfoArray.mpArray));
+                        mDetail.mScrollList.mVisualInfoArray.mpArray = static_cast<MtObject* *>(t8);
+                        mDetail.mScrollList.mVisualInfoArray.mBufsiz = t3 + 32u;
+                        u32 t9 = mDetail.mScrollList.mVisualInfoArray.mLength;
+                        mDetail.mScrollList.mVisualInfoArray.mLength = t9 + 1u;
+                        mDetail.mScrollList.mVisualInfoArray.mpArray[t9] = static_cast<MtObject*>(t0);
+                    }
+                }
+            }
+        } else {
+            t0->mItemType = static_cast<unsigned char>(kind_index);
+            if (t0 != nullptr) {
+                u32 t4 = mDetail.mScrollList.mInfoArray.mLength;
+                u32 t5 = mDetail.mScrollList.mInfoArray.mBufsiz;
+                if (t4 < t5) {
+                    mDetail.mScrollList.mInfoArray.mLength = t4 + 1u;
+                    mDetail.mScrollList.mInfoArray.mpArray[t4] = static_cast<MtObject*>(t0);
+                    top_pos = list_pos;
+                } else {
+                    void* t6 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(t5 + 32u) * 8, 16u);
+                    memset(t6, 0, static_cast<size_t>(t5 + 32u) * 8);
+                    memcpy(t6, static_cast<const void*>(mDetail.mScrollList.mInfoArray.mpArray), static_cast<size_t>(mDetail.mScrollList.mInfoArray.mLength) * 8);
+                    MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mDetail.mScrollList.mInfoArray.mpArray));
+                    mDetail.mScrollList.mInfoArray.mpArray = static_cast<MtObject* *>(t6);
+                    mDetail.mScrollList.mInfoArray.mBufsiz = t5 + 32u;
+                    u32 t7 = mDetail.mScrollList.mInfoArray.mLength;
+                    mDetail.mScrollList.mInfoArray.mLength = t7 + 1u;
+                    mDetail.mScrollList.mInfoArray.mpArray[t7] = static_cast<MtObject*>(t0);
+                    top_pos = list_pos;
+                }
+            } else {
+                top_pos = list_pos;
+            }
+        }
+    } else {
+        t0->mItemType = static_cast<unsigned char>(kind_index + 6u);
+        if (t0 != nullptr) {
+            u32 t4 = mDetail.mScrollList.mInfoArray.mLength;
+            u32 t5 = mDetail.mScrollList.mInfoArray.mBufsiz;
+            if (t4 < t5) {
+                mDetail.mScrollList.mInfoArray.mLength = t4 + 1u;
+                mDetail.mScrollList.mInfoArray.mpArray[t4] = static_cast<MtObject*>(t0);
+                top_pos = list_pos;
+            } else {
+                void* t6 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(t5 + 32u) * 8, 16u);
+                memset(t6, 0, static_cast<size_t>(t5 + 32u) * 8);
+                memcpy(t6, static_cast<const void*>(mDetail.mScrollList.mInfoArray.mpArray), static_cast<size_t>(mDetail.mScrollList.mInfoArray.mLength) * 8);
+                MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mDetail.mScrollList.mInfoArray.mpArray));
+                mDetail.mScrollList.mInfoArray.mpArray = static_cast<MtObject* *>(t6);
+                mDetail.mScrollList.mInfoArray.mBufsiz = t5 + 32u;
+                u32 t7 = mDetail.mScrollList.mInfoArray.mLength;
+                mDetail.mScrollList.mInfoArray.mLength = t7 + 1u;
+                mDetail.mScrollList.mInfoArray.mpArray[t7] = static_cast<MtObject*>(t0);
+                top_pos = list_pos;
+            }
+        } else {
+            top_pos = list_pos;
+        }
+    }
 }
 
 void uGUICaplinkProfileEdit::updateScrollListDisp(uGUIBase::cScrollListItemBase* pListItem, uGUIBase::cScrollListInfoBase* pListInfo, u32 index) {
@@ -213,7 +323,7 @@ void uGUICaplinkProfileEdit::updateScrollListDisp(uGUIBase::cScrollListItemBase*
     }
 }
 
-__attribute__((weak)) void uGUICaplinkProfileEdit::updateScrollListHide(uGUIBase::cScrollListItemBase* pDispItem) {
+void uGUICaplinkProfileEdit::updateScrollListHide(uGUIBase::cScrollListItemBase* pDispItem) {
 }
 
 __attribute__((weak)) void uGUICaplinkProfileEdit::init() {
@@ -221,7 +331,7 @@ __attribute__((weak)) void uGUICaplinkProfileEdit::init() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUICaplinkProfileEdit::createDlg(u32 type) {
+void uGUICaplinkProfileEdit::createDlg(u32 type) {
     if (type != DLG_SAVE) {
         return;
     }
@@ -664,7 +774,6 @@ __attribute__((weak)) void uGUICaplinkProfileEdit::eventDecide() {
 }
 
 u32 uGUICaplinkProfileEdit::evCtrlDecide(cControl::Message* msg) {
-    // Approximate from the ELF
     setInputEvent(0u);
     if (mpVCtrl != nullptr) {
         if (mpVCtrl->mCurrentPos == 0) {
@@ -673,8 +782,9 @@ u32 uGUICaplinkProfileEdit::evCtrlDecide(cControl::Message* msg) {
                     if (mDetail.mScrollList.mListPos < mDetail.mScrollList.mInfoArray.mLength) {
                         if (mDetail.mScrollList.mInfoArray.mpArray[static_cast<int>(mDetail.mScrollList.mListPos)] != nullptr) {
                             if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mDetail.mScrollList.mInfoArray.mpArray[static_cast<int>(mDetail.mScrollList.mListPos)]) + 48)) == 2) {
-                                if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mDetail.mScrollList.mInfoArray.mpArray[static_cast<int>(mDetail.mScrollList.mListPos)]) + 8)) != 0) {
-                                    if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mDetail.mScrollList.mInfoArray.mpArray[static_cast<int>(mDetail.mScrollList.mListPos)]) + 8)) + 500)) != 0) {
+                                cBtnContent* pItem = reinterpret_cast<cBtnContent*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mDetail.mScrollList.mInfoArray.mpArray[static_cast<int>(mDetail.mScrollList.mListPos)]) + 8));
+                                if (pItem != nullptr) {
+                                    if (pItem->mButton.mIsEnable) {
                                         if (msg != nullptr) {
                                             msg->changeSE = 4;
                                         }
@@ -718,8 +828,9 @@ u32 uGUICaplinkProfileEdit::evCtrlDecide(cControl::Message* msg) {
                 if (mDetail.mScrollList.mListPos < mDetail.mScrollList.mInfoArray.mLength) {
                     if (mDetail.mScrollList.mInfoArray.mpArray[static_cast<int>(mDetail.mScrollList.mListPos)] != nullptr) {
                         if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mDetail.mScrollList.mInfoArray.mpArray[static_cast<int>(mDetail.mScrollList.mListPos)]) + 48)) == 2) {
-                            if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mDetail.mScrollList.mInfoArray.mpArray[static_cast<int>(mDetail.mScrollList.mListPos)]) + 8)) != 0) {
-                                if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mDetail.mScrollList.mInfoArray.mpArray[static_cast<int>(mDetail.mScrollList.mListPos)]) + 8)) + 500)) != 0) {
+                            cBtnContent* pItem = reinterpret_cast<cBtnContent*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mDetail.mScrollList.mInfoArray.mpArray[static_cast<int>(mDetail.mScrollList.mListPos)]) + 8));
+                            if (pItem != nullptr) {
+                                if (pItem->mButton.mIsEnable) {
                                     if (msg != nullptr) {
                                         msg->changeSE = 4;
                                     }
@@ -776,9 +887,40 @@ u32 uGUICaplinkProfileEdit::evCtrlClose(cControl::Message* msg) {
     return 0;
 }
 
-__attribute__((weak)) u32 uGUICaplinkProfileEdit::evCtrlMouseClick(cControl::Message* msg) {
-    DDON_STUB("uGUICaplinkProfileEdit::evCtrlMouseClick")
-    return {};
+u32 uGUICaplinkProfileEdit::evCtrlMouseClick(cControl::Message* msg) {
+    if (msg != nullptr && msg->pSender != nullptr) {
+        if (msg->pSender == mpProfileCtrl) {
+            if (mpHCtrl != nullptr) {
+                mpHCtrl->setCurrentPos(0, false);
+            }
+            if (mpBtnCtrl != nullptr) {
+                mpBtnCtrl->setCurrentPos(0, false);
+            }
+            if (mpVCtrl != nullptr) {
+                mpVCtrl->setCurrentPos(0, false);
+            }
+        } else if (msg->pSender == mDetail.mScrollList.mpVCtrl) {
+            if (mpHCtrl != nullptr) {
+                mpHCtrl->setCurrentPos(1, false);
+            }
+            if (mpBtnCtrl != nullptr) {
+                mpBtnCtrl->setCurrentPos(1, false);
+            }
+            if (mpVCtrl != nullptr) {
+                mpVCtrl->setCurrentPos(0, false);
+            }
+        } else if (msg->pSender == mpBtnCtrl) {
+            if (mpHCtrl != nullptr) {
+                mpHCtrl->setCurrentPos(msg->current, false);
+            }
+            if (mpVCtrl != nullptr) {
+                mpVCtrl->setCurrentPos(1, false);
+            }
+        }
+        adjustCursor();
+        evCtrlDecide(msg);
+    }
+    return 0;
 }
 
 inline uGUICaplinkProfileEdit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -829,7 +971,7 @@ const MtDTI& uGUICaplinkProfileEdit::cListInfo::getDTI() const {
     return uGUICaplinkProfileEdit::cListInfo::DTI;
 }
 
-__attribute__((weak)) void uGUICaplinkProfileEdit::cListInfo::addMouseTouchList(cControl* pCtrl, s32 pos) {
+void uGUICaplinkProfileEdit::cListInfo::addMouseTouchList(cControl* pCtrl, s32 pos) {
     if (pCtrl == nullptr || mpItem == nullptr) {
         return;
     }

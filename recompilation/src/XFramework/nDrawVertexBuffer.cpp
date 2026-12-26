@@ -30,17 +30,17 @@ nDraw::VertexBuffer::VertexBuffer(u32 size, nDraw::USAGE_TYPE usage, const void*
     ::memcpy(t0, pinitvalues, size);
 }
 
-__attribute__((weak)) void nDraw::VertexBuffer::suspend() {
+void nDraw::VertexBuffer::suspend() {
 }
 
-__attribute__((weak)) void nDraw::VertexBuffer::resume() {
+void nDraw::VertexBuffer::resume() {
 }
 
 void* nDraw::VertexBuffer::map(nDraw::MAP_TYPE type) {
     return mpBuffer;
 }
 
-__attribute__((weak)) void nDraw::VertexBuffer::unmap() {
+void nDraw::VertexBuffer::unmap() {
 }
 
 nDraw::VertexBuffer::~VertexBuffer() {
@@ -55,7 +55,7 @@ inline nDraw::VertexBuffer::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 
 nDraw::VertexBuffer::MyDTI nDraw::VertexBuffer::DTI("nDraw::VertexBuffer", &::nDraw::Buffer::DTI, 56ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nDraw::VertexBuffer::MyDTI::newInstance() const {
+MtObject* nDraw::VertexBuffer::MyDTI::newInstance() const {
     return new (16u) nDraw::VertexBuffer(0u, nDraw::USAGE_DEFAULT, nullptr);
 }
 

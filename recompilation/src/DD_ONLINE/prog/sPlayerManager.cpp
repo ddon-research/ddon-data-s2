@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "sPlayerManager.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -26,10 +27,13 @@
 #include "nCastUtility.h"
 #include "../../generated/shared/nDDOMath.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "../../generated/shared/nHuman.h"
 #include "nHumanBow.h"
 #include "nHumanMsg.h"
 #include "nJobParam.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rAdjustParam.h"
 #include "rBowActParamList.h"
 #include "rOcdParam.h"
@@ -49,6 +53,7 @@
 #include "../../XFramework/uBaseModel.h"
 #include "uDDOModel.h"
 #include "uHuman.h"
+#include "uPawn.h"
 #include "uPlayer.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
@@ -63,8 +68,36 @@ void* sPlayerManager::operator new(size_t sz, u32 align) {
 }
 
 sPlayerManager::sPlayerManager() {
-    DDON_STUB("sPlayerManager::sPlayerManager")
-    /* stub */
+    sPlayerManager::mpInstance = this;
+    sUnitManager::init();
+    mpMyPlayer = nullptr;
+    mprActBowParamList.elems[1] = nullptr;
+    mprActBowParamList.elems[0] = nullptr;
+    mIsLobbyJoin = false;
+    mWarpCheatCntEm = 0;
+    mSendInterval = 0.0f;
+    mIsOnsenTime[1][3] = 0;
+    mWarpCheatCntHm = 0;
+    mIsOnsenTime[1][1] = 0;
+    mIsOnsenTime[1][2] = 0;
+    mIsOnsenTime[0][3] = 0;
+    mIsOnsenTime[1][0] = 0;
+    mIsOnsenTime[0][1] = 0;
+    mIsOnsenTime[0][2] = 0;
+    mWeakeningTimer = 0.0f;
+    mIsOnsenTime[0][0] = 0;
+    mprNewBattleFlow = nullptr;
+    mprHumanStatusParam = nullptr;
+    mprHumanAdjustParam = nullptr;
+    mprPrologueHmStatus = nullptr;
+    mPrologueBackUpCustomSkill[0] = 0;
+    mPrologueBackUpCustomSkill[1] = 0;
+    mPlWarpLength = 70;
+    mEmWarpLength = 90;
+    mIsCheckHpMaxOver = false;
+    for (u32 i = 0; i < 8; ++i) {
+        mLoadWaitCharId[i] = 0xffffffff;
+    }
 }
 
 sPlayerManager::~sPlayerManager() {
@@ -117,7 +150,7 @@ void sPlayerManager::reset() {
     this->sUnitManager::reset();
 }
 
-__attribute__((weak)) void sPlayerManager::initGame() {
+void sPlayerManager::initGame() {
 }
 
 void sPlayerManager::releaseUnit(uBaseModel* p) {
@@ -135,9 +168,16 @@ void sPlayerManager::releaseUnit(u32 uniqId) {
     this->sUnitManager::releaseUnit(uniqId);
 }
 
-__attribute__((weak)) estUnitType<uDDOModel, void> sPlayerManager::createUnit(u32 unique_id, u32 unit_id, bool isPawn) {
-    DDON_STUB("sPlayerManager::createUnit")
-    __builtin_unreachable();
+estUnitType<uDDOModel, void> sPlayerManager::createUnit(u32 unique_id, u32 unit_id, bool isPawn) {
+    uHuman* pPl;
+    u32 line = sUnitExt::ML_PLAYER;
+    if (!isPawn) {
+        // workaround
+        pPl = static_cast<uHuman*>(sUnitManager::createUnit(uPlayer::DTI, unique_id, line, sUnitExt::GPT_PLAYER, ADD_TYPE_BOTTOM, nullptr).mpUnit);
+    } else {
+        pPl = static_cast<uHuman*>(sUnitManager::createUnit(uPawn::DTI, unique_id, line, sUnitExt::GPT_PLAYER, ADD_TYPE_BOTTOM, nullptr).mpUnit);
+    }
+    return estUnitType<uDDOModel, void>(pPl);
 }
 
 uHuman* sPlayerManager::getPlayerParty(s32 memberIndex) {
@@ -265,18 +305,27 @@ __attribute__((weak)) void sPlayerManager::onOnsenFlag(uHuman* pHm, nHuman::ONSE
     /* stub */
 }
 
-__attribute__((weak)) bool sPlayerManager::isOnsenTime(nHuman::ONSEN_TYPE onsenType, uHuman* pHm) const {
-    DDON_STUB("sPlayerManager::isOnsenTime")
-    return {};
+bool sPlayerManager::isOnsenTime(nHuman::ONSEN_TYPE onsenType, uHuman* pHm) const {
+    if (pHm != nullptr) {
+        if (pHm->isMaster()) {
+            if (pHm->isMyPlayer()) {
+                return this->isOnsenTimeMyPlayer(onsenType);
+            }
+            for (u32 i = 1; i < 4; i++) {
+                if (this->mIsOnsenTime[onsenType][i] == pHm->getContextInterface().getPawnId()) {
+                    return true;
+                }
+            }
+        }
+    }
+    return false;
 }
 
-__attribute__((weak)) bool sPlayerManager::isOnsenTimeMyPlayer(nHuman::ONSEN_TYPE onsenType) const {
-    DDON_STUB("sPlayerManager::isOnsenTimeMyPlayer")
-    return {};
+bool sPlayerManager::isOnsenTimeMyPlayer(nHuman::ONSEN_TYPE onsenType) const {
+    return mIsOnsenTime[onsenType][0] != 0;
 }
 
 void sPlayerManager::resetOnsenFlag() {
-    // Approximate from the ELF
     mIsOnsenTime[1][2] = 0;
     mIsOnsenTime[1][3] = 0;
     mIsOnsenTime[1][0] = 0;
@@ -287,28 +336,54 @@ void sPlayerManager::resetOnsenFlag() {
     mIsOnsenTime[0][1] = 0;
 }
 
-__attribute__((weak)) const nHumanBow::cBowActParam* sPlayerManager::getBowActParam(nHumanBow::BOW_ACT_KIND kind, u32 index) const {
-    DDON_STUB("sPlayerManager::getBowActParam")
+const nHumanBow::cBowActParam* sPlayerManager::getBowActParam(nHumanBow::BOW_ACT_KIND kind, u32 index) const {
+    return this->mprActBowParamList[kind]->getParam(index);
+}
+
+void sPlayerManager::createBowActParamList(nHumanBow::BOW_ACT_KIND kind) {
+    static const MT_CTSTR path[2] = {
+        "RES_ID_JOB03_BOW_PARAM_BAP",
+        "RES_ID_JOB08_BOW_PARAM_BAP",
+    };
+    if (mprActBowParamList.elems[(static_cast<unsigned int>(kind) <= 1) ? kind : nHumanBow::BOW_ACT_NORMAL] != nullptr) {
+        mprActBowParamList.elems[(static_cast<unsigned int>(kind) <= 1) ? kind : nHumanBow::BOW_ACT_NORMAL]->cResource::release();
+        mprActBowParamList.elems[(static_cast<unsigned int>(kind) <= 1) ? kind : nHumanBow::BOW_ACT_NORMAL] = nullptr;
+    }
+    mprActBowParamList.elems[(static_cast<unsigned int>(kind) <= 1) ? kind : nHumanBow::BOW_ACT_NORMAL] = static_cast<rBowActParamList*>(sArchiveManager::getInstance()->createRes("game_common", path[kind], 1u, false));
+}
+
+uHuman* sPlayerManager::getMyPawn(u32& cur, u32 pawnType) {
+    for (; cur < 8; cur++) {
+        const cContextInstHm* p_context = sContextManager::getInstance()->getContextPartyPlayerIndex(cur, true);
+        if (!cContextInterface::isPawnOwner(p_context)) {
+            continue;
+        }
+        if (pawnType != 0 && cContextInterface::getPawnType(p_context) != pawnType) {
+            continue;
+        }
+        uHuman* p_pawn = getPlayer(p_context);
+        if (p_pawn == nullptr) {
+            continue;
+        }
+        if (p_pawn->isPawn()) {
+            cur++;
+            return p_pawn;
+        }
+    }
     return nullptr;
 }
 
-__attribute__((weak)) void sPlayerManager::createBowActParamList(nHumanBow::BOW_ACT_KIND kind) {
-    DDON_STUB("sPlayerManager::createBowActParamList")
-    /* stub */
-}
-
-__attribute__((weak)) uHuman* sPlayerManager::getMyPawn(u32& cur, u32 pawnType) {
-    DDON_STUB("sPlayerManager::getMyPawn")
-    return nullptr;
-}
-
-__attribute__((weak)) void sPlayerManager::updatePawnFarLost() {
-    DDON_STUB("sPlayerManager::updatePawnFarLost")
-    /* stub */
+void sPlayerManager::updatePawnFarLost() {
+    for (u32 i = 0; i < 8; i++) {
+        const cContextInstHm* p_pw_context = sContextManager::getInstance()->getContextPartyPlayerIndex(i, true);
+        bool is_lost = isPawnFarLost(p_pw_context);
+        if (is_lost) {
+            sGame::getInstance()->lostPawn(const_cast<cContextInstHm*>(p_pw_context));
+        }
+    }
 }
 
 void sPlayerManager::updatePawnLobbyHeal() {
-    // Approximate from the ELF
     unsigned int i0_3;
     if (static_cast<sAreaExt*>(sArea::getInstance())->isLobby()) {
         i0_3 = 0;
@@ -341,7 +416,6 @@ void sPlayerManager::updatePawnLobbyHeal() {
 }
 
 bool sPlayerManager::isPawnFarLost(const cContextInstHm* pInst) {
-    // Approximate from the ELF
     if (pInst != nullptr) {
         if (cContextInterface::isPawnOwner(pInst)) {
             sContextManager* t1 = sContextManager::getInstance();
@@ -432,7 +506,6 @@ __attribute__((weak)) void sPlayerManager::applyPrologueStatus() {
 }
 
 void sPlayerManager::recoveryPrologueStatus() {
-    // Approximate from the ELF
     cContextInstHm* pInstHm = sContextManager::getInstance()->getContextMyPlayer();
     if (pInstHm == nullptr) {
         return;
@@ -473,12 +546,36 @@ __attribute__((weak)) void sPlayerManager::callBackItemThrowCheck(void* param) {
     /* stub */
 }
 
-__attribute__((weak)) void sPlayerManager::callBackItemThrowUseReq(void* param) {
+void sPlayerManager::callBackItemThrowUseReq(void* param) {
 }
 
-__attribute__((weak)) u32 sPlayerManager::getAbility227Hp() const {
-    DDON_STUB("sPlayerManager::getAbility227Hp")
-    return {};
+u32 sPlayerManager::getAbility227Hp() const {
+    cContextInstHm* pInstHm = sContextManager::getInstance()->getContextMyPlayer();
+    if (pInstHm == nullptr) {
+        return 0;
+    }
+    cContextPlayerInfo* pInfo = cContextInterface::getContextPlayerInfo(pInstHm);
+    if (pInfo == nullptr) {
+        return 0;
+    }
+    bool isUseAbility = false;
+    u32 useParam = 0;
+    s32 level = 0, value = 0;
+    if (pInfo->checkAbility(nAbility::ABILITY_0227, level, value, 0)) {
+        isUseAbility = true;
+        useParam = value;
+    }
+    s32 level2 = 0, value2 = 0;
+    if (pInfo->checkAbility(nAbility::ABILITY_0458, level2, value2, 0)) {
+        if (level < level2) {
+            isUseAbility = true;
+            useParam = value2;
+        }
+    }
+    if (!isUseAbility) {
+        return 0;
+    }
+    return useParam;
 }
 
 f32 sPlayerManager::getHpAbilityHighBorder() const {
@@ -538,7 +635,6 @@ bool sPlayerManager::isEnableNewBattleFlow() const {
 }
 
 const cOcdStatusParamRes* sPlayerManager::getOcdStatusParamRes(u32 OcdUID) const {
-    // Approximate from the ELF
     cOcdStatusParamRes* v2_0;
     if (mprHumanStatusParam == nullptr) {
         v2_0 = nullptr;
@@ -567,7 +663,6 @@ const cOcdStatusParamRes* sPlayerManager::getOcdStatusParamRes(u32 OcdUID) const
 }
 
 bool sPlayerManager::isItemSeal(const uHuman* pHuman) const {
-    // Approximate from the ELF
     if (pHuman != nullptr) {
         return pHuman->isAbnormalConditionActive(4127u);
     } else {
@@ -576,7 +671,6 @@ bool sPlayerManager::isItemSeal(const uHuman* pHuman) const {
 }
 
 bool sPlayerManager::isItemSealMyPlayer() const {
-    // Approximate from the ELF
     if (getMyPlayer() != nullptr) {
         return getMyPlayer()->isAbnormalConditionActive(4127u);
     } else {
@@ -584,13 +678,35 @@ bool sPlayerManager::isItemSealMyPlayer() const {
     }
 }
 
-__attribute__((weak)) void sPlayerManager::callbackDeadEnemy() {
-    DDON_STUB("sPlayerManager::callbackDeadEnemy")
-    /* stub */
+void sPlayerManager::callbackDeadEnemy() {
+    cContextInstHm* pInstHm = sContextManager::getInstance()->getContextMyPlayer();
+    if (pInstHm == nullptr) {
+        return;
+    }
+    cContextPlayerInfo* pInfo = cContextInterface::getContextPlayerInfo(pInstHm);
+    if (pInfo == nullptr) {
+        return;
+    }
+    s32 level;
+    s32 val;
+    if (!pInfo->checkAbility(nAbility::ABILITY_0448, level, val, 0)) {
+        return;
+    }
+    u32 cur = 0;
+        for (uHuman* p_pawn = getMyPawn(cur, 0); p_pawn != nullptr; p_pawn = getMyPawn(cur, 0)) {
+        cContextPlayerInfo* pPlInfo = p_pawn->getContextPlayerInfo();
+        if (pPlInfo != nullptr) {
+            HP_DATATYPE nowWhiteHealth = pPlInfo->getContextWhiteHP();
+            nowWhiteHealth += val;
+            if (nowWhiteHealth > pPlInfo->getFinalMaxHP()) {
+                nowWhiteHealth = pPlInfo->getFinalMaxHP();
+            }
+                        pPlInfo->setContextWhiteHP(nowWhiteHealth);
+        }
+    }
 }
 
 void sPlayerManager::registCSLoadWait(const u32 char_id) {
-    // Approximate from the ELF
     if (sContextManager::getInstance()->getContextPartyPlayer(char_id, 0u) != nullptr) {
         unsigned int i0_3 = 0;
         for (unsigned int* p0_10 = &mLoadWaitCharId[0]; i0_3 <= 7u; i0_3 += 1u, p0_10 += 1) {
@@ -613,8 +729,7 @@ inline sPlayerManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 
 sPlayerManager::MyDTI sPlayerManager::DTI("sPlayerManager", &::sUnitManager::DTI, 432ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* sPlayerManager::MyDTI::newInstance() const {
-    DDON_STUB("sPlayerManager::MyDTI::newInstance")
-    return nullptr;
+MtObject* sPlayerManager::MyDTI::newInstance() const {
+    return new (16u) sPlayerManager;
 }
 

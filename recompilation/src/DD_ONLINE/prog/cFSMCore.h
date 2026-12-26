@@ -108,6 +108,22 @@ inline void cFSMCore::setOwner(MtObject* pOwner) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../XFramework/rAIFSM.h"
+
+inline MtAllocator* cFSMCore::getAllocator() {
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
+inline MT_CTSTR cFSMCore::getFSMName() {
+    if (mFSM.getResource(0) == nullptr) {
+        return "";
+    }
+    return mFSM.getResource(0)->getName();
+}
+
+inline void* cFSMCore::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, DTI.getID());
+}
 
 inline void cFSMCore::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cFSMCore::DTI)->memFree(p_addr);

@@ -69,6 +69,15 @@ inline void* uResidingCallDraw::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void uResidingCallDraw::setCallDraw(MtObject* object, void(*func)(MtObject*, cDraw*)) {
+    mpCallObject = object;
+    mfCallDraw = func;
+}
+
+inline void uResidingCallDraw::setLivingAdr(u32* pl) {
+    mpLive = pl;
+}
+
 inline MtAllocator* uResidingCallDraw::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uResidingCallDraw::DTI);
 }

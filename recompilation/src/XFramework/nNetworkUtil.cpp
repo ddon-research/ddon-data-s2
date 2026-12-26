@@ -4,7 +4,9 @@
 #include "nNetworkUtil.h"
 #include "../MT/MtDTI.h"
 #include "../MT/MtMemoryAllocator.h"
+#include "../MT/MtNetBuffer.h"
 #include "../MT/MtNetDevice.h"
+#include "../MT/MtNetRanking.h"
 #include "../MT/MtNetSession.h"
 #include "../MT/MtObject.h"
 #include "../MT/MtProperty.h"
@@ -12,6 +14,32 @@
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
+
+const MtDTI& nNetwork::ScoreOptionPtr::getDTI() const {
+    return nNetwork::ScoreOptionPtr::DTI;
+}
+
+void nNetwork::ScoreOptionPtr::createProperty(MtPropertyList& s) {
+    if (mpScoreOption == nullptr) {
+        return;
+    }
+    s << ::MtProperty(static_cast<MtObject*>(this), "Kind", &mpScoreOption->mKind, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "Int8", &mpScoreOption->mInt8, 2u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "Int16", &mpScoreOption->mInt16, 2u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "Int32", reinterpret_cast<s32*>(&(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpScoreOption) + 8))), 2u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "Int64", reinterpret_cast<s64*>(&(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpScoreOption) + 8))), 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "Float32", reinterpret_cast<f32*>(&(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpScoreOption) + 8))), 2u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "Float64", reinterpret_cast<f64*>(&(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpScoreOption) + 8))), 2u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "Time", reinterpret_cast<u64*>(&(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpScoreOption) + 8))), 2u, 0u);
+}
+
+MtUI* nNetwork::ScoreOptionPtr::createUI(MtProperty& prop) {
+    return this->::MtObject::createUI(prop);
+}
+
+MtObject* nNetwork::ScoreOptionPtr::MyDTI::newInstance() const {
+    return new (16u) ::nNetwork::ScoreOptionPtr;
+}
 
 const MtDTI& nNetwork::SearchFilterListPtr::getDTI() const {
     return nNetwork::SearchFilterListPtr::DTI;
@@ -55,34 +83,28 @@ void nNetwork::SearchFilterListPtr::init(MtNetSession::SearchKeyFilterList& list
     mList[7].mKey.mpKey = &list.mFilter[7].mSearchKey;
 }
 
-__attribute__((weak)) void nNetwork::SearchFilterListPtr::trace() {
+void nNetwork::SearchFilterListPtr::trace() {
 }
 
-inline nNetwork::SearchFilterListPtr::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nNetwork::SearchFilterListPtr::MyDTI nNetwork::SearchFilterListPtr::DTI("nNetwork::SearchFilterListPtr", &::MtObject::DTI, 272ul, 0u, 2u);
-
-__attribute__((weak)) MtObject* nNetwork::SearchFilterListPtr::MyDTI::newInstance() const {
-    DDON_STUB("nNetwork::SearchFilterListPtr::MyDTI::newInstance")
-    return nullptr;
+MtObject* nNetwork::SearchFilterListPtr::MyDTI::newInstance() const {
+    return new (16) nNetwork::SearchFilterListPtr;
 }
 
 const MtDTI& nNetwork::SearchFilterPtr::getDTI() const {
     return nNetwork::SearchFilterPtr::DTI;
 }
 
-__attribute__((weak)) void nNetwork::SearchFilterPtr::createProperty(MtPropertyList& s) {
-    DDON_STUB("nNetwork::SearchFilterPtr::createProperty")
-    /* stub */
+void nNetwork::SearchFilterPtr::createProperty(MtPropertyList& s) {
+    if (mpFilter == nullptr) {
+        return;
+    }
+    mKey.createProperty(s);
+    s << MtProperty(this, "Operator", &mpFilter->mOperator, 0, 0);
+    s << MtProperty(this, "Target", &mpFilter->mTarget, 0, 0);
 }
 
-inline nNetwork::SearchFilterPtr::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nNetwork::SearchFilterPtr::MyDTI nNetwork::SearchFilterPtr::DTI("nNetwork::SearchFilterPtr", &::MtObject::DTI, 32ul, 0u, 2u);
-
-__attribute__((weak)) MtObject* nNetwork::SearchFilterPtr::MyDTI::newInstance() const {
-    DDON_STUB("nNetwork::SearchFilterPtr::MyDTI::newInstance")
-    return nullptr;
+MtObject* nNetwork::SearchFilterPtr::MyDTI::newInstance() const {
+    return new (16) nNetwork::SearchFilterPtr;
 }
 
 const MtDTI& nNetwork::SearchKeyListPtr::getDTI() const {
@@ -117,16 +139,11 @@ void nNetwork::SearchKeyListPtr::init(MtNetSessionInfo::SearchKeyList& list) {
     mList[7].mpKey = &list.mSearchKey[7];
 }
 
-__attribute__((weak)) void nNetwork::SearchKeyListPtr::trace() {
+void nNetwork::SearchKeyListPtr::trace() {
 }
 
-inline nNetwork::SearchKeyListPtr::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nNetwork::SearchKeyListPtr::MyDTI nNetwork::SearchKeyListPtr::DTI("nNetwork::SearchKeyListPtr", &::MtObject::DTI, 144ul, 0u, 2u);
-
-__attribute__((weak)) MtObject* nNetwork::SearchKeyListPtr::MyDTI::newInstance() const {
-    DDON_STUB("nNetwork::SearchKeyListPtr::MyDTI::newInstance")
-    return nullptr;
+MtObject* nNetwork::SearchKeyListPtr::MyDTI::newInstance() const {
+    return new (16) nNetwork::SearchKeyListPtr;
 }
 
 const MtDTI& nNetwork::SearchKeyPtr::getDTI() const {
@@ -141,31 +158,28 @@ void nNetwork::SearchKeyPtr::createProperty(MtPropertyList& s) {
     s << ::MtProperty(static_cast<MtObject*>(this), "Value", &mpKey->mInt32, 0u, 0u);
 }
 
-inline nNetwork::SearchKeyPtr::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nNetwork::SearchKeyPtr::MyDTI nNetwork::SearchKeyPtr::DTI("nNetwork::SearchKeyPtr", &::MtObject::DTI, 16ul, 0u, 2u);
-
 MtObject* nNetwork::SearchKeyPtr::MyDTI::newInstance() const {
     return new (16u) ::nNetwork::SearchKeyPtr;
 }
 
-__attribute__((weak)) void nNetwork::SearchResultListPtr::createProperty(MtPropertyList& s) {
-    DDON_STUB("nNetwork::SearchResultListPtr::createProperty")
-    /* stub */
+void nNetwork::SearchResultListPtr::createProperty(MtPropertyList& s) {
+    if (mpSearchResultList != nullptr) {
+        nNetwork::SearchResultPtr* (nNetwork::SearchResultListPtr::*func)(u32) = &nNetwork::SearchResultListPtr::getSearchResultPtr;
+        s << MtProperty(this, MtProperty::TYPE_CLASS, "SearchResultList", reinterpret_cast<MT_MFUNC>(func), reinterpret_cast<MT_MFUNC>(&nNetwork::SearchResultListPtr::setSearchResultPtr), MtProperty::ATTR_DYNAMIC | MtProperty::ATTR_ARRAY, reinterpret_cast<MT_MFUNC>(&nNetwork::SearchResultListPtr::getNum), reinterpret_cast<MT_MFUNC>(&nNetwork::SearchResultListPtr::setNum));
+    }
 }
 
 MtUI* nNetwork::SearchResultListPtr::createUI(MtProperty& prop) {
     return this->::MtObject::createUI(prop);
 }
 
-__attribute__((weak)) u32 nNetwork::SearchResultListPtr::getNum() const {
-    DDON_STUB("nNetwork::SearchResultListPtr::getNum")
-    return {};
+u32 nNetwork::SearchResultListPtr::getNum() const {
+    return static_cast<u32>(mpSearchResultList->mNum & (~(mpSearchResultList->mNum >> 31)));
 }
 
-__attribute__((weak)) void nNetwork::SearchResultListPtr::setNum(u32 num) {
-    DDON_STUB("nNetwork::SearchResultListPtr::setNum")
-    /* stub */
+void nNetwork::SearchResultListPtr::setNum(u32 num) {
+    s32 t0 = static_cast<s32>(num - 32) >> 31;
+    mpSearchResultList->mNum = (num & t0) | (32 & ~t0);
 }
 
 nNetwork::SearchResultPtr* nNetwork::SearchResultListPtr::getSearchResultPtr(u32 index) {
@@ -173,27 +187,14 @@ nNetwork::SearchResultPtr* nNetwork::SearchResultListPtr::getSearchResultPtr(u32
 }
 
 void nNetwork::SearchResultListPtr::setSearchResultPtr(nNetwork::SearchResultPtr* pptr, u32 index) {
-    // Approximate from the ELF
-    mResult[index].mpSearchResult = pptr->mpSearchResult;
-    mResult[index].mInfo.mpSessionInfo = pptr->mInfo.mpSessionInfo;
-    mResult[index].mInfo.mList.mpSearchKeyList = pptr->mInfo.mList.mpSearchKeyList;
-    mResult[index].mInfo.mList.mList[0].mpKey = pptr->mInfo.mList.mList[0].mpKey;
-    mResult[index].mInfo.mList.mList[1].mpKey = pptr->mInfo.mList.mList[1].mpKey;
-    mResult[index].mInfo.mList.mList[2].mpKey = pptr->mInfo.mList.mList[2].mpKey;
-    mResult[index].mInfo.mList.mList[3].mpKey = pptr->mInfo.mList.mList[3].mpKey;
-    mResult[index].mInfo.mList.mList[4].mpKey = pptr->mInfo.mList.mList[4].mpKey;
-    mResult[index].mInfo.mList.mList[5].mpKey = pptr->mInfo.mList.mList[5].mpKey;
-    mResult[index].mInfo.mList.mList[6].mpKey = pptr->mInfo.mList.mList[6].mpKey;
-    mResult[index].mInfo.mList.mList[7].mpKey = pptr->mInfo.mList.mList[7].mpKey;
-    mResult[index].mInfo.mBinary.mpBinary = pptr->mInfo.mBinary.mpBinary;
-    MT_CTSTR t0 = pptr->mName;
-    mResult[index].mPing.mRtt = pptr->mPing.mRtt;
-    mResult[index].mName = t0;
+    mResult[index] = *pptr;
 }
 
-__attribute__((weak)) void nNetwork::SearchResultListPtr::init(MtNetSession::SearchResultList& list) {
-    DDON_STUB("nNetwork::SearchResultListPtr::init")
-    /* stub */
+void nNetwork::SearchResultListPtr::init(MtNetSession::SearchResultList& list) {
+    mpSearchResultList = &list;
+    for (u32 i = 0; i < 32; i++) {
+        mResult[i].init(list.mResult[i]);
+    }
 }
 
 void nNetwork::SearchResultPtr::setBinary(MtNetSessionInfo::Binary* binary) {
@@ -205,9 +206,13 @@ void nNetwork::SearchResultPtr::setBinary(MtNetSessionInfo::Binary* binary) {
     ::memcpy(static_cast<void*>(&mpSearchResult->mSessionInfo.mBinary.mBuffer[0]), static_cast<const void*>(binary), binary->mDataLength);
 }
 
-__attribute__((weak)) void nNetwork::SearchResultPtr::createProperty(MtPropertyList& s) {
-    DDON_STUB("nNetwork::SearchResultPtr::createProperty")
-    /* stub */
+void nNetwork::SearchResultPtr::createProperty(MtPropertyList& s) {
+    if (mpSearchResult == nullptr) {
+        return;
+    }
+    s << ::MtProperty(static_cast<MtObject*>(this), "Name", &mName, 3u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "Rtt", &mPing.mRtt, 0u, 0u);
+    mInfo.::nNetwork::SessionInfoPtr::createProperty(s);
 }
 
 MtUI* nNetwork::SearchResultPtr::createUI(MtProperty& prop) {
@@ -238,8 +243,81 @@ MtUI* nNetwork::SessionInfoPtr::createUI(MtProperty& prop) {
     return this->::MtObject::createUI(prop);
 }
 
-__attribute__((weak)) void nNetwork::SessionInfoPtr::init(MtNetSessionInfo& info) {
-    DDON_STUB("nNetwork::SessionInfoPtr::init")
-    /* stub */
+void nNetwork::SessionInfoPtr::init(MtNetSessionInfo& info) {
+    mpSessionInfo = &info;
+    mList.mpSearchKeyList = &info.mSearchKeyList;
+    for (u32 t0 = 0; t0 < 8; t0++) {
+        mList.mList[t0].mpKey = &info.mSearchKeyList.mSearchKey[t0];
+    }
+    mBinary.mpBinary = &info.mBinary;
+}
+
+const MtDTI& nNetwork::UpdaterPtr::getDTI() const {
+    return nNetwork::UpdaterPtr::DTI;
+}
+
+void nNetwork::UpdaterPtr::createProperty(MtPropertyList& s) {
+    if (mpUpdater == nullptr) {
+        return;
+    }
+    s << ::MtProperty(static_cast<MtObject*>(this), "BoardId", &mpUpdater->mBoardId, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "UniqueId", static_cast<MtObject*>(&mpUpdater->mUniqueId), 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "Value", &mpUpdater->mValue, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "OptionNum", &mpUpdater->mOptionNum, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "mScoreOptionPtr", static_cast<MtObject*>(&mScoreOptionPtr[0]), 32u, 8u);
+}
+
+MtUI* nNetwork::UpdaterPtr::createUI(MtProperty& prop) {
+    return this->::MtObject::createUI(prop);
+}
+
+__attribute__((weak)) MtObject* nNetwork::UpdaterPtr::MyDTI::newInstance() const {
+    DDON_STUB("nNetwork::UpdaterPtr::MyDTI::newInstance")
+    return nullptr;
+}
+
+inline nNetwork::SearchKeyPtr::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nNetwork::SearchKeyPtr::MyDTI nNetwork::SearchKeyPtr::DTI("nNetwork::SearchKeyPtr", &::MtObject::DTI, 16ul, 0u, 2u);
+
+inline nNetwork::SearchKeyListPtr::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nNetwork::SearchKeyListPtr::MyDTI nNetwork::SearchKeyListPtr::DTI("nNetwork::SearchKeyListPtr", &::MtObject::DTI, 144ul, 0u, 2u);
+
+inline nNetwork::SearchFilterPtr::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nNetwork::SearchFilterPtr::MyDTI nNetwork::SearchFilterPtr::DTI("nNetwork::SearchFilterPtr", &::MtObject::DTI, 32ul, 0u, 2u);
+
+inline nNetwork::SearchFilterListPtr::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nNetwork::SearchFilterListPtr::MyDTI nNetwork::SearchFilterListPtr::DTI("nNetwork::SearchFilterListPtr", &::MtObject::DTI, 272ul, 0u, 2u);
+
+inline nNetwork::UpdaterPtr::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nNetwork::UpdaterPtr::MyDTI nNetwork::UpdaterPtr::DTI("nNetwork::UpdaterPtr", &::MtObject::DTI, 144ul, 0u, 0u);
+
+inline nNetwork::ScoreOptionPtr::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nNetwork::ScoreOptionPtr::MyDTI nNetwork::ScoreOptionPtr::DTI("nNetwork::ScoreOptionPtr", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline void* nNetwork::SearchFilterListPtr::operator new(size_t sz, u32 align) {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::nNetwork::SearchFilterListPtr::DTI)->memAlloc(sz, align, ::nNetwork::SearchFilterListPtr::DTI.::MtDTI::getID());
+}
+
+inline void* nNetwork::SearchFilterPtr::operator new(size_t sz, u32 align) {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::nNetwork::SearchFilterPtr::DTI)->memAlloc(sz, align, ::nNetwork::SearchFilterPtr::DTI.::MtDTI::getID());
+}
+
+inline void* nNetwork::SearchKeyListPtr::operator new(size_t sz, u32 align) {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::nNetwork::SearchKeyListPtr::DTI)->memAlloc(sz, align, ::nNetwork::SearchKeyListPtr::DTI.::MtDTI::getID());
+}
+
+inline void nNetwork::SearchResultPtr::init(MtNetSession::SearchResult& result) {
+    mpSearchResult = &result;
+    mName = result.mName;
+    mInfo.init(result.mSessionInfo);
 }
 

@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <sce_atomic.h>
+#include <system_error>
 #include "cScenario.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -11,6 +12,9 @@
 #include "../../MT/MtString.h"
 #include "cAreaHit.h"
 #include "cScenarioElement.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rScenario.h"
 #include "sAreaHit.h"
 #include "sInputManager.h"
@@ -40,8 +44,16 @@ cScenario::cScenario(SCENARIO_PRIO_ENUM prio) {
 }
 
 cScenario::~cScenario() {
-    DDON_STUB("cScenario::~cScenario")
-    /* stub */
+    if (mpParam != nullptr) {
+        delete mpParam;
+        mpParam = nullptr;
+    }
+    if (mpArg != nullptr) {
+        delete mpArg;
+        mpArg = nullptr;
+    }
+    releaseArea();
+    sOmManager::getInstance()->deleteWarpList(this);
 }
 
 void cScenario::createProperty(MtPropertyList& s) {
@@ -108,14 +120,36 @@ cAreaHit* cScenario::createArea() {
     return mpArea;
 }
 
-__attribute__((weak)) void cScenario::releaseArea() {
-    DDON_STUB("cScenario::releaseArea")
-    /* stub */
+void cScenario::releaseArea() {
+    if (getSysStatus(SYS_STATUS_SET_AREA)) {
+        sAreaHit::getInstance()->release(mpArea);
+        mpArea = nullptr;
+        setSysStatus(SYS_STATUS_SET_AREA, false);
+    } else if (mpArea != nullptr) {
+        delete mpArea;
+        mpArea = nullptr;
+    }
 }
 
-__attribute__((weak)) void cScenario::setAreaShape(AreaHitShape* pShape) {
-    DDON_STUB("cScenario::setAreaShape")
-    /* stub */
+void cScenario::setAreaShape(AreaHitShape* pShape) {
+    if (pShape == nullptr) {
+        return;
+    }
+    cAreaHit* pArea = getArea();
+    if (pArea == nullptr) {
+        pArea = createArea();
+    }
+    if (pArea == nullptr) {
+        return;
+    }
+    pArea->copyShape(pShape);
+    if (pShape->getAngleFlag()) {
+        pArea->setAttribute(0x2000000);
+    }
+    if (pShape->getTowardFlag()) {
+        pArea->setAttribute(0x4000000);
+    }
+    delete pShape;
 }
 
 AreaHitShape* cScenario::getAreaShape() {
@@ -201,7 +235,6 @@ bool cScenario::isEnable() {
 }
 
 bool cScenario::isHit() {
-    // Approximate from the ELF
     return static_cast<bool>(mStatus & 1u);
 }
 
@@ -214,7 +247,6 @@ void cScenario::kill() {
 }
 
 bool cScenario::isDone() {
-    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 56)) & 8) >> 3);
 }
 
@@ -222,13 +254,15 @@ bool cScenario::checkStatus(u32 st) {
     return (st & mStatus) != 0;
 }
 
-__attribute__((weak)) void cScenario::setStatus(u32 st, bool b) {
-    DDON_STUB("cScenario::setStatus")
-    /* stub */
+void cScenario::setStatus(u32 st, bool b) {
+    if (b) {
+        mStatus = st | mStatus;
+    } else {
+        mStatus = mStatus & (~st);
+    }
 }
 
 bool cScenario::isDetect() {
-    // Approximate from the ELF
     if (getArea() != nullptr) {
         if (getCheckType() == 1) {
             return mpParam->mDetectAttr == (mpParam->mDetectAttr & getArea()->mDetect);
@@ -248,10 +282,10 @@ SCENARIO_PRIO_ENUM cScenario::getPriority() {
     return static_cast<SCENARIO_PRIO_ENUM>(mpParam->mPriority);
 }
 
-__attribute__((weak)) void cScenario::setDummyU32(u32) {
+void cScenario::setDummyU32(u32) {
 }
 
-__attribute__((weak)) void cScenario::copyData(cScenarioData* pSrc) {
+void cScenario::copyData(cScenarioData* pSrc) {
     if (pSrc == nullptr) {
         return;
     }
@@ -284,11 +318,7 @@ __attribute__((weak)) void cScenario::copyData(cScenarioData* pSrc) {
     }
 }
 
-inline cScenario::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cScenario::MyDTI cScenario::DTI("cScenario", &::MtObject::DTI, 72ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cScenario::MyDTI::newInstance() const {
+MtObject* cScenario::MyDTI::newInstance() const {
     return new (16u) cScenario(SCENARIO_PRIO_04_DEF);
 }
 
@@ -319,18 +349,14 @@ cScenarioArg& cScenarioArg::operator=(const cScenarioArg& s) {
     return *this;
 }
 
-__attribute__((weak)) void cScenarioArg::createProperty(MtPropertyList& s) {
+void cScenarioArg::createProperty(MtPropertyList& s) {
 }
 
 MtUI* cScenarioArg::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-inline cScenarioArg::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cScenarioArg::MyDTI cScenarioArg::DTI("cScenarioArg", &::MtObject::DTI, 56ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cScenarioArg::MyDTI::newInstance() const {
+MtObject* cScenarioArg::MyDTI::newInstance() const {
     // workaround
     return new (::MtMemoryAllocator::getAllocator(::cScenarioArg::DTI)->memAlloc(sizeof(cScenarioArg), 16u, ::cScenarioArg::DTI.getID())) cScenarioArg(nullptr);
 }
@@ -343,7 +369,6 @@ cScenarioParam::~cScenarioParam() {
 }
 
 cScenarioParam& cScenarioParam::operator=(const cScenarioParam& s) {
-    // Approximate from the ELF
     mStatus = s.mStatus;
     mDetectAttr = s.mDetectAttr;
     mTaskType = s.mTaskType;
@@ -366,11 +391,19 @@ MtUI* cScenarioParam::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
+MtObject* cScenarioParam::MyDTI::newInstance() const {
+    return new (16u) cScenarioParam;
+}
+
+inline cScenario::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cScenario::MyDTI cScenario::DTI("cScenario", &::MtObject::DTI, 72ul, 0u, 0u);
+
 inline cScenarioParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cScenarioParam::MyDTI cScenarioParam::DTI("cScenarioParam", &::MtObject::DTI, 32ul, 0u, 0u);
 
-MtObject* cScenarioParam::MyDTI::newInstance() const {
-    return new (16u) cScenarioParam;
-}
+inline cScenarioArg::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cScenarioArg::MyDTI cScenarioArg::DTI("cScenarioArg", &::MtObject::DTI, 56ul, 0u, 0u);
 

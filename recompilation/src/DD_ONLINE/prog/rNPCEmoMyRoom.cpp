@@ -30,10 +30,10 @@ rNPCEmoMyRoom::~rNPCEmoMyRoom() {
     mArrayNum = 0;
 }
 
-__attribute__((weak)) void rNPCEmoMyRoom::clear() {
+void rNPCEmoMyRoom::clear() {
 }
 
-__attribute__((weak)) bool rNPCEmoMyRoom::load(MtStream& in) {
+bool rNPCEmoMyRoom::load(MtStream& in) {
     MtDataReader r(in, 4096);
     if (r.readU32() != 0x6d656e) {
         return false;
@@ -69,7 +69,7 @@ __attribute__((weak)) bool rNPCEmoMyRoom::load(MtStream& in) {
     return true;
 }
 
-__attribute__((weak)) bool rNPCEmoMyRoom::save(MtStream& out) {
+bool rNPCEmoMyRoom::save(MtStream& out) {
     MtDataWriter w(out, 4096, 4096);
     w.writeU32(0x6d656e);
     w.writeU32(DATA_VERSION);
@@ -116,10 +116,6 @@ rNPCEmoMyRoom::InfoBinary* rNPCEmoMyRoom::getInfo(u32 index) const {
     }
 }
 
-inline rNPCEmoMyRoom::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rNPCEmoMyRoom::MyDTI rNPCEmoMyRoom::DTI("rNPCEmoMyRoom", &::cResource::DTI, 128ul, 0u, 0u);
-
 MtObject* rNPCEmoMyRoom::MyDTI::newInstance() const {
     return new (16u) rNPCEmoMyRoom;
 }
@@ -136,17 +132,23 @@ rNPCEmoMyRoom::InfoBinary::~InfoBinary() {
     mMotListNum = 0;
 }
 
-__attribute__((weak)) u32 rNPCEmoMyRoom::InfoBinary::getMotionNo(u32 idx, u8 sex) {
+u32 rNPCEmoMyRoom::InfoBinary::getMotionNo(u32 idx, u8 sex) {
     if (idx < getMotListNum()) {
         MotDataBinary* data = getMotList(idx);
-        if (data != nullptr && data->mMotNoM >= 0) {
-            if (sex != 0 && data->mMotNoW >= 0) {
-                return (BANK_EMO << 8) | data->mMotNoW;
+        if (data != nullptr) {
+            if (data->mMotNoM > -1) {
+                if (sex != 0) {
+                    if (data->mMotNoW > -1) {
+                        return static_cast<u32>(data->mMotNoW | 1536);
+                    }
+                }
+                return static_cast<u32>(data->mMotNoM | 1536);
             }
-            return (BANK_EMO << 8) | data->mMotNoM;
         }
+        return 0xFFFFFFFF;
+    } else {
+        return 0xFFFFFFFF;
     }
-    return -1;
 }
 
 s16 rNPCEmoMyRoom::InfoBinary::getFinger(u32 idx) {
@@ -183,10 +185,6 @@ u32 rNPCEmoMyRoom::InfoBinary::getMotListNum() {
     return mMotListNum;
 }
 
-inline rNPCEmoMyRoom::InfoBinary::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rNPCEmoMyRoom::InfoBinary::MyDTI rNPCEmoMyRoom::InfoBinary::DTI("rNPCEmoMyRoom::InfoBinary", &::MtObject::DTI, 32ul, 0u, 0u);
-
 MtObject* rNPCEmoMyRoom::InfoBinary::MyDTI::newInstance() const {
     return new (16u) rNPCEmoMyRoom::InfoBinary;
 }
@@ -195,11 +193,19 @@ const MtDTI& rNPCEmoMyRoom::InfoBinary::MotDataBinary::getDTI() const {
     return rNPCEmoMyRoom::InfoBinary::MotDataBinary::DTI;
 }
 
+MtObject* rNPCEmoMyRoom::InfoBinary::MotDataBinary::MyDTI::newInstance() const {
+    return new (16u) rNPCEmoMyRoom::InfoBinary::MotDataBinary;
+}
+
 inline rNPCEmoMyRoom::InfoBinary::MotDataBinary::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 rNPCEmoMyRoom::InfoBinary::MotDataBinary::MyDTI rNPCEmoMyRoom::InfoBinary::MotDataBinary::DTI("rNPCEmoMyRoom::InfoBinary::MotDataBinary", &::MtObject::DTI, 16ul, 0u, 0u);
 
-MtObject* rNPCEmoMyRoom::InfoBinary::MotDataBinary::MyDTI::newInstance() const {
-    return new (16u) rNPCEmoMyRoom::InfoBinary::MotDataBinary;
-}
+inline rNPCEmoMyRoom::InfoBinary::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rNPCEmoMyRoom::InfoBinary::MyDTI rNPCEmoMyRoom::InfoBinary::DTI("rNPCEmoMyRoom::InfoBinary", &::MtObject::DTI, 32ul, 0u, 0u);
+
+inline rNPCEmoMyRoom::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rNPCEmoMyRoom::MyDTI rNPCEmoMyRoom::DTI("rNPCEmoMyRoom", &::cResource::DTI, 128ul, 0u, 0u);
 

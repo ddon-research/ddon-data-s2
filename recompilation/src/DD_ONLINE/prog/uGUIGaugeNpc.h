@@ -51,6 +51,7 @@ using u32 = unsigned int;
 
 class uGUIGaugeNpcBase : public uGUIBase
 {
+    friend class uGUIGaugeNpc;
 public:
     enum MODE
     {
@@ -340,8 +341,23 @@ inline void* uGUITouchTargetSelector::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../XFramework/cGUIInstance.h"
+#include "rArchiveListArray.h"
 #include "sPlayerManager.h"
 #include "uPlayer.h"
+
+inline uGUIGaugeNpc::StatusInfo::StatusInfo() {
+    mParam.init();
+}
+
+inline void* uGUIGaugeNpcBase::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIGaugeNpcBase::DTI)->memAlloc(sz, align, ::uGUIGaugeNpcBase::DTI.::MtDTI::getID());
+}
+
+inline uGUIGaugeNpcBase::uGUIGaugeNpcBase() : uGUIBase(0u, false), mpGUIRes(nullptr), mWorldOffset(MtVector3::Zero), mPrioPos(MtVector3::Zero), mMode(MODE_INVALID), mpUnit(nullptr), mpHuman(nullptr), mpINST_Null(nullptr), mpINST_Null_all(nullptr), mpINST_target(nullptr), mpINST_msg_name(nullptr), mpINST_msg_npcname(nullptr), mpINST_fix_gaugepc(nullptr), mpINST_fix_icon00(nullptr), mpINST_fix_icon_quest(nullptr), mpINST_autorun_icon(nullptr), mpINST_fix_classicon(nullptr), mpINST_areamaster_icon(nullptr), mpINST_sos_icon(nullptr), mpINST_Null_charges(nullptr), mpINST_fix_jyoutais() {
+    orBaseF(BASEF_HUD);
+    setEndType(ENDTYPE_EXIT);
+    setArcTag(rArchiveListArray::convTagId("uGUIGaugeNpc"), 0u, false);
+}
 
 inline MtAllocator* uGUIGaugeNpc::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIGaugeNpc::DTI);

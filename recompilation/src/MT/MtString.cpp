@@ -9,7 +9,7 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) MT_CTSTR MtString::stristr(MT_CTSTR from, MT_CTSTR key) {
+MT_CTSTR MtString::stristr(MT_CTSTR from, MT_CTSTR key) {
     for (const MT_CHAR* pCursor = from; *pCursor != 0; pCursor++) {
         const MT_CHAR uCursor = (*pCursor & 0x80) ? *pCursor : static_cast<MT_CHAR>(toupper(*pCursor));
         const MT_CHAR uKey = (*key & 0x80) ? *key : static_cast<MT_CHAR>(toupper(*key));
@@ -33,7 +33,7 @@ __attribute__((weak)) MT_CTSTR MtString::stristr(MT_CTSTR from, MT_CTSTR key) {
     return nullptr;
 }
 
-__attribute__((weak)) void MtString::concat(MT_CHAR c) {
+void MtString::concat(MT_CHAR c) {
     const MT_CHAR s[2] = {c, 0};
     MtString t1(s);
     if (t1.value != nullptr) {
@@ -50,7 +50,7 @@ __attribute__((weak)) void MtString::concat(MT_CHAR c) {
     }
 }
 
-__attribute__((weak)) void MtString::concat(MT_CTSTR str) {
+void MtString::concat(MT_CTSTR str) {
     MtString t1(str);
     if (t1.value != nullptr) {
         if (value != nullptr) {
@@ -66,7 +66,7 @@ __attribute__((weak)) void MtString::concat(MT_CTSTR str) {
     }
 }
 
-__attribute__((weak)) const MtString& MtString::format(MT_CTSTR format, ...) {
+const MtString& MtString::format(MT_CTSTR format, ...) {
         va_list marker;
         const u32 sizeAlloc = 1024u;
         MT_CHAR temp[sizeAlloc];
@@ -92,7 +92,19 @@ s32 MtString::compare(MtString::STRING* a, MtString::STRING* b) const {
 }
 
 __attribute__((weak)) MtString::STRING* MtString::concat(MtString::STRING* a, MtString::STRING* b) {
-    DDON_STUB("MtString::concat")
-    return nullptr;
+    u32 length = a->length + b->length;
+    STRING* v = static_cast<STRING*>(mpAllocator->memAlloc(sizeof(STRING) + length, 16u));
+    v->ref = 1;
+    v->length = length;
+    u8* d = v->str;
+    size_t i;
+    for (i = 0; i < a->length; i++) {
+        *d++ = a->str[i];
+    }
+    for (i = 0; i < b->length; i++) {
+        *d++ = b->str[i];
+    }
+    *d = '\0';
+    return v;
 }
 

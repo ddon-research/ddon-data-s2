@@ -19,38 +19,6 @@
 #define DDON_STUB(name)
 #endif
 
-void nCaplink::ChatGroupListGetAns::init() {
-    // Approximate from the ELF
-    this->::nCaplink::ContextListener::init();
-    mChatGroupInfoTbl.mAutoDelete = true;
-    if (mChatGroupInfoTbl.mLength != 0) {
-        u32 v0_0 = mChatGroupInfoTbl.mLength;
-        unsigned int i0_3 = 0;
-        u32 v1_0;
-        for (;;) {
-            if (mChatGroupInfoTbl.mpArray[i0_3] == nullptr) {
-                v1_0 = v0_0;
-            } else {
-                delete mChatGroupInfoTbl.mpArray[i0_3];
-                v1_0 = mChatGroupInfoTbl.mLength;
-            }
-            if ((i0_3 + 1u) < v1_0) {
-                v0_0 = v1_0;
-                i0_3 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    if (mChatGroupInfoTbl.mpArray != nullptr) {
-        ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(mChatGroupInfoTbl.mpArray));
-    }
-    mChatGroupInfoTbl.mpArray = nullptr;
-    mChatGroupInfoTbl.mBufsiz = 0;
-    mChatGroupInfoTbl.mLength = 0;
-    mTotal = 0;
-}
-
 const MtDTI& nCaplink::ChatGroupListGetReqCtx::getDTI() const {
     return nCaplink::ChatGroupListGetReqCtx::DTI;
 }
@@ -60,7 +28,6 @@ void* nCaplink::ChatGroupListGetReqCtx::operator new(size_t sz, u32 align) {
 }
 
 nCaplink::ChatGroupListGetReqCtx::ChatGroupListGetReqCtx(MT_CTSTR datetime, s32 offset, s32 count) : nCaplink::HttpRequestContext(48) {
-    // Approximate from the ELF
     mGroupName.value = nullptr;
     mDatetime.value = nullptr;
     mKeyword.value = nullptr;
@@ -95,14 +62,93 @@ nCaplink::ChatGroupListGetReqCtx::ChatGroupListGetReqCtx(MT_CTSTR datetime, s32 
     }
 }
 
-__attribute__((weak)) void nCaplink::ChatGroupListGetReqCtx::update() {
-    DDON_STUB("nCaplink::ChatGroupListGetReqCtx::update")
-    /* stub */
+void nCaplink::ChatGroupListGetReqCtx::update() {
+    nCaplink::HttpRequestContext::update();
+    switch (mHttpClientListener.getStatus()) {
+    case HttpClientListener::STATUS_FIN: {
+        MtString str;
+        s32 ret = nCaplink::Object::decryptString(str, mHttpClientListener.getRecieveStr(), nCaplink::Object::getCommonKey());
+        if (ret != 0) {
+            nCaplink::ChatGroupListGetAns* pListener = static_cast<nCaplink::ChatGroupListGetAns*>(mpListener);
+            if (pListener != nullptr) {
+                pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                pListener->setError(3, ret, "decryptString unknown error.");
+            }
+        } else {
+            MtMemoryStream stream(const_cast<char*>(str.ptr()), str.length(), 1);
+            MtJsonReader json_reader(stream);
+            JsonParser parser;
+            parser.setParent(this);
+            json_reader.parse(parser);
+            nCaplink::ChatGroupListGetAns* pListener = static_cast<nCaplink::ChatGroupListGetAns*>(mpListener);
+            if (pListener != nullptr) {
+                if (mCode == 20000) {
+                    pListener->setTotal(mTotal);
+                    pListener->setStatus(nCaplink::ContextListener::STATUS_FINISH);
+                    pListener->setChatGroupInfoTbl(&mChatGroupInfoTbl);
+                } else {
+                    pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                    pListener->setError(2, mCode, mDetailMessage.ptr());
+                }
+            }
+        }
+        mIsInProgress = false;
+        break;
+    }
+    case HttpClientListener::STATUS_ERROR: {
+        nCaplink::ChatGroupListGetAns* pListener = static_cast<nCaplink::ChatGroupListGetAns*>(mpListener);
+        if (pListener != nullptr) {
+            pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+            pListener->setError(0, mHttpClientListener.getError(), "cHttpClient Error.");
+        }
+        mIsInProgress = false;
+        break;
+    }
+    case HttpClientListener::STATUS_MAINTENANCE: {
+        nCaplink::ChatGroupListGetAns* pListener = static_cast<nCaplink::ChatGroupListGetAns*>(mpListener);
+        if (pListener != nullptr) {
+            pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+            pListener->setError(2, 9000, "Caplink Maintenance.");
+        }
+        mIsInProgress = false;
+        break;
+    }
+    }
 }
 
-__attribute__((weak)) void nCaplink::ChatGroupListGetReqCtx::request() {
-    DDON_STUB("nCaplink::ChatGroupListGetReqCtx::request")
-    /* stub */
+void nCaplink::ChatGroupListGetReqCtx::request() {
+    u32 index_num = 0;
+    mResultCode = 0;
+    if (mpHttpClient != nullptr) {
+        MtString data;
+        MtString tmp;
+        if (mDatetime.length() != 0) {
+            data += tmp.format("from_datetime=%s", mDatetime.ptr());
+            index_num++;
+        }
+        if (mOffset >= 0) {
+            if (index_num != 0) {
+                data += "&";
+            }
+            data += tmp.format("offset=%d", mOffset);
+            index_num++;
+        }
+        if (mCount >= 0) {
+            if (index_num != 0) {
+                data += "&";
+            }
+            data += tmp.format("count=%d", mCount);
+        }
+        s32 ret = mpHttpClient->sendRequest(&mHttpClientListener, nCaplink::Object::sCaplinkUrl, makeRequestBody("/chat/group/list", data), cHttpClient::METHOD_GET, nullptr, nullptr, 0);
+        if (ret != 0) {
+            nCaplink::ChatGroupListGetAns* pListener = static_cast<nCaplink::ChatGroupListGetAns*>(mpListener);
+            if (pListener != nullptr) {
+                pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                pListener->setError(0, ret, "http send error.");
+            }
+            mIsInProgress = false;
+        }
+    }
 }
 
 inline nCaplink::ChatGroupListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -110,7 +156,6 @@ inline nCaplink::ChatGroupListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI
 nCaplink::ChatGroupListGetReqCtx::MyDTI nCaplink::ChatGroupListGetReqCtx::DTI("ChatGroupListGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 200ul, 0u, 0u);
 
 MtObject* nCaplink::ChatGroupListGetReqCtx::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nCaplink::ChatGroupListGetReqCtx;
 }
 
@@ -122,12 +167,16 @@ void nCaplink::ChatGroupListGetReqCtx::JsonParser::endArray() {
     mbArray = false;
 }
 
-__attribute__((weak)) void nCaplink::ChatGroupListGetReqCtx::JsonParser::beginObject() {
+void nCaplink::ChatGroupListGetReqCtx::JsonParser::beginObject() {
 }
 
-__attribute__((weak)) void nCaplink::ChatGroupListGetReqCtx::JsonParser::endObject() {
-    DDON_STUB("nCaplink::ChatGroupListGetReqCtx::JsonParser::endObject")
-    /* stub */
+void nCaplink::ChatGroupListGetReqCtx::JsonParser::endObject() {
+    if (mbArray) {
+        nCaplink::cChatGroupInfo* info = new (16u) nCaplink::cChatGroupInfo(mIdType, mId, mStatus, mVisible, mGroupName, mGroupSkinId, mOwnerUniqueId, mOwnerNickname, mOwnerIcon, mLastChatId, mReadChatId, mMemberTotal, mMemberLimit, mUpdatedAt);
+        if (info != nullptr) {
+            mpParent->mChatGroupInfoTbl.add(info);
+        }
+    }
 }
 
 __attribute__((weak)) void nCaplink::ChatGroupListGetReqCtx::JsonParser::fieldName(MT_CTSTR chars, const u32 length) {
@@ -135,12 +184,25 @@ __attribute__((weak)) void nCaplink::ChatGroupListGetReqCtx::JsonParser::fieldNa
     /* stub */
 }
 
-__attribute__((weak)) void nCaplink::ChatGroupListGetReqCtx::JsonParser::string(MT_CTSTR chars, const u32 length) {
-    DDON_STUB("nCaplink::ChatGroupListGetReqCtx::JsonParser::string")
-    /* stub */
+void nCaplink::ChatGroupListGetReqCtx::JsonParser::string(MT_CTSTR chars, const u32 length) {
+    if (mbId) {
+        mId = chars;
+    } else if (mbGroupName) {
+        mGroupName = chars;
+    } else if (mbOwnerUniqueId) {
+        mOwnerUniqueId = chars;
+    } else if (mbOwnerNickname) {
+        mOwnerNickname = chars;
+    } else if (mbOwnerIcon) {
+        mOwnerIcon = chars;
+    } else if (mbUpdatedAt) {
+        mUpdatedAt = chars;
+    } else if (mbDetailMessage) {
+        mpParent->setDetailMessage(chars);
+    }
 }
 
-__attribute__((weak)) void nCaplink::ChatGroupListGetReqCtx::JsonParser::number(u64 value) {
+void nCaplink::ChatGroupListGetReqCtx::JsonParser::number(u64 value) {
 }
 
 void nCaplink::ChatGroupListGetReqCtx::JsonParser::number(s64 value) {
@@ -185,6 +247,6 @@ void nCaplink::ChatGroupListGetReqCtx::JsonParser::number(s64 value) {
     }
 }
 
-__attribute__((weak)) void nCaplink::ChatGroupListGetReqCtx::JsonParser::number(f64 value) {
+void nCaplink::ChatGroupListGetReqCtx::JsonParser::number(f64 value) {
 }
 

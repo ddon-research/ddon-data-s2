@@ -380,6 +380,10 @@ inline void cGUIExtNetMgr::clearCustomSkillReceiveFlags() {
     }
 }
 
+inline void cGUIExtNetMgr::clearOrbGainParamReceiveFlags() {
+    mData.ReceiveOrbGainExtendParam = false;
+}
+
 inline MtAllocator* cGUIExtNetMgr::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cGUIExtNetMgr::DTI);
 }
@@ -391,6 +395,21 @@ inline void* cGUIExtNetMgr::operator new(size_t sz, u32 align) {
 inline void cGUIExtNetMgr::setCogId(MT_CTSTR pId) {
     mData.CogId.format("%s", pId);
     mData.ReceiveGetCogId = true;
+}
+
+inline cGUIExtNetMgr::BasicAbilityInfo::BasicAbilityInfo() : mMsgIndex(65535u), mSortNo(0u), mIconId(0u), mCost(0u), mJobId(0u), mMaxLv(0u) {
+}
+
+inline cGUIExtNetMgr::PresetEquip::PresetEquip() : ItemId(0u) {
+}
+
+inline cGUIExtNetMgr::PresetEquipInfo::PresetEquipInfo() : JobId(0u) {
+}
+
+inline cGUIExtNetMgr::WarpPoint::WarpPoint() : Id(), Num(0u) {
+}
+
+inline cGUIExtNetMgr::_REQData::_REQData() : Bit(0), Param(0), IsRequest(false) {
 }
 
 inline void cGUIExtNetMgr::operator delete(void* p_addr) {

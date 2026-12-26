@@ -257,3 +257,54 @@ namespace nCameraGame {
     bool addAnlgAngle(f32& outA, f32 anlg, f32 maxDeg, bool isRev, f32 fTime);
 
 }  // namespace nCameraGame
+
+// Included after the classes: the generic bodies below need these complete.
+#include "nDDOMath.h"
+
+#include <math.h>
+inline bool nCameraGame::addAnlgAngleHermite(f32& outA, f32 anlg, f32 maxDeg, bool isRev, f32 fTime, const MtHermiteCurve& curve) {
+    bool ctrl = false;
+    if (clampPadAnlg(anlg, isRev)) {
+        if (anlg < 0.0f) {
+            anlg = -curve.getValue(fabs(anlg));
+        } else {
+            anlg = curve.getValue(anlg);
+        }
+        f32 rad = maxDeg * 0.017453294f;
+        rad *= anlg;
+        rad *= fTime;
+        outA = nDDOMath::clampRadian(outA + rad);
+        ctrl = true;
+    }
+    return ctrl;
+}
+
+inline bool nCameraGame::addAnlgAngleMouse(f32& outA, f32 anlg, bool isRev) {
+    bool ctrl = false;
+    f32 deg = anlg * 30.0f / 300.0f;
+    if (fabsf(deg) > 3.0f) {
+        ctrl = true;
+    }
+    f32 rad = deg * 0.017453294f;
+    if (isRev) {
+        rad = -rad;
+    }
+    outA = nDDOMath::clampRadian(outA + rad);
+    return ctrl;
+}
+
+inline bool nCameraGame::clampPadAnlg(f32& anlg, bool isRev) {
+    if (MtMath::absf(anlg) > 0.205f) {
+        if (anlg > 0.85f) {
+            anlg = 1.0f;
+        }
+        if (anlg < -0.85f) {
+            anlg = -1.0f;
+        }
+        if (isRev) {
+            anlg = -anlg;
+        }
+        return true;
+    }
+    return false;
+}

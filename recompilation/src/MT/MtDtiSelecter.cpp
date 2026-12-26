@@ -39,9 +39,12 @@ MT_CTSTR MtDtiSelecter::getSelectDtiName() const {
     }
 }
 
-__attribute__((weak)) void MtDtiSelecter::setSelectDtiName(const MtString& NewDtiName) {
-    DDON_STUB("MtDtiSelecter::setSelectDtiName")
-    /* stub */
+void MtDtiSelecter::setSelectDtiName(const MtString& NewDtiName) {
+    const MtDTI* t0 = MtDTI::from(NewDtiName.ptr(), MtDTI::mDTI);
+    if (mpUseDTI == t0) {
+        return;
+    }
+    mpUseDTI = t0;
 }
 
 u32 MtDtiSelecter::getSelectDtiID() const {

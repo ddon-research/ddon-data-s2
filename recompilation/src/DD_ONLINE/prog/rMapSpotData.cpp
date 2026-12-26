@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "rMapSpotData.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -13,6 +14,9 @@
 #include "../../MT/MtString.h"
 #include "../../XFramework/cResource.h"
 #include "../../generated/shared/nDDOIO.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/rGUIMessage.h"
 #include "../../XFramework/sGUI.h"
 #include "sGUIExt.h"
@@ -45,7 +49,7 @@ MT_CTSTR rMapSpotData::getName() const {
     return "rMapSpotData";
 }
 
-__attribute__((weak)) bool rMapSpotData::load(MtStream& in) {
+bool rMapSpotData::load(MtStream& in) {
     MtDataReader r(in, MtDataReader::DEFAULT_BUFFERSIZE);
     if (r.readU32() != 0x64736d) {
         return false;
@@ -78,10 +82,6 @@ __attribute__((weak)) void rMapSpotData::setupSpotMsgId() {
     /* stub */
 }
 
-inline rMapSpotData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rMapSpotData::MyDTI rMapSpotData::DTI("rMapSpotData", &::cResource::DTI, 128ul, 0u, 0u);
-
 MtObject* rMapSpotData::MyDTI::newInstance() const {
     return new (16u) rMapSpotData;
 }
@@ -102,12 +102,15 @@ MtUI* rMapSpotData::Data::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
+MtObject* rMapSpotData::Data::MyDTI::newInstance() const {
+    return new (16u) rMapSpotData::Data;
+}
+
 inline rMapSpotData::Data::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 rMapSpotData::Data::MyDTI rMapSpotData::Data::DTI("rMapSpotData::Data", &::MtObject::DTI, 48ul, 0u, 0u);
 
-MtObject* rMapSpotData::Data::MyDTI::newInstance() const {
-    // Approximate from the ELF
-    return new (16u) rMapSpotData::Data;
-}
+inline rMapSpotData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rMapSpotData::MyDTI rMapSpotData::DTI("rMapSpotData", &::cResource::DTI, 128ul, 0u, 0u);
 

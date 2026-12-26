@@ -24,6 +24,7 @@ class MtDTI;
 struct MtNetError;
 class MtObject;
 class aStage;
+class aTitle;
 class cNetGameServer;
 class cPartyMemberInfo;
 class cSeedGameSvConnection;
@@ -148,6 +149,7 @@ namespace nSessionManager {
     class cNetSessionManager : public ::MtObject
     {
         friend class ::aStage;
+        friend class ::aTitle;
         friend class ::cNetGameServer;
         friend class ::cSeedGameSvConnection;
         friend class nSessionManager::MyListener;
@@ -418,6 +420,10 @@ inline void nSessionManager::cNetSessionManager::setQuickMatchJob(s32 job) {
     this->mQuickMatchJob = job;
 }
 
+inline nNet::cProgress* nSessionManager::cNetSessionManager::getSessionManager_ProgExe() {
+    return this->mpExeProgress;
+}
+
 inline u32 nSessionManager::cNetSessionManager::getSessionChannel() {
     return this->mSessionChannel;
 }
@@ -432,6 +438,19 @@ inline nSessionManager::MyListener* nSessionManager::cNetSessionManager::getList
 
 inline u32 nSessionManager::cNetSessionManager::getPartyReqCharId(s32 index) {
     return this->mPartyReqInfo[index].m_LeaderBaseInfo.m_unCharacterID;
+}
+
+inline s32 nSessionManager::cNetSessionManager::getSessionIdFromCommand(nNet::cProgress::CMD cmd) {
+    return cmd & nNet::cProgress::CMD_VALUE_MASK;
+}
+
+inline bool nSessionManager::cNetSessionManager::isGameSessionOnline() {
+    return isSessionOnline(0);
+}
+
+inline void nSessionManager::cNetSessionManager::setIsPartyInvited(bool flag) {
+    mIsPartyInvited = flag;
+    mIsPartyInvitedAnnounce = false;
 }
 
 inline void* nSessionManager::MyListener::operator new(size_t sz, u32 align) {

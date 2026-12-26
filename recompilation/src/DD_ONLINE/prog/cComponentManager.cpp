@@ -46,19 +46,31 @@ void cComponentManager::setOwner(MtObject* pOwner) {
     mpOwner = pOwner;
 }
 
-__attribute__((weak)) void cComponentManager::setupComponentPtr() {
-    DDON_STUB("cComponentManager::setupComponentPtr")
-    /* stub */
+void cComponentManager::setupComponentPtr() {
+    for (cpComponent::Iterator Itr(getRootComponent()); !Itr.isEnd(); Itr.next()) {
+        cpComponent* pComp = Itr.getComponent();
+        if (pComp != nullptr) {
+            pComp->setupComponentPtr();
+        }
+    }
 }
 
-__attribute__((weak)) void cComponentManager::setup() {
-    DDON_STUB("cComponentManager::setup")
-    /* stub */
+void cComponentManager::setup() {
+    for (cpComponent::Iterator Itr(getRootComponent()); !Itr.isEnd(); Itr.next()) {
+        cpComponent* pComp = Itr.getComponent();
+        if (pComp != nullptr) {
+            pComp->setup();
+        }
+    }
 }
 
-__attribute__((weak)) void cComponentManager::move() {
-    DDON_STUB("cComponentManager::move")
-    /* stub */
+void cComponentManager::move() {
+    for (cpComponent::Iterator Itr(getRootComponent()); !Itr.isEnd(); Itr.next()) {
+        cpComponent* pComp = Itr.getComponent();
+        if (pComp != nullptr) {
+            pComp->move();
+        }
+    }
 }
 
 __attribute__((weak)) void cComponentManager::sync() {
@@ -71,24 +83,46 @@ __attribute__((weak)) void cComponentManager::moveAfter() {
     /* stub */
 }
 
-__attribute__((weak)) void cComponentManager::kill() {
-    DDON_STUB("cComponentManager::kill")
-    /* stub */
+void cComponentManager::kill() {
+    for (cpComponent::Iterator Itr(getRootComponent()); !Itr.isEnd(); Itr.next()) {
+        cpComponent* pComp = Itr.getComponent();
+        if (pComp != nullptr) {
+            pComp->kill();
+        }
+    }
 }
 
-__attribute__((weak)) void cComponentManager::updatePtr() {
-    DDON_STUB("cComponentManager::updatePtr")
-    /* stub */
+void cComponentManager::updatePtr() {
+    if (mpOwner != nullptr && mpOwner->isKindOf(cUnit::DTI)) {
+        cUnit* pUnit = static_cast<cUnit*>(mpOwner);
+        if (pUnit == nullptr || !pUnit->isEnable()) {
+            mpOwner = nullptr;
+        }
+    }
+    for (cpComponent::Iterator Itr(getRootComponent()); !Itr.isEnd(); Itr.next()) {
+        cpComponent* pComp = Itr.getComponent();
+        if (pComp != nullptr) {
+            pComp->updatePtr();
+        }
+    }
 }
 
-__attribute__((weak)) void cComponentManager::updateEfcHandle() {
-    DDON_STUB("cComponentManager::updateEfcHandle")
-    /* stub */
+void cComponentManager::updateEfcHandle() {
+    for (cpComponent::Iterator Itr(getRootComponent()); !Itr.isEnd(); Itr.next()) {
+        cpComponent* pComp = Itr.getComponent();
+        if (pComp != nullptr) {
+            pComp->updateEfcHandle();
+        }
+    }
 }
 
-__attribute__((weak)) void cComponentManager::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    DDON_STUB("cComponentManager::applyWorldOffset")
-    /* stub */
+void cComponentManager::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    for (cpComponent::Iterator Itr(getRootComponent()); !Itr.isEnd(); Itr.next()) {
+        cpComponent* pComp = Itr.getComponent();
+        if (pComp != nullptr) {
+            pComp->applyWorldOffset(offset, absolute_offset);
+        }
+    }
 }
 
 cpComponent* cComponentManager::find(const MtDTI& DTI, bool IsKindOf) {
@@ -99,33 +133,48 @@ cpComponent* cComponentManager::find(const MtDTI& DTI, bool IsKindOf) {
     }
 }
 
-__attribute__((weak)) void cComponentManager::deleteComponent() {
-    DDON_STUB("cComponentManager::deleteComponent")
-    /* stub */
+void cComponentManager::deleteComponent() {
+    MtArray components;
+    for (cpComponent::Iterator Itr(getRootComponent()); !Itr.isEnd(); Itr.next()) {
+        components.add(Itr.getComponent());
+    }
+    components.deleteAll(true);
 }
 
-__attribute__((weak)) cpComponent* cComponentManager::getComponent(u32 index) {
-    DDON_STUB("cComponentManager::getComponent")
+cpComponent* cComponentManager::getComponent(u32 index) {
+    if (getRootComponent() == nullptr) {
+        return nullptr;
+    }
+    for (cpComponent::Iterator Itr(getRootComponent()); !Itr.isEnd(); Itr.next()) {
+        if (Itr.getIndex() == static_cast<s32>(index)) {
+            return Itr.getComponent();
+        }
+    }
     return nullptr;
 }
 
-__attribute__((weak)) u32 cComponentManager::getComponentNum() {
-    DDON_STUB("cComponentManager::getComponentNum")
-    return {};
+u32 cComponentManager::getComponentNum() {
+    if (getRootComponent() == nullptr) {
+        return 0;
+    }
+    u32 Num = 0;
+    for (cpComponent::Iterator Itr(getRootComponent()); !Itr.isEnd(); Itr.next()) {
+        ++Num;
+    }
+    return Num;
 }
 
-__attribute__((weak)) void cComponentManager::setComponent(cpComponent* pComp, u32 index) {
+void cComponentManager::setComponent(cpComponent* pComp, u32 index) {
 }
 
-__attribute__((weak)) void cComponentManager::setComponentNum(u32) {
+void cComponentManager::setComponentNum(u32) {
 }
 
 inline cComponentManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cComponentManager::MyDTI cComponentManager::DTI("cComponentManager", &::MtObject::DTI, 24ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cComponentManager::MyDTI::newInstance() const {
-    DDON_STUB("cComponentManager::MyDTI::newInstance")
-    return nullptr;
+MtObject* cComponentManager::MyDTI::newInstance() const {
+    return new (16u) cComponentManager;
 }
 

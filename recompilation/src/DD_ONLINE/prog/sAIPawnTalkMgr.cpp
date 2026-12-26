@@ -5,6 +5,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <system_error>
 #include "sAIPawnTalkMgr.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -23,6 +24,9 @@
 #include "../../XFramework/cSystem.h"
 #include "cTalkMsgData.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rAIPawnAutoWordTbl.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -56,6 +60,25 @@ void* sAIPawnTalkMgr::operator new(size_t sz, u32 align) {
     return sAIPawnTalkMgr::getAllocator()->memAlloc(sz, align, sAIPawnTalkMgr::DTI.getID());
 }
 
+sAIPawnTalkMgr::sAIPawnTalkMgr() {
+    if (sAIPawnTalkMgr::mpInstance == nullptr) {
+        sAIPawnTalkMgr::mpInstance = this;
+    }
+    mReqNum = 0;
+    mReqCounter = 0;
+    mAIPawnTalkWaitStakAdd = false;
+    mPawnTalknTargetCoreTimer = 0.0f;
+    mPawnTalkFieldInTimer = 0.0f;
+    mPawnTalkFieldInOldLobby = false;
+    mIsSituationInBase = false;
+    mIsSituationInBaseArea = false;
+    mIsSituationTargetCore = false;
+    mPawnTalkQuestSuccsessTimer = 0.0f;
+    mPawnTalkQuestFailedTimer = 0.0f;
+    mActiveRno = ACTIVE_RNO_WAIT;
+    mActiveSoundHandle = 0;
+}
+
 __attribute__((noinline)) sAIPawnTalkMgr::~sAIPawnTalkMgr() {
     DDON_STUB("sAIPawnTalkMgr::~sAIPawnTalkMgr")
     /* stub */
@@ -66,9 +89,10 @@ __attribute__((weak)) void sAIPawnTalkMgr::move() {
     /* stub */
 }
 
-__attribute__((weak)) void sAIPawnTalkMgr::reset() {
-    DDON_STUB("sAIPawnTalkMgr::reset")
-    /* stub */
+void sAIPawnTalkMgr::reset() {
+    releasePawnTalkMsgActive();
+    mpAIPawnTalkMotionTbl.releasePtr();
+    mpAIPawnTalkWordTbl.releasePtr();
 }
 
 __attribute__((weak)) void sAIPawnTalkMgr::initGame() {
@@ -82,7 +106,6 @@ __attribute__((weak)) void sAIPawnTalkMgr::initStage() {
 }
 
 void sAIPawnTalkMgr::reqPawnTalk(s32 talkPawnMemberIndex, u32 msgNo) {
-    // Approximate from the ELF
     if (msgNo == 0) {
         return;
     }
@@ -94,9 +117,24 @@ void sAIPawnTalkMgr::reqPawnTalk(s32 talkPawnMemberIndex, u32 msgNo) {
     }
 }
 
-__attribute__((weak)) void sAIPawnTalkMgr::updateSendPawnTalk() {
-    DDON_STUB("sAIPawnTalkMgr::updateSendPawnTalk")
-    /* stub */
+void sAIPawnTalkMgr::updateSendPawnTalk() {
+    u32 req_num = mReqNum;
+    if (req_num == 0) {
+        return;
+    }
+    req_num = (req_num < 8) ? req_num : 8;
+    req_num = (req_num < 8) ? req_num : 8;
+    for (u32 i = 0; i < req_num; i++) {
+        u32 pt_idx = mReqPartyIndexStack[i];
+        const cAIPawnTalkInfo* p_info = findPawnTalkInfo(pt_idx, false);
+        if (p_info != nullptr) {
+            if (p_info->mPawnMaster) {
+                sChat::getInstance()->sendPawnMessage(pt_idx, mReqMsgNoStack[i]);
+            }
+        }
+    }
+    mReqCounter = 0;
+    mReqNum = 0;
 }
 
 __attribute__((weak)) void sAIPawnTalkMgr::reqPawnTalkCore(sAIPawnTalkMgr::cAIPawnTalkInfo& info, u32 msgNo, bool usePos) {
@@ -137,19 +175,140 @@ __attribute__((weak)) bool sAIPawnTalkMgr::sortFuncAIPawnTalkWaitNode(const sAIP
     return {};
 }
 
-__attribute__((weak)) void sAIPawnTalkMgr::initPawnTalkInfo(s32 talkPawnMemberIndex) {
-    DDON_STUB("sAIPawnTalkMgr::initPawnTalkInfo")
-    /* stub */
+void sAIPawnTalkMgr::initPawnTalkInfo(s32 talkPawnMemberIndex) {
+    // Approximate from the ELF
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+            abort();
+            return;
+        }
+    }
+    u32 i = 0;
+    for (f32* v0_3 = &mTalkInfoStack.elems[0].mInfoLifeTime; i <= 15u; i = i + 1u, v0_3 += 60) {
+        if ((*v0_3) > 0.0f) {
+        } else {
+            mTalkInfoStack.elems[i].mPawnRealPos.x = MtVector3::Zero.x;
+            mTalkInfoStack.elems[i].mPawnRealPos.y = MtVector3::Zero.y;
+            mTalkInfoStack.elems[i].mPawnRealPos.z = MtVector3::Zero.z;
+            mTalkInfoStack.elems[i].mPawnRealPos.pad_ = 0.0f;
+            mTalkInfoStack.elems[i].mRefCnt = 0;
+            mTalkInfoStack.elems[i].mPawnMemberIndex = -1;
+            mTalkInfoStack.elems[i].mPawnStageNo = -1;
+            mTalkInfoStack.elems[i].mPawnMaster = false;
+            mTalkInfoStack.elems[i].mPawnLeave = false;
+            *v0_3 = 0.0f;
+            mTalkInfoStack.elems[i].mPawnFirstName.elems[12] = 0;
+            mTalkInfoStack.elems[i].mPawnFirstName.elems[8] = 0;
+            mTalkInfoStack.elems[i].mPawnFirstName.elems[9] = 0;
+            mTalkInfoStack.elems[i].mPawnFirstName.elems[10] = 0;
+            mTalkInfoStack.elems[i].mPawnFirstName.elems[11] = 0;
+            mTalkInfoStack.elems[i].mPawnFirstName.elems[0] = 0;
+            mTalkInfoStack.elems[i].mPawnFirstName.elems[1] = 0;
+            mTalkInfoStack.elems[i].mPawnFirstName.elems[2] = 0;
+            mTalkInfoStack.elems[i].mPawnFirstName.elems[3] = 0;
+            mTalkInfoStack.elems[i].mPawnFirstName.elems[4] = 0;
+            mTalkInfoStack.elems[i].mPawnFirstName.elems[5] = 0;
+            mTalkInfoStack.elems[i].mPawnFirstName.elems[6] = 0;
+            mTalkInfoStack.elems[i].mPawnFirstName.elems[7] = 0;
+            mTalkInfoStack.elems[i].mPawnPersonality = 0;
+            mTalkInfoStack.elems[i].mPawnPitch = 0;
+            mTalkInfoStack.elems[i].mPawnSex = 0;
+            mTalkInfoStack.elems[i].mPawnVoiceType = 0;
+            mTalkInfoStack.elems[i].mpVoiceRes.releasePtr();
+            mTalkInfoStack.elems[i].mTalkMsgData.reset();
+            mTalkInfoStack.elems[i].mPawnMemberIndex = talkPawnMemberIndex;
+            if (mTalkInfoStack.elems[i].updatePawnTalkInfo(true)) {
+                mTalkInfoStack.elems[i].mRefCnt = 1;
+                *v0_3 = 150.0f;
+            } else {
+                mTalkInfoStack.elems[i].mPawnMemberIndex = -1;
+            }
+            break;
+        }
+    }
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+            abort();
+            return;
+        }
+    }
 }
 
-__attribute__((weak)) void sAIPawnTalkMgr::releasePawnTalkInfo(s32 talkPawnMemberIndex) {
-    DDON_STUB("sAIPawnTalkMgr::releasePawnTalkInfo")
-    /* stub */
+void sAIPawnTalkMgr::releasePawnTalkInfo(s32 talkPawnMemberIndex) {
+    cAIPawnTalkInfo* p_info = nullptr;
+    lock();
+    for (u32 i = 0; i < 16; i++) {
+        if (mTalkInfoStack[i].mPawnMemberIndex != talkPawnMemberIndex) {
+            continue;
+        }
+        if (mTalkInfoStack[i].mInfoLifeTime <= 0.0f) {
+            continue;
+        }
+        if (mTalkInfoStack[i].mPawnLeave) {
+            continue;
+        }
+        p_info = &mTalkInfoStack[i];
+        break;
+    }
+    unlock();
+    if (p_info == nullptr) {
+        return;
+    }
+    if (p_info->mPawnLeave) {
+        return;
+    }
+    p_info->decRefCntPawnTalkInfo();
+    p_info->mPawnLeave = true;
 }
 
-__attribute__((weak)) sAIPawnTalkMgr::cAIPawnTalkInfo* sAIPawnTalkMgr::findPawnTalkInfo(s32 talkPawnMemberIndex, bool disablenLeave) {
-    DDON_STUB("sAIPawnTalkMgr::findPawnTalkInfo")
-    return nullptr;
+sAIPawnTalkMgr::cAIPawnTalkInfo* sAIPawnTalkMgr::findPawnTalkInfo(s32 talkPawnMemberIndex, bool disablenLeave) {
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
+    cAIPawnTalkInfo* v4_3;
+    if (!disablenLeave) {
+        for (unsigned int i2_1 = 0;;) {
+            if (mTalkInfoStack.elems[i2_1].mPawnMemberIndex == talkPawnMemberIndex) {
+                if (0.0f >= mTalkInfoStack.elems[i2_1].mInfoLifeTime) {
+                } else {
+                    v4_3 = &mTalkInfoStack.elems[i2_1];
+                    break;
+                }
+            }
+            if ((i2_1 + 1u) <= 15u) {
+                i2_1 += 1u;
+            } else {
+                v4_3 = nullptr;
+                break;
+            }
+        }
+    } else {
+        for (unsigned int i0_1 = 0;;) {
+            if (mTalkInfoStack.elems[i0_1].mPawnMemberIndex == talkPawnMemberIndex) {
+                if (0.0f >= mTalkInfoStack.elems[i0_1].mInfoLifeTime) {
+                } else {
+                    if (!mTalkInfoStack.elems[i0_1].mPawnLeave) {
+                        v4_3 = &mTalkInfoStack.elems[i0_1];
+                        break;
+                    }
+                }
+            }
+            if ((i0_1 + 1u) <= 15u) {
+                i0_1 += 1u;
+            } else {
+                v4_3 = nullptr;
+                break;
+            }
+        }
+    }
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
+    return v4_3;
 }
 
 __attribute__((weak)) u32 sAIPawnTalkMgr::getPawnTalkMotionGroup(cAIPawnTalkMotGroupArray& dst, u32 situation) {
@@ -270,9 +429,80 @@ f32 sAIPawnTalkMgr::lotAIPawnTalkWaitFrame(uDDOModel* pPawn, u32 motSituation) {
     }
 }
 
-__attribute__((weak)) u32 sAIPawnTalkMgr::getAIPawnTalkPartyInMsg(uDDOModel* pPawn) {
-    DDON_STUB("sAIPawnTalkMgr::getAIPawnTalkPartyInMsg")
-    return {};
+u32 sAIPawnTalkMgr::getAIPawnTalkPartyInMsg(uDDOModel* pPawn) {
+    nDDOUtility::cArray<u32, 6> msg;
+    u32 msg_num = 0;
+    cContextInterface& context = pPawn->getContextInterface();
+    switch (context.getPawnPersonality()) {
+    case 1:
+        msg[msg_num++] = 1;
+        msg[msg_num++] = 2;
+        msg[msg_num++] = 4;
+        msg[msg_num++] = 5;
+        msg[msg_num++] = 6;
+        break;
+    case 2:
+        msg[msg_num++] = 1;
+        msg[msg_num++] = 3;
+        msg[msg_num++] = 4;
+        msg[msg_num++] = 5;
+        msg[msg_num++] = 6;
+        break;
+    case 3:
+        msg[msg_num++] = 1;
+        msg[msg_num++] = 4;
+        msg[msg_num++] = 5;
+        msg[msg_num++] = 6;
+        break;
+    case 4:
+        msg[msg_num++] = 1;
+        msg[msg_num++] = 2;
+        msg[msg_num++] = 3;
+        msg[msg_num++] = 5;
+        msg[msg_num++] = 6;
+        break;
+    case 5:
+        msg[msg_num++] = 1;
+        msg[msg_num++] = 2;
+        msg[msg_num++] = 3;
+        msg[msg_num++] = 4;
+        msg[msg_num++] = 5;
+        msg[msg_num++] = 6;
+        break;
+    case 8:
+        msg[msg_num++] = 1;
+        msg[msg_num++] = 2;
+        msg[msg_num++] = 3;
+        msg[msg_num++] = 4;
+        msg[msg_num++] = 5;
+        break;
+    case 6:
+        msg[msg_num++] = 1;
+        msg[msg_num++] = 2;
+        msg[msg_num++] = 3;
+        msg[msg_num++] = 4;
+        msg[msg_num++] = 5;
+        msg[msg_num++] = 6;
+        break;
+    case 7:
+        msg[msg_num++] = 1;
+        msg[msg_num++] = 2;
+        msg[msg_num++] = 3;
+        msg[msg_num++] = 4;
+        msg[msg_num++] = 5;
+        msg[msg_num++] = 6;
+        break;
+    default:
+        msg[msg_num++] = 1;
+        msg[msg_num++] = 2;
+        msg[msg_num++] = 3;
+        msg[msg_num++] = 4;
+        msg[msg_num++] = 5;
+        msg[msg_num++] = 6;
+        break;
+    }
+    const u32 msg_idx = MtRandom::instance.randomU32() % msg_num;
+    return msg[msg_idx];
 }
 
 __attribute__((weak)) void sAIPawnTalkMgr::searchAIPawnTalkMotion(MtTypedArray<cAIPawnAutoMotionNode>& dst, uDDOModel* pPawn, u32 motGroup) {
@@ -290,10 +520,6 @@ __attribute__((weak)) cAIPawnAutoMotionNode* sAIPawnTalkMgr::lotPawnTalkMotNode(
     return nullptr;
 }
 
-inline sAIPawnTalkMgr::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sAIPawnTalkMgr::MyDTI sAIPawnTalkMgr::DTI("sAIPawnTalkMgr", &::cSystem::DTI, 5088ul, 0u, 0u);
-
 sAIPawnTalkMgr* sAIPawnTalkMgr::mpInstance;
 
 MtObject* sAIPawnTalkMgr::MyDTI::newInstance() const {
@@ -305,8 +531,7 @@ const MtDTI& sAIPawnTalkMgr::cAIPawnTalkInfo::getDTI() const {
 }
 
 sAIPawnTalkMgr::cAIPawnTalkInfo::~cAIPawnTalkInfo() {
-    DDON_STUB("sAIPawnTalkMgr::cAIPawnTalkInfo::~cAIPawnTalkInfo")
-    /* stub */
+    resetPawnTalkInfo();
 }
 
 __attribute__((weak)) bool sAIPawnTalkMgr::cAIPawnTalkInfo::updatePawnTalkInfo(bool full) {
@@ -315,7 +540,6 @@ __attribute__((weak)) bool sAIPawnTalkMgr::cAIPawnTalkInfo::updatePawnTalkInfo(b
 }
 
 void sAIPawnTalkMgr::cAIPawnTalkInfo::loadPawnTalkMsgData() {
-    // Approximate from the ELF
     switch (mPawnPersonality - 1u) {
         case 0:
         {
@@ -543,13 +767,8 @@ void sAIPawnTalkMgr::cAIPawnTalkInfo::loadPawnTalkMsgData() {
     }
 }
 
-inline sAIPawnTalkMgr::cAIPawnTalkInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sAIPawnTalkMgr::cAIPawnTalkInfo::MyDTI sAIPawnTalkMgr::cAIPawnTalkInfo::DTI("sAIPawnTalkMgr::cAIPawnTalkInfo", &::MtObject::DTI, 240ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* sAIPawnTalkMgr::cAIPawnTalkInfo::MyDTI::newInstance() const {
-    DDON_STUB("sAIPawnTalkMgr::cAIPawnTalkInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* sAIPawnTalkMgr::cAIPawnTalkInfo::MyDTI::newInstance() const {
+    return new (16u) cAIPawnTalkInfo;
 }
 
 const MtDTI& sAIPawnTalkMgr::cAIPawnTalkWaitNode::getDTI() const {
@@ -557,18 +776,24 @@ const MtDTI& sAIPawnTalkMgr::cAIPawnTalkWaitNode::getDTI() const {
 }
 
 sAIPawnTalkMgr::cAIPawnTalkWaitNode::~cAIPawnTalkWaitNode() {
-    DDON_STUB("sAIPawnTalkMgr::cAIPawnTalkWaitNode::~cAIPawnTalkWaitNode")
-    /* stub */
+    releasePawnTalkWaitNode();
 }
+
+MtObject* sAIPawnTalkMgr::cAIPawnTalkWaitNode::MyDTI::newInstance() const {
+    return new (16u) cAIPawnTalkWaitNode;
+}
+
+inline sAIPawnTalkMgr::cAIPawnTalkInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sAIPawnTalkMgr::cAIPawnTalkInfo::MyDTI sAIPawnTalkMgr::cAIPawnTalkInfo::DTI("sAIPawnTalkMgr::cAIPawnTalkInfo", &::MtObject::DTI, 240ul, 0u, 0u);
 
 inline sAIPawnTalkMgr::cAIPawnTalkWaitNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 sAIPawnTalkMgr::cAIPawnTalkWaitNode::MyDTI sAIPawnTalkMgr::cAIPawnTalkWaitNode::DTI("sAIPawnTalkMgr::cAIPawnTalkWaitNode", &::MtObject::DTI, 32ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* sAIPawnTalkMgr::cAIPawnTalkWaitNode::MyDTI::newInstance() const {
-    DDON_STUB("sAIPawnTalkMgr::cAIPawnTalkWaitNode::MyDTI::newInstance")
-    return nullptr;
-}
+inline sAIPawnTalkMgr::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sAIPawnTalkMgr::MyDTI sAIPawnTalkMgr::DTI("sAIPawnTalkMgr", &::cSystem::DTI, 5088ul, 0u, 0u);
 
 template MtTypedArray<cAIPawnAutoWordNode>::~MtTypedArray();
 

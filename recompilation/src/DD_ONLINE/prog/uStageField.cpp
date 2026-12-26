@@ -3,6 +3,7 @@
 #include <_pthread.h>
 #include <stdlib.h>
 #include <string.h>
+#include <system_error>
 #include <ymath.h>
 #include "uStageField.h"
 #include "../../MT/MtAllocator.h"
@@ -19,6 +20,9 @@
 #include "cSplitBase.h"
 #include "../../XFramework/cUnit.h"
 #include "../../generated/shared/nDDOMath.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "nStage.h"
 #include "sArchiveManager.h"
 #include "../../XFramework/sArea.h"
@@ -75,13 +79,7 @@ uStageFieldCtrl::uStageFieldCtrl() : mIsSetup(false), mIsSetupOffsetModel(false)
     mSplitArcAry.mAutoDelete = true;
 }
 
-uStageFieldCtrl::~uStageFieldCtrl() {
-    DDON_STUB("uStageFieldCtrl::~uStageFieldCtrl")
-    /* stub */
-}
-
 void uStageFieldCtrl::setup() {
-    // Approximate from the ELF
     this->cUnit::setup();
     if (updateLot(true, false)) {
         if (mSplitLotAry.mLength != 0) {
@@ -116,16 +114,34 @@ __attribute__((weak)) void uStageFieldCtrl::move() {
     /* stub */
 }
 
-__attribute__((weak)) void uStageFieldCtrl::draw(cDraw* pDraw) {
+void uStageFieldCtrl::draw(cDraw* pDraw) {
 }
 
-__attribute__((weak)) void uStageFieldCtrl::kill() {
-    DDON_STUB("uStageFieldCtrl::kill")
-    /* stub */
+void uStageFieldCtrl::kill() {
+    cUnit::kill();
+    u32 idx = 0;
+    while (idx < mSplitLotAry.length()) {
+        cSplitLot* pSplitLot = mSplitLotAry[idx];
+        if (pSplitLot != nullptr) {
+            mCS.lock();
+            mSplitLotAry.erase(idx);
+            mCS.unlock();
+        } else {
+            idx++;
+        }
+    }
+    idx = 0;
+    while (idx < mSplitArcAry.length()) {
+        cSplitArc* pSplitArc = mSplitArcAry[idx];
+        if (pSplitArc != nullptr) {
+            mSplitArcAry.erase(idx);
+        } else {
+            idx++;
+        }
+    }
 }
 
 void uStageFieldCtrl::updatePtr() {
-    // Approximate from the ELF
     u32 idx = 0;
     if (mSplitLotAry.mLength != 0) {
         do {
@@ -189,9 +205,14 @@ __attribute__((weak)) void uStageFieldCtrl::setBlockArcLoad(s32 stageNo, MtVecto
     /* stub */
 }
 
-__attribute__((weak)) bool uStageFieldCtrl::isBlockArcLoadOk() {
-    DDON_STUB("uStageFieldCtrl::isBlockArcLoadOk")
-    return {};
+bool uStageFieldCtrl::isBlockArcLoadOk() {
+    for (u32 i = 0; i < mSplitArcAry.length(); i++) {
+        cSplitArc* pSplitArc = mSplitArcAry[i];
+        if (pSplitArc != nullptr && pSplitArc->mArcTicket != sArchiveManager::INVALID_TICKET && !sArchiveManager::getInstance()->isTicketLoadFinish(pSplitArc->mArcTicket)) {
+            return false;
+        }
+    }
+    return true;
 }
 
 __attribute__((weak)) void uStageFieldCtrl::updateXZ() {
@@ -199,14 +220,32 @@ __attribute__((weak)) void uStageFieldCtrl::updateXZ() {
     /* stub */
 }
 
-__attribute__((weak)) bool uStageFieldCtrl::checkPlayerRange(s32 x, s32 z) {
-    DDON_STUB("uStageFieldCtrl::checkPlayerRange")
-    return {};
+bool uStageFieldCtrl::checkPlayerRange(s32 x, s32 z) {
+    MtVector3 plPos = getMyPlayerPos();
+    plPos = sWorldOffset::getInstance()->getRealPos(plPos);
+    return checkPlayerRangePos(x, z, plPos);
 }
 
-__attribute__((weak)) bool uStageFieldCtrl::checkPlayerRangePos(s32 x, s32 z, MtVector3& pos) const {
-    DDON_STUB("uStageFieldCtrl::checkPlayerRangePos")
-    return {};
+bool uStageFieldCtrl::checkPlayerRangePos(s32 x, s32 z, MtVector3& pos) const {
+    const MtVector3 offset(mSplitData.mLengthX * 0.5f, 0.0f, mSplitData.mLengthZ * 0.5f);
+    const MtVector3 split = sWorldOffset::getInstance()->getRealOffset(x, z);
+    const MtVector3 splitCenter = split + offset;
+    f32 enableLength = mSplitData.mLengthX * 1.25f;
+    const MtVector3 plXZPos(pos.x, 0.0f, pos.z);
+    const MtVector3 plPos = plXZPos.normalize();
+    const MtVector3 splitPos = splitCenter.normalize();
+    const MtVector3 baseVector(0.0f, 0.0f, 1.0f);
+    MtVector3 ar = plPos - splitPos;
+    MtVector3 subvec = ar.normalize();
+    f32 tc = subvec.innerProduct(baseVector);
+    f32 rad_atc = nDDOMath::dd_acos(tc);
+    rad_atc *= 2.0f;
+    f32 ts = fabs(sinf(rad_atc));
+    f32 Compensation = mSplitData.mLengthX * 1.41421354f - mSplitData.mLengthX;
+    f32 ex = ts * Compensation;
+    enableLength += ex;
+    f32 length = nDDOMath::getLengthXZ(splitCenter, pos);
+    return length < enableLength;
 }
 
 __attribute__((weak)) bool uStageFieldCtrl::updateLot(bool isBlocking, bool update) {

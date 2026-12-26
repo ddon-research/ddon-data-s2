@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uGUIHudCustomSkillPallet.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -7,7 +8,10 @@
 #include "../../XFramework/cGUIInstance.h"
 #include "cGUIUtility.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nHumanMsg.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/sGUI.h"
 #include "sGUIExt.h"
 #include "uGUIBase.h"
@@ -74,8 +78,7 @@ __attribute__((weak)) void uGUIHudCustomSkillPallet::onUpdateShow() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIHudCustomSkillPallet::setupInstances() {
-    // Approximate from the ELF
+void uGUIHudCustomSkillPallet::setupInstances() {
     cGUIInstance* t0 = getInstance(41u, false);
     if (t0 != nullptr) {
         t0->setVisible(false);

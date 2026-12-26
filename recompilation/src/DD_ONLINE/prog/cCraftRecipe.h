@@ -22,6 +22,7 @@ class MtString;
 class MtUI;
 class cCraftCapPassData;
 class rCraftCapPass;
+class sCraftManager;
 
 // Declarations
 class cCraftRecipe;
@@ -36,6 +37,7 @@ using u8 = unsigned char;
 
 class cCraftRecipe : public MtObject
 {
+    friend class sCraftManager;
 public:
     enum RECIPE_TYPE
     {
@@ -60,6 +62,7 @@ public:
 public:
     class cCraftRecipeList : public MtObject
     {
+        friend class cCraftRecipe;
     public:
         enum
         {
@@ -219,6 +222,9 @@ inline void* cCraftRecipe::cCraftRecipeList::operator new(size_t sz, void* p_add
     return p_addr;
 }
 
+inline cCraftRecipe::cCraftRecipeList::~cCraftRecipeList() {
+}
+
 inline u32 cCraftRecipe::cCraftRecipeList::getRecipeId() const {
     return this->mRecipeId;
 }
@@ -239,10 +245,26 @@ inline u32 cCraftRecipe::cCraftRecipeList::getType() const {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void cCraftRecipe::init() {
+    // unproven
+    clearRecipeList();
+}
+
+inline cCraftRecipe::cCraftRecipeList::cCraftRecipeList() : mRecipeId(0), mCategoryNo(0), mSortNo(0), mRank(0), mBagType(0), mType(0), mSubKey(), mElementNum(0), mEquipPoint(0), mColorSortNo(0) {
+}
+
+inline void* cCraftRecipe::cCraftRecipeList::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cCraftRecipe::cCraftRecipeList::DTI)->memAlloc(sz, align, ::cCraftRecipe::cCraftRecipeList::DTI.::MtDTI::getID());
+}
+
 inline void* cCraftRecipe::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cCraftRecipe::DTI)->memAlloc(sz, align, ::cCraftRecipe::DTI.::MtDTI::getID());
 }
 
 inline void cCraftRecipe::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cCraftRecipe::DTI)->memFree(p_addr);
+}
+
+inline void cCraftRecipe::cCraftRecipeList::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cCraftRecipe::cCraftRecipeList::DTI)->memFree(p_addr);
 }

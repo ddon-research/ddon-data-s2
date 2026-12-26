@@ -1265,6 +1265,113 @@ inline uGUIGPShop::cScrollCOGItemList::cScrollCOGItemList() : uGUIBase::cScrollL
 #include "../../XFramework/sGUI.h"
 #include "sGUIExt.h"
 
+inline void uGUIGPShop::clearAllShopMenuRequest() {
+    for (u32 idx = 0; idx < 8; idx++) {
+        mIsShopMenuRequest[idx] = false;
+    }
+}
+
+inline const CDataGPShopDisplayLineup* uGUIGPShop::getItemInfo() {
+    const s32 pos = mShopControl.getCurrentPos(4);
+    if (static_cast<u32>(pos) < mLineup[mShopControl.getCurrentPos(2)].length()) {
+        return mLineup[mShopControl.getCurrentPos(2)][pos];
+    }
+    return nullptr;
+}
+
+inline s32 uGUIGPShop::getNoUseListInstNo() {
+    for (u32 idx = 0; idx < MENU_LIST_MAX; idx++) {
+        if (mNoUseList[idx].mIndex == mStatusControl.getCurrentPos(4)) {
+            return idx;
+        }
+    }
+    return -1;
+}
+
+inline bool uGUIGPShop::isEnableDetailDisp() {
+    if (mType != SHOPTYPE_SHOP) {
+        return false;
+    }
+    return getItemInfo() != nullptr;
+}
+
+inline void uGUIGPShop::manageBrowser() {
+    manageExecBrowser();
+    if (mIsBrowserLowPriority && !static_cast<sGUIExt*>(sGUI::getInstance())->isEnableBrowser()) {
+        static_cast<sGUIExt*>(sGUI::getInstance())->setLowPriorityBrowser();
+    } else {
+        static_cast<sGUIExt*>(sGUI::getInstance())->resetPriorityBrowser();
+    }
+}
+
+inline void uGUIGPShop::setMyWindowStatusForBrowserExec(bool IsBrowserActive) {
+    mIsBrowserExec = IsBrowserActive;
+    mGuide.setVisible(!IsBrowserActive);
+}
+
+inline void uGUIGPShop::updateCommon() {
+    mClose.update();
+    updateGP();
+}
+
+inline void uGUIGPShop::_ItemIcon::clear() {
+    pItem = nullptr;
+    pAttr = nullptr;
+}
+
+inline void uGUIGPShop::_ShopList::clear() {
+    pNull = nullptr;
+    pPlate = nullptr;
+    pBuyButton = nullptr;
+    pBuyButtonMsg = nullptr;
+    pBuyPointerPos = nullptr;
+    pDetailButton = nullptr;
+    pDetailPointerPos = nullptr;
+    pCategory = nullptr;
+    pName = nullptr;
+    pPrice = nullptr;
+    pTimeUnit = nullptr;
+    pTime = nullptr;
+    isEnable = true;
+    Icon.clear();
+}
+
+inline uGUIGPShop::cScrollChargeDispList::cScrollChargeDispList() : mIndex(-1) {
+    mInst.clear();
+}
+
+inline MtAllocator* uGUIGPShop::cScrollChargeDispList::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIGPShop::cScrollChargeDispList::DTI);
+}
+
+inline void* uGUIGPShop::cScrollChargeDispList::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uGUIGPShop::cScrollChargeDispList::DTI.getID());
+}
+
+inline uGUIGPShop::cScrollShopDispList::cScrollShopDispList() : mIndex(-1), mInstId(-1) {
+    mInst.clear();
+}
+
+inline MtAllocator* uGUIGPShop::cScrollShopDispList::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIGPShop::cScrollShopDispList::DTI);
+}
+
+inline void* uGUIGPShop::cScrollShopDispList::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uGUIGPShop::cScrollShopDispList::DTI.getID());
+}
+
+inline uGUIGPShop::cScrollStatusDispList::cScrollStatusDispList() : mpMouseInst2(nullptr), mpMouseObj2(nullptr) {
+    mInst.clear();
+}
+
+inline MtAllocator* uGUIGPShop::cScrollStatusDispList::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIGPShop::cScrollStatusDispList::DTI);
+}
+
+inline void* uGUIGPShop::cScrollStatusDispList::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uGUIGPShop::cScrollStatusDispList::DTI.getID());
+}
+
 inline MtAllocator* uGUIGPShop::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIGPShop::DTI);
 }

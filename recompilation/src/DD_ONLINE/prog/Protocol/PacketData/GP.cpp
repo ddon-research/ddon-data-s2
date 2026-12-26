@@ -6,7 +6,6 @@
 #include "../../../../MT/MtAllocator.h"
 #include "../../../../MT/MtCollection.h"
 #include "../../../../MT/MtDTI.h"
-#include "../../../../MT/MtMemoryAllocator.h"
 #include "../../../../MT/MtObject.h"
 #include "../../../../MT/MtString.h"
 #include "../../cPacket.h"
@@ -22,13 +21,9 @@ void* CDataCAPtoGPChangeElement::operator new(size_t sz, u32 align) {
     return CDataCAPtoGPChangeElement::getAllocator()->memAlloc(sz, align, CDataCAPtoGPChangeElement::DTI.getID());
 }
 
-__attribute__((weak)) void CDataCAPtoGPChangeElement::operator delete(void* p_addr) {
+void CDataCAPtoGPChangeElement::operator delete(void* p_addr) {
     CDataCAPtoGPChangeElement::getAllocator()->memFree(p_addr);
 }
-
-inline CDataCAPtoGPChangeElement::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataCAPtoGPChangeElement::MyDTI CDataCAPtoGPChangeElement::DTI("CDataCAPtoGPChangeElement", &::CPacketDataBase::DTI, 40ul, 0u, 0u);
 
 MtObject* CDataCAPtoGPChangeElement::MyDTI::newInstance() const {
     return new (16u) CDataCAPtoGPChangeElement;
@@ -42,16 +37,20 @@ void* CDataGPCourseAvailable::operator new(size_t sz, u32 align) {
     return CDataGPCourseAvailable::getAllocator()->memAlloc(sz, align, CDataGPCourseAvailable::DTI.getID());
 }
 
-__attribute__((weak)) void CDataGPCourseAvailable::operator delete(void* p_addr) {
+void CDataGPCourseAvailable::operator delete(void* p_addr) {
     CDataGPCourseAvailable::getAllocator()->memFree(p_addr);
 }
 
-inline CDataGPCourseAvailable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataGPCourseAvailable::MyDTI CDataGPCourseAvailable::DTI("CDataGPCourseAvailable", &::CPacketDataBase::DTI, 48ul, 0u, 0u);
-
 MtObject* CDataGPCourseAvailable::MyDTI::newInstance() const {
     return new (16u) CDataGPCourseAvailable;
+}
+
+const MtDTI& CDataGPCourseEffect::getDTI() const {
+    return CDataGPCourseEffect::DTI;
+}
+
+MtObject* CDataGPCourseEffect::MyDTI::newInstance() const {
+    return new (16u) CDataGPCourseEffect;
 }
 
 const MtDTI& CDataGPCourseEffectParam::getDTI() const {
@@ -62,16 +61,20 @@ void* CDataGPCourseEffectParam::operator new(size_t sz, u32 align) {
     return CDataGPCourseEffectParam::getAllocator()->memAlloc(sz, align, CDataGPCourseEffectParam::DTI.getID());
 }
 
-__attribute__((weak)) void CDataGPCourseEffectParam::operator delete(void* p_addr) {
+void CDataGPCourseEffectParam::operator delete(void* p_addr) {
     CDataGPCourseEffectParam::getAllocator()->memFree(p_addr);
 }
 
-inline CDataGPCourseEffectParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataGPCourseEffectParam::MyDTI CDataGPCourseEffectParam::DTI("CDataGPCourseEffectParam", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
-
 MtObject* CDataGPCourseEffectParam::MyDTI::newInstance() const {
     return new (16u) CDataGPCourseEffectParam;
+}
+
+const MtDTI& CDataGPCourseEffectSet::getDTI() const {
+    return CDataGPCourseEffectSet::DTI;
+}
+
+MtObject* CDataGPCourseEffectSet::MyDTI::newInstance() const {
+    return new (16u) CDataGPCourseEffectSet;
 }
 
 const MtDTI& CDataGPCourseInfo::getDTI() const {
@@ -82,16 +85,11 @@ void* CDataGPCourseInfo::operator new(size_t sz, u32 align) {
     return CDataGPCourseInfo::getAllocator()->memAlloc(sz, align, CDataGPCourseInfo::DTI.getID());
 }
 
-__attribute__((weak)) void CDataGPCourseInfo::operator delete(void* p_addr) {
+void CDataGPCourseInfo::operator delete(void* p_addr) {
     CDataGPCourseInfo::getAllocator()->memFree(p_addr);
 }
 
-inline CDataGPCourseInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataGPCourseInfo::MyDTI CDataGPCourseInfo::DTI("CDataGPCourseInfo", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
-
 MtObject* CDataGPCourseInfo::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) CDataGPCourseInfo;
 }
 
@@ -103,16 +101,11 @@ void* CDataGPCourseValid::operator new(size_t sz, u32 align) {
     return CDataGPCourseValid::getAllocator()->memAlloc(sz, align, CDataGPCourseValid::DTI.getID());
 }
 
-__attribute__((weak)) void CDataGPCourseValid::operator delete(void* p_addr) {
+void CDataGPCourseValid::operator delete(void* p_addr) {
     CDataGPCourseValid::getAllocator()->memFree(p_addr);
 }
 
-inline CDataGPCourseValid::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataGPCourseValid::MyDTI CDataGPCourseValid::DTI("CDataGPCourseValid", &::CPacketDataBase::DTI, 48ul, 0u, 0u);
-
 MtObject* CDataGPCourseValid::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) CDataGPCourseValid;
 }
 
@@ -124,15 +117,11 @@ void* CDataGPDetail::operator new(size_t sz, u32 align) {
     return CDataGPDetail::getAllocator()->memAlloc(sz, align, CDataGPDetail::DTI.getID());
 }
 
-__attribute__((weak)) void CDataGPDetail::operator delete(void* p_addr) {
+void CDataGPDetail::operator delete(void* p_addr) {
     CDataGPDetail::getAllocator()->memFree(p_addr);
 }
 
-inline CDataGPDetail::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataGPDetail::MyDTI CDataGPDetail::DTI("CDataGPDetail", &::CPacketDataBase::DTI, 40ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* CDataGPDetail::MyDTI::newInstance() const {
+MtObject* CDataGPDetail::MyDTI::newInstance() const {
     // workaround
     CDataGPDetail* t1 = static_cast<CDataGPDetail*>(CDataGPDetail::operator new(sizeof(CDataGPDetail), 16u));
     new (t1) CDataGPDetail(*t1);
@@ -153,16 +142,20 @@ void* CDataGPEditVoiceBuyHistory::operator new(size_t sz, u32 align) {
     return CDataGPEditVoiceBuyHistory::getAllocator()->memAlloc(sz, align, CDataGPEditVoiceBuyHistory::DTI.getID());
 }
 
-__attribute__((weak)) void CDataGPEditVoiceBuyHistory::operator delete(void* p_addr) {
+void CDataGPEditVoiceBuyHistory::operator delete(void* p_addr) {
     CDataGPEditVoiceBuyHistory::getAllocator()->memFree(p_addr);
 }
 
-inline CDataGPEditVoiceBuyHistory::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataGPEditVoiceBuyHistory::MyDTI CDataGPEditVoiceBuyHistory::DTI("CDataGPEditVoiceBuyHistory", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
-
 MtObject* CDataGPEditVoiceBuyHistory::MyDTI::newInstance() const {
     return new (16u) CDataGPEditVoiceBuyHistory;
+}
+
+const MtDTI& CDataGPGetHistroy::getDTI() const {
+    return CDataGPGetHistroy::DTI;
+}
+
+MtObject* CDataGPGetHistroy::MyDTI::newInstance() const {
+    return new (16u) CDataGPGetHistroy;
 }
 
 const MtDTI& CDataGPPeriod::getDTI() const {
@@ -173,13 +166,9 @@ void* CDataGPPeriod::operator new(size_t sz, u32 align) {
     return CDataGPPeriod::getAllocator()->memAlloc(sz, align, CDataGPPeriod::DTI.getID());
 }
 
-__attribute__((weak)) void CDataGPPeriod::operator delete(void* p_addr) {
+void CDataGPPeriod::operator delete(void* p_addr) {
     CDataGPPeriod::getAllocator()->memFree(p_addr);
 }
-
-inline CDataGPPeriod::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataGPPeriod::MyDTI CDataGPPeriod::DTI("CDataGPPeriod", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
 
 MtObject* CDataGPPeriod::MyDTI::newInstance() const {
     return new (16u) CDataGPPeriod;
@@ -193,13 +182,9 @@ void* CDataGPShopBuyHistoryElement::operator new(size_t sz, u32 align) {
     return CDataGPShopBuyHistoryElement::getAllocator()->memAlloc(sz, align, CDataGPShopBuyHistoryElement::DTI.getID());
 }
 
-__attribute__((weak)) void CDataGPShopBuyHistoryElement::operator delete(void* p_addr) {
+void CDataGPShopBuyHistoryElement::operator delete(void* p_addr) {
     CDataGPShopBuyHistoryElement::getAllocator()->memFree(p_addr);
 }
-
-inline CDataGPShopBuyHistoryElement::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataGPShopBuyHistoryElement::MyDTI CDataGPShopBuyHistoryElement::DTI("CDataGPShopBuyHistoryElement", &::CPacketDataBase::DTI, 40ul, 0u, 0u);
 
 MtObject* CDataGPShopBuyHistoryElement::MyDTI::newInstance() const {
     return new (16u) CDataGPShopBuyHistoryElement;
@@ -213,22 +198,15 @@ void* CDataGPShopDisplayLineup::operator new(size_t sz, u32 align) {
     return CDataGPShopDisplayLineup::getAllocator()->memAlloc(sz, align, CDataGPShopDisplayLineup::DTI.getID());
 }
 
-__attribute__((weak)) void CDataGPShopDisplayLineup::operator delete(void* p_addr) {
+void CDataGPShopDisplayLineup::operator delete(void* p_addr) {
     CDataGPShopDisplayLineup::getAllocator()->memFree(p_addr);
 }
 
-CDataGPShopDisplayLineup::CDataGPShopDisplayLineup(u32 in_ID, u32 in_Category, u8 in_IconId, u32 in_GP, u32 in_DiscountType, u32 in_DiscountGP, const char* in_strName, const char* in_strComment, u32 in_LineupID, u32 in_BackIconID, u32 in_FrameIconID, u32 in_BehaviorAfterBuyingType) {
-    DDON_STUB("CDataGPShopDisplayLineup::CDataGPShopDisplayLineup")
-    /* stub */
+CDataGPShopDisplayLineup::CDataGPShopDisplayLineup(u32 in_ID, u32 in_Category, u8 in_IconId, u32 in_GP, u32 in_DiscountType, u32 in_DiscountGP, const char* in_strName, const char* in_strComment, u32 in_LineupID, u32 in_BackIconID, u32 in_FrameIconID, u32 in_BehaviorAfterBuyingType) : m_unID(in_ID), m_unCategory(in_Category), m_ucIconId(in_IconId), m_unGP(in_GP), m_unDiscountType(in_DiscountType), m_unDiscountGP(in_DiscountGP), m_wstrName(in_strName), m_wstrComment(in_strComment), m_unLineupID(in_LineupID), m_unBackIconID(in_BackIconID), m_unFrameIconID(in_FrameIconID), m_unBehaviorAfterBuyingType(in_BehaviorAfterBuyingType) {
 }
 
-inline CDataGPShopDisplayLineup::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataGPShopDisplayLineup::MyDTI CDataGPShopDisplayLineup::DTI("CDataGPShopDisplayLineup", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* CDataGPShopDisplayLineup::MyDTI::newInstance() const {
-    DDON_STUB("CDataGPShopDisplayLineup::MyDTI::newInstance")
-    return nullptr;
+MtObject* CDataGPShopDisplayLineup::MyDTI::newInstance() const {
+    return new (16u) CDataGPShopDisplayLineup;
 }
 
 const MtDTI& CDataGPShopDisplayType::getDTI() const {
@@ -239,13 +217,9 @@ void* CDataGPShopDisplayType::operator new(size_t sz, u32 align) {
     return CDataGPShopDisplayType::getAllocator()->memAlloc(sz, align, CDataGPShopDisplayType::DTI.getID());
 }
 
-__attribute__((weak)) void CDataGPShopDisplayType::operator delete(void* p_addr) {
+void CDataGPShopDisplayType::operator delete(void* p_addr) {
     CDataGPShopDisplayType::getAllocator()->memFree(p_addr);
 }
-
-inline CDataGPShopDisplayType::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataGPShopDisplayType::MyDTI CDataGPShopDisplayType::DTI("CDataGPShopDisplayType", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
 
 MtObject* CDataGPShopDisplayType::MyDTI::newInstance() const {
     return new (16u) CDataGPShopDisplayType;
@@ -255,13 +229,9 @@ const MtDTI& CDataGPShopLineupElementBase::getDTI() const {
     return CDataGPShopLineupElementBase::DTI;
 }
 
-__attribute__((weak)) void CDataGPShopLineupElementBase::operator delete(void* p_addr) {
+void CDataGPShopLineupElementBase::operator delete(void* p_addr) {
     CDataGPShopLineupElementBase::getAllocator()->memFree(p_addr);
 }
-
-inline CDataGPShopLineupElementBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataGPShopLineupElementBase::MyDTI CDataGPShopLineupElementBase::DTI("CDataGPShopLineupElementBase", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* CDataGPShopLineupElementBase::MyDTI::newInstance() const {
     return new (16u) CDataGPShopLineupElementBase;
@@ -275,13 +245,9 @@ void* CDataGPShopLineupElementCourse::operator new(size_t sz, u32 align) {
     return CDataGPShopLineupElementCourse::getAllocator()->memAlloc(sz, align, CDataGPShopLineupElementCourse::DTI.getID());
 }
 
-__attribute__((weak)) void CDataGPShopLineupElementCourse::operator delete(void* p_addr) {
+void CDataGPShopLineupElementCourse::operator delete(void* p_addr) {
     CDataGPShopLineupElementCourse::getAllocator()->memFree(p_addr);
 }
-
-inline CDataGPShopLineupElementCourse::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataGPShopLineupElementCourse::MyDTI CDataGPShopLineupElementCourse::DTI("CDataGPShopLineupElementCourse", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
 MtObject* CDataGPShopLineupElementCourse::MyDTI::newInstance() const {
     return new (16u) CDataGPShopLineupElementCourse;
@@ -295,13 +261,9 @@ void* CDataGPShopLineupElementItem::operator new(size_t sz, u32 align) {
     return CDataGPShopLineupElementItem::getAllocator()->memAlloc(sz, align, CDataGPShopLineupElementItem::DTI.getID());
 }
 
-__attribute__((weak)) void CDataGPShopLineupElementItem::operator delete(void* p_addr) {
+void CDataGPShopLineupElementItem::operator delete(void* p_addr) {
     CDataGPShopLineupElementItem::getAllocator()->memFree(p_addr);
 }
-
-inline CDataGPShopLineupElementItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataGPShopLineupElementItem::MyDTI CDataGPShopLineupElementItem::DTI("CDataGPShopLineupElementItem", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
 MtObject* CDataGPShopLineupElementItem::MyDTI::newInstance() const {
     return new (16u) CDataGPShopLineupElementItem;
@@ -315,13 +277,9 @@ void* CDataGPShopLineupElementPawn::operator new(size_t sz, u32 align) {
     return CDataGPShopLineupElementPawn::getAllocator()->memAlloc(sz, align, CDataGPShopLineupElementPawn::DTI.getID());
 }
 
-__attribute__((weak)) void CDataGPShopLineupElementPawn::operator delete(void* p_addr) {
+void CDataGPShopLineupElementPawn::operator delete(void* p_addr) {
     CDataGPShopLineupElementPawn::getAllocator()->memFree(p_addr);
 }
-
-inline CDataGPShopLineupElementPawn::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataGPShopLineupElementPawn::MyDTI CDataGPShopLineupElementPawn::DTI("CDataGPShopLineupElementPawn", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
 MtObject* CDataGPShopLineupElementPawn::MyDTI::newInstance() const {
     return new (16u) CDataGPShopLineupElementPawn;
@@ -331,10 +289,6 @@ const MtDTI& CDataGPShopLineupElementPawnVoice::getDTI() const {
     return CDataGPShopLineupElementPawnVoice::DTI;
 }
 
-inline CDataGPShopLineupElementPawnVoice::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataGPShopLineupElementPawnVoice::MyDTI CDataGPShopLineupElementPawnVoice::DTI("CDataGPShopLineupElementPawnVoice", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
-
 MtObject* CDataGPShopLineupElementPawnVoice::MyDTI::newInstance() const {
     return new (16u) CDataGPShopLineupElementPawnVoice;
 }
@@ -343,12 +297,87 @@ const MtDTI& CDataGPShopPickupElement::getDTI() const {
     return CDataGPShopPickupElement::DTI;
 }
 
+MtObject* CDataGPShopPickupElement::MyDTI::newInstance() const {
+    return new (16u) CDataGPShopPickupElement;
+}
+
+inline CDataCAPtoGPChangeElement::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataCAPtoGPChangeElement::MyDTI CDataCAPtoGPChangeElement::DTI("CDataCAPtoGPChangeElement", &::CPacketDataBase::DTI, 40ul, 0u, 0u);
+
+inline CDataGPDetail::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataGPDetail::MyDTI CDataGPDetail::DTI("CDataGPDetail", &::CPacketDataBase::DTI, 40ul, 0u, 0u);
+
+inline CDataGPPeriod::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataGPPeriod::MyDTI CDataGPPeriod::DTI("CDataGPPeriod", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
+
+inline CDataGPGetHistroy::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataGPGetHistroy::MyDTI CDataGPGetHistroy::DTI("CDataGPGetHistroy", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
+
+inline CDataGPShopDisplayType::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataGPShopDisplayType::MyDTI CDataGPShopDisplayType::DTI("CDataGPShopDisplayType", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
+
+inline CDataGPShopLineupElementBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataGPShopLineupElementBase::MyDTI CDataGPShopLineupElementBase::DTI("CDataGPShopLineupElementBase", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
+
+inline CDataGPShopDisplayLineup::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataGPShopDisplayLineup::MyDTI CDataGPShopDisplayLineup::DTI("CDataGPShopDisplayLineup", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
+
+inline CDataGPShopLineupElementCourse::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataGPShopLineupElementCourse::MyDTI CDataGPShopLineupElementCourse::DTI("CDataGPShopLineupElementCourse", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
+
+inline CDataGPShopLineupElementItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataGPShopLineupElementItem::MyDTI CDataGPShopLineupElementItem::DTI("CDataGPShopLineupElementItem", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
+
+inline CDataGPShopLineupElementPawn::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataGPShopLineupElementPawn::MyDTI CDataGPShopLineupElementPawn::DTI("CDataGPShopLineupElementPawn", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
+
+inline CDataGPShopLineupElementPawnVoice::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataGPShopLineupElementPawnVoice::MyDTI CDataGPShopLineupElementPawnVoice::DTI("CDataGPShopLineupElementPawnVoice", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
+
 inline CDataGPShopPickupElement::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 CDataGPShopPickupElement::MyDTI CDataGPShopPickupElement::DTI("CDataGPShopPickupElement", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
-MtObject* CDataGPShopPickupElement::MyDTI::newInstance() const {
-    // Approximate from the ELF
-    return new (16u) CDataGPShopPickupElement;
-}
+inline CDataGPShopBuyHistoryElement::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataGPShopBuyHistoryElement::MyDTI CDataGPShopBuyHistoryElement::DTI("CDataGPShopBuyHistoryElement", &::CPacketDataBase::DTI, 40ul, 0u, 0u);
+
+inline CDataGPCourseAvailable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataGPCourseAvailable::MyDTI CDataGPCourseAvailable::DTI("CDataGPCourseAvailable", &::CPacketDataBase::DTI, 48ul, 0u, 0u);
+
+inline CDataGPCourseValid::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataGPCourseValid::MyDTI CDataGPCourseValid::DTI("CDataGPCourseValid", &::CPacketDataBase::DTI, 48ul, 0u, 0u);
+
+inline CDataGPCourseEffect::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataGPCourseEffect::MyDTI CDataGPCourseEffect::DTI("CDataGPCourseEffect", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
+
+inline CDataGPCourseEffectSet::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataGPCourseEffectSet::MyDTI CDataGPCourseEffectSet::DTI("CDataGPCourseEffectSet", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
+
+inline CDataGPEditVoiceBuyHistory::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataGPEditVoiceBuyHistory::MyDTI CDataGPEditVoiceBuyHistory::DTI("CDataGPEditVoiceBuyHistory", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
+
+inline CDataGPCourseEffectParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataGPCourseEffectParam::MyDTI CDataGPCourseEffectParam::DTI("CDataGPCourseEffectParam", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
+
+inline CDataGPCourseInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataGPCourseInfo::MyDTI CDataGPCourseInfo::DTI("CDataGPCourseInfo", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 

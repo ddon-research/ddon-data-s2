@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cpHmHeadCtrl.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -16,6 +17,9 @@
 #include "cpLockOn.h"
 #include "cpRootComponent.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/sArea.h"
 #include "sAreaExt.h"
 #include "sLockOnManager.h"
@@ -39,31 +43,58 @@ void* cpHmHeadCtrl::operator new(size_t sz, u32 align) {
     return cpHmHeadCtrl::getAllocator()->memAlloc(sz, align, cpHmHeadCtrl::DTI.getID());
 }
 
-void cpHmHeadCtrl::setOwner(MtObject* pOwner) {
-    // Approximate from the ELF
-    mpOwner = pOwner;
-    const MtDTI& t0 = pOwner->getDTI();
-    MT_CTSTR v0_1 = uHuman::DTI.mName;
-    if (v0_1 != t0.mName) {
-        for (const MtDTI* v0_0 = &t0;;) {
-            if (v0_0->mpParent == nullptr) {
-                mpHuman = nullptr;
-                return;
-            } else {
-                if (v0_1 != v0_0->mpParent->mName) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    break;
-                }
-            }
-        }
-    }
-    mpHuman = static_cast<uHuman*>(pOwner);
+cpHmHeadCtrl::cpHmHeadCtrl() : mpHuman(nullptr), mDefaultCurve(0.0f, 0.0f, 0.245f, 0.3f, 0.446f, 0.123f, 0.71f, 0.04f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f), mCtrlMode(C_MODE_NORMAL), mOldActNo(0xffffffff), mWaitTime(90.0f), mWaitTimer(90.0f), mActPattern(0), mOldActPattern(0), mActIndex(0), mActTimer(0.0f), mActTimer2(0.0f), mActState(0), mThroughRequest(false) {
+    mActTbl[0][0].init(mDefaultCurve, 1, 1, 30.0f, 30.0f);
+    mActTbl[0][1].init(mDefaultCurve, 2, 2, 60.0f, 30.0f);
+    mActTbl[0][2].init(mDefaultCurve, 0, 3, 30.0f, 30.0f);
+    mActTbl[0][3] = cActParam();
+    mActTbl[0][4] = cActParam();
+    mActTbl[1][0].init(mDefaultCurve, 5, 1, 40.0f, 30.0f);
+    mActTbl[1][1].init(mDefaultCurve, 0, 2, 40.0f, 30.0f);
+    mActTbl[1][2] = cActParam();
+    mActTbl[1][3] = cActParam();
+    mActTbl[1][4] = cActParam();
+    mActTbl[2][0].init(mDefaultCurve, 6, 1, 30.0f, 30.0f);
+    mActTbl[2][1].init(mDefaultCurve, 0, 2, 30.0f, 30.0f);
+    mActTbl[2][2] = cActParam();
+    mActTbl[2][3] = cActParam();
+    mActTbl[2][4] = cActParam();
+    mTargetOfsTbl[0] = MtVector3(0.0f, 0.0f, 50.0f);
+    mTargetOfsTbl[1] = MtVector3(-50.0f, 0.0f, 25.0f);
+    mTargetOfsTbl[2] = MtVector3(50.0f, 0.0f, 25.0f);
+    mTargetOfsTbl[3] = MtVector3(-50.0f, 0.0f, -25.0f);
+    mTargetOfsTbl[4] = MtVector3(50.0f, 0.0f, -25.0f);
+    mTargetOfsTbl[5] = MtVector3(-50.0f, 20.0f, 25.0f);
+    mTargetOfsTbl[6] = MtVector3(50.0f, 20.0f, 25.0f);
 }
 
-__attribute__((weak)) void cpHmHeadCtrl::setup() {
-    DDON_STUB("cpHmHeadCtrl::setup")
-    /* stub */
+void cpHmHeadCtrl::setOwner(MtObject* pOwner) {
+    cpComponent::setOwner(pOwner);
+    mpHuman = static_cast<uHuman*>(pOwner->cast(uHuman::DTI));
+}
+
+void cpHmHeadCtrl::setup() {
+    // Approximate from the ELF
+    this->cpComponent::setup();
+    if (mpHuman != nullptr) {
+        if (mpHuman->mpHeadCtrl != nullptr) {
+            mpHuman->mpHeadCtrl->setActive(false);
+            cpRootComponent* pRootComponent = static_cast<cpRootComponent*>(getRootComponent());
+            if (pRootComponent != nullptr) {
+                pRootComponent->compMoveAfter.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpHmHeadCtrl::compMoveAfter, "");
+            }
+        } else {
+            cpRootComponent* pRootComponent = static_cast<cpRootComponent*>(getRootComponent());
+            if (pRootComponent != nullptr) {
+                pRootComponent->compMoveAfter.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpHmHeadCtrl::compMoveAfter, "");
+            }
+        }
+    } else {
+        cpRootComponent* pRootComponent = static_cast<cpRootComponent*>(getRootComponent());
+        if (pRootComponent != nullptr) {
+            pRootComponent->compMoveAfter.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpHmHeadCtrl::compMoveAfter, "");
+        }
+    }
 }
 
 void cpHmHeadCtrl::updatePtr() {
@@ -77,11 +108,10 @@ void cpHmHeadCtrl::updatePtr() {
     mpHuman = nullptr;
 }
 
-__attribute__((weak)) void cpHmHeadCtrl::move() {
+void cpHmHeadCtrl::move() {
 }
 
 void cpHmHeadCtrl::compMoveAfter() {
-    // Approximate from the ELF
     if (!isActive()) {
         return;
     }
@@ -122,7 +152,7 @@ void cpHmHeadCtrl::compMoveAfter() {
         } else {
             uDDOModel* pTouchTarget = mpHuman->getTouchSelectTarget();
             if (pTouchTarget != nullptr) {
-                if ((pTouchTarget->mUnitId & 4u) != 0) {
+                if (pTouchTarget->mIsCharacter) {
                     if (mCtrlMode != C_MODE_TOUCH_TARGET) {
                         mWaitTimer = mWaitTime;
                         mActTimer2 = 0.0f;
@@ -177,7 +207,6 @@ void cpHmHeadCtrl::compMoveAfter() {
 }
 
 void cpHmHeadCtrl::setActive(bool active) {
-    // Approximate from the ELF
     mActive = active;
     if (!active) {
         mWaitTimer = mWaitTime;
@@ -209,10 +238,6 @@ __attribute__((weak)) void cpHmHeadCtrl::updateLookAtTouchTargetMode() {
     /* stub */
 }
 
-inline cpHmHeadCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpHmHeadCtrl::MyDTI cpHmHeadCtrl::DTI("cpHmHeadCtrl", &::cpComponent::DTI, 1648ul, 0u, 0u);
-
 MtObject* cpHmHeadCtrl::MyDTI::newInstance() const {
     return new (16u) cpHmHeadCtrl;
 }
@@ -221,11 +246,15 @@ const MtDTI& cpHmHeadCtrl::cActParam::getDTI() const {
     return cpHmHeadCtrl::cActParam::DTI;
 }
 
+MtObject* cpHmHeadCtrl::cActParam::MyDTI::newInstance() const {
+    return new (16u) cpHmHeadCtrl::cActParam;
+}
+
 inline cpHmHeadCtrl::cActParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cpHmHeadCtrl::cActParam::MyDTI cpHmHeadCtrl::cActParam::DTI("cpHmHeadCtrl::cActParam", &::MtObject::DTI, 88ul, 0u, 0u);
 
-MtObject* cpHmHeadCtrl::cActParam::MyDTI::newInstance() const {
-    return new (16u) cpHmHeadCtrl::cActParam;
-}
+inline cpHmHeadCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpHmHeadCtrl::MyDTI cpHmHeadCtrl::DTI("cpHmHeadCtrl", &::cpComponent::DTI, 1648ul, 0u, 0u);
 

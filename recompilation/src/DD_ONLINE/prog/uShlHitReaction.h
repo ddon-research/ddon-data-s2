@@ -296,6 +296,9 @@ inline void* cShlParamHitReactionConditionStick::operator new(size_t sz, void* p
 inline cShlParamHitReactionConditionStick::cShlParamHitReactionConditionStick() : mCanChangeFrame(0.0f), mChangeEffectNo(0) {
 }
 
+inline cShlParamHitReactionConditionStick::~cShlParamHitReactionConditionStick() {
+}
+
 inline void* cShlParamHitReactionSpline::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -312,6 +315,9 @@ inline void* cShlParamHitReactionStick::operator new(size_t sz, void* p_addr) {
 inline cShlParamHitReactionStick::cShlParamHitReactionStick() {
     this->mCanChangeFrame = 0.0f;
     this->mChangeEffectNo = 0;
+}
+
+inline cShlParamHitReactionStick::~cShlParamHitReactionStick() {
 }
 
 inline void* uShlHitReactionConditionStick::operator new(size_t sz, void* p_addr) {
@@ -336,6 +342,47 @@ inline uShlHitReactionStick::uShlHitReactionStick() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "uShlBase.h"
+
+inline cHitReaction::cHitReaction() {
+    mReactionCooldown = 0.0f;
+    for (u32 i = 0; i < 8; ++i) {
+        mCheckHitEfcCtrl[i].uId = 65535u;
+        mCheckHitEfcCtrl[i].clearTimer = 0.0f;
+    }
+}
+
+inline bool cHitReaction::isCallEffect(cHitInfo* pHitInfo, f32 coolDown) {
+    const u32 uid = pHitInfo->mpDfdModel->getUnitParam();
+    u32 emptyIndex = 0xffff;
+    for (u32 i = 0; i < SHL_CHECK_IN_EFC_MAX; i++) {
+        if (emptyIndex == 0xffff && mCheckHitEfcCtrl[i].uId == 0xffff) {
+            emptyIndex = i;
+        }
+        if (uid == mCheckHitEfcCtrl[i].uId) {
+            mCheckHitEfcCtrl[i].clearTimer = coolDown;
+            return false;
+        }
+    }
+    if (emptyIndex != 0xffff && mReactionCooldown <= 0.0f) {
+        mCheckHitEfcCtrl[emptyIndex].uId = uid;
+        mCheckHitEfcCtrl[emptyIndex].clearTimer = coolDown;
+        mReactionCooldown = coolDown;
+        return true;
+    }
+    return false;
+}
+
+inline void* uShlHitReactionConditionStick::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uShlHitReactionConditionStick::DTI)->memAlloc(sz, align, ::uShlHitReactionConditionStick::DTI.::MtDTI::getID());
+}
+
+inline uShlHitReactionConditionStick::uShlHitReactionConditionStick() {
+    // unproven
+}
+
+inline void* cShlParamHitReactionConditionStick::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cShlParamHitReactionConditionStick::DTI)->memAlloc(sz, align, ::cShlParamHitReactionConditionStick::DTI.::MtDTI::getID());
+}
 
 inline void* cShlParamHitReactionSpline::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cShlParamHitReactionSpline::DTI)->memAlloc(sz, align, ::cShlParamHitReactionSpline::DTI.::MtDTI::getID());

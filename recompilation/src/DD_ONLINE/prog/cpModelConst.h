@@ -156,6 +156,13 @@ inline void* cpModelConst::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline cModelConstInfo::cModelConstInfo() : mpCpModelConst(nullptr), mpModel(nullptr), mpConstModel(nullptr), mIsAutoKill(false) {
+}
+
+inline void* cModelConstInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cModelConstInfo::DTI)->memAlloc(sz, align, ::cModelConstInfo::DTI.::MtDTI::getID());
+}
+
 inline void cModelConstInfo::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cModelConstInfo::DTI)->memFree(p_addr);
 }

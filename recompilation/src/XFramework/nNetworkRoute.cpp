@@ -23,13 +23,10 @@ const MtDTI& nNetwork::Route::getDTI() const {
 }
 
 nNetwork::Route::Route() {
-    DDON_STUB("nNetwork::Route::Route")
-    /* stub */
+    clear();
 }
 
 nNetwork::Route::~Route() {
-    DDON_STUB("nNetwork::Route::~Route")
-    /* stub */
 }
 
 void nNetwork::Route::createProperty(MtPropertyList& s) {
@@ -53,19 +50,94 @@ void nNetwork::Route::createProperty(MtPropertyList& s) {
     s << ::MtProperty(static_cast<MtObject*>(this), "mBandwidth", &mBandwidth, 0u, 0u);
 }
 
-__attribute__((weak)) void nNetwork::Route::clear() {
-    DDON_STUB("nNetwork::Route::clear")
-    /* stub */
+void nNetwork::Route::clear() {
+    memset(&mFatal, 0, sizeof(mFatal));
+    mFatalElapse = 0;
+    mUniqueId.clear();
+    memset(&mConnectInfo, 0, sizeof(mConnectInfo));
+    mReqSession = 0;
+    mReqPeer = 0;
+    mPeerId = -1;
+    mMemberIndex = -1;
+    mRouteKey = 0;
+    mPeerSendElapse = 0;
+    mPeerRecvElapse = 0;
+    mPeerAckElapse = 0;
+    mLinkStateWait = 0;
+    mHealthCheckWait = 0;
+    mSearchTime = 0;
+    mConnectTime = 0;
+    mPeerEnable = false;
+    mActive = false;
+    mReady = false;
+    mAbort = false;
+    memset(mInitConfig, 0, sizeof(mInitConfig));
+    mDirectIndex = -1;
+    mRecvHop = 0;
+    mSendRate.clear();
+    mRecvRate.clear();
+    mSendElapse = 0;
+    mRecvElapse = 0;
+    mSendSequence = 1;
+    mRecvSequence = 0;
+    mBroadcastSequence = 0;
+    mSendCount = 0;
+    mSendLastSeq = 1;
+    mRecvCount = 0;
+    mRecvLastSeq = 0;
+    mRtt.clear();
+    memset(&mRecvLoss, 0, sizeof(mRecvLoss));
+    memset(&mSendLoss, 0, sizeof(mSendLoss));
+    mQueueDelay = 0;
+    mQueueDelayNext = 0;
+    mBandwidth = 65536;
+    mUtilization = 0.0f;
+    mPriority = 0;
+    mRecoveryTime = 0;
+    mMtu = 512;
+    mIncWait = 0;
+    mDecWait = 0;
+    mDecLevel = 0;
+    mSendWait = 0;
+    mUpdateWait = 0;
+    mSendTotal = 0;
 }
 
-__attribute__((weak)) void nNetwork::Route::init(u32 req_seq, const MtNetUniqueId* uniq_id, const MtNetP2pConnectInfo* con_info) {
-    DDON_STUB("nNetwork::Route::init")
-    /* stub */
+void nNetwork::Route::init(u32 req_seq, const MtNetUniqueId* uniq_id, const MtNetP2pConnectInfo* con_info) {
+    mReqSession = req_seq;
+    mUniqueId = *uniq_id;
+    mConnectInfo = *con_info;
 }
 
-__attribute__((weak)) void nNetwork::Route::update(u32 delta) {
-    DDON_STUB("nNetwork::Route::update")
-    /* stub */
+void nNetwork::Route::update(u32 delta) {
+    mSendRate.update(delta);
+    mRecvRate.update(delta);
+    mUpdateWait -= delta;
+    if (mUpdateWait < 0) {
+        mSendCount = mSendSequence - mSendLastSeq;
+        mSendLastSeq = mSendSequence;
+        mRtt.update();
+        mRecvLoss.update();
+        mSendLoss.update();
+        mUtilization = mSendTotal / 1000.0f / mBandwidth;
+        mUpdateWait = 1000;
+        mSendTotal = 0;
+    }
+    mQueueDelay = mQueueDelayNext;
+    mQueueDelayNext = 0;
+    mDecWait -= delta;
+    mIncWait -= delta;
+    mSendWait -= mBandwidth * delta;
+    mLinkStateWait -= delta;
+    mHealthCheckWait -= delta;
+    mSendElapse += delta;
+    mRecvElapse += delta;
+    mPeerSendElapse += delta;
+    mPeerRecvElapse += delta;
+    mPeerAckElapse += delta;
+    if (isFatal()) {
+        mFatalElapse += delta;
+    }
 }
 
 void nNetwork::Route::registerPeerId(s32 peer_id) {
@@ -104,9 +176,16 @@ void nNetwork::Route::recSend(u32 length) {
     mReady = false;
 }
 
-__attribute__((weak)) void nNetwork::Route::recRecv(u32 seq, u32 length, u32 hop) {
-    DDON_STUB("nNetwork::Route::recRecv")
-    /* stub */
+void nNetwork::Route::recRecv(u32 seq, u32 length, u32 hop) {
+    if (mRecvHop != hop) {
+        mRecvLoss.clear();
+        mRecvLoss.mBase = seq;
+    }
+    mRecvRate.record(length);
+    mRecvLoss.record(seq);
+    mRecvElapse = 0;
+    mRecvHop = hop;
+    mRecvCount++;
 }
 
 void nNetwork::Route::ready() {
@@ -121,22 +200,32 @@ void nNetwork::Route::ready() {
     }
 }
 
-__attribute__((weak)) void nNetwork::Route::recPeerSend(u32 length) {
-    DDON_STUB("nNetwork::Route::recPeerSend")
-    /* stub */
+void nNetwork::Route::recPeerSend(u32 length) {
+    if (mSendWait < -static_cast<s32>(mBandwidth * 16)) {
+        mSendWait = -static_cast<s32>(mBandwidth * 16);
+    }
+    mSendWait += length * 8192;
+    mSendTotal += length * 8192;
+    mPeerSendElapse = 0;
 }
 
-__attribute__((weak)) void nNetwork::Route::setFatal(const MtNetError& err) {
-    DDON_STUB("nNetwork::Route::setFatal")
-    /* stub */
+void nNetwork::Route::setFatal(const MtNetError& err) {
+    if (mFatal.mNo != 0) {
+        return;
+    }
+    mFatal = err;
 }
 
 inline nNetwork::Route::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nNetwork::Route::MyDTI nNetwork::Route::DTI("nNetwork::Route", &::MtObject::DTI, 872ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nNetwork::Route::MyDTI::newInstance() const {
-    DDON_STUB("nNetwork::Route::MyDTI::newInstance")
-    return nullptr;
+MtObject* nNetwork::Route::MyDTI::newInstance() const {
+    return new (16u) Route;
+}
+
+inline void* nNetwork::Route::operator new(size_t sz, u32 align) {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::nNetwork::Route::DTI)->memAlloc(sz, align, ::nNetwork::Route::DTI.getID());
 }
 

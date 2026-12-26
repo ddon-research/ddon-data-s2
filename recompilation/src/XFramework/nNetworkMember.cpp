@@ -13,7 +13,6 @@
 #endif
 
 nNetwork::Member::Member() {
-    // Approximate from the ELF
     ::MtNetSession::clearMember(&mInfo);
     mId = 0;
     mTag = 0;
@@ -85,9 +84,6 @@ nNetwork::Member::Member() {
     mConfig[7] = 0;
 }
 
-nNetwork::Member::~Member() {
-}
-
 const MtDTI& nNetwork::Member::getDTI() const {
     return nNetwork::Member::DTI;
 }
@@ -102,7 +98,6 @@ MtUI* nNetwork::Member::createUI(MtProperty& prop) {
 }
 
 void nNetwork::Member::clear() {
-    // Approximate from the ELF
     ::MtNetSession::clearMember(&mInfo);
     mId = 0;
     mTag = 0;
@@ -177,35 +172,30 @@ void nNetwork::Member::clear() {
 static auto ddon_emit_0x01b864f0 __attribute__((used)) = &nNetwork::Member::getName;
 
 bool nNetwork::Member::isSelf() const {
-    // Approximate from the ELF
     return static_cast<bool>(this->mConfiguration & 1u);
 }
 
 static auto ddon_emit_0x01b86520 __attribute__((used)) = &nNetwork::Member::setSelf;
 
 bool nNetwork::Member::isEntry() const {
-    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 20)) & 2) >> 1);
 }
 
 static auto ddon_emit_0x01b86550 __attribute__((used)) = &nNetwork::Member::setEntry;
 
 bool nNetwork::Member::isMatch() const {
-    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 20)) & 4) >> 2);
 }
 
 static auto ddon_emit_0x01b86580 __attribute__((used)) = &nNetwork::Member::setMatch;
 
 bool nNetwork::Member::isTerminate() const {
-    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 20)) & 8) >> 3);
 }
 
 static auto ddon_emit_0x01b865b0 __attribute__((used)) = &nNetwork::Member::setTerminate;
 
 bool nNetwork::Member::isMute() const {
-    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 20)) & 16) >> 4);
 }
 
@@ -221,7 +211,6 @@ bool nNetwork::Member::isTalking() const {
 }
 
 void nNetwork::Member::setTalking(bool f) {
-    // Approximate from the ELF
     if (f) {
         this->mConfiguration = this->mConfiguration | 32u;
         mTalkTime = ::MtNetTime::mInstance.getTotalTime() + 250ul;
@@ -231,7 +220,6 @@ void nNetwork::Member::setTalking(bool f) {
 }
 
 bool nNetwork::Member::isRestrict() const {
-    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 20)) & 64) >> 6);
 }
 
@@ -254,24 +242,20 @@ void nNetwork::Member::setNewbie(bool f) {
     }
 }
 
-u32 nNetwork::Member::getGroup() const {
-    // Approximate from the ELF
-    return *reinterpret_cast<const unsigned short*>(reinterpret_cast<const char*>(this) + 22);
+static auto ddon_emit_0x01b86710 __attribute__((used)) = &nNetwork::Member::getGroup;
+
+void nNetwork::Member::setGroup(u32 group_attr) {
+    this->mGroup = group_attr;
 }
 
-__attribute__((weak)) void nNetwork::Member::setGroup(u32 group_attr) {
-    DDON_STUB("nNetwork::Member::setGroup")
-    /* stub */
-}
-
-__attribute__((weak)) void nNetwork::Member::setName(MT_CTSTR name) {
+void nNetwork::Member::setName(MT_CTSTR name) {
 }
 
 inline nNetwork::Member::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nNetwork::Member::MyDTI nNetwork::Member::DTI("nNetwork::Member", &::MtObject::DTI, 272ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nNetwork::Member::MyDTI::newInstance() const {
+MtObject* nNetwork::Member::MyDTI::newInstance() const {
     // workaround
     return new (MtMemoryAllocator::getAllocator(nNetwork::Member::DTI)->memAlloc(sizeof(nNetwork::Member), 16u, nNetwork::Member::DTI.getID())) nNetwork::Member;
 }

@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cpTalkPawn.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -16,6 +17,9 @@
 #include "cTalkMsgData.h"
 #include "cpComponent.h"
 #include "cpTalk.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUIMessage.h"
 #include "rMsgSet.h"
@@ -44,9 +48,12 @@ void* cpTalkPawn::operator new(size_t sz, u32 align) {
     return cpTalkPawn::getAllocator()->memAlloc(sz, align, cpTalkPawn::DTI.getID());
 }
 
-__attribute__((weak)) void cpTalkPawn::loadMsgData() {
-    DDON_STUB("cpTalkPawn::loadMsgData")
-    /* stub */
+void cpTalkPawn::loadMsgData() {
+    MtString path;
+    path.format("ui\\00_message\\pawn\\talk\\pt_common_persona%02d", mPersonality);
+    if (loadMsgData(mTalkMsgData, path.ptr(), true)) {
+        mSetupMsgFlag |= 1u;
+    }
 }
 
 __attribute__((weak)) void cpTalkPawn::chageMsgData() {
@@ -54,14 +61,59 @@ __attribute__((weak)) void cpTalkPawn::chageMsgData() {
     /* stub */
 }
 
-__attribute__((weak)) bool cpTalkPawn::loadMsgArcStage(TICKET& ticket, u32 StageNo) {
-    DDON_STUB("cpTalkPawn::loadMsgArcStage")
-    return {};
+bool cpTalkPawn::loadMsgArcStage(TICKET& ticket, u32 StageNo) {
+    if (!static_cast<sAreaExt*>(sArea::getInstance())->isStage()) {
+        return false;
+    }
+    bool ret = false;
+    for (u32 i = 0; i < mStageFeatureNum; ++i) {
+        MtString name;
+        name.format("pt_feature%04d_persona%02d", static_cast<aStage*>(sArea::getInstance()->getArea(2))->getStageFeature(i), mPersonality);
+        if (ticket != sArchiveManager::INVALID_TICKET && sArchiveManager::getInstance()->isEnableArcTag(rArchiveListArray::convTagId(name.ptr()))) {
+            sArchiveManager::getInstance()->addTagEx(ticket, rArchiveListArray::convTagId(name.ptr()));
+            ret = true;
+        }
+    }
+    if (ret) {
+        sArchiveManager::getInstance()->attestationTicket(ticket);
+        return true;
+    }
+    if (ticket != sArchiveManager::INVALID_TICKET) {
+        sArchiveManager::getInstance()->returnTicket(ticket);
+        ticket = sArchiveManager::INVALID_TICKET;
+    }
+    return false;
 }
 
-__attribute__((weak)) bool cpTalkPawn::loadMsgData(cTalkMsgData& msgData, MT_CTSTR path, bool isLoadMsg) {
-    DDON_STUB("cpTalkPawn::loadMsgData")
-    return {};
+bool cpTalkPawn::loadMsgData(cTalkMsgData& msgData, MT_CTSTR path, bool isLoadMsg) {
+    bool ret;
+    MtFilePath fname(path);
+    MtString arcName;
+    arcName.format(fname.getFileTitle());
+    rGUIMessage* pMsgData = nullptr;
+    if (isLoadMsg) {
+        pMsgData = static_cast<rGUIMessage*>(sArchiveManager::getInstance()->createRes(arcName.ptr(), "RES_ID_GMD", 1, false));
+    }
+    if (pMsgData == nullptr) {
+        pMsgData = static_cast<rGUIMessage*>(sArchiveManager::getInstance()->createRes(rGUIMessage::DTI, path, 1, false));
+    }
+    msgData.setMsgData(pMsgData);
+    rMsgSet* pMsgSetData = nullptr;
+    if (isLoadMsg) {
+        pMsgSetData = static_cast<rMsgSet*>(sArchiveManager::getInstance()->createRes(arcName.ptr(), "RES_ID_MSS", 1, false));
+    }
+    if (pMsgSetData == nullptr) {
+        pMsgSetData = static_cast<rMsgSet*>(sArchiveManager::getInstance()->createRes(rMsgSet::DTI, path, 1, false));
+    }
+    msgData.setMsgSetData(pMsgSetData);
+    ret = pMsgData != nullptr && pMsgSetData != nullptr;
+    if (pMsgData != nullptr) {
+        pMsgData->release();
+    }
+    if (pMsgSetData != nullptr) {
+        pMsgSetData->release();
+    }
+    return ret;
 }
 
 __attribute__((weak)) cTalkMsgData& cpTalkPawn::setupMsgData() {
@@ -86,7 +138,6 @@ cTalkMsgData& cpTalkPawn::getTalkMsgData() {
 }
 
 void cpTalkPawn::loadSoundData() {
-    // Approximate from the ELF
     if (mprPawnTalkSoundStreamResource != nullptr) {
         mprPawnTalkSoundStreamResource->release();
         mprPawnTalkSoundStreamResource = nullptr;
@@ -122,13 +173,15 @@ void cpTalkPawn::loadSoundData() {
     }
 }
 
-__attribute__((weak)) void cpTalkPawn::requestPawnTalkVoice() {
-    DDON_STUB("cpTalkPawn::requestPawnTalkVoice")
-    /* stub */
+void cpTalkPawn::requestPawnTalkVoice() {
+    if (this->mprPawnTalkSoundStreamResource != nullptr) {
+        s32 pitch = this->mVoicePitch / 2;
+        u32 req_no = MtRandom::instance.randomU32() % 11u + 1u;
+        static_cast<sSoundExt*>(sSound::getInstance())->requestVoice(2u, this->mprPawnTalkSoundStreamResource, req_no, reinterpret_cast<uintptr>(this), pitch);
+    }
 }
 
 cpTalkPawn::cpTalkPawn() : mAreaNo(0u), mChkTimer(0.0f), mPersonality(0), mSex(0u), mMsgType(0u), mMsgFeature(0u), mStageFeatureNum(1u) {
-    // Approximate from the ELF
     mRnoChange = 0;
     mSetupMsgFlag = 0;
     mArcTicketStage = sArchiveManager::INVALID_TICKET;
@@ -137,8 +190,7 @@ cpTalkPawn::cpTalkPawn() : mAreaNo(0u), mChkTimer(0.0f), mPersonality(0), mSex(0
     mVoicePitch = 0;
 }
 
-__attribute__((noinline)) cpTalkPawn::~cpTalkPawn() {
-    // Approximate from the ELF
+cpTalkPawn::~cpTalkPawn() {
     cArcLoaderBase* const t0 = sArchiveManager::INVALID_TICKET;
     if (mArcTicketStage != t0) {
         sArchiveManager::getInstance()->returnTicket(mArcTicketStage);
@@ -161,7 +213,6 @@ void cpTalkPawn::move() {
 }
 
 void cpTalkPawn::setTouch(uDDOModel* pUnit) {
-    // Approximate from the ELF
     if (sTalkManager::getInstance()->getStatus() != 0) {
         return;
     }
@@ -190,7 +241,6 @@ inline cpTalkPawn::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32
 cpTalkPawn::MyDTI cpTalkPawn::DTI("cpTalkPawn", &::cpTalk::DTI, 1048ul, 0u, 0u);
 
 __attribute__((flatten)) MtObject* cpTalkPawn::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cpTalkPawn;
 }
 

@@ -19,38 +19,6 @@
 #define DDON_STUB(name)
 #endif
 
-void nCaplink::UserIgnoreListGetAns::init() {
-    // Approximate from the ELF
-    this->::nCaplink::ContextListener::init();
-    mIgnoreUserInfoTbl.mAutoDelete = true;
-    if (mIgnoreUserInfoTbl.mLength != 0) {
-        u32 v0_0 = mIgnoreUserInfoTbl.mLength;
-        unsigned int i0_3 = 0;
-        u32 v1_0;
-        for (;;) {
-            if (mIgnoreUserInfoTbl.mpArray[i0_3] == nullptr) {
-                v1_0 = v0_0;
-            } else {
-                delete mIgnoreUserInfoTbl.mpArray[i0_3];
-                v1_0 = mIgnoreUserInfoTbl.mLength;
-            }
-            if ((i0_3 + 1u) < v1_0) {
-                v0_0 = v1_0;
-                i0_3 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    if (mIgnoreUserInfoTbl.mpArray != nullptr) {
-        ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(mIgnoreUserInfoTbl.mpArray));
-    }
-    mIgnoreUserInfoTbl.mpArray = nullptr;
-    mIgnoreUserInfoTbl.mBufsiz = 0;
-    mIgnoreUserInfoTbl.mLength = 0;
-    mTotal = 0;
-}
-
 const MtDTI& nCaplink::UserIgnoreListGetReqCtx::getDTI() const {
     return nCaplink::UserIgnoreListGetReqCtx::DTI;
 }
@@ -60,20 +28,89 @@ void* nCaplink::UserIgnoreListGetReqCtx::operator new(size_t sz, u32 align) {
 }
 
 nCaplink::UserIgnoreListGetReqCtx::UserIgnoreListGetReqCtx(s32 offset, s32 count) : nCaplink::HttpRequestContext(10) {
-    // Approximate from the ELF
     mOffset = offset;
     mCount = count;
     mIgnoreUserInfoTbl.mAutoDelete = true;
 }
 
-__attribute__((weak)) void nCaplink::UserIgnoreListGetReqCtx::update() {
-    DDON_STUB("nCaplink::UserIgnoreListGetReqCtx::update")
-    /* stub */
+void nCaplink::UserIgnoreListGetReqCtx::update() {
+    nCaplink::HttpRequestContext::update();
+    switch (mHttpClientListener.getStatus()) {
+    case HttpClientListener::STATUS_FIN: {
+        MtString str;
+        s32 ret = nCaplink::Object::decryptString(str, mHttpClientListener.getRecieveStr(), nCaplink::Object::getCommonKey());
+        if (ret != 0) {
+            nCaplink::UserIgnoreListGetAns* pListener = static_cast<nCaplink::UserIgnoreListGetAns*>(mpListener);
+            if (pListener != nullptr) {
+                pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                pListener->setError(3, ret, "decryptString unknown error.");
+            }
+        } else {
+            MtMemoryStream stream(const_cast<char*>(str.ptr()), str.length(), 1);
+            MtJsonReader json_reader(stream);
+            JsonParser parser;
+            parser.setParent(this);
+            json_reader.parse(parser);
+            nCaplink::UserIgnoreListGetAns* pListener = static_cast<nCaplink::UserIgnoreListGetAns*>(mpListener);
+            if (pListener != nullptr) {
+                if (mCode == 20000) {
+                    pListener->setStatus(nCaplink::ContextListener::STATUS_FINISH);
+                    pListener->setTotal(mTotal);
+                    pListener->setIgnoreUserInfoTbl(mIgnoreUserInfoTbl);
+                } else {
+                    pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                    pListener->setError(2, mCode, mDetailMessage.ptr());
+                }
+            }
+        }
+        mIsInProgress = false;
+        break;
+    }
+    case HttpClientListener::STATUS_ERROR: {
+        nCaplink::UserIgnoreListGetAns* pListener = static_cast<nCaplink::UserIgnoreListGetAns*>(mpListener);
+        if (pListener != nullptr) {
+            pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+            pListener->setError(0, mHttpClientListener.getError(), "cHttpClient Error.");
+        }
+        mIsInProgress = false;
+        break;
+    }
+    case HttpClientListener::STATUS_MAINTENANCE: {
+        nCaplink::UserIgnoreListGetAns* pListener = static_cast<nCaplink::UserIgnoreListGetAns*>(mpListener);
+        if (pListener != nullptr) {
+            pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+            pListener->setError(2, 9000, "Caplink Maintenance.");
+        }
+        mIsInProgress = false;
+        break;
+    }
+    }
 }
 
-__attribute__((weak)) void nCaplink::UserIgnoreListGetReqCtx::request() {
-    DDON_STUB("nCaplink::UserIgnoreListGetReqCtx::request")
-    /* stub */
+void nCaplink::UserIgnoreListGetReqCtx::request() {
+    u32 index_num = 0;
+    mResultCode = 0;
+    if (mpHttpClient != nullptr) {
+        MtString data, tmp;
+        if (mOffset >= 0) {
+            data.format("offset=%d", mOffset);
+            index_num++;
+        } else if (mCount >= 0) {
+            if (index_num != 0) {
+                data += "&";
+            }
+            data += tmp.format("count=%d", mCount);
+        }
+        s32 ret = mpHttpClient->sendRequest(&mHttpClientListener, nCaplink::Object::sCaplinkUrl, makeRequestBody("/user/ignore/list", data), cHttpClient::METHOD_GET, nullptr, nullptr, 0);
+        if (ret != 0) {
+            nCaplink::UserIgnoreListGetAns* pListener = static_cast<nCaplink::UserIgnoreListGetAns*>(mpListener);
+            if (pListener != nullptr) {
+                pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                pListener->setError(0, ret, "http send error.");
+            }
+            mIsInProgress = false;
+        }
+    }
 }
 
 inline nCaplink::UserIgnoreListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -81,7 +118,6 @@ inline nCaplink::UserIgnoreListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDT
 nCaplink::UserIgnoreListGetReqCtx::MyDTI nCaplink::UserIgnoreListGetReqCtx::DTI("UserIgnoreListGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 152ul, 0u, 0u);
 
 MtObject* nCaplink::UserIgnoreListGetReqCtx::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nCaplink::UserIgnoreListGetReqCtx;
 }
 
@@ -93,7 +129,7 @@ void nCaplink::UserIgnoreListGetReqCtx::JsonParser::endArray() {
     mbArray = false;
 }
 
-__attribute__((weak)) void nCaplink::UserIgnoreListGetReqCtx::JsonParser::beginObject() {
+void nCaplink::UserIgnoreListGetReqCtx::JsonParser::beginObject() {
 }
 
 __attribute__((weak)) void nCaplink::UserIgnoreListGetReqCtx::JsonParser::endObject() {
@@ -194,12 +230,23 @@ void nCaplink::UserIgnoreListGetReqCtx::JsonParser::fieldName(MT_CTSTR chars, co
     }
 }
 
-__attribute__((weak)) void nCaplink::UserIgnoreListGetReqCtx::JsonParser::string(MT_CTSTR chars, const u32 length) {
-    DDON_STUB("nCaplink::UserIgnoreListGetReqCtx::JsonParser::string")
-    /* stub */
+void nCaplink::UserIgnoreListGetReqCtx::JsonParser::string(MT_CTSTR chars, const u32 length) {
+    if (mbUniqueId) {
+        mUniqueId = chars;
+    } else if (mbNickname) {
+        mNickname = chars;
+    } else if (mbIcon) {
+        mIcon = chars;
+    } else if (mbMessage) {
+        mMessage = chars;
+    } else if (mbIgnoreAt) {
+        mIgnoreAt = chars;
+    } else if (mbDetailMessage) {
+        mpParent->setDetailMessage(chars);
+    }
 }
 
-__attribute__((weak)) void nCaplink::UserIgnoreListGetReqCtx::JsonParser::number(u64 value) {
+void nCaplink::UserIgnoreListGetReqCtx::JsonParser::number(u64 value) {
 }
 
 void nCaplink::UserIgnoreListGetReqCtx::JsonParser::number(s64 value) {
@@ -212,6 +259,6 @@ void nCaplink::UserIgnoreListGetReqCtx::JsonParser::number(s64 value) {
     }
 }
 
-__attribute__((weak)) void nCaplink::UserIgnoreListGetReqCtx::JsonParser::number(f64 value) {
+void nCaplink::UserIgnoreListGetReqCtx::JsonParser::number(f64 value) {
 }
 

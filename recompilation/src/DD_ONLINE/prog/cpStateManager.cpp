@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "cpStateManager.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -11,6 +12,9 @@
 #include "cState.h"
 #include "../../XFramework/cUnit.h"
 #include "cpComponent.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "uDDOModel.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
@@ -29,8 +33,7 @@ cpStateManager::cpStateManager() {
     mpModel = nullptr;
 }
 
-__attribute__((noinline)) cpStateManager::~cpStateManager() {
-    // Approximate from the ELF
+cpStateManager::~cpStateManager() {
     if (mArray.mLength != 0) {
         u32 v0_0 = mArray.mLength;
         unsigned int i0_3 = 0;
@@ -67,14 +70,27 @@ void cpStateManager::setOwner(MtObject* pOwner) {
     mpModel = static_cast<uDDOModel*>(pOwner);
 }
 
-__attribute__((weak)) void cpStateManager::addState(s32 state, const MtDTI* pDti) {
-    DDON_STUB("cpStateManager::addState")
-    /* stub */
+void cpStateManager::addState(s32 state, const MtDTI* pDti) {
+    if (pDti != nullptr) {
+        cStateInfo* pStateInfo = new (16) cStateInfo(state, pDti);
+        if (pStateInfo != nullptr) {
+            mArray.add(pStateInfo);
+        }
+    }
 }
 
-__attribute__((weak)) void cpStateManager::setup() {
-    DDON_STUB("cpStateManager::setup")
-    /* stub */
+void cpStateManager::setup() {
+    this->cpComponent::setup();
+    mpModel = static_cast<uDDOModel*>(getOwner());
+    if (mpModel == nullptr) {
+        return;
+    }
+    if (getOwner()->isKindOf(uDDOModel::DTI)) {
+        uDDOModel* pModel = static_cast<uDDOModel*>(mpOwner);
+        if (pModel != nullptr) {
+            pModel->update.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpStateManager::update, "");
+        }
+    }
 }
 
 void cpStateManager::update() {
@@ -107,9 +123,32 @@ void cpStateManager::kill() {
     mpCurrentState = nullptr;
 }
 
-__attribute__((weak)) void cpStateManager::setState(s32 state) {
-    DDON_STUB("cpStateManager::setState")
-    /* stub */
+void cpStateManager::setState(s32 state) {
+    if (mpCurrentState != nullptr && mpCurrentState->getStateNo() == state) {
+        return;
+    }
+    const u32 t0 = mArray.length();
+    for (u32 i = 0; i < t0; i++) {
+        cStateInfo* pStateInfo = static_cast<cStateInfo*>(mArray.getBuffer()[i]);
+        if (pStateInfo != nullptr && pStateInfo->State == state) {
+            if (mpCurrentState != nullptr) {
+                mpCurrentState->setNextState(state);
+                mpCurrentState->final();
+                if (mpCurrentState != nullptr) {
+                    delete mpCurrentState;
+                    mpCurrentState = nullptr;
+                }
+            }
+            mpCurrentState = static_cast<cState*>(pStateInfo->getDTI()->newInstance());
+            if (mpCurrentState != nullptr) {
+                mpCurrentState->mpModel = mpModel;
+                mpCurrentState->setStateNo(state);
+                mpCurrentState->setNextState(-1);
+                mpCurrentState->init();
+            }
+            return;
+        }
+    }
 }
 
 s32 cpStateManager::getStateNo() {

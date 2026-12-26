@@ -1,5 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
+#include <system_error>
 #include "uGUIQuestActive.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -21,7 +23,10 @@
 #include "../../XFramework/cResource.h"
 #include "nCharacterData.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nQuest.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -38,8 +43,10 @@
 #define DDON_STUB(name)
 #endif
 
-void elf_v_Z14SetMessageTimeP14cGUIObjMessageS0_fb(cGUIObjMessage*, cGUIObjMessage*, float, bool) __asm__("_Z14SetMessageTimeP14cGUIObjMessageS0_fb");
-void elf_v_Z15SetMessagePointP14cGUIObjMessagejb(cGUIObjMessage*, unsigned int, bool) __asm__("_Z15SetMessagePointP14cGUIObjMessagejb");
+using f32 = float;
+void SetMessageTime(cGUIObjMessage* pOBJ_msg_time_m_time_sec, cGUIObjMessage* pOBJ_msg_time_m_time_msec, f32 time, bool isPlus);
+using u32 = unsigned int;
+void SetMessagePoint(cGUIObjMessage* pOBJ_msg_point_m_point, u32 point, bool isPlus);
 
 static const nQuest::QUEST_UI_DISP_TYPE QuestSortTableMain[5] = {
     static_cast<const nQuest::QUEST_UI_DISP_TYPE>(0),
@@ -88,7 +95,7 @@ __attribute__((weak)) void uGUIQuestActive::contentSetup(uGUIQuestActive::Conten
     /* stub */
 }
 
-__attribute__((weak)) void uGUIQuestActive::contentSetPoint(uGUIQuestActive::Content& content, u32 point) {
+void uGUIQuestActive::contentSetPoint(uGUIQuestActive::Content& content, u32 point) {
     if (content.mpINST_msg_point == nullptr || content.mpINST_msg_point->getSequenceId() != 1000003u) {
         cGUIObjMessage* const t1 = content.mpOBJ_msg_point_m_point;
         MtString str;
@@ -111,13 +118,13 @@ __attribute__((weak)) void uGUIQuestActive::contentSetTime(uGUIQuestActive::Cont
     /* stub */
 }
 
-__attribute__((weak)) void uGUIQuestActive::contentEventAddTime(uGUIQuestActive::Content& content, f32 time) {
+void uGUIQuestActive::contentEventAddTime(uGUIQuestActive::Content& content, f32 time) {
     // Approximate from the ELF
     if (content.mpINST_msg_time != nullptr) {
         if (content.mpINST_msg_time->getSequenceId() == 0xF4243) {
             f32 t0 = content.mAddTime;
             content.mAddTime = t0 + time;
-            elf_v_Z14SetMessageTimeP14cGUIObjMessageS0_fb(content.mpOBJ_msg_time_m_time01, content.mpOBJ_msg_time_m_time02, t0 + time, true);
+            SetMessageTime(content.mpOBJ_msg_time_m_time01, content.mpOBJ_msg_time_m_time02, t0 + time, true);
         } else {
             if (content.mpOBJ_msg_time_msg_childtime != nullptr) {
                 u32 t1 = content.mpOBJ_msg_time_msg_childtime->getChildSequenceId();
@@ -133,9 +140,9 @@ __attribute__((weak)) void uGUIQuestActive::contentEventAddTime(uGUIQuestActive:
                     content.mAddTime = time;
                     if (mpSeRes != nullptr) {
                         static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(mpSeRes, 3u);
-                        elf_v_Z14SetMessageTimeP14cGUIObjMessageS0_fb(content.mpOBJ_msg_time_m_time01, content.mpOBJ_msg_time_m_time02, content.mAddTime, true);
+                        SetMessageTime(content.mpOBJ_msg_time_m_time01, content.mpOBJ_msg_time_m_time02, content.mAddTime, true);
                     } else {
-                        elf_v_Z14SetMessageTimeP14cGUIObjMessageS0_fb(content.mpOBJ_msg_time_m_time01, content.mpOBJ_msg_time_m_time02, time, true);
+                        SetMessageTime(content.mpOBJ_msg_time_m_time01, content.mpOBJ_msg_time_m_time02, time, true);
                     }
                 } else {
                     setSequenceId(content.mpINST_msg_time, 0xF4243u, true);
@@ -148,9 +155,9 @@ __attribute__((weak)) void uGUIQuestActive::contentEventAddTime(uGUIQuestActive:
                     content.mAddTime = time;
                     if (mpSeRes != nullptr) {
                         static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(mpSeRes, 3u);
-                        elf_v_Z14SetMessageTimeP14cGUIObjMessageS0_fb(content.mpOBJ_msg_time_m_time01, content.mpOBJ_msg_time_m_time02, content.mAddTime, true);
+                        SetMessageTime(content.mpOBJ_msg_time_m_time01, content.mpOBJ_msg_time_m_time02, content.mAddTime, true);
                     } else {
-                        elf_v_Z14SetMessageTimeP14cGUIObjMessageS0_fb(content.mpOBJ_msg_time_m_time01, content.mpOBJ_msg_time_m_time02, time, true);
+                        SetMessageTime(content.mpOBJ_msg_time_m_time01, content.mpOBJ_msg_time_m_time02, time, true);
                     }
                 }
             } else {
@@ -164,9 +171,9 @@ __attribute__((weak)) void uGUIQuestActive::contentEventAddTime(uGUIQuestActive:
                 content.mAddTime = time;
                 if (mpSeRes != nullptr) {
                     static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(mpSeRes, 3u);
-                    elf_v_Z14SetMessageTimeP14cGUIObjMessageS0_fb(content.mpOBJ_msg_time_m_time01, content.mpOBJ_msg_time_m_time02, content.mAddTime, true);
+                    SetMessageTime(content.mpOBJ_msg_time_m_time01, content.mpOBJ_msg_time_m_time02, content.mAddTime, true);
                 } else {
-                    elf_v_Z14SetMessageTimeP14cGUIObjMessageS0_fb(content.mpOBJ_msg_time_m_time01, content.mpOBJ_msg_time_m_time02, time, true);
+                    SetMessageTime(content.mpOBJ_msg_time_m_time01, content.mpOBJ_msg_time_m_time02, time, true);
                 }
             }
         }
@@ -185,9 +192,9 @@ __attribute__((weak)) void uGUIQuestActive::contentEventAddTime(uGUIQuestActive:
                 content.mAddTime = time;
                 if (mpSeRes != nullptr) {
                     static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(mpSeRes, 3u);
-                    elf_v_Z14SetMessageTimeP14cGUIObjMessageS0_fb(content.mpOBJ_msg_time_m_time01, content.mpOBJ_msg_time_m_time02, content.mAddTime, true);
+                    SetMessageTime(content.mpOBJ_msg_time_m_time01, content.mpOBJ_msg_time_m_time02, content.mAddTime, true);
                 } else {
-                    elf_v_Z14SetMessageTimeP14cGUIObjMessageS0_fb(content.mpOBJ_msg_time_m_time01, content.mpOBJ_msg_time_m_time02, time, true);
+                    SetMessageTime(content.mpOBJ_msg_time_m_time01, content.mpOBJ_msg_time_m_time02, time, true);
                 }
             } else {
                 setSequenceId(content.mpINST_msg_time, 0xF4243u, true);
@@ -200,9 +207,9 @@ __attribute__((weak)) void uGUIQuestActive::contentEventAddTime(uGUIQuestActive:
                 content.mAddTime = time;
                 if (mpSeRes != nullptr) {
                     static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(mpSeRes, 3u);
-                    elf_v_Z14SetMessageTimeP14cGUIObjMessageS0_fb(content.mpOBJ_msg_time_m_time01, content.mpOBJ_msg_time_m_time02, content.mAddTime, true);
+                    SetMessageTime(content.mpOBJ_msg_time_m_time01, content.mpOBJ_msg_time_m_time02, content.mAddTime, true);
                 } else {
-                    elf_v_Z14SetMessageTimeP14cGUIObjMessageS0_fb(content.mpOBJ_msg_time_m_time01, content.mpOBJ_msg_time_m_time02, time, true);
+                    SetMessageTime(content.mpOBJ_msg_time_m_time01, content.mpOBJ_msg_time_m_time02, time, true);
                 }
             }
         } else {
@@ -216,16 +223,15 @@ __attribute__((weak)) void uGUIQuestActive::contentEventAddTime(uGUIQuestActive:
             content.mAddTime = time;
             if (mpSeRes != nullptr) {
                 static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(mpSeRes, 3u);
-                elf_v_Z14SetMessageTimeP14cGUIObjMessageS0_fb(content.mpOBJ_msg_time_m_time01, content.mpOBJ_msg_time_m_time02, content.mAddTime, true);
+                SetMessageTime(content.mpOBJ_msg_time_m_time01, content.mpOBJ_msg_time_m_time02, content.mAddTime, true);
             } else {
-                elf_v_Z14SetMessageTimeP14cGUIObjMessageS0_fb(content.mpOBJ_msg_time_m_time01, content.mpOBJ_msg_time_m_time02, time, true);
+                SetMessageTime(content.mpOBJ_msg_time_m_time01, content.mpOBJ_msg_time_m_time02, time, true);
             }
         }
     }
 }
 
 void uGUIQuestActive::contentCheckAnimationAddTime(uGUIQuestActive::Content& content) {
-    // Approximate from the ELF
     if (content.mpINST_msg_time == nullptr) {
         return;
     }
@@ -272,7 +278,6 @@ __attribute__((weak)) void uGUIQuestActive::checkMode() {
 }
 
 void uGUIQuestActive::clearAllMessages() {
-    // Approximate from the ELF
     if (mQuests.elems[0].mInstTitle.mpOBJ_msg != nullptr) {
         mQuests.elems[0].mInstTitle.mpOBJ_msg->clearMessage();
     }
@@ -312,6 +317,37 @@ void uGUIQuestActive::clearAllMessages() {
     mContent.clearAllMessages();
 }
 
+uGUIQuestActive::uGUIQuestActive() : uGUIBase(0u, false) {
+    mpGUIRes = nullptr;
+    mpSeRes = nullptr;
+    mpINST_Null = nullptr;
+    mpINST_Null_all = nullptr;
+    mpINST_Null_quest = nullptr;
+    mpINST_move_color = nullptr;
+    mpOBJ_move_color_Null = nullptr;
+    mpOBJ_move_color_ColorAdjust = nullptr;
+    mpINST_partyquest = nullptr;
+    mpOBJ_partyquest_m_partyquest = nullptr;
+    mpOBJ_partyquest_m_name = nullptr;
+    mNullX = 0.0f;
+    mNullYs.fill(0.0f);
+    ActiveQuestInfo invalid_active_quest_info = {nQuest::INVALID_SCHEDULE_ID, 0u, 0u};
+    mActiveQuestInfos.fill(invalid_active_quest_info);
+    mActiveQuestNum = 0u;
+    mStep = STEP_DEFAULT;
+    mNextActiveQuestInfos.fill(invalid_active_quest_info);
+    mNextActiveQuestNum = 0u;
+    mNextLostBitmap = 0u;
+    mNextMoveBitmap = 0u;
+    mNextAddBitmap = 0u;
+    mNextDispIndexs.fill(0u);
+    mCnt = 0.0f;
+    mMode = MODE_QUEST;
+    orBaseF(BASEF_HUD);
+    setEndType(ENDTYPE_EXIT);
+    setArcTag(rArchiveListArray::convTagId("uGUIQuestActive"), 0u, false);
+}
+
 uGUIQuestActive::~uGUIQuestActive() {
     if (mpSeRes != nullptr) {
         mpSeRes->release();
@@ -325,7 +361,6 @@ uGUIQuestActive::~uGUIQuestActive() {
 }
 
 bool uGUIQuestActive::loadResource() {
-    // Approximate from the ELF
     if (mpGUIRes == nullptr) {
         u32 t0 = getArcTag(0u);
         if ((mpGUIRes = static_cast<rGUI*>(uiCreateResource(t0, rArchiveListArray::convSearchId("RES_ID_ACTIVEQUEST01_GUI"), 129u, 1436867506l))) != nullptr) {
@@ -419,20 +454,19 @@ void uGUIQuestActive::kill() {
 }
 
 void uGUIQuestActive::evAddPoint(u32 point) {
-    // Approximate from the ELF
     if (mContent.mpINST_msg_point != nullptr) {
         if (mContent.mpINST_msg_point->getSequenceId() == 0xF4243) {
-            u32 t1 = mContent.mAddPoint;
-            mContent.mAddPoint = point + t1;
-            elf_v_Z15SetMessagePointP14cGUIObjMessagejb(mContent.mpOBJ_msg_point_m_point00, point + t1, true);
+            u32 t0 = mContent.mAddPoint;
+            mContent.mAddPoint = point + t0;
+            SetMessagePoint(mContent.mpOBJ_msg_point_m_point00, point + t0, true);
         } else {
             setSequenceId(mContent.mpINST_msg_point, 0xF4243u, true);
             mContent.mAddPoint = point;
             if (mpSeRes != nullptr) {
                 static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(mpSeRes, 2u);
-                elf_v_Z15SetMessagePointP14cGUIObjMessagejb(mContent.mpOBJ_msg_point_m_point00, mContent.mAddPoint, true);
+                SetMessagePoint(mContent.mpOBJ_msg_point_m_point00, mContent.mAddPoint, true);
             } else {
-                elf_v_Z15SetMessagePointP14cGUIObjMessagejb(mContent.mpOBJ_msg_point_m_point00, point, true);
+                SetMessagePoint(mContent.mpOBJ_msg_point_m_point00, point, true);
             }
         }
     } else {
@@ -440,9 +474,9 @@ void uGUIQuestActive::evAddPoint(u32 point) {
         mContent.mAddPoint = point;
         if (mpSeRes != nullptr) {
             static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(mpSeRes, 2u);
-            elf_v_Z15SetMessagePointP14cGUIObjMessagejb(mContent.mpOBJ_msg_point_m_point00, mContent.mAddPoint, true);
+            SetMessagePoint(mContent.mpOBJ_msg_point_m_point00, mContent.mAddPoint, true);
         } else {
-            elf_v_Z15SetMessagePointP14cGUIObjMessagejb(mContent.mpOBJ_msg_point_m_point00, point, true);
+            SetMessagePoint(mContent.mpOBJ_msg_point_m_point00, point, true);
         }
     }
 }
@@ -493,9 +527,18 @@ __attribute__((weak)) void uGUIQuestActive::Quest::setup(uGUIQuestActive* uGui, 
     /* stub */
 }
 
-__attribute__((weak)) void uGUIQuestActive::Quest::setTitle(uGUIQuestActive* uGui, MT_CTSTR title) {
-    DDON_STUB("uGUIQuestActive::Quest::setTitle")
-    /* stub */
+void uGUIQuestActive::Quest::setTitle(uGUIQuestActive* uGui, MT_CTSTR title) {
+    bool is_title_visible = false;
+    if (uGui != nullptr && title != nullptr) {
+        if (title[0] != '\0') {
+        is_title_visible = true;
+        uGui->instTitleSetMessage(mInstTitle, title);
+        }
+    }
+    cGUIUtility::setVisible(mInstTitle.mpINST_anim, is_title_visible);
+    if (!is_title_visible) {
+        mInstTitle.clearMessage();
+    }
 }
 
 __attribute__((weak)) void uGUIQuestActive::Quest::setScheduleId(uGUIQuestActive* uGui, const uGUIQuestActive::ActiveQuestInfo& activeQuestInfo) {
@@ -503,8 +546,7 @@ __attribute__((weak)) void uGUIQuestActive::Quest::setScheduleId(uGUIQuestActive
     /* stub */
 }
 
-__attribute__((weak)) void uGUIQuestActive::Content::clearAllMessages() {
-    // Approximate from the ELF
+void uGUIQuestActive::Content::clearAllMessages() {
     if (mpOBJ_msg_time_m_time01 != nullptr) {
         mpOBJ_msg_time_m_time01->clearMessage();
     }
@@ -545,6 +587,16 @@ __attribute__((weak)) void uGUIQuestActive::Content::clearAllMessages() {
         mPurposes.elems[2].mpOBJ_msg->clearMessage();
         return;
     }
+}
+
+__attribute__((weak)) void SetMessagePoint(cGUIObjMessage* pOBJ_msg_point_m_point, u32 point, bool isPlus) {
+    DDON_STUB("SetMessagePoint")
+    /* stub */
+}
+
+__attribute__((weak)) void SetMessageTime(cGUIObjMessage* pOBJ_msg_time_m_time_sec, cGUIObjMessage* pOBJ_msg_time_m_time_msec, f32 time, bool isPlus) {
+    DDON_STUB("SetMessageTime")
+    /* stub */
 }
 
 template MtTypedArray<nQuest::cGUIActiveData>::~MtTypedArray();

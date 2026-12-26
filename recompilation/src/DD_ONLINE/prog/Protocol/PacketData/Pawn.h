@@ -853,15 +853,6 @@ inline void* CDataLostPawnList::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataLostPawnList::CDataLostPawnList() {
-    this->m_unReviveCost = 0;
-    this->m_ucShareRange = 0;
-    this->m_ucSex = 0;
-    this->m_ucPawnState = 0;
-    this->m_nPawnId = 0;
-    this->m_unSlotNo = 0;
-}
-
 inline void* CDataNoraPawnInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -945,14 +936,6 @@ inline void* CDataPawnList::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataPawnList::CDataPawnList() {
-    this->m_ucShareRange = 0;
-    this->m_ucSex = 0;
-    this->m_ucPawnState = 0;
-    this->m_nPawnId = 0;
-    this->m_unSlotNo = 0;
-}
-
 inline void* CDataPawnListData::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -1000,16 +983,6 @@ inline void* CDataRentedPawnList::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataRentedPawnList::CDataRentedPawnList() {
-    this->m_ucSex = 0;
-    this->m_ucPawnState = 0;
-    this->m_ucCraftCount = 0;
-    this->m_ucAdventureCount = 0;
-    this->m_nPawnId = 0;
-    this->m_unSlotNo = 0;
-    this->m_ucPawnType = 0;
-}
-
 inline void* CDataUnlockPawnTalk::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -1023,10 +996,31 @@ inline CDataUnlockPawnTalk::CDataUnlockPawnTalk() {
 #include "../../../../MT/MtAllocator.h"
 #include "../../../../MT/MtMemoryAllocator.h"
 
+inline CDataLostPawnList::CDataLostPawnList() : m_nPawnId(0), m_unSlotNo(0), m_ucSex(0), m_ucPawnState(0), m_ucShareRange(0), m_unReviveCost(0) {
+}
+
+inline CDataPawnCraftSkill::CDataPawnCraftSkill(u8 in_Type, u32 in_Level) {
+    m_ucType = in_Type;
+    m_unLevel = in_Level;
+}
+
+inline CDataPawnFeedback::CDataPawnFeedback(u8 in_Type, u8 in_Value, u8 in_CommentNo) : m_ucType(in_Type), m_ucValue(in_Value), m_ucCommentNo(in_CommentNo) {
+}
+
 inline CDataPawnInfo::CDataPawnInfo() : m_unVersion(0), m_ucState(0), m_unMaxHp(0), m_unMaxStamina(0), m_ucJob(0), m_ucJewelrySlotNum(0), m_bHideEquipHead(false), m_bHideEquipLantern(false), m_ucAdventureCount(0), m_ucCraftCount(0), m_ucMaxAdventureCount(0), m_ucMaxCraftCount(0), m_unAbilityCostMax(0), m_ucPawnType(0), m_ucShareRange(0), m_unLikability(0) {
 }
 
+inline void* CDataPawnInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataPawnInfo::DTI)->memAlloc(sz, align, ::CDataPawnInfo::DTI.::MtDTI::getID());
+}
+
+inline CDataPawnList::CDataPawnList() : m_nPawnId(0), m_unSlotNo(0), m_ucSex(0), m_ucPawnState(0), m_ucShareRange(0) {
+}
+
 inline CDataPawnProfile::CDataPawnProfile() : m_unRentalCost(0) {
+}
+
+inline CDataRentedPawnList::CDataRentedPawnList() : m_nPawnId(0), m_unSlotNo(0), m_ucSex(0), m_ucPawnState(0), m_ucCraftCount(0), m_ucAdventureCount(0), m_ucPawnType(0) {
 }
 
 inline MtAllocator* CDataFreeRentalPawnList::getAllocator() {
@@ -1145,6 +1139,21 @@ inline MtAllocator* CDataUnlockPawnTalk::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataUnlockPawnTalk::DTI);
 }
 
+template <> inline int nPacket::Write<CDataPawnReaction>(CPacket& packet, const MtTypedArray<CDataPawnReaction>& mtar);
+
+template <> inline int nPacket::Write<CDataPawnCraftSkill>(CPacket& packet, const MtTypedArray<CDataPawnCraftSkill>& mtar);
+
+template <> inline int nPacket::Write<CDataPawnCraftSkill>(CPacket& packet, const CDataPawnCraftSkill& d) {
+    if (::nPacket::Write(packet, d.m_ucType) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unLevel) == 0) {
+        return 0;
+    }
+    packet.Update();
+    return 1;
+}
+
 template <> inline int nPacket::Read<CDataPawnCraftSkill>(CPacket& packet, CDataPawnCraftSkill& d) {
     if (::nPacket::Read(packet, d.m_ucType) != 0) {
         return ::nPacket::Read(packet, d.m_unLevel) != 0;
@@ -1152,11 +1161,84 @@ template <> inline int nPacket::Read<CDataPawnCraftSkill>(CPacket& packet, CData
     return 0;
 }
 
+template <>
+inline int nPacket::Write<CDataPawnCraftData>(CPacket& packet, const CDataPawnCraftData& d) {
+    if (::nPacket::Write(packet, d.m_unCraftExp) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unCraftRank) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unCraftRankLimit) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unCraftPoint) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_PawnCraftSkillList) == 0) {
+        return 0;
+    }
+    packet.Update();
+    return 1;
+}
+
+template <> inline int nPacket::Read<CDataPawnCraftData>(CPacket& packet, CDataPawnCraftData& d) {
+    if (::nPacket::Read(packet, d.m_unCraftExp) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unCraftRank) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unCraftRankLimit) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unCraftPoint) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_PawnCraftSkillList) == 0) {
+        return 0;
+    }
+    return 1;
+}
+
+template <> inline int nPacket::Write<CDataPawnReaction>(CPacket& packet, const CDataPawnReaction& d) {
+    if (::nPacket::Write(packet, d.m_ucReactionType) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unMotionNo) == 0) {
+        return 0;
+    }
+    packet.Update();
+    return 1;
+}
+
 template <> inline int nPacket::Read<CDataPawnReaction>(CPacket& packet, CDataPawnReaction& d) {
     if (::nPacket::Read(packet, d.m_ucReactionType) != 0) {
         return ::nPacket::Read(packet, d.m_unMotionNo) != 0;
     }
     return 0;
+}
+
+template <> inline int nPacket::Write<CDataPawnName>(CPacket& packet, const CDataPawnName& d) {
+    if (::nPacket::Write(packet, d.m_wstrName) == 0) {
+        return 0;
+    }
+    packet.Update();
+    return 1;
+}
+
+template <> inline int nPacket::Write<CDataPawnFeedback>(CPacket& packet, const CDataPawnFeedback& d) {
+    if (::nPacket::Write(packet, d.m_ucType) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucValue) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucCommentNo) == 0) {
+        return 0;
+    }
+    packet.Update();
+    return 1;
 }
 
 template <> inline int nPacket::Read<CDataPawnFeedback>(CPacket& packet, CDataPawnFeedback& d) {
@@ -1196,6 +1278,185 @@ inline int nPacket::Read<CDataPawnHistory>(CPacket& packet, CDataPawnHistory& d)
         }
     }
     return 0;
+}
+
+template <>
+inline int nPacket::Write<CDataPawnInfo>(CPacket& packet, const CDataPawnInfo& d) {
+    if (::nPacket::Write(packet, d.m_unVersion) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_wstrName) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_EditInfo) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucState) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unMaxHp) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unMaxStamina) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucJob) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_CharacterJobDataList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_CharacterEquipDataList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_CharacterEquipViewDataList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_CharacterEquipJobItemList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucJewelrySlotNum) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_CraftData) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_PawnReactionList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_bHideEquipHead) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_bHideEquipLantern) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucAdventureCount) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucCraftCount) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucMaxAdventureCount) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucMaxCraftCount) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ContextNormalSkillList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ContextSkillList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ContextAbilityList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unAbilityCostMax) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ExtendParam) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucPawnType) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucShareRange) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unLikability) == 0) {
+        return 0;
+    }
+    packet.Update();
+    return 1;
+}
+
+template <>
+inline int nPacket::Read<CDataPawnInfo>(CPacket& packet, CDataPawnInfo& d) {
+    if (::nPacket::Read(packet, d.m_unVersion) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_wstrName) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_EditInfo) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucState) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unMaxHp) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unMaxStamina) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucJob) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_CharacterJobDataList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_CharacterEquipDataList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_CharacterEquipViewDataList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_CharacterEquipJobItemList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucJewelrySlotNum) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_CraftData) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_PawnReactionList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_bHideEquipHead) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_bHideEquipLantern) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucAdventureCount) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucCraftCount) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucMaxAdventureCount) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucMaxCraftCount) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ContextNormalSkillList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ContextSkillList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ContextAbilityList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unAbilityCostMax) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ExtendParam) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucPawnType) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucShareRange) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unLikability) == 0) {
+        return 0;
+    }
+    return 1;
 }
 
 template <>
@@ -1368,9 +1629,85 @@ template <> inline int nPacket::Read<CDataNoraPawnInfo>(CPacket& packet, CDataNo
     return 0;
 }
 
+template <> inline int nPacket::Write<CDataPartnerPawnRewardParam>(CPacket& packet, const CDataPartnerPawnRewardParam& d) {
+    if (::nPacket::Write(packet, d.m_unParamTypeId) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unUID) == 0) {
+        return 0;
+    }
+    packet.Update();
+    return 1;
+}
+
+template <> inline int nPacket::Read<CDataPartnerPawnRewardParam>(CPacket& packet, CDataPartnerPawnRewardParam& d) {
+    if (::nPacket::Read(packet, d.m_unParamTypeId) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unUID) == 0) {
+        return 0;
+    }
+    return 1;
+}
+
+template <> inline int nPacket::Write<CDataPartnerPawnReward>(CPacket& packet, const CDataPartnerPawnReward& d) {
+    if (::nPacket::Write(packet, d.m_ucType) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_Value) == 0) {
+        return 0;
+    }
+    packet.Update();
+    return 1;
+}
+
+template <> inline int nPacket::Read<CDataPartnerPawnReward>(CPacket& packet, CDataPartnerPawnReward& d) {
+    if (::nPacket::Read(packet, d.m_ucType) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_Value) == 0) {
+        return 0;
+    }
+    return 1;
+}
+
 template <> inline int nPacket::Read<CDataUnlockPawnTalk>(CPacket& packet, CDataUnlockPawnTalk& d) {
     if (::nPacket::Read(packet, d.m_unPawnTalkId) != 0) {
         return ::nPacket::Read(packet, d.m_ucUnlockType) != 0;
     }
     return 0;
 }
+
+template <> inline int nPacket::Write<CDataPawnReaction>(CPacket& packet, const MtTypedArray<CDataPawnReaction>& mtar) {
+    u32 dwSize = mtar.mLength;
+    if (dwSize > mtar.mBufsiz) {
+        return 0;
+    }
+    int nRet = ::nPacket::Write(packet, dwSize);
+    if (nRet > 0) {
+        for (u32 i = 0; i < dwSize; i++) {
+            const CDataPawnReaction& t = *mtar.at(i);
+            ::nPacket::Write(packet, t);
+        }
+    }
+    return nRet;
+}
+
+template <> inline int nPacket::Write<CDataPawnCraftSkill>(CPacket& packet, const MtTypedArray<CDataPawnCraftSkill>& mtar) {
+    u32 dwSize = mtar.mLength;
+    if (dwSize > mtar.mBufsiz) {
+        return 0;
+    }
+    int nRet = ::nPacket::Write(packet, dwSize);
+    if (nRet > 0) {
+        for (u32 i = 0; i < dwSize; i++) {
+            const CDataPawnCraftSkill& t = *mtar.at(i);
+            ::nPacket::Write(packet, t);
+        }
+    }
+    return nRet;
+}
+
+template <> int nPacket::Write<CDataPartnerPawnReward>(CPacket& packet, const MtTypedArray<CDataPartnerPawnReward>& mtar);
+
+template <> int nPacket::Write<CDataPawnFeedback>(CPacket& packet, const MtTypedArray<CDataPawnFeedback>& mtar);

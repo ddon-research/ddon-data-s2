@@ -5,10 +5,12 @@
 
 // Dependencies
 #include "../../../../../MT/MtPerformance.h"
+#include "../../../../../MT/MtSynchronize.h"
 #include "httpPatch.h"
 #include "httpPatchTypes.h"
 
 // Forward declarations
+class MtCriticalSection;
 class MtPerformanceTimer;
 class sHttpPatch;
 namespace via { namespace module { namespace http_patch { class CnvEnumToStr; } } }
@@ -19,6 +21,7 @@ namespace via { namespace module { namespace http_patch { struct VersionInfo; } 
 // Declarations
 namespace via { namespace module { namespace http_patch { class ExeVersionResult; } } }
 namespace via { namespace module { namespace http_patch { class ResultBase; } } }
+namespace via { namespace module { namespace http_patch { class UpdateResult; } } }
 namespace via { namespace module { namespace http_patch { class VersionResult; } } }
 
 // Type aliases from DWARF
@@ -142,6 +145,45 @@ namespace via {
 namespace via {
     namespace module {
         namespace http_patch {
+            class UpdateResult : public via::module::http_patch::ResultBase
+            {
+            public:
+                UpdateResult();
+                virtual ~UpdateResult() {}
+                s64 getDownloadTotalSize() const;
+                s64 getDownloadSize() const;
+                s64 getDownloadTotalFileNum() const;
+                s64 getDownloadFileNum() const;
+                virtual f64 getProgress() const;  // vtable slot 2
+                void storeDLSpeedMbps();
+                f64 getDLSpeedMbps();
+            private:
+                s64 getDownloadRealSize() const;
+                void setDownloadSize(s64);
+                void setDownloadFileNum(s64);
+            public:
+                s64 getDownloadedSize() const;
+            private:
+                void setDownloadedSize(s64);
+                void setDownloadTotalSize(s64);
+                void setDownloadTotalFileNum(s64);
+            private:
+                s64 mDownloadTotalSize;  // offset: 0x308
+                s64 mDownloadTotalFileNum;  // offset: 0x310
+                s64 mDownloadSize;  // offset: 0x318
+                s64 mDownloadFileNum;  // offset: 0x320
+                s64 mDownloadedSize;  // offset: 0x328
+                f64 mDownloadSpeedMbps;  // offset: 0x330
+                s64 mDownloadLimitSize;  // offset: 0x338
+                MtCriticalSection mDownloadInfo;  // offset: 0x340
+            };
+        }  // namespace http_patch
+    }  // namespace module
+}  // namespace via
+
+namespace via {
+    namespace module {
+        namespace http_patch {
             class VersionResult : public via::module::http_patch::ResultBase
             {
                 friend class ::sHttpPatch;
@@ -226,6 +268,9 @@ namespace via {
     }  // namespace module
 }  // namespace via
 
+inline via::module::http_patch::ExeVersionResult::~ExeVersionResult() {
+}
+
 inline u32 via::module::http_patch::ExeVersionResult::getServerVersionLauncher() const {
     return this->mServerVersionLauncher;
 }
@@ -257,6 +302,61 @@ inline void via::module::http_patch::ResultBase::setProgressFarExtract(f32 per) 
 
 inline void via::module::http_patch::ResultBase::setRequestType(via::module::http_patch::RequestType type) {
     this->mRequestType = type;
+}
+
+inline via::module::http_patch::VersionResult::~VersionResult() {
+}
+
+#include <string.h>
+inline via::module::http_patch::ResultBase::ResultBase(MT_CTSTR name) {
+    mPhase = Phase_None;
+    mResult = Result_None;
+    mEcType = HPDE_None;
+    mErCode = 0;
+    mPerDLTotal = 0.0f;
+    mPerDL1File = 0.0f;
+    mPerFarExtract = 0.0f;
+    mDLSpeedUR = 0.0f;
+    mRequestType = RequestType_None;
+    mFailedCount = 0;
+    mDownloadPCRunning = false;
+    mDownloadPCstack = 0;
+    memset(&mErrFPath, 0, sizeof(mErrFPath));
+    memset(&mErrF_URL, 0, sizeof(mErrF_URL));
+    memset(&mDwnFPath, 0, sizeof(mDwnFPath));
+    memset(&mInsFPath, 0, sizeof(mInsFPath));
+    setDLRetryParams(0, 600, 2.4f, 0);
+}
+
+inline void via::module::http_patch::ResultBase::clearDLRetryStatus() {
+    memset(&mRetryInfo.state, 0, sizeof(mRetryInfo.state));
+}
+
+inline void via::module::http_patch::ResultBase::setDLRetryParams(s32 Prm_LSR, s32 Prm_Time, f32 Prm_Mbps, s32 Prm_Count) {
+    mRetryInfo.param.lsrValid = Prm_LSR;
+    mRetryInfo.param.lsrTimeLimit = Prm_Time;
+    mRetryInfo.param.lsrAveMbps = Prm_Mbps;
+    mRetryInfo.param.maxRtCount = Prm_Count;
+    clearDLRetryStatus();
+}
+
+inline void via::module::http_patch::ResultBase::setFilePath(MT_CHAR* src, via::module::http_patch::ResultBase::RBPathData* dst) {
+    dst->toName = 0;
+    if (src == nullptr) {
+        dst->fnPath[0] = '\0';
+        return;
+    }
+    int i;
+    for (i = 0; i < 123; i++) {
+        dst->fnPath[i] = (src[i] == '\\') ? '/' : src[i];
+        if (dst->fnPath[i] == '/') {
+            dst->toName = i + 1;
+        }
+        if (dst->fnPath[i] == '\0') {
+            break;
+        }
+    }
+    dst->fnPath[i] = '\0';
 }
 
 inline void via::module::http_patch::ResultBase::endTotalPerfCounter() {

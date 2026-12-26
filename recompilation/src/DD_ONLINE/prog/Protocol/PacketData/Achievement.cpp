@@ -19,13 +19,9 @@ void* CDataAchieveCategoryStatus::operator new(size_t sz, u32 align) {
     return CDataAchieveCategoryStatus::getAllocator()->memAlloc(sz, align, CDataAchieveCategoryStatus::DTI.getID());
 }
 
-__attribute__((weak)) void CDataAchieveCategoryStatus::operator delete(void* p_addr) {
+void CDataAchieveCategoryStatus::operator delete(void* p_addr) {
     CDataAchieveCategoryStatus::getAllocator()->memFree(p_addr);
 }
-
-inline CDataAchieveCategoryStatus::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataAchieveCategoryStatus::MyDTI CDataAchieveCategoryStatus::DTI("CDataAchieveCategoryStatus", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
 
 MtObject* CDataAchieveCategoryStatus::MyDTI::newInstance() const {
     return new (16u) CDataAchieveCategoryStatus;
@@ -39,25 +35,25 @@ void* CDataAchieveRewardCommon::operator new(size_t sz, u32 align) {
     return CDataAchieveRewardCommon::getAllocator()->memAlloc(sz, align, CDataAchieveRewardCommon::DTI.getID());
 }
 
-__attribute__((weak)) void CDataAchieveRewardCommon::operator delete(void* p_addr) {
+void CDataAchieveRewardCommon::operator delete(void* p_addr) {
     CDataAchieveRewardCommon::getAllocator()->memFree(p_addr);
 }
-
-inline CDataAchieveRewardCommon::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataAchieveRewardCommon::MyDTI CDataAchieveRewardCommon::DTI("CDataAchieveRewardCommon", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
 
 MtObject* CDataAchieveRewardCommon::MyDTI::newInstance() const {
     return new (16u) CDataAchieveRewardCommon;
 }
 
+const MtDTI& CDataAchieveRewardStatus::getDTI() const {
+    return CDataAchieveRewardStatus::DTI;
+}
+
+MtObject* CDataAchieveRewardStatus::MyDTI::newInstance() const {
+    return new (16u) CDataAchieveRewardStatus;
+}
+
 const MtDTI& CDataAchievementCategory::getDTI() const {
     return CDataAchievementCategory::DTI;
 }
-
-inline CDataAchievementCategory::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataAchievementCategory::MyDTI CDataAchievementCategory::DTI("CDataAchievementCategory", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
 
 MtObject* CDataAchievementCategory::MyDTI::newInstance() const {
     return new (16u) CDataAchievementCategory;
@@ -71,16 +67,11 @@ void* CDataAchievementFurnitureReward::operator new(size_t sz, u32 align) {
     return CDataAchievementFurnitureReward::getAllocator()->memAlloc(sz, align, CDataAchievementFurnitureReward::DTI.getID());
 }
 
-__attribute__((weak)) void CDataAchievementFurnitureReward::operator delete(void* p_addr) {
+void CDataAchievementFurnitureReward::operator delete(void* p_addr) {
     CDataAchievementFurnitureReward::getAllocator()->memFree(p_addr);
 }
 
-inline CDataAchievementFurnitureReward::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataAchievementFurnitureReward::MyDTI CDataAchievementFurnitureReward::DTI("CDataAchievementFurnitureReward", &::CPacketDataBase::DTI, 40ul, 0u, 0u);
-
 MtObject* CDataAchievementFurnitureReward::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) CDataAchievementFurnitureReward;
 }
 
@@ -88,13 +79,9 @@ const MtDTI& CDataAchievementIdentifier::getDTI() const {
     return CDataAchievementIdentifier::DTI;
 }
 
-__attribute__((weak)) void CDataAchievementIdentifier::operator delete(void* p_addr) {
+void CDataAchievementIdentifier::operator delete(void* p_addr) {
     CDataAchievementIdentifier::getAllocator()->memFree(p_addr);
 }
-
-inline CDataAchievementIdentifier::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataAchievementIdentifier::MyDTI CDataAchievementIdentifier::DTI("CDataAchievementIdentifier", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
 
 MtObject* CDataAchievementIdentifier::MyDTI::newInstance() const {
     return new (16u) CDataAchievementIdentifier;
@@ -108,16 +95,11 @@ void* CDataAchievementProgress::operator new(size_t sz, u32 align) {
     return CDataAchievementProgress::getAllocator()->memAlloc(sz, align, CDataAchievementProgress::DTI.getID());
 }
 
-__attribute__((weak)) void CDataAchievementProgress::operator delete(void* p_addr) {
+void CDataAchievementProgress::operator delete(void* p_addr) {
     CDataAchievementProgress::getAllocator()->memFree(p_addr);
 }
 
-inline CDataAchievementProgress::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataAchievementProgress::MyDTI CDataAchievementProgress::DTI("CDataAchievementProgress", &::CPacketDataBase::DTI, 40ul, 0u, 0u);
-
 MtObject* CDataAchievementProgress::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) CDataAchievementProgress;
 }
 
@@ -129,13 +111,9 @@ void* CDataAchievementRewardProgress::operator new(size_t sz, u32 align) {
     return CDataAchievementRewardProgress::getAllocator()->memAlloc(sz, align, CDataAchievementRewardProgress::DTI.getID());
 }
 
-__attribute__((weak)) void CDataAchievementRewardProgress::operator delete(void* p_addr) {
+void CDataAchievementRewardProgress::operator delete(void* p_addr) {
     CDataAchievementRewardProgress::getAllocator()->memFree(p_addr);
 }
-
-inline CDataAchievementRewardProgress::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataAchievementRewardProgress::MyDTI CDataAchievementRewardProgress::DTI("CDataAchievementRewardProgress", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
 
 MtObject* CDataAchievementRewardProgress::MyDTI::newInstance() const {
     return new (16u) CDataAchievementRewardProgress;
@@ -145,12 +123,43 @@ const MtDTI& CDataEventAchievementData::getDTI() const {
     return CDataEventAchievementData::DTI;
 }
 
+MtObject* CDataEventAchievementData::MyDTI::newInstance() const {
+    return new (16u) CDataEventAchievementData;
+}
+
+inline CDataAchievementIdentifier::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataAchievementIdentifier::MyDTI CDataAchievementIdentifier::DTI("CDataAchievementIdentifier", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
+
+inline CDataAchievementProgress::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataAchievementProgress::MyDTI CDataAchievementProgress::DTI("CDataAchievementProgress", &::CPacketDataBase::DTI, 40ul, 0u, 0u);
+
+inline CDataAchievementRewardProgress::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataAchievementRewardProgress::MyDTI CDataAchievementRewardProgress::DTI("CDataAchievementRewardProgress", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
+
+inline CDataAchievementFurnitureReward::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataAchievementFurnitureReward::MyDTI CDataAchievementFurnitureReward::DTI("CDataAchievementFurnitureReward", &::CPacketDataBase::DTI, 40ul, 0u, 0u);
+
+inline CDataAchieveRewardCommon::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataAchieveRewardCommon::MyDTI CDataAchieveRewardCommon::DTI("CDataAchieveRewardCommon", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
+
+inline CDataAchieveRewardStatus::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataAchieveRewardStatus::MyDTI CDataAchieveRewardStatus::DTI("CDataAchieveRewardStatus", &::CPacketDataBase::DTI, 48ul, 0u, 0u);
+
+inline CDataAchieveCategoryStatus::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataAchieveCategoryStatus::MyDTI CDataAchieveCategoryStatus::DTI("CDataAchieveCategoryStatus", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
+
 inline CDataEventAchievementData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 CDataEventAchievementData::MyDTI CDataEventAchievementData::DTI("CDataEventAchievementData", &::CPacketDataBase::DTI, 224ul, 0u, 0u);
 
-MtObject* CDataEventAchievementData::MyDTI::newInstance() const {
-    // Approximate from the ELF
-    return new (16u) CDataEventAchievementData;
-}
+inline CDataAchievementCategory::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataAchievementCategory::MyDTI CDataAchievementCategory::DTI("CDataAchievementCategory", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
 

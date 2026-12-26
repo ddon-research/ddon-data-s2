@@ -14,7 +14,7 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) void rCnsIK::usage() {
+void rCnsIK::usage() {
 }
 
 const MtDTI& rCnsIK::getDTI() const {
@@ -66,7 +66,7 @@ rCnsIK::rCnsIK() {
     mCenterPosOffset = MtFloat3::Zero;
 }
 
-__attribute__((noinline)) rCnsIK::~rCnsIK() {
+rCnsIK::~rCnsIK() {
 }
 
 MT_CTSTR rCnsIK::getExt() const {
@@ -121,7 +121,7 @@ void rCnsIK::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mTransScale", &mTransScale, 0u, 0u);
 }
 
-__attribute__((weak)) void rCnsIK::copyUnitProperty(uConstraint* pSrcUnit) {
+void rCnsIK::copyUnitProperty(uConstraint* pSrcUnit) {
 }
 
 bool rCnsIK::load(MtStream& in) {
@@ -133,10 +133,6 @@ bool rCnsIK::save(MtStream& out) {
     MtSerializer sz(65536);
     return sz.serializeBinary(out, static_cast<u16>(4), static_cast<MtObject*>(this), MtSerializer::MODE_STATE, static_cast<const MtDTI*>(&rCnsIK::DTI));
 }
-
-inline rCnsIK::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rCnsIK::MyDTI rCnsIK::DTI("rCnsIK", &::rConstraint::DTI, 896ul, 0u, 0u);
 
 MtObject* rCnsIK::MyDTI::newInstance() const {
     return new (16u) rCnsIK;
@@ -158,11 +154,15 @@ void rCnsIK::JointInfo::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mScaleOffset", &mScaleOffset, 0u, 0u);
 }
 
+MtObject* rCnsIK::JointInfo::MyDTI::newInstance() const {
+    return new (16u) rCnsIK::JointInfo;
+}
+
 inline rCnsIK::JointInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 rCnsIK::JointInfo::MyDTI rCnsIK::JointInfo::DTI("rCnsIK::JointInfo", &::MtObject::DTI, 32ul, 0u, 0u);
 
-MtObject* rCnsIK::JointInfo::MyDTI::newInstance() const {
-    return new (16u) rCnsIK::JointInfo;
-}
+inline rCnsIK::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rCnsIK::MyDTI rCnsIK::DTI("rCnsIK", &::rConstraint::DTI, 896ul, 0u, 0u);
 

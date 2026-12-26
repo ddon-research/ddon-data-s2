@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <math.h>
+#include <system_error>
 #include <ymath.h>
 #include "uCameraBase.h"
 #include "../../MT/MtAllocator.h"
@@ -15,6 +16,9 @@
 #include "../../MT/MtRandom.h"
 #include "../../XFramework/cDraw.h"
 #include "../../generated/shared/nDDOMath.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/sCamera.h"
 #include "sCameraExt.h"
 #include "../../XFramework/sMain.h"
@@ -27,19 +31,14 @@ const MtDTI& cCameraInfo::getDTI() const {
     return cCameraInfo::DTI;
 }
 
-__attribute__((weak)) void cCameraInfo::createProperty(MtPropertyList& s) {
+void cCameraInfo::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mCameraPos", &mCameraPos, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mTargetPos", &mTargetPos, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mRoll", &mRoll, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mFov", &mFov, 0u, 0u);
 }
 
-inline cCameraInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cCameraInfo::MyDTI cCameraInfo::DTI("cCameraInfo", &::MtObject::DTI, 64ul, 0u, 0u);
-
 MtObject* cCameraInfo::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cCameraInfo;
 }
 
@@ -156,14 +155,52 @@ void cCameraQuake::update(const f32 deltaTime, const f32 deltaSec) {
     execute(deltaSec);
 }
 
-__attribute__((weak)) void cCameraQuake::set(uintptr taskNo, f32 headTime, f32 mainTime, f32 tailTime, const MtVector3& magnitude, const MtVector3& pos, f32 radius, f32 spread, f32 damping, f32 period, f32 cam1QuakeTime, f32 tar1QuakeTime, f32 roll1QuakeTime, f32 randDrop, cCameraQuake::EASE_TYPE headCurve, cCameraQuake::EASE_TYPE tailCurve, f32 roll, f32 balance, bool bAsync) {
-    DDON_STUB("cCameraQuake::set")
-    /* stub */
+void cCameraQuake::set(uintptr taskNo, f32 headTime, f32 mainTime, f32 tailTime, const MtVector3& magnitude, const MtVector3& pos, f32 radius, f32 spread, f32 damping, f32 period, f32 cam1QuakeTime, f32 tar1QuakeTime, f32 roll1QuakeTime, f32 randDrop, cCameraQuake::EASE_TYPE headCurve, cCameraQuake::EASE_TYPE tailCurve, f32 roll, f32 balance, bool bAsync) {
+    for (s32 i = 0; i < 16; i++) {
+        if (mTask[i].mState == STATE_EMPTY) {
+            mTask[i].mState = STATE_SET;
+            mTask[i].mNo = taskNo;
+            mTask[i].mHeadTime = headTime;
+            mTask[i].mMainTime = mainTime;
+            mTask[i].mTailTime = tailTime;
+            mTask[i].mMagnitude = magnitude;
+            mTask[i].mPos = pos;
+            mTask[i].mRadius = radius;
+            mTask[i].mSpread = spread;
+            mTask[i].mDamping = damping;
+            mTask[i].mPeriod = period;
+            mTask[i].mCamera1QuakeTime = cam1QuakeTime;
+            mTask[i].mTarget1QuakeTime = tar1QuakeTime;
+            mTask[i].mRoll1QuakeTime = roll1QuakeTime;
+            mTask[i].mRndDrop = randDrop;
+            mTask[i].mHeadCurve = headCurve;
+            mTask[i].mTailCurve = tailCurve;
+            mTask[i].mRoll = roll;
+            mTask[i].mBalance = balance;
+            mTask[i].mbAsync = bAsync;
+            break;
+        }
+    }
 }
 
-__attribute__((weak)) void cCameraQuake::del(uintptr taskNo, bool foceDel) {
-    DDON_STUB("cCameraQuake::del")
-    /* stub */
+void cCameraQuake::del(uintptr taskNo, bool foceDel) {
+    for (s32 i = 0; i < QUAKE_TASK_MAX; i++) {
+        if (mTask[i].mState == STATE_EMPTY) {
+            continue;
+        }
+        if (mTask[i].mNo == taskNo) {
+            mTask[i].mMainTime = 0.1f;
+            if (foceDel) {
+                mTask[i].mTime = 0.2f;
+                mTask[i].mHeadTime = 0.1f;
+                mTask[i].mTailTime = 0.1f;
+            } else {
+                mTask[i].mTime = 0.1f;
+                mTask[i].mTailTime += 0.1f;
+            }
+            mTask[i].mNo = -1;
+        }
+    }
 }
 
 __attribute__((weak)) void cCameraQuake::scheduler(f32 deltaSec) {
@@ -176,13 +213,8 @@ __attribute__((weak)) void cCameraQuake::execute(f32 deltaSec) {
     /* stub */
 }
 
-inline cCameraQuake::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cCameraQuake::MyDTI cCameraQuake::DTI("cCameraQuake", &::MtObject::DTI, 2352ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cCameraQuake::MyDTI::newInstance() const {
-    DDON_STUB("cCameraQuake::MyDTI::newInstance")
-    return nullptr;
+MtObject* cCameraQuake::MyDTI::newInstance() const {
+    return new (16u) cCameraQuake;
 }
 
 const MtDTI& cCameraSeqInfo::getDTI() const {
@@ -209,7 +241,7 @@ cCameraSeqInfo::cCameraSeqInfo() {
     mInvAdjTar = false;
 }
 
-__attribute__((weak)) void cCameraSeqInfo::createProperty(MtPropertyList& s) {
+void cCameraSeqInfo::createProperty(MtPropertyList& s) {
     this->cCameraInfo::createProperty(s);
     s << MtProperty(static_cast<MtObject*>(this), "mTime", &mTime, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mType", reinterpret_cast<s32*>(&mType), 0u, 0u);
@@ -249,11 +281,7 @@ cCameraSeqInfo& cCameraSeqInfo::operator=(const cCameraSeqInfo& info) {
     return *this;
 }
 
-inline cCameraSeqInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cCameraSeqInfo::MyDTI cCameraSeqInfo::DTI("cCameraSeqInfo", &::cCameraInfo::DTI, 96ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cCameraSeqInfo::MyDTI::newInstance() const {
+MtObject* cCameraSeqInfo::MyDTI::newInstance() const {
     return new (16u) cCameraSeqInfo;
 }
 
@@ -278,16 +306,28 @@ MtUI* cCameraSeqInfo2::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-inline cCameraSeqInfo2::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cCameraSeqInfo2::MyDTI cCameraSeqInfo2::DTI("cCameraSeqInfo2", &::cCameraSeqInfo::DTI, 96ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cCameraSeqInfo2::MyDTI::newInstance() const {
+MtObject* cCameraSeqInfo2::MyDTI::newInstance() const {
     return new (16u) cCameraSeqInfo2;
 }
 
 const MtDTI& uCameraBase::getDTI() const {
     return uCameraBase::DTI;
+}
+
+uCameraBase::uCameraBase() {
+    mCameraAim = mCameraPos;
+    mTargetAim = mTargetPos;
+    mCamUpAim = mCameraUp;
+    mFovAim = mFov;
+    mbInitial = false;
+    mbFinal = false;
+    mRoll = 0.0f;
+    mRollAim = 0.0f;
+    mFovType = FOV_V;
+    for (u32 i = 0; i < 6; i++) {
+        mFrustum[i] = MtVector4::Zero;
+    }
+    calcFrustum(false);
 }
 
 uCameraBase::~uCameraBase() {
@@ -320,7 +360,7 @@ MtMatrix uCameraBase::getProjMat() {
     }
 }
 
-__attribute__((weak)) void uCameraBase::draw(cDraw* pdraw) {
+void uCameraBase::draw(cDraw* pdraw) {
 }
 
 void uCameraBase::init() {
@@ -339,9 +379,29 @@ f32 uCameraBase::getDeltaSec() {
     return sMain::getInstance()->mDeltaTime / sMain::getInstance()->mFps;
 }
 
-__attribute__((weak)) void uCameraBase::calcAngle(f32& outX, f32& outY, const MtVector3& pos1, const MtVector3& pos2) {
-    DDON_STUB("uCameraBase::calcAngle")
-    /* stub */
+void uCameraBase::calcAngle(f32& outX, f32& outY, const MtVector3& pos1, const MtVector3& pos2) {
+    const f32 t0 = pos1.x;
+    const f32 t1 = pos2.x;
+    const f32 t2 = pos1.z;
+    const f32 t3 = pos2.z;
+    if (1.1920929e-7f >= __builtin_sqrtf((((t0 - t1) * (t0 - t1)) + ((pos1.y - pos2.y) * (pos1.y - pos2.y))) + ((t2 - t3) * (t2 - t3)))) {
+        outX = 0.0f;
+        outY = nDDOMath::clampRadian(atan2f(t0 - t1, t2 - t3));
+    } else {
+        if (-1.0f >= ((pos1.y - pos2.y) / __builtin_sqrtf((((t0 - t1) * (t0 - t1)) + ((pos1.y - pos2.y) * (pos1.y - pos2.y))) + ((t2 - t3) * (t2 - t3))))) {
+            outX = 1.5707964f;
+            outY = nDDOMath::clampRadian(atan2f(t0 - t1, t2 - t3));
+        } else {
+            if (((pos1.y - pos2.y) / __builtin_sqrtf((((t0 - t1) * (t0 - t1)) + ((pos1.y - pos2.y) * (pos1.y - pos2.y))) + ((t2 - t3) * (t2 - t3)))) >= 1.0f) {
+                outX = -1.5707964f;
+                outY = nDDOMath::clampRadian(atan2f(t0 - t1, t2 - t3));
+            } else {
+                float t4 = acosf((pos1.y - pos2.y) / __builtin_sqrtf((((t0 - t1) * (t0 - t1)) + ((pos1.y - pos2.y) * (pos1.y - pos2.y))) + ((t2 - t3) * (t2 - t3))));
+                outX = nDDOMath::clampRadian(-1.5707964f + t4);
+                outY = nDDOMath::clampRadian(atan2f(t0 - t1, t2 - t3));
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void uCameraBase::calcAngle(f32& outX, f32& outY, const MtVector3& vec) {
@@ -349,30 +409,103 @@ __attribute__((weak)) void uCameraBase::calcAngle(f32& outX, f32& outY, const Mt
     /* stub */
 }
 
-__attribute__((weak)) f32 uCameraBase::calcAngleX(const MtVector3& vec) {
-    DDON_STUB("uCameraBase::calcAngleX")
-    return {};
+f32 uCameraBase::calcAngleX(const MtVector3& vec) {
+    f32 length = vec.length();
+    if (length <= 1.1920929e-07f) {
+        return 0.0f;
+    }
+    f32 f = vec.y / length;
+    if (f <= -1.0f) {
+        return 1.57079637f;
+    }
+    if (f >= 1.0f) {
+        return -1.57079637f;
+    }
+    return nDDOMath::clampRadian(acosf(f) - 1.57079637f);
 }
 
 f32 uCameraBase::calcAngleY(const MtVector3& vec) {
     return nDDOMath::clampRadian(atan2f(vec.x, vec.z));
 }
 
-__attribute__((weak)) void uCameraBase::calcFrustum(bool bDisp) {
-    DDON_STUB("uCameraBase::calcFrustum")
-    /* stub */
+void uCameraBase::calcFrustum(bool bDisp) {
+    MtMatrix projMat = getProjMat();
+    MtMatrix viewMat = getViewMat();
+    MtMatrix viewprojInv = (viewMat * projMat).inverse();
+    MtVector4 v[8] = {
+        MtVector4(1.0f, 1.0f, 1.0f, 1.0f),
+        MtVector4(1.0f, 1.0f, 0.0f, 1.0f),
+        MtVector4(-1.0f, 1.0f, 1.0f, 1.0f),
+        MtVector4(-1.0f, 1.0f, 0.0f, 1.0f),
+        MtVector4(1.0f, -1.0f, 1.0f, 1.0f),
+        MtVector4(1.0f, -1.0f, 0.0f, 1.0f),
+        MtVector4(-1.0f, -1.0f, 1.0f, 1.0f),
+        MtVector4(-1.0f, -1.0f, 0.0f, 1.0f),
+    };
+    MtVector4 dv[8];
+    for (s32 k = 0; k < 8; k++) {
+        dv[k] = v[k].transform(viewprojInv);
+        dv[k] *= 1.0f / dv[k].w;
+    }
+    mFrustum[0] = MtPlane(MtVector3(dv[4]), MtVector3(dv[1]), MtVector3(dv[0]));
+    mFrustum[1] = MtPlane(MtVector3(dv[2]), MtVector3(dv[3]), MtVector3(dv[6]));
+    mFrustum[2] = MtPlane(MtVector3(dv[0]), MtVector3(dv[1]), MtVector3(dv[2]));
+    mFrustum[3] = MtPlane(MtVector3(dv[6]), MtVector3(dv[5]), MtVector3(dv[4]));
+    mFrustum[4] = MtPlane(MtVector3(dv[0]), MtVector3(dv[2]), MtVector3(dv[4]));
+    mFrustum[5] = MtPlane(MtVector3(dv[5]), MtVector3(dv[3]), MtVector3(dv[1]));
 }
 
-__attribute__((weak)) bool uCameraBase::calcCameraUp(const MtVector3& cameraPos, const MtVector3& targetPos, const f32 roll, MtVector3& cameraUp) {
-    DDON_STUB("uCameraBase::calcCameraUp")
-    return {};
+bool uCameraBase::calcCameraUp(const MtVector3& cameraPos, const MtVector3& targetPos, const f32 roll, MtVector3& cameraUp) {
+    MtVector3 tmpX;
+    MtVector3 tmpY;
+    MtVector3 tmpZ;
+    tmpZ = targetPos - cameraPos;
+    if (tmpZ.lengthSq() <= 1.1920929e-07f) {
+        return false;
+    }
+    tmpZ = tmpZ.normalizeFast();
+    tmpX = MtVector3::AxisY.outerProduct(tmpZ);
+    if (tmpX.lengthSq() <= 1.1920929e-07f) {
+        MtVector3 up = MtVector3::AxisY;
+        if (tmpZ.x > 0.0f) {
+            up.x = -0.1f;
+        } else {
+            up.x = 0.1f;
+        }
+        up = up.normalizeFast();
+        tmpX = up.outerProduct(tmpZ);
+    }
+    tmpX = tmpX.normalizeFast();
+    tmpY = tmpZ.outerProduct(tmpX);
+    tmpY = tmpY.normalizeFast();
+    MtMatrix mat;
+    mat.setRotateAxis(tmpZ, roll);
+    MtVector3 _y = tmpY.transformNormal(mat);
+    cameraUp = _y;
+    return true;
+}
+
+MtObject* uCameraBase::MyDTI::newInstance() const {
+    return new (16u) uCameraBase;
 }
 
 inline uCameraBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uCameraBase::MyDTI uCameraBase::DTI("uCameraBase", &::uCamera::DTI, 2704ul, 0u, 0u);
 
-MtObject* uCameraBase::MyDTI::newInstance() const {
-    return new (16u) uCameraBase;
-}
+inline cCameraInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cCameraInfo::MyDTI cCameraInfo::DTI("cCameraInfo", &::MtObject::DTI, 64ul, 0u, 0u);
+
+inline cCameraSeqInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cCameraSeqInfo::MyDTI cCameraSeqInfo::DTI("cCameraSeqInfo", &::cCameraInfo::DTI, 96ul, 0u, 0u);
+
+inline cCameraSeqInfo2::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cCameraSeqInfo2::MyDTI cCameraSeqInfo2::DTI("cCameraSeqInfo2", &::cCameraSeqInfo::DTI, 96ul, 0u, 0u);
+
+inline cCameraQuake::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cCameraQuake::MyDTI cCameraQuake::DTI("cCameraQuake", &::MtObject::DTI, 2352ul, 0u, 0u);
 

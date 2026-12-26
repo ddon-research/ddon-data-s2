@@ -22,6 +22,8 @@ class MtStream;
 class MtString;
 class MtUI;
 class cArea;
+class cConeVolume;
+class cSphereVolume;
 namespace nDraw { class BlendState; }
 namespace nDraw { struct CBUFFER; }
 namespace nDraw { class DepthStencilState; }
@@ -84,8 +86,12 @@ using u64 = __uint64_t;
 
 class sShader2 : public cSystem
 {
+    friend class cConeVolume;
+    friend class cSphereVolume;
+    friend class nDraw::Material;
     friend class rMaterial;
     friend class rModel;
+    friend class rShaderCache;
 public:
     enum PACK_MODE
     {
@@ -505,6 +511,27 @@ inline bool sShader2::isSRGBEnable() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline MtAllocator* sShader2::getAllocator() {
+    return MtMemoryAllocator::getAllocator(sShader2::DTI);
+}
+
+inline const nDraw::SHADER_STATE* sShader2::getDefaultStates() {
+    return mShaderStates;
+}
+
+inline nDraw::InputLayout* sShader2::getInputLayout(SO_HANDLE handle) {
+    // unproven
+    return static_cast<nDraw::InputLayout*>(mShaderStates[handle & 0xfff].pvalue);
+}
+
+inline const nDraw::OBJECT* sShader2::getObject(SO_HANDLE handle) {
+    return mpObjects[handle & 0xFFFu];
+}
+
+inline const nDraw::OBJECT_INFO* sShader2::getObjectInfos() {
+    return mObjectInfos;
+}
 
 inline void sShader2::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sShader2::DTI)->memFree(p_addr);

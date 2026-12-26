@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uShlHitReaction.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -10,6 +11,9 @@
 #include "../../MT/MtPropertyList.h"
 #include "../../XFramework/cUnit.h"
 #include "cpObjCollision.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rEffectProvider.h"
 #include "../../XFramework/sEffect.h"
 #include "sEffectExt.h"
@@ -23,9 +27,19 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) void cHitReaction::update(f32 deltaTime) {
-    DDON_STUB("cHitReaction::update")
-    /* stub */
+void cHitReaction::update(f32 deltaTime) {
+    for (u32 i = 0; i < 8; i++) {
+        if (mCheckHitEfcCtrl[i].uId != 0xFFFF) {
+            mCheckHitEfcCtrl[i].clearTimer -= deltaTime;
+            if (mCheckHitEfcCtrl[i].clearTimer <= 0.0f) {
+                mCheckHitEfcCtrl[i].uId = 0xFFFF;
+                mCheckHitEfcCtrl[i].clearTimer = 0.0f;
+            }
+        }
+    }
+    if (mReactionCooldown > 0.0f) {
+        mReactionCooldown -= sMain::getInstance()->getDeltaTime();
+    }
 }
 
 const MtDTI& cShlParamHitReactionConditionStick::getDTI() const {
@@ -40,27 +54,30 @@ MtDTI& cShlParamHitReactionConditionStick::getShlDTI() const {
     return uShlHitReactionConditionStick::DTI;
 }
 
-__attribute__((weak)) void cShlParamHitReactionConditionStick::createProperty(MtPropertyList& s) {
-    this->::cShlParamConditionStick::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mCanChangeFrame", &mCanChangeFrame, 0, 0);
-    s << MtProperty(static_cast<MtObject*>(this), "mChangeEffectNo", &mChangeEffectNo, 0, 0);
+void cShlParamHitReactionConditionStick::createProperty(MtPropertyList& s) {
+    this->cShlParamCondition<uShlConditionStick, cShlParamStick>::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mCanChangeFrame", &mCanChangeFrame, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mChangeEffectNo", &mChangeEffectNo, 0u, 0u);
 }
 
-cShlParamHitReactionConditionStick::~cShlParamHitReactionConditionStick() {
-    // Approximate from the ELF
+void cShlParamHitReactionConditionStick::copy(const cShlParamBase* pParamBase) {
+    this->cShlParamBase::copy(pParamBase);
+    const cShlParamHitReactionConditionStick* pParam = static_cast<const cShlParamHitReactionConditionStick*>(pParamBase);
+    stickOption = pParam->stickOption;
+    isCondition = pParam->isCondition;
+    isAdd = pParam->isAdd;
+    goodStatus = pParam->goodStatus;
+    badStatus = pParam->badStatus;
+    HumanOriginalStatus = pParam->HumanOriginalStatus;
+    mInfo.mIsSetActiveTime = pParam->mInfo.mIsSetActiveTime;
+    mInfo.mActiveTime = pParam->mInfo.mActiveTime;
+    mInfo.mBoostLv = pParam->mInfo.mBoostLv;
+    mCanChangeFrame = pParam->mCanChangeFrame;
+    mChangeEffectNo = pParam->mChangeEffectNo;
 }
 
-__attribute__((weak)) void cShlParamHitReactionConditionStick::copy(const cShlParamBase* pParamBase) {
-    DDON_STUB("cShlParamHitReactionConditionStick::copy")
-    /* stub */
-}
-
-inline cShlParamHitReactionConditionStick::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cShlParamHitReactionConditionStick::MyDTI cShlParamHitReactionConditionStick::DTI("cShlParamHitReactionConditionStick", &::cShlParamCondition<uShlCondition<uShlStick>, cShlParamStick>::DTI, 416ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cShlParamHitReactionConditionStick::MyDTI::newInstance() const {
-    return new (MtMemoryAllocator::getAllocator(cShlParamHitReactionConditionStick::DTI)->memAlloc(sizeof(cShlParamHitReactionConditionStick), 16u, cShlParamHitReactionConditionStick::DTI.getID())) cShlParamHitReactionConditionStick;
+MtObject* cShlParamHitReactionConditionStick::MyDTI::newInstance() const {
+    return new (16u) cShlParamHitReactionConditionStick;
 }
 
 const MtDTI& cShlParamHitReactionSpline::getDTI() const {
@@ -84,12 +101,7 @@ void cShlParamHitReactionSpline::copy(const cShlParamBase* pParamBase) {
     mChangeEffectNo = pParam->mChangeEffectNo;
 }
 
-inline cShlParamHitReactionSpline::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cShlParamHitReactionSpline::MyDTI cShlParamHitReactionSpline::DTI("cShlParamHitReactionSpline", &::cShlParamSpline::DTI, 512ul, 0u, 0u);
-
 MtObject* cShlParamHitReactionSpline::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cShlParamHitReactionSpline;
 }
 
@@ -111,10 +123,6 @@ void cShlParamHitReactionStick::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mChangeEffectNo", &mChangeEffectNo, 0u, 0u);
 }
 
-cShlParamHitReactionStick::~cShlParamHitReactionStick() {
-    // Approximate from the ELF
-}
-
 void cShlParamHitReactionStick::copy(const cShlParamBase* pParamBase) {
     this->cShlParamBase::copy(pParamBase);
     const cShlParamHitReactionStick* pParam = static_cast<const cShlParamHitReactionStick*>(pParamBase);
@@ -122,10 +130,6 @@ void cShlParamHitReactionStick::copy(const cShlParamBase* pParamBase) {
     mCanChangeFrame = pParam->mCanChangeFrame;
     mChangeEffectNo = pParam->mChangeEffectNo;
 }
-
-inline cShlParamHitReactionStick::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cShlParamHitReactionStick::MyDTI cShlParamHitReactionStick::DTI("cShlParamHitReactionStick", &::cShlParamStick::DTI, 368ul, 0u, 0u);
 
 MtObject* cShlParamHitReactionStick::MyDTI::newInstance() const {
     return new (16u) cShlParamHitReactionStick;
@@ -153,14 +157,41 @@ void uShlHitReactionConditionStick::updateSub() {
     mHitReaction.update(getDeltaTime());
 }
 
-__attribute__((weak)) void uShlHitReactionConditionStick::callbackCheck(cHitInfo* pHitInfo) {
-    DDON_STUB("uShlHitReactionConditionStick::callbackCheck")
-    /* stub */
+void uShlHitReactionConditionStick::callbackCheck(cHitInfo* pHitInfo) {
+    uShlBase::callbackCheck(pHitInfo);
+    if (getShlParam()->mChangeEffectNo < 0) {
+        return;
+    }
+    if (!mHitReaction.isCallEffect(pHitInfo, getShlParam()->mCanChangeFrame)) {
+        return;
+    }
+    if (mpEfcHandle != nullptr) {
+        static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mpEfcHandle, 4);
+        mpEfcHandle = nullptr;
+    }
+    mpEfcHandle = nullptr;
+    if (mprEpv == nullptr || getShlParam()->epvNoShl < 0) {
+        return;
+    }
+    if (mpOwner != nullptr && !mpOwner->mIsPlayer && (getShlParam()->efOption & cShlParamBase::EO_PL_ONLY) != 0) {
+        return;
+    }
+    sEffectExt::EfcParam param;
+    if ((getShlParam()->efOption & cShlParamBase::EO_SHL_CONST) != 0) {
+        param.setParent(getEfctParent(), -1);
+    } else {
+        param.setPos(mPos);
+    }
+    uDDOModel* pOrigin = this;
+    if ((getShlParam()->efOption & cShlParamBase::EO_ORIGIN_ONER) != 0) {
+        pOrigin = mpOwner;
+    }
+    param.setMaterialFlag(mMaterialFlag);
+    mpEfcHandle = static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(getEpvResource(), getEpvIndex(), getShlParam()->mChangeEffectNo, param, pOrigin);
 }
 
-__attribute__((weak)) MtObject* uShlHitReactionConditionStick::MyDTI::newInstance() const {
-    DDON_STUB("uShlHitReactionConditionStick::MyDTI::newInstance")
-    return nullptr;
+MtObject* uShlHitReactionConditionStick::MyDTI::newInstance() const {
+    return new (16u) uShlHitReactionConditionStick;
 }
 
 const MtDTI& uShlHitReactionSpline::getDTI() const {
@@ -184,17 +215,40 @@ void uShlHitReactionSpline::updateSub() {
     mHitReaction.update(getDeltaTime());
 }
 
-__attribute__((weak)) void uShlHitReactionSpline::callbackCheck(cHitInfo* pHitInfo) {
-    DDON_STUB("uShlHitReactionSpline::callbackCheck")
-    /* stub */
+void uShlHitReactionSpline::callbackCheck(cHitInfo* pHitInfo) {
+    uShlBase::callbackCheck(pHitInfo);
+    if (getShlParam()->mChangeEffectNo < 0) {
+        return;
+    }
+    if (!mHitReaction.isCallEffect(pHitInfo, getShlParam()->mCanChangeFrame)) {
+        return;
+    }
+    if (mpEfcHandle != nullptr) {
+        static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mpEfcHandle, 4);
+        mpEfcHandle = nullptr;
+    }
+    mpEfcHandle = nullptr;
+    if (mprEpv == nullptr || getShlParam()->epvNoShl < 0) {
+        return;
+    }
+    if (mpOwner != nullptr && !mpOwner->mIsPlayer && (getShlParam()->efOption & cShlParamBase::EO_PL_ONLY) != 0) {
+        return;
+    }
+    sEffectExt::EfcParam param;
+    if ((getShlParam()->efOption & cShlParamBase::EO_SHL_CONST) != 0) {
+        param.setParent(getEfctParent(), -1);
+    } else {
+        param.setPos(mPos);
+    }
+    uDDOModel* pOrigin = this;
+    if ((getShlParam()->efOption & cShlParamBase::EO_ORIGIN_ONER) != 0) {
+        pOrigin = mpOwner;
+    }
+    param.setMaterialFlag(mMaterialFlag);
+    mpEfcHandle = static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(getEpvResource(), getEpvIndex(), getShlParam()->mChangeEffectNo, param, pOrigin);
 }
 
-inline uShlHitReactionSpline::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uShlHitReactionSpline::MyDTI uShlHitReactionSpline::DTI("uShlHitReactionSpline", &::uShlSpline::DTI, 11536ul, 0u, 0u);
-
 MtObject* uShlHitReactionSpline::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) uShlHitReactionSpline;
 }
 
@@ -203,7 +257,6 @@ const MtDTI& uShlHitReactionStick::getDTI() const {
 }
 
 uShlHitReactionStick::~uShlHitReactionStick() {
-    // Approximate from the ELF
 }
 
 void uShlHitReactionStick::initSub() {
@@ -220,17 +273,60 @@ void uShlHitReactionStick::updateSub() {
     mHitReaction.update(getDeltaTime());
 }
 
-__attribute__((weak)) void uShlHitReactionStick::callbackCheck(cHitInfo* pHitInfo) {
-    DDON_STUB("uShlHitReactionStick::callbackCheck")
-    /* stub */
+void uShlHitReactionStick::callbackCheck(cHitInfo* pHitInfo) {
+    uShlBase::callbackCheck(pHitInfo);
+    if (getShlParam()->mChangeEffectNo < 0) {
+        return;
+    }
+    if (!mHitReaction.isCallEffect(pHitInfo, getShlParam()->mCanChangeFrame)) {
+        return;
+    }
+    if (mpEfcHandle != nullptr) {
+        static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mpEfcHandle, 4);
+        mpEfcHandle = nullptr;
+    }
+    mpEfcHandle = nullptr;
+    if (mprEpv == nullptr || getShlParam()->epvNoShl < 0) {
+        return;
+    }
+    if (mpOwner != nullptr && !mpOwner->mIsPlayer && (getShlParam()->efOption & cShlParamBase::EO_PL_ONLY) != 0) {
+        return;
+    }
+    sEffectExt::EfcParam param;
+    if ((getShlParam()->efOption & cShlParamBase::EO_SHL_CONST) != 0) {
+        param.setParent(getEfctParent(), -1);
+    } else {
+        param.setPos(mPos);
+    }
+    uDDOModel* pOrigin = this;
+    if ((getShlParam()->efOption & cShlParamBase::EO_ORIGIN_ONER) != 0) {
+        pOrigin = mpOwner;
+    }
+    param.setMaterialFlag(mMaterialFlag);
+    mpEfcHandle = static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(getEpvResource(), getEpvIndex(), getShlParam()->mChangeEffectNo, param, pOrigin);
 }
+
+MtObject* uShlHitReactionStick::MyDTI::newInstance() const {
+    return new (16u) uShlHitReactionStick;
+}
+
+inline uShlHitReactionSpline::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uShlHitReactionSpline::MyDTI uShlHitReactionSpline::DTI("uShlHitReactionSpline", &::uShlSpline::DTI, 11536ul, 0u, 0u);
+
+inline cShlParamHitReactionSpline::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cShlParamHitReactionSpline::MyDTI cShlParamHitReactionSpline::DTI("cShlParamHitReactionSpline", &::cShlParamSpline::DTI, 512ul, 0u, 0u);
 
 inline uShlHitReactionStick::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uShlHitReactionStick::MyDTI uShlHitReactionStick::DTI("uShlHitReactionStick", &::uShlStick::DTI, 11008ul, 0u, 0u);
 
-MtObject* uShlHitReactionStick::MyDTI::newInstance() const {
-    // Approximate from the ELF
-    return new (16u) uShlHitReactionStick;
-}
+inline cShlParamHitReactionStick::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cShlParamHitReactionStick::MyDTI cShlParamHitReactionStick::DTI("cShlParamHitReactionStick", &::cShlParamStick::DTI, 368ul, 0u, 0u);
+
+inline cShlParamHitReactionConditionStick::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cShlParamHitReactionConditionStick::MyDTI cShlParamHitReactionConditionStick::DTI("cShlParamHitReactionConditionStick", &::cShlParamCondition<uShlCondition<uShlStick>, cShlParamStick>::DTI, 416ul, 0u, 0u);
 

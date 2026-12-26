@@ -15,8 +15,8 @@ const MtDTI& nPhysics::Constraint::Object::getDTI() const {
 }
 
 nPhysics::Constraint::Object::Object(const nPhysics::CONSTRAINT::TYPE type) {
-    DDON_STUB("nPhysics::Constraint::Object::Object")
-    /* stub */
+    mType = type;
+    mRigidBody[0] = mRigidBody[1] = nullptr;
 }
 
 nPhysics::Constraint::Object::~Object() {

@@ -26,9 +26,51 @@ rShaderCache::~rShaderCache() {
     MtMemoryAllocator::getAllocator(rShaderCache::DTI)->memFree(static_cast<void*>(mpHeader));
 }
 
-__attribute__((weak)) bool rShaderCache::remappingShaderKey(nDraw::SHADER_KEY* pskey) {
-    DDON_STUB("rShaderCache::remappingShaderKey")
-    return {};
+bool rShaderCache::remappingShaderKey(nDraw::SHADER_KEY* pskey) {
+    pskey->technique = sShader2::getInstance()->remapObjectHandle(pskey->technique);
+    for (u32 i = 0; i < 4; i++) {
+        SO_HANDLE handle = pskey->layouts[i];
+        if (handle != 0) {
+            pskey->layouts[i] = sShader2::getInstance()->remapObjectHandle(handle);
+            if (pskey->layouts[i] == 0) {
+                return false;
+            }
+        } else {
+            pskey->layouts[i] = 0;
+        }
+    }
+    if (pskey->technique == 0 || pskey->version != 9) {
+        return false;
+    }
+    for (u32 i = 0; i < pskey->key_num; i++) {
+        pskey->keys[i].handle = sShader2::getInstance()->remapObjectHandle(pskey->keys[i].handle);
+        const nDraw::OBJECT* pobj = sShader2::getInstance()->getObject(pskey->keys[i].handle);
+        if (pobj == nullptr) {
+            return false;
+        }
+        switch (pobj->type) {
+        case nDraw::OT_CBUFFER:
+            pskey->keys[i].pdata = pskey->keys[i].pdata != nullptr ? reinterpret_cast<char*>(pskey) + reinterpret_cast<uintptr>(pskey->keys[i].pdata) : nullptr;
+            break;
+        case nDraw::OT_TEXTURE:
+            break;
+        case nDraw::OT_FUNCTION: {
+            SO_HANDLE hfunc = sShader2::getInstance()->remapObjectHandle(pskey->keys[i].hdata);
+            if (hfunc == 0) {
+                return false;
+            }
+            pskey->keys[i].hdata = hfunc;
+            break;
+        }
+        default:
+            return false;
+        }
+    }
+    if (!sShader2::getInstance()->verifyShaderKey(pskey)) {
+        MtString strkey = sShader2::getInstance()->convertToString("invalid", pskey);
+        return false;
+    }
+    return true;
 }
 
 __attribute__((weak)) bool rShaderCache::load(MtStream& in) {

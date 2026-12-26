@@ -4,6 +4,7 @@
 #include <_pthread.h>
 #include <stdlib.h>
 #include <string.h>
+#include <system_error>
 #include "HttpPatchManager.h"
 #include "../../../../../MT/MtAllocator.h"
 #include "../../../../../MT/MtCollisionUtil.h"
@@ -42,8 +43,8 @@ bool via::module::http_patch::HttpPatchManager::abort() {
     return true;
 }
 
-__attribute__((weak)) via::module::http_patch::RequestParam* via::module::http_patch::HttpPatchManager::createRequestParam() {
-    return new via::module::http_patch::RequestParam;
+via::module::http_patch::RequestParam* via::module::http_patch::HttpPatchManager::createRequestParam() {
+    return new ::via::module::http_patch::RequestParam;
 }
 
 void via::module::http_patch::HttpPatchManager::deleteRequestParam(via::module::http_patch::RequestParam* result) {
@@ -62,7 +63,7 @@ const MtString& via::module::http_patch::HttpPatchManager::getDownloadDirectory(
     return ::via::module::http_patch::HttpPatchManager::instance()->mDownloadDirectory;
 }
 
-__attribute__((weak)) void via::module::http_patch::HttpPatchManager::update() {
+void via::module::http_patch::HttpPatchManager::update() {
 }
 
 __attribute__((weak)) void via::module::http_patch::HttpPatchManager::addFailedFileInfo(const via::module::http_patch::ParallelsFileData& info) {
@@ -70,7 +71,37 @@ __attribute__((weak)) void via::module::http_patch::HttpPatchManager::addFailedF
     /* stub */
 }
 
-__attribute__((weak)) void via::module::http_patch::HttpPatchManager::setDebugDraw(bool enable) {
+void via::module::http_patch::HttpPatchManager::setDebugDraw(bool enable) {
+}
+
+via::module::http_patch::HttpPatchManager::HttpPatchManager() : mHttpClientInit_Count(0), mResultPtr(nullptr), mVersionResultPtr(nullptr), mhDownloadRequest(0u, 5u, "httpdl::DownloadRequest"), mFileControlMngPtr(nullptr), mRetryCount(0u), mAbortFlag(false) {
+    {
+        MtString path = via::path::getDrivePath(via::path::DriveType_Download, 0u);
+        path += ".";
+        via::path::setDrivePath(via::path::DriveType_Download, path.ptr(), false);
+        path = via::path::getDrivePath(via::path::DriveType_Download, 0u);
+        if (!io::directory::exist(path.ptr())) {
+            io::directory::create(path.ptr());
+        }
+    }
+    {
+        MtString path = via::path::getDrivePath(via::path::DriveType_Temp, 0u);
+        path += "temp";
+        via::path::setDrivePath(via::path::DriveType_Temp, path.ptr(), false);
+        path = via::path::getDrivePath(via::path::DriveType_Temp, 0u);
+        if (io::directory::exist(path.ptr())) {
+            io::directory::remove(path.ptr());
+        }
+        if (!io::directory::exist(path.ptr())) {
+            io::directory::create(path.ptr());
+        }
+    }
+    resetAppVersion();
+    mTempDirectory = via::path::getDrivePath(via::path::DriveType_Temp, 0u).ptr();
+    mDownloadDirectory = via::path::getDrivePath(via::path::DriveType_Download, 0u).ptr();
+    mhDownloadRequest.setDataPushEvent(static_cast<requestparamhandle_t::RequestListUpdateEvent>(&HttpPatchManager::requestPushEvent));
+    mhDownloadRequest.setDataPopEvent(static_cast<requestparamhandle_t::RequestListUpdateEvent>(&HttpPatchManager::requestPopEvent));
+    mhDownloadRequest.resume(this, static_cast<requestparamhandle_t::RequestListCallback>(&HttpPatchManager::updateProc), "HttpPatchManager::updateProc", nullptr);
 }
 
 __attribute__((noinline)) via::module::http_patch::HttpPatchManager::~HttpPatchManager() {
@@ -187,7 +218,6 @@ f32 via::module::http_patch::HttpPatchManager::getDLSpeedMbps(f32 spdLimit) {
 }
 
 void via::module::http_patch::HttpPatchManager::getDLRetryParams(HTTPDL_RETRY_PARAMS* buff) {
-    // Approximate from the ELF
     if (mResultPtr != nullptr) {
         mResultPtr->getDLRetryParams(buff);
     } else {
@@ -215,4 +245,10 @@ void via::module::http_patch::HttpPatchManager::setupResultPtr(via::module::http
 }
 
 via::module::http_patch::HttpPatchManager* via::module::http_patch::HttpPatchManager::mpInstance;
+
+void via::module::http_patch::MtThread_HttpPatchManager_calcNormalVersionProc::execute(void* pcontext) {
+    via::module::http_patch::HttpPatchManager* t0 = ::via::module::http_patch::HttpPatchManager::instance();
+    t0->mAppVersion.info.normal_version = static_cast<s32>(t0->loadNormalVersionFile());
+    t0->mAppVersion.type = ::via::module::http_patch::RequestType_ResVersion;
+}
 

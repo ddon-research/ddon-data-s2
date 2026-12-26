@@ -19,6 +19,7 @@
 // Forward declarations
 class MtAllocator;
 class MtDTI;
+class MtNetMediator;
 class MtObject;
 struct SceNpId;
 struct SceNpMatching2CreateContextParam;
@@ -37,6 +38,7 @@ namespace MtNet { namespace Utility { namespace PS4 { class Json; } } }
 namespace MtNet { namespace Utility { namespace PS4 { class Match; } } }
 namespace MtNet { namespace Utility { namespace PS4 { class MtNetString; } } }
 namespace MtNet { namespace Utility { namespace PS4 { class MtNetThread; } } }
+namespace MtNet { namespace Utility { namespace PS4 { class PsPlus; } } }
 namespace MtNet { namespace Utility { namespace PS4 { class ReqCtx; } } }
 namespace MtNet { namespace Utility { namespace PS4 { class WebApi; } } }
 
@@ -73,6 +75,7 @@ namespace MtNet {
         namespace PS4 {
             class BlockList : public ::MtNetObject
             {
+                friend class ::MtNetMediator;
             public:
                 class MyDTI;
             public:
@@ -306,6 +309,7 @@ namespace MtNet {
         namespace PS4 {
             class MtNetString : public ::MtNetObject
             {
+                friend class MtNet::Utility::PS4::ReqCtx;
                 friend class MtNet::Utility::PS4::WebApi;
             public:
                 class MyDTI;
@@ -390,6 +394,57 @@ namespace MtNet {
                 static void operator delete[](void* p_addr, u32 align);
                 MtNetThread(u32 stack_size, void* context, MT_CTSTR name);
                 virtual ~MtNetThread() {}
+            public:
+                static MyDTI DTI;
+            };
+        }  // namespace PS4
+    }  // namespace Utility
+}  // namespace MtNet
+
+namespace MtNet {
+    namespace Utility {
+        namespace PS4 {
+            class PsPlus : public MtNet::Utility::PS4::MtNetThread
+            {
+            public:
+                class MyDTI;
+            public:
+                class MyDTI : public ::MtDTI
+                {
+                public:
+                    MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+                    virtual MtObject* newInstance() const;  // vtable slot 2
+                };
+            public:
+                static MtDTI* getMyDTIPtr();
+                static void usage();
+                virtual const MtDTI& getDTI() const;  // vtable slot 5
+                static MtAllocator* getAllocator();
+                static void setAllocator(u32);
+                static void* operator new(size_t sz, u32 align);
+                static void* operator new[](size_t sz, u32 align);
+                static void* operator new(size_t sz, void* p_addr);
+                static void* operator new[](size_t sz, void* p_addr);
+                static void operator delete(void* p_addr);
+                static void operator delete[](void* p_addr);
+                static void operator delete(void* p_addr, u32 align);
+                static void operator delete[](void* p_addr, u32 align);
+                explicit PsPlus(SceUserServiceUserId user_id, u32 features);
+                virtual ~PsPlus();
+                bool isResult() const;
+                bool isAuthorized() const;
+                void recheck();
+            private:
+                PsPlus();
+                virtual void execute(void* param_ptr);  // vtable slot 6
+            private:
+                SceUserServiceUserId mSceUserId;  // offset: 0x70
+                u32 mFeatures;  // offset: 0x74
+                bool mIsProcess;  // offset: 0x78
+                bool mIsResult;  // offset: 0x79
+                bool mIsAuthorized;  // offset: 0x7a
+                bool mIsRecheck;  // offset: 0x7b
+                s32 mThreadError;  // offset: 0x7c
             public:
                 static MyDTI DTI;
             };
@@ -621,6 +676,10 @@ inline void* MtNet::Utility::PS4::MtNetThread::operator new(size_t sz, void* p_a
     return p_addr;
 }
 
+inline void* MtNet::Utility::PS4::PsPlus::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
 inline void* MtNet::Utility::PS4::ReqCtx::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -632,6 +691,111 @@ inline void* MtNet::Utility::PS4::WebApi::operator new(size_t sz, void* p_addr) 
 // Included after the classes: the generic bodies below need these complete.
 #include "MtAllocator.h"
 #include "MtMemoryAllocator.h"
+
+#include <string.h>
+inline MtNet::Utility::PS4::BlockList::BlockList() {
+    // unproven
+    clear();
+}
+
+inline void MtNet::Utility::PS4::BlockList::add(SceNpId& np_id) {
+    if (mValidNum < 100) {
+        mNpId[mValidNum++] = np_id;
+    }
+}
+
+inline void MtNet::Utility::PS4::BlockList::clear() {
+    mValidNum = 0;
+    memset(mNpId, 0, sizeof(mNpId));
+}
+
+inline s32 MtNet::Utility::PS4::Match::getContextError() const {
+    return mContextError;
+}
+
+inline MtNet::Utility::PS4::MtNetString::MtNetString(size_t size) {
+    mBufSize = size;
+    if (size != 0) {
+        mBufPtr = static_cast<MT_STR>(::MtMemoryAllocator::getAllocator(DTI)->memAlloc(mBufSize, 16u));
+        memset(mBufPtr, 0, mBufSize);
+    }
+}
+
+inline MT_STR MtNet::Utility::PS4::MtNetString::buf() {
+    // unproven
+    return mBufPtr;
+}
+
+inline size_t MtNet::Utility::PS4::MtNetString::length() {
+    return strlen(mBufPtr);
+}
+
+inline size_t MtNet::Utility::PS4::MtNetString::size() {
+    // unproven
+    return mBufSize;
+}
+
+inline MtNet::Utility::PS4::MtNetThread::MtNetThread(u32 stack_size, void* context, MT_CTSTR name) : MtThread(stack_size, context, name) {
+    // unproven
+}
+
+inline MtNet::Utility::PS4::MtNetThread::ScopedLock::ScopedLock(MtNet::Utility::PS4::MtNetThread* objPtr) : mObjPtr(objPtr) {
+    mObjPtr->lock();
+}
+
+inline MtNet::Utility::PS4::MtNetThread::ScopedLock::~ScopedLock() {
+    mObjPtr->unlock();
+}
+
+inline MtNet::Utility::PS4::ReqCtx::ReqCtx() : mSendStr(0), mRecvStr(0) {
+}
+
+inline void* MtNet::Utility::PS4::ReqCtx::getArg(s32 index) {
+    return mArgPtrTbl[index];
+}
+
+inline size_t& MtNet::Utility::PS4::ReqCtx::getRecvSize() {
+    // unproven
+    return mRecvSize;
+}
+
+inline MtNet::Utility::PS4::MtNetString& MtNet::Utility::PS4::ReqCtx::getRecvStr() {
+    // unproven
+    return mRecvStr;
+}
+
+inline MtNet::Utility::PS4::ReqCtx::ReqType MtNet::Utility::PS4::ReqCtx::getReqType() const {
+    return mReqType;
+}
+
+inline MtNet::Utility::PS4::MtNetString& MtNet::Utility::PS4::ReqCtx::getSendStr() {
+    // unproven
+    return mSendStr;
+}
+
+inline bool MtNet::Utility::PS4::ReqCtx::isComplete() const {
+    return mIsComplete;
+}
+
+inline bool MtNet::Utility::PS4::ReqCtx::isReady() const {
+    return mIsReady;
+}
+
+inline void MtNet::Utility::PS4::ReqCtx::setArg(s32 index, void* ptr) {
+    mArgPtrTbl[index] = ptr;
+}
+
+inline void MtNet::Utility::PS4::ReqCtx::setComplete() {
+    mIsComplete = true;
+}
+
+inline void MtNet::Utility::PS4::ReqCtx::setError(int error_no) {
+    mErrorNo = error_no;
+}
+
+inline MtNet::Utility::PS4::WebApi* MtNet::Utility::PS4::WebApi::instancePtr() {
+    return mInstancePtr;
+}
 
 inline void* MtNet::Utility::PS4::BlockList::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::MtNet::Utility::PS4::BlockList::DTI)->memAlloc(sz, align, ::MtNet::Utility::PS4::BlockList::DTI.::MtDTI::mID);
@@ -651,6 +815,10 @@ inline void MtNet::Utility::PS4::MtNetString::operator delete(void* p_addr) {
 
 inline void MtNet::Utility::PS4::MtNetThread::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::MtNet::Utility::PS4::MtNetThread::DTI)->memFree(p_addr);
+}
+
+inline void MtNet::Utility::PS4::PsPlus::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::MtNet::Utility::PS4::PsPlus::DTI)->memFree(p_addr);
 }
 
 inline void MtNet::Utility::PS4::ReqCtx::operator delete(void* p_addr) {

@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cpOmPRT.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -14,7 +15,10 @@
 #include "cpOmComponent.h"
 #include "../../generated/shared/nDDOModel.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nQuest.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rEffectProvider.h"
 #include "../../XFramework/rGUIMessage.h"
 #include "../../XFramework/sEffect.h"
@@ -97,7 +101,6 @@ void cpOmPRT::updateEfcHandle() {
 }
 
 void cpOmPRT::reqMessage(u32 text) {
-    // Approximate from the ELF
     reqText(0u, text, 0u);
     if (getMsgData(0u, text, 0u)->getDispGrpType() == 0) {
         mMesType = 0;
@@ -122,7 +125,6 @@ void cpOmPRT::reqMessage(u32 text) {
 }
 
 void cpOmPRT::reqSelectDialog(u32 text, u32 defPos) {
-    // Approximate from the ELF
     cTalkMsgData* pMsgData = sGame::getInstance()->getExmineMsgData();
     if (pMsgData != nullptr) {
         mMesType = 1;

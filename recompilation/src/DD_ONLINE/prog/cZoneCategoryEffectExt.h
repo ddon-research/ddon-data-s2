@@ -18,6 +18,7 @@ class MtObject;
 class MtProperty;
 class MtPropertyList;
 class MtUI;
+class cZoneListenerEffectEFL;
 
 // Declarations
 class cZCEFLControl;
@@ -315,6 +316,7 @@ public:
 
 class cZCEFLControl : public cZCEffectControl
 {
+    friend class cZoneListenerEffectEFL;
 public:
     class MyDTI;
     class cResourceSet;
@@ -328,6 +330,7 @@ public:
 public:
     class cResourceSet : public MtObject
     {
+        friend class cZoneListenerEffectEFL;
     public:
         class MyDTI;
     public:
@@ -466,6 +469,18 @@ inline cZCEffectControl::cZCEffectControl() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline u32 cZCEFLControl::cResourceSet::getElementNo() const {
+    return mElementNo;
+}
+
+inline u32 cZCEFLControl::cResourceSet::getIndexNo() const {
+    return mIndexNo;
+}
+
+inline u32 cZCEFLControl::cResourceSet::getResourceType() const {
+    return mResourceType;
+}
 
 inline void* cZCEFLControl::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cZCEFLControl::DTI)->memAlloc(sz, align, ::cZCEFLControl::DTI.::MtDTI::getID());

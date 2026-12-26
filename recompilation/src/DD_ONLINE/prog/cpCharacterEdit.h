@@ -19,6 +19,7 @@ class MtPropertyList;
 class MtString;
 class MtVector3;
 class cArcLoaderBase;
+class cpBakeJointHuman;
 class cpEquip;
 class rCharacterEdit;
 class rCharacterEditColorDef;
@@ -37,8 +38,10 @@ class uCharacterEdit;
 class uCharacterEditBase;
 class uCnsEdit;
 class uCnsScaleFix;
+class uDDOActorModelPl;
 class uMockUpModel;
 class uModel;
+class uWeapon;
 
 // Declarations
 class cpCharacterEdit;
@@ -57,9 +60,12 @@ using u8 = unsigned char;
 
 class cpCharacterEdit : public cpComponent
 {
+    friend class cpBakeJointHuman;
     friend class uCharacterEdit;
     friend class uCharacterEditBase;
+    friend class uDDOActorModelPl;
     friend class uMockUpModel;
+    friend class uWeapon;
 public:
     enum
     {

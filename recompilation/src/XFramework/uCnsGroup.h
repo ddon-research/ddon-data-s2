@@ -265,6 +265,18 @@ inline void* uCnsGroup::cCnsChild::operator new(size_t sz, void* p_addr) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* uCnsGroup::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uCnsGroup::DTI);
+}
+
+inline MtAllocator* uCnsGroup::cGroup::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uCnsGroup::cGroup::DTI);
+}
+
+inline bool uCnsGroup::cGroup::isReady() {
+    return mIsReady;
+}
+
 inline void uCnsGroup::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uCnsGroup::DTI)->memFree(p_addr);
 }

@@ -24,6 +24,7 @@ class MtObject;
 class cContextPlayerInfo;
 class cCyclePartReqInfo;
 class cEffectCycleCtrl;
+class cEmActReturnTerritoryWarp;
 class cHitInfo;
 class cHitInfoAfter;
 class cOcdBase;
@@ -61,6 +62,7 @@ using u8 = unsigned char;
 class cpOcdCtrl : public cpComponent
 {
     friend class cContextPlayerInfo;
+    friend class cEmActReturnTerritoryWarp;
     friend class cOcdMsgCtrl2;
     friend class cQuestTask;
     friend class cpShakeCtrl;
@@ -283,10 +285,120 @@ inline bool cpOcdCtrl::isOCDapplyContinue() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
-#include "cContextInterface.h"
 #include "cOcdBase.h"
 #include "cpDDMrlMgr.h"
 #include "uDDOModel.h"
+
+inline void cpOcdCtrl::callFinal(cOcdInfo* pOcdInfo) {
+    if (isInvalid()) {
+        return;
+    }
+    if (pOcdInfo == nullptr || pOcdInfo->mpObjCondition == nullptr) {
+        return;
+    }
+    pOcdInfo->changeMode(nObjCondition::OCD_MODE_NONE);
+    pOcdInfo->mpObjCondition->final();
+    mMainActionNo = 0xFFFFFFFF;
+    mMainActPriority = nAction::PRIO_DMG_LOWEST;
+    mReactionStartTiming = 1;
+    mTimerStartTiming = 0;
+}
+
+inline void cpOcdCtrl::callInit(cOcdInfo* pOcdInfo, bool initFlag) {
+    if (mIsInvalid) {
+        return;
+    }
+    if (pOcdInfo->mpObjCondition == nullptr) {
+        return;
+    }
+    cOcdBase* pOcdBase = pOcdInfo->mpObjCondition;
+    pOcdInfo->changeMode(nObjCondition::OCD_MODE_ACTIVE);
+    pOcdBase->init(initFlag);
+    mMainActionNo = pOcdInfo->mOcdActParam.getMainActionNo();
+    mMainActPriority = pOcdInfo->mOcdActParam.getMainActPriority();
+    mReactionStartTiming = pOcdInfo->mOcdActParam.getReactionStartTiming();
+    mTimerStartTiming = pOcdInfo->mOcdActParam.getTimerStartTiming();
+}
+
+inline void cpOcdCtrl::callMulti(cOcdInfo* pOcdInfo, bool initFlag) {
+    if (mIsInvalid) {
+        return;
+    }
+    if (pOcdInfo->mpObjCondition == nullptr) {
+        return;
+    }
+    pOcdInfo->mpObjCondition->multiInit(initFlag);
+}
+
+inline void cpOcdCtrl::checkMoveFreeze() {
+    uDDOModel* pModel = mpModel;
+    if (pModel == nullptr || !pModel->isCharacter()) {
+        return;
+    }
+    
+    typedef void (*VirtualFn)(uDDOModel*);
+    if (!mIsMoveFreezeOld && mIsMoveFreeze) {
+        (*reinterpret_cast<VirtualFn**>(pModel))[180](pModel);
+        (*reinterpret_cast<VirtualFn**>(pModel))[181](pModel);
+    } else if (mIsMoveFreezeOld && mIsMoveFreeze) {
+        (*reinterpret_cast<VirtualFn**>(pModel))[181](pModel);
+    } else if (mIsMoveFreezeOld && !mIsMoveFreeze) {
+        (*reinterpret_cast<VirtualFn**>(pModel))[182](pModel);
+    }
+    mIsMoveFreezeOld = mIsMoveFreeze;
+}
+
+inline bool cpOcdCtrl::isInvalidBankIndex(u32 bank, u32 index) const {
+    if (bank > 6) {
+        return true;
+    }
+    if (mOcdList[bank].length() == 0 || mOcdList[bank].length() <= index) {
+        return true;
+    }
+    if (mOcdList[bank][index] == nullptr) {
+        return true;
+    }
+    return false;
+}
+
+inline void cpOcdCtrl::reqOcdActionEnd(cOcdInfo* pOcdInfo) {
+    if (mpModel == nullptr || mpModel->mGuardComponent.mpActMgr == nullptr || mpModel->mGuardComponent.mpActionRequest == nullptr) {
+        return;
+    }
+    if (mpModel->isDead()) {
+        return;
+    }
+    if (mpModel->mGuardComponent.mpStateLive != nullptr) {
+        u32 state = mpModel->mContextInterface.getStateLive();
+        if (state != 0x200 && state != 0x204) {
+            return;
+        }
+    }
+    u32 actNo = pOcdInfo->mOcdActParam.getEndActionNo();
+    nAction::ACT_PRIO priority = pOcdInfo->mOcdActParam.getEndActPriority();
+    if (actNo != 0xFFFFFFFF) {
+        mpModel->callbackReqOcdEndAction(actNo, priority);
+    }
+}
+
+inline void cpOcdCtrl::reqOcdActionInit(cOcdInfo* pOcdInfo, bool initFlag) {
+    if (mpModel == nullptr || mpModel->mGuardComponent.mpActMgr == nullptr || mpModel->mGuardComponent.mpActionRequest == nullptr) {
+        return;
+    }
+    if (mpModel->mGuardComponent.mpStateLive != nullptr) {
+        u32 state = mpModel->mContextInterface.getStateLive();
+        if (state != 0x200 && state != 0x204) {
+            return;
+        }
+    }
+    mpModel->callbackReqOcdAction(*pOcdInfo, initFlag);
+}
+
+inline void cpOcdCtrl::resetOcdShaderInfo() {
+    mOcdShaderType = static_cast<nDDOShader::SHADER_MODE_ENUM>(0);
+    mShaderPriority = 0;
+    mOcdShaderLv = -1;
+}
 
 inline MtAllocator* cpOcdCtrl::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpOcdCtrl::DTI);
@@ -294,47 +406,6 @@ inline MtAllocator* cpOcdCtrl::getAllocator() {
 
 inline void cpOcdCtrl::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cpOcdCtrl::DTI)->memFree(p_addr);
-}
-
-inline void cpOcdCtrl::callFinal(cOcdInfo* pOcdInfo) {
-    if (this->mIsInvalid) {
-        return;
-    }
-    if (pOcdInfo->mpObjCondition == nullptr) {
-        return;
-    }
-    pOcdInfo->::cOcdInfo::setOcdMode(static_cast<nObjCondition::OCD_MODE>(0));
-    pOcdInfo->mpObjCondition->final();
-    this->mMainActionNo = 0xFFFFFFFF;
-    this->mMainActPriority = static_cast<nAction::ACT_PRIO>(4);
-    this->mReactionStartTiming = 1;
-    this->mTimerStartTiming = 0;
-}
-
-inline void cpOcdCtrl::reqOcdActionEnd(cOcdInfo* pOcdInfo) {
-    if (this->mpModel == nullptr) {
-        return;
-    }
-    if (this->mpModel->mGuardComponent.mpActMgr == nullptr) {
-        return;
-    }
-    if (this->mpModel->mGuardComponent.mpActionRequest == nullptr) {
-        return;
-    }
-    if (this->mpModel->::uDDOModel::isDead()) {
-        return;
-    }
-    if (this->mpModel->mGuardComponent.mpStateLive != nullptr) {
-        if ((::cContextInterface::getStateLive(this->mpModel->mContextInterface.mpContextInstance, this->mpModel->mContextInterface.mpContextCharacter) | 4u) == 516) {
-            if (pOcdInfo->mOcdActParam.mEndActionNo != 0xFFFFFFFFu) {
-                this->mpModel->callbackReqOcdEndAction(pOcdInfo->mOcdActParam.mEndActionNo, pOcdInfo->mOcdActParam.mEndActPriority);
-            }
-        }
-    } else {
-        if (pOcdInfo->mOcdActParam.mEndActionNo != 0xFFFFFFFFu) {
-            this->mpModel->callbackReqOcdEndAction(pOcdInfo->mOcdActParam.mEndActionNo, pOcdInfo->mOcdActParam.mEndActPriority);
-        }
-    }
 }
 
 inline void cpOcdCtrl::callOcdShader() {

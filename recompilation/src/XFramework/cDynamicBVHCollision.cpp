@@ -29,13 +29,25 @@ void* cDynamicBVHCollision::operator new(size_t sz, u32 align) {
 }
 
 cDynamicBVHCollision::cDynamicBVHCollision() {
-    DDON_STUB("cDynamicBVHCollision::cDynamicBVHCollision")
-    /* stub */
+    mpRoot = nullptr;
+    mUpdateBackNum = -1;
+    mLeafNum = 0;
+    mpReservedNodeArray = nullptr;
+    mppReservedNodeNoUseArray = nullptr;
+    mReservedNodeNoUseNum = 0;
+    mReservedNodeNoUseMax = 0;
+    mIsEnableSplitAndStock = false;
 }
 
-__attribute__((noinline)) cDynamicBVHCollision::~cDynamicBVHCollision() {
-    DDON_STUB("cDynamicBVHCollision::~cDynamicBVHCollision")
-    /* stub */
+cDynamicBVHCollision::~cDynamicBVHCollision() {
+    deleteTreeAll();
+    mNoUseNodeArray.setAutoDelete(true);
+    if (mpReservedNodeArray != nullptr) {
+        delete[] mpReservedNodeArray;
+    }
+    if (mppReservedNodeNoUseArray != nullptr) {
+        memFree(mppReservedNodeNoUseArray);
+    }
 }
 
 MtUI* cDynamicBVHCollision::createUI(MtProperty& prop) {
@@ -55,9 +67,10 @@ bool cDynamicBVHCollision::isEnableRoot() const {
     return mpRoot != nullptr;
 }
 
-__attribute__((weak)) cDynamicBVHCollision::Node* cDynamicBVHCollision::insertLeaf(const MtAABB& aabb, MtObject* pLeafObject) {
-    DDON_STUB("cDynamicBVHCollision::insertLeaf")
-    return nullptr;
+cDynamicBVHCollision::Node* cDynamicBVHCollision::insertLeaf(const MtAABB& aabb, MtObject* pLeafObject) {
+    Node* pInsertLeafNode = createNewNodeForLeaf(aabb, pLeafObject);
+    insertLeaf(mpRoot, pInsertLeafNode);
+    return pInsertLeafNode;
 }
 
 __attribute__((weak)) void cDynamicBVHCollision::updateLeaf(const MtAABB& aabb, cDynamicBVHCollision::Node* pNode, cDynamicBVHCollision::UPDATE_LEVEL UpdateLV) {
@@ -70,7 +83,6 @@ void cDynamicBVHCollision::removeLeaf(cDynamicBVHCollision::Node* pRemoveNode) {
 }
 
 void cDynamicBVHCollision::removeAll() {
-    // Approximate from the ELF
     if (mReservedNodeNoUseNum == mReservedNodeNoUseMax) {
         if (mpRoot != nullptr) {
             delete mpRoot;
@@ -111,7 +123,6 @@ void cDynamicBVHCollision::removeAll() {
 }
 
 void cDynamicBVHCollision::removeWorkBuffer() {
-    // Approximate from the ELF
     if (mNoUseNodeArray.mLength != 0) {
         u32 v0_0 = mNoUseNodeArray.mLength;
         unsigned int i0_3 = 0;
@@ -139,9 +150,36 @@ void cDynamicBVHCollision::removeWorkBuffer() {
     mNoUseNodeArray.mLength = 0;
 }
 
-__attribute__((weak)) bool cDynamicBVHCollision::reserveNode(u32 ReserveNum) {
-    DDON_STUB("cDynamicBVHCollision::reserveNode")
-    return {};
+bool cDynamicBVHCollision::reserveNode(u32 ReserveNum) {
+    if (mReservedNodeNoUseNum != mReservedNodeNoUseMax) {
+        return false;
+    }
+    if (mppReservedNodeNoUseArray == nullptr) {
+        memFree(mppReservedNodeNoUseArray);
+    }
+    mReservedNodeNoUseNum = ReserveNum;
+    mReservedNodeNoUseMax = ReserveNum;
+    if (ReserveNum == 0) {
+        mpReservedNodeArray = nullptr;
+        mppReservedNodeNoUseArray = nullptr;
+        return true;
+    }
+    // workaround
+    u64* pNodeBuffer = static_cast<u64*>(Node::operator new[](sizeof(Node) * ReserveNum + 16, 16u));
+    pNodeBuffer[1] = ReserveNum;
+    Node* pNodeArray = reinterpret_cast<Node*>(pNodeBuffer + 2);
+    Node* pNodeEnd = pNodeArray + ReserveNum;
+    Node* pNode = pNodeArray;
+    do {
+        new (static_cast<void*>(pNode)) Node(MtAABB::Empty, nullptr);
+        pNode++;
+    } while (pNode != pNodeEnd);
+    mpReservedNodeArray = pNodeArray;
+    mppReservedNodeNoUseArray = static_cast<Node**>(memAlloc(sizeof(Node*) * ReserveNum));
+    for (u32 i = 0; i < ReserveNum; i++) {
+        mppReservedNodeNoUseArray[i] = &mpReservedNodeArray[i];
+    }
+    return true;
 }
 
 void cDynamicBVHCollision::unregistAll() {
@@ -177,8 +215,7 @@ void cDynamicBVHCollision::applyWorldOffset(const MtVector3& offset) {
     applyWorldOffsetCore(offset, mpRoot);
 }
 
-__attribute__((weak)) void cDynamicBVHCollision::applyWorldOffsetCore(const MtVector3& offset, cDynamicBVHCollision::Node* pNowNode) {
-    // Approximate from the ELF
+void cDynamicBVHCollision::applyWorldOffsetCore(const MtVector3& offset, cDynamicBVHCollision::Node* pNowNode) {
     for (Node* v0_3 = pNowNode;;) {
         if (v0_3 == nullptr) {
             break;
@@ -199,23 +236,105 @@ __attribute__((weak)) void cDynamicBVHCollision::applyWorldOffsetCore(const MtVe
     }
 }
 
-__attribute__((weak)) void cDynamicBVHCollision::insertLeaf(cDynamicBVHCollision::Node* pStartNode, cDynamicBVHCollision::Node* pInsertLeafNode) {
-    DDON_STUB("cDynamicBVHCollision::insertLeaf")
-    /* stub */
+void cDynamicBVHCollision::insertLeaf(cDynamicBVHCollision::Node* pStartNode, cDynamicBVHCollision::Node* pInsertLeafNode) {
+    mLeafNum++;
+    if (mpRoot == nullptr) {
+        mpRoot = pInsertLeafNode;
+        pInsertLeafNode->mpParent = nullptr;
+        return;
+    }
+    Node* pSearch = pStartNode;
+    u32 NextChildIndex = 0;
+    while (!pSearch->isLeaf()) {
+        const f32 dist0 = getManhattanDistance(pInsertLeafNode->mAABB, pSearch->mpChild[0]->mAABB);
+        const f32 dist1 = getManhattanDistance(pInsertLeafNode->mAABB, pSearch->mpChild[1]->mAABB);
+        NextChildIndex = (dist0 <= dist1) ? 0 : 1;
+        pSearch = pSearch->mpChild[NextChildIndex];
+    }
+    Node* pSearchNodeParent = pSearch->mpParent;
+    Node* pNewNode = createNewNodeForNode(pSearchNodeParent, pSearch, pInsertLeafNode);
+    pSearch->mpParent = pNewNode;
+    pInsertLeafNode->mpParent = pNewNode;
+    if (pSearchNodeParent == nullptr) {
+        mpRoot = pNewNode;
+    } else {
+        pSearchNodeParent->mpChild[NextChildIndex] = pNewNode;
+        Node* pNowNode = pNewNode;
+        while ((pNowNode = pNowNode->mpParent) != nullptr) {
+            const MtAABB ParentAABB = pNowNode->getAABB();
+            const MtAABB MergeAABB = MtAABB::getMergeAABB(pNowNode->mpChild[0]->getAABB(), pNowNode->mpChild[1]->getAABB());
+            if (ParentAABB == MergeAABB) {
+                break;
+            }
+            pNowNode->registAABB(MergeAABB);
+        }
+    }
 }
 
-__attribute__((weak)) void cDynamicBVHCollision::removeLeaf(cDynamicBVHCollision::Node* pRemoveNode, bool FlgSplitStock) {
-    DDON_STUB("cDynamicBVHCollision::removeLeaf")
-    /* stub */
+void cDynamicBVHCollision::removeLeaf(cDynamicBVHCollision::Node* pRemoveNode, bool FlgSplitStock) {
+    mLeafNum--;
+    if (pRemoveNode == nullptr || mpRoot == nullptr) {
+        return;
+    }
+    if (mpRoot == pRemoveNode) {
+        if (FlgSplitStock) {
+            splitAndStockNode(pRemoveNode);
+        }
+        mpRoot = nullptr;
+        return;
+    }
+    Node* pNodeParent = pRemoveNode->mpParent;
+    Node* pNodeParent2 = pNodeParent->mpParent;
+    Node* pNodeSibling = pNodeParent->mpChild[pNodeParent->mpChild[0] == pRemoveNode];
+    if (pNodeParent2 == nullptr) {
+        mpRoot = pNodeSibling;
+        pNodeSibling->mpParent = nullptr;
+        splitAndStockNode(pNodeParent);
+        if (FlgSplitStock) {
+            splitAndStockNode(pRemoveNode);
+        }
+        return;
+    }
+    pNodeParent2->mpChild[pNodeParent2->mpChild[0] != pNodeParent] = pNodeSibling;
+    pNodeSibling->mpParent = pNodeParent2;
+    splitAndStockNode(pNodeParent);
+    while (pNodeParent2 != nullptr) {
+        const Node* pChild0 = pNodeParent2->mpChild[0];
+        const Node* pChild1 = pNodeParent2->mpChild[1];
+        MtAABB MergeAABB;
+        MergeAABB.minpos.x = pChild0->mAABB.minpos.x < pChild1->mAABB.minpos.x ? pChild0->mAABB.minpos.x : pChild1->mAABB.minpos.x;
+        MergeAABB.minpos.y = pChild0->mAABB.minpos.y < pChild1->mAABB.minpos.y ? pChild0->mAABB.minpos.y : pChild1->mAABB.minpos.y;
+        MergeAABB.minpos.z = pChild0->mAABB.minpos.z < pChild1->mAABB.minpos.z ? pChild0->mAABB.minpos.z : pChild1->mAABB.minpos.z;
+        MergeAABB.maxpos.x = pChild0->mAABB.maxpos.x > pChild1->mAABB.maxpos.x ? pChild0->mAABB.maxpos.x : pChild1->mAABB.maxpos.x;
+        MergeAABB.maxpos.y = pChild0->mAABB.maxpos.y > pChild1->mAABB.maxpos.y ? pChild0->mAABB.maxpos.y : pChild1->mAABB.maxpos.y;
+        MergeAABB.maxpos.z = pChild0->mAABB.maxpos.z > pChild1->mAABB.maxpos.z ? pChild0->mAABB.maxpos.z : pChild1->mAABB.maxpos.z;
+        if (pNodeParent2->mAABB.minpos == MergeAABB.minpos && pNodeParent2->mAABB.maxpos == MergeAABB.maxpos) {
+            break;
+        }
+        pNodeParent2->mAABB = MergeAABB;
+        pNodeParent2 = pNodeParent2->mpParent;
+    }
+    if (FlgSplitStock) {
+        splitAndStockNode(pRemoveNode);
+    }
 }
 
-__attribute__((weak)) cDynamicBVHCollision::Node* cDynamicBVHCollision::createNewNodeForNode() {
-    DDON_STUB("cDynamicBVHCollision::createNewNodeForNode")
-    return nullptr;
+cDynamicBVHCollision::Node* cDynamicBVHCollision::createNewNodeForNode() {
+    Node* pNode;
+    const u32 NoUseAvailNum = mNoUseNodeArray.length();
+    if (mReservedNodeNoUseNum != 0) {
+        mReservedNodeNoUseNum--;
+        pNode = mppReservedNodeNoUseArray[mReservedNodeNoUseNum];
+    } else if (NoUseAvailNum != 0) {
+        pNode = static_cast<Node*>(mNoUseNodeArray[NoUseAvailNum - 1]);
+        mNoUseNodeArray.erase(NoUseAvailNum - 1);
+    } else {
+        pNode = new (16u) Node(MtAABB::Empty, nullptr);
+    }
+    return pNode;
 }
 
-__attribute__((weak)) void cDynamicBVHCollision::splitAndStockNode(cDynamicBVHCollision::Node* pNode) {
-    // Approximate from the ELF
+void cDynamicBVHCollision::splitAndStockNode(cDynamicBVHCollision::Node* pNode) {
     if (pNode == nullptr) {
         return;
     }
@@ -295,8 +414,7 @@ __attribute__((weak)) void cDynamicBVHCollision::splitAndStockNode(cDynamicBVHCo
     }
 }
 
-__attribute__((weak)) void cDynamicBVHCollision::unregistAllCore(cDynamicBVHCollision::Node* pNowNode) {
-    // Approximate from the ELF
+void cDynamicBVHCollision::unregistAllCore(cDynamicBVHCollision::Node* pNowNode) {
     if (pNowNode == nullptr) {
         return;
     }
@@ -307,7 +425,7 @@ __attribute__((weak)) void cDynamicBVHCollision::unregistAllCore(cDynamicBVHColl
     splitAndStockNode(pNowNode);
 }
 
-__attribute__((weak)) void cDynamicBVHCollision::deleteTreeAllCore(cDynamicBVHCollision::Node* pNowNode) {
+void cDynamicBVHCollision::deleteTreeAllCore(cDynamicBVHCollision::Node* pNowNode) {
     // Approximate from the ELF
     if (pNowNode != nullptr) {
         for (Node* v0_0 = pNowNode;;) {
@@ -337,24 +455,44 @@ __attribute__((weak)) void cDynamicBVHCollision::deleteTreeAllCore(cDynamicBVHCo
     }
 }
 
-__attribute__((weak)) void cDynamicBVHCollision::initializeDBVTSystemBuffer() {
-    DDON_STUB("cDynamicBVHCollision::initializeDBVTSystemBuffer")
-    /* stub */
+void cDynamicBVHCollision::initializeDBVTSystemBuffer() {
+    if (mpTraverseStackArrayRoot == nullptr) {
+        memset(mTraverseStackNest, 0, sizeof(mTraverseStackNest));
+        mpTraverseStackArrayRoot = new cNodeStackArray[57];
+        u32 NowIndex = 0;
+        for (u32 i = 0; i < 3; i++) {
+            for (u32 j = 0; j < 19; j++) {
+                mpTraverseStackArray[i][j] = &mpTraverseStackArrayRoot[NowIndex];
+                NowIndex++;
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void cDynamicBVHCollision::releaseDBVTSystemBuffer() {
-    DDON_STUB("cDynamicBVHCollision::releaseDBVTSystemBuffer")
-    /* stub */
+void cDynamicBVHCollision::releaseDBVTSystemBuffer() {
+    if (mpTraverseStackArrayRoot != nullptr) {
+        size_t* t1 = reinterpret_cast<size_t*>(mpTraverseStackArrayRoot) - 1;
+        cNodeStackArray* t9 = mpTraverseStackArrayRoot;
+        cNodeStackArray* t7 = t9 + *t1;
+        while (t7 != t9) {
+            --t7;
+            t7->cNodeStackArray::~MtArrayTemplate();
+        }
+        MtMemory::getAllocator(4)->memFree(t1);
+        mpTraverseStackArrayRoot = nullptr;
+    }
+    memset(mpTraverseStackArray, 0, sizeof(mpTraverseStackArray));
 }
 
-__attribute__((weak)) void cDynamicBVHCollision::releaseDBVTSystemWorkBuffer() {
-    DDON_STUB("cDynamicBVHCollision::releaseDBVTSystemWorkBuffer")
-    /* stub */
+void cDynamicBVHCollision::releaseDBVTSystemWorkBuffer() {
+    if (mpTraverseStackArrayRoot != nullptr) {
+        for (u32 i = 0; i < MAX_TRAVERSE_NEST; i++) {
+            for (u32 j = 0; j < 19; j++) {
+                mpTraverseStackArray[i][j]->deleteAll();
+            }
+        }
+    }
 }
-
-inline cDynamicBVHCollision::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cDynamicBVHCollision::MyDTI cDynamicBVHCollision::DTI("cDynamicBVHCollision", &::MtObject::DTI, 112ul, 0u, 0u);
 
 u32 cDynamicBVHCollision::mTraverseStackNest[19];
 
@@ -362,9 +500,8 @@ cDynamicBVHCollision::cNodeStackArray* cDynamicBVHCollision::mpTraverseStackArra
 
 cDynamicBVHCollision::cNodeStackArray* cDynamicBVHCollision::mpTraverseStackArray[3][19];
 
-__attribute__((weak)) MtObject* cDynamicBVHCollision::MyDTI::newInstance() const {
-    DDON_STUB("cDynamicBVHCollision::MyDTI::newInstance")
-    return nullptr;
+MtObject* cDynamicBVHCollision::MyDTI::newInstance() const {
+    return new (16u) cDynamicBVHCollision;
 }
 
 const MtDTI& cDynamicBVHCollision::Node::getDTI() const {
@@ -372,22 +509,19 @@ const MtDTI& cDynamicBVHCollision::Node::getDTI() const {
 }
 
 cDynamicBVHCollision::Node::~Node() {
-    DDON_STUB("cDynamicBVHCollision::Node::~Node")
-    /* stub */
+    if (mpChild[0] != nullptr && mpChild[1] != nullptr) {
+        delete mpChild[0];
+        delete mpChild[1];
+    }
 }
 
 void cDynamicBVHCollision::Node::createProperty(MtPropertyList& s) {
-    // Approximate from the ELF
     s << MtProperty(static_cast<MtObject*>(this), "mpParent", reinterpret_cast<MtObject* *>(&mpParent), 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mpChild", reinterpret_cast<MtObject* *>(&(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 16))), 32u, 2u);
     s << MtProperty(static_cast<MtObject*>(this), "mAABB", &mAABB, 0u, 0u);
 }
 
-inline cDynamicBVHCollision::Node::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cDynamicBVHCollision::Node::MyDTI cDynamicBVHCollision::Node::DTI("cDynamicBVHCollision::Node", &::nCollision::cAllocaterIntermediate::DTI, 64ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cDynamicBVHCollision::Node::MyDTI::newInstance() const {
+MtObject* cDynamicBVHCollision::Node::MyDTI::newInstance() const {
     cDynamicBVHCollision::Node* t1 = static_cast<cDynamicBVHCollision::Node*>(
         MtMemoryAllocator::getAllocator(cDynamicBVHCollision::Node::DTI)->memAlloc(sizeof(cDynamicBVHCollision::Node), 16u, cDynamicBVHCollision::Node::DTI.getID())
     );
@@ -399,4 +533,92 @@ __attribute__((weak)) MtObject* cDynamicBVHCollision::Node::MyDTI::newInstance()
     t1->mpParent = nullptr;
     return t1;
 }
+
+inline cDynamicBVHCollision::Node::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cDynamicBVHCollision::Node::MyDTI cDynamicBVHCollision::Node::DTI("cDynamicBVHCollision::Node", &::nCollision::cAllocaterIntermediate::DTI, 64ul, 0u, 0u);
+
+inline cDynamicBVHCollision::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cDynamicBVHCollision::MyDTI cDynamicBVHCollision::DTI("cDynamicBVHCollision", &::MtObject::DTI, 112ul, 0u, 0u);
+
+inline cDynamicBVHCollision::Node* cDynamicBVHCollision::createNewNodeForLeaf(const MtAABB& aabb, MtObject* pLeaf) {
+    Node* pNode = createNewNodeForNode();
+    if (pNode == nullptr) {
+        return nullptr;
+    }
+    pNode->initialize(aabb, pLeaf);
+    return pNode;
+}
+
+inline cDynamicBVHCollision::Node* cDynamicBVHCollision::createNewNodeForNode(cDynamicBVHCollision::Node* pParent, cDynamicBVHCollision::Node* pChild0, cDynamicBVHCollision::Node* pChild1) {
+    // unproven
+    Node* pNode = createNewNodeForNode();
+    if (pNode == nullptr) {
+        return nullptr;
+    }
+    pNode->initialize(pParent, pChild0, pChild1);
+    return pNode;
+}
+
+inline void cDynamicBVHCollision::deleteTreeAll() {
+    if (mReservedNodeNoUseNum == mReservedNodeNoUseMax) {
+        if (mpRoot != nullptr) {
+            delete mpRoot;
+            mpRoot = nullptr;
+        }
+    } else {
+        if (mpRoot != nullptr) {
+            deleteTreeAllCore(mpRoot);
+            mpRoot = nullptr;
+        }
+    }
+}
+
+inline cDynamicBVHCollision::Node::Node(const MtAABB& aabb, MtObject* pLeaf) {
+    mAABB = aabb;
+    mpChild[1] = nullptr;
+    mpLeaf = pLeaf;
+    mpParent = nullptr;
+}
+
+inline void cDynamicBVHCollision::Node::initialize(const MtAABB& aabb, MtObject* pLeaf) {
+    // unproven
+    registAABB(aabb);
+    mpParent = nullptr;
+    mpLeaf = pLeaf;
+    mpChild[1] = nullptr;
+}
+
+inline void cDynamicBVHCollision::Node::initialize(cDynamicBVHCollision::Node* pParent, cDynamicBVHCollision::Node* pChild0, cDynamicBVHCollision::Node* pChild1) {
+    // unproven
+    registAABB(MtAABB::getMergeAABB(pChild0->getAABB(), pChild1->getAABB()));
+    mpParent = pParent;
+    mpChild[0] = pChild0;
+    mpChild[1] = pChild1;
+}
+
+inline void cDynamicBVHCollision::Node::operator delete[](void* p_addr) {
+    // unproven
+    ::MtMemoryAllocator::getAllocator(::cDynamicBVHCollision::Node::DTI)->memFree(p_addr);
+}
+
+inline void* cDynamicBVHCollision::Node::operator new(size_t sz, u32 align) {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::cDynamicBVHCollision::Node::DTI)->memAlloc(sz, align, ::cDynamicBVHCollision::Node::DTI.::MtDTI::mID);
+}
+
+inline void* cDynamicBVHCollision::Node::operator new[](size_t sz, u32 align) {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::cDynamicBVHCollision::Node::DTI)->memAlloc(sz, align, ::cDynamicBVHCollision::Node::DTI.::MtDTI::mID);
+}
+
+inline void cDynamicBVHCollision::Node::registAABB(const MtAABB& aabb) {
+    // unproven
+    mAABB = aabb;
+}
+
+template void MtCollisionUtil::MtArrayTemplate<cDynamicBVHCollision::Node*, false, 2>::clear();
+
+template MtCollisionUtil::MtArrayTemplate<cDynamicBVHCollision::Node*, false, 2>::~MtArrayTemplate();
 

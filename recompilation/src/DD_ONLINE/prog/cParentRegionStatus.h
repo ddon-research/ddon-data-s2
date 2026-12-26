@@ -15,6 +15,7 @@ class MtAllocator;
 class MtDTI;
 class cBlowShrinkInfo;
 class cHitInfoAfter;
+class cOcdElectric;
 class cParentRegionStatusParam;
 class cpHpDamageCtrl;
 class rRegionBreakInfo;
@@ -37,6 +38,7 @@ using u32 = unsigned int;
 
 class cParentRegionStatus : public MtObject
 {
+    friend class cOcdElectric;
     friend class cpHpDamageCtrl;
     friend class uHuman;
 public:
@@ -118,6 +120,10 @@ public:
 
 inline void* cParentRegionStatus::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline u32 cParentRegionStatus::getNo() const {
+    return this->mNo;
 }
 
 inline bool cParentRegionStatus::isDamageToMain() const {

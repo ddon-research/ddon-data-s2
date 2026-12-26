@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <float.h>
 #include <string.h>
 #include "uGeometry2GroupCollider.h"
 #include "../MT/MtCollision.h"
@@ -9,7 +10,6 @@
 #include "../MT/MtObject.h"
 #include "../MT/MtProperty.h"
 #include "../MT/MtPropertyList.h"
-#include "cDraw.h"
 #include "cUnit.h"
 #include "nCollision.h"
 #include "sCollision.h"
@@ -21,11 +21,24 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) void uGeometry2GroupCollider::usage() {
+void uGeometry2GroupCollider::usage() {
 }
 
 const MtDTI& uGeometry2GroupCollider::getDTI() const {
     return uGeometry2GroupCollider::DTI;
+}
+
+uGeometry2GroupCollider::uGeometry2GroupCollider() {
+    mpGeometryGroupUnit = nullptr;
+    mpCallbackMove = nullptr;
+    mpCallbackSetup = nullptr;
+    mNodeArray.setAutoDelete(true);
+    mNodeArray.setAutoCreate(&uGeometry2Collider::DTI, true);
+    mFlgRegistCollider = true;
+    mPushContactResult.initialize(MtVector3::Zero, MtVector3::Zero, 0.0f, FLT_MAX, false);
+    mPushContactResultBefore.initialize(MtVector3::Zero, MtVector3::Zero, 0.0f, FLT_MAX, false);
+    mPushContactResultBeforeSaveFrmNum = 0;
+    mPushPercent = 1.0f;
 }
 
 uGeometry2GroupCollider::~uGeometry2GroupCollider() {
@@ -47,24 +60,74 @@ void uGeometry2GroupCollider::setup() {
     this->cUnit::setup();
 }
 
-__attribute__((weak)) void uGeometry2GroupCollider::move() {
-    DDON_STUB("uGeometry2GroupCollider::move")
-    /* stub */
+void uGeometry2GroupCollider::move() {
+    if (!mOwnerSystem.isEnableOwner()) {
+        mOwnerSystem.unregistOwner();
+        kill();
+        return;
+    } else {
+        if (mpGeometryGroupUnit != nullptr) {
+            if (mFlgRegistCollider) {
+                u32 v0_10 = mpGeometryGroupUnit->getGeometryGroupNum();
+                if (v0_10 != 0) {
+                    for (u32 i = 0;;) {
+                        uGeometry2Collider* pNowCollierNode = static_cast<uGeometry2Collider*>(mNodeArray.mpArray[i]);
+                        pNowCollierNode->move();
+                        if (v0_10 != (i + 1u)) {
+                            i = i + 1u;
+                        } else {
+                            break;
+                        }
+                    }
+                }
+                if (mPushContactResultBeforeSaveFrmNum != 0) {
+                    mPushContactResultBeforeSaveFrmNum = mPushContactResultBeforeSaveFrmNum - 1u;
+                } else {
+                    mPushContactResultBefore.pos.x = MtVector3::Zero.x;
+                    mPushContactResultBefore.pos.y = MtVector3::Zero.y;
+                    mPushContactResultBefore.pos.z = MtVector3::Zero.z;
+                    mPushContactResultBefore.pos.pad_ = 0.0f;
+                    mPushContactResultBefore.normal.x = MtVector3::Zero.x;
+                    mPushContactResultBefore.normal.y = MtVector3::Zero.y;
+                    mPushContactResultBefore.normal.z = MtVector3::Zero.z;
+                    mPushContactResultBefore.normal.pad_ = 0.0f;
+                    mPushContactResultBefore.distance = 0.0f;
+                    mPushContactResultBefore.toi = 3.4028235e38f;
+                    mPushContactResultBefore.bFind = false;
+                    mPushPercent = 1.0f;
+                    mPushVector.x = MtVector3::Zero.x;
+                    mPushVector.y = MtVector3::Zero.y;
+                    mPushVector.z = MtVector3::Zero.z;
+                    mPushVector.pad_ = 0.0f;
+                    mPushContactResultBeforeSaveFrmNum = 1;
+                }
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void uGeometry2GroupCollider::sync() {
+void uGeometry2GroupCollider::sync() {
 }
 
-__attribute__((weak)) void uGeometry2GroupCollider::moveAfter() {
+void uGeometry2GroupCollider::moveAfter() {
 }
 
-__attribute__((weak)) void uGeometry2GroupCollider::draw(cDraw* pdraw) {
-    DDON_STUB("uGeometry2GroupCollider::draw")
-    /* stub */
+void uGeometry2GroupCollider::draw(cDraw* pdraw) {
+    u32 v0_10 = mpGeometryGroupUnit->getGeometryGroupNum();
+    if (v0_10 != 0) {
+        for (u32 i = 0;;) {
+            uGeometry2Collider* pNowCollierNode = static_cast<uGeometry2Collider*>(mNodeArray.mpArray[i]);
+            pNowCollierNode->draw(pdraw);
+            if (v0_10 != (i + 1u)) {
+                i = i + 1u;
+            } else {
+                break;
+            }
+        }
+    }
 }
 
 void uGeometry2GroupCollider::registGeometryGroupUnit(uGeometry2Group* pGeometryGroup) {
-    // Approximate from the ELF
     if (pGeometryGroup != mpGeometryGroupUnit) {
         mpGeometryGroupUnit = pGeometryGroup;
         restoreNodeFromGeometry();
@@ -89,8 +152,7 @@ uGeometry2Group* uGeometry2GroupCollider::getRegistGeometryGroupUnit() const {
     return mpGeometryGroupUnit;
 }
 
-__attribute__((weak)) void uGeometry2GroupCollider::restoreNodeFromGeometry() {
-    // Approximate from the ELF
+void uGeometry2GroupCollider::restoreNodeFromGeometry() {
     if (mpGeometryGroupUnit != nullptr) {
         u32 t0 = mpGeometryGroupUnit->getGeometryGroupNum();
         if (mNodeArray.mLength != t0) {

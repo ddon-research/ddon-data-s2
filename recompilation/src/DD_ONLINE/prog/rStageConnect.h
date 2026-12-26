@@ -188,6 +188,28 @@ inline rStageConnect::Connect::Connect() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "aStage.h"
+#include "sAreaExt.h"
+#include "uStageParts.h"
+
+inline u32 rStageConnect::getMarKerPos(MtVector3& currentPos, u32 targetPartNo, nMarker::cMarkerInfo& outputMarkersInfo) {
+    if (!static_cast<sAreaExt*>(sArea::getInstance())->isStage()) {
+        return 0;
+    }
+    uStagePartsCtrl* pCtrl = static_cast<aStage*>(sArea::getInstance()->getArea(2))->getStagePartsCtrl();
+    if (pCtrl == nullptr) {
+        return 0;
+    }
+    const s32 currentPartNo = pCtrl->getPartsIndexNo(currentPos);
+    if (currentPartNo < 0) {
+        return 0;
+    }
+    const u32 parts_max = pCtrl->getPartsNum();
+    if (targetPartNo >= parts_max) {
+        return 0;
+    }
+    return getMarKerPosSub(currentPartNo, targetPartNo, outputMarkersInfo);
+}
 
 inline void* rStageConnect::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rStageConnect::DTI)->memAlloc(sz, align, ::rStageConnect::DTI.::MtDTI::getID());

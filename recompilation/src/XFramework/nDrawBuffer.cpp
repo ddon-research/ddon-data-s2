@@ -1,9 +1,11 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include "nDrawBuffer.h"
+#include "../MT/MtAllocator.h"
 #include "../MT/MtDTI.h"
 #include "../MT/MtMemoryAllocator.h"
 #include "../MT/MtObject.h"
+#include "../MT/MtProperty.h"
 #include "../MT/MtPropertyList.h"
 #include "nDrawResource.h"
 #ifndef DDON_STUB
@@ -21,14 +23,14 @@ nDraw::Buffer::Buffer(nDraw::USAGE_TYPE usage) {
     mDirty = false;
 }
 
-__attribute__((weak)) void nDraw::Buffer::resume() {
+void nDraw::Buffer::resume() {
 }
 
 static auto ddon_emit_0x01b82c90 __attribute__((used)) = &nDraw::Buffer::getUsageType;
 
-__attribute__((weak)) void nDraw::Buffer::createProperty(MtPropertyList& s) {
-    DDON_STUB("nDraw::Buffer::createProperty")
-    /* stub */
+void nDraw::Buffer::createProperty(MtPropertyList& s) {
+    this->::nDraw::Resource::createProperty(s);
+    s << ::MtProperty(static_cast<MtObject*>(this), ::MtProperty::TYPE_U32, "UsageType", reinterpret_cast<MT_MFUNC>(&::nDraw::Buffer::getUsageType), reinterpret_cast<MT_MFUNC>(&::nDraw::Buffer::setDmyU32), 131u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
 }
 
 MtUI* nDraw::Buffer::createUI(MtProperty& prop) {
@@ -42,8 +44,8 @@ inline nDraw::Buffer::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 
 nDraw::Buffer::MyDTI nDraw::Buffer::DTI("nDraw::Buffer", &::nDraw::Resource::DTI, 48ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nDraw::Buffer::MyDTI::newInstance() const {
-    DDON_STUB("nDraw::Buffer::MyDTI::newInstance")
-    return nullptr;
+MtObject* nDraw::Buffer::MyDTI::newInstance() const {
+    // workaround
+    return new (::MtMemoryAllocator::getAllocator(::nDraw::Buffer::DTI)->memAlloc(sizeof(nDraw::Buffer), 16u, ::nDraw::Buffer::DTI.getID())) nDraw::Buffer(nDraw::USAGE_DEFAULT);
 }
 

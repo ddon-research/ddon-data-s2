@@ -24,19 +24,25 @@ void* sBenchmark::operator new(size_t sz, u32 align) {
 }
 
 sBenchmark::sBenchmark() {
-    DDON_STUB("sBenchmark::sBenchmark")
-    /* stub */
+    mBenchmarkNum = 0;
+    mBenchmarkIndex = 0;
+    mBenchmarkAll = false;
+    mOAEnable = false;
+    mFrameTime = 0.0f;
+    mMaxFrameTime = 0;
+    mFrameCount = 0;
+    mBenchmarkState = BS_WAIT;
+    mpInstance = this;
 }
 
 sBenchmark::~sBenchmark() {
     sBenchmark::mpInstance = nullptr;
 }
 
-__attribute__((weak)) void sBenchmark::reset() {
+void sBenchmark::reset() {
 }
 
 void sBenchmark::move() {
-    // Approximate from the ELF
     switch (mBenchmarkState - 2u) {
         case 0:
         {
@@ -136,18 +142,35 @@ MtUI* sBenchmark::createUI(MtProperty& prop) {
     return this->cSystem::createUI(prop);
 }
 
-__attribute__((weak)) void sBenchmark::createMenu(MtPropertyList& s) {
-    DDON_STUB("sBenchmark::createMenu")
-    /* stub */
+void sBenchmark::createMenu(MtPropertyList& s) {
+    if (mBenchmarkNum != 0) {
+        s << MtProperty(this, "All", reinterpret_cast<MT_MFUNC32>(&sBenchmark::startBenchmark), 0, -1);
+        for (u32 i = 0; i < mBenchmarkNum; i++) {
+            s << MtProperty(this, mBenchmark[i].getName(), reinterpret_cast<MT_MFUNC32>(&sBenchmark::startBenchmark), 0, i);
+        }
+    }
 }
 
-__attribute__((weak)) s32 sBenchmark::addBenchmark(const MtDTI& area, u32 frame, MT_CTSTR name) {
-    DDON_STUB("sBenchmark::addBenchmark")
-    return {};
+s32 sBenchmark::addBenchmark(const MtDTI& area, u32 frame, MT_CTSTR name) {
+    if (mBenchmarkNum < 256) {
+        u32 index = mBenchmarkNum++;
+        BenchmarkInfo* pinfo = &mBenchmark[index];
+        pinfo->setAreaType(area);
+        if (name != nullptr) {
+            pinfo->setName(name);
+        } else if (area == cArea::DTI) {
+            sArea::AreaInfo* pai = sArea::getInstance()->getAreaInfo(area);
+            pinfo->setName(pai->getName());
+        } else {
+            pinfo->setName(area.getName());
+        }
+        pinfo->setMeasureFrame(frame);
+        return index;
+    }
+    return -1;
 }
 
 void sBenchmark::startBenchmark(s32 benchmark_index) {
-    // Approximate from the ELF
     mBenchmarkState = 2;
     mBenchmarkIndex = (benchmark_index <= -1) ? 0u : static_cast<unsigned int>(benchmark_index);
     mBenchmarkAll = static_cast<bool>(static_cast<unsigned int>(benchmark_index) >> 31);
@@ -158,7 +181,6 @@ static auto ddon_emit_0x01b9e8a0 __attribute__((used)) = &sBenchmark::getBenchma
 static auto ddon_emit_0x01b9e880 __attribute__((used)) = &sBenchmark::getBenchmarkInfo;
 
 bool sBenchmark::jumpArea(const sBenchmark::BenchmarkInfo* pinfo) {
-    // Approximate from the ELF
     sArea* v0_3 = sArea::mpInstance;
     bool b2_0;
     if (v0_3 != nullptr) {
@@ -186,42 +208,53 @@ bool sBenchmark::jumpArea(const sBenchmark::BenchmarkInfo* pinfo) {
     return b2_0;
 }
 
-__attribute__((weak)) bool sBenchmark::isAreaInitialized(const sBenchmark::BenchmarkInfo* pinfo) {
-    DDON_STUB("sBenchmark::isAreaInitialized")
-    return {};
+bool sBenchmark::isAreaInitialized(const sBenchmark::BenchmarkInfo* pinfo) {
+    if (sArea::getInstance() != nullptr && *pinfo->mpArea == cArea::DTI) {
+        u32 i = 0;
+        while (cArea* parea = sArea::getInstance()->getArea(i++)) {
+            if (parea->isKindOf(*pinfo->mpArea)) {
+                if (parea->isInit()) {
+                    return true;
+                }
+                break;
+            }
+        }
+    }
+    return false;
 }
 
-__attribute__((weak)) void sBenchmark::setBenchmarkInfo(MtObject*, u32) {
+void sBenchmark::setBenchmarkInfo(MtObject*, u32) {
 }
 
-__attribute__((weak)) void sBenchmark::setBenchmarkNum(u32) {
+void sBenchmark::setBenchmarkNum(u32) {
 }
-
-inline sBenchmark::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sBenchmark::MyDTI sBenchmark::DTI("sBenchmark", &::cSystem::DTI, 10304ul, 0u, 0u);
 
 sBenchmark* sBenchmark::mpInstance;
 
-__attribute__((weak)) MtObject* sBenchmark::MyDTI::newInstance() const {
-    DDON_STUB("sBenchmark::MyDTI::newInstance")
-    return nullptr;
+MtObject* sBenchmark::MyDTI::newInstance() const {
+    return new (16u) sBenchmark;
 }
 
 const MtDTI& sBenchmark::BenchmarkInfo::getDTI() const {
     return sBenchmark::BenchmarkInfo::DTI;
 }
 
-__attribute__((weak)) void sBenchmark::BenchmarkInfo::createProperty(MtPropertyList& s) {
-    DDON_STUB("sBenchmark::BenchmarkInfo::createProperty")
-    /* stub */
+void sBenchmark::BenchmarkInfo::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mName", &mName, 3u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mMeasureFrame", &mMeasureFrame, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mAvgFPS", &mAvgFPS, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mPrevAvgFPS", &mPrevAvgFPS, 0u, 0u);
+}
+
+MtObject* sBenchmark::BenchmarkInfo::MyDTI::newInstance() const {
+    return new (16u) sBenchmark::BenchmarkInfo;
 }
 
 inline sBenchmark::BenchmarkInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 sBenchmark::BenchmarkInfo::MyDTI sBenchmark::BenchmarkInfo::DTI("sBenchmark::BenchmarkInfo", &::MtObject::DTI, 40ul, 0u, 0u);
 
-MtObject* sBenchmark::BenchmarkInfo::MyDTI::newInstance() const {
-    return new (16u) sBenchmark::BenchmarkInfo;
-}
+inline sBenchmark::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sBenchmark::MyDTI sBenchmark::DTI("sBenchmark", &::cSystem::DTI, 10304ul, 0u, 0u);
 

@@ -33,7 +33,6 @@ inline cAnimalData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u3
 cAnimalData::MyDTI cAnimalData::DTI("cAnimalData", &::MtObject::DTI, 48ul, 0u, 0u);
 
 MtObject* cAnimalData::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cAnimalData;
 }
 
@@ -77,6 +76,7 @@ template const cAnimalData* rTbl2<cAnimalData>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cAnimalData>::getDataNum() const;
 
-// Approximate from the ELF
 template rTbl2<cAnimalData>::~rTbl2();
+
+template void rTbl2<cAnimalData>::allocData(unsigned int);
 

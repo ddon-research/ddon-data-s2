@@ -60,7 +60,10 @@ class MtVector2;
 class MtVector3;
 class MtVector4;
 class cGUIInstRoot;
+class cGUIObjRoot;
 class cGUIObjTextureSet;
+class cMetaSetPropertyData;
+class cZoneListenerEx;
 class sApp;
 class sGUI;
 class uCharacterEdit;
@@ -93,7 +96,10 @@ class MtProperty
     friend class MtSerializer;
     friend class MtPropertyList;
     friend class cGUIInstRoot;
+    friend class cGUIObjRoot;
     friend class cGUIObjTextureSet;
+    friend class cMetaSetPropertyData;
+    friend class cZoneListenerEx;
     friend class sApp;
     friend class sGUI;
     friend class uCharacterEdit;
@@ -534,8 +540,6 @@ inline MtProperty::MtProperty(MtObject* pthis, MT_CTSTR name, MtString* padr, u3
 inline MtProperty::MtProperty(MtObject* pthis, TYPE type, MT_CTSTR name, MT_MFUNC getter, MT_MFUNC setter, u32 attr, MT_MFUNC getcount, MT_MFUNC setcount)
     : mName(name), mType(type), mAttr(attr), mpOwner(pthis), mpGetter(getter), mpGetCount(getcount), mpSetter(setter), mpSetCount(setcount), mIndex(0), mpNext(nullptr), mpPrev(nullptr) {}
 
-inline MtProperty::~MtProperty() {}
-
 inline u32 MtProperty::getAttr() const {
     return mAttr;
 }
@@ -576,12 +580,57 @@ inline MtProperty::MtProperty(MtObject* pthis, MT_CTSTR name, MtSphere* padr, u3
 inline MtProperty::MtProperty(MtObject* pthis, MT_CTSTR name, MtCylinder* padr, u32 attr, u32 count)
     : mName(name), mType(TYPE_CYLINDER), mAttr(attr), mpOwner(pthis), mpAdr(padr), mCount(count), mpSetter(nullptr), mpSetCount(nullptr), mIndex(0), mpNext(nullptr), mpPrev(nullptr) {}
 
+inline MtProperty::MtProperty(MtObject* pthis, MT_CTSTR name, s64* padr, u32 attr, u32 count)
+    : mName(name), mType(TYPE_S64), mAttr(attr), mpOwner(pthis), mpAdr(padr), mCount(count), mpSetter(nullptr), mpSetCount(nullptr), mIndex(0), mpNext(nullptr), mpPrev(nullptr) {}
+
+inline MtProperty::MtProperty(MtObject* pthis, MT_CTSTR name, MtPoint* padr, u32 attr, u32 count)
+    : mName(name), mType(TYPE_POINT), mAttr(attr), mpOwner(pthis), mpAdr(padr), mCount(count), mpSetter(nullptr), mpSetCount(nullptr), mIndex(0), mpNext(nullptr), mpPrev(nullptr) {}
+
+inline MtProperty::MtProperty(MtObject* pthis, MT_CTSTR name, MtEaseCurve* padr, u32 attr, u32 count)
+    : mName(name), mType(TYPE_EASECURVE), mAttr(attr), mpOwner(pthis), mpAdr(padr), mCount(count), mpSetter(nullptr), mpSetCount(nullptr), mIndex(0), mpNext(nullptr), mpPrev(nullptr) {}
+
+inline MtProperty::MtProperty(MtObject* pthis, MT_CTSTR name, MtTime* padr, u32 attr, u32 count)
+    : mName(name), mType(TYPE_TIME), mAttr(attr), mpOwner(pthis), mpAdr(padr), mCount(count), mpSetter(nullptr), mpSetCount(nullptr), mIndex(0), mpNext(nullptr), mpPrev(nullptr) {}
+
+inline MtProperty::MtProperty(MtObject* pthis, MT_CTSTR name, MtLine* padr, u32 attr, u32 count)
+    : mName(name), mType(TYPE_LINE), mAttr(attr), mpOwner(pthis), mpAdr(padr), mCount(count), mpSetter(nullptr), mpSetCount(nullptr), mIndex(0), mpNext(nullptr), mpPrev(nullptr) {}
+
+inline MtProperty::MtProperty(MtObject* pthis, MT_CTSTR name, MtLineSegment* padr, u32 attr, u32 count)
+    : mName(name), mType(TYPE_LINESEGMENT), mAttr(attr), mpOwner(pthis), mpAdr(padr), mCount(count), mpSetter(nullptr), mpSetCount(nullptr), mIndex(0), mpNext(nullptr), mpPrev(nullptr) {}
+
+inline MtProperty::MtProperty(MtObject* pthis, MT_CTSTR name, MtLineSegment4* padr, u32 attr, u32 count)
+    : mName(name), mType(TYPE_LINESEGMENT4), mAttr(attr), mpOwner(pthis), mpAdr(padr), mCount(count), mpSetter(nullptr), mpSetCount(nullptr), mIndex(0), mpNext(nullptr), mpPrev(nullptr) {}
+
+inline MtProperty::MtProperty(MtObject* pthis, MT_CTSTR name, MtRay* padr, u32 attr, u32 count)
+    : mName(name), mType(TYPE_RAY), mAttr(attr), mpOwner(pthis), mpAdr(padr), mCount(count), mpSetter(nullptr), mpSetCount(nullptr), mIndex(0), mpNext(nullptr), mpPrev(nullptr) {}
+
+inline MtProperty::MtProperty(MtObject* pthis, MT_CTSTR name, MtPlane* padr, u32 attr, u32 count)
+    : mName(name), mType(TYPE_PLANE), mAttr(attr), mpOwner(pthis), mpAdr(padr), mCount(count), mpSetter(nullptr), mpSetCount(nullptr), mIndex(0), mpNext(nullptr), mpPrev(nullptr) {}
+
+inline MtProperty::MtProperty(MtObject* pthis, MT_CTSTR name, MtCapsule* padr, u32 attr, u32 count)
+    : mName(name), mType(TYPE_CAPSULE), mAttr(attr), mpOwner(pthis), mpAdr(padr), mCount(count), mpSetter(nullptr), mpSetCount(nullptr), mIndex(0), mpNext(nullptr), mpPrev(nullptr) {}
+
+inline MtProperty::MtProperty(MtObject* pthis, MT_CTSTR name, MtAABB4* padr, u32 attr, u32 count)
+    : mName(name), mType(TYPE_AABB4), mAttr(attr), mpOwner(pthis), mpAdr(padr), mCount(count), mpSetter(nullptr), mpSetCount(nullptr), mIndex(0), mpNext(nullptr), mpPrev(nullptr) {}
+
+inline MtProperty::MtProperty(MtObject* pthis, MT_CTSTR name, MtTriangle* padr, u32 attr, u32 count)
+    : mName(name), mType(TYPE_TRIANGLE), mAttr(attr), mpOwner(pthis), mpAdr(padr), mCount(count), mpSetter(nullptr), mpSetCount(nullptr), mIndex(0), mpNext(nullptr), mpPrev(nullptr) {}
+
+inline MtProperty::MtProperty(MtObject* pthis, MT_CTSTR name, MT_CTSTR* padr, u32 attr, u32 count)
+    : mName(name), mType(TYPE_CSTRING), mAttr(attr), mpOwner(pthis), mpAdr(padr), mCount(count), mpSetter(nullptr), mpSetCount(nullptr), mIndex(0), mpNext(nullptr), mpPrev(nullptr) {}
+
+inline MtProperty::MtProperty(MtObject* pthis, MT_CTSTR name, MtPlaneXZ* padr, u32 attr, u32 count)
+    : mName(name), mType(TYPE_PLANE_XZ), mAttr(attr), mpOwner(pthis), mpAdr(padr), mCount(count), mpSetter(nullptr), mpSetCount(nullptr), mIndex(0), mpNext(nullptr), mpPrev(nullptr) {}
+
 inline MtProperty::TYPE MtProperty::getType() const {
     return static_cast<TYPE>(mType);
 }
 
 inline MtProperty* MtProperty::getNext() const {
     return mpNext;
+}
+
+inline MtProperty::~MtProperty() {
 }
 
 inline MtProperty::MtProperty(MtObject* pthis, MT_CTSTR name, f64* padr, u32 attr, u32 count) {
@@ -736,4 +785,51 @@ inline MtProperty::MtProperty(MtObject* pthis, MT_CTSTR name, MT_MFUNC32 pevent,
     mIndex = 0;
     mpNext = nullptr;
     mpPrev = nullptr;
+}
+
+inline MtProperty::MtProperty(MtObject* pthis, MT_CTSTR name, MtOscillator* padr, u32 attr, u32 count) {
+    // unproven
+    mName = name;
+    mType = TYPE_OSCILLATOR;
+    mAttr = attr;
+    mpOwner = pthis;
+    mpAdr = padr;
+    mCount = count;
+    mpSetter = nullptr;
+    mpSetCount = nullptr;
+    mIndex = 0;
+    mpNext = nullptr;
+    mpPrev = nullptr;
+}
+
+inline MtProperty::MtProperty(MtObject* pthis, MT_CTSTR name, MtVariable* padr, u32 attr, u32 count) {
+    // unproven
+    mName = name;
+    mType = TYPE_VARIABLE;
+    mAttr = attr;
+    mpOwner = pthis;
+    mpAdr = padr;
+    mCount = count;
+    mpSetter = nullptr;
+    mpSetCount = nullptr;
+    mIndex = 0;
+    mpNext = nullptr;
+    mpPrev = nullptr;
+}
+
+inline MT_CTSTR MtProperty::getName() const {
+    return mName;
+}
+
+inline MtObject* MtProperty::getOwner() const {
+    return mpOwner;
+}
+
+inline void MtProperty::setAttr(u32 attr) {
+    this->mAttr = attr;
+}
+
+inline void MtProperty::setIndex(u32 i) {
+    // unproven
+    mIndex = i;
 }

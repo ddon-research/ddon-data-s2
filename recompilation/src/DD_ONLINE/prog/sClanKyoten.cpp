@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "sClanKyoten.h"
 #include "Protocol/PacketData/Clan.h"
 #include "Protocol/PacketData/Common.h"
@@ -9,14 +10,12 @@
 #include "../../MT/MtObject.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
-#include "../../MT/MtString.h"
 #include "cNetGameServer.h"
-#include "../../XFramework/cResource.h"
 #include "../../XFramework/cSystem.h"
 #include "cTalkMsgData.h"
-#include "../../XFramework/rGUIMessage.h"
-#include "rMsgSet.h"
-#include "sArchiveManager.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/sNetwork.h"
 #include "sNetworkExt.h"
 #include "sOmManager.h"
@@ -36,7 +35,6 @@ void* sClanKyoten::operator new(size_t sz, u32 align) {
 }
 
 sClanKyoten::sClanKyoten() {
-    // Approximate from the ELF
     sClanKyoten::mpInstance = this;
     mbOpenLot[5] = false;
     mbOpenLot[3] = false;
@@ -64,7 +62,7 @@ void sClanKyoten::createProperty(MtPropertyList& s) {
     createShopProperty(s);
 }
 
-__attribute__((weak)) void sClanKyoten::reset() {
+void sClanKyoten::reset() {
 }
 
 void sClanKyoten::final() {
@@ -80,15 +78,47 @@ void sClanKyoten::move() {
     moveShop();
 }
 
-__attribute__((weak)) void sClanKyoten::initLobby() {
+void sClanKyoten::initLobby() {
 }
 
-__attribute__((weak)) void sClanKyoten::finalLobby() {
+void sClanKyoten::finalLobby() {
 }
 
-__attribute__((weak)) void sClanKyoten::initKyoten(bool isClanK) {
-    DDON_STUB("sClanKyoten::initKyoten")
-    /* stub */
+void sClanKyoten::initKyoten(bool isClanK) {
+    mbClanK = isClanK;
+    if (isClanK) {
+        sOmManager::getInstance()->mCETC.setup();
+        sUnit::getInstance()->addBottom(LINE_18, new (16u) uGUIClanEmblem, sUnitExt::GPT_UI_SUB);
+    }
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->isClanBaseInfoValid()) {
+        memset(mbOpenLot, 0, sizeof(mbOpenLot));
+        const CClanFunctionInfo& finfo = static_cast<sNetworkExt*>(sNetwork::getInstance())->getClanFunctionInfo();
+        const u32 fnum = finfo.m_ReleaseIdList.length();
+        for (u32 fcnt = 0; fcnt < fnum; fcnt++) {
+            const CDataCommonU32* pgrp = finfo.m_ReleaseIdList[fcnt];
+            if (pgrp != nullptr) {
+                switch (pgrp->m_unvalue) {
+                case 1:
+                    mbOpenLot[1] = true;
+                    break;
+                case 2:
+                    mbOpenLot[2] = true;
+                    break;
+                case 3:
+                    mbOpenLot[3] = true;
+                    break;
+                case 4:
+                    mbOpenLot[4] = true;
+                    break;
+                case 5:
+                    mbOpenLot[5] = true;
+                    break;
+                }
+            }
+        }
+        initPawnKyoten();
+        initShopKyoten();
+    }
 }
 
 void sClanKyoten::finalKyoten() {
@@ -109,94 +139,12 @@ bool sClanKyoten::isEnableReleaseTalk() {
 }
 
 void sClanKyoten::clrOpenLot() {
-    // Approximate from the ELF
     mbOpenLot[4] = false;
     mbOpenLot[5] = false;
     mbOpenLot[0] = false;
     mbOpenLot[1] = false;
     mbOpenLot[2] = false;
     mbOpenLot[3] = false;
-}
-
-__attribute__((weak)) void sClanKyoten::initPawn() {
-}
-
-__attribute__((weak)) void sClanKyoten::finalPawn() {
-}
-
-__attribute__((weak)) void sClanKyoten::movePawn() {
-}
-
-__attribute__((weak)) void sClanKyoten::initPawnExpeditionTalkMsgDataCore(cTalkMsgData* pTalkData, u32 Personality) {
-    DDON_STUB("sClanKyoten::initPawnExpeditionTalkMsgDataCore")
-    /* stub */
-}
-
-cTalkMsgData* sClanKyoten::getPawnExpeditionTalkMsgData(u32 Personality) {
-    return &mPawnExpeditionTalkData[Personality];
-}
-
-__attribute__((weak)) void sClanKyoten::initPawnClanBaseTalkMsgDataCore(cTalkMsgData* pTalkData, u32 Personality) {
-    DDON_STUB("sClanKyoten::initPawnClanBaseTalkMsgDataCore")
-    /* stub */
-}
-
-cTalkMsgData* sClanKyoten::getPawnClanBaseTalkMsgData(u32 Personality) {
-    return &mPawnClanBaseTalkData[Personality];
-}
-
-__attribute__((weak)) bool sClanKyoten::isReleasePawnExpedition() const {
-    DDON_STUB("sClanKyoten::isReleasePawnExpedition")
-    return {};
-}
-
-__attribute__((weak)) void sClanKyoten::initPawnKyoten() {
-    DDON_STUB("sClanKyoten::initPawnKyoten")
-    /* stub */
-}
-
-__attribute__((weak)) void sClanKyoten::finalPawnKyoten() {
-    mPawnExpeditionTalkData[0].reset();
-    mPawnClanBaseTalkData[0].reset();
-    mPawnExpeditionTalkData[1].reset();
-    mPawnClanBaseTalkData[1].reset();
-    mPawnExpeditionTalkData[2].reset();
-    mPawnClanBaseTalkData[2].reset();
-    mPawnExpeditionTalkData[3].reset();
-    mPawnClanBaseTalkData[3].reset();
-    mPawnExpeditionTalkData[4].reset();
-    mPawnClanBaseTalkData[4].reset();
-    mPawnExpeditionTalkData[5].reset();
-    mPawnClanBaseTalkData[5].reset();
-    mPawnExpeditionTalkData[6].reset();
-    mPawnClanBaseTalkData[6].reset();
-    mPawnExpeditionTalkData[7].reset();
-    mPawnClanBaseTalkData[7].reset();
-    mPawnExpeditionTalkData[8].reset();
-    mPawnClanBaseTalkData[8].reset();
-}
-
-__attribute__((weak)) void sClanKyoten::createPawnProperty(MtPropertyList& s) {
-}
-
-__attribute__((weak)) void sClanKyoten::initShop() {
-}
-
-__attribute__((weak)) void sClanKyoten::finalShop() {
-}
-
-__attribute__((weak)) void sClanKyoten::moveShop() {
-}
-
-__attribute__((weak)) void sClanKyoten::initShopKyoten() {
-}
-
-__attribute__((weak)) void sClanKyoten::finalShopKyoten() {
-    static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->clearClanShopGetFunctionItemListPacket();
-    static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->clearClanShopGetBuffItemListPacket();
-}
-
-__attribute__((weak)) void sClanKyoten::createShopProperty(MtPropertyList& s) {
 }
 
 inline sClanKyoten::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

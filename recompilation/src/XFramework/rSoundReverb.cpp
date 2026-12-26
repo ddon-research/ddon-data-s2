@@ -13,6 +13,7 @@
 #include "../MT/MtStream.h"
 #include "../MT/MtString.h"
 #include "cResource.h"
+#include "../generated/shared/nSound.constants.h"
 #include "sSound.h"
 
 #include <string.h>
@@ -37,7 +38,7 @@ const MtDTI& rSoundReverb::getDTI() const {
     return rSoundReverb::DTI;
 }
 
-__attribute__((noinline)) rSoundReverb::~rSoundReverb() {
+rSoundReverb::~rSoundReverb() {
     mReverb.deleteAll(true);
     memFree(mpIdToIndexTbl);
 }
@@ -51,7 +52,7 @@ void rSoundReverb::createProperty(MtPropertyList& s) {
     this->cResource::createProperty(s);
 }
 
-__attribute__((weak)) bool rSoundReverb::load(MtStream& in) {
+bool rSoundReverb::load(MtStream& in) {
     u32 fillSize = in.getLength();
     if (fillSize == 0) {
         return false;
@@ -98,7 +99,6 @@ rSoundReverb::cSoundReverbData* rSoundReverb::getReverbData(s32 index) {
 }
 
 rSoundReverb::cSoundReverbData* rSoundReverb::getReverbDataFromId(s32 id) {
-    // Approximate from the ELF
     if (mpIdToIndexTbl != nullptr) {
         if (id < static_cast<int>(mIdToIndexTblNum)) {
             if (mpIdToIndexTbl[id] != 0xFFFF) {
@@ -115,9 +115,10 @@ rSoundReverb::cSoundReverbData* rSoundReverb::getReverbDataFromId(s32 id) {
     u32 i = 0;
     do {
         if (i < mReverb.mLength) {
-            if (mReverb.mpArray[static_cast<int>(i)] != nullptr) {
-                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mReverb.mpArray[static_cast<int>(i)]) + 8)) == static_cast<unsigned int>(id)) {
-                    return static_cast<cSoundReverbData*>(mReverb.mpArray[static_cast<int>(i)]);
+            cSoundReverbData* pRevData = static_cast<cSoundReverbData*>(mReverb.mpArray[static_cast<int>(i)]);
+            if (pRevData != nullptr) {
+                if (pRevData->mId == static_cast<unsigned int>(id)) {
+                    return pRevData;
                 }
             }
         }
@@ -126,7 +127,7 @@ rSoundReverb::cSoundReverbData* rSoundReverb::getReverbDataFromId(s32 id) {
     return nullptr;
 }
 
-__attribute__((weak)) bool rSoundReverb::createIdToIndexTbl() {
+bool rSoundReverb::createIdToIndexTbl() {
     u32 maxId = 0;
     u32 revNum = mReverb.mLength;
     for (u32 i = 0; i < revNum; i++) {
@@ -165,7 +166,7 @@ const f32 rSoundReverb::MIN_OUTPUTLEVEL_DB = sSound::I3DL2_REVERB_MIN_OUTPUT_LEV
 const f32 rSoundReverb::MAX_OUTPUTLEVEL_DB = sSound::I3DL2_REVERB_MAX_OUTPUT_LEVEL != 0.0f ? 20.0f * _FLog(sSound::I3DL2_REVERB_MAX_OUTPUT_LEVEL, 1) : -96.0f;
 const f32 rSoundReverb::DEF_OUTPUTLEVEL_DB = sSound::I3DL2_REVERB_DEFAULT_OUTPUT_LEVEL != 0.0f ? 20.0f * _FLog(sSound::I3DL2_REVERB_DEFAULT_OUTPUT_LEVEL, 1) : -96.0f;
 
-__attribute__((weak)) MtObject* rSoundReverb::MyDTI::newInstance() const {
+MtObject* rSoundReverb::MyDTI::newInstance() const {
     return new (16u) rSoundReverb;
 }
 
@@ -212,7 +213,8 @@ inline rSoundReverb::cSoundReverbData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* 
 
 rSoundReverb::cSoundReverbData::MyDTI rSoundReverb::cSoundReverbData::DTI("rSoundReverb::cSoundReverbData", &::MtObject::DTI, 72ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* rSoundReverb::cSoundReverbData::MyDTI::newInstance() const {
+MtObject* rSoundReverb::cSoundReverbData::MyDTI::newInstance() const {
+    // unproven
     return new (16u) cSoundReverbData;
 }
 

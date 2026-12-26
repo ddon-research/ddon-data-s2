@@ -38,10 +38,12 @@ class rNpcIsUseJobParamEx;
 class rNpcLedgerList;
 class rNpcMeetingPlace;
 class rkThinkData;
+class sControlManager;
 class uControlNpc;
 class uDDOModel;
 class uHuman;
 class uNpc;
+class uWeapon;
 
 // Declarations
 class sNpcManager;
@@ -61,6 +63,9 @@ using u8 = unsigned char;
 
 class sNpcManager : public sUnitManager
 {
+    friend class sControlManager;
+    friend class uNpc;
+    friend class uWeapon;
 public:
     enum
     {
@@ -247,6 +252,10 @@ inline sNpcManager* sNpcManager::getInstance() {
     return ::sNpcManager::mpInstance;
 }
 
+inline bool sNpcManager::isRegisterdNoraPawnList() {
+    return this->mIsRegisterdNoraPawnList;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
@@ -254,6 +263,18 @@ inline sNpcManager* sNpcManager::getInstance() {
 #include "rNPCMotionSet.h"
 #include "rNpcConstItem.h"
 #include "rNpcCustomSkill.h"
+#include "sArchiveManager.h"
+
+inline void sNpcManager::releaseCommonVoiceArc() {
+    for (u32 i = 0; i < 12; i++) {
+        if (mCommonVoiceTicket[i] != sArchiveManager::INVALID_TICKET && !isUseCommonVoiceArc(i)) {
+            if (mCommonVoiceTicket[i] != sArchiveManager::INVALID_TICKET) {
+                sArchiveManager::getInstance()->returnTicket(mCommonVoiceTicket[i]);
+                mCommonVoiceTicket[i] = sArchiveManager::INVALID_TICKET;
+            }
+        }
+    }
+}
 
 inline MtAllocator* sNpcManager::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::sNpcManager::DTI);

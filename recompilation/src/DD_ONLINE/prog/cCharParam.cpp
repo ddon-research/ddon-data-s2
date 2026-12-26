@@ -16,7 +16,7 @@ cCharParam::cCharParam() {
     mVersion = 48;
 }
 
-__attribute__((weak)) void cCharParam::createProperty(MtPropertyList& s) {
+void cCharParam::createProperty(MtPropertyList& s) {
 }
 
 MtUI* cCharParam::createUI(MtProperty& prop) {

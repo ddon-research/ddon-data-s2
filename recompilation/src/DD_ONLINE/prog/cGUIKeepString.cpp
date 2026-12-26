@@ -18,7 +18,6 @@ void* cGUIKeepString::operator new(size_t sz, u32 align) {
 }
 
 cGUIKeepString::cGUIKeepString() {
-    // Approximate from the ELF
     mType = 0;
     mArg = 0;
 }
@@ -37,7 +36,6 @@ inline cGUIKeepString::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 cGUIKeepString::MyDTI cGUIKeepString::DTI("cGUIKeepString", &::MtObject::DTI, 24ul, 0u, 0u);
 
 MtObject* cGUIKeepString::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cGUIKeepString;
 }
 

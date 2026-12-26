@@ -19,6 +19,7 @@ class cGUIObjMessage;
 class cGUIObjNull;
 class cGUIObjTexture;
 class rGUI;
+class sGUIExt;
 
 // Declarations
 class uGUIShopTitle;
@@ -34,6 +35,7 @@ using u64 = __uint64_t;
 
 class uGUIShopTitle : public uGUIBase
 {
+    friend class sGUIExt;
 public:
     class MyDTI;
 public:
@@ -107,6 +109,10 @@ inline void* uGUIShopTitle::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline void uGUIShopTitle::setChargesAttr(u32 uAttr) {
+    mChargesAttr = uAttr;
+}
 
 inline MtAllocator* uGUIShopTitle::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIShopTitle::DTI);

@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "cCycle04QuestManager.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -16,7 +17,10 @@
 #include "cNetGameServer.h"
 #include "cQuestSvNotice.h"
 #include "cQuestSvNoticeManager.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nQuest.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/rGUIMessage.h"
 #include "rNamedParam.h"
 #include "../../XFramework/sGUI.h"
@@ -28,6 +32,9 @@
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
+
+using u32 = unsigned int;
+bool sortClearTimeBonus(const cCycle04QuestManager::cClearTimeBonus* pObjA, const cCycle04QuestManager::cClearTimeBonus* pObjB, u32 param);
 
 const MtDTI& cCycle04QuestManager::getDTI() const {
     return cCycle04QuestManager::DTI;
@@ -41,9 +48,39 @@ u32 cCycle04QuestManager::getQuestManagerType() const {
     return 7;
 }
 
-__attribute__((weak)) u32 cCycle04QuestManager::getMainStageNo(nQuest::SCHEDULE_ID cycleContentsScheduleId) const {
-    DDON_STUB("cCycle04QuestManager::getMainStageNo")
-    return {};
+u32 cCycle04QuestManager::getMainStageNo(nQuest::SCHEDULE_ID cycleContentsScheduleId) const {
+    cCycleQuestSubCategoryManager* pMgr = getSubCategoryMgr(cycleContentsScheduleId);
+    if (pMgr != nullptr) {
+        nQuest::CYCLE_CONTENTS_SUB_CATEGORY t0 = pMgr->getSubCategoryType();
+        switch (static_cast<unsigned int>(t0 - 3002)) {
+            case 0:
+            {
+                return 416;
+            }
+            case 1:
+            {
+                return 409;
+            }
+            case 2:
+            {
+                return 424;
+            }
+            case 3:
+            {
+                return 416;
+            }
+            case 4:
+            {
+                return 114;
+            }
+            default:
+            {
+                return 0;
+            }
+        }
+    } else {
+        return 0;
+    }
 }
 
 nQuest::CYCLE_CONTENTS_CATEGORY cCycle04QuestManager::getCycleContentsCategory() const {
@@ -55,9 +92,19 @@ __attribute__((weak)) void cCycle04QuestManager::callbackPhase(void* pPacket) {
     /* stub */
 }
 
-__attribute__((weak)) void cCycle04QuestManager::setClearTimeBonus(const ClearTimePointBonusVec& clearTimePointBonus) {
-    DDON_STUB("cCycle04QuestManager::setClearTimeBonus")
-    /* stub */
+void cCycle04QuestManager::setClearTimeBonus(const ClearTimePointBonusVec& clearTimePointBonus) {
+    mClearTimeBonusList.deleteAll(true);
+    const u32 num = clearTimePointBonus.length();
+    for (u32 i = 0; i < num; i++) {
+        const CDataClearTimePointBonus* pBonus = clearTimePointBonus[i];
+        if (pBonus != nullptr) {
+            cClearTimeBonus* pTimeBonus = new (16u) cClearTimeBonus(pBonus->m_unSeconds, pBonus->m_unRatio);
+            if (pTimeBonus != nullptr) {
+                mClearTimeBonusList.add(pTimeBonus);
+            }
+        }
+    }
+    mClearTimeBonusList.sort(::sortClearTimeBonus, 0);
 }
 
 void cCycle04QuestManager::setRaidBossEnemyParam(const CRaidBossEnemyParam& enemyParam) {
@@ -79,9 +126,16 @@ void cCycle04QuestManager::setRaidBossEnemyParam(const CRaidBossEnemyParam& enem
     mpRaidBossEnemyParam->mDefenceBaseMagic = enemyParam.m_usRateMagDefBase;
 }
 
-__attribute__((weak)) void cCycle04QuestManager::setRaidBossHasRegionBreakReward(const HasRegionBreakRewardVec& regionBreakRewardList) {
-    DDON_STUB("cCycle04QuestManager::setRaidBossHasRegionBreakReward")
-    /* stub */
+void cCycle04QuestManager::setRaidBossHasRegionBreakReward(const HasRegionBreakRewardVec& regionBreakRewardList) {
+    mRegionBreakRewardList.deleteAll(true);
+    const u32 num = regionBreakRewardList.length();
+    for (u32 i = 0; i < num; i++) {
+        const CDataHasRegionBreakReward* pReward = regionBreakRewardList[i];
+        if (pReward != nullptr) {
+            cRegionBreakReward* pBRReward = new (16) cRegionBreakReward(pReward->m_ucRegionNo);
+            mRegionBreakRewardList.add(pBRReward);
+        }
+    }
 }
 
 cNamedParam* cCycle04QuestManager::getRaidBossEnemyParam(u32 raidBossId) const {
@@ -92,24 +146,113 @@ cNamedParam* cCycle04QuestManager::getRaidBossEnemyParam(u32 raidBossId) const {
     }
 }
 
-__attribute__((weak)) u32 cCycle04QuestManager::getStartDemoStageNo() const {
-    DDON_STUB("cCycle04QuestManager::getStartDemoStageNo")
-    return {};
+u32 cCycle04QuestManager::getStartDemoStageNo() const {
+    cCycleQuestSubCategoryManager* pMgr = getSubCategoryMgr(mPlayCycleContentsScheduleId);
+    if (pMgr != nullptr) {
+        nQuest::CYCLE_CONTENTS_SUB_CATEGORY t0 = pMgr->getSubCategoryType();
+        switch (static_cast<unsigned int>(t0 - 3002)) {
+            case 0:
+            {
+                return 416;
+            }
+            case 1:
+            {
+                return 409;
+            }
+            case 2:
+            {
+                return 424;
+            }
+            case 3:
+            {
+                return 416;
+            }
+            case 4:
+            {
+                return 114;
+            }
+            default:
+            {
+                return 0;
+            }
+        }
+    } else {
+        return 0;
+    }
 }
 
-__attribute__((weak)) u32 cCycle04QuestManager::getStartDemoNo() const {
-    DDON_STUB("cCycle04QuestManager::getStartDemoNo")
-    return {};
+u32 cCycle04QuestManager::getStartDemoNo() const {
+    cCycleQuestSubCategoryManager* pMgr = getSubCategoryMgr(mPlayCycleContentsScheduleId);
+    if (pMgr != nullptr) {
+        nQuest::CYCLE_CONTENTS_SUB_CATEGORY t0 = pMgr->getSubCategoryType();
+        switch (static_cast<unsigned int>(t0 - 3002)) {
+            case 0:
+            {
+                return 5;
+            }
+            case 3:
+            {
+                return 300;
+            }
+            case 4:
+            {
+                return 0;
+            }
+            default:
+            {
+                return 0;
+            }
+        }
+    } else {
+        return 0;
+    }
 }
 
-__attribute__((weak)) void cCycle04QuestManager::calcResultPointEx() {
-    DDON_STUB("cCycle04QuestManager::calcResultPointEx")
-    /* stub */
+void cCycle04QuestManager::calcResultPointEx() {
+    u32 resultPointEx = 0;
+    for (u32 i = 0; i < static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGetRaidBossPointPacket()->m_QuestPointDetail.m_QuestDeliveryPointList.length(); i++) {
+        resultPointEx += static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGetRaidBossPointPacket()->m_QuestPointDetail.m_QuestDeliveryPointList.at(i)->m_unPoint;
+    }
+    for (u32 i = 0; i < static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGetRaidBossPointPacket()->m_QuestPointDetail.m_QuestPointList.length(); i++) {
+        resultPointEx += static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGetRaidBossPointPacket()->m_QuestPointDetail.m_QuestPointList.at(i)->m_unPoint;
+    }
+    for (u32 i = 0; i < static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGetRaidBossPointPacket()->m_QuestPointDetail.m_QuestEnemyPointList.length(); i++) {
+        resultPointEx += static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGetRaidBossPointPacket()->m_QuestPointDetail.m_QuestEnemyPointList.at(i)->m_unPoint;
+    }
+    for (u32 i = 0; i < static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGetRaidBossPointPacket()->m_QuestPointDetail.m_QuestPointList.length(); i++) {
+        resultPointEx += static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGetRaidBossPointPacket()->m_QuestPointDetail.m_QuestPointList.at(i)->m_unPoint;
+    }
+    for (u32 i = 0; i < static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGetRaidBossPointPacket()->m_QuestPointDetail.m_QuestRegionBreakPointList.length(); i++) {
+        resultPointEx += static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGetRaidBossPointPacket()->m_QuestPointDetail.m_QuestRegionBreakPointList.at(i)->m_unPoint;
+    }
+    mNowResultPointEx = resultPointEx;
 }
 
-__attribute__((weak)) void cCycle04QuestManager::callbackBreakRegion(uCharacter* pCharacter, u32 regionNo) {
-    DDON_STUB("cCycle04QuestManager::callbackBreakRegion")
-    /* stub */
+void cCycle04QuestManager::callbackBreakRegion(uCharacter* pCharacter, u32 regionNo) {
+    if (pCharacter == nullptr) {
+        return;
+    }
+    bool getsReward = false;
+    const u32 rewardNum = mRegionBreakRewardList.length();
+    for (u32 i = 0; i < rewardNum; i++) {
+        cRegionBreakReward* pReward = mRegionBreakRewardList[i];
+        if (pReward == nullptr) {
+            continue;
+        }
+        if (pReward->mRegionNo == regionNo) {
+            getsReward = true;
+            break;
+        }
+    }
+    if (getsReward) {
+        nGUIExt::StringEnemyName enemyName;
+        static_cast<sGUIExt*>(sGUI::getInstance())->getEnemyName(enemyName, pCharacter);
+        sQuestManagerExt::getInstance()->addSystemLog(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgSystemLog(), 232), nQuest::INVALID_QUEST_ID, enemyName, "", true, 20, false);
+    } else {
+        nGUIExt::StringEnemyName enemyName;
+        static_cast<sGUIExt*>(sGUI::getInstance())->getEnemyName(enemyName, pCharacter);
+        sQuestManagerExt::getInstance()->addSystemLog(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgSystemLog(), 234), nQuest::INVALID_QUEST_ID, enemyName, "", true, 20, false);
+    }
 }
 
 cCycle04QuestManager::cCycle04QuestManager() : cCycleQuestManagerBase("Grand Mission:Raid Boss") {
@@ -119,8 +262,7 @@ cCycle04QuestManager::cCycle04QuestManager() : cCycleQuestManagerBase("Grand Mis
     cQuestSvNoticeManager::addCallbackFunc(cQuestSvNoticeCallback::DTI, cQuestSvNotCycle04Phase::DTI)->cQuestSvNoticeCallback::setFromClass(static_cast<MtObject*>(this)).setCallbackFunc(static_cast<cQuestSvNoticeCallback::PCallbackFunc>(&::cCycle04QuestManager::callbackPhase));
 }
 
-__attribute__((noinline)) cCycle04QuestManager::~cCycle04QuestManager() {
-    // Approximate from the ELF
+cCycle04QuestManager::~cCycle04QuestManager() {
     if (mClearTimeBonusList.mLength != 0) {
         u32 v0_0 = mClearTimeBonusList.mLength;
         unsigned int i0_3 = 0;
@@ -193,7 +335,7 @@ const MtDTI& cCycle04QuestManager::cClearTimeBonus::getDTI() const {
 cCycle04QuestManager::cClearTimeBonus::~cClearTimeBonus() {
 }
 
-__attribute__((weak)) void cCycle04QuestManager::cClearTimeBonus::createProerty(MtPropertyList& s) {
+void cCycle04QuestManager::cClearTimeBonus::createProerty(MtPropertyList& s) {
 }
 
 inline cCycle04QuestManager::cClearTimeBonus::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -214,6 +356,10 @@ cCycle04QuestManager::cRegionBreakReward::MyDTI cCycle04QuestManager::cRegionBre
 
 MtObject* cCycle04QuestManager::cRegionBreakReward::MyDTI::newInstance() const {
     return new (16u) cCycle04QuestManager::cRegionBreakReward;
+}
+
+bool sortClearTimeBonus(const cCycle04QuestManager::cClearTimeBonus* pObjA, const cCycle04QuestManager::cClearTimeBonus* pObjB, u32 param) {
+    return (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(pObjB) + 8)) >= pObjA->getSeconds();
 }
 
 template MtTypedArray<cCycle04QuestManager::cClearTimeBonus>::~MtTypedArray();

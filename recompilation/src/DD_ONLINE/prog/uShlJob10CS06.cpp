@@ -1,9 +1,13 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uShlJob10CS06.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
 #include "../../MT/MtObject.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rEffectProvider.h"
 #include "../../XFramework/sEffect.h"
 #include "sEffectExt.h"
@@ -28,17 +32,23 @@ void cShlParamJob10CS06::createProperty(MtPropertyList& s) {
     this->cShlParamCustomSpline::createProperty(s);
 }
 
-__attribute__((weak)) void cShlParamJob10CS06::copy(const cShlParamBase* pParamBase) {
-    DDON_STUB("cShlParamJob10CS06::copy")
-    /* stub */
+void cShlParamJob10CS06::copy(const cShlParamBase* pParamBase) {
+    cShlParamSpline::copy(pParamBase);
+    const cShlParamCustomSpline* pParam = static_cast<const cShlParamCustomSpline*>(pParamBase);
+    mCustomTime[0] = pParam->mCustomTime[0];
+    mCustomTime[1] = pParam->mCustomTime[1];
+    mCustomTime[2] = pParam->mCustomTime[2];
+    mCustomTime[3] = pParam->mCustomTime[3];
+    mCustomTime[4] = pParam->mCustomTime[4];
+    mCustomTime[5] = pParam->mCustomTime[5];
+    mCustomTime[6] = pParam->mCustomTime[6];
+    mCustomTime[7] = pParam->mCustomTime[7];
+    mCustomTime[8] = pParam->mCustomTime[8];
+    mCustomTime[9] = pParam->mCustomTime[9];
+    mMyCustomSkillId = pParam->mMyCustomSkillId;
 }
 
-inline cShlParamJob10CS06::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cShlParamJob10CS06::MyDTI cShlParamJob10CS06::DTI("cShlParamJob10CS06", &::cShlParamCustomSpline::DTI, 560ul, 0u, 0u);
-
 MtObject* cShlParamJob10CS06::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cShlParamJob10CS06;
 }
 
@@ -61,9 +71,17 @@ void uShlJob10CS06::updatePtr() {
     this->uShlBase::updatePtr();
 }
 
-__attribute__((weak)) void uShlJob10CS06::callChargeEfc() {
-    DDON_STUB("uShlJob10CS06::callChargeEfc")
-    /* stub */
+void uShlJob10CS06::callChargeEfc() {
+    if (getOwner() != nullptr) {
+        uDDOModel* pOrigin = getOwner();
+        sEffectExt::EfcParam param;
+        param.setParent(this, -1);
+        param.setMaterialFlag(mMaterialFlag);
+        if ((getShlParam()->efOption & cShlParamBase::EO_ORIGIN_ONER) == 0) {
+            pOrigin = this;
+        }
+        static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(mprEpv, getEpvIndex(), 4, param, pOrigin);
+    }
 }
 
 void uShlJob10CS06::callChargeSe() {
@@ -73,16 +91,37 @@ void uShlJob10CS06::callChargeSe() {
     requestSE(101, static_cast<uCoord*>(this));
 }
 
-__attribute__((weak)) void uShlJob10CS06::callMaxChargeEfc() {
-    DDON_STUB("uShlJob10CS06::callMaxChargeEfc")
-    /* stub */
+void uShlJob10CS06::callMaxChargeEfc() {
+    if (mpEfcHandle != nullptr) {
+        static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mpEfcHandle, 4u);
+        mpEfcHandle = nullptr;
+    }
+    mpEfcHandle = nullptr;
+    if (getOwner() != nullptr) {
+        uDDOModel* pOrigin = getOwner();
+        sEffectExt::EfcParam param;
+        param.setParent(this, -1);
+        param.setMaterialFlag(mMaterialFlag);
+        if ((getShlParamBase()->efOption & cShlParamBase::EO_ORIGIN_ONER) == 0) {
+            pOrigin = this;
+        }
+        mpEfcHandle = static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(mprEpv, getEpvIndex(), 2, param, pOrigin);
+        requestLoopStopSE();
+        requestSE(106, this, getShlParamBase()->seLoopJoint);
+        requestSE(212, this, getShlParamBase()->seLoopJoint);
+        mIsRequestLoopStopSE = false;
+    }
+}
+
+MtObject* uShlJob10CS06::MyDTI::newInstance() const {
+    return new (16u) uShlJob10CS06;
 }
 
 inline uShlJob10CS06::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uShlJob10CS06::MyDTI uShlJob10CS06::DTI("uShlJob10CS06", &::uShlCustomSpline::DTI, 11472ul, 0u, 0u);
 
-MtObject* uShlJob10CS06::MyDTI::newInstance() const {
-    return new (16u) uShlJob10CS06;
-}
+inline cShlParamJob10CS06::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cShlParamJob10CS06::MyDTI cShlParamJob10CS06::DTI("cShlParamJob10CS06", &::cShlParamCustomSpline::DTI, 560ul, 0u, 0u);
 

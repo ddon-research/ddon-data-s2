@@ -2,6 +2,7 @@
 #include <new>
 #include <string.h>
 #include "rRigidBody.h"
+#include "../MT/MtAllocator.h"
 #include "../MT/MtDTI.h"
 #include "../MT/MtDataReader.h"
 #include "../MT/MtDataWriter.h"
@@ -50,7 +51,7 @@ bool rRigidBody::load(MtStream& input) {
     }
 }
 
-__attribute__((weak)) bool rRigidBody::saveCore(MtDataWriter& writer) {
+bool rRigidBody::saveCore(MtDataWriter& writer) {
     writer.writeFormat(&mHeader, "d,d,{8,24}d,ddd,d,dddd", 1);
     u32 size = mHeader.NumRigidBody * sizeof(RIGID_BODY) + mHeader.NumGeometry * sizeof(GEOMETRY) + mHeader.NumParameter * sizeof(f32);
     BYTE* buffer = static_cast<BYTE*>(MtMemoryAllocator::getAllocator(rRigidBody::DTI)->memAlloc(size, 16));
@@ -73,7 +74,7 @@ __attribute__((weak)) bool rRigidBody::saveCore(MtDataWriter& writer) {
     return true;
 }
 
-__attribute__((weak)) bool rRigidBody::loadCore(MtDataReader& reader) {
+bool rRigidBody::loadCore(MtDataReader& reader) {
     reader.read(&mHeader, sizeof(HEADER));
     if (mHeader.Magic != 0x444252) {
         return false;
@@ -130,29 +131,54 @@ inline rRigidBody::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32
 
 rRigidBody::MyDTI rRigidBody::DTI("rRigidBody", &::cResource::DTI, 176ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* rRigidBody::MyDTI::newInstance() const {
-    // workaround
-    void* memory = MtMemoryAllocator::getAllocator(rRigidBody::DTI)->memAlloc(sizeof(rRigidBody), 16u, rRigidBody::DTI.getID());
-    return new (memory) rRigidBody;
+MtObject* rRigidBody::MyDTI::newInstance() const {
+    return new (16u) rRigidBody;
 }
 
-__attribute__((weak)) MtSphere rRigidBody::GEOMETRY::getSphere() const {
-    DDON_STUB("rRigidBody::GEOMETRY::getSphere")
-    __builtin_unreachable();
+MtSphere rRigidBody::GEOMETRY::getSphere() const {
+    MtSphere sphere;
+    sphere.pos.x = Parameter[0];
+    sphere.pos.y = Parameter[1];
+    sphere.pos.z = Parameter[2];
+    sphere.r = Parameter[3];
+    return sphere;
 }
 
-__attribute__((weak)) MtCapsule rRigidBody::GEOMETRY::getCapsule() const {
-    DDON_STUB("rRigidBody::GEOMETRY::getCapsule")
-    __builtin_unreachable();
+MtCapsule rRigidBody::GEOMETRY::getCapsule() const {
+    MtCapsule capsule;
+    capsule.p0.x = Parameter[0];
+    capsule.p0.y = Parameter[1];
+    capsule.p0.z = Parameter[2];
+    capsule.p1.x = Parameter[3];
+    capsule.p1.y = Parameter[4];
+    capsule.p1.z = Parameter[5];
+    capsule.r = Parameter[6];
+    return capsule;
 }
 
-__attribute__((weak)) MtOBB rRigidBody::GEOMETRY::getOBB() const {
-    DDON_STUB("rRigidBody::GEOMETRY::getOBB")
-    __builtin_unreachable();
+MtOBB rRigidBody::GEOMETRY::getOBB() const {
+    MtOBB obb;
+    obb.extent.x = Parameter[0];
+    obb.extent.y = Parameter[1];
+    obb.extent.z = Parameter[2];
+    obb.coord.m[0] = MtVector4(Parameter[3], Parameter[4], Parameter[5], 0.0f);
+    obb.coord.m[1] = MtVector4(Parameter[6], Parameter[7], Parameter[8], 0.0f);
+    obb.coord.m[2] = MtVector4(Parameter[9], Parameter[10], Parameter[11], 0.0f);
+    obb.coord.m[3] = MtVector4(Parameter[12], Parameter[13], Parameter[14], 1.0f);
+    return obb;
 }
 
-__attribute__((weak)) MtCylinder rRigidBody::GEOMETRY::getCylinder() const {
-    DDON_STUB("rRigidBody::GEOMETRY::getCylinder")
-    __builtin_unreachable();
+MtCylinder rRigidBody::GEOMETRY::getCylinder() const {
+    MtCylinder cylinder;
+    cylinder.p0.pad_ = 0.0f;
+    cylinder.p1.pad_ = 0.0f;
+    cylinder.p0.x = *Parameter;
+    cylinder.p0.y = Parameter[1];
+    cylinder.p0.z = Parameter[2];
+    cylinder.p1.x = Parameter[3];
+    cylinder.p1.y = Parameter[4];
+    cylinder.p1.z = Parameter[5];
+    cylinder.r = Parameter[6];
+    return cylinder;
 }
 

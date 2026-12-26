@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uLantern.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -11,6 +12,9 @@
 #include "cEfcHandle.h"
 #include "../../XFramework/cUnit.h"
 #include "cpEquip.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rEffectProvider.h"
 #include "../../XFramework/sArea.h"
 #include "sAreaExt.h"
@@ -29,6 +33,7 @@
 #include "uPlayer.h"
 #include "../../XFramework/uShadow.h"
 #include "uShadowExt.h"
+#include "uWeapon.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
@@ -45,7 +50,6 @@ inline cLanternParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 cLanternParam::MyDTI cLanternParam::DTI("cLanternParam", &::MtObject::DTI, 80ul, 0u, 0u);
 
 MtObject* cLanternParam::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cLanternParam;
 }
 
@@ -89,7 +93,6 @@ void uLantern::move() {
 }
 
 void uLantern::kill() {
-    // Approximate from the ELF
     if (mpLight != nullptr) {
         mpLight->kill();
         mpLight = nullptr;
@@ -134,7 +137,7 @@ void uLantern::updatePtr() {
     }
 }
 
-__attribute__((weak)) void uLantern::setEnablePointShadow(bool f) {
+void uLantern::setEnablePointShadow(bool f) {
 }
 
 __attribute__((weak)) void uLantern::setPointLight() {
@@ -142,14 +145,41 @@ __attribute__((weak)) void uLantern::setPointLight() {
     /* stub */
 }
 
-__attribute__((weak)) void uLantern::setEffect() {
-    DDON_STUB("uLantern::setEffect")
-    /* stub */
+void uLantern::setEffect() {
+    uDDOModel* pParent = mpOwner;
+    if (pParent != nullptr) {
+        if (pParent->isKindOf(uHuman::DTI)) {
+            uHuman* pHuman = static_cast<uHuman*>(mpOwner);
+            if (pHuman->mpEquip != nullptr && pHuman->mpEquip->getLantern() != nullptr) {
+                pParent = reinterpret_cast<uDDOModel*>(pHuman->mpEquip->getLantern());
+            }
+        }
+        rEffectProvider* pEpv = static_cast<sEffectExt*>(sEffect::getInstance())->getCommonEPV(0u);
+        if (pEpv != nullptr) {
+            sEffectExt::EfcParam param;
+            param.setParent(pParent, 0);
+            mpEfcHandle = static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(pEpv, 8, 0, param, pParent);
+            mpEfcParent = pParent;
+        }
+    }
 }
 
-__attribute__((weak)) void uLantern::updateEffect() {
-    DDON_STUB("uLantern::updateEffect")
-    /* stub */
+void uLantern::updateEffect() {
+    if (mpOwner == nullptr) {
+        return;
+    }
+    if (mpEfcParent != nullptr) {
+        if (!mpEfcParent->isEnable()) {
+            mpEfcParent = nullptr;
+        }
+        return;
+    }
+    if (mpOwner->isKindOf(uHuman::DTI)) {
+        uHuman* pHuman = static_cast<uHuman*>(mpOwner);
+        if (pHuman->mpEquip != nullptr && pHuman->mpEquip->getLantern() != nullptr && pHuman->mpEquip->getLantern()->isEnable()) {
+            setEffect();
+        }
+    }
 }
 
 __attribute__((weak)) void uLantern::updateParameter() {
@@ -161,8 +191,7 @@ inline uLantern::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 i
 
 uLantern::MyDTI uLantern::DTI("uLantern", &::uModel::DTI, 8080ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uLantern::MyDTI::newInstance() const {
-    DDON_STUB("uLantern::MyDTI::newInstance")
-    return nullptr;
+MtObject* uLantern::MyDTI::newInstance() const {
+    return new (16u) uLantern(nullptr);
 }
 

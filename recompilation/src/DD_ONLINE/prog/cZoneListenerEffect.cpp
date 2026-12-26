@@ -1,17 +1,20 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "cZoneListenerEffect.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
 #include "../../MT/MtColor.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "cZoneCategoryEffectExt.h"
 #include "../../XFramework/cZoneContents.h"
 #include "../../XFramework/cZoneListener.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/nZone.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
@@ -30,7 +33,6 @@ inline cZoneListenerEffect::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 cZoneListenerEffect::MyDTI cZoneListenerEffect::DTI("cZoneListenerEffect", &::cZoneListener::DTI, 64ul, 0u, 0u);
 
 MtObject* cZoneListenerEffect::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cZoneListenerEffect;
 }
 
@@ -39,8 +41,20 @@ const MtDTI& cZoneListenerEffectColor::getDTI() const {
 }
 
 cZoneListenerEffectColor::cZoneListenerEffectColor() {
-    DDON_STUB("cZoneListenerEffectColor::cZoneListenerEffectColor")
-    /* stub */
+    mColor = MtColor::White;
+    mColorBlend = 0.0f;
+    mIntensity = 1.0f;
+    mIntensityBlend = 0.0f;
+    mShadowColor = MtColor::Black;
+    mShadowColorBlend = 0.0f;
+    mShadowIntensity = 1.0f;
+    mShadowIntensityBlend = 0.0f;
+    mCorrectType = 0;
+    mEnvMapPowerScale = 1.0f;
+    mUseSkyColor = false;
+    mUseShadowColor = false;
+    mUseMixColor = false;
+    mUsePointLightSupplement = true;
 }
 
 __attribute__((weak)) void cZoneListenerEffectColor::notified(const nZone::cLayoutElement& e) {
@@ -88,16 +102,15 @@ inline cZoneListenerEffectColor::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, si
 
 cZoneListenerEffectColor::MyDTI cZoneListenerEffectColor::DTI("cZoneListenerEffectColor", &::cZoneListenerEffect::DTI, 112ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cZoneListenerEffectColor::MyDTI::newInstance() const {
-    DDON_STUB("cZoneListenerEffectColor::MyDTI::newInstance")
-    return nullptr;
+MtObject* cZoneListenerEffectColor::MyDTI::newInstance() const {
+    return new (16u) cZoneListenerEffectColor;
 }
 
 const MtDTI& cZoneListenerEffectEFL::getDTI() const {
     return cZoneListenerEffectEFL::DTI;
 }
 
-__attribute__((noinline)) cZoneListenerEffectEFL::cZoneListenerEffectEFL() {
+cZoneListenerEffectEFL::cZoneListenerEffectEFL() {
     mpElement = nullptr;
     mCheckPos = MtVector3::Zero;
     for (u32 i = 0; i < 32; ++i) {
@@ -106,7 +119,6 @@ __attribute__((noinline)) cZoneListenerEffectEFL::cZoneListenerEffectEFL() {
 }
 
 cZoneListenerEffectEFL::~cZoneListenerEffectEFL() {
-    // Approximate from the ELF
     for (u32 i = 0; i != 32; i = i + 1u) {
         if (mpResourceSet[i] != nullptr) {
             delete mpResourceSet[i];
@@ -115,9 +127,44 @@ cZoneListenerEffectEFL::~cZoneListenerEffectEFL() {
     }
 }
 
-__attribute__((weak)) void cZoneListenerEffectEFL::notified(const nZone::cLayoutElement& e) {
-    DDON_STUB("cZoneListenerEffectEFL::notified")
-    /* stub */
+void cZoneListenerEffectEFL::notified(const nZone::cLayoutElement& e) {
+    cZCEFLControl* pContents = nullptr;
+    for (u32 i = 0; i < e.getContentsNum(); i++) {
+        pContents = nullptr;
+        if (i < e.getContentsNum()) {
+            const nZone::cContentsPool::cContentsList* pArray = e.getContentsList();
+            if (pArray != nullptr) {
+                cZoneContents* t0 = static_cast<cZoneContents*>(pArray->mZoneContentsArray.MtArray::operator[](i));
+                if (t0 != nullptr && t0->getDTI().getID() == cZCEFLControl::DTI.getID()) {
+                    pContents = static_cast<cZCEFLControl*>(t0);
+                }
+            }
+        }
+        if (pContents != nullptr) {
+            break;
+        }
+    }
+    if (pContents == nullptr) {
+        return;
+    }
+    mpElement = &e;
+    u32 listNum = pContents->getResourceSetNum();
+    for (u32 j = 0; j < listNum; j++) {
+        if (mpResourceSet[j] != nullptr) {
+            delete mpResourceSet[j];
+            mpResourceSet[j] = nullptr;
+        }
+        cZCEFLControl::cResourceSet* p_res_set = static_cast<cZCEFLControl::cResourceSet*>(pContents->mSetList.MtArray::operator[](j));
+        if (p_res_set != nullptr) {
+            cZCEFLControl::cResourceSet* pResourceSet = new (16) cZCEFLControl::cResourceSet();
+            if (pResourceSet != nullptr) {
+                pResourceSet->mResourceType = p_res_set->mResourceType;
+                pResourceSet->mIndexNo = p_res_set->mIndexNo;
+                pResourceSet->mElementNo = p_res_set->mElementNo;
+            }
+            mpResourceSet[j] = pResourceSet;
+        }
+    }
 }
 
 MtVector3 cZoneListenerEffectEFL::myPos() {
@@ -125,7 +172,6 @@ MtVector3 cZoneListenerEffectEFL::myPos() {
 }
 
 void cZoneListenerEffectEFL::resetParam() {
-    // Approximate from the ELF
     mpElement = nullptr;
     mCheckPos.x = MtVector3::Zero.x;
     mCheckPos.y = MtVector3::Zero.y;
@@ -155,8 +201,7 @@ inline cZoneListenerEffectEFL::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size
 
 cZoneListenerEffectEFL::MyDTI cZoneListenerEffectEFL::DTI("cZoneListenerEffectEFL", &::cZoneListener::DTI, 336ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cZoneListenerEffectEFL::MyDTI::newInstance() const {
-    DDON_STUB("cZoneListenerEffectEFL::MyDTI::newInstance")
-    return nullptr;
+MtObject* cZoneListenerEffectEFL::MyDTI::newInstance() const {
+    return new (16u) cZoneListenerEffectEFL;
 }
 

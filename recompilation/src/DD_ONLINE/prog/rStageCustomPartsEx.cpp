@@ -34,7 +34,7 @@ MT_CTSTR rStageCustomPartsEx::getExt() const {
     return "scpx";
 }
 
-__attribute__((weak)) void rStageCustomPartsEx::destruct() {
+void rStageCustomPartsEx::destruct() {
     InfoEx* pArrayInfoEx = static_cast<InfoEx*>(this->mpArrayInfo);
     for (u32 i = 0; i < this->mArrayInfoNum; i++) {
         InfoEx* p = &pArrayInfoEx[i];
@@ -82,7 +82,7 @@ __attribute__((weak)) void rStageCustomPartsEx::destruct() {
     this->mArrayPatternNum = 0;
 }
 
-__attribute__((weak)) bool rStageCustomPartsEx::load(MtStream& in) {
+bool rStageCustomPartsEx::load(MtStream& in) {
     MtDataReader r(in, 0x1000);
     if (r.readU32() != 0x78706373) {
         return false;
@@ -168,74 +168,76 @@ __attribute__((weak)) bool rStageCustomPartsEx::load(MtStream& in) {
     return true;
 }
 
-__attribute__((weak)) bool rStageCustomPartsEx::save(MtStream& out) {
-        MtDataWriter w(out, 0x1000, 0x1000);
-        MtFloat3 t1;
-        w.writeU32(0x78706373);
-        w.writeU32(DATA_VERSION);
-        mParam.save(w);
-        w.writeU32(mArrayInfoNum);
-        InfoEx* pArrayInfoEx = (InfoEx*)mpArrayInfo;
-        for (u32 i = 0; i < mArrayInfoNum; ++i) {
-            InfoEx* pInfo = &pArrayInfoEx[i];
-            pInfo->Info::save(w);
-            nDDOIO::writeMtArray(w, pInfo->mAreaParamList);
-        }
-        w.writeU32(mArrayFilterNum);
-        FilterEx* pArrayFilterEx = (FilterEx*)mpArrayFilter;
-        for (u32 i = 0; i < mArrayFilterNum; ++i) {
-            FilterEx* pFilter = &pArrayFilterEx[i];
-            pFilter->Filter::save(w);
-        }
-        w.writeU32(mArrayColorFogNum);
-        for (u32 i = 0; i < mArrayColorFogNum; ++i) {
-            ColorFog* pColorFog = &mpArrayColorFog[i];
-            pColorFog->save(w);
-        }
-        w.writeU32(mArrayHemiSphLightNum);
-        for (u32 i = 0; i < mArrayHemiSphLightNum; ++i) {
-            HemiSphLight* pHemiSphLight = &mpArrayHemiSphLight[i];
-            t1.x = pHemiSphLight->mLightColor.x;
-            t1.y = pHemiSphLight->mLightColor.y;
-            t1.z = pHemiSphLight->mLightColor.z;
-            w.writeV3(t1);
-            t1.x = pHemiSphLight->mRevColor.x;
-            t1.y = pHemiSphLight->mRevColor.y;
-            t1.z = pHemiSphLight->mRevColor.z;
-            w.writeV3(t1);
-            t1.x = pHemiSphLight->mNightColor.x;
-            t1.y = pHemiSphLight->mNightColor.y;
-            t1.z = pHemiSphLight->mNightColor.z;
-            w.writeV3(t1);
-            t1.x = pHemiSphLight->mNightRevColor.x;
-            t1.y = pHemiSphLight->mNightRevColor.y;
-            t1.z = pHemiSphLight->mNightRevColor.z;
-            w.writeV3(t1);
-        }
-        w.writeU32(mArrayInfiLightNum);
-        for (u32 i = 0; i < mArrayInfiLightNum; ++i) {
-            InfiLight* pInfiLight = &mpArrayInfiLight[i];
-            t1.x = pInfiLight->mLightColor.x;
-            t1.y = pInfiLight->mLightColor.y;
-            t1.z = pInfiLight->mLightColor.z;
-            w.writeV3(t1);
-            t1.x = pInfiLight->mNightColor.x;
-            t1.y = pInfiLight->mNightColor.y;
-            t1.z = pInfiLight->mNightColor.z;
-            w.writeV3(t1);
-        }
-        w.writeU32(mArrayPatternNum);
-        for (u32 i = 0; i < mArrayPatternNum; ++i) {
-            Pattern* pPattern = &mpArrayPattern[i];
-            nDDOIO::writeData(w, pPattern->mColorFogNo);
-            nDDOIO::writeData(w, pPattern->mHemiSphLightNo);
-            nDDOIO::writeData(w, pPattern->mInfiLightNo);
-        }
-        return true;
+bool rStageCustomPartsEx::save(MtStream& out) {
+    MtDataWriter w(out, 0x1000, 0x1000);
+    MtFloat3 t1;
+    w.writeU32(0x78706373);
+    w.writeU32(DATA_VERSION);
+    mParam.save(w);
+    w.writeU32(mArrayInfoNum);
+    InfoEx* pArrayInfoEx = (InfoEx*)mpArrayInfo;
+    for (u32 i = 0; i < mArrayInfoNum; ++i) {
+        InfoEx* pInfo = &pArrayInfoEx[i];
+        pInfo->Info::save(w);
+        nDDOIO::writeMtArray(w, pInfo->mAreaParamList);
+    }
+    w.writeU32(mArrayFilterNum);
+    FilterEx* pArrayFilterEx = (FilterEx*)mpArrayFilter;
+    for (u32 i = 0; i < mArrayFilterNum; ++i) {
+        FilterEx* pFilter = &pArrayFilterEx[i];
+        pFilter->Filter::save(w);
+    }
+    w.writeU32(mArrayColorFogNum);
+    for (u32 i = 0; i < mArrayColorFogNum; ++i) {
+        ColorFog* pColorFog = &mpArrayColorFog[i];
+        pColorFog->save(w);
+    }
+    w.writeU32(mArrayHemiSphLightNum);
+    for (u32 i = 0; i < mArrayHemiSphLightNum; ++i) {
+        HemiSphLight* pHemiSphLight = &mpArrayHemiSphLight[i];
+        t1.x = pHemiSphLight->mLightColor.x;
+        t1.y = pHemiSphLight->mLightColor.y;
+        t1.z = pHemiSphLight->mLightColor.z;
+        w.writeV3(t1);
+        t1.x = pHemiSphLight->mRevColor.x;
+        t1.y = pHemiSphLight->mRevColor.y;
+        t1.z = pHemiSphLight->mRevColor.z;
+        w.writeV3(t1);
+        t1.x = pHemiSphLight->mNightColor.x;
+        t1.y = pHemiSphLight->mNightColor.y;
+        t1.z = pHemiSphLight->mNightColor.z;
+        w.writeV3(t1);
+        t1.x = pHemiSphLight->mNightRevColor.x;
+        t1.y = pHemiSphLight->mNightRevColor.y;
+        t1.z = pHemiSphLight->mNightRevColor.z;
+        w.writeV3(t1);
+    }
+    w.writeU32(mArrayInfiLightNum);
+    for (u32 i = 0; i < mArrayInfiLightNum; ++i) {
+        InfiLight* pInfiLight = &mpArrayInfiLight[i];
+        t1.x = pInfiLight->mLightColor.x;
+        t1.y = pInfiLight->mLightColor.y;
+        t1.z = pInfiLight->mLightColor.z;
+        w.writeV3(t1);
+        t1.x = pInfiLight->mNightColor.x;
+        t1.y = pInfiLight->mNightColor.y;
+        t1.z = pInfiLight->mNightColor.z;
+        w.writeV3(t1);
+    }
+    w.writeU32(mArrayPatternNum);
+    for (u32 i = 0; i < mArrayPatternNum; ++i) {
+        Pattern* pPattern = &mpArrayPattern[i];
+        nDDOIO::writeData(w, pPattern->mColorFogNo);
+        nDDOIO::writeData(w, pPattern->mHemiSphLightNo);
+        nDDOIO::writeData(w, pPattern->mInfiLightNo);
+    }
+    return true;
 }
 
-__attribute__((weak)) rStageCustomParts::Info* rStageCustomPartsEx::getInfo(u32 index) const {
-    DDON_STUB("rStageCustomPartsEx::getInfo")
+rStageCustomParts::Info* rStageCustomPartsEx::getInfo(u32 index) const {
+    if (getInfoNum() > index) {
+        return &static_cast<rStageCustomPartsEx::InfoEx*>(mpArrayInfo)[index];
+    }
     return nullptr;
 }
 
@@ -243,9 +245,13 @@ u32 rStageCustomPartsEx::getInfoNum() const {
     return mArrayInfoNum;
 }
 
-__attribute__((weak)) rStageCustomParts::Filter* rStageCustomPartsEx::getFilter(u32 index) const {
-    DDON_STUB("rStageCustomPartsEx::getFilter")
-    return nullptr;
+rStageCustomParts::Filter* rStageCustomPartsEx::getFilter(u32 index) const {
+    if (index < getFilterNum()) {
+        FilterEx* pArray = static_cast<FilterEx*>(mpArrayFilter);
+        return &pArray[index];
+    } else {
+        return nullptr;
+    }
 }
 
 u32 rStageCustomPartsEx::getFilterNum() const {
@@ -301,7 +307,6 @@ u32 rStageCustomPartsEx::getInfiLightNum() const {
 }
 
 rStageCustomParts::Info* rStageCustomPartsEx::searchInfo(u32 areaNo) const {
-    // Approximate from the ELF
     if (getInfoNum() != 0) {
         for (unsigned int i0_3 = 0;;) {
             if (getInfo(i0_3)->mAreaNo == areaNo) {
@@ -318,10 +323,6 @@ rStageCustomParts::Info* rStageCustomPartsEx::searchInfo(u32 areaNo) const {
     return nullptr;
 }
 
-inline rStageCustomPartsEx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rStageCustomPartsEx::MyDTI rStageCustomPartsEx::DTI("rStageCustomPartsEx", &::rStageCustomParts::DTI, 224ul, 0u, 0u);
-
 MtObject* rStageCustomPartsEx::MyDTI::newInstance() const {
     return new (16u) rStageCustomPartsEx;
 }
@@ -336,10 +337,6 @@ void rStageCustomPartsEx::Pattern::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mInfiLightNo", &mInfiLightNo, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mComment", &mComment, 0u, 0u);
 }
-
-inline rStageCustomPartsEx::Pattern::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rStageCustomPartsEx::Pattern::MyDTI rStageCustomPartsEx::Pattern::DTI("rStageCustomPartsEx::Pattern", &::MtObject::DTI, 32ul, 0u, 0u);
 
 MtObject* rStageCustomPartsEx::Pattern::MyDTI::newInstance() const {
     return new (16u) rStageCustomPartsEx::Pattern;
@@ -377,7 +374,7 @@ bool rStageCustomPartsEx::ColorFog::load(MtDataReader& r) {
     return true;
 }
 
-__attribute__((weak)) bool rStageCustomPartsEx::ColorFog::save(MtDataWriter& w) {
+bool rStageCustomPartsEx::ColorFog::save(MtDataWriter& w) {
     nDDOIO::writeData(w, mBase.mHeightStart);
     nDDOIO::writeData(w, mBase.mHeightEnd);
     nDDOIO::writeData(w, mBase.mHeightDensity);
@@ -442,13 +439,8 @@ void rStageCustomPartsEx::ColorFog::clear() {
     mComment.value = nullptr;
 }
 
-inline rStageCustomPartsEx::ColorFog::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rStageCustomPartsEx::ColorFog::MyDTI rStageCustomPartsEx::ColorFog::DTI("rStageCustomPartsEx::ColorFog", &::MtObject::DTI, 256ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* rStageCustomPartsEx::ColorFog::MyDTI::newInstance() const {
-    DDON_STUB("rStageCustomPartsEx::ColorFog::MyDTI::newInstance")
-    return nullptr;
+MtObject* rStageCustomPartsEx::ColorFog::MyDTI::newInstance() const {
+    return new (16u) ColorFog;
 }
 
 const MtDTI& rStageCustomPartsEx::HemiSphLight::getDTI() const {
@@ -462,10 +454,6 @@ void rStageCustomPartsEx::HemiSphLight::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mNightRevColor", &mNightRevColor, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mComment", &mComment, 0u, 0u);
 }
-
-inline rStageCustomPartsEx::HemiSphLight::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rStageCustomPartsEx::HemiSphLight::MyDTI rStageCustomPartsEx::HemiSphLight::DTI("rStageCustomPartsEx::HemiSphLight", &::MtObject::DTI, 96ul, 0u, 0u);
 
 MtObject* rStageCustomPartsEx::HemiSphLight::MyDTI::newInstance() const {
     // Approximate from the ELF
@@ -482,10 +470,6 @@ void rStageCustomPartsEx::InfiLight::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mComment", &mComment, 0u, 0u);
 }
 
-inline rStageCustomPartsEx::InfiLight::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rStageCustomPartsEx::InfiLight::MyDTI rStageCustomPartsEx::InfiLight::DTI("rStageCustomPartsEx::InfiLight", &::MtObject::DTI, 64ul, 0u, 0u);
-
 MtObject* rStageCustomPartsEx::InfiLight::MyDTI::newInstance() const {
     // Approximate from the ELF
     return new (16u) rStageCustomPartsEx::InfiLight;
@@ -495,7 +479,7 @@ const MtDTI& rStageCustomPartsEx::AreaParam::getDTI() const {
     return rStageCustomPartsEx::AreaParam::DTI;
 }
 
-__attribute__((noinline)) rStageCustomPartsEx::AreaParam::~AreaParam() {
+rStageCustomPartsEx::AreaParam::~AreaParam() {
     clear();
 }
 
@@ -506,10 +490,6 @@ void rStageCustomPartsEx::AreaParam::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mAreaHitShapeList", static_cast<MtObject*>(&mAreaHitShapeList), 0u, 0u);
 }
 
-inline rStageCustomPartsEx::AreaParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rStageCustomPartsEx::AreaParam::MyDTI rStageCustomPartsEx::AreaParam::DTI("rStageCustomPartsEx::AreaParam", &::MtObject::DTI, 64ul, 0u, 0u);
-
 MtObject* rStageCustomPartsEx::AreaParam::MyDTI::newInstance() const {
     return new (16u) rStageCustomPartsEx::AreaParam;
 }
@@ -518,7 +498,7 @@ const MtDTI& rStageCustomPartsEx::InfoEx::getDTI() const {
     return rStageCustomPartsEx::InfoEx::DTI;
 }
 
-__attribute__((noinline)) rStageCustomPartsEx::InfoEx::~InfoEx() {
+rStageCustomPartsEx::InfoEx::~InfoEx() {
     clear();
 }
 
@@ -528,14 +508,25 @@ void rStageCustomPartsEx::InfoEx::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mAreaParamList", static_cast<MtObject*>(&mAreaParamList), 0u, 0u);
 }
 
-__attribute__((weak)) rStageCustomPartsEx::AreaParam* rStageCustomPartsEx::InfoEx::getAreaParam(const MtVector3& pos, s32 filterNo) {
-    DDON_STUB("rStageCustomPartsEx::InfoEx::getAreaParam")
+rStageCustomPartsEx::AreaParam* rStageCustomPartsEx::InfoEx::getAreaParam(const MtVector3& pos, s32 filterNo) {
+    for (u32 i = 0; i < mAreaParamList.length(); i++) {
+        AreaParam* ap = mAreaParamList[i];
+        if (ap != nullptr && !ap->mUseAllFilter && ap->mFilterNo == filterNo) {
+            if (ap->hitCheck(pos)) {
+                return ap;
+            }
+        }
+    }
+    for (u32 i = 0; i < mAreaParamList.length(); i++) {
+        AreaParam* ap = mAreaParamList[i];
+        if (ap != nullptr && ap->mUseAllFilter) {
+            if (ap->hitCheck(pos)) {
+                return ap;
+            }
+        }
+    }
     return nullptr;
 }
-
-inline rStageCustomPartsEx::InfoEx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rStageCustomPartsEx::InfoEx::MyDTI rStageCustomPartsEx::InfoEx::DTI("rStageCustomPartsEx::InfoEx", &::rStageCustomParts::Info::DTI, 872ul, 0u, 0u);
 
 MtObject* rStageCustomPartsEx::InfoEx::MyDTI::newInstance() const {
     return new (16u) rStageCustomPartsEx::InfoEx;
@@ -551,13 +542,41 @@ void rStageCustomPartsEx::FilterEx::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mComment", &mComment, 0u, 0u);
 }
 
+MtObject* rStageCustomPartsEx::FilterEx::MyDTI::newInstance() const {
+    return new (16u) rStageCustomPartsEx::FilterEx;
+}
+
+inline rStageCustomPartsEx::AreaParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rStageCustomPartsEx::AreaParam::MyDTI rStageCustomPartsEx::AreaParam::DTI("rStageCustomPartsEx::AreaParam", &::MtObject::DTI, 64ul, 0u, 0u);
+
+inline rStageCustomPartsEx::InfoEx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rStageCustomPartsEx::InfoEx::MyDTI rStageCustomPartsEx::InfoEx::DTI("rStageCustomPartsEx::InfoEx", &::rStageCustomParts::Info::DTI, 872ul, 0u, 0u);
+
 inline rStageCustomPartsEx::FilterEx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 rStageCustomPartsEx::FilterEx::MyDTI rStageCustomPartsEx::FilterEx::DTI("rStageCustomPartsEx::FilterEx", &::rStageCustomParts::Filter::DTI, 88ul, 0u, 0u);
 
-MtObject* rStageCustomPartsEx::FilterEx::MyDTI::newInstance() const {
-    return new (16u) rStageCustomPartsEx::FilterEx;
-}
+inline rStageCustomPartsEx::ColorFog::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rStageCustomPartsEx::ColorFog::MyDTI rStageCustomPartsEx::ColorFog::DTI("rStageCustomPartsEx::ColorFog", &::MtObject::DTI, 256ul, 0u, 0u);
+
+inline rStageCustomPartsEx::HemiSphLight::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rStageCustomPartsEx::HemiSphLight::MyDTI rStageCustomPartsEx::HemiSphLight::DTI("rStageCustomPartsEx::HemiSphLight", &::MtObject::DTI, 96ul, 0u, 0u);
+
+inline rStageCustomPartsEx::InfiLight::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rStageCustomPartsEx::InfiLight::MyDTI rStageCustomPartsEx::InfiLight::DTI("rStageCustomPartsEx::InfiLight", &::MtObject::DTI, 64ul, 0u, 0u);
+
+inline rStageCustomPartsEx::Pattern::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rStageCustomPartsEx::Pattern::MyDTI rStageCustomPartsEx::Pattern::DTI("rStageCustomPartsEx::Pattern", &::MtObject::DTI, 32ul, 0u, 0u);
+
+inline rStageCustomPartsEx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rStageCustomPartsEx::MyDTI rStageCustomPartsEx::DTI("rStageCustomPartsEx", &::rStageCustomParts::DTI, 224ul, 0u, 0u);
 
 template MtTypedArray<rStageCustomPartsEx::AreaParam>::~MtTypedArray();
 

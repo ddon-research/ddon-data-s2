@@ -142,6 +142,21 @@ inline uShlJob10CS07::uShlJob10CS07() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline f32 uShlJob10CS07::getExtendTimer() {
+    const cShlParamJob10CS07* pParam = getShlParam();
+    if (pParam == nullptr) {
+        return 0.0f;
+    }
+    if (mSkillLv == 0 || mSkillLv > 10) {
+        return 0.0f;
+    }
+    return pParam->mAddTime[mSkillLv - 1];
+}
+
+inline const cShlParamJob10CS07* uShlJob10CS07::getShlParam() const {
+    return static_cast<const cShlParamJob10CS07*>(getShlParamBase());
+}
+
 inline void* cShlParamJob10CS07::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cShlParamJob10CS07::DTI)->memAlloc(sz, align, ::cShlParamJob10CS07::DTI.::MtDTI::getID());
 }

@@ -3758,6 +3758,17 @@ inline void* cPrioThkIO::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline void cPrioThkIO::clearResultExec() {
+    this->mResultFollowType = 0;
+    this->mResultFollowOfsPos.x = this->mBaseFollowAreaOfsPos.x;
+    this->mResultFollowOfsPos.y = this->mBaseFollowAreaOfsPos.y;
+    this->mResultFollowOfsPos.z = this->mBaseFollowAreaOfsPos.z;
+    this->mResultFollowOfsPos.pad_ = 0.0f;
+    this->mResultFollowAngle = this->mBaseFollowAreaAngle;
+    this->mResultFollowAreaEnable = this->mBaseFollowAreaEnable;
+    this->mResultFollowAreaTarget = this->mBaseFollowAreaTarget;
+}
+
 inline void* rPriorityThink::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -3765,14 +3776,66 @@ inline void* rPriorityThink::operator new(size_t sz, void* p_addr) {
 inline rPriorityThink::rPriorityThink() {
 }
 
+inline rPriorityThink::~rPriorityThink() {
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "uCharacter.h"
+
+inline void cPrioThkCmd::createFollowAreaTargetDefalt(cPrioThkIO& io, uDDOModel& owner) {
+    io.mResultFollowAreaTarget = io.mResultFollowAreaEnable;
+    if (io.mResultFollowAreaEnable.mMaxXZ < 300.0f) {
+        io.mResultFollowAreaTarget.mMaxXZ -= 50.0f;
+    } else if (io.mResultFollowAreaEnable.mMaxXZ < 600.0f) {
+        io.mResultFollowAreaTarget.mMaxXZ -= 100.0f;
+    } else {
+        io.mResultFollowAreaTarget.mMaxXZ -= 200.0f;
+    }
+    io.mResultFollowAreaTarget.mMaxY -= 50.0f;
+    io.mResultFollowAreaTarget.mMinY += 50.0f;
+}
+
+inline void cPrioThkCmd::findActInterfaceFromGroupEnable(MtTypedArray<cPawnAIAction>* pDst, cPrioThkIO& io, uDDOModel& owner, const cAIPawnActionGroupFlag& group) {
+    if (owner.isCharacter()) {
+        uCharacter* p_owner_chr = static_cast<uCharacter*>(&owner);
+        cPawnAIAction::findActInterfaceFromGroup(pDst, p_owner_chr, io.mAIActions, group);
+    }
+}
+
+inline cPawnAIAction* cPrioThkCmd::findActInterfaceFromIDEnable(cPrioThkIO& io, uDDOModel& owner, u32 id) {
+    cPawnAIAction* pAct = cPawnAIAction::findActInterfaceFromID(io.mAIActions, id);
+    if (pAct != nullptr && owner.isCharacter() && pAct->isEffectiveActInter(static_cast<uCharacter&>(owner))) {
+        return pAct;
+    }
+    return nullptr;
+}
+
+inline uCharacter* cPrioThkCmd::getGeneralPointOwnerCharacter(cGeneralPoint* pGp) {
+    if (pGp == nullptr) {
+        return nullptr;
+    }
+    MtObject* p_owner = pGp->mpOwner;
+    if (p_owner == nullptr) {
+        return nullptr;
+    }
+    if (!p_owner->isKindOf(uCharacter::DTI)) {
+        return nullptr;
+    }
+    uCharacter* p_ret = static_cast<uCharacter*>(p_owner);
+    return p_ret;
+}
 
 inline cPrioThkCmd::cTmpResult::cTmpResult() {
     this->mRate = 100;
     this->mpPawnAct = nullptr;
     this->mpTarget = nullptr;
+}
+
+inline MtAllocator* cPrioThkCmd::cTmpResult::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::cPrioThkCmd::cTmpResult::DTI);
 }
 
 inline void* cPrioThkCmd::cTmpResult::operator new(size_t sz, u32 align) {
@@ -3886,6 +3949,11 @@ inline void* cPrioThkCode::operator new(size_t sz, u32 align) {
 
 inline void* cPrioThkCode::operator new[](size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cPrioThkCode::DTI)->memAlloc(sz, align, ::cPrioThkCode::DTI.::MtDTI::getID());
+}
+
+inline void cPrioThkIO::clearResultAll() {
+    clearResultCode();
+    clearResultExec();
 }
 
 inline void* cPrioThkCmd::operator new(size_t sz, u32 align) {

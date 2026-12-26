@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cMainQuestManager.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -13,7 +14,10 @@
 #include "cQuestSvRequestManager.h"
 #include "cQuestSyncDataManager.h"
 #include "cQuestTask.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nQuest.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/sNetwork.h"
 #include "sNetworkExt.h"
 #include "sQuestManagerExt.h"
@@ -35,7 +39,6 @@ u32 cMainQuestManager::getQuestManagerType() const {
 }
 
 void cMainQuestManager::move() {
-    // Approximate from the ELF
     if (mQuestTask.mLength != 0) {
         unsigned int i0_8 = 0;
         u32 v0_10 = mQuestTask.mLength;
@@ -68,24 +71,64 @@ void cMainQuestManager::move() {
     }
 }
 
-__attribute__((weak)) void cMainQuestManager::getQuestList() {
-    DDON_STUB("cMainQuestManager::getQuestList")
-    /* stub */
+void cMainQuestManager::getQuestList() {
+    this->cQuestManagerBase::getQuestList();
+    cQuestSvRequest* pReq = cQuestSvRequestManager::pushRequest(cQuestSvReqGetMainQuestList::DTI);
+    if (pReq == nullptr) {
+        return;
+    }
+    pReq->setFromClass(static_cast<MtObject*>(this)).setCallbackFunc(static_cast<cQuestSvRequest::PCallbackFunc>(&::cMainQuestManager::callbackGetQuestList));
 }
 
-__attribute__((weak)) void cMainQuestManager::registQuestList() {
-    DDON_STUB("cMainQuestManager::registQuestList")
-    /* stub */
+void cMainQuestManager::registQuestList() {
+    registTask(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getMainQuestListRef());
+    const u32 questNum = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getMainQuestListRef().length();
+    for (u32 i = 0; i < questNum; i++) {
+        CMainQuestList* pMainQuest = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getMainQuestListRef()[i];
+        cQuestTask* pTask = getQuestTask(nQuest::QUEST_ID(pMainQuest->m_Param.m_unQuestId));
+        if (pTask == nullptr) {
+            continue;
+        }
+        if (!pTask->isMyMainQuest()) {
+            pTask->myMainQuest();
+        }
+    }
+    static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getMainQuestListRef().deleteAll(true);
 }
 
-__attribute__((weak)) void cMainQuestManager::callbackClear(nQuest::SCHEDULE_ID scheduleId, bool isParty) {
-    DDON_STUB("cMainQuestManager::callbackClear")
-    /* stub */
+void cMainQuestManager::callbackClear(nQuest::SCHEDULE_ID scheduleId, bool isParty) {
+    if (getQuestTask(scheduleId) != nullptr && !isParty) {
+        cQuestSvRequest* pReq = cQuestSvRequestManager::pushRequest(cQuestSvReqGetMainQuestList::DTI);
+        if (pReq != nullptr) {
+            pReq->setFromClass(this).setCallbackFunc(static_cast<cQuestSvRequest::PCallbackFunc>(&cMainQuestManager::callbackGetQuestList));
+        }
+        sQuestManagerExt::getInstance()->requestGetQuestCompleteList(nQuest::SV_QUEST_TYPE_MAIN);
+    }
+    cQuestManagerBase::callbackClear(scheduleId, isParty);
 }
 
-__attribute__((weak)) void cMainQuestManager::registTask(const MainQuestListVec& list) {
-    DDON_STUB("cMainQuestManager::registTask")
-    /* stub */
+void cMainQuestManager::registTask(const MainQuestListVec& list) {
+    const u32 taskNum = list.length();
+    for (u32 i = 0; i < taskNum; i++) {
+        CMainQuestList* pOrder = list[i];
+        cQuestTask* pTask = nullptr;
+        bool result = cQuestManagerBase::registTask(pOrder->m_Param, pOrder->m_Param.m_QuestProcessStateList, &pTask);
+        if (!result) {
+            pTask = getQuestTask(nQuest::QUEST_ID(pOrder->m_Param.m_unQuestId));
+            if (pTask == nullptr || !pTask->isHelper()) {
+                continue;
+            }
+            pTask->setTaskParam(pOrder->m_Param, pOrder->m_Param.m_QuestProcessStateList);
+        }
+        if (pTask == nullptr) {
+            continue;
+        }
+        pTask->myMainQuest();
+        if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isLeader()) {
+            pTask->setLeaderQuest(true);
+        }
+    }
+    sQuestManagerExt::getInstance()->reqSendLeaderQuestOrderConditionInfo();
 }
 
 void cMainQuestManager::registTask(const MainQuestOrderListVec& list) {
@@ -110,7 +153,7 @@ void cMainQuestManager::registTask(const MainQuestOrderListVec& list) {
     }
 }
 
-__attribute__((weak)) void cMainQuestManager::registHelperTask(const CMainQuestList& param, cQuestTask* * ppTask) {
+void cMainQuestManager::registHelperTask(const CMainQuestList& param, cQuestTask* * ppTask) {
     cQuestTask* pTask = getQuestTask(nQuest::SCHEDULE_ID(param.m_Param.m_unQuestScheduleId));
     if (pTask != nullptr && !pTask->isDelete() && !pTask->isReqCancel()) {
         return;
@@ -131,7 +174,6 @@ __attribute__((weak)) void cMainQuestManager::registHelperTask(const CMainQuestL
 }
 
 void cMainQuestManager::callbackChangeLeader() {
-    // Approximate from the ELF
     u32 taskNum = mQuestTask.mLength;
     if (taskNum != 0) {
         for (unsigned int i0_3 = 0;;) {
@@ -158,7 +200,6 @@ void cMainQuestManager::callbackChangeLeader() {
 }
 
 void cMainQuestManager::setLeaderQuest() {
-    // Approximate from the ELF
     u32 taskNum = mQuestTask.mLength;
     if (taskNum != 0) {
         for (unsigned int i0_3 = 0;;) {

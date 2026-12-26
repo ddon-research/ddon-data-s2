@@ -27,7 +27,7 @@ const MtDTI& rStageJoint::getDTI() const {
     return rStageJoint::DTI;
 }
 
-__attribute__((noinline)) rStageJoint::~rStageJoint() {
+rStageJoint::~rStageJoint() {
     destruct();
 }
 
@@ -35,7 +35,7 @@ MT_CTSTR rStageJoint::getExt() const {
     return "sja";
 }
 
-__attribute__((weak)) bool rStageJoint::load(MtStream& in) {
+bool rStageJoint::load(MtStream& in) {
     MtDataReader r(in, MtDataReader::DEFAULT_BUFFERSIZE);
     if (r.readU32() != 0x616a73u) {
         return false;
@@ -72,11 +72,7 @@ u32 rStageJoint::getInfoNum() const {
     return mArrayInfoNum;
 }
 
-inline rStageJoint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rStageJoint::MyDTI rStageJoint::DTI("rStageJoint", &::cResource::DTI, 1064ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* rStageJoint::MyDTI::newInstance() const {
+MtObject* rStageJoint::MyDTI::newInstance() const {
     return new (16u) rStageJoint();
 }
 
@@ -96,16 +92,24 @@ rStageJoint::Param::~Param() {
     mAreaNumZ = 0;
 }
 
-__attribute__((weak)) void rStageJoint::Param::createProperty(MtPropertyList& s) {
-    DDON_STUB("rStageJoint::Param::createProperty")
-    /* stub */
+void rStageJoint::Param::createProperty(MtPropertyList& s) {
+    s << MtProperty(this, "mStartX", &mStartX, 0, 0);
+    s << MtProperty(this, "mStartZ", &mStartZ, 0, 0);
+    s << MtProperty(this, "mDeltaX", &mDeltaX, 0, 0);
+    s << MtProperty(this, "mDeltaZ", &mDeltaZ, 0, 0);
+    s << MtProperty(this, MtProperty::TYPE_U32, "mAreaNumX", reinterpret_cast<MT_MFUNC>(&Param::getAreaNumX), reinterpret_cast<MT_MFUNC>(&Param::setAreaNumX), MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    s << MtProperty(this, MtProperty::TYPE_U32, "mAreaNumZ", reinterpret_cast<MT_MFUNC>(&Param::getAreaNumZ), reinterpret_cast<MT_MFUNC>(&Param::setAreaNumZ), MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    s << MtProperty(this, MtProperty::TYPE_S8, "mpArea",
+                    reinterpret_cast<MT_MFUNC>(static_cast<s8 (Param::*)(u32) const>(&Param::getAreaData)),
+                    reinterpret_cast<MT_MFUNC>(static_cast<void (Param::*)(s8, u32)>(&Param::setAreaData)), MtProperty::ATTR_DYNAMIC | MtProperty::ATTR_ARRAY,
+                    reinterpret_cast<MT_MFUNC>(&Param::getAreaNum), reinterpret_cast<MT_MFUNC>(&Param::setAreaNum));
 }
 
 MtUI* rStageJoint::Param::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-__attribute__((weak)) bool rStageJoint::Param::load(MtDataReader& r) {
+bool rStageJoint::Param::load(MtDataReader& r) {
     u32 oldNumZ = mAreaNumZ;
     nDDOIO::readData(r, mStartX);
     nDDOIO::readData(r, mStartZ);
@@ -140,7 +144,7 @@ __attribute__((weak)) bool rStageJoint::Param::load(MtDataReader& r) {
     return true;
 }
 
-__attribute__((weak)) void rStageJoint::Param::clear() {
+void rStageJoint::Param::clear() {
     mStartX = 0.0f;
     mStartZ = 0.0f;
     mDeltaX = 100.0f;
@@ -165,28 +169,78 @@ __attribute__((weak)) void rStageJoint::Param::clear() {
     }
 }
 
-__attribute__((weak)) void rStageJoint::Param::setAreaNumX(u32 numX) {
-    DDON_STUB("rStageJoint::Param::setAreaNumX")
-    /* stub */
+void rStageJoint::Param::setAreaNumX(u32 numX) {
+    if (mAreaNumX == numX) {
+        return;
+    }
+    s8** oldArea = mpArea;
+    if (numX != 0) {
+        mpArea = static_cast<s8**>(getAllocator()->memAlloc(sizeof(s8*) * mAreaNumZ, 16));
+        for (u32 i = 0; i < mAreaNumZ; i++) {
+            mpArea[i] = static_cast<s8*>(getAllocator()->memAlloc(numX, 16));
+            memset(mpArea[i], 0xff, numX);
+        }
+        for (u32 i = 0; i < mAreaNumZ; i++) {
+            for (u32 j = 0; j < mAreaNumX && j < numX; j++) {
+                mpArea[i][j] = oldArea[i][j];
+            }
+        }
+    }
+    if (oldArea != nullptr) {
+        for (u32 i = 0; i < mAreaNumZ; i++) {
+            getAllocator()->memFree(oldArea[i]);
+        }
+        getAllocator()->memFree(oldArea);
+    }
+    mAreaNumX = numX;
 }
 
 static auto ddon_emit_0x01ab3180 __attribute__((used)) = &rStageJoint::Param::getAreaNumX;
 
-__attribute__((weak)) void rStageJoint::Param::setAreaNumZ(u32 numZ) {
-    DDON_STUB("rStageJoint::Param::setAreaNumZ")
-    /* stub */
+void rStageJoint::Param::setAreaNumZ(u32 numZ) {
+    if (mAreaNumZ == numZ) {
+        return;
+    }
+    s8** oldArea = mpArea;
+    if (numZ != 0) {
+        mpArea = static_cast<s8**>(getAllocator()->memAlloc(sizeof(s8*) * numZ, 16));
+        for (u32 i = 0; i < numZ; i++) {
+            mpArea[i] = static_cast<s8*>(getAllocator()->memAlloc(mAreaNumX, 16));
+            memset(mpArea[i], 0xff, mAreaNumX);
+        }
+        for (u32 i = 0; i < mAreaNumZ && i < numZ; i++) {
+            for (u32 j = 0; j < mAreaNumX; j++) {
+                mpArea[i][j] = oldArea[i][j];
+            }
+        }
+    }
+    if (oldArea != nullptr) {
+        for (u32 i = 0; i < mAreaNumZ; i++) {
+            getAllocator()->memFree(oldArea[i]);
+        }
+        getAllocator()->memFree(oldArea);
+    }
+    mAreaNumZ = numZ;
 }
 
 static auto ddon_emit_0x01ab3190 __attribute__((used)) = &rStageJoint::Param::getAreaNumZ;
 
-__attribute__((weak)) void rStageJoint::Param::setAreaData(s8 val, u32 idx) {
-    DDON_STUB("rStageJoint::Param::setAreaData")
-    /* stub */
+void rStageJoint::Param::setAreaData(s8 val, u32 idx) {
+    if (mpArea == nullptr) {
+        return;
+    }
+    if ((idx / mAreaNumX) < mAreaNumZ) {
+        mpArea[idx / mAreaNumX][idx % mAreaNumX] = val;
+    }
 }
 
-__attribute__((weak)) s8 rStageJoint::Param::getAreaData(u32 idx) const {
-    DDON_STUB("rStageJoint::Param::getAreaData")
-    return {};
+s8 rStageJoint::Param::getAreaData(u32 idx) const {
+    if (mpArea != nullptr) {
+        if ((idx / mAreaNumX) < mAreaNumZ) {
+            return mpArea[idx / mAreaNumX][idx % mAreaNumX];
+        }
+    }
+    return -1;
 }
 
 s8 rStageJoint::Param::getAreaData(u32 z, u32 x) const {
@@ -200,18 +254,13 @@ s8 rStageJoint::Param::getAreaData(u32 z, u32 x) const {
     return -1;
 }
 
-__attribute__((weak)) void rStageJoint::Param::setAreaNum(u32) {
+void rStageJoint::Param::setAreaNum(u32) {
 }
 
 static auto ddon_emit_0x01ab31a0 __attribute__((used)) = &rStageJoint::Param::getAreaNum;
 
-inline rStageJoint::Param::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rStageJoint::Param::MyDTI rStageJoint::Param::DTI("rStageJoint::Param", &::MtObject::DTI, 40ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* rStageJoint::Param::MyDTI::newInstance() const {
-    DDON_STUB("rStageJoint::Param::MyDTI::newInstance")
-    return nullptr;
+MtObject* rStageJoint::Param::MyDTI::newInstance() const {
+    return new (16u) rStageJoint::Param;
 }
 
 const MtDTI& rStageJoint::Info::getDTI() const {
@@ -240,7 +289,7 @@ MtUI* rStageJoint::Info::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-__attribute__((weak)) bool rStageJoint::Info::load(MtDataReader& r) {
+bool rStageJoint::Info::load(MtDataReader& r) {
     nDDOIO::readData(r, mModel, sizeof(mModel));
     for (u32 i = 0; i < 3u; i++) {
         nDDOIO::readData(r, mScrSbc[i], sizeof(mScrSbc[i]));
@@ -281,29 +330,27 @@ void rStageJoint::Info::setModelName(const MtString& name) {
 static auto ddon_emit_0x01ab30f0 __attribute__((used)) = &rStageJoint::Info::getModelName;
 
 void rStageJoint::Info::setScrSbcName(const MtString& name, u32 idx) {
-    snprintf(reinterpret_cast<char*>(mScrSbc[idx]), 64ul, "%s", name.ptr());
+    snprintf(&mScrSbc[idx][0], 64ul, "%s", name.ptr());
 }
 
-__attribute__((weak)) MT_CTSTR rStageJoint::Info::getScrSbcName(u32 idx) const {
-    DDON_STUB("rStageJoint::Info::getScrSbcName")
-    return {};
+MT_CTSTR rStageJoint::Info::getScrSbcName(u32 idx) const {
+    return &mScrSbc[idx][0];
 }
 
-__attribute__((weak)) void rStageJoint::Info::setScrSbcNameNum(u32) {
+void rStageJoint::Info::setScrSbcNameNum(u32) {
 }
 
 static auto ddon_emit_0x01ab30b0 __attribute__((used)) = &rStageJoint::Info::getScrSbcNameNum;
 
 void rStageJoint::Info::setEffSbcName(const MtString& name, u32 idx) {
-    snprintf(reinterpret_cast<char*>(mEffSbc[idx]), 64ul, "%s", name.ptr());
+    snprintf(&mEffSbc[idx][0], 64ul, "%s", name.ptr());
 }
 
-__attribute__((weak)) MT_CTSTR rStageJoint::Info::getEffSbcName(u32 idx) const {
-    DDON_STUB("rStageJoint::Info::getEffSbcName")
-    return {};
+MT_CTSTR rStageJoint::Info::getEffSbcName(u32 idx) const {
+    return &mEffSbc[idx][0];
 }
 
-__attribute__((weak)) void rStageJoint::Info::setEffSbcNameNum(u32) {
+void rStageJoint::Info::setEffSbcNameNum(u32) {
 }
 
 static auto ddon_emit_0x01ab30d0 __attribute__((used)) = &rStageJoint::Info::getEffSbcNameNum;
@@ -405,12 +452,19 @@ bool rStageJoint::Info::hasInfo() const {
     return b1_0;
 }
 
+MtObject* rStageJoint::Info::MyDTI::newInstance() const {
+    return new (16u) rStageJoint::Info;
+}
+
 inline rStageJoint::Info::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 rStageJoint::Info::MyDTI rStageJoint::Info::DTI("rStageJoint::Info", &::MtObject::DTI, 896ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* rStageJoint::Info::MyDTI::newInstance() const {
-    DDON_STUB("rStageJoint::Info::MyDTI::newInstance")
-    return nullptr;
-}
+inline rStageJoint::Param::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rStageJoint::Param::MyDTI rStageJoint::Param::DTI("rStageJoint::Param", &::MtObject::DTI, 40ul, 0u, 0u);
+
+inline rStageJoint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rStageJoint::MyDTI rStageJoint::DTI("rStageJoint", &::cResource::DTI, 1064ul, 0u, 0u);
 

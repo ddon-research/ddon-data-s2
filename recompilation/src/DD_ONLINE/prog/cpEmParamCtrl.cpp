@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cpEmParamCtrl.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -16,6 +17,9 @@
 #include "cpHpDamageCtrl.h"
 #include "cpOcdCtrl.h"
 #include "../../generated/shared/nEnemy.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rCalcDamage.h"
 #include "rCharParamEnemy.h"
 #include "rEmLvUpParam.h"
@@ -45,13 +49,20 @@ cpEmParamCtrl::cpEmParamCtrl() {
 cpEmParamCtrl::~cpEmParamCtrl() {
 }
 
-__attribute__((weak)) void cpEmParamCtrl::setup() {
-    DDON_STUB("cpEmParamCtrl::setup")
-    /* stub */
+void cpEmParamCtrl::setup() {
+    this->cpComponent::setup();
+    if (mpOwner == nullptr) {
+        return;
+    }
+    if (mpOwner->isKindOf(uDDOModel::DTI)) {
+        uDDOModel* pModel = static_cast<uDDOModel*>(mpOwner);
+        if (pModel != nullptr) {
+            pModel->update.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpEmParamCtrl::update, "");
+        }
+    }
 }
 
 void cpEmParamCtrl::update() {
-    // Approximate from the ELF
     if (mpEnemy == nullptr) {
         return;
     }
@@ -99,7 +110,7 @@ __attribute__((weak)) void cpEmParamCtrl::calcSetStatus(cpEmParamCtrl::PARAM_TYP
     /* stub */
 }
 
-__attribute__((weak)) void cpEmParamCtrl::calcOcdEnduranceMax(u32 OcdUID, nEnemy::PARAM_RESET_TYPE resetType) {
+void cpEmParamCtrl::calcOcdEnduranceMax(u32 OcdUID, nEnemy::PARAM_RESET_TYPE resetType) {
     // workaround
     alignas(stTempInfoSet) unsigned char t1[sizeof(stTempInfoSet)] = {};
     stTempInfoSet& tempInfo = *reinterpret_cast<stTempInfoSet*>(t1);
@@ -141,9 +152,31 @@ __attribute__((weak)) void cpEmParamCtrl::calcHpMax(cpEmParamCtrl::stTempInfoSet
     /* stub */
 }
 
-__attribute__((weak)) void cpEmParamCtrl::calcShpMax(cpEmParamCtrl::stTempInfoSet& info, bool reset) {
-    DDON_STUB("cpEmParamCtrl::calcShpMax")
-    /* stub */
+void cpEmParamCtrl::calcShpMax(cpEmParamCtrl::stTempInfoSet& info, bool reset) {
+    rParentRegionStatusParam* pParam = mpEnemy->getHpDamageCtrlPtr()->getResParentRegion();
+    if (pParam == nullptr) {
+        return;
+    }
+    for (u32 i = 0; i < pParam->getDataNum(); i++) {
+        const cParentRegionStatusParam* pData = pParam->getData(i);
+        if (pData == nullptr) {
+            continue;
+        }
+        u32 regionNo = pData->mNo;
+        if (!mpEnemy->isUsedPRegion(regionNo)) {
+            continue;
+        }
+        f32 shPMax = pData->mShPMax * info.mpLvUpParam->mShP_Cor[0];
+        f32 adj = calcShrinkBlowAdj(TYPE_SHRINK, regionNo, info);
+        shPMax *= adj;
+        mpEnemy->getHpDamageCtrlPtr()->setShPMax(shPMax, regionNo);
+        if (reset) {
+            mpEnemy->getHpDamageCtrlPtr()->setShP(shPMax, regionNo);
+        }
+        if (mpEnemy->getHpDamageCtrlPtr()->getShP(regionNo) > shPMax) {
+            mpEnemy->getHpDamageCtrlPtr()->setShP(shPMax, regionNo);
+        }
+    }
 }
 
 __attribute__((weak)) void cpEmParamCtrl::calcBlpMax(cpEmParamCtrl::stTempInfoSet& info, bool reset) {
@@ -166,9 +199,45 @@ __attribute__((weak)) void cpEmParamCtrl::calcOcdEnduranceMax(u32 OcdUID, cpEmPa
     /* stub */
 }
 
-__attribute__((weak)) void cpEmParamCtrl::calcRageShrinkMax(cpEmParamCtrl::stTempInfoSet& info, bool reset) {
-    DDON_STUB("cpEmParamCtrl::calcRageShrinkMax")
-    /* stub */
+void cpEmParamCtrl::calcRageShrinkMax(cpEmParamCtrl::stTempInfoSet& info, bool reset) {
+    rParentRegionStatusParam* pParamRes = mpEnemy->getHpDamageCtrlPtr()->getResParentRegion();
+    if (pParamRes == nullptr) {
+        return;
+    }
+    const cParentRegionStatusParam* pData = nullptr;
+    for (u32 i = 0; i < pParamRes->getDataNum(); i++) {
+        const cParentRegionStatusParam* pTempData = pParamRes->getData(i);
+        if (pTempData == nullptr) {
+            continue;
+        }
+        u32 regionNo = pTempData->mNo;
+        if (!mpEnemy->isUsedPRegion(regionNo)) {
+            continue;
+        }
+        if (pTempData->mNo == 0) {
+            pData = pParamRes->getData(i);
+            break;
+        }
+    }
+    if (pData == nullptr) {
+        return;
+    }
+    cBlowShrinkInfo* pInfo = mpEnemy->getHpDamageCtrlPtr()->getRageShrinkInfo();
+    f32 shake = pData->mRageShrinkMax * info.mpLvUpParam->mBlP_Cor[0];
+    f32 adj = calcShrinkBlowAdj(TYPE_RAGE_SHRINK, 0, info);
+    shake *= adj;
+    pInfo->mEnduranceMax = shake;
+    if (reset) {
+        pInfo->mEndurance = shake;
+    } else {
+        cContextInterface& context = mpEnemy->getContextInterface();
+        pInfo->mEndurance = context.getRageShrinkEndurance();
+        if (pInfo->mEndurance < 0.0f) {
+            pInfo->mEndurance = pInfo->mEnduranceMax;
+        } else if (pInfo->mEndurance > pInfo->mEnduranceMax) {
+            pInfo->mEndurance = pInfo->mEnduranceMax;
+        }
+    }
 }
 
 inline cpEmParamCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

@@ -135,6 +135,9 @@ inline rIKCtrl::rIKCtrl() {
     this->mLLegType = 1;
 }
 
+inline rIKCtrl::~rIKCtrl() {
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"

@@ -30,10 +30,6 @@ u32 rOcdImmuneParamRes::getDataVersion() const {
     return 23;
 }
 
-inline rOcdImmuneParamRes::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rOcdImmuneParamRes::MyDTI rOcdImmuneParamRes::DTI("rOcdImmuneParamRes", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
 MtObject* rOcdImmuneParamRes::MyDTI::newInstance() const {
     return new (16u) rOcdImmuneParamRes;
 }
@@ -63,13 +59,17 @@ u32 rOcdStatusParamRes::getDataVersion() const {
     return 23;
 }
 
+MtObject* rOcdStatusParamRes::MyDTI::newInstance() const {
+    return new (16u) rOcdStatusParamRes;
+}
+
 inline rOcdStatusParamRes::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 rOcdStatusParamRes::MyDTI rOcdStatusParamRes::DTI("rOcdStatusParamRes", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
-MtObject* rOcdStatusParamRes::MyDTI::newInstance() const {
-    return new (16u) rOcdStatusParamRes;
-}
+inline rOcdImmuneParamRes::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rOcdImmuneParamRes::MyDTI rOcdImmuneParamRes::DTI("rOcdImmuneParamRes", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
 template cOcdImmuneParamRes* rTbl2<cOcdImmuneParamRes>::getData(unsigned int);
 
@@ -79,10 +79,8 @@ template bool rTbl2<cOcdImmuneParamRes>::load(MtStream&);
 
 template bool rTbl2<cOcdStatusParamRes>::load(MtStream&);
 
-// Approximate from the ELF
 template bool rTbl2<cOcdImmuneParamRes>::loadCore(MtDataReader&);
 
-// Approximate from the ELF
 template bool rTbl2<cOcdStatusParamRes>::loadCore(MtDataReader&);
 
 template const cOcdImmuneParamRes* rTbl2<cOcdImmuneParamRes>::getData(unsigned int) const;
@@ -93,9 +91,7 @@ template unsigned int rTbl2<cOcdImmuneParamRes>::getDataNum() const;
 
 template unsigned int rTbl2<cOcdStatusParamRes>::getDataNum() const;
 
-// Approximate from the ELF
 template rTbl2<cOcdImmuneParamRes>::~rTbl2();
 
-// Approximate from the ELF
 template rTbl2<cOcdStatusParamRes>::~rTbl2();
 

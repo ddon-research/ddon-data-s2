@@ -13,6 +13,7 @@ class MtAllocator;
 class MtCriticalSection;
 class MtDTI;
 namespace MtNet { namespace PS4Psn { class Context; } }
+namespace MtNet { namespace PS4Psn { class Socket; } }
 class MtNetAchievement;
 class MtNetContext;
 class MtNetCore;
@@ -269,6 +270,7 @@ public:
 class MtNetObject : public MtObject
 {
     friend class MtNet::PS4Psn::Context;
+    friend class MtNet::PS4Psn::Socket;
     friend class MtNetAchievement;
     friend class MtNetContext;
     friend class MtNetCore;
@@ -334,4 +336,26 @@ public:
 
 inline void* MtNetObject::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline void MtNetObject::lock() {
+    if (mIsThreadSafe) {
+        mCS.lock();
+        mLockCount++;
+    }
+}
+
+inline void MtNetObject::unlock() {
+    if (mIsThreadSafe) {
+        mLockCount--;
+        mCS.unlock();
+    }
+}
+
+inline MtNetObject::ScopedLock::ScopedLock(MtNetObject* objPtr) : mObjPtr(objPtr) {
+    mObjPtr->mCS.lock();
+}
+
+inline MtNetObject::ScopedLock::~ScopedLock() {
+    mObjPtr->mCS.unlock();
 }

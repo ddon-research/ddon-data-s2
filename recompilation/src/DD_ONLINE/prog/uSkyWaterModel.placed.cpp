@@ -11,7 +11,6 @@
 #endif
 
 uSkyWaterModel::uSkyWaterModel() {
-    // Approximate from the ELF
     mSunColor.pad_ = 0.0f;
     mAmbColor.pad_ = 0.0f;
     mDiffuseScale.pad_ = 0.0f;

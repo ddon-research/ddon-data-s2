@@ -23,6 +23,14 @@ via::AutoPerfCounter::AutoPerfCounter(MT_CTSTR mes) {
 via::AutoPerfCounter::~AutoPerfCounter() {
 }
 
+__attribute__((weak)) void via::MtThread_Request_requestThread::execute(void* pcontext) {
+    DDON_STUB("via::MtThread_Request_requestThread::execute")
+    /* stub */
+}
+
+via::Request::Request(u32 semaphore_init_count, u32 semaphore_max_count, MT_CTSTR semaphore_name) : mThreadHandle(nullptr), mSemaphore(semaphore_init_count, semaphore_max_count, semaphore_name), mCallback(), mInitializeEvent(), mFinalizeEvent(), mExit(false), mResume(false), mCount(0), mMutex(), mObject(nullptr), mRequest() {
+}
+
 __attribute__((noinline)) via::Request::~Request() {
     DDON_STUB("via::Request::~Request")
     /* stub */

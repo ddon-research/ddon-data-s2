@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "cZoneIndoor.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -10,6 +11,9 @@
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
 #include "../../generated/shared/nDDOMath.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "uSoundTrigger.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
@@ -51,9 +55,12 @@ void cIndoorSkyFogParam::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mEnd", &mEnd, 0u, 0u);
 }
 
-__attribute__((weak)) void cIndoorSkyFogParam::setupFromCopy(const cIndoorSkyFogParam* pData) {
-    DDON_STUB("cIndoorSkyFogParam::setupFromCopy")
-    /* stub */
+void cIndoorSkyFogParam::setupFromCopy(const cIndoorSkyFogParam* pData) {
+    mIntensity = pData->mIntensity;
+    mDensity = pData->mDensity;
+    mStart = pData->mStart;
+    mEnd = pData->mEnd;
+    mId = static_cast<u32>(reinterpret_cast<unsigned long>(pData));
 }
 
 void cIndoorSkyFogParam::setupFromLerp(cIndoorSkyFogParam* pStart, cIndoorSkyFogParam* pEnd, f32 rate) {
@@ -64,10 +71,6 @@ void cIndoorSkyFogParam::setupFromLerp(cIndoorSkyFogParam* pStart, cIndoorSkyFog
     mId = pStart->mId;
 }
 
-inline cIndoorSkyFogParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cIndoorSkyFogParam::MyDTI cIndoorSkyFogParam::DTI("cIndoorSkyFogParam", &::MtObject::DTI, 32ul, 0u, 0u);
-
 MtObject* cIndoorSkyFogParam::MyDTI::newInstance() const {
     return new (16u) cIndoorSkyFogParam;
 }
@@ -75,10 +78,6 @@ MtObject* cIndoorSkyFogParam::MyDTI::newInstance() const {
 const MtDTI& cZoneIndoorGrassOff::getDTI() const {
     return cZoneIndoorGrassOff::DTI;
 }
-
-inline cZoneIndoorGrassOff::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cZoneIndoorGrassOff::MyDTI cZoneIndoorGrassOff::DTI("cZoneIndoorGrassOff", &::nSoundTrigger::cCategory::DTI, 32ul, 0u, 0u);
 
 MtObject* cZoneIndoorGrassOff::MyDTI::newInstance() const {
     return new (16u) cZoneIndoorGrassOff;
@@ -88,7 +87,7 @@ const MtDTI& cZoneIndoorLight::getDTI() const {
     return cZoneIndoorLight::DTI;
 }
 
-__attribute__((noinline)) cZoneIndoorLight::~cZoneIndoorLight() {
+cZoneIndoorLight::~cZoneIndoorLight() {
     // Approximate from the ELF
     if (mDayFogParamArray.mLength != 0) {
         u32 v0_0 = mDayFogParamArray.mLength;
@@ -142,14 +141,12 @@ __attribute__((noinline)) cZoneIndoorLight::~cZoneIndoorLight() {
     mNightFogParamArray.mLength = 0;
 }
 
-__attribute__((weak)) const cIndoorSkyFogParam* cZoneIndoorLight::getDayFogParam(u32 WeatherId) {
-    DDON_STUB("cZoneIndoorLight::getDayFogParam")
-    return nullptr;
+const cIndoorSkyFogParam* cZoneIndoorLight::getDayFogParam(u32 WeatherId) {
+    return getFogParam(mDayFogParamArray, WeatherId);
 }
 
-__attribute__((weak)) const cIndoorSkyFogParam* cZoneIndoorLight::getNightFogParam(u32 WeatherId) {
-    DDON_STUB("cZoneIndoorLight::getNightFogParam")
-    return nullptr;
+const cIndoorSkyFogParam* cZoneIndoorLight::getNightFogParam(u32 WeatherId) {
+    return getFogParam(mNightFogParamArray, WeatherId);
 }
 
 void cZoneIndoorLight::createProperty(MtPropertyList& s) {
@@ -167,10 +164,6 @@ void cZoneIndoorLight::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mSkyColorFogUseFrame", &mSkyColorFogUseFrame, 0u, 0u);
 }
 
-inline cZoneIndoorLight::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cZoneIndoorLight::MyDTI cZoneIndoorLight::DTI("cZoneIndoorLight", &::nSoundTrigger::cCategory::DTI, 128ul, 0u, 0u);
-
 MtObject* cZoneIndoorLight::MyDTI::newInstance() const {
     // Approximate from the ELF
     return new (16u) cZoneIndoorLight;
@@ -180,10 +173,6 @@ const MtDTI& cZoneIndoorScrlEfcOff::getDTI() const {
     return cZoneIndoorScrlEfcOff::DTI;
 }
 
-inline cZoneIndoorScrlEfcOff::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cZoneIndoorScrlEfcOff::MyDTI cZoneIndoorScrlEfcOff::DTI("cZoneIndoorScrlEfcOff", &::nSoundTrigger::cCategory::DTI, 32ul, 0u, 0u);
-
 MtObject* cZoneIndoorScrlEfcOff::MyDTI::newInstance() const {
     return new (16u) cZoneIndoorScrlEfcOff;
 }
@@ -191,10 +180,6 @@ MtObject* cZoneIndoorScrlEfcOff::MyDTI::newInstance() const {
 const MtDTI& cZoneIndoorWeatherEffectOff::getDTI() const {
     return cZoneIndoorWeatherEffectOff::DTI;
 }
-
-inline cZoneIndoorWeatherEffectOff::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cZoneIndoorWeatherEffectOff::MyDTI cZoneIndoorWeatherEffectOff::DTI("cZoneIndoorWeatherEffectOff", &::nSoundTrigger::cCategory::DTI, 32ul, 0u, 0u);
 
 MtObject* cZoneIndoorWeatherEffectOff::MyDTI::newInstance() const {
     return new (16u) cZoneIndoorWeatherEffectOff;
@@ -204,13 +189,33 @@ const MtDTI& cZoneIndoorWindCtrl::getDTI() const {
     return cZoneIndoorWindCtrl::DTI;
 }
 
-inline cZoneIndoorWindCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cZoneIndoorWindCtrl::MyDTI cZoneIndoorWindCtrl::DTI("cZoneIndoorWindCtrl", &::nSoundTrigger::cCategory::DTI, 32ul, 0u, 0u);
-
 MtObject* cZoneIndoorWindCtrl::MyDTI::newInstance() const {
     return new (16u) cZoneIndoorWindCtrl;
 }
+
+inline cZoneIndoorLight::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cZoneIndoorLight::MyDTI cZoneIndoorLight::DTI("cZoneIndoorLight", &::nSoundTrigger::cCategory::DTI, 128ul, 0u, 0u);
+
+inline cIndoorSkyFogParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cIndoorSkyFogParam::MyDTI cIndoorSkyFogParam::DTI("cIndoorSkyFogParam", &::MtObject::DTI, 32ul, 0u, 0u);
+
+inline cZoneIndoorGrassOff::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cZoneIndoorGrassOff::MyDTI cZoneIndoorGrassOff::DTI("cZoneIndoorGrassOff", &::nSoundTrigger::cCategory::DTI, 32ul, 0u, 0u);
+
+inline cZoneIndoorWeatherEffectOff::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cZoneIndoorWeatherEffectOff::MyDTI cZoneIndoorWeatherEffectOff::DTI("cZoneIndoorWeatherEffectOff", &::nSoundTrigger::cCategory::DTI, 32ul, 0u, 0u);
+
+inline cZoneIndoorScrlEfcOff::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cZoneIndoorScrlEfcOff::MyDTI cZoneIndoorScrlEfcOff::DTI("cZoneIndoorScrlEfcOff", &::nSoundTrigger::cCategory::DTI, 32ul, 0u, 0u);
+
+inline cZoneIndoorWindCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cZoneIndoorWindCtrl::MyDTI cZoneIndoorWindCtrl::DTI("cZoneIndoorWindCtrl", &::nSoundTrigger::cCategory::DTI, 32ul, 0u, 0u);
 
 template MtTypedArray<cIndoorSkyFogParam>::~MtTypedArray();
 

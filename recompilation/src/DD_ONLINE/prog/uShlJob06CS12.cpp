@@ -1,10 +1,10 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uShlJob06CS12.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtPrimitive3D.h"
 #include "../../MT/MtProperty.h"
@@ -12,6 +12,9 @@
 #include "cEfcHandle.h"
 #include "../../XFramework/cUnit.h"
 #include "cpVibration.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rEffectProvider.h"
 #include "../../XFramework/rSoundRequest.h"
 #include "../../XFramework/sCollision.h"
@@ -55,30 +58,21 @@ void cShlParamJob06CS12::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "endSoundElementNo", &endSoundElementNo, 0u, 0u);
 }
 
-cShlParamJob06CS12::~cShlParamJob06CS12() {
-    // Approximate from the ELF
-}
-
 void cShlParamJob06CS12::copy(const cShlParamBase* pParamBase) {
-    // Approximate from the ELF
     this->cShlParamBase::copy(pParamBase);
     const cShlParamJob06CS12* pParam = static_cast<const cShlParamJob06CS12*>(pParamBase);
     finishTimingFrame = pParam->finishTimingFrame;
     attackTimingFrame = pParam->attackTimingFrame;
     shotEffectElementNo = pParam->shotEffectElementNo;
-    attackEffectElementNo = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(pParamBase) + 364);
-    endEffectElementNo = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(pParamBase) + 368);
-    scrEffectElementNo = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(pParamBase) + 372);
+    attackEffectElementNo = pParam->attackEffectElementNo;
+    endEffectElementNo = pParam->endEffectElementNo;
+    scrEffectElementNo = pParam->scrEffectElementNo;
     shotSoundElementNo = pParam->shotSoundElementNo;
-    attackSoundElementNo = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(pParamBase) + 380);
-    attack2SoundElementNo = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(pParamBase) + 384);
-    endSoundElementNo = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(pParamBase) + 388);
+    attackSoundElementNo = pParam->attackSoundElementNo;
+    attack2SoundElementNo = pParam->attack2SoundElementNo;
+    endSoundElementNo = pParam->endSoundElementNo;
     effectSize = pParam->effectSize;
 }
-
-inline cShlParamJob06CS12::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cShlParamJob06CS12::MyDTI cShlParamJob06CS12::DTI("cShlParamJob06CS12", &::cShlParamBase::DTI, 400ul, 0u, 0u);
 
 MtObject* cShlParamJob06CS12::MyDTI::newInstance() const {
     return new (16u) cShlParamJob06CS12;
@@ -92,7 +86,6 @@ uShlJob06CS12::~uShlJob06CS12() {
 }
 
 void uShlJob06CS12::setup() {
-    // Approximate from the ELF
     const cShlParamBase* j0;
     this->uShlBase::setup();
     const cShlParamBase* t0 = getShlParamBase();
@@ -105,9 +98,62 @@ void uShlJob06CS12::setup() {
     requestShotSound(static_cast<s32>(*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(j0) + 376)));
 }
 
-__attribute__((weak)) void uShlJob06CS12::updateSub() {
-    DDON_STUB("uShlJob06CS12::updateSub")
-    /* stub */
+void uShlJob06CS12::updateSub() {
+    uShlBase::updateSub();
+    mEffectTimer += getDeltaTime();
+    if (!mIsAttacked && mEffectTimer > getShlParam()->attackTimingFrame) {
+        mIsAttacked = true;
+        mAttackEfcHnd = requestShotEffect(mPos, getShlParam()->attackEffectElementNo);
+        requestLoopSound(getShlParam()->attackSoundElementNo);
+        requestLoopSound(getShlParam()->attack2SoundElementNo);
+        mGroundPos = mPos;
+        MtLineSegment ls(MtVector3(mPos.x, mPos.y + 300.0f, mPos.z), MtVector3(mPos.x, mPos.y - 3000.0f, mPos.z));
+        sCollision::Param param(0x7fffffffu, 0x3fffffffu, nullptr, 0, 10, nullptr, true, 1, 0, true);
+        sCollision::TriangleInfo info;
+        param.setCollisionTarget(1, 0x20070000u, 1, true);
+        if (static_cast<sCollisionExt*>(sCollision::getInstance())->findIntersectionEx(ls, false, &info, param)) {
+            mGroundPos.y = info.hit_pos.y;
+            mScrEfcHnd = requestLandEffect(mGroundPos, getShlParam()->scrEffectElementNo);
+        }
+    }
+    if (!mIsEnded && mIsAttacked) {
+        s32 reqNo = 2;
+        if (mpOwner != nullptr && mpOwner->isHuman() && mpOwner->isMaster()) {
+            uHuman* pHu = static_cast<uHuman*>(mpOwner);
+            if (pHu->mpVibration != nullptr) {
+                pHu->mpVibration->reqVibrationPos(0, reqNo, getWorldPos(), 255);
+            }
+        }
+    }
+    if (!mIsEnded && mEffectTimer > getShlParam()->finishTimingFrame) {
+        mIsEnded = true;
+        if (getShlParam()->endSoundElementNo >= 0) {
+            requestSE(getShlParam()->endSoundElementNo, mpOwner);
+        }
+        if (mAttackEfcHnd != nullptr) {
+            static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mAttackEfcHnd, 1);
+            mAttackEfcHnd = nullptr;
+        }
+        if (mScrEfcHnd != nullptr) {
+            static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mScrEfcHnd, 1);
+            mScrEfcHnd = nullptr;
+        }
+        mEndEfcHnd = requestShotEffect(mPos, getShlParam()->endEffectElementNo);
+    }
+    if (getShlParam()->effectSize >= 0) {
+        if (mShotEfcHnd != nullptr) {
+            static_cast<sEffectExt*>(sEffect::getInstance())->epvSetTimer(mShotEfcHnd, getShlParam()->effectSize);
+        }
+        if (mAttackEfcHnd != nullptr) {
+            static_cast<sEffectExt*>(sEffect::getInstance())->epvSetTimer(mAttackEfcHnd, getShlParam()->effectSize);
+        }
+        if (mEndEfcHnd != nullptr) {
+            static_cast<sEffectExt*>(sEffect::getInstance())->epvSetTimer(mEndEfcHnd, getShlParam()->effectSize);
+        }
+        if (mScrEfcHnd != nullptr) {
+            static_cast<sEffectExt*>(sEffect::getInstance())->epvSetTimer(mScrEfcHnd, getShlParam()->effectSize);
+        }
+    }
 }
 
 void uShlJob06CS12::kill() {
@@ -189,14 +235,47 @@ void uShlJob06CS12::updateEfcHandle() {
     }
 }
 
-__attribute__((weak)) cEfcHandle* uShlJob06CS12::requestShotEffect(const MtVector3& pos, s32 no) {
-    DDON_STUB("uShlJob06CS12::requestShotEffect")
-    return nullptr;
+cEfcHandle* uShlJob06CS12::requestShotEffect(const MtVector3& pos, s32 no) {
+    if (mprEpv == nullptr) {
+        return nullptr;
+    }
+    if (mpOwner != nullptr && !mpOwner->mIsPlayer &&
+        (getShlParamBase()->efOption & cShlParamBase::EO_PL_ONLY) != 0) {
+        return nullptr;
+    }
+    
+    sEffectExt::EfcParam param;
+    if ((getShlParamBase()->efOption & cShlParamBase::EO_SHL_CONST) != 0) {
+        param.setParent(getEfctParent(), -1);
+    } else {
+        param.setPos(pos);
+    }
+    uDDOModel* pOrigin = this;
+    if ((getShlParamBase()->efOption & cShlParamBase::EO_ORIGIN_ONER) != 0) {
+        pOrigin = mpOwner;
+    }
+    param.setMaterialFlag(mMaterialFlag);
+    return static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(mprEpv, getEpvIndex(), no, param, pOrigin);
 }
 
-__attribute__((weak)) cEfcHandle* uShlJob06CS12::requestLandEffect(const MtVector3& pos, s32 no) {
-    DDON_STUB("uShlJob06CS12::requestLandEffect")
-    return nullptr;
+cEfcHandle* uShlJob06CS12::requestLandEffect(const MtVector3& pos, s32 no) {
+    rEffectProvider* pEpv = mprEpv;
+    if (pEpv == nullptr) {
+        return nullptr;
+    }
+    uDDOModel* pOrigin = mpOwner;
+    if (pOrigin != nullptr && !pOrigin->mIsPlayer &&
+        (getShlParamBase()->efOption & cShlParamBase::EO_PL_ONLY) != 0) {
+        return nullptr;
+    }
+    
+    sEffectExt::EfcParam param;
+    param.setPos(pos);
+    if ((getShlParamBase()->efOption & cShlParamBase::EO_ORIGIN_ONER) == 0) {
+        pOrigin = this;
+    }
+    param.setMaterialFlag(mMaterialFlag);
+    return static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(pEpv, getEpvIndex(), no, param, pOrigin);
 }
 
 __attribute__((weak)) void uShlJob06CS12::requestShotSound(s32 no) {
@@ -209,12 +288,15 @@ __attribute__((weak)) void uShlJob06CS12::requestLoopSound(s32 no) {
     /* stub */
 }
 
+MtObject* uShlJob06CS12::MyDTI::newInstance() const {
+    return new (16u) uShlJob06CS12;
+}
+
 inline uShlJob06CS12::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uShlJob06CS12::MyDTI uShlJob06CS12::DTI("uShlJob06CS12", &::uShlBase::DTI, 10992ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uShlJob06CS12::MyDTI::newInstance() const {
-    DDON_STUB("uShlJob06CS12::MyDTI::newInstance")
-    return nullptr;
-}
+inline cShlParamJob06CS12::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cShlParamJob06CS12::MyDTI cShlParamJob06CS12::DTI("cShlParamJob06CS12", &::cShlParamBase::DTI, 400ul, 0u, 0u);
 

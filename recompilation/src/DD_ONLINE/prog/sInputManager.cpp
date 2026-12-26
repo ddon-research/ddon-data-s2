@@ -3,6 +3,7 @@
 #include <_pthread.h>
 #include <stdlib.h>
 #include <string.h>
+#include <system_error>
 #include "sInputManager.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -20,8 +21,11 @@
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cSystem.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "../../generated/shared/nHuman.h"
 #include "../../generated/shared/nKeyCustom.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../generated/shared/nUnicode.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -44,6 +48,13 @@
 #define DDON_STUB(name)
 #endif
 
+using MT_CHAR = char;
+using MT_CTSTR = const MT_CHAR*;
+extern const MT_CTSTR elf_tag_icon_params_24e2970[130] __asm__("_ZZNK13sInputManager20getCustomKeyTagParamEN10nKeyCustom9KB_CUSTOMEE15tag_icon_params") __attribute__((visibility("hidden")));
+
+// Type aliases from DWARF
+using MT_WCHAR = wchar_t;
+
 static const MT_WCHAR DefaultUserNameFormat[8] = {
     12467,
     12531,
@@ -64,8 +75,35 @@ void* sInputManager::operator new(size_t sz, u32 align) {
 }
 
 sInputManager::sInputManager() {
-    DDON_STUB("sInputManager::sInputManager")
-    /* stub */
+    mpInstance = this;
+    mRno0 = 0;
+    mRno1 = 0;
+    mRno2 = 0;
+    mRno3 = 0;
+    mCustomJobId = 1;
+    mArcTicketPresetKey = sArchiveManager::INVALID_TICKET;
+    mprCommonPresetKey = nullptr;
+    for (u32 i = 0; i < 10; i++) {
+        mprJobPresetKey[i] = nullptr;
+    }
+    mHeader.magic = 0x4d434bu;
+    mHeader.version = 0x15u;
+    mHeader.settingNum = 0;
+    mCategoryNo = 0;
+    clearCustomKeyToggle();
+    clearMouseWheelSeesawSwitchIndex();
+    mKeyboardCurrentType = sKeyboard::TYPE_DEFAULT;
+    mMouseCurrentType = sMouse::TYPE_DEFAULT;
+    mIsChatMode = false;
+    mArcLoadFinish = false;
+    mNoInputDevice = false;
+    mNoDeviceTimer = 0.0f;
+    mInputMode = 0;
+    mInputModeOld = 0;
+    mChangeHoldBowKey = 0;
+    mDisableInputGame = false;
+    mDisableInputGameByPauseMenu = false;
+    reset();
 }
 
 sInputManager::~sInputManager() {
@@ -94,8 +132,7 @@ void sInputManager::loadResource() {
     mArcLoadFinish = true;
 }
 
-__attribute__((weak)) void sInputManager::releaseResource() {
-    // Approximate from the ELF
+void sInputManager::releaseResource() {
     if (mprCommonPresetKey != nullptr) {
         mprCommonPresetKey->release();
         mprCommonPresetKey = nullptr;
@@ -155,9 +192,9 @@ void sInputManager::setInputMode(u32 mode) {
     mInputMode = static_cast<s32>(mode);
 }
 
-__attribute__((weak)) void sInputManager::setDisableInputGame(bool Disable) {
-    DDON_STUB("sInputManager::setDisableInputGame")
-    /* stub */
+void sInputManager::setDisableInputGame(bool Disable) {
+    this->mDisableInputGame = Disable;
+    static_cast<sPadExt*>(sPad::getInstance())->getGamePad(0)->clear(true);
 }
 
 bool sInputManager::isDisableInputGame() const {
@@ -219,9 +256,21 @@ __attribute__((weak)) void sInputManager::getCustomPadSetting(nKeyCustom::KB_CUS
     /* stub */
 }
 
-__attribute__((weak)) nKeyCustom::KB_CUSTOM sInputManager::getCustomKeyIdFromTagParam(MT_CTSTR tagParam) const {
-    DDON_STUB("sInputManager::getCustomKeyIdFromTagParam")
-    return {};
+nKeyCustom::KB_CUSTOM sInputManager::getCustomKeyIdFromTagParam(MT_CTSTR tagParam) const {
+    if (tagParam == nullptr) {
+        return nKeyCustom::KEY_CUSTOM_NOTHING;
+    }
+    if ((*tagParam) == '\0') {
+        return nKeyCustom::KEY_CUSTOM_NOTHING;
+    }
+    s32 id = 1;
+    do {
+        if (strcmp(elf_tag_icon_params_24e2970[id], tagParam) == 0) {
+            return static_cast<nKeyCustom::KB_CUSTOM>(id);
+        }
+        id += 1;
+    } while (id <= 129);
+    return nKeyCustom::KEY_CUSTOM_NOTHING;
 }
 
 __attribute__((weak)) u32 sInputManager::getCustomKeySkillTrigger(nKeyCustom::KB_CUSTOM kb) {
@@ -240,7 +289,6 @@ __attribute__((weak)) u32 sInputManager::getCustomKeySkillDerive(nKeyCustom::KB_
 }
 
 void sInputManager::writeData(MtDataWriter& w, u32 SaveVersion) {
-    // Approximate from the ELF
     if (SaveVersion > 0x1000004u) {
         if (mThreadSafe || (cSystem::mJobSafe)) {
             if (scePthreadMutexLock(&mCS.mCSection) != 0) {
@@ -287,7 +335,6 @@ __attribute__((weak)) void sInputManager::readData(MtDataReader& r, u32 CurrentV
 }
 
 void sInputManager::editApply(cKeyCustomManager& cmn, u32 categoryNo) {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -306,7 +353,6 @@ void sInputManager::editApply(cKeyCustomManager& cmn, u32 categoryNo) {
 }
 
 void sInputManager::editCancel(cKeyCustomManager& cmn, u32 categoryNo) {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -322,7 +368,6 @@ void sInputManager::editCancel(cKeyCustomManager& cmn, u32 categoryNo) {
 }
 
 bool sInputManager::editCompare(cKeyCustomManager& cmn, u32 categoryNo, bool isCheckName) {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -361,13 +406,19 @@ __attribute__((weak)) void sInputManager::editCancel(cKeyCustomManager& cmn, u32
     /* stub */
 }
 
-__attribute__((weak)) void sInputManager::editDefault(cKeyCustomManager& cmn, nKeyCustom::KB_CUSTOM kb) {
-    DDON_STUB("sInputManager::editDefault")
-    /* stub */
+void sInputManager::editDefault(cKeyCustomManager& cmn, nKeyCustom::KB_CUSTOM kb) {
+    lock();
+    cKeyCustom* const src_data = mCommonKeyDefaultManager.getData(kb);
+    if (src_data != nullptr) {
+        cKeyCustom* const dst_data = cmn.getData(kb);
+        if (dst_data != nullptr) {
+            *dst_data = *src_data;
+        }
+    }
+    unlock();
 }
 
 bool sInputManager::editCompare(cKeyCustomManager& cmn, u32 categoryNo, nKeyCustom::KB_CUSTOM kb) {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -389,113 +440,27 @@ bool sInputManager::editCompare(cKeyCustomManager& cmn, u32 categoryNo, nKeyCust
                                             if (t2 != 0) {
                                                 abort();
                                             }
-                                            return t0 == t1;
-                                        } else {
-                                            return t0 == t1;
                                         }
-                                    } else {
-                                        if (mThreadSafe || (cSystem::mJobSafe)) {
-                                            int t2 = scePthreadMutexUnlock(&mCS.mCSection);
-                                            if (t2 != 0) {
-                                                abort();
-                                            }
-                                            return false;
-                                        } else {
-                                            return false;
-                                        }
-                                    }
-                                } else {
-                                    if (mThreadSafe || (cSystem::mJobSafe)) {
-                                        int t2 = scePthreadMutexUnlock(&mCS.mCSection);
-                                        if (t2 != 0) {
-                                            abort();
-                                        }
-                                        return false;
-                                    } else {
-                                        return false;
+                                        return t0 == t1;
                                     }
                                 }
-                            } else {
-                                if (mThreadSafe || (cSystem::mJobSafe)) {
-                                    int t2 = scePthreadMutexUnlock(&mCS.mCSection);
-                                    if (t2 != 0) {
-                                        abort();
-                                    }
-                                    return false;
-                                } else {
-                                    return false;
-                                }
-                            }
-                        } else {
-                            if (mThreadSafe || (cSystem::mJobSafe)) {
-                                int t2 = scePthreadMutexUnlock(&mCS.mCSection);
-                                if (t2 != 0) {
-                                    abort();
-                                }
-                                return false;
-                            } else {
-                                return false;
                             }
                         }
-                    } else {
-                        if (mThreadSafe || (cSystem::mJobSafe)) {
-                            int t2 = scePthreadMutexUnlock(&mCS.mCSection);
-                            if (t2 != 0) {
-                                abort();
-                            }
-                            return false;
-                        } else {
-                            return false;
-                        }
-                    }
-                } else {
-                    if (mThreadSafe || (cSystem::mJobSafe)) {
-                        int t2 = scePthreadMutexUnlock(&mCS.mCSection);
-                        if (t2 != 0) {
-                            abort();
-                        }
-                        return false;
-                    } else {
-                        return false;
                     }
                 }
-            } else {
-                if (mThreadSafe || (cSystem::mJobSafe)) {
-                    int t2 = scePthreadMutexUnlock(&mCS.mCSection);
-                    if (t2 != 0) {
-                        abort();
-                    }
-                    return false;
-                } else {
-                    return false;
-                }
             }
-        } else {
-            if (mThreadSafe || (cSystem::mJobSafe)) {
-                int t2 = scePthreadMutexUnlock(&mCS.mCSection);
-                if (t2 != 0) {
-                    abort();
-                }
-                return false;
-            } else {
-                return false;
-            }
-        }
-    } else {
-        if (mThreadSafe || (cSystem::mJobSafe)) {
-            int t2 = scePthreadMutexUnlock(&mCS.mCSection);
-            if (t2 != 0) {
-                abort();
-            }
-            return false;
-        } else {
-            return false;
         }
     }
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        int t2 = scePthreadMutexUnlock(&mCS.mCSection);
+        if (t2 != 0) {
+            abort();
+        }
+    }
+    return false;
 }
 
 bool sInputManager::editCompareDefault(cKeyCustomManager& cmn, nKeyCustom::KB_CUSTOM kb) {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -627,9 +592,29 @@ __attribute__((weak)) void sInputManager::checkDetectInputDevice() {
     /* stub */
 }
 
-__attribute__((weak)) bool sInputManager::isSoloExcludeModifierKey(nKeyCustom::KB_CUSTOM kb, nKeyCustom::MODE_TYPE mode) {
-    DDON_STUB("sInputManager::isSoloExcludeModifierKey")
-    return {};
+bool sInputManager::isSoloExcludeModifierKey(nKeyCustom::KB_CUSTOM kb, nKeyCustom::MODE_TYPE mode) {
+    if (mode != nKeyCustom::MODE_CUSTOM) {
+        if (mCommonKeyDefaultManager.isSoloExcludeModifierKey(kb, nKeyCustom::EXCLUDE_CTRL) && isCtrlKeyOn(kb)) {
+            return true;
+        }
+        if (mCommonKeyDefaultManager.isSoloExcludeModifierKey(kb, nKeyCustom::EXCLUDE_SHIFT) && isShiftKeyOn(kb)) {
+            return true;
+        }
+        if (mCommonKeyDefaultManager.isSoloExcludeModifierKey(kb, nKeyCustom::EXCLUDE_ALT) && isAltKeyOn(kb)) {
+            return true;
+        }
+    } else {
+        if (mCommonKeyCustomManager[mCategoryNo].isSoloExcludeModifierKey(kb, nKeyCustom::EXCLUDE_CTRL) && isCtrlKeyOn(kb)) {
+            return true;
+        }
+        if (mCommonKeyCustomManager[mCategoryNo].isSoloExcludeModifierKey(kb, nKeyCustom::EXCLUDE_SHIFT) && isShiftKeyOn(kb)) {
+            return true;
+        }
+        if (mCommonKeyCustomManager[mCategoryNo].isSoloExcludeModifierKey(kb, nKeyCustom::EXCLUDE_ALT) && isAltKeyOn(kb)) {
+            return true;
+        }
+    }
+    return false;
 }
 
 __attribute__((weak)) u32 sInputManager::getKeyCommon(nKeyCustom::KB_CUSTOM kb, nKeyCustom::GET_TYPE type, nKeyCustom::MODE_TYPE mode, u32 padId) {
@@ -643,8 +628,7 @@ sInputManager::MyDTI sInputManager::DTI("sInputManager", &::cSystem::DTI, 528ul,
 
 sInputManager* sInputManager::mpInstance;
 
-__attribute__((weak)) MtObject* sInputManager::MyDTI::newInstance() const {
-    DDON_STUB("sInputManager::MyDTI::newInstance")
-    return nullptr;
+MtObject* sInputManager::MyDTI::newInstance() const {
+    return new (16u) sInputManager;
 }
 

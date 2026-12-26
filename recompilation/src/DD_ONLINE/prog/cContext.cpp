@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "cContext.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -14,19 +15,22 @@
 #include "cContextInterface.h"
 #include "cDamageMsg.h"
 #include "cHitInfoAfterLocal.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nHumanBow.h"
 #include "nHumanMsg.h"
 #include "nNetMsgData.h"
 #include "nOcdMsg.h"
 #include "nRegionStatus.h"
 #include "nShlBase.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "sContextManager.h"
 #include "sWorldOffset.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
 
-__attribute__((noinline)) cContextCharacter::~cContextCharacter() {
+cContextCharacter::~cContextCharacter() {
     // Approximate from the ELF
     if (mDamageMsgArray.mLength != 0) {
         u32 v0_0 = mDamageMsgArray.mLength;
@@ -118,7 +122,7 @@ cContext::~cContext() {
     sContextManager::getInstance()->removeContext(this);
 }
 
-__attribute__((weak)) void cContext::createProperty(MtPropertyList& s) {
+void cContext::createProperty(MtPropertyList& s) {
 }
 
 MtUI* cContext::createUI(MtProperty& prop) {
@@ -137,6 +141,98 @@ const MtDTI& cContextCharacter::getDTI() const {
     return cContextCharacter::DTI;
 }
 
+cContextCharacter::cContextCharacter() {
+    mPosReceiveTime = 0;
+    mPosReceiveInterval = -1;
+    mIsReqAction = 0u;
+    mAttackParamUIDForDmVec = 0u;
+    mIsSlaveDamaged = false;
+    mIsServerDamaged = false;
+    mAttackerUID = 0u;
+    mDamage = 0.0f;
+    mShlOwnerID = 0u;
+    mDfdCollNodeUID = 0u;
+    mAttackParamUID = 0u;
+    mDamageDir = MtVector3::Zero;
+    mCatchResult = 0u;
+    mIsCatchHit = false;
+    mIsCaughtResult = false;
+    mDamageDir.pad_ = 0.0f;
+    mAttackAttr = 0u;
+    mCatchHitPos = MtVector3::Zero;
+    mIsOmReleaseThrow = false;
+    mIsOmReleasePut = false;
+    mOmReleasePos.x = 0.0f;
+    mOmReleasePos.y = 0.0f;
+    mOmReleasePos.z = 0.0f;
+    mOmReleaseAngle = 0.0f;
+    mOmReleaseQuat = MtQuaternion::Identity;
+    mIsInstantDead = false;
+    mShlDelete = 0u;
+    mShlShotReceiveNum = 0u;
+    mIsShotReqNoAct = false;
+    for (u32 i = 0; i < 8; i++) {
+        mShlNetSts[i] = 0u;
+        mShlTargetUId[i] = 0u;
+        mShlUniqueId[i] = 0u;
+        mShlGroup[i] = -1;
+        mShlIndex[i] = -1;
+        mShlPos[i].x = 0.0f;
+        mShlPos[i].y = 0.0f;
+        mShlPos[i].z = 0.0f;
+        mShlTarget[i].x = 0.0f;
+        mShlTarget[i].y = 0.0f;
+        mShlTarget[i].z = 0.0f;
+        mShlDir[i] = MtVector3::Zero;
+        mIsShlReqSlave[i] = false;
+        mShlLockOnId[i] = 0u;
+    }
+    mIsStickCreateControl = false;
+    mStickShlIndex = 0u;
+    mStickJointNo = 0u;
+    mStickShlGroup = 0u;
+    mStickUniqueId = 0u;
+    mStickJointOffset = MtVector3::Zero;
+    mStickDirection = MtVector3::Zero;
+    mShlSlaveKillSyncSts = 0u;
+    mIsShlKillSync = false;
+    mIsShlSlaveKill = false;
+    mPower = 0.0f;
+    mDefenceWepPhys = 0.0f;
+    mDefenceWepMagic = 0.0f;
+    mDefenceBasePhys = 0.0f;
+    mDefenceBaseMagic = 0.0f;
+    mAttackWepPhys = 0.0f;
+    mAttackWepMagic = 0.0f;
+    mAttackBasePhys = 0.0f;
+    mAttackBaseMagic = 0.0f;
+    mWeight = 10.0f;
+    mGuardDefenceBase = 0.0f;
+    mGuardDefenceWep = 0.0f;
+    mShakeBase = 0.0f;
+    mGuardAttackBase = 0.0f;
+    mDownBase = 0.0f;
+    mDownWep = 0.0f;
+    mShrinkWep = 0.0f;
+    mBlowWep = 0.0f;
+    mWeaponType = 1u;
+    mWeaponTypeSe = 0xffffffffu;
+    mBodySize = 1u;
+    mDamageMsgArray.setAutoDelete(true);
+    mDamageMsgArray.deleteAll(true);
+    mServerDamageMsgArray.setAutoDelete(true);
+    mServerDamageMsgArray.deleteAll(true);
+    mShlStickInfoArray.setAutoDelete(true);
+    mShlStickInfoArray.deleteAll(true);
+    mIsSendCorePointSlaveMsg = false;
+    mISendHolyAbsorpMsg = false;
+    mISendSoulAbsorpMsg = false;
+    mIsSendShlRequestMsg = false;
+    mBowNetUpdateFlag = 0u;
+    mMoveBowRadian = 0.0f;
+    mBowNetAimPos = MtVector3::AxisZ;
+}
+
 void cContextCharacter::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "行動リクエスト", &mIsReqAction, 1u, 0u);
 }
@@ -153,9 +249,12 @@ const cDamageMsg* cContextCharacter::getServerDamageMsgTop() const {
     }
 }
 
-__attribute__((weak)) void cContextCharacter::eraseServerDamageMsgTop() {
-    DDON_STUB("cContextCharacter::eraseServerDamageMsgTop")
-    /* stub */
+void cContextCharacter::eraseServerDamageMsgTop() {
+    u32 length = mServerDamageMsgArray.length();
+    if (length == 0) {
+        return;
+    }
+    mServerDamageMsgArray.erase(0);
 }
 
 __attribute__((weak)) void cContextCharacter::addServerDamageMsg(const cDamageMsg* pSrc) {
@@ -171,9 +270,12 @@ const cDamageMsg* cContextCharacter::getDamageMsgTop() const {
     }
 }
 
-__attribute__((weak)) void cContextCharacter::eraseDamageMsgTop() {
-    DDON_STUB("cContextCharacter::eraseDamageMsgTop")
-    /* stub */
+void cContextCharacter::eraseDamageMsgTop() {
+    u32 length = mDamageMsgArray.length();
+    if (length == 0) {
+        return;
+    }
+    mDamageMsgArray.erase(0);
 }
 
 __attribute__((weak)) void cContextCharacter::addDamageMsg(const cDamageMsg* pSrc) {
@@ -185,27 +287,27 @@ MtVector3 cContextCharacter::getOmReleasePos() const {
     return sWorldOffset::getInstance()->getOffsetNetPos(mOmReleasePos);
 }
 
-__attribute__((weak)) void cContextCharacter::setOmReleasePos(const MtVector3& pos) {
-    DDON_STUB("cContextCharacter::setOmReleasePos")
-    /* stub */
+void cContextCharacter::setOmReleasePos(const MtVector3& pos) {
+    nNetMsgData::stNetPos frame56(sWorldOffset::getInstance()->getRealNetPos(pos));
+    mOmReleasePos = frame56;
 }
 
 MtVector3 cContextCharacter::getShlPos(u32 index) const {
     return sWorldOffset::getInstance()->getOffsetNetPos(mShlPos[index]);
 }
 
-__attribute__((weak)) void cContextCharacter::setShlPos(const MtVector3& pos, u32 index) {
-    DDON_STUB("cContextCharacter::setShlPos")
-    /* stub */
+void cContextCharacter::setShlPos(const MtVector3& pos, u32 index) {
+    nNetMsgData::stNetPos frame64(sWorldOffset::getInstance()->getRealNetPos(pos));
+    mShlPos[index] = frame64;
 }
 
 MtVector3 cContextCharacter::getShlTarget(u32 index) const {
     return sWorldOffset::getInstance()->getOffsetNetPos(mShlTarget[index]);
 }
 
-__attribute__((weak)) void cContextCharacter::setShlTarget(const MtVector3& pos, u32 index) {
-    DDON_STUB("cContextCharacter::setShlTarget")
-    /* stub */
+void cContextCharacter::setShlTarget(const MtVector3& pos, u32 index) {
+    nNetMsgData::stNetPos frame64(sWorldOffset::getInstance()->getRealNetPos(pos));
+    mShlTarget[index] = frame64;
 }
 
 nHumanBow::stNetData& cContextCharacter::popBowUpNetData() {
@@ -213,9 +315,9 @@ nHumanBow::stNetData& cContextCharacter::popBowUpNetData() {
     return mBowNetDataUp;
 }
 
-__attribute__((weak)) void cContextCharacter::pushBowUpNetData(const nHumanBow::stNetData& d) {
-    DDON_STUB("cContextCharacter::pushBowUpNetData")
-    /* stub */
+void cContextCharacter::pushBowUpNetData(const nHumanBow::stNetData& d) {
+    mBowNetUpdateFlag = mBowNetUpdateFlag | 1u;
+    mBowNetDataUp = d;
 }
 
 void cContextCharacter::pushBowLockOnInfo(u32 index, u32 uid, u32 lockId) {
@@ -238,9 +340,9 @@ nHumanBow::stNetData& cContextCharacter::popBowLowNetData() {
     return mBowNetDataLow;
 }
 
-__attribute__((weak)) void cContextCharacter::pushBowLowNetData(const nHumanBow::stNetData& d) {
-    DDON_STUB("cContextCharacter::pushBowLowNetData")
-    /* stub */
+void cContextCharacter::pushBowLowNetData(const nHumanBow::stNetData& d) {
+    mBowNetUpdateFlag = mBowNetUpdateFlag | 2u;
+    mBowNetDataLow = d;
 }
 
 nHumanBow::stNetData& cContextCharacter::popBowPeriodNetData() {
@@ -248,14 +350,32 @@ nHumanBow::stNetData& cContextCharacter::popBowPeriodNetData() {
     return mBowNetDataPeriod;
 }
 
-__attribute__((weak)) void cContextCharacter::pushBowPeriodNetData(const nHumanBow::stNetData& d) {
-    DDON_STUB("cContextCharacter::pushBowPeriodNetData")
-    /* stub */
+void cContextCharacter::pushBowPeriodNetData(const nHumanBow::stNetData& d) {
+    mBowNetUpdateFlag = mBowNetUpdateFlag | 4u;
+    mBowNetDataPeriod = d;
 }
 
-__attribute__((weak)) void cContextCharacter::addCorePointSlaveMsg(const nRegionStatus::stCorePointSlaveMsg& src) {
-    DDON_STUB("cContextCharacter::addCorePointSlaveMsg")
-    /* stub */
+void cContextCharacter::addCorePointSlaveMsg(const nRegionStatus::stCorePointSlaveMsg& src) {
+    u16 v0_3 = src.mRegionCorePointID;
+    for (unsigned int i0_1 = 0; i0_1 <= 7u; i0_1 = i0_1 + 1u) {
+        if (mCorePointSlaveMsg[i0_1].mIsStandby) {
+            if (mCorePointSlaveMsg[i0_1].mRegionCorePointID == v0_3) {
+                if (mCorePointSlaveMsg[i0_1].mActiveTimer < src.mActiveTimer) {
+                    mCorePointSlaveMsg[i0_1].mActiveTimer = src.mActiveTimer;
+                }
+                return;
+            }
+        }
+    }
+    unsigned int i3_0 = 0;
+    for (u16 v3_3 = v0_3; i3_0 <= 7u; i3_0 = i3_0 + 1u) {
+        if (!mCorePointSlaveMsg[i3_0].mIsStandby) {
+            mCorePointSlaveMsg[i3_0].mRegionCorePointID = v3_3;
+            mCorePointSlaveMsg[i3_0].mActiveTimer = src.mActiveTimer;
+            mCorePointSlaveMsg[i3_0].mIsStandby = true;
+            return;
+        }
+    }
 }
 
 void cContextCharacter::clearCorePointSlaveMsgAll() {
@@ -325,9 +445,13 @@ void cContextCharacter::sendCorePointSlaveFlag_Off() {
     mIsSendCorePointSlaveMsg = false;
 }
 
-__attribute__((weak)) const nObjCondition::stHolyAbsorpReqInfo& cContextCharacter::getAbsorpReqInfoTop() const {
-    DDON_STUB("cContextCharacter::getAbsorpReqInfoTop")
-    __builtin_unreachable();
+const nObjCondition::stHolyAbsorpReqInfo& cContextCharacter::getAbsorpReqInfoTop() const {
+    for (u32 i = 0; i < 8; i++) {
+        if (mAbsorpReqArray[i].isSeted()) {
+            return mAbsorpReqArray[i];
+        }
+    }
+    return mAbsorpReqArray[0];
 }
 
 void cContextCharacter::clearAbsorpReqInfoTop() {
@@ -382,16 +506,12 @@ void cContextCharacter::clearAbsorpReqInfoTop() {
 }
 
 void cContextCharacter::registAbsorpReqMsg(const nObjCondition::stHolyAbsorpReqMsg& srcMsg) {
-    // Approximate from the ELF
-    bool* v0_0 = &mAbsorpReqArray[0].mIsSeted;
-    for (unsigned int i0_1 = 0; i0_1 <= 7u; v0_0 += 16, i0_1 = i0_1 + 1u) {
-        if (!(*v0_0)) {
-            mAbsorpReqArray[i0_1].mReqMsg.mAtkUID = srcMsg.mAtkUID;
-            mAbsorpReqArray[i0_1].mReqMsg.mDfdUID = srcMsg.mDfdUID;
-            mAbsorpReqArray[i0_1].mReqMsg.mHealVal = srcMsg.mHealVal;
-            *v0_0 = true;
-            return;
+    for (u32 i = 0; i < 8; i++) {
+        if (mAbsorpReqArray[i].isSeted()) {
+            continue;
         }
+        mAbsorpReqArray[i].setReqMsg(srcMsg);
+        break;
     }
 }
 
@@ -446,9 +566,13 @@ void cContextCharacter::absorpNetFlagOn() {
     mISendHolyAbsorpMsg = true;
 }
 
-__attribute__((weak)) const nObjCondition::stHolyAbsorpReqInfo& cContextCharacter::getSoulAbsorpReqInfoTop() const {
-    DDON_STUB("cContextCharacter::getSoulAbsorpReqInfoTop")
-    __builtin_unreachable();
+const nObjCondition::stHolyAbsorpReqInfo& cContextCharacter::getSoulAbsorpReqInfoTop() const {
+    for (u32 i = 0; i < 8; i++) {
+        if (mSoulAbsorpReqArray[i].isSeted()) {
+            return mSoulAbsorpReqArray[i];
+        }
+    }
+    return mSoulAbsorpReqArray[0];
 }
 
 void cContextCharacter::clearSoulAbsorpReqInfoTop() {
@@ -503,16 +627,12 @@ void cContextCharacter::clearSoulAbsorpReqInfoTop() {
 }
 
 void cContextCharacter::registSoulAbsorpReqMsg(const nObjCondition::stHolyAbsorpReqMsg& srcMsg) {
-    // Approximate from the ELF
-    bool* v0_0 = &mSoulAbsorpReqArray[0].mIsSeted;
-    for (unsigned int i0_1 = 0; i0_1 <= 7u; v0_0 += 16, i0_1 = i0_1 + 1u) {
-        if (!(*v0_0)) {
-            mSoulAbsorpReqArray[i0_1].mReqMsg.mAtkUID = srcMsg.mAtkUID;
-            mSoulAbsorpReqArray[i0_1].mReqMsg.mDfdUID = srcMsg.mDfdUID;
-            mSoulAbsorpReqArray[i0_1].mReqMsg.mHealVal = srcMsg.mHealVal;
-            *v0_0 = true;
-            return;
+    for (u32 i = 0; i < 8; i++) {
+        if (mSoulAbsorpReqArray[i].isSeted()) {
+            continue;
         }
+        mSoulAbsorpReqArray[i].setReqMsg(srcMsg);
+        break;
     }
 }
 
@@ -567,9 +687,13 @@ void cContextCharacter::soulAbsorpNetFlagOn() {
     mISendSoulAbsorpMsg = true;
 }
 
-__attribute__((weak)) const nHuman::stShellRequestInfo& cContextCharacter::getShellRequestInfoTop() const {
-    DDON_STUB("cContextCharacter::getShellRequestInfoTop")
-    __builtin_unreachable();
+const nHuman::stShellRequestInfo& cContextCharacter::getShellRequestInfoTop() const {
+    for (u32 i = 0; i < 8; i++) {
+        if (mSheRequestArray[i].isSeted()) {
+            return mSheRequestArray[i];
+        }
+    }
+    return mSheRequestArray[0];
 }
 
 void cContextCharacter::clearShellRequestInfoTop() {
@@ -648,19 +772,12 @@ void cContextCharacter::clearShellRequestInfoTop() {
 }
 
 void cContextCharacter::registShellRequestMsg(const nHuman::stShellRequestMsg& srcMsg) {
-    // Approximate from the ELF
-    bool* v0_0 = &mSheRequestArray[0].mIsSeted;
-    for (unsigned int i0_1 = 0; i0_1 <= 7u; v0_0 += 20, i0_1 = i0_1 + 1u) {
-        if (!(*v0_0)) {
-            mSheRequestArray[i0_1].mReqMsg.mShlOwnerUID = srcMsg.mShlOwnerUID;
-            mSheRequestArray[i0_1].mReqMsg.mTargetUID = srcMsg.mTargetUID;
-            mSheRequestArray[i0_1].mReqMsg.mShotSys = srcMsg.mShotSys;
-            mSheRequestArray[i0_1].mReqMsg.mShotGroup = srcMsg.mShotGroup;
-            mSheRequestArray[i0_1].mReqMsg.mShotIndex = srcMsg.mShotIndex;
-            mSheRequestArray[i0_1].mReqMsg.mLockOnIndex = srcMsg.mLockOnIndex;
-            *v0_0 = true;
-            return;
+    for (u32 i = 0; i < 8; i++) {
+        if (mSheRequestArray[i].isSeted()) {
+            continue;
         }
+        mSheRequestArray[i].setReqMsg(srcMsg);
+        break;
     }
 }
 
@@ -739,14 +856,36 @@ void cContextCharacter::shellRequestNetFlagOn() {
     mIsSendShlRequestMsg = true;
 }
 
-__attribute__((weak)) void cContextCharacter::addShlStickInfo(nShlBase::cShlStickContextInfo* pInfo) {
-    DDON_STUB("cContextCharacter::addShlStickInfo")
-    /* stub */
+void cContextCharacter::addShlStickInfo(nShlBase::cShlStickContextInfo* pInfo) {
+    if (pInfo != nullptr) {
+        nShlBase::cShlStickContextInfo* pStickInfo = new (16) nShlBase::cShlStickContextInfo;
+        pStickInfo->mIsStickCreateControl = pInfo->mIsStickCreateControl;
+        pStickInfo->mStickShlUniqueId = pInfo->mStickShlUniqueId;
+        pStickInfo->mStickUniqueId = pInfo->mStickUniqueId;
+        pStickInfo->mStickJointNo = pInfo->mStickJointNo;
+        pStickInfo->mStickShlGroup = pInfo->mStickShlGroup;
+        pStickInfo->mStickShlIndex = pInfo->mStickShlIndex;
+        pStickInfo->mStickJointOffset = pInfo->mStickJointOffset;
+        pStickInfo->mStickDirection = pInfo->mStickDirection;
+        mShlStickInfoArray.add(pStickInfo);
+    }
 }
 
-__attribute__((weak)) void cContextCharacter::requestShlStickInfoContext() {
-    DDON_STUB("cContextCharacter::requestShlStickInfoContext")
-    /* stub */
+void cContextCharacter::requestShlStickInfoContext() {
+    if (mShlStickInfoArray.length() != 0) {
+        nShlBase::cShlStickContextInfo* pInfo = static_cast<nShlBase::cShlStickContextInfo*>(mShlStickInfoArray.mpArray[0]);
+        if (pInfo != nullptr) {
+            mIsStickCreateControl = pInfo->mIsStickCreateControl;
+            mStickShlUniqueId = pInfo->mStickShlUniqueId;
+            mStickUniqueId = pInfo->mStickUniqueId;
+            mStickJointNo = pInfo->mStickJointNo;
+            mStickShlGroup = pInfo->mStickShlGroup;
+            mStickShlIndex = pInfo->mStickShlIndex;
+            mStickJointOffset = pInfo->mStickJointOffset;
+            mStickDirection = pInfo->mStickDirection;
+        }
+        mShlStickInfoArray.MtArray::erase(0);
+    }
 }
 
 bool cContextCharacter::isReqStickShl() const {
@@ -762,7 +901,7 @@ inline cContextCharacter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 
 cContextCharacter::MyDTI cContextCharacter::DTI("cContextCharacter", &::cContext::DTI, 2240ul, 0x50000000u, 0u);
 
-__attribute__((weak)) MtObject* cContextCharacter::MyDTI::newInstance() const {
+MtObject* cContextCharacter::MyDTI::newInstance() const {
     return new (16u) cContextCharacter;
 }
 

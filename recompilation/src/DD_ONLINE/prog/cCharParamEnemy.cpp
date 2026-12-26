@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cCharParamEnemy.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -7,6 +8,10 @@
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
 #include "cCharParam.h"
+#include "cDDOParam.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
@@ -19,7 +24,7 @@ void* cCharParamEnemy::operator new(size_t sz, u32 align) {
     return cCharParamEnemy::getAllocator()->memAlloc(sz, align, cCharParamEnemy::DTI.getID());
 }
 
-__attribute__((noinline)) cCharParamEnemy::cCharParamEnemy() {
+cCharParamEnemy::cCharParamEnemy() {
     u32 i;
     mAttackBasePhys = 10.0f;
     mAttackBaseMagic = 10.0f;
@@ -128,14 +133,9 @@ MtUI* cCharParamEnemy::createUI(MtProperty& prop) {
     return this->cCharParam::createUI(prop);
 }
 
-__attribute__((weak)) void cCharParamEnemy::paramClassCopy(MtObject* pObject) {
-    DDON_STUB("cCharParamEnemy::paramClassCopy")
-    /* stub */
+void cCharParamEnemy::paramClassCopy(MtObject* pObject) {
+    cDDOParam::paramClassCopy<cCharParamEnemy>(this, pObject);
 }
-
-inline cCharParamEnemy::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cCharParamEnemy::MyDTI cCharParamEnemy::DTI("cCharParamEnemy", &::cCharParam::DTI, 480ul, 0u, 0u);
 
 MtObject* cCharParamEnemy::MyDTI::newInstance() const {
     return new (16u) cCharParamEnemy;
@@ -156,10 +156,6 @@ MtUI* cCharParamEnemy::cJumpAttackSpeed::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-inline cCharParamEnemy::cJumpAttackSpeed::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cCharParamEnemy::cJumpAttackSpeed::MyDTI cCharParamEnemy::cJumpAttackSpeed::DTI("cCharParamEnemy::cJumpAttackSpeed", &::MtObject::DTI, 24ul, 0u, 0u);
-
 MtObject* cCharParamEnemy::cJumpAttackSpeed::MyDTI::newInstance() const {
     return new (16u) cCharParamEnemy::cJumpAttackSpeed;
 }
@@ -177,11 +173,19 @@ MtUI* cCharParamEnemy::cGuardCounter::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
+MtObject* cCharParamEnemy::cGuardCounter::MyDTI::newInstance() const {
+    return new (16u) cCharParamEnemy::cGuardCounter;
+}
+
+inline cCharParamEnemy::cJumpAttackSpeed::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cCharParamEnemy::cJumpAttackSpeed::MyDTI cCharParamEnemy::cJumpAttackSpeed::DTI("cCharParamEnemy::cJumpAttackSpeed", &::MtObject::DTI, 24ul, 0u, 0u);
+
 inline cCharParamEnemy::cGuardCounter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cCharParamEnemy::cGuardCounter::MyDTI cCharParamEnemy::cGuardCounter::DTI("cCharParamEnemy::cGuardCounter", &::MtObject::DTI, 16ul, 0u, 0u);
 
-MtObject* cCharParamEnemy::cGuardCounter::MyDTI::newInstance() const {
-    return new (16u) cCharParamEnemy::cGuardCounter;
-}
+inline cCharParamEnemy::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cCharParamEnemy::MyDTI cCharParamEnemy::DTI("cCharParamEnemy", &::cCharParam::DTI, 480ul, 0u, 0u);
 

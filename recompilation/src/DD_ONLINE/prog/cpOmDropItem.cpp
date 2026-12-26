@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cpOmDropItem.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -16,13 +17,17 @@
 #include "cpOmGather.h"
 #include "../../generated/shared/nDDOMath.h"
 #include "../../generated/shared/nDDOModel.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nLayout.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/sArea.h"
 #include "../../XFramework/sCollision.h"
 #include "sFlag.h"
 #include "../../XFramework/sMain.h"
 #include "sOmManager.h"
 #include "sSetManager.h"
+#include "../../XFramework/uBaseModel.h"
 #include "../../XFramework/uCoord.h"
 #include "uDDOModel.h"
 #include "uGUIPick01.h"
@@ -49,7 +54,6 @@ cpOmDropItem::cpOmDropItem() : mRno(0u) {
 }
 
 cpOmDropItem::~cpOmDropItem() {
-    // Approximate from the ELF
 }
 
 void cpOmDropItem::setOwner(MtObject* pOwner) {
@@ -57,9 +61,28 @@ void cpOmDropItem::setOwner(MtObject* pOwner) {
     mpModel = static_cast<uOmModel*>(pOwner);
 }
 
-__attribute__((weak)) void cpOmDropItem::setup() {
-    DDON_STUB("cpOmDropItem::setup")
-    /* stub */
+void cpOmDropItem::setup() {
+    if (mpModel == nullptr) {
+        return;
+    } else {
+        if (mpModel->mOmComp.mpOmControl == nullptr) {
+            return;
+        } else {
+            if (mpModel->mOmComp.mpOmControl->mLot.mListStat == 255) {
+                mpModel->mOmComp.eraseObjCollision(mpModel);
+            }
+            cOmControl* v0_0 = mpModel->mOmComp.mpOmControl;
+            mDropGroupId = static_cast<s32>(nLayout::getUniqueIDLayoutGroup(v0_0->mLot.mDropId));
+            mDropLayerNo = 0;
+            mDropPosId = static_cast<s32>(nLayout::getUniqueIDLayoutID(mpModel->mOmComp.mpOmControl->mLot.mDropId));
+            if (static_cast<aStage*>(sArea::getInstance()->mpArea[2])->isRandStage()) {
+                mDropLayerNo = static_cast<s32>(static_cast<unsigned int>(mDropGroupId) / 10);
+            }
+            sOmManager::getInstance()->setUnitGroup(true, static_cast<uBaseModel*>(mpModel), 55u);
+            sOmManager::getInstance()->setUnitGroup(true, static_cast<uBaseModel*>(mpModel), 59u);
+            return;
+        }
+    }
 }
 
 __attribute__((weak)) void cpOmDropItem::move() {
@@ -88,9 +111,20 @@ void cpOmDropItem::updatePtr() {
     mpGUIPick = nullptr;
 }
 
-__attribute__((weak)) void cpOmDropItem::setTouch(uDDOModel* pUnit) {
-    DDON_STUB("cpOmDropItem::setTouch")
-    /* stub */
+void cpOmDropItem::setTouch(uDDOModel* pUnit) {
+    if (sFlag::getInstance()->chkFlag_Status(10) || mpTouchUnit || mpTouchUnit == pUnit) {
+        return;
+    }
+    if (mDropGroupId < 0 || mDropLayerNo < 0 || mDropPosId < 0) {
+        return;
+    }
+    if (mpModel && mpModel->mOmComp.mpOmControl->mLot.mListStat == 255) {
+        return;
+    }
+    mpTouchUnit = pUnit;
+    mGatherItem.reqGather(mDropGroupId, mDropLayerNo, mDropPosId, 1);
+    mRno = 1;
+    sFlag::getInstance()->setFlagOn_Status(10);
 }
 
 void cpOmDropItem::finishTouch(nDDOModel::TOUCH_RELEASE_TYPE type) {

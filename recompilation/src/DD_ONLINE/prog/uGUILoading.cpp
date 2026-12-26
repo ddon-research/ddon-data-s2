@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUILoading.h"
 #include "Protocol/PacketData/Loading.h"
 #include "../../MT/MtAllocator.h"
@@ -16,6 +17,9 @@
 #include "cNetGameServer.h"
 #include "../../XFramework/cResource.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -64,7 +68,7 @@ uGUILoading::uGUILoading() : uGUIBase(0u, false) {
     setArcTag(rArchiveListArray::convTagId("uGUILoading"), 0u, false);
 }
 
-__attribute__((noinline)) uGUILoading::~uGUILoading() {
+uGUILoading::~uGUILoading() {
     if (mpGUIRes != nullptr) {
         mpGUIRes->release();
         mpGUIRes = nullptr;
@@ -107,7 +111,6 @@ __attribute__((weak)) void uGUILoading::setup() {
 }
 
 void uGUILoading::kill() {
-    // Approximate from the ELF
     if (mpGUIRes != nullptr) {
         mpGUIRes->release();
         mpGUIRes = nullptr;
@@ -147,23 +150,149 @@ void uGUILoading::kill() {
     }
 }
 
-__attribute__((weak)) void uGUILoading::move() {
-    DDON_STUB("uGUILoading::move")
-    /* stub */
+void uGUILoading::move() {
+    this->uGUIBase::move();
+    if (mArcTicket != sArchiveManager::INVALID_TICKET && sArchiveManager::getInstance()->isTicketLoadFinish(mArcTicket)) {
+        MtString imgTagId;
+        MtString msgTagId;
+        {
+            MT_CHAR str[1024];
+            imgTagId.format("ld%04d_win_ID", mImgId);
+            sGUI::getInstance()->getPlatformFilePath(str, imgTagId);
+            imgTagId.format("%s", str);
+        }
+        msgTagId.format("loading_message_%03d", mLoadingId);
+        if (mpTexImg != nullptr) {
+            mpTexImg->release();
+            mpTexImg = nullptr;
+        }
+        if (mpLoadingMsg != nullptr) {
+            mpLoadingMsg->release();
+            mpLoadingMsg = nullptr;
+        }
+        mpTexImg = static_cast<rTexture*>(sArchiveManager::getInstance()->createRes(rArchiveListArray::convTagId(imgTagId), rArchiveListArray::convSearchId("RES_ID_TEX"), 1u, false));
+        mpLoadingMsg = static_cast<rGUIMessage*>(sArchiveManager::getInstance()->createRes(rArchiveListArray::convTagId(msgTagId), rArchiveListArray::convSearchId("RES_ID_MSG"), 1u, false));
+        if (mArcTicket != sArchiveManager::INVALID_TICKET) {
+            sArchiveManager::getInstance()->returnTicket(mArcTicket);
+            mArcTicket = sArchiveManager::INVALID_TICKET;
+        }
+        if (mpObjTexRefBack != nullptr && mpTexImg != nullptr) {
+            mpObjTexRefBack->setReferenceTexture(mpTexImg);
+            mpObjTexRefBack->setVisible(true);
+            changeUVSize();
+        }
+        if (mpLoadingMsg != nullptr && mpLoadingMsg->getMessageNum() != 0) {
+            if (!mIsUseLoadingInfoSdl) {
+                mMsg = mpLoadingMsg->getMessage(mMsgIdx);
+            }
+            setObjectMessage(mpObjMsgText, mMsg, 0, false);
+            if (mpInstMsg != nullptr) {
+                mpInstMsg->setVisible(true);
+            }
+            if (mpObjMsgText != nullptr) {
+                mpObjMsgText->setVisible(true);
+            }
+        }
+    }
 }
 
 void uGUILoading::updateInit() {
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUILoading::updateWait);
 }
 
-__attribute__((weak)) void uGUILoading::updateWait() {
-    DDON_STUB("uGUILoading::updateWait")
-    /* stub */
+void uGUILoading::updateWait() {
+    bool flag = sFlag::getInstance()->chkFlag_Status(8) | sFlag::getInstance()->chkFlag_Status(12);
+    if (mEnable == flag) {
+        return;
+    }
+    mEnable = flag;
+    if (flag) {
+        mLoadingId = -1;
+        mMsgIdx = 0;
+        mImgId = 0;
+        mIsUseLoadingInfoSdl = false;
+        const CLoadingInfoSchedule* pInfo = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getLoadingInfo();
+        if (pInfo != nullptr && sGame::getInstance() != nullptr && sArea::getInstance() != nullptr && static_cast<sAreaExt*>(sArea::getInstance())->isLobby(sGame::getInstance()->getNextStage()) && sGame::getInstance()->getLandIdFromStage(mStageNo) == 1) {
+            mIsUseLoadingInfoSdl = true;
+            mLoadingId = 0;
+            mImgId = pInfo->m_unImageId;
+            mMsg = pInfo->m_wstrText;
+        } else {
+            if (mpLoadingParam != nullptr && mAreaNo != 0) {
+                if (static_cast<sAreaExt*>(sArea::getInstance())->isLobby(mStageNo) && sGame::getInstance()->getLandIdFromStage(mStageNo) == 1) {
+                    mLoadingId = 0;
+                } else {
+                    for (u32 i = 0; i < mpLoadingParam->mArray.length(); i++) {
+                        if (mAreaNo == mpLoadingParam->mArray[i]->mAreaNo) {
+                            mLoadingId = i;
+                            break;
+                        }
+                    }
+                }
+            }
+            if (mLoadingId >= 0 && mpLoadingParam->mArray[mLoadingId]->mList.length() != 0) {
+                u32 uIdx = MtRandom::getInstance().randomU32() % mpLoadingParam->mArray[mLoadingId]->mList.length();
+                mMsgIdx = mpLoadingParam->mArray[mLoadingId]->mList[uIdx]->mMsgIdx;
+                mImgId = mpLoadingParam->mArray[mLoadingId]->mList[uIdx]->mImgId;
+            }
+        }
+        if (mpObjTexRefBack != nullptr) {
+            mpObjTexRefBack->setReferenceTexture(nullptr);
+            mpObjTexRefBack->setVisible(mAreaNo == 0);
+        }
+        if (mpInstMsg != nullptr) {
+            mpInstMsg->setVisible(false);
+        }
+        if (mArcTicket != sArchiveManager::INVALID_TICKET || !sArchiveManager::getInstance()->isTicketLoadFinish(mArcTicket)) {
+            if (mArcTicket != sArchiveManager::INVALID_TICKET) {
+                sArchiveManager::getInstance()->returnTicket(mArcTicket);
+                mArcTicket = sArchiveManager::INVALID_TICKET;
+            }
+        } else {
+            if (mpTexImg != nullptr) {
+                mpTexImg->release();
+                mpTexImg = nullptr;
+            }
+            if (mpLoadingMsg != nullptr) {
+                mpLoadingMsg->release();
+                mpLoadingMsg = nullptr;
+            }
+        }
+        mAreaNo = 0;
+        if (mLoadingId >= 0) {
+            MtString imgTagId;
+            MtString msgTagId;
+            {
+                MT_CHAR str[1024];
+                imgTagId.format("ld%04d_win_ID", mImgId);
+                sGUI::getInstance()->getPlatformFilePath(str, imgTagId);
+                imgTagId.format("%s", str);
+            }
+            msgTagId.format("loading_message_%03d", mLoadingId);
+            mArcTicket = sArchiveManager::getInstance()->IssueTicket();
+            sArchiveManager::getInstance()->addTagEx(mArcTicket, rArchiveListArray::convTagId(imgTagId));
+            sArchiveManager::getInstance()->addTagEx(mArcTicket, rArchiveListArray::convTagId(msgTagId));
+            sArchiveManager::getInstance()->attestationTicket(mArcTicket);
+        }
+        if (sFlag::getInstance()->chkFlag_Status(12)) {
+            if (mpObjTexRefBack != nullptr) {
+                mpObjTexRefBack->setVisible(false);
+            }
+            if (mpObjMsgText != nullptr) {
+                mpObjMsgText->setVisible(false);
+            }
+        }
+    }
+    updateDisp();
 }
 
-__attribute__((weak)) void uGUILoading::adjustScale() {
-    DDON_STUB("uGUILoading::adjustScale")
-    /* stub */
+void uGUILoading::adjustScale() {
+    if (mpInstMsg != nullptr) {
+        f32 fScaleRate = getScaleForDefaultResolution(1.0f);
+        setInstanceScale(mpInstMsg, fScaleRate);
+        mpInstMsg->setPositionX(mPos2InstMsgInit.x * fScaleRate);
+        mpInstMsg->setPositionY(mPos2InstMsgInit.y * fScaleRate);
+    }
 }
 
 inline uGUILoading::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

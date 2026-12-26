@@ -1,11 +1,10 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "cOcdMsgCtrl2.h"
-#include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
 #include "../../MT/MtDTI.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtPropertyList.h"
 #include "cContextInterface.h"
@@ -14,7 +13,10 @@
 #include "../../XFramework/cUnit.h"
 #include "cpOcdCtrl.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nObjCondition.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "uDDOModel.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
@@ -25,14 +27,18 @@ const MtDTI& cOcdMsgCtrl2::getDTI() const {
 }
 
 cOcdMsgCtrl2::cOcdMsgCtrl2() {
-    DDON_STUB("cOcdMsgCtrl2::cOcdMsgCtrl2")
-    /* stub */
+    mpOcdCtrl = nullptr;
+    mpModel = nullptr;
+    memset(&mCurrentData, 0, sizeof(mCurrentData));
+    mIsReceiveMsg = false;
+    mInitFlag = false;
+    mIsRecoverEnd = false;
 }
 
 cOcdMsgCtrl2::~cOcdMsgCtrl2() {
 }
 
-__attribute__((weak)) void cOcdMsgCtrl2::createProperty(MtPropertyList& s) {
+void cOcdMsgCtrl2::createProperty(MtPropertyList& s) {
 }
 
 void cOcdMsgCtrl2::updatePtr() {
@@ -126,17 +132,37 @@ void cOcdMsgCtrl2::callBackReceiveActiveLv(u32 OcdUID, u32 currentLv, u32 receiv
     }
 }
 
-__attribute__((weak)) u32 cOcdMsgCtrl2::checkResetActOcd() const {
-    DDON_STUB("cOcdMsgCtrl2::checkResetActOcd")
-    return {};
+u32 cOcdMsgCtrl2::checkResetActOcd() const {
+    if (mInitFlag) {
+        return 0;
+    }
+    if (mpModel == nullptr || mpOcdCtrl == nullptr) {
+        return 0;
+    }
+    cOcdActiveReqArray activeArray;
+    for (u32 bank = 0; bank < 7; bank++) {
+        activeArray[bank].fill(false);
+    }
+    cContextInterface& context = mpModel->getContextInterface();
+    for (u32 bank = 0; bank < 7; bank++) {
+        const MtTypedArray<cOcdInfo>& ocdList = mpOcdCtrl->getOcdList(bank);
+        for (u32 index = 0; index < ocdList.length(); index++) {
+            const nObjCondition::stOcdActiveData receiveData = context.getOcdActiveData(bank, index);
+            u32 currentLv = mCurrentData[bank][index].mActiveLv;
+            u32 receiveLv = receiveData.mActiveLv;
+            if (receiveLv > currentLv && currentLv == 0) {
+                activeArray[bank][index] = true;
+            }
+        }
+    }
+    return mpOcdCtrl->checkResetActOcd(activeArray);
 }
 
 inline cOcdMsgCtrl2::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cOcdMsgCtrl2::MyDTI cOcdMsgCtrl2::DTI("cOcdMsgCtrl2", &::MtObject::DTI, 480ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cOcdMsgCtrl2::MyDTI::newInstance() const {
-    DDON_STUB("cOcdMsgCtrl2::MyDTI::newInstance")
-    return nullptr;
+MtObject* cOcdMsgCtrl2::MyDTI::newInstance() const {
+    return new (16u) cOcdMsgCtrl2;
 }
 

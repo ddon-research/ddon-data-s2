@@ -130,6 +130,9 @@ inline cCamExParamTemplate::cCamExParamTemplate() {
     mScrAdjustFlag = 0u;
 }
 
+inline cCamExParamTemplate::~cCamExParamTemplate() {
+}
+
 inline void* cCamImpTemplate::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -145,7 +148,24 @@ inline cCamImpTemplate::cCamImpTemplate() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
-#include "../../MT/MtObject.h"
+#include "sCameraExt.h"
+
+inline const nCameraGame::cTemplateParam* cCamExParamTemplate::getTemplateParam(u32 index) const {
+    return static_cast<const nCameraGame::cTemplateParam*>(mTemplateParamArray.at(index));
+}
+
+inline u32 cCamExParamTemplate::getTemplateParamNum() const {
+    return mTemplateParamArray.length();
+}
+
+inline const cCamExParam* cCamImpTemplate::getExParam(u32 index) {
+    return static_cast<sCameraExt*>(sCamera::getInstance())->getCameraParamTemplate(index);
+}
+
+inline void cCamImpTemplate::setTemplateParam() {
+    const nCameraGame::cTemplateParam* pTempParam = mpParamTemplate->getTemplateParam(mIndex);
+    mpC->setTemplateParam(pTempParam);
+}
 
 inline MtAllocator* cCamExParamTemplate::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cCamExParamTemplate::DTI);
@@ -157,8 +177,4 @@ inline void* cCamImpTemplate::operator new(size_t sz, u32 align) {
 
 inline void cCamImpTemplate::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cCamImpTemplate::DTI)->memFree(p_addr);
-}
-
-inline void cCamImpTemplate::setTemplateParam() {
-    this->::cCamImpBase::mpC->mpTemplateParam = static_cast<const nCameraGame::cTemplateParam*>(this->mpParamTemplate->mTemplateParamArray.mpArray[this->mIndex]);
 }

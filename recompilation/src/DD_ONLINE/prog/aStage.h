@@ -27,8 +27,10 @@ class MtPropertyList;
 class MtVector3;
 class cArcLoaderBase;
 class cCamExParam;
+class cCycleQuestManagerBase;
 class cDayNightColorFogParam;
 class cFSMBase;
+class cFSMEvent;
 class cFSMOrder;
 class cFSMTaskCtrl;
 class cOmTreeControl;
@@ -36,10 +38,15 @@ class cPlDeadFlow;
 class cPrioThkCmdIsStageNo;
 class cPrioThkCmdIsStageType;
 class cSplitBgm;
+class cSplitLot;
 class cStageEpvCtrl;
 class cTalkMsgData;
 class cUnit;
+class cpPawnThink;
+class cpShlShotCtrl;
+class cpStatusChange;
 class cpTalk;
+namespace nSessionManager { class cNetSessionManager; }
 namespace nStage { struct stEventParam; }
 class rOccluderEx;
 class rPlantTree;
@@ -53,6 +60,13 @@ class rStageInfo;
 class rStartPos;
 class rWaypoint;
 class rZone;
+class sAreaExt;
+class sControlManager;
+class sEventManager;
+class sNetworkExt;
+class sQuestManagerExt;
+class sSoundManager;
+class sWorldOffset;
 class uColorCorrectFilter;
 class uDDOModel;
 class uEnemy;
@@ -95,11 +109,25 @@ using u8 = unsigned char;
 
 class aStage : public cArea
 {
+    friend class cCycleQuestManagerBase;
     friend class cFSMBase;
+    friend class cFSMEvent;
     friend class cFSMOrder;
     friend class cPrioThkCmdIsStageNo;
     friend class cPrioThkCmdIsStageType;
+    friend class cSplitLot;
+    friend class cpPawnThink;
+    friend class cpShlShotCtrl;
+    friend class cpStatusChange;
     friend class cpTalk;
+    friend class nSessionManager::cNetSessionManager;
+    friend class sAreaExt;
+    friend class sControlManager;
+    friend class sEventManager;
+    friend class sNetworkExt;
+    friend class sQuestManagerExt;
+    friend class sSoundManager;
+    friend class sWorldOffset;
     friend class uEnemy;
     friend class uGUIGaugeEnemy;
     friend class uGUIGaugeEnemyBoss;
@@ -659,6 +687,14 @@ inline void* aStage::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline bool aStage::isLobby() const {
+    return this->mStageType == 1;
+}
+
+inline bool aStage::isInitFade() const {
+    return this->mbInitFade;
+}
+
 inline s32 aStage::getStageNo() const {
     return this->mTrueStageNo;
 }
@@ -679,6 +715,10 @@ inline uStagePartsCtrl* aStage::getStagePartsCtrl() const {
     return this->mpStagePartsCtrl;
 }
 
+inline uStageRevivalPawn* aStage::getStageRevivalPawn() const {
+    return this->mpStageRevivalPawn;
+}
+
 inline uStageCraftPawnCtrl* aStage::getCraftPawnCtrl() const {
     return this->mpStageCraftPawnCtrl;
 }
@@ -695,6 +735,14 @@ inline u32 aStage::getStageMsgId() const {
     return this->mStageMsgId;
 }
 
+inline cTalkMsgData* aStage::getExmineMsgData() const {
+    return this->mpStageMsgData;
+}
+
+inline rStageConnect* aStage::getStageConnect() const {
+    return this->mpStageConnect;
+}
+
 inline s32 aStage::getJmpStatus() const {
     return this->mGuardData.mJmpStatus;
 }
@@ -709,6 +757,10 @@ inline u32 aStage::getJmpPosNo() const {
 
 inline void aStage::constructWeather() {
     this->mpLightSchdl = nullptr;
+}
+
+inline uSoundTrigger* aStage::getSoundTrigger() {
+    return this->mpSoundTrigger;
 }
 
 inline void aStage::constructSound() {
@@ -747,6 +799,10 @@ inline bool aStage::isFsmCancel() {
     return this->mbFsmCancel;
 }
 
+inline cTalkMsgData* aStage::getFSMEventMsgData() {
+    return this->mpFSMEventMsgData;
+}
+
 inline void aStage::initGetAnnounce() {
     this->mRnoGetAnnounce = 0;
     this->mRnoGetGameTimeBaseInfo = 0;
@@ -763,8 +819,55 @@ inline void aStage::initEventLoading() {
 #include "aTitle.h"
 #include "rStageInfo.h"
 #include "res_ptr.h"
+#include "sInputManager.h"
 #include "sZoneStatus.h"
 #include "../../XFramework/uScheduler.h"
+
+inline void aStage::clearStageFeature() {
+    for (u32 i = 0; i < FEATURE_MAX_NUM; i++) {
+        mStageFeature[i] = 0u;
+    }
+}
+
+inline u32 aStage::getNowBaseId() const {
+    return mNowBaseId;
+}
+
+inline rStageInfo* aStage::getStageInfo() const {
+    return mpStageInfo;
+}
+
+inline bool aStage::isBase() const {
+    return mIsBase;
+}
+
+inline bool aStage::isField() const {
+    return mStageType == 2;
+}
+
+inline bool aStage::isReleaseArchive() {
+    return !isHouse(mTrueStageNo);
+}
+
+inline bool aStage::isSafeArea() const {
+    return mStageType == 3;
+}
+
+inline void aStage::movePause() {
+    if (sInputManager::getInstance()->getCustomKeyTrigger(nKeyCustom::KEY_CUSTOM_UI_GAME_MENU, 0) != 0 ||
+        sInputManager::getInstance()->getSystemKeyTrigger(nKeyCustom::KEY_CUSTOM_UI_CANCEL, 0) != 0) {
+        sInputManager::getInstance()->setDisableInputGameByPauseMenu(false);
+        setRno1(1, 0);
+    }
+}
+
+inline void aStage::setJmpStageNo(s32 NewValue) {
+    mGuardData.mJmpStageNo = NewValue;
+}
+
+inline void aStage::setJmpStatus(s32 NewValue) {
+    mGuardData.mJmpStatus = NewValue;
+}
 
 inline void* aStage::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::aStage::DTI)->memAlloc(sz, align, ::aStage::DTI.::MtDTI::getID());

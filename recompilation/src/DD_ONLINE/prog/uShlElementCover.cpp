@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uShlElementCover.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -11,6 +12,9 @@
 #include "cEfcHandle.h"
 #include "../../generated/shared/nDDOGame.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rEffectProvider.h"
 #include "../../XFramework/rSoundRequest.h"
 #include "../../XFramework/sEffect.h"
@@ -37,7 +41,7 @@ MtDTI& cShlParamElemntCover::getShlDTI() const {
     return uShlElementCover::DTI;
 }
 
-__attribute__((weak)) void cShlParamElemntCover::createProperty(MtPropertyList& proplist) {
+void cShlParamElemntCover::createProperty(MtPropertyList& proplist) {
     cShlParamCustomConditionBase::createProperty(proplist);
     for (u8 i = 0; i < 10; i++) {
         proplist << MtProperty(static_cast<MtObject*>(this), "mAdjustRateCover", mAdjustRateCover, MtProperty::ATTR_ARRAY, 10);
@@ -68,16 +72,72 @@ void cShlParamElemntCover::createPropertySE(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mEffectInfo[nDDOGame::ELEMENT_TYPE_DARK].mSeReqNo", &mEffectInfo.elems[6].mSeReqNo, 0u, 0u);
 }
 
-__attribute__((weak)) void cShlParamElemntCover::copy(const cShlParamBase* pParamBase) {
-    DDON_STUB("cShlParamElemntCover::copy")
-    /* stub */
+void cShlParamElemntCover::copy(const cShlParamBase* pParamBase) {
+    this->cShlParamBase::copy(pParamBase);
+    const cShlParamElemntCover* pParam = static_cast<const cShlParamElemntCover*>(pParamBase);
+    isCondition = pParam->isCondition;
+    isAdd = pParam->isAdd;
+    goodStatus = pParam->goodStatus;
+    badStatus = pParam->badStatus;
+    HumanOriginalStatus = pParam->HumanOriginalStatus;
+    mInfo.mIsSetActiveTime = pParam->mInfo.mIsSetActiveTime;
+    mInfo.mActiveTime = pParam->mInfo.mActiveTime;
+    mInfo.mBoostLv = pParam->mInfo.mBoostLv;
+    mHosei[0] = pParam->mHosei[0];
+    mHosei[1] = pParam->mHosei[1];
+    mHosei[2] = pParam->mHosei[2];
+    mHosei[3] = pParam->mHosei[3];
+    mHosei[4] = pParam->mHosei[4];
+    mHosei[5] = pParam->mHosei[5];
+    mHosei[6] = pParam->mHosei[6];
+    mHosei[7] = pParam->mHosei[7];
+    mHosei[8] = pParam->mHosei[8];
+    mHosei[9] = pParam->mHosei[9];
+    mMyCustomSkillId = pParam->mMyCustomSkillId;
+    mEffectInfo.elems[0].mEpvIndex = pParam->mEffectInfo.elems[0].mEpvIndex;
+    mEffectInfo.elems[0].mEpvElement = pParam->mEffectInfo.elems[0].mEpvElement;
+    mEffectInfo.elems[0].mSeReqNo = pParam->mEffectInfo.elems[0].mSeReqNo;
+    mEffectInfo.elems[1].mEpvIndex = pParam->mEffectInfo.elems[1].mEpvIndex;
+    mEffectInfo.elems[1].mEpvElement = pParam->mEffectInfo.elems[1].mEpvElement;
+    mEffectInfo.elems[1].mSeReqNo = pParam->mEffectInfo.elems[1].mSeReqNo;
+    mEffectInfo.elems[2].mEpvIndex = pParam->mEffectInfo.elems[2].mEpvIndex;
+    mEffectInfo.elems[2].mEpvElement = pParam->mEffectInfo.elems[2].mEpvElement;
+    mEffectInfo.elems[2].mSeReqNo = pParam->mEffectInfo.elems[2].mSeReqNo;
+    mEffectInfo.elems[3].mEpvIndex = pParam->mEffectInfo.elems[3].mEpvIndex;
+    mEffectInfo.elems[3].mEpvElement = pParam->mEffectInfo.elems[3].mEpvElement;
+    mEffectInfo.elems[3].mSeReqNo = pParam->mEffectInfo.elems[3].mSeReqNo;
+    mEffectInfo.elems[4].mEpvIndex = pParam->mEffectInfo.elems[4].mEpvIndex;
+    mEffectInfo.elems[4].mEpvElement = pParam->mEffectInfo.elems[4].mEpvElement;
+    mEffectInfo.elems[4].mSeReqNo = pParam->mEffectInfo.elems[4].mSeReqNo;
+    mEffectInfo.elems[5].mEpvIndex = pParam->mEffectInfo.elems[5].mEpvIndex;
+    mEffectInfo.elems[5].mEpvElement = pParam->mEffectInfo.elems[5].mEpvElement;
+    mEffectInfo.elems[5].mSeReqNo = pParam->mEffectInfo.elems[5].mSeReqNo;
+    mEffectInfo.elems[6].mEpvIndex = pParam->mEffectInfo.elems[6].mEpvIndex;
+    mEffectInfo.elems[6].mEpvElement = pParam->mEffectInfo.elems[6].mEpvElement;
+    mEffectInfo.elems[6].mSeReqNo = pParam->mEffectInfo.elems[6].mSeReqNo;
+    mAdjustRateCover[0] = pParam->mAdjustRateCover[0];
+    adjustRateDamage[0] = pParam->adjustRateDamage[0];
+    mAdjustRateCover[1] = pParam->mAdjustRateCover[1];
+    adjustRateDamage[1] = pParam->adjustRateDamage[1];
+    mAdjustRateCover[2] = pParam->mAdjustRateCover[2];
+    adjustRateDamage[2] = pParam->adjustRateDamage[2];
+    mAdjustRateCover[3] = pParam->mAdjustRateCover[3];
+    adjustRateDamage[3] = pParam->adjustRateDamage[3];
+    mAdjustRateCover[4] = pParam->mAdjustRateCover[4];
+    adjustRateDamage[4] = pParam->adjustRateDamage[4];
+    mAdjustRateCover[5] = pParam->mAdjustRateCover[5];
+    adjustRateDamage[5] = pParam->adjustRateDamage[5];
+    mAdjustRateCover[6] = pParam->mAdjustRateCover[6];
+    adjustRateDamage[6] = pParam->adjustRateDamage[6];
+    mAdjustRateCover[7] = pParam->mAdjustRateCover[7];
+    adjustRateDamage[7] = pParam->adjustRateDamage[7];
+    mAdjustRateCover[8] = pParam->mAdjustRateCover[8];
+    adjustRateDamage[8] = pParam->adjustRateDamage[8];
+    mAdjustRateCover[9] = pParam->mAdjustRateCover[9];
+    adjustRateDamage[9] = pParam->adjustRateDamage[9];
 }
 
-inline cShlParamElemntCover::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cShlParamElemntCover::MyDTI cShlParamElemntCover::DTI("cShlParamElemntCover", &::cShlParamCustomConditionBase::DTI, 608ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cShlParamElemntCover::MyDTI::newInstance() const {
+MtObject* cShlParamElemntCover::MyDTI::newInstance() const {
     return new (MtMemoryAllocator::getAllocator(cShlParamElemntCover::DTI)->memAlloc(sizeof(cShlParamElemntCover), 16u, cShlParamElemntCover::DTI.getID())) cShlParamElemntCover;
 }
 
@@ -85,14 +145,14 @@ const MtDTI& uShlElementCover::getDTI() const {
     return uShlElementCover::DTI;
 }
 
-__attribute__((weak)) void uShlElementCover::setup() {
-    DDON_STUB("uShlElementCover::setup")
-    /* stub */
+void uShlElementCover::setup() {
+    this->uShlCondition<uShlBase>::setup();
 }
 
-__attribute__((weak)) void uShlElementCover::initSub() {
-    DDON_STUB("uShlElementCover::initSub")
-    /* stub */
+void uShlElementCover::initSub() {
+    uShlCustomConditionBase::initSub();
+    setCoverEffect();
+    setCoverSe();
 }
 
 void uShlElementCover::kill() {
@@ -116,9 +176,28 @@ void uShlElementCover::updateEfcHandle() {
     mpCoverEffHandle = nullptr;
 }
 
-__attribute__((weak)) void uShlElementCover::setCoverEffect() {
-    DDON_STUB("uShlElementCover::setCoverEffect")
-    /* stub */
+void uShlElementCover::setCoverEffect() {
+    if (mprEpv == nullptr) {
+        return;
+    }
+    if (mpOwner != nullptr && !mpOwner->mIsPlayer &&
+        (getShlParamBase()->efOption & cShlParamBase::EO_PL_ONLY) != 0) {
+        return;
+    }
+    
+    sEffectExt::EfcParam param;
+    if ((getShlParamBase()->efOption & cShlParamBase::EO_SHL_CONST) != 0) {
+        param.setParent(getEfctParent(), -1);
+    } else {
+        param.setPos(mPos);
+    }
+    uDDOModel* pOrigin = this;
+    if ((getShlParamBase()->efOption & cShlParamBase::EO_ORIGIN_ONER) != 0) {
+        pOrigin = mpOwner;
+    }
+    const cShlParamElemntCover* pParam = static_cast<const cShlParamElemntCover*>(getShlParamBase());
+    mpCoverEffHandle = static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(
+        mprEpv, pParam->mEffectInfo[mElementTypeCover].mEpvIndex, pParam->mEffectInfo[mElementTypeCover].mEpvElement, param, pOrigin);
 }
 
 void uShlElementCover::setElementTypeCover(nDDOGame::ELEMENT_TYPE type) {
@@ -130,12 +209,15 @@ __attribute__((weak)) void uShlElementCover::reCreateInfo() {
     /* stub */
 }
 
+MtObject* uShlElementCover::MyDTI::newInstance() const {
+    return new (16u) uShlElementCover;
+}
+
 inline uShlElementCover::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uShlElementCover::MyDTI uShlElementCover::DTI("uShlElementCover", &::uShlCustomConditionBase::DTI, 10976ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uShlElementCover::MyDTI::newInstance() const {
-    DDON_STUB("uShlElementCover::MyDTI::newInstance")
-    return nullptr;
-}
+inline cShlParamElemntCover::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cShlParamElemntCover::MyDTI cShlParamElemntCover::DTI("cShlParamElemntCover", &::cShlParamCustomConditionBase::DTI, 608ul, 0u, 0u);
 

@@ -15,7 +15,10 @@ nSyncPoint::cSyncPointDefinition::cSyncPointDefinition(nSyncPoint::eSyncPoint bs
 }
 
 nSyncPoint::cSyncPointDefinition::~cSyncPointDefinition() {
-    DDON_STUB("nSyncPoint::cSyncPointDefinition::~cSyncPointDefinition")
-    /* stub */
+    if (static_cast<s32>(mEsp) != -1) {
+        if (sSyncPoint::getInstance() != nullptr) {
+            sSyncPoint::getInstance()->updateStatus(mEsp);
+        }
+    }
 }
 

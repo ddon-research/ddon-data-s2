@@ -97,6 +97,7 @@ public:
 public:
     class Item : public MtObject
     {
+        friend class sApp;
     public:
         enum TYPE
         {
@@ -294,6 +295,23 @@ inline void* sApp::Item::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline u32 sApp::getEnterButtonAssign() {
+    return mEnterButtonAssign;
+}
+
+inline s32 sApp::getLanguage() {
+    return mLanguage;
+}
+
+inline bool sApp::isActive() {
+    // unproven
+    return mActive;
+}
+
+inline MT_CTSTR sApp::Item::getName() {
+    return mProp.getName();
+}
 
 inline void sApp::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sApp::DTI)->memFree(p_addr);

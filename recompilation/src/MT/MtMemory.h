@@ -8,22 +8,34 @@
 
 // Forward declarations
 class MtAllocator;
+class MtBlockAllocator;
 class MtCipher;
+class MtCipherStream;
 class MtCriticalSection;
 class MtDTI;
 class MtDataReader;
 class MtDataWriter;
 class MtDefaultAllocator;
+class MtFile;
+class MtHeapAllocator;
 namespace MtMemoryAllocator { class Initializer; }
+class MtMemoryCachedStream;
+class MtMemoryStream;
 namespace MtNet { namespace Utility { namespace PS4 { class Json; } } }
 class MtObject;
+class MtVirtualAllocator;
+class cBVHCollision;
+class cBrowserRenderDevicePS4;
 class cGUIUtility;
 class cGeneralPointPtr;
 namespace nDraw { class DepthStencilView; }
 
 namespace nDraw { class Texture; }
 namespace nDraw { class IndexBuffer; }
+namespace nDraw { class Texture; }
 namespace nDraw { class VertexBuffer; }
+namespace nNetMsg { class cDecoder; }
+namespace nNetMsgData { namespace Base { struct stMsgBaseData; } }
 namespace nNetMsgData { namespace Head { struct stMsgHead; } }
 namespace nNetwork { class Decoder; }
 namespace nNetwork { class ProtocolStandard; }
@@ -36,14 +48,18 @@ class rEffect2D;
 class rEffectAnim;
 class rEffectList;
 class rEffectStrip;
+class rMetaSetXml;
 class rVertices;
 class rVibration;
 class sBrowser;
+class sCapture;
 class sItemManager;
 class sMain;
 class sRender;
 class sSavedata;
+class sScene;
 class sScreenShot;
+class uMetaSet;
 class uMovie;
 class uSoundOcclusion;
 
@@ -61,6 +77,8 @@ using u64 = __uint64_t;
 // Functions the classes below befriend, declared first
 namespace MtMemoryAllocator { MtAllocator* getAllocator(const MtDTI& dti); }
 namespace MtMemoryAllocator { void setMtMemoryAllocator(const Initializer& init); }
+namespace nNetMsgData { namespace Base { stMsgBaseData* deserialize(const nNetMsgData::Head::stMsgHead& head, nNetMsg::cDecoder& dec); } }
+namespace nNetMsgData { namespace Base { void freeData(stMsgBaseData* pData); } }
 namespace nNetMsgData { namespace Head { stMsgHead* deserialize(nNetwork::Decoder& dec); } }
 namespace nNetMsgData { namespace Head { void freeData(stMsgHead* pData); } }
 
@@ -68,21 +86,34 @@ class MtMemory
 {
 
     friend class rZone;
+    friend class MtAllocator;
+    friend class MtBlockAllocator;
     friend class MtCipher;
+    friend class MtCipherStream;
     friend class MtDataReader;
     friend class MtDataWriter;
+    friend class MtFile;
+    friend class MtHeapAllocator;
     friend class MtMemoryAllocator::Initializer;
     friend MtAllocator* MtMemoryAllocator::getAllocator(const MtDTI& dti);
     friend void MtMemoryAllocator::setMtMemoryAllocator(const MtMemoryAllocator::Initializer& init);
+    friend class MtMemoryCachedStream;
+    friend class MtMemoryStream;
     friend class MtNet::Utility::PS4::Json;
     friend class MtObject;
+    friend class MtVirtualAllocator;
+    friend class cBVHCollision;
+    friend class cBrowserRenderDevicePS4;
     friend class cGUIUtility;
     friend class cGeneralPointPtr;
     friend class nDraw::DepthStencilView;
 
     friend class nDraw::Texture;
     friend class nDraw::IndexBuffer;
+    friend class nDraw::Texture;
     friend class nDraw::VertexBuffer;
+    friend nNetMsgData::Base::stMsgBaseData* nNetMsgData::Base::deserialize(const nNetMsgData::Head::stMsgHead& head, nNetMsg::cDecoder& dec);
+    friend void nNetMsgData::Base::freeData(nNetMsgData::Base::stMsgBaseData* pData);
     friend nNetMsgData::Head::stMsgHead* nNetMsgData::Head::deserialize(nNetwork::Decoder& dec);
     friend void nNetMsgData::Head::freeData(nNetMsgData::Head::stMsgHead* pData);
     friend class nNetwork::ProtocolStandard;
@@ -97,6 +128,7 @@ class MtMemory
     friend class rEffectAnim;
     friend class rEffectList;
     friend class rEffectStrip;
+    friend class rMetaSetXml;
     friend class rVertices;
 
     friend class rDeformWeightMap;
@@ -104,11 +136,14 @@ class MtMemory
 
     friend class cBVHCollision;
     friend class sBrowser;
+    friend class sCapture;
     friend class sItemManager;
     friend class sMain;
     friend class sRender;
     friend class sSavedata;
+    friend class sScene;
     friend class sScreenShot;
+    friend class uMetaSet;
     friend class uMovie;
     friend class uSoundOcclusion;
 public:
@@ -148,4 +183,49 @@ private:
 
 inline MtAllocator* MtMemory::getAllocator(u32 alloc_type) {
     return mpAllocatorType[alloc_type];
+}
+
+#include <string.h>
+inline void MtMemory::clear(void* padr, size_t size) {
+    memset(padr, 0, size);
+}
+
+inline void MtMemory::copy(void* pdst, const void* psrc, size_t size) {
+    memcpy(pdst, psrc, size);
+}
+
+inline bool MtMemory::equal(const void* a, const void* b, size_t size) {
+    const u64* t0 = static_cast<const u64*>(a);
+    const u64* t1 = static_cast<const u64*>(b);
+    size_t t2 = size / sizeof(u64);
+    for (u32 i = 0; i < t2; i++) {
+        if (t0[i] != t1[i]) {
+            return false;
+        }
+    }
+    const unsigned char* t3 = reinterpret_cast<const unsigned char*>(t0 + t2);
+    const unsigned char* t4 = reinterpret_cast<const unsigned char*>(t1 + t2);
+    size_t t5 = size % sizeof(u64);
+    for (u32 i = 0; i < t5; i++) {
+        if (t3[i] != t4[i]) {
+            return false;
+        }
+    }
+    return true;
+}
+
+inline MtAllocator* MtMemory::getAllocatorIndex(u32 index) {
+    return mpAllocator[index];
+}
+
+inline u32 MtMemory::getAllocatorNum() {
+    return mAllocatorNum;
+}
+
+inline void MtMemory::set(void* padr, s32 value, size_t size) {
+    memset(padr, value, size);
+}
+
+inline void MtMemory::setAllocator(u32 alloc_type, MtAllocator* p_alloc) {
+    mpAllocatorType[alloc_type] = p_alloc;
 }

@@ -98,3 +98,15 @@ public:
 inline void* cAIService::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
+
+// Included after the classes: the generic bodies below need these complete.
+#include "../MT/MtAllocator.h"
+#include "../MT/MtMemoryAllocator.h"
+
+inline void* cAIService::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cAIService::DTI)->memAlloc(sz, align, ::cAIService::DTI.::MtDTI::mID);
+}
+
+inline void cAIService::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cAIService::DTI)->memFree(p_addr);
+}

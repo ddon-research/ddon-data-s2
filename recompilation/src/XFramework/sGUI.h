@@ -20,19 +20,56 @@ class MtPropertyList;
 class MtUI;
 class aStage;
 class cDraw;
+class cFSMCamEv;
 class cGUIFontFilter;
 class cGUIInstMessage;
+class cGUIInstText;
 class cGUIMessageAnalyzer;
+class cGUIObjFreePolygonDDO;
 class cGUIObjMessage;
 class cGUIObjPolygon;
+class cGUIObjSoundReq;
 class cGUIObjTexture;
+class cGUIUtility;
+class cServerUIClientControl;
+class cTalkStateAreaMaster;
+class cTalkStateBase;
+class cTalkStateBazaar;
+class cTalkStateBeautyParlor;
+class cTalkStateClanBaseManage;
+class cTalkStateClanBaseRelease;
+class cTalkStateCycle;
+class cTalkStateEndQuest;
+class cTalkStateGrandMission;
+class cTalkStateGreeting;
+class cTalkStateInn;
+class cTalkStateJobMaster;
+class cTalkStatePPShop;
+class cTalkStatePartnerPawn;
+class cTalkStatePawn;
+class cTalkStatePawnExpeditionReward;
+class cTalkStatePawnExpeditionSally;
+class cTalkStateQuest;
+class cTalkStateRecoverWeak;
+class cTalkStateRevivalRecover;
+class cTalkStateSpecial;
+class cTalkStateStampBonus;
+class cTalkStateTraningRoom;
+class cpLockOnTargetManager;
 class cpOmBaseEx;
+class cpOmDelivery;
+class cpOmEventBoard;
+class cpOmFell;
+class cpOmMine;
+class cpOmNoticeBorad;
+class cpOmOutPost;
 class cpOmRanking;
 namespace nDraw { class IndexBuffer; }
 namespace nDraw { class Texture; }
 namespace nDraw { class VertexBuffer; }
 namespace nGUI { struct BufferObject; }
 namespace nGUI { struct CLASS_INFO; }
+namespace nGUI { class Draw; }
 namespace nGUI { struct ICON_INFO; }
 namespace nGUI { struct MTAG; }
 namespace nGUI { struct PROP_SETTER; }
@@ -41,17 +78,52 @@ class rGUI;
 class rGUIFont;
 class rGUIIconInfo;
 class rItemList;
+class sGUIExt;
+class sTalkManager;
 class uCharacterEdit;
 class uGUI;
+class uGUIAnnounce;
 class uGUIAreaMaster;
+class uGUIArisenCard;
+class uGUIArisenCardPop;
+class uGUIBase;
+class uGUIBazaar;
+class uGUIBazaarItemSearch;
+class uGUIBazaarPopItemList;
+class uGUIBoxGachaInfo;
 class uGUIBrowserBG;
+class uGUICaplinkFriendList;
+class uGUICaplinkTopMenu;
+class uGUICharacter;
+class uGUICharacterEdit;
 class uGUICharacterEditPopCard;
+class uGUICraft;
 class uGUIGPConfirm;
 class uGUIGPShop;
+class uGUIGPShopDialog;
+class uGUIGameMenu;
+class uGUIHudCustomSkillPallet;
+class uGUIItemBaggageEx;
+class uGUIItemBase01;
+class uGUIJobOrbTree;
 class uGUIJobSelect;
+class uGUIJobSelectCommon;
 class uGUIMap;
 class uGUIMapMini;
+class uGUINewspaper;
+class uGUIPSStore;
+class uGUIPawnExpedition;
+class uGUIPawnExpeditionResult;
+class uGUIPhoto;
+class uGUIPick01;
+class uGUIQuestDelivery;
+class uGUIQueueAnnounceQuestAllClear;
 class uGUIRetry;
+class uGUIRimStone;
+class uGUIShop;
+class uGUISkill;
+class uGUISubtitles;
+class uGUISystemMsg;
 
 // Declarations
 class sGUI;
@@ -69,24 +141,96 @@ using u32 = unsigned int;
 class sGUI : public cSystem
 {
     friend class aStage;
+    friend class cFSMCamEv;
     friend class cGUIInstMessage;
+    friend class cGUIInstText;
     friend class cGUIMessageAnalyzer;
+    friend class cGUIObjFreePolygonDDO;
     friend class cGUIObjMessage;
     friend class cGUIObjPolygon;
+    friend class cGUIObjSoundReq;
     friend class cGUIObjTexture;
+    friend class cGUIUtility;
+    friend class cServerUIClientControl;
+    friend class cTalkStateAreaMaster;
+    friend class cTalkStateBase;
+    friend class cTalkStateBazaar;
+    friend class cTalkStateBeautyParlor;
+    friend class cTalkStateClanBaseManage;
+    friend class cTalkStateClanBaseRelease;
+    friend class cTalkStateCycle;
+    friend class cTalkStateEndQuest;
+    friend class cTalkStateGrandMission;
+    friend class cTalkStateGreeting;
+    friend class cTalkStateInn;
+    friend class cTalkStateJobMaster;
+    friend class cTalkStatePPShop;
+    friend class cTalkStatePartnerPawn;
+    friend class cTalkStatePawn;
+    friend class cTalkStatePawnExpeditionReward;
+    friend class cTalkStatePawnExpeditionSally;
+    friend class cTalkStateQuest;
+    friend class cTalkStateRecoverWeak;
+    friend class cTalkStateRevivalRecover;
+    friend class cTalkStateSpecial;
+    friend class cTalkStateStampBonus;
+    friend class cTalkStateTraningRoom;
+    friend class cpLockOnTargetManager;
     friend class cpOmBaseEx;
+    friend class cpOmDelivery;
+    friend class cpOmEventBoard;
+    friend class cpOmFell;
+    friend class cpOmMine;
+    friend class cpOmNoticeBorad;
+    friend class cpOmOutPost;
     friend class cpOmRanking;
+    friend class nGUI::Draw;
     friend class rItemList;
+    friend class sGUIExt;
+    friend class sTalkManager;
     friend class uCharacterEdit;
+    friend class uGUIAnnounce;
     friend class uGUIAreaMaster;
+    friend class uGUIArisenCard;
+    friend class uGUIArisenCardPop;
+    friend class uGUIBase;
+    friend class uGUIBazaar;
+    friend class uGUIBazaarItemSearch;
+    friend class uGUIBazaarPopItemList;
+    friend class uGUIBoxGachaInfo;
     friend class uGUIBrowserBG;
+    friend class uGUICaplinkFriendList;
+    friend class uGUICaplinkTopMenu;
+    friend class uGUICharacter;
+    friend class uGUICharacterEdit;
     friend class uGUICharacterEditPopCard;
+    friend class uGUICraft;
     friend class uGUIGPConfirm;
     friend class uGUIGPShop;
+    friend class uGUIGPShopDialog;
+    friend class uGUIGameMenu;
+    friend class uGUIHudCustomSkillPallet;
+    friend class uGUIItemBaggageEx;
+    friend class uGUIItemBase01;
+    friend class uGUIJobOrbTree;
     friend class uGUIJobSelect;
+    friend class uGUIJobSelectCommon;
     friend class uGUIMap;
     friend class uGUIMapMini;
+    friend class uGUINewspaper;
+    friend class uGUIPSStore;
+    friend class uGUIPawnExpedition;
+    friend class uGUIPawnExpeditionResult;
+    friend class uGUIPhoto;
+    friend class uGUIPick01;
+    friend class uGUIQuestDelivery;
+    friend class uGUIQueueAnnounceQuestAllClear;
     friend class uGUIRetry;
+    friend class uGUIRimStone;
+    friend class uGUIShop;
+    friend class uGUISkill;
+    friend class uGUISubtitles;
+    friend class uGUISystemMsg;
 public:
     class MyDTI;
     struct DESC;
@@ -374,8 +518,16 @@ inline nDraw::VertexBuffer* sGUI::getVertexBuffer() const {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline nDraw::IndexBuffer* sGUI::getIndexBuffer() const {
+    return mpIndexBuffer[mBufferIndex];
+}
+
 inline MtAllocator* sGUI::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::sGUI::DTI);
+}
+
+inline void* sGUI::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::sGUI::DTI)->memAlloc(sz, align, ::sGUI::DTI.::MtDTI::mID);
 }
 
 inline void sGUI::operator delete(void* p_addr) {

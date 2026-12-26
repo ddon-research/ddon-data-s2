@@ -22,8 +22,22 @@ class MtObject;
 class MtQuaternion;
 class MtVector3;
 class cGeneralPointPtr;
+class cHumanActBaphometEXMWarp;
+class cHumanCustomDodgeBeforeBase;
+class cJob03ArrowChange;
+class cJob03ArrowChangeAir;
+class cJob06IceSpearBegin;
+class cJob07Custom07DivineCounter01;
+class cJob07Custom12CaelumMitte;
 class cpInput;
 class cpItemThrow;
+class cpJob01;
+class cpJob02;
+class cpJob04;
+class cpJob05;
+class cpJob07;
+class cpJob08;
+class cpJob09;
 class cpJob10;
 namespace nKeyCommand { struct stGenericParam; }
 namespace nKeyCommand { struct stKeyCommand; }
@@ -46,7 +60,21 @@ using u8 = unsigned char;
 
 class cpKeyCommand : public cpThinkBase
 {
+    friend class cHumanActBaphometEXMWarp;
+    friend class cHumanCustomDodgeBeforeBase;
+    friend class cJob03ArrowChange;
+    friend class cJob03ArrowChangeAir;
+    friend class cJob06IceSpearBegin;
+    friend class cJob07Custom07DivineCounter01;
+    friend class cJob07Custom12CaelumMitte;
     friend class cpItemThrow;
+    friend class cpJob01;
+    friend class cpJob02;
+    friend class cpJob04;
+    friend class cpJob05;
+    friend class cpJob07;
+    friend class cpJob08;
+    friend class cpJob09;
     friend class cpJob10;
     friend class uHuman;
 public:
@@ -232,6 +260,28 @@ inline void cpKeyCommand::clearAttackLockOnTarget() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline const cGeneralPointPtr& cpKeyCommand::getAttackLockOnTarget() const {
+    return mAttackLockOnTarget;
+}
+
+inline nKeyCommand::stKeyCommand* cpKeyCommand::getCommandTbl(s32 bank) const {
+    return mpCommandTbl[bank];
+}
+
+inline cpInput::unBtnInfo cpKeyCommand::getCstmBtnInfoTrg() {
+    // unproven
+    return mCstmBtnInfoTrg;
+}
+
+inline void cpKeyCommand::stActNoSet::init() {
+    mActNo = 0xffffffff;
+    mCancelSeq = 0xffff;
+}
+
+inline cpKeyCommand::stActNoSet::stActNoSet() {
+    init();
+}
 
 inline MtAllocator* cpKeyCommand::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpKeyCommand::DTI);

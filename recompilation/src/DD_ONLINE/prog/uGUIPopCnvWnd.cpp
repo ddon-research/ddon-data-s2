@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIPopCnvWnd.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -13,7 +14,10 @@
 #include "cGUIUtility.h"
 #include "../../XFramework/cResource.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nInputText.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/sGUI.h"
@@ -46,9 +50,22 @@ void* uGUIPopCnvWnd::operator new(size_t sz, u32 align) {
     return uGUIPopCnvWnd::getAllocator()->memAlloc(sz, align, uGUIPopCnvWnd::DTI.getID());
 }
 
+uGUIPopCnvWnd::uGUIPopCnvWnd() : uGUIBase(0u, false) {
+    memset(&mObj, 0, sizeof(mObj));
+    memset(&mInst, 0, sizeof(mInst));
+    mpGUIRes = nullptr;
+    mIsDispCompositionRectSide = false;
+    mIsVisible = false;
+    memset(&mCompositionRect, 0, sizeof(mCompositionRect));
+    setEndType(ENDTYPE_EXIT);
+    setArcTag(rArchiveListArray::convTagId("uGUIPopCnvWnd"), 0u, false);
+}
+
 uGUIPopCnvWnd::~uGUIPopCnvWnd() {
-    DDON_STUB("uGUIPopCnvWnd::~uGUIPopCnvWnd")
-    /* stub */
+    if (mpGUIRes != nullptr) {
+        mpGUIRes->release();
+        mpGUIRes = nullptr;
+    }
 }
 
 bool uGUIPopCnvWnd::loadResource() {
@@ -118,4 +135,6 @@ uGUIPopCnvWnd::MyDTI uGUIPopCnvWnd::DTI("uGUIPopCnvWnd", &::uGUIBase::DTI, 27136
 MtObject* uGUIPopCnvWnd::MyDTI::newInstance() const {
     return new (16u) uGUIPopCnvWnd;
 }
+
+template uGUIBase::cExGUIMessageObj<256>::~cExGUIMessageObj();
 

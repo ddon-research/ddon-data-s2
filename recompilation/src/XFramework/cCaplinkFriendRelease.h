@@ -121,6 +121,22 @@ inline nCaplink::FriendReleaseReqCtx::FriendReleaseReqCtx() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline void nCaplink::FriendReleaseAns::setLimmit(s32 limmit) {
+    mLimmit = limmit;
+}
+
+inline void nCaplink::FriendReleaseAns::setTotal(s32 total) {
+    mTotal = total;
+}
+
+inline nCaplink::FriendReleaseReqCtx::JsonParser::JsonParser() {
+    // unproven
+}
+
+inline void nCaplink::FriendReleaseReqCtx::JsonParser::setParent(nCaplink::FriendReleaseReqCtx* parent) {
+    mpParent = parent;
+}
+
 inline void nCaplink::FriendReleaseReqCtx::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCaplink::FriendReleaseReqCtx::DTI)->memFree(p_addr);
 }

@@ -140,9 +140,20 @@ inline void* cAISvFSM::FSMInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline cAISvFSM::FSMInfo::~FSMInfo() {
+    this->mpOwner = nullptr;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline cAISvFSM::FSMInfo::FSMInfo(cAIFSM* pFSM, cAISvFSM* po) {
+    mpFSM = pFSM;
+    mpNext = nullptr;
+    mpPrev = nullptr;
+    mpOwner = po;
+}
 
 inline void* cAISvFSM::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cAISvFSM::DTI)->memAlloc(sz, align, ::cAISvFSM::DTI.::MtDTI::mID);

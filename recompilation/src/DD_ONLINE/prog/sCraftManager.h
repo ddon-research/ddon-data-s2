@@ -47,6 +47,9 @@ class cItemParam;
 class cMenuCraftMenu;
 class cMenuGetCraftRecipeToServer;
 class cMenuMyPawnList;
+class cMenuPawnReqList;
+class cMenuPawnReqMenu;
+class cMenuRentalPawnList;
 class cPawnListParam;
 class cSeedGameSvConnection;
 class rCraftCapPass;
@@ -80,6 +83,9 @@ class sCraftManager : public cSystem
 {
     friend class cMenuCraftMenu;
     friend class cMenuMyPawnList;
+    friend class cMenuPawnReqList;
+    friend class cMenuPawnReqMenu;
+    friend class cMenuRentalPawnList;
     friend class cSeedGameSvConnection;
     friend class uGUICraft;
     friend class uStageCraftPawnCtrl;
@@ -220,6 +226,7 @@ public:
 public:
     class cCraftFinishNotice : public MtObject
     {
+        friend class sCraftManager;
     public:
         class MyDTI;
     public:
@@ -365,7 +372,6 @@ public:
         friend class cSeedGameSvConnection;
         friend class sCraftManager;
         friend class uGUICraft;
-        friend class uStageCraftPawnCtrl;
     public:
         enum RESULT
         {
@@ -768,6 +774,7 @@ public:
 public:
     class cCraftUpGradeItemList : public MtObject
     {
+        friend class sCraftManager;
     public:
         class MyDTI;
     public:
@@ -1338,6 +1345,10 @@ inline void sCraftManager::cCraftPawnCtrl::initCraftProgressList() {
     this->mIsCraftProgressComplete = false;
 }
 
+inline bool sCraftManager::cCraftPawnCtrl::isCraftProgressComplete() {
+    return this->mIsCraftProgressComplete;
+}
+
 inline void* sCraftManager::cCraftRankUp::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -1387,6 +1398,10 @@ inline sCraftManager::cCraftUpGradeItemList::cCraftUpGradeItemList() {
 inline sCraftManager::cCraftUpGradeItemList::~cCraftUpGradeItemList() {
 }
 
+inline u32 sCraftManager::cCraftUpGradeItemList::getBagType() const {
+    return this->mBagType;
+}
+
 inline u32 sCraftManager::cCraftUpGradeItemList::getItemNum() const {
     return this->mItemNum;
 }
@@ -1432,13 +1447,150 @@ inline sCraftManager::PawnCost::PawnCost() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "Protocol/PacketData/Pawn.h"
+#include "cNetGameServer.h"
+#include "../../XFramework/sNetwork.h"
+
+inline u32 sCraftManager::convCategoryToIndex(nCraft::E_CRAFT_RECIPE_CATEGORY_TYPE category) {
+    u32 index = category - 1;
+    return index < 27 ? index : 0;
+}
+
+inline rCraftCapPass* sCraftManager::getCraftCapRes() {
+    return mpCraftCap;
+}
 
 inline sCraftManager::cCraftPawnCtrl* sCraftManager::getCraftCtrl() {
     return &mCraftCtrl;
 }
 
+inline u32 sCraftManager::getMyPawnSkillLv(u32 index, u32 skill) {
+    cPawnListVec& list = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getMyPawnListRef();
+    if (index < list.length() && skill < 10) {
+        if (skill < list[index]->m_PawnListData.m_PawnCraftSkillList.size()) {
+            CDataPawnCraftSkill* pSkill = list[index]->m_PawnListData.m_PawnCraftSkillList.at(skill);
+            if (pSkill != nullptr) {
+                return pSkill->m_unLevel + 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline u32 sCraftManager::getPawnCraftNextExp(u32 rank) {
+    return getPawnCraftNextExp(mpCraftExp, rank);
+}
+
+inline u32 sCraftManager::getRentalPawnSkillLv(u32 index, u32 skill) {
+    cPawnListVec& list = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getRentalPawnListRef();
+    if (index < list.length() && skill < 10) {
+        if (skill < list[index]->m_PawnListData.m_PawnCraftSkillList.size()) {
+            CDataPawnCraftSkill* pSkill = list[index]->m_PawnListData.m_PawnCraftSkillList.at(skill);
+            if (pSkill != nullptr) {
+                return pSkill->m_unLevel + 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline void sCraftManager::initCraftRecipe(sCraftManager::RECIPE_TYPE recipeType, nCraft::E_CRAFT_RECIPE_CATEGORY_TYPE category) {
+    u32 index = category - nCraft::CRAFT_RECIPE_CATEGORY_TYPE_TOP;
+    if (index >= nCraft::CRAFT_RECIPE_CATEGORY_TYPE_NUM) {
+        index = 0;
+    }
+    if (recipeType == RECIPE_TYPE_CREATE) {
+        mRecipeControl[index].init();
+    } else if (recipeType == RECIPE_TYPE_UPGRADE) {
+        mGradeupRecipeControl[index].init();
+    }
+}
+
+inline void sCraftManager::resetKickParty() {
+    mKickPartyResult = KICK_PARTY_RESULT_WAIT;
+    mKickPartyCtr = 0u;
+    mKickPartyRno = 0u;
+    for (u32 i = 0; i < 8; i++) {
+        mKickPartyPawnId[i] = 0u;
+    }
+}
+
+inline u32 sCraftManager::PawnCost::getPawnCost() {
+    return mCostLv;
+}
+
+inline MT_CTSTR sCraftManager::cCraftPawnCtrl::getUpGradeUID() {
+    return mUpGradeUID;
+}
+
 inline void sCraftManager::cCraftPawnCtrl::setMakeGreatSuccess(bool isGreatSuccess) {
     mIsMakeGreatSuccess = isGreatSuccess;
+}
+
+inline void sCraftManager::cCraftPawnCtrl::setUpGradeDataUID(MT_CTSTR str) {
+    mCraftUpGradeData.setUID(str);
+}
+
+inline sCraftManager::cCraftRecipeControl::cCraftRecipeControl() {
+    init();
+}
+
+inline void* sCraftManager::cCraftRecipeControl::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::sCraftManager::cCraftRecipeControl::DTI)->memAlloc(sz, align, ::sCraftManager::cCraftRecipeControl::DTI.::MtDTI::getID());
+}
+
+inline void sCraftManager::cCraftRecipeControl::setLoadStatus(sCraftManager::cCraftRecipeControl::RECIPE_STATE state) {
+    mState = state;
+}
+
+inline sCraftManager::cCraftUpGrade::cCraftUpGrade() {
+    init();
+}
+
+inline void* sCraftManager::cCraftUpGrade::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::sCraftManager::cCraftUpGrade::DTI)->memAlloc(sz, align, ::sCraftManager::cCraftUpGrade::DTI.::MtDTI::getID());
+}
+
+inline void sCraftManager::cCraftUpGrade::setAddPoint(u32 num) {
+    mAddPoint = num;
+}
+
+inline void sCraftManager::cCraftUpGrade::setCharacterId(u32 characterId) {
+    mCharacterId = characterId;
+}
+
+inline void sCraftManager::cCraftUpGrade::setEquipSlot(nCharacterData::EQUIP_SLOT_TYPE equipSlot) {
+    mEquipSlot = equipSlot;
+}
+
+inline void sCraftManager::cCraftUpGrade::setEquipType(nCharacterData::EQUIP_TYPE equipType) {
+    mEquipType = equipType;
+}
+
+inline void sCraftManager::cCraftUpGrade::setPawnId(u32 pawnId) {
+    mPawnId = pawnId;
+}
+
+inline void sCraftManager::cCraftUpGrade::setTotalPoint(u32 num) {
+    mTotalPoint = num;
+}
+
+inline void sCraftManager::cCraftUpGrade::setUpGradeBeforeItem(u32 itemNo) {
+    mBeforeItemNo = itemNo;
+}
+
+inline void sCraftManager::cCraftUpGrade::setUpGradeHistory(CommonU32Vec& list) {
+    for (u32 i = 0; i < list.length(); i++) {
+        mUpGradeHistory.add(new (16u) CDataCommonU32(list[i]->m_unvalue));
+    }
+}
+
+inline void sCraftManager::cCraftUpGrade::setUpGradeItem(u32 itemNo) {
+    mItemNo = itemNo;
+}
+
+inline MT_CTSTR sCraftManager::cCraftUpGradeItemList::getUID() const {
+    return mWstrUID;
 }
 
 inline MtAllocator* sCraftManager::getAllocator() {
@@ -1503,8 +1655,16 @@ inline void sCraftManager::cCraftRankUp::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sCraftManager::cCraftRankUp::DTI)->memFree(p_addr);
 }
 
+inline void sCraftManager::cCraftUpGrade::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::sCraftManager::cCraftUpGrade::DTI)->memFree(p_addr);
+}
+
 inline void* sCraftManager::cCraftUpGradeItemList::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::sCraftManager::cCraftUpGradeItemList::DTI)->memAlloc(sz, align, ::sCraftManager::cCraftUpGradeItemList::DTI.::MtDTI::getID());
+}
+
+inline void sCraftManager::cCraftUpGradeItemList::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::sCraftManager::cCraftUpGradeItemList::DTI)->memFree(p_addr);
 }
 
 inline void* sCraftManager::cCraftIrReductionData::operator new(size_t sz, u32 align) {

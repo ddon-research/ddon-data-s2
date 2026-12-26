@@ -43,7 +43,6 @@ sAreaHit::sAreaHit() {
 }
 
 sAreaHit::~sAreaHit() {
-    // Approximate from the ELF
     if (mArray.mLength != 0) {
         u32 v0_0 = mArray.mLength;
         unsigned int i0_3 = 0;
@@ -81,7 +80,6 @@ MtUI* sAreaHit::createUI(MtProperty& prop) {
 }
 
 void sAreaHit::reset() {
-    // Approximate from the ELF
     if (mArray.mLength != 0) {
         u32 v0_0 = mArray.mLength;
         unsigned int i0_3 = 0;
@@ -126,9 +124,15 @@ __attribute__((weak)) void sAreaHit::areaReset() {
     /* stub */
 }
 
-__attribute__((weak)) void sAreaHit::moveJob(uintptr move) {
-    DDON_STUB("sAreaHit::moveJob")
-    /* stub */
+void sAreaHit::moveJob(uintptr move) {
+    MoveJob* p_move = reinterpret_cast<MoveJob*>(move);
+    u32 ii = 0;
+    if (p_move->array_num != 0) {
+        do {
+            p_move->ah_array[ii]->move();
+            ii += 1u;
+        } while (ii < p_move->array_num);
+    }
 }
 
 void sAreaHit::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
@@ -317,7 +321,7 @@ inline sAreaHit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 i
 
 sAreaHit::MyDTI sAreaHit::DTI("sAreaHit", &::cSystem::DTI, 8352ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* sAreaHit::MyDTI::newInstance() const {
+MtObject* sAreaHit::MyDTI::newInstance() const {
     return new (16u) sAreaHit;
 }
 

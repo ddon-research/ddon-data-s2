@@ -9,9 +9,23 @@
 #include "../MT/MtNetMediator.h"
 #include "../MT/MtObject.h"
 #include "../MT/MtString.h"
+#include "../generated/shared/libhttp.h"
+#include "../generated/shared/libssl.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
+
+extern "C" int sceHttpDeleteConnection(int);
+extern "C" int sceHttpDeleteRequest(int);
+extern "C" int sceHttpDeleteTemplate(int);
+using SceHttpEpollHandle = void*;
+extern "C" int sceHttpDestroyEpoll(int, SceHttpEpollHandle);
+using _Sizet = long unsigned int;
+using size_t = _Sizet;
+extern "C" int sceHttpSendRequest(int, const void*, size_t);
+extern "C" int sceHttpUnsetEpoll(int);
+using SceHttpEpollHandle = void*;
+extern "C" int sceHttpWaitRequest(SceHttpEpollHandle, SceHttpNBEvent*, int, int);
 
 const MtDTI& cHttpClient::getDTI() const {
     return cHttpClient::DTI;
@@ -21,12 +35,12 @@ void* cHttpClient::operator new(size_t sz, u32 align) {
     return MtMemoryAllocator::getAllocator(cHttpClient::DTI)->memAlloc(sz, align, cHttpClient::DTI.mID);
 }
 
-__attribute__((weak)) void cHttpClient::operator delete(void* p_addr) {
+void cHttpClient::operator delete(void* p_addr) {
     MtMemoryAllocator::getAllocator(cHttpClient::DTI)->memFree(p_addr);
 }
 
 cHttpClient::cHttpClient() {
-    // Approximate from the ELF
+    mCertificateName.value = nullptr;
     mEpollHandle = nullptr;
     mState = 0;
     mpListener = nullptr;
@@ -38,6 +52,7 @@ cHttpClient::cHttpClient() {
     mRequestId = 0;
     mTemplateId = 0;
     mConnectionId = 0;
+    mUrlStr.value = nullptr;
     mpUserAgentString = cHttpClient::mpDefaultUserAgent;
     mSecurityFlags = 0;
     mRedirectPolicy = 0;
@@ -47,13 +62,24 @@ cHttpClient::cHttpClient() {
     mSocketLib = 8;
 }
 
-__attribute__((noinline)) cHttpClient::~cHttpClient() {
-    DDON_STUB("cHttpClient::~cHttpClient")
-    /* stub */
+cHttpClient::~cHttpClient() {
+    if (mState != 0) {
+        if (mpRequestUrl != nullptr) {
+            MtMemoryAllocator::getAllocator(cHttpClient::DTI)->memFree(static_cast<void*>(mpRequestUrl));
+            mpRequestUrl = nullptr;
+        }
+        if (mpRequestData != nullptr) {
+            mpRequestData = nullptr;
+        }
+        nativeFinal();
+        if (mState != 0) {
+            mState = 0;
+            mPhase = 0;
+        }
+    }
 }
 
 s32 cHttpClient::move() {
-    // Approximate from the ELF
     switch (static_cast<unsigned int>(mState - 1)) {
         case 0:
         {
@@ -127,7 +153,7 @@ s32 cHttpClient::move() {
     }
 }
 
-__attribute__((weak)) s32 cHttpClient::sendRequest(cHttpClient::Listener* pListener, MT_CTSTR pUrn, MT_CTSTR pUrl, s32 method, MT_CTSTR pHeader, MT_CTSTR pData, s32 cData) {
+s32 cHttpClient::sendRequest(cHttpClient::Listener* pListener, MT_CTSTR pUrn, MT_CTSTR pUrl, s32 method, MT_CTSTR pHeader, MT_CTSTR pData, s32 cData) {
     if (mState != STATUS_DONE) {
         return ERROR_GENERAL;
     }
@@ -171,9 +197,24 @@ __attribute__((weak)) s32 cHttpClient::nativeSend(MT_CTSTR pUrn, MT_CTSTR pUrl, 
     return {};
 }
 
-__attribute__((weak)) void cHttpClient::nativeFinal() {
-    DDON_STUB("cHttpClient::nativeFinal")
-    /* stub */
+void cHttpClient::nativeFinal() {
+    if (mRequestId > 0) {
+        sceHttpUnsetEpoll(mRequestId);
+        sceHttpDeleteRequest(mRequestId);
+    }
+    mRequestId = 0;
+    if (mConnectionId > 0) {
+        sceHttpDeleteConnection(mConnectionId);
+    }
+    mConnectionId = 0;
+    if (mTemplateId > 0) {
+        sceHttpDeleteTemplate(mTemplateId);
+    }
+    mTemplateId = 0;
+    if (mEpollHandle != nullptr) {
+        sceHttpDestroyEpoll((MtNetMediator::mpInstance)->MtNetMediator::getLibhttpContextId(), mEpollHandle);
+    }
+    mEpollHandle = nullptr;
 }
 
 __attribute__((weak)) void cHttpClient::nativeRead() {
@@ -181,9 +222,42 @@ __attribute__((weak)) void cHttpClient::nativeRead() {
     /* stub */
 }
 
-__attribute__((weak)) void cHttpClient::nativeWait() {
-    DDON_STUB("cHttpClient::nativeWait")
-    /* stub */
+void cHttpClient::nativeWait() {
+    if (mLastRequestRet == 0) {
+        mReadStartTime = MtNetTime::mInstance.getTotalTime();
+        if (mState != 2) {
+            mState = 2;
+            mPhase = 0;
+        }
+    } else {
+        if (mLastRequestRet == -2143088510) {
+            SceHttpNBEvent nbev;
+            s32 ret = sceHttpWaitRequest(mEpollHandle, &nbev, 1, 0);
+            if (ret > -1) {
+                int t0 = sceHttpSendRequest(mRequestId, static_cast<const void*>(mpData), mcData);
+                mLastRequestRet = t0;
+                if (mLastRequestRet != -2143088510) {
+                    if (mLastRequestRet <= -1) {
+                        if (mpListener != nullptr) {
+                            mpListener->onErrorEncounterd(t0);
+                        }
+                        if (mState != 4) {
+                            mState = 4;
+                            mPhase = 0;
+                        }
+                    }
+                }
+            } else {
+                if (mpListener != nullptr) {
+                    mpListener->onErrorEncounterd(ret);
+                }
+                if (mState != 4) {
+                    mState = 4;
+                    mPhase = 0;
+                }
+            }
+        }
+    }
 }
 
 __attribute__((weak)) MT_CTSTR cHttpClient::parseHeader(MtString& field_str, MtString& data_str, MT_CTSTR str_ptr) {
@@ -198,7 +272,6 @@ cHttpClient::MyDTI cHttpClient::DTI("cHttpClient", &::MtObject::DTI, 32968ul, 0u
 MT_CTSTR cHttpClient::mpDefaultUserAgent = "";
 
 MtObject* cHttpClient::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cHttpClient;
 }
 

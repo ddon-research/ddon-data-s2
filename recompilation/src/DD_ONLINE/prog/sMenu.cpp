@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "sMenu.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -15,7 +16,10 @@
 #include "cMenuEntryBoard.h"
 #include "cNetSessionManager.h"
 #include "../../XFramework/cSystem.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nMenu.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "sContextManager.h"
 #include "../../XFramework/sMain.h"
 #include "../../XFramework/sNetwork.h"
@@ -73,7 +77,7 @@ void sMenu::move() {
     }
 }
 
-__attribute__((weak)) void sMenu::reset() {
+void sMenu::reset() {
 }
 
 bool sMenu::isMaskMenu(const nMenu::MENU_PARTS* pParts, u32 index) {
@@ -125,24 +129,18 @@ bool sMenu::isMaskMenu(const nMenu::MENU_PARTS& Parts) {
 }
 
 bool sMenu::checkMask(u32 attr) {
-    // Approximate from the ELF
+    bool isMask;
     bool isLeader = static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->isPartyLeader();
-    bool t0 = sContextManager::getInstance()->isExistPartyPawn(static_cast<u8>(1), 0u, false);
-    if (((attr >> 8) & 1u) != 0) {
-        if (!isLeader) {
-            if (((attr >> 8) & 128u) != 0) {
-                if (!t0) {
-                }
-            }
-            return true;
-        }
+    bool isNotLeader = !isLeader;
+    bool isNotExistPawn = !sContextManager::getInstance()->isExistPartyPawn(1, 0, false);
+    isMask = (attr & 0x1) != 0;
+    if ((attr & 0x100) != 0 && isNotLeader) {
+        isMask = true;
     }
-    if (((attr >> 8) & 128u) != 0) {
-        if (!t0) {
-            return true;
-        }
+    if ((attr & 0x8000) != 0 && isNotExistPawn) {
+        isMask = true;
     }
-    return static_cast<bool>(attr & 1u);
+    return isMask;
 }
 
 __attribute__((weak)) bool sMenu::isReadyWait() {
@@ -150,19 +148,23 @@ __attribute__((weak)) bool sMenu::isReadyWait() {
     return {};
 }
 
-__attribute__((weak)) bool sMenu::isChangeServer() {
-    DDON_STUB("sMenu::isChangeServer")
-    return {};
+bool sMenu::isChangeServer() {
+    if (mMenuArray.MtArray::find(&sMenu::getInstance()->mMenuServerList) >= 0 && sMenu::getInstance()->mMenuServerList.isChangeServer()) {
+        return true;
+    }
+    return false;
 }
 
-__attribute__((weak)) void sMenu::entryMenu(cMenuBase* pMenu) {
-    DDON_STUB("sMenu::entryMenu")
-    /* stub */
+void sMenu::entryMenu(cMenuBase* pMenu) {
+    if (mMenuArray.MtArray::find(pMenu) < 0) {
+        mMenuArray.add(pMenu);
+    }
+    pMenu->setNowMove(true);
 }
 
-__attribute__((weak)) void sMenu::eraseMenu(cMenuBase* pMenu) {
-    DDON_STUB("sMenu::eraseMenu")
-    /* stub */
+void sMenu::eraseMenu(cMenuBase* pMenu) {
+    mMenuArray.erase(pMenu);
+    pMenu->setNowMove(false);
 }
 
 void sMenu::updateMenu(cMenuBase* pMenu) {
@@ -171,27 +173,11 @@ void sMenu::updateMenu(cMenuBase* pMenu) {
 }
 
 bool sMenu::checkMoveMenu(cMenuBase* pMenu, bool checkNowMove) {
-    // Approximate from the ELF
-    if (mMenuArray.mLength != 0) {
-        unsigned int i1 = 0;
-        do {
-            if (pMenu == mMenuArray.mpArray[i1]) {
-                if (static_cast<int>(i1) > -1) {
-                    if (checkNowMove) {
-                        if (pMenu->getNowMove()) {
-                            return true;
-                        } else {
-                            return false;
-                        }
-                    } else {
-                        return true;
-                    }
-                } else {
-                    return false;
-                }
-            }
-            i1 += 1u;
-        } while (i1 < mMenuArray.mLength);
+    if (mMenuArray.find(pMenu) >= 0) {
+        if (checkNowMove && !pMenu->getNowMove()) {
+            return false;
+        }
+        return true;
     }
     return false;
 }

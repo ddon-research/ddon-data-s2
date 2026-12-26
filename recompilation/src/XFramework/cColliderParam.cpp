@@ -10,7 +10,7 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) void cColliderGeometryParam::usage() {
+void cColliderGeometryParam::usage() {
 }
 
 const MtDTI& cColliderGeometryParam::getDTI() const {
@@ -37,18 +37,14 @@ u32 cColliderGeometryParam::getAttribute() const {
     return mAttribute;
 }
 
-__attribute__((weak)) void cColliderGeometryParam::setDummyU16(u16) {
+void cColliderGeometryParam::setDummyU16(u16) {
 }
-
-inline cColliderGeometryParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cColliderGeometryParam::MyDTI cColliderGeometryParam::DTI("cColliderGeometryParam", &::nCollision::cAllocaterIntermediate::DTI, 16ul, 0u, 0u);
 
 MtObject* cColliderGeometryParam::MyDTI::newInstance() const {
     return new (16u) cColliderGeometryParam;
 }
 
-__attribute__((weak)) void cColliderNodeParam::usage() {
+void cColliderNodeParam::usage() {
 }
 
 const MtDTI& cColliderNodeParam::getDTI() const {
@@ -118,14 +114,18 @@ u32 cColliderNodeParam::getActiveUseFunctionID() const {
     return mActiveUseFunctionID;
 }
 
-__attribute__((weak)) void cColliderNodeParam::setDummyU16(u16) {
+void cColliderNodeParam::setDummyU16(u16) {
+}
+
+MtObject* cColliderNodeParam::MyDTI::newInstance() const {
+    return new (16u) cColliderNodeParam;
 }
 
 inline cColliderNodeParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cColliderNodeParam::MyDTI cColliderNodeParam::DTI("cColliderNodeParam", &::nCollision::cAllocaterIntermediate::DTI, 48ul, 0u, 0u);
 
-MtObject* cColliderNodeParam::MyDTI::newInstance() const {
-    return new (16u) cColliderNodeParam;
-}
+inline cColliderGeometryParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cColliderGeometryParam::MyDTI cColliderGeometryParam::DTI("cColliderGeometryParam", &::nCollision::cAllocaterIntermediate::DTI, 16ul, 0u, 0u);
 

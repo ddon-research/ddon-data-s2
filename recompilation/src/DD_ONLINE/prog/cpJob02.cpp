@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include <ymath.h>
 #include "cpJob02.h"
 #include "../../MT/MtAllocator.h"
@@ -10,6 +11,7 @@
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtPrimitive3D.h"
+#include "cActList.h"
 #include "cCharParamEnemy.h"
 #include "cContext.h"
 #include "cContextInterface.h"
@@ -44,11 +46,15 @@
 #include "cpShlShotCtrl.h"
 #include "../../generated/shared/nDDOMath.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "../../generated/shared/nHuman.h"
 #include "nHumanMsg.h"
 #include "nKeyCommand.h"
 #include "nObjCondition.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rAttackParam.h"
+#include "rCollGeom.h"
 #include "../../XFramework/rSoundRequest.h"
 #include "sArchiveManager.h"
 #include "../../XFramework/sArea.h"
@@ -80,6 +86,9 @@
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
+
+namespace nHuman { extern const cActList HumanJob02BaseActList[53]; }
+namespace nHuman { extern const cActList HumanJob02CustomActList[59]; }
 
 nKeyCommand::stKeyCommand Job02BaseActCommand[34] = {
     {8242, 4294967295, 10, 1, 4, 2, 0, 3, 4, 1, 66, 0, 255, false},
@@ -196,18 +205,28 @@ void* cpJob02::operator new(size_t sz, u32 align) {
     return cpJob02::getAllocator()->memAlloc(sz, align, cpJob02::DTI.getID());
 }
 
-cpJob02::cpJob02() {
-    DDON_STUB("cpJob02::cpJob02")
-    /* stub */
+cpJob02::cpJob02() : mpWire(nullptr), mIsBakuensenSet(false), mIsWireHit(false), mWireHitPos(MtVector3::Zero), mIsAvoid_CS03(false), mIsLockOnMode(false), mLookAtPos(MtVector3::Zero), mCheckPhase(0), mCustom06WaitTime(0.0f), mSeocndJumpCount(0) {
+    mCS12CounterType = static_cast<cpJob02::eCS12CounterType>(0);
+    mIsCaounterWait = false;
+    mCs10HitPos = MtVector3::Zero;
+    mIsCs10HitCamera = false;
+    mAirCountCS14 = 0;
+    mAirCountCS13 = 0;
+    mCs10HitCameraTimer = 0.0f;
+    mpShlBakuensen = nullptr;
+    mAirKamaeNaoshiCnt = 0;
 }
 
 cpJob02::~cpJob02() {
-    // Approximate from the ELF
 }
 
-__attribute__((weak)) void cpJob02::setup() {
-    DDON_STUB("cpJob02::setup")
-    /* stub */
+void cpJob02::setup() {
+    this->cpJobBase::setup();
+    cpRootComponent* pRootComponent = static_cast<cpRootComponent*>(getRootComponent());
+    if (pRootComponent == nullptr) {
+        return;
+    }
+    pRootComponent->compMoveAfter.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpJob02::compMoveAfter, "");
 }
 
 void cpJob02::before() {
@@ -221,7 +240,6 @@ void cpJob02::before() {
 }
 
 void cpJob02::update() {
-    // Approximate from the ELF
     this->cpJobBase::update();
     mKaenkoromoInfo.update(*mpHuman);
     updateLookAtPos();
@@ -236,7 +254,7 @@ void cpJob02::update() {
     if (!t0->isMaster()) {
         return;
     }
-    if ((t0->uDDOModel::mUnitId & 8u) == 0) {
+    if (!t0->uDDOModel::mIsPlayer) {
         return;
     }
     if (!mIsCs10HitCamera) {
@@ -281,9 +299,34 @@ void cpJob02::reset() {
     mpWire = nullptr;
 }
 
-__attribute__((weak)) void cpJob02::setupJobData() {
-    DDON_STUB("cpJob02::setupJobData")
-    /* stub */
+void cpJob02::setupJobData() {
+    this->cpJobBase::setupJobData();
+    if (mpHuman == nullptr) {
+        return;
+    }
+    mpHuman->getActMgrPtr()->setActionList(1u, nHuman::HumanJob02CustomActList, static_cast<rActionParam*>(nullptr));
+    mpHuman->getActMgrPtr()->setActionList(2u, nHuman::HumanJob02BaseActList, static_cast<rActionParam*>(nullptr));
+    setJobMotion("job02", "RES_ID_M0002_CO_LMT", 768u);
+    setJobMotion("job02", "RES_ID_M0002_AT_LMT", 1024u);
+    setJobMotionParam("job02", "RES_ID_M0002_CO_MOTPARAM", 768u);
+    setJobMotionParam("job02", "RES_ID_M0002_AT_MOTPARAM", 1024u);
+    setJobParam("job02", "RES_ID_JOB02PARAM_AJP");
+    setJumpParam("job02", "RES_ID_JOB02JMPPARAM_JMP");
+    setCollision("job02", "RES_ID_JOB02_ATK_COL", 1u);
+    setShlParam("job02", "RES_ID_JOB02_SHL");
+    setEpvData("job02", "RES_ID_P_PL0002_EPV");
+    setJobSe("job02", "RES_ID_JOB_02_SRQR");
+    setStaminaParam("job02", "RES_ID_JOB02_SDT");
+    createWireModel("job02");
+    if (mpHuman->isMaster()) {
+        setCameraParam("job02", "RES_ID_PL02_CPL");
+    }
+    if (mpHuman->mpKeyCommand == nullptr) {
+        return;
+    }
+    mpHuman->mpKeyCommand->setCommandTbl(1, Job02BaseActCommand);
+    mpHuman->mpKeyCommand->setCommandTbl(0, Job02CustomSkillCommand);
+    mpHuman->mpKeyCommand->mpFuncCmdTbl.elems[0] = Job02FuncCommandTbl;
 }
 
 void cpJob02::setupJobDataSafeArea() {
@@ -324,46 +367,110 @@ void cpJob02::applyWorldOffset(const MtVector3& offset, const MtVector3& absolut
     mLookAtPos.z = offset.z + mLookAtPos.z;
 }
 
-__attribute__((weak)) void cpJob02::callbackCatch(cHitInfo* pHitInfo) {
+void cpJob02::callbackCatch(cHitInfo* pHitInfo) {
 }
 
-__attribute__((weak)) void cpJob02::callbackCatch_Shl(cShlNotifyInfo* pInfo) {
+void cpJob02::callbackCatch_Shl(cShlNotifyInfo* pInfo) {
     const cAttackParam* pAtkParam = *reinterpret_cast<const cAttackParam* const*>(reinterpret_cast<const char*>(pInfo) + 0x8);
     uDDOModel* pDfdModel = *reinterpret_cast<uDDOModel* const*>(reinterpret_cast<const char*>(pInfo) + 0x18);
     MtVector3 hitPos = *reinterpret_cast<const MtVector3*>(reinterpret_cast<const char*>(pInfo) + 0x30);
     callbackCatch_sub(pAtkParam, pDfdModel, hitPos);
 }
 
-__attribute__((weak)) void cpJob02::callbackDamage(cHitInfo* pHitInfo) {
+void cpJob02::callbackDamage(cHitInfo* pHitInfo) {
 }
 
 void cpJob02::callbackAttack(cHitInfo* pHitInfo) {
-    // Approximate from the ELF
     uHuman* t0 = mpHuman;
-    if (t0 != nullptr) {
-        if (t0->isMaster()) {
-            if ((t0->uDDOModel::mUnitId & 8u) != 0) {
-                if (!mIsCs10HitCamera) {
-                    if (mpHuman->getActMgrPtr()->getActionNo() == 4126) {
-                        mCs10HitPos.x = pHitInfo->mHitPos.x;
-                        mCs10HitPos.y = pHitInfo->mHitPos.y;
-                        mCs10HitPos.z = pHitInfo->mHitPos.z;
-                        mCs10HitPos.pad_ = 0.0f;
+    if (t0 == nullptr) {
+        return;
+    }
+    if (t0->isMaster()) {
+        if (t0->uDDOModel::mIsPlayer) {
+            if (!mIsCs10HitCamera) {
+                if (mpHuman->getActMgrPtr()->getActionNo() == 4126) {
+                    mCs10HitPos.x = pHitInfo->mHitPos.x;
+                    mCs10HitPos.y = pHitInfo->mHitPos.y;
+                    mCs10HitPos.z = pHitInfo->mHitPos.z;
+                    mCs10HitPos.pad_ = 0.0f;
+                    uHuman* t1 = mpHuman;
+                    if (t1->isMaster()) {
+                        if (t1->uDDOModel::mIsPlayer) {
+                            u32 actNo = mpHuman->getActMgrPtr()->getActionNo();
+                            if ((actNo - 8192u) <= 2u) {
+                                nDDOUtility::requestOnTutorialFlg(6);
+                            }
+                            if ((actNo - 8195u) <= 1u) {
+                                nDDOUtility::requestOnTutorialFlg(7);
+                            }
+                            if ((actNo - 8199u) <= 1u) {
+                                nDDOUtility::requestOnTutorialFlg(8);
+                            }
+                        }
+                    }
+                } else {
+                    uHuman* t1 = mpHuman;
+                    if (t1->isMaster()) {
+                        if (t1->uDDOModel::mIsPlayer) {
+                            u32 actNo = mpHuman->getActMgrPtr()->getActionNo();
+                            if ((actNo - 8192u) <= 2u) {
+                                nDDOUtility::requestOnTutorialFlg(6);
+                            }
+                            if ((actNo - 8195u) <= 1u) {
+                                nDDOUtility::requestOnTutorialFlg(7);
+                            }
+                            if ((actNo - 8199u) <= 1u) {
+                                nDDOUtility::requestOnTutorialFlg(8);
+                            }
+                        }
+                    }
+                }
+            } else {
+                uHuman* t1 = mpHuman;
+                if (t1->isMaster()) {
+                    if (t1->uDDOModel::mIsPlayer) {
+                        u32 actNo = mpHuman->getActMgrPtr()->getActionNo();
+                        if ((actNo - 8192u) <= 2u) {
+                            nDDOUtility::requestOnTutorialFlg(6);
+                        }
+                        if ((actNo - 8195u) <= 1u) {
+                            nDDOUtility::requestOnTutorialFlg(7);
+                        }
+                        if ((actNo - 8199u) <= 1u) {
+                            nDDOUtility::requestOnTutorialFlg(8);
+                        }
+                    }
+                }
+            }
+        } else {
+            uHuman* t1 = mpHuman;
+            if (t1->isMaster()) {
+                if (t1->uDDOModel::mIsPlayer) {
+                    u32 actNo = mpHuman->getActMgrPtr()->getActionNo();
+                    if ((actNo - 8192u) <= 2u) {
+                        nDDOUtility::requestOnTutorialFlg(6);
+                    }
+                    if ((actNo - 8195u) <= 1u) {
+                        nDDOUtility::requestOnTutorialFlg(7);
+                    }
+                    if ((actNo - 8199u) <= 1u) {
+                        nDDOUtility::requestOnTutorialFlg(8);
                     }
                 }
             }
         }
+    } else {
         uHuman* t1 = mpHuman;
         if (t1->isMaster()) {
-            if ((t1->uDDOModel::mUnitId & 8u) != 0) {
-                u32 t2 = mpHuman->getActMgrPtr()->getActionNo();
-                if ((t2 - 8192u) <= 2u) {
+            if (t1->uDDOModel::mIsPlayer) {
+                u32 actNo = mpHuman->getActMgrPtr()->getActionNo();
+                if ((actNo - 8192u) <= 2u) {
                     nDDOUtility::requestOnTutorialFlg(6);
                 }
-                if ((t2 - 8195u) <= 1u) {
+                if ((actNo - 8195u) <= 1u) {
                     nDDOUtility::requestOnTutorialFlg(7);
                 }
-                if ((t2 - 8199u) <= 1u) {
+                if ((actNo - 8199u) <= 1u) {
                     nDDOUtility::requestOnTutorialFlg(8);
                 }
             }
@@ -371,7 +478,7 @@ void cpJob02::callbackAttack(cHitInfo* pHitInfo) {
     }
 }
 
-__attribute__((weak)) void cpJob02::callbackAttackTest(cHitInfo* pHitInfo) {
+void cpJob02::callbackAttackTest(cHitInfo* pHitInfo) {
     if (mpHuman != nullptr) {
         uDDOModel* pDfdModel = pHitInfo->mpDfdModel;
         const cAttackParam* pAtkParam = pHitInfo->mpAtkNode->getAttackParam();
@@ -390,7 +497,7 @@ void cpJob02::callbackDamageTest(cHitInfo* pHitInfo) {
             mIsAvoid_CS03 = true;
             uHuman* t0 = mpHuman;
             if (t0->isMaster()) {
-                if ((t0->uDDOModel::mUnitId & 8u) != 0) {
+                if (t0->uDDOModel::mIsPlayer) {
                     if (mpHuman->getActMgrPtr()->getActionNo() == 8201) {
                         nDDOUtility::requestOnTutorialFlg(66);
                     }
@@ -399,7 +506,7 @@ void cpJob02::callbackDamageTest(cHitInfo* pHitInfo) {
         } else {
             uHuman* t0 = mpHuman;
             if (t0->isMaster()) {
-                if ((t0->uDDOModel::mUnitId & 8u) != 0) {
+                if (t0->uDDOModel::mIsPlayer) {
                     if (mpHuman->getActMgrPtr()->getActionNo() == 8201) {
                         nDDOUtility::requestOnTutorialFlg(66);
                     }
@@ -409,7 +516,7 @@ void cpJob02::callbackDamageTest(cHitInfo* pHitInfo) {
     } else {
         uHuman* t0 = mpHuman;
         if (t0->isMaster()) {
-            if ((t0->uDDOModel::mUnitId & 8u) != 0) {
+            if (t0->uDDOModel::mIsPlayer) {
                 if (mpHuman->getActMgrPtr()->getActionNo() == 8201) {
                     nDDOUtility::requestOnTutorialFlg(66);
                 }
@@ -432,7 +539,6 @@ void cpJob02::callbackCaughtTest(cHitInfo* pHitInfo) {
 }
 
 void cpJob02::callbackCreateShl(uShlBase* pShl) {
-    // Approximate from the ELF
     if (pShl != nullptr) {
         const MtDTI& t0 = pShl->getDTI();
         MT_CTSTR v0_1 = uShlBakuensen::DTI.mName;
@@ -460,13 +566,78 @@ void cpJob02::callbackOcdSeal() {
     mKaenkoromoInfo.clear(*mpHuman);
 }
 
-__attribute__((weak)) void cpJob02::checkReplaceInfo(cHitInfoAfter& HitInfo) {
-    DDON_STUB("cpJob02::checkReplaceInfo")
-    /* stub */
+void cpJob02::checkReplaceInfo(cHitInfoAfter& HitInfo) {
+    if (!mpHuman->checkCanCounter(HitInfo)) {
+        return;
+    }
+    if (HitInfo.mCommonInfo.mpAttackParam->mRangeType2 == 2) {
+        return;
+    }
+    u32 actNo = mpHuman->getActMgrPtr()->getActionNo();
+    bool isSuccess = false;
+    if (mIsCaounterWait) {
+        if (mpHuman->isMaster()) {
+            uDDOModel* pAtkModel = HitInfo.mCommonInfo.mpAtkModel;
+            if (pAtkModel != nullptr && pAtkModel->isEnable() && !pAtkModel->isDead()) {
+                bool isCanUse = false;
+                if (pAtkModel->isEnemy()) {
+                    uEnemy* pEm = static_cast<uEnemy*>(pAtkModel);
+                    if (!pEm->isAnimal()) {
+                        isCanUse = true;
+                    }
+                } else if (pAtkModel->isHumanEnemy()) {
+                    isCanUse = true;
+                }
+                if (isCanUse) {
+                    mpHuman->setClimbEnemy(HitInfo.mCommonInfo.mpAtkModel);
+                    mpHuman->setClimbEnemyUId(HitInfo.mCommonInfo.mpAtkModel->getUnitParam());
+                    cContextInterface& pInterface = mpHuman->getContextInterface();
+                    pInterface.setClimbEnemyUId(mpHuman->getClimbEnemyUId());
+                    bool isBigEnemy = false;
+                    if (pAtkModel->isEnemy()) {
+                        uEnemy* pEm = static_cast<uEnemy*>(pAtkModel);
+                        cCharParamEnemy* pEmCharPram = pEm->getCharaParamEnemyObj();
+                        if (pEmCharPram != nullptr && (pEmCharPram->mEnemyBodySizeSe == 2 || pEmCharPram->mEnemyBodySizeSe == 3)) {
+                            isBigEnemy = true;
+                            cpObjCollisionBase* pObjColl = pEm->getObjCollisionPtr();
+                            MtVector3 serchPos = mpHuman->getWorldMatrix(0).pos();
+                            MtVector3 resultHitPos, resultHitNormal;
+                            const cHitGeom* pGeom = pObjColl->findClosest(serchPos, 8, resultHitPos, resultHitNormal);
+                            if (pGeom != nullptr) {
+                                s32 jntNo = pGeom->mpSrcGeom->mJnt0;
+                                MtVector3 pos, normal;
+                                calcHitPos(pGeom, serchPos, &pos, &normal);
+                                MtMatrix invmat = pEm->getWorldMatrix(jntNo);
+                                invmat = invmat.inverse();
+                                pos = pos.transformCoord(invmat);
+                                mpHuman->setClimbJointNo(jntNo);
+                                mpHuman->setClimbJointOffset(pos);
+                                pInterface.setClimbEnemyJointNo(jntNo);
+                                pInterface.setClimbEnemyJointOffset(mpHuman->getClimbJointOffset());
+                            }
+                        }
+                    }
+                    if (!isBigEnemy) {
+                        mCS12CounterType = eCS12CounterSmall;
+                    } else {
+                        mCS12CounterType = eCS12CounterLarge;
+                    }
+                }
+            }
+        }
+        mpHuman->clearHitEffectFlag(HitInfo);
+        mpHuman->clearHitSEFlag(HitInfo);
+        mpHuman->clearHitStop(HitInfo);
+        mpHuman->clearPhysAttack(HitInfo);
+        mpHuman->clearMgcAttack(HitInfo);
+        mpHuman->clearShrinkDamage(HitInfo);
+        mpHuman->clearBlowDamage(HitInfo);
+        mpHuman->clearDownDamage(HitInfo);
+        mpHuman->setAnyFlag(HitInfo, 0x18000);
+    }
 }
 
 bool cpJob02::checkCndEnableDelayCombo() const {
-    // Approximate from the ELF
     if (mpHuman != nullptr) {
         nHuman::GROW_NORMAL_SKILL_ENUM skillID = cHumanActId::getNormalSkillId(8225u, nHuman::JOB_ID_02);
         unsigned long t0 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpHuman) + 13376);
@@ -491,16 +662,81 @@ __attribute__((weak)) void cpJob02::updateLookAtPos() {
     /* stub */
 }
 
-__attribute__((weak)) void cpJob02::updateLockOnMode() {
-    DDON_STUB("cpJob02::updateLockOnMode")
-    /* stub */
+void cpJob02::updateLockOnMode() {
+    if (!mpHuman->isMyPlayer()) {
+        return;
+    }
+    if (static_cast<sAreaExt*>(sArea::getInstance())->isLobby()) {
+        return;
+    }
+    const u32 ActNo = mpHuman->getActMgrPtr()->getActionNo();
+    bool isLockModeForceOff = false;
+    switch (ActNo) {
+    case nHuman::ACT_STAMINA_REFRESH_FROM_FOOTWORK:
+    case nHuman::ACT_STAMINA_REFRESH_FROM_DASH:
+    case nHuman::ACT_CATAPULT:
+    case nHuman::ACT_JOB_02_WIRE_THROW:
+    case nHuman::ACT_JOB_02_WIRE_THROW_AIR:
+    case nHuman::ACT_JOB_02_WIRE_JUMP:
+    case nHuman::ACT_JOB_02_WIRE_JUMP_AIR:
+    case nHuman::ACT_JOB_02_WIRE_JUMPHIT_KICK:
+        isLockModeForceOff = true;
+        break;
+    }
+    if (static_cast<sGUIExt*>(sGUI::getInstance())->mIsEnableMenuUI) {
+        isLockModeForceOff = true;
+    }
+    const u64 checkstatus = 0xa034;
+    if (mpHuman->isObjStatus(checkstatus)) {
+        isLockModeForceOff = true;
+    }
+    if (mpHuman->isItemMode()) {
+        isLockModeForceOff = true;
+    }
+    if (mpHuman->isNowEmotion()) {
+        isLockModeForceOff = true;
+    }
+    if (mpHuman->isBringOM()) {
+        isLockModeForceOff = true;
+    }
+    if (!mIsLockOnMode && isLockModeForceOff) {
+        return;
+    }
+    if (!mIsLockOnMode) {
+        if (mpHuman->getInputPtr()->mBtnInfo.on.subWeapon) {
+            mIsLockOnMode = true;
+            mpHuman->mpHeadCtrl->onFlag(cpHeadCtrl::FLAG_DISABLE_SEQUENCE);
+            mpHuman->mpHeadCtrl->setActive(true);
+            mpHuman->getLockOnTargetMgrPtr()->init(1, false, nGUIAim::TARGET_MARKER_TYPE_WIRE, nDDOModel::TYPE_COMMON);
+        }
+    }
+    if (mIsLockOnMode) {
+        if (!mpHuman->getInputPtr()->mBtnInfo.on.subWeapon || isLockModeForceOff) {
+            mIsLockOnMode = false;
+            mpHuman->mpHeadCtrl->offFlag(cpHeadCtrl::FLAG_DISABLE_SEQUENCE);
+            mpHuman->getLockOnTargetMgrPtr()->endAll();
+        } else {
+            if (!mpHuman->isObjStatus(0x508a37c)) {
+                mpHuman->mpHeadCtrl->onFlag(cpHeadCtrl::FLAG_DISABLE_SEQUENCE);
+            } else {
+                mpHuman->mpHeadCtrl->offFlag(cpHeadCtrl::FLAG_DISABLE_SEQUENCE);
+            }
+            mpHuman->mpHeadCtrl->setTargetPos(mLookAtPos);
+            static_cast<sCameraExt*>(sCamera::getInstance())->requestExGameCameraJobResource(100, mpHuman, false);
+            const f32 angle = getWireLockAngle(false);
+            uCameraGame* pCamera = static_cast<sCameraExt*>(sCamera::getInstance())->getPlayerCamera();
+            const f32 lockrange = (mLookAtPos - pCamera->getCameraPos()).length();
+            getLockonTarget(lockrange, angle);
+            mpHuman->mpHmHeadCtrl->requestThrough();
+        }
+    }
 }
 
 bool cpJob02::isCheckLockOnModeActPal() const {
     // Approximate from the ELF
     uHuman* t0 = mpHuman;
     if (t0->isMaster()) {
-        if ((t0->uDDOModel::mUnitId & 8u) != 0) {
+        if (t0->uDDOModel::mIsPlayer) {
             if (static_cast<sAreaExt*>(sArea::getInstance())->isLobby()) {
                 return false;
             } else {
@@ -514,7 +750,7 @@ bool cpJob02::isCheckLockOnModeActPal() const {
                     return ((((mpHuman->mObjStatus & 41012ul) == 0) && ((static_cast<unsigned long>(static_cast<sGUIExt*>(sGUI::getInstance())->mIsEnableMenuUI) | 1) == 0)) || mIsLockOnMode) && !mIsLockOnMode;
                 } else {
                     if ((ActNo - 8211u) <= 6u) {
-                        if (((79ul >> static_cast<unsigned long>((ActNo - 8211u) & 31u)) & 1ul) != 0) {
+                        if (((79u >> ((ActNo - 8211u) & 31u)) & 1u) != 0) {
                             return ((((mpHuman->mObjStatus & 41012ul) == 0) && ((static_cast<unsigned long>(static_cast<sGUIExt*>(sGUI::getInstance())->mIsEnableMenuUI) | 1) == 0)) || mIsLockOnMode) && !mIsLockOnMode;
                         }
                     }
@@ -534,14 +770,24 @@ __attribute__((weak)) const cpLockOn::cLockOnTarget* cpJob02::getLockonTarget(f3
     return nullptr;
 }
 
-__attribute__((weak)) f32 cpJob02::getWireLookAtLength() const {
-    DDON_STUB("cpJob02::getWireLookAtLength")
-    return {};
+f32 cpJob02::getWireLookAtLength() const {
+    f32 range = mpHuman->getJobAdjustParam(33);
+    if (mpHuman->getContextPlayerInfo() != nullptr) {
+        s32 level;
+        s32 param;
+        if (mpHuman->getContextPlayerInfo()->checkAbility(static_cast<nAbility::ABILITY_ID>(101), level, param, 0)) {
+            range += static_cast<f32>(param);
+        }
+    }
+    return range;
 }
 
-__attribute__((weak)) f32 cpJob02::getWireLockRange() const {
-    DDON_STUB("cpJob02::getWireLockRange")
-    return {};
+f32 cpJob02::getWireLockRange() const {
+    f32 range = getWireLookAtLength();
+    uCameraGame* pCamera = static_cast<sCameraExt*>(sCamera::getInstance())->getPlayerCamera();
+    MtVector3 offset = pCamera->getTargetPos() - pCamera->getCameraPos();
+    f32 length = offset.length();
+    return range + length;
 }
 
 f32 cpJob02::getWireLockAngle(bool isWide) const {
@@ -553,7 +799,6 @@ f32 cpJob02::getWireLockAngle(bool isWide) const {
 }
 
 bool cpJob02::checkSkillLevel(s32 ActNo, nHuman::HM_SKILL_LV skillLv) const {
-    // Approximate from the ELF
     if (mpHuman != nullptr) {
         nHuman::GROW_NORMAL_SKILL_ENUM skillID = cHumanActId::getNormalSkillId((ActNo == 8203) ? 8204u : static_cast<unsigned int>(ActNo), nHuman::JOB_ID_02);
         unsigned long t0 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpHuman) + 13376);
@@ -572,7 +817,6 @@ bool cpJob02::checkSkillLevel(s32 ActNo, nHuman::HM_SKILL_LV skillLv) const {
 }
 
 bool cpJob02::checkTransCS06(s32 ActNo) {
-    // Approximate from the ELF
     if (mpHuman != nullptr) {
         if (mpHuman->isDead()) {
             return false;
@@ -624,7 +868,6 @@ bool cpJob02::checkTransCS06(s32 ActNo) {
 }
 
 void cpJob02::setCS06WaitTimer(nHuman::HM_SKILL_LV skillLv) {
-    // Approximate from the ELF
     switch (static_cast<unsigned int>(skillLv - 1)) {
         case 0:
         {
@@ -684,7 +927,6 @@ void cpJob02::setCS06WaitTimer(nHuman::HM_SKILL_LV skillLv) {
 }
 
 f32 cpJob02::getCS06WaitTimeMax() const {
-    // Approximate from the ELF
     nHuman::CUSTOM_SKILL_ENUM skillID = cHumanActId::getCustomSkillId(4110u, nHuman::JOB_ID_02);
     unsigned long t0 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpHuman) + 13376);
     if (t0 != 0) {
@@ -750,7 +992,6 @@ f32 cpJob02::getCS06WaitTimeMax() const {
 }
 
 bool cpJob02::checkForceTransCS12() {
-    // Approximate from the ELF
     if (mpHuman != nullptr) {
         if (mpHuman->getActMgrPtr()->getActionNo() == 4131) {
             return false;
@@ -824,14 +1065,70 @@ __attribute__((weak)) void cpJob02::callbackCatch_sub(const cAttackParam* pAttac
     /* stub */
 }
 
-__attribute__((weak)) void cpJob02::createWireModel(MT_CTSTR jobTag) {
-    DDON_STUB("cpJob02::createWireModel")
-    /* stub */
+void cpJob02::createWireModel(MT_CTSTR jobTag) {
+    if (mpWire != nullptr) {
+        return;
+    }
+    cResource* pRes = sArchiveManager::getInstance()->createRes(jobTag, "RES_ID_WP313000_MOD", 1, false);
+    if (pRes == nullptr) {
+        return;
+    }
+    mpWire = static_cast<uJobEquip*>(sUnitManager::newDDOModel(uJobEquip::DTI, nullptr).mpUnit);
+    if (mpWire != nullptr) {
+        mpWire->setModel(static_cast<rModel*>(pRes));
+        mpHuman->addSpecialEquipArray(mpWire);
+        sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnit::getInstance()->getNextMoveLineId(mpHuman->getMoveLine())), mpWire, sUnitExt::GPT_PLAYER_SUB1);
+        mpWire->setParent(mpHuman, 14);
+        mpWire->setPos(MtVector3(-11.0f, 1.0f, -1.0f));
+        mpWire->setAngle(0.15707965f);
+        mpWire->setPartsDisp(true, 1);
+        mpWire->setPartsDisp(false, 2);
+    }
+    pRes->release();
 }
 
-__attribute__((weak)) bool cpJob02::calcHitPos(const cHitGeom* pGeom, const MtVector3& pos, MtVector3* pPos, MtVector3* pNormal) {
-    DDON_STUB("cpJob02::calcHitPos")
-    return {};
+bool cpJob02::calcHitPos(const cHitGeom* pGeom, const MtVector3& pos, MtVector3* pPos, MtVector3* pNormal) {
+    bool ret = false;
+    MtVector3 HitCenterPos;
+    MtVector3 normal;
+    MtVector3 hit_pos;
+    const MtCapsule* pCap = pGeom->getCapsule();
+    f32 radius = 0.0f;
+    if (pCap != nullptr) {
+        const MtVector3 n = (pCap->p1 - pCap->p0).normalizeFast();
+        const MtVector3 Dir = pos - pCap->p0;
+        const f32 ip = n.innerProduct(Dir);
+        radius = pCap->r;
+        if (ip >= 0.0f && ip < (pCap->p1 - pCap->p0).length()) {
+            HitCenterPos = pCap->p0 + n * ip;
+        } else if (ip < 0.0f) {
+            HitCenterPos = pCap->p0;
+        } else {
+            HitCenterPos = pCap->p1;
+        }
+    } else {
+        const MtSphere* pSphere = pGeom->getSphere();
+        HitCenterPos = pSphere->getPos();
+        radius = pSphere->r;
+    }
+    const f32 r = 1.0f;
+    if (radius < r) {
+        radius = r;
+    }
+    if ((pos - HitCenterPos).lengthSq() > 0.01f) {
+        normal = (pos - HitCenterPos).normalizeFast();
+        ret = true;
+    } else {
+        normal = MtVector3::Zero;
+    }
+    hit_pos = HitCenterPos + normal * radius;
+    if (pNormal != nullptr) {
+        *pNormal = normal;
+    }
+    if (pPos != nullptr) {
+        *pPos = hit_pos;
+    }
+    return ret;
 }
 
 void cpJob02::onCs10HitCamera() {
@@ -857,9 +1154,8 @@ inline cpJob02::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id
 
 cpJob02::MyDTI cpJob02::DTI("cpJob02", &::cpJobBase::DTI, 400ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cpJob02::MyDTI::newInstance() const {
-    DDON_STUB("cpJob02::MyDTI::newInstance")
-    return nullptr;
+MtObject* cpJob02::MyDTI::newInstance() const {
+    return new (16u) cpJob02;
 }
 
 const MtDTI& cpJob02::cPullUpInfo::getDTI() const {
@@ -870,7 +1166,7 @@ inline cpJob02::cPullUpInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t
 
 cpJob02::cPullUpInfo::MyDTI cpJob02::cPullUpInfo::DTI("cpJob02::cPullUpInfo", &::MtObject::DTI, 128ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cpJob02::cPullUpInfo::MyDTI::newInstance() const {
+MtObject* cpJob02::cPullUpInfo::MyDTI::newInstance() const {
     void* t1 = MtMemoryAllocator::getAllocator(cpJob02::cPullUpInfo::DTI)->memAlloc(sizeof(cpJob02::cPullUpInfo), 16u, cpJob02::cPullUpInfo::DTI.getID());
     // workaround
     cpJob02::cPullUpInfo* t2 = new (t1) cpJob02::cPullUpInfo(*static_cast<cpJob02::cPullUpInfo*>(t1));
@@ -890,14 +1186,52 @@ __attribute__((weak)) void cpJob02::cKaenKoromoInfo::update(uHuman& human) {
     /* stub */
 }
 
-__attribute__((weak)) void cpJob02::cKaenKoromoInfo::setup(uHuman& human, f32 time, u32 skillLv) {
-    DDON_STUB("cpJob02::cKaenKoromoInfo::setup")
-    /* stub */
+void cpJob02::cKaenKoromoInfo::setup(uHuman& human, f32 time, u32 skillLv) {
+    mTimer = time;
+    mExecPhase = eExecSetup;
+    if (human.getOcdCtrlPtr()->isOcdActive(0x1005)) {
+        human.getOcdCtrlPtr()->reqOcdCure(0x1005);
+    }
+    u32 adjustIndex = 101 + skillLv;
+    mDamageTimer = mDamageInterval = human.getJobAdjustParam(adjustIndex);
+    adjustIndex = 99;
+    if (skillLv > 5) {
+        adjustIndex = 100;
+    }
+    const HP_DATATYPE maxHP = human.getContextInterface().getHpMax(0);
+    mDamage = static_cast<HP_DATATYPE>(static_cast<double>(maxHP) * human.getJobAdjustParam(adjustIndex));
+    cContextInterface& pCon = human.getContextInterface();
+    pCon.addCustomWork(0x100);
+    pCon.setFJobWork0(mTimer);
+    cOcdCustomReqInfo reqInfo;
+    reqInfo.mActiveTime = time;
+    if (human.getOcdCtrlPtr()->isOcdActive(0x2001)) {
+        cOcdStatusParam* pOcdParam = human.getOcdCtrlPtr()->getStatusParam(0x2001);
+        if (pOcdParam != nullptr) {
+            if (pOcdParam->getActiveTime() < reqInfo.mActiveTime) {
+                pOcdParam->setActiveTime(reqInfo.mActiveTime);
+                pOcdParam->setActiveTimeMax(reqInfo.mActiveTime);
+            }
+        }
+    } else {
+        human.getOcdCtrlPtr()->reqOcdApplyCustom(0x2001, reqInfo, nObjCondition::OCD_REASON_HIT, 60.0f, 0);
+    }
 }
 
-__attribute__((weak)) void cpJob02::cKaenKoromoInfo::clear(uHuman& human) {
-    DDON_STUB("cpJob02::cKaenKoromoInfo::clear")
-    /* stub */
+void cpJob02::cKaenKoromoInfo::clear(uHuman& human) {
+    *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(&human) + 9024) = (*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(&human) + 9024)) | 1;
+    mTimer = 0.0f;
+    cContextInterface::subCustomWork(human.mContextInterface.mpContextInstance, human.mContextInterface.mpContextCharacter, static_cast<u16>(256));
+    if (human.getOcdCtrlPtr()->isRecoverEnd()) {
+        human.getOcdCtrlPtr()->cancelOcdReqest(8193u);
+        human.getOcdCtrlPtr()->reqOcdCure(8193u);
+    } else {
+        nObjCondition::stOcdActiveData frame42;
+        frame42.mActiveLv = 0;
+        frame42.mImmuneLv = 0;
+        cContextInterface::setOcdActiveData(human.mContextInterface.mpContextInstance, human.mContextInterface.mpContextCharacter, 8193u, frame42, false);
+    }
+    mExecPhase = eExecNone;
 }
 
 inline cpJob02::cKaenKoromoInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

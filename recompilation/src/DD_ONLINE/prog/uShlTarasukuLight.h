@@ -102,6 +102,9 @@ inline void* cShlParamTarasukuLight::operator new(size_t sz, void* p_addr) {
 inline cShlParamTarasukuLight::cShlParamTarasukuLight() : mOffsetY(500.0f), mGroundLength(1000.0f) {
 }
 
+inline cShlParamTarasukuLight::~cShlParamTarasukuLight() {
+}
+
 inline void* uShlTarasukuLight::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -109,10 +112,18 @@ inline void* uShlTarasukuLight::operator new(size_t sz, void* p_addr) {
 inline uShlTarasukuLight::uShlTarasukuLight() {
 }
 
+inline uShlTarasukuLight::~uShlTarasukuLight() {
+    return;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "uShlBase.h"
+
+inline void* cShlParamTarasukuLight::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cShlParamTarasukuLight::DTI)->memAlloc(sz, align, ::cShlParamTarasukuLight::DTI.::MtDTI::getID());
+}
 
 inline void* uShlTarasukuLight::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uShlTarasukuLight::DTI)->memAlloc(sz, align, ::uShlTarasukuLight::DTI.::MtDTI::getID());

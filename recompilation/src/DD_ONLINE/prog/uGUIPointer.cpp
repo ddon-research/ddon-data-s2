@@ -2,6 +2,7 @@
 #include <new>
 #include <sce_atomic.h>
 #include <string.h>
+#include <system_error>
 #include "uGUIPointer.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -12,11 +13,13 @@
 #include "../../XFramework/cGUIInstance.h"
 #include "../../XFramework/cGUIObject.h"
 #include "cGUIUtility.h"
-#include "cItemParam.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
 #include "nGUIItem.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "../../generated/shared/nKeyCustom.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/sGUI.h"
@@ -28,6 +31,8 @@
 #define DDON_STUB(name)
 #endif
 
+extern const MtVector2 elf_pick_offset_25b1458 __asm__("_ZL11pick_offset") __attribute__((visibility("hidden")));
+
 const MtDTI& uGUIPointer::getDTI() const {
     return uGUIPointer::DTI;
 }
@@ -36,8 +41,14 @@ void* uGUIPointer::operator new(size_t sz, u32 align) {
     return uGUIPointer::getAllocator()->memAlloc(sz, align, uGUIPointer::DTI.getID());
 }
 
-__attribute__((noinline)) uGUIPointer::~uGUIPointer() {
-    // Approximate from the ELF
+uGUIPointer::uGUIPointer() : uGUIBase(0u, false), mpGUIRes(nullptr), mPrioGrp(13u), mpInstNullPointer(nullptr), mpInstNullGuide(nullptr), mpInstNullItemIcon(nullptr), mpInstNullSkillIcon(nullptr), mpInstNullPopCmd(nullptr), mpInstAnimFinger(nullptr), mpInstAnimGuide(nullptr), mpObjMsgGuide(nullptr), mpObjMsgGuideButton(nullptr), mpObjTexGuideBaseLeft(nullptr), mpObjTexGuideBaseCenter(nullptr), mpObjTexGuideBaseRight(nullptr), mBasePos(MtVector2::Zero), mOffset(MtVector2::Zero), mHideTimer(0.0f), mRequestUnitPrioGrp(11u), mRequestPos(MtVector2::Zero), mRequestPosPrev(MtVector2::Zero), mPopCmdTarget(MtVector2::Zero), mRequestPrio(11u), mRequestHidePrio(11u), mPopCmdPrio(11u), mPopTargetPrio(11u), mRequestIconPrio(11u), mDrawIconFlag(DRAW_ICON_NONE), mRequestGuidePrio(11u), mIsDrawGuide(false), mIsForceDrawGuide(false), mGuideKeyCustom(nKeyCustom::KEY_CUSTOM_NOTHING), mUpdateGuideKeyCustom(nKeyCustom::KEY_CUSTOM_NOTHING), mGuideMsgHeight(0.0f), mGuideMsgHeightDefault(0.0f), mGuideMsgHeightHigh(0.0f) {
+    mIsCatch = false;
+    orBaseF(BASEF_AAM);
+    setEndType(ENDTYPE_EXIT);
+    setArcTag(rArchiveListArray::convTagId("uGUIPointer"), 0u, false);
+}
+
+uGUIPointer::~uGUIPointer() {
     if (mpGUIRes != nullptr) {
         mpGUIRes->release();
         mpGUIRes = nullptr;
@@ -52,7 +63,6 @@ bool uGUIPointer::loadResource() {
 }
 
 void uGUIPointer::setup() {
-    // Approximate from the ELF
     this->uGUIBase::setup();
     if (!mIsEndLoadResource) {
         return;
@@ -74,43 +84,26 @@ void uGUIPointer::setup() {
     mpObjTexGuideBaseRight = static_cast<cGUIObjTexture*>(getObjectFromId(static_cast<cGUIInstance*>(mpInstAnimGuide), 5u));
     if (mpInstNullGuide != nullptr) {
         mGuideMsgHeightDefault = mpInstNullGuide->mPosition.y;
-        mGuideMsgHeightHigh = static_cast<float>(getVariableInitParamS32FromId(1u));
-        cGUIInstance* t1 = getInstance(6u, false);
-        cGUIInstance* t2 = getInstance(7u, false);
-        mIcon.uGUIBase::cReferenceUIIconItem::setup(static_cast<uGUIBase*>(this), t1, t2, getInstance(9u, false));
-        mIcon.setAutoDispName(false, false);
-        cGUIInstance* t3 = getInstance(11u, false);
-        cGUIInstance* t4 = getInstance(12u, false);
-        mSkillIcon.setup(static_cast<uGUIBase*>(this), t3, t4, getInstance(13u, false));
-        mSkillIcon.setLevelVisible(false);
-        if (((mBeFlag & 7u) == 2) && ((mUnitAttr & 18u) == 18)) {
-            if (mHideTimer == 0.0f) {
-                mHideTimer = 1.0f;
-            }
-        }
-        setInstanceVisible(static_cast<cGUIInstance*>(mpInstAnimGuide), false);
-        setInstanceVisible(static_cast<cGUIInstance*>(mpInstNullItemIcon), false);
-        setInstanceVisible(static_cast<cGUIInstance*>(mpInstNullSkillIcon), false);
     } else {
         mGuideMsgHeightDefault = 0.0f;
-        mGuideMsgHeightHigh = static_cast<float>(getVariableInitParamS32FromId(1u));
-        cGUIInstance* t1 = getInstance(6u, false);
-        cGUIInstance* t2 = getInstance(7u, false);
-        mIcon.uGUIBase::cReferenceUIIconItem::setup(static_cast<uGUIBase*>(this), t1, t2, getInstance(9u, false));
-        mIcon.setAutoDispName(false, false);
-        cGUIInstance* t3 = getInstance(11u, false);
-        cGUIInstance* t4 = getInstance(12u, false);
-        mSkillIcon.setup(static_cast<uGUIBase*>(this), t3, t4, getInstance(13u, false));
-        mSkillIcon.setLevelVisible(false);
-        if (((mBeFlag & 7u) == 2) && ((mUnitAttr & 18u) == 18)) {
-            if (mHideTimer == 0.0f) {
-                mHideTimer = 1.0f;
-            }
-        }
-        setInstanceVisible(static_cast<cGUIInstance*>(mpInstAnimGuide), false);
-        setInstanceVisible(static_cast<cGUIInstance*>(mpInstNullItemIcon), false);
-        setInstanceVisible(static_cast<cGUIInstance*>(mpInstNullSkillIcon), false);
     }
+    mGuideMsgHeightHigh = static_cast<float>(getVariableInitParamS32FromId(1u));
+    cGUIInstance* t1 = getInstance(6u, false);
+    cGUIInstance* t2 = getInstance(7u, false);
+    mIcon.uGUIBase::cReferenceUIIconItem::setup(static_cast<uGUIBase*>(this), t1, t2, getInstance(9u, false));
+    mIcon.setAutoDispName(false, false);
+    cGUIInstance* t3 = getInstance(11u, false);
+    cGUIInstance* t4 = getInstance(12u, false);
+    mSkillIcon.setup(static_cast<uGUIBase*>(this), t3, t4, getInstance(13u, false));
+    mSkillIcon.setLevelVisible(false);
+    if (((mBeFlag & 7u) == 2) && ((mUnitAttr & 18u) == 18)) {
+        if (mHideTimer == 0.0f) {
+            mHideTimer = 1.0f;
+        }
+    }
+    setInstanceVisible(static_cast<cGUIInstance*>(mpInstAnimGuide), false);
+    setInstanceVisible(static_cast<cGUIInstance*>(mpInstNullItemIcon), false);
+    setInstanceVisible(static_cast<cGUIInstance*>(mpInstNullSkillIcon), false);
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIPointer::updateInit);
 }
 
@@ -137,9 +130,15 @@ void uGUIPointer::hideReq(u32 uPrio) {
     }
 }
 
-__attribute__((weak)) void uGUIPointer::pickItem(cItemParam* pParam, u32 uPrio) {
-    DDON_STUB("uGUIPointer::pickItem")
-    /* stub */
+void uGUIPointer::pickItem(cItemParam* pParam, u32 uPrio) {
+    mIcon.uGUIBase::cReferenceUIIconItem::setIconFromParam(pParam);
+    setInstanceVisible(static_cast<cGUIInstance*>(mpInstNullItemIcon), true);
+    mIsCatch = true;
+    mOffset.x = elf_pick_offset_25b1458.x;
+    mOffset.y = elf_pick_offset_25b1458.y;
+    setPointerPos(mBasePos, 4);
+    mRequestIconPrio = uPrio;
+    mDrawIconFlag = 1;
 }
 
 void uGUIPointer::releaseItem() {
@@ -152,9 +151,16 @@ void uGUIPointer::releaseItem() {
     mDrawIconFlag = 0;
 }
 
-__attribute__((weak)) void uGUIPointer::pickSkill(u32 skill_id, u32 type, u32 lv, u32 uPrio) {
-    DDON_STUB("uGUIPointer::pickSkill")
-    /* stub */
+void uGUIPointer::pickSkill(u32 skill_id, u32 type, u32 lv, u32 uPrio) {
+    mSkillIcon.mType = static_cast<cReferenceUIIconSkill::TYPE>(type);
+    mSkillIcon.setImage(skill_id);
+    mSkillIcon.setLevel(lv);
+    setInstanceVisible(static_cast<cGUIInstance*>(mpInstNullSkillIcon), true);
+    mOffset.x = elf_pick_offset_25b1458.x;
+    mOffset.y = elf_pick_offset_25b1458.y;
+    setPointerPos(mBasePos, 4);
+    mRequestIconPrio = uPrio;
+    mDrawIconFlag = 2;
 }
 
 __attribute__((weak)) void uGUIPointer::setGuide(MT_CTSTR msg, u32 uPrio, nKeyCustom::KB_CUSTOM keyCustom) {
@@ -162,9 +168,11 @@ __attribute__((weak)) void uGUIPointer::setGuide(MT_CTSTR msg, u32 uPrio, nKeyCu
     /* stub */
 }
 
-__attribute__((weak)) void uGUIPointer::setGuideMsg(MT_CTSTR msg, u32 height_type, nKeyCustom::KB_CUSTOM keyCustom, bool isForceDraw) {
-    DDON_STUB("uGUIPointer::setGuideMsg")
-    /* stub */
+void uGUIPointer::setGuideMsg(MT_CTSTR msg, u32 height_type, nKeyCustom::KB_CUSTOM keyCustom, bool isForceDraw) {
+    mUpdateGuideMsg = msg;
+    mUpdateGuideKeyCustom = keyCustom;
+    mGuideMsgHeight = height_type == 0 ? mGuideMsgHeightDefault : mGuideMsgHeightHigh;
+    mIsForceDrawGuide = isForceDraw;
 }
 
 void uGUIPointer::hideGuide() {
@@ -199,14 +207,25 @@ void uGUIPointer::clearGuideMsg() {
     mIsForceDrawGuide = false;
 }
 
-__attribute__((weak)) void uGUIPointer::updateGuideMsg(u32 uPrio) {
-    DDON_STUB("uGUIPointer::updateGuideMsg")
-    /* stub */
+void uGUIPointer::updateGuideMsg(u32 uPrio) {
+    if (!mIsDrawGuide || mUpdateGuideMsg != mGuideMsg) {
+        setGuide(mUpdateGuideMsg.ptr(), uPrio, mUpdateGuideKeyCustom);
+    }
 }
 
-__attribute__((weak)) void uGUIPointer::setPosRequest(const MtVector2& pos, u32 uPrio, u32 uUnitPrioGrp, const MtVector2& popTarget) {
-    DDON_STUB("uGUIPointer::setPosRequest")
-    /* stub */
+void uGUIPointer::setPosRequest(const MtVector2& pos, u32 uPrio, u32 uUnitPrioGrp, const MtVector2& popTarget) {
+    setPopTarget(popTarget, uPrio);
+    if (mRequestPrio >= uPrio) {
+        mRequestPos = pos;
+        mRequestPrio = uPrio;
+        mRequestUnitPrioGrp = uUnitPrioGrp;
+    }
+    if (static_cast<sGUIExt*>(sGUI::getInstance())->mMouse.isActiveMouse() && mIsCatch) {
+        MtPoint req_pos;
+        sMouse::TYPE MouseType = static_cast<sMouseExt*>(sMouse::getInstance())->getCurrentType();
+        req_pos = sMouse::getInstance()->getPosition(MouseType);
+        mRequestPos = MtVector2(req_pos.x, req_pos.y);
+    }
 }
 
 void uGUIPointer::setPopTarget(const MtVector2& popTarget, u32 uPrio) {
@@ -235,7 +254,6 @@ __attribute__((weak)) void uGUIPointer::setupPosFromReq() {
 }
 
 void uGUIPointer::adjustScale() {
-    // Approximate from the ELF
     if (mpInstNullPointer == nullptr) {
         return;
     }
@@ -294,7 +312,6 @@ void uGUIPointer::adjustScale() {
 }
 
 bool uGUIPointer::isForceSamplerLinear(cGUIObject* pObj) const {
-    // Approximate from the ELF
     if (!this->uGUIBase::isForceSamplerLinear(pObj)) {
         if (mpInstNullPointer != nullptr) {
             if (mpInstNullPointer->mScale.x > 1.0f) {

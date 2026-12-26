@@ -15,6 +15,7 @@ class MtProperty;
 class MtPropertyList;
 class MtUI;
 class cContextInstance;
+class cFurniture;
 class rRoomWearParam;
 
 // Declarations
@@ -31,6 +32,7 @@ using u32 = unsigned int;
 
 class sMyRoom : public cSystem
 {
+    friend class cFurniture;
 public:
     enum
     {

@@ -43,6 +43,7 @@ class cPawnActInterActEnchant;
 class cPawnActInterBreak;
 class cPawnActInterCommon;
 class cPawnActInterDisableMgr;
+class cPawnActInterHold;
 class cPawnActInterIn;
 class cPawnActInterWaitFootwork;
 class cPawnActInterface;
@@ -94,6 +95,7 @@ using u8 = unsigned char;
 class cpPawnThink : public cpComponent
 {
     friend class cPawnActInterActEnchant;
+    friend class cPawnActInterHold;
     friend class uHumanEnemy;
 public:
     enum
@@ -611,6 +613,77 @@ inline void cpPawnThink::resetEscapeInfo() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "uCharacter.h"
+
+inline void cpPawnThink::clearNextChantAction() {
+    mChantNextActNo = static_cast<u32>(-1);
+}
+
+inline uDDOModel* cpPawnThink::getMasterUnit() {
+    uCharacter* pOwner = getOwnerUnitChr();
+    if (pOwner == nullptr) {
+        return nullptr;
+    }
+    if (!pOwner->isPawn()) {
+        return nullptr;
+    }
+    if (!pOwner->isMaster()) {
+        return nullptr;
+    }
+    return sPlayerManager::getInstance()->getMyPlayer();
+}
+
+inline uCharacter* cpPawnThink::getOwnerUnitChr() {
+    uCharacter* pOwner = static_cast<uCharacter*>(this->getOwner());
+    if (pOwner != nullptr && pOwner->isCharacter()) {
+        return pOwner;
+    }
+    return nullptr;
+}
+
+inline f32 cpPawnThink::getTargetClimbYorokeTimer() {
+    return this->mTargetYorokeTimer;
+}
+
+inline bool cpPawnThink::isPawnOrderTargetHeal() {
+    f32 getAIPawnWhiteHpRate(uCharacter&);
+    const u32 num = mPartyList.length();
+    for (u32 i = 0; i < num; i++) {
+        uCharacter* p_char = mPartyList.getHitUnit<uCharacter>(i);
+        if (p_char == nullptr) {
+            continue;
+        }
+        if (getAIPawnWhiteHpRate(*p_char) <= 0.0f) {
+            continue;
+        }
+        return true;
+    }
+    return false;
+}
+
+inline bool cpPawnThink::isPawnOrderTargetPowerUpForSelf(MtTypedArray<cPawnAIAction>& act) {
+    bool isAIPawnStateCheckOcdAnd(uCharacter&, const cAIPawnOcdArray&);
+    cAIPawnOcdArray ocd;
+    uCharacter* p_owner = getOwnerUnitChr();
+    if (p_owner == nullptr) {
+        return false;
+    }
+    const u32 num = act.length();
+    for (u32 i = 0; i < num; i++) {
+        cPawnAIAction* p_act = act[i];
+        if (p_act == nullptr) {
+            continue;
+        }
+        if (!p_act->mGroup.checkOr(nDDOUtility::cBitSet<128>(53))) {
+            continue;
+        }
+        p_act->getActInterOcd(*p_owner, ocd);
+        if (!isAIPawnStateCheckOcdAnd(*p_owner, ocd)) {
+            return true;
+        }
+    }
+    return false;
+}
 
 inline MtAllocator* cpPawnThink::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpPawnThink::DTI);

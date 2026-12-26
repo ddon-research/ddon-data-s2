@@ -29,6 +29,7 @@ class CDataDispelLotCrest;
 class CDataDispelLotData;
 class CDataDispelLotItem;
 class CDataDispelLotPlus;
+class CDataDispelMasterCategoryInfo;
 class CDataDispelResultInfo;
 class CDataGetDispelItem;
 
@@ -240,6 +241,40 @@ public:
 public:
     u8 m_ucPlus;  // offset: 0x8
     u8 m_ucPlusRate;  // offset: 0x9
+    static MyDTI DTI;
+};
+
+class CDataDispelMasterCategoryInfo : public CPacketDataBase
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    explicit CDataDispelMasterCategoryInfo();
+    explicit CDataDispelMasterCategoryInfo(u8, u32, const char*);
+public:
+    u8 m_ucCategory;  // offset: 0x8
+    u32 m_unSortId;  // offset: 0xc
+    MtString m_wstrCategoryName;  // offset: 0x10
     static MyDTI DTI;
 };
 
@@ -459,6 +494,13 @@ inline CDataDispelLotPlus::CDataDispelLotPlus() {
     this->m_ucPlusRate = 0;
 }
 
+inline void* CDataDispelMasterCategoryInfo::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline CDataDispelMasterCategoryInfo::CDataDispelMasterCategoryInfo() : m_ucCategory(static_cast<u8>(0)), m_unSortId(0u) {
+}
+
 inline void* CDataDispelResultInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -511,6 +553,14 @@ inline void* CDataDispelLotItem::operator new(size_t sz, u32 align) {
 
 inline MtAllocator* CDataDispelLotPlus::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataDispelLotPlus::DTI);
+}
+
+inline void* CDataDispelMasterCategoryInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataDispelMasterCategoryInfo::DTI)->memAlloc(sz, align, ::CDataDispelMasterCategoryInfo::DTI.::MtDTI::getID());
+}
+
+inline void CDataDispelMasterCategoryInfo::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::CDataDispelMasterCategoryInfo::DTI)->memFree(p_addr);
 }
 
 inline MtAllocator* CDataDispelResultInfo::getAllocator() {
@@ -609,6 +659,25 @@ inline int nPacket::Read<CDataDispelBaseItem>(CPacket& packet, CDataDispelBaseIt
     return 0;
 }
 
+template <> inline int nPacket::Read<CDataDispelResultInfo>(CPacket& packet, CDataDispelResultInfo& d) {
+    if (::nPacket::Read(packet, d.m_unItemID) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unItemNum) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucColor) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucPlus) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_EquipElementParamList) == 0) {
+        return 0;
+    }
+    return 1;
+}
+
 template <> inline int nPacket::Read<CDataDispelCategoryInfo>(CPacket& packet, CDataDispelCategoryInfo& d) {
     if (::nPacket::Read(packet, d.m_ucCategory) != 0) {
         return ::nPacket::Read(packet, d.m_wstrCategoryName) != 0;
@@ -616,17 +685,4 @@ template <> inline int nPacket::Read<CDataDispelCategoryInfo>(CPacket& packet, C
     return 0;
 }
 
-template <>
-inline int nPacket::Write<CDataGetDispelItem>(CPacket& packet, const MtTypedArray<CDataGetDispelItem>& mtar) {
-    u32 num = mtar.mLength;
-    if (num > mtar.mBufsiz) {
-        return 0;
-    }
-    int ret = ::nPacket::Write(packet, num);
-    if (ret > 0) {
-        for (u32 i = 0; i < num; i++) {
-            ::nPacket::Write(packet, *mtar[i]);
-        }
-    }
-    return ret;
-}
+template <> int nPacket::Write<CDataGetDispelItem>(CPacket& packet, const MtTypedArray<CDataGetDispelItem>& mtar);

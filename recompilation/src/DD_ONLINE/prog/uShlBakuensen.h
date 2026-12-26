@@ -82,6 +82,7 @@ public:
 
 class cShlParamBakuensen : public cShlParamKeepLog
 {
+    friend class uShlBakuensen;
 public:
     class MyDTI;
 public:
@@ -294,6 +295,13 @@ inline void uShlBakuensen::waitShot() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline void* uShlBakuensen::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uShlBakuensen::DTI)->memAlloc(sz, align, ::uShlBakuensen::DTI.::MtDTI::getID());
+}
+
+inline uShlBakuensen::uShlBakuensen() : mBakuenPhase(), mLimitTimer(0.0f), mReverseSpeed(10.0f), mGoalRange(50.0f), mShotWaitTimer(0.0f), mpBakuenEfcHandle(nullptr), mpFireUnitDummy(nullptr) {
+}
 
 inline void* cShlBakuensenLogNode::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cShlBakuensenLogNode::DTI)->memAlloc(sz, align, ::cShlBakuensenLogNode::DTI.::MtDTI::getID());

@@ -26,8 +26,11 @@ class cDraw;
 class cEffectJoint;
 class cEffectTransparency;
 class cParticleGenerator;
+class cParticleGeneratorBillboard;
+class cParticleGeneratorLine;
 class cParticleGeneratorMassBillboard;
 class cParticleGeneratorPoint;
+class cParticleGeneratorPolyline;
 class cParticleManager;
 class cParticleNode;
 class cParticleNodeInfinite;
@@ -54,8 +57,11 @@ class uBaseEffect : public uCoord
 {
     friend class cEffectJoint;
     friend class cParticleGenerator;
+    friend class cParticleGeneratorBillboard;
+    friend class cParticleGeneratorLine;
     friend class cParticleGeneratorMassBillboard;
     friend class cParticleGeneratorPoint;
+    friend class cParticleGeneratorPolyline;
     friend class cParticleManager;
     friend class cParticleNode;
     friend class cParticleNodeInfinite;
@@ -368,6 +374,10 @@ inline void uBaseEffect::setFilterVolume(u32 Volume) {
     this->mFilterVolume = Volume;
 }
 
+inline u32 uBaseEffect::getLifeFrameVolume() const {
+    return this->mLifeFrameVolume;
+}
+
 inline void uBaseEffect::setLifeFrameVolume(u32 Volume) {
     this->mLifeFrameVolume = Volume;
 }
@@ -387,6 +397,60 @@ inline f32 uBaseEffect::getTransparency() const {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+#include "sEffect.h"
+
+inline u32 uBaseEffect::calcRand() {
+    return sEffect::getInstance()->getRandomU32(mStatus & STATUS_EVENT);
+}
+
+inline u32 uBaseEffect::getBoundaryResult() const {
+    return mBoundaryResult;
+}
+
+inline f32 uBaseEffect::getDeltaTimeRate() const {
+    return mDeltaTimeRate;
+}
+
+inline u32 uBaseEffect::getLoopNum() const {
+    return mLoopNum;
+}
+
+inline u32 uBaseEffect::getStatus() const {
+    return mStatus;
+}
+
+inline f32 uBaseEffect::getTimeInterpolationRate() const {
+    return mTimeInterpolationRate;
+}
+
+inline const cEffectTransparency& uBaseEffect::getTransparencyParam() const {
+    return mTransparencyParam;
+}
+
+inline bool uBaseEffect::isBoundaryEnable() const {
+    return mBoundaryFlag && mBoundaryType != 0 && mpEffectList->getUnitParam() != nullptr;
+}
+
+inline bool uBaseEffect::isParentModel() const {
+    return mParentModelFlag != 0;
+}
+
+__attribute__((used)) inline void uBaseEffect::setLoopFrame(u32 LoopFrame) {
+    if (LoopFrame == 0) {
+        return;
+    }
+    if (LoopFrame <= 600) {
+        mLoopFrame = LoopFrame;
+    }
+}
+
+__attribute__((used)) inline void uBaseEffect::setOfs(const MtVector3& Ofs) {
+    mOfs = Ofs;
+}
+
+inline void uBaseEffect::setParentNo(s32 ParentNo) {
+    mParentNo = ParentNo;
+}
 
 inline void uBaseEffect::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uBaseEffect::DTI)->memFree(p_addr);

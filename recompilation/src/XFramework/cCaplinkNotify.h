@@ -219,6 +219,10 @@ namespace nCaplink {
     };
 }  // namespace nCaplink
 
+inline s32 nCaplink::NotifyAns::getContentTotal() const {
+    return this->mContentTotal;
+}
+
 inline void* nCaplink::NotifyReqCtx::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -226,6 +230,158 @@ inline void* nCaplink::NotifyReqCtx::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline void nCaplink::NotifyAns::setAppNotifyTotal(s32 app_notify_total) {
+    mAppNotifyTotal = app_notify_total;
+}
+
+inline void nCaplink::NotifyAns::setContentInviteTotal(s32 content_invite_total) {
+    mContentInviteTotal = content_invite_total;
+}
+
+inline void nCaplink::NotifyAns::setContentTotal(s32 content_total) {
+    mContentTotal = content_total;
+}
+
+inline void nCaplink::NotifyAns::setContentUpdate(s8 content_update) {
+    mContentUpdate = content_update;
+}
+
+inline void nCaplink::NotifyAns::setFriendRequestReceiveTotal(s32 friend_request_recv_total) {
+    mFriendRequestReceiveTotal = friend_request_recv_total;
+}
+
+inline void nCaplink::NotifyAns::setFriendTagContentTotal(s32 friend_tag_content_total) {
+    mFriendTagContentTotal = friend_tag_content_total;
+}
+
+inline void nCaplink::NotifyAns::setFriendTagFreeTotal(s32 friend_tag_free_total) {
+    mFriendTagFreeTotal = friend_tag_free_total;
+}
+
+inline void nCaplink::NotifyAns::setFriendTotal(s32 friend_total) {
+    mFriendTotal = friend_total;
+}
+
+inline void nCaplink::NotifyAns::setInterval(s32 interval) {
+    mInterval = interval;
+}
+
+inline void nCaplink::NotifyAns::setLastPostId(s32 last_post_id) {
+    mLastPostId = last_post_id;
+}
+
+inline void nCaplink::NotifyAns::setMantenanceFromDatetime(MT_CTSTR mantenance_from_datetime) {
+    mMantenanceFromDatetime = mantenance_from_datetime;
+}
+
+inline void nCaplink::NotifyAns::setNextDatetime(MT_CTSTR next_datetime) {
+    mNextDatetime = next_datetime;
+}
+
+inline void nCaplink::NotifyAns::setProfileUpdate(s8 profile_update) {
+    mProfileUpdate = profile_update;
+}
+
+inline void nCaplink::NotifyAns::setResourcePresetTotal(s32 resource_preset_total) {
+    mResourcePresetTotal = resource_preset_total;
+}
+
+inline void nCaplink::NotifyAns::setResourcePresetUpdate(s8 resource_preset_update) {
+    mResourcePresetUpdate = resource_preset_update;
+}
+
+inline void nCaplink::NotifyAns::setStampTotal(s32 stamp_total) {
+    mStampTotal = stamp_total;
+}
+
+inline void nCaplink::NotifyAns::setStampUpdate(s8 stamp_update) {
+    mStampUpdate = stamp_update;
+}
+
+inline void nCaplink::NotifyAns::setTagTotal(s32 tag_total) {
+    mTagTotal = tag_total;
+}
+
+inline void nCaplink::NotifyReqCtx::setAppNotifyTotal(s32 app_notify_total) {
+    mAppNotifyTotal = app_notify_total;
+}
+
+inline void nCaplink::NotifyReqCtx::setContentInviteTotal(s32 content_invite_total) {
+    mContentInviteTotal = content_invite_total;
+}
+
+inline void nCaplink::NotifyReqCtx::setContentTotal(s32 content_total) {
+    mContentTotal = content_total;
+}
+
+inline void nCaplink::NotifyReqCtx::setContentUpdate(s8 content_update) {
+    mContentUpdate = content_update;
+}
+
+inline void nCaplink::NotifyReqCtx::setFriendRequestReceiveTotal(s32 friend_request_recv_total) {
+    mFriendRequestReceiveTotal = friend_request_recv_total;
+}
+
+inline void nCaplink::NotifyReqCtx::setFriendTagContentTotal(s32 friend_tag_content_total) {
+    mFriendTagContentTotal = friend_tag_content_total;
+}
+
+inline void nCaplink::NotifyReqCtx::setFriendTagFreeTotal(s32 friend_tag_free_total) {
+    mFriendTagFreeTotal = friend_tag_free_total;
+}
+
+inline void nCaplink::NotifyReqCtx::setFriendTotal(s32 friend_total) {
+    mFriendTotal = friend_total;
+}
+
+inline void nCaplink::NotifyReqCtx::setInterval(s32 interval) {
+    mInterval = interval;
+}
+
+inline void nCaplink::NotifyReqCtx::setLastPostId(s32 last_post_id) {
+    mLastPostId = last_post_id;
+}
+
+inline void nCaplink::NotifyReqCtx::setMantenanceFromDatetime(MT_CTSTR mantenance_from_datetime) {
+    mMantenanceFromDatetime = mantenance_from_datetime;
+}
+
+inline void nCaplink::NotifyReqCtx::setNextDatetime(MT_CTSTR next_datetime) {
+    mNextDatetime = next_datetime;
+}
+
+inline void nCaplink::NotifyReqCtx::setProfileUpdate(s8 profile_update) {
+    mProfileUpdate = profile_update;
+}
+
+inline void nCaplink::NotifyReqCtx::setResourcePresetTotal(s32 resource_preset_total) {
+    mResourcePresetTotal = resource_preset_total;
+}
+
+inline void nCaplink::NotifyReqCtx::setResourcePresetUpdate(s8 resource_preset_update) {
+    mResourcePresetUpdate = resource_preset_update;
+}
+
+inline void nCaplink::NotifyReqCtx::setStampTotal(s32 stamp_total) {
+    mStampTotal = stamp_total;
+}
+
+inline void nCaplink::NotifyReqCtx::setStampUpdate(s8 stamp_update) {
+    mStampUpdate = stamp_update;
+}
+
+inline void nCaplink::NotifyReqCtx::setTagTotal(s32 tag_total) {
+    mTagTotal = tag_total;
+}
+
+inline nCaplink::NotifyReqCtx::JsonParser::JsonParser() {
+    // unproven
+}
+
+inline void nCaplink::NotifyReqCtx::JsonParser::setParent(nCaplink::NotifyReqCtx* parent) {
+    mpParent = parent;
+}
 
 inline void nCaplink::NotifyReqCtx::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCaplink::NotifyReqCtx::DTI)->memFree(p_addr);

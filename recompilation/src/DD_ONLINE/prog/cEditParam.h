@@ -288,6 +288,38 @@ inline void* cEditParam::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline void cEditParam::copyBody(const cEditParam* pSrc) {
+    this->mHeight = pSrc->mHeight;
+    this->mHeightScaleArmRateP = pSrc->mHeightScaleArmRateP;
+    this->mHeightScaleArmRateM = pSrc->mHeightScaleArmRateM;
+    this->mHeightScaleLegRateP = pSrc->mHeightScaleLegRateP;
+    this->mHeightScaleLegRateM = pSrc->mHeightScaleLegRateM;
+    this->mHeightScaleBodyRateP = pSrc->mHeightScaleBodyRateP;
+    this->mHeightScaleBodyRateM = pSrc->mHeightScaleBodyRateM;
+    this->mHeadSize = pSrc->mHeadSize;
+    this->mHeadRateP = pSrc->mHeadRateP;
+    this->mHeadRateM = pSrc->mHeadRateM;
+    this->mNeckOffset = pSrc->mNeckOffset;
+    this->mNeckScale = pSrc->mNeckScale;
+    this->mUpperBodyScaleX = pSrc->mUpperBodyScaleX;
+    this->mUpperBodyScaleZ = pSrc->mUpperBodyScaleZ;
+    this->mBellySize = pSrc->mBellySize;
+    this->mTeatScale = pSrc->mTeatScale;
+    this->mTekubiSize = pSrc->mTekubiSize;
+    this->mTekubiOffset = pSrc->mTekubiOffset;
+    this->mArmScaleYZ = pSrc->mArmScaleYZ;
+    this->mKoshiOffset = pSrc->mKoshiOffset;
+    this->mKoshiSize = pSrc->mKoshiSize;
+    this->mKoshiScale = pSrc->mKoshiScale;
+    this->mThighScale = pSrc->mThighScale;
+    this->mAnkleOffset = pSrc->mAnkleOffset;
+    this->mFat = pSrc->mFat;
+    this->mMuscle = pSrc->mMuscle;
+    this->mMuscleAlbedoBlendRate = pSrc->mMuscleAlbedoBlendRate;
+    this->mMuscleDetailNormalPower = pSrc->mMuscleDetailNormalPower;
+    this->mMotionFilter = pSrc->mMotionFilter;
+}
+
 inline void* cEditUserData::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -312,6 +344,22 @@ inline f32 cEditValue::getValue() const {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline void cEditParam::copyRange(cEditValue& Dst, const cEditValue& Src) {
+    Dst.mMin = Src.mMin;
+    Dst.mMax = Src.mMax;
+    Dst.mDiv = Src.mDiv;
+}
+
+inline void cEditValue::setValue(f32 value) {
+    mValue = value;
+    if (mMin > mValue) {
+        mValue = mMin;
+    }
+    if (mValue > mMax) {
+        mValue = mMax;
+    }
+}
 
 inline MtAllocator* cEditParam::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cEditParam::DTI);

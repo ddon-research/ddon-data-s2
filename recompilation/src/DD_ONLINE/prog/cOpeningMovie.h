@@ -12,6 +12,7 @@ class MtAllocator;
 class MtDTI;
 class uGUIEventSkip;
 class uGUISystemMsg;
+class uGUITitle;
 class uMovie;
 class uScheduler;
 
@@ -29,6 +30,7 @@ using u8 = unsigned char;
 
 class cOpeningMovie : public MtObject
 {
+    friend class uGUITitle;
 public:
     enum
     {

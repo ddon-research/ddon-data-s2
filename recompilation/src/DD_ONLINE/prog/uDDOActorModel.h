@@ -115,6 +115,14 @@ inline s32 uDDOActorModel::getEquipColorId() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline cpDDMrlMgr* uDDOActorModel::getMrlMgr() {
+    return this->mpDDMrlMgr;
+}
+
+inline cpComponent* uDDOActorModel::getRootComponent() const {
+    return this->mComponentMgr.getRootComponent();
+}
+
 inline void uDDOActorModel::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uDDOActorModel::DTI)->memFree(p_addr);
 }

@@ -494,9 +494,109 @@ inline void* uGUICaplinkChat::cMessageInfo::operator new(size_t sz, void* p_addr
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "sKeyboardInterface.h"
+
+inline void uGUICaplinkChat::adjustList() {
+    const s32 pos = mList.mListCtrl.getCtrl() != nullptr ? mList.mListCtrl.getCtrl()->getCurrentPos() : 0;
+    mList.mListCtrl.setListPos(pos, false);
+    if (mpRequestCtrl != nullptr) {
+        mpRequestCtrl->orCtrlF(cControl::CTRLF_DISABLEKEY);
+    }
+    if (pos == 0 || pos + 1 == (mList.mListCtrl.getCtrl() != nullptr ? mList.mListCtrl.getCtrl()->getItemNum() : 0)) {
+        if (mpRequestCtrl != nullptr) {
+            mpRequestCtrl->clrCtrlF(cControl::CTRLF_DISABLEKEY);
+        }
+    }
+}
+
+inline void uGUICaplinkChat::eventAdjustList() {
+    if (mFlowId == FLOW_LIST) {
+        adjustList();
+    }
+}
+
+inline void uGUICaplinkChat::eventCancel() {
+    setFlowId(FLOW_REQ_READ, true);
+}
+
+inline void uGUICaplinkChat::eventDecide() {
+    if (mFlowId == FLOW_LIST) {
+        mIsOpenPad = true;
+        setFlowId(FLOW_INPUT, true);
+    }
+}
+
+inline void uGUICaplinkChat::eventFormCancel() {
+    if (sKeyboardInterface::getInstance()->isBusy()) {
+        sKeyboardInterface::getInstance()->requestClose(true);
+    }
+    setFlowId(FLOW_LIST, true);
+}
+
+inline void uGUICaplinkChat::eventFormDecide() {
+    if (sKeyboardInterface::getInstance()->isBusy()) {
+        sKeyboardInterface::getInstance()->requestClose(false);
+    }
+}
+
+inline void uGUICaplinkChat::eventRequest(bool isUp) {
+    if (isUp) {
+        mIsReqForward = false;
+        setFlowId(FLOW_UPDATE, true);
+    } else {
+        mIsReqForward = true;
+        setFlowId(FLOW_UPDATE, true);
+    }
+}
+
+inline uGUICaplinkChat::cDateInfo::cDateInfo() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
+    mItemType = 0;
+}
+
+inline MtAllocator* uGUICaplinkChat::cDateInfo::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUICaplinkChat::cDateInfo::DTI);
+}
+
+inline void* uGUICaplinkChat::cDateInfo::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uGUICaplinkChat::cDateInfo::DTI.getID());
+}
+
+inline uGUICaplinkChat::cMessageInfo::cMessageInfo() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f), mChatId(0), mUserIndex(0), mIconIndex(0) {
+    mItemType = 2;
+}
+
+inline MtAllocator* uGUICaplinkChat::cMessageInfo::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUICaplinkChat::cMessageInfo::DTI);
+}
+
+inline void* uGUICaplinkChat::cMessageInfo::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uGUICaplinkChat::cMessageInfo::DTI.getID());
+}
+
+inline uGUICaplinkChat::cSystemInfo::cSystemInfo() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f), mChatId(0) {
+    mItemType = 1;
+}
+
+inline MtAllocator* uGUICaplinkChat::cSystemInfo::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUICaplinkChat::cSystemInfo::DTI);
+}
+
+inline void* uGUICaplinkChat::cSystemInfo::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uGUICaplinkChat::cSystemInfo::DTI.getID());
+}
+
+inline uGUICaplinkChat::stMain::stMain() : mpInstNullSubMenu(nullptr), mpInstAnimForm(nullptr), mpInstAnimMenu(nullptr), mpObjMsgTitle(nullptr), mpObjMsgTitleSub(nullptr), mpObjMsgGroupName(nullptr), mpObjMsgOwnerName(nullptr), mpObjMsgInput(nullptr), mpObjMsgInputMode(nullptr), mpObjNullInputMode(nullptr), mpObjNullInputPointer(nullptr), mpObjNullMenuPointer(nullptr), mpObjNullPointer(nullptr), mpObjPolyInputCollision(nullptr), mpObjPolyMenuCollision(nullptr), mpObjPolyInputMask(nullptr), mpObjTexInputMode(nullptr) {
+}
+
+inline uGUICaplinkChat::stVariable::stVariable() : mParam_talk_y(0), mParam_default_size_y(0) {
+}
 
 inline MtAllocator* uGUICaplinkChat::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUICaplinkChat::DTI);
+}
+
+inline void uGUICaplinkChat::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uGUICaplinkChat::DTI)->memFree(p_addr);
 }
 
 inline void* uGUICaplinkChat::cDateItem::operator new(size_t sz, u32 align) {

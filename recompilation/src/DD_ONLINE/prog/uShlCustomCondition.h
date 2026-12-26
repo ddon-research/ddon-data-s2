@@ -200,16 +200,40 @@ inline void* uShlCustomConditionBase::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline uShlCustomConditionBase::uShlCustomConditionBase() {
+    this->mOwnerSkillLv = 1;
+}
+
 inline void* uShlCustomConditionFollowMove::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline uShlCustomConditionFollowMove::uShlCustomConditionFollowMove() {
+    this->mOwnerSkillLv = 1;
 }
 
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void* cShlParamCustomConditionBase::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cShlParamCustomConditionBase::DTI)->memAlloc(sz, align, ::cShlParamCustomConditionBase::DTI.::MtDTI::getID());
+}
+
+inline void* cShlParamCustomConditionFollowMove::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cShlParamCustomConditionFollowMove::DTI)->memAlloc(sz, align, ::cShlParamCustomConditionFollowMove::DTI.::MtDTI::getID());
+}
+
+inline void* uShlCustomConditionBase::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uShlCustomConditionBase::DTI)->memAlloc(sz, align, ::uShlCustomConditionBase::DTI.::MtDTI::getID());
+}
+
 inline void uShlCustomConditionBase::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uShlCustomConditionBase::DTI)->memFree(p_addr);
+}
+
+inline void* uShlCustomConditionFollowMove::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uShlCustomConditionFollowMove::DTI)->memAlloc(sz, align, ::uShlCustomConditionFollowMove::DTI.::MtDTI::getID());
 }
 
 inline void uShlCustomConditionFollowMove::operator delete(void* p_addr) {

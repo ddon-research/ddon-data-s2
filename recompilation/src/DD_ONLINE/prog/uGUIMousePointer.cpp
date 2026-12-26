@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uGUIMousePointer.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -10,6 +11,9 @@
 #include "../../XFramework/cGUIInstance.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/sApp.h"
@@ -82,13 +86,17 @@ void uGUIMousePointer::move() {
     this->uGUIBase::move();
 }
 
-__attribute__((weak)) void uGUIMousePointer::draw(cDraw* pDraw) {
-    DDON_STUB("uGUIMousePointer::draw")
-    /* stub */
+void uGUIMousePointer::draw(cDraw* pDraw) {
+    const f32 pos_x = mPos.x;
+    const f32 pos_y = mPos.y;
+    MtSize screen_size = sRender::getInstance()->getScreenSize();
+    if (pos_x < 0.0f || pos_x > screen_size.w || pos_y < 0.0f || pos_y > screen_size.h) {
+        return;
+    }
+    uGUIBase::draw(pDraw);
 }
 
 void uGUIMousePointer::setAnmType(u32 uAnmType) {
-    // Approximate from the ELF
     switch (uAnmType - 1u) {
         case 0:
         {

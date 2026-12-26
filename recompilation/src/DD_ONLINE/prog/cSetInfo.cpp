@@ -8,14 +8,14 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) void cSetInfo::createProperty(MtPropertyList& s) {
+void cSetInfo::createProperty(MtPropertyList& s) {
 }
 
 bool cSetInfo::applyInfo(cUnit* pu) const {
     return pu != nullptr;
 }
 
-__attribute__((weak)) void cSetInfo::move() {
+void cSetInfo::move() {
 }
 
 inline cSetInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

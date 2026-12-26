@@ -154,8 +154,16 @@ inline void* cMagicChantParam::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline f32 cMagicChantParam::getChantTime() const {
+    return this->mChantTime_Gi;
+}
+
 inline void cMagicChantParam::setChantTime(f32 NewValue) {
     this->mChantTime_Gi = NewValue;
+}
+
+inline f32 cMagicChantParam::getChant2Time() const {
+    return this->mChant2Time_Gi;
 }
 
 inline void cMagicChantParam::setChant2Time(f32 NewValue) {

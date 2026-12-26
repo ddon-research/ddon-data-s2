@@ -127,6 +127,16 @@ inline nCaplink::ContentAchievementGetReqCtx::ContentAchievementGetReqCtx() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+__attribute__((used)) inline void nCaplink::ContentAchievementGetAns::init() {
+    nCaplink::ContextListener::init();
+    MtMemory::set(mAchievement, 0, sizeof(mAchievement));
+    mExtended.setAutoDelete(true);
+    mExtended.deleteAll(true);
+}
+
+inline nCaplink::ContentAchievementGetReqCtx::JsonParser::JsonParser() : mbArray(false), mpParent(nullptr), mpListener(nullptr), mpAddInfo(nullptr) {
+}
+
 inline void nCaplink::ContentAchievementGetReqCtx::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCaplink::ContentAchievementGetReqCtx::DTI)->memFree(p_addr);
 }

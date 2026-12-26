@@ -47,10 +47,10 @@ u32 cpThinkBase::getTargetUID() {
     return 0;
 }
 
-__attribute__((weak)) void cpThinkBase::setTargetPos(const MtVector3&) {
+void cpThinkBase::setTargetPos(const MtVector3&) {
 }
 
-__attribute__((weak)) void cpThinkBase::setTargetUID(u32) {
+void cpThinkBase::setTargetUID(u32) {
 }
 
 inline cpThinkBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

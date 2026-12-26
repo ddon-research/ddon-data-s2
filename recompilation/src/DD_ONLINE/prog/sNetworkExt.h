@@ -38,12 +38,21 @@ class MtTime;
 class MtUI;
 struct SceNpId;
 class aStage;
+class aTitle;
 class cCharacterData;
+class cContextInterface;
+class cGatherItemList;
 class cMenuApproveInvitedClan;
 class cMenuClanInfoDisp;
+class cMenuClanInviteList;
+class cMenuClanInvitedList;
+class cMenuClanJoinReqList;
+class cMenuClanScoutEntryList;
+class cMenuContentsExecutor;
 class cMenuFriendList;
 class cMenuGroupChatMemberList;
 class cMenuInviteEntryBoardItem;
+class cMenuLeaveOnTheWay;
 class cMenuReadyCheck;
 class cMenuReadyEntryBoardItem;
 class cMenuRecentList;
@@ -52,12 +61,21 @@ class cNetLoginServer;
 class cNetStorage;
 class cQuestTaskParam;
 class cSeedGameSvConnection;
+class cTalkStateClanBaseRelease;
+class cTalkStateCreateMyPawn;
+class cTalkStateEndQuest;
+class cTalkStatePawnExpeditionReward;
+class cTalkStateStampBonus;
 namespace nNet { class cProgress; }
 namespace nNet { struct stClanEmblem; }
 namespace nNet { struct stEntryBoardItemInfo; }
+namespace nSessionManager { class MyListener; }
 namespace nSessionManager { class cNetSessionManager; }
+class sAreaExt;
 class sBazaarManager;
+class sCaplinkManager;
 class sClanKyoten;
+class sCraftManager;
 class sGame;
 class sQuestManagerExt;
 class sReward;
@@ -67,6 +85,8 @@ class uGUIClanEmblem;
 class uGUIClanStatus;
 class uGUICommunityList;
 class uGUIGPShop;
+class uGUINewspaper;
+class uGUIRimWarp;
 
 // Declarations
 class sNetworkExt;
@@ -97,20 +117,38 @@ using u8 = unsigned char;
 class sNetworkExt : public sNetwork
 {
     friend class aStage;
+    friend class aTitle;
+    friend class cContextInterface;
+    friend class cGatherItemList;
     friend class cMenuApproveInvitedClan;
     friend class cMenuClanInfoDisp;
+    friend class cMenuClanInviteList;
+    friend class cMenuClanInvitedList;
+    friend class cMenuClanJoinReqList;
+    friend class cMenuClanScoutEntryList;
+    friend class cMenuContentsExecutor;
     friend class cMenuFriendList;
     friend class cMenuGroupChatMemberList;
     friend class cMenuInviteEntryBoardItem;
+    friend class cMenuLeaveOnTheWay;
     friend class cMenuReadyCheck;
     friend class cMenuReadyEntryBoardItem;
     friend class cMenuRecentList;
     friend class cNetGameServer;
     friend class cQuestTaskParam;
     friend class cSeedGameSvConnection;
+    friend class cTalkStateClanBaseRelease;
+    friend class cTalkStateCreateMyPawn;
+    friend class cTalkStateEndQuest;
+    friend class cTalkStatePawnExpeditionReward;
+    friend class cTalkStateStampBonus;
+    friend class nSessionManager::MyListener;
     friend class nSessionManager::cNetSessionManager;
+    friend class sAreaExt;
     friend class sBazaarManager;
+    friend class sCaplinkManager;
     friend class sClanKyoten;
+    friend class sCraftManager;
     friend class sGame;
     friend class sQuestManagerExt;
     friend class sReward;
@@ -120,6 +158,8 @@ class sNetworkExt : public sNetwork
     friend class uGUIClanStatus;
     friend class uGUICommunityList;
     friend class uGUIGPShop;
+    friend class uGUINewspaper;
+    friend class uGUIRimWarp;
 public:
     enum LOGIN_RNO
     {
@@ -703,8 +743,25 @@ inline void sNetworkExt::setLeaveOnTheWayTimer(f32 timer) {
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../XFramework/sMain.h"
 
+inline void sNetworkExt::clearPartyMatchType() {
+    mPartyMatchType = MATCH_TYPE_UNKNOWN;
+}
+
+inline void sNetworkExt::clearReserveJob() {
+    mReserveJob = -1;
+}
+
+inline const MtTime sNetworkExt::getWorldServerTime() const {
+    return this->mWorldServerTime;
+}
+
 inline t64 sNetworkExt::getWorldServerTimeSec() const {
     return mWorldServerTime.getTime();
+}
+
+inline void sNetworkExt::resetErrorDisp() {
+    mErrorDispPhase = PHASE_IDLE;
+    mErrorDialogHandle = 0xffffffffu;
 }
 
 inline void sNetworkExt::setClanApprovedNum(u32 num) {
@@ -715,12 +772,28 @@ inline void sNetworkExt::setClanInvitedNum(u32 num) {
     mClanInvitedNum = num;
 }
 
+inline void sNetworkExt::setEntryBoardId(u64 boardId) {
+    mEntryBoardId = boardId;
+}
+
+inline void sNetworkExt::setEntryBoardPartyReserve(bool flag) {
+    mEntryBoardPartyReserve = flag;
+}
+
+inline void sNetworkExt::setEntryBoardReadyFlag(bool ready) {
+    mEntryBoardReady = ready;
+}
+
 inline void sNetworkExt::setIsApplyClan(bool flag) {
     mIsApplyClan = flag;
 }
 
 inline void sNetworkExt::setIsClanScoutEntry(bool flag) {
     mIsClanScoutEntry = flag;
+}
+
+inline void sNetworkExt::setIsToLauncher(bool flag) {
+    mIsToLauncher = flag;
 }
 
 inline MtAllocator* sNetworkExt::getAllocator() {

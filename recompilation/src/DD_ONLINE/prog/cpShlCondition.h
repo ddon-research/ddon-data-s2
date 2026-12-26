@@ -214,16 +214,24 @@ inline void* cpShlCustomCondition::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void* cShlParamCompCustomCondition::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cShlParamCompCustomCondition::DTI)->memAlloc(sz, align, ::cShlParamCompCustomCondition::DTI.::MtDTI::getID());
+}
+
+inline void* cpShlCondition::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cpShlCondition::DTI)->memAlloc(sz, align, ::cpShlCondition::DTI.::MtDTI::getID());
+}
+
+inline void* cpShlCustomCondition::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cpShlCustomCondition::DTI)->memAlloc(sz, align, ::cpShlCustomCondition::DTI.::MtDTI::getID());
+}
+
 inline void* cShlParamCompCondition::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cShlParamCompCondition::DTI)->memAlloc(sz, align, ::cShlParamCompCondition::DTI.::MtDTI::getID());
 }
 
 inline void cShlParamCompCondition::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cShlParamCompCondition::DTI)->memFree(p_addr);
-}
-
-inline void* cShlParamCompCustomCondition::operator new(size_t sz, u32 align) {
-    return ::MtMemoryAllocator::getAllocator(::cShlParamCompCustomCondition::DTI)->memAlloc(sz, align, ::cShlParamCompCustomCondition::DTI.::MtDTI::getID());
 }
 
 inline void cShlParamCompCustomCondition::operator delete(void* p_addr) {

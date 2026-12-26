@@ -3,6 +3,7 @@
 #include <_kernel.h>
 #include <stdlib.h>
 #include <string.h>
+#include <system_error>
 #include "sScreenShot.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -20,6 +21,9 @@
 #include "../../XFramework/cHttpClient.h"
 #include "cNetGameServer.h"
 #include "../../XFramework/cSystem.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rTexture.h"
 #include "../../XFramework/rTextureJpeg.h"
@@ -648,13 +652,21 @@ void* sScreenShot::operator new(size_t sz, u32 align) {
 }
 
 sScreenShot::sScreenShot() {
-    DDON_STUB("sScreenShot::sScreenShot")
-    /* stub */
+    sScreenShot::mpInstance = this;
+    init();
 }
 
-__attribute__((noinline)) sScreenShot::~sScreenShot() {
-    DDON_STUB("sScreenShot::~sScreenShot")
-    /* stub */
+sScreenShot::~sScreenShot() {
+    finishScreenShot();
+    releaseScreenShot();
+    releaseScreenShotTexture();
+    if (mpScreenShotTexture != nullptr) {
+        sMain::getInstance()->breakJob(mScreenShotHandle);
+        rTextureJpeg::deleteTextureJpeg(mpScreenShotTexture);
+        mpScreenShotTexture = nullptr;
+        mScreenShotHandle = 0;
+    }
+    releaseUpload();
 }
 
 void sScreenShot::createProperty(MtPropertyList& s) {
@@ -691,9 +703,31 @@ void sScreenShot::reset() {
     releaseUpload();
 }
 
-__attribute__((weak)) void sScreenShot::move() {
-    DDON_STUB("sScreenShot::move")
-    /* stub */
+void sScreenShot::move() {
+    if (!sArea::getInstance()->getArea(2)->isInit()) {
+        return;
+    }
+    move_main();
+    JOBHANDLE t0 = mScreenShotHandle;
+    if (t0 != 0) {
+        if (!sMain::getInstance()->checkJob(t0)) {
+            mScreenShotHandle = 0;
+            t0 = 0;
+        }
+    }
+    if (mReqDeleteScreenShot) {
+        if (mpScreenShotTexture != nullptr) {
+            if (t0 == 0) {
+                rTextureJpeg::deleteTextureJpeg(mpScreenShotTexture);
+                mpScreenShotTexture = nullptr;
+                mScreenShotHandle = 0;
+                mReqDeleteScreenShot = false;
+            }
+        } else {
+            mReqDeleteScreenShot = false;
+        }
+    }
+    move_upload();
 }
 
 __attribute__((weak)) void sScreenShot::move_main() {
@@ -701,9 +735,30 @@ __attribute__((weak)) void sScreenShot::move_main() {
     /* stub */
 }
 
-__attribute__((weak)) void sScreenShot::init() {
-    DDON_STUB("sScreenShot::init")
-    /* stub */
+void sScreenShot::init() {
+    mIsSetup = false;
+    mRno = 0;
+    mIsSShotReq = false;
+    mJpg_size = 0;
+    mCnt = 0;
+    mpJpg = nullptr;
+    mShotStageNo = -1;
+    mShotPos.x = MtVector3::Zero.x;
+    mShotPos.y = MtVector3::Zero.y;
+    mShotPos.z = MtVector3::Zero.z;
+    mShotCategory = 0;
+    mShotWeather = 0;
+    mShotHard = 0;
+    mShotPos.pad_ = 0.0f;
+    mShotTime = 0;
+    mShotComment.format("");
+    mScreenShotJpgSize = 0;
+    mpScreenShotJpg = nullptr;
+    mpGMDRes = nullptr;
+    mReqDeleteScreenShot = false;
+    mpScreenShotTexture = nullptr;
+    mScreenShotHandle = 0;
+    initUpload();
 }
 
 void sScreenShot::requestKill() {
@@ -726,9 +781,32 @@ __attribute__((weak)) void sScreenShot::requestScreenShot() {
     /* stub */
 }
 
-__attribute__((weak)) bool sScreenShot::createScreenShotTexture() {
-    DDON_STUB("sScreenShot::createScreenShotTexture")
-    return {};
+bool sScreenShot::createScreenShotTexture() {
+    rTextureJpeg* v0_1;
+    if (mpScreenShotTexture == nullptr) {
+        v0_1 = nullptr;
+    } else {
+        if (mScreenShotHandle != 0) {
+            mReqDeleteScreenShot = true;
+            v0_1 = mpScreenShotTexture;
+        } else {
+            rTextureJpeg::deleteTextureJpeg(mpScreenShotTexture);
+            mpScreenShotTexture = nullptr;
+            v0_1 = nullptr;
+        }
+    }
+    if (mpScreenShotJpg != nullptr) {
+        if (mScreenShotJpgSize != 0) {
+            if (!isCreateScreenShotTexture()) {
+                if (v0_1 == nullptr) {
+                    rTextureJpeg* t0 = rTextureJpeg::createTextureJpeg(mpScreenShotJpg, mScreenShotJpgSize, mScreenShotHandle);
+                    mpScreenShotTexture = t0;
+                    return t0 != nullptr;
+                }
+            }
+        }
+    }
+    return false;
 }
 
 void sScreenShot::releaseScreenShotTexture() {
@@ -743,9 +821,18 @@ void sScreenShot::releaseScreenShotTexture() {
     }
 }
 
-__attribute__((weak)) rTexture* sScreenShot::getScreenShotTexture() {
-    DDON_STUB("sScreenShot::getScreenShotTexture")
-    return nullptr;
+rTexture* sScreenShot::getScreenShotTexture() {
+    if (sMain::getInstance()->checkJob(mScreenShotHandle)) {
+        return nullptr;
+    }
+    if (mReqDeleteScreenShot) {
+        return nullptr;
+    }
+    rTextureJpeg* t0 = mpScreenShotTexture;
+    if (t0->mIsJpegDecodedFailed) {
+        return nullptr;
+    }
+    return t0->isUsage() ? t0 : nullptr;
 }
 
 bool sScreenShot::isExistsScreenShot() {
@@ -766,13 +853,28 @@ __attribute__((weak)) void sScreenShot::move_upload() {
     /* stub */
 }
 
-__attribute__((weak)) bool sScreenShot::analyzeMessage(MtString& dst, MtString key, u8* src, u32 size) {
-    DDON_STUB("sScreenShot::analyzeMessage")
-    return {};
+bool sScreenShot::analyzeMessage(MtString& dst, MtString key, u8* src, u32 size) {
+    if (size > 1024) {
+        return false;
+    }
+    dst = "";
+    MT_CHAR msg[1024];
+    strncpy(msg, reinterpret_cast<MT_CTSTR>(mListener.mHttpResult.mResultBuf), mListener.mHttpResult.mResultSize);
+    MT_CTSTR ps = strstr(msg, key.ptr());
+    if (ps == nullptr) {
+        return false;
+    }
+    ps += key.length();
+    MT_CTSTR pe = strchr(ps, '"');
+    if (pe == nullptr) {
+        return false;
+    }
+    *const_cast<MT_STR>(pe) = '\0';
+    dst.copy(ps);
+    return true;
 }
 
-__attribute__((weak)) void sScreenShot::releaseUpload() {
-    // Approximate from the ELF
+void sScreenShot::releaseUpload() {
     cHttpClient* v2_4;
     if (mpHttpClient == nullptr) {
         return;
@@ -848,9 +950,10 @@ __attribute__((weak)) void sScreenShot::tokenSplit(MT_CTSTR in_key, MT_CTSTR in_
     /* stub */
 }
 
-__attribute__((weak)) void sScreenShot::setTokenParam(MtString key, MtString urn, MtString url) {
-    DDON_STUB("sScreenShot::setTokenParam")
-    /* stub */
+void sScreenShot::setTokenParam(MtString key, MtString urn, MtString url) {
+    mGetToken = key;
+    mGetUrnStr = urn;
+    mGetUrlStr = url;
 }
 
 sScreenShot* sScreenShot::mpInstance;
@@ -870,12 +973,20 @@ void sScreenShot::HttpListener::onReceiveHeader(const cHttpClient::ResponseHeade
     }
 }
 
-__attribute__((weak)) void sScreenShot::HttpListener::onReceiveData(void* data_ptr, s32 data_size) {
-    DDON_STUB("sScreenShot::HttpListener::onReceiveData")
-    /* stub */
+void sScreenShot::HttpListener::onReceiveData(void* data_ptr, s32 data_size) {
+    s32 t0 = 4096 - mHttpResult.mResultSize;
+    if (mHttpResult.mResultSize + data_size <= 4096) {
+        t0 = data_size;
+    }
+    if (t0 > 0) {
+        memcpy(mHttpResult.mResultBuf + mHttpResult.mResultSize, data_ptr, static_cast<size_t>(t0));
+        mHttpResult.mResultSize += t0;
+    }
 }
 
 void sScreenShot::HttpListener::onErrorEncounterd(s32 error_code) {
     mHttpResult.mIsError = true;
 }
+
+template const char* MtStringEx<512>::format(const char*, ...);
 

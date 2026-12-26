@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIWarehouseSelect.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -16,6 +17,9 @@
 #include "cNetGameServer.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -30,6 +34,7 @@
 #include "sUnitExt.h"
 #include "../../XFramework/uGUI.h"
 #include "uGUIBase.h"
+#include "uGUIQuestReward.h"
 #include "uGUIStorageEx.h"
 #include "uGUISystemMsg.h"
 #ifndef DDON_STUB
@@ -41,7 +46,6 @@ const MtDTI& uGUIWarehouseSelect::getDTI() const {
 }
 
 uGUIWarehouseSelect::~uGUIWarehouseSelect() {
-    // Approximate from the ELF
     if (mpGMDRes != nullptr) {
         mpGMDRes->release();
         mpGMDRes = nullptr;
@@ -67,9 +71,79 @@ bool uGUIWarehouseSelect::loadResource() {
     return true;
 }
 
-__attribute__((weak)) void uGUIWarehouseSelect::setup() {
-    DDON_STUB("uGUIWarehouseSelect::setup")
-    /* stub */
+void uGUIWarehouseSelect::setup() {
+    uGUIBase::setup();
+    if (!mIsEndLoadResource) {
+        return;
+    }
+    
+    static_cast<sGUIExt*>(sGUI::getInstance())->createShopTitle(sGUIExt::SHOPTITLE_TYPE::WAREHOUSE, sGUIExt::SHOPTITLE_TYPE::NODISP);
+    
+    setPriority(static_cast<sGUIExt*>(sGUI::getInstance())->issuePriority(11), true);
+    setPlay(true);
+    setPlayingFlow(getFlow(21), true);
+    play(0.0f);
+    
+    mpInstNull = static_cast<cGUIInstNull*>(getInstance(5, false));
+    setInstNull(mpInstNull, true);
+    
+    cGUIInstance* pInst;
+    mClose.setup(this, getInstance(72, false), static_cast<cReferenceUICloseBtn::CloseFunc>(&uGUIWarehouseSelect::evCtrlCancel));
+    
+    mGuide.setup(this, getInstance(80, false), 0.0f);
+    mGuide.setVisible(false);
+    
+    pInst = getInstance(71, false);
+    mMain.mpObjMsgTitle = static_cast<cGUIObjMessage*>(getObjectFromId(pInst, 3));
+    mMain.mpObjMsgTitleSub = static_cast<cGUIObjMessage*>(getObjectFromId(pInst, 4));
+    setObjectMessage(mMain.mpObjMsgTitle, getMsg(0), 0, false);
+    setObjectMessage(mMain.mpObjMsgTitleSub, getMsg(1), 0, false);
+    setMessageHorizontalInterval(mMain.mpObjMsgTitle, mMain.mpObjMsgTitleSub, 8.0f, true);
+    
+    const u32 button_id[SEL_NUM] = {48, 49, 50, 51};
+    MT_CTSTR msg[SEL_NUM];
+    msg[SEL_WAREHOUSE] = getMsg(2);
+    msg[SEL_REWARD] = getMsg(3);
+    msg[SEL_GM_REWARD] = getMsg(6);
+    msg[SEL_EQUIP] = getMsg(4);
+    for (u32 i = 0; i < SEL_NUM; i++) {
+        stButton& button = mMain.mButton[i];
+        button.mpInstAnim = static_cast<cGUIInstAnimation*>(getInstance(button_id[i], false));
+        button.mpObjMsg = static_cast<cGUIObjMessage*>(getObjectFromId(button.mpInstAnim, 12));
+        button.mpObjPolyMouseCollision = static_cast<cGUIObjPolygon*>(getObjectFromId(button.mpInstAnim, 18));
+        button.mpObjNullPointer = static_cast<cGUIObjNull*>(getObjectFromId(button.mpInstAnim, 14));
+        setObjectMessage(button.mpObjMsg, msg[i], 0, false);
+    }
+    
+    mpDecideCtrl = createControl<cControl>(1, nullptr, 1);
+    if (mpDecideCtrl != nullptr) {
+        mpDecideCtrl->setMessageEvent(&uGUIWarehouseSelect::evCtrlDecide, nGUIExt::TRG_DECIDE, nullptr);
+        mpDecideCtrl->setFocus(true);
+        mpDecideCtrl->setUsePresetSE(true);
+    }
+    mpCancelCtrl = createControl<cControl>(1, nullptr, 1);
+    if (mpCancelCtrl != nullptr) {
+        mpCancelCtrl->setMessageEvent(&uGUIWarehouseSelect::evCtrlCancel, nGUIExt::TRG_CANCEL, nullptr);
+        mpCancelCtrl->setFocus(true);
+        mpCancelCtrl->setUsePresetSE(true);
+    }
+    mpListCtrl = createControl<cVerticalList>(SEL_NUM, nullptr, SEL_NUM);
+    if (mpListCtrl != nullptr) {
+        mpListCtrl->setMessageEvent(&uGUIWarehouseSelect::evCtrlAdjustCursor, nGUIExt::TRG_UP, nullptr);
+        mpListCtrl->setMessageEvent(&uGUIWarehouseSelect::evCtrlAdjustCursor, nGUIExt::TRG_DOWN, nullptr);
+        mpListCtrl->setMessageEvent(&uGUIWarehouseSelect::evCtrlMouseClick, nGUIExt::MOUSE_LCLICK, nullptr);
+        for (u32 i = 0; i < SEL_NUM; i++) {
+            mpListCtrl->addMouseTouchListLight(mMain.mButton[i].mpInstAnim, mMain.mButton[i].mpObjPolyMouseCollision, i, -1);
+        }
+        mpListCtrl->setTrgLoop(true);
+        mpListCtrl->setFocus(true);
+        mpListCtrl->setUsePresetSE(true);
+    }
+    
+    static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 9u);
+    static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getMyPawnList();
+    setFlowId(FLOW_LIST);
+    setNextFunc(&uGUIWarehouseSelect::updateMove);
 }
 
 void uGUIWarehouseSelect::kill() {
@@ -104,9 +178,48 @@ void uGUIWarehouseSelect::updatePtr() {
     mpSystemMsg = nullptr;
 }
 
-__attribute__((weak)) void uGUIWarehouseSelect::setFlowId(u32 flow_id) {
-    DDON_STUB("uGUIWarehouseSelect::setFlowId")
-    /* stub */
+void uGUIWarehouseSelect::setFlowId(u32 flow_id) {
+    mFlowId = flow_id;
+    if (mpDecideCtrl != nullptr) {
+        mpDecideCtrl->setFocus(false);
+    }
+    if (mpCancelCtrl != nullptr) {
+        mpCancelCtrl->setFocus(false);
+    }
+    if (mpListCtrl != nullptr) {
+        mpListCtrl->setFocus(false);
+    }
+    mPointerPos = MtVector2::Zero;
+    switch (mFlowId) {
+        case FLOW_LIST:
+            if (mpDecideCtrl != nullptr) {
+                mpDecideCtrl->setFocus(true);
+            }
+            if (mpCancelCtrl != nullptr) {
+                mpCancelCtrl->setFocus(true);
+            }
+            if (mpListCtrl != nullptr) {
+                mpListCtrl->setFocus(true);
+            }
+            adjustCursor();
+            break;
+        case FLOW_CHARA_SELECT_WAIT:
+            if (mpCancelCtrl != nullptr) {
+                mpCancelCtrl->setFocus(true);
+            }
+            break;
+        case FLOW_CHARA_SELECT:
+            setupCharaSelect();
+            break;
+        case FLOW_MENU:
+            setupMenu();
+            break;
+        case FLOW_END:
+            setDraw(false);
+            setNextFunc(&uGUIWarehouseSelect::updateExit);
+            break;
+    }
+    setupWindowActive();
 }
 
 void uGUIWarehouseSelect::moveInput() {
@@ -168,7 +281,6 @@ void uGUIWarehouseSelect::setBtnFocus(u32 index) {
 }
 
 void uGUIWarehouseSelect::setupCharaSelect() {
-    // Approximate from the ELF
     if (mpSystemMsg != nullptr) {
         mpSystemMsg->mEndType = 0;
         mpSystemMsg->end();
@@ -188,7 +300,6 @@ void uGUIWarehouseSelect::setupCharaSelect() {
 }
 
 void uGUIWarehouseSelect::updateCharaSelect() {
-    // Approximate from the ELF
     if (mpSystemMsg != nullptr) {
         if (mpSystemMsg->mResult == RESULT_EXIT) {
             mPawnId = 0;
@@ -236,7 +347,6 @@ __attribute__((weak)) void uGUIWarehouseSelect::setupMenu() {
 }
 
 void uGUIWarehouseSelect::updateMenu() {
-    // Approximate from the ELF
     if (mpListCtrl != nullptr) {
         const u32 select = mpListCtrl->getCurrentPos();
         if (select != 3) {
@@ -342,8 +452,7 @@ inline uGUIWarehouseSelect::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 
 uGUIWarehouseSelect::MyDTI uGUIWarehouseSelect::DTI("uGUIWarehouseSelect", &::uGUIBase::DTI, 2848ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIWarehouseSelect::MyDTI::newInstance() const {
-    DDON_STUB("uGUIWarehouseSelect::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIWarehouseSelect::MyDTI::newInstance() const {
+    return new (16u) uGUIWarehouseSelect;
 }
 

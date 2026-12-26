@@ -2,6 +2,7 @@
 #include <new>
 #include <string.h>
 #include "rCollision.h"
+#include "../MT/MtAllocator.h"
 #include "../MT/MtColor.h"
 #include "../MT/MtDTI.h"
 #include "../MT/MtDataReader.h"
@@ -37,7 +38,7 @@ bool rCollision::load(MtStream& in) {
     return t2;
 }
 
-__attribute__((weak)) void rCollision::clear() {
+void rCollision::clear() {
     if (mpTriangle != nullptr && reinterpret_cast<Vertex*>(mpTriangle + mHeader.TotalTriangleNum) == mpVertex) {
         releasePartsBroadPhaseData();
         if (mpBvh != nullptr) {
@@ -123,27 +124,61 @@ MT_CTSTR rCollision::getExt() const {
     return "sbc";
 }
 
-__attribute__((weak)) u32 rCollision::traversePartsSpaceDivision(const MtGeometry& TraverseConvex, MtObject* pOwner, nCollision::TRAVERSE_CALLBACK pCallback, uintptr CallbackParam, u32 ThreadIndex) {
-    DDON_STUB("rCollision::traversePartsSpaceDivision")
-    return {};
+u32 rCollision::traversePartsSpaceDivision(const MtGeometry& TraverseConvex, MtObject* pOwner, nCollision::TRAVERSE_CALLBACK pCallback, uintptr CallbackParam, u32 ThreadIndex) {
+    if (mHeader.PartsInfoNum == 1) {
+        if (TraverseConvex.isIntersect(mpPartsInfo[0].bv)) {
+            return (pOwner->*pCallback)(CallbackParam, 0, 0);
+        }
+    } else if (mpBvh != nullptr) {
+        return mpBvh->traverse(TraverseConvex, pOwner, pCallback, CallbackParam, ThreadIndex);
+    } else if (mpGrid != nullptr) {
+        return mpGrid->traverse(TraverseConvex, pOwner, pCallback, CallbackParam, ThreadIndex);
+    }
+    return 0;
 }
 
-__attribute__((weak)) u32 rCollision::traversePartsSpaceDivisionOnce(const MtGeometry& TraverseConvex, MtObject* pOwner, nCollision::TRAVERSE_CALLBACK pCallback, uintptr CallbackParam, u32 ThreadIndex) {
-    DDON_STUB("rCollision::traversePartsSpaceDivisionOnce")
-    return {};
+u32 rCollision::traversePartsSpaceDivisionOnce(const MtGeometry& TraverseConvex, MtObject* pOwner, nCollision::TRAVERSE_CALLBACK pCallback, uintptr CallbackParam, u32 ThreadIndex) {
+    if (mHeader.PartsInfoNum == 1) {
+        if (TraverseConvex.isIntersect(mpPartsInfo[0].bv)) {
+            return (pOwner->*pCallback)(CallbackParam, 0, 0);
+        }
+    } else if (mpBvh != nullptr) {
+        return mpBvh->traverseOnce(TraverseConvex, pOwner, pCallback, CallbackParam, ThreadIndex);
+    } else if (mpGrid != nullptr) {
+        return mpGrid->traverseOnce(TraverseConvex, pOwner, pCallback, CallbackParam, ThreadIndex);
+    }
+    return 0;
 }
 
-__attribute__((weak)) u32 rCollision::traverseTriangleSpaceDivision(u32 PartsIndex, const MtGeometry& TraverseConvex, MtObject* pOwner, nCollision::TRAVERSE_CALLBACK pCallback, uintptr CallbackParam, u32 ThreadIndex) {
-    DDON_STUB("rCollision::traverseTriangleSpaceDivision")
-    return {};
+u32 rCollision::traverseTriangleSpaceDivision(u32 PartsIndex, const MtGeometry& TraverseConvex, MtObject* pOwner, nCollision::TRAVERSE_CALLBACK pCallback, uintptr CallbackParam, u32 ThreadIndex) {
+    if (mHeader.PartsInfoNum < PartsIndex) {
+        return 0;
+    }
+    PartsInfo& NowParts = mpPartsInfo[PartsIndex];
+    if (NowParts.pBvh != nullptr) {
+        return NowParts.pBvh->traverse(TraverseConvex, pOwner, pCallback, CallbackParam, ThreadIndex);
+    }
+    if (NowParts.pGrid != nullptr) {
+        return NowParts.pGrid->traverse(TraverseConvex, pOwner, pCallback, CallbackParam, ThreadIndex);
+    }
+    return 0;
 }
 
-__attribute__((weak)) u32 rCollision::traverseTriangleSpaceDivisionOnce(u32 PartsIndex, const MtGeometry& TraverseConvex, MtObject* pOwner, nCollision::TRAVERSE_CALLBACK pCallback, uintptr CallbackParam, u32 ThreadIndex) {
-    DDON_STUB("rCollision::traverseTriangleSpaceDivisionOnce")
-    return {};
+u32 rCollision::traverseTriangleSpaceDivisionOnce(u32 PartsIndex, const MtGeometry& TraverseConvex, MtObject* pOwner, nCollision::TRAVERSE_CALLBACK pCallback, uintptr CallbackParam, u32 ThreadIndex) {
+    if (mHeader.PartsInfoNum < PartsIndex) {
+        return 0;
+    }
+    PartsInfo& NowParts = mpPartsInfo[PartsIndex];
+    if (NowParts.pBvh != nullptr) {
+        return NowParts.pBvh->traverseOnce(TraverseConvex, pOwner, pCallback, CallbackParam, ThreadIndex);
+    }
+    if (NowParts.pGrid != nullptr) {
+        return NowParts.pGrid->traverseOnce(TraverseConvex, pOwner, pCallback, CallbackParam, ThreadIndex);
+    }
+    return 0;
 }
 
-__attribute__((weak)) bool rCollision::loadCore(MtDataReader& r, bool FlgEndianChange) {
+bool rCollision::loadCore(MtDataReader& r, bool FlgEndianChange) {
     clear();
     Header LoadHeaderInfo;
     r.read(&LoadHeaderInfo, sizeof(LoadHeaderInfo));
@@ -273,7 +308,7 @@ __attribute__((weak)) bool rCollision::loadCore(MtDataReader& r, bool FlgEndianC
     return true;
 }
 
-__attribute__((weak)) void rCollision::releasePartsBroadPhaseData() {
+void rCollision::releasePartsBroadPhaseData() {
     if (mpPartsInfo != nullptr) {
         if (mpTriangle != nullptr && reinterpret_cast<Vertex*>(mpTriangle + mHeader.TotalTriangleNum) == mpVertex) {
             for (u32 i = 0; i < mHeader.PartsInfoNum; i++) {
@@ -318,7 +353,7 @@ __attribute__((weak)) void rCollision::releasePartsBroadPhaseData() {
     }
 }
 
-__attribute__((weak)) bool rCollision::bulkAllocateMemoryAll(const rCollision::Header& LoadHeaderInfo, u32 BroadPhaseInsideWorkSize, nCollisionUtil::LoadBuffer& AllocateResult) {
+bool rCollision::bulkAllocateMemoryAll(const rCollision::Header& LoadHeaderInfo, u32 BroadPhaseInsideWorkSize, nCollisionUtil::LoadBuffer& AllocateResult) {
     if (mHeader.PartsInfoNum != 0) {
         return false;
     }
@@ -382,7 +417,7 @@ inline rCollision::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32
 
 rCollision::MyDTI rCollision::DTI("rCollision", &::cResource::DTI, 272ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* rCollision::MyDTI::newInstance() const {
+MtObject* rCollision::MyDTI::newInstance() const {
     return new(16u) rCollision();
 }
 

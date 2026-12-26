@@ -21,6 +21,7 @@ class MtProperty;
 class MtPropertyList;
 class MtUI;
 class MtVector3;
+class sScene;
 
 // Declarations
 class cDynamicBVHCollision;
@@ -61,6 +62,7 @@ public:
     class Node : public MtObject
     {
         friend class cDynamicBVHCollision;
+        friend class sScene;
     public:
         class MyDTI;
     public:
@@ -210,6 +212,29 @@ inline void* cDynamicBVHCollision::Node::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline f32 cDynamicBVHCollision::getManhattanDistance(const MtAABB& aabbA, const MtAABB& aabbB) {
+    const MtVector3 v = (aabbA.minpos + aabbA.maxpos) - (aabbB.minpos + aabbB.maxpos);
+    const MtVector3 dist(__builtin_fabsf(v.x), __builtin_fabsf(v.y), __builtin_fabsf(v.z));
+    return dist.x + dist.y + dist.z;
+}
+
+inline void* cDynamicBVHCollision::memAlloc(size_t s) {
+    return ::MtMemoryAllocator::getAllocator(::cDynamicBVHCollision::DTI)->memAlloc(s, 16);
+}
+
+inline void cDynamicBVHCollision::memFree(void* padr) {
+    ::MtMemoryAllocator::getAllocator(::cDynamicBVHCollision::DTI)->memFree(padr);
+}
+
+inline const MtAABB& cDynamicBVHCollision::Node::getAABB() const {
+    // unproven
+    return mAABB;
+}
+
+inline bool cDynamicBVHCollision::Node::isLeaf() {
+    return mpChild[1] == nullptr;
+}
 
 inline void cDynamicBVHCollision::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cDynamicBVHCollision::DTI)->memFree(p_addr);

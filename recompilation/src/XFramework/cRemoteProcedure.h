@@ -10,12 +10,14 @@
 #include "../MT/MtStlCustom.h"
 #include "../MT/MtString.h"
 #include "../MT/MtSynchronize.h"
+#include "cRemoteCall.h"
 #include "sUnit.h"
 
 // Forward declarations
 class MtAllocator;
 class MtCriticalSection;
 class MtDTI;
+class MtObject;
 class MtProperty;
 class MtPropertyList;
 class MtString;
@@ -27,6 +29,7 @@ class sRemoteProcedure;
 class IRemoteProcess;
 class IStateMachineRpcReceiver;
 class cRemoteProcedure;
+class cRemoteProcedureAsync;
 
 // Type aliases from DWARF
 using MT_CHAR = char;
@@ -34,6 +37,7 @@ using MT_CTSTR = const MT_CHAR*;
 using u32 = unsigned int;
 using RPC_ID = u32;
 using _Sizet = long unsigned int;
+using f32 = float;
 using s32 = int;
 using size_t = _Sizet;
 using u8 = unsigned char;
@@ -151,10 +155,93 @@ public:
     static MOVE_LINE msCurrentParallelLine;
 };
 
+class cRemoteProcedureAsync : public cRemoteProcedure
+{
+public:
+    class MyDTI;
+    class MsgMTFN_Async;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    class MsgMTFN_Async : public RpcTypeSet
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        MsgMTFN_Async();
+    public:
+        static MyDTI DTI;
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    cRemoteProcedureAsync();
+    void move();
+    bool isActive();
+    void setAutoCheck(bool);
+    void setIntervalTime(f32);
+private:
+    virtual void procMsgMTFN_Async(MsgMTFN_Async& call, s32 member_index);  // vtable slot 11
+protected:
+    virtual bool processRemoteCall(cRemoteCall& rpc, bool isParallel, s32 member_id);  // vtable slot 9
+private:
+    u32 mCheck;  // offset: 0x60
+    f32 mIntervalTime;  // offset: 0x64
+    f32 mUpdateTime;  // offset: 0x68
+    bool mAutoCheck;  // offset: 0x6c
+    bool mIsActive;  // offset: 0x6d
+public:
+    static MyDTI DTI;
+};
+
 inline IStateMachineRpcReceiver::IStateMachineRpcReceiver() {
 }
 
 inline void* cRemoteProcedure::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline void* cRemoteProcedureAsync::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline void* cRemoteProcedureAsync::MsgMTFN_Async::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
@@ -164,4 +251,12 @@ inline void* cRemoteProcedure::operator new(size_t sz, void* p_addr) {
 
 inline void cRemoteProcedure::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cRemoteProcedure::DTI)->memFree(p_addr);
+}
+
+inline void cRemoteProcedureAsync::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cRemoteProcedureAsync::DTI)->memFree(p_addr);
+}
+
+inline void cRemoteProcedureAsync::MsgMTFN_Async::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cRemoteProcedureAsync::MsgMTFN_Async::DTI)->memFree(p_addr);
 }

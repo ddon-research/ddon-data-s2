@@ -100,6 +100,10 @@ inline void* nDraw::BlendState::operator new(size_t sz, void* p_addr) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline const nDraw::BlendState::BLEND_STATES* nDraw::BlendState::getHandle() const {
+    return &mBlendStates;
+}
+
 inline void nDraw::BlendState::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nDraw::BlendState::DTI)->memFree(p_addr);
 }

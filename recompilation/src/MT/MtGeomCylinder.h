@@ -131,6 +131,9 @@ inline void* MtGeomCylinder::operator new(size_t sz, void* p_addr) {
 #include "MtAllocator.h"
 #include "MtMemoryAllocator.h"
 
+inline MtGeomCylinder::MtGeomCylinder() : MtGeomConvex(MtGeometry::TYPE_CYLINDER) {
+}
+
 inline void MtGeomCylinder::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::MtGeomCylinder::DTI)->memFree(p_addr);
 }

@@ -126,6 +126,22 @@ inline nCaplink::ChatSendReqCtx::ChatSendReqCtx() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline void nCaplink::ChatSendAns::setChatId(s32 chat_id) {
+    mChatId = chat_id;
+}
+
+inline void nCaplink::ChatSendAns::setChatMessage(MT_CTSTR message) {
+    mChatMessage = message;
+}
+
+inline nCaplink::ChatSendReqCtx::JsonParser::JsonParser() {
+    // unproven
+}
+
+inline void nCaplink::ChatSendReqCtx::JsonParser::setParent(nCaplink::ChatSendReqCtx* parent) {
+    mpParent = parent;
+}
+
 inline void nCaplink::ChatSendReqCtx::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCaplink::ChatSendReqCtx::DTI)->memFree(p_addr);
 }

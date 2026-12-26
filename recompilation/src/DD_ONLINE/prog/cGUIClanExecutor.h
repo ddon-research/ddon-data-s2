@@ -13,6 +13,7 @@ class MtDTI;
 class MtObject;
 class MtPropertyList;
 class cArcLoaderBase;
+class uGUIGameMenu;
 class uGUIPopTopSel;
 
 // Declarations
@@ -28,6 +29,7 @@ using u32 = unsigned int;
 
 class cGUIClanExecutor : public cUIObject
 {
+    friend class uGUIGameMenu;
 public:
     enum PR
     {
@@ -94,6 +96,10 @@ public:
 
 inline void* cGUIClanExecutor::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline bool cGUIClanExecutor::isEnd() {
+    return this->mIsEnd;
 }
 
 // Included after the classes: the generic bodies below need these complete.

@@ -23,13 +23,13 @@ const MtDTI& rTutorialQuestGroup::getDTI() const {
 }
 
 const rTutorialQuestGroup::cGroup* rTutorialQuestGroup::getGroup(u32 groupId) const {
-    // Approximate from the ELF
     if (mGroups.mLength != 0) {
         u32 i = 0;
         do {
-            if (mGroups.mpArray[i] != nullptr) {
-                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mGroups.mpArray[i]) + 40)) == groupId) {
-                    return static_cast<const cGroup*>(mGroups.mpArray[i]);
+            cGroup* pGroup = static_cast<cGroup*>(mGroups.mpArray[i]);
+            if (pGroup != nullptr) {
+                if (pGroup->mGroupId == groupId) {
+                    return pGroup;
                 }
             }
             i += 1u;
@@ -43,7 +43,6 @@ MT_CTSTR rTutorialQuestGroup::getExt() const {
 }
 
 rTutorialQuestGroup::~rTutorialQuestGroup() {
-    // Approximate from the ELF
     if (mGroups.mLength != 0) {
         u32 v0_0 = mGroups.mLength;
         unsigned int i0_3 = 0;
@@ -75,15 +74,15 @@ void rTutorialQuestGroup::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mGroups", static_cast<MtObject*>(&mGroups), 0u, 0u);
 }
 
-__attribute__((weak)) bool rTutorialQuestGroup::save(MtStream& out) {
-        MtDataWriter w(out, 4096, 4096);
-        (&w)->writeU32(0x475154);
-        (&w)->writeU16(1);
-        (&w)->writeU32(mGroups.mLength);
-        for (u32 t1 = 0; t1 < mGroups.mLength; ++t1) {
-            static_cast<cGroup*>(mGroups.mpArray[(s32)t1])->save(w);
-        }
-        return true;
+bool rTutorialQuestGroup::save(MtStream& out) {
+    MtDataWriter w(out, 4096, 4096);
+    (&w)->writeU32(0x475154);
+    (&w)->writeU16(1);
+    (&w)->writeU32(mGroups.mLength);
+    for (u32 t1 = 0; t1 < mGroups.mLength; ++t1) {
+        static_cast<cGroup*>(mGroups.mpArray[(s32)t1])->save(w);
+    }
+    return true;
 }
 
 bool rTutorialQuestGroup::load(MtStream& in) {
@@ -122,7 +121,6 @@ u32 rTutorialQuestGroup::cGroup::getQuestId(u32 idx) const {
 }
 
 rTutorialQuestGroup::cGroup::~cGroup() {
-    // Approximate from the ELF
     if (mQuestIds.mLength != 0) {
         u32 v0_0 = mQuestIds.mLength;
         unsigned int i0_3 = 0;
@@ -156,7 +154,6 @@ void rTutorialQuestGroup::cGroup::createProperty(MtPropertyList& s) {
 }
 
 void rTutorialQuestGroup::cGroup::save(MtDataWriter& w) {
-    // Approximate from the ELF
     w.writeU32(mGroupId);
     w.writeU32(mQuestIds.mLength);
     unsigned int i3 = 0;

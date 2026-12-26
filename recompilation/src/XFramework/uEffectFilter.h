@@ -21,6 +21,10 @@ class rTexture;
 // Declarations
 namespace nEffect { class FilterOrder; }
 namespace nEffect { class FilterParam; }
+namespace nEffect { class MultiBloomFilterParam; }
+namespace nEffect { class MultiBlurFilterParam; }
+namespace nEffect { class MultiColorCorrectFilterParam; }
+namespace nEffect { class MultiGodRaysFilterParam; }
 class uMultiBloomFilter;
 class uMultiBlurFilter;
 class uMultiColorCorrectFilter;
@@ -84,6 +88,46 @@ namespace nEffect {
         u32 mForceUpdate;  // offset: 0x18
         u32 mFilterParam321c;  // offset: 0x1c
         cEffectTransparency mTransparencyParam;  // offset: 0x20
+    };
+}  // namespace nEffect
+
+namespace nEffect {
+    class MultiBloomFilterParam : public nEffect::FilterParam
+    {
+    public:
+        void update(nEffect::MultiBloomFilterParam* pParam);
+    public:
+        uBloomFilter::BloomParam mParam;  // offset: 0x40
+    };
+}  // namespace nEffect
+
+namespace nEffect {
+    class MultiBlurFilterParam : public nEffect::FilterParam
+    {
+    public:
+        void update(nEffect::MultiBlurFilterParam* pParam);
+    public:
+        uRadialBlurFilter::RadialBlurParam mParam;  // offset: 0x40
+    };
+}  // namespace nEffect
+
+namespace nEffect {
+    class MultiColorCorrectFilterParam : public nEffect::FilterParam
+    {
+    public:
+        void update(nEffect::MultiColorCorrectFilterParam* pParam);
+    public:
+        uColorCorrectFilter::ColorCorrectParam mParam;  // offset: 0x40
+    };
+}  // namespace nEffect
+
+namespace nEffect {
+    class MultiGodRaysFilterParam : public nEffect::FilterParam
+    {
+    public:
+        void update(nEffect::MultiGodRaysFilterParam* pParam);
+    public:
+        uGodRaysFilter::GodRaysParam mParam;  // offset: 0x40
     };
 }  // namespace nEffect
 
@@ -325,6 +369,111 @@ inline void* uMultiGodRaysFilter::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline nEffect::FilterOrder::FilterOrder() {
+    // unproven
+}
+
+inline s32 nEffect::FilterOrder::getEntryNo(u32 No) const {
+    return mElement[No].getEntryNo();
+}
+
+inline nEffect::FilterOrder::Element::Element() {
+    // unproven
+    mEntryNo = -1;
+    mPriority = 0;
+    mRemainderFrame = 0;
+    mOrder = 0xFFFF;
+    mSubPriority[0] = mSubPriority[1] = mSubPriority[2] = 0;
+    mTransparency = 1.0f;
+}
+
+inline bool nEffect::FilterOrder::Element::compare(nEffect::FilterParam* pParam, f32 Transparency, s32 Order) {
+    if (mEntryNo == -1) {
+        return true;
+    }
+    if (pParam->mPriority > mPriority) {
+        return true;
+    }
+    if (pParam->mPriority != mPriority) {
+        return false;
+    }
+    if (pParam->mRemainderFrame > mRemainderFrame) {
+        return true;
+    }
+    if (pParam->mRemainderFrame != mRemainderFrame) {
+        return false;
+    }
+    if (mOrder > Order) {
+        return true;
+    }
+    if (mOrder != Order) {
+        return false;
+    }
+    if (Transparency > mTransparency) {
+        return true;
+    }
+    if (Transparency != mTransparency) {
+        return false;
+    }
+    for (u32 ictr = 0; ictr < 3; ictr++) {
+        if (pParam->mSubPriority[ictr] > mSubPriority[ictr]) {
+            return true;
+        }
+        if (pParam->mSubPriority[ictr] < mSubPriority[ictr]) {
+            return false;
+        }
+    }
+    return false;
+}
+
+inline s32 nEffect::FilterOrder::Element::getEntryNo() const {
+    return mEntryNo;
+}
+
+inline void nEffect::FilterOrder::Element::update(u32 EntryNo, nEffect::FilterParam* pParam, f32 Transparency, s32 Order) {
+    mEntryNo = EntryNo;
+    mPriority = pParam->mPriority;
+    mRemainderFrame = pParam->mRemainderFrame;
+    mOrder = Order;
+    for (u32 ictr = 0; ictr < 3; ictr++) {
+        mSubPriority[ictr] = pParam->mSubPriority[ictr];
+    }
+    mTransparency = Transparency;
+}
+
+inline bool nEffect::FilterParam::isUpdate(nEffect::FilterParam* pParam) const {
+    return mSubPriority[0] != pParam->mSubPriority[0] || mSubPriority[1] != pParam->mSubPriority[1];
+}
+
+inline void nEffect::FilterParam::updateCommon(nEffect::FilterParam* pParam) {
+    // unproven
+    *this = *pParam;
+}
+
+inline void nEffect::MultiBloomFilterParam::update(nEffect::MultiBloomFilterParam* pParam) {
+    updateCommon(pParam);
+    mParam.update(pParam->mParam);
+}
+
+inline void nEffect::MultiBlurFilterParam::update(nEffect::MultiBlurFilterParam* pParam) {
+    updateCommon(pParam);
+    mParam.update(pParam->mParam);
+}
+
+inline void nEffect::MultiColorCorrectFilterParam::update(nEffect::MultiColorCorrectFilterParam* pParam) {
+    updateCommon(pParam);
+    mParam.update(pParam->mParam);
+}
+
+inline void nEffect::MultiGodRaysFilterParam::update(nEffect::MultiGodRaysFilterParam* pParam) {
+    updateCommon(pParam);
+    mParam.update(pParam->mParam);
+}
+
+inline u32 uMultiFilter::getDrawNum() const {
+    return mDrawNum;
+}
 
 inline void uMultiBloomFilter::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uMultiBloomFilter::DTI)->memFree(p_addr);

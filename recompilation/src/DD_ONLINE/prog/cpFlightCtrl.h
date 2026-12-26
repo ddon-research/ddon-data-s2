@@ -13,6 +13,7 @@ class MtAllocator;
 class MtDTI;
 class MtObject;
 class cCharParamEnemy;
+namespace cEnemyThinkName { class cEnemyThink; }
 class uDDOModel;
 
 // Declarations
@@ -29,6 +30,7 @@ using u32 = unsigned int;
 
 class cpFlightCtrl : public cpComponent
 {
+    friend class cEnemyThinkName::cEnemyThink;
 public:
     enum HOVERING_BASE_MODE
     {

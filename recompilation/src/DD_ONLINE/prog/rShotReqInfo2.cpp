@@ -20,14 +20,14 @@ const MtDTI& cShotReqInfo2::getDTI() const {
     return cShotReqInfo2::DTI;
 }
 
-__attribute__((weak)) void cShotReqInfo2::createProperty(MtPropertyList& s) {
+void cShotReqInfo2::createProperty(MtPropertyList& s) {
 }
 
 inline cShotReqInfo2::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cShotReqInfo2::MyDTI cShotReqInfo2::DTI("cShotReqInfo2", &::MtObject::DTI, 304ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cShotReqInfo2::MyDTI::newInstance() const {
+MtObject* cShotReqInfo2::MyDTI::newInstance() const {
     return new (16u) cShotReqInfo2;
 }
 
@@ -35,7 +35,7 @@ const MtDTI& rShotReqInfo2::getDTI() const {
     return rShotReqInfo2::DTI;
 }
 
-__attribute__((weak)) bool rShotReqInfo2::loadData(MtDataReader& in, cShotReqInfo2* pData) {
+bool rShotReqInfo2::loadData(MtDataReader& in, cShotReqInfo2* pData) {
     for (s16 i = 0; i < cShotReqInfo2::MAX_REQ_NUM; ++i) {
         nDDOIO::readData(in, pData->mData.elems[i].mIsUse);
         nDDOIO::readData(in, pData->mData.elems[i].mShotFlag);
@@ -80,13 +80,11 @@ template cShotReqInfo2* rTbl2<cShotReqInfo2>::getData(unsigned int);
 
 template bool rTbl2<cShotReqInfo2>::load(MtStream&);
 
-// Approximate from the ELF
 template bool rTbl2<cShotReqInfo2>::loadCore(MtDataReader&);
 
 template const cShotReqInfo2* rTbl2<cShotReqInfo2>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cShotReqInfo2>::getDataNum() const;
 
-// Approximate from the ELF
 template rTbl2<cShotReqInfo2>::~rTbl2();
 

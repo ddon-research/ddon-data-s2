@@ -36,6 +36,7 @@ class sGUIExt;
 class uHuman;
 
 // Declarations
+struct OcdAnimSeq;
 class uGUIGauge;
 
 // Type aliases from DWARF
@@ -51,6 +52,13 @@ using s32 = int;
 using size_t = _Sizet;
 using u32 = unsigned int;
 using u8 = unsigned char;
+
+struct OcdAnimSeq
+{
+public:
+    u32 mOcdId;  // offset: 0x0
+    u32 mSeqId;  // offset: 0x4
+};
 
 class uGUIGauge : public uGUIBase
 {
@@ -372,6 +380,49 @@ inline uGUIGauge::cGaugeInfo::StatusInfo::StatusInfo() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline uGUIGauge::cGaugeInfo::cGaugeInfo() {
+    mEnable = false;
+    mUpdate = false;
+    mUpdateEnd = false;
+    initGaugeInfo();
+}
+
+inline MtAllocator* uGUIGauge::cGaugeInfo::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIGauge::cGaugeInfo::DTI);
+}
+
+inline void uGUIGauge::cGaugeInfo::initGaugeInfo() {
+    mMemberIndex = -1;
+    mLvLatest = -1;
+    mHpLatest = -1;
+    mHpWhiteLatest = -1;
+    mHpMaxLatest = -1;
+    mStLatest = -1.0f;
+    mStMaxLatest = -1.0f;
+    mStateLiveLatest = 0u;
+    mLostTimerRateLatest = -1.0f;
+    mExpLatest = 0xFFFFFFFFFFFFFFFFu;
+    mReviveNumLatest = 0xFFFFFFFFu;
+    mMoveFrame = 0.0f;
+    for (u32 i = 0; i < 3; i++) {
+        mStatusInfos[i].init();
+    }
+    mName.clearName();
+    mNameType = 0u;
+    mJobLatest = 0xFF;
+    mEnable = false;
+    mUpdate = false;
+    mUpdateEnd = false;
+}
+
+inline void* uGUIGauge::cGaugeInfo::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uGUIGauge::cGaugeInfo::DTI.getID());
+}
+
+inline void uGUIGauge::cGaugeInfo::StatusInfo::init() {
+    mParam.init();
+}
 
 inline MtAllocator* uGUIGauge::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIGauge::DTI);

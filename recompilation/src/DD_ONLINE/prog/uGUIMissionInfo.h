@@ -26,6 +26,7 @@ class cGUIInstNull;
 class cGUIObjMessage;
 class cGUIObjTexture;
 class cGUIObjTextureSet;
+class cMenuInviteEntryBoardItem;
 namespace nGUIItem { class cItemList; }
 class rGUI;
 class uGUIPopDetail01;
@@ -45,6 +46,7 @@ using u32 = unsigned int;
 
 class uGUIMissionInfo : public uGUIsMenuBase
 {
+    friend class cMenuInviteEntryBoardItem;
 public:
     enum MI_GUIDE_BIT
     {
@@ -356,12 +358,35 @@ inline void* uGUIMissionInfo::cItem::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline uGUIMissionInfo::missionInfo::missionInfo() {
+inline uGUIMissionInfo::cItem::cItem() {
 }
 
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "sMenu.h"
+#include "uGUIEntryBoardInfo.h"
+
+inline bool uGUIMissionInfo::eventCheckWindow() {
+    uGUIEntryBoardInfo* pUnitEntryBoardInfo = static_cast<uGUIEntryBoardInfo*>(sMenu::getInstance()->getMenuEntryBoardItem()->getGUI());
+    if (pUnitEntryBoardInfo != nullptr) {
+        switch (pUnitEntryBoardInfo->getProc()) {
+        case uGUIEntryBoardInfo::PR_POPUP:
+            return true;
+        case uGUIEntryBoardInfo::PR_SELECT:
+            setInputEvent(INPUTEVENT_CHANGE_WINDOW);
+            return true;
+        }
+    }
+    return false;
+}
+
+inline uGUIMissionInfo::missionInfo::missionInfo() : mQuestID(0u), mScheduleID(0u), mItemID() {
+    // unproven
+}
+
+inline uGUIMissionInfo::variableInfo::variableInfo() : param_size_questlv(0), param_size_terms00(0), param_ofst_terms00(0), param_margin_caption(0), param_size_caption(0), param_ofst_caption(0) {
+}
 
 inline MtAllocator* uGUIMissionInfo::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIMissionInfo::DTI);
@@ -369,6 +394,10 @@ inline MtAllocator* uGUIMissionInfo::getAllocator() {
 
 inline void uGUIMissionInfo::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIMissionInfo::DTI)->memFree(p_addr);
+}
+
+inline void* uGUIMissionInfo::cItem::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIMissionInfo::cItem::DTI)->memAlloc(sz, align, ::uGUIMissionInfo::cItem::DTI.::MtDTI::getID());
 }
 
 inline void uGUIMissionInfo::cItem::operator delete(void* p_addr) {

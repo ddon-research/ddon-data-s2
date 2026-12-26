@@ -30,15 +30,15 @@ const MtDTI& rZone::getDTI() const {
     return rZone::DTI;
 }
 
-__attribute__((noinline)) rZone::~rZone() {
-    clear();
+rZone::~rZone() {
+    this->rZone::clear();
 }
 
 MT_CTSTR rZone::getExt() const {
     return "zon";
 }
 
-__attribute__((weak)) bool rZone::load(MtStream& in) {
+bool rZone::load(MtStream& in) {
     if (!in.isReadable()) {
         return false;
     }
@@ -94,7 +94,7 @@ __attribute__((weak)) bool rZone::load(MtStream& in) {
     return true;
 }
 
-__attribute__((weak)) bool rZone::save(MtStream& out) {
+bool rZone::save(MtStream& out) {
     if (!out.isWritable()) {
         return false;
     }
@@ -145,7 +145,7 @@ __attribute__((weak)) bool rZone::save(MtStream& out) {
     return true;
 }
 
-__attribute__((weak)) void rZone::clear() {
+void rZone::clear() {
     if (getDTI().mID == rZone::DTI.mID) {
         void* pMemoryTop = mpLayoutElements;
         if (pMemoryTop == nullptr) {
@@ -223,7 +223,7 @@ u32 rZone::getGlobalLayoutIndex(u32 GlobalLayoutIndex) const {
     }
 }
 
-__attribute__((weak)) bool rZone::bulkMemoryAllocate(rZone::cMemoryHeader& MemoryInfo, nCollisionUtil::LoadBuffer& buffer) {
+bool rZone::bulkMemoryAllocate(rZone::cMemoryHeader& MemoryInfo, nCollisionUtil::LoadBuffer& buffer) {
     u32 TotalSize = 0;
     const u32 LayoutNum = MemoryInfo.getLayoutNum();
     const u32 GlobalShapeNum = MemoryInfo.getGlobalLayoutIndexArrayNum();
@@ -257,7 +257,7 @@ __attribute__((weak)) bool rZone::bulkMemoryAllocate(rZone::cMemoryHeader& Memor
     return buffer.initialize(*MtMemoryAllocator::getAllocator(rZone::DTI), TotalSize);
 }
 
-__attribute__((weak)) bool rZone::divideMemory(rZone::cMemoryHeader& MemoryInfo, nCollisionUtil::LoadBuffer& buffer) {
+bool rZone::divideMemory(rZone::cMemoryHeader& MemoryInfo, nCollisionUtil::LoadBuffer& buffer) {
     const u32 LayoutNum = MemoryInfo.getLayoutNum();
     const u32 GlobalShapeNum = MemoryInfo.getGlobalLayoutIndexArrayNum();
     const u32 GroupNum = MemoryInfo.getGroupNum();
@@ -299,11 +299,7 @@ __attribute__((weak)) bool rZone::divideMemory(rZone::cMemoryHeader& MemoryInfo,
     return true;
 }
 
-inline rZone::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rZone::MyDTI rZone::DTI("rZone", &::cResource::DTI, 256ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* rZone::MyDTI::newInstance() const {
+MtObject* rZone::MyDTI::newInstance() const {
     return new (16u) rZone;
 }
 
@@ -315,7 +311,7 @@ rZone::cGroupManager::~cGroupManager() {
     deleteWorkMember();
 }
 
-__attribute__((weak)) bool rZone::cGroupManager::loadBeforeAllocateAlign16(nCollisionUtil::LoadBuffer& buffer, const rZone::cMemoryHeader::cGroupInfo& AllocateInfo, rZone& owner) {
+bool rZone::cGroupManager::loadBeforeAllocateAlign16(nCollisionUtil::LoadBuffer& buffer, const rZone::cMemoryHeader::cGroupInfo& AllocateInfo, rZone& owner) {
     if (mBroadPhaseMode == 1 && AllocateInfo.getGroupGridInfo().getGridCellNum() != 0) {
         const u32 LayoutNum = AllocateInfo.getRegisterLayoutNum();
         mpGrid = buffer.allocateNewBy<cGridCollision>(1);
@@ -324,7 +320,7 @@ __attribute__((weak)) bool rZone::cGroupManager::loadBeforeAllocateAlign16(nColl
     return true;
 }
 
-__attribute__((weak)) bool rZone::cGroupManager::loadBinary(MtDataReader& r, nCollisionUtil::LoadBuffer& buffer) {
+bool rZone::cGroupManager::loadBinary(MtDataReader& r, nCollisionUtil::LoadBuffer& buffer) {
     mIndex = r.readU32();
     mGroupID = r.readS32();
     if (mpLayoutIndexArray != nullptr) {
@@ -346,7 +342,7 @@ __attribute__((weak)) bool rZone::cGroupManager::loadBinary(MtDataReader& r, nCo
     return true;
 }
 
-__attribute__((weak)) bool rZone::cGroupManager::saveBinary(MtDataWriter& w) {
+bool rZone::cGroupManager::saveBinary(MtDataWriter& w) {
     w.writeU32(mIndex);
     w.writeS32(mGroupID);
     if (mpLayoutIndexArray != nullptr && mLayoutIndexArrayNum != 0) {
@@ -396,7 +392,7 @@ u32 rZone::cGroupManager::getGroupGlobalLayoutIndexNum() const {
     return mGlobalLayoutIndexArrayNum;
 }
 
-__attribute__((weak)) void rZone::cGroupManager::deleteWorkMember() {
+void rZone::cGroupManager::deleteWorkMember() {
     if (mpOwner != nullptr && mpOwner->getDTI().mID == rZone::DTI.mID) {
         mpLayoutIndexArray = nullptr;
         mpGlobalLayoutIndexArray = nullptr;
@@ -430,15 +426,11 @@ __attribute__((weak)) void rZone::cGroupManager::deleteWorkMember() {
     }
 }
 
-inline rZone::cGroupManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rZone::cGroupManager::MyDTI rZone::cGroupManager::DTI("rZone::cGroupManager", &::MtObject::DTI, 80ul, 0u, 0u);
-
 MtObject* rZone::cGroupManager::MyDTI::newInstance() const {
     return new (16u) rZone::cGroupManager;
 }
 
-__attribute__((weak)) void rZone::cMemoryHeader::importMemoryInfo(rZone& owner) {
+void rZone::cMemoryHeader::importMemoryInfo(rZone& owner) {
     clear();
     mLayoutInfoNum = owner.mLayoutElementsNum;
     mpLayoutInfoArray = new cLayoutInfo[mLayoutInfoNum];
@@ -461,7 +453,7 @@ __attribute__((weak)) void rZone::cMemoryHeader::importMemoryInfo(rZone& owner) 
     }
 }
 
-__attribute__((weak)) void rZone::cMemoryHeader::load(MtDataReader& r, rZone& owner) {
+void rZone::cMemoryHeader::load(MtDataReader& r, rZone& owner) {
     clear();
     mLayoutInfoNum = r.readU32();
     mpLayoutInfoArray = new cLayoutInfo[mLayoutInfoNum];
@@ -481,7 +473,7 @@ __attribute__((weak)) void rZone::cMemoryHeader::load(MtDataReader& r, rZone& ow
     }
 }
 
-__attribute__((weak)) void rZone::cMemoryHeader::save(MtDataWriter& w, rZone& owner) {
+void rZone::cMemoryHeader::save(MtDataWriter& w, rZone& owner) {
     w.writeU32(mLayoutInfoNum);
     for (u32 i = 0; i < mLayoutInfoNum; i++) {
         mpLayoutInfoArray[i].save(w);
@@ -497,4 +489,12 @@ __attribute__((weak)) void rZone::cMemoryHeader::save(MtDataWriter& w, rZone& ow
         mAllGridInfo.save(w);
     }
 }
+
+inline rZone::cGroupManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rZone::cGroupManager::MyDTI rZone::cGroupManager::DTI("rZone::cGroupManager", &::MtObject::DTI, 80ul, 0u, 0u);
+
+inline rZone::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rZone::MyDTI rZone::DTI("rZone", &::cResource::DTI, 256ul, 0u, 0u);
 

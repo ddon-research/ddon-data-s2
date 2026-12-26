@@ -161,10 +161,13 @@ namespace nCaplink { class cChatUserInfo; }
 namespace nCaplink { class cUserBaseInfo; }
 namespace nCaplink { class cWebsocketServerInfo; }
 class sGUIExt;
+class uGUICaplinkChat;
 class uGUICaplinkFriendList;
+class uGUICaplinkMenuBase;
 class uGUICaplinkProfile;
 class uGUICaplinkTag;
 class uGUICaplinkTalk;
+class uGUICaplinkTopMenu;
 
 // Declarations
 class sCaplinkManager;
@@ -190,10 +193,13 @@ using u8 = unsigned char;
 class sCaplinkManager : public cSystem
 {
     friend class sGUIExt;
+    friend class uGUICaplinkChat;
     friend class uGUICaplinkFriendList;
+    friend class uGUICaplinkMenuBase;
     friend class uGUICaplinkProfile;
     friend class uGUICaplinkTag;
     friend class uGUICaplinkTalk;
+    friend class uGUICaplinkTopMenu;
 public:
     enum
     {
@@ -1287,10 +1293,6 @@ inline void sCaplinkManager::updateNotify() {
     }
 }
 
-inline bool sCaplinkManager::isCompleteRequest() {
-    return this->mIsConnection;
-}
-
 inline void sCaplinkManager::setConfirmInformation() {
     this->mIsInfoMessage = false;
     this->mIsInfoInvite = false;
@@ -1371,9 +1373,326 @@ inline sCaplinkManager::cChatJoin::cChatJoin() {
 
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
+#include "../../MT/MtCharSet.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../XFramework/cCaplinkContext.h"
 #include "../../XFramework/cWebsocketClient.h"
+
+template <int NUM>
+MT_CTSTR sCaplinkManager::cDate::makeStrYMDHM(MtStringEx<NUM>& str) const {
+    return str.format("%04d-%02d-%02d %02d:%02d", mYear, mMonth, mDay, mHour, mMin);
+}
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+inline void sCaplinkManager::applySavedDate(MtStringEx<21>& date) {
+    date = mDateTemp;
+}
+
+inline void sCaplinkManager::convSJIStoUTF8(const MT_CHAR* pSrcSjis, MT_CHAR* pDstUtf8, u32 bufSizeUtf8) {
+    const u32 length = strlen(pSrcSjis);
+    if (MtCharset::estimateCharEncoding(pSrcSjis, length) == MtCharset::ET_SJIS) {
+        MtCharset::convertSJIStoUTF8(pSrcSjis, length, pDstUtf8, bufSizeUtf8);
+    } else {
+        snprintf(pDstUtf8, bufSizeUtf8, "%s", pSrcSjis);
+    }
+}
+
+inline void sCaplinkManager::endReqFlag(u32 flag) {
+    switch (flag) {
+    case REQ_FLAG_GET_PROF: applySavedDate(mDateProfile); break;
+    case REQ_FLAG_GET_CONTENT: applySavedDate(mDateContentList); break;
+    case REQ_FLAG_GET_FREE_TAG: applySavedDate(mDateTag); break;
+    case REQ_FLAG_GET_FRIEND: applySavedDate(mDateFriendList); break;
+    case REQ_FLAG_GET_FRIEND_CONTENT: applySavedDate(mDateFriendContentTagList); break;
+    case REQ_FLAG_GET_FRIEND_FREE_TAG: applySavedDate(mDateFriendFreeTag); break;
+    case REQ_FLAG_GET_FRIEND_RECV: applySavedDate(mDateFriendRecv); break;
+    case REQ_FLAG_GET_CHAT_GROUP: applySavedDate(mDateChatGroupList); break;
+    }
+    mUpdateFlag &= ~(1 << flag);
+    mUpdateDispError &= ~(1 << flag);
+    mIsNoDispError = false;
+    if (mUpdateFlag == 0) {
+        mRnoMain = RNO_MAIN_WAIT;
+        mIsFirstUpdate = false;
+    } else {
+        reqNextUpdate();
+    }
+}
+
+inline const nCaplink::ChatGroupModifyAns& sCaplinkManager::getChatGroupModifyAns() {
+    return mChatGroupModifyAns;
+}
+
+inline const nCaplink::ContentAchievementListGetAns& sCaplinkManager::getContentAchievementListGetAns() {
+    return mContentAchievementListGetAns;
+}
+
+inline const nCaplink::ContentAchievementRelationGetAns& sCaplinkManager::getContentAchievementRelationGetAns() {
+    return mContentAchievementRelationGetAns;
+}
+
+inline const sCaplinkManager::cContentData* sCaplinkManager::getContentData(u32 index) {
+    if (index < mContentData.length()) {
+        return mContentData[index];
+    }
+    return nullptr;
+}
+
+inline const sCaplinkManager::cContentData* sCaplinkManager::getContentData(MT_CTSTR content_id) {
+    return getContentData(getContentIndex(content_id));
+}
+
+inline const nCaplink::ContentInviteAns& sCaplinkManager::getContentInviteAns() {
+    // unproven
+    return mContentInviteAns;
+}
+
+inline const nCaplink::FriendAttributeAns& sCaplinkManager::getFriendAttributeAns() {
+    return mFriendAttributeAns;
+}
+
+inline const sCaplinkManager::cFriendData* sCaplinkManager::getFriendData(u32 index) {
+    return index < mFriendNum ? &mFriendData[index] : nullptr;
+}
+
+inline const sCaplinkManager::cFriendData* sCaplinkManager::getFriendData(MT_CTSTR unique_id) {
+    return getFriendData(getFriendIndex(unique_id));
+}
+
+inline const nCaplink::FriendEntrySendAns& sCaplinkManager::getFriendEntrySendAns() {
+    // unproven
+    return mFriendEntrySendAns;
+}
+
+inline const sCaplinkManager::cFriendRecvData* sCaplinkManager::getFriendRecvData(u32 index) {
+    return &mFriendRecv[index];
+}
+
+inline u32 sCaplinkManager::getFriendRecvNum() {
+    return mFriendRecvNum;
+}
+
+inline const nCaplink::FriendTagFreeAns& sCaplinkManager::getFriendTagFreeAns() {
+    return mFriendTagFreeAns;
+}
+
+inline const sCaplinkManager::cGroupChatData* sCaplinkManager::getGroupChatData(u32 index) {
+    if (index < mGroupChatData.size()) {
+        return mGroupChatData[index];
+    }
+    return nullptr;
+}
+
+inline const nCaplink::ReportAns& sCaplinkManager::getReportAns() {
+    // unproven
+    return mReportAns;
+}
+
+inline const nCaplink::UserSearchAns& sCaplinkManager::getUserSearchAns() {
+    return mUserSearchAns;
+}
+
+inline void sCaplinkManager::initContentAchievementList() {
+    mContentAchievementListGetAns.init();
+}
+
+inline void sCaplinkManager::initContentAchievementRelation() {
+    mContentAchievementRelationGetAns.init();
+}
+
+inline bool sCaplinkManager::isCompleteRequest() {
+    return !mIsConnection || (mListener.mLength == 0 && mUpdateFlag == 0 && mRnoMain == RNO_MAIN_WAIT);
+}
+
+inline bool sCaplinkManager::isReqDispError(u32 flag) {
+    return (mUpdateDispError & (1 << flag)) != 0;
+}
+
+inline void sCaplinkManager::setContentDisp(u32 index, bool isDisp) {
+    if (index < mContentData.length()) {
+        mContentData[index]->mIsDisp = isDisp;
+    }
+}
+
+inline void sCaplinkManager::setDispNoneContent(bool isDisp) {
+    mIsDispNoneContent = isDisp;
+}
+
+inline void sCaplinkManager::setDispNoneTag(bool isDisp) {
+    mIsDispNoneTag = isDisp;
+}
+
+inline void sCaplinkManager::setFreeTagDisp(u32 index, bool isDisp) {
+    if (isDisp) {
+        mFreeTagDisp |= 1 << index;
+    } else {
+        mFreeTagDisp &= ~(1 << index);
+    }
+}
+
+inline void sCaplinkManager::setFriendAttrDisp(u32 attr, bool isDisp) {
+    if (isDisp) {
+        mFriendAttrDisp |= 1 << attr;
+    } else {
+        mFriendAttrDisp &= ~(1 << attr);
+    }
+}
+
+inline void sCaplinkManager::setReqDispError(u32 flag) {
+    mIsNoDispError = !isReqDispError(flag);
+}
+
+inline sCaplinkManager::cCaplinkListenerQueue::cCaplinkListenerQueue(nCaplink::ContextListener* pListener, sCaplinkManager::CALLBACK_FUNC pCallback, bool isNoDispError) : mpListener(pListener), mpCallback(pCallback), mErrorDialogHandle(0xffffffff), mRno(0), mIsNoDispError(isNoDispError) {
+}
+
+inline void* sCaplinkManager::cCaplinkListenerQueue::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::sCaplinkManager::cCaplinkListenerQueue::DTI)->memAlloc(sz, align, ::sCaplinkManager::cCaplinkListenerQueue::DTI.::MtDTI::getID());
+}
+
+inline sCaplinkManager::cChatInfo::cChatInfo() : mChatId(0), mUserIndex(0), mDate(), mMessage(), mIsSystem(false) {
+}
+
+inline MtAllocator* sCaplinkManager::cChatInfo::getAllocator() {
+    return MtMemoryAllocator::getAllocator(sCaplinkManager::cChatInfo::DTI);
+}
+
+inline void* sCaplinkManager::cChatInfo::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, sCaplinkManager::cChatInfo::DTI.getID());
+}
+
+inline sCaplinkManager::cChatJoin::cChatJoin(s32 id, bool join) : mChatId(id), mIsJoin(join) {
+}
+
+inline MtAllocator* sCaplinkManager::cContentData::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
+inline sCaplinkManager::cDate::cDate() : mYear(0), mMonth(0), mDay(0), mHour(0), mMin(0), mSec(0) {
+}
+
+inline sCaplinkManager::cDate::cDate(MT_CTSTR date) {
+    set(date);
+}
+
+inline sCaplinkManager::cDate::cDate(const sCaplinkManager::cDate& date) {
+    copy(date);
+}
+
+inline void sCaplinkManager::cDate::copy(const sCaplinkManager::cDate& date) {
+    mYear = date.mYear;
+    mMonth = date.mMonth;
+    mDay = date.mDay;
+    mHour = date.mHour;
+    mMin = date.mMin;
+    mSec = date.mSec;
+}
+
+inline u64 sCaplinkManager::cDate::getSortVal() const {
+    // unproven
+    return static_cast<u64>(mSec) | (static_cast<u64>(mMin) << 8) | (static_cast<u64>(mHour) << 16) | (static_cast<u64>(mDay) << 24) | (static_cast<u64>(mMonth) << 32) | (static_cast<u64>(mYear) << 40);
+}
+
+inline void sCaplinkManager::cDate::operator=(MT_CTSTR date) {
+    set(date);
+}
+
+__attribute__((used)) inline void sCaplinkManager::cDate::set(MT_CTSTR date) {
+    // unproven
+    MT_CHAR temp[8];
+    snprintf(temp, 5, date);
+    mYear = atoi(temp);
+    snprintf(temp, 3, date + 5);
+    mMonth = atoi(temp);
+    snprintf(temp, 3, date + 8);
+    mDay = atoi(temp);
+    snprintf(temp, 3, date + 11);
+    mHour = atoi(temp);
+    snprintf(temp, 3, date + 14);
+    mMin = atoi(temp);
+    snprintf(temp, 3, date + 17);
+    mSec = atoi(temp);
+}
+
+inline void sCaplinkManager::cFriendData::reset() {
+    mContent.clear();
+    mFreeTag = 0;
+    mFlag = 0;
+    mIconIndex = INVALID_PROF_ICON_INDEX;
+    mPrivacy = -1;
+    mAttribute = -1;
+    memset(mUniqueId, 0, sizeof(mUniqueId));
+    memset(mName, 0, sizeof(mName));
+}
+
+inline sCaplinkManager::cGroupChatData::cGroupChatData() : mUpdatedAt(), mGroupSkinId(0), mLastChatId(0), mReadChatId(0), mMemberTotal(0), mMemberLimit(0), mOwnerIconIndex(INVALID_PROF_ICON_INDEX), mIdType(0), mStatus(0) {
+    memset(mId, 0, sizeof(mId));
+    memset(mGroupName, 0, sizeof(mGroupName));
+    memset(mOwnerUniqueId, 0, sizeof(mOwnerUniqueId));
+    memset(mOwnerNickname, 0, sizeof(mOwnerNickname));
+}
+
+inline MtAllocator* sCaplinkManager::cGroupChatData::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
+inline sCaplinkManager::cIconUrl::cIconUrl(s32 id, s16 category, s16 type, MT_CTSTR url) : mUrl() {
+    set(id, category, type, url);
+}
+
+inline MtAllocator* sCaplinkManager::cIconUrl::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::sCaplinkManager::cIconUrl::DTI);
+}
+
+inline bool sCaplinkManager::cIconUrl::isSame(MT_CTSTR url) const {
+    if (mUrl.ptr() == url) {
+        return true;
+    }
+    if (url != nullptr) {
+        return strcmp(mUrl.ptr(), url) == 0;
+    }
+    return mUrl.length() == 0;
+}
+
+inline void* sCaplinkManager::cIconUrl::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::sCaplinkManager::cIconUrl::DTI.::MtDTI::getID());
+}
+
+inline void sCaplinkManager::cIconUrl::set(s32 id, s16 category, s16 type, MT_CTSTR url) {
+    mId = id;
+    mCategory = category;
+    mType = type;
+    if (url != nullptr) {
+        mUrl.copy(url);
+    }
+}
+
+inline sCaplinkManager::cProfIconLoader::cProfIconLoader(s32 id, MT_CTSTR url) : mpImage(nullptr), mImageSize(0), mHandle(0), mId(id) {
+    if (url == nullptr) {
+        mURL.mStr[0] = 0;
+        mURL.mLength = 0;
+    } else if (mURL.mStr != url) {
+        s32 len = strlen(url);
+        mURL.mLength = len <= 256 ? len : 256;
+        if (mURL.mLength != 0) {
+            memcpy(mURL.mStr, url, mURL.mLength);
+            mURL.mStr[mURL.mLength] = 0;
+        } else {
+            mURL.mStr[0] = 0;
+        }
+    }
+}
+
+inline MtAllocator* sCaplinkManager::cProfIconLoader::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::sCaplinkManager::cProfIconLoader::DTI);
+}
+
+inline void* sCaplinkManager::cProfIconLoader::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::sCaplinkManager::cProfIconLoader::DTI.::MtDTI::getID());
+}
 
 inline MtAllocator* sCaplinkManager::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::sCaplinkManager::DTI);
@@ -1403,6 +1722,10 @@ inline void sCaplinkManager::initFriendTagFree() {
     this->mFriendTagFreeAns.::nCaplink::ContextListener::init();
     this->mFriendTagFreeAns.mTotal = 0;
     this->mFriendTagFreeAns.mLimmit = 0;
+}
+
+inline void sCaplinkManager::cCaplinkListenerQueue::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::sCaplinkManager::cCaplinkListenerQueue::DTI)->memFree(p_addr);
 }
 
 inline void* sCaplinkManager::cProfile::operator new(size_t sz, u32 align) {

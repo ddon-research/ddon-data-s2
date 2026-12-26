@@ -19,38 +19,6 @@
 #define DDON_STUB(name)
 #endif
 
-void nCaplink::ContentListGetAns::init() {
-    // Approximate from the ELF
-    this->::nCaplink::ContextListener::init();
-    mContentInfoTbl.mAutoDelete = true;
-    if (mContentInfoTbl.mLength != 0) {
-        u32 v0_0 = mContentInfoTbl.mLength;
-        unsigned int i0_3 = 0;
-        u32 v1_0;
-        for (;;) {
-            if (mContentInfoTbl.mpArray[i0_3] == nullptr) {
-                v1_0 = v0_0;
-            } else {
-                delete mContentInfoTbl.mpArray[i0_3];
-                v1_0 = mContentInfoTbl.mLength;
-            }
-            if ((i0_3 + 1u) < v1_0) {
-                v0_0 = v1_0;
-                i0_3 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    if (mContentInfoTbl.mpArray != nullptr) {
-        ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(mContentInfoTbl.mpArray));
-    }
-    mContentInfoTbl.mpArray = nullptr;
-    mContentInfoTbl.mBufsiz = 0;
-    mContentInfoTbl.mLength = 0;
-    mTotal = 0;
-}
-
 const MtDTI& nCaplink::ContentListGetReqCtx::getDTI() const {
     return nCaplink::ContentListGetReqCtx::DTI;
 }
@@ -60,20 +28,91 @@ void* nCaplink::ContentListGetReqCtx::operator new(size_t sz, u32 align) {
 }
 
 nCaplink::ContentListGetReqCtx::ContentListGetReqCtx(s32 offset, s32 count) : nCaplink::HttpRequestContext(32) {
-    // Approximate from the ELF
     mOffset = offset;
     mCount = count;
     mContentInfoTbl.mAutoDelete = true;
 }
 
-__attribute__((weak)) void nCaplink::ContentListGetReqCtx::update() {
-    DDON_STUB("nCaplink::ContentListGetReqCtx::update")
-    /* stub */
+void nCaplink::ContentListGetReqCtx::update() {
+    nCaplink::HttpRequestContext::update();
+    switch (mHttpClientListener.getStatus()) {
+    case HttpClientListener::STATUS_FIN: {
+        MtString str;
+        s32 ret = nCaplink::Object::decryptString(str, mHttpClientListener.getRecieveStr(), nCaplink::Object::getCommonKey());
+        if (ret != 0) {
+            nCaplink::ContentListGetAns* pListener = static_cast<nCaplink::ContentListGetAns*>(mpListener);
+            if (pListener != nullptr) {
+                pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                pListener->setError(3, ret, "decryptString unknown error.");
+            }
+        } else {
+            MtMemoryStream stream(const_cast<char*>(str.ptr()), str.length(), 1);
+            MtJsonReader json_reader(stream);
+            JsonParser parser;
+            parser.setParent(this);
+            json_reader.parse(parser);
+            nCaplink::ContentListGetAns* pListener = static_cast<nCaplink::ContentListGetAns*>(mpListener);
+            if (pListener != nullptr) {
+                if (mCode == 20000) {
+                    pListener->setStatus(nCaplink::ContextListener::STATUS_FINISH);
+                    pListener->setTotal(mTotal);
+                    pListener->setContentInfoTbl(mContentInfoTbl);
+                } else {
+                    pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                    pListener->setError(2, mCode, mDetailMessage.ptr());
+                }
+            }
+        }
+        mIsInProgress = false;
+        break;
+    }
+    case HttpClientListener::STATUS_ERROR: {
+        nCaplink::ContentListGetAns* pListener = static_cast<nCaplink::ContentListGetAns*>(mpListener);
+        if (pListener != nullptr) {
+            pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+            pListener->setError(0, mHttpClientListener.getError(), "cHttpClient Error.");
+        }
+        mIsInProgress = false;
+        break;
+    }
+    case HttpClientListener::STATUS_MAINTENANCE: {
+        nCaplink::ContentListGetAns* pListener = static_cast<nCaplink::ContentListGetAns*>(mpListener);
+        if (pListener != nullptr) {
+            pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+            pListener->setError(2, 9000, "Caplink Maintenance.");
+        }
+        mIsInProgress = false;
+        break;
+    }
+    }
 }
 
-__attribute__((weak)) void nCaplink::ContentListGetReqCtx::request() {
-    DDON_STUB("nCaplink::ContentListGetReqCtx::request")
-    /* stub */
+void nCaplink::ContentListGetReqCtx::request() {
+    u32 index_num = 0;
+    mResultCode = 0;
+    if (mpHttpClient != nullptr) {
+        MtString data;
+        MtString tmp;
+        if (mOffset > 0) {
+            data += tmp.format("offset=%d", mOffset);
+            index_num++;
+        }
+        if (mCount > 0) {
+            if (index_num != 0) {
+                data += "&";
+            }
+            data += tmp.format("count=%d", mCount);
+        }
+        s32 ret = mpHttpClient->sendRequest(&mHttpClientListener, nCaplink::Object::sCaplinkUrl, makeRequestBody("/content/list", data), cHttpClient::METHOD_GET, nullptr, nullptr, 0);
+        if (ret != 0) {
+            nCaplink::ContentListGetAns* pListener = static_cast<nCaplink::ContentListGetAns*>(mpListener);
+            if (pListener != nullptr) {
+                pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                pListener->setError(0, ret, "http send error.");
+            }
+            mIsInProgress = false;
+        }
+    }
 }
 
 inline nCaplink::ContentListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -81,7 +120,6 @@ inline nCaplink::ContentListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* 
 nCaplink::ContentListGetReqCtx::MyDTI nCaplink::ContentListGetReqCtx::DTI("ContentListGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 152ul, 0u, 0u);
 
 MtObject* nCaplink::ContentListGetReqCtx::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nCaplink::ContentListGetReqCtx;
 }
 
@@ -93,12 +131,16 @@ void nCaplink::ContentListGetReqCtx::JsonParser::endArray() {
     mbArray = false;
 }
 
-__attribute__((weak)) void nCaplink::ContentListGetReqCtx::JsonParser::beginObject() {
+void nCaplink::ContentListGetReqCtx::JsonParser::beginObject() {
 }
 
-__attribute__((weak)) void nCaplink::ContentListGetReqCtx::JsonParser::endObject() {
-    DDON_STUB("nCaplink::ContentListGetReqCtx::JsonParser::endObject")
-    /* stub */
+void nCaplink::ContentListGetReqCtx::JsonParser::endObject() {
+    if (mbArray) {
+        cContentInfo* info = new (16u) cContentInfo(mContentId, mContentName, mTagId, mTagName, mComment, mAppData, mAlive);
+        if (info != nullptr) {
+            mpParent->mContentInfoTbl.add(info);
+        }
+    }
 }
 
 void nCaplink::ContentListGetReqCtx::JsonParser::fieldName(MT_CTSTR chars, const u32 length) {
@@ -236,16 +278,26 @@ void nCaplink::ContentListGetReqCtx::JsonParser::fieldName(MT_CTSTR chars, const
     }
 }
 
-__attribute__((weak)) void nCaplink::ContentListGetReqCtx::JsonParser::string(MT_CTSTR chars, const u32 length) {
-    DDON_STUB("nCaplink::ContentListGetReqCtx::JsonParser::string")
-    /* stub */
+void nCaplink::ContentListGetReqCtx::JsonParser::string(MT_CTSTR chars, const u32 length) {
+    if (mbContentId) {
+        mContentId = chars;
+    } else if (mbContentName) {
+        mContentName = chars;
+    } else if (mbTagName) {
+        mTagName = chars;
+    } else if (mbComment) {
+        mComment = chars;
+    } else if (mbAppData) {
+        mAppData = chars;
+    } else if (mbDetailMessage) {
+        mpParent->setDetailMessage(chars);
+    }
 }
 
-__attribute__((weak)) void nCaplink::ContentListGetReqCtx::JsonParser::number(u64 value) {
+void nCaplink::ContentListGetReqCtx::JsonParser::number(u64 value) {
 }
 
 void nCaplink::ContentListGetReqCtx::JsonParser::number(s64 value) {
-    // Approximate from the ELF
     if (mbTotal) {
         mpParent->mTotal = static_cast<s32>(static_cast<unsigned int>(value));
     } else {
@@ -263,6 +315,6 @@ void nCaplink::ContentListGetReqCtx::JsonParser::number(s64 value) {
     }
 }
 
-__attribute__((weak)) void nCaplink::ContentListGetReqCtx::JsonParser::number(f64 value) {
+void nCaplink::ContentListGetReqCtx::JsonParser::number(f64 value) {
 }
 

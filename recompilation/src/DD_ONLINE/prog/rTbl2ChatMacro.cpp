@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "rTbl2ChatMacro.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -9,6 +10,9 @@
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
 #include "../../MT/MtString.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rTbl2.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
@@ -31,9 +35,12 @@ void cTbl2ChatMacro::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mHelpMsgId", &mHelpMsgId, 0u, 0u);
 }
 
-__attribute__((weak)) void cTbl2ChatMacro::copy(cTbl2ChatMacro* pSrc) {
-    DDON_STUB("cTbl2ChatMacro::copy")
-    /* stub */
+void cTbl2ChatMacro::copy(cTbl2ChatMacro* pSrc) {
+    if (pSrc != nullptr) {
+        mMacro = pSrc->mMacro;
+        mCmdId = pSrc->mCmdId;
+        mHelpMsgId = pSrc->mHelpMsgId;
+    }
 }
 
 inline cTbl2ChatMacro::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -41,7 +48,6 @@ inline cTbl2ChatMacro::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 cTbl2ChatMacro::MyDTI cTbl2ChatMacro::DTI("cTbl2ChatMacro", &::MtObject::DTI, 24ul, 0u, 0u);
 
 MtObject* cTbl2ChatMacro::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cTbl2ChatMacro;
 }
 
@@ -49,7 +55,7 @@ const MtDTI& rTbl2ChatMacro::getDTI() const {
     return rTbl2ChatMacro::DTI;
 }
 
-__attribute__((weak)) bool rTbl2ChatMacro::loadData(MtDataReader& in, cTbl2ChatMacro* pData) {
+bool rTbl2ChatMacro::loadData(MtDataReader& in, cTbl2ChatMacro* pData) {
     MT_CHAR str[64] = {};
     in.readString(str, 63u);
     pData->mMacro = str;
@@ -78,13 +84,11 @@ template cTbl2ChatMacro* rTbl2<cTbl2ChatMacro>::getData(unsigned int);
 
 template bool rTbl2<cTbl2ChatMacro>::load(MtStream&);
 
-// Approximate from the ELF
 template bool rTbl2<cTbl2ChatMacro>::loadCore(MtDataReader&);
 
 template const cTbl2ChatMacro* rTbl2<cTbl2ChatMacro>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cTbl2ChatMacro>::getDataNum() const;
 
-// Approximate from the ELF
 template rTbl2<cTbl2ChatMacro>::~rTbl2();
 

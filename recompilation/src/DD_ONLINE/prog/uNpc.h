@@ -188,8 +188,20 @@ inline uNpc::~uNpc() {
 #include "cContextPlayerInfo.h"
 #include "sNpcManager.h"
 
+inline cpFsmCtrl* uNpc::getFsmCtrl() {
+    return mpFsmCtrl;
+}
+
+inline MT_CTSTR uNpc::getNpcName() const {
+    return mNpcName;
+}
+
 inline void* uNpc::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uNpc::DTI)->memAlloc(sz, align, ::uNpc::DTI.::MtDTI::getID());
+}
+
+inline void uNpc::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uNpc::DTI)->memFree(p_addr);
 }
 
 inline rkThinkData* uNpc::getThinkData() {

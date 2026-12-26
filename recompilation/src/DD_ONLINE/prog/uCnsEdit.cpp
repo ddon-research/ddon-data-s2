@@ -4,7 +4,6 @@
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
@@ -27,15 +26,26 @@ void* uCnsEdit::operator new(size_t sz, u32 align) {
 }
 
 uCnsEdit::uCnsEdit() {
-    DDON_STUB("uCnsEdit::uCnsEdit")
-    /* stub */
+    mJoint = 0u;
+    mOrgTrans = MtVector3::Zero;
+    mOrgScl = MtVector3::One;
+    mOrgQuat = MtQuaternion::Identity;
+    mScl = MtVector3::One;
+    mTrans = MtVector3::Zero;
+    mQuat = MtQuaternion::Identity;
+    mPresetScl = MtVector3::Zero;
+    mPresetTrans = MtVector3::Zero;
+    mPresetQuat = MtQuaternion::Identity;
+    mEyeAnimScaleY = 1.0f;
+    mTransFlag = 0u;
+    mFatAdjust = 0u;
 }
 
 uCnsEdit::~uCnsEdit() {
     // Approximate from the ELF
 }
 
-__attribute__((weak)) void uCnsEdit::setResource(cResource* pRes) {
+void uCnsEdit::setResource(cResource* pRes) {
 }
 
 cResource* uCnsEdit::getResource() {
@@ -85,7 +95,7 @@ MtUI* uCnsEdit::createUI(MtProperty& prop) {
     return this->uConstraint::createUI(prop);
 }
 
-__attribute__((weak)) void uCnsEdit::draw(cDraw* pDraw) {
+void uCnsEdit::draw(cDraw* pDraw) {
 }
 
 void uCnsEdit::set(uModel* pModel, u32 JntNo, u32 Pri) {
@@ -102,8 +112,7 @@ inline uCnsEdit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 i
 
 uCnsEdit::MyDTI uCnsEdit::DTI("uCnsEdit", &::uConstraint::DTI, 336ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uCnsEdit::MyDTI::newInstance() const {
-    DDON_STUB("uCnsEdit::MyDTI::newInstance")
-    return nullptr;
+MtObject* uCnsEdit::MyDTI::newInstance() const {
+    return new (16u) uCnsEdit;
 }
 

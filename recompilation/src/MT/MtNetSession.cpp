@@ -12,7 +12,6 @@
 #endif
 
 void MtNetSession::clearMember(MtNetSession::Member* member) {
-    // Approximate from the ELF
     if (member == nullptr) {
         return;
     }
@@ -71,9 +70,15 @@ void MtNetSession::copyMember(MtNetSession::Member* dst, const MtNetSession::Mem
     dst->mIsPrivate = src->mIsPrivate;
 }
 
-__attribute__((weak)) void MtNetSession::clearSearchResultList(MtNetSession::SearchResultList* result_list) {
-    DDON_STUB("MtNetSession::clearSearchResultList")
-    /* stub */
+void MtNetSession::clearSearchResultList(MtNetSession::SearchResultList* result_list) {
+    if (result_list != nullptr) {
+        result_list->mNum = 0;
+        for (s32 i = 0; i < 32; i++) {
+            memset(&result_list->mResult[i].mSessionInfo, 0, sizeof(result_list->mResult[i].mSessionInfo));
+            memset(result_list->mResult[i].mName, 0, sizeof(result_list->mResult[i].mName));
+            result_list->mResult[i].mUniqueId.clear();
+        }
+    }
 }
 
 void MtNetSession::reqFinalize(u32* req_seq) {

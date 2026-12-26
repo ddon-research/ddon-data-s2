@@ -14,17 +14,21 @@
 #define DDON_STUB(name)
 #endif
 
+const MtDTI& CDataAreaClanParam::getDTI() const {
+    return CDataAreaClanParam::DTI;
+}
+
+MtObject* CDataAreaClanParam::MyDTI::newInstance() const {
+    return new (16u) CDataAreaClanParam;
+}
+
 const MtDTI& CDataBattleResultInfo::getDTI() const {
     return CDataBattleResultInfo::DTI;
 }
 
-__attribute__((weak)) void CDataBattleResultInfo::operator delete(void* p_addr) {
+void CDataBattleResultInfo::operator delete(void* p_addr) {
     CDataBattleResultInfo::getAllocator()->memFree(p_addr);
 }
-
-inline CDataBattleResultInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataBattleResultInfo::MyDTI CDataBattleResultInfo::DTI("CDataBattleResultInfo", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
 
 MtObject* CDataBattleResultInfo::MyDTI::newInstance() const {
     return new (16u) CDataBattleResultInfo;
@@ -34,13 +38,9 @@ const MtDTI& CDataClanConciergeInfo::getDTI() const {
     return CDataClanConciergeInfo::DTI;
 }
 
-__attribute__((weak)) void CDataClanConciergeInfo::operator delete(void* p_addr) {
+void CDataClanConciergeInfo::operator delete(void* p_addr) {
     CDataClanConciergeInfo::getAllocator()->memFree(p_addr);
 }
-
-inline CDataClanConciergeInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataClanConciergeInfo::MyDTI CDataClanConciergeInfo::DTI("CDataClanConciergeInfo", &::CPacketDataBase::DTI, 48ul, 0u, 0u);
 
 MtObject* CDataClanConciergeInfo::MyDTI::newInstance() const {
     return new (16u) CDataClanConciergeInfo;
@@ -54,45 +54,49 @@ void* CDataClanConciergeNpc::operator new(size_t sz, u32 align) {
     return CDataClanConciergeNpc::getAllocator()->memAlloc(sz, align, CDataClanConciergeNpc::DTI.getID());
 }
 
-__attribute__((weak)) void CDataClanConciergeNpc::operator delete(void* p_addr) {
+void CDataClanConciergeNpc::operator delete(void* p_addr) {
     CDataClanConciergeNpc::getAllocator()->memFree(p_addr);
 }
 
-inline CDataClanConciergeNpc::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataClanConciergeNpc::MyDTI CDataClanConciergeNpc::DTI("CDataClanConciergeNpc", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
-
 MtObject* CDataClanConciergeNpc::MyDTI::newInstance() const {
     return new (16u) CDataClanConciergeNpc;
+}
+
+const MtDTI& CDataClanCreateCondition::getDTI() const {
+    return CDataClanCreateCondition::DTI;
+}
+
+MtObject* CDataClanCreateCondition::MyDTI::newInstance() const {
+    return new (16u) CDataClanCreateCondition;
 }
 
 const MtDTI& CDataClanDungeonInfo::getDTI() const {
     return CDataClanDungeonInfo::DTI;
 }
 
-__attribute__((weak)) void CDataClanDungeonInfo::operator delete(void* p_addr) {
+void CDataClanDungeonInfo::operator delete(void* p_addr) {
     CDataClanDungeonInfo::getAllocator()->memFree(p_addr);
 }
 
-inline CDataClanDungeonInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataClanDungeonInfo::MyDTI CDataClanDungeonInfo::DTI("CDataClanDungeonInfo", &::CPacketDataBase::DTI, 40ul, 0u, 0u);
-
 MtObject* CDataClanDungeonInfo::MyDTI::newInstance() const {
     return new (16u) CDataClanDungeonInfo;
+}
+
+const MtDTI& CDataClanEmblemInfo::getDTI() const {
+    return CDataClanEmblemInfo::DTI;
+}
+
+MtObject* CDataClanEmblemInfo::MyDTI::newInstance() const {
+    return new (16u) CDataClanEmblemInfo;
 }
 
 const MtDTI& CDataClanFunctionInfo::getDTI() const {
     return CDataClanFunctionInfo::DTI;
 }
 
-__attribute__((weak)) void CDataClanFunctionInfo::operator delete(void* p_addr) {
+void CDataClanFunctionInfo::operator delete(void* p_addr) {
     CDataClanFunctionInfo::getAllocator()->memFree(p_addr);
 }
-
-inline CDataClanFunctionInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataClanFunctionInfo::MyDTI CDataClanFunctionInfo::DTI("CDataClanFunctionInfo", &::CPacketDataBase::DTI, 40ul, 0u, 0u);
 
 MtObject* CDataClanFunctionInfo::MyDTI::newInstance() const {
     return new (16u) CDataClanFunctionInfo;
@@ -106,13 +110,9 @@ void* CDataClanHistoryElement::operator new(size_t sz, u32 align) {
     return CDataClanHistoryElement::getAllocator()->memAlloc(sz, align, CDataClanHistoryElement::DTI.getID());
 }
 
-__attribute__((weak)) void CDataClanHistoryElement::operator delete(void* p_addr) {
+void CDataClanHistoryElement::operator delete(void* p_addr) {
     CDataClanHistoryElement::getAllocator()->memFree(p_addr);
 }
-
-inline CDataClanHistoryElement::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataClanHistoryElement::MyDTI CDataClanHistoryElement::DTI("CDataClanHistoryElement", &::CPacketDataBase::DTI, 72ul, 0u, 0u);
 
 MtObject* CDataClanHistoryElement::MyDTI::newInstance() const {
     return new (16u) CDataClanHistoryElement;
@@ -126,67 +126,47 @@ void* CDataClanJoinRequest::operator new(size_t sz, u32 align) {
     return CDataClanJoinRequest::getAllocator()->memAlloc(sz, align, CDataClanJoinRequest::DTI.getID());
 }
 
-__attribute__((weak)) void CDataClanJoinRequest::operator delete(void* p_addr) {
+void CDataClanJoinRequest::operator delete(void* p_addr) {
     CDataClanJoinRequest::getAllocator()->memFree(p_addr);
 }
 
-inline CDataClanJoinRequest::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataClanJoinRequest::MyDTI CDataClanJoinRequest::DTI("CDataClanJoinRequest", &::CPacketDataBase::DTI, 80ul, 0u, 0u);
-
 MtObject* CDataClanJoinRequest::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) CDataClanJoinRequest;
-}
-
-const MtDTI& CDataClanMemberInfo::getDTI() const {
-    return CDataClanMemberInfo::DTI;
 }
 
 void* CDataClanMemberInfo::operator new(size_t sz, u32 align) {
     return CDataClanMemberInfo::getAllocator()->memAlloc(sz, align, CDataClanMemberInfo::DTI.getID());
 }
 
-__attribute__((weak)) void CDataClanMemberInfo::operator delete(void* p_addr) {
+void CDataClanMemberInfo::operator delete(void* p_addr) {
     CDataClanMemberInfo::getAllocator()->memFree(p_addr);
 }
 
-inline CDataClanMemberInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataClanMemberInfo::MyDTI CDataClanMemberInfo::DTI("CDataClanMemberInfo", &::CPacketDataBase::DTI, 152ul, 0u, 0u);
-
 MtObject* CDataClanMemberInfo::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) CDataClanMemberInfo;
+}
+
+const MtDTI& CDataClanMissionTask::getDTI() const {
+    return CDataClanMissionTask::DTI;
+}
+
+MtObject* CDataClanMissionTask::MyDTI::newInstance() const {
+    return new (16u) CDataClanMissionTask;
 }
 
 const MtDTI& CDataClanNoticePackage::getDTI() const {
     return CDataClanNoticePackage::DTI;
 }
 
-inline CDataClanNoticePackage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataClanNoticePackage::MyDTI CDataClanNoticePackage::DTI("CDataClanNoticePackage", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* CDataClanNoticePackage::MyDTI::newInstance() const {
-    DDON_STUB("CDataClanNoticePackage::MyDTI::newInstance")
-    return nullptr;
+MtObject* CDataClanNoticePackage::MyDTI::newInstance() const {
+    return new (16u) CDataClanNoticePackage;
 }
 
-const MtDTI& CDataClanParam::getDTI() const {
-    return CDataClanParam::DTI;
-}
-
-__attribute__((weak)) void CDataClanParam::operator delete(void* p_addr) {
+void CDataClanParam::operator delete(void* p_addr) {
     CDataClanParam::getAllocator()->memFree(p_addr);
 }
 
-inline CDataClanParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataClanParam::MyDTI CDataClanParam::DTI("CDataClanParam", &::CPacketDataBase::DTI, 264ul, 0u, 0u);
-
 MtObject* CDataClanParam::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) CDataClanParam;
 }
 
@@ -194,16 +174,37 @@ const MtDTI& CDataClanPartnerPawnInfo::getDTI() const {
     return CDataClanPartnerPawnInfo::DTI;
 }
 
-__attribute__((weak)) void CDataClanPartnerPawnInfo::operator delete(void* p_addr) {
+void CDataClanPartnerPawnInfo::operator delete(void* p_addr) {
     CDataClanPartnerPawnInfo::getAllocator()->memFree(p_addr);
 }
 
-inline CDataClanPartnerPawnInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataClanPartnerPawnInfo::MyDTI CDataClanPartnerPawnInfo::DTI("CDataClanPartnerPawnInfo", &::CPacketDataBase::DTI, 72ul, 0u, 0u);
-
 MtObject* CDataClanPartnerPawnInfo::MyDTI::newInstance() const {
     return new (16u) CDataClanPartnerPawnInfo;
+}
+
+const MtDTI& CDataClanPersonalReward::getDTI() const {
+    return CDataClanPersonalReward::DTI;
+}
+
+__attribute__((weak)) MtObject* CDataClanPersonalReward::MyDTI::newInstance() const {
+    DDON_STUB("CDataClanPersonalReward::MyDTI::newInstance")
+    return nullptr;
+}
+
+const MtDTI& CDataClanPoint::getDTI() const {
+    return CDataClanPoint::DTI;
+}
+
+MtObject* CDataClanPoint::MyDTI::newInstance() const {
+    return new (16u) CDataClanPoint;
+}
+
+const MtDTI& CDataClanRewardItem::getDTI() const {
+    return CDataClanRewardItem::DTI;
+}
+
+MtObject* CDataClanRewardItem::MyDTI::newInstance() const {
+    return new (16u) CDataClanRewardItem;
 }
 
 const MtDTI& CDataClanScoutEntryInviteInfo::getDTI() const {
@@ -214,16 +215,11 @@ void* CDataClanScoutEntryInviteInfo::operator new(size_t sz, u32 align) {
     return CDataClanScoutEntryInviteInfo::getAllocator()->memAlloc(sz, align, CDataClanScoutEntryInviteInfo::DTI.getID());
 }
 
-__attribute__((weak)) void CDataClanScoutEntryInviteInfo::operator delete(void* p_addr) {
+void CDataClanScoutEntryInviteInfo::operator delete(void* p_addr) {
     CDataClanScoutEntryInviteInfo::getAllocator()->memFree(p_addr);
 }
 
-inline CDataClanScoutEntryInviteInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataClanScoutEntryInviteInfo::MyDTI CDataClanScoutEntryInviteInfo::DTI("CDataClanScoutEntryInviteInfo", &::CPacketDataBase::DTI, 80ul, 0u, 0u);
-
 MtObject* CDataClanScoutEntryInviteInfo::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) CDataClanScoutEntryInviteInfo;
 }
 
@@ -231,13 +227,9 @@ const MtDTI& CDataClanScoutEntryParam::getDTI() const {
     return CDataClanScoutEntryParam::DTI;
 }
 
-__attribute__((weak)) void CDataClanScoutEntryParam::operator delete(void* p_addr) {
+void CDataClanScoutEntryParam::operator delete(void* p_addr) {
     CDataClanScoutEntryParam::getAllocator()->memFree(p_addr);
 }
-
-inline CDataClanScoutEntryParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataClanScoutEntryParam::MyDTI CDataClanScoutEntryParam::DTI("CDataClanScoutEntryParam", &::CPacketDataBase::DTI, 40ul, 0u, 0u);
 
 MtObject* CDataClanScoutEntryParam::MyDTI::newInstance() const {
     return new (16u) CDataClanScoutEntryParam;
@@ -251,16 +243,11 @@ void* CDataClanScoutEntrySearchResult::operator new(size_t sz, u32 align) {
     return CDataClanScoutEntrySearchResult::getAllocator()->memAlloc(sz, align, CDataClanScoutEntrySearchResult::DTI.getID());
 }
 
-__attribute__((weak)) void CDataClanScoutEntrySearchResult::operator delete(void* p_addr) {
+void CDataClanScoutEntrySearchResult::operator delete(void* p_addr) {
     CDataClanScoutEntrySearchResult::getAllocator()->memFree(p_addr);
 }
 
-inline CDataClanScoutEntrySearchResult::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataClanScoutEntrySearchResult::MyDTI CDataClanScoutEntrySearchResult::DTI("CDataClanScoutEntrySearchResult", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
-
 MtObject* CDataClanScoutEntrySearchResult::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) CDataClanScoutEntrySearchResult;
 }
 
@@ -268,13 +255,9 @@ const MtDTI& CDataClanSearchParam::getDTI() const {
     return CDataClanSearchParam::DTI;
 }
 
-__attribute__((weak)) void CDataClanSearchParam::operator delete(void* p_addr) {
+void CDataClanSearchParam::operator delete(void* p_addr) {
     CDataClanSearchParam::getAllocator()->memFree(p_addr);
 }
-
-inline CDataClanSearchParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataClanSearchParam::MyDTI CDataClanSearchParam::DTI("CDataClanSearchParam", &::CPacketDataBase::DTI, 48ul, 0u, 0u);
 
 MtObject* CDataClanSearchParam::MyDTI::newInstance() const {
     return new (16u) CDataClanSearchParam;
@@ -288,34 +271,20 @@ void* CDataClanSearchResult::operator new(size_t sz, u32 align) {
     return CDataClanSearchResult::getAllocator()->memAlloc(sz, align, CDataClanSearchResult::DTI.getID());
 }
 
-__attribute__((weak)) void CDataClanSearchResult::operator delete(void* p_addr) {
+void CDataClanSearchResult::operator delete(void* p_addr) {
     CDataClanSearchResult::getAllocator()->memFree(p_addr);
 }
 
-inline CDataClanSearchResult::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataClanSearchResult::MyDTI CDataClanSearchResult::DTI("CDataClanSearchResult", &::CPacketDataBase::DTI, 72ul, 0u, 0u);
-
 MtObject* CDataClanSearchResult::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) CDataClanSearchResult;
 }
 
-const MtDTI& CDataClanServerParam::getDTI() const {
-    return CDataClanServerParam::DTI;
-}
-
-__attribute__((weak)) void CDataClanServerParam::operator delete(void* p_addr) {
+void CDataClanServerParam::operator delete(void* p_addr) {
     CDataClanServerParam::getAllocator()->memFree(p_addr);
 }
 
-inline CDataClanServerParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataClanServerParam::MyDTI CDataClanServerParam::DTI("CDataClanServerParam", &::CPacketDataBase::DTI, 184ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* CDataClanServerParam::MyDTI::newInstance() const {
-    DDON_STUB("CDataClanServerParam::MyDTI::newInstance")
-    return nullptr;
+MtObject* CDataClanServerParam::MyDTI::newInstance() const {
+    return new (16u) CDataClanServerParam;
 }
 
 const MtDTI& CDataClanShopBuffInfo::getDTI() const {
@@ -326,13 +295,9 @@ void* CDataClanShopBuffInfo::operator new(size_t sz, u32 align) {
     return CDataClanShopBuffInfo::getAllocator()->memAlloc(sz, align, CDataClanShopBuffInfo::DTI.getID());
 }
 
-__attribute__((weak)) void CDataClanShopBuffInfo::operator delete(void* p_addr) {
+void CDataClanShopBuffInfo::operator delete(void* p_addr) {
     CDataClanShopBuffInfo::getAllocator()->memFree(p_addr);
 }
-
-inline CDataClanShopBuffInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataClanShopBuffInfo::MyDTI CDataClanShopBuffInfo::DTI("CDataClanShopBuffInfo", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
 
 MtObject* CDataClanShopBuffInfo::MyDTI::newInstance() const {
     return new (16u) CDataClanShopBuffInfo;
@@ -346,13 +311,9 @@ void* CDataClanShopBuffItem::operator new(size_t sz, u32 align) {
     return CDataClanShopBuffItem::getAllocator()->memAlloc(sz, align, CDataClanShopBuffItem::DTI.getID());
 }
 
-__attribute__((weak)) void CDataClanShopBuffItem::operator delete(void* p_addr) {
+void CDataClanShopBuffItem::operator delete(void* p_addr) {
     CDataClanShopBuffItem::getAllocator()->memFree(p_addr);
 }
-
-inline CDataClanShopBuffItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataClanShopBuffItem::MyDTI CDataClanShopBuffItem::DTI("CDataClanShopBuffItem", &::CPacketDataBase::DTI, 96ul, 0u, 0u);
 
 MtObject* CDataClanShopBuffItem::MyDTI::newInstance() const {
     return new (16u) CDataClanShopBuffItem;
@@ -366,13 +327,9 @@ void* CDataClanShopConciergeItem::operator new(size_t sz, u32 align) {
     return CDataClanShopConciergeItem::getAllocator()->memAlloc(sz, align, CDataClanShopConciergeItem::DTI.getID());
 }
 
-__attribute__((weak)) void CDataClanShopConciergeItem::operator delete(void* p_addr) {
+void CDataClanShopConciergeItem::operator delete(void* p_addr) {
     CDataClanShopConciergeItem::getAllocator()->memFree(p_addr);
 }
-
-inline CDataClanShopConciergeItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataClanShopConciergeItem::MyDTI CDataClanShopConciergeItem::DTI("CDataClanShopConciergeItem", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
 
 MtObject* CDataClanShopConciergeItem::MyDTI::newInstance() const {
     return new (16u) CDataClanShopConciergeItem;
@@ -386,13 +343,9 @@ void* CDataClanShopFunctionInfo::operator new(size_t sz, u32 align) {
     return CDataClanShopFunctionInfo::getAllocator()->memAlloc(sz, align, CDataClanShopFunctionInfo::DTI.getID());
 }
 
-__attribute__((weak)) void CDataClanShopFunctionInfo::operator delete(void* p_addr) {
+void CDataClanShopFunctionInfo::operator delete(void* p_addr) {
     CDataClanShopFunctionInfo::getAllocator()->memFree(p_addr);
 }
-
-inline CDataClanShopFunctionInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataClanShopFunctionInfo::MyDTI CDataClanShopFunctionInfo::DTI("CDataClanShopFunctionInfo", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
 
 MtObject* CDataClanShopFunctionInfo::MyDTI::newInstance() const {
     return new (16u) CDataClanShopFunctionInfo;
@@ -406,13 +359,9 @@ void* CDataClanShopFunctionItem::operator new(size_t sz, u32 align) {
     return CDataClanShopFunctionItem::getAllocator()->memAlloc(sz, align, CDataClanShopFunctionItem::DTI.getID());
 }
 
-__attribute__((weak)) void CDataClanShopFunctionItem::operator delete(void* p_addr) {
+void CDataClanShopFunctionItem::operator delete(void* p_addr) {
     CDataClanShopFunctionItem::getAllocator()->memFree(p_addr);
 }
-
-inline CDataClanShopFunctionItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataClanShopFunctionItem::MyDTI CDataClanShopFunctionItem::DTI("CDataClanShopFunctionItem", &::CPacketDataBase::DTI, 96ul, 0u, 0u);
 
 MtObject* CDataClanShopFunctionItem::MyDTI::newInstance() const {
     return new (16u) CDataClanShopFunctionItem;
@@ -422,13 +371,9 @@ const MtDTI& CDataClanShopInfo::getDTI() const {
     return CDataClanShopInfo::DTI;
 }
 
-__attribute__((weak)) void CDataClanShopInfo::operator delete(void* p_addr) {
+void CDataClanShopInfo::operator delete(void* p_addr) {
     CDataClanShopInfo::getAllocator()->memFree(p_addr);
 }
-
-inline CDataClanShopInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataClanShopInfo::MyDTI CDataClanShopInfo::DTI("CDataClanShopInfo", &::CPacketDataBase::DTI, 80ul, 0u, 0u);
 
 MtObject* CDataClanShopInfo::MyDTI::newInstance() const {
     return new (16u) CDataClanShopInfo;
@@ -442,32 +387,19 @@ void* CDataClanShopLineupName::operator new(size_t sz, u32 align) {
     return CDataClanShopLineupName::getAllocator()->memAlloc(sz, align, CDataClanShopLineupName::DTI.getID());
 }
 
-__attribute__((weak)) void CDataClanShopLineupName::operator delete(void* p_addr) {
+void CDataClanShopLineupName::operator delete(void* p_addr) {
     CDataClanShopLineupName::getAllocator()->memFree(p_addr);
 }
-
-inline CDataClanShopLineupName::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataClanShopLineupName::MyDTI CDataClanShopLineupName::DTI("CDataClanShopLineupName", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
 
 MtObject* CDataClanShopLineupName::MyDTI::newInstance() const {
     return new (16u) CDataClanShopLineupName;
 }
 
-const MtDTI& CDataClanUserParam::getDTI() const {
-    return CDataClanUserParam::DTI;
-}
-
-__attribute__((weak)) void CDataClanUserParam::operator delete(void* p_addr) {
+void CDataClanUserParam::operator delete(void* p_addr) {
     CDataClanUserParam::getAllocator()->memFree(p_addr);
 }
 
-inline CDataClanUserParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataClanUserParam::MyDTI CDataClanUserParam::DTI("CDataClanUserParam", &::CPacketDataBase::DTI, 72ul, 0u, 0u);
-
 MtObject* CDataClanUserParam::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) CDataClanUserParam;
 }
 
@@ -479,16 +411,20 @@ void* CDataClanValueInfo::operator new(size_t sz, u32 align) {
     return CDataClanValueInfo::getAllocator()->memAlloc(sz, align, CDataClanValueInfo::DTI.getID());
 }
 
-__attribute__((weak)) void CDataClanValueInfo::operator delete(void* p_addr) {
+void CDataClanValueInfo::operator delete(void* p_addr) {
     CDataClanValueInfo::getAllocator()->memFree(p_addr);
 }
 
-inline CDataClanValueInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataClanValueInfo::MyDTI CDataClanValueInfo::DTI("CDataClanValueInfo", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
-
 MtObject* CDataClanValueInfo::MyDTI::newInstance() const {
     return new (16u) CDataClanValueInfo;
+}
+
+const MtDTI& CDataDBClanPoint::getDTI() const {
+    return CDataDBClanPoint::DTI;
+}
+
+MtObject* CDataDBClanPoint::MyDTI::newInstance() const {
+    return new (16u) CDataDBClanPoint;
 }
 
 const MtDTI& CDataPawnExpeditionClanSallySpotInfo::getDTI() const {
@@ -499,13 +435,9 @@ void* CDataPawnExpeditionClanSallySpotInfo::operator new(size_t sz, u32 align) {
     return CDataPawnExpeditionClanSallySpotInfo::getAllocator()->memAlloc(sz, align, CDataPawnExpeditionClanSallySpotInfo::DTI.getID());
 }
 
-__attribute__((weak)) void CDataPawnExpeditionClanSallySpotInfo::operator delete(void* p_addr) {
+void CDataPawnExpeditionClanSallySpotInfo::operator delete(void* p_addr) {
     CDataPawnExpeditionClanSallySpotInfo::getAllocator()->memFree(p_addr);
 }
-
-inline CDataPawnExpeditionClanSallySpotInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataPawnExpeditionClanSallySpotInfo::MyDTI CDataPawnExpeditionClanSallySpotInfo::DTI("CDataPawnExpeditionClanSallySpotInfo", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
 
 MtObject* CDataPawnExpeditionClanSallySpotInfo::MyDTI::newInstance() const {
     return new (16u) CDataPawnExpeditionClanSallySpotInfo;
@@ -515,15 +447,155 @@ const MtDTI& CDataPawnExpeditionInformation::getDTI() const {
     return CDataPawnExpeditionInformation::DTI;
 }
 
-__attribute__((weak)) void CDataPawnExpeditionInformation::operator delete(void* p_addr) {
+void CDataPawnExpeditionInformation::operator delete(void* p_addr) {
     CDataPawnExpeditionInformation::getAllocator()->memFree(p_addr);
 }
+
+MtObject* CDataPawnExpeditionInformation::MyDTI::newInstance() const {
+    return new (16u) CDataPawnExpeditionInformation;
+}
+
+inline CDataClanRewardItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataClanRewardItem::MyDTI CDataClanRewardItem::DTI("CDataClanRewardItem", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
+
+inline CDataClanPersonalReward::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataClanPersonalReward::MyDTI CDataClanPersonalReward::DTI("CDataClanPersonalReward", &::CPacketDataBase::DTI, 40ul, 0u, 0u);
+
+inline CDataClanCreateCondition::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataClanCreateCondition::MyDTI CDataClanCreateCondition::DTI("CDataClanCreateCondition", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
+
+inline CDataClanMemberInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataClanMemberInfo::MyDTI CDataClanMemberInfo::DTI("CDataClanMemberInfo", &::CPacketDataBase::DTI, 152ul, 0u, 0u);
+
+inline CDataClanUserParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataClanUserParam::MyDTI CDataClanUserParam::DTI("CDataClanUserParam", &::CPacketDataBase::DTI, 72ul, 0u, 0u);
+
+inline CDataClanServerParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataClanServerParam::MyDTI CDataClanServerParam::DTI("CDataClanServerParam", &::CPacketDataBase::DTI, 184ul, 0u, 0u);
+
+inline CDataClanParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataClanParam::MyDTI CDataClanParam::DTI("CDataClanParam", &::CPacketDataBase::DTI, 264ul, 0u, 0u);
+
+inline CDataClanSearchParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataClanSearchParam::MyDTI CDataClanSearchParam::DTI("CDataClanSearchParam", &::CPacketDataBase::DTI, 48ul, 0u, 0u);
+
+inline CDataClanSearchResult::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataClanSearchResult::MyDTI CDataClanSearchResult::DTI("CDataClanSearchResult", &::CPacketDataBase::DTI, 72ul, 0u, 0u);
+
+inline CDataClanJoinRequest::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataClanJoinRequest::MyDTI CDataClanJoinRequest::DTI("CDataClanJoinRequest", &::CPacketDataBase::DTI, 80ul, 0u, 0u);
+
+inline CDataClanScoutEntryParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataClanScoutEntryParam::MyDTI CDataClanScoutEntryParam::DTI("CDataClanScoutEntryParam", &::CPacketDataBase::DTI, 40ul, 0u, 0u);
+
+inline CDataClanScoutEntrySearchResult::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataClanScoutEntrySearchResult::MyDTI CDataClanScoutEntrySearchResult::DTI("CDataClanScoutEntrySearchResult", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
+
+inline CDataClanScoutEntryInviteInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataClanScoutEntryInviteInfo::MyDTI CDataClanScoutEntryInviteInfo::DTI("CDataClanScoutEntryInviteInfo", &::CPacketDataBase::DTI, 80ul, 0u, 0u);
+
+inline CDataClanMissionTask::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataClanMissionTask::MyDTI CDataClanMissionTask::DTI("CDataClanMissionTask", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
+
+inline CDataClanPoint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataClanPoint::MyDTI CDataClanPoint::DTI("CDataClanPoint", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
+
+inline CDataDBClanPoint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataDBClanPoint::MyDTI CDataDBClanPoint::DTI("CDataDBClanPoint", &::CPacketDataBase::DTI, 40ul, 0u, 0u);
+
+inline CDataAreaClanParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataAreaClanParam::MyDTI CDataAreaClanParam::DTI("CDataAreaClanParam", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
+
+inline CDataClanFunctionInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataClanFunctionInfo::MyDTI CDataClanFunctionInfo::DTI("CDataClanFunctionInfo", &::CPacketDataBase::DTI, 40ul, 0u, 0u);
+
+inline CDataClanDungeonInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataClanDungeonInfo::MyDTI CDataClanDungeonInfo::DTI("CDataClanDungeonInfo", &::CPacketDataBase::DTI, 40ul, 0u, 0u);
+
+inline CDataClanEmblemInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataClanEmblemInfo::MyDTI CDataClanEmblemInfo::DTI("CDataClanEmblemInfo", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
+
+inline CDataClanConciergeNpc::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataClanConciergeNpc::MyDTI CDataClanConciergeNpc::DTI("CDataClanConciergeNpc", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
+
+inline CDataClanConciergeInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataClanConciergeInfo::MyDTI CDataClanConciergeInfo::DTI("CDataClanConciergeInfo", &::CPacketDataBase::DTI, 48ul, 0u, 0u);
+
+inline CDataClanPartnerPawnInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataClanPartnerPawnInfo::MyDTI CDataClanPartnerPawnInfo::DTI("CDataClanPartnerPawnInfo", &::CPacketDataBase::DTI, 72ul, 0u, 0u);
+
+inline CDataClanHistoryElement::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataClanHistoryElement::MyDTI CDataClanHistoryElement::DTI("CDataClanHistoryElement", &::CPacketDataBase::DTI, 72ul, 0u, 0u);
+
+inline CDataBattleResultInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataBattleResultInfo::MyDTI CDataBattleResultInfo::DTI("CDataBattleResultInfo", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
+
+inline CDataClanShopInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataClanShopInfo::MyDTI CDataClanShopInfo::DTI("CDataClanShopInfo", &::CPacketDataBase::DTI, 80ul, 0u, 0u);
+
+inline CDataClanShopFunctionInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataClanShopFunctionInfo::MyDTI CDataClanShopFunctionInfo::DTI("CDataClanShopFunctionInfo", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
+
+inline CDataClanShopFunctionItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataClanShopFunctionItem::MyDTI CDataClanShopFunctionItem::DTI("CDataClanShopFunctionItem", &::CPacketDataBase::DTI, 96ul, 0u, 0u);
+
+inline CDataClanShopBuffInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataClanShopBuffInfo::MyDTI CDataClanShopBuffInfo::DTI("CDataClanShopBuffInfo", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
+
+inline CDataClanShopBuffItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataClanShopBuffItem::MyDTI CDataClanShopBuffItem::DTI("CDataClanShopBuffItem", &::CPacketDataBase::DTI, 96ul, 0u, 0u);
+
+inline CDataClanShopConciergeItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataClanShopConciergeItem::MyDTI CDataClanShopConciergeItem::DTI("CDataClanShopConciergeItem", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
 
 inline CDataPawnExpeditionInformation::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 CDataPawnExpeditionInformation::MyDTI CDataPawnExpeditionInformation::DTI("CDataPawnExpeditionInformation", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
 
-MtObject* CDataPawnExpeditionInformation::MyDTI::newInstance() const {
-    return new (16u) CDataPawnExpeditionInformation;
-}
+inline CDataClanValueInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataClanValueInfo::MyDTI CDataClanValueInfo::DTI("CDataClanValueInfo", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
+
+inline CDataPawnExpeditionClanSallySpotInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataPawnExpeditionClanSallySpotInfo::MyDTI CDataPawnExpeditionClanSallySpotInfo::DTI("CDataPawnExpeditionClanSallySpotInfo", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
+
+inline CDataClanShopLineupName::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataClanShopLineupName::MyDTI CDataClanShopLineupName::DTI("CDataClanShopLineupName", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
+
+inline CDataClanNoticePackage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataClanNoticePackage::MyDTI CDataClanNoticePackage::DTI("CDataClanNoticePackage", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
 

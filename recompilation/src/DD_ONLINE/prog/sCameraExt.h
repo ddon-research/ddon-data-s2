@@ -19,7 +19,10 @@ class MtPropertyList;
 class MtRect;
 class MtUI;
 class MtVector3;
+class aStage;
 class cCamExParam;
+class cCamImpBase;
+class cCamImpNml;
 class cOpeningMovie;
 class rCameraParamList;
 class rCameraQuakeList;
@@ -47,7 +50,11 @@ using uintptr = __uintptr_t;
 
 class sCameraExt : public sCamera
 {
+    friend class aStage;
+    friend class cCamImpBase;
+    friend class cCamImpNml;
     friend class cOpeningMovie;
+    friend class uCameraGame;
 public:
     enum FREE_CAMERA_TYPE
     {
@@ -243,6 +250,47 @@ inline f32 sCameraExt::getCameraOffsetX() const {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline bool sCameraExt::gcfCk(sCameraExt::GAME_CAMERA_FLAG flag) {
+    // unproven
+    return mGcf.check(flag);
+}
+
+inline void sCameraExt::gcfOff(sCameraExt::GAME_CAMERA_FLAG flag) {
+    mGcf.off(flag);
+}
+
+inline void sCameraExt::gcfOn(sCameraExt::GAME_CAMERA_FLAG flag) {
+    mGcf.set(flag);
+}
+
+inline f32 sCameraExt::getRecoilFrameX() const {
+    return mRecoilFrameX;
+}
+
+inline f32 sCameraExt::getRecoilFrameY() const {
+    return mRecoilFrameY;
+}
+
+inline f32 sCameraExt::getRecoilScaleX() const {
+    return mRecoilScaleX;
+}
+
+inline f32 sCameraExt::getRecoilScaleY() const {
+    return mRecoilScaleY;
+}
+
+inline bool sCameraExt::isCtrlLStick() const {
+    return mIsCtrlLStick;
+}
+
+inline bool sCameraExt::isPhotoModeException() const {
+    return mPhotoModeException;
+}
+
+inline void sCameraExt::setDefaultPreset(u8 preset) {
+    mDefaultPreset = preset;
+}
 
 inline MtAllocator* sCameraExt::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::sCameraExt::DTI);

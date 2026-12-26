@@ -12,18 +12,34 @@
 class MtAllocator;
 class MtDTI;
 class MtObject;
+class cMenuApplyClan;
+class cMenuApproveClan;
+class cMenuApproveFriend;
 class cMenuApproveInvitedClan;
 class cMenuBase;
+class cMenuBlackList;
 class cMenuBreakupParty;
 class cMenuCancelApplyClan;
 class cMenuCancelFriend;
 class cMenuCancelInviteClan;
 class cMenuCharacterList;
 class cMenuClanApproveDirectInvite;
+class cMenuClanChangeMaster;
+class cMenuClanDirectInvite;
+class cMenuClanExpelMember;
+class cMenuClanSetMemberRank;
+class cMenuEditClanEmblem;
 class cMenuEditFavoritePawn;
+class cMenuFavoriteFriend;
+class cMenuInviteClan;
+class cMenuJoinEntryBoardItem;
+class cMenuLostPawnList;
 class cMenuLostPawnRevive;
 class cMenuMyPawnList;
 class cMenuPawnDelete;
+class cMenuPawnPoint;
+class cMenuPawnRental;
+class cMenuPawnReqMenu;
 class cMenuPawnSetPartner;
 class cMenuQuickMatchCancel;
 class cMenuQuickMatchRetry;
@@ -91,7 +107,10 @@ public:
 class cMenuSupportMenu : public cMenuSupport
 {
     friend class cMenuBase;
+    friend class cMenuBlackList;
+    friend class cMenuLostPawnList;
     friend class cMenuMyPawnList;
+    friend class cMenuPawnReqMenu;
     friend class cMenuQuickMatchCancel;
     friend class cMenuQuickMatchRetry;
     friend class cMenuRentalPawnList;
@@ -156,15 +175,28 @@ public:
 
 class cMenuDialogFlow : public cMenuSupport
 {
+    friend class cMenuApplyClan;
+    friend class cMenuApproveClan;
+    friend class cMenuApproveFriend;
     friend class cMenuApproveInvitedClan;
     friend class cMenuBreakupParty;
     friend class cMenuCancelApplyClan;
     friend class cMenuCancelFriend;
     friend class cMenuCancelInviteClan;
     friend class cMenuClanApproveDirectInvite;
+    friend class cMenuClanChangeMaster;
+    friend class cMenuClanDirectInvite;
+    friend class cMenuClanExpelMember;
+    friend class cMenuClanSetMemberRank;
+    friend class cMenuEditClanEmblem;
     friend class cMenuEditFavoritePawn;
+    friend class cMenuFavoriteFriend;
+    friend class cMenuInviteClan;
+    friend class cMenuJoinEntryBoardItem;
     friend class cMenuLostPawnRevive;
     friend class cMenuPawnDelete;
+    friend class cMenuPawnPoint;
+    friend class cMenuPawnRental;
     friend class cMenuPawnSetPartner;
     friend class cMenuQuitClan;
     friend class cMenuRecreateEntryBoardItem;
@@ -264,6 +296,7 @@ public:
 
 class cMenuSupportList : public cMenuSupportMenu
 {
+    friend class cMenuBase;
     friend class cMenuCharacterList;
     friend class cNetGameServer;
 public:
@@ -413,6 +446,10 @@ inline void cMenuSupportMenu::clearMenuList() {
     this->mMenuNum = 0;
 }
 
+inline bool cMenuSupportMenu::isAutoUpdate() {
+    return this->mAutoUpdateMenu;
+}
+
 inline void cMenuSupportMenu::setAutoUpdate(bool isUpdate) {
     this->mAutoUpdateMenu = false;
 }
@@ -420,6 +457,19 @@ inline void cMenuSupportMenu::setAutoUpdate(bool isUpdate) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline void cMenuSupportList::clearAddMenu() {
+    if (mpAddMenu != nullptr) {
+        for (u32 i = 0; i < mAddMenuNum; i++) {
+            mpAddMenu[i].mMenuId = 0;
+            mpAddMenu[i].mAddType = ADD_TYPE_NONE;
+        }
+    }
+}
+
+inline u32 cMenuSupportMenu::getMenuNum() {
+    return mMenuNum;
+}
 
 inline MtAllocator* cMenuDialogFlow::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cMenuDialogFlow::DTI);

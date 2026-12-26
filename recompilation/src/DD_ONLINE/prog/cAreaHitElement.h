@@ -471,6 +471,79 @@ inline AHShapeTriangle::AHShapeTriangle() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline AHShapeBox::AHShapeBox() {
+    mPos[0] = mPos[1] = mPos[2] = mPos[3] = MtVector3::Zero;
+    mPos[0].z += 100.0f;
+    mPos[1].x += 100.0f;
+    mPos[1].z += 100.0f;
+    mPos[2].x += 100.0f;
+    mPosY = 0.0f;
+    mPos[0].y = mPos[1].y = mPos[2].y = mPos[3].y = mPosY;
+    mHeight = 100.0f;
+    mCircleCenter = MtVector3::Zero;
+    mCircleRadSq = 0.0f;
+}
+
+inline MtAllocator* AHShapeBox::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::AHShapeBox::DTI);
+}
+
+inline void* AHShapeBox::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::AHShapeBox::DTI.getID());
+}
+
+inline AHShapeBoxRotate::AHShapeBoxRotate() {
+    mCtr = mPos[0] = mPos[1] = mPos[2] = mPos[3] = MtVector3::Zero;
+    mPos[0].x = mPos[2].z = mPos[3].x = mPos[3].z = -100.0f;
+    mPos[0].z = mPos[1].x = mPos[1].z = mPos[2].x = 100.0f;
+    mPos[0].y = mPos[1].y = mPos[2].y = mPos[3].y = 0.0f;
+    mHeight = 100.0f;
+    mAngle = MtVector3::Zero;
+    mCircleCenter = MtVector3::Zero;
+    mCircleRadSq = 0.0f;
+}
+
+inline MtAllocator* AHShapeBoxRotate::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::AHShapeBoxRotate::DTI);
+}
+
+inline void* AHShapeBoxRotate::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::AHShapeBoxRotate::DTI.getID());
+}
+
+inline AHShapePolygon::PosUnit::PosUnit(const MtVector3& pos, u32 index0, u32 index1) {
+    mpOwner = nullptr;
+    mPos = pos;
+    mChildPosIndex[0] = index0;
+    mChildPosIndex[1] = index1;
+}
+
+inline MtAllocator* AHShapePolygon::PosUnit::getAllocator() {
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
+inline MtVector3* AHShapePolygon::PosUnit::getPosPtr() {
+    // unproven
+    return &mPos;
+}
+
+inline void* AHShapePolygon::PosUnit::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, DTI.getID());
+}
+
+inline void AHShapeTriangle::setCorePos(MtVector3* pos, u32 index) {
+    mCorePos = pos;
+    mIndex = index;
+}
+
+inline void AHShapeTriangle::setHeight(f32 height) {
+    mHeight = height;
+}
+
+inline void AHShapeTriangle::setSubPos(u32 index, MtVector3* pos) {
+    mSubPos[index] = pos;
+}
+
 inline void AHShapeBox::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::AHShapeBox::DTI)->memFree(p_addr);
 }

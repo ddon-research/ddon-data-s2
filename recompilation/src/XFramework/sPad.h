@@ -27,6 +27,7 @@ struct ScePadData;
 class cBrowserPS4;
 class sPadExt;
 class sVibrationExt;
+class uGUIGameMenu;
 class uGUIOption;
 
 // Declarations
@@ -50,6 +51,7 @@ class sPad : public cSystem
 {
     friend class cBrowserPS4;
     friend class sVibrationExt;
+    friend class uGUIGameMenu;
     friend class uGUIOption;
 public:
     enum PAD_PORT_TYPE
@@ -183,6 +185,7 @@ public:
 public:
     class Pad : public MtObject
     {
+        friend class sPad;
         friend class sPadExt;
     public:
         enum REQUEST_VIB
@@ -484,6 +487,11 @@ inline void* sPad::Pad::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline u32 sPad::getOn(u32 pad_no) const {
+    // unproven
+    return mPad[pad_no].Data.On;
+}
 
 inline void sPad::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sPad::DTI)->memFree(p_addr);

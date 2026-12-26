@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIBazaarPopPriceSetting.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -16,6 +17,9 @@
 #include "cGUIUtility.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -37,8 +41,38 @@ void* uGUIBazaarPopPriceSetting::operator new(size_t sz, u32 align) {
     return uGUIBazaarPopPriceSetting::getAllocator()->memAlloc(sz, align, uGUIBazaarPopPriceSetting::DTI.getID());
 }
 
-__attribute__((noinline)) uGUIBazaarPopPriceSetting::~uGUIBazaarPopPriceSetting() {
-    // Approximate from the ELF
+uGUIBazaarPopPriceSetting::uGUIBazaarPopPriceSetting() : uGUIBase(5u, false) {
+    orBaseF(BASEF_WINDOW);
+    mpGUIRes = nullptr;
+    mpGMDRes = nullptr;
+    mpObjMsgTitle = nullptr;
+    mpObjMsgTitleSub = nullptr;
+    mpObjMsgPriceGold = nullptr;
+    mpObjMsgPriceGoldTxt = nullptr;
+    mpObjMsgPriceNum = nullptr;
+    mpObjMsgPriceNumGold = nullptr;
+    mpObjMsgPriceRestrict = nullptr;
+    mpObjMsgNumRestrict = nullptr;
+    mpObjMsgTotalPriceNum = nullptr;
+    mpObjMsgTotalPriceSymbol = nullptr;
+    mpItemParam = nullptr;
+    mBagItemNum = 0;
+    mRePriceNum = 0;
+    mpDecToCanCtrl = nullptr;
+    mpMenuCtrl = nullptr;
+    setArcTag(rArchiveListArray::convTagId("uGUIBazaar"), 0u, false);
+    mIsBegin = false;
+    mMode = 0;
+    mFocus = false;
+    mStay = false;
+    mIsCancel = false;
+    mIsDecide = false;
+    mPrice = 0;
+    mItemNum = 0;
+    memset(&mTblGuide[0], 0, sizeof(mTblGuide));
+}
+
+uGUIBazaarPopPriceSetting::~uGUIBazaarPopPriceSetting() {
     if (mpGUIRes != nullptr) {
         mpGUIRes->release();
         mpGUIRes = nullptr;
@@ -90,7 +124,7 @@ void uGUIBazaarPopPriceSetting::kill() {
     mpGMDRes = nullptr;
 }
 
-__attribute__((weak)) void uGUIBazaarPopPriceSetting::updatePtr() {
+void uGUIBazaarPopPriceSetting::updatePtr() {
 }
 
 void uGUIBazaarPopPriceSetting::begin() {
@@ -102,7 +136,6 @@ void uGUIBazaarPopPriceSetting::begin() {
 }
 
 void uGUIBazaarPopPriceSetting::hide() {
-    // Approximate from the ELF
     setWindowActive(false);
     mGoldBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(false);
     mNumBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(false);
@@ -150,7 +183,7 @@ void uGUIBazaarPopPriceSetting::setFocus(bool isFocus) {
     }
 }
 
-__attribute__((weak)) void uGUIBazaarPopPriceSetting::moveInput() {
+void uGUIBazaarPopPriceSetting::moveInput() {
     if (!mFocus) {
         return;
     }
@@ -193,9 +226,17 @@ void uGUIBazaarPopPriceSetting::moveEvent() {
     mNumBoxBtn.moveEvent();
 }
 
-__attribute__((weak)) void uGUIBazaarPopPriceSetting::updateInit() {
-    DDON_STUB("uGUIBazaarPopPriceSetting::updateInit")
-    /* stub */
+void uGUIBazaarPopPriceSetting::updateInit() {
+    if (mIsBegin) {
+        setPlayingFlow(getFlow(7), true);
+        play(0.0f);
+        initialize();
+        setVisible(true);
+        setDraw(true);
+        u32 reqSe = 0;
+        static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(reqSe, 9);
+        mpCurrentFunc = static_cast<void (uGUIBase::*)()>(&uGUIBazaarPopPriceSetting::updateMove);
+    }
 }
 
 void uGUIBazaarPopPriceSetting::updateMove() {
@@ -249,7 +290,7 @@ void uGUIBazaarPopPriceSetting::updateMove() {
     mNumBoxBtn.uGUIBase::cReferenceUINumBox::update();
 }
 
-__attribute__((weak)) void uGUIBazaarPopPriceSetting::updateWait() {
+void uGUIBazaarPopPriceSetting::updateWait() {
 }
 
 __attribute__((weak)) void uGUIBazaarPopPriceSetting::initialize() {
@@ -258,7 +299,6 @@ __attribute__((weak)) void uGUIBazaarPopPriceSetting::initialize() {
 }
 
 void uGUIBazaarPopPriceSetting::setItem() {
-    // Approximate from the ELF
     if (mpItemParam == nullptr) {
         return;
     }
@@ -284,84 +324,34 @@ __attribute__((weak)) u32 uGUIBazaarPopPriceSetting::evCtrlSelectMenu(cControl::
 }
 
 u32 uGUIBazaarPopPriceSetting::evCtrlDecideMenu(cControl::Message* msg) {
-    // Approximate from the ELF
-    if (msg->pSender != mpDecToCanCtrl) {
-        if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(msg->pSender) + 3120)) != 0) {
-            if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(msg->pSender) + 3120)) + (static_cast<long>(static_cast<int>(msg->pSender->getCurrentTag())) * 4)) + 0)) == 2) {
-                mpMenuCtrl->setFocus(false);
-                mpDecToCanCtrl->setFocus(false);
-                if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpDecToCanCtrl) + 3120)) != 0) {
-                    if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpDecToCanCtrl) + 3120)) + (static_cast<long>(static_cast<int>(mpDecToCanCtrl->getCurrentTag())) * 4)) + 0)) != 0) {
-                        setInputEvent(67u);
-                    } else {
-                        setInputEvent(66u);
-                    }
-                } else {
-                    if (mpDecToCanCtrl->getCurrentTag() != 0) {
-                        setInputEvent(67u);
-                    } else {
-                        setInputEvent(66u);
-                    }
-                }
-            }
-        } else {
-            if (msg->pSender->getCurrentTag() == 2) {
-                mpMenuCtrl->setFocus(false);
-                mpDecToCanCtrl->setFocus(false);
-                if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpDecToCanCtrl) + 3120)) != 0) {
-                    if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpDecToCanCtrl) + 3120)) + (static_cast<long>(static_cast<int>(mpDecToCanCtrl->getCurrentTag())) * 4)) + 0)) != 0) {
-                        setInputEvent(67u);
-                    } else {
-                        setInputEvent(66u);
-                    }
-                } else {
-                    if (mpDecToCanCtrl->getCurrentTag() != 0) {
-                        setInputEvent(67u);
-                    } else {
-                        setInputEvent(66u);
-                    }
-                }
-            }
-        }
-    } else {
+    if (msg->pSender == mpDecToCanCtrl) {
         mpMenuCtrl->setFocus(false);
         mpDecToCanCtrl->setFocus(false);
-        mpMenuCtrl->setCurrentPos(2, false);
-        mGoldBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(false);
-        mNumBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(false);
-        cHorizontalList* t0 = mpDecToCanCtrl;
-        if (t0 != nullptr) {
-            t0->mCtrlF = t0->mCtrlF & 0xFFFFFFF7u;
+        mpMenuCtrl->setCurrentPos(MENU_TAG_DEC_TO_CAN, false);
+        mGoldBoxBtn.setFocus(false);
+        mNumBoxBtn.setFocus(false);
+        if (mpDecToCanCtrl != nullptr) {
+            mpDecToCanCtrl->clrCtrlF(cControl::CTRLF_DISABLEKEY);
         }
-        if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t0) + 3120)) != 0) {
-            if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t0) + 3120)) + (static_cast<long>(static_cast<int>(t0->getCurrentTag())) * 4)) + 0)) != 0) {
-                mDecideBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                mCancelBtn.uGUIBase::cReferenceUIButton::setFocus(true);
-            } else {
-                mDecideBtn.uGUIBase::cReferenceUIButton::setFocus(true);
-                mCancelBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-            }
+        if (mpDecToCanCtrl->getCurrentTag() == MENU_TAG_SELECT_DECIDE) {
+            mDecideBtn.setFocus(true);
+            mCancelBtn.setFocus(false);
         } else {
-            if (t0->getCurrentTag() != 0) {
-                mDecideBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                mCancelBtn.uGUIBase::cReferenceUIButton::setFocus(true);
-            } else {
-                mDecideBtn.uGUIBase::cReferenceUIButton::setFocus(true);
-                mCancelBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-            }
+            mDecideBtn.setFocus(false);
+            mCancelBtn.setFocus(true);
         }
-        if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpDecToCanCtrl) + 3120)) != 0) {
-            if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpDecToCanCtrl) + 3120)) + (static_cast<long>(static_cast<int>(mpDecToCanCtrl->getCurrentTag())) * 4)) + 0)) != 0) {
-                setInputEvent(67u);
-            } else {
-                setInputEvent(66u);
-            }
+        if (mpDecToCanCtrl->getCurrentTag() == MENU_TAG_SELECT_DECIDE) {
+            setInputEvent(INPUT_EVENT_DECIDE);
         } else {
-            if (mpDecToCanCtrl->getCurrentTag() != 0) {
-                setInputEvent(67u);
-            } else {
-                setInputEvent(66u);
-            }
+            setInputEvent(INPUT_EVENT_CANCEL);
+        }
+    } else if (msg->pSender->getCurrentTag() == MENU_TAG_DEC_TO_CAN) {
+        mpMenuCtrl->setFocus(false);
+        mpDecToCanCtrl->setFocus(false);
+        if (mpDecToCanCtrl->getCurrentTag() == MENU_TAG_SELECT_DECIDE) {
+            setInputEvent(INPUT_EVENT_DECIDE);
+        } else {
+            setInputEvent(INPUT_EVENT_CANCEL);
         }
     }
     return 0;
@@ -373,58 +363,21 @@ u32 uGUIBazaarPopPriceSetting::evCtrlCancelMenu(cControl::Message* msg) {
 }
 
 u32 uGUIBazaarPopPriceSetting::evCtrlStartMenu(cControl::Message* msg) {
-    // Approximate from the ELF
-    if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpMenuCtrl) + 3120)) != 0) {
-        if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpMenuCtrl) + 3120)) + (static_cast<long>(static_cast<int>(mpMenuCtrl->getCurrentTag())) * 4)) + 0)) == 1) {
-            mNumBoxBtn.setMode(uGUIBase::cReferenceUINumBox::MODE_EDIT);
-            mpMenuCtrl->setFocus(false);
-            mpDecToCanCtrl->setFocus(false);
-        } else {
-            if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpMenuCtrl) + 3120)) + (static_cast<long>(static_cast<int>(mpMenuCtrl->getCurrentTag())) * 4)) + 0)) == 0) {
-                mGoldBoxBtn.setMode(uGUIBase::cReferenceUINumBox::MODE_EDIT);
-                mpMenuCtrl->setFocus(false);
-                mpDecToCanCtrl->setFocus(false);
-            }
-        }
-    } else {
-        if (mpMenuCtrl->getCurrentTag() == 1) {
-            mNumBoxBtn.setMode(uGUIBase::cReferenceUINumBox::MODE_EDIT);
-            mpMenuCtrl->setFocus(false);
-            mpDecToCanCtrl->setFocus(false);
-        } else {
-            if (mpMenuCtrl->getCurrentTag() == 0) {
-                mGoldBoxBtn.setMode(uGUIBase::cReferenceUINumBox::MODE_EDIT);
-                mpMenuCtrl->setFocus(false);
-                mpDecToCanCtrl->setFocus(false);
-            }
-        }
-    }
+    eventDirectSetting(mpMenuCtrl->getCurrentTag());
     return 0;
 }
 
 u32 uGUIBazaarPopPriceSetting::evCtrlDecSelectMenu(cControl::Message* msg) {
-    // Approximate from the ELF
-    setInputEvent(68u);
-    if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(msg->pSender) + 3120)) != 0) {
-        if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(msg->pSender) + 3120)) + (static_cast<long>(static_cast<int>(msg->pSender->getCurrentTag())) * 4)) + 0)) == 1) {
-            mDecideBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-            mCancelBtn.uGUIBase::cReferenceUIButton::setFocus(true);
-        } else {
-            if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(msg->pSender) + 3120)) + (static_cast<long>(static_cast<int>(msg->pSender->getCurrentTag())) * 4)) + 0)) == 0) {
-                mDecideBtn.uGUIBase::cReferenceUIButton::setFocus(true);
-                mCancelBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-            }
-        }
-    } else {
-        if (msg->pSender->getCurrentTag() == 1) {
-            mDecideBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-            mCancelBtn.uGUIBase::cReferenceUIButton::setFocus(true);
-        } else {
-            if (msg->pSender->getCurrentTag() == 0) {
-                mDecideBtn.uGUIBase::cReferenceUIButton::setFocus(true);
-                mCancelBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-            }
-        }
+    setInputEvent(INPUT_EVENT_MOVE_SELECT);
+    switch (msg->pSender->getCurrentTag()) {
+    case MENU_TAG_SELECT_DECIDE:
+        mDecideBtn.setFocus(true);
+        mCancelBtn.setFocus(false);
+        break;
+    case MENU_TAG_SELECT_CANCEL:
+        mDecideBtn.setFocus(false);
+        mCancelBtn.setFocus(true);
+        break;
     }
     return 0;
 }

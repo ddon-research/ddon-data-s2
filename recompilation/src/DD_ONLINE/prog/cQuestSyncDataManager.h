@@ -83,3 +83,19 @@ public:
 inline void* cQuestSyncDataManager::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
+
+// Included after the classes: the generic bodies below need these complete.
+#include "../../MT/MtAllocator.h"
+#include "../../MT/MtMemoryAllocator.h"
+
+inline bool cQuestSyncDataManager::checkSyncData(u32 ScheduleId, u32 ProcessNo, u32 BlockNo) {
+    return mQuestScheduleId == nQuest::SCHEDULE_ID(ScheduleId) && mProcessNo == ProcessNo && mBlockNo == BlockNo;
+}
+
+inline void* cQuestSyncDataManager::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cQuestSyncDataManager::DTI)->memAlloc(sz, align, ::cQuestSyncDataManager::DTI.getID());
+}
+
+inline void cQuestSyncDataManager::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cQuestSyncDataManager::DTI)->memFree(p_addr);
+}

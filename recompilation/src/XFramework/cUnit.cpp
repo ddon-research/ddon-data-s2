@@ -48,8 +48,7 @@ void cUnit::setup() {
 static auto ddon_emit_0x01b5bc80 __attribute__((used)) = &cUnit::getMoveLine;
 
 bool cUnit::checkUnitGroup(u32 group) const {
-    // Approximate from the ELF
-    return ((static_cast<unsigned long>(mUnitGroup) >> static_cast<unsigned long>(group & 63u)) & 1ul) != 0;
+    return ((mUnitGroup >> (group & 63u)) & 1ul) != 0;
 }
 
 u64 cUnit::getDefaultUnitGroup() const {
@@ -91,36 +90,9 @@ void cUnit::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_CLASS, "mpHardwareDispCtrl", reinterpret_cast<MT_MFUNC>(&::cUnit::getHardwareDispCtrl), reinterpret_cast<MT_MFUNC>(&::cUnit::setHardwareDispCtrl), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
 }
 
-void cUnit::kill() {
-    // Approximate from the ELF
-    if ((((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16)) >> 8) & 32u) != 0) {
-        return;
-    }
-    if ((mBeFlag - 1u) <= 1u) {
-        mBeFlag = 3;
-    }
-}
-
 static auto ddon_emit_0x01b5bc00 __attribute__((used)) = &cUnit::setFix;
 
 static auto ddon_emit_0x01b5bb80 __attribute__((used)) = &cUnit::setMove;
-
-void cUnit::setDraw(bool draw) {
-    // Approximate from the ELF
-    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
-    if (draw) {
-        mUnitAttr = mUnitAttr | 2u;
-    } else {
-        mUnitAttr = mUnitAttr & 61u;
-    }
-    if ((t0 & 18439u) != 18434) {
-        return;
-    }
-    if (((!draw ? (t0 & 0xFFFFF7FFu) : (t0 | 2048u)) & 18439u) == 18434) {
-        return;
-    }
-    callbackChangeVisibleTrueToFalse();
-}
 
 static auto ddon_emit_0x01b5bc30 __attribute__((used)) = &cUnit::setDrawMode;
 
@@ -132,14 +104,11 @@ static auto ddon_emit_0x01b5bc40 __attribute__((used)) = &cUnit::getDrawView;
 
 static auto ddon_emit_0x01b5bcb0 __attribute__((used)) = &cUnit::getBeFlag;
 
-bool cUnit::isFix() const {
-    // Approximate from the ELF
-    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 17)) & 32) >> 5);
-}
-
 bool cUnit::isMove() const {
-    // Approximate from the ELF
-    return ((mBeFlag & 7u) == 2) && ((mUnitAttr & 1u) == 1);
+    if (mBeFlag == BEFLAG_MOVE && (mUnitAttr & UATTR_MOVE)) {
+        return true;
+    }
+    return false;
 }
 
 void cUnit::getDrawUnitState(u32& type, u32& priority) const {
@@ -168,7 +137,6 @@ void cUnit::setBeFlag(u32 bf) {
 }
 
 bool cUnit::getTrans() const {
-    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 17)) & 8) >> 3);
 }
 
@@ -176,7 +144,7 @@ void cUnit::setMoveLine(u32 line) {
     mMoveLine = line;
 }
 
-__attribute__((weak)) void cUnit::setName(MT_CTSTR) {
+void cUnit::setName(MT_CTSTR) {
 }
 
 __attribute__((weak)) cUnit::cHardwareDispCtrl* cUnit::createHardwareDispCtrl() {
@@ -186,7 +154,7 @@ __attribute__((weak)) cUnit::cHardwareDispCtrl* cUnit::createHardwareDispCtrl() 
 
 static auto ddon_emit_0x01b5bcd0 __attribute__((used)) = &cUnit::getHardwareDispCtrl;
 
-__attribute__((weak)) void cUnit::setHardwareDispCtrl(cUnit::cHardwareDispCtrl* set) {
+void cUnit::setHardwareDispCtrl(cUnit::cHardwareDispCtrl* set) {
 }
 
 inline cUnit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -217,69 +185,22 @@ void cUnit::cHardwareDispCtrl::init() {
 }
 
 void cUnit::cHardwareDispCtrl::update() {
-    // Approximate from the ELF
-    bool t0 = isDispOperateHard();
-    if (!t0) {
-        cUnit* t1 = mpOwner;
-        unsigned int t2 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t1) + 16);
-        t1->mUnitAttr = t1->mUnitAttr & 47u;
-        if ((t2 & 18439u) == 18434) {
-            t1->callbackChangeVisibleTrueToFalse();
-        }
-        if (!isDispOperateHardOld()) {
-            if (!!t0) {
-                cUnit* t3 = mpOwner;
-                unsigned int t4 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t3) + 16);
-                if (t0) {
-                    t3->mUnitAttr = t3->mUnitAttr | 16u;
-                } else {
-                    t3->mUnitAttr = t3->mUnitAttr & 47u;
-                }
-                if ((t4 & 18439u) == 18434) {
-                    if (((!t0 ? (t4 & 0xFFFFBFFFu) : (t4 | 16384u)) & 18439u) != 18434) {
-                        t3->callbackChangeVisibleTrueToFalse();
-                    }
-                }
-                mOldFlag = mFlag;
-            } else {
-                mOldFlag = mFlag;
-            }
-        } else {
-            mOldFlag = mFlag;
-        }
-    } else {
-        if (!isDispOperateHardOld()) {
-            if (!!t0) {
-                cUnit* t3 = mpOwner;
-                unsigned int t4 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t3) + 16);
-                if (t0) {
-                    t3->mUnitAttr = t3->mUnitAttr | 16u;
-                } else {
-                    t3->mUnitAttr = t3->mUnitAttr & 47u;
-                }
-                if ((t4 & 18439u) == 18434) {
-                    if (((!t0 ? (t4 & 0xFFFFBFFFu) : (t4 | 16384u)) & 18439u) != 18434) {
-                        t3->callbackChangeVisibleTrueToFalse();
-                    }
-                }
-                mOldFlag = mFlag;
-            } else {
-                mOldFlag = mFlag;
-            }
-        } else {
-            mOldFlag = mFlag;
-        }
+    bool IsDispOperateHard = isDispOperateHard();
+    if (!IsDispOperateHard) {
+        mpOwner->setVisible(false);
     }
+    if (!isDispOperateHardOld() && IsDispOperateHard) {
+        mpOwner->setVisible(IsDispOperateHard);
+    }
+    mOldFlag = mFlag;
 }
 
 bool cUnit::cHardwareDispCtrl::isDispOperateHard() {
-    // Approximate from the ELF
-    return ((static_cast<unsigned long>(mFlag) >> static_cast<unsigned long>(mHard & 31u)) & 1ul) == 0;
+    return ((mFlag >> (mHard & 31u)) & 1u) == 0;
 }
 
 bool cUnit::cHardwareDispCtrl::isDispOperateHardOld() {
-    // Approximate from the ELF
-    return ((static_cast<unsigned long>(mOldFlag) >> static_cast<unsigned long>(mHard & 31u)) & 1ul) == 0;
+    return ((mOldFlag >> (mHard & 31u)) & 1u) == 0;
 }
 
 inline cUnit::cHardwareDispCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

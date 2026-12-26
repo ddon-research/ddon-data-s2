@@ -9,6 +9,7 @@
 #include "../../MT/MtObject.h"
 #include "../../MT/MtStream.h"
 #include "../../MT/MtSynchronize.h"
+#include "../../MT/MtThread.h"
 
 // Forward declarations
 class CPacket;
@@ -29,6 +30,7 @@ class cSeedLoginSvConnection;
 // Declarations
 class cSeedServerConnection;
 class cSeedServerStream;
+class seedResolverThread;
 
 // Type aliases from DWARF
 using BOOL = int;
@@ -80,6 +82,21 @@ public:
     static MyDTI DTI;
 };
 
+class seedResolverThread : public MtThread
+{
+private:
+    seedResolverThread();
+public:
+    seedResolverThread(cSeedServerConnection* pConnection, MT_CTSTR hostName);
+    virtual void execute(void* pcontext);  // vtable slot 6
+    bool result() const;
+private:
+    MtNetIpAddress mIpAddress;  // offset: 0x70
+    cSeedServerConnection* mpConnection;  // offset: 0x78
+    MT_CHAR mHostname[512];  // offset: 0x80
+    bool mResult;  // offset: 0x280
+};
+
 class cSeedServerConnection : public MtObject
 {
     friend class cNetGameServer;
@@ -113,6 +130,7 @@ public:
 public:
     class cCalcBps
     {
+        friend class cSeedServerConnection;
     public:
         cCalcBps();
         virtual ~cCalcBps() {}
@@ -272,6 +290,51 @@ inline void* cSeedServerStream::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+#include <sce_atomic.h>
+#include <string.h>
+inline void cSeedServerConnection::getCommonKey(char* output) {
+    getCommonKeyPrivate(output);
+}
+
+inline void cSeedServerConnection::getCommonKeyPrivate(MT_CHAR* output) const {
+    memcpy(output, mGuardData.mCommonKey, sizeof(mGuardData.mCommonKey));
+}
+
+inline void cSeedServerConnection::setCommonKey(char* src) {
+    setCommonKeyPrivate(src);
+}
+
+inline void cSeedServerConnection::setCommonKeyPrivate(const MT_CHAR* NewValue) {
+    memcpy(mGuardData.mCommonKey, NewValue, sizeof(mGuardData.mCommonKey));
+}
+
+inline void cSeedServerConnection::setEnableCipherPrivate(bool NewValue) {
+    mGuardData.mIsEnableCipher = NewValue;
+}
+
+inline void cSeedServerConnection::setStatus(cSeedServerConnection::eConnStatus status) {
+    // workaround
+    ::sceAtomicExchange32(reinterpret_cast<volatile s32*>(&mConnStatus), status);
+}
+
+inline cSeedServerConnection::cCalcBps::cCalcBps() {
+    init();
+}
+
+inline cSeedServerStream::cSeedServerStream(u32 bufsiz, u32 mode, MtAllocator* pallocator) : MtMemoryStream(bufsiz, mode, pallocator) {
+}
+
+inline void* cSeedServerStream::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cSeedServerStream::DTI)->memAlloc(sz, align, ::cSeedServerStream::DTI.getID());
+}
+
+inline seedResolverThread::seedResolverThread(cSeedServerConnection* pConnection, MT_CTSTR hostName) : MtThread(4096u, nullptr, nullptr) {
+    // unproven
+    MtString::copy(mHostname, hostName, sizeof(mHostname));
+    mpConnection = pConnection;
+    mResult = false;
+}
 
 inline void cSeedServerConnection::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cSeedServerConnection::DTI)->memFree(p_addr);

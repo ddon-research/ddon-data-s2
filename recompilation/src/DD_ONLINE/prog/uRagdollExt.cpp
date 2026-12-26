@@ -8,7 +8,6 @@
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
 #include "../../XFramework/cUnit.h"
-#include "../../XFramework/nPhysicsListenerCollision.h"
 #include "../../XFramework/nPhysicsRigidBody.h"
 #include "../../XFramework/nPhysicsStruct.h"
 #include "../../XFramework/rRigidBody.h"
@@ -46,51 +45,121 @@ void uRagdollExt::move() {
     this->uRagdoll::move();
 }
 
-__attribute__((weak)) void uRagdollExt::moveAfter() {
+void uRagdollExt::moveAfter() {
 }
 
 void uRagdollExt::setConstrainPrio(u32 Prio, u32 JointNo) {
     setConstraintPriorityForModelJointUpdate(Prio);
 }
 
-__attribute__((weak)) void uRagdollExt::disableRigidBodyAll() {
-    DDON_STUB("uRagdollExt::disableRigidBodyAll")
-    /* stub */
+void uRagdollExt::disableRigidBodyAll() {
+    u32 i = 0;
+    if (mRigidBodyResource->mHeader.NumRigidBody > 0u) {
+        do {
+            getRigidBody(i)->disable();
+            i += 1u;
+        } while (i < mRigidBodyResource->mHeader.NumRigidBody);
+    }
 }
 
-__attribute__((weak)) void uRagdollExt::enableRigidBodyAll() {
-    DDON_STUB("uRagdollExt::enableRigidBodyAll")
-    /* stub */
+void uRagdollExt::enableRigidBodyAll() {
+    u32 i = 0;
+    if (mRigidBodyResource->mHeader.NumRigidBody > 0u) {
+        do {
+            getRigidBody(i)->enable();
+            i += 1u;
+        } while (i < mRigidBodyResource->mHeader.NumRigidBody);
+    }
 }
 
-__attribute__((weak)) void uRagdollExt::setForceExt(f32 Force, MtVector3& Pos, f32 ForceTime) {
-    DDON_STUB("uRagdollExt::setForceExt")
-    /* stub */
+void uRagdollExt::setForceExt(f32 Force, MtVector3& Pos, f32 ForceTime) {
+    MtVector3 vec;
+    setForceExt(0, Force, vec, Pos, ForceTime);
 }
 
-__attribute__((weak)) void uRagdollExt::setForceExt(u32 ForceType, f32 Force, MtVector3& ForceVec, MtVector3& Pos, f32 ForceTime) {
-    DDON_STUB("uRagdollExt::setForceExt")
-    /* stub */
+void uRagdollExt::setForceExt(u32 ForceType, f32 Force, MtVector3& ForceVec, MtVector3& Pos, f32 ForceTime) {
+    for (u32 i = 0; i < mRigidBodyResource->getNumRigidBody(); i++) {
+        nPhysics::RigidBody* pRP = getRigidBody(i);
+        MtVector3 vec, pos;
+        pos = pRP->getPosition();
+        vec = pos - Pos;
+        if (vec.length() > 1.1920929e-07f) {
+            vec = vec.normalize();
+            vec *= Force;
+            pRP->addForce(vec, Pos, ForceTime);
+        }
+    }
 }
 
-__attribute__((weak)) void uRagdollExt::setTorqueExt(u32 ForceType, MtVector3& Torque, f32 TorqueTime) {
-    DDON_STUB("uRagdollExt::setTorqueExt")
-    /* stub */
+void uRagdollExt::setTorqueExt(u32 ForceType, MtVector3& Torque, f32 TorqueTime) {
+    for (u32 i = 0u; i < this->mRigidBodyResource->getNumRigidBody(); ++i) {
+        nPhysics::RigidBody* pRP = this->getRigidBody(i);
+        pRP->addTorque(Torque, TorqueTime);
+    }
 }
 
-__attribute__((weak)) void uRagdollExt::setRigidBodySleep(bool Flag) {
-    DDON_STUB("uRagdollExt::setRigidBodySleep")
-    /* stub */
+void uRagdollExt::setRigidBodySleep(bool Flag) {
+    if (mRigidBodyResource->mHeader.NumRigidBody > 0u) {
+        if (!Flag) {
+            for (unsigned int i2_3 = 0;;) {
+                getRigidBody(i2_3)->wakeup();
+                if ((i2_3 + 1u) < mRigidBodyResource->mHeader.NumRigidBody) {
+                    i2_3 += 1u;
+                } else {
+                    break;
+                }
+            }
+        } else {
+            for (unsigned int i0_3 = 0;;) {
+                getRigidBody(i0_3)->sleep();
+                if ((i0_3 + 1u) < mRigidBodyResource->mHeader.NumRigidBody) {
+                    i0_3 += 1u;
+                } else {
+                    break;
+                }
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void uRagdollExt::setRigidBodyFix(bool Flag) {
-    DDON_STUB("uRagdollExt::setRigidBodyFix")
-    /* stub */
+void uRagdollExt::setRigidBodyFix(bool Flag) {
+    if (mRigidBodyResource->mHeader.NumRigidBody > 0u) {
+        if (!Flag) {
+            for (unsigned int i2_3 = 0;;) {
+                nPhysics::RIGID_BODY_STATUS* t1 = getRigidBody(i2_3)->mStatus;
+                t1->AddState = t1->AddState & 0xFFFF7FFFu;
+                t1->RemoveState = t1->RemoveState | 32768u;
+                t1->CurrentStatus = t1->CurrentStatus & 0xFFFF7FFFu;
+                if ((i2_3 + 1u) < mRigidBodyResource->mHeader.NumRigidBody) {
+                    i2_3 += 1u;
+                } else {
+                    break;
+                }
+            }
+        } else {
+            for (unsigned int i0_3 = 0;;) {
+                nPhysics::RIGID_BODY_STATUS* t0 = getRigidBody(i0_3)->mStatus;
+                t0->AddState = t0->AddState | 32768u;
+                t0->RemoveState = t0->RemoveState & 0xFFFF7FFFu;
+                t0->CurrentStatus = t0->CurrentStatus | 32768u;
+                if ((i0_3 + 1u) < mRigidBodyResource->mHeader.NumRigidBody) {
+                    i0_3 += 1u;
+                } else {
+                    break;
+                }
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void uRagdollExt::setListener(nPhysics::Listener::Collision* pListener) {
-    DDON_STUB("uRagdollExt::setListener")
-    /* stub */
+void uRagdollExt::setListener(nPhysics::Listener::Collision* pListener) {
+    u32 i = 0;
+    if (mRigidBodyResource->mHeader.NumRigidBody > 0u) {
+        do {
+            getRigidBody(i)->mCollisionListener2 = pListener;
+            i += 1u;
+        } while (i < mRigidBodyResource->mHeader.NumRigidBody);
+    }
 }
 
 inline uRagdollExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

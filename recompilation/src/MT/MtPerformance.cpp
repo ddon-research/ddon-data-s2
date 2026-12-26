@@ -14,12 +14,37 @@ const MtDTI& MtPerformance::getDTI() const {
     return MtPerformance::DTI;
 }
 
-__attribute__((weak)) void MtPerformance::start() {
-    DDON_STUB("MtPerformance::start")
-    /* stub */
+void MtPerformance::start() {
+    s64 t0 = MtPerformanceCounter::mFrequency;
+    if (t0 == 0) {
+        uint64_t t1 = sceKernelGetTscFrequency();
+        MtPerformanceCounter::mFrequency = static_cast<s64>(t1);
+        mPerfInfo.ticks_per_sec = MtPerformanceCounter::mFrequency;
+        mPerfInfo.secs_per_tick = 1.0 / static_cast<double>(static_cast<long>(t1));
+        uint64_t t2 = sceKernelReadTsc();
+        mPerfCtr.mPerfTime.last_ticks = static_cast<s64>(t2);
+        mPerfCtr.mPerfTime.app_ticks = mPerfCtr.mPerfTime.last_ticks;
+        mPerfCtr.mPerfTime.app_d_ticks = 0;
+        mPerfCtr.mEndTicks = mPerfCtr.mPerfTime.app_ticks;
+        mPerfCtr.mStartTicks = mPerfCtr.mEndTicks;
+        mPerfTime.last_time = mPerfInfo.secs_per_tick * static_cast<double>(static_cast<long>(t2));
+        mPerfTime.app_time = mPerfTime.last_time;
+    } else {
+        mPerfInfo.ticks_per_sec = t0;
+        mPerfInfo.secs_per_tick = 1.0 / static_cast<double>(t0);
+        uint64_t t2 = sceKernelReadTsc();
+        mPerfCtr.mPerfTime.last_ticks = static_cast<s64>(t2);
+        mPerfCtr.mPerfTime.app_ticks = mPerfCtr.mPerfTime.last_ticks;
+        mPerfCtr.mPerfTime.app_d_ticks = 0;
+        mPerfCtr.mEndTicks = mPerfCtr.mPerfTime.app_ticks;
+        mPerfCtr.mStartTicks = mPerfCtr.mEndTicks;
+        mPerfTime.last_time = mPerfInfo.secs_per_tick * static_cast<double>(static_cast<long>(t2));
+        mPerfTime.app_time = mPerfTime.last_time;
+    }
+    mPerfTime.app_d_time = 0.0f;
 }
 
-__attribute__((weak)) void MtPerformance::peek() {
+void MtPerformance::peek() {
     // workaround
     auto& t1 = *reinterpret_cast<MtPerformanceCounter::PerfTime*>(reinterpret_cast<char*>(&mPerfCtr) + sizeof(MtObject));
     t1.app_ticks = static_cast<s64>(sceKernelReadTsc());
@@ -27,10 +52,6 @@ __attribute__((weak)) void MtPerformance::peek() {
     mPerfTime.app_time = static_cast<f64>(t1.app_ticks) * mPerfInfo.secs_per_tick;
     mPerfTime.app_d_time = static_cast<f32>(mPerfTime.app_time - mPerfTime.last_time);
 }
-
-inline MtPerformance::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-MtPerformance::MyDTI MtPerformance::DTI("MtPerformance", &::MtObject::DTI, 96ul, 0u, 0u);
 
 MtObject* MtPerformance::MyDTI::newInstance() const {
     return new (16u) MtPerformance;
@@ -51,10 +72,6 @@ s64 MtPerformanceCounter::getFrequency() {
     return MtPerformanceCounter::mFrequency;
 }
 
-inline MtPerformanceCounter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-MtPerformanceCounter::MyDTI MtPerformanceCounter::DTI("MtPerformanceCounter", &::MtObject::DTI, 48ul, 0u, 0u);
-
 s64 MtPerformanceCounter::mFrequency;
 
 MtObject* MtPerformanceCounter::MyDTI::newInstance() const {
@@ -65,26 +82,48 @@ const MtDTI& MtPerformanceTimer::getDTI() const {
     return MtPerformanceTimer::DTI;
 }
 
-__attribute__((weak)) void MtPerformanceTimer::operator delete(void* p_addr) {
+void MtPerformanceTimer::operator delete(void* p_addr) {
     MtMemoryAllocator::getAllocator(MtPerformanceTimer::DTI)->memFree(p_addr);
 }
 
-__attribute__((weak)) void MtPerformanceTimer::start() {
-    DDON_STUB("MtPerformanceTimer::start")
-    /* stub */
+void MtPerformanceTimer::start() {
+    mPerfTime.last_ticks = static_cast<unsigned int>(sceKernelGetProcessTime() / 1000ul);
+    mPerfTime.app_ticks = mPerfTime.last_ticks;
+    mPerfTime.app_d_ticks = 0;
+    mEndTicks = mPerfTime.app_ticks;
+    mStartTicks = mEndTicks;
 }
 
-__attribute__((weak)) void MtPerformanceTimer::end() {
-    DDON_STUB("MtPerformanceTimer::end")
-    /* stub */
+void MtPerformanceTimer::end() {
+    uint64_t t0 = sceKernelGetProcessTime();
+    mPerfTime.app_ticks = static_cast<unsigned int>(t0 / 1000ul);
+    if (mPerfTime.app_ticks < mPerfTime.last_ticks) {
+        mPerfTime.app_d_ticks = static_cast<s32>(static_cast<unsigned int>(((t0 / 1000ul) - mPerfTime.last_ticks) + 0xFFFFFFFFul));
+    } else {
+        mPerfTime.app_d_ticks = static_cast<s32>(static_cast<unsigned int>((t0 / 1000ul) - mPerfTime.last_ticks));
+    }
+    mPerfTime.last_ticks = mPerfTime.app_ticks;
+    mEndTicks = mPerfTime.last_ticks;
 }
+
+MtObject* MtPerformanceTimer::MyDTI::newInstance() const {
+    return new (16) MtPerformanceTimer;
+}
+
+inline MtPerformanceCounter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+MtPerformanceCounter::MyDTI MtPerformanceCounter::DTI("MtPerformanceCounter", &::MtObject::DTI, 48ul, 0u, 0u);
+
+inline MtPerformance::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+MtPerformance::MyDTI MtPerformance::DTI("MtPerformance", &::MtObject::DTI, 96ul, 0u, 0u);
 
 inline MtPerformanceTimer::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 MtPerformanceTimer::MyDTI MtPerformanceTimer::DTI("MtPerformanceTimer", &::MtObject::DTI, 32ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* MtPerformanceTimer::MyDTI::newInstance() const {
-    DDON_STUB("MtPerformanceTimer::MyDTI::newInstance")
-    return nullptr;
+inline void* MtPerformanceTimer::operator new(size_t sz, u32 align) {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::MtPerformanceTimer::DTI)->memAlloc(sz, align, ::MtPerformanceTimer::DTI.::MtDTI::getID());
 }
 

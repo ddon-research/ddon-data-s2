@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "cpJob04.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -8,6 +9,7 @@
 #include "../../MT/MtMath.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
+#include "cActList.h"
 #include "cContextInstance.h"
 #include "cContextInterface.h"
 #include "cContextPlayerInfo.h"
@@ -20,7 +22,6 @@
 #include "cStaminaCtrl.h"
 #include "../../XFramework/cUnit.h"
 #include "cpActionManager.h"
-#include "cpComponent.h"
 #include "cpInput.h"
 #include "cpJobBase.h"
 #include "cpKeyCommand.h"
@@ -28,8 +29,11 @@
 #include "cpShlShotCtrl.h"
 #include "cpStateManager.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nHumanMsg.h"
 #include "nKeyCommand.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rCollNode.h"
 #include "../../XFramework/sArea.h"
 #include "sAreaExt.h"
@@ -53,6 +57,9 @@
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
+
+namespace nHuman { extern const cActList HumanJob04BaseActList[26]; }
+namespace nHuman { extern const cActList HumanJob04CustomActList[57]; }
 
 nKeyCommand::stKeyCommand Job04BaseActCommand[36] = {
     {4294967295, 4294967295, 31, 1, 0, 0, 0, 5, 6, 4, 78, 0, 255, false},
@@ -180,6 +187,15 @@ nKeyCommand::stKeyCommandForFunction Job04FuncCommandTbl[13] = {
     {-1, 0, 0, static_cast<nKeyCommand::KEY_CMD_FUNC_SP>(4294967295), 255},
 };
 
+static const cpJob04::CIRCLE_PARAM circleParamTbl[6] = {
+    {1, 4, 1, 8198, 8200, 8201, 8202, 8203, 3, 1, 4, 5, 65536, 6},
+    {2, 32, 32768, 8208, 8210, 8211, 8212, 8204, 13, 12, 0, 1, 1048576, 2},
+    {1, 1, 16, 4096, 4098, 4099, 4100, 4294967295, 4, 4, 0, 1, 131072, 2},
+    {2, 2, 32, 4101, 4103, 4104, 4105, 4294967295, 5, 5, 0, 1, 262144, 2},
+    {9, 16, 8192, 4128, 4130, 4131, 4132, 4294967295, 11, 10, 0, 1, 524288, 2},
+    {13, 64, 4194304, 4143, 4145, 4146, 4147, 4294967295, 18, 16, 0, 1, 8388608, 2},
+};
+
 const MtDTI& cpJob04::getDTI() const {
     return cpJob04::DTI;
 }
@@ -189,21 +205,65 @@ void* cpJob04::operator new(size_t sz, u32 align) {
 }
 
 cpJob04::cpJob04() {
-    DDON_STUB("cpJob04::cpJob04")
-    /* stub */
-}
-
-cpJob04::~cpJob04() {
-    // Approximate from the ELF
+    mCanFloating = true;
+    mClearFloating = false;
+    mIsHealSpot = false;
+    mHealSpotTimer = 0.0f;
+    mIsCureSpot = true;
+    mCureSpotTimer = 0.0f;
+    mIsEnergySpot = false;
+    mIsShortCharge = false;
+    mCircleFlgs = 0;
+    mShiftFlgs = 0;
+    mGuardBitProtectTimes = 0;
+    mNowGuardTimes = 0;
+    mReservationEffectKillFlg = 0;
+    mShiftCheckTimer = 0.0f;
+    mGuardBitFlgs = 0;
+    isCheckGuard = false;
+    mIsReadyKillBit = false;
+    mEnergySpotTimer = 0.0f;
+    mReservationNum[4] = 0;
+    mHealHateInterval = 0.0f;
+    mReservationNum[2] = 0;
+    mReservationNum[3] = 0;
+    mReservationNum[0] = 0;
+    mReservationNum[1] = 0;
+    mAirChantCount = 0;
+    tutorialSkillCount01 = 0;
 }
 
 void cpJob04::setup() {
     this->cpJobBase::setup();
 }
 
-__attribute__((weak)) void cpJob04::setupJobData() {
-    DDON_STUB("cpJob04::setupJobData")
-    /* stub */
+void cpJob04::setupJobData() {
+    this->cpJobBase::setupJobData();
+    if (mpHuman == nullptr) {
+        return;
+    }
+    mpHuman->getActMgrPtr()->setActionList(1u, nHuman::HumanJob04CustomActList, static_cast<rActionParam*>(nullptr));
+    mpHuman->getActMgrPtr()->setActionList(2u, nHuman::HumanJob04BaseActList, static_cast<rActionParam*>(nullptr));
+    setJobMotion("job04", "RES_ID_M0004_CO_LMT", 768u);
+    setJobMotion("job04", "RES_ID_M0004_AT_LMT", 1024u);
+    setJobMotionParam("job04", "RES_ID_M0004_CO_MOTPARAM", 768u);
+    setJobMotionParam("job04", "RES_ID_M0004_AT_MOTPARAM", 1024u);
+    setJobParam("job04", "RES_ID_JOB04PARAM_AJP");
+    setJumpParam("job04", "RES_ID_JOB04JMPPARAM_JMP");
+    setCollision("job04", "RES_ID_JOB04_ATK_COL", 1u);
+    setShlParam("job04", "RES_ID_JOB04_SHL");
+    setEpvData("job04", "RES_ID_P_PL0004_EPV");
+    setJobSe("job04", "RES_ID_JOB_04_SRQR");
+    setStaminaParam("job04", "RES_ID_JOB04_SDT");
+    if (mpHuman->mpKeyCommand != nullptr) {
+        mpHuman->mpKeyCommand->setCommandTbl(1, Job04BaseActCommand);
+        mpHuman->mpKeyCommand->setCommandTbl(0, Job04CustomSkillCommand);
+        mpHuman->mpKeyCommand->mpFuncCmdTbl.elems[0] = Job04FuncCommandTbl;
+    }
+    if (mpHuman->isMaster()) {
+        setCameraParam("job04", "RES_ID_PL04_CPL");
+    }
+    setMagicChantParam("job04", "RES_ID_JOB04_CHANT");
 }
 
 void cpJob04::before() {
@@ -231,7 +291,6 @@ void cpJob04::after() {
 }
 
 void cpJob04::notifyDeleteShell(s32 work) {
-    // Approximate from the ELF
     if (work <= 8199) {
         if (work <= 4102) {
             if (work == 4098) {
@@ -365,9 +424,23 @@ void cpJob04::callbackHitLand() {
     mClearFloating = true;
 }
 
-__attribute__((weak)) void cpJob04::callbackDamage(cHitInfo* pHitLocalInfo) {
-    DDON_STUB("cpJob04::callbackDamage")
-    /* stub */
+void cpJob04::callbackDamage(cHitInfo* pHitLocalInfo) {
+    bool isGBCancel = false;
+    if (pHitLocalInfo != nullptr) {
+        if (pHitLocalInfo->mpAtkNode != nullptr && pHitLocalInfo->mpAtkNode->getCollNode() != nullptr) {
+            isGBCancel = (pHitLocalInfo->mpAtkNode->getCollNode()->mColNodeFlag & 8) != 0;
+        }
+        if (pHitLocalInfo->mpAtkModel != nullptr && pHitLocalInfo->mpAtkModel->isShlBase()) {
+            uShlBase* pShl = static_cast<uShlBase*>(pHitLocalInfo->mpAtkModel);
+            if (pShl->getShlId() == nShlBase::SHL_ID_BLOOD_ORB) {
+                isGBCancel = true;
+            }
+        }
+    }
+    if (isGBCancel) {
+        return;
+    }
+    hitNoticeGuardBit();
 }
 
 __attribute__((weak)) void cpJob04::callbackReqOcdAction(cOcdInfo& OcdInfo, bool initFlag) {
@@ -410,9 +483,21 @@ __attribute__((weak)) void cpJob04::BeginCircleShift() {
     /* stub */
 }
 
-__attribute__((weak)) void cpJob04::FinishCircleShift() {
-    DDON_STUB("cpJob04::FinishCircleShift")
-    /* stub */
+void cpJob04::FinishCircleShift() {
+    for (u32 i = NORMAL_CIRCLE_INDEX; i < NORMAL_CIRCLE_NUM; ++i) {
+        if (checkShiftBitFlg(circleParamTbl[i].FieldBit)) {
+            deleteNormalShiftCircle(circleParamTbl[i]);
+            createNormalCircle(circleParamTbl[i]);
+            deleteAtherNormalCircle(circleParamTbl[i]);
+        }
+    }
+    for (u32 i = CUSTOM_CIRCLE_INDEX; i < CUSTOM_CIRCLE_NUM; ++i) {
+        if (checkShiftBitFlg(circleParamTbl[i].FieldBit)) {
+            deleteCustomShiftCircle(circleParamTbl[i]);
+            createCustomCircle(circleParamTbl[i]);
+            deleteAtherCustomCircle(circleParamTbl[i]);
+        }
+    }
 }
 
 __attribute__((weak)) void cpJob04::checkRangeCircleShiftAll() {
@@ -541,7 +626,6 @@ void cpJob04::unLimitCircleAllActAir() {
 }
 
 void cpJob04::setHealSpotTimer(u32 skillLev) {
-    // Approximate from the ELF
     switch (skillLev - 1u) {
         case 0:
         {
@@ -637,7 +721,6 @@ void cpJob04::killHealSpot() {
 }
 
 void cpJob04::setCureSpotTimer(u32 skillLev) {
-    // Approximate from the ELF
     switch (skillLev - 1u) {
         case 0:
         {
@@ -733,7 +816,6 @@ void cpJob04::killCureSpot() {
 }
 
 void cpJob04::setEnergySpotTimer(u32 skillLev) {
-    // Approximate from the ELF
     switch (skillLev - 1u) {
         case 0:
         {
@@ -915,7 +997,6 @@ void cpJob04::deleteAtherCustomCircle(const cpJob04::CIRCLE_PARAM& data) {
 }
 
 void cpJob04::circleEnd(u32 act) {
-    // Approximate from the ELF
     if (static_cast<int>(act) <= 8210) {
         if (static_cast<int>(act) <= 8200) {
             if (static_cast<int>(act) <= 4145) {
@@ -954,7 +1035,6 @@ void cpJob04::circleEnd(u32 act) {
 }
 
 void cpJob04::circleEndAir(u32 act) {
-    // Approximate from the ELF
     if (static_cast<int>(act) <= 8211) {
         if (static_cast<int>(act) <= 8201) {
             if (static_cast<int>(act) <= 4146) {
@@ -993,7 +1073,6 @@ void cpJob04::circleEndAir(u32 act) {
 }
 
 void cpJob04::normalCircleActionProc(u32 act) {
-    // Approximate from the ELF
     if (act == 8200) {
         mpHuman->mLimitActCtrl.setLimitedActInfo(8198, true);
         mpHuman->mLimitActCtrl.setLimitedActInfo(8203, true);
@@ -1021,7 +1100,6 @@ void cpJob04::normalCircleActionProc(u32 act) {
 }
 
 void cpJob04::customCircleActionProc(u32 act) {
-    // Approximate from the ELF
     if (act == 4098) {
         mpHuman->mLimitActCtrl.setLimitedActInfo(4096, true);
         mCircleFlgs = mCircleFlgs | 1u;
@@ -1092,9 +1170,14 @@ void cpJob04::customCircleActionProc(u32 act) {
     }
 }
 
-__attribute__((weak)) void cpJob04::climbCircleActionProc(u32 act) {
-    DDON_STUB("cpJob04::climbCircleActionProc")
-    /* stub */
+void cpJob04::climbCircleActionProc(u32 act) {
+    for (u32 i = NORMAL_CIRCLE_INDEX; i < NORMAL_CIRCLE_NUM; ++i) {
+        if (act == circleParamTbl[i].ClimbAct) {
+            createNormalCircle(circleParamTbl[i]);
+        } else {
+            deleteNormalCircle(circleParamTbl[i]);
+        }
+    }
 }
 
 void cpJob04::deleteHealingCircle() {
@@ -1153,9 +1236,24 @@ void cpJob04::deleteSolaceCircle() {
     mCircleFlgs = mCircleFlgs & 0xFFFFFFBFu;
 }
 
-__attribute__((weak)) void cpJob04::deleteSoulFull() {
-    DDON_STUB("cpJob04::deleteSoulFull")
-    /* stub */
+void cpJob04::deleteSoulFull() {
+    if (!mpHuman->checkEnableMenuUIAct()) {
+        return;
+    }
+    mpHuman->addShlDeleteBit(128);
+    if (isSoulFull()) {
+        cpShlShotCtrl::cShlShotReqInfo info;
+        info.mPos = MtVector3::Zero;
+        info.mShotGroup = 7;
+        info.mShotIndex = 8;
+        info.mIsConst = true;
+        info.mConstUId = mpHuman->getUnitParam();
+        info.mConstJoint = 2;
+        info.addShotSts(cpShlShotCtrl::SHL_NET_FILTER_DIR);
+        mpHuman->getShlShotCtrlPtr()->requestShotShell(info, false);
+    }
+    mpHuman->setLimitedActInfo(nHuman::ACT_JOB04_CUSTOM08, false);
+    setSoulFullFlg(false);
 }
 
 bool cpJob04::isGuardBits() {
@@ -1177,14 +1275,22 @@ __attribute__((weak)) void cpJob04::hitNoticeGuardBit() {
     /* stub */
 }
 
-__attribute__((weak)) u32 cpJob04::getGuardBitNum() const {
-    DDON_STUB("cpJob04::getGuardBitNum")
-    return {};
+u32 cpJob04::getGuardBitNum() const {
+    s32 num = mGuardBitProtectTimes;
+    u32 flag = mGuardBitFlgs;
+    u32 ret = 0;
+    for (s32 i = 0; i < num; i++) {
+        if (flag & (1 << i)) {
+            ret++;
+        }
+    }
+    return ret;
 }
 
-__attribute__((weak)) bool cpJob04::cheackIsLiveGuardBit(u32 id) {
-    DDON_STUB("cpJob04::cheackIsLiveGuardBit")
-    return {};
+bool cpJob04::cheackIsLiveGuardBit(u32 id) {
+    MtTypedArray<uShlBase> shl_array;
+    sShlManager::getInstance()->searchShlFromShlId(static_cast<nShlBase::SHL_ID>(id), &shl_array, mpHuman);
+    return shl_array.length() != 0u;
 }
 
 void cpJob04::deleteGuardBit() {
@@ -1207,23 +1313,46 @@ void cpJob04::deleteBlastOption() {
     mCircleFlgs = mCircleFlgs & 0xFFFFFF7Fu;
 }
 
-__attribute__((weak)) const uDDOModel* cpJob04::getOptionShl() {
-    DDON_STUB("cpJob04::getOptionShl")
+const uDDOModel* cpJob04::getOptionShl() {
+    MtTypedArray<uShlBase> shl_array;
+    sShlManager::getInstance()->searchShlFromShlId(nShlBase::SHL_ID_JOB04_CS14, &shl_array, mpHuman);
+    if (shl_array.length() != 0) {
+        for (u32 i = 0; i < shl_array.length(); i++) {
+            if (shl_array.at(i)->getOwner() != nullptr && mpHuman->getUnitParam() == shl_array.at(i)->getOwner()->getUnitParam()) {
+                return shl_array.at(i);
+            }
+        }
+    }
     return nullptr;
 }
 
-__attribute__((weak)) const uDDOModel* cpJob04::getOptionBigShl() {
-    DDON_STUB("cpJob04::getOptionBigShl")
+const uDDOModel* cpJob04::getOptionBigShl() {
+    MtTypedArray<uShlBase> shl_array;
+    sShlManager::getInstance()->searchShlFromShlId(nShlBase::SHL_ID_JOB04_CS14_BIG, &shl_array, mpHuman);
+    if (shl_array.length() != 0) {
+        for (u32 i = 0; i < shl_array.length(); i++) {
+            if (shl_array.at(i)->getOwner() != nullptr && mpHuman->getUnitParam() == shl_array.at(i)->getOwner()->getUnitParam()) {
+                return shl_array.at(i);
+            }
+        }
+    }
     return nullptr;
 }
 
-__attribute__((weak)) const uDDOModel* cpJob04::getOptionBigShlSecond() {
-    DDON_STUB("cpJob04::getOptionBigShlSecond")
+const uDDOModel* cpJob04::getOptionBigShlSecond() {
+    MtTypedArray<uShlBase> shl_array;
+    sShlManager::getInstance()->searchShlFromShlId(nShlBase::SHL_ID_JOB04_CS14_BIG_SECOND, &shl_array, mpHuman);
+    if (shl_array.length() != 0) {
+        for (u32 i = 0; i < shl_array.length(); i++) {
+            if (shl_array.at(i)->getOwner() != nullptr && mpHuman->getUnitParam() == shl_array.at(i)->getOwner()->getUnitParam()) {
+                return shl_array.at(i);
+            }
+        }
+    }
     return nullptr;
 }
 
 bool cpJob04::isCanFloating() {
-    // Approximate from the ELF
     uHuman* t0 = mpHuman;
     if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t0) + 13376)) != 0) {
         nHuman::GROW_NORMAL_SKILL_ENUM t1 = cHumanActId::getNormalSkillId(8205u, static_cast<nHuman::JOB_ENUM>(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t0) + 13376)) + 40)));
@@ -1322,50 +1451,45 @@ __attribute__((weak)) void cpJob04::clearCustomCircle() {
 }
 
 void cpJob04::shlHitCountTutorialFlg(s32 id) {
-    // Approximate from the ELF
     uHuman* t0 = mpHuman;
     if (!t0->isMaster()) {
         return;
     }
-    if ((t0->uDDOModel::mUnitId & 8u) == 0) {
-        return;
-    }
-    if (id != 36) {
-        if (id == 17) {
-            if ((mpHuman->mObjStatus & 32ul) == 0) {
-                nDDOUtility::requestOnTutorialFlg(18);
-            }
-        } else {
-            if (id == 14) {
-                s32 t1 = tutorialSkillCount01;
-                tutorialSkillCount01 = t1 + 1;
-                if (t1 > 1) {
-                    nDDOUtility::requestOnTutorialFlg(16);
+    if (t0->uDDOModel::mIsPlayer) {
+        if (id != 36) {
+            if (id == 17) {
+                if ((mpHuman->mObjStatus & 32ul) == 0) {
+                    nDDOUtility::requestOnTutorialFlg(18);
+                }
+            } else {
+                if (id == 14) {
+                    s32 t1 = tutorialSkillCount01;
+                    tutorialSkillCount01 = t1 + 1;
+                    if (t1 > 1) {
+                        nDDOUtility::requestOnTutorialFlg(16);
+                    }
                 }
             }
+        } else {
+            nDDOUtility::requestOnTutorialFlg(70);
         }
-    } else {
-        nDDOUtility::requestOnTutorialFlg(70);
     }
 }
 
-__attribute__((weak)) bool cpJob04::canEndureInClimb() {
-    DDON_STUB("cpJob04::canEndureInClimb")
-    return {};
+bool cpJob04::canEndureInClimb() {
+    return (mpHuman->getInputPtr()->mBtnInfo.on.mainWeapon & 1ul) == 0;
 }
 
 bool cpJob04::isCanCircleShiftAct() {
     mpHuman->getStateActionPtr()->getStateNo();
-    return (mpHuman->uDDOModel::mUnitId & 1024u) == 0;
+    return !mpHuman->uDDOModel::mIsHumanEnemy;
 }
 
-__attribute__((weak)) bool cpJob04::isActiveShiftNormalCircle() {
-    DDON_STUB("cpJob04::isActiveShiftNormalCircle")
-    return {};
+bool cpJob04::isActiveShiftNormalCircle() {
+    return (cContextInterface::getCustomWork(mpHuman->mContextInterface.mpContextInstance, mpHuman->mContextInterface.mpContextCharacter) & 1536) != 0;
 }
 
 bool cpJob04::isActiveShiftCustomCircle() {
-    // Approximate from the ELF
     u16 work = cContextInterface::getCustomWork(mpHuman->mContextInterface.mpContextInstance, mpHuman->mContextInterface.mpContextCharacter);
     if (((static_cast<unsigned long>(work) >> 8) & 112ul) == 0) {
         return static_cast<bool>(static_cast<unsigned long>(work) >> 15);
@@ -1378,8 +1502,7 @@ inline cpJob04::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id
 
 cpJob04::MyDTI cpJob04::DTI("cpJob04", &::cpJobBase::DTI, 176ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cpJob04::MyDTI::newInstance() const {
-    DDON_STUB("cpJob04::MyDTI::newInstance")
-    return nullptr;
+MtObject* cpJob04::MyDTI::newInstance() const {
+    return new (16u) cpJob04;
 }
 

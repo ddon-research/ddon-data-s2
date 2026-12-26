@@ -17,6 +17,7 @@ class MtDTI;
 class MtPropertyList;
 class cContextPlayerInfo;
 class cItemParam;
+class cpJob05;
 namespace nCharacterData { struct stEquipData; }
 class uDDOModel;
 class uHuman;
@@ -121,6 +122,7 @@ namespace nEquipDataJewelry {
 class cEquipData : public MtObject
 {
     friend class cContextPlayerInfo;
+    friend class cpJob05;
     friend class uHuman;
 public:
     enum
@@ -473,12 +475,79 @@ inline nEquipDataJewelry::cJewelryData::cJewelryData() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline u32 cEquipData::getArrowEquip(nCharacterData::ARROW_EQUIP index) const {
+    return mArrowEquip[index - 1];
+}
+
+inline u8 cEquipData::getArrowNum() const {
+    return static_cast<u8>(mKindParamU8[3]);
+}
+
+inline bool cEquipData::getEquipCondition(u8 category) {
+    return mIsEquipCondition[convEquipCateToIndex(static_cast<nCharacterData::EQUIP_SLOT_TYPE>(category))];
+}
+
+inline u32 cEquipData::getMainWepElement() const {
+    return mMainWepElement;
+}
+
+inline u32 cEquipData::getSubWepElement() const {
+    return mSubWepElement;
+}
+
+inline bool cEquipData::isCostume(nCharacterData::EQUIP_TYPE type) const {
+    u32 armorCateIdx = 5;
+    const rItemList::rItemParam* pParam = mEquip[type][armorCateIdx].getItemParamConst();
+    if (pParam != nullptr) {
+        if (pParam->mItemId != 0) {
+            if (pParam->isCostume()) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+inline bool cEquipData::isEquipVisualExceptArmor() const {
+    for (u32 i = 0; i < 15; i++) {
+        switch (i) {
+        case 0:
+        case 1:
+        case 5:
+            break;
+        default:
+            if (mEquip[1][i].getItemNo() != 0) {
+                return true;
+            }
+            break;
+        }
+    }
+    return false;
+}
+
+inline void cEquipData::setEquipCondition(u8 category, bool condition) {
+    mIsEquipCondition[convEquipCateToIndex(static_cast<nCharacterData::EQUIP_SLOT_TYPE>(category))] = condition;
+}
+
 inline void cEquipData::setJewelrySlotNum(u8 Num) {
     mJewelrySlotNum = Num;
 }
 
+inline s32 nEquipAbilityInfo::cEquipAbilityData::getLv() const {
+    return mLv;
+}
+
+inline nEquipDataJewelry::cJewelryData::cJewelryData(u32 Num, rItemList::rItemParam::EQUIP_SUB_CATEGORY kind) {
+    mNum = Num;
+    mKind = kind;
+}
+
 inline MtAllocator* cEquipData::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cEquipData::DTI);
+}
+
+inline void cEquipData::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cEquipData::DTI)->memFree(p_addr);
 }
 
 inline void* nEquipAbilityInfo::cEquipAbilityData::operator new(size_t sz, u32 align) {

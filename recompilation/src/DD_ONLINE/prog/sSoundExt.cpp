@@ -3,6 +3,7 @@
 #include <_pthread.h>
 #include <stdlib.h>
 #include <string.h>
+#include <system_error>
 #include "sSoundExt.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -16,9 +17,11 @@
 #include "../../MT/MtString.h"
 #include "../../MT/MtSynchronize.h"
 #include "../../MT/MtType.h"
+#include "aLobby.h"
 #include "aStage.h"
 #include "../../XFramework/cArea.h"
 #include "cComponentManager.h"
+#include "cEditParam.h"
 #include "cPlayerLoadManager.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cSystem.h"
@@ -26,6 +29,9 @@
 #include "cpCharacterEdit.h"
 #include "cpComponent.h"
 #include "cpMotionSe.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../generated/shared/nWeapon.h"
 #include "rArchiveListArray.h"
 #include "rCharacterEdit.h"
@@ -69,12 +75,15 @@
 #include "../../XFramework/uModel.h"
 #include "uPlayer.h"
 #include "uShlBase.h"
+#include "uSoundOcclusion.h"
 #include "uSoundSubMixer.h"
 #include "uStageJoint.h"
 #include "uStageParts.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
+
+void intersectVolume(sSound::VoiceAccessor& va, void* arg);
 
 static const RandomPitchData sSoundExt__mRandomPitchTbl[15] = {
     {0, 0},
@@ -152,10 +161,6 @@ const MtDTI& cSplitBgm::getDTI() const {
     return cSplitBgm::DTI;
 }
 
-inline cSplitBgm::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cSplitBgm::MyDTI cSplitBgm::DTI("cSplitBgm", &::MtObject::DTI, 32ul, 0u, 0u);
-
 MtObject* cSplitBgm::MyDTI::newInstance() const {
     return new (16u) cSplitBgm;
 }
@@ -168,8 +173,30 @@ void* sSoundExt::operator new(size_t sz, u32 align) {
     return sSoundExt::getAllocator()->memAlloc(sz, align, sSoundExt::DTI.getID());
 }
 
-__attribute__((noinline)) sSoundExt::~sSoundExt() {
-    // Approximate from the ELF
+sSoundExt::sSoundExt(u32 efx0, u32 efx1, sSound::SOUNDDRIVER_INIT_PARAM* pParams) : sSound(efx0, efx1, pParams) {
+    setEncPath("tool\\Sound\\PS4ENV\\at9_enc", sSound::ENC_SOUND_KIND_SE);
+    setEncPath("tool\\Sound\\PS4ENV\\at9_enc", sSound::ENC_SOUND_KIND_STREAM);
+    init();
+    mpuOCC = nullptr;
+    initMasterVolumeParam();
+    mVoiceRequest.setAutoDelete(true);
+    mVoiceRequest.reserve(7u);
+    mVoiceRequestHandleCtr = 0u;
+    mIsOtherTriggerZoneIn = false;
+    mIsGlobalGeneratorZoneOut = false;
+    mIsGlobalTriggerZoneOut = false;
+    mIsGlobalOcclusionZoneOut = false;
+    mIsOtherGeneratorZoneIn = false;
+    mprSoundSubMixer = nullptr;
+    mprSoundSubMixerSet = nullptr;
+    mpSoundSubMixer = nullptr;
+    setThreadSafe(true);
+    mbPLPos = false;
+    mPLPos = MtVector3::Zero;
+    mbShareNG = false;
+}
+
+sSoundExt::~sSoundExt() {
     if (mVoiceRequest.mLength != 0) {
         u32 v0_0 = mVoiceRequest.mLength;
         unsigned int i0_3 = 0;
@@ -222,9 +249,25 @@ __attribute__((noinline)) sSoundExt::~sSoundExt() {
     mStageSplitAreaResource.mLength = 0;
 }
 
-__attribute__((weak)) void sSoundExt::move() {
-    DDON_STUB("sSoundExt::move")
-    /* stub */
+void sSoundExt::move() {
+    setup();
+    mbPLPos = false;
+    uHuman* pM = sPlayerManager::getInstance()->getMyPlayer();
+    if (pM != nullptr && pM->isBaked()) {
+        uModel::Joint* pJoint = pM->getJointFromNo(4);
+        if (pJoint != nullptr) {
+            mPLPos = MtVector3(pJoint->mWmat.m[3]);
+            mbPLPos = true;
+        }
+    }
+    moveArea();
+    moveSoundZoneCtrl();
+    moveSubMixer();
+    moveListeningPosition();
+    moveVolume();
+    moveVoice();
+    sSound::move();
+    moveShareNG();
 }
 
 void sSoundExt::setup() {
@@ -232,7 +275,6 @@ void sSoundExt::setup() {
 }
 
 void sSoundExt::reset() {
-    // Approximate from the ELF
     if (mVoiceRequest.mLength != 0) {
         u32 v0_0 = mVoiceRequest.mLength;
         unsigned int i0_3 = 0;
@@ -286,19 +328,40 @@ void sSoundExt::reset() {
     this->sSound::reset();
 }
 
-__attribute__((weak)) void sSoundExt::requestSeEx(rSoundRequest* pRequest, u32 reqNo, MtObject* thisId) {
-    DDON_STUB("sSoundExt::requestSeEx")
-    /* stub */
+void sSoundExt::requestSeEx(rSoundRequest* pRequest, u32 reqNo, MtObject* thisId) {
+    u32 paramIndex = 0;
+    s32 pitch = 0;
+    if (thisId->isKindOf(uModel::DTI)) {
+        uModel* pModel = static_cast<uModel*>(thisId);
+        paramIndex = getKindParamOfs(pModel);
+        pitch = getEditPitch(pRequest, reqNo, pModel);
+    }
+    uintptr conThisId = requestSe(pRequest, reqNo, reinterpret_cast<uintptr>(thisId), paramIndex, nullptr, nullptr);
+    setSePitchRel(pRequest, reqNo, conThisId, pitch, true);
 }
 
-__attribute__((weak)) void sSoundExt::requestSeEx(rSoundRequest* pRequest, u32 reqNo, MtObject* thisId, const MtVector3& position) {
-    DDON_STUB("sSoundExt::requestSeEx")
-    /* stub */
+void sSoundExt::requestSeEx(rSoundRequest* pRequest, u32 reqNo, MtObject* thisId, const MtVector3& position) {
+    u32 paramIndex = 0;
+    s32 pitch = 0;
+    if (thisId->isKindOf(uModel::DTI)) {
+        uModel* pModel = static_cast<uModel*>(thisId);
+        paramIndex = getKindParamOfs(pModel);
+        pitch = getEditPitch(pRequest, reqNo, pModel);
+    }
+    uintptr conThisId = requestSe(pRequest, reqNo, reinterpret_cast<uintptr>(thisId), position, paramIndex, nullptr, nullptr);
+    setSePitchRel(pRequest, reqNo, conThisId, pitch, true);
 }
 
-__attribute__((weak)) void sSoundExt::requestSeEx(rSoundRequest* pRequest, u32 reqNo, MtObject* thisId, const MtVector3& position, const MtQuaternion& quaternion) {
-    DDON_STUB("sSoundExt::requestSeEx")
-    /* stub */
+void sSoundExt::requestSeEx(rSoundRequest* pRequest, u32 reqNo, MtObject* thisId, const MtVector3& position, const MtQuaternion& quaternion) {
+    u32 paramIndex = 0;
+    s32 pitch = 0;
+    if (thisId->isKindOf(uModel::DTI)) {
+        uModel* pModel = static_cast<uModel*>(thisId);
+        paramIndex = getKindParamOfs(pModel);
+        pitch = getEditPitch(pRequest, reqNo, pModel);
+    }
+    uintptr conThisId = requestSe(pRequest, reqNo, reinterpret_cast<uintptr>(thisId), position, quaternion, paramIndex, nullptr, nullptr);
+    setSePitchRel(pRequest, reqNo, conThisId, pitch, true);
 }
 
 __attribute__((weak)) void sSoundExt::requestSeEx(rSoundRequest* pRequest, u32 reqNo, MtObject* thisId, const uCoord* pCoord, s32 jointNo) {
@@ -306,24 +369,129 @@ __attribute__((weak)) void sSoundExt::requestSeEx(rSoundRequest* pRequest, u32 r
     /* stub */
 }
 
-__attribute__((weak)) uintptr sSoundExt::requestSe(rSoundRequest* pRequest, u32 reqNo, uintptr thisId, u32 paramIndex, sSound::CALLBACK_FUNC cb, void* arg) {
-    DDON_STUB("sSoundExt::requestSe")
-    return {};
+uintptr sSoundExt::requestSe(rSoundRequest* pRequest, u32 reqNo, uintptr thisId, u32 paramIndex, sSound::CALLBACK_FUNC cb, void* arg) {
+    if (pRequest == nullptr) {
+        return thisId;
+    }
+    uintptr conThisId = checkFreeAreaSetting(pRequest, reqNo, thisId);
+    sSound::requestSe(pRequest, reqNo, conThisId, &::intersectVolume, &CALLBACK_SE_NP);
+    checkRandomRequest(pRequest, reqNo, thisId);
+    if (paramIndex != 0) {
+        setSeWorkArea(pRequest, reqNo, conThisId, 1, paramIndex, true);
+        s32 tmpReqNo = reqNo;
+        do {
+            setExtractParamOfs(pRequest, tmpReqNo, conThisId, paramIndex);
+            setExVolumeParamOfs(pRequest, tmpReqNo, conThisId, paramIndex);
+            rSoundRequest::Element* pElement = pRequest->getElement(tmpReqNo);
+            if (pElement == nullptr) {
+                break;
+            }
+            tmpReqNo = pElement->mLink;
+        } while (tmpReqNo != -1);
+    }
+    return conThisId;
 }
 
-__attribute__((weak)) uintptr sSoundExt::requestSe(rSoundRequest* pRequest, u32 reqNo, uintptr thisId, const MtVector3& position, u32 paramIndex, sSound::CALLBACK_FUNC cb, void* arg) {
-    DDON_STUB("sSoundExt::requestSe")
-    return {};
+uintptr sSoundExt::requestSe(rSoundRequest* pRequest, u32 reqNo, uintptr thisId, const MtVector3& position, u32 paramIndex, sSound::CALLBACK_FUNC cb, void* arg) {
+    if (pRequest == nullptr) {
+        return thisId;
+    }
+    s32 eq = checkDistance(pRequest, reqNo, position);
+    if (eq == -3) {
+        return thisId;
+    }
+    uintptr conThisId = checkFreeAreaSetting(pRequest, reqNo, thisId);
+    if (checkVolumeZero(pRequest, reqNo, conThisId, position)) {
+        setSeEqIndex(pRequest, reqNo, conThisId, eq, true);
+        setSeMultiListeningIndex(pRequest, reqNo, conThisId, mViewPortBit, false);
+        sSound::requestSe(pRequest, reqNo, conThisId, position, &::intersectVolume, &CALLBACK_SE);
+        checkRandomRequest(pRequest, reqNo, thisId);
+        if (paramIndex != 0) {
+            setSeWorkArea(pRequest, reqNo, conThisId, 1, paramIndex, true);
+            s32 tmpReqNo = reqNo;
+            do {
+                setExtractParamOfs(pRequest, tmpReqNo, conThisId, paramIndex);
+                setExVolumeParamOfs(pRequest, tmpReqNo, conThisId, paramIndex);
+                rSoundRequest::Element* pElement = pRequest->getElement(tmpReqNo);
+                if (pElement == nullptr) {
+                    break;
+                }
+                tmpReqNo = pElement->mLink;
+            } while (tmpReqNo != -1);
+        }
+    }
+    return conThisId;
 }
 
-__attribute__((weak)) uintptr sSoundExt::requestSe(rSoundRequest* pRequest, u32 reqNo, uintptr thisId, const MtVector3& position, const MtQuaternion& quaternion, u32 paramIndex, sSound::CALLBACK_FUNC cb, void* arg) {
-    DDON_STUB("sSoundExt::requestSe")
-    return {};
+uintptr sSoundExt::requestSe(rSoundRequest* pRequest, u32 reqNo, uintptr thisId, const MtVector3& position, const MtQuaternion& quaternion, u32 paramIndex, sSound::CALLBACK_FUNC cb, void* arg) {
+    if (pRequest == nullptr) {
+        return thisId;
+    }
+    s32 eq = checkDistance(pRequest, reqNo, position);
+    if (eq == -3) {
+        return thisId;
+    }
+    uintptr conThisId = checkFreeAreaSetting(pRequest, reqNo, thisId);
+    if (checkVolumeZero(pRequest, reqNo, conThisId, position, quaternion)) {
+        setSeEqIndex(pRequest, reqNo, conThisId, eq, true);
+        setSeMultiListeningIndex(pRequest, reqNo, conThisId, mViewPortBit, false);
+        sSound::requestSe(pRequest, reqNo, conThisId, position, quaternion, &::intersectVolume, &CALLBACK_SE);
+        checkRandomRequest(pRequest, reqNo, thisId);
+        if (paramIndex != 0) {
+            setSeWorkArea(pRequest, reqNo, conThisId, 1, paramIndex, true);
+            s32 tmpReqNo = reqNo;
+            do {
+                setExtractParamOfs(pRequest, tmpReqNo, conThisId, paramIndex);
+                setExVolumeParamOfs(pRequest, tmpReqNo, conThisId, paramIndex);
+                rSoundRequest::Element* pElement = pRequest->getElement(tmpReqNo);
+                if (pElement == nullptr) {
+                    break;
+                }
+                tmpReqNo = pElement->mLink;
+            } while (tmpReqNo != -1);
+        }
+    }
+    return conThisId;
 }
 
-__attribute__((weak)) uintptr sSoundExt::requestSe(rSoundRequest* pRequest, u32 reqNo, uintptr thisId, const uCoord* pCoord, s32 jointNo, u32 paramIndex, sSound::CALLBACK_FUNC cb, void* arg) {
-    DDON_STUB("sSoundExt::requestSe")
-    return {};
+uintptr sSoundExt::requestSe(rSoundRequest* pRequest, u32 reqNo, uintptr thisId, const uCoord* pCoord, s32 jointNo, u32 paramIndex, sSound::CALLBACK_FUNC cb, void* arg) {
+    if (pRequest == nullptr) {
+        return thisId;
+    }
+    MtVector3 position = MtVector3::Zero;
+    if (pCoord == nullptr) {
+        return thisId;
+    }
+    if (jointNo < 0) {
+        position = pCoord->getWorldPos();
+    } else {
+        position = pCoord->getWorldMatrix(jointNo).pos();
+    }
+    s32 eq = checkDistance(pRequest, reqNo, position);
+    if (eq == -3) {
+        return thisId;
+    }
+    uintptr conThisId = checkFreeAreaSetting(pRequest, reqNo, thisId);
+    if (checkVolumeZero(pRequest, reqNo, conThisId, position, pCoord, jointNo)) {
+        setSeEqIndex(pRequest, reqNo, conThisId, eq, true);
+        setSeMultiListeningIndex(pRequest, reqNo, conThisId, mViewPortBit, false);
+        sSound::requestSe(pRequest, reqNo, conThisId, pCoord, jointNo, &::intersectVolume, &CALLBACK_SE);
+        checkRandomRequest(pRequest, reqNo, thisId);
+        if (paramIndex != 0) {
+            setSeWorkArea(pRequest, reqNo, conThisId, 1, paramIndex, true);
+            s32 tmpReqNo = reqNo;
+            do {
+                setExtractParamOfs(pRequest, tmpReqNo, conThisId, paramIndex);
+                setExVolumeParamOfs(pRequest, tmpReqNo, conThisId, paramIndex);
+                rSoundRequest::Element* pElement = pRequest->getElement(tmpReqNo);
+                if (pElement == nullptr) {
+                    break;
+                }
+                tmpReqNo = pElement->mLink;
+            } while (tmpReqNo != -1);
+        }
+    }
+    return conThisId;
 }
 
 void sSoundExt::keyOffSe(rSoundRequest* pRequest, const u32 reqNo, const uintptr thisId, sSoundExt::SE_SEARCH_KEY searchKey) {
@@ -351,44 +519,294 @@ __attribute__((weak)) void sSoundExt::checkRandomRequest(rSoundRequest* pRequest
     /* stub */
 }
 
-__attribute__((weak)) bool sSoundExt::checkVolumeZero(rSoundRequest* pRequest, u32 reqNo, uintptr thisId, const MtVector3& position) {
-    DDON_STUB("sSoundExt::checkVolumeZero")
-    return {};
+bool sSoundExt::checkVolumeZero(rSoundRequest* pRequest, u32 reqNo, uintptr thisId, const MtVector3& position) {
+    if (pRequest == nullptr) {
+        return false;
+    }
+    if (getSeIsLoop(pRequest, reqNo)) {
+        return true;
+    }
+    bool ret = false;
+    switch (getSeFreeArea(pRequest, reqNo, 3)) {
+    case 0: {
+        rSoundRequest::Element* pElement = pRequest->getElement(reqNo);
+        if (pElement == nullptr) {
+            break;
+        }
+        MtVector3 posSub;
+        f32 curveVolume;
+        posSub = position;
+        curveVolume = getDistanceCurveVolume(DISTANCE_CURVE_TYPE_VOLUME, pElement->mVolumeCurveID, posSub, 0, 0);
+        if (curveVolume > 0.0f) {
+            ret = true;
+            break;
+        }
+        curveVolume = getDistanceCurveVolume(DISTANCE_CURVE_TYPE_REVERB, pElement->mVolumeCurveID, posSub, 0, 0);
+        if (curveVolume > 0.0f) {
+            ret = true;
+            break;
+        }
+        u32 linkCtr = 0;
+        while (pElement->mLink != -1) {
+            pElement = pRequest->getElement(pElement->mLink);
+            if (pElement == nullptr) {
+                break;
+            }
+            curveVolume = getDistanceCurveVolume(DISTANCE_CURVE_TYPE_VOLUME, pElement->mVolumeCurveID, posSub, 0, 0);
+            if (curveVolume > 0.0f) {
+                sSound::requestSe(pRequest, pElement->mReqNo, thisId, position, &::intersectVolume, &CALLBACK_SE);
+                break;
+            }
+            curveVolume = getDistanceCurveVolume(DISTANCE_CURVE_TYPE_REVERB, pElement->mVolumeCurveID, posSub, 0, 0);
+            if (curveVolume > 0.0f) {
+                sSound::requestSe(pRequest, pElement->mReqNo, thisId, position, &::intersectVolume, &CALLBACK_SE);
+                break;
+            }
+            linkCtr++;
+            if (linkCtr > 10) {
+                break;
+            }
+        }
+        break;
+    }
+    case 1:
+        ret = true;
+        break;
+    case 2: {
+        rSoundRequest::Element* pElement = pRequest->getElement(reqNo);
+        if (pElement == nullptr) {
+            break;
+        }
+        MtVector3 posSub;
+        f32 curveVolume;
+        posSub = position;
+        curveVolume = getDistanceCurveVolume(DISTANCE_CURVE_TYPE_VOLUME, pElement->mVolumeCurveID, posSub, 0, 0);
+        if (curveVolume > 0.0f) {
+            ret = true;
+            break;
+        }
+        curveVolume = getDistanceCurveVolume(DISTANCE_CURVE_TYPE_REVERB, pElement->mVolumeCurveID, posSub, 0, 0);
+        ret = curveVolume > 0.0f;
+        break;
+    }
+    default:
+        break;
+    }
+    return ret;
 }
 
-__attribute__((weak)) bool sSoundExt::checkVolumeZero(rSoundRequest* pRequest, u32 reqNo, uintptr thisId, const MtVector3& position, const MtQuaternion& quaternion) {
-    DDON_STUB("sSoundExt::checkVolumeZero")
-    return {};
+bool sSoundExt::checkVolumeZero(rSoundRequest* pRequest, u32 reqNo, uintptr thisId, const MtVector3& position, const MtQuaternion& quaternion) {
+    if (pRequest == nullptr) {
+        return false;
+    }
+    if (getSeIsLoop(pRequest, reqNo)) {
+        return true;
+    }
+    bool ret = false;
+    switch (getSeFreeArea(pRequest, reqNo, 3)) {
+    case 0: {
+        rSoundRequest::Element* pElement = pRequest->getElement(reqNo);
+        if (pElement == nullptr) {
+            break;
+        }
+        MtVector3 posSub;
+        f32 curveVolume;
+        posSub = position;
+        curveVolume = getDistanceCurveVolume(DISTANCE_CURVE_TYPE_VOLUME, pElement->mVolumeCurveID, posSub, 0, 0);
+        if (curveVolume > 0.0f) {
+            ret = true;
+            break;
+        }
+        curveVolume = getDistanceCurveVolume(DISTANCE_CURVE_TYPE_REVERB, pElement->mVolumeCurveID, posSub, 0, 0);
+        if (curveVolume > 0.0f) {
+            ret = true;
+            break;
+        }
+        u32 linkCtr = 0;
+        while (pElement->mLink != -1) {
+            pElement = pRequest->getElement(pElement->mLink);
+            if (pElement == nullptr) {
+                break;
+            }
+            curveVolume = getDistanceCurveVolume(DISTANCE_CURVE_TYPE_VOLUME, pElement->mVolumeCurveID, posSub, 0, 0);
+            if (curveVolume > 0.0f) {
+                sSound::requestSe(pRequest, pElement->mReqNo, thisId, position, quaternion, &::intersectVolume, &CALLBACK_SE);
+                break;
+            }
+            curveVolume = getDistanceCurveVolume(DISTANCE_CURVE_TYPE_REVERB, pElement->mVolumeCurveID, posSub, 0, 0);
+            if (curveVolume > 0.0f) {
+                sSound::requestSe(pRequest, pElement->mReqNo, thisId, position, quaternion, &::intersectVolume, &CALLBACK_SE);
+                break;
+            }
+            linkCtr++;
+            if (linkCtr > 10) {
+                break;
+            }
+        }
+        break;
+    }
+    case 1:
+        ret = true;
+        break;
+    case 2: {
+        rSoundRequest::Element* pElement = pRequest->getElement(reqNo);
+        if (pElement == nullptr) {
+            break;
+        }
+        MtVector3 posSub;
+        f32 curveVolume;
+        posSub = position;
+        curveVolume = getDistanceCurveVolume(DISTANCE_CURVE_TYPE_VOLUME, pElement->mVolumeCurveID, posSub, 0, 0);
+        if (curveVolume > 0.0f) {
+            ret = true;
+            break;
+        }
+        curveVolume = getDistanceCurveVolume(DISTANCE_CURVE_TYPE_REVERB, pElement->mVolumeCurveID, posSub, 0, 0);
+        ret = curveVolume > 0.0f;
+        break;
+    }
+    default:
+        break;
+    }
+    return ret;
 }
 
-__attribute__((weak)) bool sSoundExt::checkVolumeZero(rSoundRequest* pRequest, u32 reqNo, uintptr thisId, const MtVector3& position, const uCoord* pCoord, s32 jointNo) {
-    DDON_STUB("sSoundExt::checkVolumeZero")
-    return {};
+bool sSoundExt::checkVolumeZero(rSoundRequest* pRequest, u32 reqNo, uintptr thisId, const MtVector3& position, const uCoord* pCoord, s32 jointNo) {
+    if (pRequest == nullptr) {
+        return false;
+    }
+    if (getSeIsLoop(pRequest, reqNo)) {
+        return true;
+    }
+    bool ret = false;
+    switch (getSeFreeArea(pRequest, reqNo, 3)) {
+    case 0: {
+        rSoundRequest::Element* pElement = pRequest->getElement(reqNo);
+        if (pElement == nullptr) {
+            break;
+        }
+        MtVector3 posSub;
+        f32 curveVolume;
+        posSub = position;
+        curveVolume = getDistanceCurveVolume(DISTANCE_CURVE_TYPE_VOLUME, pElement->mVolumeCurveID, posSub, 0, 0);
+        if (curveVolume > 0.0f) {
+            ret = true;
+            break;
+        }
+        curveVolume = getDistanceCurveVolume(DISTANCE_CURVE_TYPE_REVERB, pElement->mVolumeCurveID, posSub, 0, 0);
+        if (curveVolume > 0.0f) {
+            ret = true;
+            break;
+        }
+        u32 linkCtr = 0;
+        while (pElement->mLink != -1) {
+            pElement = pRequest->getElement(pElement->mLink);
+            if (pElement == nullptr) {
+                break;
+            }
+            curveVolume = getDistanceCurveVolume(DISTANCE_CURVE_TYPE_VOLUME, pElement->mVolumeCurveID, posSub, 0, 0);
+            if (curveVolume > 0.0f) {
+                sSound::requestSe(pRequest, pElement->mReqNo, thisId, pCoord, jointNo, &::intersectVolume, &CALLBACK_SE);
+                break;
+            }
+            curveVolume = getDistanceCurveVolume(DISTANCE_CURVE_TYPE_REVERB, pElement->mVolumeCurveID, posSub, 0, 0);
+            if (curveVolume > 0.0f) {
+                sSound::requestSe(pRequest, pElement->mReqNo, thisId, pCoord, jointNo, &::intersectVolume, &CALLBACK_SE);
+                break;
+            }
+            linkCtr++;
+            if (linkCtr > 10) {
+                break;
+            }
+        }
+        break;
+    }
+    case 1:
+        ret = true;
+        break;
+    case 2: {
+        rSoundRequest::Element* pElement = pRequest->getElement(reqNo);
+        if (pElement == nullptr) {
+            break;
+        }
+        MtVector3 posSub;
+        f32 curveVolume;
+        posSub = position;
+        curveVolume = getDistanceCurveVolume(DISTANCE_CURVE_TYPE_VOLUME, pElement->mVolumeCurveID, posSub, 0, 0);
+        if (curveVolume > 0.0f) {
+            ret = true;
+            break;
+        }
+        curveVolume = getDistanceCurveVolume(DISTANCE_CURVE_TYPE_REVERB, pElement->mVolumeCurveID, posSub, 0, 0);
+        ret = curveVolume > 0.0f;
+        break;
+    }
+    default:
+        break;
+    }
+    return ret;
 }
 
-__attribute__((weak)) uintptr sSoundExt::requestStream(rSoundStreamRequest* pRequest, const u32 reqNo, const uintptr thisId, sSound::CALLBACK_FUNC cb, void* arg) {
-    DDON_STUB("sSoundExt::requestStream")
-    return {};
+uintptr sSoundExt::requestStream(rSoundStreamRequest* pRequest, const u32 reqNo, const uintptr thisId, sSound::CALLBACK_FUNC cb, void* arg) {
+    if (pRequest == nullptr) {
+        return thisId;
+    }
+    if (checkStreamVoice(pRequest, reqNo)) {
+        return thisId;
+    }
+    uintptr conThisId = convertThisID(pRequest, reqNo, thisId);
+    checkSubMixerSet(pRequest, reqNo);
+    sSound::getInstance()->requestStream(pRequest, reqNo, conThisId, &::intersectVolume, &CALLBACK_STREAM);
+    return conThisId;
 }
 
-__attribute__((weak)) uintptr sSoundExt::requestStreamEx(rSoundStreamRequest* pRequest, const u32 reqNo, const uintptr thisId, sSound::CALLBACK_FUNC cb, void* arg) {
-    DDON_STUB("sSoundExt::requestStreamEx")
-    return {};
+uintptr sSoundExt::requestStreamEx(rSoundStreamRequest* pRequest, const u32 reqNo, const uintptr thisId, sSound::CALLBACK_FUNC cb, void* arg) {
+    if (pRequest == nullptr) {
+        return thisId;
+    }
+    uintptr conThisId = convertThisID(pRequest, reqNo, thisId);
+    checkSubMixerSet(pRequest, reqNo);
+    sSound::getInstance()->requestStream(pRequest, reqNo, conThisId, &::intersectVolume, &CALLBACK_STREAM);
+    return conThisId;
 }
 
-__attribute__((weak)) uintptr sSoundExt::requestStream(rSoundStreamRequest* pRequest, const u32 reqNo, const uintptr thisId, const MtVector3& position, sSound::CALLBACK_FUNC cb, void* arg) {
-    DDON_STUB("sSoundExt::requestStream")
-    return {};
+uintptr sSoundExt::requestStream(rSoundStreamRequest* pRequest, const u32 reqNo, const uintptr thisId, const MtVector3& position, sSound::CALLBACK_FUNC cb, void* arg) {
+    if (pRequest == nullptr) {
+        return thisId;
+    }
+    if (checkStreamVoice(pRequest, reqNo)) {
+        return thisId;
+    }
+    uintptr conThisId = convertThisID(pRequest, reqNo, thisId);
+    checkSubMixerSet(pRequest, reqNo);
+    sSound::requestStream(pRequest, reqNo, conThisId, position, &::intersectVolume, &CALLBACK_STREAM);
+    return conThisId;
 }
 
-__attribute__((weak)) uintptr sSoundExt::requestStream(rSoundStreamRequest* pRequest, const u32 reqNo, const uintptr thisId, const MtVector3& position, const MtQuaternion& quaternion, sSound::CALLBACK_FUNC cb, void* arg) {
-    DDON_STUB("sSoundExt::requestStream")
-    return {};
+uintptr sSoundExt::requestStream(rSoundStreamRequest* pRequest, const u32 reqNo, const uintptr thisId, const MtVector3& position, const MtQuaternion& quaternion, sSound::CALLBACK_FUNC cb, void* arg) {
+    if (pRequest == nullptr) {
+        return thisId;
+    }
+    if (checkStreamVoice(pRequest, reqNo)) {
+        return thisId;
+    }
+    uintptr conThisId = convertThisID(pRequest, reqNo, thisId);
+    checkSubMixerSet(pRequest, reqNo);
+    sSound::requestStream(pRequest, reqNo, conThisId, position, quaternion, &::intersectVolume, &CALLBACK_STREAM);
+    return conThisId;
 }
 
-__attribute__((weak)) uintptr sSoundExt::requestStream(rSoundStreamRequest* pRequest, const u32 reqNo, const uintptr thisId, const uCoord* pCoord, s32 jointNo, sSound::CALLBACK_FUNC cb, void* arg) {
-    DDON_STUB("sSoundExt::requestStream")
-    return {};
+uintptr sSoundExt::requestStream(rSoundStreamRequest* pRequest, const u32 reqNo, const uintptr thisId, const uCoord* pCoord, s32 jointNo, sSound::CALLBACK_FUNC cb, void* arg) {
+    if (pRequest == nullptr) {
+        return thisId;
+    }
+    if (checkStreamVoice(pRequest, reqNo)) {
+        return thisId;
+    }
+    uintptr conThisId = convertThisID(pRequest, reqNo, thisId);
+    checkSubMixerSet(pRequest, reqNo);
+    sSound::getInstance()->requestStream(pRequest, reqNo, conThisId, pCoord, jointNo, &::intersectVolume, &CALLBACK_STREAM);
+    return conThisId;
 }
 
 void sSoundExt::stopStream(rSoundStreamRequest* pRequest, const u32 reqNo, const uintptr thisId, sSoundExt::STREAM_SEARCH_KEY searchKey) {
@@ -414,9 +832,15 @@ void sSoundExt::stopAllStream() {
     this->sSound::stopStream(static_cast<rSoundStreamRequest*>(nullptr), 0xFFFFFFFFu, 0xFFFFFFFFFFFFFFFFul, false);
 }
 
-__attribute__((weak)) void sSoundExt::fadeInStream(rSoundStreamRequest* pRequest, const u32 reqNo, const uintptr thisId, u32 fadeSpd) {
-    DDON_STUB("sSoundExt::fadeInStream")
-    /* stub */
+void sSoundExt::fadeInStream(rSoundStreamRequest* pRequest, const u32 reqNo, const uintptr thisId, u32 fadeSpd) {
+    if (pRequest != nullptr) {
+        uintptr conThisId = convertThisID(pRequest, reqNo, thisId);
+        requestStream(pRequest, reqNo, conThisId, nullptr, nullptr);
+        rSoundStreamRequest::Element* pElement = pRequest->getElement(reqNo);
+        if (pElement != nullptr) {
+            setStreamFadeIn(pRequest, reqNo, conThisId, fadeSpd, pElement->mVol, pElement->mEffectSend, pElement->mLFESend, false, 1);
+        }
+    }
 }
 
 void sSoundExt::fadeOutStream(rSoundStreamRequest* pRequest, const u32 reqNo, const uintptr thisId, u32 fadeSpd, sSoundExt::STREAM_SEARCH_KEY searchKey) {
@@ -442,9 +866,35 @@ void sSoundExt::stopAllStreamToFade() {
     this->sSound::fadeOutStream(static_cast<rSoundStreamRequest*>(nullptr), 0xFFFFFFFFu, 0xFFFFFFFFFFFFFFFFul, 300u, false);
 }
 
-__attribute__((weak)) u32 sSoundExt::getPlayPos(rSoundStreamRequest* pr, const u32 reqNo, const uintptr thisId) {
-    DDON_STUB("sSoundExt::getPlayPos")
-    return {};
+u32 sSoundExt::getPlayPos(rSoundStreamRequest* pr, const u32 reqNo, const uintptr thisId) {
+    if (pr == nullptr) {
+        return 0;
+    }
+    
+    uintptr conThisId = convertThisID(pr, reqNo, thisId);
+    u32 currentPos = sSound::getInstance()->getStreamCurrentPlayPosition(pr, reqNo, conThisId);
+    u32 num = currentPos / 96000u;
+    currentPos = num * 96000u + 288000u;
+    
+    rSoundStreamRequest::Element* pElement;
+    pElement = pr->getElement(reqNo);
+    if (pElement != nullptr) {
+        const rSoundStreamRequest::SoundSource* pSource = pElement->mpSource;
+        if (pSource != nullptr) {
+            u32 loopStart = pSource->getLoopStart();
+            u32 loopEnd = pSource->getLoopEnd();
+    
+            if (currentPos > loopEnd) {
+                currentPos = currentPos + loopStart - loopEnd;
+            }
+    
+            if (currentPos > loopEnd - 48000u) {
+                currentPos = loopStart;
+            }
+        }
+    }
+    
+    return currentPos;
 }
 
 void sSoundExt::setPlayPos(rSoundStreamRequest* pr, const u32 reqNo, const uintptr thisId, u32 playPos) {
@@ -492,13 +942,24 @@ void sSoundExt::resumeStream(rSoundStreamRequest* pRequest, const u32 reqNo, con
     }
 }
 
-__attribute__((weak)) bool sSoundExt::checkStreamVoice(rSoundStreamRequest* pr, const u32 reqNo) {
-    DDON_STUB("sSoundExt::checkStreamVoice")
-    return {};
+bool sSoundExt::checkStreamVoice(rSoundStreamRequest* pr, const u32 reqNo) {
+    if (pr == nullptr || reqNo == 0xFFFFFFFF) {
+        return false;
+    }
+    u32 snum = getStreamVoiceNum();
+    for (u32 scnt = 0; scnt < snum; scnt++) {
+        StreamVoice* pv = const_cast<StreamVoice*>(getStreamVoice(scnt));
+        if (pv != nullptr && pv->isRequestKeyMatching(reinterpret_cast<uintptr>(pr), reqNo, 0xFFFFFFFFFFFFFFFF)) {
+            if (pv->mStatus == VOICE_STATUS_STOP || pv->mStatus == VOICE_STATUS_STOPPING) {
+                return false;
+            }
+            return pv->mFadeStatus != StreamVoice::FADE_STATUS_FADEOUT;
+        }
+    }
+    return false;
 }
 
 bool sSoundExt::isEventStreamReady() {
-    // Approximate from the ELF
     u32 snum = mStreamVoiceNum;
     bool b2_0;
     if (snum == 0) {
@@ -523,9 +984,20 @@ bool sSoundExt::isEventStreamReady() {
     return b2_0;
 }
 
-__attribute__((weak)) bool sSoundExt::isPrepareOK(rSoundStreamRequest* pr, u32 reqNo) {
-    DDON_STUB("sSoundExt::isPrepareOK")
-    return {};
+bool sSoundExt::isPrepareOK(rSoundStreamRequest* pr, u32 reqNo) {
+    if (pr == nullptr || reqNo == 0xffffffffu) {
+        return false;
+    }
+    u32 snum = getStreamVoiceNum();
+    for (u32 scnt = 0; scnt < snum; scnt++) {
+        sSound::StreamVoice* pv = const_cast<sSound::StreamVoice*>(getStreamVoice(scnt));
+        if (pv != nullptr && pv->isRequestKeyMatching(reinterpret_cast<uintptr>(pr), reqNo, 0xfffffffffffffffful)) {
+            if (pv->mStatus == VOICE_STATUS_PLAY || pv->mStatus == VOICE_STATUS_PAUSE) {
+                return true;
+            }
+        }
+    }
+    return false;
 }
 
 rSoundAttributeSe* sSoundExt::loadAttributeSeResource() {
@@ -534,14 +1006,79 @@ rSoundAttributeSe* sSoundExt::loadAttributeSeResource() {
     return static_cast<rSoundAttributeSe*>(t0->createRes(t1, rArchiveListArray::convSearchId("RES_ID_MT_ATR_ASER"), 1u, false));
 }
 
-__attribute__((weak)) u32 sSoundExt::getScrAttributeSeIdfromBase(u32 attr) {
-    DDON_STUB("sSoundExt::getScrAttributeSeIdfromBase")
-    return {};
+u32 sSoundExt::getScrAttributeSeIdfromBase(u32 attr) {
+    u32 resIndx = 0;
+    switch (attr) {
+    case 1 << 1:
+        resIndx = 1;
+        break;
+    case 1 << 18:
+        resIndx = 2;
+        break;
+    case 1 << 2:
+        resIndx = 3;
+        break;
+    case 1 << 3:
+        resIndx = 4;
+        break;
+    case 1 << 4:
+        resIndx = 5;
+        break;
+    case 1 << 5:
+        resIndx = 6;
+        break;
+    case 1 << 9:
+        resIndx = 7;
+        break;
+    case 1 << 10:
+        resIndx = 8;
+        break;
+    case 1 << 6:
+        resIndx = 9;
+        break;
+    case 1 << 7:
+        resIndx = 10;
+        break;
+    case 1 << 11:
+        resIndx = 11;
+        break;
+    case 1 << 12:
+        resIndx = 12;
+        break;
+    case 1 << 8:
+        resIndx = 13;
+        break;
+    case 1 << 13:
+        resIndx = 14;
+        break;
+    case 1 << 16:
+        resIndx = 15;
+        break;
+    case 1 << 14:
+        resIndx = 16;
+        break;
+    case 1 << 15:
+        resIndx = 17;
+        break;
+    case 1 << 17:
+        resIndx = 18;
+        break;
+    case 1 << 19:
+        resIndx = 19;
+        break;
+    case 1 << 20:
+        resIndx = 20;
+        break;
+    default:
+        break;
+    }
+    return resIndx;
 }
 
-__attribute__((weak)) u32 sSoundExt::getSoundAttSeIndex(sCollision::TriangleInfo* pTriangle) {
-    DDON_STUB("sSoundExt::getSoundAttSeIndex")
-    return {};
+u32 sSoundExt::getSoundAttSeIndex(sCollision::TriangleInfo* pTriangle) {
+    u32 attr = pTriangle->getUserAttribute(0);
+    u32 attributeIndex = getScrAttributeSeIdfromBase(attr);
+    return attributeIndex;
 }
 
 rSoundHitInfo::cSoundHitInfo* sSoundExt::getHitSeTableResource(u32 wepCategory, u32 attackType, u32 attackLevel, u32 attackReaction, u32 emCategory, bool isThrust) {
@@ -569,18 +1106,57 @@ rSoundRequest* sSoundExt::getHitSeSrqResource(u32 Surface) {
     }
 }
 
-__attribute__((weak)) void sSoundExt::loadHitSeSrqResource() {
-    DDON_STUB("sSoundExt::loadHitSeSrqResource")
-    /* stub */
+void sSoundExt::loadHitSeSrqResource() {
+    for (u32 i = 0; i < 12; i++) {
+        for (u32 j = 0; j < 14; j++) {
+            if (SoundHitSrqrTable[j].value == i) {
+                rSoundRequest* pSrq = static_cast<rSoundRequest*>(sArchiveManager::getInstance()->createRes(rArchiveListArray::convTagId("sound_battle_common"), rArchiveListArray::convSearchId(SoundHitSrqrTable[j].name), 1, false));
+                if (pSrq != nullptr) {
+                    mprHitSeRequest[i] = pSrq;
+                    break;
+                }
+            }
+        }
+    }
+    rSoundRequest* pSrq = static_cast<rSoundRequest*>(sArchiveManager::getInstance()->createRes(rArchiveListArray::convTagId("sound_battle_common"), rArchiveListArray::convSearchId("RES_ID_HIT_ETC01_SRQR"), 1, false));
+    if (pSrq != nullptr) {
+        mprHitSePlAddRequest = pSrq;
+    }
 }
 
-__attribute__((weak)) void sSoundExt::loadHitSeTableResource() {
-    DDON_STUB("sSoundExt::loadHitSeTableResource")
-    /* stub */
+void sSoundExt::loadHitSeTableResource() {
+    // workaround
+    static const MT_ENUM SoundEmHitInfoTable[3] = {
+        {"RES_ID_EM_HIT_SMALL_SHI", 0},
+        {"RES_ID_EM_HIT_MID_SHI", 1},
+        {"RES_ID_EM_HIT_LARGE_SHI", 2},
+    };
+    for (u32 i = 0; i < 15; i++) {
+        for (u32 j = 0; j < 15; j++) {
+            if (i == SoundHitInfoTable[j].value) {
+                if (SoundHitInfoTable[j].name[0] != '\0') {
+                    rSoundHitInfo* pData = static_cast<rSoundHitInfo*>(sArchiveManager::getInstance()->createRes(rArchiveListArray::convTagId("sound_battle_common"), rArchiveListArray::convSearchId(SoundHitInfoTable[j].name), 1, false));
+                    if (pData != nullptr) {
+                        mprHitInfoResource[i] = pData;
+                        break;
+                    }
+                }
+            }
+        }
+    }
+    for (u32 i = 0; i < 3; i++) {
+        for (u32 j = 0; j < 3; j++) {
+            if (i == SoundEmHitInfoTable[j].value) {
+                rSoundHitInfo* pData = static_cast<rSoundHitInfo*>(sArchiveManager::getInstance()->createRes(rArchiveListArray::convTagId("sound_battle_common"), rArchiveListArray::convSearchId(SoundEmHitInfoTable[j].name), 1, false));
+                if (pData != nullptr) {
+                    mprHitInfoEmResource[i] = pData;
+                }
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void sSoundExt::releaseHitSeSrqResource() {
-    // Approximate from the ELF
+void sSoundExt::releaseHitSeSrqResource() {
     if (mprHitSeRequest[0] != nullptr) {
         mprHitSeRequest[0]->cResource::release();
         mprHitSeRequest[0] = nullptr;
@@ -643,7 +1219,7 @@ rSoundRequest* sSoundExt::getArmorSeSrqResource(u32 SeType) {
     }
 }
 
-__attribute__((weak)) void sSoundExt::releaseArmorSeSrqResource() {
+void sSoundExt::releaseArmorSeSrqResource() {
     if (mprArmorSeRequest[0] != nullptr) {
         mprArmorSeRequest[0]->cResource::release();
         mprArmorSeRequest[0] = nullptr;
@@ -678,9 +1254,21 @@ __attribute__((weak)) void sSoundExt::releaseArmorSeSrqResource() {
     }
 }
 
-__attribute__((weak)) void sSoundExt::requestEnchantSe(u32 enchantType, nWeapon::WEAPON_CATEGORY wepCategory, uDDOModel* pOwner, bool isStop, u32 lrType) {
-    DDON_STUB("sSoundExt::requestEnchantSe")
-    /* stub */
+void sSoundExt::requestEnchantSe(u32 enchantType, nWeapon::WEAPON_CATEGORY wepCategory, uDDOModel* pOwner, bool isStop, u32 lrType) {
+    rSoundRequest* pRequest = getEnchantResource();
+    u32 reqNo = 0xffffffff;
+    if (!isStop) {
+        reqNo = getEnchantSeReqNo(enchantType, wepCategory, lrType);
+    } else if (enchantType != 1) {
+        if (lrType == 0) {
+            reqNo = 10;
+        } else {
+            reqNo = 0;
+        }
+    }
+    if (reqNo != 0xffffffff) {
+        static_cast<sSoundExt*>(sSound::getInstance())->requestSe(pRequest, reqNo, reinterpret_cast<uintptr>(pOwner), pOwner, -1, 0, nullptr, nullptr);
+    }
 }
 
 void sSoundExt::loadGameCommon() {
@@ -731,13 +1319,32 @@ void sSoundExt::loadGameCommon() {
     }
 }
 
-__attribute__((weak)) void sSoundExt::loadBgmResource(bool isLobby, bool isSplit, rSoundAreaInfo* pInfo) {
-    DDON_STUB("sSoundExt::loadBgmResource")
-    /* stub */
+void sSoundExt::loadBgmResource(bool isLobby, bool isSplit, rSoundAreaInfo* pInfo) {
+    sArchiveManager* t0 = sArchiveManager::getInstance();
+    if (isLobby) {
+        ARC_TAGID t1 = rArchiveListArray::convTagId("bgm_lobby");
+        mprStageBgmRequest = static_cast<rSoundStreamRequest*>(t0->createRes(t1, rArchiveListArray::convSearchId("RES_ID_BGM_LOBBY_STQR"), 1u, false));
+        mprBattleBgmRequest = nullptr;
+    } else {
+        ARC_TAGID t2 = rArchiveListArray::convTagId("bgm_battle");
+        mprBattleBgmRequest = static_cast<rSoundStreamRequest*>(t0->createRes(t2, rArchiveListArray::convSearchId("RES_ID_BGM_BATTLE_STQR"), 1u, false));
+        if (pInfo != nullptr) {
+            if (!isSplit) {
+                rSoundStreamRequest* t3 = pInfo->mpBgmSTQRes.mpPtr;
+                if (t3 != nullptr) {
+                    mprStageBgmRequest = t3;
+                    t3->addRef();
+                } else {
+                    sArchiveManager* t4 = sArchiveManager::getInstance();
+                    ARC_TAGID t5 = rArchiveListArray::convTagId("bgm_field01");
+                    mprStageBgmRequest = static_cast<rSoundStreamRequest*>(t4->createRes(t5, rArchiveListArray::convSearchId("RES_ID_BGM_FIELD01_STQR"), 1u, false));
+                }
+            }
+        }
+    }
 }
 
 void sSoundExt::loadBattleCommon() {
-    // Approximate from the ELF
     loadHitSeSrqResource();
     loadHitSeTableResource();
     sArchiveManager* t0 = sArchiveManager::getInstance();
@@ -825,7 +1432,6 @@ void sSoundExt::releaseBgmResource() {
 }
 
 void sSoundExt::releaseBattleCommon() {
-    // Approximate from the ELF
     releaseHitSeSrqResource();
     for (unsigned int i0_3 = 0; i0_3 != 15; i0_3 = i0_3 + 1u) {
         if (mprHitInfoResource[i0_3] != nullptr) {
@@ -868,9 +1474,76 @@ rSoundStreamRequest* sSoundExt::getFsmEvBgmResource() {
     return mprFsmEvBgmRequest;
 }
 
-__attribute__((weak)) rSoundAreaInfo* sSoundExt::getSoundAreaInfo(const MtVector3& targetPos) {
-    DDON_STUB("sSoundExt::getSoundAreaInfo")
-    return nullptr;
+rSoundAreaInfo* sSoundExt::getSoundAreaInfo(const MtVector3& targetPos) {
+    if (!static_cast<aStage*>(sArea::getInstance()->mpArea[2])->isLestaniaStage()) {
+        if (static_cast<aStage*>(sArea::getInstance()->mpArea[2])->isCustomStage()) {
+            if (static_cast<aStage*>(sArea::getInstance()->mpArea[2])->isLestaniaStage()) {
+                uStageJointCtrl* pStageJointCtrl = static_cast<aStage*>(sArea::getInstance()->mpArea[2])->getStageJointCtrl();
+                if (pStageJointCtrl != nullptr) {
+                    cSplitBgm* t0 = pStageJointCtrl->getSplitBgmInfo(targetPos);
+                    if (t0 != nullptr) {
+                        return t0->getAreaResource();
+                    } else {
+                        return nullptr;
+                    }
+                } else {
+                    return nullptr;
+                }
+            } else {
+                if (static_cast<aStage*>(sArea::getInstance()->mpArea[2])->isCustomStage()) {
+                    uStagePartsCtrl* pStageCustomCtrl = static_cast<aStage*>(sArea::getInstance()->mpArea[2])->getStagePartsCtrl();
+                    if (pStageCustomCtrl != nullptr) {
+                        cSplitBgm* t1 = pStageCustomCtrl->getSplitBgmInfo(targetPos);
+                        if (t1 != nullptr) {
+                            return t1->getAreaResource();
+                        } else {
+                            return nullptr;
+                        }
+                    } else {
+                        return nullptr;
+                    }
+                } else {
+                    return nullptr;
+                }
+            }
+        } else {
+            if (static_cast<aStage*>(sArea::getInstance()->mpArea[2])->getStageInfo() != nullptr) {
+                return static_cast<aStage*>(sArea::getInstance()->mpArea[2])->getStageInfo()->mprSoundInfo.mpPtr;
+            } else {
+                return nullptr;
+            }
+        }
+    } else {
+        if (static_cast<aStage*>(sArea::getInstance()->mpArea[2])->isLestaniaStage()) {
+            uStageJointCtrl* pStageJointCtrl = static_cast<aStage*>(sArea::getInstance()->mpArea[2])->getStageJointCtrl();
+            if (pStageJointCtrl != nullptr) {
+                cSplitBgm* t0 = pStageJointCtrl->getSplitBgmInfo(targetPos);
+                if (t0 != nullptr) {
+                    return t0->getAreaResource();
+                } else {
+                    return nullptr;
+                }
+            } else {
+                return nullptr;
+            }
+        } else {
+            if (static_cast<aStage*>(sArea::getInstance()->mpArea[2])->isCustomStage()) {
+                uStagePartsCtrl* pStageCustomCtrl = static_cast<aStage*>(sArea::getInstance()->mpArea[2])->getStagePartsCtrl();
+                if (pStageCustomCtrl != nullptr) {
+                    cSplitBgm* t1 = pStageCustomCtrl->getSplitBgmInfo(targetPos);
+                    if (t1 != nullptr) {
+                        return t1->getAreaResource();
+                    } else {
+                        return nullptr;
+                    }
+                } else {
+                    return nullptr;
+                }
+            } else {
+                return nullptr;
+            }
+        }
+    }
 }
 
 rSoundAreaInfo* sSoundExt::getSoundAreaInfo(s8 areaNo) {
@@ -899,15 +1572,32 @@ rSoundAreaInfo* sSoundExt::getSoundAreaInfo(s8 areaNo) {
     return reinterpret_cast<rSoundAreaInfo*>(v3_0);
 }
 
-__attribute__((weak)) rSoundAreaInfo* sSoundExt::getSAR(const MtVector3& targetPos) {
-    DDON_STUB("sSoundExt::getSAR")
-    return nullptr;
+rSoundAreaInfo* sSoundExt::getSAR(const MtVector3& targetPos) {
+    if (static_cast<aStage*>(sArea::getInstance()->mpArea[2])->isLestaniaStage()) {
+        uStageJointCtrl* pStageJointCtrl = static_cast<aStage*>(sArea::getInstance()->mpArea[2])->getStageJointCtrl();
+        if (pStageJointCtrl != nullptr) {
+            cSplitBgm* pSplitBgm = pStageJointCtrl->getSplitBgmInfo(targetPos);
+            if (pSplitBgm != nullptr) {
+                rSoundAreaInfo* pAreaInfo = pSplitBgm->getAreaResource();
+                return pAreaInfo;
+            } else {
+                return nullptr;
+            }
+        } else {
+            return nullptr;
+        }
+    } else {
+        if (static_cast<aStage*>(sArea::getInstance()->mpArea[2])->getStageInfo() != nullptr) {
+            return static_cast<aStage*>(sArea::getInstance()->mpArea[2])->getStageInfo()->mprSoundInfo.mpPtr;
+        } else {
+            return nullptr;
+        }
+    }
 }
 
 rSoundAreaInfo* sSoundExt::getSoundAreaInfoToInn() {
-    // Approximate from the ELF
-    if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(sArea::getInstance()) + 28728)) + 184)) != 0) {
-        return reinterpret_cast<rSoundAreaInfo*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(sArea::getInstance()) + 28728)) + 184)) + 328));
+    if (static_cast<aStage*>(sArea::getInstance()->mpArea[2])->getStageInfo() != nullptr) {
+        return static_cast<aStage*>(sArea::getInstance()->mpArea[2])->getStageInfo()->mprSoundInfo.mpPtr;
     } else {
         return nullptr;
     }
@@ -942,7 +1632,6 @@ rSoundRequest* sSoundExt::getSndWepResource(u32 itemId, u32 sex) {
 }
 
 cSndPitchLimitData* sSoundExt::getSndPitchLimit(rSndPitchLimit* pRes, u32 voiceType, u32 sex) {
-    // Approximate from the ELF
     cSndPitchLimitData* v2_0;
     if (pRes == nullptr) {
         v2_0 = nullptr;
@@ -973,13 +1662,1206 @@ cSndPitchLimitData* sSoundExt::getSndPitchLimit(rSndPitchLimit* pRes, u32 voiceT
     return v2_0;
 }
 
-__attribute__((weak)) void sSoundExt::loadCommonData() {
-    DDON_STUB("sSoundExt::loadCommonData")
-    /* stub */
+void sSoundExt::loadCommonData() {
+    sArchiveManager* t0 = sArchiveManager::getInstance();
+    ARC_TAGID t1 = rArchiveListArray::convTagId("sound_common");
+    rSoundCurveSet* pSoundCurve = static_cast<rSoundCurveSet*>(t0->createRes(t1, rArchiveListArray::convSearchId("RES_ID_SND_INT_CV_SET_SCSR"), 1u, false));
+    if (pSoundCurve == nullptr) {
+        sArchiveManager* t2 = sArchiveManager::getInstance();
+        ARC_TAGID t3 = rArchiveListArray::convTagId("sound_common");
+        rSoundDirectionalSet* pSoundDirSet = static_cast<rSoundDirectionalSet*>(t2->createRes(t3, rArchiveListArray::convSearchId("RES_ID_SND_INT_DI_SET_SDSR"), 1u, false));
+        if (pSoundDirSet == nullptr) {
+            sArchiveManager* t4 = sArchiveManager::getInstance();
+            ARC_TAGID t5 = rArchiveListArray::convTagId("sound_common");
+            cResource* t6 = t4->createRes(t5, rArchiveListArray::convSearchId("RES_ID_SND_REVERB_LIST_REVR"), 1u, false);
+            if (t6 == nullptr) {
+                sArchiveManager* t7 = sArchiveManager::getInstance();
+                ARC_TAGID t8 = rArchiveListArray::convTagId("sound_common");
+                rSoundEQ* pSoundEQ = static_cast<rSoundEQ*>(t7->createRes(t8, rArchiveListArray::convSearchId("RES_ID_SND_INT_EQ_LIST_EQUR"), 1u, false));
+                if (pSoundEQ == nullptr) {
+                    setSubMixerResource();
+                    sArchiveManager* t9 = sArchiveManager::getInstance();
+                    ARC_TAGID t10 = rArchiveListArray::convTagId("sound_common");
+                    rSoundSubMixerSet* pSubMixerSet = static_cast<rSoundSubMixerSet*>(t9->createRes(t10, rArchiveListArray::convSearchId("RES_ID_SND_SUBMIXER_SET_SMS"), 1u, false));
+                    if (pSubMixerSet == nullptr) {
+                        sArchiveManager* t11 = sArchiveManager::getInstance();
+                        ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                        cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                        if (t13 != nullptr) {
+                            mprOptionData = static_cast<rSoundOptData*>(t13);
+                            t13->addRef();
+                            t13->release();
+                        }
+                    } else {
+                        if (mprSoundSubMixerSet == nullptr) {
+                            mprSoundSubMixerSet = pSubMixerSet;
+                            pSubMixerSet->addRef();
+                            pSubMixerSet->release();
+                            sArchiveManager* t11 = sArchiveManager::getInstance();
+                            ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                            cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                            if (t13 != nullptr) {
+                                mprOptionData = static_cast<rSoundOptData*>(t13);
+                                t13->addRef();
+                                t13->release();
+                            }
+                        } else {
+                            pSubMixerSet->release();
+                            sArchiveManager* t11 = sArchiveManager::getInstance();
+                            ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                            cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                            if (t13 != nullptr) {
+                                mprOptionData = static_cast<rSoundOptData*>(t13);
+                                t13->addRef();
+                                t13->release();
+                            }
+                        }
+                    }
+                } else {
+                    sSound::getInstance()->setEQ(pSoundEQ);
+                    pSoundEQ->release();
+                    sSound::getInstance()->setEQId(0u, 0u);
+                    sSound::getInstance()->setEQId(1u, 0u);
+                    sSound::getInstance()->setEQId(2u, 0u);
+                    sSound::getInstance()->setEQId(3u, 0u);
+                    sSound::getInstance()->setEQId(4u, 0u);
+                    sSound::getInstance()->setEQId(5u, 0u);
+                    sSound::getInstance()->setEQId(6u, 0u);
+                    sSound::getInstance()->setEQId(7u, 0u);
+                    sSound::getInstance()->setEQId(8u, 0u);
+                    setSubMixerResource();
+                    sArchiveManager* t9 = sArchiveManager::getInstance();
+                    ARC_TAGID t10 = rArchiveListArray::convTagId("sound_common");
+                    rSoundSubMixerSet* pSubMixerSet = static_cast<rSoundSubMixerSet*>(t9->createRes(t10, rArchiveListArray::convSearchId("RES_ID_SND_SUBMIXER_SET_SMS"), 1u, false));
+                    if (pSubMixerSet == nullptr) {
+                        sArchiveManager* t11 = sArchiveManager::getInstance();
+                        ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                        cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                        if (t13 != nullptr) {
+                            mprOptionData = static_cast<rSoundOptData*>(t13);
+                            t13->addRef();
+                            t13->release();
+                        }
+                    } else {
+                        if (mprSoundSubMixerSet == nullptr) {
+                            mprSoundSubMixerSet = pSubMixerSet;
+                            pSubMixerSet->addRef();
+                            pSubMixerSet->release();
+                            sArchiveManager* t11 = sArchiveManager::getInstance();
+                            ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                            cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                            if (t13 != nullptr) {
+                                mprOptionData = static_cast<rSoundOptData*>(t13);
+                                t13->addRef();
+                                t13->release();
+                            }
+                        } else {
+                            pSubMixerSet->release();
+                            sArchiveManager* t11 = sArchiveManager::getInstance();
+                            ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                            cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                            if (t13 != nullptr) {
+                                mprOptionData = static_cast<rSoundOptData*>(t13);
+                                t13->addRef();
+                                t13->release();
+                            }
+                        }
+                    }
+                }
+            } else {
+                rSoundReverb::cSoundReverbData* pReverbData = static_cast<rSoundReverb*>(t6)->getReverbData(0);
+                if (pReverbData == nullptr) {
+                    t6->release();
+                    sArchiveManager* t7 = sArchiveManager::getInstance();
+                    ARC_TAGID t8 = rArchiveListArray::convTagId("sound_common");
+                    rSoundEQ* pSoundEQ = static_cast<rSoundEQ*>(t7->createRes(t8, rArchiveListArray::convSearchId("RES_ID_SND_INT_EQ_LIST_EQUR"), 1u, false));
+                    if (pSoundEQ == nullptr) {
+                        setSubMixerResource();
+                        sArchiveManager* t9 = sArchiveManager::getInstance();
+                        ARC_TAGID t10 = rArchiveListArray::convTagId("sound_common");
+                        rSoundSubMixerSet* pSubMixerSet = static_cast<rSoundSubMixerSet*>(t9->createRes(t10, rArchiveListArray::convSearchId("RES_ID_SND_SUBMIXER_SET_SMS"), 1u, false));
+                        if (pSubMixerSet == nullptr) {
+                            sArchiveManager* t11 = sArchiveManager::getInstance();
+                            ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                            cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                            if (t13 != nullptr) {
+                                mprOptionData = static_cast<rSoundOptData*>(t13);
+                                t13->addRef();
+                                t13->release();
+                            }
+                        } else {
+                            if (mprSoundSubMixerSet == nullptr) {
+                                mprSoundSubMixerSet = pSubMixerSet;
+                                pSubMixerSet->addRef();
+                                pSubMixerSet->release();
+                                sArchiveManager* t11 = sArchiveManager::getInstance();
+                                ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                                cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                                if (t13 != nullptr) {
+                                    mprOptionData = static_cast<rSoundOptData*>(t13);
+                                    t13->addRef();
+                                    t13->release();
+                                }
+                            } else {
+                                pSubMixerSet->release();
+                                sArchiveManager* t11 = sArchiveManager::getInstance();
+                                ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                                cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                                if (t13 != nullptr) {
+                                    mprOptionData = static_cast<rSoundOptData*>(t13);
+                                    t13->addRef();
+                                    t13->release();
+                                }
+                            }
+                        }
+                    } else {
+                        sSound::getInstance()->setEQ(pSoundEQ);
+                        pSoundEQ->release();
+                        sSound::getInstance()->setEQId(0u, 0u);
+                        sSound::getInstance()->setEQId(1u, 0u);
+                        sSound::getInstance()->setEQId(2u, 0u);
+                        sSound::getInstance()->setEQId(3u, 0u);
+                        sSound::getInstance()->setEQId(4u, 0u);
+                        sSound::getInstance()->setEQId(5u, 0u);
+                        sSound::getInstance()->setEQId(6u, 0u);
+                        sSound::getInstance()->setEQId(7u, 0u);
+                        sSound::getInstance()->setEQId(8u, 0u);
+                        setSubMixerResource();
+                        sArchiveManager* t9 = sArchiveManager::getInstance();
+                        ARC_TAGID t10 = rArchiveListArray::convTagId("sound_common");
+                        rSoundSubMixerSet* pSubMixerSet = static_cast<rSoundSubMixerSet*>(t9->createRes(t10, rArchiveListArray::convSearchId("RES_ID_SND_SUBMIXER_SET_SMS"), 1u, false));
+                        if (pSubMixerSet == nullptr) {
+                            sArchiveManager* t11 = sArchiveManager::getInstance();
+                            ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                            cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                            if (t13 != nullptr) {
+                                mprOptionData = static_cast<rSoundOptData*>(t13);
+                                t13->addRef();
+                                t13->release();
+                            }
+                        } else {
+                            if (mprSoundSubMixerSet == nullptr) {
+                                mprSoundSubMixerSet = pSubMixerSet;
+                                pSubMixerSet->addRef();
+                                pSubMixerSet->release();
+                                sArchiveManager* t11 = sArchiveManager::getInstance();
+                                ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                                cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                                if (t13 != nullptr) {
+                                    mprOptionData = static_cast<rSoundOptData*>(t13);
+                                    t13->addRef();
+                                    t13->release();
+                                }
+                            } else {
+                                pSubMixerSet->release();
+                                sArchiveManager* t11 = sArchiveManager::getInstance();
+                                ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                                cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                                if (t13 != nullptr) {
+                                    mprOptionData = static_cast<rSoundOptData*>(t13);
+                                    t13->addRef();
+                                    t13->release();
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    sSound::getInstance()->setReverb(static_cast<rSoundReverb*>(t6));
+                    sSound::getInstance()->setReverbId(0u, pReverbData->getReverbId(), 0u);
+                    t6->release();
+                    sArchiveManager* t7 = sArchiveManager::getInstance();
+                    ARC_TAGID t8 = rArchiveListArray::convTagId("sound_common");
+                    rSoundEQ* pSoundEQ = static_cast<rSoundEQ*>(t7->createRes(t8, rArchiveListArray::convSearchId("RES_ID_SND_INT_EQ_LIST_EQUR"), 1u, false));
+                    if (pSoundEQ == nullptr) {
+                        setSubMixerResource();
+                        sArchiveManager* t9 = sArchiveManager::getInstance();
+                        ARC_TAGID t10 = rArchiveListArray::convTagId("sound_common");
+                        rSoundSubMixerSet* pSubMixerSet = static_cast<rSoundSubMixerSet*>(t9->createRes(t10, rArchiveListArray::convSearchId("RES_ID_SND_SUBMIXER_SET_SMS"), 1u, false));
+                        if (pSubMixerSet == nullptr) {
+                            sArchiveManager* t11 = sArchiveManager::getInstance();
+                            ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                            cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                            if (t13 != nullptr) {
+                                mprOptionData = static_cast<rSoundOptData*>(t13);
+                                t13->addRef();
+                                t13->release();
+                            }
+                        } else {
+                            if (mprSoundSubMixerSet == nullptr) {
+                                mprSoundSubMixerSet = pSubMixerSet;
+                                pSubMixerSet->addRef();
+                                pSubMixerSet->release();
+                                sArchiveManager* t11 = sArchiveManager::getInstance();
+                                ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                                cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                                if (t13 != nullptr) {
+                                    mprOptionData = static_cast<rSoundOptData*>(t13);
+                                    t13->addRef();
+                                    t13->release();
+                                }
+                            } else {
+                                pSubMixerSet->release();
+                                sArchiveManager* t11 = sArchiveManager::getInstance();
+                                ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                                cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                                if (t13 != nullptr) {
+                                    mprOptionData = static_cast<rSoundOptData*>(t13);
+                                    t13->addRef();
+                                    t13->release();
+                                }
+                            }
+                        }
+                    } else {
+                        sSound::getInstance()->setEQ(pSoundEQ);
+                        pSoundEQ->release();
+                        sSound::getInstance()->setEQId(0u, 0u);
+                        sSound::getInstance()->setEQId(1u, 0u);
+                        sSound::getInstance()->setEQId(2u, 0u);
+                        sSound::getInstance()->setEQId(3u, 0u);
+                        sSound::getInstance()->setEQId(4u, 0u);
+                        sSound::getInstance()->setEQId(5u, 0u);
+                        sSound::getInstance()->setEQId(6u, 0u);
+                        sSound::getInstance()->setEQId(7u, 0u);
+                        sSound::getInstance()->setEQId(8u, 0u);
+                        setSubMixerResource();
+                        sArchiveManager* t9 = sArchiveManager::getInstance();
+                        ARC_TAGID t10 = rArchiveListArray::convTagId("sound_common");
+                        rSoundSubMixerSet* pSubMixerSet = static_cast<rSoundSubMixerSet*>(t9->createRes(t10, rArchiveListArray::convSearchId("RES_ID_SND_SUBMIXER_SET_SMS"), 1u, false));
+                        if (pSubMixerSet == nullptr) {
+                            sArchiveManager* t11 = sArchiveManager::getInstance();
+                            ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                            cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                            if (t13 != nullptr) {
+                                mprOptionData = static_cast<rSoundOptData*>(t13);
+                                t13->addRef();
+                                t13->release();
+                            }
+                        } else {
+                            if (mprSoundSubMixerSet == nullptr) {
+                                mprSoundSubMixerSet = pSubMixerSet;
+                                pSubMixerSet->addRef();
+                                pSubMixerSet->release();
+                                sArchiveManager* t11 = sArchiveManager::getInstance();
+                                ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                                cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                                if (t13 != nullptr) {
+                                    mprOptionData = static_cast<rSoundOptData*>(t13);
+                                    t13->addRef();
+                                    t13->release();
+                                }
+                            } else {
+                                pSubMixerSet->release();
+                                sArchiveManager* t11 = sArchiveManager::getInstance();
+                                ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                                cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                                if (t13 != nullptr) {
+                                    mprOptionData = static_cast<rSoundOptData*>(t13);
+                                    t13->addRef();
+                                    t13->release();
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        } else {
+            sSound::getInstance()->setSoundDirectionalSet(pSoundDirSet);
+            pSoundDirSet->release();
+            sArchiveManager* t4 = sArchiveManager::getInstance();
+            ARC_TAGID t5 = rArchiveListArray::convTagId("sound_common");
+            cResource* t6 = t4->createRes(t5, rArchiveListArray::convSearchId("RES_ID_SND_REVERB_LIST_REVR"), 1u, false);
+            if (t6 == nullptr) {
+                sArchiveManager* t7 = sArchiveManager::getInstance();
+                ARC_TAGID t8 = rArchiveListArray::convTagId("sound_common");
+                rSoundEQ* pSoundEQ = static_cast<rSoundEQ*>(t7->createRes(t8, rArchiveListArray::convSearchId("RES_ID_SND_INT_EQ_LIST_EQUR"), 1u, false));
+                if (pSoundEQ == nullptr) {
+                    setSubMixerResource();
+                    sArchiveManager* t9 = sArchiveManager::getInstance();
+                    ARC_TAGID t10 = rArchiveListArray::convTagId("sound_common");
+                    rSoundSubMixerSet* pSubMixerSet = static_cast<rSoundSubMixerSet*>(t9->createRes(t10, rArchiveListArray::convSearchId("RES_ID_SND_SUBMIXER_SET_SMS"), 1u, false));
+                    if (pSubMixerSet == nullptr) {
+                        sArchiveManager* t11 = sArchiveManager::getInstance();
+                        ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                        cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                        if (t13 != nullptr) {
+                            mprOptionData = static_cast<rSoundOptData*>(t13);
+                            t13->addRef();
+                            t13->release();
+                        }
+                    } else {
+                        if (mprSoundSubMixerSet == nullptr) {
+                            mprSoundSubMixerSet = pSubMixerSet;
+                            pSubMixerSet->addRef();
+                            pSubMixerSet->release();
+                            sArchiveManager* t11 = sArchiveManager::getInstance();
+                            ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                            cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                            if (t13 != nullptr) {
+                                mprOptionData = static_cast<rSoundOptData*>(t13);
+                                t13->addRef();
+                                t13->release();
+                            }
+                        } else {
+                            pSubMixerSet->release();
+                            sArchiveManager* t11 = sArchiveManager::getInstance();
+                            ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                            cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                            if (t13 != nullptr) {
+                                mprOptionData = static_cast<rSoundOptData*>(t13);
+                                t13->addRef();
+                                t13->release();
+                            }
+                        }
+                    }
+                } else {
+                    sSound::getInstance()->setEQ(pSoundEQ);
+                    pSoundEQ->release();
+                    sSound::getInstance()->setEQId(0u, 0u);
+                    sSound::getInstance()->setEQId(1u, 0u);
+                    sSound::getInstance()->setEQId(2u, 0u);
+                    sSound::getInstance()->setEQId(3u, 0u);
+                    sSound::getInstance()->setEQId(4u, 0u);
+                    sSound::getInstance()->setEQId(5u, 0u);
+                    sSound::getInstance()->setEQId(6u, 0u);
+                    sSound::getInstance()->setEQId(7u, 0u);
+                    sSound::getInstance()->setEQId(8u, 0u);
+                    setSubMixerResource();
+                    sArchiveManager* t9 = sArchiveManager::getInstance();
+                    ARC_TAGID t10 = rArchiveListArray::convTagId("sound_common");
+                    rSoundSubMixerSet* pSubMixerSet = static_cast<rSoundSubMixerSet*>(t9->createRes(t10, rArchiveListArray::convSearchId("RES_ID_SND_SUBMIXER_SET_SMS"), 1u, false));
+                    if (pSubMixerSet == nullptr) {
+                        sArchiveManager* t11 = sArchiveManager::getInstance();
+                        ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                        cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                        if (t13 != nullptr) {
+                            mprOptionData = static_cast<rSoundOptData*>(t13);
+                            t13->addRef();
+                            t13->release();
+                        }
+                    } else {
+                        if (mprSoundSubMixerSet == nullptr) {
+                            mprSoundSubMixerSet = pSubMixerSet;
+                            pSubMixerSet->addRef();
+                            pSubMixerSet->release();
+                            sArchiveManager* t11 = sArchiveManager::getInstance();
+                            ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                            cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                            if (t13 != nullptr) {
+                                mprOptionData = static_cast<rSoundOptData*>(t13);
+                                t13->addRef();
+                                t13->release();
+                            }
+                        } else {
+                            pSubMixerSet->release();
+                            sArchiveManager* t11 = sArchiveManager::getInstance();
+                            ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                            cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                            if (t13 != nullptr) {
+                                mprOptionData = static_cast<rSoundOptData*>(t13);
+                                t13->addRef();
+                                t13->release();
+                            }
+                        }
+                    }
+                }
+            } else {
+                rSoundReverb::cSoundReverbData* pReverbData = static_cast<rSoundReverb*>(t6)->getReverbData(0);
+                if (pReverbData == nullptr) {
+                    t6->release();
+                    sArchiveManager* t7 = sArchiveManager::getInstance();
+                    ARC_TAGID t8 = rArchiveListArray::convTagId("sound_common");
+                    rSoundEQ* pSoundEQ = static_cast<rSoundEQ*>(t7->createRes(t8, rArchiveListArray::convSearchId("RES_ID_SND_INT_EQ_LIST_EQUR"), 1u, false));
+                    if (pSoundEQ == nullptr) {
+                        setSubMixerResource();
+                        sArchiveManager* t9 = sArchiveManager::getInstance();
+                        ARC_TAGID t10 = rArchiveListArray::convTagId("sound_common");
+                        rSoundSubMixerSet* pSubMixerSet = static_cast<rSoundSubMixerSet*>(t9->createRes(t10, rArchiveListArray::convSearchId("RES_ID_SND_SUBMIXER_SET_SMS"), 1u, false));
+                        if (pSubMixerSet == nullptr) {
+                            sArchiveManager* t11 = sArchiveManager::getInstance();
+                            ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                            cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                            if (t13 != nullptr) {
+                                mprOptionData = static_cast<rSoundOptData*>(t13);
+                                t13->addRef();
+                                t13->release();
+                            }
+                        } else {
+                            if (mprSoundSubMixerSet == nullptr) {
+                                mprSoundSubMixerSet = pSubMixerSet;
+                                pSubMixerSet->addRef();
+                                pSubMixerSet->release();
+                                sArchiveManager* t11 = sArchiveManager::getInstance();
+                                ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                                cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                                if (t13 != nullptr) {
+                                    mprOptionData = static_cast<rSoundOptData*>(t13);
+                                    t13->addRef();
+                                    t13->release();
+                                }
+                            } else {
+                                pSubMixerSet->release();
+                                sArchiveManager* t11 = sArchiveManager::getInstance();
+                                ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                                cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                                if (t13 != nullptr) {
+                                    mprOptionData = static_cast<rSoundOptData*>(t13);
+                                    t13->addRef();
+                                    t13->release();
+                                }
+                            }
+                        }
+                    } else {
+                        sSound::getInstance()->setEQ(pSoundEQ);
+                        pSoundEQ->release();
+                        sSound::getInstance()->setEQId(0u, 0u);
+                        sSound::getInstance()->setEQId(1u, 0u);
+                        sSound::getInstance()->setEQId(2u, 0u);
+                        sSound::getInstance()->setEQId(3u, 0u);
+                        sSound::getInstance()->setEQId(4u, 0u);
+                        sSound::getInstance()->setEQId(5u, 0u);
+                        sSound::getInstance()->setEQId(6u, 0u);
+                        sSound::getInstance()->setEQId(7u, 0u);
+                        sSound::getInstance()->setEQId(8u, 0u);
+                        setSubMixerResource();
+                        sArchiveManager* t9 = sArchiveManager::getInstance();
+                        ARC_TAGID t10 = rArchiveListArray::convTagId("sound_common");
+                        rSoundSubMixerSet* pSubMixerSet = static_cast<rSoundSubMixerSet*>(t9->createRes(t10, rArchiveListArray::convSearchId("RES_ID_SND_SUBMIXER_SET_SMS"), 1u, false));
+                        if (pSubMixerSet == nullptr) {
+                            sArchiveManager* t11 = sArchiveManager::getInstance();
+                            ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                            cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                            if (t13 != nullptr) {
+                                mprOptionData = static_cast<rSoundOptData*>(t13);
+                                t13->addRef();
+                                t13->release();
+                            }
+                        } else {
+                            if (mprSoundSubMixerSet == nullptr) {
+                                mprSoundSubMixerSet = pSubMixerSet;
+                                pSubMixerSet->addRef();
+                                pSubMixerSet->release();
+                                sArchiveManager* t11 = sArchiveManager::getInstance();
+                                ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                                cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                                if (t13 != nullptr) {
+                                    mprOptionData = static_cast<rSoundOptData*>(t13);
+                                    t13->addRef();
+                                    t13->release();
+                                }
+                            } else {
+                                pSubMixerSet->release();
+                                sArchiveManager* t11 = sArchiveManager::getInstance();
+                                ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                                cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                                if (t13 != nullptr) {
+                                    mprOptionData = static_cast<rSoundOptData*>(t13);
+                                    t13->addRef();
+                                    t13->release();
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    sSound::getInstance()->setReverb(static_cast<rSoundReverb*>(t6));
+                    sSound::getInstance()->setReverbId(0u, pReverbData->getReverbId(), 0u);
+                    t6->release();
+                    sArchiveManager* t7 = sArchiveManager::getInstance();
+                    ARC_TAGID t8 = rArchiveListArray::convTagId("sound_common");
+                    rSoundEQ* pSoundEQ = static_cast<rSoundEQ*>(t7->createRes(t8, rArchiveListArray::convSearchId("RES_ID_SND_INT_EQ_LIST_EQUR"), 1u, false));
+                    if (pSoundEQ == nullptr) {
+                        setSubMixerResource();
+                        sArchiveManager* t9 = sArchiveManager::getInstance();
+                        ARC_TAGID t10 = rArchiveListArray::convTagId("sound_common");
+                        rSoundSubMixerSet* pSubMixerSet = static_cast<rSoundSubMixerSet*>(t9->createRes(t10, rArchiveListArray::convSearchId("RES_ID_SND_SUBMIXER_SET_SMS"), 1u, false));
+                        if (pSubMixerSet == nullptr) {
+                            sArchiveManager* t11 = sArchiveManager::getInstance();
+                            ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                            cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                            if (t13 != nullptr) {
+                                mprOptionData = static_cast<rSoundOptData*>(t13);
+                                t13->addRef();
+                                t13->release();
+                            }
+                        } else {
+                            if (mprSoundSubMixerSet == nullptr) {
+                                mprSoundSubMixerSet = pSubMixerSet;
+                                pSubMixerSet->addRef();
+                                pSubMixerSet->release();
+                                sArchiveManager* t11 = sArchiveManager::getInstance();
+                                ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                                cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                                if (t13 != nullptr) {
+                                    mprOptionData = static_cast<rSoundOptData*>(t13);
+                                    t13->addRef();
+                                    t13->release();
+                                }
+                            } else {
+                                pSubMixerSet->release();
+                                sArchiveManager* t11 = sArchiveManager::getInstance();
+                                ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                                cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                                if (t13 != nullptr) {
+                                    mprOptionData = static_cast<rSoundOptData*>(t13);
+                                    t13->addRef();
+                                    t13->release();
+                                }
+                            }
+                        }
+                    } else {
+                        sSound::getInstance()->setEQ(pSoundEQ);
+                        pSoundEQ->release();
+                        sSound::getInstance()->setEQId(0u, 0u);
+                        sSound::getInstance()->setEQId(1u, 0u);
+                        sSound::getInstance()->setEQId(2u, 0u);
+                        sSound::getInstance()->setEQId(3u, 0u);
+                        sSound::getInstance()->setEQId(4u, 0u);
+                        sSound::getInstance()->setEQId(5u, 0u);
+                        sSound::getInstance()->setEQId(6u, 0u);
+                        sSound::getInstance()->setEQId(7u, 0u);
+                        sSound::getInstance()->setEQId(8u, 0u);
+                        setSubMixerResource();
+                        sArchiveManager* t9 = sArchiveManager::getInstance();
+                        ARC_TAGID t10 = rArchiveListArray::convTagId("sound_common");
+                        rSoundSubMixerSet* pSubMixerSet = static_cast<rSoundSubMixerSet*>(t9->createRes(t10, rArchiveListArray::convSearchId("RES_ID_SND_SUBMIXER_SET_SMS"), 1u, false));
+                        if (pSubMixerSet == nullptr) {
+                            sArchiveManager* t11 = sArchiveManager::getInstance();
+                            ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                            cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                            if (t13 != nullptr) {
+                                mprOptionData = static_cast<rSoundOptData*>(t13);
+                                t13->addRef();
+                                t13->release();
+                            }
+                        } else {
+                            if (mprSoundSubMixerSet == nullptr) {
+                                mprSoundSubMixerSet = pSubMixerSet;
+                                pSubMixerSet->addRef();
+                                pSubMixerSet->release();
+                                sArchiveManager* t11 = sArchiveManager::getInstance();
+                                ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                                cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                                if (t13 != nullptr) {
+                                    mprOptionData = static_cast<rSoundOptData*>(t13);
+                                    t13->addRef();
+                                    t13->release();
+                                }
+                            } else {
+                                pSubMixerSet->release();
+                                sArchiveManager* t11 = sArchiveManager::getInstance();
+                                ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                                cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                                if (t13 != nullptr) {
+                                    mprOptionData = static_cast<rSoundOptData*>(t13);
+                                    t13->addRef();
+                                    t13->release();
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    } else {
+        sSound::getInstance()->setSoundCurveSet(pSoundCurve);
+        pSoundCurve->release();
+        sArchiveManager* t2 = sArchiveManager::getInstance();
+        ARC_TAGID t3 = rArchiveListArray::convTagId("sound_common");
+        rSoundDirectionalSet* pSoundDirSet = static_cast<rSoundDirectionalSet*>(t2->createRes(t3, rArchiveListArray::convSearchId("RES_ID_SND_INT_DI_SET_SDSR"), 1u, false));
+        if (pSoundDirSet == nullptr) {
+            sArchiveManager* t4 = sArchiveManager::getInstance();
+            ARC_TAGID t5 = rArchiveListArray::convTagId("sound_common");
+            cResource* t6 = t4->createRes(t5, rArchiveListArray::convSearchId("RES_ID_SND_REVERB_LIST_REVR"), 1u, false);
+            if (t6 == nullptr) {
+                sArchiveManager* t7 = sArchiveManager::getInstance();
+                ARC_TAGID t8 = rArchiveListArray::convTagId("sound_common");
+                rSoundEQ* pSoundEQ = static_cast<rSoundEQ*>(t7->createRes(t8, rArchiveListArray::convSearchId("RES_ID_SND_INT_EQ_LIST_EQUR"), 1u, false));
+                if (pSoundEQ == nullptr) {
+                    setSubMixerResource();
+                    sArchiveManager* t9 = sArchiveManager::getInstance();
+                    ARC_TAGID t10 = rArchiveListArray::convTagId("sound_common");
+                    rSoundSubMixerSet* pSubMixerSet = static_cast<rSoundSubMixerSet*>(t9->createRes(t10, rArchiveListArray::convSearchId("RES_ID_SND_SUBMIXER_SET_SMS"), 1u, false));
+                    if (pSubMixerSet == nullptr) {
+                        sArchiveManager* t11 = sArchiveManager::getInstance();
+                        ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                        cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                        if (t13 != nullptr) {
+                            mprOptionData = static_cast<rSoundOptData*>(t13);
+                            t13->addRef();
+                            t13->release();
+                        }
+                    } else {
+                        if (mprSoundSubMixerSet == nullptr) {
+                            mprSoundSubMixerSet = pSubMixerSet;
+                            pSubMixerSet->addRef();
+                            pSubMixerSet->release();
+                            sArchiveManager* t11 = sArchiveManager::getInstance();
+                            ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                            cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                            if (t13 != nullptr) {
+                                mprOptionData = static_cast<rSoundOptData*>(t13);
+                                t13->addRef();
+                                t13->release();
+                            }
+                        } else {
+                            pSubMixerSet->release();
+                            sArchiveManager* t11 = sArchiveManager::getInstance();
+                            ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                            cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                            if (t13 != nullptr) {
+                                mprOptionData = static_cast<rSoundOptData*>(t13);
+                                t13->addRef();
+                                t13->release();
+                            }
+                        }
+                    }
+                } else {
+                    sSound::getInstance()->setEQ(pSoundEQ);
+                    pSoundEQ->release();
+                    sSound::getInstance()->setEQId(0u, 0u);
+                    sSound::getInstance()->setEQId(1u, 0u);
+                    sSound::getInstance()->setEQId(2u, 0u);
+                    sSound::getInstance()->setEQId(3u, 0u);
+                    sSound::getInstance()->setEQId(4u, 0u);
+                    sSound::getInstance()->setEQId(5u, 0u);
+                    sSound::getInstance()->setEQId(6u, 0u);
+                    sSound::getInstance()->setEQId(7u, 0u);
+                    sSound::getInstance()->setEQId(8u, 0u);
+                    setSubMixerResource();
+                    sArchiveManager* t9 = sArchiveManager::getInstance();
+                    ARC_TAGID t10 = rArchiveListArray::convTagId("sound_common");
+                    rSoundSubMixerSet* pSubMixerSet = static_cast<rSoundSubMixerSet*>(t9->createRes(t10, rArchiveListArray::convSearchId("RES_ID_SND_SUBMIXER_SET_SMS"), 1u, false));
+                    if (pSubMixerSet == nullptr) {
+                        sArchiveManager* t11 = sArchiveManager::getInstance();
+                        ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                        cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                        if (t13 != nullptr) {
+                            mprOptionData = static_cast<rSoundOptData*>(t13);
+                            t13->addRef();
+                            t13->release();
+                        }
+                    } else {
+                        if (mprSoundSubMixerSet == nullptr) {
+                            mprSoundSubMixerSet = pSubMixerSet;
+                            pSubMixerSet->addRef();
+                            pSubMixerSet->release();
+                            sArchiveManager* t11 = sArchiveManager::getInstance();
+                            ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                            cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                            if (t13 != nullptr) {
+                                mprOptionData = static_cast<rSoundOptData*>(t13);
+                                t13->addRef();
+                                t13->release();
+                            }
+                        } else {
+                            pSubMixerSet->release();
+                            sArchiveManager* t11 = sArchiveManager::getInstance();
+                            ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                            cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                            if (t13 != nullptr) {
+                                mprOptionData = static_cast<rSoundOptData*>(t13);
+                                t13->addRef();
+                                t13->release();
+                            }
+                        }
+                    }
+                }
+            } else {
+                rSoundReverb::cSoundReverbData* pReverbData = static_cast<rSoundReverb*>(t6)->getReverbData(0);
+                if (pReverbData == nullptr) {
+                    t6->release();
+                    sArchiveManager* t7 = sArchiveManager::getInstance();
+                    ARC_TAGID t8 = rArchiveListArray::convTagId("sound_common");
+                    rSoundEQ* pSoundEQ = static_cast<rSoundEQ*>(t7->createRes(t8, rArchiveListArray::convSearchId("RES_ID_SND_INT_EQ_LIST_EQUR"), 1u, false));
+                    if (pSoundEQ == nullptr) {
+                        setSubMixerResource();
+                        sArchiveManager* t9 = sArchiveManager::getInstance();
+                        ARC_TAGID t10 = rArchiveListArray::convTagId("sound_common");
+                        rSoundSubMixerSet* pSubMixerSet = static_cast<rSoundSubMixerSet*>(t9->createRes(t10, rArchiveListArray::convSearchId("RES_ID_SND_SUBMIXER_SET_SMS"), 1u, false));
+                        if (pSubMixerSet == nullptr) {
+                            sArchiveManager* t11 = sArchiveManager::getInstance();
+                            ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                            cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                            if (t13 != nullptr) {
+                                mprOptionData = static_cast<rSoundOptData*>(t13);
+                                t13->addRef();
+                                t13->release();
+                            }
+                        } else {
+                            if (mprSoundSubMixerSet == nullptr) {
+                                mprSoundSubMixerSet = pSubMixerSet;
+                                pSubMixerSet->addRef();
+                                pSubMixerSet->release();
+                                sArchiveManager* t11 = sArchiveManager::getInstance();
+                                ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                                cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                                if (t13 != nullptr) {
+                                    mprOptionData = static_cast<rSoundOptData*>(t13);
+                                    t13->addRef();
+                                    t13->release();
+                                }
+                            } else {
+                                pSubMixerSet->release();
+                                sArchiveManager* t11 = sArchiveManager::getInstance();
+                                ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                                cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                                if (t13 != nullptr) {
+                                    mprOptionData = static_cast<rSoundOptData*>(t13);
+                                    t13->addRef();
+                                    t13->release();
+                                }
+                            }
+                        }
+                    } else {
+                        sSound::getInstance()->setEQ(pSoundEQ);
+                        pSoundEQ->release();
+                        sSound::getInstance()->setEQId(0u, 0u);
+                        sSound::getInstance()->setEQId(1u, 0u);
+                        sSound::getInstance()->setEQId(2u, 0u);
+                        sSound::getInstance()->setEQId(3u, 0u);
+                        sSound::getInstance()->setEQId(4u, 0u);
+                        sSound::getInstance()->setEQId(5u, 0u);
+                        sSound::getInstance()->setEQId(6u, 0u);
+                        sSound::getInstance()->setEQId(7u, 0u);
+                        sSound::getInstance()->setEQId(8u, 0u);
+                        setSubMixerResource();
+                        sArchiveManager* t9 = sArchiveManager::getInstance();
+                        ARC_TAGID t10 = rArchiveListArray::convTagId("sound_common");
+                        rSoundSubMixerSet* pSubMixerSet = static_cast<rSoundSubMixerSet*>(t9->createRes(t10, rArchiveListArray::convSearchId("RES_ID_SND_SUBMIXER_SET_SMS"), 1u, false));
+                        if (pSubMixerSet == nullptr) {
+                            sArchiveManager* t11 = sArchiveManager::getInstance();
+                            ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                            cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                            if (t13 != nullptr) {
+                                mprOptionData = static_cast<rSoundOptData*>(t13);
+                                t13->addRef();
+                                t13->release();
+                            }
+                        } else {
+                            if (mprSoundSubMixerSet == nullptr) {
+                                mprSoundSubMixerSet = pSubMixerSet;
+                                pSubMixerSet->addRef();
+                                pSubMixerSet->release();
+                                sArchiveManager* t11 = sArchiveManager::getInstance();
+                                ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                                cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                                if (t13 != nullptr) {
+                                    mprOptionData = static_cast<rSoundOptData*>(t13);
+                                    t13->addRef();
+                                    t13->release();
+                                }
+                            } else {
+                                pSubMixerSet->release();
+                                sArchiveManager* t11 = sArchiveManager::getInstance();
+                                ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                                cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                                if (t13 != nullptr) {
+                                    mprOptionData = static_cast<rSoundOptData*>(t13);
+                                    t13->addRef();
+                                    t13->release();
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    sSound::getInstance()->setReverb(static_cast<rSoundReverb*>(t6));
+                    sSound::getInstance()->setReverbId(0u, pReverbData->getReverbId(), 0u);
+                    t6->release();
+                    sArchiveManager* t7 = sArchiveManager::getInstance();
+                    ARC_TAGID t8 = rArchiveListArray::convTagId("sound_common");
+                    rSoundEQ* pSoundEQ = static_cast<rSoundEQ*>(t7->createRes(t8, rArchiveListArray::convSearchId("RES_ID_SND_INT_EQ_LIST_EQUR"), 1u, false));
+                    if (pSoundEQ == nullptr) {
+                        setSubMixerResource();
+                        sArchiveManager* t9 = sArchiveManager::getInstance();
+                        ARC_TAGID t10 = rArchiveListArray::convTagId("sound_common");
+                        rSoundSubMixerSet* pSubMixerSet = static_cast<rSoundSubMixerSet*>(t9->createRes(t10, rArchiveListArray::convSearchId("RES_ID_SND_SUBMIXER_SET_SMS"), 1u, false));
+                        if (pSubMixerSet == nullptr) {
+                            sArchiveManager* t11 = sArchiveManager::getInstance();
+                            ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                            cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                            if (t13 != nullptr) {
+                                mprOptionData = static_cast<rSoundOptData*>(t13);
+                                t13->addRef();
+                                t13->release();
+                            }
+                        } else {
+                            if (mprSoundSubMixerSet == nullptr) {
+                                mprSoundSubMixerSet = pSubMixerSet;
+                                pSubMixerSet->addRef();
+                                pSubMixerSet->release();
+                                sArchiveManager* t11 = sArchiveManager::getInstance();
+                                ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                                cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                                if (t13 != nullptr) {
+                                    mprOptionData = static_cast<rSoundOptData*>(t13);
+                                    t13->addRef();
+                                    t13->release();
+                                }
+                            } else {
+                                pSubMixerSet->release();
+                                sArchiveManager* t11 = sArchiveManager::getInstance();
+                                ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                                cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                                if (t13 != nullptr) {
+                                    mprOptionData = static_cast<rSoundOptData*>(t13);
+                                    t13->addRef();
+                                    t13->release();
+                                }
+                            }
+                        }
+                    } else {
+                        sSound::getInstance()->setEQ(pSoundEQ);
+                        pSoundEQ->release();
+                        sSound::getInstance()->setEQId(0u, 0u);
+                        sSound::getInstance()->setEQId(1u, 0u);
+                        sSound::getInstance()->setEQId(2u, 0u);
+                        sSound::getInstance()->setEQId(3u, 0u);
+                        sSound::getInstance()->setEQId(4u, 0u);
+                        sSound::getInstance()->setEQId(5u, 0u);
+                        sSound::getInstance()->setEQId(6u, 0u);
+                        sSound::getInstance()->setEQId(7u, 0u);
+                        sSound::getInstance()->setEQId(8u, 0u);
+                        setSubMixerResource();
+                        sArchiveManager* t9 = sArchiveManager::getInstance();
+                        ARC_TAGID t10 = rArchiveListArray::convTagId("sound_common");
+                        rSoundSubMixerSet* pSubMixerSet = static_cast<rSoundSubMixerSet*>(t9->createRes(t10, rArchiveListArray::convSearchId("RES_ID_SND_SUBMIXER_SET_SMS"), 1u, false));
+                        if (pSubMixerSet == nullptr) {
+                            sArchiveManager* t11 = sArchiveManager::getInstance();
+                            ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                            cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                            if (t13 != nullptr) {
+                                mprOptionData = static_cast<rSoundOptData*>(t13);
+                                t13->addRef();
+                                t13->release();
+                            }
+                        } else {
+                            if (mprSoundSubMixerSet == nullptr) {
+                                mprSoundSubMixerSet = pSubMixerSet;
+                                pSubMixerSet->addRef();
+                                pSubMixerSet->release();
+                                sArchiveManager* t11 = sArchiveManager::getInstance();
+                                ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                                cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                                if (t13 != nullptr) {
+                                    mprOptionData = static_cast<rSoundOptData*>(t13);
+                                    t13->addRef();
+                                    t13->release();
+                                }
+                            } else {
+                                pSubMixerSet->release();
+                                sArchiveManager* t11 = sArchiveManager::getInstance();
+                                ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                                cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                                if (t13 != nullptr) {
+                                    mprOptionData = static_cast<rSoundOptData*>(t13);
+                                    t13->addRef();
+                                    t13->release();
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        } else {
+            sSound::getInstance()->setSoundDirectionalSet(pSoundDirSet);
+            pSoundDirSet->release();
+            sArchiveManager* t4 = sArchiveManager::getInstance();
+            ARC_TAGID t5 = rArchiveListArray::convTagId("sound_common");
+            cResource* t6 = t4->createRes(t5, rArchiveListArray::convSearchId("RES_ID_SND_REVERB_LIST_REVR"), 1u, false);
+            if (t6 == nullptr) {
+                sArchiveManager* t7 = sArchiveManager::getInstance();
+                ARC_TAGID t8 = rArchiveListArray::convTagId("sound_common");
+                rSoundEQ* pSoundEQ = static_cast<rSoundEQ*>(t7->createRes(t8, rArchiveListArray::convSearchId("RES_ID_SND_INT_EQ_LIST_EQUR"), 1u, false));
+                if (pSoundEQ == nullptr) {
+                    setSubMixerResource();
+                    sArchiveManager* t9 = sArchiveManager::getInstance();
+                    ARC_TAGID t10 = rArchiveListArray::convTagId("sound_common");
+                    rSoundSubMixerSet* pSubMixerSet = static_cast<rSoundSubMixerSet*>(t9->createRes(t10, rArchiveListArray::convSearchId("RES_ID_SND_SUBMIXER_SET_SMS"), 1u, false));
+                    if (pSubMixerSet == nullptr) {
+                        sArchiveManager* t11 = sArchiveManager::getInstance();
+                        ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                        cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                        if (t13 != nullptr) {
+                            mprOptionData = static_cast<rSoundOptData*>(t13);
+                            t13->addRef();
+                            t13->release();
+                        }
+                    } else {
+                        if (mprSoundSubMixerSet == nullptr) {
+                            mprSoundSubMixerSet = pSubMixerSet;
+                            pSubMixerSet->addRef();
+                            pSubMixerSet->release();
+                            sArchiveManager* t11 = sArchiveManager::getInstance();
+                            ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                            cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                            if (t13 != nullptr) {
+                                mprOptionData = static_cast<rSoundOptData*>(t13);
+                                t13->addRef();
+                                t13->release();
+                            }
+                        } else {
+                            pSubMixerSet->release();
+                            sArchiveManager* t11 = sArchiveManager::getInstance();
+                            ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                            cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                            if (t13 != nullptr) {
+                                mprOptionData = static_cast<rSoundOptData*>(t13);
+                                t13->addRef();
+                                t13->release();
+                            }
+                        }
+                    }
+                } else {
+                    sSound::getInstance()->setEQ(pSoundEQ);
+                    pSoundEQ->release();
+                    sSound::getInstance()->setEQId(0u, 0u);
+                    sSound::getInstance()->setEQId(1u, 0u);
+                    sSound::getInstance()->setEQId(2u, 0u);
+                    sSound::getInstance()->setEQId(3u, 0u);
+                    sSound::getInstance()->setEQId(4u, 0u);
+                    sSound::getInstance()->setEQId(5u, 0u);
+                    sSound::getInstance()->setEQId(6u, 0u);
+                    sSound::getInstance()->setEQId(7u, 0u);
+                    sSound::getInstance()->setEQId(8u, 0u);
+                    setSubMixerResource();
+                    sArchiveManager* t9 = sArchiveManager::getInstance();
+                    ARC_TAGID t10 = rArchiveListArray::convTagId("sound_common");
+                    rSoundSubMixerSet* pSubMixerSet = static_cast<rSoundSubMixerSet*>(t9->createRes(t10, rArchiveListArray::convSearchId("RES_ID_SND_SUBMIXER_SET_SMS"), 1u, false));
+                    if (pSubMixerSet == nullptr) {
+                        sArchiveManager* t11 = sArchiveManager::getInstance();
+                        ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                        cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                        if (t13 != nullptr) {
+                            mprOptionData = static_cast<rSoundOptData*>(t13);
+                            t13->addRef();
+                            t13->release();
+                        }
+                    } else {
+                        if (mprSoundSubMixerSet == nullptr) {
+                            mprSoundSubMixerSet = pSubMixerSet;
+                            pSubMixerSet->addRef();
+                            pSubMixerSet->release();
+                            sArchiveManager* t11 = sArchiveManager::getInstance();
+                            ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                            cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                            if (t13 != nullptr) {
+                                mprOptionData = static_cast<rSoundOptData*>(t13);
+                                t13->addRef();
+                                t13->release();
+                            }
+                        } else {
+                            pSubMixerSet->release();
+                            sArchiveManager* t11 = sArchiveManager::getInstance();
+                            ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                            cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                            if (t13 != nullptr) {
+                                mprOptionData = static_cast<rSoundOptData*>(t13);
+                                t13->addRef();
+                                t13->release();
+                            }
+                        }
+                    }
+                }
+            } else {
+                rSoundReverb::cSoundReverbData* pReverbData = static_cast<rSoundReverb*>(t6)->getReverbData(0);
+                if (pReverbData == nullptr) {
+                    t6->release();
+                    sArchiveManager* t7 = sArchiveManager::getInstance();
+                    ARC_TAGID t8 = rArchiveListArray::convTagId("sound_common");
+                    rSoundEQ* pSoundEQ = static_cast<rSoundEQ*>(t7->createRes(t8, rArchiveListArray::convSearchId("RES_ID_SND_INT_EQ_LIST_EQUR"), 1u, false));
+                    if (pSoundEQ == nullptr) {
+                        setSubMixerResource();
+                        sArchiveManager* t9 = sArchiveManager::getInstance();
+                        ARC_TAGID t10 = rArchiveListArray::convTagId("sound_common");
+                        rSoundSubMixerSet* pSubMixerSet = static_cast<rSoundSubMixerSet*>(t9->createRes(t10, rArchiveListArray::convSearchId("RES_ID_SND_SUBMIXER_SET_SMS"), 1u, false));
+                        if (pSubMixerSet == nullptr) {
+                            sArchiveManager* t11 = sArchiveManager::getInstance();
+                            ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                            cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                            if (t13 != nullptr) {
+                                mprOptionData = static_cast<rSoundOptData*>(t13);
+                                t13->addRef();
+                                t13->release();
+                            }
+                        } else {
+                            if (mprSoundSubMixerSet != nullptr) {
+                                pSubMixerSet->release();
+                                sArchiveManager* t11 = sArchiveManager::getInstance();
+                                ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                                cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                                if (t13 != nullptr) {
+                                    mprOptionData = static_cast<rSoundOptData*>(t13);
+                                    t13->addRef();
+                                    t13->release();
+                                }
+                            } else {
+                                mprSoundSubMixerSet = pSubMixerSet;
+                                pSubMixerSet->addRef();
+                                pSubMixerSet->release();
+                                sArchiveManager* t11 = sArchiveManager::getInstance();
+                                ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                                cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                                if (t13 != nullptr) {
+                                    mprOptionData = static_cast<rSoundOptData*>(t13);
+                                    t13->addRef();
+                                    t13->release();
+                                }
+                            }
+                        }
+                    } else {
+                        sSound::getInstance()->setEQ(pSoundEQ);
+                        pSoundEQ->release();
+                        sSound::getInstance()->setEQId(0u, 0u);
+                        sSound::getInstance()->setEQId(1u, 0u);
+                        sSound::getInstance()->setEQId(2u, 0u);
+                        sSound::getInstance()->setEQId(3u, 0u);
+                        sSound::getInstance()->setEQId(4u, 0u);
+                        sSound::getInstance()->setEQId(5u, 0u);
+                        sSound::getInstance()->setEQId(6u, 0u);
+                        sSound::getInstance()->setEQId(7u, 0u);
+                        sSound::getInstance()->setEQId(8u, 0u);
+                        setSubMixerResource();
+                        sArchiveManager* t9 = sArchiveManager::getInstance();
+                        ARC_TAGID t10 = rArchiveListArray::convTagId("sound_common");
+                        rSoundSubMixerSet* pSubMixerSet = static_cast<rSoundSubMixerSet*>(t9->createRes(t10, rArchiveListArray::convSearchId("RES_ID_SND_SUBMIXER_SET_SMS"), 1u, false));
+                        if (pSubMixerSet == nullptr) {
+                            sArchiveManager* t11 = sArchiveManager::getInstance();
+                            ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                            cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                            if (t13 != nullptr) {
+                                mprOptionData = static_cast<rSoundOptData*>(t13);
+                                t13->addRef();
+                                t13->release();
+                            }
+                        } else {
+                            if (mprSoundSubMixerSet != nullptr) {
+                                pSubMixerSet->release();
+                                sArchiveManager* t11 = sArchiveManager::getInstance();
+                                ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                                cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                                if (t13 != nullptr) {
+                                    mprOptionData = static_cast<rSoundOptData*>(t13);
+                                    t13->addRef();
+                                    t13->release();
+                                }
+                            } else {
+                                mprSoundSubMixerSet = pSubMixerSet;
+                                pSubMixerSet->addRef();
+                                pSubMixerSet->release();
+                                sArchiveManager* t11 = sArchiveManager::getInstance();
+                                ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                                cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                                if (t13 != nullptr) {
+                                    mprOptionData = static_cast<rSoundOptData*>(t13);
+                                    t13->addRef();
+                                    t13->release();
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    sSound::getInstance()->setReverb(static_cast<rSoundReverb*>(t6));
+                    sSound::getInstance()->setReverbId(0u, pReverbData->getReverbId(), 0u);
+                    t6->release();
+                    sArchiveManager* t7 = sArchiveManager::getInstance();
+                    ARC_TAGID t8 = rArchiveListArray::convTagId("sound_common");
+                    rSoundEQ* pSoundEQ = static_cast<rSoundEQ*>(t7->createRes(t8, rArchiveListArray::convSearchId("RES_ID_SND_INT_EQ_LIST_EQUR"), 1u, false));
+                    if (pSoundEQ == nullptr) {
+                        setSubMixerResource();
+                        sArchiveManager* t9 = sArchiveManager::getInstance();
+                        ARC_TAGID t10 = rArchiveListArray::convTagId("sound_common");
+                        rSoundSubMixerSet* pSubMixerSet = static_cast<rSoundSubMixerSet*>(t9->createRes(t10, rArchiveListArray::convSearchId("RES_ID_SND_SUBMIXER_SET_SMS"), 1u, false));
+                        if (pSubMixerSet == nullptr) {
+                            sArchiveManager* t11 = sArchiveManager::getInstance();
+                            ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                            cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                            if (t13 != nullptr) {
+                                mprOptionData = static_cast<rSoundOptData*>(t13);
+                                t13->addRef();
+                                t13->release();
+                            }
+                        } else {
+                            if (mprSoundSubMixerSet != nullptr) {
+                                pSubMixerSet->release();
+                                sArchiveManager* t11 = sArchiveManager::getInstance();
+                                ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                                cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                                if (t13 != nullptr) {
+                                    mprOptionData = static_cast<rSoundOptData*>(t13);
+                                    t13->addRef();
+                                    t13->release();
+                                }
+                            } else {
+                                mprSoundSubMixerSet = pSubMixerSet;
+                                pSubMixerSet->addRef();
+                                pSubMixerSet->release();
+                                sArchiveManager* t11 = sArchiveManager::getInstance();
+                                ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                                cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                                if (t13 != nullptr) {
+                                    mprOptionData = static_cast<rSoundOptData*>(t13);
+                                    t13->addRef();
+                                    t13->release();
+                                }
+                            }
+                        }
+                    } else {
+                        sSound::getInstance()->setEQ(pSoundEQ);
+                        pSoundEQ->release();
+                        sSound::getInstance()->setEQId(0u, 0u);
+                        sSound::getInstance()->setEQId(1u, 0u);
+                        sSound::getInstance()->setEQId(2u, 0u);
+                        sSound::getInstance()->setEQId(3u, 0u);
+                        sSound::getInstance()->setEQId(4u, 0u);
+                        sSound::getInstance()->setEQId(5u, 0u);
+                        sSound::getInstance()->setEQId(6u, 0u);
+                        sSound::getInstance()->setEQId(7u, 0u);
+                        sSound::getInstance()->setEQId(8u, 0u);
+                        setSubMixerResource();
+                        sArchiveManager* t9 = sArchiveManager::getInstance();
+                        ARC_TAGID t10 = rArchiveListArray::convTagId("sound_common");
+                        rSoundSubMixerSet* pSubMixerSet = static_cast<rSoundSubMixerSet*>(t9->createRes(t10, rArchiveListArray::convSearchId("RES_ID_SND_SUBMIXER_SET_SMS"), 1u, false));
+                        if (pSubMixerSet == nullptr) {
+                            sArchiveManager* t11 = sArchiveManager::getInstance();
+                            ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                            cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                            if (t13 != nullptr) {
+                                mprOptionData = static_cast<rSoundOptData*>(t13);
+                                t13->addRef();
+                                t13->release();
+                            }
+                        } else {
+                            if (mprSoundSubMixerSet != nullptr) {
+                                pSubMixerSet->release();
+                                sArchiveManager* t11 = sArchiveManager::getInstance();
+                                ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                                cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                                if (t13 != nullptr) {
+                                    mprOptionData = static_cast<rSoundOptData*>(t13);
+                                    t13->addRef();
+                                    t13->release();
+                                }
+                            } else {
+                                mprSoundSubMixerSet = pSubMixerSet;
+                                pSubMixerSet->addRef();
+                                pSubMixerSet->release();
+                                sArchiveManager* t11 = sArchiveManager::getInstance();
+                                ARC_TAGID t12 = rArchiveListArray::convTagId("sound_common");
+                                cResource* t13 = t11->createRes(t12, rArchiveListArray::convSearchId("RES_ID_OPTION_SOT"), 1u, false);
+                                if (t13 != nullptr) {
+                                    mprOptionData = static_cast<rSoundOptData*>(t13);
+                                    t13->addRef();
+                                    t13->release();
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
 void sSoundExt::releaseCommonData() {
-    // Approximate from the ELF
     setSoundCurveSet(static_cast<rSoundCurveSet*>(nullptr));
     setSoundDirectionalSet(static_cast<rSoundDirectionalSet*>(nullptr));
     setReverb(static_cast<rSoundReverb*>(nullptr));
@@ -1019,9 +2901,35 @@ void sSoundExt::releaseCommonData() {
     }
 }
 
-__attribute__((weak)) u32 sSoundExt::getKindParamOfs(uModel* pModel) {
-    DDON_STUB("sSoundExt::getKindParamOfs")
-    return {};
+u32 sSoundExt::getKindParamOfs(uModel* pModel) {
+    bool isParamOfsOn = false;
+    uModel* pTargetModel = nullptr;
+    if (pModel->isKindOf(uHuman::DTI)) {
+        isParamOfsOn = true;
+        pTargetModel = pModel;
+    } else if (pModel->isKindOf(uShlBase::DTI)) {
+        uModel* pOwner = static_cast<uShlBase*>(pModel)->getOwner();
+        if (pOwner != nullptr && pOwner->isKindOf(uHuman::DTI)) {
+            isParamOfsOn = true;
+            pTargetModel = pOwner;
+        }
+    }
+    if (!isParamOfsOn) {
+        return 0;
+    }
+    u32 index;
+    if (static_cast<uDDOModel*>(pTargetModel)->isMyPlayer()) {
+        index = 0;
+    } else if (static_cast<uDDOModel*>(pTargetModel)->mIsPawn) {
+        index = 2;
+    } else if (static_cast<uDDOModel*>(pTargetModel)->mIsHumanEnemy) {
+        index = 4;
+    } else if (static_cast<uDDOModel*>(pTargetModel)->isNpc()) {
+        index = 3;
+    } else {
+        index = 1;
+    }
+    return index;
 }
 
 __attribute__((weak)) void sSoundExt::setExtractParamOfs(rSoundRequest* pRequest, u32 reqNo, uintptr conThisId, u32 paramIndex) {
@@ -1029,9 +2937,54 @@ __attribute__((weak)) void sSoundExt::setExtractParamOfs(rSoundRequest* pRequest
     /* stub */
 }
 
-__attribute__((weak)) void sSoundExt::setExVolumeParamOfs(rSoundRequest* pRequest, u32 reqNo, uintptr conThisId, u32 paramIndex) {
-    DDON_STUB("sSoundExt::setExVolumeParamOfs")
-    /* stub */
+void sSoundExt::setExVolumeParamOfs(rSoundRequest* pRequest, u32 reqNo, uintptr conThisId, u32 paramIndex) {
+    if (paramIndex == 0 || pRequest == nullptr) {
+        return;
+    }
+    rSoundRequest::Element* pElement = pRequest->getElement(reqNo);
+    if (pElement == nullptr) {
+        return;
+    }
+    s32 volCurveId = pElement->mVolumeCurveID + static_cast<s16>(static_cast<sSoundExt*>(getInstance())->getParamOfsData(paramIndex, PARAM_OFS_VOLUME_CURVE_ID));
+    if (volCurveId < -1) {
+        volCurveId = -1;
+    } else if (volCurveId > 0x7fff) {
+        volCurveId = 0x7fff;
+    }
+    getInstance()->setSeVolumeCurveID(pRequest, reqNo, conThisId, volCurveId, false);
+    s32 effCurveId = pElement->mEffectCurveID + static_cast<s16>(static_cast<sSoundExt*>(getInstance())->getParamOfsData(paramIndex, PARAM_OFS_EFFECT_CURVE_ID));
+    if (effCurveId < -1) {
+        effCurveId = -1;
+    } else if (effCurveId > 0x7fff) {
+        effCurveId = 0x7fff;
+    }
+    getInstance()->setSeEffectCurveID(pRequest, reqNo, conThisId, effCurveId, false);
+    s32 LFECurveId = pElement->mLFECurveID + static_cast<s16>(static_cast<sSoundExt*>(getInstance())->getParamOfsData(paramIndex, PARAM_OFS_LFE_CURVE_ID));
+    if (LFECurveId < -1) {
+        LFECurveId = -1;
+    } else if (LFECurveId > 0x7fff) {
+        LFECurveId = 0x7fff;
+    }
+    getInstance()->setSeLFECurveID(pRequest, reqNo, conThisId, LFECurveId, false);
+    s32 DirectionalCurveId = pElement->mDirectionalCurveID + static_cast<s16>(static_cast<sSoundExt*>(getInstance())->getParamOfsData(paramIndex, PARAM_OFS_DIRECTIONAL_CURVE_ID));
+    if (DirectionalCurveId < -1) {
+        DirectionalCurveId = -1;
+    } else if (DirectionalCurveId > 0x7fff) {
+        DirectionalCurveId = 0x7fff;
+    }
+    getInstance()->setSeDirectionalCurveID(pRequest, reqNo, conThisId, DirectionalCurveId, false);
+    u32 CenVol = pElement->mCenterVolume + static_cast<s8>(static_cast<sSoundExt*>(getInstance())->getParamOfsData(paramIndex, PARAM_OFS_CENTER_VOL));
+    if (CenVol > 100) {
+        CenVol = 100;
+    }
+    getInstance()->setSeCenterVolume(pRequest, reqNo, conThisId, CenVol, false);
+    s32 Pitch = pElement->mPitchShift + static_cast<s16>(static_cast<sSoundExt*>(getInstance())->getParamOfsData(paramIndex, PARAM_OFS_PITCH_SHIFT));
+    if (Pitch < -2400) {
+        Pitch = -2400;
+    } else if (Pitch > 2400) {
+        Pitch = 2400;
+    }
+    getInstance()->setSePitchAbs(pRequest, reqNo, conThisId, Pitch, false);
 }
 
 f32 sSoundExt::getParamOfsData(s32 index, u32 param) {
@@ -1116,38 +3069,168 @@ f32 sSoundExt::getParamOfsData(s32 index, u32 param) {
     }
 }
 
-__attribute__((weak)) void sSoundExt::moveVoice() {
-    DDON_STUB("sSoundExt::moveVoice")
-    /* stub */
+void sSoundExt::moveVoice() {
+    if (mVoiceRequest.length() != 0) {
+        lock();
+        s32 vnum = mVoiceRequest.length();
+        for (s32 vcnt = vnum - 1; vcnt >= 0; vcnt--) {
+            cVoiceRequest* pvreq = mVoiceRequest[vcnt];
+            rSoundStreamRequest* pr = pvreq->mpResource;
+            u32 reqNo = pvreq->mReqNo;
+            if (pvreq->mStatus == cVoiceRequest::VOICE_STATUS_CANSEL) {
+                mVoiceRequest.erase(vcnt);
+            } else if (pr != nullptr && reqNo != 0xFFFFFFFF) {
+                u32 vnum2 = getStreamVoiceNum();
+                for (u32 vcnt2 = 0; vcnt2 < vnum2; vcnt2++) {
+                    StreamVoice* pv = const_cast<StreamVoice*>(getStreamVoice(vcnt2));
+                    if (pv != nullptr && pv->isRequestKeyMatching(reinterpret_cast<uintptr>(pr), reqNo, reinterpret_cast<uintptr>(pvreq))) {
+                        bool isErase = false;
+                        switch (pv->mStatus) {
+                        case VOICE_STATUS_PLAY:
+                            pvreq->setStatus(cVoiceRequest::VOICE_STATUS_PLAY);
+                            break;
+                        case VOICE_STATUS_PAUSE:
+                            pvreq->setStatus(cVoiceRequest::VOICE_STATUS_PAUSE);
+                            break;
+                        case VOICE_STATUS_PREPARE:
+                            break;
+                        case VOICE_STATUS_STOP:
+                        case VOICE_STATUS_STOPPING:
+                            isErase = true;
+                            break;
+                        }
+                        if (isErase) {
+                            mVoiceRequest.erase(vcnt);
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+        unlock();
+    }
 }
 
-__attribute__((weak)) sSoundExt::cVoiceRequest* sSoundExt::requestVoiceCore(u32 voiceType, rSoundStreamRequest* pRequest, const u32 reqNo, const uintptr thisId, const u32 handle) {
-    DDON_STUB("sSoundExt::requestVoiceCore")
-    return nullptr;
+sSoundExt::cVoiceRequest* sSoundExt::requestVoiceCore(u32 voiceType, rSoundStreamRequest* pRequest, const u32 reqNo, const uintptr thisId, const u32 handle) {
+    static const u32 limitTbl[4] = {0, 1, 1, 2};
+    if (mVoiceRequest.length() != 0) {
+        MtTypedArray<cVoiceRequest> list;
+        list.setAutoDelete(false);
+        for (u32 i = 0; i < mVoiceRequest.length(); i++) {
+            cVoiceRequest* pReq = mVoiceRequest.at(i);
+            if (pReq->mVoiceType == voiceType) {
+                list.add(pReq);
+            }
+        }
+        if (list.length() != 0) {
+            if (list.length() >= limitTbl[voiceType]) {
+                list.sort(this, static_cast<bool (MtObject::*)(const cVoiceRequest*, const cVoiceRequest*, u32)>(&cVoiceRequest::sortByPrio), 0);
+                cVoiceRequest* pEraseReq = list.at(0);
+                if (pEraseReq != nullptr) {
+                    stopStream(pEraseReq->getResource(), pEraseReq->getReqNo(), 0xFFFFFFFFFFFFFFFF, STREAM_SEARCH_KEY_RESOURCE_REQNO);
+                }
+                for (u32 i = 0; i < mVoiceRequest.length(); i++) {
+                    cVoiceRequest* pReq = mVoiceRequest.at(i);
+                    if (pReq == pEraseReq) {
+                        mVoiceRequest.erase(i);
+                        break;
+                    }
+                }
+            } else {
+                for (u32 i = 0; i < list.length(); i++) {
+                    cVoiceRequest* pReq = list.at(i);
+                    pReq->setPrio(pReq->mPrio + 1);
+                }
+            }
+        }
+    }
+    cVoiceRequest* pReq = new (16) cVoiceRequest();
+    if (pReq != nullptr) {
+        pReq->setResource(pRequest);
+        pReq->setReqNo(reqNo);
+        pReq->setVoiceType(voiceType);
+        pReq->setThisId(reinterpret_cast<uintptr>(pReq));
+        pReq->setHandle(handle);
+        pReq->setStatus(0);
+        pReq->setPrio(0);
+        mVoiceRequest.add(pReq);
+    }
+    return pReq;
 }
 
-__attribute__((weak)) u32 sSoundExt::requestVoice(const u32 voiceType, rSoundStreamRequest* pRequest, const u32 reqNo, const uintptr thisId, s32 pitch) {
-    DDON_STUB("sSoundExt::requestVoice")
-    return {};
+u32 sSoundExt::requestVoice(const u32 voiceType, rSoundStreamRequest* pRequest, const u32 reqNo, const uintptr thisId, s32 pitch) {
+    lock();
+    mVoiceRequestHandleCtr++;
+    unlock();
+    if (mVoiceRequest.length() >= 7 || pRequest == nullptr) {
+        return mVoiceRequestHandleCtr;
+    }
+    lock();
+    cVoiceRequest* pReq = requestVoiceCore(voiceType, pRequest, reqNo, thisId, mVoiceRequestHandleCtr);
+    unlock();
+    uintptr conThisId = requestStream(pRequest, reqNo, reinterpret_cast<uintptr>(pReq), nullptr, nullptr);
+    setStreamPitchRel(pRequest, reqNo, conThisId, pitch, true);
+    return mVoiceRequestHandleCtr;
 }
 
-__attribute__((weak)) u32 sSoundExt::requestVoice(const u32 voiceType, rSoundStreamRequest* pRequest, const u32 reqNo, const uintptr thisId, const MtVector3& position, s32 pitch) {
-    DDON_STUB("sSoundExt::requestVoice")
-    return {};
+u32 sSoundExt::requestVoice(const u32 voiceType, rSoundStreamRequest* pRequest, const u32 reqNo, const uintptr thisId, const MtVector3& position, s32 pitch) {
+    lock();
+    mVoiceRequestHandleCtr++;
+    unlock();
+    if (mVoiceRequest.length() >= 7 || pRequest == nullptr) {
+        return mVoiceRequestHandleCtr;
+    }
+    lock();
+    cVoiceRequest* pReq = requestVoiceCore(voiceType, pRequest, reqNo, thisId, mVoiceRequestHandleCtr);
+    unlock();
+    uintptr conThisId = requestStream(pRequest, reqNo, reinterpret_cast<uintptr>(pReq), position, nullptr, nullptr);
+    setStreamPitchRel(pRequest, reqNo, conThisId, pitch, true);
+    return mVoiceRequestHandleCtr;
 }
 
-__attribute__((weak)) u32 sSoundExt::requestVoice(const u32 voiceType, rSoundStreamRequest* pRequest, const u32 reqNo, const uintptr thisId, const uCoord* pCoord, s32 jointNo, s32 pitch) {
-    DDON_STUB("sSoundExt::requestVoice")
-    return {};
+u32 sSoundExt::requestVoice(const u32 voiceType, rSoundStreamRequest* pRequest, const u32 reqNo, const uintptr thisId, const uCoord* pCoord, s32 jointNo, s32 pitch) {
+    lock();
+    mVoiceRequestHandleCtr++;
+    unlock();
+    if (mVoiceRequest.length() >= 7 || pRequest == nullptr) {
+        return mVoiceRequestHandleCtr;
+    }
+    lock();
+    cVoiceRequest* pReq = requestVoiceCore(voiceType, pRequest, reqNo, thisId, mVoiceRequestHandleCtr);
+    unlock();
+    uintptr conThisId = requestStream(pRequest, reqNo, reinterpret_cast<uintptr>(pReq), pCoord, jointNo, nullptr, nullptr);
+    setStreamPitchRel(pRequest, reqNo, conThisId, pitch, true);
+    return mVoiceRequestHandleCtr;
 }
 
-__attribute__((weak)) void sSoundExt::requestPresetChatVoice(u32 voiceId, s32 memberIdx) {
-    DDON_STUB("sSoundExt::requestPresetChatVoice")
-    /* stub */
+void sSoundExt::requestPresetChatVoice(u32 voiceId, s32 memberIdx) {
+    if (voiceId == 0xFFFFFFFF) {
+        return;
+    }
+    uHuman* puh = sPlayerManager::getInstance()->getPlayerParty(memberIdx);
+    if (puh == nullptr) {
+        return;
+    }
+    cpMotionSe* pCpMotSe = puh->mpMotionSe;
+    if (pCpMotSe == nullptr) {
+        return;
+    }
+    rSoundStreamRequest* pResource = pCpMotSe->getChatStreamRequest();
+    if (pResource == nullptr) {
+        return;
+    }
+    cpCharacterEdit* pCpEdit = static_cast<cpCharacterEdit*>(puh->getRootComponent()->find(cpCharacterEdit::DTI, true, true));
+    s32 pitch = 0;
+    if (pCpEdit != nullptr) {
+        rCharacterEdit* prEdit = pCpEdit->getResource();
+        if (prEdit != nullptr) {
+            pitch = prEdit->mpEditParam->mVoicePitch / 2;
+        }
+    }
+    requestVoice(3, pResource, voiceId, 0, puh, -1, pitch);
 }
 
 void sSoundExt::resumeVoice(const u32 handleId) {
-    // Approximate from the ELF
     u32 v0_0;
     MtObject* * v0_1;
     u32 i;
@@ -1179,10 +3262,11 @@ void sSoundExt::resumeVoice(const u32 handleId) {
         return;
     }
     for (;;) {
-        if (v0_1[i] != nullptr) {
-            if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_1[i]) + 36)) == handleId) {
-                if (static_cast<sSoundExt::cVoiceRequest*>(v0_1[i])->getResource() != nullptr) {
-                    this->sSound::resumeStream(static_cast<sSoundExt::cVoiceRequest*>(v0_1[i])->getResource(), static_cast<sSoundExt::cVoiceRequest*>(v0_1[i])->getReqNo(), 0xFFFFFFFFFFFFFFFFul, false);
+        cVoiceRequest* pReq = static_cast<cVoiceRequest*>(v0_1[i]);
+        if (pReq != nullptr) {
+            if (pReq->mHandleId == handleId) {
+                if (pReq->getResource() != nullptr) {
+                    this->sSound::resumeStream(pReq->getResource(), pReq->getReqNo(), 0xFFFFFFFFFFFFFFFFul, false);
                 }
                 if (mThreadSafe || (cSystem::mJobSafe)) {
                     if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
@@ -1208,7 +3292,6 @@ void sSoundExt::resumeVoice(const u32 handleId) {
 }
 
 u32 sSoundExt::getVoiceStatus(const u32 handleId) {
-    // Approximate from the ELF
     u32 v0_0;
     MtObject* * v0_1;
     u32 i;
@@ -1238,15 +3321,15 @@ u32 sSoundExt::getVoiceStatus(const u32 handleId) {
         return 3;
     }
     for (;;) {
-        MtObject* t0 = v0_1[i];
-        if (t0 != nullptr) {
-            if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 36)) == handleId) {
+        cVoiceRequest* pReq = static_cast<cVoiceRequest*>(v0_1[i]);
+        if (pReq != nullptr) {
+            if (pReq->mHandleId == handleId) {
                 if (mThreadSafe || (cSystem::mJobSafe)) {
                     if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
                         abort();
                     }
                 }
-                return static_cast<sSoundExt::cVoiceRequest*>(t0)->getStatus();
+                return pReq->getStatus();
             }
         }
         if ((i + 1u) < v0_0) {
@@ -1263,32 +3346,69 @@ u32 sSoundExt::getVoiceStatus(const u32 handleId) {
     return 3;
 }
 
-__attribute__((weak)) void sSoundExt::releaseRequestVoice() {
-    DDON_STUB("sSoundExt::releaseRequestVoice")
-    /* stub */
+void sSoundExt::releaseRequestVoice() {
+    if (mVoiceRequest.length() == 0) {
+        return;
+    }
+    lock();
+    s32 vnum = mVoiceRequest.length();
+    for (s32 vcnt = vnum - 1; vcnt >= 0; vcnt--) {
+        cVoiceRequest* pvreq = mVoiceRequest[vcnt];
+        if (pvreq != nullptr) {
+            mVoiceRequest.erase(vcnt);
+        }
+    }
+    unlock();
 }
 
-__attribute__((weak)) void sSoundExt::releaseRequestVoice(const u32 handleId) {
-    DDON_STUB("sSoundExt::releaseRequestVoice")
-    /* stub */
+void sSoundExt::releaseRequestVoice(const u32 handleId) {
+    if (mVoiceRequest.length() == 0) {
+        return;
+    }
+    lock();
+    s32 vnum = mVoiceRequest.length();
+    for (s32 vcnt = vnum - 1; vcnt >= 0; --vcnt) {
+        cVoiceRequest* pvreq = mVoiceRequest[vcnt];
+        if (pvreq == nullptr) {
+            continue;
+        }
+        if (pvreq->mHandleId == handleId) {
+            mVoiceRequest.erase(vcnt);
+            unlock();
+            return;
+        }
+    }
+    unlock();
 }
 
-__attribute__((weak)) rSoundRequest* sSoundExt::loadPlVoiceSRQResource(u32 type, u32 no) {
-    DDON_STUB("sSoundExt::loadPlVoiceSRQResource")
-    return nullptr;
+rSoundRequest* sSoundExt::loadPlVoiceSRQResource(u32 type, u32 no) {
+    if (type > 1 || no > 12) {
+        return nullptr;
+    }
+    ARC_TAGID tag_id = createPlVoiceArcTag(type, no);
+    rSoundRequest* pSrq = static_cast<rSoundRequest*>(sArchiveManager::getInstance()->createRes(tag_id, rArchiveListArray::convSearchId("RES_ID_PL_VOICE_SE"), 1u, false));
+    return pSrq;
 }
 
-__attribute__((weak)) rSoundRequest* sSoundExt::loadPawnVoiceSRQResource(u32 type, u32 no, u32 personality) {
-    DDON_STUB("sSoundExt::loadPawnVoiceSRQResource")
-    return nullptr;
+rSoundRequest* sSoundExt::loadPawnVoiceSRQResource(u32 type, u32 no, u32 personality) {
+    if (type > 1 || no > 12) {
+        return nullptr;
+    }
+    ARC_TAGID tag_id = createPawnVoiceArcTag(type, no, personality);
+    rSoundRequest* pSrq = static_cast<rSoundRequest*>(sArchiveManager::getInstance()->createRes(tag_id, rArchiveListArray::convSearchId("RES_ID_PL_VOICE_SE"), 1u, false));
+    return pSrq;
 }
 
-__attribute__((weak)) rSoundStreamRequest* sSoundExt::loadChatVoiceStreamResource(u32 type, u32 no) {
-    DDON_STUB("sSoundExt::loadChatVoiceStreamResource")
-    return nullptr;
+rSoundStreamRequest* sSoundExt::loadChatVoiceStreamResource(u32 type, u32 no) {
+    if (type > 1 || no > 12) {
+        return nullptr;
+    }
+    ARC_TAGID tag_id = createPlVoiceArcTag(type, no);
+    rSoundStreamRequest* pSrq = static_cast<rSoundStreamRequest*>(sArchiveManager::getInstance()->createRes(tag_id, rArchiveListArray::convSearchId("RES_ID_CHAT_VOICE"), 1u, false));
+    return pSrq;
 }
 
-__attribute__((weak)) rSoundStreamRequest* sSoundExt::loadPawnVoiceStreamResource(u32 type, u32 no, u32 personality) {
+rSoundStreamRequest* sSoundExt::loadPawnVoiceStreamResource(u32 type, u32 no, u32 personality) {
     ARC_TAGID tag_id;
     {
         MtString tag_name;
@@ -1325,7 +3445,7 @@ ARC_TAGID sSoundExt::createPlVoiceArcTag(u32 type, u32 no) {
     return rArchiveListArray::convTagId(tag_name.ptr());
 }
 
-__attribute__((weak)) ARC_TAGID sSoundExt::createPawnTalkVoiceArcTag(u32 type, u32 no) {
+ARC_TAGID sSoundExt::createPawnTalkVoiceArcTag(u32 type, u32 no) {
     MtString tag_name;
     if (type != 0) {
         tag_name.format("pw_f%02d", no);
@@ -1351,40 +3471,286 @@ void sSoundExt::createPawnVoiceArcStr(MtString& rStr, u32 type, u32 no, u32 pers
     }
 }
 
-__attribute__((weak)) void sSoundExt::loadBgmSplitAreaResource(rSoundAreaInfo* pRes, s8 AreaNo, uintptr thisId) {
-    DDON_STUB("sSoundExt::loadBgmSplitAreaResource")
-    /* stub */
+void sSoundExt::loadBgmSplitAreaResource(rSoundAreaInfo* pRes, s8 AreaNo, uintptr thisId) {
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+            abort();
+        }
+        cSplitBgm* t0 = new (16u) cSplitBgm;
+        if (t0 != nullptr) {
+            if (pRes != nullptr) {
+                pRes->addRef();
+                t0->mpAreaInfo = pRes;
+                t0->mThisId = thisId;
+                t0->mAreaNo = AreaNo;
+                u32 t1 = mStageSplitAreaResource.mLength;
+                u32 t2 = mStageSplitAreaResource.mBufsiz;
+                if (t1 < t2) {
+                    mStageSplitAreaResource.mLength = t1 + 1u;
+                    mStageSplitAreaResource.mpArray[t1] = static_cast<MtObject*>(t0);
+                    if (mThreadSafe || (cSystem::mJobSafe)) {
+                        if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+                            abort();
+                        }
+                    }
+                } else {
+                    void* t3 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(t2 + 32u) * 8, 16u);
+                    memset(t3, 0, static_cast<size_t>(t2 + 32u) * 8);
+                    memcpy(t3, static_cast<const void*>(mStageSplitAreaResource.mpArray), static_cast<size_t>(mStageSplitAreaResource.mLength) * 8);
+                    MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mStageSplitAreaResource.mpArray));
+                    mStageSplitAreaResource.mpArray = static_cast<MtObject* *>(t3);
+                    mStageSplitAreaResource.mBufsiz = t2 + 32u;
+                    u32 t4 = mStageSplitAreaResource.mLength;
+                    mStageSplitAreaResource.mLength = t4 + 1u;
+                    mStageSplitAreaResource.mpArray[t4] = static_cast<MtObject*>(t0);
+                    if (mThreadSafe || (cSystem::mJobSafe)) {
+                        if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+                            abort();
+                        }
+                    }
+                }
+            } else {
+                t0->mThisId = thisId;
+                t0->mAreaNo = AreaNo;
+                u32 t1 = mStageSplitAreaResource.mLength;
+                u32 t2 = mStageSplitAreaResource.mBufsiz;
+                if (t1 < t2) {
+                    mStageSplitAreaResource.mLength = t1 + 1u;
+                    mStageSplitAreaResource.mpArray[t1] = static_cast<MtObject*>(t0);
+                    if (mThreadSafe || (cSystem::mJobSafe)) {
+                        if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+                            abort();
+                        }
+                    }
+                } else {
+                    void* t3 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(t2 + 32u) * 8, 16u);
+                    memset(t3, 0, static_cast<size_t>(t2 + 32u) * 8);
+                    memcpy(t3, static_cast<const void*>(mStageSplitAreaResource.mpArray), static_cast<size_t>(mStageSplitAreaResource.mLength) * 8);
+                    MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mStageSplitAreaResource.mpArray));
+                    mStageSplitAreaResource.mpArray = static_cast<MtObject* *>(t3);
+                    mStageSplitAreaResource.mBufsiz = t2 + 32u;
+                    u32 t4 = mStageSplitAreaResource.mLength;
+                    mStageSplitAreaResource.mLength = t4 + 1u;
+                    mStageSplitAreaResource.mpArray[t4] = static_cast<MtObject*>(t0);
+                    if (mThreadSafe || (cSystem::mJobSafe)) {
+                        if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+                            abort();
+                        }
+                    }
+                }
+            }
+        } else {
+            if (mThreadSafe || (cSystem::mJobSafe)) {
+                if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+                    abort();
+                }
+            }
+        }
+    } else {
+        cSplitBgm* t0 = new (16u) cSplitBgm;
+        if (t0 != nullptr) {
+            if (pRes != nullptr) {
+                pRes->addRef();
+                t0->mpAreaInfo = pRes;
+                t0->mThisId = thisId;
+                t0->mAreaNo = AreaNo;
+                u32 t1 = mStageSplitAreaResource.mLength;
+                u32 t2 = mStageSplitAreaResource.mBufsiz;
+                if (t1 < t2) {
+                    mStageSplitAreaResource.mLength = t1 + 1u;
+                    mStageSplitAreaResource.mpArray[t1] = static_cast<MtObject*>(t0);
+                    if (mThreadSafe || (cSystem::mJobSafe)) {
+                        if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+                            abort();
+                        }
+                    }
+                } else {
+                    void* t3 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(t2 + 32u) * 8, 16u);
+                    memset(t3, 0, static_cast<size_t>(t2 + 32u) * 8);
+                    memcpy(t3, static_cast<const void*>(mStageSplitAreaResource.mpArray), static_cast<size_t>(mStageSplitAreaResource.mLength) * 8);
+                    MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mStageSplitAreaResource.mpArray));
+                    mStageSplitAreaResource.mpArray = static_cast<MtObject* *>(t3);
+                    mStageSplitAreaResource.mBufsiz = t2 + 32u;
+                    u32 t4 = mStageSplitAreaResource.mLength;
+                    mStageSplitAreaResource.mLength = t4 + 1u;
+                    mStageSplitAreaResource.mpArray[t4] = static_cast<MtObject*>(t0);
+                    if (mThreadSafe || (cSystem::mJobSafe)) {
+                        if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+                            abort();
+                        }
+                    }
+                }
+            } else {
+                t0->mThisId = thisId;
+                t0->mAreaNo = AreaNo;
+                u32 t1 = mStageSplitAreaResource.mLength;
+                u32 t2 = mStageSplitAreaResource.mBufsiz;
+                if (t1 < t2) {
+                    mStageSplitAreaResource.mLength = t1 + 1u;
+                    mStageSplitAreaResource.mpArray[t1] = static_cast<MtObject*>(t0);
+                    if (mThreadSafe || (cSystem::mJobSafe)) {
+                        if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+                            abort();
+                        }
+                    }
+                } else {
+                    void* t3 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(t2 + 32u) * 8, 16u);
+                    memset(t3, 0, static_cast<size_t>(t2 + 32u) * 8);
+                    memcpy(t3, static_cast<const void*>(mStageSplitAreaResource.mpArray), static_cast<size_t>(mStageSplitAreaResource.mLength) * 8);
+                    MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mStageSplitAreaResource.mpArray));
+                    mStageSplitAreaResource.mpArray = static_cast<MtObject* *>(t3);
+                    mStageSplitAreaResource.mBufsiz = t2 + 32u;
+                    u32 t4 = mStageSplitAreaResource.mLength;
+                    mStageSplitAreaResource.mLength = t4 + 1u;
+                    mStageSplitAreaResource.mpArray[t4] = static_cast<MtObject*>(t0);
+                    if (mThreadSafe || (cSystem::mJobSafe)) {
+                        if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+                            abort();
+                        }
+                    }
+                }
+            }
+        } else {
+            if (mThreadSafe || (cSystem::mJobSafe)) {
+                if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+                    abort();
+                }
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void sSoundExt::releaseBgmSplitAreaResource(uintptr thisId) {
-    DDON_STUB("sSoundExt::releaseBgmSplitAreaResource")
-    /* stub */
+void sSoundExt::releaseBgmSplitAreaResource(uintptr thisId) {
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+            goto region_84dc98;
+        }
+    }
+    u32 length;
+    length = mStageSplitAreaResource.mLength;
+    if (length != 0) {
+        MtObject* * v1_1 = mStageSplitAreaResource.mpArray;
+        u32 i = 0;
+        for (;;) {
+            cSplitBgm* pSplit = static_cast<cSplitBgm*>(v1_1[i]);
+            if (pSplit != nullptr) {
+                if (thisId == pSplit->mThisId) {
+                    if (pSplit->getAreaResource() != nullptr) {
+                        pSplit->getAreaResource()->release();
+                    }
+                    break;
+                }
+            }
+            if ((i + 1u) < length) {
+                i = i + 1u;
+            } else {
+                goto region_84dc76;
+            }
+        }
+        if (mStageSplitAreaResource.mAutoDelete) {
+            if (mStageSplitAreaResource.mpArray[static_cast<int>(i)] != nullptr) {
+                delete mStageSplitAreaResource.mpArray[static_cast<int>(i)];
+            }
+        }
+        u32 v4_0 = mStageSplitAreaResource.mLength;
+        if (static_cast<int>(i + 1u) < static_cast<int>(v4_0)) {
+            int v4_1 = static_cast<int>(i + 1u);
+            for (u32 v4_3 = i;;) {
+                mStageSplitAreaResource.mpArray[static_cast<int>(v4_3)] = mStageSplitAreaResource.mpArray[v4_1];
+                if (v4_0 != static_cast<unsigned int>(v4_1 + 1)) {
+                    v4_3 = v4_1;
+                    v4_1 = v4_1 + 1;
+                } else {
+                    break;
+                }
+            }
+        }
+        mStageSplitAreaResource.mLength = v4_0 - 1u;
+    }
+    region_84dc76:;
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexUnlock(&mCS.mCSection) == 0) {
+            return;
+        }
+    } else {
+        return;
+    }
+    region_84dc98:;
+    abort();
 }
 
 cSplitBgm* sSoundExt::getSplitAreaBgmInfo(s8 areaNo) {
-    // Approximate from the ELF
-    if (mStageSplitAreaResource.mLength != 0) {
-        u32 i = 0;
-        do {
-            if (mStageSplitAreaResource.mpArray[i] != nullptr) {
-                if (static_cast<unsigned int>(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mStageSplitAreaResource.mpArray[i]) + 24)) == static_cast<unsigned int>(areaNo)) {
-                    return static_cast<cSplitBgm*>(mStageSplitAreaResource.mpArray[i]);
-                }
-            }
-            i += 1u;
-        } while (i < mStageSplitAreaResource.mLength);
+    u32 length = mStageSplitAreaResource.length();
+    for (u32 i = 0; i < length; i++) {
+        cSplitBgm* pSplit = mStageSplitAreaResource.at(i);
+        if (pSplit != nullptr && pSplit->getAreaNo() == areaNo) {
+            return pSplit;
+        }
     }
     return nullptr;
 }
 
-__attribute__((weak)) void sSoundExt::setSePause(bool bpause) {
-    DDON_STUB("sSoundExt::setSePause")
-    /* stub */
+void sSoundExt::setSePause(bool bpause) {
+    u32 snum = sSound::getInstance()->getSeVoiceNum();
+    for (u32 scnt = 0; scnt < snum; scnt++) {
+        SeVoice* pv = &sSound::getInstance()->mSeVoice[scnt];
+        if (pv->mStatus == VOICE_STATUS_STOP) {
+            continue;
+        }
+        rSoundRequest* prsrq = pv->getRequest();
+        if (prsrq == nullptr) {
+            continue;
+        }
+        if (pv->mReqNo == 0xFFFFFFFF) {
+            continue;
+        }
+        s32 fno = getSeFreeArea(prsrq, pv->mReqNo, 10);
+        switch (fno) {
+        case 50:
+        case 60:
+        case 70:
+            if (bpause) {
+                pv->pause();
+            } else {
+                pv->resume();
+            }
+            break;
+        default:
+            break;
+        }
+    }
 }
 
-__attribute__((weak)) void sSoundExt::moveShareNG() {
-    DDON_STUB("sSoundExt::moveShareNG")
-    /* stub */
+void sSoundExt::moveShareNG() {
+    bool bShareNG = false;
+    lock();
+    u32 snum = sSound::getInstance()->getStreamVoiceNum();
+    for (u32 scnt = 0; scnt < snum; scnt++) {
+        const sSound::StreamVoice* pv = sSound::getInstance()->getStreamVoice(scnt);
+        if (pv && pv->mStatus != sSound::VOICE_STATUS_STOP) {
+            const sSound::StreamVoice* pStream = pv;
+            rSoundStreamRequest* prsr = pStream->getRequest();
+            u32 reqNo = pStream->mReqNo;
+            if (prsr) {
+                s32 fano = 15;
+                s32 faval = getStreamFreeArea(prsr, reqNo, fano);
+                if (faval == 1) {
+                    bShareNG = true;
+                }
+            }
+        }
+    }
+    unlock();
+    if (sGUI::getInstance()) {
+        if (bShareNG != mbShareNG) {
+            if (bShareNG) {
+                static_cast<sGUIExt*>(sGUI::getInstance())->setPS4ShareNG(true);
+            } else {
+                static_cast<sGUIExt*>(sGUI::getInstance())->setPS4ShareNG(false);
+            }
+            mbShareNG = bShareNG;
+        }
+    }
 }
 
 void sSoundExt::setEQDistToArea(u32 i, f32 dist) {
@@ -1404,7 +3770,6 @@ __attribute__((weak)) void sSoundExt::moveWeatherVolumeChange(sSound::VoiceAcces
 }
 
 void sSoundExt::changeSubMixer(u32 no) {
-    // Approximate from the ELF
     if (mpSoundSubMixer != nullptr) {
         rSoundSubMixerSet::BasicSubMixers* pBasicSubMixer = getSoundSubMixerSetResource()->getBasicSubMixers(no);
         if (pBasicSubMixer != nullptr) {
@@ -1487,7 +3852,6 @@ void sSoundExt::setSeVolumeOfAllRatio(rSoundRequest* pRequest, const u32 reqNo, 
 }
 
 rSoundStreamRequest* sSoundExt::getNoStopStream(const MtDTI* pdti) {
-    // Approximate from the ELF
     for (unsigned int i0_1 = 0; i0_1 <= 7u; i0_1 = i0_1 + 1u) {
         if (pdti == mNoStopStream[i0_1].mpNoStopStreamDTI) {
             return mNoStopStream[i0_1].getStreamRequest();
@@ -1517,7 +3881,6 @@ void sSoundExt::returnTicketNoStopAtream() {
 }
 
 bool sSoundExt::setNoStopStream(rSoundStreamRequest* pRequest, const MtDTI* pdti) {
-    // Approximate from the ELF
     unsigned int v2_0;
     if (pRequest != nullptr) {
         for (unsigned int i0_1 = 0; i0_1 <= 7u; i0_1 = i0_1 + 1u) {
@@ -1537,7 +3900,6 @@ bool sSoundExt::setNoStopStream(rSoundStreamRequest* pRequest, const MtDTI* pdti
 }
 
 bool sSoundExt::releaseNoStopStream(rSoundStreamRequest* pRequest) {
-    // Approximate from the ELF
     bool b2_0;
     if (pRequest == nullptr) {
         b2_0 = false;
@@ -1556,7 +3918,7 @@ bool sSoundExt::releaseNoStopStream(rSoundStreamRequest* pRequest) {
     return b2_0;
 }
 
-__attribute__((weak)) void sSoundExt::releaseNoStopStreamAll() {
+void sSoundExt::releaseNoStopStreamAll() {
     if (mNoStopStream[0].getStreamRequest() != nullptr) {
         mNoStopStream[0].getStreamRequest()->release();
         mNoStopStream[0].mpNoStopStreamDTI = nullptr;
@@ -1600,7 +3962,6 @@ __attribute__((weak)) void sSoundExt::releaseNoStopStreamAll() {
 }
 
 sSoundExt::cNonStopStream* sSoundExt::checkNoStopStream(rSoundStreamRequest* pRequest) {
-    // Approximate from the ELF
     u32 i = 0;
     cNonStopStream* p2 = &mNoStopStream[0];
     if (pRequest != nullptr) {
@@ -1622,9 +3983,98 @@ __attribute__((weak)) void sSoundExt::stopAllStreamEx() {
     /* stub */
 }
 
-__attribute__((weak)) void sSoundExt::moveVolumeCtrl() {
-    DDON_STUB("sSoundExt::moveVolumeCtrl")
-    /* stub */
+void sSoundExt::moveVolumeCtrl() {
+    if (mGameVolCtrlFadeStatus != 2) {
+        if (mGameVolCtrlFadeStatus != 1) {
+            return;
+        } else {
+            f32 v4_2 = mGameVolCtrlFadeVolumeRatio;
+            f32 t4 = sMain::getInstance()->mDeltaTime;
+            f32 t5 = mGameVolCtrlFadeVolume;
+            mGameVolCtrlFadeVolume = t5 + (v4_2 * t4);
+            f32 v4_1;
+            f32 v5_1;
+            if (v4_2 > 0.0f) {
+                f32 t6 = mGameVolCtrlFadeTargetVolume;
+                if (mGameVolCtrlFadeVolume >= t6) {
+                    mGameVolCtrlFadeVolume = t6;
+                    mGameVolCtrlFadeStatus = 0;
+                    v5_1 = t6;
+                    goto region_8513cb;
+                } else {
+                    v4_1 = t5 + (v4_2 * t4);
+                }
+            } else {
+                v4_1 = t5 + (v4_2 * t4);
+            }
+            if (0.0f > v4_2) {
+                f32 t7 = mGameVolCtrlFadeTargetVolume;
+                if (t7 >= v4_1) {
+                    mGameVolCtrlFadeVolume = t7;
+                    mGameVolCtrlFadeStatus = 0;
+                    v5_1 = t7;
+                } else {
+                    v5_1 = v4_1;
+                }
+            } else {
+                v5_1 = v4_1;
+            }
+            region_8513cb:;
+            if (v5_1 > 1.0f) {
+                mGameVolCtrlFadeVolume = 1.0f;
+                mGameVolCtrlVolume = 1.0f;
+                return;
+            }
+            if (0.0f > v5_1) {
+            } else {
+                mGameVolCtrlVolume = v5_1;
+                return;
+            }
+        }
+    } else {
+        f32 v0_2 = mGameVolCtrlFadeVolumeRatio;
+        f32 t0 = sMain::getInstance()->mDeltaTime;
+        f32 t1 = mGameVolCtrlFadeVolume;
+        mGameVolCtrlFadeVolume = t1 + (v0_2 * t0);
+        f32 v0_1;
+        f32 v1_1;
+        if (0.0f > v0_2) {
+            f32 t2 = mGameVolCtrlFadeTargetVolume;
+            if (t2 >= mGameVolCtrlFadeVolume) {
+                mGameVolCtrlFadeVolume = t2;
+                mGameVolCtrlFadeStatus = 0;
+                v1_1 = t2;
+                goto region_85139f;
+            } else {
+                v0_1 = t1 + (v0_2 * t0);
+            }
+        } else {
+            v0_1 = t1 + (v0_2 * t0);
+        }
+        if (v0_2 > 0.0f) {
+            f32 t3 = mGameVolCtrlFadeTargetVolume;
+            if (v0_1 >= t3) {
+                mGameVolCtrlFadeVolume = t3;
+                mGameVolCtrlFadeStatus = 0;
+                v1_1 = t3;
+            } else {
+                v1_1 = v0_1;
+            }
+        } else {
+            v1_1 = v0_1;
+        }
+        region_85139f:;
+        if (0.0f > v1_1) {
+        } else {
+            if (v1_1 > 1.0f) {
+            } else {
+                mGameVolCtrlVolume = v1_1;
+                return;
+            }
+        }
+    }
+    mGameVolCtrlFadeVolume = 0.0f;
+    mGameVolCtrlVolume = 0.0f;
 }
 
 __attribute__((weak)) bool sSoundExt::calcOptionVolumeRate(sSound::VoiceAccessor& va, f32* pRate) {
@@ -1632,9 +4082,28 @@ __attribute__((weak)) bool sSoundExt::calcOptionVolumeRate(sSound::VoiceAccessor
     return {};
 }
 
-__attribute__((weak)) bool sSoundExt::calcOptionVolumeRate(rSoundRequest* pRequest, u32 reqNo, f32* pRate) {
-    DDON_STUB("sSoundExt::calcOptionVolumeRate")
-    return {};
+bool sSoundExt::calcOptionVolumeRate(rSoundRequest* pRequest, u32 reqNo, f32* pRate) {
+    u32 category = OPT_CATEGORY_NUM;
+    u32 item = OPT_VOL_SE_NUM;
+    f32 rate = 1.0f;
+    bool isResult = false;
+    if (pRequest) {
+        rSoundRequest::Element* pElement = pRequest->getElement(reqNo);
+        if (pElement) {
+            u8 optVal = pElement->mFreeArea10;
+            if (searchOptionChannel(category, item, optVal)) {
+                rate = getOptVolume(category, item);
+                if (category == OPT_CATEGORY_VOICE || category == OPT_CATEGORY_SE ||
+                    (category == OPT_CATEGORY_SYSTEM && item != OPT_VOL_SE_00 && item != OPT_VOL_SE_02)) {
+                    rate *= mGameVolCtrlVolume;
+                }
+                rate = 1.0f < rate ? 1.0f : rate;
+                isResult = true;
+            }
+        }
+    }
+    *pRate = rate;
+    return isResult;
 }
 
 __attribute__((weak)) void sSoundExt::setOptVolumeFromSaveData() {
@@ -1696,14 +4165,11 @@ void sSoundExt::setMasterVolumeParam(u32 fadeType, f32 fadeTime, f32 volume) {
     }
 }
 
-__attribute__((weak)) void sSoundExt::setOptVolume(u32 category, u32 item, f32 vol) {
-    DDON_STUB("sSoundExt::setOptVolume")
-    /* stub */
+void sSoundExt::setOptVolume(u32 category, u32 item, f32 vol) {
+    if (mLocalVolume[category][item] != vol) {
+        mLocalVolume[category][item] = vol;
+    }
 }
-
-inline sSoundExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sSoundExt::MyDTI sSoundExt::DTI("sSoundExt", &::sSound::DTI, 0x483E0ul, 0u, 0u);
 
 MtObject* sSoundExt::MyDTI::newInstance() const {
     return new (16u) sSoundExt(0u, 0u, static_cast<sSound::SOUNDDRIVER_INIT_PARAM*>(nullptr));
@@ -1721,14 +4187,20 @@ sSoundExt::cVoiceRequest::~cVoiceRequest() {
     mpResource = nullptr;
 }
 
-__attribute__((weak)) bool sSoundExt::cVoiceRequest::sortByPrio(const sSoundExt::cVoiceRequest* src, const sSoundExt::cVoiceRequest* dst, u32 param) {
-    DDON_STUB("sSoundExt::cVoiceRequest::sortByPrio")
-    return {};
+bool sSoundExt::cVoiceRequest::sortByPrio(const sSoundExt::cVoiceRequest* src, const sSoundExt::cVoiceRequest* dst, u32 param) {
+    u32 priSrc = const_cast<sSoundExt::cVoiceRequest*>(src)->getPrio();
+    u32 priDst = const_cast<sSoundExt::cVoiceRequest*>(dst)->getPrio();
+    if (param != 0) {
+        if (priSrc < priDst) {
+            return true;
+        }
+    } else {
+        if (priSrc > priDst) {
+            return true;
+        }
+    }
+    return false;
 }
-
-inline sSoundExt::cVoiceRequest::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sSoundExt::cVoiceRequest::MyDTI sSoundExt::cVoiceRequest::DTI("sSoundExt::cVoiceRequest", &::MtObject::DTI, 48ul, 0u, 0u);
 
 MtObject* sSoundExt::cVoiceRequest::MyDTI::newInstance() const {
     return new (16u) sSoundExt::cVoiceRequest;
@@ -1738,13 +4210,30 @@ const MtDTI& sSoundExt::cNonStopStream::getDTI() const {
     return sSoundExt::cNonStopStream::DTI;
 }
 
+MtObject* sSoundExt::cNonStopStream::MyDTI::newInstance() const {
+    return new (16u) sSoundExt::cNonStopStream;
+}
+
+__attribute__((weak)) void intersectVolume(sSound::VoiceAccessor& va, void* arg) {
+    DDON_STUB("intersectVolume")
+    /* stub */
+}
+
+inline sSoundExt::cVoiceRequest::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sSoundExt::cVoiceRequest::MyDTI sSoundExt::cVoiceRequest::DTI("sSoundExt::cVoiceRequest", &::MtObject::DTI, 48ul, 0u, 0u);
+
 inline sSoundExt::cNonStopStream::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 sSoundExt::cNonStopStream::MyDTI sSoundExt::cNonStopStream::DTI("sSoundExt::cNonStopStream", &::MtObject::DTI, 24ul, 0u, 0u);
 
-MtObject* sSoundExt::cNonStopStream::MyDTI::newInstance() const {
-    return new (16u) sSoundExt::cNonStopStream;
-}
+inline sSoundExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sSoundExt::MyDTI sSoundExt::DTI("sSoundExt", &::sSound::DTI, 0x483E0ul, 0u, 0u);
+
+inline cSplitBgm::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cSplitBgm::MyDTI cSplitBgm::DTI("cSplitBgm", &::MtObject::DTI, 32ul, 0u, 0u);
 
 template MtTypedArray<cSplitBgm>::~MtTypedArray();
 

@@ -13,6 +13,7 @@ class MtAllocator;
 class MtDTI;
 class MtPropertyList;
 class MtString;
+namespace nZone { class cContentsPool; }
 namespace nZone { class cLayoutElement; }
 
 // Declarations
@@ -27,6 +28,8 @@ using u32 = unsigned int;
 
 class cZoneContents : public MtObject
 {
+    friend class nZone::cContentsPool;
+    friend class nZone::cLayoutElement;
 public:
     class MyDTI;
     struct stContentsDrawInfo;

@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <ymath.h>
 #include "rVertices.h"
 #include "../MT/MtAllocator.h"
 #include "../MT/MtDTI.h"
@@ -9,6 +10,7 @@
 #include "../MT/MtMemory.h"
 #include "../MT/MtMemoryAllocator.h"
 #include "../MT/MtObject.h"
+#include "../MT/MtProfiler.h"
 #include "../MT/MtProperty.h"
 #include "../MT/MtPropertyList.h"
 #include "../MT/MtStream.h"
@@ -17,7 +19,64 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) void rVertices::usage() {
+const MtDTI& rNulls::getDTI() const {
+    return rNulls::DTI;
+}
+
+rNulls::~rNulls() {
+    MtMemoryAllocator::getAllocator(rNulls::DTI)->memFree(static_cast<void*>(mpNulls));
+    mpNulls = nullptr;
+}
+
+MT_CTSTR rNulls::getExt() const {
+    return "nls";
+}
+
+__attribute__((weak)) bool rNulls::load(MtStream& in) {
+    DDON_STUB("rNulls::load")
+    return {};
+}
+
+bool rNulls::save(MtStream& out) {
+    HEADER hdr;
+    hdr.magic = 0x534C4E;
+    hdr.version = 5;
+    hdr.num = *reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(this) + 120);
+    hdr.type = mType;
+    out.write(static_cast<const void*>(&hdr), 12u);
+    out.write(static_cast<const void*>(mpNulls), mCount * 240u);
+    return true;
+}
+
+void rNulls::clear() {
+    MtMemoryAllocator::getAllocator(rNulls::DTI)->memFree(static_cast<void*>(mpNulls));
+    mpNulls = nullptr;
+}
+
+void rNulls::createProperty(MtPropertyList& s) {
+    this->cResource::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "NullsCount", &mCount, 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mType", &mType, 1u, 0u);
+}
+
+MtUI* rNulls::createUI(MtProperty& prop) {
+    return this->cResource::createUI(prop);
+}
+
+u32 rNulls::getNullCount() const {
+    return mCount;
+}
+
+__attribute__((weak)) const MtMatrix rNulls::getMatrix(u32 i) {
+    DDON_STUB("rNulls::getMatrix")
+    __builtin_unreachable();
+}
+
+MtObject* rNulls::MyDTI::newInstance() const {
+    return new (16u) rNulls;
+}
+
+void rVertices::usage() {
 }
 
 const MtDTI& rVertices::getDTI() const {
@@ -29,7 +88,6 @@ MT_CTSTR rVertices::getExt() const {
 }
 
 bool rVertices::load(MtStream& in) {
-    // Approximate from the ELF
     u32 fileSize = in.getLength();
     if (fileSize != 0) {
         u8* pTempBuff = static_cast<u8*>(MtMemory::mpAllocatorType[7]->memAlloc(fileSize, 16u));
@@ -142,7 +200,7 @@ static auto ddon_emit_0x01b95760 __attribute__((used)) = &rVertices::getVertexNu
 
 static auto ddon_emit_0x01b95740 __attribute__((used)) = &rVertices::getResourceSize;
 
-__attribute__((weak)) void rVertices::setDummyU32(u32) {
+void rVertices::setDummyU32(u32) {
 }
 
 rVertices::~rVertices() {
@@ -153,11 +211,15 @@ rVertices::~rVertices() {
     mParamBuffSize = 0;
 }
 
+MtObject* rVertices::MyDTI::newInstance() const {
+    return new (16u) rVertices;
+}
+
 inline rVertices::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 rVertices::MyDTI rVertices::DTI("rVertices", &::cResource::DTI, 128ul, 0u, 0u);
 
-MtObject* rVertices::MyDTI::newInstance() const {
-    return new (16u) rVertices;
-}
+inline rNulls::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rNulls::MyDTI rNulls::DTI("rNulls", &::cResource::DTI, 128ul, 0u, 0u);
 

@@ -189,6 +189,14 @@ inline void uGUIPopNumber01::setUnit(uGUIBase* pUnit) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline bool uGUIPopNumber01::isDecideEnd() {
+    return mFlowEndType == END_DECIDE;
+}
+
+inline void uGUIPopNumber01::setDefaultDecide(bool flag) {
+    mIsDefaultDecide = flag;
+}
+
 inline MtAllocator* uGUIPopNumber01::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIPopNumber01::DTI);
 }

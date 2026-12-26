@@ -157,6 +157,14 @@ inline void* MtGeomCapsule::operator new(size_t sz, void* p_addr) {
 #include "MtAllocator.h"
 #include "MtMemoryAllocator.h"
 
+inline MtGeomCapsule::MtGeomCapsule() : MtGeomConvex(MtGeometry::TYPE_CAPSULE) {
+    // unproven
+}
+
+inline MtGeomCapsule::MtGeomCapsule(const MtVector3& _p0, const MtVector3& _p1, f32 _r) : MtGeomConvex(TYPE_CAPSULE), mCapsule(_p0, _p1, _r) {
+    // unproven
+}
+
 inline void MtGeomCapsule::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::MtGeomCapsule::DTI)->memFree(p_addr);
 }

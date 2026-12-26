@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <sce_atomic.h>
+#include <system_error>
 #include "cItemParam.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -10,6 +11,7 @@
 #include "../../MT/MtString.h"
 #include "cNetGameServer.h"
 #include "nCharacterData.h"
+#include "../../generated/shared/nGUIExt.constants.h"
 #include "rItemList.h"
 #include "sItemManager.h"
 #include "../../XFramework/sNetwork.h"
@@ -23,7 +25,6 @@ const MtDTI& cCraftParam::getDTI() const {
 }
 
 cCraftParam::cCraftParam() {
-    // Approximate from the ELF
     init();
 }
 
@@ -36,7 +37,6 @@ void cCraftParam::createProperty(MtPropertyList& s) {
 }
 
 void cCraftParam::init() {
-    // Approximate from the ELF
     mCraftPlusParam = 0;
     mCraftElementItemNo[2] = 0;
     mCraftElementItemNo[3] = 0;
@@ -49,7 +49,6 @@ void cCraftParam::init() {
 }
 
 void cCraftParam::copyParam(const cCraftParam* pSrc, rItemList::rItemParam* pItemParam) {
-    // Approximate from the ELF
     if (pSrc == nullptr) {
         return;
     }
@@ -108,16 +107,10 @@ void cCraftParam::setPlusParam(u8 plus, rItemList::rItemParam* pItemParam) {
 }
 
 u32 cCraftParam::getElementEquipNum() const {
-    // Approximate from the ELF
     return static_cast<u32>(((((mCraftElementItemNo[0] != 0) - (mCraftElementItemNo[1] <= 0u)) - (mCraftElementItemNo[2] <= 0u)) - (mCraftElementItemNo[3] <= 0u)) + 3);
 }
 
-inline cCraftParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cCraftParam::MyDTI cCraftParam::DTI("cCraftParam", &::MtObject::DTI, 64ul, 0u, 0u);
-
 MtObject* cCraftParam::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cCraftParam;
 }
 
@@ -130,12 +123,10 @@ void* cItemParam::operator new(size_t sz, u32 align) {
 }
 
 cItemParam::cItemParam() {
-    // Approximate from the ELF
     init(0u);
 }
 
 void cItemParam::init(u32 key) {
-    // Approximate from the ELF
     mItemParam.mItemNo = 0;
     mItemParam.mItemNum_Guard = 0;
     mItemParam.mFlag = 0;
@@ -207,7 +198,6 @@ u8 cItemParam::getColorSortNo() const {
 }
 
 bool cItemParam::isPlayerEquip() const {
-    // Approximate from the ELF
     if (mEquipCharID != 0) {
         if ((mEquipCharType == 1) && (mEquipCharID == static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mLobbyCharacterId)) {
             return true;
@@ -217,7 +207,6 @@ bool cItemParam::isPlayerEquip() const {
 }
 
 bool cItemParam::isPawnEquip() const {
-    // Approximate from the ELF
     if (mEquipCharID != 0) {
         if ((mEquipCharType == 2) && (mEquipCharID != static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mLobbyCharacterId)) {
             return true;
@@ -226,14 +215,18 @@ bool cItemParam::isPawnEquip() const {
     return false;
 }
 
-__attribute__((weak)) rItemList::ITEM_CATEGORY cItemParam::getItemCategory() {
-    DDON_STUB("cItemParam::getItemCategory")
-    return {};
+rItemList::ITEM_CATEGORY cItemParam::getItemCategory() {
+    if ((mpItemResParam == nullptr) && ((mpItemResParam = sItemManager::getInstance()->getItemParam(mItemParam.mItemNo)) == nullptr)) {
+        return rItemList::CATEGORY_NONE;
+    }
+    return mpItemResParam->getItemCategory();
 }
 
-__attribute__((weak)) u64 cItemParam::getItemPrice() {
-    DDON_STUB("cItemParam::getItemPrice")
-    return {};
+u64 cItemParam::getItemPrice() {
+    if ((mpItemResParam == nullptr) && ((mpItemResParam = sItemManager::getInstance()->getItemParam(mItemParam.mItemNo)) == nullptr)) {
+        return 0;
+    }
+    return mpItemResParam->getPrice();
 }
 
 MT_CTSTR cItemParam::getItemName() {
@@ -243,17 +236,30 @@ MT_CTSTR cItemParam::getItemName() {
     return mpItemResParam->getItemName();
 }
 
-__attribute__((weak)) u8 cItemParam::getElementSlot() {
-    DDON_STUB("cItemParam::getElementSlot")
-    return {};
+u8 cItemParam::getElementSlot() {
+    if (mpItemResParam == nullptr) {
+        rItemList::rItemParam* t0 = sItemManager::getInstance()->getItemParam(mItemParam.mItemNo);
+        if ((mpItemResParam = t0) != nullptr) {
+            u8 elementSlotNum = t0->getEleSlot();
+            return static_cast<unsigned char>(mCraftParam.mCraftPlusParam + elementSlotNum);
+        } else {
+            return 0;
+        }
+    } else {
+        u8 elementSlotNum = mpItemResParam->getEleSlot();
+        return static_cast<unsigned char>(mCraftParam.mCraftPlusParam + elementSlotNum);
+    }
+}
+
+MtObject* cItemParam::MyDTI::newInstance() const {
+    return new (16u) cItemParam;
 }
 
 inline cItemParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cItemParam::MyDTI cItemParam::DTI("cItemParam", &::MtObject::DTI, 120ul, 0u, 0u);
 
-MtObject* cItemParam::MyDTI::newInstance() const {
-    // Approximate from the ELF
-    return new (16u) cItemParam;
-}
+inline cCraftParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cCraftParam::MyDTI cCraftParam::DTI("cCraftParam", &::MtObject::DTI, 64ul, 0u, 0u);
 

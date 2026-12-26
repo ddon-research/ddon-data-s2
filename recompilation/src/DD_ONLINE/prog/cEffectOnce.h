@@ -30,6 +30,7 @@ using u32 = unsigned int;
 
 class cOnceRequestEffectTypeData : public MtObject
 {
+    friend class cOnceRequestEffectTypeSuperErosionCam;
     friend class cOnceRequestEffectTypeSuperErosionCamData;
 public:
     class MyDTI;
@@ -71,6 +72,7 @@ public:
 
 class cOnceRequestEffectTypeSuperErosionCamData : public cOnceRequestEffectTypeData
 {
+    friend class cOnceRequestEffectTypeSuperErosionCam;
 public:
     class MyDTI;
 public:
@@ -106,6 +108,7 @@ public:
 
 class cOnceRequestEffectType : public MtObject
 {
+    friend class cOnceRequestEffectTypeSuperErosionCam;
 public:
     class MyDTI;
 public:
@@ -185,14 +188,16 @@ inline void* cOnceRequestEffectType::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline cOnceRequestEffectType::cOnceRequestEffectType() {
-    this->mORETD.::MtArray::mpArray = nullptr;
-    this->mORETD.::MtArray::mLength = 0;
-    this->mORETD.::MtArray::mBufsiz = 0;
+inline u32 cOnceRequestEffectType::getDataNum() {
+    return this->mORETD.::MtArray::length();
 }
 
 inline void* cOnceRequestEffectTypeData::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline bool cOnceRequestEffectTypeData::getIsDraw() {
+    return this->mIsDraw;
 }
 
 inline void* cOnceRequestEffectTypeSuperErosionCam::operator new(size_t sz, void* p_addr) {
@@ -206,6 +211,46 @@ inline void* cOnceRequestEffectTypeSuperErosionCamData::operator new(size_t sz, 
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline void cOnceRequestEffectType::addData(cOnceRequestEffectTypeData* add) {
+    mORETD.add(add);
+}
+
+inline cOnceRequestEffectType::cOnceRequestEffectType() {
+    init();
+}
+
+inline cOnceRequestEffectTypeData* cOnceRequestEffectType::getData(u32 idx) {
+    return static_cast<cOnceRequestEffectTypeData*>(mORETD.MtArray::operator[](idx));
+}
+
+inline void cOnceRequestEffectTypeData::setEffect(uEffectExt* set) {
+    mpEffect = set;
+}
+
+inline void cOnceRequestEffectTypeSuperErosionCam::addData(cOnceRequestEffectTypeSuperErosionCamData* add) {
+    cOnceRequestEffectType::addData(add);
+}
+
+inline cOnceRequestEffectTypeSuperErosionCamData* cOnceRequestEffectTypeSuperErosionCam::getData(u32 idx) {
+    return static_cast<cOnceRequestEffectTypeSuperErosionCamData*>(cOnceRequestEffectType::getData(idx));
+}
+
+inline void* cOnceRequestEffectTypeSuperErosionCam::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cOnceRequestEffectTypeSuperErosionCam::DTI)->memAlloc(sz, align, ::cOnceRequestEffectTypeSuperErosionCam::DTI.::MtDTI::getID());
+}
+
+inline MtAllocator* cOnceRequestEffectTypeSuperErosionCamData::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cOnceRequestEffectTypeSuperErosionCamData::DTI);
+}
+
+inline void* cOnceRequestEffectTypeSuperErosionCamData::operator new(size_t sz, u32 align) {
+    return ::cOnceRequestEffectTypeSuperErosionCamData::getAllocator()->memAlloc(sz, align, ::cOnceRequestEffectTypeSuperErosionCamData::DTI.getID());
+}
+
+inline void cOnceRequestEffectTypeSuperErosionCamData::setEnemy(uEnemy* set) {
+    mpEnemy = set;
+}
 
 inline void* cOnceRequestEffectType::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cOnceRequestEffectType::DTI)->memAlloc(sz, align, ::cOnceRequestEffectType::DTI.::MtDTI::getID());

@@ -192,6 +192,14 @@ inline void* sIME::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline sIME* sIME::getInstance() {
+    return ::sIME::mpInstance;
+}
+
+inline bool sIME::isActive() const {
+    return this->mActive;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"

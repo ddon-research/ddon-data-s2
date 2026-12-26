@@ -54,9 +54,14 @@ rFieldAreaAdjoinList::cAdjoinInfo* rFieldAreaAdjoinList::getNextStageAdjoinInfo(
     return v3_0;
 }
 
-__attribute__((weak)) u32 rFieldAreaAdjoinList::getNextStageAdjoinInfoNum(s32 destinationStageNo) const {
-    DDON_STUB("rFieldAreaAdjoinList::getNextStageAdjoinInfoNum")
-    return {};
+u32 rFieldAreaAdjoinList::getNextStageAdjoinInfoNum(s32 destinationStageNo) const {
+    u32 num = 0;
+    for (u32 i = 0; i < mArrayNum; i++) {
+        if (mpArray[i].mDestinationStageNo == destinationStageNo) {
+            num++;
+        }
+    }
+    return num;
 }
 
 MT_CTSTR rFieldAreaAdjoinList::getExt() const {
@@ -91,7 +96,7 @@ rFieldAreaAdjoinList::~rFieldAreaAdjoinList() {
     mArrayNum = 0;
 }
 
-__attribute__((weak)) bool rFieldAreaAdjoinList::load(MtStream& in) {
+bool rFieldAreaAdjoinList::load(MtStream& in) {
     MtDataReader r(in, MtDataReader::DEFAULT_BUFFERSIZE);
     u32 header = r.readU32();
     if (header != 0x414146u) {
@@ -116,7 +121,7 @@ __attribute__((weak)) bool rFieldAreaAdjoinList::load(MtStream& in) {
     return true;
 }
 
-__attribute__((weak)) bool rFieldAreaAdjoinList::save(MtStream& out) {
+bool rFieldAreaAdjoinList::save(MtStream& out) {
     MtDataWriter w(out, MtDataWriter::DEFAULT_BUFFERSIZE, MtDataWriter::DEFAULT_LABELSIZE);
     w.writeU32(0x414146u);
     w.writeU32(2u);
@@ -145,7 +150,6 @@ const MtDTI& rFieldAreaAdjoinList::cAdjoinInfo::getDTI() const {
 }
 
 rFieldAreaAdjoinList::cAdjoinInfo::~cAdjoinInfo() {
-    // Approximate from the ELF
     if (mPositions.mLength != 0) {
         u32 v0_0 = mPositions.mLength;
         unsigned int i0_3 = 0;

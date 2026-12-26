@@ -20,6 +20,7 @@ class MtDTI;
 class cQuestTask;
 namespace nQuest { class QUEST_ID; }
 namespace nQuest { class SCHEDULE_ID; }
+class sQuestManagerExt;
 
 // Declarations
 class cQuestManagerBase;
@@ -36,6 +37,7 @@ using u32 = unsigned int;
 
 class cQuestManagerBase : public MtObject
 {
+    friend class sQuestManagerExt;
 public:
     class MyDTI;
 public:

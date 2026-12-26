@@ -1,7 +1,11 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cEmRandomCtrl.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nObjCollision.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "sObjCollision.h"
 #include "uCharacter.h"
 #ifndef DDON_STUB
@@ -15,19 +19,45 @@ cEmRandomCtrl::cEmRandomCtrl() {
     mRandomW = 0xD9A8FDA2;
 }
 
-__attribute__((weak)) void cEmRandomCtrl::randomDamageVec(nObjCollision::stDmageVecInfo& vecInfo, uCharacter* pEnemy) {
-    DDON_STUB("cEmRandomCtrl::randomDamageVec")
-    /* stub */
+void cEmRandomCtrl::randomDamageVec(nObjCollision::stDmageVecInfo& vecInfo, uCharacter* pEnemy) {
+    if (pEnemy == nullptr) {
+        return;
+    }
+    init(pEnemy->getUnitParam());
+    nrand();
+    nrand();
+    nrand();
+    f32 rateMax = sObjCollision::getInstance()->getSystemParam(sObjCollision::EM_BLOW_RANDOM_DIS_MAX);
+    f32 rateMin = sObjCollision::getInstance()->getSystemParam(sObjCollision::EM_BLOW_RANDOM_DIS_MIN);
+    f32 rate = rateMin + (rateMax - rateMin) * randomF32();
+    vecInfo.mSpeedY *= rate;
+    vecInfo.mSpeedXZ *= rate;
 }
 
-__attribute__((weak)) f32 cEmRandomCtrl::makeRandomDownTime(uCharacter* pEnemy) {
-    DDON_STUB("cEmRandomCtrl::makeRandomDownTime")
-    return {};
+f32 cEmRandomCtrl::makeRandomDownTime(uCharacter* pEnemy) {
+    if (pEnemy == nullptr) {
+        return 0.0f;
+    }
+    init(pEnemy->getUnitParam());
+    nrand();
+    nrand();
+    nrand();
+    f32 maxTime = sObjCollision::getInstance()->getSystemParam(sObjCollision::EM_BLOW_RANDOM_TIME_MAX);
+    return maxTime * randomF32();
 }
 
-__attribute__((weak)) f32 cEmRandomCtrl::makeRandomErosionTime(f32 time, uCharacter* pEnemy) {
-    DDON_STUB("cEmRandomCtrl::makeRandomErosionTime")
-    return {};
+f32 cEmRandomCtrl::makeRandomErosionTime(f32 time, uCharacter* pEnemy) {
+    if (pEnemy == nullptr) {
+        return 0.0f;
+    }
+    init(pEnemy->getUnitParam());
+    nrand();
+    nrand();
+    nrand();
+    f32 rateMax = sObjCollision::getInstance()->getSystemParam(sObjCollision::EM_BLOW_RANDOM_DIS_MAX);
+    f32 rateMin = sObjCollision::getInstance()->getSystemParam(sObjCollision::EM_BLOW_RANDOM_DIS_MIN);
+    f32 rate = rateMin + (rateMax - rateMin) * randomF32();
+    return rate * time;
 }
 
 __attribute__((weak)) f32 cEmRandomCtrl::makeRandomErosionScale(f32 scaleMax, f32 scaleMin, uCharacter* pEnemy) {

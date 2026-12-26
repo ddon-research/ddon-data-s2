@@ -24,7 +24,6 @@ inline cJointEx2::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 
 cJointEx2::MyDTI cJointEx2::DTI("cJointEx2", &::MtObject::DTI, 64ul, 0u, 0u);
 
 MtObject* cJointEx2::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cJointEx2;
 }
 
@@ -32,21 +31,17 @@ const MtDTI& rJointEx2::getDTI() const {
     return rJointEx2::DTI;
 }
 
-rJointEx2::~rJointEx2() {
-    // Approximate from the ELF
-}
-
-__attribute__((weak)) bool rJointEx2::loadData(MtDataReader& r, cJointEx2* pData) {
-        nDDOIO::readData(r, pData->mJntNo);
-        nDDOIO::readData(r, pData->mRefJntNo);
-        nDDOIO::readData(r, pData->mAxis);
-        nDDOIO::readData(r, pData->mLimitAxis);
-        nDDOIO::readData(r, pData->mRate);
-        nDDOIO::readData(r, pData->mTwistRate);
-        pData->mRotAdd = r.readV3();
-        nDDOIO::readData(r, pData->mLimitMin);
-        nDDOIO::readData(r, pData->mLimitMax);
-        return true;
+bool rJointEx2::loadData(MtDataReader& r, cJointEx2* pData) {
+    nDDOIO::readData(r, pData->mJntNo);
+    nDDOIO::readData(r, pData->mRefJntNo);
+    nDDOIO::readData(r, pData->mAxis);
+    nDDOIO::readData(r, pData->mLimitAxis);
+    nDDOIO::readData(r, pData->mRate);
+    nDDOIO::readData(r, pData->mTwistRate);
+    pData->mRotAdd = r.readV3();
+    nDDOIO::readData(r, pData->mLimitMin);
+    nDDOIO::readData(r, pData->mLimitMax);
+    return true;
 }
 
 MT_CTSTR rJointEx2::getExt() const {
@@ -57,7 +52,7 @@ u32 rJointEx2::getDataVersion() const {
     return 3;
 }
 
-__attribute__((weak)) bool rJointEx2::loadCore(MtDataReader& r) {
+bool rJointEx2::loadCore(MtDataReader& r) {
     return rTbl2<cJointEx2>::loadCore(r);
 }
 
@@ -79,6 +74,7 @@ template const cJointEx2* rTbl2<cJointEx2>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cJointEx2>::getDataNum() const;
 
-// Approximate from the ELF
 template rTbl2<cJointEx2>::~rTbl2();
+
+template void rTbl2<cJointEx2>::allocData(unsigned int);
 

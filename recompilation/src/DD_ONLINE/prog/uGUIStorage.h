@@ -114,6 +114,14 @@ inline void* uGUIStorage::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* uGUIStorage::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIStorage::DTI);
+}
+
+inline void* uGUIStorage::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uGUIStorage::DTI.getID());
+}
+
 inline void uGUIStorage::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIStorage::DTI)->memFree(p_addr);
 }

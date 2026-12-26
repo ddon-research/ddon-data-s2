@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIGaugeEnemy.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -25,7 +26,10 @@
 #include "nDDOUtility.h"
 #include "../../XFramework/nGUI.h"
 #include "nGUIExt.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nQuest.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "rEvaluationTable.h"
 #include "../../XFramework/rGUI.h"
@@ -67,9 +71,36 @@ __attribute__((weak)) void uGUIGaugeEnemy::SetTargetIcons(uGUIGaugeEnemy::Target
     /* stub */
 }
 
-__attribute__((weak)) void uGUIGaugeEnemy::SetQuestIcon(cGUIInstAnimation* pINST_fix_icon, s32 omCtrledType, uGUIBase::cReferenceUIIconQuest& questIcon, uCharacter* character) {
-    DDON_STUB("uGUIGaugeEnemy::SetQuestIcon")
-    /* stub */
+void uGUIGaugeEnemy::SetQuestIcon(cGUIInstAnimation* pINST_fix_icon, s32 omCtrledType, uGUIBase::cReferenceUIIconQuest& questIcon, uCharacter* character) {
+    const bool is_valid_om_ctrled_type = omCtrledType == 1 || omCtrledType == 2;
+    if (character != nullptr && !is_valid_om_ctrled_type) {
+        nQuest::cQuestMarker* pMarker = nullptr;
+        const u32 scheduleId = sQuestManagerExt::getInstance()->getQuestTargetEmScheduleId(character, &pMarker);
+        questIcon.setSdlId(scheduleId, 1, pMarker);
+    } else {
+        questIcon.setVisible(false);
+        questIcon.setExecute(false);
+    }
+    if (pINST_fix_icon != nullptr) {
+        bool is_visible = false;
+        f32 icon_frame = -1.0f;
+        if (is_valid_om_ctrled_type) {
+            switch (omCtrledType) {
+                case 1:
+                    icon_frame = 2.0f;
+                    break;
+                case 2:
+                    icon_frame = 7.0f;
+                    break;
+            }
+        }
+        if (icon_frame >= 0.0f) {
+            pINST_fix_icon->setCurrentFrame(icon_frame, true);
+            is_visible = true;
+        }
+        pINST_fix_icon->setVisible(is_visible);
+        pINST_fix_icon->setExecute(is_visible);
+    }
 }
 
 __attribute__((weak)) void uGUIGaugeEnemy::SetHateIcon(uGUIGaugeEnemy::HateIcon& hateIcon, uCharacter* character, const uGUIGaugeEnemy::TargetIcons& targetIcons, f32 deltaTime) {
@@ -86,9 +117,31 @@ bool uGUIGaugeEnemy::IsDispAngerGauge(const uEnemy* enemy) {
     return false;
 }
 
-__attribute__((weak)) void uGUIGaugeEnemy::CenteringName(cGUIObjMessage* pOBJ_msg_name_m_lang, cGUIObjMessage* pOBJ_msg_name_m_lv, cGUIObjMessage* pOBJ_msg_name_m_name, f32 spacingLvAndLvNum, f32 spacingLvNumAndName) {
-    DDON_STUB("uGUIGaugeEnemy::CenteringName")
-    /* stub */
+void uGUIGaugeEnemy::CenteringName(cGUIObjMessage* pOBJ_msg_name_m_lang, cGUIObjMessage* pOBJ_msg_name_m_lv, cGUIObjMessage* pOBJ_msg_name_m_name, f32 spacingLvAndLvNum, f32 spacingLvNumAndName) {
+    const f32 WIDTH_OBJ_msg_name_lang = pOBJ_msg_name_m_lang != nullptr ? pOBJ_msg_name_m_lang->getMessageWidth() : 0.0f;
+    const f32 WIDTH_OBJ_msg_name_m_lv = pOBJ_msg_name_m_lv != nullptr ? pOBJ_msg_name_m_lv->getMessageWidth() : 0.0f;
+    const f32 WIDTH_OBJ_msg_name_m_name = pOBJ_msg_name_m_name != nullptr ? pOBJ_msg_name_m_name->getMessageWidth() : 0.0f;
+    const f32 total_width = WIDTH_OBJ_msg_name_lang + WIDTH_OBJ_msg_name_m_lv + WIDTH_OBJ_msg_name_m_name + spacingLvAndLvNum + spacingLvNumAndName;
+    const f32 total_width_half = total_width * 0.5f;
+    if (pOBJ_msg_name_m_lang != nullptr) {
+        const f32 x = -total_width_half;
+        pOBJ_msg_name_m_lang->setPositionX(x);
+    }
+    if (pOBJ_msg_name_m_lv != nullptr) {
+        f32 x = WIDTH_OBJ_msg_name_lang + spacingLvAndLvNum - total_width_half;
+        const u32 layout_h = pOBJ_msg_name_m_lv->getLayout() & 0xf;
+        if (layout_h == nGUI::LETTER_HALIGN_RIGHT) {
+            x += WIDTH_OBJ_msg_name_m_lv;
+        } else if (layout_h == nGUI::LETTER_HALIGN_CENTER) {
+            x += WIDTH_OBJ_msg_name_m_lv * 0.5f;
+        }
+        pOBJ_msg_name_m_lv->setPositionX(x);
+    }
+    if (pOBJ_msg_name_m_name != nullptr) {
+        const f32 x = WIDTH_OBJ_msg_name_lang + spacingLvAndLvNum + WIDTH_OBJ_msg_name_m_lv + spacingLvNumAndName - total_width_half;
+        pOBJ_msg_name_m_name->setPositionX(x);
+        pOBJ_msg_name_m_name->setLetterHAlign(nGUI::LETTER_HALIGN_LEFT);
+    }
 }
 
 uGUIGaugeEnemy::~uGUIGaugeEnemy() {
@@ -126,7 +179,6 @@ void uGUIGaugeEnemy::move() {
 }
 
 void uGUIGaugeEnemy::moveAfter() {
-    // Approximate from the ELF
     this->uGUIBase::moveAfter();
     if (((mBeFlag & 7u) == 2) && ((mUnitAttr & 18u) == 18)) {
         setPriority(mPrioIssueIdx, true);
@@ -172,12 +224,57 @@ void uGUIGaugeEnemy::startForceDisp() {
     mForceDispTime = 8.0f;
 }
 
-__attribute__((weak)) bool uGUIGaugeEnemy::updateScaling() {
-    DDON_STUB("uGUIGaugeEnemy::updateScaling")
-    return {};
+bool uGUIGaugeEnemy::updateScaling() {
+    bool is_visible = false;
+    cGUIInstNull* const inst_null = mData.mpINST_Null;
+    if (inst_null != nullptr && mpCharacter != nullptr && mpCharacter->isEnable()) {
+        MtVector4 gauge_screen_pos = nGUI::getScreenPos(mPrioPos - mWorldOffset, sCamera::VIEWPORT_0, nullptr);
+        if (gauge_screen_pos.z >= 0.0f) {
+            const MtVector4 enemy_screen_pos = nGUI::getScreenPos(mpCharacter->getWorldPos() - mWorldOffset, sCamera::VIEWPORT_0, nullptr);
+            if (enemy_screen_pos.z >= 0.0f) {
+                sCamera::Viewport* const viewport = sCamera::getInstance()->getViewport(sCamera::VIEWPORT_0);
+                const MtRectF viewport_region = viewport->getRegion();
+                const f32 valid_region_h = viewport_region.h() * 0.9f;
+                const f32 valid_region_t = viewport_region.t + valid_region_h * ((1.0f - 0.9f) * 0.5f);
+                inst_null->setPosition(gauge_screen_pos);
+                cGUIUtility::setVisible(mData.mpINST_Null_enemy, true);
+                cGUIUtility::setExecute(mData.mpINST_Null_enemy, true);
+                MtRectF bounding_box;
+                if (calcBoundingBox(bounding_box)) {
+                    MtRectF name_box, gauge_box;
+                    if (mData.mpINST_msg_name != nullptr) {
+                        name_box = mData.mpINST_msg_name->getBoundingBox2D();
+                    }
+                    if (mData.mpINST_fix_gauge != nullptr) {
+                        gauge_box = mData.mpINST_fix_gauge->getBoundingBox2D();
+                    }
+                    if (valid_region_t > name_box.t) {
+                        f32 gauge_box_b = gauge_box.b + (valid_region_t - name_box.t);
+                        if (gauge_box_b > enemy_screen_pos.y) {
+                            gauge_box_b = enemy_screen_pos.y;
+                        }
+                        const f32 offset_y = gauge_box_b - gauge_box.b;
+                        f32 offset_x = 0.0f;
+                        const f32 diff_y = enemy_screen_pos.y - gauge_screen_pos.y;
+                        if (diff_y >= 1.0f) {
+                            const f32 diff_x = enemy_screen_pos.x - gauge_screen_pos.x;
+                            offset_x = offset_y * diff_x / diff_y;
+                        }
+                        gauge_screen_pos.x += offset_x;
+                        gauge_screen_pos.y += offset_y;
+                        gauge_screen_pos.z = 0.0f;
+                        inst_null->setPosition(gauge_screen_pos);
+                        bounding_box.offset(MtPointF(offset_x, offset_y));
+                    }
+                    is_visible = bounding_box.intersect(viewport_region);
+                }
+            }
+        }
+    }
+    return is_visible;
 }
 
-__attribute__((weak)) void uGUIGaugeEnemy::updateName() {
+void uGUIGaugeEnemy::updateName() {
     if (mpCharacter == nullptr || !mpCharacter->isEnable()) {
         return;
     }
@@ -312,7 +409,6 @@ uGUIGaugeEnemy::RageShrinkIcon::RageShrinkIcon() {
 }
 
 void uGUIGaugeEnemy::RageShrinkIcon::setup(uGUIBase* base, u32 instId_null_angericon, u32 instId_angericon) {
-    // Approximate from the ELF
     if (base != nullptr) {
         mpINST_Null_angericon = static_cast<cGUIInstNull*>(base->getInstance(instId_null_angericon, false));
         cGUIInstance* t0 = base->getInstance(instId_angericon, false);
@@ -342,9 +438,8 @@ __attribute__((weak)) bool uGUIGaugeEnemy::RageShrinkIcon::update(const uCharact
 }
 
 uGUIGaugeEnemy::RageShrinkIcon::STATE uGUIGaugeEnemy::RageShrinkIcon::checkState(const uCharacter* character, bool isAngerDamage) const {
-    // Approximate from the ELF
     if (character != nullptr) {
-        if ((character->uDDOModel::mUnitId & 2u) != 0) {
+        if (character->uDDOModel::mIsEnemy) {
             if (static_cast<const uEnemy*>(character)->isActiveRageShrink()) {
                 if (static_cast<const uEnemy*>(character)->isActiveShakeChanceTime(nObjCollision::SHAKE_CHANCE_TYPE_SHRINK)) {
                     return static_cast<STATE>(static_cast<unsigned long>(isAngerDamage) | 2);
@@ -387,7 +482,6 @@ bool uGUIGaugeEnemy::IOcdIcon::isOcdActive(u32 ocdId) const {
 }
 
 bool uGUIGaugeEnemy::IOcdIcon::isOcdAccumulating(u32 ocdId) const {
-    // Approximate from the ELF
     if (mCharacter.getOcdCtrlPtr() != nullptr) {
         if (mCharacter.getOcdCtrlPtr()->getOcdAccumulation(ocdId) > 0.0f) {
             return true;

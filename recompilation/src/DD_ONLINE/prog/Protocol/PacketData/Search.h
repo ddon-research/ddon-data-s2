@@ -265,3 +265,63 @@ inline MtAllocator* CDataQuickMatchSearchParameter::getAllocator() {
 inline void* CDataQuickMatchSearchParameter::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::CDataQuickMatchSearchParameter::DTI)->memAlloc(sz, align, ::CDataQuickMatchSearchParameter::DTI.::MtDTI::getID());
 }
+
+template <>
+inline int nPacket::Write<CDataCharacterSearchParameter>(CPacket& packet, const CDataCharacterSearchParameter& d) {
+    if (::nPacket::Write(packet, d.m_unJob) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unExpMin) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unExpMax) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucLevelMin) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucLevelMax) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usItemRankMin) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usItemRankMax) == 0) {
+        return 0;
+    }
+    packet.Update();
+    return 1;
+}
+
+template <>
+inline int nPacket::Write<CDataPawnSearchParameter>(CPacket& packet, const CDataPawnSearchParameter& d) {
+    if (::nPacket::Write(packet, d.m_ucCraftRankMin) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucCraftRankMax) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_CraftSkillList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucSex) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_OwnerCharacterName) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_PawnName) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_CharacterParam) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_bIsFriend) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_bIsClan) == 0) {
+        return 0;
+    }
+    packet.Update();
+    return 1;
+}

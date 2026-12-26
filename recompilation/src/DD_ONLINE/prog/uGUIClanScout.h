@@ -364,6 +364,20 @@ inline void* uGUIClanScout::operator new(size_t sz, u32 align) {
     return uGUIClanScout::getAllocator()->memAlloc(sz, align, uGUIClanScout::DTI.getID());
 }
 
+inline uGUIClanScout::ScoutEntry::ScoutEntry() : mpOwner(nullptr), mIndex(0), mpINST_msg_listtop(nullptr), mpOBJ_msg_listtop_m_name(nullptr), mpOBJ_msg_listtop_m_comment(nullptr), mpOBJ_msg_listtop_mouseover(nullptr) {
+}
+
+inline void* uGUIClanScoutBase::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIClanScoutBase::DTI)->memAlloc(sz, align, ::uGUIClanScoutBase::DTI.::MtDTI::getID());
+}
+
+inline uGUIClanScoutBase::uGUIClanScoutBase() : uGUIBase(1, false) {
+    mpGUIRes = nullptr;
+    mBaseF |= 1104u;
+    mEndType = 0;
+    setArcTag(rArchiveListArray::convTagId("uGUIClanScout"), 0, false);
+}
+
 inline MtAllocator* uGUIClanScoutEntry::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIClanScoutEntry::DTI);
 }

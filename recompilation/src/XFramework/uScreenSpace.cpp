@@ -28,7 +28,7 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) void uScreenSpace::usage() {
+void uScreenSpace::usage() {
 }
 
 const MtDTI& uScreenSpace::getDTI() const {
@@ -40,8 +40,11 @@ void* uScreenSpace::operator new(size_t sz, u32 align) {
 }
 
 uScreenSpace::~uScreenSpace() {
-    DDON_STUB("uScreenSpace::~uScreenSpace")
-    /* stub */
+    if (mpRenderTarget != nullptr) {
+        mpRenderTarget->release();
+        mpRenderTarget = nullptr;
+    }
+    releaseTexture();
 }
 
 void uScreenSpace::setup() {
@@ -53,9 +56,19 @@ void uScreenSpace::setup() {
     this->cUnit::setup();
 }
 
-__attribute__((weak)) void uScreenSpace::draw(cDraw* p_draw) {
-    DDON_STUB("uScreenSpace::draw")
-    /* stub */
+void uScreenSpace::draw(cDraw* p_draw) {
+    nDraw::Texture* p_rt = mpRenderTarget != nullptr ? mpRenderTarget->mpTexture : mpColorTarget;
+    nDraw::Texture* p_ds = mpDepthTarget;
+    if (!drawScene(p_draw, p_rt, p_ds)) {
+        return;
+    }
+    if (mDraw2D) {
+        cPrim* p_prim = sPrimitive::getInstance()->getCPrim(p_draw, static_cast<nDraw::PASS_TYPE>(mPass), this);
+        nPrim::Material mat = nPrim::Material::Default;
+        mat.tex_handle = p_prim->setTexture(p_rt, nullptr, nullptr, nullptr);
+        mat.attribute = mAttribute;
+        p_prim->draw2DPolyFT4(mVertices[0].getVertex(), mVertices[1].getVertex(), mVertices[2].getVertex(), mVertices[3].getVertex(), mat, mDepth);
+    }
 }
 
 MtUI* uScreenSpace::createUI(MtProperty& prop) {
@@ -163,7 +176,7 @@ s32 uScreenSpace::releaseTexture() {
     return 0;
 }
 
-__attribute__((weak)) s32 uScreenSpace::createDepth(rRenderTargetTexture* p_rt) {
+s32 uScreenSpace::createDepth(rRenderTargetTexture* p_rt) {
     const nDraw::FORMAT_TYPE dep_tf = nDraw::FORMAT_D24_UNORM_S8_UINT;
     const nDraw::FORMAT_TYPE col_tf = p_rt->getHandle()->getFormat();
     u32 d_flag = 0x80;
@@ -180,9 +193,17 @@ __attribute__((weak)) s32 uScreenSpace::createDepth(rRenderTargetTexture* p_rt) 
     return 0;
 }
 
-__attribute__((weak)) void uScreenSpace::drawUnit(cDraw* p_draw) {
-    DDON_STUB("uScreenSpace::drawUnit")
-    /* stub */
+void uScreenSpace::drawUnit(cDraw* p_draw) {
+    for (u32 ui = 0; ui < sUnit::getInstance()->mLineNum; ui++) {
+        const u32 moveLineId = sUnit::getInstance()->getMoveLineId(ui);
+        if (sUnit::getInstance()->mMoveLine[moveLineId].mDraw) {
+            for (cUnit* p_unit = sUnit::getInstance()->mMoveLine[moveLineId].mpTop; p_unit != nullptr; p_unit = p_unit->mpNextUnit) {
+                if (p_unit != this && p_unit->isDraw() && (p_unit->mDrawView & mSceneView) != 0 && (p_unit->mDrawMode & mSceneDrawMode) != 0) {
+                    p_unit->draw(p_draw);
+                }
+            }
+        }
+    }
 }
 
 __attribute__((weak)) s32 uScreenSpace::drawScene(cDraw* p_draw, nDraw::Texture* p_rt, nDraw::Texture* p_ds) {
@@ -190,17 +211,33 @@ __attribute__((weak)) s32 uScreenSpace::drawScene(cDraw* p_draw, nDraw::Texture*
     return {};
 }
 
-__attribute__((weak)) void uScreenSpace::createDistortion(u32 width, u32 height) {
-    DDON_STUB("uScreenSpace::createDistortion")
-    /* stub */
+void uScreenSpace::createDistortion(u32 width, u32 height) {
+    if (mDistortionEnabled) {
+        if (width != 0 && height != 0) {
+            if (mpDistortionTex != nullptr) {
+                mpDistortionTex->release();
+                mpDistortionTex = nullptr;
+            }
+            mpDistortionTex = new (16u) nDraw::Texture(width, height, 1, 1, nDraw::FORMAT_B8G8R8A8_UNORM, nDraw::USAGE_RENDERTARGET, 0, nullptr, 0, nullptr, nDraw::TEXMEMORY_VRAM);
+        } else {
+            if (mpDistortionTex != nullptr) {
+                mpDistortionTex->release();
+                mpDistortionTex = nullptr;
+            }
+        }
+    } else {
+        if (mpDistortionTex != nullptr) {
+            mpDistortionTex->release();
+            mpDistortionTex = nullptr;
+        }
+    }
 }
 
 inline uScreenSpace::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uScreenSpace::MyDTI uScreenSpace::DTI("uScreenSpace", &::cUnit::DTI, 672ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uScreenSpace::MyDTI::newInstance() const {
-    DDON_STUB("uScreenSpace::MyDTI::newInstance")
-    return nullptr;
+MtObject* uScreenSpace::MyDTI::newInstance() const {
+    return new (16u) uScreenSpace;
 }
 

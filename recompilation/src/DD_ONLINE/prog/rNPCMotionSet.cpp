@@ -18,7 +18,6 @@ const MtDTI& rNPCMotionSet::getDTI() const {
 }
 
 rNPCMotionSet::~rNPCMotionSet() {
-    // Approximate from the ELF
     unsigned int i0_8 = 0;
     unsigned int i1_3;
     for (;;) {
@@ -44,10 +43,10 @@ rNPCMotionSet::~rNPCMotionSet() {
     }
 }
 
-__attribute__((weak)) void rNPCMotionSet::clear() {
+void rNPCMotionSet::clear() {
 }
 
-__attribute__((weak)) bool rNPCMotionSet::load(MtStream& in) {
+bool rNPCMotionSet::load(MtStream& in) {
     MtDataReader r(in, 4096);
     if (r.readU32() != 0x736d6e) {
         return false;
@@ -95,7 +94,7 @@ __attribute__((weak)) bool rNPCMotionSet::load(MtStream& in) {
     return true;
 }
 
-__attribute__((weak)) bool rNPCMotionSet::save(MtStream& out) {
+bool rNPCMotionSet::save(MtStream& out) {
     MtDataWriter w(out, 4096, 4096);
     w.writeU32(0x736d6e);
     w.writeU32(DATA_VERSION);
@@ -171,12 +170,7 @@ rNPCMotionSet::InfoBinary* rNPCMotionSet::getInfo(s32 type, u32 index) const {
     return nullptr;
 }
 
-inline rNPCMotionSet::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rNPCMotionSet::MyDTI rNPCMotionSet::DTI("rNPCMotionSet", &::cResource::DTI, 208ul, 0u, 0u);
-
 MtObject* rNPCMotionSet::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) rNPCMotionSet;
 }
 
@@ -192,14 +186,18 @@ rNPCMotionSet::InfoBinary::~InfoBinary() {
     mMotListNum = 0;
 }
 
-__attribute__((weak)) u32 rNPCMotionSet::InfoBinary::getMotionNo(u32 idx) {
+u32 rNPCMotionSet::InfoBinary::getMotionNo(u32 idx) {
     if (idx < getMotListNum()) {
         MotDataBinary* data = getMotList(idx);
-        if (data != nullptr && data->mMotionNo >= 0) {
-            return (static_cast<u32>(data->mBankNo) << 8) | static_cast<u32>(data->mMotionNo);
+        if (data != nullptr) {
+            if (data->mMotionNo > -1) {
+                return static_cast<u32>((data->mBankNo * 256) | data->mMotionNo);
+            }
         }
+        return 0xFFFFFFFF;
+    } else {
+        return 0xFFFFFFFF;
     }
-    return 0xffffffffu;
 }
 
 u8 rNPCMotionSet::InfoBinary::getProbability(u32 idx) {
@@ -314,10 +312,6 @@ u32 rNPCMotionSet::InfoBinary::getMotListNum() {
     return mMotListNum;
 }
 
-inline rNPCMotionSet::InfoBinary::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rNPCMotionSet::InfoBinary::MyDTI rNPCMotionSet::InfoBinary::DTI("rNPCMotionSet::InfoBinary", &::MtObject::DTI, 32ul, 0u, 0u);
-
 MtObject* rNPCMotionSet::InfoBinary::MyDTI::newInstance() const {
     return new (16u) rNPCMotionSet::InfoBinary;
 }
@@ -326,11 +320,19 @@ const MtDTI& rNPCMotionSet::InfoBinary::MotDataBinary::getDTI() const {
     return rNPCMotionSet::InfoBinary::MotDataBinary::DTI;
 }
 
+MtObject* rNPCMotionSet::InfoBinary::MotDataBinary::MyDTI::newInstance() const {
+    return new (16u) rNPCMotionSet::InfoBinary::MotDataBinary;
+}
+
 inline rNPCMotionSet::InfoBinary::MotDataBinary::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 rNPCMotionSet::InfoBinary::MotDataBinary::MyDTI rNPCMotionSet::InfoBinary::MotDataBinary::DTI("rNPCMotionSet::InfoBinary::MotDataBinary", &::MtObject::DTI, 24ul, 0u, 0u);
 
-MtObject* rNPCMotionSet::InfoBinary::MotDataBinary::MyDTI::newInstance() const {
-    return new (16u) rNPCMotionSet::InfoBinary::MotDataBinary;
-}
+inline rNPCMotionSet::InfoBinary::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rNPCMotionSet::InfoBinary::MyDTI rNPCMotionSet::InfoBinary::DTI("rNPCMotionSet::InfoBinary", &::MtObject::DTI, 32ul, 0u, 0u);
+
+inline rNPCMotionSet::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rNPCMotionSet::MyDTI rNPCMotionSet::DTI("rNPCMotionSet", &::cResource::DTI, 208ul, 0u, 0u);
 

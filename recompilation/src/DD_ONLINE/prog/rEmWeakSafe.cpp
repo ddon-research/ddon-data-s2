@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "rEmWeakSafe.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtDataReader.h"
@@ -19,7 +20,6 @@ inline cEmWeakSafe::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u3
 cEmWeakSafe::MyDTI cEmWeakSafe::DTI("cEmWeakSafe", &::MtObject::DTI, 48ul, 0u, 0u);
 
 MtObject* cEmWeakSafe::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cEmWeakSafe;
 }
 
@@ -57,13 +57,11 @@ template cEmWeakSafe* rTbl2<cEmWeakSafe>::getData(unsigned int);
 
 template bool rTbl2<cEmWeakSafe>::load(MtStream&);
 
-// Approximate from the ELF
 template bool rTbl2<cEmWeakSafe>::loadCore(MtDataReader&);
 
 template const cEmWeakSafe* rTbl2<cEmWeakSafe>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cEmWeakSafe>::getDataNum() const;
 
-// Approximate from the ELF
 template rTbl2<cEmWeakSafe>::~rTbl2();
 

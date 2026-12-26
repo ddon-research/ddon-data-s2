@@ -189,6 +189,9 @@ public:
     bool isUseTemporary();
     bool isPoolTemprary(RPC_ID id);
 private:
+    template <typename Func> void TCallForAny(Func func, bool isParallel, u32 frameIndex);
+    template <typename Func> void TCallForAnyInGroup(DParallelList& parallelList, Func func, bool isParallel, u32 frameIndex);
+private:
     RPC_ID mAutoAllocator;  // offset: 0x14
     u16 mSystemAllocator;  // offset: 0x18
     u16 mSynchronizerAllocator;  // offset: 0x1a

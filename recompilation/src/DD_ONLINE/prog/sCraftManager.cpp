@@ -4,10 +4,12 @@
 #include <sce_atomic.h>
 #include <stdlib.h>
 #include <string.h>
+#include <system_error>
 #include "sCraftManager.h"
 #include "Protocol/PacketData/Character.h"
 #include "Protocol/PacketData/Common.h"
 #include "Protocol/PacketData/Craft.h"
+#include "Protocol/UserSession/Effect.h"
 #include "Protocol/PacketData/Item.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -32,6 +34,9 @@
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cSystem.h"
 #include "nCharacterData.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "rCraftCapPass.h"
 #include "rCraftElementExp.h"
@@ -59,12 +64,51 @@
 #define DDON_STUB(name)
 #endif
 
+using u32 = unsigned int;
+extern const u32 elf_support_pawn_1bf33a8[3] __asm__("_ZZN13sCraftManager14cCraftPawnCtrl25startCraftSkillAnalyzeReqEN6nCraft12E_CRAFT_TYPEEE12support_pawn") __attribute__((visibility("hidden")));
+
 const MtDTI& sCraftManager::getDTI() const {
     return sCraftManager::DTI;
 }
 
 void* sCraftManager::operator new(size_t sz, u32 align) {
     return sCraftManager::getAllocator()->memAlloc(sz, align, sCraftManager::DTI.getID());
+}
+
+sCraftManager::sCraftManager() {
+    sCraftManager::mpInstance = this;
+    mRno = 0;
+    mState = 0;
+    mResult = RESULT_NONE;
+    mRecordRecipeList.setAutoDelete(true);
+    mCreateItemList.setAutoDelete(true);
+    mAddItemList.setAutoDelete(true);
+    for (u32 i = 0; i < 10; i++) {
+        mProcessItemList[i].setAutoDelete(true);
+    }
+    mCraftMenuType = MENU_TYPE_NONE;
+    mIsSupportSelectting = false;
+    mNoticeList.setAutoDelete(true);
+    mNoticeList.reserve(10);
+    setItemGradeMax(4);
+    mCraftColorRegulateState = COLOR_REGULATE_STATE_NONE;
+    mCraftIrReductionDataState = IR_REDUCTION_DATA_STATE_NONE;
+    mpCraftExp = nullptr;
+    mpCraftColorExp = nullptr;
+    mpCraftElementExp = nullptr;
+    mpCraftupGradeExp = nullptr;
+    mpCraftCap = nullptr;
+    mIsCreateRecipeItem = false;
+    mResultCreateRecipeItem = RESULT_WAIT;
+    mIsRecordRecipe = false;
+    mResultRecordRecipe = RESULT_WAIT;
+    mRecipeNo = 0;
+    mIsCreateItem = false;
+    resetKickParty();
+    mRequest.setAutoDelete(true);
+    mDesignateList.setAutoDelete(true);
+    mBaggageReqTimer = 0.0f;
+    mMaterialCache = 0;
 }
 
 __attribute__((noinline)) sCraftManager::~sCraftManager() {
@@ -85,7 +129,6 @@ void sCraftManager::move() {
 }
 
 void sCraftManager::reset() {
-    // Approximate from the ELF
     mCraftCtrl.mRecipeId = 0;
     mCraftRecipe.clearRecipeList();
     if (mRequest.mLength != 0) {
@@ -129,9 +172,1091 @@ void sCraftManager::releaseCommonCraftResource() {
     mCraftPlusItem.releaseQualityResource();
 }
 
-__attribute__((weak)) void sCraftManager::loadCraftResource() {
-    DDON_STUB("sCraftManager::loadCraftResource")
-    /* stub */
+void sCraftManager::loadCraftResource() {
+    sArchiveManager* t0 = sArchiveManager::getInstance();
+    ARC_TAGID t1 = rArchiveListArray::convTagId("craft_common");
+    rCraftSkillSpd* pSpd = static_cast<rCraftSkillSpd*>(t0->createRes(t1, rArchiveListArray::convSearchId("RES_ID_SKILL_SPD"), 1u, false));
+    if (pSpd == nullptr) {
+        sArchiveManager* t2 = sArchiveManager::getInstance();
+        ARC_TAGID t3 = rArchiveListArray::convTagId("craft_common");
+        rCraftSkillCost* pCost = static_cast<rCraftSkillCost*>(t2->createRes(t3, rArchiveListArray::convSearchId("RES_ID_SKILL_COST"), 1u, false));
+        if (pCost == nullptr) {
+            mCraftRecipe.mRecipeType = cCraftRecipe::RECIPE_TYPE_CREATE;
+            mCraftRecipeUpGrade.mRecipeType = cCraftRecipe::RECIPE_TYPE_UPGRADE;
+            sArchiveManager* t4 = sArchiveManager::getInstance();
+            ARC_TAGID t5 = rArchiveListArray::convTagId("craft_common");
+            rCraftCapPass* pCapRes = static_cast<rCraftCapPass*>(t4->createRes(t5, rArchiveListArray::convSearchId("RES_ID_CRAF_CAP_CCP"), 1u, false));
+            if (pCapRes == nullptr) {
+                sArchiveManager* t6 = sArchiveManager::getInstance();
+                ARC_TAGID t7 = rArchiveListArray::convTagId("craft_common");
+                rCraftUpGradeExp* pExpRes = static_cast<rCraftUpGradeExp*>(t6->createRes(t7, rArchiveListArray::convSearchId("RES_ID_CRAFT_UPGRADE_EXP_CUEX"), 1u, false));
+                if (pExpRes == nullptr) {
+                    sArchiveManager* t8 = sArchiveManager::getInstance();
+                    ARC_TAGID t9 = rArchiveListArray::convTagId("craft_common");
+                    rCraftElementExp* pEleExpRes = static_cast<rCraftElementExp*>(t8->createRes(t9, rArchiveListArray::convSearchId("RES_ID_CRAFT_ELEMENT_EXP_CEE"), 1u, false));
+                    if (pEleExpRes == nullptr) {
+                        sArchiveManager* t10 = sArchiveManager::getInstance();
+                        ARC_TAGID t11 = rArchiveListArray::convTagId("craft_common");
+                        rCraftElementExp* pColExpRes = static_cast<rCraftElementExp*>(t10->createRes(t11, rArchiveListArray::convSearchId("RES_ID_CRAFT_COLOR_EXP_CEE"), 1u, false));
+                        if (pColExpRes == nullptr) {
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        } else {
+                            mpCraftColorExp = pColExpRes;
+                            pColExpRes->addRef();
+                            pColExpRes->release();
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        }
+                    } else {
+                        mpCraftElementExp = pEleExpRes;
+                        pEleExpRes->addRef();
+                        pEleExpRes->release();
+                        sArchiveManager* t10 = sArchiveManager::getInstance();
+                        ARC_TAGID t11 = rArchiveListArray::convTagId("craft_common");
+                        rCraftElementExp* pColExpRes = static_cast<rCraftElementExp*>(t10->createRes(t11, rArchiveListArray::convSearchId("RES_ID_CRAFT_COLOR_EXP_CEE"), 1u, false));
+                        if (pColExpRes == nullptr) {
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        } else {
+                            mpCraftColorExp = pColExpRes;
+                            pColExpRes->addRef();
+                            pColExpRes->release();
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        }
+                    }
+                } else {
+                    mpCraftupGradeExp = pExpRes;
+                    pExpRes->addRef();
+                    pExpRes->release();
+                    sArchiveManager* t8 = sArchiveManager::getInstance();
+                    ARC_TAGID t9 = rArchiveListArray::convTagId("craft_common");
+                    rCraftElementExp* pEleExpRes = static_cast<rCraftElementExp*>(t8->createRes(t9, rArchiveListArray::convSearchId("RES_ID_CRAFT_ELEMENT_EXP_CEE"), 1u, false));
+                    if (pEleExpRes == nullptr) {
+                        sArchiveManager* t10 = sArchiveManager::getInstance();
+                        ARC_TAGID t11 = rArchiveListArray::convTagId("craft_common");
+                        rCraftElementExp* pColExpRes = static_cast<rCraftElementExp*>(t10->createRes(t11, rArchiveListArray::convSearchId("RES_ID_CRAFT_COLOR_EXP_CEE"), 1u, false));
+                        if (pColExpRes == nullptr) {
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        } else {
+                            mpCraftColorExp = pColExpRes;
+                            pColExpRes->addRef();
+                            pColExpRes->release();
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        }
+                    } else {
+                        mpCraftElementExp = pEleExpRes;
+                        pEleExpRes->addRef();
+                        pEleExpRes->release();
+                        sArchiveManager* t10 = sArchiveManager::getInstance();
+                        ARC_TAGID t11 = rArchiveListArray::convTagId("craft_common");
+                        rCraftElementExp* pColExpRes = static_cast<rCraftElementExp*>(t10->createRes(t11, rArchiveListArray::convSearchId("RES_ID_CRAFT_COLOR_EXP_CEE"), 1u, false));
+                        if (pColExpRes == nullptr) {
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        } else {
+                            mpCraftColorExp = pColExpRes;
+                            pColExpRes->addRef();
+                            pColExpRes->release();
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        }
+                    }
+                }
+            } else {
+                mpCraftCap = pCapRes;
+                pCapRes->addRef();
+                pCapRes->release();
+                sArchiveManager* t6 = sArchiveManager::getInstance();
+                ARC_TAGID t7 = rArchiveListArray::convTagId("craft_common");
+                rCraftUpGradeExp* pExpRes = static_cast<rCraftUpGradeExp*>(t6->createRes(t7, rArchiveListArray::convSearchId("RES_ID_CRAFT_UPGRADE_EXP_CUEX"), 1u, false));
+                if (pExpRes == nullptr) {
+                    sArchiveManager* t8 = sArchiveManager::getInstance();
+                    ARC_TAGID t9 = rArchiveListArray::convTagId("craft_common");
+                    rCraftElementExp* pEleExpRes = static_cast<rCraftElementExp*>(t8->createRes(t9, rArchiveListArray::convSearchId("RES_ID_CRAFT_ELEMENT_EXP_CEE"), 1u, false));
+                    if (pEleExpRes == nullptr) {
+                        sArchiveManager* t10 = sArchiveManager::getInstance();
+                        ARC_TAGID t11 = rArchiveListArray::convTagId("craft_common");
+                        rCraftElementExp* pColExpRes = static_cast<rCraftElementExp*>(t10->createRes(t11, rArchiveListArray::convSearchId("RES_ID_CRAFT_COLOR_EXP_CEE"), 1u, false));
+                        if (pColExpRes == nullptr) {
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        } else {
+                            mpCraftColorExp = pColExpRes;
+                            pColExpRes->addRef();
+                            pColExpRes->release();
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        }
+                    } else {
+                        mpCraftElementExp = pEleExpRes;
+                        pEleExpRes->addRef();
+                        pEleExpRes->release();
+                        sArchiveManager* t10 = sArchiveManager::getInstance();
+                        ARC_TAGID t11 = rArchiveListArray::convTagId("craft_common");
+                        rCraftElementExp* pColExpRes = static_cast<rCraftElementExp*>(t10->createRes(t11, rArchiveListArray::convSearchId("RES_ID_CRAFT_COLOR_EXP_CEE"), 1u, false));
+                        if (pColExpRes == nullptr) {
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        } else {
+                            mpCraftColorExp = pColExpRes;
+                            pColExpRes->addRef();
+                            pColExpRes->release();
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        }
+                    }
+                } else {
+                    mpCraftupGradeExp = pExpRes;
+                    pExpRes->addRef();
+                    pExpRes->release();
+                    sArchiveManager* t8 = sArchiveManager::getInstance();
+                    ARC_TAGID t9 = rArchiveListArray::convTagId("craft_common");
+                    rCraftElementExp* pEleExpRes = static_cast<rCraftElementExp*>(t8->createRes(t9, rArchiveListArray::convSearchId("RES_ID_CRAFT_ELEMENT_EXP_CEE"), 1u, false));
+                    if (pEleExpRes == nullptr) {
+                        sArchiveManager* t10 = sArchiveManager::getInstance();
+                        ARC_TAGID t11 = rArchiveListArray::convTagId("craft_common");
+                        rCraftElementExp* pColExpRes = static_cast<rCraftElementExp*>(t10->createRes(t11, rArchiveListArray::convSearchId("RES_ID_CRAFT_COLOR_EXP_CEE"), 1u, false));
+                        if (pColExpRes == nullptr) {
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        } else {
+                            mpCraftColorExp = pColExpRes;
+                            pColExpRes->addRef();
+                            pColExpRes->release();
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        }
+                    } else {
+                        mpCraftElementExp = pEleExpRes;
+                        pEleExpRes->addRef();
+                        pEleExpRes->release();
+                        sArchiveManager* t10 = sArchiveManager::getInstance();
+                        ARC_TAGID t11 = rArchiveListArray::convTagId("craft_common");
+                        rCraftElementExp* pColExpRes = static_cast<rCraftElementExp*>(t10->createRes(t11, rArchiveListArray::convSearchId("RES_ID_CRAFT_COLOR_EXP_CEE"), 1u, false));
+                        if (pColExpRes == nullptr) {
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        } else {
+                            mpCraftColorExp = pColExpRes;
+                            pColExpRes->addRef();
+                            pColExpRes->release();
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        }
+                    }
+                }
+            }
+        } else {
+            mCraftSkill.setCostResource(pCost);
+            pCost->release();
+            mCraftRecipe.mRecipeType = cCraftRecipe::RECIPE_TYPE_CREATE;
+            mCraftRecipeUpGrade.mRecipeType = cCraftRecipe::RECIPE_TYPE_UPGRADE;
+            sArchiveManager* t4 = sArchiveManager::getInstance();
+            ARC_TAGID t5 = rArchiveListArray::convTagId("craft_common");
+            rCraftCapPass* pCapRes = static_cast<rCraftCapPass*>(t4->createRes(t5, rArchiveListArray::convSearchId("RES_ID_CRAF_CAP_CCP"), 1u, false));
+            if (pCapRes == nullptr) {
+                sArchiveManager* t6 = sArchiveManager::getInstance();
+                ARC_TAGID t7 = rArchiveListArray::convTagId("craft_common");
+                rCraftUpGradeExp* pExpRes = static_cast<rCraftUpGradeExp*>(t6->createRes(t7, rArchiveListArray::convSearchId("RES_ID_CRAFT_UPGRADE_EXP_CUEX"), 1u, false));
+                if (pExpRes == nullptr) {
+                    sArchiveManager* t8 = sArchiveManager::getInstance();
+                    ARC_TAGID t9 = rArchiveListArray::convTagId("craft_common");
+                    rCraftElementExp* pEleExpRes = static_cast<rCraftElementExp*>(t8->createRes(t9, rArchiveListArray::convSearchId("RES_ID_CRAFT_ELEMENT_EXP_CEE"), 1u, false));
+                    if (pEleExpRes == nullptr) {
+                        sArchiveManager* t10 = sArchiveManager::getInstance();
+                        ARC_TAGID t11 = rArchiveListArray::convTagId("craft_common");
+                        rCraftElementExp* pColExpRes = static_cast<rCraftElementExp*>(t10->createRes(t11, rArchiveListArray::convSearchId("RES_ID_CRAFT_COLOR_EXP_CEE"), 1u, false));
+                        if (pColExpRes == nullptr) {
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        } else {
+                            mpCraftColorExp = pColExpRes;
+                            pColExpRes->addRef();
+                            pColExpRes->release();
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        }
+                    } else {
+                        mpCraftElementExp = pEleExpRes;
+                        pEleExpRes->addRef();
+                        pEleExpRes->release();
+                        sArchiveManager* t10 = sArchiveManager::getInstance();
+                        ARC_TAGID t11 = rArchiveListArray::convTagId("craft_common");
+                        rCraftElementExp* pColExpRes = static_cast<rCraftElementExp*>(t10->createRes(t11, rArchiveListArray::convSearchId("RES_ID_CRAFT_COLOR_EXP_CEE"), 1u, false));
+                        if (pColExpRes == nullptr) {
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        } else {
+                            mpCraftColorExp = pColExpRes;
+                            pColExpRes->addRef();
+                            pColExpRes->release();
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        }
+                    }
+                } else {
+                    mpCraftupGradeExp = pExpRes;
+                    pExpRes->addRef();
+                    pExpRes->release();
+                    sArchiveManager* t8 = sArchiveManager::getInstance();
+                    ARC_TAGID t9 = rArchiveListArray::convTagId("craft_common");
+                    rCraftElementExp* pEleExpRes = static_cast<rCraftElementExp*>(t8->createRes(t9, rArchiveListArray::convSearchId("RES_ID_CRAFT_ELEMENT_EXP_CEE"), 1u, false));
+                    if (pEleExpRes == nullptr) {
+                        sArchiveManager* t10 = sArchiveManager::getInstance();
+                        ARC_TAGID t11 = rArchiveListArray::convTagId("craft_common");
+                        rCraftElementExp* pColExpRes = static_cast<rCraftElementExp*>(t10->createRes(t11, rArchiveListArray::convSearchId("RES_ID_CRAFT_COLOR_EXP_CEE"), 1u, false));
+                        if (pColExpRes == nullptr) {
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        } else {
+                            mpCraftColorExp = pColExpRes;
+                            pColExpRes->addRef();
+                            pColExpRes->release();
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        }
+                    } else {
+                        mpCraftElementExp = pEleExpRes;
+                        pEleExpRes->addRef();
+                        pEleExpRes->release();
+                        sArchiveManager* t10 = sArchiveManager::getInstance();
+                        ARC_TAGID t11 = rArchiveListArray::convTagId("craft_common");
+                        rCraftElementExp* pColExpRes = static_cast<rCraftElementExp*>(t10->createRes(t11, rArchiveListArray::convSearchId("RES_ID_CRAFT_COLOR_EXP_CEE"), 1u, false));
+                        if (pColExpRes == nullptr) {
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        } else {
+                            mpCraftColorExp = pColExpRes;
+                            pColExpRes->addRef();
+                            pColExpRes->release();
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        }
+                    }
+                }
+            } else {
+                mpCraftCap = pCapRes;
+                pCapRes->addRef();
+                pCapRes->release();
+                sArchiveManager* t6 = sArchiveManager::getInstance();
+                ARC_TAGID t7 = rArchiveListArray::convTagId("craft_common");
+                rCraftUpGradeExp* pExpRes = static_cast<rCraftUpGradeExp*>(t6->createRes(t7, rArchiveListArray::convSearchId("RES_ID_CRAFT_UPGRADE_EXP_CUEX"), 1u, false));
+                if (pExpRes == nullptr) {
+                    sArchiveManager* t8 = sArchiveManager::getInstance();
+                    ARC_TAGID t9 = rArchiveListArray::convTagId("craft_common");
+                    rCraftElementExp* pEleExpRes = static_cast<rCraftElementExp*>(t8->createRes(t9, rArchiveListArray::convSearchId("RES_ID_CRAFT_ELEMENT_EXP_CEE"), 1u, false));
+                    if (pEleExpRes == nullptr) {
+                        sArchiveManager* t10 = sArchiveManager::getInstance();
+                        ARC_TAGID t11 = rArchiveListArray::convTagId("craft_common");
+                        rCraftElementExp* pColExpRes = static_cast<rCraftElementExp*>(t10->createRes(t11, rArchiveListArray::convSearchId("RES_ID_CRAFT_COLOR_EXP_CEE"), 1u, false));
+                        if (pColExpRes == nullptr) {
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        } else {
+                            mpCraftColorExp = pColExpRes;
+                            pColExpRes->addRef();
+                            pColExpRes->release();
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        }
+                    } else {
+                        mpCraftElementExp = pEleExpRes;
+                        pEleExpRes->addRef();
+                        pEleExpRes->release();
+                        sArchiveManager* t10 = sArchiveManager::getInstance();
+                        ARC_TAGID t11 = rArchiveListArray::convTagId("craft_common");
+                        rCraftElementExp* pColExpRes = static_cast<rCraftElementExp*>(t10->createRes(t11, rArchiveListArray::convSearchId("RES_ID_CRAFT_COLOR_EXP_CEE"), 1u, false));
+                        if (pColExpRes == nullptr) {
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        } else {
+                            mpCraftColorExp = pColExpRes;
+                            pColExpRes->addRef();
+                            pColExpRes->release();
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        }
+                    }
+                } else {
+                    mpCraftupGradeExp = pExpRes;
+                    pExpRes->addRef();
+                    pExpRes->release();
+                    sArchiveManager* t8 = sArchiveManager::getInstance();
+                    ARC_TAGID t9 = rArchiveListArray::convTagId("craft_common");
+                    rCraftElementExp* pEleExpRes = static_cast<rCraftElementExp*>(t8->createRes(t9, rArchiveListArray::convSearchId("RES_ID_CRAFT_ELEMENT_EXP_CEE"), 1u, false));
+                    if (pEleExpRes == nullptr) {
+                        sArchiveManager* t10 = sArchiveManager::getInstance();
+                        ARC_TAGID t11 = rArchiveListArray::convTagId("craft_common");
+                        rCraftElementExp* pColExpRes = static_cast<rCraftElementExp*>(t10->createRes(t11, rArchiveListArray::convSearchId("RES_ID_CRAFT_COLOR_EXP_CEE"), 1u, false));
+                        if (pColExpRes == nullptr) {
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        } else {
+                            mpCraftColorExp = pColExpRes;
+                            pColExpRes->addRef();
+                            pColExpRes->release();
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        }
+                    } else {
+                        mpCraftElementExp = pEleExpRes;
+                        pEleExpRes->addRef();
+                        pEleExpRes->release();
+                        sArchiveManager* t10 = sArchiveManager::getInstance();
+                        ARC_TAGID t11 = rArchiveListArray::convTagId("craft_common");
+                        rCraftElementExp* pColExpRes = static_cast<rCraftElementExp*>(t10->createRes(t11, rArchiveListArray::convSearchId("RES_ID_CRAFT_COLOR_EXP_CEE"), 1u, false));
+                        if (pColExpRes == nullptr) {
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        } else {
+                            mpCraftColorExp = pColExpRes;
+                            pColExpRes->addRef();
+                            pColExpRes->release();
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    } else {
+        mCraftSkill.setSpdResource(pSpd);
+        pSpd->release();
+        sArchiveManager* t2 = sArchiveManager::getInstance();
+        ARC_TAGID t3 = rArchiveListArray::convTagId("craft_common");
+        rCraftSkillCost* pCost = static_cast<rCraftSkillCost*>(t2->createRes(t3, rArchiveListArray::convSearchId("RES_ID_SKILL_COST"), 1u, false));
+        if (pCost == nullptr) {
+            mCraftRecipe.mRecipeType = cCraftRecipe::RECIPE_TYPE_CREATE;
+            mCraftRecipeUpGrade.mRecipeType = cCraftRecipe::RECIPE_TYPE_UPGRADE;
+            sArchiveManager* t4 = sArchiveManager::getInstance();
+            ARC_TAGID t5 = rArchiveListArray::convTagId("craft_common");
+            rCraftCapPass* pCapRes = static_cast<rCraftCapPass*>(t4->createRes(t5, rArchiveListArray::convSearchId("RES_ID_CRAF_CAP_CCP"), 1u, false));
+            if (pCapRes == nullptr) {
+                sArchiveManager* t6 = sArchiveManager::getInstance();
+                ARC_TAGID t7 = rArchiveListArray::convTagId("craft_common");
+                rCraftUpGradeExp* pExpRes = static_cast<rCraftUpGradeExp*>(t6->createRes(t7, rArchiveListArray::convSearchId("RES_ID_CRAFT_UPGRADE_EXP_CUEX"), 1u, false));
+                if (pExpRes == nullptr) {
+                    sArchiveManager* t8 = sArchiveManager::getInstance();
+                    ARC_TAGID t9 = rArchiveListArray::convTagId("craft_common");
+                    rCraftElementExp* pEleExpRes = static_cast<rCraftElementExp*>(t8->createRes(t9, rArchiveListArray::convSearchId("RES_ID_CRAFT_ELEMENT_EXP_CEE"), 1u, false));
+                    if (pEleExpRes == nullptr) {
+                        sArchiveManager* t10 = sArchiveManager::getInstance();
+                        ARC_TAGID t11 = rArchiveListArray::convTagId("craft_common");
+                        rCraftElementExp* pColExpRes = static_cast<rCraftElementExp*>(t10->createRes(t11, rArchiveListArray::convSearchId("RES_ID_CRAFT_COLOR_EXP_CEE"), 1u, false));
+                        if (pColExpRes == nullptr) {
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        } else {
+                            mpCraftColorExp = pColExpRes;
+                            pColExpRes->addRef();
+                            pColExpRes->release();
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        }
+                    } else {
+                        mpCraftElementExp = pEleExpRes;
+                        pEleExpRes->addRef();
+                        pEleExpRes->release();
+                        sArchiveManager* t10 = sArchiveManager::getInstance();
+                        ARC_TAGID t11 = rArchiveListArray::convTagId("craft_common");
+                        rCraftElementExp* pColExpRes = static_cast<rCraftElementExp*>(t10->createRes(t11, rArchiveListArray::convSearchId("RES_ID_CRAFT_COLOR_EXP_CEE"), 1u, false));
+                        if (pColExpRes == nullptr) {
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        } else {
+                            mpCraftColorExp = pColExpRes;
+                            pColExpRes->addRef();
+                            pColExpRes->release();
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        }
+                    }
+                } else {
+                    mpCraftupGradeExp = pExpRes;
+                    pExpRes->addRef();
+                    pExpRes->release();
+                    sArchiveManager* t8 = sArchiveManager::getInstance();
+                    ARC_TAGID t9 = rArchiveListArray::convTagId("craft_common");
+                    rCraftElementExp* pEleExpRes = static_cast<rCraftElementExp*>(t8->createRes(t9, rArchiveListArray::convSearchId("RES_ID_CRAFT_ELEMENT_EXP_CEE"), 1u, false));
+                    if (pEleExpRes == nullptr) {
+                        sArchiveManager* t10 = sArchiveManager::getInstance();
+                        ARC_TAGID t11 = rArchiveListArray::convTagId("craft_common");
+                        rCraftElementExp* pColExpRes = static_cast<rCraftElementExp*>(t10->createRes(t11, rArchiveListArray::convSearchId("RES_ID_CRAFT_COLOR_EXP_CEE"), 1u, false));
+                        if (pColExpRes == nullptr) {
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        } else {
+                            mpCraftColorExp = pColExpRes;
+                            pColExpRes->addRef();
+                            pColExpRes->release();
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        }
+                    } else {
+                        mpCraftElementExp = pEleExpRes;
+                        pEleExpRes->addRef();
+                        pEleExpRes->release();
+                        sArchiveManager* t10 = sArchiveManager::getInstance();
+                        ARC_TAGID t11 = rArchiveListArray::convTagId("craft_common");
+                        rCraftElementExp* pColExpRes = static_cast<rCraftElementExp*>(t10->createRes(t11, rArchiveListArray::convSearchId("RES_ID_CRAFT_COLOR_EXP_CEE"), 1u, false));
+                        if (pColExpRes == nullptr) {
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        } else {
+                            mpCraftColorExp = pColExpRes;
+                            pColExpRes->addRef();
+                            pColExpRes->release();
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        }
+                    }
+                }
+            } else {
+                mpCraftCap = pCapRes;
+                pCapRes->addRef();
+                pCapRes->release();
+                sArchiveManager* t6 = sArchiveManager::getInstance();
+                ARC_TAGID t7 = rArchiveListArray::convTagId("craft_common");
+                rCraftUpGradeExp* pExpRes = static_cast<rCraftUpGradeExp*>(t6->createRes(t7, rArchiveListArray::convSearchId("RES_ID_CRAFT_UPGRADE_EXP_CUEX"), 1u, false));
+                if (pExpRes == nullptr) {
+                    sArchiveManager* t8 = sArchiveManager::getInstance();
+                    ARC_TAGID t9 = rArchiveListArray::convTagId("craft_common");
+                    rCraftElementExp* pEleExpRes = static_cast<rCraftElementExp*>(t8->createRes(t9, rArchiveListArray::convSearchId("RES_ID_CRAFT_ELEMENT_EXP_CEE"), 1u, false));
+                    if (pEleExpRes == nullptr) {
+                        sArchiveManager* t10 = sArchiveManager::getInstance();
+                        ARC_TAGID t11 = rArchiveListArray::convTagId("craft_common");
+                        rCraftElementExp* pColExpRes = static_cast<rCraftElementExp*>(t10->createRes(t11, rArchiveListArray::convSearchId("RES_ID_CRAFT_COLOR_EXP_CEE"), 1u, false));
+                        if (pColExpRes == nullptr) {
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        } else {
+                            mpCraftColorExp = pColExpRes;
+                            pColExpRes->addRef();
+                            pColExpRes->release();
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        }
+                    } else {
+                        mpCraftElementExp = pEleExpRes;
+                        pEleExpRes->addRef();
+                        pEleExpRes->release();
+                        sArchiveManager* t10 = sArchiveManager::getInstance();
+                        ARC_TAGID t11 = rArchiveListArray::convTagId("craft_common");
+                        rCraftElementExp* pColExpRes = static_cast<rCraftElementExp*>(t10->createRes(t11, rArchiveListArray::convSearchId("RES_ID_CRAFT_COLOR_EXP_CEE"), 1u, false));
+                        if (pColExpRes == nullptr) {
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        } else {
+                            mpCraftColorExp = pColExpRes;
+                            pColExpRes->addRef();
+                            pColExpRes->release();
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        }
+                    }
+                } else {
+                    mpCraftupGradeExp = pExpRes;
+                    pExpRes->addRef();
+                    pExpRes->release();
+                    sArchiveManager* t8 = sArchiveManager::getInstance();
+                    ARC_TAGID t9 = rArchiveListArray::convTagId("craft_common");
+                    rCraftElementExp* pEleExpRes = static_cast<rCraftElementExp*>(t8->createRes(t9, rArchiveListArray::convSearchId("RES_ID_CRAFT_ELEMENT_EXP_CEE"), 1u, false));
+                    if (pEleExpRes == nullptr) {
+                        sArchiveManager* t10 = sArchiveManager::getInstance();
+                        ARC_TAGID t11 = rArchiveListArray::convTagId("craft_common");
+                        rCraftElementExp* pColExpRes = static_cast<rCraftElementExp*>(t10->createRes(t11, rArchiveListArray::convSearchId("RES_ID_CRAFT_COLOR_EXP_CEE"), 1u, false));
+                        if (pColExpRes == nullptr) {
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        } else {
+                            mpCraftColorExp = pColExpRes;
+                            pColExpRes->addRef();
+                            pColExpRes->release();
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        }
+                    } else {
+                        mpCraftElementExp = pEleExpRes;
+                        pEleExpRes->addRef();
+                        pEleExpRes->release();
+                        sArchiveManager* t10 = sArchiveManager::getInstance();
+                        ARC_TAGID t11 = rArchiveListArray::convTagId("craft_common");
+                        rCraftElementExp* pColExpRes = static_cast<rCraftElementExp*>(t10->createRes(t11, rArchiveListArray::convSearchId("RES_ID_CRAFT_COLOR_EXP_CEE"), 1u, false));
+                        if (pColExpRes == nullptr) {
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        } else {
+                            mpCraftColorExp = pColExpRes;
+                            pColExpRes->addRef();
+                            pColExpRes->release();
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        }
+                    }
+                }
+            }
+        } else {
+            mCraftSkill.setCostResource(pCost);
+            pCost->release();
+            mCraftRecipe.mRecipeType = cCraftRecipe::RECIPE_TYPE_CREATE;
+            mCraftRecipeUpGrade.mRecipeType = cCraftRecipe::RECIPE_TYPE_UPGRADE;
+            sArchiveManager* t4 = sArchiveManager::getInstance();
+            ARC_TAGID t5 = rArchiveListArray::convTagId("craft_common");
+            rCraftCapPass* pCapRes = static_cast<rCraftCapPass*>(t4->createRes(t5, rArchiveListArray::convSearchId("RES_ID_CRAF_CAP_CCP"), 1u, false));
+            if (pCapRes == nullptr) {
+                sArchiveManager* t6 = sArchiveManager::getInstance();
+                ARC_TAGID t7 = rArchiveListArray::convTagId("craft_common");
+                rCraftUpGradeExp* pExpRes = static_cast<rCraftUpGradeExp*>(t6->createRes(t7, rArchiveListArray::convSearchId("RES_ID_CRAFT_UPGRADE_EXP_CUEX"), 1u, false));
+                if (pExpRes == nullptr) {
+                    sArchiveManager* t8 = sArchiveManager::getInstance();
+                    ARC_TAGID t9 = rArchiveListArray::convTagId("craft_common");
+                    rCraftElementExp* pEleExpRes = static_cast<rCraftElementExp*>(t8->createRes(t9, rArchiveListArray::convSearchId("RES_ID_CRAFT_ELEMENT_EXP_CEE"), 1u, false));
+                    if (pEleExpRes == nullptr) {
+                        sArchiveManager* t10 = sArchiveManager::getInstance();
+                        ARC_TAGID t11 = rArchiveListArray::convTagId("craft_common");
+                        rCraftElementExp* pColExpRes = static_cast<rCraftElementExp*>(t10->createRes(t11, rArchiveListArray::convSearchId("RES_ID_CRAFT_COLOR_EXP_CEE"), 1u, false));
+                        if (pColExpRes == nullptr) {
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        } else {
+                            mpCraftColorExp = pColExpRes;
+                            pColExpRes->addRef();
+                            pColExpRes->release();
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        }
+                    } else {
+                        mpCraftElementExp = pEleExpRes;
+                        pEleExpRes->addRef();
+                        pEleExpRes->release();
+                        sArchiveManager* t10 = sArchiveManager::getInstance();
+                        ARC_TAGID t11 = rArchiveListArray::convTagId("craft_common");
+                        rCraftElementExp* pColExpRes = static_cast<rCraftElementExp*>(t10->createRes(t11, rArchiveListArray::convSearchId("RES_ID_CRAFT_COLOR_EXP_CEE"), 1u, false));
+                        if (pColExpRes == nullptr) {
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        } else {
+                            mpCraftColorExp = pColExpRes;
+                            pColExpRes->addRef();
+                            pColExpRes->release();
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        }
+                    }
+                } else {
+                    mpCraftupGradeExp = pExpRes;
+                    pExpRes->addRef();
+                    pExpRes->release();
+                    sArchiveManager* t8 = sArchiveManager::getInstance();
+                    ARC_TAGID t9 = rArchiveListArray::convTagId("craft_common");
+                    rCraftElementExp* pEleExpRes = static_cast<rCraftElementExp*>(t8->createRes(t9, rArchiveListArray::convSearchId("RES_ID_CRAFT_ELEMENT_EXP_CEE"), 1u, false));
+                    if (pEleExpRes == nullptr) {
+                        sArchiveManager* t10 = sArchiveManager::getInstance();
+                        ARC_TAGID t11 = rArchiveListArray::convTagId("craft_common");
+                        rCraftElementExp* pColExpRes = static_cast<rCraftElementExp*>(t10->createRes(t11, rArchiveListArray::convSearchId("RES_ID_CRAFT_COLOR_EXP_CEE"), 1u, false));
+                        if (pColExpRes == nullptr) {
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        } else {
+                            mpCraftColorExp = pColExpRes;
+                            pColExpRes->addRef();
+                            pColExpRes->release();
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        }
+                    } else {
+                        mpCraftElementExp = pEleExpRes;
+                        pEleExpRes->addRef();
+                        pEleExpRes->release();
+                        sArchiveManager* t10 = sArchiveManager::getInstance();
+                        ARC_TAGID t11 = rArchiveListArray::convTagId("craft_common");
+                        rCraftElementExp* pColExpRes = static_cast<rCraftElementExp*>(t10->createRes(t11, rArchiveListArray::convSearchId("RES_ID_CRAFT_COLOR_EXP_CEE"), 1u, false));
+                        if (pColExpRes == nullptr) {
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        } else {
+                            mpCraftColorExp = pColExpRes;
+                            pColExpRes->addRef();
+                            pColExpRes->release();
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        }
+                    }
+                }
+            } else {
+                mpCraftCap = pCapRes;
+                pCapRes->addRef();
+                pCapRes->release();
+                sArchiveManager* t6 = sArchiveManager::getInstance();
+                ARC_TAGID t7 = rArchiveListArray::convTagId("craft_common");
+                rCraftUpGradeExp* pExpRes = static_cast<rCraftUpGradeExp*>(t6->createRes(t7, rArchiveListArray::convSearchId("RES_ID_CRAFT_UPGRADE_EXP_CUEX"), 1u, false));
+                if (pExpRes == nullptr) {
+                    sArchiveManager* t8 = sArchiveManager::getInstance();
+                    ARC_TAGID t9 = rArchiveListArray::convTagId("craft_common");
+                    rCraftElementExp* pEleExpRes = static_cast<rCraftElementExp*>(t8->createRes(t9, rArchiveListArray::convSearchId("RES_ID_CRAFT_ELEMENT_EXP_CEE"), 1u, false));
+                    if (pEleExpRes == nullptr) {
+                        sArchiveManager* t10 = sArchiveManager::getInstance();
+                        ARC_TAGID t11 = rArchiveListArray::convTagId("craft_common");
+                        rCraftElementExp* pColExpRes = static_cast<rCraftElementExp*>(t10->createRes(t11, rArchiveListArray::convSearchId("RES_ID_CRAFT_COLOR_EXP_CEE"), 1u, false));
+                        if (pColExpRes == nullptr) {
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        } else {
+                            mpCraftColorExp = pColExpRes;
+                            pColExpRes->addRef();
+                            pColExpRes->release();
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        }
+                    } else {
+                        mpCraftElementExp = pEleExpRes;
+                        pEleExpRes->addRef();
+                        pEleExpRes->release();
+                        sArchiveManager* t10 = sArchiveManager::getInstance();
+                        ARC_TAGID t11 = rArchiveListArray::convTagId("craft_common");
+                        rCraftElementExp* pColExpRes = static_cast<rCraftElementExp*>(t10->createRes(t11, rArchiveListArray::convSearchId("RES_ID_CRAFT_COLOR_EXP_CEE"), 1u, false));
+                        if (pColExpRes == nullptr) {
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        } else {
+                            mpCraftColorExp = pColExpRes;
+                            pColExpRes->addRef();
+                            pColExpRes->release();
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        }
+                    }
+                } else {
+                    mpCraftupGradeExp = pExpRes;
+                    pExpRes->addRef();
+                    pExpRes->release();
+                    sArchiveManager* t8 = sArchiveManager::getInstance();
+                    ARC_TAGID t9 = rArchiveListArray::convTagId("craft_common");
+                    rCraftElementExp* pEleExpRes = static_cast<rCraftElementExp*>(t8->createRes(t9, rArchiveListArray::convSearchId("RES_ID_CRAFT_ELEMENT_EXP_CEE"), 1u, false));
+                    if (pEleExpRes == nullptr) {
+                        sArchiveManager* t10 = sArchiveManager::getInstance();
+                        ARC_TAGID t11 = rArchiveListArray::convTagId("craft_common");
+                        rCraftElementExp* pColExpRes = static_cast<rCraftElementExp*>(t10->createRes(t11, rArchiveListArray::convSearchId("RES_ID_CRAFT_COLOR_EXP_CEE"), 1u, false));
+                        if (pColExpRes == nullptr) {
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        } else {
+                            mpCraftColorExp = pColExpRes;
+                            pColExpRes->addRef();
+                            pColExpRes->release();
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        }
+                    } else {
+                        mpCraftElementExp = pEleExpRes;
+                        pEleExpRes->addRef();
+                        pEleExpRes->release();
+                        sArchiveManager* t10 = sArchiveManager::getInstance();
+                        ARC_TAGID t11 = rArchiveListArray::convTagId("craft_common");
+                        rCraftElementExp* pColExpRes = static_cast<rCraftElementExp*>(t10->createRes(t11, rArchiveListArray::convSearchId("RES_ID_CRAFT_COLOR_EXP_CEE"), 1u, false));
+                        if (pColExpRes == nullptr) {
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        } else {
+                            mpCraftColorExp = pColExpRes;
+                            pColExpRes->addRef();
+                            pColExpRes->release();
+                            sArchiveManager* t12 = sArchiveManager::getInstance();
+                            ARC_TAGID t13 = rArchiveListArray::convTagId("craft_common");
+                            rCraftElementExp* pCraftExpRes = static_cast<rCraftElementExp*>(t12->createRes(t13, rArchiveListArray::convSearchId("RES_ID_CRAFT_EXP_CEE"), 1u, false));
+                            if (pCraftExpRes != nullptr) {
+                                mpCraftExp = pCraftExpRes;
+                                pCraftExpRes->addRef();
+                                pCraftExpRes->release();
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
 void sCraftManager::releaseCraftResource() {
@@ -191,16 +1316,16 @@ u32 sCraftManager::getSupportNumFromPassNum(u32 passNum) {
 }
 
 sCraftManager::cCraftRecipeControl* sCraftManager::getCraftRecipeCtrl(sCraftManager::RECIPE_TYPE type, nCraft::E_CRAFT_RECIPE_CATEGORY_TYPE category) {
-    // Approximate from the ELF
-    if (type == RECIPE_TYPE_UPGRADE) {
-        return &mGradeupRecipeControl[(static_cast<unsigned int>(category - 1) <= 26) ? static_cast<unsigned int>(category - 1) : 0u];
-    } else {
-        if (type == RECIPE_TYPE_CREATE) {
-            return &mRecipeControl[(static_cast<unsigned int>(category - 1) <= 26) ? static_cast<unsigned int>(category - 1) : 0u];
-        } else {
-            return nullptr;
-        }
+    u32 index = convCategoryToIndex(category);
+    switch (type) {
+        case RECIPE_TYPE_CREATE:
+            return &mRecipeControl[index];
+        case RECIPE_TYPE_UPGRADE:
+            return &mGradeupRecipeControl[index];
+        default:
+            break;
     }
+    return nullptr;
 }
 
 u32 sCraftManager::getPawnSkillLv(u32 pawnId, u32 skill) {
@@ -217,9 +1342,10 @@ u32 sCraftManager::getPawnSkillLv(u32 pawnId, u32 skill) {
                     v4_1 = v1_1;
                     if (v4_1 != nullptr) {
                         if (skill <= 9u) {
-                            if (skill < (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v4_1) + 80))) {
-                                if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(v4_1) + 96)) + (static_cast<unsigned long>(skill) * 8)) + 0)) != 0) {
-                                    return (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(v4_1) + 96)) + (static_cast<unsigned long>(skill) * 8)) + 0)) + 12)) + 1u;
+                            cPawnListParam* pParam = static_cast<cPawnListParam*>(v4_1);
+                            if (skill < pParam->m_PawnListData.m_PawnCraftSkillList.mLength) {
+                                if (pParam->m_PawnListData.m_PawnCraftSkillList.mpArray[skill] != nullptr) {
+                                    return (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pParam->m_PawnListData.m_PawnCraftSkillList.mpArray[skill]) + 12)) + 1u;
                                 }
                             }
                         }
@@ -261,9 +1387,10 @@ u32 sCraftManager::getPawnSkillLv(u32 pawnId, u32 skill) {
     }
     if (v4_1 != nullptr) {
         if (skill <= 9u) {
-            if (skill < (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v4_1) + 80))) {
-                if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(v4_1) + 96)) + (static_cast<unsigned long>(skill) * 8)) + 0)) != 0) {
-                    return (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(v4_1) + 96)) + (static_cast<unsigned long>(skill) * 8)) + 0)) + 12)) + 1u;
+            cPawnListParam* pParam = static_cast<cPawnListParam*>(v4_1);
+            if (skill < pParam->m_PawnListData.m_PawnCraftSkillList.mLength) {
+                if (pParam->m_PawnListData.m_PawnCraftSkillList.mpArray[skill] != nullptr) {
+                    return (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pParam->m_PawnListData.m_PawnCraftSkillList.mpArray[skill]) + 12)) + 1u;
                 }
             }
         }
@@ -294,14 +1421,15 @@ u32 sCraftManager::getMyPawnTotalSkillLv(u32 PawnId) {
                 if (v3_1 == nullptr) {
                     v9_0 = 0;
                 } else {
-                    if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v3_1) + 80)) == 0) {
+                    cPawnListParam* pparam = static_cast<cPawnListParam*>(v3_1);
+                    if (pparam->m_PawnListData.m_PawnCraftSkillList.mLength == 0) {
                         v8_0 = 0;
                         v8_1 = 0;
                     } else {
-                        if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(v3_1) + 96)) + 0)) == 0) {
+                        if ((*pparam->m_PawnListData.m_PawnCraftSkillList.mpArray) == nullptr) {
                             v4_0 = 0;
                         } else {
-                            v4_0 = (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(v3_1) + 96)) + 0)) + 12)) + 1u;
+                            v4_0 = (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*pparam->m_PawnListData.m_PawnCraftSkillList.mpArray) + 12)) + 1u;
                         }
                         if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v3_1) + 80)) <= 1u) {
                             v8_0 = v4_0;
@@ -364,32 +1492,129 @@ u32 sCraftManager::getMyPawnTotalSkillLv(u32 PawnId) {
     return v9_0;
 }
 
-__attribute__((weak)) MT_CTSTR sCraftManager::getPawnName(u32 pawnId) {
-    DDON_STUB("sCraftManager::getPawnName")
-    return {};
+MT_CTSTR sCraftManager::getPawnName(u32 pawnId) {
+    cPawnListVec* myPawnList = &static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getMyPawnListRef();
+    cPawnListParam* pParam = nullptr;
+    for (u32 i = 0; i < myPawnList->length(); i++) {
+        if ((*myPawnList)[i]->m_nPawnId == pawnId) {
+            pParam = (*myPawnList)[i];
+            break;
+        }
+    }
+    if (pParam == nullptr) {
+        cPawnListVec* rentPawnList = &static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getRentalPawnListRef();
+        for (u32 i = 0; i < rentPawnList->length(); i++) {
+            if ((*rentPawnList)[i]->m_nPawnId == pawnId) {
+                pParam = (*rentPawnList)[i];
+                break;
+            }
+        }
+    }
+    if (pParam != nullptr) {
+        return pParam->m_wstrName.ptr();
+    }
+    return nullptr;
 }
 
-__attribute__((weak)) u32 sCraftManager::getPawnRank(u32 pawnId) {
-    DDON_STUB("sCraftManager::getPawnRank")
-    return {};
+u32 sCraftManager::getPawnRank(u32 pawnId) {
+    cPawnListVec* myPawnList = &static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getMyPawnListRef();
+    cPawnListParam* pParam = nullptr;
+    for (u32 i = 0; i < myPawnList->length(); i++) {
+        if ((*myPawnList)[i]->m_nPawnId == pawnId) {
+            pParam = (*myPawnList)[i];
+            break;
+        }
+    }
+    if (pParam == nullptr) {
+        cPawnListVec* rentPawnList = &static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getRentalPawnListRef();
+        for (u32 i = 0; i < rentPawnList->length(); i++) {
+            if ((*rentPawnList)[i]->m_nPawnId == pawnId) {
+                pParam = (*rentPawnList)[i];
+                break;
+            }
+        }
+    }
+    if (pParam == nullptr) {
+        return 1;
+    }
+    return pParam->m_PawnListData.m_unCraftRank;
 }
 
-__attribute__((weak)) u32 sCraftManager::getPawnRankLimit(u32 pawnId) {
-    DDON_STUB("sCraftManager::getPawnRankLimit")
-    return {};
+u32 sCraftManager::getPawnRankLimit(u32 pawnId) {
+    sNetwork* t0 = sNetwork::getInstance();
+    cNetGameServer* t1 = static_cast<sNetworkExt*>(t0)->getGameServer();
+    nUserSession::CPacket_S2C_GET_CRAFT_PROGRESS_LIST_RES* t2 = t1->getGetCraftProgressListPacket();
+    u32 b3_10;
+    if (t2->m_CraftMyPawnList.mLength == 0) {
+        b3_10 = 0;
+    } else {
+        for (unsigned int i0_3 = 0;;) {
+            sNetwork* t4 = sNetwork::getInstance();
+            cNetGameServer* t5 = static_cast<sNetworkExt*>(t4)->getGameServer();
+            nUserSession::CPacket_S2C_GET_CRAFT_PROGRESS_LIST_RES* t6 = t5->getGetCraftProgressListPacket();
+            MtObject* * t8 = t6->m_CraftMyPawnList.mpArray;
+            CDataCraftPawnList* pData = static_cast<CDataCraftPawnList*>(t8[i0_3]);
+            if (pData != nullptr) {
+                u32 t9 = pData->m_unPawnID;
+                if (t9 == pawnId) {
+                    b3_10 = (sGame::getInstance()->mLimitCraftLevel < pData->m_unCraftRankLimit) ? sGame::getInstance()->mLimitCraftLevel : pData->m_unCraftRankLimit;
+                    return b3_10;
+                }
+            }
+            sNetwork* t10 = sNetwork::getInstance();
+            cNetGameServer* t11 = static_cast<sNetworkExt*>(t10)->getGameServer();
+            nUserSession::CPacket_S2C_GET_CRAFT_PROGRESS_LIST_RES* t12 = t11->getGetCraftProgressListPacket();
+            if ((i0_3 + 1u) < t12->m_CraftMyPawnList.mLength) {
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+        b3_10 = 0;
+    }
+    return b3_10;
 }
 
 u32 sCraftManager::getCraftRankLimit(u32 myLimit) {
     return (sGame::getInstance()->mLimitCraftLevel < myLimit) ? sGame::getInstance()->mLimitCraftLevel : myLimit;
 }
 
-__attribute__((weak)) u32 sCraftManager::getPawnCraftExp(u32 pawnId) {
-    DDON_STUB("sCraftManager::getPawnCraftExp")
-    return {};
+u32 sCraftManager::getPawnCraftExp(u32 pawnId) {
+    sNetwork* t0 = sNetwork::getInstance();
+    cNetGameServer* t1 = static_cast<sNetworkExt*>(t0)->getGameServer();
+    nUserSession::CPacket_S2C_GET_CRAFT_PROGRESS_LIST_RES* t2 = t1->getGetCraftProgressListPacket();
+    u32 v3_10;
+    if (t2->m_CraftMyPawnList.mLength == 0) {
+        v3_10 = 0;
+    } else {
+        for (unsigned int i0_3 = 0;;) {
+            sNetwork* t4 = sNetwork::getInstance();
+            cNetGameServer* t5 = static_cast<sNetworkExt*>(t4)->getGameServer();
+            nUserSession::CPacket_S2C_GET_CRAFT_PROGRESS_LIST_RES* t6 = t5->getGetCraftProgressListPacket();
+            MtObject* * t8 = t6->m_CraftMyPawnList.mpArray;
+            CDataCraftPawnList* pData = static_cast<CDataCraftPawnList*>(t8[i0_3]);
+            if (pData != nullptr) {
+                u32 t9 = pData->m_unPawnID;
+                if (t9 == pawnId) {
+                    v3_10 = pData->m_unCraftExp;
+                    return v3_10;
+                }
+            }
+            sNetwork* t10 = sNetwork::getInstance();
+            cNetGameServer* t11 = static_cast<sNetworkExt*>(t10)->getGameServer();
+            nUserSession::CPacket_S2C_GET_CRAFT_PROGRESS_LIST_RES* t12 = t11->getGetCraftProgressListPacket();
+            if ((i0_3 + 1u) < t12->m_CraftMyPawnList.mLength) {
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+        v3_10 = 0;
+    }
+    return v3_10;
 }
 
 u32 sCraftManager::getPawnCraftNextExp(rCraftElementExp* pCraftExp, u32 rank) {
-    // Approximate from the ELF
     if (pCraftExp != nullptr) {
         if (rank < pCraftExp->getDataNum()) {
             cCraftElementExpData* pData = pCraftExp->getData(rank);
@@ -411,9 +1636,21 @@ __attribute__((weak)) bool sCraftManager::isCraftMoneyToMyPawnId(u32 recipeId, u
     return {};
 }
 
-__attribute__((weak)) bool sCraftManager::sortByCost(const sCraftManager::PawnCost* src, const sCraftManager::PawnCost* dst, u32 param) {
-    DDON_STUB("sCraftManager::sortByCost")
-    return {};
+bool sCraftManager::sortByCost(const sCraftManager::PawnCost* src, const sCraftManager::PawnCost* dst, u32 param) {
+    u32 priSrc = const_cast<PawnCost*>(src)->getPawnCost();
+    u32 priDst = const_cast<PawnCost*>(dst)->getPawnCost();
+    
+    if (param == 1) {
+        if (priSrc > priDst) {
+            return true;
+        }
+    } else {
+        if (priSrc < priDst) {
+            return true;
+        }
+    }
+    
+    return false;
 }
 
 __attribute__((weak)) u32 sCraftManager::getMyPawnCraftState(u32 pawnId) {
@@ -426,7 +1663,6 @@ s32 sCraftManager::getMyPawnNum() {
 }
 
 u8 sCraftManager::getMyPawnState(u32 index) {
-    // Approximate from the ELF
     if (index < static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mMyPawnList.mLength) {
         return static_cast<cPawnListParam*>(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mMyPawnList.getBuffer()[static_cast<int>(index)])->getState();
     } else {
@@ -434,18 +1670,54 @@ u8 sCraftManager::getMyPawnState(u32 index) {
     }
 }
 
-__attribute__((weak)) CDataCraftProgress* sCraftManager::getMyPawnCraftTaskInfo(u32 pawnId) {
-    DDON_STUB("sCraftManager::getMyPawnCraftTaskInfo")
-    return nullptr;
+CDataCraftProgress* sCraftManager::getMyPawnCraftTaskInfo(u32 pawnId) {
+    sNetwork* t0 = sNetwork::getInstance();
+    cNetGameServer* t1 = static_cast<sNetworkExt*>(t0)->getGameServer();
+    nUserSession::CPacket_S2C_GET_CRAFT_PROGRESS_LIST_RES* t2 = t1->getGetCraftProgressListPacket();
+    MtObject* v3_10;
+    if (t2->m_CraftProgressList.mLength == 0) {
+        v3_10 = nullptr;
+    } else {
+        for (unsigned int i0_3 = 0;;) {
+            sNetwork* t4 = sNetwork::getInstance();
+            cNetGameServer* t5 = static_cast<sNetworkExt*>(t4)->getGameServer();
+            nUserSession::CPacket_S2C_GET_CRAFT_PROGRESS_LIST_RES* t6 = t5->getGetCraftProgressListPacket();
+            MtObject* * t8 = t6->m_CraftProgressList.mpArray;
+            MtObject* t9 = t8[i0_3];
+            if (t9 != nullptr) {
+                CDataCraftProgress* pData = static_cast<CDataCraftProgress*>(t9);
+                u32 t10 = pData->m_CraftMainPawnInfo.m_unPawnID;
+                if (t10 == pawnId) {
+                    v3_10 = t9;
+                    return static_cast<CDataCraftProgress*>(v3_10);
+                }
+            }
+            sNetwork* t11 = sNetwork::getInstance();
+            cNetGameServer* t12 = static_cast<sNetworkExt*>(t11)->getGameServer();
+            nUserSession::CPacket_S2C_GET_CRAFT_PROGRESS_LIST_RES* t13 = t12->getGetCraftProgressListPacket();
+            if ((i0_3 + 1u) < t13->m_CraftProgressList.mLength) {
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+        v3_10 = nullptr;
+    }
+    return static_cast<CDataCraftProgress*>(v3_10);
 }
 
-__attribute__((weak)) u32 sCraftManager::getMyPawnRankAll() {
-    DDON_STUB("sCraftManager::getMyPawnRankAll")
-    return {};
+u32 sCraftManager::getMyPawnRankAll() {
+    u32 rank = 0;
+    cPawnListVec& myPawnList = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getMyPawnListRef();
+    for (u32 i = 0; i < myPawnList.length(); i++) {
+        if (myPawnList[i]->m_PawnListData.m_unCraftRank > rank) {
+            rank = myPawnList[i]->m_PawnListData.m_unCraftRank;
+        }
+    }
+    return rank;
 }
 
 u32 sCraftManager::getMyPawnId(u32 index) {
-    // Approximate from the ELF
     if (index < static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mMyPawnList.mLength) {
         return static_cast<u32>(static_cast<cPawnListParam*>(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mMyPawnList.getBuffer()[static_cast<int>(index)])->m_nPawnId);
     } else {
@@ -454,7 +1726,6 @@ u32 sCraftManager::getMyPawnId(u32 index) {
 }
 
 bool sCraftManager::isMyPawn(u32 pawnId) {
-    // Approximate from the ELF
     u32 v0_4 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mMyPawnList.mLength;
     int v2_0;
     if (v0_4 == 0) {
@@ -462,7 +1733,8 @@ bool sCraftManager::isMyPawn(u32 pawnId) {
     } else {
         MtObject* * v0_3 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mMyPawnList.mpArray;
         for (unsigned int i0_2 = 0;;) {
-            if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_3[static_cast<int>(i0_2)]) + 8)) == pawnId) {
+            MtTypedArray<cPawnListParam>* myPawnList = static_cast<MtTypedArray<cPawnListParam>*>(v0_3[static_cast<int>(i0_2)]);
+            if (myPawnList->::MtArray::mLength == pawnId) {
                 v2_0 = (static_cast<int>(i0_2) & -256) | 1;
                 return static_cast<bool>(static_cast<unsigned char>(v2_0));
             } else {
@@ -483,7 +1755,6 @@ s32 sCraftManager::getRentalPawnNum() {
 }
 
 u32 sCraftManager::getRentalPawnId(u32 index) {
-    // Approximate from the ELF
     if (index < static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mRentedPawnList.mLength) {
         return static_cast<u32>(static_cast<cPawnListParam*>(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mRentedPawnList.getBuffer()[static_cast<int>(index)])->m_nPawnId);
     } else {
@@ -491,9 +1762,16 @@ u32 sCraftManager::getRentalPawnId(u32 index) {
     }
 }
 
-__attribute__((weak)) bool sCraftManager::isSupportSelectPawnId(u32 pawnId) {
-    DDON_STUB("sCraftManager::isSupportSelectPawnId")
-    return {};
+bool sCraftManager::isSupportSelectPawnId(u32 pawnId) {
+    for (u32 i = 0; i < 4; i++) {
+        s32 selPawnId = mCraftCtrl.getCraftPawnId(i);
+        if (selPawnId > 0) {
+            if (selPawnId == pawnId) {
+                return true;
+            }
+        }
+    }
+    return false;
 }
 
 void sCraftManager::initCraftRegulate() {
@@ -521,9 +1799,9 @@ void sCraftManager::reqCraftColorRegulateItemList() {
 }
 
 void sCraftManager::setCraftColorRegulateItemList(void* packet) {
-    // Approximate from the ELF
     if (packet != nullptr) {
-        if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(packet) + 12)) != 0) {
+        nUserSession::CPacket_S2C_GET_CRAFT_SETTING_RES* pPacket = static_cast<nUserSession::CPacket_S2C_GET_CRAFT_SETTING_RES*>(packet);
+        if (pPacket->m_nResult != 0) {
             mCraftColorRegulateState = COLOR_REGULATE_STATE_ERROR;
             static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->clearCraftSettingPacket();
         } else {
@@ -557,9 +1835,46 @@ void sCraftManager::releaseCraftColorRegulateItemList() {
     }
 }
 
-__attribute__((weak)) bool sCraftManager::isEnableCraftColorChange(u32 itemId) {
-    DDON_STUB("sCraftManager::isEnableCraftColorChange")
-    return {};
+bool sCraftManager::isEnableCraftColorChange(u32 itemId) {
+    sNetwork* t0 = sNetwork::getInstance();
+    cNetGameServer* t1 = static_cast<sNetworkExt*>(t0)->getGameServer();
+    nUserSession::CPacket_S2C_GET_CRAFT_SETTING_RES* t2 = t1->getCraftSettingPacket();
+    nUserSession::CPacket_S2C_GET_CRAFT_SETTING_RES* v3_0;
+    bool b3_10;
+    if (t2->m_ColorRegulateItemList.mLength == 0) {
+        v3_0 = t2;
+        b3_10 = true;
+    } else {
+        unsigned int i0_3 = 0;
+        nUserSession::CPacket_S2C_GET_CRAFT_SETTING_RES* t13;
+        for (;;) {
+            sNetwork* t4 = sNetwork::getInstance();
+            cNetGameServer* t5 = static_cast<sNetworkExt*>(t4)->getGameServer();
+            nUserSession::CPacket_S2C_GET_CRAFT_SETTING_RES* t6 = t5->getCraftSettingPacket();
+            MtObject* * t8 = t6->m_ColorRegulateItemList.mpArray;
+            MtObject* t9 = t8[i0_3];
+            if (t9 != nullptr) {
+                const CDataCommonU32* pData = static_cast<const CDataCommonU32*>(t9);
+                const u32 t10 = pData->m_unvalue;
+                if (t10 == itemId) {
+                    v3_0 = static_cast<nUserSession::CPacket_S2C_GET_CRAFT_SETTING_RES*>(t9);
+                    b3_10 = false;
+                    return b3_10;
+                }
+            }
+            sNetwork* t11 = sNetwork::getInstance();
+            cNetGameServer* t12 = static_cast<sNetworkExt*>(t11)->getGameServer();
+            t13 = t12->getCraftSettingPacket();
+            if ((i0_3 + 1u) < t13->m_ColorRegulateItemList.mLength) {
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+        v3_0 = t13;
+        b3_10 = true;
+    }
+    return b3_10;
 }
 
 void sCraftManager::initCraftIrReductionData() {
@@ -567,7 +1882,6 @@ void sCraftManager::initCraftIrReductionData() {
 }
 
 void sCraftManager::reqCraftIrReductionDataList() {
-    // Approximate from the ELF
     u32 i;
     if (mCraftIrReductionDataState != IR_REDUCTION_DATA_STATE_NONE) {
         if (mCraftIrReductionDataState != IR_REDUCTION_DATA_STATE_CANCEL) {
@@ -660,7 +1974,6 @@ __attribute__((weak)) u8 sCraftManager::getCraftIrReductionData(u8 pawnType, u8 
 }
 
 void sCraftManager::releaseCraftIrReductionDataList() {
-    // Approximate from the ELF
     u32 i = 0;
     u32 v1_0;
     unsigned int i1_3;
@@ -736,9 +2049,16 @@ void sCraftManager::releaseCraftIrReductionDataList() {
     }
 }
 
-__attribute__((weak)) void sCraftManager::initCraftRecipeAll() {
-    DDON_STUB("sCraftManager::initCraftRecipeAll")
-    /* stub */
+void sCraftManager::initCraftRecipeAll() {
+    const RECIPE_TYPE recipe_type_tbl[] = { RECIPE_TYPE_CREATE, RECIPE_TYPE_UPGRADE };
+    for (u32 j = 0; j < 2; j++) {
+        for (u32 i = nCraft::CRAFT_RECIPE_CATEGORY_TYPE_TOP; i < nCraft::CRAFT_RECIPE_CATEGORY_TYPE_MAX; i++) {
+            initCraftRecipe(recipe_type_tbl[j], static_cast<nCraft::E_CRAFT_RECIPE_CATEGORY_TYPE>(i));
+        }
+    }
+    mDesignateList.setAutoDelete(true);
+    mDesignateList.deleteAll(true);
+    mRequest.deleteAll(true);
 }
 
 __attribute__((weak)) sCraftManager::RECIPE_QUE_STATE sCraftManager::moveCraftRecipeQue() {
@@ -792,7 +2112,6 @@ nCraft::E_CRAFT_RECIPE_CATEGORY_TYPE sCraftManager::convRecipeCategory(u32 itemI
         static_cast<const nCraft::E_CRAFT_RECIPE_CATEGORY_TYPE>(20),
         static_cast<const nCraft::E_CRAFT_RECIPE_CATEGORY_TYPE>(21),
     };
-    // Approximate from the ELF
     rItemList::rItemParam* pItemParam = sItemManager::getInstance()->getItemParam(itemId);
     if (pItemParam != nullptr) {
         switch (static_cast<unsigned int>(pItemParam->mCategory - 1)) {
@@ -847,14 +2166,87 @@ nCraft::E_CRAFT_RECIPE_CATEGORY_TYPE sCraftManager::convRecipeCategory(u32 itemI
     }
 }
 
-__attribute__((weak)) void sCraftManager::noticeRecipeUpData(void* packet) {
-    DDON_STUB("sCraftManager::noticeRecipeUpData")
-    /* stub */
+void sCraftManager::noticeRecipeUpData(void* packet) {
+        struct stFind {
+            static bool findRecipe(const rCraftRecipe::cCraftRecipe* pRecipe, u32 param) {
+                return pRecipe->mItemId == param;
+            }
+        };
+    if (!static_cast<aStage*>(sArea::getInstance()->getArea(2))->isCraftStage()) {
+            return;
+        }
+        nUserSession::CPacket_S2C_UPDATE_CHARACTER_ITEM_NOTICE* pData = static_cast<nUserSession::CPacket_S2C_UPDATE_CHARACTER_ITEM_NOTICE*>(packet);
+        const ItemUpdateResultVec& baseList = pData->m_UpdateItemList;
+        for (u32 i = 0; i < baseList.length(); i++) {
+            bool isAdd = false;
+            CDataItemUpdateResult* pData = baseList.at(i);
+            if (pData == nullptr || pData->m_ItemInfo.m_unItemNum == 0) {
+                continue;
+            }
+            rItemList::rItemParam* pItemParam = sItemManager::getInstance()->getItemParam(pData->m_ItemInfo.m_unItemID);
+            if (pItemParam == nullptr) {
+                continue;
+            }
+            switch (pItemParam->getItemCategory()) {
+                case rItemList::CATEGORY_CRAFT_RECIPE:
+                    isAdd = true;
+                    break;
+                case rItemList::CATEGORY_ARMS: {
+                    cCraftRecipeControl* pControl = getCraftRecipeCtrl(RECIPE_TYPE_UPGRADE, convRecipeCategory(pItemParam->getItemId()));
+                    if (pControl != nullptr) {
+                        s32 index = pControl->mMasterRecipeList.find(stFind::findRecipe, pItemParam->getItemId());
+                        if (index < 0) {
+                            isAdd = true;
+                        }
+                    }
+                    break;
+                }
+                default:
+                    break;
+            }
+            if (isAdd) {
+                CDataCommonU32* pItemID = new (16u) CDataCommonU32;
+                if (pItemID != nullptr) {
+                    pItemID->m_unvalue = pData->m_ItemInfo.m_unItemID;
+                    mDesignateList.add(pItemID);
+                }
+            }
+        }
 }
 
-__attribute__((weak)) bool sCraftManager::isDesignateListToCategory(sCraftManager::RECIPE_TYPE recipeType, nCraft::E_CRAFT_RECIPE_CATEGORY_TYPE category, CommonU32Vec& list) {
-    DDON_STUB("sCraftManager::isDesignateListToCategory")
-    return {};
+bool sCraftManager::isDesignateListToCategory(sCraftManager::RECIPE_TYPE recipeType, nCraft::E_CRAFT_RECIPE_CATEGORY_TYPE category, CommonU32Vec& list) {
+    CommonU32Vec* pDesignameList = &mDesignateList;
+    bool isHit = false;
+    for (u32 i = 0; i < pDesignameList->length(); i++) {
+        bool isAdd = false;
+        CDataCommonU32* pOrgData = pDesignameList->at(i);
+        rItemList::rItemParam* pItemParam = sItemManager::getInstance()->getItemParam(pOrgData->m_unvalue);
+        if (pItemParam != nullptr) {
+            if (recipeType == RECIPE_TYPE_CREATE) {
+                if (pItemParam->getItemCategory() == rItemList::CATEGORY_CRAFT_RECIPE) {
+                    if (convRecipeCategory(pItemParam->getItemId()) == category) {
+                        isHit = true;
+                        isAdd = true;
+                    }
+                }
+            } else {
+                if (pItemParam->getItemCategory() == rItemList::CATEGORY_ARMS) {
+                    if (convRecipeCategory(pItemParam->getItemId()) == category) {
+                        isHit = true;
+                        isAdd = true;
+                    }
+                }
+            }
+            if (isAdd) {
+                CDataCommonU32* pData = new (16) CDataCommonU32();
+                if (pData != nullptr) {
+                    pData->m_unvalue = pOrgData->m_unvalue;
+                    list.add(pData);
+                }
+            }
+        }
+    }
+    return isHit;
 }
 
 __attribute__((weak)) void sCraftManager::eraseCreateDesignateList(CommonU32Vec& list) {
@@ -872,9 +2264,23 @@ __attribute__((weak)) bool sCraftManager::isCraftRecipeLoadEnd() {
     return {};
 }
 
-__attribute__((weak)) bool sCraftManager::reqCreateRecipeToBaggage(CommonU32Vec& list) {
-    DDON_STUB("sCraftManager::reqCreateRecipeToBaggage")
-    return {};
+bool sCraftManager::reqCreateRecipeToBaggage(CommonU32Vec& list) {
+    if (sGame::getInstance()->isChargeEffect(nGpCourse::GP_COURSE_EFFECT_CRAFT_BAGGAGE_EXTEND)) {
+        bool isReq = false;
+        for (u32 i = 0; i < list.length(); i++) {
+            CDataCommonU32* pData = static_cast<CDataCommonU32*>(list.mpArray[i]);
+            if (pData != nullptr) {
+                rCraftRecipe::cCraftRecipe* pRecipe = mCraftRecipe.getRecipeList(pData->m_unvalue);
+                if (pRecipe != nullptr && !pRecipe->mIsBaggage) {
+                    pRecipe->mIsBaggage = true;
+                    isReq = true;
+                }
+            }
+        }
+        mBaggageReqTimer = 0.0f;
+        return isReq;
+    }
+    return false;
 }
 
 sCraftManager::BAGGAGE_MATERIAL_STATE sCraftManager::waitCreateRecipeToBaggage() {
@@ -886,38 +2292,42 @@ sCraftManager::BAGGAGE_MATERIAL_STATE sCraftManager::waitCreateRecipeToBaggage()
 }
 
 void sCraftManager::clearCreateRecipeToBaggage() {
-    // Approximate from the ELF
-    if (!sGame::getInstance()->isChargeEffect(nGpCourse::GP_COURSE_EFFECT_CRAFT_BAGGAGE_EXTEND)) {
-        u32 category = 0;
-        u32 i;
-        for (;;) {
-            u32 v1_0 = mRecipeControl[category].mMasterRecipeList.mLength;
-            if (v1_0 != 0) {
-                MtObject* * v1_1 = mRecipeControl[category].mMasterRecipeList.mpArray;
-                i = 0;
-                for (;;) {
-                    if (v1_1[i] != nullptr) {
-                        *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(v1_1[i]) + 40) = 0;
-                    }
-                    if ((i + 1u) < v1_0) {
-                        i = i + 1u;
-                    } else {
-                        break;
-                    }
-                }
-            }
-            if ((category + 1u) != 27) {
-                category = category + 1u;
-            } else {
-                break;
+    bool isUseBaggage = false;
+    if (sGame::getInstance()->isChargeEffect(nGpCourse::GP_COURSE_EFFECT_CRAFT_BAGGAGE_EXTEND)) {
+        isUseBaggage = true;
+    }
+    if (isUseBaggage) {
+        return;
+    }
+    for (u32 category = 0; category < nCraft::CRAFT_RECIPE_CATEGORY_TYPE_NUM; category++) {
+        cCraftRecipeControl* pControl = &mRecipeControl[category];
+        MtTypedArray<rCraftRecipe::cCraftRecipe>* pList = &pControl->mMasterRecipeList;
+        for (u32 i = 0; i < pList->length(); i++) {
+            rCraftRecipe::cCraftRecipe* pRecipe = pList->at(i);
+            if (pRecipe != nullptr) {
+                pRecipe->mIsBaggage = false;
             }
         }
     }
 }
 
-__attribute__((weak)) bool sCraftManager::reqUpGradeRecipeToBaggage(CommonU32Vec& list) {
-    DDON_STUB("sCraftManager::reqUpGradeRecipeToBaggage")
-    return {};
+bool sCraftManager::reqUpGradeRecipeToBaggage(CommonU32Vec& list) {
+    if (sGame::getInstance()->isChargeEffect(nGpCourse::GP_COURSE_EFFECT_CRAFT_BAGGAGE_EXTEND)) {
+        bool isReq = false;
+        for (u32 i = 0; i < list.length(); i++) {
+            CDataCommonU32* pData = static_cast<CDataCommonU32*>(list.mpArray[i]);
+            if (pData != nullptr) {
+                rCraftRecipe::cCraftRecipe* pRecipe = mCraftRecipeUpGrade.getRecipeList(pData->m_unvalue);
+                if (pRecipe != nullptr && !pRecipe->mIsBaggage) {
+                    pRecipe->mIsBaggage = true;
+                    isReq = true;
+                }
+            }
+        }
+        mBaggageReqTimer = 0.0f;
+        return isReq;
+    }
+    return false;
 }
 
 sCraftManager::BAGGAGE_MATERIAL_STATE sCraftManager::waitUpGradeRecipeToBaggage() {
@@ -929,29 +2339,14 @@ sCraftManager::BAGGAGE_MATERIAL_STATE sCraftManager::waitUpGradeRecipeToBaggage(
 }
 
 void sCraftManager::clearGradeRecipeToBaggage() {
-    // Approximate from the ELF
-    u32 category = 0;
-    u32 i;
-    for (;;) {
-        u32 v1_1 = mGradeupRecipeControl[category].mMasterRecipeList.mLength;
-        if (v1_1 != 0) {
-            MtObject* * v1_2 = mGradeupRecipeControl[category].mMasterRecipeList.mpArray;
-            i = 0;
-            for (;;) {
-                if (v1_2[i] != nullptr) {
-                    *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(v1_2[i]) + 40) = 0;
-                }
-                if ((i + 1u) < v1_1) {
-                    i = i + 1u;
-                } else {
-                    break;
-                }
+    for (u32 category = 0; category < nCraft::CRAFT_RECIPE_CATEGORY_TYPE_NUM; category++) {
+        cCraftRecipeControl* pControl = &mGradeupRecipeControl[category];
+        MtTypedArray<rCraftRecipe::cCraftRecipe>* pList = &pControl->mMasterRecipeList;
+        for (u32 i = 0; i < pList->length(); i++) {
+            rCraftRecipe::cCraftRecipe* pRecipe = pList->at(i);
+            if (pRecipe != nullptr) {
+                pRecipe->mIsBaggage = false;
             }
-        }
-        if ((category + 1u) != 27) {
-            category = category + 1u;
-        } else {
-            break;
         }
     }
 }
@@ -961,9 +2356,39 @@ __attribute__((weak)) void sCraftManager::createPlusItemListSub(rItemList::MATER
     /* stub */
 }
 
-__attribute__((weak)) void sCraftManager::reqBaggageMaterialInfo(rItemList::MATERIAL_CATEGORY category) {
-    DDON_STUB("sCraftManager::reqBaggageMaterialInfo")
-    /* stub */
+void sCraftManager::reqBaggageMaterialInfo(rItemList::MATERIAL_CATEGORY category) {
+    bool isUseBaggage = sGame::getInstance()->isChargeEffect(nGpCourse::GP_COURSE_EFFECT_CRAFT_BAGGAGE_EXTEND);
+    if (!isUseBaggage) {
+        mBaggageReqTimer = 1.0f;
+        return;
+    }
+    bool isCache = false;
+    u8 cacheBit = 0;
+    switch (category) {
+    case rItemList::MATERIAL_CATEGORY_ELEMENT_WEP:
+        cacheBit = 4;
+        break;
+    case rItemList::MATERIAL_CATEGORY_ELEMENT_ARMOR:
+        cacheBit = 8;
+        break;
+    case rItemList::MATERIAL_CATEGORY_SPECIAL_WEP:
+        cacheBit = 1;
+        break;
+    case rItemList::MATERIAL_CATEGORY_SPECIAL_ARMOR:
+        cacheBit = 2;
+        break;
+    case rItemList::MATERIAL_CATEGORY_COLOR:
+        cacheBit = 16;
+        break;
+    default:
+        isCache = true;
+        break;
+    }
+    if ((mMaterialCache & cacheBit) != 0 || isCache) {
+        mBaggageReqTimer = 1.0f;
+    } else {
+        mBaggageReqTimer = 0.0f;
+    }
 }
 
 sCraftManager::BAGGAGE_MATERIAL_STATE sCraftManager::waitBaggageMaterialInfo() {
@@ -975,7 +2400,6 @@ sCraftManager::BAGGAGE_MATERIAL_STATE sCraftManager::waitBaggageMaterialInfo() {
 }
 
 void sCraftManager::clearPlusItemList() {
-    // Approximate from the ELF
     if (mAddItemList.mLength != 0) {
         u32 v0_0 = mAddItemList.mLength;
         unsigned int i0_3 = 0;
@@ -1004,13 +2428,11 @@ void sCraftManager::clearPlusItemList() {
 }
 
 void sCraftManager::createPlusItemList(u32 type, u32 rank) {
-    // Approximate from the ELF
-    mMaterialCache = static_cast<unsigned char>(static_cast<unsigned long>(mMaterialCache) | static_cast<unsigned long>((type == 0) ? 1 : 2));
+    mMaterialCache = static_cast<unsigned char>(mMaterialCache | ((type == 0) ? 1 : 2));
     createPlusItemListSub(static_cast<rItemList::MATERIAL_CATEGORY>(static_cast<unsigned long>(type != 0) | 26), rank);
 }
 
 void sCraftManager::createElementItemList(u32 type) {
-    // Approximate from the ELF
     if (type != 0) {
         mMaterialCache = mMaterialCache | 8;
     } else {
@@ -1032,13 +2454,24 @@ sCraftManager::cCraftUpGradeItemList* sCraftManager::getPlusItemList(u32 index) 
     }
 }
 
-__attribute__((weak)) rItemList::rItemParam* sCraftManager::getPlusItemListToItemParam(u32 index) {
-    DDON_STUB("sCraftManager::getPlusItemListToItemParam")
+rItemList::rItemParam* sCraftManager::getPlusItemListToItemParam(u32 index) {
+    if (index < mAddItemList.mLength) {
+        cCraftUpGradeItemList* pList = static_cast<cCraftUpGradeItemList*>(mAddItemList.mpArray[index]);
+        sItemManager::cItemBag* pItemBag = sItemManager::getInstance()->setLinkItem(static_cast<nCharacterData::ITEM_BAG_TYPE>(pList->getBagType()));
+        if (pItemBag != nullptr) {
+            u32 listNo = 0;
+            if (pItemBag->searchItemUID(pList->mWstrUID.ptr(), &listNo)) {
+                cItemParam* pItemParam = pItemBag->getItemParam(listNo);
+                if (pItemParam != nullptr) {
+                    return sItemManager::getInstance()->getItemParam(pItemParam->getItemNo());
+                }
+            }
+        }
+    }
     return nullptr;
 }
 
 void sCraftManager::clearProcessItemListAll() {
-    // Approximate from the ELF
     u32 i = 0;
     u32 v1_0;
     unsigned int i1_7;
@@ -1082,43 +2515,20 @@ __attribute__((weak)) void sCraftManager::createProcessItemList(u32 listType) {
 }
 
 u32 sCraftManager::convEquipCategoryToIndex(nCharacterData::EQUIP_CATEGORY category) {
-    // Approximate from the ELF
-    u32 index = 0;
-    const nCharacterData::EQUIP_CATEGORY* p2 = sCraftManager::mEquipCategoryTbl;
-    do {
-        if ((*p2) == category) {
+    for (u32 index = 0; index < 10; index++) {
+        if (mEquipCategoryTbl[index] == category) {
             return index;
         }
-        index += 1u;
-        p2 += static_cast<int>(1);
-    } while (index <= 9u);
+    }
     return 0;
 }
 
 u32 sCraftManager::getProcessItemCategoryNum(nCharacterData::EQUIP_CATEGORY category) {
-    // Approximate from the ELF
-    const nCharacterData::EQUIP_CATEGORY* p0_0 = sCraftManager::mEquipCategoryTbl;
-    unsigned int i0_1 = 0;
-    u32 index;
-    for (;;) {
-        if ((*p0_0) == category) {
-            if (i0_1 > 9u) {
-                return 0;
-            } else {
-                index = i0_1;
-                break;
-            }
-        } else {
-            if ((i0_1 + 1u) <= 9u) {
-                p0_0 += 1;
-                i0_1 += 1u;
-            } else {
-                index = 0;
-                break;
-            }
-        }
+    u32 index = convEquipCategoryToIndex(category);
+    if (index < CREATE_PROCESS_ITEM_CATEGORY_NUM) {
+        return mProcessItemList[index].length();
     }
-    return mProcessItemList[index].mLength;
+    return 0;
 }
 
 sCraftManager::cCraftUpGradeItemList* sCraftManager::getProcessItemList(u32 itemCate, u32 index) {
@@ -1129,28 +2539,95 @@ sCraftManager::cCraftUpGradeItemList* sCraftManager::getProcessItemList(u32 item
     }
 }
 
-__attribute__((weak)) rItemList::rItemParam* sCraftManager::getProcessItemListToItemParam(nCharacterData::EQUIP_CATEGORY category, u32 index) {
-    DDON_STUB("sCraftManager::getProcessItemListToItemParam")
+rItemList::rItemParam* sCraftManager::getProcessItemListToItemParam(nCharacterData::EQUIP_CATEGORY category, u32 index) {
+    u32 itemCate = convEquipCategoryToIndex(category);
+    if (index < mProcessItemList[itemCate].length()) {
+        cCraftUpGradeItemList* pList = mProcessItemList[itemCate].at(index);
+        sItemManager::cItemBag* pItemBag = sItemManager::getInstance()->setLinkItem(static_cast<nCharacterData::ITEM_BAG_TYPE>(pList->getBagType()));
+        if (pItemBag != nullptr) {
+            u32 listNo = 0;
+            if (pItemBag->searchItemUID(pList->getUID(), &listNo)) {
+                cItemParam* pItemParam = pItemBag->getItemParam(listNo);
+                if (pItemParam != nullptr) {
+                    return sItemManager::getInstance()->getItemParam(pItemParam->getItemNo());
+                }
+            }
+        }
+    }
     return nullptr;
 }
 
-__attribute__((weak)) cItemParam* sCraftManager::getProcessItemListToSlotParam(nCharacterData::EQUIP_CATEGORY category, u32 index) {
-    DDON_STUB("sCraftManager::getProcessItemListToSlotParam")
+cItemParam* sCraftManager::getProcessItemListToSlotParam(nCharacterData::EQUIP_CATEGORY category, u32 index) {
+    u32 itemCate = convEquipCategoryToIndex(category);
+    if (index < mProcessItemList[itemCate].length()) {
+        cCraftUpGradeItemList* pList = mProcessItemList[itemCate].at(index);
+        sItemManager::cItemBag* pItemBag = sItemManager::getInstance()->setLinkItem(static_cast<nCharacterData::ITEM_BAG_TYPE>(pList->getBagType()));
+        if (pItemBag != nullptr) {
+            u32 listNo = 0;
+            if (pItemBag->searchItemUID(pList->getUID(), &listNo)) {
+                return pItemBag->getItemParam(listNo);
+            }
+        }
+    }
     return nullptr;
 }
 
-__attribute__((weak)) cItemParam* sCraftManager::getProcessItemToSlotParam(MT_CTSTR UID) {
-    DDON_STUB("sCraftManager::getProcessItemToSlotParam")
+cItemParam* sCraftManager::getProcessItemToSlotParam(MT_CTSTR UID) {
+    CommonU32Vec storageList;
+    storageList.setAutoDelete(true);
+    sItemManager::getInstance()->getFillterStorageList(sItemManager::STORAGE_FILLTER_TYPE_CRAFT, storageList);
+    for (u32 j = 0; j < storageList.length(); j++) {
+        nCharacterData::ITEM_BAG_TYPE storageType = static_cast<nCharacterData::ITEM_BAG_TYPE>(storageList.at(j)->m_unvalue);
+        if (!sItemManager::getInstance()->isInGameLimitBagType(storageType, sItemManager::LIMIT_TYPE_OUT)) {
+            continue;
+        }
+        sItemManager::cItemBag* pItemBag = sItemManager::getInstance()->setLinkItem(storageType);
+        if (pItemBag == nullptr) {
+            continue;
+        }
+        u32 index = 0;
+        if (pItemBag->searchItemUID(UID, &index)) {
+            return pItemBag->getItemParam(index);
+        }
+    }
     return nullptr;
 }
 
-__attribute__((weak)) u32 sCraftManager::getCapPassNum(u32 cap, rCraftCapPass* pRes) {
-    DDON_STUB("sCraftManager::getCapPassNum")
-    return {};
+u32 sCraftManager::getCapPassNum(u32 cap, rCraftCapPass* pRes) {
+    u32 b0_10;
+    if (pRes == nullptr) {
+        b0_10 = 0;
+    } else {
+        if (pRes->getDataNum() == 0) {
+            b0_10 = 0;
+        } else {
+            unsigned int i0_3 = 0;
+            b0_10 = 0;
+            for (;;) {
+                cCraftCapPassData* pData = pRes->getData(i0_3);
+                if (pData != nullptr) {
+                    sGame* t2 = sGame::getInstance();
+                    u16 t3 = t2->mLimitCraftLevel;
+                    if (t3 == cap) {
+                        u16 t4 = pData->mStartLv;
+                        b0_10 = b0_10 + (cap >= t4);
+                    } else {
+                        u16 t5 = pData->mLvCap;
+                        b0_10 = b0_10 + (cap >= t5);
+                    }
+                }
+                if ((i0_3 + 1u) < pRes->getDataNum()) {
+                    i0_3 += 1u;
+                } else {
+                    break;
+                }
+            }
+        }
+    }
+    return b0_10;
 }
 
 cCraftCapPassData* sCraftManager::getCraftCapDataFromStartLv(rCraftCapPass* pCapRes, u32 startLv) {
-    // Approximate from the ELF
     cCraftCapPassData* v2_0;
     if (pCapRes == nullptr) {
         v2_0 = nullptr;
@@ -1179,7 +2656,6 @@ cCraftCapPassData* sCraftManager::getCraftCapDataFromStartLv(rCraftCapPass* pCap
 }
 
 cCraftCapPassData* sCraftManager::getCraftCapDataFromCapLv(rCraftCapPass* pCapRes, u32 capLv) {
-    // Approximate from the ELF
     cCraftCapPassData* v2_0;
     if (pCapRes == nullptr) {
         v2_0 = nullptr;
@@ -1212,12 +2688,20 @@ __attribute__((weak)) bool sCraftManager::isCappingToPawnId(u32 pawnId) {
     return {};
 }
 
-__attribute__((weak)) u32 sCraftManager::getCapRecipeToPawnId(u32 pawnId) {
-    DDON_STUB("sCraftManager::getCapRecipeToPawnId")
-    return {};
+u32 sCraftManager::getCapRecipeToPawnId(u32 pawnId) {
+    u32 recipeId = 0;
+    u32 limit = getPawnRankLimit(pawnId);
+    u32 rank = getPawnRank(pawnId);
+    if (limit == rank) {
+        cCraftCapPassData* pData = getCraftCapDataFromStartLv(getCraftCapRes(), limit);
+        if (pData != nullptr) {
+            recipeId = pData->mRecipeId;
+        }
+    }
+    return recipeId;
 }
 
-__attribute__((weak)) void sCraftManager::addCraftNotice(u32 pawnId) {
+void sCraftManager::addCraftNotice(u32 pawnId) {
     if (mNoticeList.length() >= 10u) {
         return;
     }
@@ -1247,28 +2731,87 @@ u64 sCraftManager::getCraftUpGradeExpMax(u32 rank) {
     }
 }
 
-__attribute__((weak)) u32 sCraftManager::getCraftElementGold(u16 rank) {
-    DDON_STUB("sCraftManager::getCraftElementGold")
-    return {};
+u32 sCraftManager::getCraftElementGold(u16 rank) {
+    if (rank != 0) {
+        if (mpCraftElementExp != nullptr) {
+            if (static_cast<unsigned short>(rank + 0xFFFF) < mpCraftElementExp->getDataNum()) {
+                cCraftElementExpData* pData = mpCraftElementExp->getData(static_cast<unsigned short>(rank + 0xFFFF));
+                if (pData != nullptr) {
+                    return pData->getPrice();
+                } else {
+                    return 0;
+                }
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    } else {
+        return 0;
+    }
 }
 
-__attribute__((weak)) cCraftElementExpData* sCraftManager::getCraftElementExpData(u16 rank) {
-    DDON_STUB("sCraftManager::getCraftElementExpData")
+cCraftElementExpData* sCraftManager::getCraftElementExpData(u16 rank) {
+    if (rank != 0) {
+        if (mpCraftElementExp != nullptr) {
+            if (static_cast<unsigned short>(rank + 0xFFFF) < mpCraftElementExp->getDataNum()) {
+                return mpCraftElementExp->getData(static_cast<unsigned short>(rank + 0xFFFF));
+            }
+        }
+    }
     return nullptr;
 }
 
-__attribute__((weak)) u32 sCraftManager::getCraftColorGold(u16 rank) {
-    DDON_STUB("sCraftManager::getCraftColorGold")
-    return {};
+u32 sCraftManager::getCraftColorGold(u16 rank) {
+    if (rank != 0) {
+        if (mpCraftColorExp != nullptr) {
+            if (static_cast<unsigned short>(rank + 0xFFFF) < mpCraftColorExp->getDataNum()) {
+                cCraftElementExpData* pData = mpCraftColorExp->getData(static_cast<unsigned short>(rank + 0xFFFF));
+                if (pData != nullptr) {
+                    return pData->getPrice();
+                } else {
+                    return 0;
+                }
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    } else {
+        return 0;
+    }
 }
 
-__attribute__((weak)) cCraftElementExpData* sCraftManager::getCraftColorExpData(u16 rank) {
-    DDON_STUB("sCraftManager::getCraftColorExpData")
+cCraftElementExpData* sCraftManager::getCraftColorExpData(u16 rank) {
+    if (rank != 0) {
+        if (mpCraftColorExp != nullptr) {
+            if (static_cast<unsigned short>(rank + 0xFFFF) < mpCraftColorExp->getDataNum()) {
+                return mpCraftColorExp->getData(static_cast<unsigned short>(rank + 0xFFFF));
+            }
+        }
+    }
     return nullptr;
 }
 
-__attribute__((weak)) MtTypedArray<CDataEquipElementParam>* sCraftManager::isCraftElementRelease(cItemParam* pItemParam) {
-    DDON_STUB("sCraftManager::isCraftElementRelease")
+MtTypedArray<CDataEquipElementParam>* sCraftManager::isCraftElementRelease(cItemParam* pItemParam) {
+    if (pItemParam == nullptr) {
+        return nullptr;
+    }
+    if (pItemParam->getElementSlot() == 0) {
+        return nullptr;
+    }
+    nUserSession::CPacket_S2C_GET_CRAFT_LOCKED_ELEMENT_LIST_RES* pRes = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getCraftLockedElementListPacket();
+    if (pRes == nullptr) {
+        return nullptr;
+    }
+    for (u32 i = 0; i < pRes->m_LockedElementList.length(); i++) {
+        CDataItemEquipElement* pElement = pRes->m_LockedElementList.at(i);
+        if (*static_cast<MT_CTSTR>(pElement->m_wstrItemUID) != 0 && *pItemParam->getUID() != 0 && strcmp(pElement->m_wstrItemUID, pItemParam->getUID()) == 0) {
+            return &pElement->m_EquipElementList;
+        }
+    }
     return nullptr;
 }
 
@@ -1291,7 +2834,6 @@ bool sCraftManager::getCategoryCraftPlusMaterial(nCharacterData::EQUIP_CATEGORY 
 }
 
 void sCraftManager::setCategoryCraftPlusMaterial(MtTypedArray<CDataCommonU32>& list) {
-    // Approximate from the ELF
     mMasterPlusCategory[12] = 0;
     mMasterPlusCategory[8] = 0;
     mMasterPlusCategory[9] = 0;
@@ -1319,7 +2861,6 @@ void sCraftManager::setCategoryCraftPlusMaterial(MtTypedArray<CDataCommonU32>& l
 }
 
 void sCraftManager::setSupportNumList(MtTypedArray<CDataCommonU32>& list) {
-    // Approximate from the ELF
     u32 i = 0;
     if (list.size() != 0) {
         do {
@@ -1330,10 +2871,6 @@ void sCraftManager::setSupportNumList(MtTypedArray<CDataCommonU32>& list) {
         } while (i < list.size());
     }
 }
-
-inline sCraftManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sCraftManager::MyDTI sCraftManager::DTI("sCraftManager", &::cSystem::DTI, 6992ul, 0u, 0u);
 
 sCraftManager* sCraftManager::mpInstance;
 
@@ -1347,10 +2884,6 @@ const MtDTI& sCraftManager::cCraftFinishNotice::getDTI() const {
     return sCraftManager::cCraftFinishNotice::DTI;
 }
 
-inline sCraftManager::cCraftFinishNotice::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sCraftManager::cCraftFinishNotice::MyDTI sCraftManager::cCraftFinishNotice::DTI("sCraftManager::cCraftFinishNotice", &::MtObject::DTI, 16ul, 0u, 0u);
-
 MtObject* sCraftManager::cCraftFinishNotice::MyDTI::newInstance() const {
     return new (16u) sCraftManager::cCraftFinishNotice;
 }
@@ -1358,10 +2891,6 @@ MtObject* sCraftManager::cCraftFinishNotice::MyDTI::newInstance() const {
 const MtDTI& sCraftManager::cAddExp::getDTI() const {
     return sCraftManager::cAddExp::DTI;
 }
-
-inline sCraftManager::cAddExp::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sCraftManager::cAddExp::MyDTI sCraftManager::cAddExp::DTI("sCraftManager::cAddExp", &::MtObject::DTI, 16ul, 0u, 0u);
 
 MtObject* sCraftManager::cAddExp::MyDTI::newInstance() const {
     return new (16u) sCraftManager::cAddExp;
@@ -1371,10 +2900,6 @@ const MtDTI& sCraftManager::RecordRecipe::getDTI() const {
     return sCraftManager::RecordRecipe::DTI;
 }
 
-inline sCraftManager::RecordRecipe::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sCraftManager::RecordRecipe::MyDTI sCraftManager::RecordRecipe::DTI("sCraftManager::RecordRecipe", &::MtObject::DTI, 16ul, 0u, 0u);
-
 MtObject* sCraftManager::RecordRecipe::MyDTI::newInstance() const {
     return new (16u) sCraftManager::RecordRecipe;
 }
@@ -1383,12 +2908,7 @@ const MtDTI& sCraftManager::CreateItem::getDTI() const {
     return sCraftManager::CreateItem::DTI;
 }
 
-inline sCraftManager::CreateItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sCraftManager::CreateItem::MyDTI sCraftManager::CreateItem::DTI("sCraftManager::CreateItem", &::MtObject::DTI, 24ul, 0u, 0u);
-
 MtObject* sCraftManager::CreateItem::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) sCraftManager::CreateItem;
 }
 
@@ -1396,14 +2916,50 @@ const MtDTI& sCraftManager::cCraftPawnCtrl::getDTI() const {
     return sCraftManager::cCraftPawnCtrl::DTI;
 }
 
-__attribute__((noinline)) sCraftManager::cCraftPawnCtrl::~cCraftPawnCtrl() {
-    DDON_STUB("sCraftManager::cCraftPawnCtrl::~cCraftPawnCtrl")
-    /* stub */
+sCraftManager::cCraftPawnCtrl::cCraftPawnCtrl() {
+    initCraftProgressList();
+    resetCraftPawn();
+    mMaterialList.setAutoDelete(true);
+    mSupportPawnList.setAutoDelete(true);
+    mElementList.setAutoDelete(true);
+    mColorList.setAutoDelete(true);
+    mResultElementList.setAutoDelete(true);
+    mRecipeId = 0;
+    mKeepSupportPawnId2 = 0;
+    mKeepSupportPawnId3 = 0;
+    mKeepMainPawnId = 0;
+    mKeepSupportPawnId1 = 0;
+    mSupportPawnSlotNo2 = 0;
+    mSupportPawnSlotNo3 = 0;
+    mMainPawnSlotNo = 0;
+    mSupportPawnSlotNo1 = 0;
+    mElelemtSlotSelectNo = 0;
+    mColorNo = 0;
+    mCraftReqResult = CRAFT_REQ_RESULT_WAIT;
+    mIsNoticeReq = false;
+    mMyPawnDataReqNo = 0;
+    mIsMakeGreatSuccess = false;
+    mResultColorNo = 0;
+    mCreateCount = 1;
 }
 
-__attribute__((weak)) void sCraftManager::cCraftPawnCtrl::init() {
-    DDON_STUB("sCraftManager::cCraftPawnCtrl::init")
-    /* stub */
+sCraftManager::cCraftPawnCtrl::~cCraftPawnCtrl() {
+    mMaterialList.deleteAll(true);
+    mSupportPawnList.deleteAll(true);
+    mElementList.deleteAll(true);
+    mColorList.deleteAll(true);
+    mResultElementList.deleteAll(true);
+}
+
+void sCraftManager::cCraftPawnCtrl::init() {
+    initCraftProgressList();
+    resetCraftPawn();
+    resetSelectedCraftPawn();
+    mMaterialList.deleteAll(true);
+    mSupportPawnList.deleteAll(true);
+    mElementList.deleteAll(true);
+    mColorList.deleteAll(true);
+    mResultElementList.deleteAll(true);
 }
 
 void sCraftManager::cCraftPawnCtrl::resetCraftPawn() {
@@ -1616,13 +3172,44 @@ s32 sCraftManager::cCraftPawnCtrl::getCraftPawnSlotNo(u32 type) {
     }
 }
 
-__attribute__((weak)) bool sCraftManager::cCraftPawnCtrl::isCraftPawn(u32 pawnId) {
-    DDON_STUB("sCraftManager::cCraftPawnCtrl::isCraftPawn")
-    return {};
+bool sCraftManager::cCraftPawnCtrl::isCraftPawn(u32 pawnId) {
+    u32 craftProgressNum = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGetCraftProgressListPacket()->m_CraftProgressList.length();
+    for (u32 i = 0; i < craftProgressNum; i++) {
+        CDataCraftProgress* pData = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGetCraftProgressListPacket()->m_CraftProgressList.at(i);
+        if (pData != nullptr) {
+            if (pData->m_CraftMainPawnInfo.m_unPawnID == pawnId) {
+                return true;
+            }
+            for (u32 j = 0; j < pData->m_CraftSupportPawnInfoList.length(); j++) {
+                CDataCraftPawnInfo* pSupport = pData->m_CraftSupportPawnInfoList.at(j);
+                if (pSupport != nullptr && pSupport->m_unPawnID == pawnId) {
+                    return true;
+                }
+            }
+        }
+    }
+    bool result = false;
+    if (mMainPawnId == pawnId) {
+        result = true;
+    } else if (mSupportPawnId1 == pawnId) {
+        result = true;
+    } else if (mSupportPawnId2 == pawnId) {
+        result = true;
+    } else if (mSupportPawnId3 == pawnId) {
+        result = true;
+    } else if (mKeepMainPawnId == pawnId) {
+        result = true;
+    } else if (mKeepSupportPawnId1 == pawnId) {
+        result = true;
+    } else if (mKeepSupportPawnId2 == pawnId) {
+        result = true;
+    } else if (mKeepSupportPawnId3 == pawnId) {
+        result = true;
+    }
+    return result;
 }
 
 u32 sCraftManager::cCraftPawnCtrl::getProgressStatus(u32 pawnId) {
-    // Approximate from the ELF
     u32 craftProgressNum = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGetCraftProgressListPacket()->m_CraftProgressList.mLength;
     u32 b3_11;
     if (craftProgressNum == 0) {
@@ -1651,23 +3238,182 @@ u32 sCraftManager::cCraftPawnCtrl::getProgressStatus(u32 pawnId) {
     return b3_11;
 }
 
-__attribute__((weak)) void sCraftManager::cCraftPawnCtrl::setContinuePawn(s32 dec_count) {
-    DDON_STUB("sCraftManager::cCraftPawnCtrl::setContinuePawn")
-    /* stub */
+void sCraftManager::cCraftPawnCtrl::setContinuePawn(s32 dec_count) {
+    u32 i = 0;
+    u32* v1_1;
+    unsigned int i2_3;
+    unsigned int i5_6;
+    u32 v9_2;
+    unsigned int i10_1;
+    unsigned int i13_4;
+    for (;;) {
+        unsigned int v1_0 = elf_support_pawn_1bf33a8[i];
+        if (v1_0 != 3) {
+            if (v1_0 == 2) {
+                v1_1 = &mSupportPawnId2;
+            } else {
+                if (v1_0 != 1) {
+                    v1_1 = nullptr;
+                } else {
+                    v1_1 = &mSupportPawnId1;
+                }
+            }
+        } else {
+            v1_1 = &mSupportPawnId3;
+        }
+        u32 v2_2 = *v1_1;
+        if (v2_2 != 0) {
+            cNetGameServer* v2_7 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer();
+            u32 v2_4 = v2_7->mMyPawnList.mLength;
+            if (v2_4 != 0) {
+                MtObject* * v2_1 = v2_7->mMyPawnList.mpArray;
+                i2_3 = 0;
+                for (;;) {
+                    if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v2_1[static_cast<int>(i2_3)]) + 8)) == v2_2) {
+                        goto region_757060;
+                    }
+                    if ((i2_3 + 1u) < v2_4) {
+                        i2_3 += 1u;
+                    } else {
+                        break;
+                    }
+                }
+            }
+            u32 v5_1;
+            v5_1 = v2_7->mRentedPawnList.mLength;
+            if (v5_1 != 0) {
+                MtObject* * v5_3 = v2_7->mRentedPawnList.mpArray;
+                i5_6 = 0;
+                for (;;) {
+                    if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v5_3[static_cast<int>(i5_6)]) + 8)) == v2_2) {
+                        if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(v5_3[static_cast<int>(i5_6)]) + 27)) != 0) {
+                            *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(v5_3[static_cast<int>(i5_6)]) + 27) = static_cast<unsigned char>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(v5_3[static_cast<int>(i5_6)]) + 27)) + 255);
+                            break;
+                        }
+                    }
+                    if ((i5_6 + 1u) < v5_1) {
+                        i5_6 += 1u;
+                    } else {
+                        break;
+                    }
+                }
+            }
+            region_757060:;
+            switch (v1_0) {
+                case 0:
+                {
+                    v9_2 = mMainPawnId;
+                    break;
+                }
+                case 1:
+                {
+                    v9_2 = mSupportPawnId1;
+                    break;
+                }
+                case 2:
+                {
+                    v9_2 = mSupportPawnId2;
+                    break;
+                }
+                case 3:
+                {
+                    v9_2 = mSupportPawnId3;
+                    break;
+                }
+                default:
+                {
+                    v9_2 = 0;
+                    break;
+                }
+            }
+            if (v2_4 != 0) {
+                MtObject* * v10_0 = v2_7->mMyPawnList.mpArray;
+                i10_1 = 0;
+                for (;;) {
+                    if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v10_0[static_cast<int>(i10_1)]) + 8)) == v9_2) {
+                        goto region_7570f8;
+                    }
+                    if ((i10_1 + 1u) < v2_4) {
+                        i10_1 += 1u;
+                    } else {
+                        break;
+                    }
+                }
+            }
+            u32 v13_0 = v2_7->mRentedPawnList.mLength;
+            if (v13_0 != 0) {
+                MtObject* * v13_1 = v2_7->mRentedPawnList.mpArray;
+                i13_4 = 0;
+                for (;;) {
+                    MtObject* v15_5 = v13_1[static_cast<int>(i13_4)];
+                    if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v15_5) + 8)) == v9_2) {
+                        if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(v15_5) + 27)) == 0) {
+                            *v1_1 = 0;
+                        }
+                        break;
+                    } else {
+                        if ((i13_4 + 1u) < v13_0) {
+                            i13_4 += 1u;
+                        } else {
+                            *v1_1 = 0;
+                            break;
+                        }
+                    }
+                }
+            } else {
+                *v1_1 = 0;
+            }
+        }
+        region_7570f8:;
+        if ((i + 1u) != 3) {
+            i = i + 1u;
+        } else {
+            break;
+        }
+    }
 }
 
-__attribute__((weak)) MT_CTSTR sCraftManager::cCraftPawnCtrl::getPawnNameToPawnId(u32 pawnId) {
-    DDON_STUB("sCraftManager::cCraftPawnCtrl::getPawnNameToPawnId")
-    return {};
+MT_CTSTR sCraftManager::cCraftPawnCtrl::getPawnNameToPawnId(u32 pawnId) {
+    cPawnListVec& myPawnList = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getMyPawnListRef();
+    u32 index;
+    for (index = 0; index < myPawnList.length(); index++) {
+        if (myPawnList[index]->m_nPawnId == pawnId) {
+            break;
+        }
+    }
+    if (index < myPawnList.length()) {
+        return myPawnList[index]->m_wstrName.ptr();
+    }
+    cPawnListVec& rentPawnList = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getRentalPawnListRef();
+    for (index = 0; index < rentPawnList.length(); index++) {
+        if (rentPawnList[index]->m_nPawnId == pawnId) {
+            break;
+        }
+    }
+    if (index < rentPawnList.length()) {
+        return rentPawnList[index]->m_wstrName.ptr();
+    }
+    return nullptr;
 }
 
 bool sCraftManager::cCraftPawnCtrl::isCreatePawn(u32 pawnId) {
     return true;
 }
 
-__attribute__((weak)) u32 sCraftManager::cCraftPawnCtrl::getPawnSkillLvSub(s32 pawnId, u32 skill, bool isZero) {
-    DDON_STUB("sCraftManager::cCraftPawnCtrl::getPawnSkillLvSub")
-    return {};
+u32 sCraftManager::cCraftPawnCtrl::getPawnSkillLvSub(s32 pawnId, u32 skill, bool isZero) {
+    cPawnListVec& list = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getMyPawnListRef();
+    for (u32 index = 0; index < list.length(); index++) {
+        if (list[index]->m_nPawnId == pawnId) {
+            return sCraftManager::getInstance()->getMyPawnSkillLv(index, skill);
+        }
+    }
+    cPawnListVec& rentPawnList = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getRentalPawnListRef();
+    for (u32 index = 0; index < rentPawnList.length(); index++) {
+        if (rentPawnList[index]->m_nPawnId == pawnId) {
+            return sCraftManager::getInstance()->getRentalPawnSkillLv(index, skill);
+        }
+    }
+    return isZero ? 0 : 1;
 }
 
 u32 sCraftManager::cCraftPawnCtrl::getPawnSkillLv(u32 slotNo, u32 skill, bool isZero) {
@@ -1705,9 +3451,46 @@ __attribute__((weak)) u32 sCraftManager::cCraftPawnCtrl::getPawnTotalNum() {
     return {};
 }
 
-__attribute__((weak)) u32 sCraftManager::cCraftPawnCtrl::getCraftMoreTimeSub(u32 pawnId) {
-    DDON_STUB("sCraftManager::cCraftPawnCtrl::getCraftMoreTimeSub")
-    return {};
+u32 sCraftManager::cCraftPawnCtrl::getCraftMoreTimeSub(u32 pawnId) {
+    cNetGameServer* v0_4 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer();
+    u32 v0_2 = v0_4->mMyPawnList.mLength;
+    u32 b4_0;
+    if (v0_2 != 0) {
+        MtObject* * v0_3 = v0_4->mMyPawnList.mpArray;
+        for (unsigned int i0_1 = 0;;) {
+            MtTypedArray<cPawnListParam>& list = static_cast<MtTypedArray<cPawnListParam>&>(*v0_3[static_cast<int>(i0_1)]);
+            if (list.::MtArray::mLength == pawnId) {
+                b4_0 = 0xFFFFFFFF;
+                return b4_0;
+            } else {
+                if ((i0_1 + 1u) < v0_2) {
+                    i0_1 += 1u;
+                } else {
+                    break;
+                }
+            }
+        }
+    }
+    u32 v2_1 = v0_4->mRentedPawnList.mLength;
+    if (v2_1 == 0) {
+        b4_0 = 0;
+    } else {
+        MtObject* * v2_0 = v0_4->mRentedPawnList.mpArray;
+        for (unsigned int i2_2 = 0;;) {
+            if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v2_0[static_cast<int>(i2_2)]) + 8)) != pawnId) {
+                if ((i2_2 + 1u) < v2_1) {
+                    i2_2 += 1u;
+                } else {
+                    break;
+                }
+            } else {
+                b4_0 = *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(v2_0[static_cast<int>(i2_2)]) + 27);
+                return b4_0;
+            }
+        }
+        b4_0 = 0;
+    }
+    return b4_0;
 }
 
 void sCraftManager::cCraftPawnCtrl::setCreateCount(u8 count) {
@@ -1748,29 +3531,196 @@ u32 sCraftManager::cCraftPawnCtrl::getCraftTaskNum() {
     return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGetCraftProgressListPacket()->m_CraftProgressList.mLength;
 }
 
-__attribute__((weak)) s32 sCraftManager::cCraftPawnCtrl::getCraftTaskInfo(u32 pawnId) {
-    DDON_STUB("sCraftManager::cCraftPawnCtrl::getCraftTaskInfo")
-    return {};
+s32 sCraftManager::cCraftPawnCtrl::getCraftTaskInfo(u32 pawnId) {
+    s32 index = -1;
+    for (u32 j = 0; j < static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGetCraftProgressListPacket()->m_CraftProgressList.length(); j++) {
+        CDataCraftProgress* pData = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGetCraftProgressListPacket()->m_CraftProgressList.at(j);
+        if (pData == nullptr) {
+            continue;
+        }
+        if (pData->m_CraftMainPawnInfo.m_unPawnID == pawnId) {
+            index = j;
+            break;
+        }
+        for (u32 i = 0; i < pData->m_CraftSupportPawnInfoList.length(); i++) {
+            CDataCraftPawnInfo* pSupport = pData->m_CraftSupportPawnInfoList.at(i);
+            if (pSupport == nullptr) {
+                continue;
+            }
+            if (pSupport->m_unPawnID == pawnId) {
+                index = j;
+                break;
+            }
+        }
+    }
+    return index;
 }
 
-__attribute__((weak)) u32 sCraftManager::cCraftPawnCtrl::getPawnProgressRecipeIdToPawnId(u32 pawnId) {
-    DDON_STUB("sCraftManager::cCraftPawnCtrl::getPawnProgressRecipeIdToPawnId")
-    return {};
+u32 sCraftManager::cCraftPawnCtrl::getPawnProgressRecipeIdToPawnId(u32 pawnId) {
+    sNetwork* t0 = sNetwork::getInstance();
+    cNetGameServer* t1 = static_cast<sNetworkExt*>(t0)->getGameServer();
+    nUserSession::CPacket_S2C_GET_CRAFT_PROGRESS_LIST_RES* t2 = t1->getGetCraftProgressListPacket();
+    u32 v3_10;
+    if (t2->m_CraftProgressList.mLength == 0) {
+        v3_10 = 0;
+    } else {
+        for (unsigned int i0_3 = 0;;) {
+            sNetwork* t4 = sNetwork::getInstance();
+            cNetGameServer* t5 = static_cast<sNetworkExt*>(t4)->getGameServer();
+            nUserSession::CPacket_S2C_GET_CRAFT_PROGRESS_LIST_RES* t6 = t5->getGetCraftProgressListPacket();
+            MtObject* * t8 = t6->m_CraftProgressList.mpArray;
+            MtObject* t9 = t8[i0_3];
+            if (t9 != nullptr) {
+                CDataCraftProgress* pData = static_cast<CDataCraftProgress*>(t9);
+                u32 t10 = pData->m_CraftMainPawnInfo.m_unPawnID;
+                if (t10 == pawnId) {
+                    v3_10 = pData->m_unRecipeID;
+                    return v3_10;
+                }
+            }
+            sNetwork* t11 = sNetwork::getInstance();
+            cNetGameServer* t12 = static_cast<sNetworkExt*>(t11)->getGameServer();
+            nUserSession::CPacket_S2C_GET_CRAFT_PROGRESS_LIST_RES* t13 = t12->getGetCraftProgressListPacket();
+            if ((i0_3 + 1u) < t13->m_CraftProgressList.mLength) {
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+        v3_10 = 0;
+    }
+    return v3_10;
 }
 
-__attribute__((weak)) u32 sCraftManager::cCraftPawnCtrl::getPawnProgressRemainTimeToPawnId(u32 pawnId) {
-    DDON_STUB("sCraftManager::cCraftPawnCtrl::getPawnProgressRemainTimeToPawnId")
-    return {};
+u32 sCraftManager::cCraftPawnCtrl::getPawnProgressRemainTimeToPawnId(u32 pawnId) {
+    sNetwork* t0 = sNetwork::getInstance();
+    cNetGameServer* t1 = static_cast<sNetworkExt*>(t0)->getGameServer();
+    nUserSession::CPacket_S2C_GET_CRAFT_PROGRESS_LIST_RES* t2 = t1->getGetCraftProgressListPacket();
+    u32 v3_10;
+    if (t2->m_CraftProgressList.mLength == 0) {
+        v3_10 = 0;
+    } else {
+        for (unsigned int i0_3 = 0;;) {
+            sNetwork* t4 = sNetwork::getInstance();
+            cNetGameServer* t5 = static_cast<sNetworkExt*>(t4)->getGameServer();
+            nUserSession::CPacket_S2C_GET_CRAFT_PROGRESS_LIST_RES* t6 = t5->getGetCraftProgressListPacket();
+            MtObject* * t8 = t6->m_CraftProgressList.mpArray;
+            CDataCraftProgress* pData = static_cast<CDataCraftProgress*>(t8[i0_3]);
+            if (pData != nullptr) {
+                u32 t9 = pData->m_CraftMainPawnInfo.m_unPawnID;
+                if (t9 == pawnId) {
+                    v3_10 = pData->m_unRemainTime;
+                    return v3_10;
+                }
+            }
+            sNetwork* t10 = sNetwork::getInstance();
+            cNetGameServer* t11 = static_cast<sNetworkExt*>(t10)->getGameServer();
+            nUserSession::CPacket_S2C_GET_CRAFT_PROGRESS_LIST_RES* t12 = t11->getGetCraftProgressListPacket();
+            if ((i0_3 + 1u) < t12->m_CraftProgressList.mLength) {
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+        v3_10 = 0;
+    }
+    return v3_10;
 }
 
-__attribute__((weak)) cPawnListParam* sCraftManager::cCraftPawnCtrl::getCraftTaskToIndex(u32 index) {
-    DDON_STUB("sCraftManager::cCraftPawnCtrl::getCraftTaskToIndex")
+cPawnListParam* sCraftManager::cCraftPawnCtrl::getCraftTaskToIndex(u32 index) {
+    cNetGameServer* a = static_cast<sNetworkExt*>(sNetwork::mpInstance)->mpGameServer;
+    if (a->getGetCraftProgressListPacket()->m_CraftProgressList.length() <= index) {
+        return nullptr;
+    }
+    CDataCraftProgress* d = static_cast<CDataCraftProgress*>(static_cast<sNetworkExt*>(sNetwork::mpInstance)->mpGameServer->getGetCraftProgressListPacket()->m_CraftProgressList.mpArray[index]);
+    if (d == nullptr) {
+        return nullptr;
+    }
+    sNetworkExt* n = static_cast<sNetworkExt*>(sNetwork::mpInstance);
+    s32 t0 = n->mMyPawnMaxNum;
+    cNetGameServer* g = n->mpGameServer;
+    s32 max = g->mMyPawnList.length();
+    max = t0 <= max ? t0 : max;
+    if (max > 0) {
+        MtObject** t1 = g->mMyPawnList.mpArray;
+        u32 t2 = d->m_CraftMainPawnInfo.m_unPawnID;
+        s32 v0 = 0;
+        do {
+            cPawnListParam* p = static_cast<cPawnListParam*>(t1[v0]);
+            if (static_cast<u32>(p->m_nPawnId) == t2) {
+                return p;
+            }
+            v0++;
+        } while (v0 < max);
+    }
     return nullptr;
 }
 
-__attribute__((weak)) bool sCraftManager::cCraftPawnCtrl::isParty() {
-    DDON_STUB("sCraftManager::cCraftPawnCtrl::isParty")
-    return {};
+bool sCraftManager::cCraftPawnCtrl::isParty() {
+    unsigned int i0_3 = 0;
+    u32* v1_0;
+    unsigned int i2_3;
+    for (;;) {
+        switch (i0_3) {
+            case 0:
+            {
+                v1_0 = &mMainPawnId;
+                break;
+            }
+            case 1:
+            {
+                v1_0 = &mSupportPawnId1;
+                break;
+            }
+            case 2:
+            {
+                v1_0 = &mSupportPawnId2;
+                break;
+            }
+            case 3:
+            {
+                v1_0 = &mSupportPawnId3;
+                break;
+            }
+            default:
+            {
+                goto region_758d55;
+            }
+        }
+        u32 pawnId;
+        pawnId = *v1_0;
+        if (pawnId != 0) {
+            u32 v2_0 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mMyPawnList.mLength;
+            if (v2_0 != 0) {
+                MtObject* * v2_1 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mMyPawnList.mpArray;
+                i2_3 = 0;
+                for (;;) {
+                    if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v2_1[static_cast<int>(i2_3)]) + 8)) == pawnId) {
+                        if (sContextManager::getInstance()->isExistPartyPawn(static_cast<u8>(1), pawnId, false)) {
+                            return true;
+                        } else {
+                            goto region_758d55;
+                        }
+                    }
+                    if ((i2_3 + 1u) < v2_0) {
+                        i2_3 += 1u;
+                    } else {
+                        break;
+                    }
+                }
+            }
+            if (sContextManager::getInstance()->isExistPartyPawn(static_cast<u8>(2), pawnId, false)) {
+                return true;
+            }
+        }
+        region_758d55:;
+        if ((i0_3 + 1u) <= 3u) {
+            i0_3 += 1u;
+        } else {
+            break;
+        }
+    }
+    return false;
 }
 
 bool sCraftManager::cCraftPawnCtrl::isCreateMaterial(u32 type) {
@@ -1805,14 +3755,21 @@ __attribute__((weak)) bool sCraftManager::cCraftPawnCtrl::createCraftElementList
     return {};
 }
 
-__attribute__((weak)) void sCraftManager::cCraftPawnCtrl::createCraftDetachElementList(u32 slotNo) {
-    DDON_STUB("sCraftManager::cCraftPawnCtrl::createCraftDetachElementList")
-    /* stub */
+void sCraftManager::cCraftPawnCtrl::createCraftDetachElementList(u32 slotNo) {
+    mElementList.deleteAll(true);
+    CDataCraftElement* pListItem = new (16u) CDataCraftElement("", slotNo + 1);
+    mElementList.add(pListItem);
 }
 
-__attribute__((weak)) void sCraftManager::cCraftPawnCtrl::setCraftResultElementList(EquipElementParamVec& list) {
-    DDON_STUB("sCraftManager::cCraftPawnCtrl::setCraftResultElementList")
-    /* stub */
+void sCraftManager::cCraftPawnCtrl::setCraftResultElementList(EquipElementParamVec& list) {
+    mResultElementList.deleteAll(true);
+    for (u32 i = 0; i < list.length(); i++) {
+        CDataEquipElementParam* pData = static_cast<CDataEquipElementParam*>(list.MtArray::operator[](i));
+        CDataEquipElementParam* pNew = new (16) CDataEquipElementParam(pData->m_ucSlotNo, pData->m_unItemID);
+        if (pNew != nullptr) {
+            mResultElementList.add(pNew);
+        }
+    }
 }
 
 __attribute__((weak)) bool sCraftManager::cCraftPawnCtrl::createCraftColorList(bool isEffect) {
@@ -1835,14 +3792,23 @@ __attribute__((weak)) u32 sCraftManager::cCraftPawnCtrl::getCreateGold(u32 type)
     return {};
 }
 
-__attribute__((weak)) void sCraftManager::cCraftPawnCtrl::startCraftCallBack(void* param) {
-    DDON_STUB("sCraftManager::cCraftPawnCtrl::startCraftCallBack")
-    /* stub */
+void sCraftManager::cCraftPawnCtrl::startCraftCallBack(void* param) {
+    sItemManager::stRequest* pParam = static_cast<sItemManager::stRequest*>(param);
+    this->mCraftReqResult = static_cast<RESULT>(pParam->getErrCode() >= 0 ? 1 : 2);
 }
 
-__attribute__((weak)) bool sCraftManager::cCraftPawnCtrl::startCraftReq() {
-    DDON_STUB("sCraftManager::cCraftPawnCtrl::startCraftReq")
-    return {};
+bool sCraftManager::cCraftPawnCtrl::startCraftReq() {
+    mCraftStartData.setRecipeId(mRecipeId);
+    mCraftStartData.setMainPawnId(mMainPawnId);
+    mCraftStartData.setToppingUID(mToppingUID);
+    mCraftStartData.setCreateCount(mCreateCount);
+    sItemManager::cItemBag* pBag = sItemManager::getInstance()->setLinkItem(nCharacterData::ITEM_BAG_TYPE_STORAGE);
+    if (pBag == nullptr || pBag->startCraftReq<cCraftPawnCtrl>(mCraftStartData, mMaterialList, mSupportPawnList, &cCraftPawnCtrl::startCraftCallBack, this) == nullptr) {
+        mCraftReqResult = CRAFT_REQ_RESULT_ERROR;
+        return false;
+    }
+    mCraftReqResult = CRAFT_REQ_RESULT_WAIT;
+    return true;
 }
 
 __attribute__((weak)) void sCraftManager::cCraftPawnCtrl::setCraftStartLog() {
@@ -1850,19 +3816,116 @@ __attribute__((weak)) void sCraftManager::cCraftPawnCtrl::setCraftStartLog() {
     /* stub */
 }
 
-__attribute__((weak)) bool sCraftManager::cCraftPawnCtrl::timeSavingReq(s32 select) {
-    DDON_STUB("sCraftManager::cCraftPawnCtrl::timeSavingReq")
-    return {};
+bool sCraftManager::cCraftPawnCtrl::timeSavingReq(s32 select) {
+    u32 costId = 0;
+    if (static_cast<sNetworkExt*>(sNetwork::mpInstance)->mpGameServer->getCraftSettingPacket()->m_nResult != 0) {
+        return false;
+    }
+    if (static_cast<sNetworkExt*>(sNetwork::mpInstance)->mpGameServer->getCraftSettingPacket()->m_TimeSaveCostList.length() != 0) {
+        u32 v0 = 0;
+        do {
+            CDataCraftTimeSaveCost* c = static_cast<CDataCraftTimeSaveCost*>(static_cast<sNetworkExt*>(sNetwork::mpInstance)->mpGameServer->getCraftSettingPacket()->m_TimeSaveCostList.mpArray[v0]);
+            if (c != nullptr && c->m_ucType == 5) {
+                costId = c->m_ucID;
+                break;
+            }
+            v0++;
+        } while (v0 < static_cast<sNetworkExt*>(sNetwork::mpInstance)->mpGameServer->getCraftSettingPacket()->m_TimeSaveCostList.length());
+    }
+    u32 id;
+    bool isInit;
+    if (select != -1) {
+        if (static_cast<sNetworkExt*>(sNetwork::mpInstance)->mpGameServer->getGetCraftProgressListPacket()->m_CraftProgressList.length() <= static_cast<u32>(select)) {
+            return false;
+        }
+        CDataCraftProgress* d = static_cast<CDataCraftProgress*>(static_cast<sNetworkExt*>(sNetwork::mpInstance)->mpGameServer->getGetCraftProgressListPacket()->m_CraftProgressList.mpArray[static_cast<u32>(select)]);
+        if (d == nullptr) {
+            return false;
+        }
+        sNetworkExt* n = static_cast<sNetworkExt*>(sNetwork::mpInstance);
+        s32 t0 = n->mMyPawnMaxNum;
+        cNetGameServer* g = n->mpGameServer;
+        s32 max = g->mMyPawnList.length();
+        max = t0 <= max ? t0 : max;
+        if (max <= 0) {
+            return false;
+        }
+        MtObject** t1 = g->mMyPawnList.mpArray;
+        u32 t2 = d->m_CraftMainPawnInfo.m_unPawnID;
+        s32 v1 = 0;
+        cPawnListParam* p;
+        do {
+            p = static_cast<cPawnListParam*>(t1[v1]);
+            if (static_cast<u32>(p->m_nPawnId) == t2) {
+                goto found;
+            }
+            v1++;
+        } while (v1 < max);
+        return false;
+    found:
+        if (p == nullptr) {
+            return false;
+        }
+        id = t2;
+        isInit = false;
+    } else {
+        id = mMainPawnId;
+        isInit = true;
+    }
+    if (id != 0 && costId != 0) {
+        static_cast<sNetworkExt*>(sNetwork::mpInstance)->mpGameServer->craftTimeSaving(id, costId, 1, isInit);
+        return true;
+    }
+    return false;
 }
 
-__attribute__((weak)) u32 sCraftManager::cCraftPawnCtrl::getTimeSavingCost(nCharacter::E_WALLET_POINT_TYPE walletType) {
-    DDON_STUB("sCraftManager::cCraftPawnCtrl::getTimeSavingCost")
-    return {};
+u32 sCraftManager::cCraftPawnCtrl::getTimeSavingCost(nCharacter::E_WALLET_POINT_TYPE walletType) {
+    sNetwork* t0 = sNetwork::getInstance();
+    cNetGameServer* t1 = static_cast<sNetworkExt*>(t0)->getGameServer();
+    nUserSession::CPacket_S2C_GET_CRAFT_SETTING_RES* t2 = t1->getCraftSettingPacket();
+    s32 t4 = t2->m_nResult;
+    u32 v3_10;
+    if (t4 != 0) {
+        v3_10 = 0;
+    } else {
+        sNetwork* t5 = sNetwork::getInstance();
+        cNetGameServer* t6 = static_cast<sNetworkExt*>(t5)->getGameServer();
+        nUserSession::CPacket_S2C_GET_CRAFT_SETTING_RES* t7 = t6->getCraftSettingPacket();
+        if (t7->m_TimeSaveCostList.mLength == 0) {
+            v3_10 = 0;
+        } else {
+            for (unsigned int i0_3 = 0;;) {
+                sNetwork* t9 = sNetwork::getInstance();
+                cNetGameServer* t10 = static_cast<sNetworkExt*>(t9)->getGameServer();
+                nUserSession::CPacket_S2C_GET_CRAFT_SETTING_RES* t11 = t10->getCraftSettingPacket();
+                MtObject* * t13 = t11->m_TimeSaveCostList.mpArray;
+                MtObject* t14 = t13[i0_3];
+                if (t14 != nullptr) {
+                    CDataCraftTimeSaveCost* pCost = static_cast<CDataCraftTimeSaveCost*>(t14);
+                    u8 t15 = pCost->m_ucType;
+                    if (static_cast<unsigned int>(t15) == static_cast<unsigned int>(walletType)) {
+                        v3_10 = pCost->m_unPrice;
+                        return v3_10;
+                    }
+                }
+                sNetwork* t16 = sNetwork::getInstance();
+                cNetGameServer* t17 = static_cast<sNetworkExt*>(t16)->getGameServer();
+                nUserSession::CPacket_S2C_GET_CRAFT_SETTING_RES* t18 = t17->getCraftSettingPacket();
+                if ((i0_3 + 1u) < t18->m_TimeSaveCostList.mLength) {
+                    i0_3 += 1u;
+                } else {
+                    break;
+                }
+            }
+            v3_10 = 0;
+        }
+    }
+    return v3_10;
 }
 
 void sCraftManager::cCraftPawnCtrl::getCraftItemCallBack(void* param) {
-    // Approximate from the ELF
-    if (static_cast<int>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(param) + 136)) > -1) {
+    sItemManager::stRequest* pParam = static_cast<sItemManager::stRequest*>(param);
+    if (pParam->mErrCode > -1) {
         mCraftReqResult = CRAFT_REQ_RESULT_SUCCESS;
         static_cast<sNetworkExt*>(sNetwork::getInstance())->requestAward(3);
     } else {
@@ -1875,9 +3938,32 @@ __attribute__((weak)) bool sCraftManager::cCraftPawnCtrl::getCraftItemReq(s32 in
     return {};
 }
 
-__attribute__((weak)) bool sCraftManager::cCraftPawnCtrl::getCraftProductInfoReq(s32 index) {
-    DDON_STUB("sCraftManager::cCraftPawnCtrl::getCraftProductInfoReq")
-    return {};
+bool sCraftManager::cCraftPawnCtrl::getCraftProductInfoReq(s32 index) {
+    if (static_cast<sNetworkExt*>(sNetwork::mpInstance)->mpGameServer->getGetCraftProgressListPacket()->m_CraftProgressList.length() <= static_cast<u32>(index)) {
+        return false;
+    }
+    CDataCraftProgress* d = static_cast<CDataCraftProgress*>(static_cast<sNetworkExt*>(sNetwork::mpInstance)->mpGameServer->getGetCraftProgressListPacket()->m_CraftProgressList.mpArray[static_cast<u32>(index)]);
+    if (d == nullptr) {
+        return false;
+    }
+    sNetworkExt* n = static_cast<sNetworkExt*>(sNetwork::mpInstance);
+    s32 t0 = n->mMyPawnMaxNum;
+    cNetGameServer* g = n->mpGameServer;
+    s32 max = g->mMyPawnList.length();
+    max = t0 <= max ? t0 : max;
+    if (max > 0) {
+        MtObject** t1 = g->mMyPawnList.mpArray;
+        u32 t2 = d->m_CraftMainPawnInfo.m_unPawnID;
+        s32 v0 = 0;
+        do {
+            cPawnListParam* p = static_cast<cPawnListParam*>(t1[v0]);
+            if (static_cast<u32>(p->m_nPawnId) == t2) {
+                if (p != nullptr && g->getCraftProductInfo(t2, 0)) { return true; } return false;
+            }
+            v0++;
+        } while (v0 < max);
+    }
+    return false;
 }
 
 sCraftManager::cCraftPawnCtrl::RESULT sCraftManager::cCraftPawnCtrl::getCraftProductInfoReqResult() {
@@ -1892,18 +3978,47 @@ sCraftManager::cCraftPawnCtrl::RESULT sCraftManager::cCraftPawnCtrl::getCraftPro
     }
 }
 
-__attribute__((weak)) void sCraftManager::cCraftPawnCtrl::setCraftProductInfoPacket(const CDataCraftProductInfo& Info) {
-    DDON_STUB("sCraftManager::cCraftPawnCtrl::setCraftProductInfoPacket")
-    /* stub */
+void sCraftManager::cCraftPawnCtrl::setCraftProductInfoPacket(const CDataCraftProductInfo& Info) {
+    mCraftProductInfo = Info;
 }
 
 const CDataCraftProductInfo* sCraftManager::cCraftPawnCtrl::getCraftProudctInfo() {
     return &static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGetCraftProductInfoPacket()->m_CraftProductInfo;
 }
 
-__attribute__((weak)) bool sCraftManager::cCraftPawnCtrl::cancelCraftReq(s32 index) {
-    DDON_STUB("sCraftManager::cCraftPawnCtrl::cancelCraftReq")
-    return {};
+bool sCraftManager::cCraftPawnCtrl::cancelCraftReq(s32 index) {
+    if (static_cast<u32>(index) >= static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGetCraftProgressListPacket()->m_CraftProgressList.length()) {
+        return false;
+    }
+    
+    CDataCraftProgress* pData = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGetCraftProgressListPacket()->m_CraftProgressList.at(static_cast<u32>(index));
+    if (pData == nullptr) {
+        return false;
+    }
+    
+    s32 max = static_cast<s32>(static_cast<sNetworkExt*>(sNetwork::getInstance())->getMyPawnMaxNum());
+    cNetGameServer* gameServer = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer();
+    cPawnListVec* pList = &gameServer->getMyPawnListRef();
+    s32 length = static_cast<s32>(pList->length());
+    max = max < length ? max : length;
+    
+    cPawnListParam* pParam = nullptr;
+    for (s32 i = 0; i < max; i++) {
+        if (static_cast<u32>((*pList)[i]->m_nPawnId) == pData->m_CraftMainPawnInfo.m_unPawnID) {
+            pParam = (*pList)[i];
+            break;
+        }
+    }
+    
+    if (pParam != nullptr) {
+        u32 pawnId = static_cast<u32>(pParam->m_nPawnId);
+        if (gameServer->cancelCraft(pawnId)) {
+            mCraftReqResult = CRAFT_REQ_RESULT_WAIT;
+            return true;
+        }
+        mCraftReqResult = CRAFT_REQ_RESULT_ERROR;
+    }
+    return false;
 }
 
 sCraftManager::cCraftPawnCtrl::RESULT sCraftManager::cCraftPawnCtrl::cancelCraftReqResult() {
@@ -1922,9 +4037,17 @@ sCraftManager::cCraftPawnCtrl::RESULT sCraftManager::cCraftPawnCtrl::cancelCraft
 }
 
 MT_CTSTR sCraftManager::cCraftPawnCtrl::getCraftProgressListItemName(u32 index) {
-    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGetCraftProductPacket()->m_nResult == 0) {
-        u32 itemId = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGetCraftProductPacket()->m_CraftProduct.m_unItemID;
-        rItemList::rItemParam* pItemParam = sItemManager::getInstance()->getItemParam(itemId);
+    sNetwork* t0 = sNetwork::getInstance();
+    cNetGameServer* t1 = static_cast<sNetworkExt*>(t0)->getGameServer();
+    nUserSession::CPacket_S2C_GET_CRAFT_PRODUCT_RES* t2 = t1->getGetCraftProductPacket();
+    s32 t4 = t2->m_nResult;
+    if (t4 == 0) {
+        sNetwork* t5 = sNetwork::getInstance();
+        cNetGameServer* t6 = static_cast<sNetworkExt*>(t5)->getGameServer();
+        nUserSession::CPacket_S2C_GET_CRAFT_PRODUCT_RES* t7 = t6->getGetCraftProductPacket();
+        u32 itemId = t7->m_CraftProduct.m_unItemID;
+        sItemManager* t9 = sItemManager::getInstance();
+        rItemList::rItemParam* pItemParam = t9->getItemParam(itemId);
         if (pItemParam != nullptr) {
             return pItemParam->getItemName();
         } else {
@@ -1936,8 +4059,15 @@ MT_CTSTR sCraftManager::cCraftPawnCtrl::getCraftProgressListItemName(u32 index) 
 }
 
 u32 sCraftManager::cCraftPawnCtrl::getCraftProgressListItemId(u32 index) {
-    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGetCraftProductPacket()->m_nResult == 0) {
-        return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGetCraftProductPacket()->m_CraftProduct.m_unItemID;
+    sNetwork* t0 = sNetwork::getInstance();
+    cNetGameServer* t1 = static_cast<sNetworkExt*>(t0)->getGameServer();
+    nUserSession::CPacket_S2C_GET_CRAFT_PRODUCT_RES* t2 = t1->getGetCraftProductPacket();
+    s32 t4 = t2->m_nResult;
+    if (t4 == 0) {
+        sNetwork* t5 = sNetwork::getInstance();
+        cNetGameServer* t6 = static_cast<sNetworkExt*>(t5)->getGameServer();
+        nUserSession::CPacket_S2C_GET_CRAFT_PRODUCT_RES* t7 = t6->getGetCraftProductPacket();
+        return t7->m_CraftProduct.m_unItemID;
     } else {
         return 0;
     }
@@ -1948,7 +4078,6 @@ u32 sCraftManager::cCraftPawnCtrl::getCraftProgressListItemNum(u32 index) {
 }
 
 void sCraftManager::cCraftPawnCtrl::startUpGradeCallBack(void* param) {
-    // Approximate from the ELF
     if (static_cast<int>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(param) + 136)) > -1) {
         mCraftReqResult = CRAFT_REQ_RESULT_SUCCESS;
         static_cast<sNetworkExt*>(sNetwork::getInstance())->requestAward(4);
@@ -1963,35 +4092,64 @@ void sCraftManager::cCraftPawnCtrl::startUpGradeCallBack(void* param) {
     }
 }
 
-__attribute__((weak)) bool sCraftManager::cCraftPawnCtrl::startUpGradeReq() {
-    DDON_STUB("sCraftManager::cCraftPawnCtrl::startUpGradeReq")
-    return {};
+bool sCraftManager::cCraftPawnCtrl::startUpGradeReq() {
+    mCraftUpGradeData.setMainPawnId(mMainPawnId);
+    mCraftUpGradeData.setUID(mUpGradeUID);
+    sItemManager::cItemBag* pBag = sItemManager::getInstance()->setLinkItem(nCharacterData::ITEM_BAG_TYPE_STORAGE);
+    if (pBag == nullptr || pBag->startCraftUpGradeReq<cCraftPawnCtrl>(mCraftUpGradeData, mMaterialList, mSupportPawnList, &cCraftPawnCtrl::startUpGradeCallBack, this) == nullptr) {
+        mCraftReqResult = CRAFT_REQ_RESULT_ERROR;
+        return false;
+    }
+    mCraftReqResult = CRAFT_REQ_RESULT_WAIT;
+    return true;
 }
 
 bool sCraftManager::cCraftPawnCtrl::isTopping() {
     return (*mToppingUID.ptr()) != 0;
 }
 
-__attribute__((weak)) MT_CTSTR sCraftManager::cCraftPawnCtrl::getToppingItemName() {
-    DDON_STUB("sCraftManager::cCraftPawnCtrl::getToppingItemName")
-    return {};
+MT_CTSTR sCraftManager::cCraftPawnCtrl::getToppingItemName() {
+    MT_CTSTR UID = mToppingUID.ptr();
+    CommonU32Vec storageList;
+    storageList.setAutoDelete(true);
+    sItemManager::getInstance()->getFillterStorageList(sItemManager::STORAGE_FILLTER_TYPE_CRAFT, storageList);
+    for (u32 i = 0; i < storageList.length(); i++) {
+        nCharacterData::ITEM_BAG_TYPE storageType = static_cast<nCharacterData::ITEM_BAG_TYPE>(storageList.at(i)->m_unvalue);
+        sItemManager::cItemBag* pBag = sItemManager::getInstance()->setLinkItem(storageType);
+        if (pBag != nullptr) {
+            u32 index = 0;
+            if (pBag->searchItemUID(UID, &index)) {
+                cItemParam* pItemSlotParam = pBag->getItemParam(index);
+                if (pItemSlotParam != nullptr) {
+                    rItemList::rItemParam* pItemParam = sItemManager::getInstance()->getItemParam(pItemSlotParam->getItemNo());
+                    if (pItemParam != nullptr) {
+                        return pItemParam->getItemName();
+                    }
+                }
+            }
+        }
+    }
+    return nullptr;
 }
 
 void sCraftManager::cCraftPawnCtrl::setToppingUID(MT_CTSTR UID, u32 analizeItemID) {
-    // Approximate from the ELF
     mToppingUID = UID;
     mAnalizeItemId = analizeItemID;
 }
 
 void sCraftManager::cCraftPawnCtrl::setUpGradeUID(MT_CTSTR UID, u32 analizeItemID) {
-    // Approximate from the ELF
     mUpGradeUID = UID;
     mAnalizeItemId = analizeItemID;
 }
 
-__attribute__((weak)) void sCraftManager::cCraftPawnCtrl::resetElement() {
-    DDON_STUB("sCraftManager::cCraftPawnCtrl::resetElement")
-    /* stub */
+void sCraftManager::cCraftPawnCtrl::resetElement() {
+    mElelemtSlotSelectNo = -1;
+    mElementSlotNo1 = "";
+    mElementSlotNo2 = "";
+    mElementSlotNo3 = "";
+    mElementSlotNo4 = "";
+    mColorSlotNo1 = "";
+    mColorNo = 3;
 }
 
 __attribute__((weak)) bool sCraftManager::cCraftPawnCtrl::isElementSlot(u32 type, bool isArmItem) {
@@ -1999,9 +4157,65 @@ __attribute__((weak)) bool sCraftManager::cCraftPawnCtrl::isElementSlot(u32 type
     return {};
 }
 
-__attribute__((weak)) u32 sCraftManager::cCraftPawnCtrl::getElementItemId(u32 type) {
-    DDON_STUB("sCraftManager::cCraftPawnCtrl::getElementItemId")
-    return {};
+u32 sCraftManager::cCraftPawnCtrl::getElementItemId(u32 type) {
+    if (type >= 4) {
+        return 0;
+    }
+    cItemParam* pItemSlot = sCraftManager::getInstance()->getProcessItemToSlotParam(sCraftManager::getInstance()->mCraftCtrl.getUpGradeUID());
+    if (pItemSlot == nullptr) {
+        return 0;
+    }
+    MT_CTSTR UID;
+    switch (type) {
+    case 0:
+        UID = mElementSlotNo1.ptr();
+        break;
+    case 1:
+        UID = mElementSlotNo2.ptr();
+        break;
+    case 2:
+        UID = mElementSlotNo3.ptr();
+        break;
+    case 3:
+        UID = mElementSlotNo4.ptr();
+        break;
+    default:
+        return 0;
+    }
+    if (*UID != 0) {
+        CommonU32Vec storageList;
+        storageList.setAutoDelete(true);
+        sItemManager::getInstance()->getFillterStorageList(sItemManager::STORAGE_FILLTER_TYPE_CRAFT, storageList);
+        for (u32 i = 0; i < storageList.length(); i++) {
+            nCharacterData::ITEM_BAG_TYPE storageType = static_cast<nCharacterData::ITEM_BAG_TYPE>(storageList.at(i)->m_unvalue);
+            if (!sItemManager::getInstance()->isInGameLimitBagType(storageType, sItemManager::LIMIT_TYPE_OUT)) {
+                continue;
+            }
+            sItemManager::cItemBag* pBag = sItemManager::getInstance()->setLinkItem(storageType);
+            if (pBag == nullptr) {
+                continue;
+            }
+            u32 index = 0;
+            if (pBag->searchItemUID(UID, &index)) {
+                cItemParam* pItemSlotParam = pBag->getItemParam(index);
+                if (pItemSlotParam != nullptr) {
+                    return pItemSlotParam->getItemNo();
+                }
+            }
+        }
+    }
+    switch (type) {
+    case 0:
+        return pItemSlot->getCraftParam()->getElementItemNo(0);
+    case 1:
+        return pItemSlot->getCraftParam()->getElementItemNo(1);
+    case 2:
+        return pItemSlot->getCraftParam()->getElementItemNo(2);
+    case 3:
+        return pItemSlot->getCraftParam()->getElementItemNo(3);
+    default:
+        return 0;
+    }
 }
 
 __attribute__((weak)) void sCraftManager::cCraftPawnCtrl::setCraftElementUID(u32 slotNo, MT_CTSTR UID) {
@@ -2043,52 +4257,92 @@ bool sCraftManager::cCraftPawnCtrl::isElementGold() {
     return isElementGoldSub(sCraftManager::MENU_TYPE_ELEMENT);
 }
 
-__attribute__((weak)) void sCraftManager::cCraftPawnCtrl::startElementAttachCallBack(void* param) {
-    DDON_STUB("sCraftManager::cCraftPawnCtrl::startElementAttachCallBack")
-    /* stub */
+void sCraftManager::cCraftPawnCtrl::startElementAttachCallBack(void* param) {
+    sItemManager::stRequest* pParam = static_cast<sItemManager::stRequest*>(param);
+    this->mCraftReqResult = static_cast<RESULT>(pParam->getErrCode() >= 0 ? 1 : 2);
 }
 
-__attribute__((weak)) bool sCraftManager::cCraftPawnCtrl::startElementAttachReq() {
-    DDON_STUB("sCraftManager::cCraftPawnCtrl::startElementAttachReq")
-    return {};
+bool sCraftManager::cCraftPawnCtrl::startElementAttachReq() {
+    mCraftUpGradeData.setMainPawnId(mMainPawnId);
+    mCraftUpGradeData.setUID(mUpGradeUID);
+    sItemManager::cItemBag* pBag = sItemManager::getInstance()->setLinkItem(nCharacterData::ITEM_BAG_TYPE_STORAGE);
+    if (pBag == nullptr || pBag->startCraftAttachElementReq<cCraftPawnCtrl>(mCraftUpGradeData, mElementList, mSupportPawnList, &cCraftPawnCtrl::startElementAttachCallBack, this) == nullptr) {
+        mCraftReqResult = CRAFT_REQ_RESULT_ERROR;
+        return false;
+    }
+    mCraftReqResult = CRAFT_REQ_RESULT_WAIT;
+    return true;
 }
 
-__attribute__((weak)) void sCraftManager::cCraftPawnCtrl::startElementDetachCallBack(void* param) {
-    DDON_STUB("sCraftManager::cCraftPawnCtrl::startElementDetachCallBack")
-    /* stub */
+void sCraftManager::cCraftPawnCtrl::startElementDetachCallBack(void* param) {
+    sItemManager::stRequest* pParam = static_cast<sItemManager::stRequest*>(param);
+    this->mCraftReqResult = static_cast<RESULT>(pParam->getErrCode() >= 0 ? 1 : 2);
 }
 
-__attribute__((weak)) bool sCraftManager::cCraftPawnCtrl::startElementDetachReq() {
-    DDON_STUB("sCraftManager::cCraftPawnCtrl::startElementDetachReq")
-    return {};
+bool sCraftManager::cCraftPawnCtrl::startElementDetachReq() {
+    mCraftUpGradeData.setMainPawnId(mMainPawnId);
+    mCraftUpGradeData.setUID(mUpGradeUID);
+    sItemManager::cItemBag* pBag = sItemManager::getInstance()->setLinkItem(nCharacterData::ITEM_BAG_TYPE_STORAGE);
+    if (pBag == nullptr || pBag->startCraftDetachElementReq<cCraftPawnCtrl>(mCraftUpGradeData, mElementList, mSupportPawnList, &cCraftPawnCtrl::startElementDetachCallBack, this) == nullptr) {
+        mCraftReqResult = CRAFT_REQ_RESULT_ERROR;
+        return false;
+    }
+    mCraftReqResult = CRAFT_REQ_RESULT_WAIT;
+    return true;
 }
 
 bool sCraftManager::cCraftPawnCtrl::isColor() {
     return (*mColorSlotNo1.ptr()) != 0;
 }
 
-__attribute__((weak)) MT_CTSTR sCraftManager::cCraftPawnCtrl::getColorEfcName() {
-    DDON_STUB("sCraftManager::cCraftPawnCtrl::getColorEfcName")
-    return {};
+MT_CTSTR sCraftManager::cCraftPawnCtrl::getColorEfcName() {
+    CommonU32Vec storageList;
+    storageList.setAutoDelete(true);
+    sItemManager::getInstance()->getFillterStorageList(sItemManager::STORAGE_FILLTER_TYPE_CRAFT, storageList);
+    MT_CTSTR UID = mColorSlotNo1.ptr();
+    for (u32 i = 0; i < storageList.length(); i++) {
+        nCharacterData::ITEM_BAG_TYPE storageType = static_cast<nCharacterData::ITEM_BAG_TYPE>(storageList.at(i)->m_unvalue);
+        sItemManager::cItemBag* pBag = sItemManager::getInstance()->setLinkItem(storageType);
+        if (pBag != nullptr) {
+            u32 index = 0;
+            if (pBag->searchItemUID(UID, &index)) {
+                cItemParam* pItemSlotParam = pBag->getItemParam(index);
+                if (pItemSlotParam != nullptr) {
+                    rItemList::rItemParam* pItemParam = sItemManager::getInstance()->getItemParam(pItemSlotParam->getItemNo());
+                    if (pItemParam != nullptr) {
+                        return pItemParam->getItemName();
+                    }
+                }
+            }
+        }
+    }
+    return nullptr;
 }
 
-__attribute__((weak)) void sCraftManager::cCraftPawnCtrl::setCraftColorUID(MT_CTSTR UID) {
-    DDON_STUB("sCraftManager::cCraftPawnCtrl::setCraftColorUID")
-    /* stub */
+void sCraftManager::cCraftPawnCtrl::setCraftColorUID(MT_CTSTR UID) {
+    mColorSlotNo1 = UID;
 }
 
 bool sCraftManager::cCraftPawnCtrl::isColorGold() {
     return isElementGoldSub(sCraftManager::MENU_TYPE_COLOR);
 }
 
-__attribute__((weak)) void sCraftManager::cCraftPawnCtrl::startColorChangeCallBack(void* param) {
-    DDON_STUB("sCraftManager::cCraftPawnCtrl::startColorChangeCallBack")
-    /* stub */
+void sCraftManager::cCraftPawnCtrl::startColorChangeCallBack(void* param) {
+    sItemManager::stRequest* pReq = static_cast<sItemManager::stRequest*>(param);
+    this->mCraftReqResult = static_cast<sCraftManager::cCraftPawnCtrl::RESULT>((static_cast<u32>(pReq->getErrCode()) >> 31) + 1u);
 }
 
-__attribute__((weak)) bool sCraftManager::cCraftPawnCtrl::startColorChangeReq() {
-    DDON_STUB("sCraftManager::cCraftPawnCtrl::startColorChangeReq")
-    return {};
+bool sCraftManager::cCraftPawnCtrl::startColorChangeReq() {
+    mCraftColorChangeData.setMainPawnId(mMainPawnId);
+    mCraftColorChangeData.setUID(mUpGradeUID);
+    mCraftColorChangeData.setColor(mColorNo);
+    sItemManager::cItemBag* pBag = sItemManager::getInstance()->setLinkItem(nCharacterData::ITEM_BAG_TYPE_STORAGE);
+    if (pBag == nullptr || pBag->startCraftColorChangeReq<cCraftPawnCtrl>(mCraftColorChangeData, mColorList, mSupportPawnList, &cCraftPawnCtrl::startColorChangeCallBack, this) == nullptr) {
+        mCraftReqResult = CRAFT_REQ_RESULT_ERROR;
+        return false;
+    }
+    mCraftReqResult = CRAFT_REQ_RESULT_WAIT;
+    return true;
 }
 
 __attribute__((weak)) void sCraftManager::cCraftPawnCtrl::setExpLog() {
@@ -2100,10 +4354,6 @@ __attribute__((weak)) bool sCraftManager::cCraftPawnCtrl::startCraftSkillAnalyze
     DDON_STUB("sCraftManager::cCraftPawnCtrl::startCraftSkillAnalyzeReq")
     return {};
 }
-
-inline sCraftManager::cCraftPawnCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sCraftManager::cCraftPawnCtrl::MyDTI sCraftManager::cCraftPawnCtrl::DTI("sCraftManager::cCraftPawnCtrl", &::MtObject::DTI, 480ul, 0u, 0u);
 
 MtObject* sCraftManager::cCraftPawnCtrl::MyDTI::newInstance() const {
     return new (16u) sCraftManager::cCraftPawnCtrl;
@@ -2149,10 +4399,6 @@ sCraftManager::cCraftRankUp::RESULT sCraftManager::cCraftRankUp::craftPointReqWa
     }
 }
 
-inline sCraftManager::cCraftRankUp::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sCraftManager::cCraftRankUp::MyDTI sCraftManager::cCraftRankUp::DTI("sCraftManager::cCraftRankUp", &::MtObject::DTI, 48ul, 0u, 0u);
-
 MtObject* sCraftManager::cCraftRankUp::MyDTI::newInstance() const {
     return new (16u) sCraftManager::cCraftRankUp;
 }
@@ -2161,40 +4407,35 @@ const MtDTI& sCraftManager::cCraftUpGrade::getDTI() const {
     return sCraftManager::cCraftUpGrade::DTI;
 }
 
-__attribute__((weak)) void sCraftManager::cCraftUpGrade::init() {
-    DDON_STUB("sCraftManager::cCraftUpGrade::init")
-    /* stub */
+void sCraftManager::cCraftUpGrade::init() {
+    mItemNo = 0;
+    mBeforeItemNo = 0;
+    mAddPoint = 0;
+    mTotalPoint = 0;
+    mUID = nullptr;
+    mUpGradeHistory.setAutoDelete(true);
+    mUpGradeHistory.deleteAll(true);
+    mCharacterId = 0;
+    mPawnId = 0;
+    mEquipType = static_cast<nCharacterData::EQUIP_TYPE>(2);
+    mEquipSlot = static_cast<nCharacterData::EQUIP_SLOT_TYPE>(0);
 }
 
-inline sCraftManager::cCraftUpGrade::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sCraftManager::cCraftUpGrade::MyDTI sCraftManager::cCraftUpGrade::DTI("sCraftManager::cCraftUpGrade", &::MtObject::DTI, 80ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* sCraftManager::cCraftUpGrade::MyDTI::newInstance() const {
-    DDON_STUB("sCraftManager::cCraftUpGrade::MyDTI::newInstance")
-    return nullptr;
+MtObject* sCraftManager::cCraftUpGrade::MyDTI::newInstance() const {
+    return new (16u) sCraftManager::cCraftUpGrade;
 }
 
 const MtDTI& sCraftManager::cCraftUpGradeItemList::getDTI() const {
     return sCraftManager::cCraftUpGradeItemList::DTI;
 }
 
-inline sCraftManager::cCraftUpGradeItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sCraftManager::cCraftUpGradeItemList::MyDTI sCraftManager::cCraftUpGradeItemList::DTI("sCraftManager::cCraftUpGradeItemList", &::MtObject::DTI, 48ul, 0u, 0u);
-
 MtObject* sCraftManager::cCraftUpGradeItemList::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) sCraftManager::cCraftUpGradeItemList;
 }
 
 const MtDTI& sCraftManager::cCraftIrReductionData::getDTI() const {
     return sCraftManager::cCraftIrReductionData::DTI;
 }
-
-inline sCraftManager::cCraftIrReductionData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sCraftManager::cCraftIrReductionData::MyDTI sCraftManager::cCraftIrReductionData::DTI("sCraftManager::cCraftIrReductionData", &::MtObject::DTI, 16ul, 0u, 0u);
 
 MtObject* sCraftManager::cCraftIrReductionData::MyDTI::newInstance() const {
     return new (16u) sCraftManager::cCraftIrReductionData;
@@ -2204,8 +4445,7 @@ const MtDTI& sCraftManager::cCraftRecipeControl::getDTI() const {
     return sCraftManager::cCraftRecipeControl::DTI;
 }
 
-__attribute__((noinline)) sCraftManager::cCraftRecipeControl::~cCraftRecipeControl() {
-    // Approximate from the ELF
+sCraftManager::cCraftRecipeControl::~cCraftRecipeControl() {
     if (mMasterRecipeList.mLength != 0) {
         u32 v0_0 = mMasterRecipeList.mLength;
         unsigned int i0_3 = 0;
@@ -2259,7 +4499,6 @@ __attribute__((noinline)) sCraftManager::cCraftRecipeControl::~cCraftRecipeContr
 }
 
 void sCraftManager::cCraftRecipeControl::init() {
-    // Approximate from the ELF
     mRecipeOffsetNum = 0;
     mState = RECIPE_STATE_NONE;
     mMasterRecipeList.mAutoDelete = true;
@@ -2332,13 +4571,13 @@ void sCraftManager::cCraftRecipeControl::setRecipeDesignate(sCraftManager::RECIP
 }
 
 rCraftRecipe::cCraftRecipe* sCraftManager::cCraftRecipeControl::getRecipeDataToRecipeId(u32 recipeId) {
-    // Approximate from the ELF
     if (mMasterRecipeList.mLength != 0) {
         u32 i = 0;
         do {
-            if (mMasterRecipeList.mpArray[i] != nullptr) {
-                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mMasterRecipeList.mpArray[i]) + 8)) == recipeId) {
-                    return static_cast<rCraftRecipe::cCraftRecipe*>(mMasterRecipeList.mpArray[i]);
+            rCraftRecipe::cCraftRecipe* pParam = static_cast<rCraftRecipe::cCraftRecipe*>(mMasterRecipeList.mpArray[i]);
+            if (pParam != nullptr) {
+                if (pParam->mRecipeId == recipeId) {
+                    return pParam;
                 }
             }
             i += 1u;
@@ -2367,22 +4606,13 @@ __attribute__((weak)) void sCraftManager::cCraftRecipeControl::setGradeupRecipeD
     /* stub */
 }
 
-inline sCraftManager::cCraftRecipeControl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sCraftManager::cCraftRecipeControl::MyDTI sCraftManager::cCraftRecipeControl::DTI("sCraftManager::cCraftRecipeControl", &::MtObject::DTI, 80ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* sCraftManager::cCraftRecipeControl::MyDTI::newInstance() const {
-    DDON_STUB("sCraftManager::cCraftRecipeControl::MyDTI::newInstance")
-    return nullptr;
+MtObject* sCraftManager::cCraftRecipeControl::MyDTI::newInstance() const {
+    return new (16u) sCraftManager::cCraftRecipeControl;
 }
 
 const MtDTI& sCraftManager::stRecipeRequest::getDTI() const {
     return sCraftManager::stRecipeRequest::DTI;
 }
-
-inline sCraftManager::stRecipeRequest::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sCraftManager::stRecipeRequest::MyDTI sCraftManager::stRecipeRequest::DTI("sCraftManager::stRecipeRequest", &::MtObject::DTI, 16ul, 0u, 0u);
 
 MtObject* sCraftManager::stRecipeRequest::MyDTI::newInstance() const {
     return new (16u) sCraftManager::stRecipeRequest;
@@ -2392,17 +4622,67 @@ const MtDTI& sCraftManager::PawnCost::getDTI() const {
     return sCraftManager::PawnCost::DTI;
 }
 
-inline sCraftManager::PawnCost::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sCraftManager::PawnCost::MyDTI sCraftManager::PawnCost::DTI("sCraftManager::PawnCost", &::MtObject::DTI, 32ul, 0u, 0u);
-
 MtObject* sCraftManager::PawnCost::MyDTI::newInstance() const {
     return new (16u) sCraftManager::PawnCost;
 }
 
+inline sCraftManager::PawnCost::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sCraftManager::PawnCost::MyDTI sCraftManager::PawnCost::DTI("sCraftManager::PawnCost", &::MtObject::DTI, 32ul, 0u, 0u);
+
+inline sCraftManager::RecordRecipe::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sCraftManager::RecordRecipe::MyDTI sCraftManager::RecordRecipe::DTI("sCraftManager::RecordRecipe", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline sCraftManager::CreateItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sCraftManager::CreateItem::MyDTI sCraftManager::CreateItem::DTI("sCraftManager::CreateItem", &::MtObject::DTI, 24ul, 0u, 0u);
+
+inline sCraftManager::cAddExp::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sCraftManager::cAddExp::MyDTI sCraftManager::cAddExp::DTI("sCraftManager::cAddExp", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline sCraftManager::cCraftPawnCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sCraftManager::cCraftPawnCtrl::MyDTI sCraftManager::cCraftPawnCtrl::DTI("sCraftManager::cCraftPawnCtrl", &::MtObject::DTI, 480ul, 0u, 0u);
+
+inline sCraftManager::cCraftRankUp::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sCraftManager::cCraftRankUp::MyDTI sCraftManager::cCraftRankUp::DTI("sCraftManager::cCraftRankUp", &::MtObject::DTI, 48ul, 0u, 0u);
+
+inline sCraftManager::cCraftUpGrade::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sCraftManager::cCraftUpGrade::MyDTI sCraftManager::cCraftUpGrade::DTI("sCraftManager::cCraftUpGrade", &::MtObject::DTI, 80ul, 0u, 0u);
+
+inline sCraftManager::cCraftUpGradeItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sCraftManager::cCraftUpGradeItemList::MyDTI sCraftManager::cCraftUpGradeItemList::DTI("sCraftManager::cCraftUpGradeItemList", &::MtObject::DTI, 48ul, 0u, 0u);
+
+inline sCraftManager::cCraftFinishNotice::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sCraftManager::cCraftFinishNotice::MyDTI sCraftManager::cCraftFinishNotice::DTI("sCraftManager::cCraftFinishNotice", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline sCraftManager::cCraftIrReductionData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sCraftManager::cCraftIrReductionData::MyDTI sCraftManager::cCraftIrReductionData::DTI("sCraftManager::cCraftIrReductionData", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline sCraftManager::cCraftRecipeControl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sCraftManager::cCraftRecipeControl::MyDTI sCraftManager::cCraftRecipeControl::DTI("sCraftManager::cCraftRecipeControl", &::MtObject::DTI, 80ul, 0u, 0u);
+
+inline sCraftManager::stRecipeRequest::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sCraftManager::stRecipeRequest::MyDTI sCraftManager::stRecipeRequest::DTI("sCraftManager::stRecipeRequest", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline sCraftManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sCraftManager::MyDTI sCraftManager::DTI("sCraftManager", &::cSystem::DTI, 6992ul, 0u, 0u);
+
 template MtTypedArray<rCraftRecipe::cCraftRecipe>::~MtTypedArray();
 
 template MtTypedArray<sCraftManager::CreateItem>::~MtTypedArray();
+
+template MtTypedArray<sCraftManager::PawnCost>::~MtTypedArray();
 
 template MtTypedArray<sCraftManager::RecordRecipe>::~MtTypedArray();
 

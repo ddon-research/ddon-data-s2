@@ -359,6 +359,10 @@ inline void* uGUIOption::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void uGUIOption::setOptionType(u32 uType) {
+    mOptionType = uType;
+}
+
 inline MtAllocator* uGUIOption::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIOption::DTI);
 }

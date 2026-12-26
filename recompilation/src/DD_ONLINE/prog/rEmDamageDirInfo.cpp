@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "rEmDamageDirInfo.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtDataReader.h"
@@ -7,6 +8,9 @@
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
 #include "../../generated/shared/nDDOIO.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rTbl2.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
@@ -39,7 +43,7 @@ const MtDTI& rEmDamageDirInfo::getDTI() const {
     return rEmDamageDirInfo::DTI;
 }
 
-__attribute__((weak)) bool rEmDamageDirInfo::loadData(MtDataReader& in, cEmDamageDirInfo* pData) {
+bool rEmDamageDirInfo::loadData(MtDataReader& in, cEmDamageDirInfo* pData) {
     nDDOIO::readData(in, pData->mEmCategory);
     nDDOIO::readData(in, pData->mDmReactionType);
     nDDOIO::readData(in, pData->mDirJudgeType);
@@ -71,13 +75,11 @@ template cEmDamageDirInfo* rTbl2<cEmDamageDirInfo>::getData(unsigned int);
 
 template bool rTbl2<cEmDamageDirInfo>::load(MtStream&);
 
-// Approximate from the ELF
 template bool rTbl2<cEmDamageDirInfo>::loadCore(MtDataReader&);
 
 template const cEmDamageDirInfo* rTbl2<cEmDamageDirInfo>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cEmDamageDirInfo>::getDataNum() const;
 
-// Approximate from the ELF
 template rTbl2<cEmDamageDirInfo>::~rTbl2();
 

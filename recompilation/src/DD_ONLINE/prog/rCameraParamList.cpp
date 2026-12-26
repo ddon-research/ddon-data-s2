@@ -23,7 +23,7 @@ const MtDTI& rCameraParamList::getDTI() const {
     return rCameraParamList::DTI;
 }
 
-__attribute__((noinline)) rCameraParamList::~rCameraParamList() {
+rCameraParamList::~rCameraParamList() {
     mParamList.deleteAll(true);
     if (mprCameraList != nullptr) {
         mprCameraList->release();
@@ -37,10 +37,10 @@ void rCameraParamList::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mCameraListPath", &mCameraListPath, 0u, 0u);
 }
 
-__attribute__((weak)) void rCameraParamList::clear() {
+void rCameraParamList::clear() {
 }
 
-__attribute__((weak)) bool rCameraParamList::load(MtStream& in) {
+bool rCameraParamList::load(MtStream& in) {
     MtSerializer sz(65536);
     if (sz.deserializeBinary(in, DATA_VERSION, this, MtSerializer::MODE_STATE) == nullptr) {
         return false;
@@ -83,8 +83,9 @@ void rCameraParamList::addPriority(u32 add) {
     if (v0_0 != 0) {
         MtObject* * v0_1 = mParamList.mpArray;
         for (u32 i = 0;;) {
-            if (v0_1[i] != nullptr) {
-                *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_1[i]) + 28) = add + (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_1[i]) + 28));
+            cCamExParam* pParam = static_cast<cCamExParam*>(v0_1[i]);
+            if (pParam != nullptr) {
+                pParam->mPriority = static_cast<s32>(add + pParam->mPriority);
             }
             if ((i + 1u) < v0_0) {
                 i = i + 1u;
@@ -99,7 +100,7 @@ inline rCameraParamList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 
 rCameraParamList::MyDTI rCameraParamList::DTI("rCameraParamList", &::cResource::DTI, 160ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* rCameraParamList::MyDTI::newInstance() const {
+MtObject* rCameraParamList::MyDTI::newInstance() const {
     return new(16u) rCameraParamList();
 }
 

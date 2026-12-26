@@ -9,14 +9,19 @@
 
 // Forward declarations
 class MtAABB;
+struct MtFloat2;
 class MtVector3;
 class cUnit;
 class uBaseEffect;
+class uEffect;
+class uSynchroAdhesion;
+class uSynchroModel;
 
 // Declarations
 class cEffectTransparency;
 class cEffectValueU32;
 class cSynchronization;
+class cTextureScroll;
 
 // Type aliases from DWARF
 using f32 = float;
@@ -25,6 +30,9 @@ using u32 = unsigned int;
 class cEffectTransparency
 {
     friend class uBaseEffect;
+    friend class uEffect;
+    friend class uSynchroAdhesion;
+    friend class uSynchroModel;
 public:
     cEffectTransparency();
     cEffectTransparency(f32);
@@ -94,8 +102,88 @@ private:
     BoundaryParam mBoundaryParam;  // offset: 0x30
 };
 
+class cTextureScroll
+{
+public:
+    MtFloat2 interpolateTexOffset(u32 DataIndex, f32 InpRate, const MtFloat2& PatOfs) const;
+    MtFloat2 getTexOffset(u32 DataIndex, const MtFloat2& PatOfs) const;
+public:
+    MtFloat2 mOffset[2];  // offset: 0x0
+    f32 mSpeedU;  // offset: 0x10
+    f32 mSpeedV;  // offset: 0x14
+    u32 mStatus;  // offset: 0x18
+    f32 mSpeedCoef;  // offset: 0x1c
+};
+
 inline cSynchronization::~cSynchronization() {
 }
 
 inline cSynchronization::BoundaryParam::~BoundaryParam() {
+}
+
+inline cEffectTransparency::cEffectTransparency() {
+    // unproven
+    setTransparency(1.0f);
+}
+
+inline void cEffectTransparency::copyParam(const cEffectTransparency& OrgParam) {
+    for (u32 i = 0; i < 8; i++) {
+        mTransparency[i] = OrgParam.mTransparency[i];
+    }
+}
+
+inline f32 cEffectTransparency::getViewTransparency(u32 ViewportNo) const {
+    if (ViewportNo < 8) {
+        return mTransparency[ViewportNo];
+    }
+    return mTransparency[0];
+}
+
+inline void cEffectTransparency::setTransparency(f32 Rate) {
+    // unproven
+    for (u32 i = 0; i < 8; i++) {
+        mTransparency[i] = Rate;
+    }
+}
+
+inline cSynchronization::cSynchronization() {
+    init(nullptr);
+}
+
+inline void cSynchronization::init(cUnit* pParent) {
+    mpParent = pParent;
+    mDrawMode = 0;
+    mDrawView = 0;
+    mCullingFlag = 0;
+    mBoundaryParam.mRadiusEnable = 0;
+    mBoundaryParam.mBoxEnable = 0;
+    mBoundaryParam.mDistanceEnable = 0;
+}
+
+inline cSynchronization::BoundaryParam::BoundaryParam() {
+    mRadiusEnable = 0;
+    mBoxEnable = 0;
+    mDistanceEnable = 0;
+}
+
+inline MtFloat2 cTextureScroll::interpolateTexOffset(u32 DataIndex, f32 InpRate, const MtFloat2& PatOfs) const {
+    // unproven
+    const MtFloat2& t0 = mOffset[DataIndex ^ 1];
+    const MtFloat2& t1 = mOffset[DataIndex];
+    f32 t2 = 1.0f - InpRate;
+    f32 u = t0.x * t2 + t1.x * InpRate;
+    f32 v = t0.y * t2 + t1.y * InpRate;
+    u += PatOfs.x;
+    v += PatOfs.y;
+    if (u < -1.0f) {
+        u += static_cast<f32>(static_cast<s32>(-u)) + 1.0f;
+    } else if (u > 1.0f) {
+        u -= static_cast<f32>(static_cast<s32>(u)) + 1.0f;
+    }
+    if (v < -1.0f) {
+        v += static_cast<f32>(static_cast<s32>(-v)) + 1.0f;
+    } else if (v > 1.0f) {
+        v -= static_cast<f32>(static_cast<s32>(v)) + 1.0f;
+    }
+    return MtFloat2(u, v);
 }

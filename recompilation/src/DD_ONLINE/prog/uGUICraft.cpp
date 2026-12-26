@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUICraft.h"
 #include "Protocol/PacketData/Common.h"
 #include "Protocol/PacketData/Craft.h"
@@ -34,7 +35,10 @@
 #include "nCharacterData.h"
 #include "nDDOUtility.h"
 #include "../../XFramework/nGUI.h"
+#include "../../generated/shared/nGUIExt.constants.h"
 #include "nGUIItem.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "rCraftCapPass.h"
 #include "rCraftRecipe.h"
@@ -214,9 +218,36 @@ const MtDTI& uGUICraft::getDTI() const {
     return uGUICraft::DTI;
 }
 
-__attribute__((noinline)) uGUICraft::~uGUICraft() {
-    DDON_STUB("uGUICraft::~uGUICraft")
-    /* stub */
+uGUICraft::~uGUICraft() {
+    if (mpEffectRes != nullptr) {
+        mpEffectRes->release();
+        mpEffectRes = nullptr;
+    }
+    if (mpSeRes != nullptr) {
+        mpSeRes->release();
+        mpSeRes = nullptr;
+    }
+    if (mpGMDRes != nullptr) {
+        mpGMDRes->release();
+        mpGMDRes = nullptr;
+    }
+    if (mpGMDMenuRes != nullptr) {
+        mpGMDMenuRes->release();
+        mpGMDMenuRes = nullptr;
+    }
+    if (mpGMDParamRes != nullptr) {
+        mpGMDParamRes->release();
+        mpGMDParamRes = nullptr;
+    }
+    if (mpGUIResLvUp != nullptr) {
+        mpGUIResLvUp->release();
+        mpGUIResLvUp = nullptr;
+    }
+    if (mpGUIRes != nullptr) {
+        mpGUIRes->release();
+        mpGUIRes = nullptr;
+    }
+    static_cast<sGUIExt*>(sGUI::getInstance())->clearSpUIF(sGUIExt::SPUIF_CRAFT);
 }
 
 void uGUICraft::createProperty(MtPropertyList& s) {
@@ -268,7 +299,6 @@ __attribute__((weak)) void uGUICraft::setup() {
 }
 
 void uGUICraft::kill() {
-    // Approximate from the ELF
     static_cast<sGUIExt*>(sGUI::getInstance())->clearRequestPawnContext();
     if (mpGUIPopCmd != nullptr) {
         mpGUIPopCmd->kill();
@@ -314,7 +344,6 @@ void uGUICraft::kill() {
 }
 
 void uGUICraft::updatePtr() {
-    // Approximate from the ELF
     if (mpGUIPopCmd != nullptr) {
         if (!mpGUIPopCmd->isEnable()) {
             mpGUIPopCmd = nullptr;
@@ -491,9 +520,159 @@ void uGUICraft::adjustScale() {
     }
 }
 
-__attribute__((weak)) void uGUICraft::moveInput() {
-    DDON_STUB("uGUICraft::moveInput")
-    /* stub */
+void uGUICraft::moveInput() {
+    if (mIsSkipExecute) {
+        mIsSkipExecute = false;
+        return;
+    }
+    switch (mFlowNow) {
+    case FLOW_MAKE_CATEGORY:
+    case FLOW_MAKE_ITEM:
+    case FLOW_MAKE_ORDER:
+    case FLOW_MAKE_ADD:
+    case FLOW_MAKE_MAIN:
+    case FLOW_MAKE_SUB:
+    case FLOW_MAKE_PROGRESS:
+    case FLOW_UPGRADE_CATEGORY:
+    case FLOW_UPGRADE_ITEM:
+    case FLOW_UPGRADE_ORDER:
+    case FLOW_UPGRADE_MAIN:
+    case FLOW_UPGRADE_SUB:
+    case FLOW_CREST_CATEGORY:
+    case FLOW_CREST_ITEM:
+    case FLOW_CREST_ORDER:
+    case FLOW_CREST_MAIN:
+    case FLOW_CREST_ADD:
+    case FLOW_COLOR_CATEGORY:
+    case FLOW_COLOR_ITEM:
+    case FLOW_COLOR_ORDER:
+    case FLOW_COLOR_MAIN:
+    case FLOW_COLOR_ADD_CATEGORY:
+    case FLOW_COLOR_ADD_ITEM:
+    case FLOW_POINT_PAWN:
+    case FLOW_POINT:
+        mMain.mClose.execute();
+        break;
+    }
+    switch (mFlowNow) {
+    case FLOW_TOP:
+        if (mpTopSel != nullptr) {
+            if (mpTopSel->isCancel()) {
+                setInputEvent(INPUTEVENT_CANCEL);
+            } else if (mpTopSel->isDecide()) {
+                setInputEvent(INPUTEVENT_DECIDE);
+            }
+        }
+        break;
+    case FLOW_MAKE_ITEM:
+    case FLOW_UPGRADE_ITEM:
+        mMakeItem.mListCtrl.executeCtrl();
+        if (mpTabCtrl != nullptr) {
+            mpTabCtrl->execute();
+        }
+        if (mpCategoryCtrl != nullptr) {
+            mpCategoryCtrl->execute();
+        }
+        if (mpCheckCtrl != nullptr) {
+            mpCheckCtrl->execute();
+        }
+        if (mpStartCtrl != nullptr) {
+            mpStartCtrl->execute();
+        }
+        break;
+    case FLOW_MAKE_CATEGORY:
+    case FLOW_UPGRADE_CATEGORY:
+    case FLOW_CREST_CATEGORY:
+    case FLOW_CREST_ITEM:
+    case FLOW_COLOR_CATEGORY:
+    case FLOW_COLOR_ITEM:
+        mMakeItem.mListCtrl.executeCtrl();
+        if (mpTabCtrl != nullptr) {
+            mpTabCtrl->execute();
+        }
+        if (mpCategoryCtrl != nullptr) {
+            mpCategoryCtrl->execute();
+        }
+        if (mpCheckCtrl != nullptr) {
+            mpCheckCtrl->execute();
+        }
+        break;
+    case FLOW_COLOR_ADD_CATEGORY:
+    case FLOW_COLOR_ADD_ITEM:
+        mMakeItem.mListCtrl.executeCtrl();
+        if (mpCategoryCtrl != nullptr) {
+            mpCategoryCtrl->execute();
+        }
+        if (mpCheckCtrl != nullptr) {
+            mpCheckCtrl->execute();
+        }
+        break;
+    case FLOW_MAKE_ORDER:
+    case FLOW_UPGRADE_ORDER:
+    case FLOW_CREST_ORDER:
+    case FLOW_COLOR_ORDER:
+        if (mpCheckCtrl != nullptr) {
+            mpCheckCtrl->execute();
+        }
+        if (mpListCtrl != nullptr) {
+            mpListCtrl->execute();
+        }
+        if (mpButtonCtrl != nullptr) {
+            mpButtonCtrl->execute();
+        }
+        break;
+    case FLOW_MAKE_ADD:
+    case FLOW_CREST_ADD:
+        mAddItem.mListCtrl.executeCtrl();
+        break;
+    case FLOW_MAKE_MAIN:
+    case FLOW_MAKE_PROGRESS:
+    case FLOW_UPGRADE_MAIN:
+    case FLOW_POINT_PAWN:
+        if (mpListCtrl != nullptr) {
+            mpListCtrl->execute();
+        }
+        break;
+    case FLOW_MAKE_SUB:
+    case FLOW_UPGRADE_SUB:
+        if (mpTabCtrl != nullptr) {
+            mpTabCtrl->execute();
+        }
+        if (mpListCtrl != nullptr) {
+            mpListCtrl->execute();
+        }
+        break;
+    case FLOW_MAKE_CONFIRM:
+    case FLOW_MAKE_RESULT:
+        if (mpButtonCtrl != nullptr) {
+            mpButtonCtrl->execute();
+        }
+        break;
+    case FLOW_POINT:
+        if (mpListCtrl != nullptr) {
+            mpListCtrl->execute();
+        }
+        if (mpLRCtrl != nullptr) {
+            mpLRCtrl->execute();
+        }
+        if (mpButtonCtrl != nullptr) {
+            mpButtonCtrl->execute();
+        }
+        break;
+    case FLOW_POINT_INPUT: {
+        const u32 select = getListPos();
+        if (select < 5) {
+            mPoint.mItem[select].mNumBox.moveInput();
+        }
+        break;
+    }
+    }
+    if (mpDecideCtrl != nullptr) {
+        mpDecideCtrl->execute();
+    }
+    if (mpCancelCtrl != nullptr) {
+        mpCancelCtrl->execute();
+    }
 }
 
 __attribute__((weak)) void uGUICraft::moveEvent() {
@@ -511,9 +690,15 @@ __attribute__((weak)) void uGUICraft::updateUpGradeResult() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUICraft::setFlowIdSub(u32 flow_id) {
-    DDON_STUB("uGUICraft::setFlowIdSub")
-    /* stub */
+void uGUICraft::setFlowIdSub(u32 flow_id) {
+    setPlayingFlow(getFlow(flow_id), true);
+    play(0.0f);
+    mPawnSel.mBasePos = cGUIUtility::getPosY(mPawnSel.mList[0].mpInstNull);
+    mPawnSel.mCraftIconPos = cGUIUtility::getPosX(mPawnSel.mList[0].mCraftLvIcon.getInstance());
+    mPawnSel.mChargeIconPos = cGUIUtility::getPosX(mPawnSel.mList[0].mCharge.getInstance());
+    mPawnList.mChargeIconPos = cGUIUtility::getPosX(mPawnList.mList[0].mCharge.getInstance());
+    mMakeItem.mCateCursor.setPosInit(cGUIUtility::getPos(mMakeItem.mCateCursor.getInstance()));
+    setInstanceVisible(mOrder.mpInstAnimLine, true);
 }
 
 __attribute__((weak)) void uGUICraft::setupTopMenu() {
@@ -527,7 +712,6 @@ __attribute__((weak)) void uGUICraft::setupMainPawnStatus(bool isProgress) {
 }
 
 void uGUICraft::setupMakeItem() {
-    // Approximate from the ELF
     mRecipeType = 0;
     cGUIObjMessage* t0 = mMain.mpObjMsgGuide;
     setObjectMessage(static_cast<cGUIObject*>(t0), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 51u), 0u, false);
@@ -594,9 +778,84 @@ void uGUICraft::setupMakeItem() {
     }
 }
 
-__attribute__((weak)) void uGUICraft::setupMakeCategory() {
-    DDON_STUB("uGUICraft::setupMakeCategory")
-    /* stub */
+void uGUICraft::setupMakeCategory() {
+    initListCategory();
+    if (mpCategoryCtrl == nullptr) {
+        goto region_a5fc43;
+    } else {
+        mpCategoryCtrl->clearMouseTouchList();
+        if (mpTabCtrl != nullptr) {
+            switch (mpTabCtrl->mCurrentPos) {
+                case 0:
+                {
+                    break;
+                }
+                case 1:
+                {
+                    mpCategoryCtrl->resetItemNum(10, static_cast<const u32*>(nullptr), static_cast<s32>(mTempCategoryPos));
+                    for (unsigned int i4_10 = 0; i4_10 != 10; i4_10 = i4_10 + 1u) {
+                        setInstanceVisible(static_cast<cGUIInstance*>(mMakeItem.mCategory[i4_10].mpInstAnim), true);
+                        cGUIObjMessage* t1 = mMakeItem.mCategory[i4_10].mpObjMsg;
+                        setObjectMessage(static_cast<cGUIObject*>(t1), cGUIUtility::getEquipPartsNameFromCategory(mpGMDParamRes, armor_id_table[i4_10]), 0u, false);
+                        mpCategoryCtrl->addMouseTouchListLight(static_cast<cGUIInstance*>(mMakeItem.mCategory[i4_10].mpInstAnim), static_cast<cGUIObject*>(mMakeItem.mCategory[i4_10].mpObjPolyCollision), static_cast<s32>(i4_10), -1);
+                    }
+                    goto region_a5fc30;
+                }
+                case 2:
+                {
+                    mpCategoryCtrl->resetItemNum(7, static_cast<const u32*>(nullptr), static_cast<s32>(mTempCategoryPos));
+                    for (unsigned int i2_12 = 0; i2_12 != 7; i2_12 = i2_12 + 1u) {
+                        setInstanceVisible(static_cast<cGUIInstance*>(mMakeItem.mCategory[i2_12].mpInstAnim), true);
+                        cGUIObjMessage* t2 = mMakeItem.mCategory[i2_12].mpObjMsg;
+                        setObjectMessage(static_cast<cGUIObject*>(t2), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, use_item_cate_name[i2_12]), 0u, false);
+                        mpCategoryCtrl->addMouseTouchListLight(static_cast<cGUIInstance*>(mMakeItem.mCategory[i2_12].mpInstAnim), static_cast<cGUIObject*>(mMakeItem.mCategory[i2_12].mpObjPolyCollision), static_cast<s32>(i2_12), -1);
+                    }
+                    goto region_a5fc30;
+                }
+                case 3:
+                {
+                    mpCategoryCtrl->resetItemNum(8, static_cast<const u32*>(nullptr), static_cast<s32>(mTempCategoryPos));
+                    for (unsigned int i0_12 = 0; i0_12 != 8; i0_12 = i0_12 + 1u) {
+                        setInstanceVisible(static_cast<cGUIInstance*>(mMakeItem.mCategory[i0_12].mpInstAnim), true);
+                        cGUIObjMessage* t3 = mMakeItem.mCategory[i0_12].mpObjMsg;
+                        setObjectMessage(static_cast<cGUIObject*>(t3), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, material_cate_name[i0_12]), 0u, false);
+                        mpCategoryCtrl->addMouseTouchListLight(static_cast<cGUIInstance*>(mMakeItem.mCategory[i0_12].mpInstAnim), static_cast<cGUIObject*>(mMakeItem.mCategory[i0_12].mpObjPolyCollision), static_cast<s32>(i0_12), -1);
+                    }
+                    goto region_a5fc30;
+                }
+                case 4:
+                {
+                    mpCategoryCtrl->resetItemNum(2, static_cast<const u32*>(nullptr), static_cast<s32>(mTempCategoryPos));
+                    setInstanceVisible(static_cast<cGUIInstance*>(mMakeItem.mCategory[0].mpInstAnim), true);
+                    cGUIObjMessage* t4 = mMakeItem.mCategory[0].mpObjMsg;
+                    setObjectMessage(static_cast<cGUIObject*>(t4), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 202u), 0u, false);
+                    mpCategoryCtrl->addMouseTouchListLight(static_cast<cGUIInstance*>(mMakeItem.mCategory[0].mpInstAnim), static_cast<cGUIObject*>(mMakeItem.mCategory[0].mpObjPolyCollision), 0, -1);
+                    setInstanceVisible(static_cast<cGUIInstance*>(mMakeItem.mCategory[1].mpInstAnim), true);
+                    cGUIObjMessage* t5 = mMakeItem.mCategory[1].mpObjMsg;
+                    setObjectMessage(static_cast<cGUIObject*>(t5), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 210u), 0u, false);
+                    mpCategoryCtrl->addMouseTouchListLight(static_cast<cGUIInstance*>(mMakeItem.mCategory[1].mpInstAnim), static_cast<cGUIObject*>(mMakeItem.mCategory[1].mpObjPolyCollision), 1, -1);
+                    goto region_a5fc30;
+                }
+                default:
+                {
+                    goto region_a5fc30;
+                }
+            }
+        }
+    }
+    mpCategoryCtrl->resetItemNum(12, static_cast<const u32*>(nullptr), static_cast<s32>(mTempCategoryPos));
+    for (unsigned int i7_10 = 0; i7_10 != 12; i7_10 = i7_10 + 1u) {
+        setInstanceVisible(static_cast<cGUIInstance*>(mMakeItem.mCategory[i7_10].mpInstAnim), true);
+        cGUIObjMessage* t0 = mMakeItem.mCategory[i7_10].mpObjMsg;
+        setObjectMessage(static_cast<cGUIObject*>(t0), static_cast<sGUIExt*>(sGUI::getInstance())->getWeaponCtgrName(wep_id_table[i7_10]), 0u, false);
+        mpCategoryCtrl->addMouseTouchListLight(static_cast<cGUIInstance*>(mMakeItem.mCategory[i7_10].mpInstAnim), static_cast<cGUIObject*>(mMakeItem.mCategory[i7_10].mpObjPolyCollision), static_cast<s32>(i7_10), -1);
+    }
+    region_a5fc30:;
+    if (mpCategoryCtrl != nullptr) {
+        mpCategoryCtrl->mCtrlF = mpCategoryCtrl->mCtrlF & 0xFFFFFFF7u;
+    }
+    region_a5fc43:;
+    setupMakeItemRecipeList();
 }
 
 __attribute__((weak)) void uGUICraft::initListCategory() {
@@ -609,9 +868,48 @@ __attribute__((weak)) void uGUICraft::setupMakeItemRecipeList() {
     /* stub */
 }
 
-__attribute__((weak)) bool uGUICraft::checkFilter(rItemList::rItemParam* pParam) {
-    DDON_STUB("uGUICraft::checkFilter")
-    return {};
+bool uGUICraft::checkFilter(rItemList::rItemParam* pParam) {
+    if (pParam == nullptr) {
+        return false;
+    }
+    if (mFilter.mJobBit != 0) {
+        bool isEnableJob = false;
+        for (u32 i = 0; i < 10; i++) {
+            const u32 job_id = 1 << (i + 1);
+            if ((mFilter.mJobBit & job_id) != 0 && (pParam->getUseJob() & job_id) != 0) {
+                isEnableJob = true;
+                break;
+            }
+        }
+        if (!isEnableJob) {
+            return false;
+        }
+    }
+    if (mFilter.mUseItemRank) {
+        if (mFilter.mItemRankMin != 0 && pParam->mRank < mFilter.mItemRankMin) {
+            return false;
+        }
+        if (mFilter.mItemRankMax != 0 && pParam->mRank > mFilter.mItemRankMax) {
+            return false;
+        }
+    }
+    if (mFilter.mUseEquipLevel) {
+        if (mFilter.mEquipLevelMin != 0 && pParam->getUseLv() < mFilter.mEquipLevelMin) {
+            return false;
+        }
+        if (mFilter.mEquipLevelMax != 0 && pParam->getUseLv() > mFilter.mEquipLevelMax) {
+            return false;
+        }
+    }
+    if (mFilter.mSex != 0 && pParam->getSex() != 1) {
+        if (mFilter.mSex == 1 && pParam->getSex() == 3) {
+            return false;
+        }
+        if (mFilter.mSex == 2 && pParam->getSex() == 2) {
+            return false;
+        }
+    }
+    return true;
 }
 
 __attribute__((weak)) void uGUICraft::setupRequestRecipeCategory() {
@@ -619,9 +917,42 @@ __attribute__((weak)) void uGUICraft::setupRequestRecipeCategory() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUICraft::addListInfo(s32& pos, u32 type, u32 cate, u32 index, u32 rank, bool isHead, u32 exam_pawn_id) {
-    DDON_STUB("uGUICraft::addListInfo")
-    /* stub */
+void uGUICraft::addListInfo(s32& pos, u32 type, u32 cate, u32 index, u32 rank, bool isHead, u32 exam_pawn_id) {
+    cListInfo* pInfo = new (16u) cListInfo();
+    if (isHead) {
+        if (pos != 0) {
+            pos += mVar.mParam_headerspace;
+        }
+        pInfo->mTopPos = pos;
+        pos = static_cast<s32>(pInfo->mTopPos + (mVar.mParam_itemlistheader + mVar.mParam_itemlistname + mVar.mParam_headerspace));
+        pInfo->mBottomPos = pos;
+        pInfo->mMouseTopPos = pInfo->mBottomPos - mVar.mParam_itemlistname;
+        pInfo->mMouseBottomPos = pInfo->mBottomPos;
+    } else {
+        pInfo->mTopPos = pos;
+        pos = static_cast<s32>(mVar.mParam_itemlistname + pInfo->mTopPos);
+        pInfo->mBottomPos = pos;
+    }
+    pInfo->mListPos = pInfo->mBottomPos - mVar.mParam_itemlistname;
+    pInfo->mRank = rank;
+    pInfo->mItemType = type;
+    pInfo->mCategory = cate;
+    pInfo->mIndex = index;
+    pInfo->mIsHeader = isHead;
+    pInfo->mExamPawnId = exam_pawn_id;
+    if (type == ITEM_TYPE_MAKE) {
+        rCraftRecipe::cCraftRecipe* pRecipe = sCraftManager::getInstance()->getCraftRecipe(mRecipeType)->getRecipeList(cate, index);
+        if (pRecipe != nullptr) {
+            const CommonU32Vec& list = sCraftManager::getInstance()->getCraftCreateRecipeList();
+            for (u32 i = 0; i < list.length(); i++) {
+                if (list[i] != nullptr && pRecipe->getRecipeId() == list[i]->m_unvalue) {
+                    pInfo->mIsMake = true;
+                    break;
+                }
+            }
+        }
+    }
+    mMakeItem.mListCtrl.addInfo(pInfo);
 }
 
 __attribute__((weak)) void uGUICraft::setupMakeItemListControl() {
@@ -630,7 +961,6 @@ __attribute__((weak)) void uGUICraft::setupMakeItemListControl() {
 }
 
 void uGUICraft::setupMakeAddItem() {
-    // Approximate from the ELF
     cGUIObjMessage* t0 = mMain.mpObjMsgGuide;
     setObjectMessage(static_cast<cGUIObject*>(t0), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 135u), 0u, false);
     cGUIObjMessage* t1 = mMain.mpObjMsgHeader00;
@@ -667,23 +997,61 @@ __attribute__((weak)) void uGUICraft::setupMakeAddItemList() {
     /* stub */
 }
 
-__attribute__((weak)) bool uGUICraft::isMakedFurniture(const uGUICraft::cListInfo* pInfo) {
-    DDON_STUB("uGUICraft::isMakedFurniture")
-    return {};
+bool uGUICraft::isMakedFurniture(const uGUICraft::cListInfo* pInfo) {
+    if (getTabPos() == TAB_ITEM_SPECIAL && mpCategoryCtrl != nullptr) {
+        if (mpCategoryCtrl->mCurrentPos != 1 || pInfo == nullptr) {
+            return false;
+        }
+        if (pInfo->mIsMake) {
+            return true;
+        }
+        nUserSession::CPacket_S2C_GET_CRAFT_PROGRESS_LIST_RES* pData = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGetCraftProgressListPacket();
+        if (pData != nullptr) {
+            const u32 recipe_id = sCraftManager::getInstance()->getCraftRecipe(mRecipeType)->getRecipeId(pInfo->mCategory, pInfo->mIndex);
+            for (u32 i = 0; i < pData->m_CraftProgressList.length(); i++) {
+                const CDataCraftProgress* pProgress = static_cast<const CDataCraftProgress*>(pData->m_CraftProgressList.MtArray::operator[](i));
+                if (pProgress != nullptr && pProgress->m_unRecipeID == recipe_id) {
+                    return true;
+                }
+            }
+        }
+    }
+    return false;
 }
 
-__attribute__((weak)) void uGUICraft::setupResultExp(u32 add_exp, u32 bonus_exp) {
-    DDON_STUB("uGUICraft::setupResultExp")
-    /* stub */
+void uGUICraft::setupResultExp(u32 add_exp, u32 bonus_exp) {
+    const bool isBonus = add_exp > bonus_exp && bonus_exp != 0;
+    const bool isDispCharge = isBonus && sGame::getInstance()->getCharData()->mCharData.mOption.mIsDispCharges;
+    const MtColor color = isDispCharge ? sGUIExt::FONT_COLOR_CHARGE_COURSE : mResult.mExpDefColor;
+    if (isDispCharge) {
+        mTempStr.format("%s%s", getMsg(153), getMsg(208));
+        setMsgAnalyzerWork(0, add_exp);
+        setMsgAnalyzerWork(1, bonus_exp);
+        setObjectMessageColor(mResult.mpObjMsgExpVal, mTempStr.ptr(), color, 0, false);
+    } else {
+        setMsgAnalyzerWork(0, add_exp);
+        setObjectMessageColor(mResult.mpObjMsgExpVal, getMsg(153), color, 0, false);
+    }
+    setObjectMessage(mResult.mpObjMsgExp, getMsg(43), 0, false);
+    setObjectMessage(mResult.mpObjMsgExpUnit, getCmnMsg(14), 0, false);
 }
 
-__attribute__((weak)) void uGUICraft::setupSubMenu() {
-    DDON_STUB("uGUICraft::setupSubMenu")
-    /* stub */
+void uGUICraft::setupSubMenu() {
+    if (mpGUIPopCmd != nullptr) {
+        mpGUIPopCmd->exitGUI();
+    }
+    mpGUIPopCmd = nullptr;
+    static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(this);
+    mpGUIPopCmd = createPopCmd01(false);
+    if (mpGUIPopCmd != nullptr) {
+        mpGUIPopCmd->setPosReserve(MtVector3(static_cast<sGUIExt*>(sGUI::getInstance())->getPointerRequestPosPrev()));
+        const uGUIPopBase::MODE mode = static_cast<uGUIPopBase::MODE>(0);
+        mpGUIPopCmd->addItem(this, getMsg(204), &uGUICraft::callbackPopSel00, this, mode, -1);
+        mpGUIPopCmd->addItem(this, getMenuMsg(20), &uGUICraft::callbackPopSel01, this, mode, -1);
+    }
 }
 
 void uGUICraft::setupCharaSelect() {
-    // Approximate from the ELF
     if (mpSystemMsg != nullptr) {
         mpSystemMsg->mEndType = 0;
         mpSystemMsg->end();
@@ -703,7 +1071,6 @@ void uGUICraft::setupCharaSelect() {
 }
 
 void uGUICraft::updateCharaSelect() {
-    // Approximate from the ELF
     if (mpSystemMsg != nullptr) {
         if (mpSystemMsg->mResult == RESULT_EXIT) {
             const s32 select = mpSystemMsg->getChoicePos(-1);
@@ -772,7 +1139,6 @@ void uGUICraft::updateCharaSelect() {
 }
 
 void uGUICraft::setupFilter() {
-    // Approximate from the ELF
     uGUIPopFilter* t0 = new (16u) uGUIPopFilter("");
     if ((mpPopFilter = t0) != nullptr) {
         t0->setWindowTitle(14);
@@ -804,12 +1170,167 @@ __attribute__((weak)) void uGUICraft::setupGetChest() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUICraft::updateAnalyze() {
-    DDON_STUB("uGUICraft::updateAnalyze")
-    /* stub */
+void uGUICraft::updateAnalyze() {
+    unsigned int i0_8;
+    cNetGameServer* v0_9;
+    sCraftManager::cCraftPawnCtrl* pCtrl;
+    switch (mFlowSub) {
+        case 0:
+        {
+            mFlowSub = 4;
+            if (mReturnFlowId != 33) {
+                if (mReturnFlowId == 22) {
+                    if (sCraftManager::getInstance()->mCraftCtrl.startCraftSkillAnalyzeReq(nCraft::CRAFT_TYPE_ELEMENT)) {
+                        if (mTotal.mpInstAnimLoading != nullptr) {
+                            mTotal.mpInstAnimLoading->setVisible(true);
+                            mFlowSub = 1;
+                            return;
+                        } else {
+                            mFlowSub = 1;
+                            return;
+                        }
+                    } else {
+                        return;
+                    }
+                } else {
+                    if (mReturnFlowId == 14) {
+                        if (sCraftManager::getInstance()->mCraftCtrl.startCraftSkillAnalyzeReq(nCraft::CRAFT_TYPE_UPGRADE)) {
+                            if (mTotal.mpInstAnimLoading != nullptr) {
+                                mTotal.mpInstAnimLoading->setVisible(true);
+                                mFlowSub = 1;
+                                return;
+                            } else {
+                                mFlowSub = 1;
+                                return;
+                            }
+                        } else {
+                            return;
+                        }
+                    } else {
+                        if (sCraftManager::getInstance()->mCraftCtrl.startCraftSkillAnalyzeReq(nCraft::CRAFT_TYPE_CREATE)) {
+                            if (mTotal.mpInstAnimLoading != nullptr) {
+                                mTotal.mpInstAnimLoading->setVisible(true);
+                                mFlowSub = 1;
+                                return;
+                            } else {
+                                mFlowSub = 1;
+                                return;
+                            }
+                        } else {
+                            return;
+                        }
+                    }
+                }
+            } else {
+                if (sCraftManager::getInstance()->mCraftCtrl.startCraftSkillAnalyzeReq(nCraft::CRAFT_TYPE_COLOR)) {
+                    if (mTotal.mpInstAnimLoading != nullptr) {
+                        mTotal.mpInstAnimLoading->setVisible(true);
+                        mFlowSub = 1;
+                        return;
+                    } else {
+                        mFlowSub = 1;
+                        return;
+                    }
+                } else {
+                    return;
+                }
+            }
+            break;
+        }
+        case 1:
+        {
+            if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mStatus[544] != sNetworkExt::NET_STAT_REQ) {
+                if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mStatus[544] == sNetworkExt::NET_STAT_SUCCESS) {
+                    mOrder.mIsAnalyzed = true;
+                    mFlowSub = 2;
+                    return;
+                } else {
+                    if (!static_cast<sNetworkExt*>(sNetwork::getInstance())->isDispErrorDialog()) {
+                        mFlowSub = 4;
+                        return;
+                    } else {
+                        return;
+                    }
+                }
+            } else {
+                return;
+            }
+            break;
+        }
+        case 2:
+        {
+            mFlowSub = 4;
+            v0_9 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer();
+            i0_8 = 1;
+            pCtrl = &(sCraftManager::mpInstance)->mCraftCtrl;
+            break;
+        }
+        case 3:
+        {
+            if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mStatus[70] != sNetworkExt::NET_STAT_REQ) {
+                if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mStatus[70] == sNetworkExt::NET_STAT_SUCCESS) {
+                    mFlowSub = 2;
+                    return;
+                } else {
+                    if (!static_cast<sNetworkExt*>(sNetwork::getInstance())->isDispErrorDialog()) {
+                        mFlowSub = 4;
+                        return;
+                    } else {
+                        return;
+                    }
+                }
+            } else {
+                return;
+            }
+            break;
+        }
+        case 4:
+        {
+            setFlowId(mReturnFlowId);
+            return;
+        }
+        default:
+        {
+            return;
+        }
+    }
+    unsigned int i1_4;
+    for (;;) {
+        const u32 pawn_id = pCtrl->getCraftPawnId(i0_8);
+        if (pawn_id != 0) {
+            u32 v1_1 = v0_9->mRentedPawnList.mLength;
+            if (v1_1 != 0) {
+                MtObject* * v1_2 = v0_9->mRentedPawnList.mpArray;
+                i1_4 = 0;
+                for (;;) {
+                    if (v1_2[i1_4] != nullptr) {
+                        if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v1_2[i1_4]) + 8)) == pawn_id) {
+                            if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(v1_2[i1_4]) + 136)) == 0) {
+                                static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getRentedPawnData(static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v1_2[i1_4]) + 12)), false);
+                                mFlowSub = 3;
+                                return;
+                            } else {
+                                break;
+                            }
+                        }
+                    }
+                    if ((i1_4 + 1u) < v1_1) {
+                        i1_4 = i1_4 + 1u;
+                    } else {
+                        break;
+                    }
+                }
+            }
+        }
+        if ((i0_8 + 1u) <= 3u) {
+            i0_8 += 1u;
+        } else {
+            break;
+        }
+    }
 }
 
-__attribute__((weak)) void uGUICraft::setupCreateNumSelect() {
+void uGUICraft::setupCreateNumSelect() {
     if (mpNumSelect != nullptr) {
         mpNumSelect->mEndType = ENDTYPE_KILL;
         mpNumSelect->end();
@@ -833,204 +1354,182 @@ __attribute__((weak)) void uGUICraft::setupCreateNumSelect() {
 }
 
 void uGUICraft::setupUpGradeItem() {
-    // Approximate from the ELF
     mRecipeType = 1;
-    if ((mFlowNow - 20u) <= 1u) {
-        cGUIObjMessage* t0 = mMain.mpObjMsgGuide;
-        setObjectMessage(static_cast<cGUIObject*>(t0), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 53u), 0u, false);
-        mOrder.mSelect = 1;
-        setObjectMessage(static_cast<cGUIObject*>(mMain.mpObjMsgHeader00), "", 0u, false);
-        cGUIObjMessage* t3 = mMain.mpObjMsgHeader01;
-        setObjectMessage(static_cast<cGUIObject*>(t3), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 151u), 0u, false);
-        setObjectMessage(static_cast<cGUIObject*>(mMain.mpObjMsgHeader02), "", 0u, false);
-        cGUIObjMessage* t4 = mMain.mpObjMsgHeader03;
-        setObjectMessage(static_cast<cGUIObject*>(t4), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 136u), 0u, false);
-        mMakeItem.mUpGradeTab.setTabMessage(0u, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 48u));
-        mMakeItem.mUpGradeTab.setTabMessage(1u, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 49u));
-        mMakeItem.mUpGradeTab.setVisible(true);
-        mMakeItem.mMakeTab.setVisible(false);
-        mPawnSel.mTab.setVisible(false);
+    switch (mFlowNow) {
+    case 31:
+    case 32:
+        setObjectMessage(mMain.mpObjMsgGuide, getMsg(54), 0, false);
+        break;
+    case 20:
+    case 21:
+        setObjectMessage(mMain.mpObjMsgGuide, getMsg(53), 0, false);
+        break;
+    default:
+        setObjectMessage(mMain.mpObjMsgGuide, getMsg(52), 0, false);
+        break;
+    }
+    mOrder.mSelect = 1;
+    setObjectMessage(mMain.mpObjMsgHeader00, "", 0, false);
+    setObjectMessage(mMain.mpObjMsgHeader01, getMsg(151), 0, false);
+    setObjectMessage(mMain.mpObjMsgHeader02, "", 0, false);
+    setObjectMessage(mMain.mpObjMsgHeader03, getMsg(136), 0, false);
+    const u32 tab_name[2] = {48, 49};
+    for (u32 i = 0; i < 2; i++) {
+        mMakeItem.mUpGradeTab.setTabMessage(i, getMsg(tab_name[i]));
+    }
+    mMakeItem.mUpGradeTab.setVisible(true);
+    mMakeItem.mMakeTab.setVisible(false);
+    mPawnSel.mTab.setVisible(false);
+    if (mpTabCtrl != nullptr) {
+        mpTabCtrl->resetItemNum(2, nullptr, mTempTabPos);
+        mMakeItem.mUpGradeTab.setupMouseTouchList(mpTabCtrl, -1);
         if (mpTabCtrl != nullptr) {
-            mpTabCtrl->resetItemNum(2, static_cast<const u32*>(nullptr), static_cast<s32>(mTempTabPos));
-            mMakeItem.mUpGradeTab.setupMouseTouchList(static_cast<cControl*>(mpTabCtrl), -1);
-            cHorizontalList* t5 = mpTabCtrl;
-            if (t5 != nullptr) {
-                t5->mCtrlF = t5->mCtrlF & 0xFFFFFFF7u;
-                s32 t6 = t5->getCurrentPos();
-                if (static_cast<unsigned int>(t6) <= 1) {
-                    mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(t6), true, true);
-                }
-                mTempTabPos = static_cast<u32>(t6);
-                setObjectMessage(static_cast<cGUIObject*>(mMakeItem.mpObjMsgNotice), "", 0u, false);
-                setupUpGradeCategory();
-                setupMainPawnStatus(false);
-                if (mpDecideCtrl != nullptr) {
-                    mpDecideCtrl->mCtrlF = mpDecideCtrl->mCtrlF & 0xFFFFFFF7u;
-                }
-                if (mpCheckCtrl != nullptr) {
-                    mpCheckCtrl->mCtrlF = mpCheckCtrl->mCtrlF & 0xFFFFFFF7u;
-                }
-            } else {
-                mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
-                mTempTabPos = 0;
-                setObjectMessage(static_cast<cGUIObject*>(mMakeItem.mpObjMsgNotice), "", 0u, false);
-                setupUpGradeCategory();
-                setupMainPawnStatus(false);
-                if (mpDecideCtrl != nullptr) {
-                    mpDecideCtrl->mCtrlF = mpDecideCtrl->mCtrlF & 0xFFFFFFF7u;
-                }
-                if (mpCheckCtrl != nullptr) {
-                    mpCheckCtrl->mCtrlF = mpCheckCtrl->mCtrlF & 0xFFFFFFF7u;
-                }
-            }
-        } else {
-            mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
-            mTempTabPos = 0;
-            setObjectMessage(static_cast<cGUIObject*>(mMakeItem.mpObjMsgNotice), "", 0u, false);
-            setupUpGradeCategory();
-            setupMainPawnStatus(false);
-            if (mpDecideCtrl != nullptr) {
-                mpDecideCtrl->mCtrlF = mpDecideCtrl->mCtrlF & 0xFFFFFFF7u;
-            }
-            if (mpCheckCtrl != nullptr) {
-                mpCheckCtrl->mCtrlF = mpCheckCtrl->mCtrlF & 0xFFFFFFF7u;
-            }
+            mpTabCtrl->clrCtrlF(8);
         }
+    }
+    adjustUpGradeCategoryTab();
+    setObjectMessage(mMakeItem.mpObjMsgNotice, "", 0, false);
+    setupUpGradeCategory();
+    setupMainPawnStatus(false);
+    if (mpDecideCtrl != nullptr) {
+        mpDecideCtrl->clrCtrlF(8);
+    }
+    if (mpCheckCtrl != nullptr) {
+        mpCheckCtrl->clrCtrlF(8);
+    }
+}
+
+void uGUICraft::setupUpGradeCategory() {
+    // Approximate from the ELF
+    initListCategory();
+    u32 v3_3;
+    if (mpCategoryCtrl == nullptr) {
+        goto region_a60088;
     } else {
-        if ((mFlowNow - 31u) <= 1u) {
-            cGUIObjMessage* t1 = mMain.mpObjMsgGuide;
-            setObjectMessage(static_cast<cGUIObject*>(t1), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 54u), 0u, false);
-            mOrder.mSelect = 1;
-            setObjectMessage(static_cast<cGUIObject*>(mMain.mpObjMsgHeader00), "", 0u, false);
-            cGUIObjMessage* t3 = mMain.mpObjMsgHeader01;
-            setObjectMessage(static_cast<cGUIObject*>(t3), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 151u), 0u, false);
-            setObjectMessage(static_cast<cGUIObject*>(mMain.mpObjMsgHeader02), "", 0u, false);
-            cGUIObjMessage* t4 = mMain.mpObjMsgHeader03;
-            setObjectMessage(static_cast<cGUIObject*>(t4), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 136u), 0u, false);
-            mMakeItem.mUpGradeTab.setTabMessage(0u, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 48u));
-            mMakeItem.mUpGradeTab.setTabMessage(1u, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 49u));
-            mMakeItem.mUpGradeTab.setVisible(true);
-            mMakeItem.mMakeTab.setVisible(false);
-            mPawnSel.mTab.setVisible(false);
-            if (mpTabCtrl != nullptr) {
-                mpTabCtrl->resetItemNum(2, static_cast<const u32*>(nullptr), static_cast<s32>(mTempTabPos));
-                mMakeItem.mUpGradeTab.setupMouseTouchList(static_cast<cControl*>(mpTabCtrl), -1);
-                cHorizontalList* t5 = mpTabCtrl;
-                if (t5 != nullptr) {
-                    t5->mCtrlF = t5->mCtrlF & 0xFFFFFFF7u;
-                    s32 t6 = t5->getCurrentPos();
-                    if (static_cast<unsigned int>(t6) <= 1) {
-                        mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(t6), true, true);
-                    }
-                    mTempTabPos = static_cast<u32>(t6);
-                    setObjectMessage(static_cast<cGUIObject*>(mMakeItem.mpObjMsgNotice), "", 0u, false);
-                    setupUpGradeCategory();
-                    setupMainPawnStatus(false);
-                    if (mpDecideCtrl != nullptr) {
-                        mpDecideCtrl->mCtrlF = mpDecideCtrl->mCtrlF & 0xFFFFFFF7u;
-                    }
-                    if (mpCheckCtrl != nullptr) {
-                        mpCheckCtrl->mCtrlF = mpCheckCtrl->mCtrlF & 0xFFFFFFF7u;
-                    }
-                } else {
-                    mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
-                    mTempTabPos = 0;
-                    setObjectMessage(static_cast<cGUIObject*>(mMakeItem.mpObjMsgNotice), "", 0u, false);
-                    setupUpGradeCategory();
-                    setupMainPawnStatus(false);
-                    if (mpDecideCtrl != nullptr) {
-                        mpDecideCtrl->mCtrlF = mpDecideCtrl->mCtrlF & 0xFFFFFFF7u;
-                    }
-                    if (mpCheckCtrl != nullptr) {
-                        mpCheckCtrl->mCtrlF = mpCheckCtrl->mCtrlF & 0xFFFFFFF7u;
-                    }
-                }
-            } else {
-                mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
-                mTempTabPos = 0;
-                setObjectMessage(static_cast<cGUIObject*>(mMakeItem.mpObjMsgNotice), "", 0u, false);
-                setupUpGradeCategory();
-                setupMainPawnStatus(false);
-                if (mpDecideCtrl != nullptr) {
-                    mpDecideCtrl->mCtrlF = mpDecideCtrl->mCtrlF & 0xFFFFFFF7u;
-                }
-                if (mpCheckCtrl != nullptr) {
-                    mpCheckCtrl->mCtrlF = mpCheckCtrl->mCtrlF & 0xFFFFFFF7u;
-                }
-            }
+        u32 t0 = mFlowNow;
+        mpCategoryCtrl->clearMouseTouchList();
+        if (mpTabCtrl == nullptr) {
+            v3_3 = t0 & 0xFFFFFFFEu;
         } else {
-            cGUIObjMessage* t2 = mMain.mpObjMsgGuide;
-            setObjectMessage(static_cast<cGUIObject*>(t2), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 52u), 0u, false);
-            mOrder.mSelect = 1;
-            setObjectMessage(static_cast<cGUIObject*>(mMain.mpObjMsgHeader00), "", 0u, false);
-            cGUIObjMessage* t3 = mMain.mpObjMsgHeader01;
-            setObjectMessage(static_cast<cGUIObject*>(t3), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 151u), 0u, false);
-            setObjectMessage(static_cast<cGUIObject*>(mMain.mpObjMsgHeader02), "", 0u, false);
-            cGUIObjMessage* t4 = mMain.mpObjMsgHeader03;
-            setObjectMessage(static_cast<cGUIObject*>(t4), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 136u), 0u, false);
-            mMakeItem.mUpGradeTab.setTabMessage(0u, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 48u));
-            mMakeItem.mUpGradeTab.setTabMessage(1u, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 49u));
-            mMakeItem.mUpGradeTab.setVisible(true);
-            mMakeItem.mMakeTab.setVisible(false);
-            mPawnSel.mTab.setVisible(false);
-            if (mpTabCtrl != nullptr) {
-                mpTabCtrl->resetItemNum(2, static_cast<const u32*>(nullptr), static_cast<s32>(mTempTabPos));
-                mMakeItem.mUpGradeTab.setupMouseTouchList(static_cast<cControl*>(mpTabCtrl), -1);
-                cHorizontalList* t5 = mpTabCtrl;
-                if (t5 != nullptr) {
-                    t5->mCtrlF = t5->mCtrlF & 0xFFFFFFF7u;
-                    s32 t6 = t5->getCurrentPos();
-                    if (static_cast<unsigned int>(t6) <= 1) {
-                        mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(t6), true, true);
+            if (mpTabCtrl->getCurrentPos() == 1) {
+                if ((mFlowNow & 0xFFFFFFFEu) == 20) {
+                    mpCategoryCtrl->resetItemNum(5, static_cast<const u32*>(nullptr), static_cast<s32>(mTempCategoryPos));
+                    for (unsigned int i0_10 = 0; i0_10 != 5; i0_10 = i0_10 + 1u) {
+                        setInstanceVisible(static_cast<cGUIInstance*>(mMakeItem.mCategory[i0_10].mpInstAnim), true);
+                        cGUIObjMessage* t1 = mMakeItem.mCategory[i0_10].mpObjMsg;
+                        setObjectMessage(static_cast<cGUIObject*>(t1), cGUIUtility::getEquipPartsNameFromCategory(mpGMDParamRes, crest_armor_id_table[i0_10]), 0u, false);
+                        mpCategoryCtrl->addMouseTouchListLight(static_cast<cGUIInstance*>(mMakeItem.mCategory[i0_10].mpInstAnim), static_cast<cGUIObject*>(mMakeItem.mCategory[i0_10].mpObjPolyCollision), static_cast<s32>(i0_10), -1);
                     }
-                    mTempTabPos = static_cast<u32>(t6);
-                    setObjectMessage(static_cast<cGUIObject*>(mMakeItem.mpObjMsgNotice), "", 0u, false);
-                    setupUpGradeCategory();
-                    setupMainPawnStatus(false);
-                    if (mpDecideCtrl != nullptr) {
-                        mpDecideCtrl->mCtrlF = mpDecideCtrl->mCtrlF & 0xFFFFFFF7u;
-                    }
-                    if (mpCheckCtrl != nullptr) {
-                        mpCheckCtrl->mCtrlF = mpCheckCtrl->mCtrlF & 0xFFFFFFF7u;
-                    }
+                    goto region_a60075;
                 } else {
-                    mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
-                    mTempTabPos = 0;
-                    setObjectMessage(static_cast<cGUIObject*>(mMakeItem.mpObjMsgNotice), "", 0u, false);
-                    setupUpGradeCategory();
-                    setupMainPawnStatus(false);
-                    if (mpDecideCtrl != nullptr) {
-                        mpDecideCtrl->mCtrlF = mpDecideCtrl->mCtrlF & 0xFFFFFFF7u;
-                    }
-                    if (mpCheckCtrl != nullptr) {
-                        mpCheckCtrl->mCtrlF = mpCheckCtrl->mCtrlF & 0xFFFFFFF7u;
+                    mpCategoryCtrl->resetItemNum(8, static_cast<const u32*>(nullptr), static_cast<s32>(mTempCategoryPos));
+                    for (unsigned int i2_10 = 0;;) {
+                        setInstanceVisible(static_cast<cGUIInstance*>(mMakeItem.mCategory[i2_10].mpInstAnim), true);
+                        cGUIObjMessage* t4 = mMakeItem.mCategory[i2_10].mpObjMsg;
+                        setObjectMessage(static_cast<cGUIObject*>(t4), cGUIUtility::getEquipPartsNameFromCategory(mpGMDParamRes, upgrade_armor_id_table[i2_10]), 0u, false);
+                        mpCategoryCtrl->addMouseTouchListLight(static_cast<cGUIInstance*>(mMakeItem.mCategory[i2_10].mpInstAnim), static_cast<cGUIObject*>(mMakeItem.mCategory[i2_10].mpObjPolyCollision), static_cast<s32>(i2_10), -1);
+                        if ((i2_10 + 1u) != 8) {
+                            i2_10 = i2_10 + 1u;
+                        } else {
+                            goto region_a60075;
+                        }
                     }
                 }
             } else {
-                mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
-                mTempTabPos = 0;
-                setObjectMessage(static_cast<cGUIObject*>(mMakeItem.mpObjMsgNotice), "", 0u, false);
-                setupUpGradeCategory();
-                setupMainPawnStatus(false);
-                if (mpDecideCtrl != nullptr) {
-                    mpDecideCtrl->mCtrlF = mpDecideCtrl->mCtrlF & 0xFFFFFFF7u;
-                }
-                if (mpCheckCtrl != nullptr) {
-                    mpCheckCtrl->mCtrlF = mpCheckCtrl->mCtrlF & 0xFFFFFFF7u;
+                if (mpTabCtrl->getCurrentPos() != 0) {
+                    goto region_a60075;
+                } else {
+                    v3_3 = t0 & 0xFFFFFFFEu;
                 }
             }
         }
     }
+    if (v3_3 == 20) {
+        mpCategoryCtrl->resetItemNum(10, static_cast<const u32*>(nullptr), static_cast<s32>(mTempCategoryPos));
+        for (unsigned int i4_10 = 0; i4_10 != 10; i4_10 = i4_10 + 1u) {
+            setInstanceVisible(static_cast<cGUIInstance*>(mMakeItem.mCategory[i4_10].mpInstAnim), true);
+            cGUIObjMessage* t2 = mMakeItem.mCategory[i4_10].mpObjMsg;
+            setObjectMessage(static_cast<cGUIObject*>(t2), static_cast<sGUIExt*>(sGUI::getInstance())->getWeaponCtgrName(crest_wep_id_table[i4_10]), 0u, false);
+            mpCategoryCtrl->addMouseTouchListLight(static_cast<cGUIInstance*>(mMakeItem.mCategory[i4_10].mpInstAnim), static_cast<cGUIObject*>(mMakeItem.mCategory[i4_10].mpObjPolyCollision), static_cast<s32>(i4_10), -1);
+        }
+    } else {
+        mpCategoryCtrl->resetItemNum(12, static_cast<const u32*>(nullptr), static_cast<s32>(mTempCategoryPos));
+        for (unsigned int i6_10 = 0; i6_10 != 12; i6_10 = i6_10 + 1u) {
+            setInstanceVisible(static_cast<cGUIInstance*>(mMakeItem.mCategory[i6_10].mpInstAnim), true);
+            cGUIObjMessage* t3 = mMakeItem.mCategory[i6_10].mpObjMsg;
+            setObjectMessage(static_cast<cGUIObject*>(t3), static_cast<sGUIExt*>(sGUI::getInstance())->getWeaponCtgrName(wep_id_table[i6_10]), 0u, false);
+            mpCategoryCtrl->addMouseTouchListLight(static_cast<cGUIInstance*>(mMakeItem.mCategory[i6_10].mpInstAnim), static_cast<cGUIObject*>(mMakeItem.mCategory[i6_10].mpObjPolyCollision), static_cast<s32>(i6_10), -1);
+        }
+    }
+    region_a60075:;
+    if (mpCategoryCtrl != nullptr) {
+        mpCategoryCtrl->mCtrlF = mpCategoryCtrl->mCtrlF & 0xFFFFFFF7u;
+    }
+    region_a60088:;
+    if (mFlowNow <= 32u) {
+        if (((0x180300000ul >> (mFlowNow & 63u)) & 1ul) != 0) {
+            setupCrestEquipRecipeList();
+            return;
+        }
+    }
+    setupUpGradeItemRecipeList();
 }
 
-__attribute__((weak)) void uGUICraft::setupUpGradeCategory() {
-    DDON_STUB("uGUICraft::setupUpGradeCategory")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUICraft::setupUpGradeItemRecipeList() {
-    DDON_STUB("uGUICraft::setupUpGradeItemRecipeList")
-    /* stub */
+void uGUICraft::setupUpGradeItemRecipeList() {
+    mMakeItem.mListCtrl.clearInfo();
+    mRecipeCategory = 0;
+    mRecipeIndex = 0;
+    rItemList::rItemParam* pItemParam;
+    rCraftRecipe::cCraftRecipe* pRecipe;
+    cCraftRecipe* pManager = sCraftManager::getInstance()->getCraftRecipe(mRecipeType);
+    const u32 select = getCategoryPos();
+    sCraftManager::getInstance()->clearCreateRecipeToBaggage();
+    s32 pos = 0;
+    switch (getTabPos()) {
+    case TAB_ITEM_WEAPON:
+        if (select < 12) {
+            const nCharacterData::EQUIP_CATEGORY cate_type_table[] = {
+                nCharacterData::EQUIP_CATEGORY_WEP_MAIN,
+                nCharacterData::EQUIP_CATEGORY_WEP_SUB,
+            };
+            const u32 cate_type_num = sizeof(cate_type_table) / sizeof(cate_type_table[0]);
+            const u32 select_cate = wep_id_table[select];
+            for (u32 i = 0; i < cate_type_num; i++) {
+                const nCharacterData::EQUIP_CATEGORY cate_type = cate_type_table[i];
+                const u32 list_num = pManager->getEquipItemCategoyNum(cate_type);
+                const u32 item_cate = pManager->convEquipCategoryToIndex(cate_type);
+                for (u32 j = 0; j < list_num; j++) {
+                    pRecipe = pManager->getRecipeList(item_cate, j);
+                    if (pRecipe != nullptr) {
+                        pItemParam = sItemManager::getInstance()->getItemParam(pRecipe->getItemId());
+                        if (pItemParam != nullptr && pItemParam->isWeapon() && pItemParam->getWepCategory() == select_cate) {
+                            addListInfo(pos, ITEM_TYPE_UPGRADE_EQUIP, item_cate, j, 0, false, 0);
+                        }
+                    }
+                }
+            }
+        }
+        break;
+    case TAB_ITEM_ARMOR:
+        if (select < 8) {
+            const u32 select_cate = upgrade_armor_id_table[select];
+            const bool isCostume = select_cate == nCharacterData::EQUIP_CATEGORY_COSTUME;
+            const nCharacterData::EQUIP_CATEGORY cate_type = isCostume ? nCharacterData::EQUIP_CATEGORY_ARMOR_BODY : static_cast<nCharacterData::EQUIP_CATEGORY>(select_cate);
+            const u32 list_num = pManager->getEquipItemCategoyNum(cate_type);
+            const u32 item_cate = pManager->convEquipCategoryToIndex(cate_type);
+            for (u32 i = 0; i < list_num; i++) {
+                pRecipe = pManager->getRecipeList(item_cate, i);
+                if (pRecipe != nullptr) {
+                    pItemParam = sItemManager::getInstance()->getItemParam(pRecipe->getItemId());
+                    if (pItemParam != nullptr && pItemParam->isCostume() == isCostume) {
+                        addListInfo(pos, ITEM_TYPE_UPGRADE_EQUIP, item_cate, i, 0, false, 0);
+                    }
+                }
+            }
+        }
+        break;
+    }
+    setupMakeItemListControl();
 }
 
 __attribute__((weak)) void uGUICraft::setupUpGradeOrder() {
@@ -1044,7 +1543,6 @@ __attribute__((weak)) void uGUICraft::setupUpGradeResultWait() {
 }
 
 void uGUICraft::setupUpGradeResult() {
-    // Approximate from the ELF
     mResult.mButton[0].setEnable(true);
     (&mResult.mButton[0])->setFocus(true);
     if (mpDetail != nullptr) {
@@ -1099,9 +1597,23 @@ void uGUICraft::setupUpGradeResult() {
     }
 }
 
-__attribute__((weak)) void uGUICraft::setupUpGradeParam() {
-    DDON_STUB("uGUICraft::setupUpGradeParam")
-    /* stub */
+void uGUICraft::setupUpGradeParam() {
+    cCraftRecipe* pManager = sCraftManager::getInstance()->getCraftRecipe(mRecipeType);
+    cItemParam* pItemParam = getItemParam(mRecipeType, mRecipeCategory, mRecipeIndex);
+    if (pItemParam == nullptr) {
+        return;
+    }
+    mResult.mTempEquipParam.copyParam(pItemParam);
+    mpUpGradeEquip = pItemParam;
+    mTempItemParam.copyParam(pItemParam);
+    mTempItemParam.mEquipPoint = 0;
+    rCraftRecipe::cCraftRecipe* pRecipe = pManager->getRecipeList(mRecipeId);
+    if (pRecipe == nullptr) {
+        return;
+    }
+    const u32 item_id = pRecipe->getCreateTime();
+    mTempItemParam.mItemParam.mItemNo = item_id;
+    mTempItemParam.mpItemResParam = sItemManager::getInstance()->getItemParam(item_id);
 }
 
 __attribute__((weak)) void uGUICraft::setupUpGradeResultItem(u32 item_id) {
@@ -1109,9 +1621,22 @@ __attribute__((weak)) void uGUICraft::setupUpGradeResultItem(u32 item_id) {
     /* stub */
 }
 
-__attribute__((weak)) void uGUICraft::popUpGradeItem() {
-    DDON_STUB("uGUICraft::popUpGradeItem")
-    /* stub */
+void uGUICraft::popUpGradeItem() {
+    mResult.mUpGradeItemId = 0;
+    mResult.mUpGradeItemGrade = 0;
+    if (mResult.mUpGradeItemVec.length() == 0) {
+        return;
+    }
+    CDataCommonU32* pVal = mResult.mUpGradeItemVec[0];
+    if (pVal == nullptr) {
+        return;
+    }
+    mResult.mUpGradeItemId = pVal->m_unvalue;
+    rItemList::rItemParam* pParam = sItemManager::getInstance()->getItemParam(mResult.mUpGradeItemId);
+    if (pParam != nullptr) {
+        mResult.mUpGradeItemGrade = pParam->mGrade;
+    }
+    mResult.mUpGradeItemVec.erase(pVal);
 }
 
 __attribute__((weak)) void uGUICraft::setupCrestEquipRecipeList() {
@@ -1130,7 +1655,6 @@ __attribute__((weak)) void uGUICraft::setupCrestResultWait() {
 }
 
 void uGUICraft::setupCrestResult() {
-    // Approximate from the ELF
     mResult.mButton[0].setEnable(true);
     (&mResult.mButton[0])->setFocus(true);
     if (mpDetail != nullptr) {
@@ -1163,7 +1687,6 @@ __attribute__((weak)) void uGUICraft::setupColorOrder() {
 }
 
 void uGUICraft::setupColorItem() {
-    // Approximate from the ELF
     cGUIObjMessage* t0 = mMain.mpObjMsgGuide;
     setObjectMessage(static_cast<cGUIObject*>(t0), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 137u), 0u, false);
     setObjectMessage(static_cast<cGUIObject*>(mMain.mpObjMsgHeader00), "", 0u, false);
@@ -1189,8 +1712,7 @@ void uGUICraft::setupColorItem() {
     mpCheckCtrl->mCtrlF = mpCheckCtrl->mCtrlF & 0xFFFFFFF7u;
 }
 
-__attribute__((weak)) void uGUICraft::setupColorItemCategory() {
-    // Approximate from the ELF
+void uGUICraft::setupColorItemCategory() {
     initListCategory();
     if (mpCategoryCtrl != nullptr) {
         mpCategoryCtrl->resetItemNum(7, static_cast<const u32*>(nullptr), 0);
@@ -1228,9 +1750,21 @@ __attribute__((weak)) void uGUICraft::setupListItem(uGUIBase::cScrollListItemBas
     /* stub */
 }
 
-__attribute__((weak)) void uGUICraft::hideListItem(uGUIBase::cScrollListItemBase* pItemBase) {
-    DDON_STUB("uGUICraft::hideListItem")
-    /* stub */
+void uGUICraft::hideListItem(uGUIBase::cScrollListItemBase* pItemBase) {
+    if (pItemBase == nullptr) {
+        return;
+    }
+    cListItem* pItem = static_cast<cListItem*>(pItemBase);
+    setObjectMessage(static_cast<cGUIObject*>(pItem->mpObjMsgName), "", 0u, false);
+    setObjectMessage(static_cast<cGUIObject*>(pItem->mpObjMsgNum), "", 0u, false);
+    cGUIUtility::setupGradeIcon(pItem->mpInstAnimGradeIcon, static_cast<rItemList::rItemParam*>(nullptr));
+    if (pItem->mpObjTexIconExp != nullptr) {
+        pItem->mpObjTexIconExp->setVisible(false);
+    }
+    setInstanceVisible(static_cast<cGUIInstance*>(pItem->mHeader.mpInstAnim), false);
+    setObjectMessage(static_cast<cGUIObject*>(pItem->mHeader.mpObjMsgCraft), "", 0u, false);
+    setObjectMessage(static_cast<cGUIObject*>(pItem->mHeader.mpObjMsgLvVal), "", 0u, false);
+    setObjectMessage(static_cast<cGUIObject*>(pItem->mHeader.mpObjMsgExam), "", 0u, false);
 }
 
 __attribute__((weak)) void uGUICraft::setupAddListItem(uGUIBase::cScrollListItemBase* pItemBase, uGUIBase::cScrollListInfoBase* pInfoBase, u32 index) {
@@ -1247,9 +1781,172 @@ void uGUICraft::hideAddListItem(uGUIBase::cScrollListItemBase* pItemBase) {
     setObjectMessage(static_cast<cGUIObject*>(pItem->mpObjMsgNum), "", 0u, false);
 }
 
-__attribute__((weak)) void uGUICraft::setupPawnSelect() {
-    DDON_STUB("uGUICraft::setupPawnSelect")
-    /* stub */
+void uGUICraft::setupPawnSelect() {
+    if (mFlowNow != 5) {
+        if (mFlowNow != 15) {
+            cGUIObjMessage* t1 = mMain.mpObjMsgGuide;
+            setObjectMessage(static_cast<cGUIObject*>(t1), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 155u), 0u, false);
+            cGUIObjMessage* t2 = mMain.mpObjMsgHeader00;
+            setObjectMessage(static_cast<cGUIObject*>(t2), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 28u), 0u, false);
+            cGUIObjMessage* t3 = mMain.mpObjMsgHeader01;
+            setObjectMessage(static_cast<cGUIObject*>(t3), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 29u), 0u, false);
+            cGUIObjMessage* t4 = mMain.mpObjMsgHeader02;
+            setObjectMessage(static_cast<cGUIObject*>(t4), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 30u), 0u, false);
+            cGUIObjMessage* t5 = mMain.mpObjMsgHeader03;
+            setObjectMessage(static_cast<cGUIObject*>(t5), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 31u), 0u, false);
+            if (mMain.mpObjNullHeader != nullptr) {
+                mMain.mpObjNullHeader->setVisible(true);
+            }
+            mPawnSel.mTab.setTabMessage(0u, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 26u));
+            mPawnSel.mTab.setTabMessage(1u, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 27u));
+            mPawnSel.mTab.setVisible(true);
+            mMakeItem.mMakeTab.setVisible(false);
+            mMakeItem.mUpGradeTab.setVisible(false);
+            if (mpTabCtrl != nullptr) {
+                mpTabCtrl->resetItemNum(2, static_cast<const u32*>(nullptr), 0);
+                mPawnSel.mTab.setupMouseTouchList(static_cast<cControl*>(mpTabCtrl), -1);
+                cHorizontalList* t6 = mpTabCtrl;
+                if (mFlowNow == 6) {
+                    if (t6 != nullptr) {
+                        t6->mCtrlF = t6->mCtrlF & 0xFFFFFFF7u;
+                        if (static_cast<unsigned int>(t6->getCurrentPos()) <= 1) {
+                            mPawnSel.mTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(t6->getCurrentPos()), true, true);
+                        }
+                    } else {
+                        mPawnSel.mTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                    }
+                } else {
+                    if (t6 != nullptr) {
+                        if (static_cast<unsigned int>(t6->getCurrentPos()) <= 1) {
+                            mPawnSel.mTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(t6->getCurrentPos()), true, true);
+                        }
+                    } else {
+                        mPawnSel.mTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                    }
+                }
+                clearPawnSelectList();
+                setupItemDetail(true, true, static_cast<cItemParam*>(nullptr), static_cast<rItemList::rItemParam*>(nullptr));
+                if (mpDecideCtrl != nullptr) {
+                    mpDecideCtrl->mCtrlF = mpDecideCtrl->mCtrlF & 0xFFFFFFF7u;
+                }
+            } else {
+                mPawnSel.mTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                clearPawnSelectList();
+                setupItemDetail(true, true, static_cast<cItemParam*>(nullptr), static_cast<rItemList::rItemParam*>(nullptr));
+                if (mpDecideCtrl != nullptr) {
+                    mpDecideCtrl->mCtrlF = mpDecideCtrl->mCtrlF & 0xFFFFFFF7u;
+                }
+            }
+        } else {
+            cGUIObjMessage* t0 = mMain.mpObjMsgGuide;
+            setObjectMessage(static_cast<cGUIObject*>(t0), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 154u), 0u, false);
+            cGUIObjMessage* t2 = mMain.mpObjMsgHeader00;
+            setObjectMessage(static_cast<cGUIObject*>(t2), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 28u), 0u, false);
+            cGUIObjMessage* t3 = mMain.mpObjMsgHeader01;
+            setObjectMessage(static_cast<cGUIObject*>(t3), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 29u), 0u, false);
+            cGUIObjMessage* t4 = mMain.mpObjMsgHeader02;
+            setObjectMessage(static_cast<cGUIObject*>(t4), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 30u), 0u, false);
+            cGUIObjMessage* t5 = mMain.mpObjMsgHeader03;
+            setObjectMessage(static_cast<cGUIObject*>(t5), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 31u), 0u, false);
+            if (mMain.mpObjNullHeader != nullptr) {
+                mMain.mpObjNullHeader->setVisible(true);
+            }
+            mPawnSel.mTab.setTabMessage(0u, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 26u));
+            mPawnSel.mTab.setTabMessage(1u, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 27u));
+            mPawnSel.mTab.setVisible(true);
+            mMakeItem.mMakeTab.setVisible(false);
+            mMakeItem.mUpGradeTab.setVisible(false);
+            if (mpTabCtrl != nullptr) {
+                mpTabCtrl->resetItemNum(2, static_cast<const u32*>(nullptr), 0);
+                mPawnSel.mTab.setupMouseTouchList(static_cast<cControl*>(mpTabCtrl), -1);
+                cHorizontalList* t6 = mpTabCtrl;
+                if (mFlowNow == 6) {
+                    if (t6 != nullptr) {
+                        t6->mCtrlF = t6->mCtrlF & 0xFFFFFFF7u;
+                        if (static_cast<unsigned int>(t6->getCurrentPos()) <= 1) {
+                            mPawnSel.mTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(t6->getCurrentPos()), true, true);
+                        }
+                    } else {
+                        mPawnSel.mTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                    }
+                } else {
+                    if (t6 != nullptr) {
+                        if (static_cast<unsigned int>(t6->getCurrentPos()) <= 1) {
+                            mPawnSel.mTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(t6->getCurrentPos()), true, true);
+                        }
+                    } else {
+                        mPawnSel.mTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                    }
+                }
+                clearPawnSelectList();
+                setupItemDetail(true, true, static_cast<cItemParam*>(nullptr), static_cast<rItemList::rItemParam*>(nullptr));
+                if (mpDecideCtrl != nullptr) {
+                    mpDecideCtrl->mCtrlF = mpDecideCtrl->mCtrlF & 0xFFFFFFF7u;
+                }
+            } else {
+                mPawnSel.mTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                clearPawnSelectList();
+                setupItemDetail(true, true, static_cast<cItemParam*>(nullptr), static_cast<rItemList::rItemParam*>(nullptr));
+                if (mpDecideCtrl != nullptr) {
+                    mpDecideCtrl->mCtrlF = mpDecideCtrl->mCtrlF & 0xFFFFFFF7u;
+                }
+            }
+        }
+    } else {
+        cGUIObjMessage* t0 = mMain.mpObjMsgGuide;
+        setObjectMessage(static_cast<cGUIObject*>(t0), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 154u), 0u, false);
+        cGUIObjMessage* t2 = mMain.mpObjMsgHeader00;
+        setObjectMessage(static_cast<cGUIObject*>(t2), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 28u), 0u, false);
+        cGUIObjMessage* t3 = mMain.mpObjMsgHeader01;
+        setObjectMessage(static_cast<cGUIObject*>(t3), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 29u), 0u, false);
+        cGUIObjMessage* t4 = mMain.mpObjMsgHeader02;
+        setObjectMessage(static_cast<cGUIObject*>(t4), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 30u), 0u, false);
+        cGUIObjMessage* t5 = mMain.mpObjMsgHeader03;
+        setObjectMessage(static_cast<cGUIObject*>(t5), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 31u), 0u, false);
+        if (mMain.mpObjNullHeader != nullptr) {
+            mMain.mpObjNullHeader->setVisible(true);
+        }
+        mPawnSel.mTab.setTabMessage(0u, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 26u));
+        mPawnSel.mTab.setTabMessage(1u, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 27u));
+        mPawnSel.mTab.setVisible(true);
+        mMakeItem.mMakeTab.setVisible(false);
+        mMakeItem.mUpGradeTab.setVisible(false);
+        if (mpTabCtrl != nullptr) {
+            mpTabCtrl->resetItemNum(2, static_cast<const u32*>(nullptr), 0);
+            mPawnSel.mTab.setupMouseTouchList(static_cast<cControl*>(mpTabCtrl), -1);
+            cHorizontalList* t6 = mpTabCtrl;
+            if (mFlowNow == 6) {
+                if (t6 != nullptr) {
+                    t6->mCtrlF = t6->mCtrlF & 0xFFFFFFF7u;
+                    if (static_cast<unsigned int>(t6->getCurrentPos()) <= 1) {
+                        mPawnSel.mTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(t6->getCurrentPos()), true, true);
+                    }
+                } else {
+                    mPawnSel.mTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                }
+            } else {
+                if (t6 != nullptr) {
+                    if (static_cast<unsigned int>(t6->getCurrentPos()) <= 1) {
+                        mPawnSel.mTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(t6->getCurrentPos()), true, true);
+                    }
+                } else {
+                    mPawnSel.mTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                }
+            }
+            clearPawnSelectList();
+            setupItemDetail(true, true, static_cast<cItemParam*>(nullptr), static_cast<rItemList::rItemParam*>(nullptr));
+            if (mpDecideCtrl != nullptr) {
+                mpDecideCtrl->mCtrlF = mpDecideCtrl->mCtrlF & 0xFFFFFFF7u;
+            }
+        } else {
+            mPawnSel.mTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+            clearPawnSelectList();
+            setupItemDetail(true, true, static_cast<cItemParam*>(nullptr), static_cast<rItemList::rItemParam*>(nullptr));
+            if (mpDecideCtrl != nullptr) {
+                mpDecideCtrl->mCtrlF = mpDecideCtrl->mCtrlF & 0xFFFFFFF7u;
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void uGUICraft::setupPawnSelectList(u32 type) {
@@ -1267,14 +1964,65 @@ __attribute__((weak)) void uGUICraft::setupOrder() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUICraft::setupOrderListCtrl(u32 list_num) {
-    DDON_STUB("uGUICraft::setupOrderListCtrl")
-    /* stub */
+void uGUICraft::setupOrderListCtrl(u32 list_num) {
+    mOrder.mButtonIndex = list_num;
+    list_num++;
+    if (mpListCtrl == nullptr) {
+        return;
+    }
+    mpListCtrl->resetItemNum(list_num, nullptr, mOrder.mSelect);
+    mpListCtrl->clearMouseTouchList();
+    u32 index = 0;
+    for (u32 i = 0; i < list_num; i++) {
+        if (i == mOrder.mCreateNumIndex) {
+            mpListCtrl->addMouseTouchListLight(mOrder.mCreateNum.mpInstAnim, mOrder.mCreateNum.mpObjPolyMouseCollision, i, 0);
+            mpListCtrl->addMouseTouchListLight(mOrder.mCreateNum.mpInstAnim, mOrder.mCreateNum.mpObjTexMouseCollision, i, 1);
+        } else if (i == mOrder.mAnalyzeIndex) {
+            mpListCtrl->addMouseTouchListLight(mOrder.mAnalyze.mpInstAnim, nullptr, i, -1);
+        } else if (i != mOrder.mButtonIndex) {
+            while (index < 6) {
+                if (!mOrder.mList[index++].mIsSelectable) {
+                    continue;
+                }
+                stOrderListItem& order = mOrder.mList[index - 1];
+                mpListCtrl->addMouseTouchListLight(order.mpInstAnimTextBox, order.mpObjPolyIconCollision, i, 0);
+                mpListCtrl->addMouseTouchListLight(order.mpInstAnimTextBox, order.mpObjTexTextCollision, i, 1);
+                mOrder.mListIndex[i] = index - 1;
+                break;
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void uGUICraft::setupOrderPawnInfo(uGUICraft::stOrderListItem& order, u32 pawn_id) {
-    DDON_STUB("uGUICraft::setupOrderPawnInfo")
-    /* stub */
+void uGUICraft::setupOrderPawnInfo(uGUICraft::stOrderListItem& order, u32 pawn_id) {
+    setInstanceVisible(order.mpInstNull, true);
+    if (pawn_id != 0) {
+        setObjectMessage(order.mpObjMsgTextBox, sCraftManager::getInstance()->getPawnName(pawn_id), 0, false);
+        const u32 level = sCraftManager::getInstance()->getPawnRank(pawn_id);
+        mTempStr.format("%d", level);
+        setObjectMessage(order.mpObjMsgLv, mTempStr.ptr(), 0, false);
+        order.mCraftLvIcon.setLevel(level);
+        order.mCraftLvIcon.setVisible(true);
+        if (sCraftManager::getInstance()->isMyPawn(pawn_id)) {
+            cGUIUtility::setVisible(order.mpObjNullCraftNum, false);
+            setObjectMessage(order.mpObjMsgCraftNum, "", 0, false);
+        } else {
+            cGUIUtility::setVisible(order.mpObjNullCraftNum, true);
+            const u32 craft_num = sCraftManager::getInstance()->getCraftCtrl()->getCraftMoreTimeSub(pawn_id);
+            const bool isEnough = craft_num >= sCraftManager::getInstance()->mCraftCtrl.mCreateCount;
+            const MtColor color = isEnough ? mOrder.mCraftNumDefColor : sGUIExt::FONT_COLOR_ERROR;
+            mTempStr.format("%d", craft_num);
+            setObjectMessageColor(order.mpObjMsgCraftNum, mTempStr.ptr(), color, 0, false);
+            if (!isEnough) {
+                mOrder.mIsEnoughCraftCount = false;
+            }
+        }
+    } else {
+        setObjectMessage(order.mpObjMsgTextBox, getCmnMsg(41), 0, false);
+        setObjectMessage(order.mpObjMsgLv, "", 0, false);
+        order.mCraftLvIcon.setVisible(false);
+        cGUIUtility::setVisible(order.mpObjNullCraftNum, false);
+    }
 }
 
 __attribute__((weak)) void uGUICraft::setupTotal() {
@@ -1282,9 +2030,38 @@ __attribute__((weak)) void uGUICraft::setupTotal() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUICraft::setupStatus(u32 pawn_id) {
-    DDON_STUB("uGUICraft::setupStatus")
-    /* stub */
+void uGUICraft::setupStatus(u32 pawn_id) {
+    if (pawn_id == 0) {
+        return;
+    }
+    setObjectMessage(mStatus.mpObjMsgTitle, getMsg(30), 0, false);
+    setObjectMessage(mStatus.mpObjMsgName, sCraftManager::getInstance()->getPawnName(pawn_id), 0, false);
+    const u32 level = sCraftManager::getInstance()->getPawnRank(pawn_id);
+    mTempStr.format("%d", level);
+    setObjectMessage(mStatus.mpObjMsgLevelVal, mTempStr, 0, false);
+    mStatus.mCraftLvIcon.setLevel(level);
+    mStatus.mCraftLvIcon.setVisible(true);
+    const u32 now_rank = sCraftManager::getInstance()->getPawnRank(pawn_id);
+    const u32 now_rank_limit = sCraftManager::getInstance()->getPawnRankLimit(pawn_id);
+    const u32 base_exp = now_rank > 1 ? sCraftManager::getInstance()->getPawnCraftNextExp(now_rank - 1) : 0;
+    const u32 now_exp = sCraftManager::getInstance()->getPawnCraftExp(pawn_id) - base_exp;
+    const u32 next_exp = sCraftManager::getInstance()->getPawnCraftNextExp(now_rank) - base_exp;
+    setStatusGauge(mStatus.mpObjTexExpGauge, nullptr, now_exp, next_exp, true);
+    cGUIUtility::setVisible(mStatus.mpObjTexExpGauge, true);
+    if (now_rank < now_rank_limit) {
+        setMsgAnalyzerWork(0, static_cast<s32>(now_exp));
+        setMsgAnalyzerWork(1, static_cast<s32>(next_exp));
+    } else {
+        mTempStr.format("%s%s", getCmnMsg(41), getCmnMsg(41));
+        setMsgAnalyzerWork(0, mTempStr);
+        setMsgAnalyzerWork(1, mTempStr);
+    }
+    setObjectMessage(mStatus.mpObjMsgExp, getMenuMsg(18), 0, false);
+    for (u32 i = 0; i < 5; i++) {
+        setObjectMessage(mStatus.mParam[i].mpObjMsg, getMsg(skill_name[i]), 0, false);
+        mTempStr.format("%d", sCraftManager::getInstance()->getPawnSkillLv(pawn_id, i));
+        setObjectMessage(mStatus.mParam[i].mpObjMsgVal, mTempStr, 0, false);
+    }
 }
 
 void uGUICraft::setupProgress() {
@@ -1709,7 +2486,6 @@ void uGUICraft::setupExamClear() {
 }
 
 void uGUICraft::setupPointPawnSelect() {
-    // Approximate from the ELF
     setInstanceVisible(static_cast<cGUIInstance*>(mPawnList.mpInstNull), false);
     cGUIObjMessage* t0 = mMain.mpObjMsgGuide;
     setObjectMessage(static_cast<cGUIObject*>(t0), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 156u), 0u, false);
@@ -1759,9 +2535,37 @@ __attribute__((weak)) void uGUICraft::setupPawnPoint() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUICraft::setupPointInput() {
-    DDON_STUB("uGUICraft::setupPointInput")
-    /* stub */
+void uGUICraft::setupPointInput() {
+    setInstanceVisible(mMain.mpInstNull, false);
+    setInstanceVisible(mPawnSel.mpInstNull, false);
+    setInstanceVisible(mPoint.mpInstNull, true);
+    
+    const u32 select = [this]() -> u32 {
+        switch (mFlowNow) {
+        case FLOW_MAKE_CATEGORY:
+        case FLOW_MAKE_ITEM:
+        case FLOW_UPGRADE_CATEGORY:
+        case FLOW_UPGRADE_ITEM:
+        case FLOW_CREST_CATEGORY:
+        case FLOW_CREST_ITEM:
+        case FLOW_COLOR_CATEGORY:
+        case FLOW_COLOR_ITEM:
+        case FLOW_COLOR_ADD_CATEGORY:
+        case FLOW_COLOR_ADD_ITEM:
+            return mMakeItem.mListCtrl.getCtrl() != nullptr
+                ? mMakeItem.mListCtrl.getCtrl()->getCurrentPos() : 0;
+        case FLOW_MAKE_ADD:
+        case FLOW_CREST_ADD:
+            return mAddItem.mListCtrl.getCtrl() != nullptr
+                ? mAddItem.mListCtrl.getCtrl()->getCurrentPos() : 0;
+        default:
+            return mpListCtrl != nullptr ? mpListCtrl->getCurrentPos() : 0;
+        }
+    }();
+    if (select < stPoint::skill_num) {
+        stPointItem& item = mPoint.mItem[select];
+        item.mNumBox.setMode(cReferenceUINumBox::MODE_EDIT);
+    }
 }
 
 __attribute__((weak)) void uGUICraft::adjustListCategoryCursor(bool isImmediate) {
@@ -1794,13 +2598,33 @@ __attribute__((weak)) void uGUICraft::adjustPawnPointCursor() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUICraft::clearPawnSelectList() {
-    DDON_STUB("uGUICraft::clearPawnSelectList")
-    /* stub */
+void uGUICraft::clearPawnSelectList() {
+    setObjectMessage(mMakeItem.mpObjMsgNotice, "", 0, false);
+    for (u32 i = 0; i < 10; i++) {
+        stPawnSelectListItem& list = mPawnSel.mList[i];
+        setInstanceVisible(list.mpInstNull, false);
+        list.mCraftLvIcon.setVisible(false);
+        setObjectMessage(list.mpObjMsgName, "", 0, false);
+        setObjectMessage(list.mpObjMsgLv, "", 0, false);
+        setObjectMessage(list.mpObjMsgStatus, "", 0, false);
+        setObjectMessage(list.mpObjMsgLimit, "", 0, false);
+        setObjectMessage(list.mpObjMsgPoint, "", 0, false);
+    }
+    mPawnSel.mCursor.setVisible(false);
+    if (mpDecideCtrl != nullptr) {
+        mpDecideCtrl->orCtrlF(cControl::CTRLF_DISABLEKEY);
+    }
+    if (mpListCtrl != nullptr) {
+        mpListCtrl->orCtrlF(cControl::CTRLF_DISABLEKEY);
+    }
+    if (mpListCtrl != nullptr) {
+        mpListCtrl->clearMouseTouchList();
+    }
+    clearProgressDetail();
+    clearStatus();
 }
 
 void uGUICraft::clearStatus() {
-    // Approximate from the ELF
     setObjectMessage(static_cast<cGUIObject*>(mStatus.mpObjMsgTitle), "", 0u, false);
     setObjectMessage(static_cast<cGUIObject*>(mStatus.mpObjMsgName), "", 0u, false);
     if (mStatus.mCraftLvIcon.mpInstance != nullptr) {
@@ -1933,9 +2757,32 @@ __attribute__((weak)) void uGUICraft::initPawnPoint() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUICraft::callEffect(u32 element_no) {
-    DDON_STUB("uGUICraft::callEffect")
-    /* stub */
+void uGUICraft::callEffect(u32 element_no) {
+    if (mpEffectRes != nullptr) {
+        sEffectExt::EfcParam dummy_param;
+        cEfcHandle* pHandle = static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(mpEffectRes, 0, element_no, dummy_param, nullptr);
+        if (pHandle != nullptr) {
+            for (u32 i = 0u; i < 8u; ++i) {
+                uEffect2DExt* pEffect = static_cast<sEffectExt*>(sEffect::getInstance())->getEffect2DUnit(pHandle, i);
+                if (pEffect != nullptr) {
+                    pEffect->setDrawView(64u);
+                }
+            }
+        }
+    }
+    if (mpScreenSpace != nullptr) {
+        uScreenSpace* pUnit = mpScreenSpace;
+        typedef u32 t0 __attribute__((may_alias));
+        t0& flags = *reinterpret_cast<t0*>(reinterpret_cast<u8*>(static_cast<cUnit*>(pUnit)) + 0x10);
+        const u32 mask = ((cUnit::UATTR_DRAW | cUnit::UATTR_VISIBLE) << 10) | 7u;
+        const u32 drawn = ((cUnit::UATTR_DRAW | cUnit::UATTR_VISIBLE) << 10) | cUnit::BEFLAG_MOVE;
+        const u32 old = flags & mask;
+        flags |= cUnit::UATTR_DRAW << 10;
+        if (old == drawn && (flags & mask) != drawn) {
+            pUnit->callbackChangeVisibleTrueToFalse();
+        }
+        mpScreenSpace->setMove(true);
+    }
 }
 
 void uGUICraft::setMakeOrderPointerPos() {
@@ -1985,9 +2832,97 @@ void uGUICraft::setMakeOrderPointerPos() {
     }
 }
 
-__attribute__((weak)) void uGUICraft::setupItemDetail(bool bDraw, bool bCraft, cItemParam* pParam, rItemList::rItemParam* pItemParam) {
-    DDON_STUB("uGUICraft::setupItemDetail")
-    /* stub */
+void uGUICraft::setupItemDetail(bool bDraw, bool bCraft, cItemParam* pParam, rItemList::rItemParam* pItemParam) {
+    if (mFlowNow == FLOW_COLOR_ADD_ITEM) {
+        return;
+    }
+    const u32 menu_category = getTopMenuPos();
+    const bool isDrawCraftDetail = bDraw && bCraft;
+    if (mpCraftDetail != nullptr) {
+        mpCraftDetail->setDraw(isDrawCraftDetail);
+        if (isDrawCraftDetail) {
+            switch (menu_category) {
+            case cMenuCraftMenu::CRAFT_MENU_ITEM_CREATE: {
+                mpCraftDetail->setupInfo(nullptr, mRecipeType, mRecipeCategory, mRecipeIndex, mRecipeId);
+                rCraftRecipe::cCraftRecipe* pRecipe = sCraftManager::getInstance()->getCraftRecipe(mRecipeType)->getRecipeList(mRecipeId);
+                if (pRecipe != nullptr) {
+                    pItemParam = sItemManager::getInstance()->getItemParam(pRecipe->getItemId());
+                }
+                break;
+            }
+            case cMenuCraftMenu::CRAFT_MENU_ITEM_UPGRADE:
+                pParam = mpUpGradeEquip;
+                mpCraftDetail->setupInfo(pParam, mRecipeType, mRecipeCategory, mRecipeIndex, mRecipeId);
+                break;
+            case cMenuCraftMenu::CRAFT_MENU_ELEMENT:
+                pParam = mpUpGradeEquip;
+                mpCraftDetail->setupCrestInfo(pParam);
+                break;
+            case cMenuCraftMenu::CRAFT_MENU_COLOR:
+                pParam = mpUpGradeEquip;
+                mpCraftDetail->setupColorInfo(pParam);
+                if (mFlowNow != FLOW_COLOR_ADD_CATEGORY) {
+                    break;
+                }
+            default:
+                mpCraftDetail->setDraw(false);
+                break;
+            }
+        }
+    }
+    if (mpDetail != nullptr) {
+        mpDetail->setDraw(bDraw);
+        mpDetail->setCraftMode(isDrawCraftDetail);
+        mpDetail->reqRefresh();
+        if (bDraw) {
+            mpDetail->setUseCompare(false);
+            mpDetail->setUseMockupOnly(false);
+            mpDetail->setContext(nullptr, true);
+            if (pParam == nullptr && pItemParam == nullptr) {
+                nGUIItem::cItem& item = mpDetail->getItemParam();
+                pParam = item.getItemParam();
+                pItemParam = item.getResourceParam();
+            }
+            if (pParam != nullptr && pItemParam == nullptr) {
+                pItemParam = sItemManager::getInstance()->getItemParam(pParam->getItemNo());
+            }
+            if (mCompPawnId == 0) {
+                mpDetail->setContext(sContextManager::getInstance()->getContextMyPlayer(), true);
+            } else {
+                mpDetail->setContext(&mPawnContext, true);
+            }
+            if (mFlowNow == FLOW_COLOR_ADD_CATEGORY) {
+                if (pParam != nullptr) {
+                    mTempItemParam.copyParam(pParam);
+                    const u32 color_index = getCategoryPos();
+                    const u32 color_no = color_index < 7 ? color_category_table[color_index] : rItemList::rParam::CRAFT_COLOR_DEFAULT;
+                    mTempItemParam.setColorNo(color_no);
+                    mpDetail->setCraftMode(false);
+                    mpDetail->setUseMockupOnly(true);
+                    mpDetail->setItemParam(&mTempItemParam, pItemParam, nCharacterData::EQUIP_SLOT_TYPE_START);
+                    mpDetail->refreshMockUp();
+                }
+            } else {
+                const bool isCompareMake = menu_category == cMenuCraftMenu::CRAFT_MENU_ITEM_CREATE;
+                                const bool isCompareUpgrade = menu_category == cMenuCraftMenu::CRAFT_MENU_ITEM_UPGRADE && mFlowNow != FLOW_UPGRADE_RESULT_WAIT && mFlowNow != FLOW_UPGRADE_RESULT;
+                if (isCompareMake && pItemParam != nullptr) {
+                    mpDetail->setUseCompare(true);
+                    mpDetail->setItemParam(nullptr, pItemParam, nCharacterData::EQUIP_SLOT_TYPE_START);
+                } else if (isCompareUpgrade && pParam != nullptr && pItemParam != nullptr) {
+                    mpDetail->setUseCompare(true);
+                    mTempEquipData.init();
+                    const u32 category = pItemParam->getEquipCategory();
+                    mTempEquipData.setEquip(category, 0, pParam);
+                    mpDetail->setCompereEquipData(mTempEquipData);
+                    mpDetail->setItemParam(&mTempItemParam, mTempItemParam.getItemParam(), nCharacterData::EQUIP_SLOT_TYPE_START);
+                } else if (pParam != nullptr || pItemParam != nullptr) {
+                    mpDetail->setItemParam(pParam, pItemParam, nCharacterData::EQUIP_SLOT_TYPE_START);
+                }
+            }
+        } else {
+            mpDetail->setItemParam(nullptr, nullptr, nCharacterData::EQUIP_SLOT_TYPE_START);
+        }
+    }
 }
 
 __attribute__((weak)) u32 uGUICraft::getSelectedPawnId() {
@@ -2000,23 +2935,158 @@ __attribute__((weak)) void uGUICraft::watchCraftProgressTime() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUICraft::setupMakeTime(cGUIObjMessage* pObj, s32 sec) {
-    DDON_STUB("uGUICraft::setupMakeTime")
-    /* stub */
+void uGUICraft::setupMakeTime(cGUIObjMessage* pObj, s32 sec) {
+    sec += 59;
+    const s32 sec_in_min = 60;
+    const s32 sec_in_hour = 3600;
+    const s32 hour = sec / sec_in_hour;
+    const s32 min = (sec - hour * sec_in_hour) / sec_in_min;
+    if (hour > 0) {
+        setMsgAnalyzerWork(0, hour);
+        setMsgAnalyzerWork(1, min);
+        mTempStr.format("%s%s", getMsg(200), getMsg(132));
+        setObjectMessage(pObj, mTempStr.ptr(), 0, false);
+    } else if (min > 0) {
+        setMsgAnalyzerWork(0, min);
+        setObjectMessage(pObj, getMsg(132), 0, false);
+    } else {
+        setObjectMessage(pObj, "", 0, false);
+    }
 }
 
-__attribute__((weak)) bool uGUICraft::checkUseItemCategory(u32 item_id, u32 use_item_cate_index) {
-    DDON_STUB("uGUICraft::checkUseItemCategory")
-    return {};
+bool uGUICraft::checkUseItemCategory(u32 item_id, u32 use_item_cate_index) {
+    rItemList::rItemParam* pItemParam = sItemManager::getInstance()->getItemParam(item_id);
+    if (pItemParam != nullptr) {
+        const u32 item_cate = pItemParam->mCategory;
+        if (item_cate == rItemList::CATEGORY_USE_ITEM) {
+            switch (use_item_cate_index) {
+            case 0:
+            case 1:
+            case 2:
+            case 3: {
+                const u32 param_num = pItemParam->getItemParamNum();
+                for (u32 i = 0; i < param_num; i++) {
+                    rItemList::rParam* pParam = pItemParam->getItemParam(i);
+                    if (pParam == nullptr) {
+                        continue;
+                    }
+                    const u32 kind = pParam->getKindType();
+                    switch (use_item_cate_index) {
+                    case 0:
+                        if (kind == rItemList::rParam::HP_RECOVER) {
+                            return true;
+                        }
+                        break;
+                    case 1:
+                        if (kind == rItemList::rParam::ST_RECOVER) {
+                            return true;
+                        }
+                        break;
+                    case 2:
+                        switch (kind) {
+                        case rItemList::rParam::POISON_CLEAR:
+                        case rItemList::rParam::SlOW_CLEAR:
+                        case rItemList::rParam::SLEEP_CLEAR:
+                        case rItemList::rParam::STAN_CLEAR:
+                        case rItemList::rParam::WATER_CLEAR:
+                        case rItemList::rParam::OIL_CLEAR:
+                        case rItemList::rParam::SEAL_CLEAR:
+                        case rItemList::rParam::SOFTBODY_CLEAR:
+                        case rItemList::rParam::STONE_CLEAR:
+                        case rItemList::rParam::GOLD_CLEAR:
+                        case rItemList::rParam::SPREAD_CLEAR:
+                        case rItemList::rParam::FREEZE_CLEAR:
+                        case rItemList::rParam::FALLFIRE_CLEAR:
+                        case rItemList::rParam::FALLICE_CLEAR:
+                        case rItemList::rParam::FALLTHUNDER_CLEAR:
+                        case rItemList::rParam::FALLSAINT_CLEAR:
+                        case rItemList::rParam::FALLBLIND_CLEAR:
+                        case rItemList::rParam::FALLATTACK_CLEAR:
+                        case rItemList::rParam::FALLDEF_CLEAR:
+                        case rItemList::rParam::FALLMAGIC_CLEAR:
+                        case rItemList::rParam::FALLMAGICDEF_CLEAR:
+                        case rItemList::rParam::BLIND_CLEAR:
+                        case rItemList::rParam::THUNDER_CLEAR:
+                        case rItemList::rParam::EROSION_CLEAR:
+                            return true;
+                        default:
+                            break;
+                        }
+                        break;
+                    case 3:
+                        switch (kind) {
+                        case rItemList::rParam::ATTACK_UP:
+                        case rItemList::rParam::DEFENCE_UP:
+                        case rItemList::rParam::MAGICATTACK_UP:
+                        case rItemList::rParam::MAGICDEFENSE_UP:
+                        case rItemList::rParam::POWERREV_UP:
+                        case rItemList::rParam::DURABILITY_UP:
+                        case rItemList::rParam::SPIRIT_UP:
+                        case rItemList::rParam::HP_UP:
+                        case rItemList::rParam::ENDURANCE_UP:
+                        case rItemList::rParam::EROSION_GUARD_UP:
+                            return true;
+                        default:
+                            break;
+                        }
+                        break;
+                    default:
+                        break;
+                    }
+                }
+                break;
+            }
+            case 4:
+                if (pItemParam->getUseType() == rItemList::USE_CATEGORY_THROW) {
+                    return true;
+                }
+                break;
+            case 5:
+                switch (pItemParam->getUseType()) {
+                case rItemList::USE_CATEGORY_MINE:
+                case rItemList::USE_CATEGORY_LUMBER:
+                case rItemList::USE_CATEGORY_KEY:
+                case rItemList::USE_CATEGORY_DOOR_KEY:
+                    return true;
+                default:
+                    break;
+                }
+                for (u32 i = 0; i < pItemParam->getItemParamNum(); i++) {
+                    rItemList::rParam* pParam = pItemParam->getItemParam(i);
+                    if (pParam != nullptr && pParam->getKindType() == rItemList::rParam::LANTERN_ON) {
+                        return true;
+                    }
+                }
+                break;
+            default:
+                break;
+            }
+        } else if (item_cate == rItemList::CATEGORY_JOB_ITEM) {
+            if (use_item_cate_index == 6) {
+                return true;
+            }
+        }
+    }
+    return false;
 }
 
-__attribute__((weak)) cItemParam* uGUICraft::getItemParam(u32 recipe_type, u32 category, u32 index) {
-    DDON_STUB("uGUICraft::getItemParam")
+cItemParam* uGUICraft::getItemParam(u32 recipe_type, u32 category, u32 index) {
+    cCraftRecipe* pManager = sCraftManager::getInstance()->getCraftRecipe(recipe_type);
+    const u32 bag_type = pManager->getSelectItemBagType(category, index);
+    MT_CTSTR uid = pManager->getSelectUID(category, index);
+    sItemManager::cItemBag* pBag = sItemManager::getInstance()->setLinkItem(static_cast<nCharacterData::ITEM_BAG_TYPE>(bag_type));
+    if (uid != nullptr) {
+        if (pBag != nullptr) {
+            u32 bag_index;
+            if (pBag->searchItemUID(uid, &bag_index)) {
+                return pBag->getItemParam(bag_index);
+            }
+        }
+    }
     return nullptr;
 }
 
 void uGUICraft::eventDecide() {
-    // Approximate from the ELF
     mSMENUdecide = true;
     if (static_cast<int>(mFlowNow) <= 11) {
         if (mFlowNow != 0) {
@@ -2256,9 +3326,91 @@ void uGUICraft::eventCancel() {
     }
 }
 
-__attribute__((weak)) void uGUICraft::eventCheck() {
-    DDON_STUB("uGUICraft::eventCheck")
-    /* stub */
+void uGUICraft::eventCheck() {
+    enum {
+        TYPE_NONE,
+        TYPE_MAIN_OFF,
+        TYPE_SUB_OFF,
+        TYPE_TOPPING_OFF,
+        TYPE_CREST_OFF,
+    };
+    sCraftManager::cCraftPawnCtrl* pPawnCtrl = sCraftManager::getInstance()->getCraftCtrl();
+    const u32 list_index = mOrder.mListIndex[mOrder.mSelect];
+    u32 off_type = TYPE_NONE;
+    u32 slot = 0;
+    switch (mFlowNow) {
+    case FLOW_MAKE_ORDER:
+        if (list_index == 1) {
+            off_type = TYPE_MAIN_OFF;
+        } else if (list_index >= 2 && list_index <= 4) {
+            off_type = TYPE_SUB_OFF;
+            slot = list_index - 1;
+        } else if (list_index == 5) {
+            off_type = TYPE_TOPPING_OFF;
+        }
+        break;
+    case FLOW_UPGRADE_ORDER:
+        if (list_index == 2) {
+            off_type = TYPE_MAIN_OFF;
+        } else if (list_index >= 3 && list_index <= 5) {
+            off_type = TYPE_SUB_OFF;
+            slot = list_index - 2;
+        }
+        break;
+    case FLOW_CREST_ORDER:
+        if (list_index == 1) {
+            off_type = TYPE_MAIN_OFF;
+        } else if (list_index >= 2 && list_index <= 5) {
+            off_type = TYPE_CREST_OFF;
+            slot = list_index - 2;
+        }
+        break;
+    case FLOW_COLOR_ORDER:
+        if (list_index == 2) {
+            off_type = TYPE_MAIN_OFF;
+        }
+        break;
+    default:
+        return;
+    }
+    switch (off_type) {
+    case TYPE_NONE:
+        return;
+    case TYPE_MAIN_OFF:
+        pPawnCtrl->resetSelectedCraftPawn();
+        mOrder.mIsAnalyzed = false;
+        break;
+    case TYPE_SUB_OFF:
+        pPawnCtrl->setCraftPawnId(0, slot);
+        mOrder.mIsAnalyzed = false;
+        break;
+    case TYPE_TOPPING_OFF:
+        pPawnCtrl->setToppingUID("", 0);
+        mOrder.mIsAnalyzed = false;
+        break;
+    case TYPE_CREST_OFF:
+        pPawnCtrl->setCraftElementUID(slot, "");
+        break;
+    default:
+        break;
+    }
+    static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 5);
+    switch (mFlowNow) {
+    case FLOW_MAKE_ORDER:
+        setupOrder();
+        break;
+    case FLOW_UPGRADE_ORDER:
+        setupUpGradeOrder();
+        break;
+    case FLOW_CREST_ORDER:
+        setupCrestOrder();
+        break;
+    case FLOW_COLOR_ORDER:
+        setupColorOrder();
+        break;
+    default:
+        break;
+    }
 }
 
 __attribute__((weak)) void uGUICraft::eventAdjustCursor() {
@@ -2266,9 +3418,1025 @@ __attribute__((weak)) void uGUICraft::eventAdjustCursor() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUICraft::eventAdjustTab() {
-    DDON_STUB("uGUICraft::eventAdjustTab")
-    /* stub */
+void uGUICraft::eventAdjustTab() {
+    // Approximate from the ELF
+    if (mFlowNow > 32u) {
+        if (static_cast<int>(mFlowNow) <= 30) {
+            if (static_cast<int>(mFlowNow) <= 5) {
+                if (mFlowNow != 1) {
+                    if (mFlowNow != 2) {
+                        adjustListCategoryCursor(false);
+                        adjustListItemCursor(false);
+                    } else {
+                        if (mpTabCtrl != nullptr) {
+                            s32 t3 = mpTabCtrl->getCurrentPos();
+                            if (static_cast<unsigned int>(t3) <= 4) {
+                                mMakeItem.mMakeTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(t3), true, true);
+                            }
+                            mTempTabPos = static_cast<u32>(t3);
+                            setFlowId(1u);
+                            setupRequestRecipeCategory();
+                            setupMakeCategory();
+                            adjustListCategoryCursor(false);
+                            adjustListItemCursor(false);
+                        } else {
+                            mMakeItem.mMakeTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                            mTempTabPos = 0;
+                            setFlowId(1u);
+                            setupRequestRecipeCategory();
+                            setupMakeCategory();
+                            adjustListCategoryCursor(false);
+                            adjustListItemCursor(false);
+                        }
+                    }
+                } else {
+                    if (mpTabCtrl != nullptr) {
+                        s32 t0 = mpTabCtrl->getCurrentPos();
+                        if (static_cast<unsigned int>(t0) <= 4) {
+                            mMakeItem.mMakeTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(t0), true, true);
+                        }
+                        mTempTabPos = static_cast<u32>(t0);
+                        setupRequestRecipeCategory();
+                        setupMakeCategory();
+                        adjustListCategoryCursor(false);
+                        adjustListItemCursor(false);
+                    } else {
+                        mMakeItem.mMakeTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                        mTempTabPos = 0;
+                        setupRequestRecipeCategory();
+                        setupMakeCategory();
+                        adjustListCategoryCursor(false);
+                        adjustListItemCursor(false);
+                    }
+                }
+            } else {
+                if (static_cast<int>(mFlowNow) > 11) {
+                    switch (mFlowNow - 12u) {
+                        case 0:
+                        {
+                            if (mpTabCtrl != nullptr) {
+                                s32 t4 = mpTabCtrl->getCurrentPos();
+                                if (static_cast<unsigned int>(t4) > 1) {
+                                    mTempTabPos = static_cast<u32>(t4);
+                                    setupRequestRecipeCategory();
+                                    setupUpGradeCategory();
+                                    adjustListCategoryCursor(false);
+                                    adjustListItemCursor(false);
+                                } else {
+                                    mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(t4), true, true);
+                                    mTempTabPos = static_cast<u32>(t4);
+                                    setupRequestRecipeCategory();
+                                    setupUpGradeCategory();
+                                    adjustListCategoryCursor(false);
+                                    adjustListItemCursor(false);
+                                }
+                            } else {
+                                mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                                mTempTabPos = 0;
+                                setupRequestRecipeCategory();
+                                setupUpGradeCategory();
+                                adjustListCategoryCursor(false);
+                                adjustListItemCursor(false);
+                            }
+                            break;
+                        }
+                        case 1:
+                        {
+                            if (mpTabCtrl != nullptr) {
+                                s32 t5 = mpTabCtrl->getCurrentPos();
+                                if (static_cast<unsigned int>(t5) > 1) {
+                                    mTempTabPos = static_cast<u32>(t5);
+                                    setFlowId(12u);
+                                    setupRequestRecipeCategory();
+                                    setupUpGradeCategory();
+                                    adjustListCategoryCursor(false);
+                                    adjustListItemCursor(false);
+                                } else {
+                                    mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(t5), true, true);
+                                    mTempTabPos = static_cast<u32>(t5);
+                                    setFlowId(12u);
+                                    setupRequestRecipeCategory();
+                                    setupUpGradeCategory();
+                                    adjustListCategoryCursor(false);
+                                    adjustListItemCursor(false);
+                                }
+                            } else {
+                                mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                                mTempTabPos = 0;
+                                setFlowId(12u);
+                                setupRequestRecipeCategory();
+                                setupUpGradeCategory();
+                                adjustListCategoryCursor(false);
+                                adjustListItemCursor(false);
+                            }
+                            break;
+                        }
+                        case 4:
+                        {
+                            if (mpTabCtrl == nullptr) {
+                                mPawnSel.mTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                                clearPawnSelectList();
+                                adjustListCategoryCursor(false);
+                                adjustListItemCursor(false);
+                            } else {
+                                if (static_cast<unsigned int>(mpTabCtrl->getCurrentPos()) <= 1) {
+                                    mPawnSel.mTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(mpTabCtrl->getCurrentPos()), true, true);
+                                    clearPawnSelectList();
+                                    adjustListCategoryCursor(false);
+                                    adjustListItemCursor(false);
+                                } else {
+                                    clearPawnSelectList();
+                                    adjustListCategoryCursor(false);
+                                    adjustListItemCursor(false);
+                                }
+                            }
+                            break;
+                        }
+                        case 8:
+                        {
+                            if (mpTabCtrl != nullptr) {
+                                s32 t6 = mpTabCtrl->getCurrentPos();
+                                if (static_cast<unsigned int>(t6) <= 1) {
+                                    mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(t6), true, true);
+                                    mTempTabPos = static_cast<u32>(t6);
+                                    setupUpGradeCategory();
+                                    adjustListCategoryCursor(false);
+                                    adjustListItemCursor(false);
+                                } else {
+                                    mTempTabPos = static_cast<u32>(t6);
+                                    setupUpGradeCategory();
+                                    adjustListCategoryCursor(false);
+                                    adjustListItemCursor(false);
+                                }
+                            } else {
+                                mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                                mTempTabPos = 0;
+                                setupUpGradeCategory();
+                                adjustListCategoryCursor(false);
+                                adjustListItemCursor(false);
+                            }
+                            break;
+                        }
+                        case 9:
+                        {
+                            if (mpTabCtrl != nullptr) {
+                                s32 t7 = mpTabCtrl->getCurrentPos();
+                                if (static_cast<unsigned int>(t7) > 1) {
+                                    mTempTabPos = static_cast<u32>(t7);
+                                    setFlowId(20u);
+                                    setupUpGradeCategory();
+                                    adjustListCategoryCursor(false);
+                                    adjustListItemCursor(false);
+                                } else {
+                                    mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(t7), true, true);
+                                    mTempTabPos = static_cast<u32>(t7);
+                                    setFlowId(20u);
+                                    setupUpGradeCategory();
+                                    adjustListCategoryCursor(false);
+                                    adjustListItemCursor(false);
+                                }
+                            } else {
+                                mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                                mTempTabPos = 0;
+                                setFlowId(20u);
+                                setupUpGradeCategory();
+                                adjustListCategoryCursor(false);
+                                adjustListItemCursor(false);
+                            }
+                            break;
+                        }
+                        default:
+                        {
+                            adjustListCategoryCursor(false);
+                            adjustListItemCursor(false);
+                            break;
+                        }
+                    }
+                } else {
+                    if (mFlowNow == 6) {
+                        if (mpTabCtrl != nullptr) {
+                            if (static_cast<unsigned int>(mpTabCtrl->getCurrentPos()) <= 1) {
+                                mPawnSel.mTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(mpTabCtrl->getCurrentPos()), true, true);
+                            }
+                        } else {
+                            mPawnSel.mTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                        }
+                        clearPawnSelectList();
+                        setupItemDetail(true, true, static_cast<cItemParam*>(nullptr), static_cast<rItemList::rItemParam*>(nullptr));
+                    }
+                    adjustListCategoryCursor(false);
+                    adjustListItemCursor(false);
+                }
+            }
+        } else {
+            if (mFlowNow != 31) {
+                if (mFlowNow != 32) {
+                    adjustListCategoryCursor(false);
+                    adjustListItemCursor(false);
+                } else {
+                    if (mpTabCtrl != nullptr) {
+                        s32 t2 = mpTabCtrl->getCurrentPos();
+                        if (static_cast<unsigned int>(t2) <= 1) {
+                            mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(t2), true, true);
+                        }
+                        mTempTabPos = static_cast<u32>(t2);
+                        setFlowId(31u);
+                        setupUpGradeCategory();
+                        adjustListCategoryCursor(false);
+                        adjustListItemCursor(false);
+                    } else {
+                        mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                        mTempTabPos = 0;
+                        setFlowId(31u);
+                        setupUpGradeCategory();
+                        adjustListCategoryCursor(false);
+                        adjustListItemCursor(false);
+                    }
+                }
+            } else {
+                if (mpTabCtrl != nullptr) {
+                    s32 t1 = mpTabCtrl->getCurrentPos();
+                    if (static_cast<unsigned int>(t1) <= 1) {
+                        mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(t1), true, true);
+                    }
+                    mTempTabPos = static_cast<u32>(t1);
+                    setupUpGradeCategory();
+                    adjustListCategoryCursor(false);
+                    adjustListItemCursor(false);
+                } else {
+                    mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                    mTempTabPos = 0;
+                    setupUpGradeCategory();
+                    adjustListCategoryCursor(false);
+                    adjustListItemCursor(false);
+                }
+            }
+        }
+    } else {
+        if (((0x180303006ul >> (mFlowNow & 63u)) & 1ul) == 0) {
+            if (static_cast<int>(mFlowNow) <= 30) {
+                if (static_cast<int>(mFlowNow) <= 5) {
+                    if (mFlowNow != 1) {
+                        if (mFlowNow != 2) {
+                            adjustListCategoryCursor(false);
+                            adjustListItemCursor(false);
+                        } else {
+                            if (mpTabCtrl != nullptr) {
+                                s32 t3 = mpTabCtrl->getCurrentPos();
+                                if (static_cast<unsigned int>(t3) <= 4) {
+                                    mMakeItem.mMakeTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(t3), true, true);
+                                }
+                                mTempTabPos = static_cast<u32>(t3);
+                                setFlowId(1u);
+                                setupRequestRecipeCategory();
+                                setupMakeCategory();
+                                adjustListCategoryCursor(false);
+                                adjustListItemCursor(false);
+                            } else {
+                                mMakeItem.mMakeTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                                mTempTabPos = 0;
+                                setFlowId(1u);
+                                setupRequestRecipeCategory();
+                                setupMakeCategory();
+                                adjustListCategoryCursor(false);
+                                adjustListItemCursor(false);
+                            }
+                        }
+                    } else {
+                        if (mpTabCtrl != nullptr) {
+                            s32 t0 = mpTabCtrl->getCurrentPos();
+                            if (static_cast<unsigned int>(t0) <= 4) {
+                                mMakeItem.mMakeTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(t0), true, true);
+                            }
+                            mTempTabPos = static_cast<u32>(t0);
+                            setupRequestRecipeCategory();
+                            setupMakeCategory();
+                            adjustListCategoryCursor(false);
+                            adjustListItemCursor(false);
+                        } else {
+                            mMakeItem.mMakeTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                            mTempTabPos = 0;
+                            setupRequestRecipeCategory();
+                            setupMakeCategory();
+                            adjustListCategoryCursor(false);
+                            adjustListItemCursor(false);
+                        }
+                    }
+                } else {
+                    if (static_cast<int>(mFlowNow) > 11) {
+                        switch (mFlowNow - 12u) {
+                            case 0:
+                            {
+                                if (mpTabCtrl != nullptr) {
+                                    s32 t4 = mpTabCtrl->getCurrentPos();
+                                    if (static_cast<unsigned int>(t4) > 1) {
+                                        mTempTabPos = static_cast<u32>(t4);
+                                        setupRequestRecipeCategory();
+                                        setupUpGradeCategory();
+                                        adjustListCategoryCursor(false);
+                                        adjustListItemCursor(false);
+                                    } else {
+                                        mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(t4), true, true);
+                                        mTempTabPos = static_cast<u32>(t4);
+                                        setupRequestRecipeCategory();
+                                        setupUpGradeCategory();
+                                        adjustListCategoryCursor(false);
+                                        adjustListItemCursor(false);
+                                    }
+                                } else {
+                                    mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                                    mTempTabPos = 0;
+                                    setupRequestRecipeCategory();
+                                    setupUpGradeCategory();
+                                    adjustListCategoryCursor(false);
+                                    adjustListItemCursor(false);
+                                }
+                                break;
+                            }
+                            case 1:
+                            {
+                                if (mpTabCtrl != nullptr) {
+                                    s32 t5 = mpTabCtrl->getCurrentPos();
+                                    if (static_cast<unsigned int>(t5) > 1) {
+                                        mTempTabPos = static_cast<u32>(t5);
+                                        setFlowId(12u);
+                                        setupRequestRecipeCategory();
+                                        setupUpGradeCategory();
+                                        adjustListCategoryCursor(false);
+                                        adjustListItemCursor(false);
+                                    } else {
+                                        mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(t5), true, true);
+                                        mTempTabPos = static_cast<u32>(t5);
+                                        setFlowId(12u);
+                                        setupRequestRecipeCategory();
+                                        setupUpGradeCategory();
+                                        adjustListCategoryCursor(false);
+                                        adjustListItemCursor(false);
+                                    }
+                                } else {
+                                    mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                                    mTempTabPos = 0;
+                                    setFlowId(12u);
+                                    setupRequestRecipeCategory();
+                                    setupUpGradeCategory();
+                                    adjustListCategoryCursor(false);
+                                    adjustListItemCursor(false);
+                                }
+                                break;
+                            }
+                            case 4:
+                            {
+                                if (mpTabCtrl == nullptr) {
+                                    mPawnSel.mTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                                    clearPawnSelectList();
+                                    adjustListCategoryCursor(false);
+                                    adjustListItemCursor(false);
+                                } else {
+                                    if (static_cast<unsigned int>(mpTabCtrl->getCurrentPos()) <= 1) {
+                                        mPawnSel.mTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(mpTabCtrl->getCurrentPos()), true, true);
+                                        clearPawnSelectList();
+                                        adjustListCategoryCursor(false);
+                                        adjustListItemCursor(false);
+                                    } else {
+                                        clearPawnSelectList();
+                                        adjustListCategoryCursor(false);
+                                        adjustListItemCursor(false);
+                                    }
+                                }
+                                break;
+                            }
+                            case 8:
+                            {
+                                if (mpTabCtrl != nullptr) {
+                                    s32 t6 = mpTabCtrl->getCurrentPos();
+                                    if (static_cast<unsigned int>(t6) <= 1) {
+                                        mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(t6), true, true);
+                                        mTempTabPos = static_cast<u32>(t6);
+                                        setupUpGradeCategory();
+                                        adjustListCategoryCursor(false);
+                                        adjustListItemCursor(false);
+                                    } else {
+                                        mTempTabPos = static_cast<u32>(t6);
+                                        setupUpGradeCategory();
+                                        adjustListCategoryCursor(false);
+                                        adjustListItemCursor(false);
+                                    }
+                                } else {
+                                    mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                                    mTempTabPos = 0;
+                                    setupUpGradeCategory();
+                                    adjustListCategoryCursor(false);
+                                    adjustListItemCursor(false);
+                                }
+                                break;
+                            }
+                            case 9:
+                            {
+                                if (mpTabCtrl != nullptr) {
+                                    s32 t7 = mpTabCtrl->getCurrentPos();
+                                    if (static_cast<unsigned int>(t7) > 1) {
+                                        mTempTabPos = static_cast<u32>(t7);
+                                        setFlowId(20u);
+                                        setupUpGradeCategory();
+                                        adjustListCategoryCursor(false);
+                                        adjustListItemCursor(false);
+                                    } else {
+                                        mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(t7), true, true);
+                                        mTempTabPos = static_cast<u32>(t7);
+                                        setFlowId(20u);
+                                        setupUpGradeCategory();
+                                        adjustListCategoryCursor(false);
+                                        adjustListItemCursor(false);
+                                    }
+                                } else {
+                                    mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                                    mTempTabPos = 0;
+                                    setFlowId(20u);
+                                    setupUpGradeCategory();
+                                    adjustListCategoryCursor(false);
+                                    adjustListItemCursor(false);
+                                }
+                                break;
+                            }
+                            default:
+                            {
+                                adjustListCategoryCursor(false);
+                                adjustListItemCursor(false);
+                                break;
+                            }
+                        }
+                    } else {
+                        if (mFlowNow == 6) {
+                            if (mpTabCtrl != nullptr) {
+                                if (static_cast<unsigned int>(mpTabCtrl->getCurrentPos()) <= 1) {
+                                    mPawnSel.mTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(mpTabCtrl->getCurrentPos()), true, true);
+                                }
+                            } else {
+                                mPawnSel.mTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                            }
+                            clearPawnSelectList();
+                            setupItemDetail(true, true, static_cast<cItemParam*>(nullptr), static_cast<rItemList::rItemParam*>(nullptr));
+                        }
+                        adjustListCategoryCursor(false);
+                        adjustListItemCursor(false);
+                    }
+                }
+            } else {
+                if (mFlowNow != 31) {
+                    if (mFlowNow != 32) {
+                        adjustListCategoryCursor(false);
+                        adjustListItemCursor(false);
+                    } else {
+                        if (mpTabCtrl != nullptr) {
+                            s32 t2 = mpTabCtrl->getCurrentPos();
+                            if (static_cast<unsigned int>(t2) <= 1) {
+                                mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(t2), true, true);
+                            }
+                            mTempTabPos = static_cast<u32>(t2);
+                            setFlowId(31u);
+                            setupUpGradeCategory();
+                            adjustListCategoryCursor(false);
+                            adjustListItemCursor(false);
+                        } else {
+                            mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                            mTempTabPos = 0;
+                            setFlowId(31u);
+                            setupUpGradeCategory();
+                            adjustListCategoryCursor(false);
+                            adjustListItemCursor(false);
+                        }
+                    }
+                } else {
+                    if (mpTabCtrl != nullptr) {
+                        s32 t1 = mpTabCtrl->getCurrentPos();
+                        if (static_cast<unsigned int>(t1) <= 1) {
+                            mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(t1), true, true);
+                        }
+                        mTempTabPos = static_cast<u32>(t1);
+                        setupUpGradeCategory();
+                        adjustListCategoryCursor(false);
+                        adjustListItemCursor(false);
+                    } else {
+                        mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                        mTempTabPos = 0;
+                        setupUpGradeCategory();
+                        adjustListCategoryCursor(false);
+                        adjustListItemCursor(false);
+                    }
+                }
+            }
+        } else {
+            mTempCategoryPos = 0;
+            mTempListPos = 0;
+            mTempScrollPos = 0.0f;
+            if (mpCategoryCtrl == nullptr) {
+                if (static_cast<int>(mFlowNow) <= 30) {
+                    if (static_cast<int>(mFlowNow) <= 5) {
+                        if (mFlowNow != 1) {
+                            if (mFlowNow != 2) {
+                                adjustListCategoryCursor(false);
+                                adjustListItemCursor(false);
+                            } else {
+                                if (mpTabCtrl != nullptr) {
+                                    s32 t3 = mpTabCtrl->getCurrentPos();
+                                    if (static_cast<unsigned int>(t3) <= 4) {
+                                        mMakeItem.mMakeTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(t3), true, true);
+                                    }
+                                    mTempTabPos = static_cast<u32>(t3);
+                                    setFlowId(1u);
+                                    setupRequestRecipeCategory();
+                                    setupMakeCategory();
+                                    adjustListCategoryCursor(false);
+                                    adjustListItemCursor(false);
+                                } else {
+                                    mMakeItem.mMakeTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                                    mTempTabPos = 0;
+                                    setFlowId(1u);
+                                    setupRequestRecipeCategory();
+                                    setupMakeCategory();
+                                    adjustListCategoryCursor(false);
+                                    adjustListItemCursor(false);
+                                }
+                            }
+                        } else {
+                            if (mpTabCtrl != nullptr) {
+                                s32 t0 = mpTabCtrl->getCurrentPos();
+                                if (static_cast<unsigned int>(t0) <= 4) {
+                                    mMakeItem.mMakeTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(t0), true, true);
+                                }
+                                mTempTabPos = static_cast<u32>(t0);
+                                setupRequestRecipeCategory();
+                                setupMakeCategory();
+                                adjustListCategoryCursor(false);
+                                adjustListItemCursor(false);
+                            } else {
+                                mMakeItem.mMakeTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                                mTempTabPos = 0;
+                                setupRequestRecipeCategory();
+                                setupMakeCategory();
+                                adjustListCategoryCursor(false);
+                                adjustListItemCursor(false);
+                            }
+                        }
+                    } else {
+                        if (static_cast<int>(mFlowNow) > 11) {
+                            switch (mFlowNow - 12u) {
+                                case 0:
+                                {
+                                    if (mpTabCtrl != nullptr) {
+                                        s32 t4 = mpTabCtrl->getCurrentPos();
+                                        if (static_cast<unsigned int>(t4) > 1) {
+                                            mTempTabPos = static_cast<u32>(t4);
+                                            setupRequestRecipeCategory();
+                                            setupUpGradeCategory();
+                                            adjustListCategoryCursor(false);
+                                            adjustListItemCursor(false);
+                                        } else {
+                                            mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(t4), true, true);
+                                            mTempTabPos = static_cast<u32>(t4);
+                                            setupRequestRecipeCategory();
+                                            setupUpGradeCategory();
+                                            adjustListCategoryCursor(false);
+                                            adjustListItemCursor(false);
+                                        }
+                                    } else {
+                                        mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                                        mTempTabPos = 0;
+                                        setupRequestRecipeCategory();
+                                        setupUpGradeCategory();
+                                        adjustListCategoryCursor(false);
+                                        adjustListItemCursor(false);
+                                    }
+                                    break;
+                                }
+                                case 1:
+                                {
+                                    if (mpTabCtrl != nullptr) {
+                                        s32 t5 = mpTabCtrl->getCurrentPos();
+                                        if (static_cast<unsigned int>(t5) > 1) {
+                                            mTempTabPos = static_cast<u32>(t5);
+                                            setFlowId(12u);
+                                            setupRequestRecipeCategory();
+                                            setupUpGradeCategory();
+                                            adjustListCategoryCursor(false);
+                                            adjustListItemCursor(false);
+                                        } else {
+                                            mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(t5), true, true);
+                                            mTempTabPos = static_cast<u32>(t5);
+                                            setFlowId(12u);
+                                            setupRequestRecipeCategory();
+                                            setupUpGradeCategory();
+                                            adjustListCategoryCursor(false);
+                                            adjustListItemCursor(false);
+                                        }
+                                    } else {
+                                        mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                                        mTempTabPos = 0;
+                                        setFlowId(12u);
+                                        setupRequestRecipeCategory();
+                                        setupUpGradeCategory();
+                                        adjustListCategoryCursor(false);
+                                        adjustListItemCursor(false);
+                                    }
+                                    break;
+                                }
+                                case 4:
+                                {
+                                    if (mpTabCtrl == nullptr) {
+                                        mPawnSel.mTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                                        clearPawnSelectList();
+                                        adjustListCategoryCursor(false);
+                                        adjustListItemCursor(false);
+                                    } else {
+                                        if (static_cast<unsigned int>(mpTabCtrl->getCurrentPos()) <= 1) {
+                                            mPawnSel.mTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(mpTabCtrl->getCurrentPos()), true, true);
+                                            clearPawnSelectList();
+                                            adjustListCategoryCursor(false);
+                                            adjustListItemCursor(false);
+                                        } else {
+                                            clearPawnSelectList();
+                                            adjustListCategoryCursor(false);
+                                            adjustListItemCursor(false);
+                                        }
+                                    }
+                                    break;
+                                }
+                                case 8:
+                                {
+                                    if (mpTabCtrl != nullptr) {
+                                        s32 t6 = mpTabCtrl->getCurrentPos();
+                                        if (static_cast<unsigned int>(t6) <= 1) {
+                                            mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(t6), true, true);
+                                            mTempTabPos = static_cast<u32>(t6);
+                                            setupUpGradeCategory();
+                                            adjustListCategoryCursor(false);
+                                            adjustListItemCursor(false);
+                                        } else {
+                                            mTempTabPos = static_cast<u32>(t6);
+                                            setupUpGradeCategory();
+                                            adjustListCategoryCursor(false);
+                                            adjustListItemCursor(false);
+                                        }
+                                    } else {
+                                        mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                                        mTempTabPos = 0;
+                                        setupUpGradeCategory();
+                                        adjustListCategoryCursor(false);
+                                        adjustListItemCursor(false);
+                                    }
+                                    break;
+                                }
+                                case 9:
+                                {
+                                    if (mpTabCtrl != nullptr) {
+                                        s32 t7 = mpTabCtrl->getCurrentPos();
+                                        if (static_cast<unsigned int>(t7) > 1) {
+                                            mTempTabPos = static_cast<u32>(t7);
+                                            setFlowId(20u);
+                                            setupUpGradeCategory();
+                                            adjustListCategoryCursor(false);
+                                            adjustListItemCursor(false);
+                                        } else {
+                                            mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(t7), true, true);
+                                            mTempTabPos = static_cast<u32>(t7);
+                                            setFlowId(20u);
+                                            setupUpGradeCategory();
+                                            adjustListCategoryCursor(false);
+                                            adjustListItemCursor(false);
+                                        }
+                                    } else {
+                                        mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                                        mTempTabPos = 0;
+                                        setFlowId(20u);
+                                        setupUpGradeCategory();
+                                        adjustListCategoryCursor(false);
+                                        adjustListItemCursor(false);
+                                    }
+                                    break;
+                                }
+                                default:
+                                {
+                                    adjustListCategoryCursor(false);
+                                    adjustListItemCursor(false);
+                                    break;
+                                }
+                            }
+                        } else {
+                            if (mFlowNow == 6) {
+                                if (mpTabCtrl != nullptr) {
+                                    if (static_cast<unsigned int>(mpTabCtrl->getCurrentPos()) <= 1) {
+                                        mPawnSel.mTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(mpTabCtrl->getCurrentPos()), true, true);
+                                    }
+                                } else {
+                                    mPawnSel.mTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                                }
+                                clearPawnSelectList();
+                                setupItemDetail(true, true, static_cast<cItemParam*>(nullptr), static_cast<rItemList::rItemParam*>(nullptr));
+                            }
+                            adjustListCategoryCursor(false);
+                            adjustListItemCursor(false);
+                        }
+                    }
+                } else {
+                    if (mFlowNow != 31) {
+                        if (mFlowNow != 32) {
+                            adjustListCategoryCursor(false);
+                            adjustListItemCursor(false);
+                        } else {
+                            if (mpTabCtrl != nullptr) {
+                                s32 t2 = mpTabCtrl->getCurrentPos();
+                                if (static_cast<unsigned int>(t2) <= 1) {
+                                    mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(t2), true, true);
+                                }
+                                mTempTabPos = static_cast<u32>(t2);
+                                setFlowId(31u);
+                                setupUpGradeCategory();
+                                adjustListCategoryCursor(false);
+                                adjustListItemCursor(false);
+                            } else {
+                                mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                                mTempTabPos = 0;
+                                setFlowId(31u);
+                                setupUpGradeCategory();
+                                adjustListCategoryCursor(false);
+                                adjustListItemCursor(false);
+                            }
+                        }
+                    } else {
+                        if (mpTabCtrl != nullptr) {
+                            s32 t1 = mpTabCtrl->getCurrentPos();
+                            if (static_cast<unsigned int>(t1) <= 1) {
+                                mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(t1), true, true);
+                            }
+                            mTempTabPos = static_cast<u32>(t1);
+                            setupUpGradeCategory();
+                            adjustListCategoryCursor(false);
+                            adjustListItemCursor(false);
+                        } else {
+                            mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                            mTempTabPos = 0;
+                            setupUpGradeCategory();
+                            adjustListCategoryCursor(false);
+                            adjustListItemCursor(false);
+                        }
+                    }
+                }
+            } else {
+                mpCategoryCtrl->setCurrentPos(0, false);
+                if (static_cast<int>(mFlowNow) <= 30) {
+                    if (static_cast<int>(mFlowNow) <= 5) {
+                        if (mFlowNow != 1) {
+                            if (mFlowNow != 2) {
+                                adjustListCategoryCursor(false);
+                                adjustListItemCursor(false);
+                            } else {
+                                if (mpTabCtrl != nullptr) {
+                                    s32 t3 = mpTabCtrl->getCurrentPos();
+                                    if (static_cast<unsigned int>(t3) <= 4) {
+                                        mMakeItem.mMakeTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(t3), true, true);
+                                    }
+                                    mTempTabPos = static_cast<u32>(t3);
+                                    setFlowId(1u);
+                                    setupRequestRecipeCategory();
+                                    setupMakeCategory();
+                                    adjustListCategoryCursor(false);
+                                    adjustListItemCursor(false);
+                                } else {
+                                    mMakeItem.mMakeTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                                    mTempTabPos = 0;
+                                    setFlowId(1u);
+                                    setupRequestRecipeCategory();
+                                    setupMakeCategory();
+                                    adjustListCategoryCursor(false);
+                                    adjustListItemCursor(false);
+                                }
+                            }
+                        } else {
+                            if (mpTabCtrl != nullptr) {
+                                s32 t0 = mpTabCtrl->getCurrentPos();
+                                if (static_cast<unsigned int>(t0) <= 4) {
+                                    mMakeItem.mMakeTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(t0), true, true);
+                                }
+                                mTempTabPos = static_cast<u32>(t0);
+                                setupRequestRecipeCategory();
+                                setupMakeCategory();
+                                adjustListCategoryCursor(false);
+                                adjustListItemCursor(false);
+                            } else {
+                                mMakeItem.mMakeTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                                mTempTabPos = 0;
+                                setupRequestRecipeCategory();
+                                setupMakeCategory();
+                                adjustListCategoryCursor(false);
+                                adjustListItemCursor(false);
+                            }
+                        }
+                    } else {
+                        if (static_cast<int>(mFlowNow) > 11) {
+                            switch (mFlowNow - 12u) {
+                                case 0:
+                                {
+                                    if (mpTabCtrl != nullptr) {
+                                        s32 t4 = mpTabCtrl->getCurrentPos();
+                                        if (static_cast<unsigned int>(t4) > 1) {
+                                            mTempTabPos = static_cast<u32>(t4);
+                                            setupRequestRecipeCategory();
+                                            setupUpGradeCategory();
+                                            adjustListCategoryCursor(false);
+                                            adjustListItemCursor(false);
+                                        } else {
+                                            mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(t4), true, true);
+                                            mTempTabPos = static_cast<u32>(t4);
+                                            setupRequestRecipeCategory();
+                                            setupUpGradeCategory();
+                                            adjustListCategoryCursor(false);
+                                            adjustListItemCursor(false);
+                                        }
+                                    } else {
+                                        mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                                        mTempTabPos = 0;
+                                        setupRequestRecipeCategory();
+                                        setupUpGradeCategory();
+                                        adjustListCategoryCursor(false);
+                                        adjustListItemCursor(false);
+                                    }
+                                    break;
+                                }
+                                case 1:
+                                {
+                                    if (mpTabCtrl != nullptr) {
+                                        s32 t5 = mpTabCtrl->getCurrentPos();
+                                        if (static_cast<unsigned int>(t5) > 1) {
+                                            mTempTabPos = static_cast<u32>(t5);
+                                            setFlowId(12u);
+                                            setupRequestRecipeCategory();
+                                            setupUpGradeCategory();
+                                            adjustListCategoryCursor(false);
+                                            adjustListItemCursor(false);
+                                        } else {
+                                            mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(t5), true, true);
+                                            mTempTabPos = static_cast<u32>(t5);
+                                            setFlowId(12u);
+                                            setupRequestRecipeCategory();
+                                            setupUpGradeCategory();
+                                            adjustListCategoryCursor(false);
+                                            adjustListItemCursor(false);
+                                        }
+                                    } else {
+                                        mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                                        mTempTabPos = 0;
+                                        setFlowId(12u);
+                                        setupRequestRecipeCategory();
+                                        setupUpGradeCategory();
+                                        adjustListCategoryCursor(false);
+                                        adjustListItemCursor(false);
+                                    }
+                                    break;
+                                }
+                                case 4:
+                                {
+                                    if (mpTabCtrl != nullptr) {
+                                        if (static_cast<unsigned int>(mpTabCtrl->getCurrentPos()) > 1) {
+                                            clearPawnSelectList();
+                                            adjustListCategoryCursor(false);
+                                            adjustListItemCursor(false);
+                                        } else {
+                                            mPawnSel.mTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(mpTabCtrl->getCurrentPos()), true, true);
+                                            clearPawnSelectList();
+                                            adjustListCategoryCursor(false);
+                                            adjustListItemCursor(false);
+                                        }
+                                    } else {
+                                        mPawnSel.mTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                                        clearPawnSelectList();
+                                        adjustListCategoryCursor(false);
+                                        adjustListItemCursor(false);
+                                    }
+                                    break;
+                                }
+                                case 8:
+                                {
+                                    if (mpTabCtrl != nullptr) {
+                                        s32 t6 = mpTabCtrl->getCurrentPos();
+                                        if (static_cast<unsigned int>(t6) > 1) {
+                                            mTempTabPos = static_cast<u32>(t6);
+                                            setupUpGradeCategory();
+                                            adjustListCategoryCursor(false);
+                                            adjustListItemCursor(false);
+                                        } else {
+                                            mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(t6), true, true);
+                                            mTempTabPos = static_cast<u32>(t6);
+                                            setupUpGradeCategory();
+                                            adjustListCategoryCursor(false);
+                                            adjustListItemCursor(false);
+                                        }
+                                    } else {
+                                        mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                                        mTempTabPos = 0;
+                                        setupUpGradeCategory();
+                                        adjustListCategoryCursor(false);
+                                        adjustListItemCursor(false);
+                                    }
+                                    break;
+                                }
+                                case 9:
+                                {
+                                    if (mpTabCtrl != nullptr) {
+                                        s32 t7 = mpTabCtrl->getCurrentPos();
+                                        if (static_cast<unsigned int>(t7) > 1) {
+                                            mTempTabPos = static_cast<u32>(t7);
+                                            setFlowId(20u);
+                                            setupUpGradeCategory();
+                                            adjustListCategoryCursor(false);
+                                            adjustListItemCursor(false);
+                                        } else {
+                                            mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(t7), true, true);
+                                            mTempTabPos = static_cast<u32>(t7);
+                                            setFlowId(20u);
+                                            setupUpGradeCategory();
+                                            adjustListCategoryCursor(false);
+                                            adjustListItemCursor(false);
+                                        }
+                                    } else {
+                                        mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                                        mTempTabPos = 0;
+                                        setFlowId(20u);
+                                        setupUpGradeCategory();
+                                        adjustListCategoryCursor(false);
+                                        adjustListItemCursor(false);
+                                    }
+                                    break;
+                                }
+                                default:
+                                {
+                                    adjustListCategoryCursor(false);
+                                    adjustListItemCursor(false);
+                                    break;
+                                }
+                            }
+                        } else {
+                            if (mFlowNow == 6) {
+                                if (mpTabCtrl != nullptr) {
+                                    if (static_cast<unsigned int>(mpTabCtrl->getCurrentPos()) <= 1) {
+                                        mPawnSel.mTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(mpTabCtrl->getCurrentPos()), true, true);
+                                    }
+                                } else {
+                                    mPawnSel.mTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                                }
+                                clearPawnSelectList();
+                                setupItemDetail(true, true, static_cast<cItemParam*>(nullptr), static_cast<rItemList::rItemParam*>(nullptr));
+                            }
+                            adjustListCategoryCursor(false);
+                            adjustListItemCursor(false);
+                        }
+                    }
+                } else {
+                    if (mFlowNow != 31) {
+                        if (mFlowNow != 32) {
+                            adjustListCategoryCursor(false);
+                            adjustListItemCursor(false);
+                        } else {
+                            if (mpTabCtrl != nullptr) {
+                                s32 t2 = mpTabCtrl->getCurrentPos();
+                                if (static_cast<unsigned int>(t2) <= 1) {
+                                    mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(t2), true, true);
+                                }
+                                mTempTabPos = static_cast<u32>(t2);
+                                setFlowId(31u);
+                                setupUpGradeCategory();
+                                adjustListCategoryCursor(false);
+                                adjustListItemCursor(false);
+                            } else {
+                                mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                                mTempTabPos = 0;
+                                setFlowId(31u);
+                                setupUpGradeCategory();
+                                adjustListCategoryCursor(false);
+                                adjustListItemCursor(false);
+                            }
+                        }
+                    } else {
+                        if (mpTabCtrl != nullptr) {
+                            s32 t1 = mpTabCtrl->getCurrentPos();
+                            if (static_cast<unsigned int>(t1) <= 1) {
+                                mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(t1), true, true);
+                            }
+                            mTempTabPos = static_cast<u32>(t1);
+                            setupUpGradeCategory();
+                            adjustListCategoryCursor(false);
+                            adjustListItemCursor(false);
+                        } else {
+                            mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                            mTempTabPos = 0;
+                            setupUpGradeCategory();
+                            adjustListCategoryCursor(false);
+                            adjustListItemCursor(false);
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
 __attribute__((weak)) u32 uGUICraft::evCtrlDecide(cControl::Message* msg) {
@@ -2277,16 +4445,15 @@ __attribute__((weak)) u32 uGUICraft::evCtrlDecide(cControl::Message* msg) {
 }
 
 u32 uGUICraft::evCtrlCancel(cControl::Message* msg) {
-    // Approximate from the ELF
     if (msg != nullptr) {
         msg->changeSE = 0;
         if (mFlowNow <= 46u) {
-            if (((0x401B8170741Eul >> static_cast<unsigned long>(mFlowNow & 63u)) & 1ul) != 0) {
+            if (((0x401B8170741Eul >> (mFlowNow & 63u)) & 1ul) != 0) {
                 msg->changeSE = 5;
                 setInputEvent(67u);
                 return 1;
             } else {
-                if (((0x220400818061ul >> static_cast<unsigned long>(mFlowNow & 63u)) & 1ul) != 0) {
+                if (((0x220400818061ul >> (mFlowNow & 63u)) & 1ul) != 0) {
                     setInputEvent(67u);
                     return 1;
                 } else {
@@ -2298,7 +4465,7 @@ u32 uGUICraft::evCtrlCancel(cControl::Message* msg) {
         }
     } else {
         if (mFlowNow <= 46u) {
-            if ((((0x401B8170741Eul >> static_cast<unsigned long>(mFlowNow & 63u)) & 1ul) == 0) && (((0x220400818061ul >> static_cast<unsigned long>(mFlowNow & 63u)) & 1ul) == 0)) {
+            if ((((0x401B8170741Eul >> (mFlowNow & 63u)) & 1ul) == 0) && (((0x220400818061ul >> (mFlowNow & 63u)) & 1ul) == 0)) {
                 return 0;
             }
             setInputEvent(67u);
@@ -2310,16 +4477,15 @@ u32 uGUICraft::evCtrlCancel(cControl::Message* msg) {
 }
 
 u32 uGUICraft::evCtrlClose(cControl::Message* msg) {
-    // Approximate from the ELF
     if (msg != nullptr) {
         msg->changeSE = 0;
         if (mFlowNow <= 46u) {
-            if (((0x401B8170741Eul >> static_cast<unsigned long>(mFlowNow & 63u)) & 1ul) != 0) {
+            if (((0x401B8170741Eul >> (mFlowNow & 63u)) & 1ul) != 0) {
                 msg->changeSE = 5;
                 setInputEvent(68u);
                 return 1;
             } else {
-                if (((0x200400818060ul >> static_cast<unsigned long>(mFlowNow & 63u)) & 1ul) != 0) {
+                if (((0x200400818060ul >> (mFlowNow & 63u)) & 1ul) != 0) {
                     setInputEvent(68u);
                     return 1;
                 } else {
@@ -2331,7 +4497,7 @@ u32 uGUICraft::evCtrlClose(cControl::Message* msg) {
         }
     } else {
         if (mFlowNow <= 46u) {
-            if ((((0x401B8170741Eul >> static_cast<unsigned long>(mFlowNow & 63u)) & 1ul) == 0) && (((0x200400818060ul >> static_cast<unsigned long>(mFlowNow & 63u)) & 1ul) == 0)) {
+            if ((((0x401B8170741Eul >> (mFlowNow & 63u)) & 1ul) == 0) && (((0x200400818060ul >> (mFlowNow & 63u)) & 1ul) == 0)) {
                 return 0;
             }
             setInputEvent(68u);
@@ -2343,17 +4509,16 @@ u32 uGUICraft::evCtrlClose(cControl::Message* msg) {
 }
 
 u32 uGUICraft::evCtrlCheck(cControl::Message* msg) {
-    // Approximate from the ELF
     if (msg != nullptr) {
         msg->changeSE = 0;
         u32 t0 = mFlowNow;
         if (t0 <= 36u) {
-            if (((0x1980303006ul >> static_cast<unsigned long>(t0 & 63u)) & 1ul) != 0) {
+            if (((0x1980303006ul >> (t0 & 63u)) & 1ul) != 0) {
                 msg->changeSE = 4;
                 setInputEvent(70u);
                 return 1;
             } else {
-                if (((0x200404008ul >> static_cast<unsigned long>(t0 & 63u)) & 1ul) != 0) {
+                if (((0x200404008ul >> (t0 & 63u)) & 1ul) != 0) {
                     u32 t2 = mOrder.mSelect;
                     const u32 list_index = mOrder.mListIndex[t2];
                     if (static_cast<int>(t0) <= 13) {
@@ -2408,11 +4573,11 @@ u32 uGUICraft::evCtrlCheck(cControl::Message* msg) {
     } else {
         u32 t0 = mFlowNow;
         if (t0 <= 36u) {
-            if (((0x1980303006ul >> static_cast<unsigned long>(t0 & 63u)) & 1ul) != 0) {
+            if (((0x1980303006ul >> (t0 & 63u)) & 1ul) != 0) {
                 setInputEvent(70u);
                 return 1;
             } else {
-                if (((0x200404008ul >> static_cast<unsigned long>(t0 & 63u)) & 1ul) != 0) {
+                if (((0x200404008ul >> (t0 & 63u)) & 1ul) != 0) {
                     u32 t2 = mOrder.mSelect;
                     const u32 list_index = mOrder.mListIndex[t2];
                     if (static_cast<int>(t0) <= 13) {
@@ -2464,7 +4629,6 @@ u32 uGUICraft::evCtrlCheck(cControl::Message* msg) {
 }
 
 u32 uGUICraft::evCtrlStart(cControl::Message* msg) {
-    // Approximate from the ELF
     if (mFlowNow != 2) {
         if (mFlowNow == 13) {
             if (sGame::getInstance()->isChargeEffect(nGpCourse::GP_COURSE_EFFECT_CRAFT_BAGGAGE_EXTEND)) {
@@ -2525,11 +4689,10 @@ u32 uGUICraft::evCtrlStart(cControl::Message* msg) {
 }
 
 u32 uGUICraft::evCtrlAdjustCursor(cControl::Message* msg) {
-    // Approximate from the ELF
     if (msg != nullptr) {
         if (msg->pSender != nullptr) {
             if (mFlowNow <= 33u) {
-                if (((0x200404008ul >> static_cast<unsigned long>(mFlowNow & 63u)) & 1ul) == 0) {
+                if (((0x200404008ul >> (mFlowNow & 63u)) & 1ul) == 0) {
                     if (msg->pSender->getCurrentPos() == msg->pSender->mOldPos) {
                         msg->changeSE = 0;
                     } else {
@@ -2577,7 +4740,6 @@ u32 uGUICraft::evCtrlAdjustTab(cControl::Message* msg) {
 }
 
 u32 uGUICraft::evCtrlLeft(cControl::Message* msg) {
-    // Approximate from the ELF
     if (mFlowNow == 46) {
         if (mpListCtrl != nullptr) {
             if (static_cast<unsigned int>(mpListCtrl->getCurrentPos()) <= 4) {
@@ -2670,32 +4832,57 @@ u32 uGUICraft::getTopMenuPos() {
     return 0;
 }
 
-__attribute__((weak)) u32 uGUICraft::getListPos() {
-    DDON_STUB("uGUICraft::getListPos")
-    return {};
+u32 uGUICraft::getListPos() {
+    switch (mFlowNow) {
+    case FLOW_MAKE_CATEGORY:
+    case FLOW_MAKE_ITEM:
+    case FLOW_UPGRADE_CATEGORY:
+    case FLOW_UPGRADE_ITEM:
+    case FLOW_CREST_CATEGORY:
+    case FLOW_CREST_ITEM:
+    case FLOW_COLOR_CATEGORY:
+    case FLOW_COLOR_ITEM:
+    case FLOW_COLOR_ADD_CATEGORY:
+    case FLOW_COLOR_ADD_ITEM:
+        return mMakeItem.mListCtrl.getCtrl() != nullptr ? mMakeItem.mListCtrl.getCtrl()->getCurrentPos() : 0;
+    case FLOW_MAKE_ADD:
+    case FLOW_CREST_ADD:
+        return mAddItem.mListCtrl.getCtrl() != nullptr ? mAddItem.mListCtrl.getCtrl()->getCurrentPos() : 0;
+    default:
+        break;
+    }
+    return mpListCtrl != nullptr ? mpListCtrl->getCurrentPos() : 0;
 }
 
-__attribute__((weak)) u32 uGUICraft::getMenuNo() {
-    DDON_STUB("uGUICraft::getMenuNo")
-    return {};
+u32 uGUICraft::getMenuNo() {
+    const u32 select = mpListCtrl != nullptr ? mpListCtrl->getCurrentPos() : 0;
+    if (select == mOrder.mButtonIndex) {
+        return mOrder.mDecideMenuNo;
+    }
+    if (select < 9) {
+        const u32 index = mOrder.mListIndex[select];
+        if (index < 6) {
+            return mOrder.mList[index].mMenuNo;
+        }
+    }
+    return 0;
 }
 
-__attribute__((weak)) s32 uGUICraft::getSMenuCursorY() {
-    DDON_STUB("uGUICraft::getSMenuCursorY")
-    return {};
+s32 uGUICraft::getSMenuCursorY() {
+    return getListPos();
 }
 
-inline uGUICraft::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUICraft::MyDTI uGUICraft::DTI("uGUICraft", &::uGUIBase::DTI, 0x10220ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uGUICraft::MyDTI::newInstance() const {
+MtObject* uGUICraft::MyDTI::newInstance() const {
     return new (16u) uGUICraft;
 }
 
-uGUICraft::stOrder::stOrder() {
-    DDON_STUB("uGUICraft::stOrder::stOrder")
-    /* stub */
+uGUICraft::stOrder::stOrder() : mpInstAnimColor00(nullptr), mpInstAnimColor01(nullptr), mpInstAnimLine(nullptr), mpObjMsgTitle(nullptr), mpObjMsgTitleSub(nullptr), mpObjMsgHeader00(nullptr), mpObjMsgHeader01(nullptr), mpObjMsgHeader02(nullptr), mpObjMsgPt(nullptr), mpObjMsgPtVal(nullptr), mpObjTexGauge(nullptr), mpObjTexGaugeUp(nullptr), mpObjTexColor00(nullptr), mpObjTexColor01(nullptr), mListNum(0u), mCreateNumIndex(0u), mAnalyzeIndex(0u), mButtonIndex(0u), mSelect(0u), mDecideMenuNo(0u), mSelectSlotNo(-1), mIsAnalyzed(false), mIsEnoughCraftCount(false) {
+    for (u32 i = 0; i < 4; i++) {
+        mpInstAnimGradeIcon[i] = nullptr;
+    }
+    for (u32 i = 0; i < 9; i++) {
+        mListIndex[i] = 6u;
+    }
 }
 
 uGUICraft::stMakeItem::stMakeItem() {
@@ -2707,35 +4894,21 @@ const MtDTI& uGUICraft::cListItem::getDTI() const {
     return uGUICraft::cListItem::DTI;
 }
 
-inline uGUICraft::cListItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUICraft::cListItem::MyDTI uGUICraft::cListItem::DTI("uGUICraft::cListItem", &::uGUIBase::cScrollListItemBase::DTI, 656ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uGUICraft::cListItem::MyDTI::newInstance() const {
-    DDON_STUB("uGUICraft::cListItem::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUICraft::cListItem::MyDTI::newInstance() const {
+    return new (16u) cListItem;
 }
 
 const MtDTI& uGUICraft::cAddListItem::getDTI() const {
     return uGUICraft::cAddListItem::DTI;
 }
 
-inline uGUICraft::cAddListItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUICraft::cAddListItem::MyDTI uGUICraft::cAddListItem::DTI("uGUICraft::cAddListItem", &::uGUIBase::cScrollListItemBase::DTI, 576ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uGUICraft::cAddListItem::MyDTI::newInstance() const {
-    DDON_STUB("uGUICraft::cAddListItem::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUICraft::cAddListItem::MyDTI::newInstance() const {
+    return new (16u) uGUICraft::cAddListItem;
 }
 
 const MtDTI& uGUICraft::cListInfo::getDTI() const {
     return uGUICraft::cListInfo::DTI;
 }
-
-inline uGUICraft::cListInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUICraft::cListInfo::MyDTI uGUICraft::cListInfo::DTI("uGUICraft::cListInfo", &::uGUIBase::cScrollListInfoBase::DTI, 64ul, 0u, 0u);
 
 MtObject* uGUICraft::cListInfo::MyDTI::newInstance() const {
     return new (16u) uGUICraft::cListInfo;
@@ -2745,25 +4918,41 @@ const MtDTI& uGUICraft::cCreateRecipeSort::getDTI() const {
     return uGUICraft::cCreateRecipeSort::DTI;
 }
 
-inline uGUICraft::cCreateRecipeSort::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUICraft::cCreateRecipeSort::MyDTI uGUICraft::cCreateRecipeSort::DTI("uGUICraft::cCreateRecipeSort", &::cUIObject::DTI, 40ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uGUICraft::cCreateRecipeSort::MyDTI::newInstance() const {
-    DDON_STUB("uGUICraft::cCreateRecipeSort::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUICraft::cCreateRecipeSort::MyDTI::newInstance() const {
+    return new (16u) cCreateRecipeSort(0u, 0u, 0u, 0u);
 }
 
 const MtDTI& uGUICraft::cAddListInfo::getDTI() const {
     return uGUICraft::cAddListInfo::DTI;
 }
 
+MtObject* uGUICraft::cAddListInfo::MyDTI::newInstance() const {
+    return new (16u) uGUICraft::cAddListInfo;
+}
+
+inline uGUICraft::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUICraft::MyDTI uGUICraft::DTI("uGUICraft", &::uGUIBase::DTI, 0x10220ul, 0u, 0u);
+
+inline uGUICraft::cListItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUICraft::cListItem::MyDTI uGUICraft::cListItem::DTI("uGUICraft::cListItem", &::uGUIBase::cScrollListItemBase::DTI, 656ul, 0u, 0u);
+
+inline uGUICraft::cListInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUICraft::cListInfo::MyDTI uGUICraft::cListInfo::DTI("uGUICraft::cListInfo", &::uGUIBase::cScrollListInfoBase::DTI, 64ul, 0u, 0u);
+
+inline uGUICraft::cCreateRecipeSort::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUICraft::cCreateRecipeSort::MyDTI uGUICraft::cCreateRecipeSort::DTI("uGUICraft::cCreateRecipeSort", &::cUIObject::DTI, 40ul, 0u, 0u);
+
+inline uGUICraft::cAddListItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUICraft::cAddListItem::MyDTI uGUICraft::cAddListItem::DTI("uGUICraft::cAddListItem", &::uGUIBase::cScrollListItemBase::DTI, 576ul, 0u, 0u);
+
 inline uGUICraft::cAddListInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uGUICraft::cAddListInfo::MyDTI uGUICraft::cAddListInfo::DTI("uGUICraft::cAddListInfo", &::uGUIBase::cScrollListInfoBase::DTI, 64ul, 0u, 0u);
 
-MtObject* uGUICraft::cAddListInfo::MyDTI::newInstance() const {
-    // Approximate from the ELF
-    return new (16u) uGUICraft::cAddListInfo;
-}
+template MtTypedArray<uGUICraft::cCreateRecipeSort>::~MtTypedArray();
 

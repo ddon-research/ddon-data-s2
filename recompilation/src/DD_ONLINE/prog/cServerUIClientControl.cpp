@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "cServerUIClientControl.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -10,6 +11,9 @@
 #include "Protocol/UserSession/S2C.h"
 #include "cNetGameServer.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/sGUI.h"
 #include "sGUIExt.h"
 #include "../../XFramework/sNetwork.h"
@@ -32,14 +36,18 @@ void* cServerUIClientControl::operator new(size_t sz, u32 align) {
     return cServerUIClientControl::getAllocator()->memAlloc(sz, align, cServerUIClientControl::DTI.getID());
 }
 
-cServerUIClientControl::cServerUIClientControl() {
-    DDON_STUB("cServerUIClientControl::cServerUIClientControl")
-    /* stub */
+cServerUIClientControl::cServerUIClientControl() : mState(STATE_NONE), mRequestId(0u), mpCurrentUI(nullptr), mpParentUI(nullptr) {
+    mServerUIList.reserve(SERVER_UI_DISP_NUM);
 }
 
 cServerUIClientControl::~cServerUIClientControl() {
-    DDON_STUB("cServerUIClientControl::~cServerUIClientControl")
-    /* stub */
+    for (u8 i = 0; i < mServerUIList.length(); i++) {
+        if (mpParentUI == mServerUIList[i]) {
+            static_cast<sGUIExt*>(sGUI::getInstance())->killSingletonMenu();
+            mpParentUI = nullptr;
+        }
+    }
+    mServerUIList.clear(true);
 }
 
 __attribute__((weak)) void cServerUIClientControl::move() {
@@ -55,7 +63,6 @@ void cServerUIClientControl::openServerUI(u32 UIId) {
 }
 
 void cServerUIClientControl::catchServerUINtc(nUserSession::CPacket_S2C_OPEN_UI_NTC* packet) {
-    // Approximate from the ELF
     if (mServerUIList.mLength <= 4u) {
         switch (static_cast<unsigned int>(packet->m_usType - 1)) {
             case 0:
@@ -422,23 +429,24 @@ void cServerUIClientControl::closeServerUI(uGUIServerUIBase* pUI) {
     pUI->end();
 }
 
-__attribute__((weak)) void cServerUIClientControl::closeServerUIAll() {
-    DDON_STUB("cServerUIClientControl::closeServerUIAll")
-    /* stub */
+void cServerUIClientControl::closeServerUIAll() {
+    for (u8 i = 0; i < mServerUIList.length(); i++) {
+        mServerUIList[i]->end();
+    }
 }
 
-__attribute__((weak)) void cServerUIClientControl::closeServerUIChild() {
-    DDON_STUB("cServerUIClientControl::closeServerUIChild")
-    /* stub */
+void cServerUIClientControl::closeServerUIChild() {
+    for (u8 i = 1; i < mServerUIList.length(); i++) {
+        mServerUIList[i]->end();
+    }
 }
 
 inline cServerUIClientControl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cServerUIClientControl::MyDTI cServerUIClientControl::DTI("cServerUIClientControl", &::MtObject::DTI, 64ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cServerUIClientControl::MyDTI::newInstance() const {
-    DDON_STUB("cServerUIClientControl::MyDTI::newInstance")
-    return nullptr;
+MtObject* cServerUIClientControl::MyDTI::newInstance() const {
+    return new (16u) cServerUIClientControl;
 }
 
 template MtTypedArray<uGUIServerUIBase>::~MtTypedArray();

@@ -328,6 +328,50 @@ inline void* CDataPlayPointData::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::CDataPlayPointData::DTI)->memAlloc(sz, align, ::CDataPlayPointData::DTI.::MtDTI::getID());
 }
 
+template <> int nPacket::Write<CDataJobPlayPoint>(CPacket& packet, const MtTypedArray<CDataJobPlayPoint>& mtar);
+
+template <> inline int nPacket::Write<CDataPlayPointData>(CPacket& packet, const CDataPlayPointData& d) {
+    if (::nPacket::Write(packet, d.m_ucExpMode) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unPlayPoint) == 0) {
+        return 0;
+    }
+    packet.Update();
+    return 1;
+}
+
+template <> inline int nPacket::Read<CDataPlayPointData>(CPacket& packet, CDataPlayPointData& d) {
+    if (::nPacket::Read(packet, d.m_ucExpMode) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unPlayPoint) == 0) {
+        return 0;
+    }
+    return 1;
+}
+
+template <> inline int nPacket::Write<CDataJobPlayPoint>(CPacket& packet, const CDataJobPlayPoint& d) {
+    if (::nPacket::Write(packet, d.m_ucJob) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_Data) == 0) {
+        return 0;
+    }
+    packet.Update();
+    return 1;
+}
+
+template <> inline int nPacket::Read<CDataJobPlayPoint>(CPacket& packet, CDataJobPlayPoint& d) {
+    if (::nPacket::Read(packet, d.m_ucJob) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_Data) == 0) {
+        return 0;
+    }
+    return 1;
+}
+
 template <> inline int nPacket::Write<CDataJobExpMode>(CPacket& packet, const CDataJobExpMode& d) {
     if (::nPacket::Write(packet, d.m_ucJob) != 0) {
         if (::nPacket::Write(packet, d.m_ucExpMode) != 0) {
@@ -351,6 +395,197 @@ template <> inline int nPacket::Read<CDataJobValueShopItem>(CPacket& packet, CDa
         }
     }
     return 0;
+}
+
+template <>
+inline int nPacket::Write<CDataCharacterInfo>(CPacket& packet, const CDataCharacterInfo& d) {
+    if (::nPacket::Write(packet, d.m_unCharacterId) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unUserId) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unVersion) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_wstrFirstName) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_wstrLastName) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_EditInfo) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_StatusInfo) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucJob) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_CharacterJobDataList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_PlayPointList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_CharacterEquipDataList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_CharacterEquipViewDataList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_CharacterEquipJobItemList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucJewelrySlotNum) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_CharacterItemSlotInfoList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_WalletPointList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucMyPawnSlotNum) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucRentalPawnSlotNum) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_OrbStatusList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_MsgSetList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ShortCutList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_CommunicationShortCutList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_MatchingProfile) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ArisenProfile) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_bHideEquipHead) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_bHideEquipLantern) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_bHideEquipHeadPawn) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_bHideEquipLanternPawn) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucArisenProfileShareRange) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucOnlineStatus) == 0) {
+        return 0;
+    }
+    packet.Update();
+    return 1;
+}
+
+template <>
+inline int nPacket::Read<CDataCharacterInfo>(CPacket& packet, CDataCharacterInfo& d) {
+    if (::nPacket::Read(packet, d.m_unCharacterId) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unUserId) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unVersion) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_wstrFirstName) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_wstrLastName) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_EditInfo) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_StatusInfo) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucJob) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_CharacterJobDataList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_PlayPointList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_CharacterEquipDataList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_CharacterEquipViewDataList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_CharacterEquipJobItemList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucJewelrySlotNum) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_CharacterItemSlotInfoList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_WalletPointList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucMyPawnSlotNum) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucRentalPawnSlotNum) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_OrbStatusList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_MsgSetList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ShortCutList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_CommunicationShortCutList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_MatchingProfile) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ArisenProfile) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_bHideEquipHead) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_bHideEquipLantern) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_bHideEquipHeadPawn) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_bHideEquipLanternPawn) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucArisenProfileShareRange) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucOnlineStatus) == 0) {
+        return 0;
+    }
+    return 1;
 }
 
 template <> inline int nPacket::Write<CDataJobExpMode>(CPacket& packet, const MtTypedArray<CDataJobExpMode>& mtar) {

@@ -4,6 +4,7 @@
 #include <cstddef>
 
 // Forward declarations
+class cEffectClothPolygon;
 class cWind;
 
 // Declarations
@@ -15,6 +16,7 @@ using f32 = float;
 
 class MtLogisticMap
 {
+    friend class cEffectClothPolygon;
     friend class cWind;
 public:
     MtLogisticMap();
@@ -45,4 +47,33 @@ private:
 };
 
 inline MtLogisticMapCycle::MtLogisticMapCycle() {
+}
+
+inline MtLogisticMap::MtLogisticMap() : mAmpValue(0.01f), mAmpRate(3.96f) {
+}
+
+inline f32 MtLogisticMap::getAmpValue() const {
+    return mAmpValue;
+}
+
+inline void MtLogisticMap::setAmpRate(f32 AmpRate) {
+    mAmpRate = AmpRate;
+}
+
+inline void MtLogisticMap::setAmpValue(f32 AmpValue) {
+    // unproven
+    mAmpValue = AmpValue;
+}
+
+inline f32 MtLogisticMap::updateAmpValue() {
+    mAmpValue = mAmpRate * mAmpValue * (1.0f - mAmpValue);
+    return mAmpValue;
+}
+
+inline void MtLogisticMapCycle::setCycle(f32 Cycle) {
+    mCycle = Cycle;
+}
+
+inline void MtLogisticMapCycle::setCycleAdd(f32 CycleAdd) {
+    mCycleAdd = CycleAdd;
 }

@@ -185,6 +185,22 @@ inline void cNetStorage::setComId(u32 comId) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void cNetStorage::resetReqCommand() {
+    for (s32 i = 0; i < 4; i++) {
+        mReqCommand[i] = -1;
+        mReqCommandState[i] = 0;
+        mReqCommandParam[i] = 0;
+    }
+}
+
+inline void cNetStorage::setErrorDialogFlag(bool flag) {
+    mErrorDialogFlag = flag;
+}
+
+inline void cNetStorage::setStorageType(u32 type) {
+    mStorageType = type;
+}
+
 inline MtAllocator* cNetStorage::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cNetStorage::DTI);
 }

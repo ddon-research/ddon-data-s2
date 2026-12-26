@@ -20,12 +20,37 @@ class cActList;
 class cActNetParam;
 class cActParam;
 class cAction;
+class cEmActBase;
+class cEmActCaughtEscape;
+class cEmActChanceDown;
+class cEmActDown;
+class cEmActMotPlay;
+class cEmActReturnTerritoryWarp;
+class cEmActShrink;
 class cHitInfoAfter;
+class cHmActCaughtEscape;
+class cHumanActBaphometEXMWarp;
+class cHumanActDown;
+class cHumanActEnemyClimbEnd;
+class cHumanActErosionRescue;
+class cHumanActNpcTurn;
+class cHumanActSetMotion;
 class cHumanActSetNpcMotMyRoom;
 class cHumanActSetNpcMotion;
+class cHumanActStone;
+class cHumanActWallClimbBase;
+class cHumanActWallClimbBegin;
+class cHumanActWallClimbBeginTop;
+class cJob01Custom13;
+class cJob01Custom13CancelAttack;
+class cJob09Custom06;
+class cJob09Custom08;
+class cMockActPauseStop;
+class cMockActWait;
 namespace nActionManager { struct stActExParam; }
 class rActionParam;
 class uDDOModel;
+class uEm015720;
 
 // Declarations
 class cpActionManager;
@@ -41,8 +66,33 @@ using u32 = unsigned int;
 
 class cpActionManager : public cpComponent
 {
+    friend class cEmActBase;
+    friend class cEmActCaughtEscape;
+    friend class cEmActChanceDown;
+    friend class cEmActDown;
+    friend class cEmActMotPlay;
+    friend class cEmActReturnTerritoryWarp;
+    friend class cEmActShrink;
+    friend class cHmActCaughtEscape;
+    friend class cHumanActBaphometEXMWarp;
+    friend class cHumanActDown;
+    friend class cHumanActEnemyClimbEnd;
+    friend class cHumanActErosionRescue;
+    friend class cHumanActNpcTurn;
+    friend class cHumanActSetMotion;
     friend class cHumanActSetNpcMotMyRoom;
     friend class cHumanActSetNpcMotion;
+    friend class cHumanActStone;
+    friend class cHumanActWallClimbBase;
+    friend class cHumanActWallClimbBegin;
+    friend class cHumanActWallClimbBeginTop;
+    friend class cJob01Custom13;
+    friend class cJob01Custom13CancelAttack;
+    friend class cJob09Custom06;
+    friend class cJob09Custom08;
+    friend class cMockActPauseStop;
+    friend class cMockActWait;
+    friend class uEm015720;
 public:
     class MyDTI;
 public:
@@ -149,8 +199,16 @@ inline void* cpActionManager::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline u32 cpActionManager::getRequestActionNo() {
+    return this->mRequestActNo;
+}
+
 inline void cpActionManager::clearActPrio() {
     this->mPrio = static_cast<nAction::ACT_PRIO>(1);
+}
+
+inline nAction::ACT_PRIO cpActionManager::getActPrio() {
+    return this->mPrio;
 }
 
 inline const cActList* cpActionManager::getActList(u32 bank) const {
@@ -164,6 +222,11 @@ inline bool cpActionManager::isEndAction() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline void cpActionManager::setEndAction(bool end) {
+    // unproven
+    mEndAction = end;
+}
 
 inline MtAllocator* cpActionManager::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpActionManager::DTI);

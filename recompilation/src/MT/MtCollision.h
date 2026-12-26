@@ -611,31 +611,6 @@ public:
     static const u32 FINDCORE_CAPSULE_ITERATION;
 };
 
-#include "MtPrimitive3D.h"
-
-inline u32 MtCollision::getCoGIdFast(const MtTriangle& tri, const MtVector3& pos) {
-    const MtVector3 t1 = tri.p2 - tri.p0;
-    const MtVector3 t2 = tri.p1 - tri.p0;
-    const MtVector3 t3 = pos - tri.p0;
-    const f32 t4 = t1.innerProduct(t1);
-    const f32 t5 = t1.innerProduct(t2);
-    const f32 t6 = t2.innerProduct(t2);
-    const f32 t7 = t3.innerProduct(t1);
-    const f32 t8 = t3.innerProduct(t2);
-    const f32 t9 = t4 * t6 - t5 * t5;
-    const f32 t10 = t7 * t6 - t8 * t5;
-    const f32 t11 = t8 * t4 - t7 * t5;
-
-    if (t9 >= t11 + t10) {
-        return (t11 < 0.0f ? MtCollisionUtil::TRI_VORONOI_EDGE20 : MtCollisionUtil::TRI_VORONOI_INTERNAL)
-             | (t10 < 0.0f ? MtCollisionUtil::TRI_VORONOI_EDGE01 : MtCollisionUtil::TRI_VORONOI_INTERNAL);
-    }
-    if (t11 < 0.0f) {
-        return MtCollisionUtil::TRI_VORONOI_V2;
-    }
-    return t10 < 0.0f ? MtCollisionUtil::TRI_VORONOI_V1 : MtCollisionUtil::TRI_VORONOI_EDGE12;
-}
-
 inline f32 MtCollision::sqrDistance(const MtLineSegment& ls, const MtVector3& pos, f32& LS_t) {
     const MtVector3 t1 = ls.p1 - ls.p0;
     const MtVector3 t2 = pos - ls.p0;
@@ -660,3 +635,367 @@ public:
     f32 toi;  // offset: 0x24
     bool bFind;  // offset: 0x28
 };
+
+// Included after the classes: the generic bodies below need these complete.
+#include "MtCollisionPrimitive3D.h"
+
+#include <math.h>
+inline bool MtCollision::closest(const MtLineSegment& ls, const MtPlane& plane, f32* pLS_t, MtContact* pPlaneContact, bool FlgLegacyMode) {
+    f32 dist0;
+    f32 dist1;
+    return closestExpansion(plane, ls, dist0, dist1, pPlaneContact, pLS_t, FlgLegacyMode);
+}
+
+inline bool MtCollision::closest(const MtSphere& s, const MtCapsule& cap, MtContact* pSphereContact, MtContact* pCapsuleContact) {
+    return closest(cap, s, pCapsuleContact, pSphereContact);
+}
+
+inline bool MtCollision::closest(const MtSphere& sphere, const MtOBB& obb, MtContact* pSphereContact, MtContact* pOBBClosest) {
+    return closest(obb, sphere, pOBBClosest, pSphereContact);
+}
+
+inline bool MtCollision::closest(const MtCapsule& cap, const MtOBB& obb, MtContact* pCapsule0Contact, MtContact* pOBBClosest) {
+    return closest(obb, cap, pOBBClosest, pCapsule0Contact);
+}
+
+inline bool MtCollision::closest(const MtPlane& plane, const MtLineSegment& ls, MtContact* pPlaneContact, f32* pLine_t) {
+    f32 dist0;
+    f32 dist1;
+    return closestExpansion(plane, ls, dist0, dist1, pPlaneContact, pLine_t, true);
+}
+
+inline bool MtCollision::closest(const MtCylinder& cylinder, const MtVector3& pos, MtContact* pCylinderContact) {
+    // unproven
+    MtContact CylinderContact;
+    bool bHit = closest(cylinder, pos, CylinderContact);
+    if (pCylinderContact != nullptr) {
+        *pCylinderContact = CylinderContact;
+    }
+    return bHit;
+}
+
+inline f32 MtCollision::distance(const MtPlane& plane, const MtVector3& pos) {
+    return pos.innerProduct(plane.getNormalFast()) + plane.dist;
+}
+
+inline bool MtCollision::find(const MtRayY& RayY, const MtPlane& plane, f32* pRayY_t, MtContact* pRayYContact, MtContact* pPlaneContact) {
+    const MtVector3& n = plane.getNormalFast();
+    const f32 a = n.y * RayY.dir;
+    if (fabsf(a) < 1e-5f) {
+        return false;
+    }
+    const f32 dist = n.innerProduct(RayY.getFrom()) + plane.dist;
+    const f32 t = -dist / a;
+    if (t < 0.0f) {
+        return false;
+    }
+    const bool FlgFrontStart = dist >= 0.0f;
+    const MtVector3 SetNormal = FlgFrontStart ? n : -n;
+    if (pRayY_t) {
+        *pRayY_t = t;
+    }
+    if (pRayYContact || pPlaneContact) {
+        const MtVector3 hpos = RayY.getPos(t);
+        if (pRayYContact) {
+            pRayYContact->initialize(hpos, -SetNormal, 0.0f, t, true);
+        }
+        if (pPlaneContact) {
+            pPlaneContact->initialize(hpos, SetNormal, 0.0f, t, true);
+        }
+    }
+    return true;
+}
+
+__attribute__((used)) inline bool MtCollision::find(const MtLineSegment& ls, const MtPlane& plane, f32* pLS_t, MtContact* pLSContact, MtContact* pPlaneContact) {
+    // unproven
+    const f32 epsilon = 0.00001f;
+    const MtVector3 LSDir = ls.getDirNoNormalize();
+    const f32 LSLen = LSDir.length();
+    const MtVector3& n = plane.getNormalFast();
+    const f32 a = LSDir.innerProduct(n);
+    f32 t;
+    if (a > -epsilon && a < epsilon) {
+        if (pLS_t != nullptr) {
+            *pLS_t = 3.40282347e+38f;
+        }
+        return false;
+    }
+    t = -(ls.p0.innerProduct(n) + plane.dist) / a;
+    if (t < 0.0f || t > 1.0f) {
+        return false;
+    }
+    const f32 dist = ls.p0.innerProduct(n) + plane.dist;
+    const bool FlgFrontStart = dist >= 0.0f;
+    const MtVector3 SetNormal = FlgFrontStart ? n : -n;
+    const MtVector3 hpos = ls.p0 + LSDir * t;
+    const f32 SetToi = LSLen * t;
+    if (pLS_t != nullptr) {
+        *pLS_t = SetToi;
+    }
+    if (pLSContact != nullptr) {
+        pLSContact->initialize(hpos, -SetNormal, 0.0f, SetToi, true);
+    }
+    if (pPlaneContact != nullptr) {
+        pPlaneContact->initialize(hpos, SetNormal, 0.0f, SetToi, true);
+    }
+    return true;
+}
+
+__attribute__((used)) inline bool MtCollision::findCylinderEdge(const MtRayY& rayY, const MtSphere& sphere, bool bMirror, f32* pRay_t, MtContact* pRayContact, MtContact* pCapsuleSphereContact) {
+    // unproven
+    const MtVector3& pos = sphere.getPosFast();
+    const f32 r2 = sphere.r * sphere.r;
+    f32 t;
+    const f32 distanceSq_Pos = sqrDiststanceForInside(rayY, pos, t);
+    if (distanceSq_Pos > r2) {
+        return false;
+    }
+    const f32 distanceSq_Sphere = r2 - distanceSq_Pos;
+    f32 s = 0.0f;
+    if (bMirror) {
+        if (distanceSq_Sphere > 0.0001f) s = -__builtin_sqrtf(distanceSq_Sphere);
+    } else {
+        if (distanceSq_Sphere > 0.0001f) s = __builtin_sqrtf(distanceSq_Sphere);
+    }
+    const f32 outT = t - s;
+    const MtVector3 hpos_ray = rayY.getPos(t);
+    const MtVector3 hpos(hpos_ray.x, hpos_ray.y - s * rayY.dir, hpos_ray.z);
+    const MtVector3 to = hpos - pos;
+    const MtVector3 hnormal = to.normalize();
+    if (pRay_t != nullptr) {
+        *pRay_t = outT;
+    }
+    if (pRayContact != nullptr) {
+        pRayContact->initialize(hpos, hnormal, 0.0f, outT, true);
+    }
+    if (pCapsuleSphereContact != nullptr) {
+        pCapsuleSphereContact->initialize(hpos, -hnormal, 0.0f, 0.0f, true);
+    }
+    return true;
+}
+
+inline u32 MtCollision::getCoGIdFast(const MtTriangle& tri, const MtVector3& pos) {
+    const MtVector3 v0 = tri.p1 - tri.p0;
+    const MtVector3 v1 = tri.p2 - tri.p0;
+    const MtVector3 v2 = pos - tri.p0;
+    const f32 d00 = v0.innerProduct(v0);
+    const f32 d01 = v0.innerProduct(v1);
+    const f32 d11 = v1.innerProduct(v1);
+    const f32 d20 = v2.innerProduct(v0);
+    const f32 d21 = v2.innerProduct(v1);
+    const f32 denom = d00 * d11 - d01 * d01;
+    const f32 v = d11 * d20 - d01 * d21;
+    const f32 w = d00 * d21 - d01 * d20;
+    if (v + w <= denom) {
+        if (v < 0.0f) {
+            return w < 0.0f ? 3 : 2;
+        }
+        return w < 0.0f ? 1 : 0;
+    }
+    if (v < 0.0f) {
+        return 6;
+    }
+    return w < 0.0f ? 5 : 4;
+}
+
+inline u32 MtCollision::getCoGIdFast(const MtVector3& triPt0, const MtVector3& triPt1, const MtVector3& triPt2, const MtVector3& pos) {
+    // unproven
+    const MtVector3 v0 = triPt1 - triPt0;
+    const MtVector3 v1 = triPt2 - triPt0;
+    const MtVector3 v2 = pos - triPt0;
+    const f32 d00 = v0.innerProduct(v0);
+    const f32 d01 = v0.innerProduct(v1);
+    const f32 d11 = v1.innerProduct(v1);
+    const f32 d20 = v2.innerProduct(v0);
+    const f32 d21 = v2.innerProduct(v1);
+    const f32 denom = d00 * d11 - d01 * d01;
+    const f32 s = d11 * d20 - d01 * d21;
+    const f32 t = d00 * d21 - d01 * d20;
+    if (denom >= s + t) {
+        if (s < 0.0f) {
+            return t < 0.0f ? MtCollisionUtil::TRI_VORONOI_V0 : MtCollisionUtil::TRI_VORONOI_EDGE20;
+        }
+        return t < 0.0f ? MtCollisionUtil::TRI_VORONOI_EDGE01 : MtCollisionUtil::TRI_VORONOI_INTERNAL;
+    }
+    if (s < 0.0f) {
+        return MtCollisionUtil::TRI_VORONOI_V2;
+    }
+    return t < 0.0f ? MtCollisionUtil::TRI_VORONOI_V1 : MtCollisionUtil::TRI_VORONOI_EDGE12;
+}
+
+inline u32 MtCollision::getRect3DVoronoiID(const MtCollisionUtil::MtRect3DC& rect3D, const MtVector3& pos) {
+    const MtVector3 to = pos - rect3D.getVertexLT();
+    const f32 lenLR = rect3D.getEdgeLengthLR();
+    const f32 lenTB = rect3D.getEdgeLengthTB();
+    const f32 lr = to.innerProduct(rect3D.getEdgeNormalizedDirectionLR());
+    const f32 tb = to.innerProduct(rect3D.getEdgeNormalizedDirectionTB());
+    u32 vid = 0;
+    if (lr < 0.0f) {
+        vid |= MtCollisionUtil::AABB_X_MIN_BIT;
+    } else if (lr > lenLR) {
+        vid |= MtCollisionUtil::AABB_X_MAX_BIT;
+    }
+    if (tb < 0.0f) {
+        vid |= MtCollisionUtil::AABB_Y_MIN_BIT;
+    } else if (tb > lenTB) {
+        vid |= MtCollisionUtil::AABB_Y_MAX_BIT;
+    }
+    return vid;
+}
+
+inline u32 MtCollision::getRect3dXZVoronoiID(const MtRect3D_XZ& rect3dXZ, const MtVector3& pos) {
+    u32 vid = 0;
+    if (pos.x < rect3dXZ.getLeft()) {
+        vid |= MtCollisionUtil::AABB_X_MIN_BIT;
+    } else if (pos.x > rect3dXZ.getRight()) {
+        vid |= MtCollisionUtil::AABB_X_MAX_BIT;
+    }
+    if (pos.z < rect3dXZ.getTop()) {
+        vid |= MtCollisionUtil::AABB_Y_MIN_BIT;
+    } else if (pos.z > rect3dXZ.getBottom()) {
+        vid |= MtCollisionUtil::AABB_Y_MAX_BIT;
+    }
+    return vid;
+}
+
+inline bool MtCollision::intersect(const MtVector3& pos, const MtAABB& aabb) {
+    // unproven
+    if (aabb.minpos.x > pos.x) {
+        return false;
+    }
+    if (aabb.minpos.z > pos.z) {
+        return false;
+    }
+    if (pos.x > aabb.maxpos.x) {
+        return false;
+    }
+    if (pos.z > aabb.maxpos.z) {
+        return false;
+    }
+    if (aabb.minpos.y > pos.y) {
+        return false;
+    }
+    if (pos.y > aabb.maxpos.y) {
+        return false;
+    }
+    return true;
+}
+
+inline bool MtCollision::intersect(const MtLineSegment& ls, const MtTriangle& tri) {
+    return intersect(tri, ls);
+}
+
+inline bool MtCollision::intersect(const MtSphere& s0, const MtCapsule& capsule) {
+    // unproven
+    const f32 distSq = sqrDistance(capsule.getAxisFast(), s0.getPos(), nullptr);
+    const f32 extent = s0.r + capsule.r;
+    return distSq <= extent * extent;
+}
+
+inline bool MtCollision::intersect(const MtAABB& aabb, const MtVector3& pos) {
+    // unproven
+    if (pos.x < aabb.minpos.x) {
+        return false;
+    }
+    if (pos.z < aabb.minpos.z) {
+        return false;
+    }
+    if (pos.x > aabb.maxpos.x) {
+        return false;
+    }
+    if (pos.z > aabb.maxpos.z) {
+        return false;
+    }
+    if (pos.y < aabb.minpos.y) {
+        return false;
+    }
+    if (pos.y > aabb.maxpos.y) {
+        return false;
+    }
+    return true;
+}
+
+inline bool MtCollision::intersect(const MtAABB& aabb0, const MtAABB& aabb1) {
+    // unproven
+    return !(aabb0.minpos.x > aabb1.maxpos.x || aabb0.maxpos.x < aabb1.minpos.x
+        || aabb0.minpos.z > aabb1.maxpos.z || aabb0.maxpos.z < aabb1.minpos.z
+        || aabb0.minpos.y > aabb1.maxpos.y || aabb0.maxpos.y < aabb1.minpos.y);
+}
+
+inline bool MtCollision::intersectFast(const MtAABB& aabb0, const MtAABB& aabb1) {
+    if (aabb0.minpos.x > aabb1.maxpos.x) {
+        return false;
+    }
+    if (aabb1.minpos.x > aabb0.maxpos.x) {
+        return false;
+    }
+    if (aabb0.minpos.z > aabb1.maxpos.z) {
+        return false;
+    }
+    if (aabb1.minpos.z > aabb0.maxpos.z) {
+        return false;
+    }
+    if (aabb0.minpos.y > aabb1.maxpos.y) {
+        return false;
+    }
+    if (aabb1.minpos.y > aabb0.maxpos.y) {
+        return false;
+    }
+    return true;
+}
+
+inline f32 MtCollision::sqrDistance(const MtVector3& pos, const MtLineSegment& ls, f32* pLs_t) {
+    return sqrDistance(ls, pos, pLs_t);
+}
+
+inline f32 MtCollision::sqrDiststanceForInside(const MtRayY& rayY, const MtVector3& pos, f32& t) {
+    // unproven
+    const MtVector3 v = pos - rayY.from;
+    t = v.y * rayY.dir;
+    const f32 dy = v.y - rayY.dir * t;
+    return v.x * v.x + dy * dy + v.z * v.z;
+}
+
+inline f32 MtCollision::sqrDiststanceForInside(const MtRayY& rayY, const MtLine& line) {
+    f32 ray_t;
+    f32 line_t = 0.0f;
+    f32 distSq = -1.0f;
+    const MtVector3 w = MtVector3(rayY.from) - line.from;
+    const f32 c = rayY.dir * line.dir.y;
+    const f32 a = (line.from.y - rayY.from.y) * rayY.dir;
+    const f32 b = line.dir.innerProduct(w);
+    const f32 denominator = 1.0f - c * c;
+    if (denominator <= 0.001f) {
+        distSq = sqrDiststanceForInside(rayY, line.from, ray_t);
+    } else {
+        const f32 inv = 1.0f / denominator;
+        line_t = (c * a + b) * inv;
+        ray_t = (a + c * b) * inv;
+    }
+    if (distSq < 0.0f) {
+        distSq = (line.getPos(line_t) - rayY.getPos(ray_t)).lengthSq();
+    }
+    return distSq;
+}
+
+inline MtContact::MtContact() {
+    distance = 3.40282347e+38f;
+    toi = 0.0f;
+    bFind = false;
+}
+
+inline void MtContact::initialize(const MtVector3& _pos, const MtVector3& _normal, f32 _distance, f32 _toi, bool _bFind) {
+    this->pos = _pos;
+    this->normal = _normal;
+    this->distance = _distance;
+    this->toi = _toi;
+    this->bFind = _bFind;
+}
+
+inline void MtContact::initialize(const MtContact& src) {
+    pos = src.pos;
+    normal = src.normal;
+    distance = src.distance;
+    toi = src.toi;
+    bFind = src.bFind;
+}

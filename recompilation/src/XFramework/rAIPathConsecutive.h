@@ -14,6 +14,7 @@ class MtAABB;
 class MtAllocator;
 class MtDTI;
 class MtString;
+class cAISvOpenField;
 
 // Declarations
 class rAIPathConsecutive;
@@ -28,6 +29,7 @@ using u32 = unsigned int;
 
 class rAIPathConsecutive : public cResource
 {
+    friend class cAISvOpenField;
 public:
     class MyDTI;
 public:

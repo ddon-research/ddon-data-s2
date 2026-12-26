@@ -18,8 +18,34 @@ class MtObject;
 class MtProperty;
 class MtPropertyList;
 class MtUI;
+class cQuestTask;
 class cTalkMsgData;
 class cTalkState;
+class cTalkStateAchievement;
+class cTalkStateAppraise;
+class cTalkStateAreaMaster;
+class cTalkStateBeautyParlor;
+class cTalkStateClanBaseManage;
+class cTalkStateCreateMyPawn;
+class cTalkStateGreeting;
+class cTalkStateHistory;
+class cTalkStateJobMaster;
+class cTalkStateNewspaper;
+class cTalkStateOrbPlPowerUp;
+class cTalkStateOrbPlPowerUp2;
+class cTalkStatePPShop;
+class cTalkStatePartnerPawn;
+class cTalkStatePartyMake;
+class cTalkStatePawnExpeditionReward;
+class cTalkStatePawnExpeditionSally;
+class cTalkStatePawnQuest;
+class cTalkStatePawnRevive;
+class cTalkStateRevivalRecover;
+class cTalkStateShop;
+class cTalkStateSkillShop;
+class cTalkStateStampBonus;
+class cpOmHakuryuu;
+class cpPartnerPawn;
 class cpTalk;
 class cpTalkPartnerPawn;
 class cpTalkPawn;
@@ -29,6 +55,7 @@ namespace nQuest { class SCHEDULE_ID; }
 namespace nTalk { class cSelectData; }
 namespace nTalk { class cSelectMember; }
 class rGUIMessage;
+class sControlManager;
 class uControl;
 class uDDOModel;
 class uGUIBase;
@@ -53,8 +80,35 @@ using u8 = unsigned char;
 
 class sTalkManager : public cSystem
 {
+    friend class cQuestTask;
+    friend class cTalkStateAchievement;
+    friend class cTalkStateAppraise;
+    friend class cTalkStateAreaMaster;
+    friend class cTalkStateBeautyParlor;
+    friend class cTalkStateClanBaseManage;
+    friend class cTalkStateCreateMyPawn;
+    friend class cTalkStateGreeting;
+    friend class cTalkStateHistory;
+    friend class cTalkStateJobMaster;
+    friend class cTalkStateNewspaper;
+    friend class cTalkStateOrbPlPowerUp;
+    friend class cTalkStateOrbPlPowerUp2;
+    friend class cTalkStatePPShop;
+    friend class cTalkStatePartnerPawn;
+    friend class cTalkStatePartyMake;
+    friend class cTalkStatePawnExpeditionReward;
+    friend class cTalkStatePawnExpeditionSally;
+    friend class cTalkStatePawnQuest;
+    friend class cTalkStatePawnRevive;
+    friend class cTalkStateRevivalRecover;
+    friend class cTalkStateShop;
+    friend class cTalkStateSkillShop;
+    friend class cTalkStateStampBonus;
+    friend class cpOmHakuryuu;
+    friend class cpPartnerPawn;
     friend class cpTalkPartnerPawn;
     friend class cpTalkPawn;
+    friend class sControlManager;
 public:
     enum
     {
@@ -338,6 +392,126 @@ inline sTalkManager::cTellQueueNode::cTellQueueNode() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "aStage.h"
+#include "cTalkState.h"
+#include "cTalkStateStartFlow.h"
+#include "cpTalk.h"
+#include "../../XFramework/sArea.h"
+#include "sFlag.h"
+#include "sPlayerManager.h"
+#include "uDDOModel.h"
+#include "uPlayer.h"
+
+inline bool sTalkManager::isNormalMsgInterrupt() {
+    if (!isTalkNow()) {
+        return false;
+    }
+    if (mpTalkTarget == nullptr) {
+        return true;
+    }
+    uPlayer* pPl = sPlayerManager::getInstance()->getMyPlayer();
+    if (pPl == nullptr) {
+        return false;
+    }
+    MtVector3 targetPos(mpTalkTarget->mPos);
+    MtVector3 playerPos(pPl->mPos);
+    f32 distance = targetPos.y - playerPos.y;
+    f32 chkDist = mCheckCylinderHeight;
+    if (distance * distance > chkDist * chkDist) {
+        return true;
+    }
+    targetPos.y = 0.0f;
+    playerPos.y = 0.0f;
+    distance = (targetPos - playerPos).lengthSq();
+    chkDist = mCheckCylinderRadius;
+    if (getNpcId() == 1) {
+        chkDist = 2000.0f;
+    }
+    if (distance > chkDist * chkDist) {
+        return true;
+    }
+    return false;
+}
+
+inline void sTalkManager::moveTalkEnd() {
+    setRno(R0_TALK_EXIT);
+    cpTalk* pTalkCp = getTalkComponent();
+    if (pTalkCp == nullptr) {
+        return;
+    }
+    if (pTalkCp->isDisableCancel()) {
+        return;
+    }
+    pTalkCp->setDefMot();
+}
+
+inline void sTalkManager::moveTalkNow() {
+    if (mpTalkState == nullptr) {
+        return;
+    }
+    mpTalkState->update();
+    updateDispPage();
+    cTalkState* pNextState = nTalk::getNextState(mpTalkState);
+    if (pNextState == mpTalkState) {
+        return;
+    }
+    mpTalkState->finalize();
+    if (mpTalkState != nullptr) {
+        delete mpTalkState;
+        mpTalkState = nullptr;
+    }
+    mpTalkState = pNextState;
+    if (mpTalkState != nullptr) {
+        mpTalkState->initialize();
+    } else {
+        setRno(R0_TALK_END);
+    }
+}
+
+inline void sTalkManager::moveTalkSTart() {
+    aStage* pStage = static_cast<aStage*>(sArea::getInstance()->getArea(2));
+    if (pStage->isLobby() || pStage->isSafeArea()) {
+        sFlag::getInstance()->setFlagOn_SystemFix(14);
+    }
+    mpTalkState = new (16) cTalkStateStartFlow;
+    if (mpTalkState == nullptr) {
+        setRno(R0_TALK_END);
+        return;
+    }
+    mpTalkState->initialize();
+    setRno(R0_TALK_NOW);
+}
+
+inline void sTalkManager::resetDispPage() {
+    mDispPageIdx = -1;
+}
+
+inline void sTalkManager::setRno(u8 r0) {
+    mRno0 = r0;
+}
+
+inline sTalkManager::cTellQueueNode::cTellQueueNode(u32 msgType, u32 questId, u32 groupSerialNo, f32 dispTime, f32 waitTime) : mQuestId(questId), mMsgType(msgType), mGroupSerialNo(groupSerialNo), mDispTime(dispTime), mWaitTime(waitTime) {
+}
+
+inline f32 sTalkManager::cTellQueueNode::getDispTime() const {
+    return mDispTime;
+}
+
+inline u32 sTalkManager::cTellQueueNode::getGroupSerialNo() const {
+    return mGroupSerialNo;
+}
+
+inline u32 sTalkManager::cTellQueueNode::getMsgType() const {
+    return mMsgType;
+}
+
+inline nQuest::QUEST_ID sTalkManager::cTellQueueNode::getQuestId() const {
+    return mQuestId;
+}
+
+inline f32 sTalkManager::cTellQueueNode::getWaitTime() const {
+    return mWaitTime;
+}
 
 inline MtAllocator* sTalkManager::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::sTalkManager::DTI);

@@ -305,39 +305,6 @@ inline void* cShlConditionInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline cShlParamCondition<uShlCondition<uShlBase>, cShlParamBase>::cShlParamCondition() {
-    isCondition = false;
-    isAdd = false;
-    goodStatus = 0u;
-    badStatus = 0u;
-    HumanOriginalStatus = 0u;
-    mInfo.mIsSetActiveTime = false;
-    mInfo.mActiveTime = 0.0f;
-    mInfo.mBoostLv = static_cast<nObjCondition::IMMUNE_BOOST_LV>(9);
-}
-
-inline cShlParamCondition<uShlCondition<uShlFollowMove>, cShlParamFollowMove>::cShlParamCondition() {
-    isCondition = false;
-    isAdd = false;
-    goodStatus = 0u;
-    badStatus = 0u;
-    HumanOriginalStatus = 0u;
-    mInfo.mIsSetActiveTime = false;
-    mInfo.mActiveTime = 0.0f;
-    mInfo.mBoostLv = static_cast<nObjCondition::IMMUNE_BOOST_LV>(9);
-}
-
-inline cShlParamCondition<uShlCondition<uShlStick>, cShlParamStick>::cShlParamCondition() {
-    isCondition = false;
-    isAdd = false;
-    goodStatus = 0u;
-    badStatus = 0u;
-    HumanOriginalStatus = 0u;
-    mInfo.mIsSetActiveTime = false;
-    mInfo.mActiveTime = 0.0f;
-    mInfo.mBoostLv = static_cast<nObjCondition::IMMUNE_BOOST_LV>(9);
-}
-
 inline cShlConditionInfo::cShlConditionInfo() {
     this->mActiveTime = 10.0f;
     this->mAdjustParam0 = 1.0f;
@@ -347,15 +314,67 @@ inline cShlConditionInfo::cShlConditionInfo() {
     this->mBoostLv = static_cast<nObjCondition::IMMUNE_BOOST_LV>(9);
 }
 
+inline cShlParamCondition<uShlCondition<uShlBase>, cShlParamBase>::cShlParamCondition() {
+    this->isCondition = false;
+    this->isAdd = false;
+    this->goodStatus = 0;
+    this->badStatus = 0;
+    this->HumanOriginalStatus = 0;
+    this->mInfo.mIsSetActiveTime = false;
+    this->mInfo.mActiveTime = 0.0f;
+    this->mInfo.mBoostLv = static_cast<nObjCondition::IMMUNE_BOOST_LV>(9);
+}
+
+inline cShlParamCondition<uShlCondition<uShlFollowMove>, cShlParamFollowMove>::cShlParamCondition() {
+    this->isCondition = false;
+    this->isAdd = false;
+    this->goodStatus = 0;
+    this->badStatus = 0;
+    this->HumanOriginalStatus = 0;
+    this->mInfo.mIsSetActiveTime = false;
+    this->mInfo.mActiveTime = 0.0f;
+    this->mInfo.mBoostLv = static_cast<nObjCondition::IMMUNE_BOOST_LV>(9);
+}
+
+inline cShlParamCondition<uShlCondition<uShlStick>, cShlParamStick>::cShlParamCondition() {
+    this->isCondition = false;
+    this->isAdd = false;
+    this->goodStatus = 0;
+    this->badStatus = 0;
+    this->HumanOriginalStatus = 0;
+    this->mInfo.mIsSetActiveTime = false;
+    this->mInfo.mActiveTime = 0.0f;
+    this->mInfo.mBoostLv = static_cast<nObjCondition::IMMUNE_BOOST_LV>(9);
+}
+
+inline uShlCondition<uShlBase>::uShlCondition() {
+}
+
 inline uShlCondition<uShlBase>::~uShlCondition() {
+}
+
+inline uShlCondition<uShlFollowMove>::uShlCondition() {
 }
 
 inline uShlCondition<uShlFollowMove>::~uShlCondition() {
 }
 
+inline uShlCondition<uShlStick>::uShlCondition() {
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline void cShlConditionInfo::copy(const cShlConditionInfo& src) {
+    // unproven
+    mIsSetActiveTime = src.mIsSetActiveTime;
+    mActiveTime = src.mActiveTime;
+    mAdjustParam0 = src.mAdjustParam0;
+    mAdjustParam1 = src.mAdjustParam1;
+    mElementType = src.mElementType;
+    mBoostLv = src.mBoostLv;
+}
 
 inline MtAllocator* cShlConditionInfo::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cShlConditionInfo::DTI);
@@ -363,4 +382,28 @@ inline MtAllocator* cShlConditionInfo::getAllocator() {
 
 inline void* cShlConditionInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cShlConditionInfo::DTI)->memAlloc(sz, align, ::cShlConditionInfo::DTI.::MtDTI::getID());
+}
+
+inline void* cShlParamCondition<uShlCondition<uShlBase>, cShlParamBase>::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cShlParamCondition<uShlCondition<uShlBase>, cShlParamBase>::DTI)->memAlloc(sz, align, ::cShlParamCondition<uShlCondition<uShlBase>, cShlParamBase>::DTI.::MtDTI::getID());
+}
+
+inline void* cShlParamCondition<uShlCondition<uShlFollowMove>, cShlParamFollowMove>::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cShlParamCondition<uShlCondition<uShlFollowMove>, cShlParamFollowMove>::DTI)->memAlloc(sz, align, ::cShlParamCondition<uShlCondition<uShlFollowMove>, cShlParamFollowMove>::DTI.::MtDTI::getID());
+}
+
+inline void* cShlParamCondition<uShlCondition<uShlStick>, cShlParamStick>::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cShlParamCondition<uShlCondition<uShlStick>, cShlParamStick>::DTI)->memAlloc(sz, align, ::cShlParamCondition<uShlCondition<uShlStick>, cShlParamStick>::DTI.::MtDTI::getID());
+}
+
+inline void* uShlCondition<uShlBase>::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uShlCondition<uShlBase>::DTI)->memAlloc(sz, align, ::uShlCondition<uShlBase>::DTI.::MtDTI::getID());
+}
+
+inline void* uShlCondition<uShlFollowMove>::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uShlCondition<uShlFollowMove>::DTI)->memAlloc(sz, align, ::uShlCondition<uShlFollowMove>::DTI.::MtDTI::getID());
+}
+
+inline void* uShlCondition<uShlStick>::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uShlCondition<uShlStick>::DTI)->memAlloc(sz, align, ::uShlCondition<uShlStick>::DTI.::MtDTI::getID());
 }

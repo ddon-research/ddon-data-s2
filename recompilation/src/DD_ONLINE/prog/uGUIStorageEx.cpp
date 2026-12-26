@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIStorageEx.h"
 #include "Protocol/PacketData/Item.h"
 #include "../../MT/MtAllocator.h"
@@ -8,6 +9,9 @@
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "uGUIItem01.h"
 #include "uGUIItemBaggageEx.h"
 #ifndef DDON_STUB

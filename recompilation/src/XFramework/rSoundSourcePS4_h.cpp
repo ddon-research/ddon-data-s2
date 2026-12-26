@@ -56,6 +56,27 @@ __attribute__((weak)) MtObject* rSoundSourceAT9::MyDTI::newInstance() const {
     return nullptr;
 }
 
+const MtDTI& rSoundSourceSeAT9::getDTI() const {
+    return rSoundSourceSeAT9::DTI;
+}
+
+rSoundSourceSeAT9::~rSoundSourceSeAT9() {
+    // Approximate from the ELF
+}
+
+const MtDTI* rSoundSourceSeAT9::getDTINative() const {
+    return &rSoundSourceSeAT9::DTI;
+}
+
+inline rSoundSourceSeAT9::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rSoundSourceSeAT9::MyDTI rSoundSourceSeAT9::DTI("rSoundSourceSeAT9", &::rSoundSourceAT9::DTI, 320ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* rSoundSourceSeAT9::MyDTI::newInstance() const {
+    DDON_STUB("rSoundSourceSeAT9::MyDTI::newInstance")
+    return nullptr;
+}
+
 const MtDTI& rSoundSourceStreamAT9::getDTI() const {
     return rSoundSourceStreamAT9::DTI;
 }
@@ -212,7 +233,6 @@ bool rSoundSourceStreamAT9::open() {
 }
 
 bool rSoundSourceStreamAT9::close() {
-    // Approximate from the ELF
     if (mpStreamSourcePackage != nullptr) {
         mOpenCtr = mOpenCtr - 1;
         return true;
@@ -252,8 +272,7 @@ __attribute__((weak)) u32 rSoundSourceStreamAT9::seek(u32 pos, u32* pid) {
     return {};
 }
 
-__attribute__((weak)) u32 rSoundSourceStreamAT9::read(void* pdest, u32 size, u32* pid) {
-    // Approximate from the ELF
+u32 rSoundSourceStreamAT9::read(void* pdest, u32 size, u32* pid) {
     if (mpStreamSourcePackage != nullptr) {
         return mpStreamSourcePackage->read(pdest, size, pid, mPackageFileOffset);
     } else {

@@ -11,6 +11,7 @@
 #include "../MT/MtObject.h"
 #include "../MT/MtStream.h"
 #include "cResource.h"
+#include "../generated/shared/nSound.constants.h"
 #include "rSoundSource.h"
 #include "rSoundSourcePS4_h.h"
 #include "rSoundSpeakerSet.h"
@@ -129,7 +130,7 @@ inline u32 rSoundSource::getFormat() const {
     return mDescriptor.mFormat;
 }
 
-__attribute__((weak)) void rSoundStreamRequest::usage() {
+void rSoundStreamRequest::usage() {
 }
 
 const MtDTI& rSoundStreamRequest::getDTI() const {
@@ -146,7 +147,7 @@ rSoundStreamRequest::~rSoundStreamRequest() {
     mpStreamSourcePackage = nullptr;
 }
 
-__attribute__((weak)) bool rSoundStreamRequest::load(MtStream& in) {
+bool rSoundStreamRequest::load(MtStream& in) {
     freeMemory();
     MtDataReader r(in, MtDataReader::DEFAULT_BUFFERSIZE);
     u32 size = r.getLength();
@@ -282,7 +283,7 @@ __attribute__((weak)) bool rSoundStreamRequest::load(MtStream& in) {
     return createReqNoToIndexTbl();
 }
 
-__attribute__((weak)) bool rSoundStreamRequest::loadEnd() {
+bool rSoundStreamRequest::loadEnd() {
     if (mpSoundSource == nullptr) {
         return false;
     }
@@ -301,7 +302,7 @@ __attribute__((weak)) bool rSoundStreamRequest::loadEnd() {
     return true;
 }
 
-__attribute__((weak)) bool rSoundStreamRequest::save(MtStream& out) {
+bool rSoundStreamRequest::save(MtStream& out) {
     if (mElementNum != 0) {
         MtDataWriter w(out, MtDataWriter::DEFAULT_BUFFERSIZE, MtDataWriter::DEFAULT_LABELSIZE);
         WriteHeader header;
@@ -420,7 +421,6 @@ MT_CTSTR rSoundStreamRequest::getExt() const {
 }
 
 rSoundStreamRequest::Element* rSoundStreamRequest::getElement(u32 reqNo) const {
-    // Approximate from the ELF
     if (mpReqNoToIndexTbl != nullptr) {
         if (reqNo < mReqNoToIndexTblNum) {
             if (mpReqNoToIndexTbl[reqNo] != 0xFFFF) {
@@ -444,7 +444,7 @@ rSoundStreamRequest::Element* rSoundStreamRequest::getElement(u32 reqNo) const {
     return nullptr;
 }
 
-__attribute__((weak)) void rSoundStreamRequest::freeMemory() {
+void rSoundStreamRequest::freeMemory() {
     if (mpRawData != nullptr) {
         MtMemoryAllocator::getAllocator(rSoundStreamRequest::DTI)->memFree(mpRawData);
     } else {
@@ -480,7 +480,7 @@ __attribute__((weak)) void rSoundStreamRequest::freeMemory() {
     mLoadedSize = 0;
 }
 
-__attribute__((weak)) bool rSoundStreamRequest::createReqNoToIndexTbl() {
+bool rSoundStreamRequest::createReqNoToIndexTbl() {
     u32 maxReqNo = 0;
     for (u32 i = 0; i < mElementNum; i++) {
         if (maxReqNo < mpElement[i].mReqNo) {
@@ -506,7 +506,7 @@ inline rSoundStreamRequest::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 
 rSoundStreamRequest::MyDTI rSoundStreamRequest::DTI("rSoundStreamRequest", &::cResource::DTI, 264ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* rSoundStreamRequest::MyDTI::newInstance() const {
+MtObject* rSoundStreamRequest::MyDTI::newInstance() const {
     return new (16u) rSoundStreamRequest;
 }
 

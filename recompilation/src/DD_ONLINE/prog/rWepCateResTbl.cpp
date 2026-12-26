@@ -5,7 +5,6 @@
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtDataReader.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
@@ -45,16 +44,15 @@ inline cWepCateResTbl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 
 cWepCateResTbl::MyDTI cWepCateResTbl::DTI("cWepCateResTbl", &::MtObject::DTI, 48ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cWepCateResTbl::MyDTI::newInstance() const {
-    DDON_STUB("cWepCateResTbl::MyDTI::newInstance")
-    return nullptr;
+MtObject* cWepCateResTbl::MyDTI::newInstance() const {
+    return new (16u) cWepCateResTbl;
 }
 
 const MtDTI& rWepCateResTbl::getDTI() const {
     return rWepCateResTbl::DTI;
 }
 
-__attribute__((weak)) bool rWepCateResTbl::loadData(MtDataReader& in, cWepCateResTbl* pData) {
+bool rWepCateResTbl::loadData(MtDataReader& in, cWepCateResTbl* pData) {
     nDDOIO::readData(in, pData->mCategory);
     nDDOIO::readData(in, pData->mArcTag);
     nDDOIO::readData(in, pData->mpEffRes);
@@ -82,7 +80,6 @@ template cWepCateResTbl* rTbl2<cWepCateResTbl>::getData(unsigned int);
 
 template bool rTbl2<cWepCateResTbl>::load(MtStream&);
 
-// Approximate from the ELF
 template bool rTbl2<cWepCateResTbl>::loadCore(MtDataReader&);
 
 template const cWepCateResTbl* rTbl2<cWepCateResTbl>::getData(unsigned int) const;
@@ -90,4 +87,6 @@ template const cWepCateResTbl* rTbl2<cWepCateResTbl>::getData(unsigned int) cons
 template unsigned int rTbl2<cWepCateResTbl>::getDataNum() const;
 
 template rTbl2<cWepCateResTbl>::~rTbl2();
+
+template void rTbl2<cWepCateResTbl>::deleteData();
 

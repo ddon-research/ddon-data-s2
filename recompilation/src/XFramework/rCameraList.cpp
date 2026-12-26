@@ -29,7 +29,7 @@ MT_CTSTR rCameraList::getExt() const {
     return "lcm";
 }
 
-__attribute__((weak)) bool rCameraList::load(MtStream& in) {
+bool rCameraList::load(MtStream& in) {
     u32 size = in.getLength();
     mpHdr = static_cast<CAMERA_LIST_HDR*>(MtMemoryAllocator::getAllocator(rCameraList::DTI)->memAlloc(size, 16));
     in.read(mpHdr, size);

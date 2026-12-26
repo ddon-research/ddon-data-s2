@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIMouseOverCursor.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -13,6 +14,9 @@
 #include "../../XFramework/cGUIObject.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/sGUI.h"
@@ -30,8 +34,27 @@ void* uGUIMouseOverCursor::operator new(size_t sz, u32 align) {
     return uGUIMouseOverCursor::getAllocator()->memAlloc(sz, align, uGUIMouseOverCursor::DTI.getID());
 }
 
-__attribute__((noinline)) uGUIMouseOverCursor::~uGUIMouseOverCursor() {
-    // Approximate from the ELF
+uGUIMouseOverCursor::uGUIMouseOverCursor() : uGUIBase(0u, false) {
+    mpObjDupli[0][8] = nullptr;
+    mpObjDupli[0][7] = nullptr;
+    mpObjDupli[0][6] = nullptr;
+    mpObjDupli[0][5] = nullptr;
+    mpObjDupli[0][4] = nullptr;
+    mpObjDupli[0][3] = nullptr;
+    mpObjDupli[0][2] = nullptr;
+    mpObjDupli[0][1] = nullptr;
+    mpObjDupli[0][0] = nullptr;
+    mpInstDupli[0] = nullptr;
+    mpGUIRes = nullptr;
+    mMOC.mAutoDelete = true;
+    mMOC.mpArray = nullptr;
+    mMOC.mBufsiz = 0u;
+    mMOC.mLength = 0u;
+    mEndType = 1u;
+    uGUIBase::setArcTag(rArchiveListArray::convTagId("uGUIMouseOverCursor"), 0u, false);
+}
+
+uGUIMouseOverCursor::~uGUIMouseOverCursor() {
     if (mpGUIRes != nullptr) {
         mpGUIRes->release();
         mpGUIRes = nullptr;
@@ -70,13 +93,33 @@ bool uGUIMouseOverCursor::loadResource() {
     return true;
 }
 
-__attribute__((weak)) void uGUIMouseOverCursor::setup() {
-    DDON_STUB("uGUIMouseOverCursor::setup")
-    /* stub */
+void uGUIMouseOverCursor::setup() {
+    uGUIBase::setup();
+    if (!mIsEndLoadResource) {
+        return;
+    }
+    setPriority(static_cast<sGUIExt*>(sGUI::getInstance())->issuePriority(0x13u), true);
+    setPlay(true);
+    setInstNull(static_cast<cGUIInstNull*>(getInstance(2u, false)), true);
+    cGUIInstance* pInst = getInstance(4u, false);
+    if (pInst != nullptr) {
+        pInst->setVisible(false);
+        for (u32 i = 0; i < DUPLI_MAX; i++) {
+            mpInstDupli[i] = static_cast<cGUIInstAnimation*>(ManageDuplicate(pInst, pInst->getParent()));
+            if (mpInstDupli[i] != nullptr) {
+                mpInstDupli[i]->setVisible(false);
+                mpInstDupli[i]->setExecute(true);
+                u32 tblObjId[CELL_MAX] = {3u, 4u, 5u, 9u, 11u, 10u, 6u, 7u, 8u};
+                for (u32 j = 0; j < CELL_MAX; j++) {
+                    mpObjDupli[i][j] = static_cast<cGUIObjTexture*>(getObjectFromId(mpInstDupli[i], tblObjId[j]));
+                }
+            }
+        }
+    }
+    setNextFunc(&uGUIMouseOverCursor::updateInit);
 }
 
 void uGUIMouseOverCursor::kill() {
-    // Approximate from the ELF
     this->uGUIBase::kill();
     if (mpGUIRes != nullptr) {
         mpGUIRes->release();
@@ -125,39 +168,85 @@ __attribute__((weak)) void uGUIMouseOverCursor::reqMouseOverCursor(MtRect rect, 
     /* stub */
 }
 
-__attribute__((weak)) void uGUIMouseOverCursor::beginMouseOverCursor() {
-    DDON_STUB("uGUIMouseOverCursor::beginMouseOverCursor")
-    /* stub */
+void uGUIMouseOverCursor::beginMouseOverCursor() {
+    for (s32 i = 0; i < static_cast<s32>(mMOC.length()); i++) {
+        mMOC[i]->mFadeStartCnt += getDeltaTime();
+        if (mMOC[i]->mFadeStartCnt > 0.0f) {
+            mMOC[i]->setAlpha(0);
+            mMOC.erase(i);
+            i--;
+        } else {
+            mMOC[i]->setAlpha(255);
+        }
+    }
 }
 
 void uGUIMouseOverCursor::updateInit() {
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIMouseOverCursor::updateWait);
 }
 
-__attribute__((weak)) void uGUIMouseOverCursor::updateWait() {
+void uGUIMouseOverCursor::updateWait() {
 }
 
 inline uGUIMouseOverCursor::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uGUIMouseOverCursor::MyDTI uGUIMouseOverCursor::DTI("uGUIMouseOverCursor", &::uGUIBase::DTI, 2368ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIMouseOverCursor::MyDTI::newInstance() const {
-    DDON_STUB("uGUIMouseOverCursor::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIMouseOverCursor::MyDTI::newInstance() const {
+    return new (16u) uGUIMouseOverCursor;
 }
 
 const MtDTI& uGUIMouseOverCursor::cMOC::getDTI() const {
     return uGUIMouseOverCursor::cMOC::DTI;
 }
 
-__attribute__((weak)) void uGUIMouseOverCursor::cMOC::setAlpha(u8 uAlpha) {
-    DDON_STUB("uGUIMouseOverCursor::cMOC::setAlpha")
-    /* stub */
+void uGUIMouseOverCursor::cMOC::setAlpha(u8 uAlpha) {
+    if (mpInst == nullptr) {
+        return;
+    }
+    mAlphaU8 = uAlpha;
+    for (u32 i = 0; i < 9; i++) {
+        if (mpObjTbl[i] != nullptr) {
+            mpObjTbl[i]->setAlpha(mAlphaU8, 0);
+            mpObjTbl[i]->setAlpha(mAlphaU8, 1);
+            mpObjTbl[i]->setAlpha(mAlphaU8, 2);
+            mpObjTbl[i]->setAlpha(mAlphaU8, 3);
+        }
+    }
+    if (mAlphaU8 != 0) {
+        mpInst->setVisible(true);
+    } else {
+        mpInst->setVisible(false);
+    }
 }
 
-__attribute__((weak)) void uGUIMouseOverCursor::cMOC::setRect(MtRect rect) {
-    DDON_STUB("uGUIMouseOverCursor::cMOC::setRect")
-    /* stub */
+void uGUIMouseOverCursor::cMOC::setRect(MtRect rect) {
+    if (mpInst == nullptr) {
+        return;
+    }
+    for (u32 i = 0; i < 9; i++) {
+        if (mpObjTbl[i] == nullptr) {
+            return;
+        }
+    }
+    mRect = rect;
+    mpInst->setPositionX(rect.l);
+    mpInst->setPositionY(rect.t);
+    f32 fW = rect.r - rect.l;
+    f32 fH = rect.b - rect.t;
+    f32 fPosX = mpObjTbl[0]->getPosition().x + fW;
+    f32 fPosY = mpObjTbl[0]->getPosition().y + fH;
+    mpObjTbl[1]->setSize(MtFloat2(fW, mpObjTbl[1]->getSize().y));
+    mpObjTbl[2]->setPositionX(fPosX);
+    mpObjTbl[3]->setSize(MtFloat2(mpObjTbl[3]->getSize().x, fH));
+    mpObjTbl[4]->setSize(MtFloat2(fW, fH));
+    mpObjTbl[5]->setPositionX(fPosX);
+    mpObjTbl[5]->setSize(MtFloat2(mpObjTbl[5]->getSize().x, fH));
+    mpObjTbl[6]->setPositionY(fPosY);
+    mpObjTbl[7]->setSize(MtFloat2(fW, mpObjTbl[7]->getSize().y));
+    mpObjTbl[7]->setPositionY(fPosY);
+    mpObjTbl[8]->setPositionX(fPosX);
+    mpObjTbl[8]->setPositionY(fPosY);
 }
 
 inline uGUIMouseOverCursor::cMOC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -165,7 +254,6 @@ inline uGUIMouseOverCursor::cMOC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, s
 uGUIMouseOverCursor::cMOC::MyDTI uGUIMouseOverCursor::cMOC::DTI("uGUIMouseOverCursor::cMOC", &::MtObject::DTI, 112ul, 0u, 0u);
 
 MtObject* uGUIMouseOverCursor::cMOC::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) uGUIMouseOverCursor::cMOC;
 }
 

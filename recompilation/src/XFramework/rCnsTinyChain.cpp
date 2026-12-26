@@ -41,7 +41,7 @@ void rCnsTinyChain::createProperty(MtPropertyList& s) {
     this->rConstraint::createProperty(s);
 }
 
-__attribute__((weak)) bool rCnsTinyChain::load(MtStream& in) {
+bool rCnsTinyChain::load(MtStream& in) {
     clear();
     MtDataReader r(in, MtDataReader::DEFAULT_BUFFERSIZE);
     r.read(&mHeader, sizeof(Header));
@@ -102,14 +102,14 @@ void rCnsTinyChain::clear() {
     mpChainNode = nullptr;
 }
 
-__attribute__((weak)) void rCnsTinyChain::copyUnitProperty(uConstraint* pSrcUnit) {
+void rCnsTinyChain::copyUnitProperty(uConstraint* pSrcUnit) {
 }
 
 inline rCnsTinyChain::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 rCnsTinyChain::MyDTI rCnsTinyChain::DTI("rCnsTinyChain", &::rConstraint::DTI, 192ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* rCnsTinyChain::MyDTI::newInstance() const {
+MtObject* rCnsTinyChain::MyDTI::newInstance() const {
     return new(16u) rCnsTinyChain();
 }
 

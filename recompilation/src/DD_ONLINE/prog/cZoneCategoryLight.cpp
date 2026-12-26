@@ -41,11 +41,7 @@ void cZoneCategoryDayNightColorFog::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "NightFogParam", static_cast<MtObject*>(&mNightParam), 4u, 0u);
 }
 
-inline cZoneCategoryDayNightColorFog::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cZoneCategoryDayNightColorFog::MyDTI cZoneCategoryDayNightColorFog::DTI("cZoneCategoryDayNightColorFog", &::cZoneCategoryLight::DTI, 256ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cZoneCategoryDayNightColorFog::MyDTI::newInstance() const {
+MtObject* cZoneCategoryDayNightColorFog::MyDTI::newInstance() const {
     return new (16u) ::cZoneCategoryDayNightColorFog;
 }
 
@@ -63,11 +59,7 @@ void cZoneCategoryDayNightHemiSphere::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "NightHemiParam", static_cast<MtObject*>(&mNightParam), 4u, 0u);
 }
 
-inline cZoneCategoryDayNightHemiSphere::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cZoneCategoryDayNightHemiSphere::MyDTI cZoneCategoryDayNightHemiSphere::DTI("cZoneCategoryDayNightHemiSphere", &::cZoneCategoryLight::DTI, 192ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cZoneCategoryDayNightHemiSphere::MyDTI::newInstance() const {
+MtObject* cZoneCategoryDayNightHemiSphere::MyDTI::newInstance() const {
     return new (16u) ::cZoneCategoryDayNightHemiSphere;
 }
 
@@ -79,11 +71,19 @@ u32 cZoneCategoryLight::getCategoryType() const {
     return 0;
 }
 
+MtObject* cZoneCategoryLight::MyDTI::newInstance() const {
+    return new (16u) cZoneCategoryLight;
+}
+
 inline cZoneCategoryLight::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cZoneCategoryLight::MyDTI cZoneCategoryLight::DTI("cZoneCategoryLight", &::cZoneContents::DTI, 32ul, 0u, 0u);
 
-MtObject* cZoneCategoryLight::MyDTI::newInstance() const {
-    return new (16u) cZoneCategoryLight;
-}
+inline cZoneCategoryDayNightHemiSphere::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cZoneCategoryDayNightHemiSphere::MyDTI cZoneCategoryDayNightHemiSphere::DTI("cZoneCategoryDayNightHemiSphere", &::cZoneCategoryLight::DTI, 192ul, 0u, 0u);
+
+inline cZoneCategoryDayNightColorFog::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cZoneCategoryDayNightColorFog::MyDTI cZoneCategoryDayNightColorFog::DTI("cZoneCategoryDayNightColorFog", &::cZoneCategoryLight::DTI, 256ul, 0u, 0u);
 

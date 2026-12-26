@@ -3,6 +3,7 @@
 #include <_pthread.h>
 #include <stdlib.h>
 #include <string.h>
+#include <system_error>
 #include "sItemManager.h"
 #include "Protocol/PacketData/Character.h"
 #include "Protocol/PacketData/Common.h"
@@ -34,8 +35,11 @@
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cSystem.h"
 #include "nCharacterData.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nHumanMsg.h"
 #include "nLayout.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUIMessage.h"
 #include "rItemList.h"
@@ -57,12 +61,44 @@
 #define DDON_STUB(name)
 #endif
 
+extern const nItem::E_STORAGE_TYPE elf_convTable_1bf4500[7] __asm__("_ZZN12sItemManager23convStorageTypeToServerEN14nCharacterData13ITEM_BAG_TYPEEE9convTable") __attribute__((visibility("hidden")));
+
 const MtDTI& sItemManager::getDTI() const {
     return sItemManager::DTI;
 }
 
 void* sItemManager::operator new(size_t sz, u32 align) {
     return sItemManager::getAllocator()->memAlloc(sz, align, sItemManager::DTI.getID());
+}
+
+sItemManager::sItemManager() {
+    sItemManager::mpInstance = this;
+    mpItemParamList = nullptr;
+    mRequest.setAutoDelete(true);
+    mBag.setAutoDelete(true);
+    mEquipList.setAutoDelete(true);
+    mSlotControlList.setAutoDelete(true);
+    for (u32 i = 0; i < 9; i++) {
+        mPoint[i] = 0u;
+    }
+    mEquipItemSlotNum = 30u;
+    mMyPawnSlotNum = 10u;
+    mActiveShop = nullptr;
+    mShopArcTicket = sArchiveManager::INVALID_TICKET;
+    mActiveShop = new cShop;
+    setShopBuyLimit(999u);
+    mUpGradeItemInBag = 0u;
+    mUpGradeItemToPawnId = 0u;
+    mUpGradeItemToCharType = 0u;
+    mprItemInfoGmd = nullptr;
+    mprItemNameGmd = nullptr;
+    for (u32 i = 0; i < STORAGE_FILLTER_TYPE_NUM; i++) {
+        mUseItemList[i].setAutoDelete(true);
+    }
+    for (u32 i = 0; i < 12; i++) {
+        mSortData[i].setDefaultData();
+    }
+    initJewelryEquipLimit();
 }
 
 __attribute__((noinline)) sItemManager::~sItemManager() {
@@ -164,7 +200,6 @@ void sItemManager::loadResource() {
 }
 
 void sItemManager::releaseResource() {
-    // Approximate from the ELF
     if (mpItemParamList != nullptr) {
         mpItemParamList->release();
         mpItemParamList = nullptr;
@@ -252,7 +287,7 @@ void sItemManager::releaseGame() {
     }
 }
 
-__attribute__((weak)) void sItemManager::setItemBag(u32 TargetNo) {
+void sItemManager::setItemBag(u32 TargetNo) {
     cItemBag* pBag = new (MtMemoryAllocator::getAllocator(cItemBag::DTI)->memAlloc(sizeof(cItemBag), 16u, cItemBag::DTI.MtDTI::getID())) cItemBag;
     pBag->mTargetNo = TargetNo;
     pBag->mUseItemSlotNum = 0;
@@ -270,18 +305,19 @@ void sItemManager::createItemSlot(u32 TargetNo) {
         if (v0_9 == nullptr) {
             return;
         } else {
-            static_cast<cItemBag*>(v0_9)->mIsEffective = true;
+            cItemBag* pBag = static_cast<cItemBag*>(v0_9);
+            pBag->mIsEffective = true;
             switch (TargetNo) {
                 case 0:
                 {
-                    static_cast<sItemManager::cItemBag*>(v0_9)->createSlot(sItemManager::cItemBag::ITEM_CATEGORY_USE_ITEM, sGame::getInstance()->getUseItemSlotLimitByStorage());
-                    static_cast<sItemManager::cItemBag*>(v0_9)->createSlot(sItemManager::cItemBag::ITEM_CATEGORY_ARMS_ITEM, sGame::getInstance()->getArmItemSlotLimitByStorage());
-                    static_cast<sItemManager::cItemBag*>(v0_9)->createSlot(sItemManager::cItemBag::ITEM_CATEGORY_MATERIAL_ITEM, sGame::getInstance()->getMaterialItemSlotLimitByStorage());
-                    static_cast<sItemManager::cItemBag*>(v0_9)->createSlot(sItemManager::cItemBag::ITEM_CATEGORY_JOB_ITEM, sGame::getInstance()->getJobItemSlotLimitByStorage());
-                    static_cast<sItemManager::cItemBag*>(v0_9)->createSlot(sItemManager::cItemBag::ITEM_CATEGORY_ALL_ITEM, sGame::getInstance()->getAllItemSlotLimitByStorage());
-                    static_cast<sItemManager::cItemBag*>(v0_9)->createList((((sGame::getInstance()->getArmItemSlotLimitByStorage() + sGame::getInstance()->mUseItemSlotLimitByStorage) + sGame::getInstance()->mMaterialItemSlotLimitByStorage) + sGame::getInstance()->mJobItemSlotLimitByStorage) + sGame::getInstance()->mAllItemSlotLimitByStorage);
+                    pBag->createSlot(sItemManager::cItemBag::ITEM_CATEGORY_USE_ITEM, sGame::getInstance()->getUseItemSlotLimitByStorage());
+                    pBag->createSlot(sItemManager::cItemBag::ITEM_CATEGORY_ARMS_ITEM, sGame::getInstance()->getArmItemSlotLimitByStorage());
+                    pBag->createSlot(sItemManager::cItemBag::ITEM_CATEGORY_MATERIAL_ITEM, sGame::getInstance()->getMaterialItemSlotLimitByStorage());
+                    pBag->createSlot(sItemManager::cItemBag::ITEM_CATEGORY_JOB_ITEM, sGame::getInstance()->getJobItemSlotLimitByStorage());
+                    pBag->createSlot(sItemManager::cItemBag::ITEM_CATEGORY_ALL_ITEM, sGame::getInstance()->getAllItemSlotLimitByStorage());
+                    pBag->createList((((sGame::getInstance()->getArmItemSlotLimitByStorage() + sGame::getInstance()->mUseItemSlotLimitByStorage) + sGame::getInstance()->mMaterialItemSlotLimitByStorage) + sGame::getInstance()->mJobItemSlotLimitByStorage) + sGame::getInstance()->mAllItemSlotLimitByStorage);
                     static_cast<cItemBag*>(v0_9)->mSortParam[0].mSortType = 1;
-                    static_cast<cItemBag*>(v0_9)->mSortParam[0].mSortDir = 1;
+                    pBag->mSortParam[0].mSortDir = 1;
                     for (unsigned int i39_3 = 2;;) {
                         if ((i39_3 - 1u) != 0) {
                             i39_3 += 0xFFFFFFFFu;
@@ -317,17 +353,17 @@ void sItemManager::createItemSlot(u32 TargetNo) {
                 }
                 case 1:
                 {
-                    static_cast<sItemManager::cItemBag*>(v0_9)->createSlot(sItemManager::cItemBag::ITEM_CATEGORY_USE_ITEM, sGame::getInstance()->getUseItemSlotLimitByMyBag());
-                    static_cast<sItemManager::cItemBag*>(v0_9)->createSlot(sItemManager::cItemBag::ITEM_CATEGORY_ARMS_ITEM, sGame::getInstance()->getArmItemSlotLimitByMyBag());
-                    static_cast<sItemManager::cItemBag*>(v0_9)->createSlot(sItemManager::cItemBag::ITEM_CATEGORY_MATERIAL_ITEM, sGame::getInstance()->getMaterialItemSlotLimitByMyBag());
-                    static_cast<sItemManager::cItemBag*>(v0_9)->createSlot(sItemManager::cItemBag::ITEM_CATEGORY_KEY_ITEM, sGame::getInstance()->getKeyItemSlotLimitByMyBag());
-                    static_cast<sItemManager::cItemBag*>(v0_9)->createSlot(sItemManager::cItemBag::ITEM_CATEGORY_JOB_ITEM, sGame::getInstance()->getJobItemSlotLimitByMyBag());
+                    pBag->createSlot(sItemManager::cItemBag::ITEM_CATEGORY_USE_ITEM, sGame::getInstance()->getUseItemSlotLimitByMyBag());
+                    pBag->createSlot(sItemManager::cItemBag::ITEM_CATEGORY_ARMS_ITEM, sGame::getInstance()->getArmItemSlotLimitByMyBag());
+                    pBag->createSlot(sItemManager::cItemBag::ITEM_CATEGORY_MATERIAL_ITEM, sGame::getInstance()->getMaterialItemSlotLimitByMyBag());
+                    pBag->createSlot(sItemManager::cItemBag::ITEM_CATEGORY_KEY_ITEM, sGame::getInstance()->getKeyItemSlotLimitByMyBag());
+                    pBag->createSlot(sItemManager::cItemBag::ITEM_CATEGORY_JOB_ITEM, sGame::getInstance()->getJobItemSlotLimitByMyBag());
                     u32 t0 = mEquipItemSlotNum;
-                    static_cast<cItemBag*>(v0_9)->mEquipItemSlotNum = t0 * (static_cast<sNetworkExt*>(sNetwork::getInstance())->getMyPawnMaxNum() + 1u);
-                    static_cast<sItemManager::cItemBag*>(v0_9)->createSlot(sItemManager::cItemBag::ITEM_CATEGORY_EQUIP_ITEM, t0 * (sItemManager::getInstance()->getMyPawnSlotNum() + 1u));
-                    static_cast<sItemManager::cItemBag*>(v0_9)->createList(((((sGame::getInstance()->getArmItemSlotLimitByMyBag() + sGame::getInstance()->mUseItemSlotLimitByMyBag) + sGame::getInstance()->mMaterialItemSlotLimitByMyBag) + sGame::getInstance()->mKeyItemSlotLimitByMyBag) + sGame::getInstance()->mJobItemSlotLimitByMyBag) + static_cast<cItemBag*>(v0_9)->mEquipItemSlotNum);
+                    pBag->mEquipItemSlotNum = t0 * (static_cast<sNetworkExt*>(sNetwork::getInstance())->getMyPawnMaxNum() + 1u);
+                    pBag->createSlot(sItemManager::cItemBag::ITEM_CATEGORY_EQUIP_ITEM, t0 * (sItemManager::getInstance()->getMyPawnSlotNum() + 1u));
+                    pBag->createList(((((sGame::getInstance()->getArmItemSlotLimitByMyBag() + sGame::getInstance()->mUseItemSlotLimitByMyBag) + sGame::getInstance()->mMaterialItemSlotLimitByMyBag) + sGame::getInstance()->mKeyItemSlotLimitByMyBag) + sGame::getInstance()->mJobItemSlotLimitByMyBag) + pBag->mEquipItemSlotNum);
                     static_cast<cItemBag*>(v0_9)->mSortParam[0].mSortType = 1;
-                    static_cast<cItemBag*>(v0_9)->mSortParam[0].mSortDir = 1;
+                    pBag->mSortParam[0].mSortDir = 1;
                     for (unsigned int i31_3 = 2;;) {
                         if ((i31_3 - 1u) != 0) {
                             i31_3 += 0xFFFFFFFFu;
@@ -363,14 +399,14 @@ void sItemManager::createItemSlot(u32 TargetNo) {
                 }
                 case 2:
                 {
-                    static_cast<sItemManager::cItemBag*>(v0_9)->createSlot(sItemManager::cItemBag::ITEM_CATEGORY_USE_ITEM, sGame::getInstance()->getUseItemSlotLimitByStorageEx());
-                    static_cast<sItemManager::cItemBag*>(v0_9)->createSlot(sItemManager::cItemBag::ITEM_CATEGORY_ARMS_ITEM, sGame::getInstance()->getArmItemSlotLimitByStorageEx());
-                    static_cast<sItemManager::cItemBag*>(v0_9)->createSlot(sItemManager::cItemBag::ITEM_CATEGORY_MATERIAL_ITEM, sGame::getInstance()->getMaterialItemSlotLimitByStorageEx());
-                    static_cast<sItemManager::cItemBag*>(v0_9)->createSlot(sItemManager::cItemBag::ITEM_CATEGORY_JOB_ITEM, sGame::getInstance()->getJobItemSlotLimitByStorageEx());
-                    static_cast<sItemManager::cItemBag*>(v0_9)->createSlot(sItemManager::cItemBag::ITEM_CATEGORY_ALL_ITEM, sGame::getInstance()->getAllItemSlotLimitByStorageEx());
-                    static_cast<sItemManager::cItemBag*>(v0_9)->createList((((sGame::getInstance()->getArmItemSlotLimitByStorageEx() + sGame::getInstance()->mUseItemSlotLimitByStorageEx) + sGame::getInstance()->mMaterialItemSlotLimitByStorageEx) + sGame::getInstance()->mJobItemSlotLimitByStorageEx) + sGame::getInstance()->mAllItemSlotLimitByStorageEx);
+                    pBag->createSlot(sItemManager::cItemBag::ITEM_CATEGORY_USE_ITEM, sGame::getInstance()->getUseItemSlotLimitByStorageEx());
+                    pBag->createSlot(sItemManager::cItemBag::ITEM_CATEGORY_ARMS_ITEM, sGame::getInstance()->getArmItemSlotLimitByStorageEx());
+                    pBag->createSlot(sItemManager::cItemBag::ITEM_CATEGORY_MATERIAL_ITEM, sGame::getInstance()->getMaterialItemSlotLimitByStorageEx());
+                    pBag->createSlot(sItemManager::cItemBag::ITEM_CATEGORY_JOB_ITEM, sGame::getInstance()->getJobItemSlotLimitByStorageEx());
+                    pBag->createSlot(sItemManager::cItemBag::ITEM_CATEGORY_ALL_ITEM, sGame::getInstance()->getAllItemSlotLimitByStorageEx());
+                    pBag->createList((((sGame::getInstance()->getArmItemSlotLimitByStorageEx() + sGame::getInstance()->mUseItemSlotLimitByStorageEx) + sGame::getInstance()->mMaterialItemSlotLimitByStorageEx) + sGame::getInstance()->mJobItemSlotLimitByStorageEx) + sGame::getInstance()->mAllItemSlotLimitByStorageEx);
                     static_cast<cItemBag*>(v0_9)->mSortParam[0].mSortType = 1;
-                    static_cast<cItemBag*>(v0_9)->mSortParam[0].mSortDir = 1;
+                    pBag->mSortParam[0].mSortDir = 1;
                     for (unsigned int i23_3 = 2;;) {
                         if ((i23_3 - 1u) != 0) {
                             i23_3 += 0xFFFFFFFFu;
@@ -406,10 +442,10 @@ void sItemManager::createItemSlot(u32 TargetNo) {
                 }
                 case 3:
                 {
-                    static_cast<sItemManager::cItemBag*>(v0_9)->createSlot(sItemManager::cItemBag::ITEM_CATEGORY_USE_ITEM, static_cast<sItemManager::cItemBag*>(v0_9)->getUseItemSlotNum());
-                    static_cast<sItemManager::cItemBag*>(v0_9)->createList(static_cast<sItemManager::cItemBag*>(v0_9)->getUseItemSlotNum());
+                    pBag->createSlot(sItemManager::cItemBag::ITEM_CATEGORY_USE_ITEM, pBag->getUseItemSlotNum());
+                    pBag->createList(pBag->getUseItemSlotNum());
                     static_cast<cItemBag*>(v0_9)->mSortParam[0].mSortType = 1;
-                    static_cast<cItemBag*>(v0_9)->mSortParam[0].mSortDir = 1;
+                    pBag->mSortParam[0].mSortDir = 1;
                     for (unsigned int i15_0 = 2;;) {
                         if ((i15_0 - 1u) != 0) {
                             i15_0 += 0xFFFFFFFFu;
@@ -445,10 +481,10 @@ void sItemManager::createItemSlot(u32 TargetNo) {
                 }
                 case 4:
                 {
-                    static_cast<sItemManager::cItemBag*>(v0_9)->createSlot(sItemManager::cItemBag::ITEM_CATEGORY_ALL_ITEM, static_cast<sItemManager::cItemBag*>(v0_9)->getAllItemSlotNum());
-                    static_cast<sItemManager::cItemBag*>(v0_9)->createList(static_cast<sItemManager::cItemBag*>(v0_9)->getAllItemSlotNum());
+                    pBag->createSlot(sItemManager::cItemBag::ITEM_CATEGORY_ALL_ITEM, pBag->getAllItemSlotNum());
+                    pBag->createList(pBag->getAllItemSlotNum());
                     static_cast<cItemBag*>(v0_9)->mSortParam[0].mSortType = 1;
-                    static_cast<cItemBag*>(v0_9)->mSortParam[0].mSortDir = 1;
+                    pBag->mSortParam[0].mSortDir = 1;
                     for (unsigned int i8_0 = 2;;) {
                         if ((i8_0 - 1u) != 0) {
                             i8_0 += 0xFFFFFFFFu;
@@ -484,19 +520,19 @@ void sItemManager::createItemSlot(u32 TargetNo) {
                 }
                 case 5:
                 {
-                    static_cast<sItemManager::cItemBag*>(v0_9)->createSlot(sItemManager::cItemBag::ITEM_CATEGORY_ALL_ITEM, static_cast<sItemManager::cItemBag*>(v0_9)->getAllItemSlotNum());
-                    static_cast<sItemManager::cItemBag*>(v0_9)->createList(static_cast<sItemManager::cItemBag*>(v0_9)->getAllItemSlotNum());
+                    pBag->createSlot(sItemManager::cItemBag::ITEM_CATEGORY_ALL_ITEM, pBag->getAllItemSlotNum());
+                    pBag->createList(pBag->getAllItemSlotNum());
                     static_cast<cItemBag*>(v0_9)->mSortParam[0].mSortType = 1;
-                    static_cast<cItemBag*>(v0_9)->mSortParam[0].mSortDir = 1;
+                    pBag->mSortParam[0].mSortDir = 1;
                     i0_0 = 2;
                     break;
                 }
                 case 6:
                 {
-                    static_cast<sItemManager::cItemBag*>(v0_9)->createSlot(sItemManager::cItemBag::ITEM_CATEGORY_ALL_ITEM, static_cast<sItemManager::cItemBag*>(v0_9)->getAllItemSlotNum());
-                    static_cast<sItemManager::cItemBag*>(v0_9)->createList(static_cast<sItemManager::cItemBag*>(v0_9)->getAllItemSlotNum());
+                    pBag->createSlot(sItemManager::cItemBag::ITEM_CATEGORY_ALL_ITEM, pBag->getAllItemSlotNum());
+                    pBag->createList(pBag->getAllItemSlotNum());
                     static_cast<cItemBag*>(v0_9)->mSortParam[0].mSortType = 1;
-                    static_cast<cItemBag*>(v0_9)->mSortParam[0].mSortDir = 1;
+                    pBag->mSortParam[0].mSortDir = 1;
                     i0_0 = 2;
                     break;
                 }
@@ -546,7 +582,6 @@ void sItemManager::createItemSlot(u32 TargetNo) {
 }
 
 sItemManager::cItemBag* sItemManager::setLinkItem(nCharacterData::ITEM_BAG_TYPE no) {
-    // Approximate from the ELF
     if (static_cast<unsigned int>(no) < mBag.mLength) {
         return static_cast<cItemBag*>(mBag.mpArray[no]);
     } else {
@@ -554,9 +589,39 @@ sItemManager::cItemBag* sItemManager::setLinkItem(nCharacterData::ITEM_BAG_TYPE 
     }
 }
 
-__attribute__((weak)) sItemManager::cItemBag* sItemManager::setLinkItem(nItem::E_STORAGE_TYPE no) {
-    DDON_STUB("sItemManager::setLinkItem")
-    return nullptr;
+sItemManager::cItemBag* sItemManager::setLinkItem(nItem::E_STORAGE_TYPE no) {
+    nCharacterData::ITEM_BAG_TYPE type = nCharacterData::ITEM_BAG_TYPE_MAX;
+    switch (no) {
+    case static_cast<nItem::E_STORAGE_TYPE>(0):
+    case static_cast<nItem::E_STORAGE_TYPE>(1):
+    case static_cast<nItem::E_STORAGE_TYPE>(2):
+    case static_cast<nItem::E_STORAGE_TYPE>(3):
+    case static_cast<nItem::E_STORAGE_TYPE>(13):
+    case static_cast<nItem::E_STORAGE_TYPE>(220):
+        type = nCharacterData::ITEM_BAG_TYPE_PL;
+        break;
+    case static_cast<nItem::E_STORAGE_TYPE>(15):
+        type = nCharacterData::ITEM_BAG_TYPE_POST;
+        break;
+    case static_cast<nItem::E_STORAGE_TYPE>(16):
+        type = nCharacterData::ITEM_BAG_TYPE_STORAGE;
+        break;
+    case static_cast<nItem::E_STORAGE_TYPE>(17):
+        type = nCharacterData::ITEM_BAG_TYPE_EX_STORAGE;
+        break;
+    case static_cast<nItem::E_STORAGE_TYPE>(23):
+        type = nCharacterData::ITEM_BAG_TYPE_TEMPORARY;
+        break;
+    case static_cast<nItem::E_STORAGE_TYPE>(30):
+        type = nCharacterData::ITEM_BAG_TYPE_BAGGAGE_FREE;
+        break;
+    case static_cast<nItem::E_STORAGE_TYPE>(31):
+        type = nCharacterData::ITEM_BAG_TYPE_BAGGAGE_RENTAL01;
+        break;
+    default:
+        break;
+    }
+    return this->setLinkItem(type);
 }
 
 rItemList::rItemParam* sItemManager::getItemParam(u32 ItemNo) const {
@@ -575,14 +640,137 @@ rItemList::rItemParam* sItemManager::getItemParamByIndex(u32 index) {
     }
 }
 
-__attribute__((weak)) nItem::E_STORAGE_TYPE sItemManager::getItemNetStorageType(nItem::E_STORAGE_TYPE group, rItemList::rItemParam* pParam) {
-    DDON_STUB("sItemManager::getItemNetStorageType")
-    return {};
+nItem::E_STORAGE_TYPE sItemManager::getItemNetStorageType(nItem::E_STORAGE_TYPE group, rItemList::rItemParam* pParam) {
+    nItem::E_STORAGE_TYPE netStorageType = nItem::STORAGE_TYPE_INVALID;
+    if (pParam == nullptr) {
+        return netStorageType;
+    }
+    switch (group) {
+    case nItem::STORAGE_TYPE_GROUP_BAG:
+        switch (pParam->getItemCategory()) {
+        case rItemList::CATEGORY_USE_ITEM:
+            netStorageType = nItem::STORAGE_TYPE_BAG_USE;
+            break;
+        case rItemList::CATEGORY_MATERIAL_ITEM:
+            netStorageType = nItem::STORAGE_TYPE_BAG_MATERIAL;
+            break;
+        case rItemList::CATEGORY_ARMS:
+            netStorageType = nItem::STORAGE_TYPE_BAG_EQUIP;
+            break;
+        case rItemList::CATEGORY_KEY_ITEM:
+            netStorageType = nItem::STORAGE_TYPE_KEY;
+            break;
+        case rItemList::CATEGORY_JOB_ITEM:
+            netStorageType = nItem::STORAGE_TYPE_BAG_JOB;
+            break;
+        default:
+            break;
+        }
+        break;
+    case nItem::STORAGE_TYPE_GROUP_STORAGE:
+        netStorageType = nItem::STORAGE_TYPE_STORAGE_ALL;
+        break;
+    case nItem::STORAGE_TYPE_REWARD:
+        netStorageType = nItem::STORAGE_TYPE_REWARD;
+        break;
+    case nItem::STORAGE_TYPE_POST:
+        netStorageType = nItem::STORAGE_TYPE_POST;
+        break;
+    case nItem::STORAGE_TYPE_STORAGE_EX1_ALL:
+        netStorageType = nItem::STORAGE_TYPE_STORAGE_EX1_ALL;
+        break;
+    case nItem::STORAGE_TYPE_TEMPORARY_USE_BAG:
+        netStorageType = nItem::STORAGE_TYPE_TEMPORARY_USE_BAG;
+        break;
+    case nItem::STORAGE_TYPE_BAGGAGE_FREE:
+        netStorageType = nItem::STORAGE_TYPE_BAGGAGE_FREE;
+        break;
+    case nItem::STORAGE_TYPE_BAGGAGE_RENTAL01:
+        netStorageType = nItem::STORAGE_TYPE_BAGGAGE_RENTAL01;
+        break;
+    case nItem::STORAGE_TYPE_BAGGAGE_RENTAL02:
+        netStorageType = nItem::STORAGE_TYPE_BAGGAGE_RENTAL02;
+        break;
+    default:
+        if (static_cast<s32>(group) < nItem::STORAGE_TYPE_MAX) {
+            netStorageType = group;
+        }
+        break;
+    }
+    return netStorageType;
 }
 
-__attribute__((weak)) nItem::E_STORAGE_TYPE sItemManager::getItemNetStorageType(nCharacterData::ITEM_BAG_TYPE type, sItemManager::cItemBag::ITEM_CATEGORY category) {
-    DDON_STUB("sItemManager::getItemNetStorageType")
-    return {};
+nItem::E_STORAGE_TYPE sItemManager::getItemNetStorageType(nCharacterData::ITEM_BAG_TYPE type, sItemManager::cItemBag::ITEM_CATEGORY category) {
+    nItem::E_STORAGE_TYPE netStorageType = nItem::STORAGE_TYPE_INVALID;
+    nItem::E_STORAGE_TYPE group = getItemBagGroupeType(type);
+    switch (group) {
+    case nItem::STORAGE_TYPE_GROUP_BAG:
+        switch (category) {
+        case cItemBag::ITEM_CATEGORY_USE_ITEM:
+            netStorageType = nItem::STORAGE_TYPE_BAG_USE;
+            break;
+        case cItemBag::ITEM_CATEGORY_MATERIAL_ITEM:
+            netStorageType = nItem::STORAGE_TYPE_BAG_MATERIAL;
+            break;
+        case cItemBag::ITEM_CATEGORY_ARMS_ITEM:
+            netStorageType = nItem::STORAGE_TYPE_BAG_EQUIP;
+            break;
+        case cItemBag::ITEM_CATEGORY_KEY_ITEM:
+            netStorageType = nItem::STORAGE_TYPE_KEY;
+            break;
+        case cItemBag::ITEM_CATEGORY_JOB_ITEM:
+            netStorageType = nItem::STORAGE_TYPE_BAG_JOB;
+            break;
+        default:
+            break;
+        }
+        break;
+    case nItem::STORAGE_TYPE_TEMPORARY_USE_BAG:
+        switch (category) {
+        case cItemBag::ITEM_CATEGORY_USE_ITEM:
+            netStorageType = nItem::STORAGE_TYPE_TEMPORARY_USE_BAG;
+            break;
+        case cItemBag::ITEM_CATEGORY_MATERIAL_ITEM:
+            netStorageType = nItem::STORAGE_TYPE_BAG_MATERIAL;
+            break;
+        case cItemBag::ITEM_CATEGORY_ARMS_ITEM:
+            netStorageType = nItem::STORAGE_TYPE_BAG_EQUIP;
+            break;
+        case cItemBag::ITEM_CATEGORY_KEY_ITEM:
+            netStorageType = nItem::STORAGE_TYPE_KEY;
+            break;
+        case cItemBag::ITEM_CATEGORY_JOB_ITEM:
+            netStorageType = nItem::STORAGE_TYPE_BAG_JOB;
+            break;
+        default:
+            break;
+        }
+        break;
+    case nItem::STORAGE_TYPE_GROUP_STORAGE:
+        netStorageType = nItem::STORAGE_TYPE_STORAGE_ALL;
+        break;
+    case nItem::STORAGE_TYPE_STORAGE_EX1_ALL:
+        netStorageType = nItem::STORAGE_TYPE_STORAGE_EX1_ALL;
+        break;
+    case nItem::STORAGE_TYPE_REWARD:
+        netStorageType = nItem::STORAGE_TYPE_REWARD;
+        break;
+    case nItem::STORAGE_TYPE_POST:
+        netStorageType = nItem::STORAGE_TYPE_POST;
+        break;
+    case nItem::STORAGE_TYPE_BAGGAGE_FREE:
+        netStorageType = nItem::STORAGE_TYPE_BAGGAGE_FREE;
+        break;
+    case nItem::STORAGE_TYPE_BAGGAGE_RENTAL01:
+        netStorageType = nItem::STORAGE_TYPE_BAGGAGE_RENTAL01;
+        break;
+    case nItem::STORAGE_TYPE_BAGGAGE_RENTAL02:
+        netStorageType = nItem::STORAGE_TYPE_BAGGAGE_RENTAL02;
+        break;
+    default:
+        break;
+    }
+    return netStorageType;
 }
 
 nCharacterData::ITEM_BAG_TYPE sItemManager::getItemBagType(nItem::E_STORAGE_TYPE group) {
@@ -625,9 +813,73 @@ nCharacterData::ITEM_BAG_TYPE sItemManager::getItemBagType(nItem::E_STORAGE_TYPE
     }
 }
 
-__attribute__((weak)) nCharacterData::ITEM_BAG_TYPE sItemManager::getItemBagTypeToServer(nItem::E_STORAGE_TYPE type) {
-    DDON_STUB("sItemManager::getItemBagTypeToServer")
-    return {};
+nCharacterData::ITEM_BAG_TYPE sItemManager::getItemBagTypeToServer(nItem::E_STORAGE_TYPE type) {
+    switch (static_cast<unsigned int>(type - 1)) {
+        case 0:
+        {
+            return nCharacterData::ITEM_BAG_TYPE_PL;
+        }
+        case 1:
+        {
+            return nCharacterData::ITEM_BAG_TYPE_PL;
+        }
+        case 2:
+        {
+            return nCharacterData::ITEM_BAG_TYPE_PL;
+        }
+        case 6:
+        {
+            return nCharacterData::ITEM_BAG_TYPE_PL;
+        }
+        case 10:
+        {
+            return nCharacterData::ITEM_BAG_TYPE_PL;
+        }
+        case 11:
+        {
+            return nCharacterData::ITEM_BAG_TYPE_PL;
+        }
+        case 12:
+        {
+            return nCharacterData::ITEM_BAG_TYPE_PL;
+        }
+        case 14:
+        {
+            return nCharacterData::ITEM_BAG_TYPE_POST;
+        }
+        case 15:
+        {
+            return nCharacterData::ITEM_BAG_TYPE_STORAGE;
+        }
+        case 16:
+        {
+            return nCharacterData::ITEM_BAG_TYPE_EX_STORAGE;
+        }
+        case 18:
+        {
+            return nCharacterData::ITEM_BAG_TYPE_PL;
+        }
+        case 19:
+        {
+            return nCharacterData::ITEM_BAG_TYPE_PL;
+        }
+        case 22:
+        {
+            return nCharacterData::ITEM_BAG_TYPE_TEMPORARY;
+        }
+        case 29:
+        {
+            return nCharacterData::ITEM_BAG_TYPE_BAGGAGE_FREE;
+        }
+        case 30:
+        {
+            return nCharacterData::ITEM_BAG_TYPE_BAGGAGE_RENTAL01;
+        }
+        default:
+        {
+            return nCharacterData::ITEM_BAG_TYPE_MAX;
+        }
+    }
 }
 
 nItem::E_STORAGE_TYPE sItemManager::getItemBagGroupeType(nItem::E_STORAGE_TYPE type) {
@@ -692,14 +944,42 @@ nItem::E_STORAGE_TYPE sItemManager::getItemBagGroupeType(nItem::E_STORAGE_TYPE t
     }
 }
 
-__attribute__((weak)) nItem::E_STORAGE_TYPE sItemManager::getItemBagGroupeType(nCharacterData::ITEM_BAG_TYPE type) {
-    DDON_STUB("sItemManager::getItemBagGroupeType")
-    return {};
+nItem::E_STORAGE_TYPE sItemManager::getItemBagGroupeType(nCharacterData::ITEM_BAG_TYPE type) {
+    if (static_cast<int>(type) <= 6) {
+        return elf_convTable_1bf4500[type];
+    } else {
+        return nItem::STORAGE_TYPE_INVALID;
+    }
 }
 
-__attribute__((weak)) void sItemManager::getServerStorageList(CommonU8Vec& storageList, nCharacterData::ITEM_BAG_TYPE type) {
-    DDON_STUB("sItemManager::getServerStorageList")
-    /* stub */
+void sItemManager::getServerStorageList(CommonU8Vec& storageList, nCharacterData::ITEM_BAG_TYPE type) {
+    static const u32 bag_type_storage_table[1] = { 16 };
+    static const u32 bag_type_pl_table[9] = { 1, 2, 3, 13, 7, 11, 19, 12, 20 };
+    static const u32 bag_type_ex_table[1] = { 17 };
+    static const u32 bag_type_temp_table[1] = { 23 };
+    static const u32 bag_type_post_table[1] = { 15 };
+    static const u32 bag_type_baggage_free_table[1] = { 30 };
+    static const u32 bag_type_baggage_rental01_table[1] = { 31 };
+    typedef struct {
+        const u32* mpTable;
+        u32 mNum;
+    } TABLE_DATA;
+    static const TABLE_DATA storage_list_table[7] = {
+        { bag_type_storage_table, 1 },
+        { bag_type_pl_table, 9 },
+        { bag_type_ex_table, 1 },
+        { bag_type_temp_table, 1 },
+        { bag_type_post_table, 1 },
+        { bag_type_baggage_free_table, 1 },
+        { bag_type_baggage_rental01_table, 1 },
+    };
+    for (u32 i = 0; i < storage_list_table[type].mNum; ++i) {
+        const u32* pTable = storage_list_table[type].mpTable;
+        CDataCommonU8* pData = new (16u) CDataCommonU8(pTable[i]);
+        if (pData != nullptr) {
+            storageList.add(pData);
+        }
+    }
 }
 
 u32 sItemManager::getItemListNum() {
@@ -710,9 +990,38 @@ u32 sItemManager::getItemListNum() {
     }
 }
 
-__attribute__((weak)) s32 sItemManager::getItemSysLogCallSub(CItemUpdateResult* pData) {
-    DDON_STUB("sItemManager::getItemSysLogCallSub")
-    return {};
+s32 sItemManager::getItemSysLogCallSub(CItemUpdateResult* pData) {
+    if (pData != nullptr) {
+        u8 t0 = pData->m_ItemInfo.m_ucStorageType;
+        if (t0 <= 33) {
+            if (((0x2E09BB88Eul >> (t0 & 63)) & 1ul) != 0) {
+                if (static_cast<unsigned int>(t0 - 1) <= 30) {
+                    unsigned int t1 = [](unsigned int x) -> unsigned int { switch (x) { case 0u: return 1; case 1u: return 1; case 2u: return 1; case 3u: return 7; case 4u: return 7; case 5u: return 7; case 6u: return 1; case 7u: return 7; case 8u: return 7; case 9u: return 7; case 10u: return 1; case 11u: return 1; case 12u: return 1; case 13u: return 7; case 14u: return 4; case 15u: return 0; case 16u: return 2; case 17u: return 7; case 18u: return 1; case 19u: return 1; case 20u: return 7; case 21u: return 7; case 22u: return 3; case 23u: return 7; case 24u: return 7; case 25u: return 7; case 26u: return 7; case 27u: return 7; case 28u: return 7; case 29u: return 5; case 30u: return 6; default: return 1; } }(static_cast<unsigned int>(t0 - 1));
+                    if (((0x604DDC47ul >> (static_cast<unsigned int>(t0 - 1) & 63)) & 1ul) != 0) {
+                        u32 t2 = mBag.mLength;
+                        if (t1 < t2) {
+                            MtObject* * t3 = mBag.mpArray;
+                            MtObject* t4 = t3[t1];
+                            if (t4 != nullptr) {
+                                u32 itemNum = pData->m_ItemInfo.m_unItemNum;
+                                u32 index = 0;
+                                if (static_cast<sItemManager::cItemBag*>(t4)->searchItemUID(pData->m_ItemInfo.m_wstrUID.ptr(), &index)) {
+                                    cItemBag* pBag = static_cast<cItemBag*>(t4);
+                                    if (pBag->mItemList.mpArray[index] != nullptr) {
+                                        if (static_cast<sItemManager::cItemParamList*>(pBag->mItemList.mpArray[index])->getItemParam() != nullptr) {
+                                            return static_cast<s32>(itemNum - static_cast<sItemManager::cItemParamList*>(pBag->mItemList.mpArray[index])->getItemParam()->mItemParam.mItemNum_Guard);
+                                        }
+                                    }
+                                }
+                                return static_cast<s32>(itemNum);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
 }
 
 __attribute__((weak)) void sItemManager::getItemSysLogCall(void* packet) {
@@ -720,14 +1029,187 @@ __attribute__((weak)) void sItemManager::getItemSysLogCall(void* packet) {
     /* stub */
 }
 
-__attribute__((weak)) void sItemManager::addGoldToServer(u32 addNum, u32 totalNum, u32 type, u32 extraNum, bool isLog) {
-    DDON_STUB("sItemManager::addGoldToServer")
-    /* stub */
+void sItemManager::addGoldToServer(u32 addNum, u32 totalNum, u32 type, u32 extraNum, bool isLog) {
+    switch (type - 1u) {
+        case 0:
+        {
+            static_cast<sGUIExt*>(sGUI::getInstance())->addGainInfoQueue(1u, static_cast<s32>(addNum), static_cast<s32>(extraNum));
+            mPoint[1] = totalNum;
+            if (totalNum > 0x7A11Fu) {
+                static_cast<sNetworkExt*>(sNetwork::getInstance())->requestAward(8);
+                if (static_cast<int>(addNum) > 0) {
+                    if (isLog) {
+                        sChat* t0 = sChat::getInstance();
+                        t0->addMessage(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgSystemLog(), 128u), 20, static_cast<MT_CTSTR>(nullptr), true, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<s32>(addNum), static_cast<s32>(totalNum), 0u, 0u, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0);
+                    }
+                }
+            } else {
+                if (static_cast<int>(addNum) > 0) {
+                    if (isLog) {
+                        sChat* t0 = sChat::getInstance();
+                        t0->addMessage(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgSystemLog(), 128u), 20, static_cast<MT_CTSTR>(nullptr), true, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<s32>(addNum), static_cast<s32>(totalNum), 0u, 0u, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0);
+                    }
+                }
+            }
+            break;
+        }
+        case 1:
+        {
+            static_cast<sGUIExt*>(sGUI::getInstance())->addGainInfoQueue(2u, static_cast<s32>(addNum), static_cast<s32>(extraNum));
+            mPoint[2] = totalNum;
+            if (static_cast<int>(addNum) > 0) {
+                if (isLog) {
+                    sChat* t1 = sChat::getInstance();
+                    t1->addMessage(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgSystemLog(), 129u), 20, static_cast<MT_CTSTR>(nullptr), true, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<s32>(addNum), static_cast<s32>(totalNum), 0u, 0u, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0);
+                }
+            }
+            break;
+        }
+        case 2:
+        {
+            static_cast<sGUIExt*>(sGUI::getInstance())->addGainInfoQueue(3u, static_cast<s32>(addNum), static_cast<s32>(extraNum));
+            mPoint[3] = totalNum;
+            if (static_cast<int>(addNum) > 0) {
+                if (isLog) {
+                    sChat* t2 = sChat::getInstance();
+                    t2->addMessage(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgSystemLog(), 130u), 20, static_cast<MT_CTSTR>(nullptr), true, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<s32>(addNum), static_cast<s32>(totalNum), 0u, 0u, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0);
+                }
+            }
+            break;
+        }
+        case 3:
+        {
+            static_cast<sGUIExt*>(sGUI::getInstance())->addGainInfoQueue(5u, static_cast<s32>(addNum), static_cast<s32>(extraNum));
+            mPoint[4] = totalNum;
+            if (static_cast<int>(addNum) > 0) {
+                if (isLog) {
+                    sChat* t3 = sChat::getInstance();
+                    t3->addMessage(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgSystemLog(), 190u), 20, static_cast<MT_CTSTR>(nullptr), true, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<s32>(addNum), static_cast<s32>(totalNum), 0u, 0u, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0);
+                }
+            }
+            break;
+        }
+        case 4:
+        {
+            static_cast<sGUIExt*>(sGUI::getInstance())->addGainInfoQueue(4u, static_cast<s32>(addNum), 0);
+            mPoint[5] = totalNum;
+            if (static_cast<int>(addNum) > 0) {
+                if (isLog) {
+                    sChat* t4 = sChat::getInstance();
+                    t4->addMessage(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgSystemLog(), 189u), 20, static_cast<MT_CTSTR>(nullptr), true, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<s32>(addNum), static_cast<s32>(totalNum), 0u, 0u, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0);
+                }
+            }
+            break;
+        }
+        case 5:
+        {
+            static_cast<sGUIExt*>(sGUI::getInstance())->addGainInfoQueue(6u, static_cast<s32>(addNum), static_cast<s32>(extraNum));
+            mPoint[6] = totalNum;
+            if (static_cast<int>(addNum) > 0) {
+                if (isLog) {
+                    sChat* t5 = sChat::getInstance();
+                    t5->addMessage(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgSystemLog(), 229u), 20, static_cast<MT_CTSTR>(nullptr), true, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<s32>(addNum), static_cast<s32>(totalNum), 0u, 0u, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0);
+                }
+            }
+            break;
+        }
+        case 7:
+        {
+            mPoint[8] = totalNum;
+            break;
+        }
+        default:
+        {
+            break;
+        }
+    }
 }
 
-__attribute__((weak)) void sItemManager::subGoldToServer(u32 subNum, u32 totalNum, u32 type, bool isLog) {
-    DDON_STUB("sItemManager::subGoldToServer")
-    /* stub */
+void sItemManager::subGoldToServer(u32 subNum, u32 totalNum, u32 type, bool isLog) {
+    switch (type - 1u) {
+        case 0:
+        {
+            mPoint[1] = totalNum;
+            if (subNum != 0) {
+                if (isLog) {
+                    sChat* t0 = sChat::getInstance();
+                    t0->addMessage(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgSystemLog(), 201u), 20, static_cast<MT_CTSTR>(nullptr), true, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<s32>(subNum), static_cast<s32>(totalNum), 0u, 0u, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0);
+                }
+            }
+            break;
+        }
+        case 1:
+        {
+            mPoint[2] = totalNum;
+            if (subNum != 0) {
+                if (isLog) {
+                    sChat* t1 = sChat::getInstance();
+                    t1->addMessage(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgSystemLog(), 200u), 20, static_cast<MT_CTSTR>(nullptr), true, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<s32>(subNum), static_cast<s32>(totalNum), 0u, 0u, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0);
+                }
+            }
+            break;
+        }
+        case 2:
+        {
+            mPoint[3] = totalNum;
+            if (subNum != 0) {
+                if (isLog) {
+                    sChat* t2 = sChat::getInstance();
+                    t2->addMessage(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgSystemLog(), 199u), 20, static_cast<MT_CTSTR>(nullptr), true, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<s32>(subNum), static_cast<s32>(totalNum), 0u, 0u, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0);
+                }
+            }
+            break;
+        }
+        case 3:
+        {
+            mPoint[4] = totalNum;
+            if (subNum != 0) {
+                if (isLog) {
+                    sChat* t3 = sChat::getInstance();
+                    t3->addMessage(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgSystemLog(), 197u), 20, static_cast<MT_CTSTR>(nullptr), true, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<s32>(subNum), static_cast<s32>(totalNum), 0u, 0u, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0);
+                }
+            }
+            break;
+        }
+        case 4:
+        {
+            mPoint[5] = totalNum;
+            if (subNum != 0) {
+                if (isLog) {
+                    sChat* t4 = sChat::getInstance();
+                    t4->addMessage(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgSystemLog(), 198u), 20, static_cast<MT_CTSTR>(nullptr), true, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<s32>(subNum), static_cast<s32>(totalNum), 0u, 0u, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0);
+                }
+            }
+            break;
+        }
+        case 5:
+        {
+            mPoint[6] = totalNum;
+            if (subNum != 0) {
+                if (isLog) {
+                    sChat* t5 = sChat::getInstance();
+                    t5->addMessage(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgSystemLog(), 231u), 20, static_cast<MT_CTSTR>(nullptr), true, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<s32>(subNum), static_cast<s32>(totalNum), 0u, 0u, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0);
+                }
+            }
+            break;
+        }
+        case 7:
+        {
+            mPoint[8] = totalNum;
+            if (subNum != 0) {
+                if (isLog) {
+                    sChat* t6 = sChat::getInstance();
+                    MT_CTSTR t7 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgSystemLog(), 238u);
+                    t6->addMessage(t7, 20, static_cast<MT_CTSTR>(nullptr), true, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 114u), static_cast<MT_CTSTR>(nullptr), 0, 0, 0u, 0u, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0);
+                }
+            }
+            break;
+        }
+        default:
+        {
+            break;
+        }
+    }
 }
 
 void sItemManager::setGoldToServer(u32 totalNum, u32 type) {
@@ -776,7 +1258,6 @@ void sItemManager::setGoldToServerDirect(u32 totalNum, u32 type) {
 }
 
 u64 sItemManager::getGp() {
-    // Approximate from the ELF
     if (scePthreadMutexLock(&mGPControl.mCS.mCSection) != 0) {
         abort();
     }
@@ -800,7 +1281,6 @@ u64 sItemManager::getGp() {
 }
 
 u32 sItemManager::reqGetGP() {
-    // Approximate from the ELF
     if (scePthreadMutexLock(&mGPControl.mCS.mCSection) != 0) {
         abort();
     }
@@ -844,7 +1324,6 @@ void sItemManager::setGpUseLimit(s64 useLimit) {
 }
 
 void sItemManager::setJobEquip(nCharacterData::stEquipData& Data, u8 job) {
-    // Approximate from the ELF
     u32 jobIndex = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(job));
     Data.setEquip(static_cast<u8>(1), sItemManager::equip_tbl[jobIndex].wepMain, static_cast<u8>(0));
     Data.setEquip(static_cast<u8>(2), sItemManager::equip_tbl[jobIndex].wepSub, static_cast<u8>(0));
@@ -864,7 +1343,6 @@ bool sItemManager::isWeaponCategory(nCharacterData::EQUIP_CATEGORY category) {
         static_cast<const nCharacterData::EQUIP_CATEGORY>(1),
         static_cast<const nCharacterData::EQUIP_CATEGORY>(2),
     };
-    // Approximate from the ELF
     u32 index = 0;
     const nCharacterData::EQUIP_CATEGORY* p2 = mEquipCategoey;
     do {
@@ -889,7 +1367,6 @@ bool sItemManager::isArmorCategory(nCharacterData::EQUIP_CATEGORY category) {
         static_cast<const nCharacterData::EQUIP_CATEGORY>(10),
         static_cast<const nCharacterData::EQUIP_CATEGORY>(11),
     };
-    // Approximate from the ELF
     u32 index = 0;
     const nCharacterData::EQUIP_CATEGORY* p2 = mEquipCategoey;
     do {
@@ -945,8 +1422,8 @@ void sItemManager::resetWaitNotice(u8 type) {
         u32 i = 1;
         for (u32 v0_3 = v0_1;;) {
             if (v0_0 != nullptr) {
-                if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(v0_0) + 16)) != 0) {
-                    stRequest* pReq = static_cast<stRequest*>(v0_0);
+                stRequest* pReq = static_cast<stRequest*>(v0_0);
+                if (pReq->mpFunc != static_cast<sItemManager::EXEC_METHOD>(0)) {
                     if (pReq->getResult()) {
                         if (i >= v0_1) {
                             return;
@@ -1030,7 +1507,7 @@ void sItemManager::releaseItemInfoGmd() {
     mprItemInfoGmd = nullptr;
 }
 
-__attribute__((weak)) void sItemManager::callbackItemResult(void* param) {
+void sItemManager::callbackItemResult(void* param) {
 }
 
 __attribute__((weak)) s32 sItemManager::getEquipItemToTotalBagEmptySlotNum(u32 charID, u8 charType) {
@@ -1043,9 +1520,13 @@ __attribute__((weak)) s32 sItemManager::createUseItemList(sItemManager::cItemBag
     return {};
 }
 
-__attribute__((weak)) void sItemManager::releseRequestCommand() {
-    DDON_STUB("sItemManager::releseRequestCommand")
-    /* stub */
+void sItemManager::releseRequestCommand() {
+    if (mRequest.length() == 0) {
+        return;
+    }
+    for (u32 i = 0; i < mRequest.length(); i++) {
+        mRequest.erase(i);
+    }
 }
 
 __attribute__((weak)) bool sItemManager::isEmptyItemAdd(nCharacterData::ITEM_BAG_TYPE type, MtTypedArray<sItemManager::cItemList>& list, MtTypedArray<sItemManager::cItemList>& retList) {
@@ -1053,24 +1534,122 @@ __attribute__((weak)) bool sItemManager::isEmptyItemAdd(nCharacterData::ITEM_BAG
     return {};
 }
 
-__attribute__((weak)) nCharacter::E_WALLET_POINT_TYPE sItemManager::isCurrency(u32 itemNo) {
-    DDON_STUB("sItemManager::isCurrency")
-    return {};
+nCharacter::E_WALLET_POINT_TYPE sItemManager::isCurrency(u32 itemNo) {
+    nCharacter::E_WALLET_POINT_TYPE b3_8;
+    if (mpItemParamList == nullptr) {
+        b3_8 = nCharacter::WALLET_POINT_TYPE_INVALID;
+    } else {
+        rItemList::rItemParam* pItemParam = mpItemParamList->getItemList(itemNo);
+        if (pItemParam == nullptr) {
+            b3_8 = nCharacter::WALLET_POINT_TYPE_INVALID;
+        } else {
+            if (pItemParam->mParamNum == 0) {
+                b3_8 = nCharacter::WALLET_POINT_TYPE_INVALID;
+            } else {
+                for (unsigned int i0_3 = 0;;) {
+                    rItemList::rParam* t0 = pItemParam->getItemParam(i0_3);
+                    if (t0 != nullptr) {
+                        if (t0->mKindType == 124) {
+                            b3_8 = static_cast<nCharacter::E_WALLET_POINT_TYPE>(*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(t0) + 10));
+                            return b3_8;
+                        }
+                    }
+                    if ((i0_3 + 1u) < pItemParam->mParamNum) {
+                        i0_3 += 1u;
+                    } else {
+                        break;
+                    }
+                }
+                b3_8 = nCharacter::WALLET_POINT_TYPE_INVALID;
+            }
+        }
+    }
+    return b3_8;
 }
 
-__attribute__((weak)) void sItemManager::sendSortData(bool isTimeOff) {
-    DDON_STUB("sItemManager::sendSortData")
-    /* stub */
+void sItemManager::sendSortData(bool isTimeOff) {
+    for (u32 i = 0; i < 12; i++) {
+        sendSortDataOnce(i, isTimeOff);
+    }
 }
 
-__attribute__((weak)) void sItemManager::sendSortDataOnce(u32 sortType, bool isTimeOff) {
-    DDON_STUB("sItemManager::sendSortDataOnce")
-    /* stub */
+void sItemManager::sendSortDataOnce(u32 sortType, bool isTimeOff) {
+    if (sortType < 12) {
+        if (mSortData[sortType].mIsUpdate) {
+            const MtTime rTime = static_cast<sNetworkExt*>(sNetwork::getInstance())->getWorldServerTime();
+            MtTime rTmpTime = mSortData[sortType].mSendTime;
+            if (rTmpTime < rTime || isTimeOff) {
+                mSortData[sortType].mIsUpdate = false;
+                static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->setItemSortData(sortType);
+                MtTime rTmpTime = rTime.getTime() + 300;
+                mSortData[sortType].mSendTime = rTmpTime.getTime();
+            }
+        }
+    }
 }
 
-__attribute__((weak)) u8 sItemManager::getSortBinaryIndex(nCharacterData::ITEM_BAG_TYPE bagType, sItemManager::cItemBag::ITEM_CATEGORY category) {
-    DDON_STUB("sItemManager::getSortBinaryIndex")
-    return {};
+u8 sItemManager::getSortBinaryIndex(nCharacterData::ITEM_BAG_TYPE bagType, sItemManager::cItemBag::ITEM_CATEGORY category) {
+    u32 index = 0;
+    cItemBag* pBag = sItemManager::getInstance()->setLinkItem(bagType);
+    if (pBag == nullptr) {
+        return 0;
+    }
+    switch (bagType) {
+    case nCharacterData::ITEM_BAG_TYPE_PL:
+        switch (category) {
+        case cItemBag::ITEM_CATEGORY_USE_ITEM:
+            index = 1;
+            break;
+        case cItemBag::ITEM_CATEGORY_MATERIAL_ITEM:
+            index = 2;
+            break;
+        case cItemBag::ITEM_CATEGORY_ARMS_ITEM:
+            index = 3;
+            break;
+        case cItemBag::ITEM_CATEGORY_KEY_ITEM:
+            index = 4;
+            break;
+        case cItemBag::ITEM_CATEGORY_JOB_ITEM:
+            index = 5;
+            break;
+        default:
+            break;
+        }
+        break;
+    case nCharacterData::ITEM_BAG_TYPE_STORAGE:
+        if (category == cItemBag::ITEM_CATEGORY_ALL_ITEM) {
+            index = 6;
+        }
+        break;
+    case nCharacterData::ITEM_BAG_TYPE_EX_STORAGE:
+        if (category == cItemBag::ITEM_CATEGORY_ALL_ITEM) {
+            index = 7;
+        }
+        break;
+    case nCharacterData::ITEM_BAG_TYPE_BAGGAGE_FREE:
+        if (category == cItemBag::ITEM_CATEGORY_ALL_ITEM) {
+            index = 8;
+        }
+        break;
+    case nCharacterData::ITEM_BAG_TYPE_BAGGAGE_RENTAL01:
+        if (category == cItemBag::ITEM_CATEGORY_ALL_ITEM) {
+            index = 11;
+        }
+        break;
+    case nCharacterData::ITEM_BAG_TYPE_POST:
+        if (category == cItemBag::ITEM_CATEGORY_ALL_ITEM) {
+            index = 9;
+        }
+        break;
+    case nCharacterData::ITEM_BAG_TYPE_TEMPORARY:
+        if (category == cItemBag::ITEM_CATEGORY_ALL_ITEM) {
+            index = 10;
+        }
+        break;
+    default:
+        break;
+    }
+    return index;
 }
 
 void sItemManager::releaseSortBinary(u32 index, bool isUpdate) {
@@ -1104,13 +1683,45 @@ bool sItemManager::isUseBaggageStorage() {
     return true;
 }
 
-__attribute__((weak)) void sItemManager::getFillterStorageList(sItemManager::STORAGE_FILLTER_TYPE type, CommonU32Vec& list) {
-    DDON_STUB("sItemManager::getFillterStorageList")
-    /* stub */
+void sItemManager::getFillterStorageList(sItemManager::STORAGE_FILLTER_TYPE type, CommonU32Vec& list) {
+    static const u32 fillter_all_list_table[7] = { 0, 1, 2, 3, 4, 5, 6 };
+    static const u32 fillter_craft_list_table[5] = { 6, 5, 2, 0, 1 };
+    static const u32 fillter_deliver_list_table[3] = { 0, 1, 2 };
+    static const u32 fillter_shop_list_table[3] = { 0, 1, 2 };
+    static const u32 fillter_equip_list_table[3] = { 0, 1, 2 };
+    static const u32 fillter_post_list_table[4] = { 0, 1, 2, 4 };
+    static const u32 fillter_baggage_free_list_table[6] = { 0, 1, 2, 4, 5, 6 };
+    static const u32 fillter_baggage_list_table[6] = { 0, 1, 2, 4, 5, 6 };
+    static const u32 fillter_itemlist_list_table[3] = { 0, 1, 2 };
+    static const u32 fillter_login_list_table[4] = { 0, 1, 2, 3 };
+    typedef struct {
+        const u32* mpTable;
+        u32 mNum;
+    } TABLE_DATA;
+    static const TABLE_DATA storage_list_table[10] = {
+        { fillter_all_list_table, 7 },
+        { fillter_craft_list_table, 5 },
+        { fillter_deliver_list_table, 3 },
+        { fillter_shop_list_table, 3 },
+        { fillter_equip_list_table, 3 },
+        { fillter_post_list_table, 4 },
+        { fillter_baggage_free_list_table, 6 },
+        { fillter_baggage_list_table, 6 },
+        { fillter_itemlist_list_table, 3 },
+        { fillter_login_list_table, 4 },
+    };
+    if (static_cast<u32>(type) < sItemManager::STORAGE_FILLTER_TYPE_NUM) {
+        for (u32 i = 0; i < storage_list_table[type].mNum; ++i) {
+            const u32* pTable = storage_list_table[type].mpTable;
+            CDataCommonU32* pData = new (16u) CDataCommonU32(pTable[i]);
+            if (pData != nullptr) {
+                list.add(pData);
+            }
+        }
+    }
 }
 
 bool sItemManager::isInGameLimitBagType(nCharacterData::ITEM_BAG_TYPE type, sItemManager::LIMIT_TYPE limit) {
-    // Approximate from the ELF
     if (static_cast<int>(type) <= 6) {
         if (limit == LIMIT_TYPE_IN) {
             if (static_cast<unsigned int>(type - 5) > 1) {
@@ -1130,9 +1741,43 @@ bool sItemManager::isInGameLimitBagType(nCharacterData::ITEM_BAG_TYPE type, sIte
     return false;
 }
 
-__attribute__((weak)) void sItemManager::releaseBag() {
-    DDON_STUB("sItemManager::releaseBag")
-    /* stub */
+void sItemManager::releaseBag() {
+    // Approximate from the ELF
+    if (!static_cast<aStage*>(sArea::getInstance()->mpArea[2])->isMyRoomStage()) {
+        if (static_cast<aStage*>(sArea::getInstance()->mpArea[2])->isCraftStage()) {
+            if (mBag.mLength > 5u) {
+                if (mBag.mpArray[5] != nullptr) {
+                    static_cast<sItemManager::cItemBag*>(mBag.mpArray[5])->releaseBag();
+                }
+                if (mBag.mLength > 6u) {
+                    if (mBag.mpArray[6] != nullptr) {
+                        static_cast<sItemManager::cItemBag*>(mBag.mpArray[6])->releaseBag();
+                    }
+                }
+            }
+            if (mBag.mLength > 4u) {
+                if (mBag.mpArray[4] != nullptr) {
+                    static_cast<sItemManager::cItemBag*>(mBag.mpArray[4])->releaseBag();
+                }
+            }
+        }
+    } else {
+        if (mBag.mLength > 5u) {
+            if (mBag.mpArray[5] != nullptr) {
+                static_cast<sItemManager::cItemBag*>(mBag.mpArray[5])->releaseBag();
+            }
+            if (mBag.mLength > 6u) {
+                if (mBag.mpArray[6] != nullptr) {
+                    static_cast<sItemManager::cItemBag*>(mBag.mpArray[6])->releaseBag();
+                }
+            }
+        }
+        if (mBag.mLength > 4u) {
+            if (mBag.mpArray[4] != nullptr) {
+                static_cast<sItemManager::cItemBag*>(mBag.mpArray[4])->releaseBag();
+            }
+        }
+    }
 }
 
 void sItemManager::setSwitchStorage(bool isSwitch, nItem::E_STORAGE_TYPE target, nItem::E_STORAGE_TYPE change) {
@@ -1153,18 +1798,54 @@ nItem::E_STORAGE_TYPE sItemManager::getSwitchChangeStorage() {
     return mSwitchStorage.mChangeStorage;
 }
 
-__attribute__((weak)) nCharacterData::ITEM_BAG_TYPE sItemManager::getSwitchStorageType(nItem::E_STORAGE_TYPE type) {
-    DDON_STUB("sItemManager::getSwitchStorageType")
-    return {};
+nCharacterData::ITEM_BAG_TYPE sItemManager::getSwitchStorageType(nItem::E_STORAGE_TYPE type) {
+    if (mSwitchStorage.mIsSwitch) {
+        if (mSwitchStorage.mTargetStorage == type) {
+            if (static_cast<unsigned int>(sItemManager::getInstance()->mSwitchStorage.mChangeStorage - 1) <= 30) {
+                return static_cast<nCharacterData::ITEM_BAG_TYPE>([](unsigned int x) -> unsigned int { switch (x) { case 0u: return 1; case 1u: return 1; case 2u: return 1; case 3u: return 7; case 4u: return 7; case 5u: return 7; case 6u: return 1; case 7u: return 7; case 8u: return 7; case 9u: return 7; case 10u: return 1; case 11u: return 1; case 12u: return 1; case 13u: return 7; case 14u: return 4; case 15u: return 0; case 16u: return 2; case 17u: return 7; case 18u: return 1; case 19u: return 1; case 20u: return 7; case 21u: return 7; case 22u: return 3; case 23u: return 7; case 24u: return 7; case 25u: return 7; case 26u: return 7; case 27u: return 7; case 28u: return 7; case 29u: return 5; case 30u: return 6; default: return 1; } }(static_cast<unsigned int>(sItemManager::getInstance()->mSwitchStorage.mChangeStorage - 1)));
+            }
+        } else {
+            if (static_cast<unsigned int>(type - 1) <= 30) {
+                return static_cast<nCharacterData::ITEM_BAG_TYPE>([](unsigned int x) -> unsigned int { switch (x) { case 0u: return 1; case 1u: return 1; case 2u: return 1; case 3u: return 7; case 4u: return 7; case 5u: return 7; case 6u: return 1; case 7u: return 7; case 8u: return 7; case 9u: return 7; case 10u: return 1; case 11u: return 1; case 12u: return 1; case 13u: return 7; case 14u: return 4; case 15u: return 0; case 16u: return 2; case 17u: return 7; case 18u: return 1; case 19u: return 1; case 20u: return 7; case 21u: return 7; case 22u: return 3; case 23u: return 7; case 24u: return 7; case 25u: return 7; case 26u: return 7; case 27u: return 7; case 28u: return 7; case 29u: return 5; case 30u: return 6; default: return 1; } }(static_cast<unsigned int>(type - 1)));
+            }
+        }
+    } else {
+        if (static_cast<unsigned int>(type - 1) <= 30) {
+            return static_cast<nCharacterData::ITEM_BAG_TYPE>([](unsigned int x) -> unsigned int { switch (x) { case 0u: return 1; case 1u: return 1; case 2u: return 1; case 3u: return 7; case 4u: return 7; case 5u: return 7; case 6u: return 1; case 7u: return 7; case 8u: return 7; case 9u: return 7; case 10u: return 1; case 11u: return 1; case 12u: return 1; case 13u: return 7; case 14u: return 4; case 15u: return 0; case 16u: return 2; case 17u: return 7; case 18u: return 1; case 19u: return 1; case 20u: return 7; case 21u: return 7; case 22u: return 3; case 23u: return 7; case 24u: return 7; case 25u: return 7; case 26u: return 7; case 27u: return 7; case 28u: return 7; case 29u: return 5; case 30u: return 6; default: return 1; } }(static_cast<unsigned int>(type - 1)));
+        }
+    }
+    return nCharacterData::ITEM_BAG_TYPE_MAX;
 }
 
-__attribute__((weak)) sItemManager::cItemBag* sItemManager::getEnableUseItemStorage() {
-    DDON_STUB("sItemManager::getEnableUseItemStorage")
-    return nullptr;
+sItemManager::cItemBag* sItemManager::getEnableUseItemStorage() {
+    MtObject* v1_0;
+    if (mSwitchStorage.mIsSwitch) {
+        unsigned int v0_1;
+        if (mSwitchStorage.mTargetStorage != nItem::STORAGE_TYPE_TOP) {
+            v0_1 = 1;
+        } else {
+            if (static_cast<unsigned int>(sItemManager::getInstance()->mSwitchStorage.mChangeStorage - 1) > 30) {
+                v0_1 = 7;
+            } else {
+                v0_1 = [](unsigned int x) -> unsigned int { switch (x) { case 0u: return 1; case 1u: return 1; case 2u: return 1; case 3u: return 7; case 4u: return 7; case 5u: return 7; case 6u: return 1; case 7u: return 7; case 8u: return 7; case 9u: return 7; case 10u: return 1; case 11u: return 1; case 12u: return 1; case 13u: return 7; case 14u: return 4; case 15u: return 0; case 16u: return 2; case 17u: return 7; case 18u: return 1; case 19u: return 1; case 20u: return 7; case 21u: return 7; case 22u: return 3; case 23u: return 7; case 24u: return 7; case 25u: return 7; case 26u: return 7; case 27u: return 7; case 28u: return 7; case 29u: return 5; case 30u: return 6; default: return 1; } }(static_cast<unsigned int>(sItemManager::getInstance()->mSwitchStorage.mChangeStorage - 1));
+            }
+        }
+        if (v0_1 < mBag.mLength) {
+            return static_cast<cItemBag*>(mBag.mpArray[v0_1]);
+        } else {
+            v1_0 = nullptr;
+        }
+    } else {
+        if (mBag.mLength <= 1u) {
+            v1_0 = nullptr;
+        } else {
+            v1_0 = mBag.mpArray[1];
+        }
+    }
+    return static_cast<cItemBag*>(v1_0);
 }
 
 u32 sItemManager::getWalletItemToPoint(u32 itemId, u32 num, nCharacter::E_WALLET_POINT_TYPE& walletType) {
-    // Approximate from the ELF
     walletType = nCharacter::WALLET_POINT_TYPE_INVALID;
     if (mpItemParamList != nullptr) {
         rItemList::rItemParam* pItemParam = mpItemParamList->getItemList(itemId);
@@ -1188,14 +1869,34 @@ u32 sItemManager::getWalletItemToPoint(u32 itemId, u32 num, nCharacter::E_WALLET
     }
 }
 
-__attribute__((weak)) void sItemManager::settingJewelryEquipLimit(const MtTypedArray<CDataJewelryEquipLimit>& list) {
-    DDON_STUB("sItemManager::settingJewelryEquipLimit")
-    /* stub */
+void sItemManager::settingJewelryEquipLimit(const MtTypedArray<CDataJewelryEquipLimit>& list) {
+    for (u32 i = 0; i < list.length(); i++) {
+        CDataJewelryEquipLimit* pData = list.at(i);
+        if (pData != nullptr) {
+            mJewelryEquipLimit[i].mCategory = pData->m_ucJewelryType;
+            mJewelryEquipLimit[i].mLimit = pData->m_ucEquipNumMax;
+        }
+    }
 }
 
-__attribute__((weak)) u8 sItemManager::getJewelryEquipLimit(rItemList::rItemParam::EQUIP_SUB_CATEGORY category) {
-    DDON_STUB("sItemManager::getJewelryEquipLimit")
-    return {};
+u8 sItemManager::getJewelryEquipLimit(rItemList::rItemParam::EQUIP_SUB_CATEGORY category) {
+    u8 limit = 0;
+    switch (category) {
+    case rItemList::rItemParam::EQUIP_SUB_CATEGORY_JEWELRY_COMMON:
+    case rItemList::rItemParam::EQUIP_SUB_CATEGORY_JEWELRY_RING:
+    case rItemList::rItemParam::EQUIP_SUB_CATEGORY_JEWELRY_BRACELET:
+    case rItemList::rItemParam::EQUIP_SUB_CATEGORY_JEWELRY_PIERCE:
+        for (u32 i = 0; i < 4; i++) {
+            if (mJewelryEquipLimit[i].mCategory == category) {
+                limit = mJewelryEquipLimit[i].mLimit;
+                break;
+            }
+        }
+        break;
+    default:
+        break;
+    }
+    return limit;
 }
 
 __attribute__((weak)) bool sItemManager::getItemListFunc(sItemManager::stRequest* pReq) {
@@ -1208,9 +1909,37 @@ __attribute__((weak)) bool sItemManager::moveItemsFunc(sItemManager::stRequest* 
     return {};
 }
 
-__attribute__((weak)) bool sItemManager::checkItemFunc(sItemManager::stRequest* pReq) {
-    DDON_STUB("sItemManager::checkItemFunc")
-    return {};
+bool sItemManager::checkItemFunc(sItemManager::stRequest* pReq) {
+    if (pReq == nullptr) {
+        return true;
+    }
+    switch (pReq->mStatus) {
+    case 0:
+    case 1:
+        pReq->mStatus = 2;
+        pReq->mErrCode = 0;
+        return false;
+    case 2: {
+        MtObject* pBagParent = static_cast<MtObject*>(pReq->mpBagParent);
+        RECV_FUNC2 pBagFunc = pReq->mpBagFunc;
+        RECV_FUNC3 pBagResultFunc = pReq->mpBagResultFunc;
+        if (pReq->mErrCode == 0 && pBagFunc != nullptr) {
+            bool result = (pBagParent->*pBagFunc)(pReq);
+            if (!result) {
+                pReq->mErrCode = -1;
+            }
+        }
+        (pBagParent->*pBagResultFunc)(false, pReq->mErrCode);
+        if (!pReq->mIsResultCancel) {
+            MtObject* pParent = static_cast<MtObject*>(pReq->mpParent);
+            RECV_FUNC pFunc = pReq->mpRecvFunc;
+            (pParent->*pFunc)(pReq);
+        }
+        return true;
+    }
+    default:
+        return true;
+    }
 }
 
 __attribute__((weak)) bool sItemManager::useItemFunc(sItemManager::stRequest* pReq) {
@@ -1228,34 +1957,442 @@ __attribute__((weak)) bool sItemManager::deleteItemFunc(sItemManager::stRequest*
     return {};
 }
 
-__attribute__((weak)) bool sItemManager::slotControlItemFunc(sItemManager::stRequest* pReq) {
-    DDON_STUB("sItemManager::slotControlItemFunc")
-    return {};
+bool sItemManager::slotControlItemFunc(sItemManager::stRequest* pReq) {
+    if (pReq == nullptr) {
+        return true;
+    }
+    u32 myNo = static_cast<u32>(reinterpret_cast<u64>(pReq->mpParam[2]));
+    u32 targetNo = static_cast<u32>(reinterpret_cast<u64>(pReq->mpParam[3]));
+    if (myNo > nItem::STORAGE_TYPE_NO_USE_2) {
+        return true;
+    }
+    switch (pReq->mStatus) {
+    case stRequest::REQ_STATUS_WAIT:
+    case stRequest::REQ_STATUS_BUSY:
+        pReq->mStatus = stRequest::REQ_STATUS_BUSY;
+        switch (pReq->mRno) {
+        case stRequest::RNO_REQ: {
+            bool isReq = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->exchangeSlotItem(targetNo, *static_cast<MoveItemUIDFromToVec*>(pReq->mpParam[0]));
+            switch (targetNo) {
+            case nItem::STORAGE_TYPE_GROUP_BAG:
+                pReq->mType = 8;
+                break;
+            case nItem::STORAGE_TYPE_GROUP_STORAGE:
+                pReq->mType = 9;
+                break;
+            case nItem::STORAGE_TYPE_STORAGE_EX1_ALL:
+                pReq->mType = 22;
+                break;
+            case nItem::STORAGE_TYPE_TEMPORARY_USE_BAG:
+                pReq->mType = 49;
+                break;
+            }
+            if (isReq) {
+                pReq->mRno = stRequest::RNO_WAIT;
+                pReq->mIsWaitNotice = true;
+            } else {
+                pReq->mStatus = stRequest::REQ_STATUS_FINISH;
+                pReq->mErrCode = -1;
+                pReq->mIsWaitNotice = false;
+            }
+            break;
+        }
+        case stRequest::RNO_WAIT: {
+            sNetworkExt::NET_STAT stat = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getStatus(cNetGameServer::COM_MOVE_ITEM);
+            switch (stat) {
+            case sNetworkExt::NET_STAT_REQ:
+                break;
+            case sNetworkExt::NET_STAT_ERROR:
+                pReq->mStatus = stRequest::REQ_STATUS_FINISH;
+                pReq->mErrCode = -1;
+                pReq->mIsWaitNotice = false;
+                break;
+            default:
+                pReq->mStatus = stRequest::REQ_STATUS_FINISH;
+                pReq->mErrCode = 0;
+                break;
+            }
+            break;
+        }
+        }
+        return false;
+    case stRequest::REQ_STATUS_FINISH: {
+        if (pReq->mIsWaitNotice) {
+            return false;
+        }
+        MtObject* pBagParent = static_cast<MtObject*>(pReq->mpBagParent);
+        RECV_FUNC3 pBagResultFunc = pReq->mpBagResultFunc;
+        (pBagParent->*pBagResultFunc)(false, pReq->mErrCode);
+        if (!pReq->mIsResultCancel) {
+            MtObject* pParent = static_cast<MtObject*>(pReq->mpParent);
+            RECV_FUNC pFunc = pReq->mpRecvFunc;
+            (pParent->*pFunc)(pReq);
+        }
+        break;
+    }
+    }
+    return true;
 }
 
-__attribute__((weak)) bool sItemManager::addGatheringItemsFunc(sItemManager::stRequest* pReq) {
-    DDON_STUB("sItemManager::addGatheringItemsFunc")
-    return {};
+bool sItemManager::addGatheringItemsFunc(sItemManager::stRequest* pReq) {
+    if (pReq == nullptr) {
+        return true;
+    }
+    switch (pReq->mStatus) {
+    case stRequest::REQ_STATUS_WAIT:
+    case stRequest::REQ_STATUS_BUSY:
+        pReq->mStatus = stRequest::REQ_STATUS_BUSY;
+        switch (pReq->mRno) {
+        case stRequest::RNO_REQ: {
+            cItemBag::cGatheringItemData GatherData = *static_cast<cItemBag::cGatheringItemData*>(pReq->mpParam[0]);
+            CDataStageLayoutID SLID = nLayout::createStageLayoutId(GatherData.mStageId, GatherData.mLayerNo, GatherData.mGroupId);
+            bool isReq = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGatheringItem(SLID, GatherData.mPosId, *static_cast<GatheringItemGetRequestVec*>(pReq->mpParam[1]));
+            if (isReq) {
+                pReq->mRno = stRequest::RNO_WAIT;
+                pReq->mType = 1;
+                pReq->mIsWaitNotice = true;
+            } else {
+                pReq->mStatus = stRequest::REQ_STATUS_FINISH;
+                pReq->mErrCode = -1;
+                pReq->mIsWaitNotice = false;
+            }
+            break;
+        }
+        case stRequest::RNO_WAIT: {
+            sNetworkExt::NET_STAT stat = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getStatus(cNetGameServer::COM_GET_GATHERING_ITEM);
+            switch (stat) {
+            case sNetworkExt::NET_STAT_REQ:
+                break;
+            case sNetworkExt::NET_STAT_ERROR:
+                pReq->mStatus = stRequest::REQ_STATUS_FINISH;
+                pReq->mErrCode = -1;
+                pReq->mIsWaitNotice = false;
+                break;
+            default:
+                pReq->mStatus = stRequest::REQ_STATUS_FINISH;
+                pReq->mErrCode = 0;
+                break;
+            }
+            break;
+        }
+        }
+        return false;
+    case stRequest::REQ_STATUS_FINISH: {
+        if (pReq->mIsWaitNotice) {
+            return false;
+        }
+        MtObject* pBagParent = static_cast<MtObject*>(pReq->mpBagParent);
+        RECV_FUNC3 pBagResultFunc = pReq->mpBagResultFunc;
+        (pBagParent->*pBagResultFunc)(false, pReq->mErrCode);
+        if (!pReq->mIsResultCancel) {
+            MtObject* pParent = static_cast<MtObject*>(pReq->mpParent);
+            RECV_FUNC pFunc = pReq->mpRecvFunc;
+            (pParent->*pFunc)(pReq);
+        }
+        break;
+    }
+    }
+    return true;
 }
 
-__attribute__((weak)) bool sItemManager::addDropItemsFunc(sItemManager::stRequest* pReq) {
-    DDON_STUB("sItemManager::addDropItemsFunc")
-    return {};
+bool sItemManager::addDropItemsFunc(sItemManager::stRequest* pReq) {
+    if (pReq == nullptr) {
+        return true;
+    }
+    switch (pReq->mStatus) {
+    case stRequest::REQ_STATUS_WAIT:
+    case stRequest::REQ_STATUS_BUSY:
+        pReq->mStatus = stRequest::REQ_STATUS_BUSY;
+        switch (pReq->mRno) {
+        case stRequest::RNO_REQ: {
+            cItemBag::cGatheringItemData GatherData = *static_cast<cItemBag::cGatheringItemData*>(pReq->mpParam[0]);
+            CDataStageLayoutID SLID = nLayout::createStageLayoutId(GatherData.mStageId, GatherData.mLayerNo, GatherData.mGroupId);
+            bool isReq = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getDropItem(SLID, GatherData.mPosId, *static_cast<GatheringItemGetRequestVec*>(pReq->mpParam[1]));
+            if (isReq) {
+                pReq->mRno = stRequest::RNO_WAIT;
+                pReq->mType = 2;
+                pReq->mIsWaitNotice = true;
+            } else {
+                pReq->mStatus = stRequest::REQ_STATUS_FINISH;
+                pReq->mErrCode = -1;
+                pReq->mIsWaitNotice = false;
+            }
+            break;
+        }
+        case stRequest::RNO_WAIT: {
+            sNetworkExt::NET_STAT stat = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getStatus(cNetGameServer::COM_GET_DROP_ITEM);
+            switch (stat) {
+            case sNetworkExt::NET_STAT_REQ:
+                break;
+            case sNetworkExt::NET_STAT_ERROR:
+                pReq->mStatus = stRequest::REQ_STATUS_FINISH;
+                pReq->mErrCode = -1;
+                pReq->mIsWaitNotice = false;
+                break;
+            default:
+                pReq->mStatus = stRequest::REQ_STATUS_FINISH;
+                pReq->mErrCode = 0;
+                break;
+            }
+            break;
+        }
+        }
+        return false;
+    case stRequest::REQ_STATUS_FINISH: {
+        if (pReq->mIsWaitNotice) {
+            return false;
+        }
+        MtObject* pBagParent = static_cast<MtObject*>(pReq->mpBagParent);
+        RECV_FUNC3 pBagResultFunc = pReq->mpBagResultFunc;
+        (pBagParent->*pBagResultFunc)(false, pReq->mErrCode);
+        if (!pReq->mIsResultCancel) {
+            MtObject* pParent = static_cast<MtObject*>(pReq->mpParent);
+            RECV_FUNC pFunc = pReq->mpRecvFunc;
+            (pParent->*pFunc)(pReq);
+        }
+        break;
+    }
+    }
+    return true;
 }
 
-__attribute__((weak)) bool sItemManager::addPawnExpeditionRewardDropsFunc(sItemManager::stRequest* pReq) {
-    DDON_STUB("sItemManager::addPawnExpeditionRewardDropsFunc")
-    return {};
+bool sItemManager::addPawnExpeditionRewardDropsFunc(sItemManager::stRequest* pReq) {
+    if (pReq == nullptr) {
+        return true;
+    }
+    switch (pReq->mStatus) {
+    case 0:
+    case 1:
+        pReq->mStatus = 1;
+        if (pReq->mRno == 1) {
+            sNetworkExt::NET_STAT stat = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getStatus(552);
+            if (stat == 1) {
+                return false;
+            }
+            if (stat != 4) {
+                pReq->mStatus = 2;
+                pReq->mErrCode = 0;
+                return false;
+            }
+        } else if (pReq->mRno == 0) {
+            cItemBag::cGatheringItemData* pGatherData = static_cast<cItemBag::cGatheringItemData*>(pReq->mpParam[0]);
+            GatheringItemGetRequestVec* pItemList = static_cast<GatheringItemGetRequestVec*>(pReq->mpParam[1]);
+            if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getPawnExpeditionRewardDropItem(pGatherData->mStageId, pGatherData->mGroupId, pGatherData->mPosId, *pItemList)) {
+                pReq->mRno = 1;
+                pReq->mType = 51;
+                pReq->mIsWaitNotice = true;
+                return false;
+            }
+        } else {
+            return false;
+        }
+        pReq->mStatus = 2;
+        pReq->mErrCode = -1;
+        pReq->mIsWaitNotice = false;
+        return false;
+    case 2:
+        if (pReq->mIsWaitNotice) {
+            return false;
+        }
+        (static_cast<MtObject*>(pReq->mpBagParent)->*pReq->mpBagResultFunc)(false, pReq->mErrCode);
+        if (!pReq->mIsResultCancel) {
+            (static_cast<MtObject*>(pReq->mpParent)->*pReq->mpRecvFunc)(pReq);
+        }
+        return true;
+    default:
+        return true;
+    }
 }
 
-__attribute__((weak)) bool sItemManager::deliverItemFunc(sItemManager::stRequest* pReq) {
-    DDON_STUB("sItemManager::deliverItemFunc")
-    return {};
+bool sItemManager::deliverItemFunc(sItemManager::stRequest* pReq) {
+    if (pReq == nullptr) {
+        return true;
+    }
+    u32 targetNo = static_cast<u32>(reinterpret_cast<u64>(pReq->mpParam[3]));
+    switch (pReq->mStatus) {
+    case stRequest::REQ_STATUS_WAIT:
+    case stRequest::REQ_STATUS_BUSY:
+        pReq->mStatus = stRequest::REQ_STATUS_BUSY;
+        switch (pReq->mRno) {
+        case stRequest::RNO_REQ: {
+            bool isReq = false;
+            u32 scheduleId = static_cast<u32>(reinterpret_cast<u64>(pReq->mpParam[0]));
+            u16 processNo = static_cast<u16>(reinterpret_cast<u64>(pReq->mpParam[2]));
+            isReq = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->deliverItem(scheduleId, processNo, *reinterpret_cast<ItemUIDListVec*>(pReq->mpParam[1]));
+            if (isReq) {
+                pReq->mRno = stRequest::RNO_WAIT;
+            } else {
+                pReq->mStatus = stRequest::REQ_STATUS_FINISH;
+                pReq->mErrCode = -1;
+            }
+            break;
+        }
+        case stRequest::RNO_WAIT: {
+            sNetworkExt::NET_STAT stat = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getStatus(cNetGameServer::COM_DELIVER_ITEM);
+            switch (stat) {
+            case sNetworkExt::NET_STAT_ERROR:
+                pReq->mStatus = stRequest::REQ_STATUS_FINISH;
+                pReq->mErrCode = -1;
+                break;
+            case sNetworkExt::NET_STAT_REQ:
+                break;
+            default: {
+                bool isReq = false;
+                CommonU8Vec storageList;
+                storageList.setAutoDelete(true);
+                getServerStorageList(storageList, static_cast<nCharacterData::ITEM_BAG_TYPE>(targetNo));
+                isReq = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getStorageItemList(storageList);
+                storageList.deleteAll(true);
+                if (isReq) {
+                    pReq->mRno = stRequest::RNO_DEBUG_ITEM_ADD;
+                } else {
+                    pReq->mStatus = stRequest::REQ_STATUS_FINISH;
+                    pReq->mErrCode = -1;
+                }
+                break;
+            }
+            }
+            break;
+        }
+        case stRequest::RNO_DEBUG_ITEM_ADD: {
+            sNetworkExt::NET_STAT stat = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getStatus(cNetGameServer::COM_GET_STORAGE_ITEM_LIST);
+            switch (stat) {
+            case sNetworkExt::NET_STAT_ERROR:
+                pReq->mStatus = stRequest::REQ_STATUS_FINISH;
+                pReq->mErrCode = -1;
+                break;
+            case sNetworkExt::NET_STAT_REQ:
+                break;
+            default: {
+                pReq->mStatus = stRequest::REQ_STATUS_FINISH;
+                pReq->mErrCode = 0;
+                pReq->mpParam[0] = pReq->mpParam[3];
+                pReq->mpBagFunc = reinterpret_cast<RECV_FUNC2>(&cItemBag::getItemList);
+                break;
+            }
+            }
+            break;
+        }
+        }
+        return false;
+    case stRequest::REQ_STATUS_FINISH: {
+        MtObject* pBagParent = static_cast<MtObject*>(pReq->mpBagParent);
+        RECV_FUNC2 pBagFunc = pReq->mpBagFunc;
+        RECV_FUNC3 pBagResultFunc = pReq->mpBagResultFunc;
+        if (pReq->mErrCode == 0 && pBagFunc != nullptr) {
+            bool result = (pBagParent->*pBagFunc)(pReq);
+            if (!result) {
+                pReq->mErrCode = -1;
+            }
+        }
+        (pBagParent->*pBagResultFunc)(false, pReq->mErrCode);
+        if (!pReq->mIsResultCancel) {
+            MtObject* pParent = static_cast<MtObject*>(pReq->mpParent);
+            RECV_FUNC pFunc = pReq->mpRecvFunc;
+            (pParent->*pFunc)(pReq);
+        }
+        return true;
+    }
+    }
+    return true;
 }
 
-__attribute__((weak)) bool sItemManager::getRewardBoxItemFunc(sItemManager::stRequest* pReq) {
-    DDON_STUB("sItemManager::getRewardBoxItemFunc")
-    return {};
+bool sItemManager::getRewardBoxItemFunc(sItemManager::stRequest* pReq) {
+    if (pReq == nullptr) {
+        return true;
+    }
+    u32 targetNo = static_cast<u32>(reinterpret_cast<u64>(pReq->mpParam[2]));
+    bool isNormalReward = static_cast<u32>(reinterpret_cast<u64>(pReq->mpParam[3])) == 0;
+    switch (pReq->mStatus) {
+    case stRequest::REQ_STATUS_WAIT:
+    case stRequest::REQ_STATUS_BUSY:
+        pReq->mStatus = stRequest::REQ_STATUS_BUSY;
+        switch (pReq->mRno) {
+        case stRequest::RNO_REQ: {
+            bool isReq = false;
+            u32 listNo = static_cast<u32>(reinterpret_cast<u64>(pReq->mpParam[0]));
+            if (isNormalReward) {
+                isReq = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getRewardBoxItem(listNo, *reinterpret_cast<GetRewardBoxItemVec*>(pReq->mpParam[1]));
+            } else {
+                isReq = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getCycleContentsRewardItem(listNo, *reinterpret_cast<GetRewardBoxItemVec*>(pReq->mpParam[1]));
+            }
+            if (isReq) {
+                pReq->mRno = stRequest::RNO_WAIT;
+            } else {
+                pReq->mStatus = stRequest::REQ_STATUS_FINISH;
+                pReq->mErrCode = -1;
+            }
+            break;
+        }
+        case stRequest::RNO_WAIT: {
+            u32 com_id = isNormalReward ? cNetGameServer::COM_GET_REWARD_BOX_ITEM : cNetGameServer::COM_GET_CYCLE_CONTENTS_REWARD_ITEM;
+            sNetworkExt::NET_STAT stat = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getStatus(com_id);
+            switch (stat) {
+            case sNetworkExt::NET_STAT_ERROR:
+                pReq->mStatus = stRequest::REQ_STATUS_FINISH;
+                pReq->mErrCode = -1;
+                break;
+            case sNetworkExt::NET_STAT_REQ:
+                break;
+            default: {
+                bool isReq = false;
+                CommonU8Vec storageList;
+                storageList.setAutoDelete(true);
+                getServerStorageList(storageList, static_cast<nCharacterData::ITEM_BAG_TYPE>(targetNo));
+                isReq = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getStorageItemList(storageList);
+                storageList.deleteAll(true);
+                if (isReq) {
+                    pReq->mRno = stRequest::RNO_DEBUG_ITEM_ADD;
+                } else {
+                    pReq->mStatus = stRequest::REQ_STATUS_FINISH;
+                    pReq->mErrCode = -1;
+                }
+                break;
+            }
+            }
+            break;
+        }
+        case stRequest::RNO_DEBUG_ITEM_ADD: {
+            sNetworkExt::NET_STAT stat = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getStatus(cNetGameServer::COM_GET_STORAGE_ITEM_LIST);
+            switch (stat) {
+            case sNetworkExt::NET_STAT_ERROR:
+                pReq->mStatus = stRequest::REQ_STATUS_FINISH;
+                pReq->mErrCode = -1;
+                break;
+            case sNetworkExt::NET_STAT_REQ:
+                break;
+            default: {
+                pReq->mStatus = stRequest::REQ_STATUS_FINISH;
+                pReq->mErrCode = 0;
+                pReq->mpParam[0] = pReq->mpParam[2];
+                pReq->mpBagFunc = reinterpret_cast<RECV_FUNC2>(&cItemBag::getItemList);
+                break;
+            }
+            }
+            break;
+        }
+        }
+        return false;
+    case stRequest::REQ_STATUS_FINISH: {
+        MtObject* pBagParent = static_cast<MtObject*>(pReq->mpBagParent);
+        RECV_FUNC2 pBagFunc = pReq->mpBagFunc;
+        RECV_FUNC3 pBagResultFunc = pReq->mpBagResultFunc;
+        if (pReq->mErrCode == 0 && pBagFunc != nullptr) {
+            bool result = (pBagParent->*pBagFunc)(pReq);
+            if (!result) {
+                pReq->mErrCode = -1;
+            }
+        }
+        (pBagParent->*pBagResultFunc)(false, pReq->mErrCode);
+        if (!pReq->mIsResultCancel) {
+            MtObject* pParent = static_cast<MtObject*>(pReq->mpParent);
+            RECV_FUNC pFunc = pReq->mpRecvFunc;
+            (pParent->*pFunc)(pReq);
+        }
+        return true;
+    }
+    }
+    return true;
 }
 
 __attribute__((weak)) bool sItemManager::startCraftFunc(sItemManager::stRequest* pReq) {
@@ -1263,34 +2400,484 @@ __attribute__((weak)) bool sItemManager::startCraftFunc(sItemManager::stRequest*
     return {};
 }
 
-__attribute__((weak)) bool sItemManager::getCraftItemFunc(sItemManager::stRequest* pReq) {
-    DDON_STUB("sItemManager::getCraftItemFunc")
-    return {};
+bool sItemManager::getCraftItemFunc(sItemManager::stRequest* pReq) {
+    if (pReq == nullptr) {
+        return true;
+    }
+    u32 targetNo = static_cast<u32>(reinterpret_cast<u64>(pReq->mpParam[1]));
+    switch (pReq->mStatus) {
+    case stRequest::REQ_STATUS_WAIT:
+    case stRequest::REQ_STATUS_BUSY:
+        pReq->mStatus = stRequest::REQ_STATUS_BUSY;
+        switch (pReq->mRno) {
+        case stRequest::RNO_REQ: {
+            bool isReq = false;
+            u32 serverTarget = getItemBagGroupeType(static_cast<nCharacterData::ITEM_BAG_TYPE>(targetNo));
+            isReq = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getCraftProduct(static_cast<u32>(reinterpret_cast<u64>(pReq->mpParam[0])), serverTarget, 0);
+            if (isReq) {
+                pReq->mRno = stRequest::RNO_WAIT;
+            } else {
+                pReq->mStatus = stRequest::REQ_STATUS_FINISH;
+                pReq->mErrCode = -1;
+            }
+            break;
+        }
+        case stRequest::RNO_WAIT: {
+            sNetworkExt::NET_STAT stat = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getStatus(cNetGameServer::COM_GET_CRAFT_PRODUCT);
+            switch (stat) {
+            case sNetworkExt::NET_STAT_ERROR:
+                pReq->mStatus = stRequest::REQ_STATUS_FINISH;
+                pReq->mErrCode = -1;
+                break;
+            case sNetworkExt::NET_STAT_REQ:
+                break;
+            default: {
+                bool isReq = false;
+                CommonU8Vec storageList;
+                storageList.setAutoDelete(true);
+                getServerStorageList(storageList, static_cast<nCharacterData::ITEM_BAG_TYPE>(targetNo));
+                isReq = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getStorageItemList(storageList);
+                storageList.deleteAll(true);
+                if (isReq) {
+                    pReq->mRno = stRequest::RNO_DEBUG_ITEM_ADD;
+                } else {
+                    pReq->mStatus = stRequest::REQ_STATUS_FINISH;
+                    pReq->mErrCode = -1;
+                }
+                break;
+            }
+            }
+            break;
+        }
+        case stRequest::RNO_DEBUG_ITEM_ADD: {
+            sNetworkExt::NET_STAT stat = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getStatus(cNetGameServer::COM_GET_STORAGE_ITEM_LIST);
+            switch (stat) {
+            case sNetworkExt::NET_STAT_ERROR:
+                pReq->mStatus = stRequest::REQ_STATUS_FINISH;
+                pReq->mErrCode = -1;
+                break;
+            case sNetworkExt::NET_STAT_REQ:
+                break;
+            default: {
+                pReq->mStatus = stRequest::REQ_STATUS_FINISH;
+                pReq->mErrCode = 0;
+                pReq->mpParam[0] = pReq->mpParam[1];
+                pReq->mpBagFunc = reinterpret_cast<RECV_FUNC2>(&cItemBag::getItemList);
+                break;
+            }
+            }
+            break;
+        }
+        }
+        return false;
+    case stRequest::REQ_STATUS_FINISH: {
+        MtObject* pBagParent = static_cast<MtObject*>(pReq->mpBagParent);
+        RECV_FUNC2 pBagFunc = pReq->mpBagFunc;
+        RECV_FUNC3 pBagResultFunc = pReq->mpBagResultFunc;
+        if (pReq->mErrCode == 0 && pBagFunc != nullptr) {
+            bool result = (pBagParent->*pBagFunc)(pReq);
+            if (!result) {
+                pReq->mErrCode = -1;
+            }
+        }
+        (pBagParent->*pBagResultFunc)(false, pReq->mErrCode);
+        if (!pReq->mIsResultCancel) {
+            MtObject* pParent = static_cast<MtObject*>(pReq->mpParent);
+            RECV_FUNC pFunc = pReq->mpRecvFunc;
+            (pParent->*pFunc)(pReq);
+        }
+        return true;
+    }
+    }
+    return true;
 }
 
-__attribute__((weak)) bool sItemManager::startCraftUpGradeFunc(sItemManager::stRequest* pReq) {
-    DDON_STUB("sItemManager::startCraftUpGradeFunc")
-    return {};
+bool sItemManager::startCraftUpGradeFunc(sItemManager::stRequest* pReq) {
+    if (pReq == nullptr) {
+        return true;
+    }
+    switch (pReq->mStatus) {
+    case stRequest::REQ_STATUS_WAIT:
+    case stRequest::REQ_STATUS_BUSY:
+        pReq->mStatus = stRequest::REQ_STATUS_BUSY;
+        switch (pReq->mRno) {
+        case stRequest::RNO_REQ: {
+            bool isReq = false;
+            cItemBag::cCraftUpGradeData CraftData = *static_cast<cItemBag::cCraftUpGradeData*>(pReq->mpParam[0]);
+            u32 index = 0;
+            u32 bagType = getBagTypeToUID(CraftData.getUID(), &index);
+            mUpGradeItemInBag = bagType;
+            mUpGradeItemToPawnId = 0;
+            mUpGradeItemToCharType = 0;
+            mUpGradeItemUID = "";
+            if (bagType != nCharacterData::ITEM_BAG_TYPE_MAX) {
+                cItemBag* pBag = setLinkItem(static_cast<nCharacterData::ITEM_BAG_TYPE>(bagType));
+                if (pBag != nullptr) {
+                    cItemParam* pItemSlotParam = pBag->getItemParam(index);
+                    if (pItemSlotParam != nullptr) {
+                        if (pItemSlotParam->isEquip()) {
+                            mUpGradeItemToPawnId = pItemSlotParam->mEquipCharID;
+                            mUpGradeItemToCharType = pItemSlotParam->getEquipCharType();
+                            mUpGradeItemUID = CraftData.getUID();
+                        }
+                    }
+                }
+            }
+            isReq = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->startEquipGradeUp(CraftData.getUID(), *static_cast<CraftMaterialVec*>(pReq->mpParam[1]), CraftData.getMainPawnId(), *static_cast<CraftSupportPawnIDVec*>(pReq->mpParam[2]));
+            if (isReq) {
+                pReq->mRno = stRequest::RNO_WAIT;
+            } else {
+                pReq->mStatus = stRequest::REQ_STATUS_FINISH;
+                pReq->mErrCode = -1;
+            }
+            break;
+        }
+        case stRequest::RNO_WAIT: {
+            sNetworkExt::NET_STAT stat = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getStatus(cNetGameServer::COM_START_EQUIP_GRADE_UP);
+            switch (stat) {
+            case sNetworkExt::NET_STAT_REQ:
+                break;
+            case sNetworkExt::NET_STAT_ERROR:
+                pReq->mStatus = stRequest::REQ_STATUS_FINISH;
+                pReq->mErrCode = -1;
+                break;
+            default:
+                pReq->mStatus = stRequest::REQ_STATUS_FINISH;
+                pReq->mErrCode = 0;
+                break;
+            }
+            break;
+        }
+        }
+        return false;
+    case stRequest::REQ_STATUS_FINISH: {
+        MtObject* pBagParent = static_cast<MtObject*>(pReq->mpBagParent);
+        RECV_FUNC2 pBagFunc = pReq->mpBagFunc;
+        RECV_FUNC3 pBagResultFunc = pReq->mpBagResultFunc;
+        if (pReq->mErrCode == 0) {
+            bool result = (pBagParent->*pBagFunc)(pReq);
+            if (!result) {
+                pReq->mErrCode = -1;
+            }
+        }
+        (pBagParent->*pBagResultFunc)(false, pReq->mErrCode);
+        if (!pReq->mIsResultCancel) {
+            MtObject* pParent = static_cast<MtObject*>(pReq->mpParent);
+            RECV_FUNC pFunc = pReq->mpRecvFunc;
+            (pParent->*pFunc)(pReq);
+        }
+        break;
+    }
+    }
+    return true;
 }
 
-__attribute__((weak)) bool sItemManager::startCraftElementAttachFunc(sItemManager::stRequest* pReq) {
-    DDON_STUB("sItemManager::startCraftElementAttachFunc")
-    return {};
+bool sItemManager::startCraftElementAttachFunc(sItemManager::stRequest* pReq) {
+    if (pReq == nullptr) {
+        return true;
+    }
+    switch (pReq->mStatus) {
+    case stRequest::REQ_STATUS_WAIT:
+    case stRequest::REQ_STATUS_BUSY:
+        pReq->mStatus = stRequest::REQ_STATUS_BUSY;
+        switch (pReq->mRno) {
+        case stRequest::RNO_REQ: {
+            bool isReq = false;
+            cItemBag::cCraftUpGradeData CraftData = *static_cast<cItemBag::cCraftUpGradeData*>(pReq->mpParam[0]);
+            u32 index = 0;
+            u32 bagType = getBagTypeToUID(CraftData.getUID(), &index);
+            mUpGradeItemInBag = bagType;
+            mUpGradeItemToPawnId = 0;
+            mUpGradeItemToCharType = 0;
+            mUpGradeItemUID = "";
+            if (bagType != nCharacterData::ITEM_BAG_TYPE_MAX) {
+                cItemBag* pBag = setLinkItem(static_cast<nCharacterData::ITEM_BAG_TYPE>(bagType));
+                if (pBag != nullptr) {
+                    cItemParam* pItemSlotParam = pBag->getItemParam(index);
+                    if (pItemSlotParam != nullptr) {
+                        if (pItemSlotParam->isEquip()) {
+                            mUpGradeItemToPawnId = pItemSlotParam->mEquipCharID;
+                            mUpGradeItemToCharType = pItemSlotParam->getEquipCharType();
+                            mUpGradeItemUID = CraftData.getUID();
+                        }
+                    }
+                }
+            }
+            isReq = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->startAttachElement(CraftData.getUID(), *static_cast<CraftElementVec*>(pReq->mpParam[1]), CraftData.getMainPawnId(), *static_cast<CraftSupportPawnIDVec*>(pReq->mpParam[2]));
+            if (isReq) {
+                pReq->mRno = stRequest::RNO_WAIT;
+            } else {
+                pReq->mStatus = stRequest::REQ_STATUS_FINISH;
+                pReq->mErrCode = -1;
+            }
+            break;
+        }
+        case stRequest::RNO_WAIT: {
+            sNetworkExt::NET_STAT stat = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getStatus(cNetGameServer::COM_START_ATTACH_ELEMENT);
+            switch (stat) {
+            case sNetworkExt::NET_STAT_REQ:
+                break;
+            case sNetworkExt::NET_STAT_ERROR:
+                pReq->mStatus = stRequest::REQ_STATUS_FINISH;
+                pReq->mErrCode = -1;
+                break;
+            default:
+                pReq->mStatus = stRequest::REQ_STATUS_FINISH;
+                pReq->mErrCode = 0;
+                break;
+            }
+            break;
+        }
+        }
+        return false;
+    case stRequest::REQ_STATUS_FINISH: {
+        MtObject* pBagParent = static_cast<MtObject*>(pReq->mpBagParent);
+        RECV_FUNC2 pBagFunc = pReq->mpBagFunc;
+        RECV_FUNC3 pBagResultFunc = pReq->mpBagResultFunc;
+        if (pReq->mErrCode == 0) {
+            bool result = (pBagParent->*pBagFunc)(pReq);
+            if (!result) {
+                pReq->mErrCode = -1;
+            }
+        }
+        (pBagParent->*pBagResultFunc)(false, pReq->mErrCode);
+        if (!pReq->mIsResultCancel) {
+            MtObject* pParent = static_cast<MtObject*>(pReq->mpParent);
+            RECV_FUNC pFunc = pReq->mpRecvFunc;
+            (pParent->*pFunc)(pReq);
+        }
+        break;
+    }
+    }
+    return true;
 }
 
-__attribute__((weak)) bool sItemManager::startCraftElementDetachFunc(sItemManager::stRequest* pReq) {
-    DDON_STUB("sItemManager::startCraftElementDetachFunc")
-    return {};
+bool sItemManager::startCraftElementDetachFunc(sItemManager::stRequest* pReq) {
+    if (pReq == nullptr) {
+        return true;
+    }
+    switch (pReq->mStatus) {
+    case stRequest::REQ_STATUS_WAIT:
+    case stRequest::REQ_STATUS_BUSY:
+        pReq->mStatus = stRequest::REQ_STATUS_BUSY;
+        switch (pReq->mRno) {
+        case stRequest::RNO_REQ: {
+            bool isReq = false;
+            cItemBag::cCraftUpGradeData CraftData = *static_cast<cItemBag::cCraftUpGradeData*>(pReq->mpParam[0]);
+            u32 index = 0;
+            u32 bagType = getBagTypeToUID(CraftData.getUID(), &index);
+            mUpGradeItemInBag = bagType;
+            mUpGradeItemToPawnId = 0;
+            mUpGradeItemToCharType = 0;
+            mUpGradeItemUID = "";
+            if (bagType != nCharacterData::ITEM_BAG_TYPE_MAX) {
+                cItemBag* pBag = setLinkItem(static_cast<nCharacterData::ITEM_BAG_TYPE>(bagType));
+                if (pBag != nullptr) {
+                    cItemParam* pItemSlotParam = pBag->getItemParam(index);
+                    if (pItemSlotParam != nullptr) {
+                        if (pItemSlotParam->isEquip()) {
+                            mUpGradeItemToPawnId = pItemSlotParam->mEquipCharID;
+                            mUpGradeItemToCharType = pItemSlotParam->getEquipCharType();
+                            mUpGradeItemUID = CraftData.getUID();
+                        }
+                    }
+                }
+            }
+            isReq = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->startDetachElement(CraftData.getUID(), *static_cast<CraftElementVec*>(pReq->mpParam[1]), CraftData.getMainPawnId(), *static_cast<CraftSupportPawnIDVec*>(pReq->mpParam[2]));
+            if (isReq) {
+                pReq->mRno = stRequest::RNO_WAIT;
+            } else {
+                pReq->mStatus = stRequest::REQ_STATUS_FINISH;
+                pReq->mErrCode = -1;
+            }
+            break;
+        }
+        case stRequest::RNO_WAIT: {
+            sNetworkExt::NET_STAT stat = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getStatus(cNetGameServer::COM_START_DETACH_ELEMENT);
+            switch (stat) {
+            case sNetworkExt::NET_STAT_REQ:
+                break;
+            case sNetworkExt::NET_STAT_ERROR:
+                pReq->mStatus = stRequest::REQ_STATUS_FINISH;
+                pReq->mErrCode = -1;
+                break;
+            default:
+                pReq->mStatus = stRequest::REQ_STATUS_FINISH;
+                pReq->mErrCode = 0;
+                break;
+            }
+            break;
+        }
+        }
+        return false;
+    case stRequest::REQ_STATUS_FINISH: {
+        MtObject* pBagParent = static_cast<MtObject*>(pReq->mpBagParent);
+        RECV_FUNC2 pBagFunc = pReq->mpBagFunc;
+        RECV_FUNC3 pBagResultFunc = pReq->mpBagResultFunc;
+        if (pReq->mErrCode == 0) {
+            bool result = (pBagParent->*pBagFunc)(pReq);
+            if (!result) {
+                pReq->mErrCode = -1;
+            }
+        }
+        (pBagParent->*pBagResultFunc)(false, pReq->mErrCode);
+        if (!pReq->mIsResultCancel) {
+            MtObject* pParent = static_cast<MtObject*>(pReq->mpParent);
+            RECV_FUNC pFunc = pReq->mpRecvFunc;
+            (pParent->*pFunc)(pReq);
+        }
+        break;
+    }
+    }
+    return true;
 }
 
-__attribute__((weak)) bool sItemManager::startCraftColorChangeFunc(sItemManager::stRequest* pReq) {
-    DDON_STUB("sItemManager::startCraftColorChangeFunc")
-    return {};
+bool sItemManager::startCraftColorChangeFunc(sItemManager::stRequest* pReq) {
+    if (pReq == nullptr) {
+        return true;
+    }
+    switch (pReq->mStatus) {
+    case stRequest::REQ_STATUS_WAIT:
+    case stRequest::REQ_STATUS_BUSY:
+        pReq->mStatus = stRequest::REQ_STATUS_BUSY;
+        switch (pReq->mRno) {
+        case stRequest::RNO_REQ: {
+            bool isReq = false;
+            cItemBag::cCraftColorChange CraftData = *static_cast<cItemBag::cCraftColorChange*>(pReq->mpParam[0]);
+            u32 index = 0;
+            u32 bagType = getBagTypeToUID(CraftData.getUID(), &index);
+            mUpGradeItemInBag = bagType;
+            mUpGradeItemToPawnId = 0;
+            mUpGradeItemToCharType = 0;
+            mUpGradeItemUID = "";
+            if (bagType != nCharacterData::ITEM_BAG_TYPE_MAX) {
+                cItemBag* pBag = setLinkItem(static_cast<nCharacterData::ITEM_BAG_TYPE>(bagType));
+                if (pBag != nullptr) {
+                    cItemParam* pItemSlotParam = pBag->getItemParam(index);
+                    if (pItemSlotParam != nullptr) {
+                        if (pItemSlotParam->isEquip()) {
+                            mUpGradeItemToPawnId = pItemSlotParam->mEquipCharID;
+                            mUpGradeItemToCharType = pItemSlotParam->getEquipCharType();
+                            mUpGradeItemUID = CraftData.getUID();
+                        }
+                    }
+                }
+            }
+            isReq = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->startEquipColorChange(CraftData.getUID(), CraftData.getColor(), *static_cast<CraftColorantVec*>(pReq->mpParam[1]), CraftData.getMainPawnId(), *static_cast<CraftSupportPawnIDVec*>(pReq->mpParam[2]));
+            if (isReq) {
+                pReq->mRno = stRequest::RNO_WAIT;
+            } else {
+                pReq->mStatus = stRequest::REQ_STATUS_FINISH;
+                pReq->mErrCode = -1;
+            }
+            break;
+        }
+        case stRequest::RNO_WAIT: {
+            sNetworkExt::NET_STAT stat = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getStatus(cNetGameServer::COM_START_EQUIP_COLOR_CHANGE);
+            switch (stat) {
+            case sNetworkExt::NET_STAT_REQ:
+                break;
+            case sNetworkExt::NET_STAT_ERROR:
+                pReq->mStatus = stRequest::REQ_STATUS_FINISH;
+                pReq->mErrCode = -1;
+                break;
+            default:
+                pReq->mStatus = stRequest::REQ_STATUS_FINISH;
+                pReq->mErrCode = 0;
+                break;
+            }
+            break;
+        }
+        }
+        return false;
+    case stRequest::REQ_STATUS_FINISH: {
+        MtObject* pBagParent = static_cast<MtObject*>(pReq->mpBagParent);
+        RECV_FUNC2 pBagFunc = pReq->mpBagFunc;
+        RECV_FUNC3 pBagResultFunc = pReq->mpBagResultFunc;
+        if (pReq->mErrCode == 0) {
+            bool result = (pBagParent->*pBagFunc)(pReq);
+            if (!result) {
+                pReq->mErrCode = -1;
+            }
+        }
+        (pBagParent->*pBagResultFunc)(false, pReq->mErrCode);
+        if (!pReq->mIsResultCancel) {
+            MtObject* pParent = static_cast<MtObject*>(pReq->mpParent);
+            RECV_FUNC pFunc = pReq->mpRecvFunc;
+            (pParent->*pFunc)(pReq);
+        }
+        break;
+    }
+    }
+    return true;
 }
 
-__attribute__((weak)) bool sItemManager::getGoodsListFunc(sItemManager::stRequest* pReq) {
-    DDON_STUB("sItemManager::getGoodsListFunc")
-    return {};
+bool sItemManager::getGoodsListFunc(sItemManager::stRequest* pReq) {
+    if (pReq == nullptr) {
+        return true;
+    }
+    u32 shopNo = static_cast<u32>(reinterpret_cast<uintptr>(pReq->mpParam[0]));
+    switch (pReq->mStatus) {
+    case 0:
+    case 1:
+        pReq->mStatus = 1;
+        switch (pReq->mRno) {
+        case 0: {
+            u32 reqShopID = shopNo;
+            if (reqShopID == 7) {
+                pReq->mStatus = 2;
+                pReq->mErrCode = 0;
+                return false;
+            }
+            bool isReq = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getShopGoodsList(reqShopID);
+            if (isReq) {
+                pReq->mRno = 1;
+                return false;
+            }
+            pReq->mStatus = 2;
+            pReq->mErrCode = -1;
+            return false;
+        }
+        case 1: {
+            sNetworkExt::NET_STAT stat = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getStatus(357);
+            switch (stat) {
+            case 1:
+                return false;
+            case 4:
+                pReq->mStatus = 2;
+                pReq->mErrCode = -1;
+                return false;
+            default:
+                pReq->mStatus = 2;
+                pReq->mErrCode = 0;
+                return false;
+            }
+        }
+        default:
+            break;
+        }
+        return false;
+    case 2: {
+        MtObject* pBagParent = static_cast<MtObject*>(pReq->mpBagParent);
+        RECV_FUNC2 pBagFunc = pReq->mpBagFunc;
+        RECV_FUNC3 pBagResultFunc = pReq->mpBagResultFunc;
+        if (pReq->mErrCode == 0 && pBagFunc != nullptr) {
+            bool result = (pBagParent->*pBagFunc)(pReq);
+            if (!result) {
+                pReq->mErrCode = -1;
+            }
+        }
+        (pBagParent->*pBagResultFunc)(false, pReq->mErrCode);
+        if (!pReq->mIsResultCancel) {
+            MtObject* pParent = static_cast<MtObject*>(pReq->mpParent);
+            RECV_FUNC pFunc = pReq->mpRecvFunc;
+            (pParent->*pFunc)(pReq);
+        }
+        return true;
+    }
+    default:
+        return true;
+    }
 }
 
 __attribute__((weak)) bool sItemManager::buyGoodsFunc(sItemManager::stRequest* pReq) {
@@ -1298,9 +2885,68 @@ __attribute__((weak)) bool sItemManager::buyGoodsFunc(sItemManager::stRequest* p
     return {};
 }
 
-__attribute__((weak)) bool sItemManager::sellItemFunc(sItemManager::stRequest* pReq) {
-    DDON_STUB("sItemManager::sellItemFunc")
-    return {};
+bool sItemManager::sellItemFunc(sItemManager::stRequest* pReq) {
+    if (pReq == nullptr) {
+        return true;
+    }
+    switch (pReq->mStatus) {
+    case stRequest::REQ_STATUS_WAIT:
+    case stRequest::REQ_STATUS_BUSY:
+        pReq->mStatus = stRequest::REQ_STATUS_BUSY;
+        switch (pReq->mRno) {
+        case stRequest::RNO_REQ: {
+            bool isReq = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->sellItem(*static_cast<StorageItemUIDListVec*>(pReq->mpParam[0]));
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->clearConsumeStorageItemList();
+            if (isReq) {
+                pReq->mRno = stRequest::RNO_WAIT;
+                pReq->mType = 11;
+                pReq->mIsWaitNotice = true;
+            } else {
+                pReq->mStatus = stRequest::REQ_STATUS_FINISH;
+                pReq->mErrCode = -1;
+                pReq->mIsWaitNotice = false;
+            }
+            break;
+        }
+        case stRequest::RNO_WAIT: {
+            sNetworkExt::NET_STAT stat = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getStatus(cNetGameServer::COM_SHOP_SELL_ITEM);
+            switch (stat) {
+            case sNetworkExt::NET_STAT_REQ:
+                break;
+            case sNetworkExt::NET_STAT_ERROR:
+                pReq->mStatus = stRequest::REQ_STATUS_FINISH;
+                pReq->mErrCode = -1;
+                pReq->mIsWaitNotice = false;
+                break;
+            default:
+                pReq->mStatus = stRequest::REQ_STATUS_FINISH;
+                pReq->mErrCode = 0;
+                break;
+            }
+            break;
+        }
+        }
+        return false;
+    case stRequest::REQ_STATUS_FINISH: {
+        if (pReq->mIsWaitNotice) {
+            return false;
+        }
+        MtObject* pBagParent = static_cast<MtObject*>(pReq->mpBagParent);
+        RECV_FUNC3 pBagResultFunc = pReq->mpBagResultFunc;
+        if (pBagParent != nullptr && pBagResultFunc != nullptr) {
+            (pBagParent->*pBagResultFunc)(false, pReq->mErrCode);
+        }
+        if (!pReq->mIsResultCancel) {
+            MtObject* pParent = static_cast<MtObject*>(pReq->mpParent);
+            RECV_FUNC pFunc = pReq->mpRecvFunc;
+            if (pParent != nullptr && pFunc != nullptr) {
+                (pParent->*pFunc)(pReq);
+            }
+        }
+        break;
+    }
+    }
+    return true;
 }
 
 __attribute__((weak)) bool sItemManager::setEquipFunc(sItemManager::stRequest* pReq) {
@@ -1318,24 +2964,133 @@ __attribute__((weak)) bool sItemManager::changeJobFunc(sItemManager::stRequest* 
     return {};
 }
 
-__attribute__((weak)) bool sItemManager::getAreaMasterSupplyFunc(sItemManager::stRequest* pReq) {
-    DDON_STUB("sItemManager::getAreaMasterSupplyFunc")
-    return {};
+bool sItemManager::getAreaMasterSupplyFunc(sItemManager::stRequest* pReq) {
+    if (pReq == nullptr) {
+        return true;
+    }
+    u32 targetNo = static_cast<u32>(reinterpret_cast<u64>(pReq->mpParam[1]));
+    switch (pReq->mStatus) {
+    case stRequest::REQ_STATUS_WAIT:
+    case stRequest::REQ_STATUS_BUSY:
+        pReq->mStatus = stRequest::REQ_STATUS_BUSY;
+        switch (pReq->mRno) {
+        case stRequest::RNO_REQ: {
+            cItemBag::cAreaMasterSuppyData SupplyData = *static_cast<cItemBag::cAreaMasterSuppyData*>(pReq->mpParam[0]);
+            nItem::E_STORAGE_TYPE serverTarget = nItem::STORAGE_TYPE_GROUP_BAG;
+            if (targetNo == 0) {
+                serverTarget = nItem::STORAGE_TYPE_GROUP_STORAGE;
+            }
+            bool isReq = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->receiveAreaSupply(SupplyData.mAreaID, serverTarget, SupplyData.isCancel());
+            if (isReq) {
+                pReq->mRno = stRequest::RNO_WAIT;
+                pReq->mType = 12;
+                pReq->mIsWaitNotice = true;
+            } else {
+                pReq->mStatus = stRequest::REQ_STATUS_FINISH;
+                pReq->mErrCode = -1;
+                pReq->mIsWaitNotice = false;
+            }
+            break;
+        }
+        case stRequest::RNO_WAIT: {
+            sNetworkExt::NET_STAT stat = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getStatus(cNetGameServer::COM_RECEIVE_AREA_SUPPLY);
+            switch (stat) {
+            case sNetworkExt::NET_STAT_REQ:
+                break;
+            case sNetworkExt::NET_STAT_ERROR:
+                pReq->mStatus = stRequest::REQ_STATUS_FINISH;
+                pReq->mErrCode = -1;
+                pReq->mIsWaitNotice = false;
+                break;
+            default:
+                pReq->mStatus = stRequest::REQ_STATUS_FINISH;
+                pReq->mErrCode = 0;
+                break;
+            }
+            break;
+        }
+        }
+        return false;
+    case stRequest::REQ_STATUS_FINISH: {
+        if (pReq->mIsWaitNotice) {
+            return false;
+        }
+        MtObject* pBagParent = static_cast<MtObject*>(pReq->mpBagParent);
+        RECV_FUNC2 pBagFunc = pReq->mpBagFunc;
+        RECV_FUNC3 pBagResultFunc = pReq->mpBagResultFunc;
+        if (pBagParent != nullptr) {
+            if (pReq->mErrCode == 0 && pBagFunc != nullptr) {
+                bool result = (pBagParent->*pBagFunc)(pReq);
+                if (!result) {
+                    pReq->mErrCode = -1;
+                }
+            }
+            if (pBagResultFunc != nullptr) {
+                (pBagParent->*pBagResultFunc)(false, pReq->mErrCode);
+            }
+        }
+        if (!pReq->mIsResultCancel) {
+            MtObject* pParent = static_cast<MtObject*>(pReq->mpParent);
+            RECV_FUNC pFunc = pReq->mpRecvFunc;
+            if (pParent != nullptr && pFunc != nullptr) {
+                (pParent->*pFunc)(pReq);
+            }
+        }
+        break;
+    }
+    }
+    return true;
 }
 
-__attribute__((weak)) void sItemManager::callMethod() {
-    DDON_STUB("sItemManager::callMethod")
-    /* stub */
+void sItemManager::callMethod() {
+    u32 stockNum = mRequest.length();
+    u32 length = stockNum;
+    u32 index = 0;
+    for (u32 i = 0; i < length && index < stockNum; i++) {
+        stRequest* pReq = mRequest.at(index);
+        if (pReq == nullptr || pReq->mpFunc == nullptr) {
+            continue;
+        }
+        bool result = pReq->getResult();
+        if (result) {
+            mRequest.erase(static_cast<s32>(index));
+            stockNum--;
+            continue;
+        }
+        pReq->mResult = (this->*pReq->mpFunc)(pReq);
+        if (!pReq->mResult) {
+            break;
+        }
+        index++;
+    }
 }
 
-__attribute__((weak)) void sItemManager::setSortBinary(nCharacterData::ITEM_BAG_TYPE bagType, sItemManager::cItemBag::ITEM_CATEGORY category, u8 sortType, MtTypedArray<cItemParam>& list, bool isOverWrite) {
-    DDON_STUB("sItemManager::setSortBinary")
-    /* stub */
+void sItemManager::setSortBinary(nCharacterData::ITEM_BAG_TYPE bagType, sItemManager::cItemBag::ITEM_CATEGORY category, u8 sortType, MtTypedArray<cItemParam>& list, bool isOverWrite) {
+    u32 index = getSortBinaryIndex(bagType, category);
+    if (index == 0 || index == 10) {
+        return;
+    }
+    if (mSortData[index].mpSortData == nullptr) {
+        mSortData[index].mpSortData = static_cast<u16*>(MtMemory::getAllocator(7)->memAlloc(1024, 16));
+        if (mSortData[index].mpSortData == nullptr) {
+            return;
+        }
+    }
+    if (mSortData[index].mSortType == sortType && !isOverWrite) {
+        return;
+    }
+    memset(mSortData[index].mpSortData, 0, 1024);
+    mSortData[index].mIsUpdate = true;
+    mSortData[index].mSortType = sortType;
+    mSortData[index].mSendSize = list.length();
+    mSortData[index].mStorageType = index;
+    for (u32 i = 0; i < list.length(); i++) {
+        cItemParam* pItem = list.at(i);
+        if (pItem != nullptr) {
+            mSortData[index].mpSortData[i] = pItem->getSlotNo();
+        }
+    }
 }
-
-inline sItemManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sItemManager::MyDTI sItemManager::DTI("sItemManager", &::cSystem::DTI, 992ul, 0u, 0u);
 
 sItemManager* sItemManager::mpInstance;
 
@@ -1344,7 +3099,6 @@ MtObject* sItemManager::MyDTI::newInstance() const {
 }
 
 sItemManager::cShop::~cShop() {
-    // Approximate from the ELF
     if (mpGoodsList != nullptr) {
         mpGoodsList->release();
         mpGoodsList = nullptr;
@@ -1399,7 +3153,6 @@ void* sItemManager::stRequest::operator new(size_t sz, u32 align) {
 }
 
 sItemManager::stRequest::stRequest() {
-    // Approximate from the ELF
     mStatus = 0;
     mpParam[1] = nullptr;
     mpParam[0] = nullptr;
@@ -1429,17 +3182,36 @@ bool sItemManager::stRequest::isExit(void* ptr) {
     }
 }
 
-inline sItemManager::stRequest::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sItemManager::stRequest::MyDTI sItemManager::stRequest::DTI("sItemManager::stRequest", &::MtObject::DTI, 152ul, 0u, 0u);
-
 MtObject* sItemManager::stRequest::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) sItemManager::stRequest;
 }
 
 const MtDTI& sItemManager::cItemBag::getDTI() const {
     return sItemManager::cItemBag::DTI;
+}
+
+sItemManager::cItemBag::cItemBag() {
+    mIsEffective = false;
+    for (u32 i = 0; i < 7; i++) {
+        mItem[i].setAutoDelete(true);
+        mItem[i].reserve(250);
+        mItemSortData[i].setAutoDelete(false);
+        mItemSortData[i].reserve(250);
+    }
+    mItemList.setAutoDelete(true);
+    mItemList.reserve(250);
+    mItemListNum = 0;
+    setUseItemSlotNum(0);
+    setArmItemSlotNum(0);
+    setMaterialItemSlotNum(0);
+    setKeyItemSlotNum(0);
+    setJobItemSlotNum(0);
+    setEquipItemSlotNum(0);
+    setAllItemSlotNum(0);
+    mIsBusy = false;
+    mResult = 0;
+    mIsServerSort = true;
+    mTargetNo = 0;
 }
 
 __attribute__((noinline)) sItemManager::cItemBag::~cItemBag() {
@@ -1448,7 +3220,6 @@ __attribute__((noinline)) sItemManager::cItemBag::~cItemBag() {
 }
 
 void sItemManager::cItemBag::releaseBag() {
-    // Approximate from the ELF
     mIsEffective = false;
     u32 i = 0;
     u32 v1_0;
@@ -1552,9 +3323,11 @@ __attribute__((weak)) void sItemManager::cItemBag::createSortDataToServer(sItemM
     /* stub */
 }
 
-__attribute__((weak)) void sItemManager::cItemBag::createList(u32 num) {
-    DDON_STUB("sItemManager::cItemBag::createList")
-    /* stub */
+void sItemManager::cItemBag::createList(u32 num) {
+    for (u32 i = 0; i < num; i++) {
+        cItemParamList* pItemParamList = new (16) cItemParamList;
+        mItemList.add(pItemParamList);
+    }
 }
 
 __attribute__((weak)) void sItemManager::cItemBag::removeEquipList(u32 no) {
@@ -1571,29 +3344,11 @@ cItemParam* sItemManager::cItemBag::getItemParam(u32 no) {
 }
 
 cItemParam* sItemManager::cItemBag::getItemParamToCategory(sItemManager::cItemBag::ITEM_CATEGORY category, u32 no) {
-    // Approximate from the ELF
-    unsigned int i0_0 = 0;
-    const unsigned int* p0_1 = sItemManager::cItemBag::ItemCategoryTbl;
-    u32 cateIdx;
-    for (;;) {
-        if ((*p0_1) != static_cast<unsigned int>(category)) {
-            if ((i0_0 + 1u) <= 6u) {
-                i0_0 += 1u;
-                p0_1 += 1;
-            } else {
-                cateIdx = 0;
-                break;
-            }
-        } else {
-            cateIdx = i0_0;
-            break;
-        }
+    u32 cateIdx = getStorageCategoryIndex(category);
+    if (no < mItem[cateIdx].size()) {
+        return mItem[cateIdx].at(no);
     }
-    if (no < mItem[cateIdx].mLength) {
-        return static_cast<cItemParam*>(mItem[cateIdx].mpArray[no]);
-    } else {
-        return nullptr;
-    }
+    return nullptr;
 }
 
 cItemParam* sItemManager::cItemBag::getItemParamToSort(sItemManager::cItemBag::ITEM_CATEGORY category, u32 no) {
@@ -1623,7 +3378,6 @@ cItemParam* sItemManager::cItemBag::getItemParamToSort(sItemManager::cItemBag::I
 }
 
 u32 sItemManager::cItemBag::getItemBagSlotMaxNum(sItemManager::cItemBag::ITEM_CATEGORY category) {
-    // Approximate from the ELF
     switch (static_cast<unsigned int>(category - 2)) {
         case 0:
         {
@@ -1662,7 +3416,6 @@ __attribute__((weak)) u32 sItemManager::cItemBag::getItemBagNum() {
 }
 
 u32 sItemManager::cItemBag::getSlotMaxNum(sItemManager::cItemBag::ITEM_CATEGORY category) {
-    // Approximate from the ELF
     switch (static_cast<unsigned int>(category - 1)) {
         case 0:
         {
@@ -1699,14 +3452,24 @@ u32 sItemManager::cItemBag::getSlotMaxNum(sItemManager::cItemBag::ITEM_CATEGORY 
     }
 }
 
-__attribute__((weak)) u32 sItemManager::cItemBag::getSlotMaxNumToUse(sItemManager::cItemBag::ITEM_CATEGORY category) {
-    DDON_STUB("sItemManager::cItemBag::getSlotMaxNumToUse")
-    return {};
+u32 sItemManager::cItemBag::getSlotMaxNumToUse(sItemManager::cItemBag::ITEM_CATEGORY category) {
+    u32 cateIdx = getStorageCategoryIndex(category);
+    return mItem[cateIdx].length();
 }
 
-__attribute__((weak)) u32 sItemManager::cItemBag::getItemBagNum(sItemManager::cItemBag::ITEM_CATEGORY category) {
-    DDON_STUB("sItemManager::cItemBag::getItemBagNum")
-    return {};
+u32 sItemManager::cItemBag::getItemBagNum(sItemManager::cItemBag::ITEM_CATEGORY category) {
+    u32 length = 0;
+    u32 slotMax = getSlotMaxNum(category);
+    u32 cateIdx = getStorageCategoryIndex(category);
+    for (u32 j = 0; j < slotMax; j++) {
+        cItemParam* pItem = mItem[cateIdx].at(j);
+        if (pItem != nullptr) {
+            if (pItem->getUID()[0] != '\0') {
+                length++;
+            }
+        }
+    }
+    return length;
 }
 
 u32 sItemManager::cItemBag::getItemNum(u32 index) {
@@ -1728,9 +3491,21 @@ __attribute__((weak)) u32 sItemManager::cItemBag::getItemTotalNum(u32 ItemNo, rI
     return {};
 }
 
-__attribute__((weak)) u32 sItemManager::cItemBag::getItemTotalNum(cItemParam* pItemParam, sItemManager::cItemBag::ITEM_CATEGORY category) {
-    DDON_STUB("sItemManager::cItemBag::getItemTotalNum")
-    return {};
+u32 sItemManager::cItemBag::getItemTotalNum(cItemParam* pItemParam, sItemManager::cItemBag::ITEM_CATEGORY category) {
+    if (pItemParam == nullptr) {
+        return 0;
+    }
+    u32 total = 0;
+    u32 cateIdx = getStorageCategoryIndex(category);
+    for (u32 i = 0; i < mItem[cateIdx].size(); i++) {
+        cItemParam* pBase = mItem[cateIdx].at(i);
+        if (pBase != nullptr) {
+            if (pItemParam->getItemNo() == pBase->getItemNo()) {
+                total += pBase->getItemNum();
+            }
+        }
+    }
+    return total;
 }
 
 __attribute__((weak)) u32 sItemManager::cItemBag::getItemTotalNumMyPL(cItemParam* pItemParam, sItemManager::cItemBag::ITEM_CATEGORY category) {
@@ -1738,14 +3513,29 @@ __attribute__((weak)) u32 sItemManager::cItemBag::getItemTotalNumMyPL(cItemParam
     return {};
 }
 
-__attribute__((weak)) bool sItemManager::cItemBag::searchItem(u32 ItemNo, u32* pIndex) {
-    DDON_STUB("sItemManager::cItemBag::searchItem")
-    return {};
+bool sItemManager::cItemBag::searchItem(u32 ItemNo, u32* pIndex) {
+    u32 bagItemNum = getItemBagNumToUse();
+    for (u32 i = 0; i < bagItemNum; i++) {
+        cItemParam* pParam = getItemParam(i);
+        if (pParam != nullptr && pParam->mItemParam.mItemNo == ItemNo) {
+            *pIndex = i;
+            return true;
+        }
+    }
+    return false;
 }
 
-__attribute__((weak)) bool sItemManager::cItemBag::searchItemToSetStartIndex(u32 ItemNo, u32* pIndex) {
-    DDON_STUB("sItemManager::cItemBag::searchItemToSetStartIndex")
-    return {};
+bool sItemManager::cItemBag::searchItemToSetStartIndex(u32 ItemNo, u32* pIndex) {
+    u32 bagItemNum = getItemBagNumToUse();
+    u32 startIndex = *pIndex;
+    for (u32 i = startIndex; i < bagItemNum; i++) {
+        cItemParam* pParam = getItemParam(i);
+        if (pParam != nullptr && pParam->mItemParam.mItemNo == ItemNo) {
+            *pIndex = i;
+            return true;
+        }
+    }
+    return false;
 }
 
 __attribute__((weak)) bool sItemManager::cItemBag::searchItemToNumLessIndex(u32 ItemNo, u32* pIndex) {
@@ -1758,9 +3548,18 @@ __attribute__((weak)) bool sItemManager::cItemBag::searchItemUID(MT_CTSTR UID, u
     return {};
 }
 
-__attribute__((weak)) bool sItemManager::cItemBag::searchItemUIDForCategory(sItemManager::cItemBag::ITEM_CATEGORY category, MT_CTSTR UID, u32* pIndex) {
-    DDON_STUB("sItemManager::cItemBag::searchItemUIDForCategory")
-    return {};
+bool sItemManager::cItemBag::searchItemUIDForCategory(sItemManager::cItemBag::ITEM_CATEGORY category, MT_CTSTR UID, u32* pIndex) {
+    if (UID[0] != '\0') {
+        u32 bagItemNum = getSlotMaxNumToUse(category);
+        for (u32 i = 0; i < bagItemNum; i++) {
+            cItemParam* pParam = getItemParamToCategory(category, i);
+            if (pParam != nullptr && strcmp(pParam->getUID(), UID) == 0) {
+                *pIndex = i;
+                return true;
+            }
+        }
+    }
+    return false;
 }
 
 __attribute__((weak)) u32 sItemManager::cItemBag::getItemMaxStackSlotNo(u32 ItemNo, s32* pSlotNo) {
@@ -1783,19 +3582,87 @@ __attribute__((weak)) u32 sItemManager::cItemBag::getMaterialItemEmptySlotNum() 
     return {};
 }
 
-__attribute__((weak)) u32 sItemManager::cItemBag::getEmptySlotNum(sItemManager::cItemBag::ITEM_CATEGORY category) {
-    DDON_STUB("sItemManager::cItemBag::getEmptySlotNum")
-    return {};
+u32 sItemManager::cItemBag::getEmptySlotNum(sItemManager::cItemBag::ITEM_CATEGORY category) {
+    u32 useSlotNum = getItemBagNum(category);
+    u32 maxSlotNum = 0;
+    switch (category) {
+    case ITEM_CATEGORY_USE_ITEM:
+        maxSlotNum = getUseItemSlotNum();
+        break;
+    case ITEM_CATEGORY_ARMS_ITEM:
+        maxSlotNum = getArmItemSlotNum();
+        break;
+    case ITEM_CATEGORY_MATERIAL_ITEM:
+        maxSlotNum = getMaterialItemSlotNum();
+        break;
+    case ITEM_CATEGORY_KEY_ITEM:
+        maxSlotNum = getKeyItemSlotNum();
+        break;
+    case ITEM_CATEGORY_JOB_ITEM:
+        maxSlotNum = getJobItemSlotNum();
+        break;
+    case ITEM_CATEGORY_ALL_ITEM:
+        maxSlotNum = getAllItemSlotNum();
+        break;
+    default:
+        break;
+    }
+    if (maxSlotNum < useSlotNum) {
+        return 0;
+    }
+    return maxSlotNum - useSlotNum;
 }
 
-__attribute__((weak)) bool sItemManager::cItemBag::isBazaarExhibitItem() {
-    DDON_STUB("sItemManager::cItemBag::isBazaarExhibitItem")
-    return {};
+bool sItemManager::cItemBag::isBazaarExhibitItem() {
+    ITEM_CATEGORY category = getStorageCategotyToItemCategory(rItemList::CATEGORY_MATERIAL_ITEM);
+    u32 slotMax = getSlotMaxNumToUse(category);
+    u32 cateIdx = getStorageCategoryIndex(category);
+    for (u32 i = 0; i < slotMax; i++) {
+        cItemParam* pItemSlot = mItem[cateIdx].at(i);
+        if (pItemSlot != nullptr) {
+            if (*pItemSlot->getUID() != '\0') {
+                rItemList::rItemParam* prParam = pItemSlot->getItemParam();
+                if (prParam != nullptr) {
+                    if (prParam->mFlag & 0x2) {
+                        return true;
+                    }
+                }
+            }
+        }
+    }
+    return false;
 }
 
-__attribute__((weak)) bool sItemManager::cItemBag::isCategoryOverFlow(u32 itemNo, u32 Num) {
-    DDON_STUB("sItemManager::cItemBag::isCategoryOverFlow")
-    return {};
+bool sItemManager::cItemBag::isCategoryOverFlow(u32 itemNo, u32 Num) {
+    if (sItemManager::getInstance()->mpItemParamList != nullptr) {
+        rItemList::rItemParam* prItemParam = sItemManager::getInstance()->mpItemParamList->getItemList(itemNo);
+        if (prItemParam != nullptr) {
+            if (prItemParam->mCategory == 4) {
+                return true;
+            } else {
+                if (prItemParam->mCategory == 1) {
+                    u32 v0_11 = prItemParam->getItemParamNum();
+                    if (v0_11 != 0) {
+                        for (unsigned int i0_10 = 0;;) {
+                            rItemList::rParam* t0 = prItemParam->getItemParam(i0_10);
+                            if (t0 != nullptr) {
+                                if (t0->mKindType == 124) {
+                                    return true;
+                                }
+                            }
+                            if ((i0_10 + 1u) < v0_11) {
+                                i0_10 += 1u;
+                            } else {
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    u32 t1 = getItemAddMaxNum(itemNo);
+    return t1 >= Num;
 }
 
 __attribute__((weak)) bool sItemManager::cItemBag::isEmptySlotItemAdd(MtTypedArray<sItemManager::cItemList>& list) {
@@ -1803,9 +3670,27 @@ __attribute__((weak)) bool sItemManager::cItemBag::isEmptySlotItemAdd(MtTypedArr
     return {};
 }
 
-__attribute__((weak)) u32 sItemManager::cItemBag::getEmptySlotNumWhenItemAdd(u32 ItemNo, u32 Num, sItemManager::cItemBag::ITEM_CATEGORY searchCategory) {
-    DDON_STUB("sItemManager::cItemBag::getEmptySlotNumWhenItemAdd")
-    return {};
+u32 sItemManager::cItemBag::getEmptySlotNumWhenItemAdd(u32 ItemNo, u32 Num, sItemManager::cItemBag::ITEM_CATEGORY searchCategory) {
+    ITEM_CATEGORY category = searchCategory;
+    rItemList::rItemParam* param = sItemManager::getInstance()->getItemParam(ItemNo);
+    if (param == nullptr) {
+        return 0;
+    }
+    if (searchCategory == ITEM_CATEGORY_NONE_ITEM) {
+        category = getStorageCategotyToItemCategory(param->getItemCategory());
+    }
+    u32 emptySlotNum = getEmptySlotNum(category);
+    u32 addMaxNumInExistSlot = getItemAddMaxInExistSlot(ItemNo);
+    if (addMaxNumInExistSlot >= Num) {
+        return emptySlotNum;
+    }
+    Num -= addMaxNumInExistSlot;
+    u32 stackMax = param->getStackMax(static_cast<nCharacterData::ITEM_BAG_TYPE>(getTargetNo()));
+    u32 requireSlotNum = Num / stackMax;
+    if (Num % stackMax != 0) {
+        requireSlotNum++;
+    }
+    return getEmptySlotNum(category) - requireSlotNum;
 }
 
 __attribute__((weak)) bool sItemManager::cItemBag::isEmptyItemAdd(MtTypedArray<sItemManager::cItemList>& list, MtTypedArray<sItemManager::cItemList>* pRetList) {
@@ -1827,9 +3712,93 @@ __attribute__((weak)) bool sItemManager::cItemBag::setEquip(sItemManager::stRequ
     return {};
 }
 
-__attribute__((weak)) bool sItemManager::cItemBag::changeJob(sItemManager::stRequest* pReq) {
-    DDON_STUB("sItemManager::cItemBag::changeJob")
-    return {};
+bool sItemManager::cItemBag::changeJob(sItemManager::stRequest* pReq) {
+    cChangeJob* pJob = static_cast<cChangeJob*>(pReq->mpParam[0]);
+    cContextInstHm* pContext = nullptr;
+    cItemBag* pBag = sItemManager::getInstance()->setLinkItem(nCharacterData::ITEM_BAG_TYPE_PL);
+    if (pBag == nullptr) {
+        return false;
+    }
+    const S2CCharacterEquipInfoVec* pEquipList;
+    if (pJob->getPawnId() == 0) {
+        pContext = sContextManager::getInstance()->getContextMyPlayer();
+        if (pContext == nullptr) {
+            return false;
+        }
+        nUserSession::CPacket_S2C_CHANGE_JOB_RES* pPacket = static_cast<nUserSession::CPacket_S2C_CHANGE_JOB_RES*>(sItemManager::getInstance()->mJobParam.getPacket());
+        pEquipList = &pPacket->CharacterEquipList();
+    } else {
+        pContext = sContextManager::getInstance()->getMyPawnContext(pJob->getPawnId(), 0);
+        nUserSession::CPacket_S2C_CHANGE_PAWN_JOB_RES* pPacket = static_cast<nUserSession::CPacket_S2C_CHANGE_PAWN_JOB_RES*>(sItemManager::getInstance()->mJobParam.getPacket());
+        pEquipList = &pPacket->CharacterEquipList();
+    }
+    const S2CCharacterEquipInfoVec& equipList = *pEquipList;
+    for (u32 i = 0; i < equipList.length(); i++) {
+        CDataS2CCharacterEquipInfo* pInfo = equipList.at(i);
+        if (pInfo == nullptr) {
+            continue;
+        }
+        u8 equipType = 0;
+        if (pInfo->m_ucEquipType == 2) {
+            equipType = 1;
+        }
+        u32 category = pInfo->m_ucEquipCategory;
+        if (category == 0 || category > 15) {
+            continue;
+        }
+        u32 ItemNo = 0;
+        cItemParam* pItem = nullptr;
+        if (pInfo->m_wstrEquipItemUID[0] != '\0') {
+            u32 index = 0;
+            if (!pBag->searchItemUID(pInfo->m_wstrEquipItemUID, &index)) {
+                continue;
+            }
+            pItem = pBag->getItemParam(index);
+            if (pItem == nullptr) {
+                continue;
+            }
+            ItemNo = pItem->getItemNo();
+            rItemList::rItemParam* pParam = sItemManager::getInstance()->getItemParam(ItemNo);
+            if (pParam == nullptr) {
+                continue;
+            }
+            if (pParam->mCategory != rItemList::CATEGORY_ARMS) {
+                continue;
+            }
+            if (!pParam->isCanEquip(category)) {
+                continue;
+            }
+        }
+        if (pJob->getPawnId() == 0) {
+            sGame::getInstance()->mCharData.getEquip().setEquip(category, ItemNo, equipType);
+        }
+        cItemParam tmpItemParam;
+        if (ItemNo == 0) {
+            tmpItemParam.setItemNo(0);
+            pItem = &tmpItemParam;
+        }
+        cContextInterface::getContextEquip(pContext).setEquip(category, equipType, pItem);
+    }
+    if (pContext != nullptr) {
+        cContextPlayerInfo* pInfo = cContextInterface::getContextPlayerInfo(pContext);
+        if (pInfo != nullptr) {
+            uHuman* pOwner = pInfo->getOwner();
+            if (pOwner != nullptr && (pOwner->mIsPlayer || pOwner->mIsPawn)) {
+                for (u32 i = 0; i < equipList.length(); i++) {
+                    CDataS2CCharacterEquipInfo* pEquipInfo = equipList.at(i);
+                    if (pEquipInfo != nullptr) {
+                        u32 category = pEquipInfo->m_ucEquipCategory;
+                        u32 type = pEquipInfo->m_ucEquipType;
+                        if (type > 0) {
+                            type--;
+                        }
+                        pOwner->callbackEquip(static_cast<nCharacterData::EQUIP_SLOT_TYPE>(category), static_cast<nCharacterData::EQUIP_TYPE>(type));
+                    }
+                }
+            }
+        }
+    }
+    return true;
 }
 
 __attribute__((weak)) bool sItemManager::cItemBag::addItemNotice(CItemList* pUpdateItem) {
@@ -1843,30 +3812,20 @@ __attribute__((weak)) void sItemManager::cItemBag::sortStrageItem(sItemManager::
 }
 
 u32 sItemManager::cItemBag::getStorageCategoryIndex(sItemManager::cItemBag::ITEM_CATEGORY category) {
-    // Approximate from the ELF
-    u32 i = 0;
-    const unsigned int* p2 = sItemManager::cItemBag::ItemCategoryTbl;
-    do {
-        if ((*p2) == static_cast<unsigned int>(category)) {
+    for (u32 i = 0; i < 7; i++) {
+        if (ItemCategoryTbl[i] == category) {
             return i;
         }
-        i += 1u;
-        p2 += static_cast<int>(1);
-    } while (i <= 6u);
+    }
     return 0;
 }
 
 u32 sItemManager::cItemBag::getCategoryIndex(sItemManager::cItemBag::ITEM_CATEGORY category) {
-    // Approximate from the ELF
-    u32 i = 0;
-    const unsigned int* p2 = sItemManager::cItemBag::ItemCategoryTbl;
-    do {
-        if ((*p2) == static_cast<unsigned int>(category)) {
+    for (u32 i = 0; i < 7; i++) {
+        if (ItemCategoryTbl[i] == category) {
             return i;
         }
-        i += 1u;
-        p2 += static_cast<int>(1);
-    } while (i <= 6u);
+    }
     return 0;
 }
 
@@ -1874,14 +3833,111 @@ sItemManager::cItemBag::ITEM_CATEGORY sItemManager::cItemBag::getIndexCategory(u
     return static_cast<ITEM_CATEGORY>(sItemManager::cItemBag::ItemCategoryTbl[cateIdx]);
 }
 
-__attribute__((weak)) sItemManager::cItemBag::ITEM_CATEGORY sItemManager::cItemBag::getStorageCategotyToItemCategory(rItemList::ITEM_CATEGORY category) {
-    DDON_STUB("sItemManager::cItemBag::getStorageCategotyToItemCategory")
-    return {};
+sItemManager::cItemBag::ITEM_CATEGORY sItemManager::cItemBag::getStorageCategotyToItemCategory(rItemList::ITEM_CATEGORY category) {
+    switch (mTargetNo) {
+    case nCharacterData::ITEM_BAG_TYPE_PL:
+    case nCharacterData::ITEM_BAG_TYPE_TEMPORARY:
+        switch (category) {
+        case rItemList::CATEGORY_USE_ITEM:
+            return ITEM_CATEGORY_USE_ITEM;
+        case rItemList::CATEGORY_MATERIAL_ITEM:
+            return ITEM_CATEGORY_MATERIAL_ITEM;
+        case rItemList::CATEGORY_ARMS:
+            return ITEM_CATEGORY_ARMS_ITEM;
+        case rItemList::CATEGORY_KEY_ITEM:
+            return ITEM_CATEGORY_KEY_ITEM;
+        case rItemList::CATEGORY_JOB_ITEM:
+            return ITEM_CATEGORY_JOB_ITEM;
+        case rItemList::CATEGORY_NUM:
+            return ITEM_CATEGORY_EQUIP_ITEM;
+        default:
+            return ITEM_CATEGORY_NONE;
+        }
+    default:
+        break;
+    }
+    return ITEM_CATEGORY_ALL_ITEM;
 }
 
-__attribute__((weak)) sItemManager::cItemBag::ITEM_CATEGORY sItemManager::cItemBag::convServerSlotType(nItem::E_STORAGE_TYPE type) {
-    DDON_STUB("sItemManager::cItemBag::convServerSlotType")
-    return {};
+sItemManager::cItemBag::ITEM_CATEGORY sItemManager::cItemBag::convServerSlotType(nItem::E_STORAGE_TYPE type) {
+    switch (type) {
+        case nItem::STORAGE_TYPE_INVALID:
+        {
+            return ITEM_CATEGORY_NONE;
+        }
+        case nItem::STORAGE_TYPE_TOP:
+        {
+            return ITEM_CATEGORY_USE_ITEM;
+        }
+        case nItem::STORAGE_TYPE_BAG_MATERIAL:
+        {
+            return ITEM_CATEGORY_MATERIAL_ITEM;
+        }
+        case nItem::STORAGE_TYPE_BAG_EQUIP:
+        {
+            return ITEM_CATEGORY_ARMS_ITEM;
+        }
+        case nItem::STORAGE_TYPE_KEY:
+        {
+            return ITEM_CATEGORY_KEY_ITEM;
+        }
+        case nItem::STORAGE_TYPE_CHAR_EQUIP:
+        {
+            return ITEM_CATEGORY_ARMS_ITEM;
+        }
+        case nItem::STORAGE_TYPE_PAWN_EQUIP:
+        {
+            return ITEM_CATEGORY_ARMS_ITEM;
+        }
+        case nItem::STORAGE_TYPE_BAG_JOB:
+        {
+            return ITEM_CATEGORY_JOB_ITEM;
+        }
+        case nItem::STORAGE_TYPE_POST:
+        {
+            return ITEM_CATEGORY_ALL_ITEM;
+        }
+        case nItem::STORAGE_TYPE_STORAGE_ALL:
+        {
+            return ITEM_CATEGORY_ALL_ITEM;
+        }
+        case nItem::STORAGE_TYPE_STORAGE_EX1_ALL:
+        {
+            return ITEM_CATEGORY_ALL_ITEM;
+        }
+        case nItem::STORAGE_TYPE_CHAR_VISUAL_EQUIP:
+        {
+            return ITEM_CATEGORY_ARMS_ITEM;
+        }
+        case nItem::STORAGE_TYPE_PAWN_VISUAL_EQUIP:
+        {
+            return ITEM_CATEGORY_ARMS_ITEM;
+        }
+        case nItem::STORAGE_TYPE_TEMPORARY_USE_BAG:
+        {
+            return ITEM_CATEGORY_USE_ITEM;
+        }
+        case nItem::STORAGE_TYPE_BAGGAGE:
+        {
+            return ITEM_CATEGORY_ALL_ITEM;
+        }
+        case nItem::STORAGE_TYPE_BAGGAGE_FREE:
+        {
+            return ITEM_CATEGORY_ALL_ITEM;
+        }
+        case nItem::STORAGE_TYPE_BAGGAGE_RENTAL01:
+        {
+            return ITEM_CATEGORY_ALL_ITEM;
+        }
+        case nItem::STORAGE_TYPE_BAGGAGE_RENTAL02:
+        {
+            return ITEM_CATEGORY_ALL_ITEM;
+        }
+        default:
+        {
+            return ITEM_CATEGORY_NONE;
+        }
+    }
 }
 
 __attribute__((weak)) void sItemManager::cItemBag::sortSpaceSlot2(u32 cateIdx) {
@@ -1899,7 +3955,7 @@ bool sItemManager::cItemBag::moveItems(sItemManager::stRequest* pReq) {
     return true;
 }
 
-__attribute__((weak)) bool sItemManager::cItemBag::checkItem(sItemManager::stRequest* pReq) {
+bool sItemManager::cItemBag::checkItem(sItemManager::stRequest* pReq) {
     u32 index = 0;
     MT_CTSTR UID = reinterpret_cast<MT_CTSTR>(pReq->mpParam[0]);
     u32 ItemNum = static_cast<u32>(reinterpret_cast<u64>(pReq->mpParam[1]));
@@ -1974,7 +4030,7 @@ __attribute__((weak)) cContextInstHm* sItemManager::cItemBag::upGradeEquipChange
     return nullptr;
 }
 
-__attribute__((weak)) bool sItemManager::cItemBag::startCraftUpGrade(sItemManager::stRequest* pReq) {
+bool sItemManager::cItemBag::startCraftUpGrade(sItemManager::stRequest* pReq) {
     UPGRADE_RESULT result;
     cCraftUpGradeData CraftData = *static_cast<cCraftUpGradeData*>(pReq->mpParam[0]);
     upGradeEquipChange(reinterpret_cast<MtString*>(reinterpret_cast<char*>(&CraftData) + 0x10)->ptr(), result, true);
@@ -2020,19 +4076,34 @@ __attribute__((weak)) void sItemManager::cItemBag::deleteSortDataCore(u32 cateId
     /* stub */
 }
 
-__attribute__((weak)) void sItemManager::cItemBag::deleteSortDataToItemList(u32 cateIdx, cItemParam* pDst) {
-    DDON_STUB("sItemManager::cItemBag::deleteSortDataToItemList")
-    /* stub */
+void sItemManager::cItemBag::deleteSortDataToItemList(u32 cateIdx, cItemParam* pDst) {
+    s32 eraseSortSlot = mItemSortData[cateIdx].find(pDst);
+    if (eraseSortSlot >= 0) {
+        if (pDst->getUID()[0] != '\0') {
+            mItemSortData[cateIdx].erase(eraseSortSlot);
+            mItemSortData[cateIdx].insert(&mItemSortDummy, eraseSortSlot);
+        }
+    }
 }
 
-__attribute__((weak)) void sItemManager::cItemBag::sortSpaceSlot(u32 cateIdx) {
-    DDON_STUB("sItemManager::cItemBag::sortSpaceSlot")
-    /* stub */
+void sItemManager::cItemBag::sortSpaceSlot(u32 cateIdx) {
+    u32 spaceServerSlot = 0;
+    for (u32 spaceSortSlot = 0; mItemSortData[cateIdx].length() > spaceSortSlot; spaceSortSlot++) {
+        cItemParam* pSortSlotParam = mItemSortData[cateIdx].at(spaceSortSlot);
+        if (pSortSlotParam == nullptr || *pSortSlotParam->getUID() != 0) {
+            continue;
+        }
+        for (; mItem[cateIdx].length() > spaceServerSlot; spaceServerSlot++) {
+            cItemParam* pServerSlotParam = mItem[cateIdx].at(spaceServerSlot);
+            if (pServerSlotParam != nullptr && *pServerSlotParam->getUID() == 0) {
+                mItemSortData[cateIdx].erase(static_cast<s32>(spaceSortSlot));
+                mItemSortData[cateIdx].insert(pServerSlotParam, spaceSortSlot);
+                spaceServerSlot++;
+                break;
+            }
+        }
+    }
 }
-
-inline sItemManager::cItemBag::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sItemManager::cItemBag::MyDTI sItemManager::cItemBag::DTI("sItemManager::cItemBag", &::MtObject::DTI, 928ul, 0u, 0u);
 
 MtObject* sItemManager::cItemBag::MyDTI::newInstance() const {
     return new (16u) sItemManager::cItemBag;
@@ -2045,10 +4116,6 @@ const MtDTI& sItemManager::cItemBag::cGetItemListData::getDTI() const {
 sItemManager::cItemBag::cGetItemListData::~cGetItemListData() {
 }
 
-inline sItemManager::cItemBag::cGetItemListData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sItemManager::cItemBag::cGetItemListData::MyDTI sItemManager::cItemBag::cGetItemListData::DTI("sItemManager::cItemBag::cGetItemListData", &::MtObject::DTI, 104ul, 0u, 0u);
-
 MtObject* sItemManager::cItemBag::cGetItemListData::MyDTI::newInstance() const {
     return new (16u) sItemManager::cItemBag::cGetItemListData;
 }
@@ -2057,13 +4124,9 @@ const MtDTI& sItemManager::cItemBag::cGatheringItemData::getDTI() const {
     return sItemManager::cItemBag::cGatheringItemData::DTI;
 }
 
-__attribute__((weak)) void sItemManager::cItemBag::cGatheringItemData::operator delete(void* p_addr) {
+void sItemManager::cItemBag::cGatheringItemData::operator delete(void* p_addr) {
     sItemManager::cItemBag::cGatheringItemData::getAllocator()->memFree(p_addr);
 }
-
-inline sItemManager::cItemBag::cGatheringItemData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sItemManager::cItemBag::cGatheringItemData::MyDTI sItemManager::cItemBag::cGatheringItemData::DTI("sItemManager::cItemBag::cGatheringItemData", &::MtObject::DTI, 24ul, 0u, 0u);
 
 MtObject* sItemManager::cItemBag::cGatheringItemData::MyDTI::newInstance() const {
     return new (16u) sItemManager::cItemBag::cGatheringItemData;
@@ -2073,16 +4136,11 @@ const MtDTI& sItemManager::cItemBag::cCraftStartData::getDTI() const {
     return sItemManager::cItemBag::cCraftStartData::DTI;
 }
 
-__attribute__((weak)) void sItemManager::cItemBag::cCraftStartData::operator delete(void* p_addr) {
+void sItemManager::cItemBag::cCraftStartData::operator delete(void* p_addr) {
     sItemManager::cItemBag::cCraftStartData::getAllocator()->memFree(p_addr);
 }
 
-inline sItemManager::cItemBag::cCraftStartData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sItemManager::cItemBag::cCraftStartData::MyDTI sItemManager::cItemBag::cCraftStartData::DTI("sItemManager::cItemBag::cCraftStartData", &::MtObject::DTI, 32ul, 0u, 0u);
-
 MtObject* sItemManager::cItemBag::cCraftStartData::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) sItemManager::cItemBag::cCraftStartData;
 }
 
@@ -2090,16 +4148,11 @@ const MtDTI& sItemManager::cItemBag::cCraftUpGradeData::getDTI() const {
     return sItemManager::cItemBag::cCraftUpGradeData::DTI;
 }
 
-__attribute__((weak)) void sItemManager::cItemBag::cCraftUpGradeData::operator delete(void* p_addr) {
+void sItemManager::cItemBag::cCraftUpGradeData::operator delete(void* p_addr) {
     sItemManager::cItemBag::cCraftUpGradeData::getAllocator()->memFree(p_addr);
 }
 
-inline sItemManager::cItemBag::cCraftUpGradeData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sItemManager::cItemBag::cCraftUpGradeData::MyDTI sItemManager::cItemBag::cCraftUpGradeData::DTI("sItemManager::cItemBag::cCraftUpGradeData", &::MtObject::DTI, 24ul, 0u, 0u);
-
 MtObject* sItemManager::cItemBag::cCraftUpGradeData::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) sItemManager::cItemBag::cCraftUpGradeData;
 }
 
@@ -2107,16 +4160,11 @@ const MtDTI& sItemManager::cItemBag::cCraftColorChange::getDTI() const {
     return sItemManager::cItemBag::cCraftColorChange::DTI;
 }
 
-__attribute__((weak)) void sItemManager::cItemBag::cCraftColorChange::operator delete(void* p_addr) {
+void sItemManager::cItemBag::cCraftColorChange::operator delete(void* p_addr) {
     sItemManager::cItemBag::cCraftColorChange::getAllocator()->memFree(p_addr);
 }
 
-inline sItemManager::cItemBag::cCraftColorChange::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sItemManager::cItemBag::cCraftColorChange::MyDTI sItemManager::cItemBag::cCraftColorChange::DTI("sItemManager::cItemBag::cCraftColorChange", &::MtObject::DTI, 24ul, 0u, 0u);
-
 MtObject* sItemManager::cItemBag::cCraftColorChange::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) sItemManager::cItemBag::cCraftColorChange;
 }
 
@@ -2128,10 +4176,6 @@ void sItemManager::cItemBag::cAreaMasterSuppyData::createProperty(MtPropertyList
     s << MtProperty(static_cast<MtObject*>(this), "エリアID", &mAreaID, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "破棄", &mIsCancel, 0u, 0u);
 }
-
-inline sItemManager::cItemBag::cAreaMasterSuppyData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sItemManager::cItemBag::cAreaMasterSuppyData::MyDTI sItemManager::cItemBag::cAreaMasterSuppyData::DTI("sItemManager::cItemBag::cAreaMasterSuppyData", &::MtObject::DTI, 16ul, 0u, 0u);
 
 MtObject* sItemManager::cItemBag::cAreaMasterSuppyData::MyDTI::newInstance() const {
     return new (16u) sItemManager::cItemBag::cAreaMasterSuppyData;
@@ -2150,54 +4194,583 @@ bool sItemManager::cSortParam::sortBySpace(const cItemParam* src, const cItemPar
     return true;
 }
 
-__attribute__((weak)) bool sItemManager::cSortParam::sortByItemId(const cItemParam* src, const cItemParam* dst, u32 param) {
-    DDON_STUB("sItemManager::cSortParam::sortByItemId")
-    return {};
+bool sItemManager::cSortParam::sortByItemId(const cItemParam* src, const cItemParam* dst, u32 param) {
+    if (src->getUID()[0] == '\0') {
+        return true;
+    }
+    if (dst->getUID()[0] == '\0') {
+        return false;
+    }
+    rItemList::rItemParam* pSrcItemParam = const_cast<cItemParam*>(src)->getItemParam();
+    rItemList::rItemParam* pDstItemParam = const_cast<cItemParam*>(dst)->getItemParam();
+    if (pSrcItemParam == nullptr || pDstItemParam == nullptr) {
+        return false;
+    }
+    if (param == SORT_DIR_INC) {
+        if (pSrcItemParam->getSortNo() > pDstItemParam->getSortNo()) {
+            return true;
+        } else if (pSrcItemParam->getSortNo() == pDstItemParam->getSortNo()) {
+            if (src->mItemParam.mItemNum_Guard > dst->mItemParam.mItemNum_Guard) {
+                return true;
+            } else if (src->mItemParam.mItemNum_Guard == dst->mItemParam.mItemNum_Guard) {
+                if (pSrcItemParam->getItemCategory() == rItemList::CATEGORY_ARMS) {
+                    if (src->getCraftPlusParam() > dst->getCraftPlusParam()) {
+                        return true;
+                    } else if (src->getCraftPlusParam() == dst->getCraftPlusParam()) {
+                        if (src->getElementEquipNum() > dst->getElementEquipNum()) {
+                            return true;
+                        } else if (src->getElementEquipNum() == dst->getElementEquipNum()) {
+                            if (src->mEquipPoint > dst->mEquipPoint) {
+                                return true;
+                            } else if (src->mEquipPoint == dst->mEquipPoint) {
+                                if (src->getColorSortNo() > dst->getColorSortNo()) {
+                                    return true;
+                                } else if (src->getColorSortNo() == dst->getColorSortNo()) {
+                                    if (strcmp(src->getUID(), dst->getUID()) > 0) {
+                                        return true;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    } else {
+        if (pSrcItemParam->getSortNo() < pDstItemParam->getSortNo()) {
+            return true;
+        } else if (pSrcItemParam->getSortNo() == pDstItemParam->getSortNo()) {
+            if (src->mItemParam.mItemNum_Guard > dst->mItemParam.mItemNum_Guard) {
+                return true;
+            } else if (src->mItemParam.mItemNum_Guard == dst->mItemParam.mItemNum_Guard) {
+                if (pSrcItemParam->getItemCategory() == rItemList::CATEGORY_ARMS) {
+                    if (src->getCraftPlusParam() > dst->getCraftPlusParam()) {
+                        return true;
+                    } else if (src->getCraftPlusParam() == dst->getCraftPlusParam()) {
+                        if (src->getElementEquipNum() > dst->getElementEquipNum()) {
+                            return true;
+                        } else if (src->getElementEquipNum() == dst->getElementEquipNum()) {
+                            if (src->mEquipPoint > dst->mEquipPoint) {
+                                return true;
+                            } else if (src->mEquipPoint == dst->mEquipPoint) {
+                                if (src->getColorSortNo() > dst->getColorSortNo()) {
+                                    return true;
+                                } else if (src->getColorSortNo() == dst->getColorSortNo()) {
+                                    if (strcmp(src->getUID(), dst->getUID()) > 0) {
+                                        return true;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return false;
 }
 
-__attribute__((weak)) bool sItemManager::cSortParam::sortByName(const cItemParam* src, const cItemParam* dst, u32 param) {
-    DDON_STUB("sItemManager::cSortParam::sortByName")
-    return {};
+bool sItemManager::cSortParam::sortByName(const cItemParam* src, const cItemParam* dst, u32 param) {
+    if (src->getUID()[0] == '\0') {
+        return true;
+    }
+    if (dst->getUID()[0] == '\0') {
+        return false;
+    }
+    rItemList::rItemParam* pSrcItemParam = const_cast<cItemParam*>(src)->getItemParam();
+    rItemList::rItemParam* pDstItemParam = const_cast<cItemParam*>(dst)->getItemParam();
+    if (pSrcItemParam == nullptr || pDstItemParam == nullptr) {
+        return false;
+    }
+    if (param == SORT_DIR_INC) {
+        if (pSrcItemParam->getNameSortNo() > pDstItemParam->getNameSortNo()) {
+            return true;
+        } else if (pSrcItemParam->getNameSortNo() == pDstItemParam->getNameSortNo()) {
+            if (src->mItemParam.mItemNum_Guard > dst->mItemParam.mItemNum_Guard) {
+                return true;
+            } else if (src->mItemParam.mItemNum_Guard == dst->mItemParam.mItemNum_Guard) {
+                if (pSrcItemParam->getItemCategory() == rItemList::CATEGORY_ARMS) {
+                    if (src->getCraftPlusParam() > dst->getCraftPlusParam()) {
+                        return true;
+                    } else if (src->getCraftPlusParam() == dst->getCraftPlusParam()) {
+                        if (src->getElementEquipNum() > dst->getElementEquipNum()) {
+                            return true;
+                        } else if (src->getElementEquipNum() == dst->getElementEquipNum()) {
+                            if (src->mEquipPoint > dst->mEquipPoint) {
+                                return true;
+                            } else if (src->mEquipPoint == dst->mEquipPoint) {
+                                if (src->getColorSortNo() > dst->getColorSortNo()) {
+                                    return true;
+                                } else if (src->getColorSortNo() == dst->getColorSortNo()) {
+                                    if (strcmp(src->getUID(), dst->getUID()) > 0) {
+                                        return true;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    } else {
+        if (pSrcItemParam->getNameSortNo() < pDstItemParam->getNameSortNo()) {
+            return true;
+        } else if (pSrcItemParam->getNameSortNo() == pDstItemParam->getNameSortNo()) {
+            if (src->mItemParam.mItemNum_Guard > dst->mItemParam.mItemNum_Guard) {
+                return true;
+            } else if (src->mItemParam.mItemNum_Guard == dst->mItemParam.mItemNum_Guard) {
+                if (pSrcItemParam->getItemCategory() == rItemList::CATEGORY_ARMS) {
+                    if (src->getCraftPlusParam() > dst->getCraftPlusParam()) {
+                        return true;
+                    } else if (src->getCraftPlusParam() == dst->getCraftPlusParam()) {
+                        if (src->getElementEquipNum() > dst->getElementEquipNum()) {
+                            return true;
+                        } else if (src->getElementEquipNum() == dst->getElementEquipNum()) {
+                            if (src->mEquipPoint > dst->mEquipPoint) {
+                                return true;
+                            } else if (src->mEquipPoint == dst->mEquipPoint) {
+                                if (src->getColorSortNo() > dst->getColorSortNo()) {
+                                    return true;
+                                } else if (src->getColorSortNo() == dst->getColorSortNo()) {
+                                    if (strcmp(src->getUID(), dst->getUID()) > 0) {
+                                        return true;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return false;
 }
 
-__attribute__((weak)) bool sItemManager::cSortParam::sortByGrade(const cItemParam* src, const cItemParam* dst, u32 param) {
-    DDON_STUB("sItemManager::cSortParam::sortByGrade")
-    return {};
+bool sItemManager::cSortParam::sortByGrade(const cItemParam* src, const cItemParam* dst, u32 param) {
+    if (src->getUID()[0] == '\0') {
+        return true;
+    }
+    if (dst->getUID()[0] == '\0') {
+        return false;
+    }
+    rItemList::rItemParam* pSrcItemParam = const_cast<cItemParam*>(src)->getItemParam();
+    rItemList::rItemParam* pDstItemParam = const_cast<cItemParam*>(dst)->getItemParam();
+    if (pSrcItemParam == nullptr || pDstItemParam == nullptr) {
+        return false;
+    }
+    if (param == SORT_DIR_INC) {
+        if (pSrcItemParam->getGrade() > pDstItemParam->getGrade()) {
+            return true;
+        } else if (pSrcItemParam->getGrade() == pDstItemParam->getGrade()) {
+            if (pSrcItemParam->getSortNo() > pDstItemParam->getSortNo()) {
+                return true;
+            } else if (pSrcItemParam->getSortNo() == pDstItemParam->getSortNo()) {
+                if (src->mItemParam.mItemNum_Guard > dst->mItemParam.mItemNum_Guard) {
+                    return true;
+                } else if (src->mItemParam.mItemNum_Guard == dst->mItemParam.mItemNum_Guard) {
+                    if (strcmp(src->getUID(), dst->getUID()) > 0) {
+                        return true;
+                    }
+                }
+            }
+        }
+    } else {
+        if (pSrcItemParam->getGrade() < pDstItemParam->getGrade()) {
+            return true;
+        } else if (pSrcItemParam->getGrade() == pDstItemParam->getGrade()) {
+            if (pSrcItemParam->getSortNo() < pDstItemParam->getSortNo()) {
+                return true;
+            } else if (pSrcItemParam->getSortNo() == pDstItemParam->getSortNo()) {
+                if (src->mItemParam.mItemNum_Guard > dst->mItemParam.mItemNum_Guard) {
+                    return true;
+                } else if (src->mItemParam.mItemNum_Guard == dst->mItemParam.mItemNum_Guard) {
+                    if (strcmp(src->getUID(), dst->getUID()) > 0) {
+                        return true;
+                    }
+                }
+            }
+        }
+    }
+    return false;
 }
 
-__attribute__((weak)) bool sItemManager::cSortParam::sortByRank(const cItemParam* src, const cItemParam* dst, u32 param) {
-    DDON_STUB("sItemManager::cSortParam::sortByRank")
-    return {};
+bool sItemManager::cSortParam::sortByRank(const cItemParam* src, const cItemParam* dst, u32 param) {
+    if (src->getUID()[0] == '\0') {
+        return true;
+    }
+    if (dst->getUID()[0] == '\0') {
+        return false;
+    }
+    rItemList::rItemParam* pSrcItemParam = const_cast<cItemParam*>(src)->getItemParam();
+    rItemList::rItemParam* pDstItemParam = const_cast<cItemParam*>(dst)->getItemParam();
+    if (pSrcItemParam == nullptr || pDstItemParam == nullptr) {
+        return false;
+    }
+    if (param == SORT_DIR_INC) {
+        if (pSrcItemParam->getRank() > pDstItemParam->getRank()) {
+            return true;
+        } else if (pSrcItemParam->getRank() == pDstItemParam->getRank()) {
+            if (pSrcItemParam->getSortNo() > pDstItemParam->getSortNo()) {
+                return true;
+            } else if (pSrcItemParam->getSortNo() == pDstItemParam->getSortNo()) {
+                if (src->mItemParam.mItemNum_Guard > dst->mItemParam.mItemNum_Guard) {
+                    return true;
+                } else if (src->mItemParam.mItemNum_Guard == dst->mItemParam.mItemNum_Guard) {
+                    if (strcmp(src->getUID(), dst->getUID()) > 0) {
+                        return true;
+                    }
+                }
+            }
+        }
+    } else {
+        if (pSrcItemParam->getRank() < pDstItemParam->getRank()) {
+            return true;
+        } else if (pSrcItemParam->getRank() == pDstItemParam->getRank()) {
+            if (pSrcItemParam->getSortNo() < pDstItemParam->getSortNo()) {
+                return true;
+            } else if (pSrcItemParam->getSortNo() == pDstItemParam->getSortNo()) {
+                if (src->mItemParam.mItemNum_Guard > dst->mItemParam.mItemNum_Guard) {
+                    return true;
+                } else if (src->mItemParam.mItemNum_Guard == dst->mItemParam.mItemNum_Guard) {
+                    if (strcmp(src->getUID(), dst->getUID()) > 0) {
+                        return true;
+                    }
+                }
+            }
+        }
+    }
+    return false;
 }
 
-__attribute__((weak)) bool sItemManager::cSortParam::sortBySell(const cItemParam* src, const cItemParam* dst, u32 param) {
-    DDON_STUB("sItemManager::cSortParam::sortBySell")
-    return {};
+bool sItemManager::cSortParam::sortBySell(const cItemParam* src, const cItemParam* dst, u32 param) {
+    if (src->getUID()[0] == '\0') {
+        return true;
+    }
+    if (dst->getUID()[0] == '\0') {
+        return false;
+    }
+    rItemList::rItemParam* pSrcItemParam = const_cast<cItemParam*>(src)->getItemParam();
+    rItemList::rItemParam* pDstItemParam = const_cast<cItemParam*>(dst)->getItemParam();
+    if (pSrcItemParam == nullptr || pDstItemParam == nullptr) {
+        return false;
+    }
+    if (param == SORT_DIR_INC) {
+        if (pSrcItemParam->getPrice() > pDstItemParam->getPrice()) {
+            return true;
+        } else if (pSrcItemParam->getPrice() == pDstItemParam->getPrice()) {
+            if (pSrcItemParam->getSortNo() > pDstItemParam->getSortNo()) {
+                return true;
+            } else if (pSrcItemParam->getSortNo() == pDstItemParam->getSortNo()) {
+                if (src->mItemParam.mItemNum_Guard > dst->mItemParam.mItemNum_Guard) {
+                    return true;
+                } else if (src->mItemParam.mItemNum_Guard == dst->mItemParam.mItemNum_Guard) {
+                    if (strcmp(src->getUID(), dst->getUID()) > 0) {
+                        return true;
+                    }
+                }
+            }
+        }
+    } else {
+        if (pSrcItemParam->getPrice() < pDstItemParam->getPrice()) {
+            return true;
+        } else if (pSrcItemParam->getPrice() == pDstItemParam->getPrice()) {
+            if (pSrcItemParam->getSortNo() < pDstItemParam->getSortNo()) {
+                return true;
+            } else if (pSrcItemParam->getSortNo() == pDstItemParam->getSortNo()) {
+                if (src->mItemParam.mItemNum_Guard > dst->mItemParam.mItemNum_Guard) {
+                    return true;
+                } else if (src->mItemParam.mItemNum_Guard == dst->mItemParam.mItemNum_Guard) {
+                    if (strcmp(src->getUID(), dst->getUID()) > 0) {
+                        return true;
+                    }
+                }
+            }
+        }
+    }
+    return false;
 }
 
-__attribute__((weak)) bool sItemManager::cSortParam::sortByUseItemCategory(const cItemParam* src, const cItemParam* dst, u32 param) {
-    DDON_STUB("sItemManager::cSortParam::sortByUseItemCategory")
-    return {};
+bool sItemManager::cSortParam::sortByUseItemCategory(const cItemParam* src, const cItemParam* dst, u32 param) {
+    if (src->getUID()[0] == '\0') {
+        return true;
+    }
+    if (dst->getUID()[0] == '\0') {
+        return false;
+    }
+    rItemList::rItemParam* pSrcItemParam = const_cast<cItemParam*>(src)->getItemParam();
+    rItemList::rItemParam* pDstItemParam = const_cast<cItemParam*>(dst)->getItemParam();
+    if (pSrcItemParam == nullptr || pDstItemParam == nullptr) {
+        return false;
+    }
+    if (param == SORT_DIR_INC) {
+        if (pSrcItemParam->getUseType() > pDstItemParam->getUseType()) {
+            return true;
+        } else if (pSrcItemParam->getUseType() == pDstItemParam->getUseType()) {
+            if (pSrcItemParam->getSortNo() > pDstItemParam->getSortNo()) {
+                return true;
+            } else if (pSrcItemParam->getSortNo() == pDstItemParam->getSortNo()) {
+                if (src->mItemParam.mItemNum_Guard > dst->mItemParam.mItemNum_Guard) {
+                    return true;
+                } else if (src->mItemParam.mItemNum_Guard == dst->mItemParam.mItemNum_Guard) {
+                    if (strcmp(src->getUID(), dst->getUID()) > 0) {
+                        return true;
+                    }
+                }
+            }
+        }
+    } else {
+        if (pSrcItemParam->getUseType() < pDstItemParam->getUseType()) {
+            return true;
+        } else if (pSrcItemParam->getUseType() == pDstItemParam->getUseType()) {
+            if (pSrcItemParam->getSortNo() > pDstItemParam->getSortNo()) {
+                return true;
+            } else if (pSrcItemParam->getSortNo() == pDstItemParam->getSortNo()) {
+                if (src->mItemParam.mItemNum_Guard > dst->mItemParam.mItemNum_Guard) {
+                    return true;
+                } else if (src->mItemParam.mItemNum_Guard == dst->mItemParam.mItemNum_Guard) {
+                    if (strcmp(src->getUID(), dst->getUID()) > 0) {
+                        return true;
+                    }
+                }
+            }
+        }
+    }
+    return false;
 }
 
-__attribute__((weak)) bool sItemManager::cSortParam::sortByMaterialItemCategory(const cItemParam* src, const cItemParam* dst, u32 param) {
-    DDON_STUB("sItemManager::cSortParam::sortByMaterialItemCategory")
-    return {};
+bool sItemManager::cSortParam::sortByMaterialItemCategory(const cItemParam* src, const cItemParam* dst, u32 param) {
+    if (src->getUID()[0] == '\0') {
+        return true;
+    }
+    if (dst->getUID()[0] == '\0') {
+        return false;
+    }
+    rItemList::rItemParam* pSrcItemParam = const_cast<cItemParam*>(src)->getItemParam();
+    rItemList::rItemParam* pDstItemParam = const_cast<cItemParam*>(dst)->getItemParam();
+    if (pSrcItemParam == nullptr || pDstItemParam == nullptr) {
+        return false;
+    }
+    if (param == SORT_DIR_INC) {
+        if (pSrcItemParam->getMaterialCategory() > pDstItemParam->getMaterialCategory()) {
+            return true;
+        } else if (pSrcItemParam->getMaterialCategory() == pDstItemParam->getMaterialCategory()) {
+            if (pSrcItemParam->getSortNo() > pDstItemParam->getSortNo()) {
+                return true;
+            } else if (pSrcItemParam->getSortNo() == pDstItemParam->getSortNo()) {
+                if (src->mItemParam.mItemNum_Guard > dst->mItemParam.mItemNum_Guard) {
+                    return true;
+                }
+            }
+        }
+    } else {
+        if (pSrcItemParam->getMaterialCategory() < pDstItemParam->getMaterialCategory()) {
+            return true;
+        } else if (pSrcItemParam->getMaterialCategory() == pDstItemParam->getMaterialCategory()) {
+            if (pSrcItemParam->getSortNo() < pDstItemParam->getSortNo()) {
+                return true;
+            } else if (pSrcItemParam->getSortNo() == pDstItemParam->getSortNo()) {
+                if (src->mItemParam.mItemNum_Guard > dst->mItemParam.mItemNum_Guard) {
+                    return true;
+                }
+            }
+        }
+    }
+    return false;
 }
 
-__attribute__((weak)) bool sItemManager::cSortParam::sortByArmsItemCategory(const cItemParam* src, const cItemParam* dst, u32 param) {
-    DDON_STUB("sItemManager::cSortParam::sortByArmsItemCategory")
-    return {};
+bool sItemManager::cSortParam::sortByArmsItemCategory(const cItemParam* src, const cItemParam* dst, u32 param) {
+    if (src->getUID()[0] == '\0') {
+        return true;
+    }
+    if (dst->getUID()[0] == '\0') {
+        return false;
+    }
+    rItemList::rItemParam* pSrcItemParam = const_cast<cItemParam*>(src)->getItemParam();
+    rItemList::rItemParam* pDstItemParam = const_cast<cItemParam*>(dst)->getItemParam();
+    if (pSrcItemParam == nullptr || pDstItemParam == nullptr) {
+        return false;
+    }
+    if (param == SORT_DIR_INC) {
+        if (pSrcItemParam->getEquipCategory() > pDstItemParam->getEquipCategory()) {
+            return true;
+        } else if (pSrcItemParam->getEquipCategory() == pDstItemParam->getEquipCategory()) {
+            if (pSrcItemParam->getSortNo() > pDstItemParam->getSortNo()) {
+                return true;
+            } else if (pSrcItemParam->getSortNo() == pDstItemParam->getSortNo()) {
+                if (src->mItemParam.mItemNum_Guard > dst->mItemParam.mItemNum_Guard) {
+                    return true;
+                } else if (src->mItemParam.mItemNum_Guard == dst->mItemParam.mItemNum_Guard) {
+                    if (src->mEquipPoint > dst->mEquipPoint) {
+                        return true;
+                    }
+                }
+            }
+        }
+    } else {
+        if (pSrcItemParam->getEquipCategory() < pDstItemParam->getEquipCategory()) {
+            return true;
+        } else if (pSrcItemParam->getEquipCategory() == pDstItemParam->getEquipCategory()) {
+            if (pSrcItemParam->getSortNo() < pDstItemParam->getSortNo()) {
+                return true;
+            } else if (pSrcItemParam->getSortNo() == pDstItemParam->getSortNo()) {
+                if (src->mItemParam.mItemNum_Guard > dst->mItemParam.mItemNum_Guard) {
+                    return true;
+                } else if (src->mItemParam.mItemNum_Guard == dst->mItemParam.mItemNum_Guard) {
+                    if (src->mEquipPoint > dst->mEquipPoint) {
+                        return true;
+                    }
+                }
+            }
+        }
+    }
+    return false;
 }
 
-__attribute__((weak)) bool sItemManager::cSortParam::sortByCustomSort(const cItemParam* src, const cItemParam* dst, u32 param) {
-    DDON_STUB("sItemManager::cSortParam::sortByCustomSort")
-    return {};
+bool sItemManager::cSortParam::sortByCustomSort(const cItemParam* src, const cItemParam* dst, u32 param) {
+    if (src->getUID()[0] == '\0') {
+        return true;
+    }
+    if (dst->getUID()[0] == '\0') {
+        return false;
+    }
+    rItemList::rItemParam* pSrcItemParam = const_cast<cItemParam*>(src)->getItemParam();
+    rItemList::rItemParam* pDstItemParam = const_cast<cItemParam*>(dst)->getItemParam();
+    if (pSrcItemParam == nullptr || pDstItemParam == nullptr) {
+        return false;
+    }
+    if (param == SORT_DIR_INC) {
+        if (src->getCustomSort() > dst->getCustomSort()) {
+            return true;
+        } else if (src->getCustomSort() == dst->getCustomSort()) {
+            switch (pSrcItemParam->getItemCategory()) {
+            case rItemList::CATEGORY_MATERIAL_ITEM:
+                if (pSrcItemParam->getSortNo() > pDstItemParam->getSortNo()) {
+                    return true;
+                } else if (pSrcItemParam->getSortNo() == pDstItemParam->getSortNo()) {
+                    if (src->mItemParam.mItemNum_Guard > dst->mItemParam.mItemNum_Guard) {
+                        return true;
+                    }
+                }
+                break;
+            case rItemList::CATEGORY_ARMS:
+                if (pSrcItemParam->getSortNo() > pDstItemParam->getSortNo()) {
+                    return true;
+                } else if (pSrcItemParam->getSortNo() == pDstItemParam->getSortNo()) {
+                    if (src->mItemParam.mItemNum_Guard > dst->mItemParam.mItemNum_Guard) {
+                        return true;
+                    } else if (src->mItemParam.mItemNum_Guard == dst->mItemParam.mItemNum_Guard) {
+                        if (src->getCraftPlusParam() > dst->getCraftPlusParam()) {
+                            return true;
+                        } else if (src->getCraftPlusParam() == dst->getCraftPlusParam()) {
+                            if (src->getElementEquipNum() > dst->getElementEquipNum()) {
+                                return true;
+                            } else if (src->getElementEquipNum() == dst->getElementEquipNum()) {
+                                if (src->mEquipPoint > dst->mEquipPoint) {
+                                    return true;
+                                } else if (src->mEquipPoint == dst->mEquipPoint) {
+                                    if (src->getColorSortNo() > dst->getColorSortNo()) {
+                                        return true;
+                                    } else if (src->getColorSortNo() == dst->getColorSortNo()) {
+                                        if (strcmp(src->getUID(), dst->getUID()) > 0) {
+                                            return true;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                break;
+            case rItemList::CATEGORY_USE_ITEM:
+                if (pSrcItemParam->getSortNo() > pDstItemParam->getSortNo()) {
+                    return true;
+                } else if (pSrcItemParam->getSortNo() == pDstItemParam->getSortNo()) {
+                    if (src->mItemParam.mItemNum_Guard > dst->mItemParam.mItemNum_Guard) {
+                        return true;
+                    }
+                }
+                break;
+            case rItemList::CATEGORY_JOB_ITEM:
+                if (pSrcItemParam->getSortNo() > pDstItemParam->getSortNo()) {
+                    return true;
+                } else if (pSrcItemParam->getSortNo() == pDstItemParam->getSortNo()) {
+                    if (src->mItemParam.mItemNum_Guard > dst->mItemParam.mItemNum_Guard) {
+                        return true;
+                    }
+                }
+                break;
+            default:
+                break;
+            }
+        }
+    } else {
+        if (src->getCustomSort() < dst->getCustomSort()) {
+            return true;
+        } else if (src->getCustomSort() == dst->getCustomSort()) {
+            switch (pSrcItemParam->getItemCategory()) {
+            case rItemList::CATEGORY_MATERIAL_ITEM:
+                if (pSrcItemParam->getSortNo() < pDstItemParam->getSortNo()) {
+                    return true;
+                } else if (pSrcItemParam->getSortNo() == pDstItemParam->getSortNo()) {
+                    if (src->mItemParam.mItemNum_Guard > dst->mItemParam.mItemNum_Guard) {
+                        return true;
+                    }
+                }
+                break;
+            case rItemList::CATEGORY_ARMS:
+                if (pSrcItemParam->getSortNo() < pDstItemParam->getSortNo()) {
+                    return true;
+                } else if (pSrcItemParam->getSortNo() == pDstItemParam->getSortNo()) {
+                    if (src->mItemParam.mItemNum_Guard > dst->mItemParam.mItemNum_Guard) {
+                        return true;
+                    } else if (src->mItemParam.mItemNum_Guard == dst->mItemParam.mItemNum_Guard) {
+                        if (src->getCraftPlusParam() > dst->getCraftPlusParam()) {
+                            return true;
+                        } else if (src->getCraftPlusParam() == dst->getCraftPlusParam()) {
+                            if (src->getElementEquipNum() > dst->getElementEquipNum()) {
+                                return true;
+                            } else if (src->getElementEquipNum() == dst->getElementEquipNum()) {
+                                if (src->mEquipPoint > dst->mEquipPoint) {
+                                    return true;
+                                } else if (src->mEquipPoint == dst->mEquipPoint) {
+                                    if (src->getColorSortNo() > dst->getColorSortNo()) {
+                                        return true;
+                                    } else if (src->getColorSortNo() == dst->getColorSortNo()) {
+                                        if (strcmp(src->getUID(), dst->getUID()) > 0) {
+                                            return true;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                break;
+            case rItemList::CATEGORY_USE_ITEM:
+                if (pSrcItemParam->getSortNo() < pDstItemParam->getSortNo()) {
+                    return true;
+                } else if (pSrcItemParam->getSortNo() == pDstItemParam->getSortNo()) {
+                    if (src->mItemParam.mItemNum_Guard > dst->mItemParam.mItemNum_Guard) {
+                        return true;
+                    }
+                }
+                break;
+            case rItemList::CATEGORY_JOB_ITEM:
+                if (pSrcItemParam->getSortNo() < pDstItemParam->getSortNo()) {
+                    return true;
+                } else if (pSrcItemParam->getSortNo() == pDstItemParam->getSortNo()) {
+                    if (src->mItemParam.mItemNum_Guard > dst->mItemParam.mItemNum_Guard) {
+                        return true;
+                    }
+                }
+                break;
+            default:
+                break;
+            }
+        }
+    }
+    return false;
 }
-
-inline sItemManager::cSortParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sItemManager::cSortParam::MyDTI sItemManager::cSortParam::DTI("sItemManager::cSortParam", &::MtObject::DTI, 16ul, 0u, 0u);
 
 MtObject* sItemManager::cSortParam::MyDTI::newInstance() const {
     return new (16u) sItemManager::cSortParam;
@@ -2206,10 +4779,6 @@ MtObject* sItemManager::cSortParam::MyDTI::newInstance() const {
 const MtDTI& sItemManager::cItemParamList::getDTI() const {
     return sItemManager::cItemParamList::DTI;
 }
-
-inline sItemManager::cItemParamList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sItemManager::cItemParamList::MyDTI sItemManager::cItemParamList::DTI("sItemManager::cItemParamList", &::MtObject::DTI, 16ul, 0u, 0u);
 
 MtObject* sItemManager::cItemParamList::MyDTI::newInstance() const {
     return new (16u) sItemManager::cItemParamList;
@@ -2224,7 +4793,6 @@ void* sItemManager::cEquipList::operator new(size_t sz, u32 align) {
 }
 
 sItemManager::cEquipList::cEquipList() {
-    // Approximate from the ELF
     mPawnId = 0;
     mStorageType = 1;
     mEquipList.mAutoDelete = true;
@@ -2232,8 +4800,7 @@ sItemManager::cEquipList::cEquipList() {
     mpPacket = nullptr;
 }
 
-__attribute__((noinline)) sItemManager::cEquipList::~cEquipList() {
-    // Approximate from the ELF
+sItemManager::cEquipList::~cEquipList() {
     if (mEquipList.mLength != 0) {
         u32 v0_0 = mEquipList.mLength;
         unsigned int i0_3 = 0;
@@ -2291,22 +4858,13 @@ __attribute__((weak)) bool sItemManager::cEquipList::addEquipList(cItemParam* pI
     return {};
 }
 
-inline sItemManager::cEquipList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sItemManager::cEquipList::MyDTI sItemManager::cEquipList::DTI("sItemManager::cEquipList", &::MtObject::DTI, 88ul, 0u, 0u);
-
 MtObject* sItemManager::cEquipList::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) sItemManager::cEquipList;
 }
 
 const MtDTI& sItemManager::cEquipList::cEquipData::getDTI() const {
     return sItemManager::cEquipList::cEquipData::DTI;
 }
-
-inline sItemManager::cEquipList::cEquipData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sItemManager::cEquipList::cEquipData::MyDTI sItemManager::cEquipList::cEquipData::DTI("sItemManager::cEquipList::cEquipData", &::MtObject::DTI, 32ul, 0u, 0u);
 
 MtObject* sItemManager::cEquipList::cEquipData::MyDTI::newInstance() const {
     return new (16u) sItemManager::cEquipList::cEquipData;
@@ -2316,10 +4874,6 @@ const MtDTI& sItemManager::cChangeJob::getDTI() const {
     return sItemManager::cChangeJob::DTI;
 }
 
-inline sItemManager::cChangeJob::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sItemManager::cChangeJob::MyDTI sItemManager::cChangeJob::DTI("sItemManager::cChangeJob", &::MtObject::DTI, 24ul, 0u, 0u);
-
 MtObject* sItemManager::cChangeJob::MyDTI::newInstance() const {
     return new (16u) sItemManager::cChangeJob;
 }
@@ -2327,15 +4881,6 @@ MtObject* sItemManager::cChangeJob::MyDTI::newInstance() const {
 const MtDTI& sItemManager::cGPDetail::getDTI() const {
     return sItemManager::cGPDetail::DTI;
 }
-
-sItemManager::cGPDetail::~cGPDetail() {
-    DDON_STUB("sItemManager::cGPDetail::~cGPDetail")
-    /* stub */
-}
-
-inline sItemManager::cGPDetail::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sItemManager::cGPDetail::MyDTI sItemManager::cGPDetail::DTI("sItemManager::cGPDetail", &::MtObject::DTI, 40ul, 0u, 0u);
 
 MtObject* sItemManager::cGPDetail::MyDTI::newInstance() const {
     return new (16u) sItemManager::cGPDetail;
@@ -2351,10 +4896,6 @@ void sItemManager::cHideEquip::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mIsHideOff", &mIsHideOff, 0u, 0u);
 }
 
-inline sItemManager::cHideEquip::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sItemManager::cHideEquip::MyDTI sItemManager::cHideEquip::DTI("sItemManager::cHideEquip", &::MtObject::DTI, 16ul, 0u, 0u);
-
 MtObject* sItemManager::cHideEquip::MyDTI::newInstance() const {
     return new (16u) sItemManager::cHideEquip;
 }
@@ -2367,17 +4908,81 @@ void* sItemManager::cItemList::operator new(size_t sz, u32 align) {
     return sItemManager::cItemList::getAllocator()->memAlloc(sz, align, sItemManager::cItemList::DTI.getID());
 }
 
-__attribute__((weak)) void sItemManager::cItemList::operator delete(void* p_addr) {
+void sItemManager::cItemList::operator delete(void* p_addr) {
     sItemManager::cItemList::getAllocator()->memFree(p_addr);
 }
+
+MtObject* sItemManager::cItemList::MyDTI::newInstance() const {
+    return new (16u) sItemManager::cItemList;
+}
+
+inline sItemManager::cEquipList::cEquipData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sItemManager::cEquipList::cEquipData::MyDTI sItemManager::cEquipList::cEquipData::DTI("sItemManager::cEquipList::cEquipData", &::MtObject::DTI, 32ul, 0u, 0u);
+
+inline sItemManager::cEquipList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sItemManager::cEquipList::MyDTI sItemManager::cEquipList::DTI("sItemManager::cEquipList", &::MtObject::DTI, 88ul, 0u, 0u);
+
+inline sItemManager::cChangeJob::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sItemManager::cChangeJob::MyDTI sItemManager::cChangeJob::DTI("sItemManager::cChangeJob", &::MtObject::DTI, 24ul, 0u, 0u);
+
+inline sItemManager::cHideEquip::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sItemManager::cHideEquip::MyDTI sItemManager::cHideEquip::DTI("sItemManager::cHideEquip", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline sItemManager::cItemParamList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sItemManager::cItemParamList::MyDTI sItemManager::cItemParamList::DTI("sItemManager::cItemParamList", &::MtObject::DTI, 16ul, 0u, 0u);
 
 inline sItemManager::cItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 sItemManager::cItemList::MyDTI sItemManager::cItemList::DTI("sItemManager::cItemList", &::MtObject::DTI, 16ul, 0u, 0u);
 
-MtObject* sItemManager::cItemList::MyDTI::newInstance() const {
-    return new (16u) sItemManager::cItemList;
-}
+inline sItemManager::cSortParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sItemManager::cSortParam::MyDTI sItemManager::cSortParam::DTI("sItemManager::cSortParam", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline sItemManager::cItemBag::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sItemManager::cItemBag::MyDTI sItemManager::cItemBag::DTI("sItemManager::cItemBag", &::MtObject::DTI, 928ul, 0u, 0u);
+
+inline sItemManager::cItemBag::cGetItemListData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sItemManager::cItemBag::cGetItemListData::MyDTI sItemManager::cItemBag::cGetItemListData::DTI("sItemManager::cItemBag::cGetItemListData", &::MtObject::DTI, 104ul, 0u, 0u);
+
+inline sItemManager::cItemBag::cGatheringItemData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sItemManager::cItemBag::cGatheringItemData::MyDTI sItemManager::cItemBag::cGatheringItemData::DTI("sItemManager::cItemBag::cGatheringItemData", &::MtObject::DTI, 24ul, 0u, 0u);
+
+inline sItemManager::cItemBag::cCraftStartData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sItemManager::cItemBag::cCraftStartData::MyDTI sItemManager::cItemBag::cCraftStartData::DTI("sItemManager::cItemBag::cCraftStartData", &::MtObject::DTI, 32ul, 0u, 0u);
+
+inline sItemManager::cItemBag::cCraftUpGradeData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sItemManager::cItemBag::cCraftUpGradeData::MyDTI sItemManager::cItemBag::cCraftUpGradeData::DTI("sItemManager::cItemBag::cCraftUpGradeData", &::MtObject::DTI, 24ul, 0u, 0u);
+
+inline sItemManager::cItemBag::cCraftColorChange::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sItemManager::cItemBag::cCraftColorChange::MyDTI sItemManager::cItemBag::cCraftColorChange::DTI("sItemManager::cItemBag::cCraftColorChange", &::MtObject::DTI, 24ul, 0u, 0u);
+
+inline sItemManager::cItemBag::cAreaMasterSuppyData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sItemManager::cItemBag::cAreaMasterSuppyData::MyDTI sItemManager::cItemBag::cAreaMasterSuppyData::DTI("sItemManager::cItemBag::cAreaMasterSuppyData", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline sItemManager::cGPDetail::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sItemManager::cGPDetail::MyDTI sItemManager::cGPDetail::DTI("sItemManager::cGPDetail", &::MtObject::DTI, 40ul, 0u, 0u);
+
+inline sItemManager::stRequest::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sItemManager::stRequest::MyDTI sItemManager::stRequest::DTI("sItemManager::stRequest", &::MtObject::DTI, 152ul, 0u, 0u);
+
+inline sItemManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sItemManager::MyDTI sItemManager::DTI("sItemManager", &::cSystem::DTI, 992ul, 0u, 0u);
 
 template MtTypedArray<CDataC2SChangeCharacterEquipInfo>::~MtTypedArray();
 

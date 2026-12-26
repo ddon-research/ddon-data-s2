@@ -4,11 +4,9 @@
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../XFramework/cDraw.h"
 #include "../../XFramework/cResource.h"
-#include "../../XFramework/cUnit.h"
 #include "cpIKCtrl.h"
 #include "uCnsDDOIK.h"
 #include "../../XFramework/uConstraint.h"
@@ -25,24 +23,35 @@ void* uCnsIKTarget::operator new(size_t sz, u32 align) {
     return uCnsIKTarget::getAllocator()->memAlloc(sz, align, uCnsIKTarget::DTI.getID());
 }
 
-uCnsIKTarget::uCnsIKTarget() {
-    DDON_STUB("uCnsIKTarget::uCnsIKTarget")
-    /* stub */
+uCnsIKTarget::uCnsIKTarget() : mJoint(0), mpIKHandle(nullptr), mpIKCtrl(nullptr) {
 }
 
 uCnsIKTarget::~uCnsIKTarget() {
 }
 
-__attribute__((weak)) void uCnsIKTarget::setResource(cResource* pRes) {
+void uCnsIKTarget::setResource(cResource* pRes) {
 }
 
 cResource* uCnsIKTarget::getResource() {
     return nullptr;
 }
 
-__attribute__((weak)) void uCnsIKTarget::adjust(uModel::Joint* pJnt, uModel* pModel) {
-    DDON_STUB("uCnsIKTarget::adjust")
-    /* stub */
+void uCnsIKTarget::adjust(uModel::Joint* pJnt, uModel* pModel) {
+    if (!mEnable) {
+        return;
+    }
+    if (mpIKHandle != nullptr && mpIKCtrl != nullptr) {
+        if (mpIKHandle->isIKActive() && mpIKHandle->mpTargetModel != nullptr && mpIKHandle->mTargetJntNo != 255) {
+            mpIKHandle->setEffector(pJnt->mWmat);
+            MtVector3 eff_pos = (-mpIKHandle->getOffset()).transformCoord(mpIKHandle->mEff);
+            if (mpIKHandle->mType <= nIKCtrl::L_LEG) {
+                uCnsDDOIK* pCnsIK = mpIKHandle->getCnsIK();
+                if (pCnsIK != nullptr) {
+                    pCnsIK->setEffectorPos(eff_pos);
+                }
+            }
+        }
+    }
 }
 
 void uCnsIKTarget::remove() {
@@ -72,7 +81,7 @@ MtUI* uCnsIKTarget::createUI(MtProperty& prop) {
     return this->uConstraint::createUI(prop);
 }
 
-__attribute__((weak)) void uCnsIKTarget::draw(cDraw* pDraw) {
+void uCnsIKTarget::draw(cDraw* pDraw) {
 }
 
 void uCnsIKTarget::set(uModel* pModel, u32 JntNo, u32 Pri) {
@@ -89,8 +98,7 @@ inline uCnsIKTarget::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u
 
 uCnsIKTarget::MyDTI uCnsIKTarget::DTI("uCnsIKTarget", &::uConstraint::DTI, 168ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uCnsIKTarget::MyDTI::newInstance() const {
-    DDON_STUB("uCnsIKTarget::MyDTI::newInstance")
-    return nullptr;
+MtObject* uCnsIKTarget::MyDTI::newInstance() const {
+    return new (16u) uCnsIKTarget;
 }
 

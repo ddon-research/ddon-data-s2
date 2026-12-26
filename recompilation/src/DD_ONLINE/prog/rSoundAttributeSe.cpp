@@ -10,6 +10,7 @@
 #include "../../MT/MtPropertyList.h"
 #include "../../MT/MtSerializer.h"
 #include "../../XFramework/cResource.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/sSound.h"
 #include "sSoundExt.h"
 #ifndef DDON_STUB
@@ -106,7 +107,7 @@ void rSoundAttributeSe::requestSe(rSoundRequest* pRequest, u32 reqNo, u32 thisId
     static_cast<sSoundExt*>(sSound::getInstance())->requestSe(pRequest, reqNo, thisId, pCoord, jointId, 0u, static_cast<sSound::CALLBACK_FUNC>(nullptr), static_cast<void*>(nullptr));
 }
 
-__attribute__((weak)) void rSoundAttributeSe::createAttributeSeDataForProperty(u32 num) {
+void rSoundAttributeSe::createAttributeSeDataForProperty(u32 num) {
     if (mpAttributeSeData != nullptr) {
         delete[] mpAttributeSeData;
         mpAttributeSeData = nullptr;

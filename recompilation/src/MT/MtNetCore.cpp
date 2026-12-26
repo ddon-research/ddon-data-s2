@@ -20,28 +20,46 @@
 #include "MtProfiler.h"
 #include "MtSynchronize.h"
 #include "../generated/shared/np_common.h"
+#include "../generated/shared/np_matching2.h"
 #include "../generated/shared/np_party.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) void MtNetCore::onGuideInviteAccepted(s32 user_index, void* data_ptr) {
+void MtNetCore::onGuideInviteAccepted(s32 user_index, void* data_ptr) {
     if (MtNetMediator::mpInstance != nullptr) {
         MtNetMediator::mpInstance->acceptNpInvitation(static_cast<SceNpSessionInvitationEventParam*>(data_ptr));
     }
 }
 
-__attribute__((weak)) void MtNetCore::onGuideAppShutdown() {
+void MtNetCore::onGuideAppShutdown() {
 }
 
 MtNetCore::MtNetCore(void* param) {
-    DDON_STUB("MtNetCore::MtNetCore")
-    /* stub */
+    mpInstance = this;
+    memset(mpDependObject, 0, sizeof(mpDependObject));
+    memset(mpContext, 0, sizeof(mpContext));
+    new (16u) MtNetServiceError;
+    new (16u) MtNetAchievement;
+    nativeConstructor(param);
 }
 
-__attribute__((noinline)) MtNetCore::~MtNetCore() {
-    DDON_STUB("MtNetCore::~MtNetCore")
-    /* stub */
+MtNetCore::~MtNetCore() {
+    nativeDestructor();
+    lock();
+    for (s32 i = 0; i < MAX_NUM_DEPEND_OBJECT; i++) {
+        if (mpDependObject[i] != nullptr) {
+            mpDependObject[i] = nullptr;
+        }
+    }
+    unlock();
+    if (MtNetAchievement::getInstance() != nullptr) {
+        delete MtNetAchievement::getInstance();
+    }
+    if (MtNetServiceError::getInstance() != nullptr) {
+        delete MtNetServiceError::getInstance();
+    }
+    mpInstance = nullptr;
 }
 
 void MtNetCore::createProperty(MtPropertyList& s) {
@@ -49,7 +67,6 @@ void MtNetCore::createProperty(MtPropertyList& s) {
 }
 
 void MtNetCore::addDependency(MtNetObject* obj) {
-    // Approximate from the ELF
     if (mIsThreadSafe) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -74,7 +91,6 @@ void MtNetCore::addDependency(MtNetObject* obj) {
 }
 
 void MtNetCore::removeDependency(MtNetObject* obj) {
-    // Approximate from the ELF
     if (mIsThreadSafe) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -99,7 +115,6 @@ void MtNetCore::removeDependency(MtNetObject* obj) {
 }
 
 void MtNetCore::addContext(MtNetContext* context) {
-    // Approximate from the ELF
     if (mIsThreadSafe) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -124,7 +139,6 @@ void MtNetCore::addContext(MtNetContext* context) {
 }
 
 void MtNetCore::removeContext(MtNetContext* context) {
-    // Approximate from the ELF
     if (mIsThreadSafe) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -154,7 +168,6 @@ __attribute__((weak)) void MtNetCore::move() {
 }
 
 void MtNetCore::reset() {
-    // Approximate from the ELF
     if (mIsThreadSafe) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -173,14 +186,20 @@ void MtNetCore::reset() {
     }
 }
 
-__attribute__((weak)) MtNetContext* MtNetCore::newContext(s32 user_index, s32 service, u32 service_option) {
-    DDON_STUB("MtNetCore::newContext")
-    return nullptr;
+MtNetContext* MtNetCore::newContext(s32 user_index, s32 service, u32 service_option) {
+    if (service == 21) {
+        return new (16u) MtNet::PS4Psn::Context(user_index);
+    } else {
+        return nullptr;
+    }
 }
 
-__attribute__((weak)) MtNetSocket* MtNetCore::newSocket(s32 socket_lib, s32 socket_type, u32 socket_option) {
-    DDON_STUB("MtNetCore::newSocket")
-    return nullptr;
+MtNetSocket* MtNetCore::newSocket(s32 socket_lib, s32 socket_type, u32 socket_option) {
+    if (socket_lib == 8) {
+        return new (16u) MtNet::PS4Psn::Socket(socket_type, socket_option);
+    } else {
+        return nullptr;
+    }
 }
 
 MtNetRanking* MtNetCore::newRanking(MtNetContext* context) {
@@ -202,9 +221,47 @@ __attribute__((weak)) void MtNetCore::nativeMove() {
     /* stub */
 }
 
-__attribute__((weak)) void MtNetCore::netCtlCallback(int event_type, void* arg_ptr) {
-    DDON_STUB("MtNetCore::netCtlCallback")
-    /* stub */
+void MtNetCore::netCtlCallback(int event_type, void* arg_ptr) {
+    s32 ret;
+    MtNetCore* core_ptr = static_cast<MtNetCore*>(arg_ptr);
+    switch (event_type) {
+    case SCE_NET_CTL_EVENT_TYPE_DISCONNECTED: {
+        s32 err_code;
+        sceNetCtlGetResult(event_type, &err_code);
+        break;
+    }
+    case SCE_NET_CTL_EVENT_TYPE_IPOBTAINED: {
+        SceNetCtlInfo info;
+        SceNetInAddr in_addr;
+        ret = sceNetCtlGetInfo(SCE_NET_CTL_INFO_IP_ADDRESS, &info);
+        if (ret == 0) {
+            sceNetInetPton(SCE_NET_AF_INET, info.ip_address, &in_addr);
+            memcpy(core_ptr->mIpAddress.mData, &in_addr, sizeof(core_ptr->mIpAddress.mData));
+        }
+        break;
+    }
+    }
+    {
+        SceNetCtlInfo ctl_info;
+        ret = sceNetCtlGetInfo(SCE_NET_CTL_INFO_LINK, &ctl_info);
+        if (ret < 0) {
+            core_ptr->mIsPhysicalLink = false;
+        } else {
+            core_ptr->mIsPhysicalLink = ctl_info.link == SCE_NET_CTL_LINK_CONNECTED;
+        }
+    }
+    {
+        SceNetCtlInfo ctl_info;
+        SceNetInAddr in_addr;
+        ret = sceNetCtlGetInfo(SCE_NET_CTL_INFO_IP_ADDRESS, &ctl_info);
+        if (ret != 0) {
+            core_ptr->mIsIpObtained = false;
+        } else {
+            sceNetInetPton(SCE_NET_AF_INET, ctl_info.ip_address, &in_addr);
+            memcpy(core_ptr->mIpAddress.mData, &in_addr, sizeof(core_ptr->mIpAddress.mData));
+            core_ptr->mIsIpObtained = true;
+        }
+    }
 }
 
 void MtNetCore::npStateCallback(SceUserServiceUserId user_id, SceNpState np_state, SceNpId* np_id_ptr, void* arg_ptr) {

@@ -214,6 +214,16 @@ inline uGUICaplinkImageSelect::stVariable::stVariable() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void uGUICaplinkImageSelect::callPointer() {
+    if (mPointerPos != MtVector2::Zero) {
+        const MtVector2 pos = mPointerPos + MtVector2(mPos);
+        setPointerPosReq(pos, getBasePointerPriority());
+    }
+}
+
+inline uGUICaplinkImageSelect::stIcon::stIcon() : mpInstNull(nullptr), mpInstAnimMask(nullptr), mpInstAnimIcon(nullptr), mpObjNullPointer(nullptr), mpObjPolyMouseCollision(nullptr) {
+}
+
 inline MtAllocator* uGUICaplinkImageSelect::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUICaplinkImageSelect::DTI);
 }

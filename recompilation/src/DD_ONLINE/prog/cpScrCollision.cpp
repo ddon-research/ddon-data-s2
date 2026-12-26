@@ -27,17 +27,13 @@ const MtDTI& cGroundAttrInfo::getDTI() const {
     return cGroundAttrInfo::DTI;
 }
 
-__attribute__((weak)) void cGroundAttrInfo::createProperty(MtPropertyList& s) {
+void cGroundAttrInfo::createProperty(MtPropertyList& s) {
 }
 
 __attribute__((weak)) void cGroundAttrInfo::update(uDDOModel* pParent) {
     DDON_STUB("cGroundAttrInfo::update")
     /* stub */
 }
-
-inline cGroundAttrInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cGroundAttrInfo::MyDTI cGroundAttrInfo::DTI("cGroundAttrInfo", &::MtObject::DTI, 288ul, 0u, 0u);
 
 MtObject* cGroundAttrInfo::MyDTI::newInstance() const {
     return new (16u) cGroundAttrInfo;
@@ -49,6 +45,37 @@ const MtDTI& cpScrCollision::getDTI() const {
 
 void* cpScrCollision::operator new(size_t sz, u32 align) {
     return cpScrCollision::getAllocator()->memAlloc(sz, align, cpScrCollision::DTI.getID());
+}
+
+cpScrCollision::cpScrCollision() {
+    mIsHitLandOld = true;
+    mIsHitLand = true;
+    mCap.p0 = MtVector3(0.0f, 20.0f, 0.0f);
+    mCap.p1 = MtVector3(0.0f, 150.0f, 0.0f);
+    mCap.r = 20.0f;
+    mFallLimit = 50.0f;
+    mLastNormal = 1.0f;
+    mSupportVector = MtVector3::Zero;
+    mResult = 0;
+    mFilter = 537329664;
+    mIsSleep = false;
+    mpModel = nullptr;
+    mIsHitWall = false;
+    mIsHitCeiling = false;
+    mFlag = 0;
+    mIsHitLandOld = false;
+    mIsHitWallOld = false;
+    mIsHitCeilingOld = false;
+    mIsHitLand = false;
+    mIsNoAngleCapsule = false;
+    mIsAdjustSlopeHit = false;
+    mScrtHitAttr = 0;
+    mScrAdjustAttribute = 0;
+    mIsEnableFall = true;
+    mIsLandCastConvex = false;
+    mCastConvexSphereRadius = 1.0f;
+    mHitNormal = MtVector3::AxisZ;
+    mScrHitInfoHit = 0;
 }
 
 __attribute__((noinline)) cpScrCollision::~cpScrCollision() {
@@ -66,10 +93,10 @@ __attribute__((weak)) void cpScrCollision::setup() {
     /* stub */
 }
 
-__attribute__((weak)) void cpScrCollision::move() {
+void cpScrCollision::move() {
 }
 
-__attribute__((weak)) void cpScrCollision::kill() {
+void cpScrCollision::kill() {
 }
 
 void cpScrCollision::updatePtr() {
@@ -89,7 +116,6 @@ __attribute__((weak)) u32 cpScrCollision::scrAdjust(MtVector3& NewPos, MtVector3
 }
 
 u32 cpScrCollision::callbackAdjustPosition(const sCollision::ScrCollisionInfo& NowScrCollisionInfo, const sCollision::SbcInfo& info, u32 param) {
-    // Approximate from the ELF
     const sCollision::SBC_HANDLE_HF t0 = info.HitHeightFieldHandle;
     if (t0 != 0xFFFFFFFFu) {
         sCollision* t1 = sCollision::getInstance();
@@ -160,11 +186,15 @@ void cpScrCollision::updateGroundInfo() {
     mGroundAttrInfoWaterDepth.update(mpModel);
 }
 
+MtObject* cpScrCollision::MyDTI::newInstance() const {
+    return new (16u) cpScrCollision;
+}
+
 inline cpScrCollision::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cpScrCollision::MyDTI cpScrCollision::DTI("cpScrCollision", &::cpComponent::DTI, 1232ul, 0u, 0u);
 
-MtObject* cpScrCollision::MyDTI::newInstance() const {
-    return new (16u) cpScrCollision;
-}
+inline cGroundAttrInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cGroundAttrInfo::MyDTI cGroundAttrInfo::DTI("cGroundAttrInfo", &::MtObject::DTI, 288ul, 0u, 0u);
 

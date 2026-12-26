@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "cpAIPawnEmChecker.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -13,6 +14,9 @@
 #include "cpObjCollision.h"
 #include "cpRegionStatusCtrl.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rAIPawnEmParam.h"
 #include "res_ptr.h"
 #include "sAIPawnTalkMgr.h"
@@ -31,19 +35,18 @@ void* cpAIPawnEmChecker::operator new(size_t sz, u32 align) {
     return cpAIPawnEmChecker::getAllocator()->memAlloc(sz, align, cpAIPawnEmChecker::DTI.getID());
 }
 
-cpAIPawnEmChecker::cpAIPawnEmChecker() {
-    DDON_STUB("cpAIPawnEmChecker::cpAIPawnEmChecker")
-    /* stub */
+cpAIPawnEmChecker::cpAIPawnEmChecker() : mIsEnableSearchCore(false) {
 }
 
 cpAIPawnEmChecker::~cpAIPawnEmChecker() {
-    DDON_STUB("cpAIPawnEmChecker::~cpAIPawnEmChecker")
-    /* stub */
 }
 
-__attribute__((weak)) void cpAIPawnEmChecker::setup() {
-    DDON_STUB("cpAIPawnEmChecker::setup")
-    /* stub */
+void cpAIPawnEmChecker::setup() {
+    rAIPawnEmParam* p_em_param = static_cast<rAIPawnEmParam*>(sArchiveManager::getInstance()->createRes("pawn_sys", "RES_ID_PW_EMPRM", 1u, false));
+    if (p_em_param != nullptr) {
+        setAIPawnEmParam(p_em_param);
+        p_em_param->release();
+    }
 }
 
 __attribute__((weak)) void cpAIPawnEmChecker::move() {
@@ -68,14 +71,30 @@ const cAIPawnEmNode* cpAIPawnEmChecker::getActivePrmNode(u32 idx) const {
     return static_cast<const cAIPawnEmNode*>(mActivePrmNode.mpArray[idx]);
 }
 
-__attribute__((weak)) f32 cpAIPawnEmChecker::getDistance() const {
-    DDON_STUB("cpAIPawnEmChecker::getDistance")
-    return {};
+f32 cpAIPawnEmChecker::getDistance() const {
+    uDDOModel* p_owner = static_cast<uDDOModel*>(getOwner());
+    if (p_owner != nullptr) {
+        if (mpEmParam.mpPtr != nullptr) {
+            return p_owner->mScale.z * mpEmParam.mpPtr->mDistance;
+        } else {
+            return p_owner->mScale.z * 200.0f;
+        }
+    } else {
+        return 200.0f;
+    }
 }
 
-__attribute__((weak)) f32 cpAIPawnEmChecker::getRangeSize() const {
-    DDON_STUB("cpAIPawnEmChecker::getRangeSize")
-    return {};
+f32 cpAIPawnEmChecker::getRangeSize() const {
+    uDDOModel* p_owner = static_cast<uDDOModel*>(getOwner());
+    if (p_owner != nullptr) {
+        if (mpEmParam.mpPtr != nullptr) {
+            return p_owner->mScale.z * mpEmParam.mpPtr->mRangeSize;
+        } else {
+            return p_owner->mScale.z * 50.0f;
+        }
+    } else {
+        return 50.0f;
+    }
 }
 
 bool cpAIPawnEmChecker::isEnableSearchCore() const {
@@ -131,9 +150,8 @@ inline cpAIPawnEmChecker::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 
 cpAIPawnEmChecker::MyDTI cpAIPawnEmChecker::DTI("cpAIPawnEmChecker", &::cpComponent::DTI, 128ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cpAIPawnEmChecker::MyDTI::newInstance() const {
-    DDON_STUB("cpAIPawnEmChecker::MyDTI::newInstance")
-    return nullptr;
+MtObject* cpAIPawnEmChecker::MyDTI::newInstance() const {
+    return new (16u) cpAIPawnEmChecker;
 }
 
 template MtTypedArray<cAIPawnEmNode>::~MtTypedArray();

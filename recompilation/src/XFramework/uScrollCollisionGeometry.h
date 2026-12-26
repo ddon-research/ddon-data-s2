@@ -62,6 +62,7 @@ public:
 public:
     class cGeometryInfo : public MtObject
     {
+        friend class uScrollCollisionGeometry;
     public:
         class MyDTI;
     public:
@@ -256,6 +257,18 @@ inline void* uScrollCollisionGeometry::cGeometryInfo::operator new(size_t sz, vo
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline const MtMatrix& uScrollCollisionGeometry::getScrMoveMatrixNow() const {
+    return mScrMatrix.getMatrix();
+}
+
+inline const MtMatrix& uScrollCollisionGeometry::getScrMoveMatrixOld() const {
+    return mScrMatrix.getOldMatrix();
+}
+
+inline void* uScrollCollisionGeometry::memAlloc(size_t s) {
+    return ::MtMemoryAllocator::getAllocator(::uScrollCollisionGeometry::DTI)->memAlloc(s, 16u);
+}
 
 inline void uScrollCollisionGeometry::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uScrollCollisionGeometry::DTI)->memFree(p_addr);

@@ -277,6 +277,43 @@ inline void nCharacterData::stEquipData::setPresetNum(u8 num) {
     this->mPresetNum = num;
 }
 
+#include <cstdio>
+#include <stdio.h>
+inline MT_CTSTR nCharacterData::stCharacterName::getFirstName() const {
+    return mFirstName;
+}
+
+inline MT_CTSTR nCharacterData::stCharacterName::getLastName() const {
+    return mLastName;
+}
+
+inline void nCharacterData::stCharacterName::setFirstName(MT_CTSTR setName) {
+    snprintf(mFirstName, sizeof(mFirstName), "%s", setName);
+}
+
+inline void nCharacterData::stCharacterName::setLastName(MT_CTSTR setName) {
+    snprintf(mLastName, sizeof(mLastName), "%s", setName);
+}
+
+inline void nCharacterData::stCharacterName::setName(const nCharacterData::stCharacterName& name) {
+    clearName();
+    setFirstName(name.mFirstName);
+    setLastName(name.getLastName());
+}
+
+inline bool nCharacterData::stEquipData::checkEquipVisual() const {
+    return mIsEquipVisual;
+}
+
+inline u8 nCharacterData::stEquipData::convEquipCateToIndex(nCharacterData::EQUIP_SLOT_TYPE category) const {
+    for (u32 i = 0; i < 15; i++) {
+        if (mEquipTbl[i] == category) {
+            return i;
+        }
+    }
+    return 0;
+}
+
 inline void nCharacterData::stEquipData::setJewelrySlotNum(u8 num) {
     mJewelrySlotNum = num;
 }

@@ -303,6 +303,31 @@ inline cEvaluationName::cEvaluationPoint::cEvaluationPoint() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "uDDOModel.h"
+
+inline MtAllocator* cEvaluationName::cEvaluation::getAllocator() {
+    return MtMemoryAllocator::getAllocator(cEvaluationName::cEvaluation::DTI);
+}
+
+inline uDDOModel* cEvaluationName::cEvaluation::getEvaHighUnit() {
+    return mpEvaTopObj != nullptr && mpEvaTopObj->isEnable() ? mpEvaTopObj : nullptr;
+}
+
+inline void* cEvaluationName::cEvaluation::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, cEvaluationName::cEvaluation::DTI.getID());
+}
+
+inline cEvaluationName::cEvaluationData::cEvaluationData() {
+    clr();
+}
+
+inline void cEvaluationName::cEvaluationData::clr() {
+    mEnable = true;
+    mpObject = nullptr;
+    mNeverAddValue = 0.0f;
+    mIsSessionLost = true;
+    mSessionStateUpdateTimer = 0.0f;
+}
 
 inline void* cEvaluationName::cCalcEvaluation::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cEvaluationName::cCalcEvaluation::DTI)->memAlloc(sz, align, ::cEvaluationName::cCalcEvaluation::DTI.::MtDTI::getID());

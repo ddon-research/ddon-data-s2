@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include "rGeometry2.h"
+#include "../MT/MtAllocator.h"
 #include "../MT/MtCollisionDefine.h"
 #include "../MT/MtDTI.h"
 #include "../MT/MtDataReader.h"
@@ -113,10 +114,6 @@ void rGeometry2::setParentResource(rGeometry2Group* pRGeometryGroup) {
     mpParentResource = pRGeometryGroup;
 }
 
-inline rGeometry2::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rGeometry2::MyDTI rGeometry2::DTI("rGeometry2", &::cResource::DTI, 136ul, 0u, 0u);
-
 MtObject* rGeometry2::MyDTI::newInstance() const {
     return new (16u) rGeometry2;
 }
@@ -161,22 +158,69 @@ void rGeometry2::cGeometryArray::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "Bit(Sequence)", &mTargetSequenceBitIndex, 2u, 0u);
 }
 
-__attribute__((weak)) bool rGeometry2::cGeometryArray::load(MtDataReader& r, MtStream& in) {
-    DDON_STUB("rGeometry2::cGeometryArray::load")
-    return {};
+bool rGeometry2::cGeometryArray::load(MtDataReader& r, MtStream& in) {
+    // workaround
+    extern u16 t0(MtObject*) __asm__("_ZN10nCollision21getAddonObjectVersionEP8MtObject");
+    if (mpAddonObject != nullptr) {
+        delete mpAddonObject;
+        mpAddonObject = nullptr;
+    }
+    if (!nCollision::cCollisionNode::load(r, in)) {
+        return false;
+    }
+    mFlgEnableSequence = r.readU8() == 1;
+    mMotionListIndex = r.readU8();
+    mSequenceIndex = r.readU8();
+    mTargetSequenceBitIndex = r.readU8();
+    const u32 DtiID = r.readU32();
+    if (DtiID != 0) {
+        const MtDTI* pAddonObjectDti = MtDTI::from(DtiID);
+        if (pAddonObjectDti == nullptr) {
+            return false;
+        }
+        mpAddonObject = pAddonObjectDti->newInstance();
+        if (mpAddonObject == nullptr) {
+            return false;
+        }
+        r.seek(0, MtStream::ORG_CURRENT);
+        MtSerializer sz(0x10000);
+        const u16 Version = t0(mpAddonObject);
+        if (sz.deserializeBinary(in, Version, mpAddonObject, MtSerializer::MODE_USER) == nullptr) {
+            return false;
+        }
+    }
+    return true;
 }
 
-__attribute__((weak)) bool rGeometry2::cGeometryArray::save(MtDataWriter& w, MtStream& out) {
-    DDON_STUB("rGeometry2::cGeometryArray::save")
-    return {};
+bool rGeometry2::cGeometryArray::save(MtDataWriter& w, MtStream& out) {
+    // workaround
+    extern u16 t0(MtObject*) __asm__("_ZN10nCollision21getAddonObjectVersionEP8MtObject");
+    if (!nCollision::cCollisionNode::save(w, out)) {
+        return false;
+    }
+    w.writeU8(mFlgEnableSequence);
+    w.writeU8(mMotionListIndex);
+    w.writeU8(mSequenceIndex);
+    w.writeU8(mTargetSequenceBitIndex);
+    if (mpAddonObject != nullptr) {
+        w.writeU32(mpAddonObject->getDTI().getID());
+        w.flush();
+        MtSerializer sz(0x10000);
+        const u16 Version = t0(mpAddonObject);
+        if (!sz.serializeBinary(out, Version, mpAddonObject, MtSerializer::MODE_USER, &mpAddonObject->getDTI())) {
+            return false;
+        }
+    } else {
+        w.writeU32(0);
+    }
+    return true;
 }
 
-__attribute__((weak)) void rGeometry2::cGeometryArray::copy(const nCollision::cObjectBase& src) {
-    DDON_STUB("rGeometry2::cGeometryArray::copy")
-    /* stub */
+void rGeometry2::cGeometryArray::copy(const nCollision::cObjectBase& src) {
+    copyEx(static_cast<const nCollision::cCollisionNode&>(src), false, true);
 }
 
-__attribute__((weak)) void rGeometry2::cGeometryArray::move() {
+void rGeometry2::cGeometryArray::move() {
     if (mFlgEnableSequence && mpAttachModel != nullptr) {
         // workaround
         rMotionList* pTargetMotionResource = reinterpret_cast<rMotionList**>(reinterpret_cast<u8*>(mpAttachModel) + 0x1e58)[mMotionListIndex];
@@ -211,7 +255,6 @@ bool rGeometry2::cGeometryArray::isActive() const {
 }
 
 void rGeometry2::cGeometryArray::setActive(bool FlgSetActive) {
-    // Approximate from the ELF
     if (!isActive()) {
         if (!!FlgSetActive) {
             u32 v0_10 = mGeometryArray.mLength;
@@ -233,9 +276,41 @@ void rGeometry2::cGeometryArray::setActive(bool FlgSetActive) {
     this->nCollision::cObjectBase::setActive(FlgSetActive);
 }
 
-__attribute__((weak)) void rGeometry2::cGeometryArray::copyEx(const nCollision::cCollisionNode& src, bool FlgSkipEditDTI, bool FlgGeometryInsideDataCopy) {
-    DDON_STUB("rGeometry2::cGeometryArray::copyEx")
-    /* stub */
+void rGeometry2::cGeometryArray::copyEx(const nCollision::cCollisionNode& src, bool FlgSkipEditDTI, bool FlgGeometryInsideDataCopy) {
+    // workaround
+    extern MtObject* t0(MtObject*, bool, u32) __asm__("_ZN10nCollision17createCloneObjectEP8MtObjectbj");
+    if (!src.isKindOf(DTI)) {
+        return;
+    }
+    const cGeometryArray& MySrc = static_cast<const cGeometryArray&>(src);
+    nCollision::cCollisionNode::copyEx(src, FlgSkipEditDTI, FlgGeometryInsideDataCopy);
+    if (mpAddonObject != nullptr && MySrc.mpAddonObject != nullptr && mpAddonObject->getDTI().getID() == MySrc.mpAddonObject->getDTI().getID()) {
+        MtPropertyList s_dest;
+        MtPropertyList s_src;
+        mpAddonObject->createProperty(s_dest);
+        MySrc.mpAddonObject->createProperty(s_src);
+        MtProperty* pPropDest = s_dest.begin();
+        MtProperty* pPropSrc = s_src.begin();
+        while (pPropDest != nullptr && pPropSrc != nullptr) {
+            pPropDest->copy(*pPropSrc);
+            pPropDest = pPropDest->getNext();
+            pPropSrc = pPropSrc->getNext();
+        }
+    } else {
+        if (mpAddonObject != nullptr) {
+            delete mpAddonObject;
+            mpAddonObject = nullptr;
+        }
+        if (MySrc.mpAddonObject != nullptr) {
+            mpAddonObject = t0(MySrc.mpAddonObject, false, 3);
+        }
+    }
+    mFlgEnableSequence = MySrc.mFlgEnableSequence;
+    mMotionListIndex = MySrc.mMotionListIndex;
+    mSequenceIndex = MySrc.mSequenceIndex;
+    mTargetSequenceBitIndex = MySrc.mTargetSequenceBitIndex;
+    mBeforeSequenceMotionNo = MySrc.mBeforeSequenceMotionNo;
+    mBeforeSequenceFrameIndex = MySrc.mBeforeSequenceFrameIndex;
 }
 
 MtObject* rGeometry2::cGeometryArray::getAddonObject() const {
@@ -269,23 +344,39 @@ MtObject* rGeometry2::cGeometryArray::getGeometryAddonObject(u32 TargetGeometryI
     }
 }
 
-__attribute__((weak)) void rGeometry2::cGeometryArray::setAttachModel(uModel* pAttachModel) {
-    DDON_STUB("rGeometry2::cGeometryArray::setAttachModel")
-    /* stub */
+void rGeometry2::cGeometryArray::setAttachModel(uModel* pAttachModel) {
+    mpAttachModel = pAttachModel;
+    const u32 GeometryNum = mGeometryArray.mLength;
+    if (GeometryNum != 0) {
+        for (unsigned int i0_3 = 0;;) {
+            nCollision::cGeometry* t0 = getGeometryClass(i0_3);
+            if (t0 != nullptr) {
+                cGeometry* pNowGeometry = static_cast<cGeometry*>(t0);
+                pNowGeometry->mpAttachModel = pAttachModel;
+            }
+            if (GeometryNum != (i0_3 + 1u)) {
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void rGeometry2::cGeometryArray::restoreSweptSphere() {
-    DDON_STUB("rGeometry2::cGeometryArray::restoreSweptSphere")
-    /* stub */
+void rGeometry2::cGeometryArray::restoreSweptSphere() {
+    const u32 GeometryNum = mGeometryArray.length();
+    for (u32 i = 0; i < GeometryNum; i++) {
+        cGeometry* pNowGeometry = static_cast<cGeometry*>(getGeometryClass(i));
+        if (pNowGeometry == nullptr) {
+            continue;
+        }
+        pNowGeometry->restoreSweptSphere();
+    }
 }
 
-inline rGeometry2::cGeometryArray::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rGeometry2::cGeometryArray::MyDTI rGeometry2::cGeometryArray::DTI("rGeometry2::cGeometryArray", &::nCollision::cCollisionNode::DTI, 160ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* rGeometry2::cGeometryArray::MyDTI::newInstance() const {
-    DDON_STUB("rGeometry2::cGeometryArray::MyDTI::newInstance")
-    return nullptr;
+MtObject* rGeometry2::cGeometryArray::MyDTI::newInstance() const {
+    // workaround
+    return new (::MtMemoryAllocator::getAllocator(::rGeometry2::cGeometryArray::DTI)->memAlloc(sizeof(rGeometry2::cGeometryArray), 16u, ::rGeometry2::cGeometryArray::DTI.getID())) rGeometry2::cGeometryArray(&rGeometry2::cGeometry::DTI);
 }
 
 const MtDTI& rGeometry2::cGeometry::getDTI() const {
@@ -313,14 +404,66 @@ __attribute__((weak)) void rGeometry2::cGeometry::createProperty(MtPropertyList&
     /* stub */
 }
 
-__attribute__((weak)) bool rGeometry2::cGeometry::load(MtDataReader& r, MtStream& in) {
-    DDON_STUB("rGeometry2::cGeometry::load")
-    return {};
+bool rGeometry2::cGeometry::load(MtDataReader& r, MtStream& in) {
+    // workaround
+    extern u16 t0(MtObject*) __asm__("_ZN10nCollision21getAddonObjectVersionEP8MtObject");
+    if (mpAddonObject != nullptr) {
+        delete mpAddonObject;
+        mpAddonObject = nullptr;
+    }
+    if (!nCollision::cGeometry::load(r, in)) {
+        return false;
+    }
+    mAttachMode = r.readU8();
+    mJointNo0 = r.readU8();
+    mJointNo1 = r.readU8();
+    mFlgEnableScale = r.readU8() == 1;
+    const u32 DtiID = r.readU32();
+    if (DtiID != 0) {
+        const MtDTI* pAddonObjectDti = MtDTI::from(DtiID);
+        if (pAddonObjectDti == nullptr) {
+            return false;
+        }
+        mpAddonObject = pAddonObjectDti->newInstance();
+        if (mpAddonObject == nullptr) {
+            return false;
+        }
+        r.seek(0, MtStream::ORG_CURRENT);
+        MtSerializer sz(0x10000);
+        const u16 Version = t0(mpAddonObject);
+        if (sz.deserializeBinary(in, Version, mpAddonObject, MtSerializer::MODE_USER) == nullptr) {
+            return false;
+        }
+    }
+    return true;
 }
 
-__attribute__((weak)) bool rGeometry2::cGeometry::save(MtDataWriter& w, MtStream& out) {
-    DDON_STUB("rGeometry2::cGeometry::save")
-    return {};
+bool rGeometry2::cGeometry::save(MtDataWriter& w, MtStream& out) {
+    // workaround
+    extern u16 t0(MtObject*) __asm__("_ZN10nCollision21getAddonObjectVersionEP8MtObject");
+    if (mpGeometry != nullptr && mpGeometry->getType() == MtGeometry::TYPE_LINESWEPTSPHERE) {
+        MtGeomLineSweptSphere* pSweptSphere = static_cast<MtGeomLineSweptSphere*>(mpGeometry);
+        pSweptSphere->mCapsule.p0 = pSweptSphere->mCapsule.p1;
+    }
+    if (!nCollision::cGeometry::save(w, out)) {
+        return false;
+    }
+    w.writeU8(mAttachMode);
+    w.writeU8(mJointNo0);
+    w.writeU8(mJointNo1);
+    w.writeU8(mFlgEnableScale);
+    if (mpAddonObject != nullptr) {
+        w.writeU32(mpAddonObject->getDTI().getID());
+        w.flush();
+        MtSerializer sz(0x10000);
+        const u16 Version = t0(mpAddonObject);
+        if (!sz.serializeBinary(out, Version, mpAddonObject, MtSerializer::MODE_USER, &mpAddonObject->getDTI())) {
+            return false;
+        }
+    } else {
+        w.writeU32(0);
+    }
+    return true;
 }
 
 void rGeometry2::cGeometry::move() {
@@ -349,9 +492,17 @@ __attribute__((weak)) void rGeometry2::cGeometry::updateBoundingAABB() {
     /* stub */
 }
 
-__attribute__((weak)) void rGeometry2::cGeometry::evGeometryTypeChange() {
-    DDON_STUB("rGeometry2::cGeometry::evGeometryTypeChange")
-    /* stub */
+void rGeometry2::cGeometry::evGeometryTypeChange() {
+    if (mpAttachGeometry != nullptr) {
+        delete mpAttachGeometry;
+        mpAttachGeometry = nullptr;
+    }
+    MtGeomConvex* pParentGeometry = getRegistGeometry();
+    if (pParentGeometry == nullptr) {
+        return;
+    }
+    mpAttachGeometry = static_cast<MtGeomConvex*>(pParentGeometry->getDTI().newInstance());
+    mpAttachGeometry->copy(*pParentGeometry);
 }
 
 __attribute__((weak)) void rGeometry2::cGeometry::copy(const nCollision::cObjectBase& src) {
@@ -382,19 +533,93 @@ __attribute__((weak)) void rGeometry2::cGeometry::updateAttachGeometry() {
     /* stub */
 }
 
-__attribute__((weak)) MtSphere rGeometry2::cGeometry::getAttachGeometryBySphere() {
-    DDON_STUB("rGeometry2::cGeometry::getAttachGeometryBySphere")
-    __builtin_unreachable();
+MtSphere rGeometry2::cGeometry::getAttachGeometryBySphere() {
+    MtSphere ret;
+    if (getRegistGeometry() == nullptr) {
+        ret = MtSphere(MtVector3::Zero, 0.1f);
+        return ret;
+    }
+    if (getRegistGeometry()->getType() != MtGeomConvex::TYPE_SPHERE) {
+        ret = MtSphere(MtVector3::Zero, 1.0f);
+        return ret;
+    }
+    const MtSphere& ConvexOrg = static_cast<MtGeomSphere*>(getRegistGeometry())->mSphere;
+    ret = ConvexOrg;
+    if (mpAttachModel == nullptr) {
+        return ret;
+    }
+    const MtMatrix AttachMatrix = getAttachMatrix(mJointNo0);
+    const f32 AttachScale = getAttachScaleMaxElement();
+    switch (mAttachMode) {
+    case ATTACH_TYPE_NULL:
+    case ATTACH_TYPE_JOINT_LOCAL:
+        ret.pos = MtVector3(ConvexOrg.pos).transform(AttachMatrix);
+        break;
+    case ATTACH_TYPE_JOINT_POS:
+        ret.pos = MtVector3(ConvexOrg.pos) + AttachMatrix.pos();
+        break;
+    }
+    ret.r = mFlgEnableScale ? ConvexOrg.r * AttachScale : ConvexOrg.r;
+    return ret;
 }
 
-__attribute__((weak)) void rGeometry2::cGeometry::setAttachGeometryBySphere(const MtSphere& sphere) {
-    DDON_STUB("rGeometry2::cGeometry::setAttachGeometryBySphere")
-    /* stub */
+void rGeometry2::cGeometry::setAttachGeometryBySphere(const MtSphere& sphere) {
+    MtSphere ret;
+    if (getRegistGeometry()->getType() == MtGeomConvex::TYPE_SPHERE) {
+        MtSphere& ConvexOrg = static_cast<MtGeomSphere*>(getRegistGeometry())->mSphere;
+        if (mpAttachModel == nullptr) {
+            ConvexOrg = sphere;
+            return;
+        }
+        const MtMatrix AttachMatrix = getAttachMatrix(mJointNo0);
+        const f32 AttachScale = getAttachScaleMaxElement();
+        switch (mAttachMode) {
+        case ATTACH_TYPE_NULL:
+        case ATTACH_TYPE_JOINT_LOCAL:
+        {
+            const MtMatrix t0 = AttachMatrix.inverse();
+            ConvexOrg.pos = MtVector3(sphere.pos).transform(t0);
+            break;
+        }
+        case ATTACH_TYPE_JOINT_POS:
+            ConvexOrg.pos = MtVector3(sphere.pos) - AttachMatrix.pos();
+            break;
+        }
+        ConvexOrg.r = mFlgEnableScale ? sphere.r / AttachScale : sphere.r;
+    }
 }
 
-__attribute__((weak)) MtCapsule rGeometry2::cGeometry::getAttachGeometryByCapsule() {
-    DDON_STUB("rGeometry2::cGeometry::getAttachGeometryByCapsule")
-    __builtin_unreachable();
+MtCapsule rGeometry2::cGeometry::getAttachGeometryByCapsule() {
+    MtCapsule ret;
+    if (getRegistGeometry() == nullptr) {
+        ret = MtCapsule(MtVector3::Zero, MtVector3::One, 0.1f);
+        return ret;
+    }
+    if (getRegistGeometry()->getType() != MtGeomConvex::TYPE_CAPSULE) {
+        ret = MtCapsule(MtVector3::Zero, MtVector3::One, 1.0f);
+        return ret;
+    }
+    const MtCapsule& ConvexOrg = static_cast<MtGeomCapsule*>(getRegistGeometry())->mCapsule;
+    if (mpAttachModel == nullptr) {
+        return ConvexOrg;
+    }
+    ret = ConvexOrg;
+    const MtMatrix AttachMatrix0 = getAttachMatrix(mJointNo0);
+    const MtMatrix AttachMatrix1 = getAttachMatrix(mJointNo1);
+    const f32 AttachScale = getAttachScaleMaxElement();
+    switch (mAttachMode) {
+        case ATTACH_TYPE_NULL:
+        case ATTACH_TYPE_JOINT_LOCAL:
+            ret.p0 = ConvexOrg.p0.transform(AttachMatrix0);
+            ret.p1 = ConvexOrg.p1.transform(AttachMatrix1);
+            break;
+        case ATTACH_TYPE_JOINT_POS:
+            ret.p0 = ConvexOrg.p0 + AttachMatrix0.pos();
+            ret.p1 = ConvexOrg.p1 + AttachMatrix1.pos();
+            break;
+    }
+    ret.r = mFlgEnableScale ? AttachScale * ConvexOrg.r : ConvexOrg.r;
+    return ret;
 }
 
 __attribute__((weak)) void rGeometry2::cGeometry::setAttachGeometryByCapsule(const MtCapsule& capsule) {
@@ -412,9 +637,37 @@ __attribute__((weak)) void rGeometry2::cGeometry::setAttachGeometryByOBB(const M
     /* stub */
 }
 
-__attribute__((weak)) MtCylinder rGeometry2::cGeometry::getAttachGeometryByCylinder() {
-    DDON_STUB("rGeometry2::cGeometry::getAttachGeometryByCylinder")
-    __builtin_unreachable();
+MtCylinder rGeometry2::cGeometry::getAttachGeometryByCylinder() {
+    MtCylinder ret;
+    if (getRegistGeometry() == nullptr) {
+        ret = MtCylinder(MtVector3::Zero, MtVector3::One, 0.1f);
+        return ret;
+    }
+    if (getRegistGeometry()->getType() != MtGeomConvex::TYPE_CYLINDER) {
+        ret = MtCylinder(MtVector3::Zero, MtVector3::One, 1.0f);
+        return ret;
+    }
+    const MtCylinder& ConvexOrg = static_cast<MtGeomCylinder*>(getRegistGeometry())->mCylinder;
+    if (mpAttachModel == nullptr) {
+        return ConvexOrg;
+    }
+    ret = ConvexOrg;
+    const MtMatrix AttachMatrix0 = getAttachMatrix(mJointNo0);
+    const MtMatrix AttachMatrix1 = getAttachMatrix(mJointNo0);
+    const f32 AttachScale = getAttachScaleMaxElement();
+    switch (mAttachMode) {
+        case ATTACH_TYPE_NULL:
+        case ATTACH_TYPE_JOINT_LOCAL:
+            ret.p0 = ConvexOrg.p0.transform(AttachMatrix0);
+            ret.p1 = ConvexOrg.p1.transform(AttachMatrix1);
+            break;
+        case ATTACH_TYPE_JOINT_POS:
+            ret.p0 = ConvexOrg.p0 + AttachMatrix0.pos();
+            ret.p1 = ConvexOrg.p1 + AttachMatrix1.pos();
+            break;
+    }
+    ret.r = mFlgEnableScale ? AttachScale * ConvexOrg.r : ConvexOrg.r;
+    return ret;
 }
 
 __attribute__((weak)) void rGeometry2::cGeometry::setAttachGeometryByCylinder(const MtCylinder& cylinder) {
@@ -432,12 +685,12 @@ __attribute__((weak)) void rGeometry2::cGeometry::setAttachGeometryByLineSweptSp
     /* stub */
 }
 
-__attribute__((weak)) MtSphere rGeometry2::cGeometry::getAttachGeometryByLineSweptSpherePos1Sphere() {
-    DDON_STUB("rGeometry2::cGeometry::getAttachGeometryByLineSweptSpherePos1Sphere")
-    __builtin_unreachable();
+MtSphere rGeometry2::cGeometry::getAttachGeometryByLineSweptSpherePos1Sphere() {
+    MtCapsule SweptCapsule = getAttachGeometryByLineSweptSphere();
+    return SweptCapsule.getSpherePoint1();
 }
 
-__attribute__((weak)) void rGeometry2::cGeometry::setAttachGeometryByLineSweptSpherePos1Sphere(const MtSphere& sphere) {
+void rGeometry2::cGeometry::setAttachGeometryByLineSweptSpherePos1Sphere(const MtSphere& sphere) {
     MtCapsule SetCapsule;
     SetCapsule.p0 = MtVector3(sphere.pos.x, sphere.pos.y, sphere.pos.z);
     SetCapsule.p1 = MtVector3(sphere.pos.x, sphere.pos.y, sphere.pos.z);
@@ -445,17 +698,58 @@ __attribute__((weak)) void rGeometry2::cGeometry::setAttachGeometryByLineSweptSp
     setAttachGeometryByLineSweptSphere(SetCapsule);
 }
 
-__attribute__((weak)) MtMatrix rGeometry2::cGeometry::getAttachMatrix(u8 JointIndex) {
-    DDON_STUB("rGeometry2::cGeometry::getAttachMatrix")
-    __builtin_unreachable();
+MtMatrix rGeometry2::cGeometry::getAttachMatrix(u8 JointIndex) {
+    if (mpAttachModel != nullptr) {
+        switch (mAttachMode) {
+        case ATTACH_TYPE_NULL:
+            return MtMatrix(mpAttachModel->getQuat(), mpAttachModel->getWorldPos());
+        case ATTACH_TYPE_JOINT_POS:
+        case ATTACH_TYPE_JOINT_LOCAL: {
+            uModel::Joint* pAttachJoint = mpAttachModel->getJointFromNo(JointIndex);
+            if (pAttachJoint != nullptr) {
+                return pAttachJoint->mWmat;
+            }
+            break;
+        }
+        }
+    }
+    return MtMatrix::Identity;
+}
+
+MtObject* rGeometry2::cGeometry::MyDTI::newInstance() const {
+    return new (16u) rGeometry2::cGeometry;
 }
 
 inline rGeometry2::cGeometry::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 rGeometry2::cGeometry::MyDTI rGeometry2::cGeometry::DTI("rGeometry2::cGeometry", &::nCollision::cGeometry::DTI, 112ul, 0u, 0u);
 
-MtObject* rGeometry2::cGeometry::MyDTI::newInstance() const {
-    // Approximate from the ELF
-    return new (16u) rGeometry2::cGeometry;
+inline rGeometry2::cGeometryArray::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rGeometry2::cGeometryArray::MyDTI rGeometry2::cGeometryArray::DTI("rGeometry2::cGeometryArray", &::nCollision::cCollisionNode::DTI, 160ul, 0u, 0u);
+
+inline rGeometry2::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rGeometry2::MyDTI rGeometry2::DTI("rGeometry2", &::cResource::DTI, 136ul, 0u, 0u);
+
+inline f32 rGeometry2::cGeometry::getAttachScaleMaxElement() {
+    if (mpAttachModel != nullptr && mFlgEnableScale) {
+        const MtVector3& scale = mpAttachModel->getScale();
+        f32 element = scale.y > scale.x ? scale.y : scale.x;
+        return scale.z > element ? scale.z : element;
+    }
+    return 1.0f;
+}
+
+inline void rGeometry2::cGeometry::restoreSweptSphere() {
+    if (getRegistGeometry() == nullptr || mpGeometry->getType() != MtGeometry::TYPE_LINESWEPTSPHERE) {
+        return;
+    }
+    MtGeomLineSweptSphere* t0 = static_cast<MtGeomLineSweptSphere*>(mpAttachGeometry);
+    MtCapsule t1 = getAttachGeometryByLineSweptSphere();
+    t0->mCapsule = t1;
+    MtVector3 t2 = t0->mCapsule.p1;
+    t0->mCapsule.p0 = t2;
+    mBeforeAttachPos0 = t2;
 }
 

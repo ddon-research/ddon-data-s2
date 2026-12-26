@@ -49,6 +49,7 @@ public:
 public:
     class cMsgData : public MtObject
     {
+        friend class cTalkMsgData;
     public:
         class MyDTI;
     public:
@@ -242,13 +243,20 @@ inline u32 rMsgSet::cMsgData::getSetMotionNo() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
-inline rMsgSet::cMsgGroup::cMsgGroup(u32 GroupSerial, u32 GroupType, u32 NpcId, u32 GrpNameSerial, bool NameDispOff) {
-    mGroupSerial = GroupSerial;
-    mGroupType = GroupType;
-    mNpcId = NpcId;
-    mGroupNameSerial = GrpNameSerial;
-    mNameDispOff = NameDispOff;
+inline MtAllocator* rMsgSet::cMsgData::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::rMsgSet::cMsgData::DTI);
+}
+
+inline void* rMsgSet::cMsgData::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::rMsgSet::cMsgData::DTI.getID());
+}
+
+inline rMsgSet::cMsgGroup::cMsgGroup(u32 GroupSerial, u32 GroupType, u32 NpcId, u32 GrpNameSerial, bool NameDispOff) : mGroupSerial(GroupSerial), mGroupType(GroupType), mNpcId(NpcId), mGroupNameSerial(GrpNameSerial), mNameDispOff(NameDispOff) {
     mMsgData.setAutoDelete(true);
+}
+
+inline void* rMsgSet::cMsgGroup::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::rMsgSet::cMsgGroup::DTI)->memAlloc(sz, align, ::rMsgSet::cMsgGroup::DTI.getID());
 }
 
 inline void* rMsgSet::operator new(size_t sz, u32 align) {

@@ -27,7 +27,6 @@ const MtDTI& cStageMap::getDTI() const {
 }
 
 cStageMap::~cStageMap() {
-    // Approximate from the ELF
     if (mParamList.mLength != 0) {
         u32 v0_0 = mParamList.mLength;
         unsigned int i0_3 = 0;
@@ -63,11 +62,7 @@ void cStageMap::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mParamList", static_cast<MtObject*>(&mParamList), 0u, 0u);
 }
 
-inline cStageMap::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cStageMap::MyDTI cStageMap::DTI("cStageMap", &::MtObject::DTI, 56ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cStageMap::MyDTI::newInstance() const {
+MtObject* cStageMap::MyDTI::newInstance() const {
     return new (16u) cStageMap;
 }
 
@@ -82,7 +77,7 @@ void cStageMap::cParam::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mConnectPos", &mConnectPos, 0u, 0u);
 }
 
-__attribute__((weak)) bool cStageMap::cParam::load(MtDataReader& r) {
+bool cStageMap::cParam::load(MtDataReader& r) {
     nDDOIO::readData(r, mAreaNo);
     nDDOIO::readData(r, mSize);
     nDDOIO::readData(r, mModelName);
@@ -90,12 +85,7 @@ __attribute__((weak)) bool cStageMap::cParam::load(MtDataReader& r) {
     return true;
 }
 
-inline cStageMap::cParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cStageMap::cParam::MyDTI cStageMap::cParam::DTI("cStageMap::cParam", &::MtObject::DTI, 48ul, 0u, 0u);
-
 MtObject* cStageMap::cParam::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cStageMap::cParam;
 }
 
@@ -103,7 +93,7 @@ const MtDTI& rStageMap::getDTI() const {
     return rStageMap::DTI;
 }
 
-__attribute__((weak)) bool rStageMap::loadData(MtDataReader& in, cStageMap* pData) {
+bool rStageMap::loadData(MtDataReader& in, cStageMap* pData) {
     if (pData == nullptr) {
         return false;
     }
@@ -131,7 +121,6 @@ u32 rStageMap::getDataVersion() const {
 }
 
 bool rStageMap::isField(u32 stageNo) {
-    // Approximate from the ELF
     u32 t0 = getDataNum();
     unsigned int i3 = 0;
     if (t0 != 0) {
@@ -149,7 +138,6 @@ bool rStageMap::isField(u32 stageNo) {
 }
 
 bool rStageMap::isPartsStage(u32 stageNo) {
-    // Approximate from the ELF
     u32 t0 = getDataNum();
     unsigned int i3 = 0;
     if (t0 != 0) {
@@ -166,19 +154,72 @@ bool rStageMap::isPartsStage(u32 stageNo) {
     return false;
 }
 
-__attribute__((weak)) u32 rStageMap::getPartsNum(u32 stageNo) {
-    DDON_STUB("rStageMap::getPartsNum")
-    return {};
+u32 rStageMap::getPartsNum(u32 stageNo) {
+    u32 v0_9 = getDataNum();
+    u16 v3_0;
+    if (v0_9 == 0) {
+        v3_0 = 0;
+    } else {
+        for (unsigned int i0_2 = 0;;) {
+            cStageMap* t0 = getData(i0_2);
+            if (t0 != nullptr) {
+                if (t0->mStageNo == stageNo) {
+                    v3_0 = t0->mPartsNum;
+                    return static_cast<u32>(v3_0);
+                }
+            }
+            if ((i0_2 + 1u) < v0_9) {
+                i0_2 += 1u;
+            } else {
+                break;
+            }
+        }
+        v3_0 = 0;
+    }
+    return static_cast<u32>(v3_0);
 }
 
-__attribute__((weak)) f32 rStageMap::getPartsSizeZLength(u32 stageNo, u32 uIdx) {
-    DDON_STUB("rStageMap::getPartsSizeZLength")
-    return {};
+f32 rStageMap::getPartsSizeZLength(u32 stageNo, u32 uIdx) {
+    cStageMap* data = searchStageMap(stageNo);
+    if (data == nullptr) {
+        return 0.0f;
+    }
+    if (uIdx < data->mParamList.length()) {
+        cStageMap::cParam* param = data->getParam(uIdx);
+        if (param != nullptr) {
+            return param->mSize;
+        }
+    }
+    return 0.0f;
 }
 
-__attribute__((weak)) f32 rStageMap::getPartsOffsetY(u32 stageNo, u32 uIdx) {
-    DDON_STUB("rStageMap::getPartsOffsetY")
-    return {};
+f32 rStageMap::getPartsOffsetY(u32 stageNo, u32 uIdx) {
+    u32 v0_10 = getDataNum();
+    f32 b3_11;
+    if (v0_10 == 0) {
+        b3_11 = 0.0f;
+    } else {
+        for (unsigned int i0_3 = 0;;) {
+            cStageMap* t0 = getData(i0_3);
+            if (t0 != nullptr) {
+                if (t0->mStageNo == stageNo) {
+                    if (uIdx >= t0->mParamList.mLength) {
+                        b3_11 = 0.0f;
+                    } else {
+                        b3_11 = t0->mOffsetY * static_cast<float>(uIdx);
+                    }
+                    return b3_11;
+                }
+            }
+            if ((i0_3 + 1u) < v0_10) {
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+        b3_11 = 0.0f;
+    }
+    return b3_11;
 }
 
 __attribute__((weak)) MT_CTSTR rStageMap::getPartsFileName(u32 stageNo, u32 uIdx) {
@@ -191,13 +232,21 @@ __attribute__((weak)) MtVector3 rStageMap::getPartsConnectPos(u32 stageNo, u32 u
     __builtin_unreachable();
 }
 
+MtObject* rStageMap::MyDTI::newInstance() const {
+    return new (16u) rStageMap;
+}
+
+inline cStageMap::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cStageMap::MyDTI cStageMap::DTI("cStageMap", &::MtObject::DTI, 56ul, 0u, 0u);
+
 inline rStageMap::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 rStageMap::MyDTI rStageMap::DTI("rStageMap", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
-MtObject* rStageMap::MyDTI::newInstance() const {
-    return new (16u) rStageMap;
-}
+inline cStageMap::cParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cStageMap::cParam::MyDTI cStageMap::cParam::DTI("cStageMap::cParam", &::MtObject::DTI, 48ul, 0u, 0u);
 
 template MtTypedArray<cStageMap::cParam>::~MtTypedArray();
 
@@ -205,7 +254,6 @@ template cStageMap* rTbl2<cStageMap>::getData(unsigned int);
 
 template bool rTbl2<cStageMap>::load(MtStream&);
 
-// Approximate from the ELF
 template bool rTbl2<cStageMap>::loadCore(MtDataReader&);
 
 template const cStageMap* rTbl2<cStageMap>::getData(unsigned int) const;
@@ -213,4 +261,6 @@ template const cStageMap* rTbl2<cStageMap>::getData(unsigned int) const;
 template unsigned int rTbl2<cStageMap>::getDataNum() const;
 
 template rTbl2<cStageMap>::~rTbl2();
+
+template void rTbl2<cStageMap>::deleteData();
 

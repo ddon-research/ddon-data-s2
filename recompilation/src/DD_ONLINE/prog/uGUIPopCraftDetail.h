@@ -260,18 +260,35 @@ inline bool uGUIPopCraftDetail::isEnoughGold() {
     return this->mIsEnoughGold;
 }
 
-inline uGUIPopCraftDetail::stSell::stSell() {
-}
-
-inline uGUIPopCraftDetail::stMaterialItem::stMaterialItem() {
-}
-
-inline uGUIPopCraftDetail::stCrestResult::stCrestResult() {
-}
-
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+#include <string.h>
+inline uGUIPopCraftDetail::stCrestResult::stCrestResult() : mpInstNull(nullptr), mpObjMsgName(nullptr), mpObjNullCost(nullptr), mpObjMsgCost(nullptr), mpObjMsgCostVal(nullptr), mpObjNullCostRise(nullptr), mpObjMsgCostRiseVal(nullptr), mpObjMsgCostUnit(nullptr), mpObjMsgExp(nullptr), mpObjMsgExpVal(nullptr), mpObjMsgExpUnit(nullptr) {
+    // unproven
+}
+
+inline uGUIPopCraftDetail::stMaterial::stMaterial() : mpInstNull(nullptr), mpInstAnimTerms(nullptr), mpObjMsgName(nullptr), mpObjMsgNeed(nullptr), mpObjMsgHeader(nullptr) {
+}
+
+inline uGUIPopCraftDetail::stMaterialItem::stMaterialItem() : mpInstAnim(nullptr), mpObjMsgName(nullptr), mpObjMsgNeed(nullptr), mpObjMsgHaveBag(nullptr), mpObjMsgHaveBox(nullptr), mpObjMsgHaveChest(nullptr), mpObjColAdj(nullptr), mpObjPolyColor(nullptr) {
+    // unproven
+}
+
+inline uGUIPopCraftDetail::stPage::stPage() : mpInstNull(nullptr) {
+}
+
+inline uGUIPopCraftDetail::stResultInfo::stResultInfo() : mpInstNull(nullptr), mpInstAnim(nullptr), mpObjMsgJobLv(nullptr), mpObjMsgJobLvVal(nullptr), mpObjMsgGender(nullptr), mpObjMsgExp(nullptr), mpObjMsgExpVal(nullptr), mpObjMsgExpUnit(nullptr), mpObjMsgMake(nullptr), mpObjMsgMakeVal(nullptr), mpObjNullMakeRise(nullptr), mpObjMsgMakeRiseVal(nullptr), mpObjMsgPoint(nullptr), mpObjMsgPointVal(nullptr), mpObjTexPoint(nullptr), mpObjTexPointRise(nullptr), mpObjNullCost(nullptr), mpObjMsgCost(nullptr), mpObjMsgCostVal(nullptr), mpObjNullCostRise(nullptr), mpObjMsgCostRiseVal(nullptr), mpObjMsgCostUnit(nullptr), mpObjMsgTime(nullptr), mpObjMsgTimeVal(nullptr), mpObjNullTimeRise(nullptr), mpObjMsgTimeRiseVal(nullptr), mpObjMsgHeader00(nullptr), mpObjMsgHeader01(nullptr), mpObjMsgNotice(nullptr) {
+}
+
+inline uGUIPopCraftDetail::stSell::stSell() : mpInstAnim(nullptr), mpObjMsgPrice(nullptr), mpObjMsgPriceVal(nullptr), mpObjMsgPriceUnit(nullptr), mpObjMsgBazaar(nullptr), mpObjMsgBazaarOk(nullptr) {
+    // unproven
+}
+
+inline uGUIPopCraftDetail::stTop::stTop() : mpInstAnim(nullptr), mpObjMsgCategory(nullptr), mpObjMsgName(nullptr), mpObjMsgRank(nullptr), mpObjMsgRankVal(nullptr), mpObjMsgPlayerEquipVal(nullptr), mpObjMsgPawnEquipVal(nullptr), mpObjMsgBagVal(nullptr), mpObjMsgBoxVal(nullptr), mpObjTexEquipPlayer(nullptr), mpObjTexEquipPawn(nullptr), mpObjTexBag(nullptr), mpObjTexBox(nullptr), mpObjTexEquip(nullptr) {
+    memset(mpInstAnimGradeIcon, 0, sizeof(mpInstAnimGradeIcon));
+}
 
 inline MtAllocator* uGUIPopCraftDetail::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIPopCraftDetail::DTI);

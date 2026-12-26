@@ -21,11 +21,10 @@ void* cPrimTagManager::operator new(size_t sz, u32 align) {
 }
 
 cPrimTagManager::cPrimTagManager(u32 size) {
-    // Approximate from the ELF
     mpIndexTags = nullptr;
     mpPrimTags = nullptr;
     mSize = size;
-    mNumOfTags = static_cast<u32>((static_cast<unsigned long>(size) * 0x38E38E39) >> 36);
+    mNumOfTags = size / 72u;
     mpPrimTags = static_cast<cPrimTagList::PrimTag*>(MtMemoryAllocator::getAllocator(cPrimTagManager::DTI)->memAlloc(static_cast<size_t>(mNumOfTags) * 56, 16u, cPrimTagManager::DTI.mID));
     mpIndexTags = static_cast<cPrimTagList::IndexTag*>(MtMemoryAllocator::getAllocator(cPrimTagManager::DTI)->memAlloc(static_cast<size_t>(mNumOfTags) * 16, 16u, cPrimTagManager::DTI.mID));
 }
@@ -42,9 +41,16 @@ cPrimTagManager::~cPrimTagManager() {
     mpIndexTags = nullptr;
 }
 
-__attribute__((weak)) void cPrimTagManager::assignTags(cPrim* * p_prim, u32 prim_num) {
-    DDON_STUB("cPrimTagManager::assignTags")
-    /* stub */
+void cPrimTagManager::assignTags(cPrim* * p_prim, u32 prim_num) {
+    u32 adder = mNumOfTags / prim_num;
+    u32 current = 0;
+    for (u32 ui = 0; ui < prim_num; ui++) {
+        cPrimTagList::PrimTag* p_tag = &mpPrimTags[current];
+        cPrimTagList::IndexTag* p_itag = &mpIndexTags[current];
+        cPrim* ptr = p_prim[ui];
+        ptr->setTagMemory(adder, p_tag, p_itag);
+        current += adder;
+    }
 }
 
 inline cPrimTagManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIPlace.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -12,6 +13,9 @@
 #include "cGUIUtility.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/sGUI.h"
@@ -30,6 +34,21 @@ const MtDTI& uGUIPlace::getDTI() const {
 
 void* uGUIPlace::operator new(size_t sz, u32 align) {
     return uGUIPlace::getAllocator()->memAlloc(sz, align, uGUIPlace::DTI.getID());
+}
+
+uGUIPlace::uGUIPlace() : uGUIBase(0u, false), mpGUIRes(nullptr), mpINST_Null(nullptr), mpINST_msg_place(nullptr), mpOBJ_test_message_Message(nullptr) {
+    if (reinterpret_cast<char*>(&mStr) + 0x4 != "?\?\?\?") {
+        *reinterpret_cast<u32*>(&mStr) = 4;
+        memcpy(reinterpret_cast<char*>(&mStr) + 0x4, "?\?\?\?", 4);
+        *(reinterpret_cast<char*>(&mStr) + 0x4 + 4) = 0;
+    }
+    mTimer = 0.0f;
+    mDelay = 30.0f;
+    mStep = STEP_IDLE;
+    mIsOn = false;
+    orBaseF(BASEF_HUD);
+    setEndType(ENDTYPE_EXIT);
+    setArcTag(rArchiveListArray::convTagId("uGUIPlace"), 0u, false);
 }
 
 uGUIPlace::~uGUIPlace() {
@@ -74,14 +93,13 @@ void uGUIPlace::kill() {
 }
 
 void uGUIPlace::setStageName(s32 stageNo) {
-    // Approximate from the ELF
     MT_CTSTR t0 = cGUIUtility::GetStageName(stageNo);
     if (t0 != nullptr) {
         if (t0 != (&mStr.mStr[0])) {
             size_t t1 = strlen(t0);
             mStr.mLength = (static_cast<int>(t1) <= 127) ? static_cast<unsigned int>(t1) : 127u;
             if (((static_cast<int>(t1) <= 127) ? static_cast<unsigned int>(t1) : 127u) != 0) {
-                memcpy(static_cast<void*>(&mStr.mStr[0]), static_cast<const void*>(t0), static_cast<size_t>((static_cast<int>(t1) <= 127) ? static_cast<unsigned int>(t1) : 127u));
+                memcpy(static_cast<void*>(&mStr.mStr[0]), static_cast<const void*>(t0), (static_cast<int>(t1) <= 127) ? static_cast<unsigned int>(t1) : 127u);
                 mStr.mStr[(static_cast<int>(t1) <= 127) ? static_cast<unsigned int>(t1) : 127u] = 0;
             } else {
                 mStr.mStr[0] = 0;
@@ -94,14 +112,13 @@ void uGUIPlace::setStageName(s32 stageNo) {
 }
 
 void uGUIPlace::setSpotName(u32 spotId) {
-    // Approximate from the ELF
     MT_CTSTR t0 = cGUIUtility::GetSpotName(static_cast<s32>(spotId));
     if (t0 != nullptr) {
         if (t0 != (&mStr.mStr[0])) {
             size_t t1 = strlen(t0);
             mStr.mLength = (static_cast<int>(t1) <= 127) ? static_cast<unsigned int>(t1) : 127u;
             if (((static_cast<int>(t1) <= 127) ? static_cast<unsigned int>(t1) : 127u) != 0) {
-                memcpy(static_cast<void*>(&mStr.mStr[0]), static_cast<const void*>(t0), static_cast<size_t>((static_cast<int>(t1) <= 127) ? static_cast<unsigned int>(t1) : 127u));
+                memcpy(static_cast<void*>(&mStr.mStr[0]), static_cast<const void*>(t0), (static_cast<int>(t1) <= 127) ? static_cast<unsigned int>(t1) : 127u);
                 mStr.mStr[(static_cast<int>(t1) <= 127) ? static_cast<unsigned int>(t1) : 127u] = 0;
             } else {
                 mStr.mStr[0] = 0;
@@ -114,7 +131,6 @@ void uGUIPlace::setSpotName(u32 spotId) {
 }
 
 bool uGUIPlace::isDisp() const {
-    // Approximate from the ELF
     if (mpINST_msg_place != nullptr) {
         return static_cast<bool>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mpINST_msg_place) + 88)) & 1);
     } else {
@@ -131,7 +147,6 @@ void uGUIPlace::updateInit() {
 }
 
 void uGUIPlace::updateWait() {
-    // Approximate from the ELF
     switch (mStep) {
         case STEP_IDLE:
         {
@@ -228,8 +243,7 @@ void uGUIPlace::updateWait() {
     }
 }
 
-__attribute__((weak)) bool uGUIPlace::updateStepDelay() {
-    // Approximate from the ELF
+bool uGUIPlace::updateStepDelay() {
     mTimer = getDeltaTime() + mTimer;
     if (mTimer > mDelay) {
         if (mpOBJ_test_message_Message != nullptr) {
@@ -271,8 +285,7 @@ inline uGUIPlace::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 
 
 uGUIPlace::MyDTI uGUIPlace::DTI("uGUIPlace", &::uGUIBase::DTI, 2432ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIPlace::MyDTI::newInstance() const {
-    DDON_STUB("uGUIPlace::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIPlace::MyDTI::newInstance() const {
+    return new (16u) uGUIPlace;
 }
 

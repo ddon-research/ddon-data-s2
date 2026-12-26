@@ -7,6 +7,7 @@
 #include "../MT/MtDTI.h"
 #include "../MT/MtMemoryAllocator.h"
 #include "../MT/MtObject.h"
+#include "../MT/MtString.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
@@ -19,13 +20,9 @@ void* nCaplink::cAchievementExtendedInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nCaplink::cAchievementExtendedInfo::DTI)->memAlloc(sz, align, ::nCaplink::cAchievementExtendedInfo::DTI.mID);
 }
 
-__attribute__((weak)) void nCaplink::cAchievementExtendedInfo::operator delete(void* p_addr) {
+void nCaplink::cAchievementExtendedInfo::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCaplink::cAchievementExtendedInfo::DTI)->memFree(p_addr);
 }
-
-inline nCaplink::cAchievementExtendedInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::cAchievementExtendedInfo::MyDTI nCaplink::cAchievementExtendedInfo::DTI("cAchievementExtendedInfo", &::MtObject::DTI, 16ul, 0u, 0u);
 
 MtObject* nCaplink::cAchievementExtendedInfo::MyDTI::newInstance() const {
     return new (16u) ::nCaplink::cAchievementExtendedInfo;
@@ -39,25 +36,9 @@ void* nCaplink::cAchievementListInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nCaplink::cAchievementListInfo::DTI)->memAlloc(sz, align, ::nCaplink::cAchievementListInfo::DTI.mID);
 }
 
-__attribute__((weak)) void nCaplink::cAchievementListInfo::operator delete(void* p_addr) {
+void nCaplink::cAchievementListInfo::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCaplink::cAchievementListInfo::DTI)->memFree(p_addr);
 }
-
-inline nCaplink::cAchievementListInfo::cAchievementListInfo() {
-    mCount = -1;
-    mIndefinite = -1;
-    mBit = -1;
-    mId = -1;
-    mExtended = -1;
-    mCategory = -1;
-    mAlive = -1;
-    mDifficulty = -1;
-    ::memset(static_cast<void*>(&mDetail[0]), 0, 1069ul);
-}
-
-inline nCaplink::cAchievementListInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::cAchievementListInfo::MyDTI nCaplink::cAchievementListInfo::DTI("cAchievementListInfo", &::MtObject::DTI, 1096ul, 0u, 0u);
 
 MtObject* nCaplink::cAchievementListInfo::MyDTI::newInstance() const {
     return new (16u) ::nCaplink::cAchievementListInfo;
@@ -71,17 +52,12 @@ void* nCaplink::cAchievementRelationInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nCaplink::cAchievementRelationInfo::DTI)->memAlloc(sz, align, ::nCaplink::cAchievementRelationInfo::DTI.mID);
 }
 
-__attribute__((weak)) void nCaplink::cAchievementRelationInfo::operator delete(void* p_addr) {
+void nCaplink::cAchievementRelationInfo::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCaplink::cAchievementRelationInfo::DTI)->memFree(p_addr);
 }
 
-inline nCaplink::cAchievementRelationInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::cAchievementRelationInfo::MyDTI nCaplink::cAchievementRelationInfo::DTI("cAchievementRelationInfo", &::MtObject::DTI, 2192ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* nCaplink::cAchievementRelationInfo::MyDTI::newInstance() const {
-    DDON_STUB("nCaplink::cAchievementRelationInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* nCaplink::cAchievementRelationInfo::MyDTI::newInstance() const {
+    return new (16u) nCaplink::cAchievementRelationInfo;
 }
 
 const MtDTI& nCaplink::cAchievementRewardInfo::getDTI() const {
@@ -92,16 +68,11 @@ void* nCaplink::cAchievementRewardInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nCaplink::cAchievementRewardInfo::DTI)->memAlloc(sz, align, ::nCaplink::cAchievementRewardInfo::DTI.mID);
 }
 
-__attribute__((weak)) void nCaplink::cAchievementRewardInfo::operator delete(void* p_addr) {
+void nCaplink::cAchievementRewardInfo::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCaplink::cAchievementRewardInfo::DTI)->memFree(p_addr);
 }
 
-inline nCaplink::cAchievementRewardInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::cAchievementRewardInfo::MyDTI nCaplink::cAchievementRewardInfo::DTI("cAchievementRewardInfo", &::MtObject::DTI, 80ul, 0u, 0u);
-
 MtObject* nCaplink::cAchievementRewardInfo::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nCaplink::cAchievementRewardInfo;
 }
 
@@ -113,12 +84,11 @@ void* nCaplink::cChatGroupInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nCaplink::cChatGroupInfo::DTI)->memAlloc(sz, align, ::nCaplink::cChatGroupInfo::DTI.mID);
 }
 
-__attribute__((weak)) void nCaplink::cChatGroupInfo::operator delete(void* p_addr) {
+void nCaplink::cChatGroupInfo::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCaplink::cChatGroupInfo::DTI)->memFree(p_addr);
 }
 
 nCaplink::cChatGroupInfo::cChatGroupInfo(s32 id_type, MT_CTSTR id, s32 status, s32 visible, MT_CTSTR group_name, s32 group_skin_id, MT_CTSTR owner_unique_id, MT_CTSTR owner_nickname, MT_CTSTR owner_icon, s32 last_chat_id, s32 read_chat_id, s32 member_total, s32 member_limmit, MT_CTSTR update_at) {
-    // Approximate from the ELF
     mIdType = id_type;
     mId[32] = 0;
     mId[24] = 0;
@@ -1404,10 +1374,6 @@ nCaplink::cChatGroupInfo::cChatGroupInfo(s32 id_type, MT_CTSTR id, s32 status, s
     }
 }
 
-inline nCaplink::cChatGroupInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::cChatGroupInfo::MyDTI nCaplink::cChatGroupInfo::DTI("cChatGroupInfo", &::MtObject::DTI, 1672ul, 0u, 0u);
-
 MtObject* nCaplink::cChatGroupInfo::MyDTI::newInstance() const {
     return new (16u) ::nCaplink::cChatGroupInfo;
 }
@@ -1420,12 +1386,11 @@ void* nCaplink::cChatUserInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nCaplink::cChatUserInfo::DTI)->memAlloc(sz, align, ::nCaplink::cChatUserInfo::DTI.mID);
 }
 
-__attribute__((weak)) void nCaplink::cChatUserInfo::operator delete(void* p_addr) {
+void nCaplink::cChatUserInfo::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCaplink::cChatUserInfo::DTI)->memFree(p_addr);
 }
 
 nCaplink::cChatUserInfo::cChatUserInfo(s32 chat_id, MT_CTSTR unique_id, MT_CTSTR nickname, MT_CTSTR icon, s32 chat_type, MT_CTSTR message, s32 stamp_id, MT_CTSTR stamp, MT_CTSTR stamp_comment, MT_CTSTR image, MT_CTSTR image_pixel_size, MT_CTSTR position, s32 platform_id, MT_CTSTR content_id, MT_CTSTR create_at) {
-    // Approximate from the ELF
     mChatId = chat_id;
     mUniqueId[32] = 0;
     mUniqueId[24] = 0;
@@ -1667,10 +1632,6 @@ nCaplink::cChatUserInfo::cChatUserInfo(s32 chat_id, MT_CTSTR unique_id, MT_CTSTR
     }
 }
 
-inline nCaplink::cChatUserInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::cChatUserInfo::MyDTI nCaplink::cChatUserInfo::DTI("cChatUserInfo", &::MtObject::DTI, 6112ul, 0u, 0u);
-
 MtObject* nCaplink::cChatUserInfo::MyDTI::newInstance() const {
     return new (16u) ::nCaplink::cChatUserInfo;
 }
@@ -1683,13 +1644,9 @@ void* nCaplink::cContentInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nCaplink::cContentInfo::DTI)->memAlloc(sz, align, ::nCaplink::cContentInfo::DTI.mID);
 }
 
-__attribute__((weak)) void nCaplink::cContentInfo::operator delete(void* p_addr) {
+void nCaplink::cContentInfo::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCaplink::cContentInfo::DTI)->memFree(p_addr);
 }
-
-inline nCaplink::cContentInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::cContentInfo::MyDTI nCaplink::cContentInfo::DTI("cContentInfo", &::MtObject::DTI, 1928ul, 0u, 0u);
 
 MtObject* nCaplink::cContentInfo::MyDTI::newInstance() const {
     return new (16u) ::nCaplink::cContentInfo;
@@ -1703,13 +1660,9 @@ void* nCaplink::cContentInviteAvailableUserInfo::operator new(size_t sz, u32 ali
     return ::MtMemoryAllocator::getAllocator(::nCaplink::cContentInviteAvailableUserInfo::DTI)->memAlloc(sz, align, ::nCaplink::cContentInviteAvailableUserInfo::DTI.mID);
 }
 
-__attribute__((weak)) void nCaplink::cContentInviteAvailableUserInfo::operator delete(void* p_addr) {
+void nCaplink::cContentInviteAvailableUserInfo::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCaplink::cContentInviteAvailableUserInfo::DTI)->memFree(p_addr);
 }
-
-inline nCaplink::cContentInviteAvailableUserInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::cContentInviteAvailableUserInfo::MyDTI nCaplink::cContentInviteAvailableUserInfo::DTI("cContentInviteAvailableUserInfo", &::MtObject::DTI, 384ul, 0u, 0u);
 
 MtObject* nCaplink::cContentInviteAvailableUserInfo::MyDTI::newInstance() const {
     return new (16u) ::nCaplink::cContentInviteAvailableUserInfo;
@@ -1723,12 +1676,11 @@ void* nCaplink::cContentInviteUserInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nCaplink::cContentInviteUserInfo::DTI)->memAlloc(sz, align, ::nCaplink::cContentInviteUserInfo::DTI.mID);
 }
 
-__attribute__((weak)) void nCaplink::cContentInviteUserInfo::operator delete(void* p_addr) {
+void nCaplink::cContentInviteUserInfo::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCaplink::cContentInviteUserInfo::DTI)->memFree(p_addr);
 }
 
 nCaplink::cContentInviteUserInfo::cContentInviteUserInfo(MT_CTSTR unique_id, MT_CTSTR nickname, MT_CTSTR icon, MT_CTSTR content_id, MT_CTSTR message, s8 alive, MT_CTSTR create_at) {
-    // Approximate from the ELF
     mUniqueId[32] = 0;
     mUniqueId[24] = 0;
     mUniqueId[25] = 0;
@@ -3197,10 +3149,6 @@ nCaplink::cContentInviteUserInfo::cContentInviteUserInfo(MT_CTSTR unique_id, MT_
     }
 }
 
-inline nCaplink::cContentInviteUserInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::cContentInviteUserInfo::MyDTI nCaplink::cContentInviteUserInfo::DTI("cContentInviteUserInfo", &::MtObject::DTI, 952ul, 0u, 0u);
-
 MtObject* nCaplink::cContentInviteUserInfo::MyDTI::newInstance() const {
     return new (16u) ::nCaplink::cContentInviteUserInfo;
 }
@@ -3212,10 +3160,6 @@ const MtDTI& nCaplink::cContentTagInfo::getDTI() const {
 void* nCaplink::cContentTagInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nCaplink::cContentTagInfo::DTI)->memAlloc(sz, align, ::nCaplink::cContentTagInfo::DTI.mID);
 }
-
-inline nCaplink::cContentTagInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::cContentTagInfo::MyDTI nCaplink::cContentTagInfo::DTI("cContentTagInfo", &::MtObject::DTI, 584ul, 0u, 0u);
 
 MtObject* nCaplink::cContentTagInfo::MyDTI::newInstance() const {
     return new (16u) ::nCaplink::cContentTagInfo;
@@ -3229,13 +3173,9 @@ void* nCaplink::cFreeTagAliveInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nCaplink::cFreeTagAliveInfo::DTI)->memAlloc(sz, align, ::nCaplink::cFreeTagAliveInfo::DTI.mID);
 }
 
-__attribute__((weak)) void nCaplink::cFreeTagAliveInfo::operator delete(void* p_addr) {
+void nCaplink::cFreeTagAliveInfo::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCaplink::cFreeTagAliveInfo::DTI)->memFree(p_addr);
 }
-
-inline nCaplink::cFreeTagAliveInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::cFreeTagAliveInfo::MyDTI nCaplink::cFreeTagAliveInfo::DTI("cFreeTagAliveInfo", &::MtObject::DTI, 16ul, 0u, 0u);
 
 MtObject* nCaplink::cFreeTagAliveInfo::MyDTI::newInstance() const {
     return new (16u) ::nCaplink::cFreeTagAliveInfo;
@@ -3248,10 +3188,6 @@ const MtDTI& nCaplink::cFreeTagInfo::getDTI() const {
 void* nCaplink::cFreeTagInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nCaplink::cFreeTagInfo::DTI)->memAlloc(sz, align, ::nCaplink::cFreeTagInfo::DTI.mID);
 }
-
-inline nCaplink::cFreeTagInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::cFreeTagInfo::MyDTI nCaplink::cFreeTagInfo::DTI("cFreeTagInfo", &::MtObject::DTI, 72ul, 0u, 0u);
 
 MtObject* nCaplink::cFreeTagInfo::MyDTI::newInstance() const {
     return new (16u) ::nCaplink::cFreeTagInfo;
@@ -3266,7 +3202,6 @@ void* nCaplink::cFriendEntryInfo::operator new(size_t sz, u32 align) {
 }
 
 nCaplink::cFriendEntryInfo::cFriendEntryInfo(MT_CTSTR unique_id, MT_CTSTR nickname, MT_CTSTR icon, MT_CTSTR message, s32 status, MT_CTSTR request_at, MT_CTSTR update_at) {
-    // Approximate from the ELF
     mUniqueId[32] = 0;
     mUniqueId[24] = 0;
     mUniqueId[25] = 0;
@@ -4783,10 +4718,6 @@ nCaplink::cFriendEntryInfo::cFriendEntryInfo(MT_CTSTR unique_id, MT_CTSTR nickna
     }
 }
 
-inline nCaplink::cFriendEntryInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::cFriendEntryInfo::MyDTI nCaplink::cFriendEntryInfo::DTI("cFriendEntryInfo", &::MtObject::DTI, 944ul, 0u, 0u);
-
 MtObject* nCaplink::cFriendEntryInfo::MyDTI::newInstance() const {
     return new (16u) ::nCaplink::cFriendEntryInfo;
 }
@@ -4799,18 +4730,34 @@ void* nCaplink::cFriendInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nCaplink::cFriendInfo::DTI)->memAlloc(sz, align, ::nCaplink::cFriendInfo::DTI.mID);
 }
 
-nCaplink::cFriendInfo::cFriendInfo(MT_CTSTR unique_id, MT_CTSTR nickname, MT_CTSTR labelname, MT_CTSTR memo, MT_CTSTR icon, MT_CTSTR comment, MT_CTSTR accordat, MT_CTSTR updateat, s8 privacy, s8 attribute, s8 alive) {
-    DDON_STUB("nCaplink::cFriendInfo::cFriendInfo")
-    /* stub */
+nCaplink::cFriendInfo::cFriendInfo(MT_CTSTR unique_id, MT_CTSTR nickname, MT_CTSTR labelname, MT_CTSTR memo, MT_CTSTR icon, MT_CTSTR comment, MT_CTSTR accordat, MT_CTSTR updateat, s8 privacy, s8 attribute, s8 alive) : nCaplink::cUserBaseInfo(unique_id, nickname, icon, "") {
+    MtMemory::set(mLabelname, 0, sizeof(mLabelname));
+    if (strlen(labelname) < sizeof(mLabelname)) {
+        MtMemory::copy(mLabelname, labelname, strlen(labelname));
+    }
+    MtMemory::set(mMemo, 0, sizeof(mMemo));
+    if (strlen(memo) < sizeof(mMemo)) {
+        MtMemory::copy(mMemo, memo, strlen(memo));
+    }
+    MtMemory::set(mComment, 0, sizeof(mComment));
+    if (strlen(comment) < sizeof(mComment)) {
+        MtMemory::copy(mComment, comment, strlen(comment));
+    }
+    MtMemory::set(mAccordAt, 0, sizeof(mAccordAt));
+    if (strlen(accordat) < sizeof(mAccordAt)) {
+        MtMemory::copy(mAccordAt, accordat, strlen(accordat));
+    }
+    MtMemory::set(mUpdatedAt, 0, sizeof(mUpdatedAt));
+    if (strlen(updateat) < sizeof(mUpdatedAt)) {
+        MtMemory::copy(mUpdatedAt, updateat, strlen(updateat));
+    }
+    mPrivacy = privacy;
+    mAttribute = attribute;
+    mAlive = alive;
 }
 
-inline nCaplink::cFriendInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::cFriendInfo::MyDTI nCaplink::cFriendInfo::DTI("cFriendInfo", &::nCaplink::cUserBaseInfo::DTI, 1968ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* nCaplink::cFriendInfo::MyDTI::newInstance() const {
-    DDON_STUB("nCaplink::cFriendInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* nCaplink::cFriendInfo::MyDTI::newInstance() const {
+    return new (16u) nCaplink::cFriendInfo;
 }
 
 const MtDTI& nCaplink::cIgnoreUserInfo::getDTI() const {
@@ -4821,13 +4768,8 @@ void* nCaplink::cIgnoreUserInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nCaplink::cIgnoreUserInfo::DTI)->memAlloc(sz, align, ::nCaplink::cIgnoreUserInfo::DTI.mID);
 }
 
-inline nCaplink::cIgnoreUserInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::cIgnoreUserInfo::MyDTI nCaplink::cIgnoreUserInfo::DTI("cIgnoreUserInfo", &::nCaplink::cUserBaseInfo::DTI, 1176ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* nCaplink::cIgnoreUserInfo::MyDTI::newInstance() const {
-    DDON_STUB("nCaplink::cIgnoreUserInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* nCaplink::cIgnoreUserInfo::MyDTI::newInstance() const {
+    return new (16u) nCaplink::cIgnoreUserInfo;
 }
 
 const MtDTI& nCaplink::cNotifyAppInfo::getDTI() const {
@@ -4839,7 +4781,6 @@ void* nCaplink::cNotifyAppInfo::operator new(size_t sz, u32 align) {
 }
 
 nCaplink::cNotifyAppInfo::cNotifyAppInfo(s32 notify_id, MT_CTSTR content_id, MT_CTSTR message, MT_CTSTR param, MT_CTSTR unique_id, MT_CTSTR nickname, MT_CTSTR icon, s32 notify_type, s32 view_type, MT_CTSTR update_at) {
-    // Approximate from the ELF
     mNotifyId = notify_id;
     mContentId[32] = 0;
     mContentId[24] = 0;
@@ -5044,10 +4985,6 @@ nCaplink::cNotifyAppInfo::cNotifyAppInfo(s32 notify_id, MT_CTSTR content_id, MT_
     }
 }
 
-inline nCaplink::cNotifyAppInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::cNotifyAppInfo::MyDTI nCaplink::cNotifyAppInfo::DTI("cNotifyAppInfo", &::MtObject::DTI, 1480ul, 0u, 0u);
-
 MtObject* nCaplink::cNotifyAppInfo::MyDTI::newInstance() const {
     return new (16u) ::nCaplink::cNotifyAppInfo;
 }
@@ -5059,10 +4996,6 @@ const MtDTI& nCaplink::cResourceInfo::getDTI() const {
 void* nCaplink::cResourceInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nCaplink::cResourceInfo::DTI)->memAlloc(sz, align, ::nCaplink::cResourceInfo::DTI.mID);
 }
-
-inline nCaplink::cResourceInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::cResourceInfo::MyDTI nCaplink::cResourceInfo::DTI("cResourceInfo", &::MtObject::DTI, 360ul, 0u, 0u);
 
 MtObject* nCaplink::cResourceInfo::MyDTI::newInstance() const {
     return new (16u) ::nCaplink::cResourceInfo;
@@ -5076,16 +5009,48 @@ void* nCaplink::cTagInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nCaplink::cTagInfo::DTI)->memAlloc(sz, align, ::nCaplink::cTagInfo::DTI.mID);
 }
 
-__attribute__((weak)) void nCaplink::cTagInfo::operator delete(void* p_addr) {
+void nCaplink::cTagInfo::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCaplink::cTagInfo::DTI)->memFree(p_addr);
 }
 
-inline nCaplink::cTagInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::cTagInfo::MyDTI nCaplink::cTagInfo::DTI("cTagInfo", &::MtObject::DTI, 96ul, 0u, 0u);
-
 MtObject* nCaplink::cTagInfo::MyDTI::newInstance() const {
     return new (16u) ::nCaplink::cTagInfo;
+}
+
+const MtDTI& nCaplink::cTagVisibleInfo::getDTI() const {
+    return nCaplink::cTagVisibleInfo::DTI;
+}
+
+void* nCaplink::cTagVisibleInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nCaplink::cTagVisibleInfo::DTI)->memAlloc(sz, align, ::nCaplink::cTagVisibleInfo::DTI.mID);
+}
+
+MtObject* nCaplink::cTagVisibleInfo::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::cTagVisibleInfo;
+}
+
+const MtDTI& nCaplink::cTimelinePostCommentInfo::getDTI() const {
+    return nCaplink::cTimelinePostCommentInfo::DTI;
+}
+
+MtObject* nCaplink::cTimelinePostCommentInfo::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::cTimelinePostCommentInfo;
+}
+
+const MtDTI& nCaplink::cTimelinePostInfo::getDTI() const {
+    return nCaplink::cTimelinePostInfo::DTI;
+}
+
+MtObject* nCaplink::cTimelinePostInfo::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::cTimelinePostInfo;
+}
+
+const MtDTI& nCaplink::cTimelinePostLikeInfo::getDTI() const {
+    return nCaplink::cTimelinePostLikeInfo::DTI;
+}
+
+MtObject* nCaplink::cTimelinePostLikeInfo::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::cTimelinePostLikeInfo;
 }
 
 const MtDTI& nCaplink::cUserBaseInfo::getDTI() const {
@@ -5096,17 +5061,12 @@ void* nCaplink::cUserBaseInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nCaplink::cUserBaseInfo::DTI)->memAlloc(sz, align, ::nCaplink::cUserBaseInfo::DTI.mID);
 }
 
-__attribute__((weak)) void nCaplink::cUserBaseInfo::operator delete(void* p_addr) {
+void nCaplink::cUserBaseInfo::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCaplink::cUserBaseInfo::DTI)->memFree(p_addr);
 }
 
-inline nCaplink::cUserBaseInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::cUserBaseInfo::MyDTI nCaplink::cUserBaseInfo::DTI("cUserBaseInfo", &::MtObject::DTI, 640ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* nCaplink::cUserBaseInfo::MyDTI::newInstance() const {
-    DDON_STUB("nCaplink::cUserBaseInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* nCaplink::cUserBaseInfo::MyDTI::newInstance() const {
+    return new (16u) nCaplink::cUserBaseInfo;
 }
 
 const MtDTI& nCaplink::cUserContentInfo::getDTI() const {
@@ -5117,10 +5077,6 @@ void* nCaplink::cUserContentInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nCaplink::cUserContentInfo::DTI)->memAlloc(sz, align, ::nCaplink::cUserContentInfo::DTI.mID);
 }
 
-inline nCaplink::cUserContentInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::cUserContentInfo::MyDTI nCaplink::cUserContentInfo::DTI("cUserContentInfo", &::MtObject::DTI, 1072ul, 0u, 0u);
-
 MtObject* nCaplink::cUserContentInfo::MyDTI::newInstance() const {
     return new (16u) ::nCaplink::cUserContentInfo;
 }
@@ -5129,22 +5085,38 @@ const MtDTI& nCaplink::cUserProfile::getDTI() const {
     return nCaplink::cUserProfile::DTI;
 }
 
-__attribute__((weak)) void nCaplink::cUserProfile::operator delete(void* p_addr) {
+void nCaplink::cUserProfile::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCaplink::cUserProfile::DTI)->memFree(p_addr);
 }
 
-nCaplink::cUserProfile::cUserProfile(MT_CTSTR unique_id, MT_CTSTR nickname, MT_CTSTR icon, MT_CTSTR icon_s, MT_CTSTR comment, s32 timeline_skin_id, MT_CTSTR timeline_skin_url, s32 profile_skin_id, MT_CTSTR profile_skin_url, s32 content_total, s8 timeline_privacy, s8 profile_privacy, s8 captalk_privacy, s8 find_srearch, s32 friends_total, s32 tags_total, s32 friend_tags_total, s32 ignores_total) {
-    DDON_STUB("nCaplink::cUserProfile::cUserProfile")
-    /* stub */
+nCaplink::cUserProfile::cUserProfile(MT_CTSTR unique_id, MT_CTSTR nickname, MT_CTSTR icon, MT_CTSTR icon_s, MT_CTSTR comment, s32 timeline_skin_id, MT_CTSTR timeline_skin_url, s32 profile_skin_id, MT_CTSTR profile_skin_url, s32 content_total, s8 timeline_privacy, s8 profile_privacy, s8 captalk_privacy, s8 find_srearch, s32 friends_total, s32 tags_total, s32 friend_tags_total, s32 ignores_total) : nCaplink::cUserBaseInfo(unique_id, nickname, icon, icon_s) {
+    MtMemory::set(mComment, 0, sizeof(mComment));
+    if (strlen(comment) < sizeof(mComment)) {
+        MtMemory::copy(mComment, comment, strlen(comment));
+    }
+    mTimelineSkinId = timeline_skin_id;
+    MtMemory::set(mTimelineSkinUrl, 0, sizeof(mTimelineSkinUrl));
+    if (strlen(timeline_skin_url) < sizeof(mTimelineSkinUrl)) {
+        MtMemory::copy(mTimelineSkinUrl, timeline_skin_url, strlen(timeline_skin_url));
+    }
+    mProfileSkinId = profile_skin_id;
+    MtMemory::set(mProfileSkinUrl, 0, sizeof(mProfileSkinUrl));
+    if (strlen(profile_skin_url) < sizeof(mProfileSkinUrl)) {
+        MtMemory::copy(mProfileSkinUrl, profile_skin_url, strlen(profile_skin_url));
+    }
+    mContentTotal = content_total;
+    mTimelinePrivacy = timeline_privacy;
+    mProfilePrivacy = profile_privacy;
+    mCaptalkPrivacy = captalk_privacy;
+    mFindSearch = find_srearch;
+    mFriendsTotal = friends_total;
+    mTagsTotal = tags_total;
+    mFriendTagsTotal = friend_tags_total;
+    mIgnoresTotal = ignores_total;
 }
 
-inline nCaplink::cUserProfile::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::cUserProfile::MyDTI nCaplink::cUserProfile::DTI("cUserProfile", &::nCaplink::cUserBaseInfo::DTI, 1704ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* nCaplink::cUserProfile::MyDTI::newInstance() const {
-    DDON_STUB("nCaplink::cUserProfile::MyDTI::newInstance")
-    return nullptr;
+MtObject* nCaplink::cUserProfile::MyDTI::newInstance() const {
+    return new (16u) nCaplink::cUserProfile;
 }
 
 const MtDTI& nCaplink::cWebsocketServerInfo::getDTI() const {
@@ -5155,11 +5127,116 @@ void* nCaplink::cWebsocketServerInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nCaplink::cWebsocketServerInfo::DTI)->memAlloc(sz, align, ::nCaplink::cWebsocketServerInfo::DTI.mID);
 }
 
+MtObject* nCaplink::cWebsocketServerInfo::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::cWebsocketServerInfo;
+}
+
+inline nCaplink::cUserBaseInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nCaplink::cUserBaseInfo::MyDTI nCaplink::cUserBaseInfo::DTI("cUserBaseInfo", &::MtObject::DTI, 640ul, 0u, 0u);
+
+inline nCaplink::cUserProfile::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nCaplink::cUserProfile::MyDTI nCaplink::cUserProfile::DTI("cUserProfile", &::nCaplink::cUserBaseInfo::DTI, 1704ul, 0u, 0u);
+
+inline nCaplink::cFriendInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nCaplink::cFriendInfo::MyDTI nCaplink::cFriendInfo::DTI("cFriendInfo", &::nCaplink::cUserBaseInfo::DTI, 1968ul, 0u, 0u);
+
+inline nCaplink::cFriendEntryInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nCaplink::cFriendEntryInfo::MyDTI nCaplink::cFriendEntryInfo::DTI("cFriendEntryInfo", &::MtObject::DTI, 944ul, 0u, 0u);
+
+inline nCaplink::cIgnoreUserInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nCaplink::cIgnoreUserInfo::MyDTI nCaplink::cIgnoreUserInfo::DTI("cIgnoreUserInfo", &::nCaplink::cUserBaseInfo::DTI, 1176ul, 0u, 0u);
+
+inline nCaplink::cUserContentInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nCaplink::cUserContentInfo::MyDTI nCaplink::cUserContentInfo::DTI("cUserContentInfo", &::MtObject::DTI, 1072ul, 0u, 0u);
+
+inline nCaplink::cContentTagInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nCaplink::cContentTagInfo::MyDTI nCaplink::cContentTagInfo::DTI("cContentTagInfo", &::MtObject::DTI, 584ul, 0u, 0u);
+
+inline nCaplink::cTagInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nCaplink::cTagInfo::MyDTI nCaplink::cTagInfo::DTI("cTagInfo", &::MtObject::DTI, 96ul, 0u, 0u);
+
+inline nCaplink::cTagVisibleInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nCaplink::cTagVisibleInfo::MyDTI nCaplink::cTagVisibleInfo::DTI("cTagVisibleInfo", &::MtObject::DTI, 96ul, 0u, 0u);
+
+inline nCaplink::cContentInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nCaplink::cContentInfo::MyDTI nCaplink::cContentInfo::DTI("cContentInfo", &::MtObject::DTI, 1928ul, 0u, 0u);
+
+inline nCaplink::cContentInviteAvailableUserInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nCaplink::cContentInviteAvailableUserInfo::MyDTI nCaplink::cContentInviteAvailableUserInfo::DTI("cContentInviteAvailableUserInfo", &::MtObject::DTI, 384ul, 0u, 0u);
+
+inline nCaplink::cContentInviteUserInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nCaplink::cContentInviteUserInfo::MyDTI nCaplink::cContentInviteUserInfo::DTI("cContentInviteUserInfo", &::MtObject::DTI, 952ul, 0u, 0u);
+
+inline nCaplink::cAchievementExtendedInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nCaplink::cAchievementExtendedInfo::MyDTI nCaplink::cAchievementExtendedInfo::DTI("cAchievementExtendedInfo", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline nCaplink::cAchievementListInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nCaplink::cAchievementListInfo::MyDTI nCaplink::cAchievementListInfo::DTI("cAchievementListInfo", &::MtObject::DTI, 1096ul, 0u, 0u);
+
+inline nCaplink::cAchievementRewardInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nCaplink::cAchievementRewardInfo::MyDTI nCaplink::cAchievementRewardInfo::DTI("cAchievementRewardInfo", &::MtObject::DTI, 80ul, 0u, 0u);
+
+inline nCaplink::cAchievementRelationInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nCaplink::cAchievementRelationInfo::MyDTI nCaplink::cAchievementRelationInfo::DTI("cAchievementRelationInfo", &::MtObject::DTI, 2192ul, 0u, 0u);
+
+inline nCaplink::cFreeTagInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nCaplink::cFreeTagInfo::MyDTI nCaplink::cFreeTagInfo::DTI("cFreeTagInfo", &::MtObject::DTI, 72ul, 0u, 0u);
+
+inline nCaplink::cFreeTagAliveInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nCaplink::cFreeTagAliveInfo::MyDTI nCaplink::cFreeTagAliveInfo::DTI("cFreeTagAliveInfo", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline nCaplink::cChatUserInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nCaplink::cChatUserInfo::MyDTI nCaplink::cChatUserInfo::DTI("cChatUserInfo", &::MtObject::DTI, 6112ul, 0u, 0u);
+
+inline nCaplink::cChatGroupInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nCaplink::cChatGroupInfo::MyDTI nCaplink::cChatGroupInfo::DTI("cChatGroupInfo", &::MtObject::DTI, 1672ul, 0u, 0u);
+
+inline nCaplink::cTimelinePostInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nCaplink::cTimelinePostInfo::MyDTI nCaplink::cTimelinePostInfo::DTI("cTimelinePostInfo", &::MtObject::DTI, 144ul, 0u, 0u);
+
+inline nCaplink::cTimelinePostLikeInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nCaplink::cTimelinePostLikeInfo::MyDTI nCaplink::cTimelinePostLikeInfo::DTI("cTimelinePostLikeInfo", &::MtObject::DTI, 48ul, 0u, 0u);
+
+inline nCaplink::cTimelinePostCommentInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nCaplink::cTimelinePostCommentInfo::MyDTI nCaplink::cTimelinePostCommentInfo::DTI("cTimelinePostCommentInfo", &::MtObject::DTI, 64ul, 0u, 0u);
+
+inline nCaplink::cResourceInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nCaplink::cResourceInfo::MyDTI nCaplink::cResourceInfo::DTI("cResourceInfo", &::MtObject::DTI, 360ul, 0u, 0u);
+
+inline nCaplink::cNotifyAppInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nCaplink::cNotifyAppInfo::MyDTI nCaplink::cNotifyAppInfo::DTI("cNotifyAppInfo", &::MtObject::DTI, 1480ul, 0u, 0u);
+
 inline nCaplink::cWebsocketServerInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nCaplink::cWebsocketServerInfo::MyDTI nCaplink::cWebsocketServerInfo::DTI("cWebsocketServerInfo", &::MtObject::DTI, 304ul, 0u, 0u);
 
-MtObject* nCaplink::cWebsocketServerInfo::MyDTI::newInstance() const {
-    return new (16u) ::nCaplink::cWebsocketServerInfo;
+inline void* nCaplink::cUserProfile::operator new(size_t sz, u32 align) {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::nCaplink::cUserProfile::DTI)->memAlloc(sz, align, ::nCaplink::cUserProfile::DTI.getID());
 }
 

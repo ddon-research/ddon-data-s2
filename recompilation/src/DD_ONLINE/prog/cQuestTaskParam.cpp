@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "cQuestTaskParam.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -10,7 +11,10 @@
 #include "../../MT/MtPropertyList.h"
 #include "../../MT/MtTime.h"
 #include "Protocol/PacketData/Quest.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nQuest.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/sNetwork.h"
 #include "sNetworkExt.h"
 #ifndef DDON_STUB
@@ -22,23 +26,21 @@ const MtDTI& cQuestTaskParam::getDTI() const {
 }
 
 nQuest::QUEST_TYPE cQuestTaskParam::getQuestType() const {
-    // Approximate from the ELF
     return static_cast<nQuest::QUEST_TYPE>(mQuestType);
 }
 
-__attribute__((weak)) cQuestTaskParam& cQuestTaskParam::setQuestType(nQuest::QUEST_TYPE questType) {
-    DDON_STUB("cQuestTaskParam::setQuestType")
-    __builtin_unreachable();
+cQuestTaskParam& cQuestTaskParam::setQuestType(nQuest::QUEST_TYPE questType) {
+    mQuestType = static_cast<u8>(questType);
+    mEnableCancel = static_cast<unsigned char>(questType) != 0;
+    return *this;
 }
 
-__attribute__((weak)) cQuestTaskParam& cQuestTaskParam::setDistributionParams(const CQuestList& param) {
-    DDON_STUB("cQuestTaskParam::setDistributionParams")
-    __builtin_unreachable();
+cQuestTaskParam& cQuestTaskParam::setDistributionParams(const CQuestList& param) {
+    return setDistributionParams(param.m_unBaseLevel, param.m_usContentJoinItemRank, param.m_unOrderNpcId, 0, MtTime(param.m_ullEndDistributionDate), param.m_QuestOrderConditionParamList, param.m_unBaseExp, param.m_unBaseGold, param.m_unBaseRim, param.m_FixedRewardItemList, param.m_FixedRewardSelectItemList);
 }
 
-__attribute__((weak)) cQuestTaskParam& cQuestTaskParam::setDistributionParams(const CQuestOrderList& param) {
-    DDON_STUB("cQuestTaskParam::setDistributionParams")
-    __builtin_unreachable();
+cQuestTaskParam& cQuestTaskParam::setDistributionParams(const CQuestOrderList& param) {
+    return setDistributionParams(param.m_unBaseLevel, param.m_usContentJoinItemRank, param.m_unOrderNpcId, param.m_unAreaId, MtTime(param.m_ullEndDistributionDate), param.m_QuestOrderConditionParamList, param.m_unBaseExp, param.m_unBaseGold, param.m_unBaseRim, param.m_FixedRewardItemList, param.m_FixedRewardSelectItemList);
 }
 
 __attribute__((weak)) cQuestTaskParam& cQuestTaskParam::setDistributionParams(u32 baseLevel, u32 itemRankAvg, u32 orderNpcId, u32 areaId, const MtTime& endDistributionData, const QuestOrderConditionParamVec& orderConditionList, u32 exp, u32 gold, u32 rim, const RewardItemVec& fixedRewardItemList, const RewardItemVec& selectRewardItemList) {
@@ -46,13 +48,26 @@ __attribute__((weak)) cQuestTaskParam& cQuestTaskParam::setDistributionParams(u3
     __builtin_unreachable();
 }
 
-__attribute__((weak)) cQuestTaskParam& cQuestTaskParam::setSetQuestDetail(const CSetQuestDetail& detail) {
-    DDON_STUB("cQuestTaskParam::setSetQuestDetail")
-    __builtin_unreachable();
+cQuestTaskParam& cQuestTaskParam::setSetQuestDetail(const CSetQuestDetail& detail) {
+    mAreaPoint = detail.m_unBaseAreaPoint;
+    mUndiscoveryExp = (mExp * (detail.m_usUndiscoveryExpRatio - 100)) / 100u;
+    mUndiscoveryGold = (mGold * (detail.m_usUndiscoveryGoldRatio - 100)) / 100u;
+    mUndiscoveryRim = (mRim * (detail.m_usUndiscoveryRimRatio - 100)) / 100u;
+    mRandomRewardNum = detail.m_ucRandomRewardNum;
+    mChargeRewardNum = detail.m_ucChargeRewardNum;
+    mProgressBonusNum = detail.m_ucProgressBonusNum;
+    const u32 t0 = detail.m_unClearCount;
+    const u8 t1 = detail.m_ucRepeatRewardCompleteNum;
+    const u8 t2 = detail.m_ucRepeatRewardValue;
+    mRepeatBonus.mType = detail.m_usRepeatRewardType;
+    mRepeatBonus.mParam = t2;
+    mRepeatBonus.mNum = t1 - (t0 % (t1 + 1));
+    mClearNum = static_cast<unsigned short>(t0);
+    mIsDiscovery = detail.m_bIsDiscovery;
+    return *this;
 }
 
 cQuestTaskParam& cQuestTaskParam::setLightQuestDetail(const CLightQuestDetail& detail) {
-    // Approximate from the ELF
     mAreaId = *reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(&detail) + 8);
     mAreaPoint = detail.m_unBaseAreaPoint;
     mClearNum = *reinterpret_cast<const unsigned short*>(reinterpret_cast<const char*>(&detail) + 24);
@@ -62,9 +77,9 @@ cQuestTaskParam& cQuestTaskParam::setLightQuestDetail(const CLightQuestDetail& d
     return *this;
 }
 
-__attribute__((weak)) cQuestTaskParam& cQuestTaskParam::setQuestLogDetail(const u32& clearNum) {
-    DDON_STUB("cQuestTaskParam::setQuestLogDetail")
-    __builtin_unreachable();
+cQuestTaskParam& cQuestTaskParam::setQuestLogDetail(const u32& clearNum) {
+    mClearNum = static_cast<u16>(clearNum);
+    return *this;
 }
 
 bool cQuestTaskParam::hasHint() const {
@@ -114,7 +129,6 @@ cQuestTaskParam& cQuestTaskParam::setAreaId(u32 areaId) {
 }
 
 void cQuestTaskParam::resetParam() {
-    // Approximate from the ELF
     if (mKeyItemPoint.mLength != 0) {
         u32 v0_0 = mKeyItemPoint.mLength;
         unsigned int i0_3 = 0;
@@ -192,13 +206,26 @@ void cQuestTaskParam::resetParam() {
     mTimer.mLength = 0;
 }
 
-__attribute__((weak)) void cQuestTaskParam::setKeyItemPoint(u32 idx, u32 pt) {
-    DDON_STUB("cQuestTaskParam::setKeyItemPoint")
-    /* stub */
+void cQuestTaskParam::setKeyItemPoint(u32 idx, u32 pt) {
+    bool isFind = false;
+    const u32 keyItemNum = mKeyItemPoint.length();
+    for (u32 i = 0; i < keyItemNum; i++) {
+        cQuestPoint* pPt = mKeyItemPoint[i];
+        if (pPt->mIdx == idx) {
+            isFind = true;
+            pPt->mValue = pt;
+            break;
+        }
+    }
+    if (!isFind) {
+        cQuestPoint* pKeyItemPoint = new (16) cQuestPoint(idx, pt);
+        if (pKeyItemPoint != nullptr) {
+            mKeyItemPoint.add(pKeyItemPoint);
+        }
+    }
 }
 
 u32 cQuestTaskParam::getKeyItemPoint(u32 idx) const {
-    // Approximate from the ELF
     if (mKeyItemPoint.mLength != 0) {
         u32 i = 0;
         do {
@@ -211,17 +238,25 @@ u32 cQuestTaskParam::getKeyItemPoint(u32 idx) const {
     return 0;
 }
 
-__attribute__((weak)) void cQuestTaskParam::setRandom(u32 idx, s32 value) {
-    DDON_STUB("cQuestTaskParam::setRandom")
-    /* stub */
+void cQuestTaskParam::setRandom(u32 idx, s32 value) {
+    const u32 randNum = mRandomValue.length();
+    for (u32 i = 0; i < randNum; i++) {
+        if (mRandomValue[i]->mIdx == idx) {
+            return;
+        }
+    }
+    cQuestPoint* pRndValue = new (16) cQuestPoint(idx, value);
+    if (pRndValue != nullptr) {
+        mRandomValue.add(pRndValue);
+    }
 }
 
 bool cQuestTaskParam::hasRandom(u32 idx) const {
-    // Approximate from the ELF
     if (mRandomValue.mLength != 0) {
         u32 i = 0;
         do {
-            if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mRandomValue.mpArray[i]) + 8)) == idx) {
+            cQuestPoint* pRndValue = static_cast<cQuestPoint*>(mRandomValue.mpArray[i]);
+            if (pRndValue->mIdx == idx) {
                 return true;
             }
             i += 1u;
@@ -231,7 +266,6 @@ bool cQuestTaskParam::hasRandom(u32 idx) const {
 }
 
 s32 cQuestTaskParam::getRandom(u32 idx) const {
-    // Approximate from the ELF
     if (mRandomValue.mLength != 0) {
         u32 i = 0;
         do {
@@ -257,7 +291,8 @@ void cQuestTaskParam::resetRandom(u32 idx) {
         unsigned int v7_3;
         for (;;) {
             MtObject* v3_5 = v0_1[static_cast<int>(i0_2)];
-            if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v3_5) + 8)) == idx) {
+            cQuestPoint* pRndValue = static_cast<cQuestPoint*>(v3_5);
+            if (pRndValue->mIdx == idx) {
                 i3_3 = 0;
                 for (;;) {
                     if (v3_5 == v0_1[i3_3]) {
@@ -312,13 +347,21 @@ void cQuestTaskParam::resetRandom(u32 idx) {
     }
 }
 
-__attribute__((weak)) void cQuestTaskParam::setTimer(u32 idx, s32 sec) {
-    DDON_STUB("cQuestTaskParam::setTimer")
-    /* stub */
+void cQuestTaskParam::setTimer(u32 idx, s32 sec) {
+    const u32 timerNum = mTimer.length();
+    for (u32 i = 0; i < timerNum; i++) {
+        cQuestPoint* pTimer = mTimer[i];
+        if (pTimer->mIdx == idx) {
+            return;
+        }
+    }
+    cQuestPoint* pTimer = new (16) cQuestPoint(idx, sec);
+    if (pTimer != nullptr) {
+        mTimer.add(pTimer);
+    }
 }
 
 s32 cQuestTaskParam::getTimer(u32 idx) const {
-    // Approximate from the ELF
     if (mTimer.mLength != 0) {
         u32 i = 0;
         do {
@@ -332,7 +375,6 @@ s32 cQuestTaskParam::getTimer(u32 idx) const {
 }
 
 void cQuestTaskParam::endTimer(u32 idx) {
-    // Approximate from the ELF
     const u32 timerNum = mTimer.mLength;
     if (timerNum != 0) {
         MtObject* * v0_1 = mTimer.getBuffer();
@@ -362,7 +404,8 @@ void cQuestTaskParam::resetTimer(u32 idx) {
         unsigned int v7_3;
         for (;;) {
             MtObject* v3_5 = v0_1[static_cast<int>(i0_2)];
-            if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v3_5) + 8)) == idx) {
+            cQuestPoint* pTimer = static_cast<cQuestPoint*>(v3_5);
+            if (pTimer->mIdx == idx) {
                 i3_3 = 0;
                 for (;;) {
                     if (v3_5 == v0_1[i3_3]) {
@@ -449,13 +492,17 @@ nQuest::RET_DISABLE_ORDER_CONDITION_TYPE cQuestTaskParam::getEnableOrderList() c
     return nQuest::getEnableOrderList(mOrderConditions);
 }
 
-__attribute__((weak)) bool cQuestTaskParam::loadOrderConditionQuest() {
-    DDON_STUB("cQuestTaskParam::loadOrderConditionQuest")
-    return {};
+bool cQuestTaskParam::loadOrderConditionQuest() {
+    bool isLoadNow = false;
+    const u32 orderNum = getOrderConditionNum();
+    for (u32 i = 0; i < orderNum; i++) {
+        nQuest::cOrderCondition* pCondition = mOrderConditions[i];
+        isLoadNow |= !pCondition->loadConditionInfo();
+    }
+    return !isLoadNow;
 }
 
 void cQuestTaskParam::resetOrderCondition() {
-    // Approximate from the ELF
     if (mOrderConditions.mLength != 0) {
         u32 v0_0 = mOrderConditions.mLength;
         unsigned int i0_3 = 0;
@@ -483,13 +530,12 @@ void cQuestTaskParam::resetOrderCondition() {
     mOrderConditions.mLength = 0;
 }
 
-__attribute__((weak)) void cQuestTaskParam::addOrderCondition(u32 Type, s32 Param1, s32 Param2) {
+void cQuestTaskParam::addOrderCondition(u32 Type, s32 Param1, s32 Param2) {
     nQuest::cOrderCondition* pCondition = new (16u) nQuest::cOrderCondition(Type, Param1, Param2);
     mOrderConditions.add(pCondition);
 }
 
 void cQuestTaskParam::updateOrderConditionMsg() {
-    // Approximate from the ELF
     u32 i = 0;
     if (mOrderConditions.mLength != 0) {
         do {
@@ -501,19 +547,18 @@ void cQuestTaskParam::updateOrderConditionMsg() {
     }
 }
 
-__attribute__((weak)) cQuestTaskParam& cQuestTaskParam::onTaskState(cQuestTaskParam::TASK_STATE taskState) {
-    DDON_STUB("cQuestTaskParam::onTaskState")
-    __builtin_unreachable();
+cQuestTaskParam& cQuestTaskParam::onTaskState(cQuestTaskParam::TASK_STATE taskState) {
+    mTaskStatus |= 1 << taskState;
+    return *this;
 }
 
-__attribute__((weak)) cQuestTaskParam& cQuestTaskParam::offTaskState(cQuestTaskParam::TASK_STATE taskState) {
-    DDON_STUB("cQuestTaskParam::offTaskState")
-    __builtin_unreachable();
+cQuestTaskParam& cQuestTaskParam::offTaskState(cQuestTaskParam::TASK_STATE taskState) {
+    mTaskStatus &= ~(1 << taskState);
+    return *this;
 }
 
 bool cQuestTaskParam::checkTaskState(u32 questState) const {
-    // Approximate from the ELF
-    return ((static_cast<unsigned long>(mTaskStatus) >> static_cast<unsigned long>(questState & 31u)) & 1ul) != 0;
+    return ((mTaskStatus >> (questState & 31u)) & 1u) != 0;
 }
 
 bool cQuestTaskParam::isEndDistribution() const {
@@ -633,12 +678,17 @@ u32 cQuestTaskParam::getProgressBonusNum() const {
     return mProgressBonusNum;
 }
 
-__attribute__((noinline)) cQuestTaskParam::~cQuestTaskParam() {
-    DDON_STUB("cQuestTaskParam::~cQuestTaskParam")
-    /* stub */
+cQuestTaskParam::cQuestTaskParam() : mTaskStatus(0), mItemRankAvg(0), mAreaPoint(0), mExp(0), mGold(0), mRim(0), mUndiscoveryExp(0), mUndiscoveryGold(0), mUndiscoveryRim(0), mUndiscoveryItemId(0), mNpcId(0), mClearNum(0), mOrderLimit(0), mGetCP(0), mBoardType(1), mQuestType(nQuest::QUEST_TYPE_MANAGER_NUM), mBaseLevel(0), mAreaId(0), mRandomRewardNum(0), mChargeRewardNum(0), mProgressBonusNum(0), mIsDiscovery(false), mHasHint(false), mEnableCancel(false), mIsTutorialGuide(false) {
 }
 
-__attribute__((weak)) void cQuestTaskParam::createProperty(MtPropertyList& s) {
+cQuestTaskParam::~cQuestTaskParam() {
+    mKeyItemPoint.deleteAll(true);
+    mRandomValue.deleteAll(true);
+    mTimer.deleteAll(true);
+    mOrderConditions.deleteAll(true);
+}
+
+void cQuestTaskParam::createProperty(MtPropertyList& s) {
 }
 
 MtUI* cQuestTaskParam::createUI(MtProperty& prop) {
@@ -649,7 +699,7 @@ inline cQuestTaskParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 
 cQuestTaskParam::MyDTI cQuestTaskParam::DTI("cQuestTaskParam", &::MtObject::DTI, 496ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cQuestTaskParam::MyDTI::newInstance() const {
+MtObject* cQuestTaskParam::MyDTI::newInstance() const {
     return new (16u) cQuestTaskParam;
 }
 
@@ -660,7 +710,7 @@ const MtDTI& cQuestTaskParam::cQuestPoint::getDTI() const {
 cQuestTaskParam::cQuestPoint::~cQuestPoint() {
 }
 
-__attribute__((weak)) void cQuestTaskParam::cQuestPoint::createProperty(MtPropertyList& s) {
+void cQuestTaskParam::cQuestPoint::createProperty(MtPropertyList& s) {
 }
 
 inline cQuestTaskParam::cQuestPoint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

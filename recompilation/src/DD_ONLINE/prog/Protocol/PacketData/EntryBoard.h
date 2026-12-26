@@ -291,11 +291,6 @@ inline void* CDataEntryMemberData::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataEntryMemberData::CDataEntryMemberData() {
-    this->m_usID = 0;
-    this->m_bIsReady = false;
-}
-
 inline void* CDataEntryRecruitData::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -316,6 +311,9 @@ inline CDataEntryRecruitJob::CDataEntryRecruitJob() {
 #include "../../../../MT/MtMemoryAllocator.h"
 
 inline CDataEntryItemParam::CDataEntryItemParam() : m_bPasswordOn(false), m_bPawnOn(false), m_nBottomEntryJobLevel(0), m_nTopEntryJobLevel(0), m_usRequiredItemRank(0), m_ucItemRankType(0), m_unItemRankCheckRoleType(0), m_usMinEntryNum(0), m_usMaxEntryNum(0) {
+}
+
+inline CDataEntryMemberData::CDataEntryMemberData() : m_usID(0), m_bIsReady(false) {
 }
 
 inline MtAllocator* CDataEntryBoardItemSearchParameter::getAllocator() {
@@ -350,8 +348,31 @@ inline MtAllocator* CDataEntryRecruitJob::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataEntryRecruitJob::DTI);
 }
 
+template <> inline int nPacket::Write<CDataEntryRecruitData>(CPacket& packet, const MtTypedArray<CDataEntryRecruitData>& mtar);
+
+template <> inline int nPacket::Write<CDataEntryRecruitJob>(CPacket& packet, const MtTypedArray<CDataEntryRecruitJob>& mtar);
+
+template <> inline int nPacket::Write<CDataEntryRecruitJob>(CPacket& packet, const CDataEntryRecruitJob& d) {
+    if (::nPacket::Write(packet, d.m_ucjob) == 0) {
+        return 0;
+    }
+    packet.Update();
+    return 1;
+}
+
 template <> inline int nPacket::Read<CDataEntryRecruitJob>(CPacket& packet, CDataEntryRecruitJob& d) {
     return ::nPacket::Read(packet, d.m_ucjob) != 0;
+}
+
+template <> inline int nPacket::Write<CDataEntryRecruitData>(CPacket& packet, const CDataEntryRecruitData& d) {
+    if (::nPacket::Write(packet, d.m_usID) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_EnableJobList) == 0) {
+        return 0;
+    }
+    packet.Update();
+    return 1;
 }
 
 template <> inline int nPacket::Read<CDataEntryRecruitData>(CPacket& packet, CDataEntryRecruitData& d) {
@@ -368,6 +389,45 @@ template <> inline int nPacket::Read<CDataEntryMemberData>(CPacket& packet, CDat
         }
     }
     return 0;
+}
+
+template <>
+inline int nPacket::Write<CDataEntryItemParam>(CPacket& packet, const CDataEntryItemParam& d) {
+    if (::nPacket::Write(packet, d.m_bPasswordOn) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_bPawnOn) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_nBottomEntryJobLevel) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_nTopEntryJobLevel) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usRequiredItemRank) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucItemRankType) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unItemRankCheckRoleType) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usMinEntryNum) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usMaxEntryNum) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_wstrComment) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_EntryRecruitList) == 0) {
+        return 0;
+    }
+    packet.Update();
+    return 1;
 }
 
 template <>
@@ -409,4 +469,70 @@ template <> inline int nPacket::Read<CDataEntryItem>(CPacket& packet, CDataEntry
         }
     }
     return 0;
+}
+
+template <>
+inline int nPacket::Write<CDataEntryBoardItemSearchParameter>(CPacket& packet, const CDataEntryBoardItemSearchParameter& d) {
+    if (::nPacket::Write(packet, d.m_SearchGroups) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_wstrFirstName) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_wstrLastName) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_bRankSetting) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unRankMin) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unRankMax) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unJob) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_bIsNoPassword) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unRequiredItemRankMin) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unRequiredItemRankMax) == 0) {
+        return 0;
+    }
+    packet.Update();
+    return 1;
+}
+
+template <> inline int nPacket::Write<CDataEntryRecruitData>(CPacket& packet, const MtTypedArray<CDataEntryRecruitData>& mtar) {
+    u32 dwSize = mtar.mLength;
+    if (dwSize > mtar.mBufsiz) {
+        return 0;
+    }
+    int nRet = ::nPacket::Write(packet, dwSize);
+    if (nRet > 0) {
+        for (u32 i = 0; i < dwSize; i++) {
+            const CDataEntryRecruitData& t = *mtar.at(i);
+            ::nPacket::Write(packet, t);
+        }
+    }
+    return nRet;
+}
+
+template <> inline int nPacket::Write<CDataEntryRecruitJob>(CPacket& packet, const MtTypedArray<CDataEntryRecruitJob>& mtar) {
+    u32 dwSize = mtar.mLength;
+    if (dwSize > mtar.mBufsiz) {
+        return 0;
+    }
+    int nRet = ::nPacket::Write(packet, dwSize);
+    if (nRet > 0) {
+        for (u32 i = 0; i < dwSize; i++) {
+            const CDataEntryRecruitJob& t = *mtar.at(i);
+            ::nPacket::Write(packet, t);
+        }
+    }
+    return nRet;
 }

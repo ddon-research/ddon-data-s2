@@ -20,7 +20,6 @@ const MtDTI& rBowActParamList::getDTI() const {
 }
 
 rBowActParamList::~rBowActParamList() {
-    // Approximate from the ELF
     if (mParamList.mLength != 0) {
         u32 v0_0 = mParamList.mLength;
         unsigned int i0_3 = 0;
@@ -53,7 +52,7 @@ void rBowActParamList::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mParamList", static_cast<MtObject*>(&mParamList), 0u, 0u);
 }
 
-__attribute__((weak)) void rBowActParamList::clear() {
+void rBowActParamList::clear() {
 }
 
 bool rBowActParamList::load(MtStream& in) {

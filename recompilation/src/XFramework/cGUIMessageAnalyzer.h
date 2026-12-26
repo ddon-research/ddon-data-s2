@@ -15,6 +15,7 @@ struct MtFloat2;
 class MtSize;
 class MtSizeF;
 class cGUIInstMessage;
+class cGUIInstText;
 class cGUIObjMessage;
 namespace nGUI { struct MTAG; }
 class rGUIFont;
@@ -35,6 +36,7 @@ using u32 = unsigned int;
 class cGUIMessageAnalyzer : public MtObject
 {
     friend class cGUIInstMessage;
+    friend class cGUIInstText;
 public:
     enum MODE
     {
@@ -274,6 +276,93 @@ inline cGUIMessageAnalyzer::cGUIMessageAnalyzer() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+#include "cGUIInstMessage.h"
+#include "cGUIObject.h"
+
+#include <ctype.h>
+#include <stdlib.h>
+inline void cGUIMessageAnalyzer::adjustLetterSpace() {
+    if (mpMTagLine != nullptr && mLineCharCount != 0) {
+        mpMTagLine->width -= mLetterSpace;
+    }
+}
+
+inline u32 cGUIMessageAnalyzer::getAutoWrap() const {
+    // unproven
+    return mMode == MODE_INSTANCE ? mpInstance->getAutoWrap() : mpObject->getAutoWrap();
+}
+
+inline rGUIFont* cGUIMessageAnalyzer::getFont(u32 index) {
+    return mMode == MODE_INSTANCE ? mpInstance->getFont(index) : mpObject->getFont(index);
+}
+
+inline MtSize cGUIMessageAnalyzer::getFontSize() {
+    return mMode == MODE_INSTANCE ? mpInstance->getFontSize() : mpObject->getFontSize();
+}
+
+inline u32 cGUIMessageAnalyzer::getFontSlot() const {
+    return mMode == MODE_INSTANCE ? mpInstance->getFontSlot() : mpObject->getFontSlot();
+}
+
+inline s32 cGUIMessageAnalyzer::getLetterSpace() const {
+    return mMode == MODE_INSTANCE ? mpInstance->getLetterSpace() : mpObject->getLetterSpace();
+}
+
+inline f32 cGUIMessageAnalyzer::getMessageHeight() const {
+    return mMsgHeight;
+}
+
+inline f32 cGUIMessageAnalyzer::getMessageWidth() const {
+    return mMsgWidth;
+}
+
+inline MtFloat2 cGUIMessageAnalyzer::getSize() const {
+    return mMode == MODE_INSTANCE ? mpInstance->getSize() : mpObject->getSize();
+}
+
+inline f32 cGUIMessageAnalyzer::getSpeed() {
+    return mMode == MODE_INSTANCE ? static_cast<cGUIInstText*>(mpInstance)->getTypingSpeed() : static_cast<cGUIObjText*>(mpObject)->getTypingSpeed();
+}
+
+inline bool cGUIMessageAnalyzer::isAutoScale() const {
+    return mMode == MODE_INSTANCE ? mpInstance->isAutoScale() : mpObject->isAutoScale();
+}
+
+inline bool cGUIMessageAnalyzer::isAutoWrap() const {
+    return getAutoWrap() != 0;
+}
+
+inline bool cGUIMessageAnalyzer::isSpecifiedPage() const {
+    return (mAttr & ATTR_SPECIFIED_PAGE) != 0;
+}
+
+inline bool cGUIMessageAnalyzer::isText() const {
+    return (mAttr & ATTR_TEXT) != 0;
+}
+
+inline void cGUIMessageAnalyzer::setListenerGender(nGUI::GENDER gender) {
+    mListenerGender = gender;
+}
+
+inline void cGUIMessageAnalyzer::setSpeakerGender(nGUI::GENDER gender) {
+    mSpeakerGender = gender;
+}
+
+inline void cGUIMessageAnalyzer::setSpecifiedPage(bool v) {
+    if (v) {
+        mAttr |= ATTR_SPECIFIED_PAGE;
+    } else {
+        mAttr &= ~ATTR_SPECIFIED_PAGE;
+    }
+}
+
+inline void cGUIMessageAnalyzer::setText(bool v) {
+    if (v) {
+        mAttr |= ATTR_TEXT;
+    } else {
+        mAttr &= ~ATTR_TEXT;
+    }
+}
 
 inline void* cGUIMessageAnalyzer::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cGUIMessageAnalyzer::DTI)->memAlloc(sz, align, ::cGUIMessageAnalyzer::DTI.::MtDTI::mID);

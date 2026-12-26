@@ -14,8 +14,12 @@ class MtDTI;
 class MtObject;
 class MtPropertyList;
 class MtVector3;
+class cPawnActInterStandOff;
 namespace nNetMsgData { struct stNetPos; }
 class uEffectExt;
+class uScrBaseModel;
+class uScrModel;
+class uSkyGrass;
 
 // Declarations
 class sWorldOffset;
@@ -30,7 +34,11 @@ using u32 = unsigned int;
 
 class sWorldOffset : public cSystem
 {
+    friend class cPawnActInterStandOff;
     friend class uEffectExt;
+    friend class uScrBaseModel;
+    friend class uScrModel;
+    friend class uSkyGrass;
 public:
     enum
     {
@@ -133,6 +141,18 @@ inline s32 sWorldOffset::getZ() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline u32 sWorldOffset::getStatus() {
+    return isWorldOffset() ? mStatus : ST_NONE;
+}
+
+inline MtVector3 sWorldOffset::getWorldAbsoluteOffset() {
+    return mWorldAbsoluteOffset;
+}
+
+inline MtVector3 sWorldOffset::getWorldOffset() {
+    return mWorldOffset;
+}
 
 inline MtAllocator* sWorldOffset::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::sWorldOffset::DTI);

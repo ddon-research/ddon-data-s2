@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <algorithm>
 #include <string.h>
 #include <ymath.h>
 #include "nZone.h"
@@ -47,6 +48,9 @@ inline void* nZone::cContentsPool::cContentsList::operator new(size_t sz, u32 al
     return ::MtMemoryAllocator::getAllocator(::nZone::cContentsPool::cContentsList::DTI)->memAlloc(sz, align, ::nZone::cContentsPool::cContentsList::DTI.getID());
 }
 
+using u32 = unsigned int;
+namespace nCollision { MtObject* copyObject(MtObject* pSrcObj, MtObject* pDestObj, bool FlgFastDtiCheck, u32 SkipPropertyAttribute); }
+
 const MtDTI& nZone::ShapeInfoAABB::getDTI() const {
     return nZone::ShapeInfoAABB::DTI;
 }
@@ -86,9 +90,14 @@ void nZone::ShapeInfoAABB::createProperty(MtPropertyList& s) {
     s << ::MtProperty(static_cast<MtObject*>(this), "mAABB", &mAABB, 0u, 0u);
 }
 
-__attribute__((weak)) bool nZone::ShapeInfoAABB::copy(const nZone::ShapeInfoBase& copyShape) {
-    DDON_STUB("nZone::ShapeInfoAABB::copy")
-    return {};
+bool nZone::ShapeInfoAABB::copy(const nZone::ShapeInfoBase& copyShape) {
+    mDecay = copyShape.mDecay;
+    const nZone::ShapeInfoAABB& aabb = static_cast<const nZone::ShapeInfoAABB&>(copyShape);
+    mAABB = aabb.mAABB;
+    mDecayY = aabb.mDecayY;
+    mDecayZ = aabb.mDecayZ;
+    mIsEnableExtendedDecay = aabb.mIsEnableExtendedDecay;
+    return true;
 }
 
 void nZone::ShapeInfoAABB::applyWorldOffset(const MtVector3& offset) {
@@ -160,13 +169,11 @@ bool nZone::ShapeInfoAABB::isIntersectAABB(const MtAABB& aabb) const {
     }
 }
 
-__attribute__((weak)) bool nZone::ShapeInfoAABB::getClosest(const MtVector3& pos, MtContact& contact) const {
-    DDON_STUB("nZone::ShapeInfoAABB::getClosest")
-    return {};
+bool nZone::ShapeInfoAABB::getClosest(const MtVector3& pos, MtContact& contact) const {
+    return ::MtCollision::closest(mAABB, pos, &contact);
 }
 
 void nZone::ShapeInfoAABB::loadBinary(MtDataReader& r) {
-    // Approximate from the ELF
     f32 t0 = r.readF32();
     mDecay = t0;
     u32 t1 = r.mSeekPt;
@@ -259,7 +266,6 @@ void nZone::ShapeInfoAABB::loadBinary(MtDataReader& r) {
 }
 
 void nZone::ShapeInfoAABB::saveBinary(MtDataWriter& w) {
-    // Approximate from the ELF
     w.writeF32(mDecay);
     bool t0 = mIsNativeData;
     if (w.mSeekPt >= w.mBufsiz) {
@@ -302,27 +308,37 @@ bool nZone::ShapeInfoAABB::isGetBoundingSphere() const {
     return true;
 }
 
-__attribute__((weak)) MtSphere nZone::ShapeInfoAABB::getBoundingSphere() const {
-    DDON_STUB("nZone::ShapeInfoAABB::getBoundingSphere")
-    __builtin_unreachable();
+MtSphere nZone::ShapeInfoAABB::getBoundingSphere() const {
+    MtSphere sphere;
+    sphere.pos = (mAABB.minpos + mAABB.maxpos) * 0.5f;
+    sphere.r = (mAABB.maxpos - sphere.pos).length();
+    return sphere;
 }
 
 MtVector3 nZone::ShapeInfoAABB::getCenterPos() const {
-    MtVector3 result;
-    const f32 t0 = mAABB.minpos.y;
-    const f32 t1 = mAABB.maxpos.y;
-    const f32 t2 = mAABB.minpos.z;
-    const f32 t3 = mAABB.maxpos.z;
-    result.x = 0.5f * (mAABB.minpos.x + mAABB.maxpos.x);
-    result.y = 0.5f * (t0 + t1);
-    result.z = 0.5f * (t2 + t3);
-    result.pad_ = 0.0f;
-    return result;
+    return ::MtVector3(0.5f * (mAABB.minpos.x + mAABB.maxpos.x), 0.5f * (mAABB.minpos.y + mAABB.maxpos.y), 0.5f * (mAABB.minpos.z + mAABB.maxpos.z));
 }
 
-__attribute__((weak)) void nZone::ShapeInfoAABB::setCenterPos(const MtVector3& pos) {
-    DDON_STUB("nZone::ShapeInfoAABB::setCenterPos")
-    /* stub */
+void nZone::ShapeInfoAABB::setCenterPos(const MtVector3& pos) {
+    MtVector3 frame56(getCenterPos());
+    const f32 t0 = pos.x;
+    const f32 t1 = pos.y;
+    f32 t2 = frame56.x;
+    f32 t3 = frame56.y;
+    const f32 t4 = pos.z;
+    f32 t5 = frame56.z;
+    f32 t6 = mAABB.minpos.x;
+    mAABB.minpos.x = t6 + (t0 - t2);
+    f32 t7 = mAABB.minpos.y;
+    mAABB.minpos.y = t7 + (t1 - t3);
+    f32 t8 = mAABB.minpos.z;
+    mAABB.minpos.z = t8 + (t4 - t5);
+    f32 t9 = mAABB.maxpos.x;
+    mAABB.maxpos.x = t9 + (t0 - t2);
+    f32 t10 = mAABB.maxpos.y;
+    mAABB.maxpos.y = t10 + (t1 - t3);
+    f32 t11 = mAABB.maxpos.z;
+    mAABB.maxpos.z = t11 + (t4 - t5);
 }
 
 void nZone::ShapeInfoAABB::movePosition(const MtVector3& AddPos) {
@@ -334,19 +350,53 @@ void nZone::ShapeInfoAABB::movePosition(const MtVector3& AddPos) {
     mAABB.maxpos.z = AddPos.z + mAABB.maxpos.z;
 }
 
-__attribute__((weak)) void nZone::ShapeInfoAABB::movePosition(nZone::ShapeInfoBase& OutputShape, const MtVector3& AddPos) const {
-    DDON_STUB("nZone::ShapeInfoAABB::movePosition")
-    /* stub */
+void nZone::ShapeInfoAABB::movePosition(nZone::ShapeInfoBase& OutputShape, const MtVector3& AddPos) const {
+    const f32 t0 = AddPos.x;
+    const f32 t1 = AddPos.y;
+    const f32 t2 = mAABB.minpos.y;
+    const f32 t3 = AddPos.z;
+    const f32 t4 = mAABB.minpos.z;
+    const f32 t5 = mAABB.maxpos.x;
+    const f32 t6 = mAABB.maxpos.y;
+    const f32 t7 = mAABB.maxpos.z;
+    nZone::ShapeInfoAABB& MyOutputClass = static_cast<nZone::ShapeInfoAABB&>(OutputShape);
+    MyOutputClass.mAABB.minpos.x = t0 + mAABB.minpos.x;
+    MyOutputClass.mAABB.minpos.y = t1 + t2;
+    MyOutputClass.mAABB.minpos.z = t3 + t4;
+    MyOutputClass.mAABB.minpos.pad_ = 0.0f;
+    MyOutputClass.mAABB.maxpos.x = t0 + t5;
+    MyOutputClass.mAABB.maxpos.y = t1 + t6;
+    MyOutputClass.mAABB.maxpos.z = t3 + t7;
+    MyOutputClass.mAABB.maxpos.pad_ = 0.0f;
 }
 
-__attribute__((weak)) void nZone::ShapeInfoAABB::mulMatrix(const MtMatrix& MulMatrix) {
-    DDON_STUB("nZone::ShapeInfoAABB::mulMatrix")
-    /* stub */
+void nZone::ShapeInfoAABB::mulMatrix(const MtMatrix& MulMatrix) {
+    const f32 t0 = mAABB.maxpos.x, t9 = mAABB.maxpos.y, t10 = mAABB.maxpos.z;
+    const f32 t1 = (t0 + mAABB.minpos.x) * 0.5f;
+    const f32 t2 = (t9 + mAABB.minpos.y) * 0.5f;
+    const f32 t3 = (t10 + mAABB.minpos.z) * 0.5f;
+    const MtVector4 t4 = MulMatrix.m[0], t11 = MulMatrix.m[1], t12 = MulMatrix.m[2], t13 = MulMatrix.m[3];
+    const f32 t5 = t1 * t4.x + t2 * t11.x + t3 * t12.x + t13.x;
+    const f32 t6 = t1 * t4.y + t2 * t11.y + t3 * t12.y + t13.y;
+    const f32 t7 = t1 * t4.z + t2 * t11.z + t3 * t12.z + t13.z;
+    const f32 t8 = t0 - t1, t14 = t9 - t2, t15 = t10 - t3;
+    mAABB.minpos.x = t5 - t8;
+    mAABB.minpos.y = t6 - t14;
+    mAABB.minpos.z = t7 - t15;
+    mAABB.minpos.pad_ = 0.0f;
+    mAABB.maxpos.x = t8 + t5;
+    mAABB.maxpos.y = t14 + t6;
+    mAABB.maxpos.z = t15 + t7;
+    mAABB.maxpos.pad_ = 0.0f;
 }
 
-__attribute__((weak)) void nZone::ShapeInfoAABB::mulMatrix(nZone::ShapeInfoBase& OutputShape, const MtMatrix& MulMatrix) const {
-    DDON_STUB("nZone::ShapeInfoAABB::mulMatrix")
-    /* stub */
+void nZone::ShapeInfoAABB::mulMatrix(nZone::ShapeInfoBase& OutputShape, const MtMatrix& MulMatrix) const {
+    const MtVector3 CenterPos = mAABB.getCenter();
+    const MtVector3 CenterPosTransform = CenterPos.transform(MulMatrix);
+    const MtVector3 Extent = mAABB.maxpos - CenterPos;
+    nZone::ShapeInfoAABB& MyOutputClass = static_cast<nZone::ShapeInfoAABB&>(OutputShape);
+    MyOutputClass.mAABB.maxpos = CenterPosTransform - Extent;
+    MyOutputClass.mAABB.minpos = CenterPosTransform + Extent;
 }
 
 __attribute__((weak)) f32 nZone::ShapeInfoAABB::calcWeight(const MtVector3& pos) const {
@@ -375,14 +425,7 @@ void nZone::ShapeInfoAABB::setVertex000(const MtVector3& v) {
 }
 
 MtVector3 nZone::ShapeInfoAABB::getVertex001() const {
-    MtVector3 result;
-    const f32 t0 = mAABB.minpos.y;
-    const f32 t1 = mAABB.maxpos.z;
-    result.x = mAABB.minpos.x;
-    result.y = t0;
-    result.z = t1;
-    result.pad_ = 0.0f;
-    return result;
+    return ::MtVector3(mAABB.minpos.x, mAABB.minpos.y, mAABB.maxpos.z);
 }
 
 void nZone::ShapeInfoAABB::setVertex001(const MtVector3& v) {
@@ -404,14 +447,7 @@ void nZone::ShapeInfoAABB::setVertex001(const MtVector3& v) {
 }
 
 MtVector3 nZone::ShapeInfoAABB::getVertex010() const {
-    MtVector3 result;
-    const f32 t0 = mAABB.maxpos.y;
-    const f32 t1 = mAABB.minpos.z;
-    result.x = mAABB.minpos.x;
-    result.y = t0;
-    result.z = t1;
-    result.pad_ = 0.0f;
-    return result;
+    return ::MtVector3(mAABB.minpos.x, mAABB.maxpos.y, mAABB.minpos.z);
 }
 
 void nZone::ShapeInfoAABB::setVertex010(const MtVector3& v) {
@@ -433,14 +469,7 @@ void nZone::ShapeInfoAABB::setVertex010(const MtVector3& v) {
 }
 
 MtVector3 nZone::ShapeInfoAABB::getVertex011() const {
-    MtVector3 result;
-    const f32 t0 = mAABB.maxpos.y;
-    const f32 t1 = mAABB.maxpos.z;
-    result.x = mAABB.minpos.x;
-    result.y = t0;
-    result.z = t1;
-    result.pad_ = 0.0f;
-    return result;
+    return ::MtVector3(mAABB.minpos.x, mAABB.maxpos.y, mAABB.maxpos.z);
 }
 
 void nZone::ShapeInfoAABB::setVertex011(const MtVector3& v) {
@@ -462,14 +491,7 @@ void nZone::ShapeInfoAABB::setVertex011(const MtVector3& v) {
 }
 
 MtVector3 nZone::ShapeInfoAABB::getVertex100() const {
-    MtVector3 result;
-    const f32 t0 = mAABB.minpos.y;
-    const f32 t1 = mAABB.minpos.z;
-    result.x = mAABB.maxpos.x;
-    result.y = t0;
-    result.z = t1;
-    result.pad_ = 0.0f;
-    return result;
+    return ::MtVector3(mAABB.maxpos.x, mAABB.minpos.y, mAABB.minpos.z);
 }
 
 void nZone::ShapeInfoAABB::setVertex100(const MtVector3& v) {
@@ -491,14 +513,7 @@ void nZone::ShapeInfoAABB::setVertex100(const MtVector3& v) {
 }
 
 MtVector3 nZone::ShapeInfoAABB::getVertex101() const {
-    MtVector3 result;
-    const f32 t0 = mAABB.minpos.y;
-    const f32 t1 = mAABB.maxpos.z;
-    result.x = mAABB.maxpos.x;
-    result.y = t0;
-    result.z = t1;
-    result.pad_ = 0.0f;
-    return result;
+    return ::MtVector3(mAABB.maxpos.x, mAABB.minpos.y, mAABB.maxpos.z);
 }
 
 void nZone::ShapeInfoAABB::setVertex101(const MtVector3& v) {
@@ -520,14 +535,7 @@ void nZone::ShapeInfoAABB::setVertex101(const MtVector3& v) {
 }
 
 MtVector3 nZone::ShapeInfoAABB::getVertex110() const {
-    MtVector3 result;
-    const f32 t0 = mAABB.minpos.z;
-    const f32 t1 = mAABB.maxpos.y;
-    result.x = mAABB.maxpos.x;
-    result.y = t1;
-    result.z = t0;
-    result.pad_ = 0.0f;
-    return result;
+    return ::MtVector3(mAABB.maxpos.x, mAABB.maxpos.y, mAABB.minpos.z);
 }
 
 void nZone::ShapeInfoAABB::setVertex110(const MtVector3& v) {
@@ -568,11 +576,7 @@ void nZone::ShapeInfoAABB::setVertex111(const MtVector3& v) {
     }
 }
 
-inline nZone::ShapeInfoAABB::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nZone::ShapeInfoAABB::MyDTI nZone::ShapeInfoAABB::DTI("nZone::ShapeInfoAABB", &::nZone::ShapeInfoBase::DTI, 64ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* nZone::ShapeInfoAABB::MyDTI::newInstance() const {
+MtObject* nZone::ShapeInfoAABB::MyDTI::newInstance() const {
     return new (16u) ::nZone::ShapeInfoAABB;
 }
 
@@ -588,16 +592,33 @@ void* nZone::ShapeInfoArea::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-__attribute__((noinline)) nZone::ShapeInfoArea::ShapeInfoArea() {
+nZone::ShapeInfoArea::ShapeInfoArea() {
+    mDecay = 1.0f;
+    mIsNativeData = false;
     mHeight = 100.0f;
     mBottom = 0.0f;
-    mConcaveStatus = 0;
+    mVertex[0].x = 50.0f;
+    mVertex[0].y = 0.0f;
+    mVertex[0].z = 50.0f;
+    mVertex[0].pad_ = 0.0f;
+    mVertex[1].x = 50.0f;
+    mVertex[1].y = 0.0f;
+    mVertex[1].z = -50.0f;
+    mVertex[1].pad_ = 0.0f;
+    mVertex[2].x = -50.0f;
+    mVertex[2].y = 0.0f;
+    mVertex[2].z = -50.0f;
+    mVertex[2].pad_ = 0.0f;
+    mVertex[3].x = -50.0f;
+    mVertex[3].y = 0.0f;
+    mVertex[3].z = 50.0f;
+    mVertex[3].pad_ = 0.0f;
+    mConcaveCrossPos.x = ::MtVector3::Zero.x;
+    mConcaveCrossPos.y = ::MtVector3::Zero.y;
+    mConcaveCrossPos.z = ::MtVector3::Zero.z;
+    mConcaveCrossPos.pad_ = 0.0f;
     mFlgConvex = true;
-    mVertex[0] = MtVector3(50.0f, 0.0f, 50.0f);
-    mVertex[1] = MtVector3(50.0f, 0.0f, -50.0f);
-    mVertex[2] = MtVector3(-50.0f, 0.0f, -50.0f);
-    mVertex[3] = MtVector3(-50.0f, 0.0f, 50.0f);
-    mConcaveCrossPos = MtVector3::Zero;
+    mConcaveStatus = 0;
 }
 
 void nZone::ShapeInfoArea::createProperty(MtPropertyList& s) {
@@ -610,9 +631,18 @@ void nZone::ShapeInfoArea::createProperty(MtPropertyList& s) {
     s << ::MtProperty(static_cast<MtObject*>(this), "mConcaveStatus", &mConcaveStatus, 1u, 0u);
 }
 
-__attribute__((weak)) bool nZone::ShapeInfoArea::copy(const nZone::ShapeInfoBase& copyShape) {
-    DDON_STUB("nZone::ShapeInfoArea::copy")
-    return {};
+bool nZone::ShapeInfoArea::copy(const nZone::ShapeInfoBase& copyShape) {
+    const nZone::ShapeInfoArea& area = static_cast<const nZone::ShapeInfoArea&>(copyShape);
+    mDecay = area.mDecay;
+    for (u32 i = 0; i < 4; i++) {
+        mVertex[i] = area.mVertex[i];
+    }
+    mConcaveCrossPos = area.mConcaveCrossPos;
+    mBottom = area.mBottom;
+    mHeight = area.mHeight;
+    mFlgConvex = area.mFlgConvex;
+    mConcaveStatus = area.mConcaveStatus;
+    return true;
 }
 
 void nZone::ShapeInfoArea::applyWorldOffset(const MtVector3& offset) {
@@ -638,9 +668,12 @@ nZone::ShapeInfoBase::SHAPE_TYPE nZone::ShapeInfoArea::getShapeType() const {
     return SHAPE_TYPE_AREA;
 }
 
-__attribute__((weak)) bool nZone::ShapeInfoArea::isHit(const MtVector3& pos) const {
-    DDON_STUB("nZone::ShapeInfoArea::isHit")
-    return {};
+bool nZone::ShapeInfoArea::isHit(const MtVector3& pos) const {
+    if (!isInnerY(pos)) {
+        return false;
+    }
+    const bool ret = isInnerXZ_Private(pos);
+    return ret;
 }
 
 __attribute__((weak)) bool nZone::ShapeInfoArea::isHitLineSegment(const MtLineSegment& ls) const {
@@ -648,14 +681,44 @@ __attribute__((weak)) bool nZone::ShapeInfoArea::isHitLineSegment(const MtLineSe
     return {};
 }
 
-__attribute__((weak)) bool nZone::ShapeInfoArea::isHitConvex(const MtGeomConvex& convex) const {
-    DDON_STUB("nZone::ShapeInfoArea::isHitConvex")
-    return {};
+bool nZone::ShapeInfoArea::isHitConvex(const MtGeomConvex& convex) const {
+    MtCollisionGjk gjk(MtCollisionGjk::DEFAULT_EPSILON, 64, 0.001f, 0.001f);
+    if (mFlgConvex) {
+        return gjk.closest(*this, convex, nullptr, nullptr);
+    }
+    const MtTriangle BottomTriangle0 = getBottomTriangle_Private(0);
+    cTrianglePillar pillar0(BottomTriangle0, mHeight);
+    if (gjk.closest(pillar0, convex, nullptr, nullptr)) {
+        return true;
+    }
+    const MtTriangle BottomTriangle1 = getBottomTriangle_Private(1);
+    cTrianglePillar pillar1(BottomTriangle1, mHeight);
+    return gjk.closest(pillar1, convex, nullptr, nullptr);
 }
 
-__attribute__((weak)) bool nZone::ShapeInfoArea::isIntersectAABB(const MtAABB& aabb) const {
-    DDON_STUB("nZone::ShapeInfoArea::isIntersectAABB")
-    return {};
+bool nZone::ShapeInfoArea::isIntersectAABB(const MtAABB& aabb) const {
+    MtAABB areaAABB(getAABB());
+    if (areaAABB.minpos.x > aabb.maxpos.x) {
+        return false;
+    } else {
+        if (aabb.minpos.x > areaAABB.maxpos.x) {
+            return false;
+        } else {
+            if (areaAABB.minpos.z > aabb.maxpos.z) {
+                return false;
+            } else {
+                if (aabb.minpos.z > areaAABB.maxpos.z) {
+                    return false;
+                } else {
+                    if (areaAABB.minpos.y > aabb.maxpos.y) {
+                        return false;
+                    } else {
+                        return !(aabb.minpos.y > areaAABB.maxpos.y);
+                    }
+                }
+            }
+        }
+    }
 }
 
 __attribute__((weak)) bool nZone::ShapeInfoArea::getClosest(const MtVector3& pos, MtContact& contact) const {
@@ -664,7 +727,6 @@ __attribute__((weak)) bool nZone::ShapeInfoArea::getClosest(const MtVector3& pos
 }
 
 void nZone::ShapeInfoArea::loadBinary(MtDataReader& r) {
-    // Approximate from the ELF
     f32 t0 = r.readF32();
     mDecay = t0;
     u32 t1 = r.mSeekPt;
@@ -877,7 +939,6 @@ void nZone::ShapeInfoArea::loadBinary(MtDataReader& r) {
 }
 
 void nZone::ShapeInfoArea::saveBinary(MtDataWriter& w) {
-    // Approximate from the ELF
     f32 t0 = mHeight;
     if (t0 >= 0.0f) {
         w.writeF32(mDecay);
@@ -959,7 +1020,7 @@ bool nZone::ShapeInfoArea::isGetAABB() const {
     return true;
 }
 
-__attribute__((weak)) MtAABB nZone::ShapeInfoArea::getAABB() const {
+MtAABB nZone::ShapeInfoArea::getAABB() const {
     MtAABB aabb = MtAABB::Empty;
     for (u32 i = 0; i < VERTEX_NUM; ++i) {
         aabb.inflate(mVertex[i]);
@@ -972,19 +1033,26 @@ bool nZone::ShapeInfoArea::isGetBoundingSphere() const {
     return true;
 }
 
-__attribute__((weak)) MtSphere nZone::ShapeInfoArea::getBoundingSphere() const {
-    DDON_STUB("nZone::ShapeInfoArea::getBoundingSphere")
-    __builtin_unreachable();
+MtSphere nZone::ShapeInfoArea::getBoundingSphere() const {
+    const MtVector3 center = getCenterPos();
+    f32 DistanceMaxSq = 0.0f;
+    for (u32 i = 0; i < 4; i++) {
+        const MtVector3 DiffVector = mVertex[i] - center;
+        const f32 DistanceNowSq = DiffVector.lengthSq();
+        if (DistanceNowSq > DistanceMaxSq) {
+            DistanceMaxSq = DistanceNowSq;
+        }
+    }
+    return MtSphere(center, sqrtf(DistanceMaxSq));
 }
 
-__attribute__((weak)) MtVector3 nZone::ShapeInfoArea::getCenterPos() const {
-    DDON_STUB("nZone::ShapeInfoArea::getCenterPos")
-    __builtin_unreachable();
+MtVector3 nZone::ShapeInfoArea::getCenterPos() const {
+    return ::MtVector3(0.0f + (0.25f * (mVertex[3].x + (mVertex[2].x + (mVertex[1].x + (::MtVector3::Zero.x + mVertex[0].x))))), (0.25f * (mVertex[3].y + (mVertex[2].y + (mVertex[1].y + (::MtVector3::Zero.y + mVertex[0].y))))) + (mHeight * 0.5f), 0.0f + (0.25f * (mVertex[3].z + (mVertex[2].z + (mVertex[1].z + (::MtVector3::Zero.z + mVertex[0].z))))));
 }
 
-__attribute__((weak)) void nZone::ShapeInfoArea::setCenterPos(const MtVector3& pos) {
-    DDON_STUB("nZone::ShapeInfoArea::setCenterPos")
-    /* stub */
+void nZone::ShapeInfoArea::setCenterPos(const MtVector3& pos) {
+    const MtVector3 AddPos = pos - getCenterPos();
+    movePosition(AddPos);
 }
 
 void nZone::ShapeInfoArea::movePosition(const MtVector3& AddPos) {
@@ -1006,50 +1074,88 @@ void nZone::ShapeInfoArea::movePosition(const MtVector3& AddPos) {
     mBottom = AddPos.y + mBottom;
 }
 
-__attribute__((weak)) void nZone::ShapeInfoArea::movePosition(nZone::ShapeInfoBase& OutputShape, const MtVector3& AddPos) const {
-    DDON_STUB("nZone::ShapeInfoArea::movePosition")
-    /* stub */
+void nZone::ShapeInfoArea::movePosition(nZone::ShapeInfoBase& OutputShape, const MtVector3& AddPos) const {
+    nZone::ShapeInfoArea& MyOutputClass = static_cast<nZone::ShapeInfoArea&>(OutputShape);
+    for (u32 i = 0; i < 4; i++) {
+        MyOutputClass.mVertex[i] = mVertex[i] + AddPos;
+    }
+    MyOutputClass.mConcaveCrossPos = mConcaveCrossPos + AddPos;
+    MyOutputClass.mBottom = mBottom + AddPos.y;
 }
 
-__attribute__((weak)) void nZone::ShapeInfoArea::rotation(const MtMatrix& RotateMatrix) {
-    DDON_STUB("nZone::ShapeInfoArea::rotation")
-    /* stub */
+void nZone::ShapeInfoArea::rotation(const MtMatrix& RotateMatrix) {
+    const MtVector3 CenterDown = calcCenterNoRepairY();
+    for (u32 i = 0; i < VERTEX_NUM; ++i) {
+        const MtVector3 CenterToPos = mVertex[i] - CenterDown;
+        const MtVector3 CenterToPosT = CenterToPos.transformNormal(RotateMatrix);
+        mVertex[i] = CenterDown + CenterToPosT;
+    }
+    updateConcaveCrossPos();
 }
 
-__attribute__((weak)) void nZone::ShapeInfoArea::rotation(nZone::ShapeInfoBase& OutputShape, const MtMatrix& RotateMatrix) const {
-    DDON_STUB("nZone::ShapeInfoArea::rotation")
-    /* stub */
+void nZone::ShapeInfoArea::rotation(nZone::ShapeInfoBase& OutputShape, const MtMatrix& RotateMatrix) const {
+    nZone::ShapeInfoArea& MyOutputClass = static_cast<nZone::ShapeInfoArea&>(OutputShape);
+    const MtVector3 CenterDown = calcCenterNoRepairY();
+    for (u32 i = 0; i < VERTEX_NUM; ++i) {
+        const MtVector3 CenterToPos = mVertex[i] - CenterDown;
+        const MtVector3 CenterToPosT = CenterToPos.transformNormal(RotateMatrix);
+        MyOutputClass.mVertex[i] = CenterDown + CenterToPosT;
+        MyOutputClass.mVertex[i].y = mBottom;
+    }
+    MyOutputClass.updateConcaveCrossPos();
 }
 
-__attribute__((weak)) void nZone::ShapeInfoArea::rotationAngle(const MtVector3& RotateRadian) {
-    DDON_STUB("nZone::ShapeInfoArea::rotationAngle")
-    /* stub */
+void nZone::ShapeInfoArea::rotationAngle(const MtVector3& RotateRadian) {
+    MtMatrix m;
+    m.setRotateY(RotateRadian.y);
+    rotation(m);
 }
 
-__attribute__((weak)) void nZone::ShapeInfoArea::rotationAngle(nZone::ShapeInfoBase& OutputShape, const MtVector3& RotateRadian) const {
-    DDON_STUB("nZone::ShapeInfoArea::rotationAngle")
-    /* stub */
+void nZone::ShapeInfoArea::rotationAngle(nZone::ShapeInfoBase& OutputShape, const MtVector3& RotateRadian) const {
+    MtMatrix m;
+    m.setRotateY(RotateRadian.y);
+    rotation(OutputShape, m);
 }
 
-__attribute__((weak)) void nZone::ShapeInfoArea::mulMatrix(const MtMatrix& MulMatrix) {
-    DDON_STUB("nZone::ShapeInfoArea::mulMatrix")
-    /* stub */
+void nZone::ShapeInfoArea::mulMatrix(const MtMatrix& MulMatrix) {
+    const MtVector3 CenterDown = calcCenterNoRepairY();
+    const MtVector3 CenterUp = CenterDown + MtVector3(0.0f, mHeight, 0.0f);
+    const MtVector3 CenterUpT = MtCollisionUtil::calcVec3MtxTransformPos(CenterUp, MulMatrix);
+    const MtVector3 CenterDownT = MtCollisionUtil::calcVec3MtxTransformPos(CenterDown, MulMatrix);
+    mHeight = CenterUpT.y - CenterDownT.y;
+    mBottom = CenterDownT.y;
+    for (u32 i = 0; i < VERTEX_NUM; ++i) {
+        mVertex[i] = mVertex[i].transform(MulMatrix);
+        mVertex[i].y = CenterDownT.y;
+    }
+    updateConcaveCrossPos();
 }
 
-__attribute__((weak)) void nZone::ShapeInfoArea::mulMatrix(nZone::ShapeInfoBase& OutputShape, const MtMatrix& MulMatrix) const {
-    DDON_STUB("nZone::ShapeInfoArea::mulMatrix")
-    /* stub */
+void nZone::ShapeInfoArea::mulMatrix(nZone::ShapeInfoBase& OutputShape, const MtMatrix& MulMatrix) const {
+    ShapeInfoArea& MyOutputClass = static_cast<ShapeInfoArea&>(OutputShape);
+    const MtVector3 CenterDown = calcCenterNoRepairY();
+    const MtVector3 CenterUp = CenterDown + MtVector3(0.0f, mHeight, 0.0f);
+    const MtVector3 CenterUpT = MtCollisionUtil::calcVec3MtxTransformPos(CenterUp, MulMatrix);
+    const MtVector3 CenterDownT = MtCollisionUtil::calcVec3MtxTransformPos(CenterDown, MulMatrix);
+    MyOutputClass.mHeight = CenterUpT.y - CenterDownT.y;
+    MyOutputClass.mBottom = CenterDownT.y;
+    for (u32 i = 0; i < VERTEX_NUM; ++i) {
+        MyOutputClass.mVertex[i] = mVertex[i].transform(MulMatrix);
+        MyOutputClass.mVertex[i].y = CenterDownT.y;
+    }
+    MyOutputClass.updateConcaveCrossPos();
 }
 
-__attribute__((weak)) void nZone::ShapeInfoArea::mulMatrixByRotTransXYZ(const MtVector3& RotateRadianXYZ, const MtVector3& Translate) {
+void nZone::ShapeInfoArea::mulMatrixByRotTransXYZ(const MtVector3& RotateRadianXYZ, const MtVector3& Translate) {
     MtMatrix mat;
     mat.setRotTransXYZ(MtVector3(0.0f, RotateRadianXYZ.y, 0.0f), Translate);
     mulMatrix(mat);
 }
 
-__attribute__((weak)) void nZone::ShapeInfoArea::mulMatrixByRotTransXYZ(nZone::ShapeInfoBase& OutputShape, const MtVector3& RotateRadianXYZ, const MtVector3& Translate) const {
-    DDON_STUB("nZone::ShapeInfoArea::mulMatrixByRotTransXYZ")
-    /* stub */
+void nZone::ShapeInfoArea::mulMatrixByRotTransXYZ(nZone::ShapeInfoBase& OutputShape, const MtVector3& RotateRadianXYZ, const MtVector3& Translate) const {
+    MtMatrix mat;
+    mat.setRotTransXYZ(MtVector3(0.0f, RotateRadianXYZ.y, 0.0f), Translate);
+    mulMatrix(OutputShape, mat);
 }
 
 __attribute__((weak)) f32 nZone::ShapeInfoArea::calcWeight(const MtVector3& pos) const {
@@ -1082,14 +1188,13 @@ void nZone::ShapeInfoArea::setBottom(f32 bottom) {
 
 static auto ddon_emit_0x01b87780 __attribute__((used)) = &nZone::ShapeInfoArea::getHeight;
 
-__attribute__((weak)) void nZone::ShapeInfoArea::setHeight(f32 height) {
+void nZone::ShapeInfoArea::setHeight(f32 height) {
     mHeight = height > 0.0625f ? height : 0.0625f;
     repairHeightAndBottom();
 }
 
-__attribute__((weak)) MtVector3 nZone::ShapeInfoArea::calcCenter() const {
-    DDON_STUB("nZone::ShapeInfoArea::calcCenter")
-    __builtin_unreachable();
+MtVector3 nZone::ShapeInfoArea::calcCenter() const {
+    return ::MtVector3(0.0f + (0.25f * (mVertex[3].x + (mVertex[2].x + (mVertex[1].x + (::MtVector3::Zero.x + mVertex[0].x))))), (0.25f * (mVertex[3].y + (mVertex[2].y + (mVertex[1].y + (::MtVector3::Zero.y + mVertex[0].y))))) + (mHeight * 0.5f), 0.0f + (0.25f * (mVertex[3].z + (mVertex[2].z + (mVertex[1].z + (::MtVector3::Zero.z + mVertex[0].z))))));
 }
 
 __attribute__((weak)) MtVector3 nZone::ShapeInfoArea::getSupport(const MtVector3& v) const {
@@ -1101,12 +1206,25 @@ u32 nZone::ShapeInfoArea::getVertexNumForProperty() const {
     return 4;
 }
 
-__attribute__((weak)) void nZone::ShapeInfoArea::setDummyU32(u32) {
+void nZone::ShapeInfoArea::setDummyU32(u32) {
 }
 
-__attribute__((weak)) MtVector3 nZone::ShapeInfoArea::closestSub(const MtVector3& pos, const MtVector3& p0, const MtVector3& p0_, const MtVector3& p1, const MtVector3& p1_, f32& len) const {
-    DDON_STUB("nZone::ShapeInfoArea::closestSub")
-    __builtin_unreachable();
+MtVector3 nZone::ShapeInfoArea::closestSub(const MtVector3& pos, const MtVector3& p0, const MtVector3& p0_, const MtVector3& p1, const MtVector3& p1_, f32& len) const {
+    MtTriangle tri0(p0, p0_, p1_);
+    MtTriangle tri1(p0, p1_, p1);
+    MtContact contact0;
+    MtContact contact1;
+    MtCollision::closest(tri0, pos, &contact0);
+    MtCollision::closest(tri1, pos, &contact1);
+    MtVector3 ret;
+    if (contact0.distance > contact1.distance) {
+        len = contact1.distance;
+        ret = contact1.pos;
+    } else {
+        len = contact0.distance;
+        ret = contact0.pos;
+    }
+    return ret;
 }
 
 __attribute__((weak)) bool nZone::ShapeInfoArea::distanceSqSub(const MtRay& ray, const MtVector3& p0, const MtVector3& p0_, const MtVector3& p1, const MtVector3& p1_, MtVector3& pos) const {
@@ -1114,7 +1232,7 @@ __attribute__((weak)) bool nZone::ShapeInfoArea::distanceSqSub(const MtRay& ray,
     return {};
 }
 
-__attribute__((weak)) bool nZone::ShapeInfoArea::isConvex_Private() const {
+bool nZone::ShapeInfoArea::isConvex_Private() const {
     const MtTriangle BottomTriangle[4] = {
         MtTriangle(mVertex[1], mVertex[3], mVertex[2]),
         MtTriangle(mVertex[0], mVertex[2], mVertex[3]),
@@ -1130,7 +1248,7 @@ __attribute__((weak)) bool nZone::ShapeInfoArea::isConvex_Private() const {
     return true;
 }
 
-__attribute__((weak)) void nZone::ShapeInfoArea::updateConcaveParam() {
+void nZone::ShapeInfoArea::updateConcaveParam() {
     mFlgConvex = isConvex_Private();
     mConcaveStatus = CONCAVE_DEFAULT;
     if (mFlgConvex) {
@@ -1198,11 +1316,7 @@ __attribute__((weak)) MtTriangle nZone::ShapeInfoArea::getBottomTriangle_Private
     __builtin_unreachable();
 }
 
-inline nZone::ShapeInfoArea::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nZone::ShapeInfoArea::MyDTI nZone::ShapeInfoArea::DTI("nZone::ShapeInfoArea", &::nZone::ShapeInfoBase::DTI, 112ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* nZone::ShapeInfoArea::MyDTI::newInstance() const {
+MtObject* nZone::ShapeInfoArea::MyDTI::newInstance() const {
     return new (16u) ::nZone::ShapeInfoArea;
 }
 
@@ -1213,7 +1327,7 @@ const MtDTI& nZone::ShapeInfoBase::getDTI() const {
 nZone::ShapeInfoBase::~ShapeInfoBase() {
 }
 
-__attribute__((weak)) void nZone::ShapeInfoBase::createProperty(MtPropertyList& s) {
+void nZone::ShapeInfoBase::createProperty(MtPropertyList& s) {
     s << ::MtProperty(static_cast<MtObject*>(this), "mIsNativeData", &mIsNativeData, 1u, 0u);
     s << ::MtProperty(static_cast<MtObject*>(this), ::MtProperty::TYPE_VECTOR3, "CenterPos", reinterpret_cast<MT_MFUNC>(&::nZone::ShapeInfoBase::getCenterPos), reinterpret_cast<MT_MFUNC>(&::nZone::ShapeInfoBase::setCenterPos), 130u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
     s << ::MtProperty(static_cast<MtObject*>(this), "mDecay", &mDecay, 0u, 0u);
@@ -1249,7 +1363,6 @@ bool nZone::ShapeInfoBase::getClosest(const MtVector3& pos, MtContact& contact) 
 }
 
 void nZone::ShapeInfoBase::loadBinary(MtDataReader& r) {
-    // Approximate from the ELF
     f32 t0 = r.readF32();
     mDecay = t0;
     u32 t1 = r.mSeekPt;
@@ -1273,7 +1386,6 @@ void nZone::ShapeInfoBase::loadBinary(MtDataReader& r) {
 }
 
 void nZone::ShapeInfoBase::saveBinary(MtDataWriter& w) {
-    // Approximate from the ELF
     w.writeF32(mDecay);
     bool t0 = mIsNativeData;
     if (w.mSeekPt >= w.mBufsiz) {
@@ -1295,28 +1407,24 @@ bool nZone::ShapeInfoBase::isGetBoundingSphere() const {
     return false;
 }
 
-__attribute__((weak)) MtSphere nZone::ShapeInfoBase::getBoundingSphere() const {
-    DDON_STUB("nZone::ShapeInfoBase::getBoundingSphere")
-    __builtin_unreachable();
+MtSphere nZone::ShapeInfoBase::getBoundingSphere() const {
+    return MtSphere(MtVector3(0.0f, 50.0f, 0.0f), 50.0f);
 }
 
 MtVector3 nZone::ShapeInfoBase::getCenterPos() const {
-    MtVector3 result;
-    result.x = 0.0f;
-    result.y = 50.0f;
-    result.z = 0.0f;
-    result.pad_ = 0.0f;
-    return result;
+    return ::MtVector3(0.0f, 50.0f, 0.0f);
 }
 
-__attribute__((weak)) void nZone::ShapeInfoBase::rotationAngle(const MtVector3& RotateRadian) {
-    DDON_STUB("nZone::ShapeInfoBase::rotationAngle")
-    /* stub */
+void nZone::ShapeInfoBase::rotationAngle(const MtVector3& RotateRadian) {
+    MtMatrix m;
+    m.setRotateXYZ(RotateRadian);
+    rotation(m);
 }
 
-__attribute__((weak)) void nZone::ShapeInfoBase::rotationAngle(nZone::ShapeInfoBase& OutputShape, const MtVector3& RotateRadian) const {
-    DDON_STUB("nZone::ShapeInfoBase::rotationAngle")
-    /* stub */
+void nZone::ShapeInfoBase::rotationAngle(nZone::ShapeInfoBase& OutputShape, const MtVector3& RotateRadian) const {
+    MtMatrix m;
+    m.setRotateXYZ(RotateRadian);
+    rotation(OutputShape, m);
 }
 
 void nZone::ShapeInfoBase::mulMatrixByRotTransXYZ(const MtVector3& RotateRadianXYZ, const MtVector3& Translate) {
@@ -1377,13 +1485,9 @@ f32 nZone::ShapeInfoBase::calcWeight(const MtVector3& pos) const {
     return 0.0f;
 }
 
-inline nZone::ShapeInfoBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nZone::ShapeInfoBase::MyDTI nZone::ShapeInfoBase::DTI("nZone::ShapeInfoBase", &::MtObject::DTI, 16ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* nZone::ShapeInfoBase::MyDTI::newInstance() const {
-    DDON_STUB("nZone::ShapeInfoBase::MyDTI::newInstance")
-    return nullptr;
+MtObject* nZone::ShapeInfoBase::MyDTI::newInstance() const {
+    // workaround
+    return new (MtMemoryAllocator::getAllocator(nZone::ShapeInfoBase::DTI)->memAlloc(sizeof(nZone::ShapeInfoBase), 16u, nZone::ShapeInfoBase::DTI.getID())) nZone::ShapeInfoBase;
 }
 
 nZone::ShapeInfoAABB::~ShapeInfoAABB() {
@@ -1409,14 +1513,27 @@ nZone::ShapeInfoCapsule::ShapeInfoCapsule() {
 nZone::ShapeInfoCapsule::~ShapeInfoCapsule() {
 }
 
-__attribute__((weak)) void nZone::ShapeInfoCapsule::createProperty(MtPropertyList& s) {
-    DDON_STUB("nZone::ShapeInfoCapsule::createProperty")
-    /* stub */
+void nZone::ShapeInfoCapsule::createProperty(MtPropertyList& s) {
+    this->::nZone::ShapeInfoBase::createProperty(s);
+    s << ::MtProperty(static_cast<MtObject*>(this), "Position0", &mCapsule.p0, 2u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "Position1", &mCapsule.p1, 2u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "Radius", &mCapsule.r, 2u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "mCapsule", &mCapsule, 0u, 0u);
 }
 
-__attribute__((weak)) bool nZone::ShapeInfoCapsule::copy(const nZone::ShapeInfoBase& copyShape) {
-    DDON_STUB("nZone::ShapeInfoCapsule::copy")
-    return {};
+bool nZone::ShapeInfoCapsule::copy(const nZone::ShapeInfoBase& copyShape) {
+    mDecay = copyShape.mDecay;
+    const nZone::ShapeInfoCapsule& capsule = static_cast<const nZone::ShapeInfoCapsule&>(copyShape);
+    mCapsule.p0.x = capsule.mCapsule.p0.x;
+    mCapsule.p0.y = capsule.mCapsule.p0.y;
+    mCapsule.p0.z = capsule.mCapsule.p0.z;
+    mCapsule.p0.pad_ = 0.0f;
+    mCapsule.p1.x = capsule.mCapsule.p1.x;
+    mCapsule.p1.y = capsule.mCapsule.p1.y;
+    mCapsule.p1.z = capsule.mCapsule.p1.z;
+    mCapsule.p1.pad_ = 0.0f;
+    mCapsule.r = capsule.mCapsule.r;
+    return true;
 }
 
 void nZone::ShapeInfoCapsule::applyWorldOffset(const MtVector3& offset) {
@@ -1448,13 +1565,11 @@ bool nZone::ShapeInfoCapsule::isIntersectAABB(const MtAABB& aabb) const {
     return ::MtCollision::intersect(mCapsule, aabb);
 }
 
-__attribute__((weak)) bool nZone::ShapeInfoCapsule::getClosest(const MtVector3& pos, MtContact& contact) const {
-    DDON_STUB("nZone::ShapeInfoCapsule::getClosest")
-    return {};
+bool nZone::ShapeInfoCapsule::getClosest(const MtVector3& pos, MtContact& contact) const {
+    return ::MtCollision::closest(mCapsule, pos, &contact);
 }
 
 void nZone::ShapeInfoCapsule::loadBinary(MtDataReader& r) {
-    // Approximate from the ELF
     f32 t0 = r.readF32();
     mDecay = t0;
     u32 t1 = r.mSeekPt;
@@ -1481,7 +1596,6 @@ void nZone::ShapeInfoCapsule::loadBinary(MtDataReader& r) {
 }
 
 void nZone::ShapeInfoCapsule::saveBinary(MtDataWriter& w) {
-    // Approximate from the ELF
     w.writeF32(mDecay);
     bool t0 = mIsNativeData;
     if (w.mSeekPt >= w.mBufsiz) {
@@ -1496,18 +1610,20 @@ bool nZone::ShapeInfoCapsule::isGetAABB() const {
     return true;
 }
 
-__attribute__((weak)) MtAABB nZone::ShapeInfoCapsule::getAABB() const {
-    DDON_STUB("nZone::ShapeInfoCapsule::getAABB")
-    __builtin_unreachable();
+MtAABB nZone::ShapeInfoCapsule::getAABB() const {
+    MtAABB aabb;
+    mCapsule.getBoundingAABB(aabb);
+    return aabb;
 }
 
 bool nZone::ShapeInfoCapsule::isGetBoundingSphere() const {
     return true;
 }
 
-__attribute__((weak)) MtSphere nZone::ShapeInfoCapsule::getBoundingSphere() const {
-    DDON_STUB("nZone::ShapeInfoCapsule::getBoundingSphere")
-    __builtin_unreachable();
+MtSphere nZone::ShapeInfoCapsule::getBoundingSphere() const {
+    MtSphere sphere;
+    mCapsule.getBoundingSphere(sphere);
+    return sphere;
 }
 
 __attribute__((weak)) MtVector3 nZone::ShapeInfoCapsule::getCenterPos() const {
@@ -1529,43 +1645,136 @@ void nZone::ShapeInfoCapsule::movePosition(const MtVector3& AddPos) {
     mCapsule.p1.z = AddPos.z + mCapsule.p1.z;
 }
 
-__attribute__((weak)) void nZone::ShapeInfoCapsule::movePosition(nZone::ShapeInfoBase& OutputShape, const MtVector3& AddPos) const {
-    DDON_STUB("nZone::ShapeInfoCapsule::movePosition")
-    /* stub */
+void nZone::ShapeInfoCapsule::movePosition(nZone::ShapeInfoBase& OutputShape, const MtVector3& AddPos) const {
+    const f32 t0 = AddPos.x;
+    const f32 t1 = AddPos.y;
+    const f32 t2 = mCapsule.p0.y;
+    const f32 t3 = AddPos.z;
+    const f32 t4 = mCapsule.p0.z;
+    const f32 t5 = mCapsule.p1.x;
+    const f32 t6 = mCapsule.p1.y;
+    const f32 t7 = mCapsule.p1.z;
+    const f32 t8 = mCapsule.r;
+    nZone::ShapeInfoCapsule& MyOutputClass = static_cast<nZone::ShapeInfoCapsule&>(OutputShape);
+    MyOutputClass.mCapsule.p0.x = t0 + mCapsule.p0.x;
+    MyOutputClass.mCapsule.p0.y = t1 + t2;
+    MyOutputClass.mCapsule.p0.z = t3 + t4;
+    MyOutputClass.mCapsule.p0.pad_ = 0.0f;
+    MyOutputClass.mCapsule.p1.x = t0 + t5;
+    MyOutputClass.mCapsule.p1.y = t1 + t6;
+    MyOutputClass.mCapsule.p1.z = t3 + t7;
+    MyOutputClass.mCapsule.p1.pad_ = 0.0f;
+    MyOutputClass.mCapsule.r = t8;
 }
 
-__attribute__((weak)) void nZone::ShapeInfoCapsule::rotation(const MtMatrix& RotateMatrix) {
-    DDON_STUB("nZone::ShapeInfoCapsule::rotation")
-    /* stub */
+void nZone::ShapeInfoCapsule::rotation(const MtMatrix& RotateMatrix) {
+    const MtVector3 center(getCenterPos());
+    f32 t0 = mCapsule.p0.x;
+    f32 t1 = mCapsule.p0.y;
+    const f32 t2 = center.x;
+    const f32 t3 = center.y;
+    f32 t4 = mCapsule.p0.z;
+    const f32 t5 = center.z;
+    const f32 t6 = RotateMatrix.m[0].x;
+    const f32 t7 = RotateMatrix.m[1].x;
+    const f32 t8 = RotateMatrix.m[2].x;
+    const f32 t9 = RotateMatrix.m[0].y;
+    const f32 t10 = RotateMatrix.m[1].y;
+    const f32 t11 = RotateMatrix.m[2].y;
+    const f32 t12 = RotateMatrix.m[0].z;
+    const f32 t13 = RotateMatrix.m[1].z;
+    const f32 t14 = RotateMatrix.m[2].z;
+    mCapsule.p0.x = t2 + (((t6 * (t0 - t2)) + (t7 * (t1 - t3))) + (t8 * (t4 - t5)));
+    mCapsule.p0.y = t3 + (((t9 * (t0 - t2)) + (t10 * (t1 - t3))) + (t11 * (t4 - t5)));
+    mCapsule.p0.z = t5 + (((t12 * (t0 - t2)) + (t13 * (t1 - t3))) + (t14 * (t4 - t5)));
+    mCapsule.p0.pad_ = 0.0f;
+    mCapsule.p1.x = t2 - (((t6 * (t0 - t2)) + (t7 * (t1 - t3))) + (t8 * (t4 - t5)));
+    mCapsule.p1.y = t3 - (((t9 * (t0 - t2)) + (t10 * (t1 - t3))) + (t11 * (t4 - t5)));
+    mCapsule.p1.z = t5 - (((t12 * (t0 - t2)) + (t13 * (t1 - t3))) + (t14 * (t4 - t5)));
+    mCapsule.p1.pad_ = 0.0f;
 }
 
-__attribute__((weak)) void nZone::ShapeInfoCapsule::rotation(nZone::ShapeInfoBase& OutputShape, const MtMatrix& RotateMatrix) const {
-    DDON_STUB("nZone::ShapeInfoCapsule::rotation")
-    /* stub */
+void nZone::ShapeInfoCapsule::rotation(nZone::ShapeInfoBase& OutputShape, const MtMatrix& RotateMatrix) const {
+    const MtVector3 center(getCenterPos());
+    const f32 t0 = mCapsule.p0.x;
+    const f32 t1 = mCapsule.p0.y;
+    const f32 t2 = center.x;
+    const f32 t3 = center.y;
+    const f32 t4 = mCapsule.p0.z;
+    const f32 t5 = center.z;
+    const f32 t6 = RotateMatrix.m[0].x;
+    const f32 t7 = RotateMatrix.m[1].x;
+    const f32 t8 = RotateMatrix.m[2].x;
+    const f32 t9 = RotateMatrix.m[0].y;
+    const f32 t10 = RotateMatrix.m[1].y;
+    const f32 t11 = RotateMatrix.m[2].y;
+    const f32 t12 = RotateMatrix.m[0].z;
+    const f32 t13 = RotateMatrix.m[1].z;
+    const f32 t14 = RotateMatrix.m[2].z;
+    nZone::ShapeInfoCapsule& MyOutputClass = static_cast<nZone::ShapeInfoCapsule&>(OutputShape);
+    MyOutputClass.mCapsule.p0.x = t2 + (((t6 * (t0 - t2)) + (t7 * (t1 - t3))) + (t8 * (t4 - t5)));
+    MyOutputClass.mCapsule.p0.y = t3 + (((t9 * (t0 - t2)) + (t10 * (t1 - t3))) + (t11 * (t4 - t5)));
+    MyOutputClass.mCapsule.p0.z = t5 + (((t12 * (t0 - t2)) + (t13 * (t1 - t3))) + (t14 * (t4 - t5)));
+    MyOutputClass.mCapsule.p0.pad_ = 0.0f;
+    MyOutputClass.mCapsule.p1.x = t2 - (((t6 * (t0 - t2)) + (t7 * (t1 - t3))) + (t8 * (t4 - t5)));
+    MyOutputClass.mCapsule.p1.y = t3 - (((t9 * (t0 - t2)) + (t10 * (t1 - t3))) + (t11 * (t4 - t5)));
+    MyOutputClass.mCapsule.p1.z = t5 - (((t12 * (t0 - t2)) + (t13 * (t1 - t3))) + (t14 * (t4 - t5)));
+    MyOutputClass.mCapsule.p1.pad_ = 0.0f;
+    const f32 t15 = mCapsule.r;
+    MyOutputClass.mCapsule.r = t15;
 }
 
-__attribute__((weak)) void nZone::ShapeInfoCapsule::mulMatrix(const MtMatrix& MulMatrix) {
-    DDON_STUB("nZone::ShapeInfoCapsule::mulMatrix")
-    /* stub */
+void nZone::ShapeInfoCapsule::mulMatrix(const MtMatrix& MulMatrix) {
+    MtCapsule frame88(mCapsule.transform(MulMatrix));
+    mCapsule.p0.x = frame88.p0.x;
+    mCapsule.p0.y = frame88.p0.y;
+    mCapsule.p0.z = frame88.p0.z;
+    mCapsule.p0.pad_ = 0.0f;
+    mCapsule.p1.x = frame88.p1.x;
+    mCapsule.p1.y = frame88.p1.y;
+    mCapsule.p1.z = frame88.p1.z;
+    mCapsule.p1.pad_ = 0.0f;
+    mCapsule.r = frame88.r;
 }
 
-__attribute__((weak)) void nZone::ShapeInfoCapsule::mulMatrix(nZone::ShapeInfoBase& OutputShape, const MtMatrix& MulMatrix) const {
-    DDON_STUB("nZone::ShapeInfoCapsule::mulMatrix")
-    /* stub */
+void nZone::ShapeInfoCapsule::mulMatrix(nZone::ShapeInfoBase& OutputShape, const MtMatrix& MulMatrix) const {
+    MtCapsule frame88(mCapsule.transform(MulMatrix));
+    nZone::ShapeInfoCapsule& MyOutputClass = static_cast<nZone::ShapeInfoCapsule&>(OutputShape);
+    MyOutputClass.mCapsule.p0.x = frame88.p0.x;
+    MyOutputClass.mCapsule.p0.y = frame88.p0.y;
+    MyOutputClass.mCapsule.p0.z = frame88.p0.z;
+    MyOutputClass.mCapsule.p0.pad_ = 0.0f;
+    MyOutputClass.mCapsule.p1.x = frame88.p1.x;
+    MyOutputClass.mCapsule.p1.y = frame88.p1.y;
+    MyOutputClass.mCapsule.p1.z = frame88.p1.z;
+    MyOutputClass.mCapsule.p1.pad_ = 0.0f;
+    MyOutputClass.mCapsule.r = frame88.r;
 }
 
-__attribute__((weak)) f32 nZone::ShapeInfoCapsule::calcWeight(const MtVector3& pos) const {
-    DDON_STUB("nZone::ShapeInfoCapsule::calcWeight")
-    return {};
+f32 nZone::ShapeInfoCapsule::calcWeight(const MtVector3& pos) const {
+    if (mDecay >= 1.0f) {
+        if (!isHit(pos)) {
+            return 0.0f;
+        } else {
+            return 1.0f;
+        }
+    } else {
+        const f32 lenSq = ::MtCollision::sqrDistance(reinterpret_cast<const MtLineSegment&>(mCapsule), pos, static_cast<f32*>(nullptr));
+        const f32 radius = mCapsule.r;
+        if (lenSq >= (radius * radius)) {
+            return 0.0f;
+        } else {
+            if (((radius * mDecay) * (radius * mDecay)) >= lenSq) {
+                return 1.0f;
+            } else {
+                return 1.0f - ((::__builtin_sqrtf(lenSq) - (radius * mDecay)) / (radius - (radius * mDecay)));
+            }
+        }
+    }
 }
 
-inline nZone::ShapeInfoCapsule::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nZone::ShapeInfoCapsule::MyDTI nZone::ShapeInfoCapsule::DTI("nZone::ShapeInfoCapsule", &::nZone::ShapeInfoBase::DTI, 64ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* nZone::ShapeInfoCapsule::MyDTI::newInstance() const {
-    DDON_STUB("nZone::ShapeInfoCapsule::MyDTI::newInstance")
-    return nullptr;
+MtObject* nZone::ShapeInfoCapsule::MyDTI::newInstance() const {
+    return new (16u) ::nZone::ShapeInfoCapsule;
 }
 
 const MtDTI& nZone::ShapeInfoCone::getDTI() const {
@@ -1580,10 +1789,15 @@ void* nZone::ShapeInfoCone::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-__attribute__((noinline)) nZone::ShapeInfoCone::ShapeInfoCone() {
+nZone::ShapeInfoCone::ShapeInfoCone() {
+    mDecay = 1.0f;
+    mIsNativeData = false;
+    mPos.x = ::MtVector3::Zero.x;
+    mPos.y = ::MtVector3::Zero.y;
+    mPos.z = ::MtVector3::Zero.z;
+    mPos.pad_ = 0.0f;
     mHeight = 100.0f;
     mTopRadius = 100.0f;
-    mPos = MtVector3::Zero;
     mBottomRadius = 50.0f;
 }
 
@@ -1598,9 +1812,16 @@ void nZone::ShapeInfoCone::createProperty(MtPropertyList& s) {
     s << ::MtProperty(static_cast<MtObject*>(this), "mBottomRadius", &mBottomRadius, 0u, 0u);
 }
 
-__attribute__((weak)) bool nZone::ShapeInfoCone::copy(const nZone::ShapeInfoBase& copyShape) {
-    DDON_STUB("nZone::ShapeInfoCone::copy")
-    return {};
+bool nZone::ShapeInfoCone::copy(const nZone::ShapeInfoBase& copyShape) {
+    mDecay = copyShape.mDecay;
+    mPos.x = static_cast<const nZone::ShapeInfoCone&>(copyShape).mPos.x;
+    mPos.y = static_cast<const nZone::ShapeInfoCone&>(copyShape).mPos.y;
+    mPos.z = static_cast<const nZone::ShapeInfoCone&>(copyShape).mPos.z;
+    mPos.pad_ = 0.0f;
+    mHeight = static_cast<const nZone::ShapeInfoCone&>(copyShape).mHeight;
+    mTopRadius = static_cast<const nZone::ShapeInfoCone&>(copyShape).mTopRadius;
+    mBottomRadius = static_cast<const nZone::ShapeInfoCone&>(copyShape).mBottomRadius;
+    return true;
 }
 
 void nZone::ShapeInfoCone::applyWorldOffset(const MtVector3& offset) {
@@ -1613,9 +1834,24 @@ nZone::ShapeInfoBase::SHAPE_TYPE nZone::ShapeInfoCone::getShapeType() const {
     return SHAPE_TYPE_CONE;
 }
 
-__attribute__((weak)) bool nZone::ShapeInfoCone::isHit(const MtVector3& pos) const {
-    DDON_STUB("nZone::ShapeInfoCone::isHit")
-    return {};
+bool nZone::ShapeInfoCone::isHit(const MtVector3& pos) const {
+    if (mPos.y > pos.y) {
+        return false;
+    } else {
+        if (pos.y > (mPos.y + mHeight)) {
+            return false;
+        } else {
+            if (((0.0f + ((pos.x - mPos.x) * (pos.x - mPos.x))) + ((pos.z - mPos.z) * (pos.z - mPos.z))) > ((!(mBottomRadius > mTopRadius) ? mTopRadius : mBottomRadius) * (!(mBottomRadius > mTopRadius) ? mTopRadius : mBottomRadius))) {
+                return false;
+            } else {
+                if (1.1920929e-7f >= mHeight) {
+                    return true;
+                } else {
+                    return ((mBottomRadius + ((mTopRadius - mBottomRadius) * ((pos.y - mPos.y) / mHeight))) * (mBottomRadius + ((mTopRadius - mBottomRadius) * ((pos.y - mPos.y) / mHeight)))) >= ((0.0f + ((pos.x - mPos.x) * (pos.x - mPos.x))) + ((pos.z - mPos.z) * (pos.z - mPos.z)));
+                }
+            }
+        }
+    }
 }
 
 bool nZone::ShapeInfoCone::isHitLineSegment(const MtLineSegment& ls) const {
@@ -1626,18 +1862,131 @@ bool nZone::ShapeInfoCone::isHitConvex(const MtGeomConvex& convex) const {
     return false;
 }
 
-__attribute__((weak)) bool nZone::ShapeInfoCone::isIntersectAABB(const MtAABB& aabb) const {
-    DDON_STUB("nZone::ShapeInfoCone::isIntersectAABB")
-    return {};
+bool nZone::ShapeInfoCone::isIntersectAABB(const MtAABB& aabb) const {
+    MtAABB myAABB(getAABB());
+    if (myAABB.minpos.x > aabb.maxpos.x) {
+        return false;
+    } else {
+        if (aabb.minpos.x > myAABB.maxpos.x) {
+            return false;
+        } else {
+            if (myAABB.minpos.z > aabb.maxpos.z) {
+                return false;
+            } else {
+                if (aabb.minpos.z > myAABB.maxpos.z) {
+                    return false;
+                } else {
+                    if (myAABB.minpos.y > aabb.maxpos.y) {
+                        return false;
+                    } else {
+                        return !(aabb.minpos.y > myAABB.maxpos.y);
+                    }
+                }
+            }
+        }
+    }
 }
 
-__attribute__((weak)) bool nZone::ShapeInfoCone::getClosest(const MtVector3& pos, MtContact& contact) const {
-    DDON_STUB("nZone::ShapeInfoCone::getClosest")
-    return {};
+bool nZone::ShapeInfoCone::getClosest(const MtVector3& pos, MtContact& contact) const {
+    const f32 MinY = mPos.y;
+    const f32 MaxY = mPos.y + mHeight;
+    const bool FlgOnTop = pos.y > MaxY;
+    const bool FlgUnderBottom = pos.y < MinY;
+    if (!FlgOnTop && !FlgUnderBottom) {
+        const MtVector3 DirBottom2Pos = pos - mPos;
+        const MtVector3 DirAxis2PosXZ(DirBottom2Pos.x, 0.0f, DirBottom2Pos.z);
+        const MtVector3 DirAxis2PosXZ_N = DirAxis2PosXZ.normalize();
+        const f32 DirAxis2PosXZ_Len = DirAxis2PosXZ.length();
+        const f32 RateAxis = DirBottom2Pos.y / mHeight;
+        const f32 PosFlatRadius = mBottomRadius + RateAxis * (mTopRadius - mBottomRadius);
+        const f32 Pos2SideSurfaceDistance = DirAxis2PosXZ_Len - PosFlatRadius;
+        const MtVector3 SideSurfacePos = pos - DirAxis2PosXZ_N * Pos2SideSurfaceDistance;
+        if (DirAxis2PosXZ_Len > PosFlatRadius) {
+            const MtVector3 normal = pos - SideSurfacePos;
+            const MtVector3 normalN = normal.normalize();
+            contact.initialize(SideSurfacePos, normalN, Pos2SideSurfaceDistance, 0.0f, false);
+            return false;
+        }
+        const f32 MinRadius = std::min(mBottomRadius, mTopRadius);
+        f32 DistUpDown;
+        MtVector3 UpDownSurfacePos;
+        MtVector3 NearestPos;
+        f32 Distance;
+        if (DirAxis2PosXZ_Len > MinRadius) {
+            MtLine CheckPosLine;
+            CheckPosLine.initialize2(pos, -MtVector3::AxisY);
+            MtLine CheckConeLine;
+            CheckConeLine.initialize(mPos + DirAxis2PosXZ_N * mBottomRadius, SideSurfacePos);
+            f32 t0;
+            MtCollision::sqrDistance(CheckPosLine, CheckConeLine, &t0, nullptr, 0.001f);
+            if (t0 > 0.0f) {
+                const f32 DistUp = MaxY - pos.y;
+                if (DistUp > t0) {
+                    DistUpDown = -t0;
+                    UpDownSurfacePos = CheckPosLine.from + CheckPosLine.dir * t0;
+                } else {
+                    DistUpDown = -DistUp;
+                    UpDownSurfacePos = MtVector3(pos.x, MaxY, pos.z);
+                }
+            } else {
+                const f32 DistDown = MinY - pos.y;
+                if (t0 > DistDown) {
+                    DistUpDown = t0;
+                    UpDownSurfacePos = CheckPosLine.from + CheckPosLine.dir * t0;
+                } else {
+                    DistUpDown = DistDown;
+                    UpDownSurfacePos = MtVector3(pos.x, MinY, pos.z);
+                }
+            }
+            if (DistUpDown > Pos2SideSurfaceDistance) {
+                NearestPos = UpDownSurfacePos;
+                Distance = DistUpDown;
+            } else {
+                NearestPos = SideSurfacePos;
+                Distance = Pos2SideSurfaceDistance;
+            }
+        } else if (RateAxis > 0.5f) {
+            const f32 DistUp = -(MaxY - pos.y);
+            if (DistUp > Pos2SideSurfaceDistance) {
+                NearestPos = MtVector3(pos.x, MaxY, pos.z);
+                Distance = DistUp;
+            } else {
+                NearestPos = SideSurfacePos;
+                Distance = Pos2SideSurfaceDistance;
+            }
+        } else {
+            const f32 DistDown = MinY - pos.y;
+            if (DistDown > Pos2SideSurfaceDistance) {
+                NearestPos = MtVector3(pos.x, MinY, pos.z);
+                Distance = DistDown;
+            } else {
+                NearestPos = SideSurfacePos;
+                Distance = Pos2SideSurfaceDistance;
+            }
+        }
+        const MtVector3 normal = pos - NearestPos;
+        const MtVector3 normalN = normal.normalize();
+        contact.initialize(NearestPos, normalN, Distance, 0.0f, true);
+        return true;
+    }
+    const MtVector2 AxisPosXZ(mPos.x, mPos.z);
+    const MtVector2 PosXZ(pos.x, pos.z);
+    const f32 CircleRadius = FlgOnTop ? mTopRadius : mBottomRadius;
+    const MtVector2 DirAxis2Pos = PosXZ - AxisPosXZ;
+    const f32 Axis2PosLen = DirAxis2Pos.length();
+    MtVector2 NearestPosXZ = PosXZ;
+    if (Axis2PosLen > CircleRadius) {
+        NearestPosXZ = AxisPosXZ + DirAxis2Pos.normalize() * CircleRadius;
+    }
+    MtVector3 NearestPos(NearestPosXZ.x, FlgOnTop ? MaxY : MinY, NearestPosXZ.y);
+    const MtVector3 normal = pos - NearestPos;
+    const MtVector3 normalN = normal.normalize();
+    const f32 normalLen = normal.length();
+    contact.initialize(NearestPos, normalN, normalLen, 0.0f, false);
+    return false;
 }
 
 void nZone::ShapeInfoCone::loadBinary(MtDataReader& r) {
-    // Approximate from the ELF
     f32 t0 = r.readF32();
     mDecay = t0;
     u32 t1 = r.mSeekPt;
@@ -1682,7 +2031,6 @@ void nZone::ShapeInfoCone::loadBinary(MtDataReader& r) {
 }
 
 void nZone::ShapeInfoCone::saveBinary(MtDataWriter& w) {
-    // Approximate from the ELF
     w.writeF32(mDecay);
     bool t0 = mIsNativeData;
     if (w.mSeekPt >= w.mBufsiz) {
@@ -1700,30 +2048,38 @@ bool nZone::ShapeInfoCone::isGetAABB() const {
     return true;
 }
 
-__attribute__((weak)) MtAABB nZone::ShapeInfoCone::getAABB() const {
-    const f32 RadiusMax = (mBottomRadius > mTopRadius) ? mBottomRadius : mTopRadius;
-    const MtVector3 minpos(mPos.x - RadiusMax, mPos.y, mPos.z - RadiusMax);
-    const MtVector3 maxpos(mPos.x + RadiusMax, mPos.y + mHeight, mPos.z + RadiusMax);
-    return MtAABB(minpos, maxpos);
+MtAABB nZone::ShapeInfoCone::getAABB() const {
+    return ::MtAABB(::MtVector3(mPos.x - (!(mBottomRadius > mTopRadius) ? mTopRadius : mBottomRadius), mPos.y, mPos.z - (!(mBottomRadius > mTopRadius) ? mTopRadius : mBottomRadius)), ::MtVector3(mPos.x + (!(mBottomRadius > mTopRadius) ? mTopRadius : mBottomRadius), mPos.y + mHeight, mPos.z + (!(mBottomRadius > mTopRadius) ? mTopRadius : mBottomRadius)));
 }
 
 bool nZone::ShapeInfoCone::isGetBoundingSphere() const {
     return true;
 }
 
-__attribute__((weak)) MtSphere nZone::ShapeInfoCone::getBoundingSphere() const {
-    DDON_STUB("nZone::ShapeInfoCone::getBoundingSphere")
-    __builtin_unreachable();
+MtSphere nZone::ShapeInfoCone::getBoundingSphere() const {
+    const f32 RadiusMax = mBottomRadius > mTopRadius ? mBottomRadius : mTopRadius;
+    const MtVector3 CenterPos = getCenterPos();
+    return MtSphere(CenterPos, RadiusMax + mHeight * 0.5f);
 }
 
-__attribute__((weak)) MtVector3 nZone::ShapeInfoCone::getCenterPos() const {
-    DDON_STUB("nZone::ShapeInfoCone::getCenterPos")
-    __builtin_unreachable();
+MtVector3 nZone::ShapeInfoCone::getCenterPos() const {
+    return ::MtVector3(0.0f + mPos.x, mPos.y + (mHeight * 0.5f), 0.0f + mPos.z);
 }
 
-__attribute__((weak)) void nZone::ShapeInfoCone::setCenterPos(const MtVector3& pos) {
-    DDON_STUB("nZone::ShapeInfoCone::setCenterPos")
-    /* stub */
+void nZone::ShapeInfoCone::setCenterPos(const MtVector3& pos) {
+    MtVector3 frame56(getCenterPos());
+    const f32 t0 = pos.x;
+    const f32 t1 = pos.y;
+    f32 t2 = frame56.x;
+    f32 t3 = frame56.y;
+    const f32 t4 = pos.z;
+    f32 t5 = frame56.z;
+    f32 t6 = mPos.x;
+    mPos.x = t6 + (t0 - t2);
+    f32 t7 = mPos.y;
+    mPos.y = t7 + (t1 - t3);
+    f32 t8 = mPos.z;
+    mPos.z = t8 + (t4 - t5);
 }
 
 void nZone::ShapeInfoCone::movePosition(const MtVector3& AddPos) {
@@ -1732,37 +2088,68 @@ void nZone::ShapeInfoCone::movePosition(const MtVector3& AddPos) {
     mPos.z = AddPos.z + mPos.z;
 }
 
-__attribute__((weak)) void nZone::ShapeInfoCone::movePosition(nZone::ShapeInfoBase& OutputShape, const MtVector3& AddPos) const {
-    DDON_STUB("nZone::ShapeInfoCone::movePosition")
-    /* stub */
+void nZone::ShapeInfoCone::movePosition(nZone::ShapeInfoBase& OutputShape, const MtVector3& AddPos) const {
+    const f32 t0 = mPos.y;
+    const f32 t1 = AddPos.y;
+    const f32 t2 = mPos.z;
+    const f32 t3 = AddPos.z;
+    nZone::ShapeInfoCone& MyOutputClass = static_cast<nZone::ShapeInfoCone&>(OutputShape);
+    MyOutputClass.mPos.x = mPos.x + AddPos.x;
+    MyOutputClass.mPos.y = t0 + t1;
+    MyOutputClass.mPos.z = t2 + t3;
+    MyOutputClass.mPos.pad_ = 0.0f;
 }
 
-__attribute__((weak)) void nZone::ShapeInfoCone::mulMatrix(const MtMatrix& MulMatrix) {
-    DDON_STUB("nZone::ShapeInfoCone::mulMatrix")
-    /* stub */
+void nZone::ShapeInfoCone::mulMatrix(const MtMatrix& MulMatrix) {
+    const MtVector3 PosTop = mPos + MtVector3(0.0f, mHeight, 0.0f);
+    const MtVector3& PosDown = mPos;
+    const MtVector3 PosTopTransform = PosTop.transform(MulMatrix);
+    const MtVector3 PosDownTransform = PosDown.transform(MulMatrix);
+    const f32 ScaleMax = MtCollisionUtil::getMatrixScaleMaxScalar(MulMatrix);
+    mPos = PosDownTransform;
+    mHeight = fabsf(PosTopTransform.y - PosDownTransform.y);
+    mTopRadius = ScaleMax * mTopRadius;
+    mBottomRadius = ScaleMax * mBottomRadius;
 }
 
-__attribute__((weak)) void nZone::ShapeInfoCone::mulMatrix(nZone::ShapeInfoBase& OutputShape, const MtMatrix& MulMatrix) const {
-    DDON_STUB("nZone::ShapeInfoCone::mulMatrix")
-    /* stub */
+void nZone::ShapeInfoCone::mulMatrix(nZone::ShapeInfoBase& OutputShape, const MtMatrix& MulMatrix) const {
+    ShapeInfoCone& MyOutputClass = static_cast<ShapeInfoCone&>(OutputShape);
+    const MtVector3 PosTop = mPos + MtVector3(0.0f, mHeight, 0.0f);
+    const MtVector3& PosDown = mPos;
+    const MtVector3 PosTopTransform = PosTop.transform(MulMatrix);
+    const MtVector3 PosDownTransform = PosDown.transform(MulMatrix);
+    const f32 ScaleMax = MtCollisionUtil::getMatrixScaleMaxScalar(MulMatrix);
+    MyOutputClass.mPos = PosDownTransform;
+    MyOutputClass.mHeight = fabsf(PosTopTransform.y - PosDownTransform.y);
+    MyOutputClass.mTopRadius = ScaleMax * mTopRadius;
+    MyOutputClass.mBottomRadius = ScaleMax * mBottomRadius;
 }
 
-__attribute__((weak)) f32 nZone::ShapeInfoCone::calcWeight(const MtVector3& pos) const {
-    DDON_STUB("nZone::ShapeInfoCone::calcWeight")
-    return {};
+f32 nZone::ShapeInfoCone::calcWeight(const MtVector3& pos) const {
+    if (mDecay >= 1.0f) {
+        f32 ret = isHit(pos) ? 1.0f : 0.0f;
+        return ret;
+    }
+    f32 height = pos.y - mPos.y;
+    f32 rate = height / mHeight;
+    f32 r = (1.0f - rate) * mBottomRadius + rate * mTopRadius;
+    f32 dr = (1.0f - rate) * (mDecay * mBottomRadius) + rate * (mDecay * mTopRadius);
+    MtVector3 topPos(mPos.x, mPos.y + mHeight, mPos.z);
+    MtLineSegment ls(mPos, topPos);
+    f32 lenSq = MtCollision::sqrDistance(ls, pos, nullptr);
+    if (lenSq <= dr * dr) {
+        return 1.0f;
+    }
+    const f32 ret = 1.0f - (__builtin_sqrtf(lenSq) - dr) / (r - dr);
+    return 0.0f > ret ? 0.0f : ret;
 }
 
 static auto ddon_emit_0x01b88d70 __attribute__((used)) = &nZone::ShapeInfoCone::getHeight;
 
 static auto ddon_emit_0x01b88d80 __attribute__((used)) = &nZone::ShapeInfoCone::setHeight;
 
-inline nZone::ShapeInfoCone::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nZone::ShapeInfoCone::MyDTI nZone::ShapeInfoCone::DTI("nZone::ShapeInfoCone", &::nZone::ShapeInfoBase::DTI, 64ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* nZone::ShapeInfoCone::MyDTI::newInstance() const {
-    DDON_STUB("nZone::ShapeInfoCone::MyDTI::newInstance")
-    return nullptr;
+MtObject* nZone::ShapeInfoCone::MyDTI::newInstance() const {
+    return new (16u) ::nZone::ShapeInfoCone;
 }
 
 const MtDTI& nZone::ShapeInfoCylinder::getDTI() const {
@@ -1777,7 +2164,7 @@ void* nZone::ShapeInfoCylinder::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-__attribute__((noinline)) nZone::ShapeInfoCylinder::ShapeInfoCylinder() {
+nZone::ShapeInfoCylinder::ShapeInfoCylinder() {
     mCylinder.p0 = MtVector3(0.0f, 100.0f, 0.0f);
     mCylinder.p1 = MtVector3::Zero;
     mCylinder.r = 50.0f;
@@ -1794,13 +2181,22 @@ void nZone::ShapeInfoCylinder::createProperty(MtPropertyList& s) {
     s << ::MtProperty(static_cast<MtObject*>(this), "mCylinder", &mCylinder, 0u, 0u);
 }
 
-__attribute__((weak)) bool nZone::ShapeInfoCylinder::copy(const nZone::ShapeInfoBase& copyShape) {
-    DDON_STUB("nZone::ShapeInfoCylinder::copy")
-    return {};
+bool nZone::ShapeInfoCylinder::copy(const nZone::ShapeInfoBase& copyShape) {
+    mDecay = copyShape.mDecay;
+    const nZone::ShapeInfoCylinder& cylinder = static_cast<const nZone::ShapeInfoCylinder&>(copyShape);
+    mCylinder.p0.x = cylinder.mCylinder.p0.x;
+    mCylinder.p0.y = cylinder.mCylinder.p0.y;
+    mCylinder.p0.z = cylinder.mCylinder.p0.z;
+    mCylinder.p0.pad_ = 0.0f;
+    mCylinder.p1.x = cylinder.mCylinder.p1.x;
+    mCylinder.p1.y = cylinder.mCylinder.p1.y;
+    mCylinder.p1.z = cylinder.mCylinder.p1.z;
+    mCylinder.p1.pad_ = 0.0f;
+    mCylinder.r = cylinder.mCylinder.r;
+    return true;
 }
 
 void nZone::ShapeInfoCylinder::applyWorldOffset(const MtVector3& offset) {
-    // Approximate from the ELF
     const f32 t0 = offset.y;
     const f32 t1 = offset.z;
     mCylinder.p0.x = offset.x + mCylinder.p0.x;
@@ -1835,7 +2231,7 @@ bool nZone::ShapeInfoCylinder::isIntersectAABB(const MtAABB& aabb) const {
     return ::MtCollision::intersect(mCylinder, aabb);
 }
 
-__attribute__((weak)) bool nZone::ShapeInfoCylinder::getClosest(const MtVector3& pos, MtContact& contact) const {
+bool nZone::ShapeInfoCylinder::getClosest(const MtVector3& pos, MtContact& contact) const {
     const MtCylinder* t0 = &mCylinder;
     alignas(MtContact) unsigned char t1[sizeof(MtContact)];
     MtContact& t2 = *reinterpret_cast<MtContact*>(t1);
@@ -1850,7 +2246,6 @@ __attribute__((weak)) bool nZone::ShapeInfoCylinder::getClosest(const MtVector3&
 }
 
 void nZone::ShapeInfoCylinder::loadBinary(MtDataReader& r) {
-    // Approximate from the ELF
     f32 t0 = r.readF32();
     mDecay = t0;
     u32 t1 = r.mSeekPt;
@@ -1877,7 +2272,6 @@ void nZone::ShapeInfoCylinder::loadBinary(MtDataReader& r) {
 }
 
 void nZone::ShapeInfoCylinder::saveBinary(MtDataWriter& w) {
-    // Approximate from the ELF
     w.writeF32(mDecay);
     bool t0 = mIsNativeData;
     if (w.mSeekPt >= w.mBufsiz) {
@@ -1892,7 +2286,7 @@ bool nZone::ShapeInfoCylinder::isGetAABB() const {
     return true;
 }
 
-__attribute__((weak)) MtAABB nZone::ShapeInfoCylinder::getAABB() const {
+MtAABB nZone::ShapeInfoCylinder::getAABB() const {
     MtAABB aabb;
     mCylinder.getBoundingAABB(aabb);
     return aabb;
@@ -1902,9 +2296,10 @@ bool nZone::ShapeInfoCylinder::isGetBoundingSphere() const {
     return true;
 }
 
-__attribute__((weak)) MtSphere nZone::ShapeInfoCylinder::getBoundingSphere() const {
-    DDON_STUB("nZone::ShapeInfoCylinder::getBoundingSphere")
-    __builtin_unreachable();
+MtSphere nZone::ShapeInfoCylinder::getBoundingSphere() const {
+    MtSphere sphere;
+    mCylinder.getBoundingSphere(sphere);
+    return sphere;
 }
 
 __attribute__((weak)) MtVector3 nZone::ShapeInfoCylinder::getCenterPos() const {
@@ -1918,7 +2313,6 @@ __attribute__((weak)) void nZone::ShapeInfoCylinder::setCenterPos(const MtVector
 }
 
 void nZone::ShapeInfoCylinder::movePosition(const MtVector3& AddPos) {
-    // Approximate from the ELF
     const f32 t0 = AddPos.y;
     const f32 t1 = AddPos.z;
     mCylinder.p0.x = AddPos.x + mCylinder.p0.x;
@@ -1933,19 +2327,83 @@ void nZone::ShapeInfoCylinder::movePosition(const MtVector3& AddPos) {
     mCylinder.p1.pad_ = 0.0f;
 }
 
-__attribute__((weak)) void nZone::ShapeInfoCylinder::movePosition(nZone::ShapeInfoBase& OutputShape, const MtVector3& AddPos) const {
-    DDON_STUB("nZone::ShapeInfoCylinder::movePosition")
-    /* stub */
+void nZone::ShapeInfoCylinder::movePosition(nZone::ShapeInfoBase& OutputShape, const MtVector3& AddPos) const {
+    const f32 t0 = AddPos.x;
+    const f32 t1 = AddPos.y;
+    const f32 t2 = mCylinder.p0.y;
+    const f32 t3 = AddPos.z;
+    const f32 t4 = mCylinder.p0.z;
+    const f32 t5 = mCylinder.p1.x;
+    const f32 t6 = mCylinder.p1.y;
+    const f32 t7 = mCylinder.p1.z;
+    const f32 t8 = mCylinder.r;
+    nZone::ShapeInfoCylinder& MyOutputClass = static_cast<nZone::ShapeInfoCylinder&>(OutputShape);
+    MyOutputClass.mCylinder.p0.x = t0 + mCylinder.p0.x;
+    MyOutputClass.mCylinder.p0.y = t1 + t2;
+    MyOutputClass.mCylinder.p0.z = t3 + t4;
+    MyOutputClass.mCylinder.p0.pad_ = 0.0f;
+    MyOutputClass.mCylinder.p1.x = t0 + t5;
+    MyOutputClass.mCylinder.p1.y = t1 + t6;
+    MyOutputClass.mCylinder.p1.z = t3 + t7;
+    MyOutputClass.mCylinder.p1.pad_ = 0.0f;
+    MyOutputClass.mCylinder.r = t8;
 }
 
-__attribute__((weak)) void nZone::ShapeInfoCylinder::rotation(const MtMatrix& RotateMatrix) {
-    DDON_STUB("nZone::ShapeInfoCylinder::rotation")
-    /* stub */
+void nZone::ShapeInfoCylinder::rotation(const MtMatrix& RotateMatrix) {
+    const MtVector3 center(getCenterPos());
+    f32 t0 = mCylinder.p0.x;
+    f32 t1 = mCylinder.p0.y;
+    const f32 t2 = center.x;
+    const f32 t3 = center.y;
+    f32 t4 = mCylinder.p0.z;
+    const f32 t5 = center.z;
+    const f32 t6 = RotateMatrix.m[0].x;
+    const f32 t7 = RotateMatrix.m[1].x;
+    const f32 t8 = RotateMatrix.m[2].x;
+    const f32 t9 = RotateMatrix.m[0].y;
+    const f32 t10 = RotateMatrix.m[1].y;
+    const f32 t11 = RotateMatrix.m[2].y;
+    const f32 t12 = RotateMatrix.m[0].z;
+    const f32 t13 = RotateMatrix.m[1].z;
+    const f32 t14 = RotateMatrix.m[2].z;
+    mCylinder.p0.x = t2 + (((t6 * (t0 - t2)) + (t7 * (t1 - t3))) + (t8 * (t4 - t5)));
+    mCylinder.p0.y = t3 + (((t9 * (t0 - t2)) + (t10 * (t1 - t3))) + (t11 * (t4 - t5)));
+    mCylinder.p0.z = t5 + (((t12 * (t0 - t2)) + (t13 * (t1 - t3))) + (t14 * (t4 - t5)));
+    mCylinder.p0.pad_ = 0.0f;
+    mCylinder.p1.x = t2 - (((t6 * (t0 - t2)) + (t7 * (t1 - t3))) + (t8 * (t4 - t5)));
+    mCylinder.p1.y = t3 - (((t9 * (t0 - t2)) + (t10 * (t1 - t3))) + (t11 * (t4 - t5)));
+    mCylinder.p1.z = t5 - (((t12 * (t0 - t2)) + (t13 * (t1 - t3))) + (t14 * (t4 - t5)));
+    mCylinder.p1.pad_ = 0.0f;
 }
 
-__attribute__((weak)) void nZone::ShapeInfoCylinder::rotation(nZone::ShapeInfoBase& OutputShape, const MtMatrix& RotateMatrix) const {
-    DDON_STUB("nZone::ShapeInfoCylinder::rotation")
-    /* stub */
+void nZone::ShapeInfoCylinder::rotation(nZone::ShapeInfoBase& OutputShape, const MtMatrix& RotateMatrix) const {
+    const MtVector3 center(getCenterPos());
+    const f32 t0 = mCylinder.p0.x;
+    const f32 t1 = mCylinder.p0.y;
+    const f32 t2 = center.x;
+    const f32 t3 = center.y;
+    const f32 t4 = mCylinder.p0.z;
+    const f32 t5 = center.z;
+    const f32 t6 = RotateMatrix.m[0].x;
+    const f32 t7 = RotateMatrix.m[1].x;
+    const f32 t8 = RotateMatrix.m[2].x;
+    const f32 t9 = RotateMatrix.m[0].y;
+    const f32 t10 = RotateMatrix.m[1].y;
+    const f32 t11 = RotateMatrix.m[2].y;
+    const f32 t12 = RotateMatrix.m[0].z;
+    const f32 t13 = RotateMatrix.m[1].z;
+    const f32 t14 = RotateMatrix.m[2].z;
+    nZone::ShapeInfoCylinder& MyOutputClass = static_cast<nZone::ShapeInfoCylinder&>(OutputShape);
+    MyOutputClass.mCylinder.p0.x = t2 + (((t6 * (t0 - t2)) + (t7 * (t1 - t3))) + (t8 * (t4 - t5)));
+    MyOutputClass.mCylinder.p0.y = t3 + (((t9 * (t0 - t2)) + (t10 * (t1 - t3))) + (t11 * (t4 - t5)));
+    MyOutputClass.mCylinder.p0.z = t5 + (((t12 * (t0 - t2)) + (t13 * (t1 - t3))) + (t14 * (t4 - t5)));
+    MyOutputClass.mCylinder.p0.pad_ = 0.0f;
+    MyOutputClass.mCylinder.p1.x = t2 - (((t6 * (t0 - t2)) + (t7 * (t1 - t3))) + (t8 * (t4 - t5)));
+    MyOutputClass.mCylinder.p1.y = t3 - (((t9 * (t0 - t2)) + (t10 * (t1 - t3))) + (t11 * (t4 - t5)));
+    MyOutputClass.mCylinder.p1.z = t5 - (((t12 * (t0 - t2)) + (t13 * (t1 - t3))) + (t14 * (t4 - t5)));
+    MyOutputClass.mCylinder.p1.pad_ = 0.0f;
+    const f32 t15 = mCylinder.r;
+    MyOutputClass.mCylinder.r = t15;
 }
 
 __attribute__((weak)) void nZone::ShapeInfoCylinder::mulMatrix(const MtMatrix& MulMatrix) {
@@ -1958,7 +2416,7 @@ __attribute__((weak)) void nZone::ShapeInfoCylinder::mulMatrix(nZone::ShapeInfoB
     /* stub */
 }
 
-__attribute__((weak)) f32 nZone::ShapeInfoCylinder::calcWeight(const MtVector3& pos) const {
+f32 nZone::ShapeInfoCylinder::calcWeight(const MtVector3& pos) const {
     if (!(mDecay >= 1.0f)) {
         MtLineSegment ls(mCylinder.p0, mCylinder.p1);
         f32 lenSq = MtCollision::sqrDistance(ls, pos, nullptr);
@@ -1981,11 +2439,7 @@ __attribute__((weak)) f32 nZone::ShapeInfoCylinder::calcWeight(const MtVector3& 
     return ret;
 }
 
-inline nZone::ShapeInfoCylinder::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nZone::ShapeInfoCylinder::MyDTI nZone::ShapeInfoCylinder::DTI("nZone::ShapeInfoCylinder", &::nZone::ShapeInfoBase::DTI, 64ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* nZone::ShapeInfoCylinder::MyDTI::newInstance() const {
+MtObject* nZone::ShapeInfoCylinder::MyDTI::newInstance() const {
     return new (16u) ::nZone::ShapeInfoCylinder;
 }
 
@@ -2035,13 +2489,8 @@ MtVector3 nZone::ShapeInfoGlobal::getCenterPos() const {
     return ::MtVector3::Zero;
 }
 
-inline nZone::ShapeInfoGlobal::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nZone::ShapeInfoGlobal::MyDTI nZone::ShapeInfoGlobal::DTI("nZone::ShapeInfoGlobal", &::nZone::ShapeInfoBase::DTI, 16ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* nZone::ShapeInfoGlobal::MyDTI::newInstance() const {
-    DDON_STUB("nZone::ShapeInfoGlobal::MyDTI::newInstance")
-    return nullptr;
+MtObject* nZone::ShapeInfoGlobal::MyDTI::newInstance() const {
+    return new (16u) nZone::ShapeInfoGlobal;
 }
 
 const MtDTI& nZone::ShapeInfoLine::getDTI() const {
@@ -2057,9 +2506,18 @@ void nZone::ShapeInfoLine::createProperty(MtPropertyList& s) {
     s << ::MtProperty(static_cast<MtObject*>(this), "Position1", &mLineSegment.p1, 0u, 0u);
 }
 
-__attribute__((weak)) bool nZone::ShapeInfoLine::copy(const nZone::ShapeInfoBase& copyShape) {
-    DDON_STUB("nZone::ShapeInfoLine::copy")
-    return {};
+bool nZone::ShapeInfoLine::copy(const nZone::ShapeInfoBase& copyShape) {
+    mDecay = copyShape.mDecay;
+    const nZone::ShapeInfoLine& SrcLineSegment = static_cast<const nZone::ShapeInfoLine&>(copyShape);
+    mLineSegment.p0.x = SrcLineSegment.mLineSegment.p0.x;
+    mLineSegment.p0.y = SrcLineSegment.mLineSegment.p0.y;
+    mLineSegment.p0.z = SrcLineSegment.mLineSegment.p0.z;
+    mLineSegment.p0.pad_ = 0.0f;
+    mLineSegment.p1.x = SrcLineSegment.mLineSegment.p1.x;
+    mLineSegment.p1.y = SrcLineSegment.mLineSegment.p1.y;
+    mLineSegment.p1.z = SrcLineSegment.mLineSegment.p1.z;
+    mLineSegment.p1.pad_ = 0.0f;
+    return true;
 }
 
 void nZone::ShapeInfoLine::applyWorldOffset(const MtVector3& offset) {
@@ -2091,13 +2549,16 @@ bool nZone::ShapeInfoLine::isIntersectAABB(const MtAABB& aabb) const {
     return ::MtCollision::intersect(aabb, mLineSegment);
 }
 
-__attribute__((weak)) bool nZone::ShapeInfoLine::getClosest(const MtVector3& pos, MtContact& contact) const {
-    DDON_STUB("nZone::ShapeInfoLine::getClosest")
-    return {};
+bool nZone::ShapeInfoLine::getClosest(const MtVector3& pos, MtContact& contact) const {
+    MtVector3 NearestPos;
+    MtVector3 NearestVec;
+    f32 DistanceFromP0;
+    const f32 DistanceSq = MtCollision::sqrDistance(mLineSegment, pos, NearestVec, NearestPos, DistanceFromP0);
+    contact.initialize(NearestPos, NearestVec.normalize(), __builtin_sqrtf(DistanceSq), 0.0f, DistanceSq < 1.1920929e-07f);
+    return contact.bFind;
 }
 
 void nZone::ShapeInfoLine::loadBinary(MtDataReader& r) {
-    // Approximate from the ELF
     f32 t0 = r.readF32();
     mDecay = t0;
     u32 t1 = r.mSeekPt;
@@ -2124,7 +2585,6 @@ void nZone::ShapeInfoLine::loadBinary(MtDataReader& r) {
 }
 
 void nZone::ShapeInfoLine::saveBinary(MtDataWriter& w) {
-    // Approximate from the ELF
     w.writeF32(mDecay);
     bool t0 = mIsNativeData;
     if (w.mSeekPt >= w.mBufsiz) {
@@ -2139,18 +2599,19 @@ bool nZone::ShapeInfoLine::isGetAABB() const {
     return true;
 }
 
-__attribute__((weak)) MtAABB nZone::ShapeInfoLine::getAABB() const {
-    DDON_STUB("nZone::ShapeInfoLine::getAABB")
-    __builtin_unreachable();
+MtAABB nZone::ShapeInfoLine::getAABB() const {
+    return ::MtAABB(::MtVector3(!(mLineSegment.p1.x > mLineSegment.p0.x) ? mLineSegment.p1.x : mLineSegment.p0.x, !(mLineSegment.p1.y > mLineSegment.p0.y) ? mLineSegment.p1.y : mLineSegment.p0.y, !(mLineSegment.p1.z > mLineSegment.p0.z) ? mLineSegment.p1.z : mLineSegment.p0.z), ::MtVector3(!(mLineSegment.p0.x > mLineSegment.p1.x) ? mLineSegment.p1.x : mLineSegment.p0.x, !(mLineSegment.p0.y > mLineSegment.p1.y) ? mLineSegment.p1.y : mLineSegment.p0.y, !(mLineSegment.p0.z > mLineSegment.p1.z) ? mLineSegment.p1.z : mLineSegment.p0.z));
 }
 
 bool nZone::ShapeInfoLine::isGetBoundingSphere() const {
     return true;
 }
 
-__attribute__((weak)) MtSphere nZone::ShapeInfoLine::getBoundingSphere() const {
-    DDON_STUB("nZone::ShapeInfoLine::getBoundingSphere")
-    __builtin_unreachable();
+MtSphere nZone::ShapeInfoLine::getBoundingSphere() const {
+    MtSphere sphere;
+    sphere.pos = mLineSegment.p0 + (mLineSegment.p1 - mLineSegment.p0) * 0.5f;
+    sphere.r = (mLineSegment.p1 - mLineSegment.p0).length() * 0.5f;
+    return sphere;
 }
 
 MtVector3 nZone::ShapeInfoLine::getCenterPos() const {
@@ -2162,9 +2623,26 @@ MtVector3 nZone::ShapeInfoLine::getCenterPos() const {
     return result;
 }
 
-__attribute__((weak)) void nZone::ShapeInfoLine::setCenterPos(const MtVector3& pos) {
-    DDON_STUB("nZone::ShapeInfoLine::setCenterPos")
-    /* stub */
+void nZone::ShapeInfoLine::setCenterPos(const MtVector3& pos) {
+    MtVector3 frame56(getCenterPos());
+    const f32 t0 = pos.x;
+    const f32 t1 = pos.y;
+    f32 t2 = frame56.x;
+    f32 t3 = frame56.y;
+    const f32 t4 = pos.z;
+    f32 t5 = frame56.z;
+    f32 t6 = mLineSegment.p0.x;
+    mLineSegment.p0.x = t6 + (t0 - t2);
+    f32 t7 = mLineSegment.p0.y;
+    mLineSegment.p0.y = t7 + (t1 - t3);
+    f32 t8 = mLineSegment.p0.z;
+    mLineSegment.p0.z = t8 + (t4 - t5);
+    f32 t9 = mLineSegment.p1.x;
+    mLineSegment.p1.x = t9 + (t0 - t2);
+    f32 t10 = mLineSegment.p1.y;
+    mLineSegment.p1.y = t10 + (t1 - t3);
+    f32 t11 = mLineSegment.p1.z;
+    mLineSegment.p1.z = t11 + (t4 - t5);
 }
 
 void nZone::ShapeInfoLine::movePosition(const MtVector3& AddPos) {
@@ -2176,19 +2654,79 @@ void nZone::ShapeInfoLine::movePosition(const MtVector3& AddPos) {
     mLineSegment.p1.z = AddPos.z + mLineSegment.p1.z;
 }
 
-__attribute__((weak)) void nZone::ShapeInfoLine::movePosition(nZone::ShapeInfoBase& OutputShape, const MtVector3& AddPos) const {
-    DDON_STUB("nZone::ShapeInfoLine::movePosition")
-    /* stub */
+void nZone::ShapeInfoLine::movePosition(nZone::ShapeInfoBase& OutputShape, const MtVector3& AddPos) const {
+    const f32 t0 = AddPos.x;
+    const f32 t1 = AddPos.y;
+    const f32 t2 = mLineSegment.p0.y;
+    const f32 t3 = AddPos.z;
+    const f32 t4 = mLineSegment.p0.z;
+    const f32 t5 = mLineSegment.p1.x;
+    const f32 t6 = mLineSegment.p1.y;
+    const f32 t7 = mLineSegment.p1.z;
+    nZone::ShapeInfoLine& MyOutputClass = static_cast<nZone::ShapeInfoLine&>(OutputShape);
+    MyOutputClass.mLineSegment.p0.x = t0 + mLineSegment.p0.x;
+    MyOutputClass.mLineSegment.p0.y = t1 + t2;
+    MyOutputClass.mLineSegment.p0.z = t3 + t4;
+    MyOutputClass.mLineSegment.p0.pad_ = 0.0f;
+    MyOutputClass.mLineSegment.p1.x = t0 + t5;
+    MyOutputClass.mLineSegment.p1.y = t1 + t6;
+    MyOutputClass.mLineSegment.p1.z = t3 + t7;
+    MyOutputClass.mLineSegment.p1.pad_ = 0.0f;
 }
 
-__attribute__((weak)) void nZone::ShapeInfoLine::rotation(const MtMatrix& RotateMatrix) {
-    DDON_STUB("nZone::ShapeInfoLine::rotation")
-    /* stub */
+void nZone::ShapeInfoLine::rotation(const MtMatrix& RotateMatrix) {
+    const MtVector3 center(getCenterPos());
+    f32 t0 = mLineSegment.p0.x;
+    f32 t1 = mLineSegment.p0.y;
+    const f32 t2 = center.x;
+    const f32 t3 = center.y;
+    f32 t4 = mLineSegment.p0.z;
+    const f32 t5 = center.z;
+    const f32 t6 = RotateMatrix.m[0].x;
+    const f32 t7 = RotateMatrix.m[1].x;
+    const f32 t8 = RotateMatrix.m[2].x;
+    const f32 t9 = RotateMatrix.m[0].y;
+    const f32 t10 = RotateMatrix.m[1].y;
+    const f32 t11 = RotateMatrix.m[2].y;
+    const f32 t12 = RotateMatrix.m[0].z;
+    const f32 t13 = RotateMatrix.m[1].z;
+    const f32 t14 = RotateMatrix.m[2].z;
+    mLineSegment.p0.x = t2 + (((t6 * (t0 - t2)) + (t7 * (t1 - t3))) + (t8 * (t4 - t5)));
+    mLineSegment.p0.y = t3 + (((t9 * (t0 - t2)) + (t10 * (t1 - t3))) + (t11 * (t4 - t5)));
+    mLineSegment.p0.z = t5 + (((t12 * (t0 - t2)) + (t13 * (t1 - t3))) + (t14 * (t4 - t5)));
+    mLineSegment.p0.pad_ = 0.0f;
+    mLineSegment.p1.x = t2 - (((t6 * (t0 - t2)) + (t7 * (t1 - t3))) + (t8 * (t4 - t5)));
+    mLineSegment.p1.y = t3 - (((t9 * (t0 - t2)) + (t10 * (t1 - t3))) + (t11 * (t4 - t5)));
+    mLineSegment.p1.z = t5 - (((t12 * (t0 - t2)) + (t13 * (t1 - t3))) + (t14 * (t4 - t5)));
+    mLineSegment.p1.pad_ = 0.0f;
 }
 
-__attribute__((weak)) void nZone::ShapeInfoLine::rotation(nZone::ShapeInfoBase& OutputShape, const MtMatrix& RotateMatrix) const {
-    DDON_STUB("nZone::ShapeInfoLine::rotation")
-    /* stub */
+void nZone::ShapeInfoLine::rotation(nZone::ShapeInfoBase& OutputShape, const MtMatrix& RotateMatrix) const {
+    const MtVector3 center(getCenterPos());
+    const f32 t0 = mLineSegment.p0.x;
+    const f32 t1 = mLineSegment.p0.y;
+    const f32 t2 = center.x;
+    const f32 t3 = center.y;
+    const f32 t4 = mLineSegment.p0.z;
+    const f32 t5 = center.z;
+    const f32 t6 = RotateMatrix.m[0].x;
+    const f32 t7 = RotateMatrix.m[1].x;
+    const f32 t8 = RotateMatrix.m[2].x;
+    const f32 t9 = RotateMatrix.m[0].y;
+    const f32 t10 = RotateMatrix.m[1].y;
+    const f32 t11 = RotateMatrix.m[2].y;
+    const f32 t12 = RotateMatrix.m[0].z;
+    const f32 t13 = RotateMatrix.m[1].z;
+    const f32 t14 = RotateMatrix.m[2].z;
+    nZone::ShapeInfoLine& MyOutputClass = static_cast<nZone::ShapeInfoLine&>(OutputShape);
+    MyOutputClass.mLineSegment.p0.x = t2 + (((t6 * (t0 - t2)) + (t7 * (t1 - t3))) + (t8 * (t4 - t5)));
+    MyOutputClass.mLineSegment.p0.y = t3 + (((t9 * (t0 - t2)) + (t10 * (t1 - t3))) + (t11 * (t4 - t5)));
+    MyOutputClass.mLineSegment.p0.z = t5 + (((t12 * (t0 - t2)) + (t13 * (t1 - t3))) + (t14 * (t4 - t5)));
+    MyOutputClass.mLineSegment.p0.pad_ = 0.0f;
+    MyOutputClass.mLineSegment.p1.x = t2 - (((t6 * (t0 - t2)) + (t7 * (t1 - t3))) + (t8 * (t4 - t5)));
+    MyOutputClass.mLineSegment.p1.y = t3 - (((t9 * (t0 - t2)) + (t10 * (t1 - t3))) + (t11 * (t4 - t5)));
+    MyOutputClass.mLineSegment.p1.z = t5 - (((t12 * (t0 - t2)) + (t13 * (t1 - t3))) + (t14 * (t4 - t5)));
+    MyOutputClass.mLineSegment.p1.pad_ = 0.0f;
 }
 
 void nZone::ShapeInfoLine::mulMatrix(const MtMatrix& MulMatrix) {
@@ -2218,16 +2756,37 @@ void nZone::ShapeInfoLine::mulMatrix(const MtMatrix& MulMatrix) {
     mLineSegment.p1.pad_ = 0.0f;
 }
 
-__attribute__((weak)) void nZone::ShapeInfoLine::mulMatrix(nZone::ShapeInfoBase& OutputShape, const MtMatrix& MulMatrix) const {
-    DDON_STUB("nZone::ShapeInfoLine::mulMatrix")
-    /* stub */
+void nZone::ShapeInfoLine::mulMatrix(nZone::ShapeInfoBase& OutputShape, const MtMatrix& MulMatrix) const {
+    const f32 t0 = mLineSegment.p0.x;
+    const f32 t1 = mLineSegment.p0.y;
+    const f32 t2 = MulMatrix.m[0].x;
+    const f32 t3 = MulMatrix.m[0].y;
+    const f32 t4 = MulMatrix.m[1].x;
+    const f32 t5 = MulMatrix.m[2].x;
+    const f32 t6 = mLineSegment.p0.z;
+    const f32 t7 = MulMatrix.m[1].y;
+    const f32 t8 = MulMatrix.m[2].y;
+    const f32 t9 = MulMatrix.m[0].z;
+    const f32 t10 = MulMatrix.m[1].z;
+    const f32 t11 = MulMatrix.m[2].z;
+    const f32 t12 = mLineSegment.p1.x;
+    const f32 t13 = mLineSegment.p1.y;
+    const f32 t14 = mLineSegment.p1.z;
+    const f32 t15 = MulMatrix.m[3].x;
+    const f32 t16 = MulMatrix.m[3].y;
+    const f32 t17 = MulMatrix.m[3].z;
+    nZone::ShapeInfoLine& MyOutputClass = static_cast<nZone::ShapeInfoLine&>(OutputShape);
+    MyOutputClass.mLineSegment.p0.x = t15 + (((t0 * t2) + (t1 * t4)) + (t5 * t6));
+    MyOutputClass.mLineSegment.p0.y = t16 + (((t0 * t3) + (t1 * t7)) + (t6 * t8));
+    MyOutputClass.mLineSegment.p0.z = t17 + (((t0 * t9) + (t1 * t10)) + (t6 * t11));
+    MyOutputClass.mLineSegment.p0.pad_ = 0.0f;
+    MyOutputClass.mLineSegment.p1.x = t15 + (((t2 * t12) + (t4 * t13)) + (t5 * t14));
+    MyOutputClass.mLineSegment.p1.y = t16 + (((t3 * t12) + (t7 * t13)) + (t8 * t14));
+    MyOutputClass.mLineSegment.p1.z = t17 + (((t9 * t12) + (t10 * t13)) + (t11 * t14));
+    MyOutputClass.mLineSegment.p1.pad_ = 0.0f;
 }
 
-inline nZone::ShapeInfoLine::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nZone::ShapeInfoLine::MyDTI nZone::ShapeInfoLine::DTI("nZone::ShapeInfoLine", &::nZone::ShapeInfoBase::DTI, 48ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* nZone::ShapeInfoLine::MyDTI::newInstance() const {
+MtObject* nZone::ShapeInfoLine::MyDTI::newInstance() const {
     return new (16u) ::nZone::ShapeInfoLine;
 }
 
@@ -2243,7 +2802,7 @@ void* nZone::ShapeInfoOBB::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-__attribute__((noinline)) nZone::ShapeInfoOBB::ShapeInfoOBB() {
+nZone::ShapeInfoOBB::ShapeInfoOBB() {
     MtMatrix mat;
     mat.identity();
     mat.setTranslate(MtVector3(0.0f, 50.0f, 0.0f));
@@ -2269,14 +2828,19 @@ void nZone::ShapeInfoOBB::createProperty(MtPropertyList& s) {
     s << ::MtProperty(static_cast<MtObject*>(this), "mOBB", &mOBB, 2u, 0u);
 }
 
-__attribute__((weak)) bool nZone::ShapeInfoOBB::copy(const nZone::ShapeInfoBase& copyShape) {
-    DDON_STUB("nZone::ShapeInfoOBB::copy")
-    return {};
+bool nZone::ShapeInfoOBB::copy(const nZone::ShapeInfoBase& copyShape) {
+    const nZone::ShapeInfoOBB& obb = static_cast<const nZone::ShapeInfoOBB&>(copyShape);
+    mDecay = obb.mDecay;
+    mOBB.extent = obb.mOBB.extent;
+    mOBB.coord = obb.mOBB.coord;
+    mDecayY = obb.mDecayY;
+    mDecayZ = obb.mDecayZ;
+    mIsEnableExtendedDecay = obb.mIsEnableExtendedDecay;
+    return true;
 }
 
-__attribute__((weak)) void nZone::ShapeInfoOBB::applyWorldOffset(const MtVector3& offset) {
-    DDON_STUB("nZone::ShapeInfoOBB::applyWorldOffset")
-    /* stub */
+void nZone::ShapeInfoOBB::applyWorldOffset(const MtVector3& offset) {
+    mOBB.coord.m[3] += MtVector4(offset, 0.0f);
 }
 
 nZone::ShapeInfoBase::SHAPE_TYPE nZone::ShapeInfoOBB::getShapeType() const {
@@ -2299,13 +2863,11 @@ bool nZone::ShapeInfoOBB::isIntersectAABB(const MtAABB& aabb) const {
     return ::MtCollision::intersect(mOBB, aabb);
 }
 
-__attribute__((weak)) bool nZone::ShapeInfoOBB::getClosest(const MtVector3& pos, MtContact& contact) const {
-    DDON_STUB("nZone::ShapeInfoOBB::getClosest")
-    return {};
+bool nZone::ShapeInfoOBB::getClosest(const MtVector3& pos, MtContact& contact) const {
+    return ::MtCollision::closest(mOBB, pos, &contact);
 }
 
 void nZone::ShapeInfoOBB::loadBinary(MtDataReader& r) {
-    // Approximate from the ELF
     f32 t0 = r.readF32();
     mDecay = t0;
     u32 t1 = r.mSeekPt;
@@ -2398,7 +2960,6 @@ void nZone::ShapeInfoOBB::loadBinary(MtDataReader& r) {
 }
 
 void nZone::ShapeInfoOBB::saveBinary(MtDataWriter& w) {
-    // Approximate from the ELF
     w.writeF32(mDecay);
     bool t0 = mIsNativeData;
     if (w.mSeekPt >= w.mBufsiz) {
@@ -2433,7 +2994,7 @@ bool nZone::ShapeInfoOBB::isGetAABB() const {
     return true;
 }
 
-__attribute__((weak)) MtAABB nZone::ShapeInfoOBB::getAABB() const {
+MtAABB nZone::ShapeInfoOBB::getAABB() const {
     MtAABB aabb;
     mOBB.getBoundingAABB(aabb);
     return aabb;
@@ -2443,9 +3004,10 @@ bool nZone::ShapeInfoOBB::isGetBoundingSphere() const {
     return true;
 }
 
-__attribute__((weak)) MtSphere nZone::ShapeInfoOBB::getBoundingSphere() const {
-    DDON_STUB("nZone::ShapeInfoOBB::getBoundingSphere")
-    __builtin_unreachable();
+MtSphere nZone::ShapeInfoOBB::getBoundingSphere() const {
+    MtSphere sphere;
+    mOBB.getBoundingSphere(sphere);
+    return sphere;
 }
 
 MtVector3 nZone::ShapeInfoOBB::getCenterPos() const {
@@ -2457,58 +3019,107 @@ MtVector3 nZone::ShapeInfoOBB::getCenterPos() const {
     return result;
 }
 
-__attribute__((weak)) void nZone::ShapeInfoOBB::setCenterPos(const MtVector3& pos) {
-    DDON_STUB("nZone::ShapeInfoOBB::setCenterPos")
-    /* stub */
+void nZone::ShapeInfoOBB::setCenterPos(const MtVector3& pos) {
+    mOBB.coord.m[3] += MtVector4(pos - getCenterPos(), 0.0f);
 }
 
-__attribute__((weak)) void nZone::ShapeInfoOBB::movePosition(const MtVector3& AddPos) {
-    DDON_STUB("nZone::ShapeInfoOBB::movePosition")
-    /* stub */
+void nZone::ShapeInfoOBB::movePosition(const MtVector3& AddPos) {
+    mOBB.coord.m[3] += MtVector4(AddPos, 0.0f);
 }
 
-__attribute__((weak)) void nZone::ShapeInfoOBB::movePosition(nZone::ShapeInfoBase& OutputShape, const MtVector3& AddPos) const {
-    DDON_STUB("nZone::ShapeInfoOBB::movePosition")
-    /* stub */
+void nZone::ShapeInfoOBB::movePosition(nZone::ShapeInfoBase& OutputShape, const MtVector3& AddPos) const {
+    nZone::ShapeInfoOBB& MyOutputClass = static_cast<nZone::ShapeInfoOBB&>(OutputShape);
+    MyOutputClass.mOBB = mOBB + AddPos;
 }
 
-__attribute__((weak)) void nZone::ShapeInfoOBB::rotation(const MtMatrix& RotateMatrix) {
-    DDON_STUB("nZone::ShapeInfoOBB::rotation")
-    /* stub */
+void nZone::ShapeInfoOBB::rotation(const MtMatrix& RotateMatrix) {
+    const MtVector4 pos = mOBB.coord.m[3];
+    mOBB = mOBB.transformFast(RotateMatrix);
+    mOBB.coord.m[3] = pos;
 }
 
-__attribute__((weak)) void nZone::ShapeInfoOBB::rotation(nZone::ShapeInfoBase& OutputShape, const MtMatrix& RotateMatrix) const {
-    DDON_STUB("nZone::ShapeInfoOBB::rotation")
-    /* stub */
+void nZone::ShapeInfoOBB::rotation(nZone::ShapeInfoBase& OutputShape, const MtMatrix& RotateMatrix) const {
+    ShapeInfoOBB& MyOutputClass = static_cast<ShapeInfoOBB&>(OutputShape);
+    MyOutputClass.mOBB = mOBB.transformFast(RotateMatrix);
+    MyOutputClass.mOBB.coord.m[3] = mOBB.coord.m[3];
 }
 
-__attribute__((weak)) void nZone::ShapeInfoOBB::mulMatrix(const MtMatrix& MulMatrix) {
-    DDON_STUB("nZone::ShapeInfoOBB::mulMatrix")
-    /* stub */
+void nZone::ShapeInfoOBB::mulMatrix(const MtMatrix& MulMatrix) {
+    MtOBB frame120(mOBB.transform(MulMatrix));
+    mOBB.extent.x = frame120.extent.x;
+    mOBB.extent.y = frame120.extent.y;
+    mOBB.extent.z = frame120.extent.z;
+    mOBB.extent.pad_ = 0.0f;
+    mOBB.coord.m[0].x = frame120.coord.m[0].x;
+    mOBB.coord.m[0].y = frame120.coord.m[0].y;
+    mOBB.coord.m[0].z = frame120.coord.m[0].z;
+    mOBB.coord.m[0].w = frame120.coord.m[0].w;
+    mOBB.coord.m[1] = frame120.coord.m[1];
+    mOBB.coord.m[2] = frame120.coord.m[2];
+    mOBB.coord.m[3] = frame120.coord.m[3];
 }
 
-__attribute__((weak)) void nZone::ShapeInfoOBB::mulMatrix(nZone::ShapeInfoBase& OutputShape, const MtMatrix& MulMatrix) const {
-    DDON_STUB("nZone::ShapeInfoOBB::mulMatrix")
-    /* stub */
+void nZone::ShapeInfoOBB::mulMatrix(nZone::ShapeInfoBase& OutputShape, const MtMatrix& MulMatrix) const {
+    MtOBB frame120(mOBB.transform(MulMatrix));
+    nZone::ShapeInfoOBB& MyOutputClass = static_cast<nZone::ShapeInfoOBB&>(OutputShape);
+    MyOutputClass.mOBB.extent.x = frame120.extent.x;
+    MyOutputClass.mOBB.extent.y = frame120.extent.y;
+    MyOutputClass.mOBB.extent.z = frame120.extent.z;
+    MyOutputClass.mOBB.extent.pad_ = 0.0f;
+    MyOutputClass.mOBB.coord.m[0].x = frame120.coord.m[0].x;
+    MyOutputClass.mOBB.coord.m[0].y = frame120.coord.m[0].y;
+    MyOutputClass.mOBB.coord.m[0].z = frame120.coord.m[0].z;
+    MyOutputClass.mOBB.coord.m[0].w = frame120.coord.m[0].w;
+    MyOutputClass.mOBB.coord.m[1] = frame120.coord.m[1];
+    MyOutputClass.mOBB.coord.m[2] = frame120.coord.m[2];
+    MyOutputClass.mOBB.coord.m[3] = frame120.coord.m[3];
 }
 
-__attribute__((weak)) f32 nZone::ShapeInfoOBB::calcWeight(const MtVector3& pos) const {
-    DDON_STUB("nZone::ShapeInfoOBB::calcWeight")
-    return {};
+f32 nZone::ShapeInfoOBB::calcWeight(const MtVector3& pos) const {
+    if (!mIsEnableExtendedDecay && mDecay >= 1.0f) {
+        f32 ret = isHit(pos) ? 1.0f : 0.0f;
+        return ret;
+    }
+    MtOBB decayOBB = mOBB;
+    if (mIsEnableExtendedDecay) {
+        decayOBB.extent.x *= mDecay;
+        decayOBB.extent.y *= mDecayY;
+        decayOBB.extent.z *= mDecayZ;
+    } else {
+        decayOBB.extent *= mDecay;
+    }
+    MtVector3 decayOBBNearPos = MtVector3::Zero;
+    f32 lenSqFromDecayOBB = MtCollision::sqrDistance(decayOBB, pos, decayOBBNearPos);
+    if (lenSqFromDecayOBB <= 0.0f) {
+        return 1.0f;
+    }
+    MtRay ray(decayOBBNearPos, (decayOBBNearPos - pos).normalize());
+    MtContact obbContact;
+    MtCollision::closest(mOBB, ray, &obbContact, nullptr);
+    f32 lenSq = (obbContact.pos - decayOBBNearPos).lengthSq();
+    if (lenSqFromDecayOBB >= lenSq) {
+        return 0.0f;
+    }
+    const f32 lenToOBB = __builtin_sqrtf(lenSq);
+    const f32 lenFromDecayOBB = __builtin_sqrtf(lenSqFromDecayOBB);
+    const f32 ret = lenToOBB > 0.0f ? 1.0f - lenFromDecayOBB / lenToOBB : 0.0f;
+    return ret;
 }
 
 static auto ddon_emit_0x01b88d20 __attribute__((used)) = &nZone::ShapeInfoOBB::getHeight;
 
-__attribute__((weak)) void nZone::ShapeInfoOBB::setHeight(f32 height) {
-    DDON_STUB("nZone::ShapeInfoOBB::setHeight")
-    /* stub */
+void nZone::ShapeInfoOBB::setHeight(f32 height) {
+    if (height >= 0.0f) {
+        MtVector3 axisY(mOBB.coord.m[1]);
+        MtVector3 move = axisY * (height - mOBB.extent.y * 2.0f) * 0.5f;
+        MtMatrix m = mOBB.coord;
+        m.m[3] += MtVector4(move, 0.0f);
+        mOBB.coord = m;
+        mOBB.extent.y = height > 0.0f ? height * 0.5f : 0.0f;
+    }
 }
 
-inline nZone::ShapeInfoOBB::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nZone::ShapeInfoOBB::MyDTI nZone::ShapeInfoOBB::DTI("nZone::ShapeInfoOBB", &::nZone::ShapeInfoBase::DTI, 112ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* nZone::ShapeInfoOBB::MyDTI::newInstance() const {
+MtObject* nZone::ShapeInfoOBB::MyDTI::newInstance() const {
     return new (16u) ::nZone::ShapeInfoOBB;
 }
 
@@ -2521,10 +3132,24 @@ void* nZone::ShapeInfoPanel::operator new(size_t sz, u32 align) {
 }
 
 nZone::ShapeInfoPanel::ShapeInfoPanel() {
-    mVertex[0] = MtVector3(50.0f, 0.0f, 50.0f);
-    mVertex[1] = MtVector3(50.0f, 0.0f, -50.0f);
-    mVertex[2] = MtVector3(-50.0f, 0.0f, -50.0f);
-    mVertex[3] = MtVector3(-50.0f, 0.0f, 50.0f);
+    mDecay = 1.0f;
+    mIsNativeData = false;
+    mVertex[0].x = 50.0f;
+    mVertex[0].y = 0.0f;
+    mVertex[0].z = 50.0f;
+    mVertex[0].pad_ = 0.0f;
+    mVertex[1].x = 50.0f;
+    mVertex[1].y = 0.0f;
+    mVertex[1].z = -50.0f;
+    mVertex[1].pad_ = 0.0f;
+    mVertex[2].x = -50.0f;
+    mVertex[2].y = 0.0f;
+    mVertex[2].z = -50.0f;
+    mVertex[2].pad_ = 0.0f;
+    mVertex[3].x = -50.0f;
+    mVertex[3].y = 0.0f;
+    mVertex[3].z = 50.0f;
+    mVertex[3].pad_ = 0.0f;
 }
 
 nZone::ShapeInfoPanel::~ShapeInfoPanel() {
@@ -2537,9 +3162,26 @@ void nZone::ShapeInfoPanel::createProperty(MtPropertyList& s) {
     s << ::MtProperty(static_cast<MtObject*>(this), "Shift Diagonal", static_cast<MT_MFUNC>(&::nZone::ShapeInfoPanel::shiftDiagonal), 10u);
 }
 
-__attribute__((weak)) bool nZone::ShapeInfoPanel::copy(const nZone::ShapeInfoBase& copyShape) {
-    DDON_STUB("nZone::ShapeInfoPanel::copy")
-    return {};
+bool nZone::ShapeInfoPanel::copy(const nZone::ShapeInfoBase& copyShape) {
+    mDecay = copyShape.mDecay;
+    const nZone::ShapeInfoPanel& panel = static_cast<const nZone::ShapeInfoPanel&>(copyShape);
+    mVertex[0].x = panel.mVertex[0].x;
+    mVertex[0].y = panel.mVertex[0].y;
+    mVertex[0].z = panel.mVertex[0].z;
+    mVertex[0].pad_ = 0.0f;
+    mVertex[1].x = panel.mVertex[1].x;
+    mVertex[1].y = panel.mVertex[1].y;
+    mVertex[1].z = panel.mVertex[1].z;
+    mVertex[1].pad_ = 0.0f;
+    mVertex[2].x = panel.mVertex[2].x;
+    mVertex[2].y = panel.mVertex[2].y;
+    mVertex[2].z = panel.mVertex[2].z;
+    mVertex[2].pad_ = 0.0f;
+    mVertex[3].x = panel.mVertex[3].x;
+    mVertex[3].y = panel.mVertex[3].y;
+    mVertex[3].z = panel.mVertex[3].z;
+    mVertex[3].pad_ = 0.0f;
+    return true;
 }
 
 void nZone::ShapeInfoPanel::applyWorldOffset(const MtVector3& offset) {
@@ -2561,7 +3203,7 @@ nZone::ShapeInfoBase::SHAPE_TYPE nZone::ShapeInfoPanel::getShapeType() const {
     return SHAPE_TYPE_PANEL;
 }
 
-__attribute__((weak)) bool nZone::ShapeInfoPanel::isHit(const MtVector3& pos) const {
+bool nZone::ShapeInfoPanel::isHit(const MtVector3& pos) const {
     const MtTriangle triangle[2] = {
         MtTriangle(mVertex[3], mVertex[0], mVertex[1]),
         MtTriangle(mVertex[2], mVertex[3], mVertex[1]),
@@ -2571,7 +3213,7 @@ __attribute__((weak)) bool nZone::ShapeInfoPanel::isHit(const MtVector3& pos) co
     return ret;
 }
 
-__attribute__((weak)) bool nZone::ShapeInfoPanel::isHitLineSegment(const MtLineSegment& ls) const {
+bool nZone::ShapeInfoPanel::isHitLineSegment(const MtLineSegment& ls) const {
     const MtTriangle triangle[2] = {
         MtTriangle(mVertex[3], mVertex[0], mVertex[1]),
         MtTriangle(mVertex[2], mVertex[3], mVertex[1]),
@@ -2579,7 +3221,7 @@ __attribute__((weak)) bool nZone::ShapeInfoPanel::isHitLineSegment(const MtLineS
     return MtCollision::intersect(triangle[0], ls) || MtCollision::intersect(triangle[1], ls);
 }
 
-__attribute__((weak)) bool nZone::ShapeInfoPanel::isHitConvex(const MtGeomConvex& convex) const {
+bool nZone::ShapeInfoPanel::isHitConvex(const MtGeomConvex& convex) const {
     const MtTriangle triangle[2] = {
         MtTriangle(mVertex[3], mVertex[0], mVertex[1]),
         MtTriangle(mVertex[2], mVertex[3], mVertex[1]),
@@ -2587,9 +3229,29 @@ __attribute__((weak)) bool nZone::ShapeInfoPanel::isHitConvex(const MtGeomConvex
     return convex.isIntersect(triangle[0]) || convex.isIntersect(triangle[1]);
 }
 
-__attribute__((weak)) bool nZone::ShapeInfoPanel::isIntersectAABB(const MtAABB& aabb) const {
-    DDON_STUB("nZone::ShapeInfoPanel::isIntersectAABB")
-    return {};
+bool nZone::ShapeInfoPanel::isIntersectAABB(const MtAABB& aabb) const {
+    MtAABB myAABB(getAABB());
+    if (myAABB.minpos.x > aabb.maxpos.x) {
+        return false;
+    } else {
+        if (aabb.minpos.x > myAABB.maxpos.x) {
+            return false;
+        } else {
+            if (myAABB.minpos.z > aabb.maxpos.z) {
+                return false;
+            } else {
+                if (aabb.minpos.z > myAABB.maxpos.z) {
+                    return false;
+                } else {
+                    if (myAABB.minpos.y > aabb.maxpos.y) {
+                        return false;
+                    } else {
+                        return !(aabb.minpos.y > myAABB.maxpos.y);
+                    }
+                }
+            }
+        }
+    }
 }
 
 __attribute__((weak)) bool nZone::ShapeInfoPanel::getClosest(const MtVector3& pos, MtContact& contact) const {
@@ -2598,7 +3260,6 @@ __attribute__((weak)) bool nZone::ShapeInfoPanel::getClosest(const MtVector3& po
 }
 
 void nZone::ShapeInfoPanel::loadBinary(MtDataReader& r) {
-    // Approximate from the ELF
     f32 t0 = r.readF32();
     mDecay = t0;
     u32 t1 = r.mSeekPt;
@@ -2625,7 +3286,6 @@ void nZone::ShapeInfoPanel::loadBinary(MtDataReader& r) {
 }
 
 void nZone::ShapeInfoPanel::saveBinary(MtDataWriter& w) {
-    // Approximate from the ELF
     w.writeF32(mDecay);
     bool t0 = mIsNativeData;
     if (w.mSeekPt >= w.mBufsiz) {
@@ -2640,18 +3300,29 @@ bool nZone::ShapeInfoPanel::isGetAABB() const {
     return true;
 }
 
-__attribute__((weak)) MtAABB nZone::ShapeInfoPanel::getAABB() const {
-    DDON_STUB("nZone::ShapeInfoPanel::getAABB")
-    __builtin_unreachable();
+MtAABB nZone::ShapeInfoPanel::getAABB() const {
+    MtAABB aabb(mVertex[0], mVertex[0]);
+    for (u32 i = 1; i < 4; ++i) {
+        aabb.inflate(mVertex[i]);
+    }
+    return aabb;
 }
 
 bool nZone::ShapeInfoPanel::isGetBoundingSphere() const {
     return true;
 }
 
-__attribute__((weak)) MtSphere nZone::ShapeInfoPanel::getBoundingSphere() const {
-    DDON_STUB("nZone::ShapeInfoPanel::getBoundingSphere")
-    __builtin_unreachable();
+MtSphere nZone::ShapeInfoPanel::getBoundingSphere() const {
+    const MtVector3 center = getCenterPos();
+    f32 DistanceMaxSq = 0.0f;
+    for (u32 i = 0; i < 4; i++) {
+        const MtVector3 DiffVector = mVertex[i] - center;
+        const f32 DistanceNowSq = DiffVector.lengthSq();
+        if (DistanceNowSq > DistanceMaxSq) {
+            DistanceMaxSq = DistanceNowSq;
+        }
+    }
+    return MtSphere(center, sqrtf(DistanceMaxSq));
 }
 
 MtVector3 nZone::ShapeInfoPanel::getCenterPos() const {
@@ -2669,7 +3340,6 @@ __attribute__((weak)) void nZone::ShapeInfoPanel::setCenterPos(const MtVector3& 
 }
 
 void nZone::ShapeInfoPanel::movePosition(const MtVector3& AddPos) {
-    // Approximate from the ELF
     const f32 t0 = AddPos.y;
     const f32 t1 = AddPos.z;
     mVertex[0].x = mVertex[0].x + AddPos.x;
@@ -2696,29 +3366,72 @@ void nZone::ShapeInfoPanel::movePosition(const MtVector3& AddPos) {
     mVertex[3].pad_ = 0.0f;
 }
 
-__attribute__((weak)) void nZone::ShapeInfoPanel::movePosition(nZone::ShapeInfoBase& OutputShape, const MtVector3& AddPos) const {
-    DDON_STUB("nZone::ShapeInfoPanel::movePosition")
-    /* stub */
+void nZone::ShapeInfoPanel::movePosition(nZone::ShapeInfoBase& OutputShape, const MtVector3& AddPos) const {
+    const f32 t0 = mVertex[0].y;
+    const f32 t1 = AddPos.y;
+    const f32 t2 = mVertex[0].z;
+    const f32 t3 = AddPos.z;
+    nZone::ShapeInfoPanel& MyOutputClass = static_cast<nZone::ShapeInfoPanel&>(OutputShape);
+    MyOutputClass.mVertex[0].x = mVertex[0].x + AddPos.x;
+    MyOutputClass.mVertex[0].y = t0 + t1;
+    MyOutputClass.mVertex[0].z = t2 + t3;
+    MyOutputClass.mVertex[0].pad_ = 0.0f;
+    const f32 t4 = mVertex[1].y;
+    const f32 t5 = AddPos.y;
+    const f32 t6 = mVertex[1].z;
+    const f32 t7 = AddPos.z;
+    MyOutputClass.mVertex[1].x = mVertex[1].x + AddPos.x;
+    MyOutputClass.mVertex[1].y = t4 + t5;
+    MyOutputClass.mVertex[1].z = t6 + t7;
+    MyOutputClass.mVertex[1].pad_ = 0.0f;
+    const f32 t8 = mVertex[2].y;
+    const f32 t9 = AddPos.y;
+    const f32 t10 = mVertex[2].z;
+    const f32 t11 = AddPos.z;
+    MyOutputClass.mVertex[2].x = mVertex[2].x + AddPos.x;
+    MyOutputClass.mVertex[2].y = t8 + t9;
+    MyOutputClass.mVertex[2].z = t10 + t11;
+    MyOutputClass.mVertex[2].pad_ = 0.0f;
+    const f32 t12 = mVertex[3].y;
+    const f32 t13 = AddPos.y;
+    const f32 t14 = mVertex[3].z;
+    const f32 t15 = AddPos.z;
+    MyOutputClass.mVertex[3].x = mVertex[3].x + AddPos.x;
+    MyOutputClass.mVertex[3].y = t12 + t13;
+    MyOutputClass.mVertex[3].z = t14 + t15;
+    MyOutputClass.mVertex[3].pad_ = 0.0f;
 }
 
-__attribute__((weak)) void nZone::ShapeInfoPanel::rotation(const MtMatrix& RotateMatrix) {
-    DDON_STUB("nZone::ShapeInfoPanel::rotation")
-    /* stub */
+void nZone::ShapeInfoPanel::rotation(const MtMatrix& RotateMatrix) {
+    const MtVector3 center = getCenterPos();
+    for (u32 i = 0; i < VERTEX_NUM; i++) {
+        const MtVector3 CenterToPos = mVertex[i] - center;
+        const MtVector3 CenterToPosT = CenterToPos.transformNormal(RotateMatrix);
+        mVertex[i] = center + CenterToPosT;
+    }
 }
 
-__attribute__((weak)) void nZone::ShapeInfoPanel::rotation(nZone::ShapeInfoBase& OutputShape, const MtMatrix& RotateMatrix) const {
-    DDON_STUB("nZone::ShapeInfoPanel::rotation")
-    /* stub */
+void nZone::ShapeInfoPanel::rotation(nZone::ShapeInfoBase& OutputShape, const MtMatrix& RotateMatrix) const {
+    ShapeInfoPanel& MyOutputClass = static_cast<ShapeInfoPanel&>(OutputShape);
+    const MtVector3 center = getCenterPos();
+    for (u32 i = 0; i < VERTEX_NUM; i++) {
+        const MtVector3 CenterToPos = mVertex[i] - center;
+        const MtVector3 CenterToPosT = CenterToPos.transformNormal(RotateMatrix);
+        MyOutputClass.mVertex[i] = center + CenterToPosT;
+    }
 }
 
-__attribute__((weak)) void nZone::ShapeInfoPanel::mulMatrix(const MtMatrix& MulMatrix) {
-    DDON_STUB("nZone::ShapeInfoPanel::mulMatrix")
-    /* stub */
+void nZone::ShapeInfoPanel::mulMatrix(const MtMatrix& MulMatrix) {
+    for (u32 i = 0; i < 4; i++) {
+        mVertex[i] = mVertex[i].transform(MulMatrix);
+    }
 }
 
-__attribute__((weak)) void nZone::ShapeInfoPanel::mulMatrix(nZone::ShapeInfoBase& OutputShape, const MtMatrix& MulMatrix) const {
-    DDON_STUB("nZone::ShapeInfoPanel::mulMatrix")
-    /* stub */
+void nZone::ShapeInfoPanel::mulMatrix(nZone::ShapeInfoBase& OutputShape, const MtMatrix& MulMatrix) const {
+    ShapeInfoPanel& MyOutputClass = static_cast<ShapeInfoPanel&>(OutputShape);
+    for (u32 i = 0; i < 4; i++) {
+        MyOutputClass.mVertex[i] = mVertex[i].transform(MulMatrix);
+    }
 }
 
 void nZone::ShapeInfoPanel::shiftDiagonal() {
@@ -2763,18 +3476,24 @@ void nZone::ShapeInfoPanel::reversePanelDirection() {
     mVertex[3].pad_ = 0.0f;
 }
 
-__attribute__((weak)) MtTriangle nZone::ShapeInfoPanel::getTriangle(u32 index) const {
-    DDON_STUB("nZone::ShapeInfoPanel::getTriangle")
-    __builtin_unreachable();
+MtTriangle nZone::ShapeInfoPanel::getTriangle(u32 index) const {
+    MtTriangle tri;
+    switch (index) {
+    case 0:
+        tri.initialize(mVertex[3], mVertex[0], mVertex[1]);
+        break;
+    case 1:
+        tri.initialize(mVertex[2], mVertex[3], mVertex[1]);
+        break;
+    default:
+        tri.initialize(MtVector3::AxisX, MtVector3::AxisY, MtVector3::AxisZ);
+        break;
+    }
+    return tri;
 }
 
-inline nZone::ShapeInfoPanel::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nZone::ShapeInfoPanel::MyDTI nZone::ShapeInfoPanel::DTI("nZone::ShapeInfoPanel", &::nZone::ShapeInfoBase::DTI, 80ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* nZone::ShapeInfoPanel::MyDTI::newInstance() const {
-    DDON_STUB("nZone::ShapeInfoPanel::MyDTI::newInstance")
-    return nullptr;
+MtObject* nZone::ShapeInfoPanel::MyDTI::newInstance() const {
+    return new (16u) ::nZone::ShapeInfoPanel;
 }
 
 const MtDTI& nZone::ShapeInfoPoint::getDTI() const {
@@ -2789,9 +3508,14 @@ void nZone::ShapeInfoPoint::createProperty(MtPropertyList& s) {
     s << ::MtProperty(static_cast<MtObject*>(this), "mPos", &mPos, 0u, 0u);
 }
 
-__attribute__((weak)) bool nZone::ShapeInfoPoint::copy(const nZone::ShapeInfoBase& copyShape) {
-    DDON_STUB("nZone::ShapeInfoPoint::copy")
-    return {};
+bool nZone::ShapeInfoPoint::copy(const nZone::ShapeInfoBase& copyShape) {
+    mDecay = copyShape.mDecay;
+    const nZone::ShapeInfoPoint& point = static_cast<const nZone::ShapeInfoPoint&>(copyShape);
+    mPos.x = point.mPos.x;
+    mPos.y = point.mPos.y;
+    mPos.z = point.mPos.z;
+    mPos.pad_ = 0.0f;
+    return true;
 }
 
 void nZone::ShapeInfoPoint::applyWorldOffset(const MtVector3& offset) {
@@ -2840,13 +3564,38 @@ bool nZone::ShapeInfoPoint::isIntersectAABB(const MtAABB& aabb) const {
     }
 }
 
-__attribute__((weak)) bool nZone::ShapeInfoPoint::getClosest(const MtVector3& pos, MtContact& contact) const {
-    DDON_STUB("nZone::ShapeInfoPoint::getClosest")
-    return {};
+bool nZone::ShapeInfoPoint::getClosest(const MtVector3& pos, MtContact& contact) const {
+    const f32 t0 = mPos.x;
+    const f32 t1 = mPos.y;
+    const f32 t2 = pos.x;
+    const f32 t3 = pos.y;
+    const f32 t4 = pos.z;
+    const f32 t5 = mPos.z;
+    if (1.1920929e-7f > ::__builtin_sqrtf((((t2 - t0) * (t2 - t0)) + ((t3 - t1) * (t3 - t1))) + ((t4 - t5) * (t4 - t5)))) {
+        contact.pos.x = t0;
+        contact.pos.y = t1;
+        contact.pos.z = t5;
+        contact.pos.pad_ = 0.0f;
+        contact.normal.x = t2 - t0;
+        contact.normal.y = t3 - t1;
+        contact.normal.z = t4 - t5;
+    } else {
+        contact.pos.x = t0;
+        contact.pos.y = t1;
+        contact.pos.z = t5;
+        contact.pos.pad_ = 0.0f;
+        contact.normal.x = (t2 - t0) * (1.0f / ::__builtin_sqrtf((((t2 - t0) * (t2 - t0)) + ((t3 - t1) * (t3 - t1))) + ((t4 - t5) * (t4 - t5))));
+        contact.normal.y = (t3 - t1) * (1.0f / ::__builtin_sqrtf((((t2 - t0) * (t2 - t0)) + ((t3 - t1) * (t3 - t1))) + ((t4 - t5) * (t4 - t5))));
+        contact.normal.z = (t4 - t5) * (1.0f / ::__builtin_sqrtf((((t2 - t0) * (t2 - t0)) + ((t3 - t1) * (t3 - t1))) + ((t4 - t5) * (t4 - t5))));
+    }
+    contact.normal.pad_ = 0.0f;
+    contact.distance = ::__builtin_sqrtf((((t2 - t0) * (t2 - t0)) + ((t3 - t1) * (t3 - t1))) + ((t4 - t5) * (t4 - t5)));
+    contact.toi = 0.0f;
+    contact.bFind = 1.1920929e-7f > ::__builtin_sqrtf((((t2 - t0) * (t2 - t0)) + ((t3 - t1) * (t3 - t1))) + ((t4 - t5) * (t4 - t5)));
+    return contact.bFind;
 }
 
 void nZone::ShapeInfoPoint::loadBinary(MtDataReader& r) {
-    // Approximate from the ELF
     f32 t0 = r.readF32();
     mDecay = t0;
     u32 t1 = r.mSeekPt;
@@ -2873,7 +3622,6 @@ void nZone::ShapeInfoPoint::loadBinary(MtDataReader& r) {
 }
 
 void nZone::ShapeInfoPoint::saveBinary(MtDataWriter& w) {
-    // Approximate from the ELF
     w.writeF32(mDecay);
     bool t0 = mIsNativeData;
     if (w.mSeekPt >= w.mBufsiz) {
@@ -2888,9 +3636,8 @@ bool nZone::ShapeInfoPoint::isGetAABB() const {
     return true;
 }
 
-__attribute__((weak)) MtAABB nZone::ShapeInfoPoint::getAABB() const {
-    DDON_STUB("nZone::ShapeInfoPoint::getAABB")
-    __builtin_unreachable();
+MtAABB nZone::ShapeInfoPoint::getAABB() const {
+    return ::MtAABB(::MtVector3(mPos.x + -1.0f, mPos.y + -1.0f, -1.0f + mPos.z), ::MtVector3(mPos.x + 1.0f, mPos.y + 1.0f, mPos.z + 1.0f));
 }
 
 MtVector3 nZone::ShapeInfoPoint::getCenterPos() const {
@@ -2910,26 +3657,33 @@ void nZone::ShapeInfoPoint::movePosition(const MtVector3& AddPos) {
     mPos.z = AddPos.z + mPos.z;
 }
 
-__attribute__((weak)) void nZone::ShapeInfoPoint::movePosition(nZone::ShapeInfoBase& OutputShape, const MtVector3& AddPos) const {
-    DDON_STUB("nZone::ShapeInfoPoint::movePosition")
-    /* stub */
+void nZone::ShapeInfoPoint::movePosition(nZone::ShapeInfoBase& OutputShape, const MtVector3& AddPos) const {
+    const f32 t0 = mPos.y;
+    const f32 t1 = AddPos.y;
+    const f32 t2 = mPos.z;
+    const f32 t3 = AddPos.z;
+    nZone::ShapeInfoPoint& MyOutputClass = static_cast<nZone::ShapeInfoPoint&>(OutputShape);
+    MyOutputClass.mPos.x = mPos.x + AddPos.x;
+    MyOutputClass.mPos.y = t0 + t1;
+    MyOutputClass.mPos.z = t2 + t3;
+    MyOutputClass.mPos.pad_ = 0.0f;
 }
 
-__attribute__((weak)) void nZone::ShapeInfoPoint::mulMatrix(const MtMatrix& MulMatrix) {
-    DDON_STUB("nZone::ShapeInfoPoint::mulMatrix")
-    /* stub */
+void nZone::ShapeInfoPoint::mulMatrix(const MtMatrix& MulMatrix) {
+    const MtVector4 t0 = MulMatrix.m[0], t2 = MulMatrix.m[1], t3 = MulMatrix.m[2], t4 = MulMatrix.m[3];
+    const f32 t1 = mPos.x, t5 = mPos.y, t6 = mPos.z;
+    mPos.x = t1 * t0.x + t5 * t2.x + t6 * t3.x + t4.x;
+    mPos.y = t1 * t0.y + t5 * t2.y + t6 * t3.y + t4.y;
+    mPos.z = t1 * t0.z + t5 * t2.z + t6 * t3.z + t4.z;
+    mPos.pad_ = 0.0f;
 }
 
-__attribute__((weak)) void nZone::ShapeInfoPoint::mulMatrix(nZone::ShapeInfoBase& OutputShape, const MtMatrix& MulMatrix) const {
-    DDON_STUB("nZone::ShapeInfoPoint::mulMatrix")
-    /* stub */
+void nZone::ShapeInfoPoint::mulMatrix(nZone::ShapeInfoBase& OutputShape, const MtMatrix& MulMatrix) const {
+    ShapeInfoPoint& MyOutputClass = static_cast<ShapeInfoPoint&>(OutputShape);
+    MyOutputClass.mPos = mPos.transform(MulMatrix);
 }
 
-inline nZone::ShapeInfoPoint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nZone::ShapeInfoPoint::MyDTI nZone::ShapeInfoPoint::DTI("nZone::ShapeInfoPoint", &::nZone::ShapeInfoBase::DTI, 32ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* nZone::ShapeInfoPoint::MyDTI::newInstance() const {
+MtObject* nZone::ShapeInfoPoint::MyDTI::newInstance() const {
     return new (16u) ::nZone::ShapeInfoPoint;
 }
 
@@ -2958,9 +3712,11 @@ void nZone::ShapeInfoSphere::createProperty(MtPropertyList& s) {
     s << ::MtProperty(static_cast<MtObject*>(this), "mSphere", &mSphere, 0u, 0u);
 }
 
-__attribute__((weak)) bool nZone::ShapeInfoSphere::copy(const nZone::ShapeInfoBase& copyShape) {
-    DDON_STUB("nZone::ShapeInfoSphere::copy")
-    return {};
+bool nZone::ShapeInfoSphere::copy(const nZone::ShapeInfoBase& copyShape) {
+    mDecay = copyShape.mDecay;
+    const nZone::ShapeInfoSphere& sphere = static_cast<const nZone::ShapeInfoSphere&>(copyShape);
+    mSphere = sphere.mSphere;
+    return true;
 }
 
 void nZone::ShapeInfoSphere::applyWorldOffset(const MtVector3& offset) {
@@ -2991,13 +3747,11 @@ bool nZone::ShapeInfoSphere::isIntersectAABB(const MtAABB& aabb) const {
     return ::MtCollision::intersect(aabb, mSphere);
 }
 
-__attribute__((weak)) bool nZone::ShapeInfoSphere::getClosest(const MtVector3& pos, MtContact& contact) const {
-    DDON_STUB("nZone::ShapeInfoSphere::getClosest")
-    return {};
+bool nZone::ShapeInfoSphere::getClosest(const MtVector3& pos, MtContact& contact) const {
+    return ::MtCollision::closest(mSphere, pos, &contact);
 }
 
 void nZone::ShapeInfoSphere::loadBinary(MtDataReader& r) {
-    // Approximate from the ELF
     f32 t0 = r.readF32();
     mDecay = t0;
     u32 t1 = r.mSeekPt;
@@ -3024,7 +3778,6 @@ void nZone::ShapeInfoSphere::loadBinary(MtDataReader& r) {
 }
 
 void nZone::ShapeInfoSphere::saveBinary(MtDataWriter& w) {
-    // Approximate from the ELF
     w.writeF32(mDecay);
     bool t0 = mIsNativeData;
     if (w.mSeekPt >= w.mBufsiz) {
@@ -3039,20 +3792,16 @@ bool nZone::ShapeInfoSphere::isGetAABB() const {
     return true;
 }
 
-__attribute__((weak)) MtAABB nZone::ShapeInfoSphere::getAABB() const {
-    MtAABB aabb;
-    aabb.minpos = MtVector3(mSphere.pos.x - mSphere.r, mSphere.pos.y - mSphere.r, mSphere.pos.z - mSphere.r);
-    aabb.maxpos = MtVector3(mSphere.pos.x + mSphere.r, mSphere.pos.y + mSphere.r, mSphere.pos.z + mSphere.r);
-    return aabb;
+MtAABB nZone::ShapeInfoSphere::getAABB() const {
+    return ::MtAABB(::MtVector3(mSphere.pos.x - mSphere.r, mSphere.pos.y - mSphere.r, mSphere.pos.z - mSphere.r), ::MtVector3(mSphere.r + mSphere.pos.x, mSphere.r + mSphere.pos.y, mSphere.r + mSphere.pos.z));
 }
 
 bool nZone::ShapeInfoSphere::isGetBoundingSphere() const {
     return true;
 }
 
-__attribute__((weak)) MtSphere nZone::ShapeInfoSphere::getBoundingSphere() const {
-    DDON_STUB("nZone::ShapeInfoSphere::getBoundingSphere")
-    __builtin_unreachable();
+MtSphere nZone::ShapeInfoSphere::getBoundingSphere() const {
+    return mSphere;
 }
 
 MtVector3 nZone::ShapeInfoSphere::getCenterPos() const {
@@ -3078,9 +3827,9 @@ void nZone::ShapeInfoSphere::movePosition(const MtVector3& AddPos) {
     mSphere.pos.z = mSphere.pos.z + t1;
 }
 
-__attribute__((weak)) void nZone::ShapeInfoSphere::movePosition(nZone::ShapeInfoBase& OutputShape, const MtVector3& AddPos) const {
-    DDON_STUB("nZone::ShapeInfoSphere::movePosition")
-    /* stub */
+void nZone::ShapeInfoSphere::movePosition(nZone::ShapeInfoBase& OutputShape, const MtVector3& AddPos) const {
+    ShapeInfoSphere& MyOutputClass = static_cast<ShapeInfoSphere&>(OutputShape);
+    MyOutputClass.mSphere = mSphere + AddPos;
 }
 
 __attribute__((weak)) void nZone::ShapeInfoSphere::mulMatrix(const MtMatrix& MulMatrix) {
@@ -3093,22 +3842,29 @@ __attribute__((weak)) void nZone::ShapeInfoSphere::mulMatrix(nZone::ShapeInfoBas
     /* stub */
 }
 
-__attribute__((weak)) f32 nZone::ShapeInfoSphere::calcWeight(const MtVector3& pos) const {
-    DDON_STUB("nZone::ShapeInfoSphere::calcWeight")
-    return {};
+f32 nZone::ShapeInfoSphere::calcWeight(const MtVector3& pos) const {
+    if (mDecay >= 1.0f) {
+        if (!isHit(pos)) {
+            return 0.0f;
+        } else {
+            return 1.0f;
+        }
+    } else {
+        if (((((pos.x - mSphere.pos.x) * (pos.x - mSphere.pos.x)) + ((pos.y - mSphere.pos.y) * (pos.y - mSphere.pos.y))) + ((pos.z - mSphere.pos.z) * (pos.z - mSphere.pos.z))) >= (mSphere.r * mSphere.r)) {
+            return 0.0f;
+        } else {
+            if (((mDecay * mSphere.r) * (mDecay * mSphere.r)) >= ((((pos.x - mSphere.pos.x) * (pos.x - mSphere.pos.x)) + ((pos.y - mSphere.pos.y) * (pos.y - mSphere.pos.y))) + ((pos.z - mSphere.pos.z) * (pos.z - mSphere.pos.z)))) {
+                return 1.0f;
+            } else {
+                return 1.0f - ((::__builtin_sqrtf((((pos.x - mSphere.pos.x) * (pos.x - mSphere.pos.x)) + ((pos.y - mSphere.pos.y) * (pos.y - mSphere.pos.y))) + ((pos.z - mSphere.pos.z) * (pos.z - mSphere.pos.z))) - ::__builtin_sqrtf((mDecay * mSphere.r) * (mDecay * mSphere.r))) / (::__builtin_sqrtf(mSphere.r * mSphere.r) - ::__builtin_sqrtf((mDecay * mSphere.r) * (mDecay * mSphere.r))));
+            }
+        }
+    }
 }
 
-inline nZone::ShapeInfoSphere::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nZone::ShapeInfoSphere::MyDTI nZone::ShapeInfoSphere::DTI("nZone::ShapeInfoSphere", &::nZone::ShapeInfoBase::DTI, 32ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* nZone::ShapeInfoSphere::MyDTI::newInstance() const {
+MtObject* nZone::ShapeInfoSphere::MyDTI::newInstance() const {
     return new (16u) ::nZone::ShapeInfoSphere;
 }
-
-inline nZone::cAllocaterIntermediate::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nZone::cAllocaterIntermediate::MyDTI nZone::cAllocaterIntermediate::DTI("nZone::cAllocaterIntermediate", &::MtObject::DTI, 8ul, 0u, 1u);
 
 MtObject* nZone::cAllocaterIntermediate::MyDTI::newInstance() const {
     return nullptr;
@@ -3122,7 +3878,7 @@ void* nZone::cContentsPool::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nZone::cContentsPool::DTI)->memAlloc(sz, align, ::nZone::cContentsPool::DTI.mID);
 }
 
-__attribute__((noinline)) nZone::cContentsPool::cContentsPool() {
+nZone::cContentsPool::cContentsPool() {
     mContentsListArray.setAutoDelete(true);
     mFlgNativeData = false;
 }
@@ -3136,12 +3892,40 @@ void nZone::cContentsPool::createProperty(MtPropertyList& s) {
     s << ::MtProperty(static_cast<MtObject*>(this), "mFlgNativeData", &mFlgNativeData, 0u, 0u);
 }
 
-__attribute__((weak)) const nZone::cContentsPool& nZone::cContentsPool::operator=(const nZone::cContentsPool& src) {
-    DDON_STUB("nZone::cContentsPool::operator=")
-    __builtin_unreachable();
+const nZone::cContentsPool& nZone::cContentsPool::operator=(const nZone::cContentsPool& src) {
+    const u32 ContentsListNum = src.getContentsListNum();
+    mContentsListArray.resize(ContentsListNum);
+    for (u32 i = 0; i < ContentsListNum; ++i) {
+        cContentsList* pSrcContentsList = src.getContentsList(i);
+        if (pSrcContentsList == nullptr) {
+            continue;
+        }
+        cContentsList* pDestContentsList = getContentsList(i);
+        if (pDestContentsList == nullptr) {
+            pDestContentsList = new (16u) cContentsList(pSrcContentsList->mGroupID);
+            mContentsListArray[i] = pDestContentsList;
+        } else {
+            pDestContentsList->copyGroupID(*pSrcContentsList);
+        }
+        const u32 ContentsNum = pSrcContentsList->getZoneContentsNum();
+        pDestContentsList->mZoneContentsArray.resize(ContentsNum);
+        for (u32 j = 0; j < ContentsNum; ++j) {
+            cZoneContents* pSrcContents = pSrcContentsList->getZoneContents(j);
+            if (pSrcContents == nullptr) {
+                continue;
+            }
+            cZoneContents* pDestContents = pDestContentsList->getZoneContents(j);
+            if (pDestContents == nullptr) {
+                pDestContents = static_cast<cZoneContents*>(pSrcContents->getDTI().newInstance());
+                pDestContentsList->mZoneContentsArray[j] = pDestContents;
+            }
+            pDestContents->copyMainFromGame(pSrcContents);
+        }
+    }
+    return *this;
 }
 
-__attribute__((weak)) bool nZone::cContentsPool::loadBeforeAllocateAlign4(nCollisionUtil::LoadBuffer& buffer, u32 ContentsListNum) {
+bool nZone::cContentsPool::loadBeforeAllocateAlign4(nCollisionUtil::LoadBuffer& buffer, u32 ContentsListNum) {
     clearContents();
     mContentsListArray.reserve(ContentsListNum);
     for (u32 i = 0; i < ContentsListNum; i++) {
@@ -3172,7 +3956,6 @@ bool nZone::cContentsPool::save(MtDataWriter& w) {
 }
 
 __attribute__((weak)) void nZone::cContentsPool::clearContents() {
-    // Approximate from the ELF
     u32 v0_8 = mContentsListArray.mLength;
     if (mFlgNativeData) {
         if (v0_8 != 0) {
@@ -3216,18 +3999,12 @@ __attribute__((weak)) void nZone::cContentsPool::clearContents() {
     mContentsListArray.mLength = 0;
 }
 
-__attribute__((weak)) void nZone::cContentsPool::copyObjectProperty(MtObject* pDest, MtObject* pSrc) {
-    DDON_STUB("nZone::cContentsPool::copyObjectProperty")
-    /* stub */
+void nZone::cContentsPool::copyObjectProperty(MtObject* pDest, MtObject* pSrc) {
+    ::nCollision::copyObject(pSrc, pDest, false, 0u);
 }
 
-inline nZone::cContentsPool::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nZone::cContentsPool::MyDTI nZone::cContentsPool::DTI("nZone::cContentsPool", &::MtObject::DTI, 48ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* nZone::cContentsPool::MyDTI::newInstance() const {
-    DDON_STUB("nZone::cContentsPool::MyDTI::newInstance")
-    return nullptr;
+MtObject* nZone::cContentsPool::MyDTI::newInstance() const {
+    return new (16u) ::nZone::cContentsPool;
 }
 
 const MtDTI& nZone::cContentsPool::cContentsList::getDTI() const {
@@ -3247,11 +4024,7 @@ void nZone::cContentsPool::cContentsList::createProperty(MtPropertyList& s) {
 
 static auto ddon_emit_0x01b88de0 __attribute__((used)) = &nZone::cContentsPool::cContentsList::getZoneContentsNum;
 
-inline nZone::cContentsPool::cContentsList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nZone::cContentsPool::cContentsList::MyDTI nZone::cContentsPool::cContentsList::DTI("nZone::cContentsPool::cContentsList", &::MtObject::DTI, 128ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* nZone::cContentsPool::cContentsList::MyDTI::newInstance() const {
+MtObject* nZone::cContentsPool::cContentsList::MyDTI::newInstance() const {
     return new (16u) ::nZone::cContentsPool::cContentsList(-1);
 }
 
@@ -3373,7 +4146,7 @@ __attribute__((weak)) void nZone::cLayoutElement::copyFromSystem(cZoneLayout* pO
     /* stub */
 }
 
-__attribute__((weak)) bool nZone::cLayoutElement::loadBeforeAllocateAlign16(nCollisionUtil::LoadBuffer& buffer, u32 ShapeType) {
+bool nZone::cLayoutElement::loadBeforeAllocateAlign16(nCollisionUtil::LoadBuffer& buffer, u32 ShapeType) {
     deleteShape();
     bool FlgAllocate = true;
     switch (ShapeType) {
@@ -3424,7 +4197,7 @@ __attribute__((weak)) bool nZone::cLayoutElement::loadBeforeAllocateAlign16(nCol
     return true;
 }
 
-__attribute__((weak)) bool nZone::cLayoutElement::loadBinary(MtDataReader& r) {
+bool nZone::cLayoutElement::loadBinary(MtDataReader& r) {
     mPriority = r.readS32();
     if (mpShapeInfo != nullptr) {
         mpShapeInfo->loadBinary(r);
@@ -3451,29 +4224,29 @@ __attribute__((weak)) bool nZone::cLayoutElement::loadBinary(MtDataReader& r) {
     return true;
 }
 
-__attribute__((weak)) bool nZone::cLayoutElement::saveBinary(MtDataWriter& w) {
-        w.writeS32(mPriority);
-        if (mpShapeInfo != nullptr) {
-            mpShapeInfo->saveBinary(w);
+bool nZone::cLayoutElement::saveBinary(MtDataWriter& w) {
+    w.writeS32(mPriority);
+    if (mpShapeInfo != nullptr) {
+        mpShapeInfo->saveBinary(w);
+    }
+    w.writeS32(mContentsPoolID);
+    w.writeS32(mContentsPoolGroupID);
+    w.writeU8(mIsEnable);
+    w.writeU32(mIndex);
+    w.writeU32(mLayoutGroupIndex);
+    w.writeU32(mIndexOfLayoutGroup);
+    w.writeU32(mUniqueID);
+    w.writeS32(mGroupID);
+    if (mpExtendObj != nullptr) {
+        w.writeU8(1);
+        MtSerializer sz(65536);
+        if (!sz.serializeBinary(w, static_cast<u16>(0), mpExtendObj, ::MtSerializer::MODE_STATE, static_cast<const MtDTI*>(nullptr))) {
+            return false;
         }
-        w.writeS32(mContentsPoolID);
-        w.writeS32(mContentsPoolGroupID);
-        w.writeU8(mIsEnable);
-        w.writeU32(mIndex);
-        w.writeU32(mLayoutGroupIndex);
-        w.writeU32(mIndexOfLayoutGroup);
-        w.writeU32(mUniqueID);
-        w.writeS32(mGroupID);
-        if (mpExtendObj != nullptr) {
-            w.writeU8(1);
-            MtSerializer sz(65536);
-            if (!sz.serializeBinary(w, static_cast<u16>(0), mpExtendObj, ::MtSerializer::MODE_STATE, static_cast<const MtDTI*>(nullptr))) {
-                return false;
-            }
-        } else {
-            w.writeU8(0);
-        }
-        return true;
+    } else {
+        w.writeU8(0);
+    }
+    return true;
 }
 
 static auto ddon_emit_0x01b88e60 __attribute__((used)) = &nZone::cLayoutElement::getShapeInfo;
@@ -3505,36 +4278,66 @@ void nZone::cLayoutElement::setContentsPoolID(s32 id) {
     }
 }
 
-__attribute__((weak)) cZoneContents* nZone::cLayoutElement::getContents(u32 index) const {
-    DDON_STUB("nZone::cLayoutElement::getContents")
+cZoneContents* nZone::cLayoutElement::getContents(u32 index) const {
+    if (mContentsPoolID > -1) {
+        if (mpContentsPool != nullptr) {
+            nZone::cContentsPool::cContentsList* pContentsList = static_cast<nZone::cContentsPool::cContentsList*>(mpContentsPool->mContentsListArray.mpArray[static_cast<unsigned int>(mContentsPoolID)]);
+            if (pContentsList != nullptr) {
+                if (index < pContentsList->mZoneContentsArray.mLength) {
+                    return static_cast<cZoneContents*>(pContentsList->mZoneContentsArray.mpArray[index]);
+                }
+            }
+            return nullptr;
+        }
+    }
     return nullptr;
 }
 
-__attribute__((weak)) cZoneContents* nZone::cLayoutElement::getContents(const MtDTI& contentsDti, u32 SearchStartIndex) const {
-    DDON_STUB("nZone::cLayoutElement::getContents")
-    return nullptr;
+cZoneContents* nZone::cLayoutElement::getContents(const MtDTI& contentsDti, u32 SearchStartIndex) const {
+    const u32 TargetIndex = getContentsIndex(contentsDti, SearchStartIndex);
+    return getContents(TargetIndex);
 }
 
-__attribute__((weak)) u32 nZone::cLayoutElement::getContentsIndex(const MtDTI& contentsDti, u32 SearchStartIndex) const {
-    DDON_STUB("nZone::cLayoutElement::getContentsIndex")
-    return {};
+u32 nZone::cLayoutElement::getContentsIndex(const MtDTI& contentsDti, u32 SearchStartIndex) const {
+    const u32 ContentsNum = getContentsNum();
+    for (u32 i = SearchStartIndex; i < ContentsNum; ++i) {
+        cZoneContents* pContents = getContents(i);
+        if (pContents == nullptr) {
+            continue;
+        }
+        if (pContents->getDTI().getID() == contentsDti.getID()) {
+            return i;
+        }
+    }
+    return static_cast<u32>(-1);
 }
 
 u32 nZone::cLayoutElement::getContentsNum() const {
-    // Approximate from the ELF
     if (mContentsPoolID > -1) {
         if (mpContentsPool != nullptr) {
-            if (mpContentsPool->mContentsListArray.mpArray[static_cast<unsigned int>(mContentsPoolID)] != nullptr) {
-                return *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpContentsPool->mContentsListArray.mpArray[static_cast<unsigned int>(mContentsPoolID)]) + 16);
+            nZone::cContentsPool::cContentsList* pContentsList = static_cast<nZone::cContentsPool::cContentsList*>(mpContentsPool->mContentsListArray.mpArray[static_cast<unsigned int>(mContentsPoolID)]);
+            if (pContentsList != nullptr) {
+                return pContentsList->mZoneContentsArray.mLength;
+            } else {
+                return 0;
             }
+        } else {
+            return 0;
         }
+    } else {
+        return 0;
     }
-    return 0;
 }
 
-__attribute__((weak)) void nZone::cLayoutElement::setEnable(bool flag) {
-    DDON_STUB("nZone::cLayoutElement::setEnable")
-    /* stub */
+void nZone::cLayoutElement::setEnable(bool flag) {
+    mIsEnable = flag;
+    if (mpExtendObj == nullptr) {
+        return;
+    }
+    if (!mpExtendObj->isKindOf(cZoneExtendObject::DTI)) {
+        return;
+    }
+    static_cast<cZoneExtendObject*>(mpExtendObj)->evChangeEnable(flag);
 }
 
 bool nZone::cLayoutElement::isEnable() const {
@@ -3588,9 +4391,12 @@ void nZone::cLayoutElement::setDynamic(bool flag) {
     }
 }
 
-__attribute__((weak)) void nZone::cLayoutElement::copyContents(nZone::cLayoutElement* pSrcElement) {
-    DDON_STUB("nZone::cLayoutElement::copyContents")
-    /* stub */
+void nZone::cLayoutElement::copyContents(nZone::cLayoutElement* pSrcElement) {
+    if (pSrcElement == nullptr) {
+        return;
+    }
+    cContentsPool::cContentsList* pSrcContentsList = pSrcElement->getUseContentsList();
+    copyContents(pSrcContentsList);
 }
 
 void nZone::cLayoutElement::setShapeInfo(nZone::ShapeInfoBase* pShape) {
@@ -3660,18 +4466,27 @@ void nZone::cLayoutElement::setShapeTypeInterface(u32 type) {
     createShape(type);
 }
 
-__attribute__((weak)) void nZone::cLayoutElement::setContentsPoolGroupIDForUI(s32 groupID) {
-    DDON_STUB("nZone::cLayoutElement::setContentsPoolGroupIDForUI")
-    /* stub */
+void nZone::cLayoutElement::setContentsPoolGroupIDForUI(s32 groupID) {
+    if (mpContentsPool == nullptr) {
+        mContentsPoolGroupID = groupID;
+    } else if (mContentsPoolGroupID != groupID) {
+        const u32 t0 = mpContentsPool->mContentsListArray.length();
+        for (u32 t1 = 0; t1 < t0; t1++) {
+            const nZone::cContentsPool::cContentsList* t2 = static_cast<const nZone::cContentsPool::cContentsList*>(mpContentsPool->mContentsListArray.MtArray::operator[](t1));
+            if (t2 != nullptr && t2->mGroupID == groupID) {
+                mContentsPoolGroupID = groupID;
+                if (static_cast<s32>(t1) >= 0 && static_cast<s32>(t0) > static_cast<s32>(t1)) {
+                    mContentsPoolID = t1;
+                }
+                return;
+            }
+        }
+    }
 }
 
 s32 nZone::cLayoutElement::getContentsPoolGroupIDForUI() const {
     return mContentsPoolGroupID;
 }
-
-inline nZone::cLayoutElement::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nZone::cLayoutElement::MyDTI nZone::cLayoutElement::DTI("nZone::cLayoutElement", &::MtObject::DTI, 88ul, 0u, 0u);
 
 MT_CTSTR nZone::cLayoutElement::PROP_TITLE_CONTENTS_GROUP_ID = "GNo";
 
@@ -3679,9 +4494,123 @@ MT_CTSTR nZone::cLayoutElement::PROP_TITLE_CONTENTS_GROUP_ID_DIRECT = "GNo(Direc
 
 MT_CTSTR nZone::cLayoutElement::PROP_TITLE_SHAPE_TYPE = "mShapeType";
 
-__attribute__((weak)) MtObject* nZone::cLayoutElement::MyDTI::newInstance() const {
-    DDON_STUB("nZone::cLayoutElement::MyDTI::newInstance")
-    return nullptr;
+MtObject* nZone::cLayoutElement::MyDTI::newInstance() const {
+    return new (16u) ::nZone::cLayoutElement;
+}
+
+inline nZone::ShapeInfoBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nZone::ShapeInfoBase::MyDTI nZone::ShapeInfoBase::DTI("nZone::ShapeInfoBase", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline nZone::ShapeInfoArea::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nZone::ShapeInfoArea::MyDTI nZone::ShapeInfoArea::DTI("nZone::ShapeInfoArea", &::nZone::ShapeInfoBase::DTI, 112ul, 0u, 0u);
+
+inline nZone::ShapeInfoAABB::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nZone::ShapeInfoAABB::MyDTI nZone::ShapeInfoAABB::DTI("nZone::ShapeInfoAABB", &::nZone::ShapeInfoBase::DTI, 64ul, 0u, 0u);
+
+inline nZone::ShapeInfoOBB::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nZone::ShapeInfoOBB::MyDTI nZone::ShapeInfoOBB::DTI("nZone::ShapeInfoOBB", &::nZone::ShapeInfoBase::DTI, 112ul, 0u, 0u);
+
+inline nZone::ShapeInfoSphere::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nZone::ShapeInfoSphere::MyDTI nZone::ShapeInfoSphere::DTI("nZone::ShapeInfoSphere", &::nZone::ShapeInfoBase::DTI, 32ul, 0u, 0u);
+
+inline nZone::ShapeInfoCapsule::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nZone::ShapeInfoCapsule::MyDTI nZone::ShapeInfoCapsule::DTI("nZone::ShapeInfoCapsule", &::nZone::ShapeInfoBase::DTI, 64ul, 0u, 0u);
+
+inline nZone::ShapeInfoCylinder::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nZone::ShapeInfoCylinder::MyDTI nZone::ShapeInfoCylinder::DTI("nZone::ShapeInfoCylinder", &::nZone::ShapeInfoBase::DTI, 64ul, 0u, 0u);
+
+inline nZone::ShapeInfoCone::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nZone::ShapeInfoCone::MyDTI nZone::ShapeInfoCone::DTI("nZone::ShapeInfoCone", &::nZone::ShapeInfoBase::DTI, 64ul, 0u, 0u);
+
+inline nZone::ShapeInfoPoint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nZone::ShapeInfoPoint::MyDTI nZone::ShapeInfoPoint::DTI("nZone::ShapeInfoPoint", &::nZone::ShapeInfoBase::DTI, 32ul, 0u, 0u);
+
+inline nZone::ShapeInfoLine::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nZone::ShapeInfoLine::MyDTI nZone::ShapeInfoLine::DTI("nZone::ShapeInfoLine", &::nZone::ShapeInfoBase::DTI, 48ul, 0u, 0u);
+
+inline nZone::ShapeInfoPanel::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nZone::ShapeInfoPanel::MyDTI nZone::ShapeInfoPanel::DTI("nZone::ShapeInfoPanel", &::nZone::ShapeInfoBase::DTI, 80ul, 0u, 0u);
+
+inline nZone::ShapeInfoGlobal::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nZone::ShapeInfoGlobal::MyDTI nZone::ShapeInfoGlobal::DTI("nZone::ShapeInfoGlobal", &::nZone::ShapeInfoBase::DTI, 16ul, 0u, 0u);
+
+inline nZone::cContentsPool::cContentsList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nZone::cContentsPool::cContentsList::MyDTI nZone::cContentsPool::cContentsList::DTI("nZone::cContentsPool::cContentsList", &::MtObject::DTI, 128ul, 0u, 0u);
+
+inline nZone::cContentsPool::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nZone::cContentsPool::MyDTI nZone::cContentsPool::DTI("nZone::cContentsPool", &::MtObject::DTI, 48ul, 0u, 0u);
+
+inline nZone::cLayoutElement::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nZone::cLayoutElement::MyDTI nZone::cLayoutElement::DTI("nZone::cLayoutElement", &::MtObject::DTI, 88ul, 0u, 0u);
+
+inline nZone::cAllocaterIntermediate::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nZone::cAllocaterIntermediate::MyDTI nZone::cAllocaterIntermediate::DTI("nZone::cAllocaterIntermediate", &::MtObject::DTI, 8ul, 0u, 1u);
+
+inline MtVector3 nZone::ShapeInfoArea::calcCenterNoRepairY() const {
+    MtVector3 center = MtVector3::Zero;
+    for (u32 i = 0; i < VERTEX_NUM; ++i) {
+        center += mVertex[i];
+    }
+    return center * 0.25f;
+}
+
+inline bool nZone::ShapeInfoArea::isInnerY(const MtVector3& pos) const {
+    const f32 Top = mBottom + mHeight;
+    const f32 Bottom = mBottom;
+    if (pos.y < Bottom || pos.y > Top) {
+        return false;
+    }
+    return true;
+}
+
+inline nZone::ShapeInfoArea::cTrianglePillar::cTrianglePillar(const MtTriangle& BottomTriangle, f32 Height) : mBottomTriangle(BottomTriangle), mHeightOffset(0.0f, Height, 0.0f) {
+    // unproven
+}
+
+inline void* nZone::ShapeInfoGlobal::operator new(size_t sz, u32 align) {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::nZone::ShapeInfoGlobal::DTI)->memAlloc(sz, align, ::nZone::ShapeInfoGlobal::DTI.getID());
+}
+
+inline void nZone::cContentsPool::cContentsList::copyGroupID(nZone::cContentsPool::cContentsList& source) {
+    mGroupID = source.mGroupID;
+}
+
+inline void nZone::cLayoutElement::copyContents(nZone::cContentsPool::cContentsList* pSrcContentsList) {
+    cContentsPool::cContentsList* pDestContentsList = getUseContentsList();
+    if (pSrcContentsList == nullptr || pDestContentsList == nullptr) {
+        return;
+    }
+    const u32 ContentsNum = pSrcContentsList->getZoneContentsNum();
+    pDestContentsList->mZoneContentsArray.resize(ContentsNum);
+    for (u32 j = 0; j < ContentsNum; ++j) {
+        cZoneContents* pSrcContents = pSrcContentsList->getZoneContents(j);
+        if (pSrcContents == nullptr) {
+            continue;
+        }
+        cZoneContents* pDestContents = pDestContentsList->getZoneContents(j);
+        if (pDestContents == nullptr) {
+            pDestContents = static_cast<cZoneContents*>(pSrcContents->getDTI().newInstance());
+            pDestContentsList->mZoneContentsArray[j] = pDestContents;
+        }
+        pDestContents->copyMainFromGame(pSrcContents);
+    }
 }
 
 template MtTypedArray<nZone::cContentsPool::cContentsList>::~MtTypedArray();

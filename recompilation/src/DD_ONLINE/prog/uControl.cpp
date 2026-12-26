@@ -1,11 +1,11 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uControl.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
@@ -16,6 +16,7 @@
 #include "../../XFramework/cArea.h"
 #include "cComponentManager.h"
 #include "cContext.h"
+#include "cContextInstance.h"
 #include "cContextInterface.h"
 #include "cNetBase.h"
 #include "cPlayerLoadManager.h"
@@ -26,8 +27,11 @@
 #include "cpLayout.h"
 #include "cpRootComponent.h"
 #include "cpTransparencyCtrl.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nLayout.h"
 #include "nNetMsgData.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/sArea.h"
 #include "sAreaExt.h"
 #include "sContextManager.h"
@@ -51,8 +55,46 @@ const MtDTI& uControl::getDTI() const {
 }
 
 uControl::uControl() {
-    DDON_STUB("uControl::uControl")
-    /* stub */
+    mpNetRpc = nullptr;
+    mpModel = nullptr;
+    mpContext = nullptr;
+    mpContextInst = nullptr;
+    mIsCommunicate = true;
+    mIsUpdateAction = false;
+    mSendActIntervalTimer = 0.0f;
+    mIsSaveSendAct = false;
+    mForcePeriodic = nNetMsgData::nCtrl::NET_MSG_ID_PERIODIC_NOTHING;
+    mBossCondSendInterval = 0.0f;
+    mBattleBgmReqNo = static_cast<u32>(-1);
+    mIsAdvantageBgm = false;
+    mIsBloodEnemy = false;
+    mNamedParamsId = 0u;
+    mIsArcLoadEnd = false;
+    mIsArcLoadRequest = false;
+    mSetPos.x = 0.0f;
+    mSetPos.y = 0.0f;
+    mSetPos.z = 0.0f;
+    mSetDir = 0.0f;
+    mCorePointSendInterval = 0.0f;
+    mUnitMove = true;
+    mUnitDraw = true;
+    mLoadPriority = 0u;
+    mPriorityNo = static_cast<u32>(-1);
+    mIsFadeOut = false;
+    mFadeTimer = 0.0f;
+    mIsSelfDeleteContextInst = false;
+    mAfterEnemyGroupNum = 0u;
+    memset(mAfterEnemyStatusGroup, 0, sizeof(mAfterEnemyStatusGroup));
+    memset(mAfterEnemyStatusSubGroup, 0, sizeof(mAfterEnemyStatusSubGroup));
+    mAfterEnemyBitCtrlCollision = 0u;
+    mAfterEnemyCtrlRegionSelectNo = 0u;
+    mAfterEnemyBitCtrlParts = 0u;
+    mAfterEnemyBitCtrlWorkRate = 0u;
+    mAfterEnemyBitCtrlScale = 0u;
+    mAfterEnemyBitCtrlMontage = 0u;
+    mAfterEnemyBitCtrlSyncBit = 0u;
+    mDisableDispTimer = 0.0f;
+    mForceDispTimer = 0.0f;
 }
 
 uControl::~uControl() {
@@ -91,7 +133,6 @@ __attribute__((weak)) uControl* uControl::createControl(u8 ctrlType, u32 gitk, u
 }
 
 void uControl::sendMasterParam() {
-    // Approximate from the ELF
     if (!mIsCommunicate) {
         return;
     }
@@ -117,7 +158,7 @@ void uControl::sendMasterParam() {
     }
 }
 
-__attribute__((weak)) bool uControl::initialize(u32 gitk, u32 uniqId) {
+bool uControl::initialize(u32 gitk, u32 uniqId) {
     mpNetRpc = nNetBase::cNetBase::createNetRpc(0x30u);
     if (mpNetRpc == nullptr) {
         return false;
@@ -143,7 +184,6 @@ __attribute__((weak)) bool uControl::initialize(u32 gitk, u32 uniqId) {
 }
 
 void uControl::setup() {
-    // Approximate from the ELF
     unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
     *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFF7FFu;
     if ((t0 & 18439u) != 18434) {
@@ -216,10 +256,10 @@ void uControl::moveAfter() {
     sendNetMessage();
 }
 
-__attribute__((weak)) void uControl::sync() {
+void uControl::sync() {
 }
 
-__attribute__((weak)) void uControl::kill() {
+void uControl::kill() {
     uDDOModel* t1 = mpModel;
     if (t1 != nullptr) {
         if (t1->isEnable()) {
@@ -397,13 +437,12 @@ MtVector3 uControl::getSetPos() const {
     return sWorldOffset::getInstance()->getOffsetNetPos(mSetPos);
 }
 
-__attribute__((weak)) void uControl::setSetPos(const MtVector3& pos) {
-    DDON_STUB("uControl::setSetPos")
-    /* stub */
+void uControl::setSetPos(const MtVector3& pos) {
+    nNetMsgData::stNetPos frame56(sWorldOffset::getInstance()->getRealNetPos(pos));
+    mSetPos = frame56;
 }
 
 bool uControl::fadeUnit() {
-    // Approximate from the ELF
     if (mpModel != nullptr) {
         if (1.1920929e-7f > mpModel->mTransparency) {
             mIsFadeOut = false;
@@ -417,8 +456,9 @@ bool uControl::fadeUnit() {
                     mFadeTimer = 0.0f;
                     return true;
                 } else {
-                    if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t0) + 113)) == 0) {
-                        static_cast<cpTransparencyCtrl*>(t0)->startChangeTrp(0.0f, 30.0f);
+                    cpTransparencyCtrl* pTransCtrl = static_cast<cpTransparencyCtrl*>(t0);
+                    if (!pTransCtrl->mIsActive) {
+                        pTransCtrl->startChangeTrp(0.0f, 30.0f);
                     }
                     return false;
                 }
@@ -485,8 +525,7 @@ inline uControl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 i
 
 uControl::MyDTI uControl::DTI("uControl", &::cUnit::DTI, 648ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uControl::MyDTI::newInstance() const {
-    DDON_STUB("uControl::MyDTI::newInstance")
-    return nullptr;
+MtObject* uControl::MyDTI::newInstance() const {
+    return new (16u) uControl;
 }
 

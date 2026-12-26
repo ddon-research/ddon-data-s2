@@ -29,6 +29,7 @@ class cBlowShrinkInfo;
 class cChildRegionStatus;
 class cChildRegionStatusParam;
 class cDamageMsg;
+class cEmActSwayed;
 class cHitInfo;
 class cHitInfoAfter;
 class cParentRegionStatus;
@@ -40,6 +41,7 @@ namespace nObjCondition { struct stHolyAbsorpReqMsg; }
 class rChildRegionStatusParam;
 class rParentRegionStatusParam;
 class uDDOModel;
+class uEm015010;
 class uEnemy;
 
 // Declarations
@@ -176,7 +178,9 @@ public:
 
 class cpHpDamageCtrl : public cpComponent
 {
+    friend class cEmActSwayed;
     friend class cpEmParamCtrl;
+    friend class uEm015010;
     friend class uEnemy;
 public:
     enum ATDF_CALC_TYPE
@@ -571,6 +575,152 @@ inline cpHpDamageCtrl::stShrinkDamageBounusInfo::stShrinkDamageBounusInfo() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cCharParamEnemy.h"
+#include "cpOcdCtrl.h"
+#include "rSoundHitInfo.h"
+#include "../../XFramework/sSound.h"
+#include "sSoundExt.h"
+#include "uDDOModel.h"
+#include "uEnemy.h"
+
+inline cDamageSeInfo::ATTACKER_TYPE cDamageSeInfo::getUnitType(uDDOModel* pModel, bool isAttackerShl) {
+    if (pModel == nullptr) {
+        return TYPE_UNKOWN;
+    }
+    if (isAttackerShl) {
+        return TYPE_SHELL;
+    }
+    if (pModel->isPlayer()) {
+        if (pModel->isMaster()) {
+            return TYPE_PLAYER_MYSELF;
+        } else {
+            return TYPE_PLAYER_OTHER;
+        }
+    }
+    if (pModel->isPawn()) {
+        return TYPE_POWN;
+    }
+    if (pModel->isEnemy()) {
+        return TYPE_ENEMY;
+    }
+    if (pModel->isNpc()) {
+        return TYPE_NPC;
+    }
+    return TYPE_UNKOWN;
+}
+
+inline f32 cpHpDamageCtrl::calcShakeChanceRate(uEnemy* pEnemy) const {
+    f32 shakeAdj = 1.0f;
+    if (pEnemy->isActiveShakeChanceTime(nObjCollision::SHAKE_CHANCE_TYPE_SEQUENCE)) {
+        const cCharParamEnemy* pParam = pEnemy->getCharaParamEnemyObj();
+        if (pParam != nullptr) {
+            shakeAdj = pParam->mShakeRateSequence;
+        }
+    }
+    if (pEnemy->isActiveShakeChanceTime(nObjCollision::SHAKE_CHANCE_TYPE_SHRINK)) {
+        f32 adj = pEnemy->getOcdCtrlPtr()->getOcdFreeParam(nObjCondition::OCD_ENEMY_RAGE_SHRINK_AFTER_CHANCE, 0);
+        if (adj > shakeAdj) {
+            shakeAdj = adj;
+        }
+    }
+    return shakeAdj;
+}
+
+inline void cpHpDamageCtrl::callDamageAtkSe(const cDamageSeInfo* pSeInfo) const {
+    rSoundRequest* pRes;
+    rSoundHitInfo::cSoundHitInfo* pData = static_cast<sSoundExt*>(sSound::getInstance())->getHitSeTableResource(pSeInfo->mWeaponType, pSeInfo->mAttackType, pSeInfo->mAttackLevel, pSeInfo->mAttackReactionType, pSeInfo->mEnemyWeaponType, pSeInfo->mIsThrust);
+    if (pData == nullptr) {
+        return;
+    }
+    s32 reqNo = pData->getEtc01();
+    pRes = static_cast<sSoundExt*>(sSound::getInstance())->getHitSePlAddSrqResource();
+    if (reqNo != -1 && pRes != nullptr) {
+        static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(pRes, reqNo, pSeInfo->mpAttacker, mpModel, pSeInfo->mJointNo);
+    }
+}
+
+inline cBlowShrinkInfo* cpHpDamageCtrl::getRageShrinkInfo() {
+    return &mRageShrinkInfo;
+}
+
+inline bool cpHpDamageCtrl::isDead() const {
+    const cParentRegionStatus* pRegion = findParentRegionFromNo(0);
+    if (pRegion != nullptr) {
+        return pRegion->isDead();
+    }
+    return true;
+}
+
+inline bool cpHpDamageCtrl::isDying() const {
+    if (isDead()) {
+        return false;
+    }
+    const cParentRegionStatus* pRegion = findParentRegionFromNo(0);
+    if (pRegion != nullptr && pRegion->getHp() != 0) {
+        return mIsRequestDie;
+    }
+    return true;
+}
+
+inline bool cpHpDamageCtrl::isSwitchShakeToDown(uDDOModel* pModel) const {
+    if (pModel->isEnemy()) {
+        uEnemy* pEnemy = static_cast<uEnemy*>(pModel);
+        return pEnemy->isSwitchShakeToDown();
+    }
+    return false;
+}
+
+inline void cpHpDamageCtrl::resetEndurance_ActBlow() {
+    for (u32 i = 0; i < mParentRegionStatusArray.length(); i++) {
+        if (mParentRegionStatusArray[i] != nullptr) {
+            mParentRegionStatusArray[i]->mShrinkInfo.reset();
+            if (!mParentRegionStatusArray[i]->mBlowInfo.mIsTimerActive) {
+                mParentRegionStatusArray[i]->mBlowInfo.mIsTimerActive = true;
+                mParentRegionStatusArray[i]->mBlowInfo.mResetTimer = 0.0f;
+            }
+        }
+    }
+}
+
+inline void cpHpDamageCtrl::resetEndurance_ActDown() {
+    mDownInfo.reset();
+    mShakeInfo.reset();
+    for (u32 i = 0; i < mParentRegionStatusArray.length(); i++) {
+        if (mParentRegionStatusArray[i] != nullptr) {
+            mParentRegionStatusArray[i]->mBlowInfo.reset();
+            mParentRegionStatusArray[i]->mShrinkInfo.reset();
+        }
+    }
+}
+
+inline void cpHpDamageCtrl::setDamageCheatCheckSum(HP_DATATYPE NewValue) {
+    // unproven
+    mDamageCheatCheckSum = NewValue;
+}
+
+inline void cpHpDamageCtrl::setRequestDie(bool flag) {
+    mIsRequestDie = flag;
+}
+
+inline void cpHpDamageCtrl::setResultBounusPriority(nObjCollision::RESULT_BONOUS_PRIORITY propriry) {
+    mResultBounusPriority = propriry;
+}
+
+inline void cpHpDamageCtrl::stReactionRestraint::clear() {
+    mIsReactionRestraint = false;
+    mReactionRestraintFrame = 0.0f;
+    mReactionRestraintFrameMax = 0.0f;
+}
+
+inline cpHpDamageCtrl::stReactionRestraint::stReactionRestraint() {
+    clear();
+}
+
+inline void cpHpDamageCtrl::stShrinkDamageBounusInfo::clear() {
+    // unproven
+    mIsSeted = false;
+    mpDamageMsg = nullptr;
+}
 
 inline void* cDamageEffInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cDamageEffInfo::DTI)->memAlloc(sz, align, ::cDamageEffInfo::DTI.::MtDTI::getID());

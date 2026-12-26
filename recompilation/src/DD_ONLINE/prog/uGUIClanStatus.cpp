@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIClanStatus.h"
 #include "Protocol/PacketData/Clan.h"
 #include "Protocol/PacketData/Community.h"
@@ -23,6 +24,9 @@
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -38,6 +42,159 @@
 #define DDON_STUB(name)
 #endif
 
+const MtDTI& uGUIClanMemberSelect::getDTI() const {
+    return uGUIClanMemberSelect::DTI;
+}
+
+s32 uGUIClanMemberSelect::getSMenuCursorX() {
+    return 0;
+}
+
+s32 uGUIClanMemberSelect::getSMenuCursorY() {
+    if (mScrollListMember.mpVCtrl != nullptr) {
+        return mScrollListMember.mpVCtrl->getCurrentPos();
+    } else {
+        return 0;
+    }
+}
+
+u32 uGUIClanMemberSelect::getMemberListCursorPos() {
+    return static_cast<u32>(mControlMgr.getCurrentPos(1u));
+}
+
+void uGUIClanMemberSelect::resetMemberListSize(u32 listSize, u32 cursorPos) {
+    mControlMgr.resetItemNum(1u, mScrollListMember.length(), cursorPos);
+}
+
+void uGUIClanMemberSelect::initMembers() {
+    mIsMyClan = sMenu::getInstance()->mMenuClanMemberList.isMyClan();
+    if (mIsMyClan) {
+        mIsMaster = static_cast<sNetworkExt*>(sNetwork::getInstance())->isClanLeader();
+    } else {
+        mIsMaster = false;
+    }
+}
+
+void uGUIClanMemberSelect::setupInstances() {
+    cGUIInstance* t0 = getInstance(46u, false);
+    if ((mpINST_scr_bar = static_cast<cGUIInstAnimation*>(t0)) != nullptr) {
+        t0->setVisible(false);
+    }
+    mpINST_Null_list00 = static_cast<cGUIInstNull*>(getInstance(33u, false));
+    mpINST_msg_text = static_cast<cGUIInstAnimation*>(getInstance(245u, false));
+}
+
+void uGUIClanMemberSelect::setupObjects() {
+    this->uGUIClanStatusBase::setupObjects();
+    setObjectMessageFromId(10u, 2u, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 19u), 0u, false);
+    setObjectMessageFromId(10u, 4u, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 18u), 0u, false);
+}
+
+void uGUIClanMemberSelect::setupRefrenceUIs() {
+    mCloseButton.setup(static_cast<uGUIBase*>(this), getInstance(97u, false), static_cast<cReferenceUICloseBtn::CloseFunc>(&::uGUIClanMemberSelect::evCtrlCancel));
+    mButtonGuide.setup(static_cast<uGUIBase*>(this), getInstance(9u, false), 0.0f);
+    setupScrollListMember();
+    mButtonGuide.addGuide(uGUIBase::cReferenceUIBtnGuide::GUIDE_TYPE_CHANGE_INFO_RU);
+}
+
+__attribute__((weak)) void uGUIClanMemberSelect::setupControls() {
+    DDON_STUB("uGUIClanMemberSelect::setupControls")
+    /* stub */
+}
+
+void uGUIClanMemberSelect::moveInput() {
+    // Approximate from the ELF
+    if (!(mpCurrentFunc == static_cast<void(uGUIBase::*)()>(&::uGUIClanMemberSelect::updateWait))) {
+        return;
+    }
+    if (sMenu::getInstance()->mMenuClanMemberList.mpList != nullptr) {
+        if (sMenu::getInstance()->mMenuClanMemberList.mpList->getRemakeListFlag()) {
+            if (mScrollListMember.mInfoArray.mLength != 0) {
+                u32 t0 = getMemberListCursorPos();
+                mScrollListMember.clearInfo();
+                initScrollListMember();
+                u32 t1 = mScrollListMember.length();
+                if (t1 != 0) {
+                    resetMemberListSize(t1, (t0 < t1) ? t0 : (t1 - 1u));
+                    mScrollListMember.setListPos((t0 < t1) ? t0 : (t1 - 1u), true);
+                } else {
+                    resetMemberListSize(t1, 0u);
+                    mScrollListMember.setListPos(0u, true);
+                }
+                mControlMgr.offAllFocus();
+                mControlMgr.setCategoryFocus(0u, true);
+                mControlMgr.moveInput();
+                mCloseButton.execute();
+            } else {
+                mScrollListMember.clearInfo();
+                initScrollListMember();
+                u32 t1 = mScrollListMember.length();
+                if (t1 != 0) {
+                    resetMemberListSize(t1, (t1 <= 0u) ? (t1 - 1u) : 0u);
+                    mScrollListMember.setListPos((t1 <= 0u) ? (t1 - 1u) : 0u, true);
+                } else {
+                    resetMemberListSize(t1, 0u);
+                    mScrollListMember.setListPos(0u, true);
+                }
+                mControlMgr.offAllFocus();
+                mControlMgr.setCategoryFocus(0u, true);
+                mControlMgr.moveInput();
+                mCloseButton.execute();
+            }
+        } else {
+            mControlMgr.offAllFocus();
+            mControlMgr.setCategoryFocus(0u, true);
+            mControlMgr.moveInput();
+            mCloseButton.execute();
+        }
+    } else {
+        mControlMgr.offAllFocus();
+        mControlMgr.setCategoryFocus(0u, true);
+        mControlMgr.moveInput();
+        mCloseButton.execute();
+    }
+}
+
+void uGUIClanMemberSelect::moveEvent() {
+    mScrollListMember.moveEvent();
+    if (mInputEventId != 66) {
+        return;
+    }
+    if (mMemberDispMode == MEMBER_DISP_MODE_LOGIN) {
+        mMemberDispMode = MEMBER_DISP_MODE_COMMENT;
+    } else {
+        if (mMemberDispMode == MEMBER_DISP_MODE_DEFAULT) {
+            mMemberDispMode = MEMBER_DISP_MODE_LOGIN;
+        } else {
+            mMemberDispMode = MEMBER_DISP_MODE_DEFAULT;
+        }
+    }
+    setColumnNames(COLUMN_TYPE_MEMBER);
+    mScrollListMember.resetListItem();
+}
+
+void uGUIClanMemberSelect::onUpdateInit() {
+    setColumnNames(COLUMN_TYPE_MEMBER);
+    initScrollListMember();
+    mControlMgr.resetItemNum(1u, mScrollListMember.length(), 0u);
+}
+
+void uGUIClanMemberSelect::onUpdateWait() {
+    updateDispMember();
+    u32 i = 0;
+    if (mRefrenceUIArray.mLength != 0) {
+        do {
+            static_cast<cReferenceUIBase*>(mRefrenceUIArray.getBuffer()[static_cast<int>(i)])->update();
+            i += 1u;
+        } while (i < mRefrenceUIArray.mLength);
+    }
+}
+
+__attribute__((weak)) MtObject* uGUIClanMemberSelect::MyDTI::newInstance() const {
+    DDON_STUB("uGUIClanMemberSelect::MyDTI::newInstance")
+    return nullptr;
+}
+
 const MtDTI& uGUIClanStatus::getDTI() const {
     return uGUIClanStatus::DTI;
 }
@@ -47,8 +204,7 @@ __attribute__((weak)) void uGUIClanStatus::setHistoryListItems(const uGUIClanSta
     /* stub */
 }
 
-__attribute__((noinline)) uGUIClanStatus::~uGUIClanStatus() {
-    // Approximate from the ELF
+uGUIClanStatus::~uGUIClanStatus() {
     if (mpGUIAreaInfo == nullptr) {
         return;
     }
@@ -69,9 +225,25 @@ void uGUIClanStatus::kill() {
     mpGUIRes = nullptr;
 }
 
-__attribute__((weak)) void uGUIClanStatus::move() {
-    DDON_STUB("uGUIClanStatus::move")
-    /* stub */
+void uGUIClanStatus::move() {
+    if (mpCurrentFunc == static_cast<void(uGUIBase::*)()>(&::uGUIClanStatus::updateEdit)) {
+        if (static_cast<unsigned int>(sMenu::getInstance()->mMenuEditClan.moveEditClan() - 1) <= 2) {
+            mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIClanStatus::updateWait);
+        }
+    } else {
+        if ((mpCurrentFunc == static_cast<void(uGUIBase::*)()>(&::uGUIClanStatus::updateAreaInfo)) == true) {
+            if (mpGUIAreaInfo != nullptr) {
+                if (mpGUIAreaInfo->mResult == RESULT_EXIT) {
+                    mpGUIAreaInfo->kill();
+                    mpGUIAreaInfo = nullptr;
+                    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIClanStatus::updateWait);
+                }
+            } else {
+                mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIClanStatus::updateWait);
+            }
+        }
+    }
+    this->uGUIBase::move();
 }
 
 void uGUIClanStatus::updatePtr() {
@@ -102,7 +274,6 @@ s32 uGUIClanStatus::getSMenuTab() {
         1,
         2,
     };
-    // Approximate from the ELF
     const s32 tab_id = mControlMgr.getCurrentPos(0u);
     if (static_cast<unsigned int>(tab_id) <= 2) {
         return tab_selects[tab_id];
@@ -150,7 +321,6 @@ void uGUIClanStatus::setupInstances() {
 }
 
 void uGUIClanStatus::setupObjects() {
-    // Approximate from the ELF
     this->uGUIClanStatusBase::setupObjects();
     setObjectMessageFromId(10u, 2u, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 19u), 0u, false);
     setObjectMessageFromId(10u, 4u, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 18u), 0u, false);
@@ -209,9 +379,145 @@ __attribute__((weak)) void uGUIClanStatus::setupControls() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIClanStatus::moveInput() {
-    DDON_STUB("uGUIClanStatus::moveInput")
-    /* stub */
+void uGUIClanStatus::moveInput() {
+    // Approximate from the ELF
+    if (!(mpCurrentFunc == static_cast<void(uGUIBase::*)()>(&::uGUIClanStatus::updateWait))) {
+        return;
+    }
+    sMenu* t0 = sMenu::getInstance();
+    if (t0->mMenuClanMemberList.isMove()) {
+        if (t0->mMenuClanMemberList.mpList != nullptr) {
+            if (t0->mMenuClanMemberList.mpList->getRemakeListFlag()) {
+                if (mScrollListMember.mInfoArray.mLength != 0) {
+                    u32 t1 = getMemberListCursorPos();
+                    mScrollListMember.clearInfo();
+                    initScrollListMember();
+                    u32 t2 = mScrollListMember.length();
+                    if (t2 != 0) {
+                        resetMemberListSize(t2, (t1 < t2) ? t1 : (t2 - 1u));
+                        mScrollListMember.setListPos((t1 < t2) ? t1 : (t2 - 1u), true);
+                    } else {
+                        resetMemberListSize(t2, 0u);
+                        mScrollListMember.setListPos(0u, true);
+                    }
+                    if (isWindowActive()) {
+                        if (!sMenu::getInstance()->mClanInfoManager.mBusyFlag) {
+                            mControlMgr.offAllFocus();
+                            mControlMgr.setCategoryFocus(0u, true);
+                            const s32 tab_id = mControlMgr.getCurrentPos(0u);
+                            if (tab_id != 2) {
+                                if (tab_id == 1) {
+                                    mControlMgr.setCategoryFocus(2u, true);
+                                } else {
+                                    if (tab_id == 0) {
+                                        mControlMgr.setCategoryFocus(1u, true);
+                                    }
+                                }
+                            } else {
+                                mControlMgr.setCategoryFocus(3u, true);
+                            }
+                            mControlMgr.moveInput();
+                            mCloseButton.execute();
+                        }
+                    }
+                } else {
+                    mScrollListMember.clearInfo();
+                    initScrollListMember();
+                    u32 t2 = mScrollListMember.length();
+                    if (t2 != 0) {
+                        resetMemberListSize(t2, (t2 <= 0u) ? (t2 - 1u) : 0u);
+                        mScrollListMember.setListPos((t2 <= 0u) ? (t2 - 1u) : 0u, true);
+                    } else {
+                        resetMemberListSize(t2, 0u);
+                        mScrollListMember.setListPos(0u, true);
+                    }
+                    if (isWindowActive()) {
+                        if (!sMenu::getInstance()->mClanInfoManager.mBusyFlag) {
+                            mControlMgr.offAllFocus();
+                            mControlMgr.setCategoryFocus(0u, true);
+                            const s32 tab_id = mControlMgr.getCurrentPos(0u);
+                            if (tab_id != 2) {
+                                if (tab_id == 1) {
+                                    mControlMgr.setCategoryFocus(2u, true);
+                                } else {
+                                    if (tab_id == 0) {
+                                        mControlMgr.setCategoryFocus(1u, true);
+                                    }
+                                }
+                            } else {
+                                mControlMgr.setCategoryFocus(3u, true);
+                            }
+                            mControlMgr.moveInput();
+                            mCloseButton.execute();
+                        }
+                    }
+                }
+            } else {
+                if (isWindowActive()) {
+                    if (!sMenu::getInstance()->mClanInfoManager.mBusyFlag) {
+                        mControlMgr.offAllFocus();
+                        mControlMgr.setCategoryFocus(0u, true);
+                        const s32 tab_id = mControlMgr.getCurrentPos(0u);
+                        if (tab_id != 2) {
+                            if (tab_id == 1) {
+                                mControlMgr.setCategoryFocus(2u, true);
+                            } else {
+                                if (tab_id == 0) {
+                                    mControlMgr.setCategoryFocus(1u, true);
+                                }
+                            }
+                        } else {
+                            mControlMgr.setCategoryFocus(3u, true);
+                        }
+                        mControlMgr.moveInput();
+                        mCloseButton.execute();
+                    }
+                }
+            }
+        } else {
+            if (isWindowActive()) {
+                if (!sMenu::getInstance()->mClanInfoManager.mBusyFlag) {
+                    mControlMgr.offAllFocus();
+                    mControlMgr.setCategoryFocus(0u, true);
+                    const s32 tab_id = mControlMgr.getCurrentPos(0u);
+                    if (tab_id != 2) {
+                        if (tab_id == 1) {
+                            mControlMgr.setCategoryFocus(2u, true);
+                        } else {
+                            if (tab_id == 0) {
+                                mControlMgr.setCategoryFocus(1u, true);
+                            }
+                        }
+                    } else {
+                        mControlMgr.setCategoryFocus(3u, true);
+                    }
+                    mControlMgr.moveInput();
+                    mCloseButton.execute();
+                }
+            }
+        }
+    } else {
+        if (isWindowActive()) {
+            if (!sMenu::getInstance()->mClanInfoManager.mBusyFlag) {
+                mControlMgr.offAllFocus();
+                mControlMgr.setCategoryFocus(0u, true);
+                const s32 tab_id = mControlMgr.getCurrentPos(0u);
+                if (tab_id != 2) {
+                    if (tab_id == 1) {
+                        mControlMgr.setCategoryFocus(2u, true);
+                    } else {
+                        if (tab_id == 0) {
+                            mControlMgr.setCategoryFocus(1u, true);
+                        }
+                    }
+                } else {
+                    mControlMgr.setCategoryFocus(3u, true);
+                }
+                mControlMgr.moveInput();
+                mCloseButton.execute();
+            }
+        }
+    }
 }
 
 void uGUIClanStatus::moveEvent() {
@@ -300,7 +606,6 @@ u32 uGUIClanStatus::evCtrlAreaInfo(cControl::Message* msg) {
 }
 
 void uGUIClanStatus::onUpdateInit() {
-    // Approximate from the ELF
     const s32 tab_select = sMenu::getInstance()->mClanInfoManager.mMenuCursor[0];
     if (tab_select != 2) {
         if (tab_select == 1) {
@@ -362,7 +667,6 @@ void uGUIClanStatus::onUpdateInit() {
 }
 
 void uGUIClanStatus::onUpdateWait() {
-    // Approximate from the ELF
     const s32 tab_id = mControlMgr.getCurrentPos(0u);
     unsigned int i0_3;
     unsigned int v0_10;
@@ -479,7 +783,6 @@ void uGUIClanStatus::onUpdateWait() {
 }
 
 void uGUIClanStatus::updateEdit() {
-    // Approximate from the ELF
     if (mRefrenceUIArray.mLength == 0) {
         mClanEmblem.updateArcLoader(getDeltaTime());
         return;
@@ -493,7 +796,6 @@ void uGUIClanStatus::updateEdit() {
 }
 
 void uGUIClanStatus::updateAreaInfo() {
-    // Approximate from the ELF
     if (mRefrenceUIArray.mLength == 0) {
         mClanEmblem.updateArcLoader(getDeltaTime());
         return;
@@ -506,13 +808,61 @@ void uGUIClanStatus::updateAreaInfo() {
     mClanEmblem.updateArcLoader(getDeltaTime());
 }
 
-__attribute__((weak)) void uGUIClanStatus::updateDispStatus() {
-    DDON_STUB("uGUIClanStatus::updateDispStatus")
-    /* stub */
+void uGUIClanStatus::updateDispStatus() {
+    const CClanParam* const clan_param = sMenu::getInstance()->getMenuClanInfoDisp()->getClanParam();
+    if (clan_param != nullptr) {
+        MtStringEx<64> char_name;
+        MtStringEx<16> str_num;
+        const CClanUserParam& clan_user_param = clan_param->m_ClanUserParam;
+        const CClanServerParam& clan_server_param = clan_param->m_ClanServerParam;
+        setObjectMessage(mStatus.mpOBJ_msg_clanname_m_clanname, clan_user_param.m_wstrName, 0, false);
+        setMsgAnalyzerWork(0, clan_user_param.m_wstrShortName);
+        setObjectMessage(mStatus.mpOBJ_msg_clanname_m_abbreviate, getGMDMsg(13, 0), 0, false);
+        if (mStatus.mpOBJ_msg_clanname_m_clanname != nullptr && mStatus.mpOBJ_msg_clanname_m_abbreviate != nullptr) {
+            const f32 size_x = mStatus.mpOBJ_msg_clanname_m_clanname->getMessageWidth() + 5.0f;
+            mStatus.mpOBJ_msg_clanname_m_abbreviate->setPositionX(size_x + mStatus.mpOBJ_msg_clanname_m_clanname->getPositionX());
+        }
+        const CCharacterName& character_name = clan_server_param.m_MasterInfo.m_CharacterListElement.m_BaseInfo.m_CharacterName;
+        cGUIUtility::makeCharName(char_name, character_name.m_wstrFirstName, character_name.m_wstrLastName);
+        setObjectMessage(mStatus.mpOBJ_msg_clanname_m_master, char_name, 0, false);
+        str_num.format("%u", clan_server_param.m_usLv);
+        setObjectMessage(mStatus.mpOBJ_msg_clanname_m_clanlvnum, str_num, 0, false);
+        MtStringEx<32> total_clan_point;
+        cGUIUtility::makeTotalClanPoint(total_clan_point, clan_server_param.m_unTotalClanPoint, clan_server_param.m_unNextClanPoint);
+        setObjectMessage(mStatus.mpOBJ_msg_clanname_m_clanpoint, total_clan_point, 0, false);
+        mClanEmblem.applyParam(*clan_param);
+        setMsgAnalyzerWork(0, clan_server_param.m_usMemberNum);
+        setObjectMessage(mStatus.mpOBJ_msg_status00_m_member, getGMDMsg(20, 0), 0, false);
+        {
+            MtString date;
+            cGUIUtility::makeDateString(clan_user_param.m_llCreated, date);
+            setObjectMessage(mStatus.mpOBJ_msg_status00_m_date, date, 0, false);
+        }
+        {
+            MtString clan_point;
+            cGUIUtility::makeNumberString(clan_point, clan_server_param.m_unMoneyClanPoint, false);
+            setObjectMessage(mStatus.mpOBJ_msg_status00_m_cpnum, clan_point, 0, false);
+        }
+        if (mIsMyClan) {
+            const u32 clan_public_msg_id = clan_user_param.m_bIsPublish ? 95 : 96;
+            setObjectMessage(mStatus.mpOBJ_msg_status00_m_title, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), clan_public_msg_id), 0, false);
+        }
+        mClanPolicyMessages.applyPolicy(clan_user_param.m_unMotto, clan_user_param.m_unActiveDays, clan_user_param.m_unActiveTime, clan_user_param.m_unCharacteristic);
+        {
+            MtString comment;
+            cGUIUtility::replaceNGWord(comment, clan_user_param.m_wstrComment);
+            setObjectMessage(mStatus.mpOBJ_msg_status02_m_text00, comment, 0, false);
+        }
+        if (mIsMyClan) {
+            MtString message;
+            cGUIUtility::replaceNGWord(message, clan_user_param.m_wstrBoardMessage);
+            setObjectMessage(mStatus.mpOBJ_msg_status02_m_text01, message, 0, false);
+        }
+        cGUIUtility::setVisible(mStatus.mpOBJ_msg_status02_m_section01, mIsMyClan);
+    }
 }
 
-__attribute__((weak)) void uGUIClanStatus::updateDispHistory() {
-    // Approximate from the ELF
+void uGUIClanStatus::updateDispHistory() {
     f32 t0 = getDeltaTime();
     bool t1 = mHistoryList.mScrollList.uGUIBase::cScrollList::update(t0);
     u32 t3 = mHistoryList.mScrollList.mVisualInfoArray.mLength;
@@ -559,17 +909,30 @@ __attribute__((weak)) void uGUIClanStatus::makeHistoryDetail(MtString& detail, u
     /* stub */
 }
 
-__attribute__((weak)) void uGUIClanStatus::showHistoryListItem(uGUIBase::cScrollListItemBase* pItemBase, uGUIBase::cScrollListInfoBase* pInfoBase, u32 index) {
-    DDON_STUB("uGUIClanStatus::showHistoryListItem")
-    /* stub */
+void uGUIClanStatus::showHistoryListItem(uGUIBase::cScrollListItemBase* pItemBase, uGUIBase::cScrollListInfoBase* pInfoBase, u32 index) {
+    if (pItemBase != nullptr && pInfoBase != nullptr) {
+        static_cast<uGUIClanStatus::cHistoryItem*>(pItemBase)->show(*static_cast<uGUIClanStatus::cHistoryInfo*>(pInfoBase));
+    }
 }
 
-__attribute__((weak)) void uGUIClanStatus::hideHistoryListItem(uGUIBase::cScrollListItemBase* pItemBase) {
-    DDON_STUB("uGUIClanStatus::hideHistoryListItem")
-    /* stub */
+void uGUIClanStatus::hideHistoryListItem(uGUIBase::cScrollListItemBase* pItemBase) {
+    if (pItemBase == nullptr) {
+        return;
+    }
+    cHistoryItem* const item = static_cast<cHistoryItem*>(pItemBase);
+    if (item->mpOBJ_msg_list_m_date != nullptr) {
+        item->mpOBJ_msg_list_m_date->clearMessage();
+    }
+    if (item->mpOBJ_msg_list_m_history != nullptr) {
+        item->mpOBJ_msg_list_m_history->clearMessage();
+    }
+    if (item->mpINST_Null_list == nullptr) {
+        return;
+    }
+    item->mpINST_Null_list->setVisible(false);
 }
 
-__attribute__((weak)) MtObject* uGUIClanStatus::MyDTI::newInstance() const {
+MtObject* uGUIClanStatus::MyDTI::newInstance() const {
     return new (16u) uGUIClanStatus;
 }
 
@@ -577,7 +940,7 @@ const MtDTI& uGUIClanStatus::cHistoryItem::getDTI() const {
     return uGUIClanStatus::cHistoryItem::DTI;
 }
 
-__attribute__((weak)) void uGUIClanStatus::cHistoryItem::show(uGUIClanStatus::cHistoryInfo& info) {
+void uGUIClanStatus::cHistoryItem::show(uGUIClanStatus::cHistoryInfo& info) {
     const u64 date = info.getDate();
     {
         MtString t1;
@@ -604,10 +967,6 @@ __attribute__((weak)) void uGUIClanStatus::cHistoryItem::show(uGUIClanStatus::cH
     }
 }
 
-inline uGUIClanStatus::cHistoryItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIClanStatus::cHistoryItem::MyDTI uGUIClanStatus::cHistoryItem::DTI("uGUIClanStatus::cHistoryItem", &::uGUIBase::cScrollListItemBase::DTI, 112ul, 0u, 0u);
-
 MtObject* uGUIClanStatus::cHistoryItem::MyDTI::newInstance() const {
     return new (16u) uGUIClanStatus::cHistoryItem;
 }
@@ -616,17 +975,11 @@ const MtDTI& uGUIClanStatus::cHistoryInfo::getDTI() const {
     return uGUIClanStatus::cHistoryInfo::DTI;
 }
 
-inline uGUIClanStatus::cHistoryInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIClanStatus::cHistoryInfo::MyDTI uGUIClanStatus::cHistoryInfo::DTI("uGUIClanStatus::cHistoryInfo", &::uGUIBase::cScrollListInfoBase::DTI, 56ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uGUIClanStatus::cHistoryInfo::MyDTI::newInstance() const {
-    DDON_STUB("uGUIClanStatus::cHistoryInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIClanStatus::cHistoryInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIClanStatus::cHistoryInfo;
 }
 
 uGUIClanStatus::cHistoryList::~cHistoryList() {
-    // Approximate from the ELF
 }
 
 __attribute__((weak)) void uGUIClanStatus::cHistoryList::setup(uGUIClanStatus& owner, uGUIClanStatus::HistoryItems& items) {
@@ -638,8 +991,7 @@ const MtDTI& uGUIClanStatusBase::getDTI() const {
     return uGUIClanStatusBase::DTI;
 }
 
-__attribute__((noinline)) uGUIClanStatusBase::~uGUIClanStatusBase() {
-    // Approximate from the ELF
+uGUIClanStatusBase::~uGUIClanStatusBase() {
     if (mpGUIRes == nullptr) {
         return;
     }
@@ -693,19 +1045,28 @@ bool uGUIClanStatusBase::show() {
     return mIsSetup;
 }
 
-__attribute__((weak)) void uGUIClanStatusBase::updateMemberList() {
-    DDON_STUB("uGUIClanStatusBase::updateMemberList")
-    /* stub */
+void uGUIClanStatusBase::updateMemberList() {
+    u32 cursor_pos = (mScrollListMember.length() != 0) ? getMemberListCursorPos() : 0;
+    mScrollListMember.clearInfo();
+    initScrollListMember();
+    const u32 list_size = mScrollListMember.length();
+    if (list_size == 0) {
+        cursor_pos = 0;
+    } else if (cursor_pos >= list_size) {
+        cursor_pos = list_size - 1;
+    }
+    resetMemberListSize(list_size, cursor_pos);
+    mScrollListMember.setListPos(cursor_pos, true);
 }
 
 u32 uGUIClanStatusBase::getMemberListCursorPos() {
     return 0;
 }
 
-__attribute__((weak)) void uGUIClanStatusBase::resetMemberListSize(u32 listSize, u32 cursorPos) {
+void uGUIClanStatusBase::resetMemberListSize(u32 listSize, u32 cursorPos) {
 }
 
-__attribute__((weak)) void uGUIClanStatusBase::initMembers() {
+void uGUIClanStatusBase::initMembers() {
 }
 
 void uGUIClanStatusBase::initFlow() {
@@ -721,7 +1082,7 @@ void uGUIClanStatusBase::setupInstances() {
     mpINST_msg_text = static_cast<cGUIInstAnimation*>(getInstance(245u, false));
 }
 
-__attribute__((weak)) void uGUIClanStatusBase::setupObjects() {
+void uGUIClanStatusBase::setupObjects() {
     mpOBJ_msg_text_m_text = static_cast<cGUIObjMessage*>(getObjectFromId(245u, 2u));
     mpOBJ_mask_top = static_cast<cGUIObjPolygon*>(getObjectFromId(32u, 4u));
     mpOBJ_mask_center = static_cast<cGUIObjPolygon*>(getObjectFromId(32u, 2u));
@@ -772,10 +1133,10 @@ void uGUIClanStatusBase::updateWait() {
     onUpdateWait();
 }
 
-__attribute__((weak)) void uGUIClanStatusBase::onUpdateInit() {
+void uGUIClanStatusBase::onUpdateInit() {
 }
 
-__attribute__((weak)) void uGUIClanStatusBase::onUpdateWait() {
+void uGUIClanStatusBase::onUpdateWait() {
 }
 
 __attribute__((weak)) void uGUIClanStatusBase::setColumnNames(uGUIClanStatusBase::COLUMN_TYPE columnType) {
@@ -798,13 +1159,22 @@ __attribute__((weak)) void uGUIClanStatusBase::showListItemMember(uGUIBase::cScr
     /* stub */
 }
 
-__attribute__((weak)) void uGUIClanStatusBase::hideListItemMember(uGUIBase::cScrollListItemBase* pItemBase) {
-    DDON_STUB("uGUIClanStatusBase::hideListItemMember")
-    /* stub */
+void uGUIClanStatusBase::hideListItemMember(uGUIBase::cScrollListItemBase* pItemBase) {
+    if (pItemBase == nullptr) {
+        return;
+    }
+    cScrollListItemMember* const item = static_cast<cScrollListItemMember*>(pItemBase);
+    if (item->mpINST_Null_list == nullptr) {
+        return;
+    }
+    item->mpINST_Null_list->setVisible(false);
+    if (item->mpINST_Null_list == nullptr) {
+        return;
+    }
+    item->mpINST_Null_list->setExecute(false);
 }
 
-__attribute__((weak)) void uGUIClanStatusBase::updateDispMember() {
-    // Approximate from the ELF
+void uGUIClanStatusBase::updateDispMember() {
     f32 t0 = getDeltaTime();
     bool t1 = mScrollListMember.uGUIBase::cScrollList::update(t0);
     u32 t3 = mScrollListMember.length();
@@ -870,11 +1240,7 @@ __attribute__((weak)) void uGUIClanStatusBase::updateDispMember() {
     }
 }
 
-inline uGUIClanStatusBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIClanStatusBase::MyDTI uGUIClanStatusBase::DTI("uGUIClanStatusBase", &::uGUIBase::DTI, 11520ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uGUIClanStatusBase::MyDTI::newInstance() const {
+MtObject* uGUIClanStatusBase::MyDTI::newInstance() const {
     return new (16u) uGUIClanStatusBase;
 }
 
@@ -882,14 +1248,63 @@ const MtDTI& uGUIClanStatusBase::cScrollListItemMember::getDTI() const {
     return uGUIClanStatusBase::cScrollListItemMember::DTI;
 }
 
-__attribute__((weak)) void uGUIClanStatusBase::cScrollListItemMember::setup(uGUIClanStatusBase* owner, cGUIInstNull* instNull) {
-    DDON_STUB("uGUIClanStatusBase::cScrollListItemMember::setup")
-    /* stub */
+void uGUIClanStatusBase::cScrollListItemMember::setup(uGUIClanStatusBase* owner, cGUIInstNull* instNull) {
+    if (owner == nullptr) {
+        return;
+    }
+    if (instNull == nullptr) {
+        return;
+    }
+    cGUIInstance* t0 = owner->ManageDuplicate(static_cast<cGUIInstance*>(instNull), instNull->getParent());
+    if ((mpINST_Null_list = static_cast<cGUIInstNull*>(t0)) == nullptr) {
+        return;
+    }
+    cGUIInstance* t1 = t0->getDuplicateInstanceFromId(31u);
+    if ((mpINST_msg_list = static_cast<cGUIInstAnimation*>(t1)) != nullptr) {
+        mpOBJ_msg_list_m_name = static_cast<cGUIObjMessage*>(owner->getObjectFromId(t1, 2u));
+        mpOBJ_msg_list_m_lv = static_cast<cGUIObjMessage*>(owner->getObjectFromId(static_cast<cGUIInstance*>(mpINST_msg_list), 10u));
+        mpOBJ_msg_list_m_lobby = static_cast<cGUIObjMessage*>(owner->getObjectFromId(static_cast<cGUIInstance*>(mpINST_msg_list), 11u));
+        mpOBJ_msg_list_m_date = static_cast<cGUIObjMessage*>(owner->getObjectFromId(static_cast<cGUIInstance*>(mpINST_msg_list), 18u));
+        mpOBJ_msg_list_m_comment = static_cast<cGUIObjMessage*>(owner->getObjectFromId(static_cast<cGUIInstance*>(mpINST_msg_list), 34u));
+        mpOBJ_msg_list_party_icon = static_cast<cGUIObjTexture*>(owner->getObjectFromId(static_cast<cGUIInstance*>(mpINST_msg_list), 32u));
+        if (mpOBJ_msg_list_m_comment != nullptr) {
+            mpOBJ_msg_list_m_comment->mMsgAttr = mpOBJ_msg_list_m_comment->mMsgAttr & 0xFFFFFFF7u;
+        }
+        mpInstFocus = mpINST_msg_list;
+        mDefaultSeqID = 0xF4240;
+        mFocusSeqID = 0xF4240;
+        mSelectSeqID = 0xF4240;
+        mDisableSeqID = 0xF4247;
+    }
+    cGUIInstance* t2 = mpINST_Null_list->getDuplicateInstanceFromId(34u);
+    if ((mpINST_fix_leader = static_cast<cGUIInstAnimation*>(t2)) != nullptr) {
+        cGUIInstAnimation* inst_fix_job = static_cast<cGUIInstAnimation*>(t2);
+        if (inst_fix_job->mpObjRoot == nullptr) {
+            mpOBJ_fix_leader_f_icon = nullptr;
+        } else {
+            mpOBJ_fix_leader_f_icon = static_cast<cGUIObjTexture*>(inst_fix_job->mpObjRoot->getObjectFromId(3u));
+        }
+    }
+    mpINST_comment = static_cast<cGUIInstAnimation*>(mpINST_Null_list->getDuplicateInstanceFromId(236u));
+    cGUIInstance* t3 = mpINST_Null_list->getDuplicateInstanceFromId(35u);
+    if (t3 != nullptr) {
+        mIconJob.setup(static_cast<uGUIBase*>(owner), t3);
+    }
+    cGUIInstance* t4 = mpINST_Null_list->getDuplicateInstanceFromId(262u);
+    if (t4 != nullptr) {
+        mIconOnlineStatus.setup(static_cast<uGUIBase*>(owner), t4);
+    }
+    mpInstMouseCollision = static_cast<cGUIInstance*>(mpINST_msg_list);
+    mpObjMouseCollision = owner->getObjectFromId(static_cast<cGUIInstance*>(mpINST_msg_list), 35u);
+    if (mpINST_Null_list == nullptr) {
+        return;
+    }
+    mpINST_Null_list->setVisible(false);
+    if (mpINST_Null_list == nullptr) {
+        return;
+    }
+    mpINST_Null_list->setExecute(false);
 }
-
-inline uGUIClanStatusBase::cScrollListItemMember::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIClanStatusBase::cScrollListItemMember::MyDTI uGUIClanStatusBase::cScrollListItemMember::DTI("uGUIClanStatusBase::cScrollListItemMember", &::uGUIBase::cScrollListItemBase::DTI, 352ul, 0u, 0u);
 
 MtObject* uGUIClanStatusBase::cScrollListItemMember::MyDTI::newInstance() const {
     return new (16u) uGUIClanStatusBase::cScrollListItemMember;
@@ -899,11 +1314,38 @@ const MtDTI& uGUIClanStatusBase::cScrollListInfoMember::getDTI() const {
     return uGUIClanStatusBase::cScrollListInfoMember::DTI;
 }
 
+MtObject* uGUIClanStatusBase::cScrollListInfoMember::MyDTI::newInstance() const {
+    return new (16u) uGUIClanStatusBase::cScrollListInfoMember;
+}
+
+uGUIClanMemberSelect::~uGUIClanMemberSelect() {
+}
+
+inline uGUIClanStatusBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIClanStatusBase::MyDTI uGUIClanStatusBase::DTI("uGUIClanStatusBase", &::uGUIBase::DTI, 11520ul, 0u, 0u);
+
+inline uGUIClanStatusBase::cScrollListItemMember::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIClanStatusBase::cScrollListItemMember::MyDTI uGUIClanStatusBase::cScrollListItemMember::DTI("uGUIClanStatusBase::cScrollListItemMember", &::uGUIBase::cScrollListItemBase::DTI, 352ul, 0u, 0u);
+
 inline uGUIClanStatusBase::cScrollListInfoMember::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uGUIClanStatusBase::cScrollListInfoMember::MyDTI uGUIClanStatusBase::cScrollListInfoMember::DTI("uGUIClanStatusBase::cScrollListInfoMember", &::uGUIBase::cScrollListInfoBase::DTI, 40ul, 0u, 0u);
 
-MtObject* uGUIClanStatusBase::cScrollListInfoMember::MyDTI::newInstance() const {
-    return new (16u) uGUIClanStatusBase::cScrollListInfoMember;
-}
+inline uGUIClanMemberSelect::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIClanMemberSelect::MyDTI uGUIClanMemberSelect::DTI("uGUIClanMemberSelect", &::uGUIClanStatusBase::DTI, 11520ul, 0u, 0u);
+
+inline uGUIClanStatus::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIClanStatus::MyDTI uGUIClanStatus::DTI("uGUIClanStatus", &::uGUIClanStatusBase::DTI, 15760ul, 0u, 0u);
+
+inline uGUIClanStatus::cHistoryInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIClanStatus::cHistoryInfo::MyDTI uGUIClanStatus::cHistoryInfo::DTI("uGUIClanStatus::cHistoryInfo", &::uGUIBase::cScrollListInfoBase::DTI, 56ul, 0u, 0u);
+
+inline uGUIClanStatus::cHistoryItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIClanStatus::cHistoryItem::MyDTI uGUIClanStatus::cHistoryItem::DTI("uGUIClanStatus::cHistoryItem", &::uGUIBase::cScrollListItemBase::DTI, 112ul, 0u, 0u);
 

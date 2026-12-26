@@ -2,13 +2,13 @@
 #include <new>
 #include <stdio.h>
 #include <string.h>
+#include <system_error>
 #include "sEventManager.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
-#include "../../MT/MtProfiler.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
 #include "../../MT/MtString.h"
@@ -24,13 +24,15 @@
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cSystem.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "nStage.h"
 #include "../../XFramework/rAIFSM.h"
 #include "rArchiveListArray.h"
 #include "rCameraParamList.h"
 #include "rEffectProvider.h"
 #include "rEventParam.h"
-#include "../../XFramework/rGUIMessage.h"
 #include "../../XFramework/rModel.h"
 #include "rNpcConstItem.h"
 #include "../../XFramework/rScheduler.h"
@@ -71,6 +73,7 @@
 #include "uDDOModel.h"
 #include "uGUIEventSkip.h"
 #include "uGUISystemMsg.h"
+#include "uHuman.h"
 #include "../../XFramework/uModel.h"
 #include "../../XFramework/uMovie.h"
 #include "uPlayer.h"
@@ -87,14 +90,255 @@ void* sEventManager::operator new(size_t sz, u32 align) {
     return sEventManager::getAllocator()->memAlloc(sz, align, sEventManager::DTI.getID());
 }
 
+sEventManager::sEventManager() {
+    sEventManager::mpInstance = this;
+    mRno = 0;
+    mEventPlay = false;
+    mEndFrame = 0;
+    mOldFrame = 0;
+    mEventNo = -1;
+    mpOldParam = nullptr;
+    mpParam = nullptr;
+    mprEventParam = nullptr;
+    mMovieRate = 0.0f;
+    mMovieTime = 0;
+    mpuMovie = nullptr;
+    mpFsmBgmStqr = nullptr;
+    for (u32 i = 0; i < SDL_FSM_SUB_NUM; i++) {
+        mpSchdlFSMSub[i] = nullptr;
+    }
+    mpSchdlFSM = nullptr;
+    mpSchdlLight = nullptr;
+    mpScheduler = nullptr;
+    mReqEventNo = -1;
+    mLastPlayEventNo = -1;
+    memset(&mReqEventParam, 0, sizeof(mReqEventParam));
+    for (u32 i = 0; i < 8; i++) {
+        mpContext[i] = nullptr;
+    }
+    mIsContentsInterrupt = false;
+    mIsSendBit = false;
+    mIsContinuation = false;
+    mCancelBit = 0;
+    mFinishBit = 0;
+    mMovieState = 0;
+    mReadyBit = 0;
+    mMovieSyncTimer = 0.0f;
+    mEventStreamReadyTimer = 0.0f;
+    mFsmNpcList.setAutoDelete(true);
+    for (s32 i = 0; i < 32; i++) {
+        resetEfcHandle(i);
+    }
+    resetEfcOm();
+    mCastNum = 0;
+    for (u32 i = 0; i < 8; i++) {
+        mprEfcPvdEx[i] = nullptr;
+    }
+    memset(&mReserveEventParam, 0, sizeof(mReserveEventParam));
+    mReserveEventParam.mEventId = -1;
+}
+
 __attribute__((noinline)) sEventManager::~sEventManager() {
     DDON_STUB("sEventManager::~sEventManager")
     /* stub */
 }
 
-__attribute__((weak)) void sEventManager::move() {
-    DDON_STUB("sEventManager::move")
-    /* stub */
+void sEventManager::move() {
+    if (sMain::getInstance()->mSkip == 0) {
+        if (sMain::getInstance()->mPause) {
+            return;
+        }
+    }
+    if (!static_cast<sAreaExt*>(sArea::getInstance())->isStage()) {
+        return;
+    } else {
+        if (mpScheduler != nullptr) {
+            if (!mpScheduler->isEnable()) {
+                mpScheduler = nullptr;
+                this->mRno0 = 5;
+            }
+        }
+        if (mpSchdlLight != nullptr) {
+            if (!mpSchdlLight->isEnable()) {
+                mpSchdlLight = nullptr;
+            }
+        }
+        if (mpAdjustTarget != nullptr) {
+            if (!mpAdjustTarget->isEnable()) {
+                mpAdjustTarget = nullptr;
+            }
+        }
+        if (mpSchdlFSMSub[0] != nullptr) {
+            if ((mpSchdlFSMSub[0]->::cUnit::mBeFlag - 1u) > 1u) {
+                mpSchdlFSMSub[0] = nullptr;
+            }
+        }
+        if (mpSchdlFSMSub[1] != nullptr) {
+            if ((mpSchdlFSMSub[1]->::cUnit::mBeFlag - 1u) > 1u) {
+                mpSchdlFSMSub[1] = nullptr;
+            }
+        }
+        if (mpSchdlFSMSub[2] != nullptr) {
+            if ((mpSchdlFSMSub[2]->::cUnit::mBeFlag - 1u) > 1u) {
+                mpSchdlFSMSub[2] = nullptr;
+            }
+        }
+        for (unsigned int i6_2 = 0;;) {
+            cEfcHandle* v7_1 = mEvtEPV[i6_2].mpEfcHandle;
+            if (v7_1 == nullptr) {
+                goto region_77c643;
+            } else {
+                if (mEvtEPV[i6_2].mpEfcParent != nullptr) {
+                    if (!mEvtEPV[i6_2].mpEfcParent->isEnable()) {
+                        mEvtEPV[i6_2].mpEfcParent = nullptr;
+                        static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(v7_1, 2u);
+                        goto region_77c63a;
+                    }
+                }
+            }
+            if (!static_cast<sEffectExt*>(sEffect::getInstance())->isInvalidHandle(v7_1)) {
+                goto region_77c643;
+            } else {
+                mEvtEPV[i6_2].mpEfcHandle->mpOwner = nullptr;
+            }
+            region_77c63a:;
+            mEvtEPV[i6_2].mpEfcHandle = nullptr;
+            region_77c643:;
+            if (i6_2 != 31) {
+                i6_2 = i6_2 + 1u;
+            } else {
+                break;
+            }
+        }
+        switch (static_cast<unsigned char>(this->mRno)) {
+            case 0:
+            {
+                if (mpGUIEventSkip == nullptr) {
+                    goto region_77c69b;
+                } else {
+                    mpGUIEventSkip->kill();
+                    mpGUIEventSkip = nullptr;
+                    goto region_77c69b;
+                }
+                break;
+            }
+            case 1:
+            {
+                if (mpGUIEventSkip == nullptr) {
+                    goto region_77c708;
+                } else {
+                    mpGUIEventSkip->kill();
+                    mpGUIEventSkip = nullptr;
+                    goto region_77c708;
+                }
+                break;
+            }
+            case 2:
+            {
+                move_r0_sync();
+                goto region_77c8ef;
+            }
+            case 3:
+            {
+                move_r0_play();
+                goto region_77c8ef;
+            }
+            case 4:
+            {
+                move_r0_cancel();
+                goto region_77c8ef;
+            }
+            case 5:
+            {
+                move_r0_final();
+                goto region_77c8ef;
+            }
+            case 6:
+            {
+                move_r0_init_fsm();
+                goto region_77c8ef;
+            }
+            case 7:
+            {
+                if (!static_cast<aStage*>(sArea::getInstance()->mpArea[2])->isFsmEventPlay()) {
+                    goto region_77c8ef;
+                } else {
+                    if (!checkCancelButton()) {
+                        goto region_77c8ef;
+                    } else {
+                        static_cast<aStage*>(sArea::getInstance()->mpArea[2])->mbFsmCancel = true;
+                        goto region_77c8ef;
+                    }
+                }
+                break;
+            }
+            case 8:
+            {
+                move_r0_jump();
+                goto region_77c8ef;
+            }
+            case 9:
+            {
+                if (mpGUIEventSkip != nullptr) {
+                    mpGUIEventSkip->kill();
+                    mpGUIEventSkip = nullptr;
+                }
+                break;
+            }
+            default:
+            {
+                goto region_77c8ef;
+            }
+        }
+        if (mpGUIDialog != nullptr) {
+            mpGUIDialog->kill();
+            mpGUIDialog = nullptr;
+        }
+        if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(sArea::getInstance()->mpArea[2]) + 320)) == 0) {
+            if (sArea::getInstance()->mpArea[2]->cArea::isInit()) {
+                mLastPlayEventNo = mReqEventNo;
+                static_cast<aStage*>(sArea::getInstance()->mpArea[2])->requestEventPlay(&mReqEventParam);
+                this->mRno0 = 0;
+            }
+        }
+        goto region_77c8ef;
+        region_77c708:;
+        if (mpGUIDialog != nullptr) {
+            mpGUIDialog->kill();
+            mpGUIDialog = nullptr;
+        }
+        u32 t0;
+        t0 = this->mRno;
+        this->mRno1 = (t0 + 256u) >> 8;
+        if (((t0 + 256u) & 65024u) > 511u) {
+            if (loadResource()) {
+                this->mRno = (this->mRno & 0xFF000000u) | 2u;
+                mEventStreamReadyTimer = 0.0f;
+                mMovieRate = 0.0f;
+                mMovieTime = 0;
+                mpuMovie = nullptr;
+            } else {
+                this->mRno = (this->mRno & 0xFFFF0000u) | 5u;
+            }
+        }
+        goto region_77c8ef;
+        region_77c69b:;
+        if (mpGUIDialog != nullptr) {
+            mpGUIDialog->kill();
+            mpGUIDialog = nullptr;
+        }
+        if (mReserveEventParam.mEventId > -1) {
+            reserveEventExec();
+        }
+        region_77c8ef:;
+        if (mIsSendBit) {
+            if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isLogin()) {
+                sGame::getInstance()->getNetBase()->sendNetGameEasy(nNetMsgData::nGame::NET_MSG_ID_GAME_EASY_EVENT, 0u);
+                mIsSendBit = false;
+            }
+        }
+        return;
+    }
 }
 
 void sEventManager::reset() {
@@ -106,12 +350,82 @@ void sEventManager::reset() {
     mCancelBit = 0;
 }
 
-__attribute__((weak)) void sEventManager::clear() {
-    DDON_STUB("sEventManager::clear")
-    /* stub */
+void sEventManager::clear() {
+    mpuMovie = nullptr;
+    if (mpScheduler != nullptr) {
+        mpScheduler->kill();
+        mpScheduler = nullptr;
+    }
+    if (mpSchdlLight != nullptr) {
+        mpSchdlLight->kill();
+        mpSchdlLight = nullptr;
+    }
+    if (mpSchdlFSM != nullptr) {
+        mpSchdlFSM->kill();
+        mpSchdlFSM = nullptr;
+    }
+    for (s32 i = 0; i < 3; i++) {
+        if (mpSchdlFSMSub[i] != nullptr) {
+            mpSchdlFSMSub[i]->kill();
+            mpSchdlFSMSub[i] = nullptr;
+        }
+    }
+    if (mpFsmBgmStqr != nullptr) {
+        mpFsmBgmStqr->release();
+        mpFsmBgmStqr = nullptr;
+    }
+    if (mprEventParam != nullptr) {
+        cEventParam* param = mprEventParam->getData(mLastPlayEventNo);
+        if (param != nullptr && !param->isMovie() && mReqEventParam.mStartStage == -1) {
+            mLastPlayEventNo = -1;
+        }
+    }
+    if (mpGUIEventSkip != nullptr) {
+        mpGUIEventSkip->kill();
+        mpGUIEventSkip = nullptr;
+    }
+    if (mpGUIDialog != nullptr) {
+        mpGUIDialog->kill();
+        mpGUIDialog = nullptr;
+    }
+    for (s32 i = 0; i < 32; i++) {
+        if (mEvtEPV[i].mpEfcHandle != nullptr) {
+            static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mEvtEPV[i].mpEfcHandle, 2);
+            mEvtEPV[i].mpEfcHandle = nullptr;
+        }
+        resetEfcHandle(i);
+    }
+    for (s32 i = 0; i < 16; i++) {
+        if (mEvtEPVOM[i].mprEfcPvd != nullptr) {
+            mEvtEPVOM[i].mprEfcPvd->release();
+            mEvtEPVOM[i].mprEfcPvd = nullptr;
+        }
+    }
+    resetEfcOm();
+    releaseEventSoundRequest();
+    releaseEventEpvEx();
+    mpParam = mpOldParam = nullptr;
+    if (mReqEventNo >= 0) {
+        if (sGame::getInstance()->mGuardData.mReqStageNo == 150) {
+            return;
+        }
+        if (mRno0 == 9) {
+            return;
+        }
+    }
+    setEventPlay(false);
+    mReqEventNo = -1;
+    memset(&mReqEventParam, 0, sizeof(mReqEventParam));
+    if (isReserveEvent()) {
+        return;
+    }
+    mReadyBit = 0;
+    mCancelBit = 0;
+    mIsContentsInterrupt = false;
+    mRno = 0;
 }
 
-__attribute__((weak)) void sEventManager::createProperty(MtPropertyList& s) {
+void sEventManager::createProperty(MtPropertyList& s) {
 }
 
 MtUI* sEventManager::createUI(MtProperty& prop) {
@@ -152,7 +466,6 @@ void sEventManager::releaseCmnResource() {
 }
 
 s32 sEventManager::getEventID(s32 stage, s32 no) {
-    // Approximate from the ELF
     unsigned int v3_10;
     if (mprEventParam == nullptr) {
         v3_10 = 0xFFFFFFFF;
@@ -197,7 +510,7 @@ void sEventManager::reqPlay(s32 no) {
                     this->mRno = 1;
                 } else {
                     if (static_cast<unsigned char>(this->mRno) == 0) {
-                        this->mRno = static_cast<unsigned int>(static_cast<unsigned long>((t0 == 2) ? 6 : 1) | static_cast<unsigned long>(this->mRno & 0xFFFFFF00u));
+                        this->mRno = ((t0 == 2) ? 6 : 1) | (this->mRno & 0xFFFFFF00u);
                         mReqEventNo = -1;
                         mEventNo = no;
                         mpParam = param;
@@ -212,7 +525,6 @@ void sEventManager::reqPlay(s32 no) {
 }
 
 void sEventManager::getEventStage(s32 eventID, s32& stage, s32& no) {
-    // Approximate from the ELF
     if (mprEventParam == nullptr) {
         return;
     }
@@ -242,7 +554,7 @@ __attribute__((weak)) bool sEventManager::reserveEvent(s32 stageNo, s32 evNo, s3
     return {};
 }
 
-__attribute__((weak)) void sEventManager::reserveEventExec() {
+void sEventManager::reserveEventExec() {
     if (!static_cast<sAreaExt*>(sArea::getInstance())->isStage()) {
         return;
     }
@@ -294,9 +606,99 @@ __attribute__((weak)) void sEventManager::reserveEventExec() {
     mReserveEventParam.mEventId = -1;
 }
 
-__attribute__((weak)) bool sEventManager::requestEvent(s32 stageNo, s32 evNo, s32 startStage, s32 startPosNo) {
-    DDON_STUB("sEventManager::requestEvent")
-    return {};
+bool sEventManager::requestEvent(s32 stageNo, s32 evNo, s32 startStage, s32 startPosNo) {
+    unsigned int i0_9;
+    if (mprEventParam != nullptr) {
+        if (this->mRno0 != 0) {
+            s32 t0 = mEventNo;
+            if (t0 > -1) {
+                if (t0 < static_cast<int>(mprEventParam->getDataNum())) {
+                    mprEventParam->getData(static_cast<u32>(t0));
+                }
+            }
+            return false;
+        } else {
+            s32 t1 = mReqEventNo;
+            if (t1 > -1) {
+                if (t1 < static_cast<int>(mprEventParam->getDataNum())) {
+                    mprEventParam->getData(static_cast<u32>(t1));
+                }
+                return false;
+            } else {
+                if (static_cast<sAreaExt*>(sArea::getInstance())->isStage()) {
+                    if (static_cast<aStage*>(sArea::getInstance()->mpArea[2])->isRequestJump()) {
+                        reserveEvent(stageNo, evNo, startStage, startPosNo);
+                        return true;
+                    }
+                }
+                if (mprEventParam != nullptr) {
+                    if (mprEventParam->getDataNum() == 0) {
+                        mReqEventNo = -1;
+                        return false;
+                    } else {
+                        i0_9 = 0;
+                    }
+                } else {
+                    mReqEventNo = -1;
+                    return false;
+                }
+            }
+        }
+    } else {
+        return false;
+    }
+    for (;;) {
+        cEventParam* t2 = mprEventParam->getData(i0_9);
+        if (t2 != nullptr) {
+            if (t2->mStage == static_cast<unsigned short>(stageNo)) {
+                if (t2->mEvNo == static_cast<unsigned short>(evNo)) {
+                    break;
+                }
+            }
+        }
+        if ((i0_9 + 1u) >= mprEventParam->getDataNum()) {
+            mReqEventNo = -1;
+            return false;
+        } else {
+            i0_9 += 1u;
+        }
+    }
+    mReqEventNo = static_cast<s32>(i0_9);
+    if (static_cast<int>(i0_9) > -1) {
+        mLastPlayEventNo = mReqEventNo;
+        mEventPlay = true;
+        cEventParam* t3 = mprEventParam->getData(i0_9);
+        mReqEventParam.mEventId = static_cast<s16>(*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(this) + 272));
+        u16 t4 = t3->mType;
+        mReqEventParam.mType = t4;
+        mReqEventParam.mStartStage = static_cast<s16>(static_cast<unsigned short>(startStage));
+        mReqEventParam.mStartPosNo = static_cast<s16>(static_cast<unsigned short>(startPosNo));
+        mReqEventParam.mStartFadeType = t3->mStartFadeType;
+        mReqEventParam.mEndFadeType = t3->mEndFadeType;
+        if (t4 == 1) {
+            if (startStage <= -1) {
+                mReqEventParam.mStartStage = static_cast<s16>(*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(sGame::getInstance()) + 28));
+            }
+            if (startPosNo <= -1) {
+                mReqEventParam.mStartPosNo = 0;
+            }
+            if (sGame::getInstance()->mStageNo == 150) {
+                static_cast<aStage*>(sArea::getInstance()->mpArea[2])->requestEventPlay(&mReqEventParam);
+            } else {
+                this->mRno0 = 8;
+                this->mRno1 = 0;
+            }
+        } else {
+            if (sGame::getInstance()->mStageNo == startStage) {
+                mReqEventParam.mStartStage = -1;
+            }
+            static_cast<aStage*>(sArea::getInstance()->mpArea[2])->requestEventPlay(&mReqEventParam);
+            sTalkManager::getInstance()->forceInterrupt();
+        }
+        return true;
+    } else {
+        return false;
+    }
 }
 
 __attribute__((weak)) bool sEventManager::requestEventJumpStage(s32 stageNo, s32 evNo, s32 jumpStartPosNo) {
@@ -304,13 +706,15 @@ __attribute__((weak)) bool sEventManager::requestEventJumpStage(s32 stageNo, s32
     return {};
 }
 
-__attribute__((weak)) bool sEventManager::finishEvent() {
-    DDON_STUB("sEventManager::finishEvent")
-    return {};
+bool sEventManager::finishEvent() {
+    if (isPlaying()) {
+        mRno = 5;
+        return true;
+    }
+    return false;
 }
 
 cEventParam* sEventManager::getEventParam(s32 event_id) {
-    // Approximate from the ELF
     if (event_id > -1) {
         if (mprEventParam != nullptr) {
             if (static_cast<unsigned int>(event_id) < mprEventParam->getDataNum()) {
@@ -327,7 +731,6 @@ __attribute__((weak)) bool sEventManager::isSyncEventAll(sEventManager::SYNC_FLA
 }
 
 void sEventManager::setSyncReadyEvent() {
-    // Approximate from the ELF
     s32 t0 = sGame::getInstance()->getSelfMemberIndex();
     if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isLogin()) {
         static_cast<sNetworkExt*>(sNetwork::getInstance())->clrNotifySync(mFinishBit, t0);
@@ -389,8 +792,7 @@ bool sEventManager::isSyncReadyEventAll() {
 }
 
 bool sEventManager::isSyncFinishEventAll() {
-    // Approximate from the ELF
-    if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 152)) != 0) {
+    if (this->mRno0 != 0) {
         return false;
     } else {
         return isSyncEventAll(SYNC_FLAG_FINISH);
@@ -411,48 +813,877 @@ __attribute__((weak)) void sEventManager::addFsmNpcId(u32 npcId) {
     /* stub */
 }
 
-__attribute__((weak)) void sEventManager::updateCasting() {
-    DDON_STUB("sEventManager::updateCasting")
-    /* stub */
+void sEventManager::updateCasting() {
+    u32 i;
+    mCastNum = 0;
+    memset(mCastTbl, 0, sizeof(mCastTbl));
+    if (mpScheduler == nullptr) {
+        return;
+    }
+    static u32 mask[32];
+    memset(mask, 0, sizeof(mask));
+    u32 unum = mpScheduler->getUnitNum();
+    for (u32 ucnt = 0; ucnt < unum; ucnt++) {
+        cUnit* pu = mpScheduler->getUnit(ucnt);
+        if (pu != nullptr) {
+            if (pu->isKindOf(uDDOActorModelPl::DTI)) {
+                uDDOActorModelPl* pua = static_cast<uDDOActorModelPl*>(pu);
+                u32 type = pua->getUnitType();
+                u32 no = pua->getUnitNo();
+                if (type == 0 && no < 8) {
+                    mask[no] = 1;
+                }
+                if (type == 2 && no < 2) {
+                    mask[no + 8] = 1;
+                }
+            }
+        }
+    }
+    memset(mpContext, 0, sizeof(mpContext));
+    u32 ctxNum = 0;
+    u32 maskInedx = 1;
+    for (i = 0; i < 8; i++) {
+        const cContextInstHm* pCtx = sContextManager::getInstance()->getContextPartyPlayerIndex(i, true);
+        if (pCtx != nullptr && pCtx->isSync(true)) {
+            bool isMySelf = sGame::getInstance()->isMySelfCharacterId(cContextInterface::getPlCharacterId(pCtx));
+            if (isMySelf) {
+                if (mask[0] == 0) {
+                    mpContext[ctxNum] = pCtx;
+                    ctxNum++;
+                }
+                break;
+            }
+        }
+    }
+    for (i = 0; i < 8; i++) {
+        const cContextInstHm* pCtx = sContextManager::getInstance()->getContextPartyPlayerIndex(i, true);
+        if (pCtx != nullptr && pCtx->isSync(true)) {
+            bool isMySelf = sGame::getInstance()->isMySelfCharacterId(cContextInterface::getPlCharacterId(pCtx));
+            if (!isMySelf) {
+                if (cContextInterface::getHumanType(pCtx) == cContextInstHm::HM_TYPE_PLAYER) {
+                    if (ctxNum < 8) {
+                        if (mask[maskInedx] == 0) {
+                            mpContext[ctxNum] = pCtx;
+                            ctxNum++;
+                        }
+                    }
+                    maskInedx++;
+                }
+            }
+        }
+    }
+    maskInedx = 8;
+    for (i = 0; i < 8; i++) {
+        const cContextInstHm* pCtx = sContextManager::getInstance()->getContextPartyPlayerIndex(i, true);
+        if (pCtx != nullptr && pCtx->isSync(true)) {
+            if (cContextInterface::getHumanType(pCtx) == cContextInstHm::HM_TYPE_PAWN && ctxNum < 8) {
+                if (mask[maskInedx] == 0) {
+                    mpContext[ctxNum] = pCtx;
+                    ctxNum++;
+                }
+                maskInedx++;
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void sEventManager::move_r0_sync() {
-    DDON_STUB("sEventManager::move_r0_sync")
-    /* stub */
+void sEventManager::move_r0_sync() {
+    enum {
+        R1_MOVIE_SYNC = 0,
+        R1_STREAM_WAIT = 1,
+        R1_READY_WAIT = 2,
+        R1_START = 3,
+    };
+    if (mpGUIEventSkip != nullptr) {
+        mpGUIEventSkip->kill();
+        mpGUIEventSkip = nullptr;
+    }
+    if (mpGUIDialog != nullptr) {
+        mpGUIDialog->kill();
+        mpGUIDialog = nullptr;
+    }
+    switch (mRno1) {
+    case R1_MOVIE_SYNC:
+        mpuMovie = nullptr;
+        if (!movieSync()) {
+            uMovie* pMovie;
+            s32 index = mpScheduler->getUnitIndex(uMovie::DTI, "Movie");
+            if (index >= 0) {
+                pMovie = static_cast<uMovie*>(mpScheduler->getUnit(index));
+                if (pMovie != nullptr && pMovie->mStatus == uMovie::EMPTY) {
+                    mMovieSyncTimer += sMain::getInstance()->getDeltaTime();
+                    if (mMovieSyncTimer > sMain::getInstance()->getFps() * 3.0f) {
+                        mRno0 = 5;
+                        mRno1 = 0;
+                    }
+                }
+            }
+            break;
+        }
+        for (u32 i = 0; i < mpScheduler->getUnitNum(); i++) {
+            cUnit* punit = mpScheduler->getUnit(i);
+            if (punit != nullptr) {
+                uModel* pmod = static_cast<uModel*>(punit->cast(uModel::DTI));
+                if (pmod != nullptr && pmod->getModel() != nullptr) {
+                    if (!pmod->getModel()->isUsage()) {
+                        return;
+                    }
+                }
+            }
+        }
+        mRno1 = R1_STREAM_WAIT;
+        break;
+    case R1_STREAM_WAIT:
+        if (!static_cast<sSoundExt*>(sSound::getInstance())->isEventStreamReady()) {
+            bool isSkip = false;
+            mEventStreamReadyTimer += sMain::getInstance()->getDeltaTime();
+            if (mEventStreamReadyTimer >= sMain::getInstance()->getFps() * 15.0f) {
+                isSkip = true;
+            }
+            if (!isSkip) {
+                break;
+            }
+        }
+        setSyncReadyEvent();
+        mRno1 = R1_READY_WAIT;
+        break;
+    case R1_READY_WAIT:
+        if (isSyncReadyEventAll()) {
+            clearSyncFinishEvent();
+            mRno1 = R1_START;
+        }
+        break;
+    case R1_START:
+        sGame::getInstance()->fadeIn(0.0f, mpParam->mStartFadeType);
+        if (mpuMovie != nullptr && mpuMovie->isEnable()) {
+            mpuMovie->play();
+        }
+        mpScheduler->setPause(false);
+        if (mpSchdlLight != nullptr) {
+            mpSchdlLight->setPause(false);
+        }
+        if (mpGUIEventSkip != nullptr) {
+            mpGUIEventSkip->kill();
+            mpGUIEventSkip = nullptr;
+        }
+        mpGUIEventSkip = new (16) uGUIEventSkip(uGUIEventSkip::EVENT_SKIP_MODE);
+        if (mpGUIEventSkip != nullptr) {
+            sUnit::getInstance()->addBottom(LINE_18, mpGUIEventSkip, sUnitExt::GPT_UI_SUB);
+        }
+        mRno0 = 3;
+        mRno1 = 0;
+        break;
+    }
 }
 
-__attribute__((weak)) void sEventManager::move_r0_play() {
-    DDON_STUB("sEventManager::move_r0_play")
-    /* stub */
+void sEventManager::move_r0_play() {
+    if (mpScheduler == nullptr) {
+        mRno0 = R0_FINAL;
+        mRno1 = 0;
+        return;
+    }
+    u32 frameNow = mpScheduler->getFrame();
+    if (checkCancelButton()) {
+        mRno0 = R0_CANCEL;
+        mRno1 = 0;
+        return;
+    }
+    bool movie_end = false;
+    if (mpuMovie != nullptr && mpuMovie->isEnable()) {
+        u32 t0 = mpuMovie->getStatus();
+        if (t0 != uMovie::PLAYING && mMovieState == uMovie::PLAYING) {
+            movie_end = true;
+        }
+        mMovieState = t0;
+    }
+    if (static_cast<s32>(frameNow) >= mEndFrame || movie_end || mOldFrame > frameNow) {
+        if (mpScheduler != nullptr) {
+            mpScheduler->setPause(true);
+        }
+        if (mpSchdlLight != nullptr) {
+            mpSchdlLight->setPause(true);
+        }
+        sGame::getInstance()->fadeOut(0.0f, mpParam->mEndFadeType);
+        mRno0 = R0_FINAL;
+        mRno1 = 0;
+    }
+    mOldFrame = frameNow;
 }
 
-__attribute__((weak)) void sEventManager::move_r0_cancel() {
-    DDON_STUB("sEventManager::move_r0_cancel")
-    /* stub */
+void sEventManager::move_r0_cancel() {
+    if (mpGUIEventSkip != nullptr) {
+        mpGUIEventSkip->kill();
+        mpGUIEventSkip = nullptr;
+    }
+    if (mpGUIDialog != nullptr) {
+        mpGUIDialog->kill();
+        mpGUIDialog = nullptr;
+    }
+    u32 v9_0;
+    if (((this->mRno >> 8) & 255u) != 2) {
+        if (((this->mRno >> 8) & 255u) == 1) {
+            if (!sGame::getInstance()->isFadeEnd()) {
+                return;
+            } else {
+                if (mpScheduler != nullptr) {
+                    mpScheduler->setPause(true);
+                }
+                if (mpSchdlLight != nullptr) {
+                    mpSchdlLight->setPause(true);
+                }
+                if (mpSchdlFSM != nullptr) {
+                    mpSchdlFSM->setPause(true);
+                }
+                if (mpSchdlFSMSub[0] != nullptr) {
+                    mpSchdlFSMSub[0]->uScheduler::setPause(true);
+                }
+                if (mpSchdlFSMSub[1] != nullptr) {
+                    mpSchdlFSMSub[1]->uScheduler::setPause(true);
+                }
+                if (mpSchdlFSMSub[2] != nullptr) {
+                    mpSchdlFSMSub[2]->uScheduler::setPause(true);
+                }
+                this->mRno1 = (this->mRno + 256u) >> 8;
+                return;
+            }
+        } else {
+            if (((this->mRno >> 8) & 255u) != 0) {
+                return;
+            } else {
+                if (mpParam != nullptr) {
+                    if (mpParam->mType != 2) {
+                        sGame::getInstance()->fadeOut(10.0f, mpParam->mEndFadeType);
+                    }
+                }
+                u32 v8_0 = this->mRno;
+                v9_0 = (v8_0 & 0xFFFF00FFu) | ((v8_0 + 256u) & 0xFF00u);
+            }
+        }
+    } else {
+        v9_0 = (this->mRno & 0xFFFF0000u) | 5u;
+    }
+    this->mRno = v9_0;
 }
 
-__attribute__((weak)) void sEventManager::move_r0_final() {
-    DDON_STUB("sEventManager::move_r0_final")
-    /* stub */
+void sEventManager::move_r0_final() {
+    if (mpGUIEventSkip != nullptr) {
+        mpGUIEventSkip->kill();
+        mpGUIEventSkip = nullptr;
+    }
+    if (mpGUIDialog != nullptr) {
+        mpGUIDialog->kill();
+        mpGUIDialog = nullptr;
+    }
+    mpuMovie = nullptr;
+    if (mpScheduler != nullptr) {
+        mpScheduler->kill();
+        mpScheduler = nullptr;
+    }
+    if (mpSchdlLight != nullptr) {
+        mpSchdlLight->kill();
+        mpSchdlLight = nullptr;
+    }
+    if (mpSchdlFSM != nullptr) {
+        mpSchdlFSM->kill();
+        mpSchdlFSM = nullptr;
+    }
+    for (s32 i = 0; i < 3; i++) {
+        if (mpSchdlFSMSub[i] != nullptr) {
+            mpSchdlFSMSub[i]->kill();
+            mpSchdlFSMSub[i] = nullptr;
+        }
+    }
+    if (mpFsmBgmStqr != nullptr) {
+        mpFsmBgmStqr->release();
+        mpFsmBgmStqr = nullptr;
+    }
+    for (s32 i = 0; i < 32; i++) {
+        if (mEvtEPV[i].mpEfcHandle != nullptr) {
+            static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mEvtEPV[i].mpEfcHandle, 2);
+            mEvtEPV[i].mpEfcHandle = nullptr;
+        }
+        resetEfcHandle(i);
+    }
+    for (s32 i = 0; i < 16; i++) {
+        if (mEvtEPVOM[i].mprEfcPvd != nullptr) {
+            mEvtEPVOM[i].mprEfcPvd->release();
+            mEvtEPVOM[i].mprEfcPvd = nullptr;
+        }
+    }
+    resetEfcOm();
+    sTalkManager::getInstance()->killAllNpcMessage();
+    mReqEventNo = -1;
+    mReadyBit = 0;
+    mCancelBit = 0;
+    setSyncFinishEvent();
+    mRno0 = 0;
+    mRno1 = 0;
+    mRno2 = 0;
+    mpOldParam = mpParam;
+    mpParam = nullptr;
+    mMovieSyncTimer = 0.0f;
+    mEventStreamReadyTimer = 0.0f;
 }
 
-__attribute__((weak)) void sEventManager::move_r0_init_fsm() {
-    DDON_STUB("sEventManager::move_r0_init_fsm")
-    /* stub */
+void sEventManager::move_r0_init_fsm() {
+    if (mpGUIEventSkip != nullptr) {
+        mpGUIEventSkip->kill();
+        mpGUIEventSkip = nullptr;
+    }
+    if (mpGUIDialog != nullptr) {
+        mpGUIDialog->kill();
+        mpGUIDialog = nullptr;
+        u32 t0 = this->mRno;
+        this->mRno1 = (t0 + 256u) >> 8;
+        if (((t0 + 256u) & 65024u) > 511u) {
+            if (loadResourceFSM()) {
+                if (mpGUIEventSkip != nullptr) {
+                    mpGUIEventSkip->kill();
+                    mpGUIEventSkip = nullptr;
+                    uGUIEventSkip* t1 = new (16u) uGUIEventSkip(uGUIEventSkip::EVENT_SKIP_MODE);
+                    if ((mpGUIEventSkip = t1) != nullptr) {
+                        sUnit::getInstance()->addBottom(LINE_18, static_cast<cUnit*>(t1), sUnitExt::GPT_UI_SUB);
+                    }
+                    this->mRno = (this->mRno & 0xFF000000u) | 7u;
+                } else {
+                    uGUIEventSkip* t1 = new (16u) uGUIEventSkip(uGUIEventSkip::EVENT_SKIP_MODE);
+                    if ((mpGUIEventSkip = t1) != nullptr) {
+                        sUnit::getInstance()->addBottom(LINE_18, static_cast<cUnit*>(t1), sUnitExt::GPT_UI_SUB);
+                    }
+                    this->mRno = (this->mRno & 0xFF000000u) | 7u;
+                }
+            } else {
+                this->mRno0 = 5;
+                this->mRno1 = 0;
+            }
+        }
+    } else {
+        u32 t0 = this->mRno;
+        this->mRno1 = (t0 + 256u) >> 8;
+        if (((t0 + 256u) & 65024u) > 511u) {
+            if (loadResourceFSM()) {
+                if (mpGUIEventSkip != nullptr) {
+                    mpGUIEventSkip->kill();
+                    mpGUIEventSkip = nullptr;
+                    uGUIEventSkip* t1 = new (16u) uGUIEventSkip(uGUIEventSkip::EVENT_SKIP_MODE);
+                    if ((mpGUIEventSkip = t1) != nullptr) {
+                        sUnit::getInstance()->addBottom(LINE_18, static_cast<cUnit*>(t1), sUnitExt::GPT_UI_SUB);
+                    }
+                    this->mRno = (this->mRno & 0xFF000000u) | 7u;
+                } else {
+                    uGUIEventSkip* t1 = new (16u) uGUIEventSkip(uGUIEventSkip::EVENT_SKIP_MODE);
+                    if ((mpGUIEventSkip = t1) != nullptr) {
+                        sUnit::getInstance()->addBottom(LINE_18, static_cast<cUnit*>(t1), sUnitExt::GPT_UI_SUB);
+                    }
+                    this->mRno = (this->mRno & 0xFF000000u) | 7u;
+                }
+            } else {
+                this->mRno0 = 5;
+                this->mRno1 = 0;
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void sEventManager::move_r0_jump() {
-    DDON_STUB("sEventManager::move_r0_jump")
-    /* stub */
+void sEventManager::move_r0_jump() {
+    if (mpGUIEventSkip != nullptr) {
+        mpGUIEventSkip->kill();
+        mpGUIEventSkip = nullptr;
+    }
+    if (mpGUIDialog != nullptr) {
+        mpGUIDialog->kill();
+        mpGUIDialog = nullptr;
+    }
+    if (((this->mRno >> 8) & 255u) == 1) {
+        if (sGame::getInstance()->mStageNo == 150) {
+            static_cast<aStage*>(sArea::getInstance()->mpArea[2])->requestEventPlay(&mReqEventParam);
+            this->mRno1 = (this->mRno + 256u) >> 8;
+        }
+    } else {
+        if (((this->mRno >> 8) & 255u) == 0) {
+            if (sGame::getInstance()->mStageNo != 150) {
+                static_cast<aStage*>(sArea::getInstance()->mpArea[2])->requestStageJump(150, 0u, mReqEventParam.mStartFadeType, false);
+            }
+            this->mRno = (this->mRno & 0xFFFF00FFu) | ((this->mRno + 256u) & 0xFF00u);
+        }
+    }
 }
 
-__attribute__((weak)) bool sEventManager::checkCancelButton() {
-    DDON_STUB("sEventManager::checkCancelButton")
-    return {};
+bool sEventManager::checkCancelButton() {
+    if (!mIsContentsInterrupt) {
+        switch ((this->mRno >> 16) & 255u) {
+            case 0:
+            {
+                if (!static_cast<sGUIExt*>(sGUI::getInstance())->isChatMenuUI()) {
+                    if ((sInputManager::mpInstance)->sInputManager::getKeyCommon(nKeyCustom::KEY_CUSTOM_UI_START, nKeyCustom::GET_TRG, nKeyCustom::MODE_CUSTOM, 0u) == 0) {
+                        if (sInputManager::getInstance()->getKeyCommon(nKeyCustom::KEY_CUSTOM_UI_CANCEL, nKeyCustom::GET_TRG, nKeyCustom::MODE_CUSTOM, 0u) == 0) {
+                            if (sInputManager::getInstance()->getKeyCommon(nKeyCustom::KEY_CUSTOM_UI_MOUSE_CANCEL, nKeyCustom::GET_TRG, nKeyCustom::MODE_CUSTOM, 0u) != 0) {
+                                if (mpGUIDialog != nullptr) {
+                                    mpGUIDialog->kill();
+                                    mpGUIDialog = nullptr;
+                                    uGUISystemMsg* t0 = new (16u) uGUISystemMsg(0u, 0u, false);
+                                    if ((mpGUIDialog = t0) != nullptr) {
+                                        sUnit::getInstance()->addBottom(LINE_18, static_cast<cUnit*>(t0), sUnitExt::GPT_UI_NOSTOP);
+                                        uGUISystemMsg* t1 = mpGUIDialog;
+                                        t1->mMode = 2;
+                                        if (mpParam != nullptr) {
+                                            if ((mpParam->mFlag & 8) == 0) {
+                                                s32 t2 = sGame::getInstance()->getPlayerMemberNum(true);
+                                                uGUISystemMsg* t3 = mpGUIDialog;
+                                                if (t2 > 1) {
+                                                    t3->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 144u), -1);
+                                                    uGUISystemMsg* t4 = mpGUIDialog;
+                                                    t4->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 353u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                                    uGUISystemMsg* t5 = mpGUIDialog;
+                                                    t5->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                                    mpGUIDialog->setDefaultChoicePos(1, -1);
+                                                    mpGUIDialog->setCancelChoicePos(1, -1);
+                                                    sFlag::getInstance()->setFlag(6u, 11u, true, true, false);
+                                                } else {
+                                                    t3->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 372u), -1);
+                                                    uGUISystemMsg* t4 = mpGUIDialog;
+                                                    t4->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 353u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                                    uGUISystemMsg* t5 = mpGUIDialog;
+                                                    t5->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                                    mpGUIDialog->setDefaultChoicePos(1, -1);
+                                                    mpGUIDialog->setCancelChoicePos(1, -1);
+                                                    sFlag::getInstance()->setFlag(6u, 11u, true, true, false);
+                                                }
+                                            } else {
+                                                t1->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 372u), -1);
+                                                uGUISystemMsg* t4 = mpGUIDialog;
+                                                t4->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 353u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                                uGUISystemMsg* t5 = mpGUIDialog;
+                                                t5->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                                mpGUIDialog->setDefaultChoicePos(1, -1);
+                                                mpGUIDialog->setCancelChoicePos(1, -1);
+                                                sFlag::getInstance()->setFlag(6u, 11u, true, true, false);
+                                            }
+                                        } else {
+                                            t1->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 372u), -1);
+                                            uGUISystemMsg* t4 = mpGUIDialog;
+                                            t4->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 353u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                            uGUISystemMsg* t5 = mpGUIDialog;
+                                            t5->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                            mpGUIDialog->setDefaultChoicePos(1, -1);
+                                            mpGUIDialog->setCancelChoicePos(1, -1);
+                                            sFlag::getInstance()->setFlag(6u, 11u, true, true, false);
+                                        }
+                                    } else {
+                                        sFlag::getInstance()->setFlag(6u, 11u, true, true, false);
+                                    }
+                                } else {
+                                    uGUISystemMsg* t0 = new (16u) uGUISystemMsg(0u, 0u, false);
+                                    if ((mpGUIDialog = t0) != nullptr) {
+                                        sUnit::getInstance()->addBottom(LINE_18, static_cast<cUnit*>(t0), sUnitExt::GPT_UI_NOSTOP);
+                                        uGUISystemMsg* t1 = mpGUIDialog;
+                                        t1->mMode = 2;
+                                        if (mpParam != nullptr) {
+                                            if ((mpParam->mFlag & 8) == 0) {
+                                                s32 t2 = sGame::getInstance()->getPlayerMemberNum(true);
+                                                uGUISystemMsg* t3 = mpGUIDialog;
+                                                if (t2 > 1) {
+                                                    t3->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 144u), -1);
+                                                    uGUISystemMsg* t4 = mpGUIDialog;
+                                                    t4->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 353u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                                    uGUISystemMsg* t5 = mpGUIDialog;
+                                                    t5->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                                    mpGUIDialog->setDefaultChoicePos(1, -1);
+                                                    mpGUIDialog->setCancelChoicePos(1, -1);
+                                                    sFlag::getInstance()->setFlag(6u, 11u, true, true, false);
+                                                } else {
+                                                    t3->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 372u), -1);
+                                                    uGUISystemMsg* t4 = mpGUIDialog;
+                                                    t4->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 353u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                                    uGUISystemMsg* t5 = mpGUIDialog;
+                                                    t5->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                                    mpGUIDialog->setDefaultChoicePos(1, -1);
+                                                    mpGUIDialog->setCancelChoicePos(1, -1);
+                                                    sFlag::getInstance()->setFlag(6u, 11u, true, true, false);
+                                                }
+                                            } else {
+                                                t1->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 372u), -1);
+                                                uGUISystemMsg* t4 = mpGUIDialog;
+                                                t4->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 353u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                                uGUISystemMsg* t5 = mpGUIDialog;
+                                                t5->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                                mpGUIDialog->setDefaultChoicePos(1, -1);
+                                                mpGUIDialog->setCancelChoicePos(1, -1);
+                                                sFlag::getInstance()->setFlag(6u, 11u, true, true, false);
+                                            }
+                                        } else {
+                                            t1->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 372u), -1);
+                                            uGUISystemMsg* t4 = mpGUIDialog;
+                                            t4->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 353u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                            uGUISystemMsg* t5 = mpGUIDialog;
+                                            t5->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                            mpGUIDialog->setDefaultChoicePos(1, -1);
+                                            mpGUIDialog->setCancelChoicePos(1, -1);
+                                            sFlag::getInstance()->setFlag(6u, 11u, true, true, false);
+                                        }
+                                    } else {
+                                        sFlag::getInstance()->setFlag(6u, 11u, true, true, false);
+                                    }
+                                }
+                                this->mRno2 = 1;
+                                return false;
+                            } else {
+                                return false;
+                            }
+                        } else {
+                            if (mpGUIDialog != nullptr) {
+                                mpGUIDialog->kill();
+                                mpGUIDialog = nullptr;
+                                uGUISystemMsg* t0 = new (16u) uGUISystemMsg(0u, 0u, false);
+                                if ((mpGUIDialog = t0) != nullptr) {
+                                    sUnit::getInstance()->addBottom(LINE_18, static_cast<cUnit*>(t0), sUnitExt::GPT_UI_NOSTOP);
+                                    uGUISystemMsg* t1 = mpGUIDialog;
+                                    t1->mMode = 2;
+                                    if (mpParam != nullptr) {
+                                        if ((mpParam->mFlag & 8) == 0) {
+                                            s32 t2 = sGame::getInstance()->getPlayerMemberNum(true);
+                                            uGUISystemMsg* t3 = mpGUIDialog;
+                                            if (t2 > 1) {
+                                                t3->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 144u), -1);
+                                                uGUISystemMsg* t4 = mpGUIDialog;
+                                                t4->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 353u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                                uGUISystemMsg* t5 = mpGUIDialog;
+                                                t5->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                                mpGUIDialog->setDefaultChoicePos(1, -1);
+                                                mpGUIDialog->setCancelChoicePos(1, -1);
+                                                sFlag::getInstance()->setFlag(6u, 11u, true, true, false);
+                                            } else {
+                                                t3->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 372u), -1);
+                                                uGUISystemMsg* t4 = mpGUIDialog;
+                                                t4->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 353u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                                uGUISystemMsg* t5 = mpGUIDialog;
+                                                t5->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                                mpGUIDialog->setDefaultChoicePos(1, -1);
+                                                mpGUIDialog->setCancelChoicePos(1, -1);
+                                                sFlag::getInstance()->setFlag(6u, 11u, true, true, false);
+                                            }
+                                        } else {
+                                            t1->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 372u), -1);
+                                            uGUISystemMsg* t4 = mpGUIDialog;
+                                            t4->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 353u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                            uGUISystemMsg* t5 = mpGUIDialog;
+                                            t5->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                            mpGUIDialog->setDefaultChoicePos(1, -1);
+                                            mpGUIDialog->setCancelChoicePos(1, -1);
+                                            sFlag::getInstance()->setFlag(6u, 11u, true, true, false);
+                                        }
+                                    } else {
+                                        t1->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 372u), -1);
+                                        uGUISystemMsg* t4 = mpGUIDialog;
+                                        t4->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 353u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                        uGUISystemMsg* t5 = mpGUIDialog;
+                                        t5->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                        mpGUIDialog->setDefaultChoicePos(1, -1);
+                                        mpGUIDialog->setCancelChoicePos(1, -1);
+                                        sFlag::getInstance()->setFlag(6u, 11u, true, true, false);
+                                    }
+                                } else {
+                                    sFlag::getInstance()->setFlag(6u, 11u, true, true, false);
+                                }
+                            } else {
+                                uGUISystemMsg* t0 = new (16u) uGUISystemMsg(0u, 0u, false);
+                                if ((mpGUIDialog = t0) != nullptr) {
+                                    sUnit::getInstance()->addBottom(LINE_18, static_cast<cUnit*>(t0), sUnitExt::GPT_UI_NOSTOP);
+                                    uGUISystemMsg* t1 = mpGUIDialog;
+                                    t1->mMode = 2;
+                                    if (mpParam != nullptr) {
+                                        if ((mpParam->mFlag & 8) == 0) {
+                                            s32 t2 = sGame::getInstance()->getPlayerMemberNum(true);
+                                            uGUISystemMsg* t3 = mpGUIDialog;
+                                            if (t2 > 1) {
+                                                t3->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 144u), -1);
+                                                uGUISystemMsg* t4 = mpGUIDialog;
+                                                t4->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 353u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                                uGUISystemMsg* t5 = mpGUIDialog;
+                                                t5->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                                mpGUIDialog->setDefaultChoicePos(1, -1);
+                                                mpGUIDialog->setCancelChoicePos(1, -1);
+                                                sFlag::getInstance()->setFlag(6u, 11u, true, true, false);
+                                            } else {
+                                                t3->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 372u), -1);
+                                                uGUISystemMsg* t4 = mpGUIDialog;
+                                                t4->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 353u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                                uGUISystemMsg* t5 = mpGUIDialog;
+                                                t5->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                                mpGUIDialog->setDefaultChoicePos(1, -1);
+                                                mpGUIDialog->setCancelChoicePos(1, -1);
+                                                sFlag::getInstance()->setFlag(6u, 11u, true, true, false);
+                                            }
+                                        } else {
+                                            t1->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 372u), -1);
+                                            uGUISystemMsg* t4 = mpGUIDialog;
+                                            t4->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 353u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                            uGUISystemMsg* t5 = mpGUIDialog;
+                                            t5->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                            mpGUIDialog->setDefaultChoicePos(1, -1);
+                                            mpGUIDialog->setCancelChoicePos(1, -1);
+                                            sFlag::getInstance()->setFlag(6u, 11u, true, true, false);
+                                        }
+                                    } else {
+                                        t1->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 372u), -1);
+                                        uGUISystemMsg* t4 = mpGUIDialog;
+                                        t4->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 353u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                        uGUISystemMsg* t5 = mpGUIDialog;
+                                        t5->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                        mpGUIDialog->setDefaultChoicePos(1, -1);
+                                        mpGUIDialog->setCancelChoicePos(1, -1);
+                                        sFlag::getInstance()->setFlag(6u, 11u, true, true, false);
+                                    }
+                                } else {
+                                    sFlag::getInstance()->setFlag(6u, 11u, true, true, false);
+                                }
+                            }
+                            this->mRno2 = 1;
+                            return false;
+                        }
+                    } else {
+                        if (mpGUIDialog != nullptr) {
+                            mpGUIDialog->kill();
+                            mpGUIDialog = nullptr;
+                            uGUISystemMsg* t0 = new (16u) uGUISystemMsg(0u, 0u, false);
+                            if ((mpGUIDialog = t0) != nullptr) {
+                                sUnit::getInstance()->addBottom(LINE_18, static_cast<cUnit*>(t0), sUnitExt::GPT_UI_NOSTOP);
+                                uGUISystemMsg* t1 = mpGUIDialog;
+                                t1->mMode = 2;
+                                if (mpParam != nullptr) {
+                                    if ((mpParam->mFlag & 8) == 0) {
+                                        s32 t2 = sGame::getInstance()->getPlayerMemberNum(true);
+                                        uGUISystemMsg* t3 = mpGUIDialog;
+                                        if (t2 > 1) {
+                                            t3->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 144u), -1);
+                                            uGUISystemMsg* t4 = mpGUIDialog;
+                                            t4->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 353u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                            uGUISystemMsg* t5 = mpGUIDialog;
+                                            t5->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                            mpGUIDialog->setDefaultChoicePos(1, -1);
+                                            mpGUIDialog->setCancelChoicePos(1, -1);
+                                            sFlag::getInstance()->setFlag(6u, 11u, true, true, false);
+                                        } else {
+                                            t3->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 372u), -1);
+                                            uGUISystemMsg* t4 = mpGUIDialog;
+                                            t4->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 353u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                            uGUISystemMsg* t5 = mpGUIDialog;
+                                            t5->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                            mpGUIDialog->setDefaultChoicePos(1, -1);
+                                            mpGUIDialog->setCancelChoicePos(1, -1);
+                                            sFlag::getInstance()->setFlag(6u, 11u, true, true, false);
+                                        }
+                                    } else {
+                                        t1->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 372u), -1);
+                                        uGUISystemMsg* t4 = mpGUIDialog;
+                                        t4->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 353u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                        uGUISystemMsg* t5 = mpGUIDialog;
+                                        t5->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                        mpGUIDialog->setDefaultChoicePos(1, -1);
+                                        mpGUIDialog->setCancelChoicePos(1, -1);
+                                        sFlag::getInstance()->setFlag(6u, 11u, true, true, false);
+                                    }
+                                } else {
+                                    t1->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 372u), -1);
+                                    uGUISystemMsg* t4 = mpGUIDialog;
+                                    t4->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 353u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                    uGUISystemMsg* t5 = mpGUIDialog;
+                                    t5->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                    mpGUIDialog->setDefaultChoicePos(1, -1);
+                                    mpGUIDialog->setCancelChoicePos(1, -1);
+                                    sFlag::getInstance()->setFlag(6u, 11u, true, true, false);
+                                }
+                            } else {
+                                sFlag::getInstance()->setFlag(6u, 11u, true, true, false);
+                            }
+                        } else {
+                            uGUISystemMsg* t0 = new (16u) uGUISystemMsg(0u, 0u, false);
+                            if ((mpGUIDialog = t0) != nullptr) {
+                                sUnit::getInstance()->addBottom(LINE_18, static_cast<cUnit*>(t0), sUnitExt::GPT_UI_NOSTOP);
+                                uGUISystemMsg* t1 = mpGUIDialog;
+                                t1->mMode = 2;
+                                if (mpParam != nullptr) {
+                                    if ((mpParam->mFlag & 8) == 0) {
+                                        s32 t2 = sGame::getInstance()->getPlayerMemberNum(true);
+                                        uGUISystemMsg* t3 = mpGUIDialog;
+                                        if (t2 > 1) {
+                                            t3->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 144u), -1);
+                                            uGUISystemMsg* t4 = mpGUIDialog;
+                                            t4->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 353u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                            uGUISystemMsg* t5 = mpGUIDialog;
+                                            t5->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                            mpGUIDialog->setDefaultChoicePos(1, -1);
+                                            mpGUIDialog->setCancelChoicePos(1, -1);
+                                            sFlag::getInstance()->setFlag(6u, 11u, true, true, false);
+                                        } else {
+                                            t3->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 372u), -1);
+                                            uGUISystemMsg* t4 = mpGUIDialog;
+                                            t4->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 353u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                            uGUISystemMsg* t5 = mpGUIDialog;
+                                            t5->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                            mpGUIDialog->setDefaultChoicePos(1, -1);
+                                            mpGUIDialog->setCancelChoicePos(1, -1);
+                                            sFlag::getInstance()->setFlag(6u, 11u, true, true, false);
+                                        }
+                                    } else {
+                                        t1->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 372u), -1);
+                                        uGUISystemMsg* t4 = mpGUIDialog;
+                                        t4->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 353u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                        uGUISystemMsg* t5 = mpGUIDialog;
+                                        t5->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                        mpGUIDialog->setDefaultChoicePos(1, -1);
+                                        mpGUIDialog->setCancelChoicePos(1, -1);
+                                        sFlag::getInstance()->setFlag(6u, 11u, true, true, false);
+                                    }
+                                } else {
+                                    t1->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 372u), -1);
+                                    uGUISystemMsg* t4 = mpGUIDialog;
+                                    t4->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 353u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                    uGUISystemMsg* t5 = mpGUIDialog;
+                                    t5->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                    mpGUIDialog->setDefaultChoicePos(1, -1);
+                                    mpGUIDialog->setCancelChoicePos(1, -1);
+                                    sFlag::getInstance()->setFlag(6u, 11u, true, true, false);
+                                }
+                            } else {
+                                sFlag::getInstance()->setFlag(6u, 11u, true, true, false);
+                            }
+                        }
+                        this->mRno2 = 1;
+                        return false;
+                    }
+                } else {
+                    return false;
+                }
+                break;
+            }
+            case 1:
+            {
+                if (mpGUIDialog != nullptr) {
+                    if (mpGUIDialog->mResult == uGUIBase::RESULT_EXIT) {
+                        if (mpGUIDialog->getChoicePos(-1) != 0) {
+                            this->mRno = this->mRno & 0xFF00FFFFu;
+                            if (mpGUIDialog != nullptr) {
+                                mpGUIDialog->kill();
+                                mpGUIDialog = nullptr;
+                                sFlag::getInstance()->setFlag(6u, 11u, true, true, false);
+                                return false;
+                            } else {
+                                sFlag::getInstance()->setFlag(6u, 11u, true, true, false);
+                                return false;
+                            }
+                        } else {
+                            this->mRno = (this->mRno & 0xFF00FFFFu) | 0x20000u;
+                            s32 t6 = sGame::getInstance()->getSelfMemberIndex();
+                            if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isLogin()) {
+                                static_cast<sNetworkExt*>(sNetwork::getInstance())->setNotifySync(mCancelBit, t6);
+                                if (mpParam != nullptr) {
+                                    if ((mpParam->mFlag & 8) == 0) {
+                                        if (t6 == sGame::getInstance()->getSelfMemberIndex()) {
+                                            mIsSendBit = true;
+                                            if (mpGUIDialog != nullptr) {
+                                                mpGUIDialog->kill();
+                                                mpGUIDialog = nullptr;
+                                                sFlag::getInstance()->setFlag(6u, 11u, true, true, false);
+                                                return false;
+                                            } else {
+                                                sFlag::getInstance()->setFlag(6u, 11u, true, true, false);
+                                                return false;
+                                            }
+                                        } else {
+                                            if (mpGUIDialog != nullptr) {
+                                                mpGUIDialog->kill();
+                                                mpGUIDialog = nullptr;
+                                                sFlag::getInstance()->setFlag(6u, 11u, true, true, false);
+                                                return false;
+                                            } else {
+                                                sFlag::getInstance()->setFlag(6u, 11u, true, true, false);
+                                                return false;
+                                            }
+                                        }
+                                    } else {
+                                        if (mpGUIDialog != nullptr) {
+                                            mpGUIDialog->kill();
+                                            mpGUIDialog = nullptr;
+                                            sFlag::getInstance()->setFlag(6u, 11u, true, true, false);
+                                            return false;
+                                        } else {
+                                            sFlag::getInstance()->setFlag(6u, 11u, true, true, false);
+                                            return false;
+                                        }
+                                    }
+                                } else {
+                                    if (t6 == sGame::getInstance()->getSelfMemberIndex()) {
+                                        mIsSendBit = true;
+                                        if (mpGUIDialog != nullptr) {
+                                            mpGUIDialog->kill();
+                                            mpGUIDialog = nullptr;
+                                            sFlag::getInstance()->setFlag(6u, 11u, true, true, false);
+                                            return false;
+                                        } else {
+                                            sFlag::getInstance()->setFlag(6u, 11u, true, true, false);
+                                            return false;
+                                        }
+                                    } else {
+                                        if (mpGUIDialog != nullptr) {
+                                            mpGUIDialog->kill();
+                                            mpGUIDialog = nullptr;
+                                            sFlag::getInstance()->setFlag(6u, 11u, true, true, false);
+                                            return false;
+                                        } else {
+                                            sFlag::getInstance()->setFlag(6u, 11u, true, true, false);
+                                            return false;
+                                        }
+                                    }
+                                }
+                            } else {
+                                if (mpGUIDialog != nullptr) {
+                                    mpGUIDialog->kill();
+                                    mpGUIDialog = nullptr;
+                                    sFlag::getInstance()->setFlag(6u, 11u, true, true, false);
+                                    return false;
+                                } else {
+                                    sFlag::getInstance()->setFlag(6u, 11u, true, true, false);
+                                    return false;
+                                }
+                            }
+                        }
+                    } else {
+                        sFlag::getInstance()->setFlag(6u, 11u, true, true, false);
+                        return false;
+                    }
+                } else {
+                    this->mRno = this->mRno & 0xFF00FFFFu;
+                    sFlag::getInstance()->setFlag(6u, 11u, true, true, false);
+                    return false;
+                }
+                break;
+            }
+            case 2:
+            {
+                if (isSyncEventAll(SYNC_FLAG_CANCEL)) {
+                    this->mRno2 = 3;
+                    return false;
+                } else {
+                    return false;
+                }
+                break;
+            }
+            case 3:
+            {
+                return true;
+            }
+            default:
+            {
+                return false;
+            }
+        }
+    } else {
+        return true;
+    }
 }
 
 void sEventManager::setEfcHandle(u32 id, cEfcHandle* pHandle, uDDOModel* pModel) {
-    // Approximate from the ELF
     EvtEPV* p0 = &mEvtEPV[0];
     int i1 = 0;
     if (id != 0) {
@@ -472,7 +1703,6 @@ void sEventManager::setEfcHandle(u32 id, cEfcHandle* pHandle, uDDOModel* pModel)
 }
 
 s32 sEventManager::getEfcHandleIndex(u32 id) {
-    // Approximate from the ELF
     s32 i = 0;
     EvtEPV* p2 = &mEvtEPV[0];
     do {
@@ -501,14 +1731,52 @@ cEfcHandle* sEventManager::getEfcHandle(s32 index) {
     }
 }
 
-__attribute__((weak)) rEffectProvider* sEventManager::getEfcOm(u32 id) {
-    DDON_STUB("sEventManager::getEfcOm")
+rEffectProvider* sEventManager::getEfcOm(u32 id) {
+    if (id == 0) {
+        return nullptr;
+    }
+    for (s32 i = 0; i < 16; i++) {
+        if (mEvtEPVOM[i].mOmId == id) {
+            return mEvtEPVOM[i].mprEfcPvd;
+        }
+    }
+    for (s32 i = 0; i < 16; i++) {
+        if (mEvtEPVOM[i].mOmId == 0) {
+            MT_CHAR path[1024];
+            snprintf(path, sizeof(path), "effect\\epv\\om\\p_om%06d", id);
+            rEffectProvider* pRes = static_cast<rEffectProvider*>(sResource::getInstance()->create(rEffectProvider::DTI, path, 1));
+            if (pRes != nullptr) {
+                mEvtEPVOM[i].mOmId = id;
+                mEvtEPVOM[i].mprEfcPvd = pRes;
+                pRes->addRef();
+                pRes->release();
+                return mEvtEPVOM[i].mprEfcPvd;
+            }
+        }
+    }
     return nullptr;
 }
 
-__attribute__((weak)) void sEventManager::setEventSoundRequest(u32 eventId) {
-    DDON_STUB("sEventManager::setEventSoundRequest")
-    /* stub */
+void sEventManager::setEventSoundRequest(u32 eventId) {
+    s32 stage = -1, no = -1;
+    getEventStage(static_cast<s32>(eventId), stage, no);
+    MT_CHAR tag[64];
+    snprintf(tag, sizeof(tag), "st%04dev%03d", stage, no);
+    rSoundRequest* pSndReq = static_cast<rSoundRequest*>(sArchiveManager::getInstance()->createRes(tag, "RES_ID_EVENT_SE", 1u, false));
+    if (mprSndReq == pSndReq) {
+        return;
+    }
+    if (mprSndReq != nullptr) {
+        mprSndReq->release();
+        mprSndReq = nullptr;
+    }
+    mprSndReq = pSndReq;
+    if (mprSndReq != nullptr) {
+        mprSndReq->addRef();
+    }
+    if (pSndReq != nullptr) {
+        pSndReq->release();
+    }
 }
 
 void sEventManager::releaseEventSoundRequest() {
@@ -520,7 +1788,6 @@ void sEventManager::releaseEventSoundRequest() {
 }
 
 void sEventManager::callEventSe(u32 se, uCoord* pModel, s32 jointNo) {
-    // Approximate from the ELF
     if (mprSndReq == nullptr) {
         return;
     }
@@ -528,7 +1795,6 @@ void sEventManager::callEventSe(u32 se, uCoord* pModel, s32 jointNo) {
 }
 
 void sEventManager::callEventSe(u32 se, MtVector3& pos) {
-    // Approximate from the ELF
     if (mprSndReq == nullptr) {
         return;
     }
@@ -565,7 +1831,6 @@ u32 sEventManager::getEfcPvdIndex(u32 type) {
         1,
         3,
     };
-    // Approximate from the ELF
     u32 i = 0;
     unsigned int* p2 = EfcIdxTbl;
     do {
@@ -578,9 +1843,24 @@ u32 sEventManager::getEfcPvdIndex(u32 type) {
     return 0;
 }
 
-__attribute__((weak)) void sEventManager::setEventEpvEx() {
-    DDON_STUB("sEventManager::setEventEpvEx")
-    /* stub */
+void sEventManager::setEventEpvEx() {
+    MtStringEx<64> name;
+    name.format("RES_ID_EVT_EPV");
+    rEffectProvider* pEvtEPV = static_cast<rEffectProvider*>(sArchiveManager::getInstance()->createRes("effect_event", &name.mStr[0], 1u, false));
+    if (pEvtEPV != nullptr) {
+        mprEfcPvdEx[0] = pEvtEPV;
+        name.format("RES_ID_EVT_EPV%d", 2);
+        cResource* t1 = sArchiveManager::getInstance()->createRes("effect_event", &name.mStr[0], 1u, false);
+        if (t1 != nullptr) {
+            mprEfcPvdEx[1] = static_cast<rEffectProvider*>(t1);
+        }
+    } else {
+        name.format("RES_ID_EVT_EPV%d", 2);
+        cResource* t1 = sArchiveManager::getInstance()->createRes("effect_event", &name.mStr[0], 1u, false);
+        if (t1 != nullptr) {
+            mprEfcPvdEx[1] = static_cast<rEffectProvider*>(t1);
+        }
+    }
 }
 
 void sEventManager::releaseEventEpvEx() {
@@ -595,9 +1875,25 @@ void sEventManager::releaseEventEpvEx() {
     mprEfcPvdEx[1] = nullptr;
 }
 
-__attribute__((weak)) void sEventManager::setEventCamera(u32 eventId) {
-    DDON_STUB("sEventManager::setEventCamera")
-    /* stub */
+void sEventManager::setEventCamera(u32 eventId) {
+    s32 stage = -1;
+    s32 no = -1;
+    getEventStage(eventId, stage, no);
+    MT_CHAR tag[64];
+    snprintf(tag, sizeof(tag), "st%04dev%03d", stage, no);
+    rCameraParamList* pCamPrm = static_cast<rCameraParamList*>(sArchiveManager::getInstance()->createRes(tag, "RES_ID_CAMERA", 1u, false));
+    if (mprCamPrm == pCamPrm) {
+        return;
+    }
+    if (mprCamPrm != nullptr) {
+        mprCamPrm->release();
+        mprCamPrm = nullptr;
+    }
+    if ((mprCamPrm = pCamPrm) == nullptr) {
+        return;
+    }
+    pCamPrm->addRef();
+    pCamPrm->release();
 }
 
 void sEventManager::releaseEventCamera() {
@@ -643,7 +1939,7 @@ void* sEventManager::cNpcId::operator new(size_t sz, u32 align) {
     return sEventManager::cNpcId::getAllocator()->memAlloc(sz, align, sEventManager::cNpcId::DTI.getID());
 }
 
-__attribute__((weak)) void sEventManager::cNpcId::operator delete(void* p_addr) {
+void sEventManager::cNpcId::operator delete(void* p_addr) {
     sEventManager::cNpcId::getAllocator()->memFree(p_addr);
 }
 

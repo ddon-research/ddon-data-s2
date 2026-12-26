@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "cpShakeCtrl.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -14,6 +15,9 @@
 #include "cpComponent.h"
 #include "cpObjCollision.h"
 #include "cpOcdCtrl.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rAttackParam.h"
 #include "rCollGeom.h"
 #include "rShakeCtrl.h"
@@ -34,7 +38,6 @@ void* cpShakeCtrl::operator new(size_t sz, u32 align) {
 }
 
 cpShakeCtrl::cpShakeCtrl() {
-    // Approximate from the ELF
     mpIKCtrl = nullptr;
     mpBank[3] = nullptr;
     mpBank[2] = nullptr;
@@ -51,8 +54,7 @@ cpShakeCtrl::cpShakeCtrl() {
     mDir.z = 0.57735026f;
 }
 
-__attribute__((noinline)) cpShakeCtrl::~cpShakeCtrl() {
-    // Approximate from the ELF
+cpShakeCtrl::~cpShakeCtrl() {
     if (mCnsShakeCtrlArray.mLength != 0) {
         u32 v0_0 = mCnsShakeCtrlArray.mLength;
         unsigned int i0_3 = 0;
@@ -124,10 +126,10 @@ void cpShakeCtrl::setup() {
     this->cpComponent::setup();
 }
 
-__attribute__((weak)) void cpShakeCtrl::move() {
+void cpShakeCtrl::move() {
 }
 
-__attribute__((weak)) void cpShakeCtrl::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+void cpShakeCtrl::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
 }
 
 void cpShakeCtrl::setOwner(MtObject* pOwner) {
@@ -135,7 +137,7 @@ void cpShakeCtrl::setOwner(MtObject* pOwner) {
     mpModel = static_cast<uDDOModel*>(pOwner);
 }
 
-__attribute__((weak)) void cpShakeCtrl::setupComponentPtr() {
+void cpShakeCtrl::setupComponentPtr() {
 }
 
 void cpShakeCtrl::setResource(rShakeCtrl* pRes, u32 bank) {
@@ -157,9 +159,140 @@ void cpShakeCtrl::setResource(rShakeCtrl* pRes, u32 bank) {
     initShakeCtrl();
 }
 
-__attribute__((weak)) void cpShakeCtrl::initShakeCtrl() {
-    DDON_STUB("cpShakeCtrl::initShakeCtrl")
-    /* stub */
+void cpShakeCtrl::initShakeCtrl() {
+    if (mpResource != nullptr) {
+        if (mCnsShakeCtrlArray.mLength != 0) {
+            u32 v0_0 = mCnsShakeCtrlArray.mLength;
+            unsigned int i0_3 = 0;
+            u32 v1_0;
+            for (;;) {
+                if (mCnsShakeCtrlArray.mpArray[i0_3] == nullptr) {
+                    v1_0 = v0_0;
+                } else {
+                    static_cast<uCnsShakeCtrl*>(mCnsShakeCtrlArray.mpArray[i0_3])->remove();
+                    v1_0 = mCnsShakeCtrlArray.mLength;
+                }
+                if ((i0_3 + 1u) < v1_0) {
+                    v0_0 = v1_0;
+                    i0_3 += 1u;
+                } else {
+                    break;
+                }
+            }
+            if (v1_0 != 0) {
+                u32 v3_0 = v1_0;
+                unsigned int i3_3 = 0;
+                u32 v4_0;
+                for (;;) {
+                    if (mCnsShakeCtrlArray.mpArray[i3_3] == nullptr) {
+                        v4_0 = v3_0;
+                    } else {
+                        delete mCnsShakeCtrlArray.mpArray[i3_3];
+                        v4_0 = mCnsShakeCtrlArray.mLength;
+                    }
+                    if ((i3_3 + 1u) < v4_0) {
+                        v3_0 = v4_0;
+                        i3_3 += 1u;
+                    } else {
+                        break;
+                    }
+                }
+            }
+        }
+        if (mCnsShakeCtrlArray.mpArray != nullptr) {
+            MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mCnsShakeCtrlArray.mpArray));
+        }
+        mCnsShakeCtrlArray.mpArray = nullptr;
+        mCnsShakeCtrlArray.mBufsiz = 0;
+        mCnsShakeCtrlArray.mLength = 0;
+        if (mpModel != nullptr) {
+            if (mpResource != nullptr) {
+                if (mpResource->getDataNum() != 0) {
+                    for (unsigned int i6_11 = 0;;) {
+                        cShakeCtrl* t0 = mpResource->getData(i6_11);
+                        if (t0 != nullptr) {
+                            uCnsShakeCtrl* t1 = new (16u) uCnsShakeCtrl;
+                            if (t1 != nullptr) {
+                                t1->mpShakeCtrl = this;
+                                t1->mpShakeCtrlData = t0;
+                                t1->set(static_cast<uModel*>(mpModel), static_cast<u32>(t0->mJntNo), 1400u);
+                                u32 t2 = mCnsShakeCtrlArray.mLength;
+                                u32 t3 = mCnsShakeCtrlArray.mBufsiz;
+                                if (t2 < t3) {
+                                    mCnsShakeCtrlArray.mLength = t2 + 1u;
+                                    mCnsShakeCtrlArray.mpArray[t2] = static_cast<MtObject*>(t1);
+                                } else {
+                                    void* t4 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(t3 + 32u) * 8, 16u);
+                                    memset(t4, 0, static_cast<size_t>(t3 + 32u) * 8);
+                                    memcpy(t4, static_cast<const void*>(mCnsShakeCtrlArray.mpArray), static_cast<size_t>(mCnsShakeCtrlArray.mLength) * 8);
+                                    MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mCnsShakeCtrlArray.mpArray));
+                                    mCnsShakeCtrlArray.mpArray = static_cast<MtObject* *>(t4);
+                                    mCnsShakeCtrlArray.mBufsiz = t3 + 32u;
+                                    u32 t5 = mCnsShakeCtrlArray.mLength;
+                                    mCnsShakeCtrlArray.mLength = t5 + 1u;
+                                    mCnsShakeCtrlArray.mpArray[t5] = static_cast<MtObject*>(t1);
+                                }
+                            }
+                        }
+                        if ((i6_11 + 1u) < mpResource->getDataNum()) {
+                            i6_11 += 1u;
+                        } else {
+                            break;
+                        }
+                    }
+                }
+                if (mCnsShakeCtrlArray.mLength != 0) {
+                    unsigned int i9_11 = 0;
+                    unsigned int i10_2;
+                    MtObject* v12_1;
+                    for (;;) {
+                        MtObject* v10_10 = mCnsShakeCtrlArray.mpArray[i9_11];
+                        cShakeCtrl* t6 = mpResource->getData(i9_11);
+                        if (v10_10 != nullptr) {
+                            if (t6 != nullptr) {
+                                if (mpResource == nullptr) {
+                                    v12_1 = nullptr;
+                                } else {
+                                    u32 JntNo = t6->mJntNoChild;
+                                    if (mpResource->getDataNum() == 0) {
+                                        v12_1 = nullptr;
+                                    } else {
+                                        i10_2 = 0;
+                                        for (;;) {
+                                            if (i10_2 < mCnsShakeCtrlArray.mLength) {
+                                                cShakeCtrl* t7 = mpResource->getData(i10_2);
+                                                if (t7 != nullptr) {
+                                                    if (t7->mJntNo == static_cast<int>(JntNo)) {
+                                                        if (mCnsShakeCtrlArray.mpArray[i10_2] != nullptr) {
+                                                            v12_1 = mCnsShakeCtrlArray.mpArray[i10_2];
+                                                            break;
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                            if ((i10_2 + 1u) < mpResource->getDataNum()) {
+                                                i10_2 += 1u;
+                                            } else {
+                                                v12_1 = nullptr;
+                                                break;
+                                            }
+                                        }
+                                    }
+                                }
+                                uCnsShakeCtrl* pShakeCtrl = static_cast<uCnsShakeCtrl*>(v10_10);
+                                pShakeCtrl->mpChild = static_cast<uCnsShakeCtrl*>(v12_1);
+                            }
+                        }
+                        if ((i9_11 + 1u) < mCnsShakeCtrlArray.mLength) {
+                            i9_11 += 1u;
+                        } else {
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
 void cpShakeCtrl::updateShakeCtrl() {
@@ -210,8 +343,9 @@ void cpShakeCtrl::updateShakeCtrl() {
             if (v2_0 != 0) {
                 MtObject* * v6_1 = mCnsShakeCtrlArray.mpArray;
                 for (unsigned int i6_2 = 0;;) {
-                    if (v6_1[i6_2] != nullptr) {
-                        *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(v6_1[i6_2]) + 216) = 0;
+                    uCnsShakeCtrl* pCnsShakeCtrl = static_cast<uCnsShakeCtrl*>(v6_1[i6_2]);
+                    if (pCnsShakeCtrl != nullptr) {
+                        pCnsShakeCtrl->mpShakeCtrlData = nullptr;
                     }
                     if ((i6_2 + 1u) < v2_0) {
                         i6_2 = i6_2 + 1u;
@@ -225,7 +359,6 @@ void cpShakeCtrl::updateShakeCtrl() {
 }
 
 void cpShakeCtrl::shake(u32 JntNo, const MtVector3& shakeDir, s32 ResourceNo) {
-    // Approximate from the ELF
     if (mpModel == nullptr) {
         return;
     }
@@ -343,8 +476,7 @@ void cpShakeCtrl::shake(cHitInfoAfter* pHitInfo, bool force_shake, s32 ResourceN
     }
 }
 
-__attribute__((weak)) uCnsShakeCtrl* cpShakeCtrl::findNearestCnsShakeCtrl(s32 JntNo) {
-    // Approximate from the ELF
+uCnsShakeCtrl* cpShakeCtrl::findNearestCnsShakeCtrl(s32 JntNo) {
     MtObject* v5_9;
     if (mpModel == nullptr) {
         v5_9 = nullptr;
@@ -398,7 +530,6 @@ __attribute__((weak)) uCnsShakeCtrl* cpShakeCtrl::findNearestCnsShakeCtrl(s32 Jn
 }
 
 void cpShakeCtrl::enableConstraint(bool enable) {
-    // Approximate from the ELF
     if (mCnsShakeCtrlArray.mLength != 0) {
         u32 v0_0 = mCnsShakeCtrlArray.mLength;
         unsigned int i0_3 = 0;
@@ -430,7 +561,6 @@ inline cpShakeCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u3
 cpShakeCtrl::MyDTI cpShakeCtrl::DTI("cpShakeCtrl", &::cpComponent::DTI, 208ul, 0u, 0u);
 
 MtObject* cpShakeCtrl::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cpShakeCtrl;
 }
 

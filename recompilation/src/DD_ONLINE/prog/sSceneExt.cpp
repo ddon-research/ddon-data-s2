@@ -3,6 +3,7 @@
 #include <_pthread.h>
 #include <stdlib.h>
 #include <string.h>
+#include <system_error>
 #include "sSceneExt.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -15,6 +16,9 @@
 #include "../../MT/MtType.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cSystem.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rTexDetailEdit.h"
 #include "sArchiveManager.h"
 #include "sEnemyManager.h"
@@ -31,6 +35,15 @@ const MtDTI& sSceneExt::getDTI() const {
 
 void* sSceneExt::operator new(size_t sz, u32 align) {
     return sSceneExt::getAllocator()->memAlloc(sz, align, sSceneExt::DTI.getID());
+}
+
+sSceneExt::sSceneExt(u32 max_pool) : sScene(max_pool) {
+    memset(mDetail, 0, sizeof(mDetail));
+    setThreadSafe(true);
+    setApproximateLightingEnable(true);
+    setUberWindThreshold(-1);
+    mDummyColor = MtVector4(1.0f, 1.0f, 1.0f, 1.0f);
+    setLightRestrictPS4(true);
 }
 
 sSceneExt::~sSceneExt() {
@@ -109,9 +122,14 @@ void sSceneExt::createProperty(MtPropertyList& s) {
     this->sScene::createProperty(s);
 }
 
-__attribute__((weak)) void sSceneExt::move() {
-    DDON_STUB("sSceneExt::move")
-    /* stub */
+void sSceneExt::move() {
+    sScene::move();
+    f32 t0 = sEnemyManager::getInstance()->mEnemyDistanceInfo.getNearestDistance();
+    f32 t1 = sMain::getInstance()->getDeltaTime();
+    if (t0 >= mCorrectBloomNearestDistance || sFlag::getInstance()->chkFlag_SystemFix(5) || sFlag::getInstance()->chkFlag_SystemFix(6)) {
+        t1 = -t1;
+    }
+    addCorrectBloomPassageFrame(t1);
 }
 
 u32 sSceneExt::getTextureDetailMain(MT_CTSTR path) {
@@ -131,7 +149,7 @@ void sSceneExt::loadTxd() {
     pRes->release();
 }
 
-__attribute__((weak)) void sSceneExt::loadTxd(rTexDetailEdit* pRes, sSceneExt::TEX_DETAIL_TYPE mode) {
+void sSceneExt::loadTxd(rTexDetailEdit* pRes, sSceneExt::TEX_DETAIL_TYPE mode) {
     // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
@@ -250,7 +268,6 @@ __attribute__((weak)) void sSceneExt::loadTxd(rTexDetailEdit* pRes, sSceneExt::T
 }
 
 void sSceneExt::releaseTxd(sSceneExt::TEX_DETAIL_TYPE mode) {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -272,8 +289,7 @@ inline sSceneExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 
 
 sSceneExt::MyDTI sSceneExt::DTI("sSceneExt", &::sScene::DTI, 5232ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* sSceneExt::MyDTI::newInstance() const {
-    DDON_STUB("sSceneExt::MyDTI::newInstance")
-    return nullptr;
+MtObject* sSceneExt::MyDTI::newInstance() const {
+    return new (16u) sSceneExt(2048u);
 }
 

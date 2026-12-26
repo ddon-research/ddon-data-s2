@@ -149,6 +149,41 @@ inline rSoundSimpleCurve::Element::Element() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* rSoundSimpleCurve::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(rSoundSimpleCurve::DTI);
+}
+
+inline u32 rSoundSimpleCurve::getElementNum() {
+    return mElementArray.length();
+}
+
+inline u32 rSoundSimpleCurve::getElementNumAll() {
+    return mElementArray.length() + 2;
+}
+
+inline void* rSoundSimpleCurve::memAlloc(u32 size) {
+    return getAllocator()->memAlloc(size, 16u);
+}
+
+inline void* rSoundSimpleCurve::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::rSoundSimpleCurve::DTI.getID());
+}
+
+inline rSoundSimpleCurve::rSoundSimpleCurve() {
+    setAttribute(ATTR_SAVEABLE | ATTR_CREATABLE | ATTR_NATIVE);
+    mElementArray.setAutoDelete(true);
+    mpX = static_cast<f32*>(memAlloc(2 * sizeof(f32)));
+    if (mpX != nullptr) {
+        mpX[0] = 0.0f;
+        mpX[1] = 1.0f;
+    }
+    mpY = static_cast<f32*>(memAlloc((getElementNum() + 2) * sizeof(f32)));
+    if (mpY != nullptr) {
+        mpY[0] = 0.0f;
+        mpY[1] = 1.0f;
+    }
+}
+
 inline void rSoundSimpleCurve::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::rSoundSimpleCurve::DTI)->memFree(p_addr);
 }

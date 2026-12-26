@@ -1,11 +1,15 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uGUIBazaarPopInfo.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtObject.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/sGUI.h"
@@ -55,7 +59,6 @@ void uGUIBazaarPopInfo::move() {
 }
 
 void uGUIBazaarPopInfo::setup() {
-    // Approximate from the ELF
     this->uGUIBase::setup();
     if (!mIsEndLoadResource) {
         return;
@@ -81,15 +84,20 @@ void uGUIBazaarPopInfo::kill() {
     mpGUIRes = nullptr;
 }
 
-__attribute__((weak)) void uGUIBazaarPopInfo::updatePtr() {
+void uGUIBazaarPopInfo::updatePtr() {
 }
 
-__attribute__((weak)) void uGUIBazaarPopInfo::updateInit() {
-    DDON_STUB("uGUIBazaarPopInfo::updateInit")
-    /* stub */
+void uGUIBazaarPopInfo::updateInit() {
+    if (mIsBegin) {
+        setPlayingFlow(getFlow(6), true);
+        play(0.0f);
+        setVisible(true);
+        setDraw(true);
+        mpCurrentFunc = static_cast<void (uGUIBase::*)()>(&uGUIBazaarPopInfo::updateMove);
+    }
 }
 
-__attribute__((weak)) void uGUIBazaarPopInfo::updateMove() {
+void uGUIBazaarPopInfo::updateMove() {
 }
 
 inline uGUIBazaarPopInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIJobActivateTask.h"
 #include "Protocol/PacketData/JobMaster.h"
 #include "../../MT/MtAllocator.h"
@@ -16,6 +17,9 @@
 #include "cGUIUtility.h"
 #include "cNetGameServer.h"
 #include "../../XFramework/cResource.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -36,6 +40,18 @@ const MtDTI& uGUIJobExam::getDTI() const {
 
 void* uGUIJobExam::operator new(size_t sz, u32 align) {
     return uGUIJobExam::getAllocator()->memAlloc(sz, align, uGUIJobExam::DTI.getID());
+}
+
+uGUIJobExam::uGUIJobExam(u32 JobId) : uGUIBase(1u, false) {
+    mRoNo = R_NO_COM_WAIT;
+    mpGUIRes = nullptr;
+    mpGMDJobInfo = nullptr;
+    mpGMDJobMas = nullptr;
+    mpButton = nullptr;
+    mJobId = JobId;
+    mComSuccessBit = 0u;
+    setEndType(ENDTYPE_EXIT);
+    setArcTag(rArchiveListArray::convTagId("uGUIJobExam"), 0u, false);
 }
 
 uGUIJobExam::~uGUIJobExam() {
@@ -113,7 +129,6 @@ __attribute__((weak)) void uGUIJobExam::getPacketData(nUserSession::CPacket_S2C_
 }
 
 bool uGUIJobExam::requestGetJobMasOrderProg() {
-    // Approximate from the ELF
     if (!static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getJobMasterOrderProgress(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 2768))) {
         mComSuccessBit = mComSuccessBit & 0xFFFFFFFEu;
         return false;
@@ -171,7 +186,7 @@ u32 uGUIJobExam::evCtrlDecide(cControl::Message* msg) {
     return 1;
 }
 
-__attribute__((weak)) void uGUIJobExam::createDisplay() {
+void uGUIJobExam::createDisplay() {
     mDispData.mpOwner = this;
     mDispData.mTaskData[0].mpOwner = this;
     mDispData.mTaskData[1].mpOwner = this;
@@ -202,13 +217,74 @@ __attribute__((weak)) void uGUIJobExam::createDisplay() {
     }
 }
 
-__attribute__((weak)) void uGUIJobExam::createCtrl() {
-    DDON_STUB("uGUIJobExam::createCtrl")
-    /* stub */
+void uGUIJobExam::createCtrl() {
+    // Approximate from the ELF
+    cControl* v0_3 = mpButton;
+    if (v0_3 != nullptr) {
+        u32 v0_0 = mControls.mLength;
+        if (v0_0 != 0) {
+            MtObject* * v0_1 = mControls.mpArray;
+            unsigned int i0_2 = 0;
+            u32 v3_0;
+            unsigned int v3_8;
+            unsigned int v4_1;
+            u32 v4_2;
+            unsigned int v4_3;
+            for (;;) {
+                if (v0_3 == v0_1[i0_2]) {
+                    if (!mControls.mAutoDelete) {
+                        v3_0 = v0_0;
+                    } else {
+                        delete v0_3;
+                        v3_0 = mControls.mLength;
+                    }
+                    v3_8 = i0_2 + 1u;
+                    if (v3_8 < v3_0) {
+                        v4_1 = v3_8;
+                        v4_2 = v3_0;
+                        v4_3 = i0_2;
+                        for (;;) {
+                            mControls.mpArray[v4_3] = mControls.mpArray[v4_1];
+                            if (v4_2 != (v4_1 + 1u)) {
+                                v4_3 = v4_1;
+                                v4_1 = v4_1 + 1u;
+                            } else {
+                                break;
+                            }
+                        }
+                    }
+                    mControls.mLength = v3_0 - 1u;
+                    break;
+                } else {
+                    if ((i0_2 + 1u) < v0_0) {
+                        i0_2 = i0_2 + 1u;
+                    } else {
+                        break;
+                    }
+                }
+            }
+        }
+        delete v0_3;
+    }
+    cControl* t0 = this->uGUIBase::createControl<cControl>(1, static_cast<const u32*>(nullptr), 1);
+    mpButton = t0;
+    t0->messageEvent[4] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIJobExam::evCtrlDecide);
+    t0->mpMessageEventData[4] = nullptr;
+    t0->mAutoDispatch = true;
+    cControl* t1 = mpButton;
+    t1->messageEvent[5] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIJobExam::evCtrlDecide);
+    t1->mpMessageEventData[5] = nullptr;
+    t1->mAutoDispatch = true;
+    cControl* t2 = mpButton;
+    t2->messageEvent[37] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIJobExam::evCtrlDecide);
+    t2->mpMessageEventData[37] = nullptr;
+    t2->mAutoDispatch = true;
+    mpButton->setFocus(true);
+    mpButton->setTrgLoop(true);
+    mpButton->setUsePresetSE(true);
 }
 
 void uGUIJobExam::loop() {
-    // Approximate from the ELF
     (&mDecideButton)->update();
     if (mResult != RESULT_NONE) {
         return;
@@ -228,14 +304,20 @@ inline uGUIJobExam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u3
 
 uGUIJobExam::MyDTI uGUIJobExam::DTI("uGUIJobExam", &::uGUIBase::DTI, 2928ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIJobExam::MyDTI::newInstance() const {
-    DDON_STUB("uGUIJobExam::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIJobExam::MyDTI::newInstance() const {
+    return new (16u) uGUIJobExam(1u);
 }
 
-__attribute__((weak)) void uGUIJobExam::cDispData::updateDisp() {
-    DDON_STUB("uGUIJobExam::cDispData::updateDisp")
-    /* stub */
+void uGUIJobExam::cDispData::updateDisp() {
+    for (u32 i = 0; i < 3; i++) {
+        mTaskData[i].updateDisp(mpOwner);
+        mTaskData[i].setExecuteFlag(true);
+        mTaskData[i].setDispFlag(true);
+    }
+    for (u32 i = mTaskNum; i < 3; i++) {
+        mTaskData[i].setExecuteFlag(false);
+        mTaskData[i].setDispFlag(false);
+    }
 }
 
 __attribute__((weak)) void uGUIJobExam::cTaskData::updateDisp(uGUIJobExam* pOwner) {

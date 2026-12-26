@@ -81,6 +81,17 @@ inline void* rCharacterEdit::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+#include <cmath>
+#include <math.h>
+inline s32 rCharacterEdit::getPlaceNo(f32 min, f32 max, u32 div) {
+    f32 range = max - min;
+    f32 delta = range / div;
+    f32 half = delta * 0.5f;
+    f32 lg = log10(half);
+    s32 x = static_cast<s32>(floor(lg));
+    return x;
+}
+
 inline MtAllocator* rCharacterEdit::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::rCharacterEdit::DTI);
 }

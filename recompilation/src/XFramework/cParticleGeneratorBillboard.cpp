@@ -23,6 +23,12 @@
 #define DDON_STUB(name)
 #endif
 
+using f32 = float;
+using u32 = unsigned int;
+namespace nEffect { f32 calcKeyframeF32(nEffect::KEYFRAME_INDEX* pIndex, u32 Frame, f32 Rate); }
+using u32 = unsigned int;
+namespace nEffect { MtColor calcKeyframeColor(nEffect::KEYFRAME_INDEX* pIndex, u32 Frame, u32 Rate); }
+
 const MtDTI& cParticleGeneratorBillboard::getDTI() const {
     return cParticleGeneratorBillboard::DTI;
 }
@@ -45,14 +51,39 @@ bool cParticleGeneratorBillboard::constructParam(uEffect* pOwner, u32 ListNo, u3
     }
 }
 
-__attribute__((weak)) void cParticleGeneratorBillboard::initParam() {
-    DDON_STUB("cParticleGeneratorBillboard::initParam")
-    /* stub */
+void cParticleGeneratorBillboard::initParam() {
+    cParticleGenerator::initParam();
+    if (initCullingParam()) {
+        mDrawType = mpParticleParam->GpuParticleType ? DRAW_TYPE_CULLING_GPU_BILLBOARD : DRAW_TYPE_CULLING_BILLBOARD;
+    } else {
+        mDrawType = mpParticleParam->GpuParticleType ? DRAW_TYPE_GPU_BILLBOARD : DRAW_TYPE_BILLBOARD;
+    }
+    if (mpParticleParam->ShadeLightType) {
+        initShadeLight();
+    }
+    initColor(static_cast<rEffectList::EFL_PARTICLE_DRAW_COMMON*>(mpParticleParam)->ColorFlag, static_cast<rEffectList::EFL_PARTICLE_DRAW_COMMON*>(mpParticleParam)->Color);
 }
 
-__attribute__((weak)) bool cParticleGeneratorBillboard::allocMemory() {
-    DDON_STUB("cParticleGeneratorBillboard::allocMemory")
-    return {};
+bool cParticleGeneratorBillboard::allocMemory() {
+    // workaround
+    u32 originalBuffSize = (mPrimAttribute & nPrim::Material::ATTR_SHADING) != 0 ? 0x30 : 0;
+    if (mpParticleParam->GpuParticleType != 0) {
+        mpContext = sGpuParticle::getInstance()->createContextParticle(mParticleNum);
+        if (mpContext == nullptr) {
+            mpOwner->mStatus |= uBaseEffect::STATUS_GPU_MALLOC_ERROR;
+            return false;
+        }
+    }
+    if (!initParticleMoveParam(originalBuffSize)) {
+        return false;
+    }
+    if (originalBuffSize != 0) {
+        mpShadeLight = reinterpret_cast<cEffectShadeLight*>(&mpExtendedBuff[mAllocBuffSize - originalBuffSize]);
+        initShadeLight();
+    } else {
+        mpShadeLight = nullptr;
+    }
+    return true;
 }
 
 void cParticleGeneratorBillboard::updateWorldMatrix() {
@@ -97,14 +128,105 @@ void cParticleGeneratorBillboard::draw(cDraw* pDraw, s32 Transparency, u8*) {
     }
 }
 
-__attribute__((weak)) bool cParticleGeneratorBillboard::initParticle(cParticle* pParticle, cParticleGenerator::ParticleParam& Param) {
-    DDON_STUB("cParticleGeneratorBillboard::initParticle")
-    return {};
+bool cParticleGeneratorBillboard::initParticle(cParticle* pParticle, cParticleGenerator::ParticleParam& Param) {
+    if (!cParticleGenerator::initParticle(pParticle, Param)) {
+        return false;
+    }
+    rEffectList::EFL_PARTICLE_BILLBOARD* pBillboardParam = static_cast<rEffectList::EFL_PARTICLE_BILLBOARD*>(mpParticleParam);
+    cBillboard* pBillboard = static_cast<cBillboard*>(pParticle);
+    nEffect::KEYFRAME_INDEX* pIndex;
+    cParticleAnimParam animParam;
+    initParticleAnimParam(pParticle, animParam);
+    pBillboard->initAnim(mpResourceInfo->getAnim(), animParam);
+    pParticle->initMaterial(pBillboardParam->BlendState, animParam.mAnimFlag, mPrimAttribute);
+    initParticleIntensity(pParticle);
+    pIndex = pBillboardParam->getKeyframeColorParam();
+    MtColor color;
+    if (pIndex != nullptr) {
+        u32 keyframeRate = getParticleRandFix8();
+        color = ::nEffect::calcKeyframeColor(pIndex, getKeyframeTimer(pIndex, pParticle), keyframeRate);
+        if (pIndex->InitOnlyFlag == 0) {
+            pParticle->enableStatus(cParticle::PTCL_STATUS_KEYFRAME_COLOR);
+        }
+        pBillboard->initSrcColorKeyframeRate(keyframeRate);
+    } else {
+        color = calcSrcColor();
+    }
+    pBillboard->initSrcColor(color);
+    pBillboard->initColor(calcLifeColor(color, Param.mLifeRate));
+    f32 scale = initParticleScale(pParticle, 0.0f);
+    pBillboard->initSize(mParticleScale * scale);
+    f32 angle;
+    f32 angleAdd;
+    pIndex = pBillboardParam->getKeyframeAngleParam();
+    if (pIndex != nullptr) {
+        angleAdd = getParticleRandF();
+        angle = ::nEffect::calcKeyframeF32(pIndex, getKeyframeTimer(pIndex, pParticle), angleAdd);
+        if (pIndex->InitOnlyFlag == 0) {
+            pParticle->enableStatus(cParticle::PTCL_STATUS_KEYFRAME_ANGLE);
+        } else {
+            angleAdd = pBillboardParam->AngleAdd.calcRange(getParticleRandF());
+            if (angleAdd != 0.0f) {
+                pParticle->enableStatus(cParticle::PTCL_STATUS_CALC_ANGLE);
+                if (pBillboardParam->AngleAddRandomReverse != 0 && (getParticleRand() & 1) != 0) {
+                    angleAdd = -angleAdd;
+                }
+            }
+        }
+    } else {
+        angle = pBillboardParam->Angle.calcRange(getParticleRandF());
+        angleAdd = pBillboardParam->AngleAdd.calcRange(getParticleRandF());
+        if (angleAdd != 0.0f) {
+            pParticle->enableStatus(cParticle::PTCL_STATUS_CALC_ANGLE);
+            if (pBillboardParam->AngleAddRandomReverse != 0 && (getParticleRand() & 1) != 0) {
+                angleAdd = -angleAdd;
+            }
+        }
+    }
+    pBillboard->initAngle(angle, angleAdd);
+    f32 aspectRatio = pBillboardParam->AspectRatio.calcRange(getParticleRandF());
+    f32 aspectRatioAdd = pBillboardParam->AspectRatioAdd.calcRange(getParticleRandF());
+    if (aspectRatioAdd != 0.0f) {
+        pParticle->enableStatus(cParticle::PTCL_STATUS_CALC_A_RATIO);
+    }
+    pBillboard->initAspectRatio(aspectRatio, aspectRatioAdd);
+    if (mParticleCullingOffset != 0) {
+        getParticleCulling(pParticle)->init(pBillboardParam->getCullingParam(), getWorldMatrix());
+    }
+    if (getColorCorrectType() != 0) {
+        MtColor color = pBillboard->getCurColor();
+        u32 intensity = pParticle->getCurIntIntensity();
+        mpOwner->correctColorIntensity(this, &color, 1u, &intensity);
+        pBillboard->initColor(color);
+        pParticle->initIntIntensity(intensity);
+    }
+    setVolumeBlendRate(pParticle);
+    return pParticle->isEnable();
 }
 
-__attribute__((weak)) bool cParticleGeneratorBillboard::moveParticleLoop() {
-    DDON_STUB("cParticleGeneratorBillboard::moveParticleLoop")
-    return {};
+bool cParticleGeneratorBillboard::moveParticleLoop() {
+    if (!cParticleGenerator::moveParticleLoop()) {
+        return false;
+    }
+    cParticle* pParticle = mpMoveTopParticle;
+    while (pParticle != nullptr) {
+        pParticle->prefetch3();
+        if (moveParticleBillboard(pParticle)) {
+            pParticle = pParticle->getNext();
+        } else {
+            pParticle = closeParticle(pParticle);
+        }
+        mParticleMoveNum++;
+    }
+    if (getColorCorrectType() != 0) {
+        for (cBillboard* pBillboard = static_cast<cBillboard*>(mpMoveTopParticle); pBillboard != nullptr; pBillboard = static_cast<cBillboard*>(pBillboard->getNext())) {
+            mpOwner->correctColorIntensity(this, pBillboard->getCurColorPtr(), 1, pBillboard->getCurIntIntensityPtr());
+        }
+    }
+    if (mParticleCullingOffset != 0 && mpMoveTopParticle != nullptr) {
+        moveParticleCullingLoop();
+    }
+    return true;
 }
 
 __attribute__((weak)) void cParticleGeneratorBillboard::initShadeLight() {
@@ -142,10 +264,6 @@ __attribute__((weak)) void cParticleGeneratorBillboard::drawParticleCullingGpuBi
     /* stub */
 }
 
-inline cParticleGeneratorBillboard::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cParticleGeneratorBillboard::MyDTI cParticleGeneratorBillboard::DTI("cParticleGeneratorBillboard", &::cParticleGenerator::DTI, 560ul, 0u, 0u);
-
 MtObject* cParticleGeneratorBillboard::MyDTI::newInstance() const {
     return new (16u) cParticleGeneratorBillboard;
 }
@@ -162,13 +280,12 @@ cParticleGeneratorBillboardStrip::cParticleGeneratorBillboardStrip() {
 }
 
 cParticleGeneratorBillboardStrip::~cParticleGeneratorBillboardStrip() {
-    // Approximate from the ELF
 }
 
 bool cParticleGeneratorBillboardStrip::constructParam(uEffect* pOwner, u32 ListNo, u32 ManagerNo) {
-    // Approximate from the ELF
     if (this->cParticleGenerator::constructParam(pOwner, ListNo, ManagerNo)) {
-        return constructParticleMapping(224u, getLineParticlePosSize(((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpParticleParam) + 416)) >> 8) & 255u, static_cast<unsigned char>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpParticleParam) + 416)), 4u));
+        rEffectList::EFL_PARTICLE_BILLBOARD_STRIP* pBillboardStripParam = static_cast<rEffectList::EFL_PARTICLE_BILLBOARD_STRIP*>(mpParticleParam);
+        return constructParticleMapping(224u, getLineParticlePosSize(pBillboardStripParam->LineOfsNum, pBillboardStripParam->LineType, 4u));
     } else {
         return false;
     }
@@ -181,8 +298,9 @@ __attribute__((weak)) void cParticleGeneratorBillboardStrip::initParam() {
 
 bool cParticleGeneratorBillboardStrip::allocMemory() {
     // Approximate from the ELF
+    rEffectList::EFL_PARTICLE_BILLBOARD_STRIP* pBillboardStripParam = static_cast<rEffectList::EFL_PARTICLE_BILLBOARD_STRIP*>(mpParticleParam);
     u32 t0 = mPrimAttribute;
-    if (mpOwner->updateDrawBuffSize(((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpParticleParam) + 416)) >> 2) & 0x3FC0u)) {
+    if (mpOwner->updateDrawBuffSize(((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pBillboardStripParam) + 416)) >> 2) & 0x3FC0u)) {
         if (initParticleMoveParam(static_cast<u32>((static_cast<int>(t0 * 256u) >> 31) & 48))) {
             if ((mPrimAttribute & 0x800000u) != 0) {
                 mpShadeLight = reinterpret_cast<cEffectShadeLight*>(&mpExtendedBuff[mAllocBuffSize - ((static_cast<int>(t0 * 256u) >> 31) & 48)]);
@@ -201,9 +319,9 @@ void cParticleGeneratorBillboardStrip::applyWorldOffset(const MtVector3& Offset)
     applyParticleLineWorldOffsetLoop(Offset);
 }
 
-__attribute__((weak)) void cParticleGeneratorBillboardStrip::updateConst() {
-    DDON_STUB("cParticleGeneratorBillboardStrip::updateConst")
-    /* stub */
+void cParticleGeneratorBillboardStrip::updateConst() {
+    cParticleGenerator::updateConst();
+    updateConstParticleLinePosLoop(static_cast<rEffectList::EFL_PARTICLE_BILLBOARD_STRIP*>(mpParticleParam) + 1);
 }
 
 void cParticleGeneratorBillboardStrip::draw(cDraw* pDraw, s32 Transparency, u8* pDrawBuff) {
@@ -221,14 +339,98 @@ __attribute__((weak)) bool cParticleGeneratorBillboardStrip::initParticle(cParti
     return {};
 }
 
-__attribute__((weak)) bool cParticleGeneratorBillboardStrip::moveParticleLoop() {
-    DDON_STUB("cParticleGeneratorBillboardStrip::moveParticleLoop")
-    return {};
+bool cParticleGeneratorBillboardStrip::moveParticleLoop() {
+    if (!cParticleGenerator::moveParticleLoop()) {
+        return false;
+    }
+    cParticle* pParticle = mpMoveTopParticle;
+    while (pParticle != nullptr) {
+        pParticle->prefetch4();
+        if (moveParticleBillboardStrip(pParticle)) {
+            pParticle = pParticle->getNext();
+        } else {
+            pParticle = closeParticle(pParticle);
+        }
+        mParticleMoveNum++;
+    }
+    if (getColorCorrectType() != 0) {
+        for (cBillboardStrip* pBillboardStrip = static_cast<cBillboardStrip*>(mpMoveTopParticle); pBillboardStrip != nullptr; pBillboardStrip = static_cast<cBillboardStrip*>(pBillboardStrip->getNext())) {
+            mpOwner->correctColorIntensity(this, pBillboardStrip->getCurColorPtr(), 2, pBillboardStrip->getCurIntIntensityPtr());
+        }
+    }
+    if (mParticleCullingOffset != 0 && mpMoveTopParticle != nullptr) {
+        moveParticleCullingLoop();
+    }
+    return true;
 }
 
-__attribute__((weak)) bool cParticleGeneratorBillboardStrip::moveParticleBillboardStrip(cParticle* pParticle) {
-    DDON_STUB("cParticleGeneratorBillboardStrip::moveParticleBillboardStrip")
-    return {};
+bool cParticleGeneratorBillboardStrip::moveParticleBillboardStrip(cParticle* pParticle) {
+    cBillboardStrip* pBillboardStrip = static_cast<cBillboardStrip*>(pParticle);
+    u32 particleFlag = pParticle->getFlag();
+    if (pParticle->isAnimEnable()) {
+        if (!moveParticleAnim(pParticle, pBillboardStrip->getAnim(), pBillboardStrip->getPatNoKeyframeRate())) {
+            return false;
+        }
+        pBillboardStrip->updatePatNoRate();
+    }
+    moveParticleIntensity(pParticle);
+    if ((pParticle->getStatus() & cParticle::PTCL_STATUS_KEYFRAME_COLOR) != 0) {
+        nEffect::KEYFRAME_INDEX* pIndex = static_cast<rEffectList::EFL_PARTICLE_DRAW_COMMON*>(mpParticleParam)->getKeyframeColorParam();
+        pBillboardStrip->setSrcHeadColor(::nEffect::calcKeyframeColor(pIndex, getKeyframeTimer(pIndex, pParticle), pBillboardStrip->getSrcHeadColorKeyframeRate()));
+    }
+    if ((pParticle->getStatus() & cParticle::PTCL_STATUS_KEYFRAME_PLACE_COLOR) != 0) {
+        nEffect::KEYFRAME_INDEX* pIndex = static_cast<rEffectList::EFL_PARTICLE_BILLBOARD_STRIP*>(mpParticleParam)->getKeyframePlaceColorParam();
+        pBillboardStrip->setSrcPlaceColor(::nEffect::calcKeyframeColor(pIndex, getKeyframeTimer(pIndex, pParticle), pBillboardStrip->getSrcPlaceColorKeyframeRate()));
+    }
+    if ((particleFlag & cParticle::PTCL_FLAG_UPDATE_LIFE) != 0) {
+        f32 lifeRate = getParticleLifeCommon(pParticle)->mLifeRate;
+        pBillboardStrip->setCurHeadColor(calcLifeColor(pBillboardStrip->getSrcHeadColor(), lifeRate));
+        if (pBillboardStrip->isColorPlace()) {
+            pBillboardStrip->setCurPlaceColor(calcLifeColor(pBillboardStrip->getSrcPlaceColor(), lifeRate));
+        } else {
+            pBillboardStrip->setCurPlaceColor(pBillboardStrip->getCurHeadColor());
+        }
+    } else {
+        pBillboardStrip->updateCurHeadColor();
+        pBillboardStrip->updateCurPlaceColor();
+    }
+    if ((pParticle->getStatus() & cParticle::PTCL_STATUS_UPDATE_SCALE) != 0) {
+        if (!moveParticleScale(pParticle, 0.0f)) {
+            return false;
+        }
+    }
+    pBillboardStrip->setCurSize(pParticle->getCurScale() * mParticleScale);
+    if ((particleFlag & cParticle::PTCL_FLAG_STOP_ROT) != 0) {
+        pParticle->disableStatus(cParticle::PTCL_STATUS_CALC_ANGLE | cParticle::PTCL_STATUS_KEYFRAME_ANGLE);
+        pBillboardStrip->setCurAngle(pBillboardStrip->getOldAngle());
+    }
+    if ((pParticle->getStatus() & cParticle::PTCL_STATUS_KEYFRAME_ANGLE) != 0) {
+        nEffect::KEYFRAME_INDEX* pIndex = static_cast<rEffectList::EFL_PARTICLE_BILLBOARD_STRIP*>(mpParticleParam)->getKeyframeAngleParam();
+        f32 angle = ::nEffect::calcKeyframeF32(pIndex, getKeyframeTimer(pIndex, pParticle), pBillboardStrip->getAngleAdd());
+        if ((mParticleStatus & cParticle::PTCL_STATUS_SYMMETRY) != 0) {
+            angle = -angle;
+        }
+        pBillboardStrip->setCurAngle(angle);
+    } else if ((pParticle->getStatus() & cParticle::PTCL_STATUS_CALC_ANGLE) != 0) {
+        f32 angleAdd = pBillboardStrip->getAngleAdd();
+        pBillboardStrip->setCurAngle(pBillboardStrip->getOldAngle() + angleAdd);
+        angleAdd *= static_cast<rEffectList::EFL_PARTICLE_BILLBOARD_STRIP*>(mpParticleParam)->AngleAddCoef;
+        if ((particleFlag & cParticle::PTCL_FLAG_ATTENUATE_ROT) != 0) {
+            angleAdd *= getParticleMoveCommon(pParticle)->mBounceRate;
+        }
+        pBillboardStrip->setAngleAdd(angleAdd);
+    }
+    if ((pParticle->getStatus() & cParticle::PTCL_STATUS_CALC_A_RATIO) != 0) {
+        f32 aspectRatio = pBillboardStrip->getOldAspectRatio() + pBillboardStrip->getAspectRatioAdd();
+        if (aspectRatio < 0.0f) {
+            return false;
+        }
+        if (aspectRatio > 15.9375f) {
+            aspectRatio = 15.9375f;
+        }
+        pBillboardStrip->setCurAspectRatio(aspectRatio);
+    }
+    return moveParticleLineOfs(pBillboardStrip, static_cast<rEffectList::EFL_PARTICLE_BILLBOARD_STRIP*>(mpParticleParam)->getParam());
 }
 
 __attribute__((weak)) void cParticleGeneratorBillboardStrip::drawParticleBillboardStripLoop(cDraw* pDraw, s32 Transparency, u8* pDrawBuff) {
@@ -240,10 +442,6 @@ __attribute__((weak)) void cParticleGeneratorBillboardStrip::drawParticleCulling
     DDON_STUB("cParticleGeneratorBillboardStrip::drawParticleCullingBillboardStripLoop")
     /* stub */
 }
-
-inline cParticleGeneratorBillboardStrip::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cParticleGeneratorBillboardStrip::MyDTI cParticleGeneratorBillboardStrip::DTI("cParticleGeneratorBillboardStrip", &::cParticleGeneratorBillboard::DTI, 560ul, 0u, 0u);
 
 MtObject* cParticleGeneratorBillboardStrip::MyDTI::newInstance() const {
     return new (16u) cParticleGeneratorBillboardStrip;
@@ -271,9 +469,11 @@ bool cParticleGeneratorLiteBillboard::constructParam(uEffect* pOwner, u32 ListNo
     }
 }
 
-__attribute__((weak)) void cParticleGeneratorLiteBillboard::initParam() {
-    DDON_STUB("cParticleGeneratorLiteBillboard::initParam")
-    /* stub */
+void cParticleGeneratorLiteBillboard::initParam() {
+    cParticleGenerator::initParam();
+    mDrawType = initCullingParam() ? DRAW_TYPE_CULLING_SIZE_BILLBOARD : DRAW_TYPE_SIZE_BILLBOARD;
+    initColor(static_cast<rEffectList::EFL_PARTICLE_DRAW_COMMON*>(mpParticleParam)->ColorFlag, static_cast<rEffectList::EFL_PARTICLE_DRAW_COMMON*>(mpParticleParam)->Color);
+    mLiteParticleFlag = 1;
 }
 
 void cParticleGeneratorLiteBillboard::applyWorldOffset(const MtVector3& Offset) {
@@ -291,19 +491,32 @@ __attribute__((weak)) bool cParticleGeneratorLiteBillboard::initParticle(cPartic
     return {};
 }
 
-__attribute__((weak)) bool cParticleGeneratorLiteBillboard::moveParticleLoop() {
-    DDON_STUB("cParticleGeneratorLiteBillboard::moveParticleLoop")
-    return {};
+bool cParticleGeneratorLiteBillboard::moveParticleLoop() {
+    if (!cParticleGenerator::moveParticleLoop()) {
+        return false;
+    }
+    cParticle* pParticle = mpMoveTopParticle;
+    while (pParticle != nullptr) {
+        pParticle->prefetch3();
+        if (moveParticleLiteBillboard(pParticle)) {
+            pParticle = pParticle->getNext();
+        } else {
+            pParticle = closeParticle(pParticle);
+        }
+        mParticleMoveNum++;
+    }
+    if (getColorCorrectType() != 0) {
+        for (cBillboard* pBillboard = static_cast<cBillboard*>(mpMoveTopParticle); pBillboard != nullptr; pBillboard = static_cast<cBillboard*>(pBillboard->getNext())) {
+            mpOwner->correctColorIntensity(this, pBillboard->getCurColorPtr(), 1, pBillboard->getCurIntIntensityPtr());
+        }
+    }
+    return true;
 }
 
 __attribute__((weak)) bool cParticleGeneratorLiteBillboard::moveParticleLiteBillboard(cParticle* pParticle) {
     DDON_STUB("cParticleGeneratorLiteBillboard::moveParticleLiteBillboard")
     return {};
 }
-
-inline cParticleGeneratorLiteBillboard::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cParticleGeneratorLiteBillboard::MyDTI cParticleGeneratorLiteBillboard::DTI("cParticleGeneratorLiteBillboard", &::cParticleGenerator::DTI, 560ul, 0u, 0u);
 
 MtObject* cParticleGeneratorLiteBillboard::MyDTI::newInstance() const {
     return new (16u) cParticleGeneratorLiteBillboard;
@@ -321,7 +534,6 @@ cParticleGeneratorSizeBillboard::cParticleGeneratorSizeBillboard() {
 }
 
 cParticleGeneratorSizeBillboard::~cParticleGeneratorSizeBillboard() {
-    // Approximate from the ELF
 }
 
 bool cParticleGeneratorSizeBillboard::constructParam(uEffect* pOwner, u32 ListNo, u32 ManagerNo) {
@@ -333,9 +545,18 @@ bool cParticleGeneratorSizeBillboard::constructParam(uEffect* pOwner, u32 ListNo
     return false;
 }
 
-__attribute__((weak)) void cParticleGeneratorSizeBillboard::initParam() {
-    DDON_STUB("cParticleGeneratorSizeBillboard::initParam")
-    /* stub */
+void cParticleGeneratorSizeBillboard::initParam() {
+    cParticleGenerator::initParam();
+    mDrawType = initCullingParam() ? 34 : 10;
+    rEffectList::EFL_PARTICLE_SIZE_BILLBOARD* t0 = static_cast<rEffectList::EFL_PARTICLE_SIZE_BILLBOARD*>(mpParticleParam);
+    if (t0->ShadeLightType != 0) {
+        initShadeLight();
+    }
+    t0 = static_cast<rEffectList::EFL_PARTICLE_SIZE_BILLBOARD*>(mpParticleParam);
+    mColorFlag = t0->ColorFlag;
+    mColor[0].rgba = t0->Color[0].rgba;
+    mColor[1].rgba = t0->Color[1].rgba;
+    mpOrgColor = t0->Color;
 }
 
 bool cParticleGeneratorSizeBillboard::allocMemory() {
@@ -364,19 +585,221 @@ void cParticleGeneratorSizeBillboard::draw(cDraw* pDraw, s32 Transparency, u8*) 
     }
 }
 
-__attribute__((weak)) bool cParticleGeneratorSizeBillboard::initParticle(cParticle* pParticle, cParticleGenerator::ParticleParam& Param) {
-    DDON_STUB("cParticleGeneratorSizeBillboard::initParticle")
-    return {};
+bool cParticleGeneratorSizeBillboard::initParticle(cParticle* pParticle, cParticleGenerator::ParticleParam& Param) {
+    if (!cParticleGenerator::initParticle(pParticle, Param)) {
+        return false;
+    }
+    rEffectList::EFL_PARTICLE_SIZE_BILLBOARD* pSizeBillboardParam = static_cast<rEffectList::EFL_PARTICLE_SIZE_BILLBOARD*>(mpParticleParam);
+    cSizeBillboard* pSizeBillboard = static_cast<cSizeBillboard*>(pParticle);
+    nEffect::KEYFRAME_INDEX* pIndex;
+    cParticleAnimParam animParam;
+    initParticleAnimParam(pSizeBillboard, animParam);
+    pSizeBillboard->initAnim(mpResourceInfo->getAnim(), animParam);
+    pSizeBillboard->initMaterial(pSizeBillboardParam->BlendState, animParam.mAnimFlag, mPrimAttribute);
+    initParticleIntensity(pSizeBillboard);
+    pIndex = pSizeBillboardParam->getKeyframeColorParam();
+    MtColor color;
+    if (pIndex != nullptr) {
+        u32 keyframeRate = getParticleRandFix8();
+        color = ::nEffect::calcKeyframeColor(pIndex, getKeyframeTimer(pIndex, pSizeBillboard), keyframeRate);
+        if (pIndex->InitOnlyFlag == 0) {
+            pSizeBillboard->enableStatus(cParticle::PTCL_STATUS_KEYFRAME_COLOR);
+        }
+        pSizeBillboard->initSrcColorKeyframeRate(keyframeRate);
+    } else {
+        color = calcSrcColor();
+    }
+    pSizeBillboard->initSrcColor(color);
+    pSizeBillboard->initColor(calcLifeColor(color, Param.mLifeRate));
+    initParticleScale(pSizeBillboard, 0.0f);
+    pIndex = pSizeBillboardParam->getKeyframeAngleParam();
+    f32 angle, angleAdd;
+    if (pIndex != nullptr) {
+        angleAdd = getParticleRandF();
+        angle = ::nEffect::calcKeyframeF32(pIndex, getKeyframeTimer(pIndex, pSizeBillboard), angleAdd);
+        if (pIndex->InitOnlyFlag == 0) {
+            pSizeBillboard->enableStatus(cParticle::PTCL_STATUS_KEYFRAME_ANGLE);
+        } else {
+            angleAdd = pSizeBillboardParam->AngleAdd.calcRange(getParticleRandF());
+            if (angleAdd != 0.0f) {
+                pSizeBillboard->enableStatus(cParticle::PTCL_STATUS_CALC_ANGLE);
+                if (pSizeBillboardParam->AngleAddRandomReverse) {
+                    if (getParticleRand() & 1) {
+                        angleAdd = -angleAdd;
+                    }
+                }
+            }
+        }
+    } else {
+        angle = pSizeBillboardParam->Angle.calcRange(getParticleRandF());
+        angleAdd = pSizeBillboardParam->AngleAdd.calcRange(getParticleRandF());
+        if (angleAdd != 0.0f) {
+            pSizeBillboard->enableStatus(cParticle::PTCL_STATUS_CALC_ANGLE);
+            if (pSizeBillboardParam->AngleAddRandomReverse) {
+                if (getParticleRand() & 1) {
+                    angleAdd = -angleAdd;
+                }
+            }
+        }
+    }
+    pSizeBillboard->initAngle(angle, angleAdd);
+    f32 size, sizeAdd;
+    pIndex = pSizeBillboardParam->getKeyframeWidthParam();
+    if (pIndex != nullptr) {
+        sizeAdd = getParticleRandF();
+        size = ::nEffect::calcKeyframeF32(pIndex, getKeyframeTimer(pIndex, pSizeBillboard), sizeAdd);
+        if (size < 0.0f) {
+            size = 0.0f;
+        }
+        if (pIndex->InitOnlyFlag == 0) {
+            pSizeBillboard->enableStatus(cParticle::PTCL_STATUS_KEYFRAME_WIDTH);
+        } else {
+            sizeAdd = pSizeBillboardParam->WidthAdd.calcRange(getParticleRandF());
+            if (sizeAdd != 0.0f) {
+                pSizeBillboard->enableStatus(cParticle::PTCL_STATUS_CALC_WIDTH);
+            }
+        }
+    } else {
+        size = pSizeBillboardParam->Width.calcRange(getParticleRandF());
+        sizeAdd = pSizeBillboardParam->WidthAdd.calcRange(getParticleRandF());
+        if (sizeAdd != 0.0f) {
+            pSizeBillboard->enableStatus(cParticle::PTCL_STATUS_CALC_WIDTH);
+        }
+    }
+    pSizeBillboard->initWidth(size, sizeAdd, pSizeBillboardParam->PatCenterCoef.x);
+    pIndex = pSizeBillboardParam->getKeyframeHeightParam();
+    if (pIndex != nullptr) {
+        sizeAdd = getParticleRandF();
+        size = ::nEffect::calcKeyframeF32(pIndex, getKeyframeTimer(pIndex, pSizeBillboard), sizeAdd);
+        if (size < 0.0f) {
+            size = 0.0f;
+        }
+        if (pIndex->InitOnlyFlag == 0) {
+            pSizeBillboard->enableStatus(cParticle::PTCL_STATUS_KEYFRAME_HEIGHT);
+        } else {
+            sizeAdd = pSizeBillboardParam->HeightAdd.calcRange(getParticleRandF());
+            if (sizeAdd != 0.0f) {
+                pSizeBillboard->enableStatus(cParticle::PTCL_STATUS_CALC_HEIGHT);
+            }
+        }
+    } else {
+        size = pSizeBillboardParam->Height.calcRange(getParticleRandF());
+        sizeAdd = pSizeBillboardParam->HeightAdd.calcRange(getParticleRandF());
+        if (sizeAdd != 0.0f) {
+            pSizeBillboard->enableStatus(cParticle::PTCL_STATUS_CALC_HEIGHT);
+        }
+    }
+    pSizeBillboard->initHeight(size, sizeAdd, pSizeBillboardParam->PatCenterCoef.y);
+    if (mParticleCullingOffset != 0) {
+        getParticleCulling(pSizeBillboard)->init(pSizeBillboardParam->getCullingParam(), mpJoint->getWorldMatrix());
+    }
+    if (mColorCorrectType != 0) {
+        MtColor color = pSizeBillboard->getCurColor();
+        u32 intensity = pSizeBillboard->getCurIntIntensity();
+        mpOwner->correctColorIntensity(this, &color, 1, &intensity);
+        pSizeBillboard->initColor(color);
+        pSizeBillboard->initIntIntensity(intensity);
+    }
+    setVolumeBlendRate(pSizeBillboard);
+    return pSizeBillboard->isEnable();
 }
 
-__attribute__((weak)) bool cParticleGeneratorSizeBillboard::moveParticleLoop() {
-    DDON_STUB("cParticleGeneratorSizeBillboard::moveParticleLoop")
-    return {};
+bool cParticleGeneratorSizeBillboard::moveParticleLoop() {
+    if (!cParticleGenerator::moveParticleLoop()) {
+        return false;
+    }
+    cParticle* pParticle = mpMoveTopParticle;
+    while (pParticle != nullptr) {
+        pParticle->prefetch3();
+        if (moveParticleSizeBillboard(pParticle)) {
+            pParticle = pParticle->getNext();
+        } else {
+            pParticle = closeParticle(pParticle);
+        }
+        mParticleMoveNum++;
+    }
+    if (getColorCorrectType() != 0) {
+        for (cSizeBillboard* pSizeBillboard = static_cast<cSizeBillboard*>(mpMoveTopParticle); pSizeBillboard != nullptr; pSizeBillboard = static_cast<cSizeBillboard*>(pSizeBillboard->getNext())) {
+            mpOwner->correctColorIntensity(this, pSizeBillboard->getCurColorPtr(), 1, pSizeBillboard->getCurIntIntensityPtr());
+        }
+    }
+    if (mParticleCullingOffset != 0 && mpMoveTopParticle != nullptr) {
+        moveParticleCullingLoop();
+    }
+    return true;
 }
 
-__attribute__((weak)) bool cParticleGeneratorSizeBillboard::moveParticleSizeBillboard(cParticle* pParticle) {
-    DDON_STUB("cParticleGeneratorSizeBillboard::moveParticleSizeBillboard")
-    return {};
+bool cParticleGeneratorSizeBillboard::moveParticleSizeBillboard(cParticle* pParticle) {
+    cSizeBillboard* pSizeBillboard = static_cast<cSizeBillboard*>(pParticle);
+    u32 particleFlag = pSizeBillboard->getFlag();
+    if (!moveParticleAnim(pSizeBillboard, pSizeBillboard->getAnim(), pSizeBillboard->getPatNoKeyframeRate())) {
+        return false;
+    }
+    pSizeBillboard->updatePatNoRate();
+    moveParticleIntensity(pSizeBillboard);
+    if ((pSizeBillboard->getStatus() & cParticle::PTCL_STATUS_KEYFRAME_COLOR) != 0) {
+        nEffect::KEYFRAME_INDEX* pIndex = static_cast<rEffectList::EFL_PARTICLE_SIZE_BILLBOARD*>(mpParticleParam)->getKeyframeColorParam();
+        pSizeBillboard->setSrcColor(::nEffect::calcKeyframeColor(pIndex, getKeyframeTimer(pIndex, pSizeBillboard), pSizeBillboard->getSrcColorKeyframeRate()));
+    }
+    if ((particleFlag & cParticle::PTCL_FLAG_UPDATE_LIFE) != 0) {
+        pSizeBillboard->setCurColor(calcLifeColor(pSizeBillboard->getSrcColor(), getParticleLifeCommon(pSizeBillboard)->mLifeRate));
+    } else {
+        pSizeBillboard->updateCurColor();
+    }
+    if ((pSizeBillboard->getStatus() & cParticle::PTCL_STATUS_UPDATE_SCALE) != 0) {
+        if (!moveParticleScale(pSizeBillboard, 0.0f)) {
+            return false;
+        }
+    }
+    if ((particleFlag & cParticle::PTCL_FLAG_STOP_ROT) != 0) {
+        pSizeBillboard->disableStatus(cParticle::PTCL_STATUS_KEYFRAME_ANGLE | cParticle::PTCL_STATUS_CALC_ANGLE);
+        pSizeBillboard->setCurAngle(pSizeBillboard->getOldAngle());
+    }
+    if ((pSizeBillboard->getStatus() & cParticle::PTCL_STATUS_KEYFRAME_ANGLE) != 0) {
+        nEffect::KEYFRAME_INDEX* pIndex = static_cast<rEffectList::EFL_PARTICLE_SIZE_BILLBOARD*>(mpParticleParam)->getKeyframeAngleParam();
+        f32 angle = ::nEffect::calcKeyframeF32(pIndex, getKeyframeTimer(pIndex, pSizeBillboard), pSizeBillboard->getAngleAdd());
+        if ((mParticleStatus & cParticle::PTCL_STATUS_SYMMETRY) != 0) {
+            angle = -angle;
+        }
+        pSizeBillboard->setCurAngle(angle);
+    } else if ((pSizeBillboard->getStatus() & cParticle::PTCL_STATUS_CALC_ANGLE) != 0) {
+        f32 angleAdd = pSizeBillboard->getAngleAdd();
+        pSizeBillboard->setCurAngle(pSizeBillboard->getOldAngle() + angleAdd);
+        angleAdd *= static_cast<rEffectList::EFL_PARTICLE_SIZE_BILLBOARD*>(mpParticleParam)->AngleAddCoef;
+        if ((particleFlag & cParticle::PTCL_FLAG_ATTENUATE_ROT) != 0) {
+            angleAdd *= getParticleMoveCommon(pSizeBillboard)->mBounceRate;
+        }
+        pSizeBillboard->setAngleAdd(angleAdd);
+    }
+    if ((pSizeBillboard->getStatus() & cParticle::PTCL_STATUS_KEYFRAME_WIDTH) != 0) {
+        nEffect::KEYFRAME_INDEX* pIndex = static_cast<rEffectList::EFL_PARTICLE_SIZE_BILLBOARD*>(mpParticleParam)->getKeyframeWidthParam();
+        f32 size = ::nEffect::calcKeyframeF32(pIndex, getKeyframeTimer(pIndex, pSizeBillboard), pSizeBillboard->getWidthAdd());
+        if (0.0f > size) {
+            size = 0.0f;
+        }
+        pSizeBillboard->setCurWidth(size, static_cast<rEffectList::EFL_PARTICLE_SIZE_BILLBOARD*>(mpParticleParam)->PatCenterCoef.x);
+    } else if ((pSizeBillboard->getStatus() & cParticle::PTCL_STATUS_CALC_WIDTH) != 0) {
+        f32 size = pSizeBillboard->getNextWidth();
+        if (size <= 0.0f) {
+            return false;
+        }
+        pSizeBillboard->setCurWidth(size, static_cast<rEffectList::EFL_PARTICLE_SIZE_BILLBOARD*>(mpParticleParam)->PatCenterCoef.x);
+    }
+    if ((pSizeBillboard->getStatus() & cParticle::PTCL_STATUS_KEYFRAME_HEIGHT) != 0) {
+        nEffect::KEYFRAME_INDEX* pIndex = static_cast<rEffectList::EFL_PARTICLE_SIZE_BILLBOARD*>(mpParticleParam)->getKeyframeHeightParam();
+        f32 size = ::nEffect::calcKeyframeF32(pIndex, getKeyframeTimer(pIndex, pSizeBillboard), pSizeBillboard->getHeightAdd());
+        if (0.0f > size) {
+            size = 0.0f;
+        }
+        pSizeBillboard->setCurHeight(size, static_cast<rEffectList::EFL_PARTICLE_SIZE_BILLBOARD*>(mpParticleParam)->PatCenterCoef.y);
+    } else if ((pSizeBillboard->getStatus() & cParticle::PTCL_STATUS_CALC_HEIGHT) != 0) {
+        f32 size = pSizeBillboard->getNextHeight();
+        if (size <= 0.0f) {
+            return false;
+        }
+        pSizeBillboard->setCurHeight(size, static_cast<rEffectList::EFL_PARTICLE_SIZE_BILLBOARD*>(mpParticleParam)->PatCenterCoef.y);
+    }
+    return true;
 }
 
 __attribute__((weak)) void cParticleGeneratorSizeBillboard::drawParticleSizeBillboardLoop(cDraw* pDraw, s32 Transparency) {
@@ -389,11 +812,23 @@ __attribute__((weak)) void cParticleGeneratorSizeBillboard::drawParticleCullingS
     /* stub */
 }
 
+MtObject* cParticleGeneratorSizeBillboard::MyDTI::newInstance() const {
+    return new (16u) cParticleGeneratorSizeBillboard;
+}
+
+inline cParticleGeneratorBillboard::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cParticleGeneratorBillboard::MyDTI cParticleGeneratorBillboard::DTI("cParticleGeneratorBillboard", &::cParticleGenerator::DTI, 560ul, 0u, 0u);
+
+inline cParticleGeneratorBillboardStrip::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cParticleGeneratorBillboardStrip::MyDTI cParticleGeneratorBillboardStrip::DTI("cParticleGeneratorBillboardStrip", &::cParticleGeneratorBillboard::DTI, 560ul, 0u, 0u);
+
 inline cParticleGeneratorSizeBillboard::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cParticleGeneratorSizeBillboard::MyDTI cParticleGeneratorSizeBillboard::DTI("cParticleGeneratorSizeBillboard", &::cParticleGeneratorBillboard::DTI, 560ul, 0u, 0u);
 
-MtObject* cParticleGeneratorSizeBillboard::MyDTI::newInstance() const {
-    return new (16u) cParticleGeneratorSizeBillboard;
-}
+inline cParticleGeneratorLiteBillboard::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cParticleGeneratorLiteBillboard::MyDTI cParticleGeneratorLiteBillboard::DTI("cParticleGeneratorLiteBillboard", &::cParticleGenerator::DTI, 560ul, 0u, 0u);
 

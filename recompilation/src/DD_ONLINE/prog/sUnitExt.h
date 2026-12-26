@@ -16,6 +16,7 @@ class MtObject;
 class MtProperty;
 class MtPropertyList;
 class MtUI;
+class aTitle;
 class cUnit;
 class uCharacterEdit;
 class uCharacterEditBase;
@@ -37,6 +38,7 @@ using u64 = __uint64_t;
 
 class sUnitExt : public sUnit
 {
+    friend class aTitle;
     friend class uCharacterEdit;
     friend class uCharacterEditBase;
 public:
@@ -348,6 +350,30 @@ inline sUnitExt::cCommandCacheResetFromUsageDifference::~cCommandCacheResetFromU
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../XFramework/sMain.h"
+
+inline void sUnitExt::cCommandCacheResetFromUsageDifference::move() {
+    mInterval -= sMain::getInstance()->getDeltaTime();
+    if (mInterval < 0.0f) {
+        mInterval = 120.0f;
+        updateCommandCacheNum();
+        if (mMaxNum - mUseNum > 20) {
+            sUnit::getInstance()->setForceFlushDrawCommandCacheCount(1);
+        }
+    }
+}
+
+inline void sUnitExt::cCommandCacheResetFromUsageDifference::updateCommandCacheNum() {
+    mUseNum = 0;
+    mMaxNum = 0;
+    u32 LineNum = sUnit::getInstance()->getLineNum();
+    for (u32 LineIdx = 0; LineIdx < LineNum; LineIdx++) {
+        for (cUnit* pUnit = sUnit::getInstance()->getTopUnit(static_cast<MOVE_LINE>(LineIdx)); pUnit != nullptr; pUnit = pUnit->getNextUnit()) {
+            mUseNum += pUnit->getUseCommandCacheNum();
+            mMaxNum += pUnit->getUseMaxCommandCacheNum();
+        }
+    }
+}
 
 inline MtAllocator* sUnitExt::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::sUnitExt::DTI);

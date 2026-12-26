@@ -16,8 +16,10 @@ class MtObject;
 class MtString;
 
 // Declarations
+class CDataBoxGachaDraw;
 class CDataBoxGachaInfo;
 class CDataBoxGachaItemInfo;
+class CDataBoxGachaScheduleDraw;
 class CDataBoxGachaSettlementInfo;
 
 // Type aliases from DWARF
@@ -31,6 +33,39 @@ using size_t = _Sizet;
 using u16 = unsigned short;
 using u32 = unsigned int;
 using u8 = unsigned char;
+
+class CDataBoxGachaDraw : public CPacketDataBase
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    explicit CDataBoxGachaDraw();
+    explicit CDataBoxGachaDraw(u32, u16);
+public:
+    u32 m_unItemId;  // offset: 0x8
+    u16 m_usDrawNum;  // offset: 0xc
+    static MyDTI DTI;
+};
 
 class CDataBoxGachaItemInfo : public CPacketDataBase
 {
@@ -67,6 +102,39 @@ public:
     u32 m_unEffect;  // offset: 0x18
     f64 m_dProbability;  // offset: 0x20
     u16 m_usDrawNum;  // offset: 0x28
+    static MyDTI DTI;
+};
+
+class CDataBoxGachaScheduleDraw : public CPacketDataBase
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    explicit CDataBoxGachaScheduleDraw();
+    explicit CDataBoxGachaScheduleDraw(u32, const MtTypedArray<CDataBoxGachaDraw>&);
+public:
+    u32 m_unScheduleId;  // offset: 0x8
+    MtTypedArray<CDataBoxGachaDraw> m_Draws;  // offset: 0x10
     static MyDTI DTI;
 };
 
@@ -154,15 +222,17 @@ public:
     static MyDTI DTI;
 };
 
-inline void* CDataBoxGachaInfo::operator new(size_t sz, void* p_addr) {
+inline void* CDataBoxGachaDraw::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataBoxGachaInfo::CDataBoxGachaInfo() {
-    this->m_unId = 0;
-    this->m_ucWeightDispType = 0;
-    this->m_llEnd = 0;
-    this->m_llBegin = 0;
+inline CDataBoxGachaDraw::CDataBoxGachaDraw() {
+    this->m_unItemId = 0;
+    this->m_usDrawNum = 0;
+}
+
+inline void* CDataBoxGachaInfo::operator new(size_t sz, void* p_addr) {
+    return p_addr;
 }
 
 inline void* CDataBoxGachaItemInfo::operator new(size_t sz, void* p_addr) {
@@ -177,6 +247,13 @@ inline CDataBoxGachaItemInfo::CDataBoxGachaItemInfo() {
     this->m_unRank = 0;
     this->m_unItemId = 0;
     this->m_unItemNum = 0;
+}
+
+inline void* CDataBoxGachaScheduleDraw::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline CDataBoxGachaScheduleDraw::CDataBoxGachaScheduleDraw() : m_unScheduleId(0u) {
 }
 
 inline void* CDataBoxGachaSettlementInfo::operator new(size_t sz, void* p_addr) {
@@ -197,7 +274,19 @@ inline CDataBoxGachaSettlementInfo::CDataBoxGachaSettlementInfo() {
 }
 
 // Included after the classes: the generic bodies below need these complete.
+#include "../../../../MT/MtAllocator.h"
 #include "../../../../MT/MtMemoryAllocator.h"
+
+inline CDataBoxGachaInfo::CDataBoxGachaInfo() : m_unId(0), m_llBegin(0), m_llEnd(0), m_ucWeightDispType(0) {
+}
+
+inline void* CDataBoxGachaDraw::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataBoxGachaDraw::DTI)->memAlloc(sz, align, ::CDataBoxGachaDraw::DTI.::MtDTI::getID());
+}
+
+inline void CDataBoxGachaDraw::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::CDataBoxGachaDraw::DTI)->memFree(p_addr);
+}
 
 inline MtAllocator* CDataBoxGachaInfo::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataBoxGachaInfo::DTI);
@@ -205,6 +294,14 @@ inline MtAllocator* CDataBoxGachaInfo::getAllocator() {
 
 inline MtAllocator* CDataBoxGachaItemInfo::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataBoxGachaItemInfo::DTI);
+}
+
+inline void* CDataBoxGachaScheduleDraw::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataBoxGachaScheduleDraw::DTI)->memAlloc(sz, align, ::CDataBoxGachaScheduleDraw::DTI.::MtDTI::getID());
+}
+
+inline void CDataBoxGachaScheduleDraw::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::CDataBoxGachaScheduleDraw::DTI)->memFree(p_addr);
 }
 
 inline MtAllocator* CDataBoxGachaSettlementInfo::getAllocator() {

@@ -20,6 +20,8 @@ class MtUI;
 struct SceImeEvent;
 struct SceImeKeyboardInfo;
 struct SceImeKeyboardParam;
+class sKeyboardInterface;
+class uGUICaplinkChat;
 
 // Declarations
 class sKeyboard;
@@ -37,6 +39,8 @@ using u8 = unsigned char;
 
 class sKeyboard : public cSystem
 {
+    friend class sKeyboardInterface;
+    friend class uGUICaplinkChat;
 public:
     enum TYPE
     {
@@ -280,9 +284,21 @@ inline void* sKeyboard::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline sKeyboard* sKeyboard::getInstance() {
+    return ::sKeyboard::mpInstance;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline u32 sKeyboard::getOn(u32 kb, sKeyboard::TYPE type) const {
+    return (mState[type].on[kb / 32] >> (kb % 32)) & 1;
+}
+
+inline u32 sKeyboard::getTrigger(u32 kb, sKeyboard::TYPE type) const {
+    return mState[type].trg[kb / 32] & (1 << (kb % 32));
+}
 
 inline void sKeyboard::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sKeyboard::DTI)->memFree(p_addr);

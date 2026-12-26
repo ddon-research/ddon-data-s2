@@ -192,6 +192,10 @@ inline void* sOccluderEx::Shape::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline rOccluderEx* sOccluderEx::getOCC() {
+    return mprOCC;
+}
+
 inline MtAllocator* sOccluderEx::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::sOccluderEx::DTI);
 }

@@ -113,6 +113,30 @@ inline void* cpEnemyReact::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline cEnemyReactIndividual::cEnemyReactIndividual() {
+    init();
+    mResetTiming = false;
+}
+
+inline void cEnemyReactIndividual::init() {
+    mUCount = 0u;
+    mFCount = 0.0f;
+    mResetTimer = 0.0f;
+    mResetType = 1u;
+    mEnable = false;
+    mResetTypeBlow = false;
+    mResetTypeBlowCount = 0u;
+    mResetTypeShrink = false;
+    mResetTypeShrinkCount = 0u;
+    mResetTypeDown = false;
+    mShrinkCount = 0u;
+    mDownCount = 0u;
+    mUResetParam = 0u;
+    mBlowCount = 0u;
+    mResetTypeDownCount = 0u;
+    mFResetParam = 0.0f;
+}
+
 inline MtAllocator* cpEnemyReact::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpEnemyReact::DTI);
 }

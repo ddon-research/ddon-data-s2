@@ -21,7 +21,7 @@ cCraftPlusItem::cCraftPlusItem() {
 cCraftPlusItem::~cCraftPlusItem() {
 }
 
-__attribute__((weak)) void cCraftPlusItem::createProperty(MtPropertyList& s) {
+void cCraftPlusItem::createProperty(MtPropertyList& s) {
 }
 
 void cCraftPlusItem::setQualityResource(rCraftQuality* pResource) {
@@ -33,7 +33,6 @@ void cCraftPlusItem::setQualityResource(rCraftQuality* pResource) {
 }
 
 cCraftQualityData* cCraftPlusItem::getQualityResource(u32 itemID) {
-    // Approximate from the ELF
     cCraftQualityData* v2_0;
     if (mpQualityResource == nullptr) {
         v2_0 = nullptr;

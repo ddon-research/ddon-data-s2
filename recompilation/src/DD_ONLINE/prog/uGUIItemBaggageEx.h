@@ -278,6 +278,35 @@ inline void* uGUIItemBaggageEx::cStorageData::operator new(size_t sz, void* p_ad
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+#include <string.h>
+inline void uGUIItemBaggageEx::initialize() {
+    orBaseF(BASEF_WINDOW);
+    mCtrlFocus = CF_VLIST;
+    mCtrlFocusOld = CF_VLIST;
+    for (u32 i = 0; i < STO_BIT_MAX; i++) {
+        memset(&mTblGuideSTO[i], 0, sizeof(mTblGuideSTO[i]));
+    }
+    memset(mMenuStorageTo, 0, sizeof(mMenuStorageTo));
+    mpCtrlStorage = nullptr;
+    mPageTabNo = 0;
+    mSwitch = SW_CHEST;
+    mStorageType = nCharacterData::ITEM_BAG_TYPE_MAX;
+    mStorageList.setAutoDelete(true);
+    mShareUnitStartStorage = nItem::STORAGE_TYPE_INVALID;
+    mGuideWindowSize = 0.0f;
+    memset(mIsStorageErrAnaunce, 0, sizeof(mIsStorageErrAnaunce));
+    mCategory = sItemManager::cItemBag::ITEM_CATEGORY_NONE;
+}
+
+inline void uGUIItemBaggageEx::setStorageType(nItem::E_STORAGE_TYPE storageType) {
+    mCategory = sItemManager::cItemBag::ITEM_CATEGORY_ALL_ITEM;
+    mStorageType = sItemManager::getInstance()->getItemBagTypeToServer(storageType);
+    sItemManager::cItemBag* pBag = sItemManager::getInstance()->setLinkItem(storageType);
+    if (pBag != nullptr) {
+        mCategory = pBag->convServerSlotType(storageType);
+    }
+}
+
 inline MtAllocator* uGUIItemBaggageEx::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIItemBaggageEx::DTI);
 }
@@ -288,4 +317,8 @@ inline void uGUIItemBaggageEx::operator delete(void* p_addr) {
 
 inline MtAllocator* uGUIItemBaggageEx::cStorageData::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIItemBaggageEx::cStorageData::DTI);
+}
+
+inline void uGUIItemBaggageEx::cStorageData::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uGUIItemBaggageEx::cStorageData::DTI)->memFree(p_addr);
 }

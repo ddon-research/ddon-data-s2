@@ -36,6 +36,7 @@ class cHitNode;
 class cShlGroupParam;
 class cUnit;
 class cpJob09;
+class cpObjCollisionBase;
 namespace nShlBase { struct stShlEfctParam; }
 namespace nShlBase { struct stShlSEParam; }
 namespace nShlStick { class cStickObjectCtrl; }
@@ -78,6 +79,7 @@ class uShlNotifyCatch;
 class uShlPadCtrl;
 class uShlReflectWall;
 class uShlRenmadanCtrl;
+class uShlSpeed;
 class uShlStateSurveillance;
 class uShlStick;
 class uShlStickCtrl;
@@ -101,6 +103,7 @@ using u8 = unsigned char;
 class cShlParamBase : public MtObject
 {
     friend class uShlBase;
+    friend class uShlMeteo;
 public:
     enum SET_TYPE
     {
@@ -344,6 +347,7 @@ public:
 class uShlBase : public uDDOModel
 {
     friend class cpJob09;
+    friend class cpObjCollisionBase;
     friend class uShlAlchemyObj;
     friend class uShlAlchemyTrap;
     friend class uShlArrowRainCtrl;
@@ -379,6 +383,7 @@ class uShlBase : public uDDOModel
     friend class uShlPadCtrl;
     friend class uShlReflectWall;
     friend class uShlRenmadanCtrl;
+    friend class uShlSpeed;
     friend class uShlStateSurveillance;
     friend class uShlStick;
     friend class uShlStickCtrl;
@@ -754,6 +759,10 @@ inline f32 uShlBase::getTimer() const {
     return this->mTimer;
 }
 
+inline u16 uShlBase::getAtkAdjustUniqueId() const {
+    return this->mAtkAdjustUniqueId;
+}
+
 inline const cShlParamBase* uShlBase::getShlParamBase() const {
     return this->mpShlParam2;
 }
@@ -766,12 +775,62 @@ inline rSoundRequest* uShlBase::getSeResource() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void uShlBase::addExtendDieTime(f32 frame) {
+    mExtendDieTime += frame;
+}
+
+inline bool uShlBase::canHitObj(const uDDOModel* pUnit) {
+    if (pUnit == nullptr) {
+        return false;
+    }
+    if (mpOwner == nullptr) {
+        return false;
+    }
+    if (mpNoHitTarget == pUnit) {
+        return false;
+    }
+    if (mpOnlyTarget != nullptr && mpOnlyTarget != pUnit) {
+        return false;
+    }
+    return true;
+}
+
 inline MtAllocator* uShlBase::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uShlBase::DTI);
 }
 
+inline rEffectProvider* uShlBase::getEpvResource() {
+    return mprEpv;
+}
+
+inline const cGeneralPoint* uShlBase::getLockOnTarget() const {
+    return mLockOnTarget.get();
+}
+
+inline u32 uShlBase::getMatIndexMain(u32 axis) {
+    u32 index = (axis >> 4) & 0xF;
+    return index > 2 ? 2 : index;
+}
+
+inline u32 uShlBase::getMatIndexUp(u32 axis) {
+    axis &= 0xFu;
+    return axis > 2 ? 2 : axis;
+}
+
+inline u32 uShlBase::getShlParamGroup() const {
+    return mParamGroup;
+}
+
+inline bool uShlBase::isEffectiveLockOn() const {
+    return getLockOnTarget() != nullptr;
+}
+
 inline void* uShlBase::operator new(size_t sz, u32 align) {
     return uShlBase::getAllocator()->memAlloc(sz, align, uShlBase::DTI.getID());
+}
+
+inline void uShlBase::setSitckObjectData(const nShlStick::cStickObjectCtrl& ctrl) {
+    mStickObjCtrl.copy(ctrl);
 }
 
 inline void* cShlParamBase::operator new(size_t sz, u32 align) {

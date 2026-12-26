@@ -23,14 +23,14 @@ const MtDTI& rDungeonMarker::getDTI() const {
 }
 
 u32 rDungeonMarker::getWarpPosNum(s32 groupNo, u32 targetStageNo, s32 targetGroupNo) const {
-    // Approximate from the ELF
     if (mWarpInfoList.mLength != 0) {
         u32 i = 0;
         do {
-            if (groupNo == static_cast<int>(static_cast<short>(*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(mWarpInfoList.mpArray[i]) + 40)))) {
-                if ((*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(mWarpInfoList.mpArray[i]) + 42)) == targetStageNo) {
-                    if (targetGroupNo == static_cast<int>(static_cast<short>(*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(mWarpInfoList.mpArray[i]) + 44)))) {
-                        return *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mWarpInfoList.mpArray[i]) + 16);
+            cWarpInfo* pInfo = static_cast<cWarpInfo*>(mWarpInfoList.mpArray[i]);
+            if (groupNo == static_cast<int>(pInfo->mGroupNo)) {
+                if (pInfo->mTargetStageNo == targetStageNo) {
+                    if (targetGroupNo == static_cast<int>(pInfo->mTargetGroupNo)) {
+                        return pInfo->mPosIndex.mLength;
                     }
                 }
             }
@@ -41,43 +41,32 @@ u32 rDungeonMarker::getWarpPosNum(s32 groupNo, u32 targetStageNo, s32 targetGrou
 }
 
 const MtVector3& rDungeonMarker::getWarpPos(s32 groupNo, u32 targetStageNo, s32 targetGroupNo, u32 index) const {
-    // Approximate from the ELF
-    const u32 num = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this) + 120);
-    const MtVector3* v3_0;
-    if (num == 0) {
-        v3_0 = &MtVector3::Zero;
-    } else {
-        unsigned long v0_3 = *reinterpret_cast<const unsigned long*>(reinterpret_cast<const char*>(this) + 136);
-        for (u32 i = 0;;) {
-            if (groupNo == static_cast<int>(static_cast<short>(*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(v0_3 + static_cast<unsigned long>(i * 8u)) + 0)) + 40)))) {
-                if ((*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(v0_3 + static_cast<unsigned long>(i * 8u)) + 0)) + 42)) == targetStageNo) {
-                    if (targetGroupNo == static_cast<int>(static_cast<short>(*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(v0_3 + static_cast<unsigned long>(i * 8u)) + 0)) + 44)))) {
-                        if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(v0_3 + static_cast<unsigned long>(i * 8u)) + 0)) + 32)) + (static_cast<long>(static_cast<int>(index)) * 8)) + 0)) + 8)) >= mPositionList.mLength) {
-                            v3_0 = &MtVector3::Zero;
+    if (mWarpInfoList.mLength != 0) {
+        u32 i = 0;
+        do {
+            cWarpInfo* pInfo = static_cast<cWarpInfo*>(mWarpInfoList.mpArray[i]);
+            if (groupNo == static_cast<int>(pInfo->mGroupNo)) {
+                if (pInfo->mTargetStageNo == targetStageNo) {
+                    if (targetGroupNo == static_cast<int>(pInfo->mTargetGroupNo)) {
+                        if (static_cast<cWarpInfo::cIndex*>(pInfo->mPosIndex.getBuffer()[static_cast<int>(index)])->mIndex < mPositionList.mLength) {
+                            return static_cast<cPosition*>(mPositionList.mpArray[static_cast<cWarpInfo::cIndex*>(pInfo->mPosIndex.getBuffer()[static_cast<int>(index)])->mIndex])->mPos;
                         } else {
-                            v3_0 = reinterpret_cast<const MtVector3*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>((static_cast<long>(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(v0_3 + static_cast<unsigned long>(i * 8u)) + 0)) + 32)) + (static_cast<long>(static_cast<int>(index)) * 8)) + 0)) + 8)) * 8) + (*reinterpret_cast<const unsigned long*>(reinterpret_cast<const char*>(this) + 168))) + 0)) + 16ul);
+                            return MtVector3::Zero;
                         }
-                        return *v3_0;
                     }
                 }
             }
-            if ((i + 1u) < num) {
-                i = i + 1u;
-            } else {
-                break;
-            }
-        }
-        v3_0 = &MtVector3::Zero;
+            i += 1u;
+        } while (i < mWarpInfoList.mLength);
     }
-    return *v3_0;
+    return MtVector3::Zero;
 }
 
 MT_CTSTR rDungeonMarker::getExt() const {
     return "dmi";
 }
 
-__attribute__((noinline)) rDungeonMarker::~rDungeonMarker() {
-    // Approximate from the ELF
+rDungeonMarker::~rDungeonMarker() {
     if (mWarpInfoList.mLength != 0) {
         u32 v0_0 = mWarpInfoList.mLength;
         unsigned int i0_3 = 0;
@@ -149,7 +138,7 @@ bool rDungeonMarker::load(MtStream& in) {
     return false;
 }
 
-__attribute__((weak)) bool rDungeonMarker::save(MtStream& out) {
+bool rDungeonMarker::save(MtStream& out) {
         MtDataWriter w(out, 4096, 4096);
         (&w)->writeU32(0x494D44);
         (&w)->writeU32(1);
@@ -183,7 +172,6 @@ const MtDTI& rDungeonMarker::cWarpInfo::getDTI() const {
 }
 
 rDungeonMarker::cWarpInfo::~cWarpInfo() {
-    // Approximate from the ELF
     if (mPosIndex.mLength != 0) {
         u32 v0_0 = mPosIndex.mLength;
         unsigned int i0_3 = 0;
@@ -258,7 +246,6 @@ inline rDungeonMarker::cPosition::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, s
 rDungeonMarker::cPosition::MyDTI rDungeonMarker::cPosition::DTI("rDungeonMarker::cPosition", &::MtObject::DTI, 32ul, 0u, 0u);
 
 MtObject* rDungeonMarker::cPosition::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) rDungeonMarker::cPosition;
 }
 

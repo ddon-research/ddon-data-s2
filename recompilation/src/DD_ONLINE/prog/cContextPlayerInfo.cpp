@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "cContextPlayerInfo.h"
 #include "../../generated/shared/GpCourseEffect.h"
 #include "../../MT/MtAllocator.h"
@@ -25,10 +26,13 @@
 #include "cpOcdCtrl.h"
 #include "../../generated/shared/nAbility.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "../../generated/shared/nHuman.h"
 #include "nHumanMsg.h"
 #include "nJobParam.h"
 #include "nObjCondition.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rAbilityList.h"
 #include "rCalcDamage.h"
 #include "rHumanEnemyCustomSkill.h"
@@ -54,8 +58,14 @@ const MtDTI& cContextPlayerInfo::getDTI() const {
     return cContextPlayerInfo::DTI;
 }
 
+cContextPlayerInfo::cContextPlayerInfo() : mpOwner(nullptr), mpOwnerContext(nullptr) {
+    reset();
+    setId(4u);
+    setWeakHpMax(0.0f);
+    setNoBadHpMax(0.0f);
+}
+
 cContextPlayerInfo::~cContextPlayerInfo() {
-    // Approximate from the ELF
     mChargeEffectUID.clearRefChargeEffect();
 }
 
@@ -74,9 +84,10 @@ __attribute__((weak)) u16 cContextPlayerInfo::getLevelJob(u8 job) const {
     return {};
 }
 
-__attribute__((weak)) void cContextPlayerInfo::setBaseInfo(const nJobParam::cHumanBaseInfo& info) {
-    DDON_STUB("cContextPlayerInfo::setBaseInfo")
-    /* stub */
+void cContextPlayerInfo::setBaseInfo(const nJobParam::cHumanBaseInfo& info) {
+    mBaseInfo = info;
+    calcStatus(0xff);
+    setContextHP(info.getHP());
 }
 
 void cContextPlayerInfo::setExp(nHuman::JOB_ENUM jobNo, u64 exp, u64 addExp, u64 extraExp, bool ui) {
@@ -101,9 +112,22 @@ __attribute__((weak)) void cContextPlayerInfo::setHP(f32 hp, bool isWriteContext
     /* stub */
 }
 
-__attribute__((weak)) void cContextPlayerInfo::setContextHP(f32 hp) {
-    DDON_STUB("cContextPlayerInfo::setContextHP")
-    /* stub */
+void cContextPlayerInfo::setContextHP(f32 hp) {
+    if (sPlayerManager::getInstance()->isCheckHpMaxOver()) {
+        if (hp > getFinalMaxHP()) {
+            hp = getFinalMaxHP();
+        }
+    }
+    if (mpOwnerContext != nullptr) {
+        bool isCheck = mpOwnerContext->getDTI() == cContextInstNpc::DTI;
+        if (cContextInterface::getHumanType(mpOwnerContext) != cContextInstHm::HM_TYPE_HUMAN_ENEMY && !isCheck) {
+            f32 whiteHP = cContextInterface::getHpWhite(mpOwnerContext, nullptr);
+            if (hp > whiteHP) {
+                hp = whiteHP;
+            }
+            cContextInterface::setHp(mpOwnerContext, nullptr, hp, 0);
+        }
+    }
 }
 
 __attribute__((weak)) f32 cContextPlayerInfo::getContextWhiteHP() const {
@@ -111,9 +135,19 @@ __attribute__((weak)) f32 cContextPlayerInfo::getContextWhiteHP() const {
     return {};
 }
 
-__attribute__((weak)) void cContextPlayerInfo::setContextWhiteHP(f32 hp) {
-    DDON_STUB("cContextPlayerInfo::setContextWhiteHP")
-    /* stub */
+void cContextPlayerInfo::setContextWhiteHP(f32 hp) {
+    if (sPlayerManager::getInstance()->isCheckHpMaxOver()) {
+        if (hp > getFinalMaxHP()) {
+            hp = getFinalMaxHP();
+        }
+    }
+    if (mpOwnerContext != nullptr) {
+        f32 HP = cContextInterface::getHp(mpOwnerContext, nullptr, 0);
+        if (hp < HP) {
+            hp = HP;
+        }
+        cContextInterface::setHpWhite(mpOwnerContext, nullptr, hp);
+    }
 }
 
 __attribute__((weak)) bool cContextPlayerInfo::checkDying() const {
@@ -138,19 +172,42 @@ u32 cContextPlayerInfo::getLostPower() const {
     }
 }
 
-__attribute__((weak)) void cContextPlayerInfo::recoverHP() {
-    DDON_STUB("cContextPlayerInfo::recoverHP")
-    /* stub */
+void cContextPlayerInfo::recoverHP() {
+    mBaseInfo.setHP(getFinalMaxHP());
+    if (mpOwnerContext) {
+        cContextInterface::setHp(mpOwnerContext, nullptr, mBaseInfo.getHP(), 0);
+        cContextInterface::setHpWhite(mpOwnerContext, nullptr, mBaseInfo.getHP());
+    }
 }
 
-__attribute__((weak)) void cContextPlayerInfo::recoverBadStatus() {
-    DDON_STUB("cContextPlayerInfo::recoverBadStatus")
-    /* stub */
+void cContextPlayerInfo::recoverBadStatus() {
+    if (mpOwner != nullptr) {
+        for (u32 i = 0x1001; i < 0x1020; i++) {
+            u32 id = i;
+            mpOwner->getOcdCtrlPtr()->reqOcdCureForce(id);
+        }
+    } else {
+        cContextInstHm* pInst = mpOwnerContext;
+        if (pInst != nullptr) {
+            for (u32 i = 0x1001; i < 0x1020; i++) {
+                u32 id = i;
+                nObjCondition::stOcdActiveData actData;
+                actData.reset(true);
+                cContextInterface::setOcdActiveData(pInst, nullptr, id, actData, false);
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void cContextPlayerInfo::recoverBadStatusInLobby() {
-    DDON_STUB("cContextPlayerInfo::recoverBadStatusInLobby")
-    /* stub */
+void cContextPlayerInfo::recoverBadStatusInLobby() {
+    cContextInstHm* pInst = mpOwnerContext;
+    if (pInst != nullptr) {
+        for (u32 i = 0x1001; i != 0x1020; i++) {
+            nObjCondition::stOcdActiveData actData;
+            actData.reset(true);
+            cContextInterface::setOcdActiveData(pInst, nullptr, i, actData, false);
+        }
+    }
 }
 
 __attribute__((weak)) void cContextPlayerInfo::recoverOcdPlayStartContents() {
@@ -158,7 +215,7 @@ __attribute__((weak)) void cContextPlayerInfo::recoverOcdPlayStartContents() {
     /* stub */
 }
 
-__attribute__((weak)) void cContextPlayerInfo::recoverBadStatusInSafeArea() {
+void cContextPlayerInfo::recoverBadStatusInSafeArea() {
     cContextInstHm* pInst = mpOwnerContext;
     if (pInst == nullptr) {
         return;
@@ -176,18 +233,44 @@ __attribute__((weak)) void cContextPlayerInfo::recoverBadStatusInSafeArea() {
     }
 }
 
-__attribute__((weak)) bool cContextPlayerInfo::setAbility(nAbility::ABILITY_ID id, s32 lv, nAbility::ABILITY_SLOT slot) {
-    DDON_STUB("cContextPlayerInfo::setAbility")
-    return {};
+bool cContextPlayerInfo::setAbility(nAbility::ABILITY_ID id, s32 lv, nAbility::ABILITY_SLOT slot) {
+    if (static_cast<int>(slot) > 0) {
+        if (static_cast<unsigned int>(slot - 1) <= 9) {
+            if (mAbilityInfoList.elems[static_cast<unsigned int>(slot - 1)].isEnable()) {
+                if (static_cast<unsigned int>(id + 1) > 1) {
+                    if (static_cast<unsigned int>(id) <= 470) {
+                        mAbilityInfoList.elems[static_cast<unsigned int>(slot - 1)].mAbilityId = id;
+                        mAbilityInfoList.elems[static_cast<unsigned int>(slot - 1)].mLevel = lv;
+                        mAbilityInfoList.elems[static_cast<unsigned int>(slot - 1)].mIsUsed = true;
+                        calcStatus(mCurrentJob_pri);
+                        return true;
+                    }
+                }
+            }
+        }
+    }
+    return false;
 }
 
-__attribute__((weak)) bool cContextPlayerInfo::setAbilityNotCalcStatus(nAbility::ABILITY_ID id, s32 lv, nAbility::ABILITY_SLOT slot) {
-    DDON_STUB("cContextPlayerInfo::setAbilityNotCalcStatus")
-    return {};
+bool cContextPlayerInfo::setAbilityNotCalcStatus(nAbility::ABILITY_ID id, s32 lv, nAbility::ABILITY_SLOT slot) {
+    if (static_cast<int>(slot) > 0) {
+        if (static_cast<unsigned int>(slot - 1) <= 9) {
+            if (mAbilityInfoList.elems[static_cast<unsigned int>(slot - 1)].isEnable()) {
+                if (static_cast<unsigned int>(id + 1) > 1) {
+                    if (static_cast<unsigned int>(id) <= 470) {
+                        mAbilityInfoList.elems[static_cast<unsigned int>(slot - 1)].mAbilityId = id;
+                        mAbilityInfoList.elems[static_cast<unsigned int>(slot - 1)].mLevel = lv;
+                        mAbilityInfoList.elems[static_cast<unsigned int>(slot - 1)].mIsUsed = true;
+                        return true;
+                    }
+                }
+            }
+        }
+    }
+    return false;
 }
 
 void cContextPlayerInfo::setAbilityLevelUp(nAbility::ABILITY_ID id, s32 lv) {
-    // Approximate from the ELF
     if (mAbilityInfoList.elems[0].mAbilityId == id) {
         mAbilityInfoList.elems[0].mLevel = lv;
     }
@@ -222,7 +305,6 @@ void cContextPlayerInfo::setAbilityLevelUp(nAbility::ABILITY_ID id, s32 lv) {
 }
 
 bool cContextPlayerInfo::getAbility(nAbility::ABILITY_SLOT slot, nAbility::ABILITY_ID& id, s32& lv) const {
-    // Approximate from the ELF
     if (static_cast<int>(slot) > 0) {
         if (static_cast<unsigned int>(slot - 1) <= 9) {
             if (mAbilityInfoList.elems[static_cast<unsigned int>(slot - 1)].isEnable()) {
@@ -240,7 +322,6 @@ bool cContextPlayerInfo::getAbility(nAbility::ABILITY_SLOT slot, nAbility::ABILI
 }
 
 bool cContextPlayerInfo::removeAbility(nAbility::ABILITY_SLOT slot) {
-    // Approximate from the ELF
     if (static_cast<int>(slot) > 0) {
         if (static_cast<unsigned int>(slot - 1) <= 9) {
             if (mAbilityInfoList.elems[static_cast<unsigned int>(slot - 1)].isUsed()) {
@@ -302,14 +383,43 @@ void cContextPlayerInfo::resetAbility() {
     mAbilityInfoList.elems[9].mLevel = 1;
 }
 
-__attribute__((weak)) s32 cContextPlayerInfo::getAbilityParamNum(nAbility::ABILITY_ID id) const {
-    DDON_STUB("cContextPlayerInfo::getAbilityParamNum")
-    return {};
+s32 cContextPlayerInfo::getAbilityParamNum(nAbility::ABILITY_ID id) const {
+    if (static_cast<unsigned int>(id + 1) > 1) {
+        if (static_cast<unsigned int>(id) <= 470) {
+            const cAbilityData* pAbilityData = sGame::getInstance()->getAbilityData(id);
+            if (pAbilityData != nullptr) {
+                return static_cast<s32>(pAbilityData->getParamNum());
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    } else {
+        return 0;
+    }
 }
 
-__attribute__((weak)) s32 cContextPlayerInfo::getAbilityParamType(nAbility::ABILITY_ID id, u32 index) const {
-    DDON_STUB("cContextPlayerInfo::getAbilityParamType")
-    return {};
+s32 cContextPlayerInfo::getAbilityParamType(nAbility::ABILITY_ID id, u32 index) const {
+    if (static_cast<unsigned int>(id + 1) > 1) {
+        if (static_cast<unsigned int>(id) <= 470) {
+            const cAbilityData* t0 = sGame::getInstance()->getAbilityData(id);
+            if (t0 != nullptr) {
+                const cAbilityParam* pAbility = t0->getAbilityParam(static_cast<s32>(index));
+                if (pAbility != nullptr) {
+                    return pAbility->getParamType();
+                } else {
+                    return 0;
+                }
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    } else {
+        return 0;
+    }
 }
 
 __attribute__((weak)) const cAbilityParam* cContextPlayerInfo::checkOwnerAbility(nAbility::ABILITY_ID id, s32* level) {
@@ -374,9 +484,30 @@ __attribute__((weak)) void cContextPlayerInfo::calcBadStatus(nJobParam::cJobInfo
     /* stub */
 }
 
-__attribute__((weak)) bool cContextPlayerInfo::checkAbilityEquip(nAbility::ABILITY_ID id, s32& lv) const {
-    DDON_STUB("cContextPlayerInfo::checkAbilityEquip")
-    return {};
+bool cContextPlayerInfo::checkAbilityEquip(nAbility::ABILITY_ID id, s32& lv) const {
+    bool isExistEq = false;
+    s32 aAblityLvEq = -1;
+    cEquipData& equipData = cContextInterface::getContextEquip(mpOwnerContext);
+    MtTypedArray<nEquipAbilityInfo::cEquipAbilityData> equipAbilityList;
+    equipData.getItemAbilityData(equipAbilityList);
+    u32 equipAblityNum = equipAbilityList.length();
+    for (u32 i = 0; i < equipAblityNum; i++) {
+        nEquipAbilityInfo::cEquipAbilityData* pData = equipAbilityList[i];
+        if (pData != nullptr) {
+            s32 ablityLvEqTemp = pData->getLv();
+            u32 ablityIdEqTemp = pData->getID();
+            if (ablityIdEqTemp == id) {
+                if (!isExistEq) {
+                    isExistEq = true;
+                    aAblityLvEq = ablityLvEqTemp;
+                } else if (ablityLvEqTemp >= aAblityLvEq) {
+                    aAblityLvEq = ablityLvEqTemp;
+                }
+            }
+        }
+    }
+    lv = aAblityLvEq;
+    return isExistEq;
 }
 
 __attribute__((weak)) void cContextPlayerInfo::makeFinalAbilityList(cContextPlayerInfo::AbilityArray& dstList) {
@@ -394,9 +525,32 @@ __attribute__((weak)) void cContextPlayerInfo::setReceiveCustomSkill(u8 job, u8 
     /* stub */
 }
 
-__attribute__((weak)) void cContextPlayerInfo::removeReceiveCustomSkill(u8 slotNo, u8 job, nHuman::CUSTOM_SKILL_GROUP group) {
-    DDON_STUB("cContextPlayerInfo::removeReceiveCustomSkill")
-    /* stub */
+void cContextPlayerInfo::removeReceiveCustomSkill(u8 slotNo, u8 job, nHuman::CUSTOM_SKILL_GROUP group) {
+    if (mCurrentJob_pri != job) {
+        return;
+    }
+    if (group == nHuman::CSUTOM_SKILL_GROUP_CURRENT) {
+        group = mCurrentSkillPallet;
+    }
+    if (group == nHuman::CUSTOM_SKILL_GROUP_NONE || group >= nHuman::CUSTOM_SKILL_GROUP_NUM) {
+        return;
+    }
+    u8 slot = 0;
+    nHuman::CSGroupConvertCSMsg2Info(slotNo, group, slot);
+    switch (slot) {
+    case 1:
+        mCustomSkillPalletL[nHuman::CUSTOM_SKILL_PALLET_1][group] = nHuman::CUSTOM_SKILL_ID_NONE;
+        break;
+    case 2:
+        mCustomSkillPalletL[nHuman::CUSTOM_SKILL_PALLET_2][group] = nHuman::CUSTOM_SKILL_ID_NONE;
+        break;
+    case 3:
+        mCustomSkillPalletR[nHuman::CUSTOM_SKILL_PALLET_1][group] = nHuman::CUSTOM_SKILL_ID_NONE;
+        break;
+    case 4:
+        mCustomSkillPalletR[nHuman::CUSTOM_SKILL_PALLET_2][group] = nHuman::CUSTOM_SKILL_ID_NONE;
+        break;
+    }
 }
 
 void cContextPlayerInfo::setNowCustomSkillGroup(nHuman::CUSTOM_SKILL_GROUP group) {
@@ -408,7 +562,7 @@ void cContextPlayerInfo::setNowCustomSkillGroup(nHuman::CUSTOM_SKILL_GROUP group
         uHuman* pHm = getOwner();
         if (pHm != nullptr) {
             if (pHm->isMaster()) {
-                if ((pHm->uDDOModel::mUnitId & 8u) != 0) {
+                if (pHm->uDDOModel::mIsPlayer) {
                     static_cast<sGUIExt*>(sGUI::getInstance())->updateFKeyPaletteGuide();
                 }
             }
@@ -416,19 +570,31 @@ void cContextPlayerInfo::setNowCustomSkillGroup(nHuman::CUSTOM_SKILL_GROUP group
     }
 }
 
-__attribute__((weak)) void cContextPlayerInfo::setCustomSkillLv(const nHuman::CUSTOM_SKILL_ENUM id, nHuman::HM_SKILL_LV lv) {
-    DDON_STUB("cContextPlayerInfo::setCustomSkillLv")
-    /* stub */
+void cContextPlayerInfo::setCustomSkillLv(const nHuman::CUSTOM_SKILL_ENUM id, nHuman::HM_SKILL_LV lv) {
+    if (nHuman::isEnableCustomSkillId(id) && getCurrentJob() <= 10 && getCurrentJob() != 0) {
+        u32 jobIndex = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(getCurrentJob()));
+        u32 customIndex = nHuman::getCustomSkillIdArrayIndex(id);
+        setCustomSkillLv(lv, jobIndex, customIndex);
+    }
 }
 
-__attribute__((weak)) void cContextPlayerInfo::setCustomSkillLvJob(const nHuman::JOB_ENUM job, const nHuman::CUSTOM_SKILL_ENUM id, nHuman::HM_SKILL_LV lv) {
-    DDON_STUB("cContextPlayerInfo::setCustomSkillLvJob")
-    /* stub */
+void cContextPlayerInfo::setCustomSkillLvJob(const nHuman::JOB_ENUM job, const nHuman::CUSTOM_SKILL_ENUM id, nHuman::HM_SKILL_LV lv) {
+    if (job < nHuman::JOB_ID_END && getCurrentJob() != 0) {
+        if (nHuman::isEnableCustomSkillId(id)) {
+            u32 jobIndex = nHuman::getJobArrayIndex(job);
+            u32 customIndex = nHuman::getCustomSkillIdArrayIndex(id);
+            setCustomSkillLv(lv, jobIndex, customIndex);
+        }
+    }
 }
 
-__attribute__((weak)) void cContextPlayerInfo::resetCustomSkillLv(nHuman::JOB_ENUM job) {
-    DDON_STUB("cContextPlayerInfo::resetCustomSkillLv")
-    /* stub */
+void cContextPlayerInfo::resetCustomSkillLv(nHuman::JOB_ENUM job) {
+    if (job < nHuman::JOB_ID_END && job != nHuman::JOB_ID_ERROR) {
+        u32 jobIndex = nHuman::getJobArrayIndex(job);
+        for (u32 i = 0; i < 20; i++) {
+            setCustomSkillLv(static_cast<nHuman::HM_SKILL_LV>(0), jobIndex, i);
+        }
+    }
 }
 
 __attribute__((weak)) void cContextPlayerInfo::resetCustomSkillLv() {
@@ -436,24 +602,40 @@ __attribute__((weak)) void cContextPlayerInfo::resetCustomSkillLv() {
     /* stub */
 }
 
-__attribute__((weak)) void cContextPlayerInfo::setReceiveNormalSkillLv(CDataNormalSkillParam* pNormal) {
-    DDON_STUB("cContextPlayerInfo::setReceiveNormalSkillLv")
-    /* stub */
+void cContextPlayerInfo::setReceiveNormalSkillLv(CDataNormalSkillParam* pNormal) {
+    if (pNormal == nullptr) {
+        return;
+    }
+    if (pNormal->m_ucJob != getCurrentJob()) {
+        return;
+    }
+    setNormalSkillLv(static_cast<nHuman::GROW_NORMAL_SKILL_ENUM>(pNormal->m_unSkillNo), nHuman::HM_SKILL_LV_01);
 }
 
-__attribute__((weak)) void cContextPlayerInfo::setNormalSkillLv(const nHuman::GROW_NORMAL_SKILL_ENUM id, nHuman::HM_SKILL_LV lv) {
-    DDON_STUB("cContextPlayerInfo::setNormalSkillLv")
-    /* stub */
+void cContextPlayerInfo::setNormalSkillLv(const nHuman::GROW_NORMAL_SKILL_ENUM id, nHuman::HM_SKILL_LV lv) {
+    if (id <= 10 && getCurrentJob() <= 10) {
+        u32 jobIndex = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(getCurrentJob()));
+        u32 normalIndex = nHuman::getNormalSkillIdArrayIndex(id);
+        setNormalSkillLv(lv, jobIndex, normalIndex);
+    }
 }
 
-__attribute__((weak)) void cContextPlayerInfo::setNormalSkillLvJob(const nHuman::JOB_ENUM job, const nHuman::GROW_NORMAL_SKILL_ENUM id, nHuman::HM_SKILL_LV lv) {
-    DDON_STUB("cContextPlayerInfo::setNormalSkillLvJob")
-    /* stub */
+void cContextPlayerInfo::setNormalSkillLvJob(const nHuman::JOB_ENUM job, const nHuman::GROW_NORMAL_SKILL_ENUM id, nHuman::HM_SKILL_LV lv) {
+    if (job > nHuman::JOB_ID_10 || job == nHuman::JOB_ID_ERROR || id > nHuman::GROW_NORMAL_SKILL_ID_09) {
+        return;
+    }
+    u32 jobIndex = nHuman::getJobArrayIndex(job);
+    u32 normalIndex = nHuman::getNormalSkillIdArrayIndex(id);
+    setNormalSkillLv(lv, jobIndex, normalIndex);
 }
 
-__attribute__((weak)) void cContextPlayerInfo::resetNormalSkillLv(const nHuman::JOB_ENUM job) {
-    DDON_STUB("cContextPlayerInfo::resetNormalSkillLv")
-    /* stub */
+void cContextPlayerInfo::resetNormalSkillLv(const nHuman::JOB_ENUM job) {
+    if (job <= 10 && job != 0) {
+        u32 jobIndex = nHuman::getJobArrayIndex(job);
+        for (u32 i = 0; i < 10; i++) {
+            setNormalSkillLv(static_cast<nHuman::HM_SKILL_LV>(0), jobIndex, i);
+        }
+    }
 }
 
 __attribute__((weak)) void cContextPlayerInfo::resetNormalSkillLv() {
@@ -461,24 +643,87 @@ __attribute__((weak)) void cContextPlayerInfo::resetNormalSkillLv() {
     /* stub */
 }
 
-__attribute__((weak)) void cContextPlayerInfo::setCustomSkillPalletL(const nHuman::CUSTOM_SKILL_ENUM id, nHuman::CUSTOM_SKILL_PALLET index, nHuman::CUSTOM_SKILL_GROUP group) {
-    DDON_STUB("cContextPlayerInfo::setCustomSkillPalletL")
-    /* stub */
+void cContextPlayerInfo::setCustomSkillPalletL(const nHuman::CUSTOM_SKILL_ENUM id, nHuman::CUSTOM_SKILL_PALLET index, nHuman::CUSTOM_SKILL_GROUP group) {
+    if (id != nHuman::CUSTOM_SKILL_ID_NONE && id > nHuman::CUSTOM_SKILL_ID_NUM) {
+        return;
+    }
+    if (index == nHuman::CUSTOM_SKILL_PALLET_NONE || index >= nHuman::CUSTOM_SKILL_PALLET_NUM) {
+        return;
+    }
+    if (group == nHuman::CSUTOM_SKILL_GROUP_CURRENT) {
+        group = mCurrentSkillPallet;
+    }
+    if (group == nHuman::CUSTOM_SKILL_GROUP_NONE || group >= nHuman::CUSTOM_SKILL_GROUP_NUM) {
+        return;
+    }
+    mCustomSkillPalletL[index][group] = id;
 }
 
-__attribute__((weak)) void cContextPlayerInfo::setCustomSkillPalletR(const nHuman::CUSTOM_SKILL_ENUM id, nHuman::CUSTOM_SKILL_PALLET index, nHuman::CUSTOM_SKILL_GROUP group) {
-    DDON_STUB("cContextPlayerInfo::setCustomSkillPalletR")
-    /* stub */
+void cContextPlayerInfo::setCustomSkillPalletR(const nHuman::CUSTOM_SKILL_ENUM id, nHuman::CUSTOM_SKILL_PALLET index, nHuman::CUSTOM_SKILL_GROUP group) {
+    if (id != nHuman::CUSTOM_SKILL_ID_NONE && id > nHuman::CUSTOM_SKILL_ID_NUM) {
+        return;
+    }
+    if (index == nHuman::CUSTOM_SKILL_PALLET_NONE || index >= nHuman::CUSTOM_SKILL_PALLET_NUM) {
+        return;
+    }
+    if (group == nHuman::CSUTOM_SKILL_GROUP_CURRENT) {
+        group = mCurrentSkillPallet;
+    }
+    if (group == nHuman::CUSTOM_SKILL_GROUP_NONE || group >= nHuman::CUSTOM_SKILL_GROUP_NUM) {
+        return;
+    }
+    mCustomSkillPalletR[index][group] = id;
 }
 
-__attribute__((weak)) void cContextPlayerInfo::resetCustomSkillPallet() {
-    DDON_STUB("cContextPlayerInfo::resetCustomSkillPallet")
-    /* stub */
+void cContextPlayerInfo::resetCustomSkillPallet() {
+    for (u32 i = 0; i < 2; i++) {
+        for (s32 j = 0; j < 2; j++) {
+            mCustomSkillPalletL[i][j] = nHuman::CUSTOM_SKILL_ID_NONE;
+        }
+    }
+    for (u32 i = 0; i < 2; i++) {
+        for (s32 j = 0; j < 2; j++) {
+            mCustomSkillPalletR[i][j] = nHuman::CUSTOM_SKILL_ID_NONE;
+        }
+    }
 }
 
-__attribute__((weak)) void cContextPlayerInfo::initRefChargeEffect() {
-    DDON_STUB("cContextPlayerInfo::initRefChargeEffect")
-    /* stub */
+void cContextPlayerInfo::initRefChargeEffect() {
+    if ((sGame::mpInstance) == nullptr) {
+        return;
+    } else {
+        if (mpOwnerContext == nullptr) {
+            return;
+        } else {
+            const MtDTI& t0 = mpOwnerContext->getDTI();
+            MT_CTSTR v0_1 = cContextInstNpc::DTI.mName;
+            for (const MtDTI* v0_0 = &t0;;) {
+                if (v0_1 == v0_0->mName) {
+                    return;
+                } else {
+                    if (v0_0->mpParent != nullptr) {
+                        v0_0 = v0_0->mpParent;
+                    } else {
+                        break;
+                    }
+                }
+            }
+            const MtDTI& t1 = mpOwnerContext->getDTI();
+            MT_CTSTR v2_1 = cContextInstHmEm::DTI.mName;
+            for (const MtDTI* v2_0 = &t1;;) {
+                if (v2_1 == v2_0->mName) {
+                    return;
+                } else {
+                    if (v2_0->mpParent != nullptr) {
+                        v2_0 = v2_0->mpParent;
+                    } else {
+                        mChargeEffectUID.setUIDNum(sGame::getInstance()->getGPCourseEffectParamVec().mLength);
+                        return;
+                    }
+                }
+            }
+        }
+    }
 }
 
 void cContextPlayerInfo::setChargeEffectUID(u32 chargeUID, bool flag) {
@@ -508,7 +753,6 @@ __attribute__((weak)) f32 cContextPlayerInfo::getWeight() const {
 }
 
 nHuman::WEIGHT_TYPE cContextPlayerInfo::getWeightType(const f32 weight) {
-    // Approximate from the ELF
     u32 i = 19;
     do {
         if (static_cast<unsigned int>(static_cast<long>(sPlayerManager::getInstance()->getHumanAdjustParam(i))) >= static_cast<unsigned int>(static_cast<long>(weight))) {
@@ -543,7 +787,7 @@ u32 cContextPlayerInfo::getMgcAttackUI() const {
     return 0;
 }
 
-__attribute__((weak)) u32 cContextPlayerInfo::getDefenseTotal() const {
+u32 cContextPlayerInfo::getDefenseTotal() const {
     switch (mCurrentJob_pri) {
     case nHuman::JOB_ID_ERROR:
     case nHuman::JOB_ID_NONE:
@@ -613,7 +857,7 @@ u32 cContextPlayerInfo::getShakePowerTotal() const {
     return 0;
 }
 
-__attribute__((weak)) u32 cContextPlayerInfo::getStanPowerTotal() const {
+u32 cContextPlayerInfo::getStanPowerTotal() const {
     switch (mCurrentJob_pri) {
     case 0:
     case 0xFF:
@@ -655,27 +899,35 @@ u32 cContextPlayerInfo::getGutsTotal() const {
     return 0;
 }
 
-__attribute__((weak)) s16 cContextPlayerInfo::getFireResistTotal() const {
-    DDON_STUB("cContextPlayerInfo::getFireResistTotal")
-    return {};
+s16 cContextPlayerInfo::getFireResistTotal() const {
+    if (isSafeJobCheck(getCurrentJob())) {
+        return static_cast<s16>(static_cast<unsigned long>(mFinalJobInfoList[getCurrentJob() - 1].getFireResist()) + static_cast<unsigned long>(cContextInterface::getContextEquip(mpOwnerContext).mKindParamS16[0]));
+    }
+    return 0;
 }
 
-__attribute__((weak)) s16 cContextPlayerInfo::getIceResistTotal() const {
-    DDON_STUB("cContextPlayerInfo::getIceResistTotal")
-    return {};
+s16 cContextPlayerInfo::getIceResistTotal() const {
+    if (isSafeJobCheck(getCurrentJob())) {
+        return static_cast<s16>(static_cast<unsigned long>(mFinalJobInfoList[getCurrentJob() - 1].getIceResist()) + static_cast<unsigned long>(cContextInterface::getContextEquip(mpOwnerContext).mKindParamS16[1]));
+    }
+    return 0;
 }
 
-__attribute__((weak)) s16 cContextPlayerInfo::getThunderResistTotal() const {
-    DDON_STUB("cContextPlayerInfo::getThunderResistTotal")
-    return {};
+s16 cContextPlayerInfo::getThunderResistTotal() const {
+    if (isSafeJobCheck(getCurrentJob())) {
+        return mFinalJobInfoList[getCurrentJob() - 1].getThunderResist() + static_cast<s64>(cContextInterface::getContextEquip(mpOwnerContext).mKindParamS16[2]);
+    }
+    return 0;
 }
 
-__attribute__((weak)) s16 cContextPlayerInfo::getHolyResistTotal() const {
-    DDON_STUB("cContextPlayerInfo::getHolyResistTotal")
-    return {};
+s16 cContextPlayerInfo::getHolyResistTotal() const {
+    if (isSafeJobCheck(getCurrentJob())) {
+        return mFinalJobInfoList[getCurrentJob() - 1].getHolyResist() + static_cast<s64>(cContextInterface::getContextEquip(mpOwnerContext).mKindParamS16[3]);
+    }
+    return 0;
 }
 
-__attribute__((weak)) s16 cContextPlayerInfo::getDarkResistTotal() const {
+s16 cContextPlayerInfo::getDarkResistTotal() const {
     switch (mCurrentJob_pri) {
     case 0:
     case 0xFF:
@@ -694,7 +946,7 @@ s16 cContextPlayerInfo::getSpreadResistTotal() const {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
                 const u8 t0 = mFinalJobInfoList.elems[(static_cast<unsigned int>(mCurrentJob_pri - 1) <= 9) ? static_cast<unsigned int>(mCurrentJob_pri - 1) : 0u].mSpreadResist_pri;
-                return static_cast<s16>(static_cast<unsigned short>(static_cast<unsigned long>(t0) + static_cast<unsigned long>(cContextInterface::getContextEquip(mpOwnerContext).mKindParamS8[10])));
+                return static_cast<s16>(static_cast<unsigned short>(t0 + cContextInterface::getContextEquip(mpOwnerContext).mKindParamS8[10]));
             }
         }
     }
@@ -707,7 +959,7 @@ s16 cContextPlayerInfo::getFreezeResistTotal() const {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
                 const u8 t0 = mFinalJobInfoList.elems[(static_cast<unsigned int>(mCurrentJob_pri - 1) <= 9) ? static_cast<unsigned int>(mCurrentJob_pri - 1) : 0u].mFreezeResist_pri;
-                return static_cast<s16>(static_cast<unsigned short>(static_cast<unsigned long>(t0) + static_cast<unsigned long>(cContextInterface::getContextEquip(mpOwnerContext).mKindParamS8[11])));
+                return static_cast<s16>(static_cast<unsigned short>(t0 + cContextInterface::getContextEquip(mpOwnerContext).mKindParamS8[11]));
             }
         }
     }
@@ -720,7 +972,7 @@ s16 cContextPlayerInfo::getShockResistTotal() const {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
                 const u8 t0 = mFinalJobInfoList.elems[(static_cast<unsigned int>(mCurrentJob_pri - 1) <= 9) ? static_cast<unsigned int>(mCurrentJob_pri - 1) : 0u].mShockResist_pri;
-                return static_cast<s16>(static_cast<unsigned short>(static_cast<unsigned long>(t0) + static_cast<unsigned long>(cContextInterface::getContextEquip(mpOwnerContext).mKindParamS8[12])));
+                return static_cast<s16>(static_cast<unsigned short>(t0 + cContextInterface::getContextEquip(mpOwnerContext).mKindParamS8[12]));
             }
         }
     }
@@ -733,7 +985,7 @@ s16 cContextPlayerInfo::getAbsorbResistTotal() const {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
                 const u8 t0 = mFinalJobInfoList.elems[(static_cast<unsigned int>(mCurrentJob_pri - 1) <= 9) ? static_cast<unsigned int>(mCurrentJob_pri - 1) : 0u].mAbsorbResist_pri;
-                return static_cast<s16>(static_cast<unsigned short>(static_cast<unsigned long>(t0) + static_cast<unsigned long>(cContextInterface::getContextEquip(mpOwnerContext).mKindParamS8[13])));
+                return static_cast<s16>(static_cast<unsigned short>(t0 + cContextInterface::getContextEquip(mpOwnerContext).mKindParamS8[13]));
             }
         }
     }
@@ -746,7 +998,7 @@ s16 cContextPlayerInfo::getDarkElmResistTotal() const {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
                 const u8 t0 = mFinalJobInfoList.elems[(static_cast<unsigned int>(mCurrentJob_pri - 1) <= 9) ? static_cast<unsigned int>(mCurrentJob_pri - 1) : 0u].mDarkElmResist_pri;
-                return static_cast<s16>(static_cast<unsigned short>(static_cast<unsigned long>(t0) + static_cast<unsigned long>(cContextInterface::getContextEquip(mpOwnerContext).mKindParamS8[3])));
+                return static_cast<s16>(static_cast<unsigned short>(t0 + cContextInterface::getContextEquip(mpOwnerContext).mKindParamS8[3]));
             }
         }
     }
@@ -759,7 +1011,7 @@ s16 cContextPlayerInfo::getPoisonResistTotal() const {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
                 const u8 t0 = mFinalJobInfoList.elems[(static_cast<unsigned int>(mCurrentJob_pri - 1) <= 9) ? static_cast<unsigned int>(mCurrentJob_pri - 1) : 0u].mPoisonResist_pri;
-                return static_cast<s16>(static_cast<unsigned short>(static_cast<unsigned long>(t0) + static_cast<unsigned long>(cContextInterface::getContextEquip(mpOwnerContext).mKindParamS8[0])));
+                return static_cast<s16>(static_cast<unsigned short>(t0 + cContextInterface::getContextEquip(mpOwnerContext).mKindParamS8[0]));
             }
         }
     }
@@ -772,7 +1024,7 @@ s16 cContextPlayerInfo::getSlowResistTotal() const {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
                 const u8 t0 = mFinalJobInfoList.elems[(static_cast<unsigned int>(mCurrentJob_pri - 1) <= 9) ? static_cast<unsigned int>(mCurrentJob_pri - 1) : 0u].mSlowResist_pri;
-                return static_cast<s16>(static_cast<unsigned short>(static_cast<unsigned long>(t0) + static_cast<unsigned long>(cContextInterface::getContextEquip(mpOwnerContext).mKindParamS8[1])));
+                return static_cast<s16>(static_cast<unsigned short>(t0 + cContextInterface::getContextEquip(mpOwnerContext).mKindParamS8[1]));
             }
         }
     }
@@ -785,7 +1037,7 @@ s16 cContextPlayerInfo::getSleepResistTotal() const {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
                 const u8 t0 = mFinalJobInfoList.elems[(static_cast<unsigned int>(mCurrentJob_pri - 1) <= 9) ? static_cast<unsigned int>(mCurrentJob_pri - 1) : 0u].mSleepResist_pri;
-                return static_cast<s16>(static_cast<unsigned short>(static_cast<unsigned long>(t0) + static_cast<unsigned long>(cContextInterface::getContextEquip(mpOwnerContext).mKindParamS8[4])));
+                return static_cast<s16>(static_cast<unsigned short>(t0 + cContextInterface::getContextEquip(mpOwnerContext).mKindParamS8[4]));
             }
         }
     }
@@ -798,7 +1050,7 @@ s16 cContextPlayerInfo::getStunResistTotal() const {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
                 const u8 t0 = mFinalJobInfoList.elems[(static_cast<unsigned int>(mCurrentJob_pri - 1) <= 9) ? static_cast<unsigned int>(mCurrentJob_pri - 1) : 0u].mStunResist_pri;
-                return static_cast<s16>(static_cast<unsigned short>(static_cast<unsigned long>(t0) + static_cast<unsigned long>(cContextInterface::getContextEquip(mpOwnerContext).mKindParamS8[14])));
+                return static_cast<s16>(static_cast<unsigned short>(t0 + cContextInterface::getContextEquip(mpOwnerContext).mKindParamS8[14]));
             }
         }
     }
@@ -811,7 +1063,7 @@ s16 cContextPlayerInfo::getWetResistTotal() const {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
                 const u8 t0 = mFinalJobInfoList.elems[(static_cast<unsigned int>(mCurrentJob_pri - 1) <= 9) ? static_cast<unsigned int>(mCurrentJob_pri - 1) : 0u].mWetResist_pri;
-                return static_cast<s16>(static_cast<unsigned short>(static_cast<unsigned long>(t0) + static_cast<unsigned long>(cContextInterface::getContextEquip(mpOwnerContext).mKindParamS8[5])));
+                return static_cast<s16>(static_cast<unsigned short>(t0 + cContextInterface::getContextEquip(mpOwnerContext).mKindParamS8[5]));
             }
         }
     }
@@ -824,7 +1076,7 @@ s16 cContextPlayerInfo::getOilResistTotal() const {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
                 const u8 t0 = mFinalJobInfoList.elems[(static_cast<unsigned int>(mCurrentJob_pri - 1) <= 9) ? static_cast<unsigned int>(mCurrentJob_pri - 1) : 0u].mOilResist_pri;
-                return static_cast<s16>(static_cast<unsigned short>(static_cast<unsigned long>(t0) + static_cast<unsigned long>(cContextInterface::getContextEquip(mpOwnerContext).mKindParamS8[2])));
+                return static_cast<s16>(static_cast<unsigned short>(t0 + cContextInterface::getContextEquip(mpOwnerContext).mKindParamS8[2]));
             }
         }
     }
@@ -837,7 +1089,7 @@ s16 cContextPlayerInfo::getSealResistTotal() const {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
                 const u8 t0 = mFinalJobInfoList.elems[(static_cast<unsigned int>(mCurrentJob_pri - 1) <= 9) ? static_cast<unsigned int>(mCurrentJob_pri - 1) : 0u].mSealResist_pri;
-                return static_cast<s16>(static_cast<unsigned short>(static_cast<unsigned long>(t0) + static_cast<unsigned long>(cContextInterface::getContextEquip(mpOwnerContext).mKindParamS8[6])));
+                return static_cast<s16>(static_cast<unsigned short>(t0 + cContextInterface::getContextEquip(mpOwnerContext).mKindParamS8[6]));
             }
         }
     }
@@ -850,7 +1102,7 @@ s16 cContextPlayerInfo::getCurseResistTotal() const {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
                 const u8 t0 = mFinalJobInfoList.elems[(static_cast<unsigned int>(mCurrentJob_pri - 1) <= 9) ? static_cast<unsigned int>(mCurrentJob_pri - 1) : 0u].mCurseResist_pri;
-                return static_cast<s16>(static_cast<unsigned short>(static_cast<unsigned long>(t0) + static_cast<unsigned long>(cContextInterface::getContextEquip(mpOwnerContext).mKindParamS8[15])));
+                return static_cast<s16>(static_cast<unsigned short>(t0 + cContextInterface::getContextEquip(mpOwnerContext).mKindParamS8[15]));
             }
         }
     }
@@ -863,7 +1115,7 @@ s16 cContextPlayerInfo::getSoftResistTotal() const {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
                 const u8 t0 = mFinalJobInfoList.elems[(static_cast<unsigned int>(mCurrentJob_pri - 1) <= 9) ? static_cast<unsigned int>(mCurrentJob_pri - 1) : 0u].mSoftResist_pri;
-                return static_cast<s16>(static_cast<unsigned short>(static_cast<unsigned long>(t0) + static_cast<unsigned long>(cContextInterface::getContextEquip(mpOwnerContext).mKindParamS8[7])));
+                return static_cast<s16>(static_cast<unsigned short>(t0 + cContextInterface::getContextEquip(mpOwnerContext).mKindParamS8[7]));
             }
         }
     }
@@ -876,7 +1128,7 @@ s16 cContextPlayerInfo::getStoneResistTotal() const {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
                 const u8 t0 = mFinalJobInfoList.elems[(static_cast<unsigned int>(mCurrentJob_pri - 1) <= 9) ? static_cast<unsigned int>(mCurrentJob_pri - 1) : 0u].mStoneResist_pri;
-                return static_cast<s16>(static_cast<unsigned short>(static_cast<unsigned long>(t0) + static_cast<unsigned long>(cContextInterface::getContextEquip(mpOwnerContext).mKindParamS8[8])));
+                return static_cast<s16>(static_cast<unsigned short>(t0 + cContextInterface::getContextEquip(mpOwnerContext).mKindParamS8[8]));
             }
         }
     }
@@ -889,7 +1141,7 @@ s16 cContextPlayerInfo::getGoldResistTotal() const {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
                 const u8 t0 = mFinalJobInfoList.elems[(static_cast<unsigned int>(mCurrentJob_pri - 1) <= 9) ? static_cast<unsigned int>(mCurrentJob_pri - 1) : 0u].mGoldResist_pri;
-                return static_cast<s16>(static_cast<unsigned short>(static_cast<unsigned long>(t0) + static_cast<unsigned long>(cContextInterface::getContextEquip(mpOwnerContext).mKindParamS8[9])));
+                return static_cast<s16>(static_cast<unsigned short>(t0 + cContextInterface::getContextEquip(mpOwnerContext).mKindParamS8[9]));
             }
         }
     }
@@ -902,7 +1154,7 @@ s16 cContextPlayerInfo::getFireReduceResistTotal() const {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
                 const u8 t0 = mFinalJobInfoList.elems[(static_cast<unsigned int>(mCurrentJob_pri - 1) <= 9) ? static_cast<unsigned int>(mCurrentJob_pri - 1) : 0u].mFireReduceResist_pri;
-                return static_cast<s16>(static_cast<unsigned short>(static_cast<unsigned long>(t0) + static_cast<unsigned long>(cContextInterface::getContextEquip(mpOwnerContext).mKindParamS8[16])));
+                return static_cast<s16>(static_cast<unsigned short>(t0 + cContextInterface::getContextEquip(mpOwnerContext).mKindParamS8[16]));
             }
         }
     }
@@ -915,7 +1167,7 @@ s16 cContextPlayerInfo::getIceReduceResistTotal() const {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
                 const u8 t0 = mFinalJobInfoList.elems[(static_cast<unsigned int>(mCurrentJob_pri - 1) <= 9) ? static_cast<unsigned int>(mCurrentJob_pri - 1) : 0u].mIceReduceResist_pri;
-                return static_cast<s16>(static_cast<unsigned short>(static_cast<unsigned long>(t0) + static_cast<unsigned long>(cContextInterface::getContextEquip(mpOwnerContext).mKindParamS8[17])));
+                return static_cast<s16>(static_cast<unsigned short>(t0 + cContextInterface::getContextEquip(mpOwnerContext).mKindParamS8[17]));
             }
         }
     }
@@ -928,7 +1180,7 @@ s16 cContextPlayerInfo::getThunderReduceResistTotal() const {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
                 const u8 t0 = mFinalJobInfoList.elems[(static_cast<unsigned int>(mCurrentJob_pri - 1) <= 9) ? static_cast<unsigned int>(mCurrentJob_pri - 1) : 0u].mThunderReduceResist_pri;
-                return static_cast<s16>(static_cast<unsigned short>(static_cast<unsigned long>(t0) + static_cast<unsigned long>(cContextInterface::getContextEquip(mpOwnerContext).mKindParamS8[18])));
+                return static_cast<s16>(static_cast<unsigned short>(t0 + cContextInterface::getContextEquip(mpOwnerContext).mKindParamS8[18]));
             }
         }
     }
@@ -941,7 +1193,7 @@ s16 cContextPlayerInfo::getHolyReduceResistTotal() const {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
                 const u8 t0 = mFinalJobInfoList.elems[(static_cast<unsigned int>(mCurrentJob_pri - 1) <= 9) ? static_cast<unsigned int>(mCurrentJob_pri - 1) : 0u].mHolyReduceResist_pri;
-                return static_cast<s16>(static_cast<unsigned short>(static_cast<unsigned long>(t0) + static_cast<unsigned long>(cContextInterface::getContextEquip(mpOwnerContext).mKindParamS8[19])));
+                return static_cast<s16>(static_cast<unsigned short>(t0 + cContextInterface::getContextEquip(mpOwnerContext).mKindParamS8[19]));
             }
         }
     }
@@ -954,7 +1206,7 @@ s16 cContextPlayerInfo::getDarkReduceResistTotal() const {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
                 const u8 t0 = mFinalJobInfoList.elems[(static_cast<unsigned int>(mCurrentJob_pri - 1) <= 9) ? static_cast<unsigned int>(mCurrentJob_pri - 1) : 0u].mDarkReduceResist_pri;
-                return static_cast<s16>(static_cast<unsigned short>(static_cast<unsigned long>(t0) + static_cast<unsigned long>(cContextInterface::getContextEquip(mpOwnerContext).mKindParamS8[20])));
+                return static_cast<s16>(static_cast<unsigned short>(t0 + cContextInterface::getContextEquip(mpOwnerContext).mKindParamS8[20]));
             }
         }
     }
@@ -962,9 +1214,8 @@ s16 cContextPlayerInfo::getDarkReduceResistTotal() const {
 }
 
 s16 cContextPlayerInfo::getAtkDownResistTotal() const {
-    // Approximate from the ELF
     const u8 t0 = mFinalJobInfoList.elems[(static_cast<unsigned int>(mCurrentJob_pri - 1) <= 9) ? static_cast<unsigned int>(mCurrentJob_pri - 1) : 0u].mAtkDownResist_pri;
-    return static_cast<s16>(static_cast<unsigned short>(static_cast<unsigned long>(t0) + static_cast<unsigned long>(cContextInterface::getContextEquip(mpOwnerContext).mKindParamS8[21])));
+    return static_cast<s16>(static_cast<unsigned short>(t0 + cContextInterface::getContextEquip(mpOwnerContext).mKindParamS8[21]));
 }
 
 s16 cContextPlayerInfo::getDefDownResistTotal() const {
@@ -973,7 +1224,7 @@ s16 cContextPlayerInfo::getDefDownResistTotal() const {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
                 const u8 t0 = mFinalJobInfoList.elems[(static_cast<unsigned int>(mCurrentJob_pri - 1) <= 9) ? static_cast<unsigned int>(mCurrentJob_pri - 1) : 0u].mDefDownResist_pri;
-                return static_cast<s16>(static_cast<unsigned short>(static_cast<unsigned long>(t0) + static_cast<unsigned long>(cContextInterface::getContextEquip(mpOwnerContext).mKindParamS8[22])));
+                return static_cast<s16>(static_cast<unsigned short>(t0 + cContextInterface::getContextEquip(mpOwnerContext).mKindParamS8[22]));
             }
         }
     }
@@ -986,7 +1237,7 @@ s16 cContextPlayerInfo::getMAtkDownResistTotal() const {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
                 const u8 t0 = mFinalJobInfoList.elems[(static_cast<unsigned int>(mCurrentJob_pri - 1) <= 9) ? static_cast<unsigned int>(mCurrentJob_pri - 1) : 0u].mMAtkDownResist_pri;
-                return static_cast<s16>(static_cast<unsigned short>(static_cast<unsigned long>(t0) + static_cast<unsigned long>(cContextInterface::getContextEquip(mpOwnerContext).mKindParamS8[23])));
+                return static_cast<s16>(static_cast<unsigned short>(t0 + cContextInterface::getContextEquip(mpOwnerContext).mKindParamS8[23]));
             }
         }
     }
@@ -999,7 +1250,7 @@ s16 cContextPlayerInfo::getMDefDownResistTotal() const {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
                 const u8 t0 = mFinalJobInfoList.elems[(static_cast<unsigned int>(mCurrentJob_pri - 1) <= 9) ? static_cast<unsigned int>(mCurrentJob_pri - 1) : 0u].mMDefDownResist_pri;
-                return static_cast<s16>(static_cast<unsigned short>(static_cast<unsigned long>(t0) + static_cast<unsigned long>(cContextInterface::getContextEquip(mpOwnerContext).mKindParamS8[24])));
+                return static_cast<s16>(static_cast<unsigned short>(t0 + cContextInterface::getContextEquip(mpOwnerContext).mKindParamS8[24]));
             }
         }
     }
@@ -1012,7 +1263,7 @@ s16 cContextPlayerInfo::getErosionResistTotal() const {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
                 const u8 t0 = mFinalJobInfoList.elems[(static_cast<unsigned int>(mCurrentJob_pri - 1) <= 9) ? static_cast<unsigned int>(mCurrentJob_pri - 1) : 0u].mErosionResist_pri;
-                return static_cast<s16>(static_cast<unsigned short>(static_cast<unsigned long>(t0) + static_cast<unsigned long>(cContextInterface::getContextEquip(mpOwnerContext).mKindParamS8[25])));
+                return static_cast<s16>(static_cast<unsigned short>(t0 + cContextInterface::getContextEquip(mpOwnerContext).mKindParamS8[25]));
             }
         }
     }
@@ -1025,7 +1276,7 @@ s16 cContextPlayerInfo::getItemSealResistTotal() const {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
                 const u8 t0 = mFinalJobInfoList.elems[(static_cast<unsigned int>(mCurrentJob_pri - 1) <= 9) ? static_cast<unsigned int>(mCurrentJob_pri - 1) : 0u].mItemSealResist_pri;
-                return static_cast<s16>(static_cast<unsigned short>(static_cast<unsigned long>(t0) + static_cast<unsigned long>(cContextInterface::getContextEquip(mpOwnerContext).mKindParamS8[26])));
+                return static_cast<s16>(static_cast<unsigned short>(t0 + cContextInterface::getContextEquip(mpOwnerContext).mKindParamS8[26]));
             }
         }
     }
@@ -1056,11 +1307,7 @@ u32 cContextPlayerInfo::getShieldStaggerTotal() const {
     }
 }
 
-inline cContextPlayerInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cContextPlayerInfo::MyDTI cContextPlayerInfo::DTI("cContextPlayerInfo", &::cContext::DTI, 5784ul, 0x50040000u, 0u);
-
-__attribute__((weak)) MtObject* cContextPlayerInfo::MyDTI::newInstance() const {
+MtObject* cContextPlayerInfo::MyDTI::newInstance() const {
     return new (16u) cContextPlayerInfo;
 }
 
@@ -1068,12 +1315,8 @@ const MtDTI& cContextPlayerInfo::cAbility::getDTI() const {
     return cContextPlayerInfo::cAbility::DTI;
 }
 
-__attribute__((weak)) void cContextPlayerInfo::cAbility::createProperty(MtPropertyList& s) {
+void cContextPlayerInfo::cAbility::createProperty(MtPropertyList& s) {
 }
-
-inline cContextPlayerInfo::cAbility::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cContextPlayerInfo::cAbility::MyDTI cContextPlayerInfo::cAbility::DTI("cContextPlayerInfo::cAbility", &::MtObject::DTI, 24ul, 0u, 0u);
 
 MtObject* cContextPlayerInfo::cAbility::MyDTI::newInstance() const {
     return new (16u) cContextPlayerInfo::cAbility;
@@ -1084,7 +1327,6 @@ const MtDTI& rJobBaseParam::getDTI() const {
 }
 
 bool rJobBaseParam::loadData(MtDataReader& in, nJobParam::cJobInfo* pData) {
-    // Approximate from the ELF
     pData->mLv_pri = in.readU16();
     pData->mExp_pri = in.readU64();
     pData->mAtk_pri = in.readU32();
@@ -1141,11 +1383,19 @@ u32 rJobBaseParam::getDataVersion() const {
     return 263;
 }
 
-inline rJobBaseParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rJobBaseParam::MyDTI rJobBaseParam::DTI("rJobBaseParam", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
 MtObject* rJobBaseParam::MyDTI::newInstance() const {
     return new (16u) rJobBaseParam;
 }
+
+inline cContextPlayerInfo::cAbility::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cContextPlayerInfo::cAbility::MyDTI cContextPlayerInfo::cAbility::DTI("cContextPlayerInfo::cAbility", &::MtObject::DTI, 24ul, 0u, 0u);
+
+inline cContextPlayerInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cContextPlayerInfo::MyDTI cContextPlayerInfo::DTI("cContextPlayerInfo", &::cContext::DTI, 5784ul, 0x50040000u, 0u);
+
+inline rJobBaseParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rJobBaseParam::MyDTI rJobBaseParam::DTI("rJobBaseParam", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 

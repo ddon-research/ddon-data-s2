@@ -19,24 +19,48 @@ struct MtFloat3;
 struct MtFloat3x4;
 struct MtFloat4;
 struct MtFloat4x4;
+class MtMatrix;
 class MtOBB;
 class MtObject;
 class MtProperty;
 class MtPropertyList;
+class MtQuaternion;
 class MtSphere;
 class MtUI;
 class MtVector3;
 class MtVector4;
 class cDraw;
 class cLightVolume;
+class cLightVolumePolyhedron;
+class cLightVolumeRectangle;
+class cLightVolumeSpot;
+class cSTFInfLEnemyActionSpritDragon;
+class cSTFSpotLEnemyActionSpritDragon;
 class rTexture;
 class sScene;
 class uCoord;
+class uDNInfLightStateTransSpritDragon;
+class uLightSpaceShadow;
 class uPointShadow;
+class uPointShadowExt;
+class uProjectionShadow;
+class uReflectiveShadowMap;
+class uStableShadow;
+class uUniformShadow;
+class uWeather;
 
 // Declarations
+class uAmbientLight;
+class uBackLight;
+class uCapsuleCubeMapLight;
+class uCapsuleLight;
+class uCubeMapLight;
+class uCuboidCubeMapLight;
+class uCuboidLight;
+class uHemiSphereLight;
 class uInfiniteLight;
 class uLight;
+class uPointCubeMapLight;
 class uPointLight;
 class uSpotLight;
 
@@ -54,7 +78,14 @@ using u64 = __uint64_t;
 
 class uLight : public cUnit
 {
+    friend class cLightVolumePolyhedron;
+    friend class cLightVolumeRectangle;
+    friend class cSTFInfLEnemyActionSpritDragon;
+    friend class cSTFSpotLEnemyActionSpritDragon;
     friend class sScene;
+    friend class uDNInfLightStateTransSpritDragon;
+    friend class uReflectiveShadowMap;
+    friend class uWeather;
 public:
     enum MODE
     {
@@ -313,6 +344,7 @@ public:
 class uPointLight : public uLight
 {
     friend class uPointShadow;
+    friend class uPointShadowExt;
 public:
     class MyDTI;
 public:
@@ -369,6 +401,9 @@ public:
 
 class uSpotLight : public uLight
 {
+    friend class cLightVolumeSpot;
+    friend class cSTFSpotLEnemyActionSpritDragon;
+    friend class uProjectionShadow;
 public:
     class MyDTI;
 public:
@@ -449,8 +484,356 @@ public:
     static MyDTI DTI;
 };
 
+class uAmbientLight : public uLight
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    uAmbientLight();
+    virtual ~uAmbientLight();
+    virtual void moveAfter();  // vtable slot 10
+    virtual void createProperty(MtPropertyList& s);  // vtable slot 4
+    virtual MtUI* createUI(MtProperty& prop);  // vtable slot 2
+    virtual bool getSHFactor(cDraw* pdraw, const MtSphere& sphere, uLight::SHFACTOR* pfactor) const;  // vtable slot 24
+    f32 getLightMapAtten() const;
+    void setLightMapAtten(f32);
+    f32 getEnvMapAtten() const;
+    void setEnvMapAtten(f32);
+    rTexture* getEnvCubeTexture() const;
+    void setEnvCubeTexture(rTexture* ptex);
+    virtual void getDrawUnitState(u32& type, u32& priority) const;  // vtable slot 18
+protected:
+    f32 mLightMapAtten;  // offset: 0x3dc
+    f32 mEnvMapAtten;  // offset: 0x3e0
+    rTexture* mpEnvCubeTexture;  // offset: 0x3e8
+public:
+    static MyDTI DTI;
+};
+
+class uBackLight : public uLight
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    uBackLight();
+    virtual ~uBackLight();
+    virtual void move();  // vtable slot 9
+    virtual void createProperty(MtPropertyList& s);  // vtable slot 4
+    virtual MtUI* createUI(MtProperty& prop);  // vtable slot 2
+    virtual bool getSHFactor(cDraw* pdraw, const MtSphere& sphere, uLight::SHFACTOR* pfactor) const;  // vtable slot 24
+protected:
+    uLight::SHFACTOR mFactor;  // offset: 0x3e0
+public:
+    static MyDTI DTI;
+};
+
+class uCapsuleLight : public uLight
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    uCapsuleLight();
+    virtual ~uCapsuleLight();
+    virtual void moveAfter();  // vtable slot 10
+    virtual void createProperty(MtPropertyList& s);  // vtable slot 4
+    virtual MtUI* createUI(MtProperty& prop);  // vtable slot 2
+    virtual void applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset);  // vtable slot 15
+    virtual bool getSHFactor(cDraw* pdraw, const MtSphere& sphere, uLight::SHFACTOR* pfactor) const;  // vtable slot 24
+    const MtVector3& getPos0() const;
+    const MtVector3& getPos1() const;
+    void setPos0(const MtVector3&);
+    void setPos1(const MtVector3&);
+    f32 getStart();
+    f32 getEnd();
+    void setAttenuation(f32, f32);
+    void setParent(uCoord*, s32);
+    const MtVector3& getWorldPos0() const;
+    const MtVector3& getWorldPos1() const;
+protected:
+    MtVector3 mPos0;  // offset: 0x3e0
+    MtVector3 mPos1;  // offset: 0x3f0
+    MtVector3 mWPos0;  // offset: 0x400
+    MtVector3 mWPos1;  // offset: 0x410
+    f32 mStart;  // offset: 0x420
+    f32 mEnd;  // offset: 0x424
+    uCoord* mpParent;  // offset: 0x428
+    s32 mParentNo;  // offset: 0x430
+public:
+    static MyDTI DTI;
+};
+
+class uCubeMapLight : public uLight
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    uCubeMapLight();
+    virtual ~uCubeMapLight();
+    virtual void move();  // vtable slot 9
+    virtual void sync();  // vtable slot 11
+    virtual void createProperty(MtPropertyList& s);  // vtable slot 4
+    virtual MtUI* createUI(MtProperty& prop);  // vtable slot 2
+    virtual bool getSHFactor(cDraw* pdraw, const MtSphere& sphere, uLight::SHFACTOR* pfactor) const;  // vtable slot 24
+    void setCubeMap(rTexture* ptex);
+    rTexture* getCubeMap();
+protected:
+    uLight::SHFACTOR mFactor;  // offset: 0x3e0
+    rTexture* mpCubeMap;  // offset: 0x470
+public:
+    static MyDTI DTI;
+};
+
+class uCuboidCubeMapLight : public uCubeMapLight
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    uCuboidCubeMapLight();
+    virtual ~uCuboidCubeMapLight();
+    virtual void moveAfter();  // vtable slot 10
+    virtual void createProperty(MtPropertyList& s);  // vtable slot 4
+    virtual MtUI* createUI(MtProperty& prop);  // vtable slot 2
+    virtual void applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset);  // vtable slot 15
+    virtual bool getSHFactor(cDraw* pdraw, const MtSphere& sphere, uLight::SHFACTOR* pfactor) const;  // vtable slot 24
+    const MtVector3& getDecayStart() const;
+    void setDecayStart(const MtVector3& vec);
+protected:
+    MtVector3 calcScaling() const;
+    MtVector3 calcCenter() const;
+    void adjustCenter();
+    MtVector3 getAngle() const;
+    void setAngle(const MtVector3& ang);
+private:
+    f32 mTopFace;  // offset: 0x478
+    f32 mBottomFace;  // offset: 0x47c
+    f32 mFrontFace;  // offset: 0x480
+    f32 mBackFace;  // offset: 0x484
+    f32 mLeftFace;  // offset: 0x488
+    f32 mRightFace;  // offset: 0x48c
+    MtVector3 mCenter;  // offset: 0x490
+    MtQuaternion mQuat;  // offset: 0x4a0
+    MtMatrix mWmat;  // offset: 0x4b0
+    MtMatrix mGlobalMat;  // offset: 0x4f0
+    MtMatrix mIWmat;  // offset: 0x530
+    MtVector3 mDecayStart;  // offset: 0x570
+    MtVector3 mInvDecay;  // offset: 0x580
+public:
+    static MyDTI DTI;
+};
+
+class uCuboidLight : public uLight
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    uCuboidLight();
+    virtual ~uCuboidLight();
+    virtual void moveAfter();  // vtable slot 10
+    virtual void createProperty(MtPropertyList& s);  // vtable slot 4
+    virtual MtUI* createUI(MtProperty& prop);  // vtable slot 2
+    virtual void applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset);  // vtable slot 15
+    virtual bool calcSHFactor(const MtSphere& sphere, uLight::SHFACTOR* pfactor) const;  // vtable slot 28
+    const MtVector3& getDir() const;
+    void setDir(const MtVector3&);
+    const MtVector3& getUpDir() const;
+    void setUpDir(const MtVector3&);
+    const MtVector3& getPos() const;
+    void setPos(const MtVector3&);
+    f32 getWidth() const;
+    f32 getHeight() const;
+    f32 getIncreaseStart();
+    f32 getIncreaseEnd();
+    f32 getDecreaseStart();
+    f32 getDecreaseEnd();
+    void setProjectionWrap(f32);
+    f32 getProjectionWrap() const;
+private:
+    MtVector3 mPos;  // offset: 0x3e0
+    MtVector3 mDir;  // offset: 0x3f0
+    MtVector3 mUpDir;  // offset: 0x400
+    MtMatrix mWmat;  // offset: 0x410
+    f32 mWidth;  // offset: 0x450
+    f32 mHeight;  // offset: 0x454
+    f32 mIncreaseStart;  // offset: 0x458
+    f32 mIncreaseEnd;  // offset: 0x45c
+    f32 mDecreaseStart;  // offset: 0x460
+    f32 mDecreaseEnd;  // offset: 0x464
+    f32 mSpread;  // offset: 0x468
+    f32 mProjectionWrap;  // offset: 0x46c
+public:
+    static MyDTI DTI;
+};
+
+class uHemiSphereLight : public uLight
+{
+    friend class uWeather;
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    uHemiSphereLight();
+    virtual ~uHemiSphereLight();
+    virtual void move();  // vtable slot 9
+    virtual void createProperty(MtPropertyList& s);  // vtable slot 4
+    virtual MtUI* createUI(MtProperty& prop);  // vtable slot 2
+    virtual bool getSHFactor(cDraw* pdraw, const MtSphere& sphere, uLight::SHFACTOR* pfactor) const;  // vtable slot 24
+    MtVector3 getRevDiffuse() const;
+    void setRevDiffuse(const MtVector3& v);
+    const MtVector3& getDir() const;
+    void setDir(const MtVector3& dir);
+protected:
+    MtVector3 mRevColor;  // offset: 0x3e0
+    MtVector3 mDir;  // offset: 0x3f0
+public:
+    static MyDTI DTI;
+};
+
 class uInfiniteLight : public uLight
 {
+    friend class uLightSpaceShadow;
+    friend class uProjectionShadow;
+    friend class uReflectiveShadowMap;
+    friend class uStableShadow;
+    friend class uUniformShadow;
 public:
     class MyDTI;
 public:
@@ -488,6 +871,131 @@ protected:
 public:
     static MyDTI DTI;
 };
+
+class uPointCubeMapLight : public uCubeMapLight
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    uPointCubeMapLight();
+    virtual ~uPointCubeMapLight();
+    virtual void moveAfter();  // vtable slot 10
+    virtual void createProperty(MtPropertyList& s);  // vtable slot 4
+    virtual MtUI* createUI(MtProperty& prop);  // vtable slot 2
+    virtual void applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset);  // vtable slot 15
+    virtual bool getSHFactor(cDraw* pdraw, const MtSphere& sphere, uLight::SHFACTOR* pfactor) const;  // vtable slot 24
+    const MtVector3& getPos() const;
+    void setPos(const MtVector3&);
+    f32 getStart();
+    f32 getEnd();
+    void setAttenuation(f32, f32);
+protected:
+    MtVector3 mPos;  // offset: 0x480
+    f32 mStart;  // offset: 0x490
+    f32 mEnd;  // offset: 0x494
+public:
+    static MyDTI DTI;
+};
+
+class uCapsuleCubeMapLight : public uCubeMapLight
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    uCapsuleCubeMapLight();
+    virtual ~uCapsuleCubeMapLight();
+    virtual void moveAfter();  // vtable slot 10
+    virtual void createProperty(MtPropertyList& s);  // vtable slot 4
+    virtual MtUI* createUI(MtProperty& prop);  // vtable slot 2
+    virtual void applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset);  // vtable slot 15
+    virtual bool getSHFactor(cDraw* pdraw, const MtSphere& sphere, uLight::SHFACTOR* pfactor) const;  // vtable slot 24
+    const MtVector3& getPosA() const;
+    const MtVector3& getPosB() const;
+    void setPosA(const MtVector3&);
+    void setPosB(const MtVector3&);
+    f32 getStart();
+    f32 getEnd();
+    void setAttenuation(f32, f32);
+protected:
+    MtVector3 mPosA;  // offset: 0x480
+    MtVector3 mPosB;  // offset: 0x490
+    f32 mStart;  // offset: 0x4a0
+    f32 mEnd;  // offset: 0x4a4
+public:
+    static MyDTI DTI;
+};
+
+inline void* uAmbientLight::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline void* uBackLight::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline void* uCapsuleCubeMapLight::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline void* uCapsuleLight::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline void* uCubeMapLight::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline void* uCuboidCubeMapLight::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline void* uCuboidLight::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline void* uHemiSphereLight::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
 
 inline void* uInfiniteLight::operator new(size_t sz, void* p_addr) {
     return p_addr;
@@ -537,6 +1045,10 @@ inline void* uLight::cHardwareDispCtrlLight::operator new(size_t sz, void* p_add
     return p_addr;
 }
 
+inline void* uPointCubeMapLight::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
 inline void* uPointLight::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -550,9 +1062,138 @@ inline void* uSpotLight::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline f32 uSpotLight::getFalloff() {
+    return this->mFalloff;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
+#include "../MT/MtCollision.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline void uHemiSphereLight::setDir(const MtVector3& dir) {
+    mDir = dir;
+}
+
+inline void uHemiSphereLight::setRevDiffuse(const MtVector3& v) {
+    mRevColor = v;
+}
+
+inline void uInfiniteLight::setDir(const MtVector3& dir) {
+    mDir = dir;
+}
+
+inline const MtAABB& uLight::getBoundingBox() const {
+    return mBoundingBox;
+}
+
+inline const MtSphere& uLight::getBoundingSphere() const {
+    return mBoundingSphere;
+}
+
+inline u32 uLight::getGroup() const {
+    return mGroup;
+}
+
+inline MtFloat2 uLight::getShadowAtten() const {
+    // unproven
+    return mShadowAtten;
+}
+
+inline bool uLight::isLighted(const MtSphere& sphere) const {
+    return MtCollision::intersect(mBoundingSphere, sphere);
+}
+
+__attribute__((used)) inline void uLight::setColor(const MtVector3& v) {
+    mColor = v;
+}
+
+inline void uLight::setShadowAtten(const MtFloat2& se) {
+    // unproven
+    mShadowAtten = se;
+}
+
+inline uLight::cHardwareDispCtrlLight::cHardwareDispCtrlLight() {
+    // unproven
+}
+
+inline uLight::cHardwareDispCtrlLight::cHardwareDispCtrlLight(cUnit* pOwner) : cUnit::cHardwareDispCtrl(pOwner) {
+}
+
+inline f32 uPointLight::getEnd() {
+    // unproven
+    return mEnd;
+}
+
+inline f32 uSpotLight::getCone() {
+    return mCone;
+}
+
+inline f32 uSpotLight::getEnd() {
+    // unproven
+    return mEnd;
+}
+
+inline f32 uSpotLight::getSpread() {
+    return mSpread;
+}
+
+inline const MtVector3& uSpotLight::getWorldDir() const {
+    return mWDir;
+}
+
+inline const MtVector3& uSpotLight::getWorldPos() const {
+    // unproven
+    return mWPos;
+}
+
+inline void uSpotLight::setDir(const MtVector3& dir) {
+    mDir = dir;
+}
+
+inline void uAmbientLight::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uAmbientLight::DTI)->memFree(p_addr);
+}
+
+inline void uBackLight::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uBackLight::DTI)->memFree(p_addr);
+}
+
+inline void uCapsuleCubeMapLight::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uCapsuleCubeMapLight::DTI)->memFree(p_addr);
+}
+
+inline void* uCapsuleLight::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uCapsuleLight::DTI)->memAlloc(sz, align, ::uCapsuleLight::DTI.::MtDTI::mID);
+}
+
+inline void uCapsuleLight::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uCapsuleLight::DTI)->memFree(p_addr);
+}
+
+inline void uCubeMapLight::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uCubeMapLight::DTI)->memFree(p_addr);
+}
+
+inline void* uCuboidCubeMapLight::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uCuboidCubeMapLight::DTI)->memAlloc(sz, align, ::uCuboidCubeMapLight::DTI.::MtDTI::mID);
+}
+
+inline void uCuboidCubeMapLight::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uCuboidCubeMapLight::DTI)->memFree(p_addr);
+}
+
+inline void* uCuboidLight::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uCuboidLight::DTI)->memAlloc(sz, align, ::uCuboidLight::DTI.::MtDTI::mID);
+}
+
+inline void uCuboidLight::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uCuboidLight::DTI)->memFree(p_addr);
+}
+
+inline void uHemiSphereLight::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uHemiSphereLight::DTI)->memFree(p_addr);
+}
 
 inline void uInfiniteLight::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uInfiniteLight::DTI)->memFree(p_addr);
@@ -564,6 +1205,10 @@ inline void uLight::operator delete(void* p_addr) {
 
 inline void uLight::cHardwareDispCtrlLight::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uLight::cHardwareDispCtrlLight::DTI)->memFree(p_addr);
+}
+
+inline void uPointCubeMapLight::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uPointCubeMapLight::DTI)->memFree(p_addr);
 }
 
 inline void* uPointLight::operator new(size_t sz, u32 align) {

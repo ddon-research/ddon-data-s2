@@ -8,6 +8,7 @@
 #include "../MT/MtObject.h"
 #include "../MT/MtStream.h"
 #include "cResource.h"
+#include "../generated/shared/nSound.constants.h"
 #include "rSoundPhysicsRigidBody.h"
 #include "sResource.h"
 #ifndef DDON_STUB
@@ -41,9 +42,29 @@ rSoundPhysicsList::~rSoundPhysicsList() {
     memset(static_cast<void*>(&mIndexTable[0]), 255, 260ul);
 }
 
-__attribute__((weak)) bool rSoundPhysicsList::load(MtStream& input) {
-    DDON_STUB("rSoundPhysicsList::load")
-    return {};
+bool rSoundPhysicsList::load(MtStream& input) {
+    u32 length = input.getLength();
+    if (length == 0) {
+        return false;
+    }
+    clear();
+    MtDataReader reader(input, 4096);
+    reader.read(&mHeader, sizeof(mHeader));
+    if (mHeader.Magic != 0x4c5053) {
+        mHeader.NumMaterial = 0;
+        return false;
+    }
+    if (mHeader.Version != 0x77ddbe00) {
+        mHeader.NumMaterial = 0;
+        return false;
+    }
+    reader.read(mIndexTable, sizeof(mIndexTable));
+    MT_CHAR path[256];
+    for (u32 i = 0; i < mHeader.NumMaterial; i++) {
+        reader.readString(path, 256);
+        mSoundResource[i] = static_cast<rSoundPhysicsRigidBody*>(sResource::getInstance()->create(rSoundPhysicsRigidBody::DTI, path, 1));
+    }
+    return true;
 }
 
 bool rSoundPhysicsList::save(MtStream& output) {

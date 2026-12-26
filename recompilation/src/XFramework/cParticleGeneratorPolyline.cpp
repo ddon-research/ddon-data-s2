@@ -23,6 +23,12 @@
 #define DDON_STUB(name)
 #endif
 
+using f32 = float;
+using u32 = unsigned int;
+namespace nEffect { f32 calcKeyframeF32(nEffect::KEYFRAME_INDEX* pIndex, u32 Frame, f32 Rate); }
+using u32 = unsigned int;
+namespace nEffect { MtColor calcKeyframeColor(nEffect::KEYFRAME_INDEX* pIndex, u32 Frame, u32 Rate); }
+
 const MtDTI& cParticleGeneratorLitePolyline::getDTI() const {
     return cParticleGeneratorLitePolyline::DTI;
 }
@@ -35,9 +41,9 @@ cParticleGeneratorLitePolyline::cParticleGeneratorLitePolyline() {
 }
 
 bool cParticleGeneratorLitePolyline::constructParam(uEffect* pOwner, u32 ListNo, u32 ManagerNo) {
-    // Approximate from the ELF
     if (this->cParticleGenerator::constructParam(pOwner, ListNo, ManagerNo)) {
-        return constructParticleMapping(224u, getLineParticlePosSize((static_cast<unsigned int>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpParticleParam) + 368)) >> 8) & 255u, static_cast<unsigned char>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpParticleParam) + 368)), static_cast<u32>(((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpParticleParam) + 368)) >> 40) & 15ul)));
+        rEffectList::EFL_PARTICLE_POLYLINE* pPolylineParam = static_cast<rEffectList::EFL_PARTICLE_POLYLINE*>(mpParticleParam);
+        return constructParticleMapping(224u, getLineParticlePosSize((static_cast<unsigned int>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(pPolylineParam) + 368)) >> 8) & 255u, pPolylineParam->LineType, pPolylineParam->ClothType));
     } else {
         return false;
     }
@@ -49,7 +55,6 @@ __attribute__((weak)) void cParticleGeneratorLitePolyline::initParam() {
 }
 
 bool cParticleGeneratorLitePolyline::allocMemory() {
-    // Approximate from the ELF
     if (mpOwner->updateDrawBuffSize(((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpParticleParam) + 368)) >> 2) & 0x3FC0u)) {
         return initParticleMoveParam(0u);
     } else {
@@ -67,24 +72,125 @@ void cParticleGeneratorLitePolyline::draw(cDraw* pDraw, s32 Transparency, u8* pD
     }
 }
 
-__attribute__((weak)) bool cParticleGeneratorLitePolyline::initParticle(cParticle* pParticle, cParticleGenerator::ParticleParam& Param) {
-    DDON_STUB("cParticleGeneratorLitePolyline::initParticle")
-    return {};
+bool cParticleGeneratorLitePolyline::initParticle(cParticle* pParticle, cParticleGenerator::ParticleParam& Param) {
+    if (!cParticleGenerator::initParticle(pParticle, Param)) {
+        return false;
+    }
+    rEffectList::EFL_PARTICLE_POLYLINE* pPolylineParam = static_cast<rEffectList::EFL_PARTICLE_POLYLINE*>(mpParticleParam);
+    cPolyline* pPolyline = static_cast<cPolyline*>(pParticle);
+    pPolyline->initPolyline(pPolylineParam);
+    cParticleAnimParam animParam;
+    initParticleAnimParam(pParticle, animParam);
+    if (pPolyline->initAnim(mpResourceInfo->getAnim(), animParam)) {
+        f32 repeatCoef = pPolylineParam->PatRepeatCoef.calcRange(getParticleRandF());
+        if (mPatRotFlag) {
+            repeatCoef *= getTextureInvH() / getTextureInvW();
+        } else {
+            repeatCoef *= getTextureInvW() / getTextureInvH();
+        }
+        pPolyline->initPatRepeatCoef(repeatCoef);
+    }
+    pParticle->initMaterial(pPolylineParam->BlendState, animParam.mAnimFlag, mPrimAttribute);
+    initParticleIntensity(pParticle);
+    MtColor color = calcSrcColor();
+    pPolyline->initSrcHeadColor(color);
+    pPolyline->initHeadColor(calcLifeColor(color, Param.mLifeRate));
+    if (pPolyline->isColorPlace()) {
+        color = calcSrcPlaceColor();
+        pPolyline->initSrcPlaceColor(color);
+        pPolyline->initPlaceColor(calcLifeColor(color, Param.mLifeRate));
+    } else {
+        pPolyline->initSrcPlaceColor(color);
+        pPolyline->initPlaceColor(pPolyline->getCurHeadColor());
+    }
+    f32 scale = initParticleScale(pParticle, 0.0f);
+    scale *= mParticleScale;
+    f32 size = pPolylineParam->HeadSize.calcRange(getParticleRandF());
+    f32 sizeAdd = pPolylineParam->HeadSizeAdd.calcRange(getParticleRandF());
+    if (sizeAdd != 0.0f) {
+        pParticle->enableStatus(cParticle::PTCL_STATUS_CALC_HEAD_SIZE);
+    }
+    pPolyline->initSrcHeadSize(size, sizeAdd);
+    pPolyline->initHeadSize(scale * size);
+    pPolyline->initSrcPlaceSize(size, sizeAdd);
+    pPolyline->initPlaceSize(scale * size);
+    initParticleLineOfs(pPolyline, pPolylineParam->getParam(), Param);
+    if (getColorCorrectType() != 0) {
+        MtColor lcolor[2];
+        lcolor[0] = pPolyline->getCurHeadColor();
+        lcolor[1] = pPolyline->getCurPlaceColor();
+        u32 intensity = pParticle->getCurIntIntensity();
+        mpOwner->correctColorIntensity(this, lcolor, 2, &intensity);
+        pPolyline->initHeadColor(lcolor[0]);
+        pPolyline->initPlaceColor(lcolor[1]);
+        pParticle->initIntIntensity(intensity);
+    }
+    setVolumeBlendRate(pParticle);
+    return pParticle->isEnable();
 }
 
-__attribute__((weak)) bool cParticleGeneratorLitePolyline::moveParticleLoop() {
-    DDON_STUB("cParticleGeneratorLitePolyline::moveParticleLoop")
-    return {};
+bool cParticleGeneratorLitePolyline::moveParticleLoop() {
+    if (!cParticleGenerator::moveParticleLoop()) {
+        return false;
+    }
+    cParticle* pParticle = mpMoveTopParticle;
+    while (pParticle != nullptr) {
+        pParticle->prefetch4();
+        if (moveParticleLitePolyline(pParticle)) {
+            pParticle = pParticle->getNext();
+        } else {
+            pParticle = closeParticle(pParticle);
+        }
+        mParticleMoveNum++;
+    }
+    if (getColorCorrectType() != 0) {
+        for (cPolyline* pPolyline = static_cast<cPolyline*>(mpMoveTopParticle); pPolyline != nullptr; pPolyline = static_cast<cPolyline*>(pPolyline->getNext())) {
+            mpOwner->correctColorIntensity(this, pPolyline->getCurColorPtr(), 2, pPolyline->getCurIntIntensityPtr());
+        }
+    }
+    return true;
 }
 
-__attribute__((weak)) bool cParticleGeneratorLitePolyline::moveParticleLitePolyline(cParticle* pParticle) {
-    DDON_STUB("cParticleGeneratorLitePolyline::moveParticleLitePolyline")
-    return {};
+bool cParticleGeneratorLitePolyline::moveParticleLitePolyline(cParticle* pParticle) {
+    cPolyline* pPolyline = static_cast<cPolyline*>(pParticle);
+    u32 particleFlag = pParticle->getFlag();
+    if (pParticle->isAnimEnable()) {
+        if (!moveParticleAnim(pParticle, pPolyline->getAnim(), pPolyline->getPatNoKeyframeRate())) {
+            return false;
+        }
+        pPolyline->updatePatNoRate();
+    }
+    moveParticleIntensity(pParticle);
+    if ((particleFlag & cParticle::PTCL_FLAG_UPDATE_LIFE) != 0) {
+        f32 lifeRate = getParticleLifeCommon(pParticle)->mLifeRate;
+        pPolyline->setCurHeadColor(calcLifeColor(pPolyline->getSrcHeadColor(), lifeRate));
+        if (pPolyline->isColorPlace()) {
+            pPolyline->setCurPlaceColor(calcLifeColor(pPolyline->getSrcPlaceColor(), lifeRate));
+        } else {
+            pPolyline->setCurPlaceColor(pPolyline->getCurHeadColor());
+        }
+    } else {
+        pPolyline->updateCurHeadColor();
+        pPolyline->updateCurPlaceColor();
+    }
+    if ((pParticle->getStatus() & cParticle::PTCL_STATUS_UPDATE_SCALE) != 0) {
+        if (!moveParticleScale(pParticle, 0.0f)) {
+            return false;
+        }
+    }
+    f32 scale = pParticle->getCurScale() * mParticleScale;
+    f32 size = pPolyline->getSrcHeadSize();
+    if ((pParticle->getStatus() & cParticle::PTCL_STATUS_CALC_HEAD_SIZE) != 0) {
+        size += pPolyline->getSrcHeadSizeAdd();
+        if (size <= 0.0f) {
+            return false;
+        }
+        pPolyline->setSrcHeadSize(size);
+    }
+    pPolyline->setCurHeadSize(scale * size);
+    pPolyline->setCurPlaceSize(pPolyline->getCurHeadSize());
+    return moveParticleLineOfs(pPolyline, static_cast<rEffectList::EFL_PARTICLE_POLYLINE*>(mpParticleParam)->getParam());
 }
-
-inline cParticleGeneratorLitePolyline::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cParticleGeneratorLitePolyline::MyDTI cParticleGeneratorLitePolyline::DTI("cParticleGeneratorLitePolyline", &::cParticleGeneratorPolyline::DTI, 560ul, 0u, 0u);
 
 MtObject* cParticleGeneratorLitePolyline::MyDTI::newInstance() const {
     return new (16u) cParticleGeneratorLitePolyline;
@@ -105,11 +211,10 @@ cParticleGeneratorPolyline::~cParticleGeneratorPolyline() {
 }
 
 bool cParticleGeneratorPolyline::constructParam(uEffect* pOwner, u32 ListNo, u32 ManagerNo) {
-    // Approximate from the ELF
     if (this->cParticleGenerator::constructParam(pOwner, ListNo, ManagerNo)) {
-        rEffectList::EFL_PARTICLE_COMMON* t0 = mpParticleParam;
-        u32 size = getLineParticlePosSize((static_cast<unsigned int>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t0) + 368)) >> 8) & 255u, static_cast<unsigned char>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t0) + 368)), static_cast<u32>(((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t0) + 368)) >> 40) & 15ul));
-        if ((*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(t0) + 430)) != 0) {
+        rEffectList::EFL_PARTICLE_POLYLINE* pPolylineParam = static_cast<rEffectList::EFL_PARTICLE_POLYLINE*>(mpParticleParam);
+        u32 size = getLineParticlePosSize((static_cast<unsigned int>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(pPolylineParam) + 368)) >> 8) & 255u, pPolylineParam->LineType, pPolylineParam->ClothType);
+        if (pPolylineParam->TexScrollParamOffset != 0) {
             return constructParticleMapping(224u, size + 32u);
         } else {
             return constructParticleMapping(224u, size);
@@ -124,9 +229,37 @@ __attribute__((weak)) void cParticleGeneratorPolyline::initParam() {
     /* stub */
 }
 
-__attribute__((weak)) bool cParticleGeneratorPolyline::allocMemory() {
-    DDON_STUB("cParticleGeneratorPolyline::allocMemory")
-    return {};
+bool cParticleGeneratorPolyline::allocMemory() {
+    rEffectList::EFL_PARTICLE_POLYLINE* pPolylineParam = static_cast<rEffectList::EFL_PARTICLE_POLYLINE*>(mpParticleParam);
+    u32 lineOfsNum = pPolylineParam->LineOfsNum;
+    u32 originalBuffSize = 0;
+    u32 drawBuffSize = 0;
+    u32 vertexNum = lineOfsNum;
+    if (pPolylineParam->LineDivideNum != 0) {
+        drawBuffSize = lineOfsNum * 16;
+        vertexNum = lineOfsNum + (lineOfsNum - 1) * pPolylineParam->LineDivideNum;
+    }
+    if (pPolylineParam->GpuParticleType != 0) {
+        mpContext = sGpuParticle::getInstance()->createContextPolyline(mParticleNum * vertexNum);
+        if (mpContext == nullptr) {
+            mpOwner->mStatus |= uBaseEffect::STATUS_GPU_MALLOC_ERROR;
+            return false;
+        }
+        drawBuffSize += vertexNum * 32;
+    } else {
+        drawBuffSize += vertexNum * 64;
+    }
+    if (!mpOwner->updateDrawBuffSize(drawBuffSize)) {
+        return false;
+    }
+    if (pPolylineParam->ClothType != 4 && lineOfsNum != 0) {
+        originalBuffSize = ((cClothVertex::getParamBuffSize(pPolylineParam->ClothType, lineOfsNum) + 24) * mParticleNum + 15) & ~15u;
+    }
+    if (!initParticleMoveParam(originalBuffSize)) {
+        return false;
+    }
+    setClothVertexBuff(pPolylineParam->ClothType, lineOfsNum, originalBuffSize, mAllocBuffSize - originalBuffSize);
+    return true;
 }
 
 void cParticleGeneratorPolyline::applyWorldOffset(const MtVector3& Offset) {
@@ -134,14 +267,31 @@ void cParticleGeneratorPolyline::applyWorldOffset(const MtVector3& Offset) {
     applyParticleLineWorldOffsetLoop(Offset);
 }
 
-__attribute__((weak)) void cParticleGeneratorPolyline::updateConst() {
-    DDON_STUB("cParticleGeneratorPolyline::updateConst")
-    /* stub */
+void cParticleGeneratorPolyline::updateConst() {
+    cParticleGenerator::updateConst();
+    updateConstParticleLinePosLoop(static_cast<rEffectList::EFL_PARTICLE_POLYLINE*>(mpParticleParam) + 1);
 }
 
-__attribute__((weak)) void cParticleGeneratorPolyline::update() {
-    DDON_STUB("cParticleGeneratorPolyline::update")
-    /* stub */
+void cParticleGeneratorPolyline::update() {
+    if (mpMoveTopParticle != nullptr && (mStatus & MAN_STATUS_PARTICLE_MOVE) != 0) {
+        if (mParticleType == rEffectList::PARTICLE_TYPE_CLOTH_POLYLINE) {
+            rEffectList::EFL_PARTICLE_POLYLINE* pPolylineParam = static_cast<rEffectList::EFL_PARTICLE_POLYLINE*>(mpParticleParam);
+            switch (pPolylineParam->ClothType) {
+            case rEffectList::CLOTH_TYPE_CHAIN:
+                updateParticleLineClothChainLoop(pPolylineParam->getClothChainParam());
+                break;
+            case rEffectList::CLOTH_TYPE_CURVE:
+                updateParticleLineClothCurveLoop(pPolylineParam->getClothCurveParam());
+                break;
+            case rEffectList::CLOTH_TYPE_ZIGZAG:
+                updateParticleLineClothZigzagLoop(pPolylineParam->getClothZigzagParam());
+                break;
+            case rEffectList::CLOTH_TYPE_STRAIGHT:
+                updateParticleLineClothStraightLoop();
+                break;
+            }
+        }
+    }
 }
 
 void cParticleGeneratorPolyline::draw(cDraw* pDraw, s32 Transparency, u8* pDrawBuff) {
@@ -208,19 +358,169 @@ __attribute__((weak)) bool cParticleGeneratorPolyline::initParticle(cParticle* p
     return {};
 }
 
-__attribute__((weak)) bool cParticleGeneratorPolyline::moveParticleLoop() {
-    DDON_STUB("cParticleGeneratorPolyline::moveParticleLoop")
-    return {};
+bool cParticleGeneratorPolyline::moveParticleLoop() {
+    if (!cParticleGenerator::moveParticleLoop()) {
+        return false;
+    }
+    cParticle* pParticle = mpMoveTopParticle;
+    while (pParticle != nullptr) {
+        pParticle->prefetch4();
+        if (moveParticlePolyline(pParticle)) {
+            pParticle = pParticle->getNext();
+        } else {
+            pParticle = closeParticle(pParticle);
+        }
+        mParticleMoveNum++;
+    }
+    if (getColorCorrectType() != 0) {
+        for (cPolyline* pPolyline = static_cast<cPolyline*>(mpMoveTopParticle); pPolyline != nullptr; pPolyline = static_cast<cPolyline*>(pPolyline->getNext())) {
+            mpOwner->correctColorIntensity(this, pPolyline->getCurColorPtr(), 2, pPolyline->getCurIntIntensityPtr());
+        }
+    }
+    if (mParticleCullingOffset != 0 && mpMoveTopParticle != nullptr) {
+        moveParticleCullingLoop();
+    }
+    return true;
 }
 
-__attribute__((weak)) bool cParticleGeneratorPolyline::moveParticlePolyline(cParticle* pParticle) {
-    DDON_STUB("cParticleGeneratorPolyline::moveParticlePolyline")
-    return {};
+bool cParticleGeneratorPolyline::moveParticlePolyline(cParticle* pParticle) {
+    cPolyline* pPolyline = static_cast<cPolyline*>(pParticle);
+    u32 particleFlag = pParticle->getFlag();
+    if (pParticle->isAnimEnable()) {
+        if (!moveParticleAnim(pParticle, pPolyline->getAnim(), pPolyline->getPatNoKeyframeRate())) {
+            return false;
+        }
+        pPolyline->updatePatNoRate();
+    } else if (pPolyline->isTexScroll()) {
+        moveParticleTexScroll(pParticle, static_cast<rEffectList::EFL_PARTICLE_POLYLINE*>(mpParticleParam)->getTexScrollParam(), pPolyline->getTexScrollWorkOffset());
+    }
+    moveParticleIntensity(pParticle);
+    if ((pParticle->getStatus() & cParticle::PTCL_STATUS_KEYFRAME_COLOR) != 0) {
+        nEffect::KEYFRAME_INDEX* pIndex = static_cast<rEffectList::EFL_PARTICLE_POLYLINE*>(mpParticleParam)->getKeyframeColorParam();
+        pPolyline->setSrcHeadColor(::nEffect::calcKeyframeColor(pIndex, getKeyframeTimer(pIndex, pParticle), pPolyline->getSrcHeadColorKeyframeRate()));
+    }
+    if ((pParticle->getStatus() & cParticle::PTCL_STATUS_KEYFRAME_PLACE_COLOR) != 0) {
+        nEffect::KEYFRAME_INDEX* pIndex = static_cast<rEffectList::EFL_PARTICLE_POLYLINE*>(mpParticleParam)->getKeyframePlaceColorParam();
+        pPolyline->setSrcPlaceColor(::nEffect::calcKeyframeColor(pIndex, getKeyframeTimer(pIndex, pParticle), pPolyline->getSrcPlaceColorKeyframeRate()));
+    }
+    if ((particleFlag & cParticle::PTCL_FLAG_UPDATE_LIFE) != 0) {
+        f32 lifeRate = getParticleLifeCommon(pParticle)->mLifeRate;
+        pPolyline->setCurHeadColor(calcLifeColor(pPolyline->getSrcHeadColor(), lifeRate));
+        if (pPolyline->isColorPlace()) {
+            pPolyline->setCurPlaceColor(calcLifeColor(pPolyline->getSrcPlaceColor(), lifeRate));
+        } else {
+            pPolyline->setCurPlaceColor(pPolyline->getCurHeadColor());
+        }
+    } else {
+        pPolyline->updateCurHeadColor();
+        pPolyline->updateCurPlaceColor();
+    }
+    if ((pParticle->getStatus() & cParticle::PTCL_STATUS_UPDATE_SCALE) != 0) {
+        if (!moveParticleScale(pParticle, 0.0f)) {
+            return false;
+        }
+    }
+    f32 scale = pParticle->getCurScale() * mParticleScale;
+    f32 size = pPolyline->getSrcHeadSize();
+    if ((pParticle->getStatus() & cParticle::PTCL_STATUS_KEYFRAME_HEAD_SIZE) != 0) {
+        nEffect::KEYFRAME_INDEX* pIndex = static_cast<rEffectList::EFL_PARTICLE_POLYLINE*>(mpParticleParam)->getKeyframeHeadSizeParam();
+        size = ::nEffect::calcKeyframeF32(pIndex, getKeyframeTimer(pIndex, pParticle), pPolyline->getSrcHeadSizeAdd());
+        if (size < 0.0f) {
+            size = 0.0f;
+        }
+        pPolyline->setSrcHeadSize(size);
+    } else if ((pParticle->getStatus() & cParticle::PTCL_STATUS_CALC_HEAD_SIZE) != 0) {
+        size += pPolyline->getSrcHeadSizeAdd();
+        if (size <= 0.0f) {
+            return false;
+        }
+        pPolyline->setSrcHeadSize(size);
+    }
+    pPolyline->setCurHeadSize(scale * size);
+    if (pPolyline->isSizePlace()) {
+        size = pPolyline->getSrcPlaceSize();
+        if ((pParticle->getStatus() & cParticle::PTCL_STATUS_KEYFRAME_PLACE_SIZE) != 0) {
+            nEffect::KEYFRAME_INDEX* pIndex = static_cast<rEffectList::EFL_PARTICLE_POLYLINE*>(mpParticleParam)->getKeyframePlaceSizeParam();
+            size = ::nEffect::calcKeyframeF32(pIndex, getKeyframeTimer(pIndex, pParticle), pPolyline->getSrcPlaceSizeAdd());
+            if (size < 0.0f) {
+                size = 0.0f;
+            }
+            pPolyline->setSrcPlaceSize(size);
+        } else if ((pParticle->getStatus() & cParticle::PTCL_STATUS_CALC_PLACE_SIZE) != 0) {
+            size += pPolyline->getSrcPlaceSizeAdd();
+            if (size <= 0.0f) {
+                return false;
+            }
+            pPolyline->setSrcPlaceSize(size);
+        }
+        pPolyline->setCurPlaceSize(scale * size);
+    } else {
+        pPolyline->setCurPlaceSize(pPolyline->getCurHeadSize());
+    }
+    return moveParticleLineOfs(pPolyline, static_cast<rEffectList::EFL_PARTICLE_POLYLINE*>(mpParticleParam)->getParam());
 }
 
-__attribute__((weak)) void cParticleGeneratorPolyline::drawParticlePolylineLoop(cDraw* pDraw, s32 Transparency, u8* pDrawBuff) {
-    DDON_STUB("cParticleGeneratorPolyline::drawParticlePolylineLoop")
-    /* stub */
+void cParticleGeneratorPolyline::drawParticlePolylineLoop(cDraw* pDraw, s32 Transparency, u8* pDrawBuff) {
+    if (pDrawBuff == nullptr) {
+        return;
+    }
+    nPrim::Vertex* pVertex = reinterpret_cast<nPrim::Vertex*>(pDrawBuff);
+    cPrim* pPrim = sPrimitive::getInstance()->getCPrim(pDraw, getDrawPass(), mpOwner);
+    s32 otDepth = setPrimEnv(pDraw, pPrim);
+    u32 skipMask = getLODSkipMask(pDraw);
+    setTexture(pPrim);
+    s32 zOfs = mpParticleParam->Zofs;
+    u32 divNum = static_cast<rEffectList::EFL_PARTICLE_POLYLINE*>(mpParticleParam)->LineDivideNum;
+    cPolyline* pPolyline = static_cast<cPolyline*>(getMoveTopParticle()->skip(skipMask));
+    cParticle* pNext;
+    nPrim::Rect rect(0);
+    if (divNum != 0) {
+        if ((mParticleOptionFlag & rEffectList::PARTICLE_OPTION_FLAG_EXT_LINE_POS) != 0) {
+            while (pPolyline != nullptr) {
+                pNext = pPolyline->prefetchNext4(skipMask);
+                u32 vertexNum = setVertexPosDivExt(pPolyline, pVertex, pPolyline->getLineOfsNum(), divNum);
+                if (vertexNum != 0) {
+                    if (setPolylineVertexParamExt(pPolyline, pVertex, rect, Transparency, vertexNum)) {
+                        pPrim->drawPolyLineGT(pVertex, vertexNum, rect, pPolyline->getMaterial(), zOfs, otDepth, pPolyline->getVolumeBlendRate());
+                    }
+                }
+                pPolyline = static_cast<cPolyline*>(pNext);
+            }
+        } else {
+            while (pPolyline != nullptr) {
+                pNext = pPolyline->prefetchNext4(skipMask);
+                u32 vertexNum = setVertexPosDiv(pPolyline, pVertex, pPolyline->getLineOfsNum(), divNum);
+                if (vertexNum != 0) {
+                    if (setPolylineVertexParamExt(pPolyline, pVertex, rect, Transparency, vertexNum)) {
+                        pPrim->drawPolyLineGT(pVertex, vertexNum, rect, pPolyline->getMaterial(), zOfs, otDepth, pPolyline->getVolumeBlendRate());
+                    }
+                }
+                pPolyline = static_cast<cPolyline*>(pNext);
+            }
+        }
+    } else {
+        if ((mParticleOptionFlag & rEffectList::PARTICLE_OPTION_FLAG_EXT_LINE_POS) != 0) {
+            while (pPolyline != nullptr) {
+                pNext = pPolyline->prefetchNext4(skipMask);
+                u32 vertexNum = setVertexPosExt(pPolyline, pVertex, pPolyline->getLineOfsNum());
+                if (vertexNum != 0) {
+                    if (setPolylineVertexParamExt(pPolyline, pVertex, rect, Transparency, vertexNum)) {
+                        pPrim->drawPolyLineGT(pVertex, vertexNum, rect, pPolyline->getMaterial(), zOfs, otDepth, pPolyline->getVolumeBlendRate());
+                    }
+                }
+                pPolyline = static_cast<cPolyline*>(pNext);
+            }
+        } else {
+            while (pPolyline != nullptr) {
+                pNext = pPolyline->prefetchNext4(skipMask);
+                setVertexPos(pPolyline, pVertex, pPolyline->getLineOfsNum());
+                if (setPolylineVertexParam(pPolyline, pVertex, rect, Transparency)) {
+                    pPrim->drawPolyLineGT(pVertex, pPolyline->getLineOfsNum(), rect, pPolyline->getMaterial(), zOfs, otDepth, pPolyline->getVolumeBlendRate());
+                }
+                pPolyline = static_cast<cPolyline*>(pNext);
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void cParticleGeneratorPolyline::drawParticleRepeatPolylineLoop(cDraw* pDraw, s32 Transparency, u8* pDrawBuff) {
@@ -293,15 +593,18 @@ __attribute__((weak)) bool cParticleGeneratorPolyline::setPolylineVertexParamRep
     return {};
 }
 
-inline cParticleGeneratorPolyline::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cParticleGeneratorPolyline::MyDTI cParticleGeneratorPolyline::DTI("cParticleGeneratorPolyline", &::cParticleGenerator::DTI, 560ul, 0u, 0u);
-
 MtObject* cParticleGeneratorPolyline::MyDTI::newInstance() const {
     return new (16u) cParticleGeneratorPolyline;
 }
 
 cParticleGeneratorLitePolyline::~cParticleGeneratorLitePolyline() {
-    // Approximate from the ELF
 }
+
+inline cParticleGeneratorPolyline::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cParticleGeneratorPolyline::MyDTI cParticleGeneratorPolyline::DTI("cParticleGeneratorPolyline", &::cParticleGenerator::DTI, 560ul, 0u, 0u);
+
+inline cParticleGeneratorLitePolyline::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cParticleGeneratorLitePolyline::MyDTI cParticleGeneratorLitePolyline::DTI("cParticleGeneratorLitePolyline", &::cParticleGeneratorPolyline::DTI, 560ul, 0u, 0u);
 

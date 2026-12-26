@@ -15,6 +15,7 @@ class MtObject;
 class MtProperty;
 class MtPropertyList;
 class MtUI;
+class aGame;
 class aLobby;
 class aStage;
 class cCycleQuestManagerBase;
@@ -24,6 +25,7 @@ class cOpeningMovie;
 class cQuestTask;
 namespace nLayout { class cGameDataCache; }
 namespace nSessionManager { class cNetSessionManager; }
+class sEventManager;
 class sTalkManager;
 class uCharacterEdit;
 class uCharacterSelect;
@@ -44,6 +46,7 @@ namespace nDDOUtility { void requestOnTutorialFlg(s32 questTarget); }
 
 class sFlag : public cSystem
 {
+    friend class aGame;
     friend class aLobby;
     friend class aStage;
     friend class cCycleQuestManagerBase;
@@ -54,6 +57,7 @@ class sFlag : public cSystem
     friend void nDDOUtility::requestOnTutorialFlg(s32 questTarget);
     friend class nLayout::cGameDataCache;
     friend class nSessionManager::cNetSessionManager;
+    friend class sEventManager;
     friend class sTalkManager;
     friend class uCharacterEdit;
     friend class uCharacterSelect;
@@ -191,6 +195,55 @@ inline sFlag* sFlag::getInstance() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline bool sFlag::chkFlag_DemoCtrl(s32 FlagNo) {
+    return mDemoCtrlFlag.check(FlagNo);
+}
+
+inline bool sFlag::chkFlag_DemoLayout(s32 FlagNo) {
+    return mDemoLayoutFlag.check(FlagNo);
+}
+
+inline bool sFlag::chkFlag_GameGlobal(s32 FlagNo) {
+    return mGameGlobalFlag.check(FlagNo);
+}
+
+inline bool sFlag::chkFlag_SceCtrl(s32 FlagNo) {
+    return mSceCtrlFlag.check(FlagNo);
+}
+
+inline bool sFlag::chkFlag_Status(s32 FlagNo) {
+    // unproven
+    return mStatusFlag.check(FlagNo);
+}
+
+inline bool sFlag::chkFlag_SystemFix(s32 FlagNo) {
+    return mSystemFixFlag.check(FlagNo);
+}
+
+inline bool sFlag::chkFlag_TutoTarget(s32 FlagNo) {
+    return mTutoTargetFlag.check(FlagNo);
+}
+
+inline void sFlag::setFlagOff_DemoLayout(s32 FlagNo) {
+    setFlag(FLAG_TYPE_DEMO_LAYOUT, FlagNo, false, true, false);
+}
+
+inline void sFlag::setFlagOff_SystemFix(s32 FlagNo) {
+    setFlag(4, FlagNo, false, true, false);
+}
+
+inline void sFlag::setFlagOn_DemoLayout(s32 FlagNo) {
+    setFlag(FLAG_TYPE_DEMO_LAYOUT, FlagNo, true, true, false);
+}
+
+inline void sFlag::setFlagOn_Status(s32 FlagNo) {
+    setFlag(6, FlagNo, true, true, false);
+}
+
+inline void sFlag::setFlagOn_SystemFix(s32 FlagNo) {
+    setFlag(4, FlagNo, true, true, false);
+}
 
 inline MtAllocator* sFlag::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::sFlag::DTI);

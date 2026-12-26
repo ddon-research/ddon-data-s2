@@ -11,13 +11,8 @@
 #define DDON_STUB(name)
 #endif
 
-uPointLight::uPointLight() {
-    DDON_STUB("uPointLight::uPointLight")
-    /* stub */
-}
-
-uSpotLight::uSpotLight() {
-    DDON_STUB("uSpotLight::uSpotLight")
+uCuboidCubeMapLight::uCuboidCubeMapLight() {
+    DDON_STUB("uCuboidCubeMapLight::uCuboidCubeMapLight")
     /* stub */
 }
 

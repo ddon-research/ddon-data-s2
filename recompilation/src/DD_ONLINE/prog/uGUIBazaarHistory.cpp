@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uGUIBazaarHistory.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -15,6 +16,9 @@
 #include "cGUIUtility.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -60,7 +64,6 @@ uGUIBazaarHistory::uGUIBazaarHistory() : uGUIBase(0u, false) {
 }
 
 uGUIBazaarHistory::~uGUIBazaarHistory() {
-    // Approximate from the ELF
     if (mpGUIRes != nullptr) {
         mpGUIRes->release();
         mpGUIRes = nullptr;
@@ -99,9 +102,115 @@ void uGUIBazaarHistory::move() {
     this->uGUIBase::move();
 }
 
-__attribute__((weak)) void uGUIBazaarHistory::setup() {
-    DDON_STUB("uGUIBazaarHistory::setup")
-    /* stub */
+void uGUIBazaarHistory::setup() {
+    // Approximate from the ELF
+    this->uGUIBase::setup();
+    if (mIsEndLoadResource) {
+        setPlay(true);
+        unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFF7FFu;
+        if ((t0 & 18439u) == 18434) {
+            callbackChangeVisibleTrueToFalse();
+        }
+        mpObjMsgTitle = static_cast<cGUIObjMessage*>(getObjectFromId(getInstance(104u, false), 2u));
+        cGUIInstance* t1 = getInstance(105u, false);
+        mpObjMsgHeader00 = static_cast<cGUIObjMessage*>(getObjectFromId(t1, 3u));
+        mpObjMsgHeader01 = static_cast<cGUIObjMessage*>(getObjectFromId(t1, 7u));
+        mpObjMsgHeader02 = static_cast<cGUIObjMessage*>(getObjectFromId(t1, 10u));
+        mpObjMsgHeader03 = static_cast<cGUIObjMessage*>(getObjectFromId(t1, 15u));
+        s32 t2 = getVariableInitParamS32FromId(17u);
+        cGUIInstance* pInstOrg = getInstance(107u, false);
+        s32 i = 0;
+        cGUIInstance* v2_1;
+        cGUIObject* v3_0;
+        cGUIInstAnimation* v3_1;
+        cGUIObject* v4_0;
+        cGUIInstAnimation* v4_1;
+        cGUIObject* v5_0;
+        cGUIInstAnimation* v5_1;
+        cGUIObject* v6_0;
+        cGUIInstAnimation* v6_1;
+        cGUIObject* v7_0;
+        cGUIInstAnimation* v7_1;
+        cGUIObject* v8_0;
+        for (;;) {
+            cGUIInstance* t3 = getInstance(107u, false);
+            if (t3 == nullptr) {
+                v2_1 = nullptr;
+            } else {
+                v2_1 = ManageDuplicate(t3, t3->getParent());
+            }
+            mItemHistory[i].mpInstHistory = static_cast<cGUIInstAnimation*>(v2_1);
+            copyInstanceExecuteTree(getInstance(106u, false), static_cast<cGUIInstance*>(mItemHistory[i].mpInstHistory));
+            setInstanceVisibleTree(static_cast<cGUIInstance*>(mItemHistory[i].mpInstHistory), false);
+            mItemHistory[i].mpInstHistory->setPositionY(static_cast<cGUIInstNull*>(pInstOrg)->mPosition.y + (static_cast<float>(i) * static_cast<float>(t2)));
+            if (mItemHistory[i].mpInstHistory->mpObjRoot == nullptr) {
+                v3_0 = nullptr;
+            } else {
+                v3_0 = mItemHistory[i].mpInstHistory->mpObjRoot->getObjectFromId(3u);
+            }
+            v3_1 = mItemHistory[i].mpInstHistory;
+            mItemHistory[i].mpObjMsgPrice = static_cast<cGUIObjMessage*>(v3_0);
+            if (v3_1->mpObjRoot == nullptr) {
+                v4_0 = nullptr;
+                v4_1 = v3_1;
+            } else {
+                v4_0 = v3_1->mpObjRoot->getObjectFromId(5u);
+                v4_1 = mItemHistory[i].mpInstHistory;
+            }
+            mItemHistory[i].mpObjMsgPriceG = static_cast<cGUIObjMessage*>(v4_0);
+            if (v4_1->mpObjRoot == nullptr) {
+                v5_0 = nullptr;
+                v5_1 = v4_1;
+            } else {
+                v5_0 = v4_1->mpObjRoot->getObjectFromId(11u);
+                v5_1 = mItemHistory[i].mpInstHistory;
+            }
+            mItemHistory[i].mpObjMsgNum = static_cast<cGUIObjMessage*>(v5_0);
+            if (v5_1->mpObjRoot == nullptr) {
+                v6_0 = nullptr;
+                v6_1 = v5_1;
+            } else {
+                v6_0 = v5_1->mpObjRoot->getObjectFromId(14u);
+                v6_1 = mItemHistory[i].mpInstHistory;
+            }
+            mItemHistory[i].mpObjMsgDate = static_cast<cGUIObjMessage*>(v6_0);
+            if (v6_1->mpObjRoot == nullptr) {
+                v7_0 = nullptr;
+                v7_1 = v6_1;
+            } else {
+                v7_0 = v6_1->mpObjRoot->getObjectFromId(16u);
+                v7_1 = mItemHistory[i].mpInstHistory;
+            }
+            mItemHistory[i].mpObjMsgTotalPrice = static_cast<cGUIObjMessage*>(v7_0);
+            if (v7_1->mpObjRoot == nullptr) {
+                v8_0 = nullptr;
+            } else {
+                v8_0 = v7_1->mpObjRoot->getObjectFromId(17u);
+            }
+            mItemHistory[i].mpObjMsgTotalPriceG = static_cast<cGUIObjMessage*>(v8_0);
+            if ((i + 1) != 10) {
+                i = i + 1;
+            } else {
+                break;
+            }
+        }
+        setInstanceVisibleTree(pInstOrg, false);
+        setInstanceExecuteTree(pInstOrg, false);
+        cControl* t4 = this->uGUIBase::createControl<cControl>(2, static_cast<const u32*>(nullptr), 2);
+        if ((mpCtrl = t4) != nullptr) {
+            t4->messageEvent[7] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIBazaarHistory::evCtrlTopBtn);
+            t4->mpMessageEventData[7] = nullptr;
+            t4->mAutoDispatch = true;
+            mpCtrl->setFocus(false);
+        }
+        mBtnGuide.setup(static_cast<uGUIBase*>(this), getInstance(132u, false), 0.0f);
+        mBtnGuide.addGuide(uGUIBase::cReferenceUIBtnGuide::GUIDE_TYPE_CHANGE_INFO_RU);
+        setPriority(static_cast<sGUIExt*>(sGUI::getInstance())->issuePriority(11u), true);
+        setPlayingFlow(getFlow(6u), true);
+        play(0.0f);
+        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIBazaarHistory::updateInit);
+    }
 }
 
 void uGUIBazaarHistory::kill() {
@@ -117,11 +226,10 @@ void uGUIBazaarHistory::kill() {
     mpGMDRes = nullptr;
 }
 
-__attribute__((weak)) void uGUIBazaarHistory::updatePtr() {
+void uGUIBazaarHistory::updatePtr() {
 }
 
 void uGUIBazaarHistory::begin() {
-    // Approximate from the ELF
     replacePriority(11u);
     mFocus = true;
     mpCtrl->setFocus(true);
@@ -133,7 +241,6 @@ void uGUIBazaarHistory::begin() {
 }
 
 void uGUIBazaarHistory::hide() {
-    // Approximate from the ELF
     mFocus = false;
     mpCtrl->setFocus(false);
     (&mBtnGuide)->setFocus(false);
@@ -154,12 +261,23 @@ void uGUIBazaarHistory::moveInput() {
     mpCtrl->execute();
 }
 
-__attribute__((weak)) void uGUIBazaarHistory::moveEvent() {
+void uGUIBazaarHistory::moveEvent() {
 }
 
-__attribute__((weak)) void uGUIBazaarHistory::updateInit() {
-    DDON_STUB("uGUIBazaarHistory::updateInit")
-    /* stub */
+void uGUIBazaarHistory::updateInit() {
+    if (mIsBegin) {
+        setPlayingFlow(getFlow(6), true);
+        play(0.0f);
+        if (mMode != 0) {
+            mpCtrl->setFocus(true);
+        } else {
+            mpCtrl->setFocus(false);
+        }
+        initialize();
+        setVisible(true);
+        setDraw(true);
+        setNextFunc(&uGUIBazaarHistory::updateChange);
+    }
 }
 
 void uGUIBazaarHistory::updateMove() {
@@ -170,7 +288,7 @@ void uGUIBazaarHistory::updateMove() {
     }
 }
 
-__attribute__((weak)) void uGUIBazaarHistory::updateWait() {
+void uGUIBazaarHistory::updateWait() {
 }
 
 void uGUIBazaarHistory::updateChange() {
@@ -241,7 +359,6 @@ void uGUIBazaarHistory::initialize() {
 }
 
 u32 uGUIBazaarHistory::evCtrlTopBtn(cControl::Message* msg) {
-    // Approximate from the ELF
     mpCtrl->setFocus(false);
     mListType = static_cast<u32>(mListType == 0);
     static_cast<sSoundExt*>(sSound::getInstance())->requestSe(mpSNDRes, 12u, reinterpret_cast<uintptr>(this), 0u, static_cast<sSound::CALLBACK_FUNC>(nullptr), static_cast<void*>(nullptr));

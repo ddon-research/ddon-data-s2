@@ -210,6 +210,46 @@ inline void* cpAISensor::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline cAISensorGetParam::cAISensorGetParam() {
+    mGpCategoryFlag.clear(0xFF);
+    mpOwnerDTI = nullptr;
+    mObjectID = 0;
+    mUserTypeBit = 0;
+    mCheckOption = AISENSOR_CHECK_OPTION_DEFAULT;
+}
+
+inline void cAISensorGetParam::setCategory(u32 cat0) {
+    mGpCategoryFlag.clear(0);
+    mGpCategoryFlag.set(cat0);
+}
+
+inline cAISensorNode::cAISensorNode() {
+    mpRes = nullptr;
+    mNodeMatrix = MtMatrix::Identity;
+    mNodeGeom.mSphere.pos = MtFloat3A::Zero;
+    mNodeGeom.mSphere.r = 0.0f;
+}
+
+inline MtAllocator* cAISensorNode::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cAISensorNode::DTI);
+}
+
+inline void* cAISensorNode::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cAISensorNode::DTI.getID());
+}
+
+inline void cpAISensor::clear() {
+    mEnableGroupFlag = -1;
+    mpFuncParam = nullptr;
+    mpSensorRes.releasePtr();
+    mpNodes.erase();
+}
+
+inline void cpAISensor::setActiveGroupOnly(u32 flag) {
+    setActiveGroupAll(false);
+    setActiveGroup(true, flag);
+}
+
 inline void cAISensorNode::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cAISensorNode::DTI)->memFree(p_addr);
 }

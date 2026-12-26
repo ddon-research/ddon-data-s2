@@ -13,6 +13,7 @@
 #include "cpComponent.h"
 #include "cpSequenceCtrl.h"
 #include "nDDOUtility.h"
+#include "rConstModelParam.h"
 #include "uDDOModel.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
@@ -26,9 +27,8 @@ inline cModelConstInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 
 cModelConstInfo::MyDTI cModelConstInfo::DTI("cModelConstInfo", &::MtObject::DTI, 80ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cModelConstInfo::MyDTI::newInstance() const {
-    DDON_STUB("cModelConstInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* cModelConstInfo::MyDTI::newInstance() const {
+    return new (16u) cModelConstInfo;
 }
 
 const MtDTI& cpModelConst::getDTI() const {
@@ -39,22 +39,47 @@ void* cpModelConst::operator new(size_t sz, u32 align) {
     return cpModelConst::getAllocator()->memAlloc(sz, align, cpModelConst::DTI.getID());
 }
 
-cpModelConst::cpModelConst() {
-    DDON_STUB("cpModelConst::cpModelConst")
-    /* stub */
+cpModelConst::cpModelConst() : mpModel(nullptr) {
+    mIsVisibleSeqActive = true;
+    mpConstModelRes = nullptr;
+    mSeqNoList.elems[0] = 17;
+    mSeqNoList.elems[1] = 18;
+    mSeqPageNo = 1;
 }
 
 cpModelConst::~cpModelConst() {
 }
 
-__attribute__((weak)) void cpModelConst::setup() {
-    DDON_STUB("cpModelConst::setup")
-    /* stub */
+void cpModelConst::setup() {
+    this->cpComponent::setup();
+    if (mpModel == nullptr) {
+        return;
+    }
+    mpModel->update.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpModelConst::update, "");
 }
 
-__attribute__((weak)) void cpModelConst::kill() {
-    DDON_STUB("cpModelConst::kill")
-    /* stub */
+void cpModelConst::kill() {
+    if (mConstInfoList.elems[0].mpConstModel != nullptr) {
+        if (mConstInfoList.elems[0].mIsAutoKill) {
+            mConstInfoList.elems[0].mpConstModel->kill();
+        }
+        mConstInfoList.elems[0].mpConstModel = nullptr;
+    }
+    mConstInfoList.elems[0].mpModel = nullptr;
+    mConstInfoList.elems[0].mpCpModelConst = nullptr;
+    if (mConstInfoList.elems[1].mpConstModel != nullptr) {
+        if (mConstInfoList.elems[1].mIsAutoKill) {
+            mConstInfoList.elems[1].mpConstModel->kill();
+        }
+        mConstInfoList.elems[1].mpConstModel = nullptr;
+    }
+    mConstInfoList.elems[1].mpModel = nullptr;
+    mConstInfoList.elems[1].mpCpModelConst = nullptr;
+    if (mpConstModelRes == nullptr) {
+        return;
+    }
+    mpConstModelRes->release();
+    mpConstModelRes = nullptr;
 }
 
 void cpModelConst::update() {
@@ -81,16 +106,25 @@ void cpModelConst::updatePtr() {
     mpModel = nullptr;
 }
 
-__attribute__((weak)) void cpModelConst::updateEfcHandle() {
+void cpModelConst::updateEfcHandle() {
 }
 
-__attribute__((weak)) void cpModelConst::setConstModelRes(rConstModelParam* pRes) {
-    DDON_STUB("cpModelConst::setConstModelRes")
-    /* stub */
+void cpModelConst::setConstModelRes(rConstModelParam* pRes) {
+    if (pRes == mpConstModelRes) {
+        return;
+    }
+    if (mpConstModelRes != nullptr) {
+        mpConstModelRes->release();
+        mpConstModelRes = nullptr;
+    }
+    mpConstModelRes = pRes;
+    if (pRes == nullptr) {
+        return;
+    }
+    pRes->addRef();
 }
 
-__attribute__((weak)) void cpModelConst::updateVisibleSeqence() {
-    // Approximate from the ELF
+void cpModelConst::updateVisibleSeqence() {
     if (mIsVisibleSeqActive) {
         if (mConstInfoList.elems[0].mpConstModel != nullptr) {
             unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mConstInfoList.elems[0].mpConstModel) + 16);
@@ -140,8 +174,7 @@ inline cpModelConst::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u
 
 cpModelConst::MyDTI cpModelConst::DTI("cpModelConst", &::cpComponent::DTI, 288ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cpModelConst::MyDTI::newInstance() const {
-    DDON_STUB("cpModelConst::MyDTI::newInstance")
-    return nullptr;
+MtObject* cpModelConst::MyDTI::newInstance() const {
+    return new (16u) cpModelConst;
 }
 

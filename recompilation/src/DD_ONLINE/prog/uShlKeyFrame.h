@@ -142,14 +142,6 @@ public:
     static MyDTI DTI;
 };
 
-inline cShlParamKeyFrame<uShlKeyFrame<uShlBase>, cShlParamBase>::cShlParamKeyFrame() : type(static_cast<TYPE>(0)), curve(static_cast<CURVE>(0)), valueScale(1.0f), effectTimer(0.0f) {
-    keyFrame.value[0].value = 1.0f;
-}
-
-inline cShlParamKeyFrame<uShlKeyFrame<uShlSpeed>, cShlParamSpeed>::cShlParamKeyFrame() : type(static_cast<TYPE>(0)), curve(static_cast<CURVE>(0)), valueScale(1.0f), effectTimer(0.0f) {
-    keyFrame.value[0].value = 1.0f;
-}
-
 template <>
 class uShlKeyFrame<uShlBase> : public uShlBase
 {
@@ -224,8 +216,84 @@ public:
     static MyDTI DTI;
 };
 
+inline cShlParamKeyFrame<uShlKeyFrame<uShlBase>, cShlParamBase>::cShlParamKeyFrame() {
+    this->type = static_cast<cShlParamKeyFrame<uShlKeyFrame<uShlBase>, cShlParamBase>::TYPE>(0);
+    this->curve = static_cast<cShlParamKeyFrame<uShlKeyFrame<uShlBase>, cShlParamBase>::CURVE>(0);
+    this->valueScale = 1.0f;
+    this->effectTimer = 0.0f;
+    this->keyFrame.value[0].value = 1.0f;
+}
+
+inline cShlParamKeyFrame<uShlKeyFrame<uShlSpeed>, cShlParamSpeed>::cShlParamKeyFrame() {
+    this->type = static_cast<cShlParamKeyFrame<uShlKeyFrame<uShlSpeed>, cShlParamSpeed>::TYPE>(0);
+    this->curve = static_cast<cShlParamKeyFrame<uShlKeyFrame<uShlSpeed>, cShlParamSpeed>::CURVE>(0);
+    this->valueScale = 1.0f;
+    this->effectTimer = 0.0f;
+    this->keyFrame.value[0].value = 1.0f;
+}
+
+inline uShlKeyFrame<uShlBase>::uShlKeyFrame() {
+    this->mTimeMax = 0.0f;
+    this->mCurve.x[0] = 0.0f;
+    this->mCurve.y[0] = 1.0f;
+    this->mCurve.y[1] = 1.0f;
+    this->mCurve.y[2] = 1.0f;
+    this->mCurve.y[3] = 1.0f;
+    this->mCurve.x[1] = 1.0f;
+    this->mCurve.x[2] = 1.0f;
+    this->mCurve.x[3] = 1.0f;
+    this->mCurve.x[4] = 1.0f;
+    this->mCurve.x[5] = 1.0f;
+    this->mCurve.x[6] = 1.0f;
+    this->mCurve.x[7] = 1.0f;
+    this->mCurve.y[4] = 1.0f;
+    this->mCurve.y[5] = 1.0f;
+    this->mCurve.y[6] = 1.0f;
+    this->mCurve.y[7] = 1.0f;
+}
+
 inline uShlKeyFrame<uShlBase>::~uShlKeyFrame() {
 }
 
+inline uShlKeyFrame<uShlSpeed>::uShlKeyFrame() {
+    this->mTimeMax = 0.0f;
+    this->mCurve.x[0] = 0.0f;
+    this->mCurve.y[0] = 1.0f;
+    this->mCurve.y[1] = 1.0f;
+    this->mCurve.y[2] = 1.0f;
+    this->mCurve.y[3] = 1.0f;
+    this->mCurve.x[1] = 1.0f;
+    this->mCurve.x[2] = 1.0f;
+    this->mCurve.x[3] = 1.0f;
+    this->mCurve.x[4] = 1.0f;
+    this->mCurve.x[5] = 1.0f;
+    this->mCurve.x[6] = 1.0f;
+    this->mCurve.x[7] = 1.0f;
+    this->mCurve.y[4] = 1.0f;
+    this->mCurve.y[5] = 1.0f;
+    this->mCurve.y[6] = 1.0f;
+    this->mCurve.y[7] = 1.0f;
+}
+
 inline uShlKeyFrame<uShlSpeed>::~uShlKeyFrame() {
+}
+
+// Included after the classes: the generic bodies below need these complete.
+#include "../../MT/MtAllocator.h"
+#include "../../MT/MtMemoryAllocator.h"
+
+inline void* cShlParamKeyFrame<uShlKeyFrame<uShlBase>, cShlParamBase>::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cShlParamKeyFrame<uShlKeyFrame<uShlBase>, cShlParamBase>::DTI)->memAlloc(sz, align, ::cShlParamKeyFrame<uShlKeyFrame<uShlBase>, cShlParamBase>::DTI.::MtDTI::getID());
+}
+
+inline void* cShlParamKeyFrame<uShlKeyFrame<uShlSpeed>, cShlParamSpeed>::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cShlParamKeyFrame<uShlKeyFrame<uShlSpeed>, cShlParamSpeed>::DTI)->memAlloc(sz, align, ::cShlParamKeyFrame<uShlKeyFrame<uShlSpeed>, cShlParamSpeed>::DTI.::MtDTI::getID());
+}
+
+inline void* uShlKeyFrame<uShlBase>::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uShlKeyFrame<uShlBase>::DTI)->memAlloc(sz, align, ::uShlKeyFrame<uShlBase>::DTI.::MtDTI::getID());
+}
+
+inline void* uShlKeyFrame<uShlSpeed>::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uShlKeyFrame<uShlSpeed>::DTI)->memAlloc(sz, align, ::uShlKeyFrame<uShlSpeed>::DTI.::MtDTI::getID());
 }

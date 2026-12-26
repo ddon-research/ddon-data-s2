@@ -26,7 +26,6 @@ const MtDTI& rGUIMapSetting::getDTI() const {
 }
 
 rGUIMapSetting::~rGUIMapSetting() {
-    // Approximate from the ELF
     if (mArray.mLength != 0) {
         u32 v0_0 = mArray.mLength;
         unsigned int i0_3 = 0;
@@ -81,7 +80,7 @@ MtUI* rGUIMapSetting::createUI(MtProperty& prop) {
     return this->cResource::createUI(prop);
 }
 
-__attribute__((weak)) bool rGUIMapSetting::load(MtStream& in) {
+bool rGUIMapSetting::load(MtStream& in) {
     MtDataReader r(in, MtDataReader::DEFAULT_BUFFERSIZE);
     u32 magic;
     nDDOIO::readData(r, magic);
@@ -107,7 +106,7 @@ __attribute__((weak)) bool rGUIMapSetting::load(MtStream& in) {
     return true;
 }
 
-__attribute__((weak)) bool rGUIMapSetting::save(MtStream& out) {
+bool rGUIMapSetting::save(MtStream& out) {
     MtDataWriter w(out, MtDataWriter::DEFAULT_BUFFERSIZE, MtDataWriter::DEFAULT_LABELSIZE);
     u32 version = 6u; // constant 6 from 0x67cda5
     nDDOIO::writeData(w, DATA_MAGIC);
@@ -130,7 +129,6 @@ __attribute__((weak)) bool rGUIMapSetting::save(MtStream& out) {
 }
 
 void rGUIMapSetting::clear() {
-    // Approximate from the ELF
     if (mArray.mLength != 0) {
         u32 v0_0 = mArray.mLength;
         unsigned int i0_3 = 0;
@@ -158,16 +156,27 @@ void rGUIMapSetting::clear() {
     mArray.mLength = 0;
 }
 
-__attribute__((weak)) u32 rGUIMapSetting::getHouseTopNum() {
-    DDON_STUB("rGUIMapSetting::getHouseTopNum")
-    return {};
+u32 rGUIMapSetting::getHouseTopNum() {
+    if (mArray.length() == 0) {
+        return 0;
+    }
+    u32 num = 0;
+    for (u32 i = 0; i < mArray.length(); i++) {
+        cData* pData = mArray[i];
+        if (pData != nullptr) {
+            if (num < pData->mFloorId) {
+                num = pData->mFloorId;
+            }
+        }
+    }
+    return num + 1;
 }
 
 inline rGUIMapSetting::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 rGUIMapSetting::MyDTI rGUIMapSetting::DTI("rGUIMapSetting", &::cResource::DTI, 200ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* rGUIMapSetting::MyDTI::newInstance() const {
+MtObject* rGUIMapSetting::MyDTI::newInstance() const {
     return new (16u) rGUIMapSetting; // alignment 16u from disassembly at 0x0067bf82
 }
 
@@ -195,7 +204,7 @@ MtUI* rGUIMapSetting::cData::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-__attribute__((weak)) void rGUIMapSetting::cData::setShapeType(s32 n) {
+void rGUIMapSetting::cData::setShapeType(s32 n) {
     if (mpShape != nullptr) {
         ZShape* pzs = nullptr;
         if (n == 1) {
@@ -229,7 +238,6 @@ bool rGUIMapSetting::cData::load(MtDataReader& r) {
 }
 
 bool rGUIMapSetting::cData::save(MtDataWriter& w) {
-    // Approximate from the ELF
     AreaHitShape* t0 = mpShape;
     w.writeU32(static_cast<u32>(t0 != nullptr));
     if (t0 != nullptr) {

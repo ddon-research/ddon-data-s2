@@ -17,8 +17,68 @@ class MtCriticalSection;
 class MtDTI;
 class MtString;
 class cWebsocketClient;
+namespace nCaplink { class ChatGroupCreateReqCtx; }
+namespace nCaplink { class ChatGroupListGetReqCtx; }
+namespace nCaplink { class ChatGroupMemberAddReqCtx; }
+namespace nCaplink { class ChatGroupMemberLeaveReqCtx; }
+namespace nCaplink { class ChatGroupMemberListGetReqCtx; }
+namespace nCaplink { class ChatGroupMemberRejectReqCtx; }
+namespace nCaplink { class ChatGroupModifyReqCtx; }
+namespace nCaplink { class ChatGroupRemoveReqCtx; }
+namespace nCaplink { class ChatGroupResignReqCtx; }
+namespace nCaplink { class ChatListGetReqCtx; }
+namespace nCaplink { class ChatReadReqCtx; }
+namespace nCaplink { class ChatSendReqCtx; }
+namespace nCaplink { class ContentAchievementGetReqCtx; }
+namespace nCaplink { class ContentAchievementListGetReqCtx; }
+namespace nCaplink { class ContentAchievementRelationGetReqCtx; }
+namespace nCaplink { class ContentInviteAvailableListGetReqCtx; }
+namespace nCaplink { class ContentInviteListGetReqCtx; }
+namespace nCaplink { class ContentInviteRemoveReqCtx; }
+namespace nCaplink { class ContentInviteReqCtx; }
+namespace nCaplink { class ContentInviteTotalGetReqCtx; }
+namespace nCaplink { class ContentListGetReqCtx; }
+namespace nCaplink { class ContentTotalGetReqCtx; }
 namespace nCaplink { class ContextListener; }
+namespace nCaplink { class FriendAttributeReqCtx; }
+namespace nCaplink { class FriendEntryCancelReqCtx; }
+namespace nCaplink { class FriendEntryRecvListGetReqCtx; }
+namespace nCaplink { class FriendEntryReplyReqCtx; }
+namespace nCaplink { class FriendEntrySendListGetReqCtx; }
+namespace nCaplink { class FriendEntrySendReqCtx; }
+namespace nCaplink { class FriendListGetReqCtx; }
+namespace nCaplink { class FriendModifyReqCtx; }
+namespace nCaplink { class FriendReleaseReqCtx; }
+namespace nCaplink { class FriendTagContentListGetReqCtx; }
+namespace nCaplink { class FriendTagContentTotalGetReqCtx; }
+namespace nCaplink { class FriendTagFreeReqCtx; }
+namespace nCaplink { class FriendTagFreeTotalGetReqCtx; }
 namespace nCaplink { class HttpRequestContext; }
+namespace nCaplink { class LoginCogKeyReqCtx; }
+namespace nCaplink { class LoginReqCtx; }
+namespace nCaplink { class NotifyAppListGetReqCtx; }
+namespace nCaplink { class NotifyAppReadReqCtx; }
+namespace nCaplink { class NotifyDeviceSettingModifyReqCtx; }
+namespace nCaplink { class NotifyDeviceSettingReqCtx; }
+namespace nCaplink { class NotifyTimeGetReqCtx; }
+namespace nCaplink { class NotifyTimeModifyReqCtx; }
+namespace nCaplink { class ReauthReqCtx; }
+namespace nCaplink { class ReportReqCtx; }
+namespace nCaplink { class ResourcePresetListGetReqCtx; }
+namespace nCaplink { class ResourcePresetTotalGetReqCtx; }
+namespace nCaplink { class TagListGetReqCtx; }
+namespace nCaplink { class TagModifyReqCtx; }
+namespace nCaplink { class TagTotalGetReqCtx; }
+namespace nCaplink { class TagVisibleListGetReqCtx; }
+namespace nCaplink { class TagVisibleModifyReqCtx; }
+namespace nCaplink { class UserIgnoreListGetReqCtx; }
+namespace nCaplink { class UserIgnoreRemoveReqCtx; }
+namespace nCaplink { class UserIgnoreTotalGetReqCtx; }
+namespace nCaplink { class UserProfileContentListGetReqCtx; }
+namespace nCaplink { class UserProfileContentModifyReqCtx; }
+namespace nCaplink { class UserProfileGetReqCtx; }
+namespace nCaplink { class UserSearchReqCtx; }
+namespace nCaplink { class WebsocketServerListGetReqCtx; }
 class sCaplinkManager;
 
 // Declarations
@@ -84,6 +144,67 @@ namespace nCaplink {
 namespace nCaplink {
     class Object : public ::MtObject
     {
+        friend class nCaplink::ChatGroupCreateReqCtx;
+        friend class nCaplink::ChatGroupListGetReqCtx;
+        friend class nCaplink::ChatGroupMemberAddReqCtx;
+        friend class nCaplink::ChatGroupMemberLeaveReqCtx;
+        friend class nCaplink::ChatGroupMemberListGetReqCtx;
+        friend class nCaplink::ChatGroupMemberRejectReqCtx;
+        friend class nCaplink::ChatGroupModifyReqCtx;
+        friend class nCaplink::ChatGroupRemoveReqCtx;
+        friend class nCaplink::ChatGroupResignReqCtx;
+        friend class nCaplink::ChatListGetReqCtx;
+        friend class nCaplink::ChatReadReqCtx;
+        friend class nCaplink::ChatSendReqCtx;
+        friend class nCaplink::ContentAchievementGetReqCtx;
+        friend class nCaplink::ContentAchievementListGetReqCtx;
+        friend class nCaplink::ContentAchievementRelationGetReqCtx;
+        friend class nCaplink::ContentInviteAvailableListGetReqCtx;
+        friend class nCaplink::ContentInviteListGetReqCtx;
+        friend class nCaplink::ContentInviteRemoveReqCtx;
+        friend class nCaplink::ContentInviteReqCtx;
+        friend class nCaplink::ContentInviteTotalGetReqCtx;
+        friend class nCaplink::ContentListGetReqCtx;
+        friend class nCaplink::ContentTotalGetReqCtx;
+        friend class nCaplink::FriendAttributeReqCtx;
+        friend class nCaplink::FriendEntryCancelReqCtx;
+        friend class nCaplink::FriendEntryRecvListGetReqCtx;
+        friend class nCaplink::FriendEntryReplyReqCtx;
+        friend class nCaplink::FriendEntrySendListGetReqCtx;
+        friend class nCaplink::FriendEntrySendReqCtx;
+        friend class nCaplink::FriendListGetReqCtx;
+        friend class nCaplink::FriendModifyReqCtx;
+        friend class nCaplink::FriendReleaseReqCtx;
+        friend class nCaplink::FriendTagContentListGetReqCtx;
+        friend class nCaplink::FriendTagContentTotalGetReqCtx;
+        friend class nCaplink::FriendTagFreeReqCtx;
+        friend class nCaplink::FriendTagFreeTotalGetReqCtx;
+        friend class nCaplink::HttpRequestContext;
+        friend class nCaplink::LoginCogKeyReqCtx;
+        friend class nCaplink::LoginReqCtx;
+        friend class nCaplink::NotifyAppListGetReqCtx;
+        friend class nCaplink::NotifyAppReadReqCtx;
+        friend class nCaplink::NotifyDeviceSettingModifyReqCtx;
+        friend class nCaplink::NotifyDeviceSettingReqCtx;
+        friend class nCaplink::NotifyTimeGetReqCtx;
+        friend class nCaplink::NotifyTimeModifyReqCtx;
+        friend class nCaplink::ReauthReqCtx;
+        friend class nCaplink::ReportReqCtx;
+        friend class nCaplink::ResourcePresetListGetReqCtx;
+        friend class nCaplink::ResourcePresetTotalGetReqCtx;
+        friend class nCaplink::TagListGetReqCtx;
+        friend class nCaplink::TagModifyReqCtx;
+        friend class nCaplink::TagTotalGetReqCtx;
+        friend class nCaplink::TagVisibleListGetReqCtx;
+        friend class nCaplink::TagVisibleModifyReqCtx;
+        friend class nCaplink::UserIgnoreListGetReqCtx;
+        friend class nCaplink::UserIgnoreRemoveReqCtx;
+        friend class nCaplink::UserIgnoreTotalGetReqCtx;
+        friend class nCaplink::UserProfileContentListGetReqCtx;
+        friend class nCaplink::UserProfileContentModifyReqCtx;
+        friend class nCaplink::UserProfileGetReqCtx;
+        friend class nCaplink::UserSearchReqCtx;
+        friend class nCaplink::WebsocketServerListGetReqCtx;
         friend class ::sCaplinkManager;
     public:
         class MyDTI;
@@ -98,6 +219,7 @@ namespace nCaplink {
     public:
         class cWebsocketClientListener : public cWebsocketClient::cListener
         {
+            friend class nCaplink::Object;
         public:
             class JsonParser;
         public:
@@ -343,6 +465,20 @@ inline bool nCaplink::Object::getRetry() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline void nCaplink::Object::setPlatformId(s32 platform_id) {
+    mCs.lock();
+    sPlatformId = platform_id;
+    mCs.unlock();
+}
+
+inline nCaplink::Object::cWebsocketClientListener::cWebsocketClientListener() {
+    // unproven
+}
+
+inline void nCaplink::Object::cWebsocketClientListener::setReqName(MT_CTSTR req_name) {
+    mReqName = req_name;
+}
 
 inline void nCaplink::Object::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCaplink::Object::DTI)->memFree(p_addr);

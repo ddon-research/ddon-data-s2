@@ -25,7 +25,6 @@ const MtDTI& cOmLoadList::getDTI() const {
 }
 
 cOmLoadList::~cOmLoadList() {
-    // Approximate from the ELF
     if (mOmList.mLength != 0) {
         u32 v0_0 = mOmList.mLength;
         unsigned int i0_3 = 0;
@@ -87,13 +86,21 @@ const MtDTI& rOmLoadList::getDTI() const {
     return rOmLoadList::DTI;
 }
 
-rOmLoadList::~rOmLoadList() {
-    // Approximate from the ELF
-}
-
-__attribute__((weak)) bool rOmLoadList::loadData(MtDataReader& in, cOmLoadList* pData) {
-    DDON_STUB("rOmLoadList::loadData")
-    return {};
+bool rOmLoadList::loadData(MtDataReader& in, cOmLoadList* pData) {
+    if (pData == nullptr) {
+        return false;
+    }
+    pData->mStageNo = in.readS32();
+    pData->mStartPos = in.readS32();
+    const u32 nArray = in.readU32();
+    for (u32 i = 0; i < nArray; ++i) {
+        cOmLoadList::cOmList* p = new (16u) cOmLoadList::cOmList;
+        if (p != nullptr) {
+            p->load(in);
+            pData->addOmList(p);
+        }
+    }
+    return true;
 }
 
 MT_CTSTR rOmLoadList::getExt() const {
@@ -105,7 +112,6 @@ u32 rOmLoadList::getDataVersion() const {
 }
 
 cOmLoadList* rOmLoadList::searchData(s32 stageNo, s32 startPos) {
-    // Approximate from the ELF
     cOmLoadList* v2_0;
     if ((stageNo | startPos) <= -1) {
         v2_0 = nullptr;
@@ -149,7 +155,6 @@ template cOmLoadList* rTbl2<cOmLoadList>::getData(unsigned int);
 
 template bool rTbl2<cOmLoadList>::load(MtStream&);
 
-// Approximate from the ELF
 template bool rTbl2<cOmLoadList>::loadCore(MtDataReader&);
 
 template const cOmLoadList* rTbl2<cOmLoadList>::getData(unsigned int) const;
@@ -157,4 +162,6 @@ template const cOmLoadList* rTbl2<cOmLoadList>::getData(unsigned int) const;
 template unsigned int rTbl2<cOmLoadList>::getDataNum() const;
 
 template rTbl2<cOmLoadList>::~rTbl2();
+
+template void rTbl2<cOmLoadList>::deleteData();
 

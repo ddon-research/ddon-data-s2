@@ -39,6 +39,7 @@ namespace nCaplink { class ContentInviteRemoveReqCtx; }
 namespace nCaplink { class ContentInviteReqCtx; }
 namespace nCaplink { class ContentInviteTotalGetReqCtx; }
 namespace nCaplink { class ContentListGetReqCtx; }
+namespace nCaplink { class ContentTotalGetReqCtx; }
 namespace nCaplink { class FriendAttributeReqCtx; }
 namespace nCaplink { class FriendEntryCancelReqCtx; }
 namespace nCaplink { class FriendEntryRecvListGetReqCtx; }
@@ -46,11 +47,15 @@ namespace nCaplink { class FriendEntryReplyReqCtx; }
 namespace nCaplink { class FriendEntrySendListGetReqCtx; }
 namespace nCaplink { class FriendEntrySendReqCtx; }
 namespace nCaplink { class FriendListGetReqCtx; }
+namespace nCaplink { class FriendModifyReqCtx; }
 namespace nCaplink { class FriendReleaseReqCtx; }
 namespace nCaplink { class FriendTagContentListGetReqCtx; }
+namespace nCaplink { class FriendTagContentTotalGetReqCtx; }
 namespace nCaplink { class FriendTagFreeListGetReqCtx; }
 namespace nCaplink { class FriendTagFreeReqCtx; }
+namespace nCaplink { class FriendTagFreeTotalGetReqCtx; }
 namespace nCaplink { class LoginCogKeyReqCtx; }
+namespace nCaplink { class LoginReqCtx; }
 namespace nCaplink { class NotifyAppListGetReqCtx; }
 namespace nCaplink { class NotifyAppReadReqCtx; }
 namespace nCaplink { class NotifyDeviceSettingModifyReqCtx; }
@@ -58,14 +63,23 @@ namespace nCaplink { class NotifyDeviceSettingReqCtx; }
 namespace nCaplink { class NotifyTimeGetReqCtx; }
 namespace nCaplink { class NotifyTimeModifyReqCtx; }
 namespace nCaplink { class Object; }
+namespace nCaplink { class ReauthReqCtx; }
 namespace nCaplink { class ReportReqCtx; }
 namespace nCaplink { class ResourcePresetListGetReqCtx; }
+namespace nCaplink { class ResourcePresetTotalGetReqCtx; }
+namespace nCaplink { class ResourceUserIconUploadReqCtx; }
+namespace nCaplink { class ResourceUserUploadReqCtx; }
 namespace nCaplink { class TagListGetReqCtx; }
 namespace nCaplink { class TagModifyReqCtx; }
+namespace nCaplink { class TagTotalGetReqCtx; }
+namespace nCaplink { class TagVisibleListGetReqCtx; }
+namespace nCaplink { class TagVisibleModifyReqCtx; }
 namespace nCaplink { class UserIgnoreListGetReqCtx; }
 namespace nCaplink { class UserIgnoreRemoveReqCtx; }
+namespace nCaplink { class UserIgnoreTotalGetReqCtx; }
 namespace nCaplink { class UserProfileContentListGetReqCtx; }
 namespace nCaplink { class UserProfileContentModifyReqCtx; }
+namespace nCaplink { class UserProfileContentTotalGetReqCtx; }
 namespace nCaplink { class UserProfileGetReqCtx; }
 namespace nCaplink { class UserProfileModifyReqCtx; }
 namespace nCaplink { class UserSearchReqCtx; }
@@ -88,6 +102,7 @@ using u32 = unsigned int;
 namespace nCaplink {
     class Context : public ::MtObject
     {
+        friend class nCaplink::Object;
     public:
         class MyDTI;
     public:
@@ -209,6 +224,7 @@ namespace nCaplink {
         friend class nCaplink::ContentInviteReqCtx;
         friend class nCaplink::ContentInviteTotalGetReqCtx;
         friend class nCaplink::ContentListGetReqCtx;
+        friend class nCaplink::ContentTotalGetReqCtx;
         friend class nCaplink::FriendAttributeReqCtx;
         friend class nCaplink::FriendEntryCancelReqCtx;
         friend class nCaplink::FriendEntryRecvListGetReqCtx;
@@ -216,25 +232,38 @@ namespace nCaplink {
         friend class nCaplink::FriendEntrySendListGetReqCtx;
         friend class nCaplink::FriendEntrySendReqCtx;
         friend class nCaplink::FriendListGetReqCtx;
+        friend class nCaplink::FriendModifyReqCtx;
         friend class nCaplink::FriendReleaseReqCtx;
         friend class nCaplink::FriendTagContentListGetReqCtx;
+        friend class nCaplink::FriendTagContentTotalGetReqCtx;
         friend class nCaplink::FriendTagFreeListGetReqCtx;
         friend class nCaplink::FriendTagFreeReqCtx;
+        friend class nCaplink::FriendTagFreeTotalGetReqCtx;
         friend class nCaplink::LoginCogKeyReqCtx;
+        friend class nCaplink::LoginReqCtx;
         friend class nCaplink::NotifyAppListGetReqCtx;
         friend class nCaplink::NotifyAppReadReqCtx;
         friend class nCaplink::NotifyDeviceSettingModifyReqCtx;
         friend class nCaplink::NotifyDeviceSettingReqCtx;
         friend class nCaplink::NotifyTimeGetReqCtx;
         friend class nCaplink::NotifyTimeModifyReqCtx;
+        friend class nCaplink::ReauthReqCtx;
         friend class nCaplink::ReportReqCtx;
         friend class nCaplink::ResourcePresetListGetReqCtx;
+        friend class nCaplink::ResourcePresetTotalGetReqCtx;
+        friend class nCaplink::ResourceUserIconUploadReqCtx;
+        friend class nCaplink::ResourceUserUploadReqCtx;
         friend class nCaplink::TagListGetReqCtx;
         friend class nCaplink::TagModifyReqCtx;
+        friend class nCaplink::TagTotalGetReqCtx;
+        friend class nCaplink::TagVisibleListGetReqCtx;
+        friend class nCaplink::TagVisibleModifyReqCtx;
         friend class nCaplink::UserIgnoreListGetReqCtx;
         friend class nCaplink::UserIgnoreRemoveReqCtx;
+        friend class nCaplink::UserIgnoreTotalGetReqCtx;
         friend class nCaplink::UserProfileContentListGetReqCtx;
         friend class nCaplink::UserProfileContentModifyReqCtx;
+        friend class nCaplink::UserProfileContentTotalGetReqCtx;
         friend class nCaplink::UserProfileGetReqCtx;
         friend class nCaplink::UserProfileModifyReqCtx;
         friend class nCaplink::UserSearchReqCtx;
@@ -346,7 +375,44 @@ inline void* nCaplink::HttpRequestContext::operator new(size_t sz, void* p_addr)
 
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
+#include "../MT/MtCharSet.h"
 #include "../MT/MtMemoryAllocator.h"
+#include "../MT/MtStream.h"
+
+inline void nCaplink::ContextListener::setError(s32 error_type, s32 error_code, MT_CTSTR detail_message) {
+    mErrorType = error_type;
+    mErrorCode = error_code;
+    mDetailMessage = detail_message;
+}
+
+inline void nCaplink::ContextListener::setStatus(s32 status) {
+    mStatus = status;
+}
+
+inline void nCaplink::HttpRequestContext::setDetailMessage(MT_CTSTR message) {
+    char buf[256];
+    MtCharset::convertUTF8toSJIS(message, -1, buf, sizeof(buf));
+    mDetailMessage = buf;
+}
+
+inline nCaplink::HttpRequestContext::HttpClientListener::HttpClientListener() {
+    // unproven
+}
+
+inline s32 nCaplink::HttpRequestContext::HttpClientListener::getError() const {
+    return mError;
+}
+
+inline MT_CTSTR nCaplink::HttpRequestContext::HttpClientListener::getRecieveStr() {
+    if (mpStream == nullptr) {
+        return nullptr;
+    }
+    return static_cast<MT_CTSTR>(mpStream->getBuffer()) + mSeekPt;
+}
+
+inline s32 nCaplink::HttpRequestContext::HttpClientListener::getStatus() const {
+    return mStatus;
+}
 
 inline void* nCaplink::Context::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nCaplink::Context::DTI)->memAlloc(sz, align, ::nCaplink::Context::DTI.::MtDTI::mID);

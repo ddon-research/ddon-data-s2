@@ -29,10 +29,12 @@ class rEnemyGroup;
 class rHumanEnemyCustomSkill;
 class rHumanEnemyEquip;
 class rHumanEnemyPreset;
+class sSceneExt;
 class uBaseModel;
 class uCharacter;
 class uDDOModel;
 class uEffectExt;
+class uEm011400;
 class uPlayer;
 
 // Declarations
@@ -49,7 +51,9 @@ using u32 = unsigned int;
 
 class sEnemyManager : public sUnitManager
 {
+    friend class sSceneExt;
     friend class uEffectExt;
+    friend class uEm011400;
 public:
     class MyDTI;
     class cEnemyDistanceInfo;
@@ -172,6 +176,10 @@ inline f32 sEnemyManager::cEnemyDistanceInfo::getNearestDistanceSuperErosion() {
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../XFramework/cResource.h"
 #include "rEmBaseInfoSv.h"
+
+inline f32 sEnemyManager::cEnemyDistanceInfo::getNearestDistance() {
+    return mNearestDistance;
+}
 
 inline MtAllocator* sEnemyManager::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::sEnemyManager::DTI);

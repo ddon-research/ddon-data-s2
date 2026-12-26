@@ -229,6 +229,10 @@ inline sShlManager::cShlLimitCtrl::cShlLimitCtrl() {
     this->mLimitId = static_cast<nShlBase::LIMIT_ID>(-1);
 }
 
+inline sShlManager::cShlLimitCtrl::~cShlLimitCtrl() {
+    return;
+}
+
 inline void* sShlManager::cShlLimitCnt::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -236,6 +240,10 @@ inline void* sShlManager::cShlLimitCnt::operator new(size_t sz, void* p_addr) {
 inline sShlManager::cShlLimitCnt::cShlLimitCnt() {
     this->mpOwner = nullptr;
     this->mShlCnt = 0;
+}
+
+inline sShlManager::cShlLimitCnt::~cShlLimitCnt() {
+    return;
 }
 
 // Included after the classes: the generic bodies below need these complete.

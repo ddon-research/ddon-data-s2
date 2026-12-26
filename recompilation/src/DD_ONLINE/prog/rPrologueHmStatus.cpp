@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "rPrologueHmStatus.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtDataReader.h"
@@ -26,25 +27,25 @@ const MtDTI& rPrologueHmStatus::getDTI() const {
     return rPrologueHmStatus::DTI;
 }
 
-__attribute__((weak)) bool rPrologueHmStatus::loadData(MtDataReader& in, cPrologueHmStatus* pData) {
-        nDDOIO::readData(in, pData->mJob);
-        nDDOIO::readData(in, pData->mLv);
-        nDDOIO::readData(in, pData->mAtk);
-        nDDOIO::readData(in, pData->mDef);
-        nDDOIO::readData(in, pData->mMAtk);
-        nDDOIO::readData(in, pData->mMDef);
-        nDDOIO::readData(in, pData->mCustomId1);
-        nDDOIO::readData(in, pData->mCustomId1Lv);
-        nDDOIO::readData(in, pData->mCustomId2);
-        nDDOIO::readData(in, pData->mCustomId2Lv);
-        nDDOIO::readData(in, pData->mCustomId3);
-        nDDOIO::readData(in, pData->mCustomId3Lv);
-        nDDOIO::readData(in, pData->mCustomId4);
-        nDDOIO::readData(in, pData->mCustomId4Lv);
-        nDDOIO::readData(in, pData->mNormalId1);
-        nDDOIO::readData(in, pData->mNormalId2);
-        nDDOIO::readData(in, pData->mNormalId3);
-        return true;
+bool rPrologueHmStatus::loadData(MtDataReader& in, cPrologueHmStatus* pData) {
+    nDDOIO::readData(in, pData->mJob);
+    nDDOIO::readData(in, pData->mLv);
+    nDDOIO::readData(in, pData->mAtk);
+    nDDOIO::readData(in, pData->mDef);
+    nDDOIO::readData(in, pData->mMAtk);
+    nDDOIO::readData(in, pData->mMDef);
+    nDDOIO::readData(in, pData->mCustomId1);
+    nDDOIO::readData(in, pData->mCustomId1Lv);
+    nDDOIO::readData(in, pData->mCustomId2);
+    nDDOIO::readData(in, pData->mCustomId2Lv);
+    nDDOIO::readData(in, pData->mCustomId3);
+    nDDOIO::readData(in, pData->mCustomId3Lv);
+    nDDOIO::readData(in, pData->mCustomId4);
+    nDDOIO::readData(in, pData->mCustomId4Lv);
+    nDDOIO::readData(in, pData->mNormalId1);
+    nDDOIO::readData(in, pData->mNormalId2);
+    nDDOIO::readData(in, pData->mNormalId3);
+    return true;
 }
 
 MT_CTSTR rPrologueHmStatus::getExt() const {
@@ -67,13 +68,11 @@ template cPrologueHmStatus* rTbl2<cPrologueHmStatus>::getData(unsigned int);
 
 template bool rTbl2<cPrologueHmStatus>::load(MtStream&);
 
-// Approximate from the ELF
 template bool rTbl2<cPrologueHmStatus>::loadCore(MtDataReader&);
 
 template const cPrologueHmStatus* rTbl2<cPrologueHmStatus>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cPrologueHmStatus>::getDataNum() const;
 
-// Approximate from the ELF
 template rTbl2<cPrologueHmStatus>::~rTbl2();
 

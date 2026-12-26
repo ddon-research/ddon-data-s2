@@ -55,14 +55,35 @@ __attribute__((weak)) void nNetwork::TagChecker::onLeaveMember(s32 member_index,
     /* stub */
 }
 
-__attribute__((weak)) void nNetwork::TagChecker::process(s32 src, cRemoteCall* prpc) {
-    DDON_STUB("nNetwork::TagChecker::process")
-    /* stub */
+void nNetwork::TagChecker::process(s32 src, cRemoteCall* prpc) {
+    u32 dti = prpc->getDTI().getID();
+    if (prpc == nullptr) {
+        return;
+    }
+    if (dti == RpcSyncReq::DTI.getID()) {
+        procSyncReq(static_cast<RpcSyncReq&>(*prpc), src);
+    } else if (dti == RpcSyncAns::DTI.getID()) {
+        procSyncAns(static_cast<RpcSyncAns&>(*prpc), src);
+    }
 }
 
-__attribute__((weak)) void nNetwork::TagChecker::procSyncReq(nNetwork::TagChecker::RpcSyncReq& call, s32 member_index) {
-    DDON_STUB("nNetwork::TagChecker::procSyncReq")
-    /* stub */
+void nNetwork::TagChecker::procSyncReq(nNetwork::TagChecker::RpcSyncReq& call, s32 member_index) {
+    const nNetwork::SessionDatabase* pdb = mpSession->mpDatabase;
+    if (pdb->isValid(call.mMemberIndex) && pdb->getId(call.mMemberIndex) == call.mMemberId) {
+        mRequestList[call.mMemberIndex] |= 1 << member_index;
+        return;
+    }
+    Record* prec = findRecord(call.mMemberId);
+    RpcSyncAns ans;
+    ans.mMemberIndex = call.mMemberIndex;
+    ans.mMemberId = call.mMemberId;
+    if (prec != nullptr && call.mMemberIndex == prec->mMemberIndex) {
+        ans.mTag = prec->mLocal;
+    } else {
+        ans.mTag = 0xFFFFFFFF;
+        mpSession->mpDatabase->addKeyHistory(call.mMemberId);
+    }
+    mpSession->sendMessage(member_index, ans);
 }
 
 inline nNetwork::TagChecker::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -107,8 +128,30 @@ inline nNetwork::TagChecker::RpcSyncAns::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI
 
 nNetwork::TagChecker::RpcSyncAns::MyDTI nNetwork::TagChecker::RpcSyncAns::DTI("nNetwork::TagChecker::RpcSyncAns", &::nNetwork::TagChecker::RpcSyncReq::DTI, 24ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nNetwork::TagChecker::RpcSyncAns::MyDTI::newInstance() const {
+MtObject* nNetwork::TagChecker::RpcSyncAns::MyDTI::newInstance() const {
     // workaround
     return new (::MtMemoryAllocator::getAllocator(::nNetwork::TagChecker::RpcSyncAns::DTI)->memAlloc(sizeof(::nNetwork::TagChecker::RpcSyncAns), 16u, ::nNetwork::TagChecker::RpcSyncAns::DTI.::MtDTI::mID)) ::nNetwork::TagChecker::RpcSyncAns;
+}
+
+inline nNetwork::TagChecker::Record* nNetwork::TagChecker::findRecord(u32 member_id) {
+    for (u32 i = 0; i < mRecordSize; i++) {
+        Record* prec = &mpRecordList[(mTail + mRecordSize - i) % mRecordSize];
+        if (prec->mMemberId == member_id) {
+            return prec;
+        }
+    }
+    return nullptr;
+}
+
+inline void nNetwork::TagChecker::procSyncAns(nNetwork::TagChecker::RpcSyncAns& call, s32 member_index) {
+    Record* prec = findRecord(call.mMemberId);
+    if (prec != nullptr && call.mMemberIndex == prec->mMemberIndex) {
+        prec->mOtherList |= 1 << member_index;
+        if (prec->mOther < call.mTag) {
+            prec->mOther = call.mTag;
+        }
+    } else {
+        mpSession->mpDatabase->addKeyHistory(call.mMemberId);
+    }
 }
 

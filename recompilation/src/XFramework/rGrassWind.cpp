@@ -23,14 +23,14 @@ const MtDTI& rGrassWind::getDTI() const {
     return rGrassWind::DTI;
 }
 
-__attribute__((noinline)) rGrassWind::~rGrassWind() {
-        for (u32 t1 = 0u; t1 < mParamSetArray.length(); t1++) {
-            MtObject* t0 = mParamSetArray.getBuffer()[t1];
-            if (t0 != nullptr) {
-                delete t0;
-            }
+rGrassWind::~rGrassWind() {
+    for (u32 t1 = 0u; t1 < mParamSetArray.length(); t1++) {
+        MtObject* t0 = mParamSetArray.getBuffer()[t1];
+        if (t0 != nullptr) {
+            delete t0;
         }
-        mParamSetArray.clear(true);
+    }
+    mParamSetArray.clear(true);
 }
 
 void rGrassWind::createProperty(MtPropertyList& s) {
@@ -47,7 +47,7 @@ MtUI* rGrassWind::createUI(MtProperty& prop) {
     return this->cResource::createUI(prop);
 }
 
-__attribute__((weak)) bool rGrassWind::load(MtStream& in) {
+bool rGrassWind::load(MtStream& in) {
     HEADER head;
     head.magic = HEADER_MAGIC;
     head.version = DATA_VERSION;
@@ -70,7 +70,7 @@ __attribute__((weak)) bool rGrassWind::load(MtStream& in) {
     return true;
 }
 
-__attribute__((weak)) bool rGrassWind::save(MtStream& out) {
+bool rGrassWind::save(MtStream& out) {
     HEADER head;
     head.magic = HEADER_MAGIC;
     head.version = DATA_VERSION;
@@ -104,7 +104,7 @@ inline rGrassWind::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32
 
 rGrassWind::MyDTI rGrassWind::DTI("rGrassWind", &::cResource::DTI, 160ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* rGrassWind::MyDTI::newInstance() const {
+MtObject* rGrassWind::MyDTI::newInstance() const {
     void* t0 = MtMemoryAllocator::getAllocator(rGrassWind::DTI)->memAlloc(sizeof(rGrassWind), 16u, rGrassWind::DTI.getID());
     return new (t0) rGrassWind;
 }
@@ -113,11 +113,12 @@ const MtDTI& rGrassWind::cParamSet::getDTI() const {
     return rGrassWind::cParamSet::DTI;
 }
 
-__attribute__((noinline)) rGrassWind::cParamSet::~cParamSet() {
-    if (mpParams != nullptr) {
-        MtMemoryAllocator::getAllocator(cParamSet::DTI)->memFree(mpParams);
-        mpParams = nullptr;
+rGrassWind::cParamSet::~cParamSet() {
+    if (mpParams == nullptr) {
+        return;
     }
+    MtMemoryAllocator::getAllocator(rGrassWind::cParamSet::DTI)->memFree(static_cast<void*>(mpParams));
+    mpParams = nullptr;
 }
 
 void rGrassWind::cParamSet::createProperty(MtPropertyList& s) {
@@ -132,7 +133,7 @@ MtUI* rGrassWind::cParamSet::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-__attribute__((weak)) bool rGrassWind::cParamSet::save(MtStream& out) {
+bool rGrassWind::cParamSet::save(MtStream& out) {
     u32 name_length = static_cast<u32>(strlen(mName.ptr()));
     out.write(&name_length, sizeof(u32));
     out.write(mName.ptr(), name_length + 1);
@@ -145,7 +146,7 @@ __attribute__((weak)) bool rGrassWind::cParamSet::save(MtStream& out) {
     return true;
 }
 
-__attribute__((weak)) bool rGrassWind::cParamSet::load(MtStream& in) {
+bool rGrassWind::cParamSet::load(MtStream& in) {
     MT_CHAR tmp[256];
     u32 length;
     in.read(&length, sizeof(u32));
@@ -165,16 +166,16 @@ bool rGrassWind::cParamSet::isEnable() const {
     return true;
 }
 
-__attribute__((weak)) f32 rGrassWind::cParamSet::getValue(f32 frame) {
-    DDON_STUB("rGrassWind::cParamSet::getValue")
-    return {};
+f32 rGrassWind::cParamSet::getValue(f32 frame) {
+    u32 param_no = seekFrame(0, static_cast<u32>(frame));
+    return getValue(param_no, frame);
 }
 
 inline rGrassWind::cParamSet::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 rGrassWind::cParamSet::MyDTI rGrassWind::cParamSet::DTI("rGrassWind::cParamSet", &::MtObject::DTI, 40ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* rGrassWind::cParamSet::MyDTI::newInstance() const {
+MtObject* rGrassWind::cParamSet::MyDTI::newInstance() const {
     return new (16u) cParamSet(nullptr);
 }
 
@@ -186,14 +187,62 @@ rGrassWind::cParamSetSync::cParamSetSync() {
 rGrassWind::cParamSetSync::~cParamSetSync() {
 }
 
-__attribute__((weak)) void rGrassWind::cParamSetSync::play(f32 dt) {
-    DDON_STUB("rGrassWind::cParamSetSync::play")
-    /* stub */
+void rGrassWind::cParamSetSync::play(f32 dt) {
+    if (mpResource == nullptr || mpUnit == nullptr) {
+        return;
+    }
+    if (mpResource->getMaxFrame() > mCurrentFrame) {
+        mCurrentFrame += dt;
+    }
+    for (u32 i = 0; i < mPropNum; i++) {
+        cParamSet* p_params = mProps[i].mpParams;
+        f32 param = p_params->getValue(mCurrentFrame) * (p_params->getMax() - p_params->getMin()) + p_params->getMin();
+        mProps[i].mProp.setF32(param);
+    }
+    if (mpResource->getMaxFrame() <= mCurrentFrame) {
+        if (mpResource->getAutoDeath()) {
+            mpUnit->kill();
+        }
+        if (mpResource->getLoop()) {
+            mCurrentFrame = 0.0f;
+        }
+    }
 }
 
-__attribute__((weak)) void rGrassWind::cParamSetSync::synchronization(cUnit* p_unit, rGrassWind* p_resource) {
-    DDON_STUB("rGrassWind::cParamSetSync::synchronization")
-    /* stub */
+void rGrassWind::cParamSetSync::synchronization(cUnit* p_unit, rGrassWind* p_resource) {
+    if (p_unit != nullptr && p_resource != nullptr) {
+        mPropNum = 0;
+        MtArray* p_array = p_resource->getArray();
+        bool mask[128];
+        memset(mask, 0, sizeof(mask));
+        MtPropertyList s;
+        p_unit->createProperty(s);
+        for (MtPropertyList::Iterator it = s.begin(); it; ++it) {
+            MtProperty* p_prop = it;
+            if (p_prop->getType() == MtProperty::TYPE_CLASS) {
+                MtObject* pClass = p_prop->getClass();
+                if (pClass != nullptr) {
+                    pClass->createProperty(s);
+                }
+            }
+        }
+        for (MtPropertyList::Iterator it = s.begin(); it; ++it) {
+            MtProperty* p_prop = it;
+            if (p_prop->getType() == MtProperty::TYPE_F32 && (p_prop->getAttr() & (MtProperty::ATTR_READONLY | MtProperty::ATTR_EVENT)) == 0) {
+                for (u32 i = 0; i < p_array->length(); i++) {
+                    rGrassWind::cParamSet* p_params = static_cast<rGrassWind::cParamSet*>(p_array->at(i));
+                    if (!mask[i] && strcmp(p_params->getName(), p_prop->getName()) == 0) {
+                        mask[i] = true;
+                        mProps[mPropNum].mProp = *p_prop;
+                        mProps[mPropNum].mpParams = p_params;
+                        mPropNum++;
+                    }
+                }
+            }
+        }
+        mpResource = p_resource;
+        mpUnit = p_unit;
+    }
 }
 
 inline rGrassWind::rGrassWind() {
@@ -203,5 +252,33 @@ inline rGrassWind::rGrassWind() {
     mDTI = uGrassWindDirection::DTI.getID();
     mLoop = false;
     mAutoDeath = false;
+}
+
+inline f32 rGrassWind::cParamSet::getValue(u32 param_no, f32 frame) {
+    // unproven
+    if (mParamNum == 0) {
+        return 0.0f;
+    }
+    if (param_no >= mParamNum) {
+        return mpParams[mParamNum - 1].getValue();
+    }
+    cParams* p_param = &mpParams[param_no];
+    if (p_param[0].getFrameNo() > static_cast<u32>(frame)) {
+        return p_param[0].getValue();
+    }
+    if (param_no + 1 >= mParamNum) {
+        return 0.0f;
+    }
+    f32 rate = (frame - p_param[0].getFrameNo()) / (p_param[1].getFrameNo() - p_param[0].getFrameNo());
+    return p_param[0].getValue() + rate * (p_param[1].getValue() - p_param[0].getValue());
+}
+
+inline u32 rGrassWind::cParamSet::seekFrame(u32 begin_param_no, u32 frame_no) {
+    for (u32 i = begin_param_no; i < mParamNum; i++) {
+        if (mpParams[i].getFrameNo() > frame_no) {
+            return i == 0 ? 0 : i - 1;
+        }
+    }
+    return 0x7fff;
 }
 

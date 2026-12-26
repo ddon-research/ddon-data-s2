@@ -187,6 +187,30 @@ inline nGUIExt::BROWSER_RESULT uGUIBrowserBG::getBrowserResult() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline f32 uGUIBrowserBG::getPanelObjectPosX(cGUIObjTexture* pObj) {
+    if (mpPanel == nullptr) {
+        return 0.0f;
+    }
+    if (pObj == nullptr) {
+        return 0.0f;
+    }
+    return mpPanel->getPositionX() + pObj->mPosition.x;
+}
+
+inline f32 uGUIBrowserBG::getPanelObjectPosY(cGUIObjTexture* pObj) {
+    if (mpPanel == nullptr) {
+        return 0.0f;
+    }
+    if (pObj == nullptr) {
+        return 0.0f;
+    }
+    return mpPanel->getPositionY() + pObj->mPosition.y;
+}
+
+inline void uGUIBrowserBG::setKeyOff(bool IsOn) {
+    mIsKeyOff = IsOn;
+}
+
 inline MtAllocator* uGUIBrowserBG::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIBrowserBG::DTI);
 }

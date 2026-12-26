@@ -82,17 +82,15 @@ void MtGeomOBB::getBoundingAABB(MtAABB& aabb) const {
     static_cast<const MtOBB&>(mOBB).getBoundingAABB(aabb);
 }
 
-__attribute__((weak)) void MtGeomOBB::getBoundingSphere(MtSphere& sphere) const {
-    DDON_STUB("MtGeomOBB::getBoundingSphere")
-    /* stub */
+void MtGeomOBB::getBoundingSphere(MtSphere& sphere) const {
+    mOBB.getBoundingSphere(sphere);
 }
 
-__attribute__((weak)) void MtGeomOBB::transform(const MtGeometry& input, const MtMatrix& transform_matrix) {
-    DDON_STUB("MtGeomOBB::transform")
-    /* stub */
+void MtGeomOBB::transform(const MtGeometry& input, const MtMatrix& transform_matrix) {
+    mOBB = static_cast<const MtGeomOBB&>(input).mOBB.transform(transform_matrix);
 }
 
-__attribute__((weak)) void MtGeomOBB::copy(const MtGeometry& input) {
+void MtGeomOBB::copy(const MtGeometry& input) {
     mOBB = static_cast<const MtGeomOBB&>(input).mOBB;
 }
 
@@ -217,9 +215,8 @@ MtVector3 MtGeomOBB::getInternalPos() const {
     return result;
 }
 
-__attribute__((weak)) void MtGeomOBB::addPos(const MtVector3& pos) {
-    DDON_STUB("MtGeomOBB::addPos")
-    /* stub */
+void MtGeomOBB::addPos(const MtVector3& pos) {
+    mOBB.coord.m[3] += MtVector4(pos, 0.0f);
 }
 
 void MtGeomOBB::setScale(f32 scale) {
@@ -232,8 +229,7 @@ inline MtGeomOBB::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 
 
 MtGeomOBB::MyDTI MtGeomOBB::DTI("MtGeomOBB", &::MtGeomConvex::DTI, 96ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* MtGeomOBB::MyDTI::newInstance() const {
-    DDON_STUB("MtGeomOBB::MyDTI::newInstance")
-    return nullptr;
+MtObject* MtGeomOBB::MyDTI::newInstance() const {
+    return new (16) MtGeomOBB;
 }
 

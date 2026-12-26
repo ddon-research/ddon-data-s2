@@ -8,6 +8,7 @@
 #include "../../XFramework/cUnit.h"
 #include "cpComponent.h"
 #include "cpSequenceCtrl.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/rCnsTinyChain.h"
 #include "../../XFramework/sUnit.h"
 #include "sUnitExt.h"
@@ -42,7 +43,7 @@ void cpTinyChain::setup() {
     mpSequenceCtrl = static_cast<cpSequenceCtrl*>(getRootComponent()->find(cpSequenceCtrl::DTI, true, true));
 }
 
-__attribute__((weak)) void cpTinyChain::move() {
+void cpTinyChain::move() {
 }
 
 void cpTinyChain::updatePtr() {
@@ -68,9 +69,31 @@ void cpTinyChain::kill() {
     mpCnsTinyChain = nullptr;
 }
 
-__attribute__((weak)) void cpTinyChain::setCnsTinyChain(uModel* pModel, rCnsTinyChain* pResource) {
-    DDON_STUB("cpTinyChain::setCnsTinyChain")
-    /* stub */
+void cpTinyChain::setCnsTinyChain(uModel* pModel, rCnsTinyChain* pResource) {
+    if (pResource == nullptr) {
+        return;
+    }
+    setResource(pResource);
+    if (mpCnsTinyChain == nullptr) {
+        pModel->updateWorldMatrix();
+        mpCnsTinyChain = new (16u) uCnsTinyChain;
+        mpCnsTinyChain->setStabilizeNum(20);
+        s32 parentMoveLine = pModel->getMoveLine();
+        if (sUnit::getInstance()->getMoveLineOrder(parentMoveLine) == 0) {
+            if (mpCnsTinyChain != nullptr) {
+                delete mpCnsTinyChain;
+                mpCnsTinyChain = nullptr;
+            }
+        } else {
+            sUnit* t0 = sUnit::getInstance();
+            t0->addBottom(static_cast<MOVE_LINE>(t0->getPrevMoveLineId(parentMoveLine)), mpCnsTinyChain, sUnitExt::GPT_SUB_ALL1);
+        }
+    }
+    if (mpCnsTinyChain != nullptr) {
+        mpCnsTinyChain->setModel(pModel);
+        mpCnsTinyChain->setCnsTinyChainRes(pResource);
+        mpCnsTinyChain->remove();
+    }
 }
 
 void cpTinyChain::setActive(bool isActive) {
@@ -108,7 +131,6 @@ void cpTinyChain::initActiveSequence(s32 pageNo, s32 indexNo, f32 blendSpeed) {
 }
 
 void cpTinyChain::updateActiveSequence() {
-    // Approximate from the ELF
     float j0;
     if (!isActive()) {
         return;

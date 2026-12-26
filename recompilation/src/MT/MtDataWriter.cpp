@@ -38,7 +38,6 @@ MtDataWriter::~MtDataWriter() {
 }
 
 void MtDataWriter::writeU16(u16 n) {
-    // Approximate from the ELF
     if ((mSeekPt + 1u) >= mBufsiz) {
         flush();
     }
@@ -47,7 +46,6 @@ void MtDataWriter::writeU16(u16 n) {
 }
 
 void MtDataWriter::writeU32(u32 n) {
-    // Approximate from the ELF
     if ((mSeekPt + 3u) >= mBufsiz) {
         flush();
     }
@@ -56,7 +54,6 @@ void MtDataWriter::writeU32(u32 n) {
 }
 
 void MtDataWriter::writeU64(u64 n) {
-    // Approximate from the ELF
     if ((mSeekPt + 7u) >= mBufsiz) {
         flush();
     }
@@ -65,7 +62,6 @@ void MtDataWriter::writeU64(u64 n) {
 }
 
 void MtDataWriter::writeS16(s16 n) {
-    // Approximate from the ELF
     if ((mSeekPt + 1u) >= mBufsiz) {
         flush();
     }
@@ -74,7 +70,6 @@ void MtDataWriter::writeS16(s16 n) {
 }
 
 void MtDataWriter::writeS32(s32 n) {
-    // Approximate from the ELF
     if ((mSeekPt + 3u) >= mBufsiz) {
         flush();
     }
@@ -83,7 +78,6 @@ void MtDataWriter::writeS32(s32 n) {
 }
 
 void MtDataWriter::writeS64(s64 n) {
-    // Approximate from the ELF
     if ((mSeekPt + 7u) >= mBufsiz) {
         flush();
     }
@@ -92,7 +86,6 @@ void MtDataWriter::writeS64(s64 n) {
 }
 
 void MtDataWriter::writeF32(f32 n) {
-    // Approximate from the ELF
     if ((mSeekPt + 3u) >= mBufsiz) {
         flush();
     }
@@ -101,7 +94,6 @@ void MtDataWriter::writeF32(f32 n) {
 }
 
 void MtDataWriter::writeF64(f64 n) {
-    // Approximate from the ELF
     if ((mSeekPt + 7u) >= mBufsiz) {
         flush();
     }
@@ -147,7 +139,7 @@ u32 MtDataWriter::write(const void* ptr, u32 bytes) {
     }
 }
 
-__attribute__((weak)) void MtDataWriter::writeFormat(const void* ptr, MT_CTSTR format, u32 count) {
+void MtDataWriter::writeFormat(const void* ptr, MT_CTSTR format, u32 count) {
     const u8* psrc = static_cast<const u8*>(ptr);
     for (u32 i = 0; i < count; ++i) {
         for (MT_CTSTR pi = format; *pi != 0; ++pi) {
@@ -203,7 +195,7 @@ u32 MtDataWriter::seek(s32 offset, MtStream::SEEK_ORIGIN origin) {
     return mStream.seek(offset, origin);
 }
 
-__attribute__((weak)) bool MtDataWriter::addLabel(const void* addr) {
+bool MtDataWriter::addLabel(const void* addr) {
     if (addr == nullptr) {
         return false;
     }
@@ -246,7 +238,7 @@ __attribute__((weak)) bool MtDataWriter::addLabel(const void* addr) {
     return true;
 }
 
-__attribute__((weak)) void MtDataWriter::writeLabel(const void* addr) {
+void MtDataWriter::writeLabel(const void* addr) {
     for (u32 i = mFrame->base; i < mFrame->pt; i++) {
         if (mLabel[i].address == addr && !mLabel[i].backtrack) {
             writeU64(mLabel[i].offset);
@@ -261,7 +253,6 @@ __attribute__((weak)) void MtDataWriter::writeLabel(const void* addr) {
 }
 
 void MtDataWriter::pushLabel() {
-    // Approximate from the ELF
     s32 t0 = mFramePt;
     mFrameStack[t0 + 1] = mFrameStack[t0];
     s32 t1 = mFramePt;
@@ -278,13 +269,13 @@ void MtDataWriter::popLabel() {
     mFrame = &mFrameStack[t0 - 1];
 }
 
-__attribute__((weak)) void MtDataWriter::align(u32 n) {
-        u32 d = getPosition() & (n - 1);
-        if (d != 0) {
-            for (u32 i = 0; i < n - d; i++) {
-                writeU8(0);
-            }
+void MtDataWriter::align(u32 n) {
+    u32 d = getPosition() & (n - 1);
+    if (d != 0) {
+        for (u32 i = 0; i < n - d; i++) {
+            writeU8(0);
         }
+    }
 }
 
 u32 MtDataWriter::getLength() {
@@ -292,12 +283,147 @@ u32 MtDataWriter::getLength() {
 }
 
 void MtDataWriter::setU32(u32 bufofs, u32 value) {
-    // Approximate from the ELF
     [](unsigned int v, void* p) { typedef unsigned int t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(value, &mBuffer[bufofs]);
 }
 
 void MtDataWriter::setU64(u32 bufofs, u64 value) {
-    // Approximate from the ELF
     [](unsigned long v, void* p) { typedef unsigned long t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(static_cast<unsigned long>(value), &mBuffer[bufofs]);
+}
+
+MtREDataWriter::MtREDataWriter(MtStream& out, u32 bufsiz, u32 labelsiz) : MtDataWriter(out, bufsiz, labelsiz) {
+}
+
+MtREDataWriter::~MtREDataWriter() {
+}
+
+void MtREDataWriter::writeU16(u16 n) {
+    if ((mSeekPt + 1u) >= mBufsiz) {
+        flush();
+    }
+    [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(__builtin_bswap16(static_cast<unsigned short>(n)), &mBuffer[mSeekPt]);
+    mSeekPt = mSeekPt + 2u;
+}
+
+void MtREDataWriter::writeU32(u32 n) {
+    if ((mSeekPt + 3u) >= mBufsiz) {
+        flush();
+    }
+    [](unsigned int v, void* p) { typedef unsigned int t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(__builtin_bswap32(static_cast<unsigned int>(n)), &mBuffer[mSeekPt]);
+    mSeekPt = mSeekPt + 4u;
+}
+
+void MtREDataWriter::writeU64(u64 n) {
+    if ((mSeekPt + 7u) >= mBufsiz) {
+        flush();
+    }
+    [](unsigned long v, void* p) { typedef unsigned long t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(__builtin_bswap64(static_cast<unsigned long>(n)), &mBuffer[mSeekPt]);
+    mSeekPt = mSeekPt + 8u;
+}
+
+void MtREDataWriter::writeS16(s16 n) {
+    if ((mSeekPt + 1u) >= mBufsiz) {
+        flush();
+    }
+    [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(__builtin_bswap16(static_cast<unsigned short>(n)), &mBuffer[mSeekPt]);
+    mSeekPt = mSeekPt + 2u;
+}
+
+void MtREDataWriter::writeS32(s32 n) {
+    if ((mSeekPt + 3u) >= mBufsiz) {
+        flush();
+    }
+    [](unsigned int v, void* p) { typedef unsigned int t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(__builtin_bswap32(static_cast<unsigned int>(n)), &mBuffer[mSeekPt]);
+    mSeekPt = mSeekPt + 4u;
+}
+
+void MtREDataWriter::writeS64(s64 n) {
+    if ((mSeekPt + 7u) >= mBufsiz) {
+        flush();
+    }
+    [](unsigned long v, void* p) { typedef unsigned long t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(__builtin_bswap64(static_cast<unsigned long>(n)), &mBuffer[mSeekPt]);
+    mSeekPt = mSeekPt + 8u;
+}
+
+void MtREDataWriter::writeF32(f32 n) {
+    if (mSeekPt + 3 >= mBufsiz) {
+        flush();
+    }
+    union {
+        f32 f;
+        u32 u;
+    } i;
+    i.f = n;
+    u32 rn = __builtin_bswap32(i.u);
+    *reinterpret_cast<u32*>(&mBuffer[mSeekPt]) = rn;
+    mSeekPt += 4;
+}
+
+void MtREDataWriter::writeF64(f64 _n) {
+    u64 n = *reinterpret_cast<u64*>(&_n);
+    if (mSeekPt + 7 >= mBufsiz) {
+        flush();
+    }
+    *reinterpret_cast<u64*>(&mBuffer[mSeekPt]) = __builtin_bswap64(n);
+    mSeekPt += 8;
+}
+
+void MtREDataWriter::writeFormat(const void* ptr, MT_CTSTR format, u32 count) {
+    const u8* psrc = static_cast<const u8*>(ptr);
+    for (u32 i = 0; i < count; ++i) {
+        for (MT_CTSTR pi = format; *pi != 0; ++pi) {
+            switch (*pi) {
+            case 'b':
+            case 'B':
+                writeU8(*psrc);
+                psrc += 1;
+                break;
+            case 'q':
+            case 'Q':
+                writeU64(*reinterpret_cast<const u64*>(psrc));
+                psrc += 8;
+                break;
+            case 'd':
+            case 'D':
+                writeU32(*reinterpret_cast<const u32*>(psrc));
+                psrc += 4;
+                break;
+            case 'l':
+            case 'L':
+                writeLabel(*reinterpret_cast<const void* const*>(psrc));
+                psrc += 8;
+                break;
+            case 'w':
+            case 'W':
+                writeU16(*reinterpret_cast<const u16*>(psrc));
+                psrc += 2;
+                break;
+            case '{': {
+                u32 s = *reinterpret_cast<const u32*>(psrc);
+                u32 d = 0;
+                u32 digit = 0;
+                u32 bits = 0;
+                while (*pi != '}') {
+                    ++pi;
+                    if (static_cast<u32>(*pi - '0') < 10) {
+                        digit *= 10;
+                        digit += *pi - '0';
+                    } else {
+                        u32 mask = (1 << digit) - 1;
+                        d |= ((s >> bits) & mask) << (32 - (bits + digit));
+                        bits += digit;
+                        digit = 0;
+                    }
+                }
+                writeU32(d);
+                psrc += 4;
+                break;
+            }
+            }
+        }
+    }
+}
+
+void MtREDataWriter::setU32(u32 bufofs, u32 n) {
+    [](unsigned int v, void* p) { typedef unsigned int t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(__builtin_bswap32(static_cast<unsigned int>(n)), &mBuffer[bufofs]);
 }
 

@@ -23,9 +23,12 @@ class MtVector2;
 class cFSMUnit;
 class cQuestTask;
 namespace nLayout { struct stLayoutID; }
+class sZoneStatus;
 class uBaseModel;
 class uDDOBaseModel;
 class uDDOModel;
+class uGUIMap;
+class uLargeEnemyCamera;
 
 // Declarations
 class cUseComp;
@@ -147,6 +150,9 @@ class sUnitManager : public cSystem
 {
     friend class cFSMUnit;
     friend class cQuestTask;
+    friend class sZoneStatus;
+    friend class uGUIMap;
+    friend class uLargeEnemyCamera;
 public:
     enum
     {
@@ -323,6 +329,30 @@ inline f32 sUnitManager::cLODDistData::getMed() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+template <typename T>
+T* sUnitManager::getUnit(u32 index) {
+    return static_cast<T*>(getUnitDTI(T::DTI, index));
+}
+
+inline MtObject* sUnitManager::getUnitDTI(MtDTI& dti, u32 index) {
+    u32 num = mRefArray.length();
+    if (num == 0 || index >= num) {
+        return nullptr;
+    }
+    MtObject* p = mRefArray[index];
+    if (p == nullptr) {
+        return nullptr;
+    }
+    return p->cast(dti);
+}
+
+inline estUnitType<uBaseModel, void> sUnitManager::getUnitDirect(u32 index) {
+    return mRefArray[index];
+}
+
+inline sUnitManager::cLODDistData::cLODDistData(f32 low, f32 med, sUnitManager* um) : mLow(low), mMed(med), mpOwner(um) {
+}
 
 inline void* cUseCompEnemy::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cUseCompEnemy::DTI)->memAlloc(sz, align, ::cUseCompEnemy::DTI.::MtDTI::getID());

@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uGUIChargesHUD.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -8,6 +9,9 @@
 #include "../../XFramework/cGUIInstance.h"
 #include "../../XFramework/cGUIObject.h"
 #include "../../XFramework/cResource.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/sGUI.h"
@@ -79,18 +83,22 @@ void uGUIChargesHUD::kill() {
     mpGUIRes = nullptr;
 }
 
-__attribute__((weak)) void uGUIChargesHUD::draw(cDraw* pDraw) {
-    DDON_STUB("uGUIChargesHUD::draw")
-    /* stub */
+void uGUIChargesHUD::draw(cDraw* pDraw) {
+    if ((static_cast<sGUIExt*>(sGUI::getInstance())->mSpecialUIF & 1u) != 0) {
+        return;
+    }
+    uGUIBase::draw(pDraw);
 }
 
-__attribute__((weak)) void uGUIChargesHUD::sync() {
-    DDON_STUB("uGUIChargesHUD::sync")
-    /* stub */
+void uGUIChargesHUD::sync() {
+    mRefCharges[1].update();
+    if (mIsUseEffect) {
+        const bool isCourceVisible = mRefCharges[1].mpInstance == nullptr || (mRefCharges[1].mpInstance->mAttr & 1) == 0;
+        mRefCharges[0].setNullVisible(isCourceVisible);
+    }
 }
 
 void uGUIChargesHUD::addData(u32 charges, u32 disp_flag, MT_CTSTR edit) {
-    // Approximate from the ELF
     mRefCharges[1].addData(charges, disp_flag, edit);
     mRefCharges[1].mSizeWFix = mRefCharges[1].mDefaultSize;
     (&mRefCharges[1])->update();
@@ -101,7 +109,6 @@ void uGUIChargesHUD::addData(u32 charges, u32 disp_flag, MT_CTSTR edit) {
 }
 
 void uGUIChargesHUD::addAttribute(u32 attr, u32 disp_flag) {
-    // Approximate from the ELF
     mRefCharges[1].addAttribute(attr, disp_flag);
     mRefCharges[1].mSizeWFix = mRefCharges[1].mDefaultSize;
     (&mRefCharges[1])->update();
@@ -127,7 +134,6 @@ void uGUIChargesHUD::updateInit() {
 }
 
 void uGUIChargesHUD::updateWait() {
-    // Approximate from the ELF
     (&mRefCharges[0])->update();
 }
 

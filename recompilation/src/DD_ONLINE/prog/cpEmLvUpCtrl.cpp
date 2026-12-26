@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cpEmLvUpCtrl.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -9,6 +10,9 @@
 #include "cpComponent.h"
 #include "cpEmParamCtrl.h"
 #include "../../generated/shared/nEnemy.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rEmLvUpParam.h"
 #include "uDDOModel.h"
 #include "uEnemy.h"
@@ -75,9 +79,27 @@ void cpEmLvUpCtrl::setResource(rEmLvUpParam* pRes) {
     pRes->addRef();
 }
 
-__attribute__((weak)) void cpEmLvUpCtrl::changeLv(u32 Lv, nEnemy::PARAM_RESET_TYPE resetType) {
-    DDON_STUB("cpEmLvUpCtrl::changeLv")
-    /* stub */
+void cpEmLvUpCtrl::changeLv(u32 Lv, nEnemy::PARAM_RESET_TYPE resetType) {
+    if (mpResource == nullptr) {
+        return;
+    }
+    if (mpLvUpParam == nullptr) {
+        return;
+    }
+    uDDOModel* t0 = mpModel;
+    if (t0 == nullptr) {
+        return;
+    }
+    if (!t0->mIsEnemy) {
+        return;
+    }
+    calcEmLvUpParam(Lv);
+    uEnemy* pEnemy = static_cast<uEnemy*>(t0);
+    cpEmParamCtrl* pEmParamCtrl = pEnemy->mpEmParamCtrl;
+    if (pEmParamCtrl == nullptr) {
+        return;
+    }
+    pEmParamCtrl->calcSetStatus(cpEmParamCtrl::TYPE_ALL, resetType);
 }
 
 __attribute__((weak)) void cpEmLvUpCtrl::calcEmLvUpParam(u32 Lv) {

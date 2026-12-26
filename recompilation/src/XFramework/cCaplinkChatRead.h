@@ -108,6 +108,14 @@ inline nCaplink::ChatReadReqCtx::ChatReadReqCtx() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline nCaplink::ChatReadReqCtx::JsonParser::JsonParser() {
+    // unproven
+}
+
+inline void nCaplink::ChatReadReqCtx::JsonParser::setParent(nCaplink::ChatReadReqCtx* parent) {
+    mpParent = parent;
+}
+
 inline void nCaplink::ChatReadReqCtx::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCaplink::ChatReadReqCtx::DTI)->memFree(p_addr);
 }

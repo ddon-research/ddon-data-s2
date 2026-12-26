@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cLeverGacha.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtObject.h"
@@ -8,6 +9,9 @@
 #include "cContextPlayerInfo.h"
 #include "cpInput.h"
 #include "cpPawnThink.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/sGUI.h"
 #include "sGUIExt.h"
 #include "sInputManager.h"

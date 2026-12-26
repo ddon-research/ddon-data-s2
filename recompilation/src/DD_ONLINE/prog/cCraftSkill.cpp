@@ -108,7 +108,6 @@ u32 cCraftSkill::getSpdRate(u32 type, u32 Lv) {
 }
 
 f32 cCraftSkill::getCostRate(u32 Total, u32 Num) {
-    // Approximate from the ELF
     if (mpCostResource != nullptr) {
         u32 v0_10 = mpCostResource->getDataNum();
         if (v0_10 != 0) {

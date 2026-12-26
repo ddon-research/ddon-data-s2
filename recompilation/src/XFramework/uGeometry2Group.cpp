@@ -26,7 +26,7 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) void uGeometry2Group::usage() {
+void uGeometry2Group::usage() {
 }
 
 const MtDTI& uGeometry2Group::getDTI() const {
@@ -38,12 +38,16 @@ void* uGeometry2Group::operator new(size_t sz, u32 align) {
 }
 
 uGeometry2Group::uGeometry2Group() {
-    DDON_STUB("uGeometry2Group::uGeometry2Group")
-    /* stub */
+    mpRGeometryGroup = nullptr;
+    mGeometryGroupArray.setAutoDelete(true);
+    mGeometryGroupArray.setAutoCreate(&uGeometry2::DTI, true);
+    mpDelayJobHandle = nullptr;
+    mFlgMultiThread = true;
+    mMultiThreadGroupNumMin = MULTI_THREAD_GROUP_NUM_MIN;
+    mGeometryDTI.setSelectDti(&uGeometry2::DTI);
 }
 
-__attribute__((noinline)) uGeometry2Group::~uGeometry2Group() {
-    // Approximate from the ELF
+uGeometry2Group::~uGeometry2Group() {
     if (mpRGeometryGroup != nullptr) {
         mpRGeometryGroup->release();
         mpRGeometryGroup = nullptr;
@@ -103,24 +107,57 @@ void uGeometry2Group::setup() {
     this->cUnit::setup();
 }
 
-__attribute__((weak)) void uGeometry2Group::move() {
-    DDON_STUB("uGeometry2Group::move")
-    /* stub */
+void uGeometry2Group::move() {
+    if (!mOwnerSystem.isEnableOwner()) {
+        kill();
+        return;
+    }
+    u32 i;
+    const u32 GroupNum = mGeometryGroupArray.length();
+    if (mFlgMultiThread && GroupNum > mMultiThreadGroupNumMin) {
+        for (i = 0; i < GroupNum; i++) {
+            mpDelayJobHandle[i] = sMain::getInstance()->addDelayJob(this, static_cast<MT_MFUNC32>(&uGeometry2Group::updateGeometry), i);
+        }
+        for (i = 0; i < GroupNum; i++) {
+            sMain::getInstance()->blockJob(mpDelayJobHandle[i]);
+        }
+    } else {
+        for (i = 0; i < GroupNum; i++) {
+            updateGeometry(i);
+        }
+    }
 }
 
-__attribute__((weak)) void uGeometry2Group::sync() {
-    DDON_STUB("uGeometry2Group::sync")
-    /* stub */
+void uGeometry2Group::sync() {
+    const u32 GroupNum = mGeometryGroupArray.length();
+    for (u32 i = 0; i < GroupNum; i++) {
+        if (i < mGeometryGroupArray.length()) {
+            uGeometry2* pNowGeometry = static_cast<uGeometry2*>(mGeometryGroupArray[i]);
+            if (pNowGeometry) {
+                pNowGeometry->sync();
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void uGeometry2Group::moveAfter() {
-    DDON_STUB("uGeometry2Group::moveAfter")
-    /* stub */
+void uGeometry2Group::moveAfter() {
+    const u32 GroupNum = getGeometryGroupNum();
+    for (u32 i = 0; i < GroupNum; i++) {
+        uGeometry2* pNowGeometry = getGeometryGroup(i);
+        if (pNowGeometry != nullptr) {
+            pNowGeometry->moveAfter();
+        }
+    }
 }
 
-__attribute__((weak)) void uGeometry2Group::draw(cDraw* pdraw) {
-    DDON_STUB("uGeometry2Group::draw")
-    /* stub */
+void uGeometry2Group::draw(cDraw* pdraw) {
+    const u32 GroupNum = getGeometryGroupNum();
+    for (u32 i = 0; i < GroupNum; i++) {
+        uGeometry2* pNowGeometry = getGeometryGroup(i);
+        if (pNowGeometry != nullptr) {
+            pNowGeometry->draw(pdraw);
+        }
+    }
 }
 
 void uGeometry2Group::registOwner(uModel* pOwner) {
@@ -145,8 +182,7 @@ void uGeometry2Group::registOwner(uModel* pOwner) {
     }
 }
 
-__attribute__((weak)) bool uGeometry2Group::loadResource(rGeometry2Group* pRGeometryGroup) {
-    // Approximate from the ELF
+bool uGeometry2Group::loadResource(rGeometry2Group* pRGeometryGroup) {
     if (mpRGeometryGroup != nullptr) {
         mpRGeometryGroup->release();
         mpRGeometryGroup = nullptr;
@@ -192,9 +228,36 @@ __attribute__((weak)) bool uGeometry2Group::loadResource(rGeometry2Group* pRGeom
     return true;
 }
 
-__attribute__((weak)) void uGeometry2Group::restoreGeometryFromResource() {
-    DDON_STUB("uGeometry2Group::restoreGeometryFromResource")
-    /* stub */
+void uGeometry2Group::restoreGeometryFromResource() {
+    if (mpRGeometryGroup != nullptr) {
+        u32 i;
+        const u32 GroupNum = getGeometryGroupNum();
+        const u32 RGroupNum = mpRGeometryGroup->getGeometryResourceNum();
+        if (RGroupNum == 0) {
+            mGeometryGroupArray.resize(0);
+            return;
+        }
+        if (RGroupNum != GroupNum) {
+            mGeometryGroupArray.resize(RGroupNum);
+            if (RGroupNum > GroupNum) {
+                const u32 LoopNum = RGroupNum - GroupNum;
+                for (i = 0; i < LoopNum; i++) {
+                    uGeometry2* pNowGeometry = getGeometryGroup(GroupNum + i);
+                    if (pNowGeometry != nullptr) {
+                        pNowGeometry->setParentGeometryGroup(this);
+                        pNowGeometry->registOwner(getRegistOwner());
+                    }
+                }
+            }
+        }
+        for (i = 0; i < RGroupNum; i++) {
+            uGeometry2* pNowGeometry = getGeometryGroup(i);
+            rGeometry2* pRNowGeometry = mpRGeometryGroup->getGeometryResource(i);
+            if (pNowGeometry != nullptr && pRNowGeometry != nullptr) {
+                pNowGeometry->loadResource(pRNowGeometry);
+            }
+        }
+    }
 }
 
 uGeometry2* uGeometry2Group::getGeometryGroup(u32 GroupIndex) {
@@ -255,9 +318,13 @@ void uGeometry2Group::evLoadResource() {
     restoreGeometryFromResource();
 }
 
-__attribute__((weak)) void uGeometry2Group::updateGeometry(u32 GeometryIndex) {
-    DDON_STUB("uGeometry2Group::updateGeometry")
-    /* stub */
+void uGeometry2Group::updateGeometry(u32 GeometryIndex) {
+    if (GeometryIndex < mGeometryGroupArray.mLength) {
+        uGeometry2* pNowGeometry = static_cast<uGeometry2*>(mGeometryGroupArray.mpArray[GeometryIndex]);
+        if (pNowGeometry != nullptr) {
+            pNowGeometry->move();
+        }
+    }
 }
 
 void uGeometry2Group::setResourceForUI(cResource* pRGeometryGroup) {
@@ -272,8 +339,11 @@ inline uGeometry2Group::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 
 uGeometry2Group::MyDTI uGeometry2Group::DTI("uGeometry2Group", &::uGeometry2Base::DTI, 192ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGeometry2Group::MyDTI::newInstance() const {
-    DDON_STUB("uGeometry2Group::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGeometry2Group::MyDTI::newInstance() const {
+    return new (16u) uGeometry2Group;
+}
+
+inline uModel* uGeometry2Group::getRegistOwner() const {
+    return static_cast<uModel*>(mOwnerSystem.getRegistOwner());
 }
 

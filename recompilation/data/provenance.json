@@ -1,0 +1,58 @@
+{
+  "golden": "golden/040-t1889",
+  "notes": "stripped",
+  "run": "output_2026-12-26_024_merge1889",
+  "verification": {
+    "date": "2026-12-26",
+    "elf_sha256": "4236f598acc8f15893181455ed195e39dfa4dbfda4eeda8b56fcbd82312c63c0",
+    "generator_commit": "a1e1e290d36d61c610bdd8dae953e2f8d3ef813a",
+    "golden": "golden/040-t1889",
+    "golden_commit": "a1e1e290d36d61c610bdd8dae953e2f8d3ef813a",
+    "routes": [
+      {
+        "compiler": "Clang 23.1.8 (C:/msys64/clang64/bin/clang++.exe)",
+        "exit": 0,
+        "route": "openorbis",
+        "tests": null
+      },
+      {
+        "compiler": "Clang 23.1.8 (C:/msys64/clang64/bin/clang++.exe)",
+        "exit": 0,
+        "game_files": "passed",
+        "route": "windows",
+        "tests": {
+          "failed": 0,
+          "passed": 2,
+          "skipped": 0
+        }
+      },
+      {
+        "compiler": "clang version 18.1.6 (PS4 clang version 12.00.0.543 480f10f9 selfhost)",
+        "exit": 0,
+        "route": "ps4",
+        "tests": null
+      },
+      {
+        "compiler": "Clang 23.1.7 (/usr/sbin/clang++)",
+        "exit": 0,
+        "route": "wsl",
+        "tests": {
+          "failed": 0,
+          "passed": 1,
+          "skipped": 1
+        }
+      },
+      {
+        "compiler": "Clang 23.1.7 (/usr/sbin/clang++)",
+        "exit": 0,
+        "game_files": "passed",
+        "route": "linux",
+        "tests": {
+          "failed": 0,
+          "passed": 2,
+          "skipped": 0
+        }
+      }
+    ]
+  }
+}

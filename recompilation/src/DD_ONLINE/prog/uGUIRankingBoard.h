@@ -514,11 +514,20 @@ inline uGUIRankingBoard::cRankingItem::cRankingItem() {
     this->mpInstNull = nullptr;
 }
 
-inline uGUIRankingBoard::stMyRanking::stMyRanking() {
-}
-
 inline void* uGUIRankingBoard::cListInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline uGUIRankingBoard::cListInfo::cListInfo() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
+    this->mBoardId = 0;
+    this->mQuestId = 0;
+    this->mState = 0;
+    this->mIsLoadQuestName = false;
+    this->mRegisterdNum = 0;
+    this->mBeginTime = 0;
+    this->mEndTime = 0;
+    this->mExpireTime = 0;
+    this->mModifiedTime = 0;
 }
 
 inline void* uGUIRankingBoard::cRankingInfo::operator new(size_t sz, void* p_addr) {
@@ -532,6 +541,168 @@ inline uGUIRankingBoard::cRankingInfo::cRankingInfo() : uGUIBase::cScrollListInf
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "Protocol/PacketData/Ranking.h"
+#include "cMenuBase.h"
+#include "sMenu.h"
+
+inline void uGUIRankingBoard::adjustRankTab() {
+    u32 pos = getCtrlPos(mpTabCtrl);
+    if (pos < TAB_NUM) {
+        mRank.mTab.setFocus(pos, true, true);
+    }
+}
+
+inline void uGUIRankingBoard::changePage(u32 in_page) {
+    if (mReqPage != in_page) {
+        mReqPage = in_page;
+        mRank.mListCtrl.resetPos();
+        if (mReqTab == TAB_WHOLE) {
+            setRequest(REQ_FLAG_GET_DATA_RANK);
+            requestServer();
+        }
+    }
+    setFlowId(FLOW_GET_RANK);
+}
+
+inline void uGUIRankingBoard::decideList() {
+    setFlowId(FLOW_GET_RANK);
+}
+
+inline void uGUIRankingBoard::decideRank() {
+    setFlowId(FLOW_STATUS);
+}
+
+inline void uGUIRankingBoard::eventAdjustCursor() {
+    switch (mFlowId) {
+    case FLOW_LIST:
+        adjustListCursor();
+        setupRankBase();
+        resetList();
+        break;
+    case FLOW_RANK:
+        adjustRankCursor();
+        break;
+    }
+}
+
+inline void uGUIRankingBoard::eventCancel() {
+    switch (mFlowId) {
+    case FLOW_LIST:
+        setFlowId(FLOW_END);
+        break;
+    case FLOW_GET_RANK:
+        mReqType = TYPE_DEFAULT;
+        setCtrlPos(mpTypeCtrl, 0);
+    case FLOW_RANK:
+        cancelRank();
+        break;
+    }
+}
+
+inline void uGUIRankingBoard::eventDecide() {
+    switch (mFlowId) {
+    case FLOW_LIST:
+        decideList();
+        break;
+    case FLOW_RANK:
+        decideRank();
+        break;
+    }
+}
+
+inline void uGUIRankingBoard::eventPage() {
+    if (mFlowId == FLOW_RANK) {
+        changePage(getCtrlPos(mpPageCtrl));
+    }
+}
+
+inline MtAllocator* uGUIRankingBoard::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIRankingBoard::DTI);
+}
+
+inline s32 uGUIRankingBoard::getCtrlPos(cControl* pCtrl) {
+    return pCtrl != nullptr ? pCtrl->getCurrentPos() : 0;
+}
+
+inline uGUIRankingBoard::cListInfo* uGUIRankingBoard::getListInfo(u32 index) {
+    return static_cast<cListInfo*>(mList.mListCtrl.getInfo(index));
+}
+
+inline uGUIRankingBoard::cListInfo* uGUIRankingBoard::getListInfo() {
+    return getListInfo(getCtrlPos(mList.mListCtrl.getCtrl()));
+}
+
+inline bool uGUIRankingBoard::isRequest(u32 flag) {
+    return (mRequestFlag & flag) != 0;
+}
+
+inline void* uGUIRankingBoard::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uGUIRankingBoard::DTI.getID());
+}
+
+inline void uGUIRankingBoard::setCtrlFocus(cControl* pCtrl, bool isFocus) {
+    if (pCtrl != nullptr) {
+        pCtrl->setFocus(isFocus);
+    }
+}
+
+inline void uGUIRankingBoard::setCtrlPos(cControl* pCtrl, s32 pos) {
+    if (pCtrl != nullptr) {
+        pCtrl->setCurrentPos(pos, false);
+    }
+}
+
+inline void uGUIRankingBoard::setRequest(u32 flag) {
+    mRequestFlag |= 1u << flag;
+}
+
+inline void uGUIRankingBoard::setupPointerDefaultPos() {
+    cGUIObject* t1 = getObjectFromId(mList.mList[0].mpInstAnim, 4u);
+    mList.mPointerPos = getObjectScreenPos(t1, MtVector3::Zero);
+    mRank.mPointerPos = getInstanceScreenPos(mRank.mList[0].mpInstAnim, MtVector3::Zero);
+}
+
+inline void uGUIRankingBoard::setupStatus() {
+    const u32 pos = getCtrlPos(mRank.mListCtrl.getCtrl());
+    if (mpRankList == nullptr || mpRankList->length() <= pos) {
+        setFlowId(FLOW_RANK);
+        return;
+    }
+    const CDataRankingData* pData = mpRankList->at(pos);
+    sMenu::getInstance()->getMenuDispStatus()->initDispStatus(cMenuDispStatus::DISP_TYPE_CARD, cMenuDispStatus::CHAR_TYPE_PLAYER, pData->m_CommunityCharacterBaseInfo.m_unCharacterID, cMenuDispStatus::PAWN_TYPE_MAIN, getNextBasePointerPriority(), false);
+}
+
+inline void uGUIRankingBoard::setupTimeStr(s64 in_time) {
+    MtTime time(in_time);
+    MtString str;
+    cGUIUtility::makeDateTimeString(time, str, 0x38);
+    setMsgAnalyzerWork(0, str);
+}
+
+inline uGUIRankingBoard::uGUIRankingBoard() : uGUIBase(1u, false), mpGUIRes(nullptr), mpGMDRes(nullptr), mpInstNull(nullptr), mRequestFlag(0u), mFlowId(FLOW_NONE), mReqIndex(0xFFFFFFFFu), mReqPage(0u), mReqTab(TAB_WHOLE), mReqType(TYPE_DEFAULT), mMyRank(), mpDecideCtrl(nullptr), mpCancelCtrl(nullptr), mpTypeCtrl(nullptr), mpPageCtrl(nullptr), mpTabCtrl(nullptr), mpRankList(nullptr), mpMyRankList(nullptr), mIsCompleteRequest(false), mIsUpdateNextFrame(false), mIsRankReq(true), mReqNo(0), mSaveRankPos(0), mSaveFlowId(FLOW_NONE), mLastUpdateTime(0) {
+    mCharIdList.setAutoDelete(true);
+    setEndType(ENDTYPE_EXIT);
+    setArcTag(rArchiveListArray::convTagId("uGUIRankingBoard"), 0u, false);
+    setOpenSE(36u);
+}
+
+inline uGUIRankingBoard::stMyRanking::stMyRanking() {
+    mpInstAnim = nullptr;
+    mpObjNullMyRank = nullptr;
+    mpObjMsgSortRank = nullptr;
+    mpObjMsgRanking = nullptr;
+    mpObjMsgRankingUnit = nullptr;
+    mpObjMsgName = nullptr;
+    mpObjMsgClanName = nullptr;
+    mpObjMsgPt = nullptr;
+    mpObjMsgPtUnit = nullptr;
+    mpObjMsgPlInfo = nullptr;
+    mpObjNullState = nullptr;
+    mpObjMsgState = nullptr;
+    mpObjNullNotJoin = nullptr;
+    mpObjMsgNotJoin = nullptr;
+    mpObjNullLastcount = nullptr;
+}
 
 inline void uGUIRankingBoard::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIRankingBoard::DTI)->memFree(p_addr);
@@ -551,6 +722,10 @@ inline void* uGUIRankingBoard::cRankingItem::operator new(size_t sz, u32 align) 
 
 inline void uGUIRankingBoard::cRankingItem::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIRankingBoard::cRankingItem::DTI)->memFree(p_addr);
+}
+
+inline void* uGUIRankingBoard::cListInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIRankingBoard::cListInfo::DTI)->memAlloc(sz, align, ::uGUIRankingBoard::cListInfo::DTI.::MtDTI::getID());
 }
 
 inline void uGUIRankingBoard::cListInfo::operator delete(void* p_addr) {

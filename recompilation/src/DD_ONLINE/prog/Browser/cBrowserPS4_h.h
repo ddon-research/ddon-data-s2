@@ -33,6 +33,7 @@ using u32 = unsigned int;
 
 class cBrowserKeepString : public MtObject
 {
+    friend class cBrowserPS4;
 public:
     class MyDTI;
     struct stString;
@@ -202,6 +203,54 @@ inline cBrowserRenderDevicePS4* cBrowserPS4::getRenderDevice() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../../MT/MtAllocator.h"
 #include "../../../MT/MtMemoryAllocator.h"
+
+#include <string.h>
+inline cBrowserKeepString::cBrowserKeepString() : mKeepMaxNum(10u) {
+    init();
+}
+
+inline cBrowserKeepString::cBrowserKeepString(u32 KeepMaxNum) : mKeepMaxNum(KeepMaxNum) {
+    init();
+}
+
+inline void cBrowserKeepString::finalize() {
+    if (mpStringBuff != nullptr) {
+        getAllocator()->memFree(mpStringBuff);
+    }
+}
+
+inline MtAllocator* cBrowserKeepString::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cBrowserKeepString::DTI);
+}
+
+inline void cBrowserKeepString::init() {
+    mIndex = 0u;
+    mpStringBuff = static_cast<stString*>(getAllocator()->memAlloc(sizeof(stString) * mKeepMaxNum, 16u));
+    if (mpStringBuff != nullptr) {
+        memset(mpStringBuff, 0, sizeof(stString) * mKeepMaxNum);
+    }
+}
+
+inline void* cBrowserKeepString::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cBrowserKeepString::DTI.getID());
+}
+
+inline void cBrowserPS4::reset_member() {
+    memset(&m_dev, 0, sizeof(m_dev));
+    memset(&m_dx, 0, sizeof(m_dx));
+    m_memptr = nullptr;
+    m_memsiz = 0;
+    m_ini = 0;
+    m_flg = 0;
+    m_dspx = 0;
+    m_dspy = 0;
+    m_dspw = 0;
+    m_dsph = 0;
+    m_texw = 0;
+    m_texh = 0;
+    m_vel = 0.0f;
+    m_accfrm = 0;
+}
 
 inline void cBrowserKeepString::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cBrowserKeepString::DTI)->memFree(p_addr);

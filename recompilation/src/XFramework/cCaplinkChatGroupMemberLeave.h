@@ -105,6 +105,14 @@ inline nCaplink::ChatGroupMemberLeaveReqCtx::ChatGroupMemberLeaveReqCtx() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline nCaplink::ChatGroupMemberLeaveReqCtx::JsonParser::JsonParser() {
+    // unproven
+}
+
+inline void nCaplink::ChatGroupMemberLeaveReqCtx::JsonParser::setParent(nCaplink::ChatGroupMemberLeaveReqCtx* parent) {
+    mpParent = parent;
+}
+
 inline void nCaplink::ChatGroupMemberLeaveReqCtx::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCaplink::ChatGroupMemberLeaveReqCtx::DTI)->memFree(p_addr);
 }

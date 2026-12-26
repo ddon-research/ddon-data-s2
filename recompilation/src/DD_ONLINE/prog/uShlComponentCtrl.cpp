@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uShlComponentCtrl.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -14,6 +15,9 @@
 #include "cpShlBase.h"
 #include "cpShlCollision.h"
 #include "cpShlCondition.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/sEffect.h"
 #include "sEffectExt.h"
 #include "../../XFramework/sSound.h"
@@ -31,7 +35,7 @@ MtDTI& cShlParamComponentCtrl::getShlDTI() const {
     return uShlComponentCtrl::DTI;
 }
 
-__attribute__((noinline)) cShlParamComponentCtrl::~cShlParamComponentCtrl() {
+cShlParamComponentCtrl::~cShlParamComponentCtrl() {
     for (u32 i = 0; i < mShlComponent.mLength; i++) {
         delete mShlComponent.mpArray[i];
     }
@@ -48,17 +52,20 @@ void cShlParamComponentCtrl::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mShlComponent", static_cast<MtObject*>(&mShlComponent), 0u, 0u);
 }
 
-__attribute__((weak)) void cShlParamComponentCtrl::copy(const cShlParamBase* pParam) {
-    DDON_STUB("cShlParamComponentCtrl::copy")
-    /* stub */
+void cShlParamComponentCtrl::copy(const cShlParamBase* pParam) {
+    cShlParamBase::copy(pParam);
+    const cShlParamComponentCtrl* pSrc = static_cast<const cShlParamComponentCtrl*>(pParam);
+    mShlComponent.deleteAll(true);
+    for (u32 i = 0; i < pSrc->mShlComponent.length(); i++) {
+        cShlParamComponent* pComp = pSrc->mShlComponent[i];
+        cShlParamComponent* pDest = static_cast<cShlParamComponent*>(pComp->getDTI().newInstance());
+        pDest->copy(pComp);
+        mShlComponent.add(pDest);
+    }
 }
 
-inline cShlParamComponentCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cShlParamComponentCtrl::MyDTI cShlParamComponentCtrl::DTI("cShlParamComponentCtrl", &::cShlParamBase::DTI, 384ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cShlParamComponentCtrl::MyDTI::newInstance() const {
-    return new (MtMemoryAllocator::getAllocator(cShlParamComponentCtrl::DTI)->memAlloc(sizeof(cShlParamComponentCtrl), 16u, cShlParamComponentCtrl::DTI.getID())) cShlParamComponentCtrl;
+MtObject* cShlParamComponentCtrl::MyDTI::newInstance() const {
+    return new (16u) cShlParamComponentCtrl;
 }
 
 const MtDTI& uShlComponentCtrl::getDTI() const {
@@ -66,7 +73,6 @@ const MtDTI& uShlComponentCtrl::getDTI() const {
 }
 
 uShlComponentCtrl::~uShlComponentCtrl() {
-    // Approximate from the ELF
     if (mShlComponent.mLength != 0) {
         u32 v0_0 = mShlComponent.mLength;
         unsigned int i0_3 = 0;
@@ -94,13 +100,20 @@ uShlComponentCtrl::~uShlComponentCtrl() {
     mShlComponent.mLength = 0;
 }
 
-__attribute__((weak)) void uShlComponentCtrl::initSub() {
-    DDON_STUB("uShlComponentCtrl::initSub")
-    /* stub */
+void uShlComponentCtrl::initSub() {
+    uShlBase::initSub();
+    const cShlParamComponentCtrl* pParam = static_cast<const cShlParamComponentCtrl*>(getShlParamBase());
+    for (u32 i = 0; i < pParam->mShlComponent.length(); i++) {
+        cShlParamComponent* pCompParam = pParam->mShlComponent[i];
+        cpShlBase* pComp = static_cast<cpShlBase*>(pCompParam->getComponentDTI().newInstance());
+        pComp->setOwner(this);
+        pComp->setParam(pCompParam);
+        pComp->initSub();
+        mShlComponent.add(pComp);
+    }
 }
 
 void uShlComponentCtrl::updateSub() {
-    // Approximate from the ELF
     u32 i = 0;
     if (mShlComponent.mLength != 0) {
         do {
@@ -110,18 +123,100 @@ void uShlComponentCtrl::updateSub() {
     }
 }
 
-__attribute__((weak)) void uShlComponentCtrl::setCollisionSub(s32 seqNo, s32 groupNo, s32 atckNo, s32 shared_uid) {
-    DDON_STUB("uShlComponentCtrl::setCollisionSub")
-    /* stub */
+void uShlComponentCtrl::setCollisionSub(s32 seqNo, s32 groupNo, s32 atckNo, s32 shared_uid) {
+    const cShlParamCompCollision* pParamCollision = nullptr;
+    for (u32 i = 0; i < mShlComponent.length(); i++) {
+        cpShlCollision* pComp = static_cast<cpShlCollision*>(mShlComponent[i]->cast(cpShlCollision::DTI));
+        if (pComp != nullptr) {
+            pParamCollision = static_cast<const cShlParamCompCollision*>(pComp->getParam());
+            break;
+        }
+    }
+    if (pParamCollision != nullptr) {
+        s32 atNo = -1;
+        switch (getCollisionIndex()) {
+        case 0:
+            seqNo = pParamCollision->seq_0;
+            atNo = pParamCollision->at_0;
+            shared_uid = pParamCollision->shared_uid_0;
+            break;
+        case 1:
+            seqNo = pParamCollision->seq_1;
+            atNo = pParamCollision->at_1;
+            shared_uid = pParamCollision->shared_uid_1;
+            break;
+        case 2:
+            seqNo = pParamCollision->seq_2;
+            atNo = pParamCollision->at_2;
+            shared_uid = pParamCollision->shared_uid_2;
+            break;
+        default:
+            seqNo = pParamCollision->seq_0;
+            atNo = pParamCollision->at_0;
+            shared_uid = pParamCollision->shared_uid_0;
+            break;
+        }
+        if (seqNo == -1) {
+            return;
+        }
+        if (atNo != -1) {
+            if (mpAtkNode != nullptr) {
+                mpAtkNode->setAttackParamFromAttackNo(atNo);
+            }
+        }
+    }
+    uShlBase::setCollisionSub(seqNo, groupNo, atckNo, shared_uid);
 }
 
-__attribute__((weak)) u32 uShlComponentCtrl::getCollisionIndex() const {
-    DDON_STUB("uShlComponentCtrl::getCollisionIndex")
-    return {};
+u32 uShlComponentCtrl::getCollisionIndex() const {
+    if (mShlComponent.mLength != 0) {
+        unsigned int i0_3 = 0;
+        const MtDTI* v1_0;
+        for (;;) {
+            MtObject* v1_9 = mShlComponent.mpArray[i0_3];
+            const MtDTI& t0 = v1_9->getDTI();
+            MT_CTSTR v1_1 = cpShlCollision::DTI.mName;
+            v1_0 = &t0;
+            for (;;) {
+                if (v1_1 == v1_0->mName) {
+                    if (v1_9 != nullptr) {
+                        cpShlCollision* pComp = static_cast<cpShlCollision*>(v1_9);
+                        const cShlParamCompCollision* pParamCollision = static_cast<const cShlParamCompCollision*>(static_cast<cpShlBase*>(v1_9)->getParam());
+                        if (pParamCollision != nullptr) {
+                            if (pParamCollision->colTimer_0 > mTimer) {
+                                return 0;
+                            } else {
+                                if (pParamCollision->colTimer_1 > mTimer) {
+                                    return 1;
+                                } else {
+                                    return 2;
+                                }
+                            }
+                        } else {
+                            return this->uShlBase::getCollisionIndex();
+                        }
+                    } else {
+                        break;
+                    }
+                } else {
+                    if (v1_0->mpParent != nullptr) {
+                        v1_0 = v1_0->mpParent;
+                    } else {
+                        break;
+                    }
+                }
+            }
+            if ((i0_3 + 1u) < mShlComponent.mLength) {
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    return this->uShlBase::getCollisionIndex();
 }
 
 void uShlComponentCtrl::kill() {
-    // Approximate from the ELF
     if (mShlComponent.mLength == 0) {
         this->uShlBase::kill();
         return;
@@ -135,7 +230,6 @@ void uShlComponentCtrl::kill() {
 }
 
 void uShlComponentCtrl::callbackReplaceHitInfo_Atk(cHitInfo* pHitInfo) {
-    // Approximate from the ELF
     u32 i = 0;
     if (mShlComponent.mLength != 0) {
         do {
@@ -153,7 +247,6 @@ void uShlComponentCtrl::setEffectEpvTimer(f32 timer) {
 }
 
 const cShlParamCompCondition* uShlComponentCtrl::getParamCondition() const {
-    // Approximate from the ELF
     const cShlParamComponent* v4_0;
     if (mShlComponent.mLength == 0) {
         v4_0 = nullptr;
@@ -193,18 +286,54 @@ const cShlParamCompCondition* uShlComponentCtrl::getParamCondition() const {
     return static_cast<const cShlParamCompCondition*>(v4_0);
 }
 
-__attribute__((weak)) const cpShlBase* uShlComponentCtrl::getShlComponent(MtDTI& dti) const {
-    DDON_STUB("uShlComponentCtrl::getShlComponent")
-    return nullptr;
+const cpShlBase* uShlComponentCtrl::getShlComponent(MtDTI& dti) const {
+    MtObject* v3_8;
+    if (mShlComponent.mLength == 0) {
+        v3_8 = nullptr;
+    } else {
+        unsigned int i0_3 = 0;
+        const MtDTI* v1_0;
+        for (;;) {
+            MtObject* v1_9 = mShlComponent.mpArray[i0_3];
+            const MtDTI& t0 = v1_9->getDTI();
+            MT_CTSTR v1_1 = dti.mName;
+            v1_0 = &t0;
+            for (;;) {
+                if (v1_1 != v1_0->mName) {
+                    if (v1_0->mpParent != nullptr) {
+                        v1_0 = v1_0->mpParent;
+                    } else {
+                        break;
+                    }
+                } else {
+                    if (v1_9 != nullptr) {
+                        v3_8 = v1_9;
+                        return static_cast<const cpShlBase*>(v3_8);
+                    } else {
+                        break;
+                    }
+                }
+            }
+            if ((i0_3 + 1u) < mShlComponent.mLength) {
+                i0_3 += 1u;
+            } else {
+                v3_8 = nullptr;
+                break;
+            }
+        }
+    }
+    return static_cast<const cpShlBase*>(v3_8);
 }
 
-__attribute__((weak)) bool uShlComponentCtrl::hasCondition() const {
-    DDON_STUB("uShlComponentCtrl::hasCondition")
-    return {};
+bool uShlComponentCtrl::hasCondition() const {
+    const cShlParamCompCondition* pParam = getParamCondition();
+    if (pParam == nullptr) {
+        return false;
+    }
+    return pParam->isCondition;
 }
 
 u32 uShlComponentCtrl::getOwnerSkillLv() const {
-    // Approximate from the ELF
     unsigned int v4_10;
     if (mShlComponent.mLength == 0) {
         v4_10 = 1;
@@ -248,13 +377,17 @@ void uShlComponentCtrl::requestSe(u32 reqNo, MtObject* thisObj, const MtVector3&
     static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(getSeResource(), reqNo, thisObj, postion);
 }
 
+MtObject* uShlComponentCtrl::MyDTI::newInstance() const {
+    return new (MtMemoryAllocator::getAllocator(uShlComponentCtrl::DTI)->memAlloc(sizeof(uShlComponentCtrl), 16u, uShlComponentCtrl::DTI.getID())) uShlComponentCtrl;
+}
+
 inline uShlComponentCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uShlComponentCtrl::MyDTI uShlComponentCtrl::DTI("uShlComponentCtrl", &::uShlBase::DTI, 10960ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uShlComponentCtrl::MyDTI::newInstance() const {
-    return new (MtMemoryAllocator::getAllocator(uShlComponentCtrl::DTI)->memAlloc(sizeof(uShlComponentCtrl), 16u, uShlComponentCtrl::DTI.getID())) uShlComponentCtrl;
-}
+inline cShlParamComponentCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cShlParamComponentCtrl::MyDTI cShlParamComponentCtrl::DTI("cShlParamComponentCtrl", &::cShlParamBase::DTI, 384ul, 0u, 0u);
 
 template MtTypedArray<cpShlBase>::~MtTypedArray();
 

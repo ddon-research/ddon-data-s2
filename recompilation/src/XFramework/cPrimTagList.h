@@ -15,6 +15,7 @@ class MtObject;
 class MtProperty;
 class MtPropertyList;
 class MtUI;
+class cPrim;
 class cPrimBuffer;
 namespace nPrim { struct DepthOrder; }
 namespace nPrim { struct Material; }
@@ -33,6 +34,7 @@ using u32 = unsigned int;
 
 class cPrimTagList : public cPrimObj
 {
+    friend class cPrim;
     friend class sPrimitive;
 public:
     class MyDTI;
@@ -145,6 +147,52 @@ inline cPrimTagList::IndexTag::IndexTag() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline s32 cPrimTagList::addTag(const cPrimTagList::PrimTag& tag) {
+    if (mCurrentTagSize + 1 > mTagSize) {
+        return nPrim::PRIM_TAG_ERR_MAX;
+    }
+    u32 state_no = mCurrentStack - 1;
+    *mpCurrentTagPtr = tag;
+    
+    mpCurrentIdxPtr->prim_addr = mpCurrentTagPtr;
+    mpCurrentIdxPtr->depth = mpCurrentTagPtr->depth;
+    mpCurrentTagPtr++;
+    mpCurrentIdxPtr++;
+    mCurrentTagSize++;
+    mStack[state_no].tag_num++;
+    return nPrim::PRIM_ERR_NONE;
+}
+
+inline void cPrimTagList::assignTags(u32 n_tags, cPrimTagList::PrimTag* p_tag, cPrimTagList::IndexTag* p_itag) {
+    // unproven
+    mpTags = p_tag;
+    mpSorted = p_itag;
+    mTagSize = n_tags;
+    clearTag();
+}
+
+inline cPrimTagList::ObjState* cPrimTagList::getCurrentState() {
+    // unproven
+    return &mStack[mCurrentStack - 1];
+}
+
+inline cPrimTagList::PrimTag::PrimTag(const nPrim::Material& mat, const nPrim::DepthOrder& dp, cPrimBuffer* pp, void* pm, void* va, void* ia, u32 v_cnt, u32 i_cnt) : material(mat), depth(dp), p_primbuffer(pp), p_metadata(pm), v_addr(va), i_addr(ia), vtx_cnt(v_cnt), idx_cnt(i_cnt) {
+}
+
+inline cPrimTagList::PrimTag& cPrimTagList::PrimTag::operator=(const cPrimTagList::PrimTag& tag) {
+    // unproven
+    material = tag.material;
+    material.pad = 0;
+    depth = tag.depth;
+    p_primbuffer = tag.p_primbuffer;
+    p_metadata = tag.p_metadata;
+    v_addr = tag.v_addr;
+    i_addr = tag.i_addr;
+    vtx_cnt = tag.vtx_cnt;
+    idx_cnt = tag.idx_cnt;
+    return *this;
+}
 
 inline void cPrimTagList::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cPrimTagList::DTI)->memFree(p_addr);

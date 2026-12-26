@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "rAIPawnActNoSwitch.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -8,6 +9,9 @@
 #include "../../MT/MtObject.h"
 #include "../../generated/shared/nDDOIO.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rTbl2.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
@@ -28,7 +32,7 @@ inline cAIPawnActNoSwitch::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 
 cAIPawnActNoSwitch::MyDTI cAIPawnActNoSwitch::DTI("cAIPawnActNoSwitch", &::MtObject::DTI, 24ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cAIPawnActNoSwitch::MyDTI::newInstance() const {
+MtObject* cAIPawnActNoSwitch::MyDTI::newInstance() const {
     return new (16u) cAIPawnActNoSwitch;
 }
 
@@ -37,16 +41,14 @@ const MtDTI& rAIPawnActNoSwitch::getDTI() const {
 }
 
 rAIPawnActNoSwitch::~rAIPawnActNoSwitch() {
-    // Approximate from the ELF
 }
 
-__attribute__((weak)) bool rAIPawnActNoSwitch::loadCore(MtDataReader& r) {
+bool rAIPawnActNoSwitch::loadCore(MtDataReader& r) {
     u32 magic = r.readU32();
     return this->::rTbl2<cAIPawnActNoSwitch>::loadCore(r);
 }
 
 bool rAIPawnActNoSwitch::loadData(MtDataReader& r, cAIPawnActNoSwitch* pData) {
-    // Approximate from the ELF
     pData->mEmActNo = r.readU32();
     pData->mPwActNo = r.readU32();
     cPwActSwTypeFlag* held0 = &pData->mTypeFlag;
@@ -63,7 +65,7 @@ u32 rAIPawnActNoSwitch::getDataVersion() const {
     return 5;
 }
 
-__attribute__((weak)) const cAIPawnActNoSwitch* rAIPawnActNoSwitch::searchAIPawnActNoSwitch(u32 thkActNo) const {
+const cAIPawnActNoSwitch* rAIPawnActNoSwitch::searchAIPawnActNoSwitch(u32 thkActNo) const {
     s32 min_idx = 0;
     s32 max_idx = this->getDataNum();
     if (max_idx <= 0) {
@@ -104,6 +106,7 @@ template const cAIPawnActNoSwitch* rTbl2<cAIPawnActNoSwitch>::getData(unsigned i
 
 template unsigned int rTbl2<cAIPawnActNoSwitch>::getDataNum() const;
 
-// Approximate from the ELF
 template rTbl2<cAIPawnActNoSwitch>::~rTbl2();
+
+template void rTbl2<cAIPawnActNoSwitch>::allocData(unsigned int);
 

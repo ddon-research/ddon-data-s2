@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIMissionResult.h"
 #include "Protocol/PacketData/Common.h"
 #include "Protocol/PacketData/GP.h"
@@ -18,7 +19,10 @@
 #include "cGUIUtility.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nQuest.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -47,8 +51,7 @@ void* uGUIMissionResult::operator new(size_t sz, u32 align) {
     return uGUIMissionResult::getAllocator()->memAlloc(sz, align, uGUIMissionResult::DTI.getID());
 }
 
-__attribute__((noinline)) uGUIMissionResult::~uGUIMissionResult() {
-    // Approximate from the ELF
+uGUIMissionResult::~uGUIMissionResult() {
     if (mpGUIRes != nullptr) {
         mpGUIRes->release();
         mpGUIRes = nullptr;
@@ -146,7 +149,6 @@ bool uGUIMissionResult::loadResource() {
 }
 
 void uGUIMissionResult::setup() {
-    // Approximate from the ELF
     this->uGUIBase::setup();
     if (!mIsEndLoadResource) {
         return;
@@ -182,7 +184,6 @@ void uGUIMissionResult::setup() {
 }
 
 void uGUIMissionResult::kill() {
-    // Approximate from the ELF
     this->uGUIBase::kill();
     if (mpGUIRes != nullptr) {
         mpGUIRes->release();
@@ -294,7 +295,6 @@ void uGUIMissionResult::updatePtr() {
 }
 
 void uGUIMissionResult::updateInit() {
-    // Approximate from the ELF
     mIsSetup = true;
     unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
     *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 | 16384u;
@@ -330,9 +330,39 @@ void uGUIMissionResult::updateExit() {
     end();
 }
 
-__attribute__((weak)) void uGUIMissionResult::moveInput() {
-    DDON_STUB("uGUIMissionResult::moveInput")
-    /* stub */
+void uGUIMissionResult::moveInput() {
+    if (static_cast<sGUIExt*>(sGUI::getInstance())->mSCM.mMode != 0) {
+        return;
+    }
+    if (mRnoRwdDialog != 3) {
+        return;
+    }
+    if (mpCurrentFunc == static_cast<void(uGUIBase::*)()>(&::uGUIMissionResult::updateRewardWait)) {
+        if (mpHLReward != nullptr) {
+            mpHLReward->execute();
+        }
+        if (mpHLDestReward != nullptr) {
+            mpHLDestReward->execute();
+        }
+    }
+    mCloseButton.execute();
+    if (mpCtrlTab != nullptr) {
+        mpCtrlTab->execute();
+    }
+    if (mpFinishCtrl != nullptr) {
+        mpFinishCtrl->execute();
+    }
+    if (mpVLCmnCtrl != nullptr) {
+        mpVLCmnCtrl->execute();
+    }
+    if (!(mpCurrentFunc == static_cast<void(uGUIBase::*)()>(&::uGUIMissionResult::updateScoreWait))) {
+        return;
+    }
+    mPager.execute();
+    if (mpHLPageCtrl == nullptr) {
+        return;
+    }
+    mpHLPageCtrl->execute();
 }
 
 void uGUIMissionResult::moveEvent() {
@@ -413,8 +443,7 @@ void uGUIMissionResult::moveEvent() {
     }
 }
 
-__attribute__((weak)) void uGUIMissionResult::evTabMove() {
-    // Approximate from the ELF
+void uGUIMissionResult::evTabMove() {
     mCountScoreT = 0.0f;
     mCountScore = 0.0f;
     mCountScoreTechB = 0.0f;
@@ -446,9 +475,21 @@ u32 uGUIMissionResult::evVLCtrlMove(cControl::Message* msg) {
     return 1;
 }
 
-__attribute__((weak)) u32 uGUIMissionResult::evVLCtrlToFinish(cControl::Message* msg) {
-    DDON_STUB("uGUIMissionResult::evVLCtrlToFinish")
-    return {};
+u32 uGUIMissionResult::evVLCtrlToFinish(cControl::Message* msg) {
+    if (msg != nullptr) {
+        if (msg->pSender != nullptr) {
+            if (mNowTab == 1) {
+                msg->pSender->setCurrentPos(1, false);
+            } else {
+                if (mNowTab == 0) {
+                    msg->pSender->setCurrentPos(2, false);
+                }
+            }
+            setInputEvent(67u);
+            return 1;
+        }
+    }
+    return 0;
 }
 
 u32 uGUIMissionResult::evHLPageMove(cControl::Message* msg) {
@@ -483,7 +524,6 @@ u32 uGUIMissionResult::evHLItemMove(cControl::Message* msg) {
 }
 
 u32 uGUIMissionResult::evHLItemMoveMouse(cControl::Message* msg) {
-    // Approximate from the ELF
     if (mNowTab == 0) {
         if (mpVLCmnCtrl != nullptr) {
             if (msg != nullptr) {
@@ -552,9 +592,52 @@ __attribute__((weak)) void uGUIMissionResult::updateRewardTabCursor() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIMissionResult::updateDetail() {
-    DDON_STUB("uGUIMissionResult::updateDetail")
-    /* stub */
+void uGUIMissionResult::updateDetail() {
+    cControl* pCtrl = nullptr;
+    uGUIBase::cReferenceUIIconItem* tmpIcon = nullptr;
+    u32 itemNum = 0;
+    
+    if (static_cast<sGUIExt*>(sGUI::getInstance())->isMouseMove()) {
+        if (mpHLReward != nullptr && mpHLReward->isMouseOver()) {
+            tmpIcon = mRewardIcon;
+            itemNum = mResultData.mRewardList.length();
+            pCtrl = mpHLReward;
+        }
+        if (mpHLDestReward != nullptr && mpHLDestReward->isMouseOver()) {
+            tmpIcon = mRewardDestIcon;
+            itemNum = mResultData.mDestRewardList.length();
+            pCtrl = mpHLDestReward;
+        }
+        if (pCtrl != nullptr) {
+            const s32 currentPos = pCtrl->getMouseOverPos();
+            if (currentPos < itemNum && tmpIcon != nullptr) {
+                const u32 itemID = tmpIcon[currentPos].getItemId();
+                showDetail(itemID);
+                return;
+            }
+        }
+    }
+    
+    if (mpHLReward != nullptr && !mpHLReward->isCtrlF(cControl::CTRLF_DISABLEKEY)) {
+        tmpIcon = mRewardIcon;
+        itemNum = mResultData.mRewardList.length();
+        pCtrl = mpHLReward;
+    }
+    if (mpHLDestReward != nullptr && !mpHLDestReward->isCtrlF(cControl::CTRLF_DISABLEKEY)) {
+        tmpIcon = mRewardDestIcon;
+        itemNum = mResultData.mDestRewardList.length();
+        pCtrl = mpHLDestReward;
+    }
+    if (pCtrl != nullptr) {
+        const s32 currentPos = pCtrl->getCurrentPos();
+        if (currentPos < itemNum && tmpIcon != nullptr) {
+            const u32 itemID = tmpIcon[currentPos].getItemId();
+            showDetail(itemID);
+            return;
+        }
+    }
+    
+    hideDetail();
 }
 
 __attribute__((weak)) void uGUIMissionResult::showDetail(u32 itemID) {
@@ -582,8 +665,7 @@ __attribute__((weak)) void uGUIMissionResult::initResultController() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIMissionResult::setRewardTab() {
-    // Approximate from the ELF
+void uGUIMissionResult::setRewardTab() {
     mTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
     setPlayingFlow(getFlow(3u), true);
     setCommon();
@@ -683,7 +765,7 @@ __attribute__((weak)) void uGUIMissionResult::setRewardTab() {
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIMissionResult::updateRewardWait);
 }
 
-__attribute__((weak)) void uGUIMissionResult::setScoreTab() {
+void uGUIMissionResult::setScoreTab() {
     mTab.uGUIBase::cReferenceUITab::setFocus(1u, true, true);
     setPlayingFlow(getFlow(5u), true);
     setCommon();
@@ -707,19 +789,104 @@ __attribute__((weak)) void uGUIMissionResult::setCommon() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIMissionResult::setControl() {
-    DDON_STUB("uGUIMissionResult::setControl")
-    /* stub */
+void uGUIMissionResult::setControl() {
+    for (;;) {
+        cVerticalList* t0 = mpVLCmnCtrl;
+        if (t0 == nullptr) {
+            goto region_b256af;
+        } else {
+            t0->mCtrlF = t0->mCtrlF & 0xFFFFFFF7u;
+            if (mNowTab != 1) {
+                if (mNowTab != 0) {
+                    goto region_b256af;
+                } else {
+                    if (t0->getCurrentPos() == 1) {
+                        if (mResultData.mIsDestTarget) {
+                            if (mpHLReward != nullptr) {
+                                mpHLReward->mCtrlF = mpHLReward->mCtrlF | 8u;
+                            }
+                            break;
+                        } else {
+                            t0->setCurrentPos(2 - t0->mOldPos, false);
+                        }
+                    } else {
+                        if (t0->getCurrentPos() == 2) {
+                            goto region_b25624;
+                        } else {
+                            if (t0->getCurrentPos() != 0) {
+                                goto region_b256af;
+                            } else {
+                                if (mpHLReward != nullptr) {
+                                    mpHLReward->mCtrlF = mpHLReward->mCtrlF & 0xFFFFFFF7u;
+                                }
+                                goto region_b25676;
+                            }
+                        }
+                    }
+                }
+            } else {
+                if (t0->getCurrentPos() == 1) {
+                    goto region_b25624;
+                } else {
+                    if (t0->getCurrentPos() != 0) {
+                        goto region_b256af;
+                    } else {
+                        if (mpHLReward != nullptr) {
+                            mpHLReward->mCtrlF = mpHLReward->mCtrlF | 8u;
+                        }
+                        goto region_b255f3;
+                    }
+                }
+            }
+        }
+    }
+    if (mPager.getOwnerCtrl() != nullptr) {
+        mPager.getOwnerCtrl()->mCtrlF = mPager.getOwnerCtrl()->mCtrlF | 8u;
+    }
+    if (mpFinishCtrl != nullptr) {
+        mpFinishCtrl->mCtrlF = mpFinishCtrl->mCtrlF | 8u;
+    }
+    if (mpHLDestReward != nullptr) {
+        mpHLDestReward->mCtrlF = mpHLDestReward->mCtrlF & 0xFFFFFFF7u;
+    }
+    goto region_b256af;
+    region_b25676:;
+    if (mPager.getOwnerCtrl() != nullptr) {
+        mPager.getOwnerCtrl()->mCtrlF = mPager.getOwnerCtrl()->mCtrlF | 8u;
+    }
+    if (mpFinishCtrl != nullptr) {
+        mpFinishCtrl->mCtrlF = mpFinishCtrl->mCtrlF | 8u;
+    }
+    goto region_b2569c;
+    region_b255f3:;
+    if (mPager.getOwnerCtrl() != nullptr) {
+        mPager.getOwnerCtrl()->mCtrlF = mPager.getOwnerCtrl()->mCtrlF & 0xFFFFFFF7u;
+    }
+    if (mpFinishCtrl != nullptr) {
+        mpFinishCtrl->mCtrlF = mpFinishCtrl->mCtrlF | 8u;
+    }
+    goto region_b2569c;
+    region_b25624:;
+    if (mpHLReward != nullptr) {
+        mpHLReward->mCtrlF = mpHLReward->mCtrlF | 8u;
+    }
+    if (mPager.getOwnerCtrl() != nullptr) {
+        mPager.getOwnerCtrl()->mCtrlF = mPager.getOwnerCtrl()->mCtrlF | 8u;
+    }
+    if (mpFinishCtrl != nullptr) {
+        mpFinishCtrl->mCtrlF = mpFinishCtrl->mCtrlF & 0xFFFFFFF7u;
+    }
+    region_b2569c:;
+    if (mpHLDestReward != nullptr) {
+        mpHLDestReward->mCtrlF = mpHLDestReward->mCtrlF | 8u;
+    }
+    region_b256af:;
 }
 
 __attribute__((weak)) void uGUIMissionResult::setChargeEffect() {
     DDON_STUB("uGUIMissionResult::setChargeEffect")
     /* stub */
 }
-
-inline uGUIMissionResult::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIMissionResult::MyDTI uGUIMissionResult::DTI("uGUIMissionResult", &::uGUIBase::DTI, 11488ul, 0u, 0u);
 
 alignas(4) unsigned char uGUIMissionResult_mChargeEffectTable_bytes[12] __asm__("_ZN17uGUIMissionResult18mChargeEffectTableE") = {0x18, 0x00, 0x00, 0x00, 0x27, 0x00, 0x00, 0x00, 0x15, 0x00, 0x00, 0x00};
 
@@ -731,17 +898,15 @@ const MtDTI& uGUIMissionResult::cChargeEffectInfo::getDTI() const {
     return uGUIMissionResult::cChargeEffectInfo::DTI;
 }
 
-inline uGUIMissionResult::cChargeEffectInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIMissionResult::cChargeEffectInfo::MyDTI uGUIMissionResult::cChargeEffectInfo::DTI("uGUIMissionResult::cChargeEffectInfo", &::MtObject::DTI, 16ul, 0u, 0u);
-
 MtObject* uGUIMissionResult::cChargeEffectInfo::MyDTI::newInstance() const {
     return new (16u) uGUIMissionResult::cChargeEffectInfo;
 }
 
-uGUIMissionResult::stResultData::stResultData() {
-    DDON_STUB("uGUIMissionResult::stResultData::stResultData")
-    /* stub */
+uGUIMissionResult::stResultData::stResultData() : mIsCharge(false), mScoreTech(0), mScoreThis(0), mBonusScore(0), mScoreTotal(0), mBonusJP(0), mBonusEXP(0), mIsDestTarget(false), mIsNewTechScore(false), mScoreBestTech(0), mIsRanking(false) {
+    mResTitle = "";
+    mResPointList.deleteAll(true);
+    mRewardList.deleteAll(true);
+    mDestRewardList.deleteAll(true);
 }
 
 const MtDTI& uGUIMissionResult::cPointList::getDTI() const {
@@ -753,10 +918,6 @@ __attribute__((noinline)) uGUIMissionResult::cPointList::~cPointList() {
     /* stub */
 }
 
-inline uGUIMissionResult::cPointList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIMissionResult::cPointList::MyDTI uGUIMissionResult::cPointList::DTI("uGUIMissionResult::cPointList", &::MtObject::DTI, 48ul, 0u, 0u);
-
 MtObject* uGUIMissionResult::cPointList::MyDTI::newInstance() const {
     return new (16u) uGUIMissionResult::cPointList;
 }
@@ -764,10 +925,6 @@ MtObject* uGUIMissionResult::cPointList::MyDTI::newInstance() const {
 const MtDTI& uGUIMissionResult::cItemList::getDTI() const {
     return uGUIMissionResult::cItemList::DTI;
 }
-
-inline uGUIMissionResult::cItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIMissionResult::cItemList::MyDTI uGUIMissionResult::cItemList::DTI("uGUIMissionResult::cItemList", &::MtObject::DTI, 16ul, 0u, 0u);
 
 MtObject* uGUIMissionResult::cItemList::MyDTI::newInstance() const {
     return new (16u) uGUIMissionResult::cItemList;
@@ -777,10 +934,6 @@ const MtDTI& uGUIMissionResult::cResultScrollItem::getDTI() const {
     return uGUIMissionResult::cResultScrollItem::DTI;
 }
 
-inline uGUIMissionResult::cResultScrollItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIMissionResult::cResultScrollItem::MyDTI uGUIMissionResult::cResultScrollItem::DTI("uGUIMissionResult::cResultScrollItem", &::uGUIBase::cScrollListItemBase::DTI, 104ul, 0u, 0u);
-
 MtObject* uGUIMissionResult::cResultScrollItem::MyDTI::newInstance() const {
     return new (16u) uGUIMissionResult::cResultScrollItem;
 }
@@ -789,13 +942,33 @@ const MtDTI& uGUIMissionResult::cResultScrollInfo::getDTI() const {
     return uGUIMissionResult::cResultScrollInfo::DTI;
 }
 
-inline uGUIMissionResult::cResultScrollInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIMissionResult::cResultScrollInfo::MyDTI uGUIMissionResult::cResultScrollInfo::DTI("uGUIMissionResult::cResultScrollInfo", &::uGUIBase::cScrollListInfoBase::DTI, 56ul, 0u, 0u);
-
 MtObject* uGUIMissionResult::cResultScrollInfo::MyDTI::newInstance() const {
     return new (16u) uGUIMissionResult::cResultScrollInfo;
 }
+
+inline uGUIMissionResult::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIMissionResult::MyDTI uGUIMissionResult::DTI("uGUIMissionResult", &::uGUIBase::DTI, 11488ul, 0u, 0u);
+
+inline uGUIMissionResult::cPointList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIMissionResult::cPointList::MyDTI uGUIMissionResult::cPointList::DTI("uGUIMissionResult::cPointList", &::MtObject::DTI, 48ul, 0u, 0u);
+
+inline uGUIMissionResult::cItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIMissionResult::cItemList::MyDTI uGUIMissionResult::cItemList::DTI("uGUIMissionResult::cItemList", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline uGUIMissionResult::cChargeEffectInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIMissionResult::cChargeEffectInfo::MyDTI uGUIMissionResult::cChargeEffectInfo::DTI("uGUIMissionResult::cChargeEffectInfo", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline uGUIMissionResult::cResultScrollItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIMissionResult::cResultScrollItem::MyDTI uGUIMissionResult::cResultScrollItem::DTI("uGUIMissionResult::cResultScrollItem", &::uGUIBase::cScrollListItemBase::DTI, 104ul, 0u, 0u);
+
+inline uGUIMissionResult::cResultScrollInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIMissionResult::cResultScrollInfo::MyDTI uGUIMissionResult::cResultScrollInfo::DTI("uGUIMissionResult::cResultScrollInfo", &::uGUIBase::cScrollListInfoBase::DTI, 56ul, 0u, 0u);
 
 template MtTypedArray<uGUIMissionResult::cChargeEffectInfo>::~MtTypedArray();
 

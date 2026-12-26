@@ -1,16 +1,30 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uSkyFog.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
+#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
+#include "aStage.h"
+#include "../../XFramework/cArea.h"
+#include "../../XFramework/cUnit.h"
 #include "cZoneIndoor.h"
 #include "../../generated/shared/nDDOMath.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "nWeather.h"
 #include "rWeatherInfo.h"
+#include "../../XFramework/sArea.h"
+#include "sAreaExt.h"
+#include "../../XFramework/sMain.h"
+#include "sWeatherManager.h"
+#include "../../XFramework/uFog.h"
+#include "uFogExt.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
@@ -19,7 +33,7 @@ const MtDTI& cCommonSkyFogData::getDTI() const {
     return cCommonSkyFogData::DTI;
 }
 
-__attribute__((weak)) void cCommonSkyFogData::operator delete(void* p_addr) {
+void cCommonSkyFogData::operator delete(void* p_addr) {
     cCommonSkyFogData::getAllocator()->memFree(p_addr);
 }
 
@@ -49,7 +63,7 @@ void cCommonSkyFogData::initFromData(cIndoorSkyFogParam* pData, MtVector3& color
     mId = pData->getId();
 }
 
-__attribute__((weak)) void cCommonSkyFogData::initFromData(cWeatherFogInfo* pData, f32 density, f32 frame, u32 kind) {
+void cCommonSkyFogData::initFromData(cWeatherFogInfo* pData, f32 density, f32 frame, u32 kind) {
     mIsEnable = true;
     mSupplementFrame = frame;
     
@@ -76,12 +90,7 @@ void cCommonSkyFogData::updateDataFromLerp(cCommonSkyFogData* pStart, cCommonSky
     mEnd = nDDOMath::lerp(pStart->mEnd, pEnd->mEnd, !((!(0.0f > rate) ? rate : 0.0f) > 1.0f) ? (!(0.0f > rate) ? rate : 0.0f) : 1.0f);
 }
 
-inline cCommonSkyFogData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cCommonSkyFogData::MyDTI cCommonSkyFogData::DTI("cCommonSkyFogData", &::MtObject::DTI, 64ul, 0u, 0u);
-
 MtObject* cCommonSkyFogData::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cCommonSkyFogData;
 }
 
@@ -90,7 +99,6 @@ const MtDTI& cDayNightColorFogParam::getDTI() const {
 }
 
 cDayNightColorFogParam::cDayNightColorFogParam() {
-    // Approximate from the ELF
     mHeightStart = 100.0f;
     mHeightEnd = 0.0f;
     mHeightDensity = 1.0f;
@@ -144,12 +152,87 @@ void cDayNightColorFogParam::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mColor", &mColor, 2048u, 0u);
 }
 
+MtObject* cDayNightColorFogParam::MyDTI::newInstance() const {
+    return new (16u) cDayNightColorFogParam;
+}
+
+const MtDTI& uDayNightColorFog::getDTI() const {
+    return uDayNightColorFog::DTI;
+}
+
+uDayNightColorFog::uDayNightColorFog() {
+    mChgSpeed = 0.05f;
+    mBlendRatemBlendPassage = 0.0f;
+}
+
+uDayNightColorFog::~uDayNightColorFog() {
+}
+
+__attribute__((weak)) void uDayNightColorFog::setup() {
+    DDON_STUB("uDayNightColorFog::setup")
+    /* stub */
+}
+
+__attribute__((weak)) void uDayNightColorFog::move() {
+    DDON_STUB("uDayNightColorFog::move")
+    /* stub */
+}
+
+void uDayNightColorFog::createProperty(MtPropertyList& s) {
+    this->uColorFog::createProperty(s);
+    mBase.cDayNightColorFogParam::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "NightHeightStart", &mNight.mHeightStart, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "NightHeightEnd", &mNight.mHeightEnd, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "NightHeightDensity", &mNight.mHeightDensity, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "NightHeightColor", &mNight.mHeightColor, 2048u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "NightDensity", &mNight.mDensity, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "NightStart", &mNight.mStart, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "NightEnd", &mNight.mEnd, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "NightDiffuseBlendFactor", &mNight.mDiffuseBlendFactor, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "NightColor", &mNight.mColor, 2048u, 0u);
+}
+
+MtObject* uDayNightColorFog::MyDTI::newInstance() const {
+    return new (16u) uDayNightColorFog;
+}
+
+const MtDTI& uSkyColorFog::getDTI() const {
+    return uSkyColorFog::DTI;
+}
+
+uSkyColorFog::~uSkyColorFog() {
+}
+
+__attribute__((weak)) void uSkyColorFog::move() {
+    DDON_STUB("uSkyColorFog::move")
+    /* stub */
+}
+
+void uSkyColorFog::createProperty(MtPropertyList& s) {
+    this->uColorFog::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mBlendPassage", &mBlendPassage, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mStartData", static_cast<MtObject*>(&mStartData), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mEndData", static_cast<MtObject*>(&mEndData), 0u, 0u);
+}
+
+__attribute__((weak)) MtObject* uSkyColorFog::MyDTI::newInstance() const {
+    DDON_STUB("uSkyColorFog::MyDTI::newInstance")
+    return nullptr;
+}
+
+inline cCommonSkyFogData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cCommonSkyFogData::MyDTI cCommonSkyFogData::DTI("cCommonSkyFogData", &::MtObject::DTI, 64ul, 0u, 0u);
+
 inline cDayNightColorFogParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cDayNightColorFogParam::MyDTI cDayNightColorFogParam::DTI("cDayNightColorFogParam", &::cWeatherObjectRes::DTI, 112ul, 0u, 0u);
 
-MtObject* cDayNightColorFogParam::MyDTI::newInstance() const {
-    // Approximate from the ELF
-    return new (16u) cDayNightColorFogParam;
-}
+inline uSkyColorFog::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uSkyColorFog::MyDTI uSkyColorFog::DTI("uSkyColorFog", &::uColorFogExt::DTI, 976ul, 0u, 0u);
+
+inline uDayNightColorFog::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uDayNightColorFog::MyDTI uDayNightColorFog::DTI("uDayNightColorFog", &::uColorFogExt::DTI, 1376ul, 0u, 0u);
 

@@ -20,6 +20,9 @@
 #define DDON_STUB(name)
 #endif
 
+using u32 = unsigned int;
+namespace nEffect { MtColor calcKeyframeColor(nEffect::KEYFRAME_INDEX* pIndex, u32 Frame, u32 Rate); }
+
 const MtDTI& cParticleGeneratorMassBillboard::getDTI() const {
     return cParticleGeneratorMassBillboard::DTI;
 }
@@ -42,9 +45,14 @@ bool cParticleGeneratorMassBillboard::constructParam(uEffect* pOwner, u32 ListNo
     }
 }
 
-__attribute__((weak)) void cParticleGeneratorMassBillboard::initParam() {
-    DDON_STUB("cParticleGeneratorMassBillboard::initParam")
-    /* stub */
+void cParticleGeneratorMassBillboard::initParam() {
+    cParticleGenerator::initParam();
+    mDrawType = initCullingParam() ? 44 : 20;
+    rEffectList::EFL_PARTICLE_MASS_BILLBOARD* t0 = static_cast<rEffectList::EFL_PARTICLE_MASS_BILLBOARD*>(mpParticleParam);
+    mColorFlag = t0->ColorFlag;
+    mColor[0].rgba = t0->Color[0].rgba;
+    mColor[1].rgba = t0->Color[1].rgba;
+    mpOrgColor = t0->Color;
 }
 
 bool cParticleGeneratorMassBillboard::allocMemory() {
@@ -76,14 +84,55 @@ __attribute__((weak)) bool cParticleGeneratorMassBillboard::initParticle(cPartic
     return {};
 }
 
-__attribute__((weak)) bool cParticleGeneratorMassBillboard::moveParticleLoop() {
-    DDON_STUB("cParticleGeneratorMassBillboard::moveParticleLoop")
-    return {};
+bool cParticleGeneratorMassBillboard::moveParticleLoop() {
+    if (!cParticleGenerator::moveParticleLoop()) {
+        return false;
+    }
+    cParticle* pParticle = mpMoveTopParticle;
+    while (pParticle != nullptr) {
+        pParticle->prefetch2();
+        if (moveParticleMassBillboard(pParticle)) {
+            pParticle = pParticle->getNext();
+        } else {
+            pParticle = closeParticle(pParticle);
+        }
+        mParticleMoveNum++;
+    }
+    if (getColorCorrectType() != 0) {
+        for (cMassBillboard* pMassBillboard = static_cast<cMassBillboard*>(mpMoveTopParticle); pMassBillboard != nullptr; pMassBillboard = static_cast<cMassBillboard*>(pMassBillboard->getNext())) {
+            mpOwner->correctColorIntensity(this, pMassBillboard->getCurColorPtr(), 1, pMassBillboard->getCurIntIntensityPtr());
+        }
+    }
+    if (mParticleCullingOffset != 0 && mpMoveTopParticle != nullptr) {
+        moveParticleCullingLoop();
+    }
+    return true;
 }
 
-__attribute__((weak)) bool cParticleGeneratorMassBillboard::moveParticleMassBillboard(cParticle* pParticle) {
-    DDON_STUB("cParticleGeneratorMassBillboard::moveParticleMassBillboard")
-    return {};
+bool cParticleGeneratorMassBillboard::moveParticleMassBillboard(cParticle* pParticle) {
+    cMassBillboard* pMassBillboard = static_cast<cMassBillboard*>(pParticle);
+    u32 particleFlag = pParticle->getFlag();
+    if (!moveParticleAnim(pParticle, pMassBillboard->getAnim(), pMassBillboard->getPatNoKeyframeRate())) {
+        return false;
+    }
+    pMassBillboard->updatePatNoRate();
+    moveParticleIntensity(pParticle);
+    if ((pParticle->getStatus() & cParticle::PTCL_STATUS_KEYFRAME_COLOR) != 0) {
+        nEffect::KEYFRAME_INDEX* pIndex = static_cast<rEffectList::EFL_PARTICLE_DRAW_COMMON*>(mpParticleParam)->getKeyframeColorParam();
+        pMassBillboard->setSrcColor(::nEffect::calcKeyframeColor(pIndex, getKeyframeTimer(pIndex, pParticle), pMassBillboard->getSrcColorKeyframeRate()));
+    }
+    if ((particleFlag & cParticle::PTCL_FLAG_UPDATE_LIFE) != 0) {
+        pMassBillboard->setCurColor(calcLifeColor(pMassBillboard->getSrcColor(), getParticleLifeCommon(pParticle)->mLifeRate));
+    } else {
+        pMassBillboard->updateCurColor();
+    }
+    if ((pParticle->getStatus() & cParticle::PTCL_STATUS_UPDATE_SCALE) != 0) {
+        if (!moveParticleScale(pParticle, 0.0f)) {
+            return false;
+        }
+    }
+    pMassBillboard->setCurSize(pParticle->getCurScale() * mParticleScale);
+    return true;
 }
 
 __attribute__((weak)) void cParticleGeneratorMassBillboard::drawParticleMassBillboardLoop(cDraw* pDraw, s32 Transparency) {

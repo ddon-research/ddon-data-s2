@@ -22,7 +22,7 @@ bool cEnemyStatusChange::IsTypeCheckMaster(u32 type, u32 changeStatus) {
         return false;
     } else {
         if ((changeStatus - 1u) <= 8u) {
-            return static_cast<bool>((94ul >> static_cast<unsigned long>(static_cast<unsigned char>(changeStatus + 255u) & 31)) & 1ul);
+            return static_cast<bool>((94u >> (static_cast<unsigned char>(changeStatus + 255u) & 31)) & 1u);
         } else {
             return true;
         }
@@ -53,7 +53,6 @@ inline cEnemyStatusChange::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 cEnemyStatusChange::MyDTI cEnemyStatusChange::DTI("cEnemyStatusChange", &::MtObject::DTI, 72ul, 0u, 0u);
 
 MtObject* cEnemyStatusChange::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cEnemyStatusChange;
 }
 
@@ -101,13 +100,11 @@ template cEnemyStatusChange* rTbl2<cEnemyStatusChange>::getData(unsigned int);
 
 template bool rTbl2<cEnemyStatusChange>::load(MtStream&);
 
-// Approximate from the ELF
 template bool rTbl2<cEnemyStatusChange>::loadCore(MtDataReader&);
 
 template const cEnemyStatusChange* rTbl2<cEnemyStatusChange>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cEnemyStatusChange>::getDataNum() const;
 
-// Approximate from the ELF
 template rTbl2<cEnemyStatusChange>::~rTbl2();
 

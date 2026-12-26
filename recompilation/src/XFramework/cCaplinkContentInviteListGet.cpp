@@ -19,37 +19,6 @@
 #define DDON_STUB(name)
 #endif
 
-void nCaplink::ContentInviteListGetAns::init() {
-    // Approximate from the ELF
-    this->::nCaplink::ContextListener::init();
-    mContentInviteUserInfoTbl.mAutoDelete = true;
-    if (mContentInviteUserInfoTbl.mLength != 0) {
-        u32 v0_0 = mContentInviteUserInfoTbl.mLength;
-        unsigned int i0_3 = 0;
-        u32 v1_0;
-        for (;;) {
-            if (mContentInviteUserInfoTbl.mpArray[i0_3] == nullptr) {
-                v1_0 = v0_0;
-            } else {
-                delete mContentInviteUserInfoTbl.mpArray[i0_3];
-                v1_0 = mContentInviteUserInfoTbl.mLength;
-            }
-            if ((i0_3 + 1u) < v1_0) {
-                v0_0 = v1_0;
-                i0_3 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    if (mContentInviteUserInfoTbl.mpArray != nullptr) {
-        ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(mContentInviteUserInfoTbl.mpArray));
-    }
-    mContentInviteUserInfoTbl.mpArray = nullptr;
-    mContentInviteUserInfoTbl.mBufsiz = 0;
-    mContentInviteUserInfoTbl.mLength = 0;
-}
-
 const MtDTI& nCaplink::ContentInviteListGetReqCtx::getDTI() const {
     return nCaplink::ContentInviteListGetReqCtx::DTI;
 }
@@ -59,7 +28,6 @@ void* nCaplink::ContentInviteListGetReqCtx::operator new(size_t sz, u32 align) {
 }
 
 nCaplink::ContentInviteListGetReqCtx::ContentInviteListGetReqCtx(MT_CTSTR from_datetime, s32 offset, s32 count) : nCaplink::HttpRequestContext(36) {
-    // Approximate from the ELF
     mFromDatetime.value = nullptr;
     if (from_datetime != "") {
         if (from_datetime != nullptr) {
@@ -92,14 +60,93 @@ nCaplink::ContentInviteListGetReqCtx::ContentInviteListGetReqCtx(MT_CTSTR from_d
     }
 }
 
-__attribute__((weak)) void nCaplink::ContentInviteListGetReqCtx::update() {
-    DDON_STUB("nCaplink::ContentInviteListGetReqCtx::update")
-    /* stub */
+void nCaplink::ContentInviteListGetReqCtx::update() {
+    nCaplink::HttpRequestContext::update();
+    switch (mHttpClientListener.getStatus()) {
+    case HttpClientListener::STATUS_FIN: {
+        MtString str;
+        s32 ret = nCaplink::Object::decryptString(str, mHttpClientListener.getRecieveStr(), nCaplink::Object::getCommonKey());
+        if (ret != 0) {
+            nCaplink::ContentInviteListGetAns* pListener = static_cast<nCaplink::ContentInviteListGetAns*>(mpListener);
+            if (pListener != nullptr) {
+                pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                pListener->setError(3, ret, "decryptString unknown error.");
+            }
+        } else {
+            MtMemoryStream stream(const_cast<char*>(str.ptr()), str.length(), 1);
+            MtJsonReader json_reader(stream);
+            JsonParser parser;
+            parser.setParent(this);
+            json_reader.parse(parser);
+            nCaplink::ContentInviteListGetAns* pListener = static_cast<nCaplink::ContentInviteListGetAns*>(mpListener);
+            if (pListener != nullptr) {
+                if (mCode == 20000) {
+                    pListener->setStatus(nCaplink::ContextListener::STATUS_FINISH);
+                    pListener->setTotal(mTotal);
+                    pListener->setContentInviteUserInfoTbl(mContentInviteUserInfoTbl);
+                } else {
+                    pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                    pListener->setError(2, mCode, mDetailMessage.ptr());
+                }
+            }
+        }
+        mIsInProgress = false;
+        break;
+    }
+    case HttpClientListener::STATUS_ERROR: {
+        nCaplink::ContentInviteListGetAns* pListener = static_cast<nCaplink::ContentInviteListGetAns*>(mpListener);
+        if (pListener != nullptr) {
+            pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+            pListener->setError(0, mHttpClientListener.getError(), "cHttpClient Error.");
+        }
+        mIsInProgress = false;
+        break;
+    }
+    case HttpClientListener::STATUS_MAINTENANCE: {
+        nCaplink::ContentInviteListGetAns* pListener = static_cast<nCaplink::ContentInviteListGetAns*>(mpListener);
+        if (pListener != nullptr) {
+            pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+            pListener->setError(2, 9000, "Caplink Maintenance.");
+        }
+        mIsInProgress = false;
+        break;
+    }
+    }
 }
 
-__attribute__((weak)) void nCaplink::ContentInviteListGetReqCtx::request() {
-    DDON_STUB("nCaplink::ContentInviteListGetReqCtx::request")
-    /* stub */
+void nCaplink::ContentInviteListGetReqCtx::request() {
+    u32 index_num = 0;
+    mResultCode = 0;
+    if (mpHttpClient != nullptr) {
+        MtString data;
+        if (mFromDatetime.length() != 0) {
+            data.format("from_datetime=%s", mFromDatetime.ptr());
+            index_num++;
+        }
+        MtString add;
+        if (mOffset >= 0) {
+            if (index_num != 0) {
+                data += "&";
+            }
+            data += add.format("offset=%d", mOffset);
+            index_num++;
+        }
+        if (mCount >= 0) {
+            if (index_num != 0) {
+                data += "&";
+            }
+            data += add.format("count=%d", mCount);
+        }
+        s32 ret = mpHttpClient->sendRequest(&mHttpClientListener, nCaplink::Object::sCaplinkUrl, makeRequestBody("/content/invite/list", data), cHttpClient::METHOD_GET, nullptr, nullptr, 0);
+        if (ret != 0) {
+            nCaplink::ContentInviteListGetAns* pListener = static_cast<nCaplink::ContentInviteListGetAns*>(mpListener);
+            if (pListener != nullptr) {
+                pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                pListener->setError(0, ret, "http send error.");
+            }
+            mIsInProgress = false;
+        }
+    }
 }
 
 inline nCaplink::ContentInviteListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -107,7 +154,6 @@ inline nCaplink::ContentInviteListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, M
 nCaplink::ContentInviteListGetReqCtx::MyDTI nCaplink::ContentInviteListGetReqCtx::DTI("ContentInviteListGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 160ul, 0u, 0u);
 
 MtObject* nCaplink::ContentInviteListGetReqCtx::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nCaplink::ContentInviteListGetReqCtx;
 }
 
@@ -119,12 +165,16 @@ void nCaplink::ContentInviteListGetReqCtx::JsonParser::endArray() {
     mbArray = false;
 }
 
-__attribute__((weak)) void nCaplink::ContentInviteListGetReqCtx::JsonParser::beginObject() {
+void nCaplink::ContentInviteListGetReqCtx::JsonParser::beginObject() {
 }
 
-__attribute__((weak)) void nCaplink::ContentInviteListGetReqCtx::JsonParser::endObject() {
-    DDON_STUB("nCaplink::ContentInviteListGetReqCtx::JsonParser::endObject")
-    /* stub */
+void nCaplink::ContentInviteListGetReqCtx::JsonParser::endObject() {
+    if (mbArray) {
+        cContentInviteUserInfo* info = new (16u) cContentInviteUserInfo(mUniqueId, mNickname, mIcon, mContentId, mMessage, mAlive, mCreateAt);
+        if (info != nullptr) {
+            mpParent->mContentInviteUserInfoTbl.add(info);
+        }
+    }
 }
 
 void nCaplink::ContentInviteListGetReqCtx::JsonParser::fieldName(MT_CTSTR chars, const u32 length) {
@@ -262,12 +312,25 @@ void nCaplink::ContentInviteListGetReqCtx::JsonParser::fieldName(MT_CTSTR chars,
     }
 }
 
-__attribute__((weak)) void nCaplink::ContentInviteListGetReqCtx::JsonParser::string(MT_CTSTR chars, const u32 length) {
-    DDON_STUB("nCaplink::ContentInviteListGetReqCtx::JsonParser::string")
-    /* stub */
+void nCaplink::ContentInviteListGetReqCtx::JsonParser::string(MT_CTSTR chars, const u32 length) {
+    if (mbUniqueId) {
+        mUniqueId = chars;
+    } else if (mbNickname) {
+        mNickname = chars;
+    } else if (mbIcon) {
+        mIcon = chars;
+    } else if (mbContentId) {
+        mContentId = chars;
+    } else if (mbMessage) {
+        mMessage = chars;
+    } else if (mbCreateAt) {
+        mCreateAt = chars;
+    } else if (mbDetailMessage) {
+        mpParent->setDetailMessage(chars);
+    }
 }
 
-__attribute__((weak)) void nCaplink::ContentInviteListGetReqCtx::JsonParser::number(u64 value) {
+void nCaplink::ContentInviteListGetReqCtx::JsonParser::number(u64 value) {
 }
 
 void nCaplink::ContentInviteListGetReqCtx::JsonParser::number(s64 value) {
@@ -280,6 +343,6 @@ void nCaplink::ContentInviteListGetReqCtx::JsonParser::number(s64 value) {
     }
 }
 
-__attribute__((weak)) void nCaplink::ContentInviteListGetReqCtx::JsonParser::number(f64 value) {
+void nCaplink::ContentInviteListGetReqCtx::JsonParser::number(f64 value) {
 }
 

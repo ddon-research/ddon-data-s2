@@ -13,6 +13,7 @@ class MtDTI;
 class MtPropertyList;
 class cOcdBase;
 class cOcdStatusParam;
+class cpOcdCtrl;
 class rOcdImmuneParamRes;
 class rOcdStatusParamRes;
 class sPlayerManager;
@@ -73,6 +74,7 @@ public:
 class cOcdStatusParamRes : public MtObject
 {
     friend class cOcdStatusParam;
+    friend class cpOcdCtrl;
     friend class rOcdStatusParamRes;
     friend class sPlayerManager;
 public:
@@ -305,6 +307,10 @@ inline void cOcdStatusParamRes::setFreeParam1CheatCheckPrivate(f32 NewValue) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline u32 cOcdStatusParamRes::getOcdUID() const {
+    return mOcdUID;
+}
 
 inline MtAllocator* cOcdImmuneParamRes::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cOcdImmuneParamRes::DTI);

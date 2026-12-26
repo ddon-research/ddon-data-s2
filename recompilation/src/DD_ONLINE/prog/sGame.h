@@ -32,16 +32,21 @@ class MtVector2;
 class MtVector3;
 class aCharacterEditGame;
 class aLobby;
+class aMenu;
 class aStage;
 class cAbilityData;
 class cCharacterData;
 class cContextInstHm;
 class cContextInstance;
+class cContextPlayerInfo;
+class cCycleQuestManagerBase;
 class cGUIUtility;
 class cGameMoonAge;
 class cGameTime;
 class cGameWeather;
-class cGatherItemList;
+class cGroupParam;
+class cMenuEntryBoardItem;
+class cMenuGetItemListToServer;
 class cNetGameServer;
 class cPlayPointInfo;
 class cPlayerExpTable;
@@ -52,16 +57,26 @@ class cSeedLoginSvConnection;
 class cStageCtrl;
 class cStageToSpot;
 class cTalkMsgData;
+class cTalkStateAppraise;
+class cTalkStateAreaMaster;
+class cTalkStateCreateMyPawn;
+class cTalkStateInn;
+class cTalkStateJobMaster;
+class cTalkStatePartnerPawn;
+class cTalkStateRecoverWeak;
+class cTalkStateRevivalRecover;
 class cWeaponResTable;
 class cWepCateResTbl;
 class cpJob02;
 class cpOmClanQuestBoard;
 class cpOmDelivery;
 class cpOmKeep;
+class cpOmLever;
 class cpOmNoticeBorad;
 class cpOmOutPost;
 class cpOmWarehouse;
 class cpOmWarp;
+class cpPawnThink;
 namespace nJobParam { class cHumanBaseInfo; }
 namespace nLoginSession { class CPacket_L2C_GP_COURSE_GET_INFO_RES; }
 namespace nNet { struct stEntryBoardItemInfo; }
@@ -81,28 +96,38 @@ class rStageToSpot;
 class rTexture;
 class rWeaponResTable;
 class rWepCateResTbl;
+class sAIPawnSys;
 class sAreaExt;
 class sCameraExt;
 class sChat;
 class sContextManager;
 class sCraftManager;
+class sEventManager;
 class sGUIExt;
 class sItemManager;
 class sNetworkExt;
 class sNpcManager;
 class sPlayerManager;
+class sQuestManagerExt;
 class sSetManager;
+class sSoundManager;
 class sTutorialGuide;
 class sWeatherManager;
 class uControl;
 class uDDOModel;
 class uFade;
+class uGUIAreaMaster;
+class uGUICharacterSelect;
 class uGUIEngageInfo;
 class uGUIMapMini;
+class uGUIMenuComm;
 class uGUIOption;
 class uGUIPhoto;
+class uGUIPopRimStone;
+class uGUIRimWarp;
 class uHuman;
 class uResetFlag;
+class uWeapon;
 
 // Declarations
 class cChargeEffectUID;
@@ -184,43 +209,69 @@ class sGame : public cSystem
 {
     friend class aCharacterEditGame;
     friend class aLobby;
+    friend class aMenu;
     friend class aStage;
+    friend class cContextPlayerInfo;
+    friend class cCycleQuestManagerBase;
     friend class cGUIUtility;
-    friend class cGatherItemList;
+    friend class cGroupParam;
+    friend class cMenuEntryBoardItem;
+    friend class cMenuGetItemListToServer;
     friend class cNetGameServer;
     friend class cQuestSvRequestManager;
     friend class cQuestTask;
     friend class cSeedGameSvConnection;
     friend class cSeedLoginSvConnection;
+    friend class cTalkStateAppraise;
+    friend class cTalkStateAreaMaster;
+    friend class cTalkStateCreateMyPawn;
+    friend class cTalkStateInn;
+    friend class cTalkStateJobMaster;
+    friend class cTalkStatePartnerPawn;
+    friend class cTalkStateRecoverWeak;
+    friend class cTalkStateRevivalRecover;
     friend class cpJob02;
     friend class cpOmClanQuestBoard;
     friend class cpOmDelivery;
     friend class cpOmKeep;
+    friend class cpOmLever;
     friend class cpOmNoticeBorad;
     friend class cpOmOutPost;
     friend class cpOmWarehouse;
     friend class cpOmWarp;
+    friend class cpPawnThink;
     friend class nJobParam::cHumanBaseInfo;
     friend void nNet::setBoardItemInfoRecommend(nNet::stEntryBoardItemInfo& info);
     friend class nSessionManager::cNetSessionManager;
+    friend class sAIPawnSys;
     friend class sAreaExt;
     friend class sCameraExt;
     friend class sChat;
     friend class sContextManager;
     friend class sCraftManager;
+    friend class sEventManager;
     friend class sGUIExt;
     friend class sItemManager;
     friend class sNetworkExt;
     friend class sNpcManager;
     friend class sPlayerManager;
+    friend class sQuestManagerExt;
     friend class sSetManager;
+    friend class sSoundManager;
     friend class sTutorialGuide;
     friend class sWeatherManager;
+    friend class uControl;
+    friend class uGUIAreaMaster;
+    friend class uGUICharacterSelect;
     friend class uGUIEngageInfo;
     friend class uGUIMapMini;
+    friend class uGUIMenuComm;
     friend class uGUIOption;
     friend class uGUIPhoto;
+    friend class uGUIPopRimStone;
+    friend class uGUIRimWarp;
     friend class uResetFlag;
+    friend class uWeapon;
 public:
     enum ANNOUNCE_TIME
     {
@@ -864,10 +915,6 @@ inline nNetBase::cNetBase* sGame::getNetBase() {
     return this->mpNetRpc;
 }
 
-inline bool sGame::isParty(s32 memberIndex) {
-    return this->mIsParty[memberIndex];
-}
-
 inline void sGame::setLimitJobPoint(u32 jp) {
     this->mLimitJobPoint = jp;
 }
@@ -956,8 +1003,20 @@ inline u32 sGame::getCharEditPawnSlotNo() const {
     return this->mCharEditSlotNo;
 }
 
+inline u32 sGame::getPawnCreateItemID() {
+    return this->mPawnCreateItemID;
+}
+
 inline void sGame::setPawnCreateItemID(u32 id) {
     this->mPawnCreateItemID = id;
+}
+
+inline u32 sGame::getPawnCreateItemNum() {
+    return this->mPawnCreateItemNum;
+}
+
+inline u32 sGame::getPartnerPawnId() {
+    return this->mPartnerPawnId;
 }
 
 inline void sGame::setPartnerPawnId(u32 id) {
@@ -991,6 +1050,93 @@ inline u32 sGame::getPartyWarpSecOrigin() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+#include <string.h>
+inline MtAllocator* cChargeEffectUID::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cChargeEffectUID::DTI);
+}
+
+inline u8 cChargeEffectUID::getRefChargeEffectUID(u32 index) const {
+    return mpRefChargeEffectUID[index];
+}
+
+inline void cChargeEffectUID::setRefChargeEffectUID(const u8& NewValue, u32 index) {
+    mpRefChargeEffectUID[index] = NewValue;
+}
+
+inline void sGame::clearPawnValue() {
+    mCharEditSlotNo = 0;
+    mCharEditType = 0;
+    mpCharEditReturnArea = nullptr;
+    mCharEditRetPosNo = 0;
+    mCharEditStageNo = 0;
+    mPawnEditAnnounce = false;
+    mPawnCreateItemID = 10133;
+    mPawnCreateItemNum = 10;
+}
+
+inline cCharacterData* sGame::getCharData() {
+    // unproven
+    return &mCharData;
+}
+
+inline s32 sGame::getChargeEffectUIDIdx(u32 chargeUID) const {
+    const MtTypedArray<CDataGPCourseEffectParam>& effects = mPacketGPCourseInfo.m_Effects;
+    for (u32 i = 0; i < getChargeEffectUIDNum(); i++) {
+        if (effects[i]->m_unEffectUID == chargeUID) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+inline u32 sGame::getChargeEffectUIDNum() const {
+    return getGPCourseEffectParamVec().length();
+}
+
+inline cCharacterData::stJobMasterInfo* sGame::getJobMasterInfo() {
+    return &mCharData.mCharData.mJobMasterInfo;
+}
+
+inline u16 sGame::getLimitJobLevel() {
+    return mLimitJobLevel;
+}
+
+inline cStageCtrl& sGame::getStageCtrl() {
+    return mStageCtrl;
+}
+
+inline s32 sGame::getStartPosNo() const {
+    return mStartPosNo;
+}
+
+inline void sGame::initKeepArc() {
+    memset(mKeepArc, 0, sizeof(mKeepArc));
+    memset(mKeepGUI, 0, sizeof(mKeepGUI));
+    memset(mKeepTex, 0, sizeof(mKeepTex));
+    mKeepOm.setAutoDelete(false);
+    mKeepOm.deleteAll(true);
+}
+
+inline bool sGame::isParty(s32 memberIndex) {
+    return memberIndex >= 0 && mIsParty[memberIndex];
+}
+
+inline bool sGame::isParty() {
+    return mIsParty[getSelfMemberIndex()];
+}
+
+inline bool sGame::isPlayerEditNow() const {
+    return mIsPlayerEditNow;
+}
+
+inline void sGame::setChargeEffectUID(u32 chargeUID, bool flag) {
+    mChargeEffectUID.setChargeEffectUID(chargeUID, flag);
+}
+
+inline void sGame::setIsPlayerEditNow(bool flag) {
+    mIsPlayerEditNow = flag;
+}
 
 inline void* cChargeEffectUID::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cChargeEffectUID::DTI)->memAlloc(sz, align, ::cChargeEffectUID::DTI.::MtDTI::getID());

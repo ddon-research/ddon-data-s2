@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUITutorialAnnounce.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -13,7 +14,10 @@
 #include "cNetGameServer.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nNet.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -61,7 +65,7 @@ void uGUITutorialAnnounce::ctrlVisible() {
     setLineFrame(mLineFrame);
 }
 
-__attribute__((weak)) void uGUITutorialAnnounce::setLineFrame(f32 frame) {
+void uGUITutorialAnnounce::setLineFrame(f32 frame) {
     if (mpObj_line_top00 != nullptr) {
         mpObj_line_top00->setCurrentFrame(frame, true);
     }
@@ -105,7 +109,6 @@ uGUITutorialAnnounce::uGUITutorialAnnounce() : uGUIBase(0u, false) {
 }
 
 uGUITutorialAnnounce::~uGUITutorialAnnounce() {
-    // Approximate from the ELF
     if (mpGUIRes == nullptr) {
         return;
     }
@@ -138,7 +141,7 @@ void uGUITutorialAnnounce::kill() {
     mpGUIRes = nullptr;
 }
 
-__attribute__((weak)) void uGUITutorialAnnounce::move() {
+void uGUITutorialAnnounce::move() {
     this->uGUIBase::move();
     if (*reinterpret_cast<uGUIQueueAnnounce* const*>(
             // workaround
@@ -154,9 +157,21 @@ void uGUITutorialAnnounce::updateInit() {
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUITutorialAnnounce::updateWait);
 }
 
-__attribute__((weak)) void uGUITutorialAnnounce::updateWait() {
-    DDON_STUB("uGUITutorialAnnounce::updateWait")
-    /* stub */
+void uGUITutorialAnnounce::updateWait() {
+    bool bDrawOld = isDraw();
+    bool bDraw = static_cast<sGUIExt*>(sGUI::getInstance())->isGameMenuOpenEnable(true);
+    if (!bDrawOld && bDraw) {
+        setDraw(true);
+        setSequenceId(mpInstAnnounce, 2, true);
+        ctrlVisible();
+    } else {
+        setDraw(bDraw);
+    }
+    if (mpInstAnnounce != nullptr && getSequenceId(mpInstAnnounce) == 2 && mpInstAnnounce->isAnimationEnd()) {
+        setSequenceId(mpInstAnnounce, 1, true);
+        ctrlVisible();
+        mBtnGuide.setVisible(true);
+    }
 }
 
 inline uGUITutorialAnnounce::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

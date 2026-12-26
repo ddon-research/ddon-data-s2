@@ -32,6 +32,8 @@ class rFieldAreaMarkerInfo;
 class rGUIMessage;
 class rQuestMarkerInfo;
 class rStageAdjoinList;
+class uGUIAreaMaster;
+class uGUIMap;
 
 // Declarations
 class sMarker;
@@ -50,6 +52,8 @@ using u32 = unsigned int;
 
 class sMarker : public cSystem
 {
+    friend class uGUIAreaMaster;
+    friend class uGUIMap;
 public:
     enum DATA_TYPE
     {
@@ -213,6 +217,39 @@ inline sMarker::cLoadResource::cLoadResource() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "nQuest.h"
+#include "rStageConnect.h"
+#include "../../XFramework/sArea.h"
+#include "sPlayerManager.h"
+#include "uPlayer.h"
+
+inline bool sMarker::getConnectPos(const MtVector3& currentPos, const MtVector3& targetPos, nMarker::cMarkerInfo& outputMarkersInfo) {
+    rStageConnect* pConnect = static_cast<aStage*>(sArea::getInstance()->getArea(2))->getStageConnect();
+    if (pConnect == nullptr) {
+        return false;
+    }
+    MtVector3 _currentPos = currentPos, _targetPos = targetPos;
+    return pConnect->getMarKerPos(_currentPos, _targetPos, outputMarkersInfo);
+}
+
+inline nMarker::cWarpMarkerInfoStage* sMarker::getWarpAdjoinMarkerinfoStageList(const nQuest::cQuestMarker* pMarker) const {
+    uPlayer* pPl = sPlayerManager::getInstance()->getMyPlayer();
+    if (pPl == nullptr) {
+        return nullptr;
+    }
+    u32 targetStageNo = pMarker->getStageNo();
+    const u32 num = mWarpAdjoinMarkerInfoStageList.length();
+    for (u32 i = 0; i < num; i++) {
+        nMarker::cWarpMarkerInfoStage* pWarpInfo = mWarpAdjoinMarkerInfoStageList[i];
+        if (pWarpInfo->getTargetStageNo() == targetStageNo) {
+            return pWarpInfo;
+        }
+    }
+    return nullptr;
+}
+
+inline sMarker::cLoadResource::cLoadResource(sMarker::DATA_TYPE dataType) : mDataType(dataType) {
+}
 
 inline MtAllocator* sMarker::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::sMarker::DTI);

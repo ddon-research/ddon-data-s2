@@ -1,13 +1,16 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cpMrlChangeRequest.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "cpComponent.h"
 #include "cpDDMrlMgr.h"
 #include "../../generated/shared/nDDOGame.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "uDDOModel.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
@@ -22,8 +25,6 @@ void* cpMrlChangeRequest::operator new(size_t sz, u32 align) {
 }
 
 cpMrlChangeRequest::cpMrlChangeRequest() {
-    DDON_STUB("cpMrlChangeRequest::cpMrlChangeRequest")
-    /* stub */
 }
 
 cpMrlChangeRequest::~cpMrlChangeRequest() {
@@ -33,9 +34,28 @@ void cpMrlChangeRequest::setup() {
     this->cpComponent::setup();
 }
 
-__attribute__((weak)) void cpMrlChangeRequest::move() {
-    DDON_STUB("cpMrlChangeRequest::move")
-    /* stub */
+void cpMrlChangeRequest::move() {
+    uDDOModel* pModel = static_cast<uDDOModel*>(mpOwner);
+    if (pModel == nullptr) {
+        return;
+    }
+    if (pModel->mpDDMrlMgr == nullptr) {
+        return;
+    }
+    if (mCEMReqInfo.mRequestType != cpMrlChangeRequest::cChangeElementMaterialRequsetInfo::REQ_TYPE_ENCHANT_EM) {
+        if (mCEMReqInfo.mRequestType == cpMrlChangeRequest::cChangeElementMaterialRequsetInfo::REQ_TYPE_RESET) {
+            pModel->mpDDMrlMgr->resetEnchantMaterialAnimation();
+            mCEMReqInfo.mRequestType = cpMrlChangeRequest::cChangeElementMaterialRequsetInfo::REQ_TYPE_NONE;
+        } else {
+            if (mCEMReqInfo.mRequestType == cpMrlChangeRequest::cChangeElementMaterialRequsetInfo::REQ_TYPE_ENCHANT) {
+                pModel->mpDDMrlMgr->requestEnchantMaterialAnimation(static_cast<u32>(mCEMReqInfo.mElemType));
+                mCEMReqInfo.mRequestType = cpMrlChangeRequest::cChangeElementMaterialRequsetInfo::REQ_TYPE_NONE;
+            }
+        }
+    } else {
+        pModel->mpDDMrlMgr->requestElementEmMode(static_cast<u32>(mCEMReqInfo.mElemType));
+        mCEMReqInfo.mRequestType = cpMrlChangeRequest::cChangeElementMaterialRequsetInfo::REQ_TYPE_NONE;
+    }
 }
 
 void cpMrlChangeRequest::requestChangeElementMaterial(nDDOGame::ELEMENT_TYPE elemType) {
@@ -67,8 +87,7 @@ inline cpMrlChangeRequest::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 
 cpMrlChangeRequest::MyDTI cpMrlChangeRequest::DTI("cpMrlChangeRequest", &::cpComponent::DTI, 88ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cpMrlChangeRequest::MyDTI::newInstance() const {
-    DDON_STUB("cpMrlChangeRequest::MyDTI::newInstance")
-    return nullptr;
+MtObject* cpMrlChangeRequest::MyDTI::newInstance() const {
+    return new (16u) cpMrlChangeRequest;
 }
 

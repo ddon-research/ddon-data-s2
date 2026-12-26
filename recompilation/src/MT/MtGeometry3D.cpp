@@ -6,6 +6,16 @@
 #include "MtDTI.h"
 #include "MtDataReader.h"
 #include "MtDataWriter.h"
+#include "MtGeomAABB.h"
+#include "MtGeomCapsule.h"
+#include "MtGeomLine.h"
+#include "MtGeomLineSegment.h"
+#include "MtGeomLineSweptSphere.h"
+#include "MtGeomOBB.h"
+#include "MtGeomPlane.h"
+#include "MtGeomRay.h"
+#include "MtGeomSphere.h"
+#include "MtGeomTriangle.h"
 #include "MtMath.h"
 #include "MtObject.h"
 #include "MtPrimitive3D.h"
@@ -15,10 +25,10 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) void MtGeomConvex::load(MtDataReader& fin) {
+void MtGeomConvex::load(MtDataReader& fin) {
 }
 
-__attribute__((weak)) void MtGeomConvex::save(MtDataWriter& fout) {
+void MtGeomConvex::save(MtDataWriter& fout) {
 }
 
 void MtGeomConvex::createProperty(MtPropertyList& s) {
@@ -26,14 +36,20 @@ void MtGeomConvex::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mMargin", &mMargin, 8192u, 0u);
 }
 
-__attribute__((weak)) MtVector3 MtGeomConvex::getSupportMarginConst(const MtVector3& v) const {
-    DDON_STUB("MtGeomConvex::getSupportMarginConst")
-    __builtin_unreachable();
+MtVector3 MtGeomConvex::getSupportMarginConst(const MtVector3& v) const {
+    const f32 vLen = v.length();
+    const f32 margin = getMargin();
+    MtVector3 support = getSupportConst(v);
+    support += v * (1.0f / vLen) * margin;
+    return support;
 }
 
-__attribute__((weak)) MtVector3 MtGeomConvex::getSupportMargin(const MtVector3& v) {
-    DDON_STUB("MtGeomConvex::getSupportMargin")
-    __builtin_unreachable();
+MtVector3 MtGeomConvex::getSupportMargin(const MtVector3& v) {
+    const f32 vLen = v.length();
+    const f32 margin = getMargin();
+    MtVector3 support = getSupport(v);
+    support += v * (1.0f / vLen) * margin;
+    return support;
 }
 
 MtVector3 MtGeomConvex::getSupport(const MtVector3& v) {
@@ -52,15 +68,11 @@ f32 MtGeomConvex::getMargin() const {
     return mMargin;
 }
 
-__attribute__((weak)) void MtGeomConvex::setScale(f32 scale) {
+void MtGeomConvex::setScale(f32 scale) {
 }
 
-__attribute__((weak)) void MtGeomConvex::addPos(const MtVector3& pos) {
+void MtGeomConvex::addPos(const MtVector3& pos) {
 }
-
-inline MtGeomConvex::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-MtGeomConvex::MyDTI MtGeomConvex::DTI("MtGeomConvex", &::MtGeometry::DTI, 16ul, 0u, 1u);
 
 f32 MtGeomConvex::DISTANCE_DEFAULT_MARGIN = 0x1.47ae14p-5f;
 
@@ -73,7 +85,6 @@ void MtGeometry::createProperty(MtPropertyList& s) {
 }
 
 void MtGeometry::getBoundingAABB(MtAABB& aabb) const {
-    // Approximate from the ELF
     const f32 t0 = MtVector3::One.y;
     const f32 t1 = MtVector3::One.z;
     aabb.minpos.x = -MtVector3::One.x;
@@ -97,7 +108,7 @@ bool MtGeometry::isDegeneracy() const {
     return false;
 }
 
-__attribute__((weak)) void MtGeometry::transform(const MtGeometry& input, const MtMatrix& transform_matrix) {
+void MtGeometry::transform(const MtGeometry& input, const MtMatrix& transform_matrix) {
 }
 
 bool MtGeometry::isIntersect(const MtVector3& pos) const {
@@ -244,24 +255,161 @@ bool MtGeometry::isContact(const MtCapsule& capsule, const MtVector3& v0, const 
     return false;
 }
 
-__attribute__((weak)) bool MtGeometry::isIntersect(const MtGeometry& g) const {
-    DDON_STUB("MtGeometry::isIntersect")
-    return {};
+bool MtGeometry::isIntersect(const MtGeometry& g) const {
+    switch (g.getType()) {
+    case TYPE_LINE:
+        return isIntersect(static_cast<const MtGeomLine&>(g).mLine);
+    case TYPE_RAY:
+        return isIntersect(static_cast<const MtGeomRay&>(g).mRay);
+    case TYPE_LINESEGMENT:
+        return isIntersect(static_cast<const MtGeomLineSegment&>(g).mLineSegment);
+    case TYPE_SPHERE:
+        return isIntersect(static_cast<const MtGeomSphere&>(g).mSphere);
+    case TYPE_CAPSULE:
+    case TYPE_LINESWEPTSPHERE:
+        return isIntersect(static_cast<const MtGeomCapsule&>(g).mCapsule);
+    case TYPE_AABB:
+        return isIntersect(static_cast<const MtGeomAABB&>(g).mAABB);
+    case TYPE_OBB:
+        return isIntersect(static_cast<const MtGeomOBB&>(g).mOBB);
+    case TYPE_PLANE:
+        return isIntersect(static_cast<const MtGeomPlane&>(g).mPlane);
+    case TYPE_PLANE_XZ:
+        return isIntersect(static_cast<const MtGeomPlaneXZ&>(g).mPlaneXZ);
+    case TYPE_TRIANGLE:
+        return isIntersect(static_cast<const MtGeomTriangle&>(g).mTriangle);
+    case TYPE_CONVEX_HULL:
+        switch (getType()) {
+        case TYPE_LINESEGMENT:
+        case TYPE_SPHERE:
+        case TYPE_CAPSULE:
+        case TYPE_AABB:
+        case TYPE_OBB:
+        case TYPE_CONVEX_HULL:
+        case TYPE_TRIANGLE:
+        case TYPE_LINESWEPTSPHERE:
+        {
+            MtCollisionGjk gjk(MtCollisionGjk::DEFAULT_EPSILON, 64u, 0.001f, 0.001f);
+            return gjk.closest(static_cast<const MtGeomConvex&>(*this), static_cast<const MtGeomConvex&>(g), nullptr, nullptr);
+        }
+        default:
+            break;
+        }
+        break;
+    default:
+        break;
+    }
+    return false;
 }
 
-__attribute__((weak)) bool MtGeometry::getClosest(const MtGeometry& g, MtContact* pContact) const {
-    DDON_STUB("MtGeometry::getClosest")
-    return {};
+bool MtGeometry::getClosest(const MtGeometry& g, MtContact* pContact) const {
+    switch (g.getType()) {
+    case TYPE_LINE:
+        return getClosest(static_cast<const MtGeomLine&>(g).mLine, pContact);
+    case TYPE_RAY:
+        return getClosest(static_cast<const MtGeomRay&>(g).mRay, pContact);
+    case TYPE_LINESEGMENT:
+        return getClosest(static_cast<const MtGeomLineSegment&>(g).mLineSegment, pContact);
+    case TYPE_SPHERE:
+        return getClosest(static_cast<const MtGeomSphere&>(g).mSphere, pContact);
+    case TYPE_CAPSULE:
+    case TYPE_LINESWEPTSPHERE:
+        return getClosest(static_cast<const MtGeomCapsule&>(g).mCapsule, pContact);
+    case TYPE_AABB:
+        return getClosest(static_cast<const MtGeomAABB&>(g).mAABB, pContact);
+    case TYPE_OBB:
+        return getClosest(static_cast<const MtGeomOBB&>(g).mOBB, pContact);
+    case TYPE_PLANE:
+        return getClosest(static_cast<const MtGeomPlane&>(g).mPlane, pContact);
+    case TYPE_PLANE_XZ:
+        return getClosest(static_cast<const MtGeomPlaneXZ&>(g).mPlaneXZ, pContact);
+    case TYPE_TRIANGLE:
+        return getClosest(static_cast<const MtGeomTriangle&>(g).mTriangle, pContact);
+    case TYPE_CONVEX_HULL:
+        switch (getType()) {
+        case TYPE_LINESEGMENT:
+        case TYPE_SPHERE:
+        case TYPE_CAPSULE:
+        case TYPE_AABB:
+        case TYPE_OBB:
+        case TYPE_CONVEX_HULL:
+        case TYPE_TRIANGLE:
+        case TYPE_LINESWEPTSPHERE:
+        {
+            MtCollisionGjk gjk(MtCollisionGjk::DEFAULT_EPSILON, 64u, 0.001f, 0.001f);
+            return gjk.closest(static_cast<const MtGeomConvex&>(*this), static_cast<const MtGeomConvex&>(g), pContact, nullptr);
+        }
+        default:
+            break;
+        }
+        break;
+    default:
+        break;
+    }
+    return false;
 }
 
-__attribute__((weak)) bool MtGeometry::getClosestXZ(const MtGeometry& g, MtContact* pContact) const {
-    DDON_STUB("MtGeometry::getClosestXZ")
-    return {};
+bool MtGeometry::getClosestXZ(const MtGeometry& g, MtContact* pContact) const {
+    switch (g.mType) {
+    case TYPE_SPHERE:
+        return getClosestXZ(static_cast<const MtGeomSphere&>(g).mSphere, pContact);
+    case TYPE_CAPSULE:
+        return getClosestXZ(static_cast<const MtGeomCapsule&>(g).mCapsule, pContact);
+    case TYPE_AABB:
+        return getClosestXZ(static_cast<const MtGeomAABB&>(g).mAABB, pContact);
+    case TYPE_OBB:
+        return getClosestXZ(static_cast<const MtGeomOBB&>(g).mOBB, pContact);
+    case TYPE_LINESWEPTSPHERE:
+        return getClosestXZ(static_cast<const MtGeomLineSweptSphere&>(g).mCapsule, nullptr);
+    default:
+        break;
+    }
+    return false;
 }
 
-__attribute__((weak)) bool MtGeometry::isFind(const MtGeometry& g, const MtVector3& v, MtContact* pContact) const {
-    DDON_STUB("MtGeometry::isFind")
-    return {};
+bool MtGeometry::isFind(const MtGeometry& g, const MtVector3& v, MtContact* pContact) const {
+    switch (g.getType()) {
+    case TYPE_LINE:
+    case TYPE_RAY:
+    case TYPE_LINESEGMENT:
+        return g.isFind(*this, v, pContact);
+    case TYPE_SPHERE:
+        return isFind(static_cast<const MtGeomSphere&>(g).mSphere, v, pContact);
+    case TYPE_CAPSULE:
+    case TYPE_LINESWEPTSPHERE:
+        return isFind(static_cast<const MtGeomCapsule&>(g).mCapsule, v, pContact);
+    case TYPE_AABB:
+        return isFind(static_cast<const MtGeomAABB&>(g).mAABB, v, pContact);
+    case TYPE_OBB:
+        return isFind(static_cast<const MtGeomOBB&>(g).mOBB, v, pContact);
+    case TYPE_PLANE:
+        return isFind(static_cast<const MtGeomPlane&>(g).mPlane, v, pContact);
+    case TYPE_PLANE_XZ:
+        return isFind(static_cast<const MtGeomPlaneXZ&>(g).mPlaneXZ, v, pContact);
+    case TYPE_TRIANGLE:
+        return isFind(static_cast<const MtGeomTriangle&>(g).mTriangle, v, pContact);
+    case TYPE_CONVEX_HULL:
+        switch (getType()) {
+        case TYPE_LINESEGMENT:
+        case TYPE_SPHERE:
+        case TYPE_CAPSULE:
+        case TYPE_AABB:
+        case TYPE_OBB:
+        case TYPE_CONVEX_HULL:
+        case TYPE_TRIANGLE:
+        case TYPE_LINESWEPTSPHERE:
+        {
+            MtCollisionGjk gjk(MtCollisionGjk::DEFAULT_EPSILON, 64u, 0.001f, 0.001f);
+            return gjk.find(static_cast<const MtGeomConvex&>(*this), static_cast<const MtGeomConvex&>(g), v, pContact, nullptr, true);
+        }
+        default:
+            break;
+        }
+        break;
+    default:
+        break;
+    }
+    return false;
 }
 
 __attribute__((weak)) bool MtGeometry::isContact(const MtGeometry& g, const MtVector3& v0, const MtVector3& v1, MtContact* pContact0, MtContact* pContact1) const {
@@ -269,11 +417,15 @@ __attribute__((weak)) bool MtGeometry::isContact(const MtGeometry& g, const MtVe
     return {};
 }
 
+MtObject* MtGeometry::MyDTI::newInstance() const {
+    return nullptr;
+}
+
 inline MtGeometry::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 MtGeometry::MyDTI MtGeometry::DTI("MtGeometry", &::MtObject::DTI, 16ul, 0u, 1u);
 
-MtObject* MtGeometry::MyDTI::newInstance() const {
-    return nullptr;
-}
+inline MtGeomConvex::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+MtGeomConvex::MyDTI MtGeomConvex::DTI("MtGeomConvex", &::MtGeometry::DTI, 16ul, 0u, 1u);
 

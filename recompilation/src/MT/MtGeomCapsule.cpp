@@ -11,6 +11,7 @@
 #include "MtMemoryAllocator.h"
 #include "MtObject.h"
 #include "MtPrimitive3D.h"
+#include "MtProperty.h"
 #include "MtPropertyList.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
@@ -48,50 +49,28 @@ void MtGeomCapsule::save(MtDataWriter& fout) {
     fout.writeF32(mCapsule.r);
 }
 
-__attribute__((weak)) void MtGeomCapsule::createProperty(MtPropertyList& s) {
-    DDON_STUB("MtGeomCapsule::createProperty")
-    /* stub */
+void MtGeomCapsule::createProperty(MtPropertyList& s) {
+    this->MtGeomConvex::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mCapsule.p0", &mCapsule.p0, 8192u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCapsule.p1", &mCapsule.p1, 8192u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCapsule.r", &mCapsule.r, 8192u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCapsule", &mCapsule, 0u, 0u);
 }
 
 void MtGeomCapsule::getBoundingAABB(MtAABB& aabb) const {
-    // Approximate from the ELF
-    const f32 t0 = mCapsule.p0.x;
-    const f32 t1 = mCapsule.p0.y;
-    const f32 t2 = mCapsule.p1.x;
-    const f32 t3 = mCapsule.p1.y;
-    const f32 t4 = mCapsule.p0.z;
-    const f32 t5 = mCapsule.p1.z;
-    aabb.minpos.x = !(t2 > t0) ? t2 : t0;
-    aabb.minpos.y = !(t3 > t1) ? t3 : t1;
-    aabb.minpos.z = !(t5 > t4) ? t5 : t4;
-    aabb.minpos.pad_ = 0.0f;
-    const f32 t6 = mCapsule.p0.x;
-    const f32 t7 = mCapsule.p0.y;
-    const f32 t8 = mCapsule.p1.x;
-    const f32 t9 = mCapsule.p1.y;
-    const f32 t10 = mCapsule.p0.z;
-    const f32 t11 = mCapsule.p1.z;
-    aabb.maxpos.pad_ = 0.0f;
-    const f32 t12 = mCapsule.r;
-    aabb.minpos.x = (!(t2 > t0) ? t2 : t0) - t12;
-    aabb.minpos.y = (!(t3 > t1) ? t3 : t1) - t12;
-    aabb.minpos.z = (!(t5 > t4) ? t5 : t4) - t12;
-    aabb.maxpos.x = t12 + (!(t6 > t8) ? t8 : t6);
-    aabb.maxpos.y = t12 + (!(t7 > t9) ? t9 : t7);
-    aabb.maxpos.z = t12 + (!(t10 > t11) ? t11 : t10);
+    mCapsule.getBoundingAABB(aabb);
 }
 
-__attribute__((weak)) void MtGeomCapsule::getBoundingSphere(MtSphere& sphere) const {
-    DDON_STUB("MtGeomCapsule::getBoundingSphere")
-    /* stub */
+void MtGeomCapsule::getBoundingSphere(MtSphere& sphere) const {
+    mCapsule.getBoundingSphere(sphere);
 }
 
-__attribute__((weak)) void MtGeomCapsule::transform(const MtGeometry& input, const MtMatrix& transform_matrix) {
-    DDON_STUB("MtGeomCapsule::transform")
-    /* stub */
+void MtGeomCapsule::transform(const MtGeometry& input, const MtMatrix& transform_matrix) {
+    const MtGeomCapsule& t0 = static_cast<const MtGeomCapsule&>(input);
+    mCapsule = t0.mCapsule.transform(transform_matrix);
 }
 
-__attribute__((weak)) void MtGeomCapsule::copy(const MtGeometry& input) {
+void MtGeomCapsule::copy(const MtGeometry& input) {
     const MtGeomCapsule& t1 = static_cast<const MtGeomCapsule&>(input);
     mCapsule.p0.x = t1.mCapsule.p0.x;
     mCapsule.p0.y = t1.mCapsule.p0.y;
@@ -248,22 +227,12 @@ bool MtGeomCapsule::isContact(const MtCapsule& capsule, const MtVector3& v0, con
     return MtCollision::contact(mCapsule, capsule, v0, v1, static_cast<f32*>(nullptr), pContact0, pContact1);
 }
 
-__attribute__((weak)) MtVector3 MtGeomCapsule::getSupportConst(const MtVector3& v) const {
-    DDON_STUB("MtGeomCapsule::getSupportConst")
-    __builtin_unreachable();
+MtVector3 MtGeomCapsule::getSupportConst(const MtVector3& v) const {
+    return mCapsule.getSupport(v);
 }
 
 MtVector3 MtGeomCapsule::getInternalPos() const {
-    MtVector3 result;
-    const f32 t0 = mCapsule.p0.y;
-    const f32 t1 = mCapsule.p1.y;
-    const f32 t2 = mCapsule.p1.z;
-    const f32 t3 = mCapsule.p0.z;
-    result.x = mCapsule.p0.x + (0.5f * (mCapsule.p1.x - mCapsule.p0.x));
-    result.y = t0 + (0.5f * (t1 - t0));
-    result.z = t3 + (0.5f * (t2 - t3));
-    result.pad_ = 0.0f;
-    return result;
+    return MtVector3(mCapsule.p0.x + (0.5f * (mCapsule.p1.x - mCapsule.p0.x)), mCapsule.p0.y + (0.5f * (mCapsule.p1.y - mCapsule.p0.y)), mCapsule.p0.z + (0.5f * (mCapsule.p1.z - mCapsule.p0.z)));
 }
 
 void MtGeomCapsule::setScale(f32 scale) {
@@ -289,7 +258,7 @@ inline MtGeomCapsule::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 
 MtGeomCapsule::MyDTI MtGeomCapsule::DTI("MtGeomCapsule", &::MtGeomConvex::DTI, 64ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* MtGeomCapsule::MyDTI::newInstance() const {
+MtObject* MtGeomCapsule::MyDTI::newInstance() const {
     MtGeomCapsule* t1 = static_cast<MtGeomCapsule*>(MtGeomCapsule::operator new(sizeof(MtGeomCapsule), 16));
     t1->mType = MtGeometry::TYPE_CAPSULE;
     t1->mMargin = MtGeomConvex::DISTANCE_DEFAULT_MARGIN;

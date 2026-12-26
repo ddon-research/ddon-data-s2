@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uSoundMotionSe.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -12,6 +13,9 @@
 #include "../../MT/MtPropertyList.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/rCollisionHeightField.h"
 #include "rSoundAttributeSe.h"
 #include "rSoundMotionSe.h"
@@ -34,7 +38,6 @@ const MtDTI& uSoundMotionSe::getDTI() const {
 }
 
 uSoundMotionSe::uSoundMotionSe() {
-    // Approximate from the ELF
     mpMotionSe = nullptr;
     mpTarModel = nullptr;
     mpAttributeSe = nullptr;
@@ -106,8 +109,7 @@ uSoundMotionSe::uSoundMotionSe() {
     mFilterSeq = 0;
 }
 
-__attribute__((noinline)) uSoundMotionSe::~uSoundMotionSe() {
-    // Approximate from the ELF
+uSoundMotionSe::~uSoundMotionSe() {
     for (unsigned int i0_3 = 0; i0_3 != 16; i0_3 = i0_3 + 1u) {
         if (mpRequest[i0_3] != nullptr) {
             mpRequest[i0_3]->cResource::release();
@@ -215,7 +217,7 @@ void uSoundMotionSe::setAttributeRequest(rSoundRequest* pReq, u32 index, bool is
     }
 }
 
-__attribute__((weak)) void uSoundMotionSe::setRequestNum() {
+void uSoundMotionSe::setRequestNum() {
 }
 
 void uSoundMotionSe::setRequest(rSoundRequest* pReq, u32 type) {
@@ -269,9 +271,30 @@ void uSoundMotionSe::setMotionSeCallFlag(u32 index, bool flag) {
     }
 }
 
-__attribute__((weak)) void uSoundMotionSe::requestMotionSebyWork(u16 work, u8 motType) {
-    DDON_STUB("uSoundMotionSe::requestMotionSebyWork")
-    /* stub */
+void uSoundMotionSe::requestMotionSebyWork(u16 work, u8 motType) {
+    if (mpMotionSe == nullptr) {
+        return;
+    }
+    rSoundMotionSe::cSoundMotionSeData* pMotionSe = mpMotionSe->getMotionSeDataFromUniqueID(work);
+    if (pMotionSe == nullptr) {
+        return;
+    }
+    rSoundMotionSe::cSoundMotionSeData::MOTION_SE_DATA* pMotionSeData = pMotionSe->getData();
+    s32 jointNo = pMotionSeData->mSeJointID;
+    const s16 reqNo = getReqNo(pMotionSeData);
+    uModel::Motion* pMotion = mpTarModel->getMotion(static_cast<MOT_TYPE>(motType));
+    uModel::Joint* p_Joint = mpTarModel->getJointFromNo(static_cast<u8>(jointNo));
+    if (p_Joint != nullptr && (pMotion->getAttr() & 0x100) != 0) {
+        const u32 symmetryIndex = p_Joint->getSymmetryIndex();
+        if (symmetryIndex != 255) {
+            jointNo = mpTarModel->mJoint[symmetryIndex].getNo();
+        }
+    }
+    if (pMotionSeData->mAttributeSeFlag) {
+        requestAttributeSe(pMotionSeData, jointNo);
+    } else {
+        requestMotionSe(pMotionSeData, reqNo, jointNo);
+    }
 }
 
 static auto ddon_emit_0x01b23360 __attribute__((used)) = &uSoundMotionSe::getAttributeRequestNum;
@@ -338,7 +361,6 @@ void uSoundMotionSe::requestStream(rSoundStreamRequest* pRequest, u32 reqNo, u32
 }
 
 void uSoundMotionSe::requestSe(cResource* pRequest, u32 reqNo, u32 thisId) {
-    // Approximate from the ELF
     if ((sSound::mpInstance) != nullptr) {
         if (pRequest != nullptr) {
             const MtDTI& t0 = pRequest->getDTI();
@@ -374,7 +396,6 @@ void uSoundMotionSe::requestSe(cResource* pRequest, u32 reqNo, u32 thisId) {
 }
 
 void uSoundMotionSe::requestSe(cResource* pRequest, u32 reqNo, u32 thisId, MtVector3& pos) {
-    // Approximate from the ELF
     if ((sSound::mpInstance) != nullptr) {
         if (pRequest != nullptr) {
             const MtDTI& t0 = pRequest->getDTI();
@@ -409,14 +430,24 @@ void uSoundMotionSe::requestSe(cResource* pRequest, u32 reqNo, u32 thisId, MtVec
     }
 }
 
-__attribute__((weak)) void uSoundMotionSe::requestSe(cResource* pRequest, u32 reqNo, u32 thisId, MtVector3& pos, MtQuaternion& quaternion) {
-    DDON_STUB("uSoundMotionSe::requestSe")
-    /* stub */
+void uSoundMotionSe::requestSe(cResource* pRequest, u32 reqNo, u32 thisId, MtVector3& pos, MtQuaternion& quaternion) {
+    if (sSound::getInstance() != nullptr && pRequest != nullptr) {
+        if (pRequest->isKindOf(rSoundRequest::DTI)) {
+            static_cast<sSoundExt*>(sSound::getInstance())->requestSe(static_cast<rSoundRequest*>(pRequest), reqNo, thisId, pos, quaternion, 0, nullptr, nullptr);
+        } else if (pRequest->isKindOf(rSoundStreamRequest::DTI)) {
+            static_cast<sSoundExt*>(sSound::getInstance())->requestStream(static_cast<rSoundStreamRequest*>(pRequest), reqNo, thisId, pos, quaternion, nullptr, nullptr);
+        }
+    }
 }
 
-__attribute__((weak)) void uSoundMotionSe::requestSe(cResource* pRequest, u32 reqNo, u32 thisId, uCoord* pCoord, s32 jointId) {
-    DDON_STUB("uSoundMotionSe::requestSe")
-    /* stub */
+void uSoundMotionSe::requestSe(cResource* pRequest, u32 reqNo, u32 thisId, uCoord* pCoord, s32 jointId) {
+    if (sSound::getInstance() != nullptr && pRequest != nullptr) {
+        if (pRequest->isKindOf(rSoundRequest::DTI)) {
+            static_cast<sSoundExt*>(sSound::getInstance())->requestSe(static_cast<rSoundRequest*>(pRequest), reqNo, thisId, pCoord, jointId, 0, nullptr, nullptr);
+        } else if (pRequest->isKindOf(rSoundStreamRequest::DTI)) {
+            static_cast<sSoundExt*>(sSound::getInstance())->requestStream(static_cast<rSoundStreamRequest*>(pRequest), reqNo, thisId, pCoord, jointId, nullptr, nullptr);
+        }
+    }
 }
 
 void uSoundMotionSe::setMotSeSeqPageNo(u8 pageNo) {
@@ -456,7 +487,6 @@ u8 uSoundMotionSe::getMotSeSeqNum() {
 }
 
 s16 uSoundMotionSe::getReqNo(rSoundMotionSe::cSoundMotionSeData::MOTION_SE_DATA* pMotionSeData) {
-    // Approximate from the ELF
     if (pMotionSeData != nullptr) {
         return static_cast<s16>(static_cast<unsigned short>(getReqId(pMotionSeData)));
     } else {
@@ -464,9 +494,12 @@ s16 uSoundMotionSe::getReqNo(rSoundMotionSe::cSoundMotionSeData::MOTION_SE_DATA*
     }
 }
 
-__attribute__((weak)) u32 uSoundMotionSe::findIntersection(MtLineSegment& lineSegment) {
-    DDON_STUB("uSoundMotionSe::findIntersection")
-    return {};
+u32 uSoundMotionSe::findIntersection(MtLineSegment& lineSegment) {
+    sCollision::TriangleInfo triangle;
+    sCollision::Param hitParam(0x7FFFFFFF, 0x3FFFFFFF, nullptr, 0, 10, nullptr, true, 1, 0, true);
+    hitParam.type = 0x7FFFFFFF;
+    hitParam.filter = 0xFFFFFFFF;
+    return sCollision::getInstance()->findIntersection(lineSegment, false, &triangle, hitParam);
 }
 
 u32 uSoundMotionSe::getAttributeID() {
@@ -509,9 +542,46 @@ __attribute__((weak)) void uSoundMotionSe::requestAttributeSe(rSoundMotionSe::cS
     /* stub */
 }
 
-__attribute__((weak)) u32 uSoundMotionSe::getReqId(rSoundMotionSe::cSoundMotionSeData::MOTION_SE_DATA* p) {
-    DDON_STUB("uSoundMotionSe::getReqId")
-    return {};
+u32 uSoundMotionSe::getReqId(rSoundMotionSe::cSoundMotionSeData::MOTION_SE_DATA* p) {
+    u32 reqId = 0;
+    if (p == nullptr) {
+        return reqId;
+    }
+    if (p->mFreeArea[0] == 0 && p->mFreeArea[1] == 0) {
+        return p->mSeReqNo_1;
+    }
+    if (mpTarModel == nullptr) {
+        return reqId;
+    }
+    if (p->mFreeArea[1] != 0) {
+        if (mpTarModel->isKindOf(uHuman::DTI)) {
+            if (static_cast<uHuman*>(mpTarModel)->isMyPlayer()) {
+                reqId = p->mSeReqNo_1;
+            } else {
+                reqId = p->mSeReqNo_2;
+            }
+        } else {
+            reqId = p->mSeReqNo_1;
+        }
+    } else {
+        f32 motSpd = mpTarModel->getMotion(MOT_BASE)->getSpeed();
+        u32 index = 0;
+        if (p->mFreeArea[0] != 0) {
+            index = p->mFreeArea[0] < 10 ? p->mFreeArea[0] : 0;
+            if (motSpd < mMotSpdTbl[index].reqSpdMin) {
+                reqId = 0;
+            } else if (motSpd >= mMotSpdTbl[index].reqSpdMin && motSpd < mMotSpdTbl[index].reqSpdMiddle) {
+                reqId = p->mSeReqNo_1;
+            } else if (motSpd >= mMotSpdTbl[index].reqSpdMiddle && motSpd < mMotSpdTbl[index].reqSpdMax) {
+                reqId = p->mSeReqNo_2;
+            } else {
+                reqId = p->mSeReqNo_3;
+            }
+        } else {
+            reqId = p->mSeReqNo_1;
+        }
+    }
+    return reqId;
 }
 
 alignas(4) unsigned char uSoundMotionSe_mMotSpdTbl_bytes[120] __asm__("_ZN14uSoundMotionSe10mMotSpdTblE") = {0xcd, 0xcc, 0x4c, 0x3e, 0x00, 0x00, 0x00, 0x3f, 0x00, 0x00, 0x80, 0x3f, 0xcd, 0xcc, 0x4c, 0x3e, 0x00, 0x00, 0x00, 0x3f, 0x00, 0x00, 0x80, 0x3f, 0xcd, 0xcc, 0x4c, 0x3e, 0x00, 0x00, 0x00, 0x3f, 0x00, 0x00, 0x80, 0x3f, 0xcd, 0xcc, 0x4c, 0x3e, 0x00, 0x00, 0x00, 0x3f, 0x00, 0x00, 0x80, 0x3f, 0xcd, 0xcc, 0x4c, 0x3e, 0x00, 0x00, 0x00, 0x3f, 0x00, 0x00, 0x80, 0x3f, 0xcd, 0xcc, 0x4c, 0x3e, 0x00, 0x00, 0x00, 0x3f, 0x00, 0x00, 0x80, 0x3f, 0xcd, 0xcc, 0x4c, 0x3e, 0x00, 0x00, 0x00, 0x3f, 0x00, 0x00, 0x80, 0x3f, 0xcd, 0xcc, 0x4c, 0x3e, 0x00, 0x00, 0x00, 0x3f, 0x00, 0x00, 0x80, 0x3f, 0xcd, 0xcc, 0x4c, 0x3e, 0x00, 0x00, 0x00, 0x3f, 0x00, 0x00, 0x80, 0x3f, 0xcd, 0xcc, 0x4c, 0x3e, 0x00, 0x00, 0x00, 0x3f, 0x00, 0x00, 0x80, 0x3f};
@@ -520,8 +590,7 @@ inline uSoundMotionSe::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 
 uSoundMotionSe::MyDTI uSoundMotionSe::DTI("uSoundMotionSe", &::cUnit::DTI, 376ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uSoundMotionSe::MyDTI::newInstance() const {
-    DDON_STUB("uSoundMotionSe::MyDTI::newInstance")
-    return nullptr;
+MtObject* uSoundMotionSe::MyDTI::newInstance() const {
+    return new (16u) uSoundMotionSe;
 }
 

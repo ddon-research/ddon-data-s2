@@ -40,8 +40,10 @@ class MtVector3;
 class cGridCollision;
 class cZoneLayout;
 class cZoneListener;
+class cZoneMultiStackNode;
 namespace nZone { class cLayoutElement; }
 class rZone;
+class sWeatherManager;
 class uSoundZoneBase;
 
 // Declarations
@@ -59,6 +61,8 @@ using uintptr = __uintptr_t;
 
 class sZone : public cSystem
 {
+    friend class cZoneMultiStackNode;
+    friend class sWeatherManager;
     friend class uSoundZoneBase;
 public:
     enum LOCK_TYPE
@@ -252,6 +256,113 @@ inline sZone* sZone::getInstance() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 #include "../MT/MtObject.h"
+#include "cZoneListener.h"
+
+inline u32 sZone::checkPriority(cZoneListener& TargetListener, nZone::cLayoutElement& TargetElement, MtTypedArray<nZone::cLayoutElement>& hitLayoutArray) {
+    if (TargetListener.getPriorityRuleType() == cZoneListener::PRIORITY_RULE_GROUP_ENABLE || TargetListener.getPriorityRuleType() == cZoneListener::PRIORITY_RULE_ALL_ENABLE) {
+        if (hitLayoutArray.length() != 0) {
+            const s32 HitPriority = hitLayoutArray[0]->getPriority();
+            if (TargetElement.getPriority() < HitPriority) {
+                return CHECK_PRIORITY_SKIP;
+            }
+            return TargetElement.getPriority() > HitPriority ? CHECK_PRIORITY_ARRAY_CLEAR : CHECK_PRIORITY_NONE;
+        }
+    }
+    return CHECK_PRIORITY_NONE;
+}
+
+inline cZoneLayout* sZone::getZoneLayoutFromHandle(u32 handle) {
+    // unproven
+    if (handle < mZoneLayoutArray.size()) {
+        return static_cast<cZoneLayout*>(mZoneLayoutArray.mpArray[handle]);
+    }
+    return nullptr;
+}
+
+inline void sZone::lockFunc(sZone::LOCK_TYPE type) {
+    if (mFlgRuntimeLock[type]) {
+        lock();
+    }
+}
+
+inline bool sZone::runHitLayoutCallback(sZone::SearchParam& param, cZoneListener& TargetListener, cZoneLayout& TargetZoneLayout) {
+    MtTypedArray<nZone::cLayoutElement>& hitLayoutArray = *param.getHitArray();
+    const u32 HitNum = hitLayoutArray.size();
+    if (HitNum == 0) {
+        return false;
+    }
+    const u32 ThreadIndex = param.getThreadIndex();
+    for (u32 i = 0; i < HitNum; i++) {
+        if (TargetListener.isCallNotified()) {
+            nZone::cLayoutElement* pElement = static_cast<nZone::cLayoutElement*>(hitLayoutArray.mpArray[i]);
+            if (TargetListener.isCallbackOnceContentsGroup()) {
+                nZone::cContentsPool::cContentsList* pContentsList = pElement->getUseContentsList();
+                if (pContentsList->getRunCounter(ThreadIndex) == mRunCounter[ThreadIndex]) {
+                    continue;
+                }
+                pContentsList->updateRunCounter(mRunCounter[ThreadIndex], ThreadIndex);
+            }
+            TargetListener.notified(*pElement);
+        }
+    }
+    return true;
+}
+
+inline void sZone::unlockFunc(sZone::LOCK_TYPE type) {
+    if (mFlgRuntimeLock[type]) {
+        unlock();
+    }
+}
+
+inline void sZone::SearchParam::clearGroupManager() {
+    pGroupManager = nullptr;
+}
+
+inline MtGeomAABB& sZone::SearchParam::getBroadPhaseAABB() {
+    // unproven
+    return SearchAABB;
+}
+
+inline u32 sZone::SearchParam::getCollisionType() const {
+    return CollisionType;
+}
+
+inline cZoneLayout::cInGameGroupManager* sZone::SearchParam::getGroupManager() const {
+    return pGroupManager;
+}
+
+inline MtTypedArray<nZone::cLayoutElement>* sZone::SearchParam::getHitArray() const {
+    // unproven
+    return pHitArray;
+}
+
+inline MtGeomConvex* sZone::SearchParam::getListenerConvex() {
+    return pNowListenerConvex;
+}
+
+inline const MtLineSegment& sZone::SearchParam::getListenerLS() const {
+    return NowListenerLS;
+}
+
+inline const MtVector3& sZone::SearchParam::getListenerPos() const {
+    return NowListenerPos;
+}
+
+inline cZoneListener* sZone::SearchParam::getTargetListener() const {
+    return pListener;
+}
+
+inline cZoneLayout* sZone::SearchParam::getTargetZoneLayout() {
+    return pListener->getZoneLayout();
+}
+
+inline u32 sZone::SearchParam::getThreadIndex() const {
+    return ThreadIndex;
+}
+
+inline void sZone::SearchParam::updateGroupManager(cZoneLayout::cInGameGroupManager& SetGroupManager) {
+    pGroupManager = &SetGroupManager;
+}
 
 inline void sZone::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sZone::DTI)->memFree(p_addr);

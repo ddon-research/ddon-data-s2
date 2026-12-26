@@ -3,6 +3,7 @@
 #include <sce_atomic.h>
 #include <stdio.h>
 #include <string.h>
+#include <system_error>
 #include "cMenuBaseClan.h"
 #include "Protocol/PacketData/Clan.h"
 #include "Protocol/PacketData/Community.h"
@@ -19,8 +20,11 @@
 #include "cNetGameServer.h"
 #include "nCharacterData.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nMenu.h"
 #include "nNet.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/rGUIMessage.h"
 #include "../../XFramework/rSoundRequest.h"
 #include "../../XFramework/sGUI.h"
@@ -33,9 +37,11 @@
 #include "sSoundExt.h"
 #include "uGUIBase.h"
 #include "uGUIClanEdit.h"
+#include "uGUIClanList.h"
 #include "uGUIClanScout.h"
 #include "uGUIClanSearch.h"
 #include "uGUIClanStatus.h"
+#include "uGUIEmblemEdit.h"
 #include "uGUIPopFilter.h"
 #include "uGUISystemMsg.h"
 #ifndef DDON_STUB
@@ -47,7 +53,6 @@ const MtDTI& cMenuApplyClan::getDTI() const {
 }
 
 void cMenuApplyClan::initApplyClan(u32 clanId, MtString& clanName) {
-    // Approximate from the ELF
     initMenu();
     mMenuRno[0] = 0;
     mClanId = clanId;
@@ -55,9 +60,52 @@ void cMenuApplyClan::initApplyClan(u32 clanId, MtString& clanName) {
     setupDialogFlow(3u);
 }
 
-__attribute__((weak)) nMenu::MENU_RET cMenuApplyClan::moveApplyClan() {
-    DDON_STUB("cMenuApplyClan::moveApplyClan")
-    return {};
+nMenu::MENU_RET cMenuApplyClan::moveApplyClan() {
+    moveMenu();
+    s32& baseRno = mMenuRno[0];
+    switch (baseRno) {
+    case 0:
+        baseRno = 1;
+    case 1:
+        switch (moveDialogFlow()) {
+        case cMenuDialogFlow::RET_DLG_SET_DLG:
+            getDialogFlow()->setDialog(nGUIExt::DIALOG_TYPE_NORMAL,
+                static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 76), 1,
+                static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 1),
+                static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 2),
+                nullptr, nullptr, false);
+            getDialogFlow()->setMsgAnalyzerWork(0, mClanName.ptr());
+            break;
+        case cMenuDialogFlow::RET_DLG_CHOICE:
+            if (getDialogFlow()->mChoice != 0) {
+                return nMenu::MENU_RET_CANCEL;
+            }
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->reqJoinClan(mClanId);
+            getDialogFlow()->setComWait(cNetGameServer::COM_REQ_JOIN_CLAN);
+            break;
+        case cMenuDialogFlow::RET_DLG_SET_RESULT: {
+            getDialogFlow()->setDialog(nGUIExt::DIALOG_TYPE_NORMAL,
+                static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 77), 0,
+                nullptr, nullptr, nullptr, nullptr, false);
+            getDialogFlow()->setMsgAnalyzerWork(0, mClanName.ptr());
+            uGUIBase* const clan_list_gui = sMenu::getInstance()->mMenuClanList.getGUI();
+            if (clan_list_gui != nullptr) {
+                uGUIClanSearchBase* const gui_clan_search_base = static_cast<uGUIClanSearchBase*>(clan_list_gui);
+                rSoundRequest* const se_res = gui_clan_search_base->getSoundRes();
+                if (se_res != nullptr) {
+                    static_cast<sSoundExt*>(sSound::getInstance())->requestSe(se_res, 2, reinterpret_cast<uintptr>(this), 0, nullptr, nullptr);
+                }
+            }
+            break;
+        }
+        case cMenuDialogFlow::RET_DLG_EXIT:
+            return nMenu::MENU_RET_EXIT;
+        case cMenuDialogFlow::RET_DLG_NULL:
+            return nMenu::MENU_RET_CANCEL;
+        }
+        break;
+    }
+    return nMenu::MENU_RET_CONTINUE;
 }
 
 void cMenuApplyClan::exitMenu() {
@@ -72,10 +120,6 @@ void cMenuApplyClan::exitMenu() {
     this->cMenuBase::exitMenu();
 }
 
-inline cMenuApplyClan::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cMenuApplyClan::MyDTI cMenuApplyClan::DTI("cMenuApplyClan", &::cMenuBase::DTI, 192ul, 0u, 0u);
-
 MtObject* cMenuApplyClan::MyDTI::newInstance() const {
     return new (16u) cMenuApplyClan;
 }
@@ -85,7 +129,6 @@ const MtDTI& cMenuApproveClan::getDTI() const {
 }
 
 void cMenuApproveClan::initApproveClan(u32 type, u32 reqId, MtString& charFirstName, MtString& charLastName) {
-    // Approximate from the ELF
     initMenu();
     mMenuRno[0] = 0;
     mType = type;
@@ -95,9 +138,67 @@ void cMenuApproveClan::initApproveClan(u32 type, u32 reqId, MtString& charFirstN
     setupDialogFlow(3u);
 }
 
-__attribute__((weak)) nMenu::MENU_RET cMenuApproveClan::moveApproveClan() {
-    DDON_STUB("cMenuApproveClan::moveApproveClan")
-    return {};
+nMenu::MENU_RET cMenuApproveClan::moveApproveClan() {
+    moveMenu();
+    s32& baseRno = mMenuRno[0];
+    switch (baseRno) {
+    case MOVE_APPROVE_CLAN_RNO_DLG_FLOW:
+        switch (moveDialogFlow()) {
+        case cMenuDialogFlow::RET_DLG_SET_DLG: {
+            s32 msgNo;
+            if (mType == APPROVE_CLAN_TYPE_ALLOW) {
+                msgNo = 80;
+            } else {
+                msgNo = 82;
+            }
+            getDialogFlow()->setDialog(nGUIExt::DIALOG_TYPE_NORMAL,
+                static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), msgNo), 1,
+                static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 1),
+                static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 2), nullptr, nullptr, false);
+            MtString charName;
+            cGUIUtility::makeCharName(charName, nGUIExt::NAME_TYPE_FULL_FULL, mCharFirstName.ptr(), mCharLastName.ptr(), nullptr);
+            getDialogFlow()->setMsgAnalyzerWork(0, charName.ptr());
+            break;
+        }
+        case cMenuDialogFlow::RET_DLG_CHOICE:
+            if (getDialogFlow()->mChoice == 0) {
+                if (mType == APPROVE_CLAN_TYPE_ALLOW) {
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->allowClan(mReqId);
+                } else {
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->denyClan(mReqId);
+                }
+                getDialogFlow()->setComWait(cNetGameServer::COM_ALLOW_CLAN);
+            } else {
+                return nMenu::MENU_RET_CANCEL;
+            }
+            break;
+        case cMenuDialogFlow::RET_DLG_SET_RESULT: {
+            s32 msgNo;
+            if (mType == APPROVE_CLAN_TYPE_ALLOW) {
+                msgNo = 81;
+            } else {
+                msgNo = 83;
+            }
+            getDialogFlow()->setDialog(nGUIExt::DIALOG_TYPE_NORMAL,
+                static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), msgNo), 0,
+                nullptr, nullptr, nullptr, nullptr, false);
+            MtString charName;
+            cGUIUtility::makeCharName(charName, nGUIExt::NAME_TYPE_FULL_FULL, mCharFirstName.ptr(), mCharLastName.ptr(), nullptr);
+            getDialogFlow()->setMsgAnalyzerWork(0, charName.ptr());
+            break;
+        }
+        case cMenuDialogFlow::RET_DLG_EXIT:
+            return nMenu::MENU_RET_EXIT;
+        case cMenuDialogFlow::RET_DLG_NULL:
+            return nMenu::MENU_RET_CANCEL;
+        default:
+            break;
+        }
+        break;
+    default:
+        break;
+    }
+    return nMenu::MENU_RET_CONTINUE;
 }
 
 void cMenuApproveClan::exitMenu() {
@@ -120,10 +221,6 @@ void cMenuApproveClan::exitMenu() {
     this->cMenuBase::exitMenu();
 }
 
-inline cMenuApproveClan::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cMenuApproveClan::MyDTI cMenuApproveClan::DTI("cMenuApproveClan", &::cMenuBase::DTI, 200ul, 0u, 0u);
-
 MtObject* cMenuApproveClan::MyDTI::newInstance() const {
     return new (16u) cMenuApproveClan;
 }
@@ -133,7 +230,6 @@ const MtDTI& cMenuApproveInvitedClan::getDTI() const {
 }
 
 void cMenuApproveInvitedClan::initApproveInvitedClan(u32 type, u32 inviteId, MtString& clanName) {
-    // Approximate from the ELF
     initMenu();
     mMenuRno[0] = 0;
     mType = type;
@@ -143,7 +239,6 @@ void cMenuApproveInvitedClan::initApproveInvitedClan(u32 type, u32 inviteId, MtS
 }
 
 nMenu::MENU_RET cMenuApproveInvitedClan::moveApproveInvitedClan() {
-    // Approximate from the ELF
     moveMenu();
     if (mMenuRno[0] != 1) {
         if (mMenuRno[0] == 0) {
@@ -311,10 +406,6 @@ void cMenuApproveInvitedClan::exitMenu() {
     this->cMenuBase::exitMenu();
 }
 
-inline cMenuApproveInvitedClan::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cMenuApproveInvitedClan::MyDTI cMenuApproveInvitedClan::DTI("cMenuApproveInvitedClan", &::cMenuBase::DTI, 192ul, 0u, 0u);
-
 MtObject* cMenuApproveInvitedClan::MyDTI::newInstance() const {
     return new (16u) cMenuApproveInvitedClan;
 }
@@ -331,7 +422,6 @@ void cMenuCancelApplyClan::initCancelApplyClan(u32 reqId) {
 }
 
 nMenu::MENU_RET cMenuCancelApplyClan::moveCancelApplyClan() {
-    // Approximate from the ELF
     moveMenu();
     if (mMenuRno[0] != 1) {
         if (mMenuRno[0] == 0) {
@@ -427,10 +517,6 @@ void cMenuCancelApplyClan::exitMenu() {
     this->cMenuBase::exitMenu();
 }
 
-inline cMenuCancelApplyClan::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cMenuCancelApplyClan::MyDTI cMenuCancelApplyClan::DTI("cMenuCancelApplyClan", &::cMenuBase::DTI, 192ul, 0u, 0u);
-
 MtObject* cMenuCancelApplyClan::MyDTI::newInstance() const {
     return new (16u) cMenuCancelApplyClan;
 }
@@ -445,7 +531,6 @@ void cMenuCancelClanScoutEntry::initCancelClanScoutEntry() {
 }
 
 nMenu::MENU_RET cMenuCancelClanScoutEntry::moveCancelClanScoutEntry() {
-    // Approximate from the ELF
     moveMenu();
     switch (mMenuRno[0]) {
         case 0:
@@ -539,10 +624,6 @@ void cMenuCancelClanScoutEntry::exitMenu() {
     this->cMenuBase::exitMenu();
 }
 
-inline cMenuCancelClanScoutEntry::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cMenuCancelClanScoutEntry::MyDTI cMenuCancelClanScoutEntry::DTI("cMenuCancelClanScoutEntry", &::cMenuBase::DTI, 176ul, 0u, 0u);
-
 MtObject* cMenuCancelClanScoutEntry::MyDTI::newInstance() const {
     return new (16u) cMenuCancelClanScoutEntry;
 }
@@ -559,7 +640,6 @@ void cMenuCancelInviteClan::initCancelInviteClan(u32 inviteId) {
 }
 
 nMenu::MENU_RET cMenuCancelInviteClan::moveCancelInviteClan() {
-    // Approximate from the ELF
     moveMenu();
     if (mMenuRno[0] != 1) {
         if (mMenuRno[0] == 0) {
@@ -663,10 +743,6 @@ void cMenuCancelInviteClan::exitMenu() {
     this->cMenuBase::exitMenu();
 }
 
-inline cMenuCancelInviteClan::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cMenuCancelInviteClan::MyDTI cMenuCancelInviteClan::DTI("cMenuCancelInviteClan", &::cMenuBase::DTI, 184ul, 0u, 0u);
-
 MtObject* cMenuCancelInviteClan::MyDTI::newInstance() const {
     return new (16u) cMenuCancelInviteClan;
 }
@@ -675,14 +751,93 @@ const MtDTI& cMenuClanApplyList::getDTI() const {
     return cMenuClanApplyList::DTI;
 }
 
-__attribute__((weak)) nMenu::MENU_RET cMenuClanApplyList::moveClanApplyList() {
-    DDON_STUB("cMenuClanApplyList::moveClanApplyList")
-    return {};
+nMenu::MENU_RET cMenuClanApplyList::moveClanApplyList() {
+    moveMenu();
+    mBusyFlag = true;
+    switch (mMenuRno[0]) {
+        case 0:
+        {
+            mMenuRno[0] = 1;
+            return nMenu::MENU_RET_CONTINUE;
+        }
+        case 1:
+        {
+            mMenuRno[0] = 2;
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getClanApplyList();
+            return nMenu::MENU_RET_CONTINUE;
+        }
+        case 2:
+        {
+            if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mStatus[284] != sNetworkExt::NET_STAT_REQ) {
+                if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mStatus[284] == sNetworkExt::NET_STAT_ERROR) {
+                    mMenuRno[0] = 5;
+                    return nMenu::MENU_RET_CONTINUE;
+                } else {
+                    createList(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getClanApplyListPacket()->m_JoinReqList.mLength);
+                    mMenuRno[0] = 3;
+                    return nMenu::MENU_RET_CONTINUE;
+                }
+            } else {
+                return nMenu::MENU_RET_CONTINUE;
+            }
+            break;
+        }
+        case 3:
+        {
+            moveList(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getClanApplyListPacket()->m_JoinReqList.mLength);
+            if (!isCancel(5u)) {
+                if (isDecideMenu(4u, 20u)) {
+                    s32 index = getBaseListIndexNow();
+                    if (index > -1) {
+                        mMenuRno[0] = 4;
+                        nUserSession::CPacket_S2C_CLAN_GET_MY_JOIN_REQUEST_LIST_RES* t0 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getClanApplyListPacket();
+                        (sMenu::mpInstance)->mMenuSubMenu.cMenuSubMenu::initSubMenu(8, static_cast<CDataClanJoinRequest*>(t0->m_JoinReqList.mpArray[static_cast<unsigned int>(index)])->m_CommunityCharacterBaseInfo.m_unCharacterID, 6, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr));
+                        sMenu::getInstance()->mMenuSubMenu.setBasePointerPrio(static_cast<cMenuBase*>(this));
+                        return nMenu::MENU_RET_CONTINUE;
+                    } else {
+                        return nMenu::MENU_RET_CONTINUE;
+                    }
+                } else {
+                    mBusyFlag = false;
+                    return nMenu::MENU_RET_CONTINUE;
+                }
+            } else {
+                return nMenu::MENU_RET_EXIT;
+            }
+            break;
+        }
+        case 4:
+        {
+            nMenu::MENU_RET t1 = sMenu::getInstance()->mMenuSubMenu.moveSubMenu();
+            if (t1 == nMenu::MENU_RET_EXIT) {
+                mMenuRno[0] = 3;
+                createList(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getClanApplyListPacket()->m_JoinReqList.mLength);
+                return nMenu::MENU_RET_CONTINUE;
+            } else {
+                if (t1 == nMenu::MENU_RET_CANCEL) {
+                    mMenuRno[0] = 3;
+                    return nMenu::MENU_RET_CONTINUE;
+                } else {
+                    return nMenu::MENU_RET_CONTINUE;
+                }
+            }
+            break;
+        }
+        case 5:
+        {
+            if (!static_cast<sNetworkExt*>(sNetwork::getInstance())->isDispErrorDialog()) {
+                return nMenu::MENU_RET_EXIT;
+            } else {
+                return nMenu::MENU_RET_CONTINUE;
+            }
+            break;
+        }
+        default:
+        {
+            return nMenu::MENU_RET_CONTINUE;
+        }
+    }
 }
-
-inline cMenuClanApplyList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cMenuClanApplyList::MyDTI cMenuClanApplyList::DTI("cMenuClanApplyList", &::cMenuBase::DTI, 176ul, 0u, 0u);
 
 MtObject* cMenuClanApplyList::MyDTI::newInstance() const {
     return new (16u) cMenuClanApplyList;
@@ -706,10 +861,6 @@ void cMenuClanApplyManager::exitMenu() {
     this->cMenuBase::exitMenu();
 }
 
-inline cMenuClanApplyManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cMenuClanApplyManager::MyDTI cMenuClanApplyManager::DTI("cMenuClanApplyManager", &::cMenuBase::DTI, 184ul, 0u, 0u);
-
 MtObject* cMenuClanApplyManager::MyDTI::newInstance() const {
     return new (16u) cMenuClanApplyManager;
 }
@@ -719,7 +870,6 @@ const MtDTI& cMenuClanApproveDirectInvite::getDTI() const {
 }
 
 void cMenuClanApproveDirectInvite::initClanApproveDirectInvite(u32 type, u32 clanId, MtString& clanName) {
-    // Approximate from the ELF
     initMenu();
     mMenuRno[0] = 0;
     mType = type;
@@ -733,7 +883,6 @@ void cMenuClanApproveDirectInvite::initClanApproveDirectInvite(u32 type, u32 cla
 }
 
 nMenu::MENU_RET cMenuClanApproveDirectInvite::moveClanApproveDirectInvite() {
-    // Approximate from the ELF
     moveMenu();
     if (mMenuRno[0] == 0) {
         cMenuDialogFlow::RET t0 = moveDialogFlow();
@@ -819,10 +968,6 @@ void cMenuClanApproveDirectInvite::exitMenu() {
     this->cMenuBase::exitMenu();
 }
 
-inline cMenuClanApproveDirectInvite::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cMenuClanApproveDirectInvite::MyDTI cMenuClanApproveDirectInvite::DTI("cMenuClanApproveDirectInvite", &::cMenuBase::DTI, 192ul, 0u, 0u);
-
 MtObject* cMenuClanApproveDirectInvite::MyDTI::newInstance() const {
     return new (16u) cMenuClanApproveDirectInvite;
 }
@@ -836,18 +981,77 @@ __attribute__((weak)) void cMenuClanAuthority::initClanAuthority(u32 memberId, M
     /* stub */
 }
 
-__attribute__((weak)) nMenu::MENU_RET cMenuClanAuthority::moveClanAuthority() {
-    DDON_STUB("cMenuClanAuthority::moveClanAuthority")
-    return {};
+nMenu::MENU_RET cMenuClanAuthority::moveClanAuthority() {
+    moveMenu();
+    s32& baseRno = mMenuRno[0];
+    switch (baseRno) {
+    case 0: {
+        if (mpGUIMenu != nullptr) {
+            if (mpGUIMenu->getResult() != uGUIBase::RESULT_EXIT) {
+                break;
+            }
+            uGUIPopFilter* pGUI = static_cast<uGUIPopFilter*>(mpGUIMenu);
+            if (!pGUI->isDecide()) {
+                return nMenu::MENU_RET_CANCEL;
+            }
+            s32 param = 0;
+            for (u32 i = 0; i < 5; ++i) {
+                s32 ret = pGUI->getParam(i);
+                if (ret > 0) {
+                    param |= ret << i;
+                }
+            }
+            if (param & (1 << 0)) {
+                mPermission |= 1 << nClan::CLAN_PERMISSION_SCOUT_ENTRY_INVITE;
+            } else {
+                mPermission &= ~(1 << nClan::CLAN_PERMISSION_SCOUT_ENTRY_INVITE);
+            }
+            if (param & (1 << 1)) {
+                mPermission |= 1 << nClan::CLAN_PERMISSION_JOIN_REQUEST_OK;
+            } else {
+                mPermission &= ~(1 << nClan::CLAN_PERMISSION_JOIN_REQUEST_OK);
+            }
+            if (param & (1 << 2)) {
+                mPermission |= 1 << nClan::CLAN_PERMISSION_INVITE;
+            } else {
+                mPermission &= ~(1 << nClan::CLAN_PERMISSION_INVITE);
+            }
+            if (param & (1 << 3)) {
+                mPermission |= 1 << nClan::CLAN_PERMISSION_SHOP_BUY;
+            } else {
+                mPermission &= ~(1 << nClan::CLAN_PERMISSION_SHOP_BUY);
+            }
+            if (mRank != 1) {
+                if (param & (1 << 4)) {
+                    mRank = 2;
+                    mPermission |= 1 << nClan::CLAN_PERMISSION_POSITION_SET;
+                } else {
+                    mRank = 3;
+                    mPermission &= ~(1 << nClan::CLAN_PERMISSION_POSITION_SET);
+                }
+            }
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->setClanMemberRank(mMemberId, mRank, mPermission);
+        }
+        baseRno = 1;
+        break;
+    }
+    case 1:
+        switch (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getStatus(cNetGameServer::COM_CLAN_SET_MEMBER_RANK)) {
+        case sNetworkExt::NET_STAT_SUCCESS:
+            return nMenu::MENU_RET_EXIT;
+        case sNetworkExt::NET_STAT_ERROR:
+            return nMenu::MENU_RET_CANCEL;
+        default:
+            break;
+        }
+        break;
+    }
+    return nMenu::MENU_RET_CONTINUE;
 }
 
 void cMenuClanAuthority::exitMenu() {
     this->cMenuBase::exitMenu();
 }
-
-inline cMenuClanAuthority::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cMenuClanAuthority::MyDTI cMenuClanAuthority::DTI("cMenuClanAuthority", &::cMenuBase::DTI, 216ul, 0u, 0u);
 
 MtObject* cMenuClanAuthority::MyDTI::newInstance() const {
     return new (16u) cMenuClanAuthority;
@@ -858,7 +1062,6 @@ const MtDTI& cMenuClanChangeMaster::getDTI() const {
 }
 
 void cMenuClanChangeMaster::initClanChangeMaster(u32 memberId, MtString& charFirstName, MtString& charLastName) {
-    // Approximate from the ELF
     initMenu();
     mMenuRno[0] = 0;
     mMemberId = memberId;
@@ -867,9 +1070,54 @@ void cMenuClanChangeMaster::initClanChangeMaster(u32 memberId, MtString& charFir
     setupDialogFlow(7u);
 }
 
-__attribute__((weak)) nMenu::MENU_RET cMenuClanChangeMaster::moveClanChangeMaster() {
-    DDON_STUB("cMenuClanChangeMaster::moveClanChangeMaster")
-    return {};
+nMenu::MENU_RET cMenuClanChangeMaster::moveClanChangeMaster() {
+    moveMenu();
+    s32& baseRno = mMenuRno[0];
+    switch (baseRno) {
+    case RNO_INIT:
+        baseRno = RNO_DLG_FLOW;
+    case RNO_DLG_FLOW:
+        switch (moveDialogFlow()) {
+        case cMenuDialogFlow::RET_DLG_SET_DLG: {
+            getDialogFlow()->setDialog(nGUIExt::DIALOG_TYPE_NORMAL,
+                static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 188), 1,
+                static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 1),
+                static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 2), nullptr, nullptr, false);
+            MtString charName;
+            cGUIUtility::makeCharName(charName, nGUIExt::NAME_TYPE_FULL_FULL, mCharFirstName.ptr(), mCharLastName.ptr(), nullptr);
+            getDialogFlow()->setMsgAnalyzerWork(0, charName.ptr());
+            break;
+        }
+        case cMenuDialogFlow::RET_DLG_CHOICE:
+            if (getDialogFlow()->mChoice == 0) {
+                static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->changeClanMaster(mMemberId);
+                getDialogFlow()->setComWait(cNetGameServer::COM_CLAN_CHANGE_MASTER);
+            } else {
+                return nMenu::MENU_RET_CANCEL;
+            }
+            break;
+        case cMenuDialogFlow::RET_DLG_SET_RESULT: {
+            getDialogFlow()->setDialog(nGUIExt::DIALOG_TYPE_NORMAL,
+                static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 189), 0,
+                nullptr, nullptr, nullptr, nullptr, false);
+            MtString charName;
+            cGUIUtility::makeCharName(charName, nGUIExt::NAME_TYPE_FULL_FULL, mCharFirstName.ptr(), mCharLastName.ptr(), nullptr);
+            getDialogFlow()->setMsgAnalyzerWork(0, charName.ptr());
+            break;
+        }
+        case cMenuDialogFlow::RET_DLG_EXIT:
+            return nMenu::MENU_RET_EXIT;
+        case cMenuDialogFlow::RET_DLG_ERROR:
+        case cMenuDialogFlow::RET_DLG_NULL:
+            return nMenu::MENU_RET_CANCEL;
+        default:
+            break;
+        }
+        break;
+    default:
+        break;
+    }
+    return nMenu::MENU_RET_CONTINUE;
 }
 
 void cMenuClanChangeMaster::exitMenu() {
@@ -892,10 +1140,6 @@ void cMenuClanChangeMaster::exitMenu() {
     this->cMenuBase::exitMenu();
 }
 
-inline cMenuClanChangeMaster::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cMenuClanChangeMaster::MyDTI cMenuClanChangeMaster::DTI("cMenuClanChangeMaster", &::cMenuBase::DTI, 200ul, 0u, 0u);
-
 MtObject* cMenuClanChangeMaster::MyDTI::newInstance() const {
     return new (16u) cMenuClanChangeMaster;
 }
@@ -905,7 +1149,6 @@ const MtDTI& cMenuClanDirectInvite::getDTI() const {
 }
 
 void cMenuClanDirectInvite::initClanDirectInvite(u32 characterId, MtString& charFirstName, MtString& charLastName) {
-    // Approximate from the ELF
     initMenu();
     mMenuRno[0] = 0;
     mCharacterId = characterId;
@@ -914,9 +1157,51 @@ void cMenuClanDirectInvite::initClanDirectInvite(u32 characterId, MtString& char
     setupDialogFlow(3u);
 }
 
-__attribute__((weak)) nMenu::MENU_RET cMenuClanDirectInvite::moveClanDirectInvite() {
-    DDON_STUB("cMenuClanDirectInvite::moveClanDirectInvite")
-    return {};
+nMenu::MENU_RET cMenuClanDirectInvite::moveClanDirectInvite() {
+    moveMenu();
+    s32& baseRno = mMenuRno[0];
+    switch (baseRno) {
+    case 0:
+        switch (moveDialogFlow()) {
+        case cMenuDialogFlow::RET_DLG_SET_DLG: {
+            getDialogFlow()->setDialog(nGUIExt::DIALOG_TYPE_NORMAL,
+                static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 467), 1,
+                static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 1),
+                static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 2), nullptr, nullptr, false);
+            MtString charName;
+            cGUIUtility::makeCharName(charName, nGUIExt::NAME_TYPE_FULL_FULL, mCharFirstName.ptr(), mCharLastName.ptr(), nullptr);
+            getDialogFlow()->setMsgAnalyzerWork(0, charName.ptr());
+            break;
+        }
+        case cMenuDialogFlow::RET_DLG_CHOICE:
+            if (getDialogFlow()->mChoice == 0) {
+                static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->inviteClanDirect(mCharacterId);
+                getDialogFlow()->setComWait(cNetGameServer::COM_CLAN_INVITE_DIRECT);
+            } else {
+                return nMenu::MENU_RET_CANCEL;
+            }
+            break;
+        case cMenuDialogFlow::RET_DLG_SET_RESULT: {
+            getDialogFlow()->setDialog(nGUIExt::DIALOG_TYPE_NORMAL,
+                static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 468), 0,
+                nullptr, nullptr, nullptr, nullptr, false);
+            MtString charName;
+            cGUIUtility::makeCharName(charName, nGUIExt::NAME_TYPE_FULL_FULL, mCharFirstName.ptr(), mCharLastName.ptr(), nullptr);
+            getDialogFlow()->setMsgAnalyzerWork(0, charName.ptr());
+            break;
+        }
+        case cMenuDialogFlow::RET_DLG_EXIT:
+            return nMenu::MENU_RET_EXIT;
+        case cMenuDialogFlow::RET_DLG_NULL:
+            return nMenu::MENU_RET_CANCEL;
+        default:
+            break;
+        }
+        break;
+    default:
+        break;
+    }
+    return nMenu::MENU_RET_CONTINUE;
 }
 
 void cMenuClanDirectInvite::exitMenu() {
@@ -939,10 +1224,6 @@ void cMenuClanDirectInvite::exitMenu() {
     this->cMenuBase::exitMenu();
 }
 
-inline cMenuClanDirectInvite::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cMenuClanDirectInvite::MyDTI cMenuClanDirectInvite::DTI("cMenuClanDirectInvite", &::cMenuBase::DTI, 200ul, 0u, 0u);
-
 MtObject* cMenuClanDirectInvite::MyDTI::newInstance() const {
     return new (16u) cMenuClanDirectInvite;
 }
@@ -951,14 +1232,91 @@ const MtDTI& cMenuClanDirectInvitedList::getDTI() const {
     return cMenuClanDirectInvitedList::DTI;
 }
 
-__attribute__((weak)) nMenu::MENU_RET cMenuClanDirectInvitedList::moveClanDirectInvitedList() {
-    DDON_STUB("cMenuClanDirectInvitedList::moveClanDirectInvitedList")
-    return {};
+nMenu::MENU_RET cMenuClanDirectInvitedList::moveClanDirectInvitedList() {
+    moveMenu();
+    mBusyFlag = true;
+    switch (mMenuRno[0]) {
+        case 0:
+        {
+            mMenuRno[0] = 1;
+            moveList(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mClanDirectInvitedList.mLength);
+            if (!isCancel(5u)) {
+                if (isDecideMenu(4u, 20u)) {
+                    s32 index = getBaseListIndexNow();
+                    if (index > -1) {
+                        mMenuRno[0] = 2;
+                        CDataClanScoutEntryInviteInfo* pList = static_cast<CDataClanScoutEntryInviteInfo*>(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mClanDirectInvitedList.mpArray[static_cast<unsigned int>(index)]);
+                        (sMenu::mpInstance)->mMenuSubMenu.cMenuSubMenu::initSubMenu(15, pList->m_unClanID, 8, pList->m_wstrClanName.MtString::ptr(), static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr));
+                        sMenu::getInstance()->mMenuSubMenu.setBasePointerPrio(static_cast<cMenuBase*>(this));
+                        return nMenu::MENU_RET_CONTINUE;
+                    } else {
+                        return nMenu::MENU_RET_CONTINUE;
+                    }
+                } else {
+                    mBusyFlag = false;
+                    return nMenu::MENU_RET_CONTINUE;
+                }
+            } else {
+                return nMenu::MENU_RET_EXIT;
+            }
+            break;
+        }
+        case 1:
+        {
+            moveList(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mClanDirectInvitedList.mLength);
+            if (!isCancel(5u)) {
+                if (isDecideMenu(4u, 20u)) {
+                    s32 index = getBaseListIndexNow();
+                    if (index > -1) {
+                        mMenuRno[0] = 2;
+                        CDataClanScoutEntryInviteInfo* pList = static_cast<CDataClanScoutEntryInviteInfo*>(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mClanDirectInvitedList.mpArray[static_cast<unsigned int>(index)]);
+                        (sMenu::mpInstance)->mMenuSubMenu.cMenuSubMenu::initSubMenu(15, pList->m_unClanID, 8, pList->m_wstrClanName.MtString::ptr(), static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr));
+                        sMenu::getInstance()->mMenuSubMenu.setBasePointerPrio(static_cast<cMenuBase*>(this));
+                        return nMenu::MENU_RET_CONTINUE;
+                    } else {
+                        return nMenu::MENU_RET_CONTINUE;
+                    }
+                } else {
+                    mBusyFlag = false;
+                    return nMenu::MENU_RET_CONTINUE;
+                }
+            } else {
+                return nMenu::MENU_RET_EXIT;
+            }
+            break;
+        }
+        case 2:
+        {
+            nMenu::MENU_RET t0 = sMenu::getInstance()->mMenuSubMenu.moveSubMenu();
+            if (t0 == nMenu::MENU_RET_EXIT) {
+                mMenuRno[0] = 1;
+                createList(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mClanDirectInvitedList.mLength);
+                return nMenu::MENU_RET_CONTINUE;
+            } else {
+                if (t0 == nMenu::MENU_RET_CANCEL) {
+                    mMenuRno[0] = 1;
+                    return nMenu::MENU_RET_CONTINUE;
+                } else {
+                    return nMenu::MENU_RET_CONTINUE;
+                }
+            }
+            break;
+        }
+        case 3:
+        {
+            if (!static_cast<sNetworkExt*>(sNetwork::getInstance())->isDispErrorDialog()) {
+                return nMenu::MENU_RET_EXIT;
+            } else {
+                return nMenu::MENU_RET_CONTINUE;
+            }
+            break;
+        }
+        default:
+        {
+            return nMenu::MENU_RET_CONTINUE;
+        }
+    }
 }
-
-inline cMenuClanDirectInvitedList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cMenuClanDirectInvitedList::MyDTI cMenuClanDirectInvitedList::DTI("cMenuClanDirectInvitedList", &::cMenuBase::DTI, 176ul, 0u, 0u);
 
 MtObject* cMenuClanDirectInvitedList::MyDTI::newInstance() const {
     return new (16u) cMenuClanDirectInvitedList;
@@ -969,7 +1327,6 @@ const MtDTI& cMenuClanExpelMember::getDTI() const {
 }
 
 void cMenuClanExpelMember::initClanExpelMember(u32 memberId, MtString& charFirstName, MtString& charLastName) {
-    // Approximate from the ELF
     initMenu();
     mMenuRno[0] = 0;
     mMemberId = memberId;
@@ -978,9 +1335,54 @@ void cMenuClanExpelMember::initClanExpelMember(u32 memberId, MtString& charFirst
     setupDialogFlow(7u);
 }
 
-__attribute__((weak)) nMenu::MENU_RET cMenuClanExpelMember::moveClanExpelMember() {
-    DDON_STUB("cMenuClanExpelMember::moveClanExpelMember")
-    return {};
+nMenu::MENU_RET cMenuClanExpelMember::moveClanExpelMember() {
+    moveMenu();
+    s32& baseRno = mMenuRno[0];
+    switch (baseRno) {
+    case RNO_INIT:
+        baseRno = RNO_DLG_FLOW;
+    case RNO_DLG_FLOW:
+        switch (moveDialogFlow()) {
+        case cMenuDialogFlow::RET_DLG_SET_DLG: {
+            getDialogFlow()->setDialog(nGUIExt::DIALOG_TYPE_NORMAL,
+                static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 186), 1,
+                static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 1),
+                static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 2), nullptr, nullptr, false);
+            MtString charName;
+            cGUIUtility::makeCharName(charName, nGUIExt::NAME_TYPE_FULL_FULL, mCharFirstName.ptr(), mCharLastName.ptr(), nullptr);
+            getDialogFlow()->setMsgAnalyzerWork(0, charName.ptr());
+            break;
+        }
+        case cMenuDialogFlow::RET_DLG_CHOICE:
+            if (getDialogFlow()->mChoice == 0) {
+                static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->expelClanMember(mMemberId);
+                getDialogFlow()->setComWait(cNetGameServer::COM_CLAN_EXPEL_MEMBER);
+            } else {
+                return nMenu::MENU_RET_CANCEL;
+            }
+            break;
+        case cMenuDialogFlow::RET_DLG_SET_RESULT: {
+            getDialogFlow()->setDialog(nGUIExt::DIALOG_TYPE_NORMAL,
+                static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 187), 0,
+                nullptr, nullptr, nullptr, nullptr, false);
+            MtString charName;
+            cGUIUtility::makeCharName(charName, nGUIExt::NAME_TYPE_FULL_FULL, mCharFirstName.ptr(), mCharLastName.ptr(), nullptr);
+            getDialogFlow()->setMsgAnalyzerWork(0, charName.ptr());
+            break;
+        }
+        case cMenuDialogFlow::RET_DLG_EXIT:
+            return nMenu::MENU_RET_EXIT;
+        case cMenuDialogFlow::RET_DLG_ERROR:
+        case cMenuDialogFlow::RET_DLG_NULL:
+            return nMenu::MENU_RET_CANCEL;
+        default:
+            break;
+        }
+        break;
+    default:
+        break;
+    }
+    return nMenu::MENU_RET_CONTINUE;
 }
 
 void cMenuClanExpelMember::exitMenu() {
@@ -1003,10 +1405,6 @@ void cMenuClanExpelMember::exitMenu() {
     this->cMenuBase::exitMenu();
 }
 
-inline cMenuClanExpelMember::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cMenuClanExpelMember::MyDTI cMenuClanExpelMember::DTI("cMenuClanExpelMember", &::cMenuBase::DTI, 200ul, 0u, 0u);
-
 MtObject* cMenuClanExpelMember::MyDTI::newInstance() const {
     return new (16u) cMenuClanExpelMember;
 }
@@ -1025,10 +1423,6 @@ __attribute__((weak)) nMenu::MENU_RET cMenuClanHistory::moveClanHistory() {
     return {};
 }
 
-inline cMenuClanHistory::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cMenuClanHistory::MyDTI cMenuClanHistory::DTI("cMenuClanHistory", &::cMenuBase::DTI, 176ul, 0u, 0u);
-
 MtObject* cMenuClanHistory::MyDTI::newInstance() const {
     return new (16u) cMenuClanHistory;
 }
@@ -1038,7 +1432,6 @@ const MtDTI& cMenuClanInfoDisp::getDTI() const {
 }
 
 nMenu::MENU_RET cMenuClanInfoDisp::moveClanInfoDisp() {
-    // Approximate from the ELF
     moveMenu();
     mBusyFlag = true;
     switch (mMenuRno[0]) {
@@ -1134,10 +1527,6 @@ nMenu::MENU_RET cMenuClanInfoDisp::moveClanInfoDisp() {
     }
 }
 
-inline cMenuClanInfoDisp::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cMenuClanInfoDisp::MyDTI cMenuClanInfoDisp::DTI("cMenuClanInfoDisp", &::cMenuBase::DTI, 184ul, 0u, 0u);
-
 MtObject* cMenuClanInfoDisp::MyDTI::newInstance() const {
     return new (16u) cMenuClanInfoDisp;
 }
@@ -1147,7 +1536,6 @@ const MtDTI& cMenuClanInfoManager::getDTI() const {
 }
 
 void cMenuClanInfoManager::initClanInfoManager(CClanParam& clanParam, s32 initTab, cMenuClanInfoManager::MODE mode, u32 prio) {
-    // Approximate from the ELF
     initMenu();
     mMode = mode;
     mpClanParam = &clanParam;
@@ -1167,18 +1555,108 @@ void cMenuClanInfoManager::initClanInfoManager(CClanParam& clanParam, s32 initTa
     t0->mBasePointerPrio = prio;
 }
 
-__attribute__((weak)) nMenu::MENU_RET cMenuClanInfoManager::moveClanInfoManager() {
-    DDON_STUB("cMenuClanInfoManager::moveClanInfoManager")
-    return {};
+nMenu::MENU_RET cMenuClanInfoManager::moveClanInfoManager() {
+    moveMenu();
+    setBusy(true);
+    s32& baseRno = mMenuRno[CLAN_INFO_MANAGER_RNO_BASE];
+    switch (baseRno) {
+    case RNO_INIT:
+        if (isUseGUI()) {
+            if (!uGUIClanStatusBase::Show(getGUI())) {
+                break;
+            }
+        }
+        baseRno = RNO_TAB_SELECT;
+    case RNO_TAB_SELECT: {
+        cMenuBase* pCurrentMenu = nullptr;
+        switch (mMenuCursor[CLAN_INFO_MANAGER_CURSOR_TAB_SELECT]) {
+        case CLAN_INFO_MANAGER_TAB_INFO:
+            pCurrentMenu = sMenu::getInstance()->getMenuClanInfoDisp();
+            break;
+        case CLAN_INFO_MANAGER_TAB_MEMBER:
+            pCurrentMenu = sMenu::getInstance()->getMenuClanMemberList();
+            break;
+        case CLAN_INFO_MANAGER_TAB_HISTORY:
+            pCurrentMenu = sMenu::getInstance()->getMenuClanHistory();
+            break;
+        }
+        if (pCurrentMenu == nullptr || !pCurrentMenu->isBusy()) {
+            updateCursorTab(mMenuCursor[CLAN_INFO_MANAGER_CURSOR_TAB_SELECT], CLAN_INFO_MANAGER_TAB_MAX);
+        }
+        s32& infoRno = mMenuRno[CLAN_INFO_MANAGER_RNO_INFO];
+        s32& memberRno = mMenuRno[CLAN_INFO_MANAGER_RNO_MEMBER];
+        s32& historyRno = mMenuRno[CLAN_INFO_MANAGER_RNO_HISTORY];
+        switch (infoRno) {
+        case TAB_MENU_RNO_INIT:
+            if (mMenuCursor[CLAN_INFO_MANAGER_CURSOR_TAB_SELECT] == CLAN_INFO_MANAGER_TAB_INFO) {
+                infoRno = TAB_MENU_RNO_MOVE;
+                sMenu::getInstance()->getMenuClanInfoDisp()->initClanInfoDisp(*mpClanParam, getGUI());
+            }
+            break;
+        case TAB_MENU_RNO_MOVE:
+            if (mMenuCursor[CLAN_INFO_MANAGER_CURSOR_TAB_SELECT] == CLAN_INFO_MANAGER_TAB_INFO) {
+                switch (sMenu::getInstance()->getMenuClanInfoDisp()->moveClanInfoDisp()) {
+                case nMenu::MENU_RET_SUCCESS:
+                case nMenu::MENU_RET_CANCEL:
+                case nMenu::MENU_RET_EXIT:
+                    return nMenu::MENU_RET_EXIT;
+                }
+            } else {
+                sMenu::getInstance()->updateMenu(sMenu::getInstance()->getMenuClanInfoDisp());
+            }
+            break;
+        }
+        switch (memberRno) {
+        case TAB_MENU_RNO_INIT:
+            if (mMenuCursor[CLAN_INFO_MANAGER_CURSOR_TAB_SELECT] == CLAN_INFO_MANAGER_TAB_MEMBER) {
+                memberRno = TAB_MENU_RNO_MOVE;
+                const s32 clan_member_list_type = mMode == MODE_SEARCH ? cMenuClanMemberList::TYPE_SEARCH : cMenuClanMemberList::TYPE_NORMAL;
+                sMenu::getInstance()->getMenuClanMemberList()->initClanMemberList(mpClanParam->m_ClanServerParam.m_unID, clan_member_list_type, nullptr, nullptr, nullptr);
+            }
+            break;
+        case TAB_MENU_RNO_MOVE:
+            if (mMenuCursor[CLAN_INFO_MANAGER_CURSOR_TAB_SELECT] == CLAN_INFO_MANAGER_TAB_MEMBER) {
+                switch (sMenu::getInstance()->getMenuClanMemberList()->moveClanMemberList()) {
+                case nMenu::MENU_RET_SUCCESS:
+                case nMenu::MENU_RET_CANCEL:
+                case nMenu::MENU_RET_EXIT:
+                    return nMenu::MENU_RET_EXIT;
+                }
+            } else {
+                sMenu::getInstance()->updateMenu(sMenu::getInstance()->getMenuClanMemberList());
+            }
+            break;
+        }
+        switch (historyRno) {
+        case TAB_MENU_RNO_INIT:
+            if (mMenuCursor[CLAN_INFO_MANAGER_CURSOR_TAB_SELECT] == CLAN_INFO_MANAGER_TAB_HISTORY) {
+                historyRno = TAB_MENU_RNO_MOVE;
+                sMenu::getInstance()->getMenuClanHistory()->initClanHistory(getGUI());
+            }
+            break;
+        case TAB_MENU_RNO_MOVE:
+            if (mMenuCursor[CLAN_INFO_MANAGER_CURSOR_TAB_SELECT] == CLAN_INFO_MANAGER_TAB_HISTORY) {
+                switch (sMenu::getInstance()->getMenuClanHistory()->moveClanHistory()) {
+                case nMenu::MENU_RET_SUCCESS:
+                case nMenu::MENU_RET_CANCEL:
+                case nMenu::MENU_RET_EXIT:
+                    return nMenu::MENU_RET_EXIT;
+                }
+            } else {
+                sMenu::getInstance()->updateMenu(sMenu::getInstance()->getMenuClanHistory());
+            }
+            break;
+        }
+        setBusy(pCurrentMenu != nullptr && pCurrentMenu->isBusy());
+        break;
+    }
+    }
+    return nMenu::MENU_RET_CONTINUE;
 }
 
 void cMenuClanInfoManager::exitMenu() {
     this->cMenuBase::exitMenu();
 }
-
-inline cMenuClanInfoManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cMenuClanInfoManager::MyDTI cMenuClanInfoManager::DTI("cMenuClanInfoManager", &::cMenuBase::DTI, 192ul, 0u, 0u);
 
 MtObject* cMenuClanInfoManager::MyDTI::newInstance() const {
     return new (16u) cMenuClanInfoManager;
@@ -1188,19 +1666,97 @@ const MtDTI& cMenuClanInviteList::getDTI() const {
     return cMenuClanInviteList::DTI;
 }
 
-__attribute__((weak)) nMenu::MENU_RET cMenuClanInviteList::moveClanInviteList() {
-    DDON_STUB("cMenuClanInviteList::moveClanInviteList")
-    return {};
+nMenu::MENU_RET cMenuClanInviteList::moveClanInviteList() {
+    moveMenu();
+    mBusyFlag = true;
+    switch (mMenuRno[0]) {
+        case 0:
+        {
+            mMenuRno[0] = 1;
+            return nMenu::MENU_RET_CONTINUE;
+        }
+        case 1:
+        {
+            mMenuRno[0] = 2;
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getClanInviteList();
+            return nMenu::MENU_RET_CONTINUE;
+        }
+        case 2:
+        {
+            if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mStatus[301] != sNetworkExt::NET_STAT_REQ) {
+                if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mStatus[301] == sNetworkExt::NET_STAT_ERROR) {
+                    mMenuRno[0] = 5;
+                    return nMenu::MENU_RET_CONTINUE;
+                } else {
+                    mMenuRno[0] = 3;
+                    createList(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getClanInviteListPacket()->m_InviteInfo.mLength);
+                    return nMenu::MENU_RET_CONTINUE;
+                }
+            } else {
+                return nMenu::MENU_RET_CONTINUE;
+            }
+            break;
+        }
+        case 3:
+        {
+            moveList(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getClanInviteListPacket()->m_InviteInfo.mLength);
+            if (!isCancel(5u)) {
+                if (isDecideMenu(4u, 20u)) {
+                    s32 index = getBaseListIndexNow();
+                    if (index > -1) {
+                        mMenuRno[0] = 4;
+                        nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_GET_INVITE_LIST_RES* t0 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getClanInviteListPacket();
+                        (sMenu::mpInstance)->mMenuSubMenu.cMenuSubMenu::initSubMenu(14, static_cast<CDataClanScoutEntryInviteInfo*>(t0->m_InviteInfo.mpArray[static_cast<unsigned int>(index)])->m_unID, 9, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr));
+                        sMenu::getInstance()->mMenuSubMenu.setBasePointerPrio(static_cast<cMenuBase*>(this));
+                        return nMenu::MENU_RET_CONTINUE;
+                    } else {
+                        return nMenu::MENU_RET_CONTINUE;
+                    }
+                } else {
+                    mBusyFlag = false;
+                    return nMenu::MENU_RET_CONTINUE;
+                }
+            } else {
+                return nMenu::MENU_RET_EXIT;
+            }
+            break;
+        }
+        case 4:
+        {
+            nMenu::MENU_RET t1 = sMenu::getInstance()->mMenuSubMenu.moveSubMenu();
+            if (t1 == nMenu::MENU_RET_EXIT) {
+                mMenuRno[0] = 1;
+                return nMenu::MENU_RET_CONTINUE;
+            } else {
+                if (t1 == nMenu::MENU_RET_CANCEL) {
+                    mMenuRno[0] = 3;
+                    return nMenu::MENU_RET_CONTINUE;
+                } else {
+                    return nMenu::MENU_RET_CONTINUE;
+                }
+            }
+            break;
+        }
+        case 5:
+        {
+            if (!static_cast<sNetworkExt*>(sNetwork::getInstance())->isDispErrorDialog()) {
+                return nMenu::MENU_RET_EXIT;
+            } else {
+                return nMenu::MENU_RET_CONTINUE;
+            }
+            break;
+        }
+        default:
+        {
+            return nMenu::MENU_RET_CONTINUE;
+        }
+    }
 }
 
 void cMenuClanInviteList::exitMenu() {
     static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->clearClanInviteList();
     this->cMenuBase::exitMenu();
 }
-
-inline cMenuClanInviteList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cMenuClanInviteList::MyDTI cMenuClanInviteList::DTI("cMenuClanInviteList", &::cMenuBase::DTI, 176ul, 0u, 0u);
 
 MtObject* cMenuClanInviteList::MyDTI::newInstance() const {
     return new (16u) cMenuClanInviteList;
@@ -1210,14 +1766,93 @@ const MtDTI& cMenuClanInvitedList::getDTI() const {
     return cMenuClanInvitedList::DTI;
 }
 
-__attribute__((weak)) nMenu::MENU_RET cMenuClanInvitedList::moveClanInvitedList() {
-    DDON_STUB("cMenuClanInvitedList::moveClanInvitedList")
-    return {};
+nMenu::MENU_RET cMenuClanInvitedList::moveClanInvitedList() {
+    moveMenu();
+    mBusyFlag = true;
+    switch (mMenuRno[0]) {
+        case 0:
+        {
+            mMenuRno[0] = 1;
+            return nMenu::MENU_RET_CONTINUE;
+        }
+        case 1:
+        {
+            mMenuRno[0] = 2;
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getClanInvitedList();
+            return nMenu::MENU_RET_CONTINUE;
+        }
+        case 2:
+        {
+            if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mStatus[303] != sNetworkExt::NET_STAT_REQ) {
+                if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mStatus[303] == sNetworkExt::NET_STAT_ERROR) {
+                    mMenuRno[0] = 5;
+                    return nMenu::MENU_RET_CONTINUE;
+                } else {
+                    mMenuRno[0] = 3;
+                    createList(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getClanInvitedListPacket()->m_InviteInfo.mLength);
+                    return nMenu::MENU_RET_CONTINUE;
+                }
+            } else {
+                return nMenu::MENU_RET_CONTINUE;
+            }
+            break;
+        }
+        case 3:
+        {
+            moveList(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getClanInvitedListPacket()->m_InviteInfo.mLength);
+            if (!isCancel(5u)) {
+                if (isDecideMenu(4u, 20u)) {
+                    s32 index = getBaseListIndexNow();
+                    if (index > -1) {
+                        mMenuRno[0] = 4;
+                        nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_GET_INVITED_LIST_RES* t0 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getClanInvitedListPacket();
+                        (sMenu::mpInstance)->mMenuSubMenu.cMenuSubMenu::initSubMenu(13, static_cast<CDataClanScoutEntryInviteInfo*>(t0->m_InviteInfo.mpArray[static_cast<unsigned int>(index)])->m_unID, 8, static_cast<CDataClanScoutEntryInviteInfo*>(t0->m_InviteInfo.mpArray[static_cast<unsigned int>(index)])->m_wstrClanName.ptr(), static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr));
+                        sMenu::getInstance()->mMenuSubMenu.setBasePointerPrio(static_cast<cMenuBase*>(this));
+                        return nMenu::MENU_RET_CONTINUE;
+                    } else {
+                        return nMenu::MENU_RET_CONTINUE;
+                    }
+                } else {
+                    mBusyFlag = false;
+                    return nMenu::MENU_RET_CONTINUE;
+                }
+            } else {
+                return nMenu::MENU_RET_EXIT;
+            }
+            break;
+        }
+        case 4:
+        {
+            nMenu::MENU_RET t1 = sMenu::getInstance()->mMenuSubMenu.moveSubMenu();
+            if (t1 == nMenu::MENU_RET_EXIT) {
+                mMenuRno[0] = 3;
+                createList(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getClanInvitedListPacket()->m_InviteInfo.mLength);
+                return nMenu::MENU_RET_CONTINUE;
+            } else {
+                if (t1 == nMenu::MENU_RET_CANCEL) {
+                    mMenuRno[0] = 3;
+                    return nMenu::MENU_RET_CONTINUE;
+                } else {
+                    return nMenu::MENU_RET_CONTINUE;
+                }
+            }
+            break;
+        }
+        case 5:
+        {
+            if (!static_cast<sNetworkExt*>(sNetwork::getInstance())->isDispErrorDialog()) {
+                return nMenu::MENU_RET_EXIT;
+            } else {
+                return nMenu::MENU_RET_CONTINUE;
+            }
+            break;
+        }
+        default:
+        {
+            return nMenu::MENU_RET_CONTINUE;
+        }
+    }
 }
-
-inline cMenuClanInvitedList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cMenuClanInvitedList::MyDTI cMenuClanInvitedList::DTI("cMenuClanInvitedList", &::cMenuBase::DTI, 176ul, 0u, 0u);
 
 MtObject* cMenuClanInvitedList::MyDTI::newInstance() const {
     return new (16u) cMenuClanInvitedList;
@@ -1227,14 +1862,93 @@ const MtDTI& cMenuClanJoinReqList::getDTI() const {
     return cMenuClanJoinReqList::DTI;
 }
 
-__attribute__((weak)) nMenu::MENU_RET cMenuClanJoinReqList::moveClanJoinReqList() {
-    DDON_STUB("cMenuClanJoinReqList::moveClanJoinReqList")
-    return {};
+nMenu::MENU_RET cMenuClanJoinReqList::moveClanJoinReqList() {
+    moveMenu();
+    mBusyFlag = true;
+    switch (mMenuRno[0]) {
+        case 0:
+        {
+            mMenuRno[0] = 1;
+            return nMenu::MENU_RET_CONTINUE;
+        }
+        case 1:
+        {
+            mMenuRno[0] = 2;
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getClanJoinReqList();
+            return nMenu::MENU_RET_CONTINUE;
+        }
+        case 2:
+        {
+            if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mStatus[286] != sNetworkExt::NET_STAT_REQ) {
+                if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mStatus[286] == sNetworkExt::NET_STAT_ERROR) {
+                    mMenuRno[0] = 5;
+                    return nMenu::MENU_RET_CONTINUE;
+                } else {
+                    mMenuRno[0] = 3;
+                    createList(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getClanJoinRequestedListPacket()->m_JoinReqList.mLength);
+                    return nMenu::MENU_RET_CONTINUE;
+                }
+            } else {
+                return nMenu::MENU_RET_CONTINUE;
+            }
+            break;
+        }
+        case 3:
+        {
+            moveList(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getClanJoinRequestedListPacket()->m_JoinReqList.mLength);
+            if (!isCancel(5u)) {
+                if (isDecideMenu(4u, 20u)) {
+                    s32 index = getBaseListIndexNow();
+                    if (index > -1) {
+                        mMenuRno[0] = 4;
+                        nUserSession::CPacket_S2C_CLAN_GET_JOIN_REQUESTED_LIST_RES* t0 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getClanJoinRequestedListPacket();
+                        (sMenu::mpInstance)->mMenuSubMenu.cMenuSubMenu::initSubMenu(9, static_cast<CDataClanJoinRequest*>(t0->m_JoinReqList.mpArray[static_cast<unsigned int>(index)])->m_CommunityCharacterBaseInfo.m_unCharacterID, 1, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr));
+                        sMenu::getInstance()->mMenuSubMenu.setBasePointerPrio(static_cast<cMenuBase*>(this));
+                        return nMenu::MENU_RET_CONTINUE;
+                    } else {
+                        return nMenu::MENU_RET_CONTINUE;
+                    }
+                } else {
+                    mBusyFlag = false;
+                    return nMenu::MENU_RET_CONTINUE;
+                }
+            } else {
+                return nMenu::MENU_RET_EXIT;
+            }
+            break;
+        }
+        case 4:
+        {
+            nMenu::MENU_RET t1 = sMenu::getInstance()->mMenuSubMenu.moveSubMenu();
+            if (t1 == nMenu::MENU_RET_EXIT) {
+                createList(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getClanJoinRequestedListPacket()->m_JoinReqList.mLength);
+                mMenuRno[0] = 3;
+                return nMenu::MENU_RET_CONTINUE;
+            } else {
+                if (t1 == nMenu::MENU_RET_CANCEL) {
+                    mMenuRno[0] = 3;
+                    return nMenu::MENU_RET_CONTINUE;
+                } else {
+                    return nMenu::MENU_RET_CONTINUE;
+                }
+            }
+            break;
+        }
+        case 5:
+        {
+            if (!static_cast<sNetworkExt*>(sNetwork::getInstance())->isDispErrorDialog()) {
+                return nMenu::MENU_RET_EXIT;
+            } else {
+                return nMenu::MENU_RET_CONTINUE;
+            }
+            break;
+        }
+        default:
+        {
+            return nMenu::MENU_RET_CONTINUE;
+        }
+    }
 }
-
-inline cMenuClanJoinReqList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cMenuClanJoinReqList::MyDTI cMenuClanJoinReqList::DTI("cMenuClanJoinReqList", &::cMenuBase::DTI, 184ul, 0u, 0u);
 
 MtObject* cMenuClanJoinReqList::MyDTI::newInstance() const {
     return new (16u) cMenuClanJoinReqList;
@@ -1269,10 +1983,6 @@ void cMenuClanList::exitMenu() {
     this->cMenuBase::exitMenu();
 }
 
-inline cMenuClanList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cMenuClanList::MyDTI cMenuClanList::DTI("cMenuClanList", &::cMenuBase::DTI, 480ul, 0u, 0u);
-
 MtObject* cMenuClanList::MyDTI::newInstance() const {
     return new (16u) cMenuClanList;
 }
@@ -1286,18 +1996,566 @@ void cMenuClanMemberList::exitMenu() {
     this->cMenuBase::exitMenu();
 }
 
-__attribute__((weak)) void cMenuClanMemberList::initClanMemberList(u32 clanId, u32 type, nCharacterData::stCharacterName* pDstName, u32* pCharacterId, CommunityCharacterBaseInfoVec* pExcludeList) {
-    DDON_STUB("cMenuClanMemberList::initClanMemberList")
-    /* stub */
+void cMenuClanMemberList::initClanMemberList(u32 clanId, u32 type, nCharacterData::stCharacterName* pDstName, u32* pCharacterId, CommunityCharacterBaseInfoVec* pExcludeList) {
+    // Approximate from the ELF
+    initMenu();
+    mMenuRno[0] = 0;
+    mClanId = clanId;
+    mType = type;
+    mpDstName = pDstName;
+    mpDstCharacterId = pCharacterId;
+    mpExcludeList = pExcludeList;
+    u32 v0_0;
+    unsigned int i0_3;
+    cNetGameServer* v0_10;
+    if (clanId != 0) {
+        if (static_cast<sNetworkExt*>(sNetwork::getInstance())->isBelongClan()) {
+            u32 t0 = mClanId;
+            if (t0 != static_cast<sNetworkExt*>(sNetwork::getInstance())->getMyClanId()) {
+                mIsMyClan = false;
+                mpMemberList = nullptr;
+                static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->clearClanMemberListPacket();
+                setupSupportList(static_cast<sNetworkExt*>(sNetwork::getInstance())->getClanMemberMax(), static_cast<sNetworkExt*>(sNetwork::getInstance())->getClanMemberMax(), 0u);
+                if (mpMemberList != nullptr) {
+                    createList(mpMemberList->mLength);
+                } else {
+                    createList(0u);
+                }
+                if (type != 2) {
+                    if (type <= 1u) {
+                        if (sMenu::getInstance()->mClanInfoManager.mpGUIMenu == nullptr) {
+                            setRefGUI(sMenu::getInstance()->mClanInfoManager.mpRefGUI, true);
+                        } else {
+                            setRefGUI(sMenu::getInstance()->mClanInfoManager.mpGUIMenu, true);
+                        }
+                    }
+                } else {
+                    mpGUIMenu = registerGUI(uGUIClanMemberSelect::DTI, cMenuBase::DEFAULT_GUI_LINE, cMenuBase::DEFAULT_GUI_GROUP);
+                }
+                return;
+            } else {
+                mIsMyClan = true;
+                if (mType != 3) {
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->updateCommunityMyInfo();
+                    mpMemberList = &static_cast<sNetworkExt*>(sNetwork::getInstance())->getMyClanMemberListRef();
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->reqUpdateCommunityCharacterStatus();
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->clearClanMemberListPacket();
+                    setupSupportList(static_cast<sNetworkExt*>(sNetwork::getInstance())->getClanMemberMax(), static_cast<sNetworkExt*>(sNetwork::getInstance())->getClanMemberMax(), 0u);
+                    if (mpMemberList != nullptr) {
+                        createList(mpMemberList->mLength);
+                    } else {
+                        createList(0u);
+                    }
+                    if (type != 2) {
+                        if (type <= 1u) {
+                            if (sMenu::getInstance()->mClanInfoManager.mpGUIMenu == nullptr) {
+                                setRefGUI(sMenu::getInstance()->mClanInfoManager.mpRefGUI, true);
+                            } else {
+                                setRefGUI(sMenu::getInstance()->mClanInfoManager.mpGUIMenu, true);
+                            }
+                        }
+                    } else {
+                        mpGUIMenu = registerGUI(uGUIClanMemberSelect::DTI, cMenuBase::DEFAULT_GUI_LINE, cMenuBase::DEFAULT_GUI_GROUP);
+                    }
+                    return;
+                } else {
+                    v0_10 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer();
+                    if (v0_10->mMyClanMemberList.mLength != 0) {
+                        v0_0 = v0_10->mMyClanMemberList.mLength;
+                        i0_3 = 0;
+                    } else {
+                        goto region_13d665;
+                    }
+                }
+            }
+        } else {
+            mIsMyClan = false;
+            mpMemberList = nullptr;
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->clearClanMemberListPacket();
+            setupSupportList(static_cast<sNetworkExt*>(sNetwork::getInstance())->getClanMemberMax(), static_cast<sNetworkExt*>(sNetwork::getInstance())->getClanMemberMax(), 0u);
+            if (mpMemberList != nullptr) {
+                createList(mpMemberList->mLength);
+            } else {
+                createList(0u);
+            }
+            if (type != 2) {
+                if (type <= 1u) {
+                    if (sMenu::getInstance()->mClanInfoManager.mpGUIMenu == nullptr) {
+                        setRefGUI(sMenu::getInstance()->mClanInfoManager.mpRefGUI, true);
+                    } else {
+                        setRefGUI(sMenu::getInstance()->mClanInfoManager.mpGUIMenu, true);
+                    }
+                }
+            } else {
+                mpGUIMenu = registerGUI(uGUIClanMemberSelect::DTI, cMenuBase::DEFAULT_GUI_LINE, cMenuBase::DEFAULT_GUI_GROUP);
+            }
+            return;
+        }
+    } else {
+        mIsMyClan = true;
+        if (type != 3) {
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->updateCommunityMyInfo();
+            mpMemberList = &static_cast<sNetworkExt*>(sNetwork::getInstance())->getMyClanMemberListRef();
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->reqUpdateCommunityCharacterStatus();
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->clearClanMemberListPacket();
+            setupSupportList(static_cast<sNetworkExt*>(sNetwork::getInstance())->getClanMemberMax(), static_cast<sNetworkExt*>(sNetwork::getInstance())->getClanMemberMax(), 0u);
+            if (mpMemberList != nullptr) {
+                createList(mpMemberList->mLength);
+            } else {
+                createList(0u);
+            }
+            if (type != 2) {
+                if (type <= 1u) {
+                    if (sMenu::getInstance()->mClanInfoManager.mpGUIMenu == nullptr) {
+                        setRefGUI(sMenu::getInstance()->mClanInfoManager.mpRefGUI, true);
+                    } else {
+                        setRefGUI(sMenu::getInstance()->mClanInfoManager.mpGUIMenu, true);
+                    }
+                }
+            } else {
+                mpGUIMenu = registerGUI(uGUIClanMemberSelect::DTI, cMenuBase::DEFAULT_GUI_LINE, cMenuBase::DEFAULT_GUI_GROUP);
+            }
+            return;
+        } else {
+            v0_10 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer();
+            if (v0_10->mMyClanMemberList.mLength != 0) {
+                v0_0 = v0_10->mMyClanMemberList.mLength;
+                i0_3 = 0;
+            } else {
+                goto region_13d665;
+            }
+        }
+    }
+    u32 v1_0;
+    for (;;) {
+        if (v0_10->mMyClanMemberList.mpArray[i0_3] == nullptr) {
+            v1_0 = v0_0;
+        } else {
+            delete v0_10->mMyClanMemberList.mpArray[i0_3];
+            v1_0 = v0_10->mMyClanMemberList.mLength;
+        }
+        if ((i0_3 + 1u) < v1_0) {
+            v0_0 = v1_0;
+            i0_3 += 1u;
+        } else {
+            break;
+        }
+    }
+    region_13d665:;
+    v0_10->mMyClanMemberList.mLength = 0;
+    static_cast<sNetworkExt*>(sNetwork::getInstance())->updateCommunityMyInfo();
+    mpMemberList = &static_cast<sNetworkExt*>(sNetwork::getInstance())->getMyClanMemberListRef();
+    static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->reqUpdateCommunityCharacterStatus();
+    static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->clearClanMemberListPacket();
+    setupSupportList(static_cast<sNetworkExt*>(sNetwork::getInstance())->getClanMemberMax(), static_cast<sNetworkExt*>(sNetwork::getInstance())->getClanMemberMax(), 0u);
+    if (mpMemberList != nullptr) {
+        createList(mpMemberList->mLength);
+    } else {
+        createList(0u);
+    }
+    if (type != 2) {
+        if (type <= 1u) {
+            if (sMenu::getInstance()->mClanInfoManager.mpGUIMenu == nullptr) {
+                setRefGUI(sMenu::getInstance()->mClanInfoManager.mpRefGUI, true);
+            } else {
+                setRefGUI(sMenu::getInstance()->mClanInfoManager.mpGUIMenu, true);
+            }
+        }
+    } else {
+        mpGUIMenu = registerGUI(uGUIClanMemberSelect::DTI, cMenuBase::DEFAULT_GUI_LINE, cMenuBase::DEFAULT_GUI_GROUP);
+    }
 }
 
-__attribute__((weak)) nMenu::MENU_RET cMenuClanMemberList::moveClanMemberList() {
-    DDON_STUB("cMenuClanMemberList::moveClanMemberList")
-    return {};
+nMenu::MENU_RET cMenuClanMemberList::moveClanMemberList() {
+    moveMenu();
+    mBusyFlag = true;
+    switch (mMenuRno[0]) {
+        case 0:
+        {
+            if (mIsMyClan) {
+                if (mType != 3) {
+                    mMenuRno[0] = 4;
+                    if (!isUseGUI()) {
+                        return nMenu::MENU_RET_CONTINUE;
+                    } else {
+                        mMenuRno[0] = 3;
+                        return nMenu::MENU_RET_CONTINUE;
+                    }
+                } else {
+                    mMenuRno[0] = 1;
+                    return nMenu::MENU_RET_CONTINUE;
+                }
+            } else {
+                mMenuRno[0] = 1;
+                return nMenu::MENU_RET_CONTINUE;
+            }
+            break;
+        }
+        case 1:
+        {
+            mMenuRno[0] = 2;
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getClanMemberList(mClanId);
+            return nMenu::MENU_RET_CONTINUE;
+        }
+        case 2:
+        {
+            if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mStatus[289] != sNetworkExt::NET_STAT_REQ) {
+                if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mStatus[289] != sNetworkExt::NET_STAT_ERROR) {
+                    if (mType == 3) {
+                        return nMenu::MENU_RET_SUCCESS;
+                    } else {
+                        nUserSession::CPacket_S2C_CLAN_GET_MEMBER_LIST_RES* t4 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getClanMemberListPacket();
+                        mpMemberList = &t4->m_MemberList;
+                        createList(t4->m_MemberList.mLength);
+                        if (!isUseGUI()) {
+                            mMenuRno[0] = 4;
+                            return nMenu::MENU_RET_CONTINUE;
+                        } else {
+                            mMenuRno[0] = 3;
+                            return nMenu::MENU_RET_CONTINUE;
+                        }
+                    }
+                } else {
+                    mMenuRno[0] = 6;
+                    return nMenu::MENU_RET_CONTINUE;
+                }
+            } else {
+                return nMenu::MENU_RET_CONTINUE;
+            }
+            break;
+        }
+        case 3:
+        {
+            if (isUseGUI()) {
+                if (mType > 1u) {
+                    if (mType == 2) {
+                        if (mpGUIMenu == nullptr) {
+                            if (mpRefGUI == nullptr) {
+                                return nMenu::MENU_RET_CONTINUE;
+                            } else {
+                                if (!static_cast<uGUIClanStatusBase*>(mpRefGUI)->show()) {
+                                    return nMenu::MENU_RET_CONTINUE;
+                                } else {
+                                    mMenuRno[0] = 4;
+                                    return nMenu::MENU_RET_CONTINUE;
+                                }
+                            }
+                        } else {
+                            if (!static_cast<uGUIClanStatusBase*>(mpGUIMenu)->show()) {
+                                return nMenu::MENU_RET_CONTINUE;
+                            } else {
+                                mMenuRno[0] = 4;
+                                return nMenu::MENU_RET_CONTINUE;
+                            }
+                        }
+                    } else {
+                        mMenuRno[0] = 4;
+                        return nMenu::MENU_RET_CONTINUE;
+                    }
+                } else {
+                    if (mpGUIMenu == nullptr) {
+                        if (mpRefGUI == nullptr) {
+                            mMenuRno[0] = 4;
+                            return nMenu::MENU_RET_CONTINUE;
+                        } else {
+                            static_cast<uGUIClanStatusBase*>(mpRefGUI)->updateMemberList();
+                            mMenuRno[0] = 4;
+                            return nMenu::MENU_RET_CONTINUE;
+                        }
+                    } else {
+                        static_cast<uGUIClanStatusBase*>(mpGUIMenu)->updateMemberList();
+                        mMenuRno[0] = 4;
+                        return nMenu::MENU_RET_CONTINUE;
+                    }
+                }
+            } else {
+                mMenuRno[0] = 4;
+                return nMenu::MENU_RET_CONTINUE;
+            }
+            break;
+        }
+        case 4:
+        {
+            if (!mIsMyClan) {
+                if (mpMemberList == nullptr) {
+                    moveList(0u);
+                    if (isCancel(5u)) {
+                        return nMenu::MENU_RET_EXIT;
+                    } else {
+                        if (isDecideMenu(4u, 20u)) {
+                            s32 index = getBaseListIndexNow();
+                            if (index > -1) {
+                                if (mType != 1) {
+                                    MtObject* t2 = mpMemberList->mpArray[static_cast<unsigned int>(index)];
+                                    if (mType == 2) {
+                                        if (mpDstName == nullptr) {
+                                            if (mpDstCharacterId == nullptr) {
+                                                return nMenu::MENU_RET_SUCCESS;
+                                            } else {
+                                                CDataClanMemberInfo* pMemberInfo = static_cast<CDataClanMemberInfo*>(t2);
+                                                *mpDstCharacterId = pMemberInfo->m_CharacterListElement.m_BaseInfo.m_unCharacterID;
+                                                return nMenu::MENU_RET_SUCCESS;
+                                            }
+                                        } else {
+                                            CDataClanMemberInfo* pMemberInfo = static_cast<CDataClanMemberInfo*>(t2);
+                                            snprintf(&mpDstName->mFirstName[0], 13ul, "%s", static_cast<CDataClanMemberInfo*>(t2)->m_CharacterListElement.m_BaseInfo.m_CharacterName.m_wstrFirstName.ptr());
+                                            snprintf(&mpDstName->mLastName[0], 9ul, "%s", static_cast<CDataClanMemberInfo*>(t2)->m_CharacterListElement.m_BaseInfo.m_CharacterName.m_wstrLastName.ptr());
+                                            if (mpDstCharacterId == nullptr) {
+                                                return nMenu::MENU_RET_SUCCESS;
+                                            } else {
+                                                *mpDstCharacterId = pMemberInfo->m_CharacterListElement.m_BaseInfo.m_unCharacterID;
+                                                return nMenu::MENU_RET_SUCCESS;
+                                            }
+                                        }
+                                    } else {
+                                        mMenuRno[0] = 5;
+                                        if (!mIsMyClan) {
+                                            CDataClanMemberInfo* pMemberInfo = static_cast<CDataClanMemberInfo*>(t2);
+                                            (sMenu::mpInstance)->mMenuSubMenu.cMenuSubMenu::initSubMenu(11, pMemberInfo->m_CharacterListElement.m_BaseInfo.m_unCharacterID, 1, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr));
+                                            sMenu::getInstance()->mMenuSubMenu.setBasePointerPrio(static_cast<cMenuBase*>(this));
+                                            return nMenu::MENU_RET_CONTINUE;
+                                        } else {
+                                            CDataClanMemberInfo* pMemberInfo = static_cast<CDataClanMemberInfo*>(t2);
+                                            (sMenu::mpInstance)->mMenuSubMenu.cMenuSubMenu::initSubMenu(10, pMemberInfo->m_CharacterListElement.m_BaseInfo.m_unCharacterID, 1, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr));
+                                            sMenu::getInstance()->mMenuSubMenu.setBasePointerPrio(static_cast<cMenuBase*>(this));
+                                            return nMenu::MENU_RET_CONTINUE;
+                                        }
+                                    }
+                                } else {
+                                    return nMenu::MENU_RET_CONTINUE;
+                                }
+                            } else {
+                                return nMenu::MENU_RET_CONTINUE;
+                            }
+                        } else {
+                            mBusyFlag = false;
+                            return nMenu::MENU_RET_CONTINUE;
+                        }
+                    }
+                } else {
+                    moveList(mpMemberList->mLength);
+                    if (isCancel(5u)) {
+                        return nMenu::MENU_RET_EXIT;
+                    } else {
+                        if (isDecideMenu(4u, 20u)) {
+                            s32 index = getBaseListIndexNow();
+                            if (index > -1) {
+                                if (mType != 1) {
+                                    MtObject* t2 = mpMemberList->mpArray[static_cast<unsigned int>(index)];
+                                    if (mType == 2) {
+                                        if (mpDstName == nullptr) {
+                                            if (mpDstCharacterId == nullptr) {
+                                                return nMenu::MENU_RET_SUCCESS;
+                                            } else {
+                                                CDataClanMemberInfo* pMemberInfo = static_cast<CDataClanMemberInfo*>(t2);
+                                                *mpDstCharacterId = pMemberInfo->m_CharacterListElement.m_BaseInfo.m_unCharacterID;
+                                                return nMenu::MENU_RET_SUCCESS;
+                                            }
+                                        } else {
+                                            CDataClanMemberInfo* pMemberInfo = static_cast<CDataClanMemberInfo*>(t2);
+                                            snprintf(&mpDstName->mFirstName[0], 13ul, "%s", static_cast<CDataClanMemberInfo*>(t2)->m_CharacterListElement.m_BaseInfo.m_CharacterName.m_wstrFirstName.ptr());
+                                            snprintf(&mpDstName->mLastName[0], 9ul, "%s", static_cast<CDataClanMemberInfo*>(t2)->m_CharacterListElement.m_BaseInfo.m_CharacterName.m_wstrLastName.ptr());
+                                            if (mpDstCharacterId == nullptr) {
+                                                return nMenu::MENU_RET_SUCCESS;
+                                            } else {
+                                                *mpDstCharacterId = pMemberInfo->m_CharacterListElement.m_BaseInfo.m_unCharacterID;
+                                                return nMenu::MENU_RET_SUCCESS;
+                                            }
+                                        }
+                                    } else {
+                                        mMenuRno[0] = 5;
+                                        if (!mIsMyClan) {
+                                            CDataClanMemberInfo* pMemberInfo = static_cast<CDataClanMemberInfo*>(t2);
+                                            (sMenu::mpInstance)->mMenuSubMenu.cMenuSubMenu::initSubMenu(11, pMemberInfo->m_CharacterListElement.m_BaseInfo.m_unCharacterID, 1, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr));
+                                            sMenu::getInstance()->mMenuSubMenu.setBasePointerPrio(static_cast<cMenuBase*>(this));
+                                            return nMenu::MENU_RET_CONTINUE;
+                                        } else {
+                                            CDataClanMemberInfo* pMemberInfo = static_cast<CDataClanMemberInfo*>(t2);
+                                            (sMenu::mpInstance)->mMenuSubMenu.cMenuSubMenu::initSubMenu(10, pMemberInfo->m_CharacterListElement.m_BaseInfo.m_unCharacterID, 1, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr));
+                                            sMenu::getInstance()->mMenuSubMenu.setBasePointerPrio(static_cast<cMenuBase*>(this));
+                                            return nMenu::MENU_RET_CONTINUE;
+                                        }
+                                    }
+                                } else {
+                                    return nMenu::MENU_RET_CONTINUE;
+                                }
+                            } else {
+                                return nMenu::MENU_RET_CONTINUE;
+                            }
+                        } else {
+                            mBusyFlag = false;
+                            return nMenu::MENU_RET_CONTINUE;
+                        }
+                    }
+                }
+            } else {
+                if (!static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isClanMemberUpdate()) {
+                    if (mpMemberList == nullptr) {
+                        moveList(0u);
+                        if (isCancel(5u)) {
+                            return nMenu::MENU_RET_EXIT;
+                        } else {
+                            if (isDecideMenu(4u, 20u)) {
+                                s32 index = getBaseListIndexNow();
+                                if (index > -1) {
+                                    if (mType != 1) {
+                                        MtObject* t2 = mpMemberList->mpArray[static_cast<unsigned int>(index)];
+                                        if (mType == 2) {
+                                            if (mpDstName == nullptr) {
+                                                if (mpDstCharacterId == nullptr) {
+                                                    return nMenu::MENU_RET_SUCCESS;
+                                                } else {
+                                                    CDataClanMemberInfo* pMemberInfo = static_cast<CDataClanMemberInfo*>(t2);
+                                                    *mpDstCharacterId = pMemberInfo->m_CharacterListElement.m_BaseInfo.m_unCharacterID;
+                                                    return nMenu::MENU_RET_SUCCESS;
+                                                }
+                                            } else {
+                                                CDataClanMemberInfo* pMemberInfo = static_cast<CDataClanMemberInfo*>(t2);
+                                                snprintf(&mpDstName->mFirstName[0], 13ul, "%s", static_cast<CDataClanMemberInfo*>(t2)->m_CharacterListElement.m_BaseInfo.m_CharacterName.m_wstrFirstName.ptr());
+                                                snprintf(&mpDstName->mLastName[0], 9ul, "%s", static_cast<CDataClanMemberInfo*>(t2)->m_CharacterListElement.m_BaseInfo.m_CharacterName.m_wstrLastName.ptr());
+                                                if (mpDstCharacterId == nullptr) {
+                                                    return nMenu::MENU_RET_SUCCESS;
+                                                } else {
+                                                    *mpDstCharacterId = pMemberInfo->m_CharacterListElement.m_BaseInfo.m_unCharacterID;
+                                                    return nMenu::MENU_RET_SUCCESS;
+                                                }
+                                            }
+                                        } else {
+                                            mMenuRno[0] = 5;
+                                            if (!mIsMyClan) {
+                                                CDataClanMemberInfo* pMemberInfo = static_cast<CDataClanMemberInfo*>(t2);
+                                                (sMenu::mpInstance)->mMenuSubMenu.cMenuSubMenu::initSubMenu(11, pMemberInfo->m_CharacterListElement.m_BaseInfo.m_unCharacterID, 1, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr));
+                                                sMenu::getInstance()->mMenuSubMenu.setBasePointerPrio(static_cast<cMenuBase*>(this));
+                                                return nMenu::MENU_RET_CONTINUE;
+                                            } else {
+                                                CDataClanMemberInfo* pMemberInfo = static_cast<CDataClanMemberInfo*>(t2);
+                                                (sMenu::mpInstance)->mMenuSubMenu.cMenuSubMenu::initSubMenu(10, pMemberInfo->m_CharacterListElement.m_BaseInfo.m_unCharacterID, 1, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr));
+                                                sMenu::getInstance()->mMenuSubMenu.setBasePointerPrio(static_cast<cMenuBase*>(this));
+                                                return nMenu::MENU_RET_CONTINUE;
+                                            }
+                                        }
+                                    } else {
+                                        return nMenu::MENU_RET_CONTINUE;
+                                    }
+                                } else {
+                                    return nMenu::MENU_RET_CONTINUE;
+                                }
+                            } else {
+                                mBusyFlag = false;
+                                return nMenu::MENU_RET_CONTINUE;
+                            }
+                        }
+                    } else {
+                        moveList(mpMemberList->mLength);
+                        if (isCancel(5u)) {
+                            return nMenu::MENU_RET_EXIT;
+                        } else {
+                            if (isDecideMenu(4u, 20u)) {
+                                s32 index = getBaseListIndexNow();
+                                if (index > -1) {
+                                    if (mType != 1) {
+                                        MtObject* t2 = mpMemberList->mpArray[static_cast<unsigned int>(index)];
+                                        if (mType == 2) {
+                                            if (mpDstName == nullptr) {
+                                                if (mpDstCharacterId == nullptr) {
+                                                    return nMenu::MENU_RET_SUCCESS;
+                                                } else {
+                                                    CDataClanMemberInfo* pMemberInfo = static_cast<CDataClanMemberInfo*>(t2);
+                                                    *mpDstCharacterId = pMemberInfo->m_CharacterListElement.m_BaseInfo.m_unCharacterID;
+                                                    return nMenu::MENU_RET_SUCCESS;
+                                                }
+                                            } else {
+                                                CDataClanMemberInfo* pMemberInfo = static_cast<CDataClanMemberInfo*>(t2);
+                                                snprintf(&mpDstName->mFirstName[0], 13ul, "%s", static_cast<CDataClanMemberInfo*>(t2)->m_CharacterListElement.m_BaseInfo.m_CharacterName.m_wstrFirstName.ptr());
+                                                snprintf(&mpDstName->mLastName[0], 9ul, "%s", static_cast<CDataClanMemberInfo*>(t2)->m_CharacterListElement.m_BaseInfo.m_CharacterName.m_wstrLastName.ptr());
+                                                if (mpDstCharacterId == nullptr) {
+                                                    return nMenu::MENU_RET_SUCCESS;
+                                                } else {
+                                                    *mpDstCharacterId = pMemberInfo->m_CharacterListElement.m_BaseInfo.m_unCharacterID;
+                                                    return nMenu::MENU_RET_SUCCESS;
+                                                }
+                                            }
+                                        } else {
+                                            mMenuRno[0] = 5;
+                                            if (!mIsMyClan) {
+                                                CDataClanMemberInfo* pMemberInfo = static_cast<CDataClanMemberInfo*>(t2);
+                                                (sMenu::mpInstance)->mMenuSubMenu.cMenuSubMenu::initSubMenu(11, pMemberInfo->m_CharacterListElement.m_BaseInfo.m_unCharacterID, 1, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr));
+                                                sMenu::getInstance()->mMenuSubMenu.setBasePointerPrio(static_cast<cMenuBase*>(this));
+                                                return nMenu::MENU_RET_CONTINUE;
+                                            } else {
+                                                CDataClanMemberInfo* pMemberInfo = static_cast<CDataClanMemberInfo*>(t2);
+                                                (sMenu::mpInstance)->mMenuSubMenu.cMenuSubMenu::initSubMenu(10, pMemberInfo->m_CharacterListElement.m_BaseInfo.m_unCharacterID, 1, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr));
+                                                sMenu::getInstance()->mMenuSubMenu.setBasePointerPrio(static_cast<cMenuBase*>(this));
+                                                return nMenu::MENU_RET_CONTINUE;
+                                            }
+                                        }
+                                    } else {
+                                        return nMenu::MENU_RET_CONTINUE;
+                                    }
+                                } else {
+                                    return nMenu::MENU_RET_CONTINUE;
+                                }
+                            } else {
+                                mBusyFlag = false;
+                                return nMenu::MENU_RET_CONTINUE;
+                            }
+                        }
+                    }
+                } else {
+                    if (mpMemberList == nullptr) {
+                        createList(0u);
+                    } else {
+                        createList(mpMemberList->mLength);
+                    }
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mClanMemberUpdate = false;
+                    return nMenu::MENU_RET_CONTINUE;
+                }
+            }
+            break;
+        }
+        case 5:
+        {
+            nMenu::MENU_RET t0 = sMenu::getInstance()->mMenuSubMenu.moveSubMenu();
+            if (t0 == nMenu::MENU_RET_SUCCESS) {
+                return nMenu::MENU_RET_EXIT;
+            } else {
+                if (t0 == nMenu::MENU_RET_EXIT) {
+                    mMenuRno[0] = 4;
+                    if (mpMemberList == nullptr) {
+                        createList(0u);
+                        return nMenu::MENU_RET_CONTINUE;
+                    } else {
+                        createList(mpMemberList->mLength);
+                        return nMenu::MENU_RET_CONTINUE;
+                    }
+                } else {
+                    if (t0 != nMenu::MENU_RET_CANCEL) {
+                        return nMenu::MENU_RET_CONTINUE;
+                    } else {
+                        mMenuRno[0] = 4;
+                        return nMenu::MENU_RET_CONTINUE;
+                    }
+                }
+            }
+            break;
+        }
+        case 6:
+        {
+            if (!static_cast<sNetworkExt*>(sNetwork::getInstance())->isDispErrorDialog()) {
+                return nMenu::MENU_RET_EXIT;
+            } else {
+                return nMenu::MENU_RET_CONTINUE;
+            }
+            break;
+        }
+        default:
+        {
+            return nMenu::MENU_RET_CONTINUE;
+        }
+    }
 }
 
 bool cMenuClanMemberList::isMyClan() {
-    // Approximate from the ELF
     if (mClanId != 0) {
         if (static_cast<sNetworkExt*>(sNetwork::getInstance())->isBelongClan()) {
             u32 t0 = mClanId;
@@ -1314,14 +2572,24 @@ bool cMenuClanMemberList::isMyClan() {
     }
 }
 
-__attribute__((weak)) void cMenuClanMemberList::checkMenuPartsParam(cMenuSupportMenu* pMenu, nMenu::MENU_PARTS* pParts, s32 menuId) {
-    DDON_STUB("cMenuClanMemberList::checkMenuPartsParam")
-    /* stub */
+void cMenuClanMemberList::checkMenuPartsParam(cMenuSupportMenu* pMenu, nMenu::MENU_PARTS* pParts, s32 menuId) {
+    if (mpMemberList == nullptr || mType != 2 || mpExcludeList == nullptr) {
+        return;
+    }
+    cMenuSupportList* pList = static_cast<cMenuSupportList*>(pMenu);
+    s32 listIndex = pList->getBaseListIndexFromMenuId(menuId);
+    if (listIndex < 0) {
+        return;
+    }
+    CDataClanMemberInfo* pMemberInfo = (*mpMemberList)[listIndex];
+    for (u32 i = 0; i < mpExcludeList->length(); i++) {
+        CDataCommunityCharacterBaseInfo* pInfo = (*mpExcludeList)[i];
+        if (pMemberInfo->m_CharacterListElement.m_BaseInfo.m_unCharacterID == pInfo->m_unCharacterID) {
+            pParts->attr = 1;
+            return;
+        }
+    }
 }
-
-inline cMenuClanMemberList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cMenuClanMemberList::MyDTI cMenuClanMemberList::DTI("cMenuClanMemberList", &::cMenuBase::DTI, 224ul, 0u, 0u);
 
 MtObject* cMenuClanMemberList::MyDTI::newInstance() const {
     return new (16u) cMenuClanMemberList;
@@ -1356,10 +2624,6 @@ __attribute__((weak)) nMenu::MENU_RET cMenuClanScoutEntry::moveClanScoutEntry() 
     return {};
 }
 
-inline cMenuClanScoutEntry::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cMenuClanScoutEntry::MyDTI cMenuClanScoutEntry::DTI("cMenuClanScoutEntry", &::cMenuBase::DTI, 216ul, 0u, 0u);
-
 MtObject* cMenuClanScoutEntry::MyDTI::newInstance() const {
     return new (16u) cMenuClanScoutEntry;
 }
@@ -1376,19 +2640,89 @@ void cMenuClanScoutEntryList::initClanScoutEntryList() {
     mpGUIMenu = registerGUI(uGUIClanScout::DTI, cMenuBase::DEFAULT_GUI_LINE, cMenuBase::DEFAULT_GUI_GROUP);
 }
 
-__attribute__((weak)) nMenu::MENU_RET cMenuClanScoutEntryList::moveClanScoutEntryList() {
-    DDON_STUB("cMenuClanScoutEntryList::moveClanScoutEntryList")
-    return {};
+nMenu::MENU_RET cMenuClanScoutEntryList::moveClanScoutEntryList() {
+    moveMenu();
+    switch (mMenuRno[0]) {
+        case 0:
+        {
+            mMenuRno[0] = 1;
+            return nMenu::MENU_RET_CONTINUE;
+        }
+        case 1:
+        {
+            mMenuRno[0] = 2;
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->searchClanScoutEntry();
+            return nMenu::MENU_RET_CONTINUE;
+        }
+        case 2:
+        {
+            if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mStatus[298] != sNetworkExt::NET_STAT_REQ) {
+                if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mStatus[298] == sNetworkExt::NET_STAT_ERROR) {
+                    mMenuRno[0] = 5;
+                    return nMenu::MENU_RET_CONTINUE;
+                } else {
+                    mMenuRno[0] = 3;
+                    createList(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getClanScoutEntryListPacket()->m_SearchResult.mLength);
+                    return nMenu::MENU_RET_CONTINUE;
+                }
+            } else {
+                return nMenu::MENU_RET_CONTINUE;
+            }
+            break;
+        }
+        case 3:
+        {
+            moveList(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getClanScoutEntryListPacket()->m_SearchResult.mLength);
+            if (!isCancel(5u)) {
+                if (isDecideMenu(4u, 20u)) {
+                    s32 index = getBaseListIndexNow();
+                    if (index > -1) {
+                        mMenuRno[0] = 4;
+                        CDataClanScoutEntrySearchResult* pScoutEntry = static_cast<CDataClanScoutEntrySearchResult*>(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getClanScoutEntryListPacket()->m_SearchResult.mpArray[static_cast<unsigned int>(index)]);
+                        (sMenu::mpInstance)->mMenuSubMenu.cMenuSubMenu::initSubMenu(12, pScoutEntry);
+                        sMenu::getInstance()->mMenuSubMenu.setBasePointerPrio(static_cast<cMenuBase*>(this));
+                        return nMenu::MENU_RET_CONTINUE;
+                    } else {
+                        return nMenu::MENU_RET_CONTINUE;
+                    }
+                } else {
+                    return nMenu::MENU_RET_CONTINUE;
+                }
+            } else {
+                return nMenu::MENU_RET_EXIT;
+            }
+            break;
+        }
+        case 4:
+        {
+            if ((sMenu::getInstance()->mMenuSubMenu.moveSubMenu() & -2) == 2) {
+                mMenuRno[0] = 3;
+                return nMenu::MENU_RET_CONTINUE;
+            } else {
+                return nMenu::MENU_RET_CONTINUE;
+            }
+            break;
+        }
+        case 5:
+        {
+            if (!static_cast<sNetworkExt*>(sNetwork::getInstance())->isDispErrorDialog()) {
+                return nMenu::MENU_RET_EXIT;
+            } else {
+                return nMenu::MENU_RET_CONTINUE;
+            }
+            break;
+        }
+        default:
+        {
+            return nMenu::MENU_RET_CONTINUE;
+        }
+    }
 }
 
 void cMenuClanScoutEntryList::exitMenu() {
     static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->clearClanScoutEntryList();
     this->cMenuBase::exitMenu();
 }
-
-inline cMenuClanScoutEntryList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cMenuClanScoutEntryList::MyDTI cMenuClanScoutEntryList::DTI("cMenuClanScoutEntryList", &::cMenuBase::DTI, 176ul, 0u, 0u);
 
 MtObject* cMenuClanScoutEntryList::MyDTI::newInstance() const {
     return new (16u) cMenuClanScoutEntryList;
@@ -1399,7 +2733,6 @@ const MtDTI& cMenuClanSetMemberRank::getDTI() const {
 }
 
 void cMenuClanSetMemberRank::initClanSetMemberRank(u32 memberId, s32 rank, MtString& charFirstName, MtString& charLastName) {
-    // Approximate from the ELF
     initMenu();
     mMenuRno[0] = 0;
     mMemberId = memberId;
@@ -1409,9 +2742,76 @@ void cMenuClanSetMemberRank::initClanSetMemberRank(u32 memberId, s32 rank, MtStr
     setupDialogFlow(7u);
 }
 
-__attribute__((weak)) nMenu::MENU_RET cMenuClanSetMemberRank::moveClanSetMemberRank() {
-    DDON_STUB("cMenuClanSetMemberRank::moveClanSetMemberRank")
-    return {};
+nMenu::MENU_RET cMenuClanSetMemberRank::moveClanSetMemberRank() {
+    moveMenu();
+    s32& baseRno = mMenuRno[0];
+    switch (baseRno) {
+    case RNO_INIT:
+        baseRno = RNO_DLG_FLOW;
+    case RNO_DLG_FLOW:
+        switch (moveDialogFlow()) {
+        case cMenuDialogFlow::RET_DLG_SET_DLG: {
+            switch (mRank) {
+            case 2:
+                getDialogFlow()->setDialog(nGUIExt::DIALOG_TYPE_NORMAL,
+                    static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 190), 1,
+                    static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 1),
+                    static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 2), nullptr, nullptr, false);
+                break;
+            case 3:
+                getDialogFlow()->setDialog(nGUIExt::DIALOG_TYPE_NORMAL,
+                    static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 191), 1,
+                    static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 1),
+                    static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 2), nullptr, nullptr, false);
+                break;
+            default:
+                return nMenu::MENU_RET_CANCEL;
+            }
+            MtString charName;
+            cGUIUtility::makeCharName(charName, nGUIExt::NAME_TYPE_FULL_FULL, mCharFirstName.ptr(), mCharLastName.ptr(), nullptr);
+            getDialogFlow()->setMsgAnalyzerWork(0, charName.ptr());
+            break;
+        }
+        case cMenuDialogFlow::RET_DLG_CHOICE:
+            if (getDialogFlow()->mChoice == 0) {
+                getDialogFlow()->setComWait(cNetGameServer::COM_CLAN_SET_MEMBER_RANK);
+            } else {
+                return nMenu::MENU_RET_CANCEL;
+            }
+            break;
+        case cMenuDialogFlow::RET_DLG_SET_RESULT: {
+            switch (mRank) {
+            case 2:
+                getDialogFlow()->setDialog(nGUIExt::DIALOG_TYPE_NORMAL,
+                    static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 193), 0,
+                    nullptr, nullptr, nullptr, nullptr, false);
+                break;
+            case 3:
+                getDialogFlow()->setDialog(nGUIExt::DIALOG_TYPE_NORMAL,
+                    static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 192), 0,
+                    nullptr, nullptr, nullptr, nullptr, false);
+                break;
+            default:
+                return nMenu::MENU_RET_CANCEL;
+            }
+            MtString charName;
+            cGUIUtility::makeCharName(charName, nGUIExt::NAME_TYPE_FULL_FULL, mCharFirstName.ptr(), mCharLastName.ptr(), nullptr);
+            getDialogFlow()->setMsgAnalyzerWork(0, charName.ptr());
+            break;
+        }
+        case cMenuDialogFlow::RET_DLG_EXIT:
+            return nMenu::MENU_RET_EXIT;
+        case cMenuDialogFlow::RET_DLG_ERROR:
+        case cMenuDialogFlow::RET_DLG_NULL:
+            return nMenu::MENU_RET_CANCEL;
+        default:
+            break;
+        }
+        break;
+    default:
+        break;
+    }
+    return nMenu::MENU_RET_CONTINUE;
 }
 
 void cMenuClanSetMemberRank::exitMenu() {
@@ -1434,10 +2834,6 @@ void cMenuClanSetMemberRank::exitMenu() {
     this->cMenuBase::exitMenu();
 }
 
-inline cMenuClanSetMemberRank::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cMenuClanSetMemberRank::MyDTI cMenuClanSetMemberRank::DTI("cMenuClanSetMemberRank", &::cMenuBase::DTI, 200ul, 0u, 0u);
-
 MtObject* cMenuClanSetMemberRank::MyDTI::newInstance() const {
     return new (16u) cMenuClanSetMemberRank;
 }
@@ -1446,19 +2842,83 @@ const MtDTI& cMenuCreateClan::getDTI() const {
     return cMenuCreateClan::DTI;
 }
 
-cMenuCreateClan::~cMenuCreateClan() {
-    // Approximate from the ELF
-}
-
 void cMenuCreateClan::initCreateClan() {
     initMenu();
     mMenuRno[0] = 0;
     nNet::resetClanParam(mClanParam);
 }
 
-__attribute__((weak)) nMenu::MENU_RET cMenuCreateClan::moveCreateClan() {
-    DDON_STUB("cMenuCreateClan::moveCreateClan")
-    return {};
+nMenu::MENU_RET cMenuCreateClan::moveCreateClan() {
+    moveMenu();
+    switch (mMenuRno[0]) {
+        case 0:
+        {
+            mMenuRno[0] = 1;
+            (sMenu::mpInstance)->mMenuSetClanName.cMenuSetClanName::initSetClanName(0, mClanParam.m_ClanUserParam.m_wstrName, mpGUIMenu);
+            return nMenu::MENU_RET_CONTINUE;
+        }
+        case 1:
+        {
+            nMenu::MENU_RET t0 = sMenu::getInstance()->mMenuSetClanName.moveSetClanName();
+            if (t0 != nMenu::MENU_RET_CANCEL) {
+                if (t0 == nMenu::MENU_RET_EXIT) {
+                    mMenuRno[0] = 2;
+                    (sMenu::mpInstance)->mMenuSetClanNickName.cMenuSetClanNickName::initSetClanNickName(0, mClanParam.m_ClanUserParam.m_wstrShortName, mpGUIMenu);
+                    return nMenu::MENU_RET_CONTINUE;
+                } else {
+                    return nMenu::MENU_RET_CONTINUE;
+                }
+            } else {
+                return nMenu::MENU_RET_CANCEL;
+            }
+            break;
+        }
+        case 2:
+        {
+            nMenu::MENU_RET t1 = sMenu::getInstance()->mMenuSetClanNickName.moveSetClanNickName();
+            if (t1 == nMenu::MENU_RET_EXIT) {
+                mMenuRno[0] = 3;
+                sMenu::getInstance()->mMenuEditClan.initEditClan(0, mClanParam, static_cast<uGUIBase*>(nullptr));
+                return nMenu::MENU_RET_CONTINUE;
+            } else {
+                if (t1 == nMenu::MENU_RET_CANCEL) {
+                    mMenuRno[0] = 1;
+                    (sMenu::mpInstance)->mMenuSetClanName.cMenuSetClanName::initSetClanName(0, mClanParam.m_ClanUserParam.m_wstrName, mpGUIMenu);
+                    return nMenu::MENU_RET_CONTINUE;
+                } else {
+                    return nMenu::MENU_RET_CONTINUE;
+                }
+            }
+            break;
+        }
+        case 3:
+        {
+            nMenu::MENU_RET t2 = sMenu::getInstance()->mMenuEditClan.moveEditClan();
+            switch (static_cast<unsigned int>(t2 - 1)) {
+                case 0:
+                {
+                    return nMenu::MENU_RET_EXIT;
+                }
+                case 1:
+                {
+                    return nMenu::MENU_RET_CANCEL;
+                }
+                case 2:
+                {
+                    return nMenu::MENU_RET_EXIT;
+                }
+                default:
+                {
+                    return nMenu::MENU_RET_CONTINUE;
+                }
+            }
+            break;
+        }
+        default:
+        {
+            return nMenu::MENU_RET_CONTINUE;
+        }
+    }
 }
 
 void cMenuCreateClan::exitMenu() {
@@ -1466,21 +2926,12 @@ void cMenuCreateClan::exitMenu() {
     this->cMenuBase::exitMenu();
 }
 
-inline cMenuCreateClan::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cMenuCreateClan::MyDTI cMenuCreateClan::DTI("cMenuCreateClan", &::cMenuBase::DTI, 440ul, 0u, 0u);
-
 MtObject* cMenuCreateClan::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cMenuCreateClan;
 }
 
 const MtDTI& cMenuEditClan::getDTI() const {
     return cMenuEditClan::DTI;
-}
-
-cMenuEditClan::~cMenuEditClan() {
-    // Approximate from the ELF
 }
 
 __attribute__((weak)) void cMenuEditClan::initEditClan(s32 editType, CClanParam& dstParam, uGUIBase* pRefGUI) {
@@ -1511,17 +2962,27 @@ void cMenuEditClan::checkMenuPartsParam(cMenuSupportMenu* pMenu, nMenu::MENU_PAR
     pParts->attr = 1;
 }
 
-__attribute__((weak)) bool cMenuEditClan::checkCancel() {
-    DDON_STUB("cMenuEditClan::checkCancel")
-    return {};
+bool cMenuEditClan::checkCancel() {
+    bool is_open_dialog = false;
+    if (mClanParamBackup.m_ClanUserParam.m_wstrName != mpClanParam->m_ClanUserParam.m_wstrName
+        || mClanParamBackup.m_ClanUserParam.m_wstrShortName != mpClanParam->m_ClanUserParam.m_wstrShortName
+        || mClanParamBackup.m_ClanUserParam.m_ucEmblemMarkType != mpClanParam->m_ClanUserParam.m_ucEmblemMarkType
+        || mClanParamBackup.m_ClanUserParam.m_ucEmblemBaseType != mpClanParam->m_ClanUserParam.m_ucEmblemBaseType
+        || mClanParamBackup.m_ClanUserParam.m_ucEmblemBaseMainColor != mpClanParam->m_ClanUserParam.m_ucEmblemBaseMainColor
+        || mClanParamBackup.m_ClanUserParam.m_ucEmblemBaseSubColor != mpClanParam->m_ClanUserParam.m_ucEmblemBaseSubColor
+        || mClanParamBackup.m_ClanUserParam.m_unMotto != mpClanParam->m_ClanUserParam.m_unMotto
+        || mClanParamBackup.m_ClanUserParam.m_unActiveDays != mpClanParam->m_ClanUserParam.m_unActiveDays
+        || mClanParamBackup.m_ClanUserParam.m_unActiveTime != mpClanParam->m_ClanUserParam.m_unActiveTime
+        || mClanParamBackup.m_ClanUserParam.m_unCharacteristic != mpClanParam->m_ClanUserParam.m_unCharacteristic
+        || mClanParamBackup.m_ClanUserParam.m_wstrComment != mpClanParam->m_ClanUserParam.m_wstrComment
+        || mClanParamBackup.m_ClanUserParam.m_wstrBoardMessage != mpClanParam->m_ClanUserParam.m_wstrBoardMessage) {
+        resetDialogFlow(0);
+        is_open_dialog = true;
+    }
+    return is_open_dialog;
 }
 
-inline cMenuEditClan::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cMenuEditClan::MyDTI cMenuEditClan::DTI("cMenuEditClan", &::cMenuBase::DTI, 680ul, 0u, 0u);
-
 MtObject* cMenuEditClan::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cMenuEditClan;
 }
 
@@ -1529,14 +2990,56 @@ const MtDTI& cMenuEditClanComment::getDTI() const {
     return cMenuEditClanComment::DTI;
 }
 
-__attribute__((weak)) nMenu::MENU_RET cMenuEditClanComment::moveEditClanComment() {
-    DDON_STUB("cMenuEditClanComment::moveEditClanComment")
-    return {};
+nMenu::MENU_RET cMenuEditClanComment::moveEditClanComment() {
+    moveMenu();
+    s32& baseRno = mMenuRno[EDIT_CLAN_COMMENT_RNO_BASE];
+    switch (baseRno) {
+        case MOVE_EDIT_CLAN_COMMENT_RNO_INIT:
+            if (isUseGUI()) {
+                baseRno = MOVE_EDIT_CLAN_COMMENT_RNO_INPUT;
+                sKeyboardInterface::getInstance()->setKeyboardSetting(sKeyboardInterface::KEYBOARD_TYPE_JAPANESE, "", mClanComment, 72);
+                sKeyboardInterface::getInstance()->requestOpenPad(0, nullptr);
+            } else {
+                baseRno = MOVE_EDIT_CLAN_COMMENT_RNO_MENU;
+            }
+            break;
+        case MOVE_EDIT_CLAN_COMMENT_RNO_MENU:
+            moveSupportMenu(-1);
+            if (isCancel(5)) {
+                return nMenu::MENU_RET_CANCEL;
+            }
+            if (isDecideMenu(4, 20)) {
+                switch (getMenuId(-1)) {
+                    case EDIT_CLAN_COMMENT_INPUT:
+                        if (!sKeyboardInterface::getInstance()->isBusy()) {
+                            baseRno = MOVE_EDIT_CLAN_COMMENT_RNO_INPUT;
+                            sKeyboardInterface::getInstance()->setKeyboardSetting(sKeyboardInterface::KEYBOARD_TYPE_JAPANESE, "", mClanComment, 72);
+                            sKeyboardInterface::getInstance()->requestOpenPad(0, nullptr);
+                        }
+                        break;
+                    case EDIT_CLAN_COMMENT_DECIDE:
+                        mpDstComment->copy(mClanComment);
+                        return nMenu::MENU_RET_EXIT;
+                    case EDIT_CLAN_COMMENT_CANCEL:
+                        return nMenu::MENU_RET_CANCEL;
+                }
+            }
+            break;
+        case MOVE_EDIT_CLAN_COMMENT_RNO_INPUT:
+            if (!sKeyboardInterface::getInstance()->isBusy()) {
+                baseRno = MOVE_EDIT_CLAN_COMMENT_RNO_MENU;
+                snprintf(mClanComment, sizeof(mClanComment), "%s", sKeyboardInterface::getInstance()->getResultText());
+            }
+            if (isUseGUI() && baseRno != MOVE_EDIT_CLAN_COMMENT_RNO_INPUT) {
+                if (mpDstComment != nullptr) {
+                    mpDstComment->copy(mClanComment);
+                }
+                return nMenu::MENU_RET_EXIT;
+            }
+            break;
+    }
+    return nMenu::MENU_RET_CONTINUE;
 }
-
-inline cMenuEditClanComment::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cMenuEditClanComment::MyDTI cMenuEditClanComment::DTI("cMenuEditClanComment", &::cMenuBase::DTI, 408ul, 0u, 0u);
 
 MtObject* cMenuEditClanComment::MyDTI::newInstance() const {
     return new (16u) cMenuEditClanComment;
@@ -1560,14 +3063,41 @@ void cMenuEditClanDay::initEditClanDay(u32* pDay, uGUIBase* pRefGUI) {
     setRefGUI(pRefGUI, true);
 }
 
-__attribute__((weak)) nMenu::MENU_RET cMenuEditClanDay::moveEditClanDay() {
-    DDON_STUB("cMenuEditClanDay::moveEditClanDay")
-    return {};
+nMenu::MENU_RET cMenuEditClanDay::moveEditClanDay() {
+    moveMenu();
+    s32& baseRno = mMenuRno[EDIT_CLAN_DAY_RNO_BASE];
+    switch (baseRno) {
+        case MOVE_EDIT_CLAN_DAY_RNO_INIT:
+            baseRno = MOVE_EDIT_CLAN_DAY_RNO_MENU;
+        case MOVE_EDIT_CLAN_DAY_RNO_MENU:
+            moveList(nNet::CLAN_DAY_MAX);
+            if (isCancel(5)) {
+                return nMenu::MENU_RET_CANCEL;
+            }
+            if (isDecideMenu(4, 20)) {
+                switch (getMenuId(-1)) {
+                    default: {
+                        u32 index = getClanDayIndex(getListCursor());
+                        if (index < nNet::CLAN_DAY_MAX) {
+                            if (nNet::checkClanDay(mDay, index)) {
+                                nNet::clearClanDay(mDay, index);
+                            } else {
+                                nNet::setClanDay(mDay, index);
+                            }
+                        }
+                        break;
+                    }
+                    case EDIT_CLAN_DAY_DECIDE:
+                        *mpDay = mDay;
+                        return nMenu::MENU_RET_EXIT;
+                    case EDIT_CLAN_DAY_CANCEL:
+                        return nMenu::MENU_RET_CANCEL;
+                }
+            }
+            break;
+    }
+    return nMenu::MENU_RET_CONTINUE;
 }
-
-inline cMenuEditClanDay::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cMenuEditClanDay::MyDTI cMenuEditClanDay::DTI("cMenuEditClanDay", &::cMenuBase::DTI, 192ul, 0u, 0u);
 
 MtObject* cMenuEditClanDay::MyDTI::newInstance() const {
     return new (16u) cMenuEditClanDay;
@@ -1577,9 +3107,117 @@ const MtDTI& cMenuEditClanEmblem::getDTI() const {
     return cMenuEditClanEmblem::DTI;
 }
 
-__attribute__((weak)) nMenu::MENU_RET cMenuEditClanEmblem::moveEditClanEmblem() {
-    DDON_STUB("cMenuEditClanEmblem::moveEditClanEmblem")
-    return {};
+nMenu::MENU_RET cMenuEditClanEmblem::moveEditClanEmblem() {
+    moveMenu();
+    if (mMenuRno[0] != 2) {
+        if (mMenuRno[0] != 1) {
+            if (mMenuRno[0] == 0) {
+                mMenuRno[0] = 1;
+                moveSupportMenu(-1);
+                if (!isCancel(5u)) {
+                    if (isDecideMenu(4u, 20u)) {
+                        s32 t0 = getMenuId(-1);
+                        if (t0 == 5) {
+                            if (mEmblem.mark == mpEmblem->mark) {
+                                if (mEmblem.base == mpEmblem->base) {
+                                    if ((mEmblem.baseMainColor == mpEmblem->baseMainColor) && (mEmblem.baseSubColor == mpEmblem->baseSubColor)) {
+                                        return nMenu::MENU_RET_CANCEL;
+                                    }
+                                }
+                            }
+                            resetDialogFlow(0u);
+                            mMenuRno[0] = 2;
+                        } else {
+                            if (t0 == 4) {
+                                *mpEmblem = mEmblem;
+                                return nMenu::MENU_RET_EXIT;
+                            }
+                        }
+                        return nMenu::MENU_RET_CONTINUE;
+                    }
+                } else {
+                    if (mEmblem.mark == mpEmblem->mark) {
+                        if (mEmblem.base == mpEmblem->base) {
+                            if ((mEmblem.baseMainColor == mpEmblem->baseMainColor) && (mEmblem.baseSubColor == mpEmblem->baseSubColor)) {
+                                return nMenu::MENU_RET_CANCEL;
+                            }
+                        }
+                    }
+                    resetDialogFlow(0u);
+                    mMenuRno[0] = 2;
+                }
+            }
+        } else {
+            moveSupportMenu(-1);
+            if (!isCancel(5u)) {
+                if (isDecideMenu(4u, 20u)) {
+                    s32 t0 = getMenuId(-1);
+                    if (t0 == 5) {
+                        if (mEmblem.mark == mpEmblem->mark) {
+                            if (mEmblem.base == mpEmblem->base) {
+                                if ((mEmblem.baseMainColor == mpEmblem->baseMainColor) && (mEmblem.baseSubColor == mpEmblem->baseSubColor)) {
+                                    return nMenu::MENU_RET_CANCEL;
+                                }
+                            }
+                        }
+                        resetDialogFlow(0u);
+                        mMenuRno[0] = 2;
+                    } else {
+                        if (t0 == 4) {
+                            *mpEmblem = mEmblem;
+                            return nMenu::MENU_RET_EXIT;
+                        }
+                    }
+                    return nMenu::MENU_RET_CONTINUE;
+                }
+            } else {
+                if (mEmblem.mark == mpEmblem->mark) {
+                    if (mEmblem.base == mpEmblem->base) {
+                        if ((mEmblem.baseMainColor == mpEmblem->baseMainColor) && (mEmblem.baseSubColor == mpEmblem->baseSubColor)) {
+                            return nMenu::MENU_RET_CANCEL;
+                        }
+                    }
+                }
+                resetDialogFlow(0u);
+                mMenuRno[0] = 2;
+            }
+        }
+        return nMenu::MENU_RET_CONTINUE;
+    } else {
+        cMenuDialogFlow::RET t1 = moveDialogFlow();
+        switch (t1) {
+            case cMenuDialogFlow::RET_DLG_SET_DLG:
+            {
+                cMenuDialogFlow* t2 = getDialogFlow();
+                MT_CTSTR t3 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 360u);
+                MT_CTSTR t4 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 1u);
+                t2->setDialog(nGUIExt::DIALOG_TYPE_NORMAL, t3, 1, t4, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 2u), static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), false);
+                return nMenu::MENU_RET_CONTINUE;
+            }
+            case cMenuDialogFlow::RET_DLG_CHOICE:
+            {
+                if (getDialogFlow()->mChoice != 0) {
+                    mMenuRno[0] = 1;
+                    return nMenu::MENU_RET_CONTINUE;
+                } else {
+                    return nMenu::MENU_RET_CANCEL;
+                }
+                break;
+            }
+            case cMenuDialogFlow::RET_DLG_EXIT:
+            {
+                return nMenu::MENU_RET_CANCEL;
+            }
+            case cMenuDialogFlow::RET_DLG_NULL:
+            {
+                return nMenu::MENU_RET_CANCEL;
+            }
+            default:
+            {
+                return nMenu::MENU_RET_CONTINUE;
+            }
+        }
+    }
 }
 
 void cMenuEditClanEmblem::exitMenu() {
@@ -1589,10 +3227,6 @@ void cMenuEditClanEmblem::exitMenu() {
     this->cMenuBase::exitMenu();
 }
 
-inline cMenuEditClanEmblem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cMenuEditClanEmblem::MyDTI cMenuEditClanEmblem::DTI("cMenuEditClanEmblem", &::cMenuBase::DTI, 192ul, 0u, 0u);
-
 MtObject* cMenuEditClanEmblem::MyDTI::newInstance() const {
     return new (16u) cMenuEditClanEmblem;
 }
@@ -1601,14 +3235,47 @@ const MtDTI& cMenuEditClanEntryComment::getDTI() const {
     return cMenuEditClanEntryComment::DTI;
 }
 
-__attribute__((weak)) nMenu::MENU_RET cMenuEditClanEntryComment::moveEditClanEntryComment() {
-    DDON_STUB("cMenuEditClanEntryComment::moveEditClanEntryComment")
-    return {};
+nMenu::MENU_RET cMenuEditClanEntryComment::moveEditClanEntryComment() {
+    moveMenu();
+    s32& baseRno = mMenuRno[EDIT_CLAN_ENTRY_COMMENT_RNO_BASE];
+    switch (baseRno) {
+        case MOVE_EDIT_CLAN_ENTRY_COMMENT_RNO_INIT:
+            baseRno = MOVE_EDIT_CLAN_ENTRY_COMMENT_RNO_MENU;
+        case MOVE_EDIT_CLAN_ENTRY_COMMENT_RNO_MENU:
+            moveSupportMenu(-1);
+            if (isCancel(5)) {
+                return nMenu::MENU_RET_CANCEL;
+            }
+            if (isDecideMenu(4, 20)) {
+                switch (getMenuId(-1)) {
+                    case EDIT_CLAN_ENTRY_COMMENT_INPUT:
+                        if (!sKeyboardInterface::getInstance()->isBusy()) {
+                            baseRno = MOVE_EDIT_CLAN_ENTRY_COMMENT_RNO_INPUT;
+                            sKeyboardInterface::getInstance()->setKeyboardSetting(sKeyboardInterface::KEYBOARD_TYPE_JAPANESE, "Clan Entry Comment", mClanEntryComment, 67);
+                            sKeyboardInterface::getInstance()->requestOpenPad(0, nullptr);
+                        }
+                        break;
+                    case EDIT_CLAN_ENTRY_COMMENT_DECIDE:
+                        mpDstComment->copy(mClanEntryComment);
+                        return nMenu::MENU_RET_EXIT;
+                    case EDIT_CLAN_ENTRY_COMMENT_CANCEL:
+                        return nMenu::MENU_RET_CANCEL;
+                }
+            }
+            break;
+        case MOVE_EDIT_CLAN_ENTRY_COMMENT_RNO_INPUT:
+            if (!sKeyboardInterface::getInstance()->isBusy()) {
+                baseRno = MOVE_EDIT_CLAN_ENTRY_COMMENT_RNO_MENU;
+                snprintf(mClanEntryComment, sizeof(mClanEntryComment), "%s", sKeyboardInterface::getInstance()->getResultText());
+            }
+            if (isUseGUI() && baseRno == MOVE_EDIT_CLAN_ENTRY_COMMENT_RNO_MENU && mpDstComment != nullptr) {
+                mpDstComment->copy(mClanEntryComment);
+                return nMenu::MENU_RET_EXIT;
+            }
+            break;
+    }
+    return nMenu::MENU_RET_CONTINUE;
 }
-
-inline cMenuEditClanEntryComment::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cMenuEditClanEntryComment::MyDTI cMenuEditClanEntryComment::DTI("cMenuEditClanEntryComment", &::cMenuBase::DTI, 256ul, 0u, 0u);
 
 MtObject* cMenuEditClanEntryComment::MyDTI::newInstance() const {
     return new (16u) cMenuEditClanEntryComment;
@@ -1632,14 +3299,41 @@ void cMenuEditClanFeature::initEditClanFeature(u32* pFeature, uGUIBase* pRefGUI)
     setRefGUI(pRefGUI, true);
 }
 
-__attribute__((weak)) nMenu::MENU_RET cMenuEditClanFeature::moveEditClanFeature() {
-    DDON_STUB("cMenuEditClanFeature::moveEditClanFeature")
-    return {};
+nMenu::MENU_RET cMenuEditClanFeature::moveEditClanFeature() {
+    moveMenu();
+    s32& baseRno = mMenuRno[EDIT_CLAN_FEATURE_RNO_BASE];
+    switch (baseRno) {
+        case MOVE_EDIT_CLAN_FEATURE_RNO_INIT:
+            baseRno = MOVE_EDIT_CLAN_FEATURE_RNO_MENU;
+        case MOVE_EDIT_CLAN_FEATURE_RNO_MENU:
+            moveList(nNet::CLAN_FEATURE_MAX);
+            if (isCancel(5)) {
+                return nMenu::MENU_RET_CANCEL;
+            }
+            if (isDecideMenu(4, 20)) {
+                switch (getMenuId(-1)) {
+                    default: {
+                        u32 index = getClanFeatureIndex(getListCursor());
+                        if (index < nNet::CLAN_FEATURE_MAX) {
+                            if (nNet::checkClanFeature(mFeature, index)) {
+                                nNet::clearClanFeature(mFeature, index);
+                            } else {
+                                nNet::setClanFeature(mFeature, index);
+                            }
+                        }
+                        break;
+                    }
+                    case EDIT_CLAN_FEATURE_DECIDE:
+                        *mpFeature = mFeature;
+                        return nMenu::MENU_RET_EXIT;
+                    case EDIT_CLAN_FEATURE_CANCEL:
+                        return nMenu::MENU_RET_CANCEL;
+                }
+            }
+            break;
+    }
+    return nMenu::MENU_RET_CONTINUE;
 }
-
-inline cMenuEditClanFeature::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cMenuEditClanFeature::MyDTI cMenuEditClanFeature::DTI("cMenuEditClanFeature", &::cMenuBase::DTI, 192ul, 0u, 0u);
 
 MtObject* cMenuEditClanFeature::MyDTI::newInstance() const {
     return new (16u) cMenuEditClanFeature;
@@ -1663,14 +3357,41 @@ void cMenuEditClanHour::initEditClanHour(u32* pHour, uGUIBase* pRefGUI) {
     setRefGUI(pRefGUI, true);
 }
 
-__attribute__((weak)) nMenu::MENU_RET cMenuEditClanHour::moveEditClanHour() {
-    DDON_STUB("cMenuEditClanHour::moveEditClanHour")
-    return {};
+nMenu::MENU_RET cMenuEditClanHour::moveEditClanHour() {
+    moveMenu();
+    s32& baseRno = mMenuRno[EDIT_CLAN_HOUR_RNO_BASE];
+    switch (baseRno) {
+        case MOVE_EDIT_CLAN_HOUR_RNO_INIT:
+            baseRno = MOVE_EDIT_CLAN_HOUR_RNO_MENU;
+        case MOVE_EDIT_CLAN_HOUR_RNO_MENU:
+            moveList(nNet::CLAN_HOUR_MAX);
+            if (isCancel(5)) {
+                return nMenu::MENU_RET_CANCEL;
+            }
+            if (isDecideMenu(4, 20)) {
+                switch (getMenuId(-1)) {
+                    default: {
+                        u32 index = getClanHourIndex(getListCursor());
+                        if (index < nNet::CLAN_HOUR_MAX) {
+                            if (nNet::checkClanHour(mHour, index)) {
+                                nNet::clearClanHour(mHour, index);
+                            } else {
+                                nNet::setClanHour(mHour, index);
+                            }
+                        }
+                        break;
+                    }
+                    case EDIT_CLAN_HOUR_DECIDE:
+                        *mpHour = mHour;
+                        return nMenu::MENU_RET_EXIT;
+                    case EDIT_CLAN_HOUR_CANCEL:
+                        return nMenu::MENU_RET_CANCEL;
+                }
+            }
+            break;
+    }
+    return nMenu::MENU_RET_CONTINUE;
 }
-
-inline cMenuEditClanHour::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cMenuEditClanHour::MyDTI cMenuEditClanHour::DTI("cMenuEditClanHour", &::cMenuBase::DTI, 192ul, 0u, 0u);
 
 MtObject* cMenuEditClanHour::MyDTI::newInstance() const {
     return new (16u) cMenuEditClanHour;
@@ -1681,7 +3402,6 @@ const MtDTI& cMenuEditClanMessage::getDTI() const {
 }
 
 nMenu::MENU_RET cMenuEditClanMessage::moveEditClanMessage() {
-    // Approximate from the ELF
     moveMenu();
     if (mMenuRno[0] != 2) {
         if (mMenuRno[0] != 1) {
@@ -1755,10 +3475,6 @@ nMenu::MENU_RET cMenuEditClanMessage::moveEditClanMessage() {
     }
 }
 
-inline cMenuEditClanMessage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cMenuEditClanMessage::MyDTI cMenuEditClanMessage::DTI("cMenuEditClanMessage", &::cMenuBase::DTI, 408ul, 0u, 0u);
-
 MtObject* cMenuEditClanMessage::MyDTI::newInstance() const {
     return new (16u) cMenuEditClanMessage;
 }
@@ -1781,14 +3497,41 @@ void cMenuEditClanMotto::initEditClanMotto(u32* pMotto, uGUIBase* pRefGUI) {
     setRefGUI(pRefGUI, true);
 }
 
-__attribute__((weak)) nMenu::MENU_RET cMenuEditClanMotto::moveEditClanMotto() {
-    DDON_STUB("cMenuEditClanMotto::moveEditClanMotto")
-    return {};
+nMenu::MENU_RET cMenuEditClanMotto::moveEditClanMotto() {
+    moveMenu();
+    s32& baseRno = mMenuRno[EDIT_CLAN_MOTTO_RNO_BASE];
+    switch (baseRno) {
+        case MOVE_EDIT_CLAN_MOTTO_RNO_INIT:
+            baseRno = MOVE_EDIT_CLAN_MOTTO_RNO_MENU;
+        case MOVE_EDIT_CLAN_MOTTO_RNO_MENU:
+            moveList(nNet::CLAN_MOTTO_MAX);
+            if (isCancel(5)) {
+                return nMenu::MENU_RET_CANCEL;
+            }
+            if (isDecideMenu(4, 20)) {
+                switch (getMenuId(-1)) {
+                    default: {
+                        u32 index = getClanMottoIndex(getListCursor());
+                        if (index < nNet::CLAN_MOTTO_MAX) {
+                            if (nNet::checkClanMotto(mMotto, index)) {
+                                nNet::clearClanMotto(mMotto, index);
+                            } else {
+                                nNet::setClanMotto(mMotto, index);
+                            }
+                        }
+                        break;
+                    }
+                    case EDIT_CLAN_MOTTO_DECIDE:
+                        *mpMotto = mMotto;
+                        return nMenu::MENU_RET_EXIT;
+                    case EDIT_CLAN_MOTTO_CANCEL:
+                        return nMenu::MENU_RET_CANCEL;
+                }
+            }
+            break;
+    }
+    return nMenu::MENU_RET_CONTINUE;
 }
-
-inline cMenuEditClanMotto::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cMenuEditClanMotto::MyDTI cMenuEditClanMotto::DTI("cMenuEditClanMotto", &::cMenuBase::DTI, 192ul, 0u, 0u);
 
 MtObject* cMenuEditClanMotto::MyDTI::newInstance() const {
     return new (16u) cMenuEditClanMotto;
@@ -1831,10 +3574,6 @@ nMenu::MENU_RET cMenuGetClanBaseInfo::moveGetClanBaseInfo() {
     }
 }
 
-inline cMenuGetClanBaseInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cMenuGetClanBaseInfo::MyDTI cMenuGetClanBaseInfo::DTI("cMenuGetClanBaseInfo", &::cMenuBase::DTI, 176ul, 0u, 0u);
-
 MtObject* cMenuGetClanBaseInfo::MyDTI::newInstance() const {
     return new (16u) cMenuGetClanBaseInfo;
 }
@@ -1859,14 +3598,39 @@ void cMenuGetClanDetail::initGetClanDetail(u32 clanId, CClanParam& dstParam) {
     mpClanParam = &dstParam;
 }
 
-__attribute__((weak)) nMenu::MENU_RET cMenuGetClanDetail::moveGetClanDetail() {
-    DDON_STUB("cMenuGetClanDetail::moveGetClanDetail")
-    return {};
+nMenu::MENU_RET cMenuGetClanDetail::moveGetClanDetail() {
+    moveMenu();
+    s32& baseRno = mMenuRno[GET_CLAN_DETAIL_RNO_BASE];
+    switch (baseRno) {
+    case MOVE_GET_CLAN_DETAIL_RNO_INIT:
+        baseRno = MOVE_GET_CLAN_DETAIL_RNO_REQ_WAIT;
+        if (mIsMyClan) {
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getMyClan();
+        } else {
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getClanInfo(mClanId);
+        }
+        break;
+    case MOVE_GET_CLAN_DETAIL_RNO_REQ_WAIT: {
+        s32 waitId = cNetGameServer::COM_GET_MY_CLAN;
+        if (mIsMyClan == false) {
+            waitId = cNetGameServer::COM_GET_CLAN_INFO;
+        }
+        switch (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getStatus(waitId)) {
+        case sNetworkExt::NET_STAT_SUCCESS:
+            if (mIsMyClan) {
+                static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->copyClanParam(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getMyClanParamRef(), *mpClanParam);
+            } else {
+                static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->copyClanParam(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getClanParamRef(), *mpClanParam);
+            }
+            return nMenu::MENU_RET_EXIT;
+        case sNetworkExt::NET_STAT_ERROR:
+            return nMenu::MENU_RET_CANCEL;
+        }
+        break;
+    }
+    }
+    return nMenu::MENU_RET_CONTINUE;
 }
-
-inline cMenuGetClanDetail::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cMenuGetClanDetail::MyDTI cMenuGetClanDetail::DTI("cMenuGetClanDetail", &::cMenuBase::DTI, 200ul, 0u, 0u);
 
 MtObject* cMenuGetClanDetail::MyDTI::newInstance() const {
     return new (16u) cMenuGetClanDetail;
@@ -1909,10 +3673,6 @@ nMenu::MENU_RET cMenuGetMyClan::moveGetMyClan() {
     }
 }
 
-inline cMenuGetMyClan::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cMenuGetMyClan::MyDTI cMenuGetMyClan::DTI("cMenuGetMyClan", &::cMenuBase::DTI, 176ul, 0u, 0u);
-
 MtObject* cMenuGetMyClan::MyDTI::newInstance() const {
     return new (16u) cMenuGetMyClan;
 }
@@ -1954,10 +3714,6 @@ nMenu::MENU_RET cMenuGetMyScoutEntry::moveGetMyScoutEntry() {
     }
 }
 
-inline cMenuGetMyScoutEntry::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cMenuGetMyScoutEntry::MyDTI cMenuGetMyScoutEntry::DTI("cMenuGetMyScoutEntry", &::cMenuBase::DTI, 176ul, 0u, 0u);
-
 MtObject* cMenuGetMyScoutEntry::MyDTI::newInstance() const {
     return new (16u) cMenuGetMyScoutEntry;
 }
@@ -1967,7 +3723,6 @@ const MtDTI& cMenuInviteClan::getDTI() const {
 }
 
 void cMenuInviteClan::initInviteClan(u32 entryId, MtString& charFirstName, MtString& charLastName) {
-    // Approximate from the ELF
     initMenu();
     mMenuRno[0] = 0;
     mEntryId = entryId;
@@ -1976,9 +3731,54 @@ void cMenuInviteClan::initInviteClan(u32 entryId, MtString& charFirstName, MtStr
     setupDialogFlow(7u);
 }
 
-__attribute__((weak)) nMenu::MENU_RET cMenuInviteClan::moveInviteClan() {
-    DDON_STUB("cMenuInviteClan::moveInviteClan")
-    return {};
+nMenu::MENU_RET cMenuInviteClan::moveInviteClan() {
+    moveMenu();
+    s32& baseRno = mMenuRno[0];
+    switch (baseRno) {
+    case RNO_INIT:
+        baseRno = RNO_DLG_FLOW;
+    case RNO_DLG_FLOW:
+        switch (moveDialogFlow()) {
+        case cMenuDialogFlow::RET_DLG_SET_DLG: {
+            getDialogFlow()->setDialog(nGUIExt::DIALOG_TYPE_NORMAL,
+                static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 87), 1,
+                static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 1),
+                static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 2), nullptr, nullptr, false);
+            MtString charName;
+            cGUIUtility::makeCharName(charName, nGUIExt::NAME_TYPE_FULL_FULL, mCharFirstName.ptr(), mCharLastName.ptr(), nullptr);
+            getDialogFlow()->setMsgAnalyzerWork(0, charName.ptr());
+            break;
+        }
+        case cMenuDialogFlow::RET_DLG_CHOICE:
+            if (getDialogFlow()->mChoice == 0) {
+                static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->inviteClan(mEntryId);
+                getDialogFlow()->setComWait(cNetGameServer::COM_INVITE_CLAN);
+            } else {
+                return nMenu::MENU_RET_CANCEL;
+            }
+            break;
+        case cMenuDialogFlow::RET_DLG_SET_RESULT: {
+            getDialogFlow()->setDialog(nGUIExt::DIALOG_TYPE_NORMAL,
+                static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 88), 0,
+                nullptr, nullptr, nullptr, nullptr, false);
+            MtString charName;
+            cGUIUtility::makeCharName(charName, nGUIExt::NAME_TYPE_FULL_FULL, mCharFirstName.ptr(), mCharLastName.ptr(), nullptr);
+            getDialogFlow()->setMsgAnalyzerWork(0, charName.ptr());
+            break;
+        }
+        case cMenuDialogFlow::RET_DLG_EXIT:
+            return nMenu::MENU_RET_EXIT;
+        case cMenuDialogFlow::RET_DLG_ERROR:
+        case cMenuDialogFlow::RET_DLG_NULL:
+            return nMenu::MENU_RET_CANCEL;
+        default:
+            break;
+        }
+        break;
+    default:
+        break;
+    }
+    return nMenu::MENU_RET_CONTINUE;
 }
 
 void cMenuInviteClan::exitMenu() {
@@ -2001,10 +3801,6 @@ void cMenuInviteClan::exitMenu() {
     this->cMenuBase::exitMenu();
 }
 
-inline cMenuInviteClan::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cMenuInviteClan::MyDTI cMenuInviteClan::DTI("cMenuInviteClan", &::cMenuBase::DTI, 200ul, 0u, 0u);
-
 MtObject* cMenuInviteClan::MyDTI::newInstance() const {
     return new (16u) cMenuInviteClan;
 }
@@ -2020,7 +3816,6 @@ void cMenuQuitClan::initQuitClan() {
 }
 
 nMenu::MENU_RET cMenuQuitClan::moveQuitClan() {
-    // Approximate from the ELF
     moveMenu();
     if (mMenuRno[0] != 1) {
         if (mMenuRno[0] == 0) {
@@ -2120,10 +3915,6 @@ nMenu::MENU_RET cMenuQuitClan::moveQuitClan() {
     }
 }
 
-inline cMenuQuitClan::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cMenuQuitClan::MyDTI cMenuQuitClan::DTI("cMenuQuitClan", &::cMenuBase::DTI, 176ul, 0u, 0u);
-
 MtObject* cMenuQuitClan::MyDTI::newInstance() const {
     return new (16u) cMenuQuitClan;
 }
@@ -2146,9 +3937,48 @@ void cMenuSetClanName::initSetClanName(s32 setType, MtString& dstClanName, uGUIB
     setGUIBasePointerPriority(pRefGUI->mBasePointerPrio - pRefGUI->mPointerPrioRange);
 }
 
-__attribute__((weak)) nMenu::MENU_RET cMenuSetClanName::moveSetClanName() {
-    DDON_STUB("cMenuSetClanName::moveSetClanName")
-    return {};
+nMenu::MENU_RET cMenuSetClanName::moveSetClanName() {
+    moveMenu();
+    s32& baseRno = mMenuRno[SET_CLAN_NAME_RNO_BASE];
+    switch (baseRno) {
+        case MOVE_SET_CLAN_NAME_RNO_INIT:
+            baseRno = MOVE_SET_CLAN_NAME_RNO_MENU;
+        case MOVE_SET_CLAN_NAME_RNO_MENU:
+            moveSupportMenu(-1);
+            if (isCancel(5)) {
+                return nMenu::MENU_RET_CANCEL;
+            }
+            if (isDecideMenu(4, 20)) {
+                switch (getMenuId(-1)) {
+                    case SET_CLAN_NAME_NAME:
+                        if (!sKeyboardInterface::getInstance()->isBusy()) {
+                            baseRno = MOVE_SET_CLAN_NAME_RNO_NAME;
+                            sKeyboardInterface::getInstance()->setKeyboardSetting(sKeyboardInterface::KEYBOARD_TYPE_ASCII, "", mClanName, 12);
+                            sKeyboardInterface::getInstance()->requestOpenPad(0, nullptr);
+                        }
+                        break;
+                    case SET_CLAN_NAME_DECIDE:
+                        mpDstClanName->copy(mClanName);
+                        return nMenu::MENU_RET_EXIT;
+                    case SET_CLAN_NAME_CANCEL:
+                        return nMenu::MENU_RET_CANCEL;
+                }
+            } else if (isDecide()) {
+                if (getMenuParts(-1).param == SET_CLAN_NAME_ERR_LENGTH) {
+                    static_cast<sGUIExt*>(sGUI::getInstance())->requestAnnounce(
+                        static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 396), 1,
+                        nullptr, nullptr, 0, 0, true);
+                }
+            }
+            break;
+        case MOVE_SET_CLAN_NAME_RNO_NAME:
+            if (!sKeyboardInterface::getInstance()->isBusy()) {
+                baseRno = MOVE_SET_CLAN_NAME_RNO_MENU;
+                snprintf(mClanName, sizeof(mClanName), "%s", sKeyboardInterface::getInstance()->getResultText());
+            }
+            break;
+    }
+    return nMenu::MENU_RET_CONTINUE;
 }
 
 void cMenuSetClanName::checkMenuPartsParam(cMenuSupportMenu* pMenu, nMenu::MENU_PARTS* pParts, s32 menuId) {
@@ -2160,10 +3990,6 @@ void cMenuSetClanName::checkMenuPartsParam(cMenuSupportMenu* pMenu, nMenu::MENU_
         pParts->param = 1;
     }
 }
-
-inline cMenuSetClanName::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cMenuSetClanName::MyDTI cMenuSetClanName::DTI("cMenuSetClanName", &::cMenuBase::DTI, 208ul, 0u, 0u);
 
 MtObject* cMenuSetClanName::MyDTI::newInstance() const {
     return new (16u) cMenuSetClanName;
@@ -2187,9 +4013,48 @@ void cMenuSetClanNickName::initSetClanNickName(s32 setType, MtString& dstClanNic
     setGUIBasePointerPriority(pRefGUI->mBasePointerPrio - pRefGUI->mPointerPrioRange);
 }
 
-__attribute__((weak)) nMenu::MENU_RET cMenuSetClanNickName::moveSetClanNickName() {
-    DDON_STUB("cMenuSetClanNickName::moveSetClanNickName")
-    return {};
+nMenu::MENU_RET cMenuSetClanNickName::moveSetClanNickName() {
+    moveMenu();
+    s32& baseRno = mMenuRno[SET_CLAN_NICKNAME_RNO_BASE];
+    switch (baseRno) {
+        case MOVE_SET_CLAN_NICKNAME_RNO_INIT:
+            baseRno = MOVE_SET_CLAN_NICKNAME_RNO_MENU;
+        case MOVE_SET_CLAN_NICKNAME_RNO_MENU:
+            moveSupportMenu(-1);
+            if (isCancel(5)) {
+                return nMenu::MENU_RET_CANCEL;
+            }
+            if (isDecideMenu(4, 20)) {
+                switch (getMenuId(-1)) {
+                    case SET_CLAN_NICKNAME_NAME:
+                        if (!sKeyboardInterface::getInstance()->isBusy()) {
+                            baseRno = MOVE_SET_CLAN_NICKNAME_RNO_NAME;
+                            sKeyboardInterface::getInstance()->setKeyboardSetting(sKeyboardInterface::KEYBOARD_TYPE_ASCII, "", mClanNickName, 3);
+                            sKeyboardInterface::getInstance()->requestOpenPad(0, nullptr);
+                        }
+                        break;
+                    case SET_CLAN_NICKNAME_DECIDE:
+                        mpDstClanNickName->copy(mClanNickName);
+                        return nMenu::MENU_RET_EXIT;
+                    case SET_CLAN_NICKNAME_CANCEL:
+                        return nMenu::MENU_RET_CANCEL;
+                }
+            } else if (isDecide()) {
+                if (getMenuParts(-1).param == SET_CLAN_NICKNAME_ERR_LENGTH) {
+                    static_cast<sGUIExt*>(sGUI::getInstance())->requestAnnounce(
+                        static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 396), 1,
+                        nullptr, nullptr, 0, 0, true);
+                }
+            }
+            break;
+        case MOVE_SET_CLAN_NICKNAME_RNO_NAME:
+            if (!sKeyboardInterface::getInstance()->isBusy()) {
+                baseRno = MOVE_SET_CLAN_NICKNAME_RNO_MENU;
+                snprintf(mClanNickName, sizeof(mClanNickName), "%s", sKeyboardInterface::getInstance()->getResultText());
+            }
+            break;
+    }
+    return nMenu::MENU_RET_CONTINUE;
 }
 
 void cMenuSetClanNickName::checkMenuPartsParam(cMenuSupportMenu* pMenu, nMenu::MENU_PARTS* pParts, s32 menuId) {
@@ -2202,58 +4067,215 @@ void cMenuSetClanNickName::checkMenuPartsParam(cMenuSupportMenu* pMenu, nMenu::M
     }
 }
 
-inline cMenuSetClanNickName::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cMenuSetClanNickName::MyDTI cMenuSetClanNickName::DTI("cMenuSetClanNickName", &::cMenuBase::DTI, 192ul, 0u, 0u);
-
 MtObject* cMenuSetClanNickName::MyDTI::newInstance() const {
     return new (16u) cMenuSetClanNickName;
-}
-
-nMenuClanHistory::ListItems::~ListItems() {
 }
 
 u32 nMenuClanHistory::ListItems::getItemNum() const {
     return mClanHistoryList.mLength;
 }
 
-__attribute__((weak)) u64 nMenuClanHistory::ListItems::getDate(u32 itemIndex) const {
-    DDON_STUB("nMenuClanHistory::ListItems::getDate")
-    return {};
+u64 nMenuClanHistory::ListItems::getDate(u32 itemIndex) const {
+    return this->getElement(itemIndex).m_llDate;
 }
 
-__attribute__((weak)) u8 nMenuClanHistory::ListItems::getHistoryType(u32 itemIndex) const {
-    DDON_STUB("nMenuClanHistory::ListItems::getHistoryType")
-    return {};
+u8 nMenuClanHistory::ListItems::getHistoryType(u32 itemIndex) const {
+    return this->getElement(itemIndex).m_ucType;
 }
 
-__attribute__((weak)) MT_CTSTR nMenuClanHistory::ListItems::getFirstName(u32 itemIndex) const {
-    DDON_STUB("nMenuClanHistory::ListItems::getFirstName")
-    return {};
+MT_CTSTR nMenuClanHistory::ListItems::getFirstName(u32 itemIndex) const {
+    return this->getElement(itemIndex).m_CharacterName.m_wstrFirstName.ptr();
 }
 
-__attribute__((weak)) MT_CTSTR nMenuClanHistory::ListItems::getLastName(u32 itemIndex) const {
-    DDON_STUB("nMenuClanHistory::ListItems::getLastName")
-    return {};
+MT_CTSTR nMenuClanHistory::ListItems::getLastName(u32 itemIndex) const {
+    return this->getElement(itemIndex).m_CharacterName.m_wstrLastName.ptr();
 }
 
-__attribute__((weak)) u32 nMenuClanHistory::ListItems::getParam1(u32 itemIndex) const {
-    DDON_STUB("nMenuClanHistory::ListItems::getParam1")
-    return {};
+u32 nMenuClanHistory::ListItems::getParam1(u32 itemIndex) const {
+    return this->getElement(itemIndex).m_unValue1;
 }
 
-__attribute__((weak)) u32 nMenuClanHistory::ListItems::getParam2(u32 itemIndex) const {
-    DDON_STUB("nMenuClanHistory::ListItems::getParam2")
-    return {};
+u32 nMenuClanHistory::ListItems::getParam2(u32 itemIndex) const {
+    return this->getElement(itemIndex).m_unValue2;
 }
 
-__attribute__((weak)) u32 nMenuClanHistory::ListItems::getParam3(u32 itemIndex) const {
-    DDON_STUB("nMenuClanHistory::ListItems::getParam3")
-    return {};
+u32 nMenuClanHistory::ListItems::getParam3(u32 itemIndex) const {
+    return this->getElement(itemIndex).m_unValue3;
 }
 
-__attribute__((weak)) MT_CTSTR nMenuClanHistory::ListItems::getFreeText(u32 itemIndex) const {
-    DDON_STUB("nMenuClanHistory::ListItems::getFreeText")
-    return {};
+MT_CTSTR nMenuClanHistory::ListItems::getFreeText(u32 itemIndex) const {
+    return this->getElement(itemIndex).m_wstrFreeText.ptr();
 }
+
+inline cMenuClanApplyManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cMenuClanApplyManager::MyDTI cMenuClanApplyManager::DTI("cMenuClanApplyManager", &::cMenuBase::DTI, 184ul, 0u, 0u);
+
+inline cMenuClanInfoManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cMenuClanInfoManager::MyDTI cMenuClanInfoManager::DTI("cMenuClanInfoManager", &::cMenuBase::DTI, 192ul, 0u, 0u);
+
+inline cMenuCreateClan::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cMenuCreateClan::MyDTI cMenuCreateClan::DTI("cMenuCreateClan", &::cMenuBase::DTI, 440ul, 0u, 0u);
+
+inline cMenuSetClanName::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cMenuSetClanName::MyDTI cMenuSetClanName::DTI("cMenuSetClanName", &::cMenuBase::DTI, 208ul, 0u, 0u);
+
+inline cMenuSetClanNickName::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cMenuSetClanNickName::MyDTI cMenuSetClanNickName::DTI("cMenuSetClanNickName", &::cMenuBase::DTI, 192ul, 0u, 0u);
+
+inline cMenuEditClanEmblem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cMenuEditClanEmblem::MyDTI cMenuEditClanEmblem::DTI("cMenuEditClanEmblem", &::cMenuBase::DTI, 192ul, 0u, 0u);
+
+inline cMenuEditClanMotto::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cMenuEditClanMotto::MyDTI cMenuEditClanMotto::DTI("cMenuEditClanMotto", &::cMenuBase::DTI, 192ul, 0u, 0u);
+
+inline cMenuEditClanDay::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cMenuEditClanDay::MyDTI cMenuEditClanDay::DTI("cMenuEditClanDay", &::cMenuBase::DTI, 192ul, 0u, 0u);
+
+inline cMenuEditClanHour::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cMenuEditClanHour::MyDTI cMenuEditClanHour::DTI("cMenuEditClanHour", &::cMenuBase::DTI, 192ul, 0u, 0u);
+
+inline cMenuEditClanFeature::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cMenuEditClanFeature::MyDTI cMenuEditClanFeature::DTI("cMenuEditClanFeature", &::cMenuBase::DTI, 192ul, 0u, 0u);
+
+inline cMenuEditClanComment::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cMenuEditClanComment::MyDTI cMenuEditClanComment::DTI("cMenuEditClanComment", &::cMenuBase::DTI, 408ul, 0u, 0u);
+
+inline cMenuEditClanMessage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cMenuEditClanMessage::MyDTI cMenuEditClanMessage::DTI("cMenuEditClanMessage", &::cMenuBase::DTI, 408ul, 0u, 0u);
+
+inline cMenuEditClan::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cMenuEditClan::MyDTI cMenuEditClan::DTI("cMenuEditClan", &::cMenuBase::DTI, 680ul, 0u, 0u);
+
+inline cMenuClanInfoDisp::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cMenuClanInfoDisp::MyDTI cMenuClanInfoDisp::DTI("cMenuClanInfoDisp", &::cMenuBase::DTI, 184ul, 0u, 0u);
+
+inline cMenuClanList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cMenuClanList::MyDTI cMenuClanList::DTI("cMenuClanList", &::cMenuBase::DTI, 480ul, 0u, 0u);
+
+inline cMenuClanApplyList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cMenuClanApplyList::MyDTI cMenuClanApplyList::DTI("cMenuClanApplyList", &::cMenuBase::DTI, 176ul, 0u, 0u);
+
+inline cMenuApplyClan::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cMenuApplyClan::MyDTI cMenuApplyClan::DTI("cMenuApplyClan", &::cMenuBase::DTI, 192ul, 0u, 0u);
+
+inline cMenuCancelApplyClan::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cMenuCancelApplyClan::MyDTI cMenuCancelApplyClan::DTI("cMenuCancelApplyClan", &::cMenuBase::DTI, 192ul, 0u, 0u);
+
+inline cMenuClanJoinReqList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cMenuClanJoinReqList::MyDTI cMenuClanJoinReqList::DTI("cMenuClanJoinReqList", &::cMenuBase::DTI, 184ul, 0u, 0u);
+
+inline cMenuApproveClan::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cMenuApproveClan::MyDTI cMenuApproveClan::DTI("cMenuApproveClan", &::cMenuBase::DTI, 200ul, 0u, 0u);
+
+inline cMenuGetMyClan::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cMenuGetMyClan::MyDTI cMenuGetMyClan::DTI("cMenuGetMyClan", &::cMenuBase::DTI, 176ul, 0u, 0u);
+
+inline cMenuGetClanDetail::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cMenuGetClanDetail::MyDTI cMenuGetClanDetail::DTI("cMenuGetClanDetail", &::cMenuBase::DTI, 200ul, 0u, 0u);
+
+inline cMenuGetClanBaseInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cMenuGetClanBaseInfo::MyDTI cMenuGetClanBaseInfo::DTI("cMenuGetClanBaseInfo", &::cMenuBase::DTI, 176ul, 0u, 0u);
+
+inline cMenuClanMemberList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cMenuClanMemberList::MyDTI cMenuClanMemberList::DTI("cMenuClanMemberList", &::cMenuBase::DTI, 224ul, 0u, 0u);
+
+inline cMenuClanHistory::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cMenuClanHistory::MyDTI cMenuClanHistory::DTI("cMenuClanHistory", &::cMenuBase::DTI, 176ul, 0u, 0u);
+
+inline cMenuQuitClan::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cMenuQuitClan::MyDTI cMenuQuitClan::DTI("cMenuQuitClan", &::cMenuBase::DTI, 176ul, 0u, 0u);
+
+inline cMenuClanExpelMember::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cMenuClanExpelMember::MyDTI cMenuClanExpelMember::DTI("cMenuClanExpelMember", &::cMenuBase::DTI, 200ul, 0u, 0u);
+
+inline cMenuClanChangeMaster::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cMenuClanChangeMaster::MyDTI cMenuClanChangeMaster::DTI("cMenuClanChangeMaster", &::cMenuBase::DTI, 200ul, 0u, 0u);
+
+inline cMenuClanSetMemberRank::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cMenuClanSetMemberRank::MyDTI cMenuClanSetMemberRank::DTI("cMenuClanSetMemberRank", &::cMenuBase::DTI, 200ul, 0u, 0u);
+
+inline cMenuClanScoutEntry::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cMenuClanScoutEntry::MyDTI cMenuClanScoutEntry::DTI("cMenuClanScoutEntry", &::cMenuBase::DTI, 216ul, 0u, 0u);
+
+inline cMenuEditClanEntryComment::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cMenuEditClanEntryComment::MyDTI cMenuEditClanEntryComment::DTI("cMenuEditClanEntryComment", &::cMenuBase::DTI, 256ul, 0u, 0u);
+
+inline cMenuCancelClanScoutEntry::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cMenuCancelClanScoutEntry::MyDTI cMenuCancelClanScoutEntry::DTI("cMenuCancelClanScoutEntry", &::cMenuBase::DTI, 176ul, 0u, 0u);
+
+inline cMenuClanScoutEntryList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cMenuClanScoutEntryList::MyDTI cMenuClanScoutEntryList::DTI("cMenuClanScoutEntryList", &::cMenuBase::DTI, 176ul, 0u, 0u);
+
+inline cMenuGetMyScoutEntry::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cMenuGetMyScoutEntry::MyDTI cMenuGetMyScoutEntry::DTI("cMenuGetMyScoutEntry", &::cMenuBase::DTI, 176ul, 0u, 0u);
+
+inline cMenuInviteClan::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cMenuInviteClan::MyDTI cMenuInviteClan::DTI("cMenuInviteClan", &::cMenuBase::DTI, 200ul, 0u, 0u);
+
+inline cMenuCancelInviteClan::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cMenuCancelInviteClan::MyDTI cMenuCancelInviteClan::DTI("cMenuCancelInviteClan", &::cMenuBase::DTI, 184ul, 0u, 0u);
+
+inline cMenuClanInvitedList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cMenuClanInvitedList::MyDTI cMenuClanInvitedList::DTI("cMenuClanInvitedList", &::cMenuBase::DTI, 176ul, 0u, 0u);
+
+inline cMenuApproveInvitedClan::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cMenuApproveInvitedClan::MyDTI cMenuApproveInvitedClan::DTI("cMenuApproveInvitedClan", &::cMenuBase::DTI, 192ul, 0u, 0u);
+
+inline cMenuClanInviteList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cMenuClanInviteList::MyDTI cMenuClanInviteList::DTI("cMenuClanInviteList", &::cMenuBase::DTI, 176ul, 0u, 0u);
+
+inline cMenuClanDirectInvitedList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cMenuClanDirectInvitedList::MyDTI cMenuClanDirectInvitedList::DTI("cMenuClanDirectInvitedList", &::cMenuBase::DTI, 176ul, 0u, 0u);
+
+inline cMenuClanDirectInvite::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cMenuClanDirectInvite::MyDTI cMenuClanDirectInvite::DTI("cMenuClanDirectInvite", &::cMenuBase::DTI, 200ul, 0u, 0u);
+
+inline cMenuClanApproveDirectInvite::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cMenuClanApproveDirectInvite::MyDTI cMenuClanApproveDirectInvite::DTI("cMenuClanApproveDirectInvite", &::cMenuBase::DTI, 192ul, 0u, 0u);
+
+inline cMenuClanAuthority::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cMenuClanAuthority::MyDTI cMenuClanAuthority::DTI("cMenuClanAuthority", &::cMenuBase::DTI, 216ul, 0u, 0u);
 

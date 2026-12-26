@@ -26,11 +26,13 @@ class CDataMailItemInfo;
 class CDataMailLegendPawnInfo;
 class CDataMailOptionCourseInfo;
 class CDataMailTextInfo;
+class CDataServerMailTextInfo;
 
 // Type aliases from DWARF
 using CCommunityCharacterBaseInfo = CDataCommunityCharacterBaseInfo;
 using CMailAttachmentInfo = CDataMailAttachmentInfo;
 using CMailAttachmentList = CDataMailAttachmentList;
+using CMailTextInfo = CDataMailTextInfo;
 using MT_CHAR = char;
 using MT_CTSTR = const MT_CHAR*;
 using _Sizet = long unsigned int;
@@ -320,6 +322,39 @@ public:
     static MyDTI DTI;
 };
 
+class CDataServerMailTextInfo : public CPacketDataBase
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    explicit CDataServerMailTextInfo();
+    explicit CDataServerMailTextInfo(u64, const CMailTextInfo&);
+public:
+    u64 m_ullId;  // offset: 0x8
+    CMailTextInfo m_MailTextInfo;  // offset: 0x10
+    static MyDTI DTI;
+};
+
 inline void* CDataMailAttachmentInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -386,6 +421,13 @@ inline void* CDataMailTextInfo::operator new(size_t sz, void* p_addr) {
 inline CDataMailTextInfo::CDataMailTextInfo() {
 }
 
+inline void* CDataServerMailTextInfo::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline CDataServerMailTextInfo::CDataServerMailTextInfo() : m_ullId(0ul) {
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../../../MT/MtAllocator.h"
 #include "../../../../MT/MtMemoryAllocator.h"
@@ -428,6 +470,14 @@ inline MtAllocator* CDataMailTextInfo::getAllocator() {
 
 inline void* CDataMailTextInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::CDataMailTextInfo::DTI)->memAlloc(sz, align, ::CDataMailTextInfo::DTI.::MtDTI::getID());
+}
+
+inline void* CDataServerMailTextInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataServerMailTextInfo::DTI)->memAlloc(sz, align, ::CDataServerMailTextInfo::DTI.::MtDTI::getID());
+}
+
+inline void CDataServerMailTextInfo::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::CDataServerMailTextInfo::DTI)->memFree(p_addr);
 }
 
 template <>

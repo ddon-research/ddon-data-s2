@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uShlAlchemyTrap.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -11,12 +12,13 @@
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
 #include "../../MT/MtString.h"
-#include "cContextPlayerInfo.h"
 #include "cpObjCollision.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nHumanMsg.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/uCoord.h"
 #include "uDDOModel.h"
-#include "uHuman.h"
 #include "uShlAlchemyObj.h"
 #include "uShlBase.h"
 #ifndef DDON_STUB
@@ -31,7 +33,7 @@ MtDTI& cShlParamAlchemyTrap::getShlDTI() const {
     return uShlAlchemyTrap::DTI;
 }
 
-__attribute__((noinline)) cShlParamAlchemyTrap::~cShlParamAlchemyTrap() {
+cShlParamAlchemyTrap::~cShlParamAlchemyTrap() {
     for (u32 i = 0; i < mCreateShlInfoArray.mLength; i++) {
         delete mCreateShlInfoArray.mpArray[i];
     }
@@ -91,16 +93,19 @@ void cShlParamAlchemyTrap::copy(const cShlParamBase* pParamBase) {
     copyList(pParam);
 }
 
-__attribute__((weak)) void cShlParamAlchemyTrap::copyList(const cShlParamAlchemyTrap* pParam) {
-    DDON_STUB("cShlParamAlchemyTrap::copyList")
-    /* stub */
+void cShlParamAlchemyTrap::copyList(const cShlParamAlchemyTrap* pParam) {
+    mCreateShlInfoArray.deleteAll(true);
+    for (u32 i = 0; i < pParam->mCreateShlInfoArray.length(); i++) {
+        cTrapAttackShlInfo* pDest = new (16) cTrapAttackShlInfo;
+        cTrapAttackShlInfo* pBase = pParam->mCreateShlInfoArray.at(i);
+        if (pDest != nullptr && pBase != nullptr) {
+            pDest->copyData(*pBase);
+            mCreateShlInfoArray.add(pDest);
+        }
+    }
 }
 
-inline cShlParamAlchemyTrap::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cShlParamAlchemyTrap::MyDTI cShlParamAlchemyTrap::DTI("cShlParamAlchemyTrap", &::cShlParamAlchemyObj::DTI, 512ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cShlParamAlchemyTrap::MyDTI::newInstance() const {
+MtObject* cShlParamAlchemyTrap::MyDTI::newInstance() const {
     return new (MtMemoryAllocator::getAllocator(cShlParamAlchemyTrap::DTI)->memAlloc(sizeof(cShlParamAlchemyTrap), 16u, cShlParamAlchemyTrap::DTI.getID())) cShlParamAlchemyTrap;
 }
 
@@ -114,10 +119,6 @@ void cShlParamAlchemyTrap::cTrapAttackShlInfo::createProperty(MtPropertyList& s)
     s << MtProperty(static_cast<MtObject*>(this), "mCreateShlNo", &mCreateShlNo, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mUseKnockBack", &mUseKnockBack, 0u, 0u);
 }
-
-inline cShlParamAlchemyTrap::cTrapAttackShlInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cShlParamAlchemyTrap::cTrapAttackShlInfo::MyDTI cShlParamAlchemyTrap::cTrapAttackShlInfo::DTI("cShlParamAlchemyTrap::cTrapAttackShlInfo", &::MtObject::DTI, 24ul, 0u, 0u);
 
 MtObject* cShlParamAlchemyTrap::cTrapAttackShlInfo::MyDTI::newInstance() const {
     return new (16u) cShlParamAlchemyTrap::cTrapAttackShlInfo;
@@ -135,7 +136,6 @@ cShlParamAlchemyTrapAttack::cShlParamAlchemyTrapAttack() {
 }
 
 cShlParamAlchemyTrapAttack::~cShlParamAlchemyTrapAttack() {
-    // Approximate from the ELF
 }
 
 void cShlParamAlchemyTrapAttack::createProperty(MtPropertyList& s) {
@@ -145,10 +145,6 @@ void cShlParamAlchemyTrapAttack::createProperty(MtPropertyList& s) {
 void cShlParamAlchemyTrapAttack::copy(const cShlParamBase* pParamBase) {
     this->cShlParamBase::copy(pParamBase);
 }
-
-inline cShlParamAlchemyTrapAttack::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cShlParamAlchemyTrapAttack::MyDTI cShlParamAlchemyTrapAttack::DTI("cShlParamAlchemyTrapAttack", &::cShlParamBase::DTI, 352ul, 0u, 0u);
 
 MtObject* cShlParamAlchemyTrapAttack::MyDTI::newInstance() const {
     return new (16u) cShlParamAlchemyTrapAttack;
@@ -161,9 +157,36 @@ const MtDTI& uShlAlchemyTrap::getDTI() const {
 uShlAlchemyTrap::~uShlAlchemyTrap() {
 }
 
-__attribute__((weak)) void uShlAlchemyTrap::setup() {
-    DDON_STUB("uShlAlchemyTrap::setup")
-    /* stub */
+void uShlAlchemyTrap::setup() {
+    // Approximate from the ELF
+    this->uShlAlchemyObj::setup();
+    const cShlParamAlchemyTrap* t0 = static_cast<const cShlParamAlchemyTrap*>(mpShlParam2);
+    if (t0 == nullptr) {
+        return;
+    }
+    s32 t1 = t0->getCustomSkillId();
+    if (static_cast<unsigned int>(t1) <= 20) {
+        if (mpOwner->mIsHuman) {
+            if (mpOwner != nullptr) {
+                unsigned long t2 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpOwner) + 13376);
+                if (t2 != 0) {
+                    if (static_cast<unsigned char>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t2) + 40)) + 255) <= 9) {
+                        u32 t3 = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t2) + 40)));
+                        u32 t4 = nHuman::getCustomSkillIdArrayIndex(static_cast<nHuman::CUSTOM_SKILL_ENUM>(t1));
+                        if (((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>((t2 + (static_cast<unsigned long>(t3) * 80)) + (static_cast<unsigned long>(t4) * 4)) + 2376)) - 1u) <= 9u) {
+                            mMaxCount = t0->mCheckCount[(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>((t2 + (static_cast<unsigned long>(t3) * 80)) + (static_cast<unsigned long>(t4) * 4)) + 2376)) - 1u];
+                        } else {
+                            mMaxCount = 0;
+                        }
+                    } else {
+                        mMaxCount = 0;
+                    }
+                } else {
+                    mMaxCount = 0;
+                }
+            }
+        }
+    }
 }
 
 void uShlAlchemyTrap::updateSub() {
@@ -190,10 +213,6 @@ __attribute__((weak)) void uShlAlchemyTrap::createAttackShl(cHitInfo* pHitInfo) 
     /* stub */
 }
 
-inline uShlAlchemyTrap::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uShlAlchemyTrap::MyDTI uShlAlchemyTrap::DTI("uShlAlchemyTrap", &::uShlAlchemyObj::DTI, 11136ul, 0u, 0u);
-
 MtObject* uShlAlchemyTrap::MyDTI::newInstance() const {
     return new (16u) uShlAlchemyTrap;
 }
@@ -203,7 +222,6 @@ const MtDTI& uShlAlchemyTrapAttack::getDTI() const {
 }
 
 uShlAlchemyTrapAttack::uShlAlchemyTrapAttack() {
-    // Approximate from the ELF
     mKnockBackPos = MtVector3::Zero;
     mFlgNextTrap = false;
 }
@@ -211,9 +229,35 @@ uShlAlchemyTrapAttack::uShlAlchemyTrapAttack() {
 uShlAlchemyTrapAttack::~uShlAlchemyTrapAttack() {
 }
 
-__attribute__((weak)) void uShlAlchemyTrapAttack::callbackReplaceHitInfo_Atk(cHitInfo* pHitInfo) {
-    DDON_STUB("uShlAlchemyTrapAttack::callbackReplaceHitInfo_Atk")
-    /* stub */
+void uShlAlchemyTrapAttack::callbackReplaceHitInfo_Atk(cHitInfo* pHitInfo) {
+    if (pHitInfo->mpAtkModel == nullptr) {
+        return;
+    }
+    if (pHitInfo->mpDfdModel == nullptr) {
+        return;
+    }
+    if (pHitInfo->mpAtkModel->getObjCollisionPtr() == nullptr) {
+        return;
+    }
+    if (pHitInfo->mpDfdModel->getObjCollisionPtr() == nullptr) {
+        return;
+    }
+    if (cpObjCollisionBase::isFriendHitAttr(pHitInfo->mpAtkModel->getObjCollisionPtr()->getHitGroup(), pHitInfo->mpDfdModel->getObjCollisionPtr()->getHitGroup())) {
+        return;
+    }
+    if (!mFlgNextTrap) {
+        return;
+    }
+    f32 t0 = pHitInfo->mpDfdModel->mPos.x;
+    f32 t1 = pHitInfo->mpDfdModel->mPos.z;
+    f32 t2 = mKnockBackPos.x;
+    f32 t3 = mKnockBackPos.z;
+    if (__builtin_sqrtf((0.0f + ((t0 - t2) * (t0 - t2))) + ((t1 - t3) * (t1 - t3))) > 0.001f) {
+        pHitInfo->mHitNormal.x = (t0 - t2) * (1.0f / __builtin_sqrtf((0.0f + ((t0 - t2) * (t0 - t2))) + ((t1 - t3) * (t1 - t3))));
+        pHitInfo->mHitNormal.y = 0.0f * (1.0f / __builtin_sqrtf((0.0f + ((t0 - t2) * (t0 - t2))) + ((t1 - t3) * (t1 - t3))));
+        pHitInfo->mHitNormal.z = (t1 - t3) * (1.0f / __builtin_sqrtf((0.0f + ((t0 - t2) * (t0 - t2))) + ((t1 - t3) * (t1 - t3))));
+        pHitInfo->mHitNormal.pad_ = 0.0f;
+    }
 }
 
 void uShlAlchemyTrapAttack::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
@@ -223,14 +267,29 @@ void uShlAlchemyTrapAttack::applyWorldOffset(const MtVector3& offset, const MtVe
     mKnockBackPos.z = offset.z + mKnockBackPos.z;
 }
 
+MtObject* uShlAlchemyTrapAttack::MyDTI::newInstance() const {
+    return new (16u) uShlAlchemyTrapAttack;
+}
+
+inline uShlAlchemyTrap::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uShlAlchemyTrap::MyDTI uShlAlchemyTrap::DTI("uShlAlchemyTrap", &::uShlAlchemyObj::DTI, 11136ul, 0u, 0u);
+
+inline cShlParamAlchemyTrap::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cShlParamAlchemyTrap::MyDTI cShlParamAlchemyTrap::DTI("cShlParamAlchemyTrap", &::cShlParamAlchemyObj::DTI, 512ul, 0u, 0u);
+
+inline cShlParamAlchemyTrap::cTrapAttackShlInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cShlParamAlchemyTrap::cTrapAttackShlInfo::MyDTI cShlParamAlchemyTrap::cTrapAttackShlInfo::DTI("cShlParamAlchemyTrap::cTrapAttackShlInfo", &::MtObject::DTI, 24ul, 0u, 0u);
+
 inline uShlAlchemyTrapAttack::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uShlAlchemyTrapAttack::MyDTI uShlAlchemyTrapAttack::DTI("uShlAlchemyTrapAttack", &::uShlBase::DTI, 10960ul, 0u, 0u);
 
-MtObject* uShlAlchemyTrapAttack::MyDTI::newInstance() const {
-    // Approximate from the ELF
-    return new (16u) uShlAlchemyTrapAttack;
-}
+inline cShlParamAlchemyTrapAttack::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cShlParamAlchemyTrapAttack::MyDTI cShlParamAlchemyTrapAttack::DTI("cShlParamAlchemyTrapAttack", &::cShlParamBase::DTI, 352ul, 0u, 0u);
 
 template MtTypedArray<cShlParamAlchemyTrap::cTrapAttackShlInfo>::~MtTypedArray();
 

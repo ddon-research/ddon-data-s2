@@ -33,3 +33,34 @@ private:
     u32 mRandomZ;  // offset: 0x8
     u32 mRandomW;  // offset: 0xc
 };
+
+inline void cEmRandomCtrl::init(u32 seed) {
+    mRandomX = 123456789;
+    mRandomY = 362436069;
+    mRandomZ = 521288629;
+    mRandomW = 88675123;
+    u32 tmp = seed ^ 0xac9365;
+    for (int i = 0; i < 100; i++) {
+        tmp ^= 0x65ac9365 >> (tmp & 3);
+        tmp ^= (tmp >> 4) ^ (tmp >> 3) ^ (tmp << 3) ^ (tmp << 4);
+        mRandomX = tmp;
+        nrand();
+    }
+}
+
+inline u32 cEmRandomCtrl::nrand() {
+    u32 t = mRandomX ^ (mRandomX << 15);
+    mRandomX = mRandomY;
+    mRandomY = mRandomZ;
+    mRandomZ = mRandomW;
+    mRandomW = (mRandomW ^ (mRandomW >> 21)) ^ (t ^ (t >> 4));
+    return mRandomW;
+}
+
+inline f32 cEmRandomCtrl::randomF32() {
+    return static_cast<f32>(randomU32()) * 2.3283064e-10f;
+}
+
+inline u32 cEmRandomCtrl::randomU32() {
+    return nrand();
+}

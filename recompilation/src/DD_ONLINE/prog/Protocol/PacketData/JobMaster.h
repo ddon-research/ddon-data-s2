@@ -234,11 +234,6 @@ inline void* CDataPawnJobChangeInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataPawnJobChangeInfo::CDataPawnJobChangeInfo() {
-    this->m_ucSlotNo = 0;
-    this->m_unPawnId = 0;
-}
-
 inline void* CDataReleaseElement::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -251,6 +246,9 @@ inline CDataReleaseElement::CDataReleaseElement() {
 
 // Included after the classes: the generic bodies below need these complete.
 #include "../../../../MT/MtMemoryAllocator.h"
+
+inline CDataPawnJobChangeInfo::CDataPawnJobChangeInfo() : m_ucSlotNo(0), m_unPawnId(0) {
+}
 
 inline MtAllocator* CDataActiveJobOrder::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataActiveJobOrder::DTI);
@@ -310,4 +308,20 @@ template <> inline int nPacket::Read<CDataJobChangeInfo>(CPacket& packet, CDataJ
         return ::nPacket::Read(packet, d.m_EquipItemList) != 0;
     }
     return 0;
+}
+
+template <> inline int nPacket::Read<CDataPawnJobChangeInfo>(CPacket& packet, CDataPawnJobChangeInfo& d) {
+    if (::nPacket::Read(packet, d.m_ucSlotNo) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unPawnId) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_JobChangeInfoList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_JobReleaseInfoList) == 0) {
+        return 0;
+    }
+    return 1;
 }

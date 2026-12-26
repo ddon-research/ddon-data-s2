@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIGiveAndTake.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -18,6 +19,9 @@
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
 #include "nCharacterData.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -43,9 +47,42 @@ void* uGUIGiveAndTake::operator new(size_t sz, u32 align) {
     return uGUIGiveAndTake::getAllocator()->memAlloc(sz, align, uGUIGiveAndTake::DTI.getID());
 }
 
-__attribute__((noinline)) uGUIGiveAndTake::~uGUIGiveAndTake() {
-    DDON_STUB("uGUIGiveAndTake::~uGUIGiveAndTake")
-    /* stub */
+uGUIGiveAndTake::uGUIGiveAndTake() : uGUIBase(5u, false), mpGUIRes(nullptr), mpGUIMsg(nullptr), mFlowId(FLOW_NONE), mMode(MODE_GIVE), mType(TYPE_TAKE), mBagF(BAGF_PLAYER | BAGF_WAREHOUSE), mBagRefF(BAGF_PLAYER), mCtrlFocus(CF_SELITEM), mRnoPopNumber(RNO_POPNUM_INIT), mEndParam(ENDPARAM_NONE), mPopNumberMax(0u), mSelectNum(0u), mpCtrl(nullptr), mpCtrlFoC(nullptr), mpCtrlItemList(nullptr), mpGUISystemMsg(nullptr), mpGUIPopNumber(nullptr), mpGUIPopDetail(nullptr), mSizeItemIcon(0.0f), mpInstNullSystemMsg(nullptr), mpInstNullPopNumber(nullptr), mpInstNullItemDetail(nullptr), mpInstNullBagPlayer(nullptr), mpInstNullBagWarehouse(nullptr), mpInstNullGiveWindowR(nullptr), mSleep(false) {
+    mIsVisibleDetail = static_cast<sGUIExt*>(sGUI::getInstance())->isItemDetailVisibleDetail();
+    mIsFirst = true;
+    mItemInfoList.deleteAll(true);
+    mItemInfoList.reserve(20u);
+    mItemGiveList.deleteAll(true);
+    orBaseF(BASEF_AAM | BASEF_WINDOW | BASEF_USE_ITEM_INFO);
+    setEndType(ENDTYPE_EXIT);
+    setArcTag(rArchiveListArray::convTagId("uGUIGiveAndTake"), 0u, false);
+    setArcTag(rArchiveListArray::convTagId("uGUIPopNumber01"), 1u, true);
+    setArcTag(rArchiveListArray::convTagId("uGUIPopDetail01"), 2u, true);
+}
+
+uGUIGiveAndTake::~uGUIGiveAndTake() {
+    mItemInfoList.deleteAll(true);
+    mItemGiveList.deleteAll(true);
+    if (mpGUISystemMsg != nullptr) {
+        mpGUISystemMsg->kill();
+        mpGUISystemMsg = nullptr;
+    }
+    if (mpGUIPopNumber != nullptr) {
+        mpGUIPopNumber->kill();
+        mpGUIPopNumber = nullptr;
+    }
+    if (mpGUIPopDetail != nullptr) {
+        mpGUIPopDetail->kill();
+        mpGUIPopDetail = nullptr;
+    }
+    if (mpGUIMsg != nullptr) {
+        mpGUIMsg->release();
+        mpGUIMsg = nullptr;
+    }
+    if (mpGUIRes != nullptr) {
+        mpGUIRes->release();
+        mpGUIRes = nullptr;
+    }
 }
 
 void uGUIGiveAndTake::createProperty(MtPropertyList& s) {
@@ -115,10 +152,9 @@ void uGUIGiveAndTake::updatePtr() {
 }
 
 void uGUIGiveAndTake::move() {
-    // Approximate from the ELF
     this->uGUIBase::move();
     if (mFlowId <= 6u) {
-        if (((122ul >> static_cast<unsigned long>(mFlowId & 31u)) & 1ul) != 0) {
+        if (((122u >> (mFlowId & 31u)) & 1u) != 0) {
             (&mBtnFinish)->update();
             (&mBtnCancel)->update();
             mCloseBtn.uGUIBase::cReferenceUICloseBtn::update();
@@ -266,7 +302,7 @@ void uGUIGiveAndTake::moveEvent() {
     }
 }
 
-__attribute__((weak)) void uGUIGiveAndTake::addItemInfo(u32 uItemNo, u32 uItemNum) {
+void uGUIGiveAndTake::addItemInfo(u32 uItemNo, u32 uItemNum) {
     if (mItemInfoList.size() >= ITEMLIST_NUM) {
         return;
     }
@@ -279,9 +315,14 @@ __attribute__((weak)) void uGUIGiveAndTake::addItemInfo(u32 uItemNo, u32 uItemNu
     }
 }
 
-__attribute__((weak)) void uGUIGiveAndTake::resetItemInfo() {
-    DDON_STUB("uGUIGiveAndTake::resetItemInfo")
-    /* stub */
+void uGUIGiveAndTake::resetItemInfo() {
+    mItemGiveList.deleteAll(true);
+    mItemInfoList.deleteAll(true);
+    for (u32 i = 0; i < 20; i++) {
+        cItemList& item = mItemList[i];
+        item.mParam.init(0);
+        item.mIcon.setEmpty();
+    }
 }
 
 __attribute__((weak)) void uGUIGiveAndTake::adjustScale() {
@@ -289,9 +330,61 @@ __attribute__((weak)) void uGUIGiveAndTake::adjustScale() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIGiveAndTake::setFlowId(u32 uFlowId) {
-    DDON_STUB("uGUIGiveAndTake::setFlowId")
-    /* stub */
+void uGUIGiveAndTake::setFlowId(u32 uFlowId) {
+    mFlowId = uFlowId;
+    if (mpCtrl != nullptr) {
+        mpCtrl->orCtrlF(cControl::CTRLF_DISABLEKEY);
+    }
+    if (mpCtrlFoC != nullptr) {
+        mpCtrlFoC->orCtrlF(cControl::CTRLF_DISABLEKEY);
+    }
+    if (mpCtrlItemList != nullptr) {
+        mpCtrlItemList->orCtrlF(cControl::CTRLF_DISABLEKEY);
+    }
+    mGuide.clearGuide();
+    static_cast<sGUIExt*>(sGUI::getInstance())->clearPointerGuideMsg();
+    switch (mFlowId) {
+    case FLOW_INIT:
+        setNextFunc(&uGUIGiveAndTake::updateInit);
+        break;
+    case FLOW_SLEEP:
+        setDraw(false);
+        hideDetail();
+        mGuide.setVisible(false);
+        mToggleBtnBagRef.setFocus(false);
+        mBtnFinish.setFocus(false);
+        mBtnCancel.setFocus(false);
+        for (u32 i = 0; i < 20; i++) {
+            mItemList[i].mIcon.setFocus(false);
+        }
+        mCtrlFocus = CF_SELITEM;
+        if (mpCtrlFoC != nullptr) {
+            mpCtrlFoC->setCurrentPos(0, false);
+        }
+        if (mpCtrlItemList != nullptr) {
+            mpCtrlItemList->setCurrentPos(0, false);
+        }
+        setNextFunc(&uGUIGiveAndTake::updateSleep);
+        break;
+    case FLOW_WAIT:
+        checkAllDelivery();
+        setupCtrl();
+        updateDisp();
+        setNextFunc(&uGUIGiveAndTake::updateWait);
+        break;
+    case FLOW_CANCEL_DIALOG:
+        setNextFunc(&uGUIGiveAndTake::updateWaitCancelDialog);
+        break;
+    case FLOW_FINISH_DIALOG:
+        setNextFunc(&uGUIGiveAndTake::updateWaitFinishDialog);
+        break;
+    case FLOW_POP_NUM:
+        setNextFunc(&uGUIGiveAndTake::updateWaitPopNumber);
+        break;
+    case FLOW_END:
+        setNextFunc(&uGUIGiveAndTake::updateExit);
+        break;
+    }
 }
 
 void uGUIGiveAndTake::updateSleep() {
@@ -318,19 +411,158 @@ void uGUIGiveAndTake::updateWait() {
     updateDetail();
 }
 
-__attribute__((weak)) void uGUIGiveAndTake::updateWaitCancelDialog() {
-    DDON_STUB("uGUIGiveAndTake::updateWaitCancelDialog")
-    /* stub */
+void uGUIGiveAndTake::updateWaitCancelDialog() {
+    if (mpGUISystemMsg == nullptr) {
+        mItemGiveList.deleteAll(true);
+        mEndParam = mMode == 0 ? 2 : 4;
+        setFlowId(7);
+        return;
+    }
+    if (mpGUISystemMsg->mResult != RESULT_EXIT) {
+        return;
+    }
+    switch (mpGUISystemMsg->getChoicePos(-1)) {
+    case 0:
+        mItemGiveList.deleteAll(true);
+        mEndParam = mMode == 0 ? 2 : 4;
+        setFlowId(7);
+        break;
+    case 1:
+        setFlowId(3);
+        break;
+    }
+    if (mpGUISystemMsg != nullptr) {
+        mpGUISystemMsg->exitGUI();
+    }
+    mpGUISystemMsg = nullptr;
+    static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(this);
 }
 
-__attribute__((weak)) void uGUIGiveAndTake::updateWaitFinishDialog() {
-    DDON_STUB("uGUIGiveAndTake::updateWaitFinishDialog")
-    /* stub */
+void uGUIGiveAndTake::updateWaitFinishDialog() {
+    if (mpGUISystemMsg == nullptr) {
+        mEndParam = mMode != MODE_TAKE ? 4 : 2;
+        setFlowId(FLOW_END);
+        return;
+    }
+    if (mpGUISystemMsg->getResult() != RESULT_EXIT) {
+        return;
+    }
+    switch (mpGUISystemMsg->getChoicePos(-1)) {
+    case 0:
+        if (mMode == MODE_TAKE) {
+            mItemInfoList.deleteAll(true);
+            mEndParam = 1;
+            setFlowId(FLOW_END);
+        } else if (mItemGiveList.length() == 0) {
+            mItemGiveList.deleteAll(true);
+            mEndParam = 4;
+            setFlowId(FLOW_END);
+        } else {
+            mEndParam = 3;
+            setFlowId(FLOW_END);
+        }
+        break;
+    case 1:
+        setFlowId(FLOW_WAIT);
+        break;
+    default:
+        break;
+    }
+    if (mpGUISystemMsg != nullptr) {
+        mpGUISystemMsg->exitGUI();
+    }
+    mpGUISystemMsg = nullptr;
+    static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(this);
 }
 
-__attribute__((weak)) void uGUIGiveAndTake::updateWaitPopNumber() {
-    DDON_STUB("uGUIGiveAndTake::updateWaitPopNumber")
-    /* stub */
+void uGUIGiveAndTake::updateWaitPopNumber() {
+    switch (mRnoPopNumber) {
+        case RNO_POPNUM_INIT:
+            static_cast<sGUIExt*>(sGUI::getInstance())->clearPointerGuideMsg();
+            for (u32 i = 0; i < 20; i++) {
+                mItemList[i].mIcon.setFocus(false);
+            }
+            mSelectNum = 0;
+            if (mpGUIPopNumber != nullptr) {
+                mpGUIPopNumber->exitGUI();
+            }
+            mpGUIPopNumber = nullptr;
+            static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(this);
+            mpGUIPopNumber = new (16u) uGUIPopNumber01();
+            if (mpGUIPopNumber != nullptr) {
+                mpGUIPopNumber->setBasePointerPriority(getNextBasePointerPriority(), 1);
+                mpGUIPopNumber->setMaxNum(mPopNumberMax);
+                mpGUIPopNumber->setNum(mPopNumberMax);
+                mpGUIPopNumber->setDefaultDecide(true);
+                sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnit::getInstance()->getNextMoveLineId(getMoveLine())), mpGUIPopNumber, getUnitGroup());
+                mpGUIPopNumber->setBasePointerPriority(getNextBasePointerPriority(), 0);
+            }
+            mRnoPopNumber = RNO_POPNUM_WAIT;
+            break;
+        case RNO_POPNUM_WAIT:
+            if (mpGUIPopNumber == nullptr) {
+                mRnoPopNumber = RNO_POPNUM_END;
+                break;
+            }
+            if (mpGUIPopNumber->mResult == RESULT_EXIT) {
+                mRnoPopNumber = RNO_POPNUM_END;
+                mSelectNum = mpGUIPopNumber->getNum();
+                if (mpGUIPopNumber->isDecideEnd() && mSelectNum != 0) {
+                    const u32 index = mpCtrlItemList != nullptr ? mpCtrlItemList->getCurrentPos() : 0;
+                    if (index < 20) {
+                        cItemList& item = mItemList[index];
+                        const u32 now_num = item.mParam.getItemNum();
+                        if (now_num >= mSelectNum) {
+                            item.mParam.setItemNum(now_num - mSelectNum);
+                            mRnoPopNumber = RNO_POPNUM_CHKNUM;
+                        }
+                    }
+                }
+                if (mpGUIPopNumber != nullptr) {
+                    mpGUIPopNumber->exitGUI();
+                }
+                mpGUIPopNumber = nullptr;
+                static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(this);
+            }
+            break;
+        case RNO_POPNUM_CHKNUM: {
+            const u32 index = mpCtrlItemList != nullptr ? mpCtrlItemList->getCurrentPos() : 0;
+            if (index < 20) {
+                cItemList& item = mItemList[index];
+                if (mMode == MODE_TAKE) {
+                    const nCharacterData::ITEM_BAG_TYPE bag_type = static_cast<nCharacterData::ITEM_BAG_TYPE>(mBagRefF & 1);
+                    sItemManager::cItemBag* pBag = sItemManager::getInstance()->setLinkItem(bag_type);
+                    if (pBag != nullptr) {
+                        if (pBag->getItemAddMaxNum(item.mParam.getItemNo()) < mSelectNum) {
+                            static_cast<sGUIExt*>(sGUI::getInstance())->requestAnnounce(getMsg(17), 1, nullptr, nullptr, 0, 0, true);
+                        }
+                    }
+                } else {
+                    cItemGiveList* pGive = getGiveItemFromUIDPtr(item.mParam.getUID());
+                    if (pGive != nullptr) {
+                        pGive->mItemNum += mSelectNum;
+                    } else {
+                        pGive = new (16u) cItemGiveList;
+                        if (pGive != nullptr) {
+                            pGive->mItemUID = item.mParam.getUID();
+                            pGive->mItemNum = mSelectNum;
+                            mItemGiveList.add(pGive);
+                        }
+                    }
+                    cItemInfoList* pInfo = getItemInfoFromItemId(item.mParam.getItemNo());
+                    if (pInfo != nullptr) {
+                        pInfo->mItemNum -= mSelectNum;
+                    }
+                }
+            }
+            mRnoPopNumber = RNO_POPNUM_END;
+            break;
+        }
+        case RNO_POPNUM_END:
+            mRnoPopNumber = RNO_POPNUM_INIT;
+            setFlowId(FLOW_WAIT);
+            break;
+    }
 }
 
 void uGUIGiveAndTake::updateExit() {
@@ -345,9 +577,44 @@ u32 uGUIGiveAndTake::evCtrlCancel(cControl::Message* msg) {
     return 1;
 }
 
-__attribute__((weak)) u32 uGUIGiveAndTake::evCtrlMove(cControl::Message* msg) {
-    DDON_STUB("uGUIGiveAndTake::evCtrlMove")
-    return {};
+u32 uGUIGiveAndTake::evCtrlMove(cControl::Message* msg) {
+    if (msg != nullptr) {
+        u32 uCtrlFocusOld = mCtrlFocus;
+        switch (mCtrlFocus) {
+        case 0:
+            if (msg->reason == 0) {
+                mCtrlFocus = 2;
+            } else if (msg->reason == 1) {
+                mCtrlFocus = 1;
+            }
+            break;
+        case 1:
+            if (msg->reason == 0) {
+                if (mpCtrlItemList != nullptr && mpCtrlItemList->mCurrentRow <= 0) {
+                    mCtrlFocus = 0;
+                }
+            } else if (msg->reason == 1) {
+                if (mpCtrlItemList != nullptr && static_cast<u32>(mpCtrlItemList->mCurrentRow) >= 3) {
+                    mCtrlFocus = 2;
+                }
+            }
+            break;
+        case 2:
+            if (msg->reason == 0) {
+                mCtrlFocus = 1;
+            } else if (msg->reason == 1) {
+                mCtrlFocus = 0;
+            }
+            break;
+        default:
+            break;
+        }
+        if (mCtrlFocus != uCtrlFocusOld) {
+            msg->changeSE = 2;
+            setInputEvent(INPUTEVENT_MOVE);
+        }
+    }
+    return 0;
 }
 
 u32 uGUIGiveAndTake::evCtrlFoCDecide(cControl::Message* msg) {
@@ -386,9 +653,32 @@ u32 uGUIGiveAndTake::evCtrlItemListMove(cControl::Message* msg) {
     return 0;
 }
 
-__attribute__((weak)) u32 uGUIGiveAndTake::evCtrlItemListDecide(cControl::Message* msg) {
-    DDON_STUB("uGUIGiveAndTake::evCtrlItemListDecide")
-    return {};
+u32 uGUIGiveAndTake::evCtrlItemListDecide(cControl::Message* msg) {
+    if (mMode == 0 || msg == nullptr) {
+        return 0;
+    }
+    if (msg->current >= 20) {
+        return 0;
+    }
+    cItemList& item = mItemList[msg->current];
+    const u32 id = item.mParam.getItemNo();
+    const u32 num = item.mParam.getItemNum();
+    if (id == 0 || num == 0) {
+        return 0;
+    }
+    mPopNumberMax = num;
+    if (mType == 1) {
+        cItemInfoList* pInfo = getItemInfoFromItemId(id);
+        if (pInfo != nullptr) {
+            mPopNumberMax = mPopNumberMax > pInfo->mItemNum ? pInfo->mItemNum : mPopNumberMax;
+        }
+    }
+    if (mPopNumberMax == 0) {
+        return 0;
+    }
+    msg->changeSE = 4;
+    setInputEvent(0x47);
+    return 1;
 }
 
 __attribute__((weak)) u32 uGUIGiveAndTake::evCtrlItemTakeAllDecide(cControl::Message* msg) {
@@ -415,7 +705,7 @@ u32 uGUIGiveAndTake::evCtrlToggle(cControl::Message* msg) {
     return evCtrlcReferenceUIToggleBtnSwitch(msg);
 }
 
-__attribute__((weak)) void uGUIGiveAndTake::setupCtrl() {
+void uGUIGiveAndTake::setupCtrl() {
     if (mpCtrl != nullptr) {
         mpCtrl->mCtrlF = mpCtrl->mCtrlF & 0xFFFFFFF7u;
     }
@@ -459,9 +749,29 @@ __attribute__((weak)) void uGUIGiveAndTake::setupCtrl() {
     }
 }
 
-__attribute__((weak)) void uGUIGiveAndTake::setDrawDetail(const cItemParam& param) {
-    DDON_STUB("uGUIGiveAndTake::setDrawDetail")
-    /* stub */
+void uGUIGiveAndTake::setDrawDetail(const cItemParam& param) {
+    if (!mIsVisibleDetail) {
+        return;
+    }
+    if (mpGUIPopDetail == nullptr) {
+        if ((mpGUIPopDetail = new (16u) uGUIPopDetail01(static_cast<uGUIBase*>(this), false)) != nullptr) {
+            sUnit* t1 = sUnit::getInstance();
+            t1->addBottom(static_cast<MOVE_LINE>(t1->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUIPopDetail), getUnitGroup());
+            mpGUIPopDetail->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+            mpGUIPopDetail->mIsDraw = false;
+            if (mpGUIPopDetail != nullptr) {
+                mDrawItem.init(0u);
+                mDrawItem.copyParam(&param);
+                uGUIPopDetail01* t2 = mpGUIPopDetail;
+                t2->setItemParam(&mDrawItem, sItemManager::getInstance()->getItemParam(mDrawItem.getItemNo()), nCharacterData::EQUIP_SLOT_TYPE_START);
+            }
+        }
+    } else {
+        mDrawItem.init(0u);
+        mDrawItem.copyParam(&param);
+        uGUIPopDetail01* t2 = mpGUIPopDetail;
+        t2->setItemParam(&mDrawItem, sItemManager::getInstance()->getItemParam(mDrawItem.getItemNo()), nCharacterData::EQUIP_SLOT_TYPE_START);
+    }
 }
 
 __attribute__((weak)) void uGUIGiveAndTake::updateDetail() {

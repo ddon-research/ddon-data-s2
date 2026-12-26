@@ -3,6 +3,7 @@
 #include <_pthread.h>
 #include <stdlib.h>
 #include <string.h>
+#include <system_error>
 #include "uGUIGameMenu.h"
 #include "Protocol/PacketData/Clan.h"
 #include "../../MT/MtAllocator.h"
@@ -33,6 +34,9 @@
 #include "../../XFramework/cSystem.h"
 #include "../../XFramework/cUnit.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -82,6 +86,8 @@
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
+
+extern "C" int snj_browser_system_is_load_finish();
 
 static const u32 CONTENTS_NUM[7] = {
     8,
@@ -155,13 +161,60 @@ const MtDTI& uGUIGameMenu::getDTI() const {
     return uGUIGameMenu::DTI;
 }
 
+uGUIGameMenu::uGUIGameMenu() : uGUIBase(0u, false) {
+    mpGUIRes = nullptr;
+    mSubMenuRno = 0u;
+    memset(mCategoryItem, 0, sizeof(mCategoryItem));
+    mpInstNullAll = nullptr;
+    mpObjPolyBannerMouseCollision = nullptr;
+    mpInstAnimCursorBack = nullptr;
+    mIsEntryBoard = false;
+    mIsClanManager = false;
+    mIsCaplink = false;
+    mIsServerUI = false;
+    mForceEnd = false;
+    mIsMouseMode = false;
+    mIsEnableExtraMenu = false;
+    mIsRimWarp = false;
+    mIsMenuSystem = false;
+    mIsBrowser = false;
+    mIsInitBrowser = false;
+    mIsGacha = false;
+    mCategoryPos = 0.0f;
+    mContentsPos = 0.0f;
+    mpBannerCloseCtrl = nullptr;
+    mpBannerOpenCtrl = nullptr;
+    mpLRCtrl = nullptr;
+    mpHorizonCtrl = nullptr;
+    for (u32 i = 0; i < CATEGORY_NUM; i++) {
+        mpVerticalCtrl[i] = nullptr;
+    }
+    mReqMenuIdSCM = 0xffffffffu;
+    mReqMenuInfoFlag = -1;
+    mReqMenuInfoId = 0u;
+    mIsGachaInit = false;
+    mSubMode = SUBMODE_NONE;
+    mFlowNo = 0;
+    mpGUICaplinkMenu = nullptr;
+    mpGUISystemMsg = nullptr;
+    mEndSelect = SELECT_NONE;
+    mEndSelectReq = SELECT_NONE;
+    mpMoveSMenu = nullptr;
+    mpGUIClanExecutor = nullptr;
+    mBrowserSize = MtSize::Zero;
+    mIsEnableBanner = false;
+    mIsDispBanner = false;
+    orBaseF(BASEF_AAM);
+    setEndType(ENDTYPE_KILL);
+    setArcTag(rArchiveListArray::convTagId("uGUIGameMenu"), 0u, false);
+}
+
 __attribute__((noinline)) uGUIGameMenu::~uGUIGameMenu() {
     DDON_STUB("uGUIGameMenu::~uGUIGameMenu")
     /* stub */
 }
 
 f32 uGUIGameMenu::getMenuIconFixFrameFromMsgIdx(u32 uMsgIdx) {
-    // Approximate from the ELF
     float v0_4 = -1.0f;
     u32 i = 0;
     unsigned int i1_0;
@@ -201,7 +254,6 @@ s32 uGUIGameMenu::getMsgIdxFromSCMMenuId(u32 uSCMMenuId) {
 }
 
 u32 uGUIGameMenu::getSCMMenuIdFromMsgIdx(u32 uMsgIdx) {
-    // Approximate from the ELF
     u32 i = 0;
     const int* p2 = tblMsgIdxGameMenu;
     do {
@@ -225,7 +277,6 @@ void uGUIGameMenu::evSelectPawnOrder() {
 }
 
 void uGUIGameMenu::evSelectOptionSys() {
-    // Approximate from the ELF
     mUnitWatcher.addUnit(static_cast<uGUIBase*>(new (16u) uGUIOption), 18u, sUnitExt::GPT_UI_SUB);
     if (mUnitWatcher.getUnit() == nullptr) {
         return;
@@ -234,7 +285,6 @@ void uGUIGameMenu::evSelectOptionSys() {
 }
 
 void uGUIGameMenu::evSelectOptionChr() {
-    // Approximate from the ELF
     mUnitWatcher.addUnit(static_cast<uGUIBase*>(new (16u) uGUIOption), 18u, sUnitExt::GPT_UI_SUB);
     if (mUnitWatcher.getUnit() == nullptr) {
         return;
@@ -243,18 +293,13 @@ void uGUIGameMenu::evSelectOptionChr() {
 }
 
 void uGUIGameMenu::evSelectMap() {
-    // Approximate from the ELF
     mUnitWatcher.addUnit(static_cast<uGUIBase*>(new (16u) uGUIMap), 18u, sUnitExt::GPT_UI_SUB);
     uGUIMap* pMap = static_cast<uGUIMap*>(mUnitWatcher.getUnit());
     if (pMap == nullptr) {
         return;
     }
-    sGUI* t6 = sGUI::getInstance();
-    static_cast<sGUIExt*>(t6)->setFocusMap(pMap);
-    sGame* t8 = sGame::getInstance();
-    s32 t9 = t8->getStageNo();
-    u32 t10 = t8->getLandIdFromStage(t9);
-    pMap->mLandType = static_cast<s32>(t10);
+    static_cast<sGUIExt*>(sGUI::getInstance())->setFocusMap(pMap);
+    pMap->mLandType = static_cast<s32>(sGame::getInstance()->getLandIdFromStage(sGame::getInstance()->getStageNo()));
 }
 
 void uGUIGameMenu::evSelectAreaInfo() {
@@ -269,7 +314,7 @@ void uGUIGameMenu::evSelectQuest() {
     mUnitWatcher.addUnit(static_cast<uGUIBase*>(new (16u) uGUIQuestList), 18u, sUnitExt::GPT_UI_SUB);
 }
 
-__attribute__((weak)) void uGUIGameMenu::evSelectRimWarp() {
+void uGUIGameMenu::evSelectRimWarp() {
     uGUIRimWarp* pRimWarp = new (16) uGUIRimWarp();
     // workaround
     constexpr size_t t1 = 0x8f0;
@@ -280,13 +325,34 @@ __attribute__((weak)) void uGUIGameMenu::evSelectRimWarp() {
     mIsRimWarp = true;
 }
 
-__attribute__((weak)) void uGUIGameMenu::evSelectReturnExitGame() {
-    DDON_STUB("uGUIGameMenu::evSelectReturnExitGame")
-    /* stub */
+void uGUIGameMenu::evSelectReturnExitGame() {
+    if (static_cast<sGUIExt*>(sGUI::getInstance())->mChatMacro.isCmdF(sGUIExt::cChatMacro::CMD_LOGOUT)) {
+        static_cast<sGUIExt*>(sGUI::getInstance())->mChatMacro.clrCmdF(sGUIExt::cChatMacro::CMD_LOGOUT);
+        createDialogLogOut(SELECT_LAUNCHER);
+        return;
+    }
+    mEndSelectReq = SELECT_EXITGAME;
+    if (mpGUISystemMsg != nullptr) {
+        mpGUISystemMsg->exitGUI();
+    }
+    mpGUISystemMsg = nullptr;
+    static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(this);
+    mpGUISystemMsg = new (16u) uGUISystemMsg(0, 0, false);
+    if (mpGUISystemMsg != nullptr) {
+        mpGUISystemMsg->setMode(1);
+        mpGUISystemMsg->setText(getGameMenuMsg(0x13), -1);
+        mpGUISystemMsg->addChoiceInfo(getGameMenuMsg(0x2c), 0, nHuman::JOB_ID_NONE, -1, true);
+        mpGUISystemMsg->addChoiceInfo(getGameMenuMsg(0x2d), 0, nHuman::JOB_ID_NONE, -1, true);
+        mpGUISystemMsg->addChoiceInfo(getCmnMsg(5), 0, nHuman::JOB_ID_NONE, -1, true);
+        mpGUISystemMsg->setDefaultChoicePos(2, -1);
+        mpGUISystemMsg->setCancelChoicePos(2, -1);
+        sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnit::getInstance()->getNextMoveLineId(getMoveLine())), mpGUISystemMsg, getUnitGroup());
+        mpGUISystemMsg->setBasePointerPriority(getNextBasePointerPriority(), 0);
+        mpGUISystemMsg->setOpenSE(0x26);
+    }
 }
 
 void uGUIGameMenu::evSelectTutorial() {
-    // Approximate from the ELF
     mUnitWatcher.addUnit(static_cast<uGUIBase*>(new (16u) uGUIMenuTutorial), 18u, sUnitExt::GPT_UI_SUB);
     if (mUnitWatcher.getUnit() == nullptr) {
         return;
@@ -297,7 +363,7 @@ void uGUIGameMenu::evSelectTutorial() {
     *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mUnitWatcher.getUnit()) + 6344) = 1;
 }
 
-__attribute__((weak)) void uGUIGameMenu::evSelectManual() {
+void uGUIGameMenu::evSelectManual() {
     MtString str;
     cGUIUtility::setURL(str, 1u, nullptr);
     MT_CTSTR t1 = str.ptr();
@@ -351,7 +417,7 @@ void uGUIGameMenu::evSelectShopGP() {
     mUnitWatcher.addUnit(static_cast<uGUIBase*>(new (16u) uGUIGPShop), 18u, sUnitExt::GPT_UI_SUB);
 }
 
-__attribute__((weak)) void uGUIGameMenu::evSelectShopStatus() {
+void uGUIGameMenu::evSelectShopStatus() {
     uGUIGPShop* pshop = new (16u) uGUIGPShop;
     if (pshop != nullptr) {
         pshop->setStartType(uGUIGPShop::SHOPMENU_USED);
@@ -363,7 +429,7 @@ void uGUIGameMenu::evSelectShopCharge() {
     mUnitWatcher.addUnit(static_cast<uGUIBase*>(new (16u) uGUIGPShopDialog), 18u, sUnitExt::GPT_UI_SUB);
 }
 
-__attribute__((weak)) void uGUIGameMenu::evSelectInputCode() {
+void uGUIGameMenu::evSelectInputCode() {
     uGUIGPShopDialog* pcode = new (16u) uGUIGPShopDialog;
     if (pcode) {
         pcode->setStartType();
@@ -376,30 +442,30 @@ void uGUIGameMenu::evSelectPSStore() {
 }
 
 void uGUIGameMenu::evSelectMenuCommMyPhrase() {
-    // Approximate from the ELF
     mUnitWatcher.addUnit(static_cast<uGUIBase*>(new (16u) uGUIMenuComm), 18u, sUnitExt::GPT_UI_SUB);
-    if (mUnitWatcher.getUnit() == nullptr) {
+    uGUIMenuComm* pGUI = static_cast<uGUIMenuComm*>(mUnitWatcher.getUnit());
+    if (pGUI == nullptr) {
         return;
     }
-    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mUnitWatcher.getUnit()) + 13768) = 0;
+    pGUI->mVarFlow = 0;
 }
 
 void uGUIGameMenu::evSelectMenuCommTmpPhrase() {
-    // Approximate from the ELF
     mUnitWatcher.addUnit(static_cast<uGUIBase*>(new (16u) uGUIMenuComm), 18u, sUnitExt::GPT_UI_SUB);
-    if (mUnitWatcher.getUnit() == nullptr) {
+    uGUIMenuComm* pGUI = static_cast<uGUIMenuComm*>(mUnitWatcher.getUnit());
+    if (pGUI == nullptr) {
         return;
     }
-    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mUnitWatcher.getUnit()) + 13768) = 1;
+    pGUI->mVarFlow = 1;
 }
 
 void uGUIGameMenu::evSelectMenuCommEmotion() {
-    // Approximate from the ELF
     mUnitWatcher.addUnit(static_cast<uGUIBase*>(new (16u) uGUIMenuComm), 18u, sUnitExt::GPT_UI_SUB);
-    if (mUnitWatcher.getUnit() == nullptr) {
+    uGUIMenuComm* pGUI = static_cast<uGUIMenuComm*>(mUnitWatcher.getUnit());
+    if (pGUI == nullptr) {
         return;
     }
-    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mUnitWatcher.getUnit()) + 13768) = 2;
+    pGUI->mVarFlow = 2;
 }
 
 void uGUIGameMenu::evSelectMenuBoughtBox() {
@@ -407,12 +473,12 @@ void uGUIGameMenu::evSelectMenuBoughtBox() {
 }
 
 void uGUIGameMenu::evSelectLoginBonus() {
-    // Approximate from the ELF
     mUnitWatcher.addUnit(static_cast<uGUIBase*>(new (16u) uGUILoginBonus), 19u, sUnitExt::GPT_UI_SUB);
-    if (mUnitWatcher.getUnit() == nullptr) {
+    uGUILoginBonus* pGUI = static_cast<uGUILoginBonus*>(mUnitWatcher.getUnit());
+    if (pGUI == nullptr) {
         return;
     }
-    *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mUnitWatcher.getUnit()) + 11800) = 1;
+    pGUI->mIsCallFromMenu = true;
 }
 
 void uGUIGameMenu::evSelectTimeEvent() {
@@ -420,9 +486,22 @@ void uGUIGameMenu::evSelectTimeEvent() {
     mIsServerUI = true;
 }
 
-__attribute__((weak)) void uGUIGameMenu::evSelectUnitCreate() {
-    DDON_STUB("uGUIGameMenu::evSelectUnitCreate")
-    /* stub */
+void uGUIGameMenu::evSelectUnitCreate() {
+    const PARAM* pParam = getContents(getCategoryNo(), getContentsNo()).mpParam;
+    if (pParam == nullptr) {
+        return;
+    }
+    if (pParam->pDti == nullptr) {
+        return;
+    }
+    uGUIBase* pUnit;
+    MtObject* pObj = pParam->pDti->newInstance();
+    kindCast<uGUIBase>(pUnit, pObj);
+    if (pUnit != nullptr) {
+        mUnitWatcher.addUnit(pUnit, 18, sUnitExt::GPT_UI_SUB);
+    } else {
+        delete pObj;
+    }
 }
 
 __attribute__((weak)) void uGUIGameMenu::evSelectMenuSystem() {
@@ -435,13 +514,29 @@ void uGUIGameMenu::evGacha() {
     mIsGacha = true;
 }
 
-__attribute__((weak)) void uGUIGameMenu::evEntryBoard() {
-    DDON_STUB("uGUIGameMenu::evEntryBoard")
-    /* stub */
+void uGUIGameMenu::evEntryBoard() {
+    // Approximate from the ELF
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->isEntryBoardItem()) {
+        sMenu::getInstance()->mMenuContentsExecutor.initContentsExecutor(cMenuContentsExecutor::NONE_CONTENTS_TYPE, cMenuContentsExecutor::MENU_OPEN, 0u);
+        mIsEntryBoard = true;
+    } else {
+        if (sPad::getInstance()->mPad[0].Data.On != 0) {
+            mIsMouseMode = false;
+            if (mpHorizonCtrl != nullptr) {
+                adjustContentsPos(static_cast<u32>((static_cast<unsigned int>(mpHorizonCtrl->getCurrentPos()) <= 5) ? mpHorizonCtrl->getCurrentPos() : 6), false);
+            } else {
+                adjustContentsPos(0u, false);
+            }
+        }
+        if (mUnitWatcher.isEnd()) {
+            static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 32u);
+            sleep();
+            mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIGameMenu::updateExit);
+        }
+    }
 }
 
 void uGUIGameMenu::wakeup(u32 uMenuId, bool changeFunc, s32 infoFlag, u32 infoId) {
-    // Approximate from the ELF
     if (uMenuId == 0xFFFFFFFFu) {
         if (infoFlag <= -1) {
             wakeupPrivate(changeFunc);
@@ -464,9 +559,25 @@ void uGUIGameMenu::wakeup(u32 uMenuId, bool changeFunc, s32 infoFlag, u32 infoId
     }
 }
 
-__attribute__((weak)) void uGUIGameMenu::sleep() {
-    DDON_STUB("uGUIGameMenu::sleep")
-    /* stub */
+void uGUIGameMenu::sleep() {
+    setDraw(false);
+    for (u32 i = 0; i < 7; i++) {
+        if (mpVerticalCtrl[i] != nullptr) {
+            mpVerticalCtrl[i]->setFocus(false);
+        }
+    }
+    if (mpHorizonCtrl != nullptr) {
+        mpHorizonCtrl->setFocus(false);
+    }
+    if (mpLRCtrl != nullptr) {
+        mpLRCtrl->setFocus(false);
+    }
+    if (mpBannerOpenCtrl != nullptr) {
+        mpBannerOpenCtrl->setFocus(false);
+    }
+    endInfoWindow();
+    sleepBanner();
+    static_cast<sGUIExt*>(sGUI::getInstance())->setSCMModeEdit(0);
 }
 
 bool uGUIGameMenu::loadResource() {
@@ -482,7 +593,6 @@ __attribute__((weak)) void uGUIGameMenu::setup() {
 }
 
 void uGUIGameMenu::kill() {
-    // Approximate from the ELF
     if (mpGUISystemMsg != nullptr) {
         mpGUISystemMsg->kill();
         mpGUISystemMsg = nullptr;
@@ -552,8 +662,7 @@ bool uGUIGameMenu::isGameMenuCreate(uGUIBase* pGUI) {
     }
 }
 
-__attribute__((weak)) void uGUIGameMenu::wakeupPrivate(bool changeFunc) {
-    // Approximate from the ELF
+void uGUIGameMenu::wakeupPrivate(bool changeFunc) {
     if (mIsAttachedResource) {
         adjustCategoryPos(3);
         setFocusCategory();
@@ -697,14 +806,105 @@ void uGUIGameMenu::updateInviteEntry() {
     }
 }
 
-__attribute__((weak)) void uGUIGameMenu::setupMoney(uGUIGameMenu::stMoney& money, u64 val) {
-    DDON_STUB("uGUIGameMenu::setupMoney")
-    /* stub */
+void uGUIGameMenu::setupMoney(uGUIGameMenu::stMoney& money, u64 val) {
+    if (money.mVal != val) {
+        MtString str;
+        cGUIUtility::makeNumberString(str, val, false);
+        setObjectMessage(money.mpObjMsgVal, str.ptr(), 0, false);
+        if (money.mpObjMsgVal != nullptr && money.mpObjMsgUnit != nullptr && money.mpObjTexCenter != nullptr && money.mpObjTexLeft != nullptr) {
+            const f32 margin = getVariableInitParamS32FromId(7);
+            const f32 width = margin + money.mpObjMsgVal->mMsgWidth;
+            MtFloat2 size = money.mpObjTexCenter->getSize();
+            size.x = width;
+            money.mpObjTexCenter->setSize(size);
+            money.mpObjTexLeft->setPositionX(money.mpObjTexCenter->getPositionX() - width);
+        }
+        money.mVal = val;
+    }
 }
 
-__attribute__((weak)) void uGUIGameMenu::updateSelect() {
-    DDON_STUB("uGUIGameMenu::updateSelect")
-    /* stub */
+void uGUIGameMenu::updateSelect() {
+    // Approximate from the ELF
+    if (!mUnitWatcher.isEnd()) {
+        return;
+    }
+    uGUIBase* pGUIUnit = mUnitWatcher.getUnit();
+    if (pGUIUnit != nullptr) {
+        bool t0 = pGUIUnit->isStartEnd();
+        if (mReqMenuIdSCM != 0xFFFFFFFFu) {
+            mUnitWatcher.clear();
+            if (sPad::getInstance()->mPad[0].Data.On != 0) {
+                mIsMouseMode = false;
+                if (mpHorizonCtrl != nullptr) {
+                    adjustContentsPos(static_cast<u32>((static_cast<unsigned int>(mpHorizonCtrl->getCurrentPos()) <= 5) ? mpHorizonCtrl->getCurrentPos() : 6), false);
+                } else {
+                    adjustContentsPos(0u, false);
+                }
+            }
+            if (mUnitWatcher.isEnd()) {
+                static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 32u);
+                sleep();
+                mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIGameMenu::updateExit);
+            }
+        } else {
+            s32 t1 = mReqMenuInfoFlag;
+            mUnitWatcher.clear();
+            if (!t0 && (t1 <= -1)) {
+                wakeupPrivate(true);
+            } else {
+                if (sPad::getInstance()->mPad[0].Data.On != 0) {
+                    mIsMouseMode = false;
+                    if (mpHorizonCtrl != nullptr) {
+                        adjustContentsPos(static_cast<u32>((static_cast<unsigned int>(mpHorizonCtrl->getCurrentPos()) <= 5) ? mpHorizonCtrl->getCurrentPos() : 6), false);
+                    } else {
+                        adjustContentsPos(0u, false);
+                    }
+                }
+                if (mUnitWatcher.isEnd()) {
+                    static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 32u);
+                    sleep();
+                    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIGameMenu::updateExit);
+                }
+            }
+        }
+    } else {
+        if (mReqMenuIdSCM != 0xFFFFFFFFu) {
+            mUnitWatcher.clear();
+            if (sPad::getInstance()->mPad[0].Data.On != 0) {
+                mIsMouseMode = false;
+                if (mpHorizonCtrl != nullptr) {
+                    adjustContentsPos(static_cast<u32>((static_cast<unsigned int>(mpHorizonCtrl->getCurrentPos()) <= 5) ? mpHorizonCtrl->getCurrentPos() : 6), false);
+                } else {
+                    adjustContentsPos(0u, false);
+                }
+            }
+            if (mUnitWatcher.isEnd()) {
+                static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 32u);
+                sleep();
+                mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIGameMenu::updateExit);
+            }
+        } else {
+            s32 t1 = mReqMenuInfoFlag;
+            mUnitWatcher.clear();
+            if ((static_cast<unsigned long>(t1 <= -1) & 1) != 0) {
+                wakeupPrivate(true);
+            } else {
+                if (sPad::getInstance()->mPad[0].Data.On != 0) {
+                    mIsMouseMode = false;
+                    if (mpHorizonCtrl != nullptr) {
+                        adjustContentsPos(static_cast<u32>((static_cast<unsigned int>(mpHorizonCtrl->getCurrentPos()) <= 5) ? mpHorizonCtrl->getCurrentPos() : 6), false);
+                    } else {
+                        adjustContentsPos(0u, false);
+                    }
+                }
+                if (mUnitWatcher.isEnd()) {
+                    static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 32u);
+                    sleep();
+                    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIGameMenu::updateExit);
+                }
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void uGUIGameMenu::updateMenuSystem() {
@@ -712,28 +912,216 @@ __attribute__((weak)) void uGUIGameMenu::updateMenuSystem() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIGameMenu::updateRimWarp() {
-    DDON_STUB("uGUIGameMenu::updateRimWarp")
-    /* stub */
+void uGUIGameMenu::updateRimWarp() {
+    // Approximate from the ELF
+    if (!mUnitWatcher.isEnd()) {
+        return;
+    }
+    uGUIRimWarp* pRimWarp = static_cast<uGUIRimWarp*>(mUnitWatcher.getUnit());
+    if (pRimWarp != nullptr) {
+        if (pRimWarp->mWarpResult != 0) {
+            bool t0 = pRimWarp->isStartEnd();
+            if (mReqMenuIdSCM == 0xFFFFFFFFu) {
+                if (!t0 && (mReqMenuInfoFlag <= -1)) {
+                    wakeupPrivate(true);
+                } else {
+                    if (sPad::getInstance()->mPad[0].Data.On != 0) {
+                        mIsMouseMode = false;
+                        if (mpHorizonCtrl != nullptr) {
+                            adjustContentsPos(static_cast<u32>((static_cast<unsigned int>(mpHorizonCtrl->getCurrentPos()) <= 5) ? mpHorizonCtrl->getCurrentPos() : 6), false);
+                        } else {
+                            adjustContentsPos(0u, false);
+                        }
+                    }
+                    if (mUnitWatcher.isEnd()) {
+                        static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 32u);
+                        sleep();
+                        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIGameMenu::updateExit);
+                    }
+                }
+            } else {
+                if (sPad::getInstance()->mPad[0].Data.On != 0) {
+                    mIsMouseMode = false;
+                    if (mpHorizonCtrl != nullptr) {
+                        adjustContentsPos(static_cast<u32>((static_cast<unsigned int>(mpHorizonCtrl->getCurrentPos()) <= 5) ? mpHorizonCtrl->getCurrentPos() : 6), false);
+                    } else {
+                        adjustContentsPos(0u, false);
+                    }
+                }
+                if (mUnitWatcher.isEnd()) {
+                    static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 32u);
+                    sleep();
+                    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIGameMenu::updateExit);
+                }
+            }
+            mUnitWatcher.clear();
+        } else {
+            mEndSelect = SELECT_WARP;
+            mForceEnd = true;
+            mUnitWatcher.mForceEnd = true;
+            if (sPad::getInstance()->mPad[0].Data.On != 0) {
+                mIsMouseMode = false;
+                if (mpHorizonCtrl != nullptr) {
+                    adjustContentsPos(static_cast<u32>((static_cast<unsigned int>(mpHorizonCtrl->getCurrentPos()) <= 5) ? mpHorizonCtrl->getCurrentPos() : 6), false);
+                } else {
+                    adjustContentsPos(0u, false);
+                }
+            }
+            if (mUnitWatcher.isEnd()) {
+                static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 32u);
+                sleep();
+                mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIGameMenu::updateExit);
+            }
+            mUnitWatcher.clear();
+        }
+    } else {
+        if (mReqMenuIdSCM == 0xFFFFFFFFu) {
+            if ((static_cast<unsigned long>(mReqMenuInfoFlag <= -1) & 1) != 0) {
+                wakeupPrivate(true);
+            } else {
+                if (sPad::getInstance()->mPad[0].Data.On != 0) {
+                    mIsMouseMode = false;
+                    if (mpHorizonCtrl != nullptr) {
+                        adjustContentsPos(static_cast<u32>((static_cast<unsigned int>(mpHorizonCtrl->getCurrentPos()) <= 5) ? mpHorizonCtrl->getCurrentPos() : 6), false);
+                    } else {
+                        adjustContentsPos(0u, false);
+                    }
+                }
+                if (mUnitWatcher.isEnd()) {
+                    static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 32u);
+                    sleep();
+                    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIGameMenu::updateExit);
+                }
+            }
+        } else {
+            if (sPad::getInstance()->mPad[0].Data.On != 0) {
+                mIsMouseMode = false;
+                if (mpHorizonCtrl != nullptr) {
+                    adjustContentsPos(static_cast<u32>((static_cast<unsigned int>(mpHorizonCtrl->getCurrentPos()) <= 5) ? mpHorizonCtrl->getCurrentPos() : 6), false);
+                } else {
+                    adjustContentsPos(0u, false);
+                }
+            }
+            if (mUnitWatcher.isEnd()) {
+                static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 32u);
+                sleep();
+                mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIGameMenu::updateExit);
+            }
+        }
+        mUnitWatcher.clear();
+    }
+    mIsRimWarp = false;
 }
 
-__attribute__((weak)) void uGUIGameMenu::updateBrowser() {
-    DDON_STUB("uGUIGameMenu::updateBrowser")
-    /* stub */
+void uGUIGameMenu::updateBrowser() {
+    // Approximate from the ELF
+    if (mpServerRequestFunc != static_cast<uGUIBase::ServerRequestFunc>(0)) {
+        return;
+    } else {
+        if (!mIsInitBrowser) {
+            f32 t0 = getScaleForDefaultResolution(1.0f);
+            if (mBrowserUrl.mLength != 0) {
+                static_cast<sGUIExt*>(sGUI::getInstance())->startBrowser(&mBrowserUrl.mStr[0], (-97.0f * t0) + static_cast<float>(sRender::getInstance()->mScreenSize.w), 114.0f * t0, static_cast<float>(mBrowserSize.w), static_cast<float>(mBrowserSize.h), true, true, 0u);
+            } else {
+                static_cast<sGUIExt*>(sGUI::getInstance())->startBrowser(static_cast<MT_CTSTR>(nullptr), (-97.0f * t0) + static_cast<float>(sRender::getInstance()->mScreenSize.w), 114.0f * t0, static_cast<float>(mBrowserSize.w), static_cast<float>(mBrowserSize.h), true, true, 0u);
+            }
+            mIsInitBrowser = true;
+        }
+        if (static_cast<sGUIExt*>(sGUI::getInstance())->isExecBrowser()) {
+            return;
+        } else {
+            if (static_cast<sGUIExt*>(sGUI::getInstance())->getBrowserResult() == nGUIExt::BROWSER_RESULT_CANCEL) {
+                u32 v0_0 = mReqMenuIdSCM;
+                for (unsigned int i0_1 = 1;;) {
+                    if ((i0_1 - 1u) != 0) {
+                        i0_1 += 0xFFFFFFFFu;
+                    } else {
+                        break;
+                    }
+                }
+                if (v0_0 != 16) {
+                    for (unsigned int i2_1 = 2;;) {
+                        if ((i2_1 - 1u) != 0) {
+                            i2_1 += 0xFFFFFFFFu;
+                        } else {
+                            break;
+                        }
+                    }
+                    if (v0_0 != 17) {
+                        wakeupPrivate(true);
+                        mIsBrowser = false;
+                        return;
+                    }
+                }
+            }
+        }
+    }
+    if (sPad::getInstance()->mPad[0].Data.On != 0) {
+        mIsMouseMode = false;
+        if (mpHorizonCtrl != nullptr) {
+            adjustContentsPos(static_cast<u32>((static_cast<unsigned int>(mpHorizonCtrl->getCurrentPos()) <= 5) ? mpHorizonCtrl->getCurrentPos() : 6), false);
+        } else {
+            adjustContentsPos(0u, false);
+        }
+    }
+    if (mUnitWatcher.isEnd()) {
+        static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 32u);
+        sleep();
+        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIGameMenu::updateExit);
+    }
+    mIsBrowser = false;
 }
 
-__attribute__((weak)) void uGUIGameMenu::updateBanner() {
-    DDON_STUB("uGUIGameMenu::updateBanner")
-    /* stub */
+void uGUIGameMenu::updateBanner() {
+    if ((static_cast<sGUIExt*>(sGUI::getInstance())->mMenuUIF & 16) || static_cast<sGUIExt*>(sGUI::getInstance())->isChatMenuUI()) {
+        return;
+    }
+    if (static_cast<sGUIExt*>(sGUI::getInstance())->isEnableBrowser()) {
+        if (mpBannerCloseCtrl != nullptr) {
+            mpBannerCloseCtrl->execute();
+        }
+        return;
+    }
+    static_cast<sGUIExt*>(sGUI::getInstance())->setActiveEventBanner(false);
+    sBrowser::getInstance()->callJSFunction("activeEnd()");
+    wakeupPrivate(true);
 }
 
-__attribute__((weak)) void uGUIGameMenu::wakeupBanner() {
-    DDON_STUB("uGUIGameMenu::wakeupBanner")
-    /* stub */
+void uGUIGameMenu::wakeupBanner() {
+    // Approximate from the ELF
+    bool t0 = mIsEnableBanner;
+    if (!t0) {
+        return;
+    }
+    sGUI* t1 = sGUI::getInstance();
+    static_cast<sGUIExt*>(t1)->wakeupEventBanner();
+    cGUIObjPolygon* t3 = mpObjPolyBannerMouseCollision;
+    if (t3 != nullptr) {
+        sGUI* t4 = sGUI::getInstance();
+        s32 t5 = static_cast<sGUIExt*>(t4)->mBannerDispRect.r;
+        s32 t6 = static_cast<sGUIExt*>(t4)->mBannerDispRect.t;
+        MtVector4 frame72;
+        frame72.x = static_cast<float>(t5);
+        frame72.y = static_cast<float>(t6);
+        frame72.z = 0.0f;
+        frame72.w = 0.0f;
+        t3->setPosition(frame72);
+        cGUIObjPolygon* t7 = mpObjPolyBannerMouseCollision;
+        unsigned int t8 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t4) + 8128);
+        unsigned int t9 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t4) + 8132);
+        unsigned int t10 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t4) + 8120);
+        unsigned int t11 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t4) + 8124);
+        MtFloat2 frame80;
+        frame80.x = static_cast<float>(static_cast<int>(t8 - t10));
+        frame80.y = static_cast<float>(static_cast<int>(t9 - t11));
+        t7->setSize(frame80);
+    }
+    mIsDispBanner = true;
+    sBrowser* t13 = sBrowser::getInstance();
+    t13->resetJSCallback_jumpSetPosSize();
 }
 
 void uGUIGameMenu::jumpSetPosSizeCallback(s32& PosX, s32& PosY, s32& Width, s32& Height, MT_CTSTR Url) {
-    // Approximate from the ELF
     s32 t0 = Width;
     s32 t1 = Height;
     mIsBrowser = true;
@@ -745,7 +1133,7 @@ void uGUIGameMenu::jumpSetPosSizeCallback(s32& PosX, s32& PosY, s32& Width, s32&
             size_t t2 = strlen(Url);
             mBrowserUrl.mLength = (static_cast<int>(t2) <= 255) ? static_cast<unsigned int>(t2) : 255u;
             if (((static_cast<int>(t2) <= 255) ? static_cast<unsigned int>(t2) : 255u) != 0) {
-                memcpy(static_cast<void*>(&mBrowserUrl.mStr[0]), static_cast<const void*>(Url), static_cast<size_t>((static_cast<int>(t2) <= 255) ? static_cast<unsigned int>(t2) : 255u));
+                memcpy(static_cast<void*>(&mBrowserUrl.mStr[0]), static_cast<const void*>(Url), (static_cast<int>(t2) <= 255) ? static_cast<unsigned int>(t2) : 255u);
                 mBrowserUrl.mStr[(static_cast<int>(t2) <= 255) ? static_cast<unsigned int>(t2) : 255u] = 0;
             } else {
                 mBrowserUrl.mStr[0] = 0;
@@ -768,14 +1156,40 @@ void uGUIGameMenu::jumpSetPosSizeCallback(s32& PosX, s32& PosY, s32& Width, s32&
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIGameMenu::updateBrowser);
 }
 
-__attribute__((weak)) void uGUIGameMenu::updateGacha() {
-    DDON_STUB("uGUIGameMenu::updateGacha")
-    /* stub */
+void uGUIGameMenu::updateGacha() {
+    if (!mIsGachaInit) {
+        sMenu::getInstance()->getMenuTreasuresLot()->initTreasuresLotMenu(0, sUnit::getInstance()->getNextMoveLineId(getMoveLine()));
+        mIsGachaInit = true;
+    }
+    if (sMenu::getInstance()->getMenuTreasuresLot()->moveTreasuresLotMenu() == 3) {
+        mIsGacha = false;
+        if (isImmediateMenu()) {
+            evCtrlCancel(nullptr);
+        } else {
+            wakeupPrivate(true);
+        }
+    }
 }
 
-__attribute__((weak)) void uGUIGameMenu::updateEntryBoard() {
-    DDON_STUB("uGUIGameMenu::updateEntryBoard")
-    /* stub */
+void uGUIGameMenu::updateEntryBoard() {
+    // Approximate from the ELF
+    if (sMenu::getInstance()->mMenuContentsExecutor.moveContentsExecutor() != nMenu::MENU_RET_EXIT) {
+        return;
+    }
+    if (sPad::getInstance()->mPad[0].Data.On != 0) {
+        mIsMouseMode = false;
+        if (mpHorizonCtrl != nullptr) {
+            adjustContentsPos(static_cast<u32>((static_cast<unsigned int>(mpHorizonCtrl->getCurrentPos()) <= 5) ? mpHorizonCtrl->getCurrentPos() : 6), false);
+        } else {
+            adjustContentsPos(0u, false);
+        }
+    }
+    if (mUnitWatcher.isEnd()) {
+        static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 32u);
+        sleep();
+        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIGameMenu::updateExit);
+    }
+    mIsEntryBoard = false;
 }
 
 void uGUIGameMenu::updateWakeup() {
@@ -791,7 +1205,7 @@ void uGUIGameMenu::updateWakeup() {
     mCursor.mpInstance->setVisible(true);
 }
 
-__attribute__((weak)) void uGUIGameMenu::evSelectClanManager() {
+void uGUIGameMenu::evSelectClanManager() {
     cGUIClanExecutor* const gui_clan_executor = new (16u) cGUIClanExecutor;
     if (gui_clan_executor != nullptr) {
         gui_clan_executor->start(cGUIClanExecutor::FLAG_GAME_MENU);
@@ -800,19 +1214,196 @@ __attribute__((weak)) void uGUIGameMenu::evSelectClanManager() {
     }
 }
 
-__attribute__((weak)) void uGUIGameMenu::updateClanManager() {
-    DDON_STUB("uGUIGameMenu::updateClanManager")
-    /* stub */
+void uGUIGameMenu::updateClanManager() {
+    // Approximate from the ELF
+    if (mpGUIClanExecutor == nullptr) {
+        return;
+    }
+    mpGUIClanExecutor->update();
+    if (!mpGUIClanExecutor->isEnd()) {
+        return;
+    }
+    mIsClanManager = false;
+    if (mReqMenuIdSCM == 0xFFFFFFFFu) {
+        if (mReqMenuInfoFlag <= -1) {
+            if (mpGUIClanExecutor->mProc != cGUIClanExecutor::PR_STARTEND) {
+                wakeupPrivate(true);
+            } else {
+                if (sPad::getInstance()->mPad[0].Data.On != 0) {
+                    mIsMouseMode = false;
+                    if (mpHorizonCtrl != nullptr) {
+                        adjustContentsPos(static_cast<u32>((static_cast<unsigned int>(mpHorizonCtrl->getCurrentPos()) <= 5) ? mpHorizonCtrl->getCurrentPos() : 6), false);
+                    } else {
+                        adjustContentsPos(0u, false);
+                    }
+                }
+                if (mUnitWatcher.isEnd()) {
+                    static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 32u);
+                    sleep();
+                    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIGameMenu::updateExit);
+                }
+            }
+        } else {
+            if (sPad::getInstance()->mPad[0].Data.On != 0) {
+                mIsMouseMode = false;
+                if (mpHorizonCtrl != nullptr) {
+                    adjustContentsPos(static_cast<u32>((static_cast<unsigned int>(mpHorizonCtrl->getCurrentPos()) <= 5) ? mpHorizonCtrl->getCurrentPos() : 6), false);
+                } else {
+                    adjustContentsPos(0u, false);
+                }
+            }
+            if (mUnitWatcher.isEnd()) {
+                static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 32u);
+                sleep();
+                mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIGameMenu::updateExit);
+            }
+        }
+    } else {
+        if (sPad::getInstance()->mPad[0].Data.On != 0) {
+            mIsMouseMode = false;
+            if (mpHorizonCtrl != nullptr) {
+                adjustContentsPos(static_cast<u32>((static_cast<unsigned int>(mpHorizonCtrl->getCurrentPos()) <= 5) ? mpHorizonCtrl->getCurrentPos() : 6), false);
+            } else {
+                adjustContentsPos(0u, false);
+            }
+        }
+        if (mUnitWatcher.isEnd()) {
+            static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 32u);
+            sleep();
+            mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIGameMenu::updateExit);
+        }
+    }
+    if (mpGUIClanExecutor == nullptr) {
+        return;
+    }
+    delete mpGUIClanExecutor;
+    mpGUIClanExecutor = nullptr;
 }
 
-__attribute__((weak)) void uGUIGameMenu::updateServerUI() {
-    DDON_STUB("uGUIGameMenu::updateServerUI")
-    /* stub */
+void uGUIGameMenu::updateServerUI() {
+    if (!static_cast<sGUIExt*>(sGUI::getInstance())->isActiveServerUI()) {
+        const u32 t0 = mReqMenuIdSCM;
+        u32 t1 = 0xffffffff;
+        for (u32 i = 0; i < 0x37; i++) {
+            if (i == 0x36) {
+                t1 = i;
+                break;
+            }
+        }
+        if (t0 == t1) {
+            if (sPad::getInstance()->mPad[0].Data.On != 0) {
+                mIsMouseMode = false;
+                adjustContentsPos(getCategoryNo(), false);
+            }
+            if (mUnitWatcher.isEnd()) {
+                static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 0x20);
+                sleep();
+                mpCurrentFunc = static_cast<void (uGUIBase::*)()>(&uGUIGameMenu::updateExit);
+            }
+        } else {
+            wakeupPrivate(true);
+        }
+        mIsServerUI = false;
+    }
 }
 
-__attribute__((weak)) void uGUIGameMenu::setAllContentsVisible() {
-    DDON_STUB("uGUIGameMenu::setAllContentsVisible")
-    /* stub */
+void uGUIGameMenu::setAllContentsVisible() {
+    if (mpHorizonCtrl != nullptr) {
+        s32 t0 = mpHorizonCtrl->getCurrentPos();
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[0].mContents[0].mpInstAnim), ((static_cast<unsigned int>(t0) <= 5) ? t0 : 6) == 0);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[0].mContents[1].mpInstAnim), ((static_cast<unsigned int>(t0) <= 5) ? t0 : 6) == 0);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[0].mContents[2].mpInstAnim), ((static_cast<unsigned int>(t0) <= 5) ? t0 : 6) == 0);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[0].mContents[3].mpInstAnim), ((static_cast<unsigned int>(t0) <= 5) ? t0 : 6) == 0);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[0].mContents[4].mpInstAnim), ((static_cast<unsigned int>(t0) <= 5) ? t0 : 6) == 0);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[0].mContents[5].mpInstAnim), ((static_cast<unsigned int>(t0) <= 5) ? t0 : 6) == 0);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[0].mContents[6].mpInstAnim), ((static_cast<unsigned int>(t0) <= 5) ? t0 : 6) == 0);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[0].mContents[7].mpInstAnim), ((static_cast<unsigned int>(t0) <= 5) ? t0 : 6) == 0);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[1].mContents[0].mpInstAnim), ((static_cast<unsigned int>(t0) <= 5) ? t0 : 6) == 1);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[1].mContents[1].mpInstAnim), ((static_cast<unsigned int>(t0) <= 5) ? t0 : 6) == 1);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[1].mContents[2].mpInstAnim), ((static_cast<unsigned int>(t0) <= 5) ? t0 : 6) == 1);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[1].mContents[3].mpInstAnim), ((static_cast<unsigned int>(t0) <= 5) ? t0 : 6) == 1);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[1].mContents[4].mpInstAnim), ((static_cast<unsigned int>(t0) <= 5) ? t0 : 6) == 1);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[1].mContents[5].mpInstAnim), ((static_cast<unsigned int>(t0) <= 5) ? t0 : 6) == 1);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[2].mContents[0].mpInstAnim), ((static_cast<unsigned int>(t0) <= 5) ? t0 : 6) == 2);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[2].mContents[1].mpInstAnim), ((static_cast<unsigned int>(t0) <= 5) ? t0 : 6) == 2);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[2].mContents[2].mpInstAnim), ((static_cast<unsigned int>(t0) <= 5) ? t0 : 6) == 2);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[2].mContents[3].mpInstAnim), ((static_cast<unsigned int>(t0) <= 5) ? t0 : 6) == 2);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[3].mContents[0].mpInstAnim), ((static_cast<unsigned int>(t0) <= 5) ? t0 : 6) == 3);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[3].mContents[1].mpInstAnim), ((static_cast<unsigned int>(t0) <= 5) ? t0 : 6) == 3);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[3].mContents[2].mpInstAnim), ((static_cast<unsigned int>(t0) <= 5) ? t0 : 6) == 3);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[3].mContents[3].mpInstAnim), ((static_cast<unsigned int>(t0) <= 5) ? t0 : 6) == 3);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[3].mContents[4].mpInstAnim), ((static_cast<unsigned int>(t0) <= 5) ? t0 : 6) == 3);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[3].mContents[5].mpInstAnim), ((static_cast<unsigned int>(t0) <= 5) ? t0 : 6) == 3);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[3].mContents[6].mpInstAnim), ((static_cast<unsigned int>(t0) <= 5) ? t0 : 6) == 3);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[3].mContents[7].mpInstAnim), ((static_cast<unsigned int>(t0) <= 5) ? t0 : 6) == 3);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[4].mContents[0].mpInstAnim), ((static_cast<unsigned int>(t0) <= 5) ? t0 : 6) == 4);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[4].mContents[1].mpInstAnim), ((static_cast<unsigned int>(t0) <= 5) ? t0 : 6) == 4);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[4].mContents[2].mpInstAnim), ((static_cast<unsigned int>(t0) <= 5) ? t0 : 6) == 4);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[4].mContents[3].mpInstAnim), ((static_cast<unsigned int>(t0) <= 5) ? t0 : 6) == 4);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[4].mContents[4].mpInstAnim), ((static_cast<unsigned int>(t0) <= 5) ? t0 : 6) == 4);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[4].mContents[5].mpInstAnim), ((static_cast<unsigned int>(t0) <= 5) ? t0 : 6) == 4);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[4].mContents[6].mpInstAnim), ((static_cast<unsigned int>(t0) <= 5) ? t0 : 6) == 4);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[5].mContents[0].mpInstAnim), ((static_cast<unsigned int>(t0) <= 5) ? t0 : 6) == 5);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[5].mContents[1].mpInstAnim), ((static_cast<unsigned int>(t0) <= 5) ? t0 : 6) == 5);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[5].mContents[2].mpInstAnim), ((static_cast<unsigned int>(t0) <= 5) ? t0 : 6) == 5);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[5].mContents[3].mpInstAnim), ((static_cast<unsigned int>(t0) <= 5) ? t0 : 6) == 5);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[5].mContents[4].mpInstAnim), ((static_cast<unsigned int>(t0) <= 5) ? t0 : 6) == 5);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[5].mContents[5].mpInstAnim), ((static_cast<unsigned int>(t0) <= 5) ? t0 : 6) == 5);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[6].mContents[0].mpInstAnim), ((static_cast<unsigned int>(t0) <= 5) ? t0 : 6) == 6);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[6].mContents[1].mpInstAnim), ((static_cast<unsigned int>(t0) <= 5) ? t0 : 6) == 6);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[6].mContents[2].mpInstAnim), ((static_cast<unsigned int>(t0) <= 5) ? t0 : 6) == 6);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[6].mContents[3].mpInstAnim), ((static_cast<unsigned int>(t0) <= 5) ? t0 : 6) == 6);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[6].mContents[4].mpInstAnim), ((static_cast<unsigned int>(t0) <= 5) ? t0 : 6) == 6);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[6].mContents[5].mpInstAnim), ((static_cast<unsigned int>(t0) <= 5) ? t0 : 6) == 6);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[6].mContents[6].mpInstAnim), ((static_cast<unsigned int>(t0) <= 5) ? t0 : 6) == 6);
+    } else {
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[0].mContents[0].mpInstAnim), true);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[0].mContents[1].mpInstAnim), true);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[0].mContents[2].mpInstAnim), true);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[0].mContents[3].mpInstAnim), true);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[0].mContents[4].mpInstAnim), true);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[0].mContents[5].mpInstAnim), true);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[0].mContents[6].mpInstAnim), true);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[0].mContents[7].mpInstAnim), true);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[1].mContents[0].mpInstAnim), false);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[1].mContents[1].mpInstAnim), false);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[1].mContents[2].mpInstAnim), false);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[1].mContents[3].mpInstAnim), false);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[1].mContents[4].mpInstAnim), false);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[1].mContents[5].mpInstAnim), false);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[2].mContents[0].mpInstAnim), false);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[2].mContents[1].mpInstAnim), false);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[2].mContents[2].mpInstAnim), false);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[2].mContents[3].mpInstAnim), false);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[3].mContents[0].mpInstAnim), false);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[3].mContents[1].mpInstAnim), false);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[3].mContents[2].mpInstAnim), false);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[3].mContents[3].mpInstAnim), false);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[3].mContents[4].mpInstAnim), false);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[3].mContents[5].mpInstAnim), false);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[3].mContents[6].mpInstAnim), false);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[3].mContents[7].mpInstAnim), false);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[4].mContents[0].mpInstAnim), false);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[4].mContents[1].mpInstAnim), false);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[4].mContents[2].mpInstAnim), false);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[4].mContents[3].mpInstAnim), false);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[4].mContents[4].mpInstAnim), false);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[4].mContents[5].mpInstAnim), false);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[4].mContents[6].mpInstAnim), false);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[5].mContents[0].mpInstAnim), false);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[5].mContents[1].mpInstAnim), false);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[5].mContents[2].mpInstAnim), false);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[5].mContents[3].mpInstAnim), false);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[5].mContents[4].mpInstAnim), false);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[5].mContents[5].mpInstAnim), false);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[6].mContents[0].mpInstAnim), false);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[6].mContents[1].mpInstAnim), false);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[6].mContents[2].mpInstAnim), false);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[6].mContents[3].mpInstAnim), false);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[6].mContents[4].mpInstAnim), false);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[6].mContents[5].mpInstAnim), false);
+        setInstanceVisible(static_cast<cGUIInstance*>(mCategoryItem[6].mContents[6].mpInstAnim), false);
+    }
 }
 
 __attribute__((weak)) void uGUIGameMenu::adjustCategoryPos(s32 center_category) {
@@ -830,9 +1421,19 @@ __attribute__((weak)) void uGUIGameMenu::setFocusCategory() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIGameMenu::updateMoveContents(f32 delta_time) {
-    DDON_STUB("uGUIGameMenu::updateMoveContents")
-    /* stub */
+void uGUIGameMenu::updateMoveContents(f32 delta_time) {
+    for (u32 i = 0; i < CATEGORY_NUM; i++) {
+        uGUIBase::cCalcMovePos& pos_ctrl = mCategoryItem[i].mPosCtrl;
+        if (pos_ctrl.update(delta_time)) {
+            for (u32 j = 0; j < CONTENTS_NUM[i]; j++) {
+                stContentsItem& contents = getContents(i, j);
+                const f32 offset = 35.0f * j;
+                cGUIUtility::setPosY(contents.mpInstAnim, pos_ctrl.getPos() + offset);
+            }
+            updateContentsFocus(i);
+        }
+    }
+    mCursor.update();
 }
 
 __attribute__((weak)) void uGUIGameMenu::updateCategoryFocus() {
@@ -840,12 +1441,15 @@ __attribute__((weak)) void uGUIGameMenu::updateCategoryFocus() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIGameMenu::updateContentsFocus(u32 categoryNo) {
-    DDON_STUB("uGUIGameMenu::updateContentsFocus")
-    /* stub */
+void uGUIGameMenu::updateContentsFocus(u32 categoryNo) {
+    const u32 contentsNo = getContentsNo();
+    const bool isEndMove = getCategory(categoryNo).mPosCtrl.isEnd();
+    for (u32 i = 0; i < CONTENTS_NUM[categoryNo]; i++) {
+        updateContentsFocus(getContents(categoryNo, i), contentsNo == i && isEndMove);
+    }
 }
 
-__attribute__((weak)) void uGUIGameMenu::updateContentsFocus(uGUIGameMenu::stContentsItem& Contents, bool IsFocus) {
+void uGUIGameMenu::updateContentsFocus(uGUIGameMenu::stContentsItem& Contents, bool IsFocus) {
     if (Contents.mpInstAnim != nullptr) {
         const bool isEnable = Contents.mIsEnable && Contents.mIsEnableRT;
         const u32 seq_id = isEnable ? (IsFocus ? 4u : 6u) : (IsFocus ? 1000012u : 1000013u);
@@ -883,9 +1487,14 @@ __attribute__((weak)) u32 uGUIGameMenu::evCtrlDecide(cControl::Message* msg) {
     return {};
 }
 
-__attribute__((weak)) u32 uGUIGameMenu::evCtrlCancel(cControl::Message* msg) {
-    DDON_STUB("uGUIGameMenu::evCtrlCancel")
-    return {};
+u32 uGUIGameMenu::evCtrlCancel(cControl::Message* msg) {
+    checkMouseToPad();
+    if (mUnitWatcher.isEnd()) {
+        static_cast<sGUIExt*>(sGUI::getInstance())->requestSECmn(32);
+        sleep();
+        setNextFunc(&uGUIGameMenu::updateExit);
+    }
+    return 0;
 }
 
 __attribute__((weak)) u32 uGUIGameMenu::evCtrlCheck(cControl::Message* msg) {
@@ -893,9 +1502,51 @@ __attribute__((weak)) u32 uGUIGameMenu::evCtrlCheck(cControl::Message* msg) {
     return {};
 }
 
-__attribute__((weak)) u32 uGUIGameMenu::evCtrlTop(cControl::Message* msg) {
-    DDON_STUB("uGUIGameMenu::evCtrlTop")
-    return {};
+u32 uGUIGameMenu::evCtrlTop(cControl::Message* msg) {
+    if (sPad::getInstance()->mPad[0].Data.On != 0) {
+        mIsMouseMode = false;
+        s32 v0_0;
+        if (mpHorizonCtrl == nullptr) {
+            v0_0 = 0;
+        } else {
+            v0_0 = mpHorizonCtrl->getCurrentPos();
+        }
+        adjustContentsPos((static_cast<unsigned int>(v0_0) <= 5) ? static_cast<unsigned int>(v0_0) : 6u, false);
+    }
+    u32 b4_8;
+    if (!mIsEnableBanner) {
+        b4_8 = 0;
+    } else {
+        bool v2_3;
+        if (msg == nullptr) {
+            v2_3 = false;
+        } else {
+            if (msg->reason == nGUIExt::MOUSE_LCLICK) {
+                v2_3 = msg->click_vol == 1;
+            } else {
+                v2_3 = false;
+            }
+        }
+        int t0 = snj_browser_system_is_load_finish();
+        if (v2_3) {
+            b4_8 = 0;
+        } else {
+            if (t0 == 0) {
+                b4_8 = 0;
+            } else {
+                static_cast<sGUIExt*>(sGUI::getInstance())->setActiveEventBanner(true);
+                sBrowser::getInstance()->setJSCallback_jumpSetPosSize(static_cast<MtObject*>(this), static_cast<sBrowser::JSCallback_jumpSetPosSize>(&::uGUIGameMenu::jumpSetPosSizeCallback));
+                sBrowser::getInstance()->callJSFunction("activeStart()");
+                if (mCursor.mpInstance != nullptr) {
+                    mCursor.mpInstance->setVisible(false);
+                }
+                mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIGameMenu::updateBanner);
+                static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 4u);
+                b4_8 = 1;
+            }
+        }
+    }
+    return b4_8;
 }
 
 u32 uGUIGameMenu::evCtrlBanner(cControl::Message* msg) {
@@ -916,7 +1567,6 @@ __attribute__((weak)) u32 uGUIGameMenu::evCtrlMove(cControl::Message* msg) {
 }
 
 void uGUIGameMenu::createDialogLogOut(u32 uReqType) {
-    // Approximate from the ELF
     mEndSelectReq = static_cast<SELECT>(uReqType);
     if (mpGUISystemMsg != nullptr) {
         mpGUISystemMsg->mEndType = 0;
@@ -980,13 +1630,11 @@ inline uGUIGameMenu::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u
 
 uGUIGameMenu::MyDTI uGUIGameMenu::DTI("uGUIGameMenu", &::uGUIBase::DTI, 10592ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIGameMenu::MyDTI::newInstance() const {
+MtObject* uGUIGameMenu::MyDTI::newInstance() const {
     return new (16u) uGUIGameMenu;
 }
 
-uGUIGameMenu::stCategoryItem::stCategoryItem() {
-    DDON_STUB("uGUIGameMenu::stCategoryItem::stCategoryItem")
-    /* stub */
+uGUIGameMenu::stCategoryItem::stCategoryItem() : mpInstNull(nullptr), mpInstAnimHit(nullptr), mpInstAnim(nullptr), mpObjTexIcon(nullptr), mpObjTexName(nullptr), mpObjPolyHit(nullptr), mpObjPolyHitDummy(nullptr) {
 }
 
 const MtDTI& uGUIGameMenu::cGameMenuUnitWatcher::getDTI() const {

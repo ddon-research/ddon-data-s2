@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cpInputPad.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -10,6 +11,9 @@
 #include "cpComponent.h"
 #include "cpInput.h"
 #include "../../generated/shared/nDDOMath.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/sCamera.h"
 #include "sContextManager.h"
 #include "../../XFramework/sGUI.h"
@@ -39,9 +43,19 @@ cpInputPad::cpInputPad() {
 cpInputPad::~cpInputPad() {
 }
 
-__attribute__((weak)) void cpInputPad::setup() {
-    DDON_STUB("cpInputPad::setup")
-    /* stub */
+void cpInputPad::setup() {
+    this->cpComponent::setup();
+    if (mpOwner == nullptr) {
+        return;
+    }
+    if (mpOwner->isKindOf(uDDOModel::DTI)) {
+        uDDOModel* pModel = static_cast<uDDOModel*>(mpOwner);
+        if (pModel != nullptr) {
+            if (pModel->getInputPtr() != nullptr) {
+                pModel->getInputPtr()->updateInputInfo.cDelegateCore<void, void (MtObject::*)(cpInput *)>::add(static_cast<MtObject*>(this), &::cpInputPad::updateInputInfo, "");
+            }
+        }
+    }
 }
 
 void cpInputPad::updatePtr() {

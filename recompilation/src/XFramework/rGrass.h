@@ -434,6 +434,16 @@ inline rGrass::cChainGrass::cChainGrass() : mDirection(0.32f, 0.95f, 0.08f) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline f32 rGrass::cChainGrass::getTheta() {
+    // unproven
+    return mTheta;
+}
+
+inline MtVector3 rGrass::cChainGrass::getVelocity() {
+    // unproven
+    return mDirection * mPower;
+}
+
 inline void rGrass::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::rGrass::DTI)->memFree(p_addr);
 }

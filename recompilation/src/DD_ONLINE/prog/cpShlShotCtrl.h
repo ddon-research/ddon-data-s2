@@ -22,6 +22,10 @@ class MtMatrix;
 class MtObject;
 class MtPropertyList;
 class MtVector3;
+class cJob04AttackAirS;
+class cJob04AttackS;
+class cPawnActInterBase;
+class cStateMagicShot;
 class cpObjCollisionBase;
 namespace nHuman { struct stShellRequestInfo; }
 namespace nHuman { struct stShellRequestMsg; }
@@ -45,6 +49,10 @@ using u32 = unsigned int;
 
 class cpShlShotCtrl : public cpComponent
 {
+    friend class cJob04AttackAirS;
+    friend class cJob04AttackS;
+    friend class cPawnActInterBase;
+    friend class cStateMagicShot;
 public:
     enum SHL_NET_STS
     {
@@ -259,6 +267,10 @@ inline void* cpShlShotCtrl::cShlShotReqInfo::operator new(size_t sz, void* p_add
     return p_addr;
 }
 
+inline cpShlShotCtrl::cShlShotReqInfo::~cShlShotReqInfo() {
+    return;
+}
+
 inline s32 cpShlShotCtrl::cShlShotReqInfo::getShotStsPrivate() const {
     return this->mShotSts_Guard;
 }
@@ -267,6 +279,23 @@ inline s32 cpShlShotCtrl::cShlShotReqInfo::getShotStsPrivate() const {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "cpObjCollision.h"
+
+inline void cpShlShotCtrl::updateTargetFromPawnTarget() {
+    mTargetUId = mPawnTargetUId;
+    mLockOnIndex = mPawnLockOnIndex;
+}
+
+inline void cpShlShotCtrl::cShlShotReqInfo::addShotSts(cpShlShotCtrl::SHL_NET_STS sts) {
+    setShotStsPrivate(getShotStsPrivate() | sts);
+}
+
+inline void cpShlShotCtrl::cShlShotReqInfo::setShotSts(cpShlShotCtrl::SHL_NET_STS sts) {
+    setShotStsPrivate(sts);
+}
+
+inline void cpShlShotCtrl::cShlShotReqInfo::setShotStsPrivate(s32 NewValue) {
+    mShotSts_Guard = NewValue;
+}
 
 inline MtAllocator* cpShlShotCtrl::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpShlShotCtrl::DTI);

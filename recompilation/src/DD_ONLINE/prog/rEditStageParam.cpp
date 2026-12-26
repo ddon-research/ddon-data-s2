@@ -2,6 +2,7 @@
 #include <new>
 #include <stdio.h>
 #include <string.h>
+#include <system_error>
 #include "rEditStageParam.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -18,6 +19,9 @@
 #include "cResPath.h"
 #include "../../XFramework/cResource.h"
 #include "../../generated/shared/nDDOIO.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
@@ -35,7 +39,7 @@ MT_CTSTR rEditStageParam::getExt() const {
     return "esp";
 }
 
-__attribute__((weak)) void rEditStageParam::destruct() {
+void rEditStageParam::destruct() {
     for (u32 i = 0; i < mArrayInfoNum; ++i) {
         mpArrayInfo[i].~Info();
     }
@@ -51,7 +55,7 @@ __attribute__((weak)) void rEditStageParam::destruct() {
     mArrayListNum = 0;
 }
 
-__attribute__((weak)) bool rEditStageParam::load(MtStream& in) {
+bool rEditStageParam::load(MtStream& in) {
     MtDataReader r(in, MtDataReader::DEFAULT_BUFFERSIZE);
     if (r.readU32() != 0x707365u) {
         return false;
@@ -88,7 +92,7 @@ __attribute__((weak)) bool rEditStageParam::load(MtStream& in) {
     return true;
 }
 
-__attribute__((weak)) bool rEditStageParam::save(MtStream& out) {
+bool rEditStageParam::save(MtStream& out) {
     MtDataWriter w(out, MtDataWriter::DEFAULT_BUFFERSIZE, MtDataWriter::DEFAULT_LABELSIZE);
     w.writeU32(0x707365u);
     w.writeU32(DATA_VERSION);
@@ -132,14 +136,35 @@ u32 rEditStageParam::getListNum() const {
     return mArrayListNum;
 }
 
-__attribute__((weak)) void rEditStageParam::getStageList(u32 type, MtArray& ar) {
-    DDON_STUB("rEditStageParam::getStageList")
-    /* stub */
+void rEditStageParam::getStageList(u32 type, MtArray& ar) {
+    if (type < getListNum()) {
+        List* p_list = getList(type);
+        if (p_list != nullptr) {
+            for (u32 i = 0; i < 8; i++) {
+                s8 listNo = p_list->getListNo(i);
+                if (listNo < 0) {
+                    break;
+                }
+                if (listNo < static_cast<s8>(getNum())) {
+                    Info* pInfo = getInfo(listNo);
+                    if (pInfo != nullptr) {
+                        ar.add(pInfo);
+                    }
+                }
+            }
+        }
+    }
 }
 
-__attribute__((weak)) s32 rEditStageParam::getStageListNo(u32 type, u32 index) {
-    DDON_STUB("rEditStageParam::getStageListNo")
-    return {};
+s32 rEditStageParam::getStageListNo(u32 type, u32 index) {
+    s32 listNo = 0;
+    if (type < getListNum() && index < 8) {
+        List* p_list = getList(type);
+        if (p_list != nullptr) {
+            listNo = p_list->getListNo(index);
+        }
+    }
+    return listNo;
 }
 
 u32 rEditStageParam::getStageListNum(u32 type) {
@@ -172,14 +197,21 @@ u32 rEditStageParam::getStageListNum(u32 type) {
     return v1_3;
 }
 
-__attribute__((weak)) ARC_TAGID rEditStageParam::getStageArcTagId(u32 type, u32 index) {
-    DDON_STUB("rEditStageParam::getStageArcTagId")
-    return {};
+ARC_TAGID rEditStageParam::getStageArcTagId(u32 type, u32 index) {
+    ARC_TAGID id = 0;
+    if (type < getListNum() && index < 8) {
+        List* p_list = getList(type);
+        if (p_list != nullptr) {
+            s8 listNo = p_list->getListNo(index);
+            if (listNo >= 0) {
+                MtString arc_tag;
+                arc_tag.format("character_edit_%03d", listNo);
+                id = rArchiveListArray::convTagId(arc_tag);
+            }
+        }
+    }
+    return id;
 }
-
-inline rEditStageParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rEditStageParam::MyDTI rEditStageParam::DTI("rEditStageParam", &::cResource::DTI, 144ul, 0u, 0u);
 
 MtObject* rEditStageParam::MyDTI::newInstance() const {
     return new (16u) rEditStageParam;
@@ -234,7 +266,6 @@ bool rEditStageParam::Info::load(MtDataReader& r) {
 }
 
 bool rEditStageParam::Info::save(MtDataWriter& w) {
-    // Approximate from the ELF
     w.writeString(&mModelSdl[0]);
     w.writeString(&mFilterSdl[0]);
     w.writeString(&mLightSdl[0]);
@@ -328,10 +359,6 @@ bool rEditStageParam::Info::isChangeTime() {
     return mWeatherData[0].mHour != mWeatherData[1].mHour;
 }
 
-inline rEditStageParam::Info::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rEditStageParam::Info::MyDTI rEditStageParam::Info::DTI("rEditStageParam::Info", &::MtObject::DTI, 512ul, 0u, 0u);
-
 __attribute__((weak)) MtObject* rEditStageParam::Info::MyDTI::newInstance() const {
     DDON_STUB("rEditStageParam::Info::MyDTI::newInstance")
     return nullptr;
@@ -351,10 +378,6 @@ MtUI* rEditStageParam::Info::WeatherData::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-inline rEditStageParam::Info::WeatherData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rEditStageParam::Info::WeatherData::MyDTI rEditStageParam::Info::WeatherData::DTI("rEditStageParam::Info::WeatherData", &::MtObject::DTI, 24ul, 0u, 0u);
-
 MtObject* rEditStageParam::Info::WeatherData::MyDTI::newInstance() const {
     return new (16u) rEditStageParam::Info::WeatherData;
 }
@@ -373,14 +396,26 @@ static auto ddon_emit_0x01a85340 __attribute__((used)) = &rEditStageParam::List:
 
 static auto ddon_emit_0x01a85350 __attribute__((used)) = &rEditStageParam::List::getListNoNum;
 
-__attribute__((weak)) void rEditStageParam::List::setListNoNum(u32) {
+void rEditStageParam::List::setListNoNum(u32) {
 }
+
+MtObject* rEditStageParam::List::MyDTI::newInstance() const {
+    return new (MtMemoryAllocator::getAllocator(rEditStageParam::List::DTI)->memAlloc(sizeof(rEditStageParam::List), 16u, rEditStageParam::List::DTI.getID())) rEditStageParam::List;
+}
+
+inline rEditStageParam::Info::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rEditStageParam::Info::MyDTI rEditStageParam::Info::DTI("rEditStageParam::Info", &::MtObject::DTI, 512ul, 0u, 0u);
+
+inline rEditStageParam::Info::WeatherData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rEditStageParam::Info::WeatherData::MyDTI rEditStageParam::Info::WeatherData::DTI("rEditStageParam::Info::WeatherData", &::MtObject::DTI, 24ul, 0u, 0u);
 
 inline rEditStageParam::List::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 rEditStageParam::List::MyDTI rEditStageParam::List::DTI("rEditStageParam::List", &::MtObject::DTI, 16ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* rEditStageParam::List::MyDTI::newInstance() const {
-    return new (MtMemoryAllocator::getAllocator(rEditStageParam::List::DTI)->memAlloc(sizeof(rEditStageParam::List), 16u, rEditStageParam::List::DTI.getID())) rEditStageParam::List;
-}
+inline rEditStageParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rEditStageParam::MyDTI rEditStageParam::DTI("rEditStageParam", &::cResource::DTI, 144ul, 0u, 0u);
 

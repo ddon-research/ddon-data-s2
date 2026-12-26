@@ -1,9 +1,9 @@
 // The host extensions: classes a PC file names by its DTI ID that the PS4
 // build lacks (no name of its ELF hashes to the ID), so `MtDTI::from` finds
 // none and the PS4 load cannot go on. The host supplies each one, never the
-// PS4 bundle: a class of its own over the bundle's parent, registered under
-// the file's ID once every static initializer ran (`ddon_fixtures_init`).
-// What it reads is the bundle's code: an extension adds the class and its own
+// PS4 reconstruction: a class of its own over the reconstruction's parent, registered under
+// the file's ID once every static initializer ran (`ddon_engine_init`).
+// What it reads is the reconstruction's code: an extension adds the class and its own
 // members only, from the PC client's season-3 database (`PC_DDON_03040008`,
 // read-only; the addresses below are that executable's), so what its load
 // takes is no PS4 fact. Each file whose run builds one records it
@@ -34,7 +34,7 @@
 //   writes the file's definition back. Exit: as above.
 #pragma once
 
-#include "runtime.h"
+#include "host.h"
 
 #if __has_include("rPriorityThink.h")
 #include "rPriorityThink.h"
@@ -75,7 +75,7 @@ public:
 };
 
 // The catalogue's facts of one class: the file's ID, its name, the host
-// class's size, and its parent in the bundle.
+// class's size, and its parent in the reconstruction.
 struct Row {
     u32 id;
     MT_CTSTR name;
@@ -204,7 +204,7 @@ alignas(ddon_host_extension::Dti<cShlParamSpread>) unsigned char cShlParamSpread
     ddon_host_extension::Dti<cShlParamSpread>)];
 #endif
 
-// Registers every extension whose parent the bundle has.
+// Registers every extension whose parent the reconstruction has.
 void host_extensions_register() {
 #ifdef DDON_HOST_PRIORITY_THINK
     ddon_host_extension::registered<cPrioThkCmdIsPhotoAct>(

@@ -255,6 +255,10 @@ inline cFSMBase::cParamCallMessageFortDef_Common::cParamCallMessageFortDef_Commo
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void cFSMBase::setOwner(MtObject* pOwner) {
+    mpOwner = pOwner;
+}
+
 inline void* cFSMBase::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cFSMBase::DTI)->memAlloc(sz, align, ::cFSMBase::DTI.::MtDTI::getID());
 }

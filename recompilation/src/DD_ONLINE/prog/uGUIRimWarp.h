@@ -26,9 +26,11 @@ class cGUIInstance;
 class cGUIObjMessage;
 class cGUIObjPolygon;
 class cWarpLocation;
+class cpOmOutPost;
 class rGUI;
 class rGUIMessage;
 class rWarpLocation;
+class uGUIGameMenu;
 class uGUISystemMsg;
 
 // Declarations
@@ -46,6 +48,8 @@ using u32 = unsigned int;
 
 class uGUIRimWarp : public uGUIBase
 {
+    friend class cpOmOutPost;
+    friend class uGUIGameMenu;
 public:
     enum
     {
@@ -579,6 +583,29 @@ inline uGUIRimWarp::cHeaderInfo::cHeaderInfo() : uGUIBase::cScrollListInfoBase(0
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline void uGUIRimWarp::adjustListCursor(bool isImmediate) {
+    cListInfo* t1 = getListInfo();
+    if (t1 != nullptr) {
+        mList.mListCtrl.getCursor()->setPosTargetY(t1->mBottomPos - mList.mListOffset + mList.mCursorOffset, isImmediate);
+    }
+}
+
+inline void uGUIRimWarp::clearRequest(u32 flag) {
+    mRequestFlag &= ~flag;
+}
+
+inline uGUIRimWarp::cListInfo* uGUIRimWarp::getListInfo(u32 index) {
+    return static_cast<cListInfo*>(mList.mListCtrl.getInfo(index));
+}
+
+inline uGUIRimWarp::cListInfo* uGUIRimWarp::getListInfo() {
+    return getListInfo(mList.mListCtrl.getCurrentPos());
+}
+
+inline bool uGUIRimWarp::isRequest(u32 flag) {
+    return (mRequestFlag & (1u << flag)) != 0;
+}
 
 inline MtAllocator* uGUIRimWarp::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIRimWarp::DTI);

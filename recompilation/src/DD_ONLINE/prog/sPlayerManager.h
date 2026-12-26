@@ -19,25 +19,37 @@ class MtObject;
 class MtProperty;
 class MtPropertyList;
 class MtUI;
+class aStage;
 class cAreaHit;
 class cContextInstHm;
+class cFSMUnit;
+class cMenuSubMenu;
 class cOcdStatusParamRes;
+class cPlDeadFlow;
+class cpPartnerPawn;
 namespace nHumanBow { class cBowActParam; }
 namespace nJobParam { class cJobInfo; }
+namespace nSessionManager { class cNetSessionManager; }
 class rAdjustParam;
 class rBowActParamList;
 class rOcdStatusParamRes;
 class rPrologueHmStatus;
+class sAIPawnSys;
 class sCameraExt;
 class sEffectExt;
 class sOmManager;
 class sSoundManager;
+class sTalkManager;
 class uBaseModel;
 class uDDOModel;
+class uGUIGaugeEnemy;
 class uGUIGaugeNpc;
+class uGUIGaugeNpcBase;
 class uHuman;
 class uLantern;
+class uOfsMotionCamera;
 class uPlayer;
+class uStageMyRoom;
 
 // Declarations
 class sPlayerManager;
@@ -53,13 +65,25 @@ using u32 = unsigned int;
 
 class sPlayerManager : public sUnitManager
 {
+    friend class aStage;
     friend class cAreaHit;
+    friend class cFSMUnit;
+    friend class cMenuSubMenu;
+    friend class cPlDeadFlow;
+    friend class cpPartnerPawn;
+    friend class nSessionManager::cNetSessionManager;
+    friend class sAIPawnSys;
     friend class sCameraExt;
     friend class sEffectExt;
     friend class sOmManager;
     friend class sSoundManager;
+    friend class sTalkManager;
+    friend class uGUIGaugeEnemy;
     friend class uGUIGaugeNpc;
+    friend class uGUIGaugeNpcBase;
     friend class uLantern;
+    friend class uOfsMotionCamera;
+    friend class uStageMyRoom;
 public:
     enum
     {
@@ -216,6 +240,14 @@ inline uPlayer* sPlayerManager::getMyPlayer() const {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline bool sPlayerManager::isCheckHpMaxOver() const {
+    return mIsCheckHpMaxOver;
+}
+
+inline void sPlayerManager::setIsCheckHpMaxOver(bool flg) {
+    mIsCheckHpMaxOver = flg;
+}
 
 inline void sPlayerManager::setWeakeningTimer(f32 time) {
     mWeakeningTimer = time;

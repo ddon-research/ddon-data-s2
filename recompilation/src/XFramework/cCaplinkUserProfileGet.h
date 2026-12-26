@@ -170,6 +170,47 @@ inline nCaplink::UserProfileGetReqCtx::UserProfileGetReqCtx() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+#include <string.h>
+inline void nCaplink::UserProfileGetAns::setUserProfile(const nCaplink::cUserProfile& user_profile) {
+    memcpy(&mUserProfile, &user_profile, sizeof(mUserProfile));
+}
+
+inline void nCaplink::UserProfileGetReqCtx::setComment(MT_CTSTR comment) {
+    mComment = comment;
+}
+
+inline void nCaplink::UserProfileGetReqCtx::setIcon(MT_CTSTR icon) {
+    mIcon = icon;
+}
+
+inline void nCaplink::UserProfileGetReqCtx::setIcon_s(MT_CTSTR icon_s) {
+    mIcon_s = icon_s;
+}
+
+inline void nCaplink::UserProfileGetReqCtx::setNickname(MT_CTSTR nickname) {
+    mNickname = nickname;
+}
+
+inline void nCaplink::UserProfileGetReqCtx::setProfileSkinUrl(MT_CTSTR profile_skin_url) {
+    mProfileSkinUrl = profile_skin_url;
+}
+
+inline void nCaplink::UserProfileGetReqCtx::setTimelineSkinUrl(MT_CTSTR timeline_skin_url) {
+    mTimelineSkinUrl = timeline_skin_url;
+}
+
+inline void nCaplink::UserProfileGetReqCtx::setUniqueId(MT_CTSTR unique_id) {
+    mUniqueId = unique_id;
+}
+
+inline nCaplink::UserProfileGetReqCtx::JsonParser::JsonParser() {
+    // unproven
+}
+
+inline void nCaplink::UserProfileGetReqCtx::JsonParser::setParent(nCaplink::UserProfileGetReqCtx* parent) {
+    mpParent = parent;
+}
+
 inline void nCaplink::UserProfileGetReqCtx::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCaplink::UserProfileGetReqCtx::DTI)->memFree(p_addr);
 }

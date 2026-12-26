@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <math.h>
+#include <string.h>
 #include <ymath.h>
 #include "cSoundMultiBandEQ.h"
 #include "../MT/MtDTI.h"
@@ -9,6 +10,7 @@
 #include "../MT/MtObject.h"
 #include "../MT/MtProperty.h"
 #include "../MT/MtPropertyList.h"
+#include "../generated/shared/nSound.constants.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
@@ -17,24 +19,106 @@ const MtDTI& cSoundMultiBandEQ::getDTI() const {
     return cSoundMultiBandEQ::DTI;
 }
 
-__attribute__((weak)) void cSoundMultiBandEQ::setEQParam(u32 unit) {
-    DDON_STUB("cSoundMultiBandEQ::setEQParam")
-    /* stub */
+void cSoundMultiBandEQ::setEQParam(u32 unit) {
+    if (getUnitEnable(unit)) {
+        switch (unit) {
+            case LOW:
+                switch (mLowType) {
+                    case EQFT_PEQ:
+                        setPeakingEQ(unit);
+                        break;
+                    case EQFT_LSF:
+                        setLSF();
+                        break;
+                    case EQFT_HPF:
+                        setHPF();
+                        break;
+                }
+                break;
+            case HIGH:
+                switch (mHighType) {
+                    case EQFT_PEQ:
+                        setPeakingEQ(unit);
+                        break;
+                    case EQFT_LPF:
+                        setLPF();
+                        break;
+                    case EQFT_HSF:
+                        setHSF();
+                        break;
+                }
+                break;
+            default:
+                setPeakingEQ(unit);
+                break;
+        }
+    }
 }
 
-__attribute__((weak)) void cSoundMultiBandEQ::computeAllUnit(f32* * ppSampleBuffer, u32 sampleNum) {
-    DDON_STUB("cSoundMultiBandEQ::computeAllUnit")
-    /* stub */
+void cSoundMultiBandEQ::computeAllUnit(f32* * ppSampleBuffer, u32 sampleNum) {
+    for (u32 ch = 0; ch < mChannelNum; ch++) {
+        f32* pSampleBuffer = ppSampleBuffer[ch];
+        for (u32 i = 0; i < sampleNum; i++) {
+            MtVector4 r = mCoefficient[1] * mPastData[ch][0];
+            r += mCoefficient[2] * mPastData[ch][1];
+            r += mCoefficient[3] * mPastData[ch][2];
+            r += mCoefficient[4] * mPastData[ch][3];
+            mPastData[ch][1] = mPastData[ch][0];
+            mPastData[ch][3] = mPastData[ch][2];
+            f32 dst = *pSampleBuffer;
+            for (u32 j = 0; j < 4; j++) {
+                mPastData[ch][0][j] = dst;
+                dst *= mCoefficient[0][j];
+                dst += r[j];
+                if (fabsf(dst) < 0.000001f) {
+                    dst = 0.0f;
+                }
+                mPastData[ch][2][j] = dst;
+            }
+            *pSampleBuffer = dst;
+            pSampleBuffer++;
+        }
+    }
 }
 
-__attribute__((weak)) void cSoundMultiBandEQ::computeSingleUnit(f32* * ppSampleBuffer, u32 sampleNum, u32 unit_num) {
-    DDON_STUB("cSoundMultiBandEQ::computeSingleUnit")
-    /* stub */
+void cSoundMultiBandEQ::computeSingleUnit(f32* * ppSampleBuffer, u32 sampleNum, u32 unit_num) {
+    const MtVector4 coef1((&mCoefficient[1].x)[unit_num], (&mCoefficient[2].x)[unit_num], (&mCoefficient[3].x)[unit_num], (&mCoefficient[4].x)[unit_num]);
+    for (u32 ch = 0; ch < mChannelNum; ch++) {
+        f32* pSampleBuffer = ppSampleBuffer[ch];
+        for (u32 i = 0; i < sampleNum; i++) {
+            const MtVector4& past = mPastData[ch][unit_num];
+            f32* pPast = &mPastData[ch][unit_num].x;
+            f32 r = coef1.x * past.x + coef1.y * past.y + coef1.z * past.z + coef1.w * past.w;
+            pPast[1] = pPast[0];
+            pPast[3] = pPast[2];
+            f32 dst = *pSampleBuffer;
+            pPast[0] = dst;
+            dst *= (&mCoefficient[0].x)[unit_num];
+            dst += r;
+            if (fabsf(dst) < 0.000001f) {
+                dst = 0.0f;
+            }
+            pPast[2] = dst;
+            *pSampleBuffer = dst;
+            pSampleBuffer++;
+        }
+    }
 }
 
 cSoundMultiBandEQ::cSoundMultiBandEQ() {
-    DDON_STUB("cSoundMultiBandEQ::cSoundMultiBandEQ")
-    /* stub */
+    mBypass = false;
+    mEnable = false;
+    memset(mPastData, 0, sizeof(mPastData));
+    mUnitEnable = 0;
+    mLowType = EQFT_PEQ;
+    mHighType = EQFT_PEQ;
+    mFreq = MtVector4(100.0f, 400.0f, 1000.0f, 4000.0f);
+    mGain = MtVector4::Zero;
+    mQ = MtVector4(0.707106769f, 0.707106769f, 0.707106769f, 0.707106769f);
+    setBypassCoefficient(LOW);
+    setBypassCoefficient(MIDLOW);
+    setBypassCoefficient(MIDHIGH);
+    setBypassCoefficient(HIGH);
 }
 
 cSoundMultiBandEQ::~cSoundMultiBandEQ() {
@@ -44,14 +128,23 @@ void cSoundMultiBandEQ::setChannelNum(u32 num) {
     mChannelNum = num;
 }
 
-__attribute__((weak)) void cSoundMultiBandEQ::setBypass(bool b) {
-    DDON_STUB("cSoundMultiBandEQ::setBypass")
-    /* stub */
+void cSoundMultiBandEQ::setBypass(bool b) {
+    mBypass = b;
+    if (b) {
+        return;
+    }
+    memset(mPastData, 0, 512ul);
 }
 
-__attribute__((weak)) void cSoundMultiBandEQ::setEnable(bool b) {
-    DDON_STUB("cSoundMultiBandEQ::setEnable")
-    /* stub */
+void cSoundMultiBandEQ::setEnable(bool b) {
+    mEnable = b;
+    if (b) {
+        if (mUnitEnable == 0) {
+            memset(mPastData, 0, 512ul);
+        }
+    } else {
+        memset(mPastData, 0, 512ul);
+    }
 }
 
 bool cSoundMultiBandEQ::getBypass() const {
@@ -71,9 +164,8 @@ bool cSoundMultiBandEQ::isAnyEnable() const {
     return false;
 }
 
-__attribute__((weak)) void cSoundMultiBandEQ::setLowEnable(bool b) {
-    DDON_STUB("cSoundMultiBandEQ::setLowEnable")
-    /* stub */
+void cSoundMultiBandEQ::setLowEnable(bool b) {
+    setUnitEnable(LOW, b);
 }
 
 void cSoundMultiBandEQ::setLowFreq(f32 freq) {
@@ -92,7 +184,6 @@ void cSoundMultiBandEQ::setLowQ(f32 q) {
 }
 
 bool cSoundMultiBandEQ::getLowEnable() const {
-    // Approximate from the ELF
     return static_cast<bool>(mUnitEnable & 1u);
 }
 
@@ -117,28 +208,23 @@ cSoundMultiBandEQ::EQ_FILTER_TYPE cSoundMultiBandEQ::getLowType() const {
     return mLowType;
 }
 
-__attribute__((weak)) void cSoundMultiBandEQ::setMidLowEnable(bool b) {
-    DDON_STUB("cSoundMultiBandEQ::setMidLowEnable")
-    /* stub */
+void cSoundMultiBandEQ::setMidLowEnable(bool b) {
+    setUnitEnable(MIDLOW, b);
 }
 
-__attribute__((weak)) void cSoundMultiBandEQ::setMidLowFreq(f32 freq) {
-    DDON_STUB("cSoundMultiBandEQ::setMidLowFreq")
-    /* stub */
+void cSoundMultiBandEQ::setMidLowFreq(f32 freq) {
+    setUnitFreq(MIDLOW, freq);
 }
 
-__attribute__((weak)) void cSoundMultiBandEQ::setMidLowGain(f32 gain) {
-    DDON_STUB("cSoundMultiBandEQ::setMidLowGain")
-    /* stub */
+void cSoundMultiBandEQ::setMidLowGain(f32 gain) {
+    setUnitGain(MIDLOW, gain);
 }
 
-__attribute__((weak)) void cSoundMultiBandEQ::setMidLowQ(f32 q) {
-    DDON_STUB("cSoundMultiBandEQ::setMidLowQ")
-    /* stub */
+void cSoundMultiBandEQ::setMidLowQ(f32 q) {
+    setUnitQ(MIDLOW, q);
 }
 
 bool cSoundMultiBandEQ::getMidLowEnable() const {
-    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 664)) & 2) >> 1);
 }
 
@@ -154,28 +240,23 @@ f32 cSoundMultiBandEQ::getMidLowQ() const {
     return mQ.y;
 }
 
-__attribute__((weak)) void cSoundMultiBandEQ::setMidHighEnable(bool b) {
-    DDON_STUB("cSoundMultiBandEQ::setMidHighEnable")
-    /* stub */
+void cSoundMultiBandEQ::setMidHighEnable(bool b) {
+    setUnitEnable(MIDHIGH, b);
 }
 
-__attribute__((weak)) void cSoundMultiBandEQ::setMidHighFreq(f32 freq) {
-    DDON_STUB("cSoundMultiBandEQ::setMidHighFreq")
-    /* stub */
+void cSoundMultiBandEQ::setMidHighFreq(f32 freq) {
+    setUnitFreq(MIDHIGH, freq);
 }
 
-__attribute__((weak)) void cSoundMultiBandEQ::setMidHighGain(f32 gain) {
-    DDON_STUB("cSoundMultiBandEQ::setMidHighGain")
-    /* stub */
+void cSoundMultiBandEQ::setMidHighGain(f32 gain) {
+    setUnitGain(MIDHIGH, gain);
 }
 
-__attribute__((weak)) void cSoundMultiBandEQ::setMidHighQ(f32 q) {
-    DDON_STUB("cSoundMultiBandEQ::setMidHighQ")
-    /* stub */
+void cSoundMultiBandEQ::setMidHighQ(f32 q) {
+    setUnitQ(MIDHIGH, q);
 }
 
 bool cSoundMultiBandEQ::getMidHighEnable() const {
-    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 664)) & 4) >> 2);
 }
 
@@ -191,9 +272,8 @@ f32 cSoundMultiBandEQ::getMidHighQ() const {
     return mQ.z;
 }
 
-__attribute__((weak)) void cSoundMultiBandEQ::setHighEnable(bool b) {
-    DDON_STUB("cSoundMultiBandEQ::setHighEnable")
-    /* stub */
+void cSoundMultiBandEQ::setHighEnable(bool b) {
+    setUnitEnable(HIGH, b);
 }
 
 void cSoundMultiBandEQ::setHighFreq(f32 freq) {
@@ -212,7 +292,6 @@ void cSoundMultiBandEQ::setHighQ(f32 q) {
 }
 
 bool cSoundMultiBandEQ::getHighEnable() const {
-    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 664)) & 8) >> 3);
 }
 
@@ -237,9 +316,13 @@ cSoundMultiBandEQ::EQ_FILTER_TYPE cSoundMultiBandEQ::getHighType() const {
     return mHighType;
 }
 
-__attribute__((weak)) void cSoundMultiBandEQ::setLowUnit(bool enable, cSoundMultiBandEQ::EQ_FILTER_TYPE type, f32 freq, f32 gain, f32 q) {
-    DDON_STUB("cSoundMultiBandEQ::setLowUnit")
-    /* stub */
+void cSoundMultiBandEQ::setLowUnit(bool enable, cSoundMultiBandEQ::EQ_FILTER_TYPE type, f32 freq, f32 gain, f32 q) {
+    setUnitEnable(LOW, enable);
+    mLowType = type;
+    mFreq.x = freq;
+    mGain.x = gain;
+    mQ.x = q;
+    setEQParam(LOW);
 }
 
 __attribute__((weak)) void cSoundMultiBandEQ::setMidLowUnit(bool enable, f32 freq, f32 gain, f32 q) {
@@ -252,9 +335,13 @@ __attribute__((weak)) void cSoundMultiBandEQ::setMidHighUnit(bool enable, f32 fr
     /* stub */
 }
 
-__attribute__((weak)) void cSoundMultiBandEQ::setHighUnit(bool enable, cSoundMultiBandEQ::EQ_FILTER_TYPE type, f32 freq, f32 gain, f32 q) {
-    DDON_STUB("cSoundMultiBandEQ::setHighUnit")
-    /* stub */
+void cSoundMultiBandEQ::setHighUnit(bool enable, cSoundMultiBandEQ::EQ_FILTER_TYPE type, f32 freq, f32 gain, f32 q) {
+    setUnitEnable(HIGH, enable);
+    mHighType = type;
+    mFreq.w = freq;
+    mGain.w = gain;
+    mQ.w = q;
+    setEQParam(HIGH);
 }
 
 void cSoundMultiBandEQ::createProperty(MtPropertyList& s) {
@@ -290,8 +377,167 @@ cSoundMultiBandEQ::MyDTI cSoundMultiBandEQ::DTI("cSoundMultiBandEQ", &::MtObject
 
 s32 cSoundMultiBandEQ::mEnableUnitTable[16] = {-1, 0, 1, -1, 2, -1, -1, -1, 3, -1, -1, -1, -1, -1, -1, -1};
 
-__attribute__((weak)) MtObject* cSoundMultiBandEQ::MyDTI::newInstance() const {
-    DDON_STUB("cSoundMultiBandEQ::MyDTI::newInstance")
-    return nullptr;
+MtObject* cSoundMultiBandEQ::MyDTI::newInstance() const {
+    return new (16u) cSoundMultiBandEQ;
+}
+
+inline bool cSoundMultiBandEQ::getUnitEnable(u32 unit) const {
+    return (mUnitEnable & (1 << unit)) != 0;
+}
+
+inline f32 cSoundMultiBandEQ::getUnitFreq(u32 unit) const {
+    // unproven
+    return (&mFreq.x)[unit];
+}
+
+inline f32 cSoundMultiBandEQ::getUnitGain(u32 unit) const {
+    // unproven
+    return (&mGain.x)[unit];
+}
+
+inline f32 cSoundMultiBandEQ::getUnitQ(u32 unit) const {
+    // unproven
+    return (&mQ.x)[unit];
+}
+
+inline void* cSoundMultiBandEQ::operator new(size_t sz, u32 align) {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::cSoundMultiBandEQ::DTI)->memAlloc(sz, align, ::cSoundMultiBandEQ::DTI.::MtDTI::mID);
+}
+
+inline void cSoundMultiBandEQ::setBypassCoefficient(u32 unit) {
+    (&mCoefficient[0].x)[unit] = 1.0f;
+    (&mCoefficient[1].x)[unit] = 0.0f;
+    (&mCoefficient[2].x)[unit] = 0.0f;
+    (&mCoefficient[3].x)[unit] = 0.0f;
+    (&mCoefficient[4].x)[unit] = 0.0f;
+}
+
+inline void cSoundMultiBandEQ::setCoefficient(u32 unit, f32 a0, f32 a1, f32 a2, f32 b0, f32 b1, f32 b2) {
+    // unproven
+    f32 inv = 1.0f / b0;
+    (&mCoefficient[0].x)[unit] = a0 * inv;
+    (&mCoefficient[1].x)[unit] = a1 * inv;
+    (&mCoefficient[2].x)[unit] = a2 * inv;
+    (&mCoefficient[3].x)[unit] = -(b1 * inv);
+    (&mCoefficient[4].x)[unit] = -(b2 * inv);
+}
+
+inline void cSoundMultiBandEQ::setHPF() {
+    f32 freq = getUnitFreq(LOW);
+    if (freq > 23900.0f) {
+        freq = 23900.0f;
+    }
+    f32 w = freq * (2.0f * 3.14159265f) / 48000.0f;
+    f32 sn = sinf(w);
+    f32 cs = cosf(w);
+    f32 alpha = sn / (2.0f * 0.707106769f);
+    setCoefficient(LOW, (1.0f + cs) / 2.0f, -(1.0f + cs), (1.0f + cs) / 2.0f, 1.0f + alpha, -2.0f * cs, 1.0f - alpha);
+}
+
+inline void cSoundMultiBandEQ::setHSF() {
+    f32 freq = getUnitFreq(HIGH);
+    if (freq > 23900.0f) {
+        freq = 23900.0f;
+    }
+    f32 w = freq * (2.0f * 3.14159265f) / 48000.0f;
+    f32 sn = sinf(w);
+    f32 cs = cosf(w);
+    f32 alpha = sn / (2.0f * 0.707106769f);
+    f32 a = powf(10.0f, getUnitGain(HIGH) / 40.0f);
+    f32 beta = 2.0f * sqrtf(a) * alpha;
+    setCoefficient(HIGH,
+        a * ((a + 1.0f) + (a - 1.0f) * cs + beta),
+        -2.0f * a * ((a - 1.0f) + (a + 1.0f) * cs),
+        a * ((a + 1.0f) + (a - 1.0f) * cs - beta),
+        (a + 1.0f) - (a - 1.0f) * cs + beta,
+        2.0f * ((a - 1.0f) - (a + 1.0f) * cs),
+        (a + 1.0f) - (a - 1.0f) * cs - beta);
+}
+
+inline void cSoundMultiBandEQ::setLPF() {
+    f32 freq = getUnitFreq(HIGH);
+    if (freq > 23900.0f) {
+        freq = 23900.0f;
+    }
+    f32 w = freq * (2.0f * 3.14159265f) / 48000.0f;
+    f32 sn = sinf(w);
+    f32 cs = cosf(w);
+    f32 alpha = sn / (2.0f * 0.707106769f);
+    setCoefficient(HIGH, (1.0f - cs) / 2.0f, 1.0f - cs, (1.0f - cs) / 2.0f, 1.0f + alpha, -2.0f * cs, 1.0f - alpha);
+}
+
+inline void cSoundMultiBandEQ::setLSF() {
+    f32 freq = getUnitFreq(LOW);
+    if (freq > 23900.0f) {
+        freq = 23900.0f;
+    }
+    f32 w = freq * (2.0f * 3.14159265f) / 48000.0f;
+    f32 sn = sinf(w);
+    f32 cs = cosf(w);
+    f32 alpha = sn / (2.0f * 0.707106769f);
+    f32 a = powf(10.0f, getUnitGain(LOW) / 40.0f);
+    f32 beta = 2.0f * sqrtf(a) * alpha;
+    setCoefficient(LOW,
+        a * ((a + 1.0f) - (a - 1.0f) * cs + beta),
+        2.0f * a * ((a - 1.0f) - (a + 1.0f) * cs),
+        a * ((a + 1.0f) - (a - 1.0f) * cs - beta),
+        (a + 1.0f) + (a - 1.0f) * cs + beta,
+        -2.0f * ((a - 1.0f) + (a + 1.0f) * cs),
+        (a + 1.0f) + (a - 1.0f) * cs - beta);
+}
+
+inline void cSoundMultiBandEQ::setPeakingEQ(u32 unit) {
+    f32 freq = getUnitFreq(unit);
+    if (freq > 23900.0f) {
+        freq = 23900.0f;
+    }
+    f32 w = freq * (2.0f * 3.14159265f) / 48000.0f;
+    f32 sn = sinf(w);
+    f32 cs = cosf(w);
+    f32 alpha = sn / (2.0f * getUnitQ(unit));
+    f32 a = powf(10.0f, getUnitGain(unit) / 40.0f);
+    setCoefficient(unit, 1.0f + alpha * a, -2.0f * cs, 1.0f - alpha * a, 1.0f + alpha / a, -2.0f * cs, 1.0f - alpha / a);
+}
+
+inline void cSoundMultiBandEQ::setUnitEnable(u32 unit, bool b) {
+    // unproven
+    bool old_order = mEnableUnitTable[mUnitEnable] < 0;
+    bool clear_past = false;
+    if (b) {
+        if (!getUnitEnable(unit)) {
+            mUnitEnable |= 1 << unit;
+            setEQParam(unit);
+            clear_past = true;
+        }
+    } else {
+        mUnitEnable &= ~(1 << unit);
+        setBypassCoefficient(unit);
+    }
+    if (!mEnable || mUnitEnable == 0) {
+        memset(mPastData, 0, sizeof(mPastData));
+    }
+    bool new_order = mEnableUnitTable[mUnitEnable] < 0;
+    if (old_order != new_order) {
+        memset(mPastData, 0, sizeof(mPastData));
+    }
+    if (clear_past) {
+        memset(mPastData, 0, sizeof(mPastData));
+    }
+}
+
+inline void cSoundMultiBandEQ::setUnitFreq(u32 unit, f32 freq) {
+    (&mFreq.x)[unit] = freq;
+    setEQParam(unit);
+}
+
+inline void cSoundMultiBandEQ::setUnitGain(u32 unit, f32 gain) {
+    (&mGain.x)[unit] = gain;
+    setEQParam(unit);
+}
+
+inline void cSoundMultiBandEQ::setUnitQ(u32 unit, f32 q) {
+    (&mQ.x)[unit] = q;
+    setEQParam(unit);
 }
 

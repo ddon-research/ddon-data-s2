@@ -83,6 +83,8 @@ public:
 public:
     class Context
     {
+        friend class cParticleManager;
+        friend class sGpuParticle;
     public:
         enum MODE
         {
@@ -230,6 +232,7 @@ public:
 public:
     class PacketBuffer
     {
+        friend class sGpuParticle;
     public:
         PacketBuffer(u32 vb_size, u32 ib_size, u32 tvb_size, u32 tib_size);
         ~PacketBuffer();
@@ -280,6 +283,7 @@ public:
 public:
     class ContextInfParticle : public sGpuParticle::Context
     {
+        friend class sGpuParticle;
     public:
         enum PATH_TYPE
         {
@@ -434,6 +438,7 @@ public:
 public:
     class ContextParticle : public sGpuParticle::Context
     {
+        friend class sGpuParticle;
     public:
         virtual s32 allocateParticle(cDraw* p_draw);  // vtable slot 1
         virtual s32 setParticle(cDraw* p_draw, const sGpuParticle::Particle& particle);  // vtable slot 2
@@ -446,6 +451,7 @@ public:
 public:
     class ContextPoint : public sGpuParticle::Context
     {
+        friend class sGpuParticle;
     public:
         virtual s32 setTexture(cDraw* p_draw, rTexture* p_tex, const MtPoint& base_pos, u32 size, u32 row_num, u32 total_num);  // vtable slot 0
         virtual s32 allocateParticle(cDraw* p_draw);  // vtable slot 1
@@ -458,6 +464,7 @@ public:
 public:
     class ContextLine : public sGpuParticle::Context
     {
+        friend class sGpuParticle;
     public:
         virtual s32 setTexture(cDraw* p_draw, rTexture* p_tex, const MtPoint& base_pos, u32 size, u32 row_num, u32 total_num);  // vtable slot 0
         virtual s32 allocateParticle(cDraw* p_draw);  // vtable slot 1
@@ -471,6 +478,7 @@ public:
 public:
     class ContextPolyline : public sGpuParticle::Context
     {
+        friend class sGpuParticle;
     public:
         struct PolylineCtx;
     public:
@@ -605,9 +613,155 @@ inline sGpuParticle::sGpuParticle() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+#include "cDraw.h"
+#include "nPrim.h"
+
+inline sGpuParticle* sGpuParticle::getInstance() {
+    return mpInstance;
+}
+
+inline void sGpuParticle::setDepthBlendDistance(f32 near_sz, f32 near_ez, f32 far_sz, f32 far_ez) {
+    mNearStart = near_sz;
+    mNearEnd = near_ez;
+    mFarStart = far_sz;
+    mFarEnd = far_ez;
+}
+
+inline s32 sGpuParticle::Context::setLvCorrection(cDraw* p_draw, const sGpuParticle::Context::LvCorrection& lv_corr) {
+    mDrawCtx[p_draw->mJobThreadIndex].lv_correction = lv_corr;
+    return 0;
+}
+
+inline sGpuParticle::Context::LvCorrection::LvCorrection(f32 i_min, f32 i_max, s32 i_att, MtFloat3 col) : lv_min(i_min), lv_max(i_max), atten(i_att), color_const(col) {
+}
+
+inline void sGpuParticle::ContextPolyline::calcTexCoord(MtVector4* tc1, MtVector4* tc2, const nPrim::Rect& rect) {
+    f32 x0 = rect.x;
+    f32 x1 = rect.x + rect.w;
+    f32 y0 = rect.y;
+    f32 y1 = rect.y + rect.h;
+    *tc1 = MtVector4(x0, y0, x1, y0);
+    *tc2 = MtVector4(x0, y1, x1, y1);
+}
+
+inline u16* sGpuParticle::PacketBuffer::allocIndexBuffer(u32 size, u32* offset) {
+    if (mIBOffset + size > mIBSize) {
+        *offset = 0;
+        return nullptr;
+    }
+    u16* ret = mpCurrentIB;
+    *offset = mIBOffset;
+    mpCurrentIB = reinterpret_cast<u16*>(reinterpret_cast<char*>(mpCurrentIB) + size);
+    mIBOffset += size;
+    mUsedIBSize += size;
+    return ret;
+}
+
+inline u16* sGpuParticle::PacketBuffer::allocTempIndexBuffer(u32 size) {
+    if (mUsedTempIBSize + size > mTempIBSize) {
+        return nullptr;
+    }
+    u16* ret = mpCurrTempIB;
+    mpCurrTempIB = reinterpret_cast<u16*>(reinterpret_cast<char*>(mpCurrTempIB) + size);
+    mUsedTempIBSize += size;
+    return ret;
+}
+
+inline void* sGpuParticle::PacketBuffer::allocTempVertexBuffer(u32 size) {
+    // unproven
+    if (mUsedTempVBSize + size > mTempVBSize) {
+        return nullptr;
+    }
+    void* ret = mpCurrTempVB;
+    mpCurrTempVB = static_cast<char*>(mpCurrTempVB) + size;
+    mUsedTempVBSize += size;
+    return ret;
+}
+
+inline void* sGpuParticle::PacketBuffer::allocVertexBuffer(u32 size, u32* offset) {
+    if (mVBOffset + size > mVBSize) {
+        *offset = 0;
+        return nullptr;
+    }
+    void* ret = mpCurrentVB;
+    *offset = mVBOffset;
+    mpCurrentVB = static_cast<char*>(mpCurrentVB) + size;
+    mVBOffset += size;
+    mUsedVBSize += size;
+    return ret;
+}
+
+inline u32 sGpuParticle::PacketBuffer::getIBSize() const {
+    // unproven
+    return mIBSize;
+}
+
+inline u32 sGpuParticle::PacketBuffer::getTempIBSize() const {
+    // unproven
+    return mTempIBSize;
+}
+
+inline u32 sGpuParticle::PacketBuffer::getTempVBSize() const {
+    // unproven
+    return mTempVBSize;
+}
+
+inline u32 sGpuParticle::PacketBuffer::getVBSize() const {
+    // unproven
+    return mVBSize;
+}
+
+inline void sGpuParticle::PacketBuffer::operator delete(void* p_addr) {
+    // unproven
+    ::MtMemoryAllocator::getAllocator(::sGpuParticle::DTI)->memFree(p_addr);
+}
+
+inline void* sGpuParticle::PacketBuffer::operator new(size_t sz) {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::sGpuParticle::DTI)->memAlloc(sz, 16u, ::sGpuParticle::DTI.::MtDTI::mID);
+}
+
+inline sGpuParticle::Particle::Particle(const MtFloat3& i_pos, const MtColor& i_color, u32 i_scale, u32 i_index, u32 i_intensity, u32 i_rot) {
+    // unproven
+    this->pos = i_pos;
+    this->color = i_color;
+    this->scale = i_scale;
+    this->index = i_index;
+    this->hdr_intensity = i_intensity;
+    this->rotation = i_rot;
+}
+
+inline void sGpuParticle::Particle::setPolylineTangent(const MtVector3& tangent) {
+    MtVector3 t0 = tangent * 127.5f;
+    pl_tangent_x = static_cast<u32>(t0.x);
+    pl_tangent_y = static_cast<u32>(t0.y);
+    pl_tangent_z = static_cast<u32>(t0.z);
+}
+
+inline void sGpuParticle::Particle::setPolylineTexCoord(s32 u, s32 v) {
+    pl_texcoord[0] = u;
+    pl_texcoord[1] = v;
+}
+
+inline u32 sGpuParticle::StaticBuffer::getIndexBufferSize() const {
+    return mTempIndexBufferSize;
+}
+
+inline u32 sGpuParticle::StaticBuffer::getVertexBufferSize() const {
+    return mTempVertexBufferSize;
+}
+
+inline void sGpuParticle::StaticBuffer::operator delete(void* p_addr) {
+    // unproven
+    ::MtMemoryAllocator::getAllocator(::sGpuParticle::DTI)->memFree(p_addr);
+}
 
 inline void sGpuParticle::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sGpuParticle::DTI)->memFree(p_addr);
+}
+
+inline void* sGpuParticle::Context::operator new(size_t sz) {
+    return ::MtMemoryAllocator::getAllocator(::sGpuParticle::DTI)->memAlloc(sz, 16u, ::sGpuParticle::DTI.::MtDTI::mID);
 }
 
 inline void sGpuParticle::Context::operator delete(void* p_addr) {

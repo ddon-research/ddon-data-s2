@@ -7,7 +7,6 @@
 #endif
 
 void nCharacterData::stCharacterName::clearName() {
-    // Approximate from the ELF
     mLastName[7] = 0;
     mLastName[8] = 0;
     mLastName[3] = 0;
@@ -33,16 +32,11 @@ void nCharacterData::stCharacterName::clearName() {
 }
 
 bool nCharacterData::stEquipData::checkEquipCategory(nCharacterData::EQUIP_SLOT_TYPE category) const {
-    // Approximate from the ELF
-    u32 index = 0;
-    const nCharacterData::EQUIP_SLOT_TYPE* p2 = ::nCharacterData::stEquipData::mEquipTbl;
-    do {
-        if ((*p2) == category) {
+    for (u32 index = 0; index < 15; index++) {
+        if (mEquipTbl[index] == category) {
             return true;
         }
-        index += 1u;
-        p2 += static_cast<int>(1);
-    } while (index <= 14u);
+    }
     return false;
 }
 
@@ -56,64 +50,164 @@ __attribute__((weak)) void nCharacterData::stEquipData::setEquipToItemParam(u8 c
     /* stub */
 }
 
-__attribute__((weak)) u32 nCharacterData::stEquipData::getEquip(const u8 category, const u8 type) const {
-    DDON_STUB("nCharacterData::stEquipData::getEquip")
-    return {};
+u32 nCharacterData::stEquipData::getEquip(const u8 category, const u8 type) const {
+    if (type > 1) {
+        return 0;
+    }
+    if (!checkEquipCategory(static_cast<nCharacterData::EQUIP_SLOT_TYPE>(category))) {
+        return 0;
+    }
+    return mEquip[type][convEquipCateToIndex(static_cast<nCharacterData::EQUIP_SLOT_TYPE>(category))];
 }
 
-__attribute__((weak)) void nCharacterData::stEquipData::setEquip(u8 category, u32 item, const u8 type) {
-    DDON_STUB("nCharacterData::stEquipData::setEquip")
-    /* stub */
+void nCharacterData::stEquipData::setEquip(u8 category, u32 item, const u8 type) {
+    if (type > 1) {
+        return;
+    }
+    if (!checkEquipCategory(static_cast<nCharacterData::EQUIP_SLOT_TYPE>(category))) {
+        return;
+    }
+    u32& itemRef = mEquip[type][convEquipCateToIndex(static_cast<nCharacterData::EQUIP_SLOT_TYPE>(category))];
+    itemRef = item;
+    if (type == 0) {
+        if (!checkEquipVisual()) {
+            mEquip[1][convEquipCateToIndex(static_cast<nCharacterData::EQUIP_SLOT_TYPE>(category))] = 0;
+        }
+    }
 }
 
-__attribute__((weak)) u32 nCharacterData::stEquipData::getPreset(const u8 preset, const u8 category, const u8 type) const {
-    DDON_STUB("nCharacterData::stEquipData::getPreset")
-    return {};
+u32 nCharacterData::stEquipData::getPreset(const u8 preset, const u8 category, const u8 type) const {
+    if (preset >= 10 || type >= 2) {
+        return 0;
+    }
+    if (!checkEquipCategory(static_cast<nCharacterData::EQUIP_SLOT_TYPE>(category))) {
+        return 0;
+    }
+    return mPreset[preset][type][convEquipCateToIndex(static_cast<nCharacterData::EQUIP_SLOT_TYPE>(category))];
 }
 
-__attribute__((weak)) void nCharacterData::stEquipData::setPreset(u8 preset, u8 category, u32 item, const u8 type) {
-    DDON_STUB("nCharacterData::stEquipData::setPreset")
-    /* stub */
+void nCharacterData::stEquipData::setPreset(u8 preset, u8 category, u32 item, const u8 type) {
+    if (preset > 9 || type > 1) {
+        return;
+    }
+    u32 t0 = 0;
+    while (stEquipData::mEquipTbl[t0] != category) {
+        if (++t0 > 14) {
+            return;
+        }
+    }
+    u8 index = 0;
+    for (u32 t1 = 0; t1 <= 14; t1++) {
+        if (stEquipData::mEquipTbl[t1] == category) {
+            index = static_cast<u8>(t1);
+            break;
+        }
+    }
+    mPreset[preset][type][index] = item;
 }
 
-__attribute__((weak)) u32 nCharacterData::stEquipData::getElementParam(const u8 category, const u8 no, const u8 type) const {
-    DDON_STUB("nCharacterData::stEquipData::getElementParam")
-    return {};
+u32 nCharacterData::stEquipData::getElementParam(const u8 category, const u8 no, const u8 type) const {
+    if (no > 3) {
+        return 0;
+    }
+    if (!checkEquipCategory(static_cast<nCharacterData::EQUIP_SLOT_TYPE>(category))) {
+        return 0;
+    }
+    return mElementParam[type][convEquipCateToIndex(static_cast<nCharacterData::EQUIP_SLOT_TYPE>(category))][no];
 }
 
-__attribute__((weak)) void nCharacterData::stEquipData::setElementParam(u8 category, u32 item, u8 no, const u8 type) {
-    DDON_STUB("nCharacterData::stEquipData::setElementParam")
-    /* stub */
+void nCharacterData::stEquipData::setElementParam(u8 category, u32 item, u8 no, const u8 type) {
+    if (no > 3) {
+        return;
+    }
+    if (!checkEquipCategory(static_cast<nCharacterData::EQUIP_SLOT_TYPE>(category))) {
+        return;
+    }
+    u32& itemRef = mElementParam[type][convEquipCateToIndex(static_cast<nCharacterData::EQUIP_SLOT_TYPE>(category))][no];
+    itemRef = item;
 }
 
-__attribute__((weak)) u32 nCharacterData::stEquipData::getCraftParam(const u8 category, const u8 type) const {
-    DDON_STUB("nCharacterData::stEquipData::getCraftParam")
-    return {};
+u32 nCharacterData::stEquipData::getCraftParam(const u8 category, const u8 type) const {
+    u32 t0 = 0;
+    while (stEquipData::mEquipTbl[t0] != category) {
+        if (++t0 > 14) {
+            return 0;
+        }
+    }
+    u8 index = 0;
+    for (u32 t1 = 0; t1 <= 14; t1++) {
+        if (stEquipData::mEquipTbl[t1] == category) {
+            index = static_cast<u8>(t1);
+            break;
+        }
+    }
+    return mCraftParam[type][index];
 }
 
-__attribute__((weak)) void nCharacterData::stEquipData::setCraftParam(u8 category, u32 param, const u8 type) {
-    DDON_STUB("nCharacterData::stEquipData::setCraftParam")
-    /* stub */
+void nCharacterData::stEquipData::setCraftParam(u8 category, u32 param, const u8 type) {
+    u32 t0 = 0;
+    while (stEquipData::mEquipTbl[t0] != category) {
+        if (++t0 > 14) {
+            return;
+        }
+    }
+    u8 index = 0;
+    for (u32 t1 = 0; t1 <= 14; t1++) {
+        if (stEquipData::mEquipTbl[t1] == category) {
+            index = static_cast<u8>(t1);
+            break;
+        }
+    }
+    mCraftParam[type][index] = param;
 }
 
-__attribute__((weak)) void nCharacterData::stEquipData::setColor(u8 category, u32 param, u8 type) {
-    DDON_STUB("nCharacterData::stEquipData::setColor")
-    /* stub */
+void nCharacterData::stEquipData::setColor(u8 category, u32 param, u8 type) {
+    if (type > 1) {
+        return;
+    }
+    if (!checkEquipCategory(static_cast<nCharacterData::EQUIP_SLOT_TYPE>(category))) {
+        return;
+    }
+    u8& paramRef = mColorNo[type][convEquipCateToIndex(static_cast<nCharacterData::EQUIP_SLOT_TYPE>(category))];
+    paramRef = param;
+    if (type == 0) {
+        if (!checkEquipVisual()) {
+            mColorNo[1][convEquipCateToIndex(static_cast<nCharacterData::EQUIP_SLOT_TYPE>(category))] = 0;
+        }
+    }
 }
 
-__attribute__((weak)) u32 nCharacterData::stEquipData::getColor(const u8 category, u8 type) const {
-    DDON_STUB("nCharacterData::stEquipData::getColor")
-    return {};
+u32 nCharacterData::stEquipData::getColor(const u8 category, u8 type) const {
+    if (!checkEquipCategory(static_cast<nCharacterData::EQUIP_SLOT_TYPE>(category))) {
+        return 0;
+    }
+    return mColorNo[type][convEquipCateToIndex(static_cast<nCharacterData::EQUIP_SLOT_TYPE>(category))];
 }
 
-__attribute__((weak)) void nCharacterData::stEquipData::setExp(u8 category, u32 exp, u8 type) {
-    DDON_STUB("nCharacterData::stEquipData::setExp")
-    /* stub */
+void nCharacterData::stEquipData::setExp(u8 category, u32 exp, u8 type) {
+    if (type > 1) {
+        return;
+    }
+    if (!checkEquipCategory(static_cast<nCharacterData::EQUIP_SLOT_TYPE>(category))) {
+        return;
+    }
+    u32& expRef = mExp[type][convEquipCateToIndex(static_cast<nCharacterData::EQUIP_SLOT_TYPE>(category))];
+    expRef = exp;
+    if (type == 0) {
+        if (!checkEquipVisual()) {
+            mExp[1][convEquipCateToIndex(static_cast<nCharacterData::EQUIP_SLOT_TYPE>(category))] = 0;
+        }
+    }
 }
 
-__attribute__((weak)) u32 nCharacterData::stEquipData::getExp(const u8 category, u8 type) const {
-    DDON_STUB("nCharacterData::stEquipData::getExp")
-    return {};
+u32 nCharacterData::stEquipData::getExp(const u8 category, u8 type) const {
+    if (type > 1) {
+        return 0;
+    }
+    if (!checkEquipCategory(static_cast<nCharacterData::EQUIP_SLOT_TYPE>(category))) {
+        return 0;
+    }
+    return mExp[type][convEquipCateToIndex(static_cast<nCharacterData::EQUIP_SLOT_TYPE>(category))];
 }
 
 void nCharacterData::stEquipData::setJobItem(u32 itemNo, nCharacterData::ARROW_EQUIP no) {
@@ -127,7 +221,6 @@ void nCharacterData::stEquipData::setJobItem(u32 itemNo, nCharacterData::ARROW_E
 }
 
 u32 nCharacterData::stEquipData::getJobItem(nCharacterData::ARROW_EQUIP no) const {
-    // Approximate from the ELF
     if (no != ::nCharacterData::ARROW_EQUIP_1) {
         if (no == ::nCharacterData::ARROW_EQUIP_2) {
             return mJobEquip[1];

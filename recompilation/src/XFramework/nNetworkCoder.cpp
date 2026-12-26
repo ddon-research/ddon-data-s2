@@ -14,16 +14,22 @@ nNetwork::Coder::Coder(MtStream& stream) : mMemory(static_cast<void*>(nullptr), 
 }
 
 nNetwork::Coder::~Coder() {
-    DDON_STUB("nNetwork::Coder::~Coder")
-    /* stub */
+    flushBit();
 }
 
-__attribute__((weak)) void nNetwork::Coder::writeU16(u16 n) {
-    DDON_STUB("nNetwork::Coder::writeU16")
-    /* stub */
+void nNetwork::Coder::writeU16(u16 n) {
+    u16 val = MtNetByteOrder::hostToNet16(n);
+    if (!mIsOverflow) {
+        const u32 t0 = mStream.getLength();
+        if (t0 < mStream.getPosition() + 2) {
+            mIsOverflow = true;
+            return;
+        }
+    }
+    mStream.write(&val, 2);
 }
 
-__attribute__((weak)) void nNetwork::Coder::writeU32(u32 n) {
+void nNetwork::Coder::writeU32(u32 n) {
     u32 val = MtNetByteOrder::hostToNet32(n);
     if (!mIsOverflow && mStream.getLength() < mStream.getPosition() + 4) {
         mIsOverflow = true;
@@ -32,7 +38,7 @@ __attribute__((weak)) void nNetwork::Coder::writeU32(u32 n) {
     }
 }
 
-__attribute__((weak)) void nNetwork::Coder::writeU64(u64 n) {
+void nNetwork::Coder::writeU64(u64 n) {
     u64 val = MtNetByteOrder::hostToNet64(n);
     if (!mIsOverflow && mStream.getLength() < mStream.getPosition() + 8) {
         mIsOverflow = true;
@@ -41,7 +47,7 @@ __attribute__((weak)) void nNetwork::Coder::writeU64(u64 n) {
     }
 }
 
-__attribute__((weak)) void nNetwork::Coder::writeF32(f32 n) {
+void nNetwork::Coder::writeF32(f32 n) {
     u32 val = MtNetByteOrder::hostToNet32(*reinterpret_cast<u32*>(&n));
     if (!mIsOverflow && mStream.getLength() < mStream.getPosition() + static_cast<u32>(sizeof(val))) {
         mIsOverflow = true;
@@ -50,7 +56,7 @@ __attribute__((weak)) void nNetwork::Coder::writeF32(f32 n) {
     mStream.write(&val, sizeof(val));
 }
 
-__attribute__((weak)) void nNetwork::Coder::writeF64(f64 n) {
+void nNetwork::Coder::writeF64(f64 n) {
     u64 val = MtNetByteOrder::hostToNet64(*reinterpret_cast<u64*>(&n));
     if (!mIsOverflow && mStream.getLength() < mStream.getPosition() + static_cast<u32>(sizeof(val))) {
         mIsOverflow = true;
@@ -59,19 +65,37 @@ __attribute__((weak)) void nNetwork::Coder::writeF64(f64 n) {
     mStream.write(&val, sizeof(val));
 }
 
-__attribute__((weak)) void nNetwork::Coder::writeU32V(u32 val) {
-    DDON_STUB("nNetwork::Coder::writeU32V")
-    /* stub */
+void nNetwork::Coder::writeU32V(u32 val) {
+    u8 buf[8];
+    u32 length = 0;
+    while (val > 0x7f) {
+        buf[length++] = static_cast<u8>(val | 0x80);
+        val >>= 7;
+    }
+    buf[length++] = static_cast<u8>(val & 0x7f);
+    if (!mIsOverflow && mStream.getLength() < mStream.getPosition() + length) {
+        mIsOverflow = true;
+    } else {
+        mStream.write(buf, length);
+    }
 }
 
-__attribute__((weak)) void nNetwork::Coder::writeBit32(u32 bit, u32 width) {
-    DDON_STUB("nNetwork::Coder::writeBit32")
-    /* stub */
+void nNetwork::Coder::writeBit32(u32 bit, u32 width) {
+    for (u32 w = 0; w < width; w++) {
+        mTempBuffer |= ((bit >> w) & 1) << mBitOffset++;
+        if (mBitOffset == 8) {
+            flushBit();
+        }
+    }
 }
 
-__attribute__((weak)) void nNetwork::Coder::writeBit64(u64 bit, u32 width) {
-    DDON_STUB("nNetwork::Coder::writeBit64")
-    /* stub */
+void nNetwork::Coder::writeBit64(u64 bit, u32 width) {
+    for (u32 w = 0; w < width; w++) {
+        mTempBuffer |= ((bit >> w) & 1) << mBitOffset++;
+        if (mBitOffset == 8) {
+            flushBit();
+        }
+    }
 }
 
 nNetwork::Decoder::Decoder(MtStream& stream) : mMemory(static_cast<void*>(nullptr), 0u, 1u), mStream(stream) {
@@ -83,7 +107,7 @@ nNetwork::Decoder::Decoder(MtStream& stream) : mMemory(static_cast<void*>(nullpt
 nNetwork::Decoder::~Decoder() {
 }
 
-__attribute__((weak)) u16 nNetwork::Decoder::readU16() {
+u16 nNetwork::Decoder::readU16() {
     u16 val = 0;
     if (mStream.read(&val, sizeof(val)) != sizeof(val)) {
         mIsDrain = true;
@@ -91,7 +115,7 @@ __attribute__((weak)) u16 nNetwork::Decoder::readU16() {
     return MtNetByteOrder::netToHost16(val);
 }
 
-__attribute__((weak)) u32 nNetwork::Decoder::readU32() {
+u32 nNetwork::Decoder::readU32() {
     u32 val = 0;
     if (mStream.read(&val, sizeof(val)) != sizeof(val)) {
         mIsDrain = true;
@@ -99,7 +123,7 @@ __attribute__((weak)) u32 nNetwork::Decoder::readU32() {
     return MtNetByteOrder::netToHost32(val);
 }
 
-__attribute__((weak)) u64 nNetwork::Decoder::readU64() {
+u64 nNetwork::Decoder::readU64() {
     u64 val = 0;
     if (mStream.read(&val, sizeof(val)) != sizeof(val)) {
         mIsDrain = true;
@@ -107,7 +131,7 @@ __attribute__((weak)) u64 nNetwork::Decoder::readU64() {
     return MtNetByteOrder::netToHost64(val);
 }
 
-__attribute__((weak)) f32 nNetwork::Decoder::readF32() {
+f32 nNetwork::Decoder::readF32() {
     u32 val = 0;
     if (mStream.read(&val, sizeof(val)) != sizeof(val)) {
         mIsDrain = true;
@@ -117,7 +141,7 @@ __attribute__((weak)) f32 nNetwork::Decoder::readF32() {
     return fval;
 }
 
-__attribute__((weak)) f64 nNetwork::Decoder::readF64() {
+f64 nNetwork::Decoder::readF64() {
     u64 val = 0;
     if (mStream.read(&val, sizeof(val)) != sizeof(val)) {
         mIsDrain = true;
@@ -127,18 +151,47 @@ __attribute__((weak)) f64 nNetwork::Decoder::readF64() {
     return fval;
 }
 
-__attribute__((weak)) u32 nNetwork::Decoder::readU32V() {
-    DDON_STUB("nNetwork::Decoder::readU32V")
-    return {};
+u32 nNetwork::Decoder::readU32V() {
+    u32 val = 0;
+    u32 length = 0;
+    u8 temp;
+    while ((temp = readU8()) & 0x80) {
+        val += (temp & 0x7f) << (length * 7);
+        length++;
+    }
+    val += temp << (length * 7);
+    return val;
 }
 
-__attribute__((weak)) u32 nNetwork::Decoder::readBit32(u32 width) {
-    DDON_STUB("nNetwork::Decoder::readBit32")
-    return {};
+u32 nNetwork::Decoder::readBit32(u32 width) {
+    u32 val = 0;
+    for (u32 w = 0; w < width; w++) {
+        if (mBitOffset == 8) {
+            u8 t0 = 0;
+            if (mStream.read(&t0, 1) != 1) {
+                mIsDrain = true;
+            }
+            mTempBuffer = t0;
+            mBitOffset = 0;
+        }
+        val |= ((mTempBuffer >> mBitOffset++) & 1) << w;
+    }
+    return val;
 }
 
-__attribute__((weak)) u64 nNetwork::Decoder::readBit64(u32 width) {
-    DDON_STUB("nNetwork::Decoder::readBit64")
-    return {};
+u64 nNetwork::Decoder::readBit64(u32 width) {
+    u64 val = 0;
+    for (u32 w = 0; w < width; w++) {
+        if (mBitOffset == 8) {
+            u8 byte = 0;
+            if (mStream.read(&byte, 1) != 1) {
+                mIsDrain = true;
+            }
+            mTempBuffer = byte;
+            mBitOffset = 0;
+        }
+        val |= static_cast<u64>((mTempBuffer >> mBitOffset++) & 1) << w;
+    }
+    return val;
 }
 

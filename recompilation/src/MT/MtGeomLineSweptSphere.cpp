@@ -29,57 +29,65 @@ void MtGeomLineSweptSphere::createPropertyList(MtPropertyList& s) {
     this->MtGeomCapsule::createProperty(s);
 }
 
-__attribute__((weak)) bool MtGeomLineSweptSphere::isFind(const MtSphere& sphere, const MtVector3& v, MtContact* pContact) const {
-    DDON_STUB("MtGeomLineSweptSphere::isFind")
-    return {};
+bool MtGeomLineSweptSphere::isFind(const MtSphere& sphere, const MtVector3& v, MtContact* pContact) const {
+    const MtSphere s0 = mCapsule.getSpherePoint0();
+    const MtVector3 v0 = mCapsule.p1 - mCapsule.p0;
+    return MtCollision::find(s0, sphere, v0, nullptr, pContact, nullptr);
 }
 
-__attribute__((weak)) bool MtGeomLineSweptSphere::isFind(const MtCapsule& capsule, const MtVector3& v, MtContact* pContact) const {
-    DDON_STUB("MtGeomLineSweptSphere::isFind")
-    return {};
+bool MtGeomLineSweptSphere::isFind(const MtCapsule& capsule, const MtVector3& v, MtContact* pContact) const {
+    const MtSphere s0 = mCapsule.getSpherePoint0();
+    const MtVector3 v0 = mCapsule.p1 - mCapsule.p0;
+    return MtCollision::find(s0, capsule, v0, nullptr, pContact, nullptr);
 }
 
-__attribute__((weak)) bool MtGeomLineSweptSphere::isFind(const MtAABB& aabb, const MtVector3& v, MtContact* pContact) const {
-    DDON_STUB("MtGeomLineSweptSphere::isFind")
-    return {};
+bool MtGeomLineSweptSphere::isFind(const MtAABB& aabb, const MtVector3& v, MtContact* pContact) const {
+    const MtSphere s0 = mCapsule.getSpherePoint0();
+    const MtVector3 v0 = mCapsule.p1 - mCapsule.p0;
+    return MtCollision::find(s0, aabb, v0, nullptr, pContact, nullptr);
 }
 
-__attribute__((weak)) bool MtGeomLineSweptSphere::isFind(const MtOBB& obb, const MtVector3& v, MtContact* pContact) const {
-    DDON_STUB("MtGeomLineSweptSphere::isFind")
-    return {};
+bool MtGeomLineSweptSphere::isFind(const MtOBB& obb, const MtVector3& v, MtContact* pContact) const {
+    const MtSphere s0 = mCapsule.getSpherePoint0();
+    const MtVector3 v0 = mCapsule.p1 - mCapsule.p0;
+    return MtCollision::find(s0, obb, v0, nullptr, pContact, nullptr);
 }
 
-__attribute__((weak)) bool MtGeomLineSweptSphere::isFind(const MtPlane& plane, const MtVector3& v, MtContact* pContact) const {
-    DDON_STUB("MtGeomLineSweptSphere::isFind")
-    return {};
+bool MtGeomLineSweptSphere::isFind(const MtPlane& plane, const MtVector3& v, MtContact* pContact) const {
+    const MtSphere s0 = mCapsule.getSpherePoint0();
+    const MtVector3 v0 = mCapsule.p1 - mCapsule.p0;
+    return MtCollision::find(s0, plane, v0, nullptr, pContact, nullptr);
 }
 
-__attribute__((weak)) bool MtGeomLineSweptSphere::isFind(const MtPlaneXZ& planeXZ, const MtVector3& v, MtContact* pContact) const {
-    DDON_STUB("MtGeomLineSweptSphere::isFind")
-    return {};
+bool MtGeomLineSweptSphere::isFind(const MtPlaneXZ& planeXZ, const MtVector3& v, MtContact* pContact) const {
+    const MtSphere s0 = mCapsule.getSpherePoint0();
+    const MtVector3 v0 = mCapsule.p1 - mCapsule.p0;
+    return MtCollision::find(s0, planeXZ, v0, nullptr, pContact, nullptr);
 }
 
-__attribute__((weak)) bool MtGeomLineSweptSphere::isFind(const MtTriangle& tri, const MtVector3& v, MtContact* pContact) const {
-    DDON_STUB("MtGeomLineSweptSphere::isFind")
-    return {};
+bool MtGeomLineSweptSphere::isFind(const MtTriangle& tri, const MtVector3& v, MtContact* pContact) const {
+    const MtSphere s0 = mCapsule.getSpherePoint0();
+    const MtVector3 v0 = mCapsule.p1 - mCapsule.p0;
+    return MtCollision::find(s0, tri, v0, nullptr, pContact, nullptr);
 }
 
-__attribute__((weak)) bool MtGeomLineSweptSphere::isContact(const MtSphere& sphere, const MtVector3& v, const MtVector3& v1, MtContact* pContact0, MtContact* pContact1) const {
-    DDON_STUB("MtGeomLineSweptSphere::isContact")
-    return {};
+bool MtGeomLineSweptSphere::isContact(const MtSphere& sphere, const MtVector3& v, const MtVector3& v1, MtContact* pContact0, MtContact* pContact1) const {
+    const MtSphere s0 = mCapsule.getSpherePoint0();
+    const MtVector3 v0 = mCapsule.p1 - mCapsule.p0;
+    return MtCollision::contact(s0, sphere, v0, v1, nullptr, pContact0, pContact1);
 }
 
-__attribute__((weak)) bool MtGeomLineSweptSphere::isContact(const MtCapsule& capsule, const MtVector3& v, const MtVector3& v1, MtContact* pContact0, MtContact* pContact1) const {
-    DDON_STUB("MtGeomLineSweptSphere::isContact")
-    return {};
+bool MtGeomLineSweptSphere::isContact(const MtCapsule& capsule, const MtVector3& v, const MtVector3& v1, MtContact* pContact0, MtContact* pContact1) const {
+    const MtSphere s0 = mCapsule.getSpherePoint0();
+    const MtVector3 v0 = mCapsule.p1 - mCapsule.p0;
+    return MtCollision::contact(s0, capsule, v0, v1, nullptr, pContact0, pContact1);
 }
 
 inline MtGeomLineSweptSphere::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 MtGeomLineSweptSphere::MyDTI MtGeomLineSweptSphere::DTI("MtGeomLineSweptSphere", &::MtGeomCapsule::DTI, 64ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* MtGeomLineSweptSphere::MyDTI::newInstance() const {
-    DDON_STUB("MtGeomLineSweptSphere::MyDTI::newInstance")
-    return nullptr;
+MtObject* MtGeomLineSweptSphere::MyDTI::newInstance() const {
+    return new (16) MtGeomLineSweptSphere;
 }
 

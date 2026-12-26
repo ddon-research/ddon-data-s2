@@ -154,6 +154,13 @@ inline void* cFSMOrder::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void cFSMOrder::setAHStarter(u32 starter) {
+    mAHStarter = starter;
+}
+
+inline cFSMOrder::cLotLog::cLotLog(s32 StageNo, s32 LotNo) : mStageNo(StageNo), mLotNo(LotNo) {
+}
+
 inline MtAllocator* cFSMOrder::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cFSMOrder::DTI);
 }

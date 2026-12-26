@@ -19,11 +19,26 @@ class MtDTI;
 class MtObject;
 class MtPropertyList;
 class MtVector3;
+class cHumanActEnemyClimbEnd;
+class cHumanActGetOffLadderSummit;
+class cHumanActSitChairBegin;
+class cHumanActSitChairSuccess;
+class cHumanActSlipSlope;
+class cHumanActTouchAct;
+class cHumanActTouchActLoop;
+class cHumanActWallClimbBase;
+class cHumanActWallClimbBeginTop;
+class cJob01Custom13CancelAttack;
+class cStateActCaught;
 class cStateActEnemyClimb;
 class cWallHitInfo;
+class cpEnemySbc;
+class uCharacter;
 class uDDOModel;
 class uEnemy;
+class uHuman;
 class uNpc;
+class uPlayer;
 
 // Declarations
 class cGroundAttrInfo;
@@ -86,10 +101,25 @@ public:
 
 class cpScrCollision : public cpComponent
 {
+    friend class cHumanActEnemyClimbEnd;
+    friend class cHumanActGetOffLadderSummit;
+    friend class cHumanActSitChairBegin;
+    friend class cHumanActSitChairSuccess;
+    friend class cHumanActSlipSlope;
+    friend class cHumanActTouchAct;
+    friend class cHumanActTouchActLoop;
+    friend class cHumanActWallClimbBase;
+    friend class cHumanActWallClimbBeginTop;
+    friend class cJob01Custom13CancelAttack;
+    friend class cStateActCaught;
     friend class cStateActEnemyClimb;
+    friend class cpEnemySbc;
+    friend class uCharacter;
     friend class uDDOModel;
     friend class uEnemy;
+    friend class uHuman;
     friend class uNpc;
+    friend class uPlayer;
 public:
     enum
     {
@@ -263,6 +293,27 @@ inline void cpScrCollision::offNoAngleCapsule() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline void cpScrCollision::offFlag(u32 flag) {
+    mFlag &= ~flag;
+}
+
+inline void cpScrCollision::onFlag(u32 flag) {
+    mFlag |= flag;
+}
+
+inline void cpScrCollision::setCapsule(const MtCapsule& capsule) {
+    mCap = capsule;
+}
+
+inline void cpScrCollision::setEnableFall(bool IsFall) {
+    mIsEnableFall = IsFall;
+    mIsSleep = false;
+}
+
+inline void cpScrCollision::setSleep(bool slp) {
+    mIsSleep = slp;
+}
 
 inline void* cGroundAttrInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cGroundAttrInfo::DTI)->memAlloc(sz, align, ::cGroundAttrInfo::DTI.::MtDTI::getID());

@@ -20,7 +20,10 @@ class MtString;
 class MtTime;
 class MtUI;
 struct _SceKernelSema;
+class cResource;
 struct pthread;
+class rSwingModel;
+class sCapture;
 
 // Declarations
 class MtFile;
@@ -43,6 +46,7 @@ using u64 = __uint64_t;
 
 class MtFile : public MtObject
 {
+    friend class sCapture;
 public:
     enum MODE
     {
@@ -110,6 +114,7 @@ public:
 public:
     class AsyncThreadPool
     {
+        friend class MtFile;
     public:
         enum
         {
@@ -142,6 +147,8 @@ public:
 public:
     class FileInfo : public MtObject
     {
+        friend class cResource;
+        friend class rSwingModel;
     public:
         enum ATTR
         {
@@ -355,6 +362,23 @@ inline void* MtFile::FileInfo::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "MtAllocator.h"
 #include "MtMemoryAllocator.h"
+
+inline MT_CTSTR MtFile::FileInfo::getName() const {
+    return mName;
+}
+
+inline bool MtFile::FileInfo::isDirectory() const {
+    return (mAttr & ATTR_DIRECTORY) != 0;
+}
+
+inline MtFile::RealPath::operator const char *() const {
+    // unproven
+    return mPath;
+}
+
+inline MtFile::RealPath::~RealPath() {
+    // unproven
+}
 
 inline void MtFile::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::MtFile::DTI)->memFree(p_addr);

@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uGUIAim.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtColor.h"
@@ -20,6 +21,9 @@
 #include "nDDOUtility.h"
 #include "../../XFramework/nGUI.h"
 #include "../../generated/shared/nGUIAim.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/sGUI.h"
@@ -34,6 +38,9 @@
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
+
+using u32 = unsigned int;
+void GUIAIM_TARGET_MARKER_SAFE_END(u32& targetMarkerId);
 
 static const f32 MAGIC_BOW_SIGHT_COLORS1[3][4] = {
     {0x1p+0f, 0x1p+0f, 0x1p+0f, 0x1p+0f},
@@ -125,7 +132,6 @@ void uGUIAim::onMagicBowShot() {
 }
 
 u32 uGUIAim::setTargetMarker(nGUIAim::TARGET_MARKER_TYPE targetMarkerType, nDDOModel::LOCKON_TARGET_TYPE lockOnTargetType, const MtVector3& targetPos) {
-    // Approximate from the ELF
     for (unsigned int i0_0 = 0; i0_0 <= 15u; i0_0 = i0_0 + 1u) {
         if (mTargetMarkers.elems[i0_0].mpINST_current != nullptr) {
             if (mTargetMarkers.elems[i0_0].mState == uGUIAim::cTargetMarker::STATE_NUM) {
@@ -174,7 +180,6 @@ __attribute__((weak)) bool uGUIAim::fixCameraRelatedScreenPos() {
 }
 
 void uGUIAim::adjustScale() {
-    // Approximate from the ELF
     f32 fScaleRate = getScaleForDefaultResolution(1.0f);
     switch (static_cast<unsigned int>(mMode - 2)) {
         case 0:
@@ -312,7 +317,6 @@ MtObject* uGUIAim::MyDTI::newInstance() const {
 }
 
 void uGUIAim::cTargetMarker::setup(uGUIBase* guiBase, cGUIInstAnimation* pINST_maker, cGUIInstAnimation* pINST_seaker_maker, cGUIInstAnimation* pINST_earcher_maker) {
-    // Approximate from the ELF
     if (guiBase != nullptr) {
         if (pINST_maker != nullptr) {
             cGUIInstance* t0 = guiBase->ManageDuplicate(static_cast<cGUIInstance*>(pINST_maker), pINST_maker->getParent());
@@ -407,5 +411,13 @@ __attribute__((weak)) bool uGUIAim::cTargetMarker::start(nGUIAim::TARGET_MARKER_
 __attribute__((weak)) void uGUIAim::cTargetMarker::update(uPlayer* player) {
     DDON_STUB("uGUIAim::cTargetMarker::update")
     /* stub */
+}
+
+void GUIAIM_TARGET_MARKER_SAFE_END(u32& targetMarkerId) {
+    if ((targetMarkerId) == 0xFFFFFFFFu) {
+        return;
+    }
+    static_cast<sGUIExt*>(sGUI::getInstance())->endAimTargetMarker(targetMarkerId);
+    targetMarkerId = 0xFFFFFFFF;
 }
 

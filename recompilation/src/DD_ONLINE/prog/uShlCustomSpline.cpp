@@ -1,12 +1,16 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uShlCustomSpline.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
 #include "cContextPlayerInfo.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nHumanMsg.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "uDDOModel.h"
 #include "uHuman.h"
 #include "uShlBase.h"
@@ -54,12 +58,7 @@ void cShlParamCustomSpline::copy(const cShlParamBase* pParamBase) {
     mMyCustomSkillId = pParam->mMyCustomSkillId;
 }
 
-inline cShlParamCustomSpline::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cShlParamCustomSpline::MyDTI cShlParamCustomSpline::DTI("cShlParamCustomSpline", &::cShlParamSpline::DTI, 560ul, 0u, 0u);
-
 MtObject* cShlParamCustomSpline::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cShlParamCustomSpline;
 }
 
@@ -79,11 +78,15 @@ void uShlCustomSpline::updateSub() {
     }
 }
 
+MtObject* uShlCustomSpline::MyDTI::newInstance() const {
+    return new (16u) uShlCustomSpline;
+}
+
 inline uShlCustomSpline::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uShlCustomSpline::MyDTI uShlCustomSpline::DTI("uShlCustomSpline", &::uShlSpline::DTI, 11472ul, 0u, 0u);
 
-MtObject* uShlCustomSpline::MyDTI::newInstance() const {
-    return new (16u) uShlCustomSpline;
-}
+inline cShlParamCustomSpline::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cShlParamCustomSpline::MyDTI cShlParamCustomSpline::DTI("cShlParamCustomSpline", &::cShlParamSpline::DTI, 560ul, 0u, 0u);
 

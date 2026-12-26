@@ -44,6 +44,7 @@ using u8 = unsigned char;
 
 class cKeyCustom : public MtObject
 {
+    friend class nMenuKeyConfig::KeyListItems;
     friend class sInputManager;
 public:
     class MyDTI;
@@ -364,8 +365,16 @@ inline void cKeyCustom::clrSoloExcludeModifierKey() {
     this->mSoloExcludeModifierKey = 0;
 }
 
+inline bool cKeyCustom::isKbmNoChange() {
+    return (this->mStR.mKbmNoChange & 1) != 0;
+}
+
 inline nKeyCustom::OVERLAP_GROUP cKeyCustom::getOverlapGroup() {
     return this->mOverlapGroup;
+}
+
+inline bool cKeyCustom::isOverlap() const {
+    return this->mOverlapKeyCustom != static_cast<nKeyCustom::KB_CUSTOM>(0);
 }
 
 inline void cKeyCustom::clearKey() {
@@ -385,10 +394,118 @@ inline void* cKeyCustomManager::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline cKeyCustom::cKeyCustom() {
+    mSt.mKbcIndex = 0;
+    mStR.mKbmNo2Stroke = 0;
+    mStR.mPadBothMode = 0;
+    mStR.mPadding03 = 0;
+    mStR.mKbmBothMode = 0;
+    mStR.mPadding00 = 0;
+    mOverlapGroup = nKeyCustom::OVERLAP_GRP_NOTHING;
+    mOverlapKeyCustom = nKeyCustom::KEY_CUSTOM_NOTHING;
+    mSt.mPad2 = 0x3f;
+    clrSoloExcludeModifierKey();
+    mSt.mKbmFlag = 0;
+    mSt.mPadFlag = 0;
+    mSt.mPad = 0x3f;
+    clearKey();
+    mSt.mJobId = 0xff;
+}
+
+inline void cKeyCustom::changeBtn(const sMouse::BUTTON btn) {
+    mSt.mBtn = btn;
+    if (mSt.mBtn != 0) {
+        setValidBtn(true);
+        mSt.mKey = 0;
+        setValidKey(false);
+    }
+}
+
+inline void cKeyCustom::changeKey(const sKeyboard::KB_TYPE kb) {
+    mSt.mKey = kb;
+    if (mSt.mKey != 0) {
+        setValidKey(true);
+        mSt.mBtn = 0;
+        setValidBtn(false);
+    }
+}
+
+inline bool cKeyCustom::checkSoloExcludeModifierKey(nKeyCustom::EXCLUDE_MODIFIER_KEY bit) {
+    return (mSoloExcludeModifierKey & bit) != 0;
+}
+
+inline MtAllocator* cKeyCustom::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
+inline bool cKeyCustom::isKbmNoBlank() {
+    return mStR.mKbmNoBlank;
+}
+
+inline bool cKeyCustom::isToggleSetting() {
+    return mSt.mToggle;
+}
+
+inline void* cKeyCustom::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, DTI.getID());
+}
+
+inline cKeyCustom& cKeyCustom::operator=(const cKeyCustom& custom) {
+    mSt = custom.mSt;
+    mStR = custom.mStR;
+    mOverlapGroup = custom.mOverlapGroup;
+    return *this;
+}
+
+inline void cKeyCustom::setAlt(bool flag) {
+    mSt.mAlt = flag;
+}
+
+inline void cKeyCustom::setCtrl(bool flag) {
+    mSt.mCtrl = flag;
+}
+
+inline void cKeyCustom::setShift(bool flag) {
+    mSt.mShift = flag;
+}
+
+inline void cKeyCustom::setValidBtn(bool flag) {
+    mSt.mValidBtn = flag;
+}
+
+inline void cKeyCustom::setValidKey(bool flag) {
+    mSt.mValidKey = flag;
+}
+
+inline cKeyCustom* cKeyCustomManager::getData(u32 kb) {
+    return mCustomArray.at(kb);
+}
+
+inline nKeyCustom::OVERLAP_GROUP cKeyCustomManager::getOverlapGroup(u32 kb) {
+    return mCustomArray.at(kb)->getOverlapGroup();
+}
+
+inline bool cKeyCustomManager::isSoloExcludeModifierKey(u32 kb, nKeyCustom::EXCLUDE_MODIFIER_KEY key) {
+    return mCustomArray.at(kb)->checkSoloExcludeModifierKey(key);
+}
+
+inline bool cKeyCustomManager::isToggleSetting(u32 kb) {
+    return mCustomArray.at(kb)->isToggleSetting();
+}
+
+inline void cKeyCustomManager::setUserName(MT_CTSTR str) {
+    mUserName = str;
+}
+
 inline void cKeyCustom::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cKeyCustom::DTI)->memFree(p_addr);
 }
 
 inline MtAllocator* cKeyCustomManager::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cKeyCustomManager::DTI);
+}
+
+inline void cKeyCustomManager::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cKeyCustomManager::DTI)->memFree(p_addr);
 }

@@ -567,6 +567,14 @@ inline rStageCustomPartsEx::FilterEx::~FilterEx() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* rStageCustomPartsEx::ColorFog::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::rStageCustomPartsEx::ColorFog::DTI);
+}
+
+inline void* rStageCustomPartsEx::ColorFog::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::rStageCustomPartsEx::ColorFog::DTI.getID());
+}
+
 inline void* rStageCustomPartsEx::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rStageCustomPartsEx::DTI)->memAlloc(sz, align, ::rStageCustomPartsEx::DTI.::MtDTI::getID());
 }
@@ -579,8 +587,20 @@ inline void* rStageCustomPartsEx::Pattern::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rStageCustomPartsEx::Pattern::DTI)->memAlloc(sz, align, ::rStageCustomPartsEx::Pattern::DTI.::MtDTI::getID());
 }
 
+inline void rStageCustomPartsEx::Pattern::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::rStageCustomPartsEx::Pattern::DTI)->memFree(p_addr);
+}
+
+inline void rStageCustomPartsEx::ColorFog::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::rStageCustomPartsEx::ColorFog::DTI)->memFree(p_addr);
+}
+
 inline void* rStageCustomPartsEx::HemiSphLight::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rStageCustomPartsEx::HemiSphLight::DTI)->memAlloc(sz, align, ::rStageCustomPartsEx::HemiSphLight::DTI.::MtDTI::getID());
+}
+
+inline void rStageCustomPartsEx::HemiSphLight::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::rStageCustomPartsEx::HemiSphLight::DTI)->memFree(p_addr);
 }
 
 inline rStageCustomPartsEx::HemiSphLight::HemiSphLight() {
@@ -604,6 +624,10 @@ inline rStageCustomPartsEx::HemiSphLight::HemiSphLight() {
 
 inline void* rStageCustomPartsEx::InfiLight::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rStageCustomPartsEx::InfiLight::DTI)->memAlloc(sz, align, ::rStageCustomPartsEx::InfiLight::DTI.::MtDTI::getID());
+}
+
+inline void rStageCustomPartsEx::InfiLight::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::rStageCustomPartsEx::InfiLight::DTI)->memFree(p_addr);
 }
 
 inline rStageCustomPartsEx::InfiLight::InfiLight() {
@@ -635,4 +659,8 @@ inline void rStageCustomPartsEx::InfoEx::operator delete(void* p_addr) {
 
 inline void* rStageCustomPartsEx::FilterEx::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rStageCustomPartsEx::FilterEx::DTI)->memAlloc(sz, align, ::rStageCustomPartsEx::FilterEx::DTI.::MtDTI::getID());
+}
+
+inline void rStageCustomPartsEx::FilterEx::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::rStageCustomPartsEx::FilterEx::DTI)->memFree(p_addr);
 }

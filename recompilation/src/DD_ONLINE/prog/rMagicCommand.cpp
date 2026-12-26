@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "rMagicCommand.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -14,6 +15,9 @@
 #include "../../MT/MtStream.h"
 #include "../../XFramework/cResource.h"
 #include "../../generated/shared/nDDOIO.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
@@ -55,11 +59,10 @@ cMagicCommandList::~cMagicCommandList() {
     clear();
 }
 
-__attribute__((weak)) void cMagicCommandList::createProperty(MtPropertyList& proplist) {
+void cMagicCommandList::createProperty(MtPropertyList& proplist) {
 }
 
-__attribute__((weak)) void cMagicCommandList::clear() {
-    // Approximate from the ELF
+void cMagicCommandList::clear() {
     if (mMagicCommandListEasy.mLength != 0) {
         u32 v0_0 = mMagicCommandListEasy.mLength;
         unsigned int i0_3 = 0;
@@ -137,7 +140,7 @@ __attribute__((weak)) void cMagicCommandList::clear() {
     mMagicCommandListHard.mLength = 0;
 }
 
-__attribute__((weak)) bool cMagicCommandList::importBinary(MtDataReader& reader) {
+bool cMagicCommandList::importBinary(MtDataReader& reader) {
     mMagicCommandListEasy.deleteAll(true);
     mMagicCommandListNormal.deleteAll(true);
     mMagicCommandListHard.deleteAll(true);
@@ -178,11 +181,11 @@ __attribute__((weak)) bool cMagicCommandList::importBinary(MtDataReader& reader)
     return true;
 }
 
-__attribute__((weak)) bool cMagicCommandList::exportBinary(MtDataWriter& writer) {
+bool cMagicCommandList::exportBinary(MtDataWriter& writer) {
     u32 size1 = mMagicCommandListEasy.size();
     nDDOIO::writeData(writer, size1);
     for (u32 i = 0; i < size1; i++) {
-        cMagicCommand* param = mMagicCommandListEasy[i];
+        cMagicCommand* param = static_cast<const MtTypedArray<cMagicCommand>&>(mMagicCommandListEasy)[i];
         if (param != nullptr) {
             param->exportBinary(writer);
         }
@@ -191,7 +194,7 @@ __attribute__((weak)) bool cMagicCommandList::exportBinary(MtDataWriter& writer)
     u32 size2 = mMagicCommandListNormal.size();
     nDDOIO::writeData(writer, size2);
     for (u32 i = 0; i < size2; i++) {
-        cMagicCommand* param = mMagicCommandListNormal[i];
+        cMagicCommand* param = static_cast<const MtTypedArray<cMagicCommand>&>(mMagicCommandListNormal)[i];
         if (param != nullptr) {
             param->exportBinary(writer);
         }
@@ -200,7 +203,7 @@ __attribute__((weak)) bool cMagicCommandList::exportBinary(MtDataWriter& writer)
     u32 size3 = mMagicCommandListHard.size();
     nDDOIO::writeData(writer, size3);
     for (u32 i = 0; i < size3; i++) {
-        cMagicCommand* param = mMagicCommandListHard[i];
+        cMagicCommand* param = static_cast<const MtTypedArray<cMagicCommand>&>(mMagicCommandListHard)[i];
         if (param != nullptr) {
             param->exportBinary(writer);
         }
@@ -213,7 +216,7 @@ inline cMagicCommandList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 
 cMagicCommandList::MyDTI cMagicCommandList::DTI("cMagicCommandList", &::MtObject::DTI, 104ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cMagicCommandList::MyDTI::newInstance() const {
+MtObject* cMagicCommandList::MyDTI::newInstance() const {
     return new (16u) cMagicCommandList;
 }
 
@@ -222,7 +225,6 @@ const MtDTI& rMagicCommandList::getDTI() const {
 }
 
 rMagicCommandList::~rMagicCommandList() {
-    // Approximate from the ELF
     if (mMagicCommandList.mLength != 0) {
         u32 v0_0 = mMagicCommandList.mLength;
         unsigned int i0_3 = 0;
@@ -255,7 +257,7 @@ void rMagicCommandList::createProperty(MtPropertyList& proplist) {
     proplist << MtProperty(static_cast<MtObject*>(this), "mMagicCommandList", static_cast<MtObject*>(&mMagicCommandList), 0u, 0u);
 }
 
-__attribute__((weak)) bool rMagicCommandList::load(MtStream& in) {
+bool rMagicCommandList::load(MtStream& in) {
     MtDataReader reader(in, 4096u);
     u32 size1;
     nDDOIO::readData(reader, size1);
@@ -272,7 +274,6 @@ __attribute__((weak)) bool rMagicCommandList::load(MtStream& in) {
 }
 
 bool rMagicCommandList::save(MtStream& out) {
-    // Approximate from the ELF
     MtDataWriter writer(out, 4096u, 4096u);
     u32 size1 = mMagicCommandList.size();
     (&writer)->writeU32(size1);
@@ -294,7 +295,6 @@ MT_CTSTR rMagicCommandList::getExt() const {
 }
 
 void rMagicCommandList::clear() {
-    // Approximate from the ELF
     if (mMagicCommandList.mLength != 0) {
         u32 v0_0 = mMagicCommandList.mLength;
         unsigned int i0_3 = 0;

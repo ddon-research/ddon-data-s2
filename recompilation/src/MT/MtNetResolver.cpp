@@ -36,21 +36,51 @@ MtNetResolver::MtNetResolver(const MT_CTSTR name) {
 }
 
 MtNetResolver::~MtNetResolver() {
-    DDON_STUB("MtNetResolver::~MtNetResolver")
-    /* stub */
+    return;
 }
 
 void MtNetResolver::createProperty(MtPropertyList& s) {
     this->MtNetObject::createProperty(s);
 }
 
-__attribute__((weak)) s32 MtNetResolver::check() {
-    DDON_STUB("MtNetResolver::check")
-    return {};
+s32 MtNetResolver::check() {
+    if (mName[0] == 0) {
+        setFatal(MtNetError::RESOLVER_INVALID_ARGUMENT, 0, MtNetError::GENERAL);
+        return MtNetError::RESOLVER_INVALID_ARGUMENT;
+    }
+    s32 ret;
+    s32 mem_id = sceNetPoolCreate("MtNetResolverPS4", 0x1000, 0);
+    if (mem_id < 0) {
+        ret = mem_id;
+    } else {
+        SceNetId ctx_id = sceNetResolverCreate("MtNetResolverPS4", mem_id, 0);
+        if (ctx_id < 0) {
+            ret = ctx_id;
+        } else {
+            SceNetInAddr addr;
+            ret = sceNetResolverStartNtoa(ctx_id, mName, &addr, 0, 0, 0);
+            if (ret >= 0) {
+                memcpy(&mAddress[0], &addr, sizeof(mAddress[0]));
+                mAddressNum = 1;
+                sceNetResolverDestroy(ctx_id);
+                sceNetPoolDestroy(mem_id);
+                return mAddressNum;
+            }
+            sceNetResolverDestroy(ctx_id);
+        }
+        sceNetPoolDestroy(mem_id);
+    }
+    setFatal(MtNetError::RESOLVER_API_RESULT, 0, ret);
+    return MtNetError::RESOLVER_API_RESULT;
 }
 
-__attribute__((weak)) void MtNetResolver::get(s32 index, MtNetIpAddress* address) {
-    DDON_STUB("MtNetResolver::get")
-    /* stub */
+void MtNetResolver::get(s32 index, MtNetIpAddress* address) {
+    if (index > -1) {
+        if (index < mAddressNum) {
+            if (address != nullptr) {
+                *address = mAddress[index];
+            }
+        }
+    }
 }
 

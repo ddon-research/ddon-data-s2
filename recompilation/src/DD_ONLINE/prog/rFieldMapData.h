@@ -179,6 +179,10 @@ inline rFieldMapData::Data::Data() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void* rFieldMapData::Data::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::rFieldMapData::Data::DTI)->memAlloc(sz, align, ::rFieldMapData::Data::DTI.::MtDTI::getID());
+}
+
 inline void* rFieldMapData::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rFieldMapData::DTI)->memAlloc(sz, align, ::rFieldMapData::DTI.::MtDTI::getID());
 }

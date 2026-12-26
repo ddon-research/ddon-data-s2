@@ -61,7 +61,6 @@ void MtGeomSphere::getBoundingAABB(MtAABB& aabb) const {
 }
 
 void MtGeomSphere::getBoundingSphere(MtSphere& sphere) const {
-    // Approximate from the ELF
     sphere.pos.x = mSphere.pos.x;
     sphere.pos.y = mSphere.pos.y;
     sphere.pos.z = mSphere.pos.z;
@@ -77,9 +76,8 @@ __attribute__((weak)) void MtGeomSphere::transform(const MtGeometry& input, cons
     /* stub */
 }
 
-__attribute__((weak)) void MtGeomSphere::copy(const MtGeometry& input) {
-    DDON_STUB("MtGeomSphere::copy")
-    /* stub */
+void MtGeomSphere::copy(const MtGeometry& input) {
+    mSphere = static_cast<const MtGeomSphere&>(input).mSphere;
 }
 
 bool MtGeomSphere::isIntersect(const MtVector3& pos) const {
@@ -226,9 +224,8 @@ bool MtGeomSphere::isContact(const MtCapsule& capsule, const MtVector3& v0, cons
     return MtCollision::contact(mSphere, capsule, v0, v1, static_cast<f32*>(nullptr), pContact0, pContact1);
 }
 
-__attribute__((weak)) MtVector3 MtGeomSphere::getSupportConst(const MtVector3& v) const {
-    DDON_STUB("MtGeomSphere::getSupportConst")
-    __builtin_unreachable();
+MtVector3 MtGeomSphere::getSupportConst(const MtVector3& v) const {
+    return mSphere.getSupportConst(v);
 }
 
 MtVector3 MtGeomSphere::getInternalPos() const {
@@ -240,9 +237,11 @@ MtVector3 MtGeomSphere::getInternalPos() const {
     return result;
 }
 
-__attribute__((weak)) void MtGeomSphere::setScale(f32 scale) {
-    DDON_STUB("MtGeomSphere::setScale")
-    /* stub */
+void MtGeomSphere::setScale(f32 scale) {
+    mSphere.pos.x *= scale;
+    mSphere.pos.y *= scale;
+    mSphere.pos.z *= scale;
+    mSphere.r *= scale;
 }
 
 void MtGeomSphere::addPos(const MtVector3& pos) {
@@ -257,8 +256,7 @@ inline MtGeomSphere::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u
 
 MtGeomSphere::MyDTI MtGeomSphere::DTI("MtGeomSphere", &::MtGeomConvex::DTI, 32ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* MtGeomSphere::MyDTI::newInstance() const {
-    DDON_STUB("MtGeomSphere::MyDTI::newInstance")
-    return nullptr;
+MtObject* MtGeomSphere::MyDTI::newInstance() const {
+    return new (16) MtGeomSphere;
 }
 

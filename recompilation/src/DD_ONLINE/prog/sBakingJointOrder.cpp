@@ -2,8 +2,10 @@
 #include <new>
 #include <_pthread.h>
 #include <kernel.h>
+#include <sce_atomic.h>
 #include <stdlib.h>
 #include <string.h>
+#include <system_error>
 #include "sBakingJointOrder.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -26,6 +28,9 @@
 #include "../../XFramework/nDrawCommandCache.h"
 #include "../../XFramework/nDrawConstantTable.h"
 #include "../../XFramework/nDrawResource.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rCharacterEdit.h"
 #include "../../XFramework/rModel.h"
 #include "sFlag.h"
@@ -43,8 +48,18 @@
 #endif
 
 BakedQueue::BakedQueue() {
-    DDON_STUB("BakedQueue::BakedQueue")
-    /* stub */
+    mBakeState = static_cast<BAKED_STATE::DECL>(0);
+    mpOrderUnit = nullptr;
+    mLock = 0;
+    mSolidModelNum = 0;
+    mSoftModelNum = 0;
+    mPriority = 0;
+    for (u32 i = 0; i < 6; ++i) {
+        mpCache[i] = nullptr;
+    }
+    mpInfoCallBack = nullptr;
+    mpOwnerProtectUnit = nullptr;
+    mCacheLock = 0;
 }
 
 BakedQueue::~BakedQueue() {
@@ -78,6 +93,25 @@ void* sBakingJointOrder::operator new(size_t sz, u32 align) {
     return sBakingJointOrder::getAllocator()->memAlloc(sz, align, sBakingJointOrder::DTI.getID());
 }
 
+sBakingJointOrder::sBakingJointOrder() {
+    mpInstance = this;
+    mpSemaphore = new MtSemaphore(0, MAX_BAKE_MODELS_NUM, nullptr);
+    mTerminateBakeJointThread = false;
+    mpBakeJointThread = new (16u) BakeJointThread(this);
+    mpBakeJointThread->setPriority(710);
+    mpBakeJointThread->resume();
+    const u32 large_size = 4194304;
+    const u32 small_size = 2097152;
+    mpConvertAllocator = getAllocator()->memAlloc(large_size, 16);
+    mpBakeModelAllocator = getAllocator()->memAlloc(small_size, 16);
+    nCEnvelope::setConvertEnvelopeLargeAllocator(mpConvertAllocator, large_size);
+    nCEnvelope::setConvertEnvelopeSmallAllocator(mpBakeModelAllocator, small_size);
+    memset(maDeleteUnits, 0, sizeof(maDeleteUnits));
+    mIsEnableBakingJoint = true;
+    mIsBusy = false;
+    setThreadSafe(true);
+}
+
 __attribute__((noinline)) sBakingJointOrder::~sBakingJointOrder() {
     DDON_STUB("sBakingJointOrder::~sBakingJointOrder")
     /* stub */
@@ -93,26 +127,79 @@ MtUI* sBakingJointOrder::createUI(MtProperty& prop) {
     return this->cSystem::createUI(prop);
 }
 
-__attribute__((weak)) void sBakingJointOrder::reset() {
+void sBakingJointOrder::reset() {
 }
 
-__attribute__((weak)) void sBakingJointOrder::move() {
+void sBakingJointOrder::move() {
 }
 
-__attribute__((weak)) void sBakingJointOrder::createMenu(MtPropertyList& s) {
+void sBakingJointOrder::createMenu(MtPropertyList& s) {
 }
 
-__attribute__((weak)) bool sBakingJointOrder::addBakeQueue(sBakingJointOrder::BAKE_HANDLE& handle, uModel* powner, cpBakeJoint* pcallback) {
-    DDON_STUB("sBakingJointOrder::addBakeQueue")
-    return {};
+bool sBakingJointOrder::addBakeQueue(sBakingJointOrder::BAKE_HANDLE& handle, uModel* powner, cpBakeJoint* pcallback) {
+    if (handle != INVALID_BAKE_HANDLE) {
+        return false;
+    }
+    lock();
+    for (u32 i = 0; i < MAX_BAKE_MODELS_NUM; i++) {
+        if (!mBakeModelQueue[i].isLock() && mBakeModelQueue[i].lock()) {
+            handle = i;
+            mBakeModelQueue[i].mpInfoCallBack = pcallback;
+            mBakeModelQueue[i].mpOwnerProtectUnit = powner;
+            for (u32 k = 0; k < BakedQueue::MAX_SOFT_MODELS_NUM; k++) {
+                if (mBakeModelQueue[i].mpCache[k] != nullptr) {
+                    mBakeModelQueue[i].mpCache[k]->release();
+                    mBakeModelQueue[i].mpCache[k] = nullptr;
+                }
+            }
+            unlock();
+            return true;
+        }
+    }
+    unlock();
+    return false;
 }
 
-__attribute__((weak)) void sBakingJointOrder::returnBakeQueue(const sBakingJointOrder::BAKE_HANDLE index) {
-    DDON_STUB("sBakingJointOrder::returnBakeQueue")
-    /* stub */
+void sBakingJointOrder::returnBakeQueue(const sBakingJointOrder::BAKE_HANDLE index) {
+    if (index == 0xFFFFFFFFu) {
+        return;
+    } else {
+        if (mThreadSafe || (cSystem::mJobSafe)) {
+            if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+                abort();
+                return;
+            }
+        }
+        if (mBakeModelQueue[index].mLock == 1) {
+            if (mBakeModelQueue[index].mBakeState != static_cast<volatile BakedQueue::BAKED_STATE::DECL>(0)) {
+                if (mThreadSafe || (cSystem::mJobSafe)) {
+                    if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+                        abort();
+                        return;
+                    }
+                }
+                return;
+            } else {
+                if (mBakeModelQueue[index].mLock == 1) {
+                    if (sceAtomicCompareAndSwap32Relaxed(&mBakeModelQueue[index].mLock, 1, 0) == 1) {
+                        mBakeModelQueue[index].mpInfoCallBack = nullptr;
+                        mBakeModelQueue[index].mpOrderUnit = nullptr;
+                    }
+                }
+            }
+        }
+        if (!(mThreadSafe || (cSystem::mJobSafe))) {
+            return;
+        } else {
+            if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+                abort();
+            }
+            return;
+        }
+    }
 }
 
-__attribute__((weak)) bool sBakingJointOrder::setBakeModel(const sBakingJointOrder::BAKE_HANDLE handle, rModel* pBaseModel) {
+bool sBakingJointOrder::setBakeModel(const sBakingJointOrder::BAKE_HANDLE handle, rModel* pBaseModel) {
     if (handle == INVALID_BAKE_HANDLE) {
         return false;
     }
@@ -145,18 +232,60 @@ __attribute__((weak)) bool sBakingJointOrder::setBakeModel(const sBakingJointOrd
     return true;
 }
 
-__attribute__((weak)) bool sBakingJointOrder::setBakeSolidModels(const sBakingJointOrder::BAKE_HANDLE handle, uModel* pCallerUnit, rModel* * mpaSolidModels, const u32 models_num) {
-    DDON_STUB("sBakingJointOrder::setBakeSolidModels")
-    return {};
+bool sBakingJointOrder::setBakeSolidModels(const sBakingJointOrder::BAKE_HANDLE handle, uModel* pCallerUnit, rModel* * mpaSolidModels, const u32 models_num) {
+    BakedQueue* pbq;
+    u32 i;
+    if (handle != 0xFFFFFFFFu) {
+        pbq = &mBakeModelQueue[handle];
+        if (pbq->isLock()) {
+            for (i = models_num; i != 0; --i) {
+                pbq->mSolidModels[models_num - i].initialize();
+                pbq->mSolidModels[models_num - i].setModel(*mpaSolidModels++, true);
+                pbq->mSolidModels[models_num - i].setConvertJointTable(pCallerUnit);
+            }
+            pbq->mSolidModelNum = models_num;
+            return true;
+        }
+    }
+    return false;
 }
 
-__attribute__((weak)) bool sBakingJointOrder::setBakeSoftModels(const sBakingJointOrder::BAKE_HANDLE handle, uModel* pCallerUnit, rModel* * mpaSoftModels, const u32 models_num) {
-    DDON_STUB("sBakingJointOrder::setBakeSoftModels")
-    return {};
+bool sBakingJointOrder::setBakeSoftModels(const sBakingJointOrder::BAKE_HANDLE handle, uModel* pCallerUnit, rModel* * mpaSoftModels, const u32 models_num) {
+    // Approximate from the ELF
+    u32 v2_0;
+    if (handle != 0xFFFFFFFFu) {
+        if (mBakeModelQueue[handle].mLock == 1) {
+            if (models_num != 0) {
+                rModel* * p0_3 = mpaSoftModels;
+                u32 v0_8 = models_num;
+                for (cBakeModelEx* p0_9 = &mBakeModelQueue[handle].mSoftModels[0];;) {
+                    p0_9->initialize();
+                    p0_9->setModel(*p0_3, true);
+                    p0_9->mpCallBack = mBakeModelQueue[handle].mpInfoCallBack;
+                    p0_9->mpCallerUnit = pCallerUnit;
+                    p0_9->setConvertJointTable(pCallerUnit);
+                    p0_9->setCustomSimSoftBody(&(*p0_3)->::cResource::mPath[0], &mBakeModelQueue[handle], pCallerUnit);
+                    if ((v0_8 - 1u) != 0) {
+                        p0_3 += 1;
+                        v0_8 += 0xFFFFFFFFu;
+                        p0_9 += 1;
+                    } else {
+                        break;
+                    }
+                }
+            }
+            mBakeModelQueue[handle].mSoftModelNum = models_num;
+            v2_0 = (models_num & 0xFFFFFF00u) | 1u;
+        } else {
+            v2_0 = 0;
+        }
+    } else {
+        v2_0 = 0;
+    }
+    return static_cast<bool>(static_cast<unsigned char>(v2_0));
 }
 
 bool sBakingJointOrder::orderBakeQueue(const sBakingJointOrder::BAKE_HANDLE handle, uModel* pOriginModel, sBakingJointOrder::ORDER_PRIORITY::DECL priority) {
-    // Approximate from the ELF
     if (handle != 0xFFFFFFFFu) {
         if (mBakeModelQueue[handle].mLock == 1) {
             if (mThreadSafe || (cSystem::mJobSafe)) {
@@ -191,9 +320,82 @@ bool sBakingJointOrder::orderBakeQueue(const sBakingJointOrder::BAKE_HANDLE hand
     }
 }
 
-__attribute__((weak)) bool sBakingJointOrder::execBakeQueue(const sBakingJointOrder::BAKE_HANDLE handle, uModel* pOriginModel, sBakingJointOrder::ORDER_PRIORITY::DECL priority) {
-    DDON_STUB("sBakingJointOrder::execBakeQueue")
-    return {};
+bool sBakingJointOrder::execBakeQueue(const sBakingJointOrder::BAKE_HANDLE handle, uModel* pOriginModel, sBakingJointOrder::ORDER_PRIORITY::DECL priority) {
+    if (handle == 0xffffffffu) {
+        return false;
+    }
+    BakedQueue* pbq = &mBakeModelQueue[handle];
+    rModel* pModel = pOriginModel->getModel();
+    uModel* pmod;
+    cpCharacterEdit* pCharEdit = nullptr;
+    if (pOriginModel->isKindOf(uHuman::DTI)) {
+        uHuman* pHuman = static_cast<uHuman*>(pOriginModel);
+        if (pHuman != nullptr) {
+            pCharEdit = pHuman->mpCharacterEdit;
+        }
+    }
+    if (pOriginModel->isKindOf(uDDOActorModelPl::DTI)) {
+        uDDOActorModelPl* pActor = static_cast<uDDOActorModelPl*>(pOriginModel);
+        if (pActor != nullptr) {
+            pCharEdit = pActor->mpCharacterEdit;
+        }
+    }
+    if (pCharEdit != nullptr) {
+        uMockUpModel* pMockUpModel = static_cast<uMockUpModel*>(sUnitManager::newDDOModel(uMockUpModel::DTI, nullptr).mpUnit);
+        if (pMockUpModel == nullptr || pMockUpModel->mpCharacterEdit == nullptr) {
+            return false;
+        }
+        pMockUpModel->mpCharacterEdit->setBaking();
+        pMockUpModel->mpCharacterEdit->setResource(pCharEdit->getResource());
+        pMockUpModel->updateBody(true);
+        pMockUpModel->setup();
+        pMockUpModel->move();
+        pmod = pMockUpModel;
+    } else {
+        pmod = new (16u) uModel;
+        if (pmod != nullptr) {
+            pmod->setModel(pModel);
+        }
+    }
+    if (pmod == nullptr) {
+        return false;
+    }
+    pmod->setVisible(false);
+    pbq->mpInfoCallBack->setBakeMotion(pmod);
+    pmod->updateJointDependency();
+    pmod->moveMotion();
+    pmod->updateLocalMatrix();
+    pmod->updateWorldMatrix();
+    if (pModel == nullptr || !pModel->isEnableInstance() || pModel->isIntermediate()) {
+        delete pmod;
+        return false;
+    }
+    pbq->mpInfoCallBack->buildJointIndexTable();
+    pbq->mBakingBaseModel.buildJointIndexTable(pmod);
+    for (u32 i = 0; i < pbq->mSolidModelNum; i++) {
+        pbq->mSolidModels[i].buildJointIndexTable(pmod);
+    }
+    for (u32 i = 0; i < pbq->mSoftModelNum; i++) {
+        pbq->mSoftModels[i].buildJointIndexTable(pmod);
+    }
+    if (!pOriginModel->isEnable()) {
+        delete pmod;
+        return false;
+    }
+    pbq->mBakingBaseModel.buildBakeJointsVertex(pbq->mpInfoCallBack, pmod, false);
+    for (u32 i = 0; i < pbq->mSolidModelNum; i++) {
+        pbq->mSolidModels[i].buildBakeJointsVertex(pbq->mpInfoCallBack, pmod, false);
+    }
+    for (u32 i = 0; i < pbq->mSoftModelNum; i++) {
+        pbq->mSoftModels[i].buildBakeJointsVertex(pbq->mpInfoCallBack, pmod, true);
+    }
+    buildInverseMatrix(pbq);
+    for (u32 i = 0; i < pbq->mSoftModelNum; i++) {
+        pbq->mSoftModels[i].convertSoftBody();
+    }
+    delete pmod;
+    pbq->mBakeState = BakedQueue::BAKED_STATE::SYNC;
+    return true;
 }
 
 __attribute__((weak)) bool sBakingJointOrder::releaseBakeQueue(const sBakingJointOrder::BAKE_HANDLE index) {
@@ -225,7 +427,6 @@ __attribute__((weak)) void sBakingJointOrder::buildInverseMatrix(BakedQueue* pbq
 }
 
 void sBakingJointOrder::removeProtectUnits(cUnit* punit) {
-    // Approximate from the ELF
     if (!(mThreadSafe || (cSystem::mJobSafe))) {
         return;
     }
@@ -246,7 +447,6 @@ __attribute__((weak)) void sBakingJointOrder::checkProtectUnits() {
 }
 
 void sBakingJointOrder::addDeleteUnitsQueue(cUnit* punit) {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -274,18 +474,57 @@ void sBakingJointOrder::addDeleteUnitsQueue(cUnit* punit) {
     }
 }
 
-__attribute__((weak)) void sBakingJointOrder::checkDeleteUnits() {
-    DDON_STUB("sBakingJointOrder::checkDeleteUnits")
-    /* stub */
+void sBakingJointOrder::checkDeleteUnits() {
+    lock();
+    for (u32 i = 0; i < MAX_PROTECT_UNITS_NUM; i++) {
+        cUnit* pd = maDeleteUnits[i];
+        if (pd != nullptr) {
+            for (u32 q = 0; q < MAX_BAKE_MODELS_NUM; q++) {
+                if (mBakeModelQueue[q].isLock()) {
+                    if (mBakeModelQueue[q].mpInfoCallBack->getOwnerUnit() == pd) {
+                        switch (mBakeModelQueue[q].getState()) {
+                        case BakedQueue::BAKED_STATE::NONE:
+                        case BakedQueue::BAKED_STATE::BAKED:
+                            releaseBakeQueue(q);
+                            returnBakeQueue(q);
+                            delete maDeleteUnits[i];
+                            maDeleteUnits[i] = nullptr;
+                            break;
+                        default:
+                            break;
+                        }
+                        break;
+                    }
+                }
+            }
+        }
+    }
+    unlock();
 }
 
-__attribute__((weak)) void sBakingJointOrder::terminateThread() {
-    DDON_STUB("sBakingJointOrder::terminateThread")
-    /* stub */
+void sBakingJointOrder::terminateThread() {
+    mTerminateBakeJointThread = true;
+    sceKernelSignalSema(mpSemaphore->mHandle, 1);
+    if (mpBakeJointThread != nullptr) {
+        delete mpBakeJointThread;
+        mpBakeJointThread = nullptr;
+        MtSemaphore* t1 = mpSemaphore;
+        if (t1 != nullptr) {
+            sceKernelDeleteSema(t1->mHandle);
+            ::operator delete(static_cast<void*>(t1));
+            mpSemaphore = nullptr;
+        }
+    } else {
+        MtSemaphore* t1 = mpSemaphore;
+        if (t1 != nullptr) {
+            sceKernelDeleteSema(t1->mHandle);
+            ::operator delete(static_cast<void*>(t1));
+            mpSemaphore = nullptr;
+        }
+    }
 }
 
 void sBakingJointOrder::flushAllCache() {
-    // Approximate from the ELF
     u32 i;
     if (!(mThreadSafe || (cSystem::mJobSafe))) {
         i = 0;

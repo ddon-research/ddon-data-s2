@@ -27,6 +27,7 @@ class MtQuaternion;
 class MtSphere;
 class MtVector3;
 class MtVector4;
+class cpRigidBody;
 namespace nPhysics { struct COLLISION_INFORMATION; }
 namespace nPhysics { struct CURRENT_RIGID_BODY_DATA; }
 namespace nPhysics { namespace Event { class Collide; } }
@@ -42,6 +43,9 @@ namespace nPhysics { struct RIGID_BODY_INFORMATION; }
 namespace nPhysics { struct RIGID_BODY_STATUS; }
 namespace nPhysics { class SHAPES; }
 namespace nPhysics { class System; }
+class uRagdollExt;
+class uRigidBody;
+class uRigidBodyExt;
 
 // Declarations
 namespace nPhysics { class RigidBody; }
@@ -65,7 +69,11 @@ using uintptr = __uintptr_t;
 namespace nPhysics {
     class RigidBody : public nPhysics::Base
     {
+        friend class ::cpRigidBody;
         friend class nPhysics::System;
+        friend class ::uRagdollExt;
+        friend class ::uRigidBody;
+        friend class ::uRigidBodyExt;
     public:
         enum ADD_GEOMETRY_FLAG
         {
@@ -307,6 +315,11 @@ inline void nPhysics::RigidBody::setCollisionListener(nPhysics::Listener::Collis
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline MtAllocator* nPhysics::RigidBody::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::nPhysics::RigidBody::DTI);
+}
 
 inline void nPhysics::RigidBody::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nPhysics::RigidBody::DTI)->memFree(p_addr);

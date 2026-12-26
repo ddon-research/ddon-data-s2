@@ -998,6 +998,55 @@ inline void* uGUIMap::cQuestMarkerData::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../XFramework/cGUIObject.h"
 
+inline void uGUIMap::_updatePrimInstance(u32 uPrimIdx, bool bVisible, f32 fPosX, f32 fPosY, u32 uAlpha) {
+    if (uPrimIdx < 16 && mTblPrim[uPrimIdx].mpInst != nullptr) {
+        setInstanceVisible(mTblPrim[uPrimIdx].mpInst, bVisible);
+        setInstanceExecute(mTblPrim[uPrimIdx].mpInst, bVisible);
+        if (bVisible) {
+            setPrimAlpha(uPrimIdx, uAlpha);
+            static_cast<cGUIInstNull*>(mTblPrim[uPrimIdx].mpInst)->setPositionX(fPosX);
+            static_cast<cGUIInstNull*>(mTblPrim[uPrimIdx].mpInst)->setPositionY(fPosY);
+        }
+    }
+}
+
+inline void uGUIMap::setCtrlType(u32 uType) {
+    mCtrlType = uType;
+}
+
+inline void uGUIMap::setLandType(s32 type) {
+    mLandType = type;
+}
+
+inline void uGUIMap::setPrimTexture(u32 uIdx, rTexture* pTex) {
+    if (uIdx < 16) {
+        mTblPrim[uIdx].mIsEnableTex = true;
+        mTblPrim[uIdx].mpTex = pTex;
+    }
+}
+
+inline uGUIMap::cPointerCursor::cPointerCursor() {
+    mEnable = false;
+    mPos = MtVector2(0.0f, 0.0f);
+    mPosFocusInfo = MtVector2(0.0f, 0.0f);
+    mMove = MtVector2(0.0f, 0.0f);
+    mPosMouse = MtPoint(0, 0);
+    mSpd = 20.0f;
+    mDistSnap = 17.5f;
+    mFocusMarkerId = 0xffffffffu;
+    mFocusMarkerPrio = 0u;
+    mIsVisible = false;
+    mpInstPointer = nullptr;
+    mpInstFocusQuest = nullptr;
+    mpObjMsgFocusQstNull = nullptr;
+    mpObjMsgFocusQstBtn = nullptr;
+    mpObjMsgFocusQstTitle = nullptr;
+    mpInstMask = nullptr;
+}
+
+inline uGUIMap::stTabInfo::stTabInfo() : mapType(0u), stageNo(0u) {
+}
+
 inline MtAllocator* uGUIMap::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIMap::DTI);
 }
@@ -1019,6 +1068,10 @@ inline void* uGUIMap::cLandId::operator new(size_t sz, u32 align) {
 
 inline void uGUIMap::cLandId::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIMap::cLandId::DTI)->memFree(p_addr);
+}
+
+inline void uGUIMap::cMarker::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uGUIMap::cMarker::DTI)->memFree(p_addr);
 }
 
 inline void* uGUIMap::cMarkerUpdInfo::operator new(size_t sz, u32 align) {
@@ -1056,6 +1109,10 @@ inline uGUIMap::cMarkerLandInfo::cMarkerLandInfo() {
     this->mType = 0;
     this->mSpotMessId = 0;
     this->mMessId = -1;
+}
+
+inline void* uGUIMap::cPointerCursor::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIMap::cPointerCursor::DTI)->memAlloc(sz, align, ::uGUIMap::cPointerCursor::DTI.::MtDTI::getID());
 }
 
 inline void uGUIMap::cPointerCursor::operator delete(void* p_addr) {

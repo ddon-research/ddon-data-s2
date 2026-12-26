@@ -101,6 +101,22 @@ inline void cpSafePos::countUpSafePosWarpLoop() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "uDDOModel.h"
+
+inline void cpSafePos::clearLoopCount() {
+    mInfiLoopCheckCount = 0;
+}
+
+inline void cpSafePos::initPos(const MtVector3& clearPos) {
+    for (u32 i = 0; i < 60; i++) {
+        mPosHistory[i] = clearPos;
+    }
+    mpModel = static_cast<uDDOModel*>(getOwner());
+    if (mpModel != nullptr && mpModel->isMaster()) {
+        cContextInterface context = mpModel->getContextInterface();
+        context.setLastSafePos(mPosHistory[0]);
+    }
+}
 
 inline MtAllocator* cpSafePos::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpSafePos::DTI);

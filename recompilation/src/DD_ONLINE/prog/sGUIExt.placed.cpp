@@ -21,7 +21,6 @@
 #include "cArcLoader.h"
 #include "cCharacterData.h"
 #include "cGUIExtNetMgr.h"
-#include "cGUIFloorManager.h"
 #include "cItemParam.h"
 #include "cPcTouchAction.h"
 #include "cUIObject.h"
@@ -46,19 +45,4 @@
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
-
-sGUIExt::cMap::cMap() {
-    DDON_STUB("sGUIExt::cMap::cMap")
-    /* stub */
-}
-
-sGUIExt::cSCM::cSCM() {
-    DDON_STUB("sGUIExt::cSCM::cSCM")
-    /* stub */
-}
-
-sGUIExt::cChatMacro::cChatMacro() {
-    DDON_STUB("sGUIExt::cChatMacro::cChatMacro")
-    /* stub */
-}
 

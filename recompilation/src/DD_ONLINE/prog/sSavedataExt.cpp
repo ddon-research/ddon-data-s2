@@ -3,6 +3,7 @@
 #include <sce_atomic.h>
 #include <stdio.h>
 #include <string.h>
+#include <system_error>
 #include "sSavedataExt.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -15,6 +16,9 @@
 #include "../../MT/MtTime.h"
 #include "cEditParam.h"
 #include "../../generated/shared/nDDOIO.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/rGUIMessage.h"
 #include "../../XFramework/sGUI.h"
 #include "sGUIExt.h"
@@ -22,7 +26,9 @@
 #include "../../XFramework/sNetwork.h"
 #include "sNetworkExt.h"
 #include "../../XFramework/sRender.h"
+#include "../../XFramework/sResource.h"
 #include "../../XFramework/sSavedata.h"
+#include "../../generated/shared/save_data.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
@@ -41,17 +47,11 @@ __attribute__((weak)) void cStorageData::load(MtDataReader& r, u32 CurrentVersio
     /* stub */
 }
 
-inline cStorageData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cStorageData::MyDTI cStorageData::DTI("cStorageData", &::cStorageDataBase::DTI, 176ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cStorageData::MyDTI::newInstance() const {
-    DDON_STUB("cStorageData::MyDTI::newInstance")
-    return nullptr;
+MtObject* cStorageData::MyDTI::newInstance() const {
+    return new (16u) cStorageData;
 }
 
 void cStorageData::stOptionDataSystem::setDefault() {
-    // Approximate from the ELF
     mGamma = 50;
     mVolChatRcv = 100;
     mVolSysSE = 100;
@@ -131,7 +131,6 @@ bool cStorageData::stOptionDataSystem::reflectSavedGraphicOptionToGame() const {
 }
 
 void cStorageData::stTutorialGuide::readData(MtDataReader& r, u32 CurrentVersion, u32 LoadVersion) {
-    // Approximate from the ELF
     mFinishTutorial[0] = r.readU32();
     mFinishTutorial[1] = r.readU32();
     mFinishTutorial[2] = r.readU32();
@@ -189,15 +188,11 @@ u32 cStorageDataBase::getUserHeaderSize() const {
     return 0;
 }
 
-inline cStorageDataBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cStorageDataBase::MyDTI cStorageDataBase::DTI("cStorageDataBase", &::MtObject::DTI, 8ul, 0u, 0u);
-
 MtObject* cStorageDataBase::MyDTI::newInstance() const {
     return new (16u) cStorageDataBase;
 }
 
-__attribute__((noinline)) cStorageDataBase::UserHeader::UserHeader() {
+cStorageDataBase::UserHeader::UserHeader() {
     snprintf(playerName, sizeof(playerName), "%s", "");
     snprintf(comment, sizeof(comment), "%s", "");
     createTime = MtTime::getCurrent().getTime();
@@ -209,7 +204,6 @@ const MtDTI& cStorageDataEdit::getDTI() const {
 }
 
 void cStorageDataEdit::save(MtDataWriter& w, u32 SaveVersion) {
-    // Approximate from the ELF
     w.writeString(&mPlayerName[0]);
     w.writeString(&mComment[0]);
     u8 t0 = mBodyType;
@@ -381,10 +375,6 @@ u32 cStorageDataEdit::getUserHeaderSize() const {
     return 212;
 }
 
-inline cStorageDataEdit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cStorageDataEdit::MyDTI cStorageDataEdit::DTI("cStorageDataEdit", &::cStorageDataBase::DTI, 624ul, 0u, 0u);
-
 __attribute__((weak)) MtObject* cStorageDataEdit::MyDTI::newInstance() const {
     DDON_STUB("cStorageDataEdit::MyDTI::newInstance")
     return nullptr;
@@ -398,9 +388,30 @@ void* sSavedataExt::operator new(size_t sz, u32 align) {
     return sSavedataExt::getAllocator()->memAlloc(sz, align, sSavedataExt::DTI.getID());
 }
 
+sSavedataExt::sSavedataExt() : mSaveVersion(0u), mLoadVersion(0u), mCurrentVersion(0x100001au), mLauncherSaveVersion(0u), mLauncherLoadVersion(0u), mLauncherCurrentVersion(0x1000000u), mIsCheckTrophySize(false), mNeedHddSizeKB(0u) {
+    mpSaveBuff = getAllocator()->memAlloc(SAVE_DATA_SIZE, 16u);
+    if (mpSaveBuff != nullptr) {
+        memset(mpSaveBuff, 0, SAVE_DATA_SIZE);
+    }
+    mpSaveUserHeaderBuff = getAllocator()->memAlloc(SAVE_DATA_USER_HEADER_SIZE, 16u);
+    if (mpSaveUserHeaderBuff != nullptr) {
+        memset(mpSaveUserHeaderBuff, 0, SAVE_DATA_USER_HEADER_SIZE);
+    }
+    mpLauncherSaveBuff = getAllocator()->memAlloc(LAUNCHER_SAVE_DATA_SIZE, 16u);
+    if (mpLauncherSaveBuff != nullptr) {
+        memset(mpLauncherSaveBuff, 0, LAUNCHER_SAVE_DATA_SIZE);
+    }
+    mIsCheckTrophySize = false;
+    setCipherKey("Lu3ZgjtC");
+    setSaveUtilContent();
+    setTitle("タイトル未設定");
+    setNewItemTitle("データ名未設定");
+}
+
 sSavedataExt::~sSavedataExt() {
-    DDON_STUB("sSavedataExt::~sSavedataExt")
-    /* stub */
+    getAllocator()->memFree(mpSaveBuff);
+    getAllocator()->memFree(mpSaveUserHeaderBuff);
+    getAllocator()->memFree(mpLauncherSaveBuff);
 }
 
 void sSavedataExt::move() {
@@ -408,7 +419,6 @@ void sSavedataExt::move() {
 }
 
 sSavedata::RESULT sSavedataExt::saveData(SAVEDATA_TYPE Type) {
-    // Approximate from the ELF
     mOverWrite = false;
     setSaveInfo(Type);
     if (static_cast<int>(Type) <= 1) {
@@ -435,7 +445,6 @@ sSavedata::RESULT sSavedataExt::saveData(SAVEDATA_TYPE Type) {
 }
 
 sSavedata::RESULT sSavedataExt::saveDataNewData(SAVEDATA_TYPE Type) {
-    // Approximate from the ELF
     mOverWrite = true;
     setSaveInfo(Type);
     if (static_cast<int>(Type) <= 1) {
@@ -466,13 +475,227 @@ __attribute__((weak)) sSavedata::RESULT sSavedataExt::saveEditData(const cEditPa
     return {};
 }
 
-__attribute__((weak)) sSavedata::RESULT sSavedataExt::loadData(SAVEDATA_TYPE Type) {
-    DDON_STUB("sSavedataExt::loadData")
-    return {};
+sSavedata::RESULT sSavedataExt::loadData(SAVEDATA_TYPE Type) {
+    // Approximate from the ELF
+    if (static_cast<int>(Type) <= 1) {
+        MT_CTSTR dirName = sSavedataExt::mSaveDataInfo[Type].mDirectoryPostfixName;
+        setSaveInfo(Type);
+        if (dirName == mSaveDataDirName.ptr()) {
+            mUseSearchCond = false;
+            clearData();
+            RESULT t2 = setDataU32(&mLoadVersion, "DATA_VERSION");
+            if (t2 == 0) {
+                RESULT t3 = setDataBinary(mpSaveBuff, 10240ul, "DATA_BODY");
+                if (t3 == 0) {
+                    RESULT t4 = setDataU32(&mLauncherLoadVersion, "DATA_LAUNCHER_VERSION");
+                    if (t4 == 0) {
+                        RESULT t5 = setDataBinary(mpLauncherSaveBuff, 1024ul, "DATA_LAUNCHER_BODY");
+                        if (t5 == 0) {
+                            static_cast<sGUIExt*>(sGUI::getInstance())->setIndicatorType(0u);
+                            return beginLoad();
+                        } else {
+                            return t5;
+                        }
+                    } else {
+                        return t4;
+                    }
+                } else {
+                    return t3;
+                }
+            } else {
+                return t2;
+            }
+        } else {
+            if (mSaveDataDirName.value == nullptr) {
+                size_t t0 = strlen(dirName);
+                if (static_cast<unsigned int>(t0) != 0) {
+                    void* t1 = (MtString::mpAllocator)->memAlloc(static_cast<size_t>(static_cast<unsigned int>(t0)) + 12, 16u);
+                    mSaveDataDirName.value = static_cast<MtString::STRING*>(t1);
+                    mSaveDataDirName.value->ref = 1;
+                    mSaveDataDirName.value->length = static_cast<unsigned int>(t0);
+                    strcpy(reinterpret_cast<char*>(mSaveDataDirName.value->str), dirName);
+                    mUseSearchCond = false;
+                    clearData();
+                    RESULT t2 = setDataU32(&mLoadVersion, "DATA_VERSION");
+                    if (t2 == 0) {
+                        RESULT t3 = setDataBinary(mpSaveBuff, 10240ul, "DATA_BODY");
+                        if (t3 == 0) {
+                            RESULT t4 = setDataU32(&mLauncherLoadVersion, "DATA_LAUNCHER_VERSION");
+                            if (t4 == 0) {
+                                RESULT t5 = setDataBinary(mpLauncherSaveBuff, 1024ul, "DATA_LAUNCHER_BODY");
+                                if (t5 == 0) {
+                                    static_cast<sGUIExt*>(sGUI::getInstance())->setIndicatorType(0u);
+                                    return beginLoad();
+                                } else {
+                                    return t5;
+                                }
+                            } else {
+                                return t4;
+                            }
+                        } else {
+                            return t3;
+                        }
+                    } else {
+                        return t2;
+                    }
+                } else {
+                    mSaveDataDirName.value = nullptr;
+                    mUseSearchCond = false;
+                    clearData();
+                    RESULT t2 = setDataU32(&mLoadVersion, "DATA_VERSION");
+                    if (t2 == 0) {
+                        RESULT t3 = setDataBinary(mpSaveBuff, 10240ul, "DATA_BODY");
+                        if (t3 == 0) {
+                            RESULT t4 = setDataU32(&mLauncherLoadVersion, "DATA_LAUNCHER_VERSION");
+                            if (t4 == 0) {
+                                RESULT t5 = setDataBinary(mpLauncherSaveBuff, 1024ul, "DATA_LAUNCHER_BODY");
+                                if (t5 == 0) {
+                                    static_cast<sGUIExt*>(sGUI::getInstance())->setIndicatorType(0u);
+                                    return beginLoad();
+                                } else {
+                                    return t5;
+                                }
+                            } else {
+                                return t4;
+                            }
+                        } else {
+                            return t3;
+                        }
+                    } else {
+                        return t2;
+                    }
+                }
+            } else {
+                if (sceAtomicAdd32Relaxed(&mSaveDataDirName.value->ref, -1) != 1) {
+                    mSaveDataDirName.value = nullptr;
+                    size_t t0 = strlen(dirName);
+                    if (static_cast<unsigned int>(t0) != 0) {
+                        void* t1 = (MtString::mpAllocator)->memAlloc(static_cast<size_t>(static_cast<unsigned int>(t0)) + 12, 16u);
+                        mSaveDataDirName.value = static_cast<MtString::STRING*>(t1);
+                        mSaveDataDirName.value->ref = 1;
+                        mSaveDataDirName.value->length = static_cast<unsigned int>(t0);
+                        strcpy(reinterpret_cast<char*>(mSaveDataDirName.value->str), dirName);
+                        mUseSearchCond = false;
+                        clearData();
+                        RESULT t2 = setDataU32(&mLoadVersion, "DATA_VERSION");
+                        if (t2 == 0) {
+                            RESULT t3 = setDataBinary(mpSaveBuff, 10240ul, "DATA_BODY");
+                            if (t3 == 0) {
+                                RESULT t4 = setDataU32(&mLauncherLoadVersion, "DATA_LAUNCHER_VERSION");
+                                if (t4 == 0) {
+                                    RESULT t5 = setDataBinary(mpLauncherSaveBuff, 1024ul, "DATA_LAUNCHER_BODY");
+                                    if (t5 == 0) {
+                                        static_cast<sGUIExt*>(sGUI::getInstance())->setIndicatorType(0u);
+                                        return beginLoad();
+                                    } else {
+                                        return t5;
+                                    }
+                                } else {
+                                    return t4;
+                                }
+                            } else {
+                                return t3;
+                            }
+                        } else {
+                            return t2;
+                        }
+                    } else {
+                        mSaveDataDirName.value = nullptr;
+                        mUseSearchCond = false;
+                        clearData();
+                        RESULT t2 = setDataU32(&mLoadVersion, "DATA_VERSION");
+                        if (t2 == 0) {
+                            RESULT t3 = setDataBinary(mpSaveBuff, 10240ul, "DATA_BODY");
+                            if (t3 == 0) {
+                                RESULT t4 = setDataU32(&mLauncherLoadVersion, "DATA_LAUNCHER_VERSION");
+                                if (t4 == 0) {
+                                    RESULT t5 = setDataBinary(mpLauncherSaveBuff, 1024ul, "DATA_LAUNCHER_BODY");
+                                    if (t5 == 0) {
+                                        static_cast<sGUIExt*>(sGUI::getInstance())->setIndicatorType(0u);
+                                        return beginLoad();
+                                    } else {
+                                        return t5;
+                                    }
+                                } else {
+                                    return t4;
+                                }
+                            } else {
+                                return t3;
+                            }
+                        } else {
+                            return t2;
+                        }
+                    }
+                } else {
+                    (MtString::mpAllocator)->memFree(static_cast<void*>(mSaveDataDirName.value));
+                    mSaveDataDirName.value = nullptr;
+                    size_t t0 = strlen(dirName);
+                    if (static_cast<unsigned int>(t0) != 0) {
+                        void* t1 = (MtString::mpAllocator)->memAlloc(static_cast<size_t>(static_cast<unsigned int>(t0)) + 12, 16u);
+                        mSaveDataDirName.value = static_cast<MtString::STRING*>(t1);
+                        mSaveDataDirName.value->ref = 1;
+                        mSaveDataDirName.value->length = static_cast<unsigned int>(t0);
+                        strcpy(reinterpret_cast<char*>(mSaveDataDirName.value->str), dirName);
+                        mUseSearchCond = false;
+                        clearData();
+                        RESULT t2 = setDataU32(&mLoadVersion, "DATA_VERSION");
+                        if (t2 == 0) {
+                            RESULT t3 = setDataBinary(mpSaveBuff, 10240ul, "DATA_BODY");
+                            if (t3 == 0) {
+                                RESULT t4 = setDataU32(&mLauncherLoadVersion, "DATA_LAUNCHER_VERSION");
+                                if (t4 == 0) {
+                                    RESULT t5 = setDataBinary(mpLauncherSaveBuff, 1024ul, "DATA_LAUNCHER_BODY");
+                                    if (t5 == 0) {
+                                        static_cast<sGUIExt*>(sGUI::getInstance())->setIndicatorType(0u);
+                                        return beginLoad();
+                                    } else {
+                                        return t5;
+                                    }
+                                } else {
+                                    return t4;
+                                }
+                            } else {
+                                return t3;
+                            }
+                        } else {
+                            return t2;
+                        }
+                    } else {
+                        mSaveDataDirName.value = nullptr;
+                        mUseSearchCond = false;
+                        clearData();
+                        RESULT t2 = setDataU32(&mLoadVersion, "DATA_VERSION");
+                        if (t2 == 0) {
+                            RESULT t3 = setDataBinary(mpSaveBuff, 10240ul, "DATA_BODY");
+                            if (t3 == 0) {
+                                RESULT t4 = setDataU32(&mLauncherLoadVersion, "DATA_LAUNCHER_VERSION");
+                                if (t4 == 0) {
+                                    RESULT t5 = setDataBinary(mpLauncherSaveBuff, 1024ul, "DATA_LAUNCHER_BODY");
+                                    if (t5 == 0) {
+                                        static_cast<sGUIExt*>(sGUI::getInstance())->setIndicatorType(0u);
+                                        return beginLoad();
+                                    } else {
+                                        return t5;
+                                    }
+                                } else {
+                                    return t4;
+                                }
+                            } else {
+                                return t3;
+                            }
+                        } else {
+                            return t2;
+                        }
+                    }
+                }
+            }
+        }
+    } else {
+        return 9;
+    }
 }
 
 sSavedata::RESULT sSavedataExt::loadDataList(SAVEDATA_TYPE Type) {
-    // Approximate from the ELF
     clearData();
     if (static_cast<int>(Type) <= 1) {
         if (Type == SAVEDATA_TYPE_EDIT) {
@@ -501,7 +724,7 @@ void sSavedataExt::settingSaveDataConfig() {
     setGameTitle();
 }
 
-__attribute__((weak)) void sSavedataExt::setLoadData(SAVEDATA_TYPE Type) {
+void sSavedataExt::setLoadData(SAVEDATA_TYPE Type) {
     u32 t1 = mLoadVersion;
     if (t1 != DATA_VERSION_NODATA) {
         cStorageDataBase* t2 = nullptr;
@@ -576,7 +799,7 @@ __attribute__((weak)) bool sSavedataExt::setSaveInfo(SAVEDATA_TYPE Type) {
     return {};
 }
 
-__attribute__((weak)) void sSavedataExt::copySaveHeader(cStorageDataBase::UserHeader& dstHeader, const cStorageDataBase::UserHeader& srcheader) {
+void sSavedataExt::copySaveHeader(cStorageDataBase::UserHeader& dstHeader, const cStorageDataBase::UserHeader& srcheader) {
     snprintf(dstHeader.playerName, sizeof(dstHeader.playerName), "%s", srcheader.playerName);
     snprintf(dstHeader.comment, sizeof(dstHeader.comment), "%s", srcheader.comment);
     dstHeader.createTime = srcheader.createTime;
@@ -584,13 +807,72 @@ __attribute__((weak)) void sSavedataExt::copySaveHeader(cStorageDataBase::UserHe
 }
 
 __attribute__((weak)) sSavedata::RESULT sSavedataExt::saveData(MT_CTSTR DirName, cStorageDataBase* pStorageData, bool isNewData) {
-    DDON_STUB("sSavedataExt::saveData")
-    return {};
+    if (pStorageData == nullptr || DirName == nullptr) {
+        return sSavedata::RESULT_ERR;
+    }
+    setSaveDataDir(DirName);
+    setUseSearchCond(false);
+    clearData();
+    mSaveVersion = 0x100001a;
+    sSavedata::RESULT result = setDataU32(&mSaveVersion, "DATA_VERSION");
+    if (result != sSavedata::RESULT_OK) {
+        return result;
+    }
+    if (pStorageData->isWriteUserHeader()) {
+        setSaveUserHeaderData(*pStorageData);
+        result = setUserHeader(mpSaveUserHeaderBuff, 0x400);
+        if (result != sSavedata::RESULT_OK) {
+            return sSavedata::RESULT_OK;
+        }
+    }
+    mLoadVersion = mSaveVersion;
+    setSaveData(*pStorageData, mSaveVersion);
+    result = setDataBinary(mpSaveBuff, 0x2800, "DATA_BODY");
+    if (result != sSavedata::RESULT_OK) {
+        return sSavedata::RESULT_OK;
+    }
+    mLauncherSaveVersion = mLauncherLoadVersion;
+    if (isNewData) {
+        mLauncherSaveVersion = 0;
+    }
+    result = setDataU32(&mLauncherSaveVersion, "DATA_LAUNCHER_VERSION");
+    if (result != sSavedata::RESULT_OK) {
+        return result;
+    }
+    result = setDataBinary(mpLauncherSaveBuff, 0x400, "DATA_LAUNCHER_BODY");
+    if (result != sSavedata::RESULT_OK) {
+        return sSavedata::RESULT_OK;
+    }
+    static_cast<sGUIExt*>(sGUI::getInstance())->setIndicatorType(1);
+    return beginSave();
 }
 
-__attribute__((weak)) sSavedata::RESULT sSavedataExt::saveDataList(MT_CTSTR DirName, cStorageDataBase* pStorageData) {
-    DDON_STUB("sSavedataExt::saveDataList")
-    return {};
+sSavedata::RESULT sSavedataExt::saveDataList(MT_CTSTR DirName, cStorageDataBase* pStorageData) {
+    if (pStorageData == nullptr || DirName == nullptr) {
+        return static_cast<sSavedata::RESULT>(9);
+    }
+    setSaveDataDir(DirName);
+    setSaveDataSearchCond(DirName, 0, 0);
+    setUseSearchCond(true);
+    clearData();
+    mSaveVersion = 0x100001a;
+    sSavedata::RESULT result = setDataU32(&mSaveVersion, "DATA_VERSION");
+    if (result != 0) {
+        return result;
+    }
+    if (pStorageData->isWriteUserHeader()) {
+        setSaveUserHeaderData(*pStorageData);
+        result = setUserHeader(mpSaveUserHeaderBuff, 0x400);
+        if (result != 0) {
+            return static_cast<sSavedata::RESULT>(0);
+        }
+    }
+    setSaveData(*pStorageData, mSaveVersion);
+    result = setDataBinary(mpSaveBuff, 0x2800, "DATA_BODY");
+    if (result != 0) {
+        return static_cast<sSavedata::RESULT>(0);
+    }
+    return beginListSave();
 }
 
 __attribute__((weak)) sSavedata::RESULT sSavedataExt::loadDataList(MT_CTSTR DirName, cStorageDataBase* pStorageData) {
@@ -780,16 +1062,315 @@ __attribute__((weak)) sSavedata::RESULT sSavedataExt::loadDataList(MT_CTSTR DirN
     }
 }
 
-__attribute__((weak)) void sSavedataExt::setGameTitle() {
-    DDON_STUB("sSavedataExt::setGameTitle")
-    /* stub */
+void sSavedataExt::setGameTitle() {
+    rGUIMessage* t0 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage();
+    if (t0 == nullptr) {
+        return;
+    }
+    MT_CTSTR t1 = t0->getMessage(94u);
+    if (t1 == mParamTitle.ptr()) {
+        MT_CTSTR t4 = t0->getMessage(87u);
+        if (t4 != mNewItemTitle.ptr()) {
+            if (mNewItemTitle.value != nullptr) {
+                if (sceAtomicAdd32Relaxed(&mNewItemTitle.value->ref, -1) == 1) {
+                    (MtString::mpAllocator)->memFree(static_cast<void*>(mNewItemTitle.value));
+                }
+                mNewItemTitle.value = nullptr;
+            }
+            if (t4 != nullptr) {
+                size_t t5 = strlen(t4);
+                if (static_cast<unsigned int>(t5) != 0) {
+                    void* t6 = (MtString::mpAllocator)->memAlloc((t5 & 0xFFFFFFFFul) + 12ul, 16u);
+                    mNewItemTitle.value = static_cast<MtString::STRING*>(t6);
+                    mNewItemTitle.value->ref = 1;
+                    mNewItemTitle.value->length = static_cast<unsigned int>(t5);
+                    strcpy(reinterpret_cast<char*>(mNewItemTitle.value->str), t4);
+                } else {
+                    mNewItemTitle.value = nullptr;
+                }
+            } else {
+                mNewItemTitle.value = nullptr;
+            }
+        }
+    } else {
+        if (mParamTitle.value == nullptr) {
+            if (t1 == nullptr) {
+                mParamTitle.value = nullptr;
+                MT_CTSTR t4 = t0->getMessage(87u);
+                if (t4 != mNewItemTitle.ptr()) {
+                    if (mNewItemTitle.value != nullptr) {
+                        if (sceAtomicAdd32Relaxed(&mNewItemTitle.value->ref, -1) == 1) {
+                            (MtString::mpAllocator)->memFree(static_cast<void*>(mNewItemTitle.value));
+                        }
+                        mNewItemTitle.value = nullptr;
+                    }
+                    if (t4 != nullptr) {
+                        size_t t5 = strlen(t4);
+                        if (static_cast<unsigned int>(t5) != 0) {
+                            void* t6 = (MtString::mpAllocator)->memAlloc((t5 & 0xFFFFFFFFul) + 12ul, 16u);
+                            mNewItemTitle.value = static_cast<MtString::STRING*>(t6);
+                            mNewItemTitle.value->ref = 1;
+                            mNewItemTitle.value->length = static_cast<unsigned int>(t5);
+                            strcpy(reinterpret_cast<char*>(mNewItemTitle.value->str), t4);
+                        } else {
+                            mNewItemTitle.value = nullptr;
+                        }
+                    } else {
+                        mNewItemTitle.value = nullptr;
+                    }
+                }
+            } else {
+                size_t t2 = strlen(t1);
+                if (static_cast<unsigned int>(t2) != 0) {
+                    void* t3 = (MtString::mpAllocator)->memAlloc((t2 & 0xFFFFFFFFul) + 12ul, 16u);
+                    mParamTitle.value = static_cast<MtString::STRING*>(t3);
+                    mParamTitle.value->ref = 1;
+                    mParamTitle.value->length = static_cast<unsigned int>(t2);
+                    strcpy(reinterpret_cast<char*>(mParamTitle.value->str), t1);
+                    MT_CTSTR t4 = t0->getMessage(87u);
+                    if (t4 != mNewItemTitle.ptr()) {
+                        if (mNewItemTitle.value != nullptr) {
+                            if (sceAtomicAdd32Relaxed(&mNewItemTitle.value->ref, -1) == 1) {
+                                (MtString::mpAllocator)->memFree(static_cast<void*>(mNewItemTitle.value));
+                            }
+                            mNewItemTitle.value = nullptr;
+                        }
+                        if (t4 != nullptr) {
+                            size_t t5 = strlen(t4);
+                            if (static_cast<unsigned int>(t5) != 0) {
+                                void* t6 = (MtString::mpAllocator)->memAlloc((t5 & 0xFFFFFFFFul) + 12ul, 16u);
+                                mNewItemTitle.value = static_cast<MtString::STRING*>(t6);
+                                mNewItemTitle.value->ref = 1;
+                                mNewItemTitle.value->length = static_cast<unsigned int>(t5);
+                                strcpy(reinterpret_cast<char*>(mNewItemTitle.value->str), t4);
+                            } else {
+                                mNewItemTitle.value = nullptr;
+                            }
+                        } else {
+                            mNewItemTitle.value = nullptr;
+                        }
+                    }
+                } else {
+                    mParamTitle.value = nullptr;
+                    MT_CTSTR t4 = t0->getMessage(87u);
+                    if (t4 != mNewItemTitle.ptr()) {
+                        if (mNewItemTitle.value != nullptr) {
+                            if (sceAtomicAdd32Relaxed(&mNewItemTitle.value->ref, -1) == 1) {
+                                (MtString::mpAllocator)->memFree(static_cast<void*>(mNewItemTitle.value));
+                            }
+                            mNewItemTitle.value = nullptr;
+                        }
+                        if (t4 != nullptr) {
+                            size_t t5 = strlen(t4);
+                            if (static_cast<unsigned int>(t5) != 0) {
+                                void* t6 = (MtString::mpAllocator)->memAlloc((t5 & 0xFFFFFFFFul) + 12ul, 16u);
+                                mNewItemTitle.value = static_cast<MtString::STRING*>(t6);
+                                mNewItemTitle.value->ref = 1;
+                                mNewItemTitle.value->length = static_cast<unsigned int>(t5);
+                                strcpy(reinterpret_cast<char*>(mNewItemTitle.value->str), t4);
+                            } else {
+                                mNewItemTitle.value = nullptr;
+                            }
+                        } else {
+                            mNewItemTitle.value = nullptr;
+                        }
+                    }
+                }
+            }
+        } else {
+            if (sceAtomicAdd32Relaxed(&mParamTitle.value->ref, -1) != 1) {
+                mParamTitle.value = nullptr;
+                if (t1 != nullptr) {
+                    size_t t2 = strlen(t1);
+                    if (static_cast<unsigned int>(t2) != 0) {
+                        void* t3 = (MtString::mpAllocator)->memAlloc((t2 & 0xFFFFFFFFul) + 12ul, 16u);
+                        mParamTitle.value = static_cast<MtString::STRING*>(t3);
+                        mParamTitle.value->ref = 1;
+                        mParamTitle.value->length = static_cast<unsigned int>(t2);
+                        strcpy(reinterpret_cast<char*>(mParamTitle.value->str), t1);
+                        MT_CTSTR t4 = t0->getMessage(87u);
+                        if (t4 != mNewItemTitle.ptr()) {
+                            if (mNewItemTitle.value != nullptr) {
+                                if (sceAtomicAdd32Relaxed(&mNewItemTitle.value->ref, -1) == 1) {
+                                    (MtString::mpAllocator)->memFree(static_cast<void*>(mNewItemTitle.value));
+                                }
+                                mNewItemTitle.value = nullptr;
+                            }
+                            if (t4 != nullptr) {
+                                size_t t5 = strlen(t4);
+                                if (static_cast<unsigned int>(t5) != 0) {
+                                    void* t6 = (MtString::mpAllocator)->memAlloc((t5 & 0xFFFFFFFFul) + 12ul, 16u);
+                                    mNewItemTitle.value = static_cast<MtString::STRING*>(t6);
+                                    mNewItemTitle.value->ref = 1;
+                                    mNewItemTitle.value->length = static_cast<unsigned int>(t5);
+                                    strcpy(reinterpret_cast<char*>(mNewItemTitle.value->str), t4);
+                                } else {
+                                    mNewItemTitle.value = nullptr;
+                                }
+                            } else {
+                                mNewItemTitle.value = nullptr;
+                            }
+                        }
+                    } else {
+                        mParamTitle.value = nullptr;
+                        MT_CTSTR t4 = t0->getMessage(87u);
+                        if (t4 != mNewItemTitle.ptr()) {
+                            if (mNewItemTitle.value != nullptr) {
+                                if (sceAtomicAdd32Relaxed(&mNewItemTitle.value->ref, -1) == 1) {
+                                    (MtString::mpAllocator)->memFree(static_cast<void*>(mNewItemTitle.value));
+                                }
+                                mNewItemTitle.value = nullptr;
+                            }
+                            if (t4 != nullptr) {
+                                size_t t5 = strlen(t4);
+                                if (static_cast<unsigned int>(t5) != 0) {
+                                    void* t6 = (MtString::mpAllocator)->memAlloc((t5 & 0xFFFFFFFFul) + 12ul, 16u);
+                                    mNewItemTitle.value = static_cast<MtString::STRING*>(t6);
+                                    mNewItemTitle.value->ref = 1;
+                                    mNewItemTitle.value->length = static_cast<unsigned int>(t5);
+                                    strcpy(reinterpret_cast<char*>(mNewItemTitle.value->str), t4);
+                                } else {
+                                    mNewItemTitle.value = nullptr;
+                                }
+                            } else {
+                                mNewItemTitle.value = nullptr;
+                            }
+                        }
+                    }
+                } else {
+                    mParamTitle.value = nullptr;
+                    MT_CTSTR t4 = t0->getMessage(87u);
+                    if (t4 != mNewItemTitle.ptr()) {
+                        if (mNewItemTitle.value != nullptr) {
+                            if (sceAtomicAdd32Relaxed(&mNewItemTitle.value->ref, -1) == 1) {
+                                (MtString::mpAllocator)->memFree(static_cast<void*>(mNewItemTitle.value));
+                            }
+                            mNewItemTitle.value = nullptr;
+                        }
+                        if (t4 != nullptr) {
+                            size_t t5 = strlen(t4);
+                            if (static_cast<unsigned int>(t5) != 0) {
+                                void* t6 = (MtString::mpAllocator)->memAlloc((t5 & 0xFFFFFFFFul) + 12ul, 16u);
+                                mNewItemTitle.value = static_cast<MtString::STRING*>(t6);
+                                mNewItemTitle.value->ref = 1;
+                                mNewItemTitle.value->length = static_cast<unsigned int>(t5);
+                                strcpy(reinterpret_cast<char*>(mNewItemTitle.value->str), t4);
+                            } else {
+                                mNewItemTitle.value = nullptr;
+                            }
+                        } else {
+                            mNewItemTitle.value = nullptr;
+                        }
+                    }
+                }
+            } else {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(mParamTitle.value));
+                mParamTitle.value = nullptr;
+                if (t1 != nullptr) {
+                    size_t t2 = strlen(t1);
+                    if (static_cast<unsigned int>(t2) != 0) {
+                        void* t3 = (MtString::mpAllocator)->memAlloc((t2 & 0xFFFFFFFFul) + 12ul, 16u);
+                        mParamTitle.value = static_cast<MtString::STRING*>(t3);
+                        mParamTitle.value->ref = 1;
+                        mParamTitle.value->length = static_cast<unsigned int>(t2);
+                        strcpy(reinterpret_cast<char*>(mParamTitle.value->str), t1);
+                        MT_CTSTR t4 = t0->getMessage(87u);
+                        if (t4 != mNewItemTitle.ptr()) {
+                            if (mNewItemTitle.value != nullptr) {
+                                if (sceAtomicAdd32Relaxed(&mNewItemTitle.value->ref, -1) == 1) {
+                                    (MtString::mpAllocator)->memFree(static_cast<void*>(mNewItemTitle.value));
+                                }
+                                mNewItemTitle.value = nullptr;
+                            }
+                            if (t4 != nullptr) {
+                                size_t t5 = strlen(t4);
+                                if (static_cast<unsigned int>(t5) != 0) {
+                                    void* t6 = (MtString::mpAllocator)->memAlloc((t5 & 0xFFFFFFFFul) + 12ul, 16u);
+                                    mNewItemTitle.value = static_cast<MtString::STRING*>(t6);
+                                    mNewItemTitle.value->ref = 1;
+                                    mNewItemTitle.value->length = static_cast<unsigned int>(t5);
+                                    strcpy(reinterpret_cast<char*>(mNewItemTitle.value->str), t4);
+                                } else {
+                                    mNewItemTitle.value = nullptr;
+                                }
+                            } else {
+                                mNewItemTitle.value = nullptr;
+                            }
+                        }
+                    } else {
+                        mParamTitle.value = nullptr;
+                        MT_CTSTR t4 = t0->getMessage(87u);
+                        if (t4 != mNewItemTitle.ptr()) {
+                            if (mNewItemTitle.value != nullptr) {
+                                if (sceAtomicAdd32Relaxed(&mNewItemTitle.value->ref, -1) == 1) {
+                                    (MtString::mpAllocator)->memFree(static_cast<void*>(mNewItemTitle.value));
+                                }
+                                mNewItemTitle.value = nullptr;
+                            }
+                            if (t4 != nullptr) {
+                                size_t t5 = strlen(t4);
+                                if (static_cast<unsigned int>(t5) != 0) {
+                                    void* t6 = (MtString::mpAllocator)->memAlloc((t5 & 0xFFFFFFFFul) + 12ul, 16u);
+                                    mNewItemTitle.value = static_cast<MtString::STRING*>(t6);
+                                    mNewItemTitle.value->ref = 1;
+                                    mNewItemTitle.value->length = static_cast<unsigned int>(t5);
+                                    strcpy(reinterpret_cast<char*>(mNewItemTitle.value->str), t4);
+                                } else {
+                                    mNewItemTitle.value = nullptr;
+                                }
+                            } else {
+                                mNewItemTitle.value = nullptr;
+                            }
+                        }
+                    }
+                } else {
+                    mParamTitle.value = nullptr;
+                    MT_CTSTR t4 = t0->getMessage(87u);
+                    if (t4 != mNewItemTitle.ptr()) {
+                        if (mNewItemTitle.value != nullptr) {
+                            if (sceAtomicAdd32Relaxed(&mNewItemTitle.value->ref, -1) == 1) {
+                                (MtString::mpAllocator)->memFree(static_cast<void*>(mNewItemTitle.value));
+                            }
+                            mNewItemTitle.value = nullptr;
+                        }
+                        if (t4 != nullptr) {
+                            size_t t5 = strlen(t4);
+                            if (static_cast<unsigned int>(t5) != 0) {
+                                void* t6 = (MtString::mpAllocator)->memAlloc((t5 & 0xFFFFFFFFul) + 12ul, 16u);
+                                mNewItemTitle.value = static_cast<MtString::STRING*>(t6);
+                                mNewItemTitle.value->ref = 1;
+                                mNewItemTitle.value->length = static_cast<unsigned int>(t5);
+                                strcpy(reinterpret_cast<char*>(mNewItemTitle.value->str), t4);
+                            } else {
+                                mNewItemTitle.value = nullptr;
+                            }
+                        } else {
+                            mNewItemTitle.value = nullptr;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+MtObject* sSavedataExt::MyDTI::newInstance() const {
+    return new (16u) sSavedataExt;
 }
 
 inline sSavedataExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 sSavedataExt::MyDTI sSavedataExt::DTI("sSavedataExt", &::sSavedata::DTI, 6168ul, 0u, 0u);
 
-MtObject* sSavedataExt::MyDTI::newInstance() const {
-    return new (16u) sSavedataExt;
-}
+inline cStorageDataBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cStorageDataBase::MyDTI cStorageDataBase::DTI("cStorageDataBase", &::MtObject::DTI, 8ul, 0u, 0u);
+
+inline cStorageData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cStorageData::MyDTI cStorageData::DTI("cStorageData", &::cStorageDataBase::DTI, 176ul, 0u, 0u);
+
+inline cStorageDataEdit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cStorageDataEdit::MyDTI cStorageDataEdit::DTI("cStorageDataEdit", &::cStorageDataBase::DTI, 624ul, 0u, 0u);
 

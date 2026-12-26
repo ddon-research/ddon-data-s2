@@ -5,6 +5,8 @@
 
 // Forward declarations
 namespace nPhysics { class System; }
+class sApp;
+class uResidingCallDraw;
 
 // Declarations
 class MtDebug;
@@ -16,6 +18,8 @@ using MT_CTSTR = const MT_CHAR*;
 class MtDebug
 {
     friend class nPhysics::System;
+    friend class sApp;
+    friend class uResidingCallDraw;
 public:
     static MtDebug& getInstance();
     void setTraceHandler(void(*tout)(MT_CTSTR, void*), void* param);

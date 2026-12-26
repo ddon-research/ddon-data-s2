@@ -19,10 +19,6 @@ const MtDTI& cErosionInfoRes::getDTI() const {
     return cErosionInfoRes::DTI;
 }
 
-inline cErosionInfoRes::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cErosionInfoRes::MyDTI cErosionInfoRes::DTI("cErosionInfoRes", &::MtObject::DTI, 48ul, 0u, 0u);
-
 MtObject* cErosionInfoRes::MyDTI::newInstance() const {
     return new (16u) cErosionInfoRes;
 }
@@ -32,7 +28,6 @@ const MtDTI& cErosionRegionRes::getDTI() const {
 }
 
 void cErosionRegionRes::copyParam(const cErosionRegionRes& data) {
-    // Approximate from the ELF
     mRegionCategory = data.mRegionCategory;
     mJointNo = data.mJointNo;
     mBreakShlIndex = data.mBreakShlIndex;
@@ -65,10 +60,6 @@ cErosionRegionRes::cErosionRegionRes() {
     mScaleChangeType = 0;
 }
 
-inline cErosionRegionRes::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cErosionRegionRes::MyDTI cErosionRegionRes::DTI("cErosionRegionRes", &::MtObject::DTI, 64ul, 0u, 0u);
-
 MtObject* cErosionRegionRes::MyDTI::newInstance() const {
     return new (16u) cErosionRegionRes;
 }
@@ -76,10 +67,6 @@ MtObject* cErosionRegionRes::MyDTI::newInstance() const {
 const MtDTI& cErosionSmallInfoRes::getDTI() const {
     return cErosionSmallInfoRes::DTI;
 }
-
-inline cErosionSmallInfoRes::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cErosionSmallInfoRes::MyDTI cErosionSmallInfoRes::DTI("cErosionSmallInfoRes", &::MtObject::DTI, 32ul, 0u, 0u);
 
 MtObject* cErosionSmallInfoRes::MyDTI::newInstance() const {
     return new (16u) cErosionSmallInfoRes;
@@ -102,10 +89,6 @@ cErosionSuperInfoRes::cErosionSuperInfoRes() {
     mApearTime = 0.0f;
     mRegionCategory = 1;
 }
-
-inline cErosionSuperInfoRes::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cErosionSuperInfoRes::MyDTI cErosionSuperInfoRes::DTI("cErosionSuperInfoRes", &::MtObject::DTI, 24ul, 0u, 0u);
 
 MtObject* cErosionSuperInfoRes::MyDTI::newInstance() const {
     return new (16u) cErosionSuperInfoRes;
@@ -134,10 +117,6 @@ MT_CTSTR rErosionInfoRes::getExt() const {
 u32 rErosionInfoRes::getDataVersion() const {
     return 2;
 }
-
-inline rErosionInfoRes::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rErosionInfoRes::MyDTI rErosionInfoRes::DTI("rErosionInfoRes", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
 MtObject* rErosionInfoRes::MyDTI::newInstance() const {
     return new (16u) rErosionInfoRes;
@@ -172,10 +151,6 @@ u32 rErosionRegion::getDataVersion() const {
     return 6;
 }
 
-inline rErosionRegion::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rErosionRegion::MyDTI rErosionRegion::DTI("rErosionRegion", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
 MtObject* rErosionRegion::MyDTI::newInstance() const {
     return new (16u) rErosionRegion;
 }
@@ -201,10 +176,6 @@ u32 rErosionSmallInfoRes::getDataVersion() const {
     return 4;
 }
 
-inline rErosionSmallInfoRes::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rErosionSmallInfoRes::MyDTI rErosionSmallInfoRes::DTI("rErosionSmallInfoRes", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
 MtObject* rErosionSmallInfoRes::MyDTI::newInstance() const {
     return new (16u) rErosionSmallInfoRes;
 }
@@ -229,13 +200,41 @@ u32 rErosionSuperInfoRes::getDataVersion() const {
     return 4;
 }
 
-inline rErosionSuperInfoRes::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rErosionSuperInfoRes::MyDTI rErosionSuperInfoRes::DTI("rErosionSuperInfoRes", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
 MtObject* rErosionSuperInfoRes::MyDTI::newInstance() const {
     return new (16u) rErosionSuperInfoRes;
 }
+
+inline cErosionInfoRes::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cErosionInfoRes::MyDTI cErosionInfoRes::DTI("cErosionInfoRes", &::MtObject::DTI, 48ul, 0u, 0u);
+
+inline rErosionInfoRes::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rErosionInfoRes::MyDTI rErosionInfoRes::DTI("rErosionInfoRes", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+inline cErosionRegionRes::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cErosionRegionRes::MyDTI cErosionRegionRes::DTI("cErosionRegionRes", &::MtObject::DTI, 64ul, 0u, 0u);
+
+inline rErosionRegion::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rErosionRegion::MyDTI rErosionRegion::DTI("rErosionRegion", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+inline cErosionSmallInfoRes::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cErosionSmallInfoRes::MyDTI cErosionSmallInfoRes::DTI("cErosionSmallInfoRes", &::MtObject::DTI, 32ul, 0u, 0u);
+
+inline rErosionSmallInfoRes::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rErosionSmallInfoRes::MyDTI rErosionSmallInfoRes::DTI("rErosionSmallInfoRes", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+inline cErosionSuperInfoRes::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cErosionSuperInfoRes::MyDTI cErosionSuperInfoRes::DTI("cErosionSuperInfoRes", &::MtObject::DTI, 24ul, 0u, 0u);
+
+inline rErosionSuperInfoRes::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rErosionSuperInfoRes::MyDTI rErosionSuperInfoRes::DTI("rErosionSuperInfoRes", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
 template cErosionInfoRes* rTbl2<cErosionInfoRes>::getData(unsigned int);
 
@@ -253,15 +252,12 @@ template bool rTbl2<cErosionSmallInfoRes>::load(MtStream&);
 
 template bool rTbl2<cErosionSuperInfoRes>::load(MtStream&);
 
-// Approximate from the ELF
 template bool rTbl2<cErosionInfoRes>::loadCore(MtDataReader&);
 
 template bool rTbl2<cErosionRegionRes>::loadCore(MtDataReader&);
 
-// Approximate from the ELF
 template bool rTbl2<cErosionSmallInfoRes>::loadCore(MtDataReader&);
 
-// Approximate from the ELF
 template bool rTbl2<cErosionSuperInfoRes>::loadCore(MtDataReader&);
 
 template const cErosionInfoRes* rTbl2<cErosionInfoRes>::getData(unsigned int) const;
@@ -280,15 +276,13 @@ template unsigned int rTbl2<cErosionSmallInfoRes>::getDataNum() const;
 
 template unsigned int rTbl2<cErosionSuperInfoRes>::getDataNum() const;
 
-// Approximate from the ELF
 template rTbl2<cErosionInfoRes>::~rTbl2();
 
-// Approximate from the ELF
 template rTbl2<cErosionRegionRes>::~rTbl2();
 
-// Approximate from the ELF
 template rTbl2<cErosionSmallInfoRes>::~rTbl2();
 
-// Approximate from the ELF
 template rTbl2<cErosionSuperInfoRes>::~rTbl2();
+
+template void rTbl2<cErosionRegionRes>::allocData(unsigned int);
 

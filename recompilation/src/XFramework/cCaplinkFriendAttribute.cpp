@@ -32,7 +32,6 @@ void* nCaplink::FriendAttributeReqCtx::operator new(size_t sz, u32 align) {
 }
 
 nCaplink::FriendAttributeReqCtx::FriendAttributeReqCtx(MT_CTSTR uniqueId, s8 attribute) : nCaplink::HttpRequestContext(18) {
-    // Approximate from the ELF
     mUniqueId.value = nullptr;
     if (uniqueId != "") {
         if (uniqueId != nullptr) {
@@ -65,14 +64,78 @@ nCaplink::FriendAttributeReqCtx::FriendAttributeReqCtx(MT_CTSTR uniqueId, s8 att
     }
 }
 
-__attribute__((weak)) void nCaplink::FriendAttributeReqCtx::update() {
-    DDON_STUB("nCaplink::FriendAttributeReqCtx::update")
-    /* stub */
+void nCaplink::FriendAttributeReqCtx::update() {
+    nCaplink::HttpRequestContext::update();
+    switch (mHttpClientListener.getStatus()) {
+    case HttpClientListener::STATUS_FIN: {
+        MtString str;
+        s32 ret = nCaplink::Object::decryptString(str, mHttpClientListener.getRecieveStr(), nCaplink::Object::getCommonKey());
+        if (ret != 0) {
+            nCaplink::FriendAttributeAns* pListener = static_cast<nCaplink::FriendAttributeAns*>(mpListener);
+            if (pListener != nullptr) {
+                pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                pListener->setError(3, ret, "decryptString unknown error.");
+            }
+        } else {
+            MtMemoryStream stream(const_cast<char*>(str.ptr()), str.length(), 1);
+            MtJsonReader json_reader(stream);
+            nCaplink::FriendAttributeReqCtx::JsonParser parser;
+            parser.setParent(this);
+            json_reader.parse(parser);
+            nCaplink::FriendAttributeAns* pListener = static_cast<nCaplink::FriendAttributeAns*>(mpListener);
+            if (pListener != nullptr) {
+                if (mCode == 20000) {
+                    pListener->setStatus(nCaplink::ContextListener::STATUS_FINISH);
+                pListener->setFriendTotal(mFriendTotal);
+                    pListener->setFriendLimmit(mFriendLimmit);
+                    } else {
+                    pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                    pListener->setError(2, mCode, mDetailMessage.ptr());
+                }
+            }
+        }
+        mIsInProgress = false;
+        break;
+    }
+    case HttpClientListener::STATUS_ERROR: {
+        nCaplink::FriendAttributeAns* pListener = static_cast<nCaplink::FriendAttributeAns*>(mpListener);
+        if (pListener != nullptr) {
+            pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+            pListener->setError(0, mHttpClientListener.getError(), "cHttpClient Error.");
+        }
+        mIsInProgress = false;
+        break;
+    }
+    case HttpClientListener::STATUS_MAINTENANCE: {
+        nCaplink::FriendAttributeAns* pListener = static_cast<nCaplink::FriendAttributeAns*>(mpListener);
+        if (pListener != nullptr) {
+            pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+            pListener->setError(2, 9000, "Caplink Maintenance.");
+        }
+        mIsInProgress = false;
+        break;
+    }
+    }
 }
 
-__attribute__((weak)) void nCaplink::FriendAttributeReqCtx::request() {
-    DDON_STUB("nCaplink::FriendAttributeReqCtx::request")
-    /* stub */
+void nCaplink::FriendAttributeReqCtx::request() {
+    mResultCode = 0;
+    if (mpHttpClient != nullptr) {
+        MtString data, tmp;
+        data += tmp.format("unique_id=%s", mUniqueId.ptr());
+        if (mAttribute >= 0) {
+            data += tmp.format("&attribute=%d", mAttribute);
+        }
+        s32 ret = mpHttpClient->sendRequest(&mHttpClientListener, nCaplink::Object::sCaplinkUrl, makeRequestBody("/friend/attribute", data), 0, nullptr, nullptr, 0);
+        if (ret != 0) {
+            nCaplink::FriendAttributeAns* pListener = static_cast<nCaplink::FriendAttributeAns*>(mpListener);
+            if (pListener != nullptr) {
+                pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                pListener->setError(0, ret, "http send error.");
+            }
+            mIsInProgress = false;
+        }
+    }
 }
 
 inline nCaplink::FriendAttributeReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -80,7 +143,6 @@ inline nCaplink::FriendAttributeReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI*
 nCaplink::FriendAttributeReqCtx::MyDTI nCaplink::FriendAttributeReqCtx::DTI("FriendAttributeReqCtx", &::nCaplink::HttpRequestContext::DTI, 128ul, 0u, 0u);
 
 MtObject* nCaplink::FriendAttributeReqCtx::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nCaplink::FriendAttributeReqCtx;
 }
 
@@ -115,7 +177,7 @@ void nCaplink::FriendAttributeReqCtx::JsonParser::fieldName(MT_CTSTR chars, cons
     }
 }
 
-__attribute__((weak)) void nCaplink::FriendAttributeReqCtx::JsonParser::string(MT_CTSTR chars, const u32 length) {
+void nCaplink::FriendAttributeReqCtx::JsonParser::string(MT_CTSTR chars, const u32 length) {
     if (mbDetailMessage) {
         nCaplink::FriendAttributeReqCtx* t1 = mpParent;
         char t0[256];
@@ -124,7 +186,7 @@ __attribute__((weak)) void nCaplink::FriendAttributeReqCtx::JsonParser::string(M
     }
 }
 
-__attribute__((weak)) void nCaplink::FriendAttributeReqCtx::JsonParser::number(u64 value) {
+void nCaplink::FriendAttributeReqCtx::JsonParser::number(u64 value) {
 }
 
 void nCaplink::FriendAttributeReqCtx::JsonParser::number(s64 value) {
@@ -141,6 +203,6 @@ void nCaplink::FriendAttributeReqCtx::JsonParser::number(s64 value) {
     }
 }
 
-__attribute__((weak)) void nCaplink::FriendAttributeReqCtx::JsonParser::number(f64 value) {
+void nCaplink::FriendAttributeReqCtx::JsonParser::number(f64 value) {
 }
 

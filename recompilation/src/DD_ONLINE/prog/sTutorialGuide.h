@@ -182,6 +182,88 @@ inline void* sTutorialGuide::cOpenGuideNo::operator new(size_t sz, void* p_addr)
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/rGUIMessage.h"
+#include "rTutorialDialogMessage.h"
+#include "sArchiveManager.h"
+
+inline u32 sTutorialGuide::getSortNo(u32 GuideNo) {
+    rTutorialList::cTutorialNode* pNode = getTutorialNode(GuideNo);
+    if (pNode != nullptr) {
+        return pNode->mSortNo;
+    }
+    return static_cast<u32>(-1);
+}
+
+inline rTutorialList::cTutorialNode* sTutorialGuide::getTutorialNode(u32 GuideNo) const {
+    if (mpTutorialList == nullptr) {
+        return nullptr;
+    }
+    for (u32 i = 0; i < mpTutorialList->mArray.length(); i++) {
+        if (mpTutorialList->mArray[i]->mId == GuideNo) {
+            return mpTutorialList->mArray[i];
+        }
+    }
+    return nullptr;
+}
+
+inline bool sTutorialGuide::isOpenGuide(u32 guideNo) const {
+    if (getTutorialNode(guideNo) == nullptr) {
+        return false;
+    }
+    const u32 guidNum = mOpenGuideList.length();
+    for (u32 i = 0; i < guidNum; i++) {
+        if (*mOpenGuideList[i] != guideNo) {
+            continue;
+        }
+        return false;
+    }
+    return true;
+}
+
+inline sTutorialGuide::cOpenGuideNo::cOpenGuideNo(u32 guideNo, u32 sortNo) : mGuideNo(guideNo), mSortNo(sortNo), mpDialogMsg(nullptr), mpMessage(nullptr), mArcTicket(sArchiveManager::INVALID_TICKET), mRno(0) {
+}
+
+inline bool sTutorialGuide::cOpenGuideNo::isArcLoadFinish() {
+    if (mArcTicket == sArchiveManager::INVALID_TICKET) {
+        return false;
+    }
+    return sArchiveManager::getInstance()->isTicketLoadFinish(mArcTicket);
+}
+
+inline void* sTutorialGuide::cOpenGuideNo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::sTutorialGuide::cOpenGuideNo::DTI)->memAlloc(sz, align, ::sTutorialGuide::cOpenGuideNo::DTI.::MtDTI::getID());
+}
+
+inline bool sTutorialGuide::cOpenGuideNo::operator!=(u32 n) const {
+    return mGuideNo != n;
+}
+
+inline void sTutorialGuide::cOpenGuideNo::releaseArchive() {
+    if (mpMessage) {
+        mpMessage->release();
+        mpMessage = nullptr;
+    }
+    if (mpDialogMsg) {
+        mpDialogMsg->release();
+        mpDialogMsg = nullptr;
+    }
+    if (mArcTicket != sArchiveManager::INVALID_TICKET) {
+        sArchiveManager::getInstance()->returnTicket(mArcTicket);
+        mArcTicket = sArchiveManager::INVALID_TICKET;
+    }
+}
+
+inline void sTutorialGuide::cOpenGuideNo::requestArchive() {
+    if (mArcTicket != sArchiveManager::INVALID_TICKET) {
+        return;
+    }
+    mArcTicket = sArchiveManager::getInstance()->IssueTicket();
+    MT_CHAR tagName[64];
+    __builtin_snprintf(tagName, 64, "tutorial_guide_%d", mGuideNo);
+    u32 tagId = rArchiveListArray::convTagId(tagName);
+    sArchiveManager::getInstance()->addTagEx(mArcTicket, tagId);
+    sArchiveManager::getInstance()->attestationTicket(mArcTicket);
+    mRno = RNO_ARC_LOAD_WAIT;
+}
 
 inline MtAllocator* sTutorialGuide::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::sTutorialGuide::DTI);

@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "cpStatusChangeEx.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -16,7 +17,10 @@
 #include "cpMotionSe.h"
 #include "cpRegionStatusCtrl.h"
 #include "cpStatusChange.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nRegionStatus.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../generated/shared/nStatusEnemy.h"
 #include "rRegionBreakInfo.h"
 #include "../../XFramework/rSoundRequest.h"
@@ -53,13 +57,11 @@ void cpStatusChangeEx::kill() {
     callbackChangeStatusEx(nStatusEnemy::TYPE_EX_UNIT_KILL, nStatusEnemy::STATUS_CHANGE_REASON_MOVE, 0u, 0u, 0.0f, 0.0f);
 }
 
-__attribute__((weak)) void cpStatusChangeEx::updateEfcHandle() {
-    DDON_STUB("cpStatusChangeEx::updateEfcHandle")
-    /* stub */
+void cpStatusChangeEx::updateEfcHandle() {
+    static_cast<sEffectExt*>(sEffect::getInstance())->updateEffectHandlePtrArray(&mEfcHandleAlwaysArray);
 }
 
 void cpStatusChangeEx::callbackChangeStatusEx(nStatusEnemy::CHECK_STATUS_TYPE_EX checkType, nStatusEnemy::STATUS_CHANGE_REASON reason, u32 param0, u32 param1, f32 param2, f32 param3) {
-    // Approximate from the ELF
     switch (static_cast<unsigned int>(checkType - 2)) {
         case 0:
         {
@@ -115,23 +117,93 @@ void cpStatusChangeEx::updateChangeStatus() {
     setToContextAllBit();
 }
 
-__attribute__((weak)) void cpStatusChangeEx::callbackSetup() {
-    DDON_STUB("cpStatusChangeEx::callbackSetup")
-    /* stub */
+void cpStatusChangeEx::callbackSetup() {
+    cpHpDamageCtrl* pHpDamageCtrl = mpEnemy->getHpDamageCtrlPtr();
+    if (pHpDamageCtrl != nullptr) {
+        u32 regionNum = pHpDamageCtrl->getParentRegionNum();
+        for (u32 i = 0; i < regionNum; i++) {
+            const cParentRegionStatus* pRegion = pHpDamageCtrl->getParentRegion(i);
+            if (pRegion != nullptr && !pRegion->isMainRegion()) {
+                if (pRegion->isDead()) {
+                    callbackChangeStatusEx(nStatusEnemy::TYPE_EX_REGION_BREAK, nStatusEnemy::STATUS_CHANGE_REASON_SETUP, pRegion->getNo(), 0, 0.0f, 0.0f);
+                } else {
+                    callbackChangeStatusEx(nStatusEnemy::TYPE_EX_REGION_REGENERATE, nStatusEnemy::STATUS_CHANGE_REASON_SETUP, pRegion->getNo(), 0, 0.0f, 0.0f);
+                }
+            }
+        }
+    }
+    changeCollisionBitProg(0, true, true);
+    sEffectExt::EfcParam param;
+    param.mpParent = mpEnemy;
+    static_cast<sEffectExt*>(sEffect::getInstance())->setAlwaysEffect(mpEnemy, param, &mEfcHandleAlwaysArray);
+    if (!mIsLoopSeCalled[360]) {
+        static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(
+            mpEnemy->mpMotionSe != nullptr ? mpEnemy->mpMotionSe->getRequest(0u) : nullptr, 720u, mpEnemy, mpEnemy, -1);
+        mIsLoopSeCalled[360] = true;
+    }
+    if (!mIsLoopSeCalled[361]) {
+        static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(
+            mpEnemy->mpMotionSe != nullptr ? mpEnemy->mpMotionSe->getRequest(0u) : nullptr, 721u, mpEnemy, mpEnemy, -1);
+        mIsLoopSeCalled[361] = true;
+    }
 }
 
-__attribute__((weak)) void cpStatusChangeEx::callbackRegionBreak(nRegionStatus::P_REGION_TYPE regionNo, nStatusEnemy::STATUS_CHANGE_REASON reason) {
-    DDON_STUB("cpStatusChangeEx::callbackRegionBreak")
-    /* stub */
+void cpStatusChangeEx::callbackRegionBreak(nRegionStatus::P_REGION_TYPE regionNo, nStatusEnemy::STATUS_CHANGE_REASON reason) {
+    changeMontageBitProg(regionNo + 53, true, true);
+    changeMontageBitProg(regionNo + 43, false, true);
+    changeCollisionBitProg(regionNo + 49, true, true);
+    changeCollisionBitProg(regionNo + 39, false, true);
+    if (mpEnemy->mpDDMrlMgr != nullptr) {
+        mpEnemy->mpDDMrlMgr->requestMaterialAnimationPartsbreak(regionNo);
+    }
+    if (reason != 0) {
+        sEffectExt::EfcParam effectParam;
+        effectParam.mpParent = mpEnemy;
+        static_cast<sEffectExt*>(sEffect::getInstance())->setPartsbreakEffect(mpEnemy, regionNo, effectParam, nullptr);
+        rSoundRequest* pSoundRes = mpEnemy->mpMotionSe != nullptr ? mpEnemy->mpMotionSe->getRequest(0u) : nullptr;
+        if (pSoundRes != nullptr) {
+            u32 reqNo = regionNo + 500;
+            sSoundExt* pSound = static_cast<sSoundExt*>(sSound::getInstance());
+            uEnemy* pEnemy = mpEnemy;
+            s32 joint = -1;
+            if (pEnemy->getHpDamageCtrlPtr() != nullptr) {
+                const cRegionBreakInfo* pInfo = pEnemy->getHpDamageCtrlPtr()->getRegionBreakInfo(regionNo);
+                if (pInfo != nullptr) {
+                    joint = pInfo->getRegionJointNo();
+                }
+            }
+            pSound->requestSeEx(pSoundRes, reqNo, pEnemy, pEnemy, joint);
+        }
+    }
 }
 
-__attribute__((weak)) void cpStatusChangeEx::callbackRegionRegenerate(nRegionStatus::P_REGION_TYPE regionNo, nStatusEnemy::STATUS_CHANGE_REASON reason) {
-    DDON_STUB("cpStatusChangeEx::callbackRegionRegenerate")
-    /* stub */
+void cpStatusChangeEx::callbackRegionRegenerate(nRegionStatus::P_REGION_TYPE regionNo, nStatusEnemy::STATUS_CHANGE_REASON reason) {
+    changeMontageBitProg(regionNo + 53, false, true);
+    changeMontageBitProg(regionNo + 43, true, true);
+    changeCollisionBitProg(regionNo + 49, false, true);
+    changeCollisionBitProg(regionNo + 39, true, true);
+    if (reason != 0) {
+        sEffectExt::EfcParam effectParam;
+        effectParam.mpParent = mpEnemy;
+        static_cast<sEffectExt*>(sEffect::getInstance())->setPartsrevivalEffect(mpEnemy, regionNo, effectParam, nullptr);
+        rSoundRequest* pSoundRes = mpEnemy->mpMotionSe != nullptr ? mpEnemy->mpMotionSe->getRequest(0u) : nullptr;
+        if (pSoundRes != nullptr) {
+            u32 reqNo = regionNo + 2500;
+            sSoundExt* pSound = static_cast<sSoundExt*>(sSound::getInstance());
+            uEnemy* pEnemy = mpEnemy;
+            s32 joint = -1;
+            if (pEnemy->getHpDamageCtrlPtr() != nullptr) {
+                const cRegionBreakInfo* pInfo = pEnemy->getHpDamageCtrlPtr()->getRegionBreakInfo(regionNo);
+                if (pInfo != nullptr) {
+                    joint = pInfo->getRegionJointNo();
+                }
+            }
+            pSound->requestSeEx(pSoundRes, reqNo, pEnemy, pEnemy, joint);
+        }
+    }
 }
 
-__attribute__((weak)) void cpStatusChangeEx::callbackDead() {
-    // Approximate from the ELF
+void cpStatusChangeEx::callbackDead() {
     static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(&mEfcHandleAlwaysArray, 1u);
     if (!mIsLoopSeCalled[360]) {
         sSound* t0 = sSound::getInstance();
@@ -177,8 +249,7 @@ __attribute__((weak)) void cpStatusChangeEx::callbackDead() {
     }
 }
 
-__attribute__((weak)) void cpStatusChangeEx::callbackMoveFreezeOn() {
-    // Approximate from the ELF
+void cpStatusChangeEx::callbackMoveFreezeOn() {
     static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(&mEfcHandleAlwaysArray, 1u);
     if (!mIsLoopSeCalled[360]) {
         sSound* t0 = sSound::getInstance();
@@ -224,13 +295,23 @@ __attribute__((weak)) void cpStatusChangeEx::callbackMoveFreezeOn() {
     }
 }
 
-__attribute__((weak)) void cpStatusChangeEx::callbackMoveFreezeOff() {
-    DDON_STUB("cpStatusChangeEx::callbackMoveFreezeOff")
-    /* stub */
+void cpStatusChangeEx::callbackMoveFreezeOff() {
+    sEffectExt::EfcParam param;
+    param.mpParent = mpEnemy;
+    static_cast<sEffectExt*>(sEffect::getInstance())->setAlwaysEffect(mpEnemy, param, &mEfcHandleAlwaysArray);
+    if (!mIsLoopSeCalled[360]) {
+        static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(
+            mpEnemy->mpMotionSe != nullptr ? mpEnemy->mpMotionSe->getRequest(0u) : nullptr, 720u, mpEnemy, mpEnemy, -1);
+        mIsLoopSeCalled[360] = true;
+    }
+    if (!mIsLoopSeCalled[361]) {
+        static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(
+            mpEnemy->mpMotionSe != nullptr ? mpEnemy->mpMotionSe->getRequest(0u) : nullptr, 721u, mpEnemy, mpEnemy, -1);
+        mIsLoopSeCalled[361] = true;
+    }
 }
 
-__attribute__((weak)) void cpStatusChangeEx::callbackUnitKill() {
-    // Approximate from the ELF
+void cpStatusChangeEx::callbackUnitKill() {
     static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(&mEfcHandleAlwaysArray, 1u);
     if (!mIsLoopSeCalled[360]) {
         sSound* t0 = sSound::getInstance();
@@ -280,9 +361,8 @@ inline cpStatusChangeEx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 
 cpStatusChangeEx::MyDTI cpStatusChangeEx::DTI("cpStatusChangeEx", &::cpStatusChange::DTI, 5936ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cpStatusChangeEx::MyDTI::newInstance() const {
-    DDON_STUB("cpStatusChangeEx::MyDTI::newInstance")
-    return nullptr;
+MtObject* cpStatusChangeEx::MyDTI::newInstance() const {
+    return new (16u) cpStatusChangeEx;
 }
 
 template MtTypedArray<cEfcHandle>::~MtTypedArray();

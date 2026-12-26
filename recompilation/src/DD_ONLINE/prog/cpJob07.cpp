@@ -1,11 +1,12 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cpJob07.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
+#include "cActList.h"
 #include "../../XFramework/cArea.h"
 #include "cBlowShrinkDmInfo.h"
 #include "cCharParamEnemy.h"
@@ -17,7 +18,6 @@
 #include "cState.h"
 #include "cStateHuman.h"
 #include "cpActionManager.h"
-#include "cpComponent.h"
 #include "cpEffectProvider.h"
 #include "cpEffectStatusManager.h"
 #include "cpJobBase.h"
@@ -26,8 +26,11 @@
 #include "cpObjCollision.h"
 #include "cpStateManager.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nHumanMsg.h"
 #include "nKeyCommand.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rAttackParam.h"
 #include "rEffectProvider.h"
 #include "rHumanEnemyParam.h"
@@ -46,6 +49,9 @@
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
+
+namespace nHuman { extern const cActList HumanJob07BaseActList[29]; }
+namespace nHuman { extern const cActList HumanJob07CustomActList[44]; }
 
 nKeyCommand::stKeyCommand Job07BaseActCommand[33] = {
     {8192, 4294967295, 1, 1, 0, 1, 0, 9, 65535, 1, 113, 0, 255, false},
@@ -161,12 +167,27 @@ void* cpJob07::operator new(size_t sz, u32 align) {
 }
 
 cpJob07::cpJob07() {
-    DDON_STUB("cpJob07::cpJob07")
-    /* stub */
+    mActiveEndure = false;
+    mFuryLevel_Gi = 0;
+    mOldFuryLevel_Gi = 0;
+    mBattleFury_Gi = 0.0f;
+    mFuryTimer = 0.0f;
+    mDecreaseFury = 1.0f;
+    mOutLineCount = 0;
+    mIsCanAttitudeOfFury = true;
+    mAttitudeOfFuryTimer = 0.0f;
+    mMemoryChargeLv = 0;
+    mIsChargeJust = false;
+    mIsCanAttackL = false;
+    mIsFuryChargeEffectActive = false;
+    mIsCanDivineCounter = false;
+    mIsEndureSuccess = false;
+    mIsEffectActive = false;
+    mIsOutLineActive = false;
+    mIsAttackHitDownEnemy = false;
 }
 
 cpJob07::~cpJob07() {
-    // Approximate from the ELF
 }
 
 void cpJob07::setup() {
@@ -179,9 +200,33 @@ void cpJob07::setup() {
     mIsOutLineActive = false;
 }
 
-__attribute__((weak)) void cpJob07::setupJobData() {
-    DDON_STUB("cpJob07::setupJobData")
-    /* stub */
+void cpJob07::setupJobData() {
+    this->cpJobBase::setupJobData();
+    if (mpHuman == nullptr) {
+        return;
+    }
+    mpHuman->getActMgrPtr()->setActionList(1u, nHuman::HumanJob07CustomActList, static_cast<rActionParam*>(nullptr));
+    mpHuman->getActMgrPtr()->setActionList(2u, nHuman::HumanJob07BaseActList, static_cast<rActionParam*>(nullptr));
+    setJobMotion("job07", "RES_ID_M0007_CO_LMT", 768u);
+    setJobMotion("job07", "RES_ID_M0007_AT_LMT", 1024u);
+    setJobMotionParam("job07", "RES_ID_M0007_CO_MOTPARAM", 768u);
+    setJobMotionParam("job07", "RES_ID_M0007_AT_MOTPARAM", 1024u);
+    setJobParam("job07", "RES_ID_JOB07PARAM_AJP");
+    setJumpParam("job07", "RES_ID_JOB07JMPPARAM_JMP");
+    setCollision("job07", "RES_ID_JOB07_ATK_COL", 1u);
+    setShlParam("job07", "RES_ID_JOB07_SHL");
+    setEpvData("job07", "RES_ID_P_PL0007_EPV");
+    setJobSe("job07", "RES_ID_JOB_07_SRQR");
+    setStaminaParam("job07", "RES_ID_JOB07_SDT");
+    if (mpHuman->mpKeyCommand != nullptr) {
+        mpHuman->mpKeyCommand->setCommandTbl(1, Job07BaseActCommand);
+        mpHuman->mpKeyCommand->setCommandTbl(0, Job07CustomSkillCommand);
+        mpHuman->mpKeyCommand->mpFuncCmdTbl.elems[0] = Job07FuncCommandTbl;
+    }
+    if (!mpHuman->isMaster()) {
+        return;
+    }
+    setCameraParam("job07", "RES_ID_PL07_CPL");
 }
 
 void cpJob07::setupJobDataSafeArea() {
@@ -216,11 +261,10 @@ void cpJob07::callbackAttack(cHitInfo* pHitInfo) {
     shlHitCountTutorialFlg();
 }
 
-__attribute__((weak)) void cpJob07::callbackDamage(cHitInfo* pHitLocalInfo) {
+void cpJob07::callbackDamage(cHitInfo* pHitLocalInfo) {
 }
 
 void cpJob07::callbackDamageTest(cHitInfo* pHitInfo) {
-    // Approximate from the ELF
     if (mpHuman->getStateActionPtr()->mpCurrentState == nullptr) {
         return;
     }
@@ -238,7 +282,6 @@ void cpJob07::callbackDamageTest(cHitInfo* pHitInfo) {
 }
 
 void cpJob07::callbackCaughtTest(cHitInfo* pHitInfo) {
-    // Approximate from the ELF
     if (mpHuman->getStateActionPtr()->mpCurrentState == nullptr) {
         return;
     }
@@ -260,17 +303,16 @@ __attribute__((weak)) void cpJob07::callbackDamageAfter(cHitInfoAfter* pHitInfo)
     /* stub */
 }
 
-__attribute__((weak)) void cpJob07::callbackDamageAfter_make(cHitInfoAfter* pHitInfo) {
+void cpJob07::callbackDamageAfter_make(cHitInfoAfter* pHitInfo) {
 }
 
-__attribute__((weak)) void cpJob07::callbackDamageAfter_calc(cHitInfoAfter* pHitInfo) {
+void cpJob07::callbackDamageAfter_calc(cHitInfoAfter* pHitInfo) {
 }
 
-__attribute__((weak)) void cpJob07::callbackDamageAfter_apply(cHitInfoAfter* pHitInfo) {
+void cpJob07::callbackDamageAfter_apply(cHitInfoAfter* pHitInfo) {
 }
 
 void cpJob07::makeBlowShrinkAttackInfo(cBlowShrinkDmInfo* pInfo, uDDOModel* pAttacker, uDDOModel* pDefender, u32 atkAdjustUniqueId) {
-    // Approximate from the ELF
     if (pInfo == nullptr) {
         return;
     }
@@ -286,24 +328,36 @@ void cpJob07::makeBlowShrinkAttackInfo(cBlowShrinkDmInfo* pInfo, uDDOModel* pAtt
     pInfo->mShrinkAttackAdj[3] = pInfo->mShrinkAttackAdj[3] + t1;
 }
 
-__attribute__((weak)) void cpJob07::makeDamageAttackInfo(cHitInfoAfter* pHitInfo) {
-    DDON_STUB("cpJob07::makeDamageAttackInfo")
-    /* stub */
+void cpJob07::makeDamageAttackInfo(cHitInfoAfter* pHitInfo) {
+    uDDOModel* pAttacker = pHitInfo->mCommonInfo.getAttckerPtr();
+    if (pHitInfo->mCommonInfo.mpAttackParam == nullptr || pAttacker == nullptr) {
+        return;
+    }
+    if (mpHuman->getActMgrPtr()->getActionNo() >= nHuman::ACT_JOB_07_BASE_L_RELEASE_C00_F00 && mpHuman->getActMgrPtr()->getActionNo() <= nHuman::ACT_JOB_07_BASE_L_RELEASE_C01_F02_JUST) {
+        f32 hosei = 1.0f;
+        u32 ActNo = nHuman::ACT_JOB_07_BASE_L_CHARGE;
+        nHuman::GROW_NORMAL_SKILL_ENUM skillID = cHumanActId::getNormalSkillId(ActNo, mpHuman->getJob());
+        nHuman::HM_SKILL_LV SkillLv = mpHuman->getNormalSkillLv(skillID);
+        if (SkillLv != nHuman::HM_SKILL_LV_NONE) {
+            hosei = mpHuman->getJobAdjustParam(5);
+        }
+        pHitInfo->mCommonInfo.mpAttackParam->mPhysAttackRate *= hosei;
+    }
+    pHitInfo->mHpDamageInfo.addDamageAttackAdj(nObjCollision::HP_DAMAGE_ATTACK_ADJ_STATUS, pAttacker->getAtkRate(pHitInfo->mCommonInfo.mAtkAdjustUniqueId));
 }
 
-__attribute__((weak)) void cpJob07::callbackDie() {
+void cpJob07::callbackDie() {
 }
 
-__attribute__((weak)) void cpJob07::callbackHitLand() {
+void cpJob07::callbackHitLand() {
 }
 
-__attribute__((weak)) void cpJob07::shlHitCountTutorialFlg() {
-    // Approximate from the ELF
+void cpJob07::shlHitCountTutorialFlg() {
     uHuman* t0 = mpHuman;
     if (!t0->isMaster()) {
         return;
     }
-    if ((t0->uDDOModel::mUnitId & 8u) == 0) {
+    if (!t0->uDDOModel::mIsPlayer) {
         return;
     }
     u32 actno = mpHuman->getActMgrPtr()->getActionNo();
@@ -421,7 +475,6 @@ void cpJob07::checkReplaceInfo(cHitInfoAfter& HitInfo) {
 }
 
 u8 cpJob07::getFuryLevel() {
-    // Approximate from the ELF
     if (mpHuman->isMaster()) {
         f32 needl1 = mpHuman->getJobAdjustParam(7u);
         f32 needl2 = mpHuman->getJobAdjustParam(8u);
@@ -441,13 +494,22 @@ __attribute__((weak)) void cpJob07::payFury(u8 charge) {
     /* stub */
 }
 
-__attribute__((weak)) void cpJob07::callbackReplaceHitInfo_Atk(cHitInfo* pHitInfo) {
-    DDON_STUB("cpJob07::callbackReplaceHitInfo_Atk")
-    /* stub */
+void cpJob07::callbackReplaceHitInfo_Atk(cHitInfo* pHitInfo) {
+    if (mpHuman == nullptr) {
+        return;
+    }
+    if (mpHuman->getActMgrPtr() == nullptr) {
+        return;
+    }
+    u32 ActNo = mpHuman->getActMgrPtr()->getActionNo();
+    if ((ActNo - 4131u) <= 7u) {
+        if (((159u >> ((ActNo - 4131u) & 31u)) & 1u) != 0) {
+            replaceHitInfo_CUSTOM_14(pHitInfo);
+        }
+    }
 }
 
 void cpJob07::replaceHitInfo_CUSTOM_14(cHitInfo* pHitInfo) {
-    // Approximate from the ELF
     uHuman* j0;
     uHuman* t0 = mpHuman;
     if (t0 == nullptr) {
@@ -531,13 +593,49 @@ f32 cpJob07::getAttitudeOfFuryTimerMax() const {
     return mpHuman->getJobAdjustParam(53u);
 }
 
-__attribute__((weak)) f32 cpJob07::getAttitudeOfFuryIncreaseFuryParam() {
-    DDON_STUB("cpJob07::getAttitudeOfFuryIncreaseFuryParam")
-    return {};
+f32 cpJob07::getAttitudeOfFuryIncreaseFuryParam() {
+    nHuman::CUSTOM_SKILL_ENUM customSkillID = cHumanActId::getCustomSkillId(nHuman::ACT_JOB07_CUSTOM09, mpHuman->getJob());
+    nHuman::HM_SKILL_LV skillLv = mpHuman->getCustomSkillLv(customSkillID);
+    u32 paramNo;
+    switch (skillLv) {
+    case 1:
+        paramNo = 42;
+        break;
+    case 2:
+        paramNo = 43;
+        break;
+    case 3:
+        paramNo = 44;
+        break;
+    case 4:
+        paramNo = 45;
+        break;
+    case 5:
+        paramNo = 46;
+        break;
+    case 6:
+        paramNo = 47;
+        break;
+    case 7:
+        paramNo = 48;
+        break;
+    case 8:
+        paramNo = 49;
+        break;
+    case 9:
+        paramNo = 50;
+        break;
+    case 10:
+        paramNo = 51;
+        break;
+    default:
+        paramNo = 51;
+        break;
+    }
+    return mpHuman->getJobAdjustParam(paramNo);
 }
 
 bool cpJob07::checkCndEnableDelayCombo() const {
-    // Approximate from the ELF
     if (mpHuman != nullptr) {
         if (!mpHuman->mIsBeforeAttackHit && !mpHuman->isBeforeGuarded()) {
             return false;
@@ -565,7 +663,6 @@ __attribute__((weak)) bool cpJob07::checkCndIsAttitudeOfFury() const {
 }
 
 bool cpJob07::checkCndIsSuccessEndure() const {
-    // Approximate from the ELF
     if (mpHuman != nullptr) {
         u32 nowAct = mpHuman->getActMgrPtr()->getActionNo();
         if (mIsEndureSuccess) {
@@ -640,9 +737,31 @@ void cpJob07::FuryNetProc() {
     }
 }
 
-__attribute__((weak)) void cpJob07::FuryDecreaseProc() {
-    DDON_STUB("cpJob07::FuryDecreaseProc")
-    /* stub */
+void cpJob07::FuryDecreaseProc() {
+    if (!mpHuman->isMaster()) {
+        return;
+    }
+    f32 battleFury = getBattleFury_Gi();
+    if (battleFury > 0.0f) {
+        if (mFuryTimer > 0.0f) {
+            mFuryTimer -= sMain::getInstance()->getDeltaTime() / sMain::getInstance()->mFps;
+        } else {
+            f32 decval = mpHuman->getJobAdjustParam(10);
+            s32 level;
+            s32 param;
+            if (mpHuman->getContextPlayerInfo() != nullptr && mpHuman->getContextPlayerInfo()->checkAbility(nAbility::ABILITY_0179, level, param, 0)) {
+                decval *= static_cast<f32>(param) / 100.0f;
+                if (decval < 0.0f) {
+                    decval = 0.0f;
+                }
+            }
+            battleFury -= decval * sMain::getInstance()->getDeltaTime();
+            if (battleFury < 0.0f) {
+                battleFury = 0.0f;
+            }
+            setBattleFury_Gi(battleFury);
+        }
+    }
 }
 
 __attribute__((weak)) void cpJob07::FuryLevelEffectProc() {
@@ -654,8 +773,7 @@ inline cpJob07::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id
 
 cpJob07::MyDTI cpJob07::DTI("cpJob07", &::cpJobBase::DTI, 128ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cpJob07::MyDTI::newInstance() const {
-    DDON_STUB("cpJob07::MyDTI::newInstance")
-    return nullptr;
+MtObject* cpJob07::MyDTI::newInstance() const {
+    return new (16u) cpJob07;
 }
 

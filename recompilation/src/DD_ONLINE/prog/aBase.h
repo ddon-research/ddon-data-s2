@@ -82,6 +82,22 @@ inline void* aBase::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../MT/MtRandom.h"
+#include "sArchiveManager.h"
+#include "../../XFramework/sCamera.h"
+#include "../../XFramework/sMain.h"
+
+inline aBase::aBase() {
+    MtRandom::instance.init(static_cast<u32>(sMain::getInstance()->getTimer()));
+    mArcTicket = sArchiveManager::INVALID_TICKET;
+    if (sCamera::getInstance() != nullptr) {
+        sCamera::getInstance()->setBGColor(MtColor::Black);
+    }
+}
+
+inline void* aBase::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::aBase::DTI)->memAlloc(sz, align, ::aBase::DTI.getID());
+}
 
 inline void aBase::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::aBase::DTI)->memFree(p_addr);

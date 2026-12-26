@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cpRegionStatusCtrl.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -9,7 +10,10 @@
 #include "../../XFramework/cUnit.h"
 #include "cpComponent.h"
 #include "cpHpDamageCtrl.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nRegionStatus.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rRegionStatusParam.h"
 #include "uDDOModel.h"
 #include "uEnemy.h"

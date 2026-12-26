@@ -22,7 +22,6 @@ class MtObject;
 class MtSize;
 class MtString;
 class MtVector2;
-struct _CREDIT_WORK_;
 class cControl;
 class cGUIInstAnimation;
 class cGUIObjMessage;
@@ -33,6 +32,7 @@ class rSoundStreamRequest;
 class rTexture;
 
 // Declarations
+struct _CREDIT_WORK_;
 class uGUICredit;
 
 // Type aliases from DWARF
@@ -42,8 +42,21 @@ using MT_CTSTR = const MT_CHAR*;
 using _Sizet = long unsigned int;
 using f32 = float;
 using s32 = int;
+using s8 = signed char;
 using size_t = _Sizet;
 using u32 = unsigned int;
+
+struct _CREDIT_WORK_
+{
+public:
+    u32 mMsgIdx;  // offset: 0x0
+    s32 yOffset;  // offset: 0x4
+    s8 nType;  // offset: 0x8
+    s8 xType;  // offset: 0x9
+    s8 align;  // offset: 0xa
+    s32 sprId;  // offset: 0xc
+    s32 localId;  // offset: 0x10
+};
 
 class uGUICredit : public uGUIBase
 {
@@ -188,10 +201,41 @@ inline uGUICredit::cElement::~cElement() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void uGUICredit::setCreditType(u32 uType) {
+    mCreditType = uType;
+}
+
+inline uGUICredit::cElement::cElement() {
+    mpInst = nullptr;
+    mpObjMsg = nullptr;
+    mpObjLogo = nullptr;
+    mpCreditData = nullptr;
+    mCtrlPt = 0u;
+    mLayout = 0u;
+    mLogoId = 255;
+    mFontSize = MtSize(0, 0);
+    mPos = MtVector2(0.0f, 0.0f);
+    mColor = MtColor::White;
+    mColTag = "<COL FFFFFFFF>";
+    mIconRC = 0;
+}
+
+inline MtAllocator* uGUICredit::cElement::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUICredit::cElement::DTI);
+}
+
+inline void* uGUICredit::cElement::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uGUICredit::cElement::DTI.getID());
+}
+
 inline MtAllocator* uGUICredit::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUICredit::DTI);
 }
 
 inline void uGUICredit::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUICredit::DTI)->memFree(p_addr);
+}
+
+inline void uGUICredit::cElement::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uGUICredit::cElement::DTI)->memFree(p_addr);
 }

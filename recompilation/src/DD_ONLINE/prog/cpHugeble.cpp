@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cpHugeble.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -10,6 +11,9 @@
 #include "../../XFramework/cUnit.h"
 #include "cpComponent.h"
 #include "cpEffectStatusManager.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/rCollisionHeightField.h"
 #include "rEffectProvider.h"
 #include "../../XFramework/rSoundRequest.h"
@@ -38,7 +42,6 @@ void* cpHugeble::operator new(size_t sz, u32 align) {
 }
 
 cpHugeble::cpHugeble() {
-    // Approximate from the ELF
     mpModel = nullptr;
     mIsWaterDepthCheck = true;
     mInstantDeathDepth = 300.0f;
@@ -70,9 +73,12 @@ cpHugeble::~cpHugeble() {
     static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(static_cast<sSoundExt*>(sSound::getInstance())->getGameBuffResource(), 103u, static_cast<MtObject*>(mpModel));
 }
 
-__attribute__((weak)) void cpHugeble::setup() {
-    DDON_STUB("cpHugeble::setup")
-    /* stub */
+void cpHugeble::setup() {
+    this->cpComponent::setup();
+    if (this->mpModel != nullptr) {
+        this->mHugebleOldPos = this->mpModel->getWorldPos();
+        this->mFlgHugebleOldPosInited = true;
+    }
 }
 
 void cpHugeble::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
@@ -114,14 +120,30 @@ __attribute__((weak)) bool cpHugeble::checkHugeble(const MtVector3& checkPos) {
     return {};
 }
 
-__attribute__((weak)) bool cpHugeble::getHugebleEffPos(MtVector3& pos) {
-    DDON_STUB("cpHugeble::getHugebleEffPos")
-    return {};
+bool cpHugeble::getHugebleEffPos(MtVector3& pos) {
+    if (!mWaterCheck) {
+        return false;
+    }
+    pos = mpModel->getWorldPos();
+    pos.y = 5.0f / mpModel->mScale.y + mWaterJudgePos.y;
+    return true;
 }
 
-__attribute__((weak)) void cpHugeble::setHugebleDeathEff(const MtVector3& pos) {
-    DDON_STUB("cpHugeble::setHugebleDeathEff")
-    /* stub */
+void cpHugeble::setHugebleDeathEff(const MtVector3& pos) {
+    if (mpModel->mpEffectStatusManager != nullptr) {
+        rEffectProvider* pEpv = static_cast<sEffectExt*>(sEffect::getInstance())->getCommonEPV(0u);
+        sEffectExt::EfcParam param;
+        param.setPos(pos);
+        mpModel->mpEffectStatusManager->setSynchronizeEffect(2ul, sEffectExt::EFC_END_TYPE_FINISH, pEpv, 3, 1, param, mpModel);
+        cEfcHandle* pHugeblueDeathEfcHandle = mpModel->mpEffectStatusManager->getEfcHandle(2ul);
+        static_cast<sEffectExt*>(sEffect::getInstance())->setHandleOwner(pHugeblueDeathEfcHandle, mpModel);
+    }
+    static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(
+        static_cast<sSoundExt*>(sSound::getInstance())->getGameBuffResource(), 101u, mpModel);
+    static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(
+        static_cast<sSoundExt*>(sSound::getInstance())->getGameBuffResource(), 102u, mpModel, mHugebleDeathEffPos);
+    mIsHugebleDeath = true;
+    mHugebleRno = 2u;
 }
 
 void cpHugeble::syncHugebleDeathEff() {
@@ -160,7 +182,6 @@ inline cpHugeble::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 
 cpHugeble::MyDTI cpHugeble::DTI("cpHugeble", &::cpComponent::DTI, 192ul, 0u, 0u);
 
 MtObject* cpHugeble::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cpHugeble;
 }
 

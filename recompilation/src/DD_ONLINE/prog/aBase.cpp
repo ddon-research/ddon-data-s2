@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "aBase.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtColor.h"
@@ -8,6 +9,9 @@
 #include "../../MT/MtObject.h"
 #include "../../MT/MtRandom.h"
 #include "../../XFramework/cArea.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "sArchiveManager.h"
 #include "../../XFramework/sArea.h"
@@ -55,9 +59,34 @@ const MtDTI& aBase::getDTI() const {
 aBase::~aBase() {
 }
 
-__attribute__((weak)) bool aBase::load() {
-    DDON_STUB("aBase::load")
-    return {};
+bool aBase::load() {
+    bool super_load = cArea::load();
+    switch (mRno0) {
+    case 0: {
+        mArcTicket = sArchiveManager::getInstance()->IssueTicket();
+        for (u32 i = 0; i < 12; i++) {
+            if (mLoadArcListEx[i] != nullptr) {
+                sArchiveManager::getInstance()->addTagEx(mArcTicket, rArchiveListArray::convTagId(mLoadArcListEx[i]));
+            }
+        }
+        MT_CTSTR name_GUICMN_pf = "gui_cmn_ps4";
+        sArchiveManager::getInstance()->addTagEx(mArcTicket, rArchiveListArray::convTagId(name_GUICMN_pf));
+        sArchiveManager::getInstance()->attestationTicket(mArcTicket);
+        mRno0 = 1;
+        break;
+    }
+    case 1:
+        if (super_load) {
+            if (sArchiveManager::getInstance()->isTicketLoadFinish(mArcTicket)) {
+                mRno0 = 2;
+            }
+        }
+        break;
+    case 2:
+        mRno = mRno & 0xFFFFFF00u;
+        return true;
+    }
+    return false;
 }
 
 void aBase::init() {
@@ -119,8 +148,7 @@ inline aBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, 
 
 aBase::MyDTI aBase::DTI("aBase", &::cArea::DTI, 56ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* aBase::MyDTI::newInstance() const {
-    DDON_STUB("aBase::MyDTI::newInstance")
-    return nullptr;
+MtObject* aBase::MyDTI::newInstance() const {
+    return new (16u) aBase;
 }
 

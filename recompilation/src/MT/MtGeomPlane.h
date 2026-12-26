@@ -128,6 +128,12 @@ inline void* MtGeomPlaneXZ::operator new(size_t sz, void* p_addr) {
 #include "MtAllocator.h"
 #include "MtMemoryAllocator.h"
 
+inline MtGeomPlane::MtGeomPlane() : MtGeometry(MtGeometry::TYPE_PLANE) {
+}
+
+inline MtGeomPlaneXZ::MtGeomPlaneXZ() : MtGeometry(MtGeometry::TYPE_PLANE_XZ) {
+}
+
 inline void MtGeomPlane::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::MtGeomPlane::DTI)->memFree(p_addr);
 }

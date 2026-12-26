@@ -74,6 +74,7 @@ class CDataEquipJobItem;
 class CDataEquipPreset;
 class CDataFurnitureLayout;
 class CDataFurnitureLayoutData;
+class CDataFurnitureRecipe;
 class CDataGameItemStorage;
 class CDataGameItemStorageInfo;
 class CDataItemEquipElement;
@@ -81,7 +82,10 @@ class CDataItemList;
 class CDataItemUIDList;
 class CDataItemUpdateResult;
 class CDataJewelryEquipLimit;
+class CDataMoveItemUID;
 class CDataMoveItemUIDFromTo;
+class CDataMoveSlotItem;
+class CDataMoveSlotItemResult;
 class CDataPresetEquipInfo;
 class CDataS2CCharacterEquipInfo;
 class CDataS2CPawnEquipInfo;
@@ -407,6 +411,40 @@ public:
     static MyDTI DTI;
 };
 
+class CDataFurnitureRecipe : public CPacketDataBase
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    explicit CDataFurnitureRecipe();
+    explicit CDataFurnitureRecipe(u32, u32, u32);
+public:
+    u32 m_unRecipeID;  // offset: 0x8
+    u32 m_unItemID;  // offset: 0xc
+    u32 m_unFurnitureItemID;  // offset: 0x10
+    static MyDTI DTI;
+};
+
 class CDataGameItemStorage : public CPacketDataBase
 {
 public:
@@ -648,6 +686,40 @@ public:
     static MyDTI DTI;
 };
 
+class CDataMoveItemUID : public CPacketDataBase
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    explicit CDataMoveItemUID();
+    explicit CDataMoveItemUID(const char*, u32, u16);
+public:
+    MtString m_wstrUID;  // offset: 0x8
+    u32 m_unNum;  // offset: 0x10
+    u16 m_usSlotNo;  // offset: 0x14
+    static MyDTI DTI;
+};
+
 class CDataMoveItemUIDFromTo : public CPacketDataBase
 {
 public:
@@ -681,6 +753,78 @@ public:
     u8 m_ucSrcStorageType;  // offset: 0x14
     u8 m_ucDstStorageType;  // offset: 0x15
     u16 m_usSlotNo;  // offset: 0x16
+    static MyDTI DTI;
+};
+
+class CDataMoveSlotItem : public CPacketDataBase
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    explicit CDataMoveSlotItem();
+    explicit CDataMoveSlotItem(const char*, u32, u8, u16);
+public:
+    MtString m_wstrUID;  // offset: 0x8
+    u32 m_unNum;  // offset: 0x10
+    u8 m_ucStorageType;  // offset: 0x14
+    u16 m_usSlotNo;  // offset: 0x16
+    static MyDTI DTI;
+};
+
+class CDataMoveSlotItemResult : public CPacketDataBase
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    explicit CDataMoveSlotItemResult();
+    explicit CDataMoveSlotItemResult(const char*, u32, u32, u8, u8, u16);
+public:
+    MtString m_wstrUID;  // offset: 0x8
+    u32 m_unItemID;  // offset: 0x10
+    u32 m_unItemNum;  // offset: 0x14
+    u8 m_ucStorageType;  // offset: 0x18
+    u8 m_ucSlotType;  // offset: 0x19
+    u16 m_usSlotNo;  // offset: 0x1a
     static MyDTI DTI;
 };
 
@@ -949,6 +1093,16 @@ inline CDataFurnitureLayoutData::CDataFurnitureLayoutData() {
     this->m_ucLayoutID = 0;
 }
 
+inline void* CDataFurnitureRecipe::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline CDataFurnitureRecipe::CDataFurnitureRecipe() {
+    this->m_unRecipeID = 0;
+    this->m_unItemID = 0;
+    this->m_unFurnitureItemID = 0;
+}
+
 inline void* CDataGameItemStorage::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -977,17 +1131,6 @@ inline void* CDataItemList::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataItemList::CDataItemList() : m_ucStorageType(static_cast<u8>(0)), m_usSlotNo(static_cast<u16>(0)) {
-    this->m_ucColor = 0;
-    this->m_unEquipPoint = 0;
-    this->m_unEquipCharacterID = 0;
-    this->m_unEquipPawnID = 0;
-    this->m_unItemID = 0;
-    this->m_unItemNum = 0;
-    this->m_ucPlusValue = 0;
-    this->m_bBind = false;
-}
-
 inline void* CDataItemUIDList::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -1000,10 +1143,6 @@ inline void* CDataItemUpdateResult::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataItemUpdateResult::CDataItemUpdateResult() {
-    this->m_nUpdateItemNum = 0;
-}
-
 inline void* CDataJewelryEquipLimit::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -1011,6 +1150,15 @@ inline void* CDataJewelryEquipLimit::operator new(size_t sz, void* p_addr) {
 inline CDataJewelryEquipLimit::CDataJewelryEquipLimit() {
     this->m_ucJewelryType = 0;
     this->m_ucEquipNumMax = 0;
+}
+
+inline void* CDataMoveItemUID::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline CDataMoveItemUID::CDataMoveItemUID() {
+    this->m_unNum = 0;
+    this->m_usSlotNo = 0;
 }
 
 inline void* CDataMoveItemUIDFromTo::operator new(size_t sz, void* p_addr) {
@@ -1024,15 +1172,30 @@ inline CDataMoveItemUIDFromTo::CDataMoveItemUIDFromTo() {
     this->m_usSlotNo = 0;
 }
 
-inline void* CDataPresetEquipInfo::operator new(size_t sz, void* p_addr) {
+inline void* CDataMoveSlotItem::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataPresetEquipInfo::CDataPresetEquipInfo() {
-    this->m_ucEquipSlotNo = 0;
-    this->m_ucColor = 0;
+inline CDataMoveSlotItem::CDataMoveSlotItem() {
+    this->m_unNum = 0;
+    this->m_ucStorageType = 0;
+    this->m_usSlotNo = 0;
+}
+
+inline void* CDataMoveSlotItemResult::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline CDataMoveSlotItemResult::CDataMoveSlotItemResult() {
+    this->m_ucStorageType = 0;
+    this->m_ucSlotType = 0;
+    this->m_usSlotNo = 0;
     this->m_unItemID = 0;
-    this->m_ucPlusValue = 0;
+    this->m_unItemNum = 0;
+}
+
+inline void* CDataPresetEquipInfo::operator new(size_t sz, void* p_addr) {
+    return p_addr;
 }
 
 inline void* CDataS2CCharacterEquipInfo::operator new(size_t sz, void* p_addr) {
@@ -1064,6 +1227,24 @@ inline CDataStorageItemUIDList::CDataStorageItemUIDList() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../../../MT/MtAllocator.h"
 #include "../../../../MT/MtMemoryAllocator.h"
+
+inline CDataEquipElementParam::CDataEquipElementParam(u8 in_SlotNo, u32 in_ItemID) {
+    m_ucSlotNo = in_SlotNo;
+    m_unItemID = in_ItemID;
+}
+
+inline CDataGameItemStorage::CDataGameItemStorage(u8 in_StorageType) {
+    m_ucStorageType = in_StorageType;
+}
+
+inline CDataItemList::CDataItemList() : m_ucStorageType(0), m_usSlotNo(0), m_unItemID(0), m_unItemNum(0), m_unEquipCharacterID(0), m_unEquipPawnID(0), m_unEquipPoint(0), m_ucColor(0), m_ucPlusValue(0), m_bBind(false) {
+}
+
+inline CDataItemUpdateResult::CDataItemUpdateResult() : m_nUpdateItemNum(0) {
+}
+
+inline CDataPresetEquipInfo::CDataPresetEquipInfo() : m_unItemID(0), m_ucEquipSlotNo(0), m_ucColor(0), m_ucPlusValue(0) {
+}
 
 inline MtAllocator* CDataC2SChangeCharacterEquipInfo::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataC2SChangeCharacterEquipInfo::DTI);
@@ -1113,6 +1294,14 @@ inline MtAllocator* CDataFurnitureLayoutData::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataFurnitureLayoutData::DTI);
 }
 
+inline void* CDataFurnitureRecipe::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataFurnitureRecipe::DTI)->memAlloc(sz, align, ::CDataFurnitureRecipe::DTI.::MtDTI::getID());
+}
+
+inline void CDataFurnitureRecipe::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::CDataFurnitureRecipe::DTI)->memFree(p_addr);
+}
+
 inline MtAllocator* CDataGameItemStorage::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataGameItemStorage::DTI);
 }
@@ -1141,8 +1330,32 @@ inline MtAllocator* CDataJewelryEquipLimit::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataJewelryEquipLimit::DTI);
 }
 
+inline void* CDataMoveItemUID::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataMoveItemUID::DTI)->memAlloc(sz, align, ::CDataMoveItemUID::DTI.::MtDTI::getID());
+}
+
+inline void CDataMoveItemUID::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::CDataMoveItemUID::DTI)->memFree(p_addr);
+}
+
 inline MtAllocator* CDataMoveItemUIDFromTo::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataMoveItemUIDFromTo::DTI);
+}
+
+inline void* CDataMoveSlotItem::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataMoveSlotItem::DTI)->memAlloc(sz, align, ::CDataMoveSlotItem::DTI.::MtDTI::getID());
+}
+
+inline void CDataMoveSlotItem::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::CDataMoveSlotItem::DTI)->memFree(p_addr);
+}
+
+inline void* CDataMoveSlotItemResult::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataMoveSlotItemResult::DTI)->memAlloc(sz, align, ::CDataMoveSlotItemResult::DTI.::MtDTI::getID());
+}
+
+inline void CDataMoveSlotItemResult::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::CDataMoveSlotItemResult::DTI)->memFree(p_addr);
 }
 
 inline MtAllocator* CDataPresetEquipInfo::getAllocator() {
@@ -1161,11 +1374,48 @@ inline MtAllocator* CDataStorageItemUIDList::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataStorageItemUIDList::DTI);
 }
 
+template <> inline int nPacket::Write<CDataEquipElementParam>(CPacket& packet, const MtTypedArray<CDataEquipElementParam>& mtar);
+
+template <> inline int nPacket::Write<CDataEquipElementParam>(CPacket& packet, const CDataEquipElementParam& d) {
+    if (::nPacket::Write(packet, d.m_ucSlotNo) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unItemID) == 0) {
+        return 0;
+    }
+    packet.Update();
+    return 1;
+}
+
 template <> inline int nPacket::Read<CDataEquipElementParam>(CPacket& packet, CDataEquipElementParam& d) {
     if (::nPacket::Read(packet, d.m_ucSlotNo) != 0) {
         return ::nPacket::Read(packet, d.m_unItemID) != 0;
     }
     return 0;
+}
+
+template <>
+inline int nPacket::Write<CDataEquipItemInfo>(CPacket& packet, const CDataEquipItemInfo& d) {
+    if (::nPacket::Write(packet, d.m_ucEquipType) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucEquipSlot) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unItemID) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucColor) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucPlusValue) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_EquipElementParamList) == 0) {
+        return 0;
+    }
+    packet.Update();
+    return 1;
 }
 
 template <> inline int nPacket::Read<CDataEquipItemInfo>(CPacket& packet, CDataEquipItemInfo& d) {
@@ -1211,6 +1461,16 @@ inline int nPacket::Read<CDataItemList>(CPacket& packet, CDataItemList& d) {
     return 0;
 }
 
+template <> inline int nPacket::Read<CDataItemUpdateResult>(CPacket& packet, CDataItemUpdateResult& d) {
+    if (::nPacket::Read(packet, d.m_ItemInfo) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_nUpdateItemNum) == 0) {
+        return 0;
+    }
+    return 1;
+}
+
 template <> inline int nPacket::Write<CDataItemUIDList>(CPacket& packet, const CDataItemUIDList& d) {
     if (::nPacket::Write(packet, d.m_wstrUID) != 0) {
         if (::nPacket::Write(packet, d.m_unNum) != 0) {
@@ -1219,6 +1479,37 @@ template <> inline int nPacket::Write<CDataItemUIDList>(CPacket& packet, const C
         }
     }
     return 0;
+}
+
+template <> inline int nPacket::Write<CDataStorageItemUIDList>(CPacket& packet, const CDataStorageItemUIDList& d) {
+    if (::nPacket::Write(packet, d.m_wstrUID) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unNum) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucStorageType) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usSlotNo) == 0) {
+        return 0;
+    }
+    packet.Update();
+    return 1;
+}
+
+template <> inline int nPacket::Write<CDataC2SChangeCharacterEquipInfo>(CPacket& packet, const CDataC2SChangeCharacterEquipInfo& d) {
+    if (::nPacket::Write(packet, d.m_wstrEquipItemUID) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucEquipCategory) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucEquipType) == 0) {
+        return 0;
+    }
+    packet.Update();
+    return 1;
 }
 
 template <> inline int nPacket::Write<CDataChangeEquipJobItem>(CPacket& packet, const CDataChangeEquipJobItem& d) {
@@ -1240,6 +1531,17 @@ template <> inline int nPacket::Read<CDataS2CCharacterEquipInfo>(CPacket& packet
     return 0;
 }
 
+template <> inline int nPacket::Write<CDataEquipJobItem>(CPacket& packet, const CDataEquipJobItem& d) {
+    if (::nPacket::Write(packet, d.m_unJobItemID) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucEquipSlotNo) == 0) {
+        return 0;
+    }
+    packet.Update();
+    return 1;
+}
+
 template <> inline int nPacket::Read<CDataEquipJobItem>(CPacket& packet, CDataEquipJobItem& d) {
     if (::nPacket::Read(packet, d.m_unJobItemID) != 0) {
         return ::nPacket::Read(packet, d.m_ucEquipSlotNo) != 0;
@@ -1254,6 +1556,28 @@ template <> inline int nPacket::Read<CDataS2CPawnEquipInfo>(CPacket& packet, CDa
         }
     }
     return 0;
+}
+
+template <> inline int nPacket::Read<CDataPresetEquipInfo>(CPacket& packet, CDataPresetEquipInfo& d) {
+    if (::nPacket::Read(packet, d.m_wstrItemUID) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unItemID) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucEquipSlotNo) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucColor) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_EquipElementParamList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucPlusValue) == 0) {
+        return 0;
+    }
+    return 1;
 }
 
 template <> inline int nPacket::Read<CDataEquipPreset>(CPacket& packet, CDataEquipPreset& d) {
@@ -1289,6 +1613,17 @@ template <> inline int nPacket::Read<CDataEquipBindNotice>(CPacket& packet, CDat
         }
     }
     return 0;
+}
+
+template <> inline int nPacket::Write<CDataCharacterItemSlotInfo>(CPacket& packet, const CDataCharacterItemSlotInfo& d) {
+    if (::nPacket::Write(packet, d.m_ucStorageType) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usSlotMax) == 0) {
+        return 0;
+    }
+    packet.Update();
+    return 1;
 }
 
 template <> inline int nPacket::Read<CDataCharacterItemSlotInfo>(CPacket& packet, CDataCharacterItemSlotInfo& d) {
@@ -1350,3 +1685,67 @@ template <> inline int nPacket::Write<CDataChangeEquipJobItem>(CPacket& packet, 
     }
     return ret;
 }
+
+template <> inline int nPacket::Write<CDataEquipJobItem>(CPacket& packet, const MtTypedArray<CDataEquipJobItem>& mtar) {
+    u32 dwSize = mtar.mLength;
+    if (dwSize > mtar.mBufsiz) {
+        return 0;
+    }
+    int nRet = ::nPacket::Write(packet, dwSize);
+    if (nRet > 0) {
+        for (u32 i = 0; i < dwSize; i++) {
+            const CDataEquipJobItem& t = *mtar.at(i);
+            ::nPacket::Write(packet, t);
+        }
+    }
+    return nRet;
+}
+
+template <> inline int nPacket::Write<CDataEquipItemInfo>(CPacket& packet, const MtTypedArray<CDataEquipItemInfo>& mtar) {
+    u32 dwSize = mtar.mLength;
+    if (dwSize > mtar.mBufsiz) {
+        return 0;
+    }
+    int nRet = ::nPacket::Write(packet, dwSize);
+    if (nRet > 0) {
+        for (u32 i = 0; i < dwSize; i++) {
+            const CDataEquipItemInfo& t = *mtar.at(i);
+            ::nPacket::Write(packet, t);
+        }
+    }
+    return nRet;
+}
+
+template <> inline int nPacket::Write<CDataEquipElementParam>(CPacket& packet, const MtTypedArray<CDataEquipElementParam>& mtar) {
+    u32 dwSize = mtar.mLength;
+    if (dwSize > mtar.mBufsiz) {
+        return 0;
+    }
+    int nRet = ::nPacket::Write(packet, dwSize);
+    if (nRet > 0) {
+        for (u32 i = 0; i < dwSize; i++) {
+            const CDataEquipElementParam& t = *mtar.at(i);
+            ::nPacket::Write(packet, t);
+        }
+    }
+    return nRet;
+}
+
+template <> inline int nPacket::Write<CDataCharacterItemSlotInfo>(CPacket& packet, const MtTypedArray<CDataCharacterItemSlotInfo>& mtar) {
+    u32 dwSize = mtar.mLength;
+    if (dwSize > mtar.mBufsiz) {
+        return 0;
+    }
+    int nRet = ::nPacket::Write(packet, dwSize);
+    if (nRet > 0) {
+        for (u32 i = 0; i < dwSize; i++) {
+            const CDataCharacterItemSlotInfo& t = *mtar.at(i);
+            ::nPacket::Write(packet, t);
+        }
+    }
+    return nRet;
+}
+
+template <> int nPacket::Write<CDataStorageItemUIDList>(CPacket& packet, const MtTypedArray<CDataStorageItemUIDList>& mtar);
+
+template <> int nPacket::Write<CDataC2SChangeCharacterEquipInfo>(CPacket& packet, const MtTypedArray<CDataC2SChangeCharacterEquipInfo>& mtar);

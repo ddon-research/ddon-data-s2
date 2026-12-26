@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uGUIServerUIDialog.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -9,6 +10,9 @@
 #include "../../MT/MtString.h"
 #include "Protocol/PacketData/ServerUI.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/sGUI.h"
 #include "sGUIExt.h"
 #include "../../XFramework/sUnit.h"
@@ -126,7 +130,7 @@ inline uGUIServerUIDialog::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 
 uGUIServerUIDialog::MyDTI uGUIServerUIDialog::DTI("uGUIServerUIDialog", &::uGUIServerUIBase::DTI, 2416ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIServerUIDialog::MyDTI::newInstance() const {
+MtObject* uGUIServerUIDialog::MyDTI::newInstance() const {
     return new(16) uGUIServerUIDialog(0);
 }
 

@@ -33,14 +33,73 @@ nCaplink::NotifyAppReadReqCtx::NotifyAppReadReqCtx(s32 notify_id) : nCaplink::Ht
     mNotifyId = notify_id;
 }
 
-__attribute__((weak)) void nCaplink::NotifyAppReadReqCtx::update() {
-    DDON_STUB("nCaplink::NotifyAppReadReqCtx::update")
-    /* stub */
+void nCaplink::NotifyAppReadReqCtx::update() {
+    nCaplink::HttpRequestContext::update();
+    switch (mHttpClientListener.getStatus()) {
+    case HttpClientListener::STATUS_FIN: {
+        MtString str;
+        s32 ret = nCaplink::Object::decryptString(str, mHttpClientListener.getRecieveStr(), nCaplink::Object::getCommonKey());
+        if (ret != 0) {
+            nCaplink::NotifyAppReadAns* pListener = static_cast<nCaplink::NotifyAppReadAns*>(mpListener);
+            if (pListener != nullptr) {
+                pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                pListener->setError(3, ret, "decryptString unknown error.");
+            }
+        } else {
+            MtMemoryStream stream(const_cast<char*>(str.ptr()), str.length(), 1);
+            MtJsonReader json_reader(stream);
+            nCaplink::NotifyAppReadReqCtx::JsonParser parser;
+            parser.setParent(this);
+            json_reader.parse(parser);
+            nCaplink::NotifyAppReadAns* pListener = static_cast<nCaplink::NotifyAppReadAns*>(mpListener);
+            if (pListener != nullptr) {
+                if (mCode == 20000) {
+                    pListener->setStatus(nCaplink::ContextListener::STATUS_FINISH);
+                } else {
+                    pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                    pListener->setError(2, mCode, mDetailMessage.ptr());
+                }
+            }
+        }
+        mIsInProgress = false;
+        break;
+    }
+    case HttpClientListener::STATUS_ERROR: {
+        nCaplink::NotifyAppReadAns* pListener = static_cast<nCaplink::NotifyAppReadAns*>(mpListener);
+        if (pListener != nullptr) {
+            pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+            pListener->setError(0, mHttpClientListener.getError(), "cHttpClient Error.");
+        }
+        mIsInProgress = false;
+        break;
+    }
+    case HttpClientListener::STATUS_MAINTENANCE: {
+        nCaplink::NotifyAppReadAns* pListener = static_cast<nCaplink::NotifyAppReadAns*>(mpListener);
+        if (pListener != nullptr) {
+            pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+            pListener->setError(2, 9000, "Caplink Maintenance.");
+        }
+        mIsInProgress = false;
+        break;
+    }
+    }
 }
 
-__attribute__((weak)) void nCaplink::NotifyAppReadReqCtx::request() {
-    DDON_STUB("nCaplink::NotifyAppReadReqCtx::request")
-    /* stub */
+void nCaplink::NotifyAppReadReqCtx::request() {
+    mResultCode = 0;
+    if (mpHttpClient != nullptr) {
+        MtString data;
+        data.format("notify_id=%d", mNotifyId);
+        s32 ret = mpHttpClient->sendRequest(&mHttpClientListener, nCaplink::Object::sCaplinkUrl, makeRequestBody("/notify/app/read", data), cHttpClient::METHOD_GET, nullptr, nullptr, 0);
+        if (ret != 0) {
+            nCaplink::NotifyAppReadAns* pListener = static_cast<nCaplink::NotifyAppReadAns*>(mpListener);
+            if (pListener != nullptr) {
+                pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                pListener->setError(0, ret, "http send error.");
+            }
+            mIsInProgress = false;
+        }
+    }
 }
 
 inline nCaplink::NotifyAppReadReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -66,7 +125,7 @@ void nCaplink::NotifyAppReadReqCtx::JsonParser::fieldName(MT_CTSTR chars, const 
     }
 }
 
-__attribute__((weak)) void nCaplink::NotifyAppReadReqCtx::JsonParser::string(MT_CTSTR chars, const u32 length) {
+void nCaplink::NotifyAppReadReqCtx::JsonParser::string(MT_CTSTR chars, const u32 length) {
     if (mbDetailMessage) {
         nCaplink::NotifyAppReadReqCtx* t1 = mpParent;
         MT_CHAR t0[256];
@@ -75,7 +134,7 @@ __attribute__((weak)) void nCaplink::NotifyAppReadReqCtx::JsonParser::string(MT_
     }
 }
 
-__attribute__((weak)) void nCaplink::NotifyAppReadReqCtx::JsonParser::number(u64 value) {
+void nCaplink::NotifyAppReadReqCtx::JsonParser::number(u64 value) {
 }
 
 void nCaplink::NotifyAppReadReqCtx::JsonParser::number(s64 value) {
@@ -85,6 +144,6 @@ void nCaplink::NotifyAppReadReqCtx::JsonParser::number(s64 value) {
     mpParent->mCode = static_cast<s32>(static_cast<unsigned int>(value));
 }
 
-__attribute__((weak)) void nCaplink::NotifyAppReadReqCtx::JsonParser::number(f64 value) {
+void nCaplink::NotifyAppReadReqCtx::JsonParser::number(f64 value) {
 }
 

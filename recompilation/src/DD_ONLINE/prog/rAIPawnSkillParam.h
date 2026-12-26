@@ -139,6 +139,13 @@ inline rAIPawnSkillParamTbl::rAIPawnSkillParamTbl() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline bool cAIPawnSkillParamNode::isInRange(const MtVector3& srcPos, const MtVector3& targetPos, f32 targetSize, bool isLand) {
+    extern bool isInSkilRange(const MtVector3&, const stSkillRangeXZY&, const MtVector3&, f32);
+    stSkillRangeXZY range;
+    calcSkillRange(&range, isLand);
+    return isInSkilRange(srcPos, range, targetPos, targetSize);
+}
+
 inline void cAIPawnSkillParamNode::operator delete[](void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cAIPawnSkillParamNode::DTI)->memFree(p_addr);
 }

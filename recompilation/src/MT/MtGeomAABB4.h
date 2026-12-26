@@ -79,6 +79,9 @@ inline void* MtGeomAABB4::operator new(size_t sz, void* p_addr) {
 #include "MtAllocator.h"
 #include "MtMemoryAllocator.h"
 
+inline MtGeomAABB4::MtGeomAABB4() : MtGeometry(MtGeometry::TYPE_AABB4) {
+}
+
 inline void MtGeomAABB4::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::MtGeomAABB4::DTI)->memFree(p_addr);
 }

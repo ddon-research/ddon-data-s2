@@ -19,6 +19,7 @@ class MtPropertyList;
 class MtStream;
 class MtString;
 class cShlParamBase;
+class uDDOModel;
 
 // Declarations
 class cShlGroupParam;
@@ -97,6 +98,7 @@ public:
 
 class rShlParamList : public cResource
 {
+    friend class uDDOModel;
 public:
     class MyDTI;
 public:
@@ -173,7 +175,7 @@ inline rShlParamList::rShlParamList() {
 }
 
 inline u32 rShlParamList::getGroupNum() const {
-    return this->mParamList.mLength;
+    return this->mParamList.::MtArray::length();
 }
 
 // Included after the classes: the generic bodies below need these complete.

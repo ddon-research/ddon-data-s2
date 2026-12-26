@@ -33,6 +33,8 @@ class uDDOModel;
 
 // Declarations
 class uEffectExt;
+class uEffectExtNoPause;
+class uEffectExtWorldOffset;
 
 // Type aliases from DWARF
 using MT_CHAR = char;
@@ -517,6 +519,70 @@ private:
     static const f32 SUN_DISTANCE;
 };
 
+class uEffectExtNoPause : public uEffectExt
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    uEffectExtNoPause();
+    virtual ~uEffectExtNoPause();
+    virtual void setup();  // vtable slot 6
+public:
+    static MyDTI DTI;
+};
+
+class uEffectExtWorldOffset : public uEffectExt
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    uEffectExtWorldOffset();
+    virtual ~uEffectExtWorldOffset();
+    virtual void move();  // vtable slot 9
+public:
+    static MyDTI DTI;
+};
+
 inline void* uEffectExt::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -661,9 +727,96 @@ inline f32 uEffectExt::getOthersTransparencyPercentage() {
     return this->mOthersTransparencyPercentage;
 }
 
+inline void* uEffectExtNoPause::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline void* uEffectExtWorldOffset::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline void uEffectExt::setCameraEventOffFlag(bool flag) {
+    mCameraEventOff = flag;
+}
+
+inline void uEffectExt::setCreateCost(u32 Cost) {
+    mCreateCost = Cost;
+}
+
+inline void uEffectExt::setDayNightBlendOffFlag(bool flag) {
+    mDayNightBlendOff = flag;
+}
+
+inline void uEffectExt::setDayNightBlendOffNFlag(bool flag) {
+    mDayNightBlendOffN = flag;
+}
+
+inline void uEffectExt::setEpvPos(const MtVector3& set) {
+    mEpvPos = set;
+}
+
+inline void uEffectExt::setEventKillFlag(bool flag) {
+    mEventKill = flag;
+}
+
+inline void uEffectExt::setGroupNo(u8 no) {
+    mGroupNo = no;
+}
+
+inline void uEffectExt::setParentDrawModeDefault(bool flag) {
+    mParentDrawModeDefault = flag;
+}
+
+inline void uEffectExt::setQuakeCancel(bool flag) {
+    mQuakeCancel = flag;
+}
+
+inline void uEffectExt::setSucceedParam(uEffectExt* pUnit) {
+    if (pUnit != nullptr) {
+        setOthersTransparencyPercentage(pUnit->getOthersTransparencyPercentage());
+    }
+}
+
+inline uEffectExt::CORRECT_COLOR_PARAM::CORRECT_COLOR_PARAM() {
+    mGeneralParam.mFlag = 0;
+    mGeneralParam.mColor.R = 0;
+    mGeneralParam.mColor.G = 0;
+    mGeneralParam.mColor.B = 0;
+    mGeneralParam.mColor.A = 0x100;
+    mGeneralParam.mRate = 0;
+    mGeneralParam.mMode = 0;
+    mpZoneParam = nullptr;
+    mZoneParamNum = 0;
+    mTransparency = 0x100;
+}
+
+inline uEffectExt::CORRECT_WIND_PARAM::CORRECT_WIND_PARAM() {
+    mpZoneWindParam = nullptr;
+    mZoneWindParamNum = 0;
+}
+
+inline uEffectExt::cRequestDispCtrlFlagCtrl::cRequestDispCtrlFlagCtrl() {
+    init();
+}
+
+inline void uEffectExt::cRequestDispCtrlFlagCtrl::init() {
+    mDispCtrlFlag = 0;
+    mApplicationRate = 1.0f;
+    mpOwner = nullptr;
+}
+
+inline void uEffectExt::cRequestDispCtrlFlagCtrl::init(uEffectExt* pOwner) {
+    init();
+    mpOwner = pOwner;
+}
+
+inline void uEffectExt::cRequestDispCtrlFlagCtrl::setDispCtrlFlag(u32 set) {
+    mDispCtrlFlag = set;
+}
 
 inline MtAllocator* uEffectExt::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uEffectExt::DTI);
@@ -679,4 +832,12 @@ inline void uEffectExt::CORRECT_COLOR_PARAM::ZONE_PARAM::operator delete[](void*
 
 inline void uEffectExt::CORRECT_WIND_PARAM::ZONE_WIND_PARAM::operator delete[](void* padr) {
     ::MtMemoryAllocator::getAllocator(::uEffectExt::DTI)->memFree(padr);
+}
+
+inline void uEffectExtNoPause::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uEffectExtNoPause::DTI)->memFree(p_addr);
+}
+
+inline void uEffectExtWorldOffset::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uEffectExtWorldOffset::DTI)->memFree(p_addr);
 }

@@ -14,6 +14,9 @@ class MtObject;
 class MtProperty;
 class MtPropertyList;
 class MtUI;
+class cConeVolume;
+class cSphereVolume;
+class sGUI;
 
 namespace nDraw {
     enum MAP_TYPE
@@ -53,6 +56,9 @@ using u32 = unsigned int;
 namespace nDraw {
     class Buffer : public nDraw::Resource
     {
+        friend class ::cConeVolume;
+        friend class ::cSphereVolume;
+        friend class ::sGUI;
     public:
         class MyDTI;
     public:

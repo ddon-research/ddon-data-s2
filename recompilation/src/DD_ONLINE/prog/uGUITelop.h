@@ -147,6 +147,21 @@ inline u32 uGUITelop::getCurrentPage() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void uGUITelop::adjustPositionName() {
+    if (mType == TYPE_FSM) {
+        if (mData.mpInstNullD != nullptr && mData.mpInstName != nullptr && mData.mpInstMsg != nullptr && mData.mpObjMsgName != nullptr && mData.mpObjMsgMsg != nullptr) {
+            const f32 fOfsX = -12.0f;
+            const f32 fOfsY = 0.0f;
+            f32 fSizeW = mData.mpObjMsgMsg->getSize().x * 0.5f;
+            MtVector4 t0 = mData.mpInstMsg->getPosition();
+            t0.x += fOfsX - fSizeW;
+            t0.y += fOfsY - mData.mpObjMsgMsg->getMessageHeight();
+            mData.mpInstName->setPosition(t0);
+            mData.mpInstNullD->setPositionX((mData.mpObjMsgMsg->getSize().x - mData.mpObjMsgMsg->getMessageWidth()) * 0.5f + mData.mpObjMsgName->getMessageWidth() * 0.5f);
+        }
+    }
+}
+
 inline MtAllocator* uGUITelop::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUITelop::DTI);
 }

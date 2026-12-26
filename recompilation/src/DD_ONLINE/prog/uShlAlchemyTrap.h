@@ -241,6 +241,10 @@ inline cShlParamAlchemyTrap::cShlParamAlchemyTrap() : mCheckShlIntervalTime(60.0
     mCreateShlInfoArray.setAutoDelete(true);
 }
 
+inline s32 cShlParamAlchemyTrap::getCustomSkillId() const {
+    return this->mCustomSkillNo;
+}
+
 inline void* cShlParamAlchemyTrap::cTrapAttackShlInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -273,6 +277,13 @@ inline void* uShlAlchemyTrapAttack::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void cShlParamAlchemyTrap::cTrapAttackShlInfo::copyData(cShlParamAlchemyTrap::cTrapAttackShlInfo& base) {
+    mCheckDisMin = base.mCheckDisMin;
+    mCheckDisMax = base.mCheckDisMax;
+    mCreateShlNo = base.mCreateShlNo;
+    mUseKnockBack = base.mUseKnockBack;
+}
+
 inline void cShlParamAlchemyTrap::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cShlParamAlchemyTrap::DTI)->memFree(p_addr);
 }
@@ -287,6 +298,10 @@ inline void cShlParamAlchemyTrap::cTrapAttackShlInfo::operator delete(void* p_ad
 
 inline void* cShlParamAlchemyTrapAttack::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cShlParamAlchemyTrapAttack::DTI)->memAlloc(sz, align, ::cShlParamAlchemyTrapAttack::DTI.::MtDTI::getID());
+}
+
+inline void cShlParamAlchemyTrapAttack::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cShlParamAlchemyTrapAttack::DTI)->memFree(p_addr);
 }
 
 inline void* uShlAlchemyTrap::operator new(size_t sz, u32 align) {

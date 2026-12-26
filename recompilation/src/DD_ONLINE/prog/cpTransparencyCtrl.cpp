@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include <ymath.h>
 #include "cpTransparencyCtrl.h"
 #include "../../MT/MtAllocator.h"
@@ -12,6 +13,9 @@
 #include "../../XFramework/cUnit.h"
 #include "cpComponent.h"
 #include "../../generated/shared/nDDOMath.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/sCamera.h"
 #include "sCameraExt.h"
 #include "sEventManager.h"
@@ -55,9 +59,44 @@ cpTransparencyCtrl::cpTransparencyCtrl() {
 cpTransparencyCtrl::~cpTransparencyCtrl() {
 }
 
-__attribute__((weak)) void cpTransparencyCtrl::setup() {
-    DDON_STUB("cpTransparencyCtrl::setup")
-    /* stub */
+void cpTransparencyCtrl::setup() {
+    this->cpComponent::setup();
+    if (mpOwner != nullptr) {
+        if (mpOwner->isKindOf(uDDOModel::DTI)) {
+            uDDOModel* pModel = static_cast<uDDOModel*>(mpOwner);
+            if (pModel != nullptr) {
+                pModel->before.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpTransparencyCtrl::before, "");
+                pModel->update.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpTransparencyCtrl::update, "");
+            }
+        }
+    }
+    if (mpModel == nullptr) {
+        return;
+    }
+    if (!mpModel->mIsHuman) {
+        return;
+    }
+    if (mpModel->mIsPlayer) {
+        if (mpModel->isMaster()) {
+            if (mCamFadeRno == 0) {
+                mCamFadeRno = 1;
+            }
+            mCamFadeStart = 90.0f;
+            mCamFadeEnd = 80.0f;
+        } else {
+            if (mCamFadeRno == 0) {
+                mCamFadeRno = 1;
+            }
+            mCamFadeStart = 100.0f;
+            mCamFadeEnd = 90.0f;
+        }
+    } else {
+        if (mCamFadeRno == 0) {
+            mCamFadeRno = 1;
+        }
+        mCamFadeStart = 100.0f;
+        mCamFadeEnd = 90.0f;
+    }
 }
 
 void cpTransparencyCtrl::createProperty(MtPropertyList& s) {
@@ -68,11 +107,10 @@ void cpTransparencyCtrl::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "変化速度", &mSpeed, 0u, 0u);
 }
 
-__attribute__((weak)) void cpTransparencyCtrl::before() {
+void cpTransparencyCtrl::before() {
 }
 
 void cpTransparencyCtrl::update() {
-    // Approximate from the ELF
     if (mpModel != nullptr) {
         if (mIsActive) {
             f32 t0 = mBaseTrp;
@@ -160,9 +198,12 @@ void cpTransparencyCtrl::startChangeTrp(f32 initTrp, f32 endTrp, f32 frame) {
     }
 }
 
-__attribute__((weak)) void cpTransparencyCtrl::startChangeTrp(f32 endTrp, f32 frame) {
-    DDON_STUB("cpTransparencyCtrl::startChangeTrp")
-    /* stub */
+void cpTransparencyCtrl::startChangeTrp(f32 endTrp, f32 frame) {
+    if (mpModel == nullptr) {
+        return;
+    }
+    f32 tmpTrp = mBaseTrp;
+    startChangeTrp(tmpTrp, endTrp, frame);
 }
 
 __attribute__((weak)) f32 cpTransparencyCtrl::getCameraRate() {

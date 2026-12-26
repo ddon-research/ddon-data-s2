@@ -15,6 +15,7 @@
 #include "../../MT/MtString.h"
 #include "../../XFramework/cResource.h"
 #include "../../generated/shared/nDDOIO.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "nStage.h"
 #include "../../generated/shared/nZoneUnitCtrl.h"
 #include "../../XFramework/rAIPathConsecutive.h"
@@ -40,7 +41,7 @@ const MtDTI& rStageInfo::getDTI() const {
     return rStageInfo::DTI;
 }
 
-__attribute__((noinline)) rStageInfo::~rStageInfo() {
+rStageInfo::~rStageInfo() {
     clear();
 }
 
@@ -109,7 +110,7 @@ MtUI* rStageInfo::createUI(MtProperty& prop) {
     return this->cResource::createUI(prop);
 }
 
-__attribute__((weak)) bool rStageInfo::load(MtStream& in) {
+bool rStageInfo::load(MtStream& in) {
     MtDataReader r(in, 4096u);
     if (r.readU32() != 0x697473) {
         return false;
@@ -181,7 +182,7 @@ __attribute__((weak)) bool rStageInfo::load(MtStream& in) {
     return true;
 }
 
-__attribute__((weak)) bool rStageInfo::save(MtStream& out) {
+bool rStageInfo::save(MtStream& out) {
     MtDataWriter w(out, 4096u, 4096u);
     w.writeU32(0x697473);
     w.writeU32(DATA_VERSION);
@@ -248,7 +249,7 @@ __attribute__((weak)) bool rStageInfo::save(MtStream& out) {
     return true;
 }
 
-__attribute__((weak)) void rStageInfo::clear() {
+void rStageInfo::clear() {
     mStageNo = -1;
     mPos = MtVector3::Zero;
     mAng = 0.0f;
@@ -396,7 +397,7 @@ void rStageInfo::setScrSbc(rCollision* pRes, u32 idx) {
     }
 }
 
-__attribute__((weak)) void rStageInfo::setScrSbcNum(u32) {
+void rStageInfo::setScrSbcNum(u32) {
 }
 
 static auto ddon_emit_0x01ab38f0 __attribute__((used)) = &rStageInfo::getScrSbcNum;
@@ -419,7 +420,7 @@ void rStageInfo::setEffSbc(rCollision* pRes, u32 idx) {
     }
 }
 
-__attribute__((weak)) void rStageInfo::setEffSbcNum(u32) {
+void rStageInfo::setEffSbcNum(u32) {
 }
 
 static auto ddon_emit_0x01ab3920 __attribute__((used)) = &rStageInfo::getEffSbcNum;
@@ -596,9 +597,8 @@ static auto ddon_emit_0x01ab3a50 __attribute__((used)) = &rStageInfo::getSndZone
 
 static auto ddon_emit_0x01ab3ad0 __attribute__((used)) = &rStageInfo::getSndZoneTrigger;
 
-__attribute__((weak)) void rStageInfo::setZoneIndoorScr(rZone* p) {
-    DDON_STUB("rStageInfo::setZoneIndoorScr")
-    /* stub */
+void rStageInfo::setZoneIndoorScr(rZone* p) {
+    mpZoneIndoorScr.setPtr(p);
 }
 
 void rStageInfo::setAnotherMapName(const MtString& inputName) {
@@ -634,7 +634,7 @@ inline rStageInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32
 
 rStageInfo::MyDTI rStageInfo::DTI("rStageInfo", &::cResource::DTI, 528ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* rStageInfo::MyDTI::newInstance() const {
+MtObject* rStageInfo::MyDTI::newInstance() const {
     return new(16u) rStageInfo();
 }
 

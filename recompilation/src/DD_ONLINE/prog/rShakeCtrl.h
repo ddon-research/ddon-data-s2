@@ -147,6 +147,9 @@ inline rShakeCtrl::rShakeCtrl() {
     this->mRate = 1.0f;
 }
 
+inline rShakeCtrl::~rShakeCtrl() {
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"

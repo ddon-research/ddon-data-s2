@@ -13,6 +13,7 @@
 #include "../MT/MtStream.h"
 #include "../MT/MtSynchronize.h"
 #include "cResource.h"
+#include "../generated/shared/nSound.constants.h"
 #include "sResource.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
@@ -22,7 +23,7 @@ const MtDTI& rSoundSource::getDTI() const {
     return rSoundSource::DTI;
 }
 
-__attribute__((noinline)) rSoundSource::rSoundSource() {
+rSoundSource::rSoundSource() {
     mDTIChild = rSoundSource::DTI;
     mAttr = 16;
     mOpenCtr = 0;
@@ -79,13 +80,37 @@ __attribute__((weak)) bool rSoundSource::open() {
     return {};
 }
 
-__attribute__((weak)) bool rSoundSource::close() {
-    DDON_STUB("rSoundSource::close")
-    return {};
+bool rSoundSource::close() {
+    if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+        abort();
+    }
+    if ((mpBuffer == nullptr) && (mpFile == nullptr)) {
+        if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+            abort();
+        }
+        return false;
+    }
+    s32 t0 = mOpenCtr;
+    mOpenCtr = t0 - 1;
+    if (t0 > 0) {
+        if (mOpenCtr == 0) {
+            if (mpFile != nullptr) {
+                mpFile->close();
+            }
+        }
+        if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+            abort();
+        }
+        return true;
+    } else {
+        if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+            abort();
+        }
+        return false;
+    }
 }
 
 u32 rSoundSource::read(void* pdest, u32 size, u32* pid) {
-    // Approximate from the ELF
     if (mOpenCtr != 0) {
         if (mpBuffer != nullptr) {
             u32 t0 = *((pid == nullptr) ? (&mGlobalID) : pid);
@@ -184,7 +209,6 @@ u32 rSoundSource::getStreamingBufferSize() const {
 }
 
 bool rSoundSource::getPlayBuffer(void* * ppBuffer, u32* pSize, void* pContext) {
-    // Approximate from the ELF
     if (ppBuffer != nullptr) {
         void* t0 = mpBuffer;
         *ppBuffer = static_cast<void*>(static_cast<char*>(t0) + getSampleStartPos());

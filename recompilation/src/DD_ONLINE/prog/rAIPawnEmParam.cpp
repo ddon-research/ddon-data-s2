@@ -29,7 +29,7 @@ inline cAIPawnEmNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 
 cAIPawnEmNode::MyDTI cAIPawnEmNode::DTI("cAIPawnEmNode", &::cAIResource::DTI, 80ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cAIPawnEmNode::MyDTI::newInstance() const {
+MtObject* cAIPawnEmNode::MyDTI::newInstance() const {
     return new (16u) cAIPawnEmNode;
 }
 
@@ -38,11 +38,9 @@ const MtDTI& rAIPawnEmParam::getDTI() const {
 }
 
 rAIPawnEmParam::~rAIPawnEmParam() {
-    // Approximate from the ELF
 }
 
 bool rAIPawnEmParam::loadData(MtDataReader& r, cAIPawnEmNode* pData) {
-    // Approximate from the ELF
     pData->mEmStatusNo = r.readU32();
     cAIPawnActionGroupFlag* held0 = &pData->mWeakAttrFlag;
     u32 t0 = r.readU32();
@@ -74,7 +72,7 @@ u32 rAIPawnEmParam::getDataVersion() const {
     return 15;
 }
 
-__attribute__((weak)) bool rAIPawnEmParam::loadCore(MtDataReader& r) {
+bool rAIPawnEmParam::loadCore(MtDataReader& r) {
     this->mDistance = r.readF32();
     this->mRangeSize = r.readF32();
     this->mRootPoint = r.readU32();
@@ -103,6 +101,7 @@ template const cAIPawnEmNode* rTbl2<cAIPawnEmNode>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cAIPawnEmNode>::getDataNum() const;
 
-// Approximate from the ELF
 template rTbl2<cAIPawnEmNode>::~rTbl2();
+
+template void rTbl2<cAIPawnEmNode>::allocData(unsigned int);
 

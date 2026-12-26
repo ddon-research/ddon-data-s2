@@ -21,9 +21,17 @@ const MtDTI& rFieldAreaList::getDTI() const {
     return rFieldAreaList::DTI;
 }
 
-__attribute__((weak)) u32 rFieldAreaList::getDispFieldAreaNum(u32 landId, u32 areaId) const {
-    DDON_STUB("rFieldAreaList::getDispFieldAreaNum")
-    return {};
+u32 rFieldAreaList::getDispFieldAreaNum(u32 landId, u32 areaId) const {
+    u32 dispNum = 0;
+    for (u32 i = 0; i < mArrayNum; i++) {
+        cFieldAreaInfo* pInfo = &mpArray[i];
+        if (pInfo->mLandId == landId) {
+            if (pInfo->mAreaId == 0 || pInfo->mAreaId == areaId) {
+                dispNum++;
+            }
+        }
+    }
+    return dispNum;
 }
 
 u32 rFieldAreaList::getDispFieldAreaId(u32 landId, u32 areaId, u32 idx) const {
@@ -70,30 +78,13 @@ u32 rFieldAreaList::getDispFieldAreaId(u32 landId, u32 areaId, u32 idx) const {
 }
 
 const rFieldAreaList::cFieldAreaInfo* rFieldAreaList::getFieldAreaInfo(u32 fieldAreaId) const {
-    // Approximate from the ELF
-    u32 v0_0 = mArrayNum;
-    cFieldAreaInfo* v2_0;
-    if (v0_0 == 0) {
-        v2_0 = nullptr;
-    } else {
-        cFieldAreaInfo* v0_3 = mpArray;
-        u32 i = 0;
-        for (cFieldAreaInfo* p0_2 = v0_3;;) {
-            if (p0_2->mFieldAreaId != fieldAreaId) {
-                if ((i + 1u) < v0_0) {
-                    i = i + 1u;
-                    p0_2 += 1;
-                } else {
-                    break;
-                }
-            } else {
-                v2_0 = &v0_3[i];
-                return v2_0;
-            }
+    for (u32 i = 0; i < mArrayNum; i++) {
+        cFieldAreaInfo* pInfo = &mpArray[i];
+        if (pInfo->mFieldAreaId == fieldAreaId) {
+            return pInfo;
         }
-        v2_0 = nullptr;
     }
-    return v2_0;
+    return nullptr;
 }
 
 const rFieldAreaList::cFieldAreaInfo* rFieldAreaList::getFieldAreaInfoFromStageNo(s32 stageNo) const {
@@ -112,8 +103,9 @@ const rFieldAreaList::cFieldAreaInfo* rFieldAreaList::getFieldAreaInfoFromStageN
                 MtObject* * v1_3 = v0_4[i0_5].mStageNoList.getBuffer();
                 i1_0 = 0;
                 for (;;) {
-                    if (v1_3[static_cast<int>(i1_0)] != nullptr) {
-                        if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v1_3[static_cast<int>(i1_0)]) + 8)) == static_cast<unsigned int>(stageNo)) {
+                    cFieldAreaInfo::cStageNo* pStageNo = static_cast<cFieldAreaInfo::cStageNo*>(v1_3[static_cast<int>(i1_0)]);
+                    if (pStageNo != nullptr) {
+                        if (pStageNo->mStageNo == stageNo) {
                             v5_0 = &v0_4[i0_5];
                             return v5_0;
                         }
@@ -199,7 +191,8 @@ u32 rFieldAreaList::getFieldAreaIdFromBelongStage(s32 stageNo) const {
                 MtObject* * v1_2 = v0_4[i0_5].mStageNoList.getBuffer();
                 i1_0 = 0;
                 for (;;) {
-                    if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v1_2[static_cast<int>(i1_0)]) + 8)) == static_cast<unsigned int>(stageNo)) {
+                    cFieldAreaInfo::cStageNo* pStageNo = static_cast<cFieldAreaInfo::cStageNo*>(v1_2[static_cast<int>(i1_0)]);
+                    if (pStageNo->mStageNo == stageNo) {
                         return v0_4[i0_5].mFieldAreaId;
                     } else {
                         if ((i1_0 + 1u) < stageNum) {
@@ -215,7 +208,8 @@ u32 rFieldAreaList::getFieldAreaIdFromBelongStage(s32 stageNo) const {
                 MtObject* * v3_2 = v0_4[i0_5].mBelongStageNoList.getBuffer();
                 i3_0 = 0;
                 for (;;) {
-                    if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v3_2[static_cast<int>(i3_0)]) + 8)) == static_cast<unsigned int>(stageNo)) {
+                    cFieldAreaInfo::cStageNo* pStageNo = static_cast<cFieldAreaInfo::cStageNo*>(v3_2[static_cast<int>(i3_0)]);
+                    if (pStageNo->mStageNo == stageNo) {
                         return v0_4[i0_5].mFieldAreaId;
                     } else {
                         if ((i3_0 + 1u) < belongStageNum) {
@@ -249,7 +243,8 @@ u32 rFieldAreaList::getFieldAreaIdFromStageList(s32 stageNo) const {
                 MtObject* * v1_2 = v0_4[i0_5].mStageNoList.getBuffer();
                 i1_0 = 0;
                 for (;;) {
-                    if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v1_2[static_cast<int>(i1_0)]) + 8)) == static_cast<unsigned int>(stageNo)) {
+                    cFieldAreaInfo::cStageNo* pStageNo = static_cast<cFieldAreaInfo::cStageNo*>(v1_2[static_cast<int>(i1_0)]);
+                    if (pStageNo->mStageNo == stageNo) {
                         return v0_4[i0_5].mFieldAreaId;
                     } else {
                         if ((i1_0 + 1u) < stageNum) {
@@ -270,9 +265,24 @@ u32 rFieldAreaList::getFieldAreaIdFromStageList(s32 stageNo) const {
     return 0;
 }
 
-__attribute__((weak)) s32 rFieldAreaList::getStageNoFromFieldAreaId(u32 idx, u32 stageNo) const {
-    DDON_STUB("rFieldAreaList::getStageNoFromFieldAreaId")
-    return {};
+s32 rFieldAreaList::getStageNoFromFieldAreaId(u32 idx, u32 stageNo) const {
+    for (u32 i = 0; i < mArrayNum; i++) {
+        cFieldAreaInfo* pInfo = &mpArray[i];
+        if (pInfo->mFieldAreaId == idx) {
+            const u32 stageNum = pInfo->mStageNoList.length();
+            if (stageNum > 0) {
+                for (u32 j = 0; j < stageNum; j++) {
+                    cFieldAreaInfo::cStageNo* pStageNo = pInfo->mStageNoList[j];
+                    if (stageNo != 0 && pStageNo->mStageNo == stageNo) {
+                        return stageNo;
+                    }
+                }
+                cFieldAreaInfo::cStageNo* pStageNo = pInfo->mStageNoList[0];
+                return pStageNo->mStageNo;
+            }
+        }
+    }
+    return 0;
 }
 
 MT_CTSTR rFieldAreaList::getExt() const {
@@ -307,7 +317,7 @@ rFieldAreaList::~rFieldAreaList() {
     mArrayNum = 0;
 }
 
-__attribute__((weak)) bool rFieldAreaList::load(MtStream& in) {
+bool rFieldAreaList::load(MtStream& in) {
     MtDataReader r(in, MtDataReader::DEFAULT_BUFFERSIZE);
     u32 header = r.readU32();
     if (header != 0x6c4146u) {
@@ -333,7 +343,7 @@ __attribute__((weak)) bool rFieldAreaList::load(MtStream& in) {
     return true;
 }
 
-__attribute__((weak)) bool rFieldAreaList::save(MtStream& out) {
+bool rFieldAreaList::save(MtStream& out) {
     MtDataWriter w(out, MtDataWriter::DEFAULT_BUFFERSIZE, MtDataWriter::DEFAULT_LABELSIZE);
     nDDOIO::writeData(w, 0x6c4146u);
     nDDOIO::writeData(w, 2u);
@@ -370,8 +380,7 @@ u32 rFieldAreaList::cFieldAreaInfo::getGMDIndex() const {
     return mGmdIdx;
 }
 
-__attribute__((noinline)) rFieldAreaList::cFieldAreaInfo::~cFieldAreaInfo() {
-    // Approximate from the ELF
+rFieldAreaList::cFieldAreaInfo::~cFieldAreaInfo() {
     if (mStageNoList.mLength != 0) {
         u32 v0_0 = mStageNoList.mLength;
         unsigned int i0_3 = 0;
@@ -442,7 +451,7 @@ inline rFieldAreaList::cFieldAreaInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* 
 
 rFieldAreaList::cFieldAreaInfo::MyDTI rFieldAreaList::cFieldAreaInfo::DTI("rFieldAreaList::cFieldAreaInfo", &::MtObject::DTI, 88ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* rFieldAreaList::cFieldAreaInfo::MyDTI::newInstance() const {
+MtObject* rFieldAreaList::cFieldAreaInfo::MyDTI::newInstance() const {
     return new (::MtMemoryAllocator::getAllocator(cFieldAreaInfo::DTI)->memAlloc(
         sizeof(cFieldAreaInfo), 16u, cFieldAreaInfo::DTI.::MtDTI::getID())) cFieldAreaInfo;
 }

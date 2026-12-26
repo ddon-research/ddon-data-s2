@@ -249,6 +249,38 @@ inline void* uGUIQuestActive::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void uGUIQuestActive::instTitleSetMessage(uGUIQuestActive::InstTitle& instTitle, MT_CTSTR msg) {
+    cGUIObjMessage* const obj_msg = instTitle.mpOBJ_msg;
+    cGUIObjNull* const obj_null_base = instTitle.mpOBJ_null_base;
+    cGUIObjTexture* const obj_left = instTitle.mpOBJ_left;
+    cGUIObjTexture* const obj_center = instTitle.mpOBJ_center;
+    if (obj_msg != nullptr && obj_null_base != nullptr && obj_left != nullptr && obj_center != nullptr) {
+        setObjectMessage(obj_msg, msg);
+        const f32 msg_width = obj_msg->getMessageWidth();
+        const f32 left_x_abs = msg_width + obj_null_base->getPosition().x;
+        obj_left->setPositionX(-left_x_abs);
+        const f32 center_width = left_x_abs + obj_center->getPosition().x;
+        obj_center->setSize(MtFloat2(center_width, obj_center->getSize().y));
+    }
+}
+
+inline void uGUIQuestActive::setObjectMessage(cGUIObject* object, MT_CTSTR msg) {
+    uGUIBase::setObjectMessage(object, msg, 0, false);
+}
+
+inline uGUIQuestActive::Content::Content() : mpINST_Null_quest00(nullptr), mpINST_partyquest00(nullptr), mpOBJ_partyquest00_questtext00(nullptr), mpINST_msg_time(nullptr), mpOBJ_msg_time_m_ctgry(nullptr), mpOBJ_msg_time_m_time01(nullptr), mpOBJ_msg_time_m_time02(nullptr), mpOBJ_msg_time_msg_childtime(nullptr), mpOBJ_msg_time_msg_childtime01(nullptr), mpOBJ_msg_childtime_m_time(nullptr), mpOBJ_msg_childtime_m_time00(nullptr), mpOBJ_msg_childtime01_m_time(nullptr), mpOBJ_msg_childtime01_m_time00(nullptr), mpINST_msg_point(nullptr), mpOBJ_msg_point_m_ctgry(nullptr), mpOBJ_msg_point_m_point(nullptr), mpOBJ_msg_point_m_point01(nullptr), mpOBJ_msg_point_m_unit(nullptr), mpOBJ_msg_point_m_point00(nullptr), mpOBJ_msg_point_m_unit00(nullptr), mpINST_fix_icon_quest(nullptr), mAddTime(0.0f), mAddPoint(0u), mLastTime(0.0f) {
+}
+
+inline uGUIQuestActive::InstTitle::InstTitle() : mpINST_anim(nullptr), mpOBJ_msg(nullptr), mpOBJ_null_base(nullptr), mpOBJ_left(nullptr), mpOBJ_center(nullptr) {
+}
+
+inline void uGUIQuestActive::InstTitle::clearMessage() {
+    cGUIUtility::clearMessage(mpOBJ_msg);
+}
+
+inline uGUIQuestActive::Quest::Quest() : mpINST_Null_quest(nullptr), mpINST_fix_icon_quest(nullptr), mpOBJ_msg_fix_title_ColorAdjust(nullptr) {
+}
+
 inline MtAllocator* uGUIQuestActive::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIQuestActive::DTI);
 }

@@ -213,9 +213,6 @@ inline void* uGUICaplinkTag::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline uGUICaplinkTag::stVariable::stVariable() {
-}
-
 inline void* uGUICaplinkTag::cListItem::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -234,6 +231,18 @@ inline uGUICaplinkTag::cListInfo::cListInfo() : uGUIBase::cScrollListInfoBase(0.
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "sCaplinkManager.h"
+
+inline void uGUICaplinkTag::setupFreeTagUpdate() {
+    sCaplinkManager::getInstance()->reqFreeTagListUpdate(true);
+}
+
+inline uGUICaplinkTag::stVariable::stVariable() {
+    mParam_list_y = 0;
+    mParam_cr_list_x = 0;
+    mParam_cr_list_y = 0;
+    mParam_btn_x = 0;
+}
 
 inline MtAllocator* uGUICaplinkTag::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUICaplinkTag::DTI);

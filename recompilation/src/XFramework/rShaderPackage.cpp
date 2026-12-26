@@ -31,7 +31,6 @@ MT_CTSTR rShaderPackage::getExt() const {
 }
 
 const nDraw::SHADER* rShaderPackage::getShader(u64 id) const {
-    // Approximate from the ELF
     if (id != 0) {
         CORE* v0_0 = mpCore;
         if (v0_0->ptable[id & 4095ul] != nullptr) {
@@ -56,7 +55,6 @@ const nDraw::SHADER* rShaderPackage::getShader(u64 id) const {
 }
 
 const nDraw::SHADER* rShaderPackage::getShader(u32 id) const {
-    // Approximate from the ELF
     if (id != 0) {
         CORE* v0_0 = mpCore;
         if (v0_0->ptable[id & 4095u] != nullptr) {
@@ -95,7 +93,7 @@ void rShaderPackage::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "BodySize", &mHeader.body_size, 1u, 0u);
 }
 
-__attribute__((noinline)) rShaderPackage::~rShaderPackage() {
+rShaderPackage::~rShaderPackage() {
     if (mpCore != nullptr) {
         for (u32 i = 0; i < mHeader.vs_num; ++i) {
             nDraw::HVertexShader pvs = static_cast<nDraw::HVertexShader>(mpCore->vs_list[i].pcode);

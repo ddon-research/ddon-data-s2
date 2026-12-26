@@ -105,6 +105,13 @@ inline void* cBlendState::operator new(size_t sz, void* p_addr) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline SO_HANDLE cBlendState::getBlendStateHandle(cBlendState::eDefaultBState abst) {
+    if (abst > cBlendState::BLEND_MAX) {
+        abst = cBlendState::BLEND_ADD_SA_ISA;
+    }
+    return mBSHandle[abst];
+}
+
 inline void cBlendState::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cBlendState::DTI)->memFree(p_addr);
 }

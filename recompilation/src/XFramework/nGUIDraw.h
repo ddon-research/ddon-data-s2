@@ -184,6 +184,7 @@ namespace nGUI {
         f32 mScreenZ;  // offset: 0x78
         u32 mAlphaMaskStackCount : 4;  // offset: 0x7c
         u32 mAlphaMaskApply : 1;  // offset: 0x7c
+        u32 : 27;
         nDraw::RenderTargetView* mpRenderTargetBackup;  // offset: 0x80
         nDraw::DepthStencilView* mpDepthStencilBackup;  // offset: 0x88
         u32 mAlphaMaskStack[16];  // offset: 0x90
@@ -218,6 +219,155 @@ inline nGUI::Draw::Draw() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+#include "cDraw.h"
+#include "nDrawConstantTable.h"
+
+inline void nGUI::Draw::applyMask(u32 type) {
+    switch (type) {
+        case nGUI::MASK_TYPE_ON:
+        case nGUI::MASK_TYPE_REVERSE:
+        case nGUI::MASK_TYPE_ON_ADD:
+        case nGUI::MASK_TYPE_REVERSE_ADD:
+            if (!isDrawStencil()) {
+                applyStencilMask();
+            }
+            break;
+        case nGUI::MASK_TYPE_ALPHA:
+        case nGUI::MASK_TYPE_ALPHA_ADD:
+            applyAlphaMask();
+            break;
+    }
+}
+
+inline cDraw* nGUI::Draw::getDraw() const {
+    // unproven
+    return mpDraw;
+}
+
+inline nDraw::PASS_TYPE nGUI::Draw::getNDrawPass() const {
+    return mNDrawPass;
+}
+
+inline void nGUI::Draw::getScissorRect(MtRect& rect) {
+    rect = mScissorRect;
+}
+
+inline bool nGUI::Draw::is3D() const {
+    return (mAttr & ATTR_3D) != 0;
+}
+
+inline bool nGUI::Draw::isDrawStencil() const {
+    // unproven
+    return (mAttr & ATTR_DRAW_STENCIL) != 0;
+}
+
+inline bool nGUI::Draw::isEnableScissor() const {
+    return (mAttr & ATTR_ENALBE_SCISSOR) != 0;
+}
+
+inline void nGUI::Draw::setDepthState(u32 state) {
+    if (state != 0 && state < 5) {
+        mDepthState = state;
+        if (isDrawStencil()) {
+            mpDraw->setDepthStencilState(DepthStencil[state][1], mStencilMaskCount);
+        } else {
+            mpDraw->setDepthStencilState(DepthStencil[state][mStencilState], mStencilStart + mStencilMaskCount);
+        }
+    }
+}
+
+inline bool nGUI::Draw::setDrawPass(u32 pass) {
+    bool ret = false;
+    if (mDrawPass != pass) {
+        ret = true;
+        switch (pass) {
+            case nGUI::DRAW_PASS_TRANSPARENT:
+                mNDrawPass = nDraw::PASS_TRANSPARENT;
+                break;
+            case nGUI::DRAW_PASS_SOLID:
+                mNDrawPass = nDraw::PASS_SOLID;
+                break;
+            case nGUI::DRAW_PASS_SCREEN:
+                mNDrawPass = nDraw::PASS_SCREEN;
+                break;
+            default:
+                ret = false;
+                break;
+        }
+        if (ret) {
+            mpDraw->setDrawPass(mNDrawPass, false);
+        }
+        mDrawPass = pass;
+    }
+    return ret;
+}
+
+inline void nGUI::Draw::setEnableScissor(bool v) {
+    if (v) {
+        mAttr |= ATTR_ENALBE_SCISSOR;
+        mpDraw->setRasterizerState(729);
+    } else {
+        mAttr &= ~ATTR_ENALBE_SCISSOR;
+        mpDraw->setRasterizerState(449);
+    }
+}
+
+inline void nGUI::Draw::setIndexBuffer(nDraw::IndexBuffer* pIndexBuffer, u32 byteOffset) {
+    mpDraw->setIndexBuffer(pIndexBuffer, byteOffset);
+}
+
+inline void nGUI::Draw::setScissorRect(const MtRect& rect) {
+    MtRect rc = rect;
+    rc.l = static_cast<s32>(rc.l * mScale.x + mOffset.x);
+    rc.t = static_cast<s32>(rc.t * mScale.y + mOffset.y);
+    rc.r = static_cast<s32>(rc.r * mScale.x + mOffset.x);
+    rc.b = static_cast<s32>(rc.b * mScale.y + mOffset.y);
+    MtRect viewport = mpDraw->getViewport();
+    rc += viewport.lt();
+    rc &= viewport;
+    if (rc.w() < 0) {
+        rc.l = rc.r = 0;
+    }
+    if (rc.h() < 0) {
+        rc.t = rc.b = 0;
+    }
+    mpDraw->setScissorRect(rc);
+    mScissorRect = rect;
+}
+
+inline void nGUI::Draw::setStaticColor(const MtColor& color) {
+    nDraw::ConstantTable* pct = mpDraw->beginConstantBuffer(0x2d2u, false);
+    if (pct != nullptr) {
+        MtColorF v;
+        v.r = static_cast<u32>(color.r) * (1.0f / 255.0f);
+        v.g = static_cast<u32>(color.g) * (1.0f / 255.0f);
+        v.b = static_cast<u32>(color.b) * (1.0f / 255.0f);
+        v.a = static_cast<u32>(color.a) * (1.0f / 255.0f);
+        pct->setVectorF(0xc00u, &v.r);
+        mpDraw->endConstantBuffer(0x2d2u);
+    }
+}
+
+inline void nGUI::Draw::setTechnique(u32 pass) {
+    // unproven
+    if (mTechniquePass != pass) {
+        mpDraw->setTechnique(0xd7376b3du, PassTable[pass], 0);
+        mTechniquePass = pass;
+    }
+}
+
+inline void nGUI::Draw::setVertexBuffer(nDraw::VertexBuffer* pVertexBuffer, u32 byteOffset) {
+    // unproven
+    mpDraw->setVertexBuffer(0, pVertexBuffer, sizeof(nGUI::VERTEX), byteOffset);
+}
+
+inline void nGUI::Draw::setVisible(bool v) {
+    if (v) {
+        mAttr |= ATTR_VISIBLE;
+    } else {
+        mAttr &= ~ATTR_VISIBLE;
+    }
+}
 
 inline void* nGUI::Draw::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nGUI::Draw::DTI)->memAlloc(sz, align, ::nGUI::Draw::DTI.::MtDTI::mID);

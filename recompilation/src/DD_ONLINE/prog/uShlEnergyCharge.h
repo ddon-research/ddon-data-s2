@@ -108,6 +108,9 @@ inline cShlParamEnergyCharge::cShlParamEnergyCharge() {
     this->mMaxPowerVal = 10.0f;
 }
 
+inline cShlParamEnergyCharge::~cShlParamEnergyCharge() {
+}
+
 inline void* uShlEnergyCharge::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }

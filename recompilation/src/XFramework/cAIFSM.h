@@ -814,6 +814,25 @@ inline void* cAIFSMProcessContainer::operator new(size_t sz, void* p_addr) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline void cAIFSM::Core::ClusterDriveInfo::clear() {
+    mIsUpdated = false;
+    mConditionWaitFlag = 0;
+    mPassTransitionCheck = false;
+    mIsTransitionFromAll = false;
+    mOccurTransition = false;
+    mpNextNode = nullptr;
+    mpNode = nullptr;
+    mpClusterWork = nullptr;
+    mpCluster = nullptr;
+    mConditionWaitTime = -1.0f;
+    mCurrentProcessNo = 0;
+}
+
+inline cAIFSMCluster* cAIFSM::Core::ClusterWork::getCluster() {
+    // unproven
+    return mpCluster;
+}
+
 inline void cAIFSM::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cAIFSM::DTI)->memFree(p_addr);
 }

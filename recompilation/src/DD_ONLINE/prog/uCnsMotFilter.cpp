@@ -55,7 +55,7 @@ void uCnsMotFilter::update() {
     setConstraint(getModel(), static_cast<s32>(mJoint));
 }
 
-__attribute__((weak)) void uCnsMotFilter::draw(cDraw* pDraw) {
+void uCnsMotFilter::draw(cDraw* pDraw) {
 }
 
 void uCnsMotFilter::createProperty(MtPropertyList& s) {

@@ -8,6 +8,7 @@
 #include "../MT/MtProperty.h"
 #include "../MT/MtPropertyList.h"
 #include "cPrimObj.h"
+#include "nPrim.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
@@ -21,8 +22,16 @@ void* cPrimTexHandleManager::operator new(size_t sz, u32 align) {
 }
 
 cPrimTexHandleManager::cPrimTexHandleManager(u32 max_tex) {
-    DDON_STUB("cPrimTexHandleManager::cPrimTexHandleManager")
-    /* stub */
+    mpTexture = nullptr;
+    mTextureMax = max_tex;
+    mUsedTex = 0;
+    mpTexture = static_cast<nPrim::Texture*>(MtMemoryAllocator::getAllocator(DTI)->memAlloc(sizeof(nPrim::Texture) * mTextureMax, 16u, DTI.getID()));
+    if (mpTexture == nullptr) {
+        mTextureMax = 0;
+    } else {
+        mpTexture[0] = nPrim::Texture();
+        mUsedTex = 1;
+    }
 }
 
 cPrimTexHandleManager::~cPrimTexHandleManager() {
@@ -45,8 +54,7 @@ inline cPrimTexHandleManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_
 
 cPrimTexHandleManager::MyDTI cPrimTexHandleManager::DTI("cPrimTexHandleManager", &::cPrimObj::DTI, 24ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cPrimTexHandleManager::MyDTI::newInstance() const {
-    DDON_STUB("cPrimTexHandleManager::MyDTI::newInstance")
-    return nullptr;
+MtObject* cPrimTexHandleManager::MyDTI::newInstance() const {
+    return new (16u) cPrimTexHandleManager(1025u);
 }
 

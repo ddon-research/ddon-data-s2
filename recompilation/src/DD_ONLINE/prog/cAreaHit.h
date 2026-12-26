@@ -64,6 +64,7 @@ using u32 = unsigned int;
 
 class AreaHitShape : public MtObject
 {
+    friend class cAreaHit;
     friend class cScenario;
 public:
     class MyDTI;
@@ -309,10 +310,6 @@ inline bool cAreaHit::isEnable() {
     return this->mbEnable;
 }
 
-inline void cAreaHit::setAttribute(u32 attr) {
-    this->mAttr = attr;
-}
-
 inline u32 cAreaHit::getDetectionInfo() {
     return this->mDetect;
 }
@@ -339,6 +336,22 @@ inline void AreaHitShape::operator delete(void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline bool AreaHitShape::getAngleFlag() const {
+    return mAngleFlag;
+}
+
+inline bool AreaHitShape::getTowardFlag() const {
+    return mTowardFlag;
+}
+
+inline bool cAreaHit::isDetected(u32 flag) {
+    return (mDetect & flag) != 0;
+}
+
+inline void cAreaHit::setAttribute(u32 attr) {
+    mAttr |= attr;
+}
 
 inline MtAllocator* AreaHitShape::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::AreaHitShape::DTI);

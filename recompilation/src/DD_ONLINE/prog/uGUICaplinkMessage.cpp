@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUICaplinkMessage.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -14,6 +15,9 @@
 #include "../../XFramework/cGUIObject.h"
 #include "cGUIUtility.h"
 #include "../../XFramework/cResource.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "sCaplinkManager.h"
@@ -33,8 +37,13 @@ void* uGUICaplinkMessage::operator new(size_t sz, u32 align) {
     return uGUICaplinkMessage::getAllocator()->memAlloc(sz, align, uGUICaplinkMessage::DTI.getID());
 }
 
+uGUICaplinkMessage::uGUICaplinkMessage() : uGUIBase(0u, false), mpGUIRes(nullptr), mFlowId(0u), mIsDecide(false), mpDecideCtrl(nullptr), mpCancelCtrl(nullptr), mpUDCtrl(nullptr), mpButtonCtrl(nullptr) {
+    setEndType(ENDTYPE_EXIT);
+    orBaseF(BASEF_AAM | BASEF_WINDOW);
+    setArcTag(rArchiveListArray::convTagId("uGUICaplinkMessage"), 0u, false);
+}
+
 uGUICaplinkMessage::~uGUICaplinkMessage() {
-    // Approximate from the ELF
     if (mpGUIRes == nullptr) {
         return;
     }
@@ -66,21 +75,89 @@ void uGUICaplinkMessage::move() {
     this->uGUIBase::move();
 }
 
-__attribute__((weak)) void uGUICaplinkMessage::updatePtr() {
+void uGUICaplinkMessage::updatePtr() {
 }
 
 void uGUICaplinkMessage::draw(cDraw* pDraw) {
     this->uGUIBase::draw(pDraw);
 }
 
-__attribute__((weak)) void uGUICaplinkMessage::setData(MT_CTSTR title, MT_CTSTR msg, MT_CTSTR text, MT_CTSTR decide, MT_CTSTR cancel, bool isInput) {
-    DDON_STUB("uGUICaplinkMessage::setData")
-    /* stub */
+void uGUICaplinkMessage::setData(MT_CTSTR title, MT_CTSTR msg, MT_CTSTR text, MT_CTSTR decide, MT_CTSTR cancel, bool isInput) {
+    mData.mTitle = title;
+    mData.mMessage = msg;
+    mData.mText = text;
+    mData.mYes = decide;
+    mData.mNo = cancel;
+    mData.mIsInputMode = isInput;
 }
 
-__attribute__((weak)) void uGUICaplinkMessage::setFlowId(u32 flow_id) {
-    DDON_STUB("uGUICaplinkMessage::setFlowId")
-    /* stub */
+void uGUICaplinkMessage::setFlowId(u32 flow_id) {
+    mFlowId = flow_id;
+    cControl* v0_0 = mpDecideCtrl;
+    if (v0_0 != nullptr) {
+        v0_0->mCtrlF = v0_0->mCtrlF | 8u;
+    }
+    cControl* v1_1 = mpCancelCtrl;
+    if (v1_1 != nullptr) {
+        v1_1->mCtrlF = v1_1->mCtrlF | 8u;
+    }
+    cVerticalList* v2_2 = mpUDCtrl;
+    if (v2_2 != nullptr) {
+        v2_2->mCtrlF = v2_2->mCtrlF | 8u;
+    }
+    cHorizontalList* v3_3 = mpButtonCtrl;
+    if (v3_3 != nullptr) {
+        v3_3->mCtrlF = v3_3->mCtrlF | 8u;
+    }
+    if (flow_id == 3) {
+        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUICaplinkMessage::updateExit);
+        return;
+    }
+    if (flow_id == 2) {
+        mMain.mTextBox.wakeupKeyboard(2);
+        return;
+    }
+    if (flow_id != 1) {
+        return;
+    }
+    if (v0_0 != nullptr) {
+        v0_0->mCtrlF = v0_0->mCtrlF & 0xFFFFFFF7u;
+    }
+    if (v1_1 != nullptr) {
+        v1_1->mCtrlF = v1_1->mCtrlF & 0xFFFFFFF7u;
+    }
+    if (v2_2 != nullptr) {
+        v2_2->mCtrlF = v2_2->mCtrlF & 0xFFFFFFF7u;
+    }
+    if (v3_3 != nullptr) {
+        v3_3->mCtrlF = v3_3->mCtrlF & 0xFFFFFFF7u;
+    }
+    (&mMain.mButton[0])->setFocus(false);
+    (&mMain.mButton[1])->setFocus(false);
+    mMain.mTextBox.uGUIBase::cReferenceUITextBox::setFocus(false);
+    cHorizontalList* v11_0 = mpButtonCtrl;
+    if (v11_0 != nullptr) {
+        v11_0->mCtrlF = v11_0->mCtrlF | 8u;
+    }
+    if (mpUDCtrl != nullptr) {
+        if (mpUDCtrl->mCurrentPos != 0) {
+            s32 v12_1;
+            if (v11_0 != nullptr) {
+                v11_0->mCtrlF = v11_0->mCtrlF & 0xFFFFFFF7u;
+                if (static_cast<unsigned int>(v11_0->getCurrentPos()) <= 1) {
+                    v12_1 = v11_0->getCurrentPos();
+                    mMain.mButton[static_cast<unsigned int>(v12_1)].setFocus(true);
+                }
+            } else {
+                v12_1 = 0;
+                mMain.mButton[static_cast<unsigned int>(v12_1)].setFocus(true);
+            }
+        } else {
+            mMain.mTextBox.uGUIBase::cReferenceUITextBox::setFocus(true);
+        }
+    } else {
+        mMain.mTextBox.uGUIBase::cReferenceUITextBox::setFocus(true);
+    }
 }
 
 void uGUICaplinkMessage::moveInput() {
@@ -104,13 +181,21 @@ void uGUICaplinkMessage::moveInput() {
     }
 }
 
-__attribute__((weak)) void uGUICaplinkMessage::moveEvent() {
-    DDON_STUB("uGUICaplinkMessage::moveEvent")
-    /* stub */
+void uGUICaplinkMessage::moveEvent() {
+    switch (getInputEvent()) {
+        case INPUTEVENT_DECIDE:
+            eventDecide();
+            break;
+        case INPUTEVENT_CANCEL:
+            eventCancel();
+            break;
+        case INPUTEVENT_ADJUST_CURSOR:
+            eventAdjustCursor();
+            break;
+    }
 }
 
 void uGUICaplinkMessage::updateMove() {
-    // Approximate from the ELF
     mMain.mTextBox.uGUIBase::cReferenceUITextBox::update();
     (&mMain.mButton[0])->update();
     (&mMain.mButton[1])->update();
@@ -128,7 +213,6 @@ void uGUICaplinkMessage::updateExit() {
 }
 
 void uGUICaplinkMessage::eventDecide() {
-    // Approximate from the ELF
     cVerticalList* t0 = mpUDCtrl;
     if (t0 != nullptr) {
         if (t0->mCurrentPos != 0) {
@@ -188,7 +272,6 @@ void uGUICaplinkMessage::eventDecide() {
 }
 
 u32 uGUICaplinkMessage::evCtrlDecide(cControl::Message* msg) {
-    // Approximate from the ELF
     if (mData.mIsInputMode) {
         if (mpUDCtrl != nullptr) {
             if (mpUDCtrl->mCurrentPos == 1) {
@@ -242,17 +325,30 @@ u32 uGUICaplinkMessage::evCtrlAdjustCursor(cControl::Message* msg) {
     return 0;
 }
 
-__attribute__((weak)) u32 uGUICaplinkMessage::evCtrlMouseClick(cControl::Message* msg) {
-    DDON_STUB("uGUICaplinkMessage::evCtrlMouseClick")
-    return {};
+u32 uGUICaplinkMessage::evCtrlMouseClick(cControl::Message* msg) {
+    if (msg != nullptr) {
+        msg->changeSE = 0;
+        if (msg->pSender != nullptr) {
+            if (msg->pSender == mpUDCtrl) {
+                adjustSelectCursor();
+                return evCtrlDecide(msg);
+            } else if (msg->pSender == mpButtonCtrl) {
+                if (mpUDCtrl != nullptr) {
+                    mpUDCtrl->setCurrentPos(SELECT_BUTTON, false);
+                }
+                adjustSelectCursor();
+                return evCtrlDecide(msg);
+            }
+        }
+    }
+    return 0;
 }
 
 inline uGUICaplinkMessage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uGUICaplinkMessage::MyDTI uGUICaplinkMessage::DTI("uGUICaplinkMessage", &::uGUIBase::DTI, 3552ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUICaplinkMessage::MyDTI::newInstance() const {
-    DDON_STUB("uGUICaplinkMessage::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUICaplinkMessage::MyDTI::newInstance() const {
+    return new (16u) uGUICaplinkMessage;
 }
 

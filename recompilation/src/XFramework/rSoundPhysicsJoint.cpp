@@ -10,12 +10,13 @@
 #include "../MT/MtSerializer.h"
 #include "../MT/MtStream.h"
 #include "cResource.h"
+#include "../generated/shared/nSound.constants.h"
 #include "rSoundRequest.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) void rSoundPhysicsJoint::usage() {
+void rSoundPhysicsJoint::usage() {
 }
 
 const MtDTI& rSoundPhysicsJoint::getDTI() const {
@@ -35,14 +36,21 @@ MtUI* rSoundPhysicsJoint::createUI(MtProperty& prop) {
     return this->cResource::createUI(prop);
 }
 
-__attribute__((weak)) void rSoundPhysicsJoint::clear() {
-    DDON_STUB("rSoundPhysicsJoint::clear")
-    /* stub */
+void rSoundPhysicsJoint::clear() {
+    mSoundJointDataArray.deleteAll(true);
+    for (s32 i = 0; i < 500; i++) {
+        mIndexTable[i] = -1;
+        mJointNoConvTbl[i] = i;
+    }
 }
 
-__attribute__((weak)) bool rSoundPhysicsJoint::load(MtStream& in) {
-    DDON_STUB("rSoundPhysicsJoint::load")
-    return {};
+bool rSoundPhysicsJoint::load(MtStream& in) {
+    MtSerializer sz(0x10000);
+    if (!sz.deserializeBinary(in, NativeFileVersion, this, MtSerializer::MODE_STATE)) {
+        return false;
+    }
+    createIndexTable();
+    return true;
 }
 
 bool rSoundPhysicsJoint::save(MtStream& out) {
@@ -82,13 +90,8 @@ bool rSoundPhysicsJoint::sortJointRequestJointNoSpeedFunction(const rSoundPhysic
     }
 }
 
-inline rSoundPhysicsJoint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rSoundPhysicsJoint::MyDTI rSoundPhysicsJoint::DTI("rSoundPhysicsJoint", &::cResource::DTI, 4144ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* rSoundPhysicsJoint::MyDTI::newInstance() const {
-    DDON_STUB("rSoundPhysicsJoint::MyDTI::newInstance")
-    return nullptr;
+MtObject* rSoundPhysicsJoint::MyDTI::newInstance() const {
+    return new (16u) rSoundPhysicsJoint;
 }
 
 const MtDTI& rSoundPhysicsJoint::cSoundJointRequestData::getDTI() const {
@@ -129,12 +132,39 @@ void rSoundPhysicsJoint::cSoundJointRequestData::setSoundRequest(rSoundRequest* 
     mpSoundRequest = pRes;
 }
 
+MtObject* rSoundPhysicsJoint::cSoundJointRequestData::MyDTI::newInstance() const {
+    return new (16u) rSoundPhysicsJoint::cSoundJointRequestData;
+}
+
 inline rSoundPhysicsJoint::cSoundJointRequestData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 rSoundPhysicsJoint::cSoundJointRequestData::MyDTI rSoundPhysicsJoint::cSoundJointRequestData::DTI("rSoundPhysicsJoint::cSoundJointRequestData", &::MtObject::DTI, 32ul, 0u, 0u);
 
-MtObject* rSoundPhysicsJoint::cSoundJointRequestData::MyDTI::newInstance() const {
-    return new (16u) rSoundPhysicsJoint::cSoundJointRequestData;
+inline rSoundPhysicsJoint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rSoundPhysicsJoint::MyDTI rSoundPhysicsJoint::DTI("rSoundPhysicsJoint", &::cResource::DTI, 4144ul, 0u, 0u);
+
+inline void rSoundPhysicsJoint::createIndexTable() {
+    mSoundJointDataArray.sort(sortJointRequestJointNoSpeedFunction, 0);
+    u32 prev = MAX_JOINT_NUM + 1;
+    for (u32 i = 0; i < mSoundJointDataArray.length(); i++) {
+        u32 no = mSoundJointDataArray[i]->getJointNo();
+        if (no != prev) {
+            mIndexTable[no] = i;
+            prev = no;
+        }
+    }
+}
+
+inline void* rSoundPhysicsJoint::operator new(size_t sz, u32 align) {
+    // unproven
+    return MtMemoryAllocator::getAllocator(rSoundPhysicsJoint::DTI)->memAlloc(sz, align, rSoundPhysicsJoint::DTI.getID());
+}
+
+inline rSoundPhysicsJoint::rSoundPhysicsJoint() {
+    mAttr = 0x16;
+    clear();
+    mSoundJointDataArray.setAutoDelete(true);
 }
 
 template MtTypedArray<rSoundPhysicsJoint::cSoundJointRequestData>::~MtTypedArray();

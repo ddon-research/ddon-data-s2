@@ -239,6 +239,23 @@ inline cAITaskJobPrimList::cAITaskJobPrimList() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline void cAITask::setTaskDone() {
+    mTaskStatus = TASK_ST_DONE;
+    callTaskDoneCallback();
+}
+
+inline cAITaskJobPrim::cAITaskJobPrim(u32 type, u32 id, cAITask* po, cAITaskJobPrim::JOB_FUNC func) : mType(type), mJobId(id), mpOwner(po), mJobFunc(func), mpNext(nullptr) {
+}
+
+inline void cAITaskJobPrimList::operator<<(cAITaskJobPrim* pPrim) {
+    // unproven
+    add(pPrim);
+}
+
+inline void* cAITask::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cAITask::DTI)->memAlloc(sz, align, ::cAITask::DTI.::MtDTI::mID);
+}
+
 inline void cAITask::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cAITask::DTI)->memFree(p_addr);
 }

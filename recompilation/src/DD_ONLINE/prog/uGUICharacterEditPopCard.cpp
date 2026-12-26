@@ -3,6 +3,7 @@
 #include <_pthread.h>
 #include <stdlib.h>
 #include <string.h>
+#include <system_error>
 #include "uGUICharacterEditPopCard.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -15,7 +16,10 @@
 #include "cMenuBase.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cSystem.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nNet.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -23,10 +27,14 @@
 #include "sGUIExt.h"
 #include "sMenu.h"
 #include "uGUIBase.h"
+#include "uGUIKeyConfig.h"
 #include "uGUIsMenuBase.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
+
+// Type aliases from DWARF
+using u8 = unsigned char;
 
 static const u8 ShareRanges[5] = {
     1,
@@ -57,9 +65,12 @@ uGUICharacterEditPopCard::uGUICharacterEditPopCard() : uGUIsMenuBase(0u, false) 
     setArcTag(rArchiveListArray::convTagId("uGUICharacterEditPopCard"), 0u, false);
 }
 
-__attribute__((noinline)) uGUICharacterEditPopCard::~uGUICharacterEditPopCard() {
-    DDON_STUB("uGUICharacterEditPopCard::~uGUICharacterEditPopCard")
-    /* stub */
+uGUICharacterEditPopCard::~uGUICharacterEditPopCard() {
+    static_cast<sGUIExt*>(sGUI::getInstance())->setSCMModeEdit(0);
+    if (mpGUIRes != nullptr) {
+        mpGUIRes->release();
+        mpGUIRes = nullptr;
+    }
 }
 
 bool uGUICharacterEditPopCard::loadResource() {
@@ -88,11 +99,10 @@ void uGUICharacterEditPopCard::move() {
     mRefPulldown.uGUIBase::cReferenceUIPullDown::update();
 }
 
-__attribute__((weak)) void uGUICharacterEditPopCard::updatePtr() {
+void uGUICharacterEditPopCard::updatePtr() {
 }
 
 nNet::PAWN_SHARE_RANGE uGUICharacterEditPopCard::getShareRange() const {
-    // Approximate from the ELF
     if (mRefPulldown.mCursorIdx > -1) {
         if (static_cast<unsigned int>(mRefPulldown.mCursorIdx) <= 4) {
             return static_cast<nNet::PAWN_SHARE_RANGE>(ShareRanges[mRefPulldown.mCursorIdx]);
@@ -108,9 +118,37 @@ void uGUICharacterEditPopCard::updateInit() {
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUICharacterEditPopCard::updateWait);
 }
 
-__attribute__((weak)) void uGUICharacterEditPopCard::updateWait() {
-    DDON_STUB("uGUICharacterEditPopCard::updateWait")
-    /* stub */
+void uGUICharacterEditPopCard::updateWait() {
+    setAllFocusOffForReferenceUI();
+    if (mProc == static_cast<PR>(1)) {
+        mRefPulldown.setFocus(true);
+        if (mRefPulldown.mState == uGUIBase::cReferenceUIPullDown::STATE_NONE) {
+            mProc = static_cast<PR>(0);
+        }
+    } else if (mProc == static_cast<PR>(0)) {
+        const s32 vpos = mpCtrlV != nullptr ? mpCtrlV->mCurrentPos : 0;
+        if (vpos == 1) {
+            s32 button_id = 0;
+            if (mpCtrlH != nullptr) {
+                mpCtrlH->setFocus(true);
+                if (mpCtrlH != nullptr) {
+                    button_id = mpCtrlH->mCurrentPos;
+                }
+            }
+            uGUIBase::cReferenceUIBase* t0 = &mRefButtons[0];
+            t0->setFocus(button_id == 0);
+            uGUIBase::cReferenceUIBase* t1 = &mRefButtons[1];
+            t1->setFocus(button_id == 1);
+        } else if (vpos == 0) {
+            mRefPulldown.setFocus(true);
+            if (mpCtrlH != nullptr) {
+                mpCtrlH->setFocus(false);
+            }
+        }
+    }
+    for (u32 i = 0; i < mRefrenceUIArray.length(); i++) {
+        mRefrenceUIArray[i]->update();
+    }
 }
 
 void uGUICharacterEditPopCard::updateExit() {
@@ -132,7 +170,6 @@ void uGUICharacterEditPopCard::moveInput() {
 }
 
 void uGUICharacterEditPopCard::moveEvent() {
-    // Approximate from the ELF
     if (mRefPulldown.moveEvent()) {
         return;
     }
@@ -233,7 +270,6 @@ void uGUICharacterEditPopCard::moveEvent() {
 }
 
 u32 uGUICharacterEditPopCard::evCtrlDecide(cControl::Message* msg) {
-    // Approximate from the ELF
     if (mpCtrlV != nullptr) {
         if (mpCtrlV->getCurrentPos() == 1) {
             if (mpCtrlH != nullptr) {
@@ -308,7 +344,6 @@ s32 uGUICharacterEditPopCard::getSMenuCursorY() {
         3,
         4,
     };
-    // Approximate from the ELF
     s32 ret = uGUIBase::DISABLE_IDX;
     sMenu* t0 = sMenu::getInstance();
     if (t0->mPawnManager.isMove()) {

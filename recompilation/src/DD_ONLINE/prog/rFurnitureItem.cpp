@@ -26,10 +26,6 @@ MtUI* cFurnitureGroup::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-inline cFurnitureGroup::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cFurnitureGroup::MyDTI cFurnitureGroup::DTI("cFurnitureGroup", &::MtObject::DTI, 24ul, 0u, 0u);
-
 MtObject* cFurnitureGroup::MyDTI::newInstance() const {
     return new (16u) cFurnitureGroup;
 }
@@ -47,10 +43,6 @@ void cFurnitureItem::createProperty(MtPropertyList& s) {
 MtUI* cFurnitureItem::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
-
-inline cFurnitureItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cFurnitureItem::MyDTI cFurnitureItem::DTI("cFurnitureItem", &::MtObject::DTI, 24ul, 0u, 0u);
 
 MtObject* cFurnitureItem::MyDTI::newInstance() const {
     return new (16u) cFurnitureItem;
@@ -71,10 +63,6 @@ void cFurnitureLayout::createProperty(MtPropertyList& s) {
 MtUI* cFurnitureLayout::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
-
-inline cFurnitureLayout::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cFurnitureLayout::MyDTI cFurnitureLayout::DTI("cFurnitureLayout", &::MtObject::DTI, 24ul, 0u, 0u);
 
 MtObject* cFurnitureLayout::MyDTI::newInstance() const {
     return new (16u) cFurnitureLayout;
@@ -100,10 +88,6 @@ u32 rFurnitureGroup::getDataVersion() const {
     return 1;
 }
 
-inline rFurnitureGroup::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rFurnitureGroup::MyDTI rFurnitureGroup::DTI("rFurnitureGroup", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
 MtObject* rFurnitureGroup::MyDTI::newInstance() const {
     return new (16u) rFurnitureGroup;
 }
@@ -126,10 +110,6 @@ MT_CTSTR rFurnitureItem::getExt() const {
 u32 rFurnitureItem::getDataVersion() const {
     return 1;
 }
-
-inline rFurnitureItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rFurnitureItem::MyDTI rFurnitureItem::DTI("rFurnitureItem", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
 MtObject* rFurnitureItem::MyDTI::newInstance() const {
     return new (16u) rFurnitureItem;
@@ -156,13 +136,33 @@ u32 rFurnitureLayout::getDataVersion() const {
     return 1;
 }
 
+MtObject* rFurnitureLayout::MyDTI::newInstance() const {
+    return new (16u) rFurnitureLayout;
+}
+
+inline cFurnitureGroup::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cFurnitureGroup::MyDTI cFurnitureGroup::DTI("cFurnitureGroup", &::MtObject::DTI, 24ul, 0u, 0u);
+
+inline rFurnitureGroup::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rFurnitureGroup::MyDTI rFurnitureGroup::DTI("rFurnitureGroup", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+inline cFurnitureLayout::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cFurnitureLayout::MyDTI cFurnitureLayout::DTI("cFurnitureLayout", &::MtObject::DTI, 24ul, 0u, 0u);
+
 inline rFurnitureLayout::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 rFurnitureLayout::MyDTI rFurnitureLayout::DTI("rFurnitureLayout", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
-MtObject* rFurnitureLayout::MyDTI::newInstance() const {
-    return new (16u) rFurnitureLayout;
-}
+inline cFurnitureItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cFurnitureItem::MyDTI cFurnitureItem::DTI("cFurnitureItem", &::MtObject::DTI, 24ul, 0u, 0u);
+
+inline rFurnitureItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rFurnitureItem::MyDTI rFurnitureItem::DTI("rFurnitureItem", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
 template cFurnitureGroup* rTbl2<cFurnitureGroup>::getData(unsigned int);
 
@@ -176,13 +176,10 @@ template bool rTbl2<cFurnitureItem>::load(MtStream&);
 
 template bool rTbl2<cFurnitureLayout>::load(MtStream&);
 
-// Approximate from the ELF
 template bool rTbl2<cFurnitureGroup>::loadCore(MtDataReader&);
 
-// Approximate from the ELF
 template bool rTbl2<cFurnitureItem>::loadCore(MtDataReader&);
 
-// Approximate from the ELF
 template bool rTbl2<cFurnitureLayout>::loadCore(MtDataReader&);
 
 template const cFurnitureGroup* rTbl2<cFurnitureGroup>::getData(unsigned int) const;
@@ -197,12 +194,9 @@ template unsigned int rTbl2<cFurnitureItem>::getDataNum() const;
 
 template unsigned int rTbl2<cFurnitureLayout>::getDataNum() const;
 
-// Approximate from the ELF
 template rTbl2<cFurnitureGroup>::~rTbl2();
 
-// Approximate from the ELF
 template rTbl2<cFurnitureItem>::~rTbl2();
 
-// Approximate from the ELF
 template rTbl2<cFurnitureLayout>::~rTbl2();
 

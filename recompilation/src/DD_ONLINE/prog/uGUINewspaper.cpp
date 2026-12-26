@@ -2,6 +2,7 @@
 #include <new>
 #include <sce_atomic.h>
 #include <string.h>
+#include <system_error>
 #include "uGUINewspaper.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -30,8 +31,11 @@
 #include "cQuestSvRequestManager.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
 #include "nGUIItem.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nQuest.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -66,9 +70,36 @@ void* uGUINewspaper::operator new(size_t sz, u32 align) {
     return uGUINewspaper::getAllocator()->memAlloc(sz, align, uGUINewspaper::DTI.getID());
 }
 
-__attribute__((noinline)) uGUINewspaper::~uGUINewspaper() {
-    DDON_STUB("uGUINewspaper::~uGUINewspaper")
-    /* stub */
+uGUINewspaper::~uGUINewspaper() {
+    mCycleContentPhaseInfo.deleteAll(true);
+    if (mpGUIRes != nullptr) {
+        mpGUIRes->release();
+        mpGUIRes = nullptr;
+    }
+    if (mpGMDRes != nullptr) {
+        mpGMDRes->release();
+        mpGMDRes = nullptr;
+    }
+    if (mpGMDQuestRes != nullptr) {
+        mpGMDQuestRes->release();
+        mpGMDQuestRes = nullptr;
+    }
+    if (mpGUIDialog != nullptr) {
+        mpGUIDialog->kill();
+        mpGUIDialog = nullptr;
+    }
+    if (mpDialog != nullptr) {
+        mpDialog->kill();
+        mpDialog = nullptr;
+    }
+    if (mpGUIPopDetail != nullptr) {
+        mpGUIPopDetail->kill();
+        mpGUIPopDetail = nullptr;
+    }
+    if (mpSubMenu != nullptr) {
+        mpSubMenu->exitGUI();
+    }
+    mpSubMenu = nullptr;
 }
 
 bool uGUINewspaper::loadResource() {
@@ -85,7 +116,6 @@ bool uGUINewspaper::loadResource() {
 }
 
 void uGUINewspaper::setup() {
-    // Approximate from the ELF
     this->uGUIBase::setup();
     if (!mIsEndLoadResource) {
         return;
@@ -345,7 +375,6 @@ u32 uGUINewspaper::evCtrlSelectListDecide(cControl::Message* pMsg) {
 }
 
 u32 uGUINewspaper::evCtrlSelectListClick(cControl::Message* pMsg) {
-    // Approximate from the ELF
     if (pMsg->pSender != nullptr) {
         if (static_cast<unsigned int>(mType - 1) <= 2) {
             if (pMsg->pSender->getOldPos() == pMsg->pSender->mCurrentPos) {
@@ -399,7 +428,6 @@ u32 uGUINewspaper::evCtrlSelectListCursorUD(cControl::Message* pMsg) {
 }
 
 u32 uGUINewspaper::evCtrlDialogChangeEvent(cControl::Message* pMsg) {
-    // Approximate from the ELF
     if (mType == 0) {
         if (static_cast<unsigned int>(mMode) <= 1) {
             setInputEvent(69u);
@@ -578,19 +606,71 @@ u32 uGUINewspaper::evCtrlEventChangeNews(cControl::Message* pMsg) {
     return 1;
 }
 
-__attribute__((weak)) u32 uGUINewspaper::evCtrlRewardCursorUD(cControl::Message* pMsg) {
-    DDON_STUB("uGUINewspaper::evCtrlRewardCursorUD")
-    return {};
+u32 uGUINewspaper::evCtrlRewardCursorUD(cControl::Message* pMsg) {
+    if (!isEnableRewardCmdButton()) {
+        if (pMsg->pSender != nullptr) {
+            pMsg->pSender->setCurrentPos(0, false);
+        }
+        return 0;
+    }
+    if (pMsg->pSender == nullptr) {
+        return 0;
+    }
+    if (mRewardSummaryScrollbar.mInfoArray.length() != 0 && pMsg->pSender->getOldPos() == 0) {
+        if (pMsg->reason == nGUIExt::TRG_DOWN) {
+            uGUIBase::cVerticalList* pCtrl = mRewardSummaryScrollbar.getCtrl();
+            if (pCtrl == nullptr) {
+                return 0;
+            }
+            pCtrl->setCurrentPos(0, false);
+            mRewardSummaryScrollbar.setListPos(false);
+            setInputEvent(105u);
+            return 1;
+        }
+        if (pMsg->reason == nGUIExt::TRG_UP) {
+            uGUIBase::cVerticalList* pCtrl = mRewardSummaryScrollbar.getCtrl();
+            if (pCtrl == nullptr) {
+                return 0;
+            }
+            pCtrl->setCurrentPos(pCtrl->getItemNum() - 1, false);
+            mRewardSummaryScrollbar.setListPos(false);
+            setInputEvent(105u);
+            return 1;
+        }
+        return 0;
+    }
+    pMsg->pSender->setCurrentPos(pMsg->pSender->getOldPos(), true);
+    return 0;
 }
 
-__attribute__((weak)) u32 uGUINewspaper::evCtrlRewardCursorDecide(cControl::Message* pMsg) {
-    DDON_STUB("uGUINewspaper::evCtrlRewardCursorDecide")
-    return {};
+u32 uGUINewspaper::evCtrlRewardCursorDecide(cControl::Message* pMsg) {
+    if (pMsg->pSender != nullptr) {
+        if (isEnableRewardCmdButton()) {
+            if (pMsg->reason == 37) {
+                setInputEvent(106);
+                return 1;
+            }
+            if (pMsg->pSender->mCurrentPos == 0) {
+                setInputEvent(107);
+                return 1;
+            }
+        }
+    }
+    return 0;
 }
 
-__attribute__((weak)) u32 uGUINewspaper::evCtrlRewardSummaryCursorUD(cControl::Message* pMsg) {
-    DDON_STUB("uGUINewspaper::evCtrlRewardSummaryCursorUD")
-    return {};
+u32 uGUINewspaper::evCtrlRewardSummaryCursorUD(cControl::Message* pMsg) {
+    cControl* t1 = pMsg->pSender;
+    if (t1 != nullptr && isEnableRewardCmdButton()
+        && ((pMsg->reason == nGUIExt::TRG_DOWN && t1->mCurrentPos == 0)
+            || (pMsg->reason == nGUIExt::TRG_UP && t1->mCurrentPos == t1->getItemNum() - 1))) {
+        t1->setCurrentPos(t1->getOldPos(), false);
+        mControls.setCurrentPos(5u, 0);
+        setInputEvent(104u);
+    } else {
+        setInputEvent(108u);
+    }
+    return 1;
 }
 
 u32 uGUINewspaper::evCtrlRewardSummaryCursorDecide(cControl::Message* pMsg) {
@@ -649,8 +729,7 @@ u32 uGUINewspaper::evCtrlRankingListClick(cControl::Message* pMsg) {
     return 1;
 }
 
-__attribute__((weak)) void uGUINewspaper::startGetQuestInfo() {
-    // Approximate from the ELF
+void uGUINewspaper::startGetQuestInfo() {
     if (cQuestSvRequestManager::canRequest(true)) {
         if (mFirstOpenType != 1) {
             unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
@@ -738,9 +817,41 @@ void uGUINewspaper::questwarplistCallBack() {
     mIsEnableQuestWarp = true;
 }
 
-__attribute__((weak)) void uGUINewspaper::requestRanking() {
-    DDON_STUB("uGUINewspaper::requestRanking")
-    /* stub */
+void uGUINewspaper::requestRanking() {
+    clearRankingDisp();
+    if (mpRankingTitleRank != nullptr) {
+        setObjectMessage(mpRankingTitleRank, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 29u), 0u, false);
+    }
+    if (mpRankingTitleCharaName != nullptr) {
+        setObjectMessage(mpRankingTitleCharaName, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 30u), 0u, false);
+    }
+    if (mRankingScrollbar.mBar.mpInstance != nullptr) {
+        mRankingScrollbar.mBar.mpInstance->setVisible(false);
+    }
+    if (mRankingScrollbar.getInstNullScroll() != nullptr) {
+        mRankingScrollbar.getInstNullScroll()->setVisible(false);
+    }
+    cGUIInstance* t1 = getInstance(604u, false);
+    if (t1 != nullptr) {
+        cGUIObject* t2 = getObjectFromId(t1, 2u);
+        if (t2 != nullptr) {
+            t2->setVisible(false);
+        }
+    }
+    const nQuest::cCycleContentsInfo* t3 = sQuestManagerExt::getInstance()->getHoldingCycleContentsInfo(mNowEventNo);
+    if (t3 == nullptr || t3->getCycleContentsPeriodRealTime() == 0) {
+        showRankingTab();
+        return;
+    }
+    cQuestSvReqGetRankingDataRankByQuestScheduleId* pReq = static_cast<cQuestSvReqGetRankingDataRankByQuestScheduleId*>(cQuestSvRequestManager::pushRequest(cQuestSvReqGetRankingDataRankByQuestScheduleId::DTI));
+    if (pReq != nullptr) {
+        pReq->setFromClass(static_cast<MtObject*>(this)).setCallbackFunc(static_cast<cQuestSvRequest::PCallbackFunc>(&::uGUINewspaper::rankingCallback));
+    }
+    const nQuest::cCycleContentsInfo* pinfo = sQuestManagerExt::getInstance()->getHoldingCycleContentsInfo(mNowEventNo);
+    if (pinfo != nullptr && pReq != nullptr) {
+        pReq->setScheduleId(pinfo->getRankingScheduleId());
+    }
+    mStatus |= STATUS_NET_WAIT;
 }
 
 void uGUINewspaper::rankingCallback(u32 ErrorCode) {
@@ -763,8 +874,7 @@ __attribute__((weak)) void uGUINewspaper::initNews() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUINewspaper::initEventPop() {
-    // Approximate from the ELF
+void uGUINewspaper::initEventPop() {
     cGUIInstance* t0 = getInstance(229u, false);
     if ((mpEventPop = static_cast<cGUIInstNull*>(t0)) != nullptr) {
         t0->setVisible(false);
@@ -1102,14 +1212,120 @@ __attribute__((weak)) void uGUINewspaper::initEvent() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUINewspaper::initRanking() {
-    DDON_STUB("uGUINewspaper::initRanking")
-    /* stub */
+void uGUINewspaper::initRanking() {
+    cGUIInstAnimation* pinst;
+    getCastInstance(pinst, 249);
+    getCastObject(mpRankingTitleRank, pinst, 2);
+    getCastObject(mpRankingTitleCharaName, pinst, 13);
+    cGUIInstNull* pnull;
+    cGUIObjMessage* pmsg;
+    getCastObject(pmsg, pinst, 14);
+    if (pmsg != nullptr) {
+        setObjectMessage(pmsg, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 31), 0, false);
+    }
+    getCastObject(pmsg, pinst, 22);
+    if (pmsg != nullptr) {
+        setObjectMessage(pmsg, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 44), 0, false);
+    }
+    getCastInstance(mRankingList[0].mpInst, 550);
+    if (mRankingList[0].mpInst != nullptr) {
+        mRankingList[0].mpInst->setVisible(false);
+        mRankingListBaseY = mRankingList[0].mpInst->getPositionY();
+    } else {
+        mRankingListBaseY = 0.0f;
+    }
+    getCastObject(mRankingList[0].mpRank, mRankingList[0].mpInst, 9);
+    getCastObject(mRankingList[0].mpName, mRankingList[0].mpInst, 18);
+    getCastObject(mRankingList[0].mpClan, mRankingList[0].mpInst, 21);
+    getCastObject(mRankingList[0].mpPoint, mRankingList[0].mpInst, 25);
+    getCastObject(mRankingList[0].mpPlate, mRankingList[0].mpInst, 2);
+    getCastObject(mRankingList[0].mpArrow, mRankingList[0].mpInst, 40);
+    getCastObject(mRankingList[0].mpIcon, mRankingList[0].mpInst, 12);
+    applyCast(mRankingList[0].mpInstPointerTarget, mRankingList[0].mpInst);
+    getCastObject(mRankingList[0].mpObjPointerTarget, mRankingList[0].mpInst, 58);
+    applyCast(mRankingList[0].mpInstMouseCollision, mRankingList[0].mpInst);
+    getCastObject(mRankingList[0].mpObjMouseCollision, mRankingList[0].mpInst, 54);
+    getCastInstance(pnull, 549);
+    for (u32 idx = 1; idx < RANKING_LIST_MAX; idx++) {
+        applyCast(mRankingList[idx].mpInst, ManageDuplicate(mRankingList[0].mpInst, pnull));
+        if (mRankingList[idx].mpInst != nullptr) {
+            mRankingList[idx].mpInst->setExecute(true);
+            getCastObject(mRankingList[idx].mpRank, mRankingList[idx].mpInst, 9);
+            getCastObject(mRankingList[idx].mpName, mRankingList[idx].mpInst, 18);
+            getCastObject(mRankingList[idx].mpClan, mRankingList[idx].mpInst, 21);
+            getCastObject(mRankingList[idx].mpPoint, mRankingList[idx].mpInst, 25);
+            getCastObject(mRankingList[idx].mpPlate, mRankingList[idx].mpInst, 2);
+            getCastObject(mRankingList[idx].mpArrow, mRankingList[idx].mpInst, 40);
+            getCastObject(mRankingList[idx].mpIcon, mRankingList[idx].mpInst, 12);
+            applyCast(mRankingList[idx].mpInstPointerTarget, mRankingList[idx].mpInst);
+            getCastObject(mRankingList[idx].mpObjPointerTarget, mRankingList[idx].mpInst, 58);
+            applyCast(mRankingList[idx].mpInstMouseCollision, mRankingList[idx].mpInst);
+            getCastObject(mRankingList[idx].mpObjMouseCollision, mRankingList[idx].mpInst, 54);
+        } else {
+            mRankingList[idx].mpRank = mRankingList[idx].mpName = mRankingList[idx].mpClan = mRankingList[idx].mpPoint = nullptr;
+            mRankingList[idx].mpPlate = nullptr;
+            mRankingList[idx].mpArrow = nullptr;
+        }
+    }
+    mRankingListOfsY = static_cast<f32>(getVariableInitParamS32FromId(17));
+    MtFloat2 size;
+    size.x = static_cast<f32>(getVariableInitParamS32FromId(5));
+    size.y = static_cast<f32>(getVariableInitParamS32FromId(6));
+    cGUIInstance* pInstScrollBar = getInstance(254, false);
+    cGUIObject* pObjWheelArea = getObjectFromId(252, 3);
+    mRankingScrollbar.mpOwner = this;
+    mRankingScrollbar.mpSetupFunc = static_cast<cScrollList::SetupFunc>(&uGUINewspaper::updateRankingListDisp);
+    mRankingScrollbar.mpHideFunc = static_cast<cScrollList::HideFunc>(&uGUINewspaper::updateRankingListHide);
+    mRankingScrollbar.cScrollCtrl::setup(this, pInstScrollBar, pnull, pObjWheelArea);
+    if (pInstScrollBar != nullptr) {
+        pInstScrollBar->setVisible(false);
+    }
+    mRankingScrollbar.setupCursor(getInstance(182, false), size, size.y);
+    for (s32 idx = 0; idx < RANKING_LIST_MAX; idx++) {
+        mRankingScrollbar.addItem(&mRankingList[idx]);
+    }
+    mControls.addControl(cGUIControlMgr::KIND_VLIST, MGR_ID_RANKING_LIST, CONTROL_CATEGORY_EVENTRANK, 2, 0);
+    mControls.setEvent(MGR_ID_RANKING_LIST, &uGUINewspaper::evCtrlRankingCursorUD, nGUIExt::TRG_UP, nullptr);
+    mControls.setEvent(MGR_ID_RANKING_LIST, &uGUINewspaper::evCtrlRankingCursorUD, nGUIExt::TRG_DOWN, nullptr);
+    mControls.setEvent(MGR_ID_RANKING_LIST, &uGUINewspaper::evCtrlRankingCursorDecide, nGUIExt::TRG_DECIDE, nullptr);
+    mControls.setEvent(MGR_ID_RANKING_LIST, &uGUINewspaper::evCtrlRankingCursorDecide, nGUIExt::MOUSE_DECIDE, nullptr);
+    cControl* pCtrl = mControls.getControl(MGR_ID_RANKING_LIST);
+    if (pCtrl != nullptr) {
+        pCtrl->setUsePresetSE(true);
+    }
 }
 
-__attribute__((weak)) void uGUINewspaper::initReward() {
-    DDON_STUB("uGUINewspaper::initReward")
-    /* stub */
+void uGUINewspaper::initReward() {
+    cControl* pCtrl;
+    mControls.addControl(cGUIControlMgr::KIND_VLIST, 5, 5, 2, 0);
+    mControls.setEvent(5, &uGUINewspaper::evCtrlRewardCursorUD, nGUIExt::TRG_UP, nullptr);
+    mControls.setEvent(5, &uGUINewspaper::evCtrlRewardCursorUD, nGUIExt::TRG_DOWN, nullptr);
+    mControls.setEvent(5, &uGUINewspaper::evCtrlRewardCursorDecide, nGUIExt::TRG_DECIDE, nullptr);
+    mControls.setEvent(5, &uGUINewspaper::evCtrlRewardCursorDecide, nGUIExt::MOUSE_LCLICK, nullptr);
+    pCtrl = mControls.getControl(5);
+    if (pCtrl != nullptr) {
+        pCtrl->setUsePresetSE(true);
+    }
+    cGUIInstance* pInstScrollBarSummary = getInstance(259, false);
+    cGUIInstance* pInstNullScrollSummary = getInstance(332, false);
+    cGUIObject* pObjWheelAreaSummary = getObjectFromId(652, 3);
+    mRewardSummaryScrollbar.mpOwner = this;
+    mRewardSummaryScrollbar.mpSetupFunc = static_cast<cScrollList::SetupFunc>(&uGUINewspaper::updateRewardListSummaryDisp);
+    mRewardSummaryScrollbar.mpHideFunc = static_cast<cScrollList::HideFunc>(&uGUINewspaper::updateRewardListSummaryHide);
+    mRewardSummaryScrollbar.cScrollCtrl::setup(this, pInstScrollBarSummary, pInstNullScrollSummary, pObjWheelAreaSummary);
+    if (pInstScrollBarSummary != nullptr) {
+        pInstScrollBarSummary->setVisible(false);
+    }
+    cGUIInstance* pInstScrollBarDetail = getInstance(254, false);
+    cGUIInstance* pInstNullScrollDetail = getInstance(333, false);
+    cGUIObject* pObjWheelAreaDetail = getObjectFromId(664, 3);
+    mRewardDetailScrollbar.mpOwner = this;
+    mRewardDetailScrollbar.mpSetupFunc = static_cast<cScrollList::SetupFunc>(&uGUINewspaper::updateRewardListDetailDisp);
+    mRewardDetailScrollbar.mpHideFunc = static_cast<cScrollList::HideFunc>(&uGUINewspaper::updateRewardListDetailHide);
+    mRewardDetailScrollbar.cScrollCtrl::setup(this, pInstScrollBarDetail, pInstNullScrollDetail, pObjWheelAreaDetail);
+    if (pInstScrollBarDetail != nullptr) {
+        pInstScrollBarDetail->setVisible(false);
+    }
 }
 
 __attribute__((weak)) void uGUINewspaper::initEventRewardSummary() {
@@ -1123,7 +1339,6 @@ __attribute__((weak)) void uGUINewspaper::initEventRewardDetail() {
 }
 
 void uGUINewspaper::initQuestInfo() {
-    // Approximate from the ELF
     cGUIObject* t0 = getObjectFromId(static_cast<cGUIInstance*>(mQuestList.mpInst), 2u);
     mQuestList.mpQuestImage = static_cast<cGUIObjTexture*>(t0);
     mQuestList.mQuestImage.setup(static_cast<uGUIBase*>(this), t0, 5u);
@@ -1228,7 +1443,6 @@ __attribute__((weak)) void uGUINewspaper::setType(s32 Type) {
 }
 
 void uGUINewspaper::setButtonGuide(s32 guideType) {
-    // Approximate from the ELF
     mGuide.clearGuide();
     if (guideType != 3) {
         if (guideType != 2) {
@@ -1278,9 +1492,47 @@ void uGUINewspaper::updateAreaListHide(uGUIBase::cScrollListItemBase* pDispItem)
     pdisp->mIndex = -1;
 }
 
-__attribute__((weak)) void uGUINewspaper::updateAreaQuestListDisp(uGUIBase::cScrollListItemBase* pDispItem, uGUIBase::cScrollListInfoBase* pListItem, u32 Index) {
-    DDON_STUB("uGUINewspaper::updateAreaQuestListDisp")
-    /* stub */
+void uGUINewspaper::updateAreaQuestListDisp(uGUIBase::cScrollListItemBase* pDispItem, uGUIBase::cScrollListInfoBase* pListItem, u32 Index) {
+    cScrollQuestDispList* pdisp = static_cast<cScrollQuestDispList*>(pDispItem);
+    cScrollQuestItemList* pinfo = static_cast<cScrollQuestItemList*>(pListItem);
+    if (pdisp == nullptr || pinfo == nullptr) {
+        return;
+    }
+    if (pdisp->mpInstBase != nullptr) {
+        pdisp->mpInstBase->setVisible(true);
+        pdisp->mpInstBase->setPositionY(mAreaQuestListBaseY + mAreaQuestListOfsY * Index);
+    }
+    if (pdisp->mpInstAnimName != nullptr && pdisp->mpObjMsgName != nullptr) {
+        setObjectMessage(pdisp->mpObjMsgName, pinfo->mpQuestName, 0, false);
+        pdisp->mpInstAnimName->setVisible(true);
+    }
+    if (pdisp->mpInstAnimLevel != nullptr && pdisp->mpObjMsgLevel != nullptr) {
+        if (pinfo->mIsRecommand) {
+            setSequenceId(pdisp->mpInstAnimLevel, 0xf4281, false);
+        } else {
+            setSequenceId(pdisp->mpInstAnimLevel, 1, false);
+        }
+        MtString tmpStr;
+        tmpStr.format("%d", pinfo->mLevel);
+        setObjectMessage(pdisp->mpObjMsgLevel, tmpStr.ptr(), 0, false);
+        pdisp->mpInstAnimLevel->setVisible(true);
+    }
+    if (pdisp->mpInstAnimLimit != nullptr) {
+        pdisp->mpInstAnimLimit->setCurrentFrame(0.0f, true);
+        pdisp->mpInstAnimLimit->setVisible(pinfo->mIsLimit);
+    }
+    if (pdisp->mpInstAnimParty != nullptr) {
+        pdisp->mpInstAnimParty->setCurrentFrame(1.0f, true);
+        pdisp->mpInstAnimParty->setVisible(pinfo->mIsParty);
+    }
+    if (pdisp->mpInstAnimBonus != nullptr) {
+        pdisp->mpInstAnimBonus->setCurrentFrame(2.0f, true);
+        pdisp->mpInstAnimBonus->setVisible(pinfo->mIsBonus);
+    }
+    if (pdisp->mpInstAnimClear != nullptr) {
+        pdisp->mpInstAnimClear->setCurrentFrame(3.0f, true);
+        pdisp->mpInstAnimClear->setVisible(pinfo->mIsClear);
+    }
 }
 
 void uGUINewspaper::updateAreaQuestListHide(uGUIBase::cScrollListItemBase* pDispItem) {
@@ -1365,18 +1617,47 @@ __attribute__((weak)) void uGUINewspaper::updateMapCursor() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUINewspaper::updateRewardRankingCommandButton() {
-    DDON_STUB("uGUINewspaper::updateRewardRankingCommandButton")
-    /* stub */
+void uGUINewspaper::updateRewardRankingCommandButton() {
+    if (mpCommandButton == nullptr) {
+        return;
+    }
+    bool isFocus = false;
+    bool isEnable = false;
+    if (mType == 2) {
+        isFocus = mControls.getCurrentPos(5u) == 0;
+        isEnable = isEnableRewardCmdButton();
+    } else if (mType == 3) {
+        isFocus = mControls.getCurrentPos(6u) == 0;
+    } else {
+        return;
+    }
+    bool isCheckFocus = isFocus && mMode == 4;
+    if (isEnable) {
+        mpCommandButton->setSequenceId(isCheckFocus ? 4u : 1u);
+    } else {
+        mpCommandButton->setSequenceId(isCheckFocus ? 1000061u : 7u);
+    }
 }
 
-__attribute__((weak)) void uGUINewspaper::updateRewardRankingCommandButtonCursor() {
-    DDON_STUB("uGUINewspaper::updateRewardRankingCommandButtonCursor")
-    /* stub */
+void uGUINewspaper::updateRewardRankingCommandButtonCursor() {
+    if (mpCommandButton == nullptr) {
+        return;
+    }
+    if (mType == 2) {
+        bool isFocus = mControls.getCurrentPos(5u) == 0;
+        if (isEnableRewardCmdButton() && isFocus) {
+            MtVector2 pos = cGUIUtility::getScreenPos(mpCommandButton);
+            u32 t1 = getBasePointerPriority();
+            sGUIExt* t2 = static_cast<sGUIExt*>(sGUI::getInstance());
+            t2->setPointerPosReq(this, pos, t1, t2->getPrioGrpFromIssueIdx(mPrioIssueIdx), nullptr);
+        }
+    } else if (mType == 3) {
+        bool isFocus = mControls.getCurrentPos(6u) == 0;
+        static_cast<void>(isFocus);
+    }
 }
 
 void uGUINewspaper::checkStrToEnd3Dots(MtString& rStr, MT_CTSTR pStr, u32 num) {
-    // Approximate from the ELF
     if (pStr != rStr.ptr()) {
         if (rStr.value != nullptr) {
             if (sceAtomicAdd32Relaxed(&rStr.value->ref, -1) == 1) {
@@ -1430,7 +1711,7 @@ void uGUINewspaper::checkStrToEnd3Dots(MtString& rStr, MT_CTSTR pStr, u32 num) {
     }
 }
 
-__attribute__((weak)) void uGUINewspaper::setupDialog() {
+void uGUINewspaper::setupDialog() {
     if (mpGUIDialog != nullptr) {
         mpGUIDialog->kill();
         mpGUIDialog = nullptr;
@@ -1489,7 +1770,6 @@ __attribute__((weak)) void uGUINewspaper::setQuestRewardIcons(const nQuest::cGUI
 }
 
 void uGUINewspaper::setRewardIconControl(bool isRewardIconControl, s32 buttonPos) {
-    // Approximate from the ELF
     mControls.disablePadControl(1u);
     mControls.disablePadControl(2u);
     if (isRewardIconControl) {
@@ -1525,9 +1805,27 @@ __attribute__((weak)) void uGUINewspaper::updateRewardIconCursor() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUINewspaper::updateDetail() {
-    DDON_STUB("uGUINewspaper::updateDetail")
-    /* stub */
+void uGUINewspaper::updateDetail() {
+    cControl* pCtrl = mControls.getControl(MGR_ID_NEWSICONS);
+    _QuestInfo& QuestInfo = mQuestList;
+    if (pCtrl != nullptr && pCtrl->isMouseOver()) {
+        const s32 checkIndex = pCtrl->getMouseOverPos();
+        if (checkIndex >= 0 && checkIndex < static_cast<s32>(QuestInfo.mRewardIconNumNorm + QuestInfo.mRewardIconNumRand)) {
+            const u32 mouseOverItemIdx = checkIndex;
+            if (mouseOverItemIdx < QuestInfo.mRewardIconNumNorm) {
+                const u32 itemID = QuestInfo.mRewardIcon[mouseOverItemIdx].getItemId();
+                showDetail(itemID);
+            } else {
+                hideDetail();
+            }
+            return;
+        }
+    }
+    if (mControls.isEnablePadControl(MGR_ID_NEWSICONS)) {
+        updateRewardIconCursor();
+    } else {
+        hideDetail();
+    }
 }
 
 __attribute__((weak)) void uGUINewspaper::showDetail(u32 itemID) {
@@ -1535,9 +1833,72 @@ __attribute__((weak)) void uGUINewspaper::showDetail(u32 itemID) {
     /* stub */
 }
 
-__attribute__((weak)) nQuest::cCycleContentsResultRewardInfo* uGUINewspaper::getRewardTypedInfo(s32 summaryIdx, s32 detailIdx, u32 localRewardType) {
-    DDON_STUB("uGUINewspaper::getRewardTypedInfo")
-    return nullptr;
+nQuest::cCycleContentsResultRewardInfo* uGUINewspaper::getRewardTypedInfo(s32 summaryIdx, s32 detailIdx, u32 localRewardType) {
+    const MtTypedArray<nQuest::cCycleContentsResultRewardInfo>* v3_0;
+    MtObject* v9_0;
+    if (mRewardType == 1) {
+        const MtTypedArray<nQuest::cCycleContentsRankingRewardInfo>& pList = sQuestManagerExt::getInstance()->getCycleContentsRankingRewardList();
+        if (summaryIdx >= static_cast<int>(pList.::MtArray::mLength)) {
+            v9_0 = nullptr;
+            return static_cast<nQuest::cCycleContentsResultRewardInfo*>(v9_0);
+        } else {
+            v3_0 = &static_cast<nQuest::cCycleContentsRankingRewardInfo*>(pList.::MtArray::mpArray[static_cast<unsigned int>(summaryIdx)])->getRewardList();
+        }
+    } else {
+        if (mRewardType != 0) {
+            v9_0 = nullptr;
+            return static_cast<nQuest::cCycleContentsResultRewardInfo*>(v9_0);
+        } else {
+            const MtTypedArray<nQuest::cCycleContentsBorderRewardInfo>& pList = sQuestManagerExt::getInstance()->getCycleContentsBorderRewardList();
+            if (summaryIdx >= static_cast<int>(pList.::MtArray::mLength)) {
+                v9_0 = nullptr;
+                return static_cast<nQuest::cCycleContentsResultRewardInfo*>(v9_0);
+            }
+            v3_0 = &static_cast<nQuest::cCycleContentsBorderRewardInfo*>(pList.::MtArray::mpArray[static_cast<unsigned int>(summaryIdx)])->getRewardList();
+        }
+    }
+    MtObject* v4_8 = v3_0->mpArray[static_cast<unsigned int>(detailIdx)];
+    if (v4_8 == nullptr) {
+        v9_0 = nullptr;
+        return static_cast<nQuest::cCycleContentsResultRewardInfo*>(v9_0);
+    } else {
+        if (localRewardType == 1) {
+            nQuest::cCycleContentsResultRewardInfo::RESULT_REWARD_TYPE t0 = static_cast<nQuest::cCycleContentsResultRewardInfo*>(v4_8)->getType();
+            if (static_cast<unsigned int>(t0 - 3) > 4) {
+                if (t0 != nQuest::cCycleContentsResultRewardInfo::RESULT_REWARD_TYPE_ITEM) {
+                    v9_0 = nullptr;
+                    return static_cast<nQuest::cCycleContentsResultRewardInfo*>(v9_0);
+                } else {
+                    u32 t1 = static_cast<nQuest::cCycleContentsResultRewardInfo*>(v4_8)->getItemId();
+                    if (static_cast<unsigned int>(sItemManager::getInstance()->isCurrency(t1) - 1) > 2) {
+                        v9_0 = nullptr;
+                        return static_cast<nQuest::cCycleContentsResultRewardInfo*>(v9_0);
+                    }
+                }
+            }
+        } else {
+            if (localRewardType != 0) {
+                v9_0 = nullptr;
+                return static_cast<nQuest::cCycleContentsResultRewardInfo*>(v9_0);
+            } else {
+                nQuest::cCycleContentsResultRewardInfo::RESULT_REWARD_TYPE t2 = static_cast<nQuest::cCycleContentsResultRewardInfo*>(v4_8)->getType();
+                if (t2 != nQuest::cCycleContentsResultRewardInfo::RESULT_REWARD_TYPE_ABILITY) {
+                    if (t2 != nQuest::cCycleContentsResultRewardInfo::RESULT_REWARD_TYPE_ITEM) {
+                        v9_0 = nullptr;
+                        return static_cast<nQuest::cCycleContentsResultRewardInfo*>(v9_0);
+                    } else {
+                        u32 t3 = static_cast<nQuest::cCycleContentsResultRewardInfo*>(v4_8)->getItemId();
+                        if (static_cast<unsigned int>(sItemManager::getInstance()->isCurrency(t3) - 1) <= 2) {
+                            v9_0 = nullptr;
+                            return static_cast<nQuest::cCycleContentsResultRewardInfo*>(v9_0);
+                        }
+                    }
+                }
+            }
+        }
+    }
+    v9_0 = v4_8;
+    return static_cast<nQuest::cCycleContentsResultRewardInfo*>(v9_0);
 }
 
 __attribute__((weak)) void uGUINewspaper::setupCycleContentsInfo() {
@@ -1560,9 +1921,36 @@ __attribute__((weak)) void uGUINewspaper::updateEventMyInfo() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUINewspaper::showSubMenu() {
-    DDON_STUB("uGUINewspaper::showSubMenu")
-    /* stub */
+void uGUINewspaper::showSubMenu() {
+    if (mpCommandButton == nullptr) {
+        return;
+    }
+    if (mpSubMenu != nullptr) {
+        mpSubMenu->exitGUI();
+    }
+    mpSubMenu = nullptr;
+    if (mType == TYPE_REWARD) {
+        mpSubMenu = createPopCmd01(false);
+        if (mpSubMenu != nullptr) {
+            MtVector2 pos = cGUIUtility::getScreenPos(mpCommandButton);
+            MtVector3 menuPos(pos.x, pos.y, 0.0f);
+            mpSubMenu->setPos(menuPos);
+            if (mHasBorderReward) {
+                if (mRewardType == EVENTRWD_CATE_BORDER) {
+                    mpSubMenu->addItem(this, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 32u), &uGUINewspaper::submenuReqBorderReward, this, uGUIPopBase::MODE_DISABLE, -1);
+                } else {
+                    mpSubMenu->addItem(this, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 32u), &uGUINewspaper::submenuReqBorderReward, this, uGUIPopBase::MODE_DEFAULT, -1);
+                }
+            }
+            if (mHasRankingReward && mIsCreateRanking) {
+                if (mRewardType == EVENTRWD_CATE_RANKING) {
+                    mpSubMenu->addItem(this, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 33u), &uGUINewspaper::submenuReqRankingReward, this, uGUIPopBase::MODE_DISABLE, -1);
+                } else {
+                    mpSubMenu->addItem(this, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 33u), &uGUINewspaper::submenuReqRankingReward, this, uGUIPopBase::MODE_DEFAULT, -1);
+                }
+            }
+        }
+    }
 }
 
 void uGUINewspaper::updateEventJoinButton() {
@@ -1637,8 +2025,7 @@ void uGUINewspaper::updateEventJoinButton() {
     }
 }
 
-__attribute__((weak)) bool uGUINewspaper::isEnableJoinContents() {
-    // Approximate from the ELF
+bool uGUINewspaper::isEnableJoinContents() {
     if (sQuestManagerExt::getInstance()->isEnableCycleQuest()) {
         if (mIsEnableJoinContentsButton) {
             if (sQuestManagerExt::getInstance()->isCycleContentsPlayNow()) {
@@ -1680,7 +2067,6 @@ __attribute__((weak)) bool uGUINewspaper::isEnableJoinContents() {
 }
 
 void uGUINewspaper::updateEntryBoard() {
-    // Approximate from the ELF
     unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
     *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFBFFFu;
     if ((t0 & 18439u) == 18434) {
@@ -1716,13 +2102,46 @@ void uGUINewspaper::setNoEntryAnnounce() {
     }
 }
 
-__attribute__((weak)) void uGUINewspaper::updateEventInfoPopup() {
-    DDON_STUB("uGUINewspaper::updateEventInfoPopup")
-    /* stub */
+void uGUINewspaper::updateEventInfoPopup() {
+    if (mpGUIPopDetail != nullptr) {
+        if ((mpGUIPopDetail->mUnitAttr & 16u) != 0) {
+            goto region_b872fd;
+        }
+    }
+    if (mQuestInfoList.mpListNull != nullptr) {
+        if ((mQuestInfoList.mpListNull->mAttr & 1u) != 0) {
+            goto region_b872fd;
+        }
+    }
+    const nQuest::cCycleContentsInfo* t0;
+    t0 = sQuestManagerExt::getInstance()->getHoldingCycleContentsInfo(static_cast<u32>(mNowEventNo));
+    if (t0 != nullptr) {
+        if (t0->getCycleContentsPeriodRealTime() != nQuest::CYCLE_CONTENTS_PERIOD_NONE) {
+            if (mEventNum > 0) {
+                if (mpEventPop != nullptr) {
+                    if ((mpEventPop->mAttr & 1u) != 0) {
+                        return;
+                    }
+                }
+                goto region_b87387;
+            }
+        }
+    }
+    updateEventPop();
+    region_b87387:;
+    updateEventPop();
+    return;
+    region_b872fd:;
+    if (mpEventPop != nullptr) {
+        mpEventPop->setVisible(false);
+        mpEventPop->setExecute(false);
+    }
+    if (mpEventPopBase != nullptr) {
+        mpEventPopBase->setVisible(false);
+    }
 }
 
 void uGUINewspaper::clearRankingDisp() {
-    // Approximate from the ELF
     mRankingScrollbar.clearInfo();
     mRankingListNum = 0;
     if (mRankingList[0].mpInst != nullptr) {
@@ -1796,9 +2215,54 @@ void uGUINewspaper::initRankingActiveControl() {
     updateRankingCursor();
 }
 
-__attribute__((weak)) void uGUINewspaper::updateRankingListDisp(uGUIBase::cScrollListItemBase* pDispItem, uGUIBase::cScrollListInfoBase* pListItem, u32 Index) {
-    DDON_STUB("uGUINewspaper::updateRankingListDisp")
-    /* stub */
+void uGUINewspaper::updateRankingListDisp(uGUIBase::cScrollListItemBase* pDispItem, uGUIBase::cScrollListInfoBase* pListItem, u32 Index) {
+    cScrollRankingDispList* pdisp = static_cast<cScrollRankingDispList*>(pDispItem);
+    cScrollRankingItemList* pinfo = static_cast<cScrollRankingItemList*>(pListItem);
+    if (pdisp == nullptr || pinfo == nullptr) {
+        return;
+    }
+    pdisp->mIndex = Index;
+    if (pdisp->mpInst != nullptr) {
+        pdisp->mpInst->setVisible(true);
+        pdisp->mpInst->setPositionY(mRankingListBaseY + mRankingListOfsY * Index);
+    }
+    const nQuest::CycleContentsRankingList& list = sQuestManagerExt::getInstance()->getCycleContentsRankingList();
+    MtString str;
+    u32 rank = list[Index]->getRank();
+    u32 point = list[Index]->getPoint();
+    MT_CTSTR firstName = list[Index]->getFirstName();
+    MT_CTSTR lastName = list[Index]->getLastName();
+    MT_CTSTR clanName = list[Index]->getClanName();
+    if (pdisp->mpRank != nullptr) {
+        setMsgAnalyzerWork(0, rank);
+        setObjectMessage(pdisp->mpRank, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 0x22), 0, false);
+    }
+    if (pdisp->mpName != nullptr) {
+        cGUIUtility::makeCharName(str, nGUIExt::NAME_TYPE_FULL_FULL, firstName, lastName, nullptr);
+        setObjectMessage(pdisp->mpName, str, 0, false);
+    }
+    if (pdisp->mpClan != nullptr) {
+        setObjectMessage(pdisp->mpClan, clanName, 0, false);
+    }
+    if (pdisp->mpPoint != nullptr) {
+        str.format("%d%s", point, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 0x1c));
+        setObjectMessage(pdisp->mpPoint, str, 0, false);
+    }
+    if (pdisp->mpPlate != nullptr) {
+        pdisp->mpPlate->setVisible((Index & 1) != 0);
+    }
+    if (pdisp->mpIcon != nullptr) {
+        s32 seq = 3 - rank;
+        if (seq >= 0) {
+            pdisp->mpIcon->setCurrentFrame((f32)seq, true);
+            pdisp->mpIcon->setVisible(true);
+        } else {
+            pdisp->mpIcon->setVisible(false);
+        }
+    }
+    if (pdisp->mpArrow != nullptr) {
+        pdisp->mpArrow->setVisible(false);
+    }
 }
 
 void uGUINewspaper::updateRankingListHide(uGUIBase::cScrollListItemBase* pDispItem) {
@@ -1813,7 +2277,7 @@ void uGUINewspaper::updateRankingListHide(uGUIBase::cScrollListItemBase* pDispIt
     pdisp->mIndex = -1;
 }
 
-__attribute__((weak)) void uGUINewspaper::clearRewardFocus() {
+void uGUINewspaper::clearRewardFocus() {
     mRewardSummaryScrollbar.setEnableKey(false);
     mRewardDetailScrollbar.setEnableKey(false);
     (&mRewardSummaryScrollbar.mCursor)->setPosPointerReqAuto(false, mRewardSummaryScrollbar.mpOwner->getBasePointerPriority());
@@ -1832,9 +2296,29 @@ __attribute__((weak)) void uGUINewspaper::clearRewardFocus() {
     mRewardDetailScrollbar.clearCursorFocus();
 }
 
-__attribute__((weak)) void uGUINewspaper::showRewardTab() {
-    DDON_STUB("uGUINewspaper::showRewardTab")
-    /* stub */
+void uGUINewspaper::showRewardTab() {
+    if (mpEventTotalPoint != nullptr) {
+        const nQuest::cCycleContentsInfo* pinfo = sQuestManagerExt::getInstance()->getHoldingCycleContentsInfo(mNowEventNo);
+        if (pinfo != nullptr) {
+            MtString str;
+            if (pinfo->isPlayContents()) {
+                str.format("%d%s", pinfo->getPoint(), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 28));
+            } else {
+                str.format("- %s", static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 28));
+            }
+            setObjectMessage(mpEventTotalPoint, str, 0, false);
+        }
+    }
+    mHasBorderReward = sQuestManagerExt::getInstance()->getCycleContentsBorderRewardList().length() != 0;
+    mHasRankingReward = sQuestManagerExt::getInstance()->getCycleContentsRankingRewardList().length() != 0;
+    if (mHasBorderReward) {
+        mRewardType = 0;
+    } else if (mHasRankingReward && mIsCreateRanking) {
+        mRewardType = 1;
+    } else {
+        mRewardType = 3;
+    }
+    setRewardList();
 }
 
 __attribute__((weak)) void uGUINewspaper::setRewardList() {
@@ -1847,13 +2331,23 @@ __attribute__((weak)) void uGUINewspaper::setRewardDetailList() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUINewspaper::initRewardActiveControl() {
-    DDON_STUB("uGUINewspaper::initRewardActiveControl")
-    /* stub */
+void uGUINewspaper::initRewardActiveControl() {
+    mControls.setCategoryFocus(2u, true);
+    mControls.setCategoryFocus(5u, true);
+    mControls.enablePadControl(5u);
+    if (isEnableRewardCmdButton()) {
+        mControls.setCurrentPos(5u, 0);
+        mRewardMode = 5;
+        mControls.enablePadControl(5u);
+        clearRewardFocus();
+    } else {
+        mControls.setCurrentPos(5u, 1);
+        setRewardTabMode(6);
+    }
+    updateRewardTabCursor();
 }
 
 void uGUINewspaper::setRewardTabMode(s32 mode) {
-    // Approximate from the ELF
     mRewardMode = mode;
     if (mode != 7) {
         if (mode == 6) {
@@ -1887,9 +2381,19 @@ void uGUINewspaper::setRewardTabMode(s32 mode) {
     }
 }
 
-__attribute__((weak)) void uGUINewspaper::updateRewardTabCursor() {
-    DDON_STUB("uGUINewspaper::updateRewardTabCursor")
-    /* stub */
+void uGUINewspaper::updateRewardTabCursor() {
+    u32 currentPos = mControls.getCurrentPos(MGR_ID_REWARD_LIST);
+    if (currentPos == 0) {
+        if (mRewardSummaryScrollbar.getInfoNum() != 0) {
+            mRewardSummaryScrollbar.setListPos(0, false);
+            mRewardSummaryScrollbar.clearCursorFocus();
+        }
+        clearRewardDetailDisp();
+    } else if (mRewardSummaryScrollbar.getInfoNum() != 0) {
+        mRewardSummaryScrollbar.setListPos(false);
+        setRewardDetailList();
+    }
+    updateRewardTabList();
 }
 
 __attribute__((weak)) void uGUINewspaper::updateRewardTabDetailCursor() {
@@ -1914,7 +2418,7 @@ void uGUINewspaper::updateRewardListSummaryHide(uGUIBase::cScrollListItemBase* p
     pdisp->mIndex = -1;
 }
 
-__attribute__((weak)) void uGUINewspaper::updateRewardListDetailDisp(uGUIBase::cScrollListItemBase* pDispItem, uGUIBase::cScrollListInfoBase* pListItem, u32 Index) {
+void uGUINewspaper::updateRewardListDetailDisp(uGUIBase::cScrollListItemBase* pDispItem, uGUIBase::cScrollListInfoBase* pListItem, u32 Index) {
     cScrollRewardDetailItemList* pItem = static_cast<cScrollRewardDetailItemList*>(pDispItem);
     cScrollRewardDetailInfoList* pInfo = static_cast<cScrollRewardDetailInfoList*>(pListItem);
     if (pItem == nullptr || pInfo == nullptr) {
@@ -1965,15 +2469,15 @@ u32 uGUINewspaper::submenuReqRankingReward(MtObject* pDummy, MtObject* pUnit) {
 }
 
 void uGUINewspaper::requestAreaChange() {
-    // Approximate from the ELF
     if (mAreaScrollbar.getCtrl() == nullptr) {
         return;
     }
     if (mAreaScrollbar.getCtrl()->mCurrentPos > -1) {
         if (mNowAreaID > -1) {
             if (static_cast<unsigned int>(mAreaScrollbar.getCtrl()->mCurrentPos) < mAreaScrollbar.mInfoArray.mLength) {
-                if (mAreaScrollbar.mInfoArray.mpArray[mAreaScrollbar.getCtrl()->mCurrentPos] != nullptr) {
-                    if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mAreaScrollbar.mInfoArray.mpArray[mAreaScrollbar.getCtrl()->mCurrentPos]) + 48)) != 2) {
+                cScrollAreaItemList* pInfo = static_cast<cScrollAreaItemList*>(mAreaScrollbar.mInfoArray.getBuffer()[mAreaScrollbar.getCtrl()->mCurrentPos]);
+                if (pInfo != nullptr) {
+                    if (pInfo->mListType != 2) {
                         mSelectAreaQuestNo = -1;
                         resetQuestInfoPopup();
                         s32 t0 = mNowAreaID;
@@ -1984,8 +2488,9 @@ void uGUINewspaper::requestAreaChange() {
                         if (t0 > 0) {
                             cQuestSvRequest* t1 = cQuestSvRequestManager::pushRequest(cQuestSvReqGetSetQuestInfoList::DTI);
                             if (t1 != nullptr) {
+                                cQuestSvReqGetSetQuestInfoList* pGetSetQuestInfoList = static_cast<cQuestSvReqGetSetQuestInfoList*>(t1);
                                 t1->setFromClass(static_cast<MtObject*>(this)).setCallbackFunc(static_cast<cQuestSvRequest::PCallbackFunc>(&::uGUINewspaper::areaChangeCallBack));
-                                *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t1) + 40) = static_cast<unsigned int>(mNowAreaID);
+                                pGetSetQuestInfoList->mAreaNo = static_cast<u32>(mNowAreaID);
                                 mStatus = mStatus | 1u;
                                 updateMapCursor();
                             } else {
@@ -2026,9 +2531,25 @@ __attribute__((weak)) void uGUINewspaper::setAreaQuestList() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUINewspaper::updateQuestPage() {
-    DDON_STUB("uGUINewspaper::updateQuestPage")
-    /* stub */
+void uGUINewspaper::updateQuestPage() {
+    if (mNowAreaID <= 0) {
+        mSelectAreaQuestNum = sQuestManagerExt::getInstance()->getRecommededQuestInfoListRef().length();
+    } else {
+        mSelectAreaQuestNum = sQuestManagerExt::getInstance()->getSetQuestInfoListRef().length();
+    }
+    mSelectAreaQuestNo = 0;
+    if (mSelectAreaQuestNum == 0) {
+        setVisibleNoQuestMessage(true);
+        if (mpAreaQuestListNull != nullptr) {
+            mpAreaQuestListNull->setVisible(false);
+        }
+    } else {
+        setVisibleNoQuestMessage(false);
+        if (mpAreaQuestListNull != nullptr) {
+            mpAreaQuestListNull->setVisible(true);
+        }
+    }
+    setAreaQuestList();
 }
 
 __attribute__((weak)) void uGUINewspaper::setQuestInfo(s32 ArrayIndex, s32 AreaNo, uGUINewspaper::_QuestInfo& QuestInfo, bool isLoadImage) {
@@ -2051,17 +2572,54 @@ __attribute__((weak)) void uGUINewspaper::updateDiscoverInfo() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUINewspaper::updateQuestInfo(u32 EndNum, u32 BonusNum, u32 PartyNum) {
-    DDON_STUB("uGUINewspaper::updateQuestInfo")
-    /* stub */
+void uGUINewspaper::updateQuestInfo(u32 EndNum, u32 BonusNum, u32 PartyNum) {
+    MtString str;
+    if (mAreaInfo[0].mpNum != nullptr) {
+        str.format("%d", EndNum);
+        setObjectMessage(mAreaInfo[0].mpNum, str, 0, false);
+    }
+    if (cGUIObjMessage* t0 = mAreaInfo[0].mpText) {
+        setObjectMessage(t0, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 42), 0, false);
+    }
+    if (mAreaInfo[1].mpNum != nullptr) {
+        str.format("%d", PartyNum);
+        setObjectMessage(mAreaInfo[1].mpNum, str, 0, false);
+    }
+    if (cGUIObjMessage* t0 = mAreaInfo[1].mpText) {
+        setObjectMessage(t0, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 2), 0, false);
+    }
+    if (mAreaInfo[2].mpNum != nullptr) {
+        str.format("%d", BonusNum);
+        setObjectMessage(mAreaInfo[2].mpNum, str, 0, false);
+    }
+    if (cGUIObjMessage* t0 = mAreaInfo[2].mpText) {
+        setObjectMessage(t0, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 1), 0, false);
+    }
 }
 
-__attribute__((weak)) const CDataAreaWarpPoint* uGUINewspaper::getWarpInfo() {
-    DDON_STUB("uGUINewspaper::getWarpInfo")
+const CDataAreaWarpPoint* uGUINewspaper::getWarpInfo() {
+    nUserSession::CPacket_S2C_GET_AREA_WARP_POINT_LIST_RES* plist = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGetAreaWarpPointListPacket();
+    if (plist == nullptr) {
+        return nullptr;
+    }
+    u32 areano = mNowAreaID;
+    if (areano == 0) {
+        u32 num = sQuestManagerExt::getInstance()->getRecommededQuestInfoListRef().length();
+        if (num <= static_cast<u32>(mSelectAreaQuestNo)) {
+            return nullptr;
+        }
+        areano = sQuestManagerExt::getInstance()->getRecommededQuestInfoListRef()[mSelectAreaQuestNo]->getAreaId();
+    }
+    MtTypedArray<CDataAreaWarpPoint>& list = plist->m_AreaWarpPointList;
+    for (u32 idx = 0; idx < list.length(); idx++) {
+        if (list[idx]->m_unAreaID == areano) {
+            return list[idx];
+        }
+    }
     return nullptr;
 }
 
-__attribute__((weak)) void uGUINewspaper::updateQuestPageNo() {
+void uGUINewspaper::updateQuestPageNo() {
     if (mpQuestNum == nullptr) {
         return;
     }
@@ -2085,27 +2643,136 @@ __attribute__((weak)) void uGUINewspaper::setQuestInfoPopup() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUINewspaper::resetQuestInfoPopup() {
-    DDON_STUB("uGUINewspaper::resetQuestInfoPopup")
-    /* stub */
+void uGUINewspaper::resetQuestInfoPopup() {
+    mQuestInfoList.mIsShow = false;
+    for (u32 idx = 0; idx < INFO_LIST_MAX; idx++) {
+        setObjectMessage(mQuestInfoList.mMonsterList[idx].mpObjLv, "", 0u, false);
+        setObjectMessage(mQuestInfoList.mMonsterList[idx].mpObjLvVal, "", 0u, false);
+        setObjectMessage(mQuestInfoList.mMonsterList[idx].mpObjName, "", 0u, false);
+        setObjectMessage(mQuestInfoList.mItemList[idx].mpObjName, "", 0u, false);
+    }
 }
 
-__attribute__((weak)) bool uGUINewspaper::isExistQuestInfoPopup() {
-    DDON_STUB("uGUINewspaper::isExistQuestInfoPopup")
-    return {};
+bool uGUINewspaper::isExistQuestInfoPopup() {
+    bool isExist = true;
+    const nQuest::cGUINewspaperSetQuestInfo* pInfo = nullptr;
+    if (mNowAreaID == 0) {
+        if (sQuestManagerExt::getInstance()->getRecommededQuestInfoListRef().length() <= mSelectAreaQuestNo) {
+            return false;
+        }
+        pInfo = sQuestManagerExt::getInstance()->getRecommededQuestInfoListRef()[mSelectAreaQuestNo];
+    } else {
+        if (sQuestManagerExt::getInstance()->getSetQuestInfoListRef().length() <= mSelectAreaQuestNo) {
+            return false;
+        }
+        pInfo = sQuestManagerExt::getInstance()->getSetQuestInfoListRef()[mSelectAreaQuestNo];
+    }
+    if (pInfo == nullptr) {
+        return false;
+    }
+    if (!pInfo->isDiscover()) {
+        return false;
+    }
+    const u32 enemyLength = pInfo->getTargetEnemyListNum();
+    const u32 itemLength = pInfo->getDeliveryItemListNum();
+    if (enemyLength == 0 && itemLength == 0) {
+        isExist = false;
+    }
+    return isExist;
 }
 
-__attribute__((weak)) void uGUINewspaper::updateQuestInfoPopup() {
-    DDON_STUB("uGUINewspaper::updateQuestInfoPopup")
-    /* stub */
+void uGUINewspaper::updateQuestInfoPopup() {
+    if (isVisibleDetail()) {
+        hideQuestInfoPopup();
+    } else if (!isVisibleQuestInfoPopup()) {
+        showQuestInfoPopup();
+    } else if (!isExistQuestInfoPopup()) {
+        hideQuestInfoPopup();
+    }
 }
 
-__attribute__((weak)) void uGUINewspaper::unFocusButton() {
-    DDON_STUB("uGUINewspaper::unFocusButton")
-    /* stub */
+void uGUINewspaper::unFocusButton() {
+    cGUIObjTexture* v6_4;
+    float v6_8;
+    if (mIsEnableQuestWarp) {
+        if (sQuestManagerExt::getInstance()->isEnableMenu_RimWarp()) {
+            if (static_cast<sGUIExt*>(sGUI::getInstance())->isEnableRimWarp(false)) {
+                if (static_cast<sGUIExt*>(sGUI::getInstance())->isEnableRimWarpDecide(false)) {
+                    if (getWarpInfo() != nullptr) {
+                        if (mQuestList.mButtonJump.pBase0 != nullptr) {
+                            mQuestList.mButtonJump.pBase0->setCurrentFrame(0.0f, true);
+                        }
+                        if (mQuestList.mButtonJump.pBase1 != nullptr) {
+                            mQuestList.mButtonJump.pBase1->setCurrentFrame(0.0f, true);
+                        }
+                        if (mQuestList.mButtonJump.pLocal == nullptr) {
+                            goto region_b8a888;
+                        } else {
+                            v6_4 = mQuestList.mButtonJump.pLocal;
+                            v6_8 = 0.0f;
+                            goto region_b8a87e;
+                        }
+                    } else {
+                        mNoWarpType = 2;
+                        goto region_b8a82e;
+                    }
+                }
+            } else {
+                mNoWarpType = static_cast<sGUIExt*>(sGUI::getInstance())->isBattle();
+                goto region_b8a82e;
+            }
+        }
+    }
+    mNoWarpType = 0;
+    region_b8a82e:;
+    if (mQuestList.mButtonJump.pBase0 != nullptr) {
+        mQuestList.mButtonJump.pBase0->setCurrentFrame(2.0f, true);
+    }
+    if (mQuestList.mButtonJump.pBase1 != nullptr) {
+        mQuestList.mButtonJump.pBase1->setCurrentFrame(2.0f, true);
+    }
+    if (mQuestList.mButtonJump.pLocal == nullptr) {
+        goto region_b8a888;
+    } else {
+        v6_4 = mQuestList.mButtonJump.pLocal;
+        v6_8 = 2.0f;
+    }
+    region_b8a87e:;
+    v6_4->setCurrentFrame(v6_8, true);
+    region_b8a888:;
+    cGUIObjTexture* v12_4;
+    float v12_10;
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->isEnableQuickParty()) {
+        if (mQuestList.mButtonQuickMatch.pBase0 != nullptr) {
+            mQuestList.mButtonQuickMatch.pBase0->setCurrentFrame(0.0f, true);
+        }
+        if (mQuestList.mButtonQuickMatch.pBase1 != nullptr) {
+            mQuestList.mButtonQuickMatch.pBase1->setCurrentFrame(0.0f, true);
+        }
+        if (mQuestList.mButtonQuickMatch.pLocal == nullptr) {
+            return;
+        } else {
+            v12_4 = mQuestList.mButtonQuickMatch.pLocal;
+            v12_10 = 0.0f;
+        }
+    } else {
+        if (mQuestList.mButtonQuickMatch.pBase0 != nullptr) {
+            mQuestList.mButtonQuickMatch.pBase0->setCurrentFrame(3.0f, true);
+        }
+        if (mQuestList.mButtonQuickMatch.pBase1 != nullptr) {
+            mQuestList.mButtonQuickMatch.pBase1->setCurrentFrame(3.0f, true);
+        }
+        if (mQuestList.mButtonQuickMatch.pLocal == nullptr) {
+            return;
+        } else {
+            v12_4 = mQuestList.mButtonQuickMatch.pLocal;
+            v12_10 = 3.0f;
+        }
+    }
+    v12_4->setCurrentFrame(v12_10, true);
 }
 
-__attribute__((weak)) void uGUINewspaper::updateJumpButton() {
+void uGUINewspaper::updateJumpButton() {
     if (mQuestSelectButton == 0) {
         if (mMode == 2) {
             if (mIsEnableQuestWarp) {
@@ -2336,7 +3003,7 @@ __attribute__((weak)) void uGUINewspaper::updateJumpButton() {
     }
 }
 
-__attribute__((weak)) void uGUINewspaper::updateQuickMatchButton() {
+void uGUINewspaper::updateQuickMatchButton() {
     if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->isEnableQuickParty()) {
         if (mQuestSelectButton == 1) {
             if (mMode == 2) {
@@ -2385,7 +3052,6 @@ __attribute__((weak)) void uGUINewspaper::updateQuickMatchButton() {
 }
 
 void uGUINewspaper::setWarpDialog() {
-    // Approximate from the ELF
     if (mpDialog != nullptr) {
         mpDialog->mEndType = 0;
         mpDialog->end();
@@ -2473,8 +3139,7 @@ void uGUINewspaper::setWarpDialog() {
     }
 }
 
-__attribute__((weak)) bool uGUINewspaper::moveWarpDialog() {
-    // Approximate from the ELF
+bool uGUINewspaper::moveWarpDialog() {
     uGUISystemMsg* t0 = mpDialog;
     if (t0 != nullptr) {
         if (t0->mResult == RESULT_EXIT) {
@@ -2546,7 +3211,6 @@ bool uGUINewspaper::questwarpRequestServer() {
 }
 
 void uGUINewspaper::questwarpCallBack() {
-    // Approximate from the ELF
     const CDataAreaWarpPoint* pwarp = getWarpInfo();
     if (pwarp != nullptr) {
         u32 num = static_cast<sGUIExt*>(sGUI::getInstance())->getWarpInfoNum();
@@ -2592,14 +3256,403 @@ void uGUINewspaper::setNoWarpAnnounce() {
     }
 }
 
-__attribute__((weak)) void uGUINewspaper::startQuickMatch() {
-    DDON_STUB("uGUINewspaper::startQuickMatch")
-    /* stub */
+void uGUINewspaper::startQuickMatch() {
+    if (mSelectAreaQuestNo >= 0) {
+        sMenu::getInstance()->getMenuQuickMatch()->initQuickMatch(nNet::QUICK_MATCH_TYPE_NEWSPAPER, getQuestSId(mSelectAreaQuestNo, mNowAreaID), 0u, getQuestName(mSelectAreaQuestNo, mNowAreaID), this);
+        mIsMoveQuickPartyMenu = true;
+        setWindowActive(false);
+        setNextFuncWithClearRoutine(&uGUINewspaper::updateEntryQuickParty);
+    }
 }
 
-__attribute__((weak)) void uGUINewspaper::setCycleContentsPeriodPlate(nQuest::CYCLE_CONTENTS_PERIOD period, bool isPlayContents) {
-    DDON_STUB("uGUINewspaper::setCycleContentsPeriodPlate")
-    /* stub */
+void uGUINewspaper::setCycleContentsPeriodPlate(nQuest::CYCLE_CONTENTS_PERIOD period, bool isPlayContents) {
+    switch (static_cast<unsigned int>(period - 1)) {
+        case 0:
+        {
+            if (mpEventPopJoin == nullptr) {
+                cGUIObjMessage* t0 = mpEventPopJoinText;
+                if (t0 == nullptr) {
+                    if (mpEventJoin == nullptr) {
+                        cGUIObjMessage* t1 = mpEventJoinText;
+                        if (t1 != nullptr) {
+                            setObjectMessage(static_cast<cGUIObject*>(t1), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 64u), 0u, false);
+                        }
+                    } else {
+                        mpEventJoin->setCurrentFrame(2.0f, true);
+                        cGUIObjMessage* t1 = mpEventJoinText;
+                        if (t1 != nullptr) {
+                            setObjectMessage(static_cast<cGUIObject*>(t1), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 64u), 0u, false);
+                        }
+                    }
+                } else {
+                    setObjectMessage(static_cast<cGUIObject*>(t0), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 64u), 0u, false);
+                    if (mpEventJoin == nullptr) {
+                        cGUIObjMessage* t1 = mpEventJoinText;
+                        if (t1 != nullptr) {
+                            setObjectMessage(static_cast<cGUIObject*>(t1), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 64u), 0u, false);
+                        }
+                    } else {
+                        mpEventJoin->setCurrentFrame(2.0f, true);
+                        cGUIObjMessage* t1 = mpEventJoinText;
+                        if (t1 != nullptr) {
+                            setObjectMessage(static_cast<cGUIObject*>(t1), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 64u), 0u, false);
+                        }
+                    }
+                }
+            } else {
+                mpEventPopJoin->setCurrentFrame(2.0f, true);
+                cGUIObjMessage* t0 = mpEventPopJoinText;
+                if (t0 == nullptr) {
+                    if (mpEventJoin == nullptr) {
+                        cGUIObjMessage* t1 = mpEventJoinText;
+                        if (t1 != nullptr) {
+                            setObjectMessage(static_cast<cGUIObject*>(t1), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 64u), 0u, false);
+                        }
+                    } else {
+                        mpEventJoin->setCurrentFrame(2.0f, true);
+                        cGUIObjMessage* t1 = mpEventJoinText;
+                        if (t1 != nullptr) {
+                            setObjectMessage(static_cast<cGUIObject*>(t1), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 64u), 0u, false);
+                        }
+                    }
+                } else {
+                    setObjectMessage(static_cast<cGUIObject*>(t0), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 64u), 0u, false);
+                    if (mpEventJoin == nullptr) {
+                        cGUIObjMessage* t1 = mpEventJoinText;
+                        if (t1 != nullptr) {
+                            setObjectMessage(static_cast<cGUIObject*>(t1), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 64u), 0u, false);
+                        }
+                    } else {
+                        mpEventJoin->setCurrentFrame(2.0f, true);
+                        cGUIObjMessage* t1 = mpEventJoinText;
+                        if (t1 != nullptr) {
+                            setObjectMessage(static_cast<cGUIObject*>(t1), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 64u), 0u, false);
+                        }
+                    }
+                }
+            }
+            break;
+        }
+        case 1:
+        {
+            if (isPlayContents) {
+                if (mpEventPopJoin == nullptr) {
+                    cGUIObjMessage* t2 = mpEventPopJoinText;
+                    if (t2 == nullptr) {
+                        if (mpEventJoin == nullptr) {
+                            cGUIObjMessage* t3 = mpEventJoinText;
+                            if (t3 != nullptr) {
+                                setObjectMessage(static_cast<cGUIObject*>(t3), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 23u), 0u, false);
+                            }
+                        } else {
+                            mpEventJoin->setCurrentFrame(0.0f, true);
+                            cGUIObjMessage* t3 = mpEventJoinText;
+                            if (t3 != nullptr) {
+                                setObjectMessage(static_cast<cGUIObject*>(t3), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 23u), 0u, false);
+                            }
+                        }
+                    } else {
+                        setObjectMessage(static_cast<cGUIObject*>(t2), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 23u), 0u, false);
+                        if (mpEventJoin == nullptr) {
+                            cGUIObjMessage* t3 = mpEventJoinText;
+                            if (t3 != nullptr) {
+                                setObjectMessage(static_cast<cGUIObject*>(t3), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 23u), 0u, false);
+                            }
+                        } else {
+                            mpEventJoin->setCurrentFrame(0.0f, true);
+                            cGUIObjMessage* t3 = mpEventJoinText;
+                            if (t3 != nullptr) {
+                                setObjectMessage(static_cast<cGUIObject*>(t3), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 23u), 0u, false);
+                            }
+                        }
+                    }
+                } else {
+                    mpEventPopJoin->setCurrentFrame(0.0f, true);
+                    cGUIObjMessage* t2 = mpEventPopJoinText;
+                    if (t2 == nullptr) {
+                        if (mpEventJoin == nullptr) {
+                            cGUIObjMessage* t3 = mpEventJoinText;
+                            if (t3 != nullptr) {
+                                setObjectMessage(static_cast<cGUIObject*>(t3), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 23u), 0u, false);
+                            }
+                        } else {
+                            mpEventJoin->setCurrentFrame(0.0f, true);
+                            cGUIObjMessage* t3 = mpEventJoinText;
+                            if (t3 != nullptr) {
+                                setObjectMessage(static_cast<cGUIObject*>(t3), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 23u), 0u, false);
+                            }
+                        }
+                    } else {
+                        setObjectMessage(static_cast<cGUIObject*>(t2), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 23u), 0u, false);
+                        if (mpEventJoin == nullptr) {
+                            cGUIObjMessage* t3 = mpEventJoinText;
+                            if (t3 != nullptr) {
+                                setObjectMessage(static_cast<cGUIObject*>(t3), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 23u), 0u, false);
+                            }
+                        } else {
+                            mpEventJoin->setCurrentFrame(0.0f, true);
+                            cGUIObjMessage* t3 = mpEventJoinText;
+                            if (t3 != nullptr) {
+                                setObjectMessage(static_cast<cGUIObject*>(t3), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 23u), 0u, false);
+                            }
+                        }
+                    }
+                }
+            } else {
+                if (mpEventPopJoin == nullptr) {
+                    cGUIObjMessage* t8 = mpEventPopJoinText;
+                    if (t8 == nullptr) {
+                        if (mpEventJoin == nullptr) {
+                            cGUIObjMessage* t9 = mpEventJoinText;
+                            if (t9 != nullptr) {
+                                setObjectMessage(static_cast<cGUIObject*>(t9), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 24u), 0u, false);
+                            }
+                        } else {
+                            mpEventJoin->setCurrentFrame(1.0f, true);
+                            cGUIObjMessage* t9 = mpEventJoinText;
+                            if (t9 != nullptr) {
+                                setObjectMessage(static_cast<cGUIObject*>(t9), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 24u), 0u, false);
+                            }
+                        }
+                    } else {
+                        setObjectMessage(static_cast<cGUIObject*>(t8), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 24u), 0u, false);
+                        if (mpEventJoin == nullptr) {
+                            cGUIObjMessage* t9 = mpEventJoinText;
+                            if (t9 != nullptr) {
+                                setObjectMessage(static_cast<cGUIObject*>(t9), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 24u), 0u, false);
+                            }
+                        } else {
+                            mpEventJoin->setCurrentFrame(1.0f, true);
+                            cGUIObjMessage* t9 = mpEventJoinText;
+                            if (t9 != nullptr) {
+                                setObjectMessage(static_cast<cGUIObject*>(t9), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 24u), 0u, false);
+                            }
+                        }
+                    }
+                } else {
+                    mpEventPopJoin->setCurrentFrame(1.0f, true);
+                    cGUIObjMessage* t8 = mpEventPopJoinText;
+                    if (t8 == nullptr) {
+                        if (mpEventJoin == nullptr) {
+                            cGUIObjMessage* t9 = mpEventJoinText;
+                            if (t9 != nullptr) {
+                                setObjectMessage(static_cast<cGUIObject*>(t9), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 24u), 0u, false);
+                            }
+                        } else {
+                            mpEventJoin->setCurrentFrame(1.0f, true);
+                            cGUIObjMessage* t9 = mpEventJoinText;
+                            if (t9 != nullptr) {
+                                setObjectMessage(static_cast<cGUIObject*>(t9), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 24u), 0u, false);
+                            }
+                        }
+                    } else {
+                        setObjectMessage(static_cast<cGUIObject*>(t8), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 24u), 0u, false);
+                        if (mpEventJoin == nullptr) {
+                            cGUIObjMessage* t9 = mpEventJoinText;
+                            if (t9 != nullptr) {
+                                setObjectMessage(static_cast<cGUIObject*>(t9), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 24u), 0u, false);
+                            }
+                        } else {
+                            mpEventJoin->setCurrentFrame(1.0f, true);
+                            cGUIObjMessage* t9 = mpEventJoinText;
+                            if (t9 != nullptr) {
+                                setObjectMessage(static_cast<cGUIObject*>(t9), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 24u), 0u, false);
+                            }
+                        }
+                    }
+                }
+            }
+            break;
+        }
+        case 2:
+        {
+            if (mpEventPopJoin == nullptr) {
+                cGUIObjMessage* t4 = mpEventPopJoinText;
+                if (t4 == nullptr) {
+                    if (mpEventJoin == nullptr) {
+                        cGUIObjMessage* t5 = mpEventJoinText;
+                        if (t5 != nullptr) {
+                            setObjectMessage(static_cast<cGUIObject*>(t5), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 65u), 0u, false);
+                        }
+                    } else {
+                        mpEventJoin->setCurrentFrame(3.0f, true);
+                        cGUIObjMessage* t5 = mpEventJoinText;
+                        if (t5 != nullptr) {
+                            setObjectMessage(static_cast<cGUIObject*>(t5), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 65u), 0u, false);
+                        }
+                    }
+                } else {
+                    setObjectMessage(static_cast<cGUIObject*>(t4), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 65u), 0u, false);
+                    if (mpEventJoin == nullptr) {
+                        cGUIObjMessage* t5 = mpEventJoinText;
+                        if (t5 != nullptr) {
+                            setObjectMessage(static_cast<cGUIObject*>(t5), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 65u), 0u, false);
+                        }
+                    } else {
+                        mpEventJoin->setCurrentFrame(3.0f, true);
+                        cGUIObjMessage* t5 = mpEventJoinText;
+                        if (t5 != nullptr) {
+                            setObjectMessage(static_cast<cGUIObject*>(t5), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 65u), 0u, false);
+                        }
+                    }
+                }
+            } else {
+                mpEventPopJoin->setCurrentFrame(3.0f, true);
+                cGUIObjMessage* t4 = mpEventPopJoinText;
+                if (t4 == nullptr) {
+                    if (mpEventJoin == nullptr) {
+                        cGUIObjMessage* t5 = mpEventJoinText;
+                        if (t5 != nullptr) {
+                            setObjectMessage(static_cast<cGUIObject*>(t5), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 65u), 0u, false);
+                        }
+                    } else {
+                        mpEventJoin->setCurrentFrame(3.0f, true);
+                        cGUIObjMessage* t5 = mpEventJoinText;
+                        if (t5 != nullptr) {
+                            setObjectMessage(static_cast<cGUIObject*>(t5), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 65u), 0u, false);
+                        }
+                    }
+                } else {
+                    setObjectMessage(static_cast<cGUIObject*>(t4), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 65u), 0u, false);
+                    if (mpEventJoin == nullptr) {
+                        cGUIObjMessage* t5 = mpEventJoinText;
+                        if (t5 != nullptr) {
+                            setObjectMessage(static_cast<cGUIObject*>(t5), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 65u), 0u, false);
+                        }
+                    } else {
+                        mpEventJoin->setCurrentFrame(3.0f, true);
+                        cGUIObjMessage* t5 = mpEventJoinText;
+                        if (t5 != nullptr) {
+                            setObjectMessage(static_cast<cGUIObject*>(t5), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 65u), 0u, false);
+                        }
+                    }
+                }
+            }
+            break;
+        }
+        case 3:
+        {
+            if (mpEventPopJoin == nullptr) {
+                cGUIObjMessage* t6 = mpEventPopJoinText;
+                if (t6 == nullptr) {
+                    if (mpEventJoin == nullptr) {
+                        cGUIObjMessage* t7 = mpEventJoinText;
+                        if (t7 != nullptr) {
+                            setObjectMessage(static_cast<cGUIObject*>(t7), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 66u), 0u, false);
+                        }
+                    } else {
+                        mpEventJoin->setCurrentFrame(4.0f, true);
+                        cGUIObjMessage* t7 = mpEventJoinText;
+                        if (t7 != nullptr) {
+                            setObjectMessage(static_cast<cGUIObject*>(t7), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 66u), 0u, false);
+                        }
+                    }
+                } else {
+                    setObjectMessage(static_cast<cGUIObject*>(t6), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 66u), 0u, false);
+                    if (mpEventJoin == nullptr) {
+                        cGUIObjMessage* t7 = mpEventJoinText;
+                        if (t7 != nullptr) {
+                            setObjectMessage(static_cast<cGUIObject*>(t7), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 66u), 0u, false);
+                        }
+                    } else {
+                        mpEventJoin->setCurrentFrame(4.0f, true);
+                        cGUIObjMessage* t7 = mpEventJoinText;
+                        if (t7 != nullptr) {
+                            setObjectMessage(static_cast<cGUIObject*>(t7), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 66u), 0u, false);
+                        }
+                    }
+                }
+            } else {
+                mpEventPopJoin->setCurrentFrame(4.0f, true);
+                cGUIObjMessage* t6 = mpEventPopJoinText;
+                if (t6 == nullptr) {
+                    if (mpEventJoin == nullptr) {
+                        cGUIObjMessage* t7 = mpEventJoinText;
+                        if (t7 != nullptr) {
+                            setObjectMessage(static_cast<cGUIObject*>(t7), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 66u), 0u, false);
+                        }
+                    } else {
+                        mpEventJoin->setCurrentFrame(4.0f, true);
+                        cGUIObjMessage* t7 = mpEventJoinText;
+                        if (t7 != nullptr) {
+                            setObjectMessage(static_cast<cGUIObject*>(t7), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 66u), 0u, false);
+                        }
+                    }
+                } else {
+                    setObjectMessage(static_cast<cGUIObject*>(t6), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 66u), 0u, false);
+                    if (mpEventJoin == nullptr) {
+                        cGUIObjMessage* t7 = mpEventJoinText;
+                        if (t7 != nullptr) {
+                            setObjectMessage(static_cast<cGUIObject*>(t7), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 66u), 0u, false);
+                        }
+                    } else {
+                        mpEventJoin->setCurrentFrame(4.0f, true);
+                        cGUIObjMessage* t7 = mpEventJoinText;
+                        if (t7 != nullptr) {
+                            setObjectMessage(static_cast<cGUIObject*>(t7), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 66u), 0u, false);
+                        }
+                    }
+                }
+            }
+            break;
+        }
+        default:
+        {
+            if (mpEventPopJoin == nullptr) {
+                if (mpEventPopJoinText == nullptr) {
+                    if (mpEventJoin == nullptr) {
+                        if (mpEventJoinText != nullptr) {
+                            setObjectMessage(static_cast<cGUIObject*>(mpEventJoinText), "", 0u, false);
+                        }
+                    } else {
+                        mpEventJoin->setCurrentFrame(4.0f, true);
+                        if (mpEventJoinText != nullptr) {
+                            setObjectMessage(static_cast<cGUIObject*>(mpEventJoinText), "", 0u, false);
+                        }
+                    }
+                } else {
+                    setObjectMessage(static_cast<cGUIObject*>(mpEventPopJoinText), "", 0u, false);
+                    if (mpEventJoin == nullptr) {
+                        if (mpEventJoinText != nullptr) {
+                            setObjectMessage(static_cast<cGUIObject*>(mpEventJoinText), "", 0u, false);
+                        }
+                    } else {
+                        mpEventJoin->setCurrentFrame(4.0f, true);
+                        if (mpEventJoinText != nullptr) {
+                            setObjectMessage(static_cast<cGUIObject*>(mpEventJoinText), "", 0u, false);
+                        }
+                    }
+                }
+            } else {
+                mpEventPopJoin->setCurrentFrame(4.0f, true);
+                if (mpEventPopJoinText == nullptr) {
+                    if (mpEventJoin == nullptr) {
+                        if (mpEventJoinText != nullptr) {
+                            setObjectMessage(static_cast<cGUIObject*>(mpEventJoinText), "", 0u, false);
+                        }
+                    } else {
+                        mpEventJoin->setCurrentFrame(4.0f, true);
+                        if (mpEventJoinText != nullptr) {
+                            setObjectMessage(static_cast<cGUIObject*>(mpEventJoinText), "", 0u, false);
+                        }
+                    }
+                } else {
+                    setObjectMessage(static_cast<cGUIObject*>(mpEventPopJoinText), "", 0u, false);
+                    if (mpEventJoin == nullptr) {
+                        if (mpEventJoinText != nullptr) {
+                            setObjectMessage(static_cast<cGUIObject*>(mpEventJoinText), "", 0u, false);
+                        }
+                    } else {
+                        mpEventJoin->setCurrentFrame(4.0f, true);
+                        if (mpEventJoinText != nullptr) {
+                            setObjectMessage(static_cast<cGUIObject*>(mpEventJoinText), "", 0u, false);
+                        }
+                    }
+                }
+            }
+            break;
+        }
+    }
 }
 
 MtObject* uGUINewspaper::MyDTI::newInstance() const {
@@ -2610,10 +3663,6 @@ const MtDTI& uGUINewspaper::cCycleContentsNewsInfo::getDTI() const {
     return uGUINewspaper::cCycleContentsNewsInfo::DTI;
 }
 
-inline uGUINewspaper::cCycleContentsNewsInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUINewspaper::cCycleContentsNewsInfo::MyDTI uGUINewspaper::cCycleContentsNewsInfo::DTI("uGUINewspaper::cCycleContentsNewsInfo", &::MtObject::DTI, 32ul, 0u, 0u);
-
 MtObject* uGUINewspaper::cCycleContentsNewsInfo::MyDTI::newInstance() const {
     return new (16u) uGUINewspaper::cCycleContentsNewsInfo;
 }
@@ -2621,10 +3670,6 @@ MtObject* uGUINewspaper::cCycleContentsNewsInfo::MyDTI::newInstance() const {
 const MtDTI& uGUINewspaper::cScrollAreaDispList::getDTI() const {
     return uGUINewspaper::cScrollAreaDispList::DTI;
 }
-
-inline uGUINewspaper::cScrollAreaDispList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUINewspaper::cScrollAreaDispList::MyDTI uGUINewspaper::cScrollAreaDispList::DTI("uGUINewspaper::cScrollAreaDispList", &::uGUIBase::cScrollListItemBase::DTI, 128ul, 0u, 0u);
 
 MtObject* uGUINewspaper::cScrollAreaDispList::MyDTI::newInstance() const {
     return new (16u) uGUINewspaper::cScrollAreaDispList;
@@ -2634,10 +3679,6 @@ const MtDTI& uGUINewspaper::cScrollQuestDispList::getDTI() const {
     return uGUINewspaper::cScrollQuestDispList::DTI;
 }
 
-inline uGUINewspaper::cScrollQuestDispList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUINewspaper::cScrollQuestDispList::MyDTI uGUINewspaper::cScrollQuestDispList::DTI("uGUINewspaper::cScrollQuestDispList", &::uGUIBase::cScrollListItemBase::DTI, 160ul, 0u, 0u);
-
 MtObject* uGUINewspaper::cScrollQuestDispList::MyDTI::newInstance() const {
     return new (16u) uGUINewspaper::cScrollQuestDispList;
 }
@@ -2645,10 +3686,6 @@ MtObject* uGUINewspaper::cScrollQuestDispList::MyDTI::newInstance() const {
 const MtDTI& uGUINewspaper::cScrollRankingDispList::getDTI() const {
     return uGUINewspaper::cScrollRankingDispList::DTI;
 }
-
-inline uGUINewspaper::cScrollRankingDispList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUINewspaper::cScrollRankingDispList::MyDTI uGUINewspaper::cScrollRankingDispList::DTI("uGUINewspaper::cScrollRankingDispList", &::uGUIBase::cScrollListItemBase::DTI, 160ul, 0u, 0u);
 
 MtObject* uGUINewspaper::cScrollRankingDispList::MyDTI::newInstance() const {
     return new (16u) uGUINewspaper::cScrollRankingDispList;
@@ -2658,10 +3695,6 @@ const MtDTI& uGUINewspaper::cScrollRewardSummaryItemList::getDTI() const {
     return uGUINewspaper::cScrollRewardSummaryItemList::DTI;
 }
 
-inline uGUINewspaper::cScrollRewardSummaryItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUINewspaper::cScrollRewardSummaryItemList::MyDTI uGUINewspaper::cScrollRewardSummaryItemList::DTI("uGUINewspaper::cScrollRewardSummaryItemList", &::uGUIBase::cScrollListItemBase::DTI, 128ul, 0u, 0u);
-
 MtObject* uGUINewspaper::cScrollRewardSummaryItemList::MyDTI::newInstance() const {
     return new (16u) uGUINewspaper::cScrollRewardSummaryItemList;
 }
@@ -2669,10 +3702,6 @@ MtObject* uGUINewspaper::cScrollRewardSummaryItemList::MyDTI::newInstance() cons
 const MtDTI& uGUINewspaper::cScrollRewardDetailItemList::getDTI() const {
     return uGUINewspaper::cScrollRewardDetailItemList::DTI;
 }
-
-inline uGUINewspaper::cScrollRewardDetailItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUINewspaper::cScrollRewardDetailItemList::MyDTI uGUINewspaper::cScrollRewardDetailItemList::DTI("uGUINewspaper::cScrollRewardDetailItemList", &::uGUIBase::cScrollListItemBase::DTI, 112ul, 0u, 0u);
 
 MtObject* uGUINewspaper::cScrollRewardDetailItemList::MyDTI::newInstance() const {
     return new (16u) uGUINewspaper::cScrollRewardDetailItemList;
@@ -2682,35 +3711,21 @@ const MtDTI& uGUINewspaper::cScrollAreaItemList::getDTI() const {
     return uGUINewspaper::cScrollAreaItemList::DTI;
 }
 
-inline uGUINewspaper::cScrollAreaItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUINewspaper::cScrollAreaItemList::MyDTI uGUINewspaper::cScrollAreaItemList::DTI("uGUINewspaper::cScrollAreaItemList", &::uGUIBase::cScrollListInfoBase::DTI, 56ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uGUINewspaper::cScrollAreaItemList::MyDTI::newInstance() const {
-    DDON_STUB("uGUINewspaper::cScrollAreaItemList::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUINewspaper::cScrollAreaItemList::MyDTI::newInstance() const {
+    return new (16u) uGUINewspaper::cScrollAreaItemList;
 }
 
 const MtDTI& uGUINewspaper::cScrollQuestItemList::getDTI() const {
     return uGUINewspaper::cScrollQuestItemList::DTI;
 }
 
-inline uGUINewspaper::cScrollQuestItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUINewspaper::cScrollQuestItemList::MyDTI uGUINewspaper::cScrollQuestItemList::DTI("uGUINewspaper::cScrollQuestItemList", &::uGUIBase::cScrollListInfoBase::DTI, 64ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uGUINewspaper::cScrollQuestItemList::MyDTI::newInstance() const {
-    DDON_STUB("uGUINewspaper::cScrollQuestItemList::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUINewspaper::cScrollQuestItemList::MyDTI::newInstance() const {
+    return new (16u) uGUINewspaper::cScrollQuestItemList;
 }
 
 const MtDTI& uGUINewspaper::cScrollRankingItemList::getDTI() const {
     return uGUINewspaper::cScrollRankingItemList::DTI;
 }
-
-inline uGUINewspaper::cScrollRankingItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUINewspaper::cScrollRankingItemList::MyDTI uGUINewspaper::cScrollRankingItemList::DTI("uGUINewspaper::cScrollRankingItemList", &::uGUIBase::cScrollListInfoBase::DTI, 40ul, 0u, 0u);
 
 MtObject* uGUINewspaper::cScrollRankingItemList::MyDTI::newInstance() const {
     return new (16u) uGUINewspaper::cScrollRankingItemList;
@@ -2720,10 +3735,6 @@ const MtDTI& uGUINewspaper::cScrollRewardDetailInfoList::getDTI() const {
     return uGUINewspaper::cScrollRewardDetailInfoList::DTI;
 }
 
-inline uGUINewspaper::cScrollRewardDetailInfoList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUINewspaper::cScrollRewardDetailInfoList::MyDTI uGUINewspaper::cScrollRewardDetailInfoList::DTI("uGUINewspaper::cScrollRewardDetailInfoList", &::uGUIBase::cScrollListInfoBase::DTI, 56ul, 0u, 0u);
-
 MtObject* uGUINewspaper::cScrollRewardDetailInfoList::MyDTI::newInstance() const {
     return new (16u) uGUINewspaper::cScrollRewardDetailInfoList;
 }
@@ -2732,13 +3743,57 @@ const MtDTI& uGUINewspaper::cScrollRewardSummaryInfoList::getDTI() const {
     return uGUINewspaper::cScrollRewardSummaryInfoList::DTI;
 }
 
+MtObject* uGUINewspaper::cScrollRewardSummaryInfoList::MyDTI::newInstance() const {
+    return new (16u) uGUINewspaper::cScrollRewardSummaryInfoList;
+}
+
+inline uGUINewspaper::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUINewspaper::MyDTI uGUINewspaper::DTI("uGUINewspaper", &::uGUIBase::DTI, 25808ul, 0u, 0u);
+
+inline uGUINewspaper::cScrollAreaItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUINewspaper::cScrollAreaItemList::MyDTI uGUINewspaper::cScrollAreaItemList::DTI("uGUINewspaper::cScrollAreaItemList", &::uGUIBase::cScrollListInfoBase::DTI, 56ul, 0u, 0u);
+
+inline uGUINewspaper::cScrollAreaDispList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUINewspaper::cScrollAreaDispList::MyDTI uGUINewspaper::cScrollAreaDispList::DTI("uGUINewspaper::cScrollAreaDispList", &::uGUIBase::cScrollListItemBase::DTI, 128ul, 0u, 0u);
+
+inline uGUINewspaper::cScrollQuestItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUINewspaper::cScrollQuestItemList::MyDTI uGUINewspaper::cScrollQuestItemList::DTI("uGUINewspaper::cScrollQuestItemList", &::uGUIBase::cScrollListInfoBase::DTI, 64ul, 0u, 0u);
+
+inline uGUINewspaper::cScrollQuestDispList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUINewspaper::cScrollQuestDispList::MyDTI uGUINewspaper::cScrollQuestDispList::DTI("uGUINewspaper::cScrollQuestDispList", &::uGUIBase::cScrollListItemBase::DTI, 160ul, 0u, 0u);
+
+inline uGUINewspaper::cScrollRankingItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUINewspaper::cScrollRankingItemList::MyDTI uGUINewspaper::cScrollRankingItemList::DTI("uGUINewspaper::cScrollRankingItemList", &::uGUIBase::cScrollListInfoBase::DTI, 40ul, 0u, 0u);
+
+inline uGUINewspaper::cScrollRankingDispList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUINewspaper::cScrollRankingDispList::MyDTI uGUINewspaper::cScrollRankingDispList::DTI("uGUINewspaper::cScrollRankingDispList", &::uGUIBase::cScrollListItemBase::DTI, 160ul, 0u, 0u);
+
+inline uGUINewspaper::cScrollRewardDetailItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUINewspaper::cScrollRewardDetailItemList::MyDTI uGUINewspaper::cScrollRewardDetailItemList::DTI("uGUINewspaper::cScrollRewardDetailItemList", &::uGUIBase::cScrollListItemBase::DTI, 112ul, 0u, 0u);
+
+inline uGUINewspaper::cScrollRewardDetailInfoList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUINewspaper::cScrollRewardDetailInfoList::MyDTI uGUINewspaper::cScrollRewardDetailInfoList::DTI("uGUINewspaper::cScrollRewardDetailInfoList", &::uGUIBase::cScrollListInfoBase::DTI, 56ul, 0u, 0u);
+
+inline uGUINewspaper::cScrollRewardSummaryItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUINewspaper::cScrollRewardSummaryItemList::MyDTI uGUINewspaper::cScrollRewardSummaryItemList::DTI("uGUINewspaper::cScrollRewardSummaryItemList", &::uGUIBase::cScrollListItemBase::DTI, 128ul, 0u, 0u);
+
 inline uGUINewspaper::cScrollRewardSummaryInfoList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uGUINewspaper::cScrollRewardSummaryInfoList::MyDTI uGUINewspaper::cScrollRewardSummaryInfoList::DTI("uGUINewspaper::cScrollRewardSummaryInfoList", &::uGUIBase::cScrollListInfoBase::DTI, 48ul, 0u, 0u);
 
-MtObject* uGUINewspaper::cScrollRewardSummaryInfoList::MyDTI::newInstance() const {
-    return new (16u) uGUINewspaper::cScrollRewardSummaryInfoList;
-}
+inline uGUINewspaper::cCycleContentsNewsInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUINewspaper::cCycleContentsNewsInfo::MyDTI uGUINewspaper::cCycleContentsNewsInfo::DTI("uGUINewspaper::cCycleContentsNewsInfo", &::MtObject::DTI, 32ul, 0u, 0u);
 
 template MtTypedArray<uGUINewspaper::cCycleContentsNewsInfo>::~MtTypedArray();
 

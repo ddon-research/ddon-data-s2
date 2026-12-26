@@ -16,14 +16,13 @@ const MtDTI& sInputText::getDTI() const {
 }
 
 sInputText::sInputText() : mMode(static_cast<sInputText::MODE>(0)), mCharCountMax(1u), mKeyboardHook(static_cast<cInputTextKeyboardHook*>(nullptr)), mCaretReset(false), mIsPassword(false), mCaretTimer(0u), mDeltaTime(0u), mCaretBlinkTime(0u), mPrevTimer(0ul) {
-    // Approximate from the ELF
 }
 
 sInputText::~sInputText() {
     sInputText::mpInstance = nullptr;
 }
 
-__attribute__((weak)) void sInputText::move() {
+void sInputText::move() {
 }
 
 void sInputText::createProperty(MtPropertyList& s) {
@@ -59,10 +58,10 @@ void sInputText::endInput() {
     mContextBackup.clear();
 }
 
-__attribute__((weak)) void sInputText::completeComposition() {
+void sInputText::completeComposition() {
 }
 
-__attribute__((weak)) void sInputText::cancelComposition() {
+void sInputText::cancelComposition() {
 }
 
 void sInputText::forceBackupContext() {
@@ -95,7 +94,6 @@ sInputText::MyDTI sInputText::DTI("sInputText", &::cSystem::DTI, 65200ul, 0u, 0u
 sInputText* sInputText::mpInstance;
 
 __attribute__((flatten)) MtObject* sInputText::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) sInputText;
 }
 

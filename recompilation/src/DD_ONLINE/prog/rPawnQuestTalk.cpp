@@ -32,7 +32,6 @@ MT_CTSTR rPawnQuestTalk::getExt() const {
 }
 
 rPawnQuestTalk::~rPawnQuestTalk() {
-    // Approximate from the ELF
     if (mTalkDataList.mLength != 0) {
         u32 v0_0 = mTalkDataList.mLength;
         unsigned int i0_3 = 0;
@@ -79,7 +78,7 @@ bool rPawnQuestTalk::load(MtStream& in) {
     return false;
 }
 
-__attribute__((weak)) bool rPawnQuestTalk::save(MtStream& out) {
+bool rPawnQuestTalk::save(MtStream& out) {
     MtDataWriter w(out, 4096u, 4096u);
     w.writeU32(0x545150u);
     w.writeU32(1u);
@@ -103,13 +102,36 @@ const MtDTI& rPawnQuestTalk::cTalkData::getDTI() const {
 }
 
 rPawnQuestTalk::MSGTYPE rPawnQuestTalk::cTalkData::getMsgType() const {
-    // Approximate from the ELF
     return static_cast<MSGTYPE>(mMsgType);
 }
 
-__attribute__((weak)) void rPawnQuestTalk::cTalkData::setMsgType(u8 msgType) {
-    DDON_STUB("rPawnQuestTalk::cTalkData::setMsgType")
-    /* stub */
+void rPawnQuestTalk::cTalkData::setMsgType(u8 msgType) {
+    static const struct {
+        rPawnQuestTalk::MSGTYPE msgType;
+        rPawnQuestTalk::RESTYPE resType;
+    } MSG2RES_TBL[14] = {
+        {rPawnQuestTalk::MSGTYPE_BATTLE_ORDER_UI, rPawnQuestTalk::RESTYPE_QUEST},
+        {rPawnQuestTalk::MSGTYPE_BATTLE_ORDER, rPawnQuestTalk::RESTYPE_PAWN_STAGE},
+        {rPawnQuestTalk::MSGTYPE_BATTLE_NO_ORDER, rPawnQuestTalk::RESTYPE_PAWN_STAGE},
+        {rPawnQuestTalk::MSGTYPE_BATTLE_TALK, rPawnQuestTalk::RESTYPE_PAWN_STAGE},
+        {rPawnQuestTalk::MSGTYPE_DELIVER_ORDER_UI, rPawnQuestTalk::RESTYPE_QUEST},
+        {rPawnQuestTalk::MSGTYPE_DELIVER_ORDER, rPawnQuestTalk::RESTYPE_PAWN_STAGE},
+        {rPawnQuestTalk::MSGTYPE_DELIVER_NO_ORDER, rPawnQuestTalk::RESTYPE_PAWN_STAGE},
+        {rPawnQuestTalk::MSGTYPE_DELIVER_DELIVER, rPawnQuestTalk::RESTYPE_PAWN_STAGE},
+        {rPawnQuestTalk::MSGTYPE_DELIVER_NO_DELIVER, rPawnQuestTalk::RESTYPE_PAWN_STAGE},
+        {rPawnQuestTalk::MSGTYPE_PHOTO_ORDER_UI, rPawnQuestTalk::RESTYPE_QUEST},
+        {rPawnQuestTalk::MSGTYPE_PHOTO_ORDER, rPawnQuestTalk::RESTYPE_PAWN_STAGE},
+        {rPawnQuestTalk::MSGTYPE_PHOTO_NO_ORDER, rPawnQuestTalk::RESTYPE_PAWN_STAGE},
+        {rPawnQuestTalk::MSGTYPE_PHOTO_TALK, rPawnQuestTalk::RESTYPE_PAWN_STAGE},
+        {rPawnQuestTalk::MSGTYPE_PHOTO_CLEAR, rPawnQuestTalk::RESTYPE_PAWN_STAGE},
+    };
+    mMsgType = msgType;
+    for (u32 i = 0; i < 14; i++) {
+        if (MSG2RES_TBL[i].msgType == msgType) {
+            mResType = MSG2RES_TBL[i].resType;
+            break;
+        }
+    }
 }
 
 void rPawnQuestTalk::cTalkData::load(MtDataReader& r) {

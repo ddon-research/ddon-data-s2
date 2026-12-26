@@ -59,9 +59,38 @@ void cQuestPhaseState001::setReturnPlayerId(u32 plId1, u32 plId2, u32 plId3) {
     mIsDispAnnounce = true;
 }
 
-__attribute__((weak)) void cQuestPhaseState001::returnPlayer(u32 characterId) {
-    DDON_STUB("cQuestPhaseState001::returnPlayer")
-    /* stub */
+void cQuestPhaseState001::returnPlayer(u32 characterId) {
+    unsigned int v0_0;
+    if (mReturnPlayerId[0] != characterId) {
+        v0_0 = mReturnPlayerId[0];
+    } else {
+        mReturnPlayerId[0] = 0;
+        mIsDispAnnounce = false;
+        v0_0 = 0;
+    }
+    unsigned int v1_1;
+    if (mReturnPlayerId[1] != characterId) {
+        v1_1 = mReturnPlayerId[1];
+    } else {
+        mReturnPlayerId[1] = 0;
+        mIsDispAnnounce = false;
+        v1_1 = 0;
+    }
+    unsigned int v2_2;
+    if (mReturnPlayerId[2] != characterId) {
+        v2_2 = mReturnPlayerId[2];
+    } else {
+        mReturnPlayerId[2] = 0;
+        mIsDispAnnounce = false;
+        v2_2 = 0;
+    }
+    if (((v0_0 | v1_1) | v2_2) == 0) {
+        mReturnPlayerId[0] = 0;
+        mReturnPlayerId[1] = 0;
+        mReturnPlayerId[2] = 0;
+        mIsReturnPlayer = false;
+        mIsDispAnnounce = false;
+    }
 }
 
 void cQuestPhaseState001::resetReturnPlayerId() {
@@ -73,16 +102,11 @@ void cQuestPhaseState001::resetReturnPlayerId() {
 }
 
 bool cQuestPhaseState001::isReturnPlayer(u32 characterId) const {
-    // Approximate from the ELF
-    u32 i = 0;
-    const unsigned int* p2 = &mReturnPlayerId[0];
-    do {
-        if ((*p2) == characterId) {
+    for (u32 i = 0; i < 3; i++) {
+        if (mReturnPlayerId[i] == characterId) {
             return true;
         }
-        i += 1u;
-        p2 += static_cast<int>(1);
-    } while (i <= 2u);
+    }
     return false;
 }
 
@@ -152,7 +176,6 @@ inline cQuestPhaseState001::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 cQuestPhaseState001::MyDTI cQuestPhaseState001::DTI("cQuestPhaseState001", &::cQuestPhaseState::DTI, 48ul, 0u, 0u);
 
 MtObject* cQuestPhaseState001::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cQuestPhaseState001;
 }
 

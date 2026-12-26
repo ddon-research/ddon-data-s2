@@ -87,6 +87,22 @@ inline void* cGuardInfo::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void cGuardInfo::addGuardDefenceAdj(nObjCollision::GUARD_DEFENCE_ADJ_TYPE type, f32 Adj) {
+    this->mGuardDefenceAdj[type] += Adj;
+}
+
+inline f32 cGuardInfo::getGuardAttackAdj(nObjCollision::GUARD_ATTACK_ADJ_TYPE type) const {
+    return mGuardAttackAdj[type];
+}
+
+inline f32 cGuardInfo::getGuardDefenceAdj(nObjCollision::GUARD_DEFENCE_ADJ_TYPE type) const {
+    return mGuardDefenceAdj[type];
+}
+
+inline f32 cGuardInfo::getSaminaDamageAdj(nObjCollision::STAMINA_DAMAGE_ADJ_TYPE type) const {
+    return mSaminaDamageAdj[type];
+}
+
 inline MtAllocator* cGuardInfo::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cGuardInfo::DTI);
 }

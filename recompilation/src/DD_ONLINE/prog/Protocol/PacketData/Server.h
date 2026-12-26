@@ -342,6 +342,54 @@ template <> inline int nPacket::Read<CDataURLInfo>(CPacket& packet, CDataURLInfo
 }
 
 template <>
+inline int nPacket::Write<CDataWorldInfo>(CPacket& packet, const CDataWorldInfo& d) {
+    if (::nPacket::Write(packet, d.m_usId) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_wstrName) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_wstrBrief) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucDragonType) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucSetType) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unTemp0) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unTemp1) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unTemp2) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unTemp3) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_wstrTempStr0) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_wstrTempStr1) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_wstrTempStr2) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_wstrTempStr3) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucCycleContentsState) == 0) {
+        return 0;
+    }
+    packet.Update();
+    return 1;
+}
+
+template <>
 inline int nPacket::Read<CDataWorldInfo>(CPacket& packet, CDataWorldInfo& d) {
     if (::nPacket::Read(packet, d.m_usId) != 0) {
         if (::nPacket::Read(packet, d.m_wstrName) != 0) {

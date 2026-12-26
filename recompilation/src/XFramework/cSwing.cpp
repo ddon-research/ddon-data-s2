@@ -5,7 +5,6 @@
 #include "cSwing.h"
 #include "../MT/MtDTI.h"
 #include "../MT/MtMath.h"
-#include "../MT/MtMemoryAllocator.h"
 #include "../MT/MtObject.h"
 #include "../MT/MtPrimitive3D.h"
 #include "../MT/MtProperty.h"
@@ -51,7 +50,7 @@ cSwing::cSwing() {
 cSwing::~cSwing() {
 }
 
-__attribute__((weak)) void cSwing::createProperty(MtPropertyList& s) {
+void cSwing::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mWindMask", reinterpret_cast<MT_MFUNC>(&::cSwing::getWindMask), reinterpret_cast<MT_MFUNC>(&::cSwing::setWindMask), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mWindGroup", reinterpret_cast<MT_MFUNC>(&::cSwing::getWindGroup), reinterpret_cast<MT_MFUNC>(&::cSwing::setWindGroup), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
     s << MtProperty(static_cast<MtObject*>(this), "mFrequencyFactor", &mFrequencyFactor, 0u, 0u);
@@ -112,8 +111,10 @@ const MtDTI& cSwingModel::getDTI() const {
 }
 
 cSwingModel::cSwingModel() {
-    DDON_STUB("cSwingModel::cSwingModel")
-    /* stub */
+    mpAfterSwing = nullptr;
+    mpSwing = nullptr;
+    mShadowDepthBias = 1000.0f;
+    mpDepthBiasTexture = nullptr;
 }
 
 void cSwingModel::createProperty(MtPropertyList& s) {
@@ -184,7 +185,6 @@ __attribute__((weak)) void cSwingModel::setup(cDraw* pdraw, const MtAABB& aabb) 
 }
 
 void cSwingModel::initContext(cSwingModel::SWING_CONTEXT& context) {
-    // Approximate from the ELF
     context.p_depth_bias_texture = nullptr;
     context.state[1].use_high_precision = false;
     *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(&context) + 73) = 0;
@@ -238,41 +238,193 @@ void cSwingModel::updateQuant(cSwingModel::SWING_CONTEXT& context, u32 prim) {
     }
 }
 
-__attribute__((weak)) void cSwingModel::apply(cDraw* p_draw, cSwingModel::SWING_CONTEXT& context) {
-    DDON_STUB("cSwingModel::apply")
-    /* stub */
+void cSwingModel::apply(cDraw* p_draw, cSwingModel::SWING_CONTEXT& context) {
+    static const SO_HANDLE IA_GRASS_SWING[2] = { 0x1a6a100au, 0x7335800bu };
+    static const SO_HANDLE IA_GRASS_SWING_HP[2] = { 0xf367f00cu, 0x2001e00du };
+    static const SO_HANDLE GRASS_SWING[3] = { 0x64f1a5f5u, 0x5bb9b605u, 0xda106606u };
+    u32 vbc = 1;
+    const rSwingModel::PRIMITIVE_QUANT_INFO* p_pqi = context.state[0].p_current_quant;
+    const rSwingModel::PRIMITIVE_QUANT_INFO* p_pqi2 = context.state[1].p_current_quant;
+    if (p_pqi != nullptr) {
+        SWING_CONTEXT::VERTEX_STATE& state = context.state[0];
+        state.current_stride = p_pqi->vertex_stride;
+        if (p_pqi->vertex_stride != 0) {
+            p_draw->setFunction(0x61cu, 0xafad161eu);
+            p_draw->setInputLayout(state.use_high_precision ? 0xf367f00cu : 0x1a6a100au, vbc);
+            p_draw->setVertexBuffer(vbc, state.p_vb, p_pqi->vertex_stride, p_pqi->vertex_base);
+            state.current_base = p_pqi->vertex_base;
+            ++vbc;
+        }
+    }
+    if (p_pqi2 != nullptr) {
+        SWING_CONTEXT::VERTEX_STATE& state = context.state[1];
+        state.current_stride = p_pqi2->vertex_stride;
+        if (p_pqi2->vertex_stride != 0) {
+            const u32 no = vbc - 1;
+            const SO_HANDLE input_layout = state.use_high_precision ? IA_GRASS_SWING_HP[no] : IA_GRASS_SWING[no];
+            p_draw->setFunction(0x61cu, 0xafad161eu);
+            p_draw->setInputLayout(input_layout, vbc);
+            p_draw->setVertexBuffer(vbc, state.p_vb, p_pqi2->vertex_stride, p_pqi2->vertex_base);
+            ++vbc;
+            state.current_base = p_pqi2->vertex_base;
+        }
+    }
+    p_draw->setFunction(0x64f1a5f5u, GRASS_SWING[vbc - 1]);
+    for (u32 count = vbc; count < 3; ++count) {
+        p_draw->setVertexBuffer(count, nullptr, 0, 0);
+        p_draw->setInputLayout(0, count);
+    }
+    bool default_swing = !(p_draw->getDrawMode() & nDraw::MODE_SHADOW0_CAST) && !(p_draw->getDrawMode() & nDraw::MODE_SHADOW1_CAST);
+    setBillboardEnable(p_draw, p_pqi->billboard_flag, false, p_pqi->billboard_fix_axis, default_swing);
 }
 
-__attribute__((weak)) void cSwingModel::applyWind(cDraw* p_draw, MtAABB& boundary, cSwingModel::SWING_CONTEXT& context) {
-    DDON_STUB("cSwingModel::applyWind")
-    /* stub */
+void cSwingModel::applyWind(cDraw* p_draw, MtAABB& boundary, cSwingModel::SWING_CONTEXT& context) {
+    rSwingModel::PRIMITIVE_QUANT_INFO* p_pqi = const_cast<rSwingModel::PRIMITIVE_QUANT_INFO*>(context.state[0].p_current_quant);
+    rSwingModel::PRIMITIVE_QUANT_INFO* p_pqi2 = const_cast<rSwingModel::PRIMITIVE_QUANT_INFO*>(context.state[1].p_current_quant);
+    if (p_pqi->vertex_stride == 0 && p_pqi2 != nullptr) {
+        if (p_pqi2->vertex_stride != 0) {
+            p_pqi = p_pqi2;
+            p_pqi2 = nullptr;
+        }
+    }
+    if (p_pqi->vertex_stride == 0) {
+        nDraw::ConstantTable* pct = p_draw->beginConstantBuffer(0x20du, false);
+        if (pct != nullptr) {
+            pct->setVectorF(0xc00u, &static_cast<const MtVector4&>(MtVector4(0.0f, 0.0f, 0.0f, 0.0f)).x);
+            pct->setScalarF(0x64000u, 0.0f);
+            p_draw->endConstantBuffer(0x20du);
+        }
+        p_draw->setFunction(0x4a3u, 0x4a3u);
+    } else {
+        if (p_pqi->no_wind) {
+            sScene::getInstance()->setWindState(p_draw, 0, MtAABB::Zero, 0, 0xffffffffu, 1.0f, 1.0f, 1.0f);
+        } else {
+            sScene::getInstance()->setWindState(p_draw, 8, boundary, mWindMask, mWindGroup, mpSwing->mFrequencyFactor, 1.0f, 1.0f);
+        }
+        if (p_pqi2 != nullptr && p_pqi2->vertex_stride != 0) {
+            nDraw::ConstantTable* pct = p_draw->beginConstantBuffer(0x23du, false);
+            if (pct != nullptr) {
+                pct->setVectorF(0x800u, &p_pqi->quant_scale.x);
+                pct->setVectorF(0x4800u, &p_pqi->quant_offset.x);
+                pct->setVectorF(0x8800u, &p_pqi2->quant_scale.x);
+                pct->setVectorF(0xc800u, &p_pqi2->quant_offset.x);
+                p_draw->endConstantBuffer(0x23du);
+            }
+        } else {
+            nDraw::ConstantTable* pct = p_draw->beginConstantBuffer(0x23cu, false);
+            if (pct != nullptr) {
+                pct->setVectorF(0x800u, &p_pqi->quant_scale.x);
+                pct->setVectorF(0x4800u, &p_pqi->quant_offset.x);
+                p_draw->endConstantBuffer(0x23cu);
+            }
+        }
+    }
 }
 
-__attribute__((weak)) f32 cSwingModel::getFrequencyFactor() const {
-    DDON_STUB("cSwingModel::getFrequencyFactor")
-    return {};
+f32 cSwingModel::getFrequencyFactor() const {
+    if (mpSwing != nullptr) {
+        return mpSwing->mFrequencyFactor;
+    }
+    return mFrequencyFactor;
 }
 
 f32 cSwingModel::getWeight() const {
     return mWeight;
 }
 
-__attribute__((weak)) void cSwingModel::setBillboardEnable(cDraw* pdraw, bool use_billboard, bool rotation, bool fix_y_axis, bool default_swing) {
-    DDON_STUB("cSwingModel::setBillboardEnable")
-    /* stub */
+void cSwingModel::setBillboardEnable(cDraw* pdraw, bool use_billboard, bool rotation, bool fix_y_axis, bool default_swing) {
+    if (use_billboard) {
+        pdraw->setFunction(0x600u, 0xf9a1a603u);
+        if (fix_y_axis) {
+            pdraw->setFunction(0x601u, 0x3e83e602u);
+        } else {
+            pdraw->setFunction(0x601u, 0x601u);
+        }
+        if (default_swing) {
+            pdraw->setFunction(0x5fcu, 0x5fcu);
+        } else {
+            pdraw->setFunction(0x5fcu, 0x758a05fdu);
+        }
+        if (mpDepthBiasTexture != nullptr && pdraw->mContext.technique == 0x17e15b30u && (mShadowDepthBias < -1.1920929e-07f || mShadowDepthBias > 1.1920929e-07f)) {
+            pdraw->setTexture(0xeebd13a6u, mpDepthBiasTexture->mpTexture);
+            nDraw::ConstantTable* pct = pdraw->beginConstantBuffer(0x25fu, false);
+            if (pct != nullptr) {
+                pct->setScalarF(0, mShadowDepthBias);
+                pdraw->endConstantBuffer(0x25fu);
+            }
+            switch (pdraw->mContext.pass) {
+            case nDraw::PASS_SOLID:
+                pdraw->setTechnique(0x17e15b30u, 2, 0x53e9bb1bu);
+                break;
+            case nDraw::PASS_ALPHA_MASK:
+            case nDraw::PASS_TRANSPARENT:
+                pdraw->setTechnique(0x17e15b30u, 3, 0x53e9bb1bu);
+                break;
+            }
+        }
+    } else {
+        pdraw->setFunction(0x600u, 0x600u);
+        pdraw->setTexture(0xeebd13a6u, nullptr);
+    }
 }
 
-__attribute__((weak)) void cSwingModel::setupBillboard(cDraw* pdraw) {
-    DDON_STUB("cSwingModel::setupBillboard")
-    /* stub */
+void cSwingModel::setupBillboard(cDraw* pdraw) {
+    MtMatrix rot;
+    bool compute_view_inverse = true;
+    if (pdraw->getDrawMode() & (nDraw::MODE_SHADOW0_CAST | nDraw::MODE_SHADOW1_CAST)) {
+        const MtFloat3& inverse_shadow_light = pdraw->getConstantBuffer(0x259u)->getVector3F(0x5800u);
+        const MtVector3 isl(inverse_shadow_light);
+        if (isl.lengthSq() > 1.1920929e-07f) {
+            MtVector3 up(0.0f, 1.0f, 0.0f);
+            if (__builtin_fabsf(isl.y) > 0.9999f) {
+                up = MtVector3(0.0f, 0.0f, 1.0f);
+            }
+            MtVector3 za = isl.normalize();
+            MtVector3 xa = up.outerProduct(za);
+            xa = xa.normalize();
+            MtVector3 ya = za.outerProduct(xa);
+            rot.m[0][0] = -xa.x;
+            rot.m[1][0] = ya.x;
+            rot.m[2][0] = -za.x;
+            rot.m[0][1] = -xa.y;
+            rot.m[1][1] = ya.y;
+            rot.m[2][1] = -za.y;
+            rot.m[0][2] = -xa.z;
+            rot.m[1][2] = ya.z;
+            rot.m[2][2] = -za.z;
+            rot.m[0][3] = 0.0f;
+            rot.m[1][3] = 0.0f;
+            rot.m[2][3] = 0.0f;
+            rot.m[3].x = 0.0f;
+            rot.m[3].y = 0.0f;
+            rot.m[3].z = 0.0f;
+            rot.m[3].w = 1.0f;
+            compute_view_inverse = false;
+        }
+    }
+    if (compute_view_inverse) {
+        f32 pitch = -asinf(pdraw->getCameraDir().y);
+        rot.setRotateX(pitch);
+        rot *= pdraw->getViewInverseMat();
+    }
+    MtVector3 billboard[2];
+    MtVector3 billboard_direction;
+    billboard[0] = MtVector3(-1.0f, -1.0f, 0.0f).transformNormal(rot);
+    billboard[1] = MtVector3(1.0f, -1.0f, 0.0f).transformNormal(rot);
+    billboard_direction = (billboard[0] - billboard[1]).normalize();
+    nDraw::ConstantTable* pct = pdraw->beginConstantBuffer(0x23fu, false);
+    if (pct != nullptr) {
+        pct->setMatrixF(0xF00u, &rot.m[0].x);
+        pct->setVectorF(0x10800u, &billboard_direction.x);
+        pdraw->endConstantBuffer(0x23fu);
+    }
 }
 
 inline cSwingModel::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cSwingModel::MyDTI cSwingModel::DTI("cSwingModel", &::cSwing::DTI, 56ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cSwingModel::MyDTI::newInstance() const {
-    DDON_STUB("cSwingModel::MyDTI::newInstance")
-    return nullptr;
+MtObject* cSwingModel::MyDTI::newInstance() const {
+    return new (16u) cSwingModel;
 }
 

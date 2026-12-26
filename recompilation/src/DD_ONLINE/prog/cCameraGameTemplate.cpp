@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "cCameraGameTemplate.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -14,6 +15,9 @@
 #include "../../MT/MtString.h"
 #include "../../generated/shared/nCameraGame.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/sCamera.h"
 #include "sCameraExt.h"
 #include "sWorkRate.h"
@@ -47,11 +51,7 @@ void cCamExParamTemplate::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mTemplateParamArray", static_cast<MtObject*>(&mTemplateParamArray), 0u, 0u);
 }
 
-cCamExParamTemplate::~cCamExParamTemplate() {
-    // Approximate from the ELF
-}
-
-__attribute__((weak)) cCamImpBase* cCamExParamTemplate::createCamImpInstance(uCameraGame* pCamera) const {
+cCamImpBase* cCamExParamTemplate::createCamImpInstance(uCameraGame* pCamera) const {
     cCamImpTemplate* t1 = new (16) cCamImpTemplate();
     constexpr size_t t2 = 0x20;
     constexpr size_t t3 = 0x8;
@@ -61,16 +61,19 @@ __attribute__((weak)) cCamImpBase* cCamExParamTemplate::createCamImpInstance(uCa
     return t1;
 }
 
-__attribute__((weak)) void cCamExParamTemplate::copy(const cCamExParam* pParam) {
-    DDON_STUB("cCamExParamTemplate::copy")
-    /* stub */
+void cCamExParamTemplate::copy(const cCamExParam* pParam) {
+    cCamExParam::copy(pParam);
+    const cCamExParamTemplate* pParamTemplate = static_cast<const cCamExParamTemplate*>(pParam);
+    mTemplateParamArray.deleteAll(true);
+    for (u32 i = 0; i < pParamTemplate->mTemplateParamArray.mLength; ++i) {
+        const nCameraGame::cTemplateParam* pInfo = static_cast<const nCameraGame::cTemplateParam*>(pParamTemplate->mTemplateParamArray[i]);
+        nCameraGame::cTemplateParam* pNew = new (16) nCameraGame::cTemplateParam();
+        *pNew = *pInfo;
+        mTemplateParamArray.add(pNew);
+    }
 }
 
-inline cCamExParamTemplate::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cCamExParamTemplate::MyDTI cCamExParamTemplate::DTI("cCamExParamTemplate", &::cCamExParam::DTI, 512ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cCamExParamTemplate::MyDTI::newInstance() const {
+MtObject* cCamExParamTemplate::MyDTI::newInstance() const {
     return new (16u) cCamExParamTemplate;
 }
 
@@ -86,9 +89,25 @@ cCamImpTemplate::~cCamImpTemplate() {
     mpImple = nullptr;
 }
 
-__attribute__((weak)) void cCamImpTemplate::initSub(MtVector3& cameraPos, MtVector3& targetPos, f32& angX, f32& angY) {
-    DDON_STUB("cCamImpTemplate::initSub")
-    /* stub */
+void cCamImpTemplate::initSub(MtVector3& cameraPos, MtVector3& targetPos, f32& angX, f32& angY) {
+    mpParamTemplate = static_cast<const cCamExParamTemplate*>(getParam());
+    mIndex = 0;
+    mFrame = 0.0f;
+    mExtendFrame = 0.0f;
+    mpImple = nullptr;
+    if (mpParamTemplate->getTemplateParamNum() != 0) {
+        const nCameraGame::cTemplateParam* pTempParam = mpParamTemplate->getTemplateParam(0);
+        const cCamExParam* param = getExParam(pTempParam->mIndex);
+        if (param != nullptr) {
+            setTemplateParam();
+            mpImple = param->createCamImpInstance(mpC);
+            mpImple->init(mpOwner, cameraPos, targetPos, angX, angY, true);
+            mpImple->setEndInterporate(mpParamTemplate);
+            moveSub(cameraPos, targetPos, angX, angY);
+            return;
+        }
+    }
+    mIsActEnd = true;
 }
 
 __attribute__((weak)) void cCamImpTemplate::ctrlSub(MtVector3& idealCam, MtVector3& idealTar, f32& angX, f32& angY) {
@@ -96,7 +115,7 @@ __attribute__((weak)) void cCamImpTemplate::ctrlSub(MtVector3& idealCam, MtVecto
     /* stub */
 }
 
-__attribute__((weak)) void cCamImpTemplate::moveSub(MtVector3& idealCam, MtVector3& idealTar, f32& angX, f32& angY) {
+void cCamImpTemplate::moveSub(MtVector3& idealCam, MtVector3& idealTar, f32& angX, f32& angY) {
     // workaround
     constexpr size_t t1 = 0xdbc;
     bool stop = (*reinterpret_cast<u32*>(reinterpret_cast<u8*>(static_cast<sCameraExt*>(sCamera::getInstance())) + t1) & (1u << sCameraExt::GCF_PAUSE)) != 0;
@@ -141,14 +160,18 @@ nCameraGame::CAMERA_TYPE cCamImpTemplate::getType() const {
     return nCameraGame::TYPE_TEMPLATE;
 }
 
-__attribute__((weak)) void cCamImpTemplate::createProperty(MtPropertyList& s) {
+void cCamImpTemplate::createProperty(MtPropertyList& s) {
+}
+
+MtObject* cCamImpTemplate::MyDTI::newInstance() const {
+    return new (16u) cCamImpTemplate;
 }
 
 inline cCamImpTemplate::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cCamImpTemplate::MyDTI cCamImpTemplate::DTI("cCamImpTemplate", &::cCamImpBase::DTI, 208ul, 0u, 0u);
 
-MtObject* cCamImpTemplate::MyDTI::newInstance() const {
-    return new (16u) cCamImpTemplate;
-}
+inline cCamExParamTemplate::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cCamExParamTemplate::MyDTI cCamExParamTemplate::DTI("cCamExParamTemplate", &::cCamExParam::DTI, 512ul, 0u, 0u);
 

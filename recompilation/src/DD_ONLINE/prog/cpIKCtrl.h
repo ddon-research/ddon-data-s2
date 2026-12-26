@@ -24,6 +24,7 @@ class uCnsDDOIK;
 class uCnsIKHandle;
 class uCnsIKTarget;
 class uFullbodyIKHumanDDO;
+class uHuman;
 class uModel;
 
 namespace nIKCtrl {
@@ -70,6 +71,7 @@ using u32 = unsigned int;
 class cIKHandle : public MtObject
 {
     friend class cpIKCtrl;
+    friend class uCnsIKTarget;
 public:
     class MyDTI;
 public:
@@ -142,6 +144,7 @@ public:
 
 class cpIKCtrl : public cpComponent
 {
+    friend class uHuman;
 public:
     class MyDTI;
 public:
@@ -233,6 +236,10 @@ inline u32 cIKHandle::getTargetJoint() {
     return this->mTargetJntNo;
 }
 
+inline f32 cIKHandle::getCnsIKBlend() const {
+    return this->mBlend;
+}
+
 inline uCnsDDOIK* cIKHandle::getCnsIK() {
     return this->mpCnsIK;
 }
@@ -252,6 +259,22 @@ inline rIKCtrl* cpIKCtrl::getResource() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline u32 cIKHandle::getEffectorJoint() {
+    return mJntNo;
+}
+
+inline MtVector3 cIKHandle::getOffset() {
+    return this->mOffset;
+}
+
+inline bool cIKHandle::isIKActive() {
+    return this->mActive;
+}
+
+inline cIKHandle* cpIKCtrl::getIKHandle(nIKCtrl::IK_TYPE type) {
+    return &this->mIKHandle[type];
+}
 
 inline void* cIKHandle::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cIKHandle::DTI)->memAlloc(sz, align, ::cIKHandle::DTI.::MtDTI::getID());

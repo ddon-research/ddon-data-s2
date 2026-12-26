@@ -1,10 +1,10 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cpCatchCtrl.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "cCharParamEnemy.h"
 #include "cContextInstance.h"
@@ -25,6 +25,9 @@
 #include "cpStateManager.h"
 #include "../../generated/shared/nCatch.h"
 #include "../../generated/shared/nDDOMath.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rAttackParam.h"
 #include "rCatchInfoParam.h"
 #include "rCaughtInfoParam.h"
@@ -45,10 +48,38 @@
 #define DDON_STUB(name)
 #endif
 
+// Type aliases from DWARF
+using CATCH_PARAM = stCatchParam;
+using CAUGHT_PARAM = stCaughtParam;
+
 static const f32 beardownTimerTbl[3][3] = {
     {0x1p+3f, 0x1.4p+3f, 0x1.4p+2f},
     {0x1.8p+3f, 0x1.ep+3f, 0x1.2p+3f},
     {0x1.8p+1f, 0x1p+2f, 0x1p+1f},
+};
+
+static const CAUGHT_PARAM caughtParamTbl[8] = {
+    {4294967295, 4294967295, 4294967295, 4294967295, 4294967295},
+    {101, 101, 102, 25, 25},
+    {12288, 12288, 12289, 12292, 12293},
+    {12294, 8217, 12295, 12298, 12299},
+    {12294, 12294, 12295, 12298, 12299},
+    {12294, 12294, 12300, 12303, 12304},
+    {12288, 12288, 12289, 12292, 12293},
+    {82, 82, 83, 86, 87},
+};
+
+static const CATCH_PARAM catchParamTbl[10] = {
+    {4294967295, 4294967295, 4294967295, 4294967295, 4294967295},
+    {77, 80, 79, 80, 79},
+    {4159, 4161, 4163, 4164, 4164},
+    {4202, 4204, 4206, 4207, 4207},
+    {89, 92, 91, 92, 92},
+    {4122, 4124, 4125, 4125, 4125},
+    {4159, 4161, 8251, 4164, 4164},
+    {4114, 4115, 4117, 4117, 4117},
+    {4254, 4161, 4163, 4164, 4164},
+    {4159, 4161, 16400, 4164, 4164},
 };
 
 const MtDTI& cCatchInfo::getDTI() const {
@@ -63,7 +94,6 @@ inline cCatchInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32
 cCatchInfo::MyDTI cCatchInfo::DTI("cCatchInfo", &::MtObject::DTI, 32ul, 0u, 0u);
 
 MtObject* cCatchInfo::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cCatchInfo;
 }
 
@@ -79,7 +109,6 @@ inline cCaughtInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u3
 cCaughtInfo::MyDTI cCaughtInfo::DTI("cCaughtInfo", &::MtObject::DTI, 32ul, 0u, 0u);
 
 MtObject* cCaughtInfo::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cCaughtInfo;
 }
 
@@ -92,8 +121,13 @@ void* cpCatchCtrl::operator new(size_t sz, u32 align) {
 }
 
 cpCatchCtrl::cpCatchCtrl() {
-    DDON_STUB("cpCatchCtrl::cpCatchCtrl")
-    /* stub */
+    mCatchType = 0;
+    mpCatchInfoParam = nullptr;
+    mCatchActionReq = 0xffffffff;
+    mpCaughtInfoParam = nullptr;
+    mCaughtActionReq = 0xffffffff;
+    mBeardownEffectiveTimer = 0.0f;
+    mpModel = nullptr;
 }
 
 cpCatchCtrl::~cpCatchCtrl() {
@@ -138,9 +172,18 @@ void cpCatchCtrl::setResource(rCaughtInfoParam* pRes) {
     pRes->addRef();
 }
 
-__attribute__((weak)) void cpCatchCtrl::setup() {
-    DDON_STUB("cpCatchCtrl::setup")
-    /* stub */
+void cpCatchCtrl::setup() {
+    this->cpComponent::setup();
+    mpModel = static_cast<uDDOModel*>(getOwner());
+    if (mpModel != nullptr) {
+        if (static_cast<uDDOModel*>(getOwner())->getActionSelectPtr() != nullptr) {
+            static_cast<uDDOModel*>(getOwner())->getActionSelectPtr()->callbackGetCatchAction.cDelegateCore<unsigned int, unsigned int (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpCatchCtrl::callbackGetCatchAction, "");
+        }
+    }
+    mCatchType = 0;
+    mCatchActionReq = 0xFFFFFFFF;
+    mCaughtActionReq = 0xFFFFFFFF;
+    mBeardownEffectiveTimer = 0.0f;
 }
 
 void cpCatchCtrl::updatePtr() {
@@ -155,7 +198,6 @@ void cpCatchCtrl::updatePtr() {
 }
 
 void cpCatchCtrl::setupContextCatchCtrl(bool recvFlag) {
-    // Approximate from the ELF
     uDDOModel* t0 = mpModel;
     u8 catchType = cContextInterface::getCatchType(t0->mContextInterface.mpContextInstance, t0->mContextInterface.mpContextCharacter);
     mCatchType = catchType & 127;
@@ -176,26 +218,164 @@ void cpCatchCtrl::setupContextCatchCtrl(bool recvFlag) {
     }
 }
 
-__attribute__((weak)) void cpCatchCtrl::callbackCatchHit(cHitInfo* pHitInfo) {
-    DDON_STUB("cpCatchCtrl::callbackCatchHit")
-    /* stub */
+void cpCatchCtrl::callbackCatchHit(cHitInfo* pHitInfo) {
+    if (pHitInfo == nullptr) {
+        return;
+    }
+    const cHitNode* pAtkNode = pHitInfo->mpAtkNode;
+    if (pAtkNode == nullptr) {
+        return;
+    }
+    const cAttackParam* pAtkParam = pAtkNode->getAttackParam();
+    if (pAtkParam == nullptr || pAtkParam->mAttackID != 0) {
+        return;
+    }
+    uDDOModel* pAtk = pHitInfo->mpAtkModel;
+    if (pAtk != nullptr && pAtk->isShlBase()) {
+        uShlBase* pShl = static_cast<uShlBase*>(pAtk);
+        if (pShl->isOwnerCatch()) {
+            pAtk = pShl->getOwner();
+        }
+    }
+    if (mpModel->getObjCollisionPtr() != nullptr) {
+        if (mpModel->getObjCollisionPtr()->mHitGroup == 0) {
+            catchHitGroupPlayer(pHitInfo, pAtk, pAtkParam);
+        } else {
+            catchHitGroupOther(pHitInfo, pAtk, pAtkParam);
+        }
+    }
 }
 
-__attribute__((weak)) bool cpCatchCtrl::isCatch(u8 catchType) {
-    DDON_STUB("cpCatchCtrl::isCatch")
-    return {};
+bool cpCatchCtrl::isCatch(u8 catchType) {
+    // Approximate from the ELF
+    uDDOModel* v0_1 = mpModel;
+    if (catchType != 10) {
+        if (v0_1 != nullptr) {
+            if (v0_1->isEnable()) {
+                if ((v0_1->mUnitId & 1026u) != 0) {
+                    if ((v0_1->mObjStatus & 1ul) != 0) {
+                        if ((v0_1->mObjStatus & 0x1000200ul) == 0) {
+                            return false;
+                        } else {
+                            goto region_4546da;
+                        }
+                    } else {
+                        return false;
+                    }
+                }
+            } else {
+                goto region_4546da;
+            }
+        } else {
+            goto region_4547e0;
+        }
+    }
+    if (v0_1 == nullptr) {
+        goto region_4547e0;
+    }
+    region_4546da:;
+    uDDOModel* v2_4;
+    if (v0_1->isEnable()) {
+        if (v0_1->mIsEnemy) {
+            if (static_cast<uEnemy*>(v0_1)->isHangedEnemy()) {
+                return false;
+            }
+            v2_4 = mpModel;
+        } else {
+            v2_4 = v0_1;
+        }
+    } else {
+        v2_4 = v0_1;
+    }
+    uDDOModel* v3_4;
+    if (v2_4 != nullptr) {
+        if (v2_4->isEnable()) {
+            if (v2_4->isDead()) {
+                return false;
+            } else {
+                if (mpModel == nullptr) {
+                    goto region_4547e0;
+                } else {
+                    v3_4 = mpModel;
+                }
+            }
+        } else {
+            v3_4 = v2_4;
+        }
+    } else {
+        goto region_4547e0;
+    }
+    uDDOModel* v4_4;
+    if (v3_4->getInvincibleCtrlPtr() != nullptr) {
+        if (v3_4->getInvincibleCtrlPtr()->isInvTypeActive(nObjCollision::INV_TYPE_NO_DAMAGE)) {
+            return false;
+        }
+        v4_4 = mpModel;
+    } else {
+        v4_4 = v3_4;
+    }
+    if (v4_4 != nullptr) {
+        if (v4_4->isEnable()) {
+            if (v4_4->isAbnormalConditionActive(4109u)) {
+                return false;
+            } else {
+                if (mpModel->isAbnormalConditionActive(4107u)) {
+                    return false;
+                } else {
+                    if (mpModel->isAbnormalConditionActive(4106u)) {
+                        return false;
+                    } else {
+                        if (mpModel->isAbnormalConditionActive(4126u)) {
+                            return false;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    region_4547e0:;
+    cCaughtInfoParam* v8_0;
+    if (mpCaughtInfoParam == nullptr) {
+        v8_0 = nullptr;
+    } else {
+        u32 v6_9 = mpCaughtInfoParam->getDataNum();
+        if (v6_9 == 0) {
+            v8_0 = nullptr;
+        } else {
+            for (unsigned int i6_2 = 0;;) {
+                cCaughtInfoParam* t0 = mpCaughtInfoParam->getData(i6_2);
+                if (t0 != nullptr) {
+                    if (t0->mCatchType == catchType) {
+                        v8_0 = t0;
+                        break;
+                    }
+                }
+                if ((i6_2 + 1u) < v6_9) {
+                    i6_2 += 1u;
+                } else {
+                    v8_0 = nullptr;
+                    break;
+                }
+            }
+        }
+    }
+    return v8_0 != nullptr;
 }
 
-__attribute__((weak)) f32 cpCatchCtrl::getCatchLoopTimer() {
-    DDON_STUB("cpCatchCtrl::getCatchLoopTimer")
-    return {};
+f32 cpCatchCtrl::getCatchLoopTimer() {
+    if (this->mCatchType != 0u) {
+        const cCatchInfoParam* pParam = this->getCatchInfoParam(this->mCatchType);
+        if (pParam != nullptr) {
+            return pParam->mLoopTimer;
+        }
+    }
+    return 0.0f;
 }
 
 nCatch::BEARDOWN_EFFECTIVE cpCatchCtrl::getBeardownEffective() {
-    // Approximate from the ELF
     if (mpModel != nullptr) {
         if (mpModel->isEnable()) {
-            if ((mpModel->mUnitId & 2u) != 0) {
+            if (mpModel->mIsEnemy) {
                 if (static_cast<uEnemy*>(mpModel)->getCharaParamEnemy() != nullptr) {
                     if (static_cast<uEnemy*>(mpModel)->getCharaParamEnemy()->getCharParamEnemy() != nullptr) {
                         return static_cast<nCatch::BEARDOWN_EFFECTIVE>(static_cast<uEnemy*>(mpModel)->getCharaParamEnemy()->getCharParamEnemy()->mBeardownEffective);
@@ -222,14 +402,47 @@ void cpCatchCtrl::updateBeardownEffectiveTimer() {
     }
 }
 
-__attribute__((weak)) void cpCatchCtrl::setLeverGachaPoint() {
-    DDON_STUB("cpCatchCtrl::setLeverGachaPoint")
-    /* stub */
+void cpCatchCtrl::setLeverGachaPoint() {
+    if (mpModel->mGuardComponent.mpInput != nullptr) {
+        uBaseModel* t0 = sSetManager::getInstance()->getLayoutUnit(mCaughtInfo.getCatchUid());
+        if (t0 != nullptr) {
+            if (t0->isEnable()) {
+                cpCatchCtrl* v0_10 = static_cast<uDDOModel*>(t0)->getCatchCtrlPtr();
+                if (v0_10 != nullptr) {
+                    if (v0_10->mpCatchInfoParam != nullptr) {
+                        u8 v0_11 = mCaughtInfo.mCatchType;
+                        u32 v0_12 = v0_10->mpCatchInfoParam->getDataNum();
+                        if (v0_12 != 0) {
+                            for (unsigned int i0_3 = 0;;) {
+                                cCatchInfoParam* t2 = v0_10->mpCatchInfoParam->getData(i0_3);
+                                if (t2 != nullptr) {
+                                    if (t2->mCatchType == v0_11) {
+                                        mpModel->getInputPtr()->initLeverGacha(t2->mLeverGachaPoint);
+                                        return;
+                                    }
+                                }
+                                if ((i0_3 + 1u) < v0_12) {
+                                    i0_3 += 1u;
+                                } else {
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void cpCatchCtrl::updateLeverGacha() {
-    DDON_STUB("cpCatchCtrl::updateLeverGacha")
-    /* stub */
+void cpCatchCtrl::updateLeverGacha() {
+    if (this->mpModel->getInputPtr() == nullptr) {
+        return;
+    }
+    uDDOModel* pModel = static_cast<uDDOModel*>(static_cast<sSetManager*>(sSetManager::getInstance())->getLayoutUnit(this->mCaughtInfo.getCatchUid()));
+    if (pModel != nullptr && pModel->isEnable() && pModel->isObjStatus(0x8000000ul)) {
+        this->mpModel->getInputPtr()->checkLeverGacha();
+    }
 }
 
 bool cpCatchCtrl::checkCatch(u8 catchType, u32 uniqId) {
@@ -258,22 +471,92 @@ void cpCatchCtrl::setFailed() {
     cContextInterface::setCatchJointNo(t0->mContextInterface.mpContextInstance, t0->mContextInterface.mpContextCharacter, mCatchInfo.mJointNo);
 }
 
-__attribute__((weak)) u32 cpCatchCtrl::getActNoRelease() {
-    DDON_STUB("cpCatchCtrl::getActNoRelease")
-    return {};
+u32 cpCatchCtrl::getActNoRelease() {
+    u32 v3_10;
+    if (mpCatchInfoParam == nullptr) {
+        v3_10 = 0xFFFFFFFF;
+    } else {
+        u8 v0_11 = mCatchInfo.mCatchType;
+        u32 v0_10 = mpCatchInfoParam->getDataNum();
+        if (v0_10 == 0) {
+            v3_10 = 0xFFFFFFFF;
+        } else {
+            for (unsigned int i0_3 = 0;;) {
+                cCatchInfoParam* t0 = mpCatchInfoParam->getData(i0_3);
+                if (t0 != nullptr) {
+                    if (t0->mCatchType == v0_11) {
+                        if (t0->mCatchActionTblNo > 9u) {
+                            v3_10 = 0xFFFFFFFF;
+                        } else {
+                            v3_10 = catchParamTbl[t0->mCatchActionTblNo].stCatchParam::getActNoRelease();
+                        }
+                        return v3_10;
+                    }
+                }
+                if ((i0_3 + 1u) < v0_10) {
+                    i0_3 += 1u;
+                } else {
+                    break;
+                }
+            }
+            v3_10 = 0xFFFFFFFF;
+        }
+    }
+    return v3_10;
 }
 
-__attribute__((weak)) bool cpCatchCtrl::checkCancel() {
-    DDON_STUB("cpCatchCtrl::checkCancel")
-    return {};
+bool cpCatchCtrl::checkCancel() {
+    if (mpModel != nullptr && mpModel->isEnable() && !mpModel->isMaster()) {
+        return false;
+    }
+    bool result = true;
+    nCatch::RELEASE_TYPE type = nCatch::RELEASE_TYPE_CANCEL;
+    uDDOModel* pCaught = nullptr;
+    if (mpModel != nullptr && mpModel->isEnable()) {
+        pCaught = mpModel->getTarget();
+    }
+    if (pCaught != nullptr && pCaught->isEnable() && pCaught->getStateActionPtr() != nullptr) {
+        s32 state = pCaught->getStateActionPtr()->getStateNo();
+        if (state == 263 || state == 265) {
+            result = false;
+        } else if (pCaught->isDead()) {
+            type = nCatch::RELEASE_TYPE_TGT_DEAD;
+        }
+    }
+    if (result) {
+        mCatchInfo.setReleaseType(type);
+    }
+    return result;
 }
 
-__attribute__((weak)) void cpCatchCtrl::setCancel() {
-    DDON_STUB("cpCatchCtrl::setCancel")
-    /* stub */
+void cpCatchCtrl::setCancel() {
+    if (mpModel != nullptr && mpModel->isEnable() && mpModel->isMaster()) {
+        mCatchActionReq = 0xffffffff;
+        u8 releaseType = mCatchInfo.getReleaseType();
+        cCatchInfoParam* prCip = getCatchInfoParam(mCatchInfo.mCatchType);
+        if (prCip != nullptr) {
+            if (prCip->mCatchActionTblNo < sizeof(catchParamTbl) / sizeof(catchParamTbl[0])) {
+                if (releaseType == 2) {
+                    mCatchActionReq = catchParamTbl[prCip->mCatchActionTblNo].getActNoTgtDead();
+                } else {
+                    mCatchActionReq = catchParamTbl[prCip->mCatchActionTblNo].getActNoCancel();
+                }
+            } else {
+                mCatchActionReq = 0xffffffff;
+            }
+        }
+        mpModel->setTarget(nullptr);
+        mCatchType = 0;
+        mCatchInfo.reset();
+        cContextInterface& pCtx = mpModel->mContextInterface;
+        pCtx.setIsCatchHit();
+        pCtx.setCatchType(mCatchInfo.mCatchType);
+        pCtx.setCatchTargetUID(mCatchInfo.getCatchUid());
+        pCtx.setCatchJointNo(mCatchInfo.mJointNo);
+    }
 }
 
-__attribute__((weak)) void cpCatchCtrl::forceCancel() {
+void cpCatchCtrl::forceCancel() {
     if (mCatchInfo.mCatchType == 0) {
         return;
     }
@@ -382,7 +665,6 @@ void cpCatchCtrl::disconnectEscape() {
 }
 
 void cpCatchCtrl::setDispCheck() {
-    // Approximate from the ELF
     if (mpModel->isMaster()) {
         return;
     }
@@ -397,9 +679,53 @@ __attribute__((weak)) void cpCatchCtrl::setConstrain() {
     /* stub */
 }
 
-__attribute__((weak)) void cpCatchCtrl::releaseConstrain() {
-    DDON_STUB("cpCatchCtrl::releaseConstrain")
-    /* stub */
+void cpCatchCtrl::releaseConstrain() {
+    MtVector3 myPos = mpModel->getWorldPos();
+    bool existConstPos = false;
+    if (mpModel->getParent() != nullptr) {
+        if (mpModel->getParent()->isKindOf(uDDOModel::DTI)) {
+            uDDOModel* pMod = static_cast<uDDOModel*>(mpModel->getParent());
+            if (pMod != nullptr) {
+                cpScrCollision* pScrCol = pMod->getScrCollisionPtr();
+                if (pScrCol != nullptr && pScrCol->isActive()) {
+                    MtVector3 offset = (pScrCol->mCap.p0 + pScrCol->mCap.p1) * 0.5f;
+                    mpModel->mOldPos = offset.transform(pMod->getWorldMatrix(-1));
+                    existConstPos = true;
+                } else {
+                    uModel::Joint* pJnt = pMod->getJointFromNo(0);
+                    if (pJnt != nullptr) {
+                        mpModel->mOldPos = pJnt->getWorldPos();
+                        existConstPos = true;
+                    }
+                }
+            }
+        }
+    }
+    if (!existConstPos) {
+        cContextInterface& ctx = mpModel->getContextInterface();
+        MtVector3 safePos = ctx.getLastSafePos();
+        if (safePos == MtVector3::Zero) {
+            safePos = myPos;
+        }
+        mpModel->mOldPos = safePos;
+    }
+    mpModel->setPos(myPos);
+    mpModel->setParent(nullptr, -1);
+    mpModel->mMoveVelStartPos = myPos;
+    if (!mpModel->mIsOmModel) {
+        MtMatrix mat = mpModel->getWorldMatrix(-1);
+        MtQuaternion quat;
+        quat.setRotationMatrix(mat);
+        mpModel->setQuat(quat);
+    }
+    u32 flags = mpModel->mParentFlags;
+    flags |= 2;
+    mpModel->setParentFlags(flags);
+    if (!mpModel->isMaster()) {
+        if (!mpModel->isDDOModelFlag(1)) {
+            mpModel->onDDOModelFlag(1);
+        }
+    }
 }
 
 __attribute__((weak)) void cpCatchCtrl::throwOm() {
@@ -413,8 +739,7 @@ __attribute__((weak)) void cpCatchCtrl::putOm() {
 }
 
 void cpCatchCtrl::setThrowOm() {
-    // Approximate from the ELF
-    if ((mpModel->mUnitId & 256u) == 0) {
+    if (!mpModel->mIsOmModel) {
         return;
     }
     uBaseModel* t0 = sSetManager::getInstance()->getLayoutUnit(mCaughtInfo.getCatchUid());
@@ -441,13 +766,13 @@ void cpCatchCtrl::setThrowOm() {
         return;
     }
     if (t0->isEnable()) {
-        static_cast<uDDOModel*>(t0)->getCatchCtrlPtr()->forceCancel();
+        uDDOModel* pParent = static_cast<uDDOModel*>(t0);
+        pParent->getCatchCtrlPtr()->forceCancel();
     }
 }
 
 void cpCatchCtrl::setPutOm() {
-    // Approximate from the ELF
-    if ((mpModel->mUnitId & 256u) == 0) {
+    if (!mpModel->mIsOmModel) {
         return;
     }
     uBaseModel* t0 = sSetManager::getInstance()->getLayoutUnit(mCaughtInfo.getCatchUid());
@@ -466,7 +791,8 @@ void cpCatchCtrl::setPutOm() {
         return;
     }
     if (t0->isEnable()) {
-        static_cast<uDDOModel*>(t0)->getCatchCtrlPtr()->forceCancel();
+        uDDOModel* pParent = static_cast<uDDOModel*>(t0);
+        pParent->getCatchCtrlPtr()->forceCancel();
     }
 }
 
@@ -498,8 +824,7 @@ inline cpCatchCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u3
 
 cpCatchCtrl::MyDTI cpCatchCtrl::DTI("cpCatchCtrl", &::cpComponent::DTI, 240ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cpCatchCtrl::MyDTI::newInstance() const {
-    DDON_STUB("cpCatchCtrl::MyDTI::newInstance")
-    return nullptr;
+MtObject* cpCatchCtrl::MyDTI::newInstance() const {
+    return new (16u) cpCatchCtrl;
 }
 

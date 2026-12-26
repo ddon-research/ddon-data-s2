@@ -50,6 +50,7 @@ namespace nNetwork {
     namespace nSharedMemory2 {
         class CConsistentHash : public ::MtObject
         {
+            friend class nNetwork::nSharedMemory2::Object;
         public:
             class MyDTI;
         public:
@@ -136,6 +137,7 @@ namespace nNetwork {
     namespace nSharedMemory2 {
         class CProtocol : public ::MtObject
         {
+            friend class nNetwork::nSharedMemory2::Object;
         public:
             class MyDTI;
         public:
@@ -369,6 +371,12 @@ inline void* nNetwork::nSharedMemory2::CConsistentHash::operator new(size_t sz, 
     return p_addr;
 }
 
+inline nNetwork::nSharedMemory2::CConsistentHash::~CConsistentHash() {
+    if (mInit) {
+        clear();
+    }
+}
+
 inline void* nNetwork::nSharedMemory2::CNode::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -400,6 +408,31 @@ inline void* nNetwork::nSharedMemory2::Object::operator new(size_t sz, void* p_a
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline nNetwork::nSharedMemory2::CConsistentHash::CConsistentHash() {
+    mInit = false;
+}
+
+inline MtAllocator* nNetwork::nSharedMemory2::CConsistentHash::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::nNetwork::nSharedMemory2::CConsistentHash::DTI);
+}
+
+inline s32 nNetwork::nSharedMemory2::CNode::getMemberId() {
+    return mMemberId;
+}
+
+inline MT_CTSTR nNetwork::nSharedMemory2::CRecord::getName() {
+    return mName;
+}
+
+inline nNetwork::nSharedMemory2::CNode* nNetwork::nSharedMemory2::CRecord::getNode() {
+    return mpNode;
+}
+
+inline bool nNetwork::nSharedMemory2::CRecord::getReliable() {
+    return mReliable;
+}
 
 inline void nNetwork::nSharedMemory2::CConsistentHash::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nNetwork::nSharedMemory2::CConsistentHash::DTI)->memFree(p_addr);

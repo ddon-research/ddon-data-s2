@@ -25,9 +25,12 @@ u32 rJobTutorialQuestList::getJobTutorialQuestNum() const {
     return mJobTutorialList.mLength;
 }
 
-__attribute__((weak)) nQuest::QUEST_ID rJobTutorialQuestList::getJobTutorialQuestId(u32 idx) const {
-    DDON_STUB("rJobTutorialQuestList::getJobTutorialQuestId")
-    __builtin_unreachable();
+nQuest::QUEST_ID rJobTutorialQuestList::getJobTutorialQuestId(u32 idx) const {
+    if (idx < mJobTutorialList.mLength) {
+        return nQuest::QUEST_ID(static_cast<rJobTutorialQuestList::cQuestId*>(mJobTutorialList.mpArray[idx])->getQuestId());
+    } else {
+        return nQuest::INVALID_QUEST_ID;
+    }
 }
 
 MT_CTSTR rJobTutorialQuestList::getExt() const {
@@ -35,7 +38,6 @@ MT_CTSTR rJobTutorialQuestList::getExt() const {
 }
 
 rJobTutorialQuestList::~rJobTutorialQuestList() {
-    // Approximate from the ELF
     if (mJobTutorialList.mLength != 0) {
         u32 v0_0 = mJobTutorialList.mLength;
         unsigned int i0_3 = 0;
@@ -68,7 +70,6 @@ void rJobTutorialQuestList::createProperty(MtPropertyList& s) {
 }
 
 bool rJobTutorialQuestList::save(MtStream& out) {
-    // Approximate from the ELF
     MtDataWriter w(out, 4096u, 4096u);
     (&w)->writeU32(0x51544Au);
     (&w)->writeU16(static_cast<u16>(1));

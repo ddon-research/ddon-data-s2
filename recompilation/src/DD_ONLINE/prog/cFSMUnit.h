@@ -18,6 +18,7 @@ class MtProperty;
 class MtPropertyList;
 class MtUI;
 class MtVector3;
+class cpFsmCtrl;
 class uDDOModel;
 class uEnemy;
 class uHuman;
@@ -40,6 +41,7 @@ using u8 = unsigned char;
 
 class cFSMUnit : public cFSMBase
 {
+    friend class cpFsmCtrl;
 public:
     enum
     {
@@ -1654,6 +1656,90 @@ inline cFSMUnit::cParamSetEnemyHP::cParamSetEnemyHP() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cpActionRequest.h"
+#include "cpComponent.h"
+#include "cpFsmCtrl.h"
+#include "cpInput.h"
+#include "uDDOModel.h"
+#include "uEnemy.h"
+#include "uHuman.h"
+#include "uNpc.h"
+
+template <typename Tx>
+Tx* cFSMUnit::getOwnerUnit() const {
+    if (getOwner() == nullptr) {
+        return nullptr;
+    }
+    return static_cast<Tx*>(static_cast<cpComponent*>(getOwner())->getOwner()->cast(Tx::DTI));
+}
+
+template <typename Tx>
+Tx* cFSMUnit::getComponent(const uDDOModel* pModel) const {
+    if (pModel->getRootComponent() == nullptr) {
+        return nullptr;
+    }
+    return static_cast<Tx*>(pModel->getRootComponent()->find(Tx::DTI, true, true));
+}
+
+inline void cFSMUnit::implStateSetNeckEnemy(uEnemy* pEnemy, cFSMUnit::cParamSetNeck* pParam) {
+    if (pEnemy == nullptr || pParam == nullptr) {
+        return;
+    }
+    if (mpEvHeadTarget == nullptr) {
+        return;
+    }
+    pEnemy->setFsmTarget(nullptr, mpEvHeadTarget->getTargetPos(), mpEvHeadTarget->mTargetJointId);
+}
+
+inline void cFSMUnit::implStateUpdateSetActionEnemy(uEnemy* pEnemy, cFSMUnit::cParamSetAction* pParam) {
+    if (pParam == nullptr || pEnemy == nullptr) {
+        return;
+    }
+    cpFsmCtrl* pFsmCtrl = getComponent<cpFsmCtrl>(pEnemy);
+    cpActionRequest* pActReqCp = getComponent<cpActionRequest>(pEnemy);
+    if (pFsmCtrl == nullptr || pActReqCp == nullptr) {
+        return;
+    }
+    u32 motNo = 0;
+    if (pParam->mActionType == cParamSetAction::ACTTYPE_DRAWN_SWORD) {
+        motNo = 91;
+    }
+    pActReqCp->requestArgAction(motNo, 23, 0, 0, 0, 0.0f, 0.0f, 5.0f, 1.0f);
+}
+
+inline void cFSMUnit::implStateUpdateSetActionHuman(uHuman* pHuman, cFSMUnit::cParamSetAction* pParam) {
+    if (pHuman == nullptr || pParam == nullptr) {
+        return;
+    }
+    switch (pParam->mActionType) {
+    case cParamSetAction::ACTTYPE_DRAWN_SWORD:
+        pHuman->setDrawingSword(true);
+        static_cast<uNpc*>(pHuman)->setGripFinger();
+        break;
+    case cParamSetAction::ACTTYPE_PAY_SWORN:
+        pHuman->setDrawingSword(false);
+        break;
+    }
+}
+
+inline void cFSMUnit::setStatus(u32 status) {
+    mStatus = status;
+}
+
+inline bool cFSMUnit::setWaitInput() {
+    uDDOModel* pModel = getOwnerUnit<uDDOModel>();
+    if (pModel == nullptr || !pModel->isEnable()) {
+        return false;
+    }
+    cpInput* pInputCp = pModel->getInputPtr();
+    if (pInputCp == nullptr) {
+        return false;
+    }
+    pInputCp->mMoveInfo.type = 0;
+    pInputCp->mMoveInfo.speed = 0.0f;
+    mCanMove = false;
+    return true;
+}
 
 inline MtAllocator* cFSMUnit::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cFSMUnit::DTI);

@@ -378,12 +378,24 @@ inline rStageJoint::rStageJoint() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void* rStageJoint::Info::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::rStageJoint::Info::DTI)->memAlloc(sz, align, ::rStageJoint::Info::DTI.::MtDTI::getID());
+}
+
+inline void* rStageJoint::Param::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::rStageJoint::Param::DTI)->memAlloc(sz, align, ::rStageJoint::Param::DTI.::MtDTI::getID());
+}
+
 inline void rStageJoint::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::rStageJoint::DTI)->memFree(p_addr);
 }
 
 inline void rStageJoint::Param::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::rStageJoint::Param::DTI)->memFree(p_addr);
+}
+
+inline void rStageJoint::Info::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::rStageJoint::Info::DTI)->memFree(p_addr);
 }
 
 inline u64 rStageJoint::Info::getEfcColorZone() const {

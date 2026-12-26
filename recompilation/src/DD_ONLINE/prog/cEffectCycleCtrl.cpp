@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "cEffectCycleCtrl.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -11,6 +12,9 @@
 #include "../../MT/MtPropertyList.h"
 #include "cEfcHandle.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/sEffect.h"
 #include "sEffectExt.h"
 #include "uDDOModel.h"
@@ -30,40 +34,17 @@ cCyclePartInfo::~cCyclePartInfo() {
     mpEfcHandle = nullptr;
 }
 
-__attribute__((weak)) void cCyclePartInfo::createProperty(MtPropertyList& s) {
+void cCyclePartInfo::createProperty(MtPropertyList& s) {
 }
 
-__attribute__((weak)) void cCyclePartInfo::partInit() {
+void cCyclePartInfo::partInit() {
     mEffLoopTimer = mEffLoopTimerMax;
     if (mPartType == nEffectCycle::PART_TYPE_EFFCT_CALL) {
         if (mIsEffect) {
-            // workaround
-            alignas(sEffectExt::EfcParam) unsigned char t1[sizeof(sEffectExt::EfcParam)];
-            sEffectExt::EfcParam& t2 = *reinterpret_cast<sEffectExt::EfcParam*>(t1);
-            new (&t2.mPosition) MtVector3(MtVector3::Zero);
-            new (&t2.mDirection) MtVector3(MtVector3::Zero);
-            t2.mMaterialFlag = 0;
-            new (&t2.mScale) MtVector3(MtVector3::One);
-            t2.mOptionFlag = 0;
-            t2.mMoveLine = static_cast<decltype(t2.mMoveLine)>(0x15);
-            memset(&t2.mCorrectColor, 0, sizeof(t2.mCorrectColor));
-            t2.mLoopFrame = -1;
-            t2.mAxisType = 6;
-            t2.mOrder = 4;
-            t2.mExclusionTraits = 0;
-            t2.mMotSync = 0;
-            t2.mMotSyncLeave = 0;
-            t2.mMotSyncFreeSpeed = 0;
-            t2.__Reserve__ = 0;
-            t2.mMotSyncStartFrame = 0.0f;
-            t2.mMotSyncEndFrame = 0.0f;
-            t2.mMotSyncMotionNo = 0xffff;
-            t2.mMotSyncBlendIndex = 0xff;
-            t2.mDispCtrlFlag = 0;
-            t2.mpParent = mpModel;
-            t2.mJointNo = 0;
+            sEffectExt::EfcParam param;
+            param.setParent(mpModel, 0);
             mpEfcHandle = static_cast<sEffectExt*>(sEffect::getInstance())->setCommonEffect(
-                mEpvIndex, mEpvElement, t2, nullptr, 0u);
+                mEpvIndex, mEpvElement, param, nullptr, 0u);
         }
         if (mIsOutLine) {
             callOutLine();
@@ -72,36 +53,13 @@ __attribute__((weak)) void cCyclePartInfo::partInit() {
     mPartPhase = nEffectCycle::PART_PAHSE_LOOP;
 }
 
-__attribute__((weak)) void cCyclePartInfo::partEnd() {
+void cCyclePartInfo::partEnd() {
     if (mPartType == nEffectCycle::PART_TYPE_EFFCT_CALL) {
         if (mIsEndEffect) {
-            // workaround
-            alignas(sEffectExt::EfcParam) unsigned char t1[sizeof(sEffectExt::EfcParam)];
-            sEffectExt::EfcParam& t2 = *reinterpret_cast<sEffectExt::EfcParam*>(t1);
-            new (&t2.mPosition) MtVector3(MtVector3::Zero);
-            new (&t2.mDirection) MtVector3(MtVector3::Zero);
-            t2.mMaterialFlag = 0;
-            new (&t2.mScale) MtVector3(MtVector3::One);
-            t2.mOptionFlag = 0;
-            t2.mMoveLine = static_cast<decltype(t2.mMoveLine)>(0x15);
-            memset(&t2.mCorrectColor, 0, sizeof(t2.mCorrectColor));
-            t2.mLoopFrame = -1;
-            t2.mAxisType = 6;
-            t2.mOrder = 4;
-            t2.mExclusionTraits = 0;
-            t2.mMotSync = 0;
-            t2.mMotSyncLeave = 0;
-            t2.mMotSyncFreeSpeed = 0;
-            t2.__Reserve__ = 0;
-            t2.mMotSyncStartFrame = 0.0f;
-            t2.mMotSyncEndFrame = 0.0f;
-            t2.mMotSyncMotionNo = 0xffff;
-            t2.mMotSyncBlendIndex = 0xff;
-            t2.mDispCtrlFlag = 0;
-            t2.mpParent = mpModel;
-            t2.mJointNo = 0;
+            sEffectExt::EfcParam param;
+            param.setParent(mpModel, 0);
             static_cast<sEffectExt*>(sEffect::getInstance())->setCommonEffect(
-                mEpvFinishIndex, mEpvFinishElement, t2, nullptr, 0u);
+                mEpvFinishIndex, mEpvFinishElement, param, nullptr, 0u);
         }
         if (mpEfcHandle != nullptr) {
             static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mpEfcHandle, sEffectExt::EFC_END_TYPE_FINISH);
@@ -113,10 +71,6 @@ __attribute__((weak)) void cCyclePartInfo::partEnd() {
         : nEffectCycle::PART_PAHSE_WAIT;
 }
 
-inline cCyclePartInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cCyclePartInfo::MyDTI cCyclePartInfo::DTI("cCyclePartInfo", &::MtObject::DTI, 88ul, 0u, 0u);
-
 MtObject* cCyclePartInfo::MyDTI::newInstance() const {
     return new (16u) cCyclePartInfo;
 }
@@ -124,10 +78,6 @@ MtObject* cCyclePartInfo::MyDTI::newInstance() const {
 const MtDTI& cCyclePartReqInfo::getDTI() const {
     return cCyclePartReqInfo::DTI;
 }
-
-inline cCyclePartReqInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cCyclePartReqInfo::MyDTI cCyclePartReqInfo::DTI("cCyclePartReqInfo", &::MtObject::DTI, 48ul, 0u, 0u);
 
 MtObject* cCyclePartReqInfo::MyDTI::newInstance() const {
     return new (16u) cCyclePartReqInfo;
@@ -138,7 +88,6 @@ const MtDTI& cEffectCycleCtrl::getDTI() const {
 }
 
 cEffectCycleCtrl::cEffectCycleCtrl() {
-    // Approximate from the ELF
     mCurrentPartIndex = -1;
     mpModel = nullptr;
     mEffectPartArray.mpArray = nullptr;
@@ -150,37 +99,20 @@ cEffectCycleCtrl::cEffectCycleCtrl() {
 cEffectCycleCtrl::~cEffectCycleCtrl() {
 }
 
-__attribute__((weak)) void cEffectCycleCtrl::createProperty(MtPropertyList& s) {
+void cEffectCycleCtrl::createProperty(MtPropertyList& s) {
 }
 
 void cEffectCycleCtrl::updatePtr() {
-    // Approximate from the ELF
-    if (mpModel != nullptr) {
-        if (!mpModel->isEnable()) {
-            mpModel = nullptr;
+    nDDOUtility::updateUnitPtr(&mpModel);
+    for (u32 i = 0; i < mEffectPartArray.size(); i++) {
+        if (mEffectPartArray[i] == nullptr) {
+            continue;
         }
-    }
-    u32 v0_0 = mEffectPartArray.size();
-    if (v0_0 != 0) {
-        for (unsigned int i0_1 = 0;;) {
-            if (mEffectPartArray.getBuffer()[static_cast<int>(i0_1)] != nullptr) {
-                if (static_cast<cCyclePartInfo*>(mEffectPartArray.getBuffer()[static_cast<int>(i0_1)])->mpModel != nullptr) {
-                    if (!static_cast<cCyclePartInfo*>(mEffectPartArray.getBuffer()[static_cast<int>(i0_1)])->mpModel->isEnable()) {
-                        static_cast<cCyclePartInfo*>(mEffectPartArray.getBuffer()[static_cast<int>(i0_1)])->mpModel = nullptr;
-                    }
-                }
-            }
-            if ((i0_1 + 1u) < v0_0) {
-                i0_1 += 1u;
-            } else {
-                break;
-            }
-        }
+        mEffectPartArray[i]->updatePtr();
     }
 }
 
 void cEffectCycleCtrl::updateEfcHandle() {
-    // Approximate from the ELF
     if (mEffectPartArray.mLength != 0) {
         for (unsigned int i0_3 = 0;;) {
             MtObject* t0 = mEffectPartArray.getBuffer()[static_cast<int>(i0_3)];
@@ -207,7 +139,6 @@ __attribute__((weak)) void cEffectCycleCtrl::update() {
 }
 
 void cEffectCycleCtrl::kill() {
-    // Approximate from the ELF
     if (static_cast<int>(mEffectPartArray.mLength) > 0) {
         u32 v0_0 = mEffectPartArray.mLength;
         s32 i = 0;
@@ -239,23 +170,52 @@ void cEffectCycleCtrl::setOwner(uDDOModel* pModel) {
     mpModel = pModel;
 }
 
-__attribute__((weak)) void cEffectCycleCtrl::requestInsertCyclePart(cCyclePartReqInfo& reqInfo, s32 Order) {
-    DDON_STUB("cEffectCycleCtrl::requestInsertCyclePart")
-    /* stub */
+void cEffectCycleCtrl::requestInsertCyclePart(cCyclePartReqInfo& reqInfo, s32 Order) {
+    if (Order < -10000 || Order > 10000) {
+        return;
+    }
+    for (u32 i = 0; i < mEffectPartArray.length(); i--) {
+        if (mEffectPartArray[i] != nullptr && mEffectPartArray[i]->mCycleOrder == Order) {
+            return;
+        }
+    }
+    cCyclePartInfo* pInfo = new (16) cCyclePartInfo;
+    if (pInfo != nullptr) {
+        pInfo->getInfoFromReq(reqInfo);
+        pInfo->mIsActive = true;
+        pInfo->mpEffectCycleCtrl = this;
+        pInfo->mpModel = mpModel;
+        pInfo->mCycleOrder = Order;
+        pInfo->mPartPhase = nEffectCycle::PART_PAHSE_WAIT;
+        registCyclePart(pInfo);
+    }
 }
 
-__attribute__((weak)) void cEffectCycleCtrl::reqestKillCyclePart(s32 Order) {
-    DDON_STUB("cEffectCycleCtrl::reqestKillCyclePart")
-    /* stub */
+void cEffectCycleCtrl::reqestKillCyclePart(s32 Order) {
+    s32 index = findCyclePartIndex(Order);
+    if (index >= 0) {
+        cCyclePartInfo* pInfo = mEffectPartArray[index];
+        if (pInfo != nullptr) {
+            if (pInfo->mPartPhase == nEffectCycle::PART_PAHSE_LOOP) {
+                pInfo->reqestKillReserve();
+            } else {
+                pInfo->reqestKill();
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void cEffectCycleCtrl::reqestForceKillCyclePart(s32 Order) {
-    DDON_STUB("cEffectCycleCtrl::reqestForceKillCyclePart")
-    /* stub */
+void cEffectCycleCtrl::reqestForceKillCyclePart(s32 Order) {
+    s32 index = findCyclePartIndex(Order);
+    if (index >= 0) {
+        cCyclePartInfo* pInfo = mEffectPartArray[index];
+        if (pInfo != nullptr) {
+            pInfo->reqestKill();
+        }
+    }
 }
 
 bool cEffectCycleCtrl::isOrderExist(s32 Order) const {
-    // Approximate from the ELF
     u32 v0_1 = mEffectPartArray.mLength;
     if (v0_1 != 0) {
         MtObject* * v0_4 = mEffectPartArray.mpArray;
@@ -276,56 +236,29 @@ bool cEffectCycleCtrl::isOrderExist(s32 Order) const {
 }
 
 void cEffectCycleCtrl::setEffectFlag(bool flag) {
-    // Approximate from the ELF
-    u32 v0_0 = mEffectPartArray.mLength;
-    if (v0_0 != 0) {
-        MtObject* * v0_1 = mEffectPartArray.getBuffer();
-        for (unsigned int i0_2 = 0;;) {
-            if (v0_1[static_cast<int>(i0_2)] != nullptr) {
-                *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(v0_1[static_cast<int>(i0_2)]) + 24) = static_cast<unsigned char>(flag);
-            }
-            if ((i0_2 + 1u) < v0_0) {
-                i0_2 += 1u;
-            } else {
-                break;
-            }
+    for (u32 i = 0; i < mEffectPartArray.length(); i++) {
+        if (mEffectPartArray[i] == nullptr) {
+            continue;
         }
+        mEffectPartArray[i]->mIsEffect = flag;
     }
 }
 
 void cEffectCycleCtrl::setEndEffectFlag(bool flag) {
-    // Approximate from the ELF
-    u32 v0_0 = mEffectPartArray.mLength;
-    if (v0_0 != 0) {
-        MtObject* * v0_1 = mEffectPartArray.getBuffer();
-        for (unsigned int i0_2 = 0;;) {
-            if (v0_1[static_cast<int>(i0_2)] != nullptr) {
-                *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(v0_1[static_cast<int>(i0_2)]) + 36) = static_cast<unsigned char>(flag);
-            }
-            if ((i0_2 + 1u) < v0_0) {
-                i0_2 += 1u;
-            } else {
-                break;
-            }
+    for (u32 i = 0; i < mEffectPartArray.length(); i++) {
+        if (mEffectPartArray[i] == nullptr) {
+            continue;
         }
+        mEffectPartArray[i]->mIsEndEffect = flag;
     }
 }
 
 void cEffectCycleCtrl::setOutLineFlag(bool flag) {
-    // Approximate from the ELF
-    u32 v0_0 = mEffectPartArray.mLength;
-    if (v0_0 != 0) {
-        MtObject* * v0_1 = mEffectPartArray.getBuffer();
-        for (unsigned int i0_2 = 0;;) {
-            if (v0_1[static_cast<int>(i0_2)] != nullptr) {
-                *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(v0_1[static_cast<int>(i0_2)]) + 44) = static_cast<unsigned char>(flag);
-            }
-            if ((i0_2 + 1u) < v0_0) {
-                i0_2 += 1u;
-            } else {
-                break;
-            }
+    for (u32 i = 0; i < mEffectPartArray.length(); i++) {
+        if (mEffectPartArray[i] == nullptr) {
+            continue;
         }
+        mEffectPartArray[i]->mIsOutLine = flag;
     }
 }
 
@@ -502,14 +435,21 @@ __attribute__((weak)) bool cEffectCycleCtrl::erasetCyclePartFromIndex(s32 index)
     return {};
 }
 
+MtObject* cEffectCycleCtrl::MyDTI::newInstance() const {
+    return new (16u) cEffectCycleCtrl;
+}
+
+inline cCyclePartReqInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cCyclePartReqInfo::MyDTI cCyclePartReqInfo::DTI("cCyclePartReqInfo", &::MtObject::DTI, 48ul, 0u, 0u);
+
+inline cCyclePartInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cCyclePartInfo::MyDTI cCyclePartInfo::DTI("cCyclePartInfo", &::MtObject::DTI, 88ul, 0u, 0u);
+
 inline cEffectCycleCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cEffectCycleCtrl::MyDTI cEffectCycleCtrl::DTI("cEffectCycleCtrl", &::MtObject::DTI, 56ul, 0u, 0u);
-
-MtObject* cEffectCycleCtrl::MyDTI::newInstance() const {
-    // Approximate from the ELF
-    return new (16u) cEffectCycleCtrl;
-}
 
 template MtTypedArray<cCyclePartInfo>::~MtTypedArray();
 

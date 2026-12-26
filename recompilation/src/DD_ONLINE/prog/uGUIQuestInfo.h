@@ -426,9 +426,6 @@ inline bool uGUIQuestInfo::isCleared() {
     return this->mIsCleared;
 }
 
-inline uGUIQuestInfo::stVariable::stVariable() {
-}
-
 inline uGUIQuestInfo::stPoint::stPoint() {
 }
 
@@ -452,6 +449,48 @@ inline uGUIQuestInfo::cListInfo::cListInfo() : uGUIBase::cScrollListInfoBase(0.0
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline void uGUIQuestInfo::setDispPos(const MtVector3& pos) {
+    mDispPos = pos;
+}
+
+inline void uGUIQuestInfo::setMode(nGUIExt::QUEST_DISP_MODE mode) {
+    mMode = mode;
+}
+
+inline uGUIQuestInfo::cRewardItem::cRewardItem() : mRewardIndex(0), mRewardNum(0) {
+    mItemType = 1;
+}
+
+inline void* uGUIQuestInfo::cRewardItem::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIQuestInfo::cRewardItem::DTI)->memAlloc(sz, align, ::uGUIQuestInfo::cRewardItem::DTI.::MtDTI::getID());
+}
+
+inline uGUIQuestInfo::stMain::stMain() : mpInstNullCmd(nullptr), mpInstNullBonus(nullptr), mpInstNullDetail(nullptr), mpInstAnimWindowFrame(nullptr), mpInstAnimEmblem(nullptr), mpInstAnimPeriod(nullptr), mpObjMsgTitle(nullptr), mpObjMsgPeriod(nullptr), mpObjTexPeriod(nullptr) {
+}
+
+inline uGUIQuestInfo::stReward::stReward() : mpInstNull(nullptr) {
+}
+
+inline uGUIQuestInfo::stVariable::stVariable() {
+    // unproven
+    param_itemlist = 0;
+    param_btn_emphasis_x = 0;
+    param_btn_size_x = 0;
+    param_mainquest_pos_x = 0;
+    param_size_questimg = 0;
+    param_size_questlv = 0;
+    param_size_terms00 = 0;
+    param_ofst_terms00 = 0;
+    param_size_caption = 0;
+    param_ofst_caption = 0;
+    param_size_rewardheader = 0;
+    param_size_reward = 0;
+    param_size_reward01 = 0;
+    param_spacing_reward = 0;
+    param_size_reward_notxt = 0;
+    param_size_reward_txt = 0;
+}
 
 inline MtAllocator* uGUIQuestInfo::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIQuestInfo::DTI);

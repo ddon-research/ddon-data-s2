@@ -13,6 +13,7 @@ class MtAllocator;
 class MtDTI;
 class MtObject;
 class MtVector3;
+class cStateLiveReturnTerritory;
 class uDDOModel;
 
 // Declarations
@@ -28,6 +29,7 @@ using u32 = unsigned int;
 
 class cpReturnTerritory : public cpComponent
 {
+    friend class cStateLiveReturnTerritory;
 public:
     class MyDTI;
 public:

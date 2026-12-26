@@ -5,7 +5,6 @@
 #include "cAIService.h"
 #include "../MT/MtDTI.h"
 #include "../MT/MtMath.h"
-#include "../MT/MtMemoryAllocator.h"
 #include "../MT/MtObject.h"
 #include "../MT/MtProperty.h"
 #include "../MT/MtPropertyList.h"
@@ -22,14 +21,12 @@ const MtDTI& cAIService::getDTI() const {
     return cAIService::DTI;
 }
 
-cAIService::cAIService() {
-    DDON_STUB("cAIService::cAIService")
-    /* stub */
+cAIService::cAIService() : mID(0), mAttribute(0) {
+    mpNextService = nullptr;
+    mpPrevService = nullptr;
 }
 
 cAIService::~cAIService() {
-    DDON_STUB("cAIService::~cAIService")
-    /* stub */
 }
 
 MtUI* cAIService::createUI(MtProperty& prop) {
@@ -44,7 +41,6 @@ void cAIService::createProperty(MtPropertyList& s) {
 }
 
 void cAIService::lock() {
-    // Approximate from the ELF
     if (!((sAI::mpInstance)->::cSystem::mThreadSafe || (cSystem::mJobSafe))) {
         return;
     }
@@ -54,7 +50,6 @@ void cAIService::lock() {
 }
 
 void cAIService::unlock() {
-    // Approximate from the ELF
     if (!((sAI::mpInstance)->::cSystem::mThreadSafe || (cSystem::mJobSafe))) {
         return;
     }
@@ -67,15 +62,14 @@ MT_CTSTR cAIService::getDTIName() {
     return getDTI().mName;
 }
 
-__attribute__((weak)) void cAIService::setDTIName(MT_CTSTR) {
+void cAIService::setDTIName(MT_CTSTR) {
 }
 
 inline cAIService::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cAIService::MyDTI cAIService::DTI("cAIService", &::cAIObject::DTI, 48ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cAIService::MyDTI::newInstance() const {
-    DDON_STUB("cAIService::MyDTI::newInstance")
-    return nullptr;
+MtObject* cAIService::MyDTI::newInstance() const {
+    return new (16u) cAIService;
 }
 

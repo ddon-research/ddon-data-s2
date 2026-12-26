@@ -187,6 +187,7 @@ public:
 public:
     class CameraVibration
     {
+        friend class sVibration;
     public:
         CameraVibration();
         virtual ~CameraVibration();
@@ -318,6 +319,147 @@ inline u32 sVibration::getPadNum() const {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline void sVibration::clearVibParam() {
+    for (u32 i = 0; i < PAD_VIB_NUM; i++) {
+        mPadVibration[i].clear();
+    }
+    for (u32 i = 0; i < CAM_VIB_NUM; i++) {
+        mCameraVibration[i].clear();
+    }
+}
+
+inline bool sVibration::isCameraVibration(u32 ViewportNo) const {
+    return mCameraVibrationEnable && mCameraVibration[ViewportNo].isEnable();
+}
+
+inline bool sVibration::isPadVibration(u32 PadNo) const {
+    return isPadVibrationEnable() && mPadVibration[PadNo].isEnable();
+}
+
+inline bool sVibration::isPadVibrationEnable() const {
+    // unproven
+    return mPadVibrationEnable;
+}
+
+inline sVibration::CameraVibration::CameraVibration() {
+    // unproven
+    clear();
+}
+
+inline void sVibration::CameraVibration::clear() {
+    // unproven
+    mEnableFlag = false;
+    mVibVec = mVibTargetVec = MtVector3::Zero;
+}
+
+inline bool sVibration::CameraVibration::isEnable() const {
+    return mEnableFlag;
+}
+
+inline void sVibration::CameraVibration::update(sVibration::VibControl* pVibControl, u32 No) {
+    mEnableFlag = true;
+    mVibVec += pVibControl->getCamVibVec(No);
+    mVibTargetVec += pVibControl->getCamVibTargetVec(No);
+}
+
+inline sVibration::PadVibration::PadVibration() {
+    // unproven
+    clear();
+}
+
+inline void sVibration::PadVibration::clear() {
+    // unproven
+    mEnableFlag = false;
+    mHighVibRate = mLowVibRate = 0.0f;
+}
+
+inline bool sVibration::PadVibration::isEnable() const {
+    // unproven
+    return mEnableFlag;
+}
+
+inline void sVibration::PadVibration::update(sVibration::VibControl* pVibControl, u32 No) {
+    mEnableFlag = true;
+    f32 rate = pVibControl->getPadHighVibRate(No);
+    if (rate > mHighVibRate) {
+        mHighVibRate = rate;
+    }
+    rate = pVibControl->getPadLowVibRate(No);
+    if (rate > mLowVibRate) {
+        mLowVibRate = rate;
+    }
+}
+
+inline void sVibration::VibControl::finish(f32 Time) {
+    if (Time > 0.001f && mFinishRno == VIB_RNO_WAIT) {
+        mFinishTime = static_cast<u32>(Time * 1000.0f);
+        mFinishTimer = 0;
+        mFinishRno = VIB_RNO_MOVE;
+    }
+}
+
+inline u32 sVibration::VibControl::getCamVibFlag() const {
+    return mCamVibFlag;
+}
+
+inline u32 sVibration::VibControl::getCamVibPriority() const {
+    return isCamVibEnable() ? mPriority : 0;
+}
+
+inline MtVector3 sVibration::VibControl::getCamVibTargetVec(u32 No) const {
+    // unproven
+    return mCamVibVec * (mCamVibTargetScale * mCamVibFadeRate[No]);
+}
+
+inline MtVector3 sVibration::VibControl::getCamVibVec(u32 No) const {
+    // unproven
+    return mCamVibVec * mCamVibFadeRate[No];
+}
+
+inline f32 sVibration::VibControl::getPadHighVibRate(u32 No) const {
+    // unproven
+    return mPadVibFadeRate[No] * mPadHighVibRate;
+}
+
+inline f32 sVibration::VibControl::getPadLowVibRate(u32 No) const {
+    // unproven
+    return mPadVibFadeRate[No] * mPadLowVibRate;
+}
+
+inline u32 sVibration::VibControl::getPadVibFlag() const {
+    return mPadVibFlag;
+}
+
+inline u32 sVibration::VibControl::getPadVibPriority() const {
+    return isPadVibEnable() ? mPriority : 0;
+}
+
+inline u32 sVibration::VibControl::getPriority() const {
+    return mPriority;
+}
+
+inline u32 sVibration::VibControl::getVibrationId() const {
+    return mVibrationId;
+}
+
+inline bool sVibration::VibControl::isCamVibEnable() const {
+    return (mEnableFlag & ENABLE_FLAG_CAMVIB) != 0;
+}
+
+inline bool sVibration::VibControl::isEnable() const {
+    return mEnableFlag != 0;
+}
+
+inline bool sVibration::VibControl::isPadVibEnable() const {
+    return (mEnableFlag & ENABLE_FLAG_PADVIB) != 0;
+}
+
+inline sVibration::VibFlag::VibFlag() : mFlag(0) {
+}
+
+inline sVibration::VibFlag::VibFlag(u32 PadFlag, u32 ViewFlag) : mFlag(PadFlag | (ViewFlag << 16)) {
+}
 
 inline void* sVibration::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::sVibration::DTI)->memAlloc(sz, align, ::sVibration::DTI.::MtDTI::mID);

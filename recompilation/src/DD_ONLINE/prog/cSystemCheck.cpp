@@ -1,10 +1,14 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cSystemCheck.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtString.h"
 #include "../../XFramework/cResource.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUIMessage.h"
 #include "sArchiveManager.h"
@@ -32,7 +36,6 @@ __attribute__((weak)) bool cSystemCheck::createSystemWindow(u32 msgNo) {
 }
 
 bool cSystemCheck::checkFreeSpace() {
-    // Approximate from the ELF
     switch (mRno2) {
         case 0:
         {
@@ -105,7 +108,7 @@ bool cSystemCheck::checkFreeSpace() {
     }
 }
 
-__attribute__((weak)) void cSystemCheck::setValueParam(uGUISystemMsg* pMsg, s32 Val) {
+void cSystemCheck::setValueParam(uGUISystemMsg* pMsg, s32 Val) {
     if (pMsg == nullptr || Val <= 0) {
         return;
     }
@@ -155,7 +158,6 @@ cSystemCheck::~cSystemCheck() {
 }
 
 void cSystemCheck::loadResource() {
-    // Approximate from the ELF
     if (mpSystemRes == nullptr) {
         sArchiveManager* t0 = sArchiveManager::getInstance();
         ARC_TAGID t1 = rArchiveListArray::convTagId("systemFlow");

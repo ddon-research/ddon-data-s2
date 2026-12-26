@@ -6,6 +6,7 @@
 // Dependencies
 #include "../../../../../../MT/MtObject.h"
 #include "../../../../../../MT/MtSynchronize.h"
+#include "../../../../../../MT/MtThread.h"
 #include "../httpPatch.h"
 
 // Forward declarations
@@ -16,6 +17,7 @@ class MtThread;
 
 // Declarations
 namespace via { class AutoPerfCounter; }
+namespace via { class MtThread_Request_requestThread; }
 namespace via { class Request; }
 namespace via { template <typename T> class RequestList; }
 
@@ -31,6 +33,18 @@ namespace via {
     public:
         AutoPerfCounter(MT_CTSTR mes);
         ~AutoPerfCounter();
+    };
+}  // namespace via
+
+namespace via {
+    class MtThread_Request_requestThread : public ::MtThread
+    {
+    public:
+        MtThread_Request_requestThread(via::Request* ptr, u32 stack_size, void* context, MT_CTSTR name);
+        virtual ~MtThread_Request_requestThread() {}
+        virtual void execute(void* pcontext);  // vtable slot 6
+    public:
+        via::Request* mpInstance;  // offset: 0x70
     };
 }  // namespace via
 
@@ -103,4 +117,41 @@ namespace via {
 template <typename T>
 void via::RequestList<T>::request() {
     this->::via::Request::request();
+}
+
+template <typename T>
+inline via::RequestList<T>::RequestList(u32 semaphore_init_count, u32 semaphore_max_count, MT_CTSTR semaphore_name) : via::Request(semaphore_init_count, semaphore_max_count, semaphore_name) {
+    mList.clear();
+    mPushCallback = nullptr;
+    mPopCallback = nullptr;
+    mCallbackTemplate = nullptr;
+}
+
+template <typename T>
+inline bool via::RequestList<T>::resume(MtObject* object, RequestListCallback callback, MT_CTSTR thread_name, void* argument_ptr) {
+    MtAutoCriticalSection lock(&this->mMutex);
+    if (this->isResume()) {
+        return false;
+    }
+    this->mObject = object;
+    mCallbackTemplate = callback;
+    if (this->mObject == nullptr) {
+        return false;
+    }
+    return via::Request::resume(thread_name, argument_ptr);
+}
+
+template <typename T>
+inline void via::RequestList<T>::setDataPopEvent(RequestListUpdateEvent event) {
+    mPopCallback = event;
+}
+
+template <typename T>
+inline void via::RequestList<T>::setDataPushEvent(RequestListUpdateEvent event) {
+    mPushCallback = event;
+}
+
+inline bool via::Request::isResume() const {
+    // unproven
+    return mResume;
 }

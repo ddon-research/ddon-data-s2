@@ -13,10 +13,14 @@ class MtCapsule;
 class MtCylinder;
 class MtOBB;
 class MtSphere;
+class cpRigidBody;
 namespace nPhysics { struct AABB; }
 namespace nPhysics { namespace Math { class Matrix; } }
 namespace nPhysics { namespace Math { class Vector3; } }
+namespace nPhysics { class Phantom; }
+namespace nPhysics { class RigidBody; }
 namespace nPhysics { class SHAPE; }
+namespace nPhysics { class System; }
 
 // Declarations
 namespace nPhysics { class SHAPES; }
@@ -28,6 +32,10 @@ using u32 = unsigned int;
 namespace nPhysics {
     class SHAPES
     {
+        friend class ::cpRigidBody;
+        friend class nPhysics::Phantom;
+        friend class nPhysics::RigidBody;
+        friend class nPhysics::System;
     public:
         SHAPES();
         ~SHAPES();
@@ -61,3 +69,13 @@ namespace nPhysics {
         static const u32 MAX_OBJECT = 4;
     };
 }  // namespace nPhysics
+
+inline nPhysics::SHAPES::SHAPES() {
+    NumShape = 0;
+    ScrollType = 2147483647;
+    ScrollFilter = 1073741823;
+}
+
+inline nPhysics::Math::Vector3 nPhysics::SHAPES::get_velocity() const {
+    return Velocity;
+}

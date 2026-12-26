@@ -18,14 +18,14 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) void rArchive::usage() {
+void rArchive::usage() {
 }
 
 const MtDTI& rArchive::getDTI() const {
     return rArchive::DTI;
 }
 
-__attribute__((weak)) bool rArchive::load(MtStream& in) {
+bool rArchive::load(MtStream& in) {
     ARCHIVE_HDR hdr;
     if (in.read(&hdr, sizeof(hdr)) != sizeof(hdr)) {
         return false;
@@ -262,16 +262,16 @@ rArchive::~rArchive() {
     mbCrypted = 0;
 }
 
-__attribute__((weak)) void rArchive::setResource(cResource*, u32) {
+void rArchive::setResource(cResource*, u32) {
 }
 
-__attribute__((weak)) void rArchive::setResourceNum(u32) {
+void rArchive::setResourceNum(u32) {
 }
 
-__attribute__((weak)) void rArchive::setResourceTotalSize(u32) {
+void rArchive::setResourceTotalSize(u32) {
 }
 
-__attribute__((weak)) u32 rArchive::getResourceTotalSize() {
+u32 rArchive::getResourceTotalSize() {
     u32 size = 0;
     u32 n = getResourceNum();
     for (u32 i = 0; i < n; ++i) {
@@ -287,10 +287,6 @@ __attribute__((weak)) u32 rArchive::getResourceTotalSize() {
     }
     return size;
 }
-
-inline rArchive::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rArchive::MyDTI rArchive::DTI("rArchive", &::cResource::DTI, 152ul, 0u, 0u);
 
 MtObject* rArchive::mpPathFilterOwner;
 
@@ -316,7 +312,7 @@ bool rArchive::DecompressStream::isReadable() {
     return true;
 }
 
-__attribute__((weak)) u32 rArchive::DecompressStream::read(void* pbuf, u32 bufsize) {
+u32 rArchive::DecompressStream::read(void* pbuf, u32 bufsize) {
     if (bufsize == 0) {
         return 0;
     }
@@ -418,16 +414,12 @@ u32 rArchive::DecompressStream::getLength() {
     return mOrgSize;
 }
 
-__attribute__((weak)) void rArchive::DecompressStream::close() {
+void rArchive::DecompressStream::close() {
     inflateEnd(&mZStream);
     mpIn->flush();
 }
 
-inline rArchive::DecompressStream::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rArchive::DecompressStream::MyDTI rArchive::DecompressStream::DTI("rArchive::DecompressStream", &::MtStream::DTI, 200ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* rArchive::DecompressStream::MyDTI::newInstance() const {
+MtObject* rArchive::DecompressStream::MyDTI::newInstance() const {
     return new (16u) rArchive::DecompressStream(nullptr, nullptr);
 }
 
@@ -480,7 +472,7 @@ void rArchive::CipherStream::flush() {
     mCi.initializeBF();
 }
 
-__attribute__((weak)) u32 rArchive::CipherStream::read(void* buf, u32 bufsiz) {
+u32 rArchive::CipherStream::read(void* buf, u32 bufsiz) {
     if (mpSt == nullptr) {
         return 0;
     }
@@ -496,7 +488,7 @@ u32 rArchive::CipherStream::readAsync(void* buf, u32 bufsize) {
     return read(buf, bufsize);
 }
 
-__attribute__((weak)) void rArchive::CipherStream::readWait() {
+void rArchive::CipherStream::readWait() {
 }
 
 u32 rArchive::CipherStream::write(const void* buf, u32 bufsiz) {
@@ -532,4 +524,12 @@ void rArchive::CipherStream::skip(u32 size) {
     }
     mpSt->skip(size);
 }
+
+inline rArchive::DecompressStream::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rArchive::DecompressStream::MyDTI rArchive::DecompressStream::DTI("rArchive::DecompressStream", &::MtStream::DTI, 200ul, 0u, 0u);
+
+inline rArchive::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rArchive::MyDTI rArchive::DTI("rArchive", &::cResource::DTI, 152ul, 0u, 0u);
 

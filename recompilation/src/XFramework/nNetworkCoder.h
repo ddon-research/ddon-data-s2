@@ -10,6 +10,7 @@
 class MtMemoryStream;
 class MtStream;
 namespace nNetwork { class ProtocolStandard; }
+namespace nNetwork { class RpcNetSystem_RouteKey; }
 
 // Declarations
 namespace nNetwork { class Coder; }
@@ -36,6 +37,7 @@ using uintptr = __uintptr_t;
 namespace nNetwork {
     class Coder
     {
+        friend class nNetwork::RpcNetSystem_RouteKey;
     public:
         Coder(void* buffer, u32 bufsiz);
         Coder(MtStream& stream);
@@ -72,6 +74,7 @@ namespace nNetwork {
     class Decoder
     {
         friend class nNetwork::ProtocolStandard;
+        friend class nNetwork::RpcNetSystem_RouteKey;
     public:
         Decoder(void* buffer, u32 bufsiz);
         Decoder(MtStream& stream);
@@ -104,3 +107,78 @@ namespace nNetwork {
         bool mIsDrain;  // offset: 0x35
     };
 }  // namespace nNetwork
+
+inline void nNetwork::Coder::flushBit() {
+    if (mBitOffset != 0) {
+        writeU8(mTempBuffer);
+        mBitOffset = 0;
+    }
+}
+
+inline void nNetwork::Coder::write(const void* data_ptr, u32 data_size) {
+    // unproven
+    if (!mIsOverflow) {
+        const u32 length = mStream.getLength();
+        if (length < mStream.getPosition() + data_size) {
+            mIsOverflow = true;
+            return;
+        }
+    }
+    mStream.write(data_ptr, data_size);
+}
+
+inline void nNetwork::Coder::writeS32(s32 n) {
+    writeU32(static_cast<u32>(n));
+}
+
+inline void nNetwork::Coder::writeU8(u8 n) {
+    // unproven
+    if (!mIsOverflow) {
+        const u32 t0 = mStream.getLength();
+        if (t0 < mStream.getPosition() + 1) {
+            mIsOverflow = true;
+            return;
+        }
+    }
+    mStream.write(&n, 1);
+}
+
+inline bool nNetwork::Decoder::isDrain() const {
+    // unproven
+    return mIsDrain;
+}
+
+inline u32 nNetwork::Decoder::read(void* data_ptr, u32 data_size) {
+    // unproven
+    u32 size = mStream.read(data_ptr, data_size);
+    if (size != data_size) {
+        mIsDrain = true;
+    }
+    return size;
+}
+
+inline s8 nNetwork::Decoder::readS8() {
+    s8 val = 0;
+    if (mStream.read(&val, sizeof(val)) != sizeof(val)) {
+        mIsDrain = true;
+    }
+    return val;
+}
+
+inline u8 nNetwork::Decoder::readU8() {
+    // unproven
+    u8 val = 0;
+    if (mStream.read(&val, sizeof(val)) != sizeof(val)) {
+        mIsDrain = true;
+    }
+    return val;
+}
+
+inline u32 nNetwork::Decoder::seek(u32 offset) {
+    u32 pos = mStream.getPosition();
+    u32 next = mStream.seek(offset, MtStream::ORG_CURRENT);
+    if (pos + offset != next) {
+        mIsDrain = true;
+    }
+    return next;
+}

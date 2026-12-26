@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "sUnitExt.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -12,6 +13,9 @@
 #include "../../MT/MtPropertyList.h"
 #include "../../XFramework/cSystem.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "sBakingJointOrder.h"
 #include "../../XFramework/sMain.h"
 #include "../../XFramework/sUnit.h"
@@ -31,9 +35,9 @@ void* sUnitExt::operator new(size_t sz, u32 align) {
 sUnitExt::~sUnitExt() {
 }
 
-__attribute__((weak)) void sUnitExt::move() {
-    DDON_STUB("sUnitExt::move")
-    /* stub */
+void sUnitExt::move() {
+    mCCRFUD.move();
+    sUnit::move();
 }
 
 void sUnitExt::move(MOVE_LINE n) {
@@ -164,13 +168,21 @@ MtUI* sUnitExt::createUI(MtProperty& prop) {
     return this->sUnit::createUI(prop);
 }
 
-__attribute__((weak)) void sUnitExt::unitAllUpdatePtrSingle() {
-    DDON_STUB("sUnitExt::unitAllUpdatePtrSingle")
-    /* stub */
+void sUnitExt::unitAllUpdatePtrSingle() {
+    for (u32 i = 0; i < mDDOModelArray.length(); i++) {
+        mDDOModelArray[i]->updateEfcHandle();
+    }
+    const u32 nLine = getLineNum();
+    for (u32 i = 0; i < nLine; i++) {
+        cUnit* pUnit = getTopUnit(static_cast<MOVE_LINE>(i));
+        while (pUnit) {
+            pUnit->updatePtr();
+            pUnit = pUnit->getNextUnit();
+        }
+    }
 }
 
 void sUnitExt::evAddUnit(cUnit& unit) {
-    // Approximate from the ELF
     const MtDTI& t0 = unit.getDTI();
     MT_CTSTR v0_1 = uDDOModel::DTI.mName;
     for (const MtDTI* v0_0 = &t0;;) {
@@ -202,9 +214,10 @@ void sUnitExt::evAddUnit(cUnit& unit) {
     }
 }
 
-__attribute__((weak)) void sUnitExt::evRemoveUnit(cUnit& unit) {
-    DDON_STUB("sUnitExt::evRemoveUnit")
-    /* stub */
+void sUnitExt::evRemoveUnit(cUnit& unit) {
+    if (unit.isKindOf(::uDDOModel::DTI)) {
+        mDDOModelArray.erase(static_cast<uDDOModel*>(&unit));
+    }
 }
 
 static auto ddon_emit_0x01acfb30 __attribute__((used)) = &sUnitExt::getCommandCacheFlag;

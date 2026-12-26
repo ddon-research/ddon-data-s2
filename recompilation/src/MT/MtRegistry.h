@@ -86,3 +86,8 @@ public:
 private:
     static MtRegistry mInstance;
 };
+
+inline MtRegistry* MtRegistry::getInstance() {
+    // unproven
+    return &mInstance;
+}

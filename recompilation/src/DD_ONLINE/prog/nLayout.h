@@ -241,6 +241,57 @@ inline nLayout::stSplitID::stSplitID() {
     this->mSplitID = 0;
 }
 
+inline nLayout::U_KIND nLayout::getUniqueIDKind(u32 uniqueId) {
+    return static_cast<nLayout::U_KIND>(uniqueId & 7u);
+}
+
+inline nLayout::stLayoutID& nLayout::stLayoutID::operator=(const nLayout::stLayoutID& r) {
+    this->mLayoutID = r.mLayoutID;
+    return *this;
+}
+
+inline bool nLayout::stLayoutID::operator==(const nLayout::stLayoutID& r) const {
+    // unproven
+    return mLayoutID == r.mLayoutID;
+}
+
+inline nLayout::stLayoutID::stLayoutID(const nLayout::stLayoutID& layoutID) {
+    this->mLayoutID = layoutID.mLayoutID;
+}
+
+inline nLayout::stLayoutID::stLayoutID(u32 area, u32 group) {
+    this->mArea = area;
+    this->mGroup = group;
+}
+
+inline nLayout::stSplitID& nLayout::stSplitID::operator=(const nLayout::stSplitID& r) {
+    this->mSplitID = r.mSplitID;
+    return *this;
+}
+
+inline bool nLayout::stSplitID::operator==(const nLayout::stSplitID& r) const {
+    // unproven
+    return mSplitID == r.mSplitID;
+}
+
+inline nLayout::stSplitID::stSplitID(const nLayout::stSplitID& layoutID) {
+    mSplitID = layoutID.mSplitID;
+}
+
+inline nLayout::stSplitID::stSplitID(u32 x, u32 z) {
+    this->mSplitX = x;
+    this->mSplitZ = z;
+}
+
+inline nLayout::stUniqueID::stUniqueID(nLayout::U_KIND kind, u32 layoutGroup, u32 layoutId, s32 stageId) {
+    mKind = kind;
+    mStageId = stageId;
+    mLayoutGroup = layoutGroup;
+    mLayoutId = layoutId;
+    mInnerId = 0;
+    mReserve = 1;
+}
+
 inline nLayout::stUniqueID::stUniqueID(u32 id) {
     mUniqueId = id;
     mReserve = 1;

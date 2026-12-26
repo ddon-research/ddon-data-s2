@@ -24,6 +24,7 @@ class cLayoutSetOm;
 namespace nLayout { struct stLayoutID; }
 namespace nLayout { struct stSplitID; }
 class rLayout;
+class sSetManager;
 
 // Declarations
 class cLayoutSet;
@@ -41,6 +42,7 @@ class cLayoutSet : public MtObject
     friend class cLayoutSetEnemy;
     friend class cLayoutSetNpc;
     friend class cLayoutSetOm;
+    friend class sSetManager;
 public:
     enum STATE
     {
@@ -247,9 +249,21 @@ inline cLayoutSet::cUnitData::cUnitData() {
     this->mpSetInfo = nullptr;
 }
 
+inline const rLayout::SetInfo* cLayoutSet::cUnitData::getSetInfo() const {
+    return this->mpSetInfo;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline void* cLayoutSet::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cLayoutSet::DTI)->memAlloc(sz, align, ::cLayoutSet::DTI.::MtDTI::getID());
+}
+
+inline void cLayoutSet::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cLayoutSet::DTI)->memFree(p_addr);
+}
 
 inline void* cLayoutSet::cUnitData::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cLayoutSet::cUnitData::DTI)->memAlloc(sz, align, ::cLayoutSet::cUnitData::DTI.::MtDTI::getID());

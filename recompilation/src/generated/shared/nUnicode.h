@@ -40,3 +40,19 @@ namespace nUnicode {
     u32 ConvertUtf8toUcs16(MT_WSTR wdst, MT_CTSTR src, u32 maxCharacterCount);
 
 }  // namespace nUnicode
+
+inline u32 nUnicode::GetCharForwardLength(MT_WCHAR c) {
+    // unproven
+    return GetCharType(c) == CHARACTER_TYPE_SURROGATE_UPPER ? 2 : 1;
+}
+
+inline nUnicode::CHARACTER_TYPE nUnicode::GetCharType(MT_WCHAR c) {
+    // unproven
+    CHARACTER_TYPE char_type = CHARACTER_TYPE_NORMAL;
+    if ((c & 0xfc00) == 0xd800) {
+        char_type = CHARACTER_TYPE_SURROGATE_UPPER;
+    } else if ((c & 0xfc00) == 0xdc00) {
+        char_type = CHARACTER_TYPE_SURROGATE_LOWER;
+    }
+    return char_type;
+}

@@ -48,6 +48,7 @@ class cSetInfoOmBowlOfLife;
 class cSetInfoOmCtrl;
 class cSetInfoOmGather;
 class cSetInfoOmTreasureBox;
+namespace nCollision { class cGeometryExpansion; }
 namespace nCollision { class cObjectBase; }
 namespace nZone { class ShapeInfoAABB; }
 namespace nZone { class ShapeInfoArea; }
@@ -60,11 +61,17 @@ namespace nZone { class ShapeInfoOBB; }
 namespace nZone { class ShapeInfoPanel; }
 namespace nZone { class ShapeInfoPoint; }
 namespace nZone { class ShapeInfoSphere; }
+namespace rAcquirement { class rNormalSkillData; }
+class rAreaMasterSpotData;
 class rAttackParam;
-class rCharacterEditColorDef;
+class rEmCategory;
+class rEmResTable;
 class rHumanEnemyParam;
 class rJointOrder;
 class rJumpParamTbl;
+class rMetaSet;
+class rNpcLedgerList;
+class rOcdPriorityParam;
 class rPrologueHmStatus;
 class rReaction;
 class rShopGoods;
@@ -130,6 +137,7 @@ class MtDataReader
     friend class cSetInfoOmCtrl;
     friend class cSetInfoOmGather;
     friend class cSetInfoOmTreasureBox;
+    friend class nCollision::cGeometryExpansion;
     friend class nCollision::cObjectBase;
     friend class nZone::ShapeInfoAABB;
     friend class nZone::ShapeInfoArea;
@@ -142,11 +150,17 @@ class MtDataReader
     friend class nZone::ShapeInfoPanel;
     friend class nZone::ShapeInfoPoint;
     friend class nZone::ShapeInfoSphere;
+    friend class rAcquirement::rNormalSkillData;
+    friend class rAreaMasterSpotData;
     friend class rAttackParam;
-    friend class rCharacterEditColorDef;
+    friend class rEmCategory;
+    friend class rEmResTable;
     friend class rHumanEnemyParam;
     friend class rJointOrder;
     friend class rJumpParamTbl;
+    friend class rMetaSet;
+    friend class rNpcLedgerList;
+    friend class rOcdPriorityParam;
     friend class rPrologueHmStatus;
     friend class rReaction;
     friend class rShopGoods;
@@ -192,15 +206,6 @@ public:
     static const s32 DEFAULT_BUFFERSIZE = 4096;
 };
 
-inline u8 MtDataReader::readU8() {
-    if ((this->mSeekPt >= this->mBufsiz) && !this->::MtDataReader::refill()) {
-        return 0;
-    }
-    u8 n = this->mBuffer[this->mSeekPt];
-    this->mSeekPt = this->mSeekPt + 1u;
-    return n;
-}
-
 inline u32 MtDataReader::getLength() {
     return mStream.getLength();
 }
@@ -214,6 +219,15 @@ inline s8 MtDataReader::readS8() {
         return 0;
     }
     s8 n = static_cast<s8>(this->mBuffer[this->mSeekPt]);
+    this->mSeekPt = this->mSeekPt + 1u;
+    return n;
+}
+
+inline u8 MtDataReader::readU8() {
+    if ((this->mSeekPt >= this->mBufsiz) && !this->::MtDataReader::refill()) {
+        return 0;
+    }
+    u8 n = *(this->mBuffer + this->mSeekPt);
     this->mSeekPt = this->mSeekPt + 1u;
     return n;
 }

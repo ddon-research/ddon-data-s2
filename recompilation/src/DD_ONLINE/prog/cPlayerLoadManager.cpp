@@ -2,6 +2,7 @@
 #include <new>
 #include <stdio.h>
 #include <string.h>
+#include <system_error>
 #include "cPlayerLoadManager.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -24,9 +25,12 @@
 #include "cpEffectProvider.h"
 #include "cpEquip.h"
 #include "cpRootComponent.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "../../generated/shared/nHumanArchive.h"
 #include "nHumanMsg.h"
 #include "nLayout.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../generated/shared/nWeapon.h"
 #include "rArchiveListArray.h"
 #include "rCharacterEdit.h"
@@ -52,7 +56,6 @@
 #include "uArmor.h"
 #include "uControl.h"
 #include "uControlNpc.h"
-#include "uDDOModel.h"
 #include "uHuman.h"
 #include "uHumanEnemy.h"
 #include "../../XFramework/uModel.h"
@@ -111,17 +114,17 @@ const MtDTI& cPlayerLoadManager::getDTI() const {
 }
 
 cPlayerLoadManager::cPlayerLoadManager() {
-    DDON_STUB("cPlayerLoadManager::cPlayerLoadManager")
-    /* stub */
+    mPlayerLoadStatus = 0;
+    mReqData = 0;
+    mIsJobChange = false;
+    mFlagCsLoadRequest = false;
 }
 
 cPlayerLoadManager::~cPlayerLoadManager() {
-    DDON_STUB("cPlayerLoadManager::~cPlayerLoadManager")
-    /* stub */
+    returnTicket();
 }
 
 void cPlayerLoadManager::createWeaponEx(uHuman* pPl, u32 index, nWeapon::WEAPON_CATEGORY wepCategory, cWeaponResTable* pWepResData, u8 partsPatern, s8 colorPatern) {
-    // Approximate from the ELF
     bool t0 = cEquipData::isWepCategory(static_cast<nCharacterData::EQUIP_SLOT_TYPE>(index));
     if (pWepResData == nullptr) {
         return;
@@ -166,9 +169,53 @@ void cPlayerLoadManager::createWeaponEx(uHuman* pPl, u32 index, nWeapon::WEAPON_
     }
 }
 
-__attribute__((weak)) void cPlayerLoadManager::createProtectorEx(uHuman* pPl, u32 slot, cWeaponResTable* pWepResData, u8 partsPatern, s8 colorPatern) {
-    DDON_STUB("cPlayerLoadManager::createProtectorEx")
-    /* stub */
+void cPlayerLoadManager::createProtectorEx(uHuman* pPl, u32 slot, cWeaponResTable* pWepResData, u8 partsPatern, s8 colorPatern) {
+    bool t0 = cEquipData::isArmorCategory(static_cast<nCharacterData::EQUIP_SLOT_TYPE>(slot));
+    if (pWepResData == nullptr) {
+        return;
+    }
+    if (!t0) {
+        return;
+    }
+    u32 index = cEquipData::convEquipCateArmorToIndex(static_cast<nCharacterData::EQUIP_SLOT_TYPE>(slot));
+    if (slot == 15) {
+        uWeapon* pWeapon = uWeapon::createWeaponModel(nWeapon::OTHER_MODEL_INDEX_LANTERN, pWepResData, static_cast<uModel*>(pPl), partsPatern, colorPatern);
+        if (pWeapon != nullptr) {
+            if (pPl->mpEquip != nullptr) {
+                pPl->mpEquip->setLantern(pWeapon);
+                pWeapon->mDDOModelFlag = 2;
+            }
+        }
+    } else {
+        if (pPl->uDDOModel::mIsHumanEnemy) {
+            uHumanEnemy* pEm = static_cast<uHumanEnemy*>(pPl);
+            if (pEm->isMontageRandom()) {
+                uArmor* t1 = uArmor::createArmorModelHumanEnemy(pWepResData, static_cast<uModel*>(pPl));
+                if (t1 != nullptr) {
+                    if (pPl->mpEquip != nullptr) {
+                        pPl->mpEquip->setArmor(index, t1);
+                        t1->mDDOModelFlag = 2;
+                    }
+                }
+            } else {
+                uArmor* t2 = uArmor::createArmorModel(pWepResData, static_cast<uModel*>(pPl), partsPatern, colorPatern);
+                if (t2 != nullptr) {
+                    if (pPl->mpEquip != nullptr) {
+                        pPl->mpEquip->setArmor(index, t2);
+                        t2->mDDOModelFlag = 2;
+                    }
+                }
+            }
+        } else {
+            uArmor* t2 = uArmor::createArmorModel(pWepResData, static_cast<uModel*>(pPl), partsPatern, colorPatern);
+            if (t2 != nullptr) {
+                if (pPl->mpEquip != nullptr) {
+                    pPl->mpEquip->setArmor(index, t2);
+                    t2->mDDOModelFlag = 2;
+                }
+            }
+        }
+    }
 }
 
 void cPlayerLoadManager::setWeaponMotSe(uHuman* pHuman, u32 index, u32 itemId, u32 sex) {
@@ -203,7 +250,6 @@ void cPlayerLoadManager::setWeaponMotSe(uHuman* pHuman, u32 index, u32 itemId, u
 }
 
 void cPlayerLoadManager::setWeaponEPV(uHuman* pHuman, u32 index, u32 itemId) {
-    // Approximate from the ELF
     rItemList::rItemParam* pParam = sItemManager::getInstance()->getItemParam(itemId);
     if (pParam == nullptr) {
         return;
@@ -232,7 +278,6 @@ __attribute__((weak)) void cPlayerLoadManager::setProtectorSeType(uHuman* pHuman
 }
 
 bool cPlayerLoadManager::isPlLoad(cContextInstance* pContext) {
-    // Approximate from the ELF
     if (pContext != nullptr) {
         if (!cContextInterface::getContextEquip(pContext).isEquipChangeAll(static_cast<u8>(1), true)) {
             if (cContextInterface::getHumanType(pContext) == 1) {
@@ -409,7 +454,6 @@ cWeaponResTable* cPlayerLoadManager::getWeaponArcTagEx(u16 wepId, u32 sex) {
 }
 
 bool cPlayerLoadManager::isLoadFinish() {
-    // Approximate from the ELF
     u32 i = 0;
     bool b2_0;
     for (;;) {
@@ -428,9 +472,11 @@ bool cPlayerLoadManager::isLoadFinish() {
     return b2_0;
 }
 
-__attribute__((weak)) void cPlayerLoadManager::returnTicket() {
-    DDON_STUB("cPlayerLoadManager::returnTicket")
-    /* stub */
+void cPlayerLoadManager::returnTicket() {
+    for (u32 i = 0; i < 46; i++) {
+        returnTicketOnly(i);
+    }
+    setLoadStatus(0);
 }
 
 __attribute__((weak)) void cPlayerLoadManager::loadComplete(uHuman* pPl, cContextInstHm* pContext) {
@@ -438,9 +484,42 @@ __attribute__((weak)) void cPlayerLoadManager::loadComplete(uHuman* pPl, cContex
     /* stub */
 }
 
-__attribute__((weak)) void cPlayerLoadManager::killWeapon(uHuman* pPl, cContextInstance* pContext) {
-    DDON_STUB("cPlayerLoadManager::killWeapon")
-    /* stub */
+void cPlayerLoadManager::killWeapon(uHuman* pPl, cContextInstance* pContext) {
+    u32 max = cEquipData::getEquipCategoryNum();
+    for (u32 i = 0; i < max; i++) {
+        nCharacterData::EQUIP_SLOT_TYPE equipCate = cEquipData::convIndexToEquipCate(i);
+        if (sMyRoom::getInstance()->isChangePlayerWear(equipCate, pContext) || cContextInterface::getContextEquip(static_cast<cContextInstHm*>(pContext)).isEquipChange(1, equipCate, true)) {
+            if (equipCate == nCharacterData::EQUIP_SLOT_WEP_MAIN || equipCate == nCharacterData::EQUIP_SLOT_WEP_SUB || equipCate == nCharacterData::EQUIP_SLOT_LANTERN) {
+                if (pPl != nullptr) {
+                    if (pPl->mpEquip != nullptr) {
+                        if (equipCate == nCharacterData::EQUIP_SLOT_LANTERN) {
+                            pPl->mpEquip->setLantern(nullptr);
+                        } else {
+                            u32 index = cEquipData::convEquipCateWepToIndex(equipCate);
+                            pPl->mpEquip->setWeapon(index, nullptr);
+                            pPl->mpEquip->setWeapon(index + 2, nullptr);
+                        }
+                    }
+                    if (equipCate == nCharacterData::EQUIP_SLOT_LANTERN) {
+                        returnTicketOnly(cEquipData::convEquipCateToIndex(equipCate));
+                    } else {
+                        returnTicketOnly(cEquipData::convEquipCateWepToIndex(equipCate));
+                    }
+                }
+                if (equipCate != nCharacterData::EQUIP_SLOT_LANTERN) {
+                    returnTicketOnly(cEquipData::convEquipCateWepToIndex(equipCate) + 15);
+                }
+            } else {
+                if (pPl != nullptr) {
+                    if (pPl->mpEquip != nullptr) {
+                        u32 index = cEquipData::convEquipCateArmorToIndex(equipCate);
+                        pPl->mpEquip->setArmor(index, nullptr);
+                    }
+                    returnTicketOnly(cEquipData::convEquipCateToIndex(equipCate));
+                }
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void cPlayerLoadManager::requestHumanEnemyEquipRes(uHuman* pPl, cContextInstHm* pContext) {
@@ -461,8 +540,7 @@ inline cPlayerLoadManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 
 cPlayerLoadManager::MyDTI cPlayerLoadManager::DTI("cPlayerLoadManager", &::MtObject::DTI, 2968ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cPlayerLoadManager::MyDTI::newInstance() const {
-    DDON_STUB("cPlayerLoadManager::MyDTI::newInstance")
-    return nullptr;
+MtObject* cPlayerLoadManager::MyDTI::newInstance() const {
+    return new (16u) cPlayerLoadManager;
 }
 

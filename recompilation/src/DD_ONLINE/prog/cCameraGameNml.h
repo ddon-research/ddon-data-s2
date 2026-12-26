@@ -200,12 +200,18 @@ inline cCamExParamNml::cCamExParamNml() : mIsResetAngle(false), mIsResetAngleDet
     this->::cCamExParam::mType = static_cast<nCameraGame::CAMERA_TYPE>(0);
 }
 
+inline cCamExParamNml::~cCamExParamNml() {
+}
+
 inline void* cCamExParamNml2::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
 inline cCamExParamNml2::cCamExParamNml2() {
     this->::cCamExParam::mType = static_cast<nCameraGame::CAMERA_TYPE>(16);
+}
+
+inline cCamExParamNml2::~cCamExParamNml2() {
 }
 
 inline void* cCamImpNml::operator new(size_t sz, void* p_addr) {
@@ -215,6 +221,14 @@ inline void* cCamImpNml::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline f32 cCamImpNml::getDistance() {
+    f32 distance = mpParamNml->mDistance;
+    if (!mpParamNml->mDisableLargeCorrect && mIsLargeCamera) {
+        distance += 150.0f;
+    }
+    return distance;
+}
 
 inline MtAllocator* cCamExParamNml::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cCamExParamNml::DTI);

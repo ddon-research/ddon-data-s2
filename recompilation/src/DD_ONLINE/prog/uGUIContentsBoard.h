@@ -207,6 +207,30 @@ inline uGUIContentsBoard::cListItemInfo::cListItemInfo() : uGUIBase::cScrollList
 #include "../../MT/MtMemoryAllocator.h"
 #include "sQuestManagerExt.h"
 
+inline u32 uGUIContentsBoard::getQuestID() {
+    const u32 select = mList.mListCtrl.getCurrentPos();
+    if (select < mList.mListCtrl.length()) {
+        uGUIBase::cScrollListInfoBase* pInfoBase = mList.mListCtrl.getInfo(select);
+        if (pInfoBase != nullptr) {
+            cListItemInfo* pInfo = static_cast<cListItemInfo*>(pInfoBase);
+            return pInfo->mQuestId;
+        }
+    }
+    return 0;
+}
+
+inline u32 uGUIContentsBoard::getScheduleID() {
+    const u32 select = mList.mListCtrl.getCurrentPos();
+    if (select < mList.mListCtrl.length()) {
+        uGUIBase::cScrollListInfoBase* pInfoBase = mList.mListCtrl.getInfo(select);
+        if (pInfoBase != nullptr) {
+            cListItemInfo* pInfo = static_cast<cListItemInfo*>(pInfoBase);
+            return pInfo->mScheduleId;
+        }
+    }
+    return 0;
+}
+
 inline MtAllocator* uGUIContentsBoard::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIContentsBoard::DTI);
 }

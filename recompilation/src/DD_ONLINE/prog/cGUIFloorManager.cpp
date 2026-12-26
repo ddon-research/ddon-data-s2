@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "cGUIFloorManager.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -16,6 +17,9 @@
 #include "cContextInstance.h"
 #include "cContextInterface.h"
 #include "../../XFramework/cResource.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rGUIMapSetting.h"
 #include "rStageMap.h"
 #include "../../XFramework/sArea.h"
@@ -68,7 +72,6 @@ void cGUIFloorManager::createProperty(MtPropertyList& s) {
 }
 
 void cGUIFloorManager::release() {
-    // Approximate from the ELF
     if (mParamArray.size() != 0) {
         u32 v0_0 = mParamArray.size();
         unsigned int i0_3 = 0;
@@ -78,11 +81,12 @@ void cGUIFloorManager::release() {
             if (t0 == nullptr) {
                 v1_0 = v0_0;
             } else {
-                if (static_cast<cParam*>(t0)->mpRes == nullptr) {
+                cParam* pParam = static_cast<cParam*>(t0);
+                if (pParam->mpRes == nullptr) {
                     v1_0 = v0_0;
                 } else {
-                    static_cast<cParam*>(t0)->mpRes->release();
-                    static_cast<cParam*>(t0)->mpRes = nullptr;
+                    pParam->mpRes->release();
+                    pParam->mpRes = nullptr;
                     v1_0 = mParamArray.size();
                 }
             }
@@ -98,7 +102,7 @@ void cGUIFloorManager::release() {
     mIsWarpDungeon = false;
 }
 
-__attribute__((weak)) void cGUIFloorManager::add(rGUIMapSetting* pRes, s32 gropuNo) {
+void cGUIFloorManager::add(rGUIMapSetting* pRes, s32 gropuNo) {
     if (pRes != nullptr) {
         cParam* pParam = new(16) cParam();
         if (pParam != nullptr) {
@@ -121,7 +125,6 @@ __attribute__((weak)) const MtFloat2& cGUIFloorManager::getCenter(u32 idx) {
 }
 
 u32 cGUIFloorManager::getTextureNumX(u32 idx) {
-    // Approximate from the ELF
     if (idx != 0xFFFFFFFFu) {
         if (idx < mParamArray.mLength) {
             if (mParamArray.getBuffer()[static_cast<int>(idx)] != nullptr) {
@@ -141,7 +144,6 @@ u32 cGUIFloorManager::getTextureNumX(u32 idx) {
 }
 
 u32 cGUIFloorManager::getTextureNumY(u32 idx) {
-    // Approximate from the ELF
     if (idx != 0xFFFFFFFFu) {
         if (idx < mParamArray.mLength) {
             if (mParamArray.getBuffer()[static_cast<int>(idx)] != nullptr) {
@@ -161,7 +163,6 @@ u32 cGUIFloorManager::getTextureNumY(u32 idx) {
 }
 
 f32 cGUIFloorManager::getFoundationScale(u32 idx) {
-    // Approximate from the ELF
     if (idx != 0xFFFFFFFFu) {
         if (idx < mParamArray.mLength) {
             if (mParamArray.getBuffer()[static_cast<int>(idx)] != nullptr) {
@@ -181,7 +182,6 @@ f32 cGUIFloorManager::getFoundationScale(u32 idx) {
 }
 
 f32 cGUIFloorManager::getOffsetPosX(u32 idx) {
-    // Approximate from the ELF
     if (idx != 0xFFFFFFFFu) {
         if (idx < mParamArray.mLength) {
             if (mParamArray.getBuffer()[static_cast<int>(idx)] != nullptr) {
@@ -201,7 +201,6 @@ f32 cGUIFloorManager::getOffsetPosX(u32 idx) {
 }
 
 f32 cGUIFloorManager::getOffsetPosY(u32 idx) {
-    // Approximate from the ELF
     if (idx != 0xFFFFFFFFu) {
         if (idx < mParamArray.mLength) {
             if (mParamArray.getBuffer()[static_cast<int>(idx)] != nullptr) {
@@ -253,7 +252,6 @@ s32 cGUIFloorManager::getFloorBaseId(u32 idx, bool bOfs) {
 }
 
 u32 cGUIFloorManager::getHouseTopNum(u32 idx) {
-    // Approximate from the ELF
     if (idx != 0xFFFFFFFFu) {
         if (idx < mParamArray.mLength) {
             if (mParamArray.getBuffer()[static_cast<int>(idx)] != nullptr) {
@@ -273,7 +271,6 @@ u32 cGUIFloorManager::getHouseTopNum(u32 idx) {
 }
 
 s32 cGUIFloorManager::getFloorGroupNo(u32 idx) {
-    // Approximate from the ELF
     if (idx != 0xFFFFFFFFu) {
         if (idx < mParamArray.mLength) {
             return static_cast<cGUIFloorManager::cParam*>(mParamArray.getBuffer()[static_cast<int>(idx)])->getFloorGroupNo();
@@ -282,9 +279,28 @@ s32 cGUIFloorManager::getFloorGroupNo(u32 idx) {
     return -1;
 }
 
-__attribute__((weak)) void cGUIFloorManager::update() {
-    DDON_STUB("cGUIFloorManager::update")
-    /* stub */
+void cGUIFloorManager::update() {
+    if (sPlayerManager::getInstance()->getMyPlayer() != nullptr) {
+        s32 t0 = getFloorIdFromPos(sPlayerManager::getInstance()->getMyPlayer()->getWorldPos(), mHitPartsIdx, mHitIdx, mHitGroupNo, -1);
+        if (t0 == 1024) {
+            mpCurrentRes = nullptr;
+            mFloorId = 1024;
+            mPartsIndex = 0;
+            mHitPartsIdx = 0xFFFFFFFF;
+            mHitIdx = 0xFFFFFFFF;
+        } else {
+            if (mHitPartsIdx < mParamArray.mLength) {
+                mpCurrentRes = static_cast<cParam*>(mParamArray.getBuffer()[static_cast<int>(mHitPartsIdx)])->mpRes;
+            }
+            mFloorId = t0;
+            mPartsIndex = mHitPartsIdx;
+        }
+        execHitPartyCheck();
+        execHitNpcCheck();
+    } else {
+        execHitPartyCheck();
+        execHitNpcCheck();
+    }
 }
 
 __attribute__((weak)) void cGUIFloorManager::execHitPartyCheck() {
@@ -297,13 +313,66 @@ __attribute__((weak)) void cGUIFloorManager::execHitNpcCheck() {
     /* stub */
 }
 
-__attribute__((weak)) s32 cGUIFloorManager::getFloorIdFromPos(const MtVector3& vPos, u32& uHitPartsIdx, u32& uHitIdx, s32& uHitGroupNo, s32 sPartsIdx) {
-    DDON_STUB("cGUIFloorManager::getFloorIdFromPos")
-    return {};
+s32 cGUIFloorManager::getFloorIdFromPos(const MtVector3& vPos, u32& uHitPartsIdx, u32& uHitIdx, s32& uHitGroupNo, s32 sPartsIdx) {
+    u32 uHitPartsIdxNext = uHitPartsIdx;
+    u32 uHitIdxNext = uHitIdx;
+    s32 sFloorIdNext = mFloorId;
+    MtVector3 vPosChk = vPos;
+    f32 fOfsY = 0.0f;
+    f32 fOfsZ = 0.0f;
+    for (u32 i = 0; i < mParamArray.length(); i++) {
+        if (mParamArray[i]->mpRes == nullptr) {
+            continue;
+        }
+        if (sPartsIdx < 0 || i == static_cast<u32>(sPartsIdx)) {
+            for (u32 j = 0; j < mParamArray[i]->mpRes->mArray.length(); j++) {
+                rGUIMapSetting::cData* pData = mParamArray[i]->mpRes->mArray[j];
+                if (pData != nullptr && pData->mpShape != nullptr) {
+                    if (pData->mpShape->hitCheck(vPosChk)) {
+                        s32 sFloorBaseId = mParamArray[i]->mpRes->mFloorBaseId + mParamArray[i]->getFloorBaseIdOfs();
+                        s32 sFloorId = sFloorBaseId + pData->mFloorId;
+                        uHitPartsIdxNext = i;
+                        uHitIdxNext = j;
+                        uHitGroupNo = mParamArray[i]->mFloorGroupNo;
+                        sFloorIdNext = sFloorId;
+                        if (sFloorId == mFloorId) {
+                            uHitPartsIdx = i;
+                            uHitIdx = j;
+                            return sFloorId;
+                        }
+                    }
+                }
+            }
+        }
+        switch (static_cast<sGUIExt*>(sGUI::getInstance())->mMap.getMapType()) {
+        case 0:
+            if (i < static_cast<sAreaExt*>(sArea::getInstance())->getPartsNum() - 1) {
+                uStagePartsCtrl* pStagePartsCtrl = static_cast<aStage*>(sArea::getInstance()->getArea(2))->getStagePartsCtrl();
+                if (pStagePartsCtrl != nullptr) {
+                    MtVector3 vPosConnect = pStagePartsCtrl->getStartPos(i + 1);
+                    fOfsY = -vPosConnect.y;
+                    fOfsZ = -vPosConnect.z;
+                }
+            }
+            break;
+        case 3:
+            if (static_cast<sGUIExt*>(sGUI::getInstance())->getStageMap() != nullptr) {
+                if (i < static_cast<sGUIExt*>(sGUI::getInstance())->getStageMap()->getPartsNum(static_cast<sGUIExt*>(sGUI::getInstance())->mMap.getTargetStage()) - 1) {
+                    fOfsY = -static_cast<sGUIExt*>(sGUI::getInstance())->getStageMap()->getPartsOffsetY(static_cast<sGUIExt*>(sGUI::getInstance())->mMap.getTargetStage(), i + 1);
+                    fOfsZ -= static_cast<sGUIExt*>(sGUI::getInstance())->getStageMap()->getPartsSizeZLength(static_cast<sGUIExt*>(sGUI::getInstance())->mMap.getTargetStage(), i);
+                }
+            }
+            break;
+        }
+        vPosChk.y = vPos.y + fOfsY;
+        vPosChk.z = vPos.z + fOfsZ;
+    }
+    uHitPartsIdx = uHitPartsIdxNext;
+    uHitIdx = uHitIdxNext;
+    return sFloorIdNext;
 }
 
 void cGUIFloorManager::setFloorBaseIdOfs(u32 idx, s32 sFloorBaseIdOfs) {
-    // Approximate from the ELF
     if (idx == 0xFFFFFFFFu) {
         return;
     }

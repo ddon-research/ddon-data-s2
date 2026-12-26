@@ -24,6 +24,7 @@ class MtPropertyList;
 class MtString;
 class MtUI;
 class sCaplinkManager;
+class uGUIBase;
 
 // Declarations
 class cGameHttpClient;
@@ -48,6 +49,7 @@ using u64 = __uint64_t;
 class cGameHttpClient : public cHttpClient
 {
     friend class sCaplinkManager;
+    friend class sHttpClient;
 public:
     enum
     {
@@ -299,6 +301,7 @@ class sHttpClient : public cSystem
 {
     friend class cGameHttpClient;
     friend class sCaplinkManager;
+    friend class uGUIBase;
 public:
     class MyDTI;
     class cGameHttpClientInfo;
@@ -400,6 +403,9 @@ inline void* cGameHttpClient::cLoginBackDoorInfo::operator new(size_t sz, void* 
     return p_addr;
 }
 
+inline cGameHttpClient::cLoginBackDoorInfo::~cLoginBackDoorInfo() {
+}
+
 inline cGameHttpClient* cGameHttpClient::MyListener::getOwner() {
     return this->mpOwner;
 }
@@ -434,12 +440,75 @@ inline cGameHttpClient* sHttpClient::cGameHttpClientInfo::getClient() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline cGameHttpClient::cGameHttpClient() : mStream(4096u, MtMemoryStream::MODE_WRITE | MtMemoryStream::MODE_EXPAND, nullptr) {
+    // unproven
+    mHandle = 0;
+    init();
+}
+
+inline MtAllocator* cGameHttpClient::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cGameHttpClient::DTI);
+}
+
+inline void cGameHttpClient::move() {
+    cHttpClient::move();
+    mReqElapsedTime = static_cast<f32>(static_cast<s32>((static_cast<u32>(MtNetTime::mInstance.getTotalTime()) - static_cast<u32>(mReqStartTime)) / 1000));
+    openingServerFlow();
+}
+
+inline void* cGameHttpClient::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cGameHttpClient::DTI.getID());
+}
+
+inline cGameHttpClient::MyListener::MyListener() : mpOwner(nullptr) {
+}
+
+inline cGameHttpClient::cLoginBackDoorInfo::cLoginBackDoorInfo() : mState(0u), mMode(0u) {
+}
+
+inline MtAllocator* cGameHttpClient::cLoginBackDoorInfo::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cGameHttpClient::cLoginBackDoorInfo::DTI);
+}
+
+inline void* cGameHttpClient::cLoginBackDoorInfo::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cGameHttpClient::cLoginBackDoorInfo::DTI.getID());
+}
+
+inline cGameHttpClient::cLoginBackDoorInfo::stLoginServer::stLoginServer() : mPort(0u) {
+}
+
+inline cGameHttpClient* sHttpClient::getClient(u32 handle) {
+    return mClientList[handle].getClient();
+}
+
+inline sHttpClient::cGameHttpClientInfo::cGameHttpClientInfo() : mpHttp(nullptr), mErrorCode(0) {
+}
+
+inline void sHttpClient::cGameHttpClientInfo::release() {
+    if (mpHttp != nullptr) {
+        delete mpHttp;
+        mpHttp = nullptr;
+    }
+}
+
+inline sHttpClient::cGameHttpClientInfo::~cGameHttpClientInfo() {
+    release();
+}
+
 inline void cGameHttpClient::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cGameHttpClient::DTI)->memFree(p_addr);
 }
 
+inline void cGameHttpClient::cLoginBackDoorInfo::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cGameHttpClient::cLoginBackDoorInfo::DTI)->memFree(p_addr);
+}
+
 inline void* cGameHttpClient::cServerEnvironmentInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cGameHttpClient::cServerEnvironmentInfo::DTI)->memAlloc(sz, align, ::cGameHttpClient::cServerEnvironmentInfo::DTI.::MtDTI::getID());
+}
+
+inline void cGameHttpClient::cServerEnvironmentInfo::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cGameHttpClient::cServerEnvironmentInfo::DTI)->memFree(p_addr);
 }
 
 inline MtAllocator* sHttpClient::getAllocator() {

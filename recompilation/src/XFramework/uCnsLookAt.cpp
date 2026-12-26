@@ -9,22 +9,40 @@
 #include "cDraw.h"
 #include "cResource.h"
 #include "cUnit.h"
+#include "rCnsLookAt.h"
 #include "uConstraint.h"
 #include "uModel.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) void uCnsLookAt::usage() {
+void uCnsLookAt::usage() {
 }
 
 const MtDTI& uCnsLookAt::getDTI() const {
     return uCnsLookAt::DTI;
 }
 
+uCnsLookAt::uCnsLookAt() {
+    mDir = 2;
+    mUp = 1;
+    mJoint = 0;
+    mTargetPos = MtVector3::Zero;
+    mTargetWPos = MtVector3::Zero;
+    mpTargetModel = nullptr;
+    mTargetJointNo = 0xff;
+    mpCnsLookAtRes = nullptr;
+    mType = 0;
+    setDirection(mDir);
+    setUpvector(mUp);
+}
+
 uCnsLookAt::~uCnsLookAt() {
-    DDON_STUB("uCnsLookAt::~uCnsLookAt")
-    /* stub */
+    if (mpCnsLookAtRes == nullptr) {
+        return;
+    }
+    mpCnsLookAtRes->release();
+    mpCnsLookAtRes = nullptr;
 }
 
 void uCnsLookAt::createProperty(MtPropertyList& s) {
@@ -52,7 +70,7 @@ void uCnsLookAt::move() {
     this->uConstraint::move();
 }
 
-__attribute__((weak)) void uCnsLookAt::draw(cDraw* pDraw) {
+void uCnsLookAt::draw(cDraw* pDraw) {
 }
 
 void uCnsLookAt::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
@@ -69,14 +87,32 @@ __attribute__((weak)) void uCnsLookAt::adjust(uModel::Joint* pJnt, uModel* pMode
     /* stub */
 }
 
-__attribute__((weak)) void uCnsLookAt::setResource(cResource* pRes) {
-    DDON_STUB("uCnsLookAt::setResource")
-    /* stub */
+void uCnsLookAt::setResource(cResource* pRes) {
+    if (pRes != nullptr) {
+        const MtDTI& t0 = pRes->getDTI();
+        MT_CTSTR v0_1 = rCnsLookAt::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 == v0_0->mName) {
+                setCnsLookAtRes(static_cast<rCnsLookAt*>(pRes));
+                return;
+            } else {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            }
+        }
+    } else {
+        if (mpCnsLookAtRes != nullptr) {
+            mpCnsLookAtRes->release();
+            mpCnsLookAtRes = nullptr;
+        }
+    }
 }
 
-__attribute__((weak)) cResource* uCnsLookAt::getResource() {
-    DDON_STUB("uCnsLookAt::getResource")
-    return nullptr;
+cResource* uCnsLookAt::getResource() {
+    return mpCnsLookAtRes;
 }
 
 void uCnsLookAt::remove() {
@@ -101,7 +137,6 @@ uModel::Joint* uCnsLookAt::getDependentJoint(u32 Idx) {
 }
 
 void uCnsLookAt::evSetJoints(uModel::Joint* * pJnts, u32 Num) {
-    // Approximate from the ELF
     if (Num == 0) {
         return;
     }
@@ -119,13 +154,47 @@ void uCnsLookAt::set(uModel* pModel, rCnsLookAt* pRes, uModel* pTargetModel) {
     setCnsLookAtRes(pRes);
 }
 
-__attribute__((weak)) void uCnsLookAt::setCnsLookAtRes(rCnsLookAt* pRes) {
-    DDON_STUB("uCnsLookAt::setCnsLookAtRes")
-    /* stub */
+void uCnsLookAt::setCnsLookAtRes(rCnsLookAt* pRes) {
+    if (pRes == mpCnsLookAtRes) {
+        return;
+    }
+    if (mpCnsLookAtRes != nullptr) {
+        mpCnsLookAtRes->release();
+        mpCnsLookAtRes = nullptr;
+    }
+    mpCnsLookAtRes = pRes;
+    if (pRes == nullptr) {
+        return;
+    }
+    pRes->addRef();
+    this->uConstraint::setResource(static_cast<cResource*>(pRes));
+    u8 t0 = pRes->mData.dir;
+    unsigned int t1 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 200);
+    mDir = t0;
+    mUp = pRes->mData.up;
+    u8 t2 = pRes->mData.jointNo;
+    if (uConstraint::checkJointNo(getModel(), t2)) {
+        mJoint = t2;
+        update();
+        mTargetJointNo = pRes->mData.targetJointNo;
+        f32 t3 = pRes->mData.targetPos.y;
+        f32 t4 = pRes->mData.targetPos.z;
+        mTargetPos.x = pRes->mData.targetPos.x;
+        mTargetPos.y = t3;
+        mTargetPos.z = t4;
+        mTargetPos.pad_ = 0.0f;
+    } else {
+        mTargetJointNo = pRes->mData.targetJointNo;
+        f32 t3 = pRes->mData.targetPos.y;
+        f32 t4 = pRes->mData.targetPos.z;
+        mTargetPos.x = pRes->mData.targetPos.x;
+        mTargetPos.y = t3;
+        mTargetPos.z = t4;
+        mTargetPos.pad_ = 0.0f;
+    }
 }
 
 bool uCnsLookAt::setJoint(u32 JntNo) {
-    // Approximate from the ELF
     if (uConstraint::checkJointNo(getModel(), static_cast<s32>(JntNo))) {
         mJoint = JntNo;
         update();
@@ -137,90 +206,30 @@ bool uCnsLookAt::setJoint(u32 JntNo) {
 
 static auto ddon_emit_0x01b67620 __attribute__((used)) = &uCnsLookAt::getJoint;
 
-__attribute__((weak)) MtVector3 uCnsLookAt::getTargetWPos() {
-    DDON_STUB("uCnsLookAt::getTargetWPos")
-    __builtin_unreachable();
+MtVector3 uCnsLookAt::getTargetWPos() {
+    MtVector3 wpos = mTargetPos;
+    if (mpTargetModel != nullptr) {
+        uModel::Joint* joint = mpTargetModel->getJointFromNo(mTargetJointNo);
+        if (joint != nullptr) {
+            wpos = wpos.transform(joint->mWmat);
+        } else {
+            wpos = wpos.transform(mpTargetModel->getWorldMatrix(-1));
+        }
+    }
+    return wpos;
 }
 
 void uCnsLookAt::setTargetWPos(const MtVector3& pos) {
-    // Approximate from the ELF
-    const f32 t0 = pos.x;
-    const f32 t1 = pos.y;
-    const f32 t2 = pos.z;
-    uModel* t3 = mpTargetModel;
-    if (t3 != nullptr) {
-        u32 t4 = mTargetJointNo;
-        const u8* t5 = t3->mJointTable;
-        const u8 t6 = t5[t4];
-        if (t6 != 0xFF) {
-            uModel::Joint* t7 = t3->mJoint;
-            if ((&t7[t6]) != nullptr) {
-                f32 t8 = t7[t6].mWmat.m[0].x;
-                f32 t9 = t7[t6].mWmat.m[0].y;
-                f32 t10 = t7[t6].mWmat.m[0].z;
-                f32 t11 = t7[t6].mWmat.m[1].x;
-                f32 t12 = t7[t6].mWmat.m[1].y;
-                f32 t13 = t7[t6].mWmat.m[1].z;
-                f32 t14 = t7[t6].mWmat.m[2].x;
-                f32 t15 = t7[t6].mWmat.m[3].x;
-                f32 t16 = t7[t6].mWmat.m[3].y;
-                f32 t17 = t7[t6].mWmat.m[3].z;
-                f32 t18 = t7[t6].mWmat.m[2].y;
-                f32 t19 = t7[t6].mWmat.m[2].z;
-                float t33 = -0.0f;
-                float t34 = 1.0f;
-                mTargetPos.x = (-(((t8 * t15) + (t9 * t16)) + (t10 * t17))) + (((t0 * t8) + (t1 * t9)) + (t2 * t10));
-                mTargetPos.y = (-(((t11 * t15) + (t12 * t16)) + (t13 * t17))) + (((t0 * t11) + (t1 * t12)) + (t2 * t13));
-                mTargetPos.z = (-(((t14 * t15) + (t16 * t18)) + (t17 * t19))) + (((t0 * t14) + (t1 * t18)) + (t2 * t19));
-                mTargetPos.pad_ = 0.0f;
-            } else {
-                const MtMatrix& t20 = t3->getWorldMatrix(-1);
-                const f32 t21 = t20.m[0].x;
-                const f32 t22 = t20.m[0].y;
-                const f32 t23 = t20.m[0].z;
-                const f32 t24 = t20.m[1].x;
-                const f32 t25 = t20.m[1].y;
-                const f32 t26 = t20.m[1].z;
-                const f32 t27 = t20.m[2].x;
-                const f32 t28 = t20.m[3].x;
-                const f32 t29 = t20.m[3].y;
-                const f32 t30 = t20.m[3].z;
-                const f32 t31 = t20.m[2].y;
-                const f32 t32 = t20.m[2].z;
-                float t33 = -0.0f;
-                float t34 = 1.0f;
-                mTargetPos.x = (-(((t21 * t28) + (t22 * t29)) + (t23 * t30))) + (((t0 * t21) + (t1 * t22)) + (t2 * t23));
-                mTargetPos.y = (-(((t24 * t28) + (t25 * t29)) + (t26 * t30))) + (((t0 * t24) + (t1 * t25)) + (t2 * t26));
-                mTargetPos.z = (-(((t27 * t28) + (t29 * t31)) + (t30 * t32))) + (((t0 * t27) + (t1 * t31)) + (t2 * t32));
-                mTargetPos.pad_ = 0.0f;
-            }
+    MtVector3 wpos = pos;
+    if (mpTargetModel != nullptr) {
+        uModel::Joint* joint = mpTargetModel->getJointFromNo(mTargetJointNo);
+        if (joint != nullptr) {
+            wpos = wpos.transform(joint->mWmat.inverseFast());
         } else {
-            const MtMatrix& t20 = t3->getWorldMatrix(-1);
-            const f32 t21 = t20.m[0].x;
-            const f32 t22 = t20.m[0].y;
-            const f32 t23 = t20.m[0].z;
-            const f32 t24 = t20.m[1].x;
-            const f32 t25 = t20.m[1].y;
-            const f32 t26 = t20.m[1].z;
-            const f32 t27 = t20.m[2].x;
-            const f32 t28 = t20.m[3].x;
-            const f32 t29 = t20.m[3].y;
-            const f32 t30 = t20.m[3].z;
-            const f32 t31 = t20.m[2].y;
-            const f32 t32 = t20.m[2].z;
-            float t33 = -0.0f;
-            float t34 = 1.0f;
-            mTargetPos.x = (-(((t21 * t28) + (t22 * t29)) + (t23 * t30))) + (((t0 * t21) + (t1 * t22)) + (t2 * t23));
-            mTargetPos.y = (-(((t24 * t28) + (t25 * t29)) + (t26 * t30))) + (((t0 * t24) + (t1 * t25)) + (t2 * t26));
-            mTargetPos.z = (-(((t27 * t28) + (t29 * t31)) + (t30 * t32))) + (((t0 * t27) + (t1 * t31)) + (t2 * t32));
-            mTargetPos.pad_ = 0.0f;
+            wpos = wpos.transform(mpTargetModel->getWorldMatrix(-1).inverseFast());
         }
-    } else {
-        mTargetPos.x = t0;
-        mTargetPos.y = t1;
-        mTargetPos.z = t2;
-        mTargetPos.pad_ = 0.0f;
     }
+    mTargetPos = wpos;
 }
 
 void uCnsLookAt::setTargetModel(uModel* pModel) {
@@ -237,96 +246,11 @@ void uCnsLookAt::setTargetJoint(u32 JntNo) {
 
 static auto ddon_emit_0x01b676a0 __attribute__((used)) = &uCnsLookAt::getTargetJoint;
 
-void uCnsLookAt::setDirection(u32 dir) {
-    // Approximate from the ELF
-    unsigned long t0 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 200);
-    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 200) = static_cast<unsigned int>((t0 & 0xFFFFFF00ul) | static_cast<unsigned long>(static_cast<unsigned char>(dir)));
-    switch (static_cast<unsigned char>(dir)) {
-        case 0:
-        {
-            mType = static_cast<u32>(((t0 >> 32) & 3855ul) | 16ul);
-            break;
-        }
-        case 1:
-        {
-            mType = static_cast<u32>(((t0 >> 32) & 3855ul) | 32ul);
-            break;
-        }
-        case 2:
-        {
-            mType = static_cast<u32>(((t0 >> 32) & 3855ul) | 64ul);
-            break;
-        }
-        case 3:
-        {
-            mType = static_cast<u32>(((t0 >> 32) & 3855ul) | 144ul);
-            break;
-        }
-        case 4:
-        {
-            mType = static_cast<u32>(((t0 >> 32) & 3855ul) | 160ul);
-            break;
-        }
-        case 5:
-        {
-            mType = static_cast<u32>(((t0 >> 32) & 3855ul) | 192ul);
-            break;
-        }
-        default:
-        {
-            break;
-        }
-    }
-}
-
 static auto ddon_emit_0x01b67680 __attribute__((used)) = &uCnsLookAt::getDirection;
-
-void uCnsLookAt::setUpvector(u32 up) {
-    // Approximate from the ELF
-    unsigned long t0 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 200);
-    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 200) = static_cast<unsigned int>((t0 & 0xFFFF00FFul) | static_cast<unsigned long>(static_cast<unsigned short>(up * 256u)));
-    switch (static_cast<unsigned char>(up)) {
-        case 0:
-        {
-            mType = static_cast<u32>(((t0 >> 32) & 240ul) | 1ul);
-            break;
-        }
-        case 1:
-        {
-            mType = static_cast<u32>(((t0 >> 32) & 240ul) | 258ul);
-            break;
-        }
-        case 2:
-        {
-            mType = static_cast<u32>(((t0 >> 32) & 240ul) | 516ul);
-            break;
-        }
-        case 3:
-        {
-            mType = static_cast<u32>(((t0 >> 32) & 240ul) | 9ul);
-            break;
-        }
-        case 4:
-        {
-            mType = static_cast<u32>(((t0 >> 32) & 240ul) | 266ul);
-            break;
-        }
-        case 5:
-        {
-            mType = static_cast<u32>(((t0 >> 32) & 240ul) | 524ul);
-            break;
-        }
-        default:
-        {
-            break;
-        }
-    }
-}
 
 static auto ddon_emit_0x01b67690 __attribute__((used)) = &uCnsLookAt::getUpvector;
 
 void uCnsLookAt::setJointForProperty(u32 JntNo) {
-    // Approximate from the ELF
     if (!uConstraint::checkJointNo(getModel(), static_cast<s32>(JntNo))) {
         return;
     }

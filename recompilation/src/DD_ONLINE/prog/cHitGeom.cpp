@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "cHitGeom.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -17,6 +18,9 @@
 #include "cHitNode.h"
 #include "cpObjCollision.h"
 #include "../../generated/shared/nDDOMath.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rCollGeom.h"
 #include "uDDOModel.h"
 #include "../../XFramework/uModel.h"
@@ -46,10 +50,6 @@ cHitGeom* cGeomIterator::getGeom() {
     return mpGeom;
 }
 
-inline cGeomIterator::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cGeomIterator::MyDTI cGeomIterator::DTI("cGeomIterator", &::MtObject::DTI, 48ul, 0u, 0u);
-
 MtObject* cGeomIterator::MyDTI::newInstance() const {
     return new (16u) cGeomIterator;
 }
@@ -74,12 +74,12 @@ cHitGeom::~cHitGeom() {
     mpGeomInter = nullptr;
 }
 
-__attribute__((weak)) void cHitGeom::createProperty(MtPropertyList& s) {
-    DDON_STUB("cHitGeom::createProperty")
-    /* stub */
+void cHitGeom::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mpSrcGeom", reinterpret_cast<MtObject**>(const_cast<cCollGeom**>(&mpSrcGeom)), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpSrcNode", reinterpret_cast<MtObject**>(const_cast<cCollNode**>(&mpSrcNode)), 0u, 0u);
 }
 
-__attribute__((weak)) const MtSphere* cHitGeom::getSphere() const {
+const MtSphere* cHitGeom::getSphere() const {
     if (mpSrcGeom->mShape == 0) {
         // workaround
         return reinterpret_cast<const MtSphere*>(mpGeom + 1);
@@ -104,14 +104,18 @@ const MtCapsule* cHitGeom::getInterpolateCapsule() const {
     return nullptr;
 }
 
-__attribute__((weak)) const MtCapsule* cHitGeom::getCapsule() const {
-    DDON_STUB("cHitGeom::getCapsule")
+const MtCapsule* cHitGeom::getCapsule() const {
+    if (mpSrcGeom->mShape == 1) {
+        return &static_cast<MtGeomCapsule*>(mpGeom)->mCapsule;
+    }
     return nullptr;
 }
 
-__attribute__((weak)) void cHitGeom::setCapsule(const MtCapsule& capsule) {
-    DDON_STUB("cHitGeom::setCapsule")
-    /* stub */
+void cHitGeom::setCapsule(const MtCapsule& capsule) {
+    if (mpSrcGeom->mShape == 1) {
+        MtCapsule& DstCapsule = static_cast<MtGeomCapsule*>(mpGeom)->mCapsule;
+        DstCapsule = capsule;
+    }
 }
 
 const MtOBB* cHitGeom::getOBB() const {
@@ -137,12 +141,7 @@ __attribute__((weak)) void cHitGeom::applyWorldOffset(const MtVector3& offset, c
     /* stub */
 }
 
-inline cHitGeom::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cHitGeom::MyDTI cHitGeom::DTI("cHitGeom", &::MtObject::DTI, 128ul, 0u, 0u);
-
 MtObject* cHitGeom::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cHitGeom;
 }
 
@@ -189,11 +188,19 @@ const cHitGeom* cNodeGeomIterator::getGeom() {
     return mpGeom;
 }
 
-inline cNodeGeomIterator::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cNodeGeomIterator::MyDTI cNodeGeomIterator::DTI("cNodeGeomIterator", &::MtObject::DTI, 32ul, 0u, 0u);
-
 MtObject* cNodeGeomIterator::MyDTI::newInstance() const {
     return new (16u) cNodeGeomIterator;
 }
+
+inline cHitGeom::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cHitGeom::MyDTI cHitGeom::DTI("cHitGeom", &::MtObject::DTI, 128ul, 0u, 0u);
+
+inline cGeomIterator::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cGeomIterator::MyDTI cGeomIterator::DTI("cGeomIterator", &::MtObject::DTI, 48ul, 0u, 0u);
+
+inline cNodeGeomIterator::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cNodeGeomIterator::MyDTI cNodeGeomIterator::DTI("cNodeGeomIterator", &::MtObject::DTI, 32ul, 0u, 0u);
 

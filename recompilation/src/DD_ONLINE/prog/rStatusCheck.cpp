@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "rStatusCheck.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtDataReader.h"
@@ -7,6 +8,9 @@
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
 #include "../../generated/shared/nDDOIO.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rTbl2.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
@@ -73,13 +77,11 @@ template cStatusCheck* rTbl2<cStatusCheck>::getData(unsigned int);
 
 template bool rTbl2<cStatusCheck>::load(MtStream&);
 
-// Approximate from the ELF
 template bool rTbl2<cStatusCheck>::loadCore(MtDataReader&);
 
 template const cStatusCheck* rTbl2<cStatusCheck>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cStatusCheck>::getDataNum() const;
 
-// Approximate from the ELF
 template rTbl2<cStatusCheck>::~rTbl2();
 

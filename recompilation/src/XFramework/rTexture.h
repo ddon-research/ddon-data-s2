@@ -15,10 +15,17 @@ class MtProperty;
 class MtPropertyList;
 class MtStream;
 class MtUI;
+class cSwingModel;
 namespace nDraw { class Texture; }
 class rEffectList;
+class rGUI;
 class rGUIFont;
+class rMaterial;
+class sScene;
 class uFog;
+class uScreenSpace;
+class uSky;
+class uVtxDisplacementCtrl;
 
 // Declarations
 class rTexture;
@@ -36,13 +43,22 @@ using u32 = unsigned int;
 
 class rTexture : public cResource
 {
+    friend class cSwingModel;
     friend class rEffectList;
+    friend class rGUI;
     friend class rGUIFont;
 
     friend class rRenderTargetTexture;
 
     friend class rMaterial;
+    friend class rMaterial;
+    friend class rTextureMemory;
+    friend class rTexturePNG;
+    friend class sScene;
     friend class uFog;
+    friend class uScreenSpace;
+    friend class uSky;
+    friend class uVtxDisplacementCtrl;
 public:
     class MyDTI;
     struct SHFACTOR;
@@ -235,6 +251,16 @@ inline void* rTexturePNG::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline u32 rTexture::getHeight() const {
+    // unproven
+    return this->mOrgHeight;
+}
+
+inline u32 rTexture::getWidth() const {
+    // unproven
+    return this->mOrgWidth;
+}
 
 inline void* rTexture::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rTexture::DTI)->memAlloc(sz, align, ::rTexture::DTI.::MtDTI::mID);

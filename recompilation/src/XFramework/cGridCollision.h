@@ -269,6 +269,12 @@ protected:
     u32 traverseCoreMainDefaultHalfDefault(s32 x, s32 z, uintptr TraverseCallbackInfoPtr);
     u32 traverseCoreMainDefaultFullOneHitEnd(s32 x, s32 z, uintptr TraverseCallbackInfoPtr);
     u32 traverseCoreMainDefaultFullDefault(s32 x, s32 z, uintptr TraverseCallbackInfoPtr);
+    template <unsigned int _CellMode> u32 registParamCore(s32 x, s32 z, u32 registParam);
+    template <unsigned int _CellMode> u32 unregistParamTemplate(s32 x, s32 z, u32 TargetParam);
+    template <unsigned int _CellMode> u32 changeStaticModeCore(s32 x, s32 z, uintptr StaticDataRootPtr);
+    template <bool _FlgStaticMode, unsigned int _CellMode, bool _FlgOneHitEnd> u32 traverseCoreMain(s32 x, s32 z, uintptr TraverseCallbackInfoPtr);
+    template <unsigned int _CellMode, bool _FlgEnableEndianChange> u32 loadGrid(s32 x, s32 z, uintptr DataReaderPtr);
+    template <unsigned int _CellMode, bool _FlgEnableEndianChange> u32 saveGrid(s32 x, s32 z, uintptr DataWriterPtr);
 protected:
     u32 mMagic;  // offset: 0x8
     u32 mVersion;  // offset: 0xc
@@ -566,6 +572,79 @@ bool cGridCollision::saveCore(IO_CLASS& out, const bool FlgEnableEndianChange) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline f32 cGridCollision::convertLocalPosElement2GridElement(f32 pos, u32 AxisNo) {
+    // unproven
+    return pos * mGridSizeInv[AxisNo];
+}
+
+inline const MtAABB& cGridCollision::getBoundingAABBConst() const {
+    return mBoundingAABB;
+}
+
+inline u32 cGridCollision::getGridID(s32 x, s32 z) const {
+    // unproven
+    return z * mGridNumX + x;
+}
+
+inline s32 cGridCollision::getGridNumX() const {
+    // unproven
+    return mGridNumX;
+}
+
+inline const MtVector3& cGridCollision::getGridSize() const {
+    // unproven
+    return mGridSize;
+}
+
+inline cGridCollision::StaticGridInfo* cGridCollision::getGridStaticInfo(s32 x, s32 z) {
+    if (x < mGridNumX && z < mGridNumZ) {
+        return &mpStaticGridInfo[getGridID(x, z)];
+    }
+    return nullptr;
+}
+
+inline const cGridCollision::StaticGridInfo* cGridCollision::getGridStaticInfoConst(s32 x, s32 z) const {
+    if (x < mGridNumX && z < mGridNumZ) {
+        return &mpStaticGridInfo[getGridID(x, z)];
+    }
+    return nullptr;
+}
+
+inline f32 cGridCollision::getLocalGridPos(s32 GridNo, s16 AxisNo) const {
+    // unproven
+    return GridNo * mGridSize[AxisNo];
+}
+
+inline const MtVector3& cGridCollision::getOffset() const {
+    // unproven
+    return mOffset;
+}
+
+inline const MtAABB& cGridCollisionRegistInfo::getRegistAABB() const {
+    // workaround
+    return *reinterpret_cast<const MtAABB*>(&mRegistAABBMinPos);
+}
+
+inline u32 cGridCollisionRegistInfo::getTraverseRefCount(u32 ThreadIndex, u32 NestIndex) const {
+    return mTraverseRefCount[ThreadIndex][NestIndex];
+}
+
+inline bool cGridCollisionRegistInfo::isEqualRefCount(u32 NowCount, u32 ThreadIndex, u32 NestIndex) const {
+    return mTraverseRefCount[ThreadIndex][NestIndex] == NowCount;
+}
+
+inline bool cGridCollisionRegistInfo::isEqualRefCount(const cGridCollision::TraverseSystemParam& GridSystemParam) const {
+    return isEqualRefCount(GridSystemParam.mNowTraverseCount, GridSystemParam.mNowThreadIndex, GridSystemParam.mNowNest);
+}
+
+inline void cGridCollisionRegistInfo::updateRefCount(u32 NowCount, u32 ThreadIndex, u32 NestIndex) {
+    mTraverseRefCount[ThreadIndex][NestIndex] = NowCount;
+}
+
+inline void cGridCollisionRegistInfo::updateRefCount(const cGridCollision::TraverseSystemParam& GridSystemParam) {
+    updateRefCount(GridSystemParam.mNowTraverseCount, GridSystemParam.mNowThreadIndex, GridSystemParam.mNowNest);
+}
 
 inline void cGridCollision::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cGridCollision::DTI)->memFree(p_addr);

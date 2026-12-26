@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cpReturnTerritory.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -7,6 +8,9 @@
 #include "../../MT/MtObject.h"
 #include "../../XFramework/cUnit.h"
 #include "cpComponent.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/sMain.h"
 #include "uControl.h"
 #include "../../XFramework/uCoord.h"
@@ -24,7 +28,6 @@ void* cpReturnTerritory::operator new(size_t sz, u32 align) {
 }
 
 cpReturnTerritory::cpReturnTerritory() {
-    // Approximate from the ELF
     mpModel = nullptr;
     mIsIntoReturn = false;
     mReturnTerritoryLimitTime = 1200.0f;
@@ -75,7 +78,6 @@ void cpReturnTerritory::applyWorldOffset(const MtVector3& offset, const MtVector
 }
 
 void cpReturnTerritory::setHomePoint() {
-    // Approximate from the ELF
     uDDOModel* t0 = mpModel;
     uControl* pCtrl = t0->getCtrl();
     if (pCtrl != nullptr) {
@@ -113,9 +115,11 @@ f32 cpReturnTerritory::referenceLimitTimer() {
     return 1200.0f;
 }
 
-__attribute__((weak)) bool cpReturnTerritory::isArrivalHomePoint() {
-    DDON_STUB("cpReturnTerritory::isArrivalHomePoint")
-    return {};
+bool cpReturnTerritory::isArrivalHomePoint() {
+    MtVector3 distVec = mHomePoint - mpModel->getWorldPos();
+    f32 dist = distVec.lengthSq();
+    bool result = mHomeRange * mHomeRange > dist;
+    return result;
 }
 
 inline cpReturnTerritory::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -123,7 +127,6 @@ inline cpReturnTerritory::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 cpReturnTerritory::MyDTI cpReturnTerritory::DTI("cpReturnTerritory", &::cpComponent::DTI, 144ul, 0u, 0u);
 
 MtObject* cpReturnTerritory::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cpReturnTerritory;
 }
 

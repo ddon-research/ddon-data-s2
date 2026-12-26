@@ -107,6 +107,14 @@ inline nCaplink::FriendEntryReplyReqCtx::FriendEntryReplyReqCtx() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline nCaplink::FriendEntryReplyReqCtx::JsonParser::JsonParser() {
+    // unproven
+}
+
+inline void nCaplink::FriendEntryReplyReqCtx::JsonParser::setParent(nCaplink::FriendEntryReplyReqCtx* parent) {
+    mpParent = parent;
+}
+
 inline void nCaplink::FriendEntryReplyReqCtx::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCaplink::FriendEntryReplyReqCtx::DTI)->memFree(p_addr);
 }

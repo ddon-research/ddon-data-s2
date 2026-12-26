@@ -32,11 +32,15 @@ namespace nGUIItem { class cItem; }
 class rGUI;
 class uGUIItemIcon;
 class uGUIPopCmd01;
+class uGUIStorage;
 
 // Declarations
 class uGUIBazaarItem;
+class uGUIBazaarStorage;
 class uGUIItem01;
 class uGUIItemBase01;
+class uGUIItemKeyItem01;
+class uGUIShopItem;
 
 // Type aliases from DWARF
 using MT_CHAR = char;
@@ -49,6 +53,7 @@ using u32 = unsigned int;
 
 class uGUIItemBase01 : public uGUIUseItemBase
 {
+    friend class uGUIStorage;
 public:
     enum CHECK_MODE_STATE
     {
@@ -377,6 +382,49 @@ public:
     static const u32 MAX_ITEM_NUM = 40;
 };
 
+class uGUIItemKeyItem01 : public uGUIItemBase01
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    uGUIItemKeyItem01();
+    virtual ~uGUIItemKeyItem01();
+    virtual void setup();  // vtable slot 6
+    virtual void move();  // vtable slot 9
+    virtual sItemManager::cItemBag::ITEM_CATEGORY getTab2Category();  // vtable slot 164
+    virtual u32 evCtrlDecide(cControl::Message* msg);  // vtable slot 179
+    virtual u32 evCtrlStart(cControl::Message* msg);  // vtable slot 182
+    virtual u32 evCtrlCheckMode(cControl::Message* msg);  // vtable slot 177
+protected:
+    virtual u32 getItemDrawNum();  // vtable slot 166
+    virtual bool isExecuteDecide();  // vtable slot 153
+    virtual void loadItem();  // vtable slot 139
+    virtual void setTitle();  // vtable slot 141
+    virtual void setGuideBtn() {}  // vtable slot 170
+public:
+    static MyDTI DTI;
+};
+
 class uGUIBazaarItem : public uGUIItemBase01
 {
 public:
@@ -444,6 +492,41 @@ public:
     static MyDTI DTI;
 };
 
+class uGUIBazaarStorage : public uGUIBazaarItem
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    uGUIBazaarStorage();
+    virtual ~uGUIBazaarStorage();
+protected:
+    virtual void setupGuideBtn();  // vtable slot 169
+    virtual void setGuideBtn();  // vtable slot 170
+    virtual bool isMatrixHeightLimitOver();  // vtable slot 137
+public:
+    static MyDTI DTI;
+};
+
 class uGUIItem01 : public uGUIItemBase01
 {
 public:
@@ -504,6 +587,79 @@ public:
     static MyDTI DTI;
 };
 
+class uGUIShopItem : public uGUIItem01
+{
+public:
+    enum
+    {
+        FLAG_CHANGE_BOX_OK = 0,
+        FLAG_OPEN_DIALOG = 1,
+        FLAG_MAX = 2,
+    };
+    enum SHOP_ITM_GUIDE_BIT
+    {
+        SHOP_ITM_CHECK = 1,
+        SHOP_ITM_TRANS = 2,
+        SHOP_ITM_Detail = 4,
+        SHOP_ITM_CHECK_ALL = 8,
+        SHOP_ITM_CHECK_ALL_CLEAR = 16,
+        SHOP_ITM_BIT_MAX = 5,
+    };
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    uGUIShopItem();
+    virtual ~uGUIShopItem();
+    virtual void setup();  // vtable slot 6
+    virtual void setFocus(bool b);  // vtable slot 121
+    virtual void updateWait();  // vtable slot 112
+    virtual void adjustScale();  // vtable slot 84
+    virtual u32 evCtrlDecide(cControl::Message* msg);  // vtable slot 179
+    virtual u32 evCtrlCancel(cControl::Message* msg);  // vtable slot 180
+    virtual u32 evCtrlCatch(cControl::Message* msg);  // vtable slot 178
+    virtual u32 evCtrlChangeBox(cControl::Message* msg);  // vtable slot 181
+    virtual u32 evCtrlCheckMode(cControl::Message* msg);  // vtable slot 177
+    virtual u32 evCtrlSubWindow(cControl::Message* msg);  // vtable slot 176
+    u32 evCtrlCheckModeAll(cControl::Message* msg);
+    void setDetailPos(const MtVector3& pos);
+    void setDetailVisible(bool isVisible);
+    bool isSellWindowWakeup();
+    void onFlag(u32 flag);
+    void offFlag(u32 flag);
+    bool isFlag(u32 flag);
+protected:
+    virtual void setTitle();  // vtable slot 141
+    virtual void setupGuideBtn();  // vtable slot 169
+    virtual void setGuideBtn();  // vtable slot 170
+    virtual void setWindowMouseOver();  // vtable slot 171
+private:
+    MtVector3 mDetailPos;  // offset: 0x10b0
+    bool mIsSellWindowWakeup;  // offset: 0x10c0
+    u32 mFlag;  // offset: 0x10c4
+public:
+    static MyDTI DTI;
+};
+
 inline void* uGUIBazaarItem::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -514,6 +670,10 @@ inline void uGUIBazaarItem::setCancel(bool result) {
 
 inline void uGUIBazaarItem::setDecide(bool result) {
     this->mIsDecide = false;
+}
+
+inline void* uGUIBazaarStorage::operator new(size_t sz, void* p_addr) {
+    return p_addr;
 }
 
 inline void* uGUIItem01::operator new(size_t sz, void* p_addr) {
@@ -532,9 +692,37 @@ inline void* uGUIItemBase01::cGUIItem::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline uGUIItemBase01::cGUIItem::cGUIItem() {
+    this->mpINST_icon_shortcut = nullptr;
+}
+
+inline void* uGUIItemKeyItem01::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline void* uGUIShopItem::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline u32 uGUIItemBase01::getStartIndex() {
+    u32 ret = 0;
+    for (s32 i = 0; i < mPageTabNo; i++) {
+        ret += mRow * 5;
+    }
+    return ret;
+}
+
+inline s32 uGUIItemBase01::getTabIdx() {
+    return mpCtrlTab != nullptr ? mpCtrlTab->getCurrentPos() : 0;
+}
+
+inline void uGUIItemBase01::setCheckMode(bool checkMode) {
+    mCheckMode = checkMode;
+}
 
 inline MtAllocator* uGUIBazaarItem::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIBazaarItem::DTI);
@@ -542,6 +730,14 @@ inline MtAllocator* uGUIBazaarItem::getAllocator() {
 
 inline void uGUIBazaarItem::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIBazaarItem::DTI)->memFree(p_addr);
+}
+
+inline MtAllocator* uGUIBazaarStorage::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIBazaarStorage::DTI);
+}
+
+inline void uGUIBazaarStorage::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uGUIBazaarStorage::DTI)->memFree(p_addr);
 }
 
 inline MtAllocator* uGUIItem01::getAllocator() {
@@ -556,6 +752,22 @@ inline void uGUIItemBase01::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIItemBase01::DTI)->memFree(p_addr);
 }
 
+inline void* uGUIItemBase01::cGUIItem::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIItemBase01::cGUIItem::DTI)->memAlloc(sz, align, ::uGUIItemBase01::cGUIItem::DTI.::MtDTI::getID());
+}
+
 inline void uGUIItemBase01::cGUIItem::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIItemBase01::cGUIItem::DTI)->memFree(p_addr);
+}
+
+inline void uGUIItemKeyItem01::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uGUIItemKeyItem01::DTI)->memFree(p_addr);
+}
+
+inline MtAllocator* uGUIShopItem::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIShopItem::DTI);
+}
+
+inline void uGUIShopItem::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uGUIShopItem::DTI)->memFree(p_addr);
 }

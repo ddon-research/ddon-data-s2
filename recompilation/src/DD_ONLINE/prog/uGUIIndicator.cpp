@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIIndicator.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -9,6 +10,9 @@
 #include "../../MT/MtString.h"
 #include "../../XFramework/cGUIObject.h"
 #include "../../XFramework/cResource.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -82,7 +86,7 @@ void uGUIIndicator::updateInit() {
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIIndicator::updateWait);
 }
 
-__attribute__((weak)) void uGUIIndicator::updateWait() {
+void uGUIIndicator::updateWait() {
 }
 
 inline uGUIIndicator::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

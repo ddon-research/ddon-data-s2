@@ -44,7 +44,7 @@ namespace sce {
         }
 
         inline int32_t computeTextureSurfaceOffsetAndSize(uint64_t* outOffset, uint64_t* outSize, const sce::Gnm::Texture* texture, uint32_t mipLevel, uint32_t arraySlice) {
-            uint32_t surfFmt = texture->m_regs[1] & 0xffu;
+            uint32_t surfFmt = (texture->m_regs[1] >> 20) & 0x3fu;
             uint32_t bpe = 4u;
             switch (surfFmt) {
             case sce::Gnm::kSurfaceFormat8:
@@ -140,12 +140,19 @@ class MtRect;
 class MtSize;
 class MtUI;
 namespace nDraw { struct MAPPED_TEXTURE; }
+namespace nDraw { class MaterialSSS; }
+namespace nDraw { class Scene; }
+class sCamera;
 class rRenderTargetTexture;
 
 namespace sce { namespace Gnm { class DataFormat; } }
 namespace sce { namespace Gnm { class DepthRenderTarget; } }
 namespace sce { namespace Gnm { class RenderTarget; } }
 namespace sce { namespace Gnm { class Texture; } }
+class uPointShadow;
+class uShadow;
+class uSimSoftBody;
+class uVtxDisplacementCtrl;
 
 namespace nDraw {
     enum FORMAT_TYPE
@@ -362,6 +369,13 @@ namespace nDraw {
     {
 
     friend class ::rRenderTargetTexture;
+        friend class nDraw::MaterialSSS;
+        friend class nDraw::Scene;
+        friend class ::sCamera;
+        friend class ::uPointShadow;
+        friend class ::uShadow;
+        friend class ::uSimSoftBody;
+        friend class ::uVtxDisplacementCtrl;
     public:
         class MyDTI;
     public:
@@ -490,6 +504,10 @@ inline u32 nDraw::Texture::getWidth() const {
     return this->mWidth;
 }
 
+inline u32 nDraw::Texture::getHeight() const {
+    return this->mHeight;
+}
+
 inline u32 nDraw::Texture::getDepth() const {
     return this->mDepth;
 }
@@ -541,6 +559,25 @@ inline u32 nDraw::Texture::getViewNum() const {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline u32 nDraw::RenderTargetView::getHeight() const {
+    // unproven
+    return mHeight;
+}
+
+inline u32 nDraw::RenderTargetView::getWidth() const {
+    // unproven
+    return mWidth;
+}
+
+__attribute__((used)) inline nDraw::RenderTargetView* nDraw::Texture::getRenderTargetView(u32 subresource) const {
+    // unproven
+    return mpRTView[subresource];
+}
+
+inline void* nDraw::DepthStencilView::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nDraw::DepthStencilView::DTI)->memAlloc(sz, align, ::nDraw::DepthStencilView::DTI.::MtDTI::mID);
+}
 
 inline void nDraw::DepthStencilView::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nDraw::DepthStencilView::DTI)->memFree(p_addr);

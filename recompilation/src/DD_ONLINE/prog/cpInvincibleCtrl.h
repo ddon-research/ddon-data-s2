@@ -245,6 +245,19 @@ inline void cpInvincibleCtrl::setInvTypeFlagOldCheatCheckPrivate(u32 NewValue) {
     this->mInvTypeFlagOldCheatCheak = NewValue;
 }
 
+inline void cpInvincibleCtrl::setInvFlagOld(u32 invFlag) {
+    this->mInvTypeFlagOld = invFlag;
+    this->mInvTypeFlagOldCheatCheak = ~invFlag;
+}
+
+inline void cpInvincibleCtrl::setInvFlagOldCheatCheck(u32 invFlag) {
+    this->mInvTypeFlagOldCheatCheak = ~invFlag;
+}
+
+inline u32 cpInvincibleCtrl::getDamageAttrPrivate() const {
+    return this->mDamageAttr;
+}
+
 inline void cpInvincibleCtrl::setDamageAttrPrivate(u32 NewValue) {
     this->mDamageAttr = NewValue;
 }
@@ -259,6 +272,15 @@ inline void cpInvincibleCtrl::setDamageAttrCheatCheckPrivate(u32 NewValue) {
 
 inline void cpInvincibleCtrl::setDamageAttrOldCheatCheckPrivate(u32 NewValue) {
     this->mDamageAttrOldCheatCheck = NewValue;
+}
+
+inline void cpInvincibleCtrl::setDamageAttrOld(u32 attr) {
+    this->mDamageAttrOld = attr;
+    this->mDamageAttrOldCheatCheck = ~attr;
+}
+
+inline void cpInvincibleCtrl::setDamageAttrOldCheatCheck(u32 invFlag) {
+    this->mDamageAttrOldCheatCheck = ~invFlag;
 }
 
 inline void cpInvincibleCtrl::defineInvincibleThrough() {
@@ -283,9 +305,250 @@ inline void* cpInvincibleCtrl::cInvInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline u32 cpInvincibleCtrl::cInvInfo::getPriority() const {
+    return this->mPriority;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cpObjCollision.h"
+#include "sObjCollision.h"
+#include "uDDOModel.h"
+
+inline void cpInvincibleCtrl::checkCheatDamageAttr(const u32 attr, const u32 checkWork) {
+    if (mpModel == nullptr || !mpModel->isMaster()) {
+        return;
+    }
+    if (attr == checkWork) {
+        return;
+    }
+    for (u32 invIndex = 1; invIndex < 24; invIndex++) {
+        const u32 invFlag = attr & (1 << invIndex);
+        const u32 workFlag = checkWork & (1 << invIndex);
+        if (invFlag == workFlag) {
+            continue;
+        }
+        if (mpModel->isHuman() || mpModel->isPawn() || mpModel->isNpc()) {
+            if (invFlag == 0) {
+                sObjCollision* pCollision = sObjCollision::getInstance();
+                pCollision->setCntCheatInvFlag_Other(pCollision->getCntCheatInvFlag_Other() + 1);
+            } else {
+                sObjCollision* pCollision = sObjCollision::getInstance();
+                pCollision->setCntCheatInvFlag_PL(pCollision->getCntCheatInvFlag_PL() + 1);
+            }
+        } else {
+            if (invFlag == 0) {
+                sObjCollision* pCollision = sObjCollision::getInstance();
+                pCollision->setCntCheatInvFlag_EM(pCollision->getCntCheatInvFlag_EM() + 1);
+            } else {
+                sObjCollision* pCollision = sObjCollision::getInstance();
+                pCollision->setCntCheatInvFlag_Other(pCollision->getCntCheatInvFlag_Other() + 1);
+            }
+        }
+    }
+}
+
+inline void cpInvincibleCtrl::checkCheatDamageAttrDefine() {
+    for (u32 i = 1; i < 24; i++) {
+        checkCheatDamageAttr(mInvInfo[i].getAttr(), mInvInfo[i].getAttrCheatCheack());
+    }
+}
+
+inline void cpInvincibleCtrl::checkCheatInvTypeFlag(const u32 flag, const u32 checkWork) {
+    if (mpModel == nullptr || !mpModel->isMaster()) {
+        return;
+    }
+    if (flag == checkWork) {
+        return;
+    }
+    for (u32 invIndex = 1; invIndex < 24; invIndex++) {
+        const u32 invFlag = flag & (1 << invIndex);
+        const u32 workFlag = checkWork & (1 << invIndex);
+        if (invFlag == workFlag) {
+            continue;
+        }
+        if (mpModel->isHuman() || mpModel->isPawn() || mpModel->isNpc()) {
+            if (invFlag == 0) {
+                sObjCollision* pCollision = sObjCollision::getInstance();
+                pCollision->setCntCheatInvFlag_Other(pCollision->getCntCheatInvFlag_Other() + 1);
+            } else if (invIndex == 13) {
+                sObjCollision* pCollision = sObjCollision::getInstance();
+                pCollision->setCntCheatInvFlagGold_PL(pCollision->getCntCheatInvFlagGold_PL() + 1);
+            } else {
+                sObjCollision* pCollision = sObjCollision::getInstance();
+                pCollision->setCntCheatInvFlag_PL(pCollision->getCntCheatInvFlag_PL() + 1);
+            }
+        } else {
+            if (invFlag == 0) {
+                sObjCollision* pCollision = sObjCollision::getInstance();
+                pCollision->setCntCheatInvFlag_EM(pCollision->getCntCheatInvFlag_EM() + 1);
+            } else {
+                sObjCollision* pCollision = sObjCollision::getInstance();
+                pCollision->setCntCheatInvFlag_Other(pCollision->getCntCheatInvFlag_Other() + 1);
+            }
+        }
+    }
+}
+
+inline void cpInvincibleCtrl::clearDamageAttr() {
+    setDamageAttrOld(getDamageAttr());
+    for (u32 i = 0; i < nObjCollision::DAMAGE_NO_NUM; i++) {
+        mDamageAttrPriorityOld[i] = mDamageAttrPriority[i];
+        mDamageAttrPriority[i] = 0;
+    }
+    setDamageAttr(0);
+}
+
+inline void cpInvincibleCtrl::clearInvFlag() {
+    setInvFlagOld(getInvFlag());
+    u32 clearFlag = 0;
+    setInvFlag(clearFlag);
+}
+
+inline cpObjCollisionBase* cpInvincibleCtrl::findCpObjCollision() const {
+    if (mpModel == nullptr) {
+        return nullptr;
+    }
+    cpObjCollisionBase* ptr = mpModel->getObjCollisionPtr();
+    return ptr;
+}
+
+inline u32 cpInvincibleCtrl::getDamageAttr() const {
+    return getDamageAttrPrivate();
+}
+
+inline u32 cpInvincibleCtrl::getDamageAttrCheatCheck() const {
+    u32 invFlag = getDamageAttrCheatCheckPrivate();
+    return ~invFlag;
+}
+
+inline u32 cpInvincibleCtrl::getDamageAttrCheatCheckPrivate() const {
+    return mDamageAttrCheatCheck;
+}
+
+inline u32 cpInvincibleCtrl::getDamageAttrOld() const {
+    return getDamageAttrOldPrivate();
+}
+
+inline u32 cpInvincibleCtrl::getDamageAttrOldCheatCheck() const {
+    u32 invFlag = getDamageAttrOldCheatCheckPrivate();
+    return ~invFlag;
+}
+
+inline u32 cpInvincibleCtrl::getDamageAttrOldCheatCheckPrivate() const {
+    return mDamageAttrOldCheatCheck;
+}
+
+inline u32 cpInvincibleCtrl::getDamageAttrOldPrivate() const {
+    return mDamageAttrOld;
+}
+
+inline u32 cpInvincibleCtrl::getInvFlag() const {
+    return getInvTypeFlagPrivate();
+}
+
+inline u32 cpInvincibleCtrl::getInvFlagCheatCheck() const {
+    u32 invFlag = getInvTypeFlagCheatCheckPrivate();
+    return ~invFlag;
+}
+
+inline u32 cpInvincibleCtrl::getInvFlagOld() const {
+    return getInvTypeFlagOldPrivate();
+}
+
+inline u32 cpInvincibleCtrl::getInvFlagOldCheatCheck() const {
+    u32 invFlag = getInvTypeFlagOldCheatCheckPrivate();
+    return ~invFlag;
+}
+
+inline u32 cpInvincibleCtrl::getInvTypeFlagCheatCheckPrivate() const {
+    return mInvTypeFlagCheatCheak;
+}
+
+inline u32 cpInvincibleCtrl::getInvTypeFlagOldCheatCheckPrivate() const {
+    return mInvTypeFlagOldCheatCheak;
+}
+
+inline u32 cpInvincibleCtrl::getInvTypeFlagOldPrivate() const {
+    return mInvTypeFlagOld;
+}
+
+inline void cpInvincibleCtrl::setDamageAttr(u32 attr) {
+    setDamageAttrPrivate(attr);
+    setDamageAttrCheatCheck(attr);
+    updateOtherAttr();
+}
+
+inline void cpInvincibleCtrl::setDamageAttrCheatCheck(u32 invFlag) {
+    setDamageAttrCheatCheckPrivate(~invFlag);
+}
+
+inline void cpInvincibleCtrl::setInvFlag(u32 invFlag) {
+    setInvTypeFlagPrivate(invFlag);
+    setInvFlagCheatCheck(invFlag);
+    updateDamageAttr();
+}
+
+inline void cpInvincibleCtrl::setInvFlagCheatCheck(u32 invFlag) {
+    setInvTypeFlagCheatCheckPrivate(~invFlag);
+}
+
+inline void cpInvincibleCtrl::updateDamageAttr() {
+    u32 tempDamageAttr = 0;
+    for (u32 i = 1; i < nObjCollision::INV_TYPE_NUM; i++) {
+        if (isInvTypeActive(static_cast<nObjCollision::UNIT_INV_TYPE>(i))) {
+            tempDamageAttr |= mInvInfo[i].getAttr();
+            for (u32 j = 0; j < nObjCollision::DAMAGE_NO_NUM; j++) {
+                if (mInvInfo[i].getAttr() & (1 << j)) {
+                    if (mDamageAttrPriority[j] < mInvInfo[i].getPriority()) {
+                        mDamageAttrPriority[j] = mInvInfo[i].getPriority();
+                    }
+                }
+            }
+        }
+    }
+    setDamageAttr(tempDamageAttr);
+}
+
+inline void cpInvincibleCtrl::updateOtherAttr() {
+    cpObjCollisionBase* pCpCol = findCpObjCollision();
+    if (pCpCol == nullptr) {
+        return;
+    }
+    if (isDamageAttrActive(DAMAGE_ATTR_NO_DAMAGE)) {
+        pCpCol->addFlag(2);
+    } else {
+        pCpCol->removeFlag(2);
+    }
+    if (isDamageAttrActive(DAMAGE_ATTR_NO_HEAL)) {
+        pCpCol->addFlag(4);
+    } else {
+        pCpCol->removeFlag(4);
+    }
+}
+
+inline u32 cpInvincibleCtrl::cInvInfo::getAttr() const {
+    return getAttrPrivate();
+}
+
+inline u32 cpInvincibleCtrl::cInvInfo::getAttrCheatCheack() const {
+    u32 attr = getAttrCheatCheackPrivate();
+    return ~attr;
+}
+
+inline u32 cpInvincibleCtrl::cInvInfo::getAttrCheatCheackPrivate() const {
+    return mAttrCheatCheack;
+}
+
+inline u32 cpInvincibleCtrl::cInvInfo::getAttrPrivate() const {
+    return mAttr;
+}
+
+inline u32 cpInvincibleCtrl::cInvInfo::getPriorityPrivate() const {
+    // unproven
+    return mPriority;
+}
 
 inline MtAllocator* cpInvincibleCtrl::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpInvincibleCtrl::DTI);

@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUITelop.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -12,6 +13,9 @@
 #include "../../MT/MtString.h"
 #include "../../XFramework/cGUIInstance.h"
 #include "../../XFramework/cResource.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -32,9 +36,29 @@ void* uGUITelop::operator new(size_t sz, u32 align) {
     return uGUITelop::getAllocator()->memAlloc(sz, align, uGUITelop::DTI.getID());
 }
 
-__attribute__((noinline)) uGUITelop::~uGUITelop() {
-    DDON_STUB("uGUITelop::~uGUITelop")
-    /* stub */
+uGUITelop::uGUITelop() : uGUIBase(0, false) {
+    mType = TYPE_CUTIN;
+    mCntSkip = 0.0f;
+    mCurrentPage = 0;
+    memset(&mData, 0, sizeof(mData));
+    memset(mPage, 0, sizeof(mPage));
+    mpGUIRes = nullptr;
+    mpMessageResource = nullptr;
+    mMessageIndex = 0;
+    mReserve = false;
+    setEndType(ENDTYPE_KILL);
+    setArcTag(rArchiveListArray::convTagId("uGUITelop"), 0, false);
+}
+
+uGUITelop::~uGUITelop() {
+    if (mpGUIRes != nullptr) {
+        mpGUIRes->release();
+        mpGUIRes = nullptr;
+    }
+    if (mpMessageResource != nullptr) {
+        mpMessageResource->release();
+        mpMessageResource = nullptr;
+    }
 }
 
 void uGUITelop::createProperty(MtPropertyList& s) {
@@ -110,7 +134,6 @@ void uGUITelop::setMessageIndex(u32 n) {
 }
 
 u32 uGUITelop::getPageNum() {
-    // Approximate from the ELF
     unsigned int i0_1 = 0;
     for (bool* v0_2 = &mPage[0].mEnable; i0_1 <= 63u; i0_1 += 1u, v0_2 += 32) {
         if (!(*v0_2)) {
@@ -121,7 +144,6 @@ u32 uGUITelop::getPageNum() {
 }
 
 u32 uGUITelop::getFinalPageIdx() {
-    // Approximate from the ELF
     unsigned int i0_1 = 0;
     for (bool* v0_2 = &mPage[0].mEnable; i0_1 <= 63u; i0_1 += 1u, v0_2 += 32) {
         if (!(*v0_2)) {
@@ -131,9 +153,16 @@ u32 uGUITelop::getFinalPageIdx() {
     return 0;
 }
 
-__attribute__((weak)) void uGUITelop::ejectPage() {
-    DDON_STUB("uGUITelop::ejectPage")
-    /* stub */
+void uGUITelop::ejectPage() {
+    mCntSkip = 0.0f;
+    mCurrentPage++;
+    if (mCurrentPage >= PAGE_MAX || !mPage[mCurrentPage].mEnable) {
+        setNextFunc(&uGUITelop::updateExit);
+        return;
+    }
+    setObjectMessage(mData.mpObjMsgName, mPage[mCurrentPage].mNameNpc, 0, false);
+    setObjectMessage(mData.mpObjMsgMsg, mPage[mCurrentPage].mMessage, 0, false);
+    adjustPositionName();
 }
 
 void uGUITelop::updateInit() {
@@ -169,8 +198,7 @@ inline uGUITelop::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 
 
 uGUITelop::MyDTI uGUITelop::DTI("uGUITelop", &::uGUIBase::DTI, 4384ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUITelop::MyDTI::newInstance() const {
-    DDON_STUB("uGUITelop::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUITelop::MyDTI::newInstance() const {
+    return new (16u) uGUITelop;
 }
 

@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cpEfcSequenceGeneral.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -8,6 +9,9 @@
 #include "../../MT/MtObject.h"
 #include "cEfcHandle.h"
 #include "cpComponent.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/sEffect.h"
 #include "sEffectExt.h"
 #include "uDDOModel.h"
@@ -24,20 +28,21 @@ void* cpEfcSequenceGeneral::operator new(size_t sz, u32 align) {
 }
 
 cpEfcSequenceGeneral::cpEfcSequenceGeneral() {
-    DDON_STUB("cpEfcSequenceGeneral::cpEfcSequenceGeneral")
-    /* stub */
+    for (u32 i = 0; i < 2; i++) {
+        mEfcHandle[i].deleteAll(true);
+    }
 }
 
 cpEfcSequenceGeneral::~cpEfcSequenceGeneral() {
 }
 
-__attribute__((weak)) void cpEfcSequenceGeneral::updateEfcHandle() {
-    DDON_STUB("cpEfcSequenceGeneral::updateEfcHandle")
-    /* stub */
+void cpEfcSequenceGeneral::updateEfcHandle() {
+    for (u32 i = 0; i < 2; i++) {
+        static_cast<sEffectExt*>(sEffect::getInstance())->updateEffectHandlePtrArray(&mEfcHandle[i]);
+    }
 }
 
 void cpEfcSequenceGeneral::callbackSequenceTrigger(cpSequenceCtrl* pSeqCtrl, u32 page, u32 bit, u16 work) {
-    // Approximate from the ELF
     if (page != 2) {
         return;
     }
@@ -75,8 +80,7 @@ inline cpEfcSequenceGeneral::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t
 
 cpEfcSequenceGeneral::MyDTI cpEfcSequenceGeneral::DTI("cpEfcSequenceGeneral", &::cpComponent::DTI, 144ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cpEfcSequenceGeneral::MyDTI::newInstance() const {
-    DDON_STUB("cpEfcSequenceGeneral::MyDTI::newInstance")
-    return nullptr;
+MtObject* cpEfcSequenceGeneral::MyDTI::newInstance() const {
+    return new (16u) cpEfcSequenceGeneral;
 }
 

@@ -5,6 +5,7 @@
 
 // Dependencies
 #include "../MT/MtDTI.h"
+#include "../MT/MtEaseCurve.h"
 #include "../MT/MtMath.h"
 #include "../MT/MtPrimitive2D.h"
 #include "../MT/MtPrimitive3D.h"
@@ -16,6 +17,7 @@
 // Forward declarations
 class MtAllocator;
 class MtDTI;
+class MtEaseCurve;
 struct MtFloat2;
 struct MtFloat3;
 struct MtFloat3x4;
@@ -44,9 +46,12 @@ class uLight;
 class uPointLight;
 
 // Declarations
+class uLightSpaceShadow;
 class uPointShadow;
 class uShadow;
 class uSpotShadow;
+class uStableShadow;
+class uUniformShadow;
 
 // Type aliases from DWARF
 using MT_CHAR = char;
@@ -64,8 +69,11 @@ using uintptr = __uintptr_t;
 class uShadow : public cUnit
 {
     friend class sShadow;
+    friend class uLightSpaceShadow;
     friend class uPointShadow;
     friend class uSpotShadow;
+    friend class uStableShadow;
+    friend class uUniformShadow;
 public:
     enum SHADOW_MAP_TYPE
     {
@@ -485,6 +493,182 @@ public:
     static MyDTI DTI;
 };
 
+class uStableShadow : public uShadow
+{
+public:
+    enum CASCADE_MODE
+    {
+        CASCADE_3WAY = 3,
+        CASCADE_2WAY = 2,
+        FORCE_DWORD = -1,
+    };
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    uStableShadow();
+    virtual ~uStableShadow();
+    virtual void moveAfter();  // vtable slot 10
+    virtual void createProperty(MtPropertyList& s);  // vtable slot 4
+    virtual MtUI* createUI(MtProperty& prop);  // vtable slot 2
+    void setLightDir(MtVector3& dir);
+    MtVector3 getLightDir() const;
+    bool getCascade() const;
+protected:
+    void setCascade(bool v);
+    void setCascadeMode(u32 v);
+    u32 getCascadeMode() const;
+    void setCascadeSmoothCascade(bool v);
+    bool getCascadeSmoothCascade() const;
+private:
+    virtual void createShadowMap();  // vtable slot 28
+    virtual void drawSub(cDraw* pdraw);  // vtable slot 30
+    virtual void setupCasterDrawContext(cDraw* pdraw);  // vtable slot 31
+    virtual void makeMipMap(cDraw* pdraw, nDraw::Texture* pdepth, nDraw::Texture* ptemp);  // vtable slot 32
+    void drawStable(cDraw* pdraw);
+    f32 calcMatrices(MtMatrix& view, MtMatrix& proj, MtVector3* frustumVertices, cDraw* pdraw, u32 splitIndex, u32 splitIndexMax) const;
+    virtual void setShadowCasterFrustum(cDraw* pdraw, const MtVector3* frustumVertices) const;  // vtable slot 34
+    virtual void setupViewIndependentReceiveState(uShadow::ShadowViewIndependentReceiveState& state) const;  // vtable slot 37
+    virtual void setupViewDependentReceiveState(cDraw* pdraw, uShadow::ShadowReceiveParam& param, bool enableFrustum);  // vtable slot 38
+private:
+    MtVector3 mLightDir;  // offset: 0x1b0
+    bool mCascadeEnable;  // offset: 0x1c0
+    u32 mCascadeMode;  // offset: 0x1c4
+    bool mSmoothCascade;  // offset: 0x1c8
+    f32 mShadowDistribution;  // offset: 0x1cc
+    bool mCascadeSplitCustomizeEnable;  // offset: 0x1d0
+    f32 mThreshold0;  // offset: 0x1d4
+    f32 mThreshold1;  // offset: 0x1d8
+public:
+    static MyDTI DTI;
+};
+
+class uUniformShadow : public uShadow
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    uUniformShadow();
+    virtual ~uUniformShadow();
+    virtual void moveAfter();  // vtable slot 10
+    virtual void createProperty(MtPropertyList& s);  // vtable slot 4
+    virtual MtUI* createUI(MtProperty& prop);  // vtable slot 2
+    void setLightDir(MtVector3&);
+    MtVector3 getLightDir() const;
+private:
+    void drawUniform(cDraw* pdraw);
+    virtual void createShadowMap();  // vtable slot 28
+    virtual void drawSub(cDraw* pdraw);  // vtable slot 30
+    virtual void setupCasterDrawContext(cDraw* pdraw);  // vtable slot 31
+    virtual void makeMipMap(cDraw* pdraw, nDraw::Texture* pdepth, nDraw::Texture* ptemp);  // vtable slot 32
+    virtual void setupViewIndependentReceiveState(uShadow::ShadowViewIndependentReceiveState& state) const;  // vtable slot 37
+    virtual void setupViewDependentReceiveState(cDraw* pdraw, uShadow::ShadowReceiveParam& param, bool enableFrustum);  // vtable slot 38
+private:
+    MtVector3 mLightDir;  // offset: 0x1b0
+public:
+    static MyDTI DTI;
+};
+
+class uLightSpaceShadow : public uShadow
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    uLightSpaceShadow();
+    virtual ~uLightSpaceShadow();
+    virtual void moveAfter();  // vtable slot 10
+    virtual void createProperty(MtPropertyList& s);  // vtable slot 4
+    virtual MtUI* createUI(MtProperty& prop);  // vtable slot 2
+    void setLightDir(MtVector3&);
+    MtVector3 getLightDir() const;
+    bool getNearPlaneAdjust() const;
+    void setNearPlaneAdjust(bool);
+    f32 getNearPlaneDistance() const;
+    void setNearPlaneDistance(f32);
+    bool getCascade() const;
+private:
+    void setCascade(bool v);
+    void drawSingleLSM(cDraw* pdraw, f32 nearp, f32 farp);
+    void drawCascadeLSM(cDraw* pdraw, f32 nearp, f32 farp);
+    void calcMatrices(MtMatrix* view, MtMatrix* proj, cDraw* pdraw, f32 cn, f32 cf) const;
+    virtual void createShadowMap();  // vtable slot 28
+    virtual void drawSub(cDraw* pdraw);  // vtable slot 30
+    virtual void setupCasterDrawContext(cDraw* pdraw);  // vtable slot 31
+    virtual void setupViewIndependentReceiveState(uShadow::ShadowViewIndependentReceiveState& state) const;  // vtable slot 37
+    virtual void setupViewDependentReceiveState(cDraw* pdraw, uShadow::ShadowReceiveParam& param, bool enableFrustum);  // vtable slot 38
+private:
+    MtVector3 mLightDir;  // offset: 0x1b0
+    bool mCascadeEnable;  // offset: 0x1c0
+    bool mSmoothCascade;  // offset: 0x1c1
+    f32 mThreshold0;  // offset: 0x1c4
+    f32 mThreshold1;  // offset: 0x1c8
+    f32 mLSMMaxReduction;  // offset: 0x1cc
+    bool mAdjustNearPlane;  // offset: 0x1d0
+    f32 mNearPlaneDistance;  // offset: 0x1d4
+    MtEaseCurve mLSMReductionCurve;  // offset: 0x1d8
+public:
+    static MyDTI DTI;
+};
+
 class uPointShadow : public uShadow
 {
 public:
@@ -565,6 +749,10 @@ private:
     static const MtVector3 up_dir[];
 };
 
+inline void* uLightSpaceShadow::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
 inline void* uPointShadow::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -633,9 +821,32 @@ inline void* uSpotShadow::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline void* uStableShadow::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline void* uUniformShadow::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline u32 uShadow::getShadowGroup() const {
+    return mShadowGroup;
+}
+
+inline uShadow::cHardwareDispCtrlShadow::cHardwareDispCtrlShadow(cUnit* pOwner) : cUnit::cHardwareDispCtrl(pOwner) {
+}
+
+inline void* uLightSpaceShadow::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uLightSpaceShadow::DTI)->memAlloc(sz, align, ::uLightSpaceShadow::DTI.::MtDTI::mID);
+}
+
+inline void uLightSpaceShadow::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uLightSpaceShadow::DTI)->memFree(p_addr);
+}
 
 inline void* uPointShadow::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uPointShadow::DTI)->memAlloc(sz, align, ::uPointShadow::DTI.::MtDTI::mID);
@@ -659,4 +870,16 @@ inline void* uSpotShadow::operator new(size_t sz, u32 align) {
 
 inline void uSpotShadow::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uSpotShadow::DTI)->memFree(p_addr);
+}
+
+inline void* uStableShadow::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uStableShadow::DTI)->memAlloc(sz, align, ::uStableShadow::DTI.::MtDTI::mID);
+}
+
+inline void uStableShadow::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uStableShadow::DTI)->memFree(p_addr);
+}
+
+inline void uUniformShadow::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uUniformShadow::DTI)->memFree(p_addr);
 }

@@ -112,6 +112,10 @@ inline cCraftElementExpData::cCraftElementExpData() {
     this->mPrice = 0;
 }
 
+inline u32 cCraftElementExpData::getPrice() {
+    return this->mPrice;
+}
+
 inline void* rCraftElementExp::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }

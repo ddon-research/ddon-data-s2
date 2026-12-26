@@ -2,6 +2,7 @@
 #include <new>
 #include <stdio.h>
 #include <string.h>
+#include <system_error>
 #include "uGUIPopProfile.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -17,6 +18,9 @@
 #include "cMenuBase.h"
 #include "../../XFramework/cResource.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/sGUI.h"
@@ -31,6 +35,13 @@
 
 const MtDTI& uGUIPopProfile::getDTI() const {
     return uGUIPopProfile::DTI;
+}
+
+uGUIPopProfile::uGUIPopProfile() : uGUIsMenuBase(0u, false), mpGUIRes(nullptr), mIsActiveKeyboard(false) {
+    memset(&mData, 0, sizeof(mData));
+    orBaseF(BASEF_AAM | BASEF_WINDOW | BASEF_USE_MENU_CMN);
+    setEndType(ENDTYPE_KILL);
+    setArcTag(rArchiveListArray::convTagId("uGUIPopProfile"), 0, false);
 }
 
 uGUIPopProfile::~uGUIPopProfile() {
@@ -66,13 +77,28 @@ void uGUIPopProfile::kill() {
     mpGUIRes = nullptr;
 }
 
-__attribute__((weak)) void uGUIPopProfile::moveInput() {
-    DDON_STUB("uGUIPopProfile::moveInput")
-    /* stub */
+void uGUIPopProfile::moveInput() {
+    if (!cmpCurrentFunc(&uGUIPopProfile::updateWait)) {
+        return;
+    }
+    bool ispulldownmove = false;
+    for (u32 idx = 0; idx < mPulldownArray.length(); idx++) {
+        mPulldownArray[idx]->mPulldown.execute();
+        if (mPulldownArray[idx]->mPulldown.isWakeup()) {
+            ispulldownmove = true;
+        }
+    }
+    if (ispulldownmove) {
+        return;
+    }
+    mRefTextbox.execute();
+    if (mIsActiveKeyboard) {
+        return;
+    }
+    mControls.moveInput();
 }
 
 void uGUIPopProfile::moveEvent() {
-    // Approximate from the ELF
     if (mPulldownArray.mLength != 0) {
         for (unsigned int i0_3 = 0;;) {
             if (static_cast<cPulldown*>(mPulldownArray.getBuffer()[static_cast<int>(i0_3)])->mPulldown.moveEvent()) {
@@ -161,9 +187,32 @@ s32 uGUIPopProfile::getSMenuCursorX() {
     return uGUIBase::DISABLE_IDX;
 }
 
-__attribute__((weak)) s32 uGUIPopProfile::getSMenuCursorY() {
-    DDON_STUB("uGUIPopProfile::getSMenuCursorY")
-    return {};
+s32 uGUIPopProfile::getSMenuCursorY() {
+    const s32 idxV = mControls.getCurrentPos(0);
+    s32 ret = idxV;
+    switch (idxV) {
+    case 0:
+        ret = 7;
+        break;
+    case 1:
+        ret = 0;
+        break;
+    case 2:
+        ret = 2;
+        break;
+    case 3:
+        ret = 4;
+        break;
+    case 4:
+        ret = 3;
+        break;
+    case 5:
+        ret = (mControls.getCurrentPos(1) == 0) ? 5 : 6;
+        break;
+    default:
+        break;
+    }
+    return ret;
 }
 
 void uGUIPopProfile::updateDispWait() {
@@ -189,9 +238,35 @@ __attribute__((weak)) void uGUIPopProfile::updateDecide() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIPopProfile::updateCursor() {
-    DDON_STUB("uGUIPopProfile::updateCursor")
-    /* stub */
+void uGUIPopProfile::updateCursor() {
+    for (u32 idx = 0; idx < mRefrenceUIArray.length(); idx++) {
+        mRefrenceUIArray[idx]->setFocus(false);
+    }
+    mRefTextbox.setFocus(false);
+    switch (mControls.getCurrentPos(MGR_ID_V)) {
+    case ITEM_JOB:
+        mPulldownArray[PULLDOWN_JOB]->mPulldown.setFocus(true);
+        break;
+    case ITEM_MAIN_PURPOSE:
+        mPulldownArray[PULLDOWN_MAIN_PURPOSE]->mPulldown.setFocus(true);
+        break;
+    case ITEM_PLAYSTYLE:
+        mPulldownArray[PULLDOWN_PLAYSTYLE]->mPulldown.setFocus(true);
+        break;
+    case ITEM_COMMENT:
+        mRefTextbox.setFocus(true);
+        break;
+    case ITEM_WAIT:
+        mRefRadioButtons[mControls.getCurrentPos(MGR_ID_H)].setFocus(true);
+        mRefRadioButtons[0].setSelect(0, sMenu::getInstance()->mMatchingProfile.mProfile.mInviteWait);
+        mRefRadioButtons[1].setSelect(0, !sMenu::getInstance()->mMatchingProfile.mProfile.mInviteWait);
+        break;
+    case ITEM_SELECT:
+        mRefButtons[mControls.getCurrentPos(MGR_ID_H)].setFocus(true);
+        break;
+    default:
+        break;
+    }
 }
 
 u32 uGUIPopProfile::evCtrlMouseClick(cControl::Message* pMsg) {
@@ -283,7 +358,6 @@ u32 uGUIPopProfile::evCtrlMouseClick(cControl::Message* pMsg) {
 }
 
 bool uGUIPopProfile::msgEventFunc(cControl::Message* msg) {
-    // Approximate from the ELF
     if (msg != nullptr) {
         if (msg->reason == nGUIExt::TRG_CANCEL) {
             setInputEvent(5u);
@@ -328,7 +402,7 @@ inline uGUIPopProfile::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 
 uGUIPopProfile::MyDTI uGUIPopProfile::DTI("uGUIPopProfile", &::uGUIsMenuBase::DTI, 5456ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIPopProfile::MyDTI::newInstance() const {
+MtObject* uGUIPopProfile::MyDTI::newInstance() const {
     return new (16u) uGUIPopProfile;
 }
 

@@ -213,3 +213,11 @@ namespace nPhysics {
         nPhysics::RigidBody* mPrevious[4];  // offset: 0x28
     };
 }  // namespace nPhysics
+
+inline nPhysics::ListComponent<nPhysics::Constraint::Object, 4>::ListComponent() {
+    // unproven
+}
+
+inline nPhysics::ListComponent<nPhysics::RigidBody, 4>::ListComponent() {
+    // unproven
+}

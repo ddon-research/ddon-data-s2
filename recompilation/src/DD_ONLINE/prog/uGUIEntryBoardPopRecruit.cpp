@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIEntryBoardPopRecruit.h"
 #include "../../MT/MtCollection.h"
 #include "../../MT/MtDTI.h"
@@ -12,6 +13,9 @@
 #include "cMenuBase.h"
 #include "../../XFramework/cResource.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/sGUI.h"
@@ -74,7 +78,6 @@ void uGUIEntryBoardPopRecruit::kill() {
 }
 
 void uGUIEntryBoardPopRecruit::clearCtrl() {
-    // Approximate from the ELF
     if (mpVCtrl != nullptr) {
         mpVCtrl->setCurrentPos(4, false);
     }
@@ -112,9 +115,77 @@ __attribute__((weak)) s32 uGUIEntryBoardPopRecruit::getSMenuCursorY() {
     return {};
 }
 
-__attribute__((weak)) void uGUIEntryBoardPopRecruit::calcItemNum() {
-    DDON_STUB("uGUIEntryBoardPopRecruit::calcItemNum")
-    /* stub */
+void uGUIEntryBoardPopRecruit::calcItemNum() {
+    // Approximate from the ELF
+    for (;;) {
+        switch (mpVCtrl->mCurrentPos) {
+            case 0:
+            {
+                if (mpHCtrl != nullptr) {
+                    mpHCtrl->resetItemNum(1, static_cast<const u32*>(nullptr), mpHCtrl->getCurrentPos());
+                    return;
+                } else {
+                    goto loop_a7e3c4_end;
+                }
+                break;
+            }
+            case 1:
+            {
+                if (cGUIUtility::GetValidJobNum() <= 5) {
+                    s32 t2 = cGUIUtility::GetValidJobNum();
+                    if (mpHCtrl != nullptr) {
+                        mpHCtrl->resetItemNum(static_cast<s32>((t2 <= 0) ? 1u : static_cast<unsigned int>(t2)), static_cast<const u32*>(nullptr), mpHCtrl->getCurrentPos());
+                        return;
+                    } else {
+                        goto loop_a7e3c4_end;
+                    }
+                } else {
+                    if (mpHCtrl != nullptr) {
+                        mpHCtrl->resetItemNum(6, static_cast<const u32*>(nullptr), mpHCtrl->getCurrentPos());
+                        return;
+                    } else {
+                        goto loop_a7e3c4_end;
+                    }
+                }
+                break;
+            }
+            case 2:
+            {
+                if (cGUIUtility::GetValidJobNum() > 6) {
+                    s32 t0 = cGUIUtility::GetValidJobNum();
+                    s32 t1 = cGUIUtility::GetValidJobNum();
+                    if (mpHCtrl != nullptr) {
+                        mpHCtrl->resetItemNum(static_cast<s32>((static_cast<int>((t1 <= 10) ? static_cast<unsigned int>(t0 - 6) : 4u) <= 0) ? 1u : ((t1 <= 10) ? static_cast<unsigned int>(t0 - 6) : 4u)), static_cast<const u32*>(nullptr), mpHCtrl->getCurrentPos());
+                        return;
+                    } else {
+                        goto loop_a7e3c4_end;
+                    }
+                } else {
+                    if (mpVCtrl->mOldPos <= 1) {
+                        mpVCtrl->setCurrentPos(3, false);
+                    } else {
+                        mpVCtrl->setCurrentPos(1, false);
+                    }
+                }
+                break;
+            }
+            case 3:
+            {
+                if (mpHCtrl != nullptr) {
+                    mpHCtrl->resetItemNum(2, static_cast<const u32*>(nullptr), mpHCtrl->getCurrentPos());
+                    return;
+                } else {
+                    goto loop_a7e3c4_end;
+                }
+                break;
+            }
+            default:
+            {
+                goto loop_a7e3c4_end;
+            }
+        }
+    }
+    loop_a7e3c4_end:;
 }
 
 __attribute__((weak)) void uGUIEntryBoardPopRecruit::moveInput() {
@@ -122,7 +193,7 @@ __attribute__((weak)) void uGUIEntryBoardPopRecruit::moveInput() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIEntryBoardPopRecruit::moveEvent() {
+void uGUIEntryBoardPopRecruit::moveEvent() {
 }
 
 u32 uGUIEntryBoardPopRecruit::evCtrlDecide(cControl::Message* msg) {
@@ -135,9 +206,49 @@ u32 uGUIEntryBoardPopRecruit::evCtrlCancel(cControl::Message* msg) {
     return 0;
 }
 
-__attribute__((weak)) u32 uGUIEntryBoardPopRecruit::evCtrlClick(cControl::Message* msg) {
-    DDON_STUB("uGUIEntryBoardPopRecruit::evCtrlClick")
-    return {};
+u32 uGUIEntryBoardPopRecruit::evCtrlClick(cControl::Message* msg) {
+    if (msg->mouse_hit_id == mCheckId) {
+        if (mpVCtrl != nullptr) {
+            mpVCtrl->setCurrentPos(0, false);
+        }
+        calcItemNum();
+        if (mpHCtrl != nullptr) {
+            mpHCtrl->setCurrentPos(0, false);
+        }
+    } else if (msg->mouse_hit_id == mDecideId) {
+        if (mpVCtrl != nullptr) {
+            mpVCtrl->setCurrentPos(3, false);
+        }
+        calcItemNum();
+        if (mpHCtrl != nullptr) {
+            mpHCtrl->setCurrentPos(0, false);
+        }
+    } else if (msg->mouse_hit_id == mCancelId) {
+        if (mpVCtrl != nullptr) {
+            mpVCtrl->setCurrentPos(3, false);
+        }
+        calcItemNum();
+        if (mpHCtrl != nullptr) {
+            mpHCtrl->setCurrentPos(1, false);
+        }
+    } else if (msg->mouse_hit_id < 7) {
+        if (mpVCtrl != nullptr) {
+            mpVCtrl->setCurrentPos(1, false);
+        }
+        calcItemNum();
+        if (mpHCtrl != nullptr) {
+            mpHCtrl->setCurrentPos(msg->mouse_hit_id - 1, false);
+        }
+    } else {
+        if (mpVCtrl != nullptr) {
+            mpVCtrl->setCurrentPos(2, false);
+        }
+        calcItemNum();
+        if (mpHCtrl != nullptr) {
+            mpHCtrl->setCurrentPos(msg->mouse_hit_id - 7, false);
+        }
+    }
+    return evCtrlDecide(msg);
 }
 
 u32 uGUIEntryBoardPopRecruit::evCtrlDown(cControl::Message* msg) {

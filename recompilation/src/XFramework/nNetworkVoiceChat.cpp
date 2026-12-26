@@ -18,19 +18,63 @@
 #include "nNetworkDatabase.h"
 #include "nNetworkMember.h"
 #include "nNetworkSession.h"
+#include "../generated/shared/nSound.constants.h"
 #include "sNetwork.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
 
+using SceVoiceQoSError = int;
+using SceVoiceQoSRemoteId = int;
+extern "C" SceVoiceQoSError sceVoiceQoSDeleteRemoteEndpoint(SceVoiceQoSRemoteId);
+using SceVoiceQoSConnectionId = int;
+using SceVoiceQoSError = int;
+extern "C" SceVoiceQoSError sceVoiceQoSDisconnect(SceVoiceQoSConnectionId);
+
 nNetwork::VoiceChat::VoiceChat() {
-    DDON_STUB("nNetwork::VoiceChat::VoiceChat")
-    /* stub */
+    mInit = false;
+    mRoute = false;
+    mAutoAdd = true;
+    mRestrict = true;
+    mProtocol = 0;
+    mPriority = 12;
+    mSessionIndex = 0;
+    for (u32 i = 0; i < 16; i++) {
+        mMemberId[i] = 0;
+    }
+    for (u32 i = 0; i < 1; i++) {
+        mTalker[i].mDst = 192;
+    }
+    *reinterpret_cast<MtObject**>(reinterpret_cast<char*>(&mReceiver) + 0x8) = this;
+    *reinterpret_cast< ::nNetwork::Receiver< ::nNetwork::VoiceChat>::RECEIVE_CALLBACK*>(reinterpret_cast<char*>(&mReceiver) + 0x18) = &::nNetwork::VoiceChat::process;
+    extern s32 getInitialUser(s32*) __asm__("sceUserServiceGetInitialUser");
+    getInitialUser(&mNativeUserId);
+    mMicAttached = false;
+    mMicMute = false;
+    mBitrate = 7300;
+    mSpeakerVolume = 1.0f;
+    mLocalId = -1;
+    memset(mRemoteId, 0xff, sizeof(mRemoteId));
+    memset(mConnectionId, 0xff, sizeof(mConnectionId));
+    mRegLastTime = ::MtNetTime::mInstance.getTotalTime();
 }
 
-__attribute__((noinline)) nNetwork::VoiceChat::~VoiceChat() {
-    DDON_STUB("nNetwork::VoiceChat::~VoiceChat")
-    /* stub */
+nNetwork::VoiceChat::~VoiceChat() {
+    extern int deleteLocalEndpoint(int) __asm__("sceVoiceQoSDeleteLocalEndpoint");
+    extern int voiceEnd() __asm__("sceVoiceQoSEnd");
+    if (mInit) {
+        for (u32 t = 0; t < MAX_NUM_TALKER; t++) {
+            mTalker[t].mTask = 0;
+        }
+        for (u32 i = 0; i < 4; i++) {
+            if (::sNetwork::mpInstance->mpSession[i] != nullptr) {
+                ::sNetwork::mpInstance->mpSession[i]->mCallback.clear(4);
+            }
+        }
+        deleteLocalEndpoint(mLocalId);
+        voiceEnd();
+        sceSysmoduleUnloadModule(0x1b);
+    }
 }
 
 const MtDTI& nNetwork::VoiceChat::getDTI() const {
@@ -57,7 +101,6 @@ MtUI* nNetwork::VoiceChat::createUI(MtProperty& prop) {
 }
 
 void nNetwork::VoiceChat::init() {
-    // Approximate from the ELF
     if (::scePthreadMutexLock(&mCS.mCSection) != 0) {
         ::abort();
     }
@@ -69,23 +112,89 @@ void nNetwork::VoiceChat::init() {
     }
 }
 
-__attribute__((weak)) void nNetwork::VoiceChat::move() {
-    DDON_STUB("nNetwork::VoiceChat::move")
-    /* stub */
+void nNetwork::VoiceChat::move() {
+    if (!mInit) {
+        return;
+    }
+    if (mReceiver.getRefCount() <= 0 && sNetwork::getInstance()->getSession(mSessionIndex) != nullptr) {
+        sNetwork::getInstance()->getSession(mSessionIndex)->mCallback.set(4, &mReceiver, false, mRoute);
+    }
+    const nNetwork::SessionDatabase* pdb = nullptr;
+    if (sNetwork::getInstance()->getSession(mSessionIndex) != nullptr) {
+        pdb = sNetwork::getInstance()->getSession(mSessionIndex)->mpDatabase;
+    }
+    for (s32 i = 0; i < 16; i++) {
+        if (pdb != nullptr && pdb->isOnline()) {
+            if (mMemberId[i] == 0) {
+                continue;
+            }
+            if (mMemberId[i] == pdb->getId(i)) {
+                continue;
+            }
+        }
+        removeVoiceMember(i);
+    }
+    for (u32 i = 0; i < MAX_NUM_TALKER; i++) {
+        moveTalker(i, true);
+    }
 }
 
-__attribute__((weak)) bool nNetwork::VoiceChat::addVoiceMember(s32 member_index) {
-    DDON_STUB("nNetwork::VoiceChat::addVoiceMember")
-    return {};
+bool nNetwork::VoiceChat::addVoiceMember(s32 member_index) {
+    MtAutoCriticalSection acs(&mCS);
+    if (!mInit) {
+        return false;
+    }
+    const nNetwork::SessionDatabase* pdb = nullptr;
+    if (sNetwork::getInstance()->getSession(mSessionIndex) != nullptr) {
+        pdb = sNetwork::getInstance()->getSession(mSessionIndex)->mpDatabase;
+    }
+    if (pdb == nullptr || !pdb->isOnline()) {
+        return false;
+    }
+    if (!pdb->isValid(member_index)) {
+        return false;
+    }
+    if (mMemberId[member_index] == pdb->getId(member_index)) {
+        return true;
+    }
+    if (mMemberId[member_index] != 0) {
+        removeVoiceMember(member_index);
+    }
+    if (!nativeAddVoiceMember(member_index)) {
+        return false;
+    }
+    mMemberId[member_index] = pdb->getId(member_index);
+    return true;
 }
 
-__attribute__((weak)) void nNetwork::VoiceChat::removeVoiceMember(s32 member_index) {
-    DDON_STUB("nNetwork::VoiceChat::removeVoiceMember")
-    /* stub */
+void nNetwork::VoiceChat::removeVoiceMember(s32 member_index) {
+    if (::scePthreadMutexLock(&mCS.mCSection) != 0) {
+        ::abort();
+    }
+    if (mInit) {
+        if (mMemberId[member_index] != 0) {
+            if (mRemoteId[member_index] != -1) {
+                ::sceVoiceQoSDisconnect(mConnectionId[member_index]);
+                ::sceVoiceQoSDeleteRemoteEndpoint(mRemoteId[member_index]);
+                mRemoteId[member_index] = -1;
+                mConnectionId[member_index] = -1;
+            }
+            if ((::sNetwork::mpInstance)->mpSession[mSessionIndex] != nullptr) {
+                if ((::sNetwork::mpInstance)->mpSession[mSessionIndex]->mpDatabase != nullptr) {
+                    if ((::sNetwork::mpInstance)->mpSession[mSessionIndex]->mpDatabase->mMemberList[member_index].mId == mMemberId[member_index]) {
+                        (::sNetwork::mpInstance)->mpSession[mSessionIndex]->mpDatabase->mMemberList[member_index].mConfiguration = (::sNetwork::mpInstance)->mpSession[mSessionIndex]->mpDatabase->mMemberList[member_index].mConfiguration & 0xFFFFFFDFu;
+                    }
+                }
+            }
+            mMemberId[member_index] = 0;
+        }
+    }
+    if (::scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+        ::abort();
+    }
 }
 
 void nNetwork::VoiceChat::setSessionIndex(u32 index) {
-    // Approximate from the ELF
     if (index <= 3u) {
         u32 t0 = mSessionIndex;
         if (t0 != index) {
@@ -270,23 +379,69 @@ void nNetwork::VoiceChat::setSessionIndex(u32 index) {
 
 static auto ddon_emit_0x01bd8740 __attribute__((used)) = &nNetwork::VoiceChat::getSessionIndex;
 
-__attribute__((weak)) void nNetwork::VoiceChat::setMicMute(bool f) {
-    DDON_STUB("nNetwork::VoiceChat::setMicMute")
-    /* stub */
+void nNetwork::VoiceChat::setMicMute(bool f) {
+    if (mInit) {
+        extern int setLocalEndpointAttribute(int, int, const void*, int) __asm__("sceVoiceQoSSetLocalEndpointAttribute");
+        s32 ret = setLocalEndpointAttribute(mLocalId, 1, &f, 1);
+        if (ret == 0) {
+            mMicMute = f;
+        }
+    } else {
+        mMicMute = f;
+    }
 }
 
 static auto ddon_emit_0x01bd8750 __attribute__((used)) = &nNetwork::VoiceChat::isMicMute;
 
-__attribute__((weak)) void nNetwork::VoiceChat::setSpeakerVolume(f32 vol) {
-    DDON_STUB("nNetwork::VoiceChat::setSpeakerVolume")
-    /* stub */
+void nNetwork::VoiceChat::setSpeakerVolume(f32 vol) {
+    extern int setLocalEndpointAttribute(int, int, const void*, int) __asm__("sceVoiceQoSSetLocalEndpointAttribute");
+    if (mInit) {
+        s32 ret = setLocalEndpointAttribute(mLocalId, 2, &vol, sizeof(vol));
+        if (ret != 0) {
+            return;
+        }
+    }
+    mSpeakerVolume = vol;
 }
 
 static auto ddon_emit_0x01bd8760 __attribute__((used)) = &nNetwork::VoiceChat::getSpeakerVolume;
 
-__attribute__((weak)) void nNetwork::VoiceChat::nativeInit() {
-    DDON_STUB("nNetwork::VoiceChat::nativeInit")
-    /* stub */
+void nNetwork::VoiceChat::nativeInit() {
+    extern int voiceInit(void*, u32, int) __asm__("sceVoiceQoSInit");
+    extern int createLocalEndpoint(int*, int, int, int) __asm__("sceVoiceQoSCreateLocalEndpoint");
+    extern int getLocalEndpointAttribute(int, int, void*, int) __asm__("sceVoiceQoSGetLocalEndpointAttribute");
+    extern int setLocalEndpointAttribute(int, int, const void*, int) __asm__("sceVoiceQoSSetLocalEndpointAttribute");
+    mLocalId = -1;
+    for (u32 i = 0; i < 16; ++i) {
+        mRemoteId[i] = -1;
+        mConnectionId[i] = -1;
+    }
+    mRegLastTime = MtNetTime::mInstance.getTotalTime();
+    s32 ret = sceSysmoduleLoadModule(0x1b);
+    if (ret != 0) {
+        return;
+    }
+    ret = voiceInit(mVoiceMemBlock, sizeof(mVoiceMemBlock), 1 << 29);
+    if (ret != 0) {
+        return;
+    }
+    ret = createLocalEndpoint(&mLocalId, mNativeUserId, 0, 0);
+    if (ret != 0) {
+        return;
+    }
+    ret = getLocalEndpointAttribute(mLocalId, 5, &mMicAttached, sizeof(mMicAttached));
+    if (ret != 0) {
+        return;
+    }
+    ret = setLocalEndpointAttribute(mLocalId, 1, &mMicMute, sizeof(mMicMute));
+    if (ret != 0) {
+        return;
+    }
+    ret = setLocalEndpointAttribute(mLocalId, 2, &mSpeakerVolume, sizeof(mSpeakerVolume));
+    if (ret != 0) {
+        return;
+    }
+    mInit = true;
 }
 
 __attribute__((weak)) void nNetwork::VoiceChat::nativeMoveTalker(u32 talker_index, bool update) {
@@ -294,14 +449,60 @@ __attribute__((weak)) void nNetwork::VoiceChat::nativeMoveTalker(u32 talker_inde
     /* stub */
 }
 
-__attribute__((weak)) void nNetwork::VoiceChat::moveTalker(u32 i, bool update) {
-    DDON_STUB("nNetwork::VoiceChat::moveTalker")
-    /* stub */
+void nNetwork::VoiceChat::moveTalker(u32 i, bool update) {
+    if (update) {
+        if (mTalker[i].mUpdateTime < MtNetTime::mInstance.getTotalTime()) {
+            mTalker[i].mUpdateTime += UPDATE_INTERVAL;
+            if (mTalker[i].mUpdateTime < MtNetTime::mInstance.getTotalTime()) {
+                mTalker[i].mUpdateTime = MtNetTime::mInstance.getTotalTime() + UPDATE_INTERVAL;
+            }
+        } else {
+            update = false;
+        }
+        nativeMoveTalker(i, update);
+    }
+    if (mTalker[i].mTask & Talker::TASK_FINAL) {
+        mTalker[i].mTask = 0;
+    }
+    if (mTalker[i].mInit) {
+        if ((mTalker[i].mTask & Talker::TASK_INIT) == 0) {
+            mTalker[i].mTask |= Talker::TASK_INIT;
+        }
+    }
+    if (mTalker[i].mLoopback) {
+        if ((mTalker[i].mTask & Talker::TASK_LOOPBACK) == 0) {
+            mTalker[i].mTask |= Talker::TASK_LOOPBACK;
+        }
+    }
 }
 
-__attribute__((weak)) void nNetwork::VoiceChat::process(s32 src_index, const void* data_ptr, u32 data_size) {
-    DDON_STUB("nNetwork::VoiceChat::process")
-    /* stub */
+void nNetwork::VoiceChat::process(s32 src_index, const void* data_ptr, u32 data_size) {
+    const nNetwork::SessionDatabase* pdb = nullptr;
+    if (sNetwork::getInstance()->getSession(mSessionIndex) != nullptr) {
+        pdb = sNetwork::getInstance()->getSession(mSessionIndex)->mpDatabase;
+    }
+    if (pdb == nullptr || !pdb->isOnline()) {
+        return;
+    }
+    s32 member_index = src_index;
+    if (mRoute) {
+        member_index = pdb->getMemberIndex(src_index);
+    }
+    if (!pdb->isValid(member_index)) {
+        return;
+    }
+    if (pdb->isMute(member_index)) {
+        return;
+    }
+    if (mRestrict && pdb->isRestrict(member_index)) {
+        return;
+    }
+    if (mMemberId[member_index] != pdb->getId(member_index)) {
+        if (!mAutoAdd || !addVoiceMember(member_index)) {
+            return;
+        }
+    }
+    nativeProcess(member_index, data_ptr, data_size);
 }
 
 void nNetwork::VoiceChat::putVoiceData(u8* pbuf, u32 len, s32 dst, bool rel) {
@@ -372,9 +573,8 @@ inline nNetwork::VoiceChat::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 
 nNetwork::VoiceChat::MyDTI nNetwork::VoiceChat::DTI("nNetwork::VoiceChat", &::MtObject::DTI, 0x40160ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nNetwork::VoiceChat::MyDTI::newInstance() const {
-    DDON_STUB("nNetwork::VoiceChat::MyDTI::newInstance")
-    return nullptr;
+MtObject* nNetwork::VoiceChat::MyDTI::newInstance() const {
+    return new (16u) nNetwork::VoiceChat;
 }
 
 const MtDTI& nNetwork::VoiceChat::Talker::getDTI() const {
@@ -405,4 +605,34 @@ nNetwork::VoiceChat::Talker::MyDTI nNetwork::VoiceChat::Talker::DTI("nNetwork::V
 MtObject* nNetwork::VoiceChat::Talker::MyDTI::newInstance() const {
     return new (16u) ::nNetwork::VoiceChat::Talker;
 }
+
+inline bool nNetwork::VoiceChat::nativeAddVoiceMember(s32 member_index) {
+    extern int createRemoteEndpoint(int*) __asm__("sceVoiceQoSCreateRemoteEndpoint");
+    extern int deleteRemoteEndpoint(int) __asm__("sceVoiceQoSDeleteRemoteEndpoint");
+    extern int connect(int*, int, int) __asm__("sceVoiceQoSConnect");
+    extern int setConnectionAttribute(int, int, const void*, int) __asm__("sceVoiceQoSSetConnectionAttribute");
+    if (createRemoteEndpoint(&mRemoteId[member_index]) != 0) {
+        return false;
+    }
+    if (connect(&mConnectionId[member_index], mLocalId, mRemoteId[member_index]) != 0) {
+        deleteRemoteEndpoint(mRemoteId[member_index]);
+        mRemoteId[member_index] = -1;
+        return false;
+    }
+    setConnectionAttribute(mConnectionId[member_index], 4, &mBitrate, sizeof(mBitrate));
+    return true;
+}
+
+inline void nNetwork::VoiceChat::nativeProcess(s32 member_index, const void* data_ptr, u32 data_size) {
+    extern int writePacket(int, const void*, unsigned int*) __asm__("sceVoiceQoSWritePacket");
+    if (data_size == 1) {
+        return;
+    }
+    if (sNetwork::getInstance()->getSession(mSessionIndex) != nullptr) {
+        sNetwork::getInstance()->getSession(mSessionIndex)->mpDatabase->setTalking(member_index, true);
+    }
+    writePacket(mConnectionId[member_index], data_ptr, &data_size);
+}
+
+template void nNetwork::Receiver<nNetwork::VoiceChat>::receive(int, const void*, unsigned int);
 

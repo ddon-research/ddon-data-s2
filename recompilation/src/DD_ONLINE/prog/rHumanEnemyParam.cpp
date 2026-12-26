@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "rHumanEnemyParam.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtDataReader.h"
@@ -27,7 +28,6 @@ const MtDTI& rHumanEnemyParam::getDTI() const {
 }
 
 bool rHumanEnemyParam::loadData(MtDataReader& in, cHumanEnemyParam* pData) {
-    // Approximate from the ELF
     pData->mLv_pri = in.readU16();
     pData->mMaxHp = in.readU32();
     pData->mAtk_pri = in.readU32();
@@ -699,13 +699,11 @@ template cHumanEnemyParam* rTbl2<cHumanEnemyParam>::getData(unsigned int);
 
 template bool rTbl2<cHumanEnemyParam>::load(MtStream&);
 
-// Approximate from the ELF
 template bool rTbl2<cHumanEnemyParam>::loadCore(MtDataReader&);
 
 template const cHumanEnemyParam* rTbl2<cHumanEnemyParam>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cHumanEnemyParam>::getDataNum() const;
 
-// Approximate from the ELF
 template rTbl2<cHumanEnemyParam>::~rTbl2();
 

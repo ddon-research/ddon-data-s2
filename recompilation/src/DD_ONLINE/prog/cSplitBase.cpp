@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <stdio.h>
+#include <system_error>
 #include "cSplitBase.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -10,6 +11,9 @@
 #include "aStage.h"
 #include "../../XFramework/cArea.h"
 #include "cLayoutSet.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "sArchiveManager.h"
 #include "../../XFramework/sArea.h"
@@ -45,10 +49,6 @@ __attribute__((weak)) bool cSplitArc::setArcTicket(s32 stageNo, s32 x, s32 z, MT
     return {};
 }
 
-inline cSplitArc::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cSplitArc::MyDTI cSplitArc::DTI("cSplitArc", &::cSplitBase::DTI, 40ul, 0u, 0u);
-
 MtObject* cSplitArc::MyDTI::newInstance() const {
     return new (16u) cSplitArc;
 }
@@ -76,15 +76,11 @@ const MtDTI& cSplitBase::getDTI() const {
     return cSplitBase::DTI;
 }
 
-__attribute__((weak)) void cSplitBase::createProperty(MtPropertyList& s) {
+void cSplitBase::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mStatus", &mStatus, 1u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "M(z)", &mIdZ, 1u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "N(x)", &mIdX, 1u, 0u);
 }
-
-inline cSplitBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cSplitBase::MyDTI cSplitBase::DTI("cSplitBase", &::MtObject::DTI, 24ul, 0u, 0u);
 
 MtObject* cSplitBase::MyDTI::newInstance() const {
     return new (16u) cSplitBase;
@@ -118,12 +114,20 @@ void cSplitLot::updatePtr() {
     mLotSet.update();
 }
 
-__attribute__((weak)) void cSplitLot::eraseInsListUnit() {
+void cSplitLot::eraseInsListUnit() {
 }
 
-__attribute__((weak)) void cSplitLot::setLotResource() {
-    DDON_STUB("cSplitLot::setLotResource")
-    /* stub */
+void cSplitLot::setLotResource() {
+    if (mStatus == STATUS_USAGE) {
+        if (static_cast<sAreaExt*>(sArea::getInstance())->isStage()) {
+            MT_CHAR path[1024];
+            s32 stageNo = static_cast<aStage*>(sArea::getInstance()->mpArea[2])->mTrueStageNo;
+            cLayoutSet* t0 = &mLotSet;
+            sprintf(path, "scr\\st%04d\\etc\\st%04d_%02dm%02dn_s00", stageNo, stageNo, mIdZ, mIdX);
+            t0->init(path, true);
+        }
+        setStatus(STATUS_COMPLETE);
+    }
 }
 
 bool cSplitLot::updateLotSbcResourceUsage() {
@@ -135,11 +139,19 @@ bool cSplitLot::updateLotSbcResourceUsage() {
     }
 }
 
+MtObject* cSplitLot::MyDTI::newInstance() const {
+    return new (16u) cSplitLot;
+}
+
+inline cSplitBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cSplitBase::MyDTI cSplitBase::DTI("cSplitBase", &::MtObject::DTI, 24ul, 0u, 0u);
+
 inline cSplitLot::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cSplitLot::MyDTI cSplitLot::DTI("cSplitLot", &::cSplitBase::DTI, 168ul, 0u, 0u);
 
-MtObject* cSplitLot::MyDTI::newInstance() const {
-    return new (16u) cSplitLot;
-}
+inline cSplitArc::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cSplitArc::MyDTI cSplitArc::DTI("cSplitArc", &::cSplitBase::DTI, 40ul, 0u, 0u);
 

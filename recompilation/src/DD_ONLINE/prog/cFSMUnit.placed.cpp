@@ -13,7 +13,6 @@
 #endif
 
 cFSMUnit::cFSMUnit() {
-    // Approximate from the ELF
     mRnoEye = 0;
     mCallEffectTimer = 0.0f;
     mRnoSE = 0;

@@ -3,8 +3,11 @@
 #include <cstdint>
 #include <cstddef>
 
+// Dependencies
+#include "../generated/shared/dataformats.h"
+
 // Forward declarations
-namespace nDraw { struct Layout; }
+namespace sce { namespace Gnm { class DataFormat; } }
 
 namespace nDraw {
     enum COMPARISON_FUNC
@@ -144,6 +147,7 @@ namespace nDraw {
 // Declarations
 namespace nDraw { struct BLENDSTATE_CONVERT; }
 namespace nDraw { struct InputLayouts; }
+namespace nDraw { struct Layout; }
 namespace nDraw { struct OBJECT_INFO; }
 namespace nDraw { struct SHADER_STATE; }
 
@@ -169,6 +173,17 @@ namespace nDraw {
     public:
         u32 num;  // offset: 0x0
         nDraw::Layout* layouts;  // offset: 0x8
+    };
+}  // namespace nDraw
+
+namespace nDraw {
+    struct Layout
+    {
+    public:
+        u32 slot;  // offset: 0x0
+        u32 offset;  // offset: 0x4
+        bool instance;  // offset: 0x8
+        sce::Gnm::DataFormat format;  // offset: 0xc
     };
 }  // namespace nDraw
 

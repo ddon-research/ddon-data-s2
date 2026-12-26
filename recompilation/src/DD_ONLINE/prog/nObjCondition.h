@@ -7,6 +7,15 @@
 namespace nObjCondition { struct stOcdActiveInfo; }
 
 namespace nObjCondition {
+    enum CUSTOM_REQ_PRIORITY
+    {
+        REQ_PRIORITY_NORMAL = 0,
+        REQ_PRIORITY_MIN = -10000,
+        REQ_PRIORITY_INVALID = -20000,
+    };
+}  // namespace nObjCondition
+
+namespace nObjCondition {
     enum IMMUNE_BOOST_LV
     {
         IMMUNE_BOOST_LV_0 = 0,
@@ -20,6 +29,18 @@ namespace nObjCondition {
         IMMUNE_BOOST_LV_MAX = 7,
         IMMUNE_BOOST_LV_NUM = 8,
         IMMUNE_BOOST_LV_INVALID = 9,
+    };
+}  // namespace nObjCondition
+
+namespace nObjCondition {
+    enum OCD_CLASS_PRIORITY
+    {
+        OCD_CLASS_A = 0,
+        OCD_CLASS_A_SUB = 1,
+        OCD_CLASS_B = 2,
+        OCD_CLASS_C = 3,
+        OCD_CLASS_D = 4,
+        OCD_CLASS_NUM = 5,
     };
 }  // namespace nObjCondition
 
@@ -66,6 +87,13 @@ namespace nObjCondition {
 }  // namespace nObjCondition
 
 namespace nObjCondition {
+    enum OCD_REQEST_OPTION
+    {
+        OCD_REQEST_FORCE = 1,
+    };
+}  // namespace nObjCondition
+
+namespace nObjCondition {
     enum OCD_REQ_MODE
     {
         OCD_REQ_NONE = 0,
@@ -73,6 +101,16 @@ namespace nObjCondition {
         OCD_REQ_END = 2,
         OCD_REQ_MULTI = 3,
         OCD_REQ_TIME_END = 4,
+    };
+}  // namespace nObjCondition
+
+namespace nObjCondition {
+    enum OCD_START_TIMING
+    {
+        TIMING_OCD_GENERATED = 0,
+        TIMING_OCD_DAMAGE_RECOVER = 1,
+        TIMING_OCD_DOWN = 2,
+        TIMING_OCD_AFTER_WARP = 3,
     };
 }  // namespace nObjCondition
 
@@ -105,3 +143,15 @@ namespace nObjCondition {
         u8 mImmuneLv;  // offset: 0x1
     };
 }  // namespace nObjCondition
+
+#include <string.h>
+inline void nObjCondition::stOcdActiveData::reset(bool isImuneReset) {
+    if (isImuneReset) {
+        memset(this, 0, sizeof(*this));
+    } else {
+        mActiveLv = 0;
+    }
+}
+
+inline nObjCondition::stOcdActiveData::stOcdActiveData() : mActiveLv(0), mImmuneLv(0) {
+}

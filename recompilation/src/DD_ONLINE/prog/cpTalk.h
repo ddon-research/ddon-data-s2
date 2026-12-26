@@ -16,6 +16,22 @@ class MtObject;
 class MtString;
 class MtVector3;
 class cTalkMsgData;
+class cTalkStateAppraise;
+class cTalkStateAreaMaster;
+class cTalkStateClanBaseRelease;
+class cTalkStateCreateMyPawn;
+class cTalkStateEndQuest;
+class cTalkStateGrandMission;
+class cTalkStateInn;
+class cTalkStateJobMaster;
+class cTalkStatePartnerPawn;
+class cTalkStatePawn;
+class cTalkStatePawnExpeditionReward;
+class cTalkStatePawnExpeditionSally;
+class cTalkStatePawnQuest;
+class cTalkStatePawnRevive;
+class cTalkStateRecoverWeak;
+class cTalkStateSpecial;
 class rSituationMsgCtrl;
 class rSoundStreamRequest;
 class uDDOModel;
@@ -36,6 +52,22 @@ using u8 = unsigned char;
 
 class cpTalk : public cpComponent
 {
+    friend class cTalkStateAppraise;
+    friend class cTalkStateAreaMaster;
+    friend class cTalkStateClanBaseRelease;
+    friend class cTalkStateCreateMyPawn;
+    friend class cTalkStateEndQuest;
+    friend class cTalkStateGrandMission;
+    friend class cTalkStateInn;
+    friend class cTalkStateJobMaster;
+    friend class cTalkStatePartnerPawn;
+    friend class cTalkStatePawn;
+    friend class cTalkStatePawnExpeditionReward;
+    friend class cTalkStatePawnExpeditionSally;
+    friend class cTalkStatePawnQuest;
+    friend class cTalkStatePawnRevive;
+    friend class cTalkStateRecoverWeak;
+    friend class cTalkStateSpecial;
 public:
     enum
     {
@@ -177,13 +209,44 @@ inline void cpTalk::onTalkedSituationTalk() {
 }
 
 // Included after the classes: the generic bodies below need these complete.
+#include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "aStage.h"
 #include "../../XFramework/cArea.h"
 #include "../../XFramework/sArea.h"
+#include "uDDOModel.h"
+#include "uEnemy.h"
+#include "uNpc.h"
+
+inline MT_CTSTR cpTalk::getName() const {
+    return mName;
+}
+
+inline bool cpTalk::isTalkedSituationTalk() {
+    return mIsTalkedSituationTalk;
+}
+
+inline void cpTalk::setDefMotForce() {
+    mSetTalkMotNo = -1;
+    uDDOModel* pOwner = static_cast<uDDOModel*>(getOwner());
+    if (pOwner) {
+        uControlNpc* pCtrlNpc = pOwner->getCtrlNpc();
+        if (pCtrlNpc) {
+            if (pOwner->isNpc()) {
+                static_cast<uNpc*>(pOwner)->setDefNPCMotAct(0);
+            } else if (pOwner->isEnemy()) {
+                static_cast<uEnemy*>(pOwner)->setDefNPCMotAct(0);
+            }
+        }
+    }
+}
 
 inline MtAllocator* cpTalk::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpTalk::DTI);
+}
+
+inline void cpTalk::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cpTalk::DTI)->memFree(p_addr);
 }
 
 inline void cpTalk::moveFace_none() {

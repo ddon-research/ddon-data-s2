@@ -113,6 +113,18 @@ inline nCaplink::ContentInviteTotalGetReqCtx::ContentInviteTotalGetReqCtx() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline void nCaplink::ContentInviteTotalGetAns::setTotal(s32 total) {
+    mTotal = total;
+}
+
+inline nCaplink::ContentInviteTotalGetReqCtx::JsonParser::JsonParser() {
+    // unproven
+}
+
+inline void nCaplink::ContentInviteTotalGetReqCtx::JsonParser::setParent(nCaplink::ContentInviteTotalGetReqCtx* parent) {
+    mpParent = parent;
+}
+
 inline void nCaplink::ContentInviteTotalGetReqCtx::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCaplink::ContentInviteTotalGetReqCtx::DTI)->memFree(p_addr);
 }

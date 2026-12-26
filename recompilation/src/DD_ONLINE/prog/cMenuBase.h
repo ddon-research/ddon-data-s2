@@ -53,13 +53,21 @@ class cArcLoaderBase;
 class cCharacterData;
 class cContextInstHm;
 class cCursor;
+class cMenuClanApplyList;
+class cMenuClanDirectInvitedList;
 class cMenuClanInfoDisp;
+class cMenuClanInviteList;
+class cMenuClanInvitedList;
+class cMenuClanJoinReqList;
+class cMenuClanMemberList;
 class cMenuDialogFlow;
+class cMenuEntryBoardItem;
 class cMenuSupport;
 class cMenuSupportList;
 class cMenuSupportMenu;
 class cNetGameServer;
 class cPawnListParam;
+class cTalkStateAreaMaster;
 namespace nCharacterData { struct stCharacterName; }
 namespace nGUIKeyConfig { struct Key; }
 namespace nMenu { struct MENU_PARTS; }
@@ -73,12 +81,16 @@ class uGUIArisenCard;
 class uGUIBase;
 class uGUIBoughtBox;
 class uGUICharacter;
+class uGUIClanList;
+class uGUIClanMemberSelect;
 class uGUIClanScout;
+class uGUIClanSearch;
 class uGUIClanStatus;
 class uGUICommunityList;
 class uGUIDialogTextBox;
 class uGUIEntryBoard;
 class uGUIEntryBoardRecruit;
+class uGUIEntryBoardSearch;
 class uGUIFreeGroupChat;
 class uGUIGPShop;
 class uGUIGPShopDialog;
@@ -86,6 +98,7 @@ class uGUIGameMenu;
 class uGUIItemBaggageEx;
 class uGUIKeyConfig;
 class uGUIMail;
+class uGUIMailCreate;
 class uGUIMailDetail;
 class uGUIMenuAreaInfo;
 class uGUIMissionInfo;
@@ -262,13 +275,25 @@ class cMenuBase : public MtObject
     friend class cMenuBreakupParty;
     friend class cMenuCancelFriend;
     friend class cMenuCharacterList;
+    friend class cMenuClanApplyList;
+    friend class cMenuClanDirectInvitedList;
     friend class cMenuClanInfoDisp;
+    friend class cMenuClanInviteList;
+    friend class cMenuClanInvitedList;
+    friend class cMenuClanJoinReqList;
+    friend class cMenuClanMemberList;
     friend class cMenuEditFavoritePawn;
+    friend class cMenuEntryBoardItem;
+    friend class cMenuGetCharacterName;
     friend class cMenuKeyConfig;
+    friend class cMenuLostPawnList;
     friend class cMenuLostPawnRevive;
     friend class cMenuMyPawnList;
     friend class cMenuPartyMemberList;
     friend class cMenuPawnDelete;
+    friend class cMenuPawnManager;
+    friend class cMenuPawnReqList;
+    friend class cMenuPawnReqMenu;
     friend class cMenuPawnSearch;
     friend class cMenuPawnSetPartner;
     friend class cMenuQuickMatchCancel;
@@ -283,7 +308,10 @@ class cMenuBase : public MtObject
     friend class sMenu;
     friend class uGUIArisenCard;
     friend class uGUICharacter;
+    friend class uGUIClanList;
+    friend class uGUIClanMemberSelect;
     friend class uGUIClanScout;
+    friend class uGUIClanSearch;
     friend class uGUIClanStatus;
     friend class uGUICommunityList;
     friend class uGUIEntryBoard;
@@ -291,6 +319,7 @@ class cMenuBase : public MtObject
     friend class uGUIFreeGroupChat;
     friend class uGUIGameMenu;
     friend class uGUIMail;
+    friend class uGUIMailCreate;
     friend class uGUIMailDetail;
     friend class uGUIMissionInfo;
     friend class uGUIPartyList;
@@ -4362,6 +4391,7 @@ public:
 
 class cMenuLostPawnList : public cMenuBase
 {
+    friend class cMenuPawnManager;
 public:
     enum
     {
@@ -4583,6 +4613,7 @@ public:
 
 class cMenuMailCreate : public cMenuBase
 {
+    friend class uGUIMailCreate;
 public:
     enum
     {
@@ -5990,6 +6021,7 @@ public:
 
 class cMenuPawnReqList : public cMenuBase
 {
+    friend class cMenuPawnReqMenu;
 public:
     enum
     {
@@ -7126,6 +7158,7 @@ public:
 
 class cMenuSearchFilter : public cMenuBase
 {
+    friend class uGUIEntryBoardSearch;
 public:
     enum
     {
@@ -7730,6 +7763,8 @@ public:
 
 class cMenuSubMenu : public cMenuBase
 {
+    friend class cMenuBlackList;
+    friend class cMenuLostPawnList;
 public:
     enum
     {
@@ -8594,6 +8629,7 @@ public:
 
 class cMenuAreaMaster : public cMenuBase
 {
+    friend class cTalkStateAreaMaster;
 public:
     enum
     {
@@ -8770,6 +8806,7 @@ public:
 
 class cMenuAreaMasterRankUp : public cMenuBase
 {
+    friend class cTalkStateAreaMaster;
 public:
     enum
     {
@@ -9041,6 +9078,10 @@ inline void* cMenuAreaMaster::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline s32 cMenuAreaMaster::getSuppliesTalkMsgNo() {
+    return this->mSuppliesTalkMsgNo;
+}
+
 inline void* cMenuAreaMasterHistory::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -9057,6 +9098,10 @@ inline cMenuAreaMasterQuestInfo::cMenuAreaMasterQuestInfo() {
 
 inline void* cMenuAreaMasterRankUp::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline s32 cMenuAreaMasterRankUp::getRequestMessage() const {
+    return this->mRequestMessage;
 }
 
 inline void* cMenuAreaMasterSpotInfo::operator new(size_t sz, void* p_addr) {
@@ -9318,6 +9363,9 @@ inline void* cMenuCustomize::operator new(size_t sz, void* p_addr) {
 }
 
 inline cMenuCustomize::cMenuCustomize() : mPawnId(0u), mSlotNo(0u) {
+}
+
+inline cMenuCustomize::~cMenuCustomize() {
 }
 
 inline void* cMenuDispStatus::operator new(size_t sz, void* p_addr) {
@@ -9721,6 +9769,10 @@ inline void* cMenuPartyMemberList::operator new(size_t sz, void* p_addr) {
 inline cMenuPartyMemberList::cMenuPartyMemberList() {
 }
 
+inline s32 cMenuPartyMemberList::getReqMemberNum() const {
+    return this->mReqMemberNum;
+}
+
 inline void* cMenuPartyReq::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -9924,6 +9976,10 @@ inline cMenuSearchFilter::cMenuSearchFilter() {
 inline cMenuSearchFilter::~cMenuSearchFilter() {
 }
 
+inline cCharacterData::stSearchFilterSetting* cMenuSearchFilter::getSetting() {
+    return this->mpSetting;
+}
+
 inline void* cMenuServerList::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -10016,6 +10072,228 @@ inline cMenuUpdateCommunityList::cMenuUpdateCommunityList() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cNetGameServer.h"
+#include "../../XFramework/sNetwork.h"
+#include "sNetworkExt.h"
+#include "uGUIKeyConfig.h"
+#include "uGUISystemMsg.h"
+
+inline void cMenuAreaMasterHistory::initAreaMasterHistory() {
+    initMenu();
+    mMenuRno[0] = 0;
+    mMenuCursor[0] = 0;
+}
+
+inline void cMenuAreaMasterQuestInfo::initAreaMasterQuestInfo() {
+    initMenu();
+    mMenuRno[0] = 0;
+    mMenuCursor[0] = 0;
+}
+
+inline void cMenuAreaMasterRankUp::initAreaMasterRankUp() {
+    initMenu();
+    mRequestMessage = -1;
+    mMenuRno[0] = 0;
+}
+
+inline void cMenuAreaMasterSpotInfo::initAreaMasterSpotInfo() {
+    initMenu();
+    mMenuRno[0] = 0;
+    mMenuCursor[0] = 0;
+}
+
+inline void cMenuAreaMasterSupplies::initAreaMasterSupplies() {
+    initMenu();
+    mMenuRno[0] = 0;
+    mMenuCursor[0] = 0;
+}
+
+inline void cMenuBase::convertMenuId(s32 from, s32 to) {
+    if (mpMenu != nullptr) {
+        mpMenu->convertMenuId(from, to);
+    }
+}
+
+inline s32 cMenuBase::getBaseListIndexFromCursor(s32 cursor) {
+    return mpList != nullptr ? mpList->getBaseListIndexFromCursor(cursor) : -1;
+}
+
+inline void cMenuBase::getCursorTabPosFromGUI(s32& tab) {
+    uGUIBase* pUnit = getGUI();
+    if (pUnit != nullptr) {
+        if (pUnit->getSMenuTab() != uGUIBase::DISABLE_IDX) {
+            tab = pUnit->getSMenuTab();
+        }
+    }
+}
+
+inline uGUIBase* cMenuBase::getGUI() {
+    return mpGUIMenu != nullptr ? mpGUIMenu : mpRefGUI;
+}
+
+inline uGUIBase* cMenuBase::getGUI(const MtDTI& dti) {
+    return (getGUI() != nullptr && dti.getID() == getGUI()->getDTI().getID()) ? getGUI() : nullptr;
+}
+
+inline s32 cMenuBase::getMenuCursor(s32 index) {
+    return mMenuCursor[index];
+}
+
+inline u32 cMenuBase::getMenuNum() {
+    if (mpList != nullptr) {
+        return mpList->getMenuNum();
+    }
+    if (mpMenu != nullptr) {
+        return mpMenu->getMenuNum();
+    }
+    return mMenuNum;
+}
+
+inline s32 cMenuBase::getMenuRno(s32 index) {
+    return mMenuRno[index];
+}
+
+inline bool cMenuBase::isBusy() {
+    return mBusyFlag;
+}
+
+inline void cMenuBase::reqRemakeList() {
+    if (mpList != nullptr) {
+        mpList->reqRemake();
+    }
+}
+
+inline void cMenuBase::setBusy(bool busy) {
+    mBusyFlag = busy;
+}
+
+inline void cMenuBase::setDialogDecideSE(u32 seId, rSoundRequest* pRes) {
+    setDialogSE(nGUIExt::TRG_DECIDE, seId, pRes);
+}
+
+inline void cMenuBase::setDialogSE(u32 reason, u32 seId, rSoundRequest* pRes) {
+    if (mpDialogFlow != nullptr) {
+        mpDialogFlow->setDialogSE(reason, seId, pRes);
+    } else if (mpGUISystemMsg != nullptr) {
+        mpGUISystemMsg->setSE(static_cast<nGUIExt::MSG_REASON>(reason), seId, pRes);
+    }
+}
+
+inline void cMenuBase::setNowMove(bool flag) {
+    mNowMoveFlag = flag;
+}
+
+inline cMenuCraftColorFrame::cMenuCraftColorFrame() {
+    // unproven
+}
+
+inline void* cMenuCraftColorFrame::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cMenuCraftColorFrame::DTI)->memAlloc(sz, align, ::cMenuCraftColorFrame::DTI.::MtDTI::getID());
+}
+
+inline cMenuCraftElementFrame::cMenuCraftElementFrame() {
+    // unproven
+}
+
+inline void* cMenuCraftElementFrame::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cMenuCraftElementFrame::DTI)->memAlloc(sz, align, ::cMenuCraftElementFrame::DTI.::MtDTI::getID());
+}
+
+inline cMenuCraftSupportFrame::cMenuCraftSupportFrame() : mListType(0) {
+}
+
+inline void* cMenuCraftSupportFrame::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cMenuCraftSupportFrame::DTI)->memAlloc(sz, align, ::cMenuCraftSupportFrame::DTI.::MtDTI::getID());
+}
+
+inline MtAllocator* cMenuGroupChatMemberList::getAllocator() {
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
+inline void* cMenuKeyConfig::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cMenuKeyConfig::DTI)->memAlloc(sz, align, ::cMenuKeyConfig::DTI.::MtDTI::getID());
+}
+
+inline void cMenuKeyConfig::updateCategoryState(uGUIKeyConfig& guiKeyConfig, u32 categoryListIndex) {
+    nMenuKeyConfig::CategoryListItems category_list_items(mKeyCustomManagers, mBaseKeyCustomManagers);
+    const nGUIKeyConfig::CATEGORY_STATE category_state = category_list_items.getState(categoryListIndex);
+    guiKeyConfig.setCategoryState(categoryListIndex, category_state);
+}
+
+inline void cMenuMail::clampCursor() {
+    if (getListIndex(mMenuCursor[1], mMenuCursor[0]) >= mSortListCount) {
+        mMenuCursor[0] = 0;
+        mMenuCursor[1] = 0;
+    }
+    cNetGameServer* pServer = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer();
+    if (getListIndex(mMenuCursor[3], mMenuCursor[2]) >= pServer->mMailList.length()) {
+        mMenuCursor[2] = 0;
+        mMenuCursor[3] = 0;
+    }
+    if (getListIndex(mMenuCursor[5], mMenuCursor[4]) >= pServer->mSysMailList.length()) {
+        mMenuCursor[4] = 0;
+        mMenuCursor[5] = 0;
+    }
+}
+
+inline u32 cMenuMail::getListIndex(u32 page, u32 cursor) {
+    return page * MAIL_DISP_NUM + mpMenuList[static_cast<s32>(cursor)] - 3;
+}
+
+inline void cMenuMatchingProfile::setEntryJobList() {
+    const JobChangeInfoVec& list = static_cast<sGUIExt*>(sGUI::getInstance())->getJobChangeList(0);
+    mEntryJobCount = 0;
+    for (s32 i = 0; i < cGUIUtility::GetValidJobNum(); i++) {
+        s32 jobId = cGUIUtility::GetValidJobId(i);
+        for (u32 j = 0; j < list.length(); j++) {
+            if (list[j] != nullptr) {
+                if (list[j]->m_ucJobID == jobId) {
+                    mEntryJobList[mEntryJobCount++] = jobId;
+                    break;
+                }
+            }
+        }
+    }
+}
+
+inline bool cMenuSetJob::checkJobBit(u32 job, u32 jobId) {
+    if (job & (1 << jobId)) {
+        return true;
+    }
+    return false;
+}
+
+inline void cMenuSetJob::clearJobBit(u32& dstJob, u32 jobId) {
+    dstJob &= ~(1 << jobId);
+}
+
+inline void cMenuSetJob::flipJobBit(u32& dstJob, u32 jobId) {
+    if (checkJobBit(dstJob, jobId)) {
+        clearJobBit(dstJob, jobId);
+    } else {
+        setJobBit(dstJob, jobId);
+    }
+}
+
+inline u32 cMenuSetJob::getJobId(s32 setJobIndex) {
+    return setJobIndex - 1;
+}
+
+inline void cMenuSetJob::setJobBit(u32& dstJob, u32 jobId) {
+    dstJob |= 1 << jobId;
+}
+
+inline void cMenuSubMenu::convertInviteToKick() {
+    convertMenuId(SUB_MENU_INVITE, SUB_MENU_KICK);
+}
+
+inline void cMenuSubMenu::setBasePointerPrio(u32 prio) {
+    mBasePointerPrio = prio;
+    uGUIBase* pGUI = getGUI();
+    if (pGUI != nullptr) {
+        pGUI->setBasePointerPriority(prio, 0);
+    }
+}
 
 inline MtAllocator* cMenuActiveList::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cMenuActiveList::DTI);
@@ -10033,8 +10311,16 @@ inline void* cMenuApplyFriend::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cMenuApplyFriend::DTI)->memAlloc(sz, align, ::cMenuApplyFriend::DTI.::MtDTI::getID());
 }
 
+inline void cMenuApplyFriend::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cMenuApplyFriend::DTI)->memFree(p_addr);
+}
+
 inline void* cMenuApproveFriend::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cMenuApproveFriend::DTI)->memAlloc(sz, align, ::cMenuApproveFriend::DTI.::MtDTI::getID());
+}
+
+inline void cMenuApproveFriend::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cMenuApproveFriend::DTI)->memFree(p_addr);
 }
 
 inline void* cMenuAreaMaster::operator new(size_t sz, u32 align) {
@@ -10149,6 +10435,10 @@ inline void cMenuBreakupParty::operator delete(void* p_addr) {
 
 inline void* cMenuCancelFriend::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cMenuCancelFriend::DTI)->memAlloc(sz, align, ::cMenuCancelFriend::DTI.::MtDTI::getID());
+}
+
+inline void cMenuCancelFriend::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cMenuCancelFriend::DTI)->memFree(p_addr);
 }
 
 inline void* cMenuChangeServer::operator new(size_t sz, u32 align) {
@@ -10315,6 +10605,10 @@ inline void* cMenuCustomize::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cMenuCustomize::DTI)->memAlloc(sz, align, ::cMenuCustomize::DTI.::MtDTI::getID());
 }
 
+inline void cMenuCustomize::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cMenuCustomize::DTI)->memFree(p_addr);
+}
+
 inline void* cMenuDispStatus::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cMenuDispStatus::DTI)->memAlloc(sz, align, ::cMenuDispStatus::DTI.::MtDTI::getID());
 }
@@ -10335,6 +10629,10 @@ inline void* cMenuEditFavoritePawn::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cMenuEditFavoritePawn::DTI)->memAlloc(sz, align, ::cMenuEditFavoritePawn::DTI.::MtDTI::getID());
 }
 
+inline void cMenuEditFavoritePawn::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cMenuEditFavoritePawn::DTI)->memFree(p_addr);
+}
+
 inline void* cMenuEntryGameSession::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cMenuEntryGameSession::DTI)->memAlloc(sz, align, ::cMenuEntryGameSession::DTI.::MtDTI::getID());
 }
@@ -10345,6 +10643,10 @@ inline void cMenuEntryGameSession::operator delete(void* p_addr) {
 
 inline void* cMenuFavoriteFriend::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cMenuFavoriteFriend::DTI)->memAlloc(sz, align, ::cMenuFavoriteFriend::DTI.::MtDTI::getID());
+}
+
+inline void cMenuFavoriteFriend::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cMenuFavoriteFriend::DTI)->memFree(p_addr);
 }
 
 inline void* cMenuFirstOption::operator new(size_t sz, u32 align) {
@@ -10483,6 +10785,10 @@ inline void* cMenuInviteGroupChat::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cMenuInviteGroupChat::DTI)->memAlloc(sz, align, ::cMenuInviteGroupChat::DTI.::MtDTI::getID());
 }
 
+inline void cMenuInviteGroupChat::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cMenuInviteGroupChat::DTI)->memFree(p_addr);
+}
+
 inline void* cMenuJoinGameSession::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cMenuJoinGameSession::DTI)->memAlloc(sz, align, ::cMenuJoinGameSession::DTI.::MtDTI::getID());
 }
@@ -10555,6 +10861,10 @@ inline void* cMenuKickGroupChat::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cMenuKickGroupChat::DTI)->memAlloc(sz, align, ::cMenuKickGroupChat::DTI.::MtDTI::getID());
 }
 
+inline void cMenuKickGroupChat::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cMenuKickGroupChat::DTI)->memFree(p_addr);
+}
+
 inline void* cMenuLeaveGroupChat::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cMenuLeaveGroupChat::DTI)->memAlloc(sz, align, ::cMenuLeaveGroupChat::DTI.::MtDTI::getID());
 }
@@ -10583,6 +10893,10 @@ inline void* cMenuLostPawnRevive::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cMenuLostPawnRevive::DTI)->memAlloc(sz, align, ::cMenuLostPawnRevive::DTI.::MtDTI::getID());
 }
 
+inline void cMenuLostPawnRevive::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cMenuLostPawnRevive::DTI)->memFree(p_addr);
+}
+
 inline void* cMenuMail::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cMenuMail::DTI)->memAlloc(sz, align, ::cMenuMail::DTI.::MtDTI::getID());
 }
@@ -10593,6 +10907,10 @@ inline void cMenuMail::operator delete(void* p_addr) {
 
 inline void* cMenuMailCreate::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cMenuMailCreate::DTI)->memAlloc(sz, align, ::cMenuMailCreate::DTI.::MtDTI::getID());
+}
+
+inline void cMenuMailCreate::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cMenuMailCreate::DTI)->memFree(p_addr);
 }
 
 inline void* cMenuMailDelete::operator new(size_t sz, u32 align) {
@@ -10831,6 +11149,10 @@ inline void* cMenuQuickMatch::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cMenuQuickMatch::DTI)->memAlloc(sz, align, ::cMenuQuickMatch::DTI.::MtDTI::getID());
 }
 
+inline void cMenuQuickMatch::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cMenuQuickMatch::DTI)->memFree(p_addr);
+}
+
 inline void* cMenuQuickMatchCancel::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cMenuQuickMatchCancel::DTI)->memAlloc(sz, align, ::cMenuQuickMatchCancel::DTI.::MtDTI::getID());
 }
@@ -10877,6 +11199,10 @@ inline void cMenuRecentList::operator delete(void* p_addr) {
 
 inline void* cMenuRemoveFriend::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cMenuRemoveFriend::DTI)->memAlloc(sz, align, ::cMenuRemoveFriend::DTI.::MtDTI::getID());
+}
+
+inline void cMenuRemoveFriend::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cMenuRemoveFriend::DTI)->memFree(p_addr);
 }
 
 inline void* cMenuRentalPawnList::operator new(size_t sz, u32 align) {

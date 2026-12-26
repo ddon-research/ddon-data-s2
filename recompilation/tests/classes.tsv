@@ -1,0 +1,290 @@
+class	extension	files	round-trip	loads	saves-other-bytes	refused	not-opened	pc-format	gap	why files do not load
+rAIFSM	fsm	1826	0	0	0	0	0	1826	0	32-bit XFS
+rAIPawnActNoSwitch	pas	11	0	11	0	0	0	0	0	
+rAIPawnAutoMotionTbl	pam	1	0	1	0	0	0	0	0	
+rAIPawnAutoWordTbl	paw	1	0	1	0	0	0	0	0	
+rAIPawnEmParam	pep	357	0	357	0	0	0	0	0	
+rAIPawnOrder	pao	1	0	1	0	0	0	0	0	
+rAIPawnSkillParamTbl	aps	1	0	1	0	0	0	0	0	
+rAISensor	sn2	373	0	373	0	0	0	0	0	
+rAbilityAddData	aad	3	0	3	0	0	0	0	0	
+rAbilityData	abd	1	0	1	0	0	0	0	0	
+rAbilityList	abl	1	0	0	0	0	0	1	0	32-bit declared sizes
+rAchievement	acv	1	0	1	0	0	0	0	0	
+rAchievementHeader	ach	2	0	2	0	0	0	0	0	
+rActorLight	ali	2	2	0	0	0	0	0	0	
+rAdjLimitParam	alp	1	0	1	0	0	0	0	0	
+rAdjustParam	ajp	98	0	98	0	0	0	0	0	
+rAnimalData	aml	1	0	1	0	0	0	0	0	
+rArchive	arc	18918	0	1995	0	0	16923	0	0	archives are not opened with their inner resources here
+rArchiveListArray	ala	256	0	0	0	0	0	256	0	32-bit record tables
+rAreaInfo	ari	1	1	0	0	0	0	0	0	
+rAreaInfoJointArea	arj	1	1	0	0	0	0	0	0	
+rAreaInfoStage	ars	1	1	0	0	0	0	0	0	
+rAreaMasterRankData	amr	17	0	17	0	0	0	0	0	
+rAreaMasterSpotData	ams	17	0	17	0	0	0	0	0	
+rAreaMasterSpotDetailData	amsd	17	0	17	0	0	0	0	0	
+rAttackParam	atk	1305	0	1305	0	0	0	0	0	
+rBakeJoint	bjt	4	0	4	0	0	0	0	0	
+rBitTable	btb	1237	0	1237	0	0	0	0	0	
+rBlowSaveEmLvParam	blow_save	1	0	1	0	0	0	0	0	
+rBowActParamList	bap	2	0	0	0	0	0	2	0	32-bit XFS
+rBrowserFont	bft	2	0	0	2	0	0	0	0	
+rCalcDamageAtdmAdj	cda	2	0	2	0	0	0	0	0	
+rCalcDamageAtdmAdjRate	cdarate	1	0	1	0	0	0	0	0	
+rCalcDamageLvAdj	cdl	1	0	1	0	0	0	0	0	
+rCameraList	lcm	37	0	0	0	0	0	37	0	32-bit record tables
+rCameraParamList	cpl	326	0	0	0	0	0	326	0	32-bit XFS
+rCameraQuakeList	cql	1	0	0	0	0	0	1	0	32-bit XFS
+rCatchInfoParam	cip	80	0	80	0	0	0	0	0	
+rCaughtDamageRateRefTbl	cdrr	1	0	1	0	0	0	0	0	
+rCaughtDamageRateTbl	cdrt	1	0	1	0	0	0	0	0	
+rCaughtInfoParam	caip	197	0	197	0	0	0	0	0	
+rCharParamEnemy	cpe	318	318	0	0	0	0	0	0	
+rCharacterEdit	edt	610	610	0	0	0	0	0	0	
+rCharacterEditCameraParam	cecp	1	0	1	0	0	0	0	0	
+rCharacterEditColorDef	edt_color_def	3	0	3	0	0	0	0	0	
+rCharacterEditModelPalette	edt_mod_pal	6	0	6	0	0	0	0	0	
+rCharacterEditMuscle	edt_muscle	2	0	2	0	0	0	0	0	
+rCharacterEditPresetPalette	edt_pset_pal	3	0	3	0	0	0	0	0	
+rCharacterEditTexturePalette	edt_tex_pal	7	0	7	0	0	0	0	0	
+rCharacterEditVoicePalette	edt_voice_pal	4	0	4	0	0	0	0	0	
+rChildRegionStatusParam	crs	57	0	57	0	0	0	0	0	
+rChildRegionStatusParamList	rsl	317	0	317	0	0	0	0	0	
+rCnsIK	ik	12	0	0	0	0	0	12	0	32-bit XFS
+rCnsTinyChain	ctc	47	0	47	0	0	0	0	0	
+rCollision	sbc	3350	0	3350	0	0	0	0	0	
+rCraftCapPass	ccp	3	0	3	0	0	0	0	0	
+rCraftElementExp	cee	9	0	9	0	0	0	0	0	
+rCraftQuality	cqr	1	0	1	0	0	0	0	0	
+rCraftSkillCost	ckc	3	0	3	0	0	0	0	0	
+rCraftSkillSpd	cks	3	0	3	0	0	0	0	0	
+rCraftUpGradeExp	cuex	3	0	3	0	0	0	0	0	
+rCustimShlLimit	csl	1	0	1	0	0	0	0	0	
+rCustomSkillData	csd	10	0	10	0	0	0	0	0	
+rCycleQuestInfo	cqi	1	1	0	0	0	0	0	0	
+rDDOModelMontage	dmt	2038	0	0	0	0	0	2038	0	32-bit montage offsets
+rDDOModelMontageEm	dme	336	0	0	0	0	0	336	0	32-bit montage offsets
+rDamageSaveEmLvParam	damage_save	1	0	1	0	0	0	0	0	
+rDamageSpecialAdj	damage_spAdj	1	0	1	0	0	0	0	0	
+rDeformWeightMap	dwm	759	759	0	0	0	0	0	0	
+rDmJobAdjParam	dja	1	0	1	0	0	0	0	0	
+rDmJobPawnAdjParam	dja_pawn	1	0	1	0	0	0	0	0	
+rDmLvPawnAdjParam	cdl_pawn	1	0	1	0	0	0	0	0	
+rDmVecWeightParam	dvw	1	0	1	0	0	0	0	0	
+rDungeonMarker	dmi	2	2	0	0	0	0	0	0	
+rEditStageParam	esp	1	1	0	0	0	0	0	0	
+rEffect2D	e2d	92	92	0	0	0	0	0	0	
+rEffectAnim	ean	11125	11125	0	0	0	0	0	0	
+rEffectList	efl	17181	17181	0	0	0	0	0	0	
+rEffectProvider	epv	1882	1832	0	50	0	0	0	0	
+rEffectStrip	efs	72	72	0	0	0	0	0	0	
+rEmBaseInfoSv	ebi_sv	1	0	1	0	0	0	0	0	
+rEmDamageDirInfo	edv	2	0	2	0	0	0	0	0	
+rEmDmgTimerTbl	dtt	302	0	302	0	0	0	0	0	
+rEmEffectTable	eef	141	141	0	0	0	0	0	0	
+rEmLvUpParam	lup	316	0	316	0	0	0	0	0	
+rEmScaleTable	esl	95	0	95	0	0	0	0	0	
+rEmScrAdjust	em_scr_adj	1	0	1	0	0	0	0	0	
+rEmSoundTable	esn	126	0	126	0	0	0	0	0	
+rEmStatusAdj	esa	96	0	96	0	0	0	0	0	
+rEmWarpParam	ewp	5	0	5	0	0	0	0	0	
+rEmWeakSafe	wallmaria	127	0	127	0	0	0	0	0	
+rEmWorkRateTable	ewk	165	0	165	0	0	0	0	0	
+rEmblemColorTable	ect	1	0	1	0	0	0	0	0	
+rEmoteGroup	peg	1	0	0	0	0	0	1	0	32-bit declared sizes
+rEnemyBloodStain	ebs	4	0	4	0	0	0	0	0	
+rEnemyGroup	emg	1	0	1	0	0	0	0	0	
+rEnemyLocalEst	ele	224	0	224	0	0	0	0	0	
+rEnemyLocalShelTable	esh	1	0	1	0	0	0	0	0	
+rEnemyMaterialTable	ema	203	0	203	0	0	0	0	0	
+rEnemyReactResEx	era	69	0	69	0	0	0	0	0	
+rEnemyStatusChange	est	295	0	295	0	0	0	0	0	
+rEquipPartsInfo	epi	1	0	0	0	0	0	1	0	32-bit record tables
+rEquipPreset	equip_preset	21	0	21	0	0	0	0	0	
+rEquipPresetPalette	epp	3	0	3	0	0	0	0	0	
+rErosionInfoRes	reg_info	8	0	8	0	0	0	0	0	
+rErosionRegion	reg_ersion	8	0	8	0	0	0	0	0	
+rErosionRegionScaleChange	scl_change	1	0	1	0	0	0	0	0	
+rErosionShakeConvert	ero_addTime	1	0	1	0	0	0	0	0	
+rErosionSmallInfoRes	eroSmall_info	14	0	14	0	0	0	0	0	
+rErosionSuperInfoRes	eroSuper_info	3	0	3	0	0	0	0	0	
+rEvaluationTable	evl	1	0	1	0	0	0	0	0	
+rEventParam	evp	1	0	1	0	0	0	0	0	
+rFacialEditJointPreset	fedt_jntpreset	625	0	625	0	0	0	0	0	
+rFatAdjust	fat_adjust	3	0	3	0	0	0	0	0	
+rFieldAreaAdjoinList	faa	5	5	0	0	0	0	0	0	
+rFieldAreaList	fal	1	1	0	0	0	0	0	0	
+rFieldAreaMarkerInfo	fmi	191	191	0	0	0	0	0	0	
+rFieldMapData	fmd	77	0	77	0	0	0	0	0	
+rFreeF32Tbl	f2p	2	0	2	0	0	0	0	0	
+rFullbodyIKHuman2	fbik_human2	2	0	0	0	0	0	2	0	32-bit XFS
+rFurnitureData	fnd	1	0	1	0	0	0	0	0	
+rFurnitureGroup	fng	1	0	1	0	0	0	0	0	
+rFurnitureItem	fni	1	0	1	0	0	0	0	0	
+rFurnitureLayout	fnl	1	0	1	0	0	0	0	0	
+rGUI	gui	484	0	0	0	0	0	484	0	32-bit GUI records
+rGUIDogmaOrb	dgm	40	0	40	0	0	0	0	0	
+rGUIFont	gfd	88	88	0	0	0	0	0	0	
+rGUIIconInfo	gii	3	3	0	0	0	0	0	0	
+rGUIMapSetting	gmp	232	232	0	0	0	0	0	0	
+rGUIMessage	gmd	6840	4696	0	0	0	0	2144	0	32-bit message indices
+rGatheringItem	gat	1	0	1	0	0	0	0	0	
+rGrass	grs	429	429	0	0	0	0	0	0	
+rGrassWind	grw	179	179	0	0	0	0	0	0	
+rHeadCtrl	head_ctrl	266	0	266	0	0	0	0	0	
+rHumanEnemyCustomSkill	hmcs	1	0	1	0	0	0	0	0	
+rHumanEnemyEquip	hmeq	1	0	1	0	0	0	0	0	
+rHumanEnemyParam	hmeparam	76	0	76	0	0	0	0	0	
+rHumanEnemyPreset	hmpre	1	0	1	0	0	0	0	0	
+rIKCtrl	ikctrl	260	0	260	0	0	0	0	0	
+rItemList	ipa	1	1	0	0	0	0	0	0	
+rJobBaseParam	jobbase	1	0	1	0	0	0	0	0	
+rJobLevelUpTbl2	jlt2	9	0	9	0	0	0	0	0	
+rJobMasterCtrl	jmc	1	0	1	0	0	0	0	0	
+rJobTutorialQuestList	jtq	1	1	0	0	0	0	0	0	
+rJointEx2	jex2	120	0	120	0	0	0	0	0	
+rJointInfo	jnt_info	326	0	326	0	0	0	0	0	
+rJointOrder	jnt_order	243	0	243	0	0	0	0	0	
+rJumpParamTbl	jmp	14	0	14	0	0	0	0	0	
+rKeyConfigTextTable	kctt	1	0	1	0	0	0	0	0	
+rKeyCustomParam	kcp	12	0	12	0	0	0	0	0	
+rLandInfo	lai	1	1	0	0	0	0	0	0	
+rLanguageResIDConverter	lrc	1	0	1	0	0	0	0	0	
+rLargeCameraParam	lcp	1	0	1	0	0	0	0	0	
+rLayout	lot	13648	0	13648	0	0	0	0	0	
+rLayoutGroupParamList	gpl	2054	0	2054	0	0	0	0	0	
+rLayoutPreset	lop	1	0	1	0	0	0	0	0	
+rLegCtrl	leg_ctrl	246	0	246	0	0	0	0	0	
+rLoadingParam	ldp	1	0	0	0	0	0	1	0	32-bit XFS
+rLocationData	lcd	33	0	33	0	0	0	0	0	
+rMagicChantParam	chant	23	0	23	0	0	0	0	0	
+rMagicCommandList	mgcc	1	1	0	0	0	0	0	0	
+rMagicCommandWord	mcw	1	0	1	0	0	0	0	0	
+rMapSpotData	msd	13	0	13	0	0	0	0	0	
+rMapSpotStageList	msl	1	0	1	0	0	0	0	0	
+rMaterial	mrl	14122	0	0	0	0	0	14122	0	32-bit material records
+rModel	mod	14048	0	14048	0	0	0	0	0	
+rMotionFilter	mot_filter	1	0	1	0	0	0	0	0	
+rMotionList	lmt	1818	0	0	0	0	0	1818	0	32-bit motion offsets
+rMotionParam	motparam	1183	0	1183	0	0	0	0	0	
+rMsgSet	mss	4655	4655	0	0	0	0	0	0	
+rMyRoomActParam	mra	1	0	1	0	0	0	0	0	
+rNPCEmoMyRoom	nem	1	0	0	0	0	0	1	0	32-bit declared sizes
+rNPCMotMyRoom	nmm	1	0	0	0	0	0	1	0	32-bit declared sizes
+rNPCMotionSet	nms	1	0	0	0	0	0	1	0	32-bit declared sizes
+rNamedParam	ndp	1	0	1	0	0	0	0	0	
+rNavigationMesh	nav	438	0	0	0	0	0	0	438	reaches rAIPathBase::HierarchyArea::setID(unsigned int)
+rNormalSkillData	nsd	10	0	10	0	0	0	0	0	
+rNpcConstItem	nci	1	0	1	0	0	0	0	0	
+rNpcCustomSkill	ncs	1	0	1	0	0	0	0	0	
+rNpcEditData	ned	585	585	0	0	0	0	0	0	
+rNpcIsNoSetPS3	nsp	1	0	1	0	0	0	0	0	
+rNpcIsUseJobParamEx	ujp	1	0	1	0	0	0	0	0	
+rNpcLedgerList	nll	1	1	0	0	0	0	0	0	
+rNpcMeetingPlace	nmp	1	0	1	0	0	0	0	0	
+rObjCollision	col	1383	0	0	1383	0	0	0	0	
+rOccluder	occ	46	46	0	0	0	0	0	0	
+rOccluderEx	oce	17	0	0	0	0	0	17	0	32-bit XFS
+rOcdElectricParam	eoc	191	0	191	0	0	0	0	0	
+rOcdImmuneParamRes	oIp	315	0	315	0	0	0	0	0	
+rOcdIrAdj	ir_adj	1	0	1	0	0	0	0	0	
+rOcdIrAdjPL	ir_adj_pl	1	0	1	0	0	0	0	0	
+rOcdPriorityParam	opp	1	0	1	0	0	0	0	0	
+rOcdStatusParamRes	osp	376	0	376	0	0	0	0	0	
+rOmKey	omk	1	0	0	0	0	0	1	0	32-bit XFS
+rOmParam	omp	2	2	0	0	0	0	0	0	
+rOutlineParamList	olp	1	0	0	0	0	0	1	0	32-bit XFS
+rParentRegionStatusParam	prs	374	0	374	0	0	0	0	0	
+rPartnerPawnTalk	ppt	1	0	0	0	0	0	1	0	32-bit declared sizes
+rPartnerReactParam	ppr	1	0	1	0	0	0	0	0	
+rPartsCtrlTable	ptc	1	0	1	0	0	0	0	0	
+rPawnQuestTalk	pqt	58	58	0	0	0	0	0	0	
+rPlPartsInfo	psi	2	0	0	0	0	0	2	0	32-bit record tables
+rPlantTree	plt	34	0	0	0	0	0	34	0	32-bit declared sizes
+rPlayerExpTable	exp	1	0	1	0	0	0	0	0	
+rPriorityThink	ptk	1	0	1	0	0	0	0	0	
+rPrologueHmStatus	phs	1	0	1	0	0	0	0	0	
+rPushRate	push_rate	3	0	3	0	0	0	0	0	
+rQuestHistoryData	qhd	1	0	1	0	0	0	0	0	
+rQuestList	qst	479	0	0	0	0	0	479	0	32-bit XFS
+rQuestMarkerInfo	qmi	1086	1086	0	0	0	0	0	0	
+rQuestSequenceList	qsq	1	0	1	0	0	0	0	0	
+rQuestTextData	qtd	1355	1355	0	0	0	0	0	0	
+rRageTable	rag	105	0	105	0	0	0	0	0	
+rReaction	rac	25	0	25	0	0	0	0	0	
+rRenderTargetTexture	rtex	1773	1772	0	1	0	0	0	0	
+rReplaceWardGmdList	repgmdlist	1	0	1	0	0	0	0	0	
+rRigidBody	rbd	83	0	0	0	0	0	83	0	32-bit record tables
+rRoomWearParam	rwr	1	0	1	0	0	0	0	0	
+rScenario	sce	232	0	0	0	0	0	232	0	32-bit XFS
+rScheduler	sdl	2476	0	0	0	0	0	2476	0	32-bit scheduler offsets
+rShakeCtrl	shake_ctrl	405	0	405	0	0	0	0	0	
+rShlLimit	slm	1	0	1	0	0	0	0	0	
+rShlParamList	shl	329	0	0	0	0	0	329	0	32-bit XFS
+rShopGoods	spg_tbl	7	7	0	0	0	0	0	0	
+rShotReqInfo	sri	138	0	138	0	0	0	0	0	
+rShotReqInfo2	sri2	27	0	27	0	0	0	0	0	
+rShrinkBlowValue	sbv	1	0	1	0	0	0	0	0	
+rSituationMsgCtrl	smc	577	577	0	0	0	0	0	0	
+rSky	sky	64	64	0	0	0	0	0	0	
+rSndPitchLimit	spl	2	0	2	0	0	0	0	0	
+rSoundAreaInfo	sar	596	596	0	0	0	0	0	0	
+rSoundAttributeSe	aser	2	0	0	0	0	0	2	0	32-bit XFS
+rSoundBank	sbkr	7175	7175	0	0	0	0	0	0	
+rSoundBossBgm	sbb	1	1	0	0	0	0	0	0	
+rSoundCurveSet	scsr	1	0	0	0	0	0	1	0	32-bit record tables
+rSoundDirectionalSet	sdsr	1	0	0	0	0	0	1	0	32-bit record tables
+rSoundEQ	equr	1	0	1	0	0	0	0	0	
+rSoundHitInfo	shi	17	17	0	0	0	0	0	0	
+rSoundMotionSe	mser	483	0	0	0	0	0	483	0	32-bit XFS
+rSoundOptData	sot	1	0	1	0	0	0	0	0	
+rSoundParamOfs	spo	1	0	1	0	0	0	0	0	
+rSoundRequest	srqr	5811	0	0	0	0	0	5811	0	32-bit sound requests
+rSoundReverb	revr	354	0	354	0	0	0	0	0	
+rSoundSequenceSe	ssqr	670	0	0	0	0	0	670	0	32-bit XFS
+rSoundStreamRequest	stqr	1323	0	0	0	0	0	1323	0	32-bit sound requests
+rSoundSubMixer	smxr	28	28	0	0	0	0	0	0	
+rSoundSubMixerSet	sms	1	0	0	0	0	0	1	0	32-bit XFS
+rStageAdjoinList	sal	297	289	0	0	0	0	8	0	data version 3
+rStageConnect	scc	46	0	46	0	0	0	0	0	
+rStageCustom	sca	159	159	0	0	0	0	0	0	
+rStageCustomParts	scp	5	5	0	0	0	0	0	0	
+rStageCustomPartsEx	scpx	154	154	0	0	0	0	0	0	
+rStageInfo	sti	293	293	0	0	0	0	0	0	
+rStageJoint	sja	8	0	8	0	0	0	0	0	
+rStageList	slt	1	1	0	0	0	0	0	0	
+rStageMap	smp	1	0	1	0	0	0	0	0	
+rStageToSpot	sts	1	0	1	0	0	0	0	0	
+rStaminaDecTbl	sdt	11	11	0	0	0	0	0	0	
+rStarCatalog	stc	64	64	0	0	0	0	0	0	
+rStartPos	stp	289	0	0	0	0	0	289	0	32-bit XFS
+rStartPosArea	sta	1	0	1	0	0	0	0	0	
+rStatusCheck	sck	41	0	41	0	0	0	0	0	
+rStatusGainTable	sg_tbl	4	0	4	0	0	0	0	0	
+rSwingModel	swm	206	0	206	0	0	0	0	0	
+rTargetCursorOffset	tco	1	0	1	0	0	0	0	0	
+rTbl2ChatMacro	tcm	1	0	1	0	0	0	0	0	
+rTblMenuComm	tmc	3	0	0	0	0	0	3	0	32-bit XFS
+rTblMenuOption	tmo	3	0	0	0	0	0	3	0	32-bit XFS
+rTexDetailEdit	tde	1	0	0	0	0	0	1	0	32-bit XFS
+rTexture	tex	81927	0	0	0	0	0	81927	0	32-bit texture offsets
+rTutorialDialogMessage	tdm	174	174	0	0	0	0	0	0	
+rTutorialList	tlt	1	1	0	0	0	0	0	0	
+rTutorialQuestGroup	tqg	1	1	0	0	0	0	0	0	
+rVfxLightInfluence	eli	1	0	1	0	0	0	0	0	
+rVibration	vib	165	165	0	0	0	0	0	0	
+rWarpLocation	wal	2	0	2	0	0	0	0	0	
+rWaypoint	wpt	1	1	0	0	0	0	0	0	
+rWaypoint2	wp2	1	1	0	0	0	0	0	0	
+rWeaponOffset	wpn_ofs	3	0	3	0	0	0	0	0	
+rWeaponResTable	wrt	2	0	2	0	0	0	0	0	
+rWeatherEffectParam	wep	412	412	0	0	0	0	0	0	
+rWeatherFogInfo	wtf	182	0	182	0	0	0	0	0	
+rWeatherInfoTbl	wta	1	0	1	0	0	0	0	0	
+rWeatherParamEfcInfo	wte	65	0	65	0	0	0	0	0	
+rWeatherParamInfoTbl	wtl	64	0	64	0	0	0	0	0	
+rWeatherStageInfo	wsi	299	299	0	0	0	0	0	0	
+rWepCateResTbl	wcrt	2	0	2	0	0	0	0	0	
+rZone	zon	3141	0	0	0	0	0	3141	0	32-bit XFS
+rkThinkData	pen	381	0	0	0	0	0	381	0	32-bit declared sizes

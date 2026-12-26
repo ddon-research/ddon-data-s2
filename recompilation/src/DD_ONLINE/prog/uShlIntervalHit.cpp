@@ -1,7 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uShlIntervalHit.h"
-#include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtProperty.h"
@@ -9,6 +9,9 @@
 #include "../../XFramework/cResource.h"
 #include "cpObjCollision.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rObjCollision.h"
 #include "../../XFramework/sMain.h"
 #include "uDDOModel.h"
@@ -18,10 +21,6 @@
 #define DDON_STUB(name)
 #endif
 
-inline void* cShlParamIntervalHit<uShlIntervalHit<uShlBase>, cShlParamBase>::operator new(size_t sz, u32 align) {
-    return ::MtMemoryAllocator::getAllocator(cShlParamIntervalHit<uShlIntervalHit<uShlBase>, cShlParamBase>::DTI)->memAlloc(sz, align, cShlParamIntervalHit<uShlIntervalHit<uShlBase>, cShlParamBase>::DTI.getID());
-}
-
 inline void cShlParamIntervalHit<uShlIntervalHit<uShlBase>, cShlParamBase>::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(cShlParamIntervalHit<uShlIntervalHit<uShlBase>, cShlParamBase>::DTI)->memFree(p_addr);
 }
@@ -30,14 +29,6 @@ inline cShlParamIntervalHit<uShlIntervalHit<uShlBase>, cShlParamBase>::MyDTI::My
 
 cShlParamIntervalHit<uShlIntervalHit<uShlBase>, cShlParamBase>::MyDTI cShlParamIntervalHit<uShlIntervalHit<uShlBase>, cShlParamBase>::DTI("cShlParamIntervalHitBase", &::cShlParamBase::DTI, 416ul, 0u, 0u);
 
-MtObject* cShlParamIntervalHit<uShlIntervalHit<uShlBase>, cShlParamBase>::MyDTI::newInstance() const {
-    return new (16u) cShlParamIntervalHit<uShlIntervalHit<uShlBase>, cShlParamBase>;
-}
-
-inline void* cShlParamIntervalHit<uShlIntervalHit<uShlStick>, cShlParamStick>::operator new(size_t sz, u32 align) {
-    return ::MtMemoryAllocator::getAllocator(cShlParamIntervalHit<uShlIntervalHit<uShlStick>, cShlParamStick>::DTI)->memAlloc(sz, align, cShlParamIntervalHit<uShlIntervalHit<uShlStick>, cShlParamStick>::DTI.getID());
-}
-
 inline void cShlParamIntervalHit<uShlIntervalHit<uShlStick>, cShlParamStick>::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(cShlParamIntervalHit<uShlIntervalHit<uShlStick>, cShlParamStick>::DTI)->memFree(p_addr);
 }
@@ -45,10 +36,6 @@ inline void cShlParamIntervalHit<uShlIntervalHit<uShlStick>, cShlParamStick>::op
 inline cShlParamIntervalHit<uShlIntervalHit<uShlStick>, cShlParamStick>::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cShlParamIntervalHit<uShlIntervalHit<uShlStick>, cShlParamStick>::MyDTI cShlParamIntervalHit<uShlIntervalHit<uShlStick>, cShlParamStick>::DTI("cShlParamIntervalHitStick", &::cShlParamStick::DTI, 416ul, 0u, 0u);
-
-MtObject* cShlParamIntervalHit<uShlIntervalHit<uShlStick>, cShlParamStick>::MyDTI::newInstance() const {
-    return new (16u) cShlParamIntervalHit<uShlIntervalHit<uShlStick>, cShlParamStick>;
-}
 
 const MtDTI& cShlParamIntervalHit<uShlIntervalHit<uShlBase>, cShlParamBase>::getDTI() const {
     return cShlParamIntervalHit<uShlIntervalHit<uShlBase>, cShlParamBase>::DTI;
@@ -95,6 +82,10 @@ void cShlParamIntervalHit<uShlIntervalHit<uShlBase>, cShlParamBase>::copy(const 
     this->mRandamInterVal.elems[7] = pParam->mRandamInterVal.elems[7];
     this->mRandamInterVal.elems[8] = pParam->mRandamInterVal.elems[8];
     this->mRandamInterVal.elems[9] = pParam->mRandamInterVal.elems[9];
+}
+
+MtObject* cShlParamIntervalHit<uShlIntervalHit<uShlBase>, cShlParamBase>::MyDTI::newInstance() const {
+    return new (16u) ::cShlParamIntervalHit<uShlIntervalHit<uShlBase>, cShlParamBase>;
 }
 
 const MtDTI& cShlParamIntervalHit<uShlIntervalHit<uShlStick>, cShlParamStick>::getDTI() const {
@@ -145,12 +136,24 @@ void cShlParamIntervalHit<uShlIntervalHit<uShlStick>, cShlParamStick>::copy(cons
     this->mRandamInterVal.elems[9] = pParam->mRandamInterVal.elems[9];
 }
 
+MtObject* cShlParamIntervalHit<uShlIntervalHit<uShlStick>, cShlParamStick>::MyDTI::newInstance() const {
+    return new (16u) ::cShlParamIntervalHit<uShlIntervalHit<uShlStick>, cShlParamStick>;
+}
+
 template const MtDTI& uShlIntervalHit<uShlBase>::getDTI() const;
 
 template const MtDTI& uShlIntervalHit<uShlStick>::getDTI() const;
 
 template uShlIntervalHit<uShlBase>::~uShlIntervalHit();
 
-// Approximate from the ELF
 template uShlIntervalHit<uShlStick>::~uShlIntervalHit();
+
+template <typename ParentClass>
+MtObject* uShlIntervalHit<ParentClass>::MyDTI::newInstance() const {
+    return new (16u) ::uShlIntervalHit<ParentClass>;
+}
+
+template MtObject* uShlIntervalHit<uShlBase>::MyDTI::newInstance() const;
+
+template MtObject* uShlIntervalHit<uShlStick>::MyDTI::newInstance() const;
 

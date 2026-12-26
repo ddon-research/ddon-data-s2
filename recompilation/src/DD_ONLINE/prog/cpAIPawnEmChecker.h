@@ -16,6 +16,7 @@ class MtDTI;
 class MtObject;
 class cAIPawnEmNode;
 class rAIPawnEmParam;
+class uHumanEnemy;
 
 // Declarations
 class cpAIPawnEmChecker;
@@ -31,6 +32,7 @@ using u32 = unsigned int;
 
 class cpAIPawnEmChecker : public cpComponent
 {
+    friend class uHumanEnemy;
 public:
     class MyDTI;
 public:
@@ -89,6 +91,10 @@ inline void* cpAIPawnEmChecker::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline void cpAIPawnEmChecker::setAIPawnEmParam(rAIPawnEmParam* pRes) {
+    mpEmParam = pRes;
+}
 
 inline MtAllocator* cpAIPawnEmChecker::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpAIPawnEmChecker::DTI);

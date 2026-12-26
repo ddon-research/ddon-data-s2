@@ -20,6 +20,7 @@ class cGUIObject;
 class rGUI;
 class rGUIMessage;
 class rTblMenuComm;
+class uGUIGameMenu;
 
 // Declarations
 class uGUIMenuComm;
@@ -34,6 +35,7 @@ using u32 = unsigned int;
 
 class uGUIMenuComm : public uGUIBase
 {
+    friend class uGUIGameMenu;
 public:
     enum
     {
@@ -248,6 +250,21 @@ inline void* uGUIMenuComm::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline void uGUIMenuComm::updateMsgList() {
+    if (mpCtrlVLCtgr != nullptr) {
+        u32 uMsgNum = 10;
+        switch (mVarFlow) {
+        case FLOW_TMPPHRASE:
+            uMsgNum = static_cast<sGUIExt*>(sGUI::getInstance())->getTmpMessageCtgrMsgNum(mpCtrlVLCtgr->getCurrentPos());
+            break;
+        case FLOW_EMOTION:
+            uMsgNum = static_cast<sGUIExt*>(sGUI::getInstance())->getEmotionCtgrMsgNum(mpCtrlVLCtgr->getCurrentPos());
+            break;
+        }
+        updateScrollList(uMsgNum);
+    }
+}
 
 inline MtAllocator* uGUIMenuComm::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIMenuComm::DTI);

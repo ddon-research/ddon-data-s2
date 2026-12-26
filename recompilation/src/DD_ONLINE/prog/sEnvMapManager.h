@@ -209,13 +209,55 @@ inline void* sEnvMapManager::cManageEnvMapBase::operator new(size_t sz, void* p_
     return p_addr;
 }
 
+inline sEnvMapManager::cManageEnvMapBase::cManageEnvMapBase() {
+    this->mUpdateState = 0;
+    this->mLive = 0;
+    this->isDraw = false;
+    this->bCompulsory = false;
+    this->bUpdate = false;
+    this->mpTexture = nullptr;
+    this->mpRtt = nullptr;
+    this->mfCallDraw = &::sEnvMapManager::cManageEnvMapBase::raiseDraw;
+    this->mbInitialRendering = false;
+}
+
 inline void* sEnvMapManager::cManageEnvMapField::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline sEnvMapManager::cManageEnvMapField::~cManageEnvMapField() {
 }
 
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../XFramework/sUnit.h"
+#include "sUnitExt.h"
+#include "uResidingCallDraw.h"
+
+inline void sEnvMapManager::cManageEnvMapBase::raiseUnit() {
+    uResidingCallDraw* pr = new (16u) uResidingCallDraw;
+    pr->setLivingAdr(&mLive);
+    pr->setCallDraw(this, mfCallDraw);
+    pr->setFix(true);
+    mLive = 0xceed;
+    sUnit::getInstance()->addBottom(LINE_0, pr, sUnitExt::GPT_PREPROCESS);
+}
+
+inline sEnvMapManager::cManageEnvMapField::cManageEnvMapField() {
+    mpBlendTexture = nullptr;
+    mMapBlendFactor = 0.0f;
+    mBlendColor = MtVector4::One;
+    mBaseBlendColor = MtVector3::One;
+}
+
+inline MtAllocator* sEnvMapManager::cManageEnvMapField::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::sEnvMapManager::cManageEnvMapField::DTI);
+}
+
+inline void* sEnvMapManager::cManageEnvMapField::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::sEnvMapManager::cManageEnvMapField::DTI.getID());
+}
 
 inline MtAllocator* sEnvMapManager::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::sEnvMapManager::DTI);

@@ -9,6 +9,7 @@
 #include "../../MT/MtString.h"
 #include "cControl.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nKeyCustom.h"
 #include "sChat.h"
 #include "uGUIBase.h"
 
@@ -38,6 +39,7 @@ class uGUICommunityList;
 
 // Declarations
 struct KeyData;
+struct stBtnGuide;
 class uGUIChat;
 
 // Type aliases from DWARF
@@ -55,6 +57,13 @@ struct KeyData
 public:
     u32 mKeyType;  // offset: 0x0
     MT_CTSTR mChar;  // offset: 0x8
+};
+
+struct stBtnGuide
+{
+public:
+    nKeyCustom::KB_CUSTOM keyCustom;  // offset: 0x0
+    u32 msgId;  // offset: 0x4
 };
 
 class uGUIChat : public uGUIBase
@@ -544,6 +553,7 @@ public:
 public:
     class cLogItem : public uGUIBase::cScrollListItemBase
     {
+        friend class uGUIChat;
     public:
         class MyDTI;
     public:
@@ -906,6 +916,9 @@ inline void* uGUIChat::cCheckList::operator new(size_t sz, void* p_addr) {
 inline uGUIChat::cCheckList::cCheckList() {
 }
 
+inline uGUIChat::cCheckList::~cCheckList() {
+}
+
 inline void* uGUIChat::cLogItem::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -938,6 +951,14 @@ inline s32 uGUIChat::cLogInfo::getLogId() const {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline void uGUIChat::orUpdF(u32 uFlag) {
+    mUpdF |= uFlag;
+}
+
+inline uGUIChat::cLogInfoStack::~cLogInfoStack() {
+    // unproven
+}
 
 inline MtAllocator* uGUIChat::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIChat::DTI);

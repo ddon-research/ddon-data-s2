@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIGPConfirm.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -16,6 +17,9 @@
 #include "cGUIUtility.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -86,7 +90,7 @@ bool uGUIGPConfirm::loadResource() {
     return true;
 }
 
-__attribute__((weak)) void uGUIGPConfirm::updatePtr() {
+void uGUIGPConfirm::updatePtr() {
 }
 
 void uGUIGPConfirm::setup() {
@@ -101,7 +105,6 @@ void uGUIGPConfirm::setup() {
 }
 
 void uGUIGPConfirm::kill() {
-    // Approximate from the ELF
     this->uGUIBase::kill();
     if (mIsUsingBrowser) {
         mIsUsingBrowser = false;
@@ -158,9 +161,13 @@ void uGUIGPConfirm::kill() {
     }
 }
 
-__attribute__((weak)) void uGUIGPConfirm::adjustScale() {
-    DDON_STUB("uGUIGPConfirm::adjustScale")
-    /* stub */
+void uGUIGPConfirm::adjustScale() {
+    uGUIBase::adjustScale();
+    if (mpBrowserArea != nullptr) {
+        f32 scale = cGUIUtility::getScaleForDefaultResolution(1.0f);
+        MtVector2 pos = getObjectScreenPos(mpBrowserArea, MtVector3(mBrowserOfs.x * scale, mBrowserOfs.y * scale, mBrowserOfs.z * scale));
+        static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserDispPos(static_cast<s32>(pos.x), static_cast<s32>(pos.y));
+    }
 }
 
 void uGUIGPConfirm::moveInput() {
@@ -172,7 +179,6 @@ void uGUIGPConfirm::moveInput() {
 }
 
 void uGUIGPConfirm::moveEvent() {
-    // Approximate from the ELF
     switch (getInputEvent() - 66u) {
         case 0:
         {
@@ -499,7 +505,6 @@ __attribute__((weak)) void uGUIGPConfirm::updateWait1st() {
 }
 
 void uGUIGPConfirm::updateWait() {
-    // Approximate from the ELF
     mClose.uGUIBase::cReferenceUICloseBtn::update();
     mBrowserArea.update(getDeltaTime());
     sBrowser::getInstance()->mIsCursorDraw = !static_cast<sGUIExt*>(sGUI::getInstance())->mMouse.isActiveMouse();
@@ -568,7 +573,6 @@ u32 uGUIGPConfirm::evCtrlCursorUD(cControl::Message* pMsg) {
 }
 
 u32 uGUIGPConfirm::evCtrlCursorLR(cControl::Message* pMsg) {
-    // Approximate from the ELF
     if (!static_cast<sGUIExt*>(sGUI::getInstance())->isEnableBrowser()) {
         if (mpCtrl != nullptr) {
             if (mpCtrl->mCurrentPos != 0) {
@@ -599,9 +603,14 @@ u32 uGUIGPConfirm::evCtrlMouseClick(cControl::Message* pMsg) {
     return 0;
 }
 
-__attribute__((weak)) void uGUIGPConfirm::updateBrowserPointer() {
-    DDON_STUB("uGUIGPConfirm::updateBrowserPointer")
-    /* stub */
+void uGUIGPConfirm::updateBrowserPointer() {
+    if (mpBrowserArea == nullptr) {
+        return;
+    }
+    f32 scale = cGUIUtility::getScaleForDefaultResolution(1.0f);
+    MtVector2 pos = getObjectScreenPos(mpBrowserArea, mBrowserOfs * scale);
+    pos.y += 20.0f;
+    setPointerPosReq(pos);
 }
 
 inline uGUIGPConfirm::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

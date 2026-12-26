@@ -25,7 +25,7 @@ inline cHeadCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 
 
 cHeadCtrl::MyDTI cHeadCtrl::DTI("cHeadCtrl", &::MtObject::DTI, 48ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cHeadCtrl::MyDTI::newInstance() const {
+MtObject* cHeadCtrl::MyDTI::newInstance() const {
     return new (16u) cHeadCtrl;
 }
 
@@ -54,7 +54,7 @@ u32 rHeadCtrl::getDataVersion() const {
     return 1;
 }
 
-__attribute__((weak)) bool rHeadCtrl::loadCore(MtDataReader& r) {
+bool rHeadCtrl::loadCore(MtDataReader& r) {
         mBaseJntNo = r.readS32();
         mBaseAngleSpeed = r.readF32();
         mBaseAngleLimit.x = r.readF32();
@@ -88,6 +88,7 @@ template const cHeadCtrl* rTbl2<cHeadCtrl>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cHeadCtrl>::getDataNum() const;
 
-// Approximate from the ELF
 template rTbl2<cHeadCtrl>::~rTbl2();
+
+template void rTbl2<cHeadCtrl>::allocData(unsigned int);
 

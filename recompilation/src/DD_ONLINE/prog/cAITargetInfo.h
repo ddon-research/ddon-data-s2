@@ -16,6 +16,7 @@ class MtObject;
 class MtVector3;
 class cGeneralPoint;
 class cGeneralPointPtr;
+class cPrioThkCmdAddHiPrioEnemy;
 class uDDOModel;
 
 // Declarations
@@ -70,6 +71,7 @@ public:
 
 class cAITargetInfoArray : public MtTypedArray<cAITargetInfo>
 {
+    friend class cPrioThkCmdAddHiPrioEnemy;
 public:
     using CheckFunc = bool(MtObject::*)(cAITargetInfo*, void*);
     using EvaFunc = f32(MtObject::*)(cAITargetInfo*, cAITargetInfoArray*, f32, void*);
@@ -127,6 +129,24 @@ inline f32 cAITargetInfoArray::getMaxEvaluation() const {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "uDDOModel.h"
+
+template <typename T>
+T* cAITargetInfo::getTargetUnit() {
+    if (mpTargetUnit != nullptr) {
+        return static_cast<T*>(mpTargetUnit->cast(T::DTI));
+    }
+    return nullptr;
+}
+
+template <typename T>
+T* cAITargetInfoArray::getHitUnit(u32 idx) {
+    uDDOModel* p_unit = getHitUnitCore(idx);
+    if (p_unit == nullptr) {
+        return nullptr;
+    }
+    return static_cast<T*>(p_unit->cast(T::DTI));
+}
 
 inline void* cAITargetInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cAITargetInfo::DTI)->memAlloc(sz, align, ::cAITargetInfo::DTI.::MtDTI::getID());

@@ -9,6 +9,7 @@
 #include "../../MT/MtString.h"
 #include "cControl.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nKeyCustom.h"
 #include "rArchiveListArray.h"
 #include "sChat.h"
 #include "uGUIBase.h"

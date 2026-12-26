@@ -113,9 +113,6 @@ inline void* cWepCateResTbl::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline cWepCateResTbl::cWepCateResTbl() : mCategory(0) {
-}
-
 inline cWepCateResTbl::~cWepCateResTbl() {
 }
 
@@ -127,12 +124,26 @@ inline void* rWepCateResTbl::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline cWepCateResTbl::cWepCateResTbl() {
+    mCategory = 0;
+    mArcTag = nullptr;
+    mComment = nullptr;
+}
+
 inline void cWepCateResTbl::operator delete[](void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cWepCateResTbl::DTI)->memFree(p_addr);
 }
 
 inline void* cWepCateResTbl::operator new[](size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cWepCateResTbl::DTI)->memAlloc(sz, align, ::cWepCateResTbl::DTI.::MtDTI::getID());
+}
+
+inline void* cWepCateResTbl::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cWepCateResTbl::DTI)->memAlloc(sz, align, ::cWepCateResTbl::DTI.::MtDTI::getID());
+}
+
+inline void cWepCateResTbl::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cWepCateResTbl::DTI)->memFree(p_addr);
 }
 
 inline void* rWepCateResTbl::operator new(size_t sz, u32 align) {

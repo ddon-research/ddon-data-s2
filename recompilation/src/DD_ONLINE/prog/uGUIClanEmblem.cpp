@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uGUIClanEmblem.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -10,6 +11,9 @@
 #include "cNetGameServer.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/sGUI.h"
@@ -39,7 +43,6 @@ uGUIClanEmblem::uGUIClanEmblem() : uGUIBase(0u, false), mpGUIRes(static_cast<rGU
 }
 
 uGUIClanEmblem::~uGUIClanEmblem() {
-    // Approximate from the ELF
     if (mpGUIRes == nullptr) {
         return;
     }

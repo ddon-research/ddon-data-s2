@@ -32,8 +32,12 @@ class MtUI;
 class aStage;
 class cEquipData;
 class cGUIUtility;
+class cMenuGetItemListToServer;
 class cNetGameServer;
 class cSeedGameSvConnection;
+class cTalkStateAppraise;
+class cTalkStateAreaMaster;
+class cTalkStateJobMaster;
 class cpJob02;
 namespace nCharacterData { struct stCharacterName; }
 namespace nCharacterData { struct stChatCstmCh; }
@@ -44,14 +48,19 @@ namespace nJobParam { class cJobInfo; }
 namespace nNet { struct stClanEmblem; }
 namespace nSessionManager { class cNetSessionManager; }
 class sCameraExt;
-class sChat;
 class sGUIExt;
 class sGame;
 class sNetworkExt;
+class sQuestManagerExt;
+class sSoundManager;
 class sTutorialGuide;
 class uCharacterSelect;
+class uGUIArisenCard;
+class uGUICharacterSelect;
+class uGUICraft;
 class uGUIEngageInfo;
 class uGUIMapMini;
+class uGUIMenuComm;
 class uGUIOption;
 
 // Declarations
@@ -78,19 +87,28 @@ class cCharacterData : public MtObject
 {
     friend class aStage;
     friend class cGUIUtility;
+    friend class cMenuGetItemListToServer;
     friend class cNetGameServer;
     friend class cSeedGameSvConnection;
+    friend class cTalkStateAppraise;
+    friend class cTalkStateAreaMaster;
+    friend class cTalkStateJobMaster;
     friend class cpJob02;
     friend class nSessionManager::cNetSessionManager;
     friend class sCameraExt;
-    friend class sChat;
     friend class sGUIExt;
     friend class sGame;
     friend class sNetworkExt;
+    friend class sQuestManagerExt;
+    friend class sSoundManager;
     friend class sTutorialGuide;
     friend class uCharacterSelect;
+    friend class uGUIArisenCard;
+    friend class uGUICharacterSelect;
+    friend class uGUICraft;
     friend class uGUIEngageInfo;
     friend class uGUIMapMini;
+    friend class uGUIMenuComm;
     friend class uGUIOption;
 public:
     enum
@@ -1100,6 +1118,10 @@ inline u32 cCharacterData::getValidInfo() const {
     return this->mCharData.mValidInfoBit;
 }
 
+inline bool cCharacterData::isAppraiseTalked() {
+    return this->mCharData.mIsAppraiseTalked;
+}
+
 inline void cCharacterData::stPawnData::setLv(u16 lv) {
     this->mLv = 1;
 }
@@ -1108,13 +1130,101 @@ inline void cCharacterData::stPawnData::setLv(u16 lv) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "cNetSerializer.h"
+#include "nHumanMsg.h"
+
+#include <string.h>
+inline u8 cCharacterData::getCurrentJob() {
+    return mCharData.mCurrentJob;
+}
+
+inline s32 cCharacterData::getCurrentJobLv() const {
+    return getJobInfo(mCharData.mCurrentJob).getLv();
+}
+
+inline nCharacterData::stEquipData& cCharacterData::getEquip() {
+    return mCharData.mEquipData;
+}
+
+inline MT_CTSTR cCharacterData::getFirstName() const {
+    return mCharData.mCharacterEdit.mName.getFirstName();
+}
+
+inline bool cCharacterData::getInviteWait() const {
+    return mCharData.mMatchProfile.mInviteWait;
+}
+
+inline const nJobParam::cJobInfo& cCharacterData::getJobInfo(u32 job) const {
+    return mCharData.mJobInfo[nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(job))];
+}
+
+inline cCharacterData::stMatchProfile& cCharacterData::getMatchProfile() {
+    return mCharData.mMatchProfile;
+}
+
+inline nCharacterData::stMessageSet& cCharacterData::getMessageSet(s32 setIndex) {
+    return mCharData.mMessageSet[setIndex];
+}
+
+inline cCharacterData::stOptionData& cCharacterData::getOptionData() {
+    // unproven
+    return mCharData.mOption;
+}
+
+inline cCharacterData::stCheckPawnHistoryData* cCharacterData::getPawnHistryData(u32 pawnId) {
+    stCheckPawnHistoryData* pEmpty = nullptr;
+    for (u32 i = 0; i < 16; i++) {
+        stCheckPawnHistoryData* pData = &mCharData.mCheckPawnHistory[i];
+        if (pData->mPawnId == pawnId) {
+            return pData;
+        }
+        if (pEmpty == nullptr && pData->mPawnId == 0) {
+            pEmpty = pData;
+        }
+    }
+    return pEmpty;
+}
+
+inline cCharacterData::SCM::stSccPltArrayList& cCharacterData::getPltSccWork() {
+    return mCharData.mPltSCCWork;
+}
+
+inline cCharacterData::SCM::stScmPltArrayList& cCharacterData::getPltScmWork() {
+    return mCharData.mPltSCMWork;
+}
+
+inline u8 cCharacterData::getSex() const {
+    // unproven
+    return mCharData.mCharacterEdit.mSex;
+}
 
 inline void* cCharacterData::operator new(size_t sz, u32 align) {
     return cCharacterData::getAllocator()->memAlloc(sz, align, cCharacterData::DTI.getID());
 }
 
+inline void cCharacterData::setJobInfo(const nJobParam::cJobInfo& info, u32 job) {
+    mCharData.mJobInfo[nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(job))] = info;
+}
+
+inline void cCharacterData::setServerMatchProfile() {
+    mCharData.mMatchProfile.setServer();
+}
+
 inline void cCharacterData::setValidInfo(cCharacterData::stCharacterData::VALID_INFO validBit) {
     mCharData.mValidInfoBit |= validBit;
+}
+
+inline void cCharacterData::SCM::stSCCPlt::init() {
+    mType = 4u;
+    mCtgr = 0u;
+    mId = 0u;
+}
+
+inline cCharacterData::SCM::stSCCPlt::stSCCPlt() {
+    init();
+}
+
+inline cCharacterData::SCM::stSCMPlt::stSCMPlt() {
+    init();
 }
 
 inline void cCharacterData::stCardAchievement::setDefaultData() {
@@ -1122,6 +1232,159 @@ inline void cCharacterData::stCardAchievement::setDefaultData() {
         mCategoryNum[i] = 0;
         mCategoryMaxNum[i] = 0;
     }
+}
+
+inline void cCharacterData::stCardDogmaOrb::setDefaultData() {
+    for (u32 page = 0; page < 4; page++) {
+        for (u32 t1 = 0; t1 < 5; t1++) {
+            mReleaseNum[page][t1] = 0;
+        }
+    }
+}
+
+inline void cCharacterData::stCardJobOrbTree::setDefaultData() {
+    for (u32 job_index = 0; job_index < 10; job_index++) {
+        mRate[job_index] = 0.0f;
+    }
+}
+
+inline void cCharacterData::stCardPawnOwner::setDefaultData() {
+    mOwnerId = 0;
+    mFirstName[0] = '\0';
+    mLastName[0] = '\0';
+    mClanName[0] = '\0';
+}
+
+inline void cCharacterData::stCardPawnRental::setDefaultData() {
+    mSubject.setDefaultData();
+    mReturnDate = 0;
+    mAdvTime = 0;
+    mAdvNum = 0;
+    mCraftNum = 0;
+    mKillEmNum = 0;
+    mValue.setDefaultData();
+}
+
+inline void cCharacterData::stCardPawnTotalValue::setDefaultData() {
+    mRentalNum = 0;
+    mBattleNum = 0;
+    mCraftNum = 0;
+    for (u32 i = 0; i < 3; i++) {
+        mValues[i].setDefaultData();
+    }
+}
+
+inline void cCharacterData::stCardPawnValue::setDefaultData() {
+    mType = 0;
+    mValue = 0;
+    mCommentNo = 0;
+}
+
+inline void cCharacterData::stCharacterEdit::init() {
+    mVersion = 0;
+    mName.clearName();
+    mSex = 0;
+    mBodyType = 0;
+    mFlag = 0;
+    mHair = 0;
+    mBeard = 0;
+    mMakeup = 0;
+    mScar = 0;
+    mVoice = 0;
+    mVoicePitch = 0;
+    mRace = 0;
+    mPersonality = 0;
+    mSpeechFreq = 0;
+    mEyePresetNo = 0;
+    mNosePresetNo = 0;
+    mMouthPresetNo = 0;
+    mEyebrowTexNo = 0;
+    mColorSkin = 0;
+    mColorHair = 0;
+    mColorBeard = 0;
+    mColorEyebrow = 0;
+    mColorREye = 0;
+    mColorLEye = 0;
+    mColorMakeup = 0;
+    mSokutoubu = 0.0f;
+    mHitai = 0.0f;
+    mMimijyouge = 0.0f;
+    mKannkaku = 0.0f;
+    mMabisasijyouge = 0.0f;
+    mHanakuchijyouge = 0.0f;
+    mAgosakihaba = 0.0f;
+    mAgozengo = 0.0f;
+    mAgosakijyouge = 0.0f;
+    mHitomiookisa = 0.0f;
+    mMeookisa = 0.0f;
+    mMekaiten = 0.0f;
+    mMayukaiten = 0.0f;
+    mMimiookisa = 0.0f;
+    mMimimuki = 0.0f;
+    mElfmimi = 0.0f;
+    mMikentakasa = 0.0f;
+    mMikenhaba = 0.0f;
+    mHohoboneryou = 0.0f;
+    mHohobonejyouge = 0.0f;
+    mHohoniku = 0.0f;
+    mErahonejyouge = 0.0f;
+    mErahonehaba = 0.0f;
+    mHanajyouge = 0.0f;
+    mHanahaba = 0.0f;
+    mHanatakasa = 0.0f;
+    mHanakakudo = 0.0f;
+    mKuchihaba = 0.0f;
+    mKuchiatsusa = 0.0f;
+    mEyebrowUVOffsetX = 0.0f;
+    mEyebrowUVOffsetY = 0.0f;
+    mWrinkle = 0.0f;
+    mWrinkleAlbedoBlendRate = 0.0f;
+    mWrinkleDetailNormalPower = 0.0f;
+    mMuscleAlbedoBlendRate = 0.0f;
+    mMuscleDetailNormalPower = 0.0f;
+    mHeight = 180.0f;
+    mHeadSize = 1.0f;
+    mNeckOffset = 0.0f;
+    mNeckScale = 1.0f;
+    mUpperBodyScaleX = 1.0f;
+    mBellySize = 1.0f;
+    mTeatScale = 1.0f;
+    mTekubiSize = 1.0f;
+    mKoshiOffset = 0.0f;
+    mKoshiSize = 0.0f;
+    mAnkleOffset = 0.0f;
+    mFat = 0.0f;
+    mMuscle = 0.0f;
+    mMotionFilter = 0.0f;
+}
+
+inline void cCharacterData::stCheckPawnHistoryData::setDefaultData() {
+    memset(&mPawnId, 0, sizeof(mPawnId));
+    memset(&mCheckDate, 0, sizeof(mCheckDate));
+}
+
+inline bool cCharacterData::stJobMasterInfo::isJobMasterSkillTalked(u32 JobId) {
+    // unproven
+    return (mJobMasterSkillTalked[JobId / 32u] & (1u << (JobId % 32u))) != 0u;
+}
+
+inline bool cCharacterData::stJobMasterInfo::isJobMasterTalked(u32 JobId) {
+    return (mJobMasterTalked[JobId / 32u] & (1u << (JobId % 32u))) != 0u;
+}
+
+inline bool cCharacterData::stOptionData::stNameDisp::deserialize(BitReader& r, u32 version) {
+    mType = r.readU8();
+    mClanName = r.readBool();
+    return true;
+}
+
+inline MT_CTSTR cCharacterData::stPawnData::getFirstName() const {
+    // unproven
+    return mCharacterEdit.mName.getFirstName();
+}
+
+inline void cCharacterData::stPawnData::setValidInfo(cCharacterData::stPawnData::VALID_INFO validBit) {
+    mValidInfoBit |= validBit;
 }
 
 inline MtAllocator* cCharacterData::getAllocator() {

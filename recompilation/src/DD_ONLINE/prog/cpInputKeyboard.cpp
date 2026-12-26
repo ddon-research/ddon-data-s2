@@ -1,18 +1,21 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cpInputKeyboard.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "cDelegate.h"
 #include "cKeyCustom.h"
 #include "cpComponent.h"
 #include "cpInput.h"
 #include "../../generated/shared/nDDOMath.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "../../generated/shared/nKeyCustom.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/sCamera.h"
 #include "../../XFramework/sGUI.h"
 #include "sGUIExt.h"
@@ -37,17 +40,31 @@ void* cpInputKeyboard::operator new(size_t sz, u32 align) {
     return cpInputKeyboard::getAllocator()->memAlloc(sz, align, cpInputKeyboard::DTI.getID());
 }
 
-cpInputKeyboard::cpInputKeyboard() {
-    DDON_STUB("cpInputKeyboard::cpInputKeyboard")
-    /* stub */
+cpInputKeyboard::cpInputKeyboard() : mTrgMove(), mOnMove() {
+    mDashKey = nKeyCustom::KEY_CUSTOM_NOTHING;
+    mTrgDash = false;
+    mOnDash = false;
+    mRelDash = false;
+    mDashRno = 0;
+    mDashKeyTimer = 0.0f;
 }
 
 cpInputKeyboard::~cpInputKeyboard() {
 }
 
-__attribute__((weak)) void cpInputKeyboard::setup() {
-    DDON_STUB("cpInputKeyboard::setup")
-    /* stub */
+void cpInputKeyboard::setup() {
+    this->cpComponent::setup();
+    if (mpOwner == nullptr) {
+        return;
+    }
+    if (mpOwner->isKindOf(uDDOModel::DTI)) {
+        uDDOModel* pModel = static_cast<uDDOModel*>(mpOwner);
+        if (pModel != nullptr) {
+            if (pModel->getInputPtr() != nullptr) {
+                pModel->getInputPtr()->updateInputInfo.cDelegateCore<void, void (MtObject::*)(cpInput *)>::add(static_cast<MtObject*>(this), &::cpInputKeyboard::updateInputInfo, "");
+            }
+        }
+    }
 }
 
 void cpInputKeyboard::updatePtr() {
@@ -68,8 +85,7 @@ inline cpInputKeyboard::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 
 cpInputKeyboard::MyDTI cpInputKeyboard::DTI("cpInputKeyboard", &::cpComponent::DTI, 104ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cpInputKeyboard::MyDTI::newInstance() const {
-    DDON_STUB("cpInputKeyboard::MyDTI::newInstance")
-    return nullptr;
+MtObject* cpInputKeyboard::MyDTI::newInstance() const {
+    return new (16u) cpInputKeyboard;
 }
 

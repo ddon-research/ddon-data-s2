@@ -60,6 +60,27 @@ Put the line back, and the workflow passes. [Change a function](docs/changing-a-
 ## How complete it is
 
 <!-- numbers: begin -->
+
+| The game's 115,740 functions | Functions |
+| --- | ---: |
+| Proven: a body, equivalent to the game's machine code | 70,771 |
+| Written: a body that is not proven | 1,160 |
+| Stub: a definition without its body | 8,317 |
+| Missing: no definition | 1,444 |
+| Without debug information: no source | 34,048 |
+
+| The PC client's 245,908 resource files, with this project's library | Files |
+| --- | ---: |
+| Load, and save back to the same bytes | 58,022 |
+| Load; their class has no save | 47,978 |
+| Load, and save to other bytes | 1,436 |
+| Refused by the game's own load | 0 |
+| Do not load: the reconstruction lacks something | 438 |
+| Archives, whose inner files this check does not load | 16,923 |
+| In the PC client's 32-bit layout, which the library does not read | 121,111 |
+
+The same files in a test run that first translates the 32-bit ones into the PS4's layout: 245,509 of 245,909 load whole. 65,575 of them save back to the same bytes through their class's own save, 185,696 through a save written after its load.
+
 <!-- numbers: end -->
 
 - **Proven** functions were compiled with the compiler release that built the game, compared with the game's machine code and found equivalent. Another function with a body may differ from the game in what it does.

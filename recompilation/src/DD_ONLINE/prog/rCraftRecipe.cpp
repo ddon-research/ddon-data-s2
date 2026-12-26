@@ -18,10 +18,6 @@ const MtDTI& rCraftRecipe::getDTI() const {
 rCraftRecipe::~rCraftRecipe() {
 }
 
-inline rCraftRecipe::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rCraftRecipe::MyDTI rCraftRecipe::DTI("rCraftRecipe", &::cResource::DTI, 128ul, 0u, 0u);
-
 MtObject* rCraftRecipe::MyDTI::newInstance() const {
     return new (16u) rCraftRecipe;
 }
@@ -53,7 +49,7 @@ rCraftRecipe::cCraftRecipe::~cCraftRecipe() {
     releaseWork();
 }
 
-__attribute__((weak)) void rCraftRecipe::cCraftRecipe::releaseWork() {
+void rCraftRecipe::cCraftRecipe::releaseWork() {
     // Approximate from the ELF
     if (mMaterialDataList.mLength != 0) {
         u32 v0_0 = mMaterialDataList.mLength;
@@ -108,10 +104,6 @@ rCraftRecipe::cMaterialData* rCraftRecipe::cCraftRecipe::getMaterialData(u32 ind
     }
 }
 
-inline rCraftRecipe::cCraftRecipe::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rCraftRecipe::cCraftRecipe::MyDTI rCraftRecipe::cCraftRecipe::DTI("rCraftRecipe::cCraftRecipe", &::MtObject::DTI, 96ul, 0u, 0u);
-
 MtObject* rCraftRecipe::cCraftRecipe::MyDTI::newInstance() const {
     return new (16u) rCraftRecipe::cCraftRecipe;
 }
@@ -130,13 +122,21 @@ rCraftRecipe::cMaterialData::cMaterialData() {
     mIsSp = false;
 }
 
+MtObject* rCraftRecipe::cMaterialData::MyDTI::newInstance() const {
+    return new (16u) rCraftRecipe::cMaterialData;
+}
+
 inline rCraftRecipe::cMaterialData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 rCraftRecipe::cMaterialData::MyDTI rCraftRecipe::cMaterialData::DTI("rCraftRecipe::cMaterialData", &::MtObject::DTI, 24ul, 0u, 0u);
 
-MtObject* rCraftRecipe::cMaterialData::MyDTI::newInstance() const {
-    return new (16u) rCraftRecipe::cMaterialData;
-}
+inline rCraftRecipe::cCraftRecipe::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rCraftRecipe::cCraftRecipe::MyDTI rCraftRecipe::cCraftRecipe::DTI("rCraftRecipe::cCraftRecipe", &::MtObject::DTI, 96ul, 0u, 0u);
+
+inline rCraftRecipe::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rCraftRecipe::MyDTI rCraftRecipe::DTI("rCraftRecipe", &::cResource::DTI, 128ul, 0u, 0u);
 
 template MtTypedArray<rCraftRecipe::cMaterialData>::~MtTypedArray();
 

@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "rFurnitureData.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtDataReader.h"
@@ -35,7 +36,6 @@ inline cFurnitureData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 cFurnitureData::MyDTI cFurnitureData::DTI("cFurnitureData", &::MtObject::DTI, 48ul, 0u, 0u);
 
 MtObject* cFurnitureData::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cFurnitureData;
 }
 
@@ -62,33 +62,32 @@ u32 rFurnitureData::getDataVersion() const {
     return 4;
 }
 
-__attribute__((weak)) bool rFurnitureData::load(MtStream& in) {
-        MtDataReader r(in, 4096u);
-        u32 ver;
-        this->readDataValue(r, ver);
-        if (ver == this->getDataVersion()) {
-            u32 num;
-            this->readDataValue(r, num);
-            this->allocData(num);
-            u32 dat_num = this->mDataNum;
-            if (dat_num != 0) {
-                u32 i = 0;
-                cFurnitureData* p_dat = this->mpData;
-                do {
-                    if (!this->loadData(r, &p_dat[i])) {
-                        return false;
-                    }
-                    i += 1u;
-                } while (i < dat_num);
-            }
-            return true;
-        } else {
-            return false;
+bool rFurnitureData::load(MtStream& in) {
+    MtDataReader r(in, 4096u);
+    u32 ver;
+    this->readDataValue(r, ver);
+    if (ver == this->getDataVersion()) {
+        u32 num;
+        this->readDataValue(r, num);
+        this->allocData(num);
+        u32 dat_num = this->mDataNum;
+        if (dat_num != 0) {
+            u32 i = 0;
+            cFurnitureData* p_dat = this->mpData;
+            do {
+                if (!this->loadData(r, &p_dat[i])) {
+                    return false;
+                }
+                i += 1u;
+            } while (i < dat_num);
         }
+        return true;
+    } else {
+        return false;
+    }
 }
 
 cFurnitureData* rFurnitureData::searchOmId(u32 omId) {
-    // Approximate from the ELF
     cFurnitureData* v2_0;
     if (getDataNum() == 0) {
         v2_0 = nullptr;
@@ -130,6 +129,7 @@ template const cFurnitureData* rTbl2<cFurnitureData>::getData(unsigned int) cons
 
 template unsigned int rTbl2<cFurnitureData>::getDataNum() const;
 
-// Approximate from the ELF
 template rTbl2<cFurnitureData>::~rTbl2();
+
+template void rTbl2<cFurnitureData>::allocData(unsigned int);
 

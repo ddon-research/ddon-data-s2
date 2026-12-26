@@ -118,6 +118,9 @@ inline void* rCharacterEditTexturePalette::operator new(size_t sz, void* p_addr)
 inline rCharacterEditTexturePalette::rCharacterEditTexturePalette() {
 }
 
+inline rCharacterEditTexturePalette::~rCharacterEditTexturePalette() {
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"

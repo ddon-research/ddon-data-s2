@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIServerSelect.h"
 #include "Protocol/PacketData/Clan.h"
 #include "Protocol/PacketData/Community.h"
@@ -22,6 +23,9 @@
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rSoundRequest.h"
@@ -38,12 +42,24 @@
 #define DDON_STUB(name)
 #endif
 
+const MtDTI& uGUIServerSelect::getDTI() const {
+    return uGUIServerSelect::DTI;
+}
+
+void uGUIServerSelect::updateWait() {
+    mIsUpdate = true;
+    this->uGUIServerSelectBase::updateWait();
+}
+
+MtObject* uGUIServerSelect::MyDTI::newInstance() const {
+    return new (16u) uGUIServerSelect;
+}
+
 const MtDTI& uGUIServerSelectBase::getDTI() const {
     return uGUIServerSelectBase::DTI;
 }
 
-__attribute__((noinline)) uGUIServerSelectBase::~uGUIServerSelectBase() {
-    // Approximate from the ELF
+uGUIServerSelectBase::~uGUIServerSelectBase() {
     if (mpSE != nullptr) {
         mpSE->release();
         mpSE = nullptr;
@@ -84,7 +100,6 @@ void uGUIServerSelectBase::kill() {
 }
 
 bool uGUIServerSelectBase::changeFlow(u32 sw, bool force) {
-    // Approximate from the ELF
     bool t0 = this->uGUIsMenuBase::changeFlow(sw, force);
     if (mSwitch == 2) {
         unsigned int t1 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
@@ -116,13 +131,23 @@ __attribute__((weak)) void uGUIServerSelectBase::setupArray() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIServerSelectBase::setSleep(bool b) {
-    DDON_STUB("uGUIServerSelectBase::setSleep")
-    /* stub */
+void uGUIServerSelectBase::setSleep(bool b) {
+    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = !b ? (t0 | 2048u) : (t0 & 0xFFFFF7FFu);
+    if ((t0 & 18439u) == 18434) {
+        if (((!b ? (t0 | 2048u) : (t0 & 0xFFFFF7FFu)) & 18439u) != 18434) {
+            callbackChangeVisibleTrueToFalse();
+        }
+    }
+    mSleep = b;
+    if (b) {
+        mRefNumPager.mNum = 0;
+        mRefNumPager.changeString();
+    }
+    mpCurrentFunc = !b ? static_cast<void(uGUIBase::*)()>(&::uGUIServerSelectBase::updateInit) : static_cast<void(uGUIBase::*)()>(&::uGUIServerSelectBase::updateSleep);
 }
 
 void uGUIServerSelectBase::playLobbySE() {
-    // Approximate from the ELF
     static_cast<sSoundExt*>(sSound::getInstance())->requestSe(mpSE, 103u, reinterpret_cast<uintptr>(this), 0u, static_cast<sSound::CALLBACK_FUNC>(nullptr), static_cast<void*>(nullptr));
 }
 
@@ -134,9 +159,20 @@ void uGUIServerSelectBase::setServerResult(uGUIBase* pBase, uGUIServerSelectBase
     pUnit->mServerResult = result;
 }
 
-__attribute__((weak)) void uGUIServerSelectBase::setListInfo() {
-    DDON_STUB("uGUIServerSelectBase::setListInfo")
-    /* stub */
+void uGUIServerSelectBase::setListInfo() {
+    s32 oldPos = mList.getCurrentPos();
+    mList.clearInfo();
+    f32 top = 0.0f;
+    f32 bottom = 0.0f;
+    for (u32 i = 0; i < mNameArray.length(); i++) {
+        bottom = top + mData.mVAR_param_spacing;
+        cName* pName = mNameArray[i];
+        cScrollInfoList* pInfo = new (16u) cScrollInfoList(top, bottom, pName->mNames.elems[STR_DATA_NAME], pName->mNames.elems[STR_DATA_INFO], pName->mNames.elems[STR_DATA_NUM], i);
+        mList.addInfo(pInfo);
+        top = bottom;
+    }
+    cGUIInstNull* pMaskInst = static_cast<cGUIInstNull*>(getInstance(15, false));
+    mList.setupList(pMaskInst, 4, 2, 3, oldPos, 0.0f, true);
 }
 
 __attribute__((weak)) void uGUIServerSelectBase::updateInit() {
@@ -178,7 +214,7 @@ void uGUIServerSelectBase::updateExit() {
     end();
 }
 
-__attribute__((weak)) void uGUIServerSelectBase::updateSleep() {
+void uGUIServerSelectBase::updateSleep() {
 }
 
 void uGUIServerSelectBase::updateWaitServer() {
@@ -199,9 +235,25 @@ __attribute__((weak)) void uGUIServerSelectBase::managedMember() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIServerSelectBase::updateScrollListDisp(uGUIBase::cScrollListItemBase* pDispItem, uGUIBase::cScrollListInfoBase* pListItem, u32 Index) {
-    DDON_STUB("uGUIServerSelectBase::updateScrollListDisp")
-    /* stub */
+void uGUIServerSelectBase::updateScrollListDisp(uGUIBase::cScrollListItemBase* pDispItem, uGUIBase::cScrollListInfoBase* pListItem, u32 Index) {
+    if (Index < mNameArray.mLength) {
+        if (pDispItem != nullptr) {
+            if (pListItem != nullptr) {
+                MtObject* t0 = mNameArray.getBuffer()[static_cast<int>(Index)];
+                cScrollDistList* pDisp = static_cast<cScrollDistList*>(pDispItem);
+                setObjectMessage(static_cast<cGUIObject*>(pDisp->mpMsgTitle), static_cast<cName*>(t0)->mNames.elems[0].ptr(), 0u, false);
+                setObjectMessage(static_cast<cGUIObject*>(pDisp->mpMsgNum), static_cast<cName*>(t0)->mNames.elems[2].ptr(), 0u, false);
+                setObjectMessage(static_cast<cGUIObject*>(pDisp->mpMsgInfo), static_cast<cName*>(t0)->mNames.elems[1].ptr(), 0u, false);
+                cGUIInstance* t1 = getInstance(203u, false);
+                if (t1 != nullptr) {
+                    cGUIInstNull* pInstList = static_cast<cGUIInstNull*>(t1);
+                    pDisp->mpInstance->setPositionY(pListItem->mTopPos + pInstList->mPosition.y);
+                } else {
+                    pDisp->mpInstance->setPositionY(0.0f + pListItem->mTopPos);
+                }
+            }
+        }
+    }
 }
 
 void uGUIServerSelectBase::updateScrollListHide(uGUIBase::cScrollListItemBase* pDispItem) {
@@ -215,125 +267,31 @@ void uGUIServerSelectBase::updateScrollListHide(uGUIBase::cScrollListItemBase* p
 }
 
 void uGUIServerSelectBase::moveInput() {
-    // Approximate from the ELF
-    RESULT_SERVER t0 = mServerResult;
-    if (t0 == RESULT_SERVER_WAIT) {
-        unsigned long t1 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 2048);
-        unsigned long t2 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 2056);
-        if (t1 == 785) {
-            if (!((mpCurrentFunc == static_cast<void(uGUIBase::*)()>(0)) || (t2 == 0))) {
-                cControl* t3 = mpCtrl;
-                if (t3 != nullptr) {
-                    t3->setFocus(false);
-                    mList.setFocus(false);
-                    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIServerSelectBase::updateWaitServer);
-                    bool t7 = mSleep;
-                    if (!t7) {
-                        mList.executeCtrl();
-                        cControl* t9 = mpCtrl;
-                        t9->execute();
-                        mCloseButton.execute();
-                        cGUIInstNull* t12 = mpINST_Null_info;
-                        if (t12 != nullptr) {
-                            unsigned char t13 = *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t12) + 88);
-                            if ((t12->mAttr & 1u) != 0) {
-                                mRefNumPager.execute();
-                            }
-                        }
-                    }
-                } else {
-                    mList.setFocus(false);
-                    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIServerSelectBase::updateWaitServer);
-                    bool t7 = mSleep;
-                    if (!t7) {
-                        mList.executeCtrl();
-                        cControl* t9 = mpCtrl;
-                        t9->execute();
-                        mCloseButton.execute();
-                        cGUIInstNull* t12 = mpINST_Null_info;
-                        if (t12 != nullptr) {
-                            unsigned char t13 = *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t12) + 88);
-                            if ((t12->mAttr & 1u) != 0) {
-                                mRefNumPager.execute();
-                            }
-                        }
-                    }
-                }
-            } else {
-                bool t7 = mSleep;
-                if (!t7) {
-                    mList.executeCtrl();
-                    cControl* t9 = mpCtrl;
-                    t9->execute();
-                    mCloseButton.execute();
-                    cGUIInstNull* t12 = mpINST_Null_info;
-                    if (t12 != nullptr) {
-                        unsigned char t13 = *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t12) + 88);
-                        if ((t12->mAttr & 1u) != 0) {
-                            mRefNumPager.execute();
-                        }
-                    }
-                }
+    if (mServerResult == RESULT_SERVER_WAIT) {
+        if (!(mpCurrentFunc == static_cast<void(uGUIBase::*)()>(&::uGUIServerSelectBase::updateWaitServer))) {
+            if (mpCtrl != nullptr) {
+                mpCtrl->setFocus(false);
             }
-        } else {
-            cControl* t3 = mpCtrl;
-            if (t3 != nullptr) {
-                t3->setFocus(false);
-                mList.setFocus(false);
-                mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIServerSelectBase::updateWaitServer);
-                bool t7 = mSleep;
-                if (!t7) {
-                    mList.executeCtrl();
-                    cControl* t9 = mpCtrl;
-                    t9->execute();
-                    mCloseButton.execute();
-                    cGUIInstNull* t12 = mpINST_Null_info;
-                    if (t12 != nullptr) {
-                        unsigned char t13 = *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t12) + 88);
-                        if ((t12->mAttr & 1u) != 0) {
-                            mRefNumPager.execute();
-                        }
-                    }
-                }
-            } else {
-                mList.setFocus(false);
-                mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIServerSelectBase::updateWaitServer);
-                bool t7 = mSleep;
-                if (!t7) {
-                    mList.executeCtrl();
-                    cControl* t9 = mpCtrl;
-                    t9->execute();
-                    mCloseButton.execute();
-                    cGUIInstNull* t12 = mpINST_Null_info;
-                    if (t12 != nullptr) {
-                        unsigned char t13 = *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t12) + 88);
-                        if ((t12->mAttr & 1u) != 0) {
-                            mRefNumPager.execute();
-                        }
-                    }
-                }
-            }
-        }
-    } else {
-        bool t7 = mSleep;
-        if (!t7) {
-            mList.executeCtrl();
-            cControl* t9 = mpCtrl;
-            t9->execute();
-            mCloseButton.execute();
-            cGUIInstNull* t12 = mpINST_Null_info;
-            if (t12 != nullptr) {
-                unsigned char t13 = *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t12) + 88);
-                if ((t12->mAttr & 1u) != 0) {
-                    mRefNumPager.execute();
-                }
-            }
+            mList.setFocus(false);
+            mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIServerSelectBase::updateWaitServer);
         }
     }
+    if (mSleep) {
+        return;
+    }
+    mList.executeCtrl();
+    mpCtrl->execute();
+    mCloseButton.execute();
+    if (mpINST_Null_info == nullptr) {
+        return;
+    }
+    if ((mpINST_Null_info->mAttr & 1u) == 0) {
+        return;
+    }
+    mRefNumPager.execute();
 }
 
 void uGUIServerSelectBase::moveEvent() {
-    // Approximate from the ELF
     mList.moveEvent();
     if (static_cast<int>(getInputEvent()) <= 65) {
         if (static_cast<int>(getInputEvent()) <= 51) {
@@ -399,21 +357,13 @@ u32 uGUIServerSelectBase::evCtrlTop(cControl::Message* msg) {
     return 0;
 }
 
-inline uGUIServerSelectBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIServerSelectBase::MyDTI uGUIServerSelectBase::DTI("uGUIServerSelectBase", &::uGUIsMenuBase::DTI, 5552ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uGUIServerSelectBase::MyDTI::newInstance() const {
+MtObject* uGUIServerSelectBase::MyDTI::newInstance() const {
     return new (16u) uGUIServerSelectBase;
 }
 
 const MtDTI& uGUIServerSelectBase::cScrollDistList::getDTI() const {
     return uGUIServerSelectBase::cScrollDistList::DTI;
 }
-
-inline uGUIServerSelectBase::cScrollDistList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIServerSelectBase::cScrollDistList::MyDTI uGUIServerSelectBase::cScrollDistList::DTI("uGUIServerSelectBase::cScrollDistList", &::uGUIBase::cScrollListItemBase::DTI, 128ul, 0u, 0u);
 
 MtObject* uGUIServerSelectBase::cScrollDistList::MyDTI::newInstance() const {
     return new (16u) uGUIServerSelectBase::cScrollDistList;
@@ -423,25 +373,15 @@ const MtDTI& uGUIServerSelectBase::cGUIMember::getDTI() const {
     return uGUIServerSelectBase::cGUIMember::DTI;
 }
 
-inline uGUIServerSelectBase::cGUIMember::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIServerSelectBase::cGUIMember::MyDTI uGUIServerSelectBase::cGUIMember::DTI("uGUIServerSelectBase::cGUIMember", &::MtObject::DTI, 72ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uGUIServerSelectBase::cGUIMember::MyDTI::newInstance() const {
-    DDON_STUB("uGUIServerSelectBase::cGUIMember::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIServerSelectBase::cGUIMember::MyDTI::newInstance() const {
+    return new (16u) uGUIServerSelectBase::cGUIMember;
 }
 
 const MtDTI& uGUIServerSelectBase::cName::getDTI() const {
     return uGUIServerSelectBase::cName::DTI;
 }
 
-inline uGUIServerSelectBase::cName::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIServerSelectBase::cName::MyDTI uGUIServerSelectBase::cName::DTI("uGUIServerSelectBase::cName", &::MtObject::DTI, 40ul, 0u, 0u);
-
 MtObject* uGUIServerSelectBase::cName::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) uGUIServerSelectBase::cName;
 }
 
@@ -449,11 +389,14 @@ const MtDTI& uGUIServerSelectBase::cScrollInfoList::getDTI() const {
     return uGUIServerSelectBase::cScrollInfoList::DTI;
 }
 
-inline uGUIServerSelectBase::cScrollInfoList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+uGUIServerSelectBase::cScrollInfoList::cScrollInfoList(f32 Top, f32 Bottom, MT_CTSTR Name, MT_CTSTR Info, MT_CTSTR Num, u32 Index) : uGUIBase::cScrollListInfoBase(Top, Bottom) {
+    mIndex = Index;
+    mNames[STR_DATA_NAME] = Name;
+    mNames[STR_DATA_INFO] = Info;
+    mNames[STR_DATA_NUM] = Num;
+}
 
-uGUIServerSelectBase::cScrollInfoList::MyDTI uGUIServerSelectBase::cScrollInfoList::DTI("uGUIServerSelectBase::cScrollInfoList", &::uGUIBase::cScrollListInfoBase::DTI, 72ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uGUIServerSelectBase::cScrollInfoList::MyDTI::newInstance() const {
+MtObject* uGUIServerSelectBase::cScrollInfoList::MyDTI::newInstance() const {
     void* t1 = MtMemoryAllocator::getAllocator(uGUIServerSelectBase::cScrollInfoList::DTI)->memAlloc(sizeof(uGUIServerSelectBase::cScrollInfoList), 16u, uGUIServerSelectBase::cScrollInfoList::DTI.getID());
     uGUIServerSelectBase::cScrollInfoList* t2 = static_cast<uGUIServerSelectBase::cScrollInfoList*>(t1);
     // workaround
@@ -477,7 +420,7 @@ const MtDTI& uGUIServerSelectSMENU::getDTI() const {
     return uGUIServerSelectSMENU::DTI;
 }
 
-__attribute__((weak)) void uGUIServerSelectSMENU::setup() {
+void uGUIServerSelectSMENU::setup() {
     uGUIServerSelectBase::setup();
     cGUIInstAnimation* pInst = static_cast<cGUIInstAnimation*>(getInstance(2u, false));
     if (pInst) {
@@ -499,10 +442,6 @@ s32 uGUIServerSelectSMENU::getSMenuCursorY() {
     }
 }
 
-inline uGUIServerSelectSMENU::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIServerSelectSMENU::MyDTI uGUIServerSelectSMENU::DTI("uGUIServerSelectSMENU", &::uGUIServerSelectBase::DTI, 5552ul, 0u, 0u);
-
 MtObject* uGUIServerSelectSMENU::MyDTI::newInstance() const {
     return new (16u) uGUIServerSelectSMENU;
 }
@@ -520,14 +459,41 @@ __attribute__((weak)) void uGUIServerSelectSMENUserver::updateWait() {
     /* stub */
 }
 
+MtObject* uGUIServerSelectSMENUserver::MyDTI::newInstance() const {
+    return new (16u) uGUIServerSelectSMENUserver;
+}
+
+inline uGUIServerSelectBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIServerSelectBase::MyDTI uGUIServerSelectBase::DTI("uGUIServerSelectBase", &::uGUIsMenuBase::DTI, 5552ul, 0u, 0u);
+
+inline uGUIServerSelectBase::cScrollDistList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIServerSelectBase::cScrollDistList::MyDTI uGUIServerSelectBase::cScrollDistList::DTI("uGUIServerSelectBase::cScrollDistList", &::uGUIBase::cScrollListItemBase::DTI, 128ul, 0u, 0u);
+
+inline uGUIServerSelectBase::cScrollInfoList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIServerSelectBase::cScrollInfoList::MyDTI uGUIServerSelectBase::cScrollInfoList::DTI("uGUIServerSelectBase::cScrollInfoList", &::uGUIBase::cScrollListInfoBase::DTI, 72ul, 0u, 0u);
+
+inline uGUIServerSelectBase::cGUIMember::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIServerSelectBase::cGUIMember::MyDTI uGUIServerSelectBase::cGUIMember::DTI("uGUIServerSelectBase::cGUIMember", &::MtObject::DTI, 72ul, 0u, 0u);
+
+inline uGUIServerSelectBase::cName::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIServerSelectBase::cName::MyDTI uGUIServerSelectBase::cName::DTI("uGUIServerSelectBase::cName", &::MtObject::DTI, 40ul, 0u, 0u);
+
+inline uGUIServerSelect::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIServerSelect::MyDTI uGUIServerSelect::DTI("uGUIServerSelect", &::uGUIServerSelectBase::DTI, 5552ul, 0u, 0u);
+
+inline uGUIServerSelectSMENU::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIServerSelectSMENU::MyDTI uGUIServerSelectSMENU::DTI("uGUIServerSelectSMENU", &::uGUIServerSelectBase::DTI, 5552ul, 0u, 0u);
+
 inline uGUIServerSelectSMENUserver::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uGUIServerSelectSMENUserver::MyDTI uGUIServerSelectSMENUserver::DTI("uGUIServerSelectSMENUserver", &::uGUIServerSelectSMENU::DTI, 5552ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uGUIServerSelectSMENUserver::MyDTI::newInstance() const {
-    DDON_STUB("uGUIServerSelectSMENUserver::MyDTI::newInstance")
-    return nullptr;
-}
 
 template MtTypedArray<uGUIServerSelectBase::cGUIMember>::~MtTypedArray();
 

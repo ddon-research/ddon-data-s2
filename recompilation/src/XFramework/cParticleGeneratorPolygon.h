@@ -86,6 +86,7 @@ public:
 
 class cParticleGeneratorAdhesion : public cParticleGeneratorPolygon
 {
+    friend class uEffect;
 public:
     class MyDTI;
 public:

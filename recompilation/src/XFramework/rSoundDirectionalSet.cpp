@@ -10,13 +10,14 @@
 #include "../MT/MtObject.h"
 #include "../MT/MtStream.h"
 #include "cResource.h"
+#include "../generated/shared/nSound.constants.h"
 
 #include <string.h>
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) void rSoundDirectionalSet::usage() {
+void rSoundDirectionalSet::usage() {
 }
 
 const MtDTI& rSoundDirectionalSet::getDTI() const {
@@ -30,7 +31,7 @@ rSoundDirectionalSet::~rSoundDirectionalSet() {
     MtMemoryAllocator::getAllocator(rSoundDirectionalSet::DTI)->memFree(t1);
 }
 
-__attribute__((weak)) bool rSoundDirectionalSet::load(MtStream& in) {
+bool rSoundDirectionalSet::load(MtStream& in) {
     MtDataReader r(in, 4096);
     u32 size = r.getLength();
     void* pData = MtMemoryAllocator::getAllocator(rSoundDirectionalSet::DTI)->memAlloc(size, 16, rSoundDirectionalSet::DTI.getID());
@@ -70,7 +71,7 @@ __attribute__((weak)) bool rSoundDirectionalSet::load(MtStream& in) {
     return createIdToIndexTbl();
 }
 
-__attribute__((weak)) bool rSoundDirectionalSet::save(MtStream& out) {
+bool rSoundDirectionalSet::save(MtStream& out) {
     MtDataWriter w(out, 4096, 4096);
     NATIVE_FILE_HEADER header;
     header.Magic = NativeFileMagic;
@@ -114,12 +115,54 @@ MT_CTSTR rSoundDirectionalSet::getExt() const {
     return "sdsr";
 }
 
-__attribute__((weak)) f32 rSoundDirectionalSet::getIntensity(u32 id, f32 ang) const {
-    DDON_STUB("rSoundDirectionalSet::getIntensity")
-    return {};
+f32 rSoundDirectionalSet::getIntensity(u32 id, f32 ang) const {
+    u16 index;
+    DirectionalCurve* pCurve = nullptr;
+    if (mpIdToIndexTbl != nullptr) {
+        if (id >= mIdToIndexTblNum || mpIdToIndexTbl[id] == 0xFFFF) {
+            return 1.0f;
+        }
+        index = mpIdToIndexTbl[id];
+        pCurve = mpLists[index].mpCurve;
+    } else {
+        for (index = 0; index < mListNum; index++) {
+            if (mpLists[index].mID == id) {
+                pCurve = mpLists[index].mpCurve;
+                break;
+            }
+        }
+    }
+    if (index >= mListNum || pCurve == nullptr) {
+        return 1.0f;
+    }
+    if (ang <= 0.0f) {
+        return pCurve->mZeroRadianValue;
+    }
+    if (ang >= 1.0f) {
+        return pCurve->mPiRadianValue;
+    }
+    Element* pElem = pCurve->mpElementData;
+    u32 num = pCurve->mElementNum;
+    f32 a0 = 0.0f;
+    f32 a1 = 1.0f;
+    f32 v0 = pCurve->mZeroRadianValue;
+    f32 v1 = pCurve->mPiRadianValue;
+    for (u32 i = 0; i < num; i++) {
+        f32 a = pElem[i].mAngle;
+        f32 v = pElem[i].mValue;
+        if (a > ang) {
+            a1 = a;
+            v1 = v;
+            break;
+        }
+        a0 = a;
+        v0 = v;
+    }
+    f32 t = (ang - a0) / (a1 - a0);
+    return v0 + t * (v1 - v0);
 }
 
-__attribute__((weak)) bool rSoundDirectionalSet::createIdToIndexTbl() {
+bool rSoundDirectionalSet::createIdToIndexTbl() {
     u32 maxIdNo = 0;
     for (u32 i = 0; i < mListNum; i++) {
         if (mpLists[i].mID > maxIdNo) {

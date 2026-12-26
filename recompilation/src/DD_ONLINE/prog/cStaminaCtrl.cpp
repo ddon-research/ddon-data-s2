@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cStaminaCtrl.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -13,7 +14,10 @@
 #include "cpOcdCtrl.h"
 #include "cpSequenceCtrl.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nJobParam.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../generated/shared/nStamina.h"
 #include "rCalcDamage.h"
 #include "rStaminaDecTbl.h"
@@ -35,14 +39,20 @@ const MtDTI& cStaminaCtrl::getDTI() const {
 }
 
 cStaminaCtrl::cStaminaCtrl() {
-    DDON_STUB("cStaminaCtrl::cStaminaCtrl")
-    /* stub */
+    mSleepDecrease = false;
+    mSleepRecover = false;
+    mJumpRecoverSlowTime = 0.0f;
+    mIsJumpRecoverSlow = false;
+    mExtRecoveryRate = 1.0f;
+    mExtDecreaseRate = 1.0f;
+    mpOwner = nullptr;
+    cStaminaCtrl::clearRequestParam();
 }
 
 cStaminaCtrl::~cStaminaCtrl() {
 }
 
-__attribute__((weak)) void cStaminaCtrl::createProperty(MtPropertyList& proplist) {
+void cStaminaCtrl::createProperty(MtPropertyList& proplist) {
 }
 
 MtUI* cStaminaCtrl::createUI(MtProperty& prop) {
@@ -62,7 +72,7 @@ void cStaminaCtrl::requestExternalUpdate(f32 stamina, nStamina::VALUE_TYPE vType
     f32 v0_8;
     if (mpOwner != nullptr) {
         if (mpOwner->isMaster()) {
-            if ((mpOwner->mUnitId & 1024u) == 0) {
+            if (!mpOwner->mIsHumanEnemy) {
                 if (mFocusIndex > 15u) {
                     i = 0;
                     v0_1 = cType;
@@ -121,14 +131,109 @@ void cStaminaCtrl::requestExternalUpdate(f32 stamina, nStamina::VALUE_TYPE vType
     }
 }
 
-__attribute__((weak)) f32 cStaminaCtrl::calcStaminaTemporarily(uHuman& owner, f32 calcStamina, nStamina::VALUE_TYPE vType, nStamina::UPDATE_TYPE uType, nStamina::CONTINUATION_TYPE cType, u32 staminaType) {
-    DDON_STUB("cStaminaCtrl::calcStaminaTemporarily")
-    return {};
+f32 cStaminaCtrl::calcStaminaTemporarily(uHuman& owner, f32 calcStamina, nStamina::VALUE_TYPE vType, nStamina::UPDATE_TYPE uType, nStamina::CONTINUATION_TYPE cType, u32 staminaType) {
+    cContextPlayerInfo* pContext = owner.getContextPlayerInfo();
+    if (pContext == nullptr) {
+        return 0.0f;
+    }
+    stProcParam ProcParam;
+    ProcParam.mStamina = calcStamina;
+    ProcParam.mVType = vType;
+    ProcParam.mUType = uType;
+    ProcParam.mCType = cType;
+    ProcParam.mStaminaType = staminaType;
+    ProcParam.convertFromExternalRequest(owner, ProcParam, *pContext);
+    f32 weight = pContext->getWeight();
+    f32 recoveryRate = 1.0f;
+    f32 decreaseRate = 1.0f;
+    calcRateFromWeight(owner, weight, recoveryRate, decreaseRate);
+    f32 finalstamina = 0.0f;
+    switch (uType) {
+        case nStamina::TYPE_DECREASE:
+            decreaseStamina(owner, finalstamina, ProcParam, *pContext, decreaseRate);
+            break;
+        case nStamina::TYPE_RECOVERY:
+            recoveryStamina(owner, finalstamina, ProcParam, *pContext, recoveryRate);
+            break;
+    }
+    f32 nowStamina = pContext->getStamina();
+    return nowStamina + finalstamina;
 }
 
-__attribute__((weak)) bool cStaminaCtrl::decreaseStamina(uHuman& owner, f32& stamina, const cStaminaCtrl::stProcParam& procParam, const cContextPlayerInfo& context, f32 decreaseRate) {
-    DDON_STUB("cStaminaCtrl::decreaseStamina")
-    return {};
+bool cStaminaCtrl::decreaseStamina(uHuman& owner, f32& stamina, const cStaminaCtrl::stProcParam& procParam, const cContextPlayerInfo& context, f32 decreaseRate) {
+    if (!static_cast<sAreaExt*>(sArea::getInstance())->isJobActArea()) {
+        return false;
+    }
+    f32 abilityDecreaseRate = 1.0f;
+    s32 abilityVal, abilityLv;
+    switch (procParam.mStaminaType) {
+    case 2:
+        if (context.checkAbility(nAbility::ABILITY_0215, abilityLv, abilityVal, 0)) {
+            abilityDecreaseRate = abilityVal / 100.0f;
+        }
+        if (context.checkDying() && context.checkAbility(nAbility::ABILITY_0216, abilityLv, abilityVal, 0)) {
+            abilityDecreaseRate *= abilityVal / 100.0f;
+        }
+        break;
+    case 4:
+        if (static_cast<sSoundManager*>(sSoundManager::getInstance())->getBattleState() == 0) {
+            abilityDecreaseRate = owner.getComAdjustParam(142);
+        }
+        if (owner.isAwakeningActive(nDDOModel::AWAKE_TYPE_RUN)) {
+            abilityDecreaseRate *= owner.getComAdjustParam(139);
+        }
+        break;
+    case 3:
+        if (context.checkAbility(nAbility::ABILITY_0105, abilityLv, abilityVal, 0)) {
+            abilityDecreaseRate = abilityVal / 100.0f;
+        }
+        break;
+    case 5:
+        if (context.checkAbility(nAbility::ABILITY_0015, abilityLv, abilityVal, 0)) {
+            abilityDecreaseRate = abilityVal / 100.0f;
+        }
+        break;
+    case 8:
+        if (context.checkAbility(nAbility::ABILITY_0109, abilityLv, abilityVal, 0)) {
+            abilityDecreaseRate = abilityVal / 100.0f;
+        }
+        break;
+    case 10:
+        if (context.checkAbility(nAbility::ABILITY_0112, abilityLv, abilityVal, 0)) {
+            abilityDecreaseRate = abilityVal / 100.0f;
+        }
+        break;
+    case 13:
+        if (context.checkAbility(nAbility::ABILITY_0051, abilityLv, abilityVal, 0)) {
+            abilityDecreaseRate = abilityVal / 100.0f;
+        }
+        break;
+    case 14:
+        if (context.checkAbility(nAbility::ABILITY_0106, abilityLv, abilityVal, 0)) {
+            abilityDecreaseRate = abilityVal / 100.0f;
+        }
+        break;
+    }
+    if (owner.isObjStatus(2)) {
+        s32 abilityVal, abilityLv;
+        if (context.checkAbility(nAbility::ABILITY_0121, abilityLv, abilityVal, 0)) {
+            abilityDecreaseRate *= abilityVal / 100.0f;
+        }
+    }
+    f32 pawnDecreaseRate = 1.0f;
+    bool use_pawn_adj = owner.isPawn();
+    if (use_pawn_adj) {
+        const cDmLvPawnAdjParam* pDmLvPawnAdjParam = sObjCollision::getInstance()->getDmLvPawnAdjParam(owner.getLv());
+        if (pDmLvPawnAdjParam != nullptr) {
+            f32 level_adjust = pDmLvPawnAdjParam->mLvAdjRateWep;
+            f32 rate = sAIPawnSys::getInstance()->getPawnPrmF32("STAMINA_DEC_LV_ADJ", 16.0f);
+            f32 stamina_max = context.getFinalMaxStamina();
+            pawnDecreaseRate = stamina_max * (1.0f / (stamina_max + level_adjust * rate));
+        }
+    }
+    decreaseRate = decreaseRate * mExtDecreaseRate * abilityDecreaseRate * pawnDecreaseRate;
+    stamina -= decreaseRate * procParam.mStamina;
+    return true;
 }
 
 __attribute__((weak)) bool cStaminaCtrl::recoveryStamina(uHuman& owner, f32& stamina, const cStaminaCtrl::stProcParam& procParam, const cContextPlayerInfo& context, f32 recoveryRate) {
@@ -190,16 +295,16 @@ void cStaminaCtrl::calcRateFromWeight(uHuman& owner, f32 weight, f32& recoveryRa
     }
 }
 
-__attribute__((weak)) void cStaminaCtrl::clearRequestParam() {
-    DDON_STUB("cStaminaCtrl::clearRequestParam")
-    /* stub */
+void cStaminaCtrl::clearRequestParam() {
+    mFocusIndex = 0;
+    mRequestFluctuationList.fill(stOverRideParam());
 }
 
 void cStaminaCtrl::setJumpSTRecoverSlow() {
     if (mpOwner == nullptr) {
         return;
     }
-    if ((mpOwner->mUnitId & 16u) == 0) {
+    if (!mpOwner->mIsHuman) {
         return;
     }
     mIsJumpRecoverSlow = true;
@@ -210,12 +315,11 @@ inline cStaminaCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u
 
 cStaminaCtrl::MyDTI cStaminaCtrl::DTI("cStaminaCtrl", &::MtObject::DTI, 488ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cStaminaCtrl::MyDTI::newInstance() const {
-    DDON_STUB("cStaminaCtrl::MyDTI::newInstance")
-    return nullptr;
+MtObject* cStaminaCtrl::MyDTI::newInstance() const {
+    return new (16u) cStaminaCtrl;
 }
 
-__attribute__((weak)) bool cStaminaCtrl::stProcParam::convertFromSequence(uHuman& owner, cStaminaCtrl& stmnCtrl, const cContextPlayerInfo& context, u32 SeqIndex) {
+bool cStaminaCtrl::stProcParam::convertFromSequence(uHuman& owner, cStaminaCtrl& stmnCtrl, const cContextPlayerInfo& context, u32 SeqIndex) {
         cpSequenceCtrl* pSeqCtrl = owner.getSequenceCtrlPtr();
         if (pSeqCtrl == nullptr) {
             return false;

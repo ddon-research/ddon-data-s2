@@ -8,10 +8,13 @@
 
 // Forward declarations
 struct SceNgs2RackOption;
+struct SceNgs2VoiceParamHeader;
 
 // Declarations
 struct SceNgs2ReverbI3DL2Param;
 struct SceNgs2ReverbRackOption;
+struct SceNgs2ReverbVoiceI3DL2Param;
+struct SceNgs2ReverbVoiceSetupParam;
 
 // Type aliases from DWARF
 using __int32_t = int;
@@ -45,4 +48,21 @@ public:
     SceNgs2RackOption rackOption;  // offset: 0x0
     uint32_t maxChannels;  // offset: 0x80
     uint32_t reverbSize;  // offset: 0x84
+};
+
+struct SceNgs2ReverbVoiceI3DL2Param
+{
+public:
+    SceNgs2VoiceParamHeader header;  // offset: 0x0
+    SceNgs2ReverbI3DL2Param i3dl2;  // offset: 0x8
+};
+
+struct SceNgs2ReverbVoiceSetupParam
+{
+public:
+    SceNgs2VoiceParamHeader header;  // offset: 0x0
+    uint32_t numInputChannels;  // offset: 0x8
+    uint32_t numOutputChannels;  // offset: 0xc
+    uint32_t flags;  // offset: 0x10
+    uint32_t reserved;  // offset: 0x14
 };

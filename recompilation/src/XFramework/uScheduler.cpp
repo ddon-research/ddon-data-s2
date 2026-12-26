@@ -19,7 +19,7 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) void uScheduler::usage() {
+void uScheduler::usage() {
 }
 
 const MtDTI& uScheduler::getDTI() const {
@@ -57,9 +57,40 @@ uScheduler::~uScheduler() {
     mpScheduler = nullptr;
 }
 
-__attribute__((weak)) void uScheduler::move() {
-    DDON_STUB("uScheduler::move")
-    /* stub */
+void uScheduler::move() {
+    if (mpScheduler == nullptr) {
+        return;
+    }
+    if (mPause && mPauseToFullStop && mPauseToFullStopMoved && mPrevFrame == mFrame) {
+        return;
+    }
+    mFloorFrame = mpScheduler->isFloorFrame();
+    if (mPrevFrame != mFrame) {
+        updateTrack(true);
+        mPrevFrame = mFrame;
+    } else {
+        updateTrack(false);
+    }
+    if (!mPause) {
+        mFrame += mSpeed * mDeltaTime;
+    }
+    if (mSpeed < 0.0f && mFrame < 0.0f) {
+        if (mLoop) {
+            mFrame = static_cast<f32>(getFrameMax());
+        } else {
+            mFrame = 0.0f;
+        }
+    } else if (mFrame >= static_cast<f32>(getFrameMax())) {
+        if (mLoop) {
+            mFrame = 0.0f;
+            mPrevFrame = -1.0f;
+        } else {
+            mFrame = static_cast<f32>(getFrameMax());
+        }
+    }
+    if (mPause && mPauseToFullStop) {
+        mPauseToFullStopMoved = true;
+    }
 }
 
 void uScheduler::kill() {
@@ -133,55 +164,64 @@ static auto ddon_emit_0x01b63be0 __attribute__((used)) = &uScheduler::getFrameF;
 
 static auto ddon_emit_0x01b63bf0 __attribute__((used)) = &uScheduler::setFrameF;
 
-__attribute__((weak)) f32 uScheduler::getMarkerFrame() const {
-    DDON_STUB("uScheduler::getMarkerFrame")
-    return {};
+f32 uScheduler::getMarkerFrame() const {
+    if (mpScheduler == nullptr) {
+        return 0.0f;
+    }
+    rScheduler::TRACK* ptrack = mpScheduler->getBaseTrack();
+    if (ptrack == nullptr) {
+        return mFrame;
+    }
+    u32 marker = getMarker();
+    return mFrame - static_cast<f32>(ptrack->key_frame[marker].frame);
 }
 
-__attribute__((weak)) void uScheduler::setMarkerFrame(f32 frame) {
-    DDON_STUB("uScheduler::setMarkerFrame")
-    /* stub */
+void uScheduler::setMarkerFrame(f32 frame) {
+    if (mpScheduler == nullptr) {
+        return;
+    }
+    rScheduler::TRACK* ptrack = mpScheduler->getBaseTrack();
+    if (ptrack == nullptr) {
+        return;
+    }
+    u32 marker = getMarker();
+    f32 f = static_cast<f32>(ptrack->key_frame[marker].frame);
+    f32 e = static_cast<f32>(marker + 1 >= ptrack->key_num ? mpScheduler->getFrameMax() : ptrack->key_frame[marker + 1].frame) - 1.0f;
+    mFrame = f + frame;
+    if (mFrame > e) {
+        mFrame = e;
+    }
+    if (mFrame < f) {
+        mFrame = f;
+    }
 }
 
 u32 uScheduler::getMarker() const {
-    // Approximate from the ELF
-    rScheduler* t0 = mpScheduler;
-    unsigned int v2_3;
-    if (t0 == nullptr) {
-        v2_3 = 0;
-    } else {
-        rScheduler::TRACK* ptrack = t0->getBaseTrack();
-        if (ptrack == nullptr) {
-            v2_3 = 0;
-        } else {
-            if (((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(ptrack) + 0)) >> 16) == 0) {
-                v2_3 = 0xFFFFFFFF;
-            } else {
-                rScheduler::KEY* p0_0 = ptrack->key_frame;
-                unsigned int v0_1 = (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(ptrack) + 0)) >> 16;
-                unsigned int i0_2 = 0;
-                for (long v0_4 = static_cast<long>(mFrame);;) {
-                    if (static_cast<unsigned int>(v0_4) < p0_0->frame) {
-                        return (i0_2 == 0) ? i0_2 : (i0_2 - 1u);
-                    } else {
-                        if ((i0_2 + 1u) < v0_1) {
-                            p0_0 += 1;
-                            i0_2 += 1u;
-                        } else {
-                            break;
-                        }
-                    }
-                }
-                v2_3 = v0_1 - 1u;
-            }
+    if (mpScheduler == nullptr) {
+        return 0;
+    }
+    rScheduler::TRACK* ptrack = mpScheduler->getBaseTrack();
+    if (ptrack == nullptr) {
+        return 0;
+    }
+    u32 frame = getFrame();
+    for (u32 i = 0; i < ptrack->key_num; i++) {
+        if (ptrack->key_frame[i].frame > frame) {
+            return i == 0 ? 0 : i - 1;
         }
     }
-    return v2_3;
+    return ptrack->key_num - 1;
 }
 
-__attribute__((weak)) void uScheduler::setMarker(u32 marker) {
-    DDON_STUB("uScheduler::setMarker")
-    /* stub */
+void uScheduler::setMarker(u32 marker) {
+    if (mpScheduler == nullptr) {
+        return;
+    }
+    rScheduler::TRACK* ptrack = mpScheduler->getBaseTrack();
+    if (ptrack == nullptr) {
+        return;
+    }
+    mFrame = static_cast<float>(ptrack->key_frame[(marker < ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(ptrack) + 0)) >> 16)) ? marker : (((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(ptrack) + 0)) >> 16) - 1u)].frame);
 }
 
 __attribute__((weak)) void uScheduler::mapping() {
@@ -278,12 +318,30 @@ __attribute__((weak)) void uScheduler::applyTrack(uScheduler::TRACK_WORK* pwk, u
     /* stub */
 }
 
-__attribute__((weak)) void uScheduler::setUnitNum(u32) {
+void uScheduler::setUnitNum(u32) {
 }
 
-__attribute__((weak)) void uScheduler::deleteTrackWork(bool force) {
-    DDON_STUB("uScheduler::deleteTrackWork")
-    /* stub */
+void uScheduler::deleteTrackWork(bool force) {
+    if (mTrackWork != nullptr) {
+        if (mAutoDelete || force) {
+            for (u32 i = 0; i < mTrackNum; i++) {
+                TRACK_WORK* pwk = &mTrackWork[i];
+                if (pwk->ptrack != nullptr && pwk->type == rScheduler::TRACK::TYPE_UNIT) {
+                    if (pwk->pobj != nullptr) {
+                        static_cast<cUnit*>(pwk->pobj)->kill();
+                    }
+                }
+            }
+        }
+        memFree(mTrackWork);
+        mTrackWork = nullptr;
+        mTrackNum = 0;
+    }
+    if (mpUnitTrack != nullptr) {
+        memFree(mpUnitTrack);
+        mpUnitTrack = nullptr;
+    }
+    mUnitTrackNum = 0;
 }
 
 inline uScheduler::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -292,5 +350,18 @@ uScheduler::MyDTI uScheduler::DTI("uScheduler", &::cUnit::DTI, 128ul, 0u, 0u);
 
 MtObject* uScheduler::MyDTI::newInstance() const {
     return new (16u) uScheduler;
+}
+
+const MtDTI& uSchedulerEdit::getDTI() const {
+    return uSchedulerEdit::DTI;
+}
+
+inline uSchedulerEdit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uSchedulerEdit::MyDTI uSchedulerEdit::DTI("uSchedulerEdit", &::uScheduler::DTI, 128ul, 0u, 2u);
+
+__attribute__((weak)) MtObject* uSchedulerEdit::MyDTI::newInstance() const {
+    DDON_STUB("uSchedulerEdit::MyDTI::newInstance")
+    return nullptr;
 }
 

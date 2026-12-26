@@ -15,6 +15,9 @@ class MtObject;
 // Declarations
 class CDataGameTimeBaseInfo;
 class CDataMoonSchedule;
+class CDataSetConditionMoon;
+class CDataSetConditionTime;
+class CDataSetConditionWeather;
 class CDataWeatherLoop;
 class CDataWeatherSchedule;
 
@@ -100,6 +103,106 @@ public:
     u8 m_ucMoonAge;  // offset: 0x8
     s64 m_llBeginTimeSec;  // offset: 0x10
     s64 m_llEndTimeSec;  // offset: 0x18
+    static MyDTI DTI;
+};
+
+class CDataSetConditionMoon : public CPacketDataBase
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    explicit CDataSetConditionMoon();
+    explicit CDataSetConditionMoon(u32, u32);
+public:
+    u32 m_unConditionID;  // offset: 0x8
+    u32 m_unMoonTypeID;  // offset: 0xc
+    static MyDTI DTI;
+};
+
+class CDataSetConditionTime : public CPacketDataBase
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    explicit CDataSetConditionTime();
+    explicit CDataSetConditionTime(u32, u8, u8);
+public:
+    u32 m_unID;  // offset: 0x8
+    u8 m_ucStart;  // offset: 0xc
+    u8 m_ucEnd;  // offset: 0xd
+    static MyDTI DTI;
+};
+
+class CDataSetConditionWeather : public CPacketDataBase
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    explicit CDataSetConditionWeather();
+    explicit CDataSetConditionWeather(u32, u32);
+public:
+    u32 m_unConditionID;  // offset: 0x8
+    u32 m_unWeatherTypeID;  // offset: 0xc
     static MyDTI DTI;
 };
 
@@ -197,6 +300,34 @@ inline CDataMoonSchedule::CDataMoonSchedule() {
     this->m_llBeginTimeSec = 0;
 }
 
+inline void* CDataSetConditionMoon::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline CDataSetConditionMoon::CDataSetConditionMoon() {
+    this->m_unConditionID = 0;
+    this->m_unMoonTypeID = 0;
+}
+
+inline void* CDataSetConditionTime::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline CDataSetConditionTime::CDataSetConditionTime() {
+    this->m_unID = 0;
+    this->m_ucStart = 0;
+    this->m_ucEnd = 0;
+}
+
+inline void* CDataSetConditionWeather::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline CDataSetConditionWeather::CDataSetConditionWeather() {
+    this->m_unConditionID = 0;
+    this->m_unWeatherTypeID = 0;
+}
+
 inline void* CDataWeatherLoop::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -230,6 +361,30 @@ inline void* CDataGameTimeBaseInfo::operator new(size_t sz, u32 align) {
 
 inline MtAllocator* CDataMoonSchedule::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataMoonSchedule::DTI);
+}
+
+inline void* CDataSetConditionMoon::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataSetConditionMoon::DTI)->memAlloc(sz, align, ::CDataSetConditionMoon::DTI.::MtDTI::getID());
+}
+
+inline void CDataSetConditionMoon::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::CDataSetConditionMoon::DTI)->memFree(p_addr);
+}
+
+inline void* CDataSetConditionTime::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataSetConditionTime::DTI)->memAlloc(sz, align, ::CDataSetConditionTime::DTI.::MtDTI::getID());
+}
+
+inline void CDataSetConditionTime::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::CDataSetConditionTime::DTI)->memFree(p_addr);
+}
+
+inline void* CDataSetConditionWeather::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataSetConditionWeather::DTI)->memAlloc(sz, align, ::CDataSetConditionWeather::DTI.::MtDTI::getID());
+}
+
+inline void CDataSetConditionWeather::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::CDataSetConditionWeather::DTI)->memFree(p_addr);
 }
 
 inline MtAllocator* CDataWeatherLoop::getAllocator() {

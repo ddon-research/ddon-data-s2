@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIFKeyPalette.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -20,9 +21,12 @@
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
 #include "cpOcdCtrl.h"
+#include "../../generated/shared/nGUIExt.constants.h"
 #include "nGUIItem.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nHumanMsg.h"
 #include "../../generated/shared/nKeyCustom.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -117,8 +121,7 @@ uGUIFKeyPalette::uGUIFKeyPalette() : uGUIBase(0u, false) {
     setArcTag(rArchiveListArray::convTagId("uGUIFKeyPalette"), 0u, false);
 }
 
-__attribute__((noinline)) uGUIFKeyPalette::~uGUIFKeyPalette() {
-    // Approximate from the ELF
+uGUIFKeyPalette::~uGUIFKeyPalette() {
     if (mpGUIRes == nullptr) {
         return;
     }
@@ -174,7 +177,6 @@ void uGUIFKeyPalette::draw(cDraw* pDraw) {
 }
 
 void uGUIFKeyPalette::adjustScale() {
-    // Approximate from the ELF
     const f32 scale = getScaleForDefaultResolution(1.0f);
     cGUIInstNull* t0 = mpInstNullGuideRoot;
     if (t0 != nullptr) {
@@ -224,7 +226,6 @@ void uGUIFKeyPalette::adjustScale() {
 }
 
 bool uGUIFKeyPalette::isForceSamplerLinear(cGUIObject* pObj) const {
-    // Approximate from the ELF
     if (!this->uGUIBase::isForceSamplerLinear(pObj)) {
         if (mpInstNullGuideRoot != nullptr) {
             if (mpInstNullGuideRoot->mScale.x > 1.0f) {
@@ -238,7 +239,6 @@ bool uGUIFKeyPalette::isForceSamplerLinear(cGUIObject* pObj) const {
 }
 
 void uGUIFKeyPalette::setSCMEditMode(u32 uMode) {
-    // Approximate from the ELF
     mEditMode = uMode;
     if (uMode != 2) {
         if (uMode == 1) {

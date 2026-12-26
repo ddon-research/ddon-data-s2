@@ -18,9 +18,16 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) void nEffect::FilterOrder::sort(u32 EntryNo, nEffect::FilterParam* pParam, f32 Transparency, s32 Order) {
-    DDON_STUB("nEffect::FilterOrder::sort")
-    /* stub */
+void nEffect::FilterOrder::sort(u32 EntryNo, nEffect::FilterParam* pParam, f32 Transparency, s32 Order) {
+    for (u32 ictr = 0; ictr < 4; ictr++) {
+        if (mElement[ictr].compare(pParam, Transparency, Order)) {
+            for (u32 sctr = 3; sctr > ictr; sctr--) {
+                mElement[sctr] = mElement[sctr - 1];
+            }
+            mElement[ictr].update(EntryNo, pParam, Transparency, Order);
+            break;
+        }
+    }
 }
 
 const MtDTI& uMultiBloomFilter::getDTI() const {
@@ -40,27 +47,61 @@ uMultiBloomFilter::uMultiBloomFilter() {
 }
 
 uMultiBloomFilter::~uMultiBloomFilter() {
-    DDON_STUB("uMultiBloomFilter::~uMultiBloomFilter")
-    /* stub */
+    freeFilterParam();
 }
 
-__attribute__((weak)) bool uMultiBloomFilter::setFilterParam(nEffect::FilterParam* pSrcParam) {
-    DDON_STUB("uMultiBloomFilter::setFilterParam")
-    return {};
+bool uMultiBloomFilter::setFilterParam(nEffect::FilterParam* pSrcParam) {
+    if (mEntry == mDrawNum) {
+        return false;
+    }
+    nEffect::MultiBloomFilterParam* pFilterParam = static_cast<nEffect::MultiBloomFilterParam*>(getFilterParam(mEntry));
+    if (pFilterParam == nullptr) {
+        return false;
+    }
+    if (pFilterParam->isUpdate(pSrcParam) && !pFilterParam->mParam.isTexturesCreated()) {
+        pFilterParam->mParam.releaseTextures();
+        pFilterParam->update(static_cast<nEffect::MultiBloomFilterParam*>(pSrcParam));
+        pFilterParam->mParam.createTextures(this);
+    } else {
+        pFilterParam->update(static_cast<nEffect::MultiBloomFilterParam*>(pSrcParam));
+    }
+    mEntry++;
+    return true;
 }
 
-__attribute__((weak)) u32 uMultiBloomFilter::allocFilterParam(u32 DrawNum) {
-    DDON_STUB("uMultiBloomFilter::allocFilterParam")
-    return {};
+u32 uMultiBloomFilter::allocFilterParam(u32 DrawNum) {
+    const u32 size = DrawNum * 0xe0;
+    nEffect::FilterParam* pFilterParam = static_cast<nEffect::FilterParam*>(MtMemoryAllocator::getAllocator(uMultiBloomFilter::DTI)->memAlloc(size, 16));
+    if (pFilterParam != nullptr) {
+        memset(pFilterParam, 0, size);
+        pFilterParam->mSubPriority[2] = 0xffffffff;
+        pFilterParam->mSubPriority[0] = 0xffffffff;
+        pFilterParam->mSubPriority[1] = 0xffffffff;
+        for (u32 ctr = 0; ctr < DrawNum; ctr++) {
+            // workaround
+            reinterpret_cast<uBloomFilter::BloomParam*>(reinterpret_cast<u8*>(pFilterParam) + 0x40 + static_cast<u64>(ctr) * 0xe0)->init();
+        }
+        mpFilterParam = pFilterParam;
+    }
+    return DrawNum;
 }
 
-__attribute__((weak)) void uMultiBloomFilter::freeFilterParam() {
-    DDON_STUB("uMultiBloomFilter::freeFilterParam")
-    /* stub */
+void uMultiBloomFilter::freeFilterParam() {
+    if (mpFilterParam != nullptr) {
+        nEffect::MultiBloomFilterParam* pFilterParam = static_cast<nEffect::MultiBloomFilterParam*>(mpFilterParam);
+        for (u32 ctr = 0; ctr < mDrawNum; ctr++) {
+            pFilterParam[ctr].mParam.releaseTextures();
+        }
+        MtMemoryAllocator::getAllocator(uMultiBloomFilter::DTI)->memFree(mpFilterParam);
+        mpFilterParam = nullptr;
+    }
 }
 
-__attribute__((weak)) nEffect::FilterParam* uMultiBloomFilter::getFilterParam(u32 No) {
-    DDON_STUB("uMultiBloomFilter::getFilterParam")
+nEffect::FilterParam* uMultiBloomFilter::getFilterParam(u32 No) {
+    nEffect::MultiBloomFilterParam* pParam = static_cast<nEffect::MultiBloomFilterParam*>(mpFilterParam);
+    if (pParam != nullptr) {
+        return pParam + No;
+    }
     return nullptr;
 }
 
@@ -69,7 +110,7 @@ __attribute__((weak)) f32 uMultiBloomFilter::calcTransparency(cDraw* pdraw, nEff
     return {};
 }
 
-__attribute__((weak)) s32 uMultiBloomFilter::getFilterOrder(const MtVector4& ViewVec, u32 No) {
+s32 uMultiBloomFilter::getFilterOrder(const MtVector4& ViewVec, u32 No) {
     // workaround
     const uBloomFilter::BloomParam* pParam =
         reinterpret_cast<const uBloomFilter::BloomParam*>(getFilterParam(No) + 1);
@@ -79,7 +120,7 @@ __attribute__((weak)) s32 uMultiBloomFilter::getFilterOrder(const MtVector4& Vie
                                            t1.z * pParam->mPos.z + ViewVec.w));
 }
 
-__attribute__((weak)) void uMultiBloomFilter::drawFilter(cDraw* pDraw, u32 EntryNo, f32 Transparency) {
+void uMultiBloomFilter::drawFilter(cDraw* pDraw, u32 EntryNo, f32 Transparency) {
     if (pDraw->getScene()) {
         // workaround
         uBloomFilter::drawBloom(
@@ -89,10 +130,6 @@ __attribute__((weak)) void uMultiBloomFilter::drawFilter(cDraw* pDraw, u32 Entry
             Transparency);
     }
 }
-
-inline uMultiBloomFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uMultiBloomFilter::MyDTI uMultiBloomFilter::DTI("uMultiBloomFilter", &::uMultiFilter::DTI, 112ul, 0u, 2u);
 
 MtObject* uMultiBloomFilter::MyDTI::newInstance() const {
     return new (16u) uMultiBloomFilter;
@@ -115,27 +152,75 @@ uMultiBlurFilter::uMultiBlurFilter() {
 }
 
 uMultiBlurFilter::~uMultiBlurFilter() {
-    DDON_STUB("uMultiBlurFilter::~uMultiBlurFilter")
-    /* stub */
+    freeFilterParam();
 }
 
-__attribute__((weak)) bool uMultiBlurFilter::setFilterParam(nEffect::FilterParam* pSrcParam, rTexture* pAlphaMap) {
-    DDON_STUB("uMultiBlurFilter::setFilterParam")
-    return {};
+bool uMultiBlurFilter::setFilterParam(nEffect::FilterParam* pSrcParam, rTexture* pAlphaMap) {
+    if (mEntry == mDrawNum) {
+        return false;
+    }
+    nEffect::MultiBlurFilterParam* pFilterParam = static_cast<nEffect::MultiBlurFilterParam*>(getFilterParam(mEntry));
+    if (pFilterParam == nullptr) {
+        return false;
+    }
+    if (pFilterParam->isUpdate(pSrcParam) && !pFilterParam->mParam.isTexturesCreated()) {
+        pFilterParam->mParam.releaseTextures();
+        pFilterParam->update(static_cast<nEffect::MultiBlurFilterParam*>(pSrcParam));
+        pFilterParam->mParam.createTextures(this);
+    } else {
+        pFilterParam->update(static_cast<nEffect::MultiBlurFilterParam*>(pSrcParam));
+    }
+    if (pFilterParam->mParam.mpMaskTexture != pAlphaMap) {
+        if (pFilterParam->mParam.mpMaskTexture != nullptr) {
+            pFilterParam->mParam.mpMaskTexture->release();
+            pFilterParam->mParam.mpMaskTexture = nullptr;
+        }
+        pFilterParam->mParam.mpMaskTexture = pAlphaMap;
+        if (pAlphaMap != nullptr) {
+            pAlphaMap->addRef();
+        }
+    }
+    mEntry++;
+    return true;
 }
 
-__attribute__((weak)) u32 uMultiBlurFilter::allocFilterParam(u32 DrawNum) {
-    DDON_STUB("uMultiBlurFilter::allocFilterParam")
-    return {};
+u32 uMultiBlurFilter::allocFilterParam(u32 DrawNum) {
+    const u32 size = DrawNum * 0x110;
+    nEffect::FilterParam* pFilterParam = static_cast<nEffect::FilterParam*>(MtMemoryAllocator::getAllocator(uMultiBlurFilter::DTI)->memAlloc(size, 16));
+    if (pFilterParam != nullptr) {
+        memset(pFilterParam, 0, size);
+        pFilterParam->mSubPriority[2] = 0xffffffff;
+        pFilterParam->mSubPriority[0] = 0xffffffff;
+        pFilterParam->mSubPriority[1] = 0xffffffff;
+        for (u32 ctr = 0; ctr < DrawNum; ctr++) {
+            // workaround
+            reinterpret_cast<uRadialBlurFilter::RadialBlurParam*>(reinterpret_cast<u8*>(pFilterParam) + 0x40 + static_cast<u64>(ctr) * 0x110)->init();
+        }
+        mpFilterParam = pFilterParam;
+    }
+    return DrawNum;
 }
 
-__attribute__((weak)) void uMultiBlurFilter::freeFilterParam() {
-    DDON_STUB("uMultiBlurFilter::freeFilterParam")
-    /* stub */
+void uMultiBlurFilter::freeFilterParam() {
+    if (mpFilterParam != nullptr) {
+        nEffect::MultiBlurFilterParam* pFilterParam = static_cast<nEffect::MultiBlurFilterParam*>(mpFilterParam);
+        for (u32 ctr = 0; ctr < mDrawNum; ctr++) {
+            if (pFilterParam[ctr].mParam.mpMaskTexture != nullptr) {
+                pFilterParam[ctr].mParam.mpMaskTexture->release();
+                pFilterParam[ctr].mParam.mpMaskTexture = nullptr;
+            }
+            pFilterParam[ctr].mParam.releaseTextures();
+        }
+        MtMemoryAllocator::getAllocator(uMultiBlurFilter::DTI)->memFree(mpFilterParam);
+        mpFilterParam = nullptr;
+    }
 }
 
-__attribute__((weak)) nEffect::FilterParam* uMultiBlurFilter::getFilterParam(u32 No) {
-    DDON_STUB("uMultiBlurFilter::getFilterParam")
+nEffect::FilterParam* uMultiBlurFilter::getFilterParam(u32 No) {
+    nEffect::MultiBlurFilterParam* pParam = static_cast<nEffect::MultiBlurFilterParam*>(mpFilterParam);
+    if (pParam != nullptr) {
+        return pParam + No;
+    }
     return nullptr;
 }
 
@@ -144,12 +229,20 @@ __attribute__((weak)) f32 uMultiBlurFilter::calcTransparency(cDraw* pdraw, nEffe
     return {};
 }
 
-__attribute__((weak)) s32 uMultiBlurFilter::getFilterOrder(const MtVector4& ViewVec, u32 No) {
-    DDON_STUB("uMultiBlurFilter::getFilterOrder")
-    return {};
+s32 uMultiBlurFilter::getFilterOrder(const MtVector4& ViewVec, u32 No) {
+    // workaround
+    const uRadialBlurFilter::RadialBlurParam* pParam =
+        reinterpret_cast<const uRadialBlurFilter::RadialBlurParam*>(getFilterParam(No) + 1);
+    if (pParam->mMode == 0 || pParam->mMode == 3) {
+        return 0;
+    }
+    const MtVector4 t1 = ViewVec;
+    return static_cast<s32>(__builtin_fabsf(t1.x * pParam->mPos.x +
+                                           t1.y * pParam->mPos.y +
+                                           t1.z * pParam->mPos.z + ViewVec.w));
 }
 
-__attribute__((weak)) void uMultiBlurFilter::drawFilter(cDraw* pDraw, u32 EntryNo, f32 Transparency) {
+void uMultiBlurFilter::drawFilter(cDraw* pDraw, u32 EntryNo, f32 Transparency) {
     if (pDraw->getScene()) {
         // workaround
         uRadialBlurFilter::drawRadialBlur(
@@ -159,10 +252,6 @@ __attribute__((weak)) void uMultiBlurFilter::drawFilter(cDraw* pDraw, u32 EntryN
             Transparency);
     }
 }
-
-inline uMultiBlurFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uMultiBlurFilter::MyDTI uMultiBlurFilter::DTI("uMultiBlurFilter", &::uMultiFilter::DTI, 112ul, 0u, 2u);
 
 MtObject* uMultiBlurFilter::MyDTI::newInstance() const {
     return new (16u) uMultiBlurFilter;
@@ -185,8 +274,7 @@ uMultiColorCorrectFilter::uMultiColorCorrectFilter() {
 }
 
 uMultiColorCorrectFilter::~uMultiColorCorrectFilter() {
-    DDON_STUB("uMultiColorCorrectFilter::~uMultiColorCorrectFilter")
-    /* stub */
+    freeFilterParam();
 }
 
 void uMultiColorCorrectFilter::move() {
@@ -201,28 +289,68 @@ void uMultiColorCorrectFilter::move() {
     }
 }
 
-__attribute__((weak)) void uMultiColorCorrectFilter::moveAfter() {
-    DDON_STUB("uMultiColorCorrectFilter::moveAfter")
-    /* stub */
+void uMultiColorCorrectFilter::moveAfter() {
+    for (u32 ctr = 0; ctr < mEntry; ctr++) {
+        nEffect::FilterParam* pFilterParam = getFilterParam(ctr);
+        if (pFilterParam != nullptr) {
+            // workaround
+            reinterpret_cast<uColorCorrectFilter::ColorCorrectParam*>(reinterpret_cast<u8*>(pFilterParam) + 0x40)->updateMatrix();
+        }
+    }
 }
 
-__attribute__((weak)) bool uMultiColorCorrectFilter::setFilterParam(nEffect::FilterParam* pSrcParam) {
-    DDON_STUB("uMultiColorCorrectFilter::setFilterParam")
-    return {};
+bool uMultiColorCorrectFilter::setFilterParam(nEffect::FilterParam* pSrcParam) {
+    if (mEntry == mDrawNum) {
+        return false;
+    }
+    nEffect::MultiColorCorrectFilterParam* pFilterParam = static_cast<nEffect::MultiColorCorrectFilterParam*>(getFilterParam(mEntry));
+    if (pFilterParam == nullptr) {
+        return false;
+    }
+    if (pFilterParam->isUpdate(pSrcParam) && !pFilterParam->mParam.isTexturesCreated()) {
+        pFilterParam->mParam.releaseTextures();
+        pFilterParam->update(static_cast<nEffect::MultiColorCorrectFilterParam*>(pSrcParam));
+        pFilterParam->mParam.createTextures();
+    } else {
+        pFilterParam->update(static_cast<nEffect::MultiColorCorrectFilterParam*>(pSrcParam));
+    }
+    mEntry++;
+    return true;
 }
 
-__attribute__((weak)) u32 uMultiColorCorrectFilter::allocFilterParam(u32 DrawNum) {
-    DDON_STUB("uMultiColorCorrectFilter::allocFilterParam")
-    return {};
+u32 uMultiColorCorrectFilter::allocFilterParam(u32 DrawNum) {
+    const u32 size = DrawNum * 0x4c0;
+    nEffect::FilterParam* pFilterParam = static_cast<nEffect::FilterParam*>(MtMemoryAllocator::getAllocator(uMultiColorCorrectFilter::DTI)->memAlloc(size, 16));
+    if (pFilterParam != nullptr) {
+        memset(pFilterParam, 0, size);
+        pFilterParam->mSubPriority[2] = 0xffffffff;
+        pFilterParam->mSubPriority[0] = 0xffffffff;
+        pFilterParam->mSubPriority[1] = 0xffffffff;
+        for (u32 ctr = 0; ctr < DrawNum; ctr++) {
+            // workaround
+            reinterpret_cast<uColorCorrectFilter::ColorCorrectParam*>(reinterpret_cast<u8*>(pFilterParam) + 0x40 + static_cast<u64>(ctr) * 0x4c0)->init();
+        }
+        mpFilterParam = pFilterParam;
+    }
+    return DrawNum;
 }
 
-__attribute__((weak)) void uMultiColorCorrectFilter::freeFilterParam() {
-    DDON_STUB("uMultiColorCorrectFilter::freeFilterParam")
-    /* stub */
+void uMultiColorCorrectFilter::freeFilterParam() {
+    if (mpFilterParam != nullptr) {
+        nEffect::MultiColorCorrectFilterParam* pFilterParam = static_cast<nEffect::MultiColorCorrectFilterParam*>(mpFilterParam);
+        for (u32 ctr = 0; ctr < mDrawNum; ctr++) {
+            pFilterParam[ctr].mParam.releaseTextures();
+        }
+        MtMemoryAllocator::getAllocator(uMultiColorCorrectFilter::DTI)->memFree(mpFilterParam);
+        mpFilterParam = nullptr;
+    }
 }
 
-__attribute__((weak)) nEffect::FilterParam* uMultiColorCorrectFilter::getFilterParam(u32 No) {
-    DDON_STUB("uMultiColorCorrectFilter::getFilterParam")
+nEffect::FilterParam* uMultiColorCorrectFilter::getFilterParam(u32 No) {
+    nEffect::MultiColorCorrectFilterParam* pParam = static_cast<nEffect::MultiColorCorrectFilterParam*>(mpFilterParam);
+    if (pParam != nullptr) {
+        return pParam + No;
+    }
     return nullptr;
 }
 
@@ -231,7 +359,7 @@ __attribute__((weak)) f32 uMultiColorCorrectFilter::calcTransparency(cDraw* pdra
     return {};
 }
 
-__attribute__((weak)) s32 uMultiColorCorrectFilter::getFilterOrder(const MtVector4& ViewVec, u32 No) {
+s32 uMultiColorCorrectFilter::getFilterOrder(const MtVector4& ViewVec, u32 No) {
     // workaround
     const uColorCorrectFilter::ColorCorrectParam* pParam =
         reinterpret_cast<const uColorCorrectFilter::ColorCorrectParam*>(getFilterParam(No) + 1);
@@ -241,14 +369,12 @@ __attribute__((weak)) s32 uMultiColorCorrectFilter::getFilterOrder(const MtVecto
                                            t1.z * pParam->mPos.z + ViewVec.w));
 }
 
-__attribute__((weak)) void uMultiColorCorrectFilter::drawFilter(cDraw* pDraw, u32 EntryNo, f32 Transparency) {
-    DDON_STUB("uMultiColorCorrectFilter::drawFilter")
-    /* stub */
+void uMultiColorCorrectFilter::drawFilter(cDraw* pDraw, u32 EntryNo, f32 Transparency) {
+    if (pDraw->mContext.pscene == nullptr) {
+        return;
+    }
+    uColorCorrectFilter::drawColorCorrect(pDraw, static_cast<uFilter*>(this), static_cast<nEffect::MultiColorCorrectFilterParam*>(getFilterParam(EntryNo))->mParam, Transparency);
 }
-
-inline uMultiColorCorrectFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uMultiColorCorrectFilter::MyDTI uMultiColorCorrectFilter::DTI("uMultiColorCorrectFilter", &::uMultiFilter::DTI, 112ul, 0u, 2u);
 
 MtObject* uMultiColorCorrectFilter::MyDTI::newInstance() const {
     return new (16u) uMultiColorCorrectFilter;
@@ -266,9 +392,39 @@ void uMultiFilter::move() {
     }
 }
 
-__attribute__((weak)) void uMultiFilter::draw(cDraw* pDraw) {
-    DDON_STUB("uMultiFilter::draw")
-    /* stub */
+void uMultiFilter::draw(cDraw* pDraw) {
+    if (mpFilterParam == nullptr || mEntry == 0) {
+        return;
+    }
+    const MtMatrix viewMat = pDraw->getViewMat();
+    MtVector4 viewVec;
+    viewVec.x = viewMat.m[0].z;
+    viewVec.y = viewMat.m[1].z;
+    viewVec.z = viewMat.m[2].z;
+    viewVec.w = viewMat.m[3].z;
+    viewVec *= -1.0f;
+    nEffect::FilterParam* pParam;
+    nEffect::FilterOrder filterOrder;
+    u32 ctr;
+    for (ctr = 0; ctr < mEntry; ctr++) {
+        pParam = getFilterParam(ctr);
+        if (pParam != nullptr) {
+            f32 transparency = calcTransparency(pDraw, pParam);
+            if (transparency > 0.0f) {
+                filterOrder.sort(ctr, pParam, transparency, getFilterOrder(viewVec, ctr));
+            }
+        }
+    }
+    if (filterOrder.getEntryNo(0) == -1) {
+        return;
+    }
+    ctr = mDrawMax;
+    do {
+        ctr--;
+        if (filterOrder.getEntryNo(ctr) != -1) {
+            drawFilter(pDraw, filterOrder.getEntryNo(ctr), pParam->mTransparencyParam.getViewTransparency(pDraw->getDrawView()));
+        }
+    } while (ctr > 0);
 }
 
 void uMultiFilter::createProperty(MtPropertyList& s) {
@@ -299,10 +455,6 @@ void uMultiFilter::setDrawMax(u32 DrawMax) {
     }
 }
 
-inline uMultiFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uMultiFilter::MyDTI uMultiFilter::DTI("uMultiFilter", &::uFilter::DTI, 112ul, 0u, 3u);
-
 MtObject* uMultiFilter::MyDTI::newInstance() const {
     return nullptr;
 }
@@ -324,27 +476,61 @@ uMultiGodRaysFilter::uMultiGodRaysFilter() {
 }
 
 uMultiGodRaysFilter::~uMultiGodRaysFilter() {
-    DDON_STUB("uMultiGodRaysFilter::~uMultiGodRaysFilter")
-    /* stub */
+    freeFilterParam();
 }
 
-__attribute__((weak)) bool uMultiGodRaysFilter::setFilterParam(nEffect::FilterParam* pSrcParam) {
-    DDON_STUB("uMultiGodRaysFilter::setFilterParam")
-    return {};
+bool uMultiGodRaysFilter::setFilterParam(nEffect::FilterParam* pSrcParam) {
+    if (mEntry == mDrawNum) {
+        return false;
+    }
+    nEffect::MultiGodRaysFilterParam* pFilterParam = static_cast<nEffect::MultiGodRaysFilterParam*>(getFilterParam(mEntry));
+    if (pFilterParam == nullptr) {
+        return false;
+    }
+    if (pFilterParam->isUpdate(pSrcParam) && !pFilterParam->mParam.isTexturesCreated()) {
+        pFilterParam->mParam.releaseTextures();
+        pFilterParam->update(static_cast<nEffect::MultiGodRaysFilterParam*>(pSrcParam));
+        pFilterParam->mParam.createTextures(this);
+    } else {
+        pFilterParam->update(static_cast<nEffect::MultiGodRaysFilterParam*>(pSrcParam));
+    }
+    mEntry++;
+    return true;
 }
 
-__attribute__((weak)) u32 uMultiGodRaysFilter::allocFilterParam(u32 DrawNum) {
-    DDON_STUB("uMultiGodRaysFilter::allocFilterParam")
-    return {};
+u32 uMultiGodRaysFilter::allocFilterParam(u32 DrawNum) {
+    const u32 size = DrawNum * 0x120;
+    nEffect::FilterParam* pFilterParam = static_cast<nEffect::FilterParam*>(MtMemoryAllocator::getAllocator(uMultiGodRaysFilter::DTI)->memAlloc(size, 16));
+    if (pFilterParam != nullptr) {
+        memset(pFilterParam, 0, size);
+        pFilterParam->mSubPriority[2] = 0xffffffff;
+        pFilterParam->mSubPriority[0] = 0xffffffff;
+        pFilterParam->mSubPriority[1] = 0xffffffff;
+        for (u32 ctr = 0; ctr < DrawNum; ctr++) {
+            // workaround
+            reinterpret_cast<uGodRaysFilter::GodRaysParam*>(reinterpret_cast<u8*>(pFilterParam) + 0x40 + static_cast<u64>(ctr) * 0x120)->init();
+        }
+        mpFilterParam = pFilterParam;
+    }
+    return DrawNum;
 }
 
-__attribute__((weak)) void uMultiGodRaysFilter::freeFilterParam() {
-    DDON_STUB("uMultiGodRaysFilter::freeFilterParam")
-    /* stub */
+void uMultiGodRaysFilter::freeFilterParam() {
+    if (mpFilterParam != nullptr) {
+        nEffect::MultiGodRaysFilterParam* pFilterParam = static_cast<nEffect::MultiGodRaysFilterParam*>(mpFilterParam);
+        for (u32 ctr = 0; ctr < mDrawNum; ctr++) {
+            pFilterParam[ctr].mParam.releaseTextures();
+        }
+        MtMemoryAllocator::getAllocator(uMultiGodRaysFilter::DTI)->memFree(mpFilterParam);
+        mpFilterParam = nullptr;
+    }
 }
 
-__attribute__((weak)) nEffect::FilterParam* uMultiGodRaysFilter::getFilterParam(u32 No) {
-    DDON_STUB("uMultiGodRaysFilter::getFilterParam")
+nEffect::FilterParam* uMultiGodRaysFilter::getFilterParam(u32 No) {
+    nEffect::MultiGodRaysFilterParam* pParam = static_cast<nEffect::MultiGodRaysFilterParam*>(mpFilterParam);
+    if (pParam != nullptr) {
+        return pParam + No;
+    }
     return nullptr;
 }
 
@@ -353,12 +539,18 @@ __attribute__((weak)) f32 uMultiGodRaysFilter::calcTransparency(cDraw* pdraw, nE
     return {};
 }
 
-__attribute__((weak)) s32 uMultiGodRaysFilter::getFilterOrder(const MtVector4& ViewVec, u32 No) {
-    DDON_STUB("uMultiGodRaysFilter::getFilterOrder")
-    return {};
+s32 uMultiGodRaysFilter::getFilterOrder(const MtVector4& ViewVec, u32 No) {
+    nEffect::MultiGodRaysFilterParam* pParam = static_cast<nEffect::MultiGodRaysFilterParam*>(getFilterParam(No));
+    if (!pParam->mParam.mUsePoint) {
+        return 0;
+    }
+    const MtVector4 t0 = ViewVec;
+    return static_cast<s32>(__builtin_fabsf(t0.x * pParam->mParam.mPoint.x +
+                                           t0.y * pParam->mParam.mPoint.y +
+                                           t0.z * pParam->mParam.mPoint.z + ViewVec.w));
 }
 
-__attribute__((weak)) void uMultiGodRaysFilter::drawFilter(cDraw* pDraw, u32 EntryNo, f32 Transparency) {
+void uMultiGodRaysFilter::drawFilter(cDraw* pDraw, u32 EntryNo, f32 Transparency) {
     // workaround
     uGodRaysFilter::drawGodRays(
         pDraw,
@@ -367,11 +559,31 @@ __attribute__((weak)) void uMultiGodRaysFilter::drawFilter(cDraw* pDraw, u32 Ent
         Transparency);
 }
 
+MtObject* uMultiGodRaysFilter::MyDTI::newInstance() const {
+    return new (16u) uMultiGodRaysFilter;
+}
+
+inline uMultiFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uMultiFilter::MyDTI uMultiFilter::DTI("uMultiFilter", &::uFilter::DTI, 112ul, 0u, 3u);
+
+inline uMultiBlurFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uMultiBlurFilter::MyDTI uMultiBlurFilter::DTI("uMultiBlurFilter", &::uMultiFilter::DTI, 112ul, 0u, 2u);
+
 inline uMultiGodRaysFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uMultiGodRaysFilter::MyDTI uMultiGodRaysFilter::DTI("uMultiGodRaysFilter", &::uMultiFilter::DTI, 112ul, 0u, 2u);
 
-MtObject* uMultiGodRaysFilter::MyDTI::newInstance() const {
-    return new (16u) uMultiGodRaysFilter;
+inline uMultiColorCorrectFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uMultiColorCorrectFilter::MyDTI uMultiColorCorrectFilter::DTI("uMultiColorCorrectFilter", &::uMultiFilter::DTI, 112ul, 0u, 2u);
+
+inline uMultiBloomFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uMultiBloomFilter::MyDTI uMultiBloomFilter::DTI("uMultiBloomFilter", &::uMultiFilter::DTI, 112ul, 0u, 2u);
+
+inline uMultiFilter::~uMultiFilter() {
+    // unproven
 }
 

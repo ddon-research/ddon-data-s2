@@ -71,6 +71,18 @@ public:
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline s32 cSetInfoGeneralPoint::getGroup() const {
+    return mGroup;
+}
+
+inline s32 cSetInfoGeneralPoint::getObjectID() const {
+    return mObjectID;
+}
+
+inline f32 cSetInfoGeneralPoint::getRadius() const {
+    return mRadius;
+}
+
 inline void* cSetInfoGeneralPoint::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cSetInfoGeneralPoint::DTI)->memAlloc(sz, align, ::cSetInfoGeneralPoint::DTI.::MtDTI::getID());
 }

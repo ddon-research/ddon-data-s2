@@ -363,6 +363,22 @@ inline cZoneIndoorWindCtrl::cZoneIndoorWindCtrl() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline s32 cIndoorSkyFogParam::getWeatherId() {
+    // unproven
+    return mWeatherId;
+}
+
+inline const cIndoorSkyFogParam* cZoneIndoorLight::getFogParam(MtTypedArray<cIndoorSkyFogParam> pObj, s32 WeatherId) {
+    cIndoorSkyFogParam* ReturnPtr = nullptr;
+    for (u32 Idx = 0; Idx < pObj.length(); Idx++) {
+        if (pObj.at(Idx)->getWeatherId() == WeatherId) {
+            ReturnPtr = pObj.at(Idx);
+            break;
+        }
+    }
+    return ReturnPtr;
+}
+
 inline void* cIndoorSkyFogParam::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cIndoorSkyFogParam::DTI)->memAlloc(sz, align, ::cIndoorSkyFogParam::DTI.::MtDTI::getID());
 }

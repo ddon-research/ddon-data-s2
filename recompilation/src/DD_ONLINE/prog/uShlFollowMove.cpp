@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uShlFollowMove.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
@@ -7,7 +8,10 @@
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nShlBase.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "sControlManager.h"
 #include "sSetManager.h"
 #include "../../XFramework/uBaseModel.h"
@@ -40,10 +44,6 @@ void cShlParamFollowMove::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mConstOwnerType", reinterpret_cast<s32*>(&mConstOwnerType), 0u, 0u);
 }
 
-cShlParamFollowMove::~cShlParamFollowMove() {
-    // Approximate from the ELF
-}
-
 void cShlParamFollowMove::copy(const cShlParamBase* pParamBase) {
     this->cShlParamBase::copy(pParamBase);
     const cShlParamFollowMove* pParam = static_cast<const cShlParamFollowMove*>(pParamBase);
@@ -54,12 +54,7 @@ void cShlParamFollowMove::copy(const cShlParamBase* pParamBase) {
     mConstOwnerType = pParam->mConstOwnerType;
 }
 
-inline cShlParamFollowMove::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cShlParamFollowMove::MyDTI cShlParamFollowMove::DTI("cShlParamFollowMove", &::cShlParamBase::DTI, 400ul, 0u, 0u);
-
 MtObject* cShlParamFollowMove::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cShlParamFollowMove;
 }
 
@@ -118,7 +113,6 @@ void uShlFollowMove::updatePtr() {
 }
 
 uDDOModel* uShlFollowMove::getConstOwner() const {
-    // Approximate from the ELF
     if (mpConstOwner == nullptr) {
         if ((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(getShlParamBase()) + 384)) == 0) {
             return mpOwner;
@@ -130,11 +124,15 @@ uDDOModel* uShlFollowMove::getConstOwner() const {
     }
 }
 
+MtObject* uShlFollowMove::MyDTI::newInstance() const {
+    return new (16u) uShlFollowMove;
+}
+
 inline uShlFollowMove::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uShlFollowMove::MyDTI uShlFollowMove::DTI("uShlFollowMove", &::uShlBase::DTI, 10944ul, 0u, 0u);
 
-MtObject* uShlFollowMove::MyDTI::newInstance() const {
-    return new (16u) uShlFollowMove;
-}
+inline cShlParamFollowMove::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cShlParamFollowMove::MyDTI cShlParamFollowMove::DTI("cShlParamFollowMove", &::cShlParamBase::DTI, 400ul, 0u, 0u);
 

@@ -29,7 +29,6 @@ cTexturePNG::~cTexturePNG() {
 }
 
 void cTexturePNG::set(void* ppng, size_t size) {
-    // Approximate from the ELF
     if (mpTex != nullptr) {
         mpTex->release();
         mpTex = nullptr;
@@ -57,10 +56,6 @@ void cTexturePNG::set(void* ppng, size_t size) {
     }
 }
 
-inline cTexturePNG::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cTexturePNG::MyDTI cTexturePNG::DTI("cTexturePNG", &::cUIObject::DTI, 288ul, 0u, 0u);
-
 MtObject* cTexturePNG::MyDTI::newInstance() const {
     return new (16u) cTexturePNG;
 }
@@ -73,7 +68,7 @@ void* cUIObject::operator new(size_t sz, u32 align) {
     return cUIObject::getAllocator()->memAlloc(sz, align, cUIObject::DTI.getID());
 }
 
-__attribute__((weak)) void cUIObject::operator delete(void* p_addr) {
+void cUIObject::operator delete(void* p_addr) {
     cUIObject::getAllocator()->memFree(p_addr);
 }
 
@@ -81,12 +76,8 @@ MtUI* cUIObject::createUI(MtProperty& prop) {
     return nullptr;
 }
 
-__attribute__((weak)) void cUIObject::createProperty(MtPropertyList& s) {
+void cUIObject::createProperty(MtPropertyList& s) {
 }
-
-inline cUIObject::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cUIObject::MyDTI cUIObject::DTI("cUIObject", &::MtObject::DTI, 8ul, 0u, 0u);
 
 MtObject* cUIObject::MyDTI::newInstance() const {
     return new (16u) cUIObject;
@@ -100,14 +91,22 @@ MtUI* cUIResource::createUI(MtProperty& prop) {
     return nullptr;
 }
 
-__attribute__((weak)) void cUIResource::createProperty(MtPropertyList& s) {
+void cUIResource::createProperty(MtPropertyList& s) {
 }
+
+MtObject* cUIResource::MyDTI::newInstance() const {
+    return new (16u) cUIResource;
+}
+
+inline cUIObject::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cUIObject::MyDTI cUIObject::DTI("cUIObject", &::MtObject::DTI, 8ul, 0u, 0u);
 
 inline cUIResource::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cUIResource::MyDTI cUIResource::DTI("cUIResource", &::MtObject::DTI, 8ul, 0u, 0u);
 
-MtObject* cUIResource::MyDTI::newInstance() const {
-    return new (16u) cUIResource;
-}
+inline cTexturePNG::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cTexturePNG::MyDTI cTexturePNG::DTI("cTexturePNG", &::cUIObject::DTI, 288ul, 0u, 0u);
 

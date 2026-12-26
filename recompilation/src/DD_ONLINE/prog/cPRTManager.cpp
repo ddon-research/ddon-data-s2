@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cPRTManager.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -15,7 +16,10 @@
 #include "cNetSessionManager.h"
 #include "cOmControl.h"
 #include "cQuestFunctionManagerBAse.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nLayout.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/sArea.h"
 #include "sGame.h"
 #include "sInputManager.h"
@@ -130,16 +134,22 @@ __attribute__((weak)) void cPRTManager::entryParty(u32 index) {
 }
 
 void cPRTManager::leaveParty(u32 index) {
-    // Approximate from the ELF
     if (index != static_cast<unsigned int>(sGame::getInstance()->getSelfMemberIndex())) {
         static_cast<sNetworkExt*>(sNetwork::getInstance())->clrNotifySync(mReadyBit, static_cast<s32>(index));
         static_cast<sNetworkExt*>(sNetwork::getInstance())->clrNotifySync(mReadyOKBit, static_cast<s32>(index));
     }
 }
 
-__attribute__((weak)) void cPRTManager::releaseWithoutMySetPRT() {
-    DDON_STUB("cPRTManager::releaseWithoutMySetPRT")
-    /* stub */
+void cPRTManager::releaseWithoutMySetPRT() {
+    for (u32 i = 0; i < PRT_MAX; i++) {
+        if (mPRTWork[i].status != STATUS_NO_READY) {
+            if (mPRTWork[i].mySet) {
+                releasePRT(&mPRTWork[i].data, STATUS_READY_OK_ALL);
+            } else {
+                releasePRT(&mPRTWork[i].data, STATUS_NO_READY);
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void cPRTManager::sendMySetPRTAll() {
@@ -189,8 +199,7 @@ inline cPRTManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u3
 
 cPRTManager::MyDTI cPRTManager::DTI("cPRTManager", &::cQuestFunctionManagerBase::DTI, 2080ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cPRTManager::MyDTI::newInstance() const {
-    DDON_STUB("cPRTManager::MyDTI::newInstance")
-    return nullptr;
+MtObject* cPRTManager::MyDTI::newInstance() const {
+    return new (16u) cPRTManager;
 }
 

@@ -1,12 +1,12 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "rWeatherScript.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtDataReader.h"
-#include "../../MT/MtMath.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtRandom.h"
@@ -15,6 +15,9 @@
 #include "../../XFramework/cResource.h"
 #include "../../generated/shared/nDDOIO.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "nWeather.h"
 #include "rEffectProvider.h"
 #include "../../XFramework/rSoundRequest.h"
@@ -40,55 +43,33 @@ void cWSCEpv::setupCmd(cWeatherScriptIO& io) const {
         return;
     }
     cResource* p_res = sArchiveManager::getInstance()->createRes(mResource.getResId(), 1u, false);
-    p_param->mpRes.cResPtrBase::setPtr(p_param->mpRes.mpPtr, p_res);
+    p_param->mpRes.setPtr(p_res);
     if (p_res == nullptr) {
         return;
     }
     p_res->release();
 }
 
-__attribute__((weak)) bool cWSCEpv::updateCmd(cWeatherScriptIO& io) const {
+bool cWSCEpv::updateCmd(cWeatherScriptIO& io) const {
     cWSCParam* p_param = io.getWSCParam(static_cast<const void*>(this));
-    if (p_param != nullptr && p_param->mpEfcHandle == nullptr) {
-        rEffectProvider* p_res = static_cast<rEffectProvider*>(p_param->mpRes.mpPtr);
-        if (p_res != nullptr && p_res->isUsage()) {
-            // workaround
-            alignas(sEffectExt::EfcParam) unsigned char prm[sizeof(sEffectExt::EfcParam)];
-            sEffectExt::EfcParam& t1 = *reinterpret_cast<sEffectExt::EfcParam*>(prm);
-            ::new (&t1.mPosition) MtVector3(MtVector3::Zero);
-            ::new (&t1.mDirection) MtVector3(MtVector3::Zero);
-            t1.mMaterialFlag = 0;
-            ::new (&t1.mScale) MtVector3(MtVector3::One);
-            t1.mJointNo = -1;
-            t1.mOptionFlag = 0;
-            t1.mMoveLine = static_cast<MOVE_LINE>(0x15);
-            t1.mpParent = nullptr;
-            memset(&t1.mCorrectColor, 0, sizeof(t1.mCorrectColor));
-            t1.mLoopFrame = -1;
-            t1.mAxisType = 6;
-            t1.mOrder = 4;
-            t1.mExclusionTraits = 0;
-            t1.mMotSync = 0;
-            t1.mMotSyncLeave = 0;
-            t1.mMotSyncFreeSpeed = 0;
-            t1.__Reserve__ = 0;
-            t1.mMotSyncStartFrame = 0.0f;
-            t1.mMotSyncEndFrame = 0.0f;
-            t1.mMotSyncMotionNo = 0xffff;
-            t1.mMotSyncBlendIndex = 0xff;
-            t1.mDispCtrlFlag = 0;
-            // workaround
-            p_res = static_cast<rEffectProvider*>(static_cast<cResource* const volatile&>(p_param->mpRes.mpPtr));
-            p_param->mpEfcHandle = static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(
-                p_res, mIndexNo, mElementNo, t1, nullptr);
+    if (p_param != nullptr) {
+        if (p_param->mpEfcHandle == nullptr) {
+            if (p_param->mpRes.mpPtr != nullptr) {
+                if (p_param->mpRes.mpPtr->isUsage()) {
+                    sEffectExt::EfcParam prm;
+                    rEffectProvider* p_res = static_cast<rEffectProvider*>(p_param->mpRes.mpPtr);
+                    cEfcHandle* t0 = static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(p_res, mIndexNo, mElementNo, prm, static_cast<uDDOModel*>(nullptr));
+                    p_param->mpEfcHandle = t0;
+                    return 0.0f >= mEndFrame;
+                }
+            }
         }
     }
-    return mEndFrame <= 0.0f;
+    return 0.0f >= mEndFrame;
 }
 
-__attribute__((weak)) void cWSCEpv::endCmd(cWeatherScriptIO& io) const {
-    DDON_STUB("cWSCEpv::endCmd")
-    /* stub */
+void cWSCEpv::endCmd(cWeatherScriptIO& io) const {
+    cWeatherScriptCmd::endCmd(io);
 }
 
 void cWSCEpv::load(MtDataReader& r) {
@@ -98,12 +79,7 @@ void cWSCEpv::load(MtDataReader& r) {
     nDDOIO::readData(r, mElementNo);
 }
 
-inline cWSCEpv::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cWSCEpv::MyDTI cWSCEpv::DTI("cWSCEpv", &::cWeatherScriptCmd::DTI, 96ul, 0u, 0u);
-
 MtObject* cWSCEpv::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cWSCEpv;
 }
 
@@ -112,17 +88,14 @@ const MtDTI& cWSCParam::getDTI() const {
 }
 
 cWSCParam::~cWSCParam() {
-    DDON_STUB("cWSCParam::~cWSCParam")
-    /* stub */
+    if (mpEfcHandle != nullptr) {
+        static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mpEfcHandle, mEfcEnd);
+        mpEfcHandle = nullptr;
+    }
 }
 
-inline cWSCParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cWSCParam::MyDTI cWSCParam::DTI("cWSCParam", &::cWeatherObjectSys::DTI, 56ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cWSCParam::MyDTI::newInstance() const {
-    DDON_STUB("cWSCParam::MyDTI::newInstance")
-    return nullptr;
+MtObject* cWSCParam::MyDTI::newInstance() const {
+    return new (16u) cWSCParam;
 }
 
 const MtDTI& cWSCSound::getDTI() const {
@@ -135,7 +108,7 @@ void cWSCSound::setupCmd(cWeatherScriptIO& io) const {
         return;
     }
     cResource* p_res = sArchiveManager::getInstance()->createRes(mResource.getResId(), 1u, false);
-    p_param->mpRes.cResPtrBase::setPtr(p_param->mpRes.mpPtr, p_res);
+    p_param->mpRes.setPtr(p_res);
     if (p_res != nullptr) {
         p_res->release();
     }
@@ -143,7 +116,7 @@ void cWSCSound::setupCmd(cWeatherScriptIO& io) const {
     p_param->mFreeF32 = 0.0f;
 }
 
-__attribute__((weak)) bool cWSCSound::updateCmd(cWeatherScriptIO& io) const {
+bool cWSCSound::updateCmd(cWeatherScriptIO& io) const {
     cWSCParam* p_param = io.getWSCParam(this);
     if (p_param == nullptr) {
         return false;
@@ -173,9 +146,8 @@ __attribute__((weak)) bool cWSCSound::updateCmd(cWeatherScriptIO& io) const {
     return false;
 }
 
-__attribute__((weak)) void cWSCSound::endCmd(cWeatherScriptIO& io) const {
-    DDON_STUB("cWSCSound::endCmd")
-    /* stub */
+void cWSCSound::endCmd(cWeatherScriptIO& io) const {
+    cWeatherScriptCmd::endCmd(io);
 }
 
 void cWSCSound::load(MtDataReader& r) {
@@ -185,12 +157,7 @@ void cWSCSound::load(MtDataReader& r) {
     nDDOIO::readData(r, mReqType);
 }
 
-inline cWSCSound::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cWSCSound::MyDTI cWSCSound::DTI("cWSCSound", &::cWeatherScriptCmd::DTI, 96ul, 0u, 0u);
-
 MtObject* cWSCSound::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cWSCSound;
 }
 
@@ -204,21 +171,47 @@ void cWSCSoundRnd::setupCmd(cWeatherScriptIO& io) const {
         return;
     }
     cResource* p_res = sArchiveManager::getInstance()->createRes(mResource.getResId(), 1u, false);
-    p_param->mpRes.cResPtrBase::setPtr(p_param->mpRes.mpPtr, p_res);
+    p_param->mpRes.setPtr(p_res);
     if (p_res == nullptr) {
         return;
     }
     p_res->release();
 }
 
-__attribute__((weak)) bool cWSCSoundRnd::updateCmd(cWeatherScriptIO& io) const {
-    DDON_STUB("cWSCSoundRnd::updateCmd")
-    return {};
+bool cWSCSoundRnd::updateCmd(cWeatherScriptIO& io) const {
+    cWSCParam* p_param = io.getWSCParam(this);
+    if (p_param != nullptr) {
+        if (p_param->mFreeF32 < mReqFrame) {
+            p_param->mFreeF32 += sMain::getInstance()->mDeltaTime;
+        } else if (p_param->mpRes.isResUsage()) {
+            nDDOUtility::cArray<u32, 4> reqs;
+            u32 req_num = 0;
+            for (u32 i = 0; i < 4; i++) {
+                u32 tmp = mReqNos[i];
+                if (tmp != 0) {
+                    reqs[i] = tmp;
+                    req_num++;
+                    if (req_num > 3) {
+                        break;
+                    }
+                }
+            }
+            if (req_num != 0) {
+                u32 idx = MtRandom::getInstance().randomU32() % req_num;
+                u32 req_no = reqs[idx];
+                if (!sGame::getInstance()->isFadeOut()) {
+                    rSoundRequest* p_res = static_cast<rSoundRequest*>(p_param->mpRes.getResPtr());
+                    static_cast<sSoundExt*>(sSound::getInstance())->requestSe(p_res, req_no, reinterpret_cast<uintptr>(&io), 0, nullptr, nullptr);
+                }
+                p_param->mFreeF32 = 0.0f;
+            }
+        }
+    }
+    return false;
 }
 
-__attribute__((weak)) void cWSCSoundRnd::endCmd(cWeatherScriptIO& io) const {
-    DDON_STUB("cWSCSoundRnd::endCmd")
-    /* stub */
+void cWSCSoundRnd::endCmd(cWeatherScriptIO& io) const {
+    cWeatherScriptCmd::endCmd(io);
 }
 
 void cWSCSoundRnd::load(MtDataReader& r) {
@@ -231,12 +224,7 @@ void cWSCSoundRnd::load(MtDataReader& r) {
     mReqNos.elems[3] = r.readU32();
 }
 
-inline cWSCSoundRnd::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cWSCSoundRnd::MyDTI cWSCSoundRnd::DTI("cWSCSoundRnd", &::cWeatherScriptCmd::DTI, 112ul, 0u, 0u);
-
 MtObject* cWSCSoundRnd::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cWSCSoundRnd;
 }
 
@@ -244,7 +232,7 @@ const MtDTI& cWSCSoundVolume::getDTI() const {
     return cWSCSoundVolume::DTI;
 }
 
-__attribute__((weak)) void cWSCSoundVolume::setupCmd(cWeatherScriptIO& io) const {
+void cWSCSoundVolume::setupCmd(cWeatherScriptIO& io) const {
 }
 
 bool cWSCSoundVolume::updateCmd(cWeatherScriptIO& io) const {
@@ -252,9 +240,8 @@ bool cWSCSoundVolume::updateCmd(cWeatherScriptIO& io) const {
     return false;
 }
 
-__attribute__((weak)) void cWSCSoundVolume::endCmd(cWeatherScriptIO& io) const {
-    DDON_STUB("cWSCSoundVolume::endCmd")
-    /* stub */
+void cWSCSoundVolume::endCmd(cWeatherScriptIO& io) const {
+    cWeatherScriptCmd::endCmd(io);
 }
 
 void cWSCSoundVolume::load(MtDataReader& r) {
@@ -262,12 +249,7 @@ void cWSCSoundVolume::load(MtDataReader& r) {
     nDDOIO::readData(r, mSoundVolume);
 }
 
-inline cWSCSoundVolume::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cWSCSoundVolume::MyDTI cWSCSoundVolume::DTI("cWSCSoundVolume", &::cWeatherScriptCmd::DTI, 88ul, 0u, 0u);
-
 MtObject* cWSCSoundVolume::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cWSCSoundVolume;
 }
 
@@ -279,12 +261,7 @@ bool cWSCTimer::updateCmd(cWeatherScriptIO& io) const {
     return 0.0f >= mEndFrame;
 }
 
-inline cWSCTimer::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cWSCTimer::MyDTI cWSCTimer::DTI("cWSCTimer", &::cWeatherScriptCmd::DTI, 80ul, 0u, 0u);
-
 MtObject* cWSCTimer::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cWSCTimer;
 }
 
@@ -292,24 +269,32 @@ const MtDTI& cWeatherScriptCmd::getDTI() const {
     return cWeatherScriptCmd::DTI;
 }
 
-__attribute__((weak)) void cWeatherScriptCmd::setupCmd(cWeatherScriptIO& io) const {
+void cWeatherScriptCmd::setupCmd(cWeatherScriptIO& io) const {
 }
 
 bool cWeatherScriptCmd::updateCmd(cWeatherScriptIO& io) const {
     return true;
 }
 
-__attribute__((weak)) void cWeatherScriptCmd::endCmd(cWeatherScriptIO& io) const {
-    DDON_STUB("cWeatherScriptCmd::endCmd")
-    /* stub */
+void cWeatherScriptCmd::endCmd(cWeatherScriptIO& io) const {
+    io.releaseWSCParam(this);
 }
 
-__attribute__((weak)) bool cWeatherScriptCmd::isUpdateForceEnd() const {
-    DDON_STUB("cWeatherScriptCmd::isUpdateForceEnd")
-    return {};
+bool cWeatherScriptCmd::isUpdateForceEnd() const {
+    if (!isEnableStage()) {
+        return true;
+    }
+    const u32 t0 = sGame::getInstance()->getStageNo();
+    for (u32 i = 0; i < 8; i++) {
+        const u32 t1 = mDisableStageNo.elems[i];
+        if (t1 != 0 && t1 == t0) {
+            return true;
+        }
+    }
+    return false;
 }
 
-__attribute__((weak)) void cWeatherScriptCmd::load(MtDataReader& r) {
+void cWeatherScriptCmd::load(MtDataReader& r) {
     mBeginFrame = r.readF32();
     mEndFrame = r.readF32();
     mEnableStageNo.elems[0] = r.readU32();
@@ -330,12 +315,7 @@ __attribute__((weak)) void cWeatherScriptCmd::load(MtDataReader& r) {
     mDisableStageNo.elems[7] = r.readU32();
 }
 
-inline cWeatherScriptCmd::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cWeatherScriptCmd::MyDTI cWeatherScriptCmd::DTI("cWeatherScriptCmd", &::cWeatherObjectRes::DTI, 80ul, 0u, 0u);
-
 MtObject* cWeatherScriptCmd::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cWeatherScriptCmd;
 }
 
@@ -358,12 +338,7 @@ void cWeatherScriptCmds::load(MtDataReader& r) {
     nDDOIO::readMtArrayEx(r, mScripts.elems[3]);
 }
 
-inline cWeatherScriptCmds::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cWeatherScriptCmds::MyDTI cWeatherScriptCmds::DTI("cWeatherScriptCmds", &::cWeatherObjectRes::DTI, 136ul, 0u, 0u);
-
 MtObject* cWeatherScriptCmds::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cWeatherScriptCmds;
 }
 
@@ -371,21 +346,21 @@ const MtDTI& cWeatherScriptIO::getDTI() const {
     return cWeatherScriptIO::DTI;
 }
 
-__attribute__((weak)) void cWeatherScriptIO::operator delete(void* p_addr) {
+void cWeatherScriptIO::operator delete(void* p_addr) {
     cWeatherScriptIO::getAllocator()->memFree(p_addr);
 }
 
 void cWeatherScriptIO::updatePtr() {
-    // Approximate from the ELF
     u32 num = mWSCParams.mLength;
     if (num != 0) {
         for (unsigned int i0_3 = 0;;) {
             MtObject* t0 = mWSCParams.getBuffer()[static_cast<int>(i0_3)];
             if (t0 != nullptr) {
-                if (static_cast<cWSCParam*>(t0)->mpEfcHandle != nullptr) {
-                    if (static_cast<sEffectExt*>(sEffect::getInstance())->isInvalidHandle(static_cast<cWSCParam*>(t0)->mpEfcHandle)) {
-                        static_cast<cWSCParam*>(t0)->mpEfcHandle->mpOwner = nullptr;
-                        static_cast<cWSCParam*>(t0)->mpEfcHandle = nullptr;
+                cWSCParam* p_param = static_cast<cWSCParam*>(t0);
+                if (p_param->mpEfcHandle != nullptr) {
+                    if (static_cast<sEffectExt*>(sEffect::getInstance())->isInvalidHandle(p_param->mpEfcHandle)) {
+                        p_param->mpEfcHandle->mpOwner = nullptr;
+                        p_param->mpEfcHandle = nullptr;
                     }
                 }
             }
@@ -398,21 +373,33 @@ void cWeatherScriptIO::updatePtr() {
     }
 }
 
-__attribute__((weak)) cWSCParam* cWeatherScriptIO::getWSCParam(const void* pOwner) {
-    DDON_STUB("cWeatherScriptIO::getWSCParam")
-    return nullptr;
+cWSCParam* cWeatherScriptIO::getWSCParam(const void* pOwner) {
+    u32 num = mWSCParams.length();
+    for (u32 i = 0; i < num; i++) {
+        cWSCParam* p_param = mWSCParams[i];
+        if (p_param == nullptr) {
+            continue;
+        }
+        if (p_param->mpOwner == pOwner) {
+            return p_param;
+        }
+    }
+    cWSCParam* p_ret = new (16) cWSCParam;
+    mWSCParams.add(p_ret);
+    p_ret->mpOwner = pOwner;
+    return p_ret;
 }
 
 void cWeatherScriptIO::releaseWSCParamAll() {
-    // Approximate from the ELF
     mMoveFrame = 0.0f;
     mReqSoundVolumeAdd = 0.0f;
     u32 num = mWSCParams.mLength;
     if (num != 0) {
         MtObject* * v0_1 = mWSCParams.getBuffer();
         for (unsigned int i0_2 = 0;;) {
-            if (v0_1[static_cast<int>(i0_2)] != nullptr) {
-                *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_1[static_cast<int>(i0_2)]) + 52) = 2;
+            cWSCParam* p_param = static_cast<cWSCParam*>(v0_1[static_cast<int>(i0_2)]);
+            if (p_param != nullptr) {
+                p_param->mEfcEnd = 2;
             }
             if (num != (i0_2 + 1u)) {
                 i0_2 += 1u;
@@ -450,13 +437,45 @@ void cWeatherScriptIO::releaseWSCParamAll() {
     mWSCParams.mLength = 0;
 }
 
+MtObject* cWeatherScriptIO::MyDTI::newInstance() const {
+    return new (16u) cWeatherScriptIO;
+}
+
+inline cWSCParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cWSCParam::MyDTI cWSCParam::DTI("cWSCParam", &::cWeatherObjectSys::DTI, 56ul, 0u, 0u);
+
 inline cWeatherScriptIO::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cWeatherScriptIO::MyDTI cWeatherScriptIO::DTI("cWeatherScriptIO", &::cWeatherObjectSys::DTI, 56ul, 0u, 0u);
 
-MtObject* cWeatherScriptIO::MyDTI::newInstance() const {
-    return new (16u) cWeatherScriptIO;
-}
+inline cWeatherScriptCmd::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cWeatherScriptCmd::MyDTI cWeatherScriptCmd::DTI("cWeatherScriptCmd", &::cWeatherObjectRes::DTI, 80ul, 0u, 0u);
+
+inline cWeatherScriptCmds::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cWeatherScriptCmds::MyDTI cWeatherScriptCmds::DTI("cWeatherScriptCmds", &::cWeatherObjectRes::DTI, 136ul, 0u, 0u);
+
+inline cWSCEpv::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cWSCEpv::MyDTI cWSCEpv::DTI("cWSCEpv", &::cWeatherScriptCmd::DTI, 96ul, 0u, 0u);
+
+inline cWSCSound::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cWSCSound::MyDTI cWSCSound::DTI("cWSCSound", &::cWeatherScriptCmd::DTI, 96ul, 0u, 0u);
+
+inline cWSCSoundRnd::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cWSCSoundRnd::MyDTI cWSCSoundRnd::DTI("cWSCSoundRnd", &::cWeatherScriptCmd::DTI, 112ul, 0u, 0u);
+
+inline cWSCSoundVolume::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cWSCSoundVolume::MyDTI cWSCSoundVolume::DTI("cWSCSoundVolume", &::cWeatherScriptCmd::DTI, 88ul, 0u, 0u);
+
+inline cWSCTimer::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cWSCTimer::MyDTI cWSCTimer::DTI("cWSCTimer", &::cWeatherScriptCmd::DTI, 80ul, 0u, 0u);
 
 template MtTypedArray<cWeatherScriptCmd>::~MtTypedArray();
 

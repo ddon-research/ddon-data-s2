@@ -20,7 +20,6 @@ const MtDTI& rOccluderEx::getDTI() const {
 }
 
 rOccluderEx::~rOccluderEx() {
-    // Approximate from the ELF
     if (mAreaList.mLength != 0) {
         u32 v0_0 = mAreaList.mLength;
         unsigned int i0_3 = 0;

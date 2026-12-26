@@ -4,12 +4,12 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <system_error>
 #include "uGUIStorage.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtString.h"
 #include "../../MT/MtSynchronize.h"
@@ -20,7 +20,10 @@
 #include "../../XFramework/cSystem.h"
 #include "../../XFramework/cUnit.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
 #include "nGUIItem.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/rGUIMessage.h"
 #include "../../XFramework/sGUI.h"
 #include "sGUIExt.h"
@@ -41,6 +44,18 @@ const MtDTI& uGUIStorage::getDTI() const {
     return uGUIStorage::DTI;
 }
 
+uGUIStorage::uGUIStorage() : uGUIItemBase01(4) {
+    orBaseF(BASEF_WINDOW);
+    memset(&mTblGuideSTO[0], 0, sizeof(mTblGuideSTO));
+    mPageTabNo = 0;
+    mSwitch = SW_STORAGE;
+    mStorageType = nCharacterData::ITEM_BAG_TYPE_STORAGE;
+    mServerStorageType = mServerStorageTypeOld = nItem::STORAGE_TYPE_STORAGE_ALL;
+    mIsBoxErrAna = false;
+    mIsResetTab = false;
+    mIsShareSameUnit = false;
+}
+
 uGUIStorage::~uGUIStorage() {
     if (mpShareUnit == nullptr) {
         return;
@@ -52,9 +67,90 @@ uGUIStorage::~uGUIStorage() {
     mpShareUnit = nullptr;
 }
 
-__attribute__((weak)) void uGUIStorage::setup() {
-    DDON_STUB("uGUIStorage::setup")
-    /* stub */
+void uGUIStorage::setup() {
+    // Approximate from the ELF
+    this->uGUIItemBase01::setup();
+    if (mIsEndLoadResource) {
+        setRow(getRowEx());
+        cGUIInstance* t0 = getInstance(24u, false);
+        mTab.setup(static_cast<uGUIBase*>(this), t0, 10u, static_cast<float>(getVariableInitParamS32FromId(6u) * 10), uGUIBase::cReferenceUITab::ALIGN_LEFT);
+        MT_CHAR temp_text[32];
+        snprintf(temp_text, 32ul, "%d", 1);
+        mTab.setTabMessage(0u, temp_text);
+        snprintf(temp_text, 32ul, "%d", 2);
+        mTab.setTabMessage(1u, temp_text);
+        snprintf(temp_text, 32ul, "%d", 3);
+        mTab.setTabMessage(2u, temp_text);
+        snprintf(temp_text, 32ul, "%d", 4);
+        mTab.setTabMessage(3u, temp_text);
+        snprintf(temp_text, 32ul, "%d", 5);
+        mTab.setTabMessage(4u, temp_text);
+        snprintf(temp_text, 32ul, "%d", 6);
+        mTab.setTabMessage(5u, temp_text);
+        snprintf(temp_text, 32ul, "%d", 7);
+        mTab.setTabMessage(6u, temp_text);
+        snprintf(temp_text, 32ul, "%d", 8);
+        mTab.setTabMessage(7u, temp_text);
+        snprintf(temp_text, 32ul, "%d", 9);
+        mTab.setTabMessage(8u, temp_text);
+        snprintf(temp_text, 32ul, "%d", 10);
+        mTab.setTabMessage(9u, temp_text);
+        mTab.setVisibleTabMax(getItemDrawNum() / 40u);
+        setTitle();
+        mFromBag = nItem::STORAGE_TYPE_STORAGE_ALL;
+        mToBag = nItem::STORAGE_TYPE_INVALID;
+        cGUIInstance* t1 = getInstance(61u, false);
+        u32 t2 = getToggleType();
+        sGUI* t3 = sGUI::getInstance();
+        rGUIMessage* t4 = static_cast<sGUIExt*>(t3)->getMsgCommonMessage();
+        mRefToggle.setup(static_cast<uGUIBase*>(this), t1, static_cast<u8>(0), static_cast<u8>(2), static_cast<unsigned char>(t2), static_cast<sGUIExt*>(t3)->getMsgFromIdxInfo(t4, getToggleSwitchMsg()));
+        cControl* t5 = mRefToggle.getCtrl();
+        if (t5 != nullptr) {
+            t5->messageEvent[4] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIStorage::evCtrlToggle);
+            t5->mpMessageEventData[4] = nullptr;
+            t5->messageEvent[37] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIStorage::evCtrlToggle);
+            t5->mpMessageEventData[37] = nullptr;
+            t5->mAutoDispatch = true;
+        }
+        uGUIItemBase01* v0_11 = createShareUnit();
+        if (v0_11 != nullptr) {
+            sUnit::getInstance()->addBottom(LINE_19, static_cast<cUnit*>(v0_11), sUnitExt::GPT_UI_SUB);
+            v0_11->setStopAllContol(true);
+            uGUIStorage* v1_2;
+            if (this == nullptr) {
+                v1_2 = nullptr;
+            } else {
+                const MtDTI& t6 = getDTI();
+                MT_CTSTR v0_1 = uGUIUseItemBase::DTI.mName;
+                for (const MtDTI* v0_0 = &t6;;) {
+                    if (v0_1 == v0_0->mName) {
+                        v1_2 = this;
+                        break;
+                    } else {
+                        if (v0_0->mpParent != nullptr) {
+                            v0_0 = v0_0->mpParent;
+                        } else {
+                            v1_2 = nullptr;
+                            break;
+                        }
+                    }
+                }
+            }
+            v0_11->mpShareUnit = static_cast<uGUIUseItemBase*>(v1_2);
+            v0_11->mOutsidePriorty = 10;
+            v0_11->mDetailVisible = false;
+            v0_11->setFocus(false);
+            v0_11->mIsDetailCreate = false;
+            v0_11->mIsEndShareUnitUse = false;
+        }
+        if (mpCtrlTab != nullptr) {
+            mpCtrlTab->resetItemNum(static_cast<s32>(mTab.getVisibleNum()), static_cast<const u32*>(nullptr), 0);
+            mTab.setupMouseTouchList(static_cast<cControl*>(mpCtrlTab), -1);
+        }
+        setupGuideBtn();
+        mDetailVisible = false;
+        mIsResetTab = false;
+    }
 }
 
 void uGUIStorage::kill() {
@@ -123,12 +219,15 @@ __attribute__((weak)) void uGUIStorage::move() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIStorage::adjustScale() {
-    DDON_STUB("uGUIStorage::adjustScale")
-    /* stub */
+void uGUIStorage::adjustScale() {
+    uGUIItemBase01::adjustScale();
+    if (mpShareUnit != nullptr && !mIsShareSameUnit) {
+        MtVector3 pos(getInstancePositionRoot(mData.mpINST_Null_itemwindow, nullptr));
+        mpShareUnit->setPos(pos);
+    }
 }
 
-__attribute__((weak)) u32 uGUIStorage::evCtrlCatch(cControl::Message* msg) {
+u32 uGUIStorage::evCtrlCatch(cControl::Message* msg) {
     uGUIItemBase01::evCtrlCatch(msg);
     if (!isCatchMode()) {
         nGUIItem::cItem* pItem = getSelectItem();
@@ -156,18 +255,99 @@ u32 uGUIStorage::evCtrlDecide(cControl::Message* msg) {
     return 0;
 }
 
-__attribute__((weak)) u32 uGUIStorage::evCtrlToggle(cControl::Message* msg) {
-    DDON_STUB("uGUIStorage::evCtrlToggle")
-    return {};
+u32 uGUIStorage::evCtrlToggle(cControl::Message* msg) {
+    if (mRefToggle.mValueForbid == 2) {
+        if (msg != nullptr) {
+            msg->changeSE = 2;
+            uGUIItemBase01* pUnit = static_cast<uGUIItemBase01*>(mpShareUnit);
+            if (pUnit != nullptr) {
+                if (pUnit->isCheckMode()) {
+                    pUnit->evCheckModeClear(static_cast<cControl::Message*>(nullptr));
+                }
+            }
+            if (isCheckMode()) {
+                evCheckModeClear(static_cast<cControl::Message*>(nullptr));
+            }
+            return evCtrlcReferenceUIToggleBtnSwitch(msg);
+        } else {
+            uGUIItemBase01* pUnit = static_cast<uGUIItemBase01*>(mpShareUnit);
+            if (pUnit != nullptr) {
+                if (pUnit->isCheckMode()) {
+                    pUnit->evCheckModeClear(static_cast<cControl::Message*>(nullptr));
+                }
+            }
+            if (isCheckMode()) {
+                evCheckModeClear(static_cast<cControl::Message*>(nullptr));
+            }
+            return evCtrlcReferenceUIToggleBtnSwitch(msg);
+        }
+    } else {
+        if (msg != nullptr) {
+            msg->changeSE = 20;
+            uGUIItemBase01* pUnit = static_cast<uGUIItemBase01*>(mpShareUnit);
+            if (pUnit != nullptr) {
+                if (pUnit->isCheckMode()) {
+                    pUnit->evCheckModeClear(static_cast<cControl::Message*>(nullptr));
+                }
+            }
+            if (isCheckMode()) {
+                evCheckModeClear(static_cast<cControl::Message*>(nullptr));
+            }
+            return evCtrlcReferenceUIToggleBtnSwitch(msg);
+        } else {
+            uGUIItemBase01* pUnit = static_cast<uGUIItemBase01*>(mpShareUnit);
+            if (pUnit != nullptr) {
+                if (pUnit->isCheckMode()) {
+                    pUnit->evCheckModeClear(static_cast<cControl::Message*>(nullptr));
+                }
+            }
+            if (isCheckMode()) {
+                evCheckModeClear(static_cast<cControl::Message*>(nullptr));
+            }
+            return evCtrlcReferenceUIToggleBtnSwitch(msg);
+        }
+    }
 }
 
 sItemManager::cItemBag::ITEM_CATEGORY uGUIStorage::getTab2Category() {
     return sItemManager::cItemBag::ITEM_CATEGORY_ALL_ITEM;
 }
 
-__attribute__((weak)) void uGUIStorage::setGuideBtn() {
-    DDON_STUB("uGUIStorage::setGuideBtn")
-    /* stub */
+void uGUIStorage::setGuideBtn() {
+    u32 bit = 0;
+    if (isWindowActive()) {
+        nGUIItem::cItem* pItem = getSelectItem();
+        if (pItem != nullptr && pItem->getItemNo() != 0 && pItem->isEnableData()) {
+            bit = isCatchMode() ? 0u : 17u;
+            if (mRefToggle.mFocus && mRefToggle.mIsEnable) {
+                bit = 64;
+            } else if (isCheckMode()) {
+                CHECK_MODE_STATE state = isCheckModeAll();
+                if (state == 1) {
+                    bit |= 4;
+                } else if (state == 2) {
+                    bit |= 8;
+                }
+            } else {
+                bit |= 2;
+            }
+            if (mpDetail != nullptr && mpDetail->isVisible() && static_cast<s32>(mpDetail->mRefPageDot.getDispPageNum()) > 1) {
+                bit |= 32;
+            }
+        } else if (mRefToggle.mFocus && mRefToggle.mIsEnable) {
+            bit = 64;
+        } else if (isCheckMode()) {
+            CHECK_MODE_STATE state = isCheckModeAll();
+            if (state == 2) {
+                bit = 8;
+            } else {
+                bit = state == 1 ? 4u : 0u;
+            }
+        } else {
+            bit = 2;
+        }
+    }
+    mButtonGuide.setDispBit(bit);
 }
 
 void uGUIStorage::setWindowMouseOver() {
@@ -184,14 +364,13 @@ bool uGUIStorage::isChangeRow() {
 }
 
 void uGUIStorage::loadItem() {
-    // Approximate from the ELF
     loadItemEx();
     if (!mIsResetTab) {
         return;
     }
     u32 t0 = getItemDrawNum();
     if (t0 > 79u) {
-        mTab.setVisibleTabMax(static_cast<u32>((static_cast<unsigned long>(t0) * 0xCCCCCCCDul) >> 37));
+        mTab.setVisibleTabMax(t0 / 40u);
     } else {
         mTab.setVisibleTabMax(0u);
     }
@@ -225,7 +404,6 @@ void uGUIStorage::updateInit() {
 }
 
 void uGUIStorage::updateDetail() {
-    // Approximate from the ELF
     if (mpDetail != nullptr) {
         if (isFocus()) {
             sItemManager::cItemBag::ITEM_CATEGORY t0 = getTab2Category();
@@ -261,9 +439,21 @@ void uGUIStorage::setTitle() {
     setTitleCore(t0, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 10u));
 }
 
-__attribute__((weak)) void uGUIStorage::setupGuideBtn() {
-    DDON_STUB("uGUIStorage::setupGuideBtn")
-    /* stub */
+void uGUIStorage::setupGuideBtn() {
+    const uGUIBase::cReferenceUIBtnGuide::stGuideBtnData tblSTOGuide[7] = {
+        uGUIBase::cReferenceUIBtnGuide::stGuideBtnData(nKeyCustom::KEY_CUSTOM_UI_Y, false, getGMDMsg(39, 0), "", nGUIExt::ICONTAGKB_2WAY),
+        uGUIBase::cReferenceUIBtnGuide::stGuideBtnData(nKeyCustom::KEY_CUSTOM_UI_START, false, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 72), "", nGUIExt::ICONTAGKB_2WAY),
+        uGUIBase::cReferenceUIBtnGuide::stGuideBtnData(nKeyCustom::KEY_CUSTOM_UI_START, false, getGMDMsg(46, 0), "", nGUIExt::ICONTAGKB_2WAY),
+        uGUIBase::cReferenceUIBtnGuide::stGuideBtnData(nKeyCustom::KEY_CUSTOM_UI_START, false, getGMDMsg(47, 0), "", nGUIExt::ICONTAGKB_2WAY),
+        uGUIBase::cReferenceUIBtnGuide::stGuideBtnData(nKeyCustom::KEY_CUSTOM_UI_GRAB_ITEM, false, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 71), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 103), nGUIExt::ICONTAGKB_2WAY),
+        uGUIBase::cReferenceUIBtnGuide::stGuideBtnData(uGUIBase::cReferenceUIBtnGuide::GUIDE_TYPE_CHANGE_INFO_RU),
+        uGUIBase::cReferenceUIBtnGuide::stGuideBtnData(uGUIBase::cReferenceUIBtnGuide::GUIDE_TYPE_CHANGE_TOGGLE),
+    };
+    for (u32 i = 0; i < 7; i++) {
+        mTblGuideSTO[i].copy(tblSTOGuide[i]);
+    }
+    mButtonGuide.setGuideTable(mTblGuideSTO);
+    mButtonGuide.setWidth(0.0f);
 }
 
 u32 uGUIStorage::getToggleType() {
@@ -274,7 +464,7 @@ u32 uGUIStorage::getToggleSwitchMsg() {
     return 80;
 }
 
-__attribute__((weak)) uGUIItemBase01* uGUIStorage::createShareUnit() {
+uGUIItemBase01* uGUIStorage::createShareUnit() {
     uGUIItem01* pUnit = new (16u) uGUIItem01(0u);
     mpShareUnit = pUnit;
     mIsShareSameUnit = false;
@@ -294,8 +484,7 @@ inline uGUIStorage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u3
 
 uGUIStorage::MyDTI uGUIStorage::DTI("uGUIStorage", &::uGUIItemBase01::DTI, 4464ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIStorage::MyDTI::newInstance() const {
-    DDON_STUB("uGUIStorage::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIStorage::MyDTI::newInstance() const {
+    return new (16u) uGUIStorage;
 }
 

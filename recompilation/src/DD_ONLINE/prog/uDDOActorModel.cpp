@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uDDOActorModel.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -17,7 +18,11 @@
 #include "cpJointEx2.h"
 #include "cpResetCtrl.h"
 #include "cpRootComponent.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rDDOModelMontage.h"
+#include "../../XFramework/rModel.h"
 #include "../../XFramework/sResource.h"
 #include "sWorldOffset.h"
 #include "../../XFramework/uBaseModel.h"
@@ -57,9 +62,32 @@ uDDOActorModel::~uDDOActorModel() {
     mpEquipMontage = nullptr;
 }
 
-__attribute__((weak)) void uDDOActorModel::setup() {
-    DDON_STUB("uDDOActorModel::setup")
-    /* stub */
+void uDDOActorModel::setup() {
+    this->cUnit::setup();
+    u32 t0 = getHitLightToModel();
+    mMaxLightNum = t0;
+    mComponentMgr.setOwner(static_cast<MtObject*>(this));
+    mComponentMgr.setup();
+    mpJointEx2 = static_cast<cpJointEx2*>(mComponentMgr.find(cpJointEx2::DTI, true));
+    if (mpEquipMontage != nullptr) {
+        return;
+    }
+    if (mpModel == nullptr) {
+        return;
+    }
+    rDDOModelMontage* pRes = static_cast<rDDOModelMontage*>(sResource::getInstance()->create(rDDOModelMontage::DTI, &mpModel->mPath[0], 128u));
+    if (pRes == nullptr) {
+        return;
+    }
+    if (mpEquipMontage != pRes) {
+        if (mpEquipMontage != nullptr) {
+            mpEquipMontage->release();
+            mpEquipMontage = nullptr;
+        }
+        mpEquipMontage = pRes;
+        pRes->addRef();
+    }
+    pRes->release();
 }
 
 __attribute__((weak)) void uDDOActorModel::move() {
@@ -67,7 +95,7 @@ __attribute__((weak)) void uDDOActorModel::move() {
     /* stub */
 }
 
-__attribute__((weak)) void uDDOActorModel::sync() {
+void uDDOActorModel::sync() {
 }
 
 void uDDOActorModel::moveAfter() {
@@ -94,8 +122,7 @@ void uDDOActorModel::kill() {
     this->uActorModel::kill();
 }
 
-__attribute__((weak)) void uDDOActorModel::createComponent() {
-    // Approximate from the ELF
+void uDDOActorModel::createComponent() {
     cpJointEx2* t0 = new (16u) cpJointEx2;
     if (t0 != nullptr) {
         t0->setParent(mComponentMgr.getRootComponent());
@@ -173,7 +200,6 @@ void uDDOActorModel::setEquipMontage(rDDOModelMontage* pRes) {
 static auto ddon_emit_0x01ad44d0 __attribute__((used)) = &uDDOActorModel::getEquipMontage;
 
 void uDDOActorModel::setEquipMontageId(s32 id) {
-    // Approximate from the ELF
     if (mpEquipMontage == nullptr) {
         return;
     }
@@ -236,7 +262,7 @@ inline uDDOActorModel::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 
 uDDOActorModel::MyDTI uDDOActorModel::DTI("uDDOActorModel", &::uActorModel::DTI, 9696ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uDDOActorModel::MyDTI::newInstance() const {
+MtObject* uDDOActorModel::MyDTI::newInstance() const {
     return new (MtMemoryAllocator::getAllocator(uDDOActorModel::DTI)->memAlloc(sizeof(uDDOActorModel), 16u, uDDOActorModel::DTI.getID())) uDDOActorModel;
 }
 

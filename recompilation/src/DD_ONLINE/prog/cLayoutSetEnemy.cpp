@@ -3,6 +3,7 @@
 #include <_pthread.h>
 #include <stdlib.h>
 #include <string.h>
+#include <system_error>
 #include "cLayoutSetEnemy.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -30,8 +31,11 @@
 #include "../../XFramework/cUnit.h"
 #include "cpLayout.h"
 #include "../../generated/shared/nDDOMath.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nLayout.h"
 #include "nNetMsgData.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/rCollisionHeightField.h"
 #include "rLayout.h"
 #include "rLayoutGroupParam.h"
@@ -85,12 +89,23 @@ void cLayoutSetEnemy::move() {
     this->cLayoutSet::move();
 }
 
-__attribute__((weak)) void cLayoutSetEnemy::finish() {
-    DDON_STUB("cLayoutSetEnemy::finish")
-    /* stub */
+void cLayoutSetEnemy::finish() {
+    u32 i = 0;
+    if (mUnitDataArray.mLength != 0) {
+        do {
+            if (((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mUnitDataArray.mpArray[static_cast<int>(i)]) + 8)) - 2u) <= 3u) {
+                if ((getGroupParam()->mSetCondition.mSimpleEv & 1u) == 0) {
+                    if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mUnitDataArray.mpArray[static_cast<int>(i)]) + 12)) <= 19u) {
+                        sSetManager::getInstance()->mUnitDataEnemy[*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mUnitDataArray.mpArray[static_cast<int>(i)]) + 12)].reserveCancel(mLayoutID, static_cast<u32>(static_cast<cLayoutSet::cUnitData*>(mUnitDataArray.mpArray[static_cast<int>(i)])->getSetInfo()->mID));
+                    }
+                }
+            }
+            i += 1u;
+        } while (i < mUnitDataArray.mLength);
+    }
 }
 
-__attribute__((weak)) void cLayoutSetEnemy::createProperty(MtPropertyList& s) {
+void cLayoutSetEnemy::createProperty(MtPropertyList& s) {
 }
 
 MtObject* cLayoutSetEnemy::setLayoutUnit(rLayout* pLayout, u32 no, bool isForceSet, u32 mode) {
@@ -109,13 +124,19 @@ __attribute__((weak)) MtObject* cLayoutSetEnemy::setLayoutUnitSever(rLayout* pLa
     return nullptr;
 }
 
-__attribute__((weak)) bool cLayoutSetEnemy::deleteAllUnit() {
-    DDON_STUB("cLayoutSetEnemy::deleteAllUnit")
-    return {};
+bool cLayoutSetEnemy::deleteAllUnit() {
+    bool ret = false;
+    for (u32 i = 0; i < mUnitArray.length(); i++) {
+        uControlEnemy* pUnit = static_cast<uControlEnemy*>(mUnitArray[i]);
+        if (pUnit != nullptr) {
+            sControlManager::getInstance()->releaseUnit(pUnit);
+            ret = true;
+        }
+    }
+    return ret;
 }
 
 void cLayoutSetEnemy::deleteUnit(MtObject* pObj) {
-    // Approximate from the ELF
     const MtDTI& t0 = pObj->getDTI();
     MT_CTSTR v0_1 = uControl::DTI.mName;
     for (const MtDTI* v0_0 = &t0;;) {
@@ -133,7 +154,6 @@ void cLayoutSetEnemy::deleteUnit(MtObject* pObj) {
 }
 
 s32 cLayoutSetEnemy::getEnemySetTblIndex(s32 uinitID) {
-    // Approximate from the ELF
     rLayoutPreset* pPri = sSetManager::getInstance()->getLotPreset();
     unsigned int v3_9;
     if (pPri == nullptr) {
@@ -165,13 +185,13 @@ s32 cLayoutSetEnemy::getEnemySetTblIndex(s32 uinitID) {
 }
 
 MtObject* cLayoutSetEnemy::getUnit(u32 id) {
-    // Approximate from the ELF
     if (mUnitArray.mLength != 0) {
         u32 i = 0;
         do {
-            if (mUnitArray.mpArray[i] != nullptr) {
-                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mUnitArray.mpArray[i]) + 476)) == id) {
-                    return mUnitArray.mpArray[i];
+            uControlEnemy* pCB = static_cast<uControlEnemy*>(mUnitArray.mpArray[i]);
+            if (pCB != nullptr) {
+                if (pCB->mLayout.mSetNo == static_cast<int>(id)) {
+                    return pCB;
                 }
             }
             i += 1u;
@@ -195,9 +215,31 @@ __attribute__((weak)) void cLayoutSetEnemy::addOmControlToDrop(cGroupParam* pGP)
     /* stub */
 }
 
-__attribute__((weak)) bool cLayoutSetEnemy::canSetUnit() const {
-    DDON_STUB("cLayoutSetEnemy::canSetUnit")
-    return {};
+bool cLayoutSetEnemy::canSetUnit() const {
+    cGroupParam* t0 = getGroupParam();
+    if (t0 != nullptr) {
+        if (t0->mAlivePriority != 0) {
+            uPlayer* pPl = sPlayerManager::getInstance()->getMyPlayer();
+            if (pPl != nullptr) {
+                if (static_cast<aStage*>(sArea::getInstance()->mpArea[2])->isInitFade()) {
+                    MtVector3 frame72(sWorldOffset::getInstance()->getRealPos(pPl->getWorldPos()));
+                    if (t0->isKillAreaInside(frame72)) {
+                        return this->cLayoutSet::canSetUnit();
+                    } else {
+                        return false;
+                    }
+                } else {
+                    return false;
+                }
+            } else {
+                return false;
+            }
+        } else {
+            return false;
+        }
+    } else {
+        return this->cLayoutSet::canSetUnit();
+    }
 }
 
 void cLayoutSetEnemy::moveSetUnit() {
@@ -235,7 +277,7 @@ void cLayoutSetEnemy::moveSetUnitSubGroupSever(u32 flagNo, u32 idx) {
         return;
     }
     if ((flagNo + 1u) <= 31u) {
-        if (((static_cast<unsigned long>(pGP->mSubGroupRequestBit) >> static_cast<unsigned long>((flagNo + 1u) & 31u)) & 1ul) != 0) {
+        if (((pGP->mSubGroupRequestBit >> ((flagNo + 1u) & 31u)) & 1u) != 0) {
             if ((static_cast<unsigned long>(pGP->mSubGroupSetupBit) & (1ul << static_cast<unsigned long>(static_cast<unsigned char>(flagNo + 1u) & 31))) != 0) {
                 MtObject* t0 = setLayoutUnitSever(mpRsrc, idx, false, 2u);
                 mUnitArray.mpArray[idx] = t0;

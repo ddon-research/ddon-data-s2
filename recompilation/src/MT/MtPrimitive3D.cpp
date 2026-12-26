@@ -12,7 +12,6 @@
 #endif
 
 bool MtAABB::getSurfaceVertex(MtVector3& p0, MtVector3& p1, MtVector3& p2, MtVector3& p3, u32 VoronoiID) const {
-    // Approximate from the ELF
     if (static_cast<int>(VoronoiID) <= 31) {
         if (static_cast<int>(VoronoiID) <= 15) {
             switch (VoronoiID - 1u) {
@@ -186,7 +185,6 @@ bool MtAABB::getSurfaceVertex(MtVector3& p0, MtVector3& p1, MtVector3& p2, MtVec
 }
 
 bool MtAABB::getEdge(MtVector3& p0, MtVector3& p1, u32 VoronoiID) const {
-    // Approximate from the ELF
     if (static_cast<int>(VoronoiID) <= 16) {
         switch (VoronoiID - 5u) {
             case 0:
@@ -411,14 +409,18 @@ alignas(16) const unsigned char MtAABB_Empty_bytes[32] __asm__("_ZN6MtAABB5Empty
     0xff, 0xff, 0x7f, 0xff, 0xff, 0xff, 0x7f, 0xff, 0xff, 0xff, 0x7f, 0xff, 0x00, 0x00, 0x00, 0x00,
 };
 
-__attribute__((weak)) f32 MtCapsule::getCapSurfaceAxisPos(const MtVector3& SurfacePos) const {
-    DDON_STUB("MtCapsule::getCapSurfaceAxisPos")
-    return {};
+f32 MtCapsule::getCapSurfaceAxisPos(const MtVector3& SurfacePos) const {
+    f32 ret;
+    MtCollision::sqrDistance(reinterpret_cast<const MtLineSegment&>(*this), SurfacePos, &ret);
+    return ret;
 }
 
-__attribute__((weak)) MtCapsule MtCapsule::transform(const MtMatrix& mat) const {
-    DDON_STUB("MtCapsule::transform")
-    __builtin_unreachable();
+MtCapsule MtCapsule::transform(const MtMatrix& mat) const {
+    MtCapsule capsule;
+    capsule.p0 = MtCollisionUtil::calcVec3MtxTransformPos(p0, mat);
+    capsule.p1 = MtCollisionUtil::calcVec3MtxTransformPos(p1, mat);
+    capsule.r = r * MtCollisionUtil::getMatrixScaleMaxScalar(mat);
+    return capsule;
 }
 
 void MtCylinder::getBoundingAABB(MtAABB& aabb) const {
@@ -450,31 +452,76 @@ MtFrustum::MtFrustum(f32 fov, f32 aspect_ratio, f32 nearz) {
 }
 
 MtFrustum::MtFrustum(MtPlane* plane) {
-    DDON_STUB("MtFrustum::MtFrustum")
-    /* stub */
+    infinite = false;
+    for (u32 i = 0; i < 6; ++i) {
+        planes[i] = plane[i];
+    }
 }
 
-__attribute__((weak)) void MtFrustum::transform(const MtMatrix& mat) {
-    DDON_STUB("MtFrustum::transform")
-    /* stub */
+void MtFrustum::transform(const MtMatrix& mat) {
+    const u32 plane_num = infinite ? 5 : 6;
+    const MtMatrix inv_mat = mat.inverse().transpose();
+    for (u32 i = 0; i < plane_num; ++i) {
+        const MtVector4 plane = MtVector4(planes[i]).transform(inv_mat);
+        planes[i] = MtPlane(plane * MtVector3(plane).length());
+    }
 }
 
-__attribute__((weak)) MtFrustum::HIT_TYPE MtFrustum::isIntersect(const MtSphere& sphere) const {
-    DDON_STUB("MtFrustum::isIntersect")
-    return {};
+MtFrustum::HIT_TYPE MtFrustum::isIntersect(const MtSphere& sphere) const {
+    // workaround
+    typedef f32 v4 __attribute__((ext_vector_type(4), aligned(4)));
+    for (u32 t0 = 0; t0 < 6; t0++) {
+        const v4 t1 = *reinterpret_cast<const v4*>(&planes[t0]);
+        const f32 t2 = t1.w + (sphere.pos.z * t1.z + (sphere.pos.x * t1.x + sphere.pos.y * t1.y));
+        if (-sphere.r >= t2) {
+            return HIT_OUTSIDE;
+        }
+    }
+    return HIT_INSIDE;
 }
 
-__attribute__((weak)) MtFrustum::HIT_TYPE MtFrustum::isIntersect(const MtOBB& obb) const {
-    DDON_STUB("MtFrustum::isIntersect")
-    return {};
+MtFrustum::HIT_TYPE MtFrustum::isIntersect(const MtOBB& obb) const {
+    MtFrustum inv_frustum;
+    const u32 plane_num = infinite ? 5 : 6;
+    const MtMatrix inv_mat = obb.coord.transpose();
+    for (u32 i = 0; i < plane_num; ++i) {
+        const MtVector4 plane = MtVector4(planes[i]).transform(inv_mat);
+        inv_frustum.planes[i] = MtPlane(plane * MtVector3(plane).length());
+    }
+    inv_frustum.infinite = infinite;
+    const MtAABB aabb(-obb.extent, obb.extent);
+    const u32 inv_plane_num = inv_frustum.infinite ? 5 : 6;
+    const MtVector3 center = (aabb.maxpos + aabb.minpos) * 0.5f;
+    const MtVector3 extent = aabb.maxpos - center;
+    for (u32 i = 0; i < inv_plane_num; ++i) {
+        const MtVector4 plane = inv_frustum.planes[i];
+        const MtVector4 abs_plane = plane.abs();
+        const f32 radius = extent.x * abs_plane.x + extent.y * abs_plane.y + extent.z * abs_plane.z;
+        const f32 distance = center.x * plane.x + center.y * plane.y + center.z * plane.z + plane.w;
+        if (!(distance + radius >= 0.0f)) {
+            return HIT_OUTSIDE;
+        }
+    }
+    return HIT_INSIDE;
 }
 
-__attribute__((weak)) void MtFrustum::init(f32 fov, f32 aspect_ratio, f32 nearz, f32 farz) {
-    DDON_STUB("MtFrustum::init")
-    /* stub */
+void MtFrustum::init(f32 fov, f32 aspect_ratio, f32 nearz, f32 farz) {
+    const f32 h = tanf(fov * 0.5f);
+    const f32 w = h * aspect_ratio;
+    const MtVector3 n[4] = {
+        MtVector3(0.0f, 1.0f, -h),
+        MtVector3(0.0f, -1.0f, -h),
+        MtVector3(1.0f, 0.0f, -w),
+        MtVector3(-1.0f, 0.0f, -w),
+    };
+    for (u32 i = 0; i < 4; ++i) {
+        planes[i] = MtPlane(n[i].normalize(), MtVector3::Zero);
+    }
+    planes[4] = MtPlane(MtVector4(0.0f, 0.0f, -1.0f, -nearz));
+    planes[5] = MtPlane(MtVector4(0.0f, 0.0f, 1.0f, farz));
 }
 
-__attribute__((weak)) void MtOBB::getBoundingAABB(MtAABB& aabb) const {
+void MtOBB::getBoundingAABB(MtAABB& aabb) const {
     MtVector3 v[8];
     const MtVector3 minExtent(-extent.x, -extent.y, -extent.z);
     const MtVector3 maxExtent = extent;
@@ -507,24 +554,67 @@ __attribute__((weak)) void MtOBB::getBoundingAABB(MtAABB& aabb) const {
     aabb.inflate(v[7]);
 }
 
-__attribute__((weak)) void MtOBB::getVertex(MtVector3* out) const {
-    DDON_STUB("MtOBB::getVertex")
-    /* stub */
+void MtOBB::getVertex(MtVector3* out) const {
+    const MtVector3& oneM = MtVector3::NegativeOne;
+    const MtVector3& ep = extent;
+    const MtVector3 em = ep * oneM;
+    out[0] = MtVector3(em.x, em.y, em.z);
+    out[1] = MtVector3(ep.x, em.y, em.z);
+    out[2] = MtVector3(ep.x, ep.y, em.z);
+    out[3] = MtVector3(em.x, ep.y, em.z);
+    out[4] = MtVector3(em.x, em.y, ep.z);
+    out[5] = MtVector3(ep.x, em.y, ep.z);
+    out[6] = MtVector3(ep.x, ep.y, ep.z);
+    out[7] = MtVector3(em.x, ep.y, ep.z);
+    out[0] = out[0].transform(coord);
+    out[1] = out[1].transform(coord);
+    out[2] = out[2].transform(coord);
+    out[3] = out[3].transform(coord);
+    out[4] = out[4].transform(coord);
+    out[5] = out[5].transform(coord);
+    out[6] = out[6].transform(coord);
+    out[7] = out[7].transform(coord);
 }
 
-__attribute__((weak)) MtVector3 MtOBB::getSupport(const MtVector3& v) const {
-    DDON_STUB("MtOBB::getSupport")
-    __builtin_unreachable();
+MtVector3 MtOBB::getSupport(const MtVector3& v) const {
+    MtVector3 vec = v;
+    if (vec.lengthSq() == 0.0f) {
+        vec = MtVector3(1.0f, 1.0f, 1.0f);
+    }
+    vec = vec.transformNormal(coord.inverse());
+    MtVector3 p = extent;
+    if (vec.x <= 0.0f) {
+        p.x = -p.x;
+    }
+    if (vec.y <= 0.0f) {
+        p.y = -p.y;
+    }
+    if (vec.z <= 0.0f) {
+        p.z = -p.z;
+    }
+    p = p.transform(coord);
+    return p;
 }
 
-__attribute__((weak)) MtOBB MtOBB::transform(const MtMatrix& matrix) const {
-    DDON_STUB("MtOBB::transform")
-    __builtin_unreachable();
+MtOBB MtOBB::transform(const MtMatrix& matrix) const {
+    MtOBB obb;
+    const f32 len0 = matrix.m[0].length();
+    const f32 len1 = matrix.m[1].length();
+    const f32 len2 = matrix.m[2].length();
+    MtMatrix UseMatrix;
+    UseMatrix.m[0] = matrix.m[0] * (1.0f / len0);
+    UseMatrix.m[1] = matrix.m[1] * (1.0f / len1);
+    UseMatrix.m[2] = matrix.m[2] * (1.0f / len2);
+    UseMatrix.m[3] = matrix.m[3];
+    obb.coord = coord * UseMatrix;
+    obb.extent = MtVector3(extent.x * len0, extent.y * len1, extent.z * len2);
+    return obb;
 }
 
-__attribute__((weak)) MtVector2 MtRect3D_XZ::getCenter() const {
-    DDON_STUB("MtRect3D_XZ::getCenter")
-    __builtin_unreachable();
+MtVector2 MtRect3D_XZ::getCenter() const {
+    const MtVector2 size = MtVector2(rt.x - lt.x, rb.y - lt.y);
+    const MtVector2 sizeH = size * 0.5f;
+    return MtVector2(lt.x + sizeH.x, lt.y + sizeH.y);
 }
 
 MtVector2 MtRect3D_XZ::getSize() const {
@@ -536,9 +626,21 @@ MtVector2 MtRect3D_XZ::getSize() const {
     return result;
 }
 
-__attribute__((weak)) void MtTriangle::getBoundingSphere(MtSphere& sphere) const {
-    DDON_STUB("MtTriangle::getBoundingSphere")
-    /* stub */
+void MtTriangle::getBoundingSphere(MtSphere& sphere) const {
+    const MtRay edge01(p0, (p1 - p0).normalize());
+    const MtRay edge02(p0, (p2 - p0).normalize());
+    const f32 t0 = edge01.dir.innerProduct(p2 - p0);
+    const f32 t1 = edge02.dir.innerProduct(p1 - p0);
+    const MtVector3 nposEdge01_2 = edge01.getPos(t0);
+    const MtVector3 nposEdge02_1 = edge02.getPos(t1);
+    const MtLine l0(p0 + (p1 - p0) * 0.5f, nposEdge01_2);
+    const MtLine l1(p0 + (p2 - p0) * 0.5f, nposEdge02_1);
+    f32 t;
+    MtCollision::sqrDistance(l0, l1, &t, nullptr, 0.001f);
+    const MtVector3 spos = l0.getPos(t);
+    const f32 r = (p0 - l0.getPos(t0)).length();
+    sphere.pos = spos;
+    sphere.r = r;
 }
 
 bool MtTriangle::getNearestEdgeFromUVW(MtLineSegment& edge_out, MtVector3& NoEdgeVtxOut, u32 vid, f32 u, f32 v, f32 w) const {
@@ -595,18 +697,81 @@ bool MtTriangle::getNearestEdgeFromUVW(MtLineSegment& edge_out, MtVector3& NoEdg
     }
 }
 
-__attribute__((weak)) bool MtTriangle::isDegeneracy() const {
-    DDON_STUB("MtTriangle::isDegeneracy")
-    return {};
+static auto ddon_emit_0x01badd90 __attribute__((used)) = &MtTriangle::isDegeneracy;
+
+u32 MtTriangle::getDegeneracyType(bool FlgDegenerateFoundEnd) const {
+    u32 ret = DEGENERACY_NONE;
+    const MtVector3 vec01 = p1 - p0;
+    const MtVector3 vec12 = p2 - p1;
+    const MtVector3 vec20 = p0 - p2;
+    const MtVector3 vec02 = p2 - p0;
+    const f32 vec01Len = vec01.length();
+    const f32 vec12Len = vec12.length();
+    const f32 vec20Len = vec20.length();
+    if (vec01Len >= MAX_EDGE_LENGTH || vec12Len >= MAX_EDGE_LENGTH || vec20Len >= MAX_EDGE_LENGTH) {
+        ret |= DEGENERACY_EDGE_TOO_LONG;
+        if (FlgDegenerateFoundEnd) {
+            return ret;
+        }
+    }
+    if (vec01Len < 1.1920929e-07f || vec12Len < 1.1920929e-07f || vec20Len < 1.1920929e-07f) {
+        ret |= DEGENERACY_EDGE_TOO_SHORT;
+        if (FlgDegenerateFoundEnd) {
+            return ret;
+        }
+    }
+    const MtVector3 vec01N = vec01 * (1.0f / vec01Len);
+    const MtVector3 vec12N = vec12 * (1.0f / vec12Len);
+    const f32 dot = vec01N.innerProduct(vec12N);
+    const f32 dotA = fabsf(dot);
+    if (dotA >= 1.0f - 1.1920929e-07f) {
+        ret |= DEGENERACY_LINE;
+        if (FlgDegenerateFoundEnd) {
+            return ret;
+        }
+    }
+    const MtVector3 cross = vec01.outerProduct(vec02);
+    const f32 volumeTwice = cross.lengthSq();
+    if (volumeTwice < 0.0001f) {
+        ret |= DEGENERACY_POINT;
+        if (FlgDegenerateFoundEnd) {
+            return ret;
+        }
+    }
+    const f32 d00 = vec01.innerProduct(vec01);
+    const f32 d01 = vec01.innerProduct(vec02);
+    const f32 d11 = vec02.innerProduct(vec02);
+    const f32 denom = d00 * d11 - d01 * d01;
+    if (denom == 0.0f) {
+        ret |= DEGENERACY_OVERFLOW;
+    }
+    return ret;
 }
 
-__attribute__((weak)) u32 MtTriangle::getDegeneracyType(bool FlgDegenerateFoundEnd) const {
-    DDON_STUB("MtTriangle::getDegeneracyType")
-    return {};
-}
-
-__attribute__((weak)) MtVector3 MtTriangle::getInternalPos() const {
-    DDON_STUB("MtTriangle::getInternalPos")
-    __builtin_unreachable();
+MtVector3 MtTriangle::getInternalPos() const {
+    const MtVector3 edge01 = p1 - p0;
+    const MtVector3 edge02 = p2 - p0;
+    const MtRay edgeRay01(p0, edge01.normalize());
+    const MtRay edgeRay02(p0, edge02.normalize());
+        const f32 t0 = edgeRay01.dir.innerProduct(p2 - p0);
+    const f32 t1 = edgeRay02.dir.innerProduct(p1 - p0);
+    const MtVector3 nposEdge01_2 = edgeRay01.getPos(t0);
+    const MtVector3 nposEdge02_1 = edgeRay02.getPos(t1);
+        const MtVector3 l0_From = edge01 * 0.5f + p0;
+    const MtVector3 l1_From = edge02 * 0.5f + p0;
+    const MtVector3 dir0 = nposEdge01_2 - l0_From;
+    const MtVector3 dir1 = nposEdge02_1 - l0_From;
+    const bool FlgEmpty0 = dir0.lengthSq() < 1.1920929e-07f;
+    const bool FlgEmpty1 = dir1.lengthSq() < 1.1920929e-07f;
+    if (FlgEmpty0 || FlgEmpty1) {
+        return l0_From;
+    }
+    MtLine l0;
+    l0.initialize2(l0_From, dir0.normalizeFast());
+    MtLine l1;
+    l1.initialize2(l1_From, dir1.normalizeFast());
+    f32 t;
+    MtCollision::sqrDistance(l0, l1, &t, nullptr, 0.001f);
+    return l0.getPos(t);
 }
 

@@ -31,6 +31,8 @@ class cGroupParam;
 class cOmParam;
 class cZoneIndoorHandle;
 class cZoneUnitCtrl;
+class cpOmAloneWarp;
+class cpOmBase;
 class cpOmGather;
 namespace nLayout { struct stLayoutID; }
 namespace nLayout { struct stSplitID; }
@@ -125,6 +127,8 @@ public:
 
 struct stInsValue
 {
+    friend class cpOmAloneWarp;
+    friend class cpOmBase;
 public:
     struct Data;
 public:
@@ -470,6 +474,10 @@ inline uBaseModel* cOmControl::getUnit() const {
     return this->mpuModel;
 }
 
+inline bool cOmControl::isGatherUseItemBreak() {
+    return this->mbItemBreak;
+}
+
 inline void* cOmControl::InputLot::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -486,6 +494,37 @@ inline stInsValue::Data::Data() {
 #include "../../MT/MtMemoryAllocator.h"
 #include "sWeatherManager.h"
 #include "uSoundGenerator.h"
+
+inline bool cOmControl::isReceive() const {
+    return mCommunicateData.mbReceive;
+}
+
+inline u32 stInsValue::getGimmick() const {
+    // unproven
+    return mData.mGimmick;
+}
+
+inline u32 stInsValue::getOpposite() const {
+    // unproven
+    return mData.mOpposite;
+}
+
+inline u32 stInsValue::getRno() const {
+    return mData.mRno;
+}
+
+inline u32 stInsValue::getU32() const {
+    return mData.mU32;
+}
+
+inline void stInsValue::setU32(u32 NewValue) {
+    // unproven
+    mData.mU32 = NewValue;
+}
+
+inline stInsValue::stInsValue() {
+    setU32(0);
+}
 
 inline MtAllocator* cOmControl::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cOmControl::DTI);

@@ -20,7 +20,6 @@
 #endif
 
 void nCaplink::UserSearchAns::init() {
-    // Approximate from the ELF
     this->::nCaplink::ContextListener::init();
     mUserInfoTbl.mAutoDelete = true;
     if (mUserInfoTbl.mLength != 0) {
@@ -59,7 +58,6 @@ void* nCaplink::UserSearchReqCtx::operator new(size_t sz, u32 align) {
 }
 
 nCaplink::UserSearchReqCtx::UserSearchReqCtx(s32 searchType, MT_CTSTR keyword, s32 offset, s32 count) : nCaplink::HttpRequestContext(3) {
-    // Approximate from the ELF
     mReqKeyword.value = nullptr;
     mReqType = searchType;
     if (keyword != "") {
@@ -98,9 +96,29 @@ __attribute__((weak)) void nCaplink::UserSearchReqCtx::update() {
     /* stub */
 }
 
-__attribute__((weak)) void nCaplink::UserSearchReqCtx::request() {
-    DDON_STUB("nCaplink::UserSearchReqCtx::request")
-    /* stub */
+void nCaplink::UserSearchReqCtx::request() {
+    mResultCode = 0;
+    if (mpHttpClient != nullptr) {
+        MtString data;
+        MtString tmp;
+        data += tmp.format("keyword_type=%d", mReqType);
+        data += tmp.format("&keyword=%s", mReqKeyword.ptr());
+        if (mReqOffset >= 0) {
+            data += tmp.format("&offset=%d", mReqOffset);
+        }
+        if (mReqCount >= 0) {
+            data += tmp.format("&count=%d", mReqCount);
+        }
+        s32 ret = mpHttpClient->sendRequest(&mHttpClientListener, nCaplink::Object::sCaplinkUrl, makeRequestBody("/user/search/list", data), 0, nullptr, nullptr, 0);
+        if (ret != 0) {
+            nCaplink::UserSearchAns* pListener = static_cast<nCaplink::UserSearchAns*>(mpListener);
+            if (pListener != nullptr) {
+                pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                pListener->setError(0, ret, "http send error.");
+            }
+            mIsInProgress = false;
+        }
+    }
 }
 
 inline nCaplink::UserSearchReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -108,7 +126,6 @@ inline nCaplink::UserSearchReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, 
 nCaplink::UserSearchReqCtx::MyDTI nCaplink::UserSearchReqCtx::DTI("UserSearchReqCtx", &::nCaplink::HttpRequestContext::DTI, 168ul, 0u, 0u);
 
 MtObject* nCaplink::UserSearchReqCtx::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nCaplink::UserSearchReqCtx;
 }
 
@@ -120,12 +137,13 @@ void nCaplink::UserSearchReqCtx::JsonParser::endArray() {
     mbArray = false;
 }
 
-__attribute__((weak)) void nCaplink::UserSearchReqCtx::JsonParser::beginObject() {
+void nCaplink::UserSearchReqCtx::JsonParser::beginObject() {
 }
 
-__attribute__((weak)) void nCaplink::UserSearchReqCtx::JsonParser::endObject() {
-    DDON_STUB("nCaplink::UserSearchReqCtx::JsonParser::endObject")
-    /* stub */
+void nCaplink::UserSearchReqCtx::JsonParser::endObject() {
+    if (mbArray) {
+        mpParent->mUserInfoTbl.add(new (16u) nCaplink::cUserBaseInfo(mUniqueId, mNickname, mIcon, ""));
+    }
 }
 
 void nCaplink::UserSearchReqCtx::JsonParser::fieldName(MT_CTSTR chars, const u32 length) {
@@ -203,9 +221,16 @@ void nCaplink::UserSearchReqCtx::JsonParser::fieldName(MT_CTSTR chars, const u32
     }
 }
 
-__attribute__((weak)) void nCaplink::UserSearchReqCtx::JsonParser::string(MT_CTSTR chars, const u32 length) {
-    DDON_STUB("nCaplink::UserSearchReqCtx::JsonParser::string")
-    /* stub */
+void nCaplink::UserSearchReqCtx::JsonParser::string(MT_CTSTR chars, const u32 length) {
+    if (mbUniqueId) {
+        mUniqueId = chars;
+    } else if (mbNickName) {
+        mNickname = chars;
+    } else if (mbIconNormalUrl) {
+        mIcon = chars;
+    } else if (mbDetailMessage) {
+        mpParent->setDetailMessage(chars);
+    }
 }
 
 void nCaplink::UserSearchReqCtx::JsonParser::number(s64 value) {
@@ -222,6 +247,6 @@ void nCaplink::UserSearchReqCtx::JsonParser::number(s64 value) {
     }
 }
 
-__attribute__((weak)) void nCaplink::UserSearchReqCtx::JsonParser::number(f64 value) {
+void nCaplink::UserSearchReqCtx::JsonParser::number(f64 value) {
 }
 

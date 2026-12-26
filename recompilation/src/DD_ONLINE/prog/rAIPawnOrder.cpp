@@ -4,7 +4,6 @@
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtDataReader.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtPropertyList.h"
 #include "../../XFramework/cAIObject.h"
@@ -26,14 +25,14 @@ const MtDTI& cAIPawnOrderParam::getDTI() const {
 cAIPawnOrderParam::~cAIPawnOrderParam() {
 }
 
-__attribute__((weak)) void cAIPawnOrderParam::createProperty(MtPropertyList& s) {
+void cAIPawnOrderParam::createProperty(MtPropertyList& s) {
 }
 
 inline cAIPawnOrderParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cAIPawnOrderParam::MyDTI cAIPawnOrderParam::DTI("cAIPawnOrderParam", &::cAIResource::DTI, 64ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cAIPawnOrderParam::MyDTI::newInstance() const {
+MtObject* cAIPawnOrderParam::MyDTI::newInstance() const {
     return new (16u) cAIPawnOrderParam;
 }
 
@@ -41,12 +40,11 @@ const MtDTI& rAIPawnOrder::getDTI() const {
     return rAIPawnOrder::DTI;
 }
 
-__attribute__((weak)) bool rAIPawnOrder::loadCore(MtDataReader& r) {
-        return this->rTbl2<cAIPawnOrderParam>::loadCore(r);
+bool rAIPawnOrder::loadCore(MtDataReader& r) {
+    return this->rTbl2<cAIPawnOrderParam>::loadCore(r);
 }
 
 bool rAIPawnOrder::loadData(MtDataReader& in, cAIPawnOrderParam* pData) {
-    // Approximate from the ELF
     pData->mID = in.readU32();
     pData->mOrderType = in.readU32();
     pData->mOrderGroup = in.readU32();
@@ -88,6 +86,7 @@ template const cAIPawnOrderParam* rTbl2<cAIPawnOrderParam>::getData(unsigned int
 
 template unsigned int rTbl2<cAIPawnOrderParam>::getDataNum() const;
 
-// Approximate from the ELF
 template rTbl2<cAIPawnOrderParam>::~rTbl2();
+
+template void rTbl2<cAIPawnOrderParam>::allocData(unsigned int);
 

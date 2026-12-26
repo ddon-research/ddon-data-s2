@@ -48,7 +48,7 @@ bool cBVHCollision::load(MtDataReader& fin, nCollisionUtil::LoadBuffer* pBuffer)
     return loadCore(fin, false, pBuffer);
 }
 
-__attribute__((weak)) bool cBVHCollision::loadCore(MtDataReader& fin, bool FlgEndianChenge, nCollisionUtil::LoadBuffer* pBuffer) {
+bool cBVHCollision::loadCore(MtDataReader& fin, bool FlgEndianChenge, nCollisionUtil::LoadBuffer* pBuffer) {
     clear();
     fin.read(&mHeader, sizeof(mHeader));
     const u32 MyMagic = 0x43485642;
@@ -89,7 +89,7 @@ __attribute__((weak)) bool cBVHCollision::loadCore(MtDataReader& fin, bool FlgEn
     return true;
 }
 
-__attribute__((weak)) void cBVHCollision::clear() {
+void cBVHCollision::clear() {
     if (mHeader.FlgBasicAllocedMultiple) {
         deleteNodeBinaryBaseCore(mpRootNodeBinary);
         if (mpRootNodeBinary != nullptr) {
@@ -141,9 +141,41 @@ void cBVHCollision::buildOnlineFast(const MtAABB& TotalAABB, MtAABB* aabbArray, 
     buildOnlineFastCore(FlgForceRebuild);
 }
 
-__attribute__((weak)) void cBVHCollision::buildOnlineFast_MemoryAllocate() {
-    DDON_STUB("cBVHCollision::buildOnlineFast_MemoryAllocate")
-    /* stub */
+void cBVHCollision::buildOnlineFast_MemoryAllocate() {
+    if (mHeader.FlgBasicAllocedMultiple) {
+        return;
+    }
+    if (mpBuildOnlineWork == nullptr) {
+        return;
+    }
+    if (mpRootNodeBinary != nullptr) {
+        delete mpRootNodeBinary;
+        mpRootNodeBinary = nullptr;
+    }
+    if (mpRootNodeQuad != nullptr) {
+        memFree(mpRootNodeQuad);
+        mpRootNodeQuad = nullptr;
+    }
+    mHeader.FlgBasicAllocedMultiple = true;
+    u32 NowNodeMax = 0;
+    u32 BeforeCount = mHeader.LeafNum;
+    while (BeforeCount > 1) {
+        u32 NextLeafNum = BeforeCount / 2;
+        if (NextLeafNum * 2 != BeforeCount) {
+            NowNodeMax += NextLeafNum + 1;
+            BeforeCount = NextLeafNum + 1;
+        } else {
+            NowNodeMax += NextLeafNum;
+            BeforeCount = NextLeafNum;
+        }
+    }
+    NowNodeMax++;
+    mpRootNodeBinary = new NodeBinaryBasic[NowNodeMax];
+    for (u32 i = 0; i < NowNodeMax; i++) {
+        mpRootNodeBinary[i].aFlgDelete[0] = true;
+        mpRootNodeBinary[i].aFlgDelete[1] = true;
+    }
+    mpBuildOnlineWork->mNowNodeMax = NowNodeMax;
 }
 
 __attribute__((weak)) void cBVHCollision::buildOnlineFastCore(bool FlgForceRebuild) {
@@ -156,32 +188,42 @@ __attribute__((weak)) void cBVHCollision::registOwnerCore(MtObject* pOwner, u32 
     /* stub */
 }
 
-__attribute__((weak)) void cBVHCollision::deleteNodeBinaryBaseCore(cBVHCollision::NodeBinaryBasic* pNowNode) {
-    DDON_STUB("cBVHCollision::deleteNodeBinaryBaseCore")
-    /* stub */
+void cBVHCollision::deleteNodeBinaryBaseCore(cBVHCollision::NodeBinaryBasic* pNowNode) {
+    if (pNowNode == nullptr) {
+        return;
+    }
+    for (u32 i = 0; i < 2; i++) {
+        NodeBinaryBasic* pChildNode = pNowNode->pChild[i];
+        pNowNode->pChild[i] = nullptr;
+        deleteNodeBinaryBaseCore(pChildNode);
+    }
 }
 
-__attribute__((weak)) void cBVHCollision::initializeBVHSystemBuffer() {
-    DDON_STUB("cBVHCollision::initializeBVHSystemBuffer")
-    /* stub */
+void cBVHCollision::initializeBVHSystemBuffer() {
+    TraverseStack* pTraverseStack = new TraverseStack[TRAVERSE_MAX_NEST * BUILD_ONLINE_MAX_STACK * TRAVERSE_STACK_NUM];
+    u32 NowRootIndex = 0;
+    for (u32 i = 0; i < TRAVERSE_MAX_NEST; i++) {
+        for (u32 j = 0; j < BUILD_ONLINE_MAX_STACK; j++) {
+            mpTraverseStack[i][j] = &pTraverseStack[NowRootIndex];
+            NowRootIndex += TRAVERSE_STACK_NUM;
+        }
+    }
+    memset(mTraverseStackNest, 0, sizeof(mTraverseStackNest));
 }
 
-__attribute__((weak)) void cBVHCollision::releaseBVHSystemBuffer() {
-    DDON_STUB("cBVHCollision::releaseBVHSystemBuffer")
-    /* stub */
+void cBVHCollision::releaseBVHSystemBuffer() {
+    if (cBVHCollision::mpTraverseStack[0][0]) {
+        MtMemory::mpAllocatorType[13]->memFree(cBVHCollision::mpTraverseStack[0][0]);
+        memset(cBVHCollision::mpTraverseStack, 0, 304);
+    }
 }
-
-inline cBVHCollision::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cBVHCollision::MyDTI cBVHCollision::DTI("cBVHCollision", &::MtObject::DTI, 128ul, 0u, 0u);
 
 cBVHCollision::TraverseStack* cBVHCollision::mpTraverseStack[2][19];
 
 u32 cBVHCollision::mTraverseStackNest[19];
 
-__attribute__((weak)) MtObject* cBVHCollision::MyDTI::newInstance() const {
-    DDON_STUB("cBVHCollision::MyDTI::newInstance")
-    return nullptr;
+MtObject* cBVHCollision::MyDTI::newInstance() const {
+    return new (16u) cBVHCollision;
 }
 
 cBVHCollision::NodeBinaryBasic::~NodeBinaryBasic() {
@@ -210,9 +252,17 @@ __attribute__((weak)) MtCollisionUtil::MtVectorU4 cBVHCollision::NodeQuad::isInt
     __builtin_unreachable();
 }
 
-__attribute__((weak)) MtCollisionUtil::MtVectorU4 cBVHCollision::NodeQuad::isIntersectAABBAll(const MtAABB& aabb) const {
-    DDON_STUB("cBVHCollision::NodeQuad::isIntersectAABBAll")
-    __builtin_unreachable();
+MtCollisionUtil::MtVectorU4 cBVHCollision::NodeQuad::isIntersectAABBAll(const MtAABB& aabb) const {
+    const MtAABB aabb0 = NodeAABB.getAABB(0);
+    const MtAABB aabb1 = NodeAABB.getAABB(1);
+    const MtAABB aabb2 = NodeAABB.getAABB(2);
+    const MtAABB aabb3 = NodeAABB.getAABB(3);
+    MtCollisionUtil::MtVectorU4 ret;
+    ret.u4[0] = isRegistAny(0) && MtCollision::intersectFast(aabb, aabb0);
+    ret.u4[1] = isRegistAny(1) && MtCollision::intersectFast(aabb, aabb1);
+    ret.u4[2] = isRegistAny(2) && MtCollision::intersectFast(aabb, aabb2);
+    ret.u4[3] = isRegistAny(3) && MtCollision::intersectFast(aabb, aabb3);
+    return ret;
 }
 
 const MtDTI& cBVHCollision::cWorkBuildOnlineFast::getDTI() const {
@@ -252,12 +302,16 @@ cBVHCollision::cWorkBuildOnlineFast::~cWorkBuildOnlineFast() {
     }
 }
 
-inline cBVHCollision::cWorkBuildOnlineFast::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cBVHCollision::cWorkBuildOnlineFast::MyDTI cBVHCollision::cWorkBuildOnlineFast::DTI("cBVHCollision::cWorkBuildOnlineFast", &::MtObject::DTI, 304ul, 0u, 0u);
-
 MtObject* cBVHCollision::cWorkBuildOnlineFast::MyDTI::newInstance() const {
     // Approximate from the ELF
     return new (16u) cBVHCollision::cWorkBuildOnlineFast;
 }
+
+inline cBVHCollision::cWorkBuildOnlineFast::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cBVHCollision::cWorkBuildOnlineFast::MyDTI cBVHCollision::cWorkBuildOnlineFast::DTI("cBVHCollision::cWorkBuildOnlineFast", &::MtObject::DTI, 304ul, 0u, 0u);
+
+inline cBVHCollision::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cBVHCollision::MyDTI cBVHCollision::DTI("cBVHCollision", &::MtObject::DTI, 128ul, 0u, 0u);
 

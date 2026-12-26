@@ -127,7 +127,20 @@ inline void rFreeF32Tbl::allocMem(u32 size) {
 
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
+#include "../../MT/MtCRC.h"
+#include "../../MT/MtMath.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline f32* rFreeF32Tbl::getIndexTop(u32 idx) {
+    if (mpHeader != nullptr && idx < mpHeader->TagNum) {
+        return mpHeader->Tags[idx].pVal;
+    }
+    return nullptr;
+}
+
+inline MtVector4 rFreeF32Tbl::getTagVec4(MT_CTSTR tag, const MtVector4& def) {
+    return getTagVec4(MtCRC::getCRC(tag, 0xffffffff), def);
+}
 
 inline void* rFreeF32Tbl::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rFreeF32Tbl::DTI)->memAlloc(sz, align, ::rFreeF32Tbl::DTI.::MtDTI::getID());

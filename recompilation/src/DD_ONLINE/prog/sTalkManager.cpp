@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "sTalkManager.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -19,6 +20,7 @@
 #include "../../XFramework/cSystem.h"
 #include "cTalkMsgData.h"
 #include "cTalkState.h"
+#include "cTalkStateStartFlow.h"
 #include "../../XFramework/cUnit.h"
 #include "cpComponent.h"
 #include "cpKeyCommand.h"
@@ -28,7 +30,10 @@
 #include "nCastUtility.h"
 #include "nCharacterData.h"
 #include "nFsm.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nQuest.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "nTalk.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -69,7 +74,6 @@ void* sTalkManager::operator new(size_t sz, u32 align) {
 }
 
 void sTalkManager::setNpcWindowText(cTalkMsgData& MsgData) {
-    // Approximate from the ELF
     if (MsgData.getDispPageNum() != 0) {
         for (unsigned int i0_3 = 0;;) {
             if (MsgData.getMessage() != nullptr) {
@@ -143,9 +147,11 @@ bool sTalkManager::isEndGUISingleton() {
     return true;
 }
 
-__attribute__((weak)) void sTalkManager::notifyUpdatesQuestPurpose(nQuest::SCHEDULE_ID scheduleId) {
-    DDON_STUB("sTalkManager::notifyUpdatesQuestPurpose")
-    /* stub */
+void sTalkManager::notifyUpdatesQuestPurpose(nQuest::SCHEDULE_ID scheduleId) {
+    if (scheduleId != mSelectQuestScheduleId) {
+        return;
+    }
+    mSelectQuestScheduleId = nQuest::INVALID_SCHEDULE_ID;
 }
 
 void sTalkManager::notifyChangeLeader() {
@@ -183,7 +189,6 @@ cpTalk* sTalkManager::getTalkComponent() const {
 }
 
 u32 sTalkManager::getNpcSex() const {
-    // Approximate from the ELF
     uDDOModel* v0_3 = mpTalkTarget;
     u32 v2_8;
     if (v0_3 == nullptr) {
@@ -208,9 +213,37 @@ u32 sTalkManager::getNpcSex() const {
     return v2_8;
 }
 
-__attribute__((weak)) u32 sTalkManager::getStatus() const {
-    DDON_STUB("sTalkManager::getStatus")
-    return {};
+u32 sTalkManager::getStatus() const {
+    if (mTalkType == 0) {
+        switch (mRno0) {
+            case 0:
+            {
+                return 0;
+            }
+            case 1:
+            {
+                return 1;
+            }
+            case 2:
+            {
+                return 1;
+            }
+            case 3:
+            {
+                return 2;
+            }
+            case 4:
+            {
+                return 2;
+            }
+            default:
+            {
+                return 0;
+            }
+        }
+    } else {
+        return 0;
+    }
 }
 
 bool sTalkManager::isWait() const {
@@ -221,19 +254,34 @@ bool sTalkManager::isWait() const {
     }
 }
 
-__attribute__((weak)) bool sTalkManager::isTalkNow() const {
-    DDON_STUB("sTalkManager::isTalkNow")
-    return {};
+bool sTalkManager::isTalkNow() const {
+    if (mTalkType == 0) {
+        if (mRno0 <= 4) {
+            return static_cast<unsigned long>(static_cast<long>(mRno0) - 1) <= 1;
+        }
+    }
+    return false;
 }
 
-__attribute__((weak)) bool sTalkManager::isTalkExited() const {
-    DDON_STUB("sTalkManager::isTalkExited")
-    return {};
+bool sTalkManager::isTalkExited() const {
+    if (mTalkType == 0) {
+        if (mRno0 <= 4) {
+            return static_cast<unsigned long>(static_cast<long>(mRno0) - 3) <= 1;
+        }
+    }
+    return false;
 }
 
-__attribute__((weak)) bool sTalkManager::isQuestTalkExited(nQuest::SCHEDULE_ID scheduleId) const {
-    DDON_STUB("sTalkManager::isQuestTalkExited")
-    return {};
+bool sTalkManager::isQuestTalkExited(nQuest::SCHEDULE_ID scheduleId) const {
+    if (mTalkType == 0) {
+        if (mRno0 <= 4) {
+            if (static_cast<unsigned long>(static_cast<long>(mRno0) - 3) <= 1) {
+                bool t0 = scheduleId.nQuest::SCHEDULE_ID::operator==(mSelectQuestScheduleId);
+                return t0;
+            }
+        }
+    }
+    return false;
 }
 
 bool sTalkManager::isFuncTalkNow(u32 funcId) const {
@@ -271,7 +319,7 @@ void sTalkManager::killAllNpcMessage() {
     mpTalkTarget = nullptr;
 }
 
-__attribute__((weak)) void sTalkManager::callFSMEventMsg(u32 MsgType, u32 QstNo, u32 GrpNo, f32 DispTime, f32 WaitTime, bool IsUseSerial, bool isHideMessage) {
+void sTalkManager::callFSMEventMsg(u32 MsgType, u32 QstNo, u32 GrpNo, f32 DispTime, f32 WaitTime, bool IsUseSerial, bool isHideMessage) {
     mEventMsgType = MsgType;
     mEventQstNo = nQuest::QUEST_ID(QstNo);
     mEventMsgGrpNo = GrpNo;
@@ -288,13 +336,26 @@ __attribute__((weak)) void sTalkManager::callFSMEventMsg(u32 MsgType, u32 QstNo,
     mDispPageIdx = -1;
 }
 
-__attribute__((weak)) void sTalkManager::callQuestEventMsg(u32 msgType, u32 questId, u32 grSerialNo, f32 dispTime, f32 waitTime) {
-    DDON_STUB("sTalkManager::callQuestEventMsg")
-    /* stub */
+void sTalkManager::callQuestEventMsg(u32 msgType, u32 questId, u32 grSerialNo, f32 dispTime, f32 waitTime) {
+    if (mTellRno == 0) {
+        mEventMsgType = msgType;
+        mEventQstNo = nQuest::QUEST_ID(questId);
+        mEventMsgGrpNo = grSerialNo;
+        mEventMsgDispTime = dispTime;
+        mEventMsgWaitTime = waitTime;
+        mEventUseSerial = true;
+        mIsHideMessage = false;
+        mTellRno = 1;
+        resetDispPage();
+    } else {
+        cTellQueueNode* pNode = new (16u) cTellQueueNode(msgType, questId, grSerialNo, dispTime, waitTime);
+        if (pNode != nullptr) {
+            mTellQueue.add(pNode);
+        }
+    }
 }
 
 void sTalkManager::stopQuestEventMsg() {
-    // Approximate from the ELF
     if (mTellQueue.mLength != 0) {
         u32 v0_0 = mTellQueue.mLength;
         unsigned int i0_3 = 0;
@@ -335,7 +396,6 @@ void sTalkManager::setSendEventMsg(bool flag) {
 }
 
 void sTalkManager::requestPawnTalk(uDDOModel* pUnit) {
-    // Approximate from the ELF
     u32 t0 = mTalkType;
     if (t0 == 0) {
         u8 t1 = getRno();
@@ -344,7 +404,7 @@ void sTalkManager::requestPawnTalk(uDDOModel* pUnit) {
             bool t3 = static_cast<sGUIExt*>(t2)->isTelopFSMEnd();
             if (t3) {
                 if (pUnit != nullptr) {
-                    if ((pUnit->mUnitId & 64u) != 0) {
+                    if (pUnit->mIsPawn) {
                         sPlayerManager* t6 = sPlayerManager::getInstance();
                         uPlayer* pPl = t6->getMyPlayer();
                         if (pPl != nullptr) {
@@ -367,7 +427,7 @@ void sTalkManager::requestPawnTalk(uDDOModel* pUnit) {
         bool t3 = static_cast<sGUIExt*>(t2)->isTelopFSMEnd();
         if (t3) {
             if (pUnit != nullptr) {
-                if ((pUnit->mUnitId & 64u) != 0) {
+                if (pUnit->mIsPawn) {
                     sPlayerManager* t6 = sPlayerManager::getInstance();
                     uPlayer* pPl = t6->getMyPlayer();
                     if (pPl != nullptr) {
@@ -387,18 +447,38 @@ void sTalkManager::requestPawnTalk(uDDOModel* pUnit) {
     }
 }
 
-__attribute__((weak)) bool sTalkManager::isPawnTalk(uDDOModel* pUnit) {
-    DDON_STUB("sTalkManager::isPawnTalk")
-    return {};
+bool sTalkManager::isPawnTalk(uDDOModel* pUnit) {
+    if (mTalkType == 0) {
+        if (mRno0 <= 4) {
+            if (static_cast<unsigned long>(static_cast<long>(mRno0) - 1) <= 1) {
+                if (mpTalkTarget != nullptr) {
+                    if (mpTalkTarget->mIsPawn) {
+                        return (pUnit == nullptr) || (pUnit == mpTalkTarget);
+                    }
+                }
+            }
+        }
+    }
+    return false;
 }
 
-__attribute__((weak)) nQuest::QUEST_ID sTalkManager::getTargetQuestId() {
-    DDON_STUB("sTalkManager::getTargetQuestId")
-    __builtin_unreachable();
+nQuest::QUEST_ID sTalkManager::getTargetQuestId() {
+    if (mpTalkTarget != nullptr) {
+        if (mpTalkTarget->mpTalk != nullptr) {
+            if (mpTalkTarget->getCtrl() != nullptr) {
+                if (mpTalkTarget->getCtrl()->mCtrlType == 16) {
+                    if (static_cast<uControlNpc*>(sTalkManager::getInstance()->mpTalkTarget->getCtrl())->isDispElseQuestTalk()) {
+                        return nQuest::INVALID_QUEST_ID;
+                    }
+                }
+            }
+            return nQuest::QUEST_ID(mpTalkTarget->mpTalk->getOwnerUnitQuestId());
+        }
+    }
+    return nQuest::INVALID_QUEST_ID;
 }
 
-__attribute__((weak)) void sTalkManager::moveFSMEventMsg() {
-    // Approximate from the ELF
+void sTalkManager::moveFSMEventMsg() {
     switch (static_cast<unsigned int>(mRno0 - 1)) {
         case 0:
         {
@@ -443,13 +523,32 @@ __attribute__((weak)) void sTalkManager::moveFSMEventMsg_CreateWindow() {
     /* stub */
 }
 
-__attribute__((weak)) void sTalkManager::moveNormalMsg() {
-    DDON_STUB("sTalkManager::moveNormalMsg")
-    /* stub */
+void sTalkManager::moveNormalMsg() {
+    if (isNormalMsgInterrupt()) {
+        forceInterrupt();
+    }
+    if (mSendEventMsg) {
+        nNetBase::cNetBase* pNetRpc = sGame::getInstance()->getNetBase();
+        pNetRpc->sendNetGameEasy(nNetMsgData::nGame::NET_MSG_ID_GAME_EASY_NPC_MESSAGE, 0);
+        mSendEventMsg = false;
+    }
+    switch (mRno0) {
+    case R0_TALK_START:
+        moveTalkSTart();
+        break;
+    case R0_TALK_NOW:
+        moveTalkNow();
+        break;
+    case R0_TALK_END:
+        moveTalkEnd();
+        break;
+    case R0_TALK_EXIT:
+        moveTalkExit();
+        break;
+    }
 }
 
 void sTalkManager::moveTalkExit() {
-    // Approximate from the ELF
     if (sPlayerManager::getInstance()->getMyPlayer() != nullptr) {
         if (sPlayerManager::getInstance()->getMyPlayer()->mpKeyCommand != nullptr) {
             if (sPlayerManager::getInstance()->getMyPlayer()->mpKeyCommand->isActive()) {
@@ -548,9 +647,23 @@ void sTalkManager::moveTalkExit() {
     mIsChangeClanManager = false;
 }
 
-__attribute__((weak)) void sTalkManager::requestVoice(cTalkMsgData& MsgData) {
-    DDON_STUB("sTalkManager::requestVoice")
-    /* stub */
+void sTalkManager::requestVoice(cTalkMsgData& MsgData) {
+    s32 voiceReqNo = MsgData.getVoiceReqNo();
+    if (voiceReqNo < 0) {
+        return;
+    }
+    uDDOModel* pCallUnit = nullptr;
+    for (u32 i = 0; i < sNpcManager::getInstance()->getUnitNum(); i++) {
+        // workaround
+        uNpc* pNpc = static_cast<uNpc*>(sNpcManager::getInstance()->getUnitDirect(i).mpUnit);
+        if (pNpc != nullptr) {
+            if (pNpc->isDraw() && pNpc->getNpcId() == MsgData.getTalkNpcId()) {
+                pCallUnit = pNpc;
+            }
+        }
+    }
+    rSoundStreamRequest* pVoiceRes = MsgData.getVoiceReqResource(MsgData.getTalkNpcId());
+    mVoiceStreamHandle = static_cast<sSoundExt*>(sSound::getInstance())->requestVoice(1, pVoiceRes, voiceReqNo, reinterpret_cast<uintptr>(this), pCallUnit, -1, 0);
 }
 
 __attribute__((weak)) void sTalkManager::requestMessageFromGroupSerial(u32 group_serial) {
@@ -558,9 +671,19 @@ __attribute__((weak)) void sTalkManager::requestMessageFromGroupSerial(u32 group
     /* stub */
 }
 
-__attribute__((weak)) void sTalkManager::requestMessageFromGroupType(u32 group_type) {
-    DDON_STUB("sTalkManager::requestMessageFromGroupType")
-    /* stub */
+void sTalkManager::requestMessageFromGroupType(u32 group_type) {
+    cpTalk* pTalkCp = getTalkComponent();
+    if (pTalkCp == nullptr) {
+        return;
+    }
+    cTalkMsgData& MsgData = pTalkCp->getTalkMsgData();
+    if (!MsgData.isExistGrpType(group_type, false)) {
+        return;
+    }
+    MsgData.setDispGrpNoFromGrpType(group_type, false, true);
+    static_cast<sGUIExt*>(sGUI::getInstance())->restartNpcWindow();
+    static_cast<sGUIExt*>(sGUI::getInstance())->setNpcWindowInfo(pTalkCp->getName(), getNpcSex(), 0, false);
+    setNpcWindowText(MsgData);
 }
 
 void sTalkManager::stopVoice() {
@@ -609,7 +732,6 @@ void sTalkManager::releaseTalkState() {
 }
 
 bool sTalkManager::isEndTellMsg() const {
-    // Approximate from the ELF
     if (mTellRno != 0) {
         if (mTellRno != 3) {
             return false;
@@ -618,23 +740,148 @@ bool sTalkManager::isEndTellMsg() const {
     return true;
 }
 
-__attribute__((weak)) void sTalkManager::moveTellMsg_Init() {
-    DDON_STUB("sTalkManager::moveTellMsg_Init")
-    /* stub */
+void sTalkManager::moveTellMsg_Init() {
+    mTellMsgTimer = mEventMsgDispTime * sMain::getInstance()->mFps;
+    if (mEventMsgType != 2) {
+        if (mEventMsgType == 1) {
+            cQuestTask* pTask = sQuestManagerExt::getInstance()->getQuestTask(mEventQstNo);
+            if (pTask != nullptr) {
+                sQuestManagerExt* t1 = sQuestManagerExt::getInstance();
+                cTalkMsgData* t2 = t1->getQuestMessageData(pTask->getQuestId());
+                if (t2 != nullptr) {
+                    if (mEventUseSerial) {
+                        t2->setDispGrpSerialNo(mEventMsgGrpNo);
+                    } else {
+                        t2->setDispGrpNo(mEventMsgGrpNo);
+                    }
+                    if (t2->isDispNpcName()) {
+                        sNpcManager* t5 = sNpcManager::getInstance();
+                        MT_CTSTR t6 = t5->getNpcName(t2->getTalkNpcId());
+                        sChat* t7 = sChat::getInstance();
+                        t7->addMessage(t2->getMessage(), 21, t6, true, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0, 0, 0u, 0u, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0);
+                        t2->addDispPageNo();
+                    } else {
+                        sChat* t7 = sChat::getInstance();
+                        t7->addMessage(t2->getMessage(), 21, static_cast<MT_CTSTR>(nullptr), true, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0, 0, 0u, 0u, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0);
+                        t2->addDispPageNo();
+                    }
+                    mTellMsgTimer = mEventMsgDispTime * sMain::getInstance()->mFps;
+                    requestVoice(*t2);
+                    mTellRno = 2;
+                }
+            }
+        } else {
+            if (mEventMsgType == 0) {
+                cTalkMsgData* t4 = static_cast<aStage*>(sArea::getInstance()->mpArea[2])->getFSMEventMsgData();
+                if (t4 != nullptr) {
+                    if (mEventUseSerial) {
+                        t4->setDispGrpSerialNo(mEventMsgGrpNo);
+                    } else {
+                        t4->setDispGrpNo(mEventMsgGrpNo);
+                    }
+                    if (t4->isDispNpcName()) {
+                        sNpcManager* t5 = sNpcManager::getInstance();
+                        MT_CTSTR t6 = t5->getNpcName(t4->getTalkNpcId());
+                        sChat* t7 = sChat::getInstance();
+                        t7->addMessage(t4->getMessage(), 21, t6, true, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0, 0, 0u, 0u, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0);
+                        t4->addDispPageNo();
+                    } else {
+                        sChat* t7 = sChat::getInstance();
+                        t7->addMessage(t4->getMessage(), 21, static_cast<MT_CTSTR>(nullptr), true, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0, 0, 0u, 0u, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0);
+                        t4->addDispPageNo();
+                    }
+                    mTellMsgTimer = mEventMsgDispTime * sMain::getInstance()->mFps;
+                    requestVoice(*t4);
+                    mTellRno = 2;
+                }
+            }
+        }
+    } else {
+        cTalkMsgData* t3 = static_cast<aStage*>(sArea::getInstance()->mpArea[2])->getExmineMsgData();
+        if (t3 != nullptr) {
+            if (mEventUseSerial) {
+                t3->setDispGrpSerialNo(mEventMsgGrpNo);
+            } else {
+                t3->setDispGrpNo(mEventMsgGrpNo);
+            }
+            if (t3->isDispNpcName()) {
+                sNpcManager* t5 = sNpcManager::getInstance();
+                MT_CTSTR t6 = t5->getNpcName(t3->getTalkNpcId());
+                sChat* t7 = sChat::getInstance();
+                t7->addMessage(t3->getMessage(), 21, t6, true, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0, 0, 0u, 0u, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0);
+                t3->addDispPageNo();
+            } else {
+                sChat* t7 = sChat::getInstance();
+                t7->addMessage(t3->getMessage(), 21, static_cast<MT_CTSTR>(nullptr), true, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0, 0, 0u, 0u, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0);
+                t3->addDispPageNo();
+            }
+            mTellMsgTimer = mEventMsgDispTime * sMain::getInstance()->mFps;
+            requestVoice(*t3);
+            mTellRno = 2;
+        }
+    }
 }
 
-__attribute__((weak)) void sTalkManager::moveTellMsg_Move() {
-    DDON_STUB("sTalkManager::moveTellMsg_Move")
-    /* stub */
+void sTalkManager::moveTellMsg_Move() {
+    mTellMsgTimer -= sMain::getInstance()->mDeltaTime;
+    if (mTellMsgTimer <= 0.0f) {
+        cTalkMsgData* pMsgData = nullptr;
+        switch (mEventMsgType) {
+        case 0:
+            pMsgData = static_cast<aStage*>(sArea::getInstance()->getArea(2))->getFSMEventMsgData();
+            break;
+        case 1: {
+            cQuestTask* pTask = sQuestManagerExt::getInstance()->getQuestTask(mEventQstNo);
+            if (pTask != nullptr) {
+                pMsgData = sQuestManagerExt::getInstance()->getQuestMessageData(pTask->getQuestId());
+            }
+            break;
+        }
+        case 2:
+            pMsgData = static_cast<aStage*>(sArea::getInstance()->getArea(2))->getExmineMsgData();
+            break;
+        }
+        if (pMsgData != nullptr) {
+            if (pMsgData->getDispPageNo() >= pMsgData->getDispPageNum()) {
+                mTellRno = sTalkManager::R0_FSM_TELL_END;
+                mEventMsgTimer = 0.0f;
+            } else {
+                MT_CTSTR npcName = nullptr;
+                if (pMsgData->isDispNpcName()) {
+                    npcName = sNpcManager::getInstance()->getNpcName(pMsgData->getTalkNpcId());
+                }
+                sChat::getInstance()->addMessage(pMsgData->getMessage(), 21, npcName, true, nullptr, nullptr, 0, 0, 0u, 0u, nullptr, nullptr, nullptr, 0);
+                pMsgData->addDispPageNo();
+                mTellMsgTimer = mEventMsgDispTime * sMain::getInstance()->mFps;
+                requestVoice(*pMsgData);
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void sTalkManager::moveTellMsg_End() {
-    DDON_STUB("sTalkManager::moveTellMsg_End")
-    /* stub */
+void sTalkManager::moveTellMsg_End() {
+    if (mTellQueue.length() != 0) {
+        mEventMsgTimer += nFsm::getDeltaSec();
+        if (mEventMsgTimer >= mEventMsgWaitTime) {
+            cTellQueueNode* pNode = mTellQueue[0];
+            mTellQueue.erase(pNode);
+            mEventMsgType = pNode->getMsgType();
+            mEventQstNo = pNode->getQuestId();
+            mEventMsgGrpNo = pNode->getGroupSerialNo();
+            mEventMsgDispTime = pNode->getDispTime();
+            mEventMsgWaitTime = pNode->getWaitTime();
+            mEventUseSerial = true;
+            mIsHideMessage = false;
+            delete pNode;
+            mTellRno = 1;
+            resetDispPage();
+        }
+    } else {
+        mTellRno = 0;
+    }
 }
 
 const nTalk::cSelectData* sTalkManager::getSelectData(s32 index) const {
-    // Approximate from the ELF
     if (index < static_cast<int>(mSelectData.mLength)) {
         if (index > -1) {
             return static_cast<const nTalk::cSelectData*>(mSelectData.mpArray[static_cast<unsigned int>(index)]);
@@ -644,7 +891,6 @@ const nTalk::cSelectData* sTalkManager::getSelectData(s32 index) const {
 }
 
 const nTalk::cSelectMember* sTalkManager::getSelectMember(s32 index) const {
-    // Approximate from the ELF
     if (index < static_cast<int>(mSelectMember.mLength)) {
         if (index > -1) {
             return static_cast<const nTalk::cSelectMember*>(mSelectMember.mpArray[static_cast<unsigned int>(index)]);
@@ -662,20 +908,22 @@ MT_CTSTR sTalkManager::getFuncName(MT_CTSTR indexName) const {
     return t0->getMessage(t0->getIndexFromName(indexName));
 }
 
-__attribute__((weak)) void sTalkManager::addSelectData(u32 type, u32 param0, u32 param1) {
+void sTalkManager::addSelectData(u32 type, u32 param0, u32 param1) {
     nTalk::cSelectData* pData = new (16u) nTalk::cSelectData(static_cast<nTalk::cSelectData::SELECT_TYPE>(type), param0, param1);
     if (pData != nullptr) {
         mSelectData.add(pData);
     }
 }
 
-__attribute__((weak)) void sTalkManager::addSelectMember(u32 slot, CHAR_NAME name, u32 pawnId) {
-    DDON_STUB("sTalkManager::addSelectMember")
-    /* stub */
+void sTalkManager::addSelectMember(u32 slot, CHAR_NAME name, u32 pawnId) {
+    nTalk::cSelectMember* pMember = new (16u) nTalk::cSelectMember(slot, pawnId, name);
+    if (pMember == nullptr) {
+        return;
+    }
+    mSelectMember.add(pMember);
 }
 
 void sTalkManager::clearSelectData() {
-    // Approximate from the ELF
     if (mSelectData.mLength != 0) {
         u32 v0_0 = mSelectData.mLength;
         unsigned int i0_3 = 0;
@@ -704,7 +952,6 @@ void sTalkManager::clearSelectData() {
 }
 
 void sTalkManager::clearSelectMember() {
-    // Approximate from the ELF
     if (mSelectMember.mLength != 0) {
         u32 v0_0 = mSelectMember.mLength;
         unsigned int i0_3 = 0;
@@ -732,9 +979,25 @@ void sTalkManager::clearSelectMember() {
     mSelectMember.mLength = 0;
 }
 
-__attribute__((weak)) ARC_TAGID sTalkManager::createPawnTalkArcTag(u32 type, u32 personality) {
-    DDON_STUB("sTalkManager::createPawnTalkArcTag")
-    return {};
+ARC_TAGID sTalkManager::createPawnTalkArcTag(u32 type, u32 personality) {
+    MtString tag_name;
+    switch (type) {
+    case 0:
+        tag_name.format("pt_common_persona%02d", personality);
+        break;
+    case 1:
+        tag_name.format("pt_feature%04d_persona%02d", 1001, personality);
+        break;
+    case 2:
+        tag_name.format("pt_feature%04d_persona%02d", sGame::getInstance()->getArea(nullptr), personality);
+        break;
+    default:
+        return 0;
+    }
+    if (!sArchiveManager::getInstance()->isEnableArcTag(rArchiveListArray::convTagId(tag_name))) {
+        return 0;
+    }
+    return rArchiveListArray::convTagId(tag_name);
 }
 
 sTalkManager::sTalkManager() : mpTalkSelectItemName(static_cast<rGUIMessage*>(nullptr)), mpFuncSelectItemName(static_cast<rGUIMessage*>(nullptr)), mpGUISingletonMenu(static_cast<uGUIBase*>(nullptr)), mpTalkTarget(static_cast<uDDOModel*>(nullptr)), mpTalkState(static_cast<cTalkState*>(nullptr)) {
@@ -759,8 +1022,7 @@ sTalkManager::sTalkManager() : mpTalkSelectItemName(static_cast<rGUIMessage*>(nu
     sTalkManager::mpInstance = this;
 }
 
-__attribute__((noinline)) sTalkManager::~sTalkManager() {
-    // Approximate from the ELF
+sTalkManager::~sTalkManager() {
     sTalkManager::mpInstance = nullptr;
     if (mpTalkState != nullptr) {
         delete mpTalkState;
@@ -884,7 +1146,6 @@ void sTalkManager::move() {
 }
 
 void sTalkManager::finalGame() {
-    // Approximate from the ELF
     mIsChangeClanManager = false;
     mTellRno = 0;
     mTalkType = 0;
@@ -921,9 +1182,8 @@ sTalkManager::MyDTI sTalkManager::DTI("sTalkManager", &::cSystem::DTI, 248ul, 0u
 
 sTalkManager* sTalkManager::mpInstance;
 
-__attribute__((weak)) MtObject* sTalkManager::MyDTI::newInstance() const {
-    DDON_STUB("sTalkManager::MyDTI::newInstance")
-    return nullptr;
+MtObject* sTalkManager::MyDTI::newInstance() const {
+    return new (16u) sTalkManager;
 }
 
 const MtDTI& sTalkManager::cTellQueueNode::getDTI() const {
@@ -933,7 +1193,7 @@ const MtDTI& sTalkManager::cTellQueueNode::getDTI() const {
 sTalkManager::cTellQueueNode::~cTellQueueNode() {
 }
 
-__attribute__((weak)) void sTalkManager::cTellQueueNode::createProperty(MtPropertyList& s) {
+void sTalkManager::cTellQueueNode::createProperty(MtPropertyList& s) {
 }
 
 inline sTalkManager::cTellQueueNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

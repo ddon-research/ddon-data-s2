@@ -27,7 +27,9 @@
 #include "sCamera.h"
 #include "sUnit.h"
 #include "uCamera.h"
+#include "uGrass.h"
 #include "uGrassEffect.h"
+#include "uGrassMark.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
@@ -41,8 +43,7 @@ void* sGrass::operator new(size_t sz, u32 align) {
 }
 
 sGrass::~sGrass() {
-    DDON_STUB("sGrass::~sGrass")
-    /* stub */
+    releaseGeometry();
 }
 
 void sGrass::addGrass(MtObject* pgrass) {
@@ -206,22 +207,44 @@ MtUI* sGrass::createUI(MtProperty& prop) {
     return this->cSystem::createUI(prop);
 }
 
-__attribute__((weak)) void sGrass::begin() {
+void sGrass::begin() {
 }
 
-__attribute__((weak)) void sGrass::end() {
-    DDON_STUB("sGrass::end")
-    /* stub */
+void sGrass::end() {
+    u32 end = (u32)mFadeEndDistance;
+    MtMatrix proj;
+    proj.setOrthoLH(end, end, 1.0f, end * 2.0f);
+    for (u32 i = 0; i < 8; i++) {
+        if (sCamera::getInstance()->mViewport[i].mVisible) {
+            uCamera* p_cam = sCamera::getInstance()->mViewport[i].mpCamera;
+            if (p_cam != nullptr) {
+                MtVector3 cpos = p_cam->mWorldCameraPos;
+                f32 unit = end / 512.0f;
+                cpos.x = floorf(cpos.x / unit) * unit;
+                cpos.y += end;
+                cpos.z = floorf(cpos.z / unit) * unit;
+                mPointViewProj[i].setLookAtLH(cpos, cpos - MtVector3::AxisY, MtVector3::AxisX);
+                mPointViewProj[i] *= proj;
+            }
+        }
+    }
+    mFlush = false;
 }
 
-__attribute__((weak)) void sGrass::addMark(MtObject* p_obj) {
-    DDON_STUB("sGrass::addMark")
-    /* stub */
+void sGrass::addMark(MtObject* p_obj) {
+    if (mMark.size() >= 512) {
+        MtObject* p_tmp = mMark[0];
+        if (p_tmp->isKindOf(cUnit::DTI)) {
+            cUnit* p_unit = static_cast<cUnit*>(p_tmp);
+            p_unit->kill();
+        }
+        mMark.erase(p_tmp);
+    }
+    mMark.add(p_obj);
 }
 
-__attribute__((weak)) void sGrass::delMark(MtObject* p_obj) {
-    DDON_STUB("sGrass::delMark")
-    /* stub */
+void sGrass::delMark(MtObject* p_obj) {
+    mMark.erase(p_obj);
 }
 
 __attribute__((weak)) void sGrass::setMark(cDraw* pdraw, const MtAABB& boundary) {
@@ -235,7 +258,6 @@ __attribute__((weak)) void sGrass::initGeometry() {
 }
 
 void sGrass::releaseGeometry() {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -279,18 +301,36 @@ void sGrass::releaseGeometry() {
     abort();
 }
 
-__attribute__((weak)) u32 sGrass::getLOD(f32 dist) {
-    DDON_STUB("sGrass::getLOD")
-    return {};
+u32 sGrass::getLOD(f32 dist) {
+    if (mLOD != 3) {
+        return mLOD;
+    }
+    f32 lod_param = (dist - mLODBeginDistance) / (mLODEndDistance - mLODBeginDistance);
+    lod_param = lod_param > 0.0f ? lod_param : 0.0f;
+    lod_param = lod_param < 1.0f ? lod_param : 1.0f;
+    return (u32)floorf(lod_param * 2.0f);
 }
 
-__attribute__((weak)) void sGrass::initLightMask() {
-    DDON_STUB("sGrass::initLightMask")
-    /* stub */
+void sGrass::initLightMask() {
+    lock();
+    if (mpTarget == nullptr) {
+        mpTarget = new (16u) nDraw::Texture(mPointMapSize, mPointMapSize, 1, 1, nDraw::FORMAT_B8G8R8A8_UNORM, nDraw::USAGE_RENDERTARGET, 0, nullptr, 0, nullptr, nDraw::TEXMEMORY_VRAM);
+    } else {
+        mpTarget->addRef();
+    }
+    if (mpDepth == nullptr) {
+        mpDepth = new (16u) nDraw::Texture(mPointMapSize, mPointMapSize, 1, 1, nDraw::FORMAT_D24_UNORM_S8_UINT, nDraw::USAGE_DEPTHSTENCIL, 0, nullptr, 0, nullptr, nDraw::TEXMEMORY_VRAM);
+    } else {
+        mpDepth->addRef();
+    }
+    f32 halfSize = mPointMapSize * 0.5f;
+    mPointMapHalfSize = MtVector4(halfSize, halfSize, 1.0f / halfSize, 1.0f / halfSize);
+    f32 halfPixel = -1.0f / mPointMapSize;
+    mPointMapHalfPixel = MtVector4(halfPixel, halfPixel, 0.0f, 0.0f);
+    unlock();
 }
 
 void sGrass::releaseLightMask() {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -346,9 +386,26 @@ bool sGrass::isActiveGrassMulValue() const {
     return mIsActiveGrassMulValue;
 }
 
-__attribute__((weak)) void sGrass::setActiveGrassMulValue(bool NewActiveGrassMulValue) {
-    DDON_STUB("sGrass::setActiveGrassMulValue")
-    /* stub */
+void sGrass::setActiveGrassMulValue(bool NewActiveGrassMulValue) {
+    if (mIsActiveGrassMulValue != NewActiveGrassMulValue) {
+        cSystem::cAutoCriticalSection CriticalSectionStart(this);
+        mIsActiveGrassMulValue = NewActiveGrassMulValue;
+        const u32 t0 = sUnit::getInstance()->mLineNum;
+        for (u32 t1 = 0; t1 < t0; t1++) {
+            sUnit* t2 = sUnit::getInstance();
+            const u32 t3 = t2->getMoveLineId(t1);
+            for (cUnit* t4 = t2->mMoveLine[t3].mpTop; t4 != nullptr; t4 = t4->mpNextUnit) {
+                if (t4->isKindOf(uGrass::DTI)) {
+                    uGrass* t5 = static_cast<uGrass*>(t4);
+                    t5->reflectSystemValueUpdateVisiblePercent();
+                    t5->reflectSystemValueUpdateShaderMode();
+                    t5->reflectSystemValueUpdateFadeBeginDistance();
+                    t5->reflectSystemValueUpdateFadeEndDistance();
+                    t5->reflectSystemValueUpdateNearClipDistance();
+                }
+            }
+        }
+    }
 }
 
 f32 sGrass::getGrassVisiblePercentMulValue() const {
@@ -359,9 +416,23 @@ f32 sGrass::getGrassVisiblePercentMulValue() const {
     }
 }
 
-__attribute__((weak)) void sGrass::setGrassVisiblePercentMulValue(f32 NewGrassVisiblePercentMulValue) {
-    DDON_STUB("sGrass::setGrassVisiblePercentMulValue")
-    /* stub */
+void sGrass::setGrassVisiblePercentMulValue(f32 NewGrassVisiblePercentMulValue) {
+    if (mGrassVisiblePercentMulValue != NewGrassVisiblePercentMulValue) {
+        cSystem::cAutoCriticalSection CriticalSectionStart(this);
+        mGrassVisiblePercentMulValue = NewGrassVisiblePercentMulValue;
+        if (mIsActiveGrassMulValue) {
+            const u32 t0 = sUnit::getInstance()->mLineNum;
+            for (u32 t1 = 0; t1 < t0; t1++) {
+                sUnit* t2 = sUnit::getInstance();
+                const u32 t3 = t2->getMoveLineId(t1);
+                for (cUnit* t4 = t2->mMoveLine[t3].mpTop; t4 != nullptr; t4 = t4->mpNextUnit) {
+                    if (t4->isKindOf(uGrass::DTI)) {
+                        static_cast<uGrass*>(t4)->reflectSystemValueUpdateVisiblePercent();
+                    }
+                }
+            }
+        }
+    }
 }
 
 u32 sGrass::getGrassModeMinValue() const {
@@ -372,9 +443,23 @@ u32 sGrass::getGrassModeMinValue() const {
     }
 }
 
-__attribute__((weak)) void sGrass::setGrassModeMinValue(u32 NewGrassModeMinValue) {
-    DDON_STUB("sGrass::setGrassModeMinValue")
-    /* stub */
+void sGrass::setGrassModeMinValue(u32 NewGrassModeMinValue) {
+    if (mGrassModeMinValue != NewGrassModeMinValue) {
+        cSystem::cAutoCriticalSection CriticalSectionStart(this);
+        mGrassModeMinValue = NewGrassModeMinValue;
+        if (mIsActiveGrassMulValue) {
+            const u32 t0 = sUnit::getInstance()->mLineNum;
+            for (u32 t1 = 0; t1 < t0; t1++) {
+                sUnit* t2 = sUnit::getInstance();
+                const u32 t3 = t2->getMoveLineId(t1);
+                for (cUnit* t4 = t2->mMoveLine[t3].mpTop; t4 != nullptr; t4 = t4->mpNextUnit) {
+                    if (t4->isKindOf(uGrass::DTI)) {
+                        static_cast<uGrass*>(t4)->reflectSystemValueUpdateShaderMode();
+                    }
+                }
+            }
+        }
+    }
 }
 
 f32 sGrass::getGrassFadeBeginDistanceMulValue() const {
@@ -385,9 +470,23 @@ f32 sGrass::getGrassFadeBeginDistanceMulValue() const {
     }
 }
 
-__attribute__((weak)) void sGrass::setGrassFadeBeginDistanceMulValue(f32 NewFadeInDistanceMulValue) {
-    DDON_STUB("sGrass::setGrassFadeBeginDistanceMulValue")
-    /* stub */
+void sGrass::setGrassFadeBeginDistanceMulValue(f32 NewFadeInDistanceMulValue) {
+    if (mGrassFadeBeginDistanceMulValue != NewFadeInDistanceMulValue) {
+        cSystem::cAutoCriticalSection CriticalSectionStart(this);
+        mGrassFadeBeginDistanceMulValue = NewFadeInDistanceMulValue;
+        if (mIsActiveGrassMulValue) {
+            const u32 t0 = sUnit::getInstance()->mLineNum;
+            for (u32 t1 = 0; t1 < t0; t1++) {
+                sUnit* t2 = sUnit::getInstance();
+                const u32 t3 = t2->getMoveLineId(t1);
+                for (cUnit* t4 = t2->mMoveLine[t3].mpTop; t4 != nullptr; t4 = t4->mpNextUnit) {
+                    if (t4->isKindOf(uGrass::DTI)) {
+                        static_cast<uGrass*>(t4)->reflectSystemValueUpdateFadeBeginDistance();
+                    }
+                }
+            }
+        }
+    }
 }
 
 f32 sGrass::getGrassFadeEndDistanceMulValue() const {
@@ -398,9 +497,23 @@ f32 sGrass::getGrassFadeEndDistanceMulValue() const {
     }
 }
 
-__attribute__((weak)) void sGrass::setGrassFadeEndDistanceMulValue(f32 NewFadeOutDistanceMulValue) {
-    DDON_STUB("sGrass::setGrassFadeEndDistanceMulValue")
-    /* stub */
+void sGrass::setGrassFadeEndDistanceMulValue(f32 NewFadeOutDistanceMulValue) {
+    if (mGrassFadeEndDistanceMulValue != NewFadeOutDistanceMulValue) {
+        cSystem::cAutoCriticalSection CriticalSectionStart(this);
+        mGrassFadeEndDistanceMulValue = NewFadeOutDistanceMulValue;
+        if (mIsActiveGrassMulValue) {
+            const u32 t0 = sUnit::getInstance()->mLineNum;
+            for (u32 t1 = 0; t1 < t0; t1++) {
+                sUnit* t2 = sUnit::getInstance();
+                const u32 t3 = t2->getMoveLineId(t1);
+                for (cUnit* t4 = t2->mMoveLine[t3].mpTop; t4 != nullptr; t4 = t4->mpNextUnit) {
+                    if (t4->isKindOf(uGrass::DTI)) {
+                        static_cast<uGrass*>(t4)->reflectSystemValueUpdateFadeEndDistance();
+                    }
+                }
+            }
+        }
+    }
 }
 
 f32 sGrass::getGrassNearClipDistanceMulValue() const {
@@ -411,9 +524,23 @@ f32 sGrass::getGrassNearClipDistanceMulValue() const {
     }
 }
 
-__attribute__((weak)) void sGrass::setGrassNearClipDistanceMulValue(f32 NewNearClipDistanceMulValue) {
-    DDON_STUB("sGrass::setGrassNearClipDistanceMulValue")
-    /* stub */
+void sGrass::setGrassNearClipDistanceMulValue(f32 NewNearClipDistanceMulValue) {
+    if (mGrassNearClipDistanceMulValue != NewNearClipDistanceMulValue) {
+        cSystem::cAutoCriticalSection CriticalSectionStart(this);
+        mGrassNearClipDistanceMulValue = NewNearClipDistanceMulValue;
+        if (mIsActiveGrassMulValue) {
+            const u32 t0 = sUnit::getInstance()->mLineNum;
+            for (u32 t1 = 0; t1 < t0; t1++) {
+                sUnit* t2 = sUnit::getInstance();
+                const u32 t3 = t2->getMoveLineId(t1);
+                for (cUnit* t4 = t2->mMoveLine[t3].mpTop; t4 != nullptr; t4 = t4->mpNextUnit) {
+                    if (t4->isKindOf(uGrass::DTI)) {
+                        static_cast<uGrass*>(t4)->reflectSystemValueUpdateNearClipDistance();
+                    }
+                }
+            }
+        }
+    }
 }
 
 inline sGrass::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

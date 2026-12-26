@@ -42,18 +42,18 @@ const MtDTI& rCatchInfoParam::getDTI() const {
     return rCatchInfoParam::DTI;
 }
 
-__attribute__((weak)) bool rCatchInfoParam::loadData(MtDataReader& in, cCatchInfoParam* pData) {
-        nDDOIO::readData(in, pData->mCatchType);
-        nDDOIO::readData(in, pData->mCatchActionTblNo);
-        nDDOIO::readData(in, pData->mIsConst);
-        nDDOIO::readData(in, pData->mRevAdjust);
-        nDDOIO::readData(in, pData->mConstScaleOff);
-        nDDOIO::readData(in, pData->mConstJointNo);
-        nDDOIO::readData(in, pData->mLoopTimer);
-        nDDOIO::readData(in, pData->mLeverGachaPoint);
-        nDDOIO::readData(in, pData->mIsCheckSlaveDist);
-        nDDOIO::readData(in, pData->mCheckSlaveDist);
-        return true;
+bool rCatchInfoParam::loadData(MtDataReader& in, cCatchInfoParam* pData) {
+    nDDOIO::readData(in, pData->mCatchType);
+    nDDOIO::readData(in, pData->mCatchActionTblNo);
+    nDDOIO::readData(in, pData->mIsConst);
+    nDDOIO::readData(in, pData->mRevAdjust);
+    nDDOIO::readData(in, pData->mConstScaleOff);
+    nDDOIO::readData(in, pData->mConstJointNo);
+    nDDOIO::readData(in, pData->mLoopTimer);
+    nDDOIO::readData(in, pData->mLeverGachaPoint);
+    nDDOIO::readData(in, pData->mIsCheckSlaveDist);
+    nDDOIO::readData(in, pData->mCheckSlaveDist);
+    return true;
 }
 
 MT_CTSTR rCatchInfoParam::getExt() const {
@@ -80,13 +80,11 @@ template cCatchInfoParam* rTbl2<cCatchInfoParam>::getData(unsigned int);
 
 template bool rTbl2<cCatchInfoParam>::load(MtStream&);
 
-// Approximate from the ELF
 template bool rTbl2<cCatchInfoParam>::loadCore(MtDataReader&);
 
 template const cCatchInfoParam* rTbl2<cCatchInfoParam>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cCatchInfoParam>::getDataNum() const;
 
-// Approximate from the ELF
 template rTbl2<cCatchInfoParam>::~rTbl2();
 

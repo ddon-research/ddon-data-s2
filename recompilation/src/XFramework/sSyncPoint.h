@@ -164,6 +164,47 @@ inline sSyncPoint::syncPointElement::syncPointElement() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+#include <math.h>
+inline f64 sSyncPoint::calcLog2(f64 v) {
+    // unproven
+    return log(v) / M_LN2;
+}
+
+inline u32 sSyncPoint::calcLowerPOT(u32 value) {
+    return static_cast<u32>(powf(2.0f, floor(calcLog2(static_cast<float>(value)))));
+}
+
+inline sSyncPoint* sSyncPoint::getInstance() {
+    return mpInstance;
+}
+
+inline void sSyncPoint::callbackInfo::callFunction() const {
+    // unproven
+    if (pOwner != nullptr) {
+        if (pOwner->isEnableInstance()) {
+            (pOwner->*pProcMT)(pParam);
+        }
+    } else {
+        pProcC(pParam);
+    }
+}
+
+inline sSyncPoint::callbackInfo::callbackInfo() {
+    clear();
+}
+
+inline void sSyncPoint::callbackInfo::clear() {
+    // unproven
+    pOwner = nullptr;
+    pProc = nullptr;
+    pParam = nullptr;
+}
+
+inline bool sSyncPoint::callbackInfo::isNaked() const {
+    // unproven
+    return pOwner == nullptr && pProc == nullptr && pParam == nullptr;
+}
+
 inline void sSyncPoint::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sSyncPoint::DTI)->memFree(p_addr);
 }

@@ -18,8 +18,21 @@ class MtVector3;
 class cEfcHandle;
 class cHitInfo;
 class cHitInfoAfter;
+class cJob10AirAttackL;
+class cJob10AirAttackLLand;
+class cJob10AirAttackS;
+class cJob10AirSupportAct;
+class cJob10AirSupportActPre;
+class cJob10AttackS;
+class cJob10AttackSFinish;
+class cJob10Custom04Atk;
+class cJob10Custom05Fire;
+class cJob10CustomAttackBase;
+class cJob10Dodge;
 class cJob10ExecuteBoost;
 class cJob10NormalAttackBase;
+class cJob10SupportAct;
+class cJob10SupportActPre;
 class uDDOModel;
 class uHuman;
 
@@ -39,8 +52,21 @@ using u8 = unsigned char;
 
 class cpJob10 : public cpJobBase
 {
+    friend class cJob10AirAttackL;
+    friend class cJob10AirAttackLLand;
+    friend class cJob10AirAttackS;
+    friend class cJob10AirSupportAct;
+    friend class cJob10AirSupportActPre;
+    friend class cJob10AttackS;
+    friend class cJob10AttackSFinish;
+    friend class cJob10Custom04Atk;
+    friend class cJob10Custom05Fire;
+    friend class cJob10CustomAttackBase;
+    friend class cJob10Dodge;
     friend class cJob10ExecuteBoost;
     friend class cJob10NormalAttackBase;
+    friend class cJob10SupportAct;
+    friend class cJob10SupportActPre;
 public:
     enum BOOST_MODE
     {
@@ -464,10 +490,6 @@ inline f32 cpJob10::cSpiritManager::getSpirit() const {
     return this->mSpirit_Gi;
 }
 
-inline uHuman* cpJob10::cSpiritManager::getHuman() const {
-    return this->mpParent->::cpJobBase::mpHuman;
-}
-
 inline void cpJob10::cSpiritManager::attack(f32 addval) {
     this->mpStateNow->attack(addval);
 }
@@ -519,6 +541,57 @@ inline cpJob10::cSpiritManager::cSpiritStateBoost::cSpiritStateBoost() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "uHuman.h"
+
+inline f32 cpJob10::getCs04RotX() const {
+    return mCustom4RotX;
+}
+
+inline void cpJob10::setInitCS05() {
+    // unproven
+    mIsReqDeleteCS05 = false;
+    mCS05DleteTimer = 0.0f;
+    mCS05Timer = 0.0f;
+}
+
+inline cpJob10::BOOST_MODE cpJob10::cSpiritManager::getBoostMode() const {
+    return mpStateNow->getBoostMode();
+}
+
+inline f32 cpJob10::cSpiritManager::getSpiritRate() const {
+    return getSpirit() / getHuman()->getJobAdjustParam(73);
+}
+
+inline cpJob10::cSpiritManager::SPIRIT_STATE cpJob10::cSpiritManager::getSpiritState() const {
+    return mpStateNow->getSpiritState();
+}
+
+inline void cpJob10::cSpiritManager::reqChangeBoostMode(cpJob10::BOOST_MODE boostMode) {
+    if (boostMode == BOOST_MODE_NORMAL) {
+        if (getSpiritState() != SPIRIT_STATE_NORMAL) {
+            mpStateNow = &mStateNormal;
+            mpStateNow->init();
+        }
+    } else {
+        if (getSpiritState() != SPIRIT_STATE_BOOST) {
+            mpStateNow = &mStateBoost;
+            mpStateNow->init();
+            mpStateNow->setBoostMode(boostMode);
+        }
+    }
+}
+
+inline void cpJob10::cSpiritManager::setSpirit(f32 val) {
+    setSpirit_Gi(val);
+}
+
+inline void cpJob10::cSpiritManager::setSpirit_Gi(f32 NewValue) {
+    mSpirit_Gi = NewValue;
+}
+
+inline uHuman* cpJob10::cSpiritManager::cSpiritState::getHuman() const {
+    return this->mpParent->getHuman();
+}
 
 inline MtAllocator* cpJob10::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpJob10::DTI);
@@ -534,6 +607,10 @@ inline void* cpJob10::cSpiritManager::operator new(size_t sz, u32 align) {
 
 inline void cpJob10::cSpiritManager::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cpJob10::cSpiritManager::DTI)->memFree(p_addr);
+}
+
+inline uHuman* cpJob10::cSpiritManager::getHuman() const {
+    return this->mpParent->::cpJobBase::mpHuman;
 }
 
 inline void* cpJob10::cSpiritManager::cSpiritStateNormal::operator new(size_t sz, u32 align) {

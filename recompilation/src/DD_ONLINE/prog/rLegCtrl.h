@@ -166,6 +166,9 @@ inline rLegCtrl::rLegCtrl() {
     this->mFlag = 0;
 }
 
+inline rLegCtrl::~rLegCtrl() {
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"

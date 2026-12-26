@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "rWeatherEffectParam.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -17,6 +18,8 @@
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
+
+void defaultEffectColorParam(stEffectColorParam* pDst);
 
 const MtDTI& cEffectCorrectParam::getDTI() const {
     return cEffectCorrectParam::DTI;
@@ -40,12 +43,12 @@ cEffectCorrectParam::~cEffectCorrectParam() {
 
 void cEffectCorrectParam::lerpEffectColorParam(stEffectColorParam* pDst, const stEffectColorParam& a, const stEffectColorParam& b, f32 rate) {
     // Approximate from the ELF
-    pDst->Color.rgba = static_cast<u32>(((static_cast<unsigned long>((((((b.Color.rgba >> 8) & 255u) - ((a.Color.rgba >> 8) & 255u)) * static_cast<int>(256.0f * rate)) + (a.Color.rgba & 0xFFFFFF00u)) & 0xFF00u) | static_cast<unsigned long>((((a.Color.rgba >> 16) * 0x10000u) + ((((((b.Color.rgba >> 16) & 255u) - ((a.Color.rgba >> 16) & 255u)) * static_cast<int>(256.0f * rate)) >> 8) * 0x10000u)) & 0xFF0000u)) | static_cast<unsigned long>(static_cast<unsigned char>(a.Color.rgba + (static_cast<unsigned int>((static_cast<unsigned char>(b.Color.rgba) - static_cast<unsigned char>(a.Color.rgba)) * static_cast<int>(256.0f * rate)) >> 8)))) | static_cast<unsigned long>(((a.Color.rgba >> 24) * 0x1000000u) + (((((b.Color.rgba >> 24) - (a.Color.rgba >> 24)) * static_cast<int>(256.0f * rate)) >> 8) * 0x1000000u)));
+    pDst->Color.rgba = ((((((((b.Color.rgba >> 8) & 255u) - ((a.Color.rgba >> 8) & 255u)) * static_cast<int>(256.0f * rate)) + (a.Color.rgba & 0xFFFFFF00u)) & 0xFF00u) | ((((a.Color.rgba >> 16) * 0x10000u) + ((((((b.Color.rgba >> 16) & 255u) - ((a.Color.rgba >> 16) & 255u)) * static_cast<int>(256.0f * rate)) >> 8) * 0x10000u)) & 0xFF0000u)) | static_cast<unsigned char>(a.Color.rgba + (static_cast<unsigned int>((static_cast<unsigned char>(b.Color.rgba) - static_cast<unsigned char>(a.Color.rgba)) * static_cast<int>(256.0f * rate)) >> 8))) | (((a.Color.rgba >> 24) * 0x1000000u) + (((((b.Color.rgba >> 24) - (a.Color.rgba >> 24)) * static_cast<int>(256.0f * rate)) >> 8) * 0x1000000u));
     pDst->ColorBlend = nDDOMath::lerp(a.ColorBlend, b.ColorBlend, rate);
     pDst->Intensity = nDDOMath::lerp(a.Intensity, b.Intensity, rate);
     pDst->IntensityBlend = nDDOMath::lerp(a.IntensityBlend, b.IntensityBlend, rate);
     pDst->EnvMapPowerScale = nDDOMath::lerp(a.EnvMapPowerScale, b.EnvMapPowerScale, rate);
-    pDst->ShadowColor.rgba = static_cast<u32>(((static_cast<unsigned long>((((((b.ShadowColor.rgba >> 8) & 255u) - ((a.ShadowColor.rgba >> 8) & 255u)) * static_cast<int>(256.0f * rate)) + (a.ShadowColor.rgba & 0xFFFFFF00u)) & 0xFF00u) | static_cast<unsigned long>((((a.ShadowColor.rgba >> 16) * 0x10000u) + ((((((b.ShadowColor.rgba >> 16) & 255u) - ((a.ShadowColor.rgba >> 16) & 255u)) * static_cast<int>(256.0f * rate)) >> 8) * 0x10000u)) & 0xFF0000u)) | static_cast<unsigned long>(static_cast<unsigned char>(a.ShadowColor.rgba + (static_cast<unsigned int>((static_cast<unsigned char>(b.ShadowColor.rgba) - static_cast<unsigned char>(a.ShadowColor.rgba)) * static_cast<int>(256.0f * rate)) >> 8)))) | static_cast<unsigned long>(((a.ShadowColor.rgba >> 24) * 0x1000000u) + (((((b.ShadowColor.rgba >> 24) - (a.ShadowColor.rgba >> 24)) * static_cast<int>(256.0f * rate)) >> 8) * 0x1000000u)));
+    pDst->ShadowColor.rgba = ((((((((b.ShadowColor.rgba >> 8) & 255u) - ((a.ShadowColor.rgba >> 8) & 255u)) * static_cast<int>(256.0f * rate)) + (a.ShadowColor.rgba & 0xFFFFFF00u)) & 0xFF00u) | ((((a.ShadowColor.rgba >> 16) * 0x10000u) + ((((((b.ShadowColor.rgba >> 16) & 255u) - ((a.ShadowColor.rgba >> 16) & 255u)) * static_cast<int>(256.0f * rate)) >> 8) * 0x10000u)) & 0xFF0000u)) | static_cast<unsigned char>(a.ShadowColor.rgba + (static_cast<unsigned int>((static_cast<unsigned char>(b.ShadowColor.rgba) - static_cast<unsigned char>(a.ShadowColor.rgba)) * static_cast<int>(256.0f * rate)) >> 8))) | (((a.ShadowColor.rgba >> 24) * 0x1000000u) + (((((b.ShadowColor.rgba >> 24) - (a.ShadowColor.rgba >> 24)) * static_cast<int>(256.0f * rate)) >> 8) * 0x1000000u));
     pDst->ShadowColorBlend = nDDOMath::lerp(a.ShadowColorBlend, b.ShadowColorBlend, rate);
     pDst->ShadowIntensity = nDDOMath::lerp(a.ShadowIntensity, b.ShadowIntensity, rate);
     pDst->ShadowIntensityBlend = nDDOMath::lerp(a.ShadowIntensityBlend, b.ShadowIntensityBlend, rate);
@@ -63,8 +66,7 @@ const MtDTI& rWeatherEffectParam::getDTI() const {
     return rWeatherEffectParam::DTI;
 }
 
-__attribute__((noinline)) rWeatherEffectParam::~rWeatherEffectParam() {
-    // Approximate from the ELF
+rWeatherEffectParam::~rWeatherEffectParam() {
     unsigned int i0_10 = 0;
     u32 v1_0;
     unsigned int i1_3;
@@ -121,7 +123,7 @@ bool rWeatherEffectParam::load(MtStream& in) {
     return false;
 }
 
-__attribute__((weak)) bool rWeatherEffectParam::save(MtStream& out) {
+bool rWeatherEffectParam::save(MtStream& out) {
     MtDataWriter w(out, 4096u, 4096u);
     nDDOIO::writeData(w, 0x706577u);
     nDDOIO::writeData(w, 3u);
@@ -164,8 +166,20 @@ inline rWeatherEffectParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 
 rWeatherEffectParam::MyDTI rWeatherEffectParam::DTI("rWeatherEffectParam", &::cResource::DTI, 336ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* rWeatherEffectParam::MyDTI::newInstance() const {
+MtObject* rWeatherEffectParam::MyDTI::newInstance() const {
     return new (16u) rWeatherEffectParam;
+}
+
+void defaultEffectColorParam(stEffectColorParam* pDst) {
+    pDst->Color.rgba = MtColor::White.rgba;
+    pDst->ColorBlend = 0.0f;
+    pDst->Intensity = 1.0f;
+    pDst->IntensityBlend = 0.0f;
+    pDst->EnvMapPowerScale = 1.0f;
+    pDst->ShadowColor.rgba = MtColor::White.rgba;
+    pDst->ShadowColorBlend = 0.0f;
+    pDst->ShadowIntensity = 1.0f;
+    pDst->ShadowIntensityBlend = 0.0f;
 }
 
 template MtTypedArray<cEffectCorrectParam>::~MtTypedArray();

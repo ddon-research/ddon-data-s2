@@ -11,7 +11,7 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) void MtRegistry::usage() {
+void MtRegistry::usage() {
 }
 
 const MtDTI& MtRegistry::getDTI() const {
@@ -34,7 +34,7 @@ void* MtRegistry::operator new[](size_t sz, void* p_addr) {
     return p_addr;
 }
 
-__attribute__((weak)) void MtRegistry::operator delete(void* p_addr) {
+void MtRegistry::operator delete(void* p_addr) {
     MtMemoryAllocator::getAllocator(MtRegistry::DTI)->memFree(p_addr);
 }
 
@@ -42,7 +42,7 @@ void MtRegistry::operator delete[](void* p_addr) {
     MtMemoryAllocator::getAllocator(MtRegistry::DTI)->memFree(p_addr);
 }
 
-__attribute__((weak)) void MtRegistry::operator delete(void* p_addr, u32 align) {
+void MtRegistry::operator delete(void* p_addr, u32 align) {
     MtMemoryAllocator::getAllocator(MtRegistry::DTI)->memFree(p_addr);
 }
 
@@ -54,7 +54,6 @@ MtRegistry::~MtRegistry() {
 }
 
 void MtRegistry::setStorage(MtRegistry::STORAGE_TYPE type, MT_CTSTR path, MtRegistry::ROOT_DIR root_dir) {
-    // Approximate from the ELF
     mStorageType = STORAGE_XMLFILE;
     mStoragePath[0] = 92;
     mStoragePath[1] = 99;
@@ -70,9 +69,8 @@ void MtRegistry::setStorage(MtRegistry::STORAGE_TYPE type, MT_CTSTR path, MtRegi
     mStoragePath[11] = 0;
 }
 
-__attribute__((weak)) MtString MtRegistry::getString(MT_CTSTR group_name, MT_CTSTR name, MT_CTSTR default_value) {
-    DDON_STUB("MtRegistry::getString")
-    __builtin_unreachable();
+MtString MtRegistry::getString(MT_CTSTR group_name, MT_CTSTR name, MT_CTSTR default_value) {
+    return MtString(default_value);
 }
 
 s32 MtRegistry::getInt(MT_CTSTR group_name, MT_CTSTR name, s32 default_value) {
@@ -83,34 +81,32 @@ bool MtRegistry::getBool(MT_CTSTR group_name, MT_CTSTR name, bool default_value)
     return default_value;
 }
 
-__attribute__((weak)) f32 MtRegistry::getFloat(MT_CTSTR group_name, MT_CTSTR name, f32 default_value) {
-    DDON_STUB("MtRegistry::getFloat")
-    return {};
+f32 MtRegistry::getFloat(MT_CTSTR group_name, MT_CTSTR name, f32 default_value) {
+    return default_value;
 }
 
-__attribute__((weak)) void MtRegistry::writeString(MT_CTSTR group_name, MT_CTSTR name, MT_CTSTR value) {
+void MtRegistry::writeString(MT_CTSTR group_name, MT_CTSTR name, MT_CTSTR value) {
 }
 
-__attribute__((weak)) void MtRegistry::writeInt(MT_CTSTR group_name, MT_CTSTR name, s32 value) {
+void MtRegistry::writeInt(MT_CTSTR group_name, MT_CTSTR name, s32 value) {
 }
 
-__attribute__((weak)) void MtRegistry::writeBool(MT_CTSTR group_name, MT_CTSTR name, bool value) {
+void MtRegistry::writeBool(MT_CTSTR group_name, MT_CTSTR name, bool value) {
 }
 
-__attribute__((weak)) void MtRegistry::writeFloat(MT_CTSTR group_name, MT_CTSTR name, f32 value) {
+void MtRegistry::writeFloat(MT_CTSTR group_name, MT_CTSTR name, f32 value) {
 }
 
-__attribute__((weak)) void MtRegistry::deleteGroup(MT_CTSTR group_name) {
+void MtRegistry::deleteGroup(MT_CTSTR group_name) {
 }
 
-__attribute__((weak)) void MtRegistry::deleteProfile(MT_CTSTR group_name, MT_CTSTR name) {
+void MtRegistry::deleteProfile(MT_CTSTR group_name, MT_CTSTR name) {
 }
 
-__attribute__((weak)) void MtRegistry::deleteReadonlyProfileAll() {
+void MtRegistry::deleteReadonlyProfileAll() {
 }
 
 MtRegistry::MtRegistry() {
-    // Approximate from the ELF
     mStorageType = STORAGE_XMLFILE;
     mStoragePath[0] = 92;
     mStoragePath[1] = 99;
@@ -131,7 +127,6 @@ inline MtRegistry::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32
 MtRegistry::MyDTI MtRegistry::DTI("MtRegistry", &::MtObject::DTI, 1040ul, 0u, 0u);
 
 MtObject* MtRegistry::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) MtRegistry;
 }
 

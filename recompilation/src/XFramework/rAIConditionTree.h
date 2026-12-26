@@ -351,6 +351,7 @@ public:
 public:
     class VariableNode : public rAIConditionTreeNode
     {
+        friend class cAIConditionTree;
     public:
         class MyDTI;
         class VariableInfo;
@@ -759,6 +760,9 @@ inline cAIDEnum::cAIDEnum() {
     this->mId = 0;
 }
 
+inline cAIDEnum::~cAIDEnum() {
+}
+
 inline void* rAIConditionTree::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -781,8 +785,16 @@ inline void* rAIConditionTree::TreeInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline rAIConditionTree::TreeInfo::~TreeInfo() {
+    delete mpRootNode;
+    mpRootNode = nullptr;
+}
+
 inline void* rAIConditionTree::OperationNode::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline rAIConditionTree::OperationNode::~OperationNode() {
 }
 
 inline void* rAIConditionTree::StateNode::operator new(size_t sz, void* p_addr) {
@@ -801,16 +813,28 @@ inline rAIConditionTree::VariableNode::VariableInfo::VariableInfo() {
     this->mIsSingletonOwner = false;
 }
 
+inline rAIConditionTree::VariableNode::VariableInfo::~VariableInfo() {
+}
+
 inline void* rAIConditionTree::ConstS32Node::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline rAIConditionTree::ConstS32Node::~ConstS32Node() {
 }
 
 inline void* rAIConditionTree::ConstS64Node::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline rAIConditionTree::ConstS64Node::~ConstS64Node() {
+}
+
 inline void* rAIConditionTree::ConstF32Node::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline rAIConditionTree::ConstF32Node::~ConstF32Node() {
 }
 
 inline void* rAIConditionTree::ConstF64Node::operator new(size_t sz, void* p_addr) {
@@ -819,6 +843,9 @@ inline void* rAIConditionTree::ConstF64Node::operator new(size_t sz, void* p_add
 
 inline void* rAIConditionTree::ConstStringNode::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline rAIConditionTree::ConstStringNode::~ConstStringNode() {
 }
 
 inline void* rAIConditionTree::ConstEnumNode::operator new(size_t sz, void* p_addr) {
@@ -840,6 +867,25 @@ inline u32 rAIConditionTreeNode::getChildNum() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline rAIConditionTree::ConstEnumNode::ConstEnumNode() : mIsBitNo(false) {
+}
+
+inline u32 rAIConditionTree::OperationNode::getOperator() {
+    return mOperator;
+}
+
+inline rAIConditionTree::StateNode::StateNode(s32 s) {
+    mState = s;
+}
+
+inline const rAIConditionTree::VariableNode::VariableInfo& rAIConditionTree::VariableNode::VariableInfo::operator=(const rAIConditionTree::VariableNode::VariableInfo& v) {
+    // unproven
+    mPropertyName = v.mPropertyName;
+    mOwnerName = v.mOwnerName;
+    mIsSingletonOwner = v.mIsSingletonOwner;
+    return *this;
+}
 
 inline void* cAIDEnum::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cAIDEnum::DTI)->memAlloc(sz, align, ::cAIDEnum::DTI.::MtDTI::mID);

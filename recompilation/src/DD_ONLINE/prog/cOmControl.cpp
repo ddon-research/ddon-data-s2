@@ -2,11 +2,11 @@
 #include <new>
 #include <_pthread.h>
 #include <stdlib.h>
+#include <system_error>
 #include "cOmControl.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtPrimitive3D.h"
 #include "../../MT/MtProfiler.h"
@@ -27,9 +27,13 @@
 #include "cpComponent.h"
 #include "cpLayout.h"
 #include "cpOmGather.h"
+#include "cpRootComponent.h"
 #include "cpTransparencyCtrl.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nLayout.h"
 #include "nQuest.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/rAIFSM.h"
 #include "../../XFramework/rCollision.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -74,6 +78,57 @@ const MtDTI& cOmControl::getDTI() const {
 
 void* cOmControl::operator new(size_t sz, u32 align) {
     return cOmControl::getAllocator()->memAlloc(sz, align, cOmControl::DTI.getID());
+}
+
+cOmControl::cOmControl() {
+    mOmID = InvalidOmID;
+    mpOmParam = nullptr;
+    mpuModel = nullptr;
+    mpuModel2 = nullptr;
+    mpuSndGen = nullptr;
+    mbOmIns = false;
+    mbTree = false;
+    mbOmInsAdd = false;
+    mRnoState = 0;
+    mCtrlType = 0;
+    mCtrlRno = 0;
+    mIsQuest = false;
+    mbEnableArc = false;
+    mbMoveArc = false;
+    mLoadLen = 0.0f;
+    mbHasCtrl = false;
+    mCtrlState = 0;
+    mbHasLink = false;
+    mCommunicateData.mbReceive = false;
+    mCommunicateData.mbUseItem = false;
+    mCommunicateData.mbWarpReq = false;
+    mCommunicateData.mbWarpOK = false;
+    mbBreak = false;
+    mPacket.setU32(0);
+    mQuestNo = 0;
+    mStageNo = -1;
+    mbEnableSBC = false;
+    for (u32 type = 0; type < 2; type++) {
+        for (u32 index = 0; index < 2; index++) {
+            mprSbc[type][index] = nullptr;
+            mhSbc[type][index] = -1;
+        }
+    }
+    mbDisableTimeSplit = true;
+    mRnoTS = 0;
+    mbCalledItemBreak = false;
+    mbItemBreak = false;
+    mbItemUsed = false;
+    mbMapNone = false;
+    mbBeacon = false;
+    mbBeaconTime = 0;
+    mMapIcon = 0;
+    mbDirty = true;
+    mDirtyCount = 0;
+    mRnoIns = 0;
+    mbSaveInsSync = false;
+    mpCtrlBreak = nullptr;
+    mFloorGroupNo = -1;
 }
 
 __attribute__((noinline)) cOmControl::~cOmControl() {
@@ -173,9 +228,12 @@ void cOmControl::initLot() {
     }
 }
 
-__attribute__((weak)) MtVector3 cOmControl::getWorldPos() const {
-    DDON_STUB("cOmControl::getWorldPos")
-    __builtin_unreachable();
+MtVector3 cOmControl::getWorldPos() const {
+    uBaseModel* pub = this->mpuModel;
+    if (pub != nullptr) {
+        return pub->getWorldPos();
+    }
+    return MtVector3(this->mLot.mPos);
 }
 
 __attribute__((weak)) void cOmControl::moveArc(bool isIns) {
@@ -193,9 +251,64 @@ __attribute__((weak)) void cOmControl::killUnit() {
     /* stub */
 }
 
-__attribute__((weak)) void cOmControl::reqkillUnit() {
-    DDON_STUB("cOmControl::reqkillUnit")
-    /* stub */
+void cOmControl::reqkillUnit() {
+    (sWeatherManager::mpInstance)->sWeatherManager::eraseZoneIndoorRes(mhZone);
+    if (mpuSndGen != nullptr) {
+        mpuSndGen->kill();
+        mpuSndGen = nullptr;
+    }
+    uBaseModel* v1_4;
+    if (mpuModel == nullptr) {
+        v1_4 = nullptr;
+    } else {
+        if (mpuModel->isEnable()) {
+            v1_4 = mpuModel;
+        } else {
+            mpuModel = nullptr;
+            v1_4 = nullptr;
+        }
+    }
+    if (mpuModel2 != nullptr) {
+        if (!mpuModel2->isEnable()) {
+            mpuModel2 = nullptr;
+        }
+    }
+    if (v1_4 != nullptr) {
+        const MtDTI& t0 = v1_4->getDTI();
+        uBaseModel* v3_3 = mpuModel;
+        if (t0.getID() == uOmModel::DTI.mID) {
+            uOmModel* puom = static_cast<uOmModel*>(v3_3);
+            puom->mOmComp.mbReqKill = true;
+            if (puom->mOmComp.mpOmModel != nullptr) {
+                cpComponent* t2 = puom->mOmComp.mpOmModel->mComponentMgr.getRootComponent()->find(cpTransparencyCtrl::DTI, true, true);
+                if (t2 != nullptr) {
+                    static_cast<cpTransparencyCtrl*>(t2)->startChangeTrp(1.0f, 0.0f, 15.0f);
+                }
+            }
+        } else {
+            if (v3_3 != nullptr) {
+                v3_3->kill();
+            } else {
+                if (mpuModel2 != nullptr) {
+                    mpuModel2->reqKill();
+                    mpuModel2 = nullptr;
+                    goto region_3b1e7d;
+                } else {
+                    goto region_3b1e7d;
+                }
+            }
+        }
+        mpuModel = nullptr;
+        if (mpuModel2 != nullptr) {
+            mpuModel2->reqKill();
+            mpuModel2 = nullptr;
+        }
+        region_3b1e7d:;
+        if (mpuSndGen != nullptr) {
+            mpuSndGen->kill();
+            mpuSndGen = nullptr;
+        }
+    }
 }
 
 __attribute__((weak)) void cOmControl::createInsUnit() {
@@ -203,7 +316,7 @@ __attribute__((weak)) void cOmControl::createInsUnit() {
     /* stub */
 }
 
-__attribute__((weak)) void cOmControl::killInsUnit() {
+void cOmControl::killInsUnit() {
     if (!mbOmInsAdd) {
         return;
     }
@@ -232,14 +345,149 @@ __attribute__((weak)) void cOmControl::initSbc() {
     /* stub */
 }
 
-__attribute__((weak)) void cOmControl::eraseSbc() {
-    DDON_STUB("cOmControl::eraseSbc")
-    /* stub */
+void cOmControl::eraseSbc() {
+    if (!mbEnableSBC) {
+        return;
+    }
+    if (!mLot.mbNoSbc) {
+        sCollision::getInstance()->lockSystem();
+        if (mhSbc[0][0] != 0xFFFFFFFFu) {
+            sCollision::getInstance()->unregistResource(mhSbc[0][0]);
+            mhSbc[0][0] = 0xFFFFFFFF;
+        }
+        mprSbc[0][0].res_ptr<rCollision>::releasePtr();
+        if (mhSbc[0][1] != 0xFFFFFFFFu) {
+            sCollision::getInstance()->unregistResource(mhSbc[0][1]);
+            mhSbc[0][1] = 0xFFFFFFFF;
+        }
+        mprSbc[0][1].res_ptr<rCollision>::releasePtr();
+        if (mhSbc[1][0] != 0xFFFFFFFFu) {
+            sCollision::getInstance()->unregistResource(mhSbc[1][0]);
+            mhSbc[1][0] = 0xFFFFFFFF;
+        }
+        mprSbc[1][0].res_ptr<rCollision>::releasePtr();
+        if (mhSbc[1][1] != 0xFFFFFFFFu) {
+            sCollision::getInstance()->unregistResource(mhSbc[1][1]);
+            mhSbc[1][1] = 0xFFFFFFFF;
+        }
+        mprSbc[1][1].res_ptr<rCollision>::releasePtr();
+        mbEnableSBC = false;
+        sCollision::getInstance()->unlockSystem();
+    }
 }
 
-__attribute__((weak)) void cOmControl::moveSbc() {
-    DDON_STUB("cOmControl::moveSbc")
-    /* stub */
+void cOmControl::moveSbc() {
+    if (!mbEnableSBC) {
+        return;
+    }
+    if (mLot.mbNoSbc) {
+        return;
+    }
+    const cOmParam* pparam = getOmParam();
+    if (pparam != nullptr) {
+        if (pparam->mUseComponent & 0xA040000) {
+            mbDirty = true;
+            return;
+        }
+    }
+    if (mbDirty) {
+        bool isupdate = true;
+        for (u32 type = 0; type < 2; type++) {
+            for (u32 index = 0; index < 2; index++) {
+                if (!mprSbc[type][index].isNull() && mhSbc[type][index] == static_cast<sCollision::SBC_HANDLE>(-1)) {
+                    isupdate = false;
+                }
+            }
+        }
+        if (isupdate) {
+            mDirtyCount++;
+            if (!(mDirtyCount < 2)) {
+                MtMatrix mat;
+                mat.setScale(mLot.mScale);
+                mat.setRotateQuaternion(mLot.mQuat);
+                mat.m[3] = MtVector4(sWorldOffset::getInstance()->getOffsetPos(mLot.mPos), 1.0f);
+                updateSbc(mat);
+                mbDirty = false;
+            }
+        }
+    }
+    cOmControl* pctrl = this;
+    bool isOK = false;
+    if (mLot.mAreaMasterNo == 0) {
+        if (mLot.mbOpenFlag) {
+            isOK = true;
+        }
+    } else {
+        isOK = static_cast<sQuestManagerExt*>(sQuestManagerExt::getInstance())->isAreaRelease(mLot.mAreaMasterNo);
+    }
+    if (isOK) {
+        if (mLot.mQuestID != 0 && mLot.mQuestFlag != 0) {
+            isOK = sOmManager::getInstance()->isQuestFlag(pctrl, mLot.mQuestFlag, nQuest::QUEST_ID(mLot.mQuestID));
+        }
+    }
+    if (pparam != nullptr) {
+        if (pparam->mUseComponent & 2) {
+            u32 rno = mPacket.getRno();
+            if (rno == 19) {
+                isOK = true;
+            }
+            if (isOK) {
+                setActiveAllSbcParts(false);
+                setActiveSbc(true, 0, 0, 1);
+                setActiveSbc(true, 1, 0, 1);
+                if (mOmID == 510380) {
+                    if (mPacket.getOpposite() == 0) {
+                        setActiveSbc(true, 0, 0, 21);
+                        setActiveSbc(true, 1, 0, 21);
+                    } else {
+                        setActiveSbc(true, 0, 0, 22);
+                        setActiveSbc(true, 1, 0, 22);
+                    }
+                }
+            }
+        }
+    }
+    switch (mOmID) {
+    case 502832:
+    case 502843:
+    case 510270:
+    case 511233:
+    case 522420:
+    case 522421:
+    case 522422:
+    case 522423:
+    case 522424:
+    case 522470:
+    case 522480:
+    case 522490:
+        if (!isOK) {
+            uBaseModel* pubm = getUnit();
+            if (pubm != nullptr) {
+                pubm->setPartsDispAll(false);
+                pubm->setPartsDisp(true, 1);
+                pubm->setPartsDisp(true, 11);
+            }
+            setActiveAllSbcParts(false);
+            setActiveSbc(true, 0, 0, 1);
+            setActiveSbc(true, 1, 0, 1);
+            setActiveSbc(true, 0, 0, 11);
+            setActiveSbc(true, 1, 0, 11);
+        } else {
+            uBaseModel* pubm = getUnit();
+            if (pubm != nullptr) {
+                pubm->setPartsDispAll(false);
+                pubm->setPartsDisp(true, 1);
+                pubm->setPartsDisp(true, 21);
+            }
+            setActiveAllSbcParts(false);
+            setActiveSbc(true, 0, 0, 1);
+            setActiveSbc(true, 1, 0, 1);
+            setActiveSbc(true, 0, 0, 21);
+            setActiveSbc(true, 1, 0, 21);
+            mbMapNone = true;
+        }
+        break;
+    }
 }
 
 bool cOmControl::hasSBC() {
@@ -265,20 +513,44 @@ bool cOmControl::hasSBC() {
     return false;
 }
 
-__attribute__((weak)) void cOmControl::updateSbc(MtMatrix& mtx) {
-    DDON_STUB("cOmControl::updateSbc")
-    /* stub */
+void cOmControl::updateSbc(MtMatrix& mtx) {
+    if (!mbEnableSBC) {
+        return;
+    }
+    sCollision::getInstance()->lockSystem();
+    for (u32 type = 0; type < 2; type++) {
+        for (u32 index = 0; index < 2; index++) {
+            sCollision::SBC_HANDLE handle = mhSbc[type][index];
+            if (handle != sCollision::INVALID_HANDLE) {
+                sCollision::getInstance()->setMatrixAll(handle, &mtx, true);
+                u32 ctype;
+                switch (type) {
+                case 0:
+                    ctype = sCollision::TYPE_00;
+                    break;
+                case 1:
+                    ctype = sCollision::TYPE_01;
+                    break;
+                default:
+                    ctype = 0;
+                    break;
+                }
+                sCollision::getInstance()->setType(handle, ctype);
+            }
+        }
+    }
+    sCollision::getInstance()->unlockSystem();
 }
 
 void cOmControl::setActiveSbc(bool act, u32 type, u32 index, u32 parts) {
-        if (type >= 2 || index >= 2) {
-            return;
-        }
-        sCollision::SBC_HANDLE handle = mhSbc[type][index];
-        if (handle == 0xFFFFFFFFu) {
-            return;
-        }
-        sCollision::getInstance()->setPartsActiveID(handle, parts, act);
+    if (type >= 2 || index >= 2) {
+        return;
+    }
+    sCollision::SBC_HANDLE handle = mhSbc[type][index];
+    if (handle == 0xFFFFFFFFu) {
+        return;
+    }
+    sCollision::getInstance()->setPartsActiveID(handle, parts, act);
 }
 
 void cOmControl::setActiveScrSbc(bool act) {
@@ -296,7 +568,6 @@ void cOmControl::setActiveEfcSbc(bool act) {
 }
 
 void cOmControl::setActiveAllSbcParts(bool act) {
-    // Approximate from the ELF
     unsigned int v0_10 = mhSbc[0][0];
     if (v0_10 != 0xFFFFFFFFu) {
         sCollision* t0 = sCollision::getInstance();
@@ -392,9 +663,111 @@ __attribute__((weak)) void cOmControl::moveCtrl() {
     /* stub */
 }
 
-__attribute__((weak)) void cOmControl::moveCtrlEmKill() {
-    DDON_STUB("cOmControl::moveCtrlEmKill")
-    /* stub */
+void cOmControl::moveCtrlEmKill() {
+    const cOmParam* pparam = getOmParam();
+    if (pparam == nullptr) {
+        return;
+    }
+    if (mPacket.getGimmick()) {
+        return;
+    }
+    bool isOK = false;
+    if (pparam->mUseComponent & 2) {
+        isOK = true;
+    } else {
+        switch (pparam->mOmID) {
+        case 510441:
+        case 510442:
+        case 510443:
+        case 510444:
+        case 510445:
+        case 510446:
+        case 510447:
+        case 510448:
+        case 510470:
+        case 510471:
+        case 512124:
+        case 512126:
+            isOK = true;
+            break;
+        }
+    }
+    if (isOK) {
+        static_cast<sGUIExt*>(sGUI::getInstance())->requestAnnounce(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 455), 0, nullptr, nullptr, 0, 0, true);
+        mbBeacon = true;
+    }
+    if (pparam->mOmID == 512124 || pparam->mOmID == 512126) {
+        if (mpuModel == nullptr) {
+            u32 rno = 3;
+            InsValue pack;
+            stInsValue::Data data;
+            data.mU32 = mPacket.getU32();
+            data.mRno = rno;
+            data.mGimmick = 1;
+            pack.setU32(data.mU32);
+            sendPacket(pack);
+        }
+    }
+    if (pparam->mOmID >= 510441 && pparam->mOmID <= 510446) {
+        if (mpuModel == nullptr) {
+            u32 rno = 3;
+            InsValue pack;
+            stInsValue::Data data;
+            data.mU32 = mPacket.getU32();
+            data.mRno = rno;
+            data.mGimmick = 1;
+            pack.setU32(data.mU32);
+            sendPacket(pack);
+        }
+    }
+    if (pparam->mOmID == 510470) {
+        if (mpuModel == nullptr) {
+            u32 rno = 3;
+            InsValue pack;
+            stInsValue::Data data;
+            data.mU32 = mPacket.getU32();
+            data.mRno = rno;
+            data.mGimmick = 1;
+            pack.setU32(data.mU32);
+            sendPacket(pack);
+        }
+    }
+    if (pparam->mOmID == 510448) {
+        if (mpuModel == nullptr) {
+            u32 rno = 3;
+            InsValue pack;
+            stInsValue::Data data;
+            data.mU32 = mPacket.getU32();
+            data.mRno = rno;
+            data.mGimmick = 1;
+            pack.setU32(data.mU32);
+            sendPacket(pack);
+        }
+    }
+    if (pparam->mOmID == 510447 || pparam->mOmID == 510471) {
+        if (mpuModel == nullptr) {
+            u32 rno = 6;
+            InsValue pack;
+            stInsValue::Data data;
+            data.mU32 = mPacket.getU32();
+            data.mRno = rno;
+            data.mGimmick = 1;
+            pack.setU32(data.mU32);
+            sendPacket(pack);
+        }
+    }
+    if (pparam->mUseComponent & 2) {
+        if (mpuModel == nullptr) {
+            u32 rno = 19;
+            InsValue pack;
+            stInsValue::Data data;
+            data.mU32 = mPacket.getU32();
+            data.mRno = rno;
+            data.mGimmick = 1;
+            pack.setU32(data.mU32);
+            sendPacket(pack);
+        }
+    }
 }
 
 __attribute__((weak)) void cOmControl::moveCtrlNext(cOmControl* ph) {
@@ -402,9 +775,69 @@ __attribute__((weak)) void cOmControl::moveCtrlNext(cOmControl* ph) {
     /* stub */
 }
 
-__attribute__((weak)) void cOmControl::moveLink() {
-    DDON_STUB("cOmControl::moveLink")
-    /* stub */
+void cOmControl::moveLink() {
+    if (!mbHasLink) {
+        return;
+    }
+    bool isOK = true;
+    for (u32 cnt = 0; cnt < 4; cnt++) {
+        u32 uid = mLot.mUID[cnt];
+        cOmControl* pctrl = sOmManager::getInstance()->getOmCtrl(uid);
+        if (pctrl != nullptr) {
+            switch (pctrl->mOmID) {
+            case 510433:
+            case 510434:
+            case 510435: {
+                const u32 PacketRno = pctrl->mPacket.getRno();
+                if (PacketRno < 2) {
+                    isOK = false;
+                }
+                break;
+            }
+            }
+        }
+    }
+    if (isOK) {
+        switch (mOmID) {
+        case 510430:
+        case 510431:
+        case 510432: {
+            const u32 PacketRno = mPacket.getRno();
+            if (PacketRno < 2) {
+                {
+                    InsValue pack;
+                    stInsValue::Data data;
+                    data.mU32 = mPacket.getU32();
+                    data.mRno = 2;
+                    pack.setU32(data.mU32);
+                    sendPacket(pack);
+                }
+                static_cast<sGUIExt*>(sGUI::getInstance())->requestAnnounce(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 455), 0, nullptr, nullptr, 0, 0, true);
+                mbBeacon = true;
+                for (u32 cnt = 0; cnt < 4; cnt++) {
+                    u32 uid = mLot.mUID[cnt];
+                    cOmControl* pctrl = sOmManager::getInstance()->getOmCtrl(uid);
+                    if (pctrl != nullptr) {
+                        switch (pctrl->mOmID) {
+                        case 510433:
+                        case 510434:
+                        case 510435: {
+                            InsValue pack;
+                            stInsValue::Data data;
+                            data.mU32 = pctrl->mPacket.getU32();
+                            data.mRno = 4;
+                            pack.setU32(data.mU32);
+                            pctrl->sendPacket(pack);
+                            break;
+                        }
+                        }
+                    }
+                }
+            }
+            break;
+        }
+        }
+    }
 }
 
 void cOmControl::sendPacket(InsValue packet) {
@@ -419,7 +852,7 @@ void cOmControl::sendPacket(InsValue packet) {
     }
 }
 
-__attribute__((weak)) void cOmControl::exchangePacket(InsValue packet) {
+void cOmControl::exchangePacket(InsValue packet) {
     const u32 PacketU32 = reinterpret_cast<const u32&>(packet);
     if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->isSessionOnline(0)) {
         COmData value;
@@ -430,7 +863,6 @@ __attribute__((weak)) void cOmControl::exchangePacket(InsValue packet) {
 }
 
 cGatherItemList* cOmControl::getGatherItemList() {
-    // Approximate from the ELF
     if (mpuModel != nullptr) {
         const MtDTI& t0 = mpuModel->getDTI();
         MT_CTSTR v0_1 = uOmModel::DTI.mName;
@@ -450,7 +882,6 @@ cGatherItemList* cOmControl::getGatherItemList() {
 }
 
 u32 cOmControl::getItemGetInfoNum() {
-    // Approximate from the ELF
     if (mpuModel != nullptr) {
         const MtDTI& t0 = mpuModel->getDTI();
         MT_CTSTR v0_1 = uOmModel::DTI.mName;
@@ -470,7 +901,6 @@ u32 cOmControl::getItemGetInfoNum() {
 }
 
 ItemGetInfo* cOmControl::getItemGetInfo(u32 idx) {
-    // Approximate from the ELF
     if (mpuModel != nullptr) {
         const MtDTI& t0 = mpuModel->getDTI();
         MT_CTSTR v0_1 = uOmModel::DTI.mName;
@@ -489,14 +919,210 @@ ItemGetInfo* cOmControl::getItemGetInfo(u32 idx) {
     return nullptr;
 }
 
-__attribute__((weak)) cpOmGather* cOmControl::getcpOmGather() {
-    DDON_STUB("cOmControl::getcpOmGather")
-    return nullptr;
+cpOmGather* cOmControl::getcpOmGather() {
+    if (mpuModel == nullptr) {
+        return nullptr;
+    }
+    if (!mpuModel->isKindOf(uOmModel::DTI)) {
+        return nullptr;
+    }
+    uOmModel* puom = static_cast<uOmModel*>(mpuModel);
+    cpOmGather* pcp = nullptr;
+    if (puom->getRootComponent() != nullptr) {
+        pcp = static_cast<cpOmGather*>(puom->getRootComponent()->find(cpOmGather::DTI, true, true));
+    }
+    return pcp;
 }
 
-__attribute__((weak)) void cOmControl::moveMapIcon() {
-    DDON_STUB("cOmControl::moveMapIcon")
-    /* stub */
+void cOmControl::moveMapIcon() {
+    const cOmParam* pparam = getOmParam();
+    if (pparam == nullptr) {
+        return;
+    }
+    cOmControl* pctrl = this;
+    bool isOK = false;
+    if (mLot.mAreaMasterNo == 0) {
+        if (mLot.mbOpenFlag) {
+            isOK = true;
+        }
+    } else {
+        isOK = static_cast<sQuestManagerExt*>(sQuestManagerExt::getInstance())->isAreaRelease(mLot.mAreaMasterNo);
+    }
+    if (isOK) {
+        if (mLot.mQuestID != 0 && mLot.mQuestFlag != 0) {
+            isOK = sOmManager::getInstance()->isQuestFlag(pctrl, mLot.mQuestFlag, nQuest::QUEST_ID(mLot.mQuestID));
+        }
+    }
+    bool isBlock = false;
+    bool isBadStatus = false;
+    switch (mOmID) {
+    case 512124:
+    case 512126:
+        isBlock = true;
+        break;
+    case 522232:
+    case 522233:
+    case 522234:
+    case 522235:
+    case 522236:
+        isBadStatus = true;
+        break;
+    case 502832:
+    case 502843:
+    case 510270:
+    case 511233:
+    case 522420:
+    case 522421:
+    case 522422:
+    case 522423:
+    case 522424:
+    case 522470:
+    case 522480:
+    case 522490:
+        if (isOK) {
+            mbMapNone = true;
+        } else {
+            mbMapNone = false;
+        }
+        break;
+    }
+    if (pparam->mUseComponent & 2) {
+        mMapIcon = 2;
+        if (mPacket.getRno() == 19) {
+            mMapIcon = 2;
+        } else {
+            if (mLot.mKeyNo != 0) {
+                mMapIcon = 3;
+            }
+            if (mLot.mAreaMasterNo != 0) {
+                bool isOK = static_cast<sQuestManagerExt*>(sQuestManagerExt::getInstance())->isAreaRelease(mLot.mAreaMasterNo);
+                if (!isOK) {
+                    mMapIcon = 3;
+                }
+            }
+        }
+        if (sOmManager::getInstance()->isCtrled(this)) {
+            mMapIcon = 3;
+            if (mPacket.getRno() == 6) {
+                mMapIcon = 2;
+            }
+            if (mPacket.getRno() == 19) {
+                mMapIcon = 2;
+            }
+            if (mbBeacon) {
+                mMapIcon = 38;
+                if (mbBeaconTime >= 3) {
+                    mbBeacon = false;
+                }
+                mbBeaconTime++;
+            }
+        }
+    }
+    if (isBlock) {
+        mMapIcon = 5;
+        if (sOmManager::getInstance()->isCtrled(this)) {
+            if (mPacket.getRno() == 3) {
+                mMapIcon = 0;
+            }
+            if (mbBeacon) {
+                mMapIcon = 38;
+                if (mbBeaconTime >= 3) {
+                    mbBeacon = false;
+                }
+                mbBeaconTime++;
+            }
+        }
+    }
+    if (mOmID >= 510441 && mOmID <= 510446) {
+        mMapIcon = 5;
+        if (sOmManager::getInstance()->isCtrled(this)) {
+            if (mPacket.getRno() == 3) {
+                mMapIcon = 0;
+            }
+            if (mbBeacon) {
+                mMapIcon = 38;
+                if (mbBeaconTime >= 3) {
+                    mbBeacon = false;
+                }
+                mbBeaconTime++;
+            }
+        }
+    }
+    if (mOmID == 510470) {
+        mMapIcon = 5;
+        if (sOmManager::getInstance()->isCtrled(this)) {
+            if (mPacket.getRno() == 3) {
+                mMapIcon = 0;
+            }
+            if (mbBeacon) {
+                mMapIcon = 38;
+                if (mbBeaconTime >= 3) {
+                    mbBeacon = false;
+                }
+                mbBeaconTime++;
+            }
+        }
+    }
+    if (mOmID == 510448) {
+        mMapIcon = 5;
+        if (sOmManager::getInstance()->isCtrled(this)) {
+            if (mPacket.getRno() == 3) {
+                mMapIcon = 0;
+            }
+            if (mbBeacon) {
+                mMapIcon = 38;
+                if (mbBeaconTime >= 3) {
+                    mbBeacon = false;
+                }
+                mbBeaconTime++;
+            }
+        }
+    }
+    if (mOmID == 510447 || mOmID == 510471) {
+        mMapIcon = 4;
+        if (sOmManager::getInstance()->isCtrled(this)) {
+            if (mPacket.getRno() == 6) {
+                mMapIcon = 0;
+            }
+            if (mbBeacon) {
+                mMapIcon = 38;
+                if (mbBeaconTime >= 3) {
+                    mbBeacon = false;
+                }
+                mbBeaconTime++;
+            }
+        }
+    }
+    if (mOmID >= 510430 && mOmID <= 510432) {
+        mMapIcon = 3;
+        if (mPacket.getRno() == 2) {
+            mMapIcon = 2;
+        }
+        if (mPacket.getRno() == 4) {
+            mMapIcon = 2;
+        }
+        if (mbBeacon) {
+            mMapIcon = 38;
+            if (mbBeaconTime >= 3) {
+                mbBeacon = false;
+            }
+            mbBeaconTime++;
+        }
+    }
+    if (isBadStatus) {
+        mMapIcon = 37;
+        if (mPacket.getRno() == 3) {
+            mMapIcon = 0;
+        }
+    }
+    if (pparam->mUseComponent & 0x380005) {
+        switch (mLot.mListStat) {
+        case 3:
+        case 255:
+            mbMapNone = true;
+            break;
+        }
+    }
 }
 
 __attribute__((weak)) void cOmControl::initZone() {
@@ -509,10 +1135,6 @@ __attribute__((weak)) bool cOmControl::isNoZonePL(bool isLoad) {
     return {};
 }
 
-inline cOmControl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cOmControl::MyDTI cOmControl::DTI("cOmControl", &::MtObject::DTI, 928ul, 0u, 0u);
-
 MtObject* cOmControl::MyDTI::newInstance() const {
     return new (16u) cOmControl;
 }
@@ -521,12 +1143,108 @@ const MtDTI& cOmControl::InputLot::getDTI() const {
     return cOmControl::InputLot::DTI;
 }
 
-cOmControl::InputLot::~InputLot() {
+cOmControl::InputLot::InputLot() {
+    mOmID = -1;
+    mPos = MtVector3::Zero;
+    mQuat = MtQuaternion::Identity;
+    mScale = MtVector3::One;
+    mLayoutId = nLayout::stLayoutID(1023u, 65535u);
+    mSetNo = -1;
+    mpGroupParam = nullptr;
+    mSplitId = nLayout::stSplitID(0u, 0u);
+    mUniqueId = 0;
+    mbOffAutoEFF = false;
+    mbOffOnlyAutoEFF = false;
+    mbOpenFlag = false;
+    mbEnableSyncLight = false;
+    mbEnableZone = true;
+    mInitMtnNo = 0;
+    mAreaMasterNo = 0;
+    mWarpPointId = 0;
+    mKeyNo = 0;
+    mQuestFlag = 0;
+    mAreaReleaseNo = 0;
+    mAreaReleaseON = false;
+    mAreaReleaseOFF = false;
+    mHeight = 5;
+    mKeyItemNo = 0;
+    mWallType = 0;
+    MtVector3 extent(50.0f, 50.0f, 50.0f);
+    mNavOBB.initialize(extent, MtMatrix::Identity);
+    mNavOBBExtent = extent;
+    mStageNo[0] = 0;
+    mStageNo[1] = 0;
+    mStageNo[2] = 0;
+    mStartPosNo[0] = 0;
+    mStartPosNo[1] = 0;
+    mStartPosNo[2] = 0;
+    mQuestNo[0] = 0;
+    mQuestNo[1] = 0;
+    mQuestNo[2] = 0;
+    mQuestFlagNo[0] = 0;
+    mQuestFlagNo[1] = 0;
+    mQuestFlagNo[2] = 0;
+    mSpotId[0] = 0;
+    mSpotId[1] = 0;
+    mSpotId[2] = 0;
+    mIsQuest = false;
+    mGatheringType = 0;
+    mIsGatherEnemy = false;
+    mGatherEnemyUID = 0;
+    mListStat = 0;
+    mBoardID = 0;
+    mDropId = 0;
+    mQuestId = 0;
+    mUID[0] = 0;
+    mUID[1] = 0;
+    mUID[2] = 0;
+    mUID[3] = 0;
+    mTransition[0] = 0;
+    mTransition[1] = 0;
+    mTransition[2] = 0;
+    mTransition[3] = 0;
+    mState[0] = 0;
+    mState[1] = 0;
+    mState[2] = 0;
+    mState[3] = 0;
+    for (u32 cnt = 0; cnt < 4; cnt++) {
+        mCamEvNo[cnt] = -1;
+    }
+    mPLCount = 1;
+    mbPRT = false;
+    mPRTPos = MtVector3::Zero;
+    mPRTScale = 1.0f;
+    mQuestID = 0;
+    mBreakUID = 0;
+    mFallHeight = 800.0f;
+    mRange = 400.0f;
+    mGrp = 0;
+    mIsAll = true;
+    mIsOneTime = true;
+    mbReqLever = false;
+    mLeverCamEvNo = -1;
+    mTextNo = 0;
+    mTextQuestNo = 0;
+    mTextType = 0;
+    mStoneLevel = 0;
+    mbWaitBowlOfLife = true;
+    mbFullBowlOfLife = false;
+    mbSetEM = false;
+    mbInvisible = false;
+    mHealType = 0;
+    mAddGroupNo = -1;
+    mAddSubGroupNo = -1;
+    mBadRadius = 10.0f;
+    mBadHeight = 10.0f;
+    mBadPos = MtVector3::Zero;
+    mBreakHitNum = 1;
+    mbNoSbc = false;
+    mbMyQuest = false;
+    memset(mWarpPos, 0, sizeof(mWarpPos));
 }
 
-inline cOmControl::InputLot::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cOmControl::InputLot::MyDTI cOmControl::InputLot::DTI("cOmControl::InputLot", &::MtObject::DTI, 656ul, 0u, 0u);
+cOmControl::InputLot::~InputLot() {
+}
 
 MtObject* cOmControl::InputLot::MyDTI::newInstance() const {
     return new (16u) cOmControl::InputLot;
@@ -541,13 +1259,26 @@ void* cOmTreeControl::operator new(size_t sz, u32 align) {
 }
 
 cOmTreeControl::cOmTreeControl() {
-    DDON_STUB("cOmTreeControl::cOmTreeControl")
-    /* stub */
+    mbEnableArc = false;
+    mbOmInsAdd = false;
+    for (u32 type = 0; type < 2; type++) {
+        for (u32 index = 0; index < 2; index++) {
+            mprSbc[type][index] = nullptr;
+            mhSbc[type][index] = -1;
+        }
+    }
+    mbEnableSBC = false;
+    mhZoneScr = cZoneLayout::INVALID_HANDLE;
+    mhZoneEfc = cZoneLayout::INVALID_HANDLE;
+    mOmID = InvalidOmID;
+    mpOmParam = nullptr;
+    mUniqueId = 0;
+    mbDirty = true;
+    mDirtyCount = 0;
 }
 
 cOmTreeControl::~cOmTreeControl() {
-    DDON_STUB("cOmTreeControl::~cOmTreeControl")
-    /* stub */
+    eraseSbc();
 }
 
 __attribute__((weak)) void cOmTreeControl::move() {
@@ -565,7 +1296,7 @@ __attribute__((weak)) void cOmTreeControl::createInsUnit() {
     /* stub */
 }
 
-__attribute__((weak)) void cOmTreeControl::killInsUnit() {
+void cOmTreeControl::killInsUnit() {
     if (!mbOmInsAdd) {
         return;
     }
@@ -582,14 +1313,156 @@ __attribute__((weak)) void cOmTreeControl::killInsUnit() {
     mbOmInsAdd = false;
 }
 
-__attribute__((weak)) void cOmTreeControl::initSbc() {
-    DDON_STUB("cOmTreeControl::initSbc")
-    /* stub */
+void cOmTreeControl::initSbc() {
+    if (mbEnableSBC) {
+        return;
+    }
+    mbDirty = true;
+    mDirtyCount = 0;
+    const cOmParam* pparam = mpOmParam;
+    if (pparam == nullptr) {
+        return;
+    }
+    if (!sOmManager::getInstance()->isEnableArc(pparam->mOmID)) {
+        return;
+    }
+    sCollision::getInstance()->lockSystem();
+    u64 rid = pparam->mrCollision[0][0].cResPathBase::getResId();
+    rCollision* prc = static_cast<rCollision*>(sArchiveManager::getInstance()->createRes(rid, 1u, false));
+    mprSbc[0][0].res_ptr<rCollision>::setPtr(prc);
+    if (prc != nullptr) {
+        mhSbc[0][0] = sCollision::getInstance()->registResource(prc, 4u, static_cast<u8>(0), true, false);
+        prc->release();
+        cResource* t0 = sArchiveManager::getInstance()->createRes(pparam->mrCollision[0][1].cResPathBase::getResId(), 1u, false);
+        mprSbc[0][1].res_ptr<rCollision>::setPtr(static_cast<rCollision*>(t0));
+        if (t0 != nullptr) {
+            mhSbc[0][1] = sCollision::getInstance()->registResource(static_cast<rCollision*>(t0), 4u, static_cast<u8>(0), true, false);
+            t0->release();
+            cResource* t1 = sArchiveManager::getInstance()->createRes(pparam->mrCollision[1][0].cResPathBase::getResId(), 1u, false);
+            mprSbc[1][0].res_ptr<rCollision>::setPtr(static_cast<rCollision*>(t1));
+            if (t1 != nullptr) {
+                mhSbc[1][0] = sCollision::getInstance()->registResource(static_cast<rCollision*>(t1), 8u, static_cast<u8>(0), true, false);
+                t1->release();
+                cResource* t2 = sArchiveManager::getInstance()->createRes(pparam->mrCollision[1][1].cResPathBase::getResId(), 1u, false);
+                mprSbc[1][1].res_ptr<rCollision>::setPtr(static_cast<rCollision*>(t2));
+                if (t2 != nullptr) {
+                    mhSbc[1][1] = sCollision::getInstance()->registResource(static_cast<rCollision*>(t2), 8u, static_cast<u8>(0), true, false);
+                    t2->release();
+                }
+                sCollision::getInstance()->unlockSystem();
+            } else {
+                cResource* t2 = sArchiveManager::getInstance()->createRes(pparam->mrCollision[1][1].cResPathBase::getResId(), 1u, false);
+                mprSbc[1][1].res_ptr<rCollision>::setPtr(static_cast<rCollision*>(t2));
+                if (t2 != nullptr) {
+                    mhSbc[1][1] = sCollision::getInstance()->registResource(static_cast<rCollision*>(t2), 8u, static_cast<u8>(0), true, false);
+                    t2->release();
+                }
+                sCollision::getInstance()->unlockSystem();
+            }
+        } else {
+            cResource* t1 = sArchiveManager::getInstance()->createRes(pparam->mrCollision[1][0].cResPathBase::getResId(), 1u, false);
+            mprSbc[1][0].res_ptr<rCollision>::setPtr(static_cast<rCollision*>(t1));
+            if (t1 != nullptr) {
+                mhSbc[1][0] = sCollision::getInstance()->registResource(static_cast<rCollision*>(t1), 8u, static_cast<u8>(0), true, false);
+                t1->release();
+                cResource* t2 = sArchiveManager::getInstance()->createRes(pparam->mrCollision[1][1].cResPathBase::getResId(), 1u, false);
+                mprSbc[1][1].res_ptr<rCollision>::setPtr(static_cast<rCollision*>(t2));
+                if (t2 != nullptr) {
+                    mhSbc[1][1] = sCollision::getInstance()->registResource(static_cast<rCollision*>(t2), 8u, static_cast<u8>(0), true, false);
+                    t2->release();
+                }
+                sCollision::getInstance()->unlockSystem();
+            } else {
+                cResource* t2 = sArchiveManager::getInstance()->createRes(pparam->mrCollision[1][1].cResPathBase::getResId(), 1u, false);
+                mprSbc[1][1].res_ptr<rCollision>::setPtr(static_cast<rCollision*>(t2));
+                if (t2 != nullptr) {
+                    mhSbc[1][1] = sCollision::getInstance()->registResource(static_cast<rCollision*>(t2), 8u, static_cast<u8>(0), true, false);
+                    t2->release();
+                }
+                sCollision::getInstance()->unlockSystem();
+            }
+        }
+    } else {
+        cResource* t0 = sArchiveManager::getInstance()->createRes(pparam->mrCollision[0][1].cResPathBase::getResId(), 1u, false);
+        mprSbc[0][1].res_ptr<rCollision>::setPtr(static_cast<rCollision*>(t0));
+        if (t0 != nullptr) {
+            mhSbc[0][1] = sCollision::getInstance()->registResource(static_cast<rCollision*>(t0), 4u, static_cast<u8>(0), true, false);
+            t0->release();
+            cResource* t1 = sArchiveManager::getInstance()->createRes(pparam->mrCollision[1][0].cResPathBase::getResId(), 1u, false);
+            mprSbc[1][0].res_ptr<rCollision>::setPtr(static_cast<rCollision*>(t1));
+            if (t1 != nullptr) {
+                mhSbc[1][0] = sCollision::getInstance()->registResource(static_cast<rCollision*>(t1), 8u, static_cast<u8>(0), true, false);
+                t1->release();
+                cResource* t2 = sArchiveManager::getInstance()->createRes(pparam->mrCollision[1][1].cResPathBase::getResId(), 1u, false);
+                mprSbc[1][1].res_ptr<rCollision>::setPtr(static_cast<rCollision*>(t2));
+                if (t2 != nullptr) {
+                    mhSbc[1][1] = sCollision::getInstance()->registResource(static_cast<rCollision*>(t2), 8u, static_cast<u8>(0), true, false);
+                    t2->release();
+                }
+                sCollision::getInstance()->unlockSystem();
+            } else {
+                cResource* t2 = sArchiveManager::getInstance()->createRes(pparam->mrCollision[1][1].cResPathBase::getResId(), 1u, false);
+                mprSbc[1][1].res_ptr<rCollision>::setPtr(static_cast<rCollision*>(t2));
+                if (t2 != nullptr) {
+                    mhSbc[1][1] = sCollision::getInstance()->registResource(static_cast<rCollision*>(t2), 8u, static_cast<u8>(0), true, false);
+                    t2->release();
+                }
+                sCollision::getInstance()->unlockSystem();
+            }
+        } else {
+            cResource* t1 = sArchiveManager::getInstance()->createRes(pparam->mrCollision[1][0].cResPathBase::getResId(), 1u, false);
+            mprSbc[1][0].res_ptr<rCollision>::setPtr(static_cast<rCollision*>(t1));
+            if (t1 != nullptr) {
+                mhSbc[1][0] = sCollision::getInstance()->registResource(static_cast<rCollision*>(t1), 8u, static_cast<u8>(0), true, false);
+                t1->release();
+                cResource* t2 = sArchiveManager::getInstance()->createRes(pparam->mrCollision[1][1].cResPathBase::getResId(), 1u, false);
+                mprSbc[1][1].res_ptr<rCollision>::setPtr(static_cast<rCollision*>(t2));
+                if (t2 != nullptr) {
+                    mhSbc[1][1] = sCollision::getInstance()->registResource(static_cast<rCollision*>(t2), 8u, static_cast<u8>(0), true, false);
+                    t2->release();
+                }
+                sCollision::getInstance()->unlockSystem();
+            } else {
+                cResource* t2 = sArchiveManager::getInstance()->createRes(pparam->mrCollision[1][1].cResPathBase::getResId(), 1u, false);
+                mprSbc[1][1].res_ptr<rCollision>::setPtr(static_cast<rCollision*>(t2));
+                if (t2 != nullptr) {
+                    mhSbc[1][1] = sCollision::getInstance()->registResource(static_cast<rCollision*>(t2), 8u, static_cast<u8>(0), true, false);
+                    t2->release();
+                }
+                sCollision::getInstance()->unlockSystem();
+            }
+        }
+    }
+    mbEnableSBC = true;
 }
 
-__attribute__((weak)) void cOmTreeControl::eraseSbc() {
-    DDON_STUB("cOmTreeControl::eraseSbc")
-    /* stub */
+void cOmTreeControl::eraseSbc() {
+    if (!mbEnableSBC) {
+        return;
+    }
+    sCollision::getInstance()->lockSystem();
+    if (mhSbc[0][0] != 0xFFFFFFFFu) {
+        sCollision::getInstance()->unregistResource(mhSbc[0][0]);
+        mhSbc[0][0] = 0xFFFFFFFF;
+    }
+    mprSbc[0][0].res_ptr<rCollision>::releasePtr();
+    if (mhSbc[0][1] != 0xFFFFFFFFu) {
+        sCollision::getInstance()->unregistResource(mhSbc[0][1]);
+        mhSbc[0][1] = 0xFFFFFFFF;
+    }
+    mprSbc[0][1].res_ptr<rCollision>::releasePtr();
+    if (mhSbc[1][0] != 0xFFFFFFFFu) {
+        sCollision::getInstance()->unregistResource(mhSbc[1][0]);
+        mhSbc[1][0] = 0xFFFFFFFF;
+    }
+    mprSbc[1][0].res_ptr<rCollision>::releasePtr();
+    if (mhSbc[1][1] != 0xFFFFFFFFu) {
+        sCollision::getInstance()->unregistResource(mhSbc[1][1]);
+        mhSbc[1][1] = 0xFFFFFFFF;
+    }
+    mprSbc[1][1].res_ptr<rCollision>::releasePtr();
+    sCollision::getInstance()->unlockSystem();
+    mbEnableSBC = false;
 }
 
 __attribute__((weak)) void cOmTreeControl::moveSbc() {
@@ -597,7 +1470,7 @@ __attribute__((weak)) void cOmTreeControl::moveSbc() {
     /* stub */
 }
 
-__attribute__((weak)) void cOmTreeControl::updateSbc(MtMatrix& mtx) {
+void cOmTreeControl::updateSbc(MtMatrix& mtx) {
     if (!mbEnableSBC) {
         return;
     }
@@ -616,12 +1489,19 @@ __attribute__((weak)) void cOmTreeControl::updateSbc(MtMatrix& mtx) {
     sCollision::getInstance()->unlockSystem();
 }
 
+MtObject* cOmTreeControl::MyDTI::newInstance() const {
+    return new (16u) cOmTreeControl;
+}
+
+inline cOmControl::InputLot::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cOmControl::InputLot::MyDTI cOmControl::InputLot::DTI("cOmControl::InputLot", &::MtObject::DTI, 656ul, 0u, 0u);
+
 inline cOmTreeControl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cOmTreeControl::MyDTI cOmTreeControl::DTI("cOmTreeControl", &::MtObject::DTI, 192ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cOmTreeControl::MyDTI::newInstance() const {
-    DDON_STUB("cOmTreeControl::MyDTI::newInstance")
-    return nullptr;
-}
+inline cOmControl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cOmControl::MyDTI cOmControl::DTI("cOmControl", &::MtObject::DTI, 928ul, 0u, 0u);
 

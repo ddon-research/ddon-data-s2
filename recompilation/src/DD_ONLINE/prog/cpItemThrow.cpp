@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "cpItemThrow.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -16,7 +17,10 @@
 #include "cpComponent.h"
 #include "cpKeyCommand.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nKeyCommand.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/rModel.h"
 #include "sArchiveManager.h"
 #include "../../XFramework/sMain.h"
@@ -67,7 +71,7 @@ void cpItemThrow::setup() {
     this->cpComponent::setup();
 }
 
-__attribute__((weak)) void cpItemThrow::kill() {
+void cpItemThrow::kill() {
 }
 
 void cpItemThrow::setOwner(MtObject* pOwner) {
@@ -144,9 +148,64 @@ void cpItemThrow::offItemMode() {
     pCpKeyCommand->setCommandTbl(3, mBackUpItemTblList.elems[3]);
 }
 
-__attribute__((weak)) void cpItemThrow::createItemOmModel() {
-    DDON_STUB("cpItemThrow::createItemOmModel")
-    /* stub */
+void cpItemThrow::createItemOmModel() {
+    releaseItemModel();
+    rModel* pMod = nullptr;
+    MtVector3 angle(50.0f, 0.0f, 0.0f);
+    MtVector3 offset(-10.0f, -3.0f, 5.0f);
+    switch (mThrowItemId) {
+    case 52:
+        pMod = static_cast<rModel*>(sArchiveManager::getInstance()->createRes("SHL_common_GR0", "SHL_MOD_GR_I0", 1, false));
+        break;
+    case 9400:
+        pMod = static_cast<rModel*>(sArchiveManager::getInstance()->createRes("SHL_common_GR10", "SHL_MOD_GR_I0", 1, false));
+        break;
+    case 9399:
+        pMod = static_cast<rModel*>(sArchiveManager::getInstance()->createRes("SHL_common_GR8", "SHL_MOD_GR_I0", 1, false));
+        break;
+    case 9393:
+        pMod = static_cast<rModel*>(sArchiveManager::getInstance()->createRes("SHL_common_GR2", "SHL_MOD_GR_I0", 1, false));
+        break;
+    case 9394:
+        pMod = static_cast<rModel*>(sArchiveManager::getInstance()->createRes("SHL_common_GR3", "SHL_MOD_GR_I0", 1, false));
+        break;
+    case 9395:
+        pMod = static_cast<rModel*>(sArchiveManager::getInstance()->createRes("SHL_common_GR4", "SHL_MOD_GR_I0", 1, false));
+        break;
+    case 9396:
+        angle = MtVector3::Zero;
+        offset = MtVector3(-10.0f, -5.0f, 2.0f);
+        pMod = static_cast<rModel*>(sArchiveManager::getInstance()->createRes("SHL_common_GR5", "SHL_MOD_GR_I0", 1, false));
+        break;
+    case 9398:
+        angle = MtVector3(0.0f, 0.0f, 0.0f);
+        offset = MtVector3(-10.0f, -3.0f, -1.0f);
+        pMod = static_cast<rModel*>(sArchiveManager::getInstance()->createRes("SHL_common_GR7", "SHL_MOD_GR_I0", 1, false));
+        break;
+    case 9397:
+        angle = MtVector3(0.0f, 0.0f, -90.0f);
+        offset = MtVector3(-8.0f, -8.0f, 2.0f);
+        pMod = static_cast<rModel*>(sArchiveManager::getInstance()->createRes("SHL_common_GR9", "SHL_MOD_GR_I0", 1, false));
+        break;
+    default:
+        pMod = static_cast<rModel*>(sArchiveManager::getInstance()->createRes("SHL_common_GR0", "SHL_MOD_GR_I0", 1, false));
+        break;
+    }
+    angle.x *= 0.0174532942f;
+    angle.y *= 0.0174532942f;
+    angle.z *= 0.0174532942f;
+    if (pMod != nullptr) {
+        mpItemModel = static_cast<uDDOModel*>(sUnitManager::newDDOModel(uJobEquip::DTI, nullptr).mpUnit);
+        mpItemModel->setModel(pMod);
+        mpItemModel->setParentFlags(0);
+        mpItemModel->setParentFlags(1);
+        mpItemModel->setParent(mpHuman, 8);
+        mpItemModel->setPos(offset);
+        mpItemModel->setAngle(angle);
+        sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnit::getInstance()->getNextMoveLineId(mpHuman->getMoveLine())), mpItemModel, sUnitExt::GPT_PLAYER_SUB1);
+        mpHuman->addSpecialEquipArray(mpItemModel);
+        pMod->release();
+    }
 }
 
 void cpItemThrow::releaseItemModel() {

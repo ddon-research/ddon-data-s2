@@ -2,6 +2,7 @@
 #include <new>
 #include <stdio.h>
 #include <string.h>
+#include <system_error>
 #include "uGUISaveListComment.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -16,6 +17,9 @@
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
 #include "nCharacterEdit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -36,6 +40,16 @@ const MtDTI& uGUISaveListComment::getDTI() const {
 
 void* uGUISaveListComment::operator new(size_t sz, u32 align) {
     return uGUISaveListComment::getAllocator()->memAlloc(sz, align, uGUISaveListComment::DTI.getID());
+}
+
+uGUISaveListComment::uGUISaveListComment() : uGUIBase(1u, false), mpInstNull(nullptr), mpInstMsgTxt(nullptr), mpMsgTxtMsgJpn(nullptr), mpMsgTxtMsgTxt000(nullptr), mpMsgTxtMsgTxt01(nullptr), mpMsgTxtMsgTxt02(nullptr), mpMsgTxtMsgTxt03(nullptr), mpMsgTxtMsgTxt04(nullptr), mpMsgTxtMsgTxt07(nullptr), mUpdateFlowNo(static_cast<uGUISaveListComment::UPDATE_FLOW>(0)), mpGUIRes(nullptr), mpGMDRes(nullptr), mpGUISystemMsg(nullptr), mSaveLoadMode(static_cast<nCharacterEdit::SAVE_LOAD_MODE>(0)) {
+    mIsEnd = false;
+    mExitType = static_cast<uGUISaveListComment::EXIT_TYPE>(0);
+    mpCtrlRefButton = nullptr;
+    mpCtrlV = nullptr;
+    mEndType = 1u;
+    uGUIBase::setArcTag(rArchiveListArray::convTagId("uGUISaveListComment"), 0u, false);
+    mSaveDataType = static_cast<SAVEDATA_TYPE>(1);
 }
 
 uGUISaveListComment::~uGUISaveListComment() {
@@ -113,7 +127,6 @@ void uGUISaveListComment::updateInit() {
 }
 
 void uGUISaveListComment::updateWait() {
-    // Approximate from the ELF
     cVerticalList* t0 = mpCtrlV;
     if (t0 != nullptr) {
         s32 vPos = t0->getCurrentPos();
@@ -164,7 +177,6 @@ void uGUISaveListComment::updateWait() {
 }
 
 void uGUISaveListComment::updateCnacelDialog() {
-    // Approximate from the ELF
     if (mRoutine == 1) {
         if (mpGUISystemMsg != nullptr) {
             if (mpGUISystemMsg->mResult == RESULT_EXIT) {
@@ -295,9 +307,16 @@ u32 uGUISaveListComment::evCtrlCancel(cControl::Message* msg) {
     return 0;
 }
 
-__attribute__((weak)) u32 uGUISaveListComment::evCtrlDecide(cControl::Message* msg) {
-    DDON_STUB("uGUISaveListComment::evCtrlDecide")
-    return {};
+u32 uGUISaveListComment::evCtrlDecide(cControl::Message* msg) {
+    const s32 vPos = getSelectPos();
+    if (mUpdateFlowNo == 2) {
+        if (vPos == 1) {
+            setInputEvent(68);
+        } else if (vPos == 0) {
+            setInputEvent(67);
+        }
+    }
+    return 0;
 }
 
 u32 uGUISaveListComment::evCtrlMoveV(cControl::Message* msg) {
@@ -324,17 +343,37 @@ __attribute__((weak)) void uGUISaveListComment::setUpInstObj() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUISaveListComment::setUpCtrl() {
-    DDON_STUB("uGUISaveListComment::setUpCtrl")
-    /* stub */
+void uGUISaveListComment::setUpCtrl() {
+    deleteControl(mpCtrlV);
+    mpCtrlV = createControl<uGUIBase::cVerticalList>(2, nullptr, 2);
+    if (mpCtrlV != nullptr) {
+        mpCtrlV->setMessageEvent<uGUISaveListComment>(&uGUISaveListComment::evCtrlCancel, nGUIExt::TRG_CANCEL, nullptr);
+        mpCtrlV->setMessageEvent<uGUISaveListComment>(&uGUISaveListComment::evCtrlDecide, nGUIExt::TRG_DECIDE, nullptr);
+        mpCtrlV->setMessageEvent<uGUISaveListComment>(&uGUISaveListComment::evCtrlMoveV, nGUIExt::TRG_UP, nullptr);
+        mpCtrlV->setMessageEvent<uGUISaveListComment>(&uGUISaveListComment::evCtrlMoveV, nGUIExt::TRG_DOWN, nullptr);
+        mpCtrlV->setUsePresetSE(true);
+        mpCtrlV->setTrgLoop(true);
+        mpCtrlV->setCurrentPos(0, false);
+        mpCtrlV->setFocus(true);
+        mpCtrlV->setMessageEvent<uGUISaveListComment>(&uGUISaveListComment::evCtrlMouseClickText, nGUIExt::MOUSE_LCLICK, nullptr);
+        mRefTextBox.addMouseTouchList(mpCtrlV, 0, -1, true);
+    }
+    mpCtrlRefButton = createControl<cControl>(1, nullptr, 1);
+    if (mpCtrlRefButton != nullptr) {
+        mpCtrlRefButton->setMessageEvent<uGUISaveListComment>(&uGUISaveListComment::evCtrlMouseClickDecide, nGUIExt::MOUSE_LCLICK, nullptr);
+        mpCtrlRefButton->setUsePresetSE(true);
+        mpCtrlRefButton->setTrgLoop(true);
+        mpCtrlRefButton->setCurrentPos(0, false);
+        mpCtrlRefButton->setFocus(true);
+        mRefButton.addMouseTouchList(mpCtrlRefButton, 1, -1, true);
+    }
 }
 
 inline uGUISaveListComment::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uGUISaveListComment::MyDTI uGUISaveListComment::DTI("uGUISaveListComment", &::uGUIBase::DTI, 3456ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUISaveListComment::MyDTI::newInstance() const {
-    DDON_STUB("uGUISaveListComment::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUISaveListComment::MyDTI::newInstance() const {
+    return new (16u) uGUISaveListComment;
 }
 

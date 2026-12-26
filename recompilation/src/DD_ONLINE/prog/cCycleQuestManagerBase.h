@@ -98,6 +98,7 @@ public:
 public:
     class cDieEmInfo : public MtObject
     {
+        friend class cCycleQuestManagerBase;
     public:
         class MyDTI;
     public:
@@ -351,6 +352,40 @@ inline void* cCycleQuestManagerBase::cDieEmInfo::operator new(size_t sz, void* p
 #include "../../MT/MtMemoryAllocator.h"
 #include "sFlag.h"
 #include "sQuestManagerExt.h"
+
+inline bool cCycleQuestManagerBase::hasExtraPoint(u32 exPtNo) const {
+    const u32 listNum = getExtraPointListNum();
+    for (u32 i = 0; i < listNum; i++) {
+        if (mExtraPointList[i]->mExtraPointNo == exPtNo) {
+            return true;
+        }
+    }
+    return false;
+}
+
+inline bool cCycleQuestManagerBase::isFinish() const {
+    return mIsClear || mIsInterrupt || mIsFailed;
+}
+
+inline void cCycleQuestManagerBase::setRno0(u8 r0) {
+    mR0 = r0;
+    mR1 = 0;
+}
+
+inline cCycleQuestManagerBase::cDieEmInfo::cDieEmInfo(u32 emId) : mEmId(emId), mDieNum(1) {
+}
+
+inline void* cCycleQuestManagerBase::cDieEmInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cCycleQuestManagerBase::cDieEmInfo::DTI)->memAlloc(sz, align, ::cCycleQuestManagerBase::cDieEmInfo::DTI.::MtDTI::getID());
+}
+
+inline cCycleQuestManagerBase::cDieEmInfo& cCycleQuestManagerBase::cDieEmInfo::operator++() {
+    mDieNum++;
+    return *this;
+}
+
+inline cCycleQuestManagerBase::cExtraPoint::cExtraPoint(u32 exPtNo) : mExtraPointNo(exPtNo) {
+}
 
 inline void cCycleQuestManagerBase::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cCycleQuestManagerBase::DTI)->memFree(p_addr);

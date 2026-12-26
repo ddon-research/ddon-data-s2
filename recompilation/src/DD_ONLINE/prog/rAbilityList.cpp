@@ -36,8 +36,7 @@ const MtDTI& cAbilityData::getDTI() const {
     return cAbilityData::DTI;
 }
 
-__attribute__((noinline)) cAbilityData::~cAbilityData() {
-    // Approximate from the ELF
+cAbilityData::~cAbilityData() {
     if (mParamArray.mAutoDelete) {
         if (mParamArray.mLength != 0) {
             u32 v0_0 = mParamArray.mLength;
@@ -92,7 +91,6 @@ void cAbilityData::createProperty(MtPropertyList& s) {
 }
 
 bool cAbilityData::save(MtDataWriter& w) {
-    // Approximate from the ELF
     w.writeU32(mParamArray.mLength);
     if (mParamArray.mLength != 0) {
         unsigned int i0_11 = 0;
@@ -125,7 +123,7 @@ bool cAbilityData::save(MtDataWriter& w) {
     return true;
 }
 
-__attribute__((weak)) bool cAbilityData::load(MtDataReader& r, nCollisionUtil::LoadBuffer& buffer) {
+bool cAbilityData::load(MtDataReader& r, nCollisionUtil::LoadBuffer& buffer) {
     if (mParamArray.isAutoDelete()) {
         mParamArray.deleteAll(true);
     } else {
@@ -154,17 +152,12 @@ __attribute__((weak)) bool cAbilityData::load(MtDataReader& r, nCollisionUtil::L
 }
 
 const cAbilityParam* cAbilityData::getAbilityParam(s32 index) const {
-    // Approximate from the ELF
     if (static_cast<unsigned int>(index) < mParamArray.mLength) {
         return static_cast<const cAbilityParam*>(mParamArray.mpArray[static_cast<unsigned int>(index)]);
     } else {
         return nullptr;
     }
 }
-
-inline cAbilityData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cAbilityData::MyDTI cAbilityData::DTI("cAbilityData", &::MtObject::DTI, 40ul, 0u, 0u);
 
 MtObject* cAbilityData::MyDTI::newInstance() const {
     return new (16u) cAbilityData;
@@ -174,8 +167,7 @@ const MtDTI& cAbilityParam::getDTI() const {
     return cAbilityParam::DTI;
 }
 
-__attribute__((noinline)) cAbilityParam::~cAbilityParam() {
-    // Approximate from the ELF
+cAbilityParam::~cAbilityParam() {
     if (mParamDataArray.mAutoDelete) {
         if (mParamDataArray.mLength != 0) {
             u32 v0_0 = mParamDataArray.mLength;
@@ -261,7 +253,6 @@ __attribute__((weak)) bool cAbilityParam::load(MtDataReader& r, nCollisionUtil::
 }
 
 bool cAbilityParam::getParam(s32 Lv, s32& param) const {
-    // Approximate from the ELF
     u32 v0_0 = mParamDataArray.mLength;
     u32 i;
     MtObject* * v0_3;
@@ -286,10 +277,6 @@ bool cAbilityParam::getParam(s32 Lv, s32& param) const {
     return false;
 }
 
-inline cAbilityParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cAbilityParam::MyDTI cAbilityParam::DTI("cAbilityParam", &::MtObject::DTI, 48ul, 0u, 0u);
-
 MtObject* cAbilityParam::MyDTI::newInstance() const {
     return new (16u) cAbilityParam;
 }
@@ -306,10 +293,6 @@ void cAbilityParam::cParamData::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mParam", &mParam, 0u, 0u);
 }
 
-inline cAbilityParam::cParamData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cAbilityParam::cParamData::MyDTI cAbilityParam::cParamData::DTI("cAbilityParam::cParamData", &::MtObject::DTI, 16ul, 0u, 0u);
-
 MtObject* cAbilityParam::cParamData::MyDTI::newInstance() const {
     return new (16u) cAbilityParam::cParamData;
 }
@@ -318,7 +301,7 @@ const MtDTI& rAbilityList::getDTI() const {
     return rAbilityList::DTI;
 }
 
-__attribute__((noinline)) rAbilityList::~rAbilityList() {
+rAbilityList::~rAbilityList() {
     // Approximate from the ELF
     if (mDataList.mAutoDelete) {
         if (mDataList.mLength != 0) {
@@ -388,10 +371,10 @@ void rAbilityList::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mDataList", static_cast<MtObject*>(&mDataList), 0u, 0u);
 }
 
-__attribute__((weak)) void rAbilityList::clear() {
+void rAbilityList::clear() {
 }
 
-__attribute__((weak)) bool rAbilityList::load(MtStream& in) {
+bool rAbilityList::load(MtStream& in) {
     MtDataReader r(in, 4096);
     if (!r.isReadable()) {
         return false;
@@ -435,7 +418,7 @@ __attribute__((weak)) bool rAbilityList::load(MtStream& in) {
     return true;
 }
 
-__attribute__((weak)) bool rAbilityList::save(MtStream& out) {
+bool rAbilityList::save(MtStream& out) {
     MtDataWriter w(out, 4096, 4096);
     if (!w.isWritable()) {
         return false;
@@ -470,13 +453,25 @@ const cAbilityData* rAbilityList::getData(s32 index) {
     }
 }
 
-inline rAbilityList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rAbilityList::MyDTI rAbilityList::DTI("rAbilityList", &::cResource::DTI, 144ul, 0u, 0u);
-
 MtObject* rAbilityList::MyDTI::newInstance() const {
     return new (16u) rAbilityList;
 }
+
+inline cAbilityParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cAbilityParam::MyDTI cAbilityParam::DTI("cAbilityParam", &::MtObject::DTI, 48ul, 0u, 0u);
+
+inline cAbilityParam::cParamData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cAbilityParam::cParamData::MyDTI cAbilityParam::cParamData::DTI("cAbilityParam::cParamData", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline cAbilityData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cAbilityData::MyDTI cAbilityData::DTI("cAbilityData", &::MtObject::DTI, 40ul, 0u, 0u);
+
+inline rAbilityList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rAbilityList::MyDTI rAbilityList::DTI("rAbilityList", &::cResource::DTI, 144ul, 0u, 0u);
 
 template MtTypedArray<cAbilityData>::~MtTypedArray();
 

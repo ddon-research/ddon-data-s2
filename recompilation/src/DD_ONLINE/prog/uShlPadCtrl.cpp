@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uShlPadCtrl.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -19,6 +20,9 @@
 #include "cpObjCollision.h"
 #include "cpShlShotCtrl.h"
 #include "../../generated/shared/nDDOMath.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/sCamera.h"
 #include "sCameraExt.h"
 #include "../../XFramework/sCollision.h"
@@ -49,10 +53,6 @@ MtDTI& cShlParamJob08Cs12Homing::getShlDTI() const {
     return uShlJob08Cs12Homing::DTI;
 }
 
-cShlParamJob08Cs12Homing::~cShlParamJob08Cs12Homing() {
-    // Approximate from the ELF
-}
-
 void cShlParamJob08Cs12Homing::createProperty(MtPropertyList& s) {
     this->cShlParamHoming::createProperty(s);
     s << MtProperty(static_cast<MtObject*>(this), "maxHit", &maxHit, 0u, 0u);
@@ -60,7 +60,7 @@ void cShlParamJob08Cs12Homing::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "finishShlNo", &finishShlNo, 0u, 0u);
 }
 
-__attribute__((weak)) void cShlParamJob08Cs12Homing::copy(const cShlParamBase* pParamBase) {
+void cShlParamJob08Cs12Homing::copy(const cShlParamBase* pParamBase) {
     const cShlParamJob08Cs12Homing* pParam = static_cast<const cShlParamJob08Cs12Homing*>(pParamBase);
     cShlParamSpeed::copy(pParamBase);
     isSpecifyTargetPos = pParam->isSpecifyTargetPos;
@@ -96,11 +96,7 @@ __attribute__((weak)) void cShlParamJob08Cs12Homing::copy(const cShlParamBase* p
     finishShlNo = pParam->finishShlNo;
 }
 
-inline cShlParamJob08Cs12Homing::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cShlParamJob08Cs12Homing::MyDTI cShlParamJob08Cs12Homing::DTI("cShlParamJob08Cs12Homing", &::cShlParamHoming::DTI, 624ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cShlParamJob08Cs12Homing::MyDTI::newInstance() const {
+MtObject* cShlParamJob08Cs12Homing::MyDTI::newInstance() const {
     return new (MtMemoryAllocator::getAllocator(cShlParamJob08Cs12Homing::DTI)->memAlloc(sizeof(cShlParamJob08Cs12Homing), 16u, cShlParamJob08Cs12Homing::DTI.getID())) cShlParamJob08Cs12Homing;
 }
 
@@ -116,25 +112,20 @@ MtDTI& cShlParamJob08Cs12Pad::getShlDTI() const {
     return uShlJob08Cs12Pad::DTI;
 }
 
-cShlParamJob08Cs12Pad::~cShlParamJob08Cs12Pad() {
-    // Approximate from the ELF
-}
-
-__attribute__((weak)) void cShlParamJob08Cs12Pad::createProperty(MtPropertyList& s) {
+void cShlParamJob08Cs12Pad::createProperty(MtPropertyList& s) {
     cShlParamSpeed::createProperty(s);
     s << MtProperty(static_cast<MtObject*>(this), "padCtrlDeg", &padCtrlDeg, 0, 0);
     s << MtProperty(static_cast<MtObject*>(this), "ctrlDist", &ctrlDist, 0, 0);
     s << MtProperty(static_cast<MtObject*>(this), "objHitShlNo", &objHitShlNo, 0, 0);
 }
 
-__attribute__((weak)) void cShlParamJob08Cs12Pad::copy(const cShlParamBase* pParamBase) {
-    DDON_STUB("cShlParamJob08Cs12Pad::copy")
-    /* stub */
+void cShlParamJob08Cs12Pad::copy(const cShlParamBase* pParamBase) {
+    this->cShlParamSpeed::copy(pParamBase);
+    const cShlParamJob08Cs12Pad* pParam = static_cast<const cShlParamJob08Cs12Pad*>(pParamBase);
+    padCtrlDeg = pParam->padCtrlDeg;
+    ctrlDist = pParam->ctrlDist;
+    objHitShlNo = pParam->objHitShlNo;
 }
-
-inline cShlParamJob08Cs12Pad::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cShlParamJob08Cs12Pad::MyDTI cShlParamJob08Cs12Pad::DTI("cShlParamJob08Cs12Pad", &::cShlParamPadCtrl::DTI, 512ul, 0u, 0u);
 
 MtObject* cShlParamJob08Cs12Pad::MyDTI::newInstance() const {
     return new (16u) cShlParamJob08Cs12Pad;
@@ -146,10 +137,6 @@ const MtDTI& cShlParamPadCtrl::getDTI() const {
 
 MtDTI& cShlParamPadCtrl::getShlDTI() const {
     return uShlPadCtrl::DTI;
-}
-
-cShlParamPadCtrl::~cShlParamPadCtrl() {
-    // Approximate from the ELF
 }
 
 void cShlParamPadCtrl::createProperty(MtPropertyList& s) {
@@ -164,10 +151,6 @@ void cShlParamPadCtrl::copy(const cShlParamBase* pParamBase) {
     padCtrlDeg = pParam->padCtrlDeg;
     ctrlDist = pParam->ctrlDist;
 }
-
-inline cShlParamPadCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cShlParamPadCtrl::MyDTI cShlParamPadCtrl::DTI("cShlParamPadCtrl", &::cShlParamSpeed::DTI, 512ul, 0u, 0u);
 
 MtObject* cShlParamPadCtrl::MyDTI::newInstance() const {
     return new (16u) cShlParamPadCtrl;
@@ -187,10 +170,6 @@ __attribute__((weak)) void uShlJob08Cs12Homing::callbackAttack(cHitInfo* pHitInf
     /* stub */
 }
 
-inline uShlJob08Cs12Homing::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uShlJob08Cs12Homing::MyDTI uShlJob08Cs12Homing::DTI("uShlJob08Cs12Homing", &::uShlHoming::DTI, 11248ul, 0u, 0u);
-
 MtObject* uShlJob08Cs12Homing::MyDTI::newInstance() const {
     return new (16u) uShlJob08Cs12Homing;
 }
@@ -208,10 +187,6 @@ __attribute__((weak)) void uShlJob08Cs12Pad::callbackAttack(cHitInfo* pHitInfo) 
     DDON_STUB("uShlJob08Cs12Pad::callbackAttack")
     /* stub */
 }
-
-inline uShlJob08Cs12Pad::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uShlJob08Cs12Pad::MyDTI uShlJob08Cs12Pad::DTI("uShlJob08Cs12Pad", &::uShlPadCtrl::DTI, 11152ul, 0u, 0u);
 
 MtObject* uShlJob08Cs12Pad::MyDTI::newInstance() const {
     return new (16u) uShlJob08Cs12Pad;
@@ -233,11 +208,31 @@ __attribute__((weak)) void uShlPadCtrl::updateSub() {
     /* stub */
 }
 
+MtObject* uShlPadCtrl::MyDTI::newInstance() const {
+    return new (16u) uShlPadCtrl;
+}
+
 inline uShlPadCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uShlPadCtrl::MyDTI uShlPadCtrl::DTI("uShlPadCtrl", &::uShlSpeed::DTI, 11152ul, 0u, 0u);
 
-MtObject* uShlPadCtrl::MyDTI::newInstance() const {
-    return new (16u) uShlPadCtrl;
-}
+inline cShlParamPadCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cShlParamPadCtrl::MyDTI cShlParamPadCtrl::DTI("cShlParamPadCtrl", &::cShlParamSpeed::DTI, 512ul, 0u, 0u);
+
+inline uShlJob08Cs12Pad::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uShlJob08Cs12Pad::MyDTI uShlJob08Cs12Pad::DTI("uShlJob08Cs12Pad", &::uShlPadCtrl::DTI, 11152ul, 0u, 0u);
+
+inline cShlParamJob08Cs12Pad::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cShlParamJob08Cs12Pad::MyDTI cShlParamJob08Cs12Pad::DTI("cShlParamJob08Cs12Pad", &::cShlParamPadCtrl::DTI, 512ul, 0u, 0u);
+
+inline uShlJob08Cs12Homing::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uShlJob08Cs12Homing::MyDTI uShlJob08Cs12Homing::DTI("uShlJob08Cs12Homing", &::uShlHoming::DTI, 11248ul, 0u, 0u);
+
+inline cShlParamJob08Cs12Homing::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cShlParamJob08Cs12Homing::MyDTI cShlParamJob08Cs12Homing::DTI("cShlParamJob08Cs12Homing", &::cShlParamHoming::DTI, 624ul, 0u, 0u);
 

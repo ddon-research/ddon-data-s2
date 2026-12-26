@@ -194,6 +194,8 @@ protected:
     virtual void notified(const nZone::cLayoutElement& e);  // vtable slot 6
     virtual MtVector3 myPos();  // vtable slot 7
     virtual MtLineSegment myLineSegment();  // vtable slot 8
+public:
+    template <typename T> void setCallbackFunc(MtObject* pOwner, T func);
 private:
     MtObject* mpCallbackOwner;  // offset: 0x30
     CallbackFunc mpCallbackFunc;  // offset: 0x38
@@ -403,6 +405,9 @@ inline void* cZoneListenerMulti::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline cZoneListenerMulti::~cZoneListenerMulti() {
+}
+
 inline void* cZoneMultiListener::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -415,6 +420,9 @@ inline cZoneMultiStack::cZoneMultiStack() {
     this->mNotifiedStack.::MtArray::mAutoDelete = true;
 }
 
+inline cZoneMultiStack::~cZoneMultiStack() {
+}
+
 inline void* cZoneMultiStackNode::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -422,6 +430,119 @@ inline void* cZoneMultiStackNode::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../XFramework/cZoneLayout.h"
+#include "../../XFramework/sZone.h"
+
+template <typename T>
+void cZoneMultiListener::setCallbackFunc(MtObject* pOwner, T func) {
+    mpCallbackOwner = pOwner;
+    mpCallbackFunc = static_cast<CallbackFunc>(func);
+}
+
+inline s32 cZoneContactInfo::getGroupId() {
+    // unproven
+    return mGroupId;
+}
+
+inline s32 cZoneContactInfo::getHandle() {
+    return mHandle;
+}
+
+inline bool cZoneContactInfo::isSameData(cZoneContactInfo* pData) {
+    return mHandle == pData->getHandle() && mGroupId == pData->getGroupId();
+}
+
+inline cZoneContactInfoList::cZoneContactInfoList() {
+    initList();
+}
+
+inline bool cZoneContactInfoList::isContact(cZoneContactPairInfo* pData, MtTypedArray<cZoneContactPairInfo> Target) {
+    for (u32 Idx = 0; Idx < Target.length(); Idx++) {
+        if (Target.at(Idx)->isContact(pData)) {
+            return true;
+        }
+    }
+    return false;
+}
+
+inline void* cZoneContactInfoList::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cZoneContactInfoList::DTI)->memAlloc(sz, align, ::cZoneContactInfoList::DTI.::MtDTI::getID());
+}
+
+inline cZoneContactPairInfo::cZoneContactPairInfo() {
+    // unproven
+}
+
+inline cZoneContactInfo* cZoneContactPairInfo::getBasic() {
+    // unproven
+    return &mBasic;
+}
+
+inline cZoneContactInfo* cZoneContactPairInfo::getObject() {
+    // unproven
+    return &mObject;
+}
+
+inline bool cZoneContactPairInfo::isContact(cZoneContactPairInfo* pData) {
+    return mBasic.isSameData(pData->getBasic()) && mObject.isSameData(pData->getObject());
+}
+
+inline void* cZoneContactPairInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cZoneContactPairInfo::DTI)->memAlloc(sz, align, ::cZoneContactPairInfo::DTI.::MtDTI::getID());
+}
+
+inline cZoneListenerMulti::cZoneListenerMulti() {
+    // unproven
+}
+
+inline void* cZoneListenerMulti::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cZoneListenerMulti::DTI)->memAlloc(sz, align, ::cZoneListenerMulti::DTI.::MtDTI::getID());
+}
+
+inline const nZone::cLayoutElement* cZoneMultiListener::getLastHit(u32 idx) const {
+    return idx < mLastHitNum ? mpLastHit[idx].pElement : nullptr;
+}
+
+inline u32 cZoneMultiListener::getLastHitHandle(u32 idx) const {
+    return idx < mLastHitNum ? mpLastHit[idx].Handle : cZoneLayout::INVALID_HANDLE;
+}
+
+inline u32 cZoneMultiListener::getLastHitNum() const {
+    return mLastHitNum;
+}
+
+inline void cZoneMultiListener::setMyPos(const MtVector3& pos) {
+    mCheckPos = pos;
+    mIsLine = false;
+}
+
+inline cZoneMultiListener::stStack::stStack() : pElement(nullptr) {
+    Handle = 0u;
+}
+
+inline cZoneMultiStackNode::cZoneMultiStackNode() {
+    mZoneHandle = ::cZoneLayout::INVALID_HANDLE;
+}
+
+inline u32 cZoneMultiStackNode::getZoneHandle() const {
+    return this->mZoneHandle;
+}
+
+inline void* cZoneMultiStackNode::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cZoneMultiStackNode::DTI)->memAlloc(sz, align, ::cZoneMultiStackNode::DTI.getID());
+}
+
+inline void cZoneMultiStackNode::releaseZone() {
+    if (::cZoneLayout::INVALID_HANDLE != mZoneHandle) {
+        sZone::getInstance()->deleteZoneHandle(mZoneHandle);
+        mZoneHandle = ::cZoneLayout::INVALID_HANDLE;
+    }
+    mRes.releasePtr();
+}
+
+inline void cZoneMultiStackNode::resetZoneContactInfo() {
+    mZoneContactInfoList.initList();
+}
 
 inline void* cZoneContactInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cZoneContactInfo::DTI)->memAlloc(sz, align, ::cZoneContactInfo::DTI.::MtDTI::getID());

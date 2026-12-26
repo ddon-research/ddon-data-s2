@@ -955,7 +955,33 @@ public:
         static void operator delete(void* p_addr, u32 align);
         static void operator delete[](void* p_addr, u32 align);
         cShaderDataMaterialToDefaultColor();
-        virtual ~cShaderDataMaterialToDefaultColor();
+        virtual ~cShaderDataMaterialToDefaultColor() {
+            if (this->mpDiffuseColor != nullptr) {
+                ::operator delete[](static_cast<void*>(this->mpDiffuseColor));
+                this->mpDiffuseColor = nullptr;
+            }
+            if (this->mpSpecularColor != nullptr) {
+                ::operator delete[](static_cast<void*>(this->mpSpecularColor));
+                this->mpSpecularColor = nullptr;
+            }
+            if (this->mpAlbedoBlendColor != nullptr) {
+                ::operator delete[](static_cast<void*>(this->mpAlbedoBlendColor));
+                this->mpAlbedoBlendColor = nullptr;
+            }
+            if (this->mpReflectiveColor != nullptr) {
+                ::operator delete[](static_cast<void*>(this->mpReflectiveColor));
+                this->mpReflectiveColor = nullptr;
+            }
+            if (this->mpEmissionColor != nullptr) {
+                ::operator delete[](static_cast<void*>(this->mpEmissionColor));
+                this->mpEmissionColor = nullptr;
+            }
+            if (this->mpAlbedoColor == nullptr) {
+                return;
+            }
+            ::operator delete[](static_cast<void*>(this->mpAlbedoColor));
+            this->mpAlbedoColor = nullptr;
+        }
         virtual void init(uBaseModel* bm, cBakeModel* pBakeModel, cDDMaterialCtrl* pMaterialCtrl);  // vtable slot 6
         virtual void update();  // vtable slot 7
         virtual void setCommonState(cDDMaterialCtrl::TitleMaterial* pm, rModel* pBaseModel, const u32 index);  // vtable slot 9
@@ -994,6 +1020,7 @@ public:
 public:
     class cShaderDataMaterialColor : public cDDMaterialCtrl::cShaderDataMaterial
     {
+        friend class cDDMaterialCtrl;
     public:
         class MyDTI;
     public:
@@ -2699,11 +2726,22 @@ inline void* cDDMaterialCtrl::cShaderDataAnimationToDefault::operator new(size_t
     return p_addr;
 }
 
+inline cDDMaterialCtrl::cShaderDataAnimationToDefault::~cShaderDataAnimationToDefault() {
+}
+
 inline void* cDDMaterialCtrl::cShaderDataMaterialOldData::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
 inline cDDMaterialCtrl::cShaderDataMaterialOldData::cShaderDataMaterialOldData() {
+    this->mpBAlphaClipThreshold = nullptr;
+}
+
+inline cDDMaterialCtrl::cShaderDataMaterialOldData::~cShaderDataMaterialOldData() {
+    if (this->mpBAlphaClipThreshold == nullptr) {
+        return;
+    }
+    ::operator delete[](static_cast<void*>(this->mpBAlphaClipThreshold));
     this->mpBAlphaClipThreshold = nullptr;
 }
 
@@ -2840,6 +2878,22 @@ inline cDDMaterialCtrl::cShaderDataWaterColor::cShaderDataWaterColor() {
     this->mpDefWaterColorBottom = nullptr;
 }
 
+inline cDDMaterialCtrl::cShaderDataWaterColor::~cShaderDataWaterColor() {
+    if (this->mpDefWaterColorBottom != nullptr) {
+        ::operator delete[](static_cast<void*>(this->mpDefWaterColorBottom));
+        this->mpDefWaterColorBottom = nullptr;
+    }
+    if (this->mpDefReflectiveColor != nullptr) {
+        ::operator delete[](static_cast<void*>(this->mpDefReflectiveColor));
+        this->mpDefReflectiveColor = nullptr;
+    }
+    if (this->mpDefWaterColorTop == nullptr) {
+        return;
+    }
+    ::operator delete[](static_cast<void*>(this->mpDefWaterColorTop));
+    this->mpDefWaterColorTop = nullptr;
+}
+
 inline void* cDDMaterialCtrl::cShaderDataConstantMaterialColor::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -2878,6 +2932,59 @@ inline u32 cDDMaterialCtrl::cShaderDataSdl::getSdlDataNum() {
 
 inline void* cDDMaterialCtrl::cShaderDataSdlData::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline cDDMaterialCtrl::cShaderDataSdlData::cShaderDataSdlData() {
+    this->mTargetMaterialId = 0;
+    this->mVtxDispStart = 0.0f;
+    this->mVtxDispScale = 0.0f;
+    this->mTransparency = 0.0f;
+    this->mShininess = 0.0f;
+    this->mDetailNormalUVScale = 0.0f;
+    this->mDetailNormalPower = 0.0f;
+    this->mUVTransForm2Scale.x = 0.0f;
+    this->mUVTransForm2Scale.y = 0.0f;
+    this->mUVTransForm1Scale.x = 0.0f;
+    this->mUVTransForm1Scale.y = 0.0f;
+    this->mUVTransForm0Scale.x = 0.0f;
+    this->mUVTransForm0Scale.y = 0.0f;
+    this->mUVTransForm2Offset.x = 0.0f;
+    this->mUVTransForm2Offset.y = 0.0f;
+    this->mUVTransForm1Offset.x = 0.0f;
+    this->mUVTransForm1Offset.y = 0.0f;
+    this->mUVTransForm0Offset.x = 0.0f;
+    this->mUVTransForm0Offset.y = 0.0f;
+    this->mVtxDispScale2 = 0.0f;
+    this->mBEmissionFactor = 0.0f;
+    this->mVtxDispStart2 = 0.0f;
+    this->mBBlendMapColor.z = 0.0f;
+    this->mBBlendMapColor.pad_ = 0.0f;
+    this->mBBlendMapColor.x = 0.0f;
+    this->mBBlendMapColor.y = 0.0f;
+    this->mBBlendAlphaThreshold = 0.0f;
+    this->mBAlbedoBlendRate = 0.0f;
+    this->mBAlphaClipThreshold = 0.0f;
+    this->mBBlendAlphaBand = 0.0f;
+    this->mReflectiveColor.z = 0.0f;
+    this->mReflectiveColor.pad_ = 0.0f;
+    this->mReflectiveColor.x = 0.0f;
+    this->mReflectiveColor.y = 0.0f;
+    this->mEmissionColor.z = 0.0f;
+    this->mEmissionColor.pad_ = 0.0f;
+    this->mEmissionColor.x = 0.0f;
+    this->mEmissionColor.y = 0.0f;
+    this->mSpecularColor.z = 0.0f;
+    this->mSpecularColor.pad_ = 0.0f;
+    this->mSpecularColor.x = 0.0f;
+    this->mSpecularColor.y = 0.0f;
+    this->mDiffuseColor.z = 0.0f;
+    this->mDiffuseColor.pad_ = 0.0f;
+    this->mDiffuseColor.x = 0.0f;
+    this->mDiffuseColor.y = 0.0f;
+    this->mAlbedoColor.z = 0.0f;
+    this->mAlbedoColor.pad_ = 0.0f;
+    this->mAlbedoColor.x = 0.0f;
+    this->mAlbedoColor.y = 0.0f;
 }
 
 inline u32 cDDMaterialCtrl::cShaderDataSdlData::getTargetMaterialId() {
@@ -3098,6 +3205,36 @@ inline void* cDDMaterialCtrl::cShaderDataMaterialAlchemyShell::operator new(size
     return p_addr;
 }
 
+inline cDDMaterialCtrl::cShaderDataMaterialAlchemyShell::cShaderDataMaterialAlchemyShell() {
+    this->mAlbedoColor.x = 1.0f;
+    this->mAlbedoColor.y = 1.0f;
+    this->mAlbedoColor.z = 1.0f;
+    this->mAlbedoColor.pad_ = 0.0f;
+    this->mAlbedoBlendColor.x = 1.0f;
+    this->mAlbedoBlendColor.y = 1.0f;
+    this->mAlbedoBlendColor.z = 1.0f;
+    this->mAlbedoBlendColor.w = 1.0f;
+    this->mSpecularColor.x = 1.0f;
+    this->mSpecularColor.y = 1.0f;
+    this->mSpecularColor.z = 1.0f;
+    this->mSpecularColor.pad_ = 0.0f;
+    this->mEmissionColor.x = 1.0f;
+    this->mEmissionColor.y = 1.0f;
+    this->mEmissionColor.z = 1.0f;
+    this->mEmissionColor.pad_ = 0.0f;
+    this->mReflectiveColor.x = 1.0f;
+    this->mReflectiveColor.y = 1.0f;
+    this->mReflectiveColor.z = 1.0f;
+    this->mReflectiveColor.pad_ = 0.0f;
+    this->mAlbedoBlendIntensity = 1.0f;
+    this->mAlbedoIntensity = 1.0f;
+    this->mSpecularIntensity = 1.0f;
+    this->mReflectiveIntensity = 1.0f;
+    this->mEmissionIntensity = 1.0f;
+    this->mPastFrame = 0.0f;
+    this->mLevel = 0;
+}
+
 inline void* cDDMaterialCtrl::cShaderDataMaterialElementEnemyFire::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -3126,11 +3263,511 @@ inline void* cDDMaterialCtrl::cShaderDataMaterialOmBlink::operator new(size_t sz
     return p_addr;
 }
 
+inline cDDMaterialCtrl::cShaderDataMaterialOmBlink::cShaderDataMaterialOmBlink() {
+    this->mPassageFrame = 0.0f;
+    this->mLoopFrame = 30.0f;
+    this->mIntensity = 1.0f;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cBakeModel.h"
+#include "../../XFramework/nDrawMaterialStdEst.h"
 #include "../../XFramework/uBaseModel.h"
 #include "uDDOModel.h"
+
+template <typename T>
+T cDDMaterialCtrl::cShaderDataAnimation::calcCBValue(const T& valueEnd, const T& valueNow, f32 CostFrame) {
+    T valueSet = valueEnd - valueNow;
+    if (CostFrame <= 0.0f) {
+        return valueEnd;
+    }
+    valueSet = valueSet / CostFrame;
+    return valueNow + valueSet;
+}
+
+#include <algorithm>
+#include <string.h>
+inline cDDMaterialCtrl::cShaderDataBloodStain* cDDMaterialCtrl::getBloodStainData() {
+    return static_cast<cShaderDataBloodStain*>(mBaseShaderData.at(3));
+}
+
+inline cDDMaterialCtrl::cShaderDataConstantMaterialColor* cDDMaterialCtrl::getConstantMaterialColor() {
+    // unproven
+    return static_cast<cShaderDataConstantMaterialColor*>(mMaterialData.at(9));
+}
+
+inline cDDMaterialCtrl::cShaderDataBloodStain* cDDMaterialCtrl::getHakuryuStoneData() {
+    return static_cast<cShaderDataBloodStain*>(mBaseShaderData.at(4));
+}
+
+inline cDDMaterialCtrl::cShaderDataMaterialToDefaultColor* cDDMaterialCtrl::getToDefaultData() {
+    return static_cast<cShaderDataMaterialToDefaultColor*>(mMaterialData[0]);
+}
+
+inline void cDDMaterialCtrl::setBakeModel(cBakeModel* pBakeModel) {
+    this->mpBakeModel = pBakeModel;
+}
+
+inline f32 cDDMaterialCtrl::cShaderData::convertRGBtoHLSRev(MtVector3& col, MtColorHLS* RetHLS) {
+    MtVector3 SpeBuff0 = col;
+    f32 Max = std::max(SpeBuff0.x, SpeBuff0.y);
+    Max = std::max(Max, SpeBuff0.z);
+    if (Max > 1.0f) {
+        SpeBuff0 = SpeBuff0 * (1.0f / Max);
+    } else {
+        Max = 1.0f;
+    }
+    MtColorF SpeBuff1(SpeBuff0.x, SpeBuff0.y, SpeBuff0.z);
+    MtColorHLS SpeBuff2 = MtColorHLS::fromRGB(SpeBuff1);
+    *RetHLS = SpeBuff2;
+    return Max;
+}
+
+inline cDDMaterialCtrl::TitleMaterial* cDDMaterialCtrl::cShaderData::getMaterial(u32 index) {
+    nDraw::Material* mrl;
+    if (mpBakeModel != nullptr) {
+        mrl = mpBakeModel->getMaterial(index);
+    } else {
+        mrl = mpOwner->getMaterial(index);
+    }
+    return (mrl != nullptr && mrl->cast(TitleMaterial::DTI) != nullptr) ? static_cast<TitleMaterial*>(mrl) : nullptr;
+}
+
+inline u32 cDDMaterialCtrl::cShaderData::getMaterialNum() {
+    if (mpBakeModel != nullptr) {
+        return mpBakeModel->getMaterialNum();
+    }
+    if (mpOwner != nullptr) {
+        return mpOwner->getMaterialNum();
+    }
+    return 0;
+}
+
+inline cDDMaterialCtrl* cDDMaterialCtrl::cShaderData::getRootMaterialCtrl() {
+    return mpMaterialCtrl;
+}
+
+inline bool cDDMaterialCtrl::cShaderData::isLastMaterial(cDDMaterialCtrl::TitleMaterial* pm) {
+    return getMaterial(getMaterialNum() - 1) == pm;
+}
+
+inline void cDDMaterialCtrl::cShaderData::setCacheFlag(bool set) {
+    mIsCacheNone = set;
+}
+
+inline const nDraw::Material* cDDMaterialCtrl::cShaderDataAnimation::getResMaterial(cDDMaterialCtrl::TitleMaterial* pm, rModel* pBaseModel, const u32 index) {
+    return pBaseModel->getMaterial(index);
+}
+
+inline s32 cDDMaterialCtrl::cShaderDataAnimation::cAnimData::getCostFrame() {
+    return static_cast<s32>(mCostFrame);
+}
+
+inline u32 cDDMaterialCtrl::cShaderDataAnimation::cAnimData::getMaterialId() {
+    // unproven
+    return this->mMaterialId;
+}
+
+inline MT_STR cDDMaterialCtrl::cShaderDataAnimation::cAnimData::getNextAnimationName() {
+    return this->mAnimName;
+}
+
+inline s32 cDDMaterialCtrl::cShaderDataAnimation::cAnimData::getStartFrame() {
+    return static_cast<s32>(mStartFrame);
+}
+
+inline void cDDMaterialCtrl::cShaderDataAnimation::cAnimData::setCostFrame(f32 set) {
+    this->mCostFrame = set;
+}
+
+inline void cDDMaterialCtrl::cShaderDataAnimation::cAnimData::setMaterialId(u32 set) {
+    this->mMaterialId = set;
+}
+
+inline void cDDMaterialCtrl::cShaderDataAnimation::cAnimData::setNextAnimationName(MT_CTSTR AnimName) {
+    strcpy(this->mAnimName, AnimName);
+}
+
+inline void cDDMaterialCtrl::cShaderDataAnimation::cAnimData::setStartFrame(f32 set) {
+    this->mStartFrame = set;
+}
+
+inline cDDMaterialCtrl::cShaderDataAnimationToDefault::cShaderDataAnimationToDefault() {
+    // unproven
+}
+
+inline void* cDDMaterialCtrl::cShaderDataAnimationToDefault::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cDDMaterialCtrl::cShaderDataAnimationToDefault::DTI)->memAlloc(sz, align, ::cDDMaterialCtrl::cShaderDataAnimationToDefault::DTI.::MtDTI::getID());
+}
+
+inline cDDMaterialCtrl::cShaderDataConstantMaterialColor::cShaderDataConstantMaterialColor() {
+    // unproven
+}
+
+inline void* cDDMaterialCtrl::cShaderDataConstantMaterialColor::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cDDMaterialCtrl::cShaderDataConstantMaterialColor::DTI)->memAlloc(sz, align, ::cDDMaterialCtrl::cShaderDataConstantMaterialColor::DTI.::MtDTI::getID());
+}
+
+inline cDDMaterialCtrl::cShaderDataFire::cShaderDataFire() {
+    MtFloat2 SetUVOffset = MtFloat2::Zero;
+    setApplicateA(0.5f);
+    setFactorN(0.5f);
+    setFactorS(0.5f);
+    setUVOffset(SetUVOffset);
+    setUVScale(1.0f);
+    mPassageFrame = 0.0f;
+    mLoopFrame = 20.0f;
+    setStatusAilmentsTexture(static_cast<sEffectExt*>(sEffect::getInstance())->getStatusAilmentsTextureData(sEffectExt::FIRE));
+}
+
+inline void* cDDMaterialCtrl::cShaderDataFire::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cDDMaterialCtrl::cShaderDataFire::DTI)->memAlloc(sz, align, ::cDDMaterialCtrl::cShaderDataFire::DTI.::MtDTI::getID());
+}
+
+inline cDDMaterialCtrl::cShaderDataFreeze::cShaderDataFreeze() {
+    MtFloat2 SetUVOffset = MtFloat2::Zero;
+    setApplicateA(0.5f);
+    setFactorN(0.5f);
+    setFactorS(0.5f);
+    setUVOffset(SetUVOffset);
+    setUVScale(1.0f);
+    setStatusAilmentsTexture(static_cast<sEffectExt*>(sEffect::getInstance())->getStatusAilmentsTextureData(sEffectExt::FREEZE));
+}
+
+inline void* cDDMaterialCtrl::cShaderDataFreeze::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cDDMaterialCtrl::cShaderDataFreeze::DTI)->memAlloc(sz, align, ::cDDMaterialCtrl::cShaderDataFreeze::DTI.::MtDTI::getID());
+}
+
+inline cDDMaterialCtrl::cShaderDataGeneral::cShaderDataGeneral() {
+    MtFloat2 SetUVOffset = MtFloat2::Zero;
+    setApplicateA(0.5f);
+    setFactorN(0.5f);
+    setFactorS(0.5f);
+    setUVOffset(SetUVOffset);
+    setUVScale(1.0f);
+    mUVScrSpeed = 0.008f;
+    setStatusAilmentsTexture(static_cast<sEffectExt*>(sEffect::getInstance())->getStatusAilmentsTextureData(sEffectExt::GENERAL));
+}
+
+inline void* cDDMaterialCtrl::cShaderDataGeneral::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cDDMaterialCtrl::cShaderDataGeneral::DTI)->memAlloc(sz, align, ::cDDMaterialCtrl::cShaderDataGeneral::DTI.::MtDTI::getID());
+}
+
+inline cDDMaterialCtrl::cShaderDataGold::cShaderDataGold() {
+    MtFloat2 SetUVOffset = MtFloat2::Zero;
+    setApplicateA(0.5f);
+    setFactorN(0.5f);
+    setFactorS(0.5f);
+    setUVOffset(SetUVOffset);
+    setUVScale(1.5f);
+    mPassageFrame = 0.0f;
+    MAX_FRAME = 300.0f;
+    setStatusAilmentsTexture(static_cast<sEffectExt*>(sEffect::getInstance())->getStatusAilmentsTextureData(sEffectExt::GOLD));
+}
+
+inline void* cDDMaterialCtrl::cShaderDataGold::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cDDMaterialCtrl::cShaderDataGold::DTI)->memAlloc(sz, align, ::cDDMaterialCtrl::cShaderDataGold::DTI.::MtDTI::getID());
+}
+
+inline void cDDMaterialCtrl::cShaderDataGold::setPassageFrame(f32 set) {
+    mPassageFrame = set;
+}
+
+inline cDDMaterialCtrl::cShaderDataMaterialColor::cShaderDataMaterialColor() {
+    mTargetAll = true;
+    mDiffuseColorRate = 0.0f;
+    mSpecularColorRate = 0.0f;
+    mDiffuseColor = MtVector4(MtVector3::Zero, 1.0f);
+    mSpecularColor = MtVector4(MtVector3::Zero, 1.0f);
+}
+
+inline void cDDMaterialCtrl::cShaderDataMaterialColor::setDiffuse(const MtVector4& color, f32 rate) {
+    // unproven
+    mDiffuseColor = color;
+    mDiffuseColorRate = rate;
+    setCacheFlag(true);
+}
+
+inline void cDDMaterialCtrl::cShaderDataMaterialElementEnemy::setEmissionColorHLS(MtColorHLS set) {
+    MtColor ColRGB = set.toRGB();
+    mEmissionColor = MtVector3(ColRGB.r, ColRGB.g, ColRGB.b);
+}
+
+inline void cDDMaterialCtrl::cShaderDataMaterialElementEnemy::setEndEmissionIntensity(f32 set) {
+    mEndEmissionIntensity = set;
+}
+
+inline cDDMaterialCtrl::cShaderDataMaterialEnchant::cShaderDataMaterialEnchant() : mFoundationAlbedoBlendColor(1.0f, 1.0f, 1.0f, 1.0f), mFoundationSpecularColor(1.0f, 1.0f, 1.0f), mFoundationReflectiveColor(1.0f, 1.0f, 1.0f), mFoundationEmissionColor(1.0f, 1.0f, 1.0f) {
+    mPassageFrame = 0.0f;
+}
+
+inline f32 cDDMaterialCtrl::cShaderDataMaterialEnchant::getPassageFrame() {
+    return mPassageFrame;
+}
+
+inline MtVector3 cDDMaterialCtrl::cShaderDataMaterialEnchant::makeEnchantColor(cDDMaterialCtrl::cShaderDataMaterialEnchant::CALC_DATA_TABLEv3* cdt) {
+    MtColorF StaColColF = cdt->StaColHLS.toRGB();
+    MtVector3 StaColRGB(StaColColF.r, StaColColF.g, StaColColF.b);
+    f32 Judge = std::max(std::max(StaColColF.r, StaColColF.g), StaColColF.b);
+    f32 PassageFrame = getPassageFrame();
+    if (Judge == 0.0f && PassageFrame == 0.0f) {
+        PassageFrame += 1.0f;
+    }
+    MtColorF Buffer = cdt->EndColHLS.toRGB();
+    MtVector3 EndColor(Buffer.r, Buffer.g, Buffer.b);
+    MtVector3 StaColor = StaColRGB;
+    f32 HUseFrame = 30.0f;
+    MtVector3 AddColor = (EndColor - StaColor) * (1.0f / HUseFrame);
+    MtVector3 SetColor;
+    if (PassageFrame >= HUseFrame) {
+        SetColor = EndColor - AddColor * (PassageFrame - HUseFrame);
+    } else {
+        SetColor = StaColor + AddColor * PassageFrame;
+    }
+    f32 SetInt = cdt->EndIntensity - cdt->StaIntensity;
+    SetInt *= 1.0f / HUseFrame;
+    if (PassageFrame >= HUseFrame) {
+        SetInt = cdt->EndIntensity - SetInt * (PassageFrame - HUseFrame);
+    } else {
+        SetInt = cdt->StaIntensity + SetInt * PassageFrame;
+    }
+    return SetColor * SetInt;
+}
+
+inline MtVector4 cDDMaterialCtrl::cShaderDataMaterialEnchant::makeEnchantColor(cDDMaterialCtrl::cShaderDataMaterialEnchant::CALC_DATA_TABLEv4* cdt) {
+    CALC_DATA_TABLEv3 cdt3;
+    cdt3.EndColHLS = cdt->EndColHLS;
+    cdt3.StaColHLS = cdt->StaColHLS;
+    cdt3.EndIntensity = cdt->EndIntensity;
+    cdt3.StaIntensity = cdt->StaIntensity;
+    MtVector4 ret(makeEnchantColor(&cdt3), 1.0f);
+    return ret;
+}
+
+inline void* cDDMaterialCtrl::cShaderDataMaterialEnchant::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cDDMaterialCtrl::cShaderDataMaterialEnchant::DTI)->memAlloc(sz, align, ::cDDMaterialCtrl::cShaderDataMaterialEnchant::DTI.::MtDTI::getID());
+}
+
+inline void cDDMaterialCtrl::cShaderDataMaterialEnchant::setFoundationAlbedoBlendColor(MtVector4& set) {
+    mFoundationAlbedoBlendColor = set;
+}
+
+inline void cDDMaterialCtrl::cShaderDataMaterialEnchant::setFoundationEmissionColor(MtVector3& set) {
+    mFoundationEmissionColor = set;
+}
+
+inline void cDDMaterialCtrl::cShaderDataMaterialEnchant::setFoundationReflectiveColor(MtVector3& set) {
+    mFoundationReflectiveColor = set;
+}
+
+inline void cDDMaterialCtrl::cShaderDataMaterialEnchant::setFoundationSpecularColor(MtVector3& set) {
+    mFoundationSpecularColor = set;
+}
+
+inline cDDMaterialCtrl::cShaderDataMaterialEnchantCraft::cShaderDataMaterialEnchantCraft() {
+    mAlbedoBlendColor = MtVector4::Identity;
+    mEmissionColor = MtVector4::Identity;
+    mChangeFrame = 20.0f;
+    mStayFrame = 40.0f;
+    mPastFrame = 0.0f;
+    mAlbedoIntensity = 6.0f;
+    mEmissionIntensity = 80.0f;
+}
+
+inline void* cDDMaterialCtrl::cShaderDataMaterialEnchantCraft::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cDDMaterialCtrl::cShaderDataMaterialEnchantCraft::DTI)->memAlloc(sz, align, ::cDDMaterialCtrl::cShaderDataMaterialEnchantCraft::DTI.::MtDTI::getID());
+}
+
+inline void cDDMaterialCtrl::cShaderDataMaterialEnchantCraft::setAlbedoBlendColor(MtColorHLS Color) {
+    f32 Scal = mAlbedoIntensity / 255.0f;
+    MtColor ColRGB = Color.toRGB();
+    mAlbedoBlendColor = MtVector4(Scal * ColRGB.r, Scal * ColRGB.g, Scal * ColRGB.b, 1.0f);
+}
+
+inline void cDDMaterialCtrl::cShaderDataMaterialEnchantCraft::setEmissionColor(MtColorHLS Color) {
+    f32 Scal = mEmissionIntensity / 255.0f;
+    MtColor ColRGB = Color.toRGB();
+    mEmissionColor = MtVector3(Scal * ColRGB.r, Scal * ColRGB.g, Scal * ColRGB.b);
+}
+
+inline void cDDMaterialCtrl::cShaderDataMaterialEnchantCraft::setEmissionIntensity(f32 set) {
+    mEmissionIntensity = set;
+}
+
+inline void cDDMaterialCtrl::cShaderDataMaterialEnchantCraftDark::setAlbedoColor(MtColorHLS Color) {
+    f32 Scal = mAlbedoIntencity / 255.0f;
+    MtColor ColRGB = Color.toRGB();
+    mAlbedoColor = MtVector3(Scal * ColRGB.r, Scal * ColRGB.g, Scal * ColRGB.b);
+}
+
+inline void cDDMaterialCtrl::cShaderDataMaterialEnchantCraftDark::setReflectiveColor(MtColorHLS Color) {
+    f32 Scal = mReflectiveIntencity / 255.0f;
+    MtColor ColRGB = Color.toRGB();
+    mReflectiveColor = MtVector3(Scal * ColRGB.r, Scal * ColRGB.g, Scal * ColRGB.b);
+}
+
+inline void cDDMaterialCtrl::cShaderDataMaterialEnchantCraftDark::setSpecularColor(MtColorHLS Color) {
+    f32 Scal = mSpecularIntencity / 255.0f;
+    MtColor ColRGB = Color.toRGB();
+    mSpecularColor = MtVector4(Scal * ColRGB.r, Scal * ColRGB.g, Scal * ColRGB.b, 1.0f);
+}
+
+inline cDDMaterialCtrl::cShaderDataMaterialEnchantDark::cShaderDataMaterialEnchantDark() {
+    mFoundationAlbedoColor = MtVector3(1.0f, 1.0f, 1.0f);
+}
+
+inline MtVector3 cDDMaterialCtrl::cShaderDataMaterialEnchantDark::getFoundationAlbedoColor() {
+    return mFoundationAlbedoColor;
+}
+
+inline void* cDDMaterialCtrl::cShaderDataMaterialEnchantDark::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cDDMaterialCtrl::cShaderDataMaterialEnchantDark::DTI)->memAlloc(sz, align, ::cDDMaterialCtrl::cShaderDataMaterialEnchantDark::DTI.::MtDTI::getID());
+}
+
+inline void cDDMaterialCtrl::cShaderDataMaterialEnchantDark::setFoundationAlbedoColor(MtVector3& set) {
+    mFoundationAlbedoColor = set;
+}
+
+inline void* cDDMaterialCtrl::cShaderDataMaterialEnchantFire::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cDDMaterialCtrl::cShaderDataMaterialEnchantFire::DTI)->memAlloc(sz, align, ::cDDMaterialCtrl::cShaderDataMaterialEnchantFire::DTI.::MtDTI::getID());
+}
+
+inline void* cDDMaterialCtrl::cShaderDataMaterialEnchantHoly::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cDDMaterialCtrl::cShaderDataMaterialEnchantHoly::DTI)->memAlloc(sz, align, ::cDDMaterialCtrl::cShaderDataMaterialEnchantHoly::DTI.::MtDTI::getID());
+}
+
+inline void* cDDMaterialCtrl::cShaderDataMaterialEnchantIce::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cDDMaterialCtrl::cShaderDataMaterialEnchantIce::DTI)->memAlloc(sz, align, ::cDDMaterialCtrl::cShaderDataMaterialEnchantIce::DTI.::MtDTI::getID());
+}
+
+inline void* cDDMaterialCtrl::cShaderDataMaterialEnchantThunder::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cDDMaterialCtrl::cShaderDataMaterialEnchantThunder::DTI)->memAlloc(sz, align, ::cDDMaterialCtrl::cShaderDataMaterialEnchantThunder::DTI.::MtDTI::getID());
+}
+
+inline void cDDMaterialCtrl::cShaderDataMaterialToDefaultColor::setEndFrame(f32 set) {
+    mEndFrame = set;
+}
+
+inline cDDMaterialCtrl::cShaderDataOutline::cShaderDataOutline() {
+    mBlendType = 0;
+    mColorType = 0;
+    mOColor = MtVector4(0.95f, 0.85f, 0.5f, 1.0f);
+    mIColor = MtVector4(0.15f, 0.25f, 0.75f, 1.0f);
+    mBalanceOffset = 0.0f;
+    mBalanceScale = 1.0f;
+    mBalance = 5.0f;
+}
+
+inline MtAllocator* cDDMaterialCtrl::cShaderDataOutline::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cDDMaterialCtrl::cShaderDataOutline::DTI);
+}
+
+inline void* cDDMaterialCtrl::cShaderDataOutline::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cDDMaterialCtrl::cShaderDataOutline::DTI.getID());
+}
+
+inline cDDMaterialCtrl::cShaderDataOutlineOn::cShaderDataOutlineOn() {
+    // unproven
+}
+
+inline MtAllocator* cDDMaterialCtrl::cShaderDataOutlineOn::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cDDMaterialCtrl::cShaderDataOutlineOn::DTI);
+}
+
+inline void* cDDMaterialCtrl::cShaderDataOutlineOn::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cDDMaterialCtrl::cShaderDataOutlineOn::DTI.getID());
+}
+
+inline cDDMaterialCtrl::cShaderDataSdl::cShaderDataSdl() : mTargetMaterialAll(false), mTargetChildAll(false), mUVTransformEnable(false) {
+}
+
+inline void* cDDMaterialCtrl::cShaderDataSdl::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cDDMaterialCtrl::cShaderDataSdl::DTI)->memAlloc(sz, align, ::cDDMaterialCtrl::cShaderDataSdl::DTI.::MtDTI::getID());
+}
+
+inline cDDMaterialCtrl::cShaderDataStatusAilments::cShaderDataStatusAilments() {
+    mApplicateA = 0.0f;
+    mFactorN = 0.0f;
+    mFactorS = 0.0f;
+    mUVOffset = MtFloat2::One;
+    mUVScale = 1.0f;
+    mResetFactorS = 0.0f;
+    setStatusAilmentsTexture(static_cast<sEffectExt*>(sEffect::getInstance())->getStatusAilmentsTextureData(sEffectExt::FREEZE));
+    mIsEnd = false;
+}
+
+inline MtFloat2 cDDMaterialCtrl::cShaderDataStatusAilments::getUVOffset() {
+    return mUVOffset;
+}
+
+inline void* cDDMaterialCtrl::cShaderDataStatusAilments::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cDDMaterialCtrl::cShaderDataStatusAilments::DTI)->memAlloc(sz, align, ::cDDMaterialCtrl::cShaderDataStatusAilments::DTI.::MtDTI::getID());
+}
+
+inline void cDDMaterialCtrl::cShaderDataStatusAilments::setApplicateA(f32 set) {
+    this->mApplicateA = set;
+}
+
+inline void cDDMaterialCtrl::cShaderDataStatusAilments::setFactorN(f32 set) {
+    this->mFactorN = set;
+}
+
+inline void cDDMaterialCtrl::cShaderDataStatusAilments::setResetFactorS(f32 set) {
+    mResetFactorS = set;
+}
+
+inline void cDDMaterialCtrl::cShaderDataStatusAilments::setStatusAilmentsTexture(sEffectExt::cStatusAilmentsTexture* set) {
+    this->mpTexture = set;
+}
+
+inline void cDDMaterialCtrl::cShaderDataStatusAilments::setUVOffset(MtFloat2& set) {
+    this->mUVOffset = set;
+}
+
+inline void cDDMaterialCtrl::cShaderDataStatusAilments::setUVScale(f32 set) {
+    this->mUVScale = set;
+}
+
+inline cDDMaterialCtrl::cShaderDataStone::cShaderDataStone() {
+    MtFloat2 SetUVOffset = MtFloat2::Zero;
+    setApplicateA(0.5f);
+    setFactorN(0.5f);
+    setFactorS(0.5f);
+    setUVOffset(SetUVOffset);
+    setUVScale(1.5f);
+    mPassageFrame = 0.0f;
+    MAX_FRAME = 300.0f;
+    setStatusAilmentsTexture(static_cast<sEffectExt*>(sEffect::getInstance())->getStatusAilmentsTextureData(sEffectExt::STONE));
+}
+
+inline void* cDDMaterialCtrl::cShaderDataStone::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cDDMaterialCtrl::cShaderDataStone::DTI)->memAlloc(sz, align, ::cDDMaterialCtrl::cShaderDataStone::DTI.::MtDTI::getID());
+}
+
+inline void cDDMaterialCtrl::cShaderDataStone::setPassageFrame(f32 set) {
+    mPassageFrame = set;
+}
+
+inline cDDMaterialCtrl::cShaderDataWetOil::cShaderDataWetOil() {
+    MtFloat2 SetUVOffset;
+    SetUVOffset.x = 1.5f;
+    SetUVOffset.y = 1.5f;
+    setApplicateA(0.5f);
+    setFactorN(0.5f);
+    setFactorS(0.5f);
+    setUVOffset(SetUVOffset);
+    setUVScale(1.0f);
+    mDefApplicateA = 0.5f;
+    mDefFactorN = 0.5f;
+    mUVScrSpeed = -0.008f;
+    setStatusAilmentsTexture(static_cast<sEffectExt*>(sEffect::getInstance())->getStatusAilmentsTextureData(sEffectExt::OIL_WET));
+}
+
+inline void* cDDMaterialCtrl::cShaderDataWetOil::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cDDMaterialCtrl::cShaderDataWetOil::DTI)->memAlloc(sz, align, ::cDDMaterialCtrl::cShaderDataWetOil::DTI.::MtDTI::getID());
+}
 
 inline MtAllocator* cDDMaterialCtrl::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cDDMaterialCtrl::DTI);
@@ -3369,6 +4006,10 @@ inline void cDDMaterialCtrl::cShaderDataSdl::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cDDMaterialCtrl::cShaderDataSdl::DTI)->memFree(p_addr);
 }
 
+inline void* cDDMaterialCtrl::cShaderDataSdlData::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cDDMaterialCtrl::cShaderDataSdlData::DTI)->memAlloc(sz, align, ::cDDMaterialCtrl::cShaderDataSdlData::DTI.::MtDTI::getID());
+}
+
 inline void cDDMaterialCtrl::cShaderDataSdlData::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cDDMaterialCtrl::cShaderDataSdlData::DTI)->memFree(p_addr);
 }
@@ -3417,6 +4058,10 @@ inline void cDDMaterialCtrl::cShaderDataMaterialEnchantCraftDark::operator delet
     ::MtMemoryAllocator::getAllocator(::cDDMaterialCtrl::cShaderDataMaterialEnchantCraftDark::DTI)->memFree(p_addr);
 }
 
+inline void* cDDMaterialCtrl::cShaderDataMaterialAlchemyShell::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cDDMaterialCtrl::cShaderDataMaterialAlchemyShell::DTI)->memAlloc(sz, align, ::cDDMaterialCtrl::cShaderDataMaterialAlchemyShell::DTI.::MtDTI::getID());
+}
+
 inline void cDDMaterialCtrl::cShaderDataMaterialAlchemyShell::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cDDMaterialCtrl::cShaderDataMaterialAlchemyShell::DTI)->memFree(p_addr);
 }
@@ -3438,7 +4083,10 @@ inline void cDDMaterialCtrl::cShaderDataMaterialElementEnemy::operator delete(vo
 }
 
 inline cDDMaterialCtrl::cShaderDataMaterialElementEnemy::cShaderDataMaterialElementEnemy() {
-    this->mEmissionColor = ::MtVector3::Zero;
+    this->mEmissionColor.x = ::MtVector3::Zero.x;
+    this->mEmissionColor.y = ::MtVector3::Zero.y;
+    this->mEmissionColor.z = ::MtVector3::Zero.z;
+    this->mEmissionColor.pad_ = 0.0f;
     this->mStartEmissionIntensity = 10.0f;
     this->mEndEmissionIntensity = 40.0f;
     this->mPastFrame = 0.0f;
@@ -3476,6 +4124,10 @@ inline void* cDDMaterialCtrl::cShaderDataMaterialElementEnemyDark::operator new(
 
 inline void cDDMaterialCtrl::cShaderDataMaterialElementEnemyDark::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cDDMaterialCtrl::cShaderDataMaterialElementEnemyDark::DTI)->memFree(p_addr);
+}
+
+inline void* cDDMaterialCtrl::cShaderDataMaterialOmBlink::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cDDMaterialCtrl::cShaderDataMaterialOmBlink::DTI)->memAlloc(sz, align, ::cDDMaterialCtrl::cShaderDataMaterialOmBlink::DTI.::MtDTI::getID());
 }
 
 inline void cDDMaterialCtrl::cShaderDataMaterialOmBlink::operator delete(void* p_addr) {

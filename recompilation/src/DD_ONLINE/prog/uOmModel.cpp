@@ -1,19 +1,14 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uOmModel.h"
-#include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
 #include "../../MT/MtDTI.h"
-#include "../../MT/MtEaseCurve.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtProfiler.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
-#include "../../MT/MtRandom.h"
-#include "aStage.h"
-#include "../../XFramework/cArea.h"
 #include "cComponentManager.h"
 #include "cDDMaterialCtrl.h"
 #include "cHitInfoAfter.h"
@@ -38,24 +33,22 @@
 #include "cpShlShotCtrl.h"
 #include "cpTalk.h"
 #include "cpTransparencyCtrl.h"
-#include "../../generated/shared/nDDOMath.h"
 #include "../../generated/shared/nDDOModel.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nLayout.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rAttackParam.h"
-#include "../../XFramework/rEffectList.h"
 #include "../../XFramework/rGUIMessage.h"
 #include "rHeadCtrl.h"
 #include "../../XFramework/rModel.h"
 #include "rOmParam.h"
-#include "../../XFramework/rSoundRequest.h"
 #include "sArchiveManager.h"
 #include "../../XFramework/sArea.h"
 #include "sAreaExt.h"
 #include "sChat.h"
 #include "../../XFramework/sCollision.h"
 #include "sControlManager.h"
-#include "../../XFramework/sEffect.h"
-#include "sEnemyManager.h"
 #include "sEventManager.h"
 #include "sFlag.h"
 #include "../../XFramework/sGUI.h"
@@ -64,19 +57,11 @@
 #include "sOmManager.h"
 #include "sPlayerManager.h"
 #include "sQuestManagerExt.h"
-#include "../../XFramework/sResource.h"
-#include "../../XFramework/sSound.h"
-#include "sSoundExt.h"
-#include "../../XFramework/sUnit.h"
 #include "sWeatherManager.h"
-#include "sWorldOffset.h"
-#include "../../XFramework/uBaseEffect.h"
 #include "../../XFramework/uBaseModel.h"
-#include "uCharacter.h"
 #include "uControl.h"
 #include "../../XFramework/uCoord.h"
 #include "uDDOModel.h"
-#include "../../XFramework/uEffect.h"
 #include "uHuman.h"
 #include "../../XFramework/uModel.h"
 #include "uPlayer.h"
@@ -210,9 +195,14 @@ void uOmModel::setActiveEfcSbc(bool f) {
     mOmComp.mpOmControl->setActiveEfcSbc(f);
 }
 
-__attribute__((weak)) sCollision::SBC_HANDLE uOmModel::getSBCHandle(u32 type, u32 index) {
-    DDON_STUB("uOmModel::getSBCHandle")
-    return {};
+sCollision::SBC_HANDLE uOmModel::getSBCHandle(u32 type, u32 index) {
+    if (type < 2 && index < 2) {
+        cOmControl* pctrl = getOmCtrl();
+        if (pctrl != nullptr) {
+            return pctrl->mhSbc[type][index];
+        }
+    }
+    return 0xffffffff;
 }
 
 __attribute__((weak)) void uOmModel::callbackDamage(cHitInfo* pHitLocalInfo) {
@@ -229,7 +219,6 @@ void uOmModel::callbackCheck(cHitInfo* pHitInfo) {
 }
 
 void uOmModel::callbackChecked(cHitInfo* pHitInfo) {
-    // Approximate from the ELF
     this->uDDOModel::callbackChecked(pHitInfo);
     cOmControl* pctrl = mOmComp.mpOmControl;
     if (pctrl == nullptr) {
@@ -286,7 +275,6 @@ void uOmModel::makeHitSeInfo_Attack(cDamageSeInfo* pSeInfo) {
 }
 
 void uOmModel::makeOcdAttackInfo(cHitInfoAfter* pHitInfo) {
-    // Approximate from the ELF
     if (pHitInfo == nullptr) {
         return;
     }
@@ -312,7 +300,6 @@ void uOmModel::makeOcdAttackInfo(cHitInfoAfter* pHitInfo) {
 }
 
 void uOmModel::makeOcdAttackInfoShl(cHitInfoAfter* pHitInfo) {
-    // Approximate from the ELF
     if (pHitInfo == nullptr) {
         return;
     }
@@ -407,11 +394,6 @@ ItemGetInfo* uOmModel::getItemGetInfo(u32 idx) {
     }
 }
 
-__attribute__((weak)) bool uOmModel::isAQCDraw() {
-    DDON_STUB("uOmModel::isAQCDraw")
-    return {};
-}
-
 u32 uOmModel::getHitLightToModel() {
     return 4;
 }
@@ -421,9 +403,20 @@ __attribute__((weak)) void uOmModel::shotShl() {
     /* stub */
 }
 
-__attribute__((weak)) void uOmModel::shotShl(const MtVector3& pos) {
-    DDON_STUB("uOmModel::shotShl")
-    /* stub */
+void uOmModel::shotShl(const MtVector3& pos) {
+    if (mGuardComponent.mpShlShotCtrl == nullptr) {
+        return;
+    }
+    const cOmParam* pparam = getOmParam();
+    if (pparam == nullptr) {
+        return;
+    }
+    getShlShotCtrlPtr()->setShlParamList(sOmManager::getInstance()->mprShlParamList);
+    cpShlShotCtrl::cShlShotReqInfo info;
+    info.mPos = pos;
+    info.mShotGroup = pparam->mShotGroup;
+    info.mShotIndex = 0;
+    getShlShotCtrlPtr()->requestShotShell(info, false);
 }
 
 __attribute__((weak)) void uOmModel::moveHead() {
@@ -437,74 +430,6 @@ uOmModel::MyDTI uOmModel::DTI("uOmModel", &::uDDOModel::DTI, 14384ul, 0u, 0u);
 
 MtObject* uOmModel::MyDTI::newInstance() const {
     return new (16u) uOmModel;
-}
-
-const MtDTI& uOmShell::getDTI() const {
-    return uOmShell::DTI;
-}
-
-uOmShell::~uOmShell() {
-}
-
-__attribute__((weak)) void uOmShell::setup() {
-    DDON_STUB("uOmShell::setup")
-    /* stub */
-}
-
-__attribute__((weak)) void uOmShell::move() {
-    DDON_STUB("uOmShell::move")
-    /* stub */
-}
-
-void uOmShell::kill() {
-    // Approximate from the ELF
-    rSoundRequest* prsrq = static_cast<rSoundRequest*>(sResource::getInstance()->create(rSoundRequest::DTI, "sound\\se\\om\\om603000\\om603000", 1u));
-    static_cast<sSoundExt*>(sSound::getInstance())->keyOffSe(prsrq, 65u, reinterpret_cast<const uintptr>(this), sSoundExt::SE_SEARCH_KEY_ALL);
-    if (prsrq != nullptr) {
-        prsrq->release();
-    }
-    if ((((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16)) >> 8) & 32u) != 0) {
-        return;
-    }
-    if ((mBeFlag - 1u) <= 1u) {
-        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16)) & 0xFFFFFFF8u) | 3u;
-    }
-}
-
-void uOmShell::createProperty(MtPropertyList& s) {
-    this->uModel::createProperty(s);
-}
-
-MtUI* uOmShell::createUI(MtProperty& prop) {
-    return this->uModel::createUI(prop);
-}
-
-void uOmShell::updatePtr() {
-    if (mpuFx != nullptr) {
-        if (!mpuFx->isEnable()) {
-            mpuFx = nullptr;
-        }
-    }
-    if (mpCtrl == nullptr) {
-        return;
-    }
-    if (mpCtrl->isEnableCtrl()) {
-        return;
-    }
-    mpCtrl = nullptr;
-}
-
-u32 uOmShell::getHitLightToModel() {
-    return 1;
-}
-
-inline uOmShell::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uOmShell::MyDTI uOmShell::DTI("uOmShell", &::uModel::DTI, 8112ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uOmShell::MyDTI::newInstance() const {
-    DDON_STUB("uOmShell::MyDTI::newInstance")
-    return nullptr;
 }
 
 const MtDTI& uOmSimple::getDTI() const {

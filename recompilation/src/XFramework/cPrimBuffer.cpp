@@ -35,7 +35,7 @@ MtUI* cPrimBuffer::createUI(MtProperty& prop) {
     return nullptr;
 }
 
-__attribute__((weak)) void cPrimBuffer::createProperty(MtPropertyList& prop_list) {
+void cPrimBuffer::createProperty(MtPropertyList& prop_list) {
 }
 
 void cPrimBuffer::resetBuffer() {
@@ -45,9 +45,13 @@ void cPrimBuffer::resetBuffer() {
     mpAllocVB = nullptr;
 }
 
-__attribute__((weak)) void cPrimBuffer::reserveBuffer(u32 size) {
-    DDON_STUB("cPrimBuffer::reserveBuffer")
-    /* stub */
+void cPrimBuffer::reserveBuffer(u32 size) {
+    void* ptr = nullptr;
+    mVBSize = sPrimitive::mpInstance->reserveBuffer(&ptr, size);
+    void* t0 = mVBSize != 0 ? ptr : nullptr;
+    mpCurrentVB = t0;
+    mpAllocVB = t0;
+    mUsedVBSize = 0;
 }
 
 inline cPrimBuffer::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

@@ -172,6 +172,22 @@ inline uGUIJobExam::cTaskData::~cTaskData() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline uGUIJobExam::cDispData::cDispData() {
+    mpOwner = nullptr;
+    mTaskNum = 0u;
+}
+
+inline uGUIJobExam::cTaskData::cTaskData() : mpOwner(nullptr), mComplateFlag(false), mProgressNum(0u), mComplateNum(1u), mTargetID(0u), mTargetRank(0u), mConditionType(0), mpInstFixTaskCheck(nullptr) {
+}
+
+inline void uGUIJobExam::cTaskData::setDispFlag(bool set) {
+    mpInstFixTaskCheck->setVisible(set);
+}
+
+inline void uGUIJobExam::cTaskData::setExecuteFlag(bool set) {
+    mpInstFixTaskCheck->setExecute(set);
+}
+
 inline MtAllocator* uGUIJobExam::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIJobExam::DTI);
 }

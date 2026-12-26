@@ -258,12 +258,18 @@ inline cShlParamJob08Cs12Homing::cShlParamJob08Cs12Homing() : maxHit(0u), finish
     }
 }
 
+inline cShlParamJob08Cs12Homing::~cShlParamJob08Cs12Homing() {
+}
+
 inline void* cShlParamJob08Cs12Pad::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
 inline cShlParamJob08Cs12Pad::cShlParamJob08Cs12Pad() {
     this->objHitShlNo = -1;
+}
+
+inline cShlParamJob08Cs12Pad::~cShlParamJob08Cs12Pad() {
 }
 
 inline void* cShlParamPadCtrl::operator new(size_t sz, void* p_addr) {
@@ -273,6 +279,9 @@ inline void* cShlParamPadCtrl::operator new(size_t sz, void* p_addr) {
 inline cShlParamPadCtrl::cShlParamPadCtrl() {
     this->padCtrlDeg = 10.0f;
     this->ctrlDist = 3000.0f;
+}
+
+inline cShlParamPadCtrl::~cShlParamPadCtrl() {
 }
 
 inline void* uShlJob08Cs12Homing::operator new(size_t sz, void* p_addr) {
@@ -305,12 +314,20 @@ inline uShlPadCtrl::uShlPadCtrl() {
 #include "../../MT/MtMemoryAllocator.h"
 #include "uShlBase.h"
 
+inline void* cShlParamJob08Cs12Homing::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cShlParamJob08Cs12Homing::DTI)->memAlloc(sz, align, ::cShlParamJob08Cs12Homing::DTI.::MtDTI::getID());
+}
+
 inline void* cShlParamJob08Cs12Pad::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cShlParamJob08Cs12Pad::DTI)->memAlloc(sz, align, ::cShlParamJob08Cs12Pad::DTI.::MtDTI::getID());
 }
 
 inline void* cShlParamPadCtrl::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cShlParamPadCtrl::DTI)->memAlloc(sz, align, ::cShlParamPadCtrl::DTI.::MtDTI::getID());
+}
+
+inline void cShlParamPadCtrl::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cShlParamPadCtrl::DTI)->memFree(p_addr);
 }
 
 inline void* uShlJob08Cs12Homing::operator new(size_t sz, u32 align) {

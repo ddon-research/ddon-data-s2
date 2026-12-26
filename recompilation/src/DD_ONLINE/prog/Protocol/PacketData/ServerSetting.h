@@ -215,6 +215,131 @@ inline void* CDataLoginSetting::operator new(size_t sz, u32 align) {
 }
 
 template <>
+inline int nPacket::Read<CDataGameSetting>(CPacket& packet, CDataGameSetting& d) {
+    if (::nPacket::Read(packet, d.m_unMainPawnMax) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unSupportPawnMax) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unJobLevelMax) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unCraftLevelMax) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unCraftSkillLevelMax) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unUserListMax) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unClanLvMax) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unClanMemberMax) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unClanLeaveIntervalTime) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucCharacterNumMax) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_GlobalItemSlotNumMaxList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unPawnCreateItemID) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucPawnCreateItemNum) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_bEnableVisualEquip) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucEquipColorChangeGrade) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unFriendListMax) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unRecentPlayerMax) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unBlackListMax) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unHistoryListMax) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unCharacterReviveGP) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unPawnReviveGP) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unLostPawnReviveGP) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_UrlInfoList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_PartyMemberMaxNumList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unGroupChatMemberMax) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unEventCodeInputLockFailNum) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unEventCodeLockTime) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_wstrCapLinkServerVerion) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_wstrCapLinkApiVerion) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unPawnPresentItemID) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucPawnPresentItemNum) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_JewelryEquipLimitList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unJobPointMax) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unPlayPointMax) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unPlayPointLevelMin) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unBazaarSerchTime) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unBazaarSerchCautionTime) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unBazaarSerchCautionCount) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ClanBaseStageList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unMailCacheExpireTime) == 0) {
+        return 0;
+    }
+    return 1;
+}
+
+template <>
 inline int nPacket::Read<CDataLoginSetting>(CPacket& packet, CDataLoginSetting& d) {
     if (::nPacket::Read(packet, d.m_unJobLevelMax) != 0) {
         if (::nPacket::Read(packet, d.m_unClanMemberMax) != 0) {

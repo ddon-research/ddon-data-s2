@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <system_error>
 #include "sSetManager.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -44,10 +45,15 @@
 #include "cpLayout.h"
 #include "cpOmDropItem.h"
 #include "cpOmGather.h"
+#include "cpRootComponent.h"
 #include "ctl_localArray.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nLayout.h"
 #include "nQuest.h"
+#include "../../generated/shared/nSound.constants.h"
+#include "../../generated/shared/nStageSetUtility.h"
 #include "../../XFramework/rGUIMessage.h"
 #include "rLayout.h"
 #include "rLayoutGroupParam.h"
@@ -95,9 +101,75 @@ void* sSetManager::operator new(size_t sz, u32 align) {
     return sSetManager::getAllocator()->memAlloc(sz, align, sSetManager::DTI.getID());
 }
 
-__attribute__((noinline)) sSetManager::~sSetManager() {
-    DDON_STUB("sSetManager::~sSetManager")
-    /* stub */
+sSetManager::~sSetManager() {
+    sSetManager::mpInstance = nullptr;
+    mEmLotMgr.kill();
+    mNpcLotMgr.kill();
+    mQOmLotMgr.kill();
+    if (mpLotPreset != nullptr) {
+        mpLotPreset->release();
+        mpLotPreset = nullptr;
+    }
+    if (mpNamedParam != nullptr) {
+        mpNamedParam->release();
+        mpNamedParam = nullptr;
+    }
+    if (mpNetRpc != nullptr) {
+        delete mpNetRpc;
+        mpNetRpc = nullptr;
+    }
+    if (mCreateContextInfo.mLength != 0) {
+        u32 v0_0 = mCreateContextInfo.mLength;
+        unsigned int i0_3 = 0;
+        u32 v1_0;
+        for (;;) {
+            if (mCreateContextInfo.mpArray[i0_3] == nullptr) {
+                v1_0 = v0_0;
+            } else {
+                delete mCreateContextInfo.mpArray[i0_3];
+                v1_0 = mCreateContextInfo.mLength;
+            }
+            if ((i0_3 + 1u) < v1_0) {
+                v0_0 = v1_0;
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mCreateContextInfo.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mCreateContextInfo.mpArray));
+    }
+    mCreateContextInfo.mpArray = nullptr;
+    mCreateContextInfo.mBufsiz = 0;
+    mCreateContextInfo.mLength = 0;
+    if (mRequestCreateContextInfo.mLength != 0) {
+        u32 v3_0 = mRequestCreateContextInfo.mLength;
+        unsigned int i3_3 = 0;
+        u32 v4_0;
+        for (;;) {
+            if (mRequestCreateContextInfo.mpArray[i3_3] == nullptr) {
+                v4_0 = v3_0;
+            } else {
+                delete mRequestCreateContextInfo.mpArray[i3_3];
+                v4_0 = mRequestCreateContextInfo.mLength;
+            }
+            if ((i3_3 + 1u) < v4_0) {
+                v3_0 = v4_0;
+                i3_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mRequestCreateContextInfo.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mRequestCreateContextInfo.mpArray));
+    }
+    mRequestCreateContextInfo.mpArray = nullptr;
+    mRequestCreateContextInfo.mBufsiz = 0;
+    mRequestCreateContextInfo.mLength = 0;
+    clearQuestList();
+    clearPawnExpeditionAllRewardDrop();
 }
 
 void sSetManager::createProperty(MtPropertyList& s) {
@@ -110,10 +182,10 @@ MtUI* sSetManager::createUI(MtProperty& prop) {
     return this->cSystem::createUI(prop);
 }
 
-__attribute__((weak)) void sSetManager::init() {
+void sSetManager::init() {
 }
 
-__attribute__((weak)) void sSetManager::setup() {
+void sSetManager::setup() {
 }
 
 __attribute__((weak)) void sSetManager::move() {
@@ -126,14 +198,53 @@ __attribute__((weak)) void sSetManager::clear() {
     /* stub */
 }
 
-__attribute__((weak)) void sSetManager::reset() {
-    DDON_STUB("sSetManager::reset")
-    /* stub */
+void sSetManager::reset() {
+    mIsSetup = false;
+    mIsSetRequestEmLot = false;
+    mpTopPrioGroup[2] = nullptr;
+    mpTopPrioGroup[1] = nullptr;
+    mpTopPrioGroup[0] = nullptr;
+    mEmLotMgr.kill();
+    mNpcLotMgr.kill();
+    mQOmLotMgr.kill();
+    mScrLotMgr.kill();
+    mGpLotMgr.kill();
+    for (unsigned int i0_0 = 0;;) {
+        mUnitDataEnemy[i0_0].mpUnit = nullptr;
+        mUnitDataEnemy[i0_0].mpGroupParam = nullptr;
+        mUnitDataEnemy[i0_0].mState = UNIT_STATE_EMPTY;
+        if (i0_0 != 19) {
+            i0_0 = i0_0 + 1u;
+        } else {
+            break;
+        }
+    }
+    mIsSetWaitOffRequest = false;
+    clearQuestList();
+    clearPawnExpeditionAllRewardDrop();
 }
 
-__attribute__((weak)) void sSetManager::final() {
-    DDON_STUB("sSetManager::final")
-    /* stub */
+void sSetManager::final() {
+    mIsSetup = false;
+    mIsSetRequestEmLot = false;
+    mpTopPrioGroup[2] = nullptr;
+    mpTopPrioGroup[1] = nullptr;
+    mpTopPrioGroup[0] = nullptr;
+    mEmLotMgr.kill();
+    mNpcLotMgr.kill();
+    mQOmLotMgr.kill();
+    for (unsigned int i0_0 = 0;;) {
+        mUnitDataEnemy[i0_0].mpUnit = nullptr;
+        mUnitDataEnemy[i0_0].mpGroupParam = nullptr;
+        mUnitDataEnemy[i0_0].mState = UNIT_STATE_EMPTY;
+        if (i0_0 != 19) {
+            i0_0 = i0_0 + 1u;
+        } else {
+            break;
+        }
+    }
+    mIsSetWaitOffRequest = false;
+    clearPawnExpeditionAllRewardDrop();
 }
 
 bool sSetManager::setKilledMgrData(sSetManager::ManageDataArrayCur& ar, const nLayout::stLayoutID& layoutID, s32 setNo, cGroupParam* pGp) {
@@ -187,9 +298,24 @@ __attribute__((weak)) void sSetManager::createSet(s32 stageNo) {
     /* stub */
 }
 
-__attribute__((weak)) void sSetManager::createSetScr(s32 stageNo) {
-    DDON_STUB("sSetManager::createSetScr")
-    /* stub */
+void sSetManager::createSetScr(s32 stageNo) {
+    if (mIsSetup) {
+        return;
+    }
+    requestSetWaitOff();
+    // workaround
+    if (!*reinterpret_cast<const bool*>(reinterpret_cast<const u8*>(&mQOmLotMgr) + 0x50)) {
+        releaseOmSetData();
+        mQOmLotMgr.setupGroupParam(stageNo, rLayout::TYPE_PLAN);
+    }
+    updateGroup(rLayout::TYPE_PLAN, true);
+    createSplitUnitSet(rLayout::TYPE_PLAN, 0, 0, false);
+    if (!*reinterpret_cast<const bool*>(reinterpret_cast<const u8*>(&mScrLotMgr) + 0x50)) {
+        releaseScrSetData();
+        mScrLotMgr.setupGroupParam(stageNo, rLayout::TYPE_SCR);
+    }
+    updateGroup(rLayout::TYPE_SCR, true);
+    createSplitUnitSet(rLayout::TYPE_SCR, 0, 0, false);
 }
 
 __attribute__((weak)) cLayoutSet* sSetManager::createLotSub(rLayout::TYPE lotType, u32 x, u32 z, cGroupParam* pGP, bool isForceBlockLoad, bool isNoSetUnit) {
@@ -217,7 +343,7 @@ __attribute__((weak)) void sSetManager::createSplitPartsSet(rLayout::TYPE lotTyp
     /* stub */
 }
 
-__attribute__((weak)) void sSetManager::releaseSplitPartsSet(rLayout::TYPE lotType, u32 z) {
+void sSetManager::releaseSplitPartsSet(rLayout::TYPE lotType, u32 z) {
     nLayout::stSplitID splitID;
     splitID.mSplitZ = z;
     if (mThreadSafe || cSystem::mJobSafe) {
@@ -253,14 +379,14 @@ bool sSetManager::isKilledEnemy(u32 group, u32 id) const {
 }
 
 bool sSetManager::isKilledEnemyGroup(u32 group) {
-    // Approximate from the ELF
     if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 936)) != 0) {
         unsigned int i0 = 0;
         do {
-            if (((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 952)) + (static_cast<long>(static_cast<int>(i0)) * 8)) + 0)) + 44)) & 511u) == group) {
-                if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 952)) + (static_cast<long>(static_cast<int>(i0)) * 8)) + 0)) != 0) {
-                    if ((mEmGroupDataCur.elems[(group <= 511u) ? group : 0u].mGroupData & 511u) != 511) {
-                        return (*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 952)) + (static_cast<long>(static_cast<int>(i0)) * 8)) + 0)) + 788)) != 0;
+            cGroupParam* pGP = reinterpret_cast<cGroupParam*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 952)) + (static_cast<long>(static_cast<int>(i0)) * 8)) + 0));
+            if ((pGP->mDataCommon & 511u) == group) {
+                if (pGP != nullptr) {
+                    if (!mEmGroupDataCur.elems[(group <= 511u) ? group : 0u].isEmpty()) {
+                        return pGP->isDestroy();
                     }
                 }
                 return false;
@@ -276,9 +402,29 @@ __attribute__((weak)) void sSetManager::notifyEmKilled(nLayout::stLayoutID layou
     /* stub */
 }
 
-__attribute__((weak)) void sSetManager::notifyEmKilledRcv(nLayout::stLayoutID layoutID, s32 setNo, u32 enemyId) {
-    DDON_STUB("sSetManager::notifyEmKilledRcv")
-    /* stub */
+void sSetManager::notifyEmKilledRcv(nLayout::stLayoutID layoutID, s32 setNo, u32 enemyId) {
+    sQuestManagerExt::getInstance()->killedEnemy(layoutID.mArea, enemyId);
+    if (uEnemy::isAnimal(static_cast<nEnemy::ENEMY_ID>(enemyId))) {
+        cContextInstance* pConInst = sContextManager::getInstance()->getContextEnemyAlive(layoutID, setNo);
+        if (pConInst != nullptr) {
+            u32 uid = cContextInterface::getUniqueId(pConInst, nullptr);
+            uDDOModel* pModel = static_cast<uDDOModel*>(getLayoutUnit(uid));
+            if (pModel != nullptr && pModel->isMaster() && pModel->getHpDamageCtrlPtr() != nullptr) {
+                pModel->getHpDamageCtrlPtr()->setRequestDie(true);
+                pModel->getHpDamageCtrlPtr()->requestCallBackDie(nullptr);
+            }
+            cContextInterface::setHp(pConInst, nullptr, 0, 0);
+            cContextInterface::setIsDead(pConInst, nullptr, true, 0);
+        }
+    }
+    const u32 stageNo = static_cast<sAreaExt*>(sArea::getInstance())->isStage() ? static_cast<aStage*>(sArea::getInstance()->getArea(2))->getStageNo() : 0;
+    if (stageNo == layoutID.mArea) {
+        cGroupParam* pGP = getGroupParam(mEmLotMgr, layoutID.mGroup);
+        if (pGP != nullptr) {
+            setKilledMgrData(mEmGroupDataCur, layoutID, setNo, pGP);
+        }
+    }
+    callbackEmKilled(layoutID, setNo, enemyId);
 }
 
 __attribute__((weak)) void sSetManager::checkDropItemPos(uControlEnemy* pCtrl, MtVector3& em_pos) const {
@@ -291,9 +437,16 @@ __attribute__((weak)) sSetManager::REG_RESULT sSetManager::registerEmData(const 
     return {};
 }
 
-__attribute__((weak)) bool sSetManager::isEnemyKillAreaInside(u32 group) {
-    DDON_STUB("sSetManager::isEnemyKillAreaInside")
-    return {};
+bool sSetManager::isEnemyKillAreaInside(u32 group) {
+    // workaround
+    MtArray& ar = *reinterpret_cast<MtArray*>(reinterpret_cast<u8*>(&mEmLotMgr) + 0x30);
+    for (u32 i = 0; i < ar.length(); i++) {
+        cGroupParam* pGP = static_cast<cGroupParam*>(ar[i]);
+        if (pGP->getGroup() == group) {
+            return pGP->mAlivePriority != 0;
+        }
+    }
+    return false;
 }
 
 __attribute__((weak)) bool sSetManager::isEnemyLifeAreaInside(u32 group) {
@@ -306,44 +459,36 @@ __attribute__((weak)) void sSetManager::moveEnemy() {
     /* stub */
 }
 
-__attribute__((weak)) void sSetManager::execParallelUpdateGroupEm_AH(uintptr interlock) {
-    DDON_STUB("sSetManager::execParallelUpdateGroupEm_AH")
-    /* stub */
+void sSetManager::execParallelUpdateGroupEm_AH(uintptr interlock) {
+    parallelUpdateGroup(rLayout::TYPE_ENEMY, interlock, true);
 }
 
-__attribute__((weak)) void sSetManager::execParallelUpdateGroupOm_AH(uintptr interlock) {
-    DDON_STUB("sSetManager::execParallelUpdateGroupOm_AH")
-    /* stub */
+void sSetManager::execParallelUpdateGroupOm_AH(uintptr interlock) {
+    parallelUpdateGroup(rLayout::TYPE_PLAN, interlock, true);
 }
 
-__attribute__((weak)) void sSetManager::execParallelUpdateGroupScr_AH(uintptr interlock) {
-    DDON_STUB("sSetManager::execParallelUpdateGroupScr_AH")
-    /* stub */
+void sSetManager::execParallelUpdateGroupScr_AH(uintptr interlock) {
+    parallelUpdateGroup(rLayout::TYPE_SCR, interlock, true);
 }
 
-__attribute__((weak)) void sSetManager::execParallelUpdateGroupNpc_AH(uintptr interlock) {
-    DDON_STUB("sSetManager::execParallelUpdateGroupNpc_AH")
-    /* stub */
+void sSetManager::execParallelUpdateGroupNpc_AH(uintptr interlock) {
+    parallelUpdateGroup(rLayout::TYPE_NPC, interlock, true);
 }
 
-__attribute__((weak)) void sSetManager::execParallelUpdateGroupEm(uintptr interlock) {
-    DDON_STUB("sSetManager::execParallelUpdateGroupEm")
-    /* stub */
+void sSetManager::execParallelUpdateGroupEm(uintptr interlock) {
+    parallelUpdateGroup(rLayout::TYPE_ENEMY, interlock, false);
 }
 
-__attribute__((weak)) void sSetManager::execParallelUpdateGroupOm(uintptr interlock) {
-    DDON_STUB("sSetManager::execParallelUpdateGroupOm")
-    /* stub */
+void sSetManager::execParallelUpdateGroupOm(uintptr interlock) {
+    parallelUpdateGroup(rLayout::TYPE_PLAN, interlock, false);
 }
 
-__attribute__((weak)) void sSetManager::execParallelUpdateGroupScr(uintptr interlock) {
-    DDON_STUB("sSetManager::execParallelUpdateGroupScr")
-    /* stub */
+void sSetManager::execParallelUpdateGroupScr(uintptr interlock) {
+    parallelUpdateGroup(rLayout::TYPE_SCR, interlock, false);
 }
 
-__attribute__((weak)) void sSetManager::execParallelUpdateGroupNpc(uintptr interlock) {
-    DDON_STUB("sSetManager::execParallelUpdateGroupNpc")
-    /* stub */
+void sSetManager::execParallelUpdateGroupNpc(uintptr interlock) {
+    parallelUpdateGroup(rLayout::TYPE_NPC, interlock, false);
 }
 
 __attribute__((weak)) void sSetManager::updateGroupPrio(rLayout::TYPE lotType) {
@@ -385,9 +530,35 @@ uDDOModel* sSetManager::createCharacterInstance(uControl* pCtrl) {
     }
 }
 
-__attribute__((weak)) uBaseModel* sSetManager::getLayoutUnit(u32 uid) {
-    DDON_STUB("sSetManager::getLayoutUnit")
-    return nullptr;
+uBaseModel* sSetManager::getLayoutUnit(u32 uid) {
+    if (uid == 0) {
+        return nullptr;
+    }
+    uBaseModel* punit = nullptr;
+    sUnitManager* pSys = nullptr;
+    switch (nLayout::getUniqueIDKind(uid)) {
+    case nLayout::U_PL:
+        pSys = sPlayerManager::getInstance();
+        break;
+    case nLayout::U_ENEMY:
+        pSys = sEnemyManager::getInstance();
+        break;
+    case nLayout::U_OM:
+    case nLayout::U_OM_SCR:
+        pSys = sOmManager::getInstance();
+        break;
+    case nLayout::U_NPC:
+        pSys = sNpcManager::getInstance();
+        break;
+    case nLayout::U_QUEST:
+        return getLayoutUnitQuest(uid);
+    default:
+        break;
+    }
+    if (pSys != nullptr) {
+        punit = pSys->getLayoutUnit(uid);
+    }
+    return punit;
 }
 
 __attribute__((weak)) void sSetManager::loadCmnResource() {
@@ -423,7 +594,7 @@ cNamedParam* sSetManager::getNamedData(u32 namedId) {
     return param;
 }
 
-__attribute__((weak)) bool sSetManager::getNamedMessage(u32 namedId, u32& mesType, u32& mesId) {
+bool sSetManager::getNamedMessage(u32 namedId, u32& mesType, u32& mesId) {
     if (mpNamedParam == nullptr) {
         return false;
     }
@@ -450,18 +621,48 @@ s32 sSetManager::getEmNameMsgId(u32 enemyId) {
     return sEnemyManager::getInstance()->getMsgIndexFromEnemyId(enemyId);
 }
 
-__attribute__((weak)) u32 sSetManager::getEncountAreaNo(const MtVector3& pos, s32* buff, u32 buff_size) {
-    DDON_STUB("sSetManager::getEncountAreaNo")
-    return {};
+u32 sSetManager::getEncountAreaNo(const MtVector3& pos, s32* buff, u32 buff_size) {
+    MtVector3 realpos = sWorldOffset::getInstance()->getRealPos(pos);
+    u32 num = 0;
+    MtArray& ar = mEmLotMgr.getGroupList();
+    for (u32 i = 0; i < ar.length() && num < buff_size; i++) {
+        cGroupParam* p = static_cast<cGroupParam*>(ar[i]);
+        if (p != nullptr && p->isValidGroup() && p->isKillAreaInside(realpos)) {
+            buff[num] = p->getGroup();
+            num++;
+        }
+    }
+    return num;
 }
 
-__attribute__((weak)) uDDOModel* sSetManager::createUnit(u32 ctrlType, u32 uid, u32 unit_id) {
-    DDON_STUB("sSetManager::createUnit")
-    return nullptr;
+uDDOModel* sSetManager::createUnit(u32 ctrlType, u32 uid, u32 unit_id) {
+    uDDOModel* pMod = nullptr;
+    switch (ctrlType) {
+    case 0:
+        pMod = static_cast<uDDOModel*>(sPlayerManager::getInstance()->createUnit(uid, unit_id, false).mpUnit);
+        break;
+    case 8:
+        pMod = static_cast<uDDOModel*>(sPlayerManager::getInstance()->createUnit(uid, unit_id, true).mpUnit);
+        break;
+    case 16:
+        pMod = static_cast<uDDOModel*>(sNpcManager::getInstance()->createUnit(uid, unit_id, false, false).mpUnit);
+        if (pMod == nullptr) {
+            return nullptr;
+        }
+        pMod->setMaster(false);
+        break;
+    case 32:
+        pMod = static_cast<uDDOModel*>(sEnemyManager::getInstance()->createUnit(uid, unit_id).mpUnit);
+        if (pMod == nullptr) {
+            return nullptr;
+        }
+        pMod->setMaster(false);
+        break;
+    }
+    return pMod;
 }
 
 void sSetManager::sendThrowMaster(u32 uniqueId, s32 index) {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -477,10 +678,10 @@ void sSetManager::sendThrowMaster(u32 uniqueId, s32 index) {
     }
 }
 
-__attribute__((weak)) void sSetManager::setReleaseMaster(u32 uniqueId) {
+void sSetManager::setReleaseMaster(u32 uniqueId) {
 }
 
-__attribute__((weak)) void sSetManager::addRequestCreateContextInfo(u32 Id, u32 UniqueId, s32 EncountArea) {
+void sSetManager::addRequestCreateContextInfo(u32 Id, u32 UniqueId, s32 EncountArea) {
     CreateContextParam* pParam = new (16u) CreateContextParam;
     pParam->Id = Id;
     pParam->UniqueId = UniqueId;
@@ -490,7 +691,6 @@ __attribute__((weak)) void sSetManager::addRequestCreateContextInfo(u32 Id, u32 
 }
 
 void sSetManager::sendRequestCreateContext() {
-    // Approximate from the ELF
     unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*mRequestCreateContextInfo.getBuffer()) + 8);
     unsigned int t1 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*mRequestCreateContextInfo.getBuffer()) + 12);
     unsigned int t2 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*mRequestCreateContextInfo.getBuffer()) + 16);
@@ -526,14 +726,20 @@ void sSetManager::sendRequestCreateContext() {
     mRequestCreateContextInfo.mLength = 0;
 }
 
-__attribute__((weak)) void sSetManager::setEnemySetList(CDataStageLayoutID SLID, const u32 subGroupId, const u32 seed, const u32 questId, const LayoutEnemyDataVec& list) {
-    DDON_STUB("sSetManager::setEnemySetList")
-    /* stub */
+void sSetManager::setEnemySetList(CDataStageLayoutID SLID, const u32 subGroupId, const u32 seed, const u32 questId, const LayoutEnemyDataVec& list) {
+    u32 group = SLID.m_unGroupID;
+    cGroupParam* pGP = getGroupParam(mEmLotMgr, group);
+    if (pGP != nullptr) {
+        pGP->setEnemySetList(subGroupId, SLID.m_ucLayerNo, seed, questId, list);
+    }
 }
 
-__attribute__((weak)) void sSetManager::resetEnemySetList(CDataStageLayoutID SLID) {
-    DDON_STUB("sSetManager::resetEnemySetList")
-    /* stub */
+void sSetManager::resetEnemySetList(CDataStageLayoutID SLID) {
+    u32 group = SLID.m_unGroupID;
+    cGroupParam* pGP = getGroupParam(mEmLotMgr, group);
+    if (pGP != nullptr) {
+        pGP->resetEnemySetList(cGroupParam::SET_RESET_TIMER);
+    }
 }
 
 __attribute__((weak)) void sSetManager::repopEnemySet(CDataStageLayoutID SLID, const CLayoutEnemyData data, u32 wait_sec) {
@@ -541,27 +747,30 @@ __attribute__((weak)) void sSetManager::repopEnemySet(CDataStageLayoutID SLID, c
     /* stub */
 }
 
-__attribute__((weak)) void sSetManager::setOmSetList(CDataStageLayoutID SLID, const LayoutItemDataVec& list) {
-    DDON_STUB("sSetManager::setOmSetList")
-    /* stub */
+void sSetManager::setOmSetList(CDataStageLayoutID SLID, const LayoutItemDataVec& list) {
+    u32 group = SLID.m_unGroupID;
+    cGroupParam* pGP = getGroupParam(mQOmLotMgr, group);
+    if (pGP != nullptr) {
+        pGP->setOmSetList(list);
+    }
 }
 
 void sSetManager::setIsDieStageBossFlag(CDataStageLayoutID SLID) {
-    // Approximate from the ELF
     unsigned int v0_5 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 936);
     if (v0_5 != 0) {
         u32 group = SLID.m_unGroupID;
         unsigned long v0_2 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 952);
         for (unsigned int i0_3 = 0;;) {
-            if (((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(v0_2 + (static_cast<long>(static_cast<int>(i0_3)) * 8)) + 0)) + 44)) & 511u) != group) {
+            cGroupParam* pGP = reinterpret_cast<cGroupParam*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(v0_2 + (static_cast<long>(static_cast<int>(i0_3)) * 8)) + 0));
+            if ((pGP->mDataCommon & 511u) != group) {
                 if ((i0_3 + 1u) < v0_5) {
                     i0_3 += 1u;
                 } else {
                     break;
                 }
             } else {
-                if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(v0_2 + (static_cast<long>(static_cast<int>(i0_3)) * 8)) + 0)) != 0) {
-                    *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(v0_2 + (static_cast<long>(static_cast<int>(i0_3)) * 8)) + 0)) + 300) = 1;
+                if (pGP != nullptr) {
+                    pGP->mIsDieStageBoss = true;
                 }
                 return;
             }
@@ -569,24 +778,115 @@ void sSetManager::setIsDieStageBossFlag(CDataStageLayoutID SLID) {
     }
 }
 
-__attribute__((weak)) void sSetManager::setGatheringItemList(CDataStageLayoutID SLID, const u32 posId, const GatheringItemElementVec& list, bool isUseItemBreak) {
-    DDON_STUB("sSetManager::setGatheringItemList")
-    /* stub */
+void sSetManager::setGatheringItemList(CDataStageLayoutID SLID, const u32 posId, const GatheringItemElementVec& list, bool isUseItemBreak) {
+    u32 t0 = nLayout::createUniqueID(nLayout::U_OM, SLID.m_unGroupID, posId, sGame::getInstance()->getStageNo());
+    cOmControl* t1 = sOmManager::getInstance()->getOmCtrl(t0);
+    if (t1 != nullptr) {
+        t1->mbCalledItemBreak = true;
+        t1->mbItemBreak = isUseItemBreak;
+        uBaseModel* pMod = t1->getUnit();
+        if (pMod != nullptr) {
+            const MtDTI& t3 = pMod->getDTI();
+            MT_CTSTR v0_1 = uOmModel::DTI.mName;
+            for (const MtDTI* v0_0 = &t3;;) {
+                if (v0_1 == v0_0->mName) {
+                    uOmModel* pOm = static_cast<uOmModel*>(pMod);
+                    if (pOm->mOmComp.isOnFlag(1u)) {
+                        if (pOm->mComponentMgr.mpRootComponent != nullptr) {
+                            cpComponent* t4 = pOm->mComponentMgr.mpRootComponent->find(cpOmGather::DTI, true, true);
+                            if (t4 != nullptr) {
+                                cpOmGather* pCp = static_cast<cpOmGather*>(t4);
+                                pCp->mGatherItem.cGatherItemList::setItemGetList(list);
+                            }
+                        }
+                    } else {
+                        if (pOm->mOmComp.isOnFlag(0x80000u)) {
+                            if (pOm->mComponentMgr.mpRootComponent != nullptr) {
+                                cpComponent* t4 = pOm->mComponentMgr.mpRootComponent->find(cpOmMine::DTI, true, true);
+                                if (t4 != nullptr) {
+                                    cpOmGather* pCp = static_cast<cpOmGather*>(t4);
+                                    pCp->mGatherItem.cGatherItemList::setItemGetList(list);
+                                }
+                            }
+                        } else {
+                            if (pOm->mOmComp.isOnFlag(0x100000u)) {
+                                if (pOm->mComponentMgr.mpRootComponent != nullptr) {
+                                    cpComponent* t4 = pOm->mComponentMgr.mpRootComponent->find(cpOmFell::DTI, true, true);
+                                    if (t4 != nullptr) {
+                                        cpOmGather* pCp = static_cast<cpOmGather*>(t4);
+                                        pCp->mGatherItem.cGatherItemList::setItemGetList(list);
+                                    }
+                                }
+                            } else {
+                                if (pOm->mOmComp.isOnFlag(0x200000u)) {
+                                    if (pOm->mComponentMgr.mpRootComponent != nullptr) {
+                                        cpComponent* t4 = pOm->mComponentMgr.mpRootComponent->find(cpOmOnDesk::DTI, true, true);
+                                        if (t4 != nullptr) {
+                                            cpOmGather* pCp = static_cast<cpOmGather*>(t4);
+                                            pCp->mGatherItem.cGatherItemList::setItemGetList(list);
+                                        }
+                                    }
+                                } else {
+                                    if (pOm->mOmComp.isOnFlag(4u)) {
+                                        if (pOm->mComponentMgr.mpRootComponent != nullptr) {
+                                            cpComponent* t4 = pOm->mComponentMgr.mpRootComponent->find(cpOmTreasureBox::DTI, true, true);
+                                            if (t4 != nullptr) {
+                                                cpOmGather* pCp = static_cast<cpOmGather*>(t4);
+                                                pCp->mGatherItem.cGatherItemList::setItemGetList(list);
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    return;
+                } else {
+                    if (v0_0->mpParent != nullptr) {
+                        v0_0 = v0_0->mpParent;
+                    } else {
+                        break;
+                    }
+                }
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void sSetManager::setGatherItemStatus(const u32 groupId, const u32 posId, u32 status) {
-    DDON_STUB("sSetManager::setGatherItemStatus")
-    /* stub */
+void sSetManager::setGatherItemStatus(const u32 groupId, const u32 posId, u32 status) {
+    cGroupParam* pGP = getGroupParam(mQOmLotMgr, groupId);
+    if (pGP != nullptr) {
+        cGroupParam::OmSetInfo* pInfo = pGP->getOmSetInfo(posId);
+        if (pInfo != nullptr) {
+            pInfo->mStatus = status;
+        }
+    }
 }
 
-__attribute__((weak)) void sSetManager::setDropItemSetList(CDataStageLayoutID SLID, const DropItemSetInfoVec& list) {
-    DDON_STUB("sSetManager::setDropItemSetList")
-    /* stub */
+void sSetManager::setDropItemSetList(CDataStageLayoutID SLID, const DropItemSetInfoVec& list) {
+    u32 group = SLID.m_unGroupID;
+    cGroupParam* pGP = getGroupParam(mEmLotMgr, group);
+    if (pGP != nullptr) {
+        pGP->setDropItemSetList(list);
+    }
 }
 
-__attribute__((weak)) void sSetManager::popDropItemSetList(CDataStageLayoutID SLID, const u32 posId, const u8 mdlType, const f64 posX, const f32 posY, const f64 posZ) {
-    DDON_STUB("sSetManager::popDropItemSetList")
-    /* stub */
+void sSetManager::popDropItemSetList(CDataStageLayoutID SLID, const u32 posId, const u8 mdlType, const f64 posX, const f32 posY, const f64 posZ) {
+    u32 group = SLID.m_unGroupID;
+    cGroupParam* pGP = getGroupParam(mEmLotMgr, group);
+    if (pGP == nullptr) {
+        return;
+    }
+    uPlayer* pPl = sPlayerManager::getInstance()->getMyPlayer();
+    if (pPl == nullptr) {
+        return;
+    }
+    MtVector3 realPos = sWorldOffset::getInstance()->getRealPos(pPl->getWorldPos());
+    if (!pGP->isKillAreaInside(realPos)) {
+        return;
+    }
+    MtVector3 pos(static_cast<f32>(posX), posY, static_cast<f32>(posZ));
+    pGP->addDropItemSetInfo(posId, mdlType, pos, 0);
 }
 
 __attribute__((weak)) void sSetManager::setDropItemList(CDataStageLayoutID SLID, const u32 posId, const GatheringItemElementVec& list) {
@@ -594,14 +894,46 @@ __attribute__((weak)) void sSetManager::setDropItemList(CDataStageLayoutID SLID,
     /* stub */
 }
 
-__attribute__((weak)) void sSetManager::setDropItemStatus(const u32 groupId, const u32 posId, u32 status) {
-    DDON_STUB("sSetManager::setDropItemStatus")
-    /* stub */
+void sSetManager::setDropItemStatus(const u32 groupId, const u32 posId, u32 status) {
+    cGroupParam* pGP = getGroupParam(mEmLotMgr, groupId);
+    if (pGP != nullptr) {
+        cGroupParam::DropItemInfo* pInfo = pGP->getDropItemSetInfo(posId);
+        if (pInfo != nullptr) {
+            pInfo->mStatus = status;
+        }
+    }
 }
 
-__attribute__((weak)) void sSetManager::requestGatherAgain(CDataStageLayoutID SLID, const u32 posId) {
-    DDON_STUB("sSetManager::requestGatherAgain")
-    /* stub */
+void sSetManager::requestGatherAgain(CDataStageLayoutID SLID, const u32 posId) {
+    u32 t0 = nLayout::createUniqueID(nLayout::U_OM, SLID.m_unGroupID, posId, sGame::getInstance()->getStageNo());
+    cOmControl* t1 = sOmManager::getInstance()->getOmCtrl(t0);
+    if (t1 != nullptr) {
+        uBaseModel* pMod = t1->getUnit();
+        if (pMod != nullptr) {
+            const MtDTI& t3 = pMod->getDTI();
+            MT_CTSTR v0_1 = uOmModel::DTI.mName;
+            for (const MtDTI* v0_0 = &t3;;) {
+                if (v0_1 == v0_0->mName) {
+                    uOmModel* pOm = static_cast<uOmModel*>(pMod);
+                    if (pOm->mOmComp.isOnFlag(0x380005u)) {
+                        if (pOm->mComponentMgr.mpRootComponent != nullptr) {
+                            cpComponent* t4 = pOm->mComponentMgr.mpRootComponent->find(cpOmGather::DTI, true, true);
+                            if (t4 != nullptr) {
+                                static_cast<cpOmGather*>(t4)->requestGatherAgain();
+                            }
+                        }
+                    }
+                    return;
+                } else {
+                    if (v0_0->mpParent != nullptr) {
+                        v0_0 = v0_0->mpParent;
+                    } else {
+                        break;
+                    }
+                }
+            }
+        }
+    }
 }
 
 void sSetManager::requestSubGroupSetList(u32 groupId, u32 subGroupId) {
@@ -613,9 +945,10 @@ void sSetManager::requestSubGroupSetList(u32 groupId, u32 subGroupId) {
                 if (v0_4 != 0) {
                     unsigned long v0_1 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 912);
                     for (unsigned int i0_2 = 0;;) {
-                        if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(v0_1 + (static_cast<long>(static_cast<int>(i0_2)) * 8)) + 0)) != 0) {
-                            if (((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(v0_1 + (static_cast<long>(static_cast<int>(i0_2)) * 8)) + 0)) + 96)) >> 10) == groupId) {
-                                *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(v0_1 + (static_cast<long>(static_cast<int>(i0_2)) * 8)) + 0)) + 124) = static_cast<unsigned int>(static_cast<unsigned long>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(v0_1 + (static_cast<long>(static_cast<int>(i0_2)) * 8)) + 0)) + 124)) | (1ul << static_cast<unsigned long>(static_cast<unsigned char>(subGroupId) & 31)));
+                        cLayoutSetEnemy* pLot = reinterpret_cast<cLayoutSetEnemy*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(v0_1 + (static_cast<long>(static_cast<int>(i0_2)) * 8)) + 0));
+                        if (pLot != nullptr) {
+                            if ((pLot->mLayoutID.mLayoutID >> 10) == groupId) {
+                                pLot->mSubGroupBit = static_cast<unsigned int>(static_cast<unsigned long>(pLot->mSubGroupBit) | (1ul << static_cast<unsigned long>(static_cast<unsigned char>(subGroupId) & 31)));
                             }
                         }
                         if ((i0_2 + 1u) < v0_4) {
@@ -641,9 +974,10 @@ void sSetManager::appearEnemySubGroup(CDataStageLayoutID SLID, u32 subGroupId) {
                     u32 group = SLID.m_unGroupID;
                     unsigned long v0_1 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 912);
                     for (unsigned int i0_5 = 0;;) {
-                        if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(v0_1 + (static_cast<long>(static_cast<int>(i0_5)) * 8)) + 0)) != 0) {
-                            if (((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(v0_1 + (static_cast<long>(static_cast<int>(i0_5)) * 8)) + 0)) + 96)) >> 10) == group) {
-                                *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(v0_1 + (static_cast<long>(static_cast<int>(i0_5)) * 8)) + 0)) + 128) = static_cast<unsigned int>(static_cast<unsigned long>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(v0_1 + (static_cast<long>(static_cast<int>(i0_5)) * 8)) + 0)) + 128)) | (1ul << static_cast<unsigned long>(static_cast<unsigned char>(subGroupId + 255u) & 31)));
+                        cLayoutSetEnemy* pLot = reinterpret_cast<cLayoutSetEnemy*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(v0_1 + (static_cast<long>(static_cast<int>(i0_5)) * 8)) + 0));
+                        if (pLot != nullptr) {
+                            if ((pLot->mLayoutID.mLayoutID >> 10) == group) {
+                                pLot->mAppearBit = static_cast<unsigned int>(static_cast<unsigned long>(pLot->mAppearBit) | (1ul << static_cast<unsigned long>(static_cast<unsigned char>(subGroupId + 255u) & 31)));
                             }
                         }
                         if ((i0_5 + 1u) < v0_0) {
@@ -658,18 +992,23 @@ void sSetManager::appearEnemySubGroup(CDataStageLayoutID SLID, u32 subGroupId) {
     }
 }
 
-__attribute__((weak)) void sSetManager::destroyEnemySetList(CDataStageLayoutID SLID) {
-    DDON_STUB("sSetManager::destroyEnemySetList")
-    /* stub */
+void sSetManager::destroyEnemySetList(CDataStageLayoutID SLID) {
+    u32 group = SLID.m_unGroupID;
+    cGroupParam* pGP = getGroupParam(mEmLotMgr, group);
+    if (pGP != nullptr) {
+        pGP->destroyEnemySetList();
+    }
 }
 
-__attribute__((weak)) void sSetManager::setGatherEnemyList(CDataStageLayoutID GatheringLayoutId, const u32 GatheringPosId, CDataStageLayoutID EnemyLayoutId, const u32 EnemyPosId) {
-    DDON_STUB("sSetManager::setGatherEnemyList")
-    /* stub */
+void sSetManager::setGatherEnemyList(CDataStageLayoutID GatheringLayoutId, const u32 GatheringPosId, CDataStageLayoutID EnemyLayoutId, const u32 EnemyPosId) {
+    u32 group = EnemyLayoutId.m_unGroupID;
+    cGroupParam* pGP = getGroupParam(mEmLotMgr, group);
+    if (pGP != nullptr) {
+        pGP->setGatherEnemyList(EnemyPosId, GatheringLayoutId, GatheringPosId);
+    }
 }
 
 void sSetManager::initQuestList() {
-    // Approximate from the ELF
     const u32 questNum = sQuestManagerExt::getInstance()->getQuestListSetNum();
     if (questNum != 0) {
         for (unsigned int i0_3 = 0;;) {
@@ -687,7 +1026,6 @@ void sSetManager::initQuestList() {
 }
 
 void sSetManager::clearQuestList() {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -802,9 +1140,10 @@ void sSetManager::delQuestList(u32 questId) {
         for (;;) {
             MtObject* v2_3 = v1_1[static_cast<int>(i1_4)];
             if (v2_3 != nullptr) {
-                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v2_3) + 8)) == questId) {
-                    if (v1_2->getStageNo() == static_cast<int>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v2_3) + 12))) {
-                        static_cast<cQuestUnitManager*>(v2_3)->release();
+                cQuestUnitManager* p = static_cast<cQuestUnitManager*>(v2_3);
+                if (p->mQuestId == questId) {
+                    if (v1_2->getStageNo() == p->mStageNo) {
+                        p->release();
                         u32 v2_0 = mQuestUnitMgr.mLength;
                         if (v2_0 != 0) {
                             MtObject* * v3_1 = mQuestUnitMgr.mpArray;
@@ -863,9 +1202,27 @@ void sSetManager::delQuestList(u32 questId) {
     abort();
 }
 
-__attribute__((weak)) u32 sSetManager::getPawnExpeditionBoxId(const u32 groupId, const u32 posId) {
-    DDON_STUB("sSetManager::getPawnExpeditionBoxId")
-    return {};
+u32 sSetManager::getPawnExpeditionBoxId(const u32 groupId, const u32 posId) {
+    if (groupId != 77) {
+        return 0x1869F;
+    }
+    if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 1416)) == 0) {
+        return 0x1869F;
+    }
+    unsigned int i1 = 0;
+    do {
+        cGroupParam* pPawnDropGrp = reinterpret_cast<cGroupParam*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 1432)) + (static_cast<long>(static_cast<int>(i1)) * 8)) + 0));
+        if ((pPawnDropGrp->mDataCommon & 511u) == 77) {
+            if (pPawnDropGrp != nullptr) {
+                if (posId < mPawnExpeditionNoOfBoxes) {
+                    return mPawnExpeditionUnitIdToBoxIdAry[posId];
+                }
+            }
+            return 0x1869F;
+        }
+        i1 += 1u;
+    } while (i1 < (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 1416)));
+    return 0x1869F;
 }
 
 __attribute__((weak)) void sSetManager::createPawnExpeditionRewardDrop(const u32 pawnRewardBoxId, const u8 mdlType) {
@@ -908,14 +1265,90 @@ void sSetManager::clearPawnExpeditionAllRewardDrop() {
     mIsPawnExpeditionOmSet = false;
 }
 
-__attribute__((weak)) void sSetManager::clearPawnExpeditionAllRewardDropExcept(const u32 pawnRewardBoxId) {
-    DDON_STUB("sSetManager::clearPawnExpeditionAllRewardDropExcept")
-    /* stub */
+void sSetManager::clearPawnExpeditionAllRewardDropExcept(const u32 pawnRewardBoxId) {
+    for (u32 i = 0; i < 10; i++) {
+        if (mPawnExpeditionUnitIdToBoxIdAry[i] != pawnRewardBoxId) {
+            mPawnExpeditionUnitIdToBoxIdAry[i] = 99999;
+            sOmManager::getInstance()->releaseOmCtrl(mPawnExpeditionOmControlAry[i]);
+            mPawnExpeditionOmControlAry[i] = nullptr;
+        }
+    }
+    mPawnExpeditionNoOfBoxes = 1;
 }
 
-__attribute__((weak)) void sSetManager::setPawnExpeditionRewardDropItemList(const u32 pawnRewardBoxId, const GatheringItemElementVec& itemList) {
-    DDON_STUB("sSetManager::setPawnExpeditionRewardDropItemList")
-    /* stub */
+void sSetManager::setPawnExpeditionRewardDropItemList(const u32 pawnRewardBoxId, const GatheringItemElementVec& itemList) {
+    unsigned int v0_0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 1416);
+    if (v0_0 != 0) {
+        unsigned long v0_1 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 1432);
+        unsigned int i0_2 = 0;
+        unsigned int i2_1;
+        unsigned int v3_5;
+        for (;;) {
+            cGroupParam* pPawnDropGrp = reinterpret_cast<cGroupParam*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(v0_1 + (static_cast<long>(static_cast<int>(i0_2)) * 8)) + 0));
+            if ((pPawnDropGrp->mDataCommon & 511u) != 77) {
+                if ((i0_2 + 1u) < v0_0) {
+                    i0_2 += 1u;
+                } else {
+                    return;
+                }
+            } else {
+                if (pPawnDropGrp == nullptr) {
+                    return;
+                } else {
+                    u32 v2_0 = mPawnExpeditionNoOfBoxes;
+                    if (v2_0 == 0) {
+                        v3_5 = 0x1869F;
+                    } else {
+                        i2_1 = 0;
+                        for (;;) {
+                            if (mPawnExpeditionUnitIdToBoxIdAry[i2_1] != pawnRewardBoxId) {
+                                if ((i2_1 + 1u) < v2_0) {
+                                    i2_1 = i2_1 + 1u;
+                                } else {
+                                    v3_5 = 0x1869F;
+                                    goto loop_846d30_end;
+                                }
+                            } else {
+                                v3_5 = i2_1;
+                                goto loop_846d30_end;
+                            }
+                        }
+                    }
+                    break;
+                }
+            }
+        }
+        loop_846d30_end:;
+        nLayout::createUniqueID(nLayout::U_NONE, 77u, v3_5, sGame::getInstance()->getStageNo());
+        if (v3_5 < mPawnExpeditionNoOfBoxes) {
+            if (mPawnExpeditionOmControlAry[v3_5] != nullptr) {
+                uBaseModel* pMod = mPawnExpeditionOmControlAry[v3_5]->cOmControl::getUnit();
+                if (pMod != nullptr) {
+                    const MtDTI& t1 = pMod->getDTI();
+                    MT_CTSTR v4_1 = uOmModel::DTI.mName;
+                    for (const MtDTI* v4_0 = &t1;;) {
+                        if (v4_1 == v4_0->mName) {
+                            uOmModel* pOm = static_cast<uOmModel*>(pMod);
+                            if (pOm->mComponentMgr.mpRootComponent != nullptr) {
+                                cpComponent* t2 = pOm->mComponentMgr.mpRootComponent->find(cpOmPawnDrop::DTI, true, true);
+                                if (t2 != nullptr) {
+                                    cpOmPawnDrop* pCp = static_cast<cpOmPawnDrop*>(t2);
+                                    pCp->mGatherItem.setItemGetList(itemList);
+                                }
+                            }
+                            return;
+                        } else {
+                            if (v4_0->mpParent != nullptr) {
+                                v4_0 = v4_0->mpParent;
+                            } else {
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
 bool sSetManager::isPawnExpeditionOmSet() const {
@@ -927,10 +1360,6 @@ __attribute__((weak)) cOmControl* sSetManager::createPawnExpeditionRewardDropOm(
     return nullptr;
 }
 
-inline sSetManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sSetManager::MyDTI sSetManager::DTI("sSetManager", &::cSystem::DTI, 10392ul, 0u, 0u);
-
 sSetManager* sSetManager::mpInstance;
 
 MtObject* sSetManager::MyDTI::newInstance() const {
@@ -941,9 +1370,13 @@ const MtDTI& sSetManager::cUnitData::getDTI() const {
     return sSetManager::cUnitData::DTI;
 }
 
-__attribute__((weak)) void sSetManager::cUnitData::createProperty(MtPropertyList& s) {
-    DDON_STUB("sSetManager::cUnitData::createProperty")
-    /* stub */
+void sSetManager::cUnitData::createProperty(MtPropertyList& s) {
+    s << MtProperty(this, "mpUnit", reinterpret_cast<MtObject**>(&mpUnit), MtProperty::ATTR_READONLY, 0);
+    s << MtProperty(this, "mState", reinterpret_cast<s32*>(&mState), 0, 0);
+    s << MtProperty(this, MtProperty::TYPE_U32, "mPrio", reinterpret_cast<MT_MFUNC>(&cUnitData::getPrio), reinterpret_cast<MT_MFUNC>(&cUnitData::setPrio), MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    s << MtProperty(this, MtProperty::TYPE_U32, "Group", reinterpret_cast<MT_MFUNC>(&cUnitData::getReserveIDGroup), nullptr, MtProperty::ATTR_DYNAMIC | MtProperty::ATTR_NOSERIALIZE | MtProperty::ATTR_READONLY, nullptr, nullptr);
+    s << MtProperty(this, MtProperty::TYPE_U32, "ID", reinterpret_cast<MT_MFUNC>(&cUnitData::getReserveIDID), nullptr, MtProperty::ATTR_DYNAMIC | MtProperty::ATTR_NOSERIALIZE | MtProperty::ATTR_READONLY, nullptr, nullptr);
+    s << MtProperty(this, "mpGroupParam", reinterpret_cast<MtObject**>(const_cast<cGroupParam**>(&mpGroupParam)), MtProperty::ATTR_READONLY, 0);
 }
 
 MtUI* sSetManager::cUnitData::createUI(MtProperty& prop) {
@@ -974,19 +1407,9 @@ u32 sSetManager::cUnitData::getPrio() const {
 
 static auto ddon_emit_0x01acbe90 __attribute__((used)) = &sSetManager::cUnitData::setPrio;
 
-u32 sSetManager::cUnitData::getReserveIDGroup() const {
-    // Approximate from the ELF
-    return *reinterpret_cast<const unsigned short*>(reinterpret_cast<const char*>(this) + 24);
-}
+static auto ddon_emit_0x01acdb90 __attribute__((used)) = &sSetManager::cUnitData::getReserveIDGroup;
 
-u32 sSetManager::cUnitData::getReserveIDID() const {
-    // Approximate from the ELF
-    return *reinterpret_cast<const unsigned short*>(reinterpret_cast<const char*>(this) + 26);
-}
-
-inline sSetManager::cUnitData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sSetManager::cUnitData::MyDTI sSetManager::cUnitData::DTI("sSetManager::cUnitData", &::MtObject::DTI, 40ul, 0u, 0u);
+static auto ddon_emit_0x01acdba0 __attribute__((used)) = &sSetManager::cUnitData::getReserveIDID;
 
 __attribute__((weak)) MtObject* sSetManager::cUnitData::MyDTI::newInstance() const {
     DDON_STUB("sSetManager::cUnitData::MyDTI::newInstance")
@@ -997,16 +1420,12 @@ const MtDTI& sSetManager::cOmGroupData::getDTI() const {
     return sSetManager::cOmGroupData::DTI;
 }
 
-__attribute__((weak)) void sSetManager::cOmGroupData::createProperty(MtPropertyList& s) {
+void sSetManager::cOmGroupData::createProperty(MtPropertyList& s) {
 }
 
 MtUI* sSetManager::cOmGroupData::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
-
-inline sSetManager::cOmGroupData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sSetManager::cOmGroupData::MyDTI sSetManager::cOmGroupData::DTI("sSetManager::cOmGroupData", &::MtObject::DTI, 16ul, 0u, 0u);
 
 MtObject* sSetManager::cOmGroupData::MyDTI::newInstance() const {
     return new (16u) sSetManager::cOmGroupData;
@@ -1016,26 +1435,37 @@ const MtDTI& sSetManager::cEnemyDie::getDTI() const {
     return sSetManager::cEnemyDie::DTI;
 }
 
-inline sSetManager::cEnemyDie::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sSetManager::cEnemyDie::MyDTI sSetManager::cEnemyDie::DTI("sSetManager::cEnemyDie", &::MtObject::DTI, 48ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* sSetManager::cEnemyDie::MyDTI::newInstance() const {
-    DDON_STUB("sSetManager::cEnemyDie::MyDTI::newInstance")
-    return nullptr;
+MtObject* sSetManager::cEnemyDie::MyDTI::newInstance() const {
+    return new (16u) sSetManager::cEnemyDie;
 }
 
 const MtDTI& sSetManager::CreateContextParam::getDTI() const {
     return sSetManager::CreateContextParam::DTI;
 }
 
-inline sSetManager::CreateContextParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sSetManager::CreateContextParam::MyDTI sSetManager::CreateContextParam::DTI("sSetManager::CreateContextParam", &::MtObject::DTI, 24ul, 0u, 0u);
-
 MtObject* sSetManager::CreateContextParam::MyDTI::newInstance() const {
     return new (16u) sSetManager::CreateContextParam;
 }
+
+inline sSetManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sSetManager::MyDTI sSetManager::DTI("sSetManager", &::cSystem::DTI, 10392ul, 0u, 0u);
+
+inline sSetManager::cOmGroupData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sSetManager::cOmGroupData::MyDTI sSetManager::cOmGroupData::DTI("sSetManager::cOmGroupData", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline sSetManager::cEnemyDie::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sSetManager::cEnemyDie::MyDTI sSetManager::cEnemyDie::DTI("sSetManager::cEnemyDie", &::MtObject::DTI, 48ul, 0u, 0u);
+
+inline sSetManager::cUnitData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sSetManager::cUnitData::MyDTI sSetManager::cUnitData::DTI("sSetManager::cUnitData", &::MtObject::DTI, 40ul, 0u, 0u);
+
+inline sSetManager::CreateContextParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sSetManager::CreateContextParam::MyDTI sSetManager::CreateContextParam::DTI("sSetManager::CreateContextParam", &::MtObject::DTI, 24ul, 0u, 0u);
 
 template MtTypedArray<cLayoutSet>::~MtTypedArray();
 
@@ -1046,4 +1476,104 @@ template MtTypedArray<rLayoutGroupParamList>::~MtTypedArray();
 template MtTypedArray<sSetManager::CreateContextParam>::~MtTypedArray();
 
 template MtTypedArray<sSetManager::cEnemyDie>::~MtTypedArray();
+
+template const MtDTI& sSetManager::cLotMgr<cLayoutSetEnemy>::getDTI() const;
+
+template const MtDTI& sSetManager::cLotMgr<cLayoutSetGeneralPoint>::getDTI() const;
+
+template const MtDTI& sSetManager::cLotMgr<cLayoutSetNpc>::getDTI() const;
+
+template const MtDTI& sSetManager::cLotMgr<cLayoutSetOm>::getDTI() const;
+
+template <typename Type>
+void sSetManager::cLotMgr<Type>::createProperty(MtPropertyList& s) {
+    s << ::MtProperty(static_cast<MtObject*>(this), "mArray", static_cast<MtObject*>(&this->mArray), 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "mprGroupParamList", reinterpret_cast<MtObject* *>(&this->mprGroupParamList), 1u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "mGroupList", static_cast<MtObject*>(&this->mGroupList), 0u, 0u);
+}
+
+template void sSetManager::cLotMgr<cLayoutSetEnemy>::createProperty(MtPropertyList&);
+
+template void sSetManager::cLotMgr<cLayoutSetGeneralPoint>::createProperty(MtPropertyList&);
+
+template void sSetManager::cLotMgr<cLayoutSetNpc>::createProperty(MtPropertyList&);
+
+template void sSetManager::cLotMgr<cLayoutSetOm>::createProperty(MtPropertyList&);
+
+template sSetManager::cLotMgr<cLayoutSetEnemy>::~cLotMgr();
+
+template sSetManager::cLotMgr<cLayoutSetGeneralPoint>::~cLotMgr();
+
+template sSetManager::cLotMgr<cLayoutSetNpc>::~cLotMgr();
+
+template sSetManager::cLotMgr<cLayoutSetOm>::~cLotMgr();
+
+template void sSetManager::cLotMgr<cLayoutSetEnemy>::erasePartsLot(const nLayout::stSplitID&);
+
+template void sSetManager::cLotMgr<cLayoutSetGeneralPoint>::erasePartsLot(const nLayout::stSplitID&);
+
+template void sSetManager::cLotMgr<cLayoutSetNpc>::erasePartsLot(const nLayout::stSplitID&);
+
+template void sSetManager::cLotMgr<cLayoutSetOm>::erasePartsLot(const nLayout::stSplitID&);
+
+template <typename Type>
+void sSetManager::cLotMgr<Type>::execSimultaneousUpdate(uintptr id, uintptr data_address) {
+    volatile DataPackSimultaneous* pdata = reinterpret_cast<volatile DataPackSimultaneous*>(data_address);
+    auto& typeArray = *pdata->mpArray;
+    // workaround
+    s32 Arbitrator = ::sceAtomicIncrement32(&pdata->Arbitrator);
+    if (Arbitrator == 0) {
+        u32 i = 0;
+        while (i < mArray.length()) {
+            Type* pLot = static_cast<Type*>(mArray[i]);
+            if (!pLot->isValid()) {
+                pLot->kill();
+                mArray.erase(i);
+                continue;
+            }
+            typeArray[i] = pLot;
+            ::sceAtomicIncrement32(&pdata->interlock);
+            i++;
+        }
+        pdata->Mediation = true;
+    }
+    s32 idx = ::sceAtomicIncrement32(&pdata->synchronize);
+    while (!pdata->Mediation || pdata->interlock > idx) {
+        if (pdata->interlock > idx) {
+            typeArray[idx]->update();
+            idx = ::sceAtomicIncrement32(&pdata->synchronize);
+        }
+    }
+}
+
+template void sSetManager::cLotMgr<cLayoutSetEnemy>::execSimultaneousUpdate(long unsigned int, long unsigned int);
+
+template void sSetManager::cLotMgr<cLayoutSetGeneralPoint>::execSimultaneousUpdate(long unsigned int, long unsigned int);
+
+template void sSetManager::cLotMgr<cLayoutSetNpc>::execSimultaneousUpdate(long unsigned int, long unsigned int);
+
+template void sSetManager::cLotMgr<cLayoutSetOm>::execSimultaneousUpdate(long unsigned int, long unsigned int);
+
+template <typename Type>
+void sSetManager::cLotMgr<Type>::updatePtr() {
+    u32 i = 0;
+    while (i < mArray.length()) {
+        Type* pLot = static_cast<Type*>(mArray[i]);
+        if (!pLot->isValid()) {
+            pLot->kill();
+            mArray.erase(i);
+            continue;
+        }
+        pLot->updateUnitPtrArray(false);
+        i++;
+    }
+}
+
+template void sSetManager::cLotMgr<cLayoutSetEnemy>::updatePtr();
+
+template void sSetManager::cLotMgr<cLayoutSetGeneralPoint>::updatePtr();
+
+template void sSetManager::cLotMgr<cLayoutSetNpc>::updatePtr();
+
+template void sSetManager::cLotMgr<cLayoutSetOm>::updatePtr();
 

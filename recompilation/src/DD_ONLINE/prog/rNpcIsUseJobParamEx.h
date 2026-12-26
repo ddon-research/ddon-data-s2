@@ -120,6 +120,10 @@ inline void* rNpcIsUseJobParamEx::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline bool cNpcIsUseJobParamEx::hasSameAttributes(u16 stageNo, u16 groupNo, u8 unitNo, u32 questId) const {
+    return mStageNo == stageNo && mGroupNo == groupNo && mUnitNo == unitNo && mQuestId == questId;
+}
+
 inline void cNpcIsUseJobParamEx::operator delete[](void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cNpcIsUseJobParamEx::DTI)->memFree(p_addr);
 }

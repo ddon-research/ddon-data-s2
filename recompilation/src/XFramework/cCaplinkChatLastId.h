@@ -117,6 +117,18 @@ inline nCaplink::ChatLastIdReqCtx::ChatLastIdReqCtx() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline void nCaplink::ChatLastIdAns::setLastChatId(s32 last_chat_id) {
+    mLastChatId = last_chat_id;
+}
+
+inline nCaplink::ChatLastIdReqCtx::JsonParser::JsonParser() {
+    // unproven
+}
+
+inline void nCaplink::ChatLastIdReqCtx::JsonParser::setParent(nCaplink::ChatLastIdReqCtx* parent) {
+    mpParent = parent;
+}
+
 inline void nCaplink::ChatLastIdReqCtx::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCaplink::ChatLastIdReqCtx::DTI)->memFree(p_addr);
 }

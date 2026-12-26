@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "cpActionManager.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -18,6 +19,9 @@
 #include "cpRootComponent.h"
 #include "../../generated/shared/nAction.h"
 #include "nActionManager.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rAttackParam.h"
 #include "../../XFramework/sArea.h"
 #include "sAreaExt.h"
@@ -35,8 +39,37 @@ void* cpActionManager::operator new(size_t sz, u32 align) {
 }
 
 cpActionManager::cpActionManager() {
-    DDON_STUB("cpActionManager::cpActionManager")
-    /* stub */
+    mID = 0;
+    mpTop = this;
+    mpNext = nullptr;
+    mpModel = nullptr;
+    mActNo = 0xffffffff;
+    mActNoOld = 0xffffffff;
+    mActExParam.mReplaceActParam = false;
+    mActExParam.mFParam[2] = 0.0f;
+    mActExParam.mFParam[3] = 0.0f;
+    mActExParam.mFParam[0] = 0.0f;
+    mActExParam.mFParam[1] = 0.0f;
+    mActExParam.mUParam[2] = 0u;
+    mActExParam.mUParam[3] = 0u;
+    mActExParam.mUParam[0] = 0u;
+    mActExParam.mUParam[1] = 0u;
+    mReqPrio = static_cast<nAction::ACT_PRIO>(1);
+    mPrio = static_cast<nAction::ACT_PRIO>(1);
+    mpAction = nullptr;
+    mRequestActNo = 0xffffffff;
+    mEndAction = false;
+    mIsSetAction = false;
+    mIsPreinit = false;
+    for (u32 i = 0; i < 16; ++i) {
+        mpActList[i] = nullptr;
+    }
+    for (u32 i = 0; i < 16; ++i) {
+        mpActionParam[i] = nullptr;
+    }
+    mActNo_PreInit = 0xffffffff;
+    mActNoOld_PreInit = 0xffffffff;
+    mIsUseActExParam = false;
 }
 
 cpActionManager::~cpActionManager() {
@@ -56,7 +89,6 @@ void cpActionManager::setID(s32 id) {
 }
 
 cpActionManager* cpActionManager::getActionManager(u32 id) {
-    // Approximate from the ELF
     if (mpTop != nullptr) {
         for (cpActionManager* v0_0 = mpTop;;) {
             if (v0_0->mID == id) {
@@ -133,9 +165,30 @@ void cpActionManager::setActionList(u32 bank, const cActList* pTbl, rActionParam
     }
 }
 
-__attribute__((weak)) void cpActionManager::callPreInit(u32 actNo) {
-    DDON_STUB("cpActionManager::callPreInit")
-    /* stub */
+void cpActionManager::callPreInit(u32 actNo) {
+    mIsPreinit = true;
+    mActNo_PreInit = actNo;
+    mActNoOld_PreInit = mActNo;
+    if (actNo != 0xFFFFFFFFu) {
+        if (mpActList[(actNo >> 12) & 15u] != nullptr) {
+            const MtDTI* pDTI = mpActList[(actNo >> 12) & 15u][actNo & 0xFFFF0FFFu].cActList::getDtiPtr();
+            if (pDTI != nullptr) {
+                cAction* pAction = static_cast<cAction*>(pDTI->newInstance());
+                if (pAction != nullptr) {
+                    uDDOModel* t1 = mpModel;
+                    cpActionRequest* t2 = t1->getActionRequestPtr();
+                    pAction->mpActMgr = this;
+                    pAction->mpActReq = t2;
+                    pAction->mpModel = t1;
+                    pAction->preInit();
+                    delete pAction;
+                }
+            }
+        }
+    }
+    mIsPreinit = false;
+    mActNo_PreInit = 0xFFFFFFFF;
+    mActNoOld_PreInit = 0xFFFFFFFF;
 }
 
 __attribute__((weak)) void cpActionManager::setAction(u32 ActNo, bool replace_act_param, u32 uparam0, u32 uparam1, u32 uparam2, u32 uparam3, f32 fparam0, f32 fparam1, f32 fparam2, f32 fparam3) {
@@ -155,12 +208,27 @@ u32 cpActionManager::getActionNoOld() {
     return mActNoOld;
 }
 
-__attribute__((weak)) const cActParam* cpActionManager::getActParam() {
-    DDON_STUB("cpActionManager::getActParam")
-    return nullptr;
+const cActParam* cpActionManager::getActParam() {
+    if (mActNo != 0xFFFFFFFFu) {
+        if (mActExParam.mReplaceActParam) {
+            mActExParamActList.mParam0 = mActExParam.mUParam[0];
+            mActExParamActList.mParam1 = mActExParam.mUParam[1];
+            mActExParamActList.mParam2 = mActExParam.mUParam[2];
+            mActExParamActList.mParam3 = mActExParam.mUParam[3];
+            mActExParamActList.mParam4 = mActExParam.mFParam[0];
+            mActExParamActList.mParam5 = mActExParam.mFParam[1];
+            mActExParamActList.mParam6 = mActExParam.mFParam[2];
+            mActExParamActList.mParam7 = mActExParam.mFParam[3];
+            return &mActExParamActList;
+        } else {
+            return &mpActList[(mActNo >> 12) & 15u][mActNo & 0xFFFF0FFFu].mParam;
+        }
+    } else {
+        return nullptr;
+    }
 }
 
-__attribute__((weak)) const cActParam* cpActionManager::getActParam(u32 ActNo) {
+const cActParam* cpActionManager::getActParam(u32 ActNo) {
     if (ActNo == 0xFFFFFFFFu) {
         return nullptr;
     }
@@ -202,7 +270,7 @@ u32 cpActionManager::getActionNo_PreInit() const {
     return mActNo_PreInit;
 }
 
-__attribute__((weak)) const cActParam* cpActionManager::getActParam_PreInit() {
+const cActParam* cpActionManager::getActParam_PreInit() {
     u32 ActNo = mActNo_PreInit;
     if (ActNo == 0xFFFFFFFFu) {
         return nullptr;
@@ -224,9 +292,64 @@ __attribute__((weak)) const cActParam* cpActionManager::getActParam_PreInit() {
     return &mpActList[bank][index].mParam;
 }
 
-__attribute__((weak)) bool cpActionManager::checkPriority(nAction::ACT_PRIO prio, cHitInfoAfter* pHitInfo, bool eqFaild) {
-    DDON_STUB("cpActionManager::checkPriority")
-    return {};
+bool cpActionManager::checkPriority(nAction::ACT_PRIO prio, cHitInfoAfter* pHitInfo, bool eqFaild) {
+    bool isCatchReleaseAttack = false;
+    if (pHitInfo != nullptr) {
+        const cAttackParam* pAttackParam = pHitInfo->mCommonInfo.mpAttackParam;
+        if (pAttackParam != nullptr && (pAttackParam->mFlag3 & 0x20000) != 0) {
+            isCatchReleaseAttack = true;
+        }
+    }
+    if (mpModel->isMaster()) {
+        cpHpDamageCtrl* pHpDmgCtrl = mpModel->getHpDamageCtrlPtr();
+        if (pHpDmgCtrl != nullptr) {
+            if (pHpDmgCtrl->isRequestDie() || pHpDmgCtrl->isDead()) {
+                if (mReqPrio == nAction::PRIO_REACTION) {
+                    mReqPrio = nAction::PRIO_DMG_LOWEST;
+                }
+                if (mPrio == nAction::PRIO_REACTION) {
+                    mPrio = nAction::PRIO_DMG_LOWEST;
+                }
+            }
+        }
+        bool bReq = false;
+        bool bPrio = false;
+        if (eqFaild) {
+            if (mReqPrio >= prio) {
+                bReq = true;
+            }
+            if (mPrio >= prio) {
+                bPrio = true;
+            }
+        } else {
+            if (mReqPrio > prio) {
+                bReq = true;
+            }
+            if (mPrio > prio) {
+                bPrio = true;
+            }
+        }
+        if (bReq) {
+            if (mReqPrio == nAction::PRIO_DMG_CONST && isCatchReleaseAttack) {
+                if (mpModel->getCatchCtrlPtr() != nullptr) {
+                    mpModel->getCatchCtrlPtr()->cancelCaughtActionReq();
+                }
+            } else {
+                return false;
+            }
+        }
+        if (bPrio) {
+            if (mPrio == nAction::PRIO_DMG_CONST && isCatchReleaseAttack) {
+                if (mpModel->getCatchCtrlPtr() != nullptr) {
+                    mpModel->getCatchCtrlPtr()->cancelCaughtActionReq();
+                }
+            } else {
+                return false;
+            }
+        }
+    }
+    mReqPrio = prio;
+    return true;
 }
 
 __attribute__((weak)) void cpActionManager::endActionNoSend() {
@@ -238,8 +361,7 @@ inline cpActionManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 
 cpActionManager::MyDTI cpActionManager::DTI("cpActionManager", &::cpComponent::DTI, 568ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cpActionManager::MyDTI::newInstance() const {
-    DDON_STUB("cpActionManager::MyDTI::newInstance")
-    return nullptr;
+MtObject* cpActionManager::MyDTI::newInstance() const {
+    return new (16u) cpActionManager;
 }
 

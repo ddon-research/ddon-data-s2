@@ -306,6 +306,10 @@ inline void* rSoundSource::operator new(size_t sz, void* p_addr) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline rSoundSource::SoundFile::SoundFile() : mFile(nullptr, MtFile::MODE_UNDEFINED) {
+    // unproven
+}
+
 inline void rSoundSource::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::rSoundSource::DTI)->memFree(p_addr);
 }

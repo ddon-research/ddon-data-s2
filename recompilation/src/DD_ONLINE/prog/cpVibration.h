@@ -16,6 +16,7 @@ class rVibration;
 class uBaseModel;
 class uCoord;
 class uModel;
+class uPlayer;
 
 // Declarations
 class cpVibration;
@@ -32,6 +33,7 @@ using u8 = unsigned char;
 
 class cpVibration : public cpComponent
 {
+    friend class uPlayer;
 public:
     enum
     {

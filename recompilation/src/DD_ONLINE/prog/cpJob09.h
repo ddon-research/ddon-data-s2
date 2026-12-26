@@ -25,6 +25,10 @@ class cEfcHandle;
 class cGeneralPoint;
 class cHitInfo;
 class cHitInfoAfter;
+class cJob09Custom10ComAction;
+class cJob09ReleaseAlchemy;
+class cJob09SecondJump;
+class cStateJob09ElementChange;
 class uBaseModel;
 class uCharacter;
 class uDDOModel;
@@ -46,6 +50,10 @@ using u32 = unsigned int;
 
 class cpJob09 : public cpJobBase
 {
+    friend class cJob09Custom10ComAction;
+    friend class cJob09ReleaseAlchemy;
+    friend class cJob09SecondJump;
+    friend class cStateJob09ElementChange;
 public:
     enum JOB09_SHL_TYPE
     {
@@ -442,6 +450,9 @@ inline void* cpJob09::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline cpJob09::~cpJob09() {
+}
+
 inline void cpJob09::endSpAlchemy() {
     this->mIsSpAlchmy = false;
 }
@@ -515,6 +526,10 @@ inline bool cpJob09::isGrazeEntry() const {
     return this->mIsGrazeEntry;
 }
 
+inline bool cpJob09::isGraze() const {
+    return this->mIsGraze;
+}
+
 inline void cpJob09::addSecondJumpCount() {
     this->mCountSecondJump = this->mCountSecondJump + 1u;
 }
@@ -566,6 +581,40 @@ inline cpJob09::cJob09ShlInfo::cJob09ShlInfo() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "uHuman.h"
+
+inline void cpJob09::updateGrazeEntry() {
+    if (mGrazeEntryTimer <= 0.0f) {
+        if (mpHuman->mMotion[MOT_BASE].getSequence(1) & (1u << 19)) {
+            mGrazeEntryTimer = mpHuman->mMotion[MOT_BASE].getSequenceWork(1, 19);
+            if (mGrazeEntryTimer <= 0.0f) {
+                mGrazeEntryTimer = static_cast<s32>(mpHuman->getJobAdjustParam(64));
+            }
+            mIsGrazeEntry = true;
+        }
+    } else {
+        mGrazeEntryTimer -= mpHuman->getDeltaTime();
+        if (mGrazeEntryTimer <= 0.0f) {
+            mGrazeEntryTimer = 0.0f;
+            mIsGrazeEntry = false;
+        }
+    }
+}
+
+inline void cpJob09::updateGrazeTimer() {
+    if (!mpHuman->isMaster()) {
+        return;
+    }
+    if (mGrazeTimer <= 0.0f) {
+        return;
+    }
+    mGrazeTimer -= mpHuman->getDeltaTime();
+    if (mGrazeTimer <= 0.0f) {
+        mGrazeTimer = 0.0f;
+        mIsGraze = false;
+        mGrazeCount = 0;
+    }
+}
 
 inline MtAllocator* cpJob09::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpJob09::DTI);

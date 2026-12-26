@@ -22,6 +22,8 @@ namespace nDraw { class Texture; }
 struct pthread;
 class rMovie;
 class rRenderTargetTexture;
+class sEventManager;
+class uMovieExt;
 
 // Declarations
 class uMovie;
@@ -47,6 +49,8 @@ using uintptr = __uintptr_t;
 
 class uMovie : public cUnit
 {
+    friend class sEventManager;
+    friend class uMovieExt;
 public:
     enum STATUS
     {
@@ -80,6 +84,7 @@ public:
 public:
     class soundDecode
     {
+        friend class uMovie;
     public:
         enum STATE
         {
@@ -242,6 +247,10 @@ inline void* uMovie::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline bool uMovie::isPlayable() const {
+    return this->mIsPlayable;
+}
+
 inline uMovie::STATUS uMovie::getStatus() const {
     return this->mStatus;
 }
@@ -277,6 +286,19 @@ inline rRenderTargetTexture* uMovie::getRenderTarget() const {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline void uMovie::soundDecode::resetSoundFrameTime() {
+    // unproven
+    mSoundLatestFrameTimeStamp = 0;
+}
+
+inline void uMovie::soundDecode::setState(const u32 state) {
+    mState = static_cast<STATE>(state);
+}
+
+inline void uMovie::soundDecode::setVideoFrameTime(const u32 time) {
+    mVideoLatestFrameTimeStamp = time;
+}
 
 inline void* uMovie::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uMovie::DTI)->memAlloc(sz, align, ::uMovie::DTI.::MtDTI::mID);

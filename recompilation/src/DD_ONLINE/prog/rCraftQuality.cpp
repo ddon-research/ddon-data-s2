@@ -1,11 +1,13 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "rCraftQuality.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
 #include "../../generated/shared/nDDOIO.h"
+#include "../../generated/shared/nGUIExt.constants.h"
 #include "rTbl2.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
@@ -62,13 +64,11 @@ template cCraftQualityData* rTbl2<cCraftQualityData>::getData(unsigned int);
 
 template bool rTbl2<cCraftQualityData>::load(MtStream&);
 
-// Approximate from the ELF
 template bool rTbl2<cCraftQualityData>::loadCore(MtDataReader&);
 
 template const cCraftQualityData* rTbl2<cCraftQualityData>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cCraftQualityData>::getDataNum() const;
 
-// Approximate from the ELF
 template rTbl2<cCraftQualityData>::~rTbl2();
 

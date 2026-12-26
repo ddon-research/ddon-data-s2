@@ -12,7 +12,6 @@
 #endif
 
 void MtMemory::terminateAllocator() {
-    // Approximate from the ELF
     memset(static_cast<void*>(&MtMemory::mpAllocatorType[1]), 0, 504ul);
     if ((MtMemory::mAllocatorNum) > 1u) {
         u32 v0_0 = MtMemory::mAllocatorNum;
@@ -41,24 +40,64 @@ __attribute__((weak)) void* MtMemory::memAlloc(MtAllocator::TYPE type, size_t si
     return nullptr;
 }
 
-__attribute__((weak)) void MtMemory::memFree(MtAllocator::TYPE type, void* ptr, void* misc) {
-    DDON_STUB("MtMemory::memFree")
-    /* stub */
+void MtMemory::memFree(MtAllocator::TYPE type, void* ptr, void* misc) {
+    mCS.lock();
+    switch (type) {
+    case MtAllocator::TYPE_VIRTUAL:
+    case MtAllocator::TYPE_VIRTUAL64KB:
+    case MtAllocator::TYPE_PHYSICAL:
+    case MtAllocator::TYPE_PHYSICAL64KB:
+    case MtAllocator::TYPE_PHYSICAL16MB:
+    case MtAllocator::TYPE_DEVELOP:
+    case MtAllocator::TYPE_CACHE:
+    case MtAllocator::TYPE_ONION:
+    case MtAllocator::TYPE_GARLIC:
+    case MtAllocator::TYPE_ADDR32BIT: {
+        SceKernelVirtualQueryInfo info;
+        s32 ret = sceKernelVirtualQuery(ptr, 0, &info, sizeof(info));
+        if (ret == 0) {
+            size_t len = reinterpret_cast<uintptr>(info.end) - reinterpret_cast<uintptr>(info.start);
+            sceKernelMunmap(info.start, len);
+            sceKernelReleaseDirectMemory(info.offset, len);
+        }
+        break;
+    }
+    default:
+        break;
+    }
+    mCS.unlock();
 }
 
-__attribute__((weak)) void MtMemory::attach(MtAllocator* pa) {
-    DDON_STUB("MtMemory::attach")
-    /* stub */
+void MtMemory::attach(MtAllocator* pa) {
+    mCS.lock();
+    bool attached = false;
+    for (u32 i = 1; i < mAllocatorNum; ++i) {
+        if (mpAllocator[i] == nullptr) {
+            pa->setAllocatorIndex(i);
+            mpAllocator[i] = pa;
+            attached = true;
+            break;
+        }
+    }
+    if (!attached) {
+        pa->setAllocatorIndex(mAllocatorNum);
+        mpAllocator[mAllocatorNum++] = pa;
+    }
+    mCS.unlock();
 }
 
-__attribute__((weak)) void MtMemory::detach(MtAllocator* pa) {
-    DDON_STUB("MtMemory::detach")
-    /* stub */
+void MtMemory::detach(MtAllocator* pa) {
+    mCS.lock();
+    for (u32 i = 1; i < mAllocatorNum; i++) {
+        if (mpAllocator[i] == pa) {
+            mpAllocator[i] = nullptr;
+            break;
+        }
+    }
+    mCS.unlock();
 }
 
 MtMemory::~MtMemory() {
-    DDON_STUB("MtMemory::~MtMemory")
-    /* stub */
 }
 
 u32 MtMemory::mAllocatorNum;

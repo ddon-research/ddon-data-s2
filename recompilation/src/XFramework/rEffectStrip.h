@@ -221,6 +221,32 @@ inline rEffectStrip::rEffectStrip() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline rEffectStrip::INDEX_PARAM* rEffectStrip::getIndexParamTop(rEffectStrip::PARTS_PARAM* pPartsParam) {
+    return reinterpret_cast<INDEX_PARAM*>(getVertexParamTop(pPartsParam) + pPartsParam->VertexNum);
+}
+
+inline rEffectStrip::INDEX_PARAM* rEffectStrip::getIndexParamTop(u32 PartsNo) {
+    return getIndexParamTop(getPartsParam(PartsNo));
+}
+
+inline u32 rEffectStrip::getPartsNum() const {
+    return mPartsNum;
+}
+
+inline rEffectStrip::PARTS_PARAM* rEffectStrip::getPartsParam(u32 PartsNo) {
+    return reinterpret_cast<PARTS_PARAM*>(mpParamBuff + reinterpret_cast<u32*>(mpParamBuff)[PartsNo]);
+}
+
+inline rEffectStrip::VERTEX_PARAM* rEffectStrip::getVertexParamTop(rEffectStrip::PARTS_PARAM* pPartsParam) {
+    // unproven
+    return reinterpret_cast<VERTEX_PARAM*>(pPartsParam + 1);
+}
+
+inline rEffectStrip::VERTEX_PARAM* rEffectStrip::getVertexParamTop(u32 PartsNo) {
+    // unproven
+    return getVertexParamTop(getPartsParam(PartsNo));
+}
+
 inline void* rEffectStrip::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rEffectStrip::DTI)->memAlloc(sz, align, ::rEffectStrip::DTI.::MtDTI::mID);
 }

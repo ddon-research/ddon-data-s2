@@ -105,6 +105,14 @@ inline nCaplink::ChatGroupResignReqCtx::ChatGroupResignReqCtx() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline nCaplink::ChatGroupResignReqCtx::JsonParser::JsonParser() {
+    // unproven
+}
+
+inline void nCaplink::ChatGroupResignReqCtx::JsonParser::setParent(nCaplink::ChatGroupResignReqCtx* parent) {
+    mpParent = parent;
+}
+
 inline void nCaplink::ChatGroupResignReqCtx::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCaplink::ChatGroupResignReqCtx::DTI)->memFree(p_addr);
 }

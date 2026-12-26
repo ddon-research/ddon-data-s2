@@ -9,7 +9,6 @@
 #include "nPhysicsSystem.h"
 #include "../MT/MtCollection.h"
 #include "../MT/MtDTI.h"
-#include "../MT/MtDebug.h"
 #include "../MT/MtEaseCurve.h"
 #include "../MT/MtGeometry3D.h"
 #include "../MT/MtMath.h"
@@ -23,26 +22,24 @@
 #include "cSystem.h"
 #include "nPhysicsBarrier.h"
 #include "nPhysicsCallback.h"
-#include "nPhysicsCommand.h"
+#include "nPhysicsCollision.h"
+#include "nPhysicsConstant.h"
 #include "nPhysicsConstraintObject.h"
 #include "nPhysicsIDArray.h"
 #include "nPhysicsIsland.h"
 #include "nPhysicsList.h"
-#include "nPhysicsListenerCollision.h"
 #include "nPhysicsLockFreePipe.h"
 #include "nPhysicsMaterial.h"
-#include "nPhysicsMathMatrix.h"
-#include "nPhysicsMathMatrix3.h"
 #include "nPhysicsMathVector3.h"
 #include "nPhysicsPhantom.h"
-#include "nPhysicsPower.h"
 #include "nPhysicsRigidBody.h"
 #include "nPhysicsSPU.h"
 #include "nPhysicsShape.h"
 #include "nPhysicsShapes.h"
+#include "nPhysicsSort.h"
 #include "nPhysicsStackMemory.h"
 #include "nPhysicsStruct.h"
-#include "nPhysicsThread.h"
+#include "../generated/shared/nSound.constants.h"
 #include "rCollisionHeightField.h"
 #include "rSoundPhysicsList.h"
 #include "rSoundPhysicsRigidBody.h"
@@ -201,7 +198,6 @@ void nPhysics::System::begin() {
 }
 
 void nPhysics::System::end() {
-    // Approximate from the ELF
     bool t0 = mRunningThread;
     if (!t0) {
         return;
@@ -218,13 +214,7 @@ void nPhysics::System::end() {
     mCurrentRigidBodyLink = t6;
 }
 
-__attribute__((weak)) void nPhysics::System::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    DDON_STUB("nPhysics::System::applyWorldOffset")
-    /* stub */
-}
-
 nPhysics::RigidBody* nPhysics::System::createRigidBody() {
-    // Approximate from the ELF
     const u32 instance_index = mRigidBodyID.create();
     if (instance_index != 0xFFFFFFFFu) {
         nPhysics::RigidBody* t0 = mRigidBodyInstance;
@@ -248,7 +238,6 @@ nPhysics::RigidBody* nPhysics::System::createRigidBody() {
 }
 
 void nPhysics::System::removeRigidBody(nPhysics::RigidBody* rigid_body) {
-    // Approximate from the ELF
     if (rigid_body == nullptr) {
         return;
     }
@@ -290,7 +279,6 @@ nPhysics::Constraint::Object* nPhysics::System::createConstraint(const MtDTI& dt
 }
 
 void nPhysics::System::removeConstraint(nPhysics::Constraint::Object* constraint) {
-    // Approximate from the ELF
     if (constraint == nullptr) {
         return;
     }
@@ -313,9 +301,33 @@ nPhysics::RigidBody* nPhysics::System::getRigidBodyFromID(const u32 id) {
     return &mRigidBodyInstance[id];
 }
 
-__attribute__((weak)) void nPhysics::System::simulation(f32 delta_time) {
-    DDON_STUB("nPhysics::System::simulation")
-    /* stub */
+void nPhysics::System::simulation(f32 delta_time) {
+    lock();
+    const f32 base_delta_time = 1.0f / sMain::getInstance()->getFps();
+    if (delta_time > base_delta_time * 3.0f) {
+        delta_time = base_delta_time * 3.0f;
+    }
+    mCurrentTime += delta_time;
+    while (mCurrentTime > mNextTime) {
+        step();
+        if (mNumContactPair != 0 || mNumRigidBody != 0 || mNumDisablePair != 0) {
+            execute_same_job(static_cast<MT_MFUNC32>(&nPhysics::System::callback_collision), -1);
+        }
+        if (mStepEnd.get_num() != 0) {
+            mCriticalSectionCallback.lock();
+            execute_same_job(static_cast<MT_MFUNC32>(&nPhysics::System::callback_step_end), mStepEnd.get_num());
+            mCriticalSectionCallback.unlock();
+        }
+        mPreviousTime = mNextTime;
+        mNextTime += mStepTime;
+    }
+    mInterpolationTime = (mCurrentTime - mPreviousTime) / mStepTime;
+    if (mPreviousTime > 100.0f) {
+        mPreviousTime -= 100.0f;
+        mNextTime -= 100.0f;
+        mCurrentTime -= 100.0f;
+    }
+    unlock();
 }
 
 __attribute__((weak)) void nPhysics::System::step() {
@@ -324,7 +336,6 @@ __attribute__((weak)) void nPhysics::System::step() {
 }
 
 void nPhysics::System::disable_rigid_body(nPhysics::RigidBody* rigid_body) {
-    // Approximate from the ELF
     u32 t0 = (::sMain::mpInstance)->::sMain::getJobThreadIndex();
     mRigidBodyDisableList[t0].mNum = mRigidBodyDisableList[t0].mNum + 1;
     if (mRigidBodyDisableList[t0].mTop != nullptr) {
@@ -341,7 +352,6 @@ void nPhysics::System::disable_rigid_body(nPhysics::RigidBody* rigid_body) {
 }
 
 void nPhysics::System::enable_rigid_body(nPhysics::RigidBody* rigid_body) {
-    // Approximate from the ELF
     u32 t0 = (::sMain::mpInstance)->::sMain::getJobThreadIndex();
     mRigidBodyEnableList[t0].mNum = mRigidBodyEnableList[t0].mNum + 1;
     if (mRigidBodyEnableList[t0].mTop != nullptr) {
@@ -374,94 +384,11 @@ nPhysics::CONSTRAINT* nPhysics::System::create_constraint_instance() {
     }
 }
 
-__attribute__((weak)) void nPhysics::System::remove_constraint_instance(nPhysics::CONSTRAINT* constraint) {
-    DDON_STUB("nPhysics::System::remove_constraint_instance")
-    /* stub */
-}
-
-__attribute__((weak)) void nPhysics::System::create_thread() {
-    DDON_STUB("nPhysics::System::create_thread")
-    /* stub */
-}
-
-__attribute__((weak)) void nPhysics::System::destroy_thread() {
-    DDON_STUB("nPhysics::System::destroy_thread")
-    /* stub */
-}
-
-__attribute__((weak)) void nPhysics::System::sync_rigid_body() {
-    DDON_STUB("nPhysics::System::sync_rigid_body")
-    /* stub */
-}
-
-__attribute__((weak)) void nPhysics::System::setup_rigid_body() {
-    DDON_STUB("nPhysics::System::setup_rigid_body")
-    /* stub */
-}
-
-__attribute__((weak)) void nPhysics::System::calculate_variance() {
-    DDON_STUB("nPhysics::System::calculate_variance")
-    /* stub */
-}
-
-__attribute__((weak)) void nPhysics::System::quantize_aabb() {
-    DDON_STUB("nPhysics::System::quantize_aabb")
-    /* stub */
-}
-
-__attribute__((weak)) void nPhysics::System::detect_phantom_pair() {
-    DDON_STUB("nPhysics::System::detect_phantom_pair")
-    /* stub */
-}
-
-__attribute__((weak)) void nPhysics::System::detect_pair() {
-    DDON_STUB("nPhysics::System::detect_pair")
-    /* stub */
-}
-
-__attribute__((weak)) void nPhysics::System::detect_collision_with_scroll() {
-    DDON_STUB("nPhysics::System::detect_collision_with_scroll")
-    /* stub */
-}
-
-__attribute__((weak)) void nPhysics::System::merge_pair() {
-    DDON_STUB("nPhysics::System::merge_pair")
-    /* stub */
-}
-
-__attribute__((weak)) void nPhysics::System::detect_collision_pair() {
-    DDON_STUB("nPhysics::System::detect_collision_pair")
-    /* stub */
-}
-
-__attribute__((weak)) void nPhysics::System::split_constraint() {
-    DDON_STUB("nPhysics::System::split_constraint")
-    /* stub */
-}
-
-void nPhysics::System::calculate_island() {
-    mCalculateIsland.AddressPair = mSortedContactPair;
-    mCalculateIsland.NumPair = mNumContactPair;
-    mCalculateIsland.AddressConstraintHeader = mConstraintHeader;
-    mCalculateIsland.NumConstraint = mNumConstraint;
-    mCalculateIsland.MaxRigidBody = mMaxRigidBody;
-    mCalculateIsland.MaxMaterial = mMaxMaterial;
-    mCalculateIsland.NumRigidBody = mNumProcessRigidBody;
-    mCalculateIsland.AddressRigidBodyID = mProcessRigidBodyID;
-    mCalculateIsland.AddressIslandIndexOfRigidBody = mIslandIndexOfRigidBody;
-    mCalculateIsland.AddressIsland = &mIsland[0];
-    mCalculateIsland.NumIsland = mNumIsland;
-    mCalculateIsland.OutputNumIsland = 0;
-}
-
-__attribute__((weak)) void nPhysics::System::solve_constraint() {
-    DDON_STUB("nPhysics::System::solve_constraint")
-    /* stub */
-}
-
-__attribute__((weak)) void nPhysics::System::update_rigid_body() {
-    DDON_STUB("nPhysics::System::update_rigid_body")
-    /* stub */
+void nPhysics::System::remove_constraint_instance(nPhysics::CONSTRAINT* constraint) {
+    if ((mConstraintID.mNumValidID - 1u) != 0) {
+        mConstraintHeader[mConstraintID.mValidIDIndex[constraint->Header.ID]] = mConstraintHeader[mConstraintID.mNumValidID - 1u];
+    }
+    mConstraintID.remove(constraint->Header.ID);
 }
 
 void nPhysics::System::setWorldCenter(const MtVector3& center) {
@@ -471,126 +398,39 @@ void nPhysics::System::setWorldCenter(const MtVector3& center) {
     mQuantizationOffset.pad_ = 0.0f;
 }
 
-__attribute__((weak)) void nPhysics::System::sortSPU(nPhysics::SORT_DATA* data, const u32 num_data, MT_CTSTR name) {
-    DDON_STUB("nPhysics::System::sortSPU")
-    /* stub */
-}
-
-__attribute__((weak)) void nPhysics::System::sync_rigid_body_function(const u32 index) {
-    DDON_STUB("nPhysics::System::sync_rigid_body_function")
-    /* stub */
-}
-
-__attribute__((weak)) void nPhysics::System::setup_rigid_body_function(const u32 index) {
-    DDON_STUB("nPhysics::System::setup_rigid_body_function")
-    /* stub */
-}
-
-__attribute__((weak)) void nPhysics::System::calculate_variance_function(const u32 index) {
-    DDON_STUB("nPhysics::System::calculate_variance_function")
-    /* stub */
-}
-
-void nPhysics::System::quantize_aabb_function(const u32 index) {
-    if (mQuantizeAABB[index].MaxVariance != 2) {
-        if (mQuantizeAABB[index].MaxVariance == 1) {
-            this->::nPhysics::System::quantize_aabb_function<1>(mQuantizeAABB[index]);
-        } else {
-            if (mQuantizeAABB[index].MaxVariance == 0) {
-                this->::nPhysics::System::quantize_aabb_function<0>(mQuantizeAABB[index]);
-            } else {
-                ::MtDebug::mInstance.abort("quantize aabb function variance error = %d.\n", mQuantizeAABB[index].MaxVariance);
-            }
-        }
-    } else {
-        this->::nPhysics::System::quantize_aabb_function<2>(mQuantizeAABB[index]);
+void nPhysics::System::sortSPU(nPhysics::SORT_DATA* data, const u32 num_data, MT_CTSTR name) {
+    void* t0 = mSort;
+    memset(t0, 0, sizeof(mSort));
+    if (num_data == 0) {
+        return;
     }
-}
-
-void nPhysics::System::detect_phantom_pair_function(const u32 index) {
-    if (mDetectPhantomPair[index].MaxVariance != 2) {
-        if (mDetectPhantomPair[index].MaxVariance == 1) {
-            this->::nPhysics::System::detect_phantom_pair_function<1>(mDetectPhantomPair[index]);
-        } else {
-            if (mDetectPhantomPair[index].MaxVariance == 0) {
-                this->::nPhysics::System::detect_phantom_pair_function<0>(mDetectPhantomPair[index]);
-            } else {
-                ::MtDebug::mInstance.abort("detect phantom pair function variance error = %d.\n", mDetectPhantomPair[index].MaxVariance);
-            }
-        }
-    } else {
-        this->::nPhysics::System::detect_phantom_pair_function<2>(mDetectPhantomPair[index]);
+    const u32 shelter_size = sizeof(nPhysics::SORT_DATA) * num_data;
+    const u32 work_size = (sizeof(u32) + sizeof(uintptr) + sizeof(u32) + sizeof(uintptr)) * num_data;
+    nPhysics::SORT_DATA* shelter = static_cast<nPhysics::SORT_DATA*>(mStackMemory.push(shelter_size, 128));
+    u32* work = static_cast<u32*>(mStackMemory.push(work_size, 128));
+    u32* key = work;
+    uintptr* address = reinterpret_cast<uintptr*>(key + num_data);
+    u32* key_shelter = reinterpret_cast<u32*>(address + num_data);
+    uintptr* address_shelter = reinterpret_cast<uintptr*>(key_shelter + num_data);
+    memcpy(shelter, data, sizeof(nPhysics::SORT_DATA) * num_data);
+    for (u32 i = 0; i < num_data; i++) {
+        key[i] = data[i].getSearchKey();
+        address[i] = reinterpret_cast<uintptr>(&shelter[i]);
     }
-}
-
-void nPhysics::System::detect_pair_function(const u32 index) {
-    if (mDetectPair[index].MaxVariance != 2) {
-        if (mDetectPair[index].MaxVariance == 1) {
-            this->::nPhysics::System::detect_pair_function<1>(mDetectPair[index]);
-        } else {
-            if (mDetectPair[index].MaxVariance == 0) {
-                this->::nPhysics::System::detect_pair_function<0>(mDetectPair[index]);
-            } else {
-                ::MtDebug::mInstance.abort("detect pair function variance error = %d.\n", mDetectPair[index].MaxVariance);
-            }
-        }
-    } else {
-        this->::nPhysics::System::detect_pair_function<2>(mDetectPair[index]);
+    nPhysics::Sort::SortRadix(key, address, key_shelter, address_shelter, num_data);
+    for (u32 i = 0; i < num_data; i++) {
+        data[i] = *reinterpret_cast<const nPhysics::SORT_DATA*>(address[i]);
     }
+    mStackMemory.pop(work);
+    mStackMemory.pop(shelter);
 }
 
-__attribute__((weak)) void nPhysics::System::detect_collision_with_scroll_function(const u32 index) {
-    DDON_STUB("nPhysics::System::detect_collision_with_scroll_function")
-    /* stub */
-}
-
-__attribute__((weak)) void nPhysics::System::merge_pair_function(const u32 index) {
-    DDON_STUB("nPhysics::System::merge_pair_function")
-    /* stub */
-}
-
-__attribute__((weak)) void nPhysics::System::detect_collision_pair_function(const u32 index) {
-    DDON_STUB("nPhysics::System::detect_collision_pair_function")
-    /* stub */
-}
-
-__attribute__((weak)) void nPhysics::System::split_constraint_function(const u32 index) {
-    DDON_STUB("nPhysics::System::split_constraint_function")
-    /* stub */
-}
-
-__attribute__((weak)) void nPhysics::System::calculate_island_function(const u32) {
-    DDON_STUB("nPhysics::System::calculate_island_function")
-    /* stub */
-}
-
-__attribute__((weak)) void nPhysics::System::solve_constraint_function(const u32 index) {
-    DDON_STUB("nPhysics::System::solve_constraint_function")
-    /* stub */
-}
-
-__attribute__((weak)) void nPhysics::System::update_rigid_body_function(const u32 index) {
-    DDON_STUB("nPhysics::System::update_rigid_body_function")
-    /* stub */
-}
-
-__attribute__((weak)) void nPhysics::System::callback_collision(const u32) {
-    DDON_STUB("nPhysics::System::callback_collision")
-    /* stub */
-}
-
-__attribute__((weak)) void nPhysics::System::callback_step_end(const u32) {
-    DDON_STUB("nPhysics::System::callback_step_end")
-    /* stub */
-}
-
-__attribute__((weak)) void nPhysics::System::setMaterial(const u32 index, const nPhysics::Material& material) {
-    DDON_STUB("nPhysics::System::setMaterial")
-    /* stub */
+void nPhysics::System::setMaterial(const u32 index, const nPhysics::Material& material) {
+    nPhysics::Material* output_material = static_cast<nPhysics::Material*>(mMaterialList.at(index));
+    *output_material = material;
 }
 
 void nPhysics::System::addStepEndCallback(MtObject* object, MT_MFUNC function) {
-    // Approximate from the ELF
     if (::scePthreadMutexLock(&mCriticalSectionCallback.mCSection) != 0) {
         ::abort();
     }
@@ -601,7 +441,6 @@ void nPhysics::System::addStepEndCallback(MtObject* object, MT_MFUNC function) {
 }
 
 void nPhysics::System::removeStepEndCallback(MtObject* object, MT_MFUNC function) {
-    // Approximate from the ELF
     if (::scePthreadMutexLock(&mCriticalSectionCallback.mCSection) != 0) {
         ::abort();
     }
@@ -611,54 +450,61 @@ void nPhysics::System::removeStepEndCallback(MtObject* object, MT_MFUNC function
     }
 }
 
-__attribute__((weak)) void* nPhysics::System::MainThreadFunction(void* parameter) {
-    DDON_STUB("nPhysics::System::MainThreadFunction")
-    return nullptr;
-}
-
-__attribute__((weak)) void* nPhysics::System::JobThreadFunction(void* parameter) {
-    DDON_STUB("nPhysics::System::JobThreadFunction")
-    return nullptr;
-}
-
-__attribute__((weak)) void nPhysics::System::job_thread_function(nPhysics::System::THREAD_INFO& thread_info) {
-    DDON_STUB("nPhysics::System::job_thread_function")
-    /* stub */
-}
-
-__attribute__((weak)) void nPhysics::System::execute_same_job(MT_MFUNC32 function, u32 num_job) {
-    DDON_STUB("nPhysics::System::execute_same_job")
-    /* stub */
-}
-
-__attribute__((weak)) void nPhysics::System::execute_different_job(MT_MFUNC32* function, u32 num_job) {
-    DDON_STUB("nPhysics::System::execute_different_job")
-    /* stub */
-}
-
-__attribute__((weak)) void nPhysics::System::send_command(const void* command, const u32 size) {
-    DDON_STUB("nPhysics::System::send_command")
-    /* stub */
-}
-
-__attribute__((weak)) void nPhysics::System::receive_command(const u32 thread_id) {
-    DDON_STUB("nPhysics::System::receive_command")
-    /* stub */
-}
-
 __attribute__((weak)) u32 nPhysics::System::collide_vs_scroll(const sCollision::SbcInfo& sbc_info, uintptr parameter, u32 hit_convex_index) {
     DDON_STUB("nPhysics::System::collide_vs_scroll")
     return {};
 }
 
-__attribute__((weak)) void nPhysics::System::clearGroundSoundResource() {
-    DDON_STUB("nPhysics::System::clearGroundSoundResource")
-    /* stub */
+void nPhysics::System::clearGroundSoundResource() {
+    mCriticalSectionCallback.lock();
+    if (mGroundSoundResource != nullptr) {
+        mGroundSoundResource->release();
+        mGroundSoundResource = nullptr;
+    }
+    if (mGroundSound != nullptr) {
+        // workaround
+        cSoundPhysicsRigidBody* const top = reinterpret_cast<cSoundPhysicsRigidBody*>(mGroundSound);
+        size_t* const cookie = reinterpret_cast<size_t*>(mGroundSound) - 1;
+        if (*cookie != 0) {
+            cSoundPhysicsRigidBody* element = top + *cookie;
+            do {
+                (--element)->cSoundPhysicsRigidBody::~cSoundPhysicsRigidBody();
+            } while (element != top);
+        }
+        memFree(cookie);
+        mGroundSound = nullptr;
+    }
+    mCriticalSectionCallback.unlock();
 }
 
-__attribute__((weak)) void nPhysics::System::requestGroundSound(s32 self_material_no, s32 target_material_no, const u32 contact_keep_count, f32 normal_force, f32 slide_speed, f32 roll_speed, uCoord* coord, s32 joint_no, u32 id) {
-    DDON_STUB("nPhysics::System::requestGroundSound")
-    /* stub */
+void nPhysics::System::requestGroundSound(s32 self_material_no, s32 target_material_no, const u32 contact_keep_count, f32 normal_force, f32 slide_speed, f32 roll_speed, uCoord* coord, s32 joint_no, u32 id) {
+    if (mGroundSoundResource == nullptr) {
+        return;
+    }
+    if (!mCheckMaterialIDFunction(target_material_no)) {
+        return;
+    }
+    s32 index = mGroundSoundResource->getIndex(self_material_no);
+    if (index == -1) {
+        return;
+    }
+    // workaround
+    if (contact_keep_count == 1) {
+        reinterpret_cast<cSoundPhysicsRigidBody*>(mGroundSound)[index].requestSe(rSoundPhysicsRigidBody::PHYSICS, static_cast<signed char>(target_material_no), normal_force, coord, joint_no, id);
+        reinterpret_cast<cSoundPhysicsRigidBody*>(mGroundSound)[index].requestSe(rSoundPhysicsRigidBody::SLIDE, static_cast<signed char>(target_material_no), slide_speed, coord, joint_no, id);
+        reinterpret_cast<cSoundPhysicsRigidBody*>(mGroundSound)[index].requestSe(rSoundPhysicsRigidBody::ROLL, static_cast<signed char>(target_material_no), roll_speed, coord, joint_no, id);
+    } else {
+        rSoundPhysicsRigidBody* resource = mGroundSoundResource->getResource(static_cast<const u32>(index));
+        if (resource->mEnableRequestDuringContact[4]) {
+            reinterpret_cast<cSoundPhysicsRigidBody*>(mGroundSound)[index].requestSe(rSoundPhysicsRigidBody::PHYSICS, static_cast<signed char>(target_material_no), normal_force, coord, joint_no, id);
+        }
+        if (resource->mEnableRequestDuringContact[2]) {
+            reinterpret_cast<cSoundPhysicsRigidBody*>(mGroundSound)[index].requestSe(rSoundPhysicsRigidBody::SLIDE, static_cast<signed char>(target_material_no), slide_speed, coord, joint_no, id);
+        }
+        if (resource->mEnableRequestDuringContact[3]) {
+            reinterpret_cast<cSoundPhysicsRigidBody*>(mGroundSound)[index].requestSe(rSoundPhysicsRigidBody::ROLL, static_cast<signed char>(target_material_no), roll_speed, coord, joint_no, id);
+        }
+    }
 }
 
 inline nPhysics::System::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

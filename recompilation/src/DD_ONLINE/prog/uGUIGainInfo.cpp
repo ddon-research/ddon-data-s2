@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uGUIGainInfo.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtColor.h"
@@ -12,6 +13,9 @@
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
 #include "../../XFramework/nGUI.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -107,7 +111,7 @@ __attribute__((weak)) void uGUIGainInfo::setSleep(bool bSleep) {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIGainInfo::updateSleep() {
+void uGUIGainInfo::updateSleep() {
 }
 
 void uGUIGainInfo::updateInit() {
@@ -153,7 +157,7 @@ void uGUIGainInfo::updateWait() {
     }
 }
 
-__attribute__((weak)) void uGUIGainInfo::updateOut() {
+void uGUIGainInfo::updateOut() {
 }
 
 inline uGUIGainInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

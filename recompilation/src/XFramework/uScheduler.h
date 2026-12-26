@@ -21,9 +21,11 @@ class rScheduler;
 class sEventManager;
 class uFade;
 class uGUIGaugeEnemyBoss;
+class uSoundStream;
 
 // Declarations
 class uScheduler;
+class uSchedulerEdit;
 
 // Type aliases from DWARF
 using MT_CHAR = char;
@@ -40,6 +42,7 @@ class uScheduler : public cUnit
     friend class sEventManager;
     friend class uFade;
     friend class uGUIGaugeEnemyBoss;
+    friend class uSoundStream;
 public:
     class MyDTI;
     struct TRACK_WORK;
@@ -142,6 +145,35 @@ public:
     static MyDTI DTI;
 };
 
+class uSchedulerEdit : public uScheduler
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+public:
+    static MyDTI DTI;
+};
+
 inline void* uScheduler::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -177,10 +209,22 @@ inline bool uScheduler::isPauseToFullStopMoved() const {
     return this->mPauseToFullStopMoved;
 }
 
+inline void* uSchedulerEdit::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline void uScheduler::memFree(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uScheduler::DTI)->memFree(p_addr);
+}
+
 inline void uScheduler::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uScheduler::DTI)->memFree(p_addr);
+}
+
+inline void uSchedulerEdit::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uSchedulerEdit::DTI)->memFree(p_addr);
 }

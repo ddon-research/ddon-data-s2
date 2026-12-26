@@ -19,38 +19,6 @@
 #define DDON_STUB(name)
 #endif
 
-void nCaplink::UserProfileContentListGetAns::init() {
-    // Approximate from the ELF
-    this->::nCaplink::ContextListener::init();
-    mUserContentTagInfoTbl.mAutoDelete = true;
-    if (mUserContentTagInfoTbl.mLength != 0) {
-        u32 v0_0 = mUserContentTagInfoTbl.mLength;
-        unsigned int i0_3 = 0;
-        u32 v1_0;
-        for (;;) {
-            if (mUserContentTagInfoTbl.mpArray[i0_3] == nullptr) {
-                v1_0 = v0_0;
-            } else {
-                delete mUserContentTagInfoTbl.mpArray[i0_3];
-                v1_0 = mUserContentTagInfoTbl.mLength;
-            }
-            if ((i0_3 + 1u) < v1_0) {
-                v0_0 = v1_0;
-                i0_3 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    if (mUserContentTagInfoTbl.mpArray != nullptr) {
-        ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(mUserContentTagInfoTbl.mpArray));
-    }
-    mUserContentTagInfoTbl.mpArray = nullptr;
-    mUserContentTagInfoTbl.mBufsiz = 0;
-    mUserContentTagInfoTbl.mLength = 0;
-    mTotal = 0;
-}
-
 const MtDTI& nCaplink::UserProfileContentListGetReqCtx::getDTI() const {
     return nCaplink::UserProfileContentListGetReqCtx::DTI;
 }
@@ -60,7 +28,6 @@ void* nCaplink::UserProfileContentListGetReqCtx::operator new(size_t sz, u32 ali
 }
 
 nCaplink::UserProfileContentListGetReqCtx::UserProfileContentListGetReqCtx(MT_CTSTR unique_id, s32 offset, s32 count) : nCaplink::HttpRequestContext(7) {
-    // Approximate from the ELF
     mUniqueId.value = nullptr;
     if (unique_id != "") {
         if (unique_id != nullptr) {
@@ -98,9 +65,38 @@ __attribute__((weak)) void nCaplink::UserProfileContentListGetReqCtx::update() {
     /* stub */
 }
 
-__attribute__((weak)) void nCaplink::UserProfileContentListGetReqCtx::request() {
-    DDON_STUB("nCaplink::UserProfileContentListGetReqCtx::request")
-    /* stub */
+void nCaplink::UserProfileContentListGetReqCtx::request() {
+    u32 index_num = 0;
+    mResultCode = 0;
+    if (mpHttpClient != nullptr) {
+        MtString data, tmp;
+        if (mUniqueId.length() != 0) {
+            data += tmp.format("unique_id=%s", mUniqueId.ptr());
+            index_num++;
+        }
+        if (mOffset >= 0) {
+            if (index_num != 0) {
+                data += "&";
+            }
+            data += tmp.format("offset=%d", mOffset);
+            index_num++;
+        }
+        if (mCount >= 0) {
+            if (index_num != 0) {
+                data += "&";
+            }
+            data += tmp.format("count=%d", mCount);
+        }
+        s32 ret = mpHttpClient->sendRequest(&mHttpClientListener, nCaplink::Object::sCaplinkUrl, makeRequestBody("/profile/content/list", data), cHttpClient::METHOD_GET, nullptr, nullptr, 0);
+        if (ret != 0) {
+            nCaplink::UserProfileContentListGetAns* pListener = static_cast<nCaplink::UserProfileContentListGetAns*>(mpListener);
+            if (pListener != nullptr) {
+                pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                pListener->setError(0, ret, "http send error.");
+            }
+            mIsInProgress = false;
+        }
+    }
 }
 
 inline nCaplink::UserProfileContentListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -108,7 +104,6 @@ inline nCaplink::UserProfileContentListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_na
 nCaplink::UserProfileContentListGetReqCtx::MyDTI nCaplink::UserProfileContentListGetReqCtx::DTI("UserProfileContentListGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 160ul, 0u, 0u);
 
 MtObject* nCaplink::UserProfileContentListGetReqCtx::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nCaplink::UserProfileContentListGetReqCtx;
 }
 
@@ -120,12 +115,16 @@ void nCaplink::UserProfileContentListGetReqCtx::JsonParser::endArray() {
     mbArray = false;
 }
 
-__attribute__((weak)) void nCaplink::UserProfileContentListGetReqCtx::JsonParser::beginObject() {
+void nCaplink::UserProfileContentListGetReqCtx::JsonParser::beginObject() {
 }
 
-__attribute__((weak)) void nCaplink::UserProfileContentListGetReqCtx::JsonParser::endObject() {
-    DDON_STUB("nCaplink::UserProfileContentListGetReqCtx::JsonParser::endObject")
-    /* stub */
+void nCaplink::UserProfileContentListGetReqCtx::JsonParser::endObject() {
+    if (mbArray) {
+        cUserContentInfo* info = new (16u) cUserContentInfo(mContentId, mCharacterName, mOnline, mComment, mOnlinePrivacy, mVislble);
+        if (info != nullptr) {
+            mpParent->mUserContentTagInfoTbl.add(info);
+        }
+    }
 }
 
 void nCaplink::UserProfileContentListGetReqCtx::JsonParser::fieldName(MT_CTSTR chars, const u32 length) {
@@ -241,16 +240,22 @@ void nCaplink::UserProfileContentListGetReqCtx::JsonParser::fieldName(MT_CTSTR c
     }
 }
 
-__attribute__((weak)) void nCaplink::UserProfileContentListGetReqCtx::JsonParser::string(MT_CTSTR chars, const u32 length) {
-    DDON_STUB("nCaplink::UserProfileContentListGetReqCtx::JsonParser::string")
-    /* stub */
+void nCaplink::UserProfileContentListGetReqCtx::JsonParser::string(MT_CTSTR chars, const u32 length) {
+    if (mbContentId) {
+        mContentId = chars;
+    } else if (mbCharacterName) {
+        mCharacterName = chars;
+    } else if (mbComment) {
+        mComment = chars;
+    } else if (mbDetailMessage) {
+        mpParent->setDetailMessage(chars);
+    }
 }
 
-__attribute__((weak)) void nCaplink::UserProfileContentListGetReqCtx::JsonParser::number(u64 value) {
+void nCaplink::UserProfileContentListGetReqCtx::JsonParser::number(u64 value) {
 }
 
 void nCaplink::UserProfileContentListGetReqCtx::JsonParser::number(s64 value) {
-    // Approximate from the ELF
     if (mbTotal) {
         mpParent->mTotal = static_cast<s32>(static_cast<unsigned int>(value));
     } else {
@@ -272,6 +277,6 @@ void nCaplink::UserProfileContentListGetReqCtx::JsonParser::number(s64 value) {
     }
 }
 
-__attribute__((weak)) void nCaplink::UserProfileContentListGetReqCtx::JsonParser::number(f64 value) {
+void nCaplink::UserProfileContentListGetReqCtx::JsonParser::number(f64 value) {
 }
 

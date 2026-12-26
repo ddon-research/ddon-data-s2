@@ -37,7 +37,6 @@ void rGeometry3::createProperty(MtPropertyList& s) {
 }
 
 void rGeometry3::clear() {
-    // Approximate from the ELF
     if (mGroupArray.mLength != 0) {
         u32 v0_0 = mGroupArray.mLength;
         unsigned int i0_3 = 0;
@@ -79,7 +78,7 @@ bool rGeometry3::load(MtStream& in) {
     return false;
 }
 
-__attribute__((weak)) bool rGeometry3::save(MtStream& out) {
+bool rGeometry3::save(MtStream& out) {
     const u32 FileMagic = 0x336F6567u;
     const u32 FileVersion = 0x77CFDF9Cu;
     out.write(&FileMagic, sizeof(FileMagic));
@@ -140,8 +139,20 @@ inline rGeometry3::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32
 
 rGeometry3::MyDTI rGeometry3::DTI("rGeometry3", &::cResource::DTI, 160ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* rGeometry3::MyDTI::newInstance() const {
-    DDON_STUB("rGeometry3::MyDTI::newInstance")
-    return nullptr;
+MtObject* rGeometry3::MyDTI::newInstance() const {
+    return new (16u) rGeometry3;
+}
+
+inline void* rGeometry3::operator new(size_t sz, u32 align) {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::rGeometry3::DTI)->memAlloc(sz, align, ::rGeometry3::DTI.::MtDTI::getID());
+}
+
+inline rGeometry3::rGeometry3() {
+    setAttribute(ATTR_SAVEABLE | ATTR_CREATABLE | ATTR_NATIVE);
+    mGroupArray.setAutoDelete(true);
+    mUniqueIDNum = 0;
+    mpUniqueIDTable = nullptr;
+    mFlgEnableMotionSequence = false;
 }
 

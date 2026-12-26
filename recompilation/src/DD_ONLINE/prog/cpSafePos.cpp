@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cpSafePos.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -14,6 +15,9 @@
 #include "cpComponent.h"
 #include "cpRootComponent.h"
 #include "cpScrCollision.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/rCollisionHeightField.h"
 #include "../../XFramework/sArea.h"
 #include "../../XFramework/sCollision.h"
@@ -33,6 +37,12 @@ const MtDTI& cpSafePos::getDTI() const {
 
 void* cpSafePos::operator new(size_t sz, u32 align) {
     return cpSafePos::getAllocator()->memAlloc(sz, align, cpSafePos::DTI.getID());
+}
+
+cpSafePos::cpSafePos() {
+    initPos(MtVector3::Zero);
+    mIsNowSafePos = false;
+    clearLoopCount();
 }
 
 cpSafePos::~cpSafePos() {
@@ -59,14 +69,51 @@ void cpSafePos::updatePtr() {
     mpModel = nullptr;
 }
 
-__attribute__((weak)) void cpSafePos::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    DDON_STUB("cpSafePos::applyWorldOffset")
-    /* stub */
+void cpSafePos::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    for (u32 i = 0u; i < 60u; ++i) {
+        this->mPosHistory[i] += offset;
+    }
 }
 
-__attribute__((weak)) void cpSafePos::compMoveAfter() {
-    DDON_STUB("cpSafePos::compMoveAfter")
-    /* stub */
+void cpSafePos::compMoveAfter() {
+    if (checkSafePos()) {
+        mIsNowSafePos = true;
+        if (mpModel->isObjStatus(1024)) {
+            MtVector3 wpos = mpModel->getWorldPos();
+            f32 LenSq = (mPosHistory[0] - wpos).lengthSq();
+            if (LenSq >= 10000.0f) {
+                for (s32 i = 59; i > 0; i--) {
+                    mPosHistory[i] = mPosHistory[i - 1];
+                }
+                mPosHistory[0] = wpos;
+                if (mpModel->isMaster()) {
+                    cContextInterface context = mpModel->getContextInterface();
+                    context.setLastSafePos(mPosHistory[0]);
+                }
+            }
+            clearLoopCount();
+        }
+    } else {
+        mIsNowSafePos = false;
+    }
+    if (mInfiLoopCheckCount >= 4) {
+        MtVector3 tmp = mPosHistory[0];
+        for (u32 i = 0; i < 59; i++) {
+            mPosHistory[i] = mPosHistory[i + 1];
+        }
+        mPosHistory[59] = tmp;
+        clearLoopCount();
+    }
+    if (sOmManager::getInstance()->isMoveFloorNow()) {
+        if (mpModel->mIsPlayer || mpModel->mIsPawn) {
+            MtVector3 startPos = MtVector3::Zero;
+            MtVector3 ang = MtVector3::Zero;
+            static_cast<aStage*>(sArea::getInstance()->getArea(2))->getStartPosAng(0, startPos, ang, cContextInterface::getMemberIndex(mpModel->getContextInst()));
+            initPos(startPos);
+        } else if (mpModel->getCtrl() != nullptr) {
+            initPos(mpModel->getCtrl()->getSetPos());
+        }
+    }
 }
 
 __attribute__((weak)) bool cpSafePos::checkSafePos() {

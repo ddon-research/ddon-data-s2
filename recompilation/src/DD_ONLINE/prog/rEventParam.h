@@ -265,6 +265,10 @@ inline void* rEventParam::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline bool cEventParam::isMovie() {
+    return mType == TYPE_MOVIE;
+}
+
 inline void cEventParam::operator delete[](void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cEventParam::DTI)->memFree(p_addr);
 }

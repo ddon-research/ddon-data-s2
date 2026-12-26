@@ -170,12 +170,47 @@ inline void* uGUICaplinkMessage::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline uGUICaplinkMessage::stVariable::stVariable() {
-}
-
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline void uGUICaplinkMessage::adjustSelectCursor() {
+    mMain.mButton[BUTTON_YES].setFocus(false);
+    mMain.mButton[BUTTON_NO].setFocus(false);
+    mMain.mTextBox.setFocus(false);
+    if (mpButtonCtrl != nullptr) {
+        mpButtonCtrl->orCtrlF(cControl::CTRLF_DISABLEKEY);
+    }
+    const u32 select = mpUDCtrl != nullptr ? mpUDCtrl->getCurrentPos() : SELECT_TEXTBOX;
+    if (select == SELECT_TEXTBOX) {
+        mMain.mTextBox.setFocus(true);
+    } else {
+        if (mpButtonCtrl != nullptr) {
+            mpButtonCtrl->clrCtrlF(cControl::CTRLF_DISABLEKEY);
+        }
+        const u32 button = mpButtonCtrl != nullptr ? mpButtonCtrl->getCurrentPos() : BUTTON_YES;
+        if (button < BUTTON_NUM) {
+            mMain.mButton[button].setFocus(true);
+        }
+    }
+}
+
+inline void uGUICaplinkMessage::eventAdjustCursor() {
+    adjustSelectCursor();
+}
+
+inline uGUICaplinkMessage::stData::stData() {
+    mIsInputMode = false;
+}
+
+inline uGUICaplinkMessage::stMain::stMain() : mpInstAnimText(nullptr), mpObjMsgTitle(nullptr), mpObjMsgMessage(nullptr), mpObjMsgText(nullptr) {
+}
+
+inline uGUICaplinkMessage::stVariable::stVariable() {
+    mParam_text00_x = 0;
+    mParam_text00_y = 0;
+    mParam_btn_x = 0;
+}
 
 inline MtAllocator* uGUICaplinkMessage::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUICaplinkMessage::DTI);

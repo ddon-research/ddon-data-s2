@@ -7,7 +7,7 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((noinline)) MtFilePath::MtFilePath(MT_CTSTR path) {
+MtFilePath::MtFilePath(MT_CTSTR path) {
     if (path == nullptr) {
         return;
     }
@@ -59,7 +59,7 @@ __attribute__((noinline)) MtFilePath::MtFilePath(MT_CTSTR path) {
 MtFilePath::~MtFilePath() {
 }
 
-__attribute__((weak)) void MtFilePath::splitPath(MT_CTSTR path) {
+void MtFilePath::splitPath(MT_CTSTR path) {
     u32 i = 0;
     mDrive[0] = 0;
     u32 dpt = 0;

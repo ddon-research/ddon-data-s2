@@ -14,9 +14,8 @@ const MtDTI& cMethodConstantTimeName::cMethodConstantBase::getDTI() const {
     return cMethodConstantTimeName::cMethodConstantBase::DTI;
 }
 
-cMethodConstantTimeName::cMethodConstantBase::cMethodConstantBase() {
-    DDON_STUB("cMethodConstantTimeName::cMethodConstantBase::cMethodConstantBase")
-    /* stub */
+__attribute__((noinline)) cMethodConstantTimeName::cMethodConstantBase::cMethodConstantBase() {
+    init();
 }
 
 bool cMethodConstantTimeName::cMethodConstantBase::checkTimer() {
@@ -28,9 +27,69 @@ bool cMethodConstantTimeName::cMethodConstantBase::checkTimer() {
     }
 }
 
-__attribute__((weak)) bool cMethodConstantTimeName::cMethodConstantBase::update(MtObject* pObject) {
-    DDON_STUB("cMethodConstantTimeName::cMethodConstantBase::update")
-    return {};
+bool cMethodConstantTimeName::cMethodConstantBase::update(MtObject* pObject) {
+    if (!mUse) {
+        return false;
+    }
+    if (mRepCount > mRepCountMax) {
+        mUse = false;
+        return false;
+    }
+    if (mpCallbackUnUse != nullptr) {
+        if (!(pObject->*mpCallbackUnUse)(mIndex)) {
+            mUse = false;
+            return false;
+        }
+    }
+    if (!mFirstMethoRun) {
+        if (mpCallbackCheck == nullptr && mpCallbackCheckParam == nullptr) {
+            return false;
+        }
+        if (mpCallbackCheckParam != nullptr) {
+            if (!(pObject->*mpCallbackCheckParam)(mIndex)) {
+                return false;
+            }
+        } else if (mpCallbackCheck != nullptr) {
+            if (!(this->*mpCallbackCheck)()) {
+                return false;
+            }
+        }
+    }
+    if (mpCallbackRepeat == nullptr && mpCallbackRepeatParam == nullptr && mpCallbackRepeatParamStatus == nullptr) {
+        return false;
+    }
+    if (mpCallbackRepeat != nullptr) {
+        if ((pObject->*mpCallbackRepeat)(mRepCount)) {
+            mFirstMethoRun = false;
+            mRepCount++;
+            if (mRepCount >= mRepCountMax) {
+                mUse = false;
+            }
+            return true;
+        }
+    } else if (mpCallbackRepeatParam != nullptr) {
+        if ((pObject->*mpCallbackRepeatParam)(mRepCount, mParamVec)) {
+            mFirstMethoRun = false;
+            mRepCount++;
+            if (mRepCount >= mRepCountMax) {
+                mUse = false;
+            }
+            return true;
+        }
+    } else if (mpCallbackRepeatParamStatus != nullptr) {
+        if ((pObject->*mpCallbackRepeatParamStatus)(mRepCount, mIndex)) {
+            mFirstMethoRun = false;
+            mRepCount++;
+            if (mRepCount >= mRepCountMax) {
+                mUse = false;
+            }
+            return true;
+        }
+    } else {
+        return false;
+    }
+    mUse = false;
+    return false;
 }
 
 inline cMethodConstantTimeName::cMethodConstantBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -47,12 +106,10 @@ const MtDTI& cMethodConstantTimeName::cMethodConstantManagerBase::getDTI() const
 }
 
 cMethodConstantTimeName::cMethodConstantManagerBase::cMethodConstantManagerBase() {
-    DDON_STUB("cMethodConstantTimeName::cMethodConstantManagerBase::cMethodConstantManagerBase")
-    /* stub */
+    mSyncCheck = 0;
 }
 
 void cMethodConstantTimeName::cMethodConstantManagerBase::after() {
-    // Approximate from the ELF
     u32 v0_0 = mSyncCheck;
     for (u32 i = 0;;) {
         mMethodRepeat[i].mSyncCheck = v0_0 | mMethodRepeat[i].mSyncCheck;
@@ -70,9 +127,10 @@ void cMethodConstantTimeName::cMethodConstantManagerBase::after() {
     }
 }
 
-__attribute__((weak)) void cMethodConstantTimeName::cMethodConstantManagerBase::update(MtObject* pObject) {
-    DDON_STUB("cMethodConstantTimeName::cMethodConstantManagerBase::update")
-    /* stub */
+void cMethodConstantTimeName::cMethodConstantManagerBase::update(MtObject* pObject) {
+    for (u32 i = 0; i < 32; i++) {
+        mMethodRepeat[i].update(pObject);
+    }
 }
 
 __attribute__((weak)) cMethodConstantTimeName::cMethodConstantBase* cMethodConstantTimeName::cMethodConstantManagerBase::setRepeatMethd(u32 index, cMethodConstantTimeName::cMethodConstantBase::REPEAT_CALLBACK_PARAM_STATUS repMethodRunParam, u32 repCount, f32 repTimer, bool fastmethdRun, u32 syncKeep) {

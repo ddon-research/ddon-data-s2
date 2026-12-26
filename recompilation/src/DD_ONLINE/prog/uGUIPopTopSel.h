@@ -24,6 +24,9 @@ class cGUIObjMessage;
 class cGUIObjNull;
 class cGUIObjPolygon;
 class cGUIObjTexture;
+class cMenuPawnManageMenu;
+class cTalkStateClanBaseManage;
+class cTalkStatePartyMake;
 class rGUI;
 class rGUIMessage;
 class uGUIAreaMaster;
@@ -43,6 +46,9 @@ using u8 = unsigned char;
 
 class uGUIPopTopSel : public uGUIPopBase
 {
+    friend class cMenuPawnManageMenu;
+    friend class cTalkStateClanBaseManage;
+    friend class cTalkStatePartyMake;
     friend class uGUIAreaMaster;
     friend class uGUICraft;
 public:
@@ -544,6 +550,78 @@ inline void uGUIPopTopSel::eventTopbtn() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline u32 uGUIPopTopSel::getSelectPos() const {
+    return mpListCtrl != nullptr ? mpListCtrl->getCurrentPos() : 0;
+}
+
+inline bool uGUIPopTopSel::isCancel() {
+    return mSelectResult == 2;
+}
+
+inline bool uGUIPopTopSel::isDecide() {
+    // unproven
+    return mSelectResult == 1;
+}
+
+inline bool uGUIPopTopSel::isEnable(u32 index) {
+    if (index < 6) {
+        return mEnable[index].mIsEnable;
+    }
+    return false;
+}
+
+inline void uGUIPopTopSel::restart() {
+    hide();
+    begin();
+}
+
+inline void uGUIPopTopSel::setFocus(u32 index, bool isFocus) {
+    if (index >= 6) {
+        return;
+    }
+    cGUIInstAnimation* const inst_anim = mButton[index].mpInstAnim;
+    const u32 seq_id = mEnable[index].mIsEnable ? (isFocus ? 4u : 1u) : (isFocus ? 1000003u : 7u);
+    setSequenceId(inst_anim, seq_id, true);
+    f32 frame = 0.0f;
+    switch (mMode) {
+    case MODE_CLAN_NOT_JOIN:
+    case MODE_CLAN_JOIN:
+    case MODE_CLAN_LEADER:
+    case MODE_CLAN_BASE:
+        frame = 1.0f;
+        break;
+    default:
+        break;
+    }
+    cGUIUtility::setCurrentFrame(inst_anim, frame, true);
+}
+
+inline void uGUIPopTopSel::setMode(u32 mode) {
+    // unproven
+    mMode = mode;
+}
+
+inline void uGUIPopTopSel::setSelectorMessage(u32 idx, MT_CTSTR msg) {
+    mSelector.setMessage(idx, msg);
+}
+
+inline uGUIPopTopSel::ClanMenuIds::ClanMenuIds() {
+    mIdNum = 0;
+    fill(CLAN_MENU_ID_INVALID);
+}
+
+inline uGUIPopTopSel::stButton::stButton() : mpInstAnim(nullptr), mpObjMsg(nullptr), mpObjNullPointer(nullptr), mpObjMouseOver(nullptr) {
+}
+
+inline uGUIPopTopSel::stEnable::stEnable() : mIsEnable(true), mpMsg(nullptr) {
+}
+
+inline uGUIPopTopSel::stNumberIcon::stNumberIcon() : mpInstAnim(nullptr), mpObjMsg(nullptr), mValue(0u), mIsVisible(false) {
+}
+
+inline uGUIPopTopSel::stStatus::stStatus() : mpInstNull(nullptr), mpInstAnim(nullptr), mpObjMsgJobName(nullptr), mpObjMsgLv(nullptr), mpObjMsgLvValue(nullptr), mpObjMsgJp(nullptr), mpObjMsgJpValue(nullptr), mpObjMsgClan00(nullptr), mpObjMsgClan02(nullptr), mpObjMsgClan03(nullptr), mpObjMsgPcNum(nullptr), mpOBJ_msg_status_base02(nullptr), mpOBJ_msg_status_m_clantxt05(nullptr), mpOBJ_msg_status_m_clanlvvalue(nullptr), mpOBJ_msg_status_m_clanpoint(nullptr) {
+}
 
 inline MtAllocator* uGUIPopTopSel::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIPopTopSel::DTI);

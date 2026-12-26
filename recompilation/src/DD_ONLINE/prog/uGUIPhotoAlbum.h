@@ -279,6 +279,25 @@ inline void uGUIPhotoAlbum::changeCategoryEnable() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline s32 uGUIPhotoAlbum::getCtrlPos(cControl* pCtrl) {
+    return pCtrl != nullptr ? pCtrl->getCurrentPos() : 0;
+}
+
+inline uGUIPhotoAlbum::stAlbum::stAlbum() : mpInstWindowFrame(nullptr), mpInstAnmTitle(nullptr), mpInstAnmSavelimit(nullptr), mpInstAnmDate(nullptr), mpInstAnmSamnail(nullptr), mpInstAnmPhotoBase(nullptr), mpInstAnmHead(nullptr), mpObjMsgTitle00(nullptr), mpObjMsgTitle01(nullptr), mpObjMsgSaveTitle(nullptr), mpObjMsgSaveSlash(nullptr), mpObjMsgSaveNum(nullptr), mpObjMsgSaveMax(nullptr), mpObjMsgDateDate(nullptr), mpObjMsgDateTime(nullptr), mpObjMsgHeadTitle(nullptr), mpObjTexRefSamnail(nullptr), mpObjPolyPhotoBase(nullptr) {
+}
+
+inline uGUIPhotoAlbum::stCategory::stCategory() : mpInstNull(nullptr), mpInstAnm(nullptr), mpObjTex(nullptr), mpObjMsg(nullptr) {
+}
+
+inline uGUIPhotoAlbum::stCategoryList::stCategoryList() {
+    mCursorOffset = MtVector2::Zero;
+    mEnable[0] = false;
+    mEnable[1] = false;
+}
+
+inline uGUIPhotoAlbum::stFull::stFull() : mpInstNullRightbottom(nullptr), mpInstNullLefttop(nullptr), mpInstAnmTitle(nullptr), mpInstAnmSamnailFull(nullptr), mpInstAnmGuideBtn(nullptr), mpObjMsgTitle00(nullptr), mpObjMsgTitle01(nullptr), mpObjMsgNumpagerNum(nullptr), mpObjTexRefSamnailFull(nullptr) {
+}
+
 inline MtAllocator* uGUIPhotoAlbum::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIPhotoAlbum::DTI);
 }

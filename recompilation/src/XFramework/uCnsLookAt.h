@@ -20,6 +20,7 @@ class MtVector3;
 class cDraw;
 class cResource;
 class rCnsLookAt;
+class uCnsLookAtEyeball;
 class uModel;
 
 // Declarations
@@ -34,6 +35,7 @@ using u32 = unsigned int;
 
 class uCnsLookAt : public uConstraint
 {
+    friend class uCnsLookAtEyeball;
 public:
     enum TYPE
     {
@@ -145,6 +147,56 @@ inline u32 uCnsLookAt::getUpvector() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+__attribute__((used)) inline void uCnsLookAt::setDirection(u32 dir) {
+    // unproven
+    mDir = dir;
+    switch (mDir) {
+        case uConstraint::X:
+            mType = (mType & (T_UP | T_UP_IDX)) | T_DIR_X;
+            break;
+        case uConstraint::Y:
+            mType = (mType & (T_UP | T_UP_IDX)) | T_DIR_Y;
+            break;
+        case uConstraint::Z:
+            mType = (mType & (T_UP | T_UP_IDX)) | T_DIR_Z;
+            break;
+        case uConstraint::NX:
+            mType = (mType & (T_UP | T_UP_IDX)) | T_DIR_N | T_DIR_X;
+            break;
+        case uConstraint::NY:
+            mType = (mType & (T_UP | T_UP_IDX)) | T_DIR_N | T_DIR_Y;
+            break;
+        case uConstraint::NZ:
+            mType = (mType & (T_UP | T_UP_IDX)) | T_DIR_N | T_DIR_Z;
+            break;
+    }
+}
+
+__attribute__((used)) inline void uCnsLookAt::setUpvector(u32 up) {
+    // unproven
+    mUp = up;
+    switch (mUp) {
+        case uConstraint::X:
+            mType = (mType & T_DIR) | T_UP_X;
+            break;
+        case uConstraint::Y:
+            mType = (mType & T_DIR) | T_UP_Y | (1 << 8);
+            break;
+        case uConstraint::Z:
+            mType = (mType & T_DIR) | T_UP_Z | (2 << 8);
+            break;
+        case uConstraint::NX:
+            mType = (mType & T_DIR) | T_UP_N | T_UP_X;
+            break;
+        case uConstraint::NY:
+            mType = (mType & T_DIR) | T_UP_N | T_UP_Y | (1 << 8);
+            break;
+        case uConstraint::NZ:
+            mType = (mType & T_DIR) | T_UP_N | T_UP_Z | (2 << 8);
+            break;
+    }
+}
 
 inline void* uCnsLookAt::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uCnsLookAt::DTI)->memAlloc(sz, align, ::uCnsLookAt::DTI.::MtDTI::mID);

@@ -7,11 +7,13 @@
 #include "../MT/MtCollection.h"
 #include "../MT/MtDTI.h"
 #include "../MT/MtObject.h"
+#include "../MT/MtString.h"
 
 // Forward declarations
 class MtAllocator;
 class MtDTI;
 class MtObject;
+class MtString;
 namespace nCaplink { class ContentAchievementGetReqCtx; }
 namespace nCaplink { class ContentAchievementListGetReqCtx; }
 namespace nCaplink { class ContentAchievementRelationGetReqCtx; }
@@ -54,6 +56,10 @@ namespace nCaplink { class cIgnoreUserInfo; }
 namespace nCaplink { class cNotifyAppInfo; }
 namespace nCaplink { class cResourceInfo; }
 namespace nCaplink { class cTagInfo; }
+namespace nCaplink { class cTagVisibleInfo; }
+namespace nCaplink { class cTimelinePostCommentInfo; }
+namespace nCaplink { class cTimelinePostInfo; }
+namespace nCaplink { class cTimelinePostLikeInfo; }
 namespace nCaplink { class cUserBaseInfo; }
 namespace nCaplink { class cUserContentInfo; }
 namespace nCaplink { class cUserProfile; }
@@ -800,6 +806,212 @@ namespace nCaplink {
 }  // namespace nCaplink
 
 namespace nCaplink {
+    class cTagVisibleInfo : public ::MtObject
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        cTagVisibleInfo();
+        cTagVisibleInfo(s32 tag_id, MT_CTSTR tag_name, s8 visible);
+        s32 getTagId() const;
+        MT_CTSTR getTagName() const;
+        s8 getVisible() const;
+    private:
+        s32 mTagId;  // offset: 0x8
+        char mTagName[81];  // offset: 0xc
+        s8 mVisible;  // offset: 0x5d
+    public:
+        static MyDTI DTI;
+    };
+}  // namespace nCaplink
+
+namespace nCaplink {
+    class cTimelinePostCommentInfo : public ::MtObject
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        cTimelinePostCommentInfo();
+        cTimelinePostCommentInfo(s32, MT_CTSTR, MT_CTSTR, MT_CTSTR, MT_CTSTR, s32, MT_CTSTR);
+        s32 getCommentId() const;
+        MT_CTSTR getComment() const;
+        MT_CTSTR getUniqueId() const;
+        MT_CTSTR getNickname() const;
+        MT_CTSTR getIcon() const;
+        s32 getAlive() const;
+        MT_CTSTR getCreatedAt() const;
+    private:
+        s32 mCommentId;  // offset: 0x8
+        MtString mComment;  // offset: 0x10
+        MtString mUniqueId;  // offset: 0x18
+        MtString mNickname;  // offset: 0x20
+        MtString mIcon;  // offset: 0x28
+        s32 mAlive;  // offset: 0x30
+        MtString mCreatedAt;  // offset: 0x38
+    public:
+        static MyDTI DTI;
+    };
+}  // namespace nCaplink
+
+namespace nCaplink {
+    class cTimelinePostInfo : public ::MtObject
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        cTimelinePostInfo();
+        cTimelinePostInfo(s32, MT_CTSTR, MT_CTSTR, s32, MT_CTSTR, MT_CTSTR, MT_CTSTR, MT_CTSTR, MT_CTSTR, MT_CTSTR, MT_CTSTR, MT_CTSTR, s8, s32, s32, s32, s8, s8, MT_CTSTR, MT_CTSTR);
+        s32 getPostId() const;
+        MT_CTSTR getContentId() const;
+        MT_CTSTR getPostMessage() const;
+        s32 getStampId() const;
+        MT_CTSTR getStamp() const;
+        MT_CTSTR getStampComment() const;
+        MT_CTSTR getImage() const;
+        MT_CTSTR getImagePixelSize() const;
+        MT_CTSTR getPosition() const;
+        MT_CTSTR getUniqueId() const;
+        MT_CTSTR getNickname() const;
+        MT_CTSTR getIcon() const;
+        s8 getIsLike() const;
+        s32 getLastLikeId() const;
+        s32 getLikesTotal() const;
+        s32 getLastCommentId() const;
+        s8 getPrivacy() const;
+        s8 getAlive() const;
+        MT_CTSTR getCreatedAt() const;
+        MT_CTSTR getUpdatedAt() const;
+    private:
+        s32 mPostId;  // offset: 0x8
+        MtString mContentId;  // offset: 0x10
+        MtString mPostMessage;  // offset: 0x18
+        s32 mStampId;  // offset: 0x20
+        MtString mStamp;  // offset: 0x28
+        MtString mStampComment;  // offset: 0x30
+        MtString mImage;  // offset: 0x38
+        MtString mImagePixelSize;  // offset: 0x40
+        MtString mPosition;  // offset: 0x48
+        MtString mUniqueId;  // offset: 0x50
+        MtString mNickname;  // offset: 0x58
+        MtString mIcon;  // offset: 0x60
+        s8 mIsLike;  // offset: 0x68
+        s32 mLastLikeId;  // offset: 0x6c
+        s32 mLikesTotal;  // offset: 0x70
+        s32 mLastCommentId;  // offset: 0x74
+        s8 mPrivacy;  // offset: 0x78
+        s8 mAlive;  // offset: 0x79
+        MtString mCreatedAt;  // offset: 0x80
+        MtString mUpdatedAt;  // offset: 0x88
+    public:
+        static MyDTI DTI;
+    };
+}  // namespace nCaplink
+
+namespace nCaplink {
+    class cTimelinePostLikeInfo : public ::MtObject
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        cTimelinePostLikeInfo();
+        cTimelinePostLikeInfo(s32, MT_CTSTR, MT_CTSTR, MT_CTSTR, MT_CTSTR);
+        s32 getLikeId() const;
+        MT_CTSTR getUniqueId() const;
+        MT_CTSTR getNickname() const;
+        MT_CTSTR getIcon() const;
+        MT_CTSTR getCreatedAt() const;
+    private:
+        s32 mLikeId;  // offset: 0x8
+        MtString mUniqueId;  // offset: 0x10
+        MtString mNickname;  // offset: 0x18
+        MtString mIcon;  // offset: 0x20
+        MtString mCreatedAt;  // offset: 0x28
+    public:
+        static MyDTI DTI;
+    };
+}  // namespace nCaplink
+
+namespace nCaplink {
     class cUserBaseInfo : public ::MtObject
     {
         friend class ::sCaplinkManager;
@@ -1388,6 +1600,34 @@ inline void* nCaplink::cTagInfo::operator new(size_t sz, void* p_addr) {
 inline nCaplink::cTagInfo::cTagInfo() {
 }
 
+inline void* nCaplink::cTagVisibleInfo::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline nCaplink::cTagVisibleInfo::cTagVisibleInfo() {
+}
+
+inline void* nCaplink::cTimelinePostCommentInfo::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline nCaplink::cTimelinePostCommentInfo::cTimelinePostCommentInfo() {
+}
+
+inline void* nCaplink::cTimelinePostInfo::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline nCaplink::cTimelinePostInfo::cTimelinePostInfo() {
+}
+
+inline void* nCaplink::cTimelinePostLikeInfo::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline nCaplink::cTimelinePostLikeInfo::cTimelinePostLikeInfo() {
+}
+
 inline void* nCaplink::cUserBaseInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -1432,7 +1672,363 @@ inline s32 nCaplink::cWebsocketServerInfo::getConnections() const {
 
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
+#include "../MT/MtMemory.h"
 #include "../MT/MtMemoryAllocator.h"
+
+#include <string.h>
+inline nCaplink::cAchievementListInfo::cAchievementListInfo() : mId(-1), mExtended(-1), mCategory(-1), mAlive(-1), mDifficulty(-1), mIndefinite(-1), mBit(-1), mCount(-1) {
+    memset(mDetail, 0, sizeof(mDetail));
+    memset(mText, 0, sizeof(mText));
+    memset(mIconUrl, 0, sizeof(mIconUrl));
+    memset(mStartAt, 0, sizeof(mStartAt));
+    memset(mEndAt, 0, sizeof(mEndAt));
+}
+
+inline nCaplink::cAchievementRelationInfo::cAchievementRelationInfo() : mAchievementId(-1), mExtended(-1), mExtendedCount(-1), mCategory(-1), mAlive(-1), mDifficulty(-1), mIndefinite(-1), mRewardCount(-1), mBit(-1), mAchievementCount(-1) {
+    mRewardData.setAutoDelete(true);
+    memset(mContentId, 0, sizeof(mContentId));
+    memset(mContentFullName, 0, sizeof(mContentFullName));
+    memset(mAchievementDetail, 0, sizeof(mAchievementDetail));
+    memset(mAchievementText, 0, sizeof(mAchievementText));
+    memset(mIconUrl, 0, sizeof(mIconUrl));
+    memset(mStartAt, 0, sizeof(mStartAt));
+    memset(mEndAt, 0, sizeof(mEndAt));
+    memset(mRewardName, 0, sizeof(mRewardName));
+    memset(mRewardDetail, 0, sizeof(mRewardDetail));
+}
+
+inline MT_CTSTR nCaplink::cChatGroupInfo::getGroupName() const {
+    return mGroupName;
+}
+
+inline s32 nCaplink::cChatGroupInfo::getGroupSkinId() const {
+    return mGroupSkinId;
+}
+
+inline MT_CTSTR nCaplink::cChatGroupInfo::getId() const {
+    return mId;
+}
+
+inline s32 nCaplink::cChatGroupInfo::getIdType() const {
+    return mIdType;
+}
+
+inline s32 nCaplink::cChatGroupInfo::getLastChatId() const {
+    return mLastChatId;
+}
+
+inline s32 nCaplink::cChatGroupInfo::getMemberTotal() const {
+    return mMemberTotal;
+}
+
+inline MT_CTSTR nCaplink::cChatGroupInfo::getOwnerIcon() const {
+    return mOwnerIcon;
+}
+
+inline MT_CTSTR nCaplink::cChatGroupInfo::getOwnerNickname() const {
+    return mOwnerNickname;
+}
+
+inline MT_CTSTR nCaplink::cChatGroupInfo::getOwnerUniqueId() const {
+    return mOwnerUniqueId;
+}
+
+inline s32 nCaplink::cChatGroupInfo::getReadChatId() const {
+    return mReadChatId;
+}
+
+inline s32 nCaplink::cChatGroupInfo::getStatus() const {
+    return mStatus;
+}
+
+inline MT_CTSTR nCaplink::cChatGroupInfo::getUpdatedAt() const {
+    return mUpdatedAt;
+}
+
+inline s32 nCaplink::cChatGroupInfo::getVisible() const {
+    // unproven
+    return mVisible;
+}
+
+inline nCaplink::cContentInfo::cContentInfo(MT_CTSTR content_id, MT_CTSTR content_name, s32 tag_id, MT_CTSTR tag_name, MT_CTSTR comment, MT_CTSTR appdata, s8 alive) {
+    memset(mContentId, 0, sizeof(mContentId));
+    if (strlen(content_id) < sizeof(mContentId)) {
+        memcpy(mContentId, content_id, strlen(content_id));
+    }
+    memset(mContentName, 0, sizeof(mContentName));
+    if (strlen(content_name) < sizeof(mContentName)) {
+        memcpy(mContentName, content_name, strlen(content_name));
+    }
+    mTagId = tag_id;
+    memset(mTagName, 0, sizeof(mTagName));
+    if (strlen(tag_name) < sizeof(mTagName)) {
+        memcpy(mTagName, tag_name, strlen(tag_name));
+    }
+    memset(mComment, 0, sizeof(mComment));
+    if (strlen(comment) < sizeof(mComment)) {
+        memcpy(mComment, comment, strlen(comment));
+    }
+    memset(mAppData, 0, sizeof(mAppData));
+    if (strlen(appdata) < sizeof(mAppData)) {
+        memcpy(mAppData, appdata, strlen(appdata));
+    }
+    mAlive = alive;
+}
+
+inline s8 nCaplink::cContentInfo::getAlive() const {
+    // unproven
+    return mAlive;
+}
+
+inline MT_CTSTR nCaplink::cContentInfo::getContentName() const {
+    return mContentName;
+}
+
+inline MT_CTSTR nCaplink::cContentInfo::getCotentId() const {
+    return mContentId;
+}
+
+inline s32 nCaplink::cContentInfo::getTagId() const {
+    return mTagId;
+}
+
+inline MT_CTSTR nCaplink::cContentInfo::getTagName() const {
+    return mTagName;
+}
+
+inline nCaplink::cContentInviteAvailableUserInfo::cContentInviteAvailableUserInfo(MT_CTSTR unique_id, MT_CTSTR nickname, MT_CTSTR icon) {
+    memset(mUniqueId, 0, sizeof(mUniqueId));
+    if (strlen(unique_id) < sizeof(mUniqueId)) {
+        memcpy(mUniqueId, unique_id, strlen(unique_id));
+    }
+    memset(mNickname, 0, sizeof(mNickname));
+    if (strlen(nickname) < sizeof(mNickname)) {
+        memcpy(mNickname, nickname, strlen(nickname));
+    }
+    memset(mIcon, 0, sizeof(mIcon));
+    if (strlen(icon) < sizeof(mIcon)) {
+        memcpy(mIcon, icon, strlen(icon));
+    }
+}
+
+inline MT_CTSTR nCaplink::cContentInviteUserInfo::getContentId() const {
+    return mContentId;
+}
+
+inline MT_CTSTR nCaplink::cContentInviteUserInfo::getCreateAt() const {
+    return mCreateAt;
+}
+
+inline MT_CTSTR nCaplink::cContentInviteUserInfo::getIcon() const {
+    return mIcon;
+}
+
+inline MT_CTSTR nCaplink::cContentInviteUserInfo::getNickname() const {
+    return mNickname;
+}
+
+inline MT_CTSTR nCaplink::cContentInviteUserInfo::getUniqueId() const {
+    return mUniqueId;
+}
+
+inline nCaplink::cContentTagInfo::cContentTagInfo(MT_CTSTR unique_id, s32 tag_id, MT_CTSTR character_name, s8 online, s8 visible, MT_CTSTR update_at) {
+    memset(mUniqueId, 0, sizeof(mUniqueId));
+    if (strlen(unique_id) < sizeof(mUniqueId)) {
+        memcpy(mUniqueId, unique_id, strlen(unique_id));
+    }
+    mTagId = tag_id;
+    memset(mCharacterName, 0, sizeof(mCharacterName));
+    if (strlen(character_name) < sizeof(mCharacterName)) {
+        memcpy(mCharacterName, character_name, strlen(character_name));
+    }
+    mOnline = online;
+    mVisible = visible;
+    memset(mUpdateAt, 0, sizeof(mUpdateAt));
+    if (strlen(update_at) < sizeof(mUpdateAt)) {
+        memcpy(mUpdateAt, update_at, strlen(update_at));
+    }
+}
+
+inline nCaplink::cFreeTagAliveInfo::cFreeTagAliveInfo(s32 tag_id, s8 alive) {
+    // unproven
+    mTagId = tag_id;
+    mAlive = alive;
+}
+
+inline s8 nCaplink::cFreeTagAliveInfo::getAlive() const {
+    return mAlive;
+}
+
+inline s32 nCaplink::cFreeTagAliveInfo::getTagId() const {
+    return mTagId;
+}
+
+inline nCaplink::cFreeTagInfo::cFreeTagInfo(MT_CTSTR unique_id, s32 tag_id, s8 alive, MT_CTSTR update_at) {
+    memset(mUniqueId, 0, sizeof(mUniqueId));
+    if (strlen(unique_id) < sizeof(mUniqueId)) {
+        memcpy(mUniqueId, unique_id, strlen(unique_id));
+    }
+    mTagId = tag_id;
+    mAlive = alive;
+    memset(mUpdateAt, 0, sizeof(mUpdateAt));
+    if (strlen(update_at) < sizeof(mUpdateAt)) {
+        memcpy(mUpdateAt, update_at, strlen(update_at));
+    }
+}
+
+inline MT_CTSTR nCaplink::cFriendEntryInfo::getIcon() const {
+    return mIcon;
+}
+
+inline MT_CTSTR nCaplink::cFriendEntryInfo::getNickname() const {
+    return mNickname;
+}
+
+inline MT_CTSTR nCaplink::cFriendEntryInfo::getRequestAt() const {
+    return mRequestAt;
+}
+
+inline MT_CTSTR nCaplink::cFriendEntryInfo::getUniqueId() const {
+    return mUniqueId;
+}
+
+inline nCaplink::cFriendInfo::cFriendInfo() {
+    // unproven
+}
+
+inline MT_CTSTR nCaplink::cFriendInfo::getAccordAt() const {
+    return mAccordAt;
+}
+
+inline s8 nCaplink::cFriendInfo::getAlive() const {
+    // unproven
+    return mAlive;
+}
+
+inline s8 nCaplink::cFriendInfo::getAttribute() const {
+    return mAttribute;
+}
+
+inline s8 nCaplink::cFriendInfo::getPrivacy() const {
+    return mPrivacy;
+}
+
+inline nCaplink::cIgnoreUserInfo::cIgnoreUserInfo() {
+    // unproven
+}
+
+inline MT_CTSTR nCaplink::cIgnoreUserInfo::getIgnoreAt() const {
+    return mIgnoreAt;
+}
+
+inline nCaplink::cResourceInfo::cResourceInfo(s32 resource_id, s32 resource_category_id, s8 resource_tye, MT_CTSTR resource_tag, MT_CTSTR resource_url, s8 alive) {
+    mResourceId = resource_id;
+    mResourceCategoryId = resource_category_id;
+    mResourceType = resource_tye;
+    memset(mResourceTag, 0, sizeof(mResourceTag));
+    if (strlen(resource_tag) < sizeof(mResourceTag)) {
+        memcpy(mResourceTag, resource_tag, strlen(resource_tag));
+    }
+    memset(mResourceUrl, 0, sizeof(mResourceUrl));
+    if (strlen(resource_url) < sizeof(mResourceUrl)) {
+        memcpy(mResourceUrl, resource_url, strlen(resource_url));
+    }
+    mAlive = alive;
+}
+
+inline nCaplink::cTagInfo::cTagInfo(s32 tag_id, MT_CTSTR tag_name) {
+    // unproven
+    mTagId = tag_id;
+    MtMemory::set(mTagName, 0, sizeof(mTagName));
+    if (strlen(tag_name) < sizeof(mTagName)) {
+        MtMemory::copy(mTagName, tag_name, strlen(tag_name));
+    }
+}
+
+inline s32 nCaplink::cTagInfo::getTagId() const {
+    // unproven
+    return mTagId;
+}
+
+inline MT_CTSTR nCaplink::cTagInfo::getTagName() const {
+    // unproven
+    return mTagName;
+}
+
+inline nCaplink::cUserBaseInfo::cUserBaseInfo() {
+    // unproven
+}
+
+inline nCaplink::cUserBaseInfo::cUserBaseInfo(MT_CTSTR unique_id, MT_CTSTR nickname, MT_CTSTR icon, MT_CTSTR icon_s) {
+    MtMemory::set(mUniqueId, 0, sizeof(mUniqueId));
+    if (strlen(unique_id) < sizeof(mUniqueId)) {
+        MtMemory::copy(mUniqueId, unique_id, strlen(unique_id));
+    }
+    MtMemory::set(mNickname, 0, sizeof(mNickname));
+    if (strlen(nickname) < sizeof(mNickname)) {
+        MtMemory::copy(mNickname, nickname, strlen(nickname));
+    }
+    MtMemory::set(mIconNormalUrl, 0, sizeof(mIconNormalUrl));
+    if (strlen(icon) < sizeof(mIconNormalUrl)) {
+        MtMemory::copy(mIconNormalUrl, icon, strlen(icon));
+    }
+    MtMemory::set(mIconSmallUrl, 0, sizeof(mIconSmallUrl));
+    if (strlen(icon_s) < sizeof(mIconSmallUrl)) {
+        MtMemory::copy(mIconSmallUrl, icon_s, strlen(icon_s));
+    }
+}
+
+inline MT_CTSTR nCaplink::cUserBaseInfo::getIconNormalUrl() const {
+    return mIconNormalUrl;
+}
+
+inline MT_CTSTR nCaplink::cUserBaseInfo::getNickname() const {
+    return mNickname;
+}
+
+inline MT_CTSTR nCaplink::cUserBaseInfo::getUniqueId() const {
+    return mUniqueId;
+}
+
+inline nCaplink::cUserContentInfo::cUserContentInfo(MT_CTSTR content_id, MT_CTSTR character_name, s8 online, MT_CTSTR comment, s8 online_privacy, s8 visible) {
+    memset(mContentId, 0, sizeof(mContentId));
+    if (strlen(content_id) < sizeof(mContentId)) {
+        memcpy(mContentId, content_id, strlen(content_id));
+    }
+    memset(mCharacterName, 0, sizeof(mCharacterName));
+    if (strlen(character_name) < sizeof(mCharacterName)) {
+        memcpy(mCharacterName, character_name, strlen(character_name));
+    }
+    mOnline = online;
+    memset(mComment, 0, sizeof(mComment));
+    if (strlen(comment) < sizeof(mComment)) {
+        memcpy(mComment, comment, strlen(comment));
+    }
+    mOnlinePrivacy = online_privacy;
+    mVisible = visible;
+}
+
+inline nCaplink::cUserProfile::cUserProfile() {
+    // unproven
+}
+
+inline nCaplink::cWebsocketServerInfo::cWebsocketServerInfo(MT_CTSTR host_name, s32 port, MT_CTSTR path, s32 loadaverage, s32 connections, MT_CTSTR last_life_datetime) {
+    if (strlen(host_name) < sizeof(mHostname)) {
+        memset(mHostname, 0, sizeof(mHostname));
+        memcpy(mHostname, host_name, strlen(host_name));
+    }
+    mPort = port;
+    if (strlen(path) < sizeof(mPath)) {
+        memset(mPath, 0, sizeof(mPath));
+        memcpy(mPath, path, strlen(path));
+    }
+    mLoadaverage = loadaverage;
+    mConnections = connections;
+    memset(mLastLifeDatetime, 0, sizeof(mLastLifeDatetime));
+    if (strlen(last_life_datetime) < sizeof(mLastLifeDatetime)) {
+        memcpy(mLastLifeDatetime, last_life_datetime, strlen(last_life_datetime));
+    }
+}
 
 inline void nCaplink::cContentTagInfo::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCaplink::cContentTagInfo::DTI)->memFree(p_addr);
@@ -1460,6 +2056,34 @@ inline void nCaplink::cNotifyAppInfo::operator delete(void* p_addr) {
 
 inline void nCaplink::cResourceInfo::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCaplink::cResourceInfo::DTI)->memFree(p_addr);
+}
+
+inline void nCaplink::cTagVisibleInfo::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nCaplink::cTagVisibleInfo::DTI)->memFree(p_addr);
+}
+
+inline void* nCaplink::cTimelinePostCommentInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nCaplink::cTimelinePostCommentInfo::DTI)->memAlloc(sz, align, ::nCaplink::cTimelinePostCommentInfo::DTI.::MtDTI::mID);
+}
+
+inline void nCaplink::cTimelinePostCommentInfo::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nCaplink::cTimelinePostCommentInfo::DTI)->memFree(p_addr);
+}
+
+inline void* nCaplink::cTimelinePostInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nCaplink::cTimelinePostInfo::DTI)->memAlloc(sz, align, ::nCaplink::cTimelinePostInfo::DTI.::MtDTI::mID);
+}
+
+inline void nCaplink::cTimelinePostInfo::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nCaplink::cTimelinePostInfo::DTI)->memFree(p_addr);
+}
+
+inline void* nCaplink::cTimelinePostLikeInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nCaplink::cTimelinePostLikeInfo::DTI)->memAlloc(sz, align, ::nCaplink::cTimelinePostLikeInfo::DTI.::MtDTI::mID);
+}
+
+inline void nCaplink::cTimelinePostLikeInfo::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nCaplink::cTimelinePostLikeInfo::DTI)->memFree(p_addr);
 }
 
 inline void nCaplink::cUserContentInfo::operator delete(void* p_addr) {

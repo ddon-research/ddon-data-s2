@@ -14,6 +14,7 @@
 class MtAllocator;
 class MtDTI;
 class MtObject;
+class cMenuPawnShareRange;
 class rGUI;
 
 // Declarations
@@ -29,6 +30,7 @@ using u32 = unsigned int;
 
 class uGUICharacterEditPopCard : public uGUIsMenuBase
 {
+    friend class cMenuPawnShareRange;
 public:
     enum PR
     {
@@ -149,6 +151,10 @@ inline void uGUICharacterEditPopCard::evInputPutDownOpen() {
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../XFramework/sGUI.h"
 #include "sGUIExt.h"
+
+inline void uGUICharacterEditPopCard::setUnitType(uGUICharacterEditPopCard::UNIT_TYPE type) {
+    mUnitType = type;
+}
 
 inline MtAllocator* uGUICharacterEditPopCard::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUICharacterEditPopCard::DTI);

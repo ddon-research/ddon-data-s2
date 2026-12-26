@@ -1,14 +1,25 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cNetMsgBase.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
+#include "../../MT/MtMath.h"
+#include "../../MT/MtMemoryAllocator.h"
+#include "../../MT/MtNetObject.h"
 #include "../../MT/MtObject.h"
+#include "../../MT/MtProperty.h"
+#include "../../MT/MtPropertyList.h"
+#include "../../MT/MtStream.h"
 #include "cContextInstance.h"
 #include "cContextInterface.h"
 #include "cNetBase.h"
 #include "../../XFramework/cRemoteCall.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "nNetMsgData.h"
 #include "../../XFramework/nNetworkCoder.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "sContextManager.h"
 #include "uControl.h"
 #ifndef DDON_STUB
@@ -27,10 +38,6 @@ nNetMsg::cCoder::~cCoder() {
     mpCod = nullptr;
 }
 
-inline nNetMsg::cCoder::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nNetMsg::cCoder::MyDTI nNetMsg::cCoder::DTI("nNetMsg::cCoder", &::MtObject::DTI, 16ul, 0u, 0u);
-
 MtObject* nNetMsg::cCoder::MyDTI::newInstance() const {
     return new (16u) ::nNetMsg::cCoder;
 }
@@ -43,15 +50,6 @@ void* nNetMsg::cDecoder::operator new(size_t sz, u32 align) {
     return ::nNetMsg::cDecoder::getAllocator()->memAlloc(sz, align, ::nNetMsg::cDecoder::DTI.getID());
 }
 
-nNetMsg::cDecoder::~cDecoder() {
-    DDON_STUB("nNetMsg::cDecoder::~cDecoder")
-    /* stub */
-}
-
-inline nNetMsg::cDecoder::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nNetMsg::cDecoder::MyDTI nNetMsg::cDecoder::DTI("nNetMsg::cDecoder", &::MtObject::DTI, 16ul, 0u, 0u);
-
 MtObject* nNetMsg::cDecoder::MyDTI::newInstance() const {
     return new (16u) ::nNetMsg::cDecoder;
 }
@@ -61,12 +59,17 @@ const MtDTI& nNetMsg::cNetMsgBase::getDTI() const {
 }
 
 nNetMsg::cNetMsgBase::cNetMsgBase() {
-    DDON_STUB("nNetMsg::cNetMsgBase::cNetMsgBase")
-    /* stub */
+    setAttribute(0u);
+    mpStream = nullptr;
+    mIncludePacket = 0u;
+    mMsgGroup = 0xffu;
+    mMsgId = 0xffu;
+    mCharacterId = 0u;
+    mSessionInstanceIndex = 0u;
+    mpNetBase = nullptr;
 }
 
 nNetMsg::cNetMsgBase::~cNetMsgBase() {
-    // Approximate from the ELF
     mpStream = nullptr;
 }
 
@@ -75,15 +78,22 @@ __attribute__((weak)) nNetMsg::cNetMsgBase* nNetMsg::cNetMsgBase::createNetMsg(u
     return nullptr;
 }
 
-__attribute__((weak)) bool nNetMsg::cNetMsgBase::sendMessageCore() {
+bool nNetMsg::cNetMsgBase::sendMessageCore() {
     MtMemoryStream* t1 = mpStream;
     mCod.mpCod = new nNetwork::Coder(*t1);
     return true;
 }
 
-__attribute__((weak)) bool nNetMsg::cNetMsgBase::receiveMessageCore() {
-    DDON_STUB("nNetMsg::cNetMsgBase::receiveMessageCore")
-    return {};
+bool nNetMsg::cNetMsgBase::receiveMessageCore() {
+    MtMemoryStream* t0 = mpStream;
+    mDec.mpDec = new ::nNetwork::Decoder(*t0);
+    nNetMsgData::Base::stMsgBaseData* t2 = ::nNetMsgData::Base::deserialize(*mpMsgHead, mDec);
+    if ((mpMsgBaseData = t2) != nullptr) {
+        ::nNetMsgData::Base::freeData(mpMsgBaseData);
+        return true;
+    } else {
+        return false;
+    }
 }
 
 void nNetMsg::cNetMsgBase::pushUniqueId(u32 uniqueId) {
@@ -113,11 +123,38 @@ u32 nNetMsg::cNetMsgBase::popUniqueId(u32 uniqueId) {
     }
 }
 
+MtObject* nNetMsg::cNetMsgBase::MyDTI::newInstance() const {
+    return nullptr;
+}
+
+const MtDTI& nNetMsg::cNetMsgReceiveInfo::getDTI() const {
+    return nNetMsg::cNetMsgReceiveInfo::DTI;
+}
+
+void nNetMsg::cNetMsgReceiveInfo::createProperty(MtPropertyList& s) {
+    this->::MtNetObject::createProperty(s);
+    s << ::MtProperty(static_cast<MtObject*>(this), "mPos", &mPos, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "mQuat", &mQuat, 0u, 0u);
+}
+
+__attribute__((weak)) MtObject* nNetMsg::cNetMsgReceiveInfo::MyDTI::newInstance() const {
+    DDON_STUB("nNetMsg::cNetMsgReceiveInfo::MyDTI::newInstance")
+    return nullptr;
+}
+
 inline nNetMsg::cNetMsgBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nNetMsg::cNetMsgBase::MyDTI nNetMsg::cNetMsgBase::DTI("cNetMsgBase", &::cRemoteCall::DTI, 104ul, 0u, 1u);
 
-MtObject* nNetMsg::cNetMsgBase::MyDTI::newInstance() const {
-    return nullptr;
-}
+inline nNetMsg::cNetMsgReceiveInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nNetMsg::cNetMsgReceiveInfo::MyDTI nNetMsg::cNetMsgReceiveInfo::DTI("cNetMsgReceiveInfo", &::MtNetObject::DTI, 112ul, 0u, 0u);
+
+inline nNetMsg::cCoder::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nNetMsg::cCoder::MyDTI nNetMsg::cCoder::DTI("nNetMsg::cCoder", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline nNetMsg::cDecoder::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nNetMsg::cDecoder::MyDTI nNetMsg::cDecoder::DTI("nNetMsg::cDecoder", &::MtObject::DTI, 16ul, 0u, 0u);
 

@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uGUIPopSkillInfo.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -16,6 +17,9 @@
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rAcquirement.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
@@ -34,6 +38,12 @@ const MtDTI& uGUIPopSkillInfo::getDTI() const {
 
 void* uGUIPopSkillInfo::operator new(size_t sz, u32 align) {
     return uGUIPopSkillInfo::getAllocator()->memAlloc(sz, align, uGUIPopSkillInfo::DTI.getID());
+}
+
+uGUIPopSkillInfo::uGUIPopSkillInfo(bool isChatSubMenu) : uGUIBase(0u, isChatSubMenu), mMode(0u), mpInstNull(static_cast<cGUIInstNull*>(nullptr)), mpGMDAbilityInfo(static_cast<rGUIMessage*>(nullptr)), mpGMDRes(static_cast<rGUIMessage*>(nullptr)), mpGUIRes(static_cast<rGUI*>(nullptr)), mpInstNullLvIcon(static_cast<cGUIInstNull*>(nullptr)), mpObjMsgTerm02(static_cast<cGUIObjMessage*>(nullptr)), mpObjMsgTerm01(static_cast<cGUIObjMessage*>(nullptr)), mpObjMsgTerm00(static_cast<cGUIObjMessage*>(nullptr)), mpObjMsgTermTitle(static_cast<cGUIObjMessage*>(nullptr)), mpObjMsgCaptionText(static_cast<cGUIObjMessage*>(nullptr)), mpObjMsgCaptionTitle(static_cast<cGUIObjMessage*>(nullptr)), mpObjMsgEffectText(static_cast<cGUIObjMessage*>(nullptr)), mpObjMsgEffectTitle(static_cast<cGUIObjMessage*>(nullptr)), mpObjMsgLvVal(static_cast<cGUIObjMessage*>(nullptr)), mpObjMsgLv(static_cast<cGUIObjMessage*>(nullptr)), mpObjMsgName(static_cast<cGUIObjMessage*>(nullptr)), mpObjMsgTitle(static_cast<cGUIObjMessage*>(nullptr)) {
+    mBaseF = mBaseF | 80u;
+    mEndType = 1;
+    setArcTag(rArchiveListArray::convTagId("uGUIPopSkillInfo"), 0u, false);
 }
 
 uGUIPopSkillInfo::~uGUIPopSkillInfo() {
@@ -70,7 +80,6 @@ bool uGUIPopSkillInfo::loadResource() {
 }
 
 void uGUIPopSkillInfo::setup() {
-    // Approximate from the ELF
     this->uGUIBase::setup();
     if (!mIsEndLoadResource) {
         return;
@@ -155,8 +164,7 @@ inline uGUIPopSkillInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 
 uGUIPopSkillInfo::MyDTI uGUIPopSkillInfo::DTI("uGUIPopSkillInfo", &::uGUIBase::DTI, 2656ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIPopSkillInfo::MyDTI::newInstance() const {
-    DDON_STUB("uGUIPopSkillInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIPopSkillInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIPopSkillInfo(false);
 }
 

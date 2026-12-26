@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uShlMeteo.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -17,6 +18,9 @@
 #include "../../XFramework/cUnit.h"
 #include "cpShlShotCtrl.h"
 #include "../../generated/shared/nDDOMath.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/rCollisionHeightField.h"
 #include "../../XFramework/sCollision.h"
 #include "sCollisionExt.h"
@@ -66,20 +70,22 @@ void cShlParamMeteo::createPropertySE(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "seNoFall", &seNoFall, 0u, 0u);
 }
 
-cShlParamMeteo::~cShlParamMeteo() {
-    // Approximate from the ELF
+void cShlParamMeteo::copy(const cShlParamBase* pParamBase) {
+    const cShlParamMeteo* pParam = static_cast<const cShlParamMeteo*>(pParamBase);
+    cShlParamBase::copy(pParamBase);
+    distWallCheck = pParam->distWallCheck;
+    fallFrame = pParam->fallFrame;
+    vanishTime = pParam->vanishTime;
+    moveCurve = pParam->moveCurve;
+    shlNoHitExp = pParam->shlNoHitExp;
+    noticeShlNo = pParam->noticeShlNo;
+    epvNoKira = pParam->epvNoKira;
+    epvNoTarget = pParam->epvNoTarget;
+    seNoFall = pParam->seNoFall;
+    distance = pParam->distance;
 }
 
-__attribute__((weak)) void cShlParamMeteo::copy(const cShlParamBase* pParamBase) {
-    DDON_STUB("cShlParamMeteo::copy")
-    /* stub */
-}
-
-inline cShlParamMeteo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cShlParamMeteo::MyDTI cShlParamMeteo::DTI("cShlParamMeteo", &::cShlParamBase::DTI, 464ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cShlParamMeteo::MyDTI::newInstance() const {
+MtObject* cShlParamMeteo::MyDTI::newInstance() const {
     return new (MtMemoryAllocator::getAllocator(cShlParamMeteo::DTI)->memAlloc(sizeof(cShlParamMeteo), 16u, cShlParamMeteo::DTI.getID())) cShlParamMeteo;
 }
 
@@ -104,7 +110,6 @@ void cShlParamMeteoCtrl::createPropertySE(MtPropertyList& s) {
 }
 
 void cShlParamMeteoCtrl::copy(const cShlParamBase* pParamBase) {
-    // Approximate from the ELF
     this->cShlParamBase::copy(pParamBase);
     isOwnerScaleOffset = *reinterpret_cast<const bool*>(reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(pParamBase) + 352));
     generatorOption = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(pParamBase) + 392);
@@ -136,10 +141,6 @@ void cShlParamMeteoCtrl::copy(const cShlParamBase* pParamBase) {
     addShlList(static_cast<const cShlParamGenerator*>(pParamBase));
 }
 
-inline cShlParamMeteoCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cShlParamMeteoCtrl::MyDTI cShlParamMeteoCtrl::DTI("cShlParamMeteoCtrl", &::cShlParamGenerator::DTI, 400ul, 0u, 0u);
-
 MtObject* cShlParamMeteoCtrl::MyDTI::newInstance() const {
     return new (16u) cShlParamMeteoCtrl;
 }
@@ -151,14 +152,35 @@ const MtDTI& uShlMeteo::getDTI() const {
 uShlMeteo::~uShlMeteo() {
 }
 
-__attribute__((weak)) void uShlMeteo::setup() {
-    DDON_STUB("uShlMeteo::setup")
-    /* stub */
+void uShlMeteo::setup() {
+    uShlBase::setup();
+    MtVector3 vec(mShlMoveDir);
+    vec.setLength(getShlParam()->distance);
+    mGroundPos = mTargetPos;
+    mInitPos = mPos + vec;
+    mPos = mInitPos;
+    mpTargetEfcHandle = setEffect(getShlParam()->epvNoKira, mPos);
 }
 
-__attribute__((weak)) void uShlMeteo::initSub() {
-    DDON_STUB("uShlMeteo::initSub")
-    /* stub */
+void uShlMeteo::initSub() {
+    MtLineSegment ls(
+        MtVector3(mGroundPos.x, mGroundPos.y + getShlParam()->groundCkHeight, mGroundPos.z),
+        MtVector3(mGroundPos.x, mGroundPos.y - 3000.0f, mGroundPos.z));
+    sCollision::Param param(2147483647u, 1073741823u, nullptr, 0u, 10u, nullptr, true, 1u, 0u, true);
+    sCollision::TriangleInfo info;
+    param.setCollisionTarget(2u, 536871169u, 1u, true);
+    if (static_cast<sCollisionExt*>(sCollision::getInstance())->findIntersectionEx(ls, false, &info, param) != 0u) {
+        mGroundPos.y = info.hit_pos.y + getShlParam()->groundOfs;
+    }
+    
+    sEffectExt::EfcParam param2;
+    param2.setPos(mGroundPos);
+    param2.setDir(MtVector3::AxisY, 6u);
+    mpTargetEfcHandle = setEffect(getShlParam()->epvNoTarget, param2);
+    requestSE(getShlParam()->seNoFall, this);
+    mShlMoveDir = (mGroundPos - mInitPos).normalize();
+    setAngle(mShlMoveDir, MtVector3(mMoveMat.m[2]), MtVector3(mMoveMat.m[2]), getShlParam()->getShlAxis());
+    createNoticeShl(getShlParam()->noticeShlNo);
 }
 
 __attribute__((weak)) void uShlMeteo::updateSub() {
@@ -197,9 +219,26 @@ void uShlMeteo::applyWorldOffset(const MtVector3& offset, const MtVector3& absol
     mGroundPos.z = offset.z + mGroundPos.z;
 }
 
-__attribute__((weak)) void uShlMeteo::checkScr() {
-    DDON_STUB("uShlMeteo::checkScr")
-    /* stub */
+void uShlMeteo::checkScr() {
+    MtVector3 targetDist = mTargetPos - mPos;
+    if (targetDist.lengthSq() < getShlParam()->distWallCheck * getShlParam()->distWallCheck) {
+        MtVector3 vec = mPos - mOldPos;
+        if (vec.lengthSq() > FLT_EPSILON) {
+            sCollision::TriangleInfo info;
+            if (isCollisionWall(info, mPos, mOldPos, nullptr)) {
+                mHitResultFlag = HIT_RESULT_SCR;
+                MtVector3 newPos = MtVector3(info.hit_plane.normal) + info.hit_pos;
+                mOldPos += newPos - mPos;
+                mPos = mHitPos = newPos;
+                mHitNormal = info.hit_plane.normal;
+                if (info.getAttribute() & sCollisionExt::SCR_FILTER_PAWNTHROUGH) {
+                    if (mLandMaterialFlag & 2) {
+                        mHitResultFlag |= HIT_RESULT_WATER;
+                    }
+                }
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void uShlMeteo::createNoticeShl(u32 index) {
@@ -212,12 +251,7 @@ __attribute__((weak)) uShlBase* uShlMeteo::createHitScrShl(u32 index, u32 shotSt
     return nullptr;
 }
 
-inline uShlMeteo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uShlMeteo::MyDTI uShlMeteo::DTI("uShlMeteo", &::uShlBase::DTI, 10976ul, 0u, 0u);
-
 MtObject* uShlMeteo::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) uShlMeteo;
 }
 
@@ -260,12 +294,23 @@ __attribute__((weak)) void uShlMeteoCtrl::setShl(u32 shlNo, const MtVector3& off
     /* stub */
 }
 
+MtObject* uShlMeteoCtrl::MyDTI::newInstance() const {
+    return new (16u) uShlMeteoCtrl;
+}
+
 inline uShlMeteoCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uShlMeteoCtrl::MyDTI uShlMeteoCtrl::DTI("uShlMeteoCtrl", &::uShlGenerator::DTI, 11040ul, 0u, 0u);
 
-MtObject* uShlMeteoCtrl::MyDTI::newInstance() const {
-    // Approximate from the ELF
-    return new (16u) uShlMeteoCtrl;
-}
+inline cShlParamMeteoCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cShlParamMeteoCtrl::MyDTI cShlParamMeteoCtrl::DTI("cShlParamMeteoCtrl", &::cShlParamGenerator::DTI, 400ul, 0u, 0u);
+
+inline uShlMeteo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uShlMeteo::MyDTI uShlMeteo::DTI("uShlMeteo", &::uShlBase::DTI, 10976ul, 0u, 0u);
+
+inline cShlParamMeteo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cShlParamMeteo::MyDTI cShlParamMeteo::DTI("cShlParamMeteo", &::cShlParamBase::DTI, 464ul, 0u, 0u);
 

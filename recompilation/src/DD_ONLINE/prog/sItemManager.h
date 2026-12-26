@@ -46,17 +46,29 @@ class MtString;
 class cArcLoaderBase;
 class cContextInstHm;
 class cCraftParam;
+class cHumanActItemPickOutWait;
 class cItemParam;
+class cMenuGetItemBaggageListToServer;
+class cMenuGetItemListToServer;
+class cQuestTask;
 class cSeedGameSvConnection;
 class cShopGoods;
+class cTalkStateCreateMyPawn;
+class cTalkStateInn;
+class cTalkStatePawnExpeditionReward;
 namespace nCharacterData { struct stEquipData; }
 class rGUIMessage;
 class rItemList;
 class rShopGoods;
 class sCraftManager;
 class uGUIAreaMaster;
+class uGUIBazaarPopItemList;
+class uGUIBoxGachaInfo;
+class uGUICraft;
+class uGUIItemBaggageEx;
 class uGUINewspaper;
 class uGUIPick01;
+class uGUIQuestReward;
 
 // Declarations
 class sItemManager;
@@ -95,9 +107,22 @@ using u8 = unsigned char;
 
 class sItemManager : public cSystem
 {
+    friend class cHumanActItemPickOutWait;
+    friend class cMenuGetItemBaggageListToServer;
+    friend class cMenuGetItemListToServer;
+    friend class cQuestTask;
     friend class cSeedGameSvConnection;
+    friend class cTalkStateCreateMyPawn;
+    friend class cTalkStateInn;
+    friend class cTalkStatePawnExpeditionReward;
     friend class sCraftManager;
+    friend class uGUIAreaMaster;
+    friend class uGUIBazaarPopItemList;
+    friend class uGUIBoxGachaInfo;
+    friend class uGUICraft;
+    friend class uGUIItemBaggageEx;
     friend class uGUINewspaper;
+    friend class uGUIQuestReward;
 public:
     enum SortType
     {
@@ -845,6 +870,7 @@ public:
     public:
         class cGatheringItemData : public MtObject
         {
+            friend class sItemManager;
             friend class uGUIPick01;
         public:
             class MyDTI;
@@ -1013,6 +1039,7 @@ public:
     public:
         class cAreaMasterSuppyData : public MtObject
         {
+            friend class sItemManager;
             friend class uGUIAreaMaster;
         public:
             class MyDTI;
@@ -1472,6 +1499,10 @@ inline sItemManager::cShop* sItemManager::getActiveShop() {
     return this->mActiveShop;
 }
 
+inline u64 sItemManager::getGold() {
+    return this->mPoint[1];
+}
+
 inline u64 sItemManager::getDogma() {
     return this->mPoint[3];
 }
@@ -1699,6 +1730,9 @@ inline sItemManager::cGPDetail::cGPDetail() {
     this->mServerResult = 0;
 }
 
+inline sItemManager::cGPDetail::~cGPDetail() {
+}
+
 inline sItemManager::cSwitchStorage::cSwitchStorage() {
     this->mIsSwitch = false;
     this->mTargetStorage = static_cast<nItem::E_STORAGE_TYPE>(0);
@@ -1729,8 +1763,395 @@ inline sItemManager::cItemList::cItemList() {
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../XFramework/cResource.h"
 
+template <typename T>
+sItemManager::stRequest* sItemManager::cItemBag::deleteItemReq(StorageItemUIDListVec& list, void(T::*ptr)(void*), void* arg) {
+    // workaround
+    stRequest* pReq = sItemManager::getInstance()->request(
+        reinterpret_cast<EXEC_METHOD>(&sItemManager::deleteItemFunc),
+        reinterpret_cast<RECV_FUNC2>(&cItemBag::deleteItem),
+        reinterpret_cast<RECV_FUNC3>(&cItemBag::setBusy),
+        ptr, arg, this, &list, nullptr, reinterpret_cast<MtObject*>(static_cast<size_t>(mTargetNo)), nullptr);
+    if (pReq != nullptr) {
+        mIsBusy = true;
+        mResult = 0;
+    } else {
+        mIsBusy = false;
+        mResult = -1;
+    }
+    return pReq;
+}
+
+template <typename T>
+sItemManager::stRequest* sItemManager::cItemBag::slotControlItemReq(u32 targetNo, MoveItemUIDFromToVec& slotData, u32 type, void(T::*ptr)(void*), void* arg) {
+    // workaround
+    stRequest* pReq = sItemManager::getInstance()->request(
+        reinterpret_cast<EXEC_METHOD>(&sItemManager::slotControlItemFunc),
+        reinterpret_cast<RECV_FUNC2>(&cItemBag::slotControlItem),
+        reinterpret_cast<RECV_FUNC3>(&cItemBag::setBusy),
+        ptr, arg, this, &slotData, reinterpret_cast<MtObject*>(static_cast<size_t>(type)), reinterpret_cast<MtObject*>(static_cast<size_t>(mTargetNo)), reinterpret_cast<MtObject*>(static_cast<size_t>(targetNo)));
+    if (pReq != nullptr) {
+        mIsBusy = true;
+        mResult = 0;
+    } else {
+        mIsBusy = false;
+        mResult = -1;
+    }
+    return pReq;
+}
+
+template <typename T>
+sItemManager::stRequest* sItemManager::cItemBag::moveItemsReq(u32 targetNo, MoveItemUIDFromToVec& list, void(T::*ptr)(void*), void* arg) {
+    // workaround
+    stRequest* pReq = sItemManager::getInstance()->request(
+        reinterpret_cast<EXEC_METHOD>(&sItemManager::moveItemsFunc),
+        reinterpret_cast<RECV_FUNC2>(&cItemBag::moveItems),
+        reinterpret_cast<RECV_FUNC3>(&cItemBag::setBusy),
+        ptr, arg, this, &list, nullptr, reinterpret_cast<MtObject*>(static_cast<size_t>(mTargetNo)), reinterpret_cast<MtObject*>(static_cast<size_t>(targetNo)));
+    if (pReq != nullptr) {
+        mIsBusy = true;
+        mResult = 0;
+    } else {
+        mIsBusy = false;
+        mResult = -1;
+    }
+    return pReq;
+}
+
+template <typename T>
+sItemManager::stRequest* sItemManager::cItemBag::addDropItemsReq(sItemManager::cItemBag::cGatheringItemData& statusData, GatheringItemGetRequestVec& list, void(T::*ptr)(void*), void* arg) {
+    // workaround
+    stRequest* pReq = sItemManager::getInstance()->request(
+        reinterpret_cast<EXEC_METHOD>(&sItemManager::addDropItemsFunc),
+        reinterpret_cast<RECV_FUNC2>(&cItemBag::addDropItems),
+        reinterpret_cast<RECV_FUNC3>(&cItemBag::setBusy),
+        ptr, arg, this, &statusData, &list, reinterpret_cast<MtObject*>(static_cast<size_t>(mTargetNo)), nullptr);
+    if (pReq != nullptr) {
+        mIsBusy = true;
+        mResult = 0;
+    } else {
+        mIsBusy = false;
+        mResult = -1;
+    }
+    return pReq;
+}
+
+template <typename T>
+sItemManager::stRequest* sItemManager::cItemBag::addPawnExpeditionRewardDropItemsReq(sItemManager::cItemBag::cGatheringItemData& statusData, GatheringItemGetRequestVec& list, void(T::*ptr)(void*), void* arg) {
+    // workaround
+    stRequest* pReq = sItemManager::getInstance()->request(
+        reinterpret_cast<EXEC_METHOD>(&sItemManager::addPawnExpeditionRewardDropsFunc),
+        reinterpret_cast<RECV_FUNC2>(&cItemBag::addPawnExpeditionRewardDropItems),
+        reinterpret_cast<RECV_FUNC3>(&cItemBag::setBusy),
+        ptr, arg, this, &statusData, &list, reinterpret_cast<MtObject*>(static_cast<size_t>(mTargetNo)), nullptr);
+    if (pReq != nullptr) {
+        mIsBusy = true;
+        mResult = 0;
+    } else {
+        mIsBusy = false;
+        mResult = -1;
+    }
+    return pReq;
+}
+
+template <typename T>
+sItemManager::stRequest* sItemManager::cItemBag::addGatheringItemsReq(sItemManager::cItemBag::cGatheringItemData& statusData, GatheringItemGetRequestVec& list, void(T::*ptr)(void*), void* arg) {
+    // workaround
+    stRequest* pReq = sItemManager::getInstance()->request(
+        reinterpret_cast<EXEC_METHOD>(&sItemManager::addGatheringItemsFunc),
+        reinterpret_cast<RECV_FUNC2>(&cItemBag::addGatheringItems),
+        reinterpret_cast<RECV_FUNC3>(&cItemBag::setBusy),
+        ptr, arg, this, &statusData, &list, reinterpret_cast<MtObject*>(static_cast<size_t>(mTargetNo)), nullptr);
+    if (pReq != nullptr) {
+        mIsBusy = true;
+        mResult = 0;
+    } else {
+        mIsBusy = false;
+        mResult = -1;
+    }
+    return pReq;
+}
+
+template <typename T>
+sItemManager::stRequest* sItemManager::cItemBag::startCraftReq(sItemManager::cItemBag::cCraftStartData& craftData, CraftMaterialVec& materialList, CraftSupportPawnIDVec& supportList, void(T::*ptr)(void*), void* arg) {
+    // workaround
+    stRequest* pReq = sItemManager::getInstance()->request(
+        reinterpret_cast<EXEC_METHOD>(&sItemManager::startCraftFunc),
+        reinterpret_cast<RECV_FUNC2>(&cItemBag::startCraft),
+        reinterpret_cast<RECV_FUNC3>(&cItemBag::setBusy),
+        ptr, arg, this, &craftData, &materialList, &supportList, reinterpret_cast<MtObject*>(static_cast<size_t>(mTargetNo)));
+    if (pReq != nullptr) {
+        mIsBusy = true;
+        mResult = 0;
+    } else {
+        mIsBusy = false;
+        mResult = -1;
+    }
+    return pReq;
+}
+
+template <typename T>
+sItemManager::stRequest* sItemManager::cItemBag::startCraftUpGradeReq(sItemManager::cItemBag::cCraftUpGradeData& craftData, CraftMaterialVec& materialList, CraftSupportPawnIDVec& supportList, void(T::*ptr)(void*), void* arg) {
+    // workaround
+    stRequest* pReq = sItemManager::getInstance()->request(
+        reinterpret_cast<EXEC_METHOD>(&sItemManager::startCraftUpGradeFunc),
+        reinterpret_cast<RECV_FUNC2>(&cItemBag::startCraftUpGrade),
+        reinterpret_cast<RECV_FUNC3>(&cItemBag::setBusy),
+        ptr, arg, this, &craftData, &materialList, &supportList, reinterpret_cast<MtObject*>(static_cast<size_t>(mTargetNo)));
+    if (pReq != nullptr) {
+        mIsBusy = true;
+        mResult = 0;
+    } else {
+        mIsBusy = false;
+        mResult = -1;
+    }
+    return pReq;
+}
+
+template <typename T>
+sItemManager::stRequest* sItemManager::cItemBag::startCraftAttachElementReq(sItemManager::cItemBag::cCraftUpGradeData& craftData, CraftElementVec& elementList, CraftSupportPawnIDVec& supportList, void(T::*ptr)(void*), void* arg) {
+    // workaround
+    stRequest* pReq = sItemManager::getInstance()->request(
+        reinterpret_cast<EXEC_METHOD>(&sItemManager::startCraftElementAttachFunc),
+        reinterpret_cast<RECV_FUNC2>(&cItemBag::startCraftElementAttach),
+        reinterpret_cast<RECV_FUNC3>(&cItemBag::setBusy),
+        ptr, arg, this, &craftData, &elementList, &supportList, reinterpret_cast<MtObject*>(static_cast<size_t>(mTargetNo)));
+    if (pReq != nullptr) {
+        mIsBusy = true;
+        mResult = 0;
+    } else {
+        mIsBusy = false;
+        mResult = -1;
+    }
+    return pReq;
+}
+
+template <typename T>
+sItemManager::stRequest* sItemManager::cItemBag::startCraftDetachElementReq(sItemManager::cItemBag::cCraftUpGradeData& craftData, CraftElementVec& elementList, CraftSupportPawnIDVec& supportList, void(T::*ptr)(void*), void* arg) {
+    // workaround
+    stRequest* pReq = sItemManager::getInstance()->request(
+        reinterpret_cast<EXEC_METHOD>(&sItemManager::startCraftElementDetachFunc),
+        reinterpret_cast<RECV_FUNC2>(&cItemBag::startCraftElementDetach),
+        reinterpret_cast<RECV_FUNC3>(&cItemBag::setBusy),
+        ptr, arg, this, &craftData, &elementList, &supportList, reinterpret_cast<MtObject*>(static_cast<size_t>(mTargetNo)));
+    if (pReq != nullptr) {
+        mIsBusy = true;
+        mResult = 0;
+    } else {
+        mIsBusy = false;
+        mResult = -1;
+    }
+    return pReq;
+}
+
+template <typename T>
+sItemManager::stRequest* sItemManager::cItemBag::startCraftColorChangeReq(sItemManager::cItemBag::cCraftColorChange& craftData, CraftColorantVec& materialList, CraftSupportPawnIDVec& supportList, void(T::*ptr)(void*), void* arg) {
+    // workaround
+    stRequest* pReq = sItemManager::getInstance()->request(
+        reinterpret_cast<EXEC_METHOD>(&sItemManager::startCraftColorChangeFunc),
+        reinterpret_cast<RECV_FUNC2>(&cItemBag::startCraftColorChange),
+        reinterpret_cast<RECV_FUNC3>(&cItemBag::setBusy),
+        ptr, arg, this, &craftData, &materialList, &supportList, reinterpret_cast<MtObject*>(static_cast<size_t>(mTargetNo)));
+    if (pReq != nullptr) {
+        mIsBusy = true;
+        mResult = 0;
+    } else {
+        mIsBusy = false;
+        mResult = -1;
+    }
+    return pReq;
+}
+
+inline u32 sItemManager::getBagTypeToUID(MT_CTSTR UID, u32* pIndex) {
+    for (u32 i = 0; i < nCharacterData::ITEM_BAG_TYPE_TEMPORARY; i++) {
+        cItemBag* pBag = getInstance()->setLinkItem(static_cast<nCharacterData::ITEM_BAG_TYPE>(i));
+        if (pBag != nullptr) {
+            *pIndex = 0;
+            if (pBag->searchItemUID(UID, pIndex)) {
+                return i;
+            }
+        }
+    }
+    return nCharacterData::ITEM_BAG_TYPE_MAX;
+}
+
+inline u64 sItemManager::getTicket() {
+    // unproven
+    return mPoint[4];
+}
+
+inline void sItemManager::initJewelryEquipLimit() {
+    for (u32 i = 0; i < 4; i++) {
+        mJewelryEquipLimit[i].mCategory = 0u;
+        mJewelryEquipLimit[i].mLimit = 0u;
+    }
+}
+
 inline void sItemManager::setGp(u64 Gp) {
     mPoint[nCharacter::WALLET_POINT_TYPE_GP] = Gp;
+}
+
+inline void* sItemManager::cChangeJob::getPacket() {
+    return mpPacket;
+}
+
+inline u32 sItemManager::cChangeJob::getPawnId() {
+    return mPawnId;
+}
+
+inline u32 sItemManager::cItemBag::getItemBagNumToUse() {
+    u32 length = 0;
+    for (u32 i = 0; i < sizeof(ItemCategoryTbl) / sizeof(ItemCategoryTbl[0]); i++) {
+        length += getItemBagNumToUse(static_cast<ITEM_CATEGORY>(ItemCategoryTbl[i]));
+    }
+    return length;
+}
+
+inline u32 sItemManager::cItemBag::getItemBagNumToUse(sItemManager::cItemBag::ITEM_CATEGORY category) {
+    u32 length = 0;
+    u32 slotMax = getSlotMaxNumToUse(category);
+    u32 cateIdx = getStorageCategoryIndex(category);
+    for (u32 j = 0; j < slotMax; j++) {
+        cItemParam* pParam = mItem[cateIdx].at(j);
+        if (pParam != nullptr && pParam->getUID()[0] != '\0') {
+            length++;
+        }
+    }
+    return length;
+}
+
+inline u32 sItemManager::cItemBag::getKeyItemSlotNum() {
+    return mKeyItemSlotNum;
+}
+
+inline u32 sItemManager::cItemBag::getTargetNo() {
+    return mTargetNo;
+}
+
+inline void sItemManager::cItemBag::setAllItemSlotNum(u32 slotNum) {
+    mAllItemSlotNum = slotNum;
+}
+
+inline void sItemManager::cItemBag::setArmItemSlotNum(u32 slotNum) {
+    mArmItemSlotNum = slotNum;
+}
+
+inline void sItemManager::cItemBag::setEquipItemSlotNum(u32 slotNum) {
+    // unproven
+    mEquipItemSlotNum = slotNum;
+}
+
+inline void sItemManager::cItemBag::setJobItemSlotNum(u32 slotNum) {
+    mJobItemSlotNum = slotNum;
+}
+
+inline void sItemManager::cItemBag::setKeyItemSlotNum(u32 slotNum) {
+    mKeyItemSlotNum = slotNum;
+}
+
+inline void sItemManager::cItemBag::setMaterialItemSlotNum(u32 slotNum) {
+    mMaterialItemSlotNum = slotNum;
+}
+
+inline void sItemManager::cItemBag::setUseItemSlotNum(u32 slotNum) {
+    mUseItemSlotNum = slotNum;
+}
+
+inline bool sItemManager::cItemBag::cAreaMasterSuppyData::isCancel() {
+    return mIsCancel;
+}
+
+inline u8 sItemManager::cItemBag::cCraftColorChange::getColor() {
+    // unproven
+    return mColor;
+}
+
+inline u32 sItemManager::cItemBag::cCraftColorChange::getMainPawnId() {
+    // unproven
+    return mMainPawnId;
+}
+
+inline MT_CTSTR sItemManager::cItemBag::cCraftColorChange::getUID() {
+    return mUID;
+}
+
+inline void sItemManager::cItemBag::cCraftColorChange::setColor(u8 color) {
+    this->mColor = color;
+}
+
+inline void sItemManager::cItemBag::cCraftColorChange::setMainPawnId(u32 pawnId) {
+    this->mMainPawnId = pawnId;
+}
+
+inline void sItemManager::cItemBag::cCraftColorChange::setUID(MT_CTSTR UID) {
+    this->mUID = UID;
+}
+
+inline void sItemManager::cItemBag::cCraftStartData::setCreateCount(u8 createCount) {
+    this->mCreateCount = createCount;
+}
+
+inline void sItemManager::cItemBag::cCraftStartData::setMainPawnId(u32 pawnId) {
+    this->mMainPawnId = pawnId;
+}
+
+inline void sItemManager::cItemBag::cCraftStartData::setRecipeId(u32 recipeId) {
+    this->mRecipeId = recipeId;
+}
+
+inline void sItemManager::cItemBag::cCraftStartData::setToppingUID(MT_CTSTR UID) {
+    this->mToppingUID = UID;
+}
+
+inline u32 sItemManager::cItemBag::cCraftUpGradeData::getMainPawnId() {
+    // unproven
+    return mMainPawnId;
+}
+
+inline MT_CTSTR sItemManager::cItemBag::cCraftUpGradeData::getUID() {
+    return mUID;
+}
+
+inline void sItemManager::cItemBag::cCraftUpGradeData::setMainPawnId(u32 pawnId) {
+    this->mMainPawnId = pawnId;
+}
+
+inline void sItemManager::cItemBag::cCraftUpGradeData::setUID(MT_CTSTR UID) {
+    this->mUID = UID;
+}
+
+inline void sItemManager::cItemList::setItemNo(u32 itemNo) {
+    mItemNo = itemNo;
+}
+
+inline void sItemManager::cItemList::setItemNum(u32 num) {
+    mItemNum = num;
+}
+
+inline sItemManager::cShop::cShop() {
+    mpGoodsList = nullptr;
+    mGoods.clear(true);
+    mIsBusy = false;
+    mResult = 0;
+    mShopNo = 0u;
+}
+
+inline void sItemManager::cSortParam::init() {
+    // unproven
+    mSortType = SORT_TYPE_NONE;
+    mSortDir = SORT_DIR_NONE;
+}
+
+inline s32 sItemManager::stRequest::getErrCode() const {
+    return this->mErrCode;
+}
+
+inline void sItemManager::stSortData::setDefaultData() {
+    mIsUpdate = false;
+    mSendTime = 0u;
+    mpSortData = nullptr;
+    mSendSize = 0u;
+    mSortType = SORT_NONE;
+    mStorageType = 0u;
 }
 
 inline MtAllocator* sItemManager::getAllocator() {
@@ -1751,6 +2172,10 @@ inline void sItemManager::cShop::releaseResource() {
 
 inline MtAllocator* sItemManager::stRequest::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::sItemManager::stRequest::DTI);
+}
+
+inline void sItemManager::stRequest::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::sItemManager::stRequest::DTI)->memFree(p_addr);
 }
 
 inline void* sItemManager::cItemBag::operator new(size_t sz, u32 align) {

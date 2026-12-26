@@ -218,6 +218,14 @@ inline void* cpRigidBody::operator new(size_t sz, void* p_addr) {
 #include "uRagdollExt.h"
 #include "uRigidBodyExt.h"
 
+inline cpRigidBody::Listener::Listener() {
+    // unproven
+}
+
+inline void cpRigidBody::Listener::setOwnerClass(cpRigidBody* pOwnerClass) {
+    mpOwnerClass = pOwnerClass;
+}
+
 inline MtAllocator* cpRigidBody::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpRigidBody::DTI);
 }

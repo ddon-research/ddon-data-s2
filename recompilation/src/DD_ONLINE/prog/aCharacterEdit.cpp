@@ -1,7 +1,9 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <stdio.h>
+#include <system_error>
 #include "aCharacterEdit.h"
+#include "Protocol/PacketData/Community.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtString.h"
@@ -16,7 +18,10 @@
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
 #include "nCharacterData.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nJobParam.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "rCharacterEdit.h"
 #include "../../XFramework/rSoundStreamRequest.h"
@@ -39,9 +44,22 @@ const MtDTI& aCharacterEditGame::getDTI() const {
     return aCharacterEditGame::DTI;
 }
 
-__attribute__((noinline)) aCharacterEditGame::~aCharacterEditGame() {
-    DDON_STUB("aCharacterEditGame::~aCharacterEditGame")
-    /* stub */
+aCharacterEditGame::aCharacterEditGame() {
+    mRno1 = 0;
+    mEditData.setDefaultData();
+    mEditData.setDefaultData();
+    mpCharacterEdit = nullptr;
+    mEditType = 0;
+    mCharEditPawnSlotNo = 0;
+    mprBgm = nullptr;
+}
+
+aCharacterEditGame::~aCharacterEditGame() {
+    clearMemer();
+    if (mpCharacterEdit != nullptr) {
+        mpCharacterEdit->kill();
+        mpCharacterEdit = nullptr;
+    }
 }
 
 void aCharacterEditGame::init() {

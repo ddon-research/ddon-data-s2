@@ -143,6 +143,45 @@ inline u32 uCoord::getParentFlags() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline const MtVector3& uCoord::getPos() const {
+    return this->mPos;
+}
+
+inline const MtQuaternion& uCoord::getQuat() const {
+    // unproven
+    return mQuat;
+}
+
+inline const MtVector3& uCoord::getScale() const {
+    // unproven
+    return mScale;
+}
+
+__attribute__((used)) inline const MtMatrix& uCoord::getWorldMatrix(s32 parent_no) const {
+    // unproven
+    return mWmat;
+}
+
+inline const MtMatrix& uCoord::getWorldNullMatrix() const {
+    return mWmat;
+}
+
+inline MtVector3 uCoord::getWorldPos() const {
+    return MtVector3(this->mWmat.m[3]);
+}
+
+inline void uCoord::setPos(const MtVector3& pos) {
+    this->mPos = pos;
+}
+
+inline void uCoord::setQuat(const MtQuaternion& quat) {
+    mQuat = quat;
+}
+
+inline void uCoord::setScale(const MtVector3& scl) {
+    mScale = scl;
+}
+
 inline void uCoord::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uCoord::DTI)->memFree(p_addr);
 }

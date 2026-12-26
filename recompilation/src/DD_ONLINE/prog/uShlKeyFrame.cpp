@@ -1,7 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uShlKeyFrame.h"
-#include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtEaseCurve.h"
 #include "../../MT/MtMath.h"
@@ -10,6 +10,9 @@
 #include "../../MT/MtPropertyList.h"
 #include "../../MT/MtString.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/sEffect.h"
 #include "sEffectExt.h"
 #include "../../XFramework/uCoord.h"
@@ -18,10 +21,6 @@
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
-
-inline void* cShlParamKeyFrame<uShlKeyFrame<uShlBase>, cShlParamBase>::operator new(size_t sz, u32 align) {
-    return ::MtMemoryAllocator::getAllocator(cShlParamKeyFrame<uShlKeyFrame<uShlBase>, cShlParamBase>::DTI)->memAlloc(sz, align, cShlParamKeyFrame<uShlKeyFrame<uShlBase>, cShlParamBase>::DTI.getID());
-}
 
 inline void cShlParamKeyFrame<uShlKeyFrame<uShlBase>, cShlParamBase>::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(cShlParamKeyFrame<uShlKeyFrame<uShlBase>, cShlParamBase>::DTI)->memFree(p_addr);
@@ -34,14 +33,6 @@ inline cShlParamKeyFrame<uShlKeyFrame<uShlBase>, cShlParamBase>::MyDTI::MyDTI(MT
 
 cShlParamKeyFrame<uShlKeyFrame<uShlBase>, cShlParamBase>::MyDTI cShlParamKeyFrame<uShlKeyFrame<uShlBase>, cShlParamBase>::DTI("cShlParamKeyFrameBase", &::cShlParamBase::DTI, 448ul, 0u, 0u);
 
-MtObject* cShlParamKeyFrame<uShlKeyFrame<uShlBase>, cShlParamBase>::MyDTI::newInstance() const {
-    return new (16u) cShlParamKeyFrame<uShlKeyFrame<uShlBase>, cShlParamBase>;
-}
-
-inline void* cShlParamKeyFrame<uShlKeyFrame<uShlSpeed>, cShlParamSpeed>::operator new(size_t sz, u32 align) {
-    return ::MtMemoryAllocator::getAllocator(cShlParamKeyFrame<uShlKeyFrame<uShlSpeed>, cShlParamSpeed>::DTI)->memAlloc(sz, align, cShlParamKeyFrame<uShlKeyFrame<uShlSpeed>, cShlParamSpeed>::DTI.getID());
-}
-
 inline void cShlParamKeyFrame<uShlKeyFrame<uShlSpeed>, cShlParamSpeed>::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(cShlParamKeyFrame<uShlKeyFrame<uShlSpeed>, cShlParamSpeed>::DTI)->memFree(p_addr);
 }
@@ -52,10 +43,6 @@ cShlParamKeyFrame<uShlKeyFrame<uShlSpeed>, cShlParamSpeed>::~cShlParamKeyFrame()
 inline cShlParamKeyFrame<uShlKeyFrame<uShlSpeed>, cShlParamSpeed>::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cShlParamKeyFrame<uShlKeyFrame<uShlSpeed>, cShlParamSpeed>::MyDTI cShlParamKeyFrame<uShlKeyFrame<uShlSpeed>, cShlParamSpeed>::DTI("cShlParamKeyFrameSpeed", &::cShlParamSpeed::DTI, 592ul, 0u, 0u);
-
-MtObject* cShlParamKeyFrame<uShlKeyFrame<uShlSpeed>, cShlParamSpeed>::MyDTI::newInstance() const {
-    return new (16u) cShlParamKeyFrame<uShlKeyFrame<uShlSpeed>, cShlParamSpeed>;
-}
 
 const MtDTI& cShlParamKeyFrame<uShlKeyFrame<uShlBase>, cShlParamBase>::getDTI() const {
     return cShlParamKeyFrame<uShlKeyFrame<uShlBase>, cShlParamBase>::DTI;
@@ -93,6 +80,10 @@ void cShlParamKeyFrame<uShlKeyFrame<uShlBase>, cShlParamBase>::copy(const cShlPa
     this->keyFrame.value[6] = pParam->keyFrame.value[6];
     this->keyFrame.value[7] = pParam->keyFrame.value[7];
     this->effectTimer = pParam->effectTimer;
+}
+
+MtObject* cShlParamKeyFrame<uShlKeyFrame<uShlBase>, cShlParamBase>::MyDTI::newInstance() const {
+    return new (16u) ::cShlParamKeyFrame<uShlKeyFrame<uShlBase>, cShlParamBase>;
 }
 
 const MtDTI& cShlParamKeyFrame<uShlKeyFrame<uShlSpeed>, cShlParamSpeed>::getDTI() const {
@@ -133,11 +124,25 @@ void cShlParamKeyFrame<uShlKeyFrame<uShlSpeed>, cShlParamSpeed>::copy(const cShl
     this->effectTimer = pParam->effectTimer;
 }
 
+MtObject* cShlParamKeyFrame<uShlKeyFrame<uShlSpeed>, cShlParamSpeed>::MyDTI::newInstance() const {
+    return new (16u) ::cShlParamKeyFrame<uShlKeyFrame<uShlSpeed>, cShlParamSpeed>;
+}
+
 const MtDTI& uShlKeyFrame<uShlBase>::getDTI() const {
     return uShlKeyFrame<uShlBase>::DTI;
 }
 
+MtObject* uShlKeyFrame<uShlBase>::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) ::uShlKeyFrame<uShlBase>;
+}
+
 const MtDTI& uShlKeyFrame<uShlSpeed>::getDTI() const {
     return uShlKeyFrame<uShlSpeed>::DTI;
+}
+
+MtObject* uShlKeyFrame<uShlSpeed>::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) ::uShlKeyFrame<uShlSpeed>;
 }
 

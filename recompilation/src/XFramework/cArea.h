@@ -19,6 +19,8 @@ class MtString;
 class MtUI;
 class aStage;
 class rArchive;
+class sArea;
+class sBenchmark;
 
 // Declarations
 class cArea;
@@ -34,6 +36,8 @@ using u32 = unsigned int;
 class cArea : public MtObject
 {
     friend class aStage;
+    friend class sArea;
+    friend class sBenchmark;
 public:
     class MyDTI;
 public:
@@ -108,4 +112,12 @@ inline void* cArea::operator new(size_t sz, void* p_addr) {
 
 inline bool cArea::isInit() {
     return this->mInit;
+}
+
+// Included after the classes: the generic bodies below need these complete.
+#include "../MT/MtAllocator.h"
+#include "../MT/MtMemoryAllocator.h"
+
+inline void cArea::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cArea::DTI)->memFree(p_addr);
 }

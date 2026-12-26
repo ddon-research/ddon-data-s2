@@ -7,26 +7,58 @@
 #include "../MT/MtDTI.h"
 #include "../MT/MtMath.h"
 #include "../MT/MtObject.h"
+#include "../MT/MtProperty.h"
+#include "../MT/MtString.h"
+#include "cAIObject.h"
 #include "cAITask.h"
 
 // Forward declarations
 class MtAABB;
 class MtAllocator;
 class MtArray;
+class MtCapsule;
+class MtColor;
+class MtCone;
+class MtCylinder;
 class MtDTI;
+class MtEaseCurve;
+class MtEllipsoid;
+class MtLine;
+class MtLineSegment;
+class MtMatrix;
 class MtOBB;
 class MtObject;
+class MtPlane;
+class MtPoint;
 class MtProperty;
 class MtPropertyList;
+class MtQuaternion;
+class MtRange;
+class MtRangeF;
+class MtRangeU16;
+class MtRay;
+class MtRect;
+class MtSize;
 class MtSphere;
+class MtString;
+class MtTime;
+class MtTorus;
 class MtTriangle;
 class MtUI;
 class MtVector3;
+class MtVector4;
+class cAINavMultiPathTrace;
+class cAISvNavPathFinding;
+class cAISvOpenField;
+class cAISvWayPointGraph;
 class cAITaskJobPrimList;
 
 // Declarations
 class cAIAStar;
 class cAIGraph;
+class cAIPacket;
+class cAIPacketList;
+class cAIPacketQueue;
 class cAIQuadTree;
 class cAITreeBase;
 
@@ -36,15 +68,24 @@ using MT_CTSTR = const MT_CHAR*;
 using u32 = unsigned int;
 using MT_MFUNC32 = void(MtObject::*)(u32);
 using _Sizet = long unsigned int;
+using __int64_t = long int;
+using __uint64_t = long unsigned int;
 using f32 = float;
+using f64 = double;
 using s16 = short;
 using s32 = int;
+using s64 = __int64_t;
+using s8 = signed char;
 using size_t = _Sizet;
 using u16 = unsigned short;
+using u64 = __uint64_t;
 using u8 = unsigned char;
 
 class cAIGraph : public cAITask
 {
+    friend class cAINavMultiPathTrace;
+    friend class cAISvOpenField;
+    friend class cAISvWayPointGraph;
 public:
     class MyDTI;
     class Node;
@@ -216,6 +257,214 @@ public:
     static MyDTI DTI;
 };
 
+class cAIPacket : public cAIObject
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    cAIPacket();
+    cAIPacket(MtProperty, MtString);
+    virtual ~cAIPacket();
+    virtual void createProperty(MtPropertyList& s);  // vtable slot 4
+    bool isPacketArray();
+    u32 getPacketArrayCount();
+    MtString& getPacketName();
+    MtProperty::TYPE getPacketType();
+    MtProperty getPacket();
+    MtObject* getPacketClass();
+    bool getPacketBool();
+    u8 getPacketU8();
+    u16 getPacketU16();
+    u32 getPacketU32();
+    u64 getPacketU64();
+    s8 getPacketS8();
+    s16 getPacketS16();
+    s32 getPacketS32();
+    s64 getPacketS64();
+    f32 getPacketF32();
+    f64 getPacketF64();
+    MtVector3 getPacketVector3();
+    MtVector4 getPacketVector4();
+    MT_CTSTR getPacketString();
+    MtColor getPacketColor();
+    MtPoint getPacketPoint();
+    MtSize getPacketSize();
+    MtRect getPacketRect();
+    MtMatrix getPacketMatrix();
+    MtQuaternion getPacketQuaternion();
+    MtEaseCurve getPacketEaseCurve();
+    MtTime getPacketTime();
+    MtLine getPacketLine();
+    MtLineSegment getPacketLineSegment();
+    MtRay getPacketRay();
+    MtPlane getPacketPlane();
+    MtSphere getPacketSphere();
+    MtCapsule getPacketCapsule();
+    MtAABB getPacketAABB();
+    MtOBB getPacketOBB();
+    MtCylinder getPackerCylinder();
+    MtTriangle getPacketTriangle();
+    MtCone getPacketCone();
+    MtTorus getPacketTorus();
+    MtEllipsoid getPacketEllipsoid();
+    MtRange getPacketRange();
+    MtRangeF getPacketRangeF();
+    MtRangeU16 getPacketRangeU16();
+    void setPacketBool(bool);
+    void setPacketU8(u8);
+    void setPacketU16(u16);
+    void setPacketU32(u32);
+    void setPacketu64(u64);
+    void setPacketS8(s8);
+    void setPacketS16(s16);
+    void setPacketS32(s32);
+    void setPacketS64(s64);
+    void setPacketF32(f32);
+    void setPacketF64(f64);
+    void setPacketVector3(const MtVector3&);
+    void setPacketVector4(const MtVector4&);
+    void setPacketString(MtString);
+    void setPacketColor(MtColor);
+    void setPacketPoint(MtPoint);
+    void setPacketSize(MtSize);
+    void setPacketRect(MtRect);
+    void setPacketMatrix(const MtMatrix&);
+    void setPacketQuaternion(const MtQuaternion&);
+    void setPacketEaseCurve(const MtEaseCurve&);
+    void setPacketTime(const MtTime&);
+    void setPacketLine(const MtLine&);
+    void setPacketLineSegment(const MtLineSegment&);
+    void setPacketRay(const MtRay&);
+    void setPacketPlane(const MtPlane&);
+    void setPacketSphere(const MtSphere&);
+    void setPacketCapsule(const MtCapsule&);
+    void setPacketAABB(const MtAABB&);
+    void setPacketOBB(const MtOBB&);
+    void setPackerCylinder(const MtCylinder&);
+    void setPacketTriangle(const MtTriangle&);
+    void setPacketCone(const MtCone&);
+    void setPacketTorus(const MtTorus&);
+    void setPacketEllipsoid(const MtEllipsoid&);
+    void setPacketRange(const MtRange&);
+    void setPacketRangeF(const MtRangeF&);
+    void setPacketRangeU16(const MtRangeU16&);
+    void setPacketName(MtString);
+    void setPacket(MtProperty);
+    void setPacketArrayIndex(u32);
+public:
+    cAIPacket* mpNextPacket;  // offset: 0x8
+    cAIPacket* mpPrevPacket;  // offset: 0x10
+protected:
+    MtString mName;  // offset: 0x18
+    MtProperty mProp;  // offset: 0x20
+public:
+    static MyDTI DTI;
+};
+
+class cAIPacketList : public cAIObject
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    cAIPacketList();
+    virtual ~cAIPacketList() {}
+    virtual void createProperty(MtPropertyList& s);  // vtable slot 4
+    cAIPacket* getPacket(u32 index);
+    u32 getNumberOfPacket();
+    void addPacket(cAIPacket*);
+    void setPacket(cAIPacket*, u32);
+    void setNumberOfPacket(u32);
+    void deletePacket(u32 index);
+    cAIPacket* search(MtProperty::TYPE type);
+    cAIPacket* search(MT_CTSTR str);
+private:
+    u32 mNumberOfPacket;  // offset: 0x8
+    cAIPacket* mpList[32];  // offset: 0x10
+public:
+    static MyDTI DTI;
+    static const u32 MAX_PACKET = 32;
+};
+
+class cAIPacketQueue : public cAIObject
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    cAIPacketQueue();
+    virtual ~cAIPacketQueue();
+    void clear();
+    void setAutoDelete(bool);
+    void push(cAIPacket* pPacket);
+    cAIPacket* pop();
+    bool isEmpty();
+protected:
+    cAIPacket* mpTop;  // offset: 0x8
+    cAIPacket* mpBottom;  // offset: 0x10
+    bool mAutoDelete;  // offset: 0x18
+public:
+    static MyDTI DTI;
+};
+
 class cAITreeBase : public cAITask
 {
 public:
@@ -231,6 +480,7 @@ public:
 public:
     class Node : public MtObject
     {
+        friend class cAISvNavPathFinding;
     public:
         class MyDTI;
         class ObjectList;
@@ -551,6 +801,31 @@ inline void* cAIGraph::Area::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline void* cAIPacket::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline cAIPacket::~cAIPacket() {
+}
+
+inline void* cAIPacketList::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline cAIPacketList::cAIPacketList() {
+    this->mNumberOfPacket = 0;
+}
+
+inline void* cAIPacketQueue::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline cAIPacketQueue::cAIPacketQueue() {
+    this->mAutoDelete = false;
+    this->mpBottom = nullptr;
+    this->mpTop = nullptr;
+}
+
 inline void* cAIQuadTree::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -575,6 +850,114 @@ inline void* cAITreeBase::Node::operator new(size_t sz, void* p_addr) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline void cAIAStar::setAreaFunc(cAIAStar::AREA_FUNC func, MtObject* owner) {
+    mpAreaFunction = func;
+    mpAOwner = owner;
+}
+
+inline void cAIAStar::setEvaluateFunc(cAIAStar::NODE_COST_FUNC func, MtObject* owner) {
+    mpCostFunction = func;
+    mpCOwner = owner;
+}
+
+inline void cAIAStar::setHeuristicFunc(cAIAStar::HEURISTIC_COST_FUNC func, MtObject* owner) {
+    mpHeuristicFunction = func;
+    mpHOwner = owner;
+}
+
+inline void cAIAStar::setLinkFunc(cAIAStar::LINK_FUNC func, MtObject* owner) {
+    mpLinkFunction = func;
+    mpLOwner = owner;
+}
+
+inline void cAIAStar::setNodeStatusFunc(cAIAStar::NODE_STATUS_FUNC func, MtObject* owner) {
+    mpStatusFunction = func;
+    mpSOwner = owner;
+}
+
+inline void cAIAStar::setSizeFunc(cAIAStar::SIZE_FUNC func, MtObject* owner) {
+    mpSizeFunction = func;
+    mpLSOwner = owner;
+}
+
+inline cAIAStar::OpenList::OpenList() : mpArray(nullptr), mBufsiz(0), mLength(0) {
+}
+
+inline void cAIAStar::OpenList::add(cAIAStar::AStarNode* pobj) {
+    mpArray[mLength++] = pobj;
+}
+
+inline cAIGraph::Area* cAIGraph::getArea(u32 index) {
+    // unproven
+    if (index < mNumberOfArea) {
+        return &mpArea[index];
+    }
+    return nullptr;
+}
+
+inline cAIGraph::Node* cAIGraph::getNode(u32 index) {
+    if (index < mNumberOfNode) {
+        return &mpNode[index];
+    }
+    return nullptr;
+}
+
+inline u32 cAIGraph::getNumberOfArea() {
+    return mNumberOfArea;
+}
+
+inline u32 cAIGraph::getNumberOfNode() {
+    return mNumberOfNode;
+}
+
+inline void cAIGraph::setNumberOfArea(u32 num) {
+    mNumberOfArea = num;
+}
+
+inline void cAIGraph::setNumberOfNode(u32 num) {
+    mNumberOfNode = num;
+}
+
+inline cAIGraph::Link::Link() {
+    mpCurrent = nullptr;
+    mCost = 0.0f;
+    mpNext = nullptr;
+    mData = 0;
+    mEnable = true;
+    mReferenceCounter = 0;
+}
+
+inline void cAIGraph::Link::operator delete[](void* padr) {
+    // unproven
+    MtMemoryAllocator::getAllocator(cAIGraph::DTI)->memFree(padr);
+}
+
+inline void* cAIGraph::Link::operator new[](size_t s) {
+    // unproven
+    return MtMemoryAllocator::getAllocator(cAIGraph::DTI)->memAlloc(s, 16u);
+}
+
+inline u8 cAITreeBase::getAxisPartition() {
+    return mAxisPartition;
+}
+
+inline u8 cAITreeBase::getNest() {
+    // unproven
+    return mNest;
+}
+
+inline u32 cAITreeBase::Node::getNumberOfObject() {
+    return mNumberOfObject;
+}
+
+inline MtObject* cAITreeBase::Node::getObject(u32 index) {
+    return mpObjectList[index].mpObj;
+}
+
+inline void* cAIAStar::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cAIAStar::DTI)->memAlloc(sz, align, ::cAIAStar::DTI.::MtDTI::mID);
+}
+
 inline void cAIAStar::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cAIAStar::DTI)->memFree(p_addr);
 }
@@ -595,12 +978,40 @@ inline void cAIGraph::Area::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cAIGraph::Area::DTI)->memFree(p_addr);
 }
 
+inline void* cAIPacket::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cAIPacket::DTI)->memAlloc(sz, align, ::cAIPacket::DTI.::MtDTI::mID);
+}
+
+inline void cAIPacket::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cAIPacket::DTI)->memFree(p_addr);
+}
+
+inline void* cAIPacketList::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cAIPacketList::DTI)->memAlloc(sz, align, ::cAIPacketList::DTI.::MtDTI::mID);
+}
+
+inline void cAIPacketList::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cAIPacketList::DTI)->memFree(p_addr);
+}
+
+inline void* cAIPacketQueue::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cAIPacketQueue::DTI)->memAlloc(sz, align, ::cAIPacketQueue::DTI.::MtDTI::mID);
+}
+
+inline void cAIPacketQueue::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cAIPacketQueue::DTI)->memFree(p_addr);
+}
+
 inline void cAIQuadTree::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cAIQuadTree::DTI)->memFree(p_addr);
 }
 
 inline void* cAITreeBase::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cAITreeBase::DTI)->memAlloc(sz, align, ::cAITreeBase::DTI.::MtDTI::mID);
+}
+
+inline void cAITreeBase::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cAITreeBase::DTI)->memFree(p_addr);
 }
 
 inline void cAITreeBase::Node::operator delete(void* p_addr) {

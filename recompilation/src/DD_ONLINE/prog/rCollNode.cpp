@@ -57,10 +57,7 @@ void* rCollNode::operator new(size_t sz, u32 align) {
     return rCollNode::getAllocator()->memAlloc(sz, align, rCollNode::DTI.getID());
 }
 
-rCollNode::~rCollNode() {
-}
-
-__attribute__((weak)) bool rCollNode::loadData(MtDataReader& in, cCollNode* pData) {
+bool rCollNode::loadData(MtDataReader& in, cCollNode* pData) {
     if (pData->mpCollGeom != nullptr) {
         pData->mpCollGeom->release();
         pData->mpCollGeom = nullptr;
@@ -87,7 +84,7 @@ u32 rCollNode::getDataVersion() const {
     return 110;
 }
 
-__attribute__((weak)) bool rCollNode::loadCore(MtDataReader& r) {
+bool rCollNode::loadCore(MtDataReader& r) {
     u32 dat_num;
     this->::rTbl2Base::readDataValue(r, dat_num);
     u32 t0 = dat_num;
@@ -118,7 +115,6 @@ inline rCollNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 
 rCollNode::MyDTI rCollNode::DTI("rCollNode", &::rTbl2Base::DTI, 160ul, 0u, 0u);
 
 MtObject* rCollNode::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) rCollNode;
 }
 
@@ -132,6 +128,9 @@ template const cCollNode* rTbl2<cCollNode>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cCollNode>::getDataNum() const;
 
-// Approximate from the ELF
 template rTbl2<cCollNode>::~rTbl2();
+
+template void rTbl2<cCollNode>::allocData(unsigned int);
+
+template void rTbl2<cCollNode>::deleteData();
 

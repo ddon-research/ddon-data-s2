@@ -1,33 +1,41 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <stdarg.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include "MtDebug.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) void MtDebug::setAbortHandler(void(*tout)(MT_CTSTR, void*), void* param) {
-    DDON_STUB("MtDebug::setAbortHandler")
-    /* stub */
+void MtDebug::setAbortHandler(void(*tout)(MT_CTSTR, void*), void* param) {
+    mAbortHandler = (tout == nullptr) ? (&::MtDebug::defaultAbortHandler) : tout;
+    mAbortParam = (tout == nullptr) ? static_cast<void*>(nullptr) : param;
 }
 
-__attribute__((weak)) void MtDebug::abort(MT_CTSTR format, ...) {
-    DDON_STUB("MtDebug::abort")
-    /* stub */
+void MtDebug::abort(MT_CTSTR format, ...) {
+    va_list marker;
+    MT_CHAR buf[1024];
+    va_start(marker, format);
+    vsnprintf(buf, sizeof(buf) - 1, format, marker);
+    if (mAbortHandler != nullptr) {
+        mAbortHandler(buf, mAbortParam);
+    }
+    exit(1);
 }
 
-__attribute__((weak)) void MtDebug::defaultTraceHandler(MT_CTSTR buf, void*) {
+void MtDebug::defaultTraceHandler(MT_CTSTR buf, void*) {
 }
 
-__attribute__((weak)) void MtDebug::defaultWarningHandler(MT_CTSTR buf, void*) {
+void MtDebug::defaultWarningHandler(MT_CTSTR buf, void*) {
 }
 
-__attribute__((weak)) void MtDebug::defaultErrorHandler(MT_CTSTR buf, void*) {
+void MtDebug::defaultErrorHandler(MT_CTSTR buf, void*) {
 }
 
-__attribute__((weak)) void MtDebug::defaultAbortHandler(MT_CTSTR buf, void*) {
+void MtDebug::defaultAbortHandler(MT_CTSTR buf, void*) {
 }
 
-__attribute__((weak)) void MtDebug::defaultInfoHandler(MT_CTSTR buf, void*) {
+void MtDebug::defaultInfoHandler(MT_CTSTR buf, void*) {
 }
 

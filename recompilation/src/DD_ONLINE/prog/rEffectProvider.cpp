@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "rEffectProvider.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtColor.h"
@@ -13,6 +14,9 @@
 #include "../../XFramework/cResource.h"
 #include "../../generated/shared/nDDOIO.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/rEffect2D.h"
 #include "../../XFramework/rEffectList.h"
 #include "../../XFramework/sResource.h"
@@ -31,203 +35,203 @@ MT_CTSTR rEffectProvider::getExt() const {
     return "epv";
 }
 
-__attribute__((weak)) bool rEffectProvider::load(MtStream& in) {
-        f32 ReaderF32;
-        u32 ReaderU32;
-        MtDataReader r(in, 0x1000u);
-        nDDOIO::readData(r, ReaderU32);
-        if (ReaderU32 != 0x767065u) {
-            return false;
-        }
-        nDDOIO::readData(r, ReaderU32);
-        if (ReaderU32 != EP_VERSION) {
-            return false;
-        }
-        rEffectProvider::INFO_EFFECT* pInfoEffect = &mInfo.mEffectInfo;
-        u32 indexNum;
-        nDDOIO::readData(r, indexNum);
-        pInfoEffect->setEffectIndexNum(indexNum);
-        if (indexNum != 0) {
-            pInfoEffect->setEffectIndex(static_cast<rEffectProvider::EffectIndex*>(rEffectProvider::INFO_EFFECT::getAllocator()->memAlloc(sizeof(rEffectProvider::EffectIndex) * indexNum, 16u)));
-            for (u32 idx = 0; idx < indexNum; idx++) {
-                rEffectProvider::EffectIndex* pIndex = pInfoEffect->getEffectIndex(idx);
-                new (pIndex) rEffectProvider::EffectIndex();
-                if (pIndex == nullptr) continue;
-                u32 elementNum;
-                nDDOIO::readData(r, elementNum);
-                pIndex->setEffectElementNum(elementNum);
-                if (elementNum == 0) continue;
-                pIndex->setEffectElement(static_cast<rEffectProvider::EffectElement*>(rEffectProvider::INFO_EFFECT::getAllocator()->memAlloc(sizeof(rEffectProvider::EffectElement) * elementNum, 16u)));
-                for (u32 elm = 0; elm < elementNum; elm++) {
-                    rEffectProvider::EffectElement* pElement = pIndex->getEffectElement(elm);
-                    new (pElement) rEffectProvider::EffectElement;
-                    if (pElement == nullptr) continue;
-                    u32 ReleaseVer;
-                    nDDOIO::readData(r, ReleaseVer);
-                    for (u32 i = 0; i < EFC_LIST_MAX; i++) {
-                        MT_CHAR path[64] = {};
-                        nDDOIO::readData(r, path, 64u);
-                        if (ReleaseVer <= 0x2020u && path[0] != 0) {
-                            rEffectList* pResource = static_cast<rEffectList*>(sResource::getInstance()->create(rEffectList::DTI, path, 1u));
-                            pElement->setEffectList(pResource, i);
-                            if (pResource != nullptr) {
-                                pResource->release();
-                            }
+bool rEffectProvider::load(MtStream& in) {
+    f32 ReaderF32;
+    u32 ReaderU32;
+    MtDataReader r(in, 0x1000u);
+    nDDOIO::readData(r, ReaderU32);
+    if (ReaderU32 != 0x767065u) {
+        return false;
+    }
+    nDDOIO::readData(r, ReaderU32);
+    if (ReaderU32 != EP_VERSION) {
+        return false;
+    }
+    rEffectProvider::INFO_EFFECT* pInfoEffect = &mInfo.mEffectInfo;
+    u32 indexNum;
+    nDDOIO::readData(r, indexNum);
+    pInfoEffect->setEffectIndexNum(indexNum);
+    if (indexNum != 0) {
+        pInfoEffect->setEffectIndex(static_cast<rEffectProvider::EffectIndex*>(rEffectProvider::INFO_EFFECT::getAllocator()->memAlloc(sizeof(rEffectProvider::EffectIndex) * indexNum, 16u)));
+        for (u32 idx = 0; idx < indexNum; idx++) {
+            rEffectProvider::EffectIndex* pIndex = pInfoEffect->getEffectIndex(idx);
+            new (pIndex) rEffectProvider::EffectIndex();
+            if (pIndex == nullptr) continue;
+            u32 elementNum;
+            nDDOIO::readData(r, elementNum);
+            pIndex->setEffectElementNum(elementNum);
+            if (elementNum == 0) continue;
+            pIndex->setEffectElement(static_cast<rEffectProvider::EffectElement*>(rEffectProvider::INFO_EFFECT::getAllocator()->memAlloc(sizeof(rEffectProvider::EffectElement) * elementNum, 16u)));
+            for (u32 elm = 0; elm < elementNum; elm++) {
+                rEffectProvider::EffectElement* pElement = pIndex->getEffectElement(elm);
+                new (pElement) rEffectProvider::EffectElement;
+                if (pElement == nullptr) continue;
+                u32 ReleaseVer;
+                nDDOIO::readData(r, ReleaseVer);
+                for (u32 i = 0; i < EFC_LIST_MAX; i++) {
+                    MT_CHAR path[64] = {};
+                    nDDOIO::readData(r, path, 64u);
+                    if (ReleaseVer <= 0x2020u && path[0] != 0) {
+                        rEffectList* pResource = static_cast<rEffectList*>(sResource::getInstance()->create(rEffectList::DTI, path, 1u));
+                        pElement->setEffectList(pResource, i);
+                        if (pResource != nullptr) {
+                            pResource->release();
                         }
                     }
-                    for (u32 i = 0; i < EFC_2D_MAX; i++) {
-                        MT_CHAR path[64] = {};
-                        nDDOIO::readData(r, path, 64u);
-                        if (ReleaseVer <= 0x2020u && path[0] != 0) {
-                            rEffect2D* pResource = static_cast<rEffect2D*>(sResource::getInstance()->create(rEffect2D::DTI, path, 1u));
-                            pElement->setEffect2D(pResource, i);
-                            if (pResource != nullptr) {
-                                pResource->release();
-                            }
-                        }
-                    }
-                    nDDOIO::readData(r, ReaderU32);
-                    pElement->setResourceType(ReaderU32);
-                    nDDOIO::readData(r, ReaderU32);
-                    pElement->setEffectType(ReaderU32);
-                    rEffectProvider::EffectParam* pParam = pElement->getEffectParam();
-                    nDDOIO::readData(r, ReaderU32);
-                    pParam->setSetType(ReaderU32);
-                    nDDOIO::readData(r, ReaderU32);
-                    pParam->setEndType(ReaderU32);
-                    nDDOIO::readData(r, ReaderU32);
-                    pParam->setGroupFlag(ReaderU32);
-                    nDDOIO::readData(r, ReaderU32);
-                    pParam->setMaterialFlag(ReaderU32);
-                    MtVector3 vec;
-                    nDDOIO::readData(r, vec.x);
-                    nDDOIO::readData(r, vec.y);
-                    nDDOIO::readData(r, vec.z);
-                    pParam->setPosition(vec);
-                    nDDOIO::readData(r, vec.x);
-                    nDDOIO::readData(r, vec.y);
-                    nDDOIO::readData(r, vec.z);
-                    pParam->setCamOfs(vec);
-                    nDDOIO::readData(r, vec.x);
-                    nDDOIO::readData(r, vec.y);
-                    nDDOIO::readData(r, vec.z);
-                    pParam->setDirection(vec);
-                    nDDOIO::readData(r, vec.x);
-                    nDDOIO::readData(r, vec.y);
-                    nDDOIO::readData(r, vec.z);
-                    pParam->setDirectionAmp(vec);
-                    nDDOIO::readData(r, ReaderU32);
-                    pParam->setAxisType(ReaderU32);
-                    nDDOIO::readData(r, ReaderU32);
-                    pParam->setOrder(ReaderU32);
-                    nDDOIO::readData(r, ReaderU32);
-                    pParam->setParentNo(ReaderU32);
-                    nDDOIO::readData(r, ReaderU32);
-                    pParam->setJointNo(ReaderU32);
-                    nDDOIO::readData(r, ReaderU32);
-                    pParam->setPosType(ReaderU32);
-                    nDDOIO::readData(r, ReaderU32);
-                    pParam->setRotType(ReaderU32);
-                    nDDOIO::readData(r, ReaderU32);
-                    pParam->setDefaultColor(ReaderU32);
-                    nDDOIO::readData(r, ReaderF32);
-                    pParam->setDefaultColorRate(ReaderF32);
-                    nDDOIO::readData(r, ReaderU32);
-                    pParam->setDefaultColorMode(ReaderU32);
-                    nDDOIO::readData(r, ReaderF32);
-                    pParam->setAlphaScale(ReaderF32);
-                    nDDOIO::readData(r, ReaderU32);
-                    pParam->setLightPriority(ReaderU32);
-                    nDDOIO::readData(r, ReaderF32);
-                    pParam->setScale(ReaderF32);
-                    nDDOIO::readData(r, ReaderF32);
-                    pParam->setScaleAmp(ReaderF32);
-                    nDDOIO::readData(r, ReaderF32);
-                    pParam->setDeltaTimeCoef(ReaderF32);
-                    nDDOIO::readData(r, ReaderU32);
-                    pParam->setIncidenceAngleEnable(ReaderU32 != 0);
-                    nDDOIO::readData(r, ReaderU32);
-                    pParam->setLandSetEnable(ReaderU32 != 0);
-                    nDDOIO::readData(r, ReaderU32);
-                    pParam->setLandDirEnable(ReaderU32 != 0);
-                    nDDOIO::readData(r, ReaderU32);
-                    pParam->setOMMaterialEnable(ReaderU32 != 0);
-                    nDDOIO::readData(r, ReaderU32);
-                    pParam->setZoneCorrectType(ReaderU32);
-                    nDDOIO::readData(r, ReaderU32);
-                    pParam->setLoopFrame(ReaderU32);
-                    nDDOIO::readData(r, ReaderU32);
-                    pParam->setE2DType(ReaderU32);
-                    nDDOIO::readData(r, ReaderF32);
-                    pParam->setLandLength(ReaderF32);
-                    nDDOIO::readData(r, ReaderU32);
-                    pParam->setCustomFlag(ReaderU32);
-                    nDDOIO::readData(r, ReaderU32);
-                    pParam->setParentRelationFlagFlag(ReaderU32);
-                    nDDOIO::readData(r, ReaderU32);
-                    pParam->setAdhesionDivideMax(ReaderU32);
-                    nDDOIO::readData(r, pParam->WeatherOnBit());
-                    nDDOIO::readData(r, ReaderU32);
-                    pParam->setZoneOnBit(ReaderU32);
-                    nDDOIO::readData(r, ReaderU32);
-                    pParam->setQuakeType(ReaderU32);
-                    nDDOIO::readData(r, ReaderU32);
-                    pParam->setCreateCost(ReaderU32);
-                    nDDOIO::readData(r, ReaderF32);
-                    pParam->setFinishFadeOutFrame(ReaderF32);
                 }
+                for (u32 i = 0; i < EFC_2D_MAX; i++) {
+                    MT_CHAR path[64] = {};
+                    nDDOIO::readData(r, path, 64u);
+                    if (ReleaseVer <= 0x2020u && path[0] != 0) {
+                        rEffect2D* pResource = static_cast<rEffect2D*>(sResource::getInstance()->create(rEffect2D::DTI, path, 1u));
+                        pElement->setEffect2D(pResource, i);
+                        if (pResource != nullptr) {
+                            pResource->release();
+                        }
+                    }
+                }
+                nDDOIO::readData(r, ReaderU32);
+                pElement->setResourceType(ReaderU32);
+                nDDOIO::readData(r, ReaderU32);
+                pElement->setEffectType(ReaderU32);
+                rEffectProvider::EffectParam* pParam = pElement->getEffectParam();
+                nDDOIO::readData(r, ReaderU32);
+                pParam->setSetType(ReaderU32);
+                nDDOIO::readData(r, ReaderU32);
+                pParam->setEndType(ReaderU32);
+                nDDOIO::readData(r, ReaderU32);
+                pParam->setGroupFlag(ReaderU32);
+                nDDOIO::readData(r, ReaderU32);
+                pParam->setMaterialFlag(ReaderU32);
+                MtVector3 vec;
+                nDDOIO::readData(r, vec.x);
+                nDDOIO::readData(r, vec.y);
+                nDDOIO::readData(r, vec.z);
+                pParam->setPosition(vec);
+                nDDOIO::readData(r, vec.x);
+                nDDOIO::readData(r, vec.y);
+                nDDOIO::readData(r, vec.z);
+                pParam->setCamOfs(vec);
+                nDDOIO::readData(r, vec.x);
+                nDDOIO::readData(r, vec.y);
+                nDDOIO::readData(r, vec.z);
+                pParam->setDirection(vec);
+                nDDOIO::readData(r, vec.x);
+                nDDOIO::readData(r, vec.y);
+                nDDOIO::readData(r, vec.z);
+                pParam->setDirectionAmp(vec);
+                nDDOIO::readData(r, ReaderU32);
+                pParam->setAxisType(ReaderU32);
+                nDDOIO::readData(r, ReaderU32);
+                pParam->setOrder(ReaderU32);
+                nDDOIO::readData(r, ReaderU32);
+                pParam->setParentNo(ReaderU32);
+                nDDOIO::readData(r, ReaderU32);
+                pParam->setJointNo(ReaderU32);
+                nDDOIO::readData(r, ReaderU32);
+                pParam->setPosType(ReaderU32);
+                nDDOIO::readData(r, ReaderU32);
+                pParam->setRotType(ReaderU32);
+                nDDOIO::readData(r, ReaderU32);
+                pParam->setDefaultColor(ReaderU32);
+                nDDOIO::readData(r, ReaderF32);
+                pParam->setDefaultColorRate(ReaderF32);
+                nDDOIO::readData(r, ReaderU32);
+                pParam->setDefaultColorMode(ReaderU32);
+                nDDOIO::readData(r, ReaderF32);
+                pParam->setAlphaScale(ReaderF32);
+                nDDOIO::readData(r, ReaderU32);
+                pParam->setLightPriority(ReaderU32);
+                nDDOIO::readData(r, ReaderF32);
+                pParam->setScale(ReaderF32);
+                nDDOIO::readData(r, ReaderF32);
+                pParam->setScaleAmp(ReaderF32);
+                nDDOIO::readData(r, ReaderF32);
+                pParam->setDeltaTimeCoef(ReaderF32);
+                nDDOIO::readData(r, ReaderU32);
+                pParam->setIncidenceAngleEnable(ReaderU32 != 0);
+                nDDOIO::readData(r, ReaderU32);
+                pParam->setLandSetEnable(ReaderU32 != 0);
+                nDDOIO::readData(r, ReaderU32);
+                pParam->setLandDirEnable(ReaderU32 != 0);
+                nDDOIO::readData(r, ReaderU32);
+                pParam->setOMMaterialEnable(ReaderU32 != 0);
+                nDDOIO::readData(r, ReaderU32);
+                pParam->setZoneCorrectType(ReaderU32);
+                nDDOIO::readData(r, ReaderU32);
+                pParam->setLoopFrame(ReaderU32);
+                nDDOIO::readData(r, ReaderU32);
+                pParam->setE2DType(ReaderU32);
+                nDDOIO::readData(r, ReaderF32);
+                pParam->setLandLength(ReaderF32);
+                nDDOIO::readData(r, ReaderU32);
+                pParam->setCustomFlag(ReaderU32);
+                nDDOIO::readData(r, ReaderU32);
+                pParam->setParentRelationFlagFlag(ReaderU32);
+                nDDOIO::readData(r, ReaderU32);
+                pParam->setAdhesionDivideMax(ReaderU32);
+                nDDOIO::readData(r, pParam->WeatherOnBit());
+                nDDOIO::readData(r, ReaderU32);
+                pParam->setZoneOnBit(ReaderU32);
+                nDDOIO::readData(r, ReaderU32);
+                pParam->setQuakeType(ReaderU32);
+                nDDOIO::readData(r, ReaderU32);
+                pParam->setCreateCost(ReaderU32);
+                nDDOIO::readData(r, ReaderF32);
+                pParam->setFinishFadeOutFrame(ReaderF32);
             }
         }
-        u32 motSyncNum;
-        nDDOIO::readData(r, motSyncNum);
-        pInfoEffect->setMotSyncListNum(motSyncNum);
-        if (motSyncNum != 0) {
-            rEffectProvider::EffectMotSyncParam* pEffectMotSyncParam = static_cast<rEffectProvider::EffectMotSyncParam*>(rEffectProvider::INFO_EFFECT::getAllocator()->memAlloc(sizeof(rEffectProvider::EffectMotSyncParam) * motSyncNum, 16u));
-            pInfoEffect->setMotSyncList(pEffectMotSyncParam);
-            for (u32 i = 0; i < motSyncNum; i++) {
-                rEffectProvider::EffectMotSyncParam* pParam = new (pInfoEffect->getMotSyncList(i)) rEffectProvider::EffectMotSyncParam;
-                if (pParam == nullptr) continue;
-                nDDOIO::readData(r, ReaderU32);
-                pParam->setMotionNo(ReaderU32);
-                nDDOIO::readData(r, ReaderU32);
-                pParam->setBlendIndex(ReaderU32);
-                nDDOIO::readData(r, ReaderF32);
-                pParam->setStartFrame(ReaderF32);
-                nDDOIO::readData(r, ReaderF32);
-                pParam->setEndFrame(ReaderF32);
-                nDDOIO::readData(r, ReaderF32);
-                pParam->setInterval(ReaderF32);
-                nDDOIO::readData(r, ReaderU32);
-                pParam->setLeaveFlag(ReaderU32 != 0);
-                nDDOIO::readData(r, ReaderU32);
-                pParam->setSetOnceFlag(ReaderU32 != 0);
-                nDDOIO::readData(r, ReaderU32);
-                pParam->setEfcIndexNo(ReaderU32);
-                nDDOIO::readData(r, ReaderU32);
-                pParam->setEfcElementNo(ReaderU32);
-            }
+    }
+    u32 motSyncNum;
+    nDDOIO::readData(r, motSyncNum);
+    pInfoEffect->setMotSyncListNum(motSyncNum);
+    if (motSyncNum != 0) {
+        rEffectProvider::EffectMotSyncParam* pEffectMotSyncParam = static_cast<rEffectProvider::EffectMotSyncParam*>(rEffectProvider::INFO_EFFECT::getAllocator()->memAlloc(sizeof(rEffectProvider::EffectMotSyncParam) * motSyncNum, 16u));
+        pInfoEffect->setMotSyncList(pEffectMotSyncParam);
+        for (u32 i = 0; i < motSyncNum; i++) {
+            rEffectProvider::EffectMotSyncParam* pParam = new (pInfoEffect->getMotSyncList(i)) rEffectProvider::EffectMotSyncParam;
+            if (pParam == nullptr) continue;
+            nDDOIO::readData(r, ReaderU32);
+            pParam->setMotionNo(ReaderU32);
+            nDDOIO::readData(r, ReaderU32);
+            pParam->setBlendIndex(ReaderU32);
+            nDDOIO::readData(r, ReaderF32);
+            pParam->setStartFrame(ReaderF32);
+            nDDOIO::readData(r, ReaderF32);
+            pParam->setEndFrame(ReaderF32);
+            nDDOIO::readData(r, ReaderF32);
+            pParam->setInterval(ReaderF32);
+            nDDOIO::readData(r, ReaderU32);
+            pParam->setLeaveFlag(ReaderU32 != 0);
+            nDDOIO::readData(r, ReaderU32);
+            pParam->setSetOnceFlag(ReaderU32 != 0);
+            nDDOIO::readData(r, ReaderU32);
+            pParam->setEfcIndexNo(ReaderU32);
+            nDDOIO::readData(r, ReaderU32);
+            pParam->setEfcElementNo(ReaderU32);
         }
-        u32 eventNum;
-        nDDOIO::readData(r, eventNum);
-        pInfoEffect->setEventListNum(eventNum);
-        if (eventNum != 0) {
-            rEffectProvider::EffectEventParam* pEffectEventParam = static_cast<rEffectProvider::EffectEventParam*>(rEffectProvider::INFO_EFFECT::getAllocator()->memAlloc(sizeof(rEffectProvider::EffectEventParam) * eventNum, 16u));
-            pInfoEffect->setEventList(pEffectEventParam);
-            for (u32 i = 0; i < eventNum; i++) {
-                rEffectProvider::EffectEventParam* pParam = new (pInfoEffect->getEventList(i)) rEffectProvider::EffectEventParam;
-                if (pParam == nullptr) continue;
-                nDDOIO::readData(r, ReaderU32);
-                pParam->setEventWorkNo(ReaderU32);
-                nDDOIO::readData(r, ReaderU32);
-                pParam->setEfcIndexNo(ReaderU32);
-                nDDOIO::readData(r, ReaderU32);
-                pParam->setEfcElementNo(ReaderU32);
-            }
+    }
+    u32 eventNum;
+    nDDOIO::readData(r, eventNum);
+    pInfoEffect->setEventListNum(eventNum);
+    if (eventNum != 0) {
+        rEffectProvider::EffectEventParam* pEffectEventParam = static_cast<rEffectProvider::EffectEventParam*>(rEffectProvider::INFO_EFFECT::getAllocator()->memAlloc(sizeof(rEffectProvider::EffectEventParam) * eventNum, 16u));
+        pInfoEffect->setEventList(pEffectEventParam);
+        for (u32 i = 0; i < eventNum; i++) {
+            rEffectProvider::EffectEventParam* pParam = new (pInfoEffect->getEventList(i)) rEffectProvider::EffectEventParam;
+            if (pParam == nullptr) continue;
+            nDDOIO::readData(r, ReaderU32);
+            pParam->setEventWorkNo(ReaderU32);
+            nDDOIO::readData(r, ReaderU32);
+            pParam->setEfcIndexNo(ReaderU32);
+            nDDOIO::readData(r, ReaderU32);
+            pParam->setEfcElementNo(ReaderU32);
         }
-        return true;
+    }
+    return true;
 }
 
-__attribute__((weak)) bool rEffectProvider::save(MtStream& out) {
+bool rEffectProvider::save(MtStream& out) {
     MtDataWriter w(out, 0x1000u, 0x1000u);
     nDDOIO::writeData(w, 0x767065u);
     nDDOIO::writeData(w, EP_VERSION);
@@ -329,10 +333,6 @@ void rEffectProvider::clear() {
     mInfo.mEffectInfo.clear();
 }
 
-inline rEffectProvider::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rEffectProvider::MyDTI rEffectProvider::DTI("rEffectProvider", &::cResource::DTI, 176ul, 0u, 0u);
-
 MtObject* rEffectProvider::MyDTI::newInstance() const {
     return new (16u) rEffectProvider;
 }
@@ -340,10 +340,6 @@ MtObject* rEffectProvider::MyDTI::newInstance() const {
 const MtDTI& rEffectProvider::INFO_PROV::getDTI() const {
     return rEffectProvider::INFO_PROV::DTI;
 }
-
-inline rEffectProvider::INFO_PROV::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rEffectProvider::INFO_PROV::MyDTI rEffectProvider::INFO_PROV::DTI("rEffectProvider::INFO_PROV", &::MtObject::DTI, 64ul, 0u, 0u);
 
 MtObject* rEffectProvider::INFO_PROV::MyDTI::newInstance() const {
     return new (16u) rEffectProvider::INFO_PROV;
@@ -357,25 +353,25 @@ rEffectProvider::INFO_EFFECT::~INFO_EFFECT() {
     clear();
 }
 
-__attribute__((weak)) void rEffectProvider::INFO_EFFECT::clear() {
-        for (u32 i = 0; i < mEffectIndexNum; i++) {
-            mpEffectIndex[i].~EffectIndex();
-        }
-        MtMemoryAllocator::getAllocator(rEffectProvider::INFO_EFFECT::DTI)->memFree(mpEffectIndex);
-        mpEffectIndex = nullptr;
-        mEffectIndexNum = 0;
-        for (u32 i = 0; i < mMotSyncListNum; i++) {
-            mpMotSyncList[i].~EffectMotSyncParam();
-        }
-        MtMemoryAllocator::getAllocator(rEffectProvider::INFO_EFFECT::DTI)->memFree(mpMotSyncList);
-        mpMotSyncList = nullptr;
-        mMotSyncListNum = 0;
-        for (u32 i = 0; i < mEventListNum; i++) {
-            mpEventList[i].~EffectEventParam();
-        }
-        MtMemoryAllocator::getAllocator(rEffectProvider::INFO_EFFECT::DTI)->memFree(mpEventList);
-        mpEventList = nullptr;
-        mEventListNum = 0;
+void rEffectProvider::INFO_EFFECT::clear() {
+    for (u32 i = 0; i < mEffectIndexNum; i++) {
+        mpEffectIndex[i].~EffectIndex();
+    }
+    MtMemoryAllocator::getAllocator(rEffectProvider::INFO_EFFECT::DTI)->memFree(mpEffectIndex);
+    mpEffectIndex = nullptr;
+    mEffectIndexNum = 0;
+    for (u32 i = 0; i < mMotSyncListNum; i++) {
+        mpMotSyncList[i].~EffectMotSyncParam();
+    }
+    MtMemoryAllocator::getAllocator(rEffectProvider::INFO_EFFECT::DTI)->memFree(mpMotSyncList);
+    mpMotSyncList = nullptr;
+    mMotSyncListNum = 0;
+    for (u32 i = 0; i < mEventListNum; i++) {
+        mpEventList[i].~EffectEventParam();
+    }
+    MtMemoryAllocator::getAllocator(rEffectProvider::INFO_EFFECT::DTI)->memFree(mpEventList);
+    mpEventList = nullptr;
+    mEventListNum = 0;
 }
 
 rEffectProvider::EffectElement* rEffectProvider::INFO_EFFECT::getEffectElement(s32 IndexNo, s32 ElementNo) const {
@@ -393,17 +389,13 @@ rEffectProvider::EffectElement* rEffectProvider::INFO_EFFECT::getEffectElement(s
     return nullptr;
 }
 
-__attribute__((weak)) rEffectProvider::EffectParam* rEffectProvider::INFO_EFFECT::getEffectParam(s32 IndexNo, s32 ElementNo) const {
-        rEffectProvider::EffectElement* pEffectElement = getEffectElement(IndexNo, ElementNo);
-        if (pEffectElement == nullptr) {
-            return nullptr;
-        }
-        return pEffectElement->getEffectParam();
+rEffectProvider::EffectParam* rEffectProvider::INFO_EFFECT::getEffectParam(s32 IndexNo, s32 ElementNo) const {
+    rEffectProvider::EffectElement* pEffectElement = getEffectElement(IndexNo, ElementNo);
+    if (pEffectElement == nullptr) {
+        return nullptr;
+    }
+    return pEffectElement->getEffectParam();
 }
-
-inline rEffectProvider::INFO_EFFECT::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rEffectProvider::INFO_EFFECT::MyDTI rEffectProvider::INFO_EFFECT::DTI("rEffectProvider::INFO_EFFECT", &::rEffectProvider::INFO_BASE::DTI, 56ul, 0u, 0u);
 
 MtObject* rEffectProvider::INFO_EFFECT::MyDTI::newInstance() const {
     return new (16u) rEffectProvider::INFO_EFFECT;
@@ -420,10 +412,6 @@ bool rEffectProvider::INFO_BASE::toNative(rEffectProvider::INFO_BASE* pInfo) {
 bool rEffectProvider::INFO_BASE::fromNative() {
     return false;
 }
-
-inline rEffectProvider::INFO_BASE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rEffectProvider::INFO_BASE::MyDTI rEffectProvider::INFO_BASE::DTI("rEffectProvider::INFO_BASE", &::MtObject::DTI, 8ul, 0u, 0u);
 
 MtObject* rEffectProvider::INFO_BASE::MyDTI::newInstance() const {
     return new (16u) rEffectProvider::INFO_BASE;
@@ -446,10 +434,6 @@ rEffectProvider::EffectIndex::~EffectIndex() {
     mEffectElementNum = 0;
 }
 
-inline rEffectProvider::EffectIndex::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rEffectProvider::EffectIndex::MyDTI rEffectProvider::EffectIndex::DTI("rEffectProvider::EffectIndex", &::MtObject::DTI, 24ul, 0u, 0u);
-
 MtObject* rEffectProvider::EffectIndex::MyDTI::newInstance() const {
     return new (16u) rEffectProvider::EffectIndex;
 }
@@ -458,23 +442,22 @@ const MtDTI& rEffectProvider::EffectElement::getDTI() const {
     return rEffectProvider::EffectElement::DTI;
 }
 
-__attribute__((noinline)) rEffectProvider::EffectElement::~EffectElement() {
-        for (u32 i = 0; i < EFC_LIST_MAX; i++) {
-            if (mpEffectList[i] != nullptr) {
-                mpEffectList[i]->release();
-                mpEffectList[i] = nullptr;
-            }
+rEffectProvider::EffectElement::~EffectElement() {
+    for (u32 i = 0; i < EFC_LIST_MAX; i++) {
+        if (mpEffectList[i] != nullptr) {
+            mpEffectList[i]->release();
+            mpEffectList[i] = nullptr;
         }
-        for (u32 i = 0; i < EFC_2D_MAX; i++) {
-            if (mpEffect2D[i] != nullptr) {
-                mpEffect2D[i]->release();
-                mpEffect2D[i] = nullptr;
-            }
+    }
+    for (u32 i = 0; i < EFC_2D_MAX; i++) {
+        if (mpEffect2D[i] != nullptr) {
+            mpEffect2D[i]->release();
+            mpEffect2D[i] = nullptr;
         }
+    }
 }
 
 void rEffectProvider::EffectElement::setEffectList(rEffectList* pEffectList, u32 no) {
-    // Approximate from the ELF
     if (no <= 7u) {
         if (pEffectList != mpEffectList[no]) {
             if (mpEffectList[no] != nullptr) {
@@ -501,11 +484,7 @@ void rEffectProvider::EffectElement::setEffectList(rEffectList* pEffectList, u32
     }
 }
 
-inline rEffectProvider::EffectElement::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rEffectProvider::EffectElement::MyDTI rEffectProvider::EffectElement::DTI("rEffectProvider::EffectElement", &::MtObject::DTI, 304ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* rEffectProvider::EffectElement::MyDTI::newInstance() const {
+MtObject* rEffectProvider::EffectElement::MyDTI::newInstance() const {
     return new (16u) rEffectProvider::EffectElement;
 }
 
@@ -516,21 +495,13 @@ const MtDTI& rEffectProvider::EffectParam::getDTI() const {
 rEffectProvider::EffectParam::~EffectParam() {
 }
 
-inline rEffectProvider::EffectParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rEffectProvider::EffectParam::MyDTI rEffectProvider::EffectParam::DTI("rEffectProvider::EffectParam", &::MtObject::DTI, 208ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* rEffectProvider::EffectParam::MyDTI::newInstance() const {
+MtObject* rEffectProvider::EffectParam::MyDTI::newInstance() const {
     return new (16u) rEffectProvider::EffectParam;
 }
 
 const MtDTI& rEffectProvider::EffectMotSyncParam::getDTI() const {
     return rEffectProvider::EffectMotSyncParam::DTI;
 }
-
-inline rEffectProvider::EffectMotSyncParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rEffectProvider::EffectMotSyncParam::MyDTI rEffectProvider::EffectMotSyncParam::DTI("rEffectProvider::EffectMotSyncParam", &::MtObject::DTI, 40ul, 0u, 0u);
 
 MtObject* rEffectProvider::EffectMotSyncParam::MyDTI::newInstance() const {
     return new (16u) rEffectProvider::EffectMotSyncParam;
@@ -540,11 +511,43 @@ const MtDTI& rEffectProvider::EffectEventParam::getDTI() const {
     return rEffectProvider::EffectEventParam::DTI;
 }
 
+MtObject* rEffectProvider::EffectEventParam::MyDTI::newInstance() const {
+    return new (16u) rEffectProvider::EffectEventParam;
+}
+
+inline rEffectProvider::INFO_BASE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rEffectProvider::INFO_BASE::MyDTI rEffectProvider::INFO_BASE::DTI("rEffectProvider::INFO_BASE", &::MtObject::DTI, 8ul, 0u, 0u);
+
+inline rEffectProvider::EffectParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rEffectProvider::EffectParam::MyDTI rEffectProvider::EffectParam::DTI("rEffectProvider::EffectParam", &::MtObject::DTI, 208ul, 0u, 0u);
+
+inline rEffectProvider::EffectElement::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rEffectProvider::EffectElement::MyDTI rEffectProvider::EffectElement::DTI("rEffectProvider::EffectElement", &::MtObject::DTI, 304ul, 0u, 0u);
+
+inline rEffectProvider::EffectIndex::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rEffectProvider::EffectIndex::MyDTI rEffectProvider::EffectIndex::DTI("rEffectProvider::EffectIndex", &::MtObject::DTI, 24ul, 0u, 0u);
+
+inline rEffectProvider::INFO_EFFECT::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rEffectProvider::INFO_EFFECT::MyDTI rEffectProvider::INFO_EFFECT::DTI("rEffectProvider::INFO_EFFECT", &::rEffectProvider::INFO_BASE::DTI, 56ul, 0u, 0u);
+
+inline rEffectProvider::EffectMotSyncParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rEffectProvider::EffectMotSyncParam::MyDTI rEffectProvider::EffectMotSyncParam::DTI("rEffectProvider::EffectMotSyncParam", &::MtObject::DTI, 40ul, 0u, 0u);
+
 inline rEffectProvider::EffectEventParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 rEffectProvider::EffectEventParam::MyDTI rEffectProvider::EffectEventParam::DTI("rEffectProvider::EffectEventParam", &::MtObject::DTI, 24ul, 0u, 0u);
 
-MtObject* rEffectProvider::EffectEventParam::MyDTI::newInstance() const {
-    return new (16u) rEffectProvider::EffectEventParam;
-}
+inline rEffectProvider::INFO_PROV::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rEffectProvider::INFO_PROV::MyDTI rEffectProvider::INFO_PROV::DTI("rEffectProvider::INFO_PROV", &::MtObject::DTI, 64ul, 0u, 0u);
+
+inline rEffectProvider::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rEffectProvider::MyDTI rEffectProvider::DTI("rEffectProvider", &::cResource::DTI, 176ul, 0u, 0u);
 

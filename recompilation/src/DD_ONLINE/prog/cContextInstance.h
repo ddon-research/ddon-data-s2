@@ -46,13 +46,18 @@ class rCharacterEdit;
 class sContextManager;
 class sPlayerManager;
 class sQuestManagerExt;
+class uEm010210;
+class uEm011400;
 class uEnemy;
 
 // Declarations
 class cContextInstChar;
 class cContextInstEm;
 class cContextInstHm;
+class cContextInstHmEm;
 class cContextInstNpc;
+class cContextInstOm;
+class cContextInstPl;
 class cContextInstance;
 
 // Type aliases from DWARF
@@ -480,6 +485,8 @@ public:
 
 class cContextInstEm : public cContextInstChar
 {
+    friend class uEm010210;
+    friend class uEm011400;
     friend class uEnemy;
 public:
     class MyDTI;
@@ -535,6 +542,7 @@ public:
 class cContextInstHm : public cContextInstChar
 {
     friend class cContextInterface;
+    friend class sContextManager;
 public:
     enum
     {
@@ -762,6 +770,40 @@ public:
     static MyDTI DTI;
 };
 
+class cContextInstHmEm : public cContextInstHm
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    cContextInstHmEm();
+    virtual ~cContextInstHmEm();
+    virtual void createProperty(MtPropertyList& s);  // vtable slot 4
+    virtual MtUI* createUI(MtProperty& prop);  // vtable slot 2
+    virtual void reset();  // vtable slot 6
+public:
+    static MyDTI DTI;
+};
+
 class cContextInstNpc : public cContextInstHm
 {
 public:
@@ -789,6 +831,74 @@ public:
     static void operator delete[](void* p_addr, u32 align);
     cContextInstNpc();
     virtual ~cContextInstNpc();
+    virtual void createProperty(MtPropertyList& s);  // vtable slot 4
+    virtual MtUI* createUI(MtProperty& prop);  // vtable slot 2
+    virtual void reset();  // vtable slot 6
+public:
+    static MyDTI DTI;
+};
+
+class cContextInstOm : public cContextInstance
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    cContextInstOm();
+    virtual ~cContextInstOm();
+    virtual void createProperty(MtPropertyList& s);  // vtable slot 4
+    virtual MtUI* createUI(MtProperty& prop);  // vtable slot 2
+    virtual void reset();  // vtable slot 6
+public:
+    static MyDTI DTI;
+};
+
+class cContextInstPl : public cContextInstHm
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    cContextInstPl();
+    virtual ~cContextInstPl();
     virtual void createProperty(MtPropertyList& s);  // vtable slot 4
     virtual MtUI* createUI(MtProperty& prop);  // vtable slot 2
     virtual void reset();  // vtable slot 6
@@ -904,10 +1014,6 @@ inline u32 cContextInstChar::getEnemyStatusGroupNum() const {
     return this->mEnemyStatusGroupNoNum;
 }
 
-inline u32 cContextInstChar::getEnemyStatusGroup(u32 idx) const {
-    return this->mEnemyStatusGroupNo[idx];
-}
-
 inline u32 cContextInstChar::getEnemyStatusSubGroup(u32 idx) const {
     return this->mEnemyStatusSubGroupNo[idx];
 }
@@ -998,6 +1104,10 @@ inline bool cContextInstChar::getIsDeadPrivateCheatCheck(u32 index) const {
 
 inline void* cContextInstEm::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline f32 cContextInstEm::getLifespan() const {
+    return this->mLifespan;
 }
 
 inline void cContextInstHm::setIndex(u8 index) {
@@ -1200,7 +1310,23 @@ inline s32 cContextInstHm::getSJobWork0() const {
     return this->mSJobWork0;
 }
 
+inline void* cContextInstHmEm::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
 inline void* cContextInstNpc::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline void* cContextInstOm::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline cContextInstOm::cContextInstOm() {
+    this->::cContextInstance::mMasterChangeFlag = true;
+}
+
+inline void* cContextInstPl::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
@@ -1315,6 +1441,145 @@ inline void cContextInstance::setQuestId(u32 QuestId) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline bool cContextInstChar::addEnemyStatusGroup(u32 group, u32 subGroup) {
+    bool enable = false;
+    for (u32 i = 0; i < mEnemyStatusGroupNoNum; i++) {
+        if (((i < 16) ? mEnemyStatusGroupNo[i] : 0u) == group) {
+            enable = true;
+            setEnemyStatusGroup(mEnemyStatusGroupNoNum, group);
+            setEnemyStatusSubGroup(mEnemyStatusGroupNoNum, subGroup);
+        }
+    }
+    if (enable) {
+        return true;
+    }
+    if (mEnemyStatusGroupNoNum >= 16) {
+        return false;
+    }
+    setEnemyStatusGroup(mEnemyStatusGroupNoNum, group);
+    setEnemyStatusSubGroup(mEnemyStatusGroupNoNum, subGroup);
+    mEnemyStatusGroupNoNum++;
+    return true;
+}
+
+inline cContextInstChar::cContextInstChar() {
+    cContextInstChar::reset();
+}
+
+inline u32 cContextInstChar::getEnemyStatusGroup(u32 idx) const {
+    if (idx < 16) {
+        return mEnemyStatusGroupNo[idx];
+    }
+    return 0;
+}
+
+inline f32 cContextInstChar::getOcdActiveTimer(u32 bank, u32 index) const {
+    return mOcdActiveTimer[bank][index];
+}
+
+inline bool cContextInstChar::isCommonWork(u16 work) const {
+    return (mCommonWork & work) != 0;
+}
+
+inline bool cContextInstChar::isCustomWork(u16 work) const {
+    return (mCustomWork & work) != 0;
+}
+
+inline bool cContextInstChar::isOcdActive(u32 bank, u32 index) const {
+    return mOcdActiveData[bank][index].mActiveLv != 0;
+}
+
+inline void* cContextInstChar::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cContextInstChar::DTI)->memAlloc(sz, align, ::cContextInstChar::DTI.::MtDTI::getID());
+}
+
+inline void cContextInstChar::setActExParam(u32 idx, const nActionManager::stActExParam* pSrc) {
+    mActExParam[idx] = *pSrc;
+}
+
+inline void cContextInstChar::setActNo(u32 idx, u32 no) {
+    mActNo[idx] = no;
+}
+
+inline void cContextInstChar::setEnemyStatusGroup(u32 idx, u32 group) {
+    if (idx < 16) {
+        mEnemyStatusGroupNo[idx] = group;
+    }
+}
+
+inline void cContextInstChar::setEnemyStatusSubGroup(u32 idx, u32 subGroup) {
+    if (idx < 16) {
+        mEnemyStatusSubGroupNo[idx] = subGroup;
+    }
+}
+
+inline void cContextInstChar::setOcdTimerResetFlag(u32 bank, u32 index, bool flag) {
+    if (flag) {
+        mOcdTimerResetBit[bank] |= 1 << index;
+    } else {
+        mOcdTimerResetBit[bank] &= ~(1 << index);
+    }
+}
+
+inline cContextInstEm::cContextInstEm() {
+    mMasterChangeFlag = true;
+    mSetWaitFlag = true;
+    mIsAllreadyInitLifespan = false;
+    mLifespan = 0.0f;
+    mFirstErosionAction = false;
+    mBellowTimer = 0.0f;
+    mFlgFirstBellow = false;
+    mLastEnchantElementType = static_cast<nDDOGame::ELEMENT_TYPE>(1);
+}
+
+inline void* cContextInstEm::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cContextInstEm::DTI)->memAlloc(sz, align, ::cContextInstEm::DTI.::MtDTI::getID());
+}
+
+inline u16 cContextInstHm::getEquipData(u8 category, u8 type, bool isMarge) const {
+    return mEquip.getEquip(category, type, isMarge);
+}
+
+inline const CHAR_NAME& cContextInstHm::getName() const {
+    return mName;
+}
+
+inline u16 cContextInstHm::getPawnAutoMotion(u32 situation) const {
+    return mPawnAutoMotion[situation];
+}
+
+inline bool cContextInstHm::getPawnTalkSituationFlag(u32 flag) const {
+    return mPawnTalkSituationFlag.check(flag);
+}
+
+inline void cContextInstHm::setName(const CHAR_NAME& name) {
+    mName.setName(name);
+}
+
+inline void cContextInstHm::setPawnTalkCharId(u32 idx, s32 charId) {
+    mPawnTalkCharId[idx] = charId;
+}
+
+inline cContextInstNpc::cContextInstNpc() {
+    // unproven
+}
+
+inline void* cContextInstNpc::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cContextInstNpc::DTI)->memAlloc(sz, align, ::cContextInstNpc::DTI.::MtDTI::getID());
+}
+
+inline bool cContextInstance::isCreateFirst() const {
+    return ((mIsValid >> 2) & 1) != 0;
+}
+
+inline bool cContextInstance::isSync(bool isPartySync) const {
+    u8 checkAttr = ATTR_VALID | ATTR_SYNC;
+    if (isPartySync) {
+        checkAttr |= ATTR_PARTY_SYNC;
+    }
+    return (mIsValid & checkAttr) == checkAttr;
+}
+
 inline void cContextInstance::onPartySync() {
     mIsValid |= ATTR_PARTY_SYNC;
 }
@@ -1335,8 +1600,28 @@ inline void cContextInstHm::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cContextInstHm::DTI)->memFree(p_addr);
 }
 
+inline void cContextInstHm::setLastSafeRealPos(const nNetMsgData::stNetPos& pos) {
+    this->mSafePos = pos;
+}
+
+inline void cContextInstHmEm::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cContextInstHmEm::DTI)->memFree(p_addr);
+}
+
 inline void cContextInstNpc::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cContextInstNpc::DTI)->memFree(p_addr);
+}
+
+inline void* cContextInstOm::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cContextInstOm::DTI)->memAlloc(sz, align, ::cContextInstOm::DTI.::MtDTI::getID());
+}
+
+inline void cContextInstOm::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cContextInstOm::DTI)->memFree(p_addr);
+}
+
+inline void cContextInstPl::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cContextInstPl::DTI)->memFree(p_addr);
 }
 
 inline void* cContextInstance::operator new(size_t sz, u32 align) {
@@ -1345,4 +1630,8 @@ inline void* cContextInstance::operator new(size_t sz, u32 align) {
 
 inline void cContextInstance::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cContextInstance::DTI)->memFree(p_addr);
+}
+
+inline void cContextInstance::setNetRealPos(const nNetMsgData::stNetPos& pos) {
+    this->mNetPos = pos;
 }

@@ -15,6 +15,7 @@ class MtDTI;
 class MtObject;
 class MtPropertyList;
 class MtStream;
+namespace nNetwork { class Callback; }
 namespace nNetwork { class ProtocolStandard; }
 
 // Declarations
@@ -146,6 +147,7 @@ namespace nNetwork {
 namespace nNetwork {
     class BlockQueue : public nNetwork::BlockBuffer
     {
+        friend class nNetwork::Callback;
     public:
         class MyDTI;
     public:
@@ -235,9 +237,66 @@ inline void* nNetwork::BlockQueue::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline nNetwork::BlockQueue::~BlockQueue() {
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+template <typename T, unsigned int MAX_BLOCK>
+bool nNetwork::TransportQueue<T, MAX_BLOCK>::shift(void* data_ptr, u32& data_size, T& header) {
+    u32 size;
+    if (!seek(0, header, size)) {
+        return false;
+    }
+    if (data_size < size) {
+        return false;
+    }
+    peek(0, data_ptr, data_size);
+    shift();
+    return true;
+}
+
+template <typename T, unsigned int MAX_BLOCK>
+inline bool nNetwork::TransportQueue<T, MAX_BLOCK>::peek(u32 index, void* data_ptr, u32& data_size) {
+    if (count() < index * 2 + 2) {
+        return false;
+    }
+    BlockQueue::seek(index * 2 + 1);
+    return BlockQueue::peek(data_ptr, data_size);
+}
+
+template <typename T, unsigned int MAX_BLOCK>
+inline bool nNetwork::TransportQueue<T, MAX_BLOCK>::seek(u32 index, T& header, u32& data_size) {
+    if (count() < index * 2 + 2) {
+        return false;
+    }
+    u32 size = sizeof(T);
+    BlockQueue::seek(index * 2);
+    BlockQueue::peek(&header, size);
+    data_size = BlockQueue::seek(index * 2 + 1);
+    return true;
+}
+
+template <typename T, unsigned int MAX_BLOCK>
+inline bool nNetwork::TransportQueue<T, MAX_BLOCK>::shift() {
+    if (count() < 2) {
+        return false;
+    }
+    BlockQueue::shift();
+    BlockQueue::shift();
+    return true;
+}
+
+inline bool nNetwork::BlockPool::isInit() const {
+    return mpPool != nullptr;
+}
+
+inline u32 nNetwork::BlockQueue::count() const {
+    // unproven
+    return mCount;
+}
 
 inline void* nNetwork::BlockBuffer::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nNetwork::BlockBuffer::DTI)->memAlloc(sz, align, ::nNetwork::BlockBuffer::DTI.::MtDTI::mID);
@@ -249,6 +308,10 @@ inline void nNetwork::BlockBuffer::operator delete(void* p_addr) {
 
 inline void* nNetwork::BlockPool::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nNetwork::BlockPool::DTI)->memAlloc(sz, align, ::nNetwork::BlockPool::DTI.::MtDTI::mID);
+}
+
+inline void nNetwork::BlockPool::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nNetwork::BlockPool::DTI)->memFree(p_addr);
 }
 
 inline void* nNetwork::BlockQueue::operator new(size_t sz, u32 align) {

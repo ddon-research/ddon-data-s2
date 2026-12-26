@@ -9,6 +9,10 @@ struct MtFloat3;
 struct MtFloat3x4;
 class MtMatrix;
 class MtVector4;
+class cDraw;
+namespace nDraw { class Material; }
+class uShadow;
+class uSimSoftBody;
 
 // Declarations
 namespace nDraw { class ConstantTable; }
@@ -23,6 +27,10 @@ using s32 = int;
 namespace nDraw {
     class ConstantTable
     {
+        friend class ::cDraw;
+        friend class nDraw::Material;
+        friend class ::uShadow;
+        friend class ::uSimSoftBody;
     public:
         void setScalarF(SV_HANDLE handle, f32 v);
         void setScalarB(SV_HANDLE handle, bool v);
@@ -66,3 +74,68 @@ namespace nDraw {
         u32 mBuffer[1];  // offset: 0x0
     };
 }  // namespace nDraw
+
+inline u32 nDraw::ConstantTable::getScalarB(SV_HANDLE handle) const {
+    return mBuffer[(handle >> 12) & 0x3FFu];
+}
+
+inline f32 nDraw::ConstantTable::getScalarF(SV_HANDLE handle) const {
+    return reinterpret_cast<const f32*>(this->mBuffer)[(handle >> 12) & 0x3FFu];
+}
+
+inline s32 nDraw::ConstantTable::getScalarI(SV_HANDLE handle) const {
+    return reinterpret_cast<const s32*>(this->mBuffer)[(handle >> 12) & 0x3FFu];
+}
+
+inline const MtFloat3& nDraw::ConstantTable::getVector3F(SV_HANDLE handle) const {
+    // unproven
+    return *reinterpret_cast<const MtFloat3*>(&mBuffer[(handle >> 12) & 0x3FFu]);
+}
+
+inline const MtVector4& nDraw::ConstantTable::getVector4F(SV_HANDLE handle) const {
+    // unproven
+    return *reinterpret_cast<const MtVector4*>(&mBuffer[(handle >> 12) & 0x3FFu]);
+}
+
+inline void nDraw::ConstantTable::setMatrixF(SV_HANDLE handle, const f32* v) {
+    // unproven
+    for (u32 i = 0; i < ((handle >> 8) & 3u) + 1u; i++) {
+        for (u32 j = 0; j < ((handle >> 10) & 3u) + 1u; j++) {
+            reinterpret_cast<f32*>(mBuffer)[((handle >> 12) & 0x3FFu) + i * 4u + j] = *v++;
+        }
+    }
+}
+
+inline void nDraw::ConstantTable::setScalarArrayF(SV_HANDLE handle, const f32* v, u32 count) {
+    for (u32 i = 0; i < count; i++) {
+        reinterpret_cast<f32*>(mBuffer)[((handle >> 12) & 0x3ffu) + i * 4] = v[i];
+    }
+}
+
+inline void nDraw::ConstantTable::setScalarB(SV_HANDLE handle, bool v) {
+    reinterpret_cast<u32*>(mBuffer)[(handle >> 12) & 0x3FFu] = v;
+}
+
+inline void nDraw::ConstantTable::setScalarF(SV_HANDLE handle, f32 v) {
+    reinterpret_cast<f32*>(mBuffer)[(handle >> 12) & 0x3FFu] = v;
+}
+
+inline void nDraw::ConstantTable::setScalarI(SV_HANDLE handle, s32 v) {
+    // unproven
+    reinterpret_cast<s32*>(mBuffer)[(handle >> 12) & 0x3FFu] = v;
+}
+
+inline void nDraw::ConstantTable::setVectorArrayF(SV_HANDLE handle, const f32* v, u32 count) {
+    // unproven
+    for (u32 j = 0; j < count; j++) {
+        for (u32 i = 0; i < ((handle >> 10) & 3u) + 1u; i++) {
+            reinterpret_cast<f32*>(this->mBuffer)[((handle >> 12) & 0x3FFu) + j * 4 + i] = *v++;
+        }
+    }
+}
+
+inline void nDraw::ConstantTable::setVectorF(SV_HANDLE handle, const f32* v) {
+    for (u32 i = 0; i < ((handle >> 10) & 3u) + 1u; i++) {
+        reinterpret_cast<f32*>(this->mBuffer)[((handle >> 12) & 0x3FFu) + i] = v[i];
+    }
+}

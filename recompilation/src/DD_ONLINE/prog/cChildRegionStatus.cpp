@@ -4,7 +4,6 @@
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "nRegionStatus.h"
 #include "rRegionStatusParam.h"
@@ -21,11 +20,69 @@ void* cChildRegionStatus::operator new(size_t sz, u32 align) {
 }
 
 cChildRegionStatus::cChildRegionStatus() {
-    DDON_STUB("cChildRegionStatus::cChildRegionStatus")
-    /* stub */
+    mNo = 0;
+    for (u32 i = 0; i < 2; i++) {
+        mParentNo[i] = 0;
+    }
+    for (u32 i = 0; i < 4; i++) {
+        mAttackTolerance[i] = 1.0f;
+    }
+    for (u32 i = 0; i < 7; i++) {
+        mMagicTolerance[i] = 1.0f;
+    }
+    mMagicTolerance[0] = 0.0f;
+    mShrinkAdj = 1.0f;
+    mBlowAdj = 1.0f;
+    mDownAdj = 1.0f;
+    mOcdAdj = 1.0f;
+    mRageShrinkAdj = 1.0f;
+    for (u32 i = 0; i < 4; i++) {
+        mShrinkDamageRatePhys[i] = 1.0f;
+    }
+    for (u32 i = 0; i < 7; i++) {
+        mShrinkDamageRateMagic[i] = 1.0f;
+    }
+    for (u32 i = 0; i < 4; i++) {
+        mBlowDamageRatePhys[i] = 1.0f;
+    }
+    for (u32 i = 0; i < 7; i++) {
+        mBlowDamageRateMagic[i] = 1.0f;
+    }
+    for (u32 i = 0; i < 4; i++) {
+        mDownDamageRatePhys[i] = 1.0f;
+    }
+    for (u32 i = 0; i < 7; i++) {
+        mDownDamageRateMagic[i] = 1.0f;
+    }
+    for (u32 i = 0; i < 4; i++) {
+        mShakeAdjPhys[i] = 1.0f;
+    }
+    for (u32 i = 0; i < 7; i++) {
+        mShakeAdjMagic[i] = 1.0f;
+    }
+    mShakeAdjMagic[0] = 0.0f;
+    mShakeAdjShake = 1.0f;
+    mHitStopAdj = 1.0f;
+    mHitSlowAdj = 1.0f;
+    mHitStopDefenceAttr = 0;
+    mSurface = 0;
+    mIsClimbBonus = false;
+    mIsDownWeakRegion = false;
+    mCorePointType = nRegionStatus::CORE_POINT_NONE;
+    mCorePointID = -1;
+    mCoreJointNo = -1;
+    mCoreJointOffset = MtVector3::Zero;
+    mCoreEpvIndex = -1;
+    mCoreEpvElementNo = -1;
+    for (u32 i = 0; i < 4; i++) {
+        mAttackReactionType[i] = 1;
+    }
+    for (u32 i = 0; i < 7; i++) {
+        mIsElementWeakRegion[i] = false;
+    }
 }
 
-__attribute__((weak)) void cChildRegionStatus::update() {
+void cChildRegionStatus::update() {
 }
 
 void cChildRegionStatus::setParamFromRes(cChildRegionStatusParam* paramRes) {
@@ -132,8 +189,7 @@ inline cChildRegionStatus::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 
 cChildRegionStatus::MyDTI cChildRegionStatus::DTI("cChildRegionStatus", &::MtObject::DTI, 352ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cChildRegionStatus::MyDTI::newInstance() const {
-    DDON_STUB("cChildRegionStatus::MyDTI::newInstance")
-    return nullptr;
+MtObject* cChildRegionStatus::MyDTI::newInstance() const {
+    return new (16u) cChildRegionStatus;
 }
 

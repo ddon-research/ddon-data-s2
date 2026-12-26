@@ -24,6 +24,7 @@ class rArchive;
 class rArchiveListArray;
 
 // Declarations
+class cLocalFunc;
 class sArchiveManager;
 
 // Type aliases from DWARF
@@ -39,6 +40,13 @@ using s16 = short;
 using s32 = int;
 using size_t = _Sizet;
 using u64 = __uint64_t;
+
+class cLocalFunc
+{
+public:
+    static bool pickFuncAll(cArcLoaderBase* pCheck, cArcLoaderBase* pNow);
+    static bool pickFuncOnce(cArcLoaderBase* pCheck, cArcLoaderBase* pNow);
+};
 
 class sArchiveManager : public cSystem
 {
@@ -181,6 +189,36 @@ inline sArchiveManager* sArchiveManager::getInstance() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+#include <string.h>
+inline void sArchiveManager::clearAlaFiles() {
+    for (u32 i = 0; i < rArchiveListArray::SPLIT_NUM; ++i) {
+        mpArchiveListArray[i].releasePtr();
+    }
+}
+
+inline void sArchiveManager::initArcLoader() {
+    mpArcLoaderActive = nullptr;
+    memset(&mArcLoaderStack, 0, sizeof(mArcLoaderStack));
+    mArcLoaderNum = 0;
+    mArcLoaderReqIndex = 0;
+    mArcLoaderRelease = false;
+}
+
+inline void sArchiveManager::initTicket() {
+    for (u32 i = 0; i < 2048; i++) {
+        mTicket3Stack[i] = &mTicket3Pool[i];
+    }
+    mTicket3UseNum = 0;
+    mTicket3ReqIndex = 0;
+    mTicket3Release = false;
+}
+
+inline void sArchiveManager::loadAlaFileAll() {
+    for (u32 i = 0; i < 128; i++) {
+        loadAlaFile(i);
+    }
+}
 
 inline MtAllocator* sArchiveManager::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::sArchiveManager::DTI);

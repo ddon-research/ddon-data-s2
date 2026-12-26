@@ -130,6 +130,36 @@ inline nCaplink::TagListGetReqCtx::TagListGetReqCtx() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+#include "cCaplinkDataDef.h"
+
+__attribute__((used)) inline void nCaplink::TagListGetAns::init() {
+    ContextListener::init();
+    mTagInfoTbl.setAutoDelete(true);
+    mTagInfoTbl.deleteAll(true);
+    mTotal = 0;
+}
+
+inline void nCaplink::TagListGetAns::setTagInfoTbl(MtArray& entry_list) {
+    for (u32 i = 0; i < entry_list.length(); i++) {
+        nCaplink::cTagInfo* info = new (16u) nCaplink::cTagInfo(*static_cast<nCaplink::cTagInfo*>(entry_list[i]));
+        if (info != nullptr) {
+            mTagInfoTbl.add(info);
+        }
+    }
+}
+
+inline void nCaplink::TagListGetAns::setTotal(s32 total) {
+    mTotal = total;
+}
+
+inline nCaplink::TagListGetReqCtx::JsonParser::JsonParser() {
+    // unproven
+}
+
+inline void nCaplink::TagListGetReqCtx::JsonParser::setParent(nCaplink::TagListGetReqCtx* parent) {
+    mpParent = parent;
+    mbArray = false;
+}
 
 inline void nCaplink::TagListGetReqCtx::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCaplink::TagListGetReqCtx::DTI)->memFree(p_addr);

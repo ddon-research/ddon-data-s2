@@ -36,8 +36,13 @@ class MtUI;
 class MtVector3;
 class MtVector4;
 class cEffectJoint;
+class cParticleGenerator;
+class cParticleGeneratorClothPolygon;
+class cParticleGeneratorLensFlare;
 class cParticleGeneratorModel;
+class cParticleGeneratorPolygon;
 class cParticleManager;
+class cParticleNode;
 namespace nEffect { struct KEYFRAME_INDEX; }
 namespace nEffect { class SimpleCurve; }
 class rEffectAnim;
@@ -46,6 +51,8 @@ class rModel;
 class rSoundRequest;
 class rTexture;
 class rVibration;
+class uBaseEffect;
+class uEffect;
 
 // Declarations
 class rEffectList;
@@ -63,6 +70,8 @@ using u8 = unsigned char;
 class rEffectList : public cResource
 {
     friend class cEffectJoint;
+    friend class uBaseEffect;
+    friend class uEffect;
 public:
     enum CULLING_OPTION_FLAG
     {
@@ -745,8 +754,13 @@ public:
 public:
     class ResourceInfo
     {
+        friend class cParticleGenerator;
+        friend class cParticleGeneratorClothPolygon;
+        friend class cParticleGeneratorLensFlare;
         friend class cParticleGeneratorModel;
+        friend class cParticleGeneratorPolygon;
         friend class cParticleManager;
+        friend class cParticleNode;
     public:
         enum STATUS
         {
@@ -2372,6 +2386,383 @@ inline u32 rEffectList::getResourceSize() const {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline rEffectList::EFL_INDEX* rEffectList::getEFLIndex(u32 No) {
+    // unproven
+    return reinterpret_cast<EFL_INDEX*>(mpParamBuff) + No;
+}
+
+inline rEffectList::EFL_JOINT_INDEX* rEffectList::getEFLJointIndex(u32 Index) {
+    // unproven
+    return reinterpret_cast<EFL_JOINT_INDEX*>(mpParamBuff + mJointIndexOffset) + Index;
+}
+
+inline rEffectList::EFL_GENERATOR* rEffectList::getGeneratorParam(rEffectList::EFL_INDEX* pIndex) {
+    // unproven
+    return pIndex->GeneratorParamOffset != 0 ? reinterpret_cast<EFL_GENERATOR*>(mpParamBuff + pIndex->GeneratorParamOffset) : nullptr;
+}
+
+inline rEffectList::EFL_JOINT* rEffectList::getJointParam(u32 Index) {
+    return reinterpret_cast<EFL_JOINT*>(mpParamBuff + getEFLJointIndex(Index)->JointParamOffset);
+}
+
+inline rEffectList::EFL_JOINT* rEffectList::getJointParam(rEffectList::EFL_INDEX* pIndex) {
+    return getJointParam(pIndex->JointIndex);
+}
+
+inline rEffectList::EFL_LIFE_FRAME* rEffectList::getLifeParam(rEffectList::EFL_INDEX* pIndex) {
+    return pIndex->LifeParamOffset != 0 ? reinterpret_cast<EFL_LIFE_FRAME*>(mpParamBuff + pIndex->LifeParamOffset) : nullptr;
+}
+
+inline rEffectList::EFL_MOVE_COMMON* rEffectList::getMoveParam(rEffectList::EFL_INDEX* pIndex) {
+    return pIndex->MoveParamOffset != 0 ? reinterpret_cast<EFL_MOVE_COMMON*>(mpParamBuff + pIndex->MoveParamOffset) : nullptr;
+}
+
+inline rEffectList::EFL_PARTICLE_COMMON* rEffectList::getParticleParam(rEffectList::EFL_INDEX* pIndex) {
+    // unproven
+    return pIndex->ParticleParamOffset != 0 ? reinterpret_cast<EFL_PARTICLE_COMMON*>(mpParamBuff + pIndex->ParticleParamOffset) : nullptr;
+}
+
+inline rEffectList::ResourceInfo* rEffectList::getResourceInfo(u32 ListNo) {
+    return &mResourceInfo[ListNo];
+}
+
+inline rEffectList* rEffectList::getSerialEffect() {
+    // unproven
+    return mpSerialEffect;
+}
+
+inline rEffectList::EFL_GENERATOR* rEffectList::getUnitGeneratorParam() {
+    return mUnitGeneratorParamOffset != 0 ? reinterpret_cast<EFL_GENERATOR*>(mpParamBuff + mUnitGeneratorParamOffset) : nullptr;
+}
+
+inline rEffectList::EFL_MOVE_COMMON* rEffectList::getUnitMoveParam() {
+    return mUnitMoveParamOffset != 0 ? reinterpret_cast<EFL_MOVE_COMMON*>(mpParamBuff + mUnitMoveParamOffset) : nullptr;
+}
+
+inline rEffectList::EFL_UNIT* rEffectList::getUnitParam() {
+    // unproven
+    if (mUnitParamOffset == 0) {
+        return nullptr;
+    }
+    return (EFL_UNIT*)(mpParamBuff + mUnitParamOffset);
+}
+
+inline rEffectList::ResourceInfo* rEffectList::getUnitResourceInfo() {
+    return mListNum != mResourceInfoNum ? &mResourceInfo[mListNum] : nullptr;
+}
+
+inline rEffectList::EFL_PARAM_ANGLE_RANGE* rEffectList::EFL_JOINT::getAngleRangeParam() {
+    return AngleRangeParamOffset != 0 ? reinterpret_cast<rEffectList::EFL_PARAM_ANGLE_RANGE*>(reinterpret_cast<u8*>(this) + AngleRangeParamOffset) : nullptr;
+}
+
+inline nEffect::KEYFRAME_INDEX* rEffectList::EFL_JOINT::getKeyframeAngleParam() {
+    return KeyframeAngleParamOffset != 0 ? reinterpret_cast<nEffect::KEYFRAME_INDEX*>(reinterpret_cast<u8*>(this) + KeyframeAngleParamOffset) : nullptr;
+}
+
+inline nEffect::KEYFRAME_INDEX* rEffectList::EFL_JOINT::getKeyframeOfsParam() {
+    return KeyframeOfsParamOffset != 0 ? reinterpret_cast<nEffect::KEYFRAME_INDEX*>(reinterpret_cast<u8*>(this) + KeyframeOfsParamOffset) : nullptr;
+}
+
+inline nEffect::KEYFRAME_INDEX* rEffectList::EFL_JOINT::getKeyframeScaleParam() {
+    return KeyframeScaleParamOffset != 0 ? reinterpret_cast<nEffect::KEYFRAME_INDEX*>(reinterpret_cast<u8*>(this) + KeyframeScaleParamOffset) : nullptr;
+}
+
+inline nEffect::KEYFRAME_INDEX* rEffectList::EFL_LIFE_KEYFRAME::getKeyframeLifeRateParam() {
+    return KeyframeLifeRateParamOffset != 0 ? reinterpret_cast<nEffect::KEYFRAME_INDEX*>(reinterpret_cast<u8*>(this) + KeyframeLifeRateParamOffset) : nullptr;
+}
+
+inline rEffectList::EFL_PARAM_SUB_EFFECT* rEffectList::EFL_PARAM_COLL::getBounceEffectParam() {
+    return BounceEffectParamOffset != 0 ? reinterpret_cast<rEffectList::EFL_PARAM_SUB_EFFECT*>(reinterpret_cast<u8*>(this) + BounceEffectParamOffset) : nullptr;
+}
+
+inline rEffectList::EFL_PARAM_SUB_EFFECT* rEffectList::EFL_PARAM_COLL::getFinishEffectParam() {
+    return FinishEffectParamOffset != 0 ? reinterpret_cast<rEffectList::EFL_PARAM_SUB_EFFECT*>(reinterpret_cast<u8*>(this) + FinishEffectParamOffset) : nullptr;
+}
+
+inline MtPoint rEffectList::EFL_PARAM_LENS_FLARE::getPatCenter() const {
+    return MtPoint(PatCenterX, PatCenterY);
+}
+
+inline u32 rEffectList::EFL_PARAM_PAT_ANIM::getPatNo(u32 Random) const {
+    return PatNoRange != 0 ? PatNoMin + Random % (PatNoRange + 1) : PatNoMin;
+}
+
+inline u32 rEffectList::EFL_PARAM_PAT_ANIM::getSeqNo(u32 Random) const {
+    return SeqNoRange != 0 ? SeqNoMin + Random % (SeqNoRange + 1) : SeqNoMin;
+}
+
+inline nEffect::KEYFRAME_INDEX* rEffectList::EFL_PARTICLE_BILLBOARD::getKeyframeAngleParam() {
+    return getKeyframeParam(KeyframeAngleParamOffset);
+}
+
+inline nEffect::KEYFRAME_INDEX* rEffectList::EFL_PARTICLE_BILLBOARD_STRIP::getKeyframePlaceColorParam() {
+    // unproven
+    return getKeyframeParam(KeyframePlaceColorParamOffset);
+}
+
+inline void* rEffectList::EFL_PARTICLE_BILLBOARD_STRIP::getParam() {
+    // unproven
+    return this + 1;
+}
+
+inline rEffectList::EFL_PARAM_CULLING* rEffectList::EFL_PARTICLE_COMMON::getCullingParam() {
+    return CullingParamOffset != 0 ? reinterpret_cast<rEffectList::EFL_PARAM_CULLING*>(reinterpret_cast<u8*>(this) + CullingParamOffset) : nullptr;
+}
+
+inline nEffect::KEYFRAME_INDEX* rEffectList::EFL_PARTICLE_COMMON::getKeyframeIntensityParam() {
+    return getKeyframeParam(KeyframeIntensityParamOffset);
+}
+
+inline nEffect::KEYFRAME_INDEX* rEffectList::EFL_PARTICLE_COMMON::getKeyframeParam(u32 ParamOffset) {
+    // unproven
+    return ParamOffset != 0 ? reinterpret_cast<nEffect::KEYFRAME_INDEX*>(reinterpret_cast<u8*>(this) + ParamOffset) : nullptr;
+}
+
+inline nEffect::KEYFRAME_INDEX* rEffectList::EFL_PARTICLE_COMMON::getKeyframeScaleParam() {
+    return getKeyframeParam(KeyframeScaleParamOffset);
+}
+
+inline rEffectList::EFL_PARAM_LEVEL_CORRECTION* rEffectList::EFL_PARTICLE_COMMON::getLevelCorrectionParam() {
+    return LevelCorrectionParamOffset != 0 ? reinterpret_cast<rEffectList::EFL_PARAM_LEVEL_CORRECTION*>(reinterpret_cast<u8*>(this) + LevelCorrectionParamOffset) : nullptr;
+}
+
+inline nEffect::KEYFRAME_INDEX* rEffectList::EFL_PARTICLE_DRAW_COMMON::getKeyframeColorParam() {
+    return getKeyframeParam(KeyframeColorParamOffset);
+}
+
+inline nEffect::KEYFRAME_INDEX* rEffectList::EFL_PARTICLE_DRAW_COMMON::getKeyframePatNoParam() {
+    return getKeyframeParam(KeyframePatNoParamOffset);
+}
+
+inline nEffect::KEYFRAME_INDEX* rEffectList::EFL_PARTICLE_FILTER::getKeyframeColorParam() {
+    return getKeyframeParam(KeyframeColorParamOffset);
+}
+
+inline nEffect::KEYFRAME_INDEX* rEffectList::EFL_PARTICLE_LENS_FLARE::getKeyframeRotParam() {
+    return getKeyframeParam(KeyframeRotParamOffset);
+}
+
+inline rEffectList::EFL_PARAM_LENS_FLARE* rEffectList::EFL_PARTICLE_LENS_FLARE::getLensFlareIndex() {
+    return reinterpret_cast<rEffectList::EFL_PARAM_LENS_FLARE*>(this + 1);
+}
+
+inline nEffect::KEYFRAME_INDEX* rEffectList::EFL_PARTICLE_LIGHT::getKeyframeColorParam() {
+    return getKeyframeParam(KeyframeColorParamOffset);
+}
+
+inline rEffectList::EFL_PARAM_CLOTH_CHAIN* rEffectList::EFL_PARTICLE_LINE::getClothChainParam() {
+    return static_cast<rEffectList::EFL_PARAM_CLOTH_CHAIN*>(getParam());
+}
+
+inline rEffectList::EFL_PARAM_CLOTH_CURVE* rEffectList::EFL_PARTICLE_LINE::getClothCurveParam() {
+    return static_cast<rEffectList::EFL_PARAM_CLOTH_CURVE*>(getParam());
+}
+
+inline rEffectList::EFL_PARAM_CLOTH_ZIGZAG* rEffectList::EFL_PARTICLE_LINE::getClothZigzagParam() {
+    return static_cast<rEffectList::EFL_PARAM_CLOTH_ZIGZAG*>(getParam());
+}
+
+inline nEffect::KEYFRAME_INDEX* rEffectList::EFL_PARTICLE_LINE::getKeyframePlaceColorParam() {
+    return KeyframePlaceColorParamOffset != 0 ? reinterpret_cast<nEffect::KEYFRAME_INDEX*>(reinterpret_cast<u8*>(this) + KeyframePlaceColorParamOffset) : nullptr;
+}
+
+inline void* rEffectList::EFL_PARTICLE_LINE::getParam() {
+    // unproven
+    return this + 1;
+}
+
+inline nEffect::KEYFRAME_INDEX* rEffectList::EFL_PARTICLE_MODEL::getKeyframeModelScaleParam() {
+    return getKeyframeParam(KeyframeModelScaleParamOffset);
+}
+
+inline u32 rEffectList::EFL_PARTICLE_MODEL::getPartsNo(u32 Random) const {
+    return PartsNoRange != 0 ? PartsNoMin + Random % (PartsNoRange + 1) : PartsNoMin;
+}
+
+inline rEffectList::EFL_PARAM_PAT_ANIM* rEffectList::EFL_PARTICLE_MODEL::getPatAnimParam() {
+    return PatAnimParamOffset != 0 ? reinterpret_cast<rEffectList::EFL_PARAM_PAT_ANIM*>(reinterpret_cast<u8*>(this) + PatAnimParamOffset) : nullptr;
+}
+
+inline u32 rEffectList::EFL_PARTICLE_PAT_COMMON::getPatNo(u32 Random) const {
+    return PatNoRange != 0 ? PatNoMin + Random % (PatNoRange + 1) : PatNoMin;
+}
+
+inline u32 rEffectList::EFL_PARTICLE_PAT_COMMON::getSeqNo(u32 Random) const {
+    return SeqNoRange != 0 ? SeqNoMin + Random % (SeqNoRange + 1) : SeqNoMin;
+}
+
+inline nEffect::KEYFRAME_INDEX* rEffectList::EFL_PARTICLE_POLYGON::getKeyframeHeightParam() {
+    // unproven
+    return getKeyframeParam(KeyframeHeightParamOffset);
+}
+
+inline nEffect::KEYFRAME_INDEX* rEffectList::EFL_PARTICLE_POLYGON::getKeyframeModelScaleParam() {
+    return getKeyframeParam(KeyframeModelScaleParamOffset);
+}
+
+inline nEffect::KEYFRAME_INDEX* rEffectList::EFL_PARTICLE_POLYGON::getKeyframeWidthParam() {
+    // unproven
+    return getKeyframeParam(KeyframeWidthParamOffset);
+}
+
+inline rEffectList::EFL_PARAM_TEX_SCROLL* rEffectList::EFL_PARTICLE_POLYGON::getTexScrollParam() {
+    // unproven
+    return TexScrollParamOffset != 0 ? reinterpret_cast<rEffectList::EFL_PARAM_TEX_SCROLL*>(reinterpret_cast<u8*>(this) + TexScrollParamOffset) : nullptr;
+}
+
+inline nEffect::KEYFRAME_INDEX* rEffectList::EFL_PARTICLE_POLYGON_STRIP::getKeyframePlaceColorParam() {
+    // unproven
+    return getKeyframeParam(KeyframePlaceColorParamOffset);
+}
+
+inline nEffect::KEYFRAME_INDEX* rEffectList::EFL_PARTICLE_POLYGON_STRIP::getKeyframeWidthParam() {
+    // unproven
+    return getKeyframeParam(KeyframeWidthParamOffset);
+}
+
+inline rEffectList::EFL_PARAM_CLOTH_CHAIN* rEffectList::EFL_PARTICLE_POLYLINE::getClothChainParam() {
+    return static_cast<rEffectList::EFL_PARAM_CLOTH_CHAIN*>(getParam());
+}
+
+inline rEffectList::EFL_PARAM_CLOTH_CURVE* rEffectList::EFL_PARTICLE_POLYLINE::getClothCurveParam() {
+    return static_cast<rEffectList::EFL_PARAM_CLOTH_CURVE*>(getParam());
+}
+
+inline rEffectList::EFL_PARAM_CLOTH_ZIGZAG* rEffectList::EFL_PARTICLE_POLYLINE::getClothZigzagParam() {
+    return static_cast<rEffectList::EFL_PARAM_CLOTH_ZIGZAG*>(getParam());
+}
+
+inline nEffect::KEYFRAME_INDEX* rEffectList::EFL_PARTICLE_POLYLINE::getKeyframeHeadSizeParam() {
+    return getKeyframeParam(KeyframeHeadSizeParamOffset);
+}
+
+inline nEffect::KEYFRAME_INDEX* rEffectList::EFL_PARTICLE_POLYLINE::getKeyframePlaceColorParam() {
+    return getKeyframeParam(KeyframePlaceColorParamOffset);
+}
+
+inline nEffect::KEYFRAME_INDEX* rEffectList::EFL_PARTICLE_POLYLINE::getKeyframePlaceSizeParam() {
+    return getKeyframeParam(KeyframePlaceSizeParamOffset);
+}
+
+inline void* rEffectList::EFL_PARTICLE_POLYLINE::getParam() {
+    // unproven
+    return this + 1;
+}
+
+inline rEffectList::EFL_PARAM_TEX_SCROLL* rEffectList::EFL_PARTICLE_POLYLINE::getTexScrollParam() {
+    return TexScrollParamOffset != 0 ? reinterpret_cast<rEffectList::EFL_PARAM_TEX_SCROLL*>(reinterpret_cast<u8*>(this) + TexScrollParamOffset) : nullptr;
+}
+
+inline nEffect::KEYFRAME_INDEX* rEffectList::EFL_PARTICLE_PRIM_MODEL::getKeyframeLowerHeightParam() {
+    // unproven
+    return getKeyframeParam(KeyframeLowerHeightParamOffset);
+}
+
+inline nEffect::KEYFRAME_INDEX* rEffectList::EFL_PARTICLE_PRIM_MODEL::getKeyframeLowerRadiusParam() {
+    // unproven
+    return getKeyframeParam(KeyframeLowerRadiusParamOffset);
+}
+
+inline nEffect::KEYFRAME_INDEX* rEffectList::EFL_PARTICLE_PRIM_MODEL::getKeyframeModelScaleParam() {
+    // unproven
+    return getKeyframeParam(KeyframeModelScaleParamOffset);
+}
+
+inline nEffect::KEYFRAME_INDEX* rEffectList::EFL_PARTICLE_PRIM_MODEL::getKeyframePlaceColorParam() {
+    // unproven
+    return getKeyframeParam(KeyframePlaceColorParamOffset);
+}
+
+inline nEffect::KEYFRAME_INDEX* rEffectList::EFL_PARTICLE_PRIM_MODEL::getKeyframeUpperHeightParam() {
+    // unproven
+    return getKeyframeParam(KeyframeUpperHeightParamOffset);
+}
+
+inline nEffect::KEYFRAME_INDEX* rEffectList::EFL_PARTICLE_PRIM_MODEL::getKeyframeUpperRadiusParam() {
+    // unproven
+    return getKeyframeParam(KeyframeUpperRadiusParamOffset);
+}
+
+inline rEffectList::EFL_PARAM_TEX_SCROLL* rEffectList::EFL_PARTICLE_PRIM_MODEL::getTexScrollParam() {
+    // unproven
+    return TexScrollParamOffset != 0 ? reinterpret_cast<rEffectList::EFL_PARAM_TEX_SCROLL*>(reinterpret_cast<u8*>(this) + TexScrollParamOffset) : nullptr;
+}
+
+inline nEffect::KEYFRAME_INDEX* rEffectList::EFL_PARTICLE_SIZE_BILLBOARD::getKeyframeAngleParam() {
+    return getKeyframeParam(KeyframeAngleParamOffset);
+}
+
+inline nEffect::KEYFRAME_INDEX* rEffectList::EFL_PARTICLE_SIZE_BILLBOARD::getKeyframeHeightParam() {
+    return getKeyframeParam(KeyframeHeightParamOffset);
+}
+
+inline nEffect::KEYFRAME_INDEX* rEffectList::EFL_PARTICLE_SIZE_BILLBOARD::getKeyframeWidthParam() {
+    return getKeyframeParam(KeyframeWidthParamOffset);
+}
+
+inline rEffectList::EFL_PARAM_CLOTH_CHAIN* rEffectList::EFL_PARTICLE_TEXLINE::getClothChainParam() {
+    return static_cast<rEffectList::EFL_PARAM_CLOTH_CHAIN*>(getParam());
+}
+
+inline rEffectList::EFL_PARAM_CLOTH_CURVE* rEffectList::EFL_PARTICLE_TEXLINE::getClothCurveParam() {
+    return static_cast<rEffectList::EFL_PARAM_CLOTH_CURVE*>(getParam());
+}
+
+inline rEffectList::EFL_PARAM_CLOTH_ZIGZAG* rEffectList::EFL_PARTICLE_TEXLINE::getClothZigzagParam() {
+    return static_cast<rEffectList::EFL_PARAM_CLOTH_ZIGZAG*>(getParam());
+}
+
+inline nEffect::KEYFRAME_INDEX* rEffectList::EFL_PARTICLE_TEXLINE::getKeyframePlaceColorParam() {
+    return KeyframePlaceColorParamOffset != 0 ? reinterpret_cast<nEffect::KEYFRAME_INDEX*>(reinterpret_cast<u8*>(this) + KeyframePlaceColorParamOffset) : nullptr;
+}
+
+inline void* rEffectList::EFL_PARTICLE_TEXLINE::getParam() {
+    // unproven
+    return this + 1;
+}
+
+inline rEffectList::EFL_PARAM_TEX_SCROLL* rEffectList::EFL_PARTICLE_TRAIL::getTexScrollParam() {
+    // unproven
+    return TexScrollParamOffset != 0 ? reinterpret_cast<rEffectList::EFL_PARAM_TEX_SCROLL*>(reinterpret_cast<u8*>(this) + TexScrollParamOffset) : nullptr;
+}
+
+inline rEffectList::EFL_PARAM_BOUNDARY* rEffectList::EFL_UNIT::getBoundaryParam() {
+    // unproven
+    if (BoundaryParamOffset == 0) {
+        return nullptr;
+    }
+    return (EFL_PARAM_BOUNDARY*)((u8*)this + BoundaryParamOffset);
+}
+
+inline rEffectList::EFL_PARAM_SUB_EFFECT* rEffectList::EFL_UNIT::getSerialEffectParam() {
+    // unproven
+    return SerialEffectParamOffset != 0 ? reinterpret_cast<EFL_PARAM_SUB_EFFECT*>(reinterpret_cast<u8*>(this) + SerialEffectParamOffset) : nullptr;
+}
+
+inline rEffectAnim* rEffectList::ResourceInfo::getAnim() {
+    return mpAnim;
+}
+
+inline rModel* rEffectList::ResourceInfo::getModel() {
+    return mpModel;
+}
+
+inline rEffectStrip* rEffectList::ResourceInfo::getPathStrip() {
+    return mpPathStrip;
+}
+
+inline rEffectStrip* rEffectList::ResourceInfo::getRangeStrip() {
+    return mpRangeStrip;
+}
+
+inline rTexture* rEffectList::ResourceInfo::getTexture(u32 No) {
+    return mpTexture[No];
+}
+
+inline u32 rEffectList::ResourceInfo::getTrait() const {
+    return mTrait;
+}
 
 inline void* rEffectList::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rEffectList::DTI)->memAlloc(sz, align, ::rEffectList::DTI.::MtDTI::mID);

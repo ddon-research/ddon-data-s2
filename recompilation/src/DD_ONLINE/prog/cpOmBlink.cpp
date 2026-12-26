@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cpOmBlink.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -9,6 +10,9 @@
 #include "cpComponent.h"
 #include "cpDDMrlMgr.h"
 #include "../../generated/shared/nDDOMath.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/sArea.h"
 #include "sAreaExt.h"
 #include "sGame.h"
@@ -78,9 +82,23 @@ void cpOmBlink::setup() {
     }
 }
 
-__attribute__((weak)) void cpOmBlink::move() {
-    DDON_STUB("cpOmBlink::move")
-    /* stub */
+void cpOmBlink::move() {
+    if (mBlinkType == 0) {
+        return;
+    }
+    if (mpModel == nullptr) {
+        return;
+    }
+    uPlayer* pPl = sPlayerManager::getInstance()->getMyPlayer();
+    if (pPl == nullptr) {
+        return;
+    }
+    f32 length = nDDOMath::getLength(mpModel->getWorldPos(), pPl->getWorldPos());
+    if (mRangeFar > length) {
+        mpModel->mpDDMrlMgr->requestMaterialMode(24u);
+    } else {
+        mpModel->mpDDMrlMgr->resetMaterialMode();
+    }
 }
 
 void cpOmBlink::updatePtr() {

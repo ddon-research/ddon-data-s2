@@ -274,10 +274,6 @@ inline cOmParam::cOmParam()
     }
 }
 
-inline cOmParam* rOmParam::getData(u32 Idx) {
-    return (Idx < mArray.length()) ? static_cast<cOmParam*>(mArray[Idx]) : nullptr;
-}
-
 inline bool rOmParam::saveData(MtDataWriter& out) {
     out.writeU32(mMagic);
     out.writeU16(cOmParam::DATA_VERSION);
@@ -296,6 +292,10 @@ inline bool rOmParam::saveData(MtDataWriter& out) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../XFramework/cResource.h"
+
+inline cOmParam* rOmParam::getData(u32 Idx) {
+    return static_cast<cOmParam*>(getDataBase(Idx));
+}
 
 inline void* rOmParam::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rOmParam::DTI)->memAlloc(sz, align, ::rOmParam::DTI.::MtDTI::getID());

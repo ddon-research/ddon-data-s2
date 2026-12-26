@@ -11,10 +11,15 @@
 class MtAllocator;
 class MtDTI;
 class MtPropertyList;
+class cConeVolume;
 class cDraw;
+class cPrim;
+class cSphereVolume;
+namespace nDraw { class Material; }
 class sGUI;
 class sGrass;
 class sRender;
+class sScene;
 
 // Declarations
 namespace nDraw { class Resource; }
@@ -30,12 +35,17 @@ using u32 = unsigned int;
 namespace nDraw {
     class Resource : public ::MtObject
     {
+        friend class ::cConeVolume;
         friend class ::cDraw;
+        friend class ::cPrim;
+        friend class ::cSphereVolume;
+        friend class nDraw::Material;
         friend class ::sGUI;
         friend class ::sGrass;
         friend class ::sRender;
 
         friend class Material;
+        friend class ::sScene;
     public:
         class MyDTI;
     public:
@@ -103,6 +113,16 @@ inline bool nDraw::Resource::isProtect() const {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline u32 nDraw::Resource::getCRC() const {
+    // unproven
+    return mCRC;
+}
+
+inline void nDraw::Resource::protect() {
+    // unproven
+    mRefFrame = mRenderFrame + mProtectFrame;
+}
 
 inline void nDraw::Resource::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nDraw::Resource::DTI)->memFree(p_addr);

@@ -20,8 +20,9 @@ void* cpKeepAtkAdjust::operator new(size_t sz, u32 align) {
 }
 
 cpKeepAtkAdjust::cpKeepAtkAdjust() {
-    DDON_STUB("cpKeepAtkAdjust::cpKeepAtkAdjust")
-    /* stub */
+    mNowIndex = 0;
+    mNowUniqueId = 0;
+    mActive = false;
 }
 
 cpKeepAtkAdjust::~cpKeepAtkAdjust() {
@@ -45,7 +46,6 @@ u16 cpKeepAtkAdjust::getCurrentUniqueId() {
 }
 
 void cpKeepAtkAdjust::setAtkAdjust(f32 atkRate, f32 blowRate, f32 shrinkRate) {
-    // Approximate from the ELF
     mActive = true;
     u32 t0 = mNowIndex;
     mKeepAtkAdjust[t0].mType = 0;
@@ -70,7 +70,6 @@ void cpKeepAtkAdjust::setMgcAdjust(f32 mgcRate) {
 }
 
 void cpKeepAtkAdjust::setMgcBowAdjust(f32 atkRate, f32 healRate, f32 ocdRate) {
-    // Approximate from the ELF
     mActive = true;
     u32 t0 = mNowIndex;
     mKeepAtkAdjust[t0].mType = 0;
@@ -83,33 +82,54 @@ void cpKeepAtkAdjust::setMgcBowAdjust(f32 atkRate, f32 healRate, f32 ocdRate) {
     mNowIndex = ((mNowIndex + 1u) <= 31u) ? (mNowIndex + 1u) : 0u;
 }
 
-__attribute__((weak)) f32 cpKeepAtkAdjust::getAtkRate(u16 uniqueId) const {
-    DDON_STUB("cpKeepAtkAdjust::getAtkRate")
-    return {};
+f32 cpKeepAtkAdjust::getAtkRate(u16 uniqueId) const {
+    const cAtkAdjust* pAdj = this->getAtkAdjust(uniqueId);
+    if (pAdj != nullptr && pAdj->mType == 0u) {
+        return pAdj->mAtkRate;
+    }
+    return 0.0f;
 }
 
-__attribute__((weak)) f32 cpKeepAtkAdjust::getMgcRate(u16 uniqueId) const {
-    DDON_STUB("cpKeepAtkAdjust::getMgcRate")
-    return {};
+f32 cpKeepAtkAdjust::getMgcRate(u16 uniqueId) const {
+    const cAtkAdjust* pAdj = this->getAtkAdjust(uniqueId);
+    if (pAdj != nullptr && pAdj->mType == 0u) {
+        return pAdj->mMgcRate;
+    }
+    return 0.0f;
 }
 
-__attribute__((weak)) f32 cpKeepAtkAdjust::getMgcBowAdjust(u16 uniqueId, u32 type) const {
-    DDON_STUB("cpKeepAtkAdjust::getMgcBowAdjust")
-    return {};
+f32 cpKeepAtkAdjust::getMgcBowAdjust(u16 uniqueId, u32 type) const {
+    const cAtkAdjust* pAdj = this->getAtkAdjust(uniqueId);
+    if (pAdj != nullptr) {
+        switch (type) {
+        case 0u:
+            return pAdj->mMgcBowMAtkRate;
+        case 1u:
+            return pAdj->mMgcBowHealRate;
+        case 2u:
+            return pAdj->mMgcBowOcdRate;
+        }
+    }
+    return 0.0f;
 }
 
-__attribute__((weak)) f32 cpKeepAtkAdjust::getBlowRate(u16 uniqueId) const {
-    DDON_STUB("cpKeepAtkAdjust::getBlowRate")
-    return {};
+f32 cpKeepAtkAdjust::getBlowRate(u16 uniqueId) const {
+    const cAtkAdjust* pAdj = this->getAtkAdjust(uniqueId);
+    if (pAdj != nullptr && pAdj->mType == 0u) {
+        return pAdj->mBlowRate;
+    }
+    return 0.0f;
 }
 
-__attribute__((weak)) f32 cpKeepAtkAdjust::getShrinkRate(u16 uniqueId) const {
-    DDON_STUB("cpKeepAtkAdjust::getShrinkRate")
-    return {};
+f32 cpKeepAtkAdjust::getShrinkRate(u16 uniqueId) const {
+    const cAtkAdjust* pAdj = this->getAtkAdjust(uniqueId);
+    if (pAdj != nullptr && pAdj->mType == 0u) {
+        return pAdj->mShrinkRate;
+    }
+    return 0.0f;
 }
 
 void cpKeepAtkAdjust::setOcdAdjust(f32 value, u32 type) {
-    // Approximate from the ELF
     mActive = true;
     u32 t0 = mNowIndex;
     mKeepAtkAdjust[t0].mType = type;
@@ -155,18 +175,31 @@ void cpKeepAtkAdjust::setOcdAdjust(f32 value, u32 type) {
     }
 }
 
-__attribute__((weak)) f32 cpKeepAtkAdjust::getOcdValue(u16 uniqueId, u32 type) const {
-    DDON_STUB("cpKeepAtkAdjust::getOcdValue")
-    return {};
+f32 cpKeepAtkAdjust::getOcdValue(u16 uniqueId, u32 type) const {
+    const cAtkAdjust* pAdj = this->getAtkAdjust(uniqueId);
+    if (pAdj != nullptr && pAdj->mType == type) {
+        switch (type) {
+        case 2u:
+            return pAdj->mPoisonValue;
+        case 3u:
+            return pAdj->mOilValue;
+        case 4u:
+            return pAdj->mSleepValue;
+        case 5u:
+            return pAdj->mSilentValue;
+        case 6u:
+            return pAdj->mSlowValue;
+        }
+    }
+    return 0.0f;
 }
 
 inline cpKeepAtkAdjust::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cpKeepAtkAdjust::MyDTI cpKeepAtkAdjust::DTI("cpKeepAtkAdjust", &::cpComponent::DTI, 2656ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cpKeepAtkAdjust::MyDTI::newInstance() const {
-    DDON_STUB("cpKeepAtkAdjust::MyDTI::newInstance")
-    return nullptr;
+MtObject* cpKeepAtkAdjust::MyDTI::newInstance() const {
+    return new (16u) cpKeepAtkAdjust;
 }
 
 const MtDTI& cpKeepAtkAdjust::cAtkAdjust::getDTI() const {

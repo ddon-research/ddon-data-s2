@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cpVibration.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -8,6 +9,9 @@
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
 #include "cpComponent.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/rVibration.h"
 #include "sArchiveManager.h"
 #include "sInputManager.h"
@@ -90,7 +94,6 @@ void cpVibration::setVibration(rVibration* pVibration, u32 ResType) {
 }
 
 void cpVibration::setVibrationByArc(ARC_TAGID ArchiveTagId, s32 SearchId, u32 ResType) {
-    // Approximate from the ELF
     if (ResType <= 3u) {
         if (mprVibration[ResType] != nullptr) {
             mprVibration[ResType]->cResource::release();
@@ -144,14 +147,62 @@ void cpVibration::reqVibration(u32 ResType, u32 ListNo, u32 Priority) {
         ListNo, Priority, *::new (t2) sVibration::VibFlag(sVibrationExt::getGamePadVibFlag()), mprVibration[ResType]);
 }
 
-__attribute__((weak)) void cpVibration::reqVibrationDistance(u32 ResType, u32 ListNo, u32 Priority) {
-    DDON_STUB("cpVibration::reqVibrationDistance")
-    /* stub */
+void cpVibration::reqVibrationDistance(u32 ResType, u32 ListNo, u32 Priority) {
+    if (sVibration::getInstance() == nullptr) {
+        return;
+    }
+    if (sSavedata::getInstance() != nullptr) {
+        if (!static_cast<sSavedataExt*>(sSavedata::getInstance())->getStorageData().mOptionSys.mPadVibration) {
+            return;
+        }
+    }
+    if (sInputManager::getInstance()->getInputMode() != 0) {
+        return;
+    }
+    if (ResType >= RESOURCE_TYPE_NUM) {
+        return;
+    }
+    if (mprVibration[ResType] == nullptr) {
+        return;
+    }
+    if (mpOwnerModel == nullptr) {
+        return;
+    }
+    sVibration* t0 = sVibration::getInstance();
+    const MtVector3& t1 = mpOwnerModel->getWorldPos();
+    alignas(sVibration::VibFlag) u8 t2[sizeof(sVibration::VibFlag)];
+    // workaround
+    (t0->*reinterpret_cast<s32 (sVibration::*)(u32, u32, const MtVector3&, uCoord*, s32, sVibration::VibFlag&, rVibration*)>(
+        static_cast<s32 (sVibration::*)(u32, u32, const MtVector3&, uCoord*, s32, sVibration::VibFlag, rVibration*)>(&sVibration::reqVib)))(
+        ListNo, Priority, t1, mpViewModel, -1, *::new (t2) sVibration::VibFlag(sVibrationExt::getGamePadVibFlag()), mprVibration[ResType]);
 }
 
-__attribute__((weak)) void cpVibration::reqVibrationPos(u32 ResType, u32 ListNo, const MtVector3& pos, u32 Priority) {
-    DDON_STUB("cpVibration::reqVibrationPos")
-    /* stub */
+void cpVibration::reqVibrationPos(u32 ResType, u32 ListNo, const MtVector3& pos, u32 Priority) {
+    if (sVibration::getInstance() == nullptr) {
+        return;
+    }
+    if (sSavedata::getInstance() != nullptr) {
+        if (!static_cast<sSavedataExt*>(sSavedata::getInstance())->getStorageData().mOptionSys.mPadVibration) {
+            return;
+        }
+    }
+    if (sInputManager::getInstance()->getInputMode() != 0) {
+        return;
+    }
+    if (ResType >= RESOURCE_TYPE_NUM) {
+        return;
+    }
+    if (mprVibration[ResType] == nullptr) {
+        return;
+    }
+    if (mpOwnerModel == nullptr) {
+        return;
+    }
+    alignas(sVibration::VibFlag) u8 t2[sizeof(sVibration::VibFlag)];
+    // workaround
+    (sVibration::getInstance()->*reinterpret_cast<s32 (sVibration::*)(u32, u32, const MtVector3&, uCoord*, s32, sVibration::VibFlag&, rVibration*)>(
+        static_cast<s32 (sVibration::*)(u32, u32, const MtVector3&, uCoord*, s32, sVibration::VibFlag, rVibration*)>(&sVibration::reqVib)))(
+        ListNo, Priority, pos, mpOwnerModel, -1, *::new (t2) sVibration::VibFlag(sVibrationExt::getGamePadVibFlag()), mprVibration[ResType]);
 }
 
 __attribute__((weak)) void cpVibration::updateSequence() {

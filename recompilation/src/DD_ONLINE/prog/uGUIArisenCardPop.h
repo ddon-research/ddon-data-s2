@@ -371,6 +371,51 @@ inline uGUIArisenCardPop::cScrollListInfo::cScrollListInfo() : uGUIBase::cScroll
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void uGUIArisenCardPop::initListFocus() {
+    cGUIInstAnimation* pinst = nullptr;
+    for (u32 idx = 0; idx < LIST_MAX; idx++) {
+        pinst = static_cast<cGUIInstAnimation*>(mDispList[idx].mpInstPointerTarget);
+        if (pinst != nullptr) {
+            pinst->setSequenceId(1);
+        }
+    }
+    cScrollDispList* pdisp = static_cast<cScrollDispList*>(mScrollList.getCurrentItem());
+    if (pdisp != nullptr) {
+        pinst = static_cast<cGUIInstAnimation*>(pdisp->mpInstPointerTarget);
+        if (pinst != nullptr) {
+            pinst->setSequenceId(4);
+        }
+    }
+}
+
+inline void uGUIArisenCardPop::setBGFocus() {
+    cGUIInstAnimation* pinst = nullptr;
+    for (u32 idx = 0; idx < LIST_MAX; idx++) {
+        pinst = static_cast<cGUIInstAnimation*>(mDispBG[idx].mpInstPointerTarget);
+        if (pinst != nullptr) {
+            pinst->setSequenceId(1);
+        }
+    }
+    cScrollDispList* pdisp = static_cast<cScrollDispList*>(mScrollBG.getCurrentItem());
+    if (pdisp != nullptr) {
+        pinst = static_cast<cGUIInstAnimation*>(pdisp->mpInstPointerTarget);
+        if (pinst != nullptr) {
+            pinst->setSequenceId(4);
+        }
+    }
+    mScrollBG.setAutoDispPointer(true);
+}
+
+inline uGUIArisenCardPop::cScrollListInfo::cScrollListInfo(f32 Top, f32 Bottom, u32 Index, u32 MsgId) : uGUIBase::cScrollListInfoBase(Top, Bottom) {
+    mIndex = Index;
+    mMsgId = MsgId;
+}
+
+inline MtAllocator* uGUIArisenCardPop::cScrollListInfo::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
 inline MtAllocator* uGUIArisenCardPop::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIArisenCardPop::DTI);
 }

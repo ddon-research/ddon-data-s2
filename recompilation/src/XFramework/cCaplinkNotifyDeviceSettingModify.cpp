@@ -38,14 +38,73 @@ nCaplink::NotifyDeviceSettingModifyReqCtx::NotifyDeviceSettingModifyReqCtx(s8 al
     mGame = game;
 }
 
-__attribute__((weak)) void nCaplink::NotifyDeviceSettingModifyReqCtx::update() {
-    DDON_STUB("nCaplink::NotifyDeviceSettingModifyReqCtx::update")
-    /* stub */
+void nCaplink::NotifyDeviceSettingModifyReqCtx::update() {
+    nCaplink::HttpRequestContext::update();
+    switch (mHttpClientListener.getStatus()) {
+    case HttpClientListener::STATUS_FIN: {
+        MtString str;
+        s32 ret = nCaplink::Object::decryptString(str, mHttpClientListener.getRecieveStr(), nCaplink::Object::getCommonKey());
+        if (ret != 0) {
+            nCaplink::NotifyDeviceSettingModifyAns* pListener = static_cast<nCaplink::NotifyDeviceSettingModifyAns*>(mpListener);
+            if (pListener != nullptr) {
+                pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                pListener->setError(3, ret, "decryptString unknown error.");
+            }
+        } else {
+            MtMemoryStream stream(const_cast<char*>(str.ptr()), str.length(), 1);
+            MtJsonReader json_reader(stream);
+            nCaplink::NotifyDeviceSettingModifyReqCtx::JsonParser parser;
+            parser.setParent(this);
+            json_reader.parse(parser);
+            nCaplink::NotifyDeviceSettingModifyAns* pListener = static_cast<nCaplink::NotifyDeviceSettingModifyAns*>(mpListener);
+            if (pListener != nullptr) {
+                if (mCode == 20000) {
+                    pListener->setStatus(nCaplink::ContextListener::STATUS_FINISH);
+                } else {
+                    pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                    pListener->setError(2, mCode, mDetailMessage.ptr());
+                }
+            }
+        }
+        mIsInProgress = false;
+        break;
+    }
+    case HttpClientListener::STATUS_ERROR: {
+        nCaplink::NotifyDeviceSettingModifyAns* pListener = static_cast<nCaplink::NotifyDeviceSettingModifyAns*>(mpListener);
+        if (pListener != nullptr) {
+            pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+            pListener->setError(0, mHttpClientListener.getError(), "cHttpClient Error.");
+        }
+        mIsInProgress = false;
+        break;
+    }
+    case HttpClientListener::STATUS_MAINTENANCE: {
+        nCaplink::NotifyDeviceSettingModifyAns* pListener = static_cast<nCaplink::NotifyDeviceSettingModifyAns*>(mpListener);
+        if (pListener != nullptr) {
+            pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+            pListener->setError(2, 9000, "Caplink Maintenance.");
+        }
+        mIsInProgress = false;
+        break;
+    }
+    }
 }
 
-__attribute__((weak)) void nCaplink::NotifyDeviceSettingModifyReqCtx::request() {
-    DDON_STUB("nCaplink::NotifyDeviceSettingModifyReqCtx::request")
-    /* stub */
+void nCaplink::NotifyDeviceSettingModifyReqCtx::request() {
+    mResultCode = 0;
+    if (mpHttpClient != nullptr) {
+        MtString data;
+        data.format("all=%d&profile=%d&friend=%d&timeline=%d&chat=%d&game=%d", mAll, mProfile, mFriend, mTimeline, mChat, mGame);
+        s32 ret = mpHttpClient->sendRequest(&mHttpClientListener, nCaplink::Object::sCaplinkUrl, makeRequestBody("/notify/device/setting/modify", data), cHttpClient::METHOD_GET, nullptr, nullptr, 0);
+        if (ret != 0) {
+            nCaplink::NotifyDeviceSettingModifyAns* pListener = static_cast<nCaplink::NotifyDeviceSettingModifyAns*>(mpListener);
+            if (pListener != nullptr) {
+                pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                pListener->setError(0, ret, "http send error.");
+            }
+            mIsInProgress = false;
+        }
+    }
 }
 
 inline nCaplink::NotifyDeviceSettingModifyReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -71,7 +130,7 @@ void nCaplink::NotifyDeviceSettingModifyReqCtx::JsonParser::fieldName(MT_CTSTR c
     }
 }
 
-__attribute__((weak)) void nCaplink::NotifyDeviceSettingModifyReqCtx::JsonParser::string(MT_CTSTR chars, const u32 length) {
+void nCaplink::NotifyDeviceSettingModifyReqCtx::JsonParser::string(MT_CTSTR chars, const u32 length) {
     if (!mbDetailMessage) {
         return;
     }
@@ -82,7 +141,7 @@ __attribute__((weak)) void nCaplink::NotifyDeviceSettingModifyReqCtx::JsonParser
     t1->mDetailMessage = t2;
 }
 
-__attribute__((weak)) void nCaplink::NotifyDeviceSettingModifyReqCtx::JsonParser::number(u64 value) {
+void nCaplink::NotifyDeviceSettingModifyReqCtx::JsonParser::number(u64 value) {
 }
 
 void nCaplink::NotifyDeviceSettingModifyReqCtx::JsonParser::number(s64 value) {
@@ -92,6 +151,6 @@ void nCaplink::NotifyDeviceSettingModifyReqCtx::JsonParser::number(s64 value) {
     mpParent->mCode = static_cast<s32>(static_cast<unsigned int>(value));
 }
 
-__attribute__((weak)) void nCaplink::NotifyDeviceSettingModifyReqCtx::JsonParser::number(f64 value) {
+void nCaplink::NotifyDeviceSettingModifyReqCtx::JsonParser::number(f64 value) {
 }
 

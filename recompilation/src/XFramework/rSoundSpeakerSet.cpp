@@ -12,6 +12,7 @@
 #include "../MT/MtPropertyList.h"
 #include "../MT/MtSerializer.h"
 #include "cResource.h"
+#include "../generated/shared/nSound.constants.h"
 #include "rSoundDirectionalCurve.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
@@ -76,9 +77,83 @@ MT_CTSTR rSoundSpeakerSetXml::getExt() const {
     return "sssr.xml";
 }
 
-__attribute__((weak)) MtVector4 rSoundSpeakerSetXml::getPositionAndIntensity(void* pSpeakerSet, u32 spk_num, const MtMatrix& lmtx, const MtMatrix& smtx, const MtVector3& listenerPos) {
-    DDON_STUB("rSoundSpeakerSetXml::getPositionAndIntensity")
-    __builtin_unreachable();
+MtVector4 rSoundSpeakerSetXml::getPositionAndIntensity(void* pSpeakerSet, u32 spk_num, const MtMatrix& lmtx, const MtMatrix& smtx, const MtVector3& listenerPos) {
+    SpeakerSet* pspk_set = static_cast<SpeakerSet*>(pSpeakerSet);
+    if (pspk_set == nullptr) {
+        return MtVector4::Identity;
+    }
+    if (spk_num >= pspk_set->mSpeakerNum) {
+        return MtVector4::Identity;
+    }
+    
+    MtVector3 pos = MtVector3::Zero;
+    f32 it = 1.0f;
+    Speaker& spk = pspk_set->mpSpeaker[spk_num];
+    if (spk.mpDirectionalCurve != nullptr) {
+        MtMatrix mat;
+        MtMatrix rot_mat;
+        switch (pspk_set->mCoordinate) {
+        case C_LISTENER:
+            pos = spk.mPosition;
+            rot_mat.setRotateY(spk.mOrientation.y);
+            break;
+        case C_WORLD:
+            pos = MtVector3(spk.mPosition).transform(lmtx);
+            rot_mat.setRotateXYZ(spk.mOrientation);
+            rot_mat = rot_mat * lmtx;
+            break;
+        case C_LOCAL:
+            mat = smtx * lmtx;
+            pos = MtVector3(spk.mPosition).transform(mat);
+            rot_mat.setRotateXYZ(spk.mOrientation);
+            rot_mat = rot_mat * mat;
+            break;
+        case C_FIXED_ORIENTATION: {
+            MtVector4 offsetPos(smtx.m[3].x - listenerPos.x, smtx.m[3].y - listenerPos.y, smtx.m[3].z - listenerPos.z, 0.0f);
+            f32 angle = atan2f(-offsetPos.x, -offsetPos.z);
+            mat = smtx * lmtx;
+            mat.setRotateY(angle);
+            pos = MtVector4(spk.mPosition, 1.0f).transform(mat);
+            pos += MtVector3(offsetPos);
+            rot_mat.setRotateXYZ(spk.mOrientation);
+            rot_mat = rot_mat * mat;
+            break;
+        }
+        }
+    
+        if (pos.lengthSq() < 1.1920929e-07f) {
+            it = 1.0f;
+        } else {
+            MtVector3 dir = pos.normalize();
+            MtVector3 ldir = MtVector3::AxisZ.transformNormal(rot_mat);
+            f32 cos_theta = dir.innerProduct(-ldir);
+            it = getDirectionalIntensity(spk.mpDirectionalCurve, cos_theta);
+        }
+    }
+    
+    switch (pspk_set->mCoordinate) {
+    case C_LISTENER:
+        pos = MtVector3(-spk.mPosition.x, spk.mPosition.y, -spk.mPosition.z);
+        break;
+    case C_FIXED_ORIENTATION: {
+        MtMatrix mat;
+        MtVector4 offsetPos(smtx.m[3].x - listenerPos.x, smtx.m[3].y - listenerPos.y, smtx.m[3].z - listenerPos.z, 0.0f);
+        f32 angle = atan2f(offsetPos.x, offsetPos.z);
+        mat = smtx * lmtx;
+        mat.setRotateY(angle);
+        pos = MtVector3(spk.mPosition).transform(mat);
+        pos += MtVector3(offsetPos);
+        break;
+    }
+    case C_WORLD:
+        pos = spk.mPosition;
+        break;
+    case C_LOCAL:
+        pos = MtVector3(spk.mPosition).transform(smtx);
+        break;
+    }
+    
+    return MtVector4(pos, it);
 }
 
 __attribute__((weak)) f32 rSoundSpeakerSetXml::getDirectionalIntensity(rSoundSpeakerSetXml::DirectionalCurve* pCurve, f32 cos_theta) {
@@ -90,8 +165,23 @@ inline rSoundSpeakerSetXml::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 
 rSoundSpeakerSetXml::MyDTI rSoundSpeakerSetXml::DTI("rSoundSpeakerSetXml", &::cResource::DTI, 368ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* rSoundSpeakerSetXml::MyDTI::newInstance() const {
-    DDON_STUB("rSoundSpeakerSetXml::MyDTI::newInstance")
-    return nullptr;
+MtObject* rSoundSpeakerSetXml::MyDTI::newInstance() const {
+    return new (16u) rSoundSpeakerSetXml;
+}
+
+inline void* rSoundSpeakerSetXml::operator new(size_t sz, u32 align) {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::rSoundSpeakerSetXml::DTI)->memAlloc(sz, align, ::rSoundSpeakerSetXml::DTI.getID());
+}
+
+inline rSoundSpeakerSetXml::rSoundSpeakerSetXml() {
+    mAttr = ATTR_SAVEABLE | ATTR_CREATABLE;
+    mCoordinate = C_LISTENER;
+    mSpeakerSetting = SP_NONE;
+    for (u32 i = 0; i < mMaxSpeakerNum; i++) {
+        mSpeakerPosition[i] = MtVector3::Zero;
+        mSpeakerOrientation[i] = MtVector3::Zero;
+        mpDirectionalCurve[i] = nullptr;
+    }
 }
 

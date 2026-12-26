@@ -11,6 +11,7 @@
 class MtAllocator;
 class MtDTI;
 class cContextInstChar;
+class cCorePointInfo;
 
 // Declarations
 class cCorePointMsg;
@@ -29,6 +30,7 @@ using u32 = unsigned int;
 class cCorePointMsg : public MtObject
 {
     friend class cContextInstChar;
+    friend class cCorePointInfo;
 public:
     class MyDTI;
 public:

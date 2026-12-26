@@ -1,12 +1,12 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <stdio.h>
+#include <system_error>
 #include "uHumanEnemy.h"
 #include "Protocol/PacketData/Enemy.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../XFramework/cAIPathTrace.h"
 #include "cComponentManager.h"
@@ -17,6 +17,7 @@
 #include "cHitInfoAfter.h"
 #include "cOcdBase.h"
 #include "cOcdDamageInfo.h"
+#include "cOcdInfo.h"
 #include "cParentRegionStatus.h"
 #include "../../XFramework/cResource.h"
 #include "cThinkMgr.h"
@@ -49,9 +50,12 @@
 #include "nDDOUtility.h"
 #include "nEnemyID.h"
 #include "../../generated/shared/nErosionEnemyBase.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "../../generated/shared/nHuman.h"
 #include "nHumanMsg.h"
 #include "nJobParam.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rAIPawnEmParam.h"
 #include "rArchiveListArray.h"
 #include "rAttackParam.h"
@@ -88,6 +92,14 @@
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
+
+extern cOcdInfo HumanBadStatusList[31];
+extern cOcdInfo HumanEnchantList[5];
+extern cOcdInfo HumanGoodStatusList[27];
+extern cOcdInfo HumanOriginalList[9];
+using MT_CHAR = char;
+using MT_CTSTR = const MT_CHAR*;
+namespace nEnemy { extern const MT_CTSTR EM_RES_SEARCH_NAME[122]; }
 
 const MtDTI& uHumanEnemy::getDTI() const {
     return uHumanEnemy::DTI;
@@ -208,23 +220,246 @@ void uHumanEnemy::updateEfcHandle() {
     mpEmEffect = nullptr;
 }
 
-__attribute__((weak)) void uHumanEnemy::setupBeforeContext(bool initSet) {
-    DDON_STUB("uHumanEnemy::setupBeforeContext")
-    /* stub */
+void uHumanEnemy::setupBeforeContext(bool initSet) {
+    this->uHuman::setupBeforeContext(initSet);
+    if (getOcdCtrlPtr() != nullptr) {
+        getOcdCtrlPtr()->setOcdList(0u, HumanGoodStatusList, 27u);
+        getOcdCtrlPtr()->setOcdList(2u, HumanEnchantList, 5u);
+        getOcdCtrlPtr()->setOcdList(3u, HumanOriginalList, 9u);
+        getOcdCtrlPtr()->setOcdList(1u, HumanBadStatusList, 31u);
+        rOcdStatusParamRes* pOcdCommonRes = sObjCondition::getInstance()->getOcdStatusCommonRes(sObjCondition::OCD_COMMON_HMEM);
+        if (pOcdCommonRes != nullptr) {
+            getOcdCtrlPtr()->setStatusCommonParamRes(pOcdCommonRes);
+        }
+    }
+    MT_CHAR alt_path_tmp[64];
+    MT_CTSTR alt_path = nEnemy::makeAltPath(mEnemyID, alt_path_tmp);
+    u32 tag_id = rArchiveListArray::convTagId(alt_path);
+    registResource(initSet, tag_id);
+    cpErosionEnemySmall* pErosionEnemy = getErosionEnemySmall();
+    if (pErosionEnemy == nullptr) {
+        return;
+    }
+    pErosionEnemy->setupBeforeContext(initSet);
 }
 
 void uHumanEnemy::draw(cDraw* pDraw) {
     this->uHuman::draw(pDraw);
 }
 
-__attribute__((weak)) void uHumanEnemy::registResource(bool initSet, u32 tagId) {
-    DDON_STUB("uHumanEnemy::registResource")
-    /* stub */
+void uHumanEnemy::registResource(bool initSet, u32 tagId) {
+    for (u32 i = 0; i != 122; i = i + 1u) {
+        ARC_SEARCHID t0 = rArchiveListArray::convSearchId(nEnemy::EM_RES_SEARCH_NAME[i]);
+        if (sArchiveManager::getInstance()->isEnableArcRes(tagId, t0)) {
+            cResource* t1 = sArchiveManager::getInstance()->createRes(tagId, t0, 1u, false);
+            registResourceCore(i, t1, false);
+            if (t1 != nullptr) {
+                t1->release();
+            }
+        }
+    }
+    cpComponent* t2 = mComponentMgr.find(cpMotionSe::DTI, true);
+    if (t2 != nullptr) {
+        if (static_cast<sSoundExt*>(sSound::getInstance())->getEnemyShareSeResource() != nullptr) {
+            static_cast<cpMotionSe*>(t2)->setRequest(static_cast<sSoundExt*>(sSound::getInstance())->getEnemyShareSeResource(), 14u);
+        }
+    }
 }
 
-__attribute__((weak)) void uHumanEnemy::registResourceCore(u32 resType, cResource* pResource, bool initSet) {
-    DDON_STUB("uHumanEnemy::registResourceCore")
-    /* stub */
+void uHumanEnemy::registResourceCore(u32 resType, cResource* pResource, bool initSet) {
+    if (pResource == nullptr) {
+        return;
+    }
+    if (static_cast<int>(resType) <= 113) {
+        if (static_cast<int>(resType) <= 102) {
+            if (static_cast<int>(resType) <= 90) {
+                if (static_cast<int>(resType) <= 29) {
+                    switch (resType - 2u) {
+                        case 0:
+                        {
+                            mprHmEmComMotion = static_cast<rMotionList*>(pResource);
+                            pResource->addRef();
+                            break;
+                        }
+                        case 1:
+                        {
+                            mprHmEmAtkMotion = static_cast<rMotionList*>(pResource);
+                            pResource->addRef();
+                            break;
+                        }
+                        case 4:
+                        {
+                            setMotionList(static_cast<rMotionList*>(pResource), 5u);
+                            break;
+                        }
+                        case 5:
+                        {
+                            setMotionList(static_cast<rMotionList*>(pResource), 9u);
+                            break;
+                        }
+                        default:
+                        {
+                            break;
+                        }
+                    }
+                } else {
+                    if (static_cast<int>(resType) <= 75) {
+                        if (static_cast<int>(resType) <= 50) {
+                            switch (resType - 30u) {
+                                case 0:
+                                {
+                                    cpPawnThink* p_comp = static_cast<cpPawnThink*>(mComponentMgr.getRootComponent()->find(cpPawnThink::DTI, true, true));
+                                    rAIPawnEmParam* p_ai_pw_em_prm = reinterpret_cast<rAIPawnEmParam*>(p_comp);
+                                    cpAIPawnEmChecker* p_ai_pawn_em_checker = reinterpret_cast<cpAIPawnEmChecker*>(p_comp);
+                                    p_comp->mcThink.mcThinkTblList.setThinkTblList(static_cast<rkThinkData*>(pResource));
+                                    u32 start_think_tbl = mThinkTbl_Select;
+                                    p_comp->mcThink.setThinkTbl(static_cast<s32>(start_think_tbl), true);
+                                    p_comp->mcThink.setResetThinkTbl(static_cast<s32>(start_think_tbl));
+                                    p_comp->mcThink.setMainThinkTbl(static_cast<s32>(start_think_tbl));
+                                    break;
+                                }
+                                case 2:
+                                {
+                                    if (getObjCollisionPtr() != nullptr) {
+                                        getObjCollisionPtr()->setResource(static_cast<rObjCollision*>(pResource), 14u);
+                                    }
+                                    break;
+                                }
+                                case 3:
+                                {
+                                    cpObjCollisionBase* t2 = getObjCollisionPtr();
+                                    if (t2 != nullptr) {
+                                        t2->setResource(static_cast<rObjCollision*>(pResource), nErosionEnemyBase::getErosionColBank(static_cast<uDDOModel*>(this)));
+                                    }
+                                    break;
+                                }
+                                case 8:
+                                {
+                                    mprHmEmPRegion = static_cast<rParentRegionStatusParam*>(pResource);
+                                    pResource->addRef();
+                                    break;
+                                }
+                                default:
+                                {
+                                    break;
+                                }
+                            }
+                        } else {
+                            switch (resType - 51u) {
+                                case 0:
+                                {
+                                    mprHmEmShlParamList = static_cast<rShlParamList*>(pResource);
+                                    pResource->addRef();
+                                    break;
+                                }
+                                case 4:
+                                {
+                                    if (getCatchCtrlPtr() != nullptr) {
+                                        getCatchCtrlPtr()->setResource(static_cast<rCatchInfoParam*>(pResource));
+                                    }
+                                    break;
+                                }
+                                case 5:
+                                {
+                                    if (getCatchCtrlPtr() != nullptr) {
+                                        getCatchCtrlPtr()->setResource(static_cast<rCaughtInfoParam*>(pResource));
+                                    }
+                                    break;
+                                }
+                                case 7:
+                                {
+                                    cpComponent* t3 = mComponentMgr.find(cpMotionSe::DTI, true);
+                                    if (t3 != nullptr) {
+                                        static_cast<cpMotionSe*>(t3)->setRequest(static_cast<rSoundRequest*>(pResource), 11u);
+                                    }
+                                    break;
+                                }
+                                case 8:
+                                {
+                                    cpComponent* t1 = mComponentMgr.find(cpMotionSe::DTI, true);
+                                    if (t1 != nullptr) {
+                                        static_cast<cpMotionSe*>(t1)->setRequest(static_cast<rSoundRequest*>(pResource), 1u);
+                                    }
+                                    break;
+                                }
+                                case 9:
+                                {
+                                    cpComponent* t1 = mComponentMgr.find(cpMotionSe::DTI, true);
+                                    if (t1 != nullptr) {
+                                        static_cast<cpMotionSe*>(t1)->setRequest(static_cast<rSoundRequest*>(pResource), 1u);
+                                    }
+                                    break;
+                                }
+                                case 10:
+                                {
+                                    cpComponent* t1 = mComponentMgr.find(cpMotionSe::DTI, true);
+                                    if (t1 != nullptr) {
+                                        static_cast<cpMotionSe*>(t1)->setRequest(static_cast<rSoundRequest*>(pResource), 1u);
+                                    }
+                                    break;
+                                }
+                                case 11:
+                                {
+                                    cpComponent* t4 = mComponentMgr.find(cpMotionSe::DTI, true);
+                                    if (t4 != nullptr) {
+                                        static_cast<cpMotionSe*>(t4)->setMotionSe(static_cast<rSoundMotionSe*>(pResource));
+                                    }
+                                    break;
+                                }
+                                case 13:
+                                {
+                                    if (mpEffectProvider != nullptr) {
+                                        mpEffectProvider->setResource(static_cast<rEffectProvider*>(pResource), cpEffectProvider::EPV_TYPE_ORIGINAL);
+                                    }
+                                    break;
+                                }
+                                case 18:
+                                {
+                                    if (getOcdCtrlPtr() != nullptr) {
+                                        getOcdCtrlPtr()->setStatusParamRes(static_cast<rOcdStatusParamRes*>(pResource));
+                                    }
+                                    break;
+                                }
+                                default:
+                                {
+                                    break;
+                                }
+                            }
+                        }
+                    } else {
+                        if (resType == 76) {
+                            cpComponent* t0 = mComponentMgr.find(cpAIPawnEmChecker::DTI, true);
+                            if (t0 != nullptr) {
+                                cpAIPawnEmChecker* p_ai_pawn_em_checker = static_cast<cpAIPawnEmChecker*>(t0);
+                                p_ai_pawn_em_checker->mpEmParam.setPtr(static_cast<rAIPawnEmParam*>(pResource));
+                            }
+                        } else {
+                            if (resType == 77) {
+                                mprHumanEnemyParam = static_cast<rHumanEnemyParam*>(pResource);
+                                setHumanEnemyParam();
+                                pResource->addRef();
+                            }
+                        }
+                    }
+                }
+            } else {
+                if (resType == 91) {
+                    setMagicChantParam(static_cast<rMagicChantParam*>(pResource));
+                }
+            }
+        } else {
+            if (resType == 103) {
+                mprHmEmCRegion = static_cast<rChildRegionStatusParam*>(pResource);
+                pResource->addRef();
+            }
+        }
+    } else {
+        if (resType == 114) {
+            if (getErosionEnemySmall() != nullptr) {
+                getErosionEnemySmall()->setErosionSoundRes(static_cast<rSoundRequest*>(pResource));
+            }
+        }
+    }
 }
 
 void uHumanEnemy::setEnemyEnumID(nEnemy::ENEMY_ID id) {
@@ -241,9 +476,213 @@ u32 uHumanEnemy::getEnemyID() const {
     return mEnemyID;
 }
 
-__attribute__((weak)) nHuman::JOB_ENUM uHumanEnemy::getJobIDFromEmID(u32 emID) {
-    DDON_STUB("uHumanEnemy::getJobIDFromEmID")
-    return {};
+nHuman::JOB_ENUM uHumanEnemy::getJobIDFromEmID(u32 emID) {
+    switch (emID - 0x11000u) {
+        case 0:
+        {
+            return nHuman::JOB_ID_TOP;
+        }
+        case 1:
+        {
+            return nHuman::JOB_ID_02;
+        }
+        case 2:
+        {
+            return nHuman::JOB_ID_03;
+        }
+        case 3:
+        {
+            return nHuman::JOB_ID_04;
+        }
+        case 4:
+        {
+            return nHuman::JOB_ID_05;
+        }
+        case 5:
+        {
+            return nHuman::JOB_ID_06;
+        }
+        case 6:
+        {
+            return nHuman::JOB_ID_07;
+        }
+        case 17:
+        {
+            return nHuman::JOB_ID_02;
+        }
+        case 18:
+        {
+            return nHuman::JOB_ID_03;
+        }
+        case 19:
+        {
+            return nHuman::JOB_ID_04;
+        }
+        case 20:
+        {
+            return nHuman::JOB_ID_05;
+        }
+        case 21:
+        {
+            return nHuman::JOB_ID_06;
+        }
+        case 22:
+        {
+            return nHuman::JOB_ID_07;
+        }
+        case 33:
+        {
+            return nHuman::JOB_ID_02;
+        }
+        case 34:
+        {
+            return nHuman::JOB_ID_03;
+        }
+        case 35:
+        {
+            return nHuman::JOB_ID_04;
+        }
+        case 36:
+        {
+            return nHuman::JOB_ID_05;
+        }
+        case 37:
+        {
+            return nHuman::JOB_ID_06;
+        }
+        case 38:
+        {
+            return nHuman::JOB_ID_07;
+        }
+        case 39:
+        {
+            return nHuman::JOB_ID_08;
+        }
+        case 40:
+        {
+            return nHuman::JOB_ID_09;
+        }
+        case 49:
+        {
+            return nHuman::JOB_ID_03;
+        }
+        case 50:
+        {
+            return nHuman::JOB_ID_04;
+        }
+        case 51:
+        {
+            return nHuman::JOB_ID_06;
+        }
+        case 52:
+        {
+            return nHuman::JOB_ID_07;
+        }
+        case 53:
+        {
+            return nHuman::JOB_ID_09;
+        }
+        case 64:
+        {
+            return nHuman::JOB_ID_03;
+        }
+        case 65:
+        {
+            return nHuman::JOB_ID_06;
+        }
+        case 67:
+        {
+            return nHuman::JOB_ID_03;
+        }
+        case 81:
+        {
+            return nHuman::JOB_ID_02;
+        }
+        case 82:
+        {
+            return nHuman::JOB_ID_03;
+        }
+        case 83:
+        {
+            return nHuman::JOB_ID_04;
+        }
+        case 84:
+        {
+            return nHuman::JOB_ID_05;
+        }
+        case 85:
+        {
+            return nHuman::JOB_ID_06;
+        }
+        case 86:
+        {
+            return nHuman::JOB_ID_07;
+        }
+        case 87:
+        {
+            return nHuman::JOB_ID_08;
+        }
+        case 88:
+        {
+            return nHuman::JOB_ID_09;
+        }
+        case 97:
+        {
+            return nHuman::JOB_ID_02;
+        }
+        case 98:
+        {
+            return nHuman::JOB_ID_03;
+        }
+        case 99:
+        {
+            return nHuman::JOB_ID_04;
+        }
+        case 100:
+        {
+            return nHuman::JOB_ID_05;
+        }
+        case 101:
+        {
+            return nHuman::JOB_ID_06;
+        }
+        case 102:
+        {
+            return nHuman::JOB_ID_07;
+        }
+        case 103:
+        {
+            return nHuman::JOB_ID_08;
+        }
+        case 113:
+        {
+            return nHuman::JOB_ID_02;
+        }
+        case 114:
+        {
+            return nHuman::JOB_ID_03;
+        }
+        case 115:
+        {
+            return nHuman::JOB_ID_04;
+        }
+        case 116:
+        {
+            return nHuman::JOB_ID_05;
+        }
+        case 117:
+        {
+            return nHuman::JOB_ID_06;
+        }
+        case 118:
+        {
+            return nHuman::JOB_ID_07;
+        }
+        default:
+        {
+            return nHuman::JOB_ID_TOP;
+        }
+    }
 }
 
 u32 uHumanEnemy::getThinkMode() {
@@ -258,7 +697,7 @@ cEvaluationName::cEvaluation* uHumanEnemy::getEvaluation() {
     return (getPawnThinkPtr() == nullptr) ? static_cast<cEvaluationName::cEvaluation*>(nullptr) : (&getPawnThinkPtr()->mcEvaluation);
 }
 
-__attribute__((weak)) void uHumanEnemy::createComponent() {
+void uHumanEnemy::createComponent() {
     cpAISensor* p_comp_sensor = new (16u) cpAISensor;
     if (p_comp_sensor) {
         p_comp_sensor->setParent(mComponentMgr.getRootComponent());
@@ -353,7 +792,6 @@ void uHumanEnemy::callbackDamageAfter_calc(cHitInfoAfter* pHitInfo) {
 }
 
 void uHumanEnemy::callbackShrink(cHitInfoAfter* pHitInfo) {
-    // Approximate from the ELF
     if (isMaster()) {
         mShrinkCnt = mShrinkCnt + 1u;
         mShrinkCntResetTimer = 300.0f;
@@ -418,14 +856,36 @@ void uHumanEnemy::makeDamageAttackInfo(cHitInfoAfter* pHitInfo) {
     pHitInfo->mCommonInfo.mpAttackParam->mHitSlowRate = 0.0f;
 }
 
-__attribute__((weak)) void uHumanEnemy::makeOcdAttackInfo(cHitInfoAfter* pHitInfo) {
-    DDON_STUB("uHumanEnemy::makeOcdAttackInfo")
-    /* stub */
+void uHumanEnemy::makeOcdAttackInfo(cHitInfoAfter* pHitInfo) {
+    uHuman::makeOcdAttackInfo(pHitInfo);
+    const cDmJobAdjParam* pParam = static_cast<sObjCollision*>(sObjCollision::getInstance())->getDmJobAdjParam(getJob());
+    f32 rate = 1.0f;
+    if (pParam != nullptr) {
+        rate = pParam->mHumanEmOcdAdj;
+    }
+    f32 adj = 1.0f - rate;
+    for (u32 i = 0; i < 31; i++) {
+        cOcdDamageInfo::stDamageData* pData = pHitInfo->mOcdDamageInfo.getOcdDataFromUID((i | 0x1000) + 1);
+        if (pData != nullptr) {
+            pData->addOcdAttackAdj(static_cast<nObjCollision::OCD_ATTACK_ADJ_TYPE>(0), -adj);
+        }
+    }
 }
 
-__attribute__((weak)) void uHumanEnemy::makeOcdAttackInfoShl(cHitInfoAfter* pHitInfo) {
-    DDON_STUB("uHumanEnemy::makeOcdAttackInfoShl")
-    /* stub */
+void uHumanEnemy::makeOcdAttackInfoShl(cHitInfoAfter* pHitInfo) {
+    uHuman::makeOcdAttackInfoShl(pHitInfo);
+    f32 ocdAdj = 1.0f;
+    const cDmJobAdjParam* pAdjData = sObjCollision::getInstance()->getDmJobAdjParam(getJob());
+    if (pAdjData != nullptr) {
+        ocdAdj = pAdjData->mHumanEmOcdAdj;
+    }
+    for (u32 i = 0; i < 31u; i++) {
+        u32 OcdUID = (i | 4096u) + 1u;
+        cOcdDamageInfo::stDamageData* pData = pHitInfo->mOcdDamageInfo.getOcdDataFromUID(OcdUID);
+        if (pData != nullptr) {
+            pData->addOcdAttackAdj(nObjCollision::OCD_ATTACK_ADJ_ABILITY, -(1.0f - ocdAdj));
+        }
+    }
 }
 
 u32 uHumanEnemy::replaceCollisionAttr(u32 attr, const cCollNode* pCollNode) {
@@ -437,8 +897,7 @@ inline uHumanEnemy::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u3
 
 uHumanEnemy::MyDTI uHumanEnemy::DTI("uHumanEnemy", &::uHuman::DTI, 14320ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uHumanEnemy::MyDTI::newInstance() const {
-    DDON_STUB("uHumanEnemy::MyDTI::newInstance")
-    return nullptr;
+MtObject* uHumanEnemy::MyDTI::newInstance() const {
+    return new (16u) uHumanEnemy;
 }
 

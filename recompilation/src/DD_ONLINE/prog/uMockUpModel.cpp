@@ -3,14 +3,18 @@
 #include <_pthread.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <system_error>
 #include "uMockUpModel.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtString.h"
 #include "../../MT/MtSynchronize.h"
+#include "cActList.h"
+#include "cAction.h"
 #include "cCharacterData.h"
 #include "cComponentManager.h"
+#include "cContextInstance.h"
 #include "cContextInterface.h"
 #include "cDelegate.h"
 #include "cEditParam.h"
@@ -30,7 +34,10 @@
 #include "cpPivotCtrl.h"
 #include "cpRootComponent.h"
 #include "cpTinyChain.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "../../XFramework/nMotion.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "rCharacterEdit.h"
 #include "rIKCtrl.h"
@@ -41,8 +48,10 @@
 #include "rMotionParam.h"
 #include "rWeaponResTable.h"
 #include "sArchiveManager.h"
+#include "sContextManager.h"
 #include "sItemManager.h"
 #include "uArmor.h"
+#include "../../XFramework/uBaseModel.h"
 #include "uDDOModel.h"
 #include "../../XFramework/uModel.h"
 #include "uWeapon.h"
@@ -50,13 +59,221 @@
 #define DDON_STUB(name)
 #endif
 
+const MtDTI& cMockActPauseStop::getDTI() const {
+    return cMockActPauseStop::DTI;
+}
+
+void cMockActPauseStop::init() {
+    this->cAction::init();
+}
+
+void cMockActPauseStop::move() {
+    this->cAction::move();
+    if (this->cAction::mRno0 != 0) {
+        return;
+    }
+    cpActionManager* t0 = mpActMgr;
+    u32 motNo = t0->mActExParam.mUParam[1];
+    if (motNo != 0xFFFF) {
+        mpModel->setDDOMotion(MOT_BASE, motNo, true, 1u, t0->mActExParam.mFParam[1], 0.0f, 1.0f);
+        mpModel->setDDOMotion(MOT_BLEND3, (motNo & 0xFFFFF1FFu) | 3072u, false, 0u, 0.0f, 0.0f, 1.0f);
+        mpModel->setMotionFrame(0u, t0->mActExParam.mFParam[0]);
+        mpModel->setMotionFrame(3u, t0->mActExParam.mFParam[0]);
+        mpModel->setMotionSpeed(0u, 0.0f);
+        mpModel->setMotionSpeed(3u, 0.0f);
+    }
+}
+
+void cMockActPauseStop::final() {
+    this->cAction::final();
+}
+
+MtObject* cMockActPauseStop::MyDTI::newInstance() const {
+    return new (16u) cMockActPauseStop;
+}
+
+const MtDTI& cMockActWait::getDTI() const {
+    return cMockActWait::DTI;
+}
+
+cMockActWait::~cMockActWait() {
+}
+
+void cMockActWait::init() {
+    this->cAction::init();
+}
+
+void cMockActWait::move() {
+    this->cAction::move();
+    switch (this->cAction::mRno0) {
+        case 0:
+        {
+            unsigned int t0 = mpActMgr->mActExParam.mUParam[0];
+            u32 OldActNo = mpModel->getActMgrPtr()->getActionNoOld();
+            mWaitMotionEnd = false;
+            if (OldActNo != 0xFFFFFFFFu) {
+                if (t0 != 1) {
+                    const cActParam* pActParamOld = mpModel->getActMgrPtr()->getActParam(OldActNo);
+                    if (pActParamOld != nullptr) {
+                        if (pActParamOld->getParam2() != 0xFFFF) {
+                            mpModel->setDDOMotion(MOT_BASE, pActParamOld->getParam2(), true, 1u, 10.0f, 0.0f, 1.0f);
+                            mWaitMotionEnd = true;
+                            this->cAction::mRno0 = static_cast<unsigned char>(this->cAction::mRno0 + 1);
+                        } else {
+                            this->cAction::mRno0 = static_cast<unsigned char>(this->cAction::mRno0 + 1);
+                        }
+                    } else {
+                        this->cAction::mRno0 = static_cast<unsigned char>(this->cAction::mRno0 + 1);
+                    }
+                } else {
+                    const cActParam* t3 = mpModel->getActMgrPtr()->getActParam();
+                    if (t3 != nullptr) {
+                        mpModel->setDDOMotion(MOT_BASE, t3->getParam0(), true, 1u, 0.0f, 0.0f, 1.0f);
+                        this->cAction::mRno0 = 3;
+                    } else {
+                        this->cAction::mRno0 = static_cast<unsigned char>(this->cAction::mRno0 + 1);
+                    }
+                }
+            } else {
+                const cActParam* t3 = mpModel->getActMgrPtr()->getActParam();
+                if (t3 != nullptr) {
+                    mpModel->setDDOMotion(MOT_BASE, t3->getParam0(), true, 1u, 0.0f, 0.0f, 1.0f);
+                    this->cAction::mRno0 = 3;
+                } else {
+                    this->cAction::mRno0 = static_cast<unsigned char>(this->cAction::mRno0 + 1);
+                }
+            }
+            break;
+        }
+        case 1:
+        {
+            if (mWaitMotionEnd) {
+                if (mpModel->mMotion[0].isMotionEnd()) {
+                    mWaitMotionEnd = false;
+                    const cActParam* t1 = mpModel->getActMgrPtr()->getActParam();
+                    if (t1 != nullptr) {
+                        if (t1->getParam1() != 0xFFFF) {
+                            mpModel->setDDOMotion(MOT_BASE, t1->getParam1(), true, 1u, 10.0f, 0.0f, 1.0f);
+                            mWaitMotionEnd = true;
+                            this->cAction::mRno0 = static_cast<unsigned char>(this->cAction::mRno0 + 1);
+                        } else {
+                            this->cAction::mRno0 = static_cast<unsigned char>(this->cAction::mRno0 + 1);
+                        }
+                    } else {
+                        this->cAction::mRno0 = static_cast<unsigned char>(this->cAction::mRno0 + 1);
+                    }
+                }
+            } else {
+                mWaitMotionEnd = false;
+                const cActParam* t1 = mpModel->getActMgrPtr()->getActParam();
+                if (t1 != nullptr) {
+                    if (t1->getParam1() != 0xFFFF) {
+                        mpModel->setDDOMotion(MOT_BASE, t1->getParam1(), true, 1u, 10.0f, 0.0f, 1.0f);
+                        mWaitMotionEnd = true;
+                        this->cAction::mRno0 = static_cast<unsigned char>(this->cAction::mRno0 + 1);
+                    } else {
+                        this->cAction::mRno0 = static_cast<unsigned char>(this->cAction::mRno0 + 1);
+                    }
+                } else {
+                    this->cAction::mRno0 = static_cast<unsigned char>(this->cAction::mRno0 + 1);
+                }
+            }
+            break;
+        }
+        case 2:
+        {
+            if (mWaitMotionEnd) {
+                if (mpModel->mMotion[0].isMotionEnd()) {
+                    const cActParam* t2 = mpModel->getActMgrPtr()->getActParam();
+                    if (t2 != nullptr) {
+                        mpModel->setDDOMotion(MOT_BASE, t2->getParam0(), true, 1u, 10.0f, 0.0f, 1.0f);
+                        this->cAction::mRno0 = static_cast<unsigned char>(this->cAction::mRno0 + 1);
+                    }
+                }
+            } else {
+                const cActParam* t2 = mpModel->getActMgrPtr()->getActParam();
+                if (t2 != nullptr) {
+                    mpModel->setDDOMotion(MOT_BASE, t2->getParam0(), true, 1u, 10.0f, 0.0f, 1.0f);
+                    this->cAction::mRno0 = static_cast<unsigned char>(this->cAction::mRno0 + 1);
+                }
+            }
+            break;
+        }
+        case 3:
+        {
+            endAction();
+            break;
+        }
+        default:
+        {
+            break;
+        }
+    }
+}
+
+void cMockActWait::final() {
+    this->cAction::final();
+}
+
+MtObject* cMockActWait::MyDTI::newInstance() const {
+    return new (16u) cMockActWait;
+}
+
 const MtDTI& uMockUpModel::getDTI() const {
     return uMockUpModel::DTI;
 }
 
-__attribute__((noinline)) uMockUpModel::~uMockUpModel() {
-    DDON_STUB("uMockUpModel::~uMockUpModel")
-    /* stub */
+uMockUpModel::uMockUpModel() {
+    mKeyFrameNum = 10;
+    mpCharacterEdit = nullptr;
+    mpTinyChain = nullptr;
+    mpMotionFilter = nullptr;
+    mpJointEx2 = nullptr;
+    mpEquip = nullptr;
+    setRCNEnable(true);
+    setFromTextureCalcTangent(true);
+    for (u32 i = 0; i < 15; ++i) {
+        uMockUpModel::stRequest& req = mReq[i];
+        req.mTicket = sArchiveManager::INVALID_TICKET;
+        req.mIsLoading = false;
+        req.mIsOff = false;
+    }
+    mIsMannequinMode = false;
+    cContextInstHm* pContext = sContextManager::getInstance()->getContextMyPlayer();
+    if (pContext != nullptr) {
+        mSex = cContextInterface::getSex(pContext) & 1;
+    } else {
+        mSex = 0;
+    }
+    mpResource = nullptr;
+    mSetInitAction = false;
+    mIsGrassWind = false;
+    mSimResetReq = false;
+    mUpdateBodyReq = false;
+    mpIKCtrl = nullptr;
+    mpMotionParam = nullptr;
+    mIsStartPause = false;
+    mStartPauseMotNo = 0;
+    mStartPauseMotFrame = 0.0f;
+    mStartPauseMotHokan = -1.0f;
+    mFrameCount = 0;
+}
+
+uMockUpModel::~uMockUpModel() {
+    for (u32 i = 0; i < 15; i++) {
+        if (mReq[i].mTicket != sArchiveManager::INVALID_TICKET) {
+            sArchiveManager::getInstance()->returnTicket(mReq[i].mTicket);
+            mReq[i].mTicket = sArchiveManager::INVALID_TICKET;
+        }
+    }
+    if (mpResource != nullptr) {
+        mpResource->release();
+        mpResource = nullptr;
+    }
+    if (mpMotionParam != nullptr) {
+        mpMotionParam->release();
+        mpMotionParam = nullptr;
+    }
 }
 
 __attribute__((weak)) void uMockUpModel::createComponent() {
@@ -127,7 +344,7 @@ void uMockUpModel::move() {
     }
 }
 
-__attribute__((weak)) void uMockUpModel::after() {
+void uMockUpModel::after() {
     if (mpEquip != nullptr) {
         uWeapon* pWpn;
         for (u32 i = 0; i < 4; i++) {
@@ -147,8 +364,7 @@ __attribute__((weak)) void uMockUpModel::after() {
     }
 }
 
-__attribute__((weak)) void uMockUpModel::updateBody(bool SetInitAction) {
-    // Approximate from the ELF
+void uMockUpModel::updateBody(bool SetInitAction) {
     if (mpCharacterEdit != nullptr) {
         if (mpMotionFilter != nullptr) {
             mpMotionFilter->removeConstraint();
@@ -210,7 +426,6 @@ __attribute__((weak)) void uMockUpModel::updateArmIK() {
 }
 
 void uMockUpModel::setupEdit(rCharacterEdit* pRes) {
-    // Approximate from the ELF
     if (mpCharacterEdit == nullptr) {
         return;
     }
@@ -224,7 +439,7 @@ void uMockUpModel::setupEdit(rCharacterEdit* pRes) {
     mFrameCount = 0;
 }
 
-__attribute__((weak)) void uMockUpModel::setupEdit(cCharacterData::stCharacterEdit* pStCharacterEdit) {
+void uMockUpModel::setupEdit(cCharacterData::stCharacterEdit* pStCharacterEdit) {
     if (mpResource != nullptr) {
         mpResource->release();
         mpResource = nullptr;
@@ -248,9 +463,9 @@ __attribute__((weak)) void uMockUpModel::setupEdit(cCharacterData::stCharacterEd
     mFrameCount = 0;
 }
 
-__attribute__((weak)) void uMockUpModel::requestLoadEquip(u32 itemId, s32 color, const cItemParam* pItemParam) {
-    DDON_STUB("uMockUpModel::requestLoadEquip")
-    /* stub */
+void uMockUpModel::requestLoadEquip(u32 itemId, s32 color, const cItemParam* pItemParam) {
+    stItemData itemData(itemId, color, pItemParam);
+    requestLoadEquip(itemData);
 }
 
 void uMockUpModel::requestLoadEquip(const uMockUpModel::stItemData& itemData) {
@@ -258,20 +473,71 @@ void uMockUpModel::requestLoadEquip(const uMockUpModel::stItemData& itemData) {
     updateEquipLoad();
 }
 
-__attribute__((weak)) void uMockUpModel::requestLoadEquipCore(const uMockUpModel::stItemData& itemData) {
-    DDON_STUB("uMockUpModel::requestLoadEquipCore")
-    /* stub */
+void uMockUpModel::requestLoadEquipCore(const uMockUpModel::stItemData& itemData) {
+    // workaround
+    const_cast<uMockUpModel::stItemData&>(itemData).mSex = static_cast<u8>(mSex);
+    rItemList::rItemParam* pParam = sItemManager::getInstance()->getItemParam(itemData.mId);
+    if (pParam == nullptr) {
+        return;
+    }
+    if (pParam->getItemCategory() != rItemList::CATEGORY_ARMS) {
+        return;
+    }
+    const nCharacterData::EQUIP_CATEGORY cate = static_cast<nCharacterData::EQUIP_CATEGORY>(pParam->getEquipCategory());
+    nCharacterData::EQUIP_SLOT_TYPE equipSlot = cEquipData::convEquipCateToSlotType(cate);
+    switch (equipSlot) {
+    case nCharacterData::EQUIP_SLOT_JEWELRY1:
+    case nCharacterData::EQUIP_SLOT_JEWELRY2:
+    case nCharacterData::EQUIP_SLOT_JEWELRY3:
+    case nCharacterData::EQUIP_SLOT_JEWELRY4:
+    case nCharacterData::EQUIP_SLOT_JEWELRY5:
+        return;
+    default:
+        break;
+    }
+    const u8 sex = pParam->getSex() == 1 ? static_cast<u8>(mSex) : (pParam->getSex() == 2 ? 0 : 1);
+    if (sex != mSex) {
+        removeEquip(equipSlot);
+        return;
+    }
+    const u16 index = cEquipData::convEquipCateToIndex(equipSlot);
+    uMockUpModel::stRequest& req = mReq[index];
+    if (req.mIsLoading) {
+        req.mIsOff = false;
+        req.mNextItem.init();
+        if (itemData.isDifference(req.mLoadingItem)) {
+            req.mNextItem.copy(itemData);
+        }
+    } else if (itemData.isDifference(req.mNowItem)) {
+        cWeaponResTable* pWepRes = cPlayerLoadManager::getWeaponArcTagEx(itemData.mId, mSex);
+        const ARC_TAGID arc_tag = pWepRes != nullptr ? rArchiveListArray::convTagId(pWepRes->getArcTag()) : 0;
+        if (arc_tag == 0) {
+            return;
+        }
+        if (req.mTicket != sArchiveManager::INVALID_TICKET) {
+            sArchiveManager::getInstance()->returnTicket(req.mTicket);
+            req.mTicket = sArchiveManager::INVALID_TICKET;
+        }
+        req.mTicket = sArchiveManager::getInstance()->IssueTicket();
+        if (req.mTicket == sArchiveManager::INVALID_TICKET) {
+            return;
+        }
+        sArchiveManager::getInstance()->addTagEx(req.mTicket, arc_tag);
+        sArchiveManager::getInstance()->attestationTicket(req.mTicket);
+        req.mLoadingItem.copy(itemData);
+        req.mIsOff = false;
+        req.mIsLoading = true;
+    }
 }
 
 void uMockUpModel::removeEquip(u8 category) {
-    // Approximate from the ELF
     if (!resetEquipReq(category)) {
         return;
     }
     mpEquip->removeEquip(static_cast<const nCharacterData::EQUIP_SLOT_TYPE>(category));
 }
 
-__attribute__((weak)) bool uMockUpModel::resetEquipReq(u8 category) {
+bool uMockUpModel::resetEquipReq(u8 category) {
     // Approximate from the ELF
     const u32 index = cEquipData::convEquipCateToIndex(static_cast<nCharacterData::EQUIP_SLOT_TYPE>(category));
     if (mReq[index].mIsLoading) {
@@ -636,7 +902,6 @@ bool uMockUpModel::isComplete() {
 }
 
 void uMockUpModel::setDisp(bool isDisp) {
-    // Approximate from the ELF
     changeDrawModelFlag(1u, isDisp);
     if (mpEquip != nullptr) {
         if (mpEquip->getWeapon(0u) != nullptr) {
@@ -689,7 +954,6 @@ void uMockUpModel::setDisp(bool isDisp) {
 }
 
 void uMockUpModel::setMannequinEquip(u32 itemId, s32 color, cItemParam* pParam) {
-    // Approximate from the ELF
     mIsMannequinMode = true;
     for (unsigned int i0_3 = 1; i0_3 != 16; i0_3 += 1u) {
         if (resetEquipReq(static_cast<unsigned char>(i0_3))) {
@@ -775,9 +1039,28 @@ f32 uMockUpModel::getMotionMaxFrame(u32 motNo) const {
     }
 }
 
-__attribute__((weak)) void uMockUpModel::setEquipFromEquipData(const cEquipData& equipData) {
-    DDON_STUB("uMockUpModel::setEquipFromEquipData")
-    /* stub */
+void uMockUpModel::setEquipFromEquipData(const cEquipData& equipData) {
+    mEquipData = equipData;
+    if (cEquipData::getEquipCategoryNum() != 0) {
+        for (unsigned int i0_3 = 0;;) {
+            nCharacterData::EQUIP_SLOT_TYPE t0 = cEquipData::convIndexToEquipCate(i0_3);
+            const cItemParam* t1 = equipData.getEquipParam(static_cast<unsigned char>(t0), static_cast<u8>(1), true);
+            if (t1 != nullptr) {
+                if (t1->getItemNo() != 0) {
+                    requestLoadEquip(t1->getItemNo(), t1->mColorNo, t1);
+                } else {
+                    if (resetEquipReq(static_cast<unsigned char>(t0))) {
+                        mpEquip->removeEquip(static_cast<const nCharacterData::EQUIP_SLOT_TYPE>(static_cast<unsigned char>(t0)));
+                    }
+                }
+            }
+            if ((i0_3 + 1u) < cEquipData::getEquipCategoryNum()) {
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void uMockUpModel::setEquip(const uMockUpModel::stItemData& itemData) {
@@ -795,16 +1078,46 @@ void uMockUpModel::changeEquipFromCharaData(const nCharacterData::stEquipData& c
     changeEquipFromEquipData(equipData, option);
 }
 
-__attribute__((weak)) void uMockUpModel::changeEquipFromEquipData(const cEquipData& equipData, u32 option) {
-    DDON_STUB("uMockUpModel::changeEquipFromEquipData")
-    /* stub */
+void uMockUpModel::changeEquipFromEquipData(const cEquipData& equipData, u32 option) {
+    stItemData itemIdTable[15];
+    for (u32 i = 0; i < 15; i++) {
+        const u8 category = equipData.convIndexToEquipCate(i);
+        const cItemParam* pParamVis = equipData.getEquipParam(category, 1, true);
+        if (pParamVis != nullptr) {
+            itemIdTable[i].setData(pParamVis->getItemNo(), pParamVis->mColorNo, pParamVis);
+        }
+    }
+    for (u32 i = 0; i < 15; i++) {
+        const stItemData& itemData = itemIdTable[i];
+        const nCharacterData::EQUIP_SLOT_TYPE category = equipData.convIndexToEquipCate(i);
+        if (itemData.mId == 0) {
+            removeEquip(category);
+            continue;
+        }
+        if (category == nCharacterData::EQUIP_SLOT_ARMOR_HELM && (option & 1)) {
+            removeEquip(category);
+            continue;
+        }
+        requestLoadEquip(itemData);
+    }
 }
 
-__attribute__((weak)) void uMockUpModel::resetEquipReqAll() {
-    for (u32 i = 0; i < 15; ++i) {
-        const u8 category = static_cast<u8>(cEquipData::convIndexToEquipCate(i));
-        resetEquipReq(category);
-    }
+void uMockUpModel::resetEquipReqAll() {
+    resetEquipReq(static_cast<unsigned char>(cEquipData::convIndexToEquipCate(0u)));
+    resetEquipReq(static_cast<unsigned char>(cEquipData::convIndexToEquipCate(1u)));
+    resetEquipReq(static_cast<unsigned char>(cEquipData::convIndexToEquipCate(2u)));
+    resetEquipReq(static_cast<unsigned char>(cEquipData::convIndexToEquipCate(3u)));
+    resetEquipReq(static_cast<unsigned char>(cEquipData::convIndexToEquipCate(4u)));
+    resetEquipReq(static_cast<unsigned char>(cEquipData::convIndexToEquipCate(5u)));
+    resetEquipReq(static_cast<unsigned char>(cEquipData::convIndexToEquipCate(6u)));
+    resetEquipReq(static_cast<unsigned char>(cEquipData::convIndexToEquipCate(7u)));
+    resetEquipReq(static_cast<unsigned char>(cEquipData::convIndexToEquipCate(8u)));
+    resetEquipReq(static_cast<unsigned char>(cEquipData::convIndexToEquipCate(9u)));
+    resetEquipReq(static_cast<unsigned char>(cEquipData::convIndexToEquipCate(10u)));
+    resetEquipReq(static_cast<unsigned char>(cEquipData::convIndexToEquipCate(11u)));
+    resetEquipReq(static_cast<unsigned char>(cEquipData::convIndexToEquipCate(12u)));
+    resetEquipReq(static_cast<unsigned char>(cEquipData::convIndexToEquipCate(13u)));
+    resetEquipReq(static_cast<unsigned char>(cEquipData::convIndexToEquipCate(14u)));
 }
 
 __attribute__((weak)) void uMockUpModel::updateEquipLoad() {
@@ -812,11 +1125,19 @@ __attribute__((weak)) void uMockUpModel::updateEquipLoad() {
     /* stub */
 }
 
+MtObject* uMockUpModel::MyDTI::newInstance() const {
+    return new (16u) uMockUpModel;
+}
+
 inline uMockUpModel::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uMockUpModel::MyDTI uMockUpModel::DTI("uMockUpModel", &::uDDOModel::DTI, 18480ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uMockUpModel::MyDTI::newInstance() const {
-    return new (16u) uMockUpModel;
-}
+inline cMockActWait::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cMockActWait::MyDTI cMockActWait::DTI("cMockActWait", &::cAction::DTI, 40ul, 0u, 0u);
+
+inline cMockActPauseStop::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cMockActPauseStop::MyDTI cMockActPauseStop::DTI("cMockActPauseStop", &::cAction::DTI, 40ul, 0u, 0u);
 

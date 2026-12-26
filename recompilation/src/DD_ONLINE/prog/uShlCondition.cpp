@@ -1,14 +1,17 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uShlCondition.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
-#include "../../MT/MtMath.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
 #include "../../generated/shared/nDDOGame.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nObjCondition.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "uShlBase.h"
 #include "uShlFollowMove.h"
 #include "uShlStick.h"
@@ -20,7 +23,7 @@ const MtDTI& cShlConditionInfo::getDTI() const {
     return cShlConditionInfo::DTI;
 }
 
-__attribute__((weak)) void cShlConditionInfo::operator delete(void* p_addr) {
+void cShlConditionInfo::operator delete(void* p_addr) {
     cShlConditionInfo::getAllocator()->memFree(p_addr);
 }
 
@@ -32,10 +35,6 @@ MtObject* cShlConditionInfo::MyDTI::newInstance() const {
     return new (16u) cShlConditionInfo;
 }
 
-inline void* cShlParamCondition<uShlCondition<uShlBase>, cShlParamBase>::operator new(size_t sz, u32 align) {
-    return ::MtMemoryAllocator::getAllocator(cShlParamCondition<uShlCondition<uShlBase>, cShlParamBase>::DTI)->memAlloc(sz, align, cShlParamCondition<uShlCondition<uShlBase>, cShlParamBase>::DTI.getID());
-}
-
 inline void cShlParamCondition<uShlCondition<uShlBase>, cShlParamBase>::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(cShlParamCondition<uShlCondition<uShlBase>, cShlParamBase>::DTI)->memFree(p_addr);
 }
@@ -43,14 +42,6 @@ inline void cShlParamCondition<uShlCondition<uShlBase>, cShlParamBase>::operator
 inline cShlParamCondition<uShlCondition<uShlBase>, cShlParamBase>::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cShlParamCondition<uShlCondition<uShlBase>, cShlParamBase>::MyDTI cShlParamCondition<uShlCondition<uShlBase>, cShlParamBase>::DTI("cShlParamConditionBase", &::cShlParamBase::DTI, 400ul, 0u, 0u);
-
-MtObject* cShlParamCondition<uShlCondition<uShlBase>, cShlParamBase>::MyDTI::newInstance() const {
-    return new (16u) cShlParamCondition<uShlCondition<uShlBase>, cShlParamBase>;
-}
-
-inline void* cShlParamCondition<uShlCondition<uShlFollowMove>, cShlParamFollowMove>::operator new(size_t sz, u32 align) {
-    return ::MtMemoryAllocator::getAllocator(cShlParamCondition<uShlCondition<uShlFollowMove>, cShlParamFollowMove>::DTI)->memAlloc(sz, align, cShlParamCondition<uShlCondition<uShlFollowMove>, cShlParamFollowMove>::DTI.getID());
-}
 
 inline void cShlParamCondition<uShlCondition<uShlFollowMove>, cShlParamFollowMove>::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(cShlParamCondition<uShlCondition<uShlFollowMove>, cShlParamFollowMove>::DTI)->memFree(p_addr);
@@ -60,14 +51,6 @@ inline cShlParamCondition<uShlCondition<uShlFollowMove>, cShlParamFollowMove>::M
 
 cShlParamCondition<uShlCondition<uShlFollowMove>, cShlParamFollowMove>::MyDTI cShlParamCondition<uShlCondition<uShlFollowMove>, cShlParamFollowMove>::DTI("cShlParamConditionFollowMove", &::cShlParamFollowMove::DTI, 448ul, 0u, 0u);
 
-MtObject* cShlParamCondition<uShlCondition<uShlFollowMove>, cShlParamFollowMove>::MyDTI::newInstance() const {
-    return new (16u) cShlParamCondition<uShlCondition<uShlFollowMove>, cShlParamFollowMove>;
-}
-
-inline void* cShlParamCondition<uShlCondition<uShlStick>, cShlParamStick>::operator new(size_t sz, u32 align) {
-    return ::MtMemoryAllocator::getAllocator(cShlParamCondition<uShlCondition<uShlStick>, cShlParamStick>::DTI)->memAlloc(sz, align, cShlParamCondition<uShlCondition<uShlStick>, cShlParamStick>::DTI.getID());
-}
-
 inline void cShlParamCondition<uShlCondition<uShlStick>, cShlParamStick>::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(cShlParamCondition<uShlCondition<uShlStick>, cShlParamStick>::DTI)->memFree(p_addr);
 }
@@ -75,10 +58,6 @@ inline void cShlParamCondition<uShlCondition<uShlStick>, cShlParamStick>::operat
 inline cShlParamCondition<uShlCondition<uShlStick>, cShlParamStick>::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cShlParamCondition<uShlCondition<uShlStick>, cShlParamStick>::MyDTI cShlParamCondition<uShlCondition<uShlStick>, cShlParamStick>::DTI("cShlParamConditionStick", &::cShlParamStick::DTI, 416ul, 0u, 0u);
-
-MtObject* cShlParamCondition<uShlCondition<uShlStick>, cShlParamStick>::MyDTI::newInstance() const {
-    return new (16u) cShlParamCondition<uShlCondition<uShlStick>, cShlParamStick>;
-}
 
 const MtDTI& cShlParamCondition<uShlCondition<uShlBase>, cShlParamBase>::getDTI() const {
     return cShlParamCondition<uShlCondition<uShlBase>, cShlParamBase>::DTI;
@@ -113,6 +92,10 @@ void cShlParamCondition<uShlCondition<uShlBase>, cShlParamBase>::copy(const cShl
     this->mInfo.mBoostLv = pParam->mInfo.mBoostLv;
 }
 
+MtObject* cShlParamCondition<uShlCondition<uShlBase>, cShlParamBase>::MyDTI::newInstance() const {
+    return new (16u) ::cShlParamCondition<uShlCondition<uShlBase>, cShlParamBase>;
+}
+
 const MtDTI& cShlParamCondition<uShlCondition<uShlFollowMove>, cShlParamFollowMove>::getDTI() const {
     return cShlParamCondition<uShlCondition<uShlFollowMove>, cShlParamFollowMove>::DTI;
 }
@@ -134,7 +117,6 @@ void cShlParamCondition<uShlCondition<uShlFollowMove>, cShlParamFollowMove>::cre
 }
 
 void cShlParamCondition<uShlCondition<uShlFollowMove>, cShlParamFollowMove>::copy(const cShlParamBase* pParamBase) {
-    // Approximate from the ELF
     this->::cShlParamBase::copy(pParamBase);
     const cShlParamCondition<uShlCondition<uShlFollowMove>, cShlParamFollowMove>::ThisClass* pParam = static_cast<const cShlParamCondition<uShlCondition<uShlFollowMove>, cShlParamFollowMove>::ThisClass*>(pParamBase);
     this->::cShlParamFollowMove::jointNo = pParam->::cShlParamFollowMove::jointNo;
@@ -153,6 +135,10 @@ void cShlParamCondition<uShlCondition<uShlFollowMove>, cShlParamFollowMove>::cop
     this->mInfo.mIsSetActiveTime = pParam->mInfo.mIsSetActiveTime;
     this->mInfo.mActiveTime = pParam->mInfo.mActiveTime;
     this->mInfo.mBoostLv = pParam->mInfo.mBoostLv;
+}
+
+MtObject* cShlParamCondition<uShlCondition<uShlFollowMove>, cShlParamFollowMove>::MyDTI::newInstance() const {
+    return new (16u) ::cShlParamCondition<uShlCondition<uShlFollowMove>, cShlParamFollowMove>;
 }
 
 const MtDTI& cShlParamCondition<uShlCondition<uShlStick>, cShlParamStick>::getDTI() const {
@@ -189,6 +175,10 @@ void cShlParamCondition<uShlCondition<uShlStick>, cShlParamStick>::copy(const cS
     this->mInfo.mBoostLv = pParam->mInfo.mBoostLv;
 }
 
+MtObject* cShlParamCondition<uShlCondition<uShlStick>, cShlParamStick>::MyDTI::newInstance() const {
+    return new (16u) ::cShlParamCondition<uShlCondition<uShlStick>, cShlParamStick>;
+}
+
 const MtDTI& uShlCondition<uShlBase>::getDTI() const {
     return uShlCondition<uShlBase>::DTI;
 }
@@ -199,6 +189,10 @@ void uShlCondition<uShlBase>::setup() {
 
 void uShlCondition<uShlBase>::update() {
     this->::uShlBase::update();
+}
+
+MtObject* uShlCondition<uShlBase>::MyDTI::newInstance() const {
+    return new (16u) ::uShlCondition<uShlBase>;
 }
 
 const MtDTI& uShlCondition<uShlFollowMove>::getDTI() const {
@@ -213,6 +207,10 @@ void uShlCondition<uShlFollowMove>::update() {
     this->::uShlBase::update();
 }
 
+MtObject* uShlCondition<uShlFollowMove>::MyDTI::newInstance() const {
+    return new (16u) ::uShlCondition<uShlFollowMove>;
+}
+
 const MtDTI& uShlCondition<uShlStick>::getDTI() const {
     return uShlCondition<uShlStick>::DTI;
 }
@@ -223,5 +221,9 @@ void uShlCondition<uShlStick>::setup() {
 
 void uShlCondition<uShlStick>::update() {
     this->::uShlBase::update();
+}
+
+MtObject* uShlCondition<uShlStick>::MyDTI::newInstance() const {
+    return new (16u) ::uShlCondition<uShlStick>;
 }
 

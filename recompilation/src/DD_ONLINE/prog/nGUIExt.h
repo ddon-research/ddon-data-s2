@@ -382,3 +382,28 @@ namespace nGUIExt {
 
 inline nGUIExt::OcdIconInterface::OcdIconInterface() {
 }
+
+inline void nGUIExt::OcdIconParam::init() {
+    mIndex = 0xFFFFFFFFu;
+    mFrame = 0.0f;
+    mOcdBitmap = 0u;
+    mAccumulatingOcdBitmap = 0u;
+    mIconAnim = OCD_ICON_ANIM_NONE;
+}
+
+inline void nGUIExt::stWindowActive::clear() {
+    mMgrNo = -1;
+    mPrio = 0u;
+}
+
+inline bool nGUIExt::stWindowActive::isInvalid() const {
+    return this->mMgrNo < 0;
+}
+
+inline void nGUIExt::stWindowActive::setMgrNo(s32 MgrNo) {
+    mMgrNo = MgrNo;
+}
+
+inline void nGUIExt::stWindowActive::setPrio(nGUIExt::WINDOWACTIVE_PRIO Prio) {
+    mPrio = Prio;
+}

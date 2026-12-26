@@ -135,6 +135,11 @@ inline void* MtGeomLineSegment::operator new(size_t sz, void* p_addr) {
 #include "MtAllocator.h"
 #include "MtMemoryAllocator.h"
 
+inline MtGeomLineSegment::MtGeomLineSegment() : MtGeomConvex(TYPE_LINESEGMENT) {
+    // unproven
+    mType = TYPE_LINESEGMENT;
+}
+
 inline void MtGeomLineSegment::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::MtGeomLineSegment::DTI)->memFree(p_addr);
 }

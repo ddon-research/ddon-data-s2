@@ -8,6 +8,7 @@
 #include "MtNetRequest.h"
 
 // Forward declarations
+namespace MtNet { namespace PS4Psn { class Context; } }
 struct MtNetError;
 class MtNetFriendList;
 struct MtNetIpAddress;
@@ -27,6 +28,7 @@ using u32 = unsigned int;
 
 class MtNetContext : public MtNetObject, public MtNetRequestController::Listener
 {
+    friend class MtNet::PS4Psn::Context;
 public:
     enum
     {
@@ -122,4 +124,8 @@ protected:
 };
 
 inline MtNetContext::Listener::Listener() {
+}
+
+inline s32 MtNetContext::getUserIndex() const {
+    return mUserIndex;
 }

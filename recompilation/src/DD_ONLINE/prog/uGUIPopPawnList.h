@@ -216,6 +216,10 @@ inline void* uGUIPopPawnList::operator new(size_t sz, u32 align) {
     return uGUIPopPawnList::getAllocator()->memAlloc(sz, align, uGUIPopPawnList::DTI.getID());
 }
 
+inline uGUIPopPawnList::Pulldown::~Pulldown() {
+    // unproven
+}
+
 inline void uGUIPopPawnList::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIPopPawnList::DTI)->memFree(p_addr);
 }

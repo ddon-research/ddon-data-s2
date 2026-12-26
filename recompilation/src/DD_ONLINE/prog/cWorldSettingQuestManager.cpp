@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cWorldSettingQuestManager.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -15,6 +16,7 @@
 #include "cQuestSvRequest.h"
 #include "cQuestSvRequestManager.h"
 #include "cQuestTask.h"
+#include "../../generated/shared/nGUIExt.constants.h"
 #include "nQuest.h"
 #include "../../XFramework/sNetwork.h"
 #include "sNetworkExt.h"
@@ -98,9 +100,13 @@ void cWorldSettingQuestManager::offMyQuestFlag(nQuest::QUEST_ID questId, u32 fla
     pTask->offMyFlag(flagNo);
 }
 
-__attribute__((weak)) void cWorldSettingQuestManager::getQuestList() {
-    DDON_STUB("cWorldSettingQuestManager::getQuestList")
-    /* stub */
+void cWorldSettingQuestManager::getQuestList() {
+    this->cQuestManagerBase::getQuestList();
+    cQuestSvRequest* pReq = cQuestSvRequestManager::pushRequest(cQuestSvReqGetWorldManageQuestList::DTI);
+    if (pReq == nullptr) {
+        return;
+    }
+    pReq->setFromClass(static_cast<MtObject*>(this)).setCallbackFunc(static_cast<cQuestSvRequest::PCallbackFunc>(&::cWorldSettingQuestManager::callbackGetQuestList));
 }
 
 __attribute__((weak)) void cWorldSettingQuestManager::registQuestList() {
@@ -108,14 +114,25 @@ __attribute__((weak)) void cWorldSettingQuestManager::registQuestList() {
     /* stub */
 }
 
-__attribute__((weak)) void cWorldSettingQuestManager::registTask(const WorldManageQuestOrderListVec& list) {
-    DDON_STUB("cWorldSettingQuestManager::registTask")
-    /* stub */
+void cWorldSettingQuestManager::registTask(const WorldManageQuestOrderListVec& list) {
+    const u32 taskNum = list.length();
+    for (u32 i = 0; i < taskNum; i++) {
+        CDataWorldManageQuestOrderList* pOrder = list[i];
+        cQuestTask* pTask = nullptr;
+        cQuestManagerBase::registTask(pOrder->m_Param, &pTask);
+        if (pTask != nullptr) {
+            pTask->setTutorialGuide(pOrder->m_ucIsTutorialGuide);
+        }
+    }
 }
 
-__attribute__((weak)) void cWorldSettingQuestManager::callbackGetWorldManageQuestList(void* pPacket) {
-    DDON_STUB("cWorldSettingQuestManager::callbackGetWorldManageQuestList")
-    /* stub */
+void cWorldSettingQuestManager::callbackGetWorldManageQuestList(void* pPacket) {
+    if (pPacket == nullptr) {
+        return;
+    }
+    nUserSession::CPacket_S2C_GET_WORLD_MANAGE_QUEST_LIST_NOTICE* pNoticePacket = static_cast<nUserSession::CPacket_S2C_GET_WORLD_MANAGE_QUEST_LIST_NOTICE*>(pPacket);
+    mQuestTask.deleteAll(true);
+    registTask(pNoticePacket->WorldManageQuestList());
 }
 
 cWorldSettingQuestManager::cWorldSettingQuestManager() : cQuestManagerBase("World setting") {

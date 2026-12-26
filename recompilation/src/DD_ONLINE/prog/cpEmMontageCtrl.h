@@ -76,6 +76,14 @@ inline rDDOModelMontageEm* cpEmMontageCtrl::getEmMontage() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline bool cpEmMontageCtrl::isDisableMotSeq() {
+    return mDisableMotSeq;
+}
+
+inline void cpEmMontageCtrl::setDisableMotSeq(bool flag) {
+    mDisableMotSeq = flag;
+}
+
 inline MtAllocator* cpEmMontageCtrl::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpEmMontageCtrl::DTI);
 }

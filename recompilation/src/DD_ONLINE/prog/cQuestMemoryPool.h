@@ -134,6 +134,11 @@ inline cQuestMemoryPool::cQuestMemoryCore::cQuestMemoryCore() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline cQuestMemoryPool::cQuestMemoryCore& cQuestMemoryPool::cQuestMemoryCore::setUsed(bool isUsed) {
+    mIsUsed = isUsed;
+    return *this;
+}
+
 inline MtAllocator* cQuestMemoryPool::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cQuestMemoryPool::DTI);
 }

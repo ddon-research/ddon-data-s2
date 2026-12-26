@@ -242,9 +242,6 @@ inline void* uGUIQuestBoardBase::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline uGUIQuestBoardBase::stVar::stVar() {
-}
-
 inline void* uGUIQuestBoardBase::cListHeader::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -275,6 +272,27 @@ inline uGUIQuestBoardBase::cListItem::cListItem() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline MtAllocator* uGUIQuestBoardBase::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uGUIQuestBoardBase::DTI);
+}
+
+inline void* uGUIQuestBoardBase::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uGUIQuestBoardBase::DTI.getID());
+}
+
+inline uGUIQuestBoardBase::stMain::stMain() : mpInstNull(nullptr), mpInstNullInfoPos(nullptr), mpInstAnimWindowFrame(nullptr), mpObjMsgTitle(nullptr), mpObjMsgTitleSub(nullptr), mpObjMsgOrder(nullptr), mpObjMsgOrderVal(nullptr), mpObjMsgNothing(nullptr) {
+}
+
+inline uGUIQuestBoardBase::stVar::stVar() {
+    param_spacing = 0;
+    sw = 0;
+    change_flow = 0;
+    param_cr_list_x = 0;
+    param_cr_list_y = 0;
+    param_header_base_y = 0;
+}
 
 inline void uGUIQuestBoardBase::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIQuestBoardBase::DTI)->memFree(p_addr);

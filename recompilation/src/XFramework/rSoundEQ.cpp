@@ -13,6 +13,7 @@
 #include "../MT/MtStream.h"
 #include "../MT/MtString.h"
 #include "cResource.h"
+#include "../generated/shared/nSound.constants.h"
 #include "sSound.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
@@ -22,7 +23,7 @@ const MtDTI& rSoundEQ::getDTI() const {
     return rSoundEQ::DTI;
 }
 
-__attribute__((noinline)) rSoundEQ::~rSoundEQ() {
+rSoundEQ::~rSoundEQ() {
     deleteAllData();
     memFree(mpIdToIndexTbl);
 }
@@ -35,7 +36,7 @@ void rSoundEQ::createProperty(MtPropertyList& s) {
     this->cResource::createProperty(s);
 }
 
-__attribute__((weak)) bool rSoundEQ::load(MtStream& in) {
+bool rSoundEQ::load(MtStream& in) {
     u32 fillSize = in.getLength();
     if (fillSize == 0) {
         return false;
@@ -72,7 +73,6 @@ __attribute__((weak)) bool rSoundEQ::load(MtStream& in) {
 }
 
 rSoundEQ::cEQData* rSoundEQ::getEQDataFromId(s32 id) {
-    // Approximate from the ELF
     if (mpIdToIndexTbl != nullptr) {
         if (id < static_cast<int>(mIdToIndexTblNum)) {
             if (mpIdToIndexTbl[id] != 0xFFFF) {
@@ -89,9 +89,10 @@ rSoundEQ::cEQData* rSoundEQ::getEQDataFromId(s32 id) {
     u32 i = 0;
     do {
         if (i < mSoundEQ.mLength) {
-            if (mSoundEQ.mpArray[static_cast<int>(i)] != nullptr) {
-                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mSoundEQ.mpArray[static_cast<int>(i)]) + 8)) == static_cast<unsigned int>(id)) {
-                    return static_cast<cEQData*>(mSoundEQ.mpArray[static_cast<int>(i)]);
+            cEQData* pEQData = static_cast<cEQData*>(mSoundEQ.mpArray[static_cast<int>(i)]);
+            if (pEQData != nullptr) {
+                if (pEQData->mId == static_cast<unsigned int>(id)) {
+                    return pEQData;
                 }
             }
         }
@@ -100,7 +101,7 @@ rSoundEQ::cEQData* rSoundEQ::getEQDataFromId(s32 id) {
     return nullptr;
 }
 
-__attribute__((weak)) void rSoundEQ::createIdToIndexTbl() {
+void rSoundEQ::createIdToIndexTbl() {
     u32 eqNum = getEQDataNum();
     u32 maxId = 0;
     for (u32 i = 0; i < eqNum; i++) {
@@ -133,7 +134,7 @@ inline rSoundEQ::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 i
 
 rSoundEQ::MyDTI rSoundEQ::DTI("rSoundEQ", &::cResource::DTI, 176ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* rSoundEQ::MyDTI::newInstance() const {
+MtObject* rSoundEQ::MyDTI::newInstance() const {
     return new(16) rSoundEQ();
 }
 
@@ -168,7 +169,7 @@ MtUI* rSoundEQ::cEQData::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-__attribute__((weak)) void rSoundEQ::cEQData::copy(sSound::EQParameter* p_src, u32 id, u32 category, const MtString& com) {
+void rSoundEQ::cEQData::copy(sSound::EQParameter* p_src, u32 id, u32 category, const MtString& com) {
     if (p_src == nullptr) {
         return;
     }
@@ -181,7 +182,7 @@ inline rSoundEQ::cEQData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 
 rSoundEQ::cEQData::MyDTI rSoundEQ::cEQData::DTI("rSoundEQ::cEQData", &::MtObject::DTI, 80ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* rSoundEQ::cEQData::MyDTI::newInstance() const {
+MtObject* rSoundEQ::cEQData::MyDTI::newInstance() const {
     return new(16) cEQData();
 }
 

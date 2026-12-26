@@ -24,7 +24,6 @@ const MtDTI& cStaminaDecList::getDTI() const {
 }
 
 cStaminaDecList::~cStaminaDecList() {
-    // Approximate from the ELF
     if (mStaminaDecList.mLength != 0) {
         u32 v0_0 = mStaminaDecList.mLength;
         unsigned int i0_3 = 0;
@@ -56,10 +55,10 @@ cStaminaDecList::~cStaminaDecList() {
     mStaminaDecList.mpArray = nullptr;
 }
 
-__attribute__((weak)) void cStaminaDecList::createProperty(MtPropertyList& proplist) {
+void cStaminaDecList::createProperty(MtPropertyList& proplist) {
 }
 
-__attribute__((weak)) bool cStaminaDecList::importBinary(MtDataReader& reader) {
+bool cStaminaDecList::importBinary(MtDataReader& reader) {
     mStaminaDecList.deleteAll(true);
     u32 size = reader.readU32();
     mStaminaType = reader.readU32();
@@ -77,10 +76,6 @@ __attribute__((weak)) bool cStaminaDecList::importBinary(MtDataReader& reader) {
     return true;
 }
 
-inline cStaminaDecList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cStaminaDecList::MyDTI cStaminaDecList::DTI("cStaminaDecList", &::MtObject::DTI, 56ul, 0u, 0u);
-
 MtObject* cStaminaDecList::MyDTI::newInstance() const {
     return new (16u) cStaminaDecList;
 }
@@ -97,10 +92,6 @@ MtUI* cStaminaDecParam::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-inline cStaminaDecParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cStaminaDecParam::MyDTI cStaminaDecParam::DTI("cStaminaDecParam", &::MtObject::DTI, 16ul, 0u, 0u);
-
 MtObject* cStaminaDecParam::MyDTI::newInstance() const {
     return new (16u) cStaminaDecParam;
 }
@@ -114,7 +105,6 @@ MT_CTSTR rStaminaDecTbl::getExt() const {
 }
 
 rStaminaDecTbl::~rStaminaDecTbl() {
-    // Approximate from the ELF
     if (mDecTbl.mLength != 0) {
         u32 v0_0 = mDecTbl.mLength;
         unsigned int i0_3 = 0;
@@ -151,7 +141,7 @@ MtUI* rStaminaDecTbl::createUI(MtProperty& prop) {
     return this->cResource::createUI(prop);
 }
 
-__attribute__((weak)) bool rStaminaDecTbl::load(MtStream& in) {
+bool rStaminaDecTbl::load(MtStream& in) {
     MtDataReader reader(in, 0x1000u);
     u32 magic = reader.readU32();
     if (magic != 0x746473u) {
@@ -176,7 +166,7 @@ __attribute__((weak)) bool rStaminaDecTbl::load(MtStream& in) {
     return true;
 }
 
-__attribute__((weak)) bool rStaminaDecTbl::save(MtStream& out) {
+bool rStaminaDecTbl::save(MtStream& out) {
     MtDataWriter writer(out, 0x1000u, 0x1000u);
     writer.writeU32(0x746473u);
     writer.writeU32(5u);
@@ -189,7 +179,6 @@ __attribute__((weak)) bool rStaminaDecTbl::save(MtStream& out) {
 }
 
 void rStaminaDecTbl::clear() {
-    // Approximate from the ELF
     if (mDecTbl.mLength != 0) {
         u32 v0_0 = mDecTbl.mLength;
         unsigned int i0_3 = 0;
@@ -225,13 +214,21 @@ cStaminaDecList* rStaminaDecTbl::getStaminaDecList(u32 tblIndex) const {
     }
 }
 
-inline rStaminaDecTbl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rStaminaDecTbl::MyDTI rStaminaDecTbl::DTI("rStaminaDecTbl", &::cResource::DTI, 144ul, 0u, 0u);
-
 MtObject* rStaminaDecTbl::MyDTI::newInstance() const {
     return new (16u) rStaminaDecTbl;
 }
+
+inline cStaminaDecParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cStaminaDecParam::MyDTI cStaminaDecParam::DTI("cStaminaDecParam", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline cStaminaDecList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cStaminaDecList::MyDTI cStaminaDecList::DTI("cStaminaDecList", &::MtObject::DTI, 56ul, 0u, 0u);
+
+inline rStaminaDecTbl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rStaminaDecTbl::MyDTI rStaminaDecTbl::DTI("rStaminaDecTbl", &::cResource::DTI, 144ul, 0u, 0u);
 
 template MtTypedArray<cStaminaDecList>::~MtTypedArray();
 

@@ -32,6 +32,7 @@
 #include "../DD_ONLINE/prog/Protocol/PacketData/Mail.h"
 #include "../DD_ONLINE/prog/Protocol/PacketData/Message.h"
 #include "MtAllocator.h"
+#include "MtCRC.h"
 #include "MtDTI.h"
 #include "MtMemoryAllocator.h"
 #include "MtObject.h"
@@ -58,7 +59,6 @@
 #include "../DD_ONLINE/prog/nNet.h"
 #include "../DD_ONLINE/prog/nQuest.h"
 #include "../DD_ONLINE/prog/sOmManager.h"
-#include "../DD_ONLINE/prog/uGUIBase.h"
 #include "../DD_ONLINE/prog/uOmInstancing.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
@@ -83,6 +83,12 @@ template MtTypedArray<CDataAchievementProgress>::~MtTypedArray();
 template MtTypedArray<CDataAchievementRewardProgress>::~MtTypedArray();
 
 template MtTypedArray<CDataActiveJobOrder>::~MtTypedArray();
+
+template MtTypedArray<CDataAdditionalDropItem>::~MtTypedArray();
+
+template MtTypedArray<CDataAdditionalGatheringItem>::~MtTypedArray();
+
+template MtTypedArray<CDataAdditionalSetItemElement>::~MtTypedArray();
 
 template MtTypedArray<CDataAreaBaseInfo>::~MtTypedArray();
 
@@ -111,6 +117,8 @@ template MtTypedArray<CDataBazaarItemNumOfExhibitionInfo>::~MtTypedArray();
 template MtTypedArray<CDataBorderRewardRecord>::~MtTypedArray();
 
 template MtTypedArray<CDataBorderSupplyItem>::~MtTypedArray();
+
+template MtTypedArray<CDataBoxGachaDraw>::~MtTypedArray();
 
 template MtTypedArray<CDataBoxGachaInfo>::~MtTypedArray();
 
@@ -145,6 +153,8 @@ template MtTypedArray<CDataClanHistoryElement>::~MtTypedArray();
 template MtTypedArray<CDataClanJoinRequest>::~MtTypedArray();
 
 template MtTypedArray<CDataClanMemberInfo>::~MtTypedArray();
+
+template MtTypedArray<CDataClanRewardItem>::~MtTypedArray();
 
 template MtTypedArray<CDataClanScoutEntryInviteInfo>::~MtTypedArray();
 
@@ -330,11 +340,11 @@ template MtTypedArray<CDataGameItemStorageInfo>::~MtTypedArray();
 
 template MtTypedArray<CDataGameServerListInfo>::~MtTypedArray();
 
+template MtTypedArray<CDataGatheringEnemySetData>::~MtTypedArray();
+
 template MtTypedArray<CDataGatheringItemElement>::~MtTypedArray();
 
 template MtTypedArray<CDataGatheringItemGetRequest>::~MtTypedArray();
-
-template MtTypedArray<CDataGetDispelItem>::~MtTypedArray();
 
 template MtTypedArray<CDataGetRewardBoxItem>::~MtTypedArray();
 
@@ -352,8 +362,6 @@ template MtTypedArray<CDataItemSort>::~MtTypedArray();
 
 template MtTypedArray<CDataItemStorageIndicateNum>::~MtTypedArray();
 
-template MtTypedArray<CDataItemUIDList>::~MtTypedArray();
-
 template MtTypedArray<CDataItemUpdateResult>::~MtTypedArray();
 
 template MtTypedArray<CDataJewelryEquipLimit>::~MtTypedArray();
@@ -369,6 +377,8 @@ template MtTypedArray<CDataJobOrderProgress>::~MtTypedArray();
 template MtTypedArray<CDataJobPlayPoint>::~MtTypedArray();
 
 template MtTypedArray<CDataJobValueShopItem>::~MtTypedArray();
+
+template MtTypedArray<CDataKeyValue>::~MtTypedArray();
 
 template MtTypedArray<CDataLayoutEnemyData>::~MtTypedArray();
 
@@ -458,9 +468,11 @@ template MtTypedArray<CDataPawnFeedback>::~MtTypedArray();
 
 template MtTypedArray<CDataPawnHistory>::~MtTypedArray();
 
-template MtTypedArray<CDataPawnHp>::~MtTypedArray();
-
 template MtTypedArray<CDataPawnList>::~MtTypedArray();
+
+template MtTypedArray<CDataPenaltyRatio>::~MtTypedArray();
+
+template MtTypedArray<CDataPointRewardItem>::~MtTypedArray();
 
 template MtTypedArray<CDataPresetEquipInfo>::~MtTypedArray();
 
@@ -504,7 +516,15 @@ template MtTypedArray<CDataQuestPhaseEventParam>::~MtTypedArray();
 
 template MtTypedArray<CDataQuestPointDetailRecord>::~MtTypedArray();
 
+template MtTypedArray<CDataQuestPointRewardBorder>::~MtTypedArray();
+
+template MtTypedArray<CDataQuestPointRewardRecord>::~MtTypedArray();
+
 template MtTypedArray<CDataQuestProgressWork>::~MtTypedArray();
+
+template MtTypedArray<CDataQuestRandomRewardItem>::~MtTypedArray();
+
+template MtTypedArray<CDataQuestRandomRewardRank>::~MtTypedArray();
 
 template MtTypedArray<CDataQuestSetInfo>::~MtTypedArray();
 
@@ -582,6 +602,14 @@ template MtTypedArray<CDataSpotItemInfo>::~MtTypedArray();
 
 template MtTypedArray<CDataStageInfo>::~MtTypedArray();
 
+template MtTypedArray<CDataStageLayoutEnemyGroupPreset>::~MtTypedArray();
+
+template MtTypedArray<CDataStageLayoutEnemyPoint>::~MtTypedArray();
+
+template MtTypedArray<CDataStageLayoutItemPoint>::~MtTypedArray();
+
+template MtTypedArray<CDataStageLayoutItemPresetElement>::~MtTypedArray();
+
 template MtTypedArray<CDataStampBonus>::~MtTypedArray();
 
 template MtTypedArray<CDataStampBonusDaily>::~MtTypedArray();
@@ -656,17 +684,11 @@ template MtTypedArray<cPawnVoiceData>::~MtTypedArray();
 
 template MtTypedArray<nEquipAbilityInfo::cEquipAbilityData>::~MtTypedArray();
 
-template MtTypedArray<nQuest::SCHEDULE_ID>::~MtTypedArray();
-
 template MtTypedArray<nQuest::cGUIDeliveryData>::~MtTypedArray();
 
 template MtTypedArray<sOmManager::cOmArcLoader>::~MtTypedArray();
 
 template MtTypedArray<sOmManager::cWarpData>::~MtTypedArray();
-
-template MtTypedArray<uGUIBase::cScrollListInfoBase>::~MtTypedArray();
-
-template MtTypedArray<uGUIBase::cScrollListItemBase>::~MtTypedArray();
 
 template MtTypedArray<uOmSwingInstancing>::~MtTypedArray();
 

@@ -27,40 +27,40 @@ MtJsonReader::Handler::Handler() {
 MtJsonReader::Handler::~Handler() {
 }
 
-__attribute__((weak)) void MtJsonReader::Handler::beginArray() {
+void MtJsonReader::Handler::beginArray() {
 }
 
-__attribute__((weak)) void MtJsonReader::Handler::endArray() {
+void MtJsonReader::Handler::endArray() {
 }
 
-__attribute__((weak)) void MtJsonReader::Handler::beginObject() {
+void MtJsonReader::Handler::beginObject() {
 }
 
-__attribute__((weak)) void MtJsonReader::Handler::endObject() {
+void MtJsonReader::Handler::endObject() {
 }
 
-__attribute__((weak)) void MtJsonReader::Handler::fieldName(MT_CTSTR chars, const u32) {
+void MtJsonReader::Handler::fieldName(MT_CTSTR chars, const u32) {
 }
 
-__attribute__((weak)) void MtJsonReader::Handler::string(MT_CTSTR chars, const u32) {
+void MtJsonReader::Handler::string(MT_CTSTR chars, const u32) {
 }
 
-__attribute__((weak)) void MtJsonReader::Handler::number(u64 num) {
+void MtJsonReader::Handler::number(u64 num) {
 }
 
-__attribute__((weak)) void MtJsonReader::Handler::number(s64 num) {
+void MtJsonReader::Handler::number(s64 num) {
 }
 
-__attribute__((weak)) void MtJsonReader::Handler::number(f64 num) {
+void MtJsonReader::Handler::number(f64 num) {
 }
 
-__attribute__((weak)) void MtJsonReader::Handler::booleanTrue() {
+void MtJsonReader::Handler::booleanTrue() {
 }
 
-__attribute__((weak)) void MtJsonReader::Handler::booleanFalse() {
+void MtJsonReader::Handler::booleanFalse() {
 }
 
-__attribute__((weak)) void MtJsonReader::Handler::nullValue() {
+void MtJsonReader::Handler::nullValue() {
 }
 
 void MtJsonReader::Handler::error(MT_CTSTR error) {

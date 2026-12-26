@@ -210,6 +210,15 @@ inline void* uShlGenerator::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+__attribute__((used)) inline void cShlParamGenerator::copy(const cShlParamBase* pParamBase) {
+    cShlParamBase::copy(pParamBase);
+    const cShlParamGenerator* pParam = static_cast<const cShlParamGenerator*>(pParamBase);
+    isOwnerScaleOffset = pParam->isOwnerScaleOffset;
+    generatorOption = pParam->generatorOption;
+    shlList.deleteAll(true);
+    addShlList(pParam);
+}
+
 inline void* cShlParamGenerator::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cShlParamGenerator::DTI)->memAlloc(sz, align, ::cShlParamGenerator::DTI.::MtDTI::getID());
 }

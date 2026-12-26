@@ -106,6 +106,14 @@ inline nCaplink::ContentInviteRemoveReqCtx::ContentInviteRemoveReqCtx() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline nCaplink::ContentInviteRemoveReqCtx::JsonParser::JsonParser() {
+    // unproven
+}
+
+inline void nCaplink::ContentInviteRemoveReqCtx::JsonParser::setParent(nCaplink::ContentInviteRemoveReqCtx* parent) {
+    mpParent = parent;
+}
+
 inline void nCaplink::ContentInviteRemoveReqCtx::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCaplink::ContentInviteRemoveReqCtx::DTI)->memFree(p_addr);
 }

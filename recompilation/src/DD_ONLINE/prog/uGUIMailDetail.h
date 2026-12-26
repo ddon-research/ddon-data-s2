@@ -215,6 +215,22 @@ inline MtAllocator* uGUIMailDetail::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIMailDetail::DTI);
 }
 
+inline s32 uGUIMailDetail::getBtnType(s32 point) {
+    s32 systemMailBtn[] = {BTN_ITEM_GET, BTN_DELETE};
+    s32 normalMailBtn[] = {BTN_REPLY, BTN_DELETE};
+    const s32* pBtn = nullptr;
+    u32 count = 2;
+    if (mIsSystemMail) {
+        pBtn = systemMailBtn;
+    } else {
+        pBtn = normalMailBtn;
+    }
+    if (static_cast<u32>(point) >= count) {
+        return BTN_ITEM_GET;
+    }
+    return pBtn[point];
+}
+
 inline void* uGUIMailDetail::operator new(size_t sz, u32 align) {
     return uGUIMailDetail::getAllocator()->memAlloc(sz, align, uGUIMailDetail::DTI.getID());
 }

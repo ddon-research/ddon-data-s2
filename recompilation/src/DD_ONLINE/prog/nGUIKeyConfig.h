@@ -127,3 +127,34 @@ inline nGUIKeyConfig::cInputEventHandler::cInputEventHandler() {
 
 inline nGUIKeyConfig::cKeyListItems::cKeyListItems() {
 }
+
+inline nGUIKeyConfig::Key::Key() : mType(0), mFlags(0) {
+    // unproven
+}
+
+inline nGUIKeyConfig::Key::Key(const nGUIKeyConfig::Key& other) : mType(other.mType), mFlags(other.mFlags) {
+}
+
+inline bool nGUIKeyConfig::Key::isAlt() const {
+    return (mFlags & 8u) != 0;
+}
+
+inline bool nGUIKeyConfig::Key::isCtrl() const {
+    return (mFlags & 4u) != 0;
+}
+
+inline bool nGUIKeyConfig::Key::isMouse() const {
+    return (mFlags & 1u) != 0;
+}
+
+inline bool nGUIKeyConfig::Key::isShift() const {
+    return (mFlags & 2u) != 0;
+}
+
+inline bool nGUIKeyConfig::Key::isValid() const {
+    return mType != 0;
+}
+
+inline void nGUIKeyConfig::Key::setBlank() {
+    mType = mFlags = 0;
+}

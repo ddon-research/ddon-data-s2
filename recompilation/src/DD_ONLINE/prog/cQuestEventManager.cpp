@@ -27,18 +27,43 @@ __attribute__((weak)) void cQuestEventManager::dispatch() {
     /* stub */
 }
 
-__attribute__((weak)) void cQuestEventManager::addListener(u32 eventNo, MtObject* pClass, cQuestEventManager::PFUNC pFunc) {
-    DDON_STUB("cQuestEventManager::addListener")
-    /* stub */
+void cQuestEventManager::addListener(u32 eventNo, MtObject* pClass, cQuestEventManager::PFUNC pFunc) {
+    cQuestEventManager::cEventListener* t0 = new (16u) cQuestEventManager::cEventListener;
+    if (t0 == nullptr) {
+        return;
+    }
+    t0->mEventNo = eventNo;
+    t0->mpClass = pClass;
+    t0->mpFunc = pFunc;
+    u32 t1 = mListenerArray.mLength;
+    u32 t2 = mListenerArray.mBufsiz;
+    if (t1 < t2) {
+        mListenerArray.mLength = t1 + 1u;
+        mListenerArray.mpArray[t1] = static_cast<MtObject*>(t0);
+    } else {
+        void* t3 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(t2 + 32u) * 8, 16u);
+        memset(t3, 0, static_cast<size_t>(t2 + 32u) * 8);
+        memcpy(t3, static_cast<const void*>(mListenerArray.mpArray), static_cast<size_t>(mListenerArray.mLength) * 8);
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mListenerArray.mpArray));
+        mListenerArray.mpArray = static_cast<MtObject* *>(t3);
+        mListenerArray.mBufsiz = t2 + 32u;
+        u32 t4 = mListenerArray.mLength;
+        mListenerArray.mLength = t4 + 1u;
+        mListenerArray.mpArray[t4] = static_cast<MtObject*>(t0);
+    }
 }
 
-__attribute__((weak)) cQuestEventManager::cEvent* cQuestEventManager::newInstanceEvent(u32 eventNo, cQuestEventArg* pArg) {
-    DDON_STUB("cQuestEventManager::newInstanceEvent")
-    return nullptr;
+cQuestEventManager::cEvent* cQuestEventManager::newInstanceEvent(u32 eventNo, cQuestEventArg* pArg) {
+    cEvent* pEvent = new (16) cEvent;
+    if (pEvent == nullptr) {
+        return nullptr;
+    }
+    pEvent->mEventNo = eventNo;
+    pEvent->mpEventArg = pArg;
+    return pEvent;
 }
 
 void cQuestEventManager::pushQueue(cQuestEventManager::cEvent* pEvent) {
-    // Approximate from the ELF
     u32 t0 = mQueue.mLength;
     u32 t1 = mQueue.mBufsiz;
     if (t0 < t1) {
@@ -60,8 +85,7 @@ void cQuestEventManager::pushQueue(cQuestEventManager::cEvent* pEvent) {
 cQuestEventManager::cQuestEventManager() {
 }
 
-__attribute__((noinline)) cQuestEventManager::~cQuestEventManager() {
-    // Approximate from the ELF
+cQuestEventManager::~cQuestEventManager() {
     if (mListenerArray.mLength != 0) {
         u32 v0_0 = mListenerArray.mLength;
         unsigned int i0_3 = 0;
@@ -114,7 +138,7 @@ __attribute__((noinline)) cQuestEventManager::~cQuestEventManager() {
     mQueue.mLength = 0;
 }
 
-__attribute__((weak)) void cQuestEventManager::createProperty(MtPropertyList& s) {
+void cQuestEventManager::createProperty(MtPropertyList& s) {
 }
 
 inline cQuestEventManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

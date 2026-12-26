@@ -120,6 +120,19 @@ inline void* uGUIPopPartyMember::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void* uGUIPopPartyMember::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIPopPartyMember::DTI)->memAlloc(sz, align, ::uGUIPopPartyMember::DTI.::MtDTI::getID());
+}
+
+inline uGUIPopPartyMember::uGUIPopPartyMember() : uGUIsMenuBase(0, false), mpGUIRes(nullptr), mpCtrlV(nullptr) {
+    mIsSetup = false;
+    mData.mpINST_Null_all = nullptr;
+    mData.mpINST_Null = nullptr;
+    mBaseF |= 80u;
+    mEndType = 0;
+    setArcTag(rArchiveListArray::convTagId("uGUIPopPartyMember"), 0, false);
+}
+
 inline void uGUIPopPartyMember::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIPopPartyMember::DTI)->memFree(p_addr);
 }

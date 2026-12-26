@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uSoundGenerator.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollision.h"
@@ -14,6 +15,9 @@
 #include "../../XFramework/cZoneContents.h"
 #include "../../XFramework/cZoneLayout.h"
 #include "../../XFramework/cZoneListener.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../generated/shared/nSoundZone.h"
 #include "../../XFramework/nZone.h"
 #include "../../XFramework/rSoundRequest.h"
@@ -29,6 +33,7 @@
 #include "../../XFramework/sZone.h"
 #include "../../XFramework/uCoord.h"
 #include "uPlayer.h"
+#include "uSoundOcclusion.h"
 #include "uSoundSequenceSe.h"
 #include "uSoundZoneBase.h"
 #ifndef DDON_STUB
@@ -81,6 +86,10 @@ inline nSoundGenerator::cBaseContents::cBaseContents() {
     mStopDist = 0.0f;
 }
 
+using s32 = int;
+void CheckMoveLine(sSound::VoiceAccessor& va, s32 line);
+void SoundCallBack(sSound::VoiceAccessor& va, void* p_data);
+
 const MtDTI& cSoundGeneratorLayoutInfo::getDTI() const {
     return cSoundGeneratorLayoutInfo::DTI;
 }
@@ -116,12 +125,7 @@ s32 cSoundGeneratorLayoutInfo::getContentsIndex(u32 index) {
     }
 }
 
-inline cSoundGeneratorLayoutInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cSoundGeneratorLayoutInfo::MyDTI cSoundGeneratorLayoutInfo::DTI("cSoundGeneratorLayoutInfo", &::cSoundLayoutInfo::DTI, 40ul, 0u, 0u);
-
 MtObject* cSoundGeneratorLayoutInfo::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cSoundGeneratorLayoutInfo;
 }
 
@@ -133,7 +137,6 @@ cSoundGeneratorListener::~cSoundGeneratorListener() {
 }
 
 void cSoundGeneratorListener::notified(const nZone::cLayoutElement& e) {
-    // Approximate from the ELF
     MtObject* v0_3 = e.getExtendObj();
     if (v0_3 != nullptr) {
         const MtDTI& t0 = e.mpShapeInfo->getDTI();
@@ -157,10 +160,6 @@ void cSoundGeneratorListener::notified(const nZone::cLayoutElement& e) {
     }
 }
 
-inline cSoundGeneratorListener::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cSoundGeneratorListener::MyDTI cSoundGeneratorListener::DTI("cSoundGeneratorListener", &::cSoundZoneListener::DTI, 64ul, 0u, 0u);
-
 MtObject* cSoundGeneratorListener::MyDTI::newInstance() const {
     return new (16u) cSoundGeneratorListener;
 }
@@ -182,16 +181,11 @@ void nSoundGenerator::cBaseContents::createPropertyForUI(MtPropertyList& s) {
     s << ::MtProperty(static_cast<MtObject*>(this), "StopDist", &mStopDist, 0u, 0u);
 }
 
-inline nSoundGenerator::cBaseContents::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nSoundGenerator::cBaseContents::MyDTI nSoundGenerator::cBaseContents::DTI("nSoundGenerator::cBaseContents", &::nSoundGenerator::cCategory::DTI, 32ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* nSoundGenerator::cBaseContents::MyDTI::newInstance() const {
+MtObject* nSoundGenerator::cBaseContents::MyDTI::newInstance() const {
     return new (16u) ::nSoundGenerator::cBaseContents;
 }
 
 nSoundGenerator::cSeContents::~cSeContents() {
-    // Approximate from the ELF
     if (mpRequest == nullptr) {
         return;
     }
@@ -200,7 +194,6 @@ nSoundGenerator::cSeContents::~cSeContents() {
 }
 
 nSoundGenerator::cSeqSeContents::~cSeqSeContents() {
-    // Approximate from the ELF
     if (mpSequenceSe == nullptr) {
         return;
     }
@@ -209,7 +202,6 @@ nSoundGenerator::cSeqSeContents::~cSeqSeContents() {
 }
 
 nSoundGenerator::cStreamContents::~cStreamContents() {
-    // Approximate from the ELF
     if (mpStreamRequest == nullptr) {
         return;
     }
@@ -231,10 +223,6 @@ MtUI* nSoundGenerator::cCategory::createUI(MtProperty& prop) {
 void nSoundGenerator::cCategory::createProperty(MtPropertyList& s) {
     this->::cZoneContents::createProperty(s);
 }
-
-inline nSoundGenerator::cCategory::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nSoundGenerator::cCategory::MyDTI nSoundGenerator::cCategory::DTI("nSoundGenerator::cCategory", &::nSoundZoneBase::cSoundZoneContents::DTI, 32ul, 0u, 1u);
 
 MtObject* nSoundGenerator::cCategory::MyDTI::newInstance() const {
     return nullptr;
@@ -266,11 +254,7 @@ void nSoundGenerator::cFreeWorkContents::createPropertyForUI(MtPropertyList& s) 
     s << ::MtProperty(static_cast<MtObject*>(this), "FreeWork3", &mFreeWork[3], 0u, 0u);
 }
 
-inline nSoundGenerator::cFreeWorkContents::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nSoundGenerator::cFreeWorkContents::MyDTI nSoundGenerator::cFreeWorkContents::DTI("nSoundGenerator::cFreeWorkContents", &::nSoundGenerator::cCategory::DTI, 48ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* nSoundGenerator::cFreeWorkContents::MyDTI::newInstance() const {
+MtObject* nSoundGenerator::cFreeWorkContents::MyDTI::newInstance() const {
     return new (16u) ::nSoundGenerator::cFreeWorkContents;
 }
 
@@ -292,11 +276,7 @@ void nSoundGenerator::cSeContents::createPropertyForUI(MtPropertyList& s) {
     s << ::MtProperty(static_cast<MtObject*>(this), "SeRequestNo", &mRequestNo, 0u, 0u);
 }
 
-inline nSoundGenerator::cSeContents::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nSoundGenerator::cSeContents::MyDTI nSoundGenerator::cSeContents::DTI("nSoundGenerator::cSeContents", &::nSoundGenerator::cCategory::DTI, 40ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* nSoundGenerator::cSeContents::MyDTI::newInstance() const {
+MtObject* nSoundGenerator::cSeContents::MyDTI::newInstance() const {
     return new (16u) ::nSoundGenerator::cSeContents;
 }
 
@@ -317,11 +297,7 @@ void nSoundGenerator::cSeqSeContents::createPropertyForUI(MtPropertyList& s) {
     s << ::MtProperty(static_cast<MtObject*>(this), "SequenceSe", "resource", static_cast<void*>(&mpSequenceSe), 0u, 0u);
 }
 
-inline nSoundGenerator::cSeqSeContents::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nSoundGenerator::cSeqSeContents::MyDTI nSoundGenerator::cSeqSeContents::DTI("nSoundGenerator::cSeqSeContents", &::nSoundGenerator::cCategory::DTI, 40ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* nSoundGenerator::cSeqSeContents::MyDTI::newInstance() const {
+MtObject* nSoundGenerator::cSeqSeContents::MyDTI::newInstance() const {
     return new (16u) ::nSoundGenerator::cSeqSeContents;
 }
 
@@ -344,11 +320,7 @@ void nSoundGenerator::cStreamContents::createPropertyForUI(MtPropertyList& s) {
     s << ::MtProperty(static_cast<MtObject*>(this), "StreamRequestNo", &mStreamRequestNo, 0u, 0u);
 }
 
-inline nSoundGenerator::cStreamContents::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nSoundGenerator::cStreamContents::MyDTI nSoundGenerator::cStreamContents::DTI("nSoundGenerator::cStreamContents", &::nSoundGenerator::cCategory::DTI, 40ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* nSoundGenerator::cStreamContents::MyDTI::newInstance() const {
+MtObject* nSoundGenerator::cStreamContents::MyDTI::newInstance() const {
     return new (16u) ::nSoundGenerator::cStreamContents;
 }
 
@@ -360,13 +332,10 @@ void* uSoundGenerator::operator new(size_t sz, u32 align) {
     return uSoundGenerator::getAllocator()->memAlloc(sz, align, uSoundGenerator::DTI.getID());
 }
 
-uSoundGenerator::uSoundGenerator() {
-    DDON_STUB("uSoundGenerator::uSoundGenerator")
-    /* stub */
+uSoundGenerator::uSoundGenerator() : mOcclusionMoveLine(-1) {
 }
 
 uSoundGenerator::~uSoundGenerator() {
-    // Approximate from the ELF
     sZone::getInstance()->removeListener(static_cast<cZoneListener*>(&mZoneListener));
 }
 
@@ -386,9 +355,15 @@ __attribute__((weak)) void uSoundGenerator::move() {
     /* stub */
 }
 
-__attribute__((weak)) void uSoundGenerator::sync() {
-    DDON_STUB("uSoundGenerator::sync")
-    /* stub */
+void uSoundGenerator::sync() {
+    this->uSoundZoneBase::sync();
+    const u32 GroupManagerNum = getGroupManagerNum();
+    for (u32 i = 0; i < GroupManagerNum; i++) {
+        cGeneratorGroupManager* pMyGroupManager = static_cast<cGeneratorGroupManager*>(getGroupManager(i));
+        if (pMyGroupManager != nullptr) {
+            pMyGroupManager->update();
+        }
+    }
 }
 
 const MtDTI* uSoundGenerator::getGroupManagerDTI() const {
@@ -400,12 +375,10 @@ cSoundZoneListener* uSoundGenerator::getZoneListener() {
 }
 
 MtVector3 uSoundGenerator::getZoneListenerPos() {
-    // Approximate from the ELF
     return (&mZoneListener)->myPos();
 }
 
 void uSoundGenerator::setZoneListenerPos(const MtVector3& NewListenerPos) {
-    // Approximate from the ELF
     (&mZoneListener)->setMyPos(NewListenerPos);
 }
 
@@ -419,7 +392,7 @@ __attribute__((weak)) void uSoundGenerator::generateMain() {
     /* stub */
 }
 
-__attribute__((weak)) void uSoundGenerator::allStopNowRequestCommon(uSoundGenerator::cGeneratorGroupManager& TargetGroupManager, u32 PlayLayoutUniqueID) {
+void uSoundGenerator::allStopNowRequestCommon(uSoundGenerator::cGeneratorGroupManager& TargetGroupManager, u32 PlayLayoutUniqueID) {
     cZoneLayout* pZone = getZoneLayout();
     if (pZone == nullptr) {
         return;
@@ -499,18 +472,24 @@ __attribute__((weak)) void uSoundGenerator::checkLayoutPosDist(uSoundGenerator::
     /* stub */
 }
 
-__attribute__((weak)) void uSoundGenerator::calcLayoutPosDistMain(const nZone::cLayoutElement& TargetLayout, const MtVector3& pos, MtVector3& NearPos, f32& Dist) {
-    DDON_STUB("uSoundGenerator::calcLayoutPosDistMain")
-    /* stub */
+void uSoundGenerator::calcLayoutPosDistMain(const nZone::cLayoutElement& TargetLayout, const MtVector3& pos, MtVector3& NearPos, f32& Dist) {
+    nZone::ShapeInfoBase* pShape = TargetLayout.getShapeInfo();
+    if (pShape == nullptr) {
+        return;
+    }
+    const MtMatrix& ZoneMatrix = mZoneListener.getZoneLayoutWorldMatrix();
+    const MtMatrix& ZoneInverseMatrix = mZoneListener.getZoneLayoutWorldInverseMatrix();
+    const bool IsRotateZone = mZoneListener.isRotateZoneLayout();
+    const MtVector3& ZoneWorldOffset = mZoneListener.getZoneLayoutWorldOffset();
+    const MtVector3 CheckPos = IsRotateZone ? MtVector3(pos.transform(ZoneInverseMatrix)) : pos - ZoneWorldOffset;
+    MtContact contact;
+    pShape->getClosest(CheckPos, contact);
+    NearPos = IsRotateZone ? MtVector3(contact.pos.transform(ZoneMatrix)) : contact.pos + ZoneWorldOffset;
+    Dist = contact.distance;
 }
 
-inline uSoundGenerator::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uSoundGenerator::MyDTI uSoundGenerator::DTI("uSoundGenerator", &::uSoundZoneBase::DTI, 336ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uSoundGenerator::MyDTI::newInstance() const {
-    DDON_STUB("uSoundGenerator::MyDTI::newInstance")
-    return nullptr;
+MtObject* uSoundGenerator::MyDTI::newInstance() const {
+    return new (16u) uSoundGenerator;
 }
 
 const MtDTI& uSoundGenerator::cGeneratorGroupManager::getDTI() const {
@@ -518,8 +497,9 @@ const MtDTI& uSoundGenerator::cGeneratorGroupManager::getDTI() const {
 }
 
 uSoundGenerator::cGeneratorGroupManager::~cGeneratorGroupManager() {
-    DDON_STUB("uSoundGenerator::cGeneratorGroupManager::~cGeneratorGroupManager")
-    /* stub */
+    if (mpPlayInfomation != nullptr) {
+        delete[] mpPlayInfomation;
+    }
 }
 
 MtUI* uSoundGenerator::cGeneratorGroupManager::createUI(MtProperty& prop) {
@@ -531,9 +511,41 @@ void uSoundGenerator::cGeneratorGroupManager::createProperty(MtPropertyList& s) 
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_CLASSREF, "PlayInfomation", reinterpret_cast<MT_MFUNC>(&::uSoundGenerator::cGeneratorGroupManager::getPlayInfomation), static_cast<MT_MFUNC>(0), 163u, reinterpret_cast<MT_MFUNC>(&::uSoundGenerator::cGeneratorGroupManager::getPlayInfomationNum), static_cast<MT_MFUNC>(0));
 }
 
-__attribute__((weak)) uSoundSequenceSe* uSoundGenerator::cGeneratorGroupManager::makeSequenceSeUnit(nZone::cLayoutElement& NowLayout) {
-    DDON_STUB("uSoundGenerator::cGeneratorGroupManager::makeSequenceSeUnit")
-    return nullptr;
+uSoundSequenceSe* uSoundGenerator::cGeneratorGroupManager::makeSequenceSeUnit(nZone::cLayoutElement& NowLayout) {
+    if (mpResourceGroupManager->mGroupID != -1) {
+        if ((mpPlayInfomation != nullptr) && (mpPlayInfomation->getSequenceSeUnit() != nullptr)) {
+            return mpPlayInfomation->getSequenceSeUnit();
+        }
+        uSoundSequenceSe* t0 = new (16u) uSoundSequenceSe;
+        if (t0 != nullptr) {
+            if (mpPlayInfomation != nullptr) {
+                if (!mpResourceGroupManager->isNoGroupLayoutManager()) {
+                    mpPlayInfomation->mpUSequenceSe = t0;
+                }
+            }
+            sUnit::getInstance()->addBottom(LINE_16, static_cast<cUnit*>(t0), u64(0));
+            return t0;
+        } else {
+            return nullptr;
+        }
+    } else {
+        u32 t1 = NowLayout.mIndexOfLayoutGroup;
+        if ((mpPlayInfomation != nullptr) && (mpPlayInfomation[t1].getSequenceSeUnit() != nullptr)) {
+            return mpPlayInfomation[t1].getSequenceSeUnit();
+        }
+        uSoundSequenceSe* t2 = new (16u) uSoundSequenceSe;
+        if (t2 != nullptr) {
+            if (mpPlayInfomation != nullptr) {
+                if (mpResourceGroupManager->mGroupID == -1) {
+                    mpPlayInfomation[t1].mpUSequenceSe = t2;
+                }
+            }
+            sUnit::getInstance()->addBottom(LINE_16, static_cast<cUnit*>(t2), u64(0));
+            return t2;
+        } else {
+            return nullptr;
+        }
+    }
 }
 
 __attribute__((weak)) void uSoundGenerator::cGeneratorGroupManager::evRegisterResource() {
@@ -565,10 +577,6 @@ u32 uSoundGenerator::cGeneratorGroupManager::getPlayInfomationNum() const {
     }
 }
 
-inline uSoundGenerator::cGeneratorGroupManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uSoundGenerator::cGeneratorGroupManager::MyDTI uSoundGenerator::cGeneratorGroupManager::DTI("uSoundGenerator::cGeneratorGroupManager", &::uSoundZoneBase::cGroupManager::DTI, 64ul, 0u, 0u);
-
 MtObject* uSoundGenerator::cGeneratorGroupManager::MyDTI::newInstance() const {
     return new (16u) uSoundGenerator::cGeneratorGroupManager;
 }
@@ -596,12 +604,61 @@ void uSoundGenerator::cGeneratorGroupManager::cSoundPlayInfomation::createProper
     s << MtProperty(static_cast<MtObject*>(this), "mRequestPos", &mRequestPos, 1u, 0u);
 }
 
+MtObject* uSoundGenerator::cGeneratorGroupManager::cSoundPlayInfomation::MyDTI::newInstance() const {
+    return new (16u) uSoundGenerator::cGeneratorGroupManager::cSoundPlayInfomation;
+}
+
+__attribute__((weak)) void CheckMoveLine(sSound::VoiceAccessor& va, s32 line) {
+    DDON_STUB("CheckMoveLine")
+    /* stub */
+}
+
+__attribute__((weak)) void SoundCallBack(sSound::VoiceAccessor& va, void* p_data) {
+    DDON_STUB("SoundCallBack")
+    /* stub */
+}
+
+inline nSoundGenerator::cCategory::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nSoundGenerator::cCategory::MyDTI nSoundGenerator::cCategory::DTI("nSoundGenerator::cCategory", &::nSoundZoneBase::cSoundZoneContents::DTI, 32ul, 0u, 1u);
+
+inline nSoundGenerator::cBaseContents::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nSoundGenerator::cBaseContents::MyDTI nSoundGenerator::cBaseContents::DTI("nSoundGenerator::cBaseContents", &::nSoundGenerator::cCategory::DTI, 32ul, 0u, 0u);
+
+inline nSoundGenerator::cSeContents::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nSoundGenerator::cSeContents::MyDTI nSoundGenerator::cSeContents::DTI("nSoundGenerator::cSeContents", &::nSoundGenerator::cCategory::DTI, 40ul, 0u, 0u);
+
+inline nSoundGenerator::cStreamContents::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nSoundGenerator::cStreamContents::MyDTI nSoundGenerator::cStreamContents::DTI("nSoundGenerator::cStreamContents", &::nSoundGenerator::cCategory::DTI, 40ul, 0u, 0u);
+
+inline nSoundGenerator::cSeqSeContents::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nSoundGenerator::cSeqSeContents::MyDTI nSoundGenerator::cSeqSeContents::DTI("nSoundGenerator::cSeqSeContents", &::nSoundGenerator::cCategory::DTI, 40ul, 0u, 0u);
+
+inline nSoundGenerator::cFreeWorkContents::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nSoundGenerator::cFreeWorkContents::MyDTI nSoundGenerator::cFreeWorkContents::DTI("nSoundGenerator::cFreeWorkContents", &::nSoundGenerator::cCategory::DTI, 48ul, 0u, 0u);
+
 inline uSoundGenerator::cGeneratorGroupManager::cSoundPlayInfomation::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uSoundGenerator::cGeneratorGroupManager::cSoundPlayInfomation::MyDTI uSoundGenerator::cGeneratorGroupManager::cSoundPlayInfomation::DTI("uSoundGenerator::cGeneratorGroupManager::cSoundPlayInfomation", &::MtObject::DTI, 48ul, 0u, 0u);
 
-MtObject* uSoundGenerator::cGeneratorGroupManager::cSoundPlayInfomation::MyDTI::newInstance() const {
-    // Approximate from the ELF
-    return new (16u) uSoundGenerator::cGeneratorGroupManager::cSoundPlayInfomation;
-}
+inline uSoundGenerator::cGeneratorGroupManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uSoundGenerator::cGeneratorGroupManager::MyDTI uSoundGenerator::cGeneratorGroupManager::DTI("uSoundGenerator::cGeneratorGroupManager", &::uSoundZoneBase::cGroupManager::DTI, 64ul, 0u, 0u);
+
+inline uSoundGenerator::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uSoundGenerator::MyDTI uSoundGenerator::DTI("uSoundGenerator", &::uSoundZoneBase::DTI, 336ul, 0u, 0u);
+
+inline cSoundGeneratorLayoutInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cSoundGeneratorLayoutInfo::MyDTI cSoundGeneratorLayoutInfo::DTI("cSoundGeneratorLayoutInfo", &::cSoundLayoutInfo::DTI, 40ul, 0u, 0u);
+
+inline cSoundGeneratorListener::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cSoundGeneratorListener::MyDTI cSoundGeneratorListener::DTI("cSoundGeneratorListener", &::cSoundZoneListener::DTI, 64ul, 0u, 0u);
 

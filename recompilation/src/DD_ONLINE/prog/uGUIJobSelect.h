@@ -10,6 +10,7 @@
 #include "cControl.h"
 #include "nDDOUtility.h"
 #include "../../generated/shared/nHuman.h"
+#include "../../generated/shared/nKeyCustom.h"
 #include "uGUIBase.h"
 #include "uGUIsMenuBase.h"
 
@@ -29,6 +30,7 @@ class rGUIMessage;
 class uGUISystemMsg;
 
 // Declarations
+struct GuideParam;
 class uGUIJobSelect;
 
 // Type aliases from DWARF
@@ -38,6 +40,15 @@ using _Sizet = long unsigned int;
 using s32 = int;
 using size_t = _Sizet;
 using u32 = unsigned int;
+
+struct GuideParam
+{
+public:
+    u32 mIconObjId;  // offset: 0x0
+    u32 mMessageObjId;  // offset: 0x4
+    u32 mMessageId;  // offset: 0x8
+    nKeyCustom::KB_CUSTOM mButtonType;  // offset: 0xc
+};
 
 class uGUIJobSelect : public uGUIsMenuBase
 {
@@ -251,6 +262,12 @@ inline void* uGUIJobSelect::cItem::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline uGUIJobSelect::cItem::cItem() {
+    this->mpObjJobMouseOver = nullptr;
+    this->mpMsg = nullptr;
+    this->mpInstAnim = nullptr;
+}
+
 inline void* uGUIJobSelect::cJobInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -268,6 +285,17 @@ inline uGUIJobSelect::cJobInfo::cJobInfo() {
 #include "../../XFramework/sGUI.h"
 #include "sGUIExt.h"
 #include "../../XFramework/uGUI.h"
+
+inline MT_CTSTR uGUIJobSelect::getGMDMsgSecond(u32 enumID, uGUIJobSelect::EDIT_GMD_SECOND_TYPE type) {
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgsSecond[type], enumID);
+}
+
+inline s32 uGUIJobSelect::getJobLocalIdx(s32 idx) {
+    if (static_cast<u32>(idx) < 4) {
+        return JOB_ID_LIST[idx];
+    }
+    return 0;
+}
 
 inline MtAllocator* uGUIJobSelect::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIJobSelect::DTI);
@@ -299,6 +327,10 @@ inline void uGUIJobSelect::releaseGMDSecond() {
     }
     this->mpGUIMsgsSecond.elems[1]->::cResource::release();
     this->mpGUIMsgsSecond.elems[1] = nullptr;
+}
+
+inline void* uGUIJobSelect::cItem::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIJobSelect::cItem::DTI)->memAlloc(sz, align, ::uGUIJobSelect::cItem::DTI.::MtDTI::getID());
 }
 
 inline void uGUIJobSelect::cItem::operator delete(void* p_addr) {

@@ -19,7 +19,7 @@ void* CDataJobOrbDevoteElement::operator new(size_t sz, u32 align) {
     return CDataJobOrbDevoteElement::getAllocator()->memAlloc(sz, align, CDataJobOrbDevoteElement::DTI.getID());
 }
 
-__attribute__((weak)) void CDataJobOrbDevoteElement::operator delete(void* p_addr) {
+void CDataJobOrbDevoteElement::operator delete(void* p_addr) {
     CDataJobOrbDevoteElement::getAllocator()->memFree(p_addr);
 }
 
@@ -39,7 +39,7 @@ void* CDataJobOrbTreeStatus::operator new(size_t sz, u32 align) {
     return CDataJobOrbTreeStatus::getAllocator()->memAlloc(sz, align, CDataJobOrbTreeStatus::DTI.getID());
 }
 
-__attribute__((weak)) void CDataJobOrbTreeStatus::operator delete(void* p_addr) {
+void CDataJobOrbTreeStatus::operator delete(void* p_addr) {
     CDataJobOrbTreeStatus::getAllocator()->memFree(p_addr);
 }
 

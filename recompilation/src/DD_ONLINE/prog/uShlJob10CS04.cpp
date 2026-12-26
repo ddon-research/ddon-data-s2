@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uShlJob10CS04.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
@@ -9,6 +10,9 @@
 #include "cpObjCollision.h"
 #include "cpShlShotCtrl.h"
 #include "cpjob10.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/uCoord.h"
 #include "uDDOModel.h"
 #include "uHuman.h"
@@ -36,20 +40,12 @@ void cShlParamJob10CS04::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mDieDistance", &mDieDistance, 0u, 0u);
 }
 
-cShlParamJob10CS04::~cShlParamJob10CS04() {
-    // Approximate from the ELF
-}
-
 void cShlParamJob10CS04::copy(const cShlParamBase* pParamBase) {
     this->cShlParamSpeed::copy(pParamBase);
     const cShlParamJob10CS04* pParam = static_cast<const cShlParamJob10CS04*>(pParamBase);
     mDieShlIdx = pParam->mDieShlIdx;
     mDieDistance = pParam->mDieDistance;
 }
-
-inline cShlParamJob10CS04::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cShlParamJob10CS04::MyDTI cShlParamJob10CS04::DTI("cShlParamJob10CS04", &::cShlParamSpeed::DTI, 512ul, 0u, 0u);
 
 MtObject* cShlParamJob10CS04::MyDTI::newInstance() const {
     return new (16u) cShlParamJob10CS04;
@@ -84,21 +80,32 @@ void uShlJob10CS04::applyWorldOffset(const MtVector3& offset, const MtVector3& a
     mDiePos.z = offset.z + mDiePos.z;
 }
 
-__attribute__((weak)) void uShlJob10CS04::callbackAttack(cHitInfo* pHitInfo) {
-    DDON_STUB("uShlJob10CS04::callbackAttack")
-    /* stub */
+void uShlJob10CS04::callbackAttack(cHitInfo* pHitInfo) {
+    uShlSpeed::callbackAttack(pHitInfo);
+    if (mpOwner != nullptr && mpOwner->isHuman()) {
+        uHuman* pHu = static_cast<uHuman*>(mpOwner);
+        if (pHu->getJob() == nHuman::JOB_ID_10) {
+            pHu->mpJob10->reqAttackChargeSpirit(pHitInfo);
+        }
+    }
+    if (pHitInfo->mpDfdModel != nullptr && !pHitInfo->mpDfdModel->isShlBase() && !pHitInfo->mpDfdModel->isOmModel()) {
+        mFlgCreateDieShl = true;
+    }
 }
 
 void uShlJob10CS04::setDiePos(const MtVector3& pos) {
     mDiePos = pos;
 }
 
+MtObject* uShlJob10CS04::MyDTI::newInstance() const {
+    return new (16u) uShlJob10CS04;
+}
+
 inline uShlJob10CS04::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uShlJob10CS04::MyDTI uShlJob10CS04::DTI("uShlJob10CS04", &::uShlSpeed::DTI, 11168ul, 0u, 0u);
 
-MtObject* uShlJob10CS04::MyDTI::newInstance() const {
-    // Approximate from the ELF
-    return new (16u) uShlJob10CS04;
-}
+inline cShlParamJob10CS04::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cShlParamJob10CS04::MyDTI cShlParamJob10CS04::DTI("cShlParamJob10CS04", &::cShlParamSpeed::DTI, 512ul, 0u, 0u);
 

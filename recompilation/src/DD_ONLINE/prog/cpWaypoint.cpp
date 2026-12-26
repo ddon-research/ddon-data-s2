@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include <ymath.h>
 #include "cpWaypoint.h"
 #include "../../MT/MtAllocator.h"
@@ -19,6 +20,9 @@
 #include "cpInput.h"
 #include "cpPathFinding.h"
 #include "../../generated/shared/nDDOMath.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rWaypoint.h"
 #include "rWaypoint2.h"
 #include "../../XFramework/sArea.h"
@@ -47,9 +51,39 @@ void cpWaypoint::setActive(bool active) {
     mActive = active;
 }
 
-__attribute__((weak)) void cpWaypoint::setGoalPointNo(s32 pointNo0, s32 pointNo1, s32 pointNo2) {
-    DDON_STUB("cpWaypoint::setGoalPointNo")
-    /* stub */
+void cpWaypoint::setGoalPointNo(s32 pointNo0, s32 pointNo1, s32 pointNo2) {
+    if (mGoalPointNo[0] == pointNo0 && mGoalPointNo[1] == pointNo1 && mGoalPointNo[2] == pointNo2) {
+        if (mActive) {
+            return;
+        }
+    }
+    rWaypoint* pWaypoint = getWaypoint();
+    if (pWaypoint == nullptr) {
+        return;
+    }
+    const u32 pointNum = pWaypoint->mPointList.length();
+    if (pointNo0 >= static_cast<s32>(pointNum)) {
+        return;
+    }
+    if (pointNo1 >= 0 && pointNo1 >= static_cast<s32>(pointNum)) {
+        return;
+    }
+    if (pointNo2 >= 0 && pointNo2 >= static_cast<s32>(pointNum)) {
+        return;
+    }
+    mGotoPointNo = pointNo0;
+    mGoalPointNo[0] = pointNo0;
+    mGoalPointNo[1] = pointNo1 != 0 ? pointNo1 : -1;
+    mGoalPointNo[2] = pointNo2 != 0 ? pointNo2 : -1;
+    mIsGoal = false;
+    mGoalIndex = 0;
+    if (getGoalPointNum() == 0) {
+        return;
+    }
+    calcNextPoint();
+    calcGotoPoint();
+    checkGoal();
+    setActive(true);
 }
 
 MtVector3 cpWaypoint::getNextPoint() const {
@@ -63,9 +97,35 @@ MtVector3 cpWaypoint::getNextPoint() const {
     return MtVector3::Zero;
 }
 
-__attribute__((weak)) void cpWaypoint::checkGoal() {
-    DDON_STUB("cpWaypoint::checkGoal")
-    /* stub */
+void cpWaypoint::checkGoal() {
+    MtObject* pOwner = getOwner();
+    if (pOwner == nullptr) {
+        return;
+    }
+    uDDOModel* pModel = static_cast<uDDOModel*>(pOwner->cast(uDDOModel::DTI));
+    if (pModel == nullptr) {
+        return;
+    }
+    rWaypoint* pWaypoint = getWaypoint();
+    if (pWaypoint == nullptr) {
+        return;
+    }
+    if (getGoalPointNum() == 0) {
+        return;
+    }
+    if (mGoalIndex >= static_cast<s32>(getGoalPointNum())) {
+        mGoalIndex = 0;
+    }
+    s32 goalNo = mGoalPointNo[mGoalIndex];
+    if (goalNo == -1) {
+        return;
+    }
+    rWaypoint::cPoint* pPt = pWaypoint->mPointList[goalNo];
+    MtVector3 dist = pPt->mPos - pModel->getWorldPos();
+    f32 lengthSq = dist.lengthSq();
+    if (lengthSq < pPt->mRadius * pPt->mRadius) {
+        mIsGoal = true;
+    }
 }
 
 void cpWaypoint::setMoveType(s32 moveType) {
@@ -89,18 +149,76 @@ __attribute__((weak)) void cpWaypoint::updateNextPoint() {
     /* stub */
 }
 
-__attribute__((weak)) void cpWaypoint::traceNaviMesh() {
-    DDON_STUB("cpWaypoint::traceNaviMesh")
-    /* stub */
+void cpWaypoint::traceNaviMesh() {
+    cpComponent* pRootCp = getRootComponent();
+    if (pRootCp == nullptr) {
+        return;
+    }
+    MtObject* pOwner = getOwner();
+    if (pOwner == nullptr) {
+        return;
+    }
+    uHuman* pHuman = static_cast<uHuman*>(pOwner->cast(uHuman::DTI));
+    if (pHuman == nullptr) {
+        return;
+    }
+    cpInput* pInputCp = pHuman->getInputPtr();
+    pInputCp->mMoveInfo.type = 0;
+    pInputCp->mMoveInfo.speed = 0.0f;
+    if (mNextPointNo == -1) {
+        return;
+    }
+    cpPathFinding* pPathFinding = static_cast<cpPathFinding*>(pRootCp->find(cpPathFinding::DTI, true, true));
+    if (pPathFinding == nullptr) {
+        return;
+    }
+    MtVector3 nextPos = MtVector3::Zero;
+    f32 nextDir = 0.0f;
+    u32 traceResult = pPathFinding->trace(getNextPoint(), nextPos, nextDir);
+    mTargetPos = nextPos;
+    f32 diff = fabs(nDDOMath::getDifference(pHuman->getAngle().y, nextDir));
+    f32 rad = 1.57079637f + diff * -0.5f;
+    f32 result = diff * (1.0f - sinf(rad));
+    if (result < diff * 0.1f) {
+        result = diff * 0.1f;
+    }
+    nextDir = nDDOMath::lerpAngleConstant(pHuman->getAngle().y, nextDir, result * sMain::getInstance()->getDeltaTime());
+    const MtVector3 dir = nDDOMath::calcVelocityXZ(1.0f, nextDir);
+    pInputCp->mMoveInfo.angle = nextDir;
+    pInputCp->mMoveInfo.dir = dir;
+    pInputCp->mMoveInfo.speed = 1.0f;
+    pInputCp->mMoveInfo.type = mMoveType;
 }
 
-__attribute__((weak)) void cpWaypoint::openDoor() {
-    DDON_STUB("cpWaypoint::openDoor")
-    /* stub */
+void cpWaypoint::openDoor() {
+    MtObject* pOwner = getOwner();
+    if (pOwner == nullptr) {
+        return;
+    }
+    uHuman* pHuman = static_cast<uHuman*>(pOwner->cast(uHuman::DTI));
+    if (pHuman == nullptr) {
+        return;
+    }
+    uDDOModel* pTouchSelectTarget = pHuman->getTouchSelectTarget();
+    if (pTouchSelectTarget == nullptr) {
+        return;
+    }
+    u32 uid = pTouchSelectTarget->getUnitParam();
+    if (!sOmManager::getInstance()->isCanOpenDoor(uid)) {
+        return;
+    }
+    if (!nDDOMath::isFront(pHuman->getWorldPos(), pTouchSelectTarget->getWorldPos(), pHuman->getAngle().y, 1.57079649f)) {
+        return;
+    }
+    if (!sOmManager::getInstance()->isCloseDoor(uid)) {
+        return;
+    }
+    cpInput* pInputCp = pHuman->getInputPtr();
+    pInputCp->mBtnInfo.trg.touch = 1;
+    mOpenDoorUID = uid;
 }
 
 cpWaypoint::cpWaypoint() {
-    // Approximate from the ELF
     mNextPointNo = -1;
     mGotoPointNo = -1;
     mIsGoal = false;
@@ -119,7 +237,6 @@ cpWaypoint::cpWaypoint() {
 }
 
 cpWaypoint::~cpWaypoint() {
-    // Approximate from the ELF
     if (mWork.mLength != 0) {
         u32 v0_0 = mWork.mLength;
         unsigned int i0_3 = 0;
@@ -179,7 +296,6 @@ inline cpWaypoint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32
 cpWaypoint::MyDTI cpWaypoint::DTI("cpWaypoint", &::cpComponent::DTI, 176ul, 0u, 0u);
 
 MtObject* cpWaypoint::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cpWaypoint;
 }
 

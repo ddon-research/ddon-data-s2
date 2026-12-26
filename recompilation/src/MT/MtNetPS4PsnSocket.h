@@ -9,6 +9,7 @@
 
 // Forward declarations
 struct MtNetAddress;
+class MtNetCore;
 struct MtNetIpAddress;
 class MtPropertyList;
 
@@ -25,6 +26,7 @@ namespace MtNet {
     namespace PS4Psn {
         class Socket : public ::MtNetSocket
         {
+            friend class ::MtNetCore;
         public:
             virtual ~Socket();
             virtual void createProperty(MtPropertyList& s);  // vtable slot 4

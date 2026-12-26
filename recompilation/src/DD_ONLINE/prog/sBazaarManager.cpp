@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "sBazaarManager.h"
 #include "Protocol/PacketData/Bazaar.h"
 #include "Protocol/PacketData/Character.h"
@@ -20,6 +21,9 @@
 #include "cItemParam.h"
 #include "cNetGameServer.h"
 #include "../../XFramework/cSystem.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/rGUIMessage.h"
 #include "rItemList.h"
 #include "sChat.h"
@@ -41,7 +45,6 @@ void* sBazaarManager::operator new(size_t sz, u32 align) {
 }
 
 sBazaarManager::sBazaarManager() {
-    // Approximate from the ELF
     sBazaarManager::mpInstance = this;
     mExhibitItemList.mAutoDelete = true;
     mGetAnExhibitItemList.mAutoDelete = true;
@@ -67,9 +70,8 @@ sBazaarManager::sBazaarManager() {
     mBazzarSearchSuccessionCautionTime = 10;
 }
 
-__attribute__((noinline)) sBazaarManager::~sBazaarManager() {
-    DDON_STUB("sBazaarManager::~sBazaarManager")
-    /* stub */
+sBazaarManager::~sBazaarManager() {
+    sBazaarManager::finishBazaar();
 }
 
 void sBazaarManager::createProperty(MtPropertyList& s) {
@@ -273,8 +275,7 @@ void sBazaarManager::startBazaar() {
     mGetAnExhibitItemReqResult = 0;
 }
 
-__attribute__((weak)) void sBazaarManager::finishBazaar() {
-    // Approximate from the ELF
+void sBazaarManager::finishBazaar() {
     if (mExhibitItemList.mLength != 0) {
         u32 v0_0 = mExhibitItemList.mLength;
         unsigned int i0_3 = 0;
@@ -403,13 +404,18 @@ __attribute__((weak)) void sBazaarManager::finishBazaar() {
     mItemInfoCtrl.finish();
 }
 
-__attribute__((weak)) void sBazaarManager::setBazaarExhibitPossibleNumToServer(void* packet) {
-    DDON_STUB("sBazaarManager::setBazaarExhibitPossibleNumToServer")
-    /* stub */
+void sBazaarManager::setBazaarExhibitPossibleNumToServer(void* packet) {
+    nUserSession::CPacket_S2C_BAZAAR_GET_EXHIBIT_POSSIBLE_NUM_RES* pPacket = static_cast<nUserSession::CPacket_S2C_BAZAAR_GET_EXHIBIT_POSSIBLE_NUM_RES*>(packet);
+    if (pPacket->m_nResult == 0) {
+        mCharInfoCtrl.setPossibleNum(pPacket->Num());
+        mCharInfoCtrl.setPossibleAddNum(pPacket->Add());
+        return;
+    }
+    mCharInfoCtrl.setPossibleNum(0);
+    mCharInfoCtrl.setPossibleAddNum(0);
 }
 
 void sBazaarManager::reqBazaarCharList() {
-    // Approximate from the ELF
     if (mBazaarCharListTaskRno == 0) {
         mBazaarCharListTaskRno = 1;
         if (mCharInfoCtrl.mData.mLength != 0) {
@@ -458,9 +464,10 @@ bool sBazaarManager::reqGetBazaarProceeds() {
     }
 }
 
-__attribute__((weak)) void sBazaarManager::setBazaarProceedsToServer(void* packet) {
-    DDON_STUB("sBazaarManager::setBazaarProceedsToServer")
-    /* stub */
+void sBazaarManager::setBazaarProceedsToServer(void* packet) {
+    sBazaarManager::cBazaarProceedsCtrl* pCtrl = &mProceedsCtrl;
+    nUserSession::CPacket_S2C_BAZAAR_RECEIVE_PROCEEDS_RES* pPacket = static_cast<nUserSession::CPacket_S2C_BAZAAR_RECEIVE_PROCEEDS_RES*>(packet);
+    pCtrl->setProceeds(pPacket->Proceeds());
 }
 
 __attribute__((weak)) bool sBazaarManager::createExhibitItemList(MT_CTSTR UID, u32 num) {
@@ -468,13 +475,16 @@ __attribute__((weak)) bool sBazaarManager::createExhibitItemList(MT_CTSTR UID, u
     return {};
 }
 
-__attribute__((weak)) bool sBazaarManager::createAnExhibitItemList(u32 itemId) {
-    DDON_STUB("sBazaarManager::createAnExhibitItemList")
-    return {};
+bool sBazaarManager::createAnExhibitItemList(u32 itemId) {
+    CDataCommonU32* pList = new (16) CDataCommonU32(itemId);
+    if (pList == nullptr) {
+        return false;
+    }
+    mGetAnExhibitItemList.add(pList);
+    return true;
 }
 
 void sBazaarManager::clearAnExhibitItemList() {
-    // Approximate from the ELF
     if (mGetAnExhibitItemList.mLength != 0) {
         u32 v0_0 = mGetAnExhibitItemList.mLength;
         unsigned int i0_3 = 0;
@@ -507,7 +517,6 @@ u32 sBazaarManager::getAnExhibitItemListNum() {
 }
 
 bool sBazaarManager::reqGetAnExhibitItemList() {
-    // Approximate from the ELF
     unsigned int v3_3;
     if (!static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getBazaarItemList(mGetAnExhibitItemList)) {
         v3_3 = 0;
@@ -563,13 +572,28 @@ bool sBazaarManager::reqGetAnExhibitItemInfo(u32 itemId) {
     }
 }
 
-__attribute__((weak)) void sBazaarManager::setBazaarGetAnExhibitItemInfoToServer(void* packet) {
-    DDON_STUB("sBazaarManager::setBazaarGetAnExhibitItemInfoToServer")
-    /* stub */
+void sBazaarManager::setBazaarGetAnExhibitItemInfoToServer(void* packet) {
+    cBazaarItemInfoCtrl* pCtrl = &mItemInfoCtrl;
+    nUserSession::CPacket_S2C_BAZAAR_GET_ITEM_INFO_RES* pPacket = static_cast<nUserSession::CPacket_S2C_BAZAAR_GET_ITEM_INFO_RES*>(packet);
+    const MtTypedArray<CDataBazaarItemInfo>* pList = &pPacket->m_BazaarItemList;
+    for (u32 i = 0; i < pList->length(); i++) {
+        cBazaarItemInfoData* pData = new (16u) cBazaarItemInfoData;
+        if (pData != nullptr) {
+            CDataBazaarItemInfo* pListData = pList->at(i);
+            u32 itemId = pListData->m_ItemBaseInfo.m_unItemId;
+            pData->setItemId(itemId);
+            pData->setItemParam(sItemManager::getInstance()->getItemParam(itemId));
+            pData->setBazaarId(pListData->m_ullBazaarId);
+            pData->setSequence(pListData->m_usSequence);
+            pData->setNum(pListData->m_ItemBaseInfo.m_usNum);
+            pData->setPrice(pListData->m_ItemBaseInfo.m_unPrice);
+            pData->setTime(pListData->m_llExhibitionTime);
+            pCtrl->mItemInfo.add(pData);
+        }
+    }
 }
 
 bool sBazaarManager::reqGetAnExhibitItemHistory(u32 itemId) {
-    // Approximate from the ELF
     unsigned int v3_3;
     if (!static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getBazaarItemHistory(itemId)) {
         v3_3 = 0;
@@ -609,18 +633,41 @@ bool sBazaarManager::reqGetAnExhibitItemHistory(u32 itemId) {
     return static_cast<bool>(static_cast<unsigned char>(v3_3));
 }
 
-__attribute__((weak)) void sBazaarManager::setBazaarGetAnExhibitItemHistoryToServer(void* packet) {
-    DDON_STUB("sBazaarManager::setBazaarGetAnExhibitItemHistoryToServer")
-    /* stub */
+void sBazaarManager::setBazaarGetAnExhibitItemHistoryToServer(void* packet) {
+    cBazaarItemInfoCtrl* pCtrl = &mItemInfoCtrl;
+    nUserSession::CPacket_S2C_BAZAAR_GET_ITEM_HISTORY_INFO_RES* pPacket = static_cast<nUserSession::CPacket_S2C_BAZAAR_GET_ITEM_HISTORY_INFO_RES*>(packet);
+    const MtTypedArray<CDataBazaarItemHistoryInfo>* pList = &pPacket->m_BazaarItemHistoryList;
+    for (u32 i = 0; i < pList->length(); i++) {
+        cBazaarItemHistoryData* pData = new (16) cBazaarItemHistoryData;
+        if (pData != nullptr) {
+            CDataBazaarItemHistoryInfo* pListData = pList->at(i);
+            u32 itemId = pListData->m_ItemBaseInfo.m_unItemId;
+            pData->setItemId(itemId);
+            pData->setItemParam(sItemManager::getInstance()->getItemParam(itemId));
+            pData->setNum(pListData->m_ItemBaseInfo.m_usNum);
+            pData->setPrice(pListData->m_ItemBaseInfo.m_unPrice);
+            pData->setCreated(pListData->m_llBitDate);
+            pCtrl->mItemHistory.add(pData);
+        }
+    }
 }
 
-__attribute__((weak)) bool sBazaarManager::createAnExhibitItemProceedsList(u32 itemNum, u8 storageType) {
-    DDON_STUB("sBazaarManager::createAnExhibitItemProceedsList")
-    return {};
+bool sBazaarManager::createAnExhibitItemProceedsList(u32 itemNum, u8 storageType) {
+    if (changeAnExhibitItemProceedsList(itemNum, storageType)) {
+        return true;
+    }
+    u8 netStorageType = nItem::STORAGE_TYPE_GROUP_BAG;
+    if (storageType != 1) {
+        netStorageType = nItem::STORAGE_TYPE_GROUP_STORAGE;
+    }
+    CDataItemStorageIndicateNum* pData = new (16u) CDataItemStorageIndicateNum(itemNum, netStorageType);
+    if (pData != nullptr) {
+        mPurchaseItemList.add(pData);
+    }
+    return true;
 }
 
 void sBazaarManager::clearAnExhibitItemProceedsList() {
-    // Approximate from the ELF
     if (mPurchaseItemList.mLength != 0) {
         u32 v0_0 = mPurchaseItemList.mLength;
         unsigned int i0_3 = 0;
@@ -653,9 +700,10 @@ __attribute__((weak)) bool sBazaarManager::reqGetAnExhibitItemProceeds() {
     return {};
 }
 
-__attribute__((weak)) void sBazaarManager::setBazaarGetAnExhibitItemProceedsToServer(void* packet) {
-    DDON_STUB("sBazaarManager::setBazaarGetAnExhibitItemProceedsToServer")
-    /* stub */
+void sBazaarManager::setBazaarGetAnExhibitItemProceedsToServer(void* packet) {
+    cBazaarItemInfoCtrl* pCtrl = &mItemInfoCtrl;
+    nUserSession::CPacket_S2C_BAZAAR_PROCEEDS_RES* pPacket = static_cast<nUserSession::CPacket_S2C_BAZAAR_PROCEEDS_RES*>(packet);
+    pCtrl->setProceedsResult(pPacket->Result());
 }
 
 bool sBazaarManager::reqGetPrimLimit(u32 itemId) {
@@ -667,9 +715,13 @@ bool sBazaarManager::reqGetPrimLimit(u32 itemId) {
     }
 }
 
-__attribute__((weak)) void sBazaarManager::setBazaarGetPrimLimitToServer(void* packet) {
-    DDON_STUB("sBazaarManager::setBazaarGetPrimLimitToServer")
-    /* stub */
+void sBazaarManager::setBazaarGetPrimLimitToServer(void* packet) {
+    sBazaarManager::cBazaarItemPrimLimit* pCtrl = &mItemPrimCtrl;
+    nUserSession::CPacket_S2C_BAZAAR_GET_ITEM_PRICE_LIMIT_RES* pPacket = static_cast<nUserSession::CPacket_S2C_BAZAAR_GET_ITEM_PRICE_LIMIT_RES*>(packet);
+    pCtrl->setItemId(pPacket->ItemId());
+    pCtrl->setLow(pPacket->Low());
+    pCtrl->setHigh(pPacket->High());
+    pCtrl->setNumLimit(pPacket->m_usNum);
 }
 
 __attribute__((weak)) bool sBazaarManager::reqStartExhibitItem() {
@@ -677,9 +729,15 @@ __attribute__((weak)) bool sBazaarManager::reqStartExhibitItem() {
     return {};
 }
 
-__attribute__((weak)) void sBazaarManager::setBazaarExhibitItemToServer(void* packet) {
-    DDON_STUB("sBazaarManager::setBazaarExhibitItemToServer")
-    /* stub */
+void sBazaarManager::setBazaarExhibitItemToServer(void* packet) {
+    sBazaarManager::cBazaarExhibitItemCtrl* pCtrl = &mExhibitItemCtrl;
+    nUserSession::CPacket_S2C_BAZAAR_EXHIBIT_RES* pPacket = static_cast<nUserSession::CPacket_S2C_BAZAAR_EXHIBIT_RES*>(packet);
+    pCtrl->setBazaarId(pPacket->BazaarId());
+    pCtrl->setResult(pPacket->Result());
+    pCtrl->setErrorType(pPacket->Error());
+    if (pPacket->Result() == 0) {
+        sChat::getInstance()->addMessage(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgSystemLog(), 134u), 20, nullptr, true, nullptr, nullptr, pCtrl->getItemId(), 0, 0u, 0u, nullptr, nullptr, nullptr, 0);
+    }
 }
 
 __attribute__((weak)) void sBazaarManager::setExhibitItemPrice(u32 price) {
@@ -688,7 +746,6 @@ __attribute__((weak)) void sBazaarManager::setExhibitItemPrice(u32 price) {
 }
 
 bool sBazaarManager::reqReStartExhibitItem() {
-    // Approximate from the ELF
     if (mCharInfoCtrl.mData.mLength != 0) {
         if (mCharInfoCtrl.getSelectNo() > -1) {
             if (static_cast<unsigned int>(mCharInfoCtrl.getSelectNo()) < mCharInfoCtrl.mData.mLength) {
@@ -728,20 +785,21 @@ __attribute__((weak)) bool sBazaarManager::reqCancelExhibitItem() {
     return {};
 }
 
-__attribute__((weak)) void sBazaarManager::setBazaarCancelExhibitItemToServer(void* packet) {
-    DDON_STUB("sBazaarManager::setBazaarCancelExhibitItemToServer")
-    /* stub */
+void sBazaarManager::setBazaarCancelExhibitItemToServer(void* packet) {
+    sBazaarManager::cBazaarExhibitItemCtrl* pCtrl = &mExhibitItemCtrl;
+    nUserSession::CPacket_S2C_BAZAAR_CANCEL_RES* pPacket = static_cast<nUserSession::CPacket_S2C_BAZAAR_CANCEL_RES*>(packet);
+    pCtrl->setBazaarId(pPacket->BazaarId());
+    pCtrl->setResult(pPacket->Result());
+    pCtrl->setErrorType(pPacket->Error());
+    if (pPacket->Result() == 0) {
+        sChat::getInstance()->addMessage(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgSystemLog(), 136u), 20, nullptr, true, nullptr, nullptr, pCtrl->getItemId(), 0, 0u, 0u, nullptr, nullptr, nullptr, 0);
+    }
 }
-
-inline sBazaarManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sBazaarManager::MyDTI sBazaarManager::DTI("sBazaarManager", &::cSystem::DTI, 472ul, 0u, 0u);
 
 sBazaarManager* sBazaarManager::mpInstance;
 
-__attribute__((weak)) MtObject* sBazaarManager::MyDTI::newInstance() const {
-    DDON_STUB("sBazaarManager::MyDTI::newInstance")
-    return nullptr;
+MtObject* sBazaarManager::MyDTI::newInstance() const {
+    return new (16u) sBazaarManager;
 }
 
 const MtDTI& sBazaarManager::cBazaarCharListCtrl::getDTI() const {
@@ -749,7 +807,6 @@ const MtDTI& sBazaarManager::cBazaarCharListCtrl::getDTI() const {
 }
 
 sBazaarManager::cBazaarCharListCtrl::~cBazaarCharListCtrl() {
-    // Approximate from the ELF
     if (mData.mLength != 0) {
         u32 v0_0 = mData.mLength;
         unsigned int i0_3 = 0;
@@ -792,9 +849,15 @@ sBazaarManager::cBazaarCharListData* sBazaarManager::cBazaarCharListCtrl::getBaz
     }
 }
 
-__attribute__((weak)) u32 sBazaarManager::cBazaarCharListCtrl::getItemSlot() {
-    DDON_STUB("sBazaarManager::cBazaarCharListCtrl::getItemSlot")
-    return {};
+u32 sBazaarManager::cBazaarCharListCtrl::getItemSlot() {
+    u32 num = 0;
+    for (u32 i = 0; i < mData.length(); i++) {
+        sBazaarManager::cBazaarCharListData* pData = getBazaarCharListData(i);
+        if (pData != nullptr && pData->mState != sBazaarManager::cBazaarCharListData::STATE_NONE) {
+            num++;
+        }
+    }
+    return num < mPossibleNum ? mPossibleNum - num : 0;
 }
 
 bool sBazaarManager::cBazaarCharListCtrl::isUpdate() {
@@ -805,10 +868,6 @@ bool sBazaarManager::cBazaarCharListCtrl::isUpdate() {
         return true;
     }
 }
-
-inline sBazaarManager::cBazaarCharListCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sBazaarManager::cBazaarCharListCtrl::MyDTI sBazaarManager::cBazaarCharListCtrl::DTI("sBazaarManager::cBazaarCharListCtrl", &::MtObject::DTI, 64ul, 0u, 0u);
 
 MtObject* sBazaarManager::cBazaarCharListCtrl::MyDTI::newInstance() const {
     return new (16u) sBazaarManager::cBazaarCharListCtrl;
@@ -829,14 +888,45 @@ void sBazaarManager::cBazaarCharListData::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "シーケンスID", &mSequence, 0u, 0u);
 }
 
-__attribute__((weak)) void sBazaarManager::cBazaarCharListData::calcElapsedTime() {
-    DDON_STUB("sBazaarManager::cBazaarCharListData::calcElapsedTime")
-    /* stub */
+void sBazaarManager::cBazaarCharListData::calcElapsedTime() {
+    const MtTime rTime = static_cast<sNetworkExt*>(sNetwork::getInstance())->getWorldServerTime();
+    if (rTime.getTime() > getTime()) {
+        if (mState == STATE_LOCK) {
+            u64 tmp_sec = rTime.getTime() - getTime();
+            u32 day = tmp_sec / 86400;
+            u32 d_hour = 0;
+            if (day != 0) {
+                d_hour = day * 24;
+            }
+            tmp_sec -= day * 86400;
+            u32 hour = tmp_sec / 3600;
+            tmp_sec -= hour * 3600;
+            u32 min = tmp_sec / 60;
+            hour += d_hour;
+            mElapsedTimeStr.format("%02d:%02d", hour, min);
+        } else {
+            mElapsedTimeCol = 2;
+            mElapsedTimeStr.format("%02d:%02d", 0, 0);
+        }
+    } else {
+        mElapsedTimeCol = 0;
+        u64 tmp_sec = getTime() - rTime.getTime();
+        u32 day = tmp_sec / 86400;
+        u32 d_hour = 0;
+        if (day != 0) {
+            d_hour = day * 24;
+        }
+        tmp_sec -= day * 86400;
+        u32 hour = tmp_sec / 3600;
+        tmp_sec -= hour * 3600;
+        u32 min = tmp_sec / 60;
+        hour += d_hour;
+        if (hour == 0 || (hour <= 1 && min == 0)) {
+            mElapsedTimeCol = 1;
+        }
+        mElapsedTimeStr.format("%02d:%02d", hour, min);
+    }
 }
-
-inline sBazaarManager::cBazaarCharListData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sBazaarManager::cBazaarCharListData::MyDTI sBazaarManager::cBazaarCharListData::DTI("sBazaarManager::cBazaarCharListData", &::MtObject::DTI, 88ul, 0u, 0u);
 
 MtObject* sBazaarManager::cBazaarCharListData::MyDTI::newInstance() const {
     return new (16u) sBazaarManager::cBazaarCharListData;
@@ -853,10 +943,6 @@ void sBazaarManager::cBazaarProceedsCtrl::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "売上金", &mProceeds, 0u, 0u);
 }
 
-inline sBazaarManager::cBazaarProceedsCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sBazaarManager::cBazaarProceedsCtrl::MyDTI sBazaarManager::cBazaarProceedsCtrl::DTI("sBazaarManager::cBazaarProceedsCtrl", &::MtObject::DTI, 16ul, 0u, 0u);
-
 MtObject* sBazaarManager::cBazaarProceedsCtrl::MyDTI::newInstance() const {
     return new (16u) sBazaarManager::cBazaarProceedsCtrl;
 }
@@ -866,7 +952,6 @@ const MtDTI& sBazaarManager::cBazaarItemListCtrl::getDTI() const {
 }
 
 sBazaarManager::cBazaarItemListCtrl::~cBazaarItemListCtrl() {
-    // Approximate from the ELF
     if (mItemList.mLength != 0) {
         u32 v0_0 = mItemList.mLength;
         unsigned int i0_3 = 0;
@@ -900,7 +985,6 @@ void sBazaarManager::cBazaarItemListCtrl::createProperty(MtPropertyList& s) {
 }
 
 void sBazaarManager::cBazaarItemListCtrl::setSelectNo(s32 index) {
-    // Approximate from the ELF
     if (mSelectNo != index) {
         sBazaarManager* v0_8 = sBazaarManager::getInstance();
         if (v0_8->mPurchaseItemList.mLength != 0) {
@@ -935,7 +1019,6 @@ void sBazaarManager::cBazaarItemListCtrl::setSelectNo(s32 index) {
 static auto ddon_emit_0x01abd1a0 __attribute__((used)) = &sBazaarManager::cBazaarItemListCtrl::getListNum;
 
 u32 sBazaarManager::cBazaarItemListCtrl::getItemNo() {
-    // Approximate from the ELF
     if (mSelectNo > -1) {
         if (static_cast<unsigned int>(mSelectNo) < mItemList.mLength) {
             if (mItemList.mpArray[static_cast<unsigned int>(mSelectNo)] != nullptr) {
@@ -945,10 +1028,6 @@ u32 sBazaarManager::cBazaarItemListCtrl::getItemNo() {
     }
     return 0;
 }
-
-inline sBazaarManager::cBazaarItemListCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sBazaarManager::cBazaarItemListCtrl::MyDTI sBazaarManager::cBazaarItemListCtrl::DTI("sBazaarManager::cBazaarItemListCtrl", &::MtObject::DTI, 48ul, 0u, 0u);
 
 MtObject* sBazaarManager::cBazaarItemListCtrl::MyDTI::newInstance() const {
     return new (16u) sBazaarManager::cBazaarItemListCtrl;
@@ -964,10 +1043,6 @@ void sBazaarManager::cBazaarItemListData::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "件数", &mEventNum, 0u, 0u);
 }
 
-inline sBazaarManager::cBazaarItemListData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sBazaarManager::cBazaarItemListData::MyDTI sBazaarManager::cBazaarItemListData::DTI("sBazaarManager::cBazaarItemListData", &::MtObject::DTI, 32ul, 0u, 0u);
-
 MtObject* sBazaarManager::cBazaarItemListData::MyDTI::newInstance() const {
     return new (16u) sBazaarManager::cBazaarItemListData;
 }
@@ -976,8 +1051,7 @@ const MtDTI& sBazaarManager::cBazaarItemInfoCtrl::getDTI() const {
     return sBazaarManager::cBazaarItemInfoCtrl::DTI;
 }
 
-__attribute__((noinline)) sBazaarManager::cBazaarItemInfoCtrl::~cBazaarItemInfoCtrl() {
-    // Approximate from the ELF
+sBazaarManager::cBazaarItemInfoCtrl::~cBazaarItemInfoCtrl() {
     if (mItemInfo.mLength != 0) {
         u32 v0_0 = mItemInfo.mLength;
         unsigned int i0_3 = 0;
@@ -1030,8 +1104,7 @@ __attribute__((noinline)) sBazaarManager::cBazaarItemInfoCtrl::~cBazaarItemInfoC
     mItemHistory.mLength = 0;
 }
 
-__attribute__((weak)) void sBazaarManager::cBazaarItemInfoCtrl::init() {
-    // Approximate from the ELF
+void sBazaarManager::cBazaarItemInfoCtrl::init() {
     if (mItemInfo.mLength != 0) {
         u32 v0_0 = mItemInfo.mLength;
         unsigned int i0_3 = 0;
@@ -1088,8 +1161,7 @@ __attribute__((weak)) void sBazaarManager::cBazaarItemInfoCtrl::init() {
     mProceedsResult = -1;
 }
 
-__attribute__((weak)) void sBazaarManager::cBazaarItemInfoCtrl::finish() {
-    // Approximate from the ELF
+void sBazaarManager::cBazaarItemInfoCtrl::finish() {
     if (mItemInfo.mLength != 0) {
         u32 v0_0 = mItemInfo.mLength;
         unsigned int i0_3 = 0;
@@ -1151,10 +1223,6 @@ void sBazaarManager::cBazaarItemInfoCtrl::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mProceedsResult", &mProceedsResult, 1u, 0u);
 }
 
-inline sBazaarManager::cBazaarItemInfoCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sBazaarManager::cBazaarItemInfoCtrl::MyDTI sBazaarManager::cBazaarItemInfoCtrl::DTI("sBazaarManager::cBazaarItemInfoCtrl", &::MtObject::DTI, 96ul, 0u, 0u);
-
 MtObject* sBazaarManager::cBazaarItemInfoCtrl::MyDTI::newInstance() const {
     return new (16u) sBazaarManager::cBazaarItemInfoCtrl;
 }
@@ -1173,19 +1241,14 @@ void sBazaarManager::cBazaarItemInfoData::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_CSTRING, "出品日時", reinterpret_cast<MT_MFUNC>(&::sBazaarManager::cBazaarItemInfoData::getExhibitTimeStr), static_cast<MT_MFUNC>(0), 131u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
 }
 
-__attribute__((weak)) MT_CTSTR sBazaarManager::cBazaarItemInfoData::getExhibitTimeStr() {
+MT_CTSTR sBazaarManager::cBazaarItemInfoData::getExhibitTimeStr() {
     // workaround
     MtTime rTime(*reinterpret_cast<const MtTime*>(&mTime));
     cGUIUtility::makeDateTimeString(rTime, mExhibitTimeStr, 0x3e);
     return mExhibitTimeStr.ptr();
 }
 
-inline sBazaarManager::cBazaarItemInfoData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sBazaarManager::cBazaarItemInfoData::MyDTI sBazaarManager::cBazaarItemInfoData::DTI("sBazaarManager::cBazaarItemInfoData", &::MtObject::DTI, 56ul, 0u, 0u);
-
 MtObject* sBazaarManager::cBazaarItemInfoData::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) sBazaarManager::cBazaarItemInfoData;
 }
 
@@ -1199,10 +1262,6 @@ void sBazaarManager::cBazaarItemHistoryData::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "個数", &mNum, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "単価", &mPrice, 0u, 0u);
 }
-
-inline sBazaarManager::cBazaarItemHistoryData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sBazaarManager::cBazaarItemHistoryData::MyDTI sBazaarManager::cBazaarItemHistoryData::DTI("sBazaarManager::cBazaarItemHistoryData", &::MtObject::DTI, 40ul, 0u, 0u);
 
 MtObject* sBazaarManager::cBazaarItemHistoryData::MyDTI::newInstance() const {
     return new (16u) sBazaarManager::cBazaarItemHistoryData;
@@ -1242,10 +1301,6 @@ void sBazaarManager::cBazaarItemPrimLimit::setHighPrivate(u32 NewValue) {
     mHigh_pri = NewValue;
 }
 
-inline sBazaarManager::cBazaarItemPrimLimit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sBazaarManager::cBazaarItemPrimLimit::MyDTI sBazaarManager::cBazaarItemPrimLimit::DTI("sBazaarManager::cBazaarItemPrimLimit", &::MtObject::DTI, 24ul, 0u, 0u);
-
 MtObject* sBazaarManager::cBazaarItemPrimLimit::MyDTI::newInstance() const {
     return new (16u) sBazaarManager::cBazaarItemPrimLimit;
 }
@@ -1260,13 +1315,53 @@ void sBazaarManager::cBazaarExhibitItemCtrl::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mErrorType", &mErrorType, 1u, 0u);
 }
 
+MtObject* sBazaarManager::cBazaarExhibitItemCtrl::MyDTI::newInstance() const {
+    return new (16u) sBazaarManager::cBazaarExhibitItemCtrl;
+}
+
+inline sBazaarManager::cBazaarCharListData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sBazaarManager::cBazaarCharListData::MyDTI sBazaarManager::cBazaarCharListData::DTI("sBazaarManager::cBazaarCharListData", &::MtObject::DTI, 88ul, 0u, 0u);
+
+inline sBazaarManager::cBazaarCharListCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sBazaarManager::cBazaarCharListCtrl::MyDTI sBazaarManager::cBazaarCharListCtrl::DTI("sBazaarManager::cBazaarCharListCtrl", &::MtObject::DTI, 64ul, 0u, 0u);
+
+inline sBazaarManager::cBazaarProceedsCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sBazaarManager::cBazaarProceedsCtrl::MyDTI sBazaarManager::cBazaarProceedsCtrl::DTI("sBazaarManager::cBazaarProceedsCtrl", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline sBazaarManager::cBazaarItemListData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sBazaarManager::cBazaarItemListData::MyDTI sBazaarManager::cBazaarItemListData::DTI("sBazaarManager::cBazaarItemListData", &::MtObject::DTI, 32ul, 0u, 0u);
+
+inline sBazaarManager::cBazaarItemListCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sBazaarManager::cBazaarItemListCtrl::MyDTI sBazaarManager::cBazaarItemListCtrl::DTI("sBazaarManager::cBazaarItemListCtrl", &::MtObject::DTI, 48ul, 0u, 0u);
+
+inline sBazaarManager::cBazaarItemInfoData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sBazaarManager::cBazaarItemInfoData::MyDTI sBazaarManager::cBazaarItemInfoData::DTI("sBazaarManager::cBazaarItemInfoData", &::MtObject::DTI, 56ul, 0u, 0u);
+
+inline sBazaarManager::cBazaarItemHistoryData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sBazaarManager::cBazaarItemHistoryData::MyDTI sBazaarManager::cBazaarItemHistoryData::DTI("sBazaarManager::cBazaarItemHistoryData", &::MtObject::DTI, 40ul, 0u, 0u);
+
+inline sBazaarManager::cBazaarItemInfoCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sBazaarManager::cBazaarItemInfoCtrl::MyDTI sBazaarManager::cBazaarItemInfoCtrl::DTI("sBazaarManager::cBazaarItemInfoCtrl", &::MtObject::DTI, 96ul, 0u, 0u);
+
+inline sBazaarManager::cBazaarItemPrimLimit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sBazaarManager::cBazaarItemPrimLimit::MyDTI sBazaarManager::cBazaarItemPrimLimit::DTI("sBazaarManager::cBazaarItemPrimLimit", &::MtObject::DTI, 24ul, 0u, 0u);
+
 inline sBazaarManager::cBazaarExhibitItemCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 sBazaarManager::cBazaarExhibitItemCtrl::MyDTI sBazaarManager::cBazaarExhibitItemCtrl::DTI("sBazaarManager::cBazaarExhibitItemCtrl", &::MtObject::DTI, 32ul, 0u, 0u);
 
-MtObject* sBazaarManager::cBazaarExhibitItemCtrl::MyDTI::newInstance() const {
-    return new (16u) sBazaarManager::cBazaarExhibitItemCtrl;
-}
+inline sBazaarManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sBazaarManager::MyDTI sBazaarManager::DTI("sBazaarManager", &::cSystem::DTI, 472ul, 0u, 0u);
 
 template MtTypedArray<sBazaarManager::cBazaarCharListData>::~MtTypedArray();
 

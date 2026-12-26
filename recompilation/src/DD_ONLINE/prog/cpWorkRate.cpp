@@ -3,7 +3,6 @@
 #include "cpWorkRate.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
@@ -28,8 +27,20 @@ void* cpWorkRate::operator new(size_t sz, u32 align) {
 }
 
 cpWorkRate::cpWorkRate() {
-    DDON_STUB("cpWorkRate::cpWorkRate")
-    /* stub */
+    mTypeBit = 1;
+    mpModel = nullptr;
+    mRate = 1.0f;
+    mSpeed[0] = 1.0f;
+    mSpeed[1] = 1.0f;
+    mSpeed[2] = 1.0f;
+    mSpeed[3] = 1.0f;
+    mSpeed[4] = 1.0f;
+    mSpeed[5] = 1.0f;
+    mSpeed[6] = 1.0f;
+    mSpeed[7] = 1.0f;
+    mSpeed[8] = 1.0f;
+    mSpeed[9] = 1.0f;
+    mSpeed[10] = 1.0f;
 }
 
 cpWorkRate::~cpWorkRate() {
@@ -122,8 +133,7 @@ inline cpWorkRate::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32
 
 cpWorkRate::MyDTI cpWorkRate::DTI("cpWorkRate", &::cpComponent::DTI, 144ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cpWorkRate::MyDTI::newInstance() const {
-    DDON_STUB("cpWorkRate::MyDTI::newInstance")
-    return nullptr;
+MtObject* cpWorkRate::MyDTI::newInstance() const {
+    return new (16u) cpWorkRate;
 }
 

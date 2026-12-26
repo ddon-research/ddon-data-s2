@@ -166,6 +166,21 @@ inline nCaplink::ContentAchievementRelationGetReqCtx::ContentAchievementRelation
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline s32 nCaplink::ContentAchievementRelationGetAns::getTotal() const {
+    return mTotal;
+}
+
+__attribute__((used)) inline void nCaplink::ContentAchievementRelationGetAns::init() {
+    nCaplink::ContextListener::init();
+    mTotal = 0;
+    mCount = 0;
+    mAchievementList.setAutoDelete(true);
+    mAchievementList.deleteAll(true);
+}
+
+inline nCaplink::ContentAchievementRelationGetReqCtx::JsonParser::JsonParser() : mbRelationArray(false), mbRewardArray(false), mpParent(nullptr), mpListener(nullptr), mpRelationInfo(nullptr), mpRewardInfo(nullptr) {
+}
+
 inline void nCaplink::ContentAchievementRelationGetReqCtx::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCaplink::ContentAchievementRelationGetReqCtx::DTI)->memFree(p_addr);
 }

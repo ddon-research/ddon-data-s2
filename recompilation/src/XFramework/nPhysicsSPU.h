@@ -386,3 +386,20 @@ namespace nPhysics {
         };
     }  // namespace IoSPU
 }  // namespace nPhysics
+
+inline const nPhysics::AABB* nPhysics::IoSPU::CALCULATE_VARIANCE::getAddressRigidBodyAABB() const {
+    return reinterpret_cast<const nPhysics::AABB*>(static_cast<uintptr_t>(PowerSum.getYu()) << 32 | PowerSum.getXu());
+}
+
+inline u32 nPhysics::IoSPU::CALCULATE_VARIANCE::getNumRigidBody() const {
+    return Sum.getWu();
+}
+
+inline void nPhysics::IoSPU::CALCULATE_VARIANCE::setAddressRigidBodyAABB(nPhysics::AABB* address) {
+    PowerSum.setXu(static_cast<u32>(reinterpret_cast<uintptr>(address)));
+    PowerSum.setYu(static_cast<u32>(reinterpret_cast<uintptr>(address) >> 32));
+}
+
+inline void nPhysics::IoSPU::CALCULATE_VARIANCE::setNumRigidBody(const u32 num) {
+    Sum.setWu(num);
+}

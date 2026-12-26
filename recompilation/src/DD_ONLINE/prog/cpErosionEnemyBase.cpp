@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cpErosionEnemyBase.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
@@ -14,7 +15,10 @@
 #include "cpObjCollision.h"
 #include "cpOcdCtrl.h"
 #include "../../generated/shared/nErosionEnemyBase.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nRegionStatus.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rAttackParam.h"
 #include "rEffectProvider.h"
 #include "../../XFramework/rSoundRequest.h"
@@ -52,13 +56,17 @@ cpErosionEnemyBase::cpErosionEnemyBase() {
 cpErosionEnemyBase::~cpErosionEnemyBase() {
 }
 
-__attribute__((weak)) void cpErosionEnemyBase::setup() {
-    DDON_STUB("cpErosionEnemyBase::setup")
-    /* stub */
+void cpErosionEnemyBase::setup() {
+    this->cpComponent::setup();
+    uCharacter* t1 = mpEnemy;
+    if (t1 == nullptr) {
+        return;
+    }
+    t1->uDDOModel::before.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpErosionEnemyBase::before, "");
+    t1->uDDOModel::update.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpErosionEnemyBase::update, "");
 }
 
 void cpErosionEnemyBase::kill() {
-    // Approximate from the ELF
     if (mpErosionLinpunNode != nullptr) {
         mpEnemy->getObjCollisionPtr()->killNode(mpErosionLinpunNode);
     }
@@ -136,7 +144,7 @@ void cpErosionEnemyBase::updatePtr() {
     mpEnemy = nullptr;
 }
 
-__attribute__((weak)) void cpErosionEnemyBase::updateEfcHandle() {
+void cpErosionEnemyBase::updateEfcHandle() {
 }
 
 void cpErosionEnemyBase::setupBeforeContext(bool initSet) {
@@ -173,7 +181,7 @@ void cpErosionEnemyBase::setErosionSoundRes(rSoundRequest* pRes) {
 }
 
 void cpErosionEnemyBase::setErosionAttackParam(rAttackParam* pRes, nErosionEnemyBase::EROSION_LEVEL level) {
-    if ((mpEnemy->uDDOModel::mUnitId & 1024u) != 0) {
+    if (mpEnemy->uDDOModel::mIsHumanEnemy) {
         return;
     }
     if (pRes == nullptr) {
@@ -238,9 +246,18 @@ void cpErosionEnemyBase::callbackChangeErosionRealLevel(nErosionEnemyBase::EROSI
     mErosionRealLevel = level;
 }
 
-__attribute__((weak)) void cpErosionEnemyBase::reqSetSynchronizeEffect(u64 syncFlag, u32 endType, s32 indexNo, s32 elementNo, s32 JointNo, const MtVector3& offset) {
-    DDON_STUB("cpErosionEnemyBase::reqSetSynchronizeEffect")
-    /* stub */
+void cpErosionEnemyBase::reqSetSynchronizeEffect(u64 syncFlag, u32 endType, s32 indexNo, s32 elementNo, s32 JointNo, const MtVector3& offset) {
+    if (mpEnemy->mpEffectStatusManager == nullptr || mpEnemy->mpEffectProvider == nullptr) {
+        return;
+    }
+    rEffectProvider* pEPV = getErosionEpv();
+    if (pEPV == nullptr) {
+        return;
+    }
+    sEffectExt::EfcParam param;
+    param.setParent(mpEnemy, -1);
+    mpEnemy->mpEffectStatusManager->setSynchronizeEffect(syncFlag, static_cast<sEffectExt::EFC_END_TYPE>(endType), pEPV, indexNo, elementNo, param, mpEnemy);
+    mpEnemy->mpEffectStatusManager->onSyncFlag(syncFlag);
 }
 
 void cpErosionEnemyBase::reqEndSynchronizeEffect(s32 indexNo, s32 elementNo) {
@@ -258,14 +275,13 @@ void cpErosionEnemyBase::reqOnSyncFlag(u64 syncFlag) {
 }
 
 bool cpErosionEnemyBase::isErosionCancelStatus(bool isCheckOcdCnacel) const {
-    // Approximate from the ELF
     if (!mpEnemy->isMoveFreeze()) {
         if (isCheckOcdCnacel) {
             if ((mpEnemy->getOcdCtrlPtr() != nullptr) && mpEnemy->getOcdCtrlPtr()->isOcdActive(16386u)) {
                 return true;
             }
         }
-        if (((mpEnemy->uDDOModel::mUnitId & 2u) != 0) && ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mpEnemy) + 10088)) != 0)) {
+        if (mpEnemy->uDDOModel::mIsEnemy && ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mpEnemy) + 10088)) != 0)) {
             return true;
         }
         return mpEnemy->isDead();

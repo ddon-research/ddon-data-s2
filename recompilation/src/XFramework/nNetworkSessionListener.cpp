@@ -15,7 +15,7 @@ const MtDTI& nNetwork::SessionListener::getDTI() const {
     return nNetwork::SessionListener::DTI;
 }
 
-__attribute__((weak)) void nNetwork::SessionListener::operator delete(void* p_addr) {
+void nNetwork::SessionListener::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nNetwork::SessionListener::DTI)->memFree(p_addr);
 }
 

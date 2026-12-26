@@ -365,6 +365,443 @@ inline MtAllocator* CDataUnlockEditParam::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataUnlockEditParam::DTI);
 }
 
+template <>
+inline int nPacket::Write<CDataEditInfo>(CPacket& packet, const CDataEditInfo& d) {
+    if (::nPacket::Write(packet, d.m_ucSex) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucVoice) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usVoicePitch) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucPersonality) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucSpeechFreq) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucBodyType) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucHair) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucBeard) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucMakeup) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucScar) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucEyePresetNo) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucNosePresetNo) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucMouthPresetNo) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucEyebrowTexNo) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucColorSkin) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucColorHair) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucColorBeard) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucColorEyebrow) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucColorREye) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucColorLEye) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucColorMakeup) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usSokutobu) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usHitai) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usMimiJyouge) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usKannkaku) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usMabisasiJyouge) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usHanakuchiJyouge) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usAgoSakiHaba) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usAgoZengo) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usAgoSakiJyouge) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usHitomiOokisa) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usMeOokisa) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usMeKaiten) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usMayuKaiten) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usMimiOokisa) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usMimiMuki) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usElfMimi) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usMikenTakasa) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usMikenHaba) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usHohoboneRyou) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usHohoboneJyouge) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usHohoniku) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usErahoneJyouge) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usErahoneHaba) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usHanaJyouge) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usHanaHaba) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usHanaTakasa) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usHanaKakudo) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usKuchiHaba) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usKuchiAtsusa) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usEyebrowUVOffsetX) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usEyebrowUVOffsetY) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usWrinkle) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usWrinkleAlbedoBlendRate) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usWrinkleDetailNormalPower) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usMuscleAlbedoBlendRate) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usMuscleDetailNormalPower) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usHeight) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usHeadSize) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usNeckOffset) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usNeckScale) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usUpperBodyScaleX) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usBellySize) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usTeatScale) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usTekubiSize) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usKoshiOffset) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usKoshiSize) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usAnkleOffset) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usFat) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usMuscle) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usMotionFilter) == 0) {
+        return 0;
+    }
+    packet.Update();
+    return 1;
+}
+
+template <>
+inline int nPacket::Read<CDataEditInfo>(CPacket& packet, CDataEditInfo& d) {
+    if (::nPacket::Read(packet, d.m_ucSex) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucVoice) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usVoicePitch) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucPersonality) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucSpeechFreq) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucBodyType) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucHair) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucBeard) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucMakeup) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucScar) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucEyePresetNo) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucNosePresetNo) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucMouthPresetNo) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucEyebrowTexNo) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucColorSkin) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucColorHair) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucColorBeard) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucColorEyebrow) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucColorREye) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucColorLEye) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucColorMakeup) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usSokutobu) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usHitai) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usMimiJyouge) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usKannkaku) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usMabisasiJyouge) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usHanakuchiJyouge) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usAgoSakiHaba) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usAgoZengo) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usAgoSakiJyouge) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usHitomiOokisa) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usMeOokisa) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usMeKaiten) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usMayuKaiten) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usMimiOokisa) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usMimiMuki) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usElfMimi) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usMikenTakasa) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usMikenHaba) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usHohoboneRyou) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usHohoboneJyouge) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usHohoniku) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usErahoneJyouge) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usErahoneHaba) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usHanaJyouge) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usHanaHaba) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usHanaTakasa) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usHanaKakudo) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usKuchiHaba) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usKuchiAtsusa) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usEyebrowUVOffsetX) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usEyebrowUVOffsetY) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usWrinkle) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usWrinkleAlbedoBlendRate) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usWrinkleDetailNormalPower) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usMuscleAlbedoBlendRate) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usMuscleDetailNormalPower) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usHeight) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usHeadSize) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usNeckOffset) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usNeckScale) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usUpperBodyScaleX) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usBellySize) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usTeatScale) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usTekubiSize) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usKoshiOffset) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usKoshiSize) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usAnkleOffset) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usFat) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usMuscle) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usMotionFilter) == 0) {
+        return 0;
+    }
+    return 1;
+}
+
 template <> inline int nPacket::Read<CDataEditParam>(CPacket& packet, CDataEditParam& d) {
     if (::nPacket::Read(packet, d.m_EditParamPalette.m_unParamTypeId) != 0) {
         if (::nPacket::Read(packet, d.m_EditParamPalette.m_unUID) != 0) {

@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIAnnounce.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -18,7 +19,10 @@
 #include "cPlDeadFlow.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nQuest.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/sArea.h"
@@ -47,7 +51,6 @@ void* uGUIAnnounce::operator new(size_t sz, u32 align) {
 }
 
 uGUIAnnounce::uGUIAnnounce() : uGUIBase(0u, false), mpObjColAdjText(static_cast<cGUIObjColorAdjust*>(nullptr)), mpObjColAdjWindow(static_cast<cGUIObjColorAdjust*>(nullptr)), mpObjMsg(static_cast<cGUIObjMessage*>(nullptr)), mpInstAnim(static_cast<cGUIInstAnimation*>(nullptr)), mpINST_Null_all(static_cast<cGUIInstNull*>(nullptr)), mpGUIRes(static_cast<rGUI*>(nullptr)) {
-    // Approximate from the ELF
     mIsStart = false;
     mFrame = 0.0f;
     mType = 0;
@@ -77,13 +80,27 @@ bool uGUIAnnounce::loadResource() {
     return true;
 }
 
-__attribute__((weak)) void uGUIAnnounce::setup() {
-    DDON_STUB("uGUIAnnounce::setup")
-    /* stub */
+void uGUIAnnounce::setup() {
+    uGUIBase::setup();
+    if (!mIsEndLoadResource) {
+        return;
+    }
+    setPlay(true);
+    setPriority(static_cast<sGUIExt*>(sGUI::getInstance())->issuePriority(12), true);
+    setDraw(false);
+    getCastInstance(mpINST_Null_all, 5);
+    mpInstAnim = static_cast<cGUIInstAnimation*>(getInstance(3, false));
+    mpObjMsg = static_cast<cGUIObjMessage*>(getObjectFromId(mpInstAnim, 2));
+    mpObjColAdjWindow = static_cast<cGUIObjColorAdjust*>(getObjectFromId(mpInstAnim, 8));
+    mpObjColAdjText = static_cast<cGUIObjColorAdjust*>(getObjectFromId(mpInstAnim, 16));
+    u32 anounce_msg_anounce_ObjectIdTable[15] = {1, 16, 2, 5, 17, 8, 7, 13, 6, 11, 15, 12, 9, 10, 14};
+    mWindowSizeCtrl._setup9(this, mpInstAnim, anounce_msg_anounce_ObjectIdTable, 15, 6);
+    setPlayingFlow(getFlow(3), false);
+    play(0.0f);
+    setNextFunc(&uGUIAnnounce::updateInit);
 }
 
 void uGUIAnnounce::callbackAnimationEvent(u32 instanceID, u32 animationID, u32 eventNo) {
-    // Approximate from the ELF
     if (instanceID != 3) {
         return;
     }
@@ -102,7 +119,6 @@ void uGUIAnnounce::callbackAnimationEvent(u32 instanceID, u32 animationID, u32 e
 }
 
 bool uGUIAnnounce::checkSameMsg(MT_CTSTR pMsg, MT_CTSTR pAnalyze0, MT_CTSTR pAnalyze1, u32 analyzeNum1, u32 analyzeNum2) {
-    // Approximate from the ELF
     if (pMsg != (&mText.mStr[0])) {
         if (pMsg != nullptr) {
             if (strcmp(&mText.mStr[0], pMsg) == 0) {
@@ -282,12 +298,15 @@ __attribute__((weak)) void uGUIAnnounce::updateWait() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIAnnounce::updateKeyWait() {
-    DDON_STUB("uGUIAnnounce::updateKeyWait")
-    /* stub */
+void uGUIAnnounce::updateKeyWait() {
+    if (static_cast<sPadExt*>(sPad::getInstance())->getGamePad(0)->getBtnInfoOn()) {
+        mType = 0;
+        mFrame = 90.0f;
+        mpCurrentFunc = static_cast<void (uGUIBase::*)()>(&uGUIAnnounce::updateWait);
+    }
 }
 
-__attribute__((weak)) void uGUIAnnounce::updateInfinit() {
+void uGUIAnnounce::updateInfinit() {
 }
 
 __attribute__((weak)) void uGUIAnnounce::updateNoLeader() {
@@ -474,7 +493,6 @@ inline uGUIAnnounce::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u
 uGUIAnnounce::MyDTI uGUIAnnounce::DTI("uGUIAnnounce", &::uGUIBase::DTI, 2736ul, 0u, 0u);
 
 MtObject* uGUIAnnounce::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) uGUIAnnounce;
 }
 

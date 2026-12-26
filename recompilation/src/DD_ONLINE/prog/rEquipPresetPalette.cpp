@@ -8,6 +8,7 @@
 #include "cCharacterEditPaletteBase.h"
 #include "nCharacterEdit.h"
 #include "../../generated/shared/nDDOIO.h"
+#include "../../generated/shared/nGUIExt.constants.h"
 #include "rTbl2.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
@@ -25,7 +26,7 @@ inline cEquipPresetPalette::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 
 cEquipPresetPalette::MyDTI cEquipPresetPalette::DTI("cEquipPresetPalette", &::cCharacterEditPaletteBase::DTI, 32ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cEquipPresetPalette::MyDTI::newInstance() const {
+MtObject* cEquipPresetPalette::MyDTI::newInstance() const {
     return new (16u) cEquipPresetPalette;
 }
 
@@ -61,13 +62,11 @@ template cEquipPresetPalette* rTbl2<cEquipPresetPalette>::getData(unsigned int);
 
 template bool rTbl2<cEquipPresetPalette>::load(MtStream&);
 
-// Approximate from the ELF
 template bool rTbl2<cEquipPresetPalette>::loadCore(MtDataReader&);
 
 template const cEquipPresetPalette* rTbl2<cEquipPresetPalette>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cEquipPresetPalette>::getDataNum() const;
 
-// Approximate from the ELF
 template rTbl2<cEquipPresetPalette>::~rTbl2();
 

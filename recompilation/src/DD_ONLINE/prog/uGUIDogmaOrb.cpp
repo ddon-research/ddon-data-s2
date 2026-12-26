@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIDogmaOrb.h"
 #include "../../MT/MtCollection.h"
 #include "../../MT/MtDTI.h"
@@ -19,7 +20,11 @@
 #include "../../XFramework/cUnit.h"
 #include "nDDOUtility.h"
 #include "nGUIExt.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
+#include "rEffectProvider.h"
 #include "../../XFramework/rGUI.h"
 #include "rGUIDogmaOrb.h"
 #include "sContextManager.h"
@@ -44,6 +49,19 @@
 #define DDON_STUB(name)
 #endif
 
+using u32 = unsigned int;
+extern const u32 elf_org_inst_id_tbl_1bf7c00[9] __asm__("_ZZN12uGUIDogmaOrb11initScreen0EvE15org_inst_id_tbl") __attribute__((visibility("hidden")));
+using u32 = unsigned int;
+extern const u32 elf_tree_inst_id_tbl_1bf7c30[8] __asm__("_ZZN12uGUIDogmaOrb11initScreen0EvE16tree_inst_id_tbl") __attribute__((visibility("hidden")));
+using u32 = unsigned int;
+extern const u32 elf_category00_null_id_tbl_1bf7c50[10] __asm__("_ZZN12uGUIDogmaOrb11initScreen0EvE22category00_null_id_tbl") __attribute__((visibility("hidden")));
+using u32 = unsigned int;
+extern const u32 elf_category01_null_id_tbl_1bf7c80[10] __asm__("_ZZN12uGUIDogmaOrb11initScreen0EvE22category01_null_id_tbl") __attribute__((visibility("hidden")));
+using u32 = unsigned int;
+extern const u32 elf_category02_null_id_tbl_1bf7cb0[10] __asm__("_ZZN12uGUIDogmaOrb11initScreen0EvE22category02_null_id_tbl") __attribute__((visibility("hidden")));
+using u32 = unsigned int;
+extern const u32 elf_category03_null_id_tbl_1bf7ce0[10] __asm__("_ZZN12uGUIDogmaOrb11initScreen0EvE22category03_null_id_tbl") __attribute__((visibility("hidden")));
+
 const MtDTI& uGUIDogmaOrb::getDTI() const {
     return uGUIDogmaOrb::DTI;
 }
@@ -58,14 +76,352 @@ __attribute__((weak)) bool uGUIDogmaOrb::loadResource() {
     return {};
 }
 
-__attribute__((weak)) void uGUIDogmaOrb::updatePtr() {
-    DDON_STUB("uGUIDogmaOrb::updatePtr")
-    /* stub */
+void uGUIDogmaOrb::updatePtr() {
+    nDDOUtility::updateUnitPtr(&mpDialog);
+    static_cast<sEffectExt*>(sEffect::getInstance())->updateEffectHandlePtrArray(&mEfcHandle);
 }
 
-__attribute__((weak)) void uGUIDogmaOrb::setup() {
-    DDON_STUB("uGUIDogmaOrb::setup")
-    /* stub */
+void uGUIDogmaOrb::setup() {
+    // Approximate from the ELF
+    this->uGUIBase::setup();
+    if (!mIsEndLoadResource) {
+        return;
+    }
+    setPriority(static_cast<sGUIExt*>(sGUI::getInstance())->issuePriority(11u), true);
+    setPlay(true);
+    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFBFFFu;
+    if ((t0 & 18439u) == 18434) {
+        callbackChangeVisibleTrueToFalse();
+    }
+    cHorizontalList* v2_10 = mpCtrl;
+    if (v2_10 != nullptr) {
+        u32 v2_0 = mControls.mLength;
+        if (v2_0 != 0) {
+            MtObject* * v2_1 = mControls.mpArray;
+            unsigned int i2_3 = 0;
+            u32 v5_0;
+            unsigned int v5_11;
+            unsigned int v6_1;
+            u32 v6_2;
+            unsigned int v6_3;
+            for (;;) {
+                if (v2_10 == v2_1[i2_3]) {
+                    if (!mControls.mAutoDelete) {
+                        v5_0 = v2_0;
+                    } else {
+                        delete v2_10;
+                        v5_0 = mControls.mLength;
+                    }
+                    v5_11 = i2_3 + 1u;
+                    if (v5_11 < v5_0) {
+                        v6_1 = v5_11;
+                        v6_2 = v5_0;
+                        v6_3 = i2_3;
+                        for (;;) {
+                            mControls.mpArray[v6_3] = mControls.mpArray[v6_1];
+                            if (v6_2 != (v6_1 + 1u)) {
+                                v6_3 = v6_1;
+                                v6_1 = v6_1 + 1u;
+                            } else {
+                                break;
+                            }
+                        }
+                    }
+                    mControls.mLength = v5_0 - 1u;
+                    break;
+                } else {
+                    if ((i2_3 + 1u) < v2_0) {
+                        i2_3 = i2_3 + 1u;
+                    } else {
+                        break;
+                    }
+                }
+            }
+        }
+        delete v2_10;
+    }
+    cHorizontalList* t1 = this->uGUIBase::createControl<uGUIBase::cHorizontalList>(1, static_cast<const u32*>(nullptr), 1);
+    if ((mpCtrl = t1) != nullptr) {
+        t1->messageEvent[3] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIDogmaOrb::evCtrlCursorLRMove);
+        t1->mpMessageEventData[3] = nullptr;
+        t1->mAutoDispatch = true;
+        cHorizontalList* t2 = mpCtrl;
+        t2->messageEvent[2] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIDogmaOrb::evCtrlCursorLRMove);
+        t2->mpMessageEventData[2] = nullptr;
+        t2->mAutoDispatch = true;
+        cHorizontalList* t3 = mpCtrl;
+        t3->messageEvent[0] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIDogmaOrb::evCtrlCursorUDMove);
+        t3->mpMessageEventData[0] = nullptr;
+        t3->mAutoDispatch = true;
+        cHorizontalList* t4 = mpCtrl;
+        t4->messageEvent[1] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIDogmaOrb::evCtrlCursorUDMove);
+        t4->mpMessageEventData[1] = nullptr;
+        t4->mAutoDispatch = true;
+        cHorizontalList* t5 = mpCtrl;
+        t5->messageEvent[4] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIDogmaOrb::evCtrlCursorDecide);
+        t5->mpMessageEventData[4] = nullptr;
+        t5->mAutoDispatch = true;
+        cHorizontalList* t6 = mpCtrl;
+        t6->messageEvent[5] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIDogmaOrb::evCtrlCursorCancel);
+        t6->mpMessageEventData[5] = nullptr;
+        t6->mAutoDispatch = true;
+        mpCtrl->setTrgLoop(true);
+        mpCtrl->setCurrentPos(0, false);
+        mpCtrl->setFocus(false);
+    }
+    cVerticalList* v11_10 = mpGaugeCtrl;
+    if (v11_10 != nullptr) {
+        u32 v11_0 = mControls.mLength;
+        if (v11_0 != 0) {
+            MtObject* * v11_1 = mControls.mpArray;
+            unsigned int i11_3 = 0;
+            u32 v14_0;
+            unsigned int v14_11;
+            unsigned int v15_1;
+            u32 v15_2;
+            unsigned int v15_3;
+            for (;;) {
+                if (v11_10 == v11_1[i11_3]) {
+                    if (!mControls.mAutoDelete) {
+                        v14_0 = v11_0;
+                    } else {
+                        delete v11_10;
+                        v14_0 = mControls.mLength;
+                    }
+                    v14_11 = i11_3 + 1u;
+                    if (v14_11 < v14_0) {
+                        v15_1 = v14_11;
+                        v15_2 = v14_0;
+                        v15_3 = i11_3;
+                        for (;;) {
+                            mControls.mpArray[v15_3] = mControls.mpArray[v15_1];
+                            if (v15_2 != (v15_1 + 1u)) {
+                                v15_3 = v15_1;
+                                v15_1 = v15_1 + 1u;
+                            } else {
+                                break;
+                            }
+                        }
+                    }
+                    mControls.mLength = v14_0 - 1u;
+                    break;
+                } else {
+                    if ((i11_3 + 1u) < v11_0) {
+                        i11_3 = i11_3 + 1u;
+                    } else {
+                        break;
+                    }
+                }
+            }
+        }
+        delete v11_10;
+    }
+    cVerticalList* t7 = this->uGUIBase::createControl<uGUIBase::cVerticalList>(4, static_cast<const u32*>(nullptr), 1);
+    if ((mpGaugeCtrl = t7) != nullptr) {
+        t7->messageEvent[17] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIDogmaOrb::evCtrlGaugeCursorRStick);
+        t7->mpMessageEventData[17] = nullptr;
+        t7->mAutoDispatch = true;
+        cVerticalList* t8 = mpGaugeCtrl;
+        t8->messageEvent[18] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIDogmaOrb::evCtrlGaugeCursorRStick);
+        t8->mpMessageEventData[18] = nullptr;
+        t8->mAutoDispatch = true;
+        cVerticalList* t9 = mpGaugeCtrl;
+        t9->messageEvent[37] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIDogmaOrb::evCtrlGaugeMouseDecide);
+        t9->mpMessageEventData[37] = nullptr;
+        t9->mAutoDispatch = true;
+        mpGaugeCtrl->setTrgLoop(false);
+        mpGaugeCtrl->setCurrentPos(0, false);
+        mpGaugeCtrl->setFocus(false);
+        mpGaugeCtrl->mCheckKeyNum = 21;
+    }
+    cHorizontalList* v20_10 = mpCircleCtrl;
+    if (v20_10 != nullptr) {
+        u32 v20_0 = mControls.mLength;
+        if (v20_0 != 0) {
+            MtObject* * v20_1 = mControls.mpArray;
+            unsigned int i20_3 = 0;
+            u32 v23_0;
+            unsigned int v23_11;
+            unsigned int v24_1;
+            u32 v24_2;
+            unsigned int v24_3;
+            for (;;) {
+                if (v20_10 == v20_1[i20_3]) {
+                    if (!mControls.mAutoDelete) {
+                        v23_0 = v20_0;
+                    } else {
+                        delete v20_10;
+                        v23_0 = mControls.mLength;
+                    }
+                    v23_11 = i20_3 + 1u;
+                    if (v23_11 < v23_0) {
+                        v24_1 = v23_11;
+                        v24_2 = v23_0;
+                        v24_3 = i20_3;
+                        for (;;) {
+                            mControls.mpArray[v24_3] = mControls.mpArray[v24_1];
+                            if (v24_2 != (v24_1 + 1u)) {
+                                v24_3 = v24_1;
+                                v24_1 = v24_1 + 1u;
+                            } else {
+                                break;
+                            }
+                        }
+                    }
+                    mControls.mLength = v23_0 - 1u;
+                    break;
+                } else {
+                    if ((i20_3 + 1u) < v20_0) {
+                        i20_3 = i20_3 + 1u;
+                    } else {
+                        break;
+                    }
+                }
+            }
+        }
+        delete v20_10;
+    }
+    cHorizontalList* t10 = this->uGUIBase::createControl<uGUIBase::cHorizontalList>(8, static_cast<const u32*>(nullptr), 1);
+    if ((mpCircleCtrl = t10) != nullptr) {
+        t10->messageEvent[4] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIDogmaOrb::evCtrlCategoryCursorDecide);
+        t10->mpMessageEventData[4] = nullptr;
+        t10->mAutoDispatch = true;
+        cHorizontalList* t11 = mpCircleCtrl;
+        t11->messageEvent[5] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIDogmaOrb::evCtrlCategoryCursorCancel);
+        t11->mpMessageEventData[5] = nullptr;
+        t11->mAutoDispatch = true;
+        cHorizontalList* t12 = mpCircleCtrl;
+        t12->messageEvent[3] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIDogmaOrb::evCtrlCategoryCursorMove);
+        t12->mpMessageEventData[3] = nullptr;
+        t12->mAutoDispatch = true;
+        cHorizontalList* t13 = mpCircleCtrl;
+        t13->messageEvent[2] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIDogmaOrb::evCtrlCategoryCursorMove);
+        t13->mpMessageEventData[2] = nullptr;
+        t13->mAutoDispatch = true;
+        cHorizontalList* t14 = mpCircleCtrl;
+        t14->messageEvent[0] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIDogmaOrb::evCtrlCategoryCursorMove);
+        t14->mpMessageEventData[0] = nullptr;
+        t14->mAutoDispatch = true;
+        cHorizontalList* t15 = mpCircleCtrl;
+        t15->messageEvent[1] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIDogmaOrb::evCtrlCategoryCursorMove);
+        t15->mpMessageEventData[1] = nullptr;
+        t15->mAutoDispatch = true;
+        cHorizontalList* t16 = mpCircleCtrl;
+        t16->messageEvent[12] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIDogmaOrb::evCtrlCategoryCursorLRMove);
+        t16->mpMessageEventData[12] = nullptr;
+        t16->mAutoDispatch = true;
+        cHorizontalList* t17 = mpCircleCtrl;
+        t17->messageEvent[13] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIDogmaOrb::evCtrlCategoryCursorLRMove);
+        t17->mpMessageEventData[13] = nullptr;
+        t17->mAutoDispatch = true;
+        cHorizontalList* t18 = mpCircleCtrl;
+        t18->messageEvent[38] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIDogmaOrb::evCtrlCategoryMouseSelect);
+        t18->mpMessageEventData[38] = nullptr;
+        t18->mAutoDispatch = true;
+        cHorizontalList* t19 = mpCircleCtrl;
+        t19->messageEvent[37] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIDogmaOrb::evCtrlCategoryMouseDecide);
+        t19->mpMessageEventData[37] = nullptr;
+        t19->mAutoDispatch = true;
+        mpCircleCtrl->setLoop(true);
+        cHorizontalList* t20 = mpCircleCtrl;
+        t20->mTabType = true;
+        t20->setPresetSE(12u, 3u);
+        t20->setPresetSE(13u, 3u);
+        t20->setPresetSE(2u, 0u);
+        t20->setPresetSE(3u, 0u);
+        mpCircleCtrl->setCurrentPos(0, false);
+        mpCircleCtrl->setFocus(false);
+    }
+    cVerticalList* v29_10 = mpTreeCtrl;
+    if (v29_10 != nullptr) {
+        u32 v29_0 = mControls.mLength;
+        if (v29_0 != 0) {
+            MtObject* * v29_1 = mControls.mpArray;
+            unsigned int i29_3 = 0;
+            u32 v32_0;
+            unsigned int v32_11;
+            unsigned int v33_1;
+            u32 v33_2;
+            unsigned int v33_3;
+            for (;;) {
+                if (v29_10 == v29_1[i29_3]) {
+                    if (!mControls.mAutoDelete) {
+                        v32_0 = v29_0;
+                    } else {
+                        delete v29_10;
+                        v32_0 = mControls.mLength;
+                    }
+                    v32_11 = i29_3 + 1u;
+                    if (v32_11 < v32_0) {
+                        v33_1 = v32_11;
+                        v33_2 = v32_0;
+                        v33_3 = i29_3;
+                        for (;;) {
+                            mControls.mpArray[v33_3] = mControls.mpArray[v33_1];
+                            if (v33_2 != (v33_1 + 1u)) {
+                                v33_3 = v33_1;
+                                v33_1 = v33_1 + 1u;
+                            } else {
+                                break;
+                            }
+                        }
+                    }
+                    mControls.mLength = v32_0 - 1u;
+                    break;
+                } else {
+                    if ((i29_3 + 1u) < v29_0) {
+                        i29_3 = i29_3 + 1u;
+                    } else {
+                        break;
+                    }
+                }
+            }
+        }
+        delete v29_10;
+    }
+    cVerticalList* t21 = this->uGUIBase::createControl<uGUIBase::cVerticalList>(5, static_cast<const u32*>(nullptr), 1);
+    if ((mpTreeCtrl = t21) != nullptr) {
+        t21->messageEvent[4] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIDogmaOrb::evCtrlCategoryCursorDecide);
+        t21->mpMessageEventData[4] = nullptr;
+        t21->mAutoDispatch = true;
+        cVerticalList* t22 = mpTreeCtrl;
+        t22->messageEvent[5] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIDogmaOrb::evCtrlCategoryCursorCancel);
+        t22->mpMessageEventData[5] = nullptr;
+        t22->mAutoDispatch = true;
+        cVerticalList* t23 = mpTreeCtrl;
+        t23->messageEvent[0] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIDogmaOrb::evCtrlCategoryCursorTreeMove);
+        t23->mpMessageEventData[0] = nullptr;
+        t23->mAutoDispatch = true;
+        cVerticalList* t24 = mpTreeCtrl;
+        t24->messageEvent[1] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIDogmaOrb::evCtrlCategoryCursorTreeMove);
+        t24->mpMessageEventData[1] = nullptr;
+        t24->mAutoDispatch = true;
+        cVerticalList* t25 = mpTreeCtrl;
+        t25->messageEvent[38] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIDogmaOrb::evCtrlCategoryTreeMouseSelect);
+        t25->mpMessageEventData[38] = nullptr;
+        t25->mAutoDispatch = true;
+        cVerticalList* t26 = mpTreeCtrl;
+        t26->messageEvent[37] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIDogmaOrb::evCtrlCategoryTreeMouseDecide);
+        t26->mpMessageEventData[37] = nullptr;
+        t26->mAutoDispatch = true;
+        mpTreeCtrl->setTrgLoop(true);
+        mpTreeCtrl->setCurrentPos(0, false);
+        mpTreeCtrl->setFocus(false);
+    }
+    initCommon();
+    initScreenCmnInst(&mScreen[0], elf_org_inst_id_tbl_1bf7c00);
+    initScreenTree(0, elf_tree_inst_id_tbl_1bf7c30);
+    initScreenCircle(0, 0, elf_category00_null_id_tbl_1bf7c50);
+    initScreenCircle(0, 1, elf_category01_null_id_tbl_1bf7c80);
+    initScreenCircle(0, 2, elf_category02_null_id_tbl_1bf7cb0);
+    initScreenCircle(0, 3, elf_category03_null_id_tbl_1bf7ce0);
+    mScreen[0].SetFrame = 0.0f;
+    initScreen1();
+    initScreen2();
+    initScreen3();
+    initRequest();
+    static_cast<sGUIExt*>(sGUI::getInstance())->reqChatNActive(true, false);
 }
 
 void uGUIDogmaOrb::kill() {
@@ -91,9 +447,51 @@ void uGUIDogmaOrb::kill() {
     static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(&mEfcHandle, 4u);
 }
 
-__attribute__((weak)) void uGUIDogmaOrb::moveInput() {
-    DDON_STUB("uGUIDogmaOrb::moveInput")
-    /* stub */
+void uGUIDogmaOrb::moveInput() {
+    if (mpDialog != nullptr) {
+        if (mpDialog->mResult != RESULT_EXIT) {
+            return;
+        } else {
+            if (mpDialog->getChoicePos(-1) == 0) {
+                setInputEvent(70u);
+            }
+            if (mpDialog != nullptr) {
+                mpDialog->mEndType = 0;
+                mpDialog->end();
+            }
+            mpDialog = nullptr;
+            static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
+            return;
+        }
+    } else {
+        s32 savemoveofs = mCircleCursorMoveOfs;
+        if (mStatus == 0) {
+            if (mpCtrl != nullptr) {
+                mpCtrl->execute();
+            }
+            if (mpGaugeCtrl != nullptr) {
+                mpGaugeCtrl->execute();
+            }
+            if (mpCircleCtrl != nullptr) {
+                mpCircleCtrl->execute();
+            }
+            if (mpTreeCtrl != nullptr) {
+                mpTreeCtrl->execute();
+            }
+        }
+        if (savemoveofs != 0) {
+            if ((mpCircleCtrl->mKeyInfoBuff[2] & 1) == 0) {
+                if ((mpCircleCtrl->mKeyInfoBuff[3] & 1) == 0) {
+                    if ((mpCircleCtrl->mKeyInfoBuff[0] & 1) == 0) {
+                        if ((mpCircleCtrl->mKeyInfoBuff[1] & 1) == 0) {
+                            mCircleCursorMoveOfs = 0;
+                        }
+                    }
+                }
+            }
+        }
+        return;
+    }
 }
 
 __attribute__((weak)) void uGUIDogmaOrb::moveEvent() {
@@ -102,7 +500,6 @@ __attribute__((weak)) void uGUIDogmaOrb::moveEvent() {
 }
 
 void uGUIDogmaOrb::updateWait() {
-    // Approximate from the ELF
     f32 t0 = mAimCounter;
     if (0.0f >= t0) {
     } else {
@@ -137,7 +534,6 @@ void uGUIDogmaOrb::updateWait() {
 }
 
 void uGUIDogmaOrb::updateExit() {
-    // Approximate from the ELF
     f32 t0 = mAimCounter;
     if (0.0f >= t0) {
     } else {
@@ -445,9 +841,1410 @@ void uGUIDogmaOrb::initScreen3() {
     mScreen[3].SetFrame = 3.0f;
 }
 
-__attribute__((weak)) void uGUIDogmaOrb::initScreenCmnInst(uGUIDogmaOrb::_SCRN_INST* pScrnInst, const u32* pInstIdTbl) {
-    DDON_STUB("uGUIDogmaOrb::initScreenCmnInst")
-    /* stub */
+void uGUIDogmaOrb::initScreenCmnInst(uGUIDogmaOrb::_SCRN_INST* pScrnInst, const u32* pInstIdTbl) {
+    pScrnInst->pScreen = static_cast<cGUIInstNull*>(getInstance(*pInstIdTbl, false));
+    cGUIInstance* t0 = getInstance(pInstIdTbl[1], false);
+    if ((pScrnInst->IconLOrg.pIconClosed = static_cast<cGUIInstAnimation*>(t0)) == nullptr) {
+        cGUIInstance* t1 = getInstance(pInstIdTbl[2], false);
+        if ((pScrnInst->IconLOrg.pIconOpened = static_cast<cGUIInstAnimation*>(t1)) == nullptr) {
+            cGUIInstance* t2 = getInstance(pInstIdTbl[3], false);
+            if ((pScrnInst->IconLOrg.pIconOpen = static_cast<cGUIInstAnimation*>(t2)) == nullptr) {
+                cGUIInstance* t3 = getInstance(pInstIdTbl[4], false);
+                if ((pScrnInst->IconSOrg.pIconClosed = static_cast<cGUIInstAnimation*>(t3)) == nullptr) {
+                    cGUIInstance* t4 = getInstance(pInstIdTbl[5], false);
+                    if ((pScrnInst->IconSOrg.pIconOpened = static_cast<cGUIInstAnimation*>(t4)) == nullptr) {
+                        cGUIInstance* t5 = getInstance(pInstIdTbl[6], false);
+                        if ((pScrnInst->IconSOrg.pIconOpen = static_cast<cGUIInstAnimation*>(t5)) == nullptr) {
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        } else {
+                            setInstanceExecuteTree(t5, false);
+                            setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pIconOpen), false);
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        }
+                    } else {
+                        t4->setVisible(false);
+                        pScrnInst->IconSOrg.pIconOpened->setExecute(false);
+                        cGUIInstance* t5 = getInstance(pInstIdTbl[6], false);
+                        if ((pScrnInst->IconSOrg.pIconOpen = static_cast<cGUIInstAnimation*>(t5)) == nullptr) {
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        } else {
+                            setInstanceExecuteTree(t5, false);
+                            setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pIconOpen), false);
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    setInstanceExecuteTree(t3, false);
+                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pIconClosed), false);
+                    cGUIInstance* t4 = getInstance(pInstIdTbl[5], false);
+                    if ((pScrnInst->IconSOrg.pIconOpened = static_cast<cGUIInstAnimation*>(t4)) == nullptr) {
+                        cGUIInstance* t5 = getInstance(pInstIdTbl[6], false);
+                        if ((pScrnInst->IconSOrg.pIconOpen = static_cast<cGUIInstAnimation*>(t5)) == nullptr) {
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        } else {
+                            setInstanceExecuteTree(t5, false);
+                            setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pIconOpen), false);
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        }
+                    } else {
+                        t4->setVisible(false);
+                        pScrnInst->IconSOrg.pIconOpened->setExecute(false);
+                        cGUIInstance* t5 = getInstance(pInstIdTbl[6], false);
+                        if ((pScrnInst->IconSOrg.pIconOpen = static_cast<cGUIInstAnimation*>(t5)) == nullptr) {
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        } else {
+                            setInstanceExecuteTree(t5, false);
+                            setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pIconOpen), false);
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        }
+                    }
+                }
+            } else {
+                t2->setVisible(false);
+                pScrnInst->IconLOrg.pIconOpen->setExecute(false);
+                cGUIInstance* t3 = getInstance(pInstIdTbl[4], false);
+                if ((pScrnInst->IconSOrg.pIconClosed = static_cast<cGUIInstAnimation*>(t3)) == nullptr) {
+                    cGUIInstance* t4 = getInstance(pInstIdTbl[5], false);
+                    if ((pScrnInst->IconSOrg.pIconOpened = static_cast<cGUIInstAnimation*>(t4)) == nullptr) {
+                        cGUIInstance* t5 = getInstance(pInstIdTbl[6], false);
+                        if ((pScrnInst->IconSOrg.pIconOpen = static_cast<cGUIInstAnimation*>(t5)) == nullptr) {
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        } else {
+                            setInstanceExecuteTree(t5, false);
+                            setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pIconOpen), false);
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        }
+                    } else {
+                        t4->setVisible(false);
+                        pScrnInst->IconSOrg.pIconOpened->setExecute(false);
+                        cGUIInstance* t5 = getInstance(pInstIdTbl[6], false);
+                        if ((pScrnInst->IconSOrg.pIconOpen = static_cast<cGUIInstAnimation*>(t5)) == nullptr) {
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        } else {
+                            setInstanceExecuteTree(t5, false);
+                            setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pIconOpen), false);
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    setInstanceExecuteTree(t3, false);
+                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pIconClosed), false);
+                    cGUIInstance* t4 = getInstance(pInstIdTbl[5], false);
+                    if ((pScrnInst->IconSOrg.pIconOpened = static_cast<cGUIInstAnimation*>(t4)) == nullptr) {
+                        cGUIInstance* t5 = getInstance(pInstIdTbl[6], false);
+                        if ((pScrnInst->IconSOrg.pIconOpen = static_cast<cGUIInstAnimation*>(t5)) == nullptr) {
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        } else {
+                            setInstanceExecuteTree(t5, false);
+                            setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pIconOpen), false);
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        }
+                    } else {
+                        t4->setVisible(false);
+                        pScrnInst->IconSOrg.pIconOpened->setExecute(false);
+                        cGUIInstance* t5 = getInstance(pInstIdTbl[6], false);
+                        if ((pScrnInst->IconSOrg.pIconOpen = static_cast<cGUIInstAnimation*>(t5)) == nullptr) {
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        } else {
+                            setInstanceExecuteTree(t5, false);
+                            setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pIconOpen), false);
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        } else {
+            t1->setVisible(false);
+            pScrnInst->IconLOrg.pIconOpened->setExecute(false);
+            cGUIInstance* t2 = getInstance(pInstIdTbl[3], false);
+            if ((pScrnInst->IconLOrg.pIconOpen = static_cast<cGUIInstAnimation*>(t2)) == nullptr) {
+                cGUIInstance* t3 = getInstance(pInstIdTbl[4], false);
+                if ((pScrnInst->IconSOrg.pIconClosed = static_cast<cGUIInstAnimation*>(t3)) == nullptr) {
+                    cGUIInstance* t4 = getInstance(pInstIdTbl[5], false);
+                    if ((pScrnInst->IconSOrg.pIconOpened = static_cast<cGUIInstAnimation*>(t4)) == nullptr) {
+                        cGUIInstance* t5 = getInstance(pInstIdTbl[6], false);
+                        if ((pScrnInst->IconSOrg.pIconOpen = static_cast<cGUIInstAnimation*>(t5)) == nullptr) {
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        } else {
+                            setInstanceExecuteTree(t5, false);
+                            setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pIconOpen), false);
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        }
+                    } else {
+                        t4->setVisible(false);
+                        pScrnInst->IconSOrg.pIconOpened->setExecute(false);
+                        cGUIInstance* t5 = getInstance(pInstIdTbl[6], false);
+                        if ((pScrnInst->IconSOrg.pIconOpen = static_cast<cGUIInstAnimation*>(t5)) == nullptr) {
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        } else {
+                            setInstanceExecuteTree(t5, false);
+                            setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pIconOpen), false);
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    setInstanceExecuteTree(t3, false);
+                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pIconClosed), false);
+                    cGUIInstance* t4 = getInstance(pInstIdTbl[5], false);
+                    if ((pScrnInst->IconSOrg.pIconOpened = static_cast<cGUIInstAnimation*>(t4)) == nullptr) {
+                        cGUIInstance* t5 = getInstance(pInstIdTbl[6], false);
+                        if ((pScrnInst->IconSOrg.pIconOpen = static_cast<cGUIInstAnimation*>(t5)) == nullptr) {
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        } else {
+                            setInstanceExecuteTree(t5, false);
+                            setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pIconOpen), false);
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        }
+                    } else {
+                        t4->setVisible(false);
+                        pScrnInst->IconSOrg.pIconOpened->setExecute(false);
+                        cGUIInstance* t5 = getInstance(pInstIdTbl[6], false);
+                        if ((pScrnInst->IconSOrg.pIconOpen = static_cast<cGUIInstAnimation*>(t5)) == nullptr) {
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        } else {
+                            setInstanceExecuteTree(t5, false);
+                            setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pIconOpen), false);
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        }
+                    }
+                }
+            } else {
+                t2->setVisible(false);
+                pScrnInst->IconLOrg.pIconOpen->setExecute(false);
+                cGUIInstance* t3 = getInstance(pInstIdTbl[4], false);
+                if ((pScrnInst->IconSOrg.pIconClosed = static_cast<cGUIInstAnimation*>(t3)) == nullptr) {
+                    cGUIInstance* t4 = getInstance(pInstIdTbl[5], false);
+                    if ((pScrnInst->IconSOrg.pIconOpened = static_cast<cGUIInstAnimation*>(t4)) == nullptr) {
+                        cGUIInstance* t5 = getInstance(pInstIdTbl[6], false);
+                        if ((pScrnInst->IconSOrg.pIconOpen = static_cast<cGUIInstAnimation*>(t5)) == nullptr) {
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        } else {
+                            setInstanceExecuteTree(t5, false);
+                            setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pIconOpen), false);
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        }
+                    } else {
+                        t4->setVisible(false);
+                        pScrnInst->IconSOrg.pIconOpened->setExecute(false);
+                        cGUIInstance* t5 = getInstance(pInstIdTbl[6], false);
+                        if ((pScrnInst->IconSOrg.pIconOpen = static_cast<cGUIInstAnimation*>(t5)) == nullptr) {
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        } else {
+                            setInstanceExecuteTree(t5, false);
+                            setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pIconOpen), false);
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    setInstanceExecuteTree(t3, false);
+                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pIconClosed), false);
+                    cGUIInstance* t4 = getInstance(pInstIdTbl[5], false);
+                    if ((pScrnInst->IconSOrg.pIconOpened = static_cast<cGUIInstAnimation*>(t4)) == nullptr) {
+                        cGUIInstance* t5 = getInstance(pInstIdTbl[6], false);
+                        if ((pScrnInst->IconSOrg.pIconOpen = static_cast<cGUIInstAnimation*>(t5)) == nullptr) {
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        } else {
+                            setInstanceExecuteTree(t5, false);
+                            setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pIconOpen), false);
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        }
+                    } else {
+                        t4->setVisible(false);
+                        pScrnInst->IconSOrg.pIconOpened->setExecute(false);
+                        cGUIInstance* t5 = getInstance(pInstIdTbl[6], false);
+                        if ((pScrnInst->IconSOrg.pIconOpen = static_cast<cGUIInstAnimation*>(t5)) == nullptr) {
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        } else {
+                            setInstanceExecuteTree(t5, false);
+                            setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pIconOpen), false);
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    } else {
+        t0->setVisible(false);
+        pScrnInst->IconLOrg.pIconClosed->setExecute(false);
+        cGUIInstance* t1 = getInstance(pInstIdTbl[2], false);
+        if ((pScrnInst->IconLOrg.pIconOpened = static_cast<cGUIInstAnimation*>(t1)) == nullptr) {
+            cGUIInstance* t2 = getInstance(pInstIdTbl[3], false);
+            if ((pScrnInst->IconLOrg.pIconOpen = static_cast<cGUIInstAnimation*>(t2)) == nullptr) {
+                cGUIInstance* t3 = getInstance(pInstIdTbl[4], false);
+                if ((pScrnInst->IconSOrg.pIconClosed = static_cast<cGUIInstAnimation*>(t3)) == nullptr) {
+                    cGUIInstance* t4 = getInstance(pInstIdTbl[5], false);
+                    if ((pScrnInst->IconSOrg.pIconOpened = static_cast<cGUIInstAnimation*>(t4)) == nullptr) {
+                        cGUIInstance* t5 = getInstance(pInstIdTbl[6], false);
+                        if ((pScrnInst->IconSOrg.pIconOpen = static_cast<cGUIInstAnimation*>(t5)) == nullptr) {
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        } else {
+                            setInstanceExecuteTree(t5, false);
+                            setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pIconOpen), false);
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        }
+                    } else {
+                        t4->setVisible(false);
+                        pScrnInst->IconSOrg.pIconOpened->setExecute(false);
+                        cGUIInstance* t5 = getInstance(pInstIdTbl[6], false);
+                        if ((pScrnInst->IconSOrg.pIconOpen = static_cast<cGUIInstAnimation*>(t5)) == nullptr) {
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        } else {
+                            setInstanceExecuteTree(t5, false);
+                            setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pIconOpen), false);
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    setInstanceExecuteTree(t3, false);
+                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pIconClosed), false);
+                    cGUIInstance* t4 = getInstance(pInstIdTbl[5], false);
+                    if ((pScrnInst->IconSOrg.pIconOpened = static_cast<cGUIInstAnimation*>(t4)) == nullptr) {
+                        cGUIInstance* t5 = getInstance(pInstIdTbl[6], false);
+                        if ((pScrnInst->IconSOrg.pIconOpen = static_cast<cGUIInstAnimation*>(t5)) == nullptr) {
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        } else {
+                            setInstanceExecuteTree(t5, false);
+                            setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pIconOpen), false);
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        }
+                    } else {
+                        t4->setVisible(false);
+                        pScrnInst->IconSOrg.pIconOpened->setExecute(false);
+                        cGUIInstance* t5 = getInstance(pInstIdTbl[6], false);
+                        if ((pScrnInst->IconSOrg.pIconOpen = static_cast<cGUIInstAnimation*>(t5)) == nullptr) {
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        } else {
+                            setInstanceExecuteTree(t5, false);
+                            setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pIconOpen), false);
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        }
+                    }
+                }
+            } else {
+                t2->setVisible(false);
+                pScrnInst->IconLOrg.pIconOpen->setExecute(false);
+                cGUIInstance* t3 = getInstance(pInstIdTbl[4], false);
+                if ((pScrnInst->IconSOrg.pIconClosed = static_cast<cGUIInstAnimation*>(t3)) == nullptr) {
+                    cGUIInstance* t4 = getInstance(pInstIdTbl[5], false);
+                    if ((pScrnInst->IconSOrg.pIconOpened = static_cast<cGUIInstAnimation*>(t4)) == nullptr) {
+                        cGUIInstance* t5 = getInstance(pInstIdTbl[6], false);
+                        if ((pScrnInst->IconSOrg.pIconOpen = static_cast<cGUIInstAnimation*>(t5)) == nullptr) {
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        } else {
+                            setInstanceExecuteTree(t5, false);
+                            setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pIconOpen), false);
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        }
+                    } else {
+                        t4->setVisible(false);
+                        pScrnInst->IconSOrg.pIconOpened->setExecute(false);
+                        cGUIInstance* t5 = getInstance(pInstIdTbl[6], false);
+                        if ((pScrnInst->IconSOrg.pIconOpen = static_cast<cGUIInstAnimation*>(t5)) == nullptr) {
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        } else {
+                            setInstanceExecuteTree(t5, false);
+                            setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pIconOpen), false);
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    setInstanceExecuteTree(t3, false);
+                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pIconClosed), false);
+                    cGUIInstance* t4 = getInstance(pInstIdTbl[5], false);
+                    if ((pScrnInst->IconSOrg.pIconOpened = static_cast<cGUIInstAnimation*>(t4)) == nullptr) {
+                        cGUIInstance* t5 = getInstance(pInstIdTbl[6], false);
+                        if ((pScrnInst->IconSOrg.pIconOpen = static_cast<cGUIInstAnimation*>(t5)) == nullptr) {
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        } else {
+                            setInstanceExecuteTree(t5, false);
+                            setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pIconOpen), false);
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        }
+                    } else {
+                        t4->setVisible(false);
+                        pScrnInst->IconSOrg.pIconOpened->setExecute(false);
+                        cGUIInstance* t5 = getInstance(pInstIdTbl[6], false);
+                        if ((pScrnInst->IconSOrg.pIconOpen = static_cast<cGUIInstAnimation*>(t5)) == nullptr) {
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        } else {
+                            setInstanceExecuteTree(t5, false);
+                            setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pIconOpen), false);
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        } else {
+            t1->setVisible(false);
+            pScrnInst->IconLOrg.pIconOpened->setExecute(false);
+            cGUIInstance* t2 = getInstance(pInstIdTbl[3], false);
+            if ((pScrnInst->IconLOrg.pIconOpen = static_cast<cGUIInstAnimation*>(t2)) == nullptr) {
+                cGUIInstance* t3 = getInstance(pInstIdTbl[4], false);
+                if ((pScrnInst->IconSOrg.pIconClosed = static_cast<cGUIInstAnimation*>(t3)) == nullptr) {
+                    cGUIInstance* t4 = getInstance(pInstIdTbl[5], false);
+                    if ((pScrnInst->IconSOrg.pIconOpened = static_cast<cGUIInstAnimation*>(t4)) == nullptr) {
+                        cGUIInstance* t5 = getInstance(pInstIdTbl[6], false);
+                        if ((pScrnInst->IconSOrg.pIconOpen = static_cast<cGUIInstAnimation*>(t5)) == nullptr) {
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        } else {
+                            setInstanceExecuteTree(t5, false);
+                            setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pIconOpen), false);
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        }
+                    } else {
+                        t4->setVisible(false);
+                        pScrnInst->IconSOrg.pIconOpened->setExecute(false);
+                        cGUIInstance* t5 = getInstance(pInstIdTbl[6], false);
+                        if ((pScrnInst->IconSOrg.pIconOpen = static_cast<cGUIInstAnimation*>(t5)) == nullptr) {
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        } else {
+                            setInstanceExecuteTree(t5, false);
+                            setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pIconOpen), false);
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    setInstanceExecuteTree(t3, false);
+                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pIconClosed), false);
+                    cGUIInstance* t4 = getInstance(pInstIdTbl[5], false);
+                    if ((pScrnInst->IconSOrg.pIconOpened = static_cast<cGUIInstAnimation*>(t4)) == nullptr) {
+                        cGUIInstance* t5 = getInstance(pInstIdTbl[6], false);
+                        if ((pScrnInst->IconSOrg.pIconOpen = static_cast<cGUIInstAnimation*>(t5)) == nullptr) {
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        } else {
+                            setInstanceExecuteTree(t5, false);
+                            setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pIconOpen), false);
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        }
+                    } else {
+                        t4->setVisible(false);
+                        pScrnInst->IconSOrg.pIconOpened->setExecute(false);
+                        cGUIInstance* t5 = getInstance(pInstIdTbl[6], false);
+                        if ((pScrnInst->IconSOrg.pIconOpen = static_cast<cGUIInstAnimation*>(t5)) == nullptr) {
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        } else {
+                            setInstanceExecuteTree(t5, false);
+                            setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pIconOpen), false);
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        }
+                    }
+                }
+            } else {
+                t2->setVisible(false);
+                pScrnInst->IconLOrg.pIconOpen->setExecute(false);
+                cGUIInstance* t3 = getInstance(pInstIdTbl[4], false);
+                if ((pScrnInst->IconSOrg.pIconClosed = static_cast<cGUIInstAnimation*>(t3)) == nullptr) {
+                    cGUIInstance* t4 = getInstance(pInstIdTbl[5], false);
+                    if ((pScrnInst->IconSOrg.pIconOpened = static_cast<cGUIInstAnimation*>(t4)) == nullptr) {
+                        cGUIInstance* t5 = getInstance(pInstIdTbl[6], false);
+                        if ((pScrnInst->IconSOrg.pIconOpen = static_cast<cGUIInstAnimation*>(t5)) == nullptr) {
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        } else {
+                            setInstanceExecuteTree(t5, false);
+                            setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pIconOpen), false);
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        }
+                    } else {
+                        t4->setVisible(false);
+                        pScrnInst->IconSOrg.pIconOpened->setExecute(false);
+                        cGUIInstance* t5 = getInstance(pInstIdTbl[6], false);
+                        if ((pScrnInst->IconSOrg.pIconOpen = static_cast<cGUIInstAnimation*>(t5)) == nullptr) {
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        } else {
+                            setInstanceExecuteTree(t5, false);
+                            setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pIconOpen), false);
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    setInstanceExecuteTree(t3, false);
+                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pIconClosed), false);
+                    cGUIInstance* t4 = getInstance(pInstIdTbl[5], false);
+                    if ((pScrnInst->IconSOrg.pIconOpened = static_cast<cGUIInstAnimation*>(t4)) == nullptr) {
+                        cGUIInstance* t5 = getInstance(pInstIdTbl[6], false);
+                        if ((pScrnInst->IconSOrg.pIconOpen = static_cast<cGUIInstAnimation*>(t5)) == nullptr) {
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        } else {
+                            setInstanceExecuteTree(t5, false);
+                            setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pIconOpen), false);
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        }
+                    } else {
+                        t4->setVisible(false);
+                        pScrnInst->IconSOrg.pIconOpened->setExecute(false);
+                        cGUIInstance* t5 = getInstance(pInstIdTbl[6], false);
+                        if ((pScrnInst->IconSOrg.pIconOpen = static_cast<cGUIInstAnimation*>(t5)) == nullptr) {
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        } else {
+                            setInstanceExecuteTree(t5, false);
+                            setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pIconOpen), false);
+                            cGUIInstance* t6 = getInstance(pInstIdTbl[7], false);
+                            if ((pScrnInst->IconSOrg.pPoint = static_cast<cGUIInstAnimation*>(t6)) == nullptr) {
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            } else {
+                                setInstanceExecuteTree(t6, false);
+                                setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->IconSOrg.pPoint), false);
+                                cGUIInstance* t7 = getInstance(pInstIdTbl[8], false);
+                                if ((pScrnInst->pGaugeOrg = static_cast<cGUIInstAnimation*>(t7)) != nullptr) {
+                                    setInstanceExecuteTree(t7, false);
+                                    setInstanceVisibleTree(static_cast<cGUIInstance*>(pScrnInst->pGaugeOrg), false);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void uGUIDogmaOrb::initScreenTree(s32 ScreenNo, const u32* pInstIdTbl) {
@@ -472,7 +2269,6 @@ u32 uGUIDogmaOrb::evCtrlCursorDecide(cControl::Message* pMsg) {
 }
 
 u32 uGUIDogmaOrb::evCtrlCursorCancel(cControl::Message* pMsg) {
-    // Approximate from the ELF
     if (mpSoundRes != nullptr) {
         static_cast<sSoundExt*>(sSound::getInstance())->requestSe(mpSoundRes, 35u, reinterpret_cast<uintptr>(this), 0u, static_cast<sSound::CALLBACK_FUNC>(nullptr), static_cast<void*>(nullptr));
     }
@@ -482,7 +2278,6 @@ u32 uGUIDogmaOrb::evCtrlCursorCancel(cControl::Message* pMsg) {
 }
 
 u32 uGUIDogmaOrb::evCtrlCursorUDMove(cControl::Message* pMsg) {
-    // Approximate from the ELF
     if (pMsg != nullptr) {
         if (mMode == 0) {
             switch (pMsg->reason) {
@@ -528,7 +2323,7 @@ u32 uGUIDogmaOrb::evCtrlCursorUDMove(cControl::Message* pMsg) {
                 case nGUIExt::TRG_DOWN:
                 {
                     if (static_cast<unsigned int>(mCategoryPos) <= 5) {
-                        if (((54ul >> static_cast<unsigned long>(mCategoryPos & 31)) & 1ul) == 0) {
+                        if (((54u >> (mCategoryPos & 31)) & 1u) == 0) {
                             if (mCategoryPos == 0) {
                                 mCategoryPos = 1;
                             } else {
@@ -648,7 +2443,6 @@ u32 uGUIDogmaOrb::evCtrlCursorUDMove(cControl::Message* pMsg) {
 }
 
 u32 uGUIDogmaOrb::evCtrlCursorLRMove(cControl::Message* pMsg) {
-    // Approximate from the ELF
     if (pMsg != nullptr) {
         if (mMode == 0) {
             switch (pMsg->reason) {
@@ -694,7 +2488,7 @@ u32 uGUIDogmaOrb::evCtrlCursorLRMove(cControl::Message* pMsg) {
                 case nGUIExt::TRG_DOWN:
                 {
                     if (static_cast<unsigned int>(mCategoryPos) <= 5) {
-                        if (((54ul >> static_cast<unsigned long>(mCategoryPos & 31)) & 1ul) == 0) {
+                        if (((54u >> (mCategoryPos & 31)) & 1u) == 0) {
                             if (mCategoryPos == 0) {
                                 mCategoryPos = 1;
                             } else {
@@ -813,9 +2607,22 @@ u32 uGUIDogmaOrb::evCtrlCursorLRMove(cControl::Message* pMsg) {
     }
 }
 
-__attribute__((weak)) u32 uGUIDogmaOrb::evCtrlGaugeCursorRStick(cControl::Message* pMsg) {
-    DDON_STUB("uGUIDogmaOrb::evCtrlGaugeCursorRStick")
-    return {};
+u32 uGUIDogmaOrb::evCtrlGaugeCursorRStick(cControl::Message* pMsg) {
+    if (pMsg != nullptr) {
+        if (mpGaugeCtrl != nullptr) {
+            if (pMsg->reason == nGUIExt::TRG_AR_DOWN) {
+                mpGaugeCtrl->setCurrentPos(mpGaugeCtrl->getCurrentPos() - 1, false);
+                setInputEvent(72u);
+            } else {
+                if (pMsg->reason == nGUIExt::BTN_END) {
+                    mpGaugeCtrl->setCurrentPos(mpGaugeCtrl->getCurrentPos() + 1, false);
+                    setInputEvent(72u);
+                }
+            }
+            return 1;
+        }
+    }
+    return 0;
 }
 
 u32 uGUIDogmaOrb::evCtrlGaugeMouseDecide(cControl::Message* pMsg) {
@@ -849,7 +2656,6 @@ u32 uGUIDogmaOrb::evCtrlCategoryCursorTreeMove(cControl::Message* pMsg) {
 }
 
 u32 uGUIDogmaOrb::evCtrlCategoryCursorMove(cControl::Message* pMsg) {
-    // Approximate from the ELF
     if (pMsg != nullptr) {
         if (mpCircleCtrl != nullptr) {
             if (mCircleCursorMoveOfs == 0) {
@@ -1086,7 +2892,6 @@ u32 uGUIDogmaOrb::evCtrlCategoryCursorMove(cControl::Message* pMsg) {
 }
 
 u32 uGUIDogmaOrb::evCtrlCategoryCursorLRMove(cControl::Message* pMsg) {
-    // Approximate from the ELF
     if (pMsg != nullptr) {
         if (mpCircleCtrl != nullptr) {
             if (pMsg->reason != nGUIExt::TRG_RB) {
@@ -1104,9 +2909,16 @@ u32 uGUIDogmaOrb::evCtrlCategoryCursorLRMove(cControl::Message* pMsg) {
     return 0;
 }
 
-__attribute__((weak)) u32 uGUIDogmaOrb::evCtrlCategoryMouseSelect(cControl::Message* pMsg) {
-    DDON_STUB("uGUIDogmaOrb::evCtrlCategoryMouseSelect")
-    return {};
+u32 uGUIDogmaOrb::evCtrlCategoryMouseSelect(cControl::Message* pMsg) {
+    if (pMsg == nullptr || mpCircleCtrl == nullptr) {
+        return 0;
+    }
+    if (mMode == MODE_OPERATE_CATEGORY && mCategoryPos == pMsg->click_vol && pMsg->mouse_hit_id == mpCircleCtrl->getOldPos()) {
+        return 1;
+    }
+    mCategoryPos = pMsg->click_vol;
+    setInputEvent(INPUTEVENT_MOUSE_OPERATE_CATEGORY);
+    return 1;
 }
 
 u32 uGUIDogmaOrb::evCtrlCategoryMouseDecide(cControl::Message* pMsg) {
@@ -1143,14 +2955,74 @@ u32 uGUIDogmaOrb::evCtrlCategoryTreeMouseDecide(cControl::Message* pMsg) {
     return 1;
 }
 
-__attribute__((weak)) void uGUIDogmaOrb::evDecide() {
-    DDON_STUB("uGUIDogmaOrb::evDecide")
-    /* stub */
+void uGUIDogmaOrb::evDecide() {
+    if (!isFreeScreen(mNowScreenNo)) {
+        sGUIExt* pGUI = static_cast<sGUIExt*>(sGUI::getInstance());
+        pGUI->requestAnnounce(pGUI->getMsgFromIdxInfo(mpGMDRes, 14), 1, nullptr, nullptr, 0, 0, true);
+        return;
+    }
+    _SCRN_INST* pscrn = &mScreen[mNowScreenNo];
+    if (mCategoryPos < CATEGORY_CIRCLE_NUM) {
+        if (mpCircleCtrl != nullptr) {
+            if (pscrn->Circle[mCategoryPos].Icon[mpCircleCtrl->getCurrentPos()].IsBuyed) {
+                sGUIExt* pGUI = static_cast<sGUIExt*>(sGUI::getInstance());
+                pGUI->requestAnnounce(pGUI->getMsgFromIdxInfo(mpGMDRes, 9), 1, nullptr, nullptr, 0, 0, true);
+                return;
+            }
+            if (!isBuyCircleSkill()) {
+                sGUIExt* pGUI = static_cast<sGUIExt*>(sGUI::getInstance());
+                pGUI->requestAnnounce(pGUI->getMsgFromIdxInfo(mpGMDRes, 18), 1, nullptr, nullptr, 0, 0, true);
+                return;
+            }
+            if (pscrn->Circle[mCategoryPos].Icon[mpCircleCtrl->getCurrentPos()].Price <= sItemManager::getInstance()->getDogma()) {
+                setDialog();
+                return;
+            }
+        }
+        sGUIExt* pGUI = static_cast<sGUIExt*>(sGUI::getInstance());
+        pGUI->requestAnnounce(pGUI->getMsgFromIdxInfo(mpGMDRes, 15), 1, nullptr, nullptr, 0, 0, true);
+    } else {
+        if (mpTreeCtrl != nullptr) {
+            if (pscrn->IconL[mpTreeCtrl->getCurrentPos()].IsBuyed) {
+                sGUIExt* pGUI = static_cast<sGUIExt*>(sGUI::getInstance());
+                pGUI->requestAnnounce(pGUI->getMsgFromIdxInfo(mpGMDRes, 9), 1, nullptr, nullptr, 0, 0, true);
+                return;
+            }
+            if (isBuyTreeSkill()) {
+                setDialog();
+                return;
+            }
+            sGUIExt* pGUI = static_cast<sGUIExt*>(sGUI::getInstance());
+            if (mpTreeCtrl->getCurrentPos() == 0) {
+                pGUI->requestAnnounce(pGUI->getMsgFromIdxInfo(mpGMDRes, 16), 1, nullptr, nullptr, 0, 0, true);
+            } else {
+                pGUI->requestAnnounce(pGUI->getMsgFromIdxInfo(mpGMDRes, 17), 1, nullptr, nullptr, 0, 0, true);
+            }
+            return;
+        }
+        sGUIExt* pGUI = static_cast<sGUIExt*>(sGUI::getInstance());
+        pGUI->requestAnnounce(pGUI->getMsgFromIdxInfo(mpGMDRes, 17), 1, nullptr, nullptr, 0, 0, true);
+    }
 }
 
-__attribute__((weak)) void uGUIDogmaOrb::setParam() {
-    DDON_STUB("uGUIDogmaOrb::setParam")
-    /* stub */
+void uGUIDogmaOrb::setParam() {
+    const cGUIExtNetMgr::DogmaOrbInfo* pinfo;
+    if (mIsPlayer) {
+        pinfo = static_cast<sGUIExt*>(sGUI::getInstance())->getDogmaOrbInfo();
+    } else {
+        pinfo = static_cast<sGUIExt*>(sGUI::getInstance())->getPawnDogmaOrbInfo();
+    }
+    for (u32 idx = 0; idx < SCREEN_NUM; idx++) {
+        const cGUIExtNetMgr::DogmaOrbInfo* ppageinfo = &pinfo[idx];
+        for (u32 branch_no = 0; branch_no < CATEGORY_CIRCLE_NUM; branch_no++) {
+            for (u32 skill_no = 0; skill_no < CIRCLE_ICON_NUM; skill_no++) {
+                mScreen[idx].Circle[branch_no].Icon[skill_no].IsBuyed = ppageinfo->Branch[branch_no].check(skill_no);
+            }
+        }
+        for (u32 skill_no = 0; skill_no < TREE_ICON_NUM; skill_no++) {
+            mScreen[idx].IconL[skill_no].IsBuyed = ppageinfo->Tree.check(skill_no);
+        }
+    }
 }
 
 void uGUIDogmaOrb::initScreenDisp(s32 ScreenNo) {
@@ -1171,9 +3043,15 @@ __attribute__((weak)) void uGUIDogmaOrb::initCategoryDisp(s32 ScreenNo, s32 Cate
     /* stub */
 }
 
-__attribute__((weak)) void uGUIDogmaOrb::initIconS(uGUIDogmaOrb::_ICON_INST* pIconS) {
-    DDON_STUB("uGUIDogmaOrb::initIconS")
-    /* stub */
+void uGUIDogmaOrb::initIconS(uGUIDogmaOrb::_ICON_INST* pIconS) {
+    if (pIconS->pPoint != nullptr) {
+        cGUIObjMessage* pmsg = static_cast<cGUIObjMessage*>(pIconS->pPoint->getObjectFromId(27u));
+        if (pmsg != nullptr) {
+            MtString str;
+            str.format("%d", pIconS->Price);
+            setObjectMessage(pmsg, str, 0u, false);
+        }
+    }
 }
 
 __attribute__((weak)) void uGUIDogmaOrb::updateCategoryFocusDisp(s32 ScreenNo, s32 CategoryNo) {
@@ -1186,9 +3064,172 @@ __attribute__((weak)) void uGUIDogmaOrb::setCategoryCircleFocus(s32 ScreenNo, s3
     /* stub */
 }
 
-__attribute__((weak)) void uGUIDogmaOrb::setCategoryTreeFocus(s32 ScreenNo, bool IsFocus) {
-    DDON_STUB("uGUIDogmaOrb::setCategoryTreeFocus")
-    /* stub */
+void uGUIDogmaOrb::setCategoryTreeFocus(s32 ScreenNo, bool IsFocus) {
+    static const u32 bg_focus_seq_tbl[4] = {
+        1000029,
+        1000030,
+        1000031,
+        1000032,
+    };
+    static const u32 bg_unfocus_seq_tbl[4] = {
+        1000033,
+        1000034,
+        1000035,
+        1000036,
+    };
+    if (mScreen[ScreenNo].pTree == nullptr) {
+        if (sQuestManagerExt::getInstance()->getOfferedChaliceNum() < static_cast<unsigned int>(ScreenNo)) {
+            setIconLSequence(&mScreen[ScreenNo].IconL[0], 7u);
+            setIconLSequence(&mScreen[ScreenNo].IconL[1], 7u);
+            setIconLSequence(&mScreen[ScreenNo].IconL[2], 7u);
+            setIconLSequence(&mScreen[ScreenNo].IconL[3], 7u);
+            setIconLSequence(&mScreen[ScreenNo].IconL[4], 7u);
+        } else {
+            if (!IsFocus) {
+                setIconLSequence(&mScreen[ScreenNo].IconL[0], 6u);
+                setIconLSequence(&mScreen[ScreenNo].IconL[1], 6u);
+                setIconLSequence(&mScreen[ScreenNo].IconL[2], 6u);
+                setIconLSequence(&mScreen[ScreenNo].IconL[3], 6u);
+                setIconLSequence(&mScreen[ScreenNo].IconL[4], 6u);
+            } else {
+                if (mpTreeCtrl->mCurrentPos != 0) {
+                    setIconLSequence(&mScreen[ScreenNo].IconL[0], 4u);
+                } else {
+                    setIconLSequence(&mScreen[ScreenNo].IconL[0], 5u);
+                }
+                if (mpTreeCtrl->mCurrentPos == 1) {
+                    setIconLSequence(&mScreen[ScreenNo].IconL[1], 5u);
+                } else {
+                    setIconLSequence(&mScreen[ScreenNo].IconL[1], 4u);
+                }
+                if (mpTreeCtrl->mCurrentPos == 2) {
+                    setIconLSequence(&mScreen[ScreenNo].IconL[2], 5u);
+                } else {
+                    setIconLSequence(&mScreen[ScreenNo].IconL[2], 4u);
+                }
+                if (mpTreeCtrl->mCurrentPos == 3) {
+                    setIconLSequence(&mScreen[ScreenNo].IconL[3], 5u);
+                } else {
+                    setIconLSequence(&mScreen[ScreenNo].IconL[3], 4u);
+                }
+                if (mpTreeCtrl->mCurrentPos == 4) {
+                    setIconLSequence(&mScreen[ScreenNo].IconL[4], 5u);
+                } else {
+                    setIconLSequence(&mScreen[ScreenNo].IconL[4], 4u);
+                }
+            }
+        }
+    } else {
+        if (mScreen[ScreenNo].IsGetTreeAllSkill) {
+            if (IsFocus) {
+                mScreen[ScreenNo].pTree->setSequenceId(bg_focus_seq_tbl[ScreenNo]);
+                mScreen[ScreenNo].pTree->setCurrentFrame(mScreen[ScreenNo].SetFrame, true);
+                if (sQuestManagerExt::getInstance()->getOfferedChaliceNum() < static_cast<unsigned int>(ScreenNo)) {
+                    setIconLSequence(&mScreen[ScreenNo].IconL[0], 7u);
+                    setIconLSequence(&mScreen[ScreenNo].IconL[1], 7u);
+                    setIconLSequence(&mScreen[ScreenNo].IconL[2], 7u);
+                    setIconLSequence(&mScreen[ScreenNo].IconL[3], 7u);
+                    setIconLSequence(&mScreen[ScreenNo].IconL[4], 7u);
+                } else {
+                    if (mpTreeCtrl->mCurrentPos != 0) {
+                        setIconLSequence(&mScreen[ScreenNo].IconL[0], 4u);
+                    } else {
+                        setIconLSequence(&mScreen[ScreenNo].IconL[0], 5u);
+                    }
+                    if (mpTreeCtrl->mCurrentPos == 1) {
+                        setIconLSequence(&mScreen[ScreenNo].IconL[1], 5u);
+                    } else {
+                        setIconLSequence(&mScreen[ScreenNo].IconL[1], 4u);
+                    }
+                    if (mpTreeCtrl->mCurrentPos == 2) {
+                        setIconLSequence(&mScreen[ScreenNo].IconL[2], 5u);
+                    } else {
+                        setIconLSequence(&mScreen[ScreenNo].IconL[2], 4u);
+                    }
+                    if (mpTreeCtrl->mCurrentPos == 3) {
+                        setIconLSequence(&mScreen[ScreenNo].IconL[3], 5u);
+                    } else {
+                        setIconLSequence(&mScreen[ScreenNo].IconL[3], 4u);
+                    }
+                    if (mpTreeCtrl->mCurrentPos == 4) {
+                        setIconLSequence(&mScreen[ScreenNo].IconL[4], 5u);
+                    } else {
+                        setIconLSequence(&mScreen[ScreenNo].IconL[4], 4u);
+                    }
+                }
+            } else {
+                mScreen[ScreenNo].pTree->setSequenceId(bg_unfocus_seq_tbl[ScreenNo]);
+                mScreen[ScreenNo].pTree->setCurrentFrame(mScreen[ScreenNo].SetFrame, true);
+                if (sQuestManagerExt::getInstance()->getOfferedChaliceNum() < static_cast<unsigned int>(ScreenNo)) {
+                    setIconLSequence(&mScreen[ScreenNo].IconL[0], 7u);
+                    setIconLSequence(&mScreen[ScreenNo].IconL[1], 7u);
+                    setIconLSequence(&mScreen[ScreenNo].IconL[2], 7u);
+                    setIconLSequence(&mScreen[ScreenNo].IconL[3], 7u);
+                    setIconLSequence(&mScreen[ScreenNo].IconL[4], 7u);
+                } else {
+                    setIconLSequence(&mScreen[ScreenNo].IconL[0], 6u);
+                    setIconLSequence(&mScreen[ScreenNo].IconL[1], 6u);
+                    setIconLSequence(&mScreen[ScreenNo].IconL[2], 6u);
+                    setIconLSequence(&mScreen[ScreenNo].IconL[3], 6u);
+                    setIconLSequence(&mScreen[ScreenNo].IconL[4], 6u);
+                }
+            }
+        } else {
+            if (IsFocus) {
+                mScreen[ScreenNo].pTree->setSequenceId(4u);
+                mScreen[ScreenNo].pTree->setCurrentFrame(mScreen[ScreenNo].SetFrame, true);
+                if (sQuestManagerExt::getInstance()->getOfferedChaliceNum() < static_cast<unsigned int>(ScreenNo)) {
+                    setIconLSequence(&mScreen[ScreenNo].IconL[0], 7u);
+                    setIconLSequence(&mScreen[ScreenNo].IconL[1], 7u);
+                    setIconLSequence(&mScreen[ScreenNo].IconL[2], 7u);
+                    setIconLSequence(&mScreen[ScreenNo].IconL[3], 7u);
+                    setIconLSequence(&mScreen[ScreenNo].IconL[4], 7u);
+                } else {
+                    if (mpTreeCtrl->mCurrentPos != 0) {
+                        setIconLSequence(&mScreen[ScreenNo].IconL[0], 4u);
+                    } else {
+                        setIconLSequence(&mScreen[ScreenNo].IconL[0], 5u);
+                    }
+                    if (mpTreeCtrl->mCurrentPos == 1) {
+                        setIconLSequence(&mScreen[ScreenNo].IconL[1], 5u);
+                    } else {
+                        setIconLSequence(&mScreen[ScreenNo].IconL[1], 4u);
+                    }
+                    if (mpTreeCtrl->mCurrentPos == 2) {
+                        setIconLSequence(&mScreen[ScreenNo].IconL[2], 5u);
+                    } else {
+                        setIconLSequence(&mScreen[ScreenNo].IconL[2], 4u);
+                    }
+                    if (mpTreeCtrl->mCurrentPos == 3) {
+                        setIconLSequence(&mScreen[ScreenNo].IconL[3], 5u);
+                    } else {
+                        setIconLSequence(&mScreen[ScreenNo].IconL[3], 4u);
+                    }
+                    if (mpTreeCtrl->mCurrentPos == 4) {
+                        setIconLSequence(&mScreen[ScreenNo].IconL[4], 5u);
+                    } else {
+                        setIconLSequence(&mScreen[ScreenNo].IconL[4], 4u);
+                    }
+                }
+            } else {
+                mScreen[ScreenNo].pTree->setSequenceId(6u);
+                mScreen[ScreenNo].pTree->setCurrentFrame(mScreen[ScreenNo].SetFrame, true);
+                if (sQuestManagerExt::getInstance()->getOfferedChaliceNum() < static_cast<unsigned int>(ScreenNo)) {
+                    setIconLSequence(&mScreen[ScreenNo].IconL[0], 7u);
+                    setIconLSequence(&mScreen[ScreenNo].IconL[1], 7u);
+                    setIconLSequence(&mScreen[ScreenNo].IconL[2], 7u);
+                    setIconLSequence(&mScreen[ScreenNo].IconL[3], 7u);
+                    setIconLSequence(&mScreen[ScreenNo].IconL[4], 7u);
+                } else {
+                    setIconLSequence(&mScreen[ScreenNo].IconL[0], 6u);
+                    setIconLSequence(&mScreen[ScreenNo].IconL[1], 6u);
+                    setIconLSequence(&mScreen[ScreenNo].IconL[2], 6u);
+                    setIconLSequence(&mScreen[ScreenNo].IconL[3], 6u);
+                    setIconLSequence(&mScreen[ScreenNo].IconL[4], 6u);
+                }
+            }
+        }
+    }
 }
 
 void uGUIDogmaOrb::setIconSSequence(uGUIDogmaOrb::_ICON_INST* pIconS, u32 SeqId) {
@@ -1283,14 +3324,37 @@ void uGUIDogmaOrb::setIconLSequence(uGUIDogmaOrb::_ICON_INST* pIconL, u32 SeqId)
     }
 }
 
-__attribute__((weak)) void uGUIDogmaOrb::startBGEffect() {
-    DDON_STUB("uGUIDogmaOrb::startBGEffect")
-    /* stub */
+void uGUIDogmaOrb::startBGEffect() {
+    sEffectExt::EfcParam param;
+    static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(mpEfcRes, 0, param, static_cast<uDDOModel*>(nullptr), &mEfcHandle);
+    if (mpEfcRes == nullptr) {
+        return;
+    }
+    mpEfcRes->release();
+    mpEfcRes = nullptr;
 }
 
-__attribute__((weak)) void uGUIDogmaOrb::updateGaugeDisp(s32 ScreenNo, s32 CategoryNo) {
-    DDON_STUB("uGUIDogmaOrb::updateGaugeDisp")
-    /* stub */
+void uGUIDogmaOrb::updateGaugeDisp(s32 ScreenNo, s32 CategoryNo) {
+    _CIRCLE_INST* pcategory = &mScreen[ScreenNo].Circle[CategoryNo];
+    bool isfocus = mNowScreenNo == ScreenNo && mCategoryPos == CategoryNo && mMode == MODE_OPERATE_CATEGORY;
+    for (u32 idx = 0; idx < 8; idx++) {
+        if (pcategory->pGauge[idx] == nullptr) {
+            continue;
+        }
+        if (isfocus) {
+            if (pcategory->IsFullGauge[idx]) {
+                pcategory->pGauge[idx]->setSequenceId(1);
+            } else {
+                pcategory->pGauge[idx]->setSequenceId(1000028);
+            }
+        } else {
+            if (pcategory->IsFullGauge[idx]) {
+                pcategory->pGauge[idx]->setSequenceId(1000038);
+            } else {
+                pcategory->pGauge[idx]->setSequenceId(1000037);
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void uGUIDogmaOrb::updateExplain() {
@@ -1298,7 +3362,7 @@ __attribute__((weak)) void uGUIDogmaOrb::updateExplain() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIDogmaOrb::updateGuide() {
+void uGUIDogmaOrb::updateGuide() {
     mGuide.clearGuide();
     if (mMode != 1) {
         return;
@@ -1325,9 +3389,16 @@ __attribute__((weak)) void uGUIDogmaOrb::startGaugeUp() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIDogmaOrb::setGetSkillIcon() {
-    DDON_STUB("uGUIDogmaOrb::setGetSkillIcon")
-    /* stub */
+void uGUIDogmaOrb::setGetSkillIcon() {
+    _ICON_INST& icon = mCategoryPos >= 4 ? mScreen[mNowScreenNo].IconL[mpTreeCtrl != nullptr ? mpTreeCtrl->getCurrentPos() : 0]
+                                         : mScreen[mNowScreenNo].Circle[mCategoryPos].Icon[mpCircleCtrl != nullptr ? mpCircleCtrl->getCurrentPos() : 0];
+    cGUIInstAnimation* const inst_icon_open = icon.pIconOpen;
+    if (inst_icon_open != nullptr) {
+        inst_icon_open->setVisible(true);
+        inst_icon_open->setExecute(true);
+        inst_icon_open->setSequenceId(5);
+        inst_icon_open->setCurrentFrame(0.0f, true);
+    }
 }
 
 __attribute__((weak)) void uGUIDogmaOrb::setDialog() {
@@ -1407,7 +3478,7 @@ void uGUIDogmaOrb::toOperateScreen() {
     setCtrlStatus();
 }
 
-__attribute__((weak)) void uGUIDogmaOrb::setCtrlStatus() {
+void uGUIDogmaOrb::setCtrlStatus() {
     if (mMode == 1) {
         if (mpCtrl != nullptr) {
             mpCtrl->mCtrlF = mpCtrl->mCtrlF | 8u;
@@ -1453,19 +3524,34 @@ __attribute__((weak)) void uGUIDogmaOrb::releaseCallBack() {
     /* stub */
 }
 
-__attribute__((weak)) bool uGUIDogmaOrb::getSkillRequestServer() {
-    DDON_STUB("uGUIDogmaOrb::getSkillRequestServer")
-    return {};
+bool uGUIDogmaOrb::getSkillRequestServer() {
+    if (mCategoryPos <= 3) {
+        return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->devoteOrb(mScreen[mNowScreenNo].Circle[mCategoryPos].Icon[mpCircleCtrl->getCurrentPos()].ElementId);
+    }
+    return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->devoteOrb(mScreen[mNowScreenNo].IconL[mpTreeCtrl->getCurrentPos()].ElementId);
 }
 
-__attribute__((weak)) bool uGUIDogmaOrb::getPawnSkillRequestServer() {
-    DDON_STUB("uGUIDogmaOrb::getPawnSkillRequestServer")
-    return {};
+bool uGUIDogmaOrb::getPawnSkillRequestServer() {
+    if (mCategoryPos <= 3) {
+        return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->devotePawnOrb(static_cast<u32>(mPawnId), mScreen[mNowScreenNo].Circle[mCategoryPos].Icon[mpCircleCtrl->getCurrentPos()].ElementId);
+    }
+    return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->devotePawnOrb(static_cast<u32>(mPawnId), mScreen[mNowScreenNo].IconL[mpTreeCtrl->getCurrentPos()].ElementId);
 }
 
-__attribute__((weak)) void uGUIDogmaOrb::getSkillCallBack() {
-    DDON_STUB("uGUIDogmaOrb::getSkillCallBack")
-    /* stub */
+void uGUIDogmaOrb::getSkillCallBack() {
+    mStatus = 2;
+    mpAnimInst = nullptr;
+    mIsBuyNow = true;
+    setNextFuncWithClearRoutine<uGUIDogmaOrb>(&uGUIDogmaOrb::updateWaitAnimation);
+    if (mCategoryPos <= 3) {
+        startGaugeUp();
+    } else {
+        requestSe(20u);
+    }
+    setGetSkillIcon();
+    setSkillBuyed();
+    updateBarPercent();
+    updateDogmaOrbNum();
 }
 
 bool uGUIDogmaOrb::isExitOrbDevote() {
@@ -1476,9 +3562,33 @@ bool uGUIDogmaOrb::isExitOrbDevote() {
     }
 }
 
-__attribute__((weak)) void uGUIDogmaOrb::updatePointerPos() {
-    DDON_STUB("uGUIDogmaOrb::updatePointerPos")
-    /* stub */
+void uGUIDogmaOrb::updatePointerPos() {
+    if (mStatus != STATUS_NONE) {
+        return;
+    }
+    MtVector2 pos = MtVector2::Zero;
+    switch (mMode) {
+        case MODE_OPERATE_SCREEN: {
+            cGUIInstNull* const inst_null = mCategoryPos <= 3 ? mScreen[mNowScreenNo].Circle[mCategoryPos].pNull : mScreen[mNowScreenNo].pTreeCursorNull;
+            if (inst_null != nullptr) {
+                pos = cGUIUtility::getScreenPos(inst_null);
+            }
+            break;
+        }
+        case MODE_OPERATE_CATEGORY: {
+            _ICON_INST& icon = mCategoryPos <= 3 ? mScreen[mNowScreenNo].Circle[mCategoryPos].Icon[mpCircleCtrl != nullptr ? mpCircleCtrl->mCurrentPos : 0]
+                                                 : mScreen[mNowScreenNo].IconL[mpTreeCtrl != nullptr ? mpTreeCtrl->mCurrentPos : 0];
+            cGUIObjNull* const obj_null = icon.IsBuyed ? icon.pNullPointerOpened : icon.pNullPointerClosed;
+            if (obj_null != nullptr) {
+                pos = cGUIUtility::getScreenPos(obj_null);
+            }
+            break;
+        }
+    }
+    if (pos != MtVector2::Zero) {
+        pos += MtVector2(mPos.x, mPos.y);
+        setPointerPosReq(pos);
+    }
 }
 
 inline uGUIDogmaOrb::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

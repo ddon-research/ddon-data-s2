@@ -1,9 +1,9 @@
-// The field dump: a generated driver walks the loaded
-// table through its own accessors (`getDataNum`, `getData(i)`) and writes
-// each record's fields as JSON, with the offset each field has on the host,
-// so the report can check the host layout against DWARF's before it
-// compares a value. Included by a driver before the bundle's headers. It
-// never interprets file bytes: it prints what the root's `load` stored.
+// The field dump: walks the loaded table through its own accessors
+// (`getDataNum`, `getData(i)`) and writes each record's fields as JSON, with
+// the offset each field has on the host, so that a reader can check the host's
+// layout against DWARF's before it compares a value. Included before the
+// reconstruction's headers. It never interprets file bytes: it prints what the
+// root's `load` stored.
 #pragma once
 
 #include <cinttypes>
@@ -13,7 +13,7 @@
 #include <type_traits>
 #include <utility>
 
-#include "runtime.h"
+#include "host.h"
 
 // Whether `T` has the table accessors the dump walks.
 template <class T, class = void>

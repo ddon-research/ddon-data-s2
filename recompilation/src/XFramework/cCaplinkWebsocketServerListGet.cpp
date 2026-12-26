@@ -19,39 +19,6 @@
 #define DDON_STUB(name)
 #endif
 
-void nCaplink::WebsocketServerListGetAns::init() {
-    // Approximate from the ELF
-    this->::nCaplink::ContextListener::init();
-    mTotal = 0;
-    mWebsocketServerInfoTbl.mAutoDelete = true;
-    if (mWebsocketServerInfoTbl.mLength != 0) {
-        u32 v0_0 = mWebsocketServerInfoTbl.mLength;
-        unsigned int i0_3 = 0;
-        u32 v1_0;
-        for (;;) {
-            if (mWebsocketServerInfoTbl.mpArray[i0_3] == nullptr) {
-                v1_0 = v0_0;
-            } else {
-                delete mWebsocketServerInfoTbl.mpArray[i0_3];
-                v1_0 = mWebsocketServerInfoTbl.mLength;
-            }
-            if ((i0_3 + 1u) < v1_0) {
-                v0_0 = v1_0;
-                i0_3 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    if (mWebsocketServerInfoTbl.mpArray != nullptr) {
-        ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(mWebsocketServerInfoTbl.mpArray));
-    }
-    mWebsocketServerInfoTbl.mpArray = nullptr;
-    mWebsocketServerInfoTbl.mBufsiz = 0;
-    mWebsocketServerInfoTbl.mLength = 0;
-    mTotal = 0;
-}
-
 const MtDTI& nCaplink::WebsocketServerListGetReqCtx::getDTI() const {
     return nCaplink::WebsocketServerListGetReqCtx::DTI;
 }
@@ -61,7 +28,6 @@ void* nCaplink::WebsocketServerListGetReqCtx::operator new(size_t sz, u32 align)
 }
 
 nCaplink::WebsocketServerListGetReqCtx::WebsocketServerListGetReqCtx() : nCaplink::HttpRequestContext(70) {
-    // Approximate from the ELF
     mWebsocketServerInfoTbl.mAutoDelete = true;
 }
 
@@ -70,9 +36,20 @@ __attribute__((weak)) void nCaplink::WebsocketServerListGetReqCtx::update() {
     /* stub */
 }
 
-__attribute__((weak)) void nCaplink::WebsocketServerListGetReqCtx::request() {
-    DDON_STUB("nCaplink::WebsocketServerListGetReqCtx::request")
-    /* stub */
+void nCaplink::WebsocketServerListGetReqCtx::request() {
+    mResultCode = 0;
+    if (mpHttpClient != nullptr) {
+        MtString data;
+        s32 ret = mpHttpClient->sendRequest(&mHttpClientListener, nCaplink::Object::sCaplinkUrl, makeRequestBody("/resource/wsserver/list", data), cHttpClient::METHOD_GET, nullptr, nullptr, 0);
+        if (ret != 0) {
+            nCaplink::WebsocketServerListGetAns* pListener = static_cast<nCaplink::WebsocketServerListGetAns*>(mpListener);
+            if (pListener != nullptr) {
+                pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                pListener->setError(0, ret, "http send error.");
+            }
+            mIsInProgress = false;
+        }
+    }
 }
 
 inline nCaplink::WebsocketServerListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -80,7 +57,6 @@ inline nCaplink::WebsocketServerListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name,
 nCaplink::WebsocketServerListGetReqCtx::MyDTI nCaplink::WebsocketServerListGetReqCtx::DTI("WebsocketServerListGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 144ul, 0u, 0u);
 
 MtObject* nCaplink::WebsocketServerListGetReqCtx::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nCaplink::WebsocketServerListGetReqCtx;
 }
 
@@ -92,12 +68,16 @@ void nCaplink::WebsocketServerListGetReqCtx::JsonParser::endArray() {
     mbArray = false;
 }
 
-__attribute__((weak)) void nCaplink::WebsocketServerListGetReqCtx::JsonParser::beginObject() {
+void nCaplink::WebsocketServerListGetReqCtx::JsonParser::beginObject() {
 }
 
-__attribute__((weak)) void nCaplink::WebsocketServerListGetReqCtx::JsonParser::endObject() {
-    DDON_STUB("nCaplink::WebsocketServerListGetReqCtx::JsonParser::endObject")
-    /* stub */
+void nCaplink::WebsocketServerListGetReqCtx::JsonParser::endObject() {
+    if (mbArray) {
+        nCaplink::cWebsocketServerInfo* info = new (16u) nCaplink::cWebsocketServerInfo(mHostname, mPort, mPath, mLoadaverage, mConnections, mLastLifeDatetime);
+        if (info != nullptr) {
+            mpParent->mWebsocketServerInfoTbl.add(info);
+        }
+    }
 }
 
 void nCaplink::WebsocketServerListGetReqCtx::JsonParser::fieldName(MT_CTSTR chars, const u32 length) {
@@ -213,12 +193,19 @@ void nCaplink::WebsocketServerListGetReqCtx::JsonParser::fieldName(MT_CTSTR char
     }
 }
 
-__attribute__((weak)) void nCaplink::WebsocketServerListGetReqCtx::JsonParser::string(MT_CTSTR chars, const u32 length) {
-    DDON_STUB("nCaplink::WebsocketServerListGetReqCtx::JsonParser::string")
-    /* stub */
+void nCaplink::WebsocketServerListGetReqCtx::JsonParser::string(MT_CTSTR chars, const u32 length) {
+    if (mbHostname) {
+        mHostname = chars;
+    } else if (mbPath) {
+        mPath = chars;
+    } else if (mbLastLifeDatetime) {
+        mLastLifeDatetime = chars;
+    } else if (mbDetailMessage) {
+        mpParent->setDetailMessage(chars);
+    }
 }
 
-__attribute__((weak)) void nCaplink::WebsocketServerListGetReqCtx::JsonParser::number(u64 value) {
+void nCaplink::WebsocketServerListGetReqCtx::JsonParser::number(u64 value) {
 }
 
 void nCaplink::WebsocketServerListGetReqCtx::JsonParser::number(s64 value) {
@@ -243,6 +230,6 @@ void nCaplink::WebsocketServerListGetReqCtx::JsonParser::number(s64 value) {
     }
 }
 
-__attribute__((weak)) void nCaplink::WebsocketServerListGetReqCtx::JsonParser::number(f64 value) {
+void nCaplink::WebsocketServerListGetReqCtx::JsonParser::number(f64 value) {
 }
 

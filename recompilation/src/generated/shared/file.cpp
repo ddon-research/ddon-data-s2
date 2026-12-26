@@ -47,8 +47,14 @@ __attribute__((weak)) bool io::file::append(MT_CTSTR src, MT_CTSTR dst) {
     return {};
 }
 
-__attribute__((weak)) bool io::file::stream_read(MtFileStream& rfs, void* ptr, u32 size) {
-    DDON_STUB("io::file::stream_read")
-    return {};
+bool io::file::stream_read(MtFileStream& rfs, void* ptr, u32 size) {
+    size_t total_size = 0;
+    u8* read_ptr = static_cast<u8*>(ptr);
+    while (total_size != size) {
+        size_t r_size = rfs.read(read_ptr, size);
+        total_size += r_size;
+        read_ptr += r_size;
+    }
+    return true;
 }
 

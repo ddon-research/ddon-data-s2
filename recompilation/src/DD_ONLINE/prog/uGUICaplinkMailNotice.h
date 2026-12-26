@@ -169,6 +169,18 @@ inline void* uGUICaplinkMailNotice::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline uGUICaplinkMailNotice::stCheckList::stCheckList() : mpInstNull(nullptr), mpInstAnim(nullptr), mpObjMsg(nullptr) {
+}
+
+inline uGUICaplinkMailNotice::stTop::stTop() : mpInstNull(nullptr), mpInstAnimTitle(nullptr), mpObjMsgTitle(nullptr) {
+    for (u32 i = 0; i < 4; ++i) {
+        mIsTimeFlag[i] = false;
+    }
+    for (u32 i = 0; i < 5; ++i) {
+        mIsMailFlag[i] = false;
+    }
+}
+
 inline MtAllocator* uGUICaplinkMailNotice::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUICaplinkMailNotice::DTI);
 }

@@ -136,6 +136,10 @@ inline void* rCraftCapPass::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline u32 cCraftCapPassData::getRecipeId() {
+    return mRecipeId;
+}
+
 inline void cCraftCapPassData::operator delete[](void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cCraftCapPassData::DTI)->memFree(p_addr);
 }

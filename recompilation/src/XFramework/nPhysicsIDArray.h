@@ -4,6 +4,8 @@
 #include <cstddef>
 
 // Forward declarations
+namespace nPhysics { namespace Constraint { class BallJoint; } }
+namespace nPhysics { namespace Constraint { class ConeTwist; } }
 namespace nPhysics { class System; }
 
 // Declarations
@@ -15,6 +17,8 @@ using u32 = unsigned int;
 namespace nPhysics {
     class ID_ARRAY
     {
+        friend class nPhysics::Constraint::BallJoint;
+        friend class nPhysics::Constraint::ConeTwist;
         friend class nPhysics::System;
     public:
         ID_ARRAY();
@@ -44,3 +48,16 @@ namespace nPhysics {
         u32 mRemovePosition;  // offset: 0x28
     };
 }  // namespace nPhysics
+
+inline u32 nPhysics::ID_ARRAY::GetNecessaryMemorySize(const u32 num) {
+    return (static_cast<u32>(sizeof(u32)) * 3 * num + 15) & ~15u;
+}
+
+inline u32 nPhysics::ID_ARRAY::get_index_from_id(const u32 id) {
+    // unproven
+    return mValidIDIndex[id];
+}
+
+inline u32* nPhysics::ID_ARRAY::get_valid_id_top() const {
+    return mValidID;
+}

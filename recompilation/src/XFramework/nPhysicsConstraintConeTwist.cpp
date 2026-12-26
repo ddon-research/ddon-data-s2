@@ -7,6 +7,7 @@
 #include "../MT/MtMath.h"
 #include "../MT/MtMemoryAllocator.h"
 #include "../MT/MtObject.h"
+#include "nPhysicsConstant.h"
 #include "nPhysicsConstraintBallJoint.h"
 #include "nPhysicsConstraintObject.h"
 #include "nPhysicsMathMatrix3.h"
@@ -36,31 +37,40 @@ __attribute__((weak)) void nPhysics::Constraint::ConeTwist::initialize(const nPh
     /* stub */
 }
 
-__attribute__((weak)) void nPhysics::Constraint::ConeTwist::setStatus(const u32 status) {
-    DDON_STUB("nPhysics::Constraint::ConeTwist::setStatus")
-    /* stub */
+void nPhysics::Constraint::ConeTwist::setStatus(const u32 status) {
+    BallJoint::setStatus(status);
+    u32 id = static_cast<u32>((reinterpret_cast<uintptr>(mConeTwistInstance) - reinterpret_cast<uintptr>(nPhysics::System::mInstance->mConstraint)) / sizeof(nPhysics::CONSTRAINT));
+    nPhysics::CONSTRAINT_HEADER* header = &nPhysics::System::mInstance->mConstraintHeader[nPhysics::System::mInstance->mConstraintID.mValidIDIndex[id]];
+    mConeTwistInstance->Header.Status = status;
+    header->Status = status;
 }
 
 u32 nPhysics::Constraint::ConeTwist::getStatus() const {
     return static_cast<const ::nPhysics::Constraint::BallJoint*>(this)->::nPhysics::Constraint::BallJoint::getStatus();
 }
 
-__attribute__((weak)) void nPhysics::Constraint::ConeTwist::updateRotation(const MtQuaternion& rotation) {
-    DDON_STUB("nPhysics::Constraint::ConeTwist::updateRotation")
-    /* stub */
+void nPhysics::Constraint::ConeTwist::updateRotation(const MtQuaternion& rotation) {
+    reinterpret_cast<MtQuaternion&>(mConeTwistInstance->Parameter[1]) = rotation;
 }
 
-__attribute__((weak)) void nPhysics::Constraint::ConeTwist::setAdditionalRelativeVelocity(const MtVector3& linear_velocity, const MtVector3& angular_velocity) {
-    DDON_STUB("nPhysics::Constraint::ConeTwist::setAdditionalRelativeVelocity")
-    /* stub */
+void nPhysics::Constraint::ConeTwist::setAdditionalRelativeVelocity(const MtVector3& linear_velocity, const MtVector3& angular_velocity) {
+    nPhysics::Constraint::BallJoint::setAdditionalRelativeVelocity(linear_velocity);
+    mConeTwistInstance->setAdditionalRelativeVelocity(angular_velocity);
 }
 
 inline nPhysics::Constraint::ConeTwist::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nPhysics::Constraint::ConeTwist::MyDTI nPhysics::Constraint::ConeTwist::DTI("nPhysics::Constraint::ConeTwist", &::nPhysics::Constraint::BallJoint::DTI, 120ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nPhysics::Constraint::ConeTwist::MyDTI::newInstance() const {
-    DDON_STUB("nPhysics::Constraint::ConeTwist::MyDTI::newInstance")
-    return nullptr;
+MtObject* nPhysics::Constraint::ConeTwist::MyDTI::newInstance() const {
+    // workaround
+    return new (MtMemoryAllocator::getAllocator(ConeTwist::DTI)->memAlloc(sizeof(ConeTwist), 16u, ConeTwist::DTI.getID())) ConeTwist;
+}
+
+inline nPhysics::Constraint::ConeTwist::ConeTwist() : nPhysics::Constraint::BallJoint(nPhysics::CONSTRAINT::TYPE_CONE_TWIST) {
+    mConeTwistInstance = CreateConstraintInstance();
+    if (mConeTwistInstance == nullptr) {
+        mType = nPhysics::CONSTRAINT::TYPE_ERROR;
+    }
 }
 

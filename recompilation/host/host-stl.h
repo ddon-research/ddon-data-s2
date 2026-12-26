@@ -1,23 +1,22 @@
 // The host's second forced include. The
-// bundle's `MtStlAllocator<T>` derives from `std::allocator<T>` (DWARF) and
+// reconstruction's `MtStlAllocator<T>` derives from `std::allocator<T>` (DWARF) and
 // declares no `rebind`, so in C++17 it inherits `std::allocator<T>::rebind`,
 // which names `std::allocator<U>`. Host libstdc++ then rejects every
-// container over it (`rebind_alloc<A::value_type> must be A`): 105 of
-// merge2b's units. The game's containers hold `_Wrap_alloc<MtStlAllocator<
-// std::_Tree_node<…>>>` and `<…_List_node<…>>` (DWARF), so in the game the
-// rebind of `MtStlAllocator<T>` is `MtStlAllocator<U>`. SDK 2.500's library
-// prefers a member rebind too (`_Get_rebind_type`), and rebinds the bundle's
+// container over it (`rebind_alloc<A::value_type> must be A`). The game's containers hold
+// `_Wrap_alloc<MtStlAllocator< std::_Tree_node<…>>>` and `<…_List_node<…>>` (DWARF), so in the
+// game the rebind of `MtStlAllocator<T>` is `MtStlAllocator<U>`. SDK 2.500's library
+// prefers a member rebind too (`_Get_rebind_type`), and rebinds the reconstruction's
 // class to `std::allocator<U>` (probed with its compiler), so the game's
 // class had a rebind of its own that no DIE records.
 //
 // C++20 gets that by removing `std::allocator::rebind` (P0619): an allocator
 // without a rebind of its own is rebound by replacing its first template
 // argument ([allocator.traits.types]). The host cannot compile at C++20: it
-// also removes `std::allocator<T>::pointer`, which the bundle's `pointer`
+// also removes `std::allocator<T>::pointer`, which the reconstruction's `pointer`
 // typedef names. So here, in C++17, a rebind found in `std::allocator` through
 // a base is ignored, as C++20 does. Allocators with a rebind of their own, and
 // `std::allocator` itself, keep libstdc++'s rule: this specialization is
-// removed for them by substitution failure. No bundle class is named or
+// removed for them by substitution failure. No class of the reconstruction is named or
 // changed.
 #pragma once
 
@@ -64,21 +63,19 @@ struct __allocator_traits_base::__rebind<
 // library (SDK 2.500's Dinkumware, `_HAS_DEBUG_COMPATIBILITY` 1 in yvals.h)
 // puts an 8-byte `_Container_base0::_Myproxy` at offset 0 of every container,
 // so DWARF's `std::vector<T, MtStlAllocator<T>>` is 32 bytes and its map and
-// set are 24, where the host's libstdc++ gives 24 and 48: 136 of the bundle's
+// set are 24, where the host's libstdc++ gives 24 and 48: 136 of the reconstruction's
 // layout records differed on this host. Over
-// the bundle's allocator, these specializations hold DWARF's members, with
+// the reconstruction's allocator, these specializations hold DWARF's members, with
 // their names, types, order and offsets (the DIEs below, from the first CU
 // that holds them). A specialization of a std template on a program-defined
 // allocator is allowed ([namespace.std]).
 //
-// Their API is the one the bundle's units use, which is the vector's `reserve`
-// and its release (rGUI::setData), and its `size`, `empty`, `at`, `push_back`
-// and `pop_back` (rGUI::loadEnd's body), and
-// nothing else (the census of the units: no unit calls another member of an
-// MtStlVector, MtStlMap or MtStlSet, nor reads one of these data members): a
-// map or set is built empty and destroyed. The PS4's map and set allocate
-// their head node on construction; here `_Myhead` stays null, as no unit
-// reaches it. A member function a unit comes to call is added here, its
+// Their API is the one the reconstruction's units use and nothing else: the vector's
+// `reserve` and its release (rGUI::setData), its `size`, `empty`, `at`,
+// `push_back` and `pop_back` (rGUI::loadEnd's body) and its `operator[]`
+// (uGUIMyRoomPopup), the map's `find`, `begin`, `end` and `size`
+// (sRemoteProcedure) and the set's `insert` and `erase` (cRemoteProcedure,
+// sUserManager). A member function a unit comes to call is added here, its
 // storage behind these members.
 //
 // The SDK's containers and `<memory>` reach `<cstdio>` (`<xutility>` →
@@ -106,6 +103,59 @@ struct _Container_proxy;
 template <typename _Value_type, typename _Voidptr>
 struct _Tree_node;
 
+// What a map and a set share, DWARF's `_Tree_val` over `_Container_base0`: its
+// members, and behind `_Myhead` the elements, in libstdc++'s own container
+// `_Host` over `std::allocator`. So the order, the balancing and the iterators
+// are the library's, and the nodes are the host's, never the game's allocator's.
+// The PS4's constructor allocates the head node; here the first call that needs
+// an element or an iterator makes the container, so a map that no unit reaches
+// allocates nothing. `_Mysize` follows it, since a body may read it by its
+// offset (sRemoteProcedure::getElementNum).
+template <typename _Host>
+class _Ddon_tree {
+public:
+    using key_type = typename _Host::key_type;
+    using value_type = typename _Host::value_type;
+    using size_type = size_t;
+    using difference_type = ptrdiff_t;
+    using iterator = typename _Host::iterator;
+    using const_iterator = typename _Host::const_iterator;
+
+    _Ddon_tree() = default;
+    _Ddon_tree(const _Ddon_tree&) = delete;
+    _Ddon_tree& operator=(const _Ddon_tree&) = delete;
+    ~_Ddon_tree() { delete reinterpret_cast<_Host*>(_Myhead); }
+
+    iterator begin() { return _Elements().begin(); }
+    iterator end() { return _Elements().end(); }
+    iterator find(const key_type& _Keyval) { return _Elements().find(_Keyval); }
+    size_type size() const { return _Mysize; }
+
+    pair<iterator, bool> insert(const value_type& _Val) {
+        const pair<iterator, bool> _Put = _Elements().insert(_Val);
+        _Mysize = _Elements().size();
+        return _Put;
+    }
+
+    size_type erase(const key_type& _Keyval) {
+        const size_type _Num = _Elements().erase(_Keyval);
+        _Mysize = _Elements().size();
+        return _Num;
+    }
+
+    _Container_proxy* _Myproxy = nullptr;              // 0x00 (DIE 0x5d85)
+    _Tree_node<value_type, void*>* _Myhead = nullptr;  // 0x08 (DIEs 0x17641c0, 0x6bd2)
+    size_type _Mysize = 0;                             // 0x10 (DIEs 0x17641da, 0x6bee)
+
+private:
+    _Host& _Elements() {
+        if (_Myhead == nullptr) {
+            _Myhead = reinterpret_cast<_Tree_node<value_type, void*>*>(new _Host);
+        }
+        return *reinterpret_cast<_Host*>(_Myhead);
+    }
+};
+
 // DIE 0x751a (`_Vector_alloc<false, _Vec_base_types<unsigned int,
 // MtStlAllocator<unsigned int>>>`, 0x20, no allocator member) : 0x7582
 // (`_Vector_val`, 0x20) : `_Container_base0` (0x5d7d, 0x08).
@@ -122,7 +172,20 @@ public:
     using const_reference = const _Ty&;
 
     vector() = default;
-    vector(const vector&) = delete;
+    // The SDK's copies the elements into storage of their count. A body that
+    // returns its vector on several paths needs it
+    // (uStageJointCtrl::getJointAreaList).
+    vector(const vector& _Right) {
+        static_assert(__is_trivially_copyable(_Ty),
+                      "host vector: trivially copyable elements only");
+        reserve(_Right.size());
+        if (!_Right.empty()) {
+            __builtin_memcpy(static_cast<void*>(_Myfirst),
+                             static_cast<const void*>(_Right._Myfirst),
+                             _Right.size() * sizeof(_Ty));
+            _Mylast = _Myend;
+        }
+    }
     vector& operator=(const vector&) = delete;
 
     // `_Tidy`: the storage goes back to the game's allocator.
@@ -159,6 +222,9 @@ public:
         }
         return _Myfirst[_Pos];
     }
+
+    // The SDK's checks nothing; past the end is undefined, so the host traps.
+    reference operator[](size_type _Pos) { return at(_Pos); }
 
     // Grows as the SDK's `_Grow_to` does: by half the capacity, at least to
     // the count asked. The elements are trivially copyable (asserted), so
@@ -204,38 +270,23 @@ public:
 // comparator or allocator member) : `_Tree_val` (0x17641b0) :
 // `_Container_base0`.
 template <typename _Kty, typename _Ty, typename _Pr>
-class map<_Kty, _Ty, _Pr, MtStlAllocator<pair<const _Kty, _Ty>>> {
+class map<_Kty, _Ty, _Pr, MtStlAllocator<pair<const _Kty, _Ty>>>
+    : public _Ddon_tree<map<_Kty, _Ty, _Pr>> {
 public:
-    using key_type = _Kty;
     using mapped_type = _Ty;
     using key_compare = _Pr;
-    using value_type = pair<const _Kty, _Ty>;
-    using allocator_type = MtStlAllocator<value_type>;
-    using size_type = size_t;
-    using difference_type = ptrdiff_t;
-
-    _Container_proxy* _Myproxy = nullptr;              // 0x00 (DIE 0x5d85)
-    _Tree_node<value_type, void*>* _Myhead = nullptr;  // 0x08 (DIE 0x17641c0)
-    size_type _Mysize = 0;                             // 0x10 (DIE 0x17641da)
+    using allocator_type = MtStlAllocator<pair<const _Kty, _Ty>>;
 };
 
 // DIE 0x697b (`set<MtString, less<MtString>, MtStlAllocator<MtString>>`,
 // 0x18) : `_Tree<_Tset_traits<…>>` and the same chain to `_Tree_val`
 // (0x6bc1: `_Myhead` 0x6bd2, `_Mysize` 0x6bee) : `_Container_base0`.
 template <typename _Kty, typename _Pr>
-class set<_Kty, _Pr, MtStlAllocator<_Kty>> {
+class set<_Kty, _Pr, MtStlAllocator<_Kty>> : public _Ddon_tree<set<_Kty, _Pr>> {
 public:
-    using key_type = _Kty;
-    using value_type = _Kty;
     using key_compare = _Pr;
     using value_compare = _Pr;
     using allocator_type = MtStlAllocator<_Kty>;
-    using size_type = size_t;
-    using difference_type = ptrdiff_t;
-
-    _Container_proxy* _Myproxy = nullptr;              // 0x00 (DIE 0x5d85)
-    _Tree_node<value_type, void*>* _Myhead = nullptr;  // 0x08 (DIE 0x6bd2)
-    size_type _Mysize = 0;                             // 0x10 (DIE 0x6bee)
 };
 
 }  // namespace std

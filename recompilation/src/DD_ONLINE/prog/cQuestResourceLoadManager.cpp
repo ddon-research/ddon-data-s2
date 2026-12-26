@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "cQuestResourceLoadManager.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -9,6 +10,7 @@
 #include "../../MT/MtObject.h"
 #include "../../MT/MtPropertyList.h"
 #include "cQuestFunctionManagerBAse.h"
+#include "../../generated/shared/nGUIExt.constants.h"
 #include "nQuest.h"
 #include "sQuestManagerExt.h"
 #ifndef DDON_STUB
@@ -51,9 +53,30 @@ void cQuestResourceLoadManager::setCallbackFunc(cQuestResourceLoadManager::cLoad
     pTask->mpCallbackFuncWithList = pCallbackFunc;
 }
 
-__attribute__((weak)) cQuestResourceLoadManager::cLoadTask* cQuestResourceLoadManager::createNewTask() {
-    DDON_STUB("cQuestResourceLoadManager::createNewTask")
-    return nullptr;
+cQuestResourceLoadManager::cLoadTask* cQuestResourceLoadManager::createNewTask() {
+    cQuestResourceLoadManager::cLoadTask* t0 = new (16u) cQuestResourceLoadManager::cLoadTask;
+    if (t0 != nullptr) {
+        u32 t1 = mLoadTasks.mLength;
+        u32 t2 = mLoadTasks.mBufsiz;
+        if (t1 < t2) {
+            mLoadTasks.mLength = t1 + 1u;
+            mLoadTasks.mpArray[t1] = static_cast<MtObject*>(t0);
+            return t0;
+        } else {
+            void* t3 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(t2 + 32u) * 8, 16u);
+            memset(t3, 0, static_cast<size_t>(t2 + 32u) * 8);
+            memcpy(t3, static_cast<const void*>(mLoadTasks.mpArray), static_cast<size_t>(mLoadTasks.mLength) * 8);
+            MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mLoadTasks.mpArray));
+            mLoadTasks.mpArray = static_cast<MtObject* *>(t3);
+            mLoadTasks.mBufsiz = t2 + 32u;
+            u32 t4 = mLoadTasks.mLength;
+            mLoadTasks.mLength = t4 + 1u;
+            mLoadTasks.mpArray[t4] = static_cast<MtObject*>(t0);
+            return t0;
+        }
+    } else {
+        return nullptr;
+    }
 }
 
 __attribute__((weak)) void cQuestResourceLoadManager::startLoading(cQuestResourceLoadManager::cLoadTask* pTask) {
@@ -61,9 +84,26 @@ __attribute__((weak)) void cQuestResourceLoadManager::startLoading(cQuestResourc
     /* stub */
 }
 
-__attribute__((weak)) void cQuestResourceLoadManager::removeTask(const MtObject* pClass) {
-    DDON_STUB("cQuestResourceLoadManager::removeTask")
-    /* stub */
+void cQuestResourceLoadManager::removeTask(const MtObject* pClass) {
+    if (pClass != nullptr) {
+        const u32 num = mLoadTasks.mLength;
+        if (num != 0) {
+            MtObject* * v0_1 = mLoadTasks.getBuffer();
+            for (unsigned int i0_2 = 0;;) {
+                cLoadTask* pTask = static_cast<cLoadTask*>(v0_1[static_cast<int>(i0_2)]);
+                if (pTask != nullptr) {
+                    if (pClass == pTask->mpClass) {
+                        pTask->mpClass = nullptr;
+                    }
+                }
+                if (num != (i0_2 + 1u)) {
+                    i0_2 += 1u;
+                } else {
+                    break;
+                }
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void cQuestResourceLoadManager::move() {
@@ -75,7 +115,6 @@ cQuestResourceLoadManager::cQuestResourceLoadManager() {
 }
 
 cQuestResourceLoadManager::~cQuestResourceLoadManager() {
-    // Approximate from the ELF
     if (mLoadTasks.mLength != 0) {
         u32 v0_0 = mLoadTasks.mLength;
         unsigned int i0_3 = 0;
@@ -103,7 +142,7 @@ cQuestResourceLoadManager::~cQuestResourceLoadManager() {
     mLoadTasks.mLength = 0;
 }
 
-__attribute__((weak)) void cQuestResourceLoadManager::createProperty(MtPropertyList& s) {
+void cQuestResourceLoadManager::createProperty(MtPropertyList& s) {
 }
 
 inline cQuestResourceLoadManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -118,13 +157,28 @@ const MtDTI& cQuestResourceLoadManager::cLoadTask::getDTI() const {
     return cQuestResourceLoadManager::cLoadTask::DTI;
 }
 
-__attribute__((weak)) void cQuestResourceLoadManager::cLoadTask::addQuestId(nQuest::QUEST_ID questId) {
-    DDON_STUB("cQuestResourceLoadManager::cLoadTask::addQuestId")
-    /* stub */
+void cQuestResourceLoadManager::cLoadTask::addQuestId(nQuest::QUEST_ID questId) {
+    if (mHasStarted) {
+        return;
+    }
+    const u32 idNum = mQuestIds.length();
+    for (u32 i = 0; i < idNum; i++) {
+        nQuest::QUEST_ID* pId = mQuestIds[i];
+        if (pId == nullptr) {
+            continue;
+        }
+        if (!(*pId != questId)) {
+            return;
+        }
+    }
+    nQuest::QUEST_ID* pId = new nQuest::QUEST_ID(questId);
+    if (pId == nullptr) {
+        return;
+    }
+    mQuestIds.add(pId);
 }
 
 cQuestResourceLoadManager::cLoadTask::~cLoadTask() {
-    // Approximate from the ELF
     if (mQuestIds.mLength != 0) {
         u32 v0_0 = mQuestIds.mLength;
         unsigned int i0_3 = 0;
@@ -152,7 +206,7 @@ cQuestResourceLoadManager::cLoadTask::~cLoadTask() {
     mQuestIds.mLength = 0;
 }
 
-__attribute__((weak)) void cQuestResourceLoadManager::cLoadTask::createProperty(MtPropertyList& s) {
+void cQuestResourceLoadManager::cLoadTask::createProperty(MtPropertyList& s) {
 }
 
 inline cQuestResourceLoadManager::cLoadTask::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

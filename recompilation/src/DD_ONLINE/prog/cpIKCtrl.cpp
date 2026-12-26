@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <float.h>
 #include <math.h>
 #include <ymath.h>
 #include "cpIKCtrl.h"
@@ -53,9 +54,11 @@ void cIKHandle::setIKActive(bool active) {
     mActive = active;
 }
 
-__attribute__((weak)) void cIKHandle::setEffector(const MtMatrix& mat) {
-    DDON_STUB("cIKHandle::setEffector")
-    /* stub */
+void cIKHandle::setEffector(const MtMatrix& mat) {
+    mEff = mat;
+    mEff.m[0].setLength(1.0f);
+    mEff.m[1].setLength(1.0f);
+    mEff.m[2].setLength(1.0f);
 }
 
 void cIKHandle::setIKTarget(uModel* pModel, u32 JntNo, u32 Pri) {
@@ -109,7 +112,6 @@ inline cIKHandle::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 
 cIKHandle::MyDTI cIKHandle::DTI("cIKHandle", &::MtObject::DTI, 160ul, 0u, 0u);
 
 MtObject* cIKHandle::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cIKHandle;
 }
 
@@ -121,9 +123,70 @@ void* cpIKCtrl::operator new(size_t sz, u32 align) {
     return cpIKCtrl::getAllocator()->memAlloc(sz, align, cpIKCtrl::DTI.getID());
 }
 
-__attribute__((noinline)) cpIKCtrl::~cpIKCtrl() {
-    DDON_STUB("cpIKCtrl::~cpIKCtrl")
-    /* stub */
+cpIKCtrl::cpIKCtrl() {
+    mModelType = nIKCtrl::TWO_LEG;
+    for (u32 i = 0; i < 5; i++) {
+        mIKHandle[i].mpIKCtrl = this;
+    }
+    for (u32 i = 0; i < 4; i++) {
+        mpCnsIK[i] = nullptr;
+    }
+    for (u32 i = 0; i < 5; i++) {
+        mpCnsIKTarget[i] = nullptr;
+        mpCnsIKHandle[i] = nullptr;
+    }
+    mIKHandle[0].mType = nIKCtrl::R_ARM;
+    mIKHandle[0].mBehavior = 0;
+    mIKHandle[1].mType = nIKCtrl::L_ARM;
+    mIKHandle[1].mBehavior = 0;
+    mIKHandle[2].mType = nIKCtrl::R_LEG;
+    mIKHandle[2].mBehavior = 1;
+    mIKHandle[3].mType = nIKCtrl::L_LEG;
+    mIKHandle[3].mBehavior = 1;
+    mIKHandle[4].mType = nIKCtrl::CENTER;
+    mIKHandle[4].mBehavior = 1;
+    mpResource = nullptr;
+    mpFBIK = nullptr;
+    mFBIKActive = false;
+    mpModel = nullptr;
+    mChestMat = MtMatrix::Identity;
+    mIsReset = false;
+}
+
+cpIKCtrl::~cpIKCtrl() {
+    if (mpFBIK != nullptr) {
+        delete mpFBIK;
+        mpFBIK = nullptr;
+    }
+    for (s32 i = 0; i < 4; i++) {
+        if (mpCnsIK[i] != nullptr) {
+            mpCnsIK[i]->remove();
+            if (mpCnsIK[i] != nullptr) {
+                delete mpCnsIK[i];
+                mpCnsIK[i] = nullptr;
+            }
+        }
+    }
+    for (s32 i = 0; i < 5; i++) {
+        if (mpCnsIKHandle[i] != nullptr) {
+            mpCnsIKHandle[i]->remove();
+            if (mpCnsIKHandle[i] != nullptr) {
+                delete mpCnsIKHandle[i];
+                mpCnsIKHandle[i] = nullptr;
+            }
+        }
+        if (mpCnsIKTarget[i] != nullptr) {
+            mpCnsIKTarget[i]->remove();
+            if (mpCnsIKTarget[i] != nullptr) {
+                delete mpCnsIKTarget[i];
+                mpCnsIKTarget[i] = nullptr;
+            }
+        }
+    }
+    if (mpResource != nullptr) {
+        mpResource->release();
+        mpResource = nullptr;
+    }
 }
 
 __attribute__((weak)) void cpIKCtrl::init() {
@@ -132,7 +195,6 @@ __attribute__((weak)) void cpIKCtrl::init() {
 }
 
 void cpIKCtrl::setActive(bool active) {
-    // Approximate from the ELF
     mActive = active;
     if (mpCnsIK[0] != nullptr) {
         mpCnsIK[0]->setConstraintEnable(active);
@@ -165,7 +227,6 @@ void cpIKCtrl::setActive(bool active) {
 }
 
 void cpIKCtrl::setOwner(MtObject* pOwner) {
-    // Approximate from the ELF
     mpOwner = pOwner;
     const MtDTI& t0 = pOwner->getDTI();
     MT_CTSTR v0_1 = uDDOModel::DTI.mName;
@@ -183,9 +244,14 @@ void cpIKCtrl::setOwner(MtObject* pOwner) {
     }
 }
 
-__attribute__((weak)) void cpIKCtrl::setup() {
-    DDON_STUB("cpIKCtrl::setup")
-    /* stub */
+void cpIKCtrl::setup() {
+    this->cpComponent::setup();
+    mpModel = static_cast<uModel*>(getOwner());
+    cpRootComponent* pRootComponent = static_cast<cpRootComponent*>(getRootComponent());
+    if (pRootComponent == nullptr) {
+        return;
+    }
+    pRootComponent->compMoveAfter.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpIKCtrl::compMoveAfter, "");
 }
 
 void cpIKCtrl::move() {
@@ -215,7 +281,6 @@ void cpIKCtrl::move() {
 }
 
 void cpIKCtrl::after() {
-    // Approximate from the ELF
     uFullbodyIKHumanDDO* v2_4;
     if (isIKCtrlActive()) {
         if (mpFBIK != nullptr) {
@@ -295,7 +360,6 @@ void cpIKCtrl::setResource(rIKCtrl* pRes) {
 static auto ddon_emit_0x01a5a210 __attribute__((used)) = &cpIKCtrl::getResource;
 
 void cpIKCtrl::checkResetIKHandle() {
-    // Approximate from the ELF
     if (!mIsReset) {
         return;
     }
@@ -520,7 +584,7 @@ void cpIKCtrl::checkResetIKHandle() {
     mIsReset = false;
 }
 
-__attribute__((weak)) void cpIKCtrl::updateIKHandle() {
+void cpIKCtrl::updateIKHandle() {
     if (mIKHandle[0].mpTargetModel != nullptr) {
         if ((mIKHandle[0].mpTargetModel->mBeFlag - 1u) > 1u) {
             mIKHandle[0].mpTargetModel = nullptr;
@@ -553,13 +617,31 @@ __attribute__((weak)) void cpIKCtrl::updateIKHandle() {
     updateIKHandle(&mIKHandle[4]);
 }
 
-__attribute__((weak)) void cpIKCtrl::updateChestMatrix(MtMatrix& Result) {
-    DDON_STUB("cpIKCtrl::updateChestMatrix")
-    /* stub */
+void cpIKCtrl::updateChestMatrix(MtMatrix& Result) {
+    if (mpResource == nullptr || mpModel == nullptr) {
+        return;
+    }
+    if (mpResource->mRArmType != 0 || mpResource->mLArmType != 0) {
+        return;
+    }
+    uModel::Joint* t0 = mpModel->getJointFromNo(6);
+    uModel::Joint* t1 = mpModel->getJointFromNo(10);
+    uModel::Joint* t2 = mpModel->getJointFromNo(14);
+    uModel::Joint* t3 = mpModel->getJointFromNo(18);
+    if (t0 != nullptr && t1 != nullptr && t2 != nullptr && t3 != nullptr) {
+        MtVector3 RShoulder = t0->mWmat.m[3];
+        MtVector3 LShoulder = t1->mWmat.m[3];
+        MtVector3 RThigh = t2->mWmat.m[3];
+        MtVector3 LThigh = t3->mWmat.m[3];
+        MtVector3 ShoulderMidPos = (RShoulder + LShoulder) * 0.5f;
+        MtVector3 ThighMidPos = (RThigh + LThigh) * 0.5f;
+        MtVector3 Up = LShoulder - RShoulder;
+        MtVector3 Dir = ShoulderMidPos - ThighMidPos;
+        nDDOMath::calcRotateVectorYXPos(Result, Dir, Up, ShoulderMidPos);
+    }
 }
 
 void cpIKCtrl::enableConstraint(bool enable) {
-    // Approximate from the ELF
     if (mpCnsIKHandle[0] != nullptr) {
         mpCnsIKHandle[0]->::uConstraint::mEnable = enable;
         mpCnsIKTarget[0]->::uConstraint::mEnable = enable;
@@ -594,14 +676,64 @@ void cpIKCtrl::enableConstraint(bool enable) {
     }
 }
 
-__attribute__((weak)) void cpIKCtrl::deleteConstraint() {
-    DDON_STUB("cpIKCtrl::deleteConstraint")
-    /* stub */
+void cpIKCtrl::deleteConstraint() {
+    if (mpFBIK != nullptr) {
+        delete mpFBIK;
+        mpFBIK = nullptr;
+    }
+    for (s32 i = 0; i < 4; i++) {
+        if (mpCnsIK[i] != nullptr) {
+            mpCnsIK[i]->remove();
+            if (mpCnsIK[i] != nullptr) {
+                delete mpCnsIK[i];
+                mpCnsIK[i] = nullptr;
+            }
+        }
+    }
+    for (s32 i = 0; i < 5; i++) {
+        if (mpCnsIKHandle[i] != nullptr) {
+            mpCnsIKHandle[i]->remove();
+            if (mpCnsIKHandle[i] != nullptr) {
+                delete mpCnsIKHandle[i];
+                mpCnsIKHandle[i] = nullptr;
+            }
+        }
+        if (mpCnsIKTarget[i] != nullptr) {
+            mpCnsIKTarget[i]->remove();
+            if (mpCnsIKTarget[i] != nullptr) {
+                delete mpCnsIKTarget[i];
+                mpCnsIKTarget[i] = nullptr;
+            }
+        }
+    }
 }
 
-__attribute__((weak)) MtMatrix cpIKCtrl::makeRotMatrix(const MtVector3& v1, const MtVector3& v2, f32 rate) {
-    DDON_STUB("cpIKCtrl::makeRotMatrix")
-    __builtin_unreachable();
+MtMatrix cpIKCtrl::makeRotMatrix(const MtVector3& v1, const MtVector3& v2, f32 rate) {
+    MtMatrix RotMat;
+    MtVector3 op, vs, ve;
+    f32 rot, ac;
+    if (v1.lengthSq() < FLT_EPSILON || v2.lengthSq() < FLT_EPSILON) {
+        RotMat.identity();
+        return RotMat;
+    }
+    vs = v1.normalizeFast();
+    ve = v2.normalizeFast();
+    op = vs.outerProduct(ve);
+    if (op.length() > 0.001f) {
+        op = op.normalizeFast();
+        ac = vs.innerProduct(ve);
+        if (ac < -1.0f) {
+            ac = -1.0f;
+        }
+        if (ac > 1.0f) {
+            ac = 1.0f;
+        }
+        rot = acosf(ac);
+        RotMat.setRotateAxis(op, rot * rate);
+    } else {
+        RotMat.identity();
+    }
+    return RotMat;
 }
 
 __attribute__((weak)) MtVector3 cpIKCtrl::calcUpVectorArm(const MtMatrix& BaseMat, const MtMatrix& BaseMatOrg, const MtMatrix& RootMat, const MtMatrix& RootMatOrg, const MtVector3& EffPos, const MtVector3& EffPosOrg, const MtVector3& InnerUpOffset, const MtVector3& OuterUpOffset, f32 ip_sign) {
@@ -614,8 +746,7 @@ __attribute__((weak)) MtVector3 cpIKCtrl::calcUpVectorLeg(const MtMatrix& RootMa
     __builtin_unreachable();
 }
 
-__attribute__((weak)) void cpIKCtrl::updateIKBlend() {
-    // Approximate from the ELF
+void cpIKCtrl::updateIKBlend() {
     uCnsDDOIK* v0_0 = mpCnsIK[mIKHandle[0].mType];
     if (v0_0 != nullptr) {
         if (mIKHandle[0].mActive) {
@@ -682,9 +813,41 @@ __attribute__((weak)) void cpIKCtrl::updateIKBlend() {
     v8_0->mBlend = 0.0f;
 }
 
-__attribute__((weak)) void cpIKCtrl::updateEffector() {
-    DDON_STUB("cpIKCtrl::updateEffector")
-    /* stub */
+void cpIKCtrl::updateEffector() {
+    if (!isIKCtrlActive()) {
+        return;
+    }
+    MtVector3 dir;
+    for (s32 i = 0; i < 4; i++) {
+        if (mIKHandle[i].mActive) {
+            continue;
+        }
+        if (mpCnsIK[i] == nullptr) {
+            continue;
+        }
+        uModel::Joint* pJnt = mpModel->getJointFromNo(mIKHandle[i].mJntNo);
+        if (pJnt != nullptr) {
+            MtMatrix wmat(pJnt->mWmat);
+            dir = mIKHandle[i].mOffset.transformNormal(wmat);
+            wmat.m[0].setLength(1.0f);
+            wmat.m[1].setLength(1.0f);
+            wmat.m[2].setLength(1.0f);
+            wmat.m[3] += MtVector4(dir, 0.0f);
+            mIKHandle[i].mEff = wmat;
+        }
+    }
+    if (!mIKHandle[4].mActive) {
+        uModel::Joint* pJnt = mpModel->getJointFromNo(mIKHandle[4].mJntNo);
+        if (pJnt != nullptr) {
+            MtMatrix wmat(pJnt->mWmat);
+            dir = mIKHandle[4].mOffset.transformNormal(wmat);
+            wmat.m[0].setLength(1.0f);
+            wmat.m[1].setLength(1.0f);
+            wmat.m[2].setLength(1.0f);
+            wmat.m[3] += MtVector4(dir, 0.0f);
+            mIKHandle[4].mEff = wmat;
+        }
+    }
 }
 
 __attribute__((weak)) void cpIKCtrl::updateIKHandle(cIKHandle* pIKHandle) {

@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "cEndContentsManager.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -18,7 +19,10 @@
 #include "cQuestSvRequest.h"
 #include "cQuestSvRequestManager.h"
 #include "cQuestTask.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nQuest.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/rGUIMessage.h"
 #include "../../XFramework/sArea.h"
 #include "sAreaExt.h"
@@ -53,30 +57,30 @@ bool cEndContentsManager::isPlayEnd() const {
 }
 
 bool cEndContentsManager::isDispPurpose() const {
-    // Approximate from the ELF
     if (mRno0 <= 8) {
-        return static_cast<bool>((248ul >> static_cast<unsigned long>(mRno0 & 31)) & 1ul);
+        return static_cast<bool>((248u >> (mRno0 & 31)) & 1u);
     } else {
         return true;
     }
 }
 
 bool cEndContentsManager::isDispTimer() const {
-    // Approximate from the ELF
     if (mRno0 <= 8) {
-        return static_cast<bool>((248ul >> static_cast<unsigned long>(mRno0 & 31)) & 1ul);
+        return static_cast<bool>((248u >> (mRno0 & 31)) & 1u);
     } else {
         return true;
     }
 }
 
-__attribute__((weak)) nQuest::QUEST_ID cEndContentsManager::getMainTaskQuestId() const {
-    DDON_STUB("cEndContentsManager::getMainTaskQuestId")
-    __builtin_unreachable();
+nQuest::QUEST_ID cEndContentsManager::getMainTaskQuestId() const {
+    if (mpMainTask != nullptr) {
+        return mpMainTask->getQuestId();
+    } else {
+        return nQuest::INVALID_QUEST_ID;
+    }
 }
 
 u32 cEndContentsManager::getEndContentsGroupNo(u32 NpcId) {
-    // Approximate from the ELF
     for (unsigned int i0_1 = 0; i0_1 <= 3u; i0_1 = i0_1 + 1u) {
         if (mEndContentsGroupInfo[i0_1].mEntryNpcId == NpcId) {
             return mEndContentsGroupInfo[i0_1].getGroupNo();
@@ -86,7 +90,6 @@ u32 cEndContentsManager::getEndContentsGroupNo(u32 NpcId) {
 }
 
 u32 cEndContentsManager::getEndContentsEntryNpcId(u32 GroupNo) {
-    // Approximate from the ELF
     for (unsigned int i0_1 = 0; i0_1 <= 3u; i0_1 = i0_1 + 1u) {
         if (mEndContentsGroupInfo[i0_1].mEndContentsGroupNo == GroupNo) {
             return mEndContentsGroupInfo[i0_1].getEntryNpcId();
@@ -100,7 +103,6 @@ u32 cEndContentsManager::getEndContentsPurposeNum() const {
 }
 
 s32 cEndContentsManager::getEndContentsPurposeNo(u32 idx) const {
-    // Approximate from the ELF
     if (idx <= 2u) {
         u32 i = 0;
         unsigned int i0_2 = 0;
@@ -127,7 +129,6 @@ s32 cEndContentsManager::getEndContentsPurposeNo(u32 idx) const {
 }
 
 void cEndContentsManager::addEndContentsPurposeNo(u32 purposeNo) {
-    // Approximate from the ELF
     u32 i = 0;
     int* p1 = &mEndContentsPurpose[0];
     do {
@@ -141,7 +142,6 @@ void cEndContentsManager::addEndContentsPurposeNo(u32 purposeNo) {
 }
 
 void cEndContentsManager::removeEndContentsPurposeNo(u32 purposeNo) {
-    // Approximate from the ELF
     u32 i = 0;
     int* p1 = &mEndContentsPurpose[0];
     do {
@@ -154,24 +154,35 @@ void cEndContentsManager::removeEndContentsPurposeNo(u32 purposeNo) {
     } while (i <= 2u);
 }
 
-__attribute__((weak)) void cEndContentsManager::clearEndContents() {
-    DDON_STUB("cEndContentsManager::clearEndContents")
-    /* stub */
+void cEndContentsManager::clearEndContents() {
+    if (this->isFinish()) {
+        return;
+    }
+    this->mIsClear = true;
 }
 
-__attribute__((weak)) void cEndContentsManager::interruptEndContents() {
-    DDON_STUB("cEndContentsManager::interruptEndContents")
-    /* stub */
+void cEndContentsManager::interruptEndContents() {
+    if (this->isFinish()) {
+        return;
+    }
+    this->mIsInterrupt = true;
+    if (this->mpMainTask != nullptr) {
+        this->mpMainTask->forceDelete();
+    }
 }
 
-__attribute__((weak)) void cEndContentsManager::failedEndContents() {
-    DDON_STUB("cEndContentsManager::failedEndContents")
-    /* stub */
+void cEndContentsManager::failedEndContents() {
+    if (this->isFinish()) {
+        return;
+    }
+    this->mIsFailed = true;
 }
 
-__attribute__((weak)) void cEndContentsManager::exitEndContents() {
-    DDON_STUB("cEndContentsManager::exitEndContents")
-    /* stub */
+void cEndContentsManager::exitEndContents() {
+    if (this->isFinish()) {
+        return;
+    }
+    this->mIsExit = true;
 }
 
 void cEndContentsManager::reqPlayStartDemoAfterJump() {
@@ -182,7 +193,6 @@ void cEndContentsManager::reqPlayStartDemoAfterJump() {
 }
 
 void cEndContentsManager::reset() {
-    // Approximate from the ELF
     mEndContentsPurpose[2] = -1;
     mEndContentsPurpose[0] = -1;
     mEndContentsPurpose[1] = -1;
@@ -196,9 +206,12 @@ __attribute__((weak)) void cEndContentsManager::move() {
     /* stub */
 }
 
-__attribute__((weak)) bool cEndContentsManager::registMainTask(nQuest::QUEST_ID questId, nQuest::SCHEDULE_ID scheduleId, u32 baseLevel, const MtTypedArray<CDataQuestProcessState>& processList, const MtTypedArray<CDataQuestEnemyInfo>& enemyInfoList, const MtTypedArray<CDataQuestLayoutFlagSetInfo>& layoutFlagSetInfoList) {
-    DDON_STUB("cEndContentsManager::registMainTask")
-    return {};
+bool cEndContentsManager::registMainTask(nQuest::QUEST_ID questId, nQuest::SCHEDULE_ID scheduleId, u32 baseLevel, const MtTypedArray<CDataQuestProcessState>& processList, const MtTypedArray<CDataQuestEnemyInfo>& enemyInfoList, const MtTypedArray<CDataQuestLayoutFlagSetInfo>& layoutFlagSetInfoList) {
+    bool result = registTask(questId, scheduleId, baseLevel, processList, enemyInfoList, layoutFlagSetInfoList, &mpMainTask);
+    if (mpMainTask != nullptr) {
+        mpMainTask->orderQuest();
+    }
+    return result;
 }
 
 void cEndContentsManager::notifyLeaveParty() {
@@ -216,9 +229,18 @@ __attribute__((weak)) void cEndContentsManager::moveEndContentsDemo() {
     /* stub */
 }
 
-__attribute__((weak)) void cEndContentsManager::moveEndContentsFailed() {
-    DDON_STUB("cEndContentsManager::moveEndContentsFailed")
-    /* stub */
+void cEndContentsManager::moveEndContentsFailed() {
+    if (mpMainTask != nullptr) {
+        ::sQuestManagerExt::getInstance()->callFailedQuestAnnounce(mpMainTask->getQuestType(), mpMainTask->getQuestId(), mpMainTask->getScheduleId(), 246);
+        mpMainTask->forceDelete();
+    }
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isLeader()) {
+        cQuestSvRequest* pReq = cQuestSvRequestManager::pushRequest(cQuestSvReqEndContentsPlayEnd::DTI);
+        if (pReq != nullptr) {
+            pReq->setFromClass(this);
+        }
+    }
+    setRno0(R0_END);
 }
 
 __attribute__((weak)) void cEndContentsManager::moveEndContentsEnd() {
@@ -233,9 +255,11 @@ void cEndContentsManager::deleteQuestTask(cQuestTask* pTask) {
     this->cQuestManagerBase::deleteQuestTask(pTask);
 }
 
-__attribute__((weak)) void cEndContentsManager::callbackClear(nQuest::SCHEDULE_ID scheduleId, bool isParty) {
-    DDON_STUB("cEndContentsManager::callbackClear")
-    /* stub */
+void cEndContentsManager::callbackClear(nQuest::SCHEDULE_ID scheduleId, bool isParty) {
+    if (getEndContentsGroupQuestInfo(scheduleId) != nullptr) {
+        sQuestManagerExt::getInstance()->requestGetQuestCompleteList(nQuest::SV_QUEST_TYPE_TIME_GAIN);
+    }
+    cQuestManagerBase::callbackClear(scheduleId, isParty);
 }
 
 u32 cEndContentsManager::getQuestManagerType() const {
@@ -247,8 +271,8 @@ void cEndContentsManager::setPlayStartQuestId(nQuest::QUEST_ID questId) {
 }
 
 s32 cEndContentsManager::getEndContentsListIndex() const {
-    // Approximate from the ELF
-    if (mContentsListIndex >= static_cast<int>(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getEndContentsGroupPacket()->m_EndContentsGroup.m_TimeGainQuestList.mLength)) {
+    nUserSession::CPacket_S2C_GET_END_CONTENTS_GROUP_RES* t0 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getEndContentsGroupPacket();
+    if (mContentsListIndex >= static_cast<int>(t0->m_EndContentsGroup.m_TimeGainQuestList.mLength)) {
         return -1;
     } else {
         return mContentsListIndex;
@@ -261,7 +285,6 @@ __attribute__((weak)) void cEndContentsManager::addDistEndContents(const CTimeGa
 }
 
 void cEndContentsManager::resetDistEndContentsList() {
-    // Approximate from the ELF
     if (mDistEndContentsList.mLength != 0) {
         u32 v0_0 = mDistEndContentsList.mLength;
         unsigned int i0_3 = 0;
@@ -289,23 +312,51 @@ void cEndContentsManager::resetDistEndContentsList() {
     mDistEndContentsList.mLength = 0;
 }
 
-__attribute__((weak)) nQuest::QUEST_ID cEndContentsManager::getDistEndContentsQuestId(nQuest::SCHEDULE_ID scheduleId) const {
-    DDON_STUB("cEndContentsManager::getDistEndContentsQuestId")
-    __builtin_unreachable();
+nQuest::QUEST_ID cEndContentsManager::getDistEndContentsQuestId(nQuest::SCHEDULE_ID scheduleId) const {
+    const u32 nodeNum = mDistEndContentsList.length();
+    for (u32 i = 0; i < nodeNum; i++) {
+        nQuest::cEndContentsGroupQuestInfo* pInfo = mDistEndContentsList[i];
+        if (pInfo == nullptr) {
+            continue;
+        }
+        if (pInfo->getScheduleId() != scheduleId) {
+            continue;
+        }
+        return pInfo->getQuestId();
+    }
+    return nQuest::INVALID_QUEST_ID;
 }
 
-__attribute__((weak)) nQuest::cEndContentsGroupQuestInfo* cEndContentsManager::getEndContentsGroupQuestInfo() const {
-    DDON_STUB("cEndContentsManager::getEndContentsGroupQuestInfo")
+nQuest::cEndContentsGroupQuestInfo* cEndContentsManager::getEndContentsGroupQuestInfo() const {
+    s32 idx;
+    auto* t0 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getEndContentsGroupPacket();
+    if (mContentsListIndex >= reinterpret_cast<const s32*>(t0)[10]) {
+        idx = -1;
+    } else {
+        idx = mContentsListIndex;
+    }
+    if (idx >= 0) {
+        return mDistEndContentsList[idx];
+    }
     return nullptr;
 }
 
-__attribute__((weak)) nQuest::cEndContentsGroupQuestInfo* cEndContentsManager::getEndContentsGroupQuestInfo(nQuest::SCHEDULE_ID scheduleId) const {
-    DDON_STUB("cEndContentsManager::getEndContentsGroupQuestInfo")
+nQuest::cEndContentsGroupQuestInfo* cEndContentsManager::getEndContentsGroupQuestInfo(nQuest::SCHEDULE_ID scheduleId) const {
+    const u32 nodeNum = mDistEndContentsList.length();
+    for (u32 i = 0; i < nodeNum; i++) {
+        nQuest::cEndContentsGroupQuestInfo* pInfo = mDistEndContentsList[i];
+        if (pInfo == nullptr) {
+            continue;
+        }
+        if (pInfo->getScheduleId() != scheduleId) {
+            continue;
+        }
+        return pInfo;
+    }
     return nullptr;
 }
 
 bool cEndContentsManager::isEndFlowNow() {
-    // Approximate from the ELF
     return static_cast<unsigned int>(mRno0 - 5) <= 4;
 }
 
@@ -313,18 +364,25 @@ void cEndContentsManager::getQuestList() {
     this->cQuestManagerBase::getQuestList();
 }
 
-__attribute__((noinline)) cEndContentsManager::~cEndContentsManager() {
-    DDON_STUB("cEndContentsManager::~cEndContentsManager")
-    /* stub */
+cEndContentsManager::cEndContentsManager() : cQuestManagerBase("Extream Mission"), mpMainTask(nullptr), mQuestId(0u), mScheduleId(0u), mContentsListIndex(-1), mWaitTimer(0.0f), mRno0(0u), mRno1(0u), mNextR0(0u), mNextR1(0u), mIsLeader(false), mIsClear(false), mIsInterrupt(false), mIsFailed(false), mIsExit(false), mIsStart(false), mStartPos(0u) {
+    reset();
+    resetFlag();
+    mEndContentsGroupInfo[0] = cEndContentsGroupInfo(1, 1013);
+    mEndContentsGroupInfo[1] = cEndContentsGroupInfo(2, 550);
+    mEndContentsGroupInfo[2] = cEndContentsGroupInfo(3, 1042);
+    mEndContentsGroupInfo[3] = cEndContentsGroupInfo(4, 1045);
+}
+
+cEndContentsManager::~cEndContentsManager() {
+    mDistEndContentsList.deleteAll(true);
 }
 
 inline cEndContentsManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cEndContentsManager::MyDTI cEndContentsManager::DTI("cEndContentsManager", &::cQuestManagerBase::DTI, 216ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cEndContentsManager::MyDTI::newInstance() const {
-    DDON_STUB("cEndContentsManager::MyDTI::newInstance")
-    return nullptr;
+MtObject* cEndContentsManager::MyDTI::newInstance() const {
+    return new (16u) cEndContentsManager;
 }
 
 cEndContentsManager::cEndContentsGroupInfo::~cEndContentsGroupInfo() {

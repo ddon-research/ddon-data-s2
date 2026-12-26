@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "cQuestManagerBase.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -12,7 +13,10 @@
 #include "cQuestMarkerManager.h"
 #include "cQuestSvRequestManager.h"
 #include "cQuestTask.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nQuest.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/rGUIMessage.h"
 #include "../../XFramework/sArea.h"
 #include "sAreaExt.h"
@@ -35,9 +39,15 @@ u32 cQuestManagerBase::getQuestNum() const {
     return mQuestTask.mLength;
 }
 
-__attribute__((weak)) u32 cQuestManagerBase::getQuestOrderNum() const {
-    DDON_STUB("cQuestManagerBase::getQuestOrderNum")
-    return {};
+u32 cQuestManagerBase::getQuestOrderNum() const {
+    u32 orderNum = 0;
+    const u32 questNum = getQuestNum();
+    for (u32 i = 0; i < questNum; i++) {
+        if (mQuestTask[i]->isMyOrder()) {
+            orderNum++;
+        }
+    }
+    return orderNum;
 }
 
 cQuestTask* cQuestManagerBase::getQuestTask(u32 index) const {
@@ -48,18 +58,29 @@ cQuestTask* cQuestManagerBase::getQuestTask(u32 index) const {
     }
 }
 
-__attribute__((weak)) cQuestTask* cQuestManagerBase::getQuestTask(nQuest::SCHEDULE_ID scheduleId) const {
-    DDON_STUB("cQuestManagerBase::getQuestTask")
+cQuestTask* cQuestManagerBase::getQuestTask(nQuest::SCHEDULE_ID scheduleId) const {
+    const u32 taskNum = getQuestNum();
+    for (u32 i = 0; i < taskNum; i++) {
+        cQuestTask* pTask = mQuestTask[i];
+        if (!(scheduleId != pTask->getScheduleId())) {
+            return pTask;
+        }
+    }
     return nullptr;
 }
 
-__attribute__((weak)) cQuestTask* cQuestManagerBase::getQuestTask(nQuest::QUEST_ID questId) const {
-    DDON_STUB("cQuestManagerBase::getQuestTask")
+cQuestTask* cQuestManagerBase::getQuestTask(nQuest::QUEST_ID questId) const {
+    const u32 taskNum = getQuestNum();
+    for (u32 i = 0; i < taskNum; i++) {
+        cQuestTask* pTask = mQuestTask[i];
+        if (!(questId != pTask->getQuestId())) {
+            return pTask;
+        }
+    }
     return nullptr;
 }
 
 bool cQuestManagerBase::hasEndDistributionQuest() const {
-    // Approximate from the ELF
     const u32 questNum = getQuestNum();
     bool b2_0;
     if (questNum == 0) {
@@ -83,7 +104,6 @@ bool cQuestManagerBase::hasEndDistributionQuest() const {
 }
 
 void cQuestManagerBase::cancelQuestNotOrder() {
-    // Approximate from the ELF
     const u32 taskNum = mQuestTask.mLength;
     if (taskNum != 0) {
         for (unsigned int i0_3 = 0;;) {
@@ -100,9 +120,28 @@ void cQuestManagerBase::cancelQuestNotOrder() {
     }
 }
 
-__attribute__((weak)) void cQuestManagerBase::cancelQuestNotOrderEndDistribution() {
-    DDON_STUB("cQuestManagerBase::cancelQuestNotOrderEndDistribution")
-    /* stub */
+void cQuestManagerBase::cancelQuestNotOrderEndDistribution() {
+    bool isReqCancel = false;
+    const u32 questNum = getQuestNum();
+    for (u32 i = 0; i < questNum; i++) {
+        isReqCancel = false;
+        cQuestTask* pTask = getQuestTask(i);
+        if (!pTask->isEndDistribution()) {
+            continue;
+        }
+        const bool t0 = pTask->isMyOrder();
+        const bool t1 = pTask->isWaitOrder();
+        if (t0) {
+            if (t1) {
+                cancelWaitOrder(pTask, isReqCancel);
+            }
+        } else {
+            if (t1) {
+                cancelWaitOrder(pTask, isReqCancel);
+            }
+            pTask->forceDelete();
+        }
+    }
 }
 
 void cQuestManagerBase::deleteQuestTask(cQuestTask* pTask) {
@@ -159,7 +198,6 @@ void cQuestManagerBase::deleteQuestTask(cQuestTask* pTask) {
 }
 
 void cQuestManagerBase::initStage() {
-    // Approximate from the ELF
     const u32 questNum = getQuestNum();
     if (questNum != 0) {
         for (unsigned int i0_3 = 0;;) {
@@ -181,7 +219,6 @@ cQuestTask* cQuestManagerBase::newInstanceTask(nQuest::QUEST_ID questId, nQuest:
 }
 
 void cQuestManagerBase::addTask(cQuestTask* pTask) {
-    // Approximate from the ELF
     if (pTask == nullptr) {
         return;
     }
@@ -210,7 +247,6 @@ void cQuestManagerBase::updateQuestTask(cQuestTask* pTask) {
 }
 
 void cQuestManagerBase::release() {
-    // Approximate from the ELF
     u32 i = 0;
     if (mQuestTask.mLength != 0) {
         do {
@@ -221,7 +257,6 @@ void cQuestManagerBase::release() {
 }
 
 void cQuestManagerBase::move() {
-    // Approximate from the ELF
     if (mQuestTask.mLength != 0) {
         unsigned int i0_8 = 0;
         u32 v0_10 = mQuestTask.mLength;
@@ -256,9 +291,25 @@ void cQuestManagerBase::getQuestList() {
     mIsReqGetQuestList = true;
 }
 
-__attribute__((weak)) bool cQuestManagerBase::registTask(const CQuestList& param, const MtTypedArray<CDataQuestProcessState>& processList, cQuestTask* * ppTask) {
-    DDON_STUB("cQuestManagerBase::registTask")
-    return {};
+bool cQuestManagerBase::registTask(const CQuestList& param, const MtTypedArray<CDataQuestProcessState>& processList, cQuestTask* * ppTask) {
+    cQuestTask* pTask = getQuestTask(nQuest::SCHEDULE_ID(param.m_unQuestScheduleId));
+    if (pTask != nullptr && !pTask->isDelete() && !pTask->isReqCancel()) {
+        return false;
+    }
+    pTask = getQuestTask(nQuest::QUEST_ID(param.m_unQuestId));
+    if (pTask != nullptr && !pTask->isDelete() && !pTask->isReqCancel()) {
+        return false;
+    }
+    pTask = newInstanceTask(nQuest::QUEST_ID(param.m_unQuestId), nQuest::SCHEDULE_ID(param.m_unQuestScheduleId), param.m_unKeyId);
+    if (pTask == nullptr) {
+        return false;
+    }
+    addTask(pTask);
+    if (ppTask != nullptr) {
+        *ppTask = pTask;
+    }
+    pTask->setTaskParam(param, processList);
+    return true;
 }
 
 __attribute__((weak)) bool cQuestManagerBase::registTask(const CQuestOrderList& param, cQuestTask* * ppTask) {
@@ -266,14 +317,54 @@ __attribute__((weak)) bool cQuestManagerBase::registTask(const CQuestOrderList& 
     return {};
 }
 
-__attribute__((weak)) bool cQuestManagerBase::registTask(nQuest::QUEST_ID questId, nQuest::SCHEDULE_ID scheduleId, u32 baseLevel, const MtTypedArray<CDataQuestProcessState>& processList, const MtTypedArray<CDataQuestEnemyInfo>& enemyInfoList, const MtTypedArray<CDataQuestLayoutFlagSetInfo>& layoutFlagSetInfoList, cQuestTask* * ppTask) {
-    DDON_STUB("cQuestManagerBase::registTask")
-    return {};
+bool cQuestManagerBase::registTask(nQuest::QUEST_ID questId, nQuest::SCHEDULE_ID scheduleId, u32 baseLevel, const MtTypedArray<CDataQuestProcessState>& processList, const MtTypedArray<CDataQuestEnemyInfo>& enemyInfoList, const MtTypedArray<CDataQuestLayoutFlagSetInfo>& layoutFlagSetInfoList, cQuestTask* * ppTask) {
+    if (processList.length() == 0) {
+        return false;
+    }
+    cQuestTask* pTask = getQuestTask(scheduleId);
+    if (pTask != nullptr && !pTask->isDelete() && !pTask->isReqCancel()) {
+        return false;
+    }
+    pTask = getQuestTask(questId);
+    if (pTask != nullptr && !pTask->isDelete() && !pTask->isReqCancel()) {
+        return false;
+    }
+    pTask = newInstanceTask(questId, scheduleId, 0);
+    if (pTask == nullptr) {
+        return false;
+    }
+    addTask(pTask);
+    if (ppTask != nullptr) {
+        *ppTask = pTask;
+    }
+    pTask->setEnemyInfoParam(enemyInfoList);
+    pTask->setLayoutFlagSetInfoList(layoutFlagSetInfoList);
+    pTask->setTaskParam(baseLevel, processList);
+    return true;
 }
 
-__attribute__((weak)) bool cQuestManagerBase::registTask(nQuest::QUEST_ID questId, nQuest::SCHEDULE_ID scheduleId, u32 baseLevel, const MtTypedArray<CDataQuestProcessState>& processList, cQuestTask* * ppTask) {
-    DDON_STUB("cQuestManagerBase::registTask")
-    return {};
+bool cQuestManagerBase::registTask(nQuest::QUEST_ID questId, nQuest::SCHEDULE_ID scheduleId, u32 baseLevel, const MtTypedArray<CDataQuestProcessState>& processList, cQuestTask* * ppTask) {
+    if (processList.length() == 0) {
+        return false;
+    }
+    cQuestTask* pTask = getQuestTask(scheduleId);
+    if (pTask != nullptr && !pTask->isDelete() && !pTask->isReqCancel()) {
+        return false;
+    }
+    pTask = getQuestTask(questId);
+    if (pTask != nullptr && !pTask->isDelete() && !pTask->isReqCancel()) {
+        return false;
+    }
+    pTask = newInstanceTask(questId, scheduleId, 0);
+    if (pTask == nullptr) {
+        return false;
+    }
+    addTask(pTask);
+    if (ppTask != nullptr) {
+        *ppTask = pTask;
+    }
+    pTask->setTaskParam(baseLevel, processList);
+    return true;
 }
 
 __attribute__((weak)) bool cQuestManagerBase::registHelperTask(const CQuestOrderList& param, cQuestTask* * ppTask) {
@@ -291,7 +382,6 @@ void cQuestManagerBase::noticeDecideDeliverItem(nQuest::SCHEDULE_ID scheduleId) 
 }
 
 void cQuestManagerBase::callbackReloadMasterData() {
-    // Approximate from the ELF
     if (mQuestTask.mLength == 0) {
         getQuestList();
         return;
@@ -312,9 +402,23 @@ void cQuestManagerBase::callbackClear(nQuest::SCHEDULE_ID scheduleId, bool isPar
     pTask->callbackClear();
 }
 
-__attribute__((weak)) void cQuestManagerBase::cancelWaitOrder(cQuestTask* pTask, bool& isReqCancel) {
-    DDON_STUB("cQuestManagerBase::cancelWaitOrder")
-    /* stub */
+void cQuestManagerBase::cancelWaitOrder(cQuestTask* pTask, bool& isReqCancel) {
+    isReqCancel = false;
+    if (pTask == nullptr || !pTask->isWaitOrder()) {
+        return;
+    }
+    sQuestManagerExt::getInstance()->addSystemLog(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgSystemLog(), 195), pTask->getQuestId(), nullptr, nullptr, false, 20, false);
+    pTask->offWaitOrder();
+    uPlayer* pPl = sPlayerManager::getInstance()->getMyPlayer();
+    if (pPl == nullptr || !static_cast<sAreaExt*>(sArea::getInstance())->isStage()) {
+        return;
+    }
+    MtVector3 pos(pPl->getPos());
+    const u32 areaId = sGame::getInstance()->getArea(&pos);
+    if (pTask->getAreaId() != areaId) {
+        return;
+    }
+    isReqCancel = true;
 }
 
 void cQuestManagerBase::callbackGetQuestList(u32 errorCode) {
@@ -330,7 +434,6 @@ cQuestManagerBase::cQuestManagerBase(MT_CTSTR managerName) {
 }
 
 cQuestManagerBase::~cQuestManagerBase() {
-    // Approximate from the ELF
     unsigned int i3 = 0;
     if (mQuestTask.mLength != 0) {
         do {

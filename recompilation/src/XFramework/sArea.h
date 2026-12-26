@@ -17,32 +17,59 @@ class aStage;
 class cArea;
 class cCycleQuestManagerBase;
 class cFSMBase;
+class cFSMCamEv;
+class cFSMEvent;
 class cFSMOrder;
 class cFSMUnit;
+class cFurniture;
+class cHumanActLost;
 class cLayoutSet;
+class cLayoutSetEnemy;
 class cMenuPartyList;
+class cMenuSubMenu;
 class cNetGameServer;
 class cQuestTask;
+class cSeedGameSvConnection;
+class cSplitLot;
+class cTalkStateOrbPlPowerUp;
+class cTalkStateOrbPlPowerUp2;
+class cTalkStatePartnerPawn;
+class cTalkStatePawnRevive;
+class cpFsmCtrl;
+class cpJob10;
+class cpOmDropItem;
+class cpOmGather;
 class cpOmLever;
+class cpOmMine;
 class cpOmOutPost;
+class cpOmPawnDrop;
+class cpOmTreasureBox;
 class cpOmWarp;
+class cpStatusChange;
 class cpTalk;
 class cpWaypoint;
 namespace nFsm { class cCameraCtrl; }
 namespace nSessionManager { class cNetSessionManager; }
 class sBenchmark;
+class sEventManager;
 class sGUIExt;
 class sGame;
+class sItemManager;
+class sMarker;
 class sMyRoom;
 class sNpcManager;
 class sOccluderEx;
 class sQuestManagerExt;
+class sSetManager;
 class sSoundExt;
 class sSoundManager;
+class sTalkManager;
+class sWorldOffset;
 class uControl;
 class uControlNpc;
 class uEnemy;
 class uGUIAnnounce;
+class uGUIAreaMaster;
 class uGUIContentsBoard;
 class uGUIGaugeEnemy;
 class uGUIGaugeEnemyBoss;
@@ -55,6 +82,7 @@ class uHuman;
 class uShlArrow;
 class uStageCraftPawnCtrl;
 class uStageJointMdl;
+class uStageMyRoom;
 
 // Declarations
 class sArea;
@@ -75,33 +103,60 @@ class sArea : public cSystem
     friend class aStage;
     friend class cCycleQuestManagerBase;
     friend class cFSMBase;
+    friend class cFSMCamEv;
+    friend class cFSMEvent;
     friend class cFSMOrder;
     friend class cFSMUnit;
+    friend class cFurniture;
+    friend class cHumanActLost;
     friend class cLayoutSet;
+    friend class cLayoutSetEnemy;
     friend class cMenuPartyList;
+    friend class cMenuSubMenu;
     friend class cNetGameServer;
     friend class cQuestTask;
+    friend class cSeedGameSvConnection;
+    friend class cSplitLot;
+    friend class cTalkStateOrbPlPowerUp;
+    friend class cTalkStateOrbPlPowerUp2;
+    friend class cTalkStatePartnerPawn;
+    friend class cTalkStatePawnRevive;
+    friend class cpFsmCtrl;
+    friend class cpJob10;
+    friend class cpOmDropItem;
+    friend class cpOmGather;
     friend class cpOmLever;
+    friend class cpOmMine;
     friend class cpOmOutPost;
+    friend class cpOmPawnDrop;
+    friend class cpOmTreasureBox;
     friend class cpOmWarp;
+    friend class cpStatusChange;
     friend class cpTalk;
     friend class cpWaypoint;
     friend void nDDOUtility::requestOnTutorialFlg(s32 questTarget);
     friend class nFsm::cCameraCtrl;
     friend class nSessionManager::cNetSessionManager;
     friend class sBenchmark;
+    friend class sEventManager;
     friend class sGUIExt;
     friend class sGame;
+    friend class sItemManager;
+    friend class sMarker;
     friend class sMyRoom;
     friend class sNpcManager;
     friend class sOccluderEx;
     friend class sQuestManagerExt;
+    friend class sSetManager;
     friend class sSoundExt;
     friend class sSoundManager;
+    friend class sTalkManager;
+    friend class sWorldOffset;
     friend class uControl;
     friend class uControlNpc;
     friend class uEnemy;
     friend class uGUIAnnounce;
+    friend class uGUIAreaMaster;
     friend class uGUIContentsBoard;
     friend class uGUIGaugeEnemy;
     friend class uGUIGaugeEnemyBoss;
@@ -114,6 +169,7 @@ class sArea : public cSystem
     friend class uShlArrow;
     friend class uStageCraftPawnCtrl;
     friend class uStageJointMdl;
+    friend class uStageMyRoom;
 public:
     class MyDTI;
     class AreaInfo;
@@ -127,6 +183,7 @@ public:
 public:
     class AreaInfo : public MtObject
     {
+        friend class sArea;
     public:
         class MyDTI;
     public:
@@ -251,6 +308,15 @@ inline sArea::AreaInfo::AreaInfo() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline u32 sArea::getAreaCount() const {
+    return mAreaPt;
+}
+
+inline MT_CTSTR sArea::AreaInfo::getName() const {
+    // unproven
+    return mName;
+}
 
 inline void sArea::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sArea::DTI)->memFree(p_addr);

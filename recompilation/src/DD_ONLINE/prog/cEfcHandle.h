@@ -13,10 +13,13 @@ class MtDTI;
 class cEffectCycleCtrl;
 class cOmComponent;
 class cPlActWpnBow;
+class cTalkStateOrbPlPowerUp;
+class cTalkStateOrbPlPowerUp2;
 class cUnit;
 class cWeatherScriptIO;
 class cpChantCommand;
 class cpCorePointCtrl;
+class cpJob03;
 class cpJob06;
 class cpJob08;
 class cpJob09;
@@ -24,7 +27,9 @@ class cpJob10;
 class cpOmDoor;
 class cpOmPRT;
 class sEffectExt;
+class sEventManager;
 class uCharacterEditBase;
+class uEm015720;
 class uHuman;
 class uHumanEnemy;
 class uLantern;
@@ -63,9 +68,12 @@ class cEfcHandle : public MtObject
     friend class cEffectCycleCtrl;
     friend class cOmComponent;
     friend class cPlActWpnBow;
+    friend class cTalkStateOrbPlPowerUp;
+    friend class cTalkStateOrbPlPowerUp2;
     friend class cWeatherScriptIO;
     friend class cpChantCommand;
     friend class cpCorePointCtrl;
+    friend class cpJob03;
     friend class cpJob06;
     friend class cpJob08;
     friend class cpJob09;
@@ -73,7 +81,9 @@ class cEfcHandle : public MtObject
     friend class cpOmDoor;
     friend class cpOmPRT;
     friend class sEffectExt;
+    friend class sEventManager;
     friend class uCharacterEditBase;
+    friend class uEm015720;
     friend class uHuman;
     friend class uHumanEnemy;
     friend class uLantern;
@@ -215,6 +225,22 @@ inline void cEfcHandle::addRef() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline u64 cEfcHandle::getGroupID(u32 no) const {
+    return GroupID[no];
+}
+
+inline void cEfcHandle::setGroupID(u64 id, u32 no) {
+    GroupID[no] = id;
+}
+
+inline void cEfcHandle::setUniqueID(u64 id) {
+    UniqueID = id;
+}
+
+inline void cEfcHandle::setUnitType(u32 type) {
+    UnitType = type;
+}
 
 inline MtAllocator* cEfcHandle::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cEfcHandle::DTI);

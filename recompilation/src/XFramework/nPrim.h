@@ -632,6 +632,147 @@ inline void* nPrim::PrimVertex::operator new(size_t sz, void* p_addr) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+#include <string.h>
+inline nPrim::DepthOrder::DepthOrder() {
+    // unproven
+    order = 0;
+}
+
+inline nPrim::DepthOrder::operator unsigned int() const {
+    // unproven
+    return order;
+}
+
+inline nPrim::DepthOrder& nPrim::DepthOrder::operator=(const nPrim::DepthOrder& dd) {
+    // unproven
+    order = dd.order;
+    return *this;
+}
+
+inline nPrim::Material::Material() {
+    // unproven
+    data = 0;
+}
+
+inline nPrim::Material::Material(u32 bs, u32 attr, u32 trans) {
+    // unproven
+    data = (static_cast<u64>(attr) << 32) | (bs << 5) | (trans << 26);
+}
+
+inline void nPrim::Material::disableAttribute(u32 attr) {
+    attribute &= ~attr;
+}
+
+inline void nPrim::Material::enableAttribute(u32 attr) {
+    attribute |= attr;
+}
+
+inline nPrim::Material& nPrim::Material::operator=(const nPrim::Material& mat) {
+    // unproven
+    data = mat.data;
+    return *this;
+}
+
+inline nPrim::MetaDataHeader::MetaDataHeader() : p_data() {
+    // unproven
+}
+
+inline void nPrim::MetaDataHeader::clear() {
+    memset(p_data, 0, sizeof(p_data));
+}
+
+inline nPrim::MetaDataHeader& nPrim::MetaDataHeader::operator=(const nPrim::MetaDataHeader& data) {
+    // unproven
+    for (u32 i = 0; i < 8; i++) {
+        p_data[i] = data.p_data[i];
+    }
+    return *this;
+}
+
+inline nPrim::PrimVertex::PrimVertex(u32 attr_flag) {
+    // unproven
+    pos = MtVector3::Zero;
+    col.rgba = 0;
+    scale = 1.0f;
+    hdr_intensity = 0x100;
+    binormal = 0;
+    reserved = 0;
+    tex_u = 0.0f;
+    tex_v = 0.0f;
+    normal = MtVector3::Zero;
+    tangent = MtVector3::Zero;
+    attr = attr_flag;
+}
+
+inline nPrim::Vertex nPrim::PrimVertex::getVertex() const {
+    nPrim::Vertex vv(pos, col, nPrim::TexCoord(tex_u, tex_v), scale, hdr_intensity, normal, tangent);
+    vv.binormal = binormal;
+    vv.reserved = reserved;
+    return vv;
+}
+
+inline nPrim::PrimVertex& nPrim::PrimVertex::operator=(const nPrim::Vertex& vv) {
+    pos = vv.pos;
+    col = vv.col;
+    scale = vv.scale;
+    hdr_intensity = vv.hdr_intensity;
+    binormal = vv.binormal;
+    reserved = vv.reserved;
+    tex_u = vv.tex_coord.u;
+    tex_v = vv.tex_coord.v;
+    normal = vv.normal;
+    tangent = vv.tangent;
+    return *this;
+}
+
+inline nPrim::PrimVertex& nPrim::PrimVertex::operator=(const nPrim::PrimVertex& vv) {
+    pos = vv.pos;
+    col = vv.col;
+    scale = vv.scale;
+    hdr_intensity = vv.hdr_intensity;
+    binormal = vv.binormal;
+    reserved = vv.reserved;
+    tex_u = vv.tex_u;
+    tex_v = vv.tex_v;
+    normal = vv.normal;
+    tangent = vv.tangent;
+    return *this;
+}
+
+inline nPrim::Rect::Rect(u64 idata) {
+    data = idata;
+}
+
+inline nPrim::TexCoord::TexCoord(const nPrim::TexCoord& tc) {
+    // unproven
+    u = tc.u;
+    v = tc.v;
+}
+
+inline nPrim::TexCoord::TexCoord(f32 uu, f32 vv) {
+    u = uu;
+    v = vv;
+}
+
+inline nPrim::Texture::Texture() {
+    flags = 0;
+    ptr = nullptr;
+    p_normal = nullptr;
+    p_mask = nullptr;
+    p_alpha = nullptr;
+}
+
+inline nPrim::Vertex::Vertex() {
+    // unproven
+}
+
+inline nPrim::Vertex::Vertex(const MtFloat3& ipos, const MtColor& icolor) : pos(ipos), col(icolor) {
+}
+
+inline nPrim::Vertex::Vertex(const MtFloat3& ipos, const MtColor& icolor, const nPrim::TexCoord& uv, f32 iscale, u32 ihdr_intensity, const MtVector3& inormal, const MtVector3& itangent) : pos(ipos), col(icolor), scale(iscale), hdr_intensity(ihdr_intensity), tex_coord(uv), normal(inormal), tangent(itangent) {
+    // unproven
+}
+
 inline void nPrim::PrimVertex::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nPrim::PrimVertex::DTI)->memFree(p_addr);
 }

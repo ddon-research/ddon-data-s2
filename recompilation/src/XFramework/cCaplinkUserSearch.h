@@ -138,6 +138,10 @@ inline nCaplink::UserSearchReqCtx::UserSearchReqCtx() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline u32 nCaplink::UserSearchAns::getUserCount() const {
+    return mUserInfoTbl.length();
+}
+
 inline void nCaplink::UserSearchReqCtx::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCaplink::UserSearchReqCtx::DTI)->memFree(p_addr);
 }

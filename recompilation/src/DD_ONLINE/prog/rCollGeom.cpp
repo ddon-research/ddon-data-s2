@@ -46,7 +46,7 @@ inline cCollGeom::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 
 
 cCollGeom::MyDTI cCollGeom::DTI("cCollGeom", &::MtObject::DTI, 112ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cCollGeom::MyDTI::newInstance() const {
+MtObject* cCollGeom::MyDTI::newInstance() const {
     return new (16u) cCollGeom;
 }
 
@@ -58,7 +58,7 @@ void* rCollGeom::operator new(size_t sz, u32 align) {
     return rCollGeom::getAllocator()->memAlloc(sz, align, rCollGeom::DTI.getID());
 }
 
-__attribute__((weak)) bool rCollGeom::loadData(MtDataReader& in, cCollGeom* pData) {
+bool rCollGeom::loadData(MtDataReader& in, cCollGeom* pData) {
     nDDOIO::readData(in, pData->mShape);
     nDDOIO::readData(in, pData->mOption);
     nDDOIO::readData(in, pData->mScaleOption);
@@ -108,6 +108,7 @@ template const cCollGeom* rTbl2<cCollGeom>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cCollGeom>::getDataNum() const;
 
-// Approximate from the ELF
 template rTbl2<cCollGeom>::~rTbl2();
+
+template void rTbl2<cCollGeom>::allocData(unsigned int);
 

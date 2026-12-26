@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIClock.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -17,6 +18,9 @@
 #include "cNetGameServer.h"
 #include "cNetSessionManager.h"
 #include "../../XFramework/cResource.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -73,7 +77,6 @@ bool uGUIClock::loadResource() {
 }
 
 void uGUIClock::setup() {
-    // Approximate from the ELF
     this->uGUIBase::setup();
     if (!mIsEndLoadResource) {
         return;
@@ -333,9 +336,23 @@ __attribute__((weak)) void uGUIClock::dispTime() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIClock::dispInfo() {
-    DDON_STUB("uGUIClock::dispInfo")
-    /* stub */
+void uGUIClock::dispInfo() {
+    if (mGUIClockObj.msg_info == nullptr || mGUIClockObj.msg_info->getDTI() != cGUIObjMessage::DTI) {
+        return;
+    }
+    u32 infoNum = uGUIInfo::setFlagList(nullptr);
+    if (infoNum == 0) {
+        mOldInfoNum = 0;
+        mGUIClockInst.msg_info->setVisible(false);
+        return;
+    }
+    if (infoNum != mOldInfoNum) {
+        mGUIClockInst.msg_info->setVisible(true);
+        MtString strInfo;
+        strInfo.format("%d", infoNum);
+        setObjectMessage(mGUIClockObj.msg_info, strInfo.ptr(), 0, false);
+        mOldInfoNum = infoNum;
+    }
 }
 
 __attribute__((weak)) void uGUIClock::dispCount() {

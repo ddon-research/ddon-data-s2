@@ -61,6 +61,7 @@ public:
 public:
     class cCycleContentsTaskInfo : public MtObject
     {
+        friend class cCycleQuestSubCategoryManager;
     public:
         class MyDTI;
     public:
@@ -168,6 +169,14 @@ inline cCycleQuestSubCategoryManager::cCycleContentsTaskInfo::cCycleContentsTask
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline nQuest::CYCLE_CONTENTS_NOTICE_TYPE cCycleQuestSubCategoryManager::cCycleContentsTaskInfo::getNoticeType() const {
+    return mNoticeType;
+}
+
+inline nQuest::SCHEDULE_ID cCycleQuestSubCategoryManager::cCycleContentsTaskInfo::getScheduleId() const {
+    return mpTask != nullptr ? mpTask->getScheduleId() : nQuest::INVALID_SCHEDULE_ID;
+}
 
 inline MtAllocator* cCycleQuestSubCategoryManager::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cCycleQuestSubCategoryManager::DTI);

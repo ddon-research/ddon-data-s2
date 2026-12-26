@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cActiveQuestManager.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -14,6 +15,7 @@
 #include "cQuestFunctionManagerBAse.h"
 #include "cQuestSvRequest.h"
 #include "cQuestSvRequestManager.h"
+#include "../../generated/shared/nGUIExt.constants.h"
 #include "nQuest.h"
 #include "../../XFramework/sNetwork.h"
 #include "sNetworkExt.h"
@@ -76,13 +78,19 @@ void cActiveQuestManager::requestGetActiveQuest() {
     mIsRequestEnable = false;
 }
 
-__attribute__((weak)) void cActiveQuestManager::cancelActiveQuest(nQuest::SCHEDULE_ID scheduleId) {
-    DDON_STUB("cActiveQuestManager::cancelActiveQuest")
-    /* stub */
+void cActiveQuestManager::cancelActiveQuest(nQuest::SCHEDULE_ID scheduleId) {
+    if (scheduleId == nQuest::INVALID_SCHEDULE_ID) {
+        return;
+    }
+    cQuestSvReqCancelActiveQuest* pCancelActiveQuest = static_cast<cQuestSvReqCancelActiveQuest*>(cQuestSvRequestManager::pushRequest(cQuestSvReqCancelActiveQuest::DTI));
+    if (pCancelActiveQuest != nullptr) {
+        pCancelActiveQuest->setFromClass(this).setCallbackFunc(static_cast<cQuestSvRequest::PCallbackFunc>(&cActiveQuestManager::callbackCancelActiveQuest));
+        pCancelActiveQuest->setScheduleId(scheduleId);
+        mIsRequestEnable = false;
+    }
 }
 
 void cActiveQuestManager::deleteActiveQuest(u32 characterId) {
-    // Approximate from the ELF
     cActiveQuestData* p0_0 = mpActiveQuestList;
     for (unsigned int i0_1 = 0; i0_1 <= 7u; p0_0 += 1, i0_1 += 1u) {
         if (p0_0->mCharacterId == characterId) {
@@ -96,33 +104,9 @@ void cActiveQuestManager::deleteActiveQuest(u32 characterId) {
 }
 
 void cActiveQuestManager::deleteActiveQuestAll() {
-    // Approximate from the ELF
-    cActiveQuestData* t0 = mpActiveQuestList;
-    t0->mScheduleId[1] = 0;
-    t0->mScheduleId[2] = 0;
-    t0->mCharacterId = 0;
-    t0->mScheduleId[0] = 0;
-    cActiveQuestData* t1 = mpActiveQuestList;
-    *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t1) + 40) = 0;
-    *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t1) + 32) = 0;
-    cActiveQuestData* t2 = mpActiveQuestList;
-    *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t2) + 64) = 0;
-    *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t2) + 56) = 0;
-    cActiveQuestData* t3 = mpActiveQuestList;
-    *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t3) + 88) = 0;
-    *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t3) + 80) = 0;
-    cActiveQuestData* t4 = mpActiveQuestList;
-    *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t4) + 112) = 0;
-    *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t4) + 104) = 0;
-    cActiveQuestData* t5 = mpActiveQuestList;
-    *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t5) + 136) = 0;
-    *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t5) + 128) = 0;
-    cActiveQuestData* t6 = mpActiveQuestList;
-    *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t6) + 160) = 0;
-    *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t6) + 152) = 0;
-    cActiveQuestData* t7 = mpActiveQuestList;
-    *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t7) + 184) = 0;
-    *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t7) + 176) = 0;
+    for (u32 i = 0; i < 8; i++) {
+        mpActiveQuestList[i].reset();
+    }
 }
 
 __attribute__((weak)) void cActiveQuestManager::callbackNoticeSetActiveQuest(u32 characterId, const PriorityQuestVec& priorityQuestList) {
@@ -175,9 +159,32 @@ void cActiveQuestManager::registActiveQuestList(const PriorityQuestVec& priority
     callbackNoticeSetActiveQuest(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getCharacterId(), priorityQuestList);
 }
 
-__attribute__((weak)) void cActiveQuestManager::callbackGetActiveQuest(u32 errorCode) {
-    DDON_STUB("cActiveQuestManager::callbackGetActiveQuest")
-    /* stub */
+void cActiveQuestManager::callbackGetActiveQuest(u32 errorCode) {
+    mIsRequestEnable = true;
+    const u32 isError = errorCode;
+    if (isError) {
+        return;
+    }
+    nUserSession::CPacket_S2C_GET_PRIORITY_QUEST_RES* pActiveQuestPacket = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGetPriorityQuestPacket();
+    if (pActiveQuestPacket == nullptr) {
+        return;
+    }
+    deleteActiveQuestAll();
+    const u32 nodeNum = pActiveQuestPacket->m_PriorityQuestSettingList.length();
+    for (u32 i = 0; i < nodeNum; i++) {
+        CPriorityQuestSetting* pSetting = pActiveQuestPacket->m_PriorityQuestSettingList[i];
+        cActiveQuestData* pData = getBlankActiveQuestData();
+        if (pData == nullptr) {
+            continue;
+        }
+        pData->init(pSetting->m_unCharacterId);
+        const u32 settingNodeNum = pSetting->m_PriorityQuestList.length();
+        const u32 prioNum = (settingNodeNum < 3) ? settingNodeNum : 3;
+        for (u32 j = 0; j < prioNum; j++) {
+            CDataPriorityQuest* pPrioQuest = pSetting->m_PriorityQuestList[j];
+            mpActiveQuestList[i].setScheduleId(j, nQuest::SCHEDULE_ID(pPrioQuest->m_unQuestScheduleId));
+        }
+    }
 }
 
 void cActiveQuestManager::callbackSetActiveQuest(u32 errorCode) {
@@ -193,8 +200,9 @@ void cActiveQuestManager::callbackCancelActiveQuest(u32 errorCode) {
 }
 
 cActiveQuestManager::cActiveQuestManager() {
-    DDON_STUB("cActiveQuestManager::cActiveQuestManager")
-    /* stub */
+    mpActiveQuestList = new (16u) cActiveQuestData[8];
+    mIsRequestEnable = true;
+    mRequestNum = 0;
 }
 
 cActiveQuestManager::~cActiveQuestManager() {
@@ -205,23 +213,15 @@ cActiveQuestManager::~cActiveQuestManager() {
     mpActiveQuestList = nullptr;
 }
 
-__attribute__((weak)) void cActiveQuestManager::createProperty(MtPropertyList& s) {
+void cActiveQuestManager::createProperty(MtPropertyList& s) {
 }
 
 inline cActiveQuestManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cActiveQuestManager::MyDTI cActiveQuestManager::DTI("cActiveQuestManager", &::cQuestFunctionManagerBase::DTI, 24ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cActiveQuestManager::MyDTI::newInstance() const {
-    cActiveQuestManager* t1 = new (16u) cActiveQuestManager;
-    // workaround
-    size_t* t2 = static_cast<size_t*>(MtMemoryAllocator::getAllocator(cActiveQuestData::DTI)->memAlloc(
-        sizeof(size_t) + 8 * sizeof(cActiveQuestData), 16u, cActiveQuestData::DTI.getID()));
-    *t2 = 8;
-    t1->mpActiveQuestList = ::new (t2 + 1) cActiveQuestData[8];
-    t1->mIsRequestEnable = true;
-    t1->mRequestNum = 0;
-    return t1;
+MtObject* cActiveQuestManager::MyDTI::newInstance() const {
+    return new (16u) cActiveQuestManager;
 }
 
 const MtDTI& cActiveQuestManager::cActiveQuestData::getDTI() const {
@@ -231,7 +231,7 @@ const MtDTI& cActiveQuestManager::cActiveQuestData::getDTI() const {
 cActiveQuestManager::cActiveQuestData::~cActiveQuestData() {
 }
 
-__attribute__((weak)) void cActiveQuestManager::cActiveQuestData::createProperty(MtPropertyList& s) {
+void cActiveQuestManager::cActiveQuestData::createProperty(MtPropertyList& s) {
 }
 
 inline cActiveQuestManager::cActiveQuestData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -239,7 +239,6 @@ inline cActiveQuestManager::cActiveQuestData::MyDTI::MyDTI(MT_CTSTR class_name, 
 cActiveQuestManager::cActiveQuestData::MyDTI cActiveQuestManager::cActiveQuestData::DTI("cActiveQuestManager::cActiveQuestData", &::MtObject::DTI, 24ul, 0u, 0u);
 
 MtObject* cActiveQuestManager::cActiveQuestData::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cActiveQuestManager::cActiveQuestData;
 }
 

@@ -137,6 +137,45 @@ inline nCaplink::UserIgnoreListGetReqCtx::UserIgnoreListGetReqCtx() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+#include "cCaplinkDataDef.h"
+
+inline u32 nCaplink::UserIgnoreListGetAns::getIgnoreUserCount() const {
+    // unproven
+    return mIgnoreUserInfoTbl.length();
+}
+
+inline nCaplink::cIgnoreUserInfo* nCaplink::UserIgnoreListGetAns::getIgnoreUserInfo(s32 index) const {
+    return static_cast<nCaplink::cIgnoreUserInfo*>(mIgnoreUserInfoTbl.at(index));
+}
+
+__attribute__((used)) inline void nCaplink::UserIgnoreListGetAns::init() {
+    nCaplink::ContextListener::init();
+    mIgnoreUserInfoTbl.setAutoDelete(true);
+    mIgnoreUserInfoTbl.deleteAll(true);
+    mTotal = 0;
+}
+
+inline void nCaplink::UserIgnoreListGetAns::setIgnoreUserInfoTbl(MtArray& entry_list) {
+    for (u32 i = 0; i < entry_list.length(); i++) {
+        nCaplink::cIgnoreUserInfo* info = new (16u) nCaplink::cIgnoreUserInfo(*static_cast<nCaplink::cIgnoreUserInfo*>(entry_list[i]));
+        if (info != nullptr) {
+            mIgnoreUserInfoTbl.add(info);
+        }
+    }
+}
+
+inline void nCaplink::UserIgnoreListGetAns::setTotal(s32 total) {
+    mTotal = total;
+}
+
+inline nCaplink::UserIgnoreListGetReqCtx::JsonParser::JsonParser() {
+    // unproven
+}
+
+inline void nCaplink::UserIgnoreListGetReqCtx::JsonParser::setParent(nCaplink::UserIgnoreListGetReqCtx* parent) {
+    mpParent = parent;
+    mbArray = false;
+}
 
 inline void nCaplink::UserIgnoreListGetReqCtx::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCaplink::UserIgnoreListGetReqCtx::DTI)->memFree(p_addr);

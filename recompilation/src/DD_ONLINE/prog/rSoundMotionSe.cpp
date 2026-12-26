@@ -21,8 +21,7 @@ const MtDTI& rSoundMotionSe::getDTI() const {
     return rSoundMotionSe::DTI;
 }
 
-__attribute__((noinline)) rSoundMotionSe::~rSoundMotionSe() {
-    // Approximate from the ELF
+rSoundMotionSe::~rSoundMotionSe() {
     if (mpIDToIndexTbl != nullptr) {
         MtMemoryAllocator::getAllocator(rSoundMotionSe::DTI)->memFree(static_cast<void*>(mpIDToIndexTbl));
         mpIDToIndexTbl = nullptr;
@@ -97,7 +96,7 @@ rSoundMotionSe::cSoundMotionSeData* rSoundMotionSe::getMotionSeDataFromUniqueID(
     return nullptr;
 }
 
-__attribute__((weak)) void rSoundMotionSe::createIDToIndexTbl() {
+void rSoundMotionSe::createIDToIndexTbl() {
     u32 dataNum = mMotionSe.size();
     u16 maxUniqueID = 0;
     for (u32 i = 0; i < dataNum; ++i) {
@@ -167,7 +166,7 @@ inline rSoundMotionSe::cSoundMotionSeData::MyDTI::MyDTI(MT_CTSTR class_name, MtD
 
 rSoundMotionSe::cSoundMotionSeData::MyDTI rSoundMotionSe::cSoundMotionSeData::DTI("rSoundMotionSe::cSoundMotionSeData", &::MtObject::DTI, 64ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* rSoundMotionSe::cSoundMotionSeData::MyDTI::newInstance() const {
+MtObject* rSoundMotionSe::cSoundMotionSeData::MyDTI::newInstance() const {
     return new (16u) cSoundMotionSeData;
 }
 

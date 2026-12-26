@@ -1,11 +1,10 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uShlSpeed.h"
-#include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
@@ -15,7 +14,10 @@
 #include "cpObjCollision.h"
 #include "cpShlShotCtrl.h"
 #include "../../generated/shared/nDDOMath.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nShlBase.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/rSoundRequest.h"
 #include "../../XFramework/sCollision.h"
 #include "../../XFramework/sEffect.h"
@@ -40,10 +42,6 @@ inline void cShlParamSpeed::operator delete(void* p_addr) {
 
 MtDTI& cShlParamSpeed::getShlDTI() const {
     return uShlSpeed::DTI;
-}
-
-cShlParamSpeed::~cShlParamSpeed() {
-    // Approximate from the ELF
 }
 
 void cShlParamSpeed::createProperty(MtPropertyList& s) {
@@ -94,14 +92,52 @@ void cShlParamSpeed::createPropertySE(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "seNoHitSlowStop", &seNoHitSlowStop, 0u, 0u);
 }
 
-__attribute__((weak)) void cShlParamSpeed::copy(const cShlParamBase* pParamBase) {
-    DDON_STUB("cShlParamSpeed::copy")
-    /* stub */
+void cShlParamSpeed::copy(const cShlParamBase* pParamBase) {
+    const cShlParamSpeed* pParam = static_cast<const cShlParamSpeed*>(pParamBase);
+    cShlParamBase::copy(pParamBase);
+    spd = pParam->spd;
+    spdMax = pParam->spdMax;
+    spdAccel = pParam->spdAccel;
+    spdAccelDist = pParam->spdAccelDist;
+    gravity = pParam->gravity;
+    gravityMax = pParam->gravityMax;
+    gravityAccel = pParam->gravityAccel;
+    gravityDist = pParam->gravityDist;
+    dieDist = pParam->dieDist;
+    dieFlag = pParam->dieFlag;
+    isTurnMoveVec = pParam->isTurnMoveVec;
+    hitSlowRate = pParam->hitSlowRate;
+    hitSlowFrame = pParam->hitSlowFrame;
+    hitAdjustPosRate = pParam->hitAdjustPosRate;
+    hitAdjustCount = pParam->hitAdjustCount;
+    isFuwaMove = pParam->isFuwaMove;
+    fuwaPeriod = pParam->fuwaPeriod;
+    fuwaScale = pParam->fuwaScale;
+    fuwaRandom = pParam->fuwaRandom;
+    isAutoLockon = pParam->isAutoLockon;
+    lockonDist = pParam->lockonDist;
+    lockonDeg = pParam->lockonDeg;
+    lockonOption = pParam->lockonOption;
+    dirAdjustDist = pParam->dirAdjustDist;
+    hitShlNo = pParam->hitShlNo;
+    floorHitShlNo = pParam->floorHitShlNo;
+    isEnchantShotSE = pParam->isEnchantShotSE;
+    shlOptionSpeed = pParam->shlOptionSpeed;
+    epvNoScrHit = pParam->epvNoScrHit;
+    scrHitEfType = pParam->scrHitEfType;
+    epvNoHitSlow = pParam->epvNoHitSlow;
+    seHitScrResType = pParam->seHitScrResType;
+    seNoScrHit = pParam->seNoScrHit;
+    seNoHitSlow = pParam->seNoHitSlow;
+    seNoHitSlowStop = pParam->seNoHitSlowStop;
+    useGravityMin = pParam->useGravityMin;
+    if (isTurnMoveVec) {
+        shlOptionSpeed |= 8u;
+    }
+    if (isEnchantShotSE) {
+        shlOptionSpeed |= 0x10u;
+    }
 }
-
-inline cShlParamSpeed::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cShlParamSpeed::MyDTI cShlParamSpeed::DTI("cShlParamSpeed", &::cShlParamBase::DTI, 496ul, 0u, 0u);
 
 MtObject* cShlParamSpeed::MyDTI::newInstance() const {
     return new (16u) cShlParamSpeed;
@@ -111,9 +147,34 @@ const MtDTI& uShlSpeed::getDTI() const {
     return uShlSpeed::DTI;
 }
 
-uShlSpeed::uShlSpeed() {
-    DDON_STUB("uShlSpeed::uShlSpeed")
-    /* stub */
+uShlSpeed::uShlSpeed() : mSpeedZ(0.0f), mSpeedAccel(0.0f), mSpeedMax(0.0f), mGravity(0.0f), mDistance(0.0f), mDieDistRate(1.0f), mHitSlowFrame(-1.0f), mExtendSpeedMax(0.0f), mSpeedDeltaTime(1.0f), mpHitSlowEfcHandle(nullptr), mHitSlowEfctWait(0.0f) {
+    mFuwaMove.mPos.x = 0.0f;
+    mFuwaMove.mPos.y = 0.0f;
+    mFuwaMove.mPos.z = 0.0f;
+    mFuwaMove.mDisplace.x = 0.0f;
+    mFuwaMove.mDisplace.y = 0.0f;
+    mFuwaMove.mDisplace.z = 0.0f;
+    mFuwaMove.mTimer.x = 0.0f;
+    mFuwaMove.mTimer.y = 0.0f;
+    mFuwaMove.mTimer.z = 0.0f;
+    mFuwaMove.mPeriod.x = 0.0f;
+    mFuwaMove.mPeriod.y = 0.0f;
+    mFuwaMove.mPeriod.z = 0.0f;
+    mFuwaMove.mScale.x = 0.0f;
+    mFuwaMove.mScale.y = 0.0f;
+    mFuwaMove.mScale.z = 0.0f;
+    mFuwaMove.mInitPeriod.x = 0.0f;
+    mFuwaMove.mInitPeriod.y = 0.0f;
+    mFuwaMove.mInitPeriod.z = 0.0f;
+    mFuwaMove.mInitScale.x = 0.0f;
+    mFuwaMove.mInitScale.y = 0.0f;
+    mFuwaMove.mInitScale.z = 0.0f;
+    mFuwaMove.mInitRandom.x = 0.0f;
+    mFuwaMove.mInitRandom.y = 0.0f;
+    mFuwaMove.mInitRandom.z = 0.0f;
+    mHitAdjustCount = 0;
+    mIsThroughWater = true;
+    mIsEndThroughEffect = false;
 }
 
 uShlSpeed::~uShlSpeed() {
@@ -126,9 +187,22 @@ __attribute__((weak)) void uShlSpeed::setup() {
     /* stub */
 }
 
-__attribute__((weak)) void uShlSpeed::initSub() {
-    DDON_STUB("uShlSpeed::initSub")
-    /* stub */
+void uShlSpeed::initSub() {
+    if (getLockOnTarget() != nullptr && getShlParam()->dirAdjustDist > 0.0f) {
+        MtVector3 targetVec = getLockOnTarget()->mPos - mPos;
+        const f32 dist = targetVec.lengthSq();
+        const f32 adjDist = getShlParam()->dirAdjustDist * getShlParam()->dirAdjustDist;
+        if (dist < adjDist) {
+            targetVec = targetVec.normalize();
+            if (targetVec.innerProduct(mShlMoveDir) > 0.0f) {
+                const f32 rate = dist / adjDist;
+                targetVec = MtVector3::lerp(mShlMoveDir, targetVec, rate);
+                if (targetVec.lengthSq() > 1.1920929e-07f) {
+                    mShlMoveDir = targetVec.normalize();
+                }
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void uShlSpeed::updateSub() {
@@ -144,9 +218,14 @@ void uShlSpeed::updateEfcHandle() {
     this->uShlBase::updateEfcHandle();
 }
 
-__attribute__((weak)) void uShlSpeed::callbackAttack(cHitInfo* pHitInfo) {
-    DDON_STUB("uShlSpeed::callbackAttack")
-    /* stub */
+void uShlSpeed::callbackAttack(cHitInfo* pHitInfo) {
+    uShlBase::callbackAttack(pHitInfo);
+    if ((getShlParam()->shlOptionSpeed & 0x801) == 0x801) {
+        mPos = mHitPos;
+        if (getShlParam()->hitShlNo >= 0) {
+            createNextShl(getShlParam()->hitShlNo, 0, false);
+        }
+    }
 }
 
 __attribute__((weak)) bool uShlSpeed::isDie() {
@@ -154,14 +233,75 @@ __attribute__((weak)) bool uShlSpeed::isDie() {
     return {};
 }
 
-__attribute__((weak)) void uShlSpeed::movePos() {
-    DDON_STUB("uShlSpeed::movePos")
-    /* stub */
+void uShlSpeed::movePos() {
+    const f32 spd = mSpeedZ * mSpeedDeltaTime;
+    movePosSub(spd);
+    MtVector3 vec;
+    vec = mShlMoveDir;
+    const f32 len = vec.length();
+    if (len > 1.1920929e-07f && spd > 1.1920929e-07f) {
+        vec.setLength(spd);
+    } else {
+        vec = MtVector3::Zero;
+        mDistance += sWorkRate::getInstance()->getGameDeltaTime();
+    }
+    if (!((getShlParam()->shlOptionSpeed & 0x40) && isEffectiveLockOn())) {
+        bool isSkip = false;
+        if (getShlParam()->shlOptionSpeed & 0x200) {
+            if (mHitSlowFrame > 0.0f) {
+                isSkip = true;
+            }
+        }
+        if (mDistance < getShlParam()->gravityDist) {
+            isSkip = true;
+        }
+        if (!isSkip) {
+            const f32 gravity = mGravity * mSpeedDeltaTime;
+            vec.y += gravity;
+            mGravity += getShlParam()->gravityAccel * sWorkRate::getInstance()->calc(2);
+            if (getShlParam()->useGravityMin) {
+                if (mGravity > getShlParam()->gravityMax) {
+                    mGravity = getShlParam()->gravityMax;
+                }
+            } else {
+                if (mGravity < getShlParam()->gravityMax) {
+                    mGravity = getShlParam()->gravityMax;
+                }
+            }
+        }
+    }
+    mPos += vec;
+    mDistance = (mPos - mInitPos).length();
+    if (getShlParam()->isFuwaMove) {
+        mFuwaMove.update(getShlSpeedDeltaTime());
+        mPos += mFuwaMove.mDisplace;
+    }
+    if (mDistance >= getShlParam()->spdAccelDist) {
+        mSpeedZ = calcSpeed(mSpeedZ, mSpeedAccel, mSpeedMax, sWorkRate::getInstance()->calc(2));
+    }
+    if (mHitSlowFrame > 0.0f) {
+        mSpeedZ *= getShlParam()->hitSlowRate * getShlSpeedDeltaTime();
+        mHitSlowFrame -= getShlSpeedDeltaTime();
+    }
+    moveSpeedSub();
 }
 
-__attribute__((weak)) u32 uShlSpeed::getCollisionIndex() const {
-    DDON_STUB("uShlSpeed::getCollisionIndex")
-    return {};
+u32 uShlSpeed::getCollisionIndex() const {
+    f32 extendTime0 = 0.0f;
+    f32 extendTime1 = 0.0f;
+    if (getShlParam()->criticalBit & 1) {
+        extendTime0 = mExtendCriDist;
+    }
+    if (getShlParam()->criticalBit & 2) {
+        extendTime1 = mExtendCriDist;
+    }
+    if (mDistance < getShlParam()->colTimer_0 + extendTime0) {
+        return 0;
+    }
+    if (mDistance < getShlParam()->colTimer_1 + extendTime1) {
+        return 1;
+    }
+    return 2;
 }
 
 void uShlSpeed::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
@@ -185,9 +325,39 @@ __attribute__((weak)) uShlBase* uShlSpeed::createNextShlWithNormal(u32 index, u3
     return nullptr;
 }
 
-__attribute__((weak)) void uShlSpeed::setScrHitEfct(const MtVector3& pos, f32 scale) {
-    DDON_STUB("uShlSpeed::setScrHitEfct")
-    /* stub */
+void uShlSpeed::setScrHitEfct(const MtVector3& pos, f32 scale) {
+    if (mprEpv != nullptr && getShlParam()->epvNoScrHit >= 0) {
+        if ((mHitResultFlag & HIT_RESULT_WATER) != 0) {
+            return;
+        }
+        sEffectExt::EfcParam param;
+        param.setPos(pos);
+        param.setScale(scale);
+        switch (getShlParam()->scrHitEfType) {
+            case cShlParamBase::HIT_MARK_TYPE_INV_MOVE:
+                param.setDir(MtVector3::AxisY, 6u);
+                break;
+            case cShlParamBase::HIT_MARK_TYPE_AXIS_Y:
+                param.setDir(MtVector3::AxisY, 6u);
+                break;
+            case cShlParamBase::HIT_MARK_TYPE_HIT_NORMAL:
+                param.setDir(mHitNormal, 6u);
+                break;
+            case cShlParamBase::HIT_MARK_TYPE_LAND_NORMAL_MOVE: {
+                MtMatrix mat;
+                if (nDDOMath::calcRotateVectorYZ(mat, mHitNormal, mShlMoveDir, MtVector3::AxisZ, MtVector3::Zero)) {
+                    MtVector3 vec = mat.eulerAngleZXY();
+                    vec.x *= 57.2957763671875f;
+                    vec.y *= 57.2957763671875f;
+                    vec.z *= 57.2957763671875f;
+                    param.setAngle(vec);
+                }
+                break;
+            }
+        }
+        param.setMaterialFlag(mMaterialFlag);
+        setEffect(getShlParam()->epvNoScrHit, param);
+    }
 }
 
 bool uShlSpeed::callbackRegistInterPolateGeom(MtVector3& oldPos, const MtVector3& currentPos, f32 radius, const cHitGeom* pGeom) {
@@ -202,12 +372,15 @@ bool uShlSpeed::callbackRegistInterPolateGeom(MtVector3& oldPos, const MtVector3
     }
 }
 
+MtObject* uShlSpeed::MyDTI::newInstance() const {
+    return new (16u) uShlSpeed;
+}
+
 inline uShlSpeed::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uShlSpeed::MyDTI uShlSpeed::DTI("uShlSpeed", &::uShlBase::DTI, 11152ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uShlSpeed::MyDTI::newInstance() const {
-    DDON_STUB("uShlSpeed::MyDTI::newInstance")
-    return nullptr;
-}
+inline cShlParamSpeed::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cShlParamSpeed::MyDTI cShlParamSpeed::DTI("cShlParamSpeed", &::cShlParamBase::DTI, 496ul, 0u, 0u);
 

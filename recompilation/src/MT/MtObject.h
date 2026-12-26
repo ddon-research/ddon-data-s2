@@ -52,6 +52,7 @@ public:
     MtObject* cast(const MtDTI& target_type);
     const MtObject* cast(const MtDTI& target_type) const;
     template <typename T> void setProp(MT_CTSTR name, const T& val, s32 index);
+    template <typename T> T getProp(MT_CTSTR name, s32 index);
 public:
     static const u32 INITIAL_ALLOCATOR = 0;
     static MyDTI DTI;
@@ -61,6 +62,13 @@ inline MtObject::MtObject() {
 }
 
 inline MtObject* MtObject::cast(const MtDTI& target_type) {
+    if (getDTI() == target_type) {
+        return this;
+    }
+    return nullptr;
+}
+
+inline const MtObject* MtObject::cast(const MtDTI& target_type) const {
     if (getDTI() == target_type) {
         return this;
     }

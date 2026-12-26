@@ -1,16 +1,19 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uGUIsMenuBase.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
 #include "../../XFramework/cUnit.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/sGUI.h"
 #include "sGUIExt.h"
 #include "../../XFramework/uGUI.h"
@@ -22,6 +25,20 @@
 
 const MtDTI& uGUIsMenuBase::getDTI() const {
     return uGUIsMenuBase::DTI;
+}
+
+uGUIsMenuBase::uGUIsMenuBase(u32 initFlags, bool isChatSubMenu) : uGUIBase(initFlags | 1u, isChatSubMenu) {
+    mSwitch = 0u;
+    mMoveNum = 0;
+    mVAR_change_flow = 0u;
+    mVAR_sw = 0u;
+    mReserveSwitch = 0xffffffffu;
+    mIsReserveForce = false;
+    memset(&mpSMenuObjs, 0, sizeof(mpSMenuObjs));
+    mExitType = EXIT_TYPE_NONE;
+    mIsDisablePointerPosReq = false;
+    mpGUISystemMsg = nullptr;
+    mPulldownArray.setAutoDelete(true);
 }
 
 uGUIsMenuBase::~uGUIsMenuBase() {
@@ -67,7 +84,7 @@ bool uGUIsMenuBase::reserveFlow(u32 sw, bool force) {
     return true;
 }
 
-__attribute__((weak)) void uGUIsMenuBase::updateWaiting() {
+void uGUIsMenuBase::updateWaiting() {
 }
 
 void uGUIsMenuBase::move() {
@@ -97,7 +114,6 @@ void uGUIsMenuBase::move() {
 }
 
 void uGUIsMenuBase::setAllFocusOffForReferenceUI() {
-    // Approximate from the ELF
     u32 i = 0;
     if (mRefrenceUIArray.mLength != 0) {
         do {
@@ -115,9 +131,17 @@ void uGUIsMenuBase::setPointerPosReq(const MtVector2& pos) {
     }
 }
 
-__attribute__((weak)) void uGUIsMenuBase::setPointerPosReqIgnoreZeroPos(const MtVector2& pos, u32 uPrio, bool isMove) {
-    DDON_STUB("uGUIsMenuBase::setPointerPosReqIgnoreZeroPos")
-    /* stub */
+void uGUIsMenuBase::setPointerPosReqIgnoreZeroPos(const MtVector2& pos, u32 uPrio, bool isMove) {
+    if (mIsDisablePointerPosReq) {
+        return;
+    }
+    if (((pos.x - mPos.x) != MtVector2::Zero.x) || ((pos.y - mPos.y) != MtVector2::Zero.y)) {
+        if (!isMove) {
+            static_cast<sGUIExt*>(sGUI::getInstance())->setPointerPos(pos, false);
+        }
+        sGUI* t0 = sGUI::getInstance();
+        static_cast<sGUIExt*>(t0)->setPointerPosReq(static_cast<uGUIBase*>(this), pos, uPrio, static_cast<sGUIExt*>(t0)->getPrioGrpFromIssueIdx(mPrioIssueIdx), static_cast<const MtVector2*>(nullptr));
+    }
 }
 
 inline uGUIsMenuBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -136,7 +160,7 @@ void* uGUIsMenuBase::cPulldown::operator new(size_t sz, u32 align) {
     return uGUIsMenuBase::cPulldown::getAllocator()->memAlloc(sz, align, uGUIsMenuBase::cPulldown::DTI.getID());
 }
 
-__attribute__((weak)) void uGUIsMenuBase::cPulldown::operator delete(void* p_addr) {
+void uGUIsMenuBase::cPulldown::operator delete(void* p_addr) {
     uGUIsMenuBase::cPulldown::getAllocator()->memFree(p_addr);
 }
 
@@ -144,9 +168,8 @@ inline uGUIsMenuBase::cPulldown::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, si
 
 uGUIsMenuBase::cPulldown::MyDTI uGUIsMenuBase::cPulldown::DTI("uGUIsMenuBase::cPulldown", &::MtObject::DTI, 1600ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIsMenuBase::cPulldown::MyDTI::newInstance() const {
-    DDON_STUB("uGUIsMenuBase::cPulldown::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIsMenuBase::cPulldown::MyDTI::newInstance() const {
+    return new (16u) uGUIsMenuBase::cPulldown;
 }
 
 template MtTypedArray<uGUIsMenuBase::cPulldown>::~MtTypedArray();

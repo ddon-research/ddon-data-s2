@@ -18,7 +18,7 @@ inline cQuestPhaseComponent::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t
 
 cQuestPhaseComponent::MyDTI cQuestPhaseComponent::DTI("cQuestPhaseComponent", &::MtObject::DTI, 8ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cQuestPhaseComponent::MyDTI::newInstance() const {
+MtObject* cQuestPhaseComponent::MyDTI::newInstance() const {
     return new (MtMemoryAllocator::getAllocator(cQuestPhaseComponent::DTI)->memAlloc(sizeof(cQuestPhaseComponent), 16u, cQuestPhaseComponent::DTI.getID())) cQuestPhaseComponent;
 }
 
@@ -80,7 +80,6 @@ void cQuestPhaseCpDivide::setDivideCharacterId(u32 characterId, u32 index) {
 }
 
 bool cQuestPhaseCpDivide::isReturnPlayer() const {
-    // Approximate from the ELF
     for (u32 i = 0; i <= 7u; i += 1u) {
         if (mReturnPlayer[i].mCharacterId != 0) {
             if (!mReturnPlayer[i].mHasChanged) {
@@ -110,7 +109,6 @@ void cQuestPhaseCpDivide::setReturnCharacterId(u32 characterId, u32 index) {
 }
 
 bool cQuestPhaseCpDivide::isNoReturnPlayer() const {
-    // Approximate from the ELF
     u32 i = 0;
     bool b2_0;
     for (;;) {
@@ -141,7 +139,6 @@ void cQuestPhaseCpDivide::returnPlayer(u32 characterId) {
 }
 
 bool cQuestPhaseCpDivide::isDividePlayer() const {
-    // Approximate from the ELF
     for (u32 i = 0; i <= 7u; i += 1u) {
         if (mDividePlayer[i].mCharacterId != 0) {
             if (!mDividePlayer[i].mHasChanged) {
@@ -195,7 +192,6 @@ void cQuestPhaseCpDivide::dividePlayer(u32 characterId) {
 }
 
 bool cQuestPhaseCpDivide::hasSucceededDivide() const {
-    // Approximate from the ELF
     for (u32 i = 0; i <= 7u; i += 1u) {
         if (mDividePlayer[i].mCharacterId != 0) {
             if (mDividePlayer[i].mHasChanged) {
@@ -215,16 +211,11 @@ void cQuestPhaseCpDivide::setExistDividePlayer(bool exists) {
 }
 
 bool cQuestPhaseCpDivide::hasRequestedWarpPlayer(u32 characterId) {
-    // Approximate from the ELF
-    u32 i = 0;
-    unsigned int* p2 = &mHasRequestedCharacterId[0];
-    do {
-        if ((*p2) == characterId) {
+    for (u32 i = 0; i < 8; i++) {
+        if (mHasRequestedCharacterId[i] == characterId) {
             return true;
         }
-        i += 1u;
-        p2 += static_cast<int>(1);
-    } while (i <= 7u);
+    }
     return false;
 }
 
@@ -255,7 +246,6 @@ void cQuestPhaseCpDivide::finishEnemyAction() {
 }
 
 void cQuestPhaseCpDivide::callbackLeaveParty(u32 characterId) {
-    // Approximate from the ELF
     if (mDividePlayer[0].mCharacterId == characterId) {
         mDividePlayer[0].mCharacterId = 0;
         mDividePlayer[0].mHasChanged = false;
@@ -323,7 +313,6 @@ void cQuestPhaseCpDivide::callbackLeaveParty(u32 characterId) {
 }
 
 cQuestPhaseCpDivide::cQuestPhaseCpDivide() {
-    // Approximate from the ELF
     mIsFinishedEnemyAction = false;
     mIsSetup = false;
     mExistDividePlayer = false;
@@ -339,7 +328,7 @@ cQuestPhaseCpDivide::cQuestPhaseCpDivide() {
     mHasRequestedCharacterId[1] = 0;
 }
 
-__attribute__((weak)) void cQuestPhaseCpDivide::createProperty(MtPropertyList& s) {
+void cQuestPhaseCpDivide::createProperty(MtPropertyList& s) {
 }
 
 inline cQuestPhaseCpDivide::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -347,7 +336,6 @@ inline cQuestPhaseCpDivide::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 cQuestPhaseCpDivide::MyDTI cQuestPhaseCpDivide::DTI("cQuestPhaseCpDivide", &::cQuestPhaseComponent::DTI, 312ul, 0u, 0u);
 
 MtObject* cQuestPhaseCpDivide::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cQuestPhaseCpDivide;
 }
 

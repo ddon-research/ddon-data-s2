@@ -25,18 +25,36 @@ const MtDTI& cArea::getDTI() const {
 }
 
 cArea::cArea() {
-    DDON_STUB("cArea::cArea")
-    /* stub */
+    mInit = false;
+    mRno = 0;
+    mAreaPt = 0;
+    mpShaderArchive = nullptr;
 }
 
 cArea::~cArea() {
-    DDON_STUB("cArea::~cArea")
-    /* stub */
+    if (mpShaderArchive != nullptr) {
+        mpShaderArchive->release();
+        mpShaderArchive = nullptr;
+    }
 }
 
-__attribute__((weak)) bool cArea::load() {
-    DDON_STUB("cArea::load")
-    return {};
+bool cArea::load() {
+    if (mpShaderArchive == nullptr) {
+        MT_CHAR tpath[1024];
+        sprintf(tpath, "sa\\%s\\%s", sShader2::getInstance()->getProfile(sShader2::getInstance()->getFeatureLevel()), getShaderSegment());
+        MT_CHAR fullpath[1024];
+        sResource::getInstance()->getFullPath(fullpath, rArchive::DTI, tpath);
+        if (!MtFile::isExist(fullpath)) {
+            return true;
+        }
+        mpShaderArchive = static_cast<rArchive*>(sResource::getInstance()->create(rArchive::DTI, tpath, 2));
+    }
+    if (mpShaderArchive != nullptr) {
+        if (mpShaderArchive->isUsage() || mpShaderArchive->isFailed()) {
+            return true;
+        }
+    }
+    return false;
 }
 
 void cArea::final() {

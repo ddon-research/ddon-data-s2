@@ -370,6 +370,18 @@ inline bool rEditStageParam::List::save(MtDataWriter& w) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline u32 rEditStageParam::Info::getHour(u32 idx) {
+    return mWeatherData[idx].mHour;
+}
+
+inline u32 rEditStageParam::Info::getMinite(u32 idx) {
+    return mWeatherData[idx].mMinite;
+}
+
+inline bool rEditStageParam::Info::isWorldOffset() {
+    return (mFlag & 1) != 0;
+}
+
 inline void* rEditStageParam::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rEditStageParam::DTI)->memAlloc(sz, align, ::rEditStageParam::DTI.::MtDTI::getID());
 }
@@ -397,6 +409,10 @@ inline void* rEditStageParam::Info::WeatherData::operator new(size_t sz, u32 ali
 
 inline void rEditStageParam::Info::WeatherData::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::rEditStageParam::Info::WeatherData::DTI)->memFree(p_addr);
+}
+
+inline void* rEditStageParam::List::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::rEditStageParam::List::DTI)->memAlloc(sz, align, ::rEditStageParam::List::DTI.::MtDTI::getID());
 }
 
 inline void rEditStageParam::List::operator delete(void* p_addr) {

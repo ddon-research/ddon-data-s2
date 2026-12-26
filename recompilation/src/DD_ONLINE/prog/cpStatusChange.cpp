@@ -1,12 +1,14 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "cpStatusChange.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
+#include "aStage.h"
 #include "../../XFramework/cArea.h"
 #include "cBitCtrl.h"
 #include "cContextInterface.h"
@@ -21,6 +23,9 @@
 #include "cpOcdCtrl.h"
 #include "cpPartsCtrl.h"
 #include "cpRegionStatusCtrl.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../generated/shared/nStatusEnemy.h"
 #include "rDDOModelMontageEm.h"
 #include "rEmScaleTable.h"
@@ -57,8 +62,7 @@ cpStatusChange::cpStatusChange() : mpEnemy(static_cast<uEnemy*>(nullptr)) {
     mCollsionBitProg = 0;
 }
 
-__attribute__((noinline)) cpStatusChange::~cpStatusChange() {
-    // Approximate from the ELF
+cpStatusChange::~cpStatusChange() {
     if (mcStatusChange.mLength != 0) {
         u32 v0_0 = mcStatusChange.mLength;
         unsigned int i0_3 = 0;
@@ -127,14 +131,155 @@ __attribute__((weak)) void cpStatusChange::updateChangeStatus() {
     /* stub */
 }
 
-__attribute__((weak)) void cpStatusChange::setEnemyStatusChange(u32 changeStatusType, BitData bit) {
-    DDON_STUB("cpStatusChange::setEnemyStatusChange")
-    /* stub */
+void cpStatusChange::setEnemyStatusChange(u32 changeStatusType, BitData bit) {
+    MtObject* v0_8 = getOwner();
+    if (v0_8 != nullptr) {
+        if (bit != 0) {
+            switch (changeStatusType - 2u) {
+                case 0:
+                {
+                    uDDOModel* p_owner = static_cast<uDDOModel*>(v0_8);
+                    if (p_owner->getRegionStatusCtrlPtr() != nullptr) {
+                        p_owner->getRegionStatusCtrlPtr()->changeRegionStatusNo(static_cast<unsigned int>(bit), nRegionStatus::REGION_C_CHANGE_TYPE_RECEIVE);
+                        return;
+                    }
+                    break;
+                }
+                case 1:
+                {
+                    uDDOModel* p_owner = static_cast<uDDOModel*>(v0_8);
+                    cpObjCollisionBase* t0 = p_owner->getObjCollisionPtr();
+                    if (t0 != nullptr) {
+                        t0->mBitCtrl.mCurrentBitData = bit;
+                        t0->setLayerBit(bit);
+                        mCollsionBitProg = bit & mCollsionBitProgMask;
+                    }
+                    break;
+                }
+                case 2:
+                {
+                    if (!static_cast<aStage*>(sArea::getInstance()->mpArea[2])->mbFsmEventPlay) {
+                        uDDOModel* p_owner = static_cast<uDDOModel*>(v0_8);
+                        cpPartsCtrl* t1 = p_owner->mpPartsCtrl;
+                        if (t1 != nullptr) {
+                            if (t1->getBitCtrl() != nullptr) {
+                                t1->getBitCtrl()->mCurrentBitData = bit;
+                            }
+                            t1->setPartsBit(bit);
+                            return;
+                        }
+                    }
+                    break;
+                }
+                case 3:
+                {
+                    mEmWorkRateCtrl.changeWorkRateNo(static_cast<unsigned int>(bit + 0xFFFFFFFFul), nStatusEnemy::WORKRATE_CHANGE_TYPE_RECEIVE);
+                    return;
+                }
+                case 5:
+                {
+                    if (static_cast<uDDOModel*>(v0_8)->isEnemy()) {
+                        for (u32 idx = 0; idx != 64; idx = idx + 1u) {
+                            if (((bit >> (idx & 63u)) & 1ul) != 0) {
+                                if (mpEmScaleTableResource != nullptr) {
+                                    cEmScaleTable* t2 = mpEmScaleTableResource->getData(idx);
+                                    if (t2 != nullptr) {
+                                        if (t2->mBoneNo <= 254u) {
+                                            static_cast<uEnemy*>(v0_8)->setStatusChangeCnsBoneScale(0u, t2->mBoneNo, t2->mFrame, t2->mScale.x, t2->mScale.y, t2->mScale.z);
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    break;
+                }
+                case 8:
+                {
+                    if (!static_cast<aStage*>(sArea::getInstance()->mpArea[2])->mbFsmEventPlay) {
+                        mMontageBitCtrl.mCurrentBitData = bit;
+                        mMontageBitProg = bit & mMontageBitProgMask;
+                        if (mpMontageEmResource != nullptr) {
+                            *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(v0_8) + 380) = 0;
+                            *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(v0_8) + 372) = 0;
+                            *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(v0_8) + 364) = 0;
+                            *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(v0_8) + 356) = 0;
+                            *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(v0_8) + 348) = 0;
+                            *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(v0_8) + 340) = 0;
+                            *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(v0_8) + 332) = 0;
+                            *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(v0_8) + 324) = 0;
+                            for (unsigned int i0_3 = 0; i0_3 != 64; i0_3 = i0_3 + 1u) {
+                                if (((bit >> (i0_3 & 63u)) & 1ul) != 0) {
+                                    mpMontageEmResource->applyMontage(static_cast<uModel*>(v0_8), i0_3, rDDOModelMontageEm::PARTS_ON, false);
+                                }
+                            }
+                            if (mFlgEyelidsMontage) {
+                                mpMontageEmResource->applyMontage(static_cast<uModel*>(v0_8), 70u, rDDOModelMontageEm::PARTS_ON, false);
+                                return;
+                            }
+                        }
+                    }
+                    break;
+                }
+                case 9:
+                {
+                    mSyncBitCtrl.mCurrentBitData = bit;
+                    break;
+                }
+                default:
+                {
+                    break;
+                }
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void cpStatusChange::setGroup_SubGroup(u32 group, u32 subGroup) {
-    DDON_STUB("cpStatusChange::setGroup_SubGroup")
-    /* stub */
+void cpStatusChange::setGroup_SubGroup(u32 group, u32 subGroup) {
+    // Approximate from the ELF
+    if (mpResource != nullptr) {
+        if (mpOwner != nullptr) {
+            if (mpResource->getDataNum() != 0) {
+                for (unsigned int i0_3 = 0;;) {
+                    if (i0_3 < mcStatusChange.mLength) {
+                        MtObject* v1_9 = mcStatusChange.getBuffer()[static_cast<int>(i0_3)];
+                        if (v1_9 != nullptr) {
+                            cEnemyStatusChange* pResData = mpResource->getData(i0_3);
+                            if (pResData != nullptr) {
+                                u32 v1_1 = pResData->mGroupNo;
+                                if (v1_1 == group) {
+                                    if (subGroup < pResData->mGroupSubNo) {
+                                        static_cast<cStatusChange*>(v1_9)->mData.mStatus = 1;
+                                    }
+                                    if (pResData->mGroupSubNo < subGroup) {
+                                        if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v1_9) + 8)) != 4) {
+                                            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v1_9) + 8) = 1;
+                                        }
+                                    }
+                                    if (group == v1_1) {
+                                        if (pResData->mGroupSubNo == subGroup) {
+                                            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v1_9) + 8) = 2;
+                                            cStatusChange* pStatusChange = static_cast<cStatusChange*>(v1_9);
+                                            pStatusChange->mData.mTimer = 0.0f;
+                                            pStatusChange->mData.mIsTypeCheckOk = false;
+                                            pStatusChange->mData.mIsStandby = false;
+                                            pStatusChange->mData.mRepeatOnce = false;
+                                            pStatusChange->mData.mRepeatCount = 0;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    if ((i0_3 + 1u) < mpResource->getDataNum()) {
+                        i0_3 += 1u;
+                    } else {
+                        break;
+                    }
+                }
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void cpStatusChange::setConText(u32 groupoNo, u32 groupSubNo) {
@@ -143,13 +288,13 @@ __attribute__((weak)) void cpStatusChange::setConText(u32 groupoNo, u32 groupSub
 }
 
 void cpStatusChange::copyStatusOldBit() {
-    // Approximate from the ELF
-    if (getOwner() == nullptr) {
+    uDDOModel* p_owner = static_cast<uDDOModel*>(getOwner());
+    if (p_owner == nullptr) {
         return;
     }
-    if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(getOwner()) + 8528)) != 0) {
-        if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(getOwner()) + 8528)) + 88)) != 0) {
-            *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(getOwner()) + 8528)) + 88)) + 16) = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(getOwner()) + 8528)) + 88)) + 8);
+    if (p_owner->mpPartsCtrl != nullptr) {
+        if (p_owner->mpPartsCtrl->getBitCtrl() != nullptr) {
+            p_owner->mpPartsCtrl->getBitCtrl()->mOldBitData = p_owner->mpPartsCtrl->getBitCtrl()->mCurrentBitData;
         }
     }
     mEmScaleBitCtrl.mOldBitData = mEmScaleBitCtrl.mCurrentBitData;
@@ -159,14 +304,161 @@ void cpStatusChange::copyStatusOldBit() {
     mSyncBitCtrl.mOldBitData = mSyncBitCtrl.mCurrentBitData;
 }
 
-__attribute__((weak)) void cpStatusChange::checkStatusChangeBit(bool setUp) {
-    DDON_STUB("cpStatusChange::checkStatusChangeBit")
-    /* stub */
+void cpStatusChange::checkStatusChangeBit(bool setUp) {
+    uDDOModel* p_owner = static_cast<uDDOModel*>(mpOwner);
+    if (p_owner != nullptr && p_owner->mIsEnemy) {
+        uEnemy* pEnemy = static_cast<uEnemy*>(p_owner);
+        if (pEnemy->mpPartsCtrl != nullptr && pEnemy->mpPartsCtrl->getBitCtrl() != nullptr) {
+            const cBitCtrl* t0 = pEnemy->mpPartsCtrl->getBitCtrl();
+            pEnemy->mpEnemyLocalEst->checkStatusBit(3, t0->mCurrentBitData, t0->mOldBitData, setUp);
+        }
+        pEnemy->mpEnemyLocalEst->checkStatusBit(8, mMontageBitCtrl.mCurrentBitData, mMontageBitCtrl.mOldBitData, setUp);
+        pEnemy->mpEnemyLocalEst->checkStatusBit(5, mEmScaleBitCtrl.mCurrentBitData, mEmScaleBitCtrl.mOldBitData, setUp);
+        pEnemy->mpEnemyLocalEst->checkStatusBit(6, mLocalBitCtrl.mCurrentBitData, mLocalBitCtrl.mOldBitData, setUp);
+        pEnemy->mpEnemyLocalEst->checkStatusBit(7, mLocalBitCtrl2.mCurrentBitData, mLocalBitCtrl2.mOldBitData, setUp);
+        pEnemy->mpEnemyLocalEst->checkStatusBit(9, mSyncBitCtrl.mCurrentBitData, mSyncBitCtrl.mOldBitData, setUp);
+        pEnemy->mpEnemyLocalEst->checkStatusPartsNo(p_owner, setUp);
+    }
 }
 
-__attribute__((weak)) void cpStatusChange::setChangeStatusBit(u32 changeStatus, u32 selectNo, u32 commandSet) {
-    DDON_STUB("cpStatusChange::setChangeStatusBit")
-    /* stub */
+void cpStatusChange::setChangeStatusBit(u32 changeStatus, u32 selectNo, u32 commandSet) {
+    MtObject* t0 = getOwner();
+    if (t0 != nullptr) {
+        switch (changeStatus - 2u) {
+            case 0:
+            {
+                uDDOModel* p_owner = static_cast<uDDOModel*>(t0);
+                cpRegionStatusCtrl* t1 = p_owner->getRegionStatusCtrlPtr();
+                if (t1 != nullptr) {
+                    t1->changeRegionStatusNo(selectNo, nRegionStatus::REGION_C_CHANGE_TYPE_SCRIPT);
+                    return;
+                }
+                break;
+            }
+            case 1:
+            {
+                uDDOModel* p_owner = static_cast<uDDOModel*>(t0);
+                cpObjCollisionBase* t2 = p_owner->getObjCollisionPtr();
+                if (t2 != nullptr) {
+                    t2->doBitCommand(selectNo, commandSet);
+                    MtObject* t4 = mpOwner;
+                    cpObjCollisionBase* t5 = static_cast<uDDOModel*>(t4)->getObjCollisionPtr();
+                    BitData t6 = mCollsionBitProgMask;
+                    BitData t7 = t5->mBitCtrl.mCurrentBitData;
+                    BitData t8 = mCollsionBitProg;
+                    t5->mBitCtrl.mCurrentBitData = (t6 & t8) | (t7 & (~t6));
+                    t5->setLayerBit((t6 & t8) | (t7 & (~t6)));
+                    return;
+                }
+                break;
+            }
+            case 2:
+            {
+                sArea* t9 = sArea::getInstance();
+                cArea* t10 = t9->mpArea[2];
+                bool t11 = static_cast<aStage*>(t10)->mbFsmEventPlay;
+                if (!t11) {
+                    uDDOModel* p_owner = static_cast<uDDOModel*>(t0);
+                    cpPartsCtrl* t12 = p_owner->mpPartsCtrl;
+                    if (t12 != nullptr) {
+                        t12->changePartsBit(selectNo, commandSet);
+                        return;
+                    }
+                }
+                break;
+            }
+            case 3:
+            {
+                mEmWorkRateCtrl.changeWorkRateNo(selectNo, nStatusEnemy::WORKRATE_CHANGE_TYPE_SCRIPT);
+                return;
+            }
+            case 5:
+            {
+                if (static_cast<uDDOModel*>(t0)->isEnemy()) {
+                    BitData bdat = mEmScaleBitCtrl.doBitCommand(selectNo, commandSet);
+                    for (u32 idx = 0; idx != 64; idx = idx + 1u) {
+                        if (((bdat >> (idx & 63u)) & 1ul) != 0) {
+                            rEmScaleTable* t14 = mpEmScaleTableResource;
+                            if (t14 != nullptr) {
+                                cEmScaleTable* pResDataScale = t14->getData(idx);
+                                if (pResDataScale != nullptr) {
+                                    u32 t15 = pResDataScale->mBoneNo;
+                                    if (t15 <= 254u) {
+                                        f32 t16 = pResDataScale->mFrame;
+                                        f32 t17 = pResDataScale->mScale.x;
+                                        f32 t18 = pResDataScale->mScale.y;
+                                        f32 t19 = pResDataScale->mScale.z;
+                                        static_cast<uEnemy*>(t0)->setStatusChangeCnsBoneScale(0u, t15, t16, t17, t18, t19);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                break;
+            }
+            case 6:
+            {
+                mLocalBitCtrl.doBitCommand(selectNo, commandSet);
+                return;
+            }
+            case 7:
+            {
+                mLocalBitCtrl2.doBitCommand(selectNo, commandSet);
+                return;
+            }
+            case 8:
+            {
+                sArea* t20 = sArea::getInstance();
+                cArea* t21 = t20->mpArea[2];
+                bool t22 = static_cast<aStage*>(t21)->mbFsmEventPlay;
+                if (!t22) {
+                    mMontageBitCtrl.doBitCommand(selectNo, commandSet);
+                    BitData t23 = mMontageBitProgMask;
+                    BitData t24 = mMontageBitCtrl.mCurrentBitData;
+                    BitData t25 = mMontageBitProg;
+                    mMontageBitCtrl.mCurrentBitData = (t23 & t25) | (t24 & (~t23));
+                    rDDOModelMontageEm* t26 = mpMontageEmResource;
+                    if (t26 != nullptr) {
+                        MtObject* t27 = getOwner();
+                        if (t27 != nullptr) {
+                            *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t27) + 380) = 0;
+                            *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t27) + 372) = 0;
+                            *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t27) + 364) = 0;
+                            *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t27) + 356) = 0;
+                            *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t27) + 348) = 0;
+                            *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t27) + 340) = 0;
+                            *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t27) + 332) = 0;
+                            *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t27) + 324) = 0;
+                            unsigned int i0_3 = 0;
+                            for (BitData v0_10 = (t23 & t25) | (t24 & (~t23)); i0_3 != 64; i0_3 = i0_3 + 1u) {
+                                if (((v0_10 >> (i0_3 & 63u)) & 1ul) != 0) {
+                                    rDDOModelMontageEm* t28 = mpMontageEmResource;
+                                    t28->applyMontage(static_cast<uModel*>(t27), i0_3, rDDOModelMontageEm::PARTS_ON, false);
+                                }
+                            }
+                            bool t29 = mFlgEyelidsMontage;
+                            if (t29) {
+                                rDDOModelMontageEm* t30 = mpMontageEmResource;
+                                t30->applyMontage(static_cast<uModel*>(t27), 70u, rDDOModelMontageEm::PARTS_ON, false);
+                                return;
+                            }
+                        }
+                    }
+                }
+                break;
+            }
+            case 9:
+            {
+                mSyncBitCtrl.doBitCommand(selectNo, commandSet);
+                return;
+            }
+            default:
+            {
+                break;
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void cpStatusChange::checkNextGroup(u32 checkGroup, u32 checkSubGroup, u32 nextGroupSub, bool nextGroupSubOneGo) {
@@ -175,7 +467,6 @@ __attribute__((weak)) void cpStatusChange::checkNextGroup(u32 checkGroup, u32 ch
 }
 
 void cpStatusChange::setToContextAllBit() {
-    // Approximate from the ELF
     uDDOModel* pOwner = static_cast<uDDOModel*>(getOwner());
     if (pOwner != nullptr) {
         if (pOwner->isMaster()) {
@@ -241,7 +532,6 @@ __attribute__((weak)) bool cpStatusChange::callBackCheck(u32 index) {
 }
 
 bool cpStatusChange::repeatCheck_UnUse(u32 param) {
-    // Approximate from the ELF
     if (param < mcStatusChange.mLength) {
         if (mcStatusChange.getBuffer()[static_cast<int>(param)] != nullptr) {
             if (static_cast<cStatusChange*>(mcStatusChange.getBuffer()[static_cast<int>(param)])->mData.mStatus == 2) {
@@ -255,43 +545,48 @@ bool cpStatusChange::repeatCheck_UnUse(u32 param) {
 }
 
 bool cpStatusChange::repeat_ExecFunc(u32 repeatCount, u32 index) {
-    // Approximate from the ELF
-    if (getOwner() != nullptr) {
-        if (static_cast<uDDOModel*>(getOwner())->isEnemy()) {
-            if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(getOwner()) + 9824)) != 0) {
-                cEnemyStatusChange* t0 = mpResource->getData(index);
-                if (t0 != nullptr) {
-                    if (index < mcStatusChange.mLength) {
-                        MtObject* v0_11 = mcStatusChange.getBuffer()[static_cast<int>(index)];
-                        if (v0_11 != nullptr) {
-                            static_cast<cStatusChange*>(v0_11)->mData.mRepeatOnce = true;
-                            static_cast<cStatusChange*>(v0_11)->mData.mRepeatCount = static_cast<cStatusChange*>(v0_11)->mData.mRepeatCount + 1u;
-                            static_cast<cStatusChange*>(v0_11)->mData.mStatus = static_cast<u32>(((t0->mRepeatSetting - 5u) <= 1u) ? 4 : 3);
-                            setChangeStatusBit(t0->mChangeStatus, t0->mSelectNo, t0->mBitContrlCommand);
-                            setConText(t0->mGroupNo, t0->mGroupSubNo);
-                            checkNextGroup(t0->mGroupNo, t0->mGroupSubNo, t0->mNextGroupSubNo, t0->mNextGroupSubOneGo);
-                            if (mpResource->getDataNum() != 0) {
-                                for (unsigned int i0_3 = 0;;) {
-                                    if (i0_3 < mcStatusChange.mLength) {
-                                        if (mcStatusChange.getBuffer()[static_cast<int>(i0_3)] != nullptr) {
-                                            static_cast<cStatusChange*>(mcStatusChange.getBuffer()[static_cast<int>(i0_3)])->mData.mIsStandby = false;
-                                        }
-                                    }
-                                    if ((i0_3 + 1u) < mpResource->getDataNum()) {
-                                        i0_3 += 1u;
-                                    } else {
-                                        break;
-                                    }
-                                }
-                            }
-                            cStatusChange* pStatusChange = static_cast<cStatusChange*>(v0_11);
-                            pStatusChange->mData.mIsRepeatFuncUse = false;
-                        }
-                    }
+    if (getOwner() == nullptr) {
+        return false;
+    }
+    if (!static_cast<uDDOModel*>(getOwner())->isEnemy()) {
+        return false;
+    }
+    if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(getOwner()) + 9824)) == 0) {
+        return false;
+    }
+    cEnemyStatusChange* t0 = mpResource->getData(index);
+    if (t0 == nullptr) {
+        return false;
+    }
+    if (index >= mcStatusChange.mLength) {
+        return false;
+    }
+    MtObject* v0_11 = mcStatusChange.getBuffer()[static_cast<int>(index)];
+    if (v0_11 == nullptr) {
+        return false;
+    }
+    cStatusChange* pStatusChange = static_cast<cStatusChange*>(v0_11);
+    pStatusChange->mData.mRepeatOnce = true;
+    pStatusChange->mData.mRepeatCount = pStatusChange->mData.mRepeatCount + 1u;
+    static_cast<cStatusChange*>(v0_11)->mData.mStatus = static_cast<u32>(((t0->mRepeatSetting - 5u) <= 1u) ? 4 : 3);
+    setChangeStatusBit(t0->mChangeStatus, t0->mSelectNo, t0->mBitContrlCommand);
+    setConText(t0->mGroupNo, t0->mGroupSubNo);
+    checkNextGroup(t0->mGroupNo, t0->mGroupSubNo, t0->mNextGroupSubNo, t0->mNextGroupSubOneGo);
+    if (mpResource->getDataNum() != 0) {
+        for (unsigned int i0_3 = 0;;) {
+            if (i0_3 < mcStatusChange.mLength) {
+                if (mcStatusChange.getBuffer()[static_cast<int>(i0_3)] != nullptr) {
+                    static_cast<cStatusChange*>(mcStatusChange.getBuffer()[static_cast<int>(i0_3)])->mData.mIsStandby = false;
                 }
+            }
+            if ((i0_3 + 1u) < mpResource->getDataNum()) {
+                i0_3 += 1u;
+            } else {
+                break;
             }
         }
     }
+    *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(v0_11) + 39) = 0;
     return false;
 }
 
@@ -327,7 +622,7 @@ void cpStatusChange::setSyncBit(rBitTable* pRes) {
     mSyncBitCtrl.setResource(pRes);
 }
 
-__attribute__((weak)) void cpStatusChange::changeCollisionBitProg(u32 no, bool flag, bool isToContext) {
+void cpStatusChange::changeCollisionBitProg(u32 no, bool flag, bool isToContext) {
     if (no < 64) {
         BitData t0 = 1ull << no;
         if (flag) {
@@ -366,7 +661,6 @@ void cpStatusChange::setEmMotageBit(rBitTable* pRes) {
 }
 
 void cpStatusChange::applyMontageFirstSet(u32 montage) {
-    // Approximate from the ELF
     if (getOwner() == nullptr) {
         return;
     }
@@ -378,7 +672,6 @@ void cpStatusChange::applyMontageFirstSet(u32 montage) {
 }
 
 void cpStatusChange::applyMontagePartsDisp() {
-    // Approximate from the ELF
     if (mpMontageEmResource != nullptr) {
         MtObject* v0_9 = getOwner();
         if (v0_9 != nullptr) {
@@ -392,7 +685,7 @@ void cpStatusChange::applyMontagePartsDisp() {
             *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(v0_9) + 332) = 0;
             *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(v0_9) + 324) = 0;
             for (u32 idx = 0; idx != 64; idx = idx + 1u) {
-                if (((static_cast<unsigned long>(bit) >> static_cast<unsigned long>(idx & 63u)) & 1ul) != 0) {
+                if (((bit >> (idx & 63u)) & 1ul) != 0) {
                     mpMontageEmResource->applyMontage(static_cast<uModel*>(v0_9), idx, rDDOModelMontageEm::PARTS_ON, false);
                 }
             }

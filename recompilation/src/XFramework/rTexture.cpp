@@ -26,13 +26,17 @@
 #endif
 
 rTextureMemory::~rTextureMemory() {
-    DDON_STUB("rTextureMemory::~rTextureMemory")
-    /* stub */
+    if (mpTexture != nullptr) {
+        mpTexture->release();
+        mpTexture = nullptr;
+    }
 }
 
 rTexturePNG::~rTexturePNG() {
-    DDON_STUB("rTexturePNG::~rTexturePNG")
-    /* stub */
+    if (mpTexture != nullptr) {
+        mpTexture->release();
+        mpTexture = nullptr;
+    }
 }
 
 const MtDTI& rTexture::getDTI() const {
@@ -51,7 +55,7 @@ rTexture::rTexture() {
     mpTexture = nullptr;
 }
 
-__attribute__((weak)) bool rTexture::load(MtStream& r) {
+bool rTexture::load(MtStream& r) {
     u32 t1 = sResource::getInstance()->getRTextureDataReaderBufferSizeByte();
     u32 t2 = r.getLength();
     MtDataReader in(r, t2 < t1 ? t2 : t1);
@@ -275,17 +279,24 @@ void* rTextureMemory::operator new(size_t sz, u32 align) {
 }
 
 rTextureMemory::rTextureMemory(nDraw::Texture* ptex) {
-    DDON_STUB("rTextureMemory::rTextureMemory")
-    /* stub */
+    if (ptex != nullptr) {
+        ptex->addRef();
+        setHandle(ptex);
+        mOrgInvWidth = 1.0f / ptex->getWidth();
+        mOrgInvHeight = 1.0f / ptex->getHeight();
+        mOrgWidth = ptex->getWidth();
+        mOrgHeight = ptex->getHeight();
+        mOrgDepth = ptex->getDepth();
+        mDetailBias = 0;
+    }
 }
 
 inline rTextureMemory::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 rTextureMemory::MyDTI rTextureMemory::DTI("rTextureMemory", &::rTexture::DTI, 264ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* rTextureMemory::MyDTI::newInstance() const {
-    DDON_STUB("rTextureMemory::MyDTI::newInstance")
-    return nullptr;
+MtObject* rTextureMemory::MyDTI::newInstance() const {
+    return new (16u) rTextureMemory;
 }
 
 const MtDTI& rTexturePNG::getDTI() const {
@@ -297,8 +308,7 @@ void* rTexturePNG::operator new(size_t sz, u32 align) {
 }
 
 rTexturePNG::rTexturePNG() {
-    DDON_STUB("rTexturePNG::rTexturePNG")
-    /* stub */
+    mpTexture = nullptr;
 }
 
 __attribute__((weak)) bool rTexturePNG::loadPngOnMemory(void* ppng, size_t size) {
@@ -310,8 +320,11 @@ inline rTexturePNG::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u3
 
 rTexturePNG::MyDTI rTexturePNG::DTI("rTexturePNG", &::rTexture::DTI, 264ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* rTexturePNG::MyDTI::newInstance() const {
-    DDON_STUB("rTexturePNG::MyDTI::newInstance")
-    return nullptr;
+MtObject* rTexturePNG::MyDTI::newInstance() const {
+    return new (16u) rTexturePNG;
+}
+
+inline rTextureMemory::rTextureMemory() {
+    mpTexture = nullptr;
 }
 

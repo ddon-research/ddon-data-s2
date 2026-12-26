@@ -4,6 +4,7 @@
 #include <cstddef>
 
 // Dependencies
+#include "CharacterCommon.h"
 #include "CharacterEdit.h"
 #include "Common.h"
 #include "Community.h"
@@ -15,6 +16,7 @@
 #include "../../cPacket.h"
 
 // Forward declarations
+class CDataCharacterEquipData;
 class CDataCharacterListElement;
 class CDataCommonU32;
 class CDataEditInfo;
@@ -109,14 +111,17 @@ namespace nCharacter {
 }  // namespace nCharacter
 
 // Declarations
+class CDataCharacterEquipPresetData;
 class CDataCharacterLevelParam;
 class CDataCharacterListInfo;
 class CDataCharacterMessage;
+class CDataCharacterMsgLink;
 class CDataCharacterMsgSet;
 class CDataCharacterReleaseElement;
 class CDataCharacterSearchParam;
 class CDataCommunicationShortCut;
 class CDataEditParts;
+class CDataEmotionData;
 class CDataHistoryElement;
 class CDataItemStorageIndicateNum;
 class CDataMasterInfo;
@@ -145,6 +150,41 @@ using u16 = unsigned short;
 using u32 = unsigned int;
 using u64 = __uint64_t;
 using u8 = unsigned char;
+
+class CDataCharacterEquipPresetData : public CPacketDataBase
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    explicit CDataCharacterEquipPresetData();
+    explicit CDataCharacterEquipPresetData(u32, const char*, u8, const MtTypedArray<CDataCharacterEquipData>&);
+public:
+    u32 m_unPresetNo;  // offset: 0x8
+    MtString m_wstrPresetName;  // offset: 0x10
+    u8 m_ucJob;  // offset: 0x18
+    MtTypedArray<CDataCharacterEquipData> m_PresetEquipList;  // offset: 0x20
+    static MyDTI DTI;
+};
 
 class CDataCharacterLevelParam : public CPacketDataBase
 {
@@ -219,6 +259,40 @@ public:
     MtString m_wstrMessage;  // offset: 0x10
     u32 m_unEmotion;  // offset: 0x18
     b8 m_bEmotoChat;  // offset: 0x1c
+    static MyDTI DTI;
+};
+
+class CDataCharacterMsgLink : public CPacketDataBase
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    explicit CDataCharacterMsgLink();
+    explicit CDataCharacterMsgLink(u32, u32, u32);
+public:
+    u32 m_unMessageSetNo;  // offset: 0x8
+    u32 m_unMessageNo;  // offset: 0xc
+    u32 m_unPercent;  // offset: 0x10
     static MyDTI DTI;
 };
 
@@ -387,6 +461,38 @@ public:
 public:
     u32 m_unParamType;  // offset: 0x8
     MtTypedArray<CDataCommonU32> m_PartsIdList;  // offset: 0x10
+    static MyDTI DTI;
+};
+
+class CDataEmotionData : public CPacketDataBase
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    explicit CDataEmotionData();
+    explicit CDataEmotionData(u32);
+public:
+    u32 m_unEmotionId;  // offset: 0x8
     static MyDTI DTI;
 };
 
@@ -773,6 +879,13 @@ public:
     static MyDTI DTI;
 };
 
+inline void* CDataCharacterEquipPresetData::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline CDataCharacterEquipPresetData::CDataCharacterEquipPresetData() : m_unPresetNo(0u), m_ucJob(static_cast<u8>(0)) {
+}
+
 inline void* CDataCharacterLevelParam::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -801,6 +914,16 @@ inline void* CDataCharacterMessage::operator new(size_t sz, void* p_addr) {
 inline CDataCharacterMessage::CDataCharacterMessage() : m_unMessageNo(0u) {
     this->m_unEmotion = 0;
     this->m_bEmotoChat = false;
+}
+
+inline void* CDataCharacterMsgLink::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline CDataCharacterMsgLink::CDataCharacterMsgLink() {
+    this->m_unMessageSetNo = 0;
+    this->m_unMessageNo = 0;
+    this->m_unPercent = 0;
 }
 
 inline void* CDataCharacterMsgSet::operator new(size_t sz, void* p_addr) {
@@ -842,6 +965,14 @@ inline void* CDataEditParts::operator new(size_t sz, void* p_addr) {
 }
 
 inline CDataEditParts::CDataEditParts() : m_unParamType(0u) {
+}
+
+inline void* CDataEmotionData::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline CDataEmotionData::CDataEmotionData() {
+    this->m_unEmotionId = 0;
 }
 
 inline void* CDataHistoryElement::operator new(size_t sz, void* p_addr) {
@@ -939,9 +1070,25 @@ inline CDataWalletPoint::CDataWalletPoint() {
 #include "../../../../MT/MtAllocator.h"
 #include "../../../../MT/MtMemoryAllocator.h"
 
+inline CDataCharacterListInfo::CDataCharacterListInfo() : m_ucNextFlowType(0), m_bIsClanMemberNotice(0) {
+}
+
+inline CDataItemStorageIndicateNum::CDataItemStorageIndicateNum(u32 in_ItemNum, u8 in_StorageType) {
+    m_unItemNum = in_ItemNum;
+    m_ucStorageType = in_StorageType;
+}
+
 inline CDataUpdateWalletPoint::CDataUpdateWalletPoint() {
     m_nAddPoint = 0;
     m_unExtraBonusPoint = 0;
+}
+
+inline void* CDataCharacterEquipPresetData::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataCharacterEquipPresetData::DTI)->memAlloc(sz, align, ::CDataCharacterEquipPresetData::DTI.::MtDTI::getID());
+}
+
+inline void CDataCharacterEquipPresetData::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::CDataCharacterEquipPresetData::DTI)->memFree(p_addr);
 }
 
 inline MtAllocator* CDataCharacterLevelParam::getAllocator() {
@@ -958,6 +1105,14 @@ inline MtAllocator* CDataCharacterListInfo::getAllocator() {
 
 inline MtAllocator* CDataCharacterMessage::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataCharacterMessage::DTI);
+}
+
+inline void* CDataCharacterMsgLink::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataCharacterMsgLink::DTI)->memAlloc(sz, align, ::CDataCharacterMsgLink::DTI.::MtDTI::getID());
+}
+
+inline void CDataCharacterMsgLink::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::CDataCharacterMsgLink::DTI)->memFree(p_addr);
 }
 
 inline MtAllocator* CDataCharacterMsgSet::getAllocator() {
@@ -982,6 +1137,14 @@ inline MtAllocator* CDataCommunicationShortCut::getAllocator() {
 
 inline MtAllocator* CDataEditParts::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataEditParts::DTI);
+}
+
+inline void* CDataEmotionData::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataEmotionData::DTI)->memAlloc(sz, align, ::CDataEmotionData::DTI.::MtDTI::getID());
+}
+
+inline void CDataEmotionData::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::CDataEmotionData::DTI)->memFree(p_addr);
 }
 
 inline MtAllocator* CDataHistoryElement::getAllocator() {
@@ -1040,11 +1203,46 @@ inline MtAllocator* CDataWalletPoint::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataWalletPoint::DTI);
 }
 
+template <> inline int nPacket::Write<CDataCharacterMessage>(CPacket& packet, const MtTypedArray<CDataCharacterMessage>& mtar);
+
 template <> inline int nPacket::Read<CDataUnlockEmotion>(CPacket& packet, CDataUnlockEmotion& d) {
     if (::nPacket::Read(packet, d.m_unEmotionId) != 0) {
         return ::nPacket::Read(packet, d.m_ucUnlockType) != 0;
     }
     return 0;
+}
+
+template <>
+inline int nPacket::Write<CDataMatchingProfile>(CPacket& packet, const CDataMatchingProfile& d) {
+    if (::nPacket::Write(packet, d.m_ucEntryJob) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unEntryJobLevel) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucCurrentJob) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unCurrentJobLevel) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unObjectiveType1) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unObjectiveType2) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unPlayStyle) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_wstrComment) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_bIsJoinParty) == 0) {
+        return 0;
+    }
+    packet.Update();
+    return 1;
 }
 
 template <>
@@ -1069,11 +1267,35 @@ inline int nPacket::Read<CDataMatchingProfile>(CPacket& packet, CDataMatchingPro
     return 0;
 }
 
+template <> inline int nPacket::Write<CDataWalletPoint>(CPacket& packet, const CDataWalletPoint& d) {
+    if (::nPacket::Write(packet, d.m_ucType) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unValue) == 0) {
+        return 0;
+    }
+    packet.Update();
+    return 1;
+}
+
 template <> inline int nPacket::Read<CDataWalletPoint>(CPacket& packet, CDataWalletPoint& d) {
     if (::nPacket::Read(packet, d.m_ucType) != 0) {
         return ::nPacket::Read(packet, d.m_unValue) != 0;
     }
     return 0;
+}
+
+template <> inline int nPacket::Read<CDataUpdateWalletPoint>(CPacket& packet, CDataUpdateWalletPoint& d) {
+    if (::nPacket::Read(packet, d.m_PointParam) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_nAddPoint) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unExtraBonusPoint) == 0) {
+        return 0;
+    }
+    return 1;
 }
 
 template <> inline int nPacket::Read<CDataWallet>(CPacket& packet, CDataWallet& d) {
@@ -1082,6 +1304,23 @@ template <> inline int nPacket::Read<CDataWallet>(CPacket& packet, CDataWallet& 
 
 template <> inline int nPacket::Read<CDataCharacterReleaseElement>(CPacket& packet, CDataCharacterReleaseElement& d) {
     return ::nPacket::Read(packet, d.m_unReleaseElementNo) != 0;
+}
+
+template <> inline int nPacket::Write<CDataCharacterMessage>(CPacket& packet, const CDataCharacterMessage& d) {
+    if (::nPacket::Write(packet, d.m_unMessageNo) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_wstrMessage) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unEmotion) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_bEmotoChat) == 0) {
+        return 0;
+    }
+    packet.Update();
+    return 1;
 }
 
 template <> inline int nPacket::Read<CDataCharacterMessage>(CPacket& packet, CDataCharacterMessage& d) {
@@ -1095,6 +1334,21 @@ template <> inline int nPacket::Read<CDataCharacterMessage>(CPacket& packet, CDa
     return 0;
 }
 
+template <>
+inline int nPacket::Write<CDataCharacterMsgSet>(CPacket& packet, const CDataCharacterMsgSet& d) {
+    if (::nPacket::Write(packet, d.m_unSetNo) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_wstrMsgSetName) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_CharacterMessageList) == 0) {
+        return 0;
+    }
+    packet.Update();
+    return 1;
+}
+
 template <> inline int nPacket::Read<CDataCharacterMsgSet>(CPacket& packet, CDataCharacterMsgSet& d) {
     if (::nPacket::Read(packet, d.m_unSetNo) != 0) {
         if (::nPacket::Read(packet, d.m_wstrMsgSetName) != 0) {
@@ -1102,6 +1356,38 @@ template <> inline int nPacket::Read<CDataCharacterMsgSet>(CPacket& packet, CDat
         }
     }
     return 0;
+}
+
+template <>
+inline int nPacket::Read<CDataCharacterListInfo>(CPacket& packet, CDataCharacterListInfo& d) {
+    if (::nPacket::Read(packet, d.m_CharacterListElement) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_EditInfo) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_MatchingProfile) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_EquipList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_GpCourseValidList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucNextFlowType) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_wstrClanName) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_wstrClanShortName) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_bIsClanMemberNotice) == 0) {
+        return 0;
+    }
+    return 1;
 }
 
 template <> inline int nPacket::Read<CDataHistoryElement>(CPacket& packet, CDataHistoryElement& d) {
@@ -1132,6 +1418,30 @@ template <> inline int nPacket::Read<CDataMasterInfo>(CPacket& packet, CDataMast
     return 0;
 }
 
+template <>
+inline int nPacket::Write<CDataShortCut>(CPacket& packet, const CDataShortCut& d) {
+    if (::nPacket::Write(packet, d.m_unPageNo) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unButtonNo) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unShortcutID) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unU32Data) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unF32Data) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucExexType) == 0) {
+        return 0;
+    }
+    packet.Update();
+    return 1;
+}
+
 template <> inline int nPacket::Read<CDataShortCut>(CPacket& packet, CDataShortCut& d) {
     if (::nPacket::Read(packet, d.m_unPageNo) != 0) {
         if (::nPacket::Read(packet, d.m_unButtonNo) != 0) {
@@ -1145,6 +1455,26 @@ template <> inline int nPacket::Read<CDataShortCut>(CPacket& packet, CDataShortC
         }
     }
     return 0;
+}
+
+template <> inline int nPacket::Write<CDataCommunicationShortCut>(CPacket& packet, const CDataCommunicationShortCut& d) {
+    if (::nPacket::Write(packet, d.m_unPageNo) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unButtonNo) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucType) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucCategory) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unId) == 0) {
+        return 0;
+    }
+    packet.Update();
+    return 1;
 }
 
 template <> inline int nPacket::Read<CDataCommunicationShortCut>(CPacket& packet, CDataCommunicationShortCut& d) {
@@ -1203,4 +1533,79 @@ template <> inline int nPacket::Write<CDataMasterInfo>(CPacket& packet, const Mt
         }
     }
     return ret;
+}
+
+template <> inline int nPacket::Write<CDataCharacterMessage>(CPacket& packet, const MtTypedArray<CDataCharacterMessage>& mtar) {
+    u32 dwSize = mtar.mLength;
+    if (dwSize > mtar.mBufsiz) {
+        return 0;
+    }
+    int nRet = ::nPacket::Write(packet, dwSize);
+    if (nRet > 0) {
+        for (u32 i = 0; i < dwSize; i++) {
+            const CDataCharacterMessage& t = *mtar.at(i);
+            ::nPacket::Write(packet, t);
+        }
+    }
+    return nRet;
+}
+
+template <> inline int nPacket::Write<CDataWalletPoint>(CPacket& packet, const MtTypedArray<CDataWalletPoint>& mtar) {
+    u32 dwSize = mtar.mLength;
+    if (dwSize > mtar.mBufsiz) {
+        return 0;
+    }
+    int nRet = ::nPacket::Write(packet, dwSize);
+    if (nRet > 0) {
+        for (u32 i = 0; i < dwSize; i++) {
+            const CDataWalletPoint& t = *mtar.at(i);
+            ::nPacket::Write(packet, t);
+        }
+    }
+    return nRet;
+}
+
+template <> inline int nPacket::Write<CDataCharacterMsgSet>(CPacket& packet, const MtTypedArray<CDataCharacterMsgSet>& mtar) {
+    u32 dwSize = mtar.mLength;
+    if (dwSize > mtar.mBufsiz) {
+        return 0;
+    }
+    int nRet = ::nPacket::Write(packet, dwSize);
+    if (nRet > 0) {
+        for (u32 i = 0; i < dwSize; i++) {
+            const CDataCharacterMsgSet& t = *mtar.at(i);
+            ::nPacket::Write(packet, t);
+        }
+    }
+    return nRet;
+}
+
+template <> inline int nPacket::Write<CDataShortCut>(CPacket& packet, const MtTypedArray<CDataShortCut>& mtar) {
+    u32 dwSize = mtar.mLength;
+    if (dwSize > mtar.mBufsiz) {
+        return 0;
+    }
+    int nRet = ::nPacket::Write(packet, dwSize);
+    if (nRet > 0) {
+        for (u32 i = 0; i < dwSize; i++) {
+            const CDataShortCut& t = *mtar.at(i);
+            ::nPacket::Write(packet, t);
+        }
+    }
+    return nRet;
+}
+
+template <> inline int nPacket::Write<CDataCommunicationShortCut>(CPacket& packet, const MtTypedArray<CDataCommunicationShortCut>& mtar) {
+    u32 dwSize = mtar.mLength;
+    if (dwSize > mtar.mBufsiz) {
+        return 0;
+    }
+    int nRet = ::nPacket::Write(packet, dwSize);
+    if (nRet > 0) {
+        for (u32 i = 0; i < dwSize; i++) {
+            const CDataCommunicationShortCut& t = *mtar.at(i);
+            ::nPacket::Write(packet, t);
+        }
+    }
+    return nRet;
 }

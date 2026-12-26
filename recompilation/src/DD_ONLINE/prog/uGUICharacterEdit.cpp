@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUICharacterEdit.h"
 #include "Protocol/PacketData/Character.h"
 #include "../../MT/MtAllocator.h"
@@ -28,7 +29,10 @@
 #include "nDDOUtility.h"
 #include "../../XFramework/nGUI.h"
 #include "nGUIExt.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "../../generated/shared/nKeyCustom.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "rCharacterEdit.h"
 #include "rCharacterEditColorDef.h"
@@ -71,6 +75,70 @@ const MtDTI& uGUICharacterEdit::getDTI() const {
 
 void* uGUICharacterEdit::operator new(size_t sz, u32 align) {
     return uGUICharacterEdit::getAllocator()->memAlloc(sz, align, uGUICharacterEdit::DTI.getID());
+}
+
+uGUICharacterEdit::uGUICharacterEdit() : uGUIsMenuBase(0u, false) {
+    mProc = PR_MAIN;
+    mProcOld = PR_MAIN;
+    mpGUIRes = nullptr;
+    mSubProc = 0u;
+    mUndoNum = 0u;
+    mVoiceIndex = 0;
+    mVoiceSaveIdx = -1;
+    mVoiceSavePitch = 0.0f;
+    mPersonalitySaveIdx = -1;
+    mSubInit = false;
+    mBuildMode = BUILD_MODE_CREATE;
+    mRegisterCategory = nCharacterEdit::CATE_NAME;
+    mBuildAfterFrame = 0;
+    mDir = nCharacterEdit::DIR_UP;
+    mEdit = nGUIExt::CHARA_EDIT_PLAYER;
+    mVoicePitches.fill(1);
+    mpPartsArray = nullptr;
+    mDebugInfoDraw = false;
+    mpCharacterEdit = nullptr;
+    memset(&mInst, 0, sizeof(mInst));
+    memset(&mObj, 0, sizeof(mObj));
+    mSystemMsgTicket = sArchiveManager::INVALID_TICKET;
+    mVCtrlPtrArray.fill(nullptr);
+    mMainListArray.setAutoDelete(true);
+    mListStageArray.setAutoDelete(true);
+    mListEquipArray.setAutoDelete(true);
+    mIndexArray.setAutoDelete(true);
+    mGUIUnderHelpMsgArray.setAutoDelete(true);
+    setEndType(ENDTYPE_EXIT);
+    setArcTag(rArchiveListArray::convTagId("uGUICharacterEdit"), 0u, false);
+    mVAR_sw = 8u;
+    mVAR_change_flow = 2u;
+    mpGUISystemMsg = nullptr;
+    mpSaveLoadFlow = nullptr;
+    mpFocusParts = nullptr;
+    mpOpenParts = nullptr;
+    for (u32 i = 0; i < 2; i++) {
+        mNameInputed[i] = false;
+    }
+    mBuildPartsIndex = 0u;
+    mpBottunCtrl_Camera = nullptr;
+    mpBottunCtrl_EquipSub = nullptr;
+    mpBottunCtrl_StageSub = nullptr;
+    mpBottunCtrl_PrSub = nullptr;
+    mpBottunCtrl_PrMain = nullptr;
+    mSaveLoadRno = EDIT_SAVE_LOAD_ROUTINE_INIT;
+    mEditDialogRno = EDIT_DIALOG_INIT;
+    mGpShopRno = GP_SHOP_ROUTINE_INIT;
+    mIsChangeScr = false;
+    mSetFlow = 1u;
+    mLastStagePos = 0;
+    mLastEquipPos = 0;
+    mVarGap = 0;
+    mVarMargin = 0;
+    mLastStageIsLeft = true;
+    mLastEquipIsLeft = true;
+    resetNameInput();
+    mIsHelperDefaultActive.fill(false);
+    mInitWarnType = nCharacterEdit::INIT_WARN_NONE;
+    mInitWarnTypeOld = nCharacterEdit::INIT_WARN_NONE;
+    mpGUIGoldStonShop = nullptr;
 }
 
 __attribute__((noinline)) uGUICharacterEdit::~uGUICharacterEdit() {
@@ -164,7 +232,6 @@ void uGUICharacterEdit::updatePtr() {
 }
 
 void uGUICharacterEdit::reboot() {
-    // Approximate from the ELF
     *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 17) = (*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 17)) | 4;
     setPlayingFlow(getFlow(1u), true);
     mProcOld = mProc;
@@ -180,14 +247,91 @@ void uGUICharacterEdit::reboot() {
     }
 }
 
-__attribute__((weak)) bool uGUICharacterEdit::setProc(uGUICharacterEdit::PR proc, bool force, bool isInitLight) {
-    DDON_STUB("uGUICharacterEdit::setProc")
-    return {};
+bool uGUICharacterEdit::setProc(uGUICharacterEdit::PR proc, bool force, bool isInitLight) {
+    if (mProc == proc) {
+        if (!force) {
+            return false;
+        }
+    }
+    mProcOld = mProc;
+    mProc = proc;
+    mpCurrentFunc = !isInitLight ? static_cast<void(uGUIBase::*)()>(&::uGUICharacterEdit::updateInit2) : static_cast<void(uGUIBase::*)()>(&::uGUICharacterEdit::updateInitLight);
+    mSetFlow = 1;
+    if (proc <= 8) {
+        if (proc != PR_MAIN) {
+            if (proc == PR_SUB) {
+                if (cGUIUtility::isSalon(mEdit)) {
+                    reserveFlow(4u, force);
+                    mSetFlow = 40;
+                } else {
+                    reserveFlow(1u, force);
+                    mSetFlow = 29;
+                }
+            }
+        } else {
+            if (cGUIUtility::isSalon(mEdit)) {
+                reserveFlow(3u, force);
+                mSetFlow = 41;
+            } else {
+                reserveFlow(0u, force);
+                mSetFlow = 31;
+            }
+        }
+    } else {
+        if (proc == PR_END) {
+            if (cGUIUtility::isSalon(mEdit)) {
+                reserveFlow(5u, force);
+            } else {
+                reserveFlow(2u, force);
+            }
+            mSetFlow = 2;
+        } else {
+            if (proc == PR_GP_SHOP) {
+                if (cGUIUtility::isSalon(mEdit)) {
+                    reserveFlow(3u, force);
+                    mSetFlow = 41;
+                } else {
+                    reserveFlow(0u, force);
+                    mSetFlow = 31;
+                }
+            }
+        }
+    }
+    return true;
 }
 
-__attribute__((weak)) s32 uGUICharacterEdit::getVPos(s32 idx) const {
-    DDON_STUB("uGUICharacterEdit::getVPos")
-    return {};
+s32 uGUICharacterEdit::getVPos(s32 idx) const {
+    bool v0_0;
+    s32 v0_1;
+    if (idx != 11) {
+        v0_0 = false;
+        v0_1 = idx;
+    } else {
+        v0_0 = mProc == PR_MAX;
+        v0_1 = mProc;
+    }
+    s32 v2_4;
+    if (mVCtrlPtrArray.elems[(static_cast<unsigned int>(v0_1) <= 10) ? static_cast<unsigned int>(v0_1) : 0u] == nullptr) {
+        v2_4 = 0;
+    } else {
+        unsigned int v1_1;
+        if (!v0_0) {
+            v1_1 = v0_1;
+        } else {
+            v1_1 = mProc;
+        }
+        v2_4 = mVCtrlPtrArray.elems[(v1_1 <= 10u) ? v1_1 : 0u]->cControl::getCurrentPos();
+    }
+    if (v0_1 != 0) {
+        return v2_4;
+    }
+    nCharacterEdit::CATE v4_0;
+    if (v2_4 >= static_cast<int>(mIndexArray.mLength)) {
+        v4_0 = nCharacterEdit::CATE_MAX;
+    } else {
+        v4_0 = mIndexArray[static_cast<unsigned int>(v2_4)]->mCategory;
+    }
+    return static_cast<s32>(v4_0);
 }
 
 bool uGUICharacterEdit::isFlowAnimEnd() {
@@ -277,19 +421,182 @@ MT_CTSTR uGUICharacterEdit::getNameFromCategory(nCharacterEdit::CATE cate) {
     }
 }
 
-__attribute__((weak)) void uGUICharacterEdit::setFirstName(MT_CTSTR name) {
-    DDON_STUB("uGUICharacterEdit::setFirstName")
-    /* stub */
+void uGUICharacterEdit::setFirstName(MT_CTSTR name) {
+    mFirstName = name;
+    setLeftTopUserName(mFirstName, mLastName);
+    if (mpCharacterEdit != nullptr) {
+        mpCharacterEdit->setFirstName(name);
+    }
 }
 
-__attribute__((weak)) void uGUICharacterEdit::setLastName(MT_CTSTR name) {
-    DDON_STUB("uGUICharacterEdit::setLastName")
-    /* stub */
+void uGUICharacterEdit::setLastName(MT_CTSTR name) {
+    mLastName = name;
+    setLeftTopUserName(mFirstName, mLastName);
+    if (mpCharacterEdit != nullptr) {
+        mpCharacterEdit->setLastName(name);
+    }
 }
 
-__attribute__((weak)) MT_CTSTR uGUICharacterEdit::getHelpMessage() {
-    DDON_STUB("uGUICharacterEdit::getHelpMessage")
-    return {};
+MT_CTSTR uGUICharacterEdit::getHelpMessage() {
+    if (mVCtrlPtrArray.elems[0] != nullptr) {
+        if (mVCtrlPtrArray.elems[0]->cControl::getCurrentPos() < static_cast<int>(mIndexArray.mLength)) {
+            switch (static_cast<cIndex*>(mIndexArray.mpArray[static_cast<unsigned int>(mVCtrlPtrArray.elems[0]->cControl::getCurrentPos())])->mCategory) {
+                case nCharacterEdit::CATE_NAME:
+                {
+                    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[1], 0u);
+                }
+                case nCharacterEdit::CATE_SEX:
+                {
+                    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[1], 1u);
+                }
+                case nCharacterEdit::CATE_PRISET:
+                {
+                    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[1], 2u);
+                }
+                case nCharacterEdit::CATE_FACE:
+                {
+                    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[1], 3u);
+                }
+                case nCharacterEdit::CATE_HAIR:
+                {
+                    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[1], 4u);
+                }
+                case nCharacterEdit::CATE_FACE_RINKAKU:
+                {
+                    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[1], 5u);
+                }
+                case nCharacterEdit::CATE_EYE:
+                {
+                    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[1], 6u);
+                }
+                case nCharacterEdit::CATE_EYEBROW:
+                {
+                    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[1], 7u);
+                }
+                case nCharacterEdit::CATE_NOSE:
+                {
+                    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[1], 8u);
+                }
+                case nCharacterEdit::CATE_MOUSE:
+                {
+                    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[1], 9u);
+                }
+                case nCharacterEdit::CATE_EAR:
+                {
+                    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[1], 10u);
+                }
+                case nCharacterEdit::CATE_MAKE:
+                {
+                    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[1], 11u);
+                }
+                case nCharacterEdit::CATE_COLOR:
+                {
+                    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[1], 12u);
+                }
+                case nCharacterEdit::CATE_BODY:
+                {
+                    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[1], 13u);
+                }
+                case nCharacterEdit::CATE_VOICE:
+                {
+                    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[1], 14u);
+                }
+                case nCharacterEdit::CATE_PERSONAL:
+                {
+                    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[1], 15u);
+                }
+                case nCharacterEdit::CATE_VOICE_FREQUENTLY:
+                {
+                    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[1], 16u);
+                }
+                default:
+                {
+                    return "";
+                }
+            }
+        } else {
+            return "";
+        }
+    } else {
+        if (static_cast<int>(mIndexArray.mLength) > 0) {
+            switch (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*mIndexArray.mpArray) + 8)) {
+                case 0:
+                {
+                    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[1], 0u);
+                }
+                case 1:
+                {
+                    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[1], 1u);
+                }
+                case 2:
+                {
+                    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[1], 2u);
+                }
+                case 3:
+                {
+                    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[1], 3u);
+                }
+                case 4:
+                {
+                    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[1], 4u);
+                }
+                case 5:
+                {
+                    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[1], 5u);
+                }
+                case 6:
+                {
+                    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[1], 6u);
+                }
+                case 7:
+                {
+                    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[1], 7u);
+                }
+                case 8:
+                {
+                    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[1], 8u);
+                }
+                case 9:
+                {
+                    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[1], 9u);
+                }
+                case 10:
+                {
+                    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[1], 10u);
+                }
+                case 11:
+                {
+                    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[1], 11u);
+                }
+                case 12:
+                {
+                    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[1], 12u);
+                }
+                case 13:
+                {
+                    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[1], 13u);
+                }
+                case 14:
+                {
+                    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[1], 14u);
+                }
+                case 15:
+                {
+                    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[1], 15u);
+                }
+                case 16:
+                {
+                    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[1], 16u);
+                }
+                default:
+                {
+                    return "";
+                }
+            }
+        } else {
+            return "";
+        }
+    }
 }
 
 __attribute__((weak)) void uGUICharacterEdit::changeHelpMessage() {
@@ -297,9 +604,14 @@ __attribute__((weak)) void uGUICharacterEdit::changeHelpMessage() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUICharacterEdit::setLeftTopUserName(MT_CTSTR pFirstName, MT_CTSTR pLastName) {
-    DDON_STUB("uGUICharacterEdit::setLeftTopUserName")
-    /* stub */
+void uGUICharacterEdit::setLeftTopUserName(MT_CTSTR pFirstName, MT_CTSTR pLastName) {
+    if (mObj.msg_name_m_txt == nullptr) {
+        return;
+    }
+    mObj.msg_name_m_txt->mMsgAttr = mObj.msg_name_m_txt->mMsgAttr & 0xFFFFFFF7u;
+    MtStringEx<128> tmp;
+    tmp.format("%s %s", pFirstName, pLastName);
+    setObjectMessage(static_cast<cGUIObject*>(mObj.msg_name_m_txt), &tmp.mStr[0], 0u, false);
 }
 
 __attribute__((weak)) void uGUICharacterEdit::callbackApplyUndoRedo(cUndoData& undoData, bool isUndo) {
@@ -307,9 +619,12 @@ __attribute__((weak)) void uGUICharacterEdit::callbackApplyUndoRedo(cUndoData& u
     /* stub */
 }
 
-__attribute__((weak)) void uGUICharacterEdit::registUndoRedo(cUndoData& undoData) {
-    DDON_STUB("uGUICharacterEdit::registUndoRedo")
-    /* stub */
+void uGUICharacterEdit::registUndoRedo(cUndoData& undoData) {
+    undoData.mVoicePitches.copy(mVoicePitches);
+    if (undoData.mpEditParam != nullptr) {
+        undoData.mpEditParam->mVoice = mVoiceSaveIdx;
+        undoData.mpEditParam->mVoicePitch = static_cast<s32>(mVoiceSavePitch);
+    }
 }
 
 void uGUICharacterEdit::callbackResetUndoRedo() {
@@ -329,7 +644,6 @@ __attribute__((weak)) void uGUICharacterEdit::resetVoiceIdx() {
 }
 
 s32 uGUICharacterEdit::getEditImageOffset(nCharacterEdit::EDIT_TYPE type, u32 index) const {
-    // Approximate from the ELF
     if (static_cast<int>(type) <= 44) {
         if (static_cast<int>(type) <= 31) {
             if (static_cast<int>(type) <= 19) {
@@ -378,7 +692,7 @@ s32 uGUICharacterEdit::getEditImageOffset(nCharacterEdit::EDIT_TYPE type, u32 in
     }
 }
 
-__attribute__((weak)) void uGUICharacterEdit::updateGpUI() {
+void uGUICharacterEdit::updateGpUI() {
     if (mObj.msg_stone_m_number != nullptr) {
         MtString str;
         cGUIUtility::makeNumberString(str, static_cast<s32>(sItemManager::getInstance()->getGp()), false);
@@ -386,14 +700,28 @@ __attribute__((weak)) void uGUICharacterEdit::updateGpUI() {
     }
 }
 
-__attribute__((weak)) void uGUICharacterEdit::saveEquipIcon() {
-    DDON_STUB("uGUICharacterEdit::saveEquipIcon")
-    /* stub */
+void uGUICharacterEdit::saveEquipIcon() {
+    if (mpCharacterEdit == nullptr) {
+        return;
+    }
+    u32 length = mListEquipArray.length();
+    for (u32 i = 0; i < length; i++) {
+        nCharacterEdit::stEquipIconCash cash;
+        cash.mIsLeft = mListEquipArray[i]->mIsLeft;
+        mpCharacterEdit->saveEquipIconInfo(cash, i);
+    }
 }
 
-__attribute__((weak)) void uGUICharacterEdit::saveStageIcon() {
-    DDON_STUB("uGUICharacterEdit::saveStageIcon")
-    /* stub */
+void uGUICharacterEdit::saveStageIcon() {
+    if (mpCharacterEdit == nullptr) {
+        return;
+    }
+    u32 length = mListStageArray.length();
+    for (u32 i = 0; i < length; i++) {
+        nCharacterEdit::stStageIconCash cash;
+        cash.mIsLeft = mListStageArray[i]->mIsLeft;
+        mpCharacterEdit->saveStageIconInfo(cash, i);
+    }
 }
 
 __attribute__((weak)) void uGUICharacterEdit::loadEquipIcon() {
@@ -421,9 +749,29 @@ __attribute__((weak)) void uGUICharacterEdit::updateStageEquipList() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUICharacterEdit::updateChargeIcon() {
-    DDON_STUB("uGUICharacterEdit::updateChargeIcon")
-    /* stub */
+void uGUICharacterEdit::updateChargeIcon() {
+    const bool isSalon = cGUIUtility::isSalon(mEdit);
+    if (isSalon) {
+        for (s32 i = 0; i < static_cast<s32>(mMainListArray.size()); i++) {
+            EDIT_UPDATE_TYPE updateType = EDIT_UPDATE_NONE;
+            if (i < static_cast<s32>(mIndexArray.size())) {
+                updateType = checkUpdateCategory(mIndexArray[i]->mCategory);
+            }
+            switch (updateType) {
+            case EDIT_UPDATE_NONE:
+                cGUIUtility::setVisible(mMainListArray[i]->mpUpdate, false);
+                break;
+            case EDIT_UPDATE_FREE:
+                cGUIUtility::setVisible(mMainListArray[i]->mpUpdate, true);
+                cGUIUtility::setCurrentFrame(mMainListArray[i]->mpUpdate, 1.0f, true);
+                break;
+            case EDIT_UPDATE_CHARGE:
+                cGUIUtility::setVisible(mMainListArray[i]->mpUpdate, true);
+                cGUIUtility::setCurrentFrame(mMainListArray[i]->mpUpdate, 0.0f, true);
+                break;
+            }
+        }
+    }
 }
 
 rSoundRequest* uGUICharacterEdit::getSoundRes() {
@@ -438,9 +786,17 @@ void uGUICharacterEdit::releaseOpenParts() {
     mpOpenParts = nullptr;
 }
 
-__attribute__((weak)) void uGUICharacterEdit::updateParts() {
-    DDON_STUB("uGUICharacterEdit::updateParts")
-    /* stub */
+void uGUICharacterEdit::updateParts() {
+    setPartsVisibleAll(false, mpPartsArray);
+    s32 num = 0;
+    getVisiblePartsNum(mpPartsArray, num);
+    if (mVCtrlPtrArray[1] != nullptr) {
+        mVCtrlPtrArray[1]->resetItemNum(num > 0 ? num : 1, nullptr, mVCtrlPtrArray[1]->mCurrentPos);
+    }
+    updateParts(mpPartsArray, 0, 0);
+    if (mBuildAfterFrame < 100) {
+        mBuildAfterFrame++;
+    }
 }
 
 __attribute__((weak)) s32 uGUICharacterEdit::updateParts(uGUICharaEditPartsWrap::cPartsBase* pBase, s32 initY, s32 floor) {
@@ -448,9 +804,48 @@ __attribute__((weak)) s32 uGUICharacterEdit::updateParts(uGUICharaEditPartsWrap:
     return {};
 }
 
-__attribute__((weak)) void uGUICharacterEdit::focusParts(uGUICharaEditPartsWrap::cPartsBase* pBase, s32& num, s32 focusNum) {
-    DDON_STUB("uGUICharacterEdit::focusParts")
-    /* stub */
+void uGUICharacterEdit::focusParts(uGUICharaEditPartsWrap::cPartsBase* pBase, s32& num, s32 focusNum) {
+    if (pBase == nullptr) {
+        return;
+    }
+    for (s32 i = 0; i < static_cast<s32>(pBase->mChildArray.length()); i++) {
+        uGUICharaEditPartsWrap::cPartsBase* p = pBase->mChildArray[i];
+        if (p == nullptr) {
+            continue;
+        }
+        if (p->isCanFocus()) {
+            bool focus = (num == focusNum);
+            if (mpOpenParts != nullptr) {
+                focus = false;
+                if (static_cast<s32>(mpOpenParts->mChildArray.length()) > 0) {
+                    uGUICharaEditPartsWrap::cPartsBase* pFocusParts = mpOpenParts->mChildArray[0];
+                    if (pFocusParts != nullptr && static_cast<s32>(pFocusParts->mChildArray.length()) > 0) {
+                        focus = (pFocusParts->mChildArray[0] == p);
+                    }
+                }
+            }
+            bool oldFocus = p->isFocus();
+            p->setFocus(focus);
+            if (focus) {
+                if (focus != p->isOldFocus()) {
+                    p->evChangeFocus(mDir, true);
+                }
+            } else {
+                if (focus != p->isOldFocus()) {
+                    p->evChangeFocus(mDir, false);
+                }
+            }
+            if (focus) {
+                if (p->getCtrl() == nullptr && isWindowActive()) {
+                    setPointerPosReq(p->getPointerPos(this));
+                }
+            }
+            num++;
+        }
+        if (!p->mIsClose) {
+            focusParts(p, num, focusNum);
+        }
+    }
 }
 
 __attribute__((weak)) void uGUICharacterEdit::setPartsVisibleAll(bool b, uGUICharaEditPartsWrap::cPartsBase* pBase) {
@@ -459,7 +854,6 @@ __attribute__((weak)) void uGUICharacterEdit::setPartsVisibleAll(bool b, uGUICha
 }
 
 void uGUICharacterEdit::deleteParts(uGUICharaEditPartsWrap::cPartsBase* pBase, bool first) {
-    // Approximate from the ELF
     if (pBase == nullptr) {
         return;
     }
@@ -488,7 +882,6 @@ void uGUICharacterEdit::deleteParts(uGUICharaEditPartsWrap::cPartsBase* pBase, b
 }
 
 s32 uGUICharacterEdit::getPartsOffsetY(uGUICharaEditPartsWrap::cPartsBase* pBase) {
-    // Approximate from the ELF
     if (pBase != nullptr) {
         const u32 id = pBase->getDTI().getID();
         if (id == uGUICharaEditPartsWrap::cPartsRadioButton::DTI.mID) {
@@ -584,7 +977,6 @@ __attribute__((weak)) uGUICharaEditPartsWrap::cPartsMyName* uGUICharacterEdit::c
 }
 
 s32 uGUICharacterEdit::getSliderPosFromVal(nCharacterEdit::EDIT_TYPE type, u32 div) {
-    // Approximate from the ELF
     uCharacterEdit* t0 = mpCharacterEdit;
     if (t0 != nullptr) {
         if (div != 0) {
@@ -684,9 +1076,65 @@ __attribute__((weak)) void uGUICharacterEdit::setUpEquipStageList() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUICharacterEdit::moveInput() {
-    DDON_STUB("uGUICharacterEdit::moveInput")
-    /* stub */
+void uGUICharacterEdit::moveInput() {
+    if (!manageEnv() || mIsChangeScr) {
+        return;
+    }
+    switch (mProc) {
+    case PR_MAIN:
+        getVControl(PR_MAIN)->execute();
+        if (mpBottunCtrl_StageSub != nullptr) {
+            mpBottunCtrl_StageSub->execute();
+        }
+        if (mpBottunCtrl_EquipSub != nullptr) {
+            mpBottunCtrl_EquipSub->execute();
+        }
+        break;
+    case PR_SUB:
+        if (mpOpenParts != nullptr) {
+            mpOpenParts->moveInputParts();
+            getVControl(PR_MAX)->execute();
+        } else {
+            moveInputParts();
+            getVControl(PR_MAX)->execute();
+            if (mpBottunCtrl_PrMain != nullptr) {
+                mpBottunCtrl_PrMain->execute();
+            }
+            if (!mIsNameInput_move) {
+                if (mpOpenParts == nullptr) {
+                    if (mpBottunCtrl_StageSub != nullptr) {
+                        mpBottunCtrl_StageSub->execute();
+                    }
+                    if (mpBottunCtrl_EquipSub != nullptr) {
+                        mpBottunCtrl_EquipSub->execute();
+                    }
+                }
+            }
+        }
+        break;
+    case PR_SELECT_STAGE:
+        if (mpOpenParts == nullptr) {
+            getVControl(PR_SELECT_STAGE)->execute();
+        }
+        if (mpBottunCtrl_StageSub != nullptr) {
+            mpBottunCtrl_StageSub->execute();
+        }
+        break;
+    case PR_SELECT_EQUIP:
+        if (mpOpenParts == nullptr) {
+            getVControl(PR_SELECT_EQUIP)->execute();
+        }
+        if (mpBottunCtrl_EquipSub != nullptr) {
+            mpBottunCtrl_EquipSub->execute();
+        }
+        break;
+    default:
+        getVControl(PR_MAX)->execute();
+        break;
+    }
+    if (mpBottunCtrl_Camera != nullptr) {
+        mpBottunCtrl_Camera->execute();
+    }
 }
 
 __attribute__((weak)) void uGUICharacterEdit::moveEvent() {
@@ -694,9 +1142,44 @@ __attribute__((weak)) void uGUICharacterEdit::moveEvent() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUICharacterEdit::moveInputPad() {
-    DDON_STUB("uGUICharacterEdit::moveInputPad")
-    /* stub */
+void uGUICharacterEdit::moveInputPad() {
+    if (!manageEnv() || mIsChangeScr) {
+        return;
+    }
+    switch (mProc) {
+    case PR_SELECT_STAGE: {
+        bool isKeyBordRel = sInputManager::getInstance()->getCustomKeyRelease(nKeyCustom::KEY_CUSTOM_UI_DECIDE, 0) != 0;
+        if (!isKeyBordRel) {
+            isKeyBordRel = sInputManager::getInstance()->getCustomKeyRelease(nKeyCustom::KEY_CUSTOM_UI_CANCEL, 0) != 0;
+        }
+        bool isUpdate = false;
+        if (sInputManager::getInstance()->getCustomKeyRelease(nKeyCustom::KEY_CUSTOM_UI_RT, 0) || isKeyBordRel) {
+            isUpdate = true;
+        }
+        if (isUpdate) {
+            evInputCloseStageList(false);
+            setProc(mProcOld, false, false);
+        }
+        break;
+    }
+    case PR_SELECT_EQUIP: {
+        bool isKeyBordRel = sInputManager::getInstance()->getCustomKeyRelease(nKeyCustom::KEY_CUSTOM_UI_DECIDE, 0) != 0;
+        if (!isKeyBordRel) {
+            isKeyBordRel = sInputManager::getInstance()->getCustomKeyRelease(nKeyCustom::KEY_CUSTOM_UI_CANCEL, 0) != 0;
+        }
+        bool isUpdate = false;
+        if (sInputManager::getInstance()->getCustomKeyRelease(nKeyCustom::KEY_CUSTOM_UI_LT, 0) || isKeyBordRel) {
+            isUpdate = true;
+        }
+        if (isUpdate) {
+            evInputCloseEquipList(false);
+            setProc(mProcOld, false, false);
+        }
+        break;
+    }
+    default:
+        break;
+    }
 }
 
 void uGUICharacterEdit::setInputEventWrap(u32 inputEvent) {
@@ -728,14 +1211,571 @@ __attribute__((weak)) void uGUICharacterEdit::updateWait() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUICharacterEdit::updateExit() {
-    DDON_STUB("uGUICharacterEdit::updateExit")
-    /* stub */
+void uGUICharacterEdit::updateExit() {
+    static_cast<sCameraExt*>(sCamera::getInstance())->gcfOff(sCameraExt::GCF_NO_CTRL_EDIT);
+    if ((mAttr & 1u) == 0) {
+        end();
+    }
 }
 
-__attribute__((weak)) void uGUICharacterEdit::moveDialog() {
-    DDON_STUB("uGUICharacterEdit::moveDialog")
-    /* stub */
+void uGUICharacterEdit::moveDialog() {
+    switch (mEditDialogRno) {
+        case EDIT_DIALOG_INIT:
+        {
+            if (mpGUISystemMsg == nullptr) {
+                if (static_cast<unsigned int>(mEdit - 3) > 1) {
+                    if (static_cast<unsigned int>(mEdit - 1) > 1) {
+                        if ((mpGUISystemMsg = cGUIUtility::reqDialog(nGUIExt::DIALOG_TYPE_NORMAL, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[2], 23u), 0, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), false)) == nullptr) {
+                            if (mProc != PR_MAIN) {
+                                mProcOld = mProc;
+                                mProc = PR_MAIN;
+                                mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUICharacterEdit::updateInit2);
+                                mSetFlow = 1;
+                                if (cGUIUtility::isSalon(mEdit)) {
+                                    reserveFlow(3u, false);
+                                    mSetFlow = 41;
+                                    mEditDialogRno = EDIT_DIALOG_WAIT_NAME;
+                                } else {
+                                    reserveFlow(0u, false);
+                                    mSetFlow = 31;
+                                    mEditDialogRno = EDIT_DIALOG_WAIT_NAME;
+                                }
+                            } else {
+                                mEditDialogRno = EDIT_DIALOG_WAIT_NAME;
+                            }
+                        } else {
+                            mEditDialogRno = EDIT_DIALOG_WAIT_NAME;
+                        }
+                    } else {
+                        if (static_cast<sGUIExt*>(sGUI::getInstance())->checkEditNameType(mFirstName.ptr(), mLastName.ptr(), mEdit) != nCharacterEdit::NAME_CHECK_OK) {
+                            if ((mpGUISystemMsg = cGUIUtility::reqDialog(nGUIExt::DIALOG_TYPE_NORMAL, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[2], 23u), 0, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), false)) == nullptr) {
+                                if (mProc != PR_MAIN) {
+                                    mProcOld = mProc;
+                                    mProc = PR_MAIN;
+                                    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUICharacterEdit::updateInit2);
+                                    mSetFlow = 1;
+                                    if (cGUIUtility::isSalon(mEdit)) {
+                                        reserveFlow(3u, false);
+                                        mSetFlow = 41;
+                                        mEditDialogRno = EDIT_DIALOG_WAIT_NAME;
+                                    } else {
+                                        reserveFlow(0u, false);
+                                        mSetFlow = 31;
+                                        mEditDialogRno = EDIT_DIALOG_WAIT_NAME;
+                                    }
+                                } else {
+                                    mEditDialogRno = EDIT_DIALOG_WAIT_NAME;
+                                }
+                            } else {
+                                mEditDialogRno = EDIT_DIALOG_WAIT_NAME;
+                            }
+                        } else {
+                            MT_CTSTR t0 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[2], 12u);
+                            MT_CTSTR decideMsg = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[2], 3u);
+                            MT_CTSTR cancelMsg = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[2], 6u);
+                            if (!cGUIUtility::isSalon(mEdit)) {
+                                uGUISystemMsg* t1 = cGUIUtility::reqDialog(nGUIExt::DIALOG_TYPE_NORMAL, t0, 1, decideMsg, cancelMsg, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), false);
+                                if ((mpGUISystemMsg = t1) != nullptr) {
+                                    t1->setSE(nGUIExt::TRG_DECIDE, 0u, static_cast<rSoundRequest*>(nullptr));
+                                } else {
+                                    if (mProc == PR_MAIN) {
+                                        t1->setSE(nGUIExt::TRG_DECIDE, 0u, static_cast<rSoundRequest*>(nullptr));
+                                    } else {
+                                        mProcOld = mProc;
+                                        mProc = PR_MAIN;
+                                        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUICharacterEdit::updateInit2);
+                                        mSetFlow = 1;
+                                        if (cGUIUtility::isSalon(mEdit)) {
+                                            reserveFlow(3u, false);
+                                            mSetFlow = 41;
+                                            mpGUISystemMsg->setSE(nGUIExt::TRG_DECIDE, 0u, static_cast<rSoundRequest*>(nullptr));
+                                        } else {
+                                            reserveFlow(0u, false);
+                                            mSetFlow = 31;
+                                            mpGUISystemMsg->setSE(nGUIExt::TRG_DECIDE, 0u, static_cast<rSoundRequest*>(nullptr));
+                                        }
+                                    }
+                                }
+                            } else {
+                                uGUISystemMsg* t1 = cGUIUtility::reqDialog(nGUIExt::DIALOG_TYPE_NORMAL, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[2], 12u), 1, decideMsg, cancelMsg, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), false);
+                                if ((mpGUISystemMsg = t1) != nullptr) {
+                                    t1->setSE(nGUIExt::TRG_DECIDE, 0u, static_cast<rSoundRequest*>(nullptr));
+                                } else {
+                                    if (mProc == PR_MAIN) {
+                                        t1->setSE(nGUIExt::TRG_DECIDE, 0u, static_cast<rSoundRequest*>(nullptr));
+                                    } else {
+                                        mProcOld = mProc;
+                                        mProc = PR_MAIN;
+                                        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUICharacterEdit::updateInit2);
+                                        mSetFlow = 1;
+                                        if (cGUIUtility::isSalon(mEdit)) {
+                                            reserveFlow(3u, false);
+                                            mSetFlow = 41;
+                                            mpGUISystemMsg->setSE(nGUIExt::TRG_DECIDE, 0u, static_cast<rSoundRequest*>(nullptr));
+                                        } else {
+                                            reserveFlow(0u, false);
+                                            mSetFlow = 31;
+                                            mpGUISystemMsg->setSE(nGUIExt::TRG_DECIDE, 0u, static_cast<rSoundRequest*>(nullptr));
+                                        }
+                                    }
+                                }
+                            }
+                            mEditDialogRno = EDIT_DIALOG_WAIT_EDIT;
+                        }
+                    }
+                } else {
+                    MT_CTSTR t0 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[2], 12u);
+                    MT_CTSTR decideMsg = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[2], 3u);
+                    MT_CTSTR cancelMsg = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[2], 6u);
+                    if (!cGUIUtility::isSalon(mEdit)) {
+                        uGUISystemMsg* t1 = cGUIUtility::reqDialog(nGUIExt::DIALOG_TYPE_NORMAL, t0, 1, decideMsg, cancelMsg, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), false);
+                        if ((mpGUISystemMsg = t1) != nullptr) {
+                            t1->setSE(nGUIExt::TRG_DECIDE, 0u, static_cast<rSoundRequest*>(nullptr));
+                        } else {
+                            if (mProc == PR_MAIN) {
+                                t1->setSE(nGUIExt::TRG_DECIDE, 0u, static_cast<rSoundRequest*>(nullptr));
+                            } else {
+                                mProcOld = mProc;
+                                mProc = PR_MAIN;
+                                mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUICharacterEdit::updateInit2);
+                                mSetFlow = 1;
+                                if (cGUIUtility::isSalon(mEdit)) {
+                                    reserveFlow(3u, false);
+                                    mSetFlow = 41;
+                                    mpGUISystemMsg->setSE(nGUIExt::TRG_DECIDE, 0u, static_cast<rSoundRequest*>(nullptr));
+                                } else {
+                                    reserveFlow(0u, false);
+                                    mSetFlow = 31;
+                                    mpGUISystemMsg->setSE(nGUIExt::TRG_DECIDE, 0u, static_cast<rSoundRequest*>(nullptr));
+                                }
+                            }
+                        }
+                    } else {
+                        uGUISystemMsg* t1 = cGUIUtility::reqDialog(nGUIExt::DIALOG_TYPE_NORMAL, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[2], 12u), 1, decideMsg, cancelMsg, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), false);
+                        if ((mpGUISystemMsg = t1) != nullptr) {
+                            t1->setSE(nGUIExt::TRG_DECIDE, 0u, static_cast<rSoundRequest*>(nullptr));
+                        } else {
+                            if (mProc == PR_MAIN) {
+                                t1->setSE(nGUIExt::TRG_DECIDE, 0u, static_cast<rSoundRequest*>(nullptr));
+                            } else {
+                                mProcOld = mProc;
+                                mProc = PR_MAIN;
+                                mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUICharacterEdit::updateInit2);
+                                mSetFlow = 1;
+                                if (cGUIUtility::isSalon(mEdit)) {
+                                    reserveFlow(3u, false);
+                                    mSetFlow = 41;
+                                    mpGUISystemMsg->setSE(nGUIExt::TRG_DECIDE, 0u, static_cast<rSoundRequest*>(nullptr));
+                                } else {
+                                    reserveFlow(0u, false);
+                                    mSetFlow = 31;
+                                    mpGUISystemMsg->setSE(nGUIExt::TRG_DECIDE, 0u, static_cast<rSoundRequest*>(nullptr));
+                                }
+                            }
+                        }
+                    }
+                    mEditDialogRno = EDIT_DIALOG_WAIT_EDIT;
+                }
+            } else {
+                mpGUISystemMsg->kill();
+                mpGUISystemMsg = nullptr;
+                if (static_cast<unsigned int>(mEdit - 3) > 1) {
+                    if (static_cast<unsigned int>(mEdit - 1) > 1) {
+                        if ((mpGUISystemMsg = cGUIUtility::reqDialog(nGUIExt::DIALOG_TYPE_NORMAL, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[2], 23u), 0, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), false)) == nullptr) {
+                            if (mProc != PR_MAIN) {
+                                mProcOld = mProc;
+                                mProc = PR_MAIN;
+                                mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUICharacterEdit::updateInit2);
+                                mSetFlow = 1;
+                                if (cGUIUtility::isSalon(mEdit)) {
+                                    reserveFlow(3u, false);
+                                    mSetFlow = 41;
+                                    mEditDialogRno = EDIT_DIALOG_WAIT_NAME;
+                                } else {
+                                    reserveFlow(0u, false);
+                                    mSetFlow = 31;
+                                    mEditDialogRno = EDIT_DIALOG_WAIT_NAME;
+                                }
+                            } else {
+                                mEditDialogRno = EDIT_DIALOG_WAIT_NAME;
+                            }
+                        } else {
+                            mEditDialogRno = EDIT_DIALOG_WAIT_NAME;
+                        }
+                    } else {
+                        if (static_cast<sGUIExt*>(sGUI::getInstance())->checkEditNameType(mFirstName.ptr(), mLastName.ptr(), mEdit) != nCharacterEdit::NAME_CHECK_OK) {
+                            if ((mpGUISystemMsg = cGUIUtility::reqDialog(nGUIExt::DIALOG_TYPE_NORMAL, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[2], 23u), 0, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), false)) == nullptr) {
+                                if (mProc != PR_MAIN) {
+                                    mProcOld = mProc;
+                                    mProc = PR_MAIN;
+                                    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUICharacterEdit::updateInit2);
+                                    mSetFlow = 1;
+                                    if (cGUIUtility::isSalon(mEdit)) {
+                                        reserveFlow(3u, false);
+                                        mSetFlow = 41;
+                                        mEditDialogRno = EDIT_DIALOG_WAIT_NAME;
+                                    } else {
+                                        reserveFlow(0u, false);
+                                        mSetFlow = 31;
+                                        mEditDialogRno = EDIT_DIALOG_WAIT_NAME;
+                                    }
+                                } else {
+                                    mEditDialogRno = EDIT_DIALOG_WAIT_NAME;
+                                }
+                            } else {
+                                mEditDialogRno = EDIT_DIALOG_WAIT_NAME;
+                            }
+                        } else {
+                            MT_CTSTR t0 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[2], 12u);
+                            MT_CTSTR decideMsg = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[2], 3u);
+                            MT_CTSTR cancelMsg = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[2], 6u);
+                            if (!cGUIUtility::isSalon(mEdit)) {
+                                uGUISystemMsg* t1 = cGUIUtility::reqDialog(nGUIExt::DIALOG_TYPE_NORMAL, t0, 1, decideMsg, cancelMsg, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), false);
+                                if ((mpGUISystemMsg = t1) != nullptr) {
+                                    t1->setSE(nGUIExt::TRG_DECIDE, 0u, static_cast<rSoundRequest*>(nullptr));
+                                } else {
+                                    if (mProc == PR_MAIN) {
+                                        t1->setSE(nGUIExt::TRG_DECIDE, 0u, static_cast<rSoundRequest*>(nullptr));
+                                    } else {
+                                        mProcOld = mProc;
+                                        mProc = PR_MAIN;
+                                        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUICharacterEdit::updateInit2);
+                                        mSetFlow = 1;
+                                        if (cGUIUtility::isSalon(mEdit)) {
+                                            reserveFlow(3u, false);
+                                            mSetFlow = 41;
+                                            mpGUISystemMsg->setSE(nGUIExt::TRG_DECIDE, 0u, static_cast<rSoundRequest*>(nullptr));
+                                        } else {
+                                            reserveFlow(0u, false);
+                                            mSetFlow = 31;
+                                            mpGUISystemMsg->setSE(nGUIExt::TRG_DECIDE, 0u, static_cast<rSoundRequest*>(nullptr));
+                                        }
+                                    }
+                                }
+                            } else {
+                                uGUISystemMsg* t1 = cGUIUtility::reqDialog(nGUIExt::DIALOG_TYPE_NORMAL, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[2], 12u), 1, decideMsg, cancelMsg, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), false);
+                                if ((mpGUISystemMsg = t1) != nullptr) {
+                                    t1->setSE(nGUIExt::TRG_DECIDE, 0u, static_cast<rSoundRequest*>(nullptr));
+                                } else {
+                                    if (mProc == PR_MAIN) {
+                                        t1->setSE(nGUIExt::TRG_DECIDE, 0u, static_cast<rSoundRequest*>(nullptr));
+                                    } else {
+                                        mProcOld = mProc;
+                                        mProc = PR_MAIN;
+                                        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUICharacterEdit::updateInit2);
+                                        mSetFlow = 1;
+                                        if (cGUIUtility::isSalon(mEdit)) {
+                                            reserveFlow(3u, false);
+                                            mSetFlow = 41;
+                                            mpGUISystemMsg->setSE(nGUIExt::TRG_DECIDE, 0u, static_cast<rSoundRequest*>(nullptr));
+                                        } else {
+                                            reserveFlow(0u, false);
+                                            mSetFlow = 31;
+                                            mpGUISystemMsg->setSE(nGUIExt::TRG_DECIDE, 0u, static_cast<rSoundRequest*>(nullptr));
+                                        }
+                                    }
+                                }
+                            }
+                            mEditDialogRno = EDIT_DIALOG_WAIT_EDIT;
+                        }
+                    }
+                } else {
+                    MT_CTSTR t0 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[2], 12u);
+                    MT_CTSTR decideMsg = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[2], 3u);
+                    MT_CTSTR cancelMsg = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[2], 6u);
+                    if (!cGUIUtility::isSalon(mEdit)) {
+                        uGUISystemMsg* t1 = cGUIUtility::reqDialog(nGUIExt::DIALOG_TYPE_NORMAL, t0, 1, decideMsg, cancelMsg, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), false);
+                        if ((mpGUISystemMsg = t1) != nullptr) {
+                            t1->setSE(nGUIExt::TRG_DECIDE, 0u, static_cast<rSoundRequest*>(nullptr));
+                        } else {
+                            if (mProc == PR_MAIN) {
+                                t1->setSE(nGUIExt::TRG_DECIDE, 0u, static_cast<rSoundRequest*>(nullptr));
+                            } else {
+                                mProcOld = mProc;
+                                mProc = PR_MAIN;
+                                mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUICharacterEdit::updateInit2);
+                                mSetFlow = 1;
+                                if (cGUIUtility::isSalon(mEdit)) {
+                                    reserveFlow(3u, false);
+                                    mSetFlow = 41;
+                                    mpGUISystemMsg->setSE(nGUIExt::TRG_DECIDE, 0u, static_cast<rSoundRequest*>(nullptr));
+                                } else {
+                                    reserveFlow(0u, false);
+                                    mSetFlow = 31;
+                                    mpGUISystemMsg->setSE(nGUIExt::TRG_DECIDE, 0u, static_cast<rSoundRequest*>(nullptr));
+                                }
+                            }
+                        }
+                    } else {
+                        uGUISystemMsg* t1 = cGUIUtility::reqDialog(nGUIExt::DIALOG_TYPE_NORMAL, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[2], 12u), 1, decideMsg, cancelMsg, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), false);
+                        if ((mpGUISystemMsg = t1) != nullptr) {
+                            t1->setSE(nGUIExt::TRG_DECIDE, 0u, static_cast<rSoundRequest*>(nullptr));
+                        } else {
+                            if (mProc == PR_MAIN) {
+                                t1->setSE(nGUIExt::TRG_DECIDE, 0u, static_cast<rSoundRequest*>(nullptr));
+                            } else {
+                                mProcOld = mProc;
+                                mProc = PR_MAIN;
+                                mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUICharacterEdit::updateInit2);
+                                mSetFlow = 1;
+                                if (cGUIUtility::isSalon(mEdit)) {
+                                    reserveFlow(3u, false);
+                                    mSetFlow = 41;
+                                    mpGUISystemMsg->setSE(nGUIExt::TRG_DECIDE, 0u, static_cast<rSoundRequest*>(nullptr));
+                                } else {
+                                    reserveFlow(0u, false);
+                                    mSetFlow = 31;
+                                    mpGUISystemMsg->setSE(nGUIExt::TRG_DECIDE, 0u, static_cast<rSoundRequest*>(nullptr));
+                                }
+                            }
+                        }
+                    }
+                    mEditDialogRno = EDIT_DIALOG_WAIT_EDIT;
+                }
+            }
+            break;
+        }
+        case EDIT_DIALOG_WAIT_NAME:
+        {
+            if (mpGUISystemMsg != nullptr) {
+                if (mpGUISystemMsg->mResult == RESULT_EXIT) {
+                    mpGUISystemMsg->kill();
+                    mpGUISystemMsg = nullptr;
+                    if (mProc != PR_MAIN) {
+                        mProcOld = mProc;
+                        mProc = PR_MAIN;
+                        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUICharacterEdit::updateInit2);
+                        mSetFlow = 1;
+                        if (cGUIUtility::isSalon(mEdit)) {
+                            reserveFlow(3u, false);
+                            mSetFlow = 41;
+                            mEditDialogRno = EDIT_DIALOG_END;
+                        } else {
+                            reserveFlow(0u, false);
+                            mSetFlow = 31;
+                            mEditDialogRno = EDIT_DIALOG_END;
+                        }
+                    } else {
+                        mEditDialogRno = EDIT_DIALOG_END;
+                    }
+                }
+            } else {
+                if (mProc != PR_MAIN) {
+                    mProcOld = mProc;
+                    mProc = PR_MAIN;
+                    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUICharacterEdit::updateInit2);
+                    mSetFlow = 1;
+                    if (cGUIUtility::isSalon(mEdit)) {
+                        reserveFlow(3u, false);
+                        mSetFlow = 41;
+                    } else {
+                        reserveFlow(0u, false);
+                        mSetFlow = 31;
+                    }
+                }
+            }
+            break;
+        }
+        case EDIT_DIALOG_WAIT_EDIT:
+        {
+            if (mpGUISystemMsg != nullptr) {
+                if (mpGUISystemMsg->mResult == RESULT_EXIT) {
+                    s32 choice = mpGUISystemMsg->getChoicePos(-1);
+                    if (choice == 1) {
+                        if (mProc == PR_MAIN) {
+                            static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 10u);
+                            if (mpGUISystemMsg == nullptr) {
+                                mEditDialogRno = EDIT_DIALOG_END;
+                            } else {
+                                mpGUISystemMsg->kill();
+                                mpGUISystemMsg = nullptr;
+                                mEditDialogRno = EDIT_DIALOG_END;
+                            }
+                        } else {
+                            mProcOld = mProc;
+                            mProc = PR_MAIN;
+                            mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUICharacterEdit::updateInit2);
+                            mSetFlow = 1;
+                            if (cGUIUtility::isSalon(mEdit)) {
+                                reserveFlow(3u, false);
+                                mSetFlow = 41;
+                                static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 10u);
+                                if (mpGUISystemMsg == nullptr) {
+                                    mEditDialogRno = EDIT_DIALOG_END;
+                                } else {
+                                    mpGUISystemMsg->kill();
+                                    mpGUISystemMsg = nullptr;
+                                    mEditDialogRno = EDIT_DIALOG_END;
+                                }
+                            } else {
+                                reserveFlow(0u, false);
+                                mSetFlow = 31;
+                                static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 10u);
+                                if (mpGUISystemMsg == nullptr) {
+                                    mEditDialogRno = EDIT_DIALOG_END;
+                                } else {
+                                    mpGUISystemMsg->kill();
+                                    mpGUISystemMsg = nullptr;
+                                    mEditDialogRno = EDIT_DIALOG_END;
+                                }
+                            }
+                        }
+                    } else {
+                        if (choice != 0) {
+                            if (mProc == PR_MAIN) {
+                                if (mpGUISystemMsg == nullptr) {
+                                    mEditDialogRno = EDIT_DIALOG_END;
+                                } else {
+                                    mpGUISystemMsg->kill();
+                                    mpGUISystemMsg = nullptr;
+                                    mEditDialogRno = EDIT_DIALOG_END;
+                                }
+                            } else {
+                                mProcOld = mProc;
+                                mProc = PR_MAIN;
+                                mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUICharacterEdit::updateInit2);
+                                mSetFlow = 1;
+                                if (cGUIUtility::isSalon(mEdit)) {
+                                    reserveFlow(3u, false);
+                                    mSetFlow = 41;
+                                    if (mpGUISystemMsg == nullptr) {
+                                        mEditDialogRno = EDIT_DIALOG_END;
+                                    } else {
+                                        mpGUISystemMsg->kill();
+                                        mpGUISystemMsg = nullptr;
+                                        mEditDialogRno = EDIT_DIALOG_END;
+                                    }
+                                } else {
+                                    reserveFlow(0u, false);
+                                    mSetFlow = 31;
+                                    if (mpGUISystemMsg == nullptr) {
+                                        mEditDialogRno = EDIT_DIALOG_END;
+                                    } else {
+                                        mpGUISystemMsg->kill();
+                                        mpGUISystemMsg = nullptr;
+                                        mEditDialogRno = EDIT_DIALOG_END;
+                                    }
+                                }
+                            }
+                        } else {
+                            mExitType = EXIT_TYPE_OK;
+                            if (mpCharacterEdit == nullptr) {
+                                static_cast<sSoundExt*>(sSound::getInstance())->requestSe(static_cast<rSoundRequest*>(nullptr), 5u, reinterpret_cast<uintptr>(this), 0u, static_cast<sSound::CALLBACK_FUNC>(nullptr), static_cast<void*>(nullptr));
+                                if (mProc == PR_END) {
+                                    if (mpGUISystemMsg == nullptr) {
+                                        mEditDialogRno = EDIT_DIALOG_END;
+                                    } else {
+                                        mpGUISystemMsg->kill();
+                                        mpGUISystemMsg = nullptr;
+                                        mEditDialogRno = EDIT_DIALOG_END;
+                                    }
+                                } else {
+                                    mProcOld = mProc;
+                                    mProc = PR_END;
+                                    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUICharacterEdit::updateInit2);
+                                    mSetFlow = 1;
+                                    if (cGUIUtility::isSalon(mEdit)) {
+                                        reserveFlow(5u, false);
+                                        mSetFlow = 2;
+                                        if (mpGUISystemMsg == nullptr) {
+                                            mEditDialogRno = EDIT_DIALOG_END;
+                                        } else {
+                                            mpGUISystemMsg->kill();
+                                            mpGUISystemMsg = nullptr;
+                                            mEditDialogRno = EDIT_DIALOG_END;
+                                        }
+                                    } else {
+                                        reserveFlow(2u, false);
+                                        mSetFlow = 2;
+                                        if (mpGUISystemMsg == nullptr) {
+                                            mEditDialogRno = EDIT_DIALOG_END;
+                                        } else {
+                                            mpGUISystemMsg->kill();
+                                            mpGUISystemMsg = nullptr;
+                                            mEditDialogRno = EDIT_DIALOG_END;
+                                        }
+                                    }
+                                }
+                            } else {
+                                static_cast<sSoundExt*>(sSound::getInstance())->requestSe(mpCharacterEdit->mpSndReqEdit, 5u, reinterpret_cast<uintptr>(this), 0u, static_cast<sSound::CALLBACK_FUNC>(nullptr), static_cast<void*>(nullptr));
+                                if (mProc == PR_END) {
+                                    if (mpGUISystemMsg == nullptr) {
+                                        mEditDialogRno = EDIT_DIALOG_END;
+                                    } else {
+                                        mpGUISystemMsg->kill();
+                                        mpGUISystemMsg = nullptr;
+                                        mEditDialogRno = EDIT_DIALOG_END;
+                                    }
+                                } else {
+                                    mProcOld = mProc;
+                                    mProc = PR_END;
+                                    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUICharacterEdit::updateInit2);
+                                    mSetFlow = 1;
+                                    if (cGUIUtility::isSalon(mEdit)) {
+                                        reserveFlow(5u, false);
+                                        mSetFlow = 2;
+                                        if (mpGUISystemMsg == nullptr) {
+                                            mEditDialogRno = EDIT_DIALOG_END;
+                                        } else {
+                                            mpGUISystemMsg->kill();
+                                            mpGUISystemMsg = nullptr;
+                                            mEditDialogRno = EDIT_DIALOG_END;
+                                        }
+                                    } else {
+                                        reserveFlow(2u, false);
+                                        mSetFlow = 2;
+                                        if (mpGUISystemMsg == nullptr) {
+                                            mEditDialogRno = EDIT_DIALOG_END;
+                                        } else {
+                                            mpGUISystemMsg->kill();
+                                            mpGUISystemMsg = nullptr;
+                                            mEditDialogRno = EDIT_DIALOG_END;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            } else {
+                if (mProc != PR_MAIN) {
+                    mProcOld = mProc;
+                    mProc = PR_MAIN;
+                    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUICharacterEdit::updateInit2);
+                    mSetFlow = 1;
+                    if (cGUIUtility::isSalon(mEdit)) {
+                        reserveFlow(3u, false);
+                        mSetFlow = 41;
+                    } else {
+                        reserveFlow(0u, false);
+                        mSetFlow = 31;
+                    }
+                }
+            }
+            break;
+        }
+        case EDIT_DIALOG_END:
+        {
+            if (mProc != PR_MAIN) {
+                mProcOld = mProc;
+                mProc = PR_MAIN;
+                mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUICharacterEdit::updateInit2);
+                mSetFlow = 1;
+                if (cGUIUtility::isSalon(mEdit)) {
+                    reserveFlow(3u, false);
+                    mSetFlow = 41;
+                } else {
+                    reserveFlow(0u, false);
+                    mSetFlow = 31;
+                }
+            }
+            break;
+        }
+        default:
+        {
+            break;
+        }
+    }
 }
 
 __attribute__((weak)) void uGUICharacterEdit::moveDialogInit() {
@@ -743,8 +1783,7 @@ __attribute__((weak)) void uGUICharacterEdit::moveDialogInit() {
     /* stub */
 }
 
-__attribute__((weak)) MT_CTSTR uGUICharacterEdit::getDialogExitMsg() {
-    // Approximate from the ELF
+MT_CTSTR uGUICharacterEdit::getDialogExitMsg() {
     sGUI* t0 = sGUI::getInstance();
     rGUIMessage* t1 = mpGUIMsgs.elems[2];
     MT_CTSTR mainMsg = static_cast<sGUIExt*>(t0)->getMsgFromIdxInfo(t1, 11u);
@@ -944,7 +1983,6 @@ void uGUICharacterEdit::moveDialogExit() {
 }
 
 void uGUICharacterEdit::moveGpShop() {
-    // Approximate from the ELF
     switch (mGpShopRno) {
         case GP_SHOP_ROUTINE_INIT:
         {
@@ -1159,7 +2197,6 @@ void uGUICharacterEdit::moveGpShop() {
 }
 
 void uGUICharacterEdit::moveSaveLoad() {
-    // Approximate from the ELF
     if (mpCharacterEdit != nullptr) {
         mpCharacterEdit->lockCameraMove();
         if (mSaveLoadRno != EDIT_SAVE_LOAD_ROUTINE_END) {
@@ -1256,18 +2293,84 @@ void uGUICharacterEdit::moveSaveLoad() {
     }
 }
 
-__attribute__((weak)) u32 uGUICharacterEdit::evCtrlDecide(cControl::Message* msg) {
-    DDON_STUB("uGUICharacterEdit::evCtrlDecide")
-    return {};
+u32 uGUICharacterEdit::evCtrlDecide(cControl::Message* msg) {
+    if (mProc != PR_SELECT_EQUIP) {
+        if (mProc == PR_SELECT_STAGE) {
+            setInputEvent(76u);
+        } else {
+            if (mProc == PR_MAIN) {
+                if (mVCtrlPtrArray.elems[0] != nullptr) {
+                    if (mVCtrlPtrArray.elems[0]->cControl::getCurrentPos() < static_cast<int>(mIndexArray.mLength)) {
+                        evCtrlDecideMainCore(static_cast<s32>(static_cast<cIndex*>(mIndexArray.mpArray[static_cast<unsigned int>(mVCtrlPtrArray.elems[0]->cControl::getCurrentPos())])->mCategory), static_cast<cControl::Message*>(nullptr));
+                    } else {
+                        evCtrlDecideMainCore(17, static_cast<cControl::Message*>(nullptr));
+                    }
+                } else {
+                    if (static_cast<int>(mIndexArray.mLength) > 0) {
+                        evCtrlDecideMainCore(static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*mIndexArray.mpArray) + 8)), static_cast<cControl::Message*>(nullptr));
+                    } else {
+                        evCtrlDecideMainCore(17, static_cast<cControl::Message*>(nullptr));
+                    }
+                }
+            }
+        }
+    } else {
+        setInputEvent(82u);
+    }
+    return 0;
 }
 
-__attribute__((weak)) u32 uGUICharacterEdit::evCtrlCancel(cControl::Message* msg) {
-    DDON_STUB("uGUICharacterEdit::evCtrlCancel")
-    return {};
+u32 uGUICharacterEdit::evCtrlCancel(cControl::Message* msg) {
+    // Approximate from the ELF
+    if (mProc != PR_SUB) {
+        if (mProc != PR_MAIN) {
+            return 0;
+        } else {
+            if (mEdit == nGUIExt::CHARA_EDIT_PAWN) {
+            }
+            setInputEvent(71u);
+            return 0;
+        }
+    } else {
+        cVerticalListEx* v0_0 = mVCtrlPtrArray.elems[0];
+        s32 v0_1;
+        if (v0_0 == nullptr) {
+            v0_1 = 0;
+        } else {
+            v0_1 = v0_0->getCurrentPos();
+        }
+        u32 v1_1 = mIndexArray.size();
+        if (v0_1 < static_cast<int>(v1_1)) {
+            if (mIndexArray[static_cast<unsigned int>(v0_1)]->mCategory == nCharacterEdit::CATE_VOICE) {
+                goto region_a03159;
+            }
+        }
+        s32 v2_2;
+        if (v0_0 == nullptr) {
+            v2_2 = 0;
+        } else {
+            v2_2 = v0_0->getCurrentPos();
+        }
+        if (v2_2 >= static_cast<int>(v1_1)) {
+            goto region_a0316a;
+        } else {
+            if (mIndexArray[static_cast<unsigned int>(v2_2)]->mCategory != nCharacterEdit::CATE_PERSONAL) {
+                goto region_a0316a;
+            }
+        }
+        region_a03159:;
+        if (mpCharacterEdit != nullptr) {
+            mpCharacterEdit->stopVoice();
+        }
+        region_a0316a:;
+        if (mpOpenParts != nullptr) {
+            mpOpenParts = nullptr;
+        }
+        return 0;
+    }
 }
 
 u32 uGUICharacterEdit::evCtrlMoveV(cControl::Message* msg) {
-    // Approximate from the ELF
     if (msg != nullptr) {
         mDir = static_cast<nCharacterEdit::DIR>(msg->reason != nGUIExt::BTN_START);
         if (mProc == PR_SUB) {
@@ -1484,7 +2587,6 @@ u32 uGUICharacterEdit::evCtrlEditDefault(cControl::Message* msg) {
 }
 
 u32 uGUICharacterEdit::evCtrlTop(cControl::Message* msg) {
-    // Approximate from the ELF
     if (mProc == PR_SUB) {
         if (mVCtrlPtrArray.elems[0] != nullptr) {
             if (mVCtrlPtrArray.elems[0]->cControl::getCurrentPos() < static_cast<int>(mIndexArray.mLength)) {
@@ -1513,54 +2615,153 @@ u32 uGUICharacterEdit::evCtrlTop(cControl::Message* msg) {
     return 0;
 }
 
-__attribute__((weak)) u32 uGUICharacterEdit::evCtrlPartsDecide(cControl::Message* msg) {
-    DDON_STUB("uGUICharacterEdit::evCtrlPartsDecide")
-    return {};
+u32 uGUICharacterEdit::evCtrlPartsDecide(cControl::Message* msg) {
+    if (msg != nullptr) {
+        uGUICharaEditPartsWrap::cPartsBase* pParts = static_cast<uGUICharaEditPartsWrap::cPartsBase*>(msg->pData);
+        if (pParts != nullptr) {
+            return pParts->evCtrlPartsDecide(msg);
+        } else {
+            return 0;
+        }
+    } else {
+        return 0;
+    }
 }
 
-__attribute__((weak)) u32 uGUICharacterEdit::evCtrlPartsCancel(cControl::Message* msg) {
-    DDON_STUB("uGUICharacterEdit::evCtrlPartsCancel")
-    return {};
+u32 uGUICharacterEdit::evCtrlPartsCancel(cControl::Message* msg) {
+    if (msg != nullptr) {
+        uGUICharaEditPartsWrap::cPartsBase* pParts = static_cast<uGUICharaEditPartsWrap::cPartsBase*>(msg->pData);
+        if (pParts != nullptr) {
+            return pParts->evCtrlPartsCancel(msg);
+        } else {
+            return 0;
+        }
+    } else {
+        return 0;
+    }
 }
 
-__attribute__((weak)) u32 uGUICharacterEdit::evCtrlPartsMoveH(cControl::Message* msg) {
-    DDON_STUB("uGUICharacterEdit::evCtrlPartsMoveH")
-    return {};
+u32 uGUICharacterEdit::evCtrlPartsMoveH(cControl::Message* msg) {
+    if (msg != nullptr) {
+        uGUICharaEditPartsWrap::cPartsBase* pParts = static_cast<uGUICharaEditPartsWrap::cPartsBase*>(msg->pData);
+        if (pParts != nullptr) {
+            return pParts->evCtrlPartsMoveH(msg);
+        } else {
+            return 0;
+        }
+    } else {
+        return 0;
+    }
 }
 
-__attribute__((weak)) u32 uGUICharacterEdit::evCtrlPartsMoveV(cControl::Message* msg) {
-    DDON_STUB("uGUICharacterEdit::evCtrlPartsMoveV")
-    return {};
+u32 uGUICharacterEdit::evCtrlPartsMoveV(cControl::Message* msg) {
+    if (msg != nullptr) {
+        uGUICharaEditPartsWrap::cPartsBase* pParts = static_cast<uGUICharaEditPartsWrap::cPartsBase*>(msg->pData);
+        if (pParts != nullptr) {
+            return pParts->evCtrlPartsMoveV(msg);
+        } else {
+            return 0;
+        }
+    } else {
+        return 0;
+    }
 }
 
-__attribute__((weak)) u32 uGUICharacterEdit::evCtrlPartsMouseOver(cControl::Message* msg) {
-    DDON_STUB("uGUICharacterEdit::evCtrlPartsMouseOver")
-    return {};
+u32 uGUICharacterEdit::evCtrlPartsMouseOver(cControl::Message* msg) {
+    if (mProc == PR_SUB) {
+        if (msg != nullptr) {
+            uGUICharaEditPartsWrap::cPartsBase* pParts = static_cast<uGUICharaEditPartsWrap::cPartsBase*>(msg->pData);
+            if (pParts != nullptr) {
+                return pParts->evCtrlPartsMouseOver(msg);
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    } else {
+        return 0;
+    }
 }
 
-__attribute__((weak)) u32 uGUICharacterEdit::evCtrlPartsMouseClickName(cControl::Message* msg) {
-    DDON_STUB("uGUICharacterEdit::evCtrlPartsMouseClickName")
-    return {};
+u32 uGUICharacterEdit::evCtrlPartsMouseClickName(cControl::Message* msg) {
+    if (mProc == PR_SUB) {
+        if (msg != nullptr) {
+            uGUICharaEditPartsWrap::cPartsBase* pParts = static_cast<uGUICharaEditPartsWrap::cPartsBase*>(msg->pData);
+            if (pParts != nullptr) {
+                return pParts->evCtrlPartsMouseClick(msg);
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    } else {
+        return 0;
+    }
 }
 
-__attribute__((weak)) u32 uGUICharacterEdit::evCtrlPartsMouseClick(cControl::Message* msg) {
-    DDON_STUB("uGUICharacterEdit::evCtrlPartsMouseClick")
-    return {};
+u32 uGUICharacterEdit::evCtrlPartsMouseClick(cControl::Message* msg) {
+    if (mProc == PR_SUB && msg != nullptr && msg->pData != nullptr) {
+        if (isOpenParts()) {
+            setInputEvent(105u);
+        } else {
+            setVPos(msg->mouse_hit_id, PR_SUB);
+            uGUICharaEditPartsWrap::cPartsBase* pParts = static_cast<uGUICharaEditPartsWrap::cPartsBase*>(msg->pData);
+            return pParts->evCtrlPartsMouseClick(msg);
+        }
+    }
+    return 0;
 }
 
-__attribute__((weak)) u32 uGUICharacterEdit::evCtrlPartsMouseClickInPullDown(cControl::Message* msg) {
-    DDON_STUB("uGUICharacterEdit::evCtrlPartsMouseClickInPullDown")
-    return {};
+u32 uGUICharacterEdit::evCtrlPartsMouseClickInPullDown(cControl::Message* msg) {
+    if (mProc == PR_SUB) {
+        if (msg != nullptr) {
+            uGUICharaEditPartsWrap::cPartsBase* pParts = static_cast<uGUICharaEditPartsWrap::cPartsBase*>(msg->pData);
+            if (pParts != nullptr) {
+                return pParts->evCtrlPartsMouseClick(msg);
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    } else {
+        return 0;
+    }
 }
 
-__attribute__((weak)) u32 uGUICharacterEdit::evCtrlPartsMouseClickRadioSlider(cControl::Message* msg) {
-    DDON_STUB("uGUICharacterEdit::evCtrlPartsMouseClickRadioSlider")
-    return {};
+u32 uGUICharacterEdit::evCtrlPartsMouseClickRadioSlider(cControl::Message* msg) {
+    if (mProc == PR_SUB) {
+        if (msg != nullptr) {
+            uGUICharaEditPartsWrap::cPartsBase* pParts = static_cast<uGUICharaEditPartsWrap::cPartsBase*>(msg->pData);
+            if (pParts != nullptr) {
+                if (mVCtrlPtrArray.elems[1] != nullptr) {
+                    if (msg->mouse_hit_id < mVCtrlPtrArray.elems[1]->::cControl::mItemNum) {
+                        mVCtrlPtrArray.elems[1]->setCurrentPos(msg->mouse_hit_id, false);
+                    }
+                }
+                if (msg->click_vol == 1) {
+                    pParts->evCtrlPartsMoveV(msg);
+                } else {
+                    if (msg->click_vol == 0) {
+                        pParts->evCtrlPartsDecide(msg);
+                    }
+                }
+            }
+            return 0;
+        }
+    }
+    return 0;
 }
 
-__attribute__((weak)) u32 uGUICharacterEdit::evCtrlPartsMouseDragSlider(cControl::Message* msg) {
-    DDON_STUB("uGUICharacterEdit::evCtrlPartsMouseDragSlider")
-    return {};
+u32 uGUICharacterEdit::evCtrlPartsMouseDragSlider(cControl::Message* msg) {
+    if (mProc == PR_SUB && msg != nullptr && msg->pData != nullptr) {
+        setVPos(msg->mouse_hit_id, PR_SUB);
+        uGUICharaEditPartsWrap::cPartsBase* const pParts = static_cast<uGUICharaEditPartsWrap::cPartsBase*>(msg->pData);
+        return pParts->evCtrlPartsMouseClick(msg);
+    }
+    return 0;
 }
 
 __attribute__((weak)) u32 uGUICharacterEdit::evCtrlDecideMainCore(s32 vPos, cControl::Message* msg) {
@@ -1568,13 +2769,65 @@ __attribute__((weak)) u32 uGUICharacterEdit::evCtrlDecideMainCore(s32 vPos, cCon
     return {};
 }
 
-__attribute__((weak)) u32 uGUICharacterEdit::evParts(uGUICharaEditPartsWrap::cPartsBase* pBase, nCharacterEdit::PARTS_EVENT ev, bool isRegistRedoUndo) {
-    DDON_STUB("uGUICharacterEdit::evParts")
-    return {};
+u32 uGUICharacterEdit::evParts(uGUICharaEditPartsWrap::cPartsBase* pBase, nCharacterEdit::PARTS_EVENT ev, bool isRegistRedoUndo) {
+    // Approximate from the ELF
+    if (pBase != nullptr) {
+        if (mpCharacterEdit != nullptr) {
+            u32 typeNum = pBase->getEditActiveTypeNum();
+            if (typeNum != 0) {
+                u32 v0_9 = -typeNum;
+                for (unsigned int i0_11 = 0;;) {
+                    nCharacterEdit::EDIT_TYPE editType = static_cast<nCharacterEdit::EDIT_TYPE>(pBase->getEditType(static_cast<s32>(i0_11)));
+                    f32 selectIdx = pBase->getSelectIdx(i0_11, ev);
+                    mpCharacterEdit->changeShape(editType, selectIdx, static_cast<s32>(ev), static_cast<MtObject*>(pBase), isRegistRedoUndo && ((v0_9 + i0_11) == 0xFFFFFFFFu));
+                    if (((v0_9 + i0_11) + 1u) != 0) {
+                        i0_11 += 1u;
+                    } else {
+                        break;
+                    }
+                }
+            }
+            s32 v2_0;
+            if (mVCtrlPtrArray.elems[0] == nullptr) {
+                v2_0 = 0;
+            } else {
+                v2_0 = mVCtrlPtrArray.elems[0]->cControl::getCurrentPos();
+            }
+            if (v2_0 >= static_cast<int>(mIndexArray.mLength)) {
+                goto region_a059e4;
+            } else {
+                if (mIndexArray[static_cast<unsigned int>(v2_0)]->mCategory == nCharacterEdit::CATE_VOICE) {
+                    if (ev != nCharacterEdit::PARTS_EVENT_DECIDE) {
+                        if (ev == nCharacterEdit::PARTS_EVENT_TOP) {
+                            f32 t0 = pBase->getSelectIdx(0u, nCharacterEdit::PARTS_EVENT_TOP);
+                            mpCharacterEdit->getEditParam()->mVoice = static_cast<int>(t0);
+                        } else {
+                            goto region_a059e4;
+                        }
+                    }
+                } else {
+                    goto region_a059e4;
+                }
+            }
+            mpCharacterEdit->requestVoice();
+            region_a059e4:;
+            s32 v6_0;
+            if (mVCtrlPtrArray.elems[0] == nullptr) {
+                v6_0 = 0;
+            } else {
+                v6_0 = mVCtrlPtrArray.elems[0]->cControl::getCurrentPos();
+            }
+            if (v6_0 < static_cast<int>(mIndexArray.mLength)) {
+                if (mIndexArray[static_cast<unsigned int>(v6_0)]->mCategory == nCharacterEdit::CATE_PERSONAL) {
+                    changePersonal(pBase, ev);
+                }
+            }
+        }
+    }
+    return 0;
 }
 
 void uGUICharacterEdit::changePersonal(uGUICharaEditPartsWrap::cPartsBase* pBase, nCharacterEdit::PARTS_EVENT ev) {
-    // Approximate from the ELF
     if (ev != nCharacterEdit::PARTS_EVENT_DECIDE) {
         if (ev == nCharacterEdit::PARTS_EVENT_CANCEL) {
             s32 t0 = mPersonalitySaveIdx;
@@ -1586,9 +2839,10 @@ void uGUICharacterEdit::changePersonal(uGUICharaEditPartsWrap::cPartsBase* pBase
                     MT_CTSTR v0_1 = uGUICharaEditPartsWrap::cPartsRadioButton::DTI.mName;
                     for (const MtDTI* v0_0 = &t1;;) {
                         if (v0_1 == v0_0->mName) {
-                            if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(pBase) + 440)) != 0) {
-                                unsigned int t2 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(pBase) + 440)) + 3096);
-                                mpCharacterEdit->getEditParam()->mPersonality = static_cast<s32>(t2 + 1u);
+                            uGUICharaEditPartsWrap::cPartsRadioButton* pParsRadioButton = static_cast<uGUICharaEditPartsWrap::cPartsRadioButton*>(pBase);
+                            if (pParsRadioButton->mRefRadioButton.mpCtrl != nullptr) {
+                                s32 t2 = pParsRadioButton->mRefRadioButton.mpCtrl->getCurrentPos();
+                                mpCharacterEdit->getEditParam()->mPersonality = t2 + 1;
                             } else {
                                 mpCharacterEdit->getEditParam()->mPersonality = 1;
                             }
@@ -1611,13 +2865,58 @@ void uGUICharacterEdit::changePersonal(uGUICharaEditPartsWrap::cPartsBase* pBase
     }
 }
 
-__attribute__((weak)) void uGUICharacterEdit::evInputTopSubChild() {
-    DDON_STUB("uGUICharacterEdit::evInputTopSubChild")
-    /* stub */
+void uGUICharacterEdit::evInputTopSubChild() {
+    // Approximate from the ELF
+    if (mpPartsArray != nullptr) {
+        if (mVCtrlPtrArray.elems[1] != nullptr) {
+            if (static_cast<unsigned int>(mVCtrlPtrArray.elems[1]->cControl::getCurrentPos()) < mpPartsArray->mChildArray.mLength) {
+                uGUICharaEditPartsWrap::cPartsBase* pChild = mpPartsArray->getChildParts(static_cast<u32>(mVCtrlPtrArray.elems[1]->cControl::getCurrentPos()));
+                s32 v0_0;
+                if (mVCtrlPtrArray.elems[0] == nullptr) {
+                    v0_0 = 0;
+                } else {
+                    v0_0 = mVCtrlPtrArray.elems[0]->cControl::getCurrentPos();
+                }
+                if (v0_0 < static_cast<int>(mIndexArray.mLength)) {
+                    if (mIndexArray[static_cast<unsigned int>(v0_0)]->mCategory != nCharacterEdit::CATE_PERSONAL) {
+                        if (mIndexArray[static_cast<unsigned int>(v0_0)]->mCategory == nCharacterEdit::CATE_VOICE) {
+                            f32 t1 = pChild->getSelectIdx(0u, nCharacterEdit::PARTS_EVENT_TOP);
+                            mpCharacterEdit->getEditParam()->mVoice = static_cast<int>(t1);
+                            mpCharacterEdit->requestVoice();
+                            return;
+                        }
+                    } else {
+                        if (pChild != nullptr) {
+                            const MtDTI& t0 = pChild->getDTI();
+                            MT_CTSTR v1_1 = uGUICharaEditPartsWrap::cPartsRadioButton::DTI.mName;
+                            const MtDTI* v1_0 = &t0;
+                            unsigned int v4_9;
+                            for (;;) {
+                                if (v1_1 == v1_0->mName) {
+                                    if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(pChild) + 440)) == 0) {
+                                        v4_9 = 1;
+                                    } else {
+                                        v4_9 = (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(pChild) + 440)) + 3096)) + 1u;
+                                    }
+                                    mpCharacterEdit->getEditParam()->mPersonality = static_cast<s32>(v4_9);
+                                    mpCharacterEdit->requestVoice();
+                                    return;
+                                }
+                                if (v1_0->mpParent != nullptr) {
+                                    v1_0 = v1_0->mpParent;
+                                } else {
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
 void uGUICharacterEdit::evInputEditDefault() {
-    // Approximate from the ELF
     if (mpCharacterEdit != nullptr) {
         mpCharacterEdit->initEdit(false);
         mpCharacterEdit->updatePartsAll();
@@ -1655,7 +2954,6 @@ __attribute__((weak)) void uGUICharacterEdit::evInputOpenStageList() {
 }
 
 void uGUICharacterEdit::evInputCloseStageList(bool isCancel) {
-    // Approximate from the ELF
     u32 v0_8 = mListStageArray.mLength;
     if (v0_8 != 0) {
         cControl* v0_9 = mpBottunCtrl_StageSub;
@@ -1737,7 +3035,8 @@ void uGUICharacterEdit::evInputCloseEquipList(bool isCancel) {
                 MtObject* t13 = t12[t11];
                 if (t13 != nullptr) {
                     bool t14 = mLastEquipIsLeft;
-                    static_cast<cListEquip*>(t13)->mIsLeft = t14;
+                    cListEquip* const list_equip = static_cast<cListEquip*>(t13);
+                    list_equip->mIsLeft = t14;
                 }
                 sGUI* t15 = sGUI::getInstance();
                 static_cast<sGUIExt*>(t15)->requestSE(0u, 11u);
@@ -1772,9 +3071,63 @@ void uGUICharacterEdit::evInputCloseEquipList(bool isCancel) {
     }
 }
 
-__attribute__((weak)) void uGUICharacterEdit::evInputMoveVSub() {
-    DDON_STUB("uGUICharacterEdit::evInputMoveVSub")
-    /* stub */
+void uGUICharacterEdit::evInputMoveVSub() {
+    // Approximate from the ELF
+    PR v0_1 = mProc;
+    s32 v0_0;
+    if (mVCtrlPtrArray.elems[(static_cast<unsigned int>(v0_1) <= 10) ? v0_1 : PR_MAIN] == nullptr) {
+        v0_0 = 0;
+    } else {
+        v0_0 = mVCtrlPtrArray.elems[(static_cast<unsigned int>(v0_1) <= 10) ? v0_1 : PR_MAIN]->cControl::getOldPos();
+    }
+    unsigned int v1_3;
+    if (v0_1 != PR_MAIN) {
+        v1_3 = v0_0;
+    } else {
+        if (v0_0 >= static_cast<int>(mIndexArray.mLength)) {
+            v1_3 = 17;
+        } else {
+            if (mIndexArray.getBuffer()[v0_0] == nullptr) {
+                v1_3 = 17;
+            } else {
+                v1_3 = static_cast<cIndex*>(mIndexArray.getBuffer()[v0_0])->mCategory;
+            }
+        }
+    }
+    uGUICharaEditPartsWrap::cPartsBase* v2_0 = mpPartsArray;
+    if (v2_0 != nullptr) {
+        if (v2_0->mChildArray.mLength != 0) {
+            s32 v2_1;
+            if (mVCtrlPtrArray.elems[0] == nullptr) {
+                v2_1 = 0;
+            } else {
+                v2_1 = mVCtrlPtrArray.elems[0]->cControl::getCurrentPos();
+            }
+            unsigned int v4_3;
+            if (v2_1 >= static_cast<int>(mIndexArray.mLength)) {
+                return;
+            } else {
+                if (static_cast<unsigned int>(mIndexArray[static_cast<unsigned int>(v2_1)]->mCategory) > 16) {
+                    return;
+                } else {
+                    if (((0x7FF0u >> (mIndexArray[static_cast<unsigned int>(v2_1)]->mCategory & 31)) & 1u) != 0) {
+                        v4_3 = v1_3;
+                    } else {
+                        if (((0x18007u >> (mIndexArray[static_cast<unsigned int>(v2_1)]->mCategory & 31)) & 1u) != 0) {
+                            v4_3 = 0;
+                        } else {
+                            return;
+                        }
+                    }
+                }
+            }
+            uGUICharaEditPartsWrap::cPartsBase* t0 = v2_0->getChildParts(v4_3);
+            if (t0 != nullptr) {
+                t0->evInputPartsMoveV();
+                return;
+            }
+        }
+    }
 }
 
 void uGUICharacterEdit::evCloseSubChild() {
@@ -1858,7 +3211,6 @@ __attribute__((weak)) void uGUICharacterEdit::updateMainListFocus(bool isUpdate)
 }
 
 bool uGUICharacterEdit::isOffline() {
-    // Approximate from the ELF
     nGUIExt::CHARA_EDIT t0 = mEdit;
     if (cGUIUtility::isSalon(t0)) {
         sNetwork* t2 = sNetwork::getInstance();
@@ -1880,10 +3232,6 @@ bool uGUICharacterEdit::isOffline() {
     }
 }
 
-inline uGUICharacterEdit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUICharacterEdit::MyDTI uGUICharacterEdit::DTI("uGUICharacterEdit", &::uGUIsMenuBase::DTI, 11344ul, 0u, 0u);
-
 MtObject* uGUICharacterEdit::MyDTI::newInstance() const {
     return new (16u) uGUICharacterEdit;
 }
@@ -1892,37 +3240,23 @@ const MtDTI& uGUICharacterEdit::cListStage::getDTI() const {
     return uGUICharacterEdit::cListStage::DTI;
 }
 
-inline uGUICharacterEdit::cListStage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUICharacterEdit::cListStage::MyDTI uGUICharacterEdit::cListStage::DTI("uGUICharacterEdit::cListStage", &::MtObject::DTI, 128ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uGUICharacterEdit::cListStage::MyDTI::newInstance() const {
-    DDON_STUB("uGUICharacterEdit::cListStage::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUICharacterEdit::cListStage::MyDTI::newInstance() const {
+    return new (16u) cListStage;
 }
 
 const MtDTI& uGUICharacterEdit::cListEquip::getDTI() const {
     return uGUICharacterEdit::cListEquip::DTI;
 }
 
-inline uGUICharacterEdit::cListEquip::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUICharacterEdit::cListEquip::MyDTI uGUICharacterEdit::cListEquip::DTI("uGUICharacterEdit::cListEquip", &::MtObject::DTI, 136ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uGUICharacterEdit::cListEquip::MyDTI::newInstance() const {
-    DDON_STUB("uGUICharacterEdit::cListEquip::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUICharacterEdit::cListEquip::MyDTI::newInstance() const {
+    return new (16u) cListEquip;
 }
 
 const MtDTI& uGUICharacterEdit::cIndex::getDTI() const {
     return uGUICharacterEdit::cIndex::DTI;
 }
 
-inline uGUICharacterEdit::cIndex::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUICharacterEdit::cIndex::MyDTI uGUICharacterEdit::cIndex::DTI("uGUICharacterEdit::cIndex", &::MtObject::DTI, 16ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uGUICharacterEdit::cIndex::MyDTI::newInstance() const {
+MtObject* uGUICharacterEdit::cIndex::MyDTI::newInstance() const {
     return new (MtMemoryAllocator::getAllocator(cIndex::DTI)->memAlloc(sizeof(cIndex), 16u, cIndex::DTI.getID())) cIndex;
 }
 
@@ -1930,26 +3264,16 @@ const MtDTI& uGUICharacterEdit::cGUIUnderHelpMsg::getDTI() const {
     return uGUICharacterEdit::cGUIUnderHelpMsg::DTI;
 }
 
-inline uGUICharacterEdit::cGUIUnderHelpMsg::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUICharacterEdit::cGUIUnderHelpMsg::MyDTI uGUICharacterEdit::cGUIUnderHelpMsg::DTI("uGUICharacterEdit::cGUIUnderHelpMsg", &::MtObject::DTI, 72ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uGUICharacterEdit::cGUIUnderHelpMsg::MyDTI::newInstance() const {
-    DDON_STUB("uGUICharacterEdit::cGUIUnderHelpMsg::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUICharacterEdit::cGUIUnderHelpMsg::MyDTI::newInstance() const {
+    return new (16u) uGUICharacterEdit::cGUIUnderHelpMsg;
 }
 
 const MtDTI& uGUICharacterEdit::cList::getDTI() const {
     return uGUICharacterEdit::cList::DTI;
 }
 
-inline uGUICharacterEdit::cList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUICharacterEdit::cList::MyDTI uGUICharacterEdit::cList::DTI("uGUICharacterEdit::cList", &::MtObject::DTI, 88ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uGUICharacterEdit::cList::MyDTI::newInstance() const {
-    DDON_STUB("uGUICharacterEdit::cList::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUICharacterEdit::cList::MyDTI::newInstance() const {
+    return new (16u) uGUICharacterEdit::cList;
 }
 
 const MtDTI& uGUICharacterEdit::cVerticalListEx::getDTI() const {
@@ -1957,7 +3281,6 @@ const MtDTI& uGUICharacterEdit::cVerticalListEx::getDTI() const {
 }
 
 void uGUICharacterEdit::cVerticalListEx::reqPresetSE(cControl::Message* pMsg) {
-    // Approximate from the ELF
     if (!isCanUsePresetSE(pMsg)) {
         return;
     }
@@ -1979,13 +3302,37 @@ void uGUICharacterEdit::cVerticalListEx::reqPresetSE(nGUIExt::MSG_REASON reason)
     this->cControl::reqPresetSE(reason);
 }
 
-inline uGUICharacterEdit::cVerticalListEx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUICharacterEdit::cVerticalListEx::MyDTI uGUICharacterEdit::cVerticalListEx::DTI("uGUICharacterEdit::cVerticalListEx", &::uGUIBase::cVerticalList::DTI, 3168ul, 0u, 1u);
-
 MtObject* uGUICharacterEdit::cVerticalListEx::MyDTI::newInstance() const {
     return nullptr;
 }
+
+inline uGUICharacterEdit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUICharacterEdit::MyDTI uGUICharacterEdit::DTI("uGUICharacterEdit", &::uGUIsMenuBase::DTI, 11344ul, 0u, 0u);
+
+inline uGUICharacterEdit::cList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUICharacterEdit::cList::MyDTI uGUICharacterEdit::cList::DTI("uGUICharacterEdit::cList", &::MtObject::DTI, 88ul, 0u, 0u);
+
+inline uGUICharacterEdit::cListStage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUICharacterEdit::cListStage::MyDTI uGUICharacterEdit::cListStage::DTI("uGUICharacterEdit::cListStage", &::MtObject::DTI, 128ul, 0u, 0u);
+
+inline uGUICharacterEdit::cListEquip::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUICharacterEdit::cListEquip::MyDTI uGUICharacterEdit::cListEquip::DTI("uGUICharacterEdit::cListEquip", &::MtObject::DTI, 136ul, 0u, 0u);
+
+inline uGUICharacterEdit::cGUIUnderHelpMsg::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUICharacterEdit::cGUIUnderHelpMsg::MyDTI uGUICharacterEdit::cGUIUnderHelpMsg::DTI("uGUICharacterEdit::cGUIUnderHelpMsg", &::MtObject::DTI, 72ul, 0u, 0u);
+
+inline uGUICharacterEdit::cIndex::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUICharacterEdit::cIndex::MyDTI uGUICharacterEdit::cIndex::DTI("uGUICharacterEdit::cIndex", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline uGUICharacterEdit::cVerticalListEx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUICharacterEdit::cVerticalListEx::MyDTI uGUICharacterEdit::cVerticalListEx::DTI("uGUICharacterEdit::cVerticalListEx", &::uGUIBase::cVerticalList::DTI, 3168ul, 0u, 1u);
 
 template MtTypedArray<uGUICharaEditPartsWrap::cPartsBase>::~MtTypedArray();
 
@@ -1998,4 +3345,26 @@ template MtTypedArray<uGUICharacterEdit::cList>::~MtTypedArray();
 template MtTypedArray<uGUICharacterEdit::cListEquip>::~MtTypedArray();
 
 template MtTypedArray<uGUICharacterEdit::cListStage>::~MtTypedArray();
+
+template uGUICharacterEdit::cVerticalListEx* uGUIBase::createControl<uGUICharacterEdit::cVerticalListEx>(int, const unsigned int*, int);
+
+template uGUICharaEditPartsWrap::cPartsRadioButton* uGUICharacterEdit::createParts<uGUICharaEditPartsWrap::cPartsRadioButton>(uGUICharaEditPartsWrap::cPartsBase*, int, uGUICharaEditPartsWrap::cPartsRadioButton* &);
+
+template uGUICharaEditPartsWrap::cPartsSlider* uGUICharacterEdit::createParts<uGUICharaEditPartsWrap::cPartsSlider>(uGUICharaEditPartsWrap::cPartsBase*, int, uGUICharaEditPartsWrap::cPartsSlider* &);
+
+template uGUICharaEditPartsWrap::cPartsRadioSlider* uGUICharacterEdit::createParts<uGUICharaEditPartsWrap::cPartsRadioSlider>(uGUICharaEditPartsWrap::cPartsBase*, int, uGUICharaEditPartsWrap::cPartsRadioSlider* &);
+
+template uGUICharaEditPartsWrap::cPartsPulldown* uGUICharacterEdit::createParts<uGUICharaEditPartsWrap::cPartsPulldown>(uGUICharaEditPartsWrap::cPartsBase*, int, uGUICharaEditPartsWrap::cPartsPulldown* &);
+
+template uGUICharaEditPartsWrap::cPartsColor* uGUICharacterEdit::createParts<uGUICharaEditPartsWrap::cPartsColor>(uGUICharaEditPartsWrap::cPartsBase*, int, uGUICharaEditPartsWrap::cPartsColor* &);
+
+template uGUICharaEditPartsWrap::cPartsColorEye* uGUICharacterEdit::createParts<uGUICharaEditPartsWrap::cPartsColorEye>(uGUICharaEditPartsWrap::cPartsBase*, int, uGUICharaEditPartsWrap::cPartsColorEye* &);
+
+template uGUICharaEditPartsWrap::cPartsColorHairAll* uGUICharacterEdit::createParts<uGUICharaEditPartsWrap::cPartsColorHairAll>(uGUICharaEditPartsWrap::cPartsBase*, int, uGUICharaEditPartsWrap::cPartsColorHairAll* &);
+
+template uGUICharaEditPartsWrap::cPartsImage* uGUICharacterEdit::createParts<uGUICharaEditPartsWrap::cPartsImage>(uGUICharaEditPartsWrap::cPartsBase*, int, uGUICharaEditPartsWrap::cPartsImage* &);
+
+template uGUICharaEditPartsWrap::cPartsMask* uGUICharacterEdit::createParts<uGUICharaEditPartsWrap::cPartsMask>(uGUICharaEditPartsWrap::cPartsBase*, int, uGUICharaEditPartsWrap::cPartsMask* &);
+
+template uGUICharaEditPartsWrap::cPartsMyName* uGUICharacterEdit::createParts<uGUICharaEditPartsWrap::cPartsMyName>(uGUICharaEditPartsWrap::cPartsBase*, int, uGUICharaEditPartsWrap::cPartsMyName* &);
 

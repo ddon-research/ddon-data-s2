@@ -1,11 +1,11 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <math.h>
+#include <system_error>
 #include "cpPathFinding.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "aStage.h"
 #include "../../XFramework/cAI.h"
@@ -16,6 +16,9 @@
 #include "cpComponent.h"
 #include "../../generated/shared/nDDOMath.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/sAI.h"
 #include "sAIExt.h"
 #include "../../XFramework/sArea.h"
@@ -39,9 +42,23 @@ void* cpPathFinding::operator new(size_t sz, u32 align) {
     return cpPathFinding::getAllocator()->memAlloc(sz, align, cpPathFinding::DTI.getID());
 }
 
-cpPathFinding::cpPathFinding() {
-    DDON_STUB("cpPathFinding::cpPathFinding")
-    /* stub */
+cpPathFinding::cpPathFinding() : mpModel(nullptr), mpNavTrace(nullptr), mMeshUpdateFrame(0.0f), mTraceRange(100.0f), mTraceEndRange(100.0f), mTimer(0.0f), mClimbHeight(220.0f), mDismountHeight(200.0f), mJumpDistance(700.0f) {
+    mTraceResult = 0u;
+    mOldResult = 0u;
+    mOldTargetRealPos = MtVector3::Zero;
+    mOldOwnerRealPos = MtVector3::Zero;
+    mTraceTargetRealPos = MtVector3::Zero;
+    mOldNextRealPos = MtVector3::Zero;
+    mOldDir = 0.0f;
+    mOldLength = 0.0f;
+    mOnAimGrand = false;
+    mOnFloatEnemy = false;
+    mForceUpdate = true;
+    mAutoBackCheck = false;
+    mCheckRouteInfoID.set(1u);
+    mCheckRouteInfoID.set(2u);
+    mCheckRouteInfoID.set(3u);
+    mUseMeshUID = 0u;
 }
 
 cpPathFinding::~cpPathFinding() {
@@ -57,7 +74,7 @@ void cpPathFinding::setOwner(MtObject* pOwner) {
     mpModel = static_cast<uDDOModel*>(pOwner);
 }
 
-__attribute__((weak)) void cpPathFinding::setup() {
+void cpPathFinding::setup() {
     cpComponent::setup();
     mpModel = static_cast<uDDOModel*>(mpOwner);
     cAISvNavPathFinding* p_sv = static_cast<sAIExt*>(sAI::getInstance())->getNavigationMeshService();
@@ -88,7 +105,6 @@ __attribute__((weak)) void cpPathFinding::setup() {
 }
 
 void cpPathFinding::move() {
-    // Approximate from the ELF
     sAI* t0 = sAI::getInstance();
     MtVector3 frame72(sWorldOffset::getInstance()->getOffsetPos(mOldOwnerRealPos));
     MtVector3 frame88(sWorldOffset::getInstance()->getOffsetPos(mOldTargetRealPos));
@@ -105,7 +121,7 @@ void cpPathFinding::move() {
     mpNavTrace->reset(false);
 }
 
-__attribute__((weak)) void cpPathFinding::kill() {
+void cpPathFinding::kill() {
 }
 
 void cpPathFinding::updatePtr() {
@@ -134,14 +150,24 @@ __attribute__((weak)) u32 cpPathFinding::traceCore(const MtVector3& TargetPos, M
     return {};
 }
 
-__attribute__((weak)) u32 cpPathFinding::getRouteInfo(MtVector3* pDstOfsPos, f32* pDstDir, f32 dis) const {
-    DDON_STUB("cpPathFinding::getRouteInfo")
-    return {};
+u32 cpPathFinding::getRouteInfo(MtVector3* pDstOfsPos, f32* pDstDir, f32 dis) const {
+    if (mpModel != nullptr) {
+        return mRouteInfo.getRouteInfoTiming(pDstOfsPos, pDstDir, mpModel->getWorldPos(), dis, mClimbHeight);
+    } else {
+        return 0;
+    }
 }
 
-__attribute__((weak)) const cAIRouteInfoParts* cpPathFinding::searchTargetRoteInfo(u32 routeInfoID) {
-    DDON_STUB("cpPathFinding::searchTargetRoteInfo")
-    return nullptr;
+const cAIRouteInfoParts* cpPathFinding::searchTargetRoteInfo(u32 routeInfoID) {
+    if (mpNavTrace != nullptr) {
+        if (mpNavTrace->mSearchState == 2) {
+            return mRouteInfo.searchTargetRoteInfo(routeInfoID, mpNavTrace->getCurrentNode());
+        } else {
+            return mRouteInfo.searchTargetRoteInfo(routeInfoID, 0u);
+        }
+    } else {
+        return nullptr;
+    }
 }
 
 bool cpPathFinding::isRouteInfo() const {
@@ -157,8 +183,7 @@ inline cpPathFinding::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 
 cpPathFinding::MyDTI cpPathFinding::DTI("cpPathFinding", &::cpComponent::DTI, 256ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cpPathFinding::MyDTI::newInstance() const {
-    DDON_STUB("cpPathFinding::MyDTI::newInstance")
-    return nullptr;
+MtObject* cpPathFinding::MyDTI::newInstance() const {
+    return new (16u) cpPathFinding;
 }
 

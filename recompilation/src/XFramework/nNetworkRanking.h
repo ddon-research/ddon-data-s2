@@ -5,6 +5,7 @@
 
 // Dependencies
 #include "../MT/MtDTI.h"
+#include "../MT/MtNetBuffer.h"
 #include "../MT/MtNetObject.h"
 #include "../MT/MtNetRanking.h"
 #include "cStateMachine.h"
@@ -19,10 +20,18 @@ class MtObject;
 class MtProperty;
 class MtPropertyList;
 class MtUI;
+namespace nNetwork { class Context; }
 
 // Declarations
 namespace nNetwork { namespace nRanking { class Listener; } }
 namespace nNetwork { namespace nRanking { class Object; } }
+namespace nNetwork { namespace nRanking { class StateDead; } }
+namespace nNetwork { namespace nRanking { class StateGetAttach; } }
+namespace nNetwork { namespace nRanking { class StateGetByFriendList; } }
+namespace nNetwork { namespace nRanking { class StateGetByRange; } }
+namespace nNetwork { namespace nRanking { class StateGetByUniqId; } }
+namespace nNetwork { namespace nRanking { class StateUpload; } }
+namespace nNetwork { namespace nRanking { class StateWait; } }
 
 // Type aliases from DWARF
 using MT_CHAR = char;
@@ -51,6 +60,7 @@ namespace nNetwork {
     namespace nRanking {
         class Object : public ::MtNetObject, public ::TStateMachine<nNetwork::nRanking::Object>
         {
+            friend class nNetwork::Context;
         public:
             enum
             {
@@ -76,6 +86,7 @@ namespace nNetwork {
         public:
             class DriverListener : public MtNetRanking::Listener
             {
+                friend class nNetwork::nRanking::Object;
             public:
                 DriverListener();
                 virtual ~DriverListener() {}
@@ -198,6 +209,130 @@ namespace nNetwork {
     }  // namespace nRanking
 }  // namespace nNetwork
 
+namespace nNetwork {
+    namespace nRanking {
+        class StateDead : public nNetwork::nRanking::Object::StateBase
+        {
+        public:
+            virtual bool onEnter();  // vtable slot 11
+        };
+    }  // namespace nRanking
+}  // namespace nNetwork
+
+namespace nNetwork {
+    namespace nRanking {
+        class StateGetAttach : public nNetwork::nRanking::Object::StateBase
+        {
+        public:
+            virtual bool onEnter();  // vtable slot 11
+            virtual void move();  // vtable slot 9
+            void setParam(u32 boardId, MtNetUniqueId* pUniqId, void* pBuf, s32 buf_size);
+        private:
+            s32 mPhase;  // offset: 0x44
+            u32 mBoardId;  // offset: 0x48
+            MtNetUniqueId* mpUniqId;  // offset: 0x50
+            void* mpBuf;  // offset: 0x58
+            s32 mBufSize;  // offset: 0x60
+        };
+    }  // namespace nRanking
+}  // namespace nNetwork
+
+namespace nNetwork {
+    namespace nRanking {
+        class StateGetByFriendList : public nNetwork::nRanking::Object::StateBase
+        {
+        public:
+            enum
+            {
+                PHASE_GET = 0,
+                PHASE_GET_NEXT = 1,
+                PHASE_GET_WAIT = 2,
+                PHASE_FRIENDLIST_WAIT = 3,
+                PHASE_FATAL = 4,
+            };
+        public:
+            virtual bool onEnter();  // vtable slot 11
+            virtual void move();  // vtable slot 9
+            void setParam(u32 boardId, bool self, u32 offset, u32 max_num);
+        private:
+            s32 mPhase;  // offset: 0x44
+            u32 mBoardId;  // offset: 0x48
+            bool mSelf;  // offset: 0x4c
+            u32 mOffset;  // offset: 0x50
+            u32 mMaxNum;  // offset: 0x54
+            MtNetUniqueId mUniqIdTbl[2001];  // offset: 0x58
+        };
+    }  // namespace nRanking
+}  // namespace nNetwork
+
+namespace nNetwork {
+    namespace nRanking {
+        class StateGetByRange : public nNetwork::nRanking::Object::StateBase
+        {
+        public:
+            virtual bool onEnter();  // vtable slot 11
+            virtual void move();  // vtable slot 9
+            void setParam(u32 boardId, u32 top, u32 offset);
+        private:
+            s32 mPhase;  // offset: 0x44
+            u32 mBoardId;  // offset: 0x48
+            u32 mTop;  // offset: 0x4c
+            u32 mOffset;  // offset: 0x50
+        };
+    }  // namespace nRanking
+}  // namespace nNetwork
+
+namespace nNetwork {
+    namespace nRanking {
+        class StateGetByUniqId : public nNetwork::nRanking::Object::StateBase
+        {
+        public:
+            virtual bool onEnter();  // vtable slot 11
+            virtual void move();  // vtable slot 9
+            void setParam(u32 boardId, MtNetUniqueId* pUniqIdTbl, s32 size);
+        private:
+            s32 mPhase;  // offset: 0x44
+            u32 mBoardId;  // offset: 0x48
+            MtNetUniqueId* mpUniqIdTbl;  // offset: 0x50
+            s32 mSize;  // offset: 0x58
+        };
+    }  // namespace nRanking
+}  // namespace nNetwork
+
+namespace nNetwork {
+    namespace nRanking {
+        class StateUpload : public nNetwork::nRanking::Object::StateBase
+        {
+        public:
+            enum
+            {
+                PHASE_UPLOAD = 0,
+                PHASE_UPLOAD_WAIT = 1,
+            };
+        public:
+            virtual bool onEnter();  // vtable slot 11
+            virtual void move();  // vtable slot 9
+            void setUploader(MtNetRanking::Updater* pUpdater, s32 size);
+            void setUploadPhase(s32);
+        private:
+            s32 mPhase;  // offset: 0x44
+            MtNetRanking::Updater* mpUpdater;  // offset: 0x48
+            s32 mUpdaterNum;  // offset: 0x50
+        };
+    }  // namespace nRanking
+}  // namespace nNetwork
+
+namespace nNetwork {
+    namespace nRanking {
+        class StateWait : public nNetwork::nRanking::Object::StateBase
+        {
+        public:
+            virtual bool onEnter();  // vtable slot 11
+            virtual void move();  // vtable slot 9
+        };
+    }  // namespace nRanking
+}  // namespace nNetwork
+
 inline void* nNetwork::nRanking::Object::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -209,6 +344,35 @@ inline void* nNetwork::nRanking::Object::StateBase::operator new(size_t sz, void
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline void nNetwork::nRanking::Object::onFinalize() {
+    // unproven
+    mbFinal = false;
+    for (s32 i = 0; i < MAX_NUM_LISTENER; i++) {
+        if (mpListener[i] != nullptr) {
+            mpListener[i]->onFinalize();
+        }
+    }
+}
+
+inline void nNetwork::nRanking::Object::setCurrentState(s32 state) {
+    // unproven
+    lock();
+    mState = state;
+    unlock();
+}
+
+inline nNetwork::nRanking::Object::DriverListener::DriverListener() {
+    // unproven
+}
+
+inline MtNetRanking* nNetwork::nRanking::Object::StateBase::getDriver() {
+    return static_cast<Object*>(getContextBase())->mpDriver;
+}
+
+inline void nNetwork::nRanking::Object::StateBase::setState(u32 state) {
+    static_cast<Object*>(getContextBase())->setCurrentState(state);
+}
 
 inline void nNetwork::nRanking::Object::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nNetwork::nRanking::Object::DTI)->memFree(p_addr);

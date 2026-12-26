@@ -272,9 +272,28 @@ inline void* nFurnitureMenuFlow::cFurnitureListItems::cInfo::operator new(size_t
     return p_addr;
 }
 
+inline nFurnitureMenuFlow::cFurnitureListItems::cInfo::cInfo() : mParam() {
+    this->mParam.mLayoutId = 0xFFFFFFFF;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "rFurnitureItem.h"
+
+inline const cFurnitureGroup* nFurnitureMenuFlow::cFurnitureGroupListItems::getGroup(u32 groupId) const {
+    const rFurnitureGroup* furnitureGroups = mFurnitureGroups;
+    if (furnitureGroups != nullptr) {
+        const u32 group_num = furnitureGroups->getDataNum();
+        for (u32 i = 0; i < group_num; i++) {
+            const cFurnitureGroup* t0 = furnitureGroups->getData(i);
+            if (t0 != nullptr && t0->mID == groupId) {
+                return t0;
+            }
+        }
+    }
+    return nullptr;
+}
 
 inline void* nFurnitureMenuFlow::cFurnitureGroupListItems::cItem::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nFurnitureMenuFlow::cFurnitureGroupListItems::cItem::DTI)->memAlloc(sz, align, ::nFurnitureMenuFlow::cFurnitureGroupListItems::cItem::DTI.::MtDTI::getID());
@@ -290,6 +309,10 @@ inline void* nFurnitureMenuFlow::cFurnitureListItems::cItem::operator new(size_t
 
 inline void nFurnitureMenuFlow::cFurnitureListItems::cItem::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nFurnitureMenuFlow::cFurnitureListItems::cItem::DTI)->memFree(p_addr);
+}
+
+inline void* nFurnitureMenuFlow::cFurnitureListItems::cInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nFurnitureMenuFlow::cFurnitureListItems::cInfo::DTI)->memAlloc(sz, align, ::nFurnitureMenuFlow::cFurnitureListItems::cInfo::DTI.::MtDTI::getID());
 }
 
 inline void nFurnitureMenuFlow::cFurnitureListItems::cInfo::operator delete(void* p_addr) {

@@ -390,6 +390,74 @@ inline uSoundSubMixer::FaderParam::FaderParam() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../MT/MtProperty.h"
+#include "../../MT/MtPropertyList.h"
+
+inline void uSoundSubMixer::createPropertyGroupSubMixerEQ(MtPropertyList& s) {
+    s << MtProperty(this, "EQ", mEQPreset, MtProperty::ATTR_ARRAY | MtProperty::ATTR_READONLY, 4);
+}
+
+inline void uSoundSubMixer::createPropertyGroupSubMixerEffect(MtPropertyList& s) {
+    s << MtProperty(this, "Effect", mReverbPreset, MtProperty::ATTR_ARRAY | MtProperty::ATTR_READONLY, 4);
+}
+
+inline void uSoundSubMixer::setCalcFaderAbs(u8 subMixerIndex, u8 faderIndex, bool abs) {
+    if (mCurrentSubMixerNum > subMixerIndex && faderIndex < mFaderNum) {
+        rSoundSubMixer* pSubMixer = mCalcFaderSubMixers[faderIndex >> 5];
+        u8 index = (faderIndex & (MAX_CALC_FADER - 1)) * MAX_SUBMIXER;
+        pSubMixer->setCalcAbs(index + subMixerIndex, 0, abs);
+        pSubMixer->setCalcAbs(index, subMixerIndex, abs);
+        pSubMixer->setCalc(index, true);
+        mCalcSendSubMixer.setActive(true);
+    }
+}
+
+inline void uSoundSubMixer::setCalcFaderEffectNo(u8 subMixerIndex, u8 faderIndex, s8 no) {
+    if (mCurrentSubMixerNum > subMixerIndex && faderIndex < mFaderNum) {
+        rSoundSubMixer* pSubMixer = mCalcFaderSubMixers[faderIndex >> 5];
+        u8 index = (faderIndex & (MAX_CALC_FADER - 1)) * MAX_SUBMIXER;
+        pSubMixer->setCalcEffectNo(index + subMixerIndex, 0, no);
+        pSubMixer->setCalcEffectNo(index, subMixerIndex, no);
+        pSubMixer->setCalc(index, true);
+        mCalcSendSubMixer.setActive(true);
+    }
+}
+
+inline void uSoundSubMixer::setCalcFaderEqNo(u8 subMixerIndex, u8 faderIndex, s8 no) {
+    if (mCurrentSubMixerNum > subMixerIndex && faderIndex < mFaderNum) {
+        rSoundSubMixer* pSubMixer = mCalcFaderSubMixers[faderIndex >> 5];
+        u8 index = (faderIndex & (MAX_CALC_FADER - 1)) * MAX_SUBMIXER;
+        pSubMixer->setCalcEqNo(index + subMixerIndex, 0, no);
+        pSubMixer->setCalcEqNo(index, subMixerIndex, no);
+        pSubMixer->setCalc(index, true);
+        mCalcSendSubMixer.setActive(true);
+    }
+}
+
+inline void uSoundSubMixer::setCalcFaderVol(u8 subMixerIndex, u8 faderIndex, f32 vol) {
+    if (mCurrentSubMixerNum > subMixerIndex && faderIndex < mFaderNum) {
+        rSoundSubMixer* pSubMixer = mCalcFaderSubMixers[faderIndex >> 5];
+        u8 index = (faderIndex & (MAX_CALC_FADER - 1)) * MAX_SUBMIXER;
+        pSubMixer->setCalcVol(index + subMixerIndex, 0, vol);
+        pSubMixer->setCalcVol(index, subMixerIndex, vol);
+        pSubMixer->setCalc(index, true);
+        mCalcSendSubMixer.setActive(true);
+    }
+}
+
+inline void uSoundSubMixer::setSubMixerActivate(u8 subMixerIndex, bool b) {
+    if (subMixerIndex < this->mCurrentSubMixerNum) {
+        this->mCurrentSubMixers[subMixerIndex]->setActive(b);
+        for (u32 i = 0; i < this->mCalcFaderSubMixerNum; i++) {
+            rSoundSubMixer* pSubMixer = this->mCalcFaderSubMixers[i];
+            for (u32 index = 0; index < pSubMixer->getFaderSize(); index += MAX_SUBMIXER) {
+                pSubMixer->setCalcBypass(index + subMixerIndex, 0, !b);
+                pSubMixer->setCalcBypass(index, subMixerIndex, !b);
+                pSubMixer->setCalc(index, true);
+            }
+        }
+    }
+}
 
 inline MtAllocator* uSoundSubMixer::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uSoundSubMixer::DTI);

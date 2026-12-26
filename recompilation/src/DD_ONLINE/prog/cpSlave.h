@@ -13,6 +13,13 @@ class MtAllocator;
 class MtDTI;
 class MtObject;
 class MtVector3;
+class cHmActBringOMLoop;
+class cHumanActEmotionMoving;
+class cHumanActRun;
+class cHumanActWalk;
+class cJob01Guard;
+class cJob05Guard;
+class cJob07Custom11PurificationBringerLoop;
 class uDDOModel;
 
 // Declarations
@@ -28,6 +35,13 @@ using u32 = unsigned int;
 
 class cpSlave : public cpThinkBase
 {
+    friend class cHmActBringOMLoop;
+    friend class cHumanActEmotionMoving;
+    friend class cHumanActRun;
+    friend class cHumanActWalk;
+    friend class cJob01Guard;
+    friend class cJob05Guard;
+    friend class cJob07Custom11PurificationBringerLoop;
 public:
     class MyDTI;
 public:
@@ -163,6 +177,48 @@ inline void cpSlave::setMoveMinSpeed(f32 sp) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cpActionManager.h"
+#include "uDDOModel.h"
+
+inline const MtVector3& cpSlave::getMoveTargetPos() const {
+    return mMoveTargetPos;
+}
+
+inline f32 cpSlave::getMyMoveSpeed(f32 distance) {
+    if (mpModel == nullptr) {
+        return 0.0f;
+    }
+    if (mpModel->getActMgrPtr() == nullptr) {
+        return 0.0f;
+    }
+    mpModel->getActMgrPtr()->getActionNo();
+    f32 speed;
+    if (mIsFirstMove) {
+        speed = (mMoveMaxSpeed + mMoveMinSpeed) * 0.5f * 0.6f;
+        return speed;
+    }
+    speed = distance / (mPositionInterValRate * 30.0f);
+    if (speed < mMoveMinSpeed) {
+        speed = mMoveMinSpeed;
+    } else if (speed > mMoveMaxSpeed) {
+        speed = mMoveMaxSpeed;
+    }
+    return speed;
+}
+
+inline f32 cpSlave::getRotTargetAngle() const {
+    return mRotTargetAngle;
+}
+
+inline bool cpSlave::isMove() {
+    return mIsMove;
+}
+
+inline void cpSlave::setPos() {
+    mpModel->resetPos(mMoveTargetPos);
+    mForceSetPos = false;
+    mInterpolatePosTimer = 0.0f;
+}
 
 inline MtAllocator* cpSlave::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpSlave::DTI);

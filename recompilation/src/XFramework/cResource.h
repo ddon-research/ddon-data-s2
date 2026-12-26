@@ -19,34 +19,57 @@ class MtTime;
 class MtUI;
 class cLayoutSet;
 class cTexturePNG;
+class cpCharacterEdit;
 class cpEffectProvider;
+class rAI;
 class rAIConditionTree;
+class rAIDynamicLayout;
 class rAIFSM;
+class rAIFSMList;
 class rAIPathBase;
+class rAIWayPoint;
+class rAIWayPointGraph;
 class rArchive;
 class rCameraList;
 class rCameraParamList;
 class rCharacterEdit;
+class rCnsJointOffset;
+class rCnsLookAt;
+class rCnsLookAtEyeball;
+class rCnsMatrix;
+class rCnsParent;
+class rCnsParentN;
+class rCnsRotateLimit;
+class rCnsScaleNormalize;
 class rCollisionHeightField;
+class rCollisionObj;
 class rDeformWeightMap;
 class rDynamicSbc;
+class rEditConvert;
 class rEffect2D;
 class rEffectAnim;
 class rEffectList;
 class rEffectStrip;
+class rFacialAnimation;
 class rGUI;
 class rGUIIconInfo;
 class rGUIMessage;
 class rGeometry2;
+class rGeometry2Group;
 class rGrass;
+class rGrass2Setting;
 class rGrassWind;
 class rImplicitSurface;
+class rLineBuilder;
 class rMaterial;
+class rMetaSet;
 class rModel;
 class rMotionList;
 class rNavigationMesh;
 class rNpcEditData;
+class rNulls;
 class rOccluder;
+class rRagdoll;
 class rRenderTargetTexture;
 class rScheduler;
 class rShader2;
@@ -57,8 +80,12 @@ class rSky;
 class rSoundAttributeSe;
 class rSoundBank;
 class rSoundCurveSet;
+class rSoundDirectionalCurveXml;
 class rSoundDirectionalSet;
+class rSoundPhysicsJoint;
 class rSoundPhysicsList;
+class rSoundPhysicsSoftBody;
+class rSoundSpeakerSetXml;
 class rSoundSubMixer;
 class rStageCustomParts;
 class rStarCatalog;
@@ -72,14 +99,22 @@ class rWaypoint;
 class rWeatherEffectParam;
 class rkThinkData;
 class sArchiveManager;
+class sBakingJointOrder;
+class sCamera;
+class sGame;
 class sResource;
 class sSoundExt;
 class uBaseEffect;
 class uBaseModel;
+class uChain;
+class uCnsChain;
 class uCnsDDOIK;
 class uCnsIK;
+class uDDOActorModel;
+class uDynamicSbc;
 class uEffect;
 class uEffect2D;
+class uFacial;
 class uGUI;
 class uGUIBase;
 class uModel;
@@ -104,34 +139,57 @@ class cResource : public MtObject
 {
     friend class cLayoutSet;
     friend class cTexturePNG;
+    friend class cpCharacterEdit;
     friend class cpEffectProvider;
+    friend class rAI;
     friend class rAIConditionTree;
+    friend class rAIDynamicLayout;
     friend class rAIFSM;
+    friend class rAIFSMList;
     friend class rAIPathBase;
+    friend class rAIWayPoint;
+    friend class rAIWayPointGraph;
     friend class rArchive;
     friend class rCameraList;
     friend class rCameraParamList;
     friend class rCharacterEdit;
+    friend class rCnsJointOffset;
+    friend class rCnsLookAt;
+    friend class rCnsLookAtEyeball;
+    friend class rCnsMatrix;
+    friend class rCnsParent;
+    friend class rCnsParentN;
+    friend class rCnsRotateLimit;
+    friend class rCnsScaleNormalize;
     friend class rCollisionHeightField;
+    friend class rCollisionObj;
     friend class rDeformWeightMap;
     friend class rDynamicSbc;
+    friend class rEditConvert;
     friend class rEffect2D;
     friend class rEffectAnim;
     friend class rEffectList;
     friend class rEffectStrip;
+    friend class rFacialAnimation;
     friend class rGUI;
     friend class rGUIIconInfo;
     friend class rGUIMessage;
     friend class rGeometry2;
+    friend class rGeometry2Group;
     friend class rGrass;
+    friend class rGrass2Setting;
     friend class rGrassWind;
     friend class rImplicitSurface;
+    friend class rLineBuilder;
     friend class rMaterial;
+    friend class rMetaSet;
     friend class rModel;
     friend class rMotionList;
     friend class rNavigationMesh;
     friend class rNpcEditData;
+    friend class rNulls;
     friend class rOccluder;
+    friend class rRagdoll;
     friend class rRenderTargetTexture;
     friend class rScheduler;
     friend class rShader2;
@@ -144,6 +202,7 @@ class cResource : public MtObject
     friend class rSoundAttributeSe;
     friend class rSoundBank;
     friend class rSoundCurveSet;
+    friend class rSoundDirectionalCurveXml;
     friend class rSoundDirectionalSet;
 
     friend class rSoundAreaInfo;
@@ -152,7 +211,10 @@ class cResource : public MtObject
     friend class rZone;
 
     friend class rSoundReverb;
+    friend class rSoundPhysicsJoint;
     friend class rSoundPhysicsList;
+    friend class rSoundPhysicsSoftBody;
+    friend class rSoundSpeakerSetXml;
     friend class rSoundSubMixer;
     friend class rStageCustomParts;
     friend class rStarCatalog;
@@ -166,14 +228,22 @@ class cResource : public MtObject
     friend class rWeatherEffectParam;
     friend class rkThinkData;
     friend class sArchiveManager;
+    friend class sBakingJointOrder;
+    friend class sCamera;
+    friend class sGame;
     friend class sResource;
     friend class sSoundExt;
     friend class uBaseEffect;
     friend class uBaseModel;
+    friend class uChain;
+    friend class uCnsChain;
     friend class uCnsDDOIK;
     friend class uCnsIK;
+    friend class uDDOActorModel;
+    friend class uDynamicSbc;
     friend class uEffect;
     friend class uEffect2D;
+    friend class uFacial;
     friend class uGUI;
     friend class uGUIBase;
     friend class uModel;
@@ -390,6 +460,20 @@ inline u32 cResource::getSize() const {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline bool cResource::isFailed() const {
+    // unproven
+    return (this->mState & STATE_FAILED) != 0;
+}
+
+inline void cResource::setUsage(bool f) {
+    // unproven
+    if (f) {
+        mState |= STATE_USAGE;
+    } else {
+        mState &= ~STATE_USAGE;
+    }
+}
 
 inline void cResource::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cResource::DTI)->memFree(p_addr);

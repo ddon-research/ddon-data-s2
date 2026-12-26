@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "rCharacterEditCameraParam.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -12,6 +13,9 @@
 #include "../../MT/MtPropertyList.h"
 #include "../../MT/MtString.h"
 #include "../../generated/shared/nDDOIO.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rTbl2.h"
 #include "uCharacterEdit.h"
 #ifndef DDON_STUB
@@ -26,7 +30,7 @@ inline cCharacterEditCameraParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, s
 
 cCharacterEditCameraParam::MyDTI cCharacterEditCameraParam::DTI("cCharacterEditCameraParam", &::MtObject::DTI, 208ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cCharacterEditCameraParam::MyDTI::newInstance() const {
+MtObject* cCharacterEditCameraParam::MyDTI::newInstance() const {
     return new (16u) cCharacterEditCameraParam;
 }
 
@@ -46,7 +50,6 @@ inline cCharacterEditCameraParam::cCameraParam::MyDTI::MyDTI(MT_CTSTR class_name
 cCharacterEditCameraParam::cCameraParam::MyDTI cCharacterEditCameraParam::cCameraParam::DTI("cCharacterEditCameraParam::cCameraParam", &::MtObject::DTI, 64ul, 0u, 0u);
 
 MtObject* cCharacterEditCameraParam::cCameraParam::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cCharacterEditCameraParam::cCameraParam;
 }
 
@@ -54,7 +57,7 @@ const MtDTI& rCharacterEditCameraParam::getDTI() const {
     return rCharacterEditCameraParam::DTI;
 }
 
-__attribute__((weak)) bool rCharacterEditCameraParam::loadData(MtDataReader& r, cCharacterEditCameraParam* pData) {
+bool rCharacterEditCameraParam::loadData(MtDataReader& r, cCharacterEditCameraParam* pData) {
     nDDOIO::readData(r, pData->mName);
     nDDOIO::readData(r, pData->mUseFarParam);
     nDDOIO::readData(r, pData->mNearFarParcent);
@@ -87,13 +90,11 @@ template cCharacterEditCameraParam* rTbl2<cCharacterEditCameraParam>::getData(un
 
 template bool rTbl2<cCharacterEditCameraParam>::load(MtStream&);
 
-// Approximate from the ELF
 template bool rTbl2<cCharacterEditCameraParam>::loadCore(MtDataReader&);
 
 template const cCharacterEditCameraParam* rTbl2<cCharacterEditCameraParam>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cCharacterEditCameraParam>::getDataNum() const;
 
-// Approximate from the ELF
 template rTbl2<cCharacterEditCameraParam>::~rTbl2();
 

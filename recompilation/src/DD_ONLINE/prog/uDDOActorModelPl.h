@@ -219,8 +219,20 @@ inline MtAllocator* uDDOActorModelPl::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uDDOActorModelPl::DTI);
 }
 
+inline u32 uDDOActorModelPl::getUnitType() {
+    return mUnitType;
+}
+
 inline void* uDDOActorModelPl::operator new(size_t sz, u32 align) {
     return uDDOActorModelPl::getAllocator()->memAlloc(sz, align, uDDOActorModelPl::DTI.getID());
+}
+
+inline uDDOActorModelPl::cColorCtrl::cColorCtrl() : mMatNo(-1) {
+    mColor = MtVector4::One;
+}
+
+inline void* uDDOActorModelPl::cColorCtrl::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uDDOActorModelPl::cColorCtrl::DTI)->memAlloc(sz, align, ::uDDOActorModelPl::cColorCtrl::DTI.::MtDTI::getID());
 }
 
 inline void uDDOActorModelPl::operator delete(void* p_addr) {

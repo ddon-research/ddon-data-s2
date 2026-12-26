@@ -13,6 +13,7 @@
 #include "../../MT/MtStream.h"
 #include "../../XFramework/cResource.h"
 #include "../../generated/shared/nDDOIO.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/rSoundRequest.h"
 #include "../../XFramework/rSoundStreamRequest.h"
 #include "../../XFramework/rZone.h"
@@ -30,7 +31,7 @@ const MtDTI& rSoundAreaInfo::getDTI() const {
     return rSoundAreaInfo::DTI;
 }
 
-__attribute__((noinline)) rSoundAreaInfo::~rSoundAreaInfo() {
+rSoundAreaInfo::~rSoundAreaInfo() {
     clear();
 }
 
@@ -128,7 +129,7 @@ MT_CTSTR rSoundAreaInfo::getExt() const {
     return "sar";
 }
 
-__attribute__((weak)) bool rSoundAreaInfo::load(MtStream& in) {
+bool rSoundAreaInfo::load(MtStream& in) {
     MtDataReader r(in, 4096u);
     u32 magic = r.readU32();
     u32 version = r.readU32();
@@ -199,7 +200,7 @@ __attribute__((weak)) bool rSoundAreaInfo::load(MtStream& in) {
     return true;
 }
 
-__attribute__((weak)) bool rSoundAreaInfo::save(MtStream& out) {
+bool rSoundAreaInfo::save(MtStream& out) {
     u32 version = DATA_VERSION;
     u32 magic = 0x726173u;
     MtDataWriter w(out, 4096u, 4096u);
@@ -274,7 +275,7 @@ __attribute__((weak)) bool rSoundAreaInfo::save(MtStream& out) {
     return true;
 }
 
-__attribute__((weak)) void rSoundAreaInfo::clear() {
+void rSoundAreaInfo::clear() {
     f32 EQTable[4] = {1200.0f, 2000.0f, 2800.0f, 4000.0f};
     mStageNo = -1;
     mAreaNo = -1;
@@ -322,7 +323,7 @@ inline rSoundAreaInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 
 rSoundAreaInfo::MyDTI rSoundAreaInfo::DTI("rSoundAreaInfo", &::cResource::DTI, 528ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* rSoundAreaInfo::MyDTI::newInstance() const {
+MtObject* rSoundAreaInfo::MyDTI::newInstance() const {
     return new (16u) rSoundAreaInfo;
 }
 

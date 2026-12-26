@@ -2,6 +2,7 @@
 #include <new>
 #include <stdio.h>
 #include <string.h>
+#include <system_error>
 #include "cCharacterData.h"
 #include "Protocol/PacketData/Character.h"
 #include "Protocol/PacketData/Clan.h"
@@ -28,10 +29,13 @@
 #include "../../generated/shared/nAbility.h"
 #include "nCharacterData.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "../../generated/shared/nHuman.h"
 #include "nHumanMsg.h"
 #include "nJobParam.h"
 #include "nNet.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/rGUIMessage.h"
 #include "sContextManager.h"
 #include "../../XFramework/sGUI.h"
@@ -58,8 +62,13 @@ void cCharacterData::operator delete[](void* p_addr) {
     cCharacterData::getAllocator()->memFree(p_addr);
 }
 
+cCharacterData::cCharacterData() {
+    mCharData.mpEquipData = nullptr;
+    setDefaultCharacterData(false);
+    mLastQuickSetting = 0u;
+}
+
 cCharacterData::~cCharacterData() {
-    // Approximate from the ELF
     if (mCharData.mpEquipData == nullptr) {
         return;
     }
@@ -67,7 +76,7 @@ cCharacterData::~cCharacterData() {
     mCharData.mpEquipData = nullptr;
 }
 
-__attribute__((weak)) void cCharacterData::createProperty(MtPropertyList& s) {
+void cCharacterData::createProperty(MtPropertyList& s) {
 }
 
 MtUI* cCharacterData::createUI(MtProperty& prop) {
@@ -89,14 +98,37 @@ __attribute__((weak)) void cCharacterData::setDefaultCharacterData(bool bAddItem
     /* stub */
 }
 
-__attribute__((weak)) void cCharacterData::setServerMessageSet() {
-    DDON_STUB("cCharacterData::setServerMessageSet")
-    /* stub */
+void cCharacterData::setServerMessageSet() {
+    CharacterMsgSetVec list;
+    list.setAutoDelete(true);
+    setMesseageSetPacket(list);
+    static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->setMessageSetList(list);
 }
 
-__attribute__((weak)) void cCharacterData::setMesseageSetPacket(CharacterMsgSetVec& list) {
-    DDON_STUB("cCharacterData::setMesseageSetPacket")
-    /* stub */
+void cCharacterData::setMesseageSetPacket(CharacterMsgSetVec& list) {
+    list.deleteAll(true);
+    for (s32 i = 0; i < 6; i++) {
+        const nCharacterData::stMessageSet& msgSet = mCharData.mMessageSet[i];
+        CDataCharacterMsgSet* pMessageSet = new (16u) CDataCharacterMsgSet;
+        u32 messageSetNo = i + 1;
+        if (pMessageSet != nullptr) {
+            pMessageSet->m_unSetNo = messageSetNo;
+            pMessageSet->m_wstrMsgSetName = msgSet.setName;
+            pMessageSet->m_CharacterMessageList.setAutoDelete(true);
+            for (u32 j = 0; j < 10; j++) {
+                u32 messageNo = j + 1;
+                CDataCharacterMessage* pMessage = new (16u) CDataCharacterMessage;
+                if (pMessage != nullptr) {
+                    pMessage->m_unMessageNo = messageNo;
+                    pMessage->m_wstrMessage = msgSet.message[j];
+                    pMessage->m_unEmotion = msgSet.mEmotion[j];
+                    pMessage->m_bEmotoChat = msgSet.mEmotToChat[j];
+                    pMessageSet->m_CharacterMessageList.add(pMessage);
+                }
+            }
+            list.add(pMessageSet);
+        }
+    }
 }
 
 void cCharacterData::setInviteWait(bool flag, bool sendFlag) {
@@ -108,14 +140,30 @@ __attribute__((weak)) void cCharacterData::setRefPawnHistry(u32 pawnId, const cC
     /* stub */
 }
 
-__attribute__((weak)) bool cCharacterData::existNewPawnHistry(u32 pawnId, u64 lastDate) {
-    DDON_STUB("cCharacterData::existNewPawnHistry")
-    return {};
+bool cCharacterData::existNewPawnHistry(u32 pawnId, u64 lastDate) {
+    if (lastDate == 0) {
+        return false;
+    }
+    stCheckPawnHistoryData* pData = getPawnHistryData(pawnId);
+    if (pData != nullptr && pData->mPawnId == pawnId && pData->mCheckDate >= lastDate) {
+        return false;
+    }
+    return true;
 }
 
-__attribute__((weak)) bool cCharacterData::marshalPawnHistry() {
-    DDON_STUB("cCharacterData::marshalPawnHistry")
-    return {};
+bool cCharacterData::marshalPawnHistry() {
+    bool isChange = false;
+    for (u32 i = 0; i < 16; i++) {
+        const u32 pawnId = mCharData.mCheckPawnHistory[i].mPawnId;
+        if (pawnId != 0) {
+            cPawnListParam* pParam = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getPawnListParamMyPawn(pawnId);
+            if (pParam == nullptr) {
+                mCharData.mCheckPawnHistory[i].setDefaultData();
+                isChange = true;
+            }
+        }
+    }
+    return isChange;
 }
 
 __attribute__((weak)) void cCharacterData::copyData(const cCharacterData& src) {
@@ -131,7 +179,7 @@ inline cCharacterData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 
 cCharacterData::MyDTI cCharacterData::DTI("cCharacterData", &::MtObject::DTI, 13128ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cCharacterData::MyDTI::newInstance() const {
+MtObject* cCharacterData::MyDTI::newInstance() const {
     return new (16u) cCharacterData;
 }
 
@@ -140,9 +188,69 @@ __attribute__((weak)) bool cCharacterData::stOptionData::serialize(BitWriter& w)
     return {};
 }
 
-__attribute__((weak)) bool cCharacterData::stOptionData::deserialize(BitReader& r, u32 version, u32 releaseVersion) {
-    DDON_STUB("cCharacterData::stOptionData::deserialize")
-    return {};
+bool cCharacterData::stOptionData::deserialize(BitReader& r, u32 version, u32 releaseVersion) {
+    mIsCamRevise = r.readBool();
+    if (version >= 11) {
+        mIsCamDrama = r.readBool();
+    }
+    if (version >= 17) {
+        mCamRangeMagic = r.readU8();
+        mCamRangeBow = r.readU8();
+    }
+    mCamPosType = r.readU8();
+    mIsMenuWindowOffAuto = r.readBool();
+    if (version >= 19) {
+        mDefaultRimWarpTabPos = r.readU8();
+    }
+    mIsPartyBattleBGM = r.readBool();
+    mPlayerIdlingEmotion = r.readU32();
+    mPlayerIdlingEmotionTime = r.readU8();
+    mIsRotMiniMap = r.readBool();
+    mAlphaMiniMap = r.readU8();
+    mIsMapDispName = r.readBool();
+    mIsDispCharges = r.readBool();
+    if (version >= 12) {
+        mIsTutorialAnnounce = r.readBool();
+        mIsMatchingAnnounce = r.readBool();
+    }
+    mAlphaHUDCmn = r.readU8();
+    if (version >= 8) {
+        mIsQuestActiveAuto = r.readBool();
+    }
+    mIsDispQuestGuide = r.readBool();
+    mIsQuestGuideAuto = r.readBool();
+    mQuestGuidePrio = r.readU8();
+    mIsDyingFilterDisp = r.readBool();
+    mIsMailBoxDispWarning = r.readBool();
+    mHeaderDispType = r.readU8();
+    if (releaseVersion < 2) {
+        if (mHeaderDispType == 1) {
+            mHeaderDispType = 4;
+        }
+    }
+    mHeaderNameDispParty.deserialize(r, version);
+    mHeaderNameDispOther.deserialize(r, version);
+    mIsHeaderNameNpcName = r.readBool();
+    mIsHeaderNameNpcClass = r.readBool();
+    mIsHeaderNameOmName = r.readBool();
+    mChatLogNameDisp.deserialize(r, version);
+    mIsChatLogTimeStamp = r.readBool();
+    mAlphaChat = r.readU8();
+    for (u32 i = 0; i < 12; i++) {
+        mChatChFilterColor[i] = r.readU8();
+        mChatChFilterSE[i] = r.readU8();
+    }
+    mIsClockDispPing = r.readBool();
+    mIsClockDispTime = r.readBool();
+    mClockDispType = r.readU8();
+    mIsClockDispCh = r.readBool();
+    mIsEngageDisp = r.readBool();
+    mIsAchievementDispAnnounce = r.readBool();
+    mIsRewardBoxDispWarning = r.readBool();
+    if (version >= 18) {
+        mIsMiniMapAutoScale = r.readBool();
+    }
+    return true;
 }
 
 nNet::PAWN_SHARE_RANGE cCharacterData::stOptionData::getHeaderShareRange() const {
@@ -182,9 +290,56 @@ void cCharacterData::SCM::stSCMPlt::init() {
     this->mU32Data = 0;
 }
 
-__attribute__((weak)) void cCharacterData::stSearchFilterSetting::setDefaultData() {
-    DDON_STUB("cCharacterData::stSearchFilterSetting::setDefaultData")
-    /* stub */
+void cCharacterData::stSearchFilterSetting::setDefaultData() {
+    memset(mSettingName, 0, sizeof(mSettingName));
+    snprintf(mSettingName, sizeof(mSettingName), "設定名 PS3なら変更可能");
+    mSex = SEX_ALL;
+    mJobSetting = false;
+    mJob = JOB_ALL;
+    mRankSetting = false;
+    mRankMin = 1;
+    mRankMax = 1;
+    mSkillSetting = false;
+    mSkillBit = SKILL_ATTR_ALL;
+    mOrbSetting = false;
+    mOrbMin = 0;
+    mOrbMax = 0;
+    mCommunity = COMMUNITY_NONE;
+    mPlayPurpose1 = 1;
+    mPlayPurpose2 = 1;
+    mPlayStyle = 1;
+    mPartyNum = 3;
+    mPawnNum = 2;
+    mAchivement = ACHIVEMENT_NONE;
+    mPersona = 0;
+    mCraftRankSetting = false;
+    mCraftRankMin = 1;
+    mCraftRankMax = 1;
+    for (u32 i = 0; i < 10; i++) {
+        mCraftSkillSetting[i] = false;
+        mCraftSkillMin[i] = 1;
+        mCraftSkillMax[i] = 1;
+    }
+    mQuickPartyNum = 4;
+    mQuickPawnJoin = true;
+    mQuickPartyBalance = true;
+    mQuickLevelBalance = true;
+    mClanNameType = CLAN_NAME_TYPE_FULL;
+    memset(mClanName, 0, sizeof(mClanName));
+    mClanMotto = 0;
+    mClanDay = 0;
+    mClanHour = 0;
+    mClanFeature = 0;
+    mMemberNumSetting = false;
+    mMemberNumMin = 1;
+    mMemberNumMax = 1;
+    mItemRankSetting = false;
+    mItemRankMin = 0;
+    mItemRankMax = 0;
+    memset(&mCharacterName, 0, sizeof(mCharacterName));
+    memset(mPawnName, 0, sizeof(mPawnName));
+    mPasswordNG = true;
+    mIgnoreName = false;
 }
 
 __attribute__((weak)) void cCharacterData::stSearchFilterSetting::setSearchFilter(s32 filterType) {
@@ -197,7 +352,7 @@ __attribute__((weak)) void cCharacterData::stSearchFilterSetting::initSearchFilt
     /* stub */
 }
 
-__attribute__((weak)) void cCharacterData::stSearchFilterSetting::addSearchType(MtTypedArray<CDataCommonU8>& List, u8 type) {
+void cCharacterData::stSearchFilterSetting::addSearchType(MtTypedArray<CDataCommonU8>& List, u8 type) {
     CDataCommonU8* pNew = new (16u) CDataCommonU8;
     if (pNew != nullptr) {
         pNew->m_ucvalue = type;
@@ -205,7 +360,7 @@ __attribute__((weak)) void cCharacterData::stSearchFilterSetting::addSearchType(
     }
 }
 
-__attribute__((weak)) void cCharacterData::stMatchProfile::setServer() {
+void cCharacterData::stMatchProfile::setServer() {
     CMatchingProfile profile;
     // workaround
     new (&profile.m_wstrComment) MtString;
@@ -274,8 +429,61 @@ void cCharacterData::stTutorialGuide::readData(BitReader& r, u32 CurrentVersion,
     }
 }
 
-__attribute__((weak)) void cCharacterData::stPawnData::setDefaultData() {
-    DDON_STUB("cCharacterData::stPawnData::setDefaultData")
-    /* stub */
+void cCharacterData::stPawnData::setDefaultData() {
+    mVersion = CHARACTER_DATA_VERSION;
+    mValid = false;
+    mStatus = 0;
+    mCurrentJob = nHuman::JOB_ID_01;
+    mEquipData.setDefaultData();
+    setLv();
+    for (u32 i = nHuman::JOB_ID_TOP; i < nHuman::JOB_ID_END; i++) {
+        mJobInfo[nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(i))].initJobStatus(static_cast<nHuman::JOB_ENUM>(i));
+    }
+    mBaseInfo.init();
+    memset(&mCustomSkillLv, 0, sizeof(mCustomSkillLv));
+    for (u32 i = 0; i < 10; i++) {
+        cSkillLvNormal& skills = mNormalSkillLv[i];
+        for (u32 j = 0; j < 10; j++) {
+            skills[j] = static_cast<nHuman::HM_SKILL_LV>(0);
+        }
+    }
+    for (u32 i = 0; i < 2; i++) {
+        mCustomSkillPalletL[i] = nHuman::CUSTOM_SKILL_ID_NONE;
+        mCustomSkillPalletR[i] = nHuman::CUSTOM_SKILL_ID_NONE;
+    }
+    for (u32 i = 0; i < 10; i++) {
+        Ability& ability = mAbilityInfoList[i];
+        ability.mAbilityId = nAbility::ABILITY_ID_NONE;
+        ability.mLevel = 1;
+    }
+    mMaxAbilityCost = 0;
+    for (u32 i = 0; i < 10; i++) {
+        mCraftExt[i] = 0;
+    }
+    mCraftExp = 0;
+    mCraftRank = 0;
+    mCraftRankLimit = 0;
+    mCraftPoint = 0;
+    mAdventureCount = 0;
+    mCraftCount = 0;
+    mCharacterEdit.init();
+    mAutoMotion.fill(1);
+    mCharacterEdit.mPersonality = 1;
+    mCharacterEdit.mSpeechFreq = 1;
+    mCardDogmaOrb.setDefaultData();
+    mCardJobOrbTree.setDefaultData();
+    mCardPawnValue.setDefaultData();
+    for (u32 idx = 0; idx < 20; idx++) {
+        mCardPawnRentalList[idx].setDefaultData();
+    }
+    mCardPawnRentalListNum = 0;
+    mOwnerInfo.m_unCharacterID = 0;
+    mOwnerInfo.m_CharacterName.m_wstrFirstName = "";
+    mOwnerInfo.m_CharacterName.m_wstrLastName = "";
+    mOwnerInfo.m_wstrClanName = "";
+    mComment = "";
+    mRentalCost = 0;
+    mShareRange = nNet::PAWN_SHARE_RANGE_NOBODY;
+    mValidInfoBit = VALID_INFO_NONE;
 }
 

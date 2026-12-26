@@ -53,13 +53,12 @@ void uDynamicSbc::setup() {
 }
 
 void uDynamicSbc::move() {
-    // Approximate from the ELF
     if (mpOwner != nullptr) {
         u32 i = 0;
         uModel* v0_1 = mpOwner;
         uModel* v1_1;
         for (;;) {
-            mFlgPartsActive[i] = ((static_cast<unsigned long>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(reinterpret_cast<char*>(v0_1) + ((i >> 3) & 0x1FFFFFFCu)) + 324)) >> static_cast<unsigned long>(i & 31u)) & 1ul) != 0;
+            mFlgPartsActive[i] = (((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(reinterpret_cast<char*>(v0_1) + ((i >> 3) & 0x1FFFFFFCu)) + 324)) >> (i & 31u)) & 1u) != 0;
             v1_1 = mpOwner;
             if ((i + 1u) != 256) {
                 i = i + 1u;
@@ -78,17 +77,16 @@ void uDynamicSbc::move() {
     }
 }
 
-__attribute__((weak)) void uDynamicSbc::sync() {
+void uDynamicSbc::sync() {
 }
 
-__attribute__((weak)) void uDynamicSbc::moveAfter() {
+void uDynamicSbc::moveAfter() {
 }
 
-__attribute__((weak)) void uDynamicSbc::draw(cDraw* pdraw) {
+void uDynamicSbc::draw(cDraw* pdraw) {
 }
 
 void uDynamicSbc::kill() {
-    // Approximate from the ELF
     if ((((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16)) >> 8) & 32u) == 0) {
         if ((mBeFlag - 1u) <= 1u) {
             *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16)) & 0xFFFFFFF8u) | 3u;
@@ -105,9 +103,38 @@ MT_CTSTR uDynamicSbc::getName() {
     return getDTI().mName;
 }
 
-__attribute__((weak)) void uDynamicSbc::setOwner(uModel* pmod, rDynamicSbc* pUseDynamicSbc) {
-    DDON_STUB("uDynamicSbc::setOwner")
-    /* stub */
+void uDynamicSbc::setOwner(uModel* pmod, rDynamicSbc* pUseDynamicSbc) {
+    mpOwner = pmod;
+    if (pmod == nullptr) {
+        return;
+    }
+    if (pUseDynamicSbc != nullptr) {
+        if (mpStaticData != nullptr) {
+            mpStaticData->release();
+            mpStaticData = nullptr;
+        }
+        if (mpSkinningBuffer != nullptr) {
+            ::operator delete[](static_cast<void*>(mpSkinningBuffer));
+            mpSkinningBuffer = nullptr;
+        }
+        mpStaticData = pUseDynamicSbc;
+        mpSkinningBuffer = static_cast<MtVector4*>(::operator new[](static_cast<size_t>(pUseDynamicSbc->mJointNum * 3u) * 16));
+        pUseDynamicSbc->addRef();
+        if (mpStaticData != nullptr) {
+            makeDynamicCollisionWorkData();
+        } else {
+            mpOwner = nullptr;
+        }
+    } else {
+        if (pmod->mpModel != nullptr) {
+            makeDynamicCollisionData();
+            if (mpStaticData != nullptr) {
+                makeDynamicCollisionWorkData();
+            } else {
+                mpOwner = nullptr;
+            }
+        }
+    }
 }
 
 uModel* uDynamicSbc::getOwner() {
@@ -119,30 +146,41 @@ __attribute__((weak)) void uDynamicSbc::updateCollision(bool FlgRunPhase0, bool 
     /* stub */
 }
 
-__attribute__((weak)) MtVector3 uDynamicSbc::getTriangleNormal(u32 PartsIndex, u32 BvhIndex, u32 TriIndex) const {
-    DDON_STUB("uDynamicSbc::getTriangleNormal")
-    __builtin_unreachable();
+MtVector3 uDynamicSbc::getTriangleNormal(u32 PartsIndex, u32 BvhIndex, u32 TriIndex) const {
+    return getTriangle(PartsIndex, BvhIndex, TriIndex).getNormal();
 }
 
 bool uDynamicSbc::isUse() {
-    // Approximate from the ELF
-    if (mpOwner != nullptr) {
-        if (mpOwner->mpModel != nullptr) {
-            if (mFlgSetup) {
-                return ((mBeFlag & 7u) == 2) && ((mUnitAttr & 1u) == 1);
-            }
+    bool ret = mpOwner != nullptr && mpOwner->mpModel != nullptr && mFlgSetup;
+    if (ret) {
+        if (mBeFlag == BEFLAG_MOVE && (mUnitAttr & UATTR_MOVE)) {
+            ret = true;
+        } else {
+            ret = false;
         }
     }
-    return false;
+    return ret;
 }
 
 rDynamicSbc* uDynamicSbc::getStaticData() {
     return mpStaticData;
 }
 
-__attribute__((weak)) void uDynamicSbc::setStaticData(rDynamicSbc* pRDSbc) {
-    DDON_STUB("uDynamicSbc::setStaticData")
-    /* stub */
+void uDynamicSbc::setStaticData(rDynamicSbc* pRDSbc) {
+    if (mpStaticData != nullptr) {
+        mpStaticData->release();
+        mpStaticData = nullptr;
+    }
+    if (mpSkinningBuffer != nullptr) {
+        ::operator delete[](static_cast<void*>(mpSkinningBuffer));
+        mpSkinningBuffer = nullptr;
+    }
+    mpStaticData = pRDSbc;
+    if (pRDSbc == nullptr) {
+        return;
+    }
+    mpSkinningBuffer = static_cast<MtVector4*>(::operator new[](static_cast<size_t>(pRDSbc->mJointNum * 3u) * 16));
+    pRDSbc->addRef();
 }
 
 static auto ddon_emit_0x01bbd3d0 __attribute__((used)) = &uDynamicSbc::getSbcType;
@@ -166,9 +204,23 @@ __attribute__((weak)) void uDynamicSbc::updateCollisionJob(u32 JobInfo) {
     /* stub */
 }
 
-__attribute__((weak)) void uDynamicSbc::updateVertexBefore() {
-    DDON_STUB("uDynamicSbc::updateVertexBefore")
-    /* stub */
+void uDynamicSbc::updateVertexBefore() {
+    for (u32 i = 0; i < 256; i++) {
+        MtMatrix tmat;
+        const u32 OwnerJointIndex = mpOwner->mJointTable[i];
+        const u32 MyJointIndex = mpStaticData->mJointTable[i];
+        if (OwnerJointIndex == 255 || MyJointIndex == 255) {
+            continue;
+        }
+        const uModel::Joint& JointNow = mpOwner->mJoint[OwnerJointIndex];
+        const rDynamicSbc::JointInfo& JointInfo = mpStaticData->mpJointInfo[MyJointIndex];
+        const MtMatrix& JointInvMat = JointInfo.BasePoseInverseMatrix;
+        tmat = JointInvMat * JointNow.mWmat;
+        tmat = tmat.transpose();
+        mpSkinningBuffer[MyJointIndex * 3 + 0] = tmat.m[0];
+        mpSkinningBuffer[MyJointIndex * 3 + 1] = tmat.m[1];
+        mpSkinningBuffer[MyJointIndex * 3 + 2] = tmat.m[2];
+    }
 }
 
 __attribute__((weak)) void uDynamicSbc::updateVertexJob(u32 JobID) {
@@ -176,14 +228,54 @@ __attribute__((weak)) void uDynamicSbc::updateVertexJob(u32 JobID) {
     /* stub */
 }
 
-__attribute__((weak)) void uDynamicSbc::clear() {
-    DDON_STUB("uDynamicSbc::clear")
-    /* stub */
+void uDynamicSbc::clear() {
+    if (mpRegisterInfo != nullptr && sCollision::getInstance() != nullptr) {
+        sCollision::getInstance()->unregistResource(*mpRegisterInfo);
+        mpRegisterInfo = nullptr;
+    }
+    if (mpStaticData != nullptr) {
+        mpStaticData->release();
+        mpStaticData = nullptr;
+    }
+    if (mpSkinX != nullptr) {
+        delete[] mpSkinX;
+        mpSkinX = nullptr;
+    }
+    if (mpPartsInfo != nullptr) {
+        delete[] mpPartsInfo;
+        mpPartsInfo = nullptr;
+    }
+    if (mpSkinningBuffer != nullptr) {
+        delete[] mpSkinningBuffer;
+        mpSkinningBuffer = nullptr;
+    }
 }
 
-__attribute__((weak)) void uDynamicSbc::makeDynamicCollisionData() {
-    DDON_STUB("uDynamicSbc::makeDynamicCollisionData")
-    /* stub */
+void uDynamicSbc::makeDynamicCollisionData() {
+    if (mpOwner == nullptr) {
+        return;
+    }
+    rModel* pRModel = mpOwner->mpModel;
+    if (pRModel == nullptr) {
+        return;
+    }
+    cResource* t0 = (sResource::mpInstance)->create(rDynamicSbc::DTI, &pRModel->mPath[0], 1u);
+    if (t0 == nullptr) {
+        return;
+    }
+    if (mpStaticData != nullptr) {
+        mpStaticData->release();
+        mpStaticData = nullptr;
+    }
+    if (mpSkinningBuffer != nullptr) {
+        ::operator delete[](static_cast<void*>(mpSkinningBuffer));
+        mpSkinningBuffer = nullptr;
+    }
+    mpStaticData = static_cast<rDynamicSbc*>(t0);
+    rDynamicSbc* pDynamicSbc = static_cast<rDynamicSbc*>(t0);
+    mpSkinningBuffer = static_cast<MtVector4*>(::operator new[](static_cast<size_t>(pDynamicSbc->mJointNum * 3u) * 16));
+    t0->addRef();
+    t0->release();
 }
 
 __attribute__((weak)) void uDynamicSbc::makeDynamicCollisionWorkData() {
@@ -198,5 +290,21 @@ uDynamicSbc::MyDTI uDynamicSbc::DTI("uDynamicSbc", &::cUnit::DTI, 480ul, 0u, 0u)
 __attribute__((weak)) MtObject* uDynamicSbc::MyDTI::newInstance() const {
     DDON_STUB("uDynamicSbc::MyDTI::newInstance")
     return nullptr;
+}
+
+inline uDynamicSbc::cBvhJobInfo::~cBvhJobInfo() {
+    // unproven
+    if (mpBvh != nullptr) {
+        delete mpBvh;
+        mpBvh = nullptr;
+    }
+    if (mpTriangleAABB != nullptr) {
+        memFree(mpTriangleAABB);
+        mpTriangleAABB = nullptr;
+    }
+}
+
+inline uDynamicSbc::cPartsInfo::~cPartsInfo() {
+    // unproven
 }
 

@@ -40,88 +40,87 @@ rGUIMessage::~rGUIMessage() {
     this->rGUIMessage::clear();
 }
 
-__attribute__((weak)) bool rGUIMessage::load(MtStream& in) {
-        clear();
-        MtDataReader r(in, 4096u);
-        if (r.readU32() != 0x444D47) {
-            return false;
-        }
-        mVersion = r.readU32();
-        if (mVersion != 0x10302) {
-            return false;
-        }
-        mLanguageId = r.readU32();
-        mUpdateTime = r.readU64();
-        mIndexNum = r.readU32();
-        mMessageNum = r.readU32();
-        mIndexNameBufferSize = r.readU32();
-        mBufferSize = r.readU32();
-        u32 length = r.readU32();
-        const u32 PackageNameSize = length + 1;
-        const u32 IndexSize = sizeof(INDEX) * mIndexNum;
-        const u32 MessageTblSize = sizeof(MT_STR) * mMessageNum;
-        const u32 TotalAllocSize = IndexSize + MessageTblSize + PackageNameSize + mIndexNameBufferSize + mBufferSize;
-        u8* pBuffer = static_cast<u8*>(memAlloc(TotalAllocSize));
-        u32 NowPos = 0;
-        INDEX* pIndexBuffer = reinterpret_cast<INDEX*>(pBuffer);
-        NowPos += IndexSize;
-        MT_STR* pMessageTable = reinterpret_cast<MT_STR*>(pBuffer + NowPos);
-        NowPos += MessageTblSize;
-        MT_STR pPackageName = reinterpret_cast<MT_STR>(pBuffer + NowPos);
-        NowPos += PackageNameSize;
-        MT_STR pIndexName = reinterpret_cast<MT_STR>(pBuffer + NowPos);
-        NowPos += mIndexNameBufferSize;
-        MT_STR pBufferTop = reinterpret_cast<MT_STR>(pBuffer + NowPos);
-        mPackageName = pPackageName;
-        r.read(pPackageName, PackageNameSize);
-        mpIndex = pIndexBuffer;
-        if (mIndexNum != 0) {
-            r.read(pIndexBuffer, sizeof(INDEX) * mIndexNum);
-            r.read(mpHashTable, sizeof(mpHashTable));
-        }
-        if (mIndexNameBufferSize != 0) {
-            mIndexNameBuffer = pIndexName;
-            r.read(pIndexName, mIndexNameBufferSize);
-        } else {
-            mIndexNameBuffer = nullptr;
-        }
-        mBufferTop = pBufferTop;
-        r.read(pBufferTop, mBufferSize);
-        if (mIndexNum != 0) {
-            for (u32 i = 0; i < mIndexNum; i++) {
-                INDEX* pIndex = &mpIndex[i];
-                pIndex->pName = mIndexNameBuffer + pIndex->offset;
-                if (pIndex->linkOffst != 0) {
-                    INDEX* pTop = mpIndex;
-                    if (pIndex->linkOffst != static_cast<size_t>(-1)) {
-                        pTop += pIndex->linkOffst;
-                    }
-                    pIndex->pLink = pTop;
-                } else {
-                    pIndex->pLink = nullptr;
+bool rGUIMessage::load(MtStream& in) {
+    clear();
+    MtDataReader r(in, 4096u);
+    if (r.readU32() != 0x444D47) {
+        return false;
+    }
+    mVersion = r.readU32();
+    if (mVersion != 0x10302) {
+        return false;
+    }
+    mLanguageId = r.readU32();
+    mUpdateTime = r.readU64();
+    mIndexNum = r.readU32();
+    mMessageNum = r.readU32();
+    mIndexNameBufferSize = r.readU32();
+    mBufferSize = r.readU32();
+    u32 length = r.readU32();
+    const u32 PackageNameSize = length + 1;
+    const u32 IndexSize = sizeof(INDEX) * mIndexNum;
+    const u32 MessageTblSize = sizeof(MT_STR) * mMessageNum;
+    const u32 TotalAllocSize = IndexSize + MessageTblSize + PackageNameSize + mIndexNameBufferSize + mBufferSize;
+    u8* pBuffer = static_cast<u8*>(memAlloc(TotalAllocSize));
+    u32 NowPos = 0;
+    INDEX* pIndexBuffer = reinterpret_cast<INDEX*>(pBuffer);
+    NowPos += IndexSize;
+    MT_STR* pMessageTable = reinterpret_cast<MT_STR*>(pBuffer + NowPos);
+    NowPos += MessageTblSize;
+    MT_STR pPackageName = reinterpret_cast<MT_STR>(pBuffer + NowPos);
+    NowPos += PackageNameSize;
+    MT_STR pIndexName = reinterpret_cast<MT_STR>(pBuffer + NowPos);
+    NowPos += mIndexNameBufferSize;
+    MT_STR pBufferTop = reinterpret_cast<MT_STR>(pBuffer + NowPos);
+    mPackageName = pPackageName;
+    r.read(pPackageName, PackageNameSize);
+    mpIndex = pIndexBuffer;
+    if (mIndexNum != 0) {
+        r.read(pIndexBuffer, sizeof(INDEX) * mIndexNum);
+        r.read(mpHashTable, sizeof(mpHashTable));
+    }
+    if (mIndexNameBufferSize != 0) {
+        mIndexNameBuffer = pIndexName;
+        r.read(pIndexName, mIndexNameBufferSize);
+    } else {
+        mIndexNameBuffer = nullptr;
+    }
+    mBufferTop = pBufferTop;
+    r.read(pBufferTop, mBufferSize);
+    if (mIndexNum != 0) {
+        for (u32 i = 0; i < mIndexNum; i++) {
+            INDEX* pIndex = &mpIndex[i];
+            pIndex->pName = mIndexNameBuffer + pIndex->offset;
+            if (pIndex->linkOffst != 0) {
+                INDEX* pTop = mpIndex;
+                if (pIndex->linkOffst != static_cast<size_t>(-1)) {
+                    pTop += pIndex->linkOffst;
                 }
-            }
-            for (u32 i = 0; i < 256; i++) {
-                if (mpHashTable[i].offset != 0) {
-                    INDEX* pTop = mpIndex;
-                    if (mpHashTable[i].offset != static_cast<size_t>(-1)) {
-                        pTop += mpHashTable[i].offset;
-                    }
-                    mpHashTable[i].pIndex = pTop;
-                }
+                pIndex->pLink = pTop;
+            } else {
+                pIndex->pLink = nullptr;
             }
         }
-        mpMessage = pMessageTable;
-        MT_STR str = mBufferTop;
-        for (u32 i = 0; i < mMessageNum; i++) {
-            pMessageTable[i] = str;
-            str += static_cast<u32>(strlen(str) + 1);
+        for (u32 i = 0; i < 256; i++) {
+            if (mpHashTable[i].offset != 0) {
+                INDEX* pTop = mpIndex;
+                if (mpHashTable[i].offset != static_cast<size_t>(-1)) {
+                    pTop += mpHashTable[i].offset;
+                }
+                mpHashTable[i].pIndex = pTop;
+            }
         }
-        return true;
+    }
+    mpMessage = pMessageTable;
+    MT_STR str = mBufferTop;
+    for (u32 i = 0; i < mMessageNum; i++) {
+        pMessageTable[i] = str;
+        str += static_cast<u32>(strlen(str) + 1);
+    }
+    return true;
 }
 
 bool rGUIMessage::save(MtStream& out) {
-    // Approximate from the ELF
     MtDataWriter w(out, 4096u, 4096u);
     w.MtDataWriter::writeU32(0x444D47u);
     w.MtDataWriter::writeU32(mVersion);
@@ -196,8 +195,7 @@ bool rGUIMessage::save(MtStream& out) {
     return true;
 }
 
-__attribute__((weak)) void rGUIMessage::clear() {
-    // Approximate from the ELF
+void rGUIMessage::clear() {
     this->cResource::clear();
     mLanguageId = 0xFFFFFFFF;
     mUpdateTime = 0;
@@ -276,8 +274,47 @@ void rGUIMessage::memFree(void* p_addr) {
     MtMemoryAllocator::getAllocator(rGUIMessage::DTI)->memFree(p_addr);
 }
 
-__attribute__((weak)) const rGUIMessage::INDEX* rGUIMessage::searchINDEXFromHashTable(MT_CTSTR name, u32 hashMode) const {
-    DDON_STUB("rGUIMessage::searchINDEXFromHashTable")
+const rGUIMessage::INDEX* rGUIMessage::searchINDEXFromHashTable(MT_CTSTR name, u32 hashMode) const {
+    if (name != nullptr && mIndexNum != 0) {
+        u32 hash = MtCRC::getCRC(name, 0xffffffff);
+        u32 hashA = MtCRC::getCRC(name, hash);
+        u32 hashB = MtCRC::getCRC(name, hashA);
+        u32 indexStart = hash & 0xff;
+        u32 index = indexStart;
+        INDEX* pIndex = mpHashTable[index].pIndex;
+        switch (hashMode) {
+        case 0:
+            while (pIndex != nullptr) {
+                if (pIndex->hashA == hashA && pIndex->hashB == hashB) {
+                    if (!pIndex->isSameHashDiffName) {
+                        return pIndex;
+                    }
+                    if (strcmp(pIndex->pName, name) == 0) {
+                        return pIndex;
+                    }
+                }
+                pIndex = pIndex->pLink;
+            }
+            break;
+        case 1:
+            while (pIndex != nullptr) {
+                if (pIndex->hashA == hashA && pIndex->hashB == hashB) {
+                    if (!pIndex->isSameHashDiffName) {
+                        return pIndex;
+                    }
+                    if (strcmp(pIndex->pName, name) == 0) {
+                        return pIndex;
+                    }
+                }
+                index = (index + 1) & 0xff;
+                if (index == indexStart) {
+                    break;
+                }
+                pIndex = mpHashTable[index].pIndex;
+            }
+            break;
+        }
+    }
     return nullptr;
 }
 

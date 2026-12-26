@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cZoneListenerLight.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
@@ -7,6 +8,9 @@
 #include "cZoneCategoryLight.h"
 #include "../../XFramework/cZoneContents.h"
 #include "../../XFramework/cZoneListener.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/nZone.h"
 #include "sWeatherManager.h"
 #include "uSkyFog.h"

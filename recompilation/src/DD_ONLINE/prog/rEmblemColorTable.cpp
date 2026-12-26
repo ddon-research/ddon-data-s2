@@ -1,12 +1,11 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include "rEmblemColorTable.h"
-#include "../../MT/MtAllocator.h"
 #include "../../MT/MtColor.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtDataReader.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
+#include "../../generated/shared/nGUIExt.constants.h"
 #include "rTbl2.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
@@ -20,7 +19,7 @@ inline cEmblemColorTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 
 cEmblemColorTable::MyDTI cEmblemColorTable::DTI("cEmblemColorTable", &::MtObject::DTI, 16ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cEmblemColorTable::MyDTI::newInstance() const {
+MtObject* cEmblemColorTable::MyDTI::newInstance() const {
     return new (16u) cEmblemColorTable;
 }
 
@@ -29,12 +28,11 @@ const MtDTI& rEmblemColorTable::getDTI() const {
 }
 
 bool rEmblemColorTable::loadData(MtDataReader& r, cEmblemColorTable* pData) {
-    // Approximate from the ELF
     s32 rr = r.readS32();
     s32 gg = r.readS32();
     s32 bb = r.readS32();
     s32 aa = r.readS32();
-    pData->mColor.rgba = static_cast<unsigned int>(((static_cast<unsigned long>(aa * 16777216u) | static_cast<unsigned long>((bb * 65536u) & 0xFF0000)) | static_cast<unsigned long>(static_cast<unsigned char>(rr))) | static_cast<unsigned long>(static_cast<unsigned short>(gg * 256u)));
+    pData->mColor.rgba = static_cast<u32>(((static_cast<s32>(static_cast<unsigned int>(aa) * 0x1000000) | (static_cast<s32>(static_cast<unsigned int>(bb) * 0x10000) & 0xFF0000)) | static_cast<unsigned char>(rr)) | static_cast<unsigned short>(gg * 256));
     return true;
 }
 
@@ -58,13 +56,11 @@ template cEmblemColorTable* rTbl2<cEmblemColorTable>::getData(unsigned int);
 
 template bool rTbl2<cEmblemColorTable>::load(MtStream&);
 
-// Approximate from the ELF
 template bool rTbl2<cEmblemColorTable>::loadCore(MtDataReader&);
 
 template const cEmblemColorTable* rTbl2<cEmblemColorTable>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cEmblemColorTable>::getDataNum() const;
 
-// Approximate from the ELF
 template rTbl2<cEmblemColorTable>::~rTbl2();
 

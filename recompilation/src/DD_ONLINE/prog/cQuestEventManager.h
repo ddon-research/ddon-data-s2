@@ -46,6 +46,7 @@ public:
 public:
     class cEventListener : public MtObject
     {
+        friend class cQuestEventManager;
     public:
         class MyDTI;
     public:
@@ -87,6 +88,7 @@ public:
 public:
     class cEvent : public MtObject
     {
+        friend class cQuestEventManager;
     public:
         class MyDTI;
     public:
@@ -183,6 +185,20 @@ inline cQuestEventManager::cEvent::cEvent() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+template <typename _Tx>
+void cQuestEventManager::pushEvent(u32 eventNo, const _Tx& arg) {
+    _Tx* pArg = static_cast<_Tx*>(_Tx::DTI.newInstance());
+    if (pArg != nullptr) {
+        *pArg = arg;
+        cEvent* pEvent = newInstanceEvent(eventNo, pArg);
+        if (pEvent == nullptr) {
+            delete pArg;
+        } else {
+            pushQueue(pEvent);
+        }
+    }
+}
 
 inline MtAllocator* cQuestEventManager::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cQuestEventManager::DTI);

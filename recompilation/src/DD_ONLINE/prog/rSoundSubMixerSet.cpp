@@ -10,6 +10,7 @@
 #include "../../MT/MtPropertyList.h"
 #include "../../MT/MtSerializer.h"
 #include "../../XFramework/cResource.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rSoundSubMixer.h"
 #include "../../XFramework/sResource.h"
 #ifndef DDON_STUB

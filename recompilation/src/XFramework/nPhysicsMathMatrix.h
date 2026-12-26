@@ -41,3 +41,8 @@ namespace nPhysics {
 
 inline nPhysics::Math::Matrix::Matrix() {
 }
+
+inline const nPhysics::Math::Vector4& nPhysics::Math::Matrix::operator[](const u32 index) const {
+    // unproven
+    return mInstance[index];
+}

@@ -267,6 +267,41 @@ inline MtAllocator* CDataPartyMemberMinimum::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataPartyMemberMinimum::DTI);
 }
 
+template <>
+inline int nPacket::Read<CDataPartyMember>(CPacket& packet, CDataPartyMember& d) {
+    if (::nPacket::Read(packet, d.m_CharacterListElement) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucMemberType) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_nMemberIndex) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unPawnId) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_bIsLeader) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_bIsPawn) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_bIsPlayEntry) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucJoinState) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucAnyValueList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucSessionStatus) == 0) {
+        return 0;
+    }
+    return 1;
+}
+
 template <> inline int nPacket::Read<CDataPartyListInfo>(CPacket& packet, CDataPartyListInfo& d) {
     if (::nPacket::Read(packet, d.m_unServerId) != 0) {
         if (::nPacket::Read(packet, d.m_unPartyId) != 0) {

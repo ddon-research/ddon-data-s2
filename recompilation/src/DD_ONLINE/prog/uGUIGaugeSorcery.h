@@ -28,6 +28,7 @@ class cpChargeCtrl;
 class rGUI;
 
 // Declarations
+struct SuccessCountSeqId;
 class uGUIGaugeSorcery;
 
 // Type aliases from DWARF
@@ -38,6 +39,13 @@ using f32 = float;
 using s32 = int;
 using size_t = _Sizet;
 using u32 = unsigned int;
+
+struct SuccessCountSeqId
+{
+public:
+    u32 mMinCount;  // offset: 0x0
+    u32 mSeqId;  // offset: 0x4
+};
 
 class uGUIGaugeSorcery : public uGUIBase
 {
@@ -163,6 +171,39 @@ inline void* uGUIGaugeSorcery::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline void uGUIGaugeSorcery::RemovePoints(uGUIGaugeSorcery::Points& points) {
+    for (s32 i = 0; i < 32; i++) {
+        if (points[i].mpINST_Null != nullptr) {
+            points[i].mpINST_Null->setVisible(false);
+        }
+    }
+}
+
+inline void uGUIGaugeSorcery::addGaugeCursorOffset(MtVector2& pos) {
+    mGaugeCursorOffset += pos;
+    adjustGaugeCursorOffsetLimit();
+}
+
+inline void uGUIGaugeSorcery::adjustGaugeCursorOffsetLimit() {
+    if (mGaugeCursorOffset.length() > mGaugeLimitLength) {
+        mGaugeCursorOffset = mGaugeCursorOffset.normalize();
+        mGaugeCursorOffset *= mGaugeLimitLength;
+    }
+}
+
+inline void uGUIGaugeSorcery::fixBonusRate() {
+    mBonusRateStep = BONUS_RATE_STEP_FIX;
+}
+
+inline MtVector2& uGUIGaugeSorcery::getGaugeCursorOffset() {
+    // unproven
+    return mGaugeCursorOffset;
+}
+
+inline bool uGUIGaugeSorcery::getGaugeMouseInputMode() {
+    return mGaugeMouseInputMode;
+}
 
 inline MtAllocator* uGUIGaugeSorcery::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIGaugeSorcery::DTI);

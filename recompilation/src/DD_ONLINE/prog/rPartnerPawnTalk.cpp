@@ -31,10 +31,10 @@ rPartnerPawnTalk::~rPartnerPawnTalk() {
     mArrayNum = 0;
 }
 
-__attribute__((weak)) void rPartnerPawnTalk::clear() {
+void rPartnerPawnTalk::clear() {
 }
 
-__attribute__((weak)) bool rPartnerPawnTalk::load(MtStream& in) {
+bool rPartnerPawnTalk::load(MtStream& in) {
     MtDataReader r(in, 4096);
     if (r.readU32() != 0x747070) {
         return false;
@@ -66,7 +66,7 @@ __attribute__((weak)) bool rPartnerPawnTalk::load(MtStream& in) {
     return true;
 }
 
-__attribute__((weak)) bool rPartnerPawnTalk::save(MtStream& out) {
+bool rPartnerPawnTalk::save(MtStream& out) {
     MtDataWriter w(out, 4096, 4096);
     w.writeU32(0x747070);
     w.writeU32(DATA_VERSION);
@@ -109,10 +109,6 @@ rPartnerPawnTalk::InfoBinary* rPartnerPawnTalk::getInfo(u32 index) const {
     }
 }
 
-inline rPartnerPawnTalk::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rPartnerPawnTalk::MyDTI rPartnerPawnTalk::DTI("rPartnerPawnTalk", &::cResource::DTI, 128ul, 0u, 0u);
-
 MtObject* rPartnerPawnTalk::MyDTI::newInstance() const {
     return new (16u) rPartnerPawnTalk;
 }
@@ -129,9 +125,29 @@ rPartnerPawnTalk::InfoBinary::~InfoBinary() {
     mTalkListNum = 0;
 }
 
-__attribute__((weak)) u16 rPartnerPawnTalk::InfoBinary::getMessage(u16 type) {
-    DDON_STUB("rPartnerPawnTalk::InfoBinary::getMessage")
-    return {};
+u16 rPartnerPawnTalk::InfoBinary::getMessage(u16 type) {
+    u32 messageNum = 0;
+    for (u32 i = 0; i < getTalkListNum(); i++) {
+        TalkDataBinary* data = getTalkList(i);
+        if (data != nullptr && data->mType == type) {
+            messageNum++;
+        }
+    }
+    if (messageNum == 0) {
+        return 0;
+    }
+    u32 message = MtRandom::getInstance().randomU32() % messageNum;
+    u32 cnt = 0;
+    for (u32 i = 0; i < getTalkListNum(); i++) {
+        TalkDataBinary* data = getTalkList(i);
+        if (data != nullptr && data->mType == type) {
+            if (cnt == message) {
+                return data->mTalk;
+            }
+            cnt++;
+        }
+    }
+    return 0;
 }
 
 u16 rPartnerPawnTalk::InfoBinary::getGreetingMessage() {
@@ -150,10 +166,6 @@ u32 rPartnerPawnTalk::InfoBinary::getTalkListNum() {
     return mTalkListNum;
 }
 
-inline rPartnerPawnTalk::InfoBinary::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rPartnerPawnTalk::InfoBinary::MyDTI rPartnerPawnTalk::InfoBinary::DTI("rPartnerPawnTalk::InfoBinary", &::MtObject::DTI, 24ul, 0u, 0u);
-
 MtObject* rPartnerPawnTalk::InfoBinary::MyDTI::newInstance() const {
     return new (16u) rPartnerPawnTalk::InfoBinary;
 }
@@ -162,11 +174,19 @@ const MtDTI& rPartnerPawnTalk::InfoBinary::TalkDataBinary::getDTI() const {
     return rPartnerPawnTalk::InfoBinary::TalkDataBinary::DTI;
 }
 
+MtObject* rPartnerPawnTalk::InfoBinary::TalkDataBinary::MyDTI::newInstance() const {
+    return new (16u) rPartnerPawnTalk::InfoBinary::TalkDataBinary;
+}
+
 inline rPartnerPawnTalk::InfoBinary::TalkDataBinary::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 rPartnerPawnTalk::InfoBinary::TalkDataBinary::MyDTI rPartnerPawnTalk::InfoBinary::TalkDataBinary::DTI("rPartnerPawnTalk::InfoBinary::TalkDataBinary", &::MtObject::DTI, 16ul, 0u, 0u);
 
-MtObject* rPartnerPawnTalk::InfoBinary::TalkDataBinary::MyDTI::newInstance() const {
-    return new (16u) rPartnerPawnTalk::InfoBinary::TalkDataBinary;
-}
+inline rPartnerPawnTalk::InfoBinary::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rPartnerPawnTalk::InfoBinary::MyDTI rPartnerPawnTalk::InfoBinary::DTI("rPartnerPawnTalk::InfoBinary", &::MtObject::DTI, 24ul, 0u, 0u);
+
+inline rPartnerPawnTalk::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rPartnerPawnTalk::MyDTI rPartnerPawnTalk::DTI("rPartnerPawnTalk", &::cResource::DTI, 128ul, 0u, 0u);
 

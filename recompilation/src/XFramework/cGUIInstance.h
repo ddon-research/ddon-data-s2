@@ -27,6 +27,7 @@ class MtUI;
 class MtVector3;
 class MtVector4;
 class cGUIInstMessage;
+class cGUIInstText;
 class cGUIObjRoot;
 class cGUIObject;
 class cGUIUtility;
@@ -38,19 +39,27 @@ namespace nGUI { struct PROP_SETTER; }
 class rGUI;
 class uGUI;
 class uGUIActionPalette;
+class uGUIAreaMaster;
 class uGUIArisenCard;
 class uGUIBase;
 class uGUIBazaar;
+class uGUIBazaarHistory;
 class uGUIBoxGachaInfo;
+class uGUIChargesHUD;
+class uGUIClanList;
 class uGUIClanSearch;
+class uGUIClanStatusBase;
 class uGUIClock;
 class uGUICommunityList;
+class uGUIDamage;
 class uGUIDogmaOrb;
 class uGUIFKeyPalette;
 class uGUIGauge;
 class uGUIGaugeNpc;
 class uGUIHudCustomSkillPallet;
+class uGUIMail;
 class uGUIMapMini;
+class uGUINewspaper;
 class uGUINpcWindow;
 class uGUIOption;
 class uGUIPawnReview;
@@ -58,6 +67,9 @@ class uGUIPhoto;
 class uGUIPhotoAlbum;
 class uGUIPointer;
 class uGUIPopRmcQuestInfo;
+class uGUIQuestInfo;
+class uGUIQuestList;
+class uGUIRetry;
 class uGUIServerSelectBase;
 class uGUIShakeStick;
 
@@ -84,16 +96,25 @@ class cGUIInstance : public MtObject
     friend class cGUIInstAnimVariable;
     friend class cGUIInstAnimation;
     friend class cGUIInstMessage;
+    friend class cGUIInstNull;
     friend class cGUIInstRoot;
+    friend class cGUIInstScissorMask;
+    friend class cGUIInstText;
     friend class cGUIUtility;
     friend class uGUI;
     friend class uGUIBase;
     friend class uGUIBoxGachaInfo;
+    friend class uGUIChargesHUD;
+    friend class uGUIClanList;
     friend class uGUICommunityList;
+    friend class uGUIDamage;
     friend class uGUIHudCustomSkillPallet;
+    friend class uGUINewspaper;
+    friend class uGUINpcWindow;
     friend class uGUIOption;
     friend class uGUIPawnReview;
     friend class uGUIPopRmcQuestInfo;
+    friend class uGUIRetry;
     friend class uGUIServerSelectBase;
     friend class uGUIShakeStick;
 public:
@@ -252,9 +273,11 @@ class cGUIInstNull : public cGUIInstance
     friend class cGUIInstAnimation;
     friend class cGUIUtility;
     friend class uGUIActionPalette;
+    friend class uGUIAreaMaster;
     friend class uGUIArisenCard;
     friend class uGUIBase;
     friend class uGUIBazaar;
+    friend class uGUIBazaarHistory;
     friend class uGUIClanSearch;
     friend class uGUIClock;
     friend class uGUICommunityList;
@@ -262,10 +285,14 @@ class cGUIInstNull : public cGUIInstance
     friend class uGUIFKeyPalette;
     friend class uGUIGauge;
     friend class uGUIGaugeNpc;
+    friend class uGUIMail;
     friend class uGUINpcWindow;
     friend class uGUIPhoto;
     friend class uGUIPhotoAlbum;
     friend class uGUIPointer;
+    friend class uGUIQuestInfo;
+    friend class uGUIQuestList;
+    friend class uGUIServerSelectBase;
 public:
     class MyDTI;
 public:
@@ -461,6 +488,7 @@ private:
     u32 mEnableScissor : 1;  // offset: 0xe0
     u32 mUpdateSize : 1;  // offset: 0xe0
     u32 mEnabledScissor : 1;  // offset: 0xe0
+    u32 : 29;
     MtSize mSize;  // offset: 0xe8
     MtRect mScissorRect;  // offset: 0xf0
     MtRect mParentScissorRect;  // offset: 0x100
@@ -470,7 +498,11 @@ public:
 
 class cGUIInstAnimation : public cGUIInstNull
 {
+    friend class cGUIInstAnimVariable;
     friend class uGUIBase;
+    friend class uGUIBazaarHistory;
+    friend class uGUIClanStatusBase;
+    friend class uGUIGauge;
 public:
     class MyDTI;
 public:
@@ -829,6 +861,10 @@ inline void* cGUIInstRoot::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline MtSize cGUIInstScissorMask::getSize() const {
+    return this->mSize;
+}
+
 inline void* cGUIInstance::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -864,6 +900,118 @@ inline cGUIInstance* cGUIInstance::getParent() const {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+#include "cGUIObject.h"
+
+inline cGUIObject* cGUIInstAnimation::getObjectFromId(u32 id) const {
+    return this->mpObjRoot != nullptr ? this->mpObjRoot->getObjectFromId(id) : nullptr;
+}
+
+inline u32 cGUIInstNull::getParentResolutionAdjust() const {
+    return mParentResolutionAdjust;
+}
+
+inline const MtVector4& cGUIInstNull::getPosition() const {
+    return mPosition;
+}
+
+inline u32 cGUIInstNull::getValidResolutionAdjust() const {
+    return mResolutionAdjust != 0 ? mResolutionAdjust : mParentResolutionAdjust;
+}
+
+inline MtAllocator* cGUIInstance::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
+inline const MtMatrix& cGUIInstance::getMatrix() const {
+    return mMat;
+}
+
+inline rGUI* cGUIInstance::getResource() const {
+    // unproven
+    return mpResource;
+}
+
+inline uGUI* cGUIInstance::getUnit() const {
+    return mpUnit;
+}
+
+inline bool cGUIInstance::is3D() const {
+    return (mAttr & ATTR_3D) != 0;
+}
+
+inline bool cGUIInstance::isExecute() const {
+    // unproven
+    return (mAttr & ATTR_EXECUTE) != 0;
+}
+
+inline bool cGUIInstance::isExecuteMsg() const {
+    return (mAttr & ATTR_EXECUTE_MSG) != 0;
+}
+
+inline bool cGUIInstance::isExecutePlay() const {
+    return (mAttr & ATTR_EXECUTE_PLAY) == ATTR_EXECUTE_PLAY;
+}
+
+inline bool cGUIInstance::isUpdateMatrix() const {
+    return (mAttr & ATTR_UPDATE_MATRIX) != 0;
+}
+
+__attribute__((used)) inline bool cGUIInstance::isVisible() const {
+    return (mAttr & ATTR_VISIBLE) != 0;
+}
+
+inline void cGUIInstance::memFree(void* p_addr) {
+    getAllocator()->memFree(p_addr);
+}
+
+inline void cGUIInstance::setExecuteMsg(bool v) {
+    if (v) {
+        mAttr |= ATTR_EXECUTE_MSG;
+    } else {
+        mAttr &= ~ATTR_EXECUTE_MSG;
+    }
+}
+
+inline void cGUIInstance::setUpdateMatrix(bool v) {
+    if (v) {
+        mAttr |= ATTR_UPDATE_MATRIX;
+    } else {
+        mAttr &= ~ATTR_UPDATE_MATRIX;
+    }
+}
+
+inline void cGUIInstance::setUpdateMatrixOld(bool v) {
+    if (v) {
+        mAttr |= ATTR_UPDATE_MATRIX_OLD;
+    } else {
+        mAttr &= ~ATTR_UPDATE_MATRIX_OLD;
+    }
+}
+
+inline void cGUIInstance::setUpdateParentMatrix(bool v) {
+    if (v) {
+        mAttr |= ATTR_UPDATE_PARENT_MATRIX;
+    } else {
+        mAttr &= ~ATTR_UPDATE_PARENT_MATRIX;
+    }
+}
+
+inline void* cGUIInstAnimControl::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cGUIInstAnimControl::DTI)->memAlloc(sz, align, ::cGUIInstAnimControl::DTI.::MtDTI::mID);
+}
+
+inline void* cGUIInstAnimVariable::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cGUIInstAnimVariable::DTI)->memAlloc(sz, align, ::cGUIInstAnimVariable::DTI.::MtDTI::mID);
+}
+
+inline void* cGUIInstAnimation::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cGUIInstAnimation::DTI)->memAlloc(sz, align, ::cGUIInstAnimation::DTI.::MtDTI::mID);
+}
+
+inline void* cGUIInstNull::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cGUIInstNull::DTI)->memAlloc(sz, align, ::cGUIInstNull::DTI.::MtDTI::mID);
+}
 
 inline void cGUIInstNull::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cGUIInstNull::DTI)->memFree(p_addr);
@@ -871,6 +1019,10 @@ inline void cGUIInstNull::operator delete(void* p_addr) {
 
 inline void cGUIInstRoot::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cGUIInstRoot::DTI)->memFree(p_addr);
+}
+
+inline void* cGUIInstScissorMask::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cGUIInstScissorMask::DTI)->memAlloc(sz, align, ::cGUIInstScissorMask::DTI.::MtDTI::mID);
 }
 
 inline void cGUIInstScissorMask::operator delete(void* p_addr) {

@@ -17,7 +17,19 @@
 #endif
 
 cpShlShotCtrl::cpShlShotCtrl() {
-    DDON_STUB("cpShlShotCtrl::cpShlShotCtrl")
-    /* stub */
+    mShotCnt = 0;
+    mFastShotCnt = 0;
+    mpShlOwner = nullptr;
+    mprShlParamList = nullptr;
+    mpCommonShlParamList = nullptr;
+    mprShotReqInfo = nullptr;
+    mprShotReqInfo2 = nullptr;
+    mShlShotReqArray.clear(true);
+    mShlShotReqArray.setAutoDelete(true);
+    mpModel = nullptr;
+    mTargetUId = 0;
+    mLockOnIndex = 0;
+    mPawnTargetUId = 0;
+    mPawnLockOnIndex = 0;
 }
 

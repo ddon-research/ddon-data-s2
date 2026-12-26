@@ -157,6 +157,35 @@ inline void* cAIGrid::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "sWorldOffset.h"
+
+inline s32 cAIGrid::getGridIndex(const MtVector3& pos) const {
+    MtVector3 zero_pos = pos - sWorldOffset::getInstance()->getOffsetPos(mGridZeroRealPos);
+    s32 x = static_cast<s32>(zero_pos.x / 150.0f);
+    s32 z = static_cast<s32>(zero_pos.z / 150.0f);
+    return getGridIndex(x, z);
+}
+
+inline s32 cAIGrid::getGridIndex(s32 x, s32 z) const {
+    if (x < 0) {
+        return -1;
+    }
+    if (x >= mGridXNum) {
+        return -1;
+    }
+    if (z < 0) {
+        return -1;
+    }
+    if (z >= mGridZNum) {
+        return -1;
+    }
+    s32 idx = z * mGridXNum + x;
+    return idx;
+}
+
+inline bool cAIGrid::isNoUse() const {
+    return this->mGridXNum <= 0 || this->mGridZNum <= 0;
+}
 
 inline MtAllocator* cAIGrid::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cAIGrid::DTI);

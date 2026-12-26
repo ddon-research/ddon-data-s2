@@ -48,10 +48,6 @@ void cShlParamCompCollision::copy(const cShlParamComponent* pParamBase) {
     shared_uid_2 = pParam->shared_uid_2;
 }
 
-inline cShlParamCompCollision::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cShlParamCompCollision::MyDTI cShlParamCompCollision::DTI("cShlParamCompCollision", &::cShlParamComponent::DTI, 56ul, 0u, 0u);
-
 MtObject* cShlParamCompCollision::MyDTI::newInstance() const {
     return new (16u) cShlParamCompCollision;
 }
@@ -60,11 +56,15 @@ const MtDTI& cpShlCollision::getDTI() const {
     return cpShlCollision::DTI;
 }
 
+MtObject* cpShlCollision::MyDTI::newInstance() const {
+    return new (16u) cpShlCollision;
+}
+
 inline cpShlCollision::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cpShlCollision::MyDTI cpShlCollision::DTI("cpShlCollision", &::cpShlBase::DTI, 88ul, 0u, 0u);
 
-MtObject* cpShlCollision::MyDTI::newInstance() const {
-    return new (16u) cpShlCollision;
-}
+inline cShlParamCompCollision::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cShlParamCompCollision::MyDTI cShlParamCompCollision::DTI("cShlParamCompCollision", &::cShlParamComponent::DTI, 56ul, 0u, 0u);
 

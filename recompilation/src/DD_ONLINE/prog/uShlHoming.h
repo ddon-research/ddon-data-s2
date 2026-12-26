@@ -239,11 +239,17 @@ inline void* cShlParamHoming::operator new(size_t sz, void* p_addr) {
 inline cShlParamHoming::cShlParamHoming() : isSpecifyTargetPos(false), hmgRad(0.0f), hmgRadFrame(0.0f), hmgBgnDist(0.0f), hmgEndTargetDist(0.0f), hmgEndRad(0.0f), hmgEndFrame(0.0f), hmgEndWaitHmgRad(-1.0f), hmgEndWaitSpdMax(-1.0f), hmgEndWaitEndFrame(-1.0f), hmgEndHmgRad(-1.0f), hmgEndSpdMax(-1.0f), hmgType(static_cast<cShlParamHoming::HOMING_TYPE>(0)), hmInitSpd(0.0f), hmAccel(0.0f), hmMaxSpped(0.0f), hmHmgRad(0.0f), hmEndTargetDist(0.0f), hmEndRad(0.0f), hmRotate(0.0f), hmIsRotateRndFlip(false), seNoHoming(-1), homingSeDeg(30.0f) {
 }
 
+inline cShlParamHoming::~cShlParamHoming() {
+}
+
 inline void* cShlParamJob08CS12Npc::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
 inline cShlParamJob08CS12Npc::cShlParamJob08CS12Npc() : objHitShlNo(-1) {
+}
+
+inline cShlParamJob08CS12Npc::~cShlParamJob08CS12Npc() {
 }
 
 inline void* uShlHoming::operator new(size_t sz, void* p_addr) {
@@ -257,10 +263,30 @@ inline void* uShlJob08CS12Npc::operator new(size_t sz, void* p_addr) {
 inline uShlJob08CS12Npc::uShlJob08CS12Npc() {
 }
 
+inline uShlJob08CS12Npc::~uShlJob08CS12Npc() {
+    return;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "uShlBase.h"
+
+inline const cShlParamHoming* uShlHoming::getShlParam() const {
+    return static_cast<const cShlParamHoming*>(getShlParamBase());
+}
+
+inline bool uShlHoming::isEffectiveLockOnHoming() {
+    return getShlParam()->isSpecifyTargetPos || mLockOnTarget;
+}
+
+inline void* cShlParamHoming::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cShlParamHoming::DTI)->memAlloc(sz, align, ::cShlParamHoming::DTI.::MtDTI::getID());
+}
+
+inline void* cShlParamJob08CS12Npc::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cShlParamJob08CS12Npc::DTI)->memAlloc(sz, align, ::cShlParamJob08CS12Npc::DTI.::MtDTI::getID());
+}
 
 inline void* uShlHoming::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uShlHoming::DTI)->memAlloc(sz, align, ::uShlHoming::DTI.::MtDTI::getID());

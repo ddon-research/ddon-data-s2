@@ -56,6 +56,7 @@ class cpOmDoor;
 class cpOmEXM;
 class cpOmElfSW;
 class cpOmErosionBlock;
+class cpOmEventBoard;
 class cpOmFall;
 class cpOmFeed;
 class cpOmFxBlock;
@@ -104,6 +105,7 @@ using u8 = unsigned char;
 
 class cpOmBase : public cpComponent
 {
+    friend class cpOmEventBoard;
 public:
     class MyDTI;
 public:
@@ -1148,6 +1150,122 @@ public:
     virtual void kill();  // vtable slot 8
 public:
     u32 mRno;  // offset: 0xf0
+    static MyDTI DTI;
+};
+
+class cpOmEventBoard : public cpOmBase
+{
+public:
+    enum
+    {
+        ACT_INVALID = 0,
+        ACT_WAIT = 1,
+        ACT_TOUCH = 2,
+        ACT_NUM = 3,
+    };
+public:
+    class MyDTI;
+    class ActWait;
+    class ActTouch;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    class ActWait : public cAction
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        ActWait();
+        virtual ~ActWait() {}
+        virtual void init();  // vtable slot 7
+        virtual void move();  // vtable slot 8
+        virtual void final();  // vtable slot 9
+    public:
+        static MyDTI DTI;
+    };
+public:
+    class ActTouch : public cAction
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        ActTouch();
+        virtual ~ActTouch() {}
+        virtual void init();  // vtable slot 7
+        virtual void move();  // vtable slot 8
+        virtual void final();  // vtable slot 9
+    public:
+        static MyDTI DTI;
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    cpOmEventBoard();
+    virtual ~cpOmEventBoard();
+    virtual void setup();  // vtable slot 6
+    virtual void move();  // vtable slot 7
+    virtual void setTouch(uDDOModel* pUnit);  // vtable slot 15
+    virtual void finishTouch(nDDOModel::TOUCH_RELEASE_TYPE type);  // vtable slot 16
+    virtual void cancelTouch();  // vtable slot 17
+    void createGUI();
+    virtual void initAction(uOmModel* puom);  // vtable slot 18
+public:
     static MyDTI DTI;
 };
 
@@ -3232,6 +3350,24 @@ inline void* cpOmErosionBlock::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline void* cpOmEventBoard::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline void* cpOmEventBoard::ActWait::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline cpOmEventBoard::ActWait::ActWait() {
+}
+
+inline void* cpOmEventBoard::ActTouch::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline cpOmEventBoard::ActTouch::ActTouch() {
+}
+
 inline void* cpOmFall::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -3427,8 +3563,37 @@ inline void* cpOmWeatherNews::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cOmControl.h"
 #include "../../XFramework/sGUI.h"
 #include "sGUIExt.h"
+#include "uOmModel.h"
+
+inline void cpOmBase::setRno(u32 rno) {
+    uOmModel* puom = mpModel;
+    if (puom == nullptr) {
+        return;
+    }
+    cOmControl* pctrl = puom->getOmCtrl();
+    if (pctrl == nullptr) {
+        return;
+    }
+    InsValue packet;
+    packet.setU32(pctrl->mPacket.getU32());
+    packet.mData.mRno = rno;
+    pctrl->sendPacket(packet);
+}
+
+inline cpOmEventBoard::cpOmEventBoard() {
+    // unproven
+}
+
+inline void* cpOmEventBoard::operator new(size_t sz, u32 align) {
+    return MtMemoryAllocator::getAllocator(cpOmEventBoard::DTI)->memAlloc(sz, align, cpOmEventBoard::DTI.getID());
+}
+
+inline bool cpOmWarp::IsUseSpotName(const cpOmWarp::stWarpParam& param) {
+    return param.mSpotId != 0;
+}
 
 inline MtAllocator* cpOmAloneWarp::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpOmAloneWarp::DTI);
@@ -3442,12 +3607,24 @@ inline MtAllocator* cpOmBadStatus::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpOmBadStatus::DTI);
 }
 
+inline void cpOmBadStatus::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cpOmBadStatus::DTI)->memFree(p_addr);
+}
+
 inline void* cpOmBase::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cpOmBase::DTI)->memAlloc(sz, align, ::cpOmBase::DTI.::MtDTI::getID());
 }
 
+inline void cpOmBase::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cpOmBase::DTI)->memFree(p_addr);
+}
+
 inline MtAllocator* cpOmBaseEx::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpOmBaseEx::DTI);
+}
+
+inline void cpOmBaseEx::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cpOmBaseEx::DTI)->memFree(p_addr);
 }
 
 inline MtAllocator* cpOmBath::getAllocator() {
@@ -3462,8 +3639,16 @@ inline MtAllocator* cpOmBowlOfLife::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpOmBowlOfLife::DTI);
 }
 
+inline void cpOmBowlOfLife::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cpOmBowlOfLife::DTI)->memFree(p_addr);
+}
+
 inline MtAllocator* cpOmBreak::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpOmBreak::DTI);
+}
+
+inline void cpOmBreak::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cpOmBreak::DTI)->memFree(p_addr);
 }
 
 inline void* cpOmBreak::ActWait::operator new(size_t sz, u32 align) {
@@ -3486,8 +3671,16 @@ inline MtAllocator* cpOmBreakTarget::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpOmBreakTarget::DTI);
 }
 
+inline void cpOmBreakTarget::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cpOmBreakTarget::DTI)->memFree(p_addr);
+}
+
 inline MtAllocator* cpOmCarrying::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpOmCarrying::DTI);
+}
+
+inline void cpOmCarrying::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cpOmCarrying::DTI)->memFree(p_addr);
 }
 
 inline void* cpOmCarrying::ActWait::operator new(size_t sz, u32 align) {
@@ -3542,8 +3735,16 @@ inline MtAllocator* cpOmClanQuestBoard::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpOmClanQuestBoard::DTI);
 }
 
+inline void cpOmClanQuestBoard::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cpOmClanQuestBoard::DTI)->memFree(p_addr);
+}
+
 inline MtAllocator* cpOmDelivery::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpOmDelivery::DTI);
+}
+
+inline void cpOmDelivery::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cpOmDelivery::DTI)->memFree(p_addr);
 }
 
 inline void* cpOmDelivery::ActWait::operator new(size_t sz, u32 align) {
@@ -3574,6 +3775,10 @@ inline MtAllocator* cpOmEXM::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpOmEXM::DTI);
 }
 
+inline void cpOmEXM::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cpOmEXM::DTI)->memFree(p_addr);
+}
+
 inline MtAllocator* cpOmElfSW::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpOmElfSW::DTI);
 }
@@ -3586,24 +3791,72 @@ inline MtAllocator* cpOmErosionBlock::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpOmErosionBlock::DTI);
 }
 
+inline void cpOmErosionBlock::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cpOmErosionBlock::DTI)->memFree(p_addr);
+}
+
+inline void cpOmEventBoard::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cpOmEventBoard::DTI)->memFree(p_addr);
+}
+
+inline void cpOmEventBoard::createGUI() {
+    this->::cpOmBase::mpGUISingleton = static_cast<sGUIExt*>(::sGUI::mpInstance)->::sGUIExt::createEventBoard();
+}
+
+inline void* cpOmEventBoard::ActWait::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cpOmEventBoard::ActWait::DTI)->memAlloc(sz, align, ::cpOmEventBoard::ActWait::DTI.::MtDTI::getID());
+}
+
+inline void cpOmEventBoard::ActWait::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cpOmEventBoard::ActWait::DTI)->memFree(p_addr);
+}
+
+inline void* cpOmEventBoard::ActTouch::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cpOmEventBoard::ActTouch::DTI)->memAlloc(sz, align, ::cpOmEventBoard::ActTouch::DTI.::MtDTI::getID());
+}
+
+inline void cpOmEventBoard::ActTouch::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cpOmEventBoard::ActTouch::DTI)->memFree(p_addr);
+}
+
 inline MtAllocator* cpOmFall::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpOmFall::DTI);
+}
+
+inline void cpOmFall::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cpOmFall::DTI)->memFree(p_addr);
 }
 
 inline MtAllocator* cpOmFeed::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpOmFeed::DTI);
 }
 
+inline void cpOmFeed::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cpOmFeed::DTI)->memFree(p_addr);
+}
+
 inline MtAllocator* cpOmFxBlock::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpOmFxBlock::DTI);
+}
+
+inline void cpOmFxBlock::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cpOmFxBlock::DTI)->memFree(p_addr);
 }
 
 inline MtAllocator* cpOmGate::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpOmGate::DTI);
 }
 
+inline void cpOmGate::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cpOmGate::DTI)->memFree(p_addr);
+}
+
 inline MtAllocator* cpOmHakuryuu::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpOmHakuryuu::DTI);
+}
+
+inline void cpOmHakuryuu::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cpOmHakuryuu::DTI)->memFree(p_addr);
 }
 
 inline MtAllocator* cpOmHeal::getAllocator() {
@@ -3626,6 +3879,10 @@ inline MtAllocator* cpOmKeep::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpOmKeep::DTI);
 }
 
+inline void cpOmKeep::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cpOmKeep::DTI)->memFree(p_addr);
+}
+
 inline MtAllocator* cpOmLadder::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpOmLadder::DTI);
 }
@@ -3644,6 +3901,10 @@ inline void cpOmLadderEx::operator delete(void* p_addr) {
 
 inline MtAllocator* cpOmLever::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpOmLever::DTI);
+}
+
+inline void cpOmLever::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cpOmLever::DTI)->memFree(p_addr);
 }
 
 inline void* cpOmLever::ActWait::operator new(size_t sz, u32 align) {
@@ -3682,28 +3943,56 @@ inline MtAllocator* cpOmMapErase::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpOmMapErase::DTI);
 }
 
+inline void cpOmMapErase::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cpOmMapErase::DTI)->memFree(p_addr);
+}
+
 inline MtAllocator* cpOmMelgoda::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpOmMelgoda::DTI);
+}
+
+inline void cpOmMelgoda::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cpOmMelgoda::DTI)->memFree(p_addr);
 }
 
 inline MtAllocator* cpOmMotionSet::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpOmMotionSet::DTI);
 }
 
+inline void cpOmMotionSet::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cpOmMotionSet::DTI)->memFree(p_addr);
+}
+
 inline MtAllocator* cpOmMoveFloor::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpOmMoveFloor::DTI);
+}
+
+inline void cpOmMoveFloor::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cpOmMoveFloor::DTI)->memFree(p_addr);
 }
 
 inline MtAllocator* cpOmMoveWall::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpOmMoveWall::DTI);
 }
 
+inline void cpOmMoveWall::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cpOmMoveWall::DTI)->memFree(p_addr);
+}
+
 inline MtAllocator* cpOmNav::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpOmNav::DTI);
 }
 
+inline void cpOmNav::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cpOmNav::DTI)->memFree(p_addr);
+}
+
 inline MtAllocator* cpOmNoticeBorad::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpOmNoticeBorad::DTI);
+}
+
+inline void cpOmNoticeBorad::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cpOmNoticeBorad::DTI)->memFree(p_addr);
 }
 
 inline void* cpOmNoticeBorad::ActWait::operator new(size_t sz, u32 align) {
@@ -3726,12 +4015,24 @@ inline MtAllocator* cpOmOldDoor::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpOmOldDoor::DTI);
 }
 
+inline void cpOmOldDoor::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cpOmOldDoor::DTI)->memFree(p_addr);
+}
+
 inline MtAllocator* cpOmOldSw::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpOmOldSw::DTI);
 }
 
+inline void cpOmOldSw::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cpOmOldSw::DTI)->memFree(p_addr);
+}
+
 inline MtAllocator* cpOmOneWay::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpOmOneWay::DTI);
+}
+
+inline void cpOmOneWay::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cpOmOneWay::DTI)->memFree(p_addr);
 }
 
 inline MtAllocator* cpOmPlPowerUp::getAllocator() {
@@ -3746,8 +4047,16 @@ inline MtAllocator* cpOmRange::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpOmRange::DTI);
 }
 
+inline void cpOmRange::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cpOmRange::DTI)->memFree(p_addr);
+}
+
 inline MtAllocator* cpOmRanking::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpOmRanking::DTI);
+}
+
+inline void cpOmRanking::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cpOmRanking::DTI)->memFree(p_addr);
 }
 
 inline void cpOmRanking::createGUI() {
@@ -3756,6 +4065,10 @@ inline void cpOmRanking::createGUI() {
 
 inline MtAllocator* cpOmRim::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpOmRim::DTI);
+}
+
+inline void cpOmRim::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cpOmRim::DTI)->memFree(p_addr);
 }
 
 inline void* cpOmRim::ActWait::operator new(size_t sz, u32 align) {
@@ -3778,8 +4091,16 @@ inline MtAllocator* cpOmShip::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpOmShip::DTI);
 }
 
+inline void cpOmShip::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cpOmShip::DTI)->memFree(p_addr);
+}
+
 inline MtAllocator* cpOmSpa::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpOmSpa::DTI);
+}
+
+inline void cpOmSpa::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cpOmSpa::DTI)->memFree(p_addr);
 }
 
 inline MtAllocator* cpOmTegakariChk::getAllocator() {
@@ -3794,8 +4115,16 @@ inline MtAllocator* cpOmText::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpOmText::DTI);
 }
 
+inline void cpOmText::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cpOmText::DTI)->memFree(p_addr);
+}
+
 inline MtAllocator* cpOmWall::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpOmWall::DTI);
+}
+
+inline void cpOmWall::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cpOmWall::DTI)->memFree(p_addr);
 }
 
 inline MtAllocator* cpOmWarehouse::getAllocator() {

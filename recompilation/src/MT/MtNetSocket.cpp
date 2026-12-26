@@ -10,7 +10,6 @@ MtNetSocket::MtNetSocket() {
 }
 
 MtNetSocket::~MtNetSocket() {
-    // Approximate from the ELF
     return;
 }
 

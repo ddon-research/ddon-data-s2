@@ -87,6 +87,15 @@ inline cPawnEnableArea::cPawnEnableArea() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void cPawnEnableArea::resetArea() {
+    // unproven
+    mMinXZ = 0.0f;
+    mMaxXZ = 300.0f;
+    mMinY = -300.0f;
+    mMaxY = 300.0f;
+    mRadius = 0.0f;
+}
+
 inline MtAllocator* cPawnEnableArea::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cPawnEnableArea::DTI);
 }

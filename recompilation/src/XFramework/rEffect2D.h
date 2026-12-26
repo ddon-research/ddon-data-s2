@@ -784,6 +784,82 @@ inline u32 rEffect2D::getResourceSize() const {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline f32 rEffect2D::getBaseFps() const {
+    return mBaseFps;
+}
+
+inline rEffect2D::E2D_UNIT* rEffect2D::getE2DUnit() {
+    return reinterpret_cast<E2D_UNIT*>(mpParamBuff);
+}
+
+inline nEffect::KEYFRAME_INDEX* rEffect2D::E2D_GENERATOR::getKeyframeRangeParam() {
+    return KeyframeRangeParamOffset != 0 ? reinterpret_cast<nEffect::KEYFRAME_INDEX*>(reinterpret_cast<u8*>(this) + KeyframeRangeParamOffset) : nullptr;
+}
+
+inline nEffect::KEYFRAME_INDEX* rEffect2D::E2D_GENERATOR::getKeyframeSetNumParam() {
+    return KeyframeSetNumParamOffset != 0 ? reinterpret_cast<nEffect::KEYFRAME_INDEX*>(reinterpret_cast<u8*>(this) + KeyframeSetNumParamOffset) : nullptr;
+}
+
+inline nEffect::KEYFRAME_INDEX* rEffect2D::E2D_LIFE_KEYFRAME::getKeyframeLifeRateParam() {
+    return KeyframeLifeRateParamOffset != 0 ? reinterpret_cast<nEffect::KEYFRAME_INDEX*>(reinterpret_cast<u8*>(this) + KeyframeLifeRateParamOffset) : nullptr;
+}
+
+inline nEffect::KEYFRAME_INDEX* rEffect2D::E2D_PARTICLE_COMMON::getKeyframeColorParam() {
+    return KeyframeColorParamOffset != 0 ? reinterpret_cast<nEffect::KEYFRAME_INDEX*>(reinterpret_cast<u8*>(this) + KeyframeColorParamOffset) : nullptr;
+}
+
+inline nEffect::KEYFRAME_INDEX* rEffect2D::E2D_PARTICLE_COMMON::getKeyframeIntensityParam() {
+    return KeyframeIntensityParamOffset != 0 ? reinterpret_cast<nEffect::KEYFRAME_INDEX*>(reinterpret_cast<u8*>(this) + KeyframeIntensityParamOffset) : nullptr;
+}
+
+inline nEffect::KEYFRAME_INDEX* rEffect2D::E2D_PARTICLE_COMMON::getKeyframeScaleParam() {
+    return KeyframeScaleParamOffset != 0 ? reinterpret_cast<nEffect::KEYFRAME_INDEX*>(reinterpret_cast<u8*>(this) + KeyframeScaleParamOffset) : nullptr;
+}
+
+inline rEffect2D::E2D_PARAM_LEVEL_CORRECTION* rEffect2D::E2D_PARTICLE_COMMON::getLevelCorrectionParam() {
+    return LevelCorrectionParamOffset != 0 ? reinterpret_cast<E2D_PARAM_LEVEL_CORRECTION*>(reinterpret_cast<u8*>(this) + LevelCorrectionParamOffset) : nullptr;
+}
+
+inline nEffect::KEYFRAME_INDEX* rEffect2D::E2D_PARTICLE_LINE::getKeyframePlaceColorParam() {
+    return KeyframePlaceColorParamOffset != 0 ? reinterpret_cast<nEffect::KEYFRAME_INDEX*>(reinterpret_cast<u8*>(this) + KeyframePlaceColorParamOffset) : nullptr;
+}
+
+inline void* rEffect2D::E2D_PARTICLE_LINE::getParam() {
+    return this + 1;
+}
+
+inline rEffect2D::E2D_PARAM_TEX_SCROLL* rEffect2D::E2D_PARTICLE_MODEL::getTexScrollParam() {
+    return TexScrollParamOffset != 0 ? reinterpret_cast<rEffect2D::E2D_PARAM_TEX_SCROLL*>(reinterpret_cast<u8*>(this) + TexScrollParamOffset) : nullptr;
+}
+
+inline nEffect::KEYFRAME_INDEX* rEffect2D::E2D_PARTICLE_POLYLINE::getKeyframeHeadSizeParam() {
+    return KeyframeHeadSizeParamOffset != 0 ? reinterpret_cast<nEffect::KEYFRAME_INDEX*>(reinterpret_cast<u8*>(this) + KeyframeHeadSizeParamOffset) : nullptr;
+}
+
+inline nEffect::KEYFRAME_INDEX* rEffect2D::E2D_PARTICLE_POLYLINE::getKeyframePlaceSizeParam() {
+    return KeyframePlaceSizeParamOffset != 0 ? reinterpret_cast<nEffect::KEYFRAME_INDEX*>(reinterpret_cast<u8*>(this) + KeyframePlaceSizeParamOffset) : nullptr;
+}
+
+inline void* rEffect2D::E2D_PARTICLE_POLYLINE::getParam() {
+    return this + 1;
+}
+
+inline nEffect::KEYFRAME_INDEX* rEffect2D::E2D_PARTICLE_SPRITE::getKeyframeAngleParam() {
+    return KeyframeAngleParamOffset != 0 ? reinterpret_cast<nEffect::KEYFRAME_INDEX*>(reinterpret_cast<u8*>(this) + KeyframeAngleParamOffset) : nullptr;
+}
+
+inline nEffect::KEYFRAME_INDEX* rEffect2D::E2D_PARTICLE_SPRITE::getKeyframeScaleXYParam() {
+    return KeyframeScaleXYParamOffset != 0 ? reinterpret_cast<nEffect::KEYFRAME_INDEX*>(reinterpret_cast<u8*>(this) + KeyframeScaleXYParamOffset) : nullptr;
+}
+
+inline nEffect::KEYFRAME_INDEX* rEffect2D::E2D_PARTICLE_TEXLINE::getKeyframePlaceColorParam() {
+    return KeyframePlaceColorParamOffset != 0 ? reinterpret_cast<nEffect::KEYFRAME_INDEX*>(reinterpret_cast<u8*>(this) + KeyframePlaceColorParamOffset) : nullptr;
+}
+
+inline void* rEffect2D::E2D_PARTICLE_TEXLINE::getParam() {
+    return this + 1;
+}
+
 inline void* rEffect2D::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rEffect2D::DTI)->memAlloc(sz, align, ::rEffect2D::DTI.::MtDTI::mID);
 }

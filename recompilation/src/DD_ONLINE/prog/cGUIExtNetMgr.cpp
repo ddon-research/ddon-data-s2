@@ -2,6 +2,7 @@
 #include <new>
 #include <sce_atomic.h>
 #include <string.h>
+#include <system_error>
 #include "cGUIExtNetMgr.h"
 #include "Protocol/PacketData/Achievement.h"
 #include "Protocol/PacketData/CharacterCommon.h"
@@ -18,7 +19,10 @@
 #include "Protocol/PacketData/Skill.h"
 #include "cNetGameServer.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nHumanMsg.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rAcquirement.h"
 #include "../../XFramework/sGUI.h"
 #include "sGUIExt.h"
@@ -34,7 +38,6 @@ const MtDTI& cGUIExtNetMgr::getDTI() const {
 }
 
 void cGUIExtNetMgr::clearReceiveFlags() {
-    // Approximate from the ELF
     mData.ReceiveAbilityParam = 0;
     mData.ReceiveSetCustomSkill = 0;
     mData.ReceivePawnDogmaOrb = false;
@@ -223,104 +226,28 @@ u32 cGUIExtNetMgr::getPawnDogmaOrbPageParcent(u32 Page) const {
 }
 
 void cGUIExtNetMgr::setupAbilityParam(rAcquirement::rAbilityData* pData) {
-    // Approximate from the ELF
-    mData.PawnDisableAbility[44] = 0;
-    mData.PawnDisableAbility[45] = 0;
-    mData.PawnDisableAbility[46] = 0;
-    mData.PawnDisableAbility[47] = 0;
-    mData.PawnDisableAbility[40] = 0;
-    mData.PawnDisableAbility[41] = 0;
-    mData.PawnDisableAbility[42] = 0;
-    mData.PawnDisableAbility[43] = 0;
-    mData.PawnDisableAbility[36] = 0;
-    mData.PawnDisableAbility[37] = 0;
-    mData.PawnDisableAbility[38] = 0;
-    mData.PawnDisableAbility[39] = 0;
-    mData.PawnDisableAbility[32] = 0;
-    mData.PawnDisableAbility[33] = 0;
-    mData.PawnDisableAbility[34] = 0;
-    mData.PawnDisableAbility[35] = 0;
-    mData.PawnDisableAbility[28] = 0;
-    mData.PawnDisableAbility[29] = 0;
-    mData.PawnDisableAbility[30] = 0;
-    mData.PawnDisableAbility[31] = 0;
-    mData.PawnDisableAbility[24] = 0;
-    mData.PawnDisableAbility[25] = 0;
-    mData.PawnDisableAbility[26] = 0;
-    mData.PawnDisableAbility[27] = 0;
-    mData.PawnDisableAbility[20] = 0;
-    mData.PawnDisableAbility[21] = 0;
-    mData.PawnDisableAbility[22] = 0;
-    mData.PawnDisableAbility[23] = 0;
-    mData.PawnDisableAbility[16] = 0;
-    mData.PawnDisableAbility[17] = 0;
-    mData.PawnDisableAbility[18] = 0;
-    mData.PawnDisableAbility[19] = 0;
-    mData.PawnDisableAbility[12] = 0;
-    mData.PawnDisableAbility[13] = 0;
-    mData.PawnDisableAbility[14] = 0;
-    mData.PawnDisableAbility[15] = 0;
-    mData.PawnDisableAbility[8] = 0;
-    mData.PawnDisableAbility[9] = 0;
-    mData.PawnDisableAbility[10] = 0;
-    mData.PawnDisableAbility[11] = 0;
-    mData.PawnDisableAbility[4] = 0;
-    mData.PawnDisableAbility[5] = 0;
-    mData.PawnDisableAbility[6] = 0;
-    mData.PawnDisableAbility[7] = 0;
-    mData.PawnDisableAbility[0] = 0;
-    mData.PawnDisableAbility[1] = 0;
-    mData.PawnDisableAbility[2] = 0;
-    mData.PawnDisableAbility[3] = 0;
+    u32 pawn_disable_ability_index = 0;
+    memset(mData.PawnDisableAbility, 0, sizeof(mData.PawnDisableAbility));
     if (pData != nullptr) {
-        u32 v0_11 = pData->getDataNum();
-        if (v0_11 != 0) {
-            unsigned int i0_3 = 0;
-            unsigned int i0_10 = 0;
-            unsigned int v1_9;
-            for (;;) {
-                rAcquirement::cAbilityData* t0 = pData->getData(i0_3);
-                if (t0 == nullptr) {
-                    v1_9 = i0_10;
-                } else {
-                    u16 t1 = t0->mId;
-                    if (t1 == 0) {
-                        v1_9 = i0_10;
-                    } else {
-                        if (t1 > 499) {
-                            v1_9 = i0_10;
-                        } else {
-                            mData.AbilityParam[t1].mMsgIndex = t0->mMsgNameIndex;
-                            mData.AbilityParam[t1].mIconId = *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t0) + 14);
-                            mData.AbilityParam[t1].mCost = *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t0) + 16);
-                            mData.AbilityParam[t1].mSortNo = t0->mSortNo;
-                            if (!t0->mIsPawnDisable) {
-                                v1_9 = i0_10;
-                            } else {
-                                if (i0_10 > 47u) {
-                                    v1_9 = i0_10;
-                                } else {
-                                    mData.PawnDisableAbility[i0_10] = t1;
-                                    v1_9 = i0_10 + 1u;
-                                }
-                            }
-                        }
-                    }
-                }
-                if (v0_11 != (i0_3 + 1u)) {
-                    i0_3 += 1u;
-                    i0_10 = v1_9;
-                } else {
-                    break;
+        const u32 data_num = pData->getDataNum();
+        for (u32 i = 0; i < data_num; i++) {
+            const rAcquirement::cAbilityData* pAbilityData = pData->getData(i);
+            if (pAbilityData != nullptr && pAbilityData->mId != 0 && pAbilityData->mId < BasicAbilityMax) {
+                BasicAbilityInfo& info = mData.AbilityParam[pAbilityData->mId];
+                info.mMsgIndex = pAbilityData->mMsgNameIndex;
+                info.mIconId = pAbilityData->mIconId;
+                info.mCost = pAbilityData->mCost;
+                info.mSortNo = pAbilityData->mSortNo;
+                if (pAbilityData->mIsPawnDisable && pawn_disable_ability_index < PawnDisableAbilityMax) {
+                    mData.PawnDisableAbility[pawn_disable_ability_index++] = pAbilityData->mId;
                 }
             }
         }
     }
 }
 
-__attribute__((weak)) bool cGUIExtNetMgr::isExitRequest(u32 ReqID) {
-    DDON_STUB("cGUIExtNetMgr::isExitRequest")
-    return {};
+bool cGUIExtNetMgr::isExitRequest(u32 ReqID) {
+    return this->mIsComplete || checkAfterRequest(this->mRequestId, ReqID) == this->mRequestId;
 }
 
 u32 cGUIExtNetMgr::checkAfterRequest(u32 ReqID1, u32 ReqID2) {
@@ -360,9 +287,20 @@ u32 cGUIExtNetMgr::getPawnAbilityCost() {
     }
 }
 
-__attribute__((weak)) void cGUIExtNetMgr::setupPresetEquipList(const EquipPresetVec& List) {
-    DDON_STUB("cGUIExtNetMgr::setupPresetEquipList")
-    /* stub */
+void cGUIExtNetMgr::setupPresetEquipList(const EquipPresetVec& List) {
+    for (u32 i = 0; i < PresetEquipMax; i++) {
+        PresetEquipInfo& info = mData.PresetEquipList[i];
+        info.JobId = 0;
+        info.Name = nullptr;
+        for (u32 j = 0; j < 17; j++) {
+            PresetEquip& equip = info.Equip[j];
+            equip.UID = nullptr;
+            equip.ItemId = 0;
+        }
+    }
+    for (u32 i = 0; i < List.length(); i++) {
+        setupPresetEquipInfo(List[i]);
+    }
 }
 
 __attribute__((weak)) void cGUIExtNetMgr::setupPresetEquipInfo(const CEquipPreset* pData) {
@@ -371,7 +309,6 @@ __attribute__((weak)) void cGUIExtNetMgr::setupPresetEquipInfo(const CEquipPrese
 }
 
 void cGUIExtNetMgr::setPresetEquipName(s32 PresetNo, MT_CTSTR Name) {
-    // Approximate from the ELF
     if (PresetNo == 0) {
         return;
     }
@@ -446,7 +383,6 @@ void cGUIExtNetMgr::setArisenCardProfile(const CDataArisenProfile& Profile) {
 }
 
 void cGUIExtNetMgr::setArisenCardComment(MtString& Comment) {
-    // Approximate from the ELF
     mArisenCardComment = Comment;
 }
 
@@ -460,24 +396,36 @@ __attribute__((weak)) void cGUIExtNetMgr::initAbility(cGUIExtNetMgr::_REQData* p
     /* stub */
 }
 
-__attribute__((weak)) void cGUIExtNetMgr::initSetCustomSkill(cGUIExtNetMgr::_REQData* pData) {
-    DDON_STUB("cGUIExtNetMgr::initSetCustomSkill")
-    /* stub */
+void cGUIExtNetMgr::initSetCustomSkill(cGUIExtNetMgr::_REQData* pData) {
+    SetAcquirementParamVec& set_skill_list = mData.SetCustomSkill[sGUIExt::getJobArrayIndex(pData->Param)];
+    set_skill_list.deleteAll(true);
+    const nUserSession::CPacket_S2C_GET_SET_SKILL_LIST_RES* pList = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGetSetSkillListPacket();
+    if (pList != nullptr) {
+        const SetAcquirementParamVec& list = pList->m_SetAcquirementParamList;
+        for (u32 i = 0; i < list.length(); i++) {
+            set_skill_list.add(new (16u) CDataSetAcquirementParam(*list[i]));
+        }
+    }
+    mData.ReceiveSetCustomSkill |= 1 << pData->Param;
 }
 
-__attribute__((weak)) void cGUIExtNetMgr::initPawnSetCustomSkill(cGUIExtNetMgr::_REQData* pData) {
-    DDON_STUB("cGUIExtNetMgr::initPawnSetCustomSkill")
-    /* stub */
+void cGUIExtNetMgr::initPawnSetCustomSkill(cGUIExtNetMgr::_REQData* pData) {
+    SetAcquirementParamVec& set_skill_list = mData.PawnSetCustomSkill[sGUIExt::getJobArrayIndex(pData->Param)];
+    set_skill_list.deleteAll(true);
+    const nUserSession::CPacket_S2C_GET_PAWN_SET_SKILL_LIST_RES* pList = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGetPawnSetSkillListPacket();
+    if (pList != nullptr) {
+        const SetAcquirementParamVec& list = pList->m_SetAcquirementParamList;
+        for (u32 i = 0; i < list.length(); i++) {
+            set_skill_list.add(new (16u) CDataSetAcquirementParam(*list[i]));
+        }
+    }
+    mData.ReceivePawnSetCustomSkill |= 1 << pData->Param;
 }
 
-cGUIExtNetMgr::cGUIExtNetMgr() {
-    DDON_STUB("cGUIExtNetMgr::cGUIExtNetMgr")
-    /* stub */
+cGUIExtNetMgr::cGUIExtNetMgr() : mIsComplete(true), mServerCommandId(0), mRequestId(0) {
 }
 
-__attribute__((noinline)) cGUIExtNetMgr::~cGUIExtNetMgr() {
-    DDON_STUB("cGUIExtNetMgr::~cGUIExtNetMgr")
-    /* stub */
+cGUIExtNetMgr::~cGUIExtNetMgr() {
 }
 
 void cGUIExtNetMgr::move() {
@@ -507,22 +455,29 @@ __attribute__((weak)) void cGUIExtNetMgr::moveNextRequest() {
     /* stub */
 }
 
-__attribute__((weak)) u32 cGUIExtNetMgr::calcDogmaOrbPageParcent(const cGUIExtNetMgr::DogmaOrbInfo* pInfo) const {
-    DDON_STUB("cGUIExtNetMgr::calcDogmaOrbPageParcent")
-    return {};
+u32 cGUIExtNetMgr::calcDogmaOrbPageParcent(const cGUIExtNetMgr::DogmaOrbInfo* pInfo) const {
+    u32 num = pInfo->Tree.calcBitNum();
+    for (u32 idx = 0; idx < 4; idx++) {
+        num += pInfo->Branch[idx].calcBitNum();
+    }
+    return num * 100 / 37;
 }
 
 inline cGUIExtNetMgr::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cGUIExtNetMgr::MyDTI cGUIExtNetMgr::DTI("cGUIExtNetMgr", &::MtObject::DTI, 11088ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cGUIExtNetMgr::MyDTI::newInstance() const {
+MtObject* cGUIExtNetMgr::MyDTI::newInstance() const {
     return new (16u) cGUIExtNetMgr;
 }
 
-cGUIExtNetMgr::_DLData::_DLData() {
-    DDON_STUB("cGUIExtNetMgr::_DLData::_DLData")
-    /* stub */
+cGUIExtNetMgr::_DLData::_DLData() : ReceiveAbilityParam(0u), ReceiveSetCustomSkill(0u), ReceivePawnSetCustomSkill(0u), ReceiveSkillAbilityPawnId(0u), ReceiveCustomSkill(false), ReceiveNormalSkill(false), ReceiveAbility(false), ReceiveSetAbility(false), ReceivePresetAbility(false), ReceiveAbilityCost(false), ReceiveDogmaOrb(false), ReceiveOrbGainExtendParam(false), ReceivePawnDogmaOrb(false), ReceivePawnCustomSkill(false), ReceivePawnNormalSkill(false), ReceivePawnAbility(false), ReceivePawnSetAbility(false), ReceivePawnAbilityCost(false), ReceivePresetEquip(false), ReceiveGetCogId(false), DogmaOrb(), PawnDogmaOrb(), ReleasedJobBit(0u) {
+    for (u32 i = 0; i < 10; i++) {
+        CustomSkillParam[i].setAutoDelete(true);
+        SetCustomSkill[i].setAutoDelete(true);
+        PawnSetCustomSkill[i].setAutoDelete(true);
+    }
+    memset(PawnDisableAbility, 0, sizeof(PawnDisableAbility));
 }
 
 template MtTypedArray<CDataJobChangeInfo>::~MtTypedArray();

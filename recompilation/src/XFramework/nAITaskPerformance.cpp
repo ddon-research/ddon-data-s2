@@ -24,11 +24,6 @@ void nAI::TaskPerformanceInfo::operator delete[](void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nAI::TaskPerformanceInfo::DTI)->memFree(p_addr);
 }
 
-nAI::TaskPerformanceInfo::~TaskPerformanceInfo() {
-    DDON_STUB("nAI::TaskPerformanceInfo::~TaskPerformanceInfo")
-    /* stub */
-}
-
 void nAI::TaskPerformanceInfo::createProperty(MtPropertyList& s) {
     s << ::MtProperty(static_cast<MtObject*>(this), ::MtProperty::TYPE_STRING, "mName", reinterpret_cast<MT_MFUNC>(&::nAI::TaskPerformanceInfo::getName), reinterpret_cast<MT_MFUNC>(&::nAI::TaskPerformanceInfo::setName), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
     s << ::MtProperty(static_cast<MtObject*>(this), "mPerformanceIndicator", &mPerformanceIndicator, 0u, 0u);
@@ -56,10 +51,10 @@ nAI::TaskPerformanceInfo::LOD* nAI::TaskPerformanceInfo::getLOD(u32 level) {
 
 static auto ddon_emit_0x01b829a0 __attribute__((used)) = &nAI::TaskPerformanceInfo::getLODNum;
 
-__attribute__((weak)) void nAI::TaskPerformanceInfo::setName(MtString& s) {
+void nAI::TaskPerformanceInfo::setName(MtString& s) {
 }
 
-__attribute__((weak)) void nAI::TaskPerformanceInfo::destroyLODList() {
+void nAI::TaskPerformanceInfo::destroyLODList() {
     nAI::TaskPerformanceInfo::LOD* t1 = mLODList;
     if (t1 != nullptr) {
         // workaround
@@ -69,10 +64,10 @@ __attribute__((weak)) void nAI::TaskPerformanceInfo::destroyLODList() {
     mLODList = nullptr;
 }
 
-__attribute__((weak)) void nAI::TaskPerformanceInfo::setLOD(nAI::TaskPerformanceInfo::LOD* pl, u32 level) {
+void nAI::TaskPerformanceInfo::setLOD(nAI::TaskPerformanceInfo::LOD* pl, u32 level) {
 }
 
-__attribute__((weak)) void nAI::TaskPerformanceInfo::setLODNum(u32 n) {
+void nAI::TaskPerformanceInfo::setLODNum(u32 n) {
 }
 
 inline nAI::TaskPerformanceInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -101,8 +96,12 @@ inline nAI::TaskPerformanceInfo::LOD::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* p
 
 nAI::TaskPerformanceInfo::LOD::MyDTI nAI::TaskPerformanceInfo::LOD::DTI("nAI::TaskPerformanceInfo::LOD", &::MtObject::DTI, 24ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nAI::TaskPerformanceInfo::LOD::MyDTI::newInstance() const {
-    DDON_STUB("nAI::TaskPerformanceInfo::LOD::MyDTI::newInstance")
-    return nullptr;
+MtObject* nAI::TaskPerformanceInfo::LOD::MyDTI::newInstance() const {
+    return new (16u) LOD(true, 1.0f, 0u);
+}
+
+inline void* nAI::TaskPerformanceInfo::LOD::operator new(size_t sz, u32 align) {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::nAI::TaskPerformanceInfo::LOD::DTI)->memAlloc(sz, align, ::nAI::TaskPerformanceInfo::LOD::DTI.getID());
 }
 

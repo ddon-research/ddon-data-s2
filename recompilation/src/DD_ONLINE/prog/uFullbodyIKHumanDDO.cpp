@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <float.h>
 #include "uFullbodyIKHumanDDO.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -42,9 +43,22 @@ __attribute__((weak)) void uFullbodyIKHumanDDO::init(uModel* pModel, rFullbodyIK
     /* stub */
 }
 
-__attribute__((weak)) void uFullbodyIKHumanDDO::assignJoint(u32 jnt_no, uFullbodyIKHumanDDO::FBIK_JOINT fbik_joint) {
-    DDON_STUB("uFullbodyIKHumanDDO::assignJoint")
-    /* stub */
+void uFullbodyIKHumanDDO::assignJoint(u32 jnt_no, uFullbodyIKHumanDDO::FBIK_JOINT fbik_joint) {
+    if (mpTargetModel == nullptr) {
+        return;
+    }
+    uModel::Joint* pJnt = mpTargetModel->getJointFromNo(jnt_no);
+    if (pJnt != nullptr) {
+        u32 jnt_idx = mpTargetModel->getJointIndexFromNo(pJnt->mNo);
+        u32 fbik_jnt_idx = getFBIKJointIndexFromNo(fbik_joint);
+        if (jnt_idx != 255) {
+            mNode[fbik_jnt_idx].mJntNo = jnt_no;
+            mNode[fbik_jnt_idx].mAssigned = true;
+            mCnsFBIKMatrix[fbik_jnt_idx].set(mpTargetModel, jnt_no, this, fbik_joint, 1000);
+            mCnsFBIKMatrix[fbik_jnt_idx].mEnable = false;
+            mCnsFBIKMatrix[fbik_jnt_idx].setPri(mPri);
+        }
+    }
 }
 
 void uFullbodyIKHumanDDO::setTargetModel(uModel* pModel) {
@@ -77,15 +91,22 @@ void uFullbodyIKHumanDDO::move() {
     updateFullbodyIK();
 }
 
-__attribute__((weak)) void uFullbodyIKHumanDDO::moveAfter() {
+void uFullbodyIKHumanDDO::moveAfter() {
 }
 
-__attribute__((weak)) void uFullbodyIKHumanDDO::kill() {
-    DDON_STUB("uFullbodyIKHumanDDO::kill")
-    /* stub */
+void uFullbodyIKHumanDDO::kill() {
+    for (u32 i = 0; i < 27; ++i) {
+        mCnsFBIKMatrix[i].remove();
+    }
+    if ((mUnitAttr & UATTR_FIX) != 0) {
+        return;
+    }
+    if (mBeFlag == BEFLAG_PRE_MOVE || mBeFlag == BEFLAG_MOVE) {
+        mBeFlag = BEFLAG_PRE_DELETE;
+    }
 }
 
-__attribute__((weak)) void uFullbodyIKHumanDDO::draw(cDraw* pDraw) {
+void uFullbodyIKHumanDDO::draw(cDraw* pDraw) {
 }
 
 void uFullbodyIKHumanDDO::createProperty(MtPropertyList& s) {
@@ -138,8 +159,7 @@ MtUI* uFullbodyIKHumanDDO::createUI(MtProperty& prop) {
     return this->uModel::createUI(prop);
 }
 
-__attribute__((weak)) void uFullbodyIKHumanDDO::updateFullbodyIK() {
-    // Approximate from the ELF
+void uFullbodyIKHumanDDO::updateFullbodyIK() {
     if (mpTargetModel == nullptr) {
         return;
     }
@@ -252,7 +272,6 @@ void uFullbodyIKHumanDDO::updateTargetModel(bool Update) {
 }
 
 uFullbodyIKHumanDDO::Node* uFullbodyIKHumanDDO::getNode(uFullbodyIKHumanDDO::FBIK_JOINT JointNo) {
-    // Approximate from the ELF
     if (static_cast<int>(JointNo) <= 254) {
         if (static_cast<int>(JointNo) <= 9) {
             switch (JointNo) {
@@ -408,9 +427,12 @@ uFullbodyIKHumanDDO::Node* uFullbodyIKHumanDDO::getNode(uFullbodyIKHumanDDO::FBI
     }
 }
 
-__attribute__((weak)) void uFullbodyIKHumanDDO::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    DDON_STUB("uFullbodyIKHumanDDO::applyWorldOffset")
-    /* stub */
+void uFullbodyIKHumanDDO::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    mPos += offset;
+    mWmat.m[3] += MtVector4(offset, 0.0f);
+    for (u32 i = 0; i < 27u; i++) {
+        mNode[i].mEff.m[3] += MtVector4(offset, 0.0f);
+    }
 }
 
 __attribute__((weak)) void uFullbodyIKHumanDDO::prepare() {
@@ -442,21 +464,21 @@ u32 uFullbodyIKHumanDDO::getAssignedJointNum() {
     return 24;
 }
 
-__attribute__((weak)) void uFullbodyIKHumanDDO::setAssignedJointNum(u32 n) {
+void uFullbodyIKHumanDDO::setAssignedJointNum(u32 n) {
 }
 
 uFullbodyIKHumanDDO::Node* uFullbodyIKHumanDDO::getAssignedJoint(u32 idx) {
     return &mNode[idx];
 }
 
-__attribute__((weak)) void uFullbodyIKHumanDDO::setAssignedJoint(uFullbodyIKHumanDDO::Node* node, u32 idx) {
+void uFullbodyIKHumanDDO::setAssignedJoint(uFullbodyIKHumanDDO::Node* node, u32 idx) {
 }
 
 u32 uFullbodyIKHumanDDO::getEffectorJointNum() {
     return 6;
 }
 
-__attribute__((weak)) void uFullbodyIKHumanDDO::setEffectorJointNum(u32 n) {
+void uFullbodyIKHumanDDO::setEffectorJointNum(u32 n) {
 }
 
 uFullbodyIKHumanDDO::Node* uFullbodyIKHumanDDO::getEffectorJoint(u32 idx) {
@@ -492,7 +514,7 @@ uFullbodyIKHumanDDO::Node* uFullbodyIKHumanDDO::getEffectorJoint(u32 idx) {
     }
 }
 
-__attribute__((weak)) void uFullbodyIKHumanDDO::setEffectorJoint(uFullbodyIKHumanDDO::Node* node, u32 idx) {
+void uFullbodyIKHumanDDO::setEffectorJoint(uFullbodyIKHumanDDO::Node* node, u32 idx) {
 }
 
 __attribute__((weak)) void uFullbodyIKHumanDDO::recomputeLocalMatrix() {
@@ -500,14 +522,16 @@ __attribute__((weak)) void uFullbodyIKHumanDDO::recomputeLocalMatrix() {
     /* stub */
 }
 
-__attribute__((weak)) MtQuaternion uFullbodyIKHumanDDO::makeRotQuat(const MtVector3& start, const MtVector3& end, f32 blend) const {
-    DDON_STUB("uFullbodyIKHumanDDO::makeRotQuat")
-    __builtin_unreachable();
+MtQuaternion uFullbodyIKHumanDDO::makeRotQuat(const MtVector3& start, const MtVector3& end, f32 blend) const {
+    MtVector3 p = start.normalizeFast();
+    MtVector3 q = end.normalizeFast();
+    if (p.lengthSq() < FLT_EPSILON || q.lengthSq() < FLT_EPSILON) {
+        return MtQuaternion::Identity;
+    }
+    MtQuaternion quat(p, q);
+    MtQuaternion rot = MtQuaternion::slerpFast(MtQuaternion::Identity, quat, blend);
+    return rot;
 }
-
-inline uFullbodyIKHumanDDO::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uFullbodyIKHumanDDO::MyDTI uFullbodyIKHumanDDO::DTI("uFullbodyIKHumanDDO", &::uModel::DTI, 43616ul, 0u, 0u);
 
 MtObject* uFullbodyIKHumanDDO::MyDTI::newInstance() const {
     return new (16u) uFullbodyIKHumanDDO;
@@ -538,12 +562,7 @@ MtUI* uFullbodyIKHumanDDO::Node::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-inline uFullbodyIKHumanDDO::Node::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uFullbodyIKHumanDDO::Node::MyDTI uFullbodyIKHumanDDO::Node::DTI("uFullbodyIKHumanDDO::Node", &::MtObject::DTI, 272ul, 0u, 0u);
-
 MtObject* uFullbodyIKHumanDDO::Node::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) uFullbodyIKHumanDDO::Node;
 }
 
@@ -554,10 +573,10 @@ const MtDTI& uFullbodyIKHumanDDO::uCnsUpVectorCalc::getDTI() const {
 uFullbodyIKHumanDDO::uCnsUpVectorCalc::~uCnsUpVectorCalc() {
 }
 
-__attribute__((weak)) void uFullbodyIKHumanDDO::uCnsUpVectorCalc::draw(cDraw* pDraw) {
+void uFullbodyIKHumanDDO::uCnsUpVectorCalc::draw(cDraw* pDraw) {
 }
 
-__attribute__((weak)) void uFullbodyIKHumanDDO::uCnsUpVectorCalc::setResource(cResource* pRes) {
+void uFullbodyIKHumanDDO::uCnsUpVectorCalc::setResource(cResource* pRes) {
 }
 
 cResource* uFullbodyIKHumanDDO::uCnsUpVectorCalc::getResource() {
@@ -597,10 +616,6 @@ void uFullbodyIKHumanDDO::uCnsUpVectorCalc::setJointForProperty(u32 JntNo) {
     setConstraint(getModel(), static_cast<s32>(mJoint));
 }
 
-inline uFullbodyIKHumanDDO::uCnsUpVectorCalc::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uFullbodyIKHumanDDO::uCnsUpVectorCalc::MyDTI uFullbodyIKHumanDDO::uCnsUpVectorCalc::DTI("uFullbodyIKHumanDDO::uCnsUpVectorCalc", &::uConstraint::DTI, 176ul, 0u, 2u);
-
 MtObject* uFullbodyIKHumanDDO::uCnsUpVectorCalc::MyDTI::newInstance() const {
     return new (16u) uFullbodyIKHumanDDO::uCnsUpVectorCalc;
 }
@@ -613,10 +628,10 @@ uFullbodyIKHumanDDO::uCnsFBIKMatrix::~uCnsFBIKMatrix() {
     removeConstraint();
 }
 
-__attribute__((weak)) void uFullbodyIKHumanDDO::uCnsFBIKMatrix::draw(cDraw* pDraw) {
+void uFullbodyIKHumanDDO::uCnsFBIKMatrix::draw(cDraw* pDraw) {
 }
 
-__attribute__((weak)) void uFullbodyIKHumanDDO::uCnsFBIKMatrix::setResource(cResource* pRes) {
+void uFullbodyIKHumanDDO::uCnsFBIKMatrix::setResource(cResource* pRes) {
 }
 
 cResource* uFullbodyIKHumanDDO::uCnsFBIKMatrix::getResource() {
@@ -658,12 +673,23 @@ void uFullbodyIKHumanDDO::uCnsFBIKMatrix::setJointForProperty(u32 JntNo) {
     setConstraint(getModel(), static_cast<s32>(mJoint));
 }
 
+MtObject* uFullbodyIKHumanDDO::uCnsFBIKMatrix::MyDTI::newInstance() const {
+    return new (16u) uFullbodyIKHumanDDO::uCnsFBIKMatrix;
+}
+
+inline uFullbodyIKHumanDDO::Node::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uFullbodyIKHumanDDO::Node::MyDTI uFullbodyIKHumanDDO::Node::DTI("uFullbodyIKHumanDDO::Node", &::MtObject::DTI, 272ul, 0u, 0u);
+
 inline uFullbodyIKHumanDDO::uCnsFBIKMatrix::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uFullbodyIKHumanDDO::uCnsFBIKMatrix::MyDTI uFullbodyIKHumanDDO::uCnsFBIKMatrix::DTI("uFullbodyIKHumanDDO::uCnsFBIKMatrix", &::uConstraint::DTI, 256ul, 0u, 2u);
 
-MtObject* uFullbodyIKHumanDDO::uCnsFBIKMatrix::MyDTI::newInstance() const {
-    // Approximate from the ELF
-    return new (16u) uFullbodyIKHumanDDO::uCnsFBIKMatrix;
-}
+inline uFullbodyIKHumanDDO::uCnsUpVectorCalc::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uFullbodyIKHumanDDO::uCnsUpVectorCalc::MyDTI uFullbodyIKHumanDDO::uCnsUpVectorCalc::DTI("uFullbodyIKHumanDDO::uCnsUpVectorCalc", &::uConstraint::DTI, 176ul, 0u, 2u);
+
+inline uFullbodyIKHumanDDO::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uFullbodyIKHumanDDO::MyDTI uFullbodyIKHumanDDO::DTI("uFullbodyIKHumanDDO", &::uModel::DTI, 43616ul, 0u, 0u);
 

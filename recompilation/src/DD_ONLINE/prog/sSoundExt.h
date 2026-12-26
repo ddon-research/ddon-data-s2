@@ -696,6 +696,10 @@ inline cSplitBgm::cSplitBgm() {
     this->mAreaNo = -1;
 }
 
+inline rSoundAreaInfo* cSplitBgm::getAreaResource() {
+    return this->mpAreaInfo;
+}
+
 inline void* sSoundExt::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -722,6 +726,14 @@ inline rSoundRequest* sSoundExt::getGameBuffResource() {
 
 inline rSoundRequest* sSoundExt::getMagicResource() {
     return this->mprMagicRequest;
+}
+
+inline rSoundRequest* sSoundExt::getEnemyShareSeResource() {
+    return this->mprEnemyShareRequest;
+}
+
+inline rSoundRequest* sSoundExt::getShlJobShareResource() {
+    return this->mprShlJobShareRequest;
 }
 
 inline void sSoundExt::setMagicResource(rSoundRequest* pRequest) {
@@ -799,7 +811,10 @@ inline rSoundStreamRequest* sSoundExt::cNonStopStream::getStreamRequest() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cEditParam.h"
 #include "../../XFramework/cResource.h"
+#include "cpCharacterEdit.h"
+#include "rCharacterEdit.h"
 #include "rSoundOptData.h"
 #include "rSoundParamOfs.h"
 #include "../../XFramework/rSoundRequest.h"
@@ -807,7 +822,299 @@ inline rSoundStreamRequest* sSoundExt::cNonStopStream::getStreamRequest() {
 #include "sArchiveManager.h"
 #include "../../XFramework/sArea.h"
 #include "sAreaExt.h"
+#include "uHuman.h"
+#include "../../XFramework/uModel.h"
 #include "uSoundOcclusion.h"
+#include "uSoundSubMixer.h"
+
+#include <string.h>
+inline s8 cSplitBgm::getAreaNo() {
+    // unproven
+    return mAreaNo;
+}
+
+inline s32 sSoundExt::checkDistance(rSoundRequest* pRequest, u32 reqNo, const MtVector3& position) {
+    MtVector3 distance;
+    distance = getListeningPosition(0);
+    distance -= position;
+    if (getSeFreeArea(pRequest, reqNo, 7) == 0) {
+        if (distance.lengthSq() >= 25000000.0f) {
+            return -3;
+        }
+    }
+    s32 eq = -2;
+    if (getSeFreeArea(pRequest, reqNo, 8) == 0) {
+        eq = getEQbyDist(distance.lengthSq());
+    }
+    return eq;
+}
+
+inline uintptr sSoundExt::checkFreeAreaSetting(rSoundRequest* pRequest, u32 reqNo, uintptr thisId) {
+    uintptr conThisId = checkParentFreeArea(pRequest, reqNo, thisId);
+    conThisId = convertThisID(pRequest, reqNo, conThisId);
+    checkSubMixerSet(pRequest, reqNo);
+    return conThisId;
+}
+
+inline uintptr sSoundExt::checkParentFreeArea(rSoundRequest* pRequest, u32 reqNo, uintptr thisId) {
+    if (getSeFreeArea(pRequest, reqNo, 5) == 1) {
+        return 0xFFFFFFFE;
+    }
+    return thisId;
+}
+
+inline void sSoundExt::checkSubMixerSet(rSoundRequest* pRequest, u32 reqNo) {
+    s32 subMixerNo = getSeFreeArea(pRequest, reqNo, 11);
+    if (subMixerNo < 0) {
+        subMixerNo = 0;
+    } else if (subMixerNo > 255) {
+        subMixerNo = 255;
+    }
+    if (subMixerNo > 0) {
+        changeSubMixer(subMixerNo);
+    }
+}
+
+inline void sSoundExt::checkSubMixerSet(rSoundStreamRequest* pRequest, u32 reqNo) {
+    s32 subMixerNo = getStreamFreeArea(pRequest, reqNo, 11);
+    if (subMixerNo < 0) {
+        subMixerNo = 0;
+    } else if (subMixerNo > 255) {
+        subMixerNo = 255;
+    }
+    if (subMixerNo > 0) {
+        changeSubMixer(subMixerNo);
+    }
+}
+
+inline uintptr sSoundExt::convertThisID(rSoundRequest* pRequest, u32 reqNo, uintptr thisId) {
+    uintptr retId = getSeFreeArea(pRequest, reqNo, 6);
+    switch (retId) {
+    case 0:
+        return thisId;
+    case 1:
+        return 0xFFFFFFFFFFFFFFFF;
+    default:
+        return retId;
+    }
+}
+
+inline uintptr sSoundExt::convertThisID(rSoundStreamRequest* pRequest, u32 reqNo, uintptr thisId) {
+    uintptr retId = getStreamFreeArea(pRequest, reqNo, 6);
+    switch (retId) {
+    case 0:
+        return thisId;
+    case 1:
+        return 0xFFFFFFFFFFFFFFFF;
+    default:
+        return retId;
+    }
+}
+
+inline s32 sSoundExt::getEQbyDist(f32 dist) {
+    if (dist < mEqLength[0]) {
+        return -1;
+    }
+    if (dist < mEqLength[1]) {
+        return EQC_CATEGORY0;
+    }
+    if (dist < mEqLength[2]) {
+        return EQC_CATEGORY1;
+    }
+    if (dist < mEqLength[3]) {
+        return EQC_CATEGORY2;
+    }
+    return EQC_CATEGORY3;
+}
+
+inline s32 sSoundExt::getEditPitch(rSoundRequest* pRes, u32 reqNo, uModel* pModel) {
+    s32 pitch = 0;
+    if (pModel->isKindOf(uHuman::DTI)) {
+        uHuman* pHuman = static_cast<uHuman*>(pModel);
+        if (!(pHuman->isHumanEnemy() || pHuman->isNpc()) && getSeFreeArea(pRes, reqNo, 4) == 1) {
+            cpCharacterEdit* pEdit = static_cast<cpCharacterEdit*>(pHuman->getRootComponent()->find(cpCharacterEdit::DTI, true, true));
+            if (pEdit != nullptr) {
+                rCharacterEdit* pEditRes = pEdit->getResource();
+                if (pEditRes != nullptr) {
+                    pitch = pEditRes->mpEditParam->mVoicePitch / 2;
+                }
+            }
+        }
+    }
+    return pitch;
+}
+
+inline u32 sSoundExt::getEnchantSeReqNo(u32 enchantType, nWeapon::WEAPON_CATEGORY wepCategory, u32 lrType) {
+    static const u32 reqTable[] = {
+        11, 1, 12, 2, 13, 3, 14, 4, 15, 5,
+        31, 21, 32, 22, 33, 23, 34, 24, 35, 25,
+        51, 41, 52, 42, 53, 43, 54, 44, 55, 45,
+        101, 101, 102, 102, 103, 103, 104, 104, 105, 105,
+    };
+    s32 sndType = -1;
+    switch (wepCategory) {
+    case nWeapon::SHIELD:
+    case nWeapon::DAGGER:
+        sndType = 0;
+        break;
+    case nWeapon::SWORD:
+    case nWeapon::SHIELD_L:
+        sndType = 1;
+        break;
+    case nWeapon::GSWORD:
+    case nWeapon::LANCE:
+        sndType = 2;
+        break;
+    case nWeapon::MACE:
+    case nWeapon::BOW:
+    case nWeapon::GUN:
+    case nWeapon::BOW_MG:
+    case nWeapon::WAND:
+    case nWeapon::WAND_DX:
+        sndType = 3;
+        break;
+    }
+    if (sndType == -1 || enchantType < 2 || enchantType > 6) {
+        return 0xffffffff;
+    }
+    u32 index = sndType * 10;
+    u32 sndEnchantType = 0;
+    switch (enchantType) {
+    case 3:
+        sndEnchantType = 1;
+        break;
+    case 4:
+        sndEnchantType = 2;
+        break;
+    case 5:
+        sndEnchantType = 3;
+        break;
+    case 6:
+        sndEnchantType = 4;
+        break;
+    }
+    index += lrType;
+    index += sndEnchantType * 2;
+    return reqTable[index];
+}
+
+inline rSoundRequest* sSoundExt::getHitSePlAddSrqResource() {
+    return mprHitSePlAddRequest;
+}
+
+inline f32 sSoundExt::getOptVolume(u32 category, u32 item) {
+    return mLocalVolume[category][item];
+}
+
+inline void sSoundExt::init() {
+    setSpeakerAngle51(45.0f, 135.0f);
+    mListenerMode = LISTENER_MODE_SCREEN;
+    mSeMasterVolume = getSeMasterVolume(VOLUME_MODE_FLOAT);
+    mBgmMasterVolume = getBgmMasterVolume(VOLUME_MODE_FLOAT);
+    mEnvMasterVolume = getEnvMasterVolume(VOLUME_MODE_FLOAT);
+    mVoiceMasterVolume = getVoiceMasterVolume(VOLUME_MODE_FLOAT);
+    mSystemMasterVolume = getSystemMasterVolume(VOLUME_MODE_FLOAT);
+    for (u32 j = 0; j < OPT_CATEGORY_NUM; j++) {
+        for (u32 i = 0; i < 8; i++) {
+            mLocalVolume[j][i] = 1.0f;
+        }
+    }
+    memset(mEqLength, 0, sizeof(mEqLength));
+    mprStageBgmRequest = nullptr;
+    mStageSplitAreaResource.setAutoDelete(true);
+    mprHmParamOfs = nullptr;
+    mprShlJobShareRequest = nullptr;
+    mprEnemyShareRequest = nullptr;
+    mprGameBuffRequest = nullptr;
+    mprMagicRequest = nullptr;
+    mprFsmEvBgmRequest = nullptr;
+    mprBattleBgmRequest = nullptr;
+    for (u32 i = 0; i < 12; i++) {
+        mprHitSeRequest[i] = nullptr;
+    }
+    mprHitSePlAddRequest = nullptr;
+    for (u32 i = 0; i < 15; i++) {
+        mprHitInfoResource[i] = nullptr;
+    }
+    for (u32 i = 0; i < 3; i++) {
+        mprHitInfoEmResource[i] = nullptr;
+    }
+    for (u32 i = 0; i < sizeof(mprArmorSeRequest) / sizeof(mprArmorSeRequest[0]); i++) {
+        mprArmorSeRequest[i] = nullptr;
+    }
+    mprEnchantRequest = nullptr;
+    mprHitEnchantRequest = nullptr;
+    initNoStopStream();
+    mprOptionData = nullptr;
+}
+
+inline void sSoundExt::moveSubMixer() {
+    if (mpSoundSubMixer != nullptr) {
+        mpSoundSubMixer->move();
+    }
+}
+
+inline void sSoundExt::moveVolume() {
+    moveVolumeCtrl();
+}
+
+inline bool sSoundExt::searchOptionChannel(u32& category, u32& item, s32 channel) {
+    if (mprOptionData) {
+        u32 list = mprOptionData->getDataNum();
+        for (u32 i = 0; i < list; i++) {
+            cSoundOptData* pData = mprOptionData->getData(i);
+            if (pData) {
+                for (u32 j = 0; j < cSoundOptData::CHANNEL_MAX; j++) {
+                    if (pData->getChannel(j) == channel) {
+                        category = pData->mCategory;
+                        item = pData->mItem;
+                        return true;
+                    }
+                }
+            }
+        }
+    }
+    return false;
+}
+
+inline void sSoundExt::cNonStopStream::setStreamRequest(rSoundStreamRequest* pRequest, const MtDTI* pdti) {
+    // unproven
+    mpNoStopStream = pRequest;
+    mpNoStopStreamDTI = pdti;
+}
+
+inline u32 sSoundExt::cVoiceRequest::getPrio() {
+    return mPrio;
+}
+
+inline void sSoundExt::cVoiceRequest::setHandle(u32 handle) {
+    mHandleId = handle;
+}
+
+inline void sSoundExt::cVoiceRequest::setPrio(u32 prio) {
+    mPrio = prio;
+}
+
+inline void sSoundExt::cVoiceRequest::setReqNo(u32 reqNo) {
+    mReqNo = reqNo;
+}
+
+inline void sSoundExt::cVoiceRequest::setResource(rSoundStreamRequest* pResource) {
+    pResource->addRef();
+    mpResource = pResource;
+}
+
+inline void sSoundExt::cVoiceRequest::setStatus(u32 status) {
+    mStatus = status;
+}
+
+inline void sSoundExt::cVoiceRequest::setThisId(uintptr thisId) {
+    mThisId = thisId;
+}
+
+inline void sSoundExt::cVoiceRequest::setVoiceType(u32 voiceType) {
+    mVoiceType = voiceType;
+}
 
 inline void* cSplitBgm::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cSplitBgm::DTI)->memAlloc(sz, align, ::cSplitBgm::DTI.::MtDTI::getID());

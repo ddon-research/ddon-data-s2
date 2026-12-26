@@ -152,3 +152,12 @@ inline u32 nInputText::cUnicodeString::getIndex() const {
 inline u32 nInputText::cUnicodeString::getSelectIndex() const {
     return this->mSelectIndex;
 }
+
+inline u32 nInputText::cUnicodeString::moveTop() {
+    mIndex = 0;
+    return mIndex;
+}
+
+inline nInputText::cUnicodeString::operator wchar_t *() {
+    return mBuffer;
+}

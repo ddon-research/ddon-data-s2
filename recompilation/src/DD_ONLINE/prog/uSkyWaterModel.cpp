@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uSkyWaterModel.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtColor.h"
@@ -17,6 +18,9 @@
 #include "../../XFramework/nDrawMaterial.h"
 #include "../../XFramework/nDrawScene.h"
 #include "../../XFramework/nDrawTexture.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/rModel.h"
 #include "../../XFramework/sRender.h"
 #include "sRenderExt.h"
@@ -63,13 +67,40 @@ void uSkyWaterModel::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mDiffuseScaleMin", &mDiffuseScaleMin, 0u, 0u);
 }
 
-__attribute__((weak)) void uSkyWaterModel::move() {
-    DDON_STUB("uSkyWaterModel::move")
-    /* stub */
+void uSkyWaterModel::move() {
+    uScrBaseModel::move();
+    requestCommandCacheOff();
+    if (mUseOriginalColor || sWeatherManager::getInstance() == nullptr) {
+        return;
+    }
+    mAlbedoColor = MtVector3::One;
+    mSpecularColor = MtVector3::One;
+    if (mUseSkyColor) {
+        mSunColor = sWeatherManager::getInstance()->getSunScatteredColorWater();
+        mSunColor *= mSunColorScale;
+        MtColorF rgb(mSunColor.x, mSunColor.y, mSunColor.z);
+        MtColorHLS hls(rgb);
+        hls.s *= mSaturationScale;
+        rgb = hls.toRGB();
+        mSunColor.x = rgb.r;
+        mSunColor.y = rgb.g;
+        mSunColor.z = rgb.b;
+        mSunColor *= mIntensityScale;
+        mAmbColor = sWeatherManager::getInstance()->getSunAmbientColorWater();
+        mDiffuseScale = mSunColor + mAmbColor;
+        if (mDiffuseScale.x < mDiffuseScaleMin.x) {
+            mDiffuseScale.x = mDiffuseScaleMin.x;
+        }
+        if (mDiffuseScale.y < mDiffuseScaleMin.y) {
+            mDiffuseScale.y = mDiffuseScaleMin.y;
+        }
+        if (mDiffuseScale.z < mDiffuseScaleMin.z) {
+            mDiffuseScale.z = mDiffuseScaleMin.z;
+        }
+    }
 }
 
 void uSkyWaterModel::moveAfter() {
-    // Approximate from the ELF
     this->uScrBaseModel::moveAfter();
     if (mMaterialNum != 0) {
         u32 v0_0 = mMaterialNum;
@@ -99,7 +130,7 @@ bool uSkyWaterModel::isPrioAttrTransparency(cDraw* pDraw) {
     unsigned long t1 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(pDraw) + 560);
     bool t2 = static_cast<sRenderExt*>(sRender::getInstance())->isEnablePrioAttrExpand();
     if (t2) {
-        return t0 || (!t0 && (((t1 & 31ul) ^ 16ul) == 0));
+        return t0 || (!t0 && ((pDraw->mContext.pass ^ 16u) == 0));
     } else {
         return t0;
     }

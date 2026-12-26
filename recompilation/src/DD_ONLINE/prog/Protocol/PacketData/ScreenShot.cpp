@@ -18,7 +18,7 @@ void* CDataScreenShotCategory::operator new(size_t sz, u32 align) {
     return CDataScreenShotCategory::getAllocator()->memAlloc(sz, align, CDataScreenShotCategory::DTI.getID());
 }
 
-__attribute__((weak)) void CDataScreenShotCategory::operator delete(void* p_addr) {
+void CDataScreenShotCategory::operator delete(void* p_addr) {
     CDataScreenShotCategory::getAllocator()->memFree(p_addr);
 }
 

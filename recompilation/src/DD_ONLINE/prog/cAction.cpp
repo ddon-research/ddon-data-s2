@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cAction.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
@@ -12,6 +13,9 @@
 #include "cpActionRequest.h"
 #include "cpPivotCtrl.h"
 #include "cpStateManager.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "uControl.h"
 #include "uDDOModel.h"
 #include "../../XFramework/uModel.h"
@@ -76,7 +80,7 @@ void cAction::init() {
     }
 }
 
-__attribute__((weak)) void cAction::move() {
+void cAction::move() {
 }
 
 void cAction::final() {
@@ -89,7 +93,7 @@ void cAction::final() {
     mpModel->mpPivotCtrl->setActive(false);
 }
 
-__attribute__((weak)) void cAction::moveAfter() {
+void cAction::moveAfter() {
 }
 
 bool cAction::checkInit() {
@@ -108,7 +112,7 @@ bool cAction::checkMoveAfter() {
     return true;
 }
 
-__attribute__((weak)) void cAction::createProperty(MtPropertyList& s) {
+void cAction::createProperty(MtPropertyList& s) {
 }
 
 void cAction::setEndAction(u32 ActNo) {
@@ -160,9 +164,33 @@ void cAction::endActionNoSend() {
     mpActMgr->endActionNoSend();
 }
 
-__attribute__((weak)) bool cAction::isActionMotionEnd(MOT_TYPE type) {
-    DDON_STUB("cAction::isActionMotionEnd")
-    return {};
+bool cAction::isActionMotionEnd(MOT_TYPE type) {
+    // Approximate from the ELF
+    uDDOModel* v0_0 = mpModel;
+    if (v0_0 == nullptr) {
+        return false;
+    }
+    uDDOModel* v2_0;
+    if (!v0_0->isEnable()) {
+        v2_0 = v0_0;
+    } else {
+        if (!v0_0->mMotion[static_cast<unsigned int>(type)].isMotionNextEnd()) {
+            if (mpModel == nullptr) {
+                return false;
+            } else {
+                v2_0 = mpModel;
+            }
+        } else {
+            return true;
+        }
+    }
+    if (!v2_0->isEnable()) {
+        return false;
+    }
+    if (static_cast<int>(v2_0->mMotion[static_cast<unsigned int>(type)].mSequence[0]) > -1) {
+        return false;
+    }
+    return true;
 }
 
 inline cAction::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

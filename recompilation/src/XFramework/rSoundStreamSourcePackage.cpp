@@ -10,6 +10,7 @@
 #include "../MT/MtObject.h"
 #include "../MT/MtStream.h"
 #include "../MT/MtSynchronize.h"
+#include "../generated/shared/nSound.constants.h"
 #include "rSoundSource.h"
 #include "rSoundSourcePS4_h.h"
 #include "sResource.h"
@@ -51,10 +52,6 @@ MT_CTSTR rSoundStreamSourcePackage::getExt() const {
     return "sspr";
 }
 
-inline rSoundStreamSourcePackage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rSoundStreamSourcePackage::MyDTI rSoundStreamSourcePackage::DTI("rSoundStreamSourcePackage", &::rSoundSource::DTI, 320ul, 0u, 0u);
-
 MtObject* rSoundStreamSourcePackage::MyDTI::newInstance() const {
     return new (16u) rSoundStreamSourcePackage;
 }
@@ -80,12 +77,21 @@ u32 rSoundStreamSourcePackage::PackageFile::seek(s32 offset, MtStream::SEEK_ORIG
     return this->MtFileStream::seek(static_cast<s32>(offset + mOffset), origin);
 }
 
+MtObject* rSoundStreamSourcePackage::PackageFile::MyDTI::newInstance() const {
+    // workaround
+    return new (MtMemoryAllocator::getAllocator(PackageFile::DTI)->memAlloc(sizeof(PackageFile), 16u, PackageFile::DTI.getID())) PackageFile;
+}
+
 inline rSoundStreamSourcePackage::PackageFile::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 rSoundStreamSourcePackage::PackageFile::MyDTI rSoundStreamSourcePackage::PackageFile::DTI("rSoundStreamSourcePackage::PackageFile", &::MtFileStream::DTI, 1120ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* rSoundStreamSourcePackage::PackageFile::MyDTI::newInstance() const {
-    DDON_STUB("rSoundStreamSourcePackage::PackageFile::MyDTI::newInstance")
-    return nullptr;
+inline rSoundStreamSourcePackage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rSoundStreamSourcePackage::MyDTI rSoundStreamSourcePackage::DTI("rSoundStreamSourcePackage", &::rSoundSource::DTI, 320ul, 0u, 0u);
+
+inline rSoundStreamSourcePackage::PackageFile::PackageFile() {
+    mLength = 0;
+    mOffset = 0;
 }
 

@@ -26,13 +26,19 @@ class cContextInstHm;
 class cCycleQuestManagerBase;
 class cCycleQuestSubCategoryManager;
 class cEndContentsManager;
+class cQuestDeliverManager;
 class cQuestSyncDataManager;
 class cQuestTask;
+class cTalkStateCycle;
+class cTalkStateCycleSelect;
+class cTalkStateQuest;
+class cTalkStateStartFlow;
 namespace nMarker { class cMarkerInfo; }
 class rGUIMessage;
 class sQuestManagerExt;
 class sTalkManager;
 class uGUIAreaMaster;
+class uGUIPopRmcQuestInfo;
 class uGUIQuestList;
 
 namespace nQuest {
@@ -589,6 +595,11 @@ namespace nQuest {
         friend class ::cCycleQuestManagerBase;
         friend class ::cCycleQuestSubCategoryManager;
         friend class ::cQuestSyncDataManager;
+        friend class ::cTalkStateCycle;
+        friend class ::cTalkStateCycleSelect;
+        friend class ::cTalkStateQuest;
+        friend class ::cTalkStateStartFlow;
+        friend class nQuest::cCycleContentsSituationInfo;
         friend class nQuest::cEndContentsGroupQuestInfo;
         friend class nQuest::cGUIActiveData;
         friend class nQuest::cGUIAreaMasterData;
@@ -624,6 +635,7 @@ namespace nQuest {
     {
         friend class ::cCycleQuestManagerBase;
         friend class ::cEndContentsManager;
+        friend class nQuest::cCycleContentsSituationInfo;
         friend class nQuest::cEndContentsGroupQuestInfo;
         friend class nQuest::cGUIInfoData;
         friend class nQuest::cGUIListData;
@@ -993,6 +1005,7 @@ namespace nQuest {
 
     class cQuestDeliveredInfo : public nQuest::cQuestInfoBase
     {
+        friend class ::cQuestDeliverManager;
     public:
         class MyDTI;
     public:
@@ -1095,6 +1108,7 @@ namespace nQuest {
 
     class cCycleContentsPersonalRankInfo : public nQuest::cQuestInfoBase
     {
+        friend class nQuest::cCycleContentsInfo;
     public:
         enum
         {
@@ -1226,6 +1240,8 @@ namespace nQuest {
 
     class cGUINewspaperSetQuestMonsterInfo : public nQuest::cQuestInfoBase
     {
+        friend class nQuest::cGUINewspaperSetQuestInfo;
+        friend class nQuest::cGUINewspaperSetQuestInfoList;
     public:
         class MyDTI;
     public:
@@ -1300,6 +1316,8 @@ namespace nQuest {
 
     class cGUINewspaperSetQuestInfo : public nQuest::cQuestInfoBase
     {
+        friend class nQuest::cGUINewspaperSetQuestInfoList;
+        friend class ::sQuestManagerExt;
     public:
         class MyDTI;
     public:
@@ -1418,6 +1436,7 @@ namespace nQuest {
 
     class cGUINewspaperSetQuestOpenDateInfo : public nQuest::cGUINewspaperSetQuestInfo
     {
+        friend class ::sQuestManagerExt;
     public:
         class MyDTI;
     public:
@@ -1968,6 +1987,7 @@ namespace nQuest {
 
     class cGUIInfoData : public nQuest::cQuestInfoBase
     {
+        friend class ::uGUIPopRmcQuestInfo;
     public:
         class MyDTI;
     public:
@@ -2603,10 +2623,6 @@ namespace nQuest {
 }  // namespace nQuest
 
 namespace nQuest {
-extern const nQuest::QUEST_TYPE cycleContentTypeTbl[2];
-}
-
-namespace nQuest {
 extern const nQuest::SCHEDULE_ID INVALID_SCHEDULE_ID;
 }
 
@@ -2914,9 +2930,30 @@ inline bool nQuest::cPartyBonusInfo::hasReceived() const {
     return this->mHasReceived;
 }
 
+inline u32 nQuest::cGUINewspaperSetQuestInfoList::getOverBaseLevel() const {
+    return this->mOverBaseLevel;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline nQuest::cCycleContentsPersonalRankInfo::cCycleContentsPersonalRankInfo() : mContentType(0), mRank(0), mScore(0), mUpdateTime(2014, 5, 16, 4, 0, 0) {
+}
+
+inline MtTime nQuest::cCycleContentsPersonalRankInfo::getUpdateTime() const {
+    return mUpdateTime;
+}
+
+inline nQuest::cGUIListData::cGUIListData() : mScheduleId(::nQuest::INVALID_SCHEDULE_ID) {
+}
+
+inline u32 nQuest::cOrderCondition::getConditionParam1() const {
+    return mConditionParam1;
+}
+
+inline nQuest::cPartyBonusInfo::cPartyBonusInfo() : mQuestId(::nQuest::INVALID_QUEST_ID), mScheduleId(::nQuest::INVALID_SCHEDULE_ID), mGoldRatio(100), mExpRatio(100), mRimRatio(100), mAreaPointRatio(100), mOrbNum(0), mHasReceived(false) {
+}
 
 inline void nQuest::cQuestInfoBase::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nQuest::cQuestInfoBase::DTI)->memFree(p_addr);
@@ -2924,6 +2961,10 @@ inline void nQuest::cQuestInfoBase::operator delete(void* p_addr) {
 
 inline MtAllocator* nQuest::cOrderCondition::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nQuest::cOrderCondition::DTI);
+}
+
+inline void nQuest::cOrderCondition::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nQuest::cOrderCondition::DTI)->memFree(p_addr);
 }
 
 inline void* nQuest::cRepeatBonus::operator new(size_t sz, u32 align) {
@@ -2940,6 +2981,10 @@ inline void* nQuest::cRewardData::operator new(size_t sz, u32 align) {
 
 inline void nQuest::cRewardData::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nQuest::cRewardData::DTI)->memFree(p_addr);
+}
+
+inline void* nQuest::cFixRewardData::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nQuest::cFixRewardData::DTI)->memAlloc(sz, align, ::nQuest::cFixRewardData::DTI.::MtDTI::getID());
 }
 
 inline void nQuest::cFixRewardData::operator delete(void* p_addr) {
@@ -2992,6 +3037,10 @@ inline void nQuest::cQuestMarker::operator delete(void* p_addr) {
 
 inline MtAllocator* nQuest::cCycleContentsPersonalRankInfo::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nQuest::cCycleContentsPersonalRankInfo::DTI);
+}
+
+inline void nQuest::cCycleContentsPersonalRankInfo::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nQuest::cCycleContentsPersonalRankInfo::DTI)->memFree(p_addr);
 }
 
 inline MtAllocator* nQuest::cCycleContentsInfo::getAllocator() {
@@ -3070,6 +3119,10 @@ inline void* nQuest::cCycleContentsRankingInfo::operator new(size_t sz, u32 alig
     return ::MtMemoryAllocator::getAllocator(::nQuest::cCycleContentsRankingInfo::DTI)->memAlloc(sz, align, ::nQuest::cCycleContentsRankingInfo::DTI.::MtDTI::getID());
 }
 
+inline void nQuest::cCycleContentsRankingInfo::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nQuest::cCycleContentsRankingInfo::DTI)->memFree(p_addr);
+}
+
 inline void* nQuest::cCycleContentsRankingRewardInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nQuest::cCycleContentsRankingRewardInfo::DTI)->memAlloc(sz, align, ::nQuest::cCycleContentsRankingRewardInfo::DTI.::MtDTI::getID());
 }
@@ -3114,8 +3167,16 @@ inline MtAllocator* nQuest::cGUIListData::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nQuest::cGUIListData::DTI);
 }
 
+inline void nQuest::cGUIListData::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nQuest::cGUIListData::DTI)->memFree(p_addr);
+}
+
 inline void* nQuest::cGUIInfoData::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nQuest::cGUIInfoData::DTI)->memAlloc(sz, align, ::nQuest::cGUIInfoData::DTI.::MtDTI::getID());
+}
+
+inline void nQuest::cGUIInfoData::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nQuest::cGUIInfoData::DTI)->memFree(p_addr);
 }
 
 inline MtAllocator* nQuest::cGUIBoardData::getAllocator() {
@@ -3144,6 +3205,10 @@ inline void nQuest::cGUIEventBoardData::operator delete(void* p_addr) {
 
 inline MtAllocator* nQuest::cGUIAreaMasterData::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nQuest::cGUIAreaMasterData::DTI);
+}
+
+inline void nQuest::cGUIAreaMasterData::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nQuest::cGUIAreaMasterData::DTI)->memFree(p_addr);
 }
 
 inline MtAllocator* nQuest::cGUIActiveData::getAllocator() {

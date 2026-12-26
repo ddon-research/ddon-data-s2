@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include <ymath.h>
 #include "cSetInfoCoord.h"
 #include "../../MT/MtDTI.h"
@@ -14,6 +15,9 @@
 #include "cSetInfo.h"
 #include "../../XFramework/cUnit.h"
 #include "../../generated/shared/nDDOIO.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "sWorldOffset.h"
 #include "uControl.h"
 #include "../../XFramework/uCoord.h"
@@ -26,19 +30,19 @@ const MtDTI& cSetInfoCoord::getDTI() const {
 }
 
 cSetInfoCoord::cSetInfoCoord() {
-        this->mPosition.x = 0.0f;
-        this->mPosition.y = 0.0f;
-        this->mPosition.z = 0.0f;
-        this->mAngle.x = 0.0f;
-        this->mAngle.y = 0.0f;
-        this->mAngle.z = 0.0f;
-        this->mScale.x = 1.0f;
-        this->mScale.y = 1.0f;
-        this->mScale.z = 1.0f;
-        this->mUnitID = -1;
-        this->mAreaHitNo = -1;
-        this->mVersion = 0;
-        this->mTblIndex = -1;
+    this->mPosition.x = 0.0f;
+    this->mPosition.y = 0.0f;
+    this->mPosition.z = 0.0f;
+    this->mAngle.x = 0.0f;
+    this->mAngle.y = 0.0f;
+    this->mAngle.z = 0.0f;
+    this->mScale.x = 1.0f;
+    this->mScale.y = 1.0f;
+    this->mScale.z = 1.0f;
+    this->mUnitID = -1;
+    this->mAreaHitNo = -1;
+    this->mVersion = 0;
+    this->mTblIndex = -1;
 }
 
 cSetInfoCoord::~cSetInfoCoord() {
@@ -56,31 +60,31 @@ void cSetInfoCoord::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_MATRIX, "Matrix", reinterpret_cast<MT_MFUNC>(&::cSetInfoCoord::getMatrix), reinterpret_cast<MT_MFUNC>(&::cSetInfoCoord::setMatrix), 130u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
 }
 
-__attribute__((weak)) bool cSetInfoCoord::load(MtDataReader& r) {
-        char t0[256];
-        r.readString(t0, 256u);
-        mName = t0;
-        mUnitID = r.readS32();
-        MtVector3 pos;
-        MtVector3 angle;
-        MtVector3 scale;
-        pos = r.readV3();
-        angle = r.readV3();
-        scale = r.readV3();
-        mPosition.x = pos.x;
-        mPosition.y = pos.y;
-        mPosition.z = pos.z;
-        mAngle.x = angle.x;
-        mAngle.y = angle.y;
-        mAngle.z = angle.z;
-        mScale.x = scale.x;
-        mScale.y = scale.y;
-        mScale.z = scale.z;
-        mAreaHitNo = r.readS32();
-        return true;
+bool cSetInfoCoord::load(MtDataReader& r) {
+    char t0[256];
+    r.readString(t0, 256u);
+    mName = t0;
+    mUnitID = r.readS32();
+    MtVector3 pos;
+    MtVector3 angle;
+    MtVector3 scale;
+    pos = r.readV3();
+    angle = r.readV3();
+    scale = r.readV3();
+    mPosition.x = pos.x;
+    mPosition.y = pos.y;
+    mPosition.z = pos.z;
+    mAngle.x = angle.x;
+    mAngle.y = angle.y;
+    mAngle.z = angle.z;
+    mScale.x = scale.x;
+    mScale.y = scale.y;
+    mScale.z = scale.z;
+    mAreaHitNo = r.readS32();
+    return true;
 }
 
-__attribute__((weak)) bool cSetInfoCoord::save(MtDataWriter& w) {
+bool cSetInfoCoord::save(MtDataWriter& w) {
     nDDOIO::writeData(w, mName);
     nDDOIO::writeData(w, mUnitID);
     MtVector3 pos(mPosition.x, mPosition.y, mPosition.z);
@@ -93,7 +97,7 @@ __attribute__((weak)) bool cSetInfoCoord::save(MtDataWriter& w) {
     return true;
 }
 
-__attribute__((weak)) void cSetInfoCoord::createToolProperty(MtPropertyList& s) {
+void cSetInfoCoord::createToolProperty(MtPropertyList& s) {
 }
 
 MtUI* cSetInfoCoord::createUI(MtProperty& prop) {
@@ -114,7 +118,7 @@ MT_CTSTR cSetInfoCoord::getcSetName() const {
     return mName.ptr();
 }
 
-__attribute__((weak)) void cSetInfoCoord::setcSetName(const MtString& name) {
+void cSetInfoCoord::setcSetName(const MtString& name) {
     mName = name;
 }
 
@@ -141,9 +145,9 @@ __attribute__((weak)) MtMatrix cSetInfoCoord::getMatrix() {
     __builtin_unreachable();
 }
 
-__attribute__((weak)) void cSetInfoCoord::setMatrix(MtMatrix& mat) {
-    DDON_STUB("cSetInfoCoord::setMatrix")
-    /* stub */
+void cSetInfoCoord::setMatrix(MtMatrix& mat) {
+    mPosition = MtVector3(mat.m[3]);
+    mAngle = mat.eulerAngleZXY();
 }
 
 MtVector3 cSetInfoCoord::getPositionForProperty() const {
@@ -196,7 +200,6 @@ inline cSetInfoCoord::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 cSetInfoCoord::MyDTI cSetInfoCoord::DTI("cSetInfoCoord", &::cSetInfo::DTI, 72ul, 0u, 0u);
 
 MtObject* cSetInfoCoord::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cSetInfoCoord;
 }
 

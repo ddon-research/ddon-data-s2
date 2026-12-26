@@ -15,6 +15,15 @@
 #define DDON_STUB(name)
 #endif
 
+nNetwork::Callback::Callback() {
+    mBuffering = false;
+    mSmoothing = false;
+    mSelfBuffering = false;
+    mpSession = nullptr;
+    mSelfDelay = 0;
+    mSelfBufferSize = 512;
+}
+
 __attribute__((noinline)) nNetwork::Callback::~Callback() {
     DDON_STUB("nNetwork::Callback::~Callback")
     /* stub */
@@ -77,14 +86,28 @@ __attribute__((weak)) void nNetwork::Callback::begin() {
     /* stub */
 }
 
-__attribute__((weak)) void nNetwork::Callback::move() {
-    DDON_STUB("nNetwork::Callback::move")
-    /* stub */
+void nNetwork::Callback::move() {
+    for (u32 i = 0; i < MAX_NUM_CALLBACK; ++i) {
+        mQueue[i].mRate = (mQueue[i].mRate * 15.0f + mQueue[i].mTotal) * 0.0625f;
+        mQueue[i].mTotal = 0;
+        mQueue[i].mCall = mQueue[i].mRate + static_cast<u32>(mQueue[i].mCount) * 0.0625f + mQueue[i].mCall;
+    }
 }
 
-__attribute__((weak)) bool nNetwork::Callback::shift(nNetwork::Callback::Queue& queue) {
-    DDON_STUB("nNetwork::Callback::shift")
-    return {};
+bool nNetwork::Callback::shift(nNetwork::Callback::Queue& queue) {
+    Header h;
+    u32 length;
+    queue.seek(0, h, length);
+    void* buf = MtMemory::getAllocator(7)->memAlloc(length, 16);
+    if (buf == nullptr) {
+        return false;
+    }
+    queue.shift(buf, length, h);
+    if (mEntry[h.mCallback].mpReceiver != nullptr) {
+        mEntry[h.mCallback].mpReceiver->receive(h.mSrcIndex, buf, length);
+    }
+    MtMemory::getAllocator(7)->memFree(buf);
+    return true;
 }
 
 inline nNetwork::Callback::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -113,7 +136,7 @@ MtObject* nNetwork::Callback::Entry::getClass() {
     }
 }
 
-__attribute__((weak)) void nNetwork::Callback::Entry::setClass(MtObject* pobj) {
+void nNetwork::Callback::Entry::setClass(MtObject* pobj) {
 }
 
 inline nNetwork::Callback::Entry::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -142,7 +165,7 @@ MtObject* nNetwork::Callback::Queue::MyDTI::newInstance() const {
     return new (16u) ::nNetwork::Callback::Queue;
 }
 
-__attribute__((weak)) bool nNetwork::Callback::SelfQueue::push(const void* data_ptr, u32 data_size, const nNetwork::Callback::SelfHeader& header) {
+bool nNetwork::Callback::SelfQueue::push(const void* data_ptr, u32 data_size, const nNetwork::Callback::SelfHeader& header) {
     // workaround
     mCS.lock();
     bool t0 = false;
@@ -154,4 +177,8 @@ __attribute__((weak)) bool nNetwork::Callback::SelfQueue::push(const void* data_
     mCS.unlock();
     return t0;
 }
+
+template bool nNetwork::TransportQueue<nNetwork::Callback::Header, 32>::shift(void*, unsigned int&, nNetwork::Callback::Header&);
+
+template bool nNetwork::TransportQueue<nNetwork::Callback::SelfHeader, 32>::shift(void*, unsigned int&, nNetwork::Callback::SelfHeader&);
 

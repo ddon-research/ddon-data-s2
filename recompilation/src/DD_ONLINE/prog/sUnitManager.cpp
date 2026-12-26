@@ -3,6 +3,7 @@
 #include <_pthread.h>
 #include <stdlib.h>
 #include <string.h>
+#include <system_error>
 #include "sUnitManager.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -17,7 +18,10 @@
 #include "../../XFramework/cUnit.h"
 #include "nCastUtility.h"
 #include "nEnemyID.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nLayout.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/sUnit.h"
 #include "../../XFramework/uBaseModel.h"
 #include "uDDOModel.h"
@@ -27,10 +31,6 @@
 #define DDON_STUB(name)
 #endif
 
-inline cUseComp::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cUseComp::MyDTI cUseComp::DTI("cUseComp", &::MtObject::DTI, 8ul, 0u, 1u);
-
 MtObject* cUseComp::MyDTI::newInstance() const {
     return nullptr;
 }
@@ -39,14 +39,21 @@ const MtDTI& cUseCompEnemy::getDTI() const {
     return cUseCompEnemy::DTI;
 }
 
-__attribute__((weak)) bool cUseCompEnemy::applyInfo(uDDOModel* unit) const {
-    DDON_STUB("cUseCompEnemy::applyInfo")
-    return {};
+bool cUseCompEnemy::applyInfo(uDDOModel* unit) const {
+    if (unit != nullptr) {
+        if (unit->mIsEnemy) {
+            uEnemy* pEnemy = static_cast<uEnemy*>(unit);
+            pEnemy->mEnemyResID = mEnemyEnumID;
+        } else {
+            if (unit->mIsHumanEnemy) {
+                static_cast<uHumanEnemy*>(unit)->setEnemyEnumID(mEnemyEnumID);
+            }
+        }
+        return true;
+    } else {
+        return false;
+    }
 }
-
-inline cUseCompEnemy::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cUseCompEnemy::MyDTI cUseCompEnemy::DTI("cUseCompEnemy", &::cUseComp::DTI, 16ul, 0u, 0u);
 
 MtObject* cUseCompEnemy::MyDTI::newInstance() const {
     return new (16u) cUseCompEnemy;
@@ -57,9 +64,8 @@ const MtDTI& cUseCompNpc::getDTI() const {
 }
 
 bool cUseCompNpc::applyInfo(uDDOModel* unit) const {
-    // Approximate from the ELF
     if (unit != nullptr) {
-        if ((unit->mUnitId & 128u) != 0) {
+        if (unit->mIsNpc) {
             if (mIsCreateLightComp) {
                 unit->mIsLightNpc = true;
             }
@@ -72,10 +78,6 @@ bool cUseCompNpc::applyInfo(uDDOModel* unit) const {
     return false;
 }
 
-inline cUseCompNpc::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cUseCompNpc::MyDTI cUseCompNpc::DTI("cUseCompNpc", &::cUseComp::DTI, 16ul, 0u, 0u);
-
 MtObject* cUseCompNpc::MyDTI::newInstance() const {
     return new (16u) cUseCompNpc;
 }
@@ -85,12 +87,23 @@ const MtDTI& sUnitManager::getDTI() const {
 }
 
 sUnitManager::sUnitManager() {
-    DDON_STUB("sUnitManager::sUnitManager")
-    /* stub */
+    mRefArray.mpArray = nullptr;
+    mRefArray.mBufsiz = 0u;
+    mRefArray.mLength = 0u;
+    mAddArray.mpArray = nullptr;
+    mAddArray.mBufsiz = 0u;
+    mAddArray.mLength = 0u;
+    mDelArray.mpArray = nullptr;
+    mDelArray.mBufsiz = 0u;
+    mDelArray.mLength = 0u;
+    mbModify = false;
+    mLODDistData.mpArray = nullptr;
+    mLODDistData.mBufsiz = 0u;
+    mLODDistData.mLength = 0u;
+    mThreadSafe = true;
 }
 
-__attribute__((noinline)) sUnitManager::~sUnitManager() {
-    // Approximate from the ELF
+sUnitManager::~sUnitManager() {
     if (mLODDistData.mLength != 0) {
         u32 v0_0 = mLODDistData.mLength;
         unsigned int i0_3 = 0;
@@ -169,6 +182,7 @@ void sUnitManager::clear() {
             if (i0_3 < v0_0) {
                 MtObject* t0 = mRefArray.getBuffer()[static_cast<int>(i0_3)];
                 if (t0 != nullptr) {
+                    uBaseModel* p = static_cast<uBaseModel*>(t0);
                     returnTicket(static_cast<cUnit*>(t0)->getUnitParam());
                     *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t0) + 17) = (*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t0) + 17)) & 223;
                     static_cast<uBaseModel*>(t0)->kill();
@@ -281,13 +295,112 @@ __attribute__((weak)) estUnitType<uBaseModel, void> sUnitManager::createUnit(con
     __builtin_unreachable();
 }
 
-__attribute__((weak)) void sUnitManager::releaseUnit(uBaseModel* p) {
-    DDON_STUB("sUnitManager::releaseUnit")
-    /* stub */
+void sUnitManager::releaseUnit(uBaseModel* p) {
+    if (p == nullptr) {
+        return;
+    } else {
+        u32 v0_0 = mRefArray.mLength;
+        if (v0_0 != 0) {
+            MtObject* * v0_2 = mRefArray.mpArray;
+            unsigned int i0_1 = 0;
+            for (;;) {
+                if (p == v0_2[i0_1]) {
+                    break;
+                } else {
+                    if ((i0_1 + 1u) < v0_0) {
+                        i0_1 = i0_1 + 1u;
+                    } else {
+                        goto region_869874;
+                    }
+                }
+            }
+            if (i0_1 != 0xFFFFFFFFu) {
+                goto region_8698ab;
+            }
+        }
+    }
+    region_869874:;
+    u32 v3_0;
+    v3_0 = mAddArray.mLength;
+    if (v3_0 == 0) {
+        return;
+    } else {
+        MtObject* * v3_2 = mAddArray.mpArray;
+        unsigned int i3_1 = 0;
+        for (;;) {
+            if (p != v3_2[i3_1]) {
+                if ((i3_1 + 1u) >= v3_0) {
+                    return;
+                } else {
+                    i3_1 = i3_1 + 1u;
+                }
+            } else {
+                break;
+            }
+        }
+        if (i3_1 == 0xFFFFFFFFu) {
+            return;
+        }
+    }
+    region_8698ab:;
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+            goto region_8699d4;
+        }
+    }
+    u32 v7_0;
+    v7_0 = mDelArray.mLength;
+    if (v7_0 != 0) {
+        MtObject* * v7_2 = mDelArray.mpArray;
+        unsigned int i7_1 = 0;
+        for (;;) {
+            if (p == v7_2[i7_1]) {
+                break;
+            } else {
+                if ((i7_1 + 1u) < v7_0) {
+                    i7_1 = i7_1 + 1u;
+                } else {
+                    goto region_8698f8;
+                }
+            }
+        }
+        if (i7_1 != 0xFFFFFFFFu) {
+            goto region_8699ac;
+        }
+    }
+    region_8698f8:;
+    returnTicket(p->getUnitParam());
+    u32 t0;
+    t0 = mDelArray.mLength;
+    u32 t1;
+    t1 = mDelArray.mBufsiz;
+    if (t0 < t1) {
+        mDelArray.mLength = t0 + 1u;
+        mDelArray.mpArray[t0] = static_cast<MtObject*>(p);
+    } else {
+        void* t2 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(t1 + 32u) * 8, 16u);
+        memset(t2, 0, static_cast<size_t>(t1 + 32u) * 8);
+        memcpy(t2, static_cast<const void*>(mDelArray.mpArray), static_cast<size_t>(mDelArray.mLength) * 8);
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mDelArray.mpArray));
+        mDelArray.mpArray = static_cast<MtObject* *>(t2);
+        mDelArray.mBufsiz = t1 + 32u;
+        u32 t3 = mDelArray.mLength;
+        mDelArray.mLength = t3 + 1u;
+        mDelArray.mpArray[t3] = static_cast<MtObject*>(p);
+    }
+    region_8699ac:;
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexUnlock(&mCS.mCSection) == 0) {
+            return;
+        }
+    } else {
+        return;
+    }
+    region_8699d4:;
+    abort();
 }
 
 void sUnitManager::releaseUnit(u32 uniqId) {
-    // Approximate from the ELF
     uBaseModel* p = getLayoutUnit(uniqId);
     if (p != nullptr) {
         if (mThreadSafe || (cSystem::mJobSafe)) {
@@ -372,8 +485,7 @@ void sUnitManager::releaseUnit(u32 uniqId) {
     }
 }
 
-__attribute__((weak)) void sUnitManager::releaseUnitAll() {
-    // Approximate from the ELF
+void sUnitManager::releaseUnitAll() {
     update();
     u32 num = mRefArray.mLength;
     if (num != 0) {
@@ -409,15 +521,15 @@ __attribute__((weak)) void sUnitManager::releaseUnitAll() {
 }
 
 uBaseModel* sUnitManager::getLayoutUnit(u32 uid) {
-    // Approximate from the ELF
     u32 num = mRefArray.mLength;
     if (num != 0) {
         MtObject* * v0_1 = mRefArray.getBuffer();
         for (unsigned int i0_2 = 0;;) {
-            if (v0_1[static_cast<int>(i0_2)] != nullptr) {
-                if ((((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_1[static_cast<int>(i0_2)]) + 16)) & 7u) - 1u) <= 1u) {
-                    if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_1[static_cast<int>(i0_2)]) + 12)) == uid) {
-                        return static_cast<uBaseModel*>(v0_1[static_cast<int>(i0_2)]);
+            uBaseModel* p = static_cast<uBaseModel*>(v0_1[static_cast<int>(i0_2)]);
+            if (p != nullptr) {
+                if (p->isEnable()) {
+                    if (p->mUnitParam == uid) {
+                        return p;
                     }
                 }
             }
@@ -440,10 +552,11 @@ uBaseModel* sUnitManager::getLayoutUnit(u32 uid) {
         MtObject* * v3_2 = mAddArray.getBuffer();
         num = mAddArray.mLength;
         for (unsigned int i3_1 = 0;;) {
-            if (v3_2[static_cast<int>(i3_1)] != nullptr) {
-                if ((((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v3_2[static_cast<int>(i3_1)]) + 16)) & 7u) - 1u) <= 1u) {
-                    if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v3_2[static_cast<int>(i3_1)]) + 12)) == uid) {
-                        v5_3 = v3_2[static_cast<int>(i3_1)];
+            uBaseModel* p = static_cast<uBaseModel*>(v3_2[static_cast<int>(i3_1)]);
+            if (p != nullptr) {
+                if (p->isEnable()) {
+                    if (p->mUnitParam == uid) {
+                        v5_3 = p;
                         break;
                     }
                 }
@@ -477,9 +590,12 @@ bool sUnitManager::isEnableUnit(uBaseModel* pUnit) {
     }
 }
 
-__attribute__((weak)) void sUnitManager::createLodDistData() {
-    DDON_STUB("sUnitManager::createLodDistData")
-    /* stub */
+void sUnitManager::createLodDistData() {
+    mLODDistData.deleteAll(true);
+    for (u32 i = 0; i < getLodDistDataKindNum(); i++) {
+        MtVector2 DistParam = getLosDistDataParam(i);
+        mLODDistData.add(new (16u) cLODDistData(DistParam.x, DistParam.y, this));
+    }
 }
 
 u32 sUnitManager::getLodDistDataKindNum() {
@@ -497,10 +613,6 @@ MtVector2 sUnitManager::getLosDistDataParam(u32 num) {
     return result;
 }
 
-inline sUnitManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sUnitManager::MyDTI sUnitManager::DTI("sUnitManager", &::cSystem::DTI, 160ul, 0u, 1u);
-
 MtObject* sUnitManager::MyDTI::newInstance() const {
     return nullptr;
 }
@@ -512,30 +624,21 @@ const MtDTI& sUnitManager::cLODDistData::getDTI() const {
 static auto ddon_emit_0x01acfbe0 __attribute__((used)) = &sUnitManager::cLODDistData::getLow;
 
 void sUnitManager::cLODDistData::setLow(f32 set) {
-    // Approximate from the ELF
     mLow = set;
     sUnitManager* v0_9 = mpOwner;
     if (v0_9 != nullptr) {
         if (v0_9->mLODDistData.mLength != 0) {
             if (v0_9->mRefArray.mLength != 0) {
-                unsigned int i0_3 = 0;
-                for (f32 v0_10 = set;;) {
-                    unsigned long t0 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(v0_9) + 0);
-                    MtObject* * t1 = v0_9->mRefArray.mpArray;
-                    MtObject* t2 = t1[i0_3];
-                    u32 t3 = v0_9->getLodDistDataKind(static_cast<uBaseModel*>(t2));
-                    MtObject* * t4 = v0_9->mLODDistData.mpArray;
-                    MtObject* t5 = t4[t3];
-                    f32 t6 = static_cast<cLODDistData*>(t5)->mLow;
-                    static_cast<uBaseModel*>(t2)->mLODLowDist = t6;
-                    u32 t7 = v0_9->getLodDistDataKind(static_cast<uBaseModel*>(t2));
-                    MtObject* * t8 = v0_9->mLODDistData.mpArray;
-                    MtObject* t9 = t8[t7];
-                    f32 t10 = static_cast<cLODDistData*>(t9)->mMed;
-                    static_cast<uBaseModel*>(t2)->mLODMidDist = t10;
+                for (unsigned int i0_3 = 0;;) {
+                    MtObject* t0 = v0_9->mRefArray.mpArray[i0_3];
+                    u32 t1 = v0_9->getLodDistDataKind(static_cast<uBaseModel*>(t0));
+                    MtObject* * t2 = v0_9->mLODDistData.mpArray;
+                    f32 t3 = static_cast<cLODDistData*>(t2[t1])->mLow;
+                    static_cast<uBaseModel*>(t0)->mLODLowDist = t3;
+                    u32 t4 = v0_9->getLodDistDataKind(static_cast<uBaseModel*>(t0));
+                    static_cast<uBaseModel*>(t0)->mLODMidDist = static_cast<cLODDistData*>(v0_9->mLODDistData.mpArray[t4])->mMed;
                     if ((i0_3 + 1u) < v0_9->mRefArray.mLength) {
                         i0_3 += 1u;
-                        v0_10 = t10;
                     } else {
                         break;
                     }
@@ -548,30 +651,21 @@ void sUnitManager::cLODDistData::setLow(f32 set) {
 static auto ddon_emit_0x01acfbf0 __attribute__((used)) = &sUnitManager::cLODDistData::getMed;
 
 void sUnitManager::cLODDistData::setMed(f32 set) {
-    // Approximate from the ELF
     mMed = set;
     sUnitManager* v0_9 = mpOwner;
     if (v0_9 != nullptr) {
         if (v0_9->mLODDistData.mLength != 0) {
             if (v0_9->mRefArray.mLength != 0) {
-                unsigned int i0_3 = 0;
-                for (f32 v0_10 = set;;) {
-                    unsigned long t0 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(v0_9) + 0);
-                    MtObject* * t1 = v0_9->mRefArray.mpArray;
-                    MtObject* t2 = t1[i0_3];
-                    u32 t3 = v0_9->getLodDistDataKind(static_cast<uBaseModel*>(t2));
-                    MtObject* * t4 = v0_9->mLODDistData.mpArray;
-                    MtObject* t5 = t4[t3];
-                    f32 t6 = static_cast<cLODDistData*>(t5)->mLow;
-                    static_cast<uBaseModel*>(t2)->mLODLowDist = t6;
-                    u32 t7 = v0_9->getLodDistDataKind(static_cast<uBaseModel*>(t2));
-                    MtObject* * t8 = v0_9->mLODDistData.mpArray;
-                    MtObject* t9 = t8[t7];
-                    f32 t10 = static_cast<cLODDistData*>(t9)->mMed;
-                    static_cast<uBaseModel*>(t2)->mLODMidDist = t10;
+                for (unsigned int i0_3 = 0;;) {
+                    MtObject* t0 = v0_9->mRefArray.mpArray[i0_3];
+                    u32 t1 = v0_9->getLodDistDataKind(static_cast<uBaseModel*>(t0));
+                    MtObject* * t2 = v0_9->mLODDistData.mpArray;
+                    f32 t3 = static_cast<cLODDistData*>(t2[t1])->mLow;
+                    static_cast<uBaseModel*>(t0)->mLODLowDist = t3;
+                    u32 t4 = v0_9->getLodDistDataKind(static_cast<uBaseModel*>(t0));
+                    static_cast<uBaseModel*>(t0)->mLODMidDist = static_cast<cLODDistData*>(v0_9->mLODDistData.mpArray[t4])->mMed;
                     if ((i0_3 + 1u) < v0_9->mRefArray.mLength) {
                         i0_3 += 1u;
-                        v0_10 = t10;
                     } else {
                         break;
                     }
@@ -586,13 +680,29 @@ void sUnitManager::cLODDistData::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_F32, "mMed", reinterpret_cast<MT_MFUNC>(&::sUnitManager::cLODDistData::getMed), reinterpret_cast<MT_MFUNC>(&::sUnitManager::cLODDistData::setMed), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
 }
 
-inline sUnitManager::cLODDistData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sUnitManager::cLODDistData::MyDTI sUnitManager::cLODDistData::DTI("sUnitManager::cLODDistData", &::MtObject::DTI, 24ul, 0u, 0u);
-
 MtObject* sUnitManager::cLODDistData::MyDTI::newInstance() const {
     return new (16u) sUnitManager::cLODDistData;
 }
+
+inline cUseComp::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cUseComp::MyDTI cUseComp::DTI("cUseComp", &::MtObject::DTI, 8ul, 0u, 1u);
+
+inline cUseCompNpc::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cUseCompNpc::MyDTI cUseCompNpc::DTI("cUseCompNpc", &::cUseComp::DTI, 16ul, 0u, 0u);
+
+inline cUseCompEnemy::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cUseCompEnemy::MyDTI cUseCompEnemy::DTI("cUseCompEnemy", &::cUseComp::DTI, 16ul, 0u, 0u);
+
+inline sUnitManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sUnitManager::MyDTI sUnitManager::DTI("sUnitManager", &::cSystem::DTI, 160ul, 0u, 1u);
+
+inline sUnitManager::cLODDistData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sUnitManager::cLODDistData::MyDTI sUnitManager::cLODDistData::DTI("sUnitManager::cLODDistData", &::MtObject::DTI, 24ul, 0u, 0u);
 
 template MtTypedArray<sUnitManager::cLODDistData>::~MtTypedArray();
 

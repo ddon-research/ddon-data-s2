@@ -193,6 +193,17 @@ inline cpKeepAtkAdjust::cAtkAdjust::cAtkAdjust() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline const cpKeepAtkAdjust::cAtkAdjust* cpKeepAtkAdjust::getAtkAdjust(u16 uniqueId) const {
+    if (uniqueId != 0u) {
+        for (u32 i = 0u; i < 32u; ++i) {
+            if (this->mKeepAtkAdjust[i].mUniqueId == uniqueId) {
+                return &this->mKeepAtkAdjust[i];
+            }
+        }
+    }
+    return nullptr;
+}
+
 inline MtAllocator* cpKeepAtkAdjust::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpKeepAtkAdjust::DTI);
 }

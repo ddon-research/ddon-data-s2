@@ -178,6 +178,21 @@ inline uShlStateSurveillance::cStateSurveillanceInfo::cStateSurveillanceInfo() {
 #include "../../MT/MtMemoryAllocator.h"
 #include "uShlBase.h"
 
+inline void* uShlStateSurveillance::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uShlStateSurveillance::DTI)->memAlloc(sz, align, ::uShlStateSurveillance::DTI.::MtDTI::getID());
+}
+
+inline uShlStateSurveillance::uShlStateSurveillance() {
+    mCheckArray.setAutoDelete(true);
+    mCheckIndex = 0;
+}
+
+inline void uShlStateSurveillance::cStateSurveillanceInfo::copyData(const uShlStateSurveillance::cStateSurveillanceInfo& data) {
+    mCheckType = data.mCheckType;
+    mCheckObjStatus = data.mCheckObjStatus;
+    mResultCallSeNo = data.mResultCallSeNo;
+}
+
 inline void cShlParamStateSurveillance::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cShlParamStateSurveillance::DTI)->memFree(p_addr);
 }

@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uShlNotifyCatch.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -12,6 +13,9 @@
 #include "../../XFramework/cUnit.h"
 #include "cpObjCollision.h"
 #include "cpShlShotCtrl.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "uDDOModel.h"
 #include "uEnemy.h"
 #include "uShlBase.h"
@@ -40,7 +44,7 @@ void cShlParamNotifyCatch::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mShlReqInfo.mShotTimer", &mShlReqInfo.mShotTimer, 0u, 0u);
 }
 
-__attribute__((weak)) void cShlParamNotifyCatch::copy(const cShlParamBase* pParamBase) {
+void cShlParamNotifyCatch::copy(const cShlParamBase* pParamBase) {
     cShlParamSpeed::copy(pParamBase);
     const cShlParamNotifyCatch* pParam = static_cast<const cShlParamNotifyCatch*>(pParamBase);
     mIsOwnerCatch = pParam->mIsOwnerCatch;
@@ -48,11 +52,7 @@ __attribute__((weak)) void cShlParamNotifyCatch::copy(const cShlParamBase* pPara
     mShlReqInfo.copyParam(pParam->mShlReqInfo);
 }
 
-inline cShlParamNotifyCatch::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cShlParamNotifyCatch::MyDTI cShlParamNotifyCatch::DTI("cShlParamNotifyCatch", &::cShlParamSpeed::DTI, 720ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cShlParamNotifyCatch::MyDTI::newInstance() const {
+MtObject* cShlParamNotifyCatch::MyDTI::newInstance() const {
     return new (MtMemoryAllocator::getAllocator(cShlParamNotifyCatch::DTI)->memAlloc(sizeof(cShlParamNotifyCatch), 16u, cShlParamNotifyCatch::DTI.getID())) cShlParamNotifyCatch;
 }
 
@@ -64,9 +64,17 @@ void uShlNotifyCatch::setup() {
     this->uShlSpeed::setup();
 }
 
-__attribute__((weak)) void uShlNotifyCatch::update() {
-    DDON_STUB("uShlNotifyCatch::update")
-    /* stub */
+void uShlNotifyCatch::update() {
+    if (!mIsKillRequest) {
+        uShlBase::update();
+        if (!isNotifyAttrFlagOn(1)) {
+            return;
+        }
+        if (checkStateClutch()) {
+            return;
+        }
+    }
+    requestKill();
 }
 
 __attribute__((weak)) void uShlNotifyCatch::callbackCatch(cHitInfo* pHitInfo) {
@@ -78,11 +86,15 @@ bool uShlNotifyCatch::isOwnerCatch() const {
     return static_cast<const cShlParamNotifyCatch*>(getShlParamBase())->isOwnerCatch();
 }
 
+MtObject* uShlNotifyCatch::MyDTI::newInstance() const {
+    return new (16u) uShlNotifyCatch;
+}
+
 inline uShlNotifyCatch::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uShlNotifyCatch::MyDTI uShlNotifyCatch::DTI("uShlNotifyCatch", &::uShlSpeed::DTI, 11152ul, 0u, 0u);
 
-MtObject* uShlNotifyCatch::MyDTI::newInstance() const {
-    return new (16u) uShlNotifyCatch;
-}
+inline cShlParamNotifyCatch::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cShlParamNotifyCatch::MyDTI cShlParamNotifyCatch::DTI("cShlParamNotifyCatch", &::cShlParamSpeed::DTI, 720ul, 0u, 0u);
 

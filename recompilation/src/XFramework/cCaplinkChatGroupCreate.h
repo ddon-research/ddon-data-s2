@@ -150,6 +150,30 @@ inline nCaplink::ChatGroupCreateReqCtx::ChatGroupCreateReqCtx() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline void nCaplink::ChatGroupCreateReqCtx::setGroupId(MT_CTSTR id) {
+    mGroupId = id;
+}
+
+inline void nCaplink::ChatGroupCreateReqCtx::setGroupName(MT_CTSTR name) {
+    mGroupName = name;
+}
+
+inline void nCaplink::ChatGroupCreateReqCtx::setOwnerUniqueId(MT_CTSTR unique_id) {
+    mOwnerUniqueId = unique_id;
+}
+
+inline void nCaplink::ChatGroupCreateReqCtx::setUpdateAt(MT_CTSTR at) {
+    mUpdatedAt = at;
+}
+
+inline nCaplink::ChatGroupCreateReqCtx::JsonParser::JsonParser() {
+    // unproven
+}
+
+inline void nCaplink::ChatGroupCreateReqCtx::JsonParser::setParent(nCaplink::ChatGroupCreateReqCtx* parent) {
+    mpParent = parent;
+}
+
 inline void nCaplink::ChatGroupCreateReqCtx::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCaplink::ChatGroupCreateReqCtx::DTI)->memFree(p_addr);
 }

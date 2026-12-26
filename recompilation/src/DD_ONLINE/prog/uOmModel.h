@@ -32,6 +32,7 @@ class cOmComponent;
 class cOmControl;
 class cOmParam;
 class cpOmLadder;
+class cpOmLever;
 class uEffect;
 class uPlayer;
 
@@ -52,6 +53,7 @@ using size_t = _Sizet;
 
 class uOmModel : public uDDOModel
 {
+    friend class cpOmLever;
 public:
     class MyDTI;
 public:
@@ -242,6 +244,36 @@ inline uOmSimple::uOmSimple() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "sOmManager.h"
+
+template <typename T>
+T* uOmModel::getComponent() {
+    cpComponent* t1 = getRootComponent();
+    if (t1 == nullptr) {
+        return nullptr;
+    }
+    return static_cast<T*>(t1->find(T::DTI, true, true));
+}
+
+inline cpOmLadder* uOmModel::getOmLadder() {
+    return mpCpOmLadder;
+}
+
+inline void* uOmShell::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uOmShell::DTI)->memAlloc(sz, align, ::uOmShell::DTI.getID());
+}
+
+inline uOmShell::uOmShell() {
+    mStartRoll = MtRandom::getInstance().randomF32() * 3.14159274f;
+    mStep = 1.0f;
+    mStartPos = MtVector3::Zero;
+    mEndPos = MtVector3::Zero;
+    mZValue = 0.0f;
+    mpuFx = nullptr;
+    mpCtrl = nullptr;
+    mAxisZRndScale = MtRandom::getInstance().randomF32() * sOmManager::getInstance()->mAxisZRndScale;
+    mDelayTimer = 0.0f;
+}
 
 inline void* uOmModel::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uOmModel::DTI)->memAlloc(sz, align, ::uOmModel::DTI.::MtDTI::getID());

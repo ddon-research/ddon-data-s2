@@ -4,6 +4,7 @@
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtObject.h"
+#include "../../XFramework/sMain.h"
 #include "../../XFramework/sMouse.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
@@ -38,9 +39,36 @@ MtUI* sMouseExt::createUI(MtProperty& prop) {
     return this->sMouse::createUI(prop);
 }
 
-__attribute__((weak)) void sMouseExt::move() {
-    DDON_STUB("sMouseExt::move")
-    /* stub */
+void sMouseExt::move() {
+    ::sMouse::move();
+    STATE_EXT* ps = &mStateExt;
+    s32 axis_z = getAxisZ(TYPE_DEFAULT);
+    ps->old = ps->on;
+    ps->on = 0;
+    if (axis_z < 0) {
+        ps->on |= BUTTON_EX_WB;
+    } else if (axis_z > 0) {
+        ps->on |= BUTTON_EX_WF;
+    }
+    ps->change = ps->on ^ ps->old;
+    ps->trg = ps->change & ps->on;
+    ps->release = ps->change & ps->old;
+    ps->rep = 0;
+    for (u32 j = 0; j < 2; j++) {
+        if (ps->on & (1 << j)) {
+            if (ps->rep_timer[j] != 0) {
+                if (::sMain::getInstance()->getTimer() - ps->rep_timer[j] >= mRepeatStartTime) {
+                    ps->rep_timer[j] = ::sMain::getInstance()->getTimer() + mRepeatTime - mRepeatStartTime;
+                    ps->rep |= 1 << j;
+                }
+            } else {
+                ps->rep_timer[j] = ::sMain::getInstance()->getTimer();
+                ps->rep |= 1 << j;
+            }
+        } else {
+            ps->rep_timer[j] = 0;
+        }
+    }
 }
 
 sMouse::TYPE sMouseExt::getCurrentType() {

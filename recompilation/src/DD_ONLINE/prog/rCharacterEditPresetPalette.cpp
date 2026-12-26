@@ -35,10 +35,6 @@ const MtDTI& rCharacterEditPresetPalette::getDTI() const {
     return rCharacterEditPresetPalette::DTI;
 }
 
-rCharacterEditPresetPalette::~rCharacterEditPresetPalette() {
-    // Approximate from the ELF
-}
-
 bool rCharacterEditPresetPalette::loadData(MtDataReader& r, cCharacterEditPresetPalette* pData) {
     pData->loadData(r);
     nDDOIO::readData(r, pData->mUID);
@@ -54,7 +50,7 @@ u32 rCharacterEditPresetPalette::getDataVersion() const {
     return 34;
 }
 
-__attribute__((weak)) bool rCharacterEditPresetPalette::loadCore(MtDataReader& r) {
+bool rCharacterEditPresetPalette::loadCore(MtDataReader& r) {
     u32 t1;
     this->::rTbl2Base::readDataValue(r, t1);
     u32 t4 = t1;
@@ -98,6 +94,7 @@ template const cCharacterEditPresetPalette* rTbl2<cCharacterEditPresetPalette>::
 
 template unsigned int rTbl2<cCharacterEditPresetPalette>::getDataNum() const;
 
-// Approximate from the ELF
 template rTbl2<cCharacterEditPresetPalette>::~rTbl2();
+
+template void rTbl2<cCharacterEditPresetPalette>::allocData(unsigned int);
 

@@ -2,6 +2,7 @@
 #include <new>
 #include <string.h>
 #include "rSoundPhysicsRigidBody.h"
+#include "../MT/MtAllocator.h"
 #include "../MT/MtCollection.h"
 #include "../MT/MtDTI.h"
 #include "../MT/MtMemoryAllocator.h"
@@ -10,12 +11,13 @@
 #include "../MT/MtPropertyList.h"
 #include "../MT/MtSerializer.h"
 #include "cResource.h"
+#include "../generated/shared/nSound.constants.h"
 #include "rSoundRequest.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) void rSoundPhysicsRigidBody::usage() {
+void rSoundPhysicsRigidBody::usage() {
 }
 
 const MtDTI& rSoundPhysicsRigidBody::getDTI() const {
@@ -41,9 +43,22 @@ MtUI* rSoundPhysicsRigidBody::createUI(MtProperty& prop) {
     return this->cResource::createUI(prop);
 }
 
-__attribute__((weak)) void rSoundPhysicsRigidBody::clear() {
-    DDON_STUB("rSoundPhysicsRigidBody::clear")
-    /* stub */
+void rSoundPhysicsRigidBody::clear() {
+    mSoundFirstDataArray.deleteAll(true);
+    mSoundFinishDataArray.deleteAll(true);
+    mSoundSlideDataArray.deleteAll(true);
+    mSoundRollDataArray.deleteAll(true);
+    mSoundPhysicsDataArray.deleteAll(true);
+    for (s32 i = 0; i < PHYSICS_TYPE_NUM; i++) {
+        mIsUsingMaterialNo[i] = true;
+        for (s32 j = 0; j < MAX_MATERIAL_NUM + 1; j++) {
+            mIndexTable[i][j] = -1;
+        }
+        mEnableRequestDuringContact[i] = true;
+    }
+    for (s32 i = 0; i < MAX_MATERIAL_NUM; i++) {
+        mMaterialNoConvTbl[i] = i;
+    }
 }
 
 bool rSoundPhysicsRigidBody::load(MtStream& in) {
@@ -87,32 +102,49 @@ bool rSoundPhysicsRigidBody::sortSlideRequestSpeedFunction(const rSoundPhysicsRi
     return b->mData.Speed > a->mData.Speed;
 }
 
-__attribute__((weak)) bool rSoundPhysicsRigidBody::sortSlideRequestMatNoSpeedFunction(const rSoundPhysicsRigidBody::cSoundSlideRequestData* a, const rSoundPhysicsRigidBody::cSoundSlideRequestData* b, u32 param) {
-    DDON_STUB("rSoundPhysicsRigidBody::sortSlideRequestMatNoSpeedFunction")
-    return {};
+bool rSoundPhysicsRigidBody::sortSlideRequestMatNoSpeedFunction(const rSoundPhysicsRigidBody::cSoundSlideRequestData* a, const rSoundPhysicsRigidBody::cSoundSlideRequestData* b, u32 param) {
+    if (a->mData.TargetMaterialNo >= b->mData.TargetMaterialNo) {
+        if (b->mData.TargetMaterialNo < a->mData.TargetMaterialNo) {
+            return false;
+        } else {
+            return b->mData.Speed > a->mData.Speed;
+        }
+    } else {
+        return true;
+    }
 }
 
 bool rSoundPhysicsRigidBody::sortRollRequestRevolutionFunction(const rSoundPhysicsRigidBody::cSoundRollRequestData* a, const rSoundPhysicsRigidBody::cSoundRollRequestData* b, u32 param) {
     return b->mData.Revolution > a->mData.Revolution;
 }
 
-__attribute__((weak)) bool rSoundPhysicsRigidBody::sortRollRequestMatNoRevolutionFunction(const rSoundPhysicsRigidBody::cSoundRollRequestData* a, const rSoundPhysicsRigidBody::cSoundRollRequestData* b, u32 param) {
-    DDON_STUB("rSoundPhysicsRigidBody::sortRollRequestMatNoRevolutionFunction")
-    return {};
+bool rSoundPhysicsRigidBody::sortRollRequestMatNoRevolutionFunction(const rSoundPhysicsRigidBody::cSoundRollRequestData* a, const rSoundPhysicsRigidBody::cSoundRollRequestData* b, u32 param) {
+    if (a->mData.TargetMaterialNo >= b->mData.TargetMaterialNo) {
+        if (b->mData.TargetMaterialNo < a->mData.TargetMaterialNo) {
+            return false;
+        } else {
+            return b->mData.Revolution > a->mData.Revolution;
+        }
+    } else {
+        return true;
+    }
 }
 
 bool rSoundPhysicsRigidBody::sortPhysicsRequestForceFunction(const rSoundPhysicsRigidBody::cSoundPhysicsRequestData* a, const rSoundPhysicsRigidBody::cSoundPhysicsRequestData* b, u32 param) {
     return b->mData.Force > a->mData.Force;
 }
 
-__attribute__((weak)) bool rSoundPhysicsRigidBody::sortPhysicsRequestTarMatNoForceFunction(const rSoundPhysicsRigidBody::cSoundPhysicsRequestData* a, const rSoundPhysicsRigidBody::cSoundPhysicsRequestData* b, u32 param) {
-    DDON_STUB("rSoundPhysicsRigidBody::sortPhysicsRequestTarMatNoForceFunction")
-    return {};
+bool rSoundPhysicsRigidBody::sortPhysicsRequestTarMatNoForceFunction(const rSoundPhysicsRigidBody::cSoundPhysicsRequestData* a, const rSoundPhysicsRigidBody::cSoundPhysicsRequestData* b, u32 param) {
+    if (a->mData.TargetMaterialNo >= b->mData.TargetMaterialNo) {
+        if (b->mData.TargetMaterialNo < a->mData.TargetMaterialNo) {
+            return false;
+        } else {
+            return b->mData.Force > a->mData.Force;
+        }
+    } else {
+        return true;
+    }
 }
-
-inline rSoundPhysicsRigidBody::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rSoundPhysicsRigidBody::MyDTI rSoundPhysicsRigidBody::DTI("rSoundPhysicsRigidBody", &::cResource::DTI, 1648ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* rSoundPhysicsRigidBody::MyDTI::newInstance() const {
     DDON_STUB("rSoundPhysicsRigidBody::MyDTI::newInstance")
@@ -155,10 +187,6 @@ void rSoundPhysicsRigidBody::cSoundFirstRequestData::setSoundRequest(rSoundReque
     mpSoundRequest = pRes;
 }
 
-inline rSoundPhysicsRigidBody::cSoundFirstRequestData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rSoundPhysicsRigidBody::cSoundFirstRequestData::MyDTI rSoundPhysicsRigidBody::cSoundFirstRequestData::DTI("rSoundPhysicsRigidBody::cSoundFirstRequestData", &::MtObject::DTI, 24ul, 0u, 0u);
-
 MtObject* rSoundPhysicsRigidBody::cSoundFirstRequestData::MyDTI::newInstance() const {
     return new (16u) rSoundPhysicsRigidBody::cSoundFirstRequestData;
 }
@@ -198,10 +226,6 @@ void rSoundPhysicsRigidBody::cSoundFinishRequestData::setSoundRequest(rSoundRequ
     pRes->addRef();
     mpSoundRequest = pRes;
 }
-
-inline rSoundPhysicsRigidBody::cSoundFinishRequestData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rSoundPhysicsRigidBody::cSoundFinishRequestData::MyDTI rSoundPhysicsRigidBody::cSoundFinishRequestData::DTI("rSoundPhysicsRigidBody::cSoundFinishRequestData", &::MtObject::DTI, 24ul, 0u, 0u);
 
 MtObject* rSoundPhysicsRigidBody::cSoundFinishRequestData::MyDTI::newInstance() const {
     return new (16u) rSoundPhysicsRigidBody::cSoundFinishRequestData;
@@ -243,10 +267,6 @@ void rSoundPhysicsRigidBody::cSoundSlideRequestData::setSoundRequest(rSoundReque
     pRes->addRef();
     mpSoundRequest = pRes;
 }
-
-inline rSoundPhysicsRigidBody::cSoundSlideRequestData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rSoundPhysicsRigidBody::cSoundSlideRequestData::MyDTI rSoundPhysicsRigidBody::cSoundSlideRequestData::DTI("rSoundPhysicsRigidBody::cSoundSlideRequestData", &::MtObject::DTI, 32ul, 0u, 0u);
 
 MtObject* rSoundPhysicsRigidBody::cSoundSlideRequestData::MyDTI::newInstance() const {
     return new (16u) rSoundPhysicsRigidBody::cSoundSlideRequestData;
@@ -293,10 +313,6 @@ void rSoundPhysicsRigidBody::cSoundRollRequestData::setSoundRequest(rSoundReques
     mpSoundRequest = pRes;
 }
 
-inline rSoundPhysicsRigidBody::cSoundRollRequestData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rSoundPhysicsRigidBody::cSoundRollRequestData::MyDTI rSoundPhysicsRigidBody::cSoundRollRequestData::DTI("rSoundPhysicsRigidBody::cSoundRollRequestData", &::MtObject::DTI, 32ul, 0u, 0u);
-
 MtObject* rSoundPhysicsRigidBody::cSoundRollRequestData::MyDTI::newInstance() const {
     return new (16u) rSoundPhysicsRigidBody::cSoundRollRequestData;
 }
@@ -338,13 +354,33 @@ void rSoundPhysicsRigidBody::cSoundPhysicsRequestData::setSoundRequest(rSoundReq
     mpSoundRequest = pRes;
 }
 
+MtObject* rSoundPhysicsRigidBody::cSoundPhysicsRequestData::MyDTI::newInstance() const {
+    return new (16u) rSoundPhysicsRigidBody::cSoundPhysicsRequestData;
+}
+
+inline rSoundPhysicsRigidBody::cSoundFirstRequestData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rSoundPhysicsRigidBody::cSoundFirstRequestData::MyDTI rSoundPhysicsRigidBody::cSoundFirstRequestData::DTI("rSoundPhysicsRigidBody::cSoundFirstRequestData", &::MtObject::DTI, 24ul, 0u, 0u);
+
+inline rSoundPhysicsRigidBody::cSoundFinishRequestData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rSoundPhysicsRigidBody::cSoundFinishRequestData::MyDTI rSoundPhysicsRigidBody::cSoundFinishRequestData::DTI("rSoundPhysicsRigidBody::cSoundFinishRequestData", &::MtObject::DTI, 24ul, 0u, 0u);
+
+inline rSoundPhysicsRigidBody::cSoundSlideRequestData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rSoundPhysicsRigidBody::cSoundSlideRequestData::MyDTI rSoundPhysicsRigidBody::cSoundSlideRequestData::DTI("rSoundPhysicsRigidBody::cSoundSlideRequestData", &::MtObject::DTI, 32ul, 0u, 0u);
+
+inline rSoundPhysicsRigidBody::cSoundRollRequestData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rSoundPhysicsRigidBody::cSoundRollRequestData::MyDTI rSoundPhysicsRigidBody::cSoundRollRequestData::DTI("rSoundPhysicsRigidBody::cSoundRollRequestData", &::MtObject::DTI, 32ul, 0u, 0u);
+
 inline rSoundPhysicsRigidBody::cSoundPhysicsRequestData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 rSoundPhysicsRigidBody::cSoundPhysicsRequestData::MyDTI rSoundPhysicsRigidBody::cSoundPhysicsRequestData::DTI("rSoundPhysicsRigidBody::cSoundPhysicsRequestData", &::MtObject::DTI, 32ul, 0u, 0u);
 
-MtObject* rSoundPhysicsRigidBody::cSoundPhysicsRequestData::MyDTI::newInstance() const {
-    return new (16u) rSoundPhysicsRigidBody::cSoundPhysicsRequestData;
-}
+inline rSoundPhysicsRigidBody::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rSoundPhysicsRigidBody::MyDTI rSoundPhysicsRigidBody::DTI("rSoundPhysicsRigidBody", &::cResource::DTI, 1648ul, 0u, 0u);
 
 template MtTypedArray<rSoundPhysicsRigidBody::cSoundFinishRequestData>::~MtTypedArray();
 

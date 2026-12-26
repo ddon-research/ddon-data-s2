@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "nFurnitureMenuFlow.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -10,6 +11,7 @@
 #include "cFurniture.h"
 #include "../../XFramework/cResource.h"
 #include "cUIObject.h"
+#include "../../generated/shared/nGUIExt.constants.h"
 #include "nGUIMyRoom.h"
 #include "rFurnitureItem.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -19,17 +21,12 @@
 #define DDON_STUB(name)
 #endif
 
-inline nFurnitureMenuFlow::cElement::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nFurnitureMenuFlow::cElement::MyDTI nFurnitureMenuFlow::cElement::DTI("cElement", &::cUIObject::DTI, 8ul, 0u, 1u);
-
 MtObject* nFurnitureMenuFlow::cElement::MyDTI::newInstance() const {
     return nullptr;
 }
 
-nFurnitureMenuFlow::cFurnitureGroupListItems::cFurnitureGroupListItems() {
-    DDON_STUB("nFurnitureMenuFlow::cFurnitureGroupListItems::cFurnitureGroupListItems")
-    /* stub */
+nFurnitureMenuFlow::cFurnitureGroupListItems::cFurnitureGroupListItems() : mFurnitureGroups(nullptr), mFurnitureGroupNames(nullptr) {
+    mItems.mAutoDelete = true;
 }
 
 nFurnitureMenuFlow::cFurnitureGroupListItems::~cFurnitureGroupListItems() {
@@ -41,8 +38,7 @@ __attribute__((weak)) void nFurnitureMenuFlow::cFurnitureGroupListItems::init(co
     /* stub */
 }
 
-__attribute__((weak)) void nFurnitureMenuFlow::cFurnitureGroupListItems::release() {
-    // Approximate from the ELF
+void nFurnitureMenuFlow::cFurnitureGroupListItems::release() {
     if (mFurnitureGroups != nullptr) {
         mFurnitureGroups->release();
         mFurnitureGroups = nullptr;
@@ -87,9 +83,16 @@ u32 nFurnitureMenuFlow::cFurnitureGroupListItems::getGroupId(u32 itemIndex) cons
     return 0xFFFFFFFF;
 }
 
-__attribute__((weak)) u32 nFurnitureMenuFlow::cFurnitureGroupListItems::getCameraNo(u32 itemIndex) const {
-    DDON_STUB("nFurnitureMenuFlow::cFurnitureGroupListItems::getCameraNo")
-    return {};
+u32 nFurnitureMenuFlow::cFurnitureGroupListItems::getCameraNo(u32 itemIndex) const {
+    u32 camera_no = 0xFFFFFFFF;
+    const u32 group_id = getGroupId(itemIndex);
+    if (group_id != 0xFFFFFFFF) {
+        const cFurnitureGroup* const furniture_group = getGroup(group_id);
+        if (furniture_group != nullptr) {
+            camera_no = furniture_group->mCameraNo;
+        }
+    }
+    return camera_no;
 }
 
 u32 nFurnitureMenuFlow::cFurnitureGroupListItems::getItemNum() const {
@@ -111,7 +114,6 @@ bool nFurnitureMenuFlow::cFurnitureGroupListItems::isItemDisable(u32 itemIndex) 
 }
 
 bool nFurnitureMenuFlow::cFurnitureGroupListItems::PredicateItem(const nFurnitureMenuFlow::cFurnitureGroupListItems::cItem* a, const nFurnitureMenuFlow::cFurnitureGroupListItems::cItem* b, u32 param) {
-    // Approximate from the ELF
     if (a != nullptr) {
         if (b != nullptr) {
             u32 t0 = a->getSortNo();
@@ -133,17 +135,12 @@ u32 nFurnitureMenuFlow::cFurnitureGroupListItems::cItem::getSortNo() const {
     return mSortNo;
 }
 
-inline nFurnitureMenuFlow::cFurnitureGroupListItems::cItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nFurnitureMenuFlow::cFurnitureGroupListItems::cItem::MyDTI nFurnitureMenuFlow::cFurnitureGroupListItems::cItem::DTI("cFurnitureGroupListItems::cItem", &::nFurnitureMenuFlow::cElement::DTI, 24ul, 0u, 0u);
-
 MtObject* nFurnitureMenuFlow::cFurnitureGroupListItems::cItem::MyDTI::newInstance() const {
     return new (16u) ::nFurnitureMenuFlow::cFurnitureGroupListItems::cItem;
 }
 
-nFurnitureMenuFlow::cFurnitureListItems::cFurnitureListItems() {
-    DDON_STUB("nFurnitureMenuFlow::cFurnitureListItems::cFurnitureListItems")
-    /* stub */
+nFurnitureMenuFlow::cFurnitureListItems::cFurnitureListItems() : mGroupId(0xffffffff), mFurnitureLayouts(nullptr), mFurnitureLayoutNames(nullptr) {
+    mItems.mAutoDelete = true;
 }
 
 nFurnitureMenuFlow::cFurnitureListItems::~cFurnitureListItems() {
@@ -155,8 +152,7 @@ __attribute__((weak)) void nFurnitureMenuFlow::cFurnitureListItems::init(u32 fur
     /* stub */
 }
 
-__attribute__((weak)) void nFurnitureMenuFlow::cFurnitureListItems::release() {
-    // Approximate from the ELF
+void nFurnitureMenuFlow::cFurnitureListItems::release() {
     mGroupId = 0xFFFFFFFF;
     if (mFurnitureLayouts != nullptr) {
         mFurnitureLayouts->release();
@@ -193,9 +189,68 @@ __attribute__((weak)) void nFurnitureMenuFlow::cFurnitureListItems::release() {
     mItems.mLength = 0;
 }
 
-__attribute__((weak)) u32 nFurnitureMenuFlow::cFurnitureListItems::getItemId(u32 itemIndex, u32 itemListIndex) const {
-    DDON_STUB("nFurnitureMenuFlow::cFurnitureListItems::getItemId")
-    return {};
+u32 nFurnitureMenuFlow::cFurnitureListItems::getItemId(u32 itemIndex, u32 itemListIndex) const {
+    // Approximate from the ELF
+    u32 b3_11;
+    if (itemIndex < mItems.mLength) {
+        if (mItems.mpArray[itemIndex] != nullptr) {
+            rFurnitureLayout* v0_11 = mFurnitureLayouts;
+            if (v0_11 != nullptr) {
+                u32 v0_12 = mItems[itemIndex]->mLayoutId;
+                u32 v0_10 = v0_11->getDataNum();
+                if (v0_10 != 0) {
+                    for (unsigned int i0_3 = 0;;) {
+                        const cFurnitureLayout* t0 = v0_11->getData(i0_3);
+                        if (t0 != nullptr) {
+                            if (t0->mID == v0_12) {
+                                if (t0->mIsRemovable) {
+                                    if (itemListIndex == 0) {
+                                        b3_11 = 0;
+                                    } else {
+                                        if (((itemListIndex + (t0->mIsRemovable <= false)) - 1u) < mItems[itemIndex]->mInfos.::MtArray::mLength) {
+                                            if (mItems[itemIndex]->mInfos.::MtArray::mpArray[(itemListIndex + (t0->mIsRemovable <= false)) - 1u] == nullptr) {
+                                                b3_11 = 0xFFFFFFFF;
+                                            } else {
+                                                b3_11 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mItems[itemIndex]->mInfos.::MtArray::mpArray[(itemListIndex + (t0->mIsRemovable <= false)) - 1u]) + 16);
+                                            }
+                                        } else {
+                                            b3_11 = 0xFFFFFFFF;
+                                        }
+                                    }
+                                } else {
+                                    if (((itemListIndex + (t0->mIsRemovable <= false)) - 1u) < mItems[itemIndex]->mInfos.::MtArray::mLength) {
+                                        if (mItems[itemIndex]->mInfos.::MtArray::mpArray[(itemListIndex + (t0->mIsRemovable <= false)) - 1u] == nullptr) {
+                                            b3_11 = 0xFFFFFFFF;
+                                        } else {
+                                            b3_11 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mItems[itemIndex]->mInfos.::MtArray::mpArray[(itemListIndex + (t0->mIsRemovable <= false)) - 1u]) + 16);
+                                        }
+                                    } else {
+                                        b3_11 = 0xFFFFFFFF;
+                                    }
+                                }
+                                return b3_11;
+                            }
+                        }
+                        if ((i0_3 + 1u) < v0_10) {
+                            i0_3 += 1u;
+                        } else {
+                            break;
+                        }
+                    }
+                    b3_11 = 0xFFFFFFFF;
+                } else {
+                    b3_11 = 0xFFFFFFFF;
+                }
+            } else {
+                b3_11 = 0xFFFFFFFF;
+            }
+        } else {
+            b3_11 = 0xFFFFFFFF;
+        }
+    } else {
+        b3_11 = 0xFFFFFFFF;
+    }
+    return b3_11;
 }
 
 u32 nFurnitureMenuFlow::cFurnitureListItems::getItemNum() const {
@@ -215,11 +270,11 @@ __attribute__((weak)) u32 nFurnitureMenuFlow::cFurnitureListItems::getItemListIn
 u32 nFurnitureMenuFlow::cFurnitureListItems::getItemListSize(u32 itemIndex) const {
     // Approximate from the ELF
     if (itemIndex < (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this) + 40))) {
-        unsigned long v0_10 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>((*reinterpret_cast<const unsigned long*>(reinterpret_cast<const char*>(this) + 56)) + (static_cast<unsigned long>(itemIndex) * 8)) + 0);
-        if (v0_10 != 0) {
+        const nFurnitureMenuFlow::cFurnitureListItems::cItem* const item = reinterpret_cast<const nFurnitureMenuFlow::cFurnitureListItems::cItem*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>((*reinterpret_cast<const unsigned long*>(reinterpret_cast<const char*>(this) + 56)) + (static_cast<unsigned long>(itemIndex) * 8)) + 0));
+        if (item != nullptr) {
             rFurnitureLayout* v0_13 = mFurnitureLayouts;
             if (v0_13 != nullptr) {
-                unsigned int v0_11 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_10) + 8);
+                u32 v0_11 = item->mLayoutId;
                 u32 v0_12 = v0_13->getDataNum();
                 if (v0_12 != 0) {
                     for (unsigned int i0_3 = 0;;) {
@@ -227,13 +282,13 @@ u32 nFurnitureMenuFlow::cFurnitureListItems::getItemListSize(u32 itemIndex) cons
                         if (t0 != nullptr) {
                             if (t0->mID == v0_11) {
                                 if (t0->mIsRemovable) {
-                                    if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_10) + 24)) != 1) {
-                                        return t0->mIsRemovable + (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_10) + 24));
+                                    if (item->mInfos.size() != 1) {
+                                        return t0->mIsRemovable + item->mInfos.size();
                                     } else {
                                         break;
                                     }
                                 } else {
-                                    return t0->mIsRemovable + (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_10) + 24));
+                                    return t0->mIsRemovable + item->mInfos.size();
                                 }
                             }
                         }
@@ -261,7 +316,6 @@ __attribute__((weak)) void nFurnitureMenuFlow::cFurnitureListItems::add(const nF
 }
 
 bool nFurnitureMenuFlow::cFurnitureListItems::PredicateInfo(const nFurnitureMenuFlow::cFurnitureListItems::cInfo* a, const nFurnitureMenuFlow::cFurnitureListItems::cInfo* b, u32 param) {
-    // Approximate from the ELF
     if (a != nullptr) {
         if (b != nullptr) {
             u32 t0 = a->getSortNo();
@@ -273,7 +327,6 @@ bool nFurnitureMenuFlow::cFurnitureListItems::PredicateInfo(const nFurnitureMenu
 }
 
 bool nFurnitureMenuFlow::cFurnitureListItems::PredicateItem(const nFurnitureMenuFlow::cFurnitureListItems::cItem* a, const nFurnitureMenuFlow::cFurnitureListItems::cItem* b, u32 param) {
-    // Approximate from the ELF
     if (a != nullptr) {
         if (b != nullptr) {
             u32 t0 = a->getSortNo();
@@ -295,10 +348,6 @@ u32 nFurnitureMenuFlow::cFurnitureListItems::cItem::getSortNo() const {
     return mSortNo;
 }
 
-inline nFurnitureMenuFlow::cFurnitureListItems::cItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nFurnitureMenuFlow::cFurnitureListItems::cItem::MyDTI nFurnitureMenuFlow::cFurnitureListItems::cItem::DTI("cFurnitureListItems::cItem", &::nFurnitureMenuFlow::cElement::DTI, 48ul, 0u, 0u);
-
 MtObject* nFurnitureMenuFlow::cFurnitureListItems::cItem::MyDTI::newInstance() const {
     return new (16u) ::nFurnitureMenuFlow::cFurnitureListItems::cItem;
 }
@@ -314,14 +363,25 @@ u32 nFurnitureMenuFlow::cFurnitureListItems::cInfo::getSortNo() const {
     return mParam.mSortNo;
 }
 
+MtObject* nFurnitureMenuFlow::cFurnitureListItems::cInfo::MyDTI::newInstance() const {
+    return new (16u) ::nFurnitureMenuFlow::cFurnitureListItems::cInfo;
+}
+
+inline nFurnitureMenuFlow::cElement::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nFurnitureMenuFlow::cElement::MyDTI nFurnitureMenuFlow::cElement::DTI("cElement", &::cUIObject::DTI, 8ul, 0u, 1u);
+
+inline nFurnitureMenuFlow::cFurnitureGroupListItems::cItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nFurnitureMenuFlow::cFurnitureGroupListItems::cItem::MyDTI nFurnitureMenuFlow::cFurnitureGroupListItems::cItem::DTI("cFurnitureGroupListItems::cItem", &::nFurnitureMenuFlow::cElement::DTI, 24ul, 0u, 0u);
+
 inline nFurnitureMenuFlow::cFurnitureListItems::cInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nFurnitureMenuFlow::cFurnitureListItems::cInfo::MyDTI nFurnitureMenuFlow::cFurnitureListItems::cInfo::DTI("cFurnitureListItems::cInfo", &::nFurnitureMenuFlow::cElement::DTI, 32ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nFurnitureMenuFlow::cFurnitureListItems::cInfo::MyDTI::newInstance() const {
-    DDON_STUB("nFurnitureMenuFlow::cFurnitureListItems::cInfo::MyDTI::newInstance")
-    return nullptr;
-}
+inline nFurnitureMenuFlow::cFurnitureListItems::cItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nFurnitureMenuFlow::cFurnitureListItems::cItem::MyDTI nFurnitureMenuFlow::cFurnitureListItems::cItem::DTI("cFurnitureListItems::cItem", &::nFurnitureMenuFlow::cElement::DTI, 48ul, 0u, 0u);
 
 template MtTypedArray<nFurnitureMenuFlow::cFurnitureGroupListItems::cItem>::~MtTypedArray();
 

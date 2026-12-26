@@ -1685,6 +1685,11 @@ inline cQuestSvNotQuestProgress& cQuestSvNotQuestProgress::setPacket(nUserSessio
     return *this;
 }
 
+inline cQuestSvNotQuestProgressWorkSave& cQuestSvNotQuestProgressWorkSave::setPacket(nUserSession::CPacket_S2C_QUEST_PROGRESS_WORK_SAVE_NOTICE* pPacket) {
+    mpPacket = pPacket;
+    return *this;
+}
+
 inline cQuestSvNotQuestTimer& cQuestSvNotQuestTimer::setPacket(nUserSession::CPacket_S2C_QUEST_TIMER_NOTICE* pPacket) {
     mpPacket = pPacket;
     return *this;
@@ -1718,6 +1723,14 @@ inline cQuestSvNotSetQuestUnreleasedArea& cQuestSvNotSetQuestUnreleasedArea::set
 inline cQuestSvNotStopTimer& cQuestSvNotStopTimer::setPacket(nUserSession::CPacket_S2C_PLAY_STOP_TIMER_NOTICE* pPacket) {
     mpPacket = pPacket;
     return *this;
+}
+
+inline bool cQuestSvNoticeCallback::hasCallbackFunc() const {
+    return mpCallbackFunc != nullptr;
+}
+
+inline bool cQuestSvNoticeCallback::hasFromClass() const {
+    return mpFromClass != nullptr;
 }
 
 inline void* cQuestSvNotCycle01Phase::operator new(size_t sz, u32 align) {

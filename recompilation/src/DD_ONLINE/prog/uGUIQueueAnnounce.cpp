@@ -1,7 +1,10 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
+#include <system_error>
 #include "uGUIQueueAnnounce.h"
 #include "../../MT/MtAllocator.h"
+#include "../../MT/MtColor.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
 #include "../../MT/MtObject.h"
@@ -13,7 +16,10 @@
 #include "cLightQuestManager.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nQuest.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -29,6 +35,8 @@
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
+
+extern const MtColor elf_tblColorQuestState_25b4160[11] __asm__("_ZL18tblColorQuestState") __attribute__((visibility("hidden")));
 
 static const u32 tblSEIdQuestState[23] = {
     101,
@@ -80,13 +88,10 @@ static const f32 tblFixFQuestState[11] = {
     0x1.2p+3f,
 };
 
-__attribute__((noinline)) uGUIQueueAnnounceQuest::~uGUIQueueAnnounceQuest() {
-    // Approximate from the ELF
+uGUIQueueAnnounceQuest::~uGUIQueueAnnounceQuest() {
 }
 
-__attribute__((noinline)) uGUIQueueAnnounceQuestAllClear::~uGUIQueueAnnounceQuestAllClear() {
-    DDON_STUB("uGUIQueueAnnounceQuestAllClear::~uGUIQueueAnnounceQuestAllClear")
-    /* stub */
+uGUIQueueAnnounceQuestAllClear::~uGUIQueueAnnounceQuestAllClear() {
 }
 
 const MtDTI& uGUIQueueAnnounce::getDTI() const {
@@ -94,7 +99,6 @@ const MtDTI& uGUIQueueAnnounce::getDTI() const {
 }
 
 uGUIQueueAnnounce::uGUIQueueAnnounce() : uGUIBase(0u, false) {
-    // Approximate from the ELF
     mpGUIRes = nullptr;
     mType = TYPE_NUM;
     mState = STATE_NUM;
@@ -124,26 +128,25 @@ void uGUIQueueAnnounce::kill() {
     mpGUIRes = nullptr;
 }
 
-__attribute__((weak)) void uGUIQueueAnnounce::move() {
-    DDON_STUB("uGUIQueueAnnounce::move")
-    /* stub */
+void uGUIQueueAnnounce::move() {
+    if (static_cast<sGUIExt*>(sGUI::getInstance())->isBlackOut() || sFlag::getInstance()->chkFlag_SystemFix(5) || sFlag::getInstance()->chkFlag_SystemFix(6)) {
+        return;
+    }
+    uGUIBase::move();
 }
 
-__attribute__((weak)) void uGUIQueueAnnounce::draw(cDraw* pDraw) {
-    DDON_STUB("uGUIQueueAnnounce::draw")
-    /* stub */
+void uGUIQueueAnnounce::draw(cDraw* pDraw) {
+    if (static_cast<sGUIExt*>(sGUI::getInstance())->isBlackOut() || sFlag::getInstance()->chkFlag_SystemFix(5) || sFlag::getInstance()->chkFlag_SystemFix(6)) {
+        return;
+    }
+    uGUIBase::draw(pDraw);
 }
 
 void uGUIQueueAnnounce::updateExit() {
     end();
 }
 
-inline uGUIQueueAnnounce::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIQueueAnnounce::MyDTI uGUIQueueAnnounce::DTI("uGUIQueueAnnounce", &::uGUIBase::DTI, 2816ul, 0u, 0u);
-
 MtObject* uGUIQueueAnnounce::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) uGUIQueueAnnounce;
 }
 
@@ -156,7 +159,6 @@ void* uGUIQueueAnnounceCaution::operator new(size_t sz, u32 align) {
 }
 
 uGUIQueueAnnounceCaution::uGUIQueueAnnounceCaution() {
-    // Approximate from the ELF
     mFadeCount = 0.0f;
     mFadeCountChk = 2.0f;
     mpOBJ_msg_announce_m_announce = nullptr;
@@ -166,7 +168,6 @@ uGUIQueueAnnounceCaution::uGUIQueueAnnounceCaution() {
 }
 
 uGUIQueueAnnounceCaution::~uGUIQueueAnnounceCaution() {
-    // Approximate from the ELF
 }
 
 bool uGUIQueueAnnounceCaution::loadResource() {
@@ -177,7 +178,6 @@ bool uGUIQueueAnnounceCaution::loadResource() {
 }
 
 void uGUIQueueAnnounceCaution::setup() {
-    // Approximate from the ELF
     this->uGUIBase::setup();
     if (!mIsEndLoadResource) {
         return;
@@ -226,9 +226,14 @@ void uGUIQueueAnnounceCaution::setup() {
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIQueueAnnounceCaution::updateInit);
 }
 
-__attribute__((weak)) void uGUIQueueAnnounceCaution::updateInit() {
-    DDON_STUB("uGUIQueueAnnounceCaution::updateInit")
-    /* stub */
+void uGUIQueueAnnounceCaution::updateInit() {
+    setSequenceId(mpINST_anim, 2u, true);
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIQueueAnnounceCaution::updateIn);
+    if (static_cast<int>(mState) > -1) {
+        if (static_cast<unsigned int>(mState) <= 22) {
+            static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, tblSEIdQuestState[mState]);
+        }
+    }
 }
 
 void uGUIQueueAnnounceCaution::updateIn() {
@@ -248,17 +253,14 @@ void uGUIQueueAnnounceCaution::updateWait() {
     }
 }
 
-__attribute__((weak)) void uGUIQueueAnnounceCaution::updateOut() {
-    DDON_STUB("uGUIQueueAnnounceCaution::updateOut")
-    /* stub */
+void uGUIQueueAnnounceCaution::updateOut() {
+    if (!isEndAnimation(static_cast<cGUIInstance*>(mpINST_anim))) {
+        return;
+    }
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIQueueAnnounceCaution::updateExit);
 }
 
-inline uGUIQueueAnnounceCaution::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIQueueAnnounceCaution::MyDTI uGUIQueueAnnounceCaution::DTI("uGUIQueueAnnounceCaution", &::uGUIQueueAnnounce::DTI, 2848ul, 0u, 0u);
-
 MtObject* uGUIQueueAnnounceCaution::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) uGUIQueueAnnounceCaution;
 }
 
@@ -271,7 +273,6 @@ void* uGUIQueueAnnouncePawn::operator new(size_t sz, u32 align) {
 }
 
 uGUIQueueAnnouncePawn::uGUIQueueAnnouncePawn() {
-    // Approximate from the ELF
     mFrameCount = 0.0f;
     mFrameCountMax = 2.0f;
     mpOBJ_fix_pawn_f_pawnfont01_m_num = nullptr;
@@ -294,7 +295,6 @@ uGUIQueueAnnouncePawn::uGUIQueueAnnouncePawn() {
 }
 
 uGUIQueueAnnouncePawn::~uGUIQueueAnnouncePawn() {
-    // Approximate from the ELF
 }
 
 bool uGUIQueueAnnouncePawn::loadResource() {
@@ -304,9 +304,78 @@ bool uGUIQueueAnnouncePawn::loadResource() {
     return true;
 }
 
-__attribute__((weak)) void uGUIQueueAnnouncePawn::setup() {
-    DDON_STUB("uGUIQueueAnnouncePawn::setup")
-    /* stub */
+void uGUIQueueAnnouncePawn::setup() {
+    this->uGUIBase::setup();
+    if (mIsEndLoadResource) {
+        mpINST_Null_all = static_cast<cGUIInstNull*>(getInstance(5u, false));
+        mpINST_fix_pawn = static_cast<cGUIInstAnimation*>(getInstance(6u, false));
+        mpINST_msg_fix_anounce = static_cast<cGUIInstAnimation*>(getInstance(3u, false));
+        mpOBJ_msg_fix_anounce_m_anounce = static_cast<cGUIObjMessage*>(getObjectFromId(3u, 2u));
+        mpOBJ_msg_fix_anounce_f_Null = static_cast<cGUIObjNull*>(getObjectFromId(3u, 17u));
+        mpOBJ_msg_fix_anounce_f_ColorAdjust00 = static_cast<cGUIObjColorAdjust*>(getObjectFromId(3u, 16u));
+        mpOBJ_msg_fix_anounce_f_ColorAdjust01 = static_cast<cGUIObjColorAdjust*>(getObjectFromId(3u, 8u));
+        mpOBJ_fix_pawn_f_ColorAdjust00 = static_cast<cGUIObjColorAdjust*>(getObjectFromId(6u, 8u));
+        mpOBJ_fix_pawn_f_pawnfont00 = static_cast<cGUIObjChildAnimationRoot*>(getObjectFromId(6u, 22u));
+        mpOBJ_fix_pawn_f_pawnfont01 = static_cast<cGUIObjChildAnimationRoot*>(getObjectFromId(6u, 23u));
+        mpOBJ_fix_pawn_f_pawnfont02 = static_cast<cGUIObjChildAnimationRoot*>(getObjectFromId(6u, 21u));
+        cGUIObject* v0_9;
+        if (mpOBJ_fix_pawn_f_pawnfont00 == nullptr) {
+            v0_9 = nullptr;
+        } else {
+            if (mpOBJ_fix_pawn_f_pawnfont00->mpChildRoot == nullptr) {
+                v0_9 = nullptr;
+            } else {
+                v0_9 = mpOBJ_fix_pawn_f_pawnfont00->mpChildRoot->getObjectFromId(4u);
+            }
+        }
+        mpOBJ_fix_pawn_f_pawnfont00_f_num = static_cast<cGUIObjTexture*>(v0_9);
+        cGUIObject* v1_0;
+        if (mpOBJ_fix_pawn_f_pawnfont01 == nullptr) {
+            v1_0 = nullptr;
+        } else {
+            if (mpOBJ_fix_pawn_f_pawnfont01->mpChildRoot == nullptr) {
+                v1_0 = nullptr;
+            } else {
+                v1_0 = mpOBJ_fix_pawn_f_pawnfont01->mpChildRoot->getObjectFromId(4u);
+            }
+        }
+        mpOBJ_fix_pawn_f_pawnfont01_f_num = static_cast<cGUIObjTexture*>(v1_0);
+        cGUIObject* v2_0;
+        if (mpOBJ_fix_pawn_f_pawnfont02 == nullptr) {
+            v2_0 = nullptr;
+        } else {
+            if (mpOBJ_fix_pawn_f_pawnfont02->mpChildRoot == nullptr) {
+                v2_0 = nullptr;
+            } else {
+                v2_0 = mpOBJ_fix_pawn_f_pawnfont02->mpChildRoot->getObjectFromId(4u);
+            }
+        }
+        mpOBJ_fix_pawn_f_pawnfont02_f_num = static_cast<cGUIObjTexture*>(v2_0);
+        cGUIObject* v3_0;
+        if (mpOBJ_fix_pawn_f_pawnfont00 == nullptr) {
+            v3_0 = nullptr;
+        } else {
+            if (mpOBJ_fix_pawn_f_pawnfont00->mpChildRoot == nullptr) {
+                v3_0 = nullptr;
+            } else {
+                v3_0 = mpOBJ_fix_pawn_f_pawnfont00->mpChildRoot->getObjectFromId(8u);
+            }
+        }
+        mpOBJ_fix_pawn_f_pawnfont00_m_num = static_cast<cGUIObjMessage*>(v3_0);
+        cGUIObject* v4_0;
+        if (mpOBJ_fix_pawn_f_pawnfont01 == nullptr) {
+            v4_0 = nullptr;
+        } else {
+            if (mpOBJ_fix_pawn_f_pawnfont01->mpChildRoot == nullptr) {
+                v4_0 = nullptr;
+            } else {
+                v4_0 = mpOBJ_fix_pawn_f_pawnfont01->mpChildRoot->getObjectFromId(8u);
+            }
+        }
+        mpOBJ_fix_pawn_f_pawnfont01_m_num = static_cast<cGUIObjMessage*>(v4_0);
+        setPriority(static_cast<sGUIExt*>(sGUI::getInstance())->issuePriority(6u), true);
+        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIQueueAnnouncePawn::updateInit);
+    }
 }
 
 void uGUIQueueAnnouncePawn::moveAfter() {
@@ -317,9 +386,32 @@ void uGUIQueueAnnouncePawn::moveAfter() {
     setFixFrame();
 }
 
-__attribute__((weak)) void uGUIQueueAnnouncePawn::updateInit() {
-    DDON_STUB("uGUIQueueAnnouncePawn::updateInit")
-    /* stub */
+void uGUIQueueAnnouncePawn::updateInit() {
+    setPlay(true);
+    if (static_cast<unsigned int>(mState - 15) <= 4) {
+        const MT_CTSTR msg = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgHud(), [](unsigned int x) -> unsigned int { switch (x) { case 0u: return 22; case 1u: return 25; case 2u: return 24; case 3u: return 23; case 4u: return 21; default: return 22; } }(static_cast<unsigned int>(mState - 15)));
+        if (msg != nullptr) {
+            if (mpOBJ_msg_fix_anounce_m_anounce != nullptr) {
+                setMsgAnalyzerWork(0u, &mName.mStr[0]);
+                setObjectMessage(static_cast<cGUIObject*>(mpOBJ_msg_fix_anounce_m_anounce), msg, 0u, false);
+            }
+        }
+        setPlayingFlow(getFlow(6u), true);
+        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIQueueAnnouncePawn::updateIn);
+        if (static_cast<int>(mState) > -1) {
+            if (static_cast<unsigned int>(mState) <= 22) {
+                static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, tblSEIdQuestState[mState]);
+            }
+        }
+    } else {
+        setPlayingFlow(getFlow(6u), true);
+        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIQueueAnnouncePawn::updateIn);
+        if (static_cast<int>(mState) > -1) {
+            if (static_cast<unsigned int>(mState) <= 22) {
+                static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, tblSEIdQuestState[mState]);
+            }
+        }
+    }
 }
 
 void uGUIQueueAnnouncePawn::updateIn() {
@@ -346,9 +438,11 @@ void uGUIQueueAnnouncePawn::updateWait() {
     }
 }
 
-__attribute__((weak)) void uGUIQueueAnnouncePawn::updateOut() {
-    DDON_STUB("uGUIQueueAnnouncePawn::updateOut")
-    /* stub */
+void uGUIQueueAnnouncePawn::updateOut() {
+    if (!isEndFlowAnimation(false)) {
+        return;
+    }
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIQueueAnnouncePawn::updateExit);
 }
 
 __attribute__((weak)) void uGUIQueueAnnouncePawn::setFixFrame() {
@@ -356,12 +450,7 @@ __attribute__((weak)) void uGUIQueueAnnouncePawn::setFixFrame() {
     /* stub */
 }
 
-inline uGUIQueueAnnouncePawn::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIQueueAnnouncePawn::MyDTI uGUIQueueAnnouncePawn::DTI("uGUIQueueAnnouncePawn", &::uGUIQueueAnnounce::DTI, 2944ul, 0u, 0u);
-
 MtObject* uGUIQueueAnnouncePawn::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) uGUIQueueAnnouncePawn;
 }
 
@@ -373,6 +462,31 @@ void* uGUIQueueAnnounceQuest::operator new(size_t sz, u32 align) {
     return uGUIQueueAnnounceQuest::getAllocator()->memAlloc(sz, align, uGUIQueueAnnounceQuest::DTI.getID());
 }
 
+uGUIQueueAnnounceQuest::uGUIQueueAnnounceQuest() {
+    mpINST_Null_questanounce = nullptr;
+    mpINST_msg_fix_quest = nullptr;
+    mpOBJ_msg_quest_m_questname = nullptr;
+    mpOBJ_msg_quest_m_questlog = nullptr;
+    mpOBJ_msg_fix_quest_f_local00 = nullptr;
+    mpOBJ_msg_fix_quest_f_local01 = nullptr;
+    mpOBJ_msg_fix_quest_ColorAdjust_font = nullptr;
+    mpOBJ_msg_fix_quest_Null_ef = nullptr;
+    mpOBJ_msg_fix_quest_Null_crest = nullptr;
+    mpOBJ_msg_fix_quest_f_bg02 = nullptr;
+    mpOBJ_msg_fix_quest_f_bg04 = nullptr;
+    mpOBJ_msg_fix_quest_Null_reward = nullptr;
+    mpInstNullItems = nullptr;
+    mpInstNullIconItem = nullptr;
+    mpOBJ_msg_fix_quest_f_base01 = nullptr;
+    mpOBJ_msg_fix_quest_f_base03 = nullptr;
+    mItemNum = 0u;
+    mIconItemOfsX = 0.0f;
+    for (u32 i = 0; i < 5; i++) {
+        mIconItem[i].pInstNull = nullptr;
+    }
+    setArcTag(rArchiveListArray::convTagId("uGUIQueueAnnounceQuest"), 0u, false);
+}
+
 bool uGUIQueueAnnounceQuest::loadResource() {
     if ((mpGUIRes == nullptr) && ((mpGUIRes = static_cast<rGUI*>(uiCreateResource(getArcTag(0u), rArchiveListArray::convSearchId("RES_ID_QUESTLOG_GUI"), 129u, 1473740270l))) == nullptr)) {
         return false;
@@ -380,19 +494,90 @@ bool uGUIQueueAnnounceQuest::loadResource() {
     return true;
 }
 
-__attribute__((weak)) void uGUIQueueAnnounceQuest::setup() {
-    DDON_STUB("uGUIQueueAnnounceQuest::setup")
-    /* stub */
+void uGUIQueueAnnounceQuest::setup() {
+    uGUIBase::setup();
+    if (mIsEndLoadResource) {
+        setPriority(static_cast<sGUIExt*>(sGUI::getInstance())->issuePriority(sGUIExt::PRIOGRP_ANNOUNCE_HIGH), true);
+        setPlay(true);
+        getCastInstance(mpINST_Null_questanounce, 4);
+        getCastInstance(mpINST_msg_fix_quest, 2);
+        applyCast(mpOBJ_msg_quest_m_questname, getObjectFromId(2, 2));
+        if (mState == STATE_DISCOVER) {
+            MtStringEx<256> quest_name;
+            quest_name.format(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 463), mName.ptr());
+            setObjectMessage(mpOBJ_msg_quest_m_questname, quest_name, 0, false);
+        } else {
+            setObjectMessage(mpOBJ_msg_quest_m_questname, mName, 0, false);
+        }
+        setMsgAnalyzerScheduleId(mScheduleId);
+        cLightQuestManager::cLightQuestInfo* pInfo = static_cast<cLightQuestManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_LIGHT))->getLightQuestInfo(nQuest::SCHEDULE_ID(mScheduleId));
+        if (pInfo != nullptr) {
+            setMsgAnalyzerWork(0, static_cast<cLightQuestManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_LIGHT))->getLightQuestTargetNumNow(nQuest::SCHEDULE_ID(mScheduleId)));
+            setMsgAnalyzerWork(1, pInfo->mNum);
+        } else if (mQueueAnnounceData.mDeliverItemId != 0) {
+            setMsgAnalyzerWork(0, mQueueAnnounceData.mDeliverItemId);
+            setMsgAnalyzerWork(1, mQueueAnnounceData.mDeliverItemNum);
+            setMsgAnalyzerWork(2, mQueueAnnounceData.mDeliverItemNum);
+        }
+        getCastObjectMessage(mpOBJ_msg_quest_m_questlog, 2, 4, mInfo);
+        getCastObject(mpOBJ_msg_fix_quest_f_local00, 2, 67);
+        getCastObject(mpOBJ_msg_fix_quest_f_local01, 2, 18);
+        getCastObject(mpOBJ_msg_fix_quest_ColorAdjust_font, 2, 17);
+        getCastObject(mpOBJ_msg_fix_quest_Null_ef, 2, 64);
+        getCastObject(mpOBJ_msg_fix_quest_Null_crest, 2, 57);
+        getCastObject(mpOBJ_msg_fix_quest_f_bg02, 2, 49);
+        getCastObject(mpOBJ_msg_fix_quest_f_bg04, 2, 53);
+        getCastObject(mpOBJ_msg_fix_quest_Null_reward, 2, 69);
+        getCastInstance(mpInstNullItems, 24);
+        getCastInstance(mpInstNullIconItem, 9);
+        setInstanceVisible(mpInstNullItems, false);
+        setInstanceVisible(mpInstNullIconItem, false);
+        getCastObject(mpOBJ_msg_fix_quest_f_base01, 2, 31);
+        getCastObject(mpOBJ_msg_fix_quest_f_base03, 2, 73);
+        mIconItemOfsX = getVariableInitParamS32FromId(3);
+        setupReward();
+        if (mQueueAnnounceData.mState == STATE_PARTY_REWARD) {
+            sQuestManagerExt::getInstance()->notifyPartyReward();
+        }
+        setNextFunc(&uGUIQueueAnnounceQuest::updateInit);
+    }
 }
 
-__attribute__((weak)) void uGUIQueueAnnounceQuest::setQueueAnnoucneData(sGUIExt::stQueueAnnounce* pData) {
-    DDON_STUB("uGUIQueueAnnounceQuest::setQueueAnnoucneData")
-    /* stub */
+void uGUIQueueAnnounceQuest::setQueueAnnoucneData(sGUIExt::stQueueAnnounce* pData) {
+    if (pData == nullptr) {
+        return;
+    }
+    mQueueAnnounceData.mEnable = pData->mEnable;
+    mQueueAnnounceData.mScheduleId = pData->mScheduleId;
+    mQueueAnnounceData.mType = pData->mType;
+    mQueueAnnounceData.mState = pData->mState;
+    mQueueAnnounceData.mName = pData->mName;
+    mQueueAnnounceData.mInfo = pData->mInfo;
+    mQueueAnnounceData.mNumber = pData->mNumber;
+    memcpy(mQueueAnnounceData.mRewardItem, pData->mRewardItem, sizeof(mQueueAnnounceData.mRewardItem));
+    mQueueAnnounceData.mRandRewardNum = pData->mRandRewardNum;
+    mQueueAnnounceData.mChargeRewardNum = pData->mChargeRewardNum;
+    mQueueAnnounceData.mDeliverItemId = pData->mDeliverItemId;
+    mQueueAnnounceData.mDeliverItemNum = pData->mDeliverItemNum;
+    setScheduleId(mQueueAnnounceData.mScheduleId);
 }
 
-__attribute__((weak)) void uGUIQueueAnnounceQuest::updateInit() {
-    DDON_STUB("uGUIQueueAnnounceQuest::updateInit")
-    /* stub */
+void uGUIQueueAnnounceQuest::updateInit() {
+    if (static_cast<int>(mState) > -1) {
+        if (static_cast<unsigned int>(mState) <= 22) {
+            static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, tblSEIdQuestState[mState]);
+        }
+    }
+    setFlowAndInit(4u, false);
+    setSequenceId(mpINST_msg_fix_quest, 2u, true);
+    if (mpInstNullItems != nullptr) {
+        if (mItemNum == 0) {
+            mpInstNullItems->setVisible(false);
+            mpInstNullItems->setExecuteTree(false);
+        }
+    }
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIQueueAnnounceQuest::updateIn);
+    updateDisp();
 }
 
 void uGUIQueueAnnounceQuest::updateIn() {
@@ -425,9 +610,12 @@ void uGUIQueueAnnounceQuest::updateWait() {
     updateDisp();
 }
 
-__attribute__((weak)) void uGUIQueueAnnounceQuest::updateOut() {
-    DDON_STUB("uGUIQueueAnnounceQuest::updateOut")
-    /* stub */
+void uGUIQueueAnnounceQuest::updateOut() {
+    mIsFadeOut = true;
+    if (isEndFlowAnimation(true)) {
+        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIQueueAnnounceQuest::updateExit);
+    }
+    updateDisp();
 }
 
 __attribute__((weak)) void uGUIQueueAnnounceQuest::updateDisp() {
@@ -435,9 +623,9 @@ __attribute__((weak)) void uGUIQueueAnnounceQuest::updateDisp() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIQueueAnnounceQuest::evEnd() {
-    DDON_STUB("uGUIQueueAnnounceQuest::evEnd")
-    /* stub */
+void uGUIQueueAnnounceQuest::evEnd() {
+    this->uGUI::evEnd();
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIQueueAnnounceQuest::updateExit);
 }
 
 __attribute__((weak)) void uGUIQueueAnnounceQuest::setupReward() {
@@ -450,10 +638,6 @@ __attribute__((weak)) void uGUIQueueAnnounceQuest::setupItem(u32 uItemNo, bool b
     /* stub */
 }
 
-inline uGUIQueueAnnounceQuest::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIQueueAnnounceQuest::MyDTI uGUIQueueAnnounceQuest::DTI("uGUIQueueAnnounceQuest", &::uGUIQueueAnnounce::DTI, 6736ul, 0u, 0u);
-
 MtObject* uGUIQueueAnnounceQuest::MyDTI::newInstance() const {
     return new (16u) uGUIQueueAnnounceQuest;
 }
@@ -464,6 +648,24 @@ const MtDTI& uGUIQueueAnnounceQuestAllClear::getDTI() const {
 
 void* uGUIQueueAnnounceQuestAllClear::operator new(size_t sz, u32 align) {
     return uGUIQueueAnnounceQuestAllClear::getAllocator()->memAlloc(sz, align, uGUIQueueAnnounceQuestAllClear::DTI.getID());
+}
+
+uGUIQueueAnnounceQuestAllClear::uGUIQueueAnnounceQuestAllClear() {
+    mpINST_Null_questanounce = nullptr;
+    mpINST_msg_fix_quest = nullptr;
+    memset(mpOBJ_msg_quest_m_questname, 0, sizeof(mpOBJ_msg_quest_m_questname));
+    mpOBJ_msg_fix_quest_f_local00 = nullptr;
+    mpOBJ_msg_fix_quest_f_local01 = nullptr;
+    mpOBJ_msg_fix_quest_ColorAdjust_font = nullptr;
+    mpOBJ_msg_fix_quest_Null_ef = nullptr;
+    mpOBJ_msg_fix_quest_Null_crest = nullptr;
+    mpOBJ_msg_fix_quest_Null_reward = nullptr;
+    mpOBJ_msg_fix_quest_f_bg02 = nullptr;
+    mpOBJ_msg_fix_quest_f_bg04 = nullptr;
+    mpOBJ_msg_fix_quest_f_base01 = nullptr;
+    mpOBJ_msg_fix_quest_f_base03 = nullptr;
+    claerAnsetQueueAnnoucneData();
+    setArcTag(rArchiveListArray::convTagId("uGUIQueueAnnounceQuest"), 0u, false);
 }
 
 bool uGUIQueueAnnounceQuestAllClear::loadResource() {
@@ -542,14 +744,36 @@ void uGUIQueueAnnounceQuestAllClear::setup() {
     }
 }
 
-__attribute__((weak)) void uGUIQueueAnnounceQuestAllClear::setQueueAnnoucneData(sGUIExt::stQueueAnnounce* pData) {
-    DDON_STUB("uGUIQueueAnnounceQuestAllClear::setQueueAnnoucneData")
-    /* stub */
+void uGUIQueueAnnounceQuestAllClear::setQueueAnnoucneData(sGUIExt::stQueueAnnounce* pData) {
+    for (u32 i = 0; i < 16; i++) {
+        if (!mQueueAnnounceData[i].mEnable) {
+            mQueueAnnounceData[i].mEnable = true;
+            mQueueAnnounceData[i].mScheduleId = pData->mScheduleId;
+            mQueueAnnounceData[i].mType = pData->mType;
+            mQueueAnnounceData[i].mState = pData->mState;
+            mQueueAnnounceData[i].mName = pData->mName;
+            mQueueAnnounceData[i].mInfo = pData->mInfo;
+            mQueueAnnounceData[i].mNumber = pData->mNumber;
+            memcpy(mQueueAnnounceData[i].mRewardItem, pData->mRewardItem, sizeof(mQueueAnnounceData[i].mRewardItem));
+            mQueueAnnounceData[i].mRandRewardNum = pData->mRandRewardNum;
+            mQueueAnnounceData[i].mChargeRewardNum = pData->mChargeRewardNum;
+            mQueueAnnounceData[i].mDeliverItemId = pData->mDeliverItemId;
+            mQueueAnnounceData[i].mDeliverItemNum = pData->mDeliverItemNum;
+            break;
+        }
+    }
 }
 
-__attribute__((weak)) void uGUIQueueAnnounceQuestAllClear::updateInit() {
-    DDON_STUB("uGUIQueueAnnounceQuestAllClear::updateInit")
-    /* stub */
+void uGUIQueueAnnounceQuestAllClear::updateInit() {
+    if (static_cast<int>(mState) > -1) {
+        if (static_cast<unsigned int>(mState) <= 22) {
+            static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, tblSEIdQuestState[mState]);
+        }
+    }
+    setFlowAndInit(4u, false);
+    setSequenceId(mpINST_msg_fix_quest, 2u, true);
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIQueueAnnounceQuestAllClear::updateIn);
+    updateDisp();
 }
 
 void uGUIQueueAnnounceQuestAllClear::updateIn() {
@@ -561,14 +785,28 @@ void uGUIQueueAnnounceQuestAllClear::updateIn() {
     updateDisp();
 }
 
-__attribute__((weak)) void uGUIQueueAnnounceQuestAllClear::updateWait() {
-    DDON_STUB("uGUIQueueAnnounceQuestAllClear::updateWait")
-    /* stub */
+void uGUIQueueAnnounceQuestAllClear::updateWait() {
+    mFadeCount += sMain::getInstance()->getDeltaTime() / sMain::getInstance()->mFps;
+    if (mFadeCount >= mFadeCountChk) {
+        if (isAnsetQueueAnnoucneData()) {
+            mFadeCount = 0.0f;
+            setSequenceId(mpINST_msg_fix_quest, 0xf4245, true);
+            mpCurrentFunc = static_cast<void (uGUIBase::*)()>(&uGUIQueueAnnounceQuestAllClear::updateQuestOut);
+        } else {
+            setFlowAndInit(5, false);
+            setSequenceId(mpINST_msg_fix_quest, 3, true);
+            mpCurrentFunc = static_cast<void (uGUIBase::*)()>(&uGUIQueueAnnounceQuestAllClear::updateOut);
+        }
+    }
+    updateDisp();
 }
 
-__attribute__((weak)) void uGUIQueueAnnounceQuestAllClear::updateOut() {
-    DDON_STUB("uGUIQueueAnnounceQuestAllClear::updateOut")
-    /* stub */
+void uGUIQueueAnnounceQuestAllClear::updateOut() {
+    mIsFadeOut = true;
+    if (isEndFlowAnimation(true)) {
+        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIQueueAnnounceQuestAllClear::updateExit);
+    }
+    updateDisp();
 }
 
 void uGUIQueueAnnounceQuestAllClear::updateQuestIn() {
@@ -628,26 +866,83 @@ void uGUIQueueAnnounceQuestAllClear::updateQuestOut() {
     updateDisp();
 }
 
-__attribute__((weak)) void uGUIQueueAnnounceQuestAllClear::updateDisp() {
-    DDON_STUB("uGUIQueueAnnounceQuestAllClear::updateDisp")
-    /* stub */
+void uGUIQueueAnnounceQuestAllClear::updateDisp() {
+    static const bool crest_visible[] = {true, false, true, false, false, true, false, true, true, false, true};
+    f32 fix_frame = 0.0f;
+    if (mState >= 0 && mState < sizeof(tblFixFQuestState) / sizeof(tblFixFQuestState[0])) {
+        fix_frame = 0.0f;
+        if (mType < sizeof(tblFixFQuestType) / sizeof(tblFixFQuestType[0])) {
+            fix_frame = tblFixFQuestType[mType] + tblFixFQuestState[mState];
+        }
+        const bool is_crest_visible = crest_visible[mState];
+        if (mpOBJ_msg_fix_quest_f_local00 != nullptr) {
+            mpOBJ_msg_fix_quest_f_local00->setVisible(is_crest_visible);
+        }
+        if (mpOBJ_msg_fix_quest_Null_ef != nullptr) {
+            mpOBJ_msg_fix_quest_Null_ef->setVisible(is_crest_visible);
+        }
+        if (mpOBJ_msg_fix_quest_Null_crest != nullptr) {
+            mpOBJ_msg_fix_quest_Null_crest->setVisible(is_crest_visible);
+        }
+        if (mpOBJ_msg_fix_quest_ColorAdjust_font != nullptr) {
+            mpOBJ_msg_fix_quest_ColorAdjust_font->setAmbientColor(::elf_tblColorQuestState_25b4160[mState]);
+        }
+    }
+    if (mpOBJ_msg_fix_quest_f_local00 != nullptr) {
+        mpOBJ_msg_fix_quest_f_local00->setCurrentFrame(fix_frame, true);
+    }
+    if (mpOBJ_msg_fix_quest_f_local01 != nullptr) {
+        mpOBJ_msg_fix_quest_f_local01->setCurrentFrame(fix_frame, true);
+    }
+    if (mpOBJ_msg_fix_quest_f_bg02 != nullptr) {
+        mpOBJ_msg_fix_quest_f_bg02->setCurrentFrame(fix_frame, true);
+    }
+    if (mpOBJ_msg_fix_quest_f_bg04 != nullptr) {
+        mpOBJ_msg_fix_quest_f_bg04->setCurrentFrame(fix_frame, true);
+    }
+    if (mpOBJ_msg_fix_quest_Null_reward != nullptr) {
+        mpOBJ_msg_fix_quest_Null_reward->setVisible(false);
+    }
+    if (mpOBJ_msg_fix_quest_f_base01 != nullptr) {
+        mpOBJ_msg_fix_quest_f_base01->setVisible(false);
+    }
+    if (mpOBJ_msg_fix_quest_f_base03 != nullptr) {
+        mpOBJ_msg_fix_quest_f_base03->setVisible(true);
+    }
 }
 
-__attribute__((weak)) void uGUIQueueAnnounceQuestAllClear::evEnd() {
-    DDON_STUB("uGUIQueueAnnounceQuestAllClear::evEnd")
-    /* stub */
+void uGUIQueueAnnounceQuestAllClear::evEnd() {
+    this->uGUI::evEnd();
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIQueueAnnounceQuestAllClear::updateExit);
 }
 
-__attribute__((weak)) void uGUIQueueAnnounceQuestAllClear::claerAnsetQueueAnnoucneData() {
-    DDON_STUB("uGUIQueueAnnounceQuestAllClear::claerAnsetQueueAnnoucneData")
-    /* stub */
+void uGUIQueueAnnounceQuestAllClear::claerAnsetQueueAnnoucneData() {
+    for (u32 i = 0; i < 16; i++) {
+        mQueueAnnounceData[i].clear();
+    }
 }
-
-inline uGUIQueueAnnounceQuestAllClear::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIQueueAnnounceQuestAllClear::MyDTI uGUIQueueAnnounceQuestAllClear::DTI("uGUIQueueAnnounceQuestAllClear", &::uGUIQueueAnnounce::DTI, 4736ul, 0u, 0u);
 
 MtObject* uGUIQueueAnnounceQuestAllClear::MyDTI::newInstance() const {
     return new (16u) uGUIQueueAnnounceQuestAllClear;
 }
+
+inline uGUIQueueAnnounce::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIQueueAnnounce::MyDTI uGUIQueueAnnounce::DTI("uGUIQueueAnnounce", &::uGUIBase::DTI, 2816ul, 0u, 0u);
+
+inline uGUIQueueAnnounceQuest::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIQueueAnnounceQuest::MyDTI uGUIQueueAnnounceQuest::DTI("uGUIQueueAnnounceQuest", &::uGUIQueueAnnounce::DTI, 6736ul, 0u, 0u);
+
+inline uGUIQueueAnnounceCaution::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIQueueAnnounceCaution::MyDTI uGUIQueueAnnounceCaution::DTI("uGUIQueueAnnounceCaution", &::uGUIQueueAnnounce::DTI, 2848ul, 0u, 0u);
+
+inline uGUIQueueAnnouncePawn::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIQueueAnnouncePawn::MyDTI uGUIQueueAnnouncePawn::DTI("uGUIQueueAnnouncePawn", &::uGUIQueueAnnounce::DTI, 2944ul, 0u, 0u);
+
+inline uGUIQueueAnnounceQuestAllClear::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIQueueAnnounceQuestAllClear::MyDTI uGUIQueueAnnounceQuestAllClear::DTI("uGUIQueueAnnounceQuestAllClear", &::uGUIQueueAnnounce::DTI, 4736ul, 0u, 0u);
 

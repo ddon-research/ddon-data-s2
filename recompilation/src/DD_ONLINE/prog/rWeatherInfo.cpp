@@ -1,11 +1,13 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "rWeatherInfo.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtDataReader.h"
 #include "../../MT/MtDataWriter.h"
+#include "../../MT/MtEaseCurve.h"
 #include "../../MT/MtMath.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
@@ -16,6 +18,9 @@
 #include "../../generated/shared/nDDOIO.h"
 #include "../../generated/shared/nDDOMath.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "nWeather.h"
 #include "../../XFramework/rModel.h"
 #include "../../XFramework/rScheduler.h"
@@ -36,6 +41,11 @@ extern template __attribute__((noinline)) void rTbl2<cWeatherInfo>::allocData(un
 extern template __attribute__((noinline)) void rTbl2<cWeatherParamEfcInfo>::allocData(unsigned int);
 #endif
 
+using u32 = unsigned int;
+bool calcWeatherFogInfoTime(cWeatherFogInfo* pDst, rWeatherFogInfo* pRes, u32 time);
+using u32 = unsigned int;
+bool calcWeatherFogInfoTime(cWeatherFogInfo* pDst, cWeatherParamInfo* pRes, u32 time);
+
 const MtDTI& cWeatherCloudModel::getDTI() const {
     return cWeatherCloudModel::DTI;
 }
@@ -43,7 +53,7 @@ const MtDTI& cWeatherCloudModel::getDTI() const {
 cWeatherCloudModel::~cWeatherCloudModel() {
 }
 
-__attribute__((weak)) void cWeatherCloudModel::load(MtDataReader& r) {
+void cWeatherCloudModel::load(MtDataReader& r) {
     char t0[64];
     const MtDTI* t1;
     r.readString(t0, 64u);
@@ -60,10 +70,6 @@ __attribute__((weak)) void cWeatherCloudModel::load(MtDataReader& r) {
     nDDOIO::readData(r, mFogAddRate);
     nDDOIO::readData(r, mViewType);
 }
-
-inline cWeatherCloudModel::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cWeatherCloudModel::MyDTI cWeatherCloudModel::DTI("cWeatherCloudModel", &::cWeatherObjectRes::DTI, 48ul, 0u, 0u);
 
 MtObject* cWeatherCloudModel::MyDTI::newInstance() const {
     return new (16u) cWeatherCloudModel;
@@ -91,12 +97,7 @@ void cWeatherFogInfo::lerp(cWeatherFogInfo* pDst, const cWeatherFogInfo& a, cons
     pDst->mEnd = nDDOMath::lerp(a.mEnd, b.mEnd, rate);
 }
 
-inline cWeatherFogInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cWeatherFogInfo::MyDTI cWeatherFogInfo::DTI("cWeatherFogInfo", &::cWeatherObjectRes::DTI, 48ul, 0u, 0u);
-
 MtObject* cWeatherFogInfo::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cWeatherFogInfo;
 }
 
@@ -110,13 +111,8 @@ cWeatherInfo::cWeatherInfo() {
     mWaterLRate = 1.0f;
 }
 
-inline cWeatherInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cWeatherInfo::MyDTI cWeatherInfo::DTI("cWeatherInfo", &::cWeatherObjectRes::DTI, 304ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cWeatherInfo::MyDTI::newInstance() const {
-    DDON_STUB("cWeatherInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* cWeatherInfo::MyDTI::newInstance() const {
+    return new (16u) cWeatherInfo;
 }
 
 const MtDTI& cWeatherParam::getDTI() const {
@@ -124,7 +120,6 @@ const MtDTI& cWeatherParam::getDTI() const {
 }
 
 cWeatherParam::cWeatherParam() {
-    // Approximate from the ELF
     mSunColor.x = 21.6f;
     mSunColor.y = 23.49f;
     mSunColor.z = 27.0f;
@@ -214,17 +209,28 @@ void cWeatherParam::lerp(cWeatherParam* pDst, const cWeatherParam& a, const cWea
     }
 }
 
-__attribute__((weak)) void cWeatherParam::setupDefault(cWeatherParam* pDst) {
-    DDON_STUB("cWeatherParam::setupDefault")
-    /* stub */
+void cWeatherParam::setupDefault(cWeatherParam* pDst) {
+    pDst->mSunColor.x = 21.6f;
+    pDst->mSunColor.y = 23.49f;
+    pDst->mSunColor.z = 27.0f;
+    pDst->mSunColor.pad_ = 0.0f;
+    pDst->mMieScattering.x = 7.554876f;
+    pDst->mMieScattering.y = 7.554876f;
+    pDst->mMieScattering.z = 7.554876f;
+    pDst->mMieScattering.pad_ = 0.0f;
+    pDst->mMieDensity = 1.0f;
+    pDst->mCloudHeight = 4000.0f;
+    pDst->mCloudiness = 0.0f;
+    pDst->mCloudThickness = 100.0f;
+    pDst->mCloudScattering = 0.0f;
+    pDst->mCloudEccentricity = 0.4f;
+    pDst->mMoonLRate = 1.0f;
+    pDst->mSunIntensityRate = 1.0f;
+    pDst->mEnvMapBaseScale = 1.0f;
+    pDst->mFogDensity = 1.0f;
 }
 
-inline cWeatherParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cWeatherParam::MyDTI cWeatherParam::DTI("cWeatherParam", &::cWeatherObjectRes::DTI, 96ul, 0u, 0u);
-
 MtObject* cWeatherParam::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cWeatherParam;
 }
 
@@ -235,11 +241,7 @@ const MtDTI& cWeatherParamEfcInfo::getDTI() const {
 cWeatherParamEfcInfo::~cWeatherParamEfcInfo() {
 }
 
-inline cWeatherParamEfcInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cWeatherParamEfcInfo::MyDTI cWeatherParamEfcInfo::DTI("cWeatherParamEfcInfo", &::cWeatherObjectRes::DTI, 24ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cWeatherParamEfcInfo::MyDTI::newInstance() const {
+MtObject* cWeatherParamEfcInfo::MyDTI::newInstance() const {
     return new (16u) cWeatherParamEfcInfo;
 }
 
@@ -250,11 +252,7 @@ const MtDTI& cWeatherParamInfo::getDTI() const {
 cWeatherParamInfo::~cWeatherParamInfo() {
 }
 
-inline cWeatherParamInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cWeatherParamInfo::MyDTI cWeatherParamInfo::DTI("cWeatherParamInfo", &::cWeatherObjectRes::DTI, 240ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cWeatherParamInfo::MyDTI::newInstance() const {
+MtObject* cWeatherParamInfo::MyDTI::newInstance() const {
     return new (16u) cWeatherParamInfo;
 }
 
@@ -279,10 +277,6 @@ u32 rWeatherFogInfo::getDataVersion() const {
     return 3;
 }
 
-inline rWeatherFogInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rWeatherFogInfo::MyDTI rWeatherFogInfo::DTI("rWeatherFogInfo", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
 MtObject* rWeatherFogInfo::MyDTI::newInstance() const {
     return new (16u) rWeatherFogInfo;
 }
@@ -292,7 +286,6 @@ const MtDTI& rWeatherInfoTbl::getDTI() const {
 }
 
 bool rWeatherInfoTbl::loadData(MtDataReader& in, cWeatherInfo* pData) {
-    // Approximate from the ELF
     pData->mID = in.readU16();
     pData->mToFrame = in.readF32();
     pData->mWaterLRate = in.readF32();
@@ -312,10 +305,6 @@ u32 rWeatherInfoTbl::getDataVersion() const {
     return 16;
 }
 
-inline rWeatherInfoTbl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rWeatherInfoTbl::MyDTI rWeatherInfoTbl::DTI("rWeatherInfoTbl", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
 MtObject* rWeatherInfoTbl::MyDTI::newInstance() const {
     return new (16u) rWeatherInfoTbl;
 }
@@ -324,7 +313,7 @@ const MtDTI& rWeatherParamEfcInfo::getDTI() const {
     return rWeatherParamEfcInfo::DTI;
 }
 
-__attribute__((weak)) bool rWeatherParamEfcInfo::loadData(MtDataReader& in, cWeatherParamEfcInfo* pData) {
+bool rWeatherParamEfcInfo::loadData(MtDataReader& in, cWeatherParamEfcInfo* pData) {
     nDDOIO::readData(in, pData->mWeatherID);
     char t0[64];
     const MtDTI* t1;
@@ -345,10 +334,6 @@ u32 rWeatherParamEfcInfo::getDataVersion() const {
     return 1;
 }
 
-inline rWeatherParamEfcInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rWeatherParamEfcInfo::MyDTI rWeatherParamEfcInfo::DTI("rWeatherParamEfcInfo", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
 MtObject* rWeatherParamEfcInfo::MyDTI::newInstance() const {
     return new (16u) rWeatherParamEfcInfo;
 }
@@ -357,7 +342,7 @@ const MtDTI& rWeatherParamInfoTbl::getDTI() const {
     return rWeatherParamInfoTbl::DTI;
 }
 
-__attribute__((weak)) bool rWeatherParamInfoTbl::loadData(MtDataReader& in, cWeatherParamInfo* pData) {
+bool rWeatherParamInfoTbl::loadData(MtDataReader& in, cWeatherParamInfo* pData) {
     pData->mWeatherParam.load(in);
     nDDOIO::readData(in, pData->mWeatherID);
     nDDOIO::readData(in, pData->mWeatherSoundVolume);
@@ -393,19 +378,12 @@ u32 rWeatherParamInfoTbl::getDataVersion() const {
     return 12;
 }
 
-inline rWeatherParamInfoTbl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rWeatherParamInfoTbl::MyDTI rWeatherParamInfoTbl::DTI("rWeatherParamInfoTbl", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
 MtObject* rWeatherParamInfoTbl::MyDTI::newInstance() const {
     return new (16u) rWeatherParamInfoTbl;
 }
 
 const MtDTI& rWeatherStageInfo::getDTI() const {
     return rWeatherStageInfo::DTI;
-}
-
-rWeatherStageInfo::~rWeatherStageInfo() {
 }
 
 void rWeatherStageInfo::createProperty(MtPropertyList& s) {
@@ -426,7 +404,7 @@ MT_CTSTR rWeatherStageInfo::getExt() const {
     return "wsi";
 }
 
-__attribute__((weak)) bool rWeatherStageInfo::load(MtStream& in) {
+bool rWeatherStageInfo::load(MtStream& in) {
     char t0[64];
     const MtDTI* t1;
     MtDataReader r(in, 4096u);
@@ -485,7 +463,7 @@ __attribute__((weak)) bool rWeatherStageInfo::load(MtStream& in) {
     return true;
 }
 
-__attribute__((weak)) bool rWeatherStageInfo::save(MtStream& out) {
+bool rWeatherStageInfo::save(MtStream& out) {
     MtDataWriter w(out, 4096u, 4096u);
     u32 magic = MAGIC_NUM;
     u32 version = DATA_VERSION;
@@ -550,13 +528,67 @@ __attribute__((weak)) bool rWeatherStageInfo::save(MtStream& out) {
     return true;
 }
 
+MtObject* rWeatherStageInfo::MyDTI::newInstance() const {
+    return new (16u) rWeatherStageInfo;
+}
+
+__attribute__((weak)) bool calcWeatherFogInfoTime(cWeatherFogInfo* pDst, rWeatherFogInfo* pRes, u32 time) {
+    DDON_STUB("calcWeatherFogInfoTime")
+    return {};
+}
+
+bool calcWeatherFogInfoTime(cWeatherFogInfo* pDst, cWeatherParamInfo* pRes, u32 time) {
+    if (pRes != nullptr) {
+        if (pRes->mpFogParam.mpPtr != nullptr) {
+            return ::calcWeatherFogInfoTime(pDst, pRes->mpFogParam.mpPtr, time);
+        }
+    }
+    return false;
+}
+
+inline cWeatherInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cWeatherInfo::MyDTI cWeatherInfo::DTI("cWeatherInfo", &::cWeatherObjectRes::DTI, 304ul, 0u, 0u);
+
+inline rWeatherInfoTbl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rWeatherInfoTbl::MyDTI rWeatherInfoTbl::DTI("rWeatherInfoTbl", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+inline cWeatherParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cWeatherParam::MyDTI cWeatherParam::DTI("cWeatherParam", &::cWeatherObjectRes::DTI, 96ul, 0u, 0u);
+
+inline cWeatherCloudModel::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cWeatherCloudModel::MyDTI cWeatherCloudModel::DTI("cWeatherCloudModel", &::cWeatherObjectRes::DTI, 48ul, 0u, 0u);
+
+inline cWeatherParamInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cWeatherParamInfo::MyDTI cWeatherParamInfo::DTI("cWeatherParamInfo", &::cWeatherObjectRes::DTI, 240ul, 0u, 0u);
+
+inline rWeatherParamInfoTbl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rWeatherParamInfoTbl::MyDTI rWeatherParamInfoTbl::DTI("rWeatherParamInfoTbl", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+inline cWeatherParamEfcInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cWeatherParamEfcInfo::MyDTI cWeatherParamEfcInfo::DTI("cWeatherParamEfcInfo", &::cWeatherObjectRes::DTI, 24ul, 0u, 0u);
+
+inline rWeatherParamEfcInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rWeatherParamEfcInfo::MyDTI rWeatherParamEfcInfo::DTI("rWeatherParamEfcInfo", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+inline cWeatherFogInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cWeatherFogInfo::MyDTI cWeatherFogInfo::DTI("cWeatherFogInfo", &::cWeatherObjectRes::DTI, 48ul, 0u, 0u);
+
+inline rWeatherFogInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rWeatherFogInfo::MyDTI rWeatherFogInfo::DTI("rWeatherFogInfo", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
 inline rWeatherStageInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 rWeatherStageInfo::MyDTI rWeatherStageInfo::DTI("rWeatherStageInfo", &::cResource::DTI, 224ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* rWeatherStageInfo::MyDTI::newInstance() const {
-    return new (16u) rWeatherStageInfo;
-}
 
 template MtTypedArray<cWeatherCloudModel>::~MtTypedArray();
 
@@ -578,14 +610,12 @@ template bool rTbl2<cWeatherParamEfcInfo>::load(MtStream&);
 
 template bool rTbl2<cWeatherParamInfo>::load(MtStream&);
 
-// Approximate from the ELF
 template bool rTbl2<cWeatherFogInfo>::loadCore(MtDataReader&);
 
 template bool rTbl2<cWeatherInfo>::loadCore(MtDataReader&);
 
 template bool rTbl2<cWeatherParamEfcInfo>::loadCore(MtDataReader&);
 
-// Approximate from the ELF
 template bool rTbl2<cWeatherParamInfo>::loadCore(MtDataReader&);
 
 template const cWeatherFogInfo* rTbl2<cWeatherFogInfo>::getData(unsigned int) const;
@@ -604,15 +634,15 @@ template unsigned int rTbl2<cWeatherParamEfcInfo>::getDataNum() const;
 
 template unsigned int rTbl2<cWeatherParamInfo>::getDataNum() const;
 
-// Approximate from the ELF
 template rTbl2<cWeatherFogInfo>::~rTbl2();
 
-// Approximate from the ELF
 template rTbl2<cWeatherInfo>::~rTbl2();
 
-// Approximate from the ELF
 template rTbl2<cWeatherParamEfcInfo>::~rTbl2();
 
-// Approximate from the ELF
 template rTbl2<cWeatherParamInfo>::~rTbl2();
+
+template void rTbl2<cWeatherInfo>::allocData(unsigned int);
+
+template void rTbl2<cWeatherParamEfcInfo>::allocData(unsigned int);
 

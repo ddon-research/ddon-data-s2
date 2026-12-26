@@ -161,6 +161,10 @@ inline u32 rSoundAreaInfo::getBtlBgmOutroNo() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline rSoundStreamRequest* rSoundAreaInfo::getSndBgmRes() {
+    return mpBgmSTQRes.getResPtr();
+}
+
 inline void rSoundAreaInfo::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::rSoundAreaInfo::DTI)->memFree(p_addr);
 }

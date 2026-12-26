@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIPawnReview.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -20,7 +21,10 @@
 #include "../../XFramework/cUnit.h"
 #include "nDDOUtility.h"
 #include "../../XFramework/nGUI.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nNet.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -81,6 +85,18 @@ const MtDTI& uGUIPawnReview::getDTI() const {
     return uGUIPawnReview::DTI;
 }
 
+uGUIPawnReview::uGUIPawnReview() : uGUIBase(1u, false), mpGUIRes(nullptr), mValidPosVNum(0), mpMockUp(nullptr) {
+    mValidPosVs.fill(POS_V_FEEDBACK_START);
+    memset(&mData, 0, sizeof(mData));
+    mIsSetup = false;
+    
+    orBaseF(BASEF_AAM | BASEF_WINDOW | BASEF_USE_MENU_CMN);
+    setEndType(ENDTYPE_KILL);
+    setBasePointerPriority(8, 1);
+    
+    setArcTag(rArchiveListArray::convTagId("uGUIPawnReview"), 0, false);
+}
+
 uGUIPawnReview::~uGUIPawnReview() {
     if (mpMockUp != nullptr) {
         mpMockUp->kill();
@@ -100,9 +116,60 @@ bool uGUIPawnReview::loadResource() {
     return loadGMDarc(getArcTag(0u), "RES_ID_PAWNREVIEW_RES_GMD", 0u);
 }
 
-__attribute__((weak)) void uGUIPawnReview::setup() {
-    DDON_STUB("uGUIPawnReview::setup")
-    /* stub */
+void uGUIPawnReview::setup() {
+    uGUIBase::setup();
+    if (!mIsEndLoadResource) {
+        return;
+    }
+    initMockUp();
+    setPriority(static_cast<sGUIExt*>(sGUI::getInstance())->issuePriority(12), true);
+    setPlay(true);
+    mData.mpINST_Null = static_cast<cGUIInstNull*>(getInstance(5, false));
+    setInstNull(mData.mpINST_Null, true);
+    mData.mpINST_Null_all = static_cast<cGUIInstNull*>(getInstance(6, false));
+    cGUIUtility::setVisible(mData.mpINST_Null_all, false);
+    mData.mpINST_msg_loadicon_root = static_cast<cGUIInstAnimation*>(getInstance(0x3b, false));
+    if (mData.mpINST_msg_loadicon_root != nullptr) {
+        cGUIInstance* const inst_msg_loadicon = mData.mpINST_msg_loadicon_root->getInstanceFromId(0x2d);
+        if (inst_msg_loadicon != nullptr) {
+            mData.mpINST_msg_loadicon = static_cast<cGUIInstAnimation*>(inst_msg_loadicon);
+        }
+    }
+    MT_CTSTR t0 = getGMDMsg(0, 0);
+    mData.mpOBJ_msg_top_m_top00 = static_cast<cGUIObjMessage*>(getObjectFromId(4, 2));
+    setObjectMessage(mData.mpOBJ_msg_top_m_top00, t0, 0, false);
+    MT_CTSTR t1 = getGMDMsg(1, 0);
+    mData.mpOBJ_msg_top_m_top01 = static_cast<cGUIObjMessage*>(getObjectFromId(4, 3));
+    setObjectMessage(mData.mpOBJ_msg_top_m_top01, t1, 0, false);
+    const MT_CTSTR msg_lv = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 0x15);
+    mData.mpOBJ_msg_prof_m_name = static_cast<cGUIObjMessage*>(getObjectFromId(7, 2));
+    mData.mpOBJ_msg_prof_m_lv00 = static_cast<cGUIObjMessage*>(getObjectFromId(7, 4));
+    setObjectMessage(mData.mpOBJ_msg_prof_m_lv00, msg_lv, 0, false);
+    mData.mpOBJ_msg_prof_m_num00 = static_cast<cGUIObjMessage*>(getObjectFromId(7, 5));
+    mData.mpOBJ_msg_prof_m_lv01 = static_cast<cGUIObjMessage*>(getObjectFromId(7, 14));
+    setObjectMessage(mData.mpOBJ_msg_prof_m_lv01, msg_lv, 0, false);
+    mData.mpOBJ_msg_prof_m_num01 = static_cast<cGUIObjMessage*>(getObjectFromId(7, 15));
+    cGUIInstance* inst = getInstance(16, false);
+    if (inst != nullptr) {
+        mIconJob.setup(this, inst);
+    }
+    feedbackItemSetup();
+    mEditButtons.elems[0].setup(this, 13);
+    mEditButtons.elems[1].setup(this, 17);
+    mEditButtons.elems[2].setup(this, 18);
+    inst = getInstance(14, false);
+    if (inst != nullptr) {
+        mButtons.elems[0].setup(this, inst, getGMDMsg(7, 0), -1.0f);
+    }
+    inst = getInstance(21, false);
+    if (inst != nullptr) {
+        mButtons.elems[1].setup(this, inst, getGMDMsg(8, 0), -1.0f);
+    }
+    mCloseButton.setup(this, getInstance(0x2c, false), static_cast<uGUIBase::cReferenceUICloseBtn::CloseFunc>(&uGUIPawnReview::evCtrlCancel));
+    mIsSetup = true;
+    if (!sMenu::getInstance()->mPawnManager.isMove()) {
+        mpCurrentFunc = static_cast<void (uGUIBase::*)()>(&uGUIPawnReview::updateInit);
+    }
 }
 
 void uGUIPawnReview::kill() {
@@ -153,7 +220,6 @@ __attribute__((weak)) void uGUIPawnReview::updateInit() {
 }
 
 void uGUIPawnReview::updateWait() {
-    // Approximate from the ELF
     if (mData.mpINST_msg_loadicon_root != nullptr) {
         if ((mData.mpINST_msg_loadicon_root->mAttr & 1u) != 0) {
             if (mpMockUp != nullptr) {
@@ -191,7 +257,7 @@ void uGUIPawnReview::moveInput() {
     mCloseButton.execute();
 }
 
-__attribute__((weak)) void uGUIPawnReview::moveEvent() {
+void uGUIPawnReview::moveEvent() {
 }
 
 __attribute__((weak)) void uGUIPawnReview::setupControls() {
@@ -199,9 +265,19 @@ __attribute__((weak)) void uGUIPawnReview::setupControls() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIPawnReview::updateFocus() {
-    DDON_STUB("uGUIPawnReview::updateFocus")
-    /* stub */
+void uGUIPawnReview::updateFocus() {
+    for (u32 i = 0; i < mRefrenceUIArray.length(); i++) {
+        mRefrenceUIArray[i]->setFocus(false);
+    }
+    const s32 pos_index = mControlMgr.getCurrentPos(0);
+    const POS_V pos_v = mValidPosVs[pos_index];
+    if (pos_v == POS_V_BUTTON) {
+        const s32 button_id = mControlMgr.getCurrentPos(1);
+        mButtons[button_id].setFocus(true);
+    } else if (pos_v >= POS_V_FEEDBACK_START && pos_v <= POS_V_FEEDBACK_END) {
+        const s32 edit_button_index = pos_v - POS_V_FEEDBACK_START;
+        mEditButtons[edit_button_index].setFocus(true);
+    }
 }
 
 u32 uGUIPawnReview::evCtrlMoveFocus(cControl::Message* msg) {
@@ -227,7 +303,6 @@ u32 uGUIPawnReview::evCtrlCancel(cControl::Message* msg) {
 }
 
 void uGUIPawnReview::initMockUp() {
-    // Approximate from the ELF
     if (!sMenu::getInstance()->mPawnManager.isMove()) {
         return;
     }
@@ -265,7 +340,7 @@ inline uGUIPawnReview::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 
 uGUIPawnReview::MyDTI uGUIPawnReview::DTI("uGUIPawnReview", &::uGUIBase::DTI, 5104ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIPawnReview::MyDTI::newInstance() const {
+MtObject* uGUIPawnReview::MyDTI::newInstance() const {
     return new (16u) uGUIPawnReview;
 }
 

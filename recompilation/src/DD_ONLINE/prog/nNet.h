@@ -470,6 +470,14 @@ inline void* CDataClientPartyListInfo::operator new(size_t sz, void* p_addr) {
 inline CDataClientPartyListInfo::CDataClientPartyListInfo() {
 }
 
+inline nNet::STATE nNet::cProgress::getState() {
+    return this->mState;
+}
+
+inline nNet::cProgress::CMD nNet::cProgress::getCommand() {
+    return this->mCommand;
+}
+
 inline bool nNet::cProgress::getWaitFlag() {
     return this->mWaitFlag;
 }
@@ -481,6 +489,90 @@ inline bool nNet::cProgress::getCancelFlag() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline bool nNet::checkClanDay(u32 day, u32 index) {
+    return (day & (1u << index)) != 0;
+}
+
+inline bool nNet::checkClanFeature(u32 feature, u32 index) {
+    return (feature & (1u << index)) != 0;
+}
+
+inline bool nNet::checkClanHour(u32 hour, u32 index) {
+    return (hour & (1u << index)) != 0;
+}
+
+inline bool nNet::checkClanMotto(u32 motto, u32 index) {
+    return (motto & (1u << index)) != 0;
+}
+
+inline void nNet::clearClanDay(u32& day, u32 index) {
+    day &= ~(1u << index);
+}
+
+inline void nNet::clearClanFeature(u32& feature, u32 index) {
+    feature &= ~(1u << index);
+}
+
+inline void nNet::clearClanHour(u32& hour, u32 index) {
+    hour &= ~(1u << index);
+}
+
+inline void nNet::clearClanMotto(u32& motto, u32 index) {
+    motto &= ~(1u << index);
+}
+
+inline u32 nNet::getRollBit(nJob::E_ROLE_TYPE rollType) {
+    return 1 << rollType;
+}
+
+inline void nNet::setClanDay(u32& day, u32 index) {
+    day |= 1u << index;
+}
+
+inline void nNet::setClanFeature(u32& feature, u32 index) {
+    feature |= 1u << index;
+}
+
+inline void nNet::setClanHour(u32& hour, u32 index) {
+    hour |= 1u << index;
+}
+
+inline void nNet::setClanMotto(u32& motto, u32 index) {
+    motto |= 1u << index;
+}
+
+inline nNet::cProgress::cProgress() {
+    reset();
+}
+
+inline void nNet::cProgress::reset() {
+    mCommand = CMD_ERROR;
+    mState = STATE_DEAD;
+    mCtrlIdx = CTRL_IDX_NONE;
+    mpNext = nullptr;
+    mTimer = 0.0f;
+    mFlag = false;
+    mValue = 0u;
+    mWaitFlag = false;
+    mCancelFlag = false;
+}
+
+inline void nNet::cProgress::setCommand(nNet::cProgress::CMD cmd) {
+    mCommand = cmd;
+}
+
+inline void nNet::cProgress::setCtrlIdx(nNet::cProgress::CTRL_IDX ctrlIdx) {
+    mCtrlIdx = ctrlIdx;
+}
+
+inline void nNet::cProgress::setState(nNet::STATE s) {
+    mState = s;
+}
+
+inline nNet::cResult::cResult() {
+    init();
+}
 
 inline void* CDataClientPartyListInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::CDataClientPartyListInfo::DTI)->memAlloc(sz, align, ::CDataClientPartyListInfo::DTI.::MtDTI::getID());

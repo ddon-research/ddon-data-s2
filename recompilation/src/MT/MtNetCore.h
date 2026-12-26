@@ -213,3 +213,8 @@ private:
 public:
     static const u64 TICK_OF_EPOCH_ORIGINS = 62135596800000000;
 };
+
+inline MtNetCore* MtNetCore::getInstance() {
+    // unproven
+    return ::MtNetCore::mpInstance;
+}

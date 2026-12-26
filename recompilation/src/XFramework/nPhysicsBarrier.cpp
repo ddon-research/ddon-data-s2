@@ -11,12 +11,12 @@ nPhysics::Barrier::Barrier() {
 nPhysics::Barrier::~Barrier() {
 }
 
-__attribute__((weak)) void nPhysics::Barrier::initialize() {
+void nPhysics::Barrier::initialize() {
 }
 
-__attribute__((weak)) void nPhysics::Barrier::setTotalCount(const s32 total_count) {
+void nPhysics::Barrier::setTotalCount(const s32 total_count) {
 }
 
-__attribute__((weak)) void nPhysics::Barrier::sync(const s32 id) {
+void nPhysics::Barrier::sync(const s32 id) {
 }
 

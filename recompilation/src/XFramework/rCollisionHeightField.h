@@ -24,6 +24,7 @@ class MtVector3;
 class cGridCollision;
 class cGridCollisionRegistInfo;
 namespace nCollision { struct ScrMaterialInfo; }
+class sCollision;
 
 // Declarations
 class rCollisionHeightField;
@@ -44,6 +45,7 @@ using uintptr = __uintptr_t;
 
 class rCollisionHeightField : public cResource
 {
+    friend class sCollision;
 public:
     enum
     {
@@ -198,6 +200,26 @@ inline rCollisionHeightField::rCollisionHeightField() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline nCollision::ScrMaterialInfo& rCollisionHeightField::getGridMaterial(u32 MaterialIndex) const {
+    // unproven
+    return mpMaterialArray[MaterialIndex];
+}
+
+inline void* rCollisionHeightField::memAlloc(size_t s) {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(DTI)->memAlloc(s, 16);
+}
+
+inline void rCollisionHeightField::memFree(void* padr) {
+    ::MtMemoryAllocator::getAllocator(DTI)->memFree(padr);
+}
+
+inline const MtVector3& rCollisionHeightField::cCellGroup::getPolygonNormal(u32 TriangleIndex) const {
+    // unproven
+    // workaround
+    return reinterpret_cast<const MtVector3*>(&mPolygonNormal0)[TriangleIndex];
+}
 
 inline void* rCollisionHeightField::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rCollisionHeightField::DTI)->memAlloc(sz, align, ::rCollisionHeightField::DTI.::MtDTI::mID);

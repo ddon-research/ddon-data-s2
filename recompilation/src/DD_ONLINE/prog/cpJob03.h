@@ -21,6 +21,10 @@ class MtVector3;
 class cEfcHandle;
 class cHitInfo;
 class cHitInfoAfter;
+class cJob03Custom07;
+class cPawnActInterReload;
+class cPlActWpnBow;
+class cPrioThkCmdIsReload;
 class rSoundRequest;
 class uAimCheck;
 class uJobEquip;
@@ -39,6 +43,10 @@ using u32 = unsigned int;
 
 class cpJob03 : public cpJobBase
 {
+    friend class cJob03Custom07;
+    friend class cPawnActInterReload;
+    friend class cPlActWpnBow;
+    friend class cPrioThkCmdIsReload;
 public:
     enum CHANGE_REASON
     {
@@ -286,6 +294,10 @@ inline u32 cpJob03::getArrowNumMax() const {
     return this->mArrowNumMax_Gi;
 }
 
+inline bool cpJob03::isReloadEnd() const {
+    return this->mIsReloadEnd;
+}
+
 inline void cpJob03::setArrowEquipType(u32 type) {
     this->mArrowEquipType = 0;
 }
@@ -358,9 +370,52 @@ inline void* cpJob03::uLineCtrlUnit::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline cpJob03::uLineCtrlUnit::~uLineCtrlUnit() {
+    return;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline bool cpJob03::isActiveReloadTime() const {
+    if (mReloadTime >= mActiveReloadTime && mReloadTime <= mActiveReloadTime + mActiveReloadLast) {
+        return true;
+    }
+    return false;
+}
+
+inline bool cpJob03::isJustReloadTime() const {
+    if (mReloadTime >= mActiveReloadTime && mReloadTime <= mActiveReloadTime + mJustReloadTime) {
+        return true;
+    }
+    return false;
+}
+
+inline bool cpJob03::isJustShot() {
+    return mIsJustShot;
+}
+
+inline void cpJob03::setArrowNum(u32 NewValue) {
+    mArrowNum_Gi = NewValue;
+}
+
+inline void cpJob03::setArrowNumMax(u32 NewValue) {
+    mArrowNumMax_Gi = NewValue;
+}
+
+inline void* cpJob03::uLineCtrlUnit::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cpJob03::uLineCtrlUnit::DTI)->memAlloc(sz, align, ::cpJob03::uLineCtrlUnit::DTI.::MtDTI::getID());
+}
+
+inline cpJob03::uLineCtrlUnit::uLineCtrlUnit() {
+    mIsCalcUpdateWorldMatrix = false;
+    mpEfcHandle = nullptr;
+    mLinePos[0] = MtVector3::Zero;
+    mLinePosMat[0] = MtMatrix::Identity;
+    mLinePos[1] = MtVector3::Zero;
+    mLinePosMat[1] = MtMatrix::Identity;
+}
 
 inline MtAllocator* cpJob03::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpJob03::DTI);

@@ -1,19 +1,23 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cpLayout.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../XFramework/cUnit.h"
 #include "cpComponent.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nLayout.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rLayoutGroupParam.h"
 #include "sSetManager.h"
 #include "sTalkManager.h"
 #include "sWorldOffset.h"
 #include "uControl.h"
+#include "uControlEnemy.h"
 #include "../../XFramework/uCoord.h"
 #include "uDDOModel.h"
 #include "uEnemy.h"
@@ -31,8 +35,12 @@ void* cpLayout::operator new(size_t sz, u32 align) {
 }
 
 cpLayout::cpLayout() {
-    DDON_STUB("cpLayout::cpLayout")
-    /* stub */
+    mpModel = nullptr;
+    mLayoutId = nLayout::stLayoutID(1023u, 65535u);
+    mSetNo = -1;
+    mpGroupParam = nullptr;
+    mSplitId = nLayout::stSplitID(0u, 0u);
+    mQuestId = 0;
 }
 
 cpLayout::~cpLayout() {
@@ -59,7 +67,6 @@ void cpLayout::updatePtr() {
 }
 
 bool cpLayout::invalidGroupKill() {
-    // Approximate from the ELF
     uDDOModel* t0 = sTalkManager::getInstance()->getTalkTarget();
     if (mpModel != t0) {
         if (mpModel != nullptr) {
@@ -77,11 +84,13 @@ bool cpLayout::invalidGroupKill() {
                                 }
                             } else {
                                 if (mpGroupParam->isDieStageBoss()) {
-                                    if (mpModel->getCtrl() != nullptr) {
-                                        if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpModel->getCtrl()) + 652)) != 7) {
-                                            *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mpModel->getCtrl()) + 676) = 1;
+                                    uControlEnemy* pCtrlEnemy = static_cast<uControlEnemy*>(mpModel->getCtrl());
+                                    if (pCtrlEnemy != nullptr) {
+                                        if (pCtrlEnemy->mTargetType != 7) {
+                                            pCtrlEnemy->mIsDieStageBossDispOff = true;
                                         }
                                     }
+                                    return false;
                                 }
                             }
                         }
@@ -114,9 +123,17 @@ inline void cpLayout::setFadeOut() {
     mpModel->mpCtrl->setFadeOut();
 }
 
-__attribute__((weak)) void cpLayout::callbackDie() {
-    DDON_STUB("cpLayout::callbackDie")
-    /* stub */
+void cpLayout::callbackDie() {
+    if (mpModel == nullptr) {
+        return;
+    }
+    if (mpModel->mIsEnemy) {
+        sSetManager::getInstance()->notifyEmKilled(mLayoutId, getSetNo(), mpModel->getCtrl(), static_cast<u32>(static_cast<uEnemy*>(mpModel)->getEnemyEnumID()));
+    } else {
+        if (mpModel->mIsHumanEnemy) {
+            sSetManager::getInstance()->notifyEmKilled(mLayoutId, getSetNo(), mpModel->getCtrl(), static_cast<u32>(static_cast<uHumanEnemy*>(mpModel)->getEnemyEnumID()));
+        }
+    }
 }
 
 __attribute__((weak)) bool cpLayout::isInsideLifeArea() {
@@ -124,7 +141,7 @@ __attribute__((weak)) bool cpLayout::isInsideLifeArea() {
     return {};
 }
 
-__attribute__((weak)) bool cpLayout::isInsideLifeArea(const MtVector3& pos) {
+bool cpLayout::isInsideLifeArea(const MtVector3& pos) {
     if (mpGroupParam == nullptr) {
         return true;
     }
@@ -132,7 +149,7 @@ __attribute__((weak)) bool cpLayout::isInsideLifeArea(const MtVector3& pos) {
     return mpGroupParam->isLifeAreaInside(real_pos);
 }
 
-__attribute__((weak)) f32 cpLayout::distNearLifeAreaCenter(const MtVector3& pos) {
+f32 cpLayout::distNearLifeAreaCenter(const MtVector3& pos) {
     if (mpGroupParam == nullptr) {
         return 3.40282347e+38f;
     }
@@ -144,8 +161,7 @@ inline cpLayout::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 i
 
 cpLayout::MyDTI cpLayout::DTI("cpLayout", &::cpComponent::DTI, 112ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cpLayout::MyDTI::newInstance() const {
-    DDON_STUB("cpLayout::MyDTI::newInstance")
-    return nullptr;
+MtObject* cpLayout::MyDTI::newInstance() const {
+    return new (16u) cpLayout;
 }
 

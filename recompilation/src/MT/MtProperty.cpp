@@ -59,7 +59,6 @@ MtProperty::MtProperty(MtObject* pthis, MT_CTSTR name, MT_CTSTR custom, MT_MFUNC
 }
 
 MtProperty::TYPE MtProperty::getType(MT_CTSTR name) {
-    // Approximate from the ELF
     for (u32 i = 0; i <= 74u; i = i + 1u) {
         if (strcmp(MtProperty::mTypeName[i], name) == 0) {
             return static_cast<TYPE>(i);
@@ -68,89 +67,272 @@ MtProperty::TYPE MtProperty::getType(MT_CTSTR name) {
     return static_cast<TYPE>((strcmp(name, "custom") == 0) * 128);
 }
 
-__attribute__((weak)) u32 MtProperty::getBytes() const {
-    switch (mType) {
-    case TYPE_CLASS:
-    case TYPE_CLASSREF:
-    case TYPE_U64:
-    case TYPE_S64:
-    case TYPE_F64:
-    case TYPE_STRING:
-    case TYPE_POINT:
-    case TYPE_SIZE:
-    case TYPE_CSTRING:
-    case TYPE_TIME:
-    case TYPE_FLOAT2:
-    case TYPE_EASECURVE:
-    case TYPE_RANGE:
-    case TYPE_RANGEF:
-    case TYPE_OSCILLATOR:
-    case TYPE_VARIABLE:
-    case TYPE_VECTOR2:
-    case TYPE_POINTF:
-    case TYPE_SIZEF:
-    case TYPE_CUSTOM:
-        return 8u;
-    case TYPE_BOOL:
-    case TYPE_U8:
-    case TYPE_S8:
-        return 1u;
-    case TYPE_U16:
-    case TYPE_S16:
-        return 2u;
-    case TYPE_U32:
-    case TYPE_S32:
-    case TYPE_F32:
-    case TYPE_COLOR:
-    case TYPE_RANGEU16:
-    case TYPE_PLANE_XZ:
-        return 4u;
-    case TYPE_FLOAT3:
-        return 12u;
-    case TYPE_RECT:
-    case TYPE_VECTOR3:
-    case TYPE_VECTOR4:
-    case TYPE_QUATERNION:
-    case TYPE_FLOAT4:
-    case TYPE_PLANE:
-    case TYPE_SPHERE:
-    case TYPE_RAY_Y:
-    case TYPE_RECTF:
-        return 16u;
-    case TYPE_MATRIX:
-    case TYPE_FLOAT4x4:
-    case TYPE_HERMITECURVE:
-        return 64u;
-    case TYPE_PROPERTY:
-        return 112u;
-    case TYPE_FLOAT3x3:
-        return 36u;
-    case TYPE_FLOAT4x3:
-    case TYPE_CAPSULE:
-    case TYPE_CYLINDER:
-    case TYPE_TRIANGLE:
-    case TYPE_FLOAT3x4:
-    case TYPE_MATRIX33:
-    case TYPE_RECT3D_XZ:
-        return 48u;
-    case TYPE_LINE:
-    case TYPE_LINESEGMENT:
-    case TYPE_RAY:
-    case TYPE_AABB:
-    case TYPE_CONE:
-    case TYPE_TORUS:
-    case TYPE_ELLIPSOID:
-    case TYPE_RECT3D:
-        return 32u;
-    case TYPE_OBB:
-        return 80u;
-    case TYPE_LINESEGMENT4:
-    case TYPE_AABB4:
-        return 96u;
-    case TYPE_RECT3D_COLLISION:
-        return 160u;
-    default:
-        return 0u;
+u32 MtProperty::getBytes() const {
+    switch (mType - 1u) {
+        case 0:
+        {
+            return 8;
+        }
+        case 1:
+        {
+            return 8;
+        }
+        case 2:
+        {
+            return 1;
+        }
+        case 3:
+        {
+            return 1;
+        }
+        case 4:
+        {
+            return 2;
+        }
+        case 5:
+        {
+            return 4;
+        }
+        case 6:
+        {
+            return 8;
+        }
+        case 7:
+        {
+            return 1;
+        }
+        case 8:
+        {
+            return 2;
+        }
+        case 9:
+        {
+            return 4;
+        }
+        case 10:
+        {
+            return 8;
+        }
+        case 11:
+        {
+            return 4;
+        }
+        case 12:
+        {
+            return 8;
+        }
+        case 13:
+        {
+            return 8;
+        }
+        case 14:
+        {
+            return 4;
+        }
+        case 15:
+        {
+            return 8;
+        }
+        case 16:
+        {
+            return 8;
+        }
+        case 17:
+        {
+            return 16;
+        }
+        case 18:
+        {
+            return 64;
+        }
+        case 19:
+        {
+            return 16;
+        }
+        case 20:
+        {
+            return 16;
+        }
+        case 21:
+        {
+            return 16;
+        }
+        case 22:
+        {
+            return 112;
+        }
+        case 31:
+        {
+            return 8;
+        }
+        case 32:
+        {
+            return 8;
+        }
+        case 33:
+        {
+            return 8;
+        }
+        case 34:
+        {
+            return 12;
+        }
+        case 35:
+        {
+            return 16;
+        }
+        case 36:
+        {
+            return 36;
+        }
+        case 37:
+        {
+            return 48;
+        }
+        case 38:
+        {
+            return 64;
+        }
+        case 39:
+        {
+            return 8;
+        }
+        case 40:
+        {
+            return 32;
+        }
+        case 41:
+        {
+            return 32;
+        }
+        case 42:
+        {
+            return 32;
+        }
+        case 43:
+        {
+            return 16;
+        }
+        case 44:
+        {
+            return 16;
+        }
+        case 45:
+        {
+            return 48;
+        }
+        case 46:
+        {
+            return 32;
+        }
+        case 47:
+        {
+            return 80;
+        }
+        case 48:
+        {
+            return 48;
+        }
+        case 49:
+        {
+            return 48;
+        }
+        case 50:
+        {
+            return 32;
+        }
+        case 51:
+        {
+            return 32;
+        }
+        case 52:
+        {
+            return 32;
+        }
+        case 53:
+        {
+            return 8;
+        }
+        case 54:
+        {
+            return 8;
+        }
+        case 55:
+        {
+            return 4;
+        }
+        case 56:
+        {
+            return 64;
+        }
+        case 58:
+        {
+            return 48;
+        }
+        case 59:
+        {
+            return 96;
+        }
+        case 60:
+        {
+            return 96;
+        }
+        case 61:
+        {
+            return 8;
+        }
+        case 62:
+        {
+            return 8;
+        }
+        case 63:
+        {
+            return 8;
+        }
+        case 64:
+        {
+            return 48;
+        }
+        case 65:
+        {
+            return 48;
+        }
+        case 66:
+        {
+            return 32;
+        }
+        case 67:
+        {
+            return 160;
+        }
+        case 68:
+        {
+            return 4;
+        }
+        case 69:
+        {
+            return 16;
+        }
+        case 70:
+        {
+            return 8;
+        }
+        case 71:
+        {
+            return 8;
+        }
+        case 72:
+        {
+            return 16;
+        }
+        case 127:
+        {
+            return 8;
+        }
+        default:
+        {
+            return 0;
+        }
     }
 }
 
@@ -174,15 +356,15 @@ u32 MtProperty::getCount() const {
     return mCount;
 }
 
-__attribute__((weak)) void MtProperty::setCount(u32 count) {
-        if (mAttr & 128) {
-            (mpOwner->*reinterpret_cast<void (MtObject::*)(u32)>(mpSetCount))(count);
-        } else {
-            bool isProhibitSetCount = !(mType == 24 || mType == 28 || mType == 74);
-            if (!isProhibitSetCount || mCount >= count) {
-                mCount = count;
-            }
+void MtProperty::setCount(u32 count) {
+    if (mAttr & 128) {
+        (mpOwner->*reinterpret_cast<void (MtObject::*)(u32)>(mpSetCount))(count);
+    } else {
+        bool isProhibitSetCount = !(mType == 24 || mType == 28 || mType == 74);
+        if (!isProhibitSetCount || mCount >= count) {
+            mCount = count;
         }
+    }
 }
 
 __attribute__((weak)) void MtProperty::copy(const MtProperty& prop) {
@@ -190,7 +372,7 @@ __attribute__((weak)) void MtProperty::copy(const MtProperty& prop) {
     /* stub */
 }
 
-__attribute__((weak)) void MtProperty::setInteger(s32 v) {
+void MtProperty::setInteger(s32 v) {
     switch (mType) {
     case TYPE_BOOL:
         setBool(v != 0);
@@ -228,7 +410,7 @@ __attribute__((weak)) void MtProperty::setInteger(s32 v) {
     }
 }
 
-__attribute__((weak)) void MtProperty::setFloat(f32 v) {
+void MtProperty::setFloat(f32 v) {
     if (mType == TYPE_F64) {
         setF64(v);
     } else if (mType == TYPE_F32) {
@@ -236,7 +418,7 @@ __attribute__((weak)) void MtProperty::setFloat(f32 v) {
     }
 }
 
-__attribute__((weak)) void MtProperty::setClass(MtObject* pobj) {
+void MtProperty::setClass(MtObject* pobj) {
     if (isDynamic()) {
         if (isArray()) {
             typedef void (MtObject::*MT_SETTER)(MtObject*, u32);
@@ -428,7 +610,7 @@ void MtProperty::setF64(f64 value) {
     }
 }
 
-__attribute__((weak)) void MtProperty::setString(const MtString& value) {
+void MtProperty::setString(const MtString& value) {
     if (isDynamic()) {
         if (isArray()) {
             typedef void (MtObject::*MT_SETTER)(const MtString&, u32);
@@ -444,7 +626,7 @@ __attribute__((weak)) void MtProperty::setString(const MtString& value) {
     }
 }
 
-__attribute__((weak)) void MtProperty::setCString(const MtString& value) {
+void MtProperty::setCString(const MtString& value) {
     if (isDynamic()) {
         if (isArray()) {
             typedef void (MtObject::*MT_SETTER)(MT_CTSTR, u32);
@@ -460,7 +642,7 @@ __attribute__((weak)) void MtProperty::setCString(const MtString& value) {
     }
 }
 
-__attribute__((weak)) void MtProperty::setColor(const MtColor& value) {
+void MtProperty::setColor(const MtColor& value) {
     if (isDynamic()) {
         if (isArray()) {
             typedef void (MtObject::*MT_SETTER)(const MtColor&, u32);
@@ -476,7 +658,7 @@ __attribute__((weak)) void MtProperty::setColor(const MtColor& value) {
     }
 }
 
-__attribute__((weak)) void MtProperty::setPoint(const MtPoint& value) {
+void MtProperty::setPoint(const MtPoint& value) {
     if (isDynamic()) {
         if (isArray()) {
             typedef void (MtObject::*MT_SETTER)(const MtPoint&, u32);
@@ -492,7 +674,7 @@ __attribute__((weak)) void MtProperty::setPoint(const MtPoint& value) {
     }
 }
 
-__attribute__((weak)) void MtProperty::setSize(const MtSize& value) {
+void MtProperty::setSize(const MtSize& value) {
     if (isDynamic()) {
         if (isArray()) {
             typedef void (MtObject::*MT_SETTER)(const MtSize&, u32);
@@ -508,7 +690,7 @@ __attribute__((weak)) void MtProperty::setSize(const MtSize& value) {
     }
 }
 
-__attribute__((weak)) void MtProperty::setRect(const MtRect& value) {
+void MtProperty::setRect(const MtRect& value) {
     if (isDynamic()) {
         if (isArray()) {
             typedef void (MtObject::*MT_SETTER)(const MtRect&, u32);
@@ -524,7 +706,7 @@ __attribute__((weak)) void MtProperty::setRect(const MtRect& value) {
     }
 }
 
-__attribute__((weak)) void MtProperty::setPointF(const MtPointF& value) {
+void MtProperty::setPointF(const MtPointF& value) {
     if (isDynamic()) {
         if (isArray()) {
             typedef void (MtObject::*MT_SETTER)(const MtPointF&, u32);
@@ -540,7 +722,7 @@ __attribute__((weak)) void MtProperty::setPointF(const MtPointF& value) {
     }
 }
 
-__attribute__((weak)) void MtProperty::setSizeF(const MtSizeF& value) {
+void MtProperty::setSizeF(const MtSizeF& value) {
     if (isDynamic()) {
         if (isArray()) {
             typedef void (MtObject::*MT_SETTER)(const MtSizeF&, u32);
@@ -556,7 +738,7 @@ __attribute__((weak)) void MtProperty::setSizeF(const MtSizeF& value) {
     }
 }
 
-__attribute__((weak)) void MtProperty::setRectF(const MtRectF& value) {
+void MtProperty::setRectF(const MtRectF& value) {
     if (isDynamic()) {
         if (isArray()) {
             typedef void (MtObject::*MT_SETTER)(const MtRectF&, u32);
@@ -572,7 +754,7 @@ __attribute__((weak)) void MtProperty::setRectF(const MtRectF& value) {
     }
 }
 
-__attribute__((weak)) void MtProperty::setVector(const MtVector4& value) {
+void MtProperty::setVector(const MtVector4& value) {
     switch (mType) {
     case TYPE_COLOR:
     {
@@ -833,7 +1015,7 @@ __attribute__((weak)) void MtProperty::setVector(const MtVector4& value) {
     }
 }
 
-__attribute__((weak)) void MtProperty::setVector4(const MtVector4& value) {
+void MtProperty::setVector4(const MtVector4& value) {
     if (isDynamic()) {
         if (isArray()) {
             typedef void (MtObject::*MT_SETTER)(const MtVector4&, u32);
@@ -849,7 +1031,7 @@ __attribute__((weak)) void MtProperty::setVector4(const MtVector4& value) {
     }
 }
 
-__attribute__((weak)) void MtProperty::setVector3(const MtVector3& value) {
+void MtProperty::setVector3(const MtVector3& value) {
     if (isDynamic()) {
         if (isArray()) {
             typedef void (MtObject::*MT_SETTER)(const MtVector3&, u32);
@@ -865,7 +1047,7 @@ __attribute__((weak)) void MtProperty::setVector3(const MtVector3& value) {
     }
 }
 
-__attribute__((weak)) void MtProperty::setFloat2(const MtFloat2& value) {
+void MtProperty::setFloat2(const MtFloat2& value) {
     if (isDynamic()) {
         if (isArray()) {
             typedef void (MtObject::*MT_SETTER)(const MtFloat2&, u32);
@@ -881,7 +1063,7 @@ __attribute__((weak)) void MtProperty::setFloat2(const MtFloat2& value) {
     }
 }
 
-__attribute__((weak)) void MtProperty::setFloat3(const MtFloat3& value) {
+void MtProperty::setFloat3(const MtFloat3& value) {
     if (isDynamic()) {
         if (isArray()) {
             typedef void (MtObject::*MT_SETTER)(const MtFloat3&, u32);
@@ -897,7 +1079,7 @@ __attribute__((weak)) void MtProperty::setFloat3(const MtFloat3& value) {
     }
 }
 
-__attribute__((weak)) void MtProperty::setFloat4(const MtFloat4& value) {
+void MtProperty::setFloat4(const MtFloat4& value) {
     if (isDynamic()) {
         if (isArray()) {
             typedef void (MtObject::*MT_SETTER)(const MtFloat4&, u32);
@@ -918,7 +1100,7 @@ __attribute__((weak)) void MtProperty::setMatrix(const MtMatrix& value) {
     /* stub */
 }
 
-__attribute__((weak)) void MtProperty::setQuaternion(const MtQuaternion& value) {
+void MtProperty::setQuaternion(const MtQuaternion& value) {
     if (isDynamic()) {
         if (isArray()) {
             typedef void (MtObject::*MT_SETTER)(const MtQuaternion&, u32);
@@ -934,7 +1116,7 @@ __attribute__((weak)) void MtProperty::setQuaternion(const MtQuaternion& value) 
     }
 }
 
-__attribute__((weak)) void MtProperty::setEaseCurve(const MtEaseCurve& value) {
+void MtProperty::setEaseCurve(const MtEaseCurve& value) {
     if (isDynamic()) {
         if (isArray()) {
             typedef void (MtObject::*MT_SETTER)(const MtEaseCurve&, u32);
@@ -950,7 +1132,7 @@ __attribute__((weak)) void MtProperty::setEaseCurve(const MtEaseCurve& value) {
     }
 }
 
-__attribute__((weak)) void MtProperty::setHermiteCurve(const MtHermiteCurve& value) {
+void MtProperty::setHermiteCurve(const MtHermiteCurve& value) {
     if (isDynamic()) {
         if (isArray()) {
             typedef void (MtObject::*MT_SETTER)(const MtHermiteCurve&, u32);
@@ -966,7 +1148,7 @@ __attribute__((weak)) void MtProperty::setHermiteCurve(const MtHermiteCurve& val
     }
 }
 
-__attribute__((weak)) void MtProperty::setTime(const MtTime& value) {
+void MtProperty::setTime(const MtTime& value) {
     if (isDynamic()) {
         if (isArray()) {
             typedef void (MtObject::*MT_SETTER)(const MtTime&, u32);
@@ -982,7 +1164,7 @@ __attribute__((weak)) void MtProperty::setTime(const MtTime& value) {
     }
 }
 
-__attribute__((weak)) void MtProperty::setLine(const MtLine& value) {
+void MtProperty::setLine(const MtLine& value) {
     if (isDynamic()) {
         if (isArray()) {
             typedef void (MtObject::*MT_SETTER)(const MtLine&, u32);
@@ -998,7 +1180,7 @@ __attribute__((weak)) void MtProperty::setLine(const MtLine& value) {
     }
 }
 
-__attribute__((weak)) void MtProperty::setLineSegment(const MtLineSegment& value) {
+void MtProperty::setLineSegment(const MtLineSegment& value) {
     if (isDynamic()) {
         if (isArray()) {
             typedef void (MtObject::*MT_SETTER)(const MtLineSegment&, u32);
@@ -1014,7 +1196,7 @@ __attribute__((weak)) void MtProperty::setLineSegment(const MtLineSegment& value
     }
 }
 
-__attribute__((weak)) void MtProperty::setLineSegment4(const MtLineSegment4& value) {
+void MtProperty::setLineSegment4(const MtLineSegment4& value) {
     if (isDynamic()) {
         if (isArray()) {
             typedef void (MtObject::*MT_SETTER)(const MtLineSegment4&, u32);
@@ -1030,7 +1212,7 @@ __attribute__((weak)) void MtProperty::setLineSegment4(const MtLineSegment4& val
     }
 }
 
-__attribute__((weak)) void MtProperty::setRay(const MtRay& value) {
+void MtProperty::setRay(const MtRay& value) {
     if (isDynamic()) {
         if (isArray()) {
             typedef void (MtObject::*MT_SETTER)(const MtRay&, u32);
@@ -1046,7 +1228,7 @@ __attribute__((weak)) void MtProperty::setRay(const MtRay& value) {
     }
 }
 
-__attribute__((weak)) void MtProperty::setPlane(const MtPlane& value) {
+void MtProperty::setPlane(const MtPlane& value) {
     if (isDynamic()) {
         if (isArray()) {
             typedef void (MtObject::*MT_SETTER)(const MtPlane&, u32);
@@ -1062,7 +1244,7 @@ __attribute__((weak)) void MtProperty::setPlane(const MtPlane& value) {
     }
 }
 
-__attribute__((weak)) void MtProperty::setSphere(const MtSphere& value) {
+void MtProperty::setSphere(const MtSphere& value) {
     if (isDynamic()) {
         if (isArray()) {
             typedef void (MtObject::*MT_SETTER)(const MtSphere&, u32);
@@ -1082,7 +1264,7 @@ __attribute__((weak)) void MtProperty::setSphere(const MtSphere& value) {
     }
 }
 
-__attribute__((weak)) void MtProperty::setCapsule(const MtCapsule& value) {
+void MtProperty::setCapsule(const MtCapsule& value) {
     if (isDynamic()) {
         if (isArray()) {
             typedef void (MtObject::*MT_SETTER)(const MtCapsule&, u32);
@@ -1098,7 +1280,7 @@ __attribute__((weak)) void MtProperty::setCapsule(const MtCapsule& value) {
     }
 }
 
-__attribute__((weak)) void MtProperty::setAABB(const MtAABB& value) {
+void MtProperty::setAABB(const MtAABB& value) {
     if (isDynamic()) {
         if (isArray()) {
             typedef void (MtObject::*MT_SETTER)(const MtAABB&, u32);
@@ -1114,7 +1296,7 @@ __attribute__((weak)) void MtProperty::setAABB(const MtAABB& value) {
     }
 }
 
-__attribute__((weak)) void MtProperty::setOBB(const MtOBB& value) {
+void MtProperty::setOBB(const MtOBB& value) {
     if (isDynamic()) {
         if (isArray()) {
             typedef void (MtObject::*MT_SETTER)(const MtOBB&, u32);
@@ -1130,7 +1312,7 @@ __attribute__((weak)) void MtProperty::setOBB(const MtOBB& value) {
     }
 }
 
-__attribute__((weak)) void MtProperty::setAABB4(const MtAABB4& value) {
+void MtProperty::setAABB4(const MtAABB4& value) {
     if (isDynamic()) {
         if (isArray()) {
             typedef void (MtObject::*MT_SETTER)(const MtAABB4&, u32);
@@ -1146,7 +1328,7 @@ __attribute__((weak)) void MtProperty::setAABB4(const MtAABB4& value) {
     }
 }
 
-__attribute__((weak)) void MtProperty::setCylinder(const MtCylinder& value) {
+void MtProperty::setCylinder(const MtCylinder& value) {
     if (isDynamic()) {
         if (isArray()) {
             typedef void (MtObject::*MT_SETTER)(const MtCylinder&, u32);
@@ -1162,7 +1344,7 @@ __attribute__((weak)) void MtProperty::setCylinder(const MtCylinder& value) {
     }
 }
 
-__attribute__((weak)) void MtProperty::setTriangle(const MtTriangle& value) {
+void MtProperty::setTriangle(const MtTriangle& value) {
     if (isDynamic()) {
         if (isArray()) {
             typedef void (MtObject::*MT_SETTER)(const MtTriangle&, u32);
@@ -1178,7 +1360,7 @@ __attribute__((weak)) void MtProperty::setTriangle(const MtTriangle& value) {
     }
 }
 
-__attribute__((weak)) void MtProperty::setCone(const MtCone& value) {
+void MtProperty::setCone(const MtCone& value) {
     if (isDynamic()) {
         if (isArray()) {
             typedef void (MtObject::*MT_SETTER)(const MtCone&, u32);
@@ -1194,7 +1376,7 @@ __attribute__((weak)) void MtProperty::setCone(const MtCone& value) {
     }
 }
 
-__attribute__((weak)) void MtProperty::setTorus(const MtTorus& value) {
+void MtProperty::setTorus(const MtTorus& value) {
     if (isDynamic()) {
         if (isArray()) {
             typedef void (MtObject::*MT_SETTER)(const MtTorus&, u32);
@@ -1210,7 +1392,7 @@ __attribute__((weak)) void MtProperty::setTorus(const MtTorus& value) {
     }
 }
 
-__attribute__((weak)) void MtProperty::setEllipsoid(const MtEllipsoid& value) {
+void MtProperty::setEllipsoid(const MtEllipsoid& value) {
     if (isDynamic()) {
         if (isArray()) {
             typedef void (MtObject::*MT_SETTER)(const MtEllipsoid&, u32);
@@ -1226,7 +1408,7 @@ __attribute__((weak)) void MtProperty::setEllipsoid(const MtEllipsoid& value) {
     }
 }
 
-__attribute__((weak)) void MtProperty::setRange(const MtRange& value) {
+void MtProperty::setRange(const MtRange& value) {
     if (isDynamic()) {
         if (isArray()) {
             typedef void (MtObject::*MT_SETTER)(const MtRange&, u32);
@@ -1242,7 +1424,7 @@ __attribute__((weak)) void MtProperty::setRange(const MtRange& value) {
     }
 }
 
-__attribute__((weak)) void MtProperty::setRangeF(const MtRangeF& value) {
+void MtProperty::setRangeF(const MtRangeF& value) {
     if (isDynamic()) {
         if (isArray()) {
             typedef void (MtObject::*MT_SETTER)(const MtRangeF&, u32);
@@ -1258,7 +1440,7 @@ __attribute__((weak)) void MtProperty::setRangeF(const MtRangeF& value) {
     }
 }
 
-__attribute__((weak)) void MtProperty::setRangeU16(const MtRangeU16& value) {
+void MtProperty::setRangeU16(const MtRangeU16& value) {
     if (isDynamic()) {
         if (isArray()) {
             typedef void (MtObject::*MT_SETTER)(const MtRangeU16&, u32);
@@ -1274,7 +1456,7 @@ __attribute__((weak)) void MtProperty::setRangeU16(const MtRangeU16& value) {
     }
 }
 
-__attribute__((weak)) void MtProperty::setProperty(const MtProperty& value) {
+void MtProperty::setProperty(const MtProperty& value) {
     if (isDynamic()) {
         if (isArray()) {
             typedef void (MtObject::*MT_SETTER)(const MtProperty&, u32);
@@ -1297,7 +1479,7 @@ __attribute__((weak)) void MtProperty::setProperty(const MtProperty& value) {
     }
 }
 
-__attribute__((weak)) void MtProperty::setOscillator(const MtOscillator& value) {
+void MtProperty::setOscillator(const MtOscillator& value) {
     if (isDynamic()) {
         if (isArray()) {
             typedef void (MtObject::*MT_SETTER)(const MtOscillator&, u32);
@@ -1313,7 +1495,7 @@ __attribute__((weak)) void MtProperty::setOscillator(const MtOscillator& value) 
     }
 }
 
-__attribute__((weak)) void MtProperty::setVariable(const MtVariable& value) {
+void MtProperty::setVariable(const MtVariable& value) {
     if (isDynamic()) {
         if (isArray()) {
             typedef void (MtObject::*MT_SETTER)(const MtVariable&, u32);
@@ -1329,7 +1511,7 @@ __attribute__((weak)) void MtProperty::setVariable(const MtVariable& value) {
     }
 }
 
-__attribute__((weak)) void MtProperty::setRect3D_XZ(const MtRect3D_XZ& value) {
+void MtProperty::setRect3D_XZ(const MtRect3D_XZ& value) {
     if (isDynamic()) {
         if (isArray()) {
             typedef void (MtObject::*MT_SETTER)(const MtRect3D_XZ&, u32);
@@ -1345,7 +1527,7 @@ __attribute__((weak)) void MtProperty::setRect3D_XZ(const MtRect3D_XZ& value) {
     }
 }
 
-__attribute__((weak)) void MtProperty::setRect3D(const MtRect3D& value) {
+void MtProperty::setRect3D(const MtRect3D& value) {
     if (isDynamic()) {
         if (isArray()) {
             typedef void (MtObject::*MT_SETTER)(const MtRect3D&, u32);
@@ -1361,7 +1543,7 @@ __attribute__((weak)) void MtProperty::setRect3D(const MtRect3D& value) {
     }
 }
 
-__attribute__((weak)) void MtProperty::setRect3DC(const MtCollisionUtil::MtRect3DC& value) {
+void MtProperty::setRect3DC(const MtCollisionUtil::MtRect3DC& value) {
     if (isDynamic()) {
         if (isArray()) {
             typedef void (MtObject::*MT_SETTER)(const MtCollisionUtil::MtRect3DC&, u32);
@@ -1377,7 +1559,7 @@ __attribute__((weak)) void MtProperty::setRect3DC(const MtCollisionUtil::MtRect3
     }
 }
 
-__attribute__((weak)) void MtProperty::setPlaneXZ(const MtPlaneXZ& value) {
+void MtProperty::setPlaneXZ(const MtPlaneXZ& value) {
     if (isDynamic()) {
         if (isArray()) {
             typedef void (MtObject::*MT_SETTER)(const MtPlaneXZ&, u32);
@@ -1393,7 +1575,7 @@ __attribute__((weak)) void MtProperty::setPlaneXZ(const MtPlaneXZ& value) {
     }
 }
 
-__attribute__((weak)) void MtProperty::setRayY(const MtRayY& value) {
+void MtProperty::setRayY(const MtRayY& value) {
     if (isDynamic()) {
         if (isArray()) {
             typedef void (MtObject::*MT_SETTER)(const MtRayY&, u32);
@@ -1409,7 +1591,7 @@ __attribute__((weak)) void MtProperty::setRayY(const MtRayY& value) {
     }
 }
 
-__attribute__((weak)) s32 MtProperty::getInteger() const {
+s32 MtProperty::getInteger() const {
     switch (mType) {
     case TYPE_BOOL:
         return getBool();
@@ -1438,7 +1620,7 @@ __attribute__((weak)) s32 MtProperty::getInteger() const {
     }
 }
 
-__attribute__((weak)) f32 MtProperty::getFloat() const {
+f32 MtProperty::getFloat() const {
     switch (mType) {
     case TYPE_F32:
         return getF32();
@@ -1449,7 +1631,7 @@ __attribute__((weak)) f32 MtProperty::getFloat() const {
     }
 }
 
-__attribute__((weak)) MtObject* MtProperty::getClass() const {
+MtObject* MtProperty::getClass() const {
     if (isDynamic()) {
         if (isArray()) {
             if (getCount() == 0) {
@@ -1634,7 +1816,7 @@ u64 MtProperty::getU64() const {
     }
 }
 
-__attribute__((weak)) f32 MtProperty::getF32() const {
+f32 MtProperty::getF32() const {
     if (isDynamic()) {
         if (isArray()) {
             if (getCount() == 0) {
@@ -1669,7 +1851,7 @@ f64 MtProperty::getF64() const {
     }
 }
 
-__attribute__((weak)) MT_CTSTR MtProperty::getString() const {
+MT_CTSTR MtProperty::getString() const {
     if (isDynamic()) {
         if (isArray()) {
             typedef MT_CTSTR (MtObject::*MT_GETTER)(u32);
@@ -1694,7 +1876,7 @@ __attribute__((weak)) MT_CTSTR MtProperty::getString() const {
     return str;
 }
 
-__attribute__((weak)) const MtColor MtProperty::getColor() const {
+const MtColor MtProperty::getColor() const {
     if (isDynamic()) {
         if (isArray()) {
             typedef const MtColor (MtObject::*MT_GETTER)(u32);
@@ -1709,7 +1891,7 @@ __attribute__((weak)) const MtColor MtProperty::getColor() const {
     return static_cast<MtColor*>(mpAdr)[mIndex];
 }
 
-__attribute__((weak)) const MtPoint MtProperty::getPoint() const {
+const MtPoint MtProperty::getPoint() const {
     if (isDynamic()) {
         if (isArray()) {
             typedef const MtPoint (MtObject::*MT_GETTER)(u32);
@@ -1728,7 +1910,7 @@ __attribute__((weak)) const MtPoint MtProperty::getPoint() const {
     }
 }
 
-__attribute__((weak)) const MtSize MtProperty::getSize() const {
+const MtSize MtProperty::getSize() const {
     if (isDynamic()) {
         if (isArray()) {
             typedef const MtSize (MtObject::*MT_GETTER)(u32);
@@ -1743,7 +1925,7 @@ __attribute__((weak)) const MtSize MtProperty::getSize() const {
     return static_cast<MtSize*>(mpAdr)[mIndex];
 }
 
-__attribute__((weak)) const MtRect MtProperty::getRect() const {
+const MtRect MtProperty::getRect() const {
     if (isDynamic()) {
         if (isArray()) {
             typedef const MtRect (MtObject::*MT_GETTER)(u32);
@@ -1758,7 +1940,7 @@ __attribute__((weak)) const MtRect MtProperty::getRect() const {
     return static_cast<MtRect*>(mpAdr)[mIndex];
 }
 
-__attribute__((weak)) const MtPointF MtProperty::getPointF() const {
+const MtPointF MtProperty::getPointF() const {
     if (isDynamic()) {
         if (isArray()) {
             typedef const MtPointF (MtObject::*MT_GETTER)(u32);
@@ -1773,7 +1955,7 @@ __attribute__((weak)) const MtPointF MtProperty::getPointF() const {
     return static_cast<MtPointF*>(mpAdr)[mIndex];
 }
 
-__attribute__((weak)) const MtSizeF MtProperty::getSizeF() const {
+const MtSizeF MtProperty::getSizeF() const {
     if (isDynamic()) {
         if (isArray()) {
             typedef const MtSizeF (MtObject::*MT_GETTER)(u32);
@@ -1793,7 +1975,7 @@ __attribute__((weak)) const MtSizeF MtProperty::getSizeF() const {
     }
 }
 
-__attribute__((weak)) const MtRectF MtProperty::getRectF() const {
+const MtRectF MtProperty::getRectF() const {
     if (isDynamic()) {
         if (isArray()) {
             typedef const MtRectF (MtObject::*MT_GETTER)(u32);
@@ -1808,7 +1990,7 @@ __attribute__((weak)) const MtRectF MtProperty::getRectF() const {
     return static_cast<MtRectF*>(mpAdr)[mIndex];
 }
 
-__attribute__((weak)) const MtVector4 MtProperty::getVector() const {
+const MtVector4 MtProperty::getVector() const {
     MtVector4 ret;
     switch (mType) {
     case TYPE_COLOR:
@@ -2145,7 +2327,7 @@ __attribute__((weak)) const MtVector4 MtProperty::getVector() const {
     return ret;
 }
 
-__attribute__((weak)) const MtVector4 MtProperty::getVector4() const {
+const MtVector4 MtProperty::getVector4() const {
     if (isDynamic()) {
         if (isArray()) {
             typedef const MtVector4 (MtObject::*MT_GETTER)(u32);
@@ -2160,7 +2342,7 @@ __attribute__((weak)) const MtVector4 MtProperty::getVector4() const {
     return static_cast<MtVector4*>(mpAdr)[mIndex];
 }
 
-__attribute__((weak)) const MtVector3 MtProperty::getVector3() const {
+const MtVector3 MtProperty::getVector3() const {
     if (isDynamic()) {
         if (isArray()) {
             typedef const MtVector3 (MtObject::*MT_GETTER)(u32);
@@ -2175,7 +2357,7 @@ __attribute__((weak)) const MtVector3 MtProperty::getVector3() const {
     return static_cast<MtVector3*>(mpAdr)[mIndex];
 }
 
-__attribute__((weak)) const MtFloat2 MtProperty::getFloat2() const {
+const MtFloat2 MtProperty::getFloat2() const {
     if (isDynamic()) {
         if (isArray()) {
             typedef const MtFloat2 (MtObject::*MT_GETTER)(u32);
@@ -2190,7 +2372,7 @@ __attribute__((weak)) const MtFloat2 MtProperty::getFloat2() const {
     return static_cast<MtFloat2*>(mpAdr)[mIndex];
 }
 
-__attribute__((weak)) const MtFloat3 MtProperty::getFloat3() const {
+const MtFloat3 MtProperty::getFloat3() const {
     if (isDynamic()) {
         if (isArray()) {
             typedef const MtFloat3 (MtObject::*MT_GETTER)(u32);
@@ -2205,7 +2387,7 @@ __attribute__((weak)) const MtFloat3 MtProperty::getFloat3() const {
     return static_cast<MtFloat3*>(mpAdr)[mIndex];
 }
 
-__attribute__((weak)) const MtFloat4 MtProperty::getFloat4() const {
+const MtFloat4 MtProperty::getFloat4() const {
     if (isDynamic()) {
         if (isArray()) {
             typedef const MtFloat4 (MtObject::*MT_GETTER)(u32);
@@ -2220,7 +2402,7 @@ __attribute__((weak)) const MtFloat4 MtProperty::getFloat4() const {
     return static_cast<MtFloat4*>(mpAdr)[mIndex];
 }
 
-__attribute__((weak)) const MtMatrix MtProperty::getMatrix() const {
+const MtMatrix MtProperty::getMatrix() const {
     switch (mType) {
     case TYPE_MATRIX:
         if (isDynamic()) {
@@ -2326,7 +2508,7 @@ __attribute__((weak)) const MtMatrix MtProperty::getMatrix() const {
     }
 }
 
-__attribute__((weak)) const MtQuaternion MtProperty::getQuaternion() const {
+const MtQuaternion MtProperty::getQuaternion() const {
     if (isDynamic()) {
         if (isArray()) {
             typedef const MtQuaternion (MtObject::*MT_GETTER)(u32);
@@ -2341,7 +2523,7 @@ __attribute__((weak)) const MtQuaternion MtProperty::getQuaternion() const {
     return static_cast<MtQuaternion*>(mpAdr)[mIndex];
 }
 
-__attribute__((weak)) const MtEaseCurve MtProperty::getEaseCurve() const {
+const MtEaseCurve MtProperty::getEaseCurve() const {
     if (isDynamic()) {
         if (isArray()) {
             typedef const MtEaseCurve (MtObject::*MT_GETTER)(u32);
@@ -2356,7 +2538,7 @@ __attribute__((weak)) const MtEaseCurve MtProperty::getEaseCurve() const {
     return static_cast<MtEaseCurve*>(mpAdr)[mIndex];
 }
 
-__attribute__((weak)) const MtHermiteCurve MtProperty::getHermiteCurve() const {
+const MtHermiteCurve MtProperty::getHermiteCurve() const {
     if (isDynamic()) {
         if (isArray()) {
             typedef const MtHermiteCurve (MtObject::*MT_GETTER)(u32);
@@ -2371,7 +2553,7 @@ __attribute__((weak)) const MtHermiteCurve MtProperty::getHermiteCurve() const {
     return static_cast<MtHermiteCurve*>(mpAdr)[mIndex];
 }
 
-__attribute__((weak)) const MtTime MtProperty::getTime() const {
+const MtTime MtProperty::getTime() const {
     if (isDynamic()) {
         if (isArray()) {
             typedef const MtTime (MtObject::*MT_GETTER)(u32);
@@ -2386,7 +2568,7 @@ __attribute__((weak)) const MtTime MtProperty::getTime() const {
     return static_cast<MtTime*>(mpAdr)[mIndex];
 }
 
-__attribute__((weak)) const MtLine MtProperty::getLine() const {
+const MtLine MtProperty::getLine() const {
     if (isDynamic()) {
         if (isArray()) {
             typedef const MtLine (MtObject::*MT_GETTER)(u32);
@@ -2401,7 +2583,7 @@ __attribute__((weak)) const MtLine MtProperty::getLine() const {
     return static_cast<MtLine*>(mpAdr)[mIndex];
 }
 
-__attribute__((weak)) const MtLineSegment MtProperty::getLineSegment() const {
+const MtLineSegment MtProperty::getLineSegment() const {
     if (isDynamic()) {
         if (isArray()) {
             typedef const MtLineSegment (MtObject::*MT_GETTER)(u32);
@@ -2416,7 +2598,7 @@ __attribute__((weak)) const MtLineSegment MtProperty::getLineSegment() const {
     return static_cast<MtLineSegment*>(mpAdr)[mIndex];
 }
 
-__attribute__((weak)) const MtLineSegment4 MtProperty::getLineSegment4() const {
+const MtLineSegment4 MtProperty::getLineSegment4() const {
     if (isDynamic()) {
         if (isArray()) {
             typedef const MtLineSegment4 (MtObject::*MT_GETTER)(u32);
@@ -2431,7 +2613,7 @@ __attribute__((weak)) const MtLineSegment4 MtProperty::getLineSegment4() const {
     return static_cast<MtLineSegment4*>(mpAdr)[mIndex];
 }
 
-__attribute__((weak)) const MtRay MtProperty::getRay() const {
+const MtRay MtProperty::getRay() const {
     if (isDynamic()) {
         if (isArray()) {
             typedef const MtRay (MtObject::*MT_GETTER)(u32);
@@ -2446,7 +2628,7 @@ __attribute__((weak)) const MtRay MtProperty::getRay() const {
     return static_cast<MtRay*>(mpAdr)[mIndex];
 }
 
-__attribute__((weak)) const MtPlane MtProperty::getPlane() const {
+const MtPlane MtProperty::getPlane() const {
     if (isDynamic()) {
         if (isArray()) {
             typedef const MtPlane (MtObject::*MT_GETTER)(u32);
@@ -2461,7 +2643,7 @@ __attribute__((weak)) const MtPlane MtProperty::getPlane() const {
     return static_cast<MtPlane*>(mpAdr)[mIndex];
 }
 
-__attribute__((weak)) const MtSphere MtProperty::getSphere() const {
+const MtSphere MtProperty::getSphere() const {
     if (isDynamic()) {
         if (isArray()) {
             typedef const MtSphere (MtObject::*MT_GETTER)(u32);
@@ -2476,7 +2658,7 @@ __attribute__((weak)) const MtSphere MtProperty::getSphere() const {
     return static_cast<MtSphere*>(mpAdr)[mIndex];
 }
 
-__attribute__((weak)) const MtCapsule MtProperty::getCapsule() const {
+const MtCapsule MtProperty::getCapsule() const {
     if (isDynamic()) {
         if (isArray()) {
             typedef const MtCapsule (MtObject::*MT_GETTER)(u32);
@@ -2491,7 +2673,7 @@ __attribute__((weak)) const MtCapsule MtProperty::getCapsule() const {
     return static_cast<MtCapsule*>(mpAdr)[mIndex];
 }
 
-__attribute__((weak)) const MtAABB MtProperty::getAABB() const {
+const MtAABB MtProperty::getAABB() const {
     if (isDynamic()) {
         if (isArray()) {
             typedef const MtAABB (MtObject::*MT_GETTER)(u32);
@@ -2506,7 +2688,7 @@ __attribute__((weak)) const MtAABB MtProperty::getAABB() const {
     return static_cast<MtAABB*>(mpAdr)[mIndex];
 }
 
-__attribute__((weak)) const MtOBB MtProperty::getOBB() const {
+const MtOBB MtProperty::getOBB() const {
     if (isDynamic()) {
         if (isArray()) {
             typedef const MtOBB (MtObject::*MT_GETTER)(u32);
@@ -2521,7 +2703,7 @@ __attribute__((weak)) const MtOBB MtProperty::getOBB() const {
     return static_cast<MtOBB*>(mpAdr)[mIndex];
 }
 
-__attribute__((weak)) const MtAABB4 MtProperty::getAABB4() const {
+const MtAABB4 MtProperty::getAABB4() const {
     if (isDynamic()) {
         if (isArray()) {
             typedef const MtAABB4 (MtObject::*MT_GETTER)(u32);
@@ -2536,7 +2718,7 @@ __attribute__((weak)) const MtAABB4 MtProperty::getAABB4() const {
     return static_cast<MtAABB4*>(mpAdr)[mIndex];
 }
 
-__attribute__((weak)) const MtCylinder MtProperty::getCylinder() const {
+const MtCylinder MtProperty::getCylinder() const {
     if (isDynamic()) {
         if (isArray()) {
             typedef const MtCylinder (MtObject::*MT_GETTER)(u32);
@@ -2551,7 +2733,7 @@ __attribute__((weak)) const MtCylinder MtProperty::getCylinder() const {
     return static_cast<MtCylinder*>(mpAdr)[mIndex];
 }
 
-__attribute__((weak)) const MtTriangle MtProperty::getTriangle() const {
+const MtTriangle MtProperty::getTriangle() const {
     if (isDynamic()) {
         if (isArray()) {
             typedef const MtTriangle (MtObject::*MT_GETTER)(u32);
@@ -2566,7 +2748,7 @@ __attribute__((weak)) const MtTriangle MtProperty::getTriangle() const {
     return static_cast<MtTriangle*>(mpAdr)[mIndex];
 }
 
-__attribute__((weak)) const MtCone MtProperty::getCone() const {
+const MtCone MtProperty::getCone() const {
     if (isDynamic()) {
         if (isArray()) {
             typedef const MtCone (MtObject::*MT_GETTER)(u32);
@@ -2581,7 +2763,7 @@ __attribute__((weak)) const MtCone MtProperty::getCone() const {
     return static_cast<MtCone*>(mpAdr)[mIndex];
 }
 
-__attribute__((weak)) const MtTorus MtProperty::getTorus() const {
+const MtTorus MtProperty::getTorus() const {
     if (isDynamic()) {
         if (isArray()) {
             typedef const MtTorus (MtObject::*MT_GETTER)(u32);
@@ -2596,7 +2778,7 @@ __attribute__((weak)) const MtTorus MtProperty::getTorus() const {
     return static_cast<MtTorus*>(mpAdr)[mIndex];
 }
 
-__attribute__((weak)) const MtEllipsoid MtProperty::getEllipsoid() const {
+const MtEllipsoid MtProperty::getEllipsoid() const {
     if (isDynamic()) {
         if (isArray()) {
             typedef const MtEllipsoid (MtObject::*MT_GETTER)(u32);
@@ -2611,7 +2793,7 @@ __attribute__((weak)) const MtEllipsoid MtProperty::getEllipsoid() const {
     return static_cast<MtEllipsoid*>(mpAdr)[mIndex];
 }
 
-__attribute__((weak)) const MtRange MtProperty::getRange() const {
+const MtRange MtProperty::getRange() const {
     if (isDynamic()) {
         if (isArray()) {
             typedef const MtRange (MtObject::*MT_GETTER)(u32);
@@ -2626,7 +2808,7 @@ __attribute__((weak)) const MtRange MtProperty::getRange() const {
     return static_cast<MtRange*>(mpAdr)[mIndex];
 }
 
-__attribute__((weak)) const MtRangeF MtProperty::getRangeF() const {
+const MtRangeF MtProperty::getRangeF() const {
     if (isDynamic()) {
         if (isArray()) {
             typedef const MtRangeF (MtObject::*MT_GETTER)(u32);
@@ -2641,7 +2823,7 @@ __attribute__((weak)) const MtRangeF MtProperty::getRangeF() const {
     return static_cast<MtRangeF*>(mpAdr)[mIndex];
 }
 
-__attribute__((weak)) const MtRangeU16 MtProperty::getRangeU16() const {
+const MtRangeU16 MtProperty::getRangeU16() const {
     if (isDynamic()) {
         if (isArray()) {
             typedef const MtRangeU16 (MtObject::*MT_GETTER)(u32);
@@ -2656,7 +2838,7 @@ __attribute__((weak)) const MtRangeU16 MtProperty::getRangeU16() const {
     return static_cast<MtRangeU16*>(mpAdr)[mIndex];
 }
 
-__attribute__((weak)) const MtProperty MtProperty::getProperty() const {
+const MtProperty MtProperty::getProperty() const {
     if (isDynamic()) {
         if (isArray()) {
             typedef const MtProperty (MtObject::*MT_GETTER)(u32);
@@ -2675,7 +2857,7 @@ __attribute__((weak)) const MtProperty MtProperty::getProperty() const {
     return *s[mIndex];
 }
 
-__attribute__((weak)) const MtOscillator MtProperty::getOscillator() const {
+const MtOscillator MtProperty::getOscillator() const {
     if (isDynamic()) {
         if (isArray()) {
             typedef const MtOscillator (MtObject::*MT_GETTER)(u32);
@@ -2690,7 +2872,7 @@ __attribute__((weak)) const MtOscillator MtProperty::getOscillator() const {
     return static_cast<MtOscillator*>(mpAdr)[mIndex];
 }
 
-__attribute__((weak)) const MtVariable MtProperty::getVariable() const {
+const MtVariable MtProperty::getVariable() const {
     if (isDynamic()) {
         if (isArray()) {
             typedef const MtVariable (MtObject::*MT_GETTER)(u32);
@@ -2705,7 +2887,7 @@ __attribute__((weak)) const MtVariable MtProperty::getVariable() const {
     return static_cast<MtVariable*>(mpAdr)[mIndex];
 }
 
-__attribute__((weak)) const MtRect3D_XZ MtProperty::getRect3D_XZ() const {
+const MtRect3D_XZ MtProperty::getRect3D_XZ() const {
     if (isDynamic()) {
         if (isArray()) {
             typedef const MtRect3D_XZ (MtObject::*MT_GETTER)(u32);
@@ -2720,7 +2902,7 @@ __attribute__((weak)) const MtRect3D_XZ MtProperty::getRect3D_XZ() const {
     return static_cast<MtRect3D_XZ*>(mpAdr)[mIndex];
 }
 
-__attribute__((weak)) const MtRect3D MtProperty::getRect3D() const {
+const MtRect3D MtProperty::getRect3D() const {
     if (isDynamic()) {
         if (isArray()) {
             typedef const MtRect3D (MtObject::*MT_GETTER)(u32);
@@ -2735,7 +2917,7 @@ __attribute__((weak)) const MtRect3D MtProperty::getRect3D() const {
     return static_cast<MtRect3D*>(mpAdr)[mIndex];
 }
 
-__attribute__((weak)) const MtCollisionUtil::MtRect3DC MtProperty::getRect3DC() const {
+const MtCollisionUtil::MtRect3DC MtProperty::getRect3DC() const {
     if (isDynamic()) {
         if (isArray()) {
             typedef const MtCollisionUtil::MtRect3DC (MtObject::*MT_GETTER)(u32);
@@ -2750,7 +2932,7 @@ __attribute__((weak)) const MtCollisionUtil::MtRect3DC MtProperty::getRect3DC() 
     return static_cast<MtCollisionUtil::MtRect3DC*>(mpAdr)[mIndex];
 }
 
-__attribute__((weak)) const MtPlaneXZ MtProperty::getPlaneXZ() const {
+const MtPlaneXZ MtProperty::getPlaneXZ() const {
     if (isDynamic()) {
         if (isArray()) {
             typedef const MtPlaneXZ (MtObject::*MT_GETTER)(u32);
@@ -2765,7 +2947,7 @@ __attribute__((weak)) const MtPlaneXZ MtProperty::getPlaneXZ() const {
     return static_cast<MtPlaneXZ*>(mpAdr)[mIndex];
 }
 
-__attribute__((weak)) const MtRayY MtProperty::getRayY() const {
+const MtRayY MtProperty::getRayY() const {
     if (isDynamic()) {
         if (isArray()) {
             typedef const MtRayY (MtObject::*MT_GETTER)(u32);
@@ -2780,7 +2962,7 @@ __attribute__((weak)) const MtRayY MtProperty::getRayY() const {
     return static_cast<MtRayY*>(mpAdr)[mIndex];
 }
 
-__attribute__((weak)) void MtProperty::callEvent() const {
+void MtProperty::callEvent() const {
     if (mType == TYPE_EVENT64) {
         (mpOwner->*mpGetter64)(mCount64);
     } else if (mType == TYPE_EVENT32) {
@@ -2791,7 +2973,6 @@ __attribute__((weak)) void MtProperty::callEvent() const {
 }
 
 void MtProperty::registCustom(MtProperty::Custom* pcustom) {
-    // Approximate from the ELF
     Custom* * p0 = MtProperty::mpCustom;
     u32 i = 0;
     do {
@@ -2805,7 +2986,6 @@ void MtProperty::registCustom(MtProperty::Custom* pcustom) {
 }
 
 MtProperty::Custom* MtProperty::getCustom(MT_CTSTR name) {
-    // Approximate from the ELF
     u32 i = 0;
     for (Custom* * p0_8 = MtProperty::mpCustom; i <= 15u; i += 1u, p0_8 += 1) {
         if ((*p0_8) != nullptr) {
@@ -2904,4 +3084,214 @@ MT_CTSTR MtProperty::mTypeName[75] = {
 };
 
 MtProperty::Custom* MtProperty::mpCustom[16];
+
+template <typename T>
+T MtProperty::get() const {
+    if (mAttr & ATTR_DYNAMIC) {
+        if (isArray()) {
+            typedef T (MtObject::*MT_GETTER)(u32);
+            MT_GETTER pfunc = (MT_GETTER)mpGetter;
+            return (mpOwner->*pfunc)(mIndex);
+        } else {
+            typedef T (MtObject::*MT_GETTER)();
+            MT_GETTER pfunc = (MT_GETTER)mpGetter;
+            return (mpOwner->*pfunc)();
+        }
+    }
+    return static_cast<T*>(mpAdr)[mIndex];
+}
+
+template bool MtProperty::get<bool>() const;
+
+template unsigned char MtProperty::get<unsigned char>() const;
+
+template unsigned short MtProperty::get<unsigned short>() const;
+
+template unsigned int MtProperty::get<unsigned int>() const;
+
+template long unsigned int MtProperty::get<long unsigned int>() const;
+
+template signed char MtProperty::get<signed char>() const;
+
+template short MtProperty::get<short>() const;
+
+template int MtProperty::get<int>() const;
+
+template long int MtProperty::get<long int>() const;
+
+template float MtProperty::get<float>() const;
+
+template double MtProperty::get<double>() const;
+
+template const MtColor MtProperty::get<const MtColor>() const;
+
+template const MtPoint MtProperty::get<const MtPoint>() const;
+
+template const MtSize MtProperty::get<const MtSize>() const;
+
+template const MtRect MtProperty::get<const MtRect>() const;
+
+template const MtVector3 MtProperty::get<const MtVector3>() const;
+
+template const MtVector4 MtProperty::get<const MtVector4>() const;
+
+template const MtFloat2 MtProperty::get<const MtFloat2>() const;
+
+template const MtFloat3 MtProperty::get<const MtFloat3>() const;
+
+template const MtFloat4 MtProperty::get<const MtFloat4>() const;
+
+template const MtQuaternion MtProperty::get<const MtQuaternion>() const;
+
+template const MtEaseCurve MtProperty::get<const MtEaseCurve>() const;
+
+template const MtHermiteCurve MtProperty::get<const MtHermiteCurve>() const;
+
+template const MtTime MtProperty::get<const MtTime>() const;
+
+template const MtLine MtProperty::get<const MtLine>() const;
+
+template const MtLineSegment MtProperty::get<const MtLineSegment>() const;
+
+template const MtRay MtProperty::get<const MtRay>() const;
+
+template const MtPlane MtProperty::get<const MtPlane>() const;
+
+template const MtSphere MtProperty::get<const MtSphere>() const;
+
+template const MtCapsule MtProperty::get<const MtCapsule>() const;
+
+template const MtAABB MtProperty::get<const MtAABB>() const;
+
+template const MtOBB MtProperty::get<const MtOBB>() const;
+
+template const MtCylinder MtProperty::get<const MtCylinder>() const;
+
+template const MtTriangle MtProperty::get<const MtTriangle>() const;
+
+template const MtCone MtProperty::get<const MtCone>() const;
+
+template const MtTorus MtProperty::get<const MtTorus>() const;
+
+template const MtEllipsoid MtProperty::get<const MtEllipsoid>() const;
+
+template const MtRange MtProperty::get<const MtRange>() const;
+
+template const MtRangeF MtProperty::get<const MtRangeF>() const;
+
+template const MtRangeU16 MtProperty::get<const MtRangeU16>() const;
+
+template <typename T>
+void MtProperty::setNumeric(T value) {
+    if (mAttr & ATTR_DYNAMIC) {
+        if (isArray()) {
+            typedef void (MtObject::*MT_SETTER)(T, u32);
+            MT_SETTER pfunc = (MT_SETTER)mpSetter;
+            (mpOwner->*pfunc)(value, mIndex);
+        } else {
+            typedef void (MtObject::*MT_SETTER)(T);
+            MT_SETTER pfunc = (MT_SETTER)mpSetter;
+            (mpOwner->*pfunc)(value);
+        }
+    } else {
+        static_cast<T*>(mpAdr)[mIndex] = value;
+    }
+}
+
+template void MtProperty::setNumeric<bool>(bool);
+
+template void MtProperty::setNumeric<unsigned char>(unsigned char);
+
+template void MtProperty::setNumeric<unsigned short>(unsigned short);
+
+template void MtProperty::setNumeric<unsigned int>(unsigned int);
+
+template void MtProperty::setNumeric<long unsigned int>(long unsigned int);
+
+template void MtProperty::setNumeric<signed char>(signed char);
+
+template void MtProperty::setNumeric<short>(short);
+
+template void MtProperty::setNumeric<int>(int);
+
+template void MtProperty::setNumeric<long int>(long int);
+
+template void MtProperty::setNumeric<float>(float);
+
+template void MtProperty::setNumeric<double>(double);
+
+template <typename T>
+void MtProperty::set(const T& value) {
+    if (mAttr & ATTR_DYNAMIC) {
+        if (isArray()) {
+            typedef void (MtObject::*MT_SETTER)(const T&, u32);
+            MT_SETTER pfunc = (MT_SETTER)mpSetter;
+            (mpOwner->*pfunc)(value, mIndex);
+        } else {
+            typedef void (MtObject::*MT_SETTER)(const T&);
+            MT_SETTER pfunc = (MT_SETTER)mpSetter;
+            (mpOwner->*pfunc)(value);
+        }
+    } else {
+        static_cast<T*>(mpAdr)[mIndex] = value;
+    }
+}
+
+template void MtProperty::set(const MtColor&);
+
+template void MtProperty::set(const MtPoint&);
+
+template void MtProperty::set(const MtSize&);
+
+template void MtProperty::set(const MtRect&);
+
+template void MtProperty::set(const MtVector3&);
+
+template void MtProperty::set(const MtVector4&);
+
+template void MtProperty::set(const MtFloat2&);
+
+template void MtProperty::set(const MtFloat3&);
+
+template void MtProperty::set(const MtFloat4&);
+
+template void MtProperty::set(const MtQuaternion&);
+
+template void MtProperty::set(const MtEaseCurve&);
+
+template void MtProperty::set(const MtHermiteCurve&);
+
+template void MtProperty::set(const MtTime&);
+
+template void MtProperty::set(const MtLine&);
+
+template void MtProperty::set(const MtLineSegment&);
+
+template void MtProperty::set(const MtRay&);
+
+template void MtProperty::set(const MtPlane&);
+
+template void MtProperty::set(const MtSphere&);
+
+template void MtProperty::set(const MtCapsule&);
+
+template void MtProperty::set(const MtAABB&);
+
+template void MtProperty::set(const MtOBB&);
+
+template void MtProperty::set(const MtCylinder&);
+
+template void MtProperty::set(const MtTriangle&);
+
+template void MtProperty::set(const MtCone&);
+
+template void MtProperty::set(const MtTorus&);
+
+template void MtProperty::set(const MtEllipsoid&);
+
+template void MtProperty::set(const MtRange&);
+
+template void MtProperty::set(const MtRangeF&);
+
+template void MtProperty::set(const MtRangeU16&);
 

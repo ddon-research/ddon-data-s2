@@ -21,6 +21,7 @@ class cBakeModel;
 class cDDMaterialCtrl;
 class cItemParam;
 class cWeaponResTable;
+class cpBakeJointHuman;
 namespace nDraw { class Material; }
 class rDDOModelMontage;
 class rEquipPartsInfo;
@@ -31,6 +32,7 @@ class rPlPartsInfo;
 class rWeaponResTable;
 class uArmor;
 class uModel;
+class uStageMyRoom;
 class uWeapon;
 
 // Declarations
@@ -52,6 +54,8 @@ using u8 = unsigned char;
 
 class cpEquip : public cpComponent
 {
+    friend class cpBakeJointHuman;
+    friend class uStageMyRoom;
 public:
     enum BAKE_TYPE
     {
@@ -340,6 +344,51 @@ inline void* cpEquip::cEquipInfo::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cpDDMrlMgr.h"
+#include "uDDOActorModel.h"
+#include "uDDOModel.h"
+
+inline cpEquip::cEquipInfo* cpEquip::getWeaponInfo(u32 index) {
+    // unproven
+    return &this->mWeapon[index];
+}
+
+inline void cpEquip::setEquipPartsDisp(bool disp, u32 no) {
+    u32 index = no >> 5;
+    u32 shift = no & 31;
+    mEquipPartsDisp[index] &= ~(1 << shift);
+    mEquipPartsDisp[index] |= disp << shift;
+}
+
+inline void cpEquip::updateArmor() {
+    applyPrimeFieldParts(getOwner());
+}
+
+inline cpEquip::cEquipInfo::cEquipInfo() : mpModelRes(nullptr), mpOwner(nullptr), mpMontage(nullptr), mpDDMrlCtrl(nullptr) {
+    clear();
+}
+
+inline void* cpEquip::cEquipInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cpEquip::cEquipInfo::DTI)->memAlloc(sz, align, ::cpEquip::cEquipInfo::DTI.::MtDTI::getID());
+}
+
+inline void cpEquip::cEquipInfo::releaseDDMrlCtrl() {
+    if (mpOwner == nullptr) {
+        return;
+    }
+    cpDDMrlMgr* pMrlMgr = nullptr;
+    if (mpOwner->isKindOf(uDDOModel::DTI)) {
+        pMrlMgr = static_cast<uDDOModel*>(mpOwner)->mpDDMrlMgr;
+    } else {
+        pMrlMgr = static_cast<uDDOActorModel*>(mpOwner)->getMrlMgr();
+    }
+    if (pMrlMgr != nullptr) {
+        pMrlMgr->releaseDDMrlCtrlEquip(mpDDMrlCtrl);
+    }
+}
+
+inline cpEquip::stItemData::stItemData() : mId(0u), mColor(-1) {
+}
 
 inline MtAllocator* cpEquip::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpEquip::DTI);

@@ -15,10 +15,12 @@ class MtDTI;
 class MtObject;
 class MtQuaternion;
 class MtVector3;
+class cpRigidBody;
 namespace nPhysics { class RigidBody; }
 class rRigidBody;
 class rSoundPhysicsList;
 class uBaseModel;
+class uCnsRagdoll;
 class uCoord;
 class uModel;
 class uRagdoll;
@@ -52,6 +54,8 @@ public:
 
 class uRigidBody : public uPhysics
 {
+    friend class cpRigidBody;
+    friend class uCnsRagdoll;
     friend class uRagdoll;
 public:
     enum STATE
@@ -215,6 +219,10 @@ inline void* uRigidBody::operator new(size_t sz, void* p_addr) {
 
 inline void cuSoundPhysicsRigidBody::operator delete(void* address) {
     ::MtMemoryAllocator::getAllocator(::uRigidBody::DTI)->memFree(address);
+}
+
+inline void* uRigidBody::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uRigidBody::DTI)->memAlloc(sz, align, ::uRigidBody::DTI.::MtDTI::mID);
 }
 
 inline void uRigidBody::operator delete(void* p_addr) {

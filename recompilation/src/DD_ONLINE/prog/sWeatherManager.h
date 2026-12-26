@@ -33,8 +33,10 @@ class MtPropertyList;
 class MtQuaternion;
 class MtVector3;
 class MtVector4;
+class aStage;
 class aTitle;
 class cCommonSkyFogData;
+class cDDMaterialCtrl;
 class cDayNightColorFogParam;
 class cDayNightLightParam;
 class cEffectCorrectParam;
@@ -69,10 +71,13 @@ class uBaseModel;
 class uScheduler;
 class uSkyCloudModel;
 class uSkyExt;
+class uSkyGrass;
 class uSkyGrassWind;
+class uSkyHemiSphereLight;
 class uSkyInfiniteLight;
 class uSkySpotLight;
 class uSkyStableShadow;
+class uTimeCtrlGodRaysFilter;
 
 enum CUSTOM_WEATHER_FLAG
 {
@@ -96,6 +101,7 @@ enum CUSTOM_WEATHER_FLAG
 // Declarations
 class cCustomWeatherParam;
 class sWeatherManager;
+struct stDumyDirection;
 
 // Type aliases from DWARF
 using MT_CHAR = char;
@@ -203,8 +209,14 @@ public:
 
 class sWeatherManager : public cSystem
 {
+    friend class aStage;
     friend class aTitle;
+    friend class cDDMaterialCtrl;
     friend class cOmControl;
+    friend class uSkyGrass;
+    friend class uSkyHemiSphereLight;
+    friend class uSkyInfiniteLight;
+    friend class uTimeCtrlGodRaysFilter;
 public:
     enum WEATHER_PHASE
     {
@@ -663,6 +675,13 @@ protected:
     static sWeatherManager* mpInstance;
 };
 
+struct stDumyDirection
+{
+public:
+    MtVector3 dir;  // offset: 0x0
+    u32 time;  // offset: 0x10
+};
+
 inline void* cCustomWeatherParam::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -768,6 +787,10 @@ inline f32 sWeatherManager::getGrassAmbientOcclusionScale() const {
     return this->mGrassAmbientOcclusion.x;
 }
 
+inline bool sWeatherManager::isGrassReqFadeDistance() const {
+    return this->mGrassReqFadeDistance;
+}
+
 inline f32 sWeatherManager::getGrassFadeBeginDistance() const {
     return this->mGrassFadeBeginDistance;
 }
@@ -860,6 +883,154 @@ inline void sWeatherManager::initZoneIndoorParam() {
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../generated/shared/nDDOMath.h"
 #include "sGame.h"
+#include "../../XFramework/uScheduler.h"
+
+inline cCustomWeatherParam::cCustomWeatherParam() {
+    resetCustomWeatherParam();
+}
+
+inline MtAllocator* cCustomWeatherParam::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cCustomWeatherParam::DTI);
+}
+
+inline void* cCustomWeatherParam::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cCustomWeatherParam::DTI.getID());
+}
+
+inline void cCustomWeatherParam::resetCustomWeatherParam() {
+    mCustomFlag.clear();
+    mCustomWeatherID = 0;
+    mCustomWeatherTime = 0;
+    mCustomShadowViewDistance = 10.0f;
+    mCustomShadowDepthBias = 0.0f;
+    mCustomShadowSlopeScaledDepthBias = 0.0f;
+    mCustomShadowDistanceScaledDepthBias = 0.0f;
+    mCustomShadowDir = MtVector3::AxisX;
+    mCustomSunDir = MtVector3::AxisY;
+    mCustomHemiLightColor = MtVector3::One;
+    mCustomHemiLightRevColor = MtVector3::One;
+    mCustomGrassWindDir = MtVector3::AxisX;
+    mCustomShadowAtten.x = 1.0f;
+    mCustomShadowAtten.y = 0.0f;
+    mCustomFogStart = 5000.0f;
+    mCustomFogEnd = 6000.0f;
+    mCustomFogExponentDensity = 16.0f;
+    mCustomFogColor = MtVector3::One;
+    mCustomGrassFadeBeginDistance = 3000.0f;
+    mCustomGrassFadeEndDistance = 5000.0f;
+}
+
+inline const cCustomWeatherParam* sWeatherManager::getActCustomWeather() const {
+    if (this->mOnEvent || this->mOnQuestWeather) {
+        return &this->mBlendWeather;
+    }
+    return nullptr;
+}
+
+inline const cCustomWeatherParam* sWeatherManager::getActCustomWeather(CUSTOM_WEATHER_FLAG flag) const {
+    const cCustomWeatherParam* pParam = this->getActCustomWeather();
+    if (pParam != nullptr && pParam->mCustomFlag.check(flag)) {
+        return pParam;
+    }
+    return nullptr;
+}
+
+inline const MtVector3& sWeatherManager::getSunAmbientColorWater() const {
+    return mSunAmbientColorWater;
+}
+
+inline MtVector3 sWeatherManager::getSunDirection() const {
+    return mSunDirection;
+}
+
+inline const MtVector3& sWeatherManager::getSunScatteredColorCloud() const {
+    return mSunScatteredColorCloud;
+}
+
+inline const MtVector3& sWeatherManager::getSunScatteredColorWater() const {
+    return mSunScatteredColorWater;
+}
+
+inline void sWeatherManager::initZoneIndoorLightBlend(sWeatherManager::stZoneIndoorLightBlend* pDst) {
+    // unproven
+    pDst->now = 1.0f;
+    pDst->to = 1.0f;
+    pDst->toOld = 1.0f;
+    pDst->rate = 0.0f;
+}
+
+inline void sWeatherManager::setSunAmbientColorCloud(const MtVector3& color) {
+    mSunAmbientColorCloud = color;
+}
+
+inline void sWeatherManager::setSunAmbientColorWater(const MtVector3& color) {
+    mSunAmbientColorWater = color;
+}
+
+inline void sWeatherManager::setSunScatteredColorCloud(const MtVector3& color) {
+    mSunScatteredColorCloud = color;
+}
+
+inline void sWeatherManager::setSunScatteredColorLight(const MtVector3& color) {
+    mSunScatteredColorLight = color;
+}
+
+inline void sWeatherManager::setSunScatteredColorWater(const MtVector3& color) {
+    mSunScatteredColorWater = color;
+}
+
+inline void sWeatherManager::settingWeatherDefault() {
+    mGrassDayAmbientOcclusion = MtVector4(1.0f, 0.4f, 0.0f, 0.0f);
+    mGrassNightAmbientOcclusion = MtVector4(1.0f, 0.4f, 0.0f, 0.0f);
+    mGrassAmbientOcclusion = MtVector4(1.0f, 0.4f, 0.0f, 0.0f);
+}
+
+inline cUnit* sWeatherManager::updateOptionSubSkySchdlUnitOff(uScheduler& schlr, const MtDTI& dti, MT_CTSTR name) {
+    s32 idx = schlr.getUnitIndex(dti, name);
+    if (idx > 0) {
+        cUnit* p_unit = schlr.getUnit(idx);
+        if (p_unit != nullptr) {
+            if (p_unit->isEnable()) {
+                p_unit->setDraw(false);
+                return p_unit;
+            }
+        }
+    }
+    return nullptr;
+}
+
+inline void sWeatherManager::updateWeatherParamMainLightBlend() {
+    f32 now_intensity_scale = 1.0f;
+    f32 now_satuation_scale = 1.0f;
+    f32 old_intensity_scale = 1.0f;
+    f32 old_satuation_scale = 1.0f;
+    cWeatherParamInfo* p_now = mpWeatherParamNow;
+    if (p_now != nullptr) {
+        now_intensity_scale = p_now->mLightMainIntensityScale;
+        now_satuation_scale = p_now->mLightMainSatuationScale;
+    }
+    cWeatherParamInfo* p_old = mpWeatherParamOld;
+    if (p_old != nullptr) {
+        old_intensity_scale = p_old->mLightMainIntensityScale;
+        old_satuation_scale = p_old->mLightMainSatuationScale;
+    }
+    mLightMainIntensityScaleBlend = nDDOMath::lerp(old_intensity_scale, now_intensity_scale, mWeatherBlend);
+    mLightMainSatuationScaleBlend = nDDOMath::lerp(old_satuation_scale, now_satuation_scale, mWeatherBlend);
+}
+
+inline void sWeatherManager::updateWeatherParamSubLightBlend() {
+    MtVector3 t0(MtVector3::One);
+    MtVector3 t1(MtVector3::One);
+    cWeatherParamInfo* p_now = mpWeatherParamNow;
+    if (p_now != nullptr) {
+        t0 = p_now->mLightSubDayColor;
+    }
+    cWeatherParamInfo* p_old = mpWeatherParamOld;
+    if (p_old != nullptr) {
+        t1 = p_old->mLightSubDayColor;
+    }
+    mInfiniteLightSubDayColor = MtVector3::lerp(t1, t0, mWeatherBlend);
+}
 
 inline void cCustomWeatherParam::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cCustomWeatherParam::DTI)->memFree(p_addr);

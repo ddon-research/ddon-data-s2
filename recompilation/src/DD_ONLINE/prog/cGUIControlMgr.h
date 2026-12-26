@@ -21,14 +21,15 @@ class cGUIPageList;
 class uGUIArisenCard;
 class uGUIBase;
 class uGUIClanEditBase;
+class uGUIClanEditCommon;
 class uGUIClanScout;
 class uGUIClanScoutBase;
-class uGUIClanSearch;
 class uGUIClanSearchBase;
 class uGUIClanStatusBase;
 class uGUINewspaper;
 class uGUIPSStore;
 class uGUIPhoto;
+class uGUIPopPartyList;
 class uGUIRimStone;
 
 // Declarations
@@ -49,14 +50,15 @@ class cGUIControlMgr : public cUIObject
     friend class cGUIPageList;
     friend class uGUIArisenCard;
     friend class uGUIClanEditBase;
+    friend class uGUIClanEditCommon;
     friend class uGUIClanScout;
     friend class uGUIClanScoutBase;
-    friend class uGUIClanSearch;
     friend class uGUIClanSearchBase;
     friend class uGUIClanStatusBase;
     friend class uGUINewspaper;
     friend class uGUIPSStore;
     friend class uGUIPhoto;
+    friend class uGUIPopPartyList;
     friend class uGUIRimStone;
 public:
     enum CONTROL_TYPE
@@ -223,6 +225,60 @@ inline void* cGUIControlMgr::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+template <typename T>
+void cGUIControlMgr::setEvent(u32 MgrId, u32(T::*ptr)(cControl::Message*), nGUIExt::MSG_REASON mr, MtObject* pData, u32 SeId) {
+    cControl* pCtrl = getControl(MgrId);
+    if (pCtrl != nullptr) {
+        pCtrl->setMessageEvent(ptr, mr, pData);
+        if (SeId != 0xFFFFFFFF) {
+            pCtrl->setPresetSE(mr, SeId);
+        }
+    }
+}
+
+template <typename T>
+void cGUIControlMgr::setEvent(u32 MgrId, u32(T::*ptr)(cControl::Message*), nGUIExt::MSG_REASON mr, MtObject* pData) {
+    setEvent(MgrId, ptr, mr, pData, 0xFFFFFFFF);
+}
+
+template <typename T>
+void cGUIControlMgr::setEvent(u32 MgrId, u32(T::*ptr)(cControl::Message*), nGUIExt::MSG_REASON mr, u32 SeId) {
+    setEvent(MgrId, ptr, mr, nullptr, SeId);
+}
+
+inline u32 cGUIControlMgr::addControl(cGUIControlMgr::CONTROL_KIND Kind, u32 MgrId, u32 CategoryId, u32 ItemNum, u32 InitPos) {
+    return addControl(Kind, MgrId, CategoryId, ItemNum, InitPos, MOVE_PRIO_DEFAULT);
+}
+
+inline u32 cGUIControlMgr::addControl(uGUIBase::cScrollList* pScrollList, u32 MgrId, u32 CategoryId) {
+    return addControl(pScrollList, MgrId, CategoryId, MOVE_PRIO_DEFAULT);
+}
+
+inline MtAllocator* cGUIControlMgr::getAllocator() {
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
+inline cControl* cGUIControlMgr::getControl(const cGUIControlMgr::stControl& Control) const {
+    return Control.mpScrollList != nullptr ? Control.mpScrollList->getCtrl() : Control.mpCtrl;
+}
+
+inline cControl* cGUIControlMgr::getControl(u32 MgrId) const {
+    return MgrId < 16u ? this->getControl(this->mControl[MgrId]) : nullptr;
+}
+
+inline u32 cGUIControlMgr::getItemNum(u32 MgrId) {
+    // unproven
+    return MgrId < 16u ? mControl[MgrId].mItemNum : 0;
+}
+
+inline void cGUIControlMgr::offChildPosTransfar() {
+    mIsChildPosTransfar = false;
+}
+
+inline void* cGUIControlMgr::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, DTI.getID());
+}
 
 inline void cGUIControlMgr::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cGUIControlMgr::DTI)->memFree(p_addr);

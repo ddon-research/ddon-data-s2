@@ -1,0 +1,576 @@
+class	extension	file	bytes	result	why
+rAIFSM	fsm	event/st0408/st0408ev000/event/st0408/ev000/fsm/n6103.fsm	8154	pc-format	32-bit XFS
+rAIPawnActNoSwitch	pas	pawn/pw/pw_act_sw_06.pas	316	loads	
+rAIPawnActNoSwitch	pas	pawn/pw/pw_act_sw_07.pas	252	loads	
+rAIPawnActNoSwitch	pas	pawn/pw/pw_act_sw_08.pas	220	loads	
+rAIPawnAutoMotionTbl	pam	game_common/pw/talk_m.pam	1668	loads	
+rAIPawnAutoWordTbl	paw	game_common/pw/talk_w.paw	8912	loads	
+rAIPawnEmParam	pep	EM/EM010511/obj/em/em010511/params/em010511.pep	536	loads	
+rAIPawnEmParam	pep	EM/EM010909/obj/em/em010909/params/em010909.pep	278	loads	
+rAIPawnEmParam	pep	EM/EM015710/obj/em/em015710/params/em015710.pep	2084	loads	
+rAIPawnOrder	pao	game_common/pw/pw_odr.pao	2416	loads	
+rAIPawnSkillParamTbl	aps	game_common/pw/pw_skl_prm.aps	24852	loads	
+rAISensor	sn2	EM/EM010192/obj/em/em010100/params/em0101.sn2	236	loads	
+rAISensor	sn2	EM/EM015103/obj/em/em015100/params/em0151.sn2	180	loads	
+rAISensor	sn2	EM/EM018602/obj/em/em018000/params/em0180.sn2	124	loads	
+rAbilityAddData	aad	ui/uGUICharacter/ui/00_param/skill_ability/ability_add_data.aad	19054	loads	
+rAbilityAddData	aad	ui/uGUISkill/ui/00_param/skill_ability/ability_add_data.aad	19054	loads	
+rAbilityAddData	aad	ui/uGUIWarehouseSelect/ui/00_param/skill_ability/ability_add_data.aad	19054	loads	
+rAbilityData	abd	ui/gui_cmn/ui/00_param/skill_ability/ability_data.abd	5884	loads	
+rAbilityList	abl	base/obj/pl/pl000000/param/etc/abilityinfo.abl	37220	pc-format	32-bit declared sizes
+rAchievement	acv	ui/gui_cmn/ui/00_param/achievement.acv	18460	loads	
+rAchievementHeader	ach	ui/uGUIArisenCard/ui/00_param/AchievementTotalInfo.ach	28	loads	
+rAchievementHeader	ach	ui/uGUIArisenCardPop/ui/00_param/AchievementTotalInfo.ach	28	loads	
+rActorLight	ali	character_edit_select/param/actorlight.ali	1684	round-trip	
+rActorLight	ali	game_common/param/actorlight.ali	1684	round-trip	
+rAdjLimitParam	alp	game_common/etc/dmAdjLimitParam.alp	812	loads	
+rAdjustParam	ajp	job04_cs07/obj/pl/pl000000/param/arcdummy/dummy.ajp	12	loads	
+rAdjustParam	ajp	job06_cs11/obj/pl/pl000000/param/arcdummy/dummy.ajp	12	loads	
+rAdjustParam	ajp	job09_cs06/obj/pl/pl000000/param/arcdummy/dummy.ajp	12	loads	
+rAnimalData	aml	MyRoom/scr/st0211/etc/st0211.aml	344	loads	
+rArchive	arc	character_edit_facial/rom/edit/hr100022_mod.arc	48	loads	
+rArchive	arc	equip_preset_job05/rom/armor/aa200003_00.arc	80	loads	
+rArchive	arc	event/st0120/st0120ev045/rom/edit/mk120000_000_BM_dds.arc	16	loads	
+rArchive	arc	quest/q21016005.arc	35864	not-opened	archives are not opened with their inner resources here
+rArchiveListArray	ala	ala/ala/57.ala	15210	pc-format	32-bit record tables
+rAreaInfo	ari	game_common/scr/area_list.ari	216	round-trip	
+rAreaInfoJointArea	arj	game_common/scr/area_ja_list.arj	204	round-trip	
+rAreaInfoStage	ars	game_common/scr/area_stage_list.ars	2356	round-trip	
+rAreaMasterRankData	amr	ui/uGUIAreaMaster/ui/00_param/master/am_rank_05.amr	143	loads	
+rAreaMasterRankData	amr	ui/uGUIAreaMaster/ui/00_param/master/am_rank_09.amr	143	loads	
+rAreaMasterRankData	amr	ui/uGUIAreaMaster/ui/00_param/master/am_rank_13.amr	143	loads	
+rAreaMasterSpotData	ams	ui/uGUIAreaMaster/ui/00_param/master/am_spot_06.ams	518	loads	
+rAreaMasterSpotData	ams	ui/uGUIAreaMaster/ui/00_param/master/am_spot_14.ams	620	loads	
+rAreaMasterSpotData	ams	ui/uGUIAreaMaster/ui/00_param/master/am_spot_16.ams	552	loads	
+rAreaMasterSpotDetailData	amsd	ui/uGUIAreaMaster/ui/00_param/master/am_spot_detail_01.amsd	1693	loads	
+rAreaMasterSpotDetailData	amsd	ui/uGUIAreaMaster/ui/00_param/master/am_spot_detail_03.amsd	1498	loads	
+rAreaMasterSpotDetailData	amsd	ui/uGUIAreaMaster/ui/00_param/master/am_spot_detail_08.amsd	1310	loads	
+rAttackParam	atk	job06_cs03/obj/pl/pl000000/collision/job06/cs03/cs03_06.atk	1658	loads	
+rAttackParam	atk	job08_cs13/obj/pl/pl000000/collision/job08/cs013/cs13_08.atk	4683	loads	
+rAttackParam	atk	job09_cs05/obj/pl/pl000000/collision/job09/cs05/cs05_05.atk	833	loads	
+rBakeJoint	bjt	Human/obj/pl/pl000000/param/etc/bake_event_low.bjt	520	loads	
+rBakeJoint	bjt	Human/obj/pl/pl000000/param/etc/bake_ingame_low.bjt	520	loads	
+rBakeJoint	bjt	Human/obj/pl/pl000000/param/etc/bake_ingame_npc.bjt	520	loads	
+rBitTable	btb	EM/EM010501/obj/em/em010501/params/workrateBit.btb	32	loads	
+rBitTable	btb	EM/EM015031/obj/em/em015031/params/localBit.btb	20	loads	
+rBitTable	btb	EM/EM015304/obj/em/em015304/params/syncBit.btb	44	loads	
+rBlowSaveEmLvParam	blow_save	em_common/obj/em/emParams/BlowDamageSave.blow_save	16	loads	
+rBowActParamList	bap	game_common/obj/pl/pl000000/param/bowparam/job08_bow_param.bap	48223	pc-format	32-bit XFS
+rBrowserFont	bft	launcher/ui/l_uGUITitle/etc/browser/fontjpn00.bft	2097160	saves-other-bytes	0 bytes, the file 2097160
+rBrowserFont	bft	launcher/ui/l_uGUITitle/etc/browser/fontjpn01.bft	2097160	saves-other-bytes	0 bytes, the file 2097160
+rCalcDamageAtdmAdj	cda	game_common/etc/calcDamageAdjAtDm.cda	3216	loads	
+rCalcDamageAtdmAdj	cda	game_common/etc/calcDamageAdjAtDmEm.cda	3216	loads	
+rCalcDamageAtdmAdjRate	cdarate	game_common/etc/calcDamageAtdmAdjRate.cdarate	40	loads	
+rCalcDamageLvAdj	cdl	game_common/etc/calcDamageAdjLv.cdl	164	loads	
+rCameraList	lcm	event/st0112/st0112ev020/event/st0112/ev020/list/camera/camera.lcm	16232	pc-format	32-bit record tables
+rCameraParamList	cpl	EM/EM010605/camera/cam/em/em010600.cpl	9405	pc-format	32-bit XFS
+rCameraQuakeList	cql	camera/camera/cam_quake.cql	37795	pc-format	32-bit XFS
+rCatchInfoParam	cip	EM/EM011064/obj/catchparam/humanenemy.cip	36	loads	
+rCatchInfoParam	cip	EM/EM015503/obj/catchparam/em015500.cip	36	loads	
+rCatchInfoParam	cip	EM/EM070510/obj/catchparam/em015000.cip	36	loads	
+rCaughtDamageRateRefTbl	cdrr	game_common/param/caughtdamageratereftbl.cdrr	96	loads	
+rCaughtDamageRateTbl	cdrt	game_common/param/caughtdamageratetbl.cdrt	52	loads	
+rCaughtInfoParam	caip	EM/EM010172/obj/catchparam/em_goblin_s.caip	104	loads	
+rCaughtInfoParam	caip	EM/EM010517/obj/catchparam/em_undead_m.caip	104	loads	
+rCaughtInfoParam	caip	EM/EM011060/obj/catchparam/humanenemy.caip	104	loads	
+rCharParamEnemy	cpe	EM/EM010514/obj/em/em010514/params/em010514.cpe	289	round-trip	
+rCharParamEnemy	cpe	EM/EM015720/obj/em/em015720/params/em015720.cpe	289	round-trip	
+rCharParamEnemy	cpe	EM/EM085016/obj/em/em085010/params/em085010.cpe	289	round-trip	
+rCharacterEdit	edt	event/st0403/st0403ev015/obj/np/np400000/edit/n0006_00.edt	983	round-trip	
+rCharacterEdit	edt	npc/n0916/obj/np/np400000/edit/n0916_00.edt	983	round-trip	
+rCharacterEdit	edt	npc/n1905/obj/np/np400000/edit/n1905_00.edt	983	round-trip	
+rCharacterEditCameraParam	cecp	character_edit_select/ui/05_edit/camera_param.cecp	2403	loads	
+rCharacterEditColorDef	edt_color_def	character_edit_common/obj/pl/pl000000/edit/palette/common/color_hair.edt_color_def	5858	loads	
+rCharacterEditColorDef	edt_color_def	character_edit_common/obj/pl/pl000000/edit/palette/common/color_makeup.edt_color_def	4058	loads	
+rCharacterEditColorDef	edt_color_def	character_edit_common/obj/pl/pl000000/edit/palette/common/color_skin.edt_color_def	4283	loads	
+rCharacterEditModelPalette	edt_mod_pal	character_edit_common/obj/pl/pl000000/edit/palette/np/npc_hair.edt_mod_pal	708	loads	
+rCharacterEditModelPalette	edt_mod_pal	character_edit_common/obj/pl/pl000000/edit/palette/np_one/npc_one_beard.edt_mod_pal	736	loads	
+rCharacterEditModelPalette	edt_mod_pal	character_edit_common/obj/pl/pl000000/edit/palette/pl/pl_hair.edt_mod_pal	2136	loads	
+rCharacterEditMuscle	edt_muscle	character_edit_common/obj/pl/pl000000/edit/preset/body/human_f_muscle.edt_muscle	800	loads	
+rCharacterEditMuscle	edt_muscle	character_edit_common/obj/pl/pl000000/edit/preset/body/human_m_muscle.edt_muscle	800	loads	
+rCharacterEditPresetPalette	edt_pset_pal	character_edit_common/obj/pl/pl000000/edit/palette/common/preset_eye.edt_pset_pal	872	loads	
+rCharacterEditPresetPalette	edt_pset_pal	character_edit_common/obj/pl/pl000000/edit/palette/common/preset_mouth.edt_pset_pal	584	loads	
+rCharacterEditPresetPalette	edt_pset_pal	character_edit_common/obj/pl/pl000000/edit/palette/common/preset_nose.edt_pset_pal	584	loads	
+rCharacterEditTexturePalette	edt_tex_pal	character_edit_common/obj/pl/pl000000/edit/palette/np/npc_makeup.edt_tex_pal	736	loads	
+rCharacterEditTexturePalette	edt_tex_pal	character_edit_common/obj/pl/pl000000/edit/palette/np/npc_scar.edt_tex_pal	792	loads	
+rCharacterEditTexturePalette	edt_tex_pal	character_edit_common/obj/pl/pl000000/edit/palette/np_one/npc_one_makeup.edt_tex_pal	764	loads	
+rCharacterEditVoicePalette	edt_voice_pal	character_edit_common/obj/pl/pl000000/edit/palette/common/hm_f.edt_voice_pal	272	loads	
+rCharacterEditVoicePalette	edt_voice_pal	character_edit_common/obj/pl/pl000000/edit/palette/common/hm_m.edt_voice_pal	272	loads	
+rCharacterEditVoicePalette	edt_voice_pal	character_edit_common/obj/pl/pl000000/edit/palette/common/pw_m.edt_voice_pal	206	loads	
+rChildRegionStatusParam	crs	EM/EM011020/obj/hmem/region/hmem_child_region2.crs	332	loads	
+rChildRegionStatusParam	crs	EM/EM011041/obj/hmem/region/hmem_child_region.crs	332	loads	
+rChildRegionStatusParam	crs	EM/EM011063/obj/hmem/region/hmem_child_region4.crs	332	loads	
+rChildRegionStatusParamList	rsl	EM/EM010312/obj/em/em010312/params/em010312.rsl	1992	loads	
+rChildRegionStatusParamList	rsl	EM/EM070620/obj/em/em070620/params/em070620.rsl	11752	loads	
+rChildRegionStatusParamList	rsl	EM/EM085015/obj/em/em085010/params/em085010.rsl	676	loads	
+rCnsIK	ik	em_common/obj/em/emParams/em2leg_r_arm.ik	3146	pc-format	32-bit XFS
+rCnsTinyChain	ctc	EM/EM010313/obj/em/em010313/model/em010313.ctc	796	loads	save returned false
+rCnsTinyChain	ctc	EM/EM015302/obj/em/em015302/model/em015302.ctc	604	loads	save returned false
+rCnsTinyChain	ctc	EM/EM070830/obj/em/em015210/model/em015210.ctc	332	loads	save returned false
+rCollision	sbc	om/om507491/obj/om/om507490/collision/om507491_e00.sbc	120338	loads	
+rCollision	sbc	om/om511270/obj/om/om511270/collision/om511270_h00.sbc	4060	loads	
+rCollision	sbc	stage/st0124/st0124_97/scr/sfd/sfd001/collision/sfd001_00_hg138.sbc	23714	loads	
+rCraftCapPass	ccp	craft_common/craft/craf_cap.ccp	104	loads	
+rCraftCapPass	ccp	ui/uGUICharacter/craft/craf_cap.ccp	104	loads	
+rCraftCapPass	ccp	ui/uGUIWarehouseSelect/craft/craf_cap.ccp	104	loads	
+rCraftElementExp	cee	craft_common/craft/craft_element_exp.cee	968	loads	
+rCraftElementExp	cee	ui/uGUICharacter/craft/craft_color_exp.cee	908	loads	
+rCraftElementExp	cee	ui/uGUIWarehouseSelect/craft/craft_exp.cee	608	loads	
+rCraftQuality	cqr	game_common/craft/craft_quality.cqr	74	loads	
+rCraftSkillCost	ckc	craft_common/craft/craftskill_cost.ckc	3648	loads	
+rCraftSkillCost	ckc	ui/uGUICharacter/craft/craftskill_cost.ckc	3648	loads	
+rCraftSkillCost	ckc	ui/uGUIWarehouseSelect/craft/craftskill_cost.ckc	3648	loads	
+rCraftSkillSpd	cks	craft_common/craft/craftskill_spd.cks	976	loads	
+rCraftSkillSpd	cks	ui/uGUICharacter/craft/craftskill_spd.cks	976	loads	
+rCraftSkillSpd	cks	ui/uGUIWarehouseSelect/craft/craftskill_spd.cks	976	loads	
+rCraftUpGradeExp	cuex	craft_common/craft/craft_upgrade_exp.cuex	56	loads	
+rCraftUpGradeExp	cuex	ui/uGUICharacter/craft/craft_upgrade_exp.cuex	56	loads	
+rCraftUpGradeExp	cuex	ui/uGUIWarehouseSelect/craft/craft_upgrade_exp.cuex	56	loads	
+rCustimShlLimit	csl	game_common/param/shl_limit.csl	40	loads	
+rCustomSkillData	csd	skill/custom_skill_data_01/ui/00_param/skill_ability/costom_skill_data_01.csd	1268	loads	
+rCustomSkillData	csd	skill/custom_skill_data_04/ui/00_param/skill_ability/costom_skill_data_04.csd	1268	loads	
+rCustomSkillData	csd	skill/custom_skill_data_06/ui/00_param/skill_ability/costom_skill_data_06.csd	1268	loads	
+rCycleQuestInfo	cqi	game_common/ui/00_param/cycle_quest/cycle_quest_info.cqi	1060	round-trip	
+rDDOModelMontage	dmt	wp/wp300010/obj/wp/wp300/wp300010/model/wp300010.dmt	3031	pc-format	32-bit montage offsets
+rDDOModelMontageEm	dme	EM/EM015721/obj/em/em015721/model/em015721.dme	1168	pc-format	32-bit montage offsets
+rDamageSaveEmLvParam	damage_save	em_common/obj/em/emParams/DamageSaveEm.damage_save	24	loads	
+rDamageSpecialAdj	damage_spAdj	em_common/obj/em/emParams/damageSpAdj.damage_spAdj	16	loads	
+rDeformWeightMap	dwm	armor/ab210068_00/obj/ab/ab210068/model/ab210068_00.dwm	135748	round-trip	
+rDeformWeightMap	dwm	armor/ab210086_01/obj/ab/ab210086/model/ab210086_01.dwm	66244	round-trip	
+rDeformWeightMap	dwm	event/st0201/st0201ev010/obj/ac/ac260000/model/ac260000_00.dwm	48320	round-trip	
+rDmJobAdjParam	dja	game_common/obj/pl/pl000000/param/etc/dmJobAdj.dja	648	loads	
+rDmJobPawnAdjParam	dja_pawn	game_common/obj/pl/pl000000/param/etc/dmJobPawnAdj.dja_pawn	168	loads	
+rDmLvPawnAdjParam	cdl_pawn	game_common/obj/pl/pl000000/param/etc/dmLvPawnAdj.cdl_pawn	968	loads	
+rDmVecWeightParam	dvw	game_common/etc/dmWeightParam.dvw	68	loads	
+rDungeonMarker	dmi	marker/st0830_marker/scr/st0830/etc/st0830_dungeon.dmi	64	round-trip	
+rDungeonMarker	dmi	marker/st0840_marker/scr/st0840/etc/st0840_dungeon.dmi	86	round-trip	
+rEditStageParam	esp	character_edit_select/scr/ce/edit_stage.esp	1171	round-trip	
+rEffect2D	e2d	SHL/SHL_common_GR1/effect/rtt/cm/e_cm000_00.e2d	3456	round-trip	
+rEffect2D	e2d	SHL/SHL_common_GR7/effect/rtt/cm/e_cm000_13.e2d	5120	round-trip	
+rEffect2D	e2d	ui/uGUICraft/effect/rtt/ui/e_ui001_01.e2d	4064	round-trip	
+rEffectAnim	ean	EM/EM011068/effect/tex/cm/t_cm05_01.ean	816	round-trip	
+rEffectAnim	ean	om/om510301/effect/tex/cm/t_cm01_03.ean	816	round-trip	
+rEffectAnim	ean	stage/pd001/pd001_ver2_18/effect/tex/cm/t_cm01_00.ean	408	round-trip	
+rEffectList	efl	EM/EM070041/effect/efl/em/ecm/ecm000/l_ecm000_38_03.efl	4896	round-trip	
+rEffectList	efl	EM/EM071310/effect/efl/em/ecm/ecm000/l_ecm000_25_00.efl	8112	round-trip	
+rEffectList	efl	job05_cs12/effect/efl/pl/pl0005/l_pl0005_cs12_03.efl	2768	round-trip	
+rEffectProvider	epv	EM/EM010410/effect/epv/em/em0104/p_em010410.epv	780	round-trip	
+rEffectProvider	epv	EM/EM010909/effect/epv/em/em0109/p_em0109.epv	5405	saves-other-bytes	first difference at 0x10
+rEffectProvider	epv	Human/effect/epv/pl/pl0000/p_pl0000.epv	19570	saves-other-bytes	first difference at 0x36f6
+rEffectProvider	epv	SHL/SHL_em_020402_00_GR1/effect/epv/em/em0156/p_em015600.epv	6292	round-trip	
+rEffectProvider	epv	job04_cs07/effect/epv/pl/pl0000/p_pl0000.epv	19570	saves-other-bytes	first difference at 0x36f6
+rEffectProvider	epv	om/om510444/effect/epv/om/p_om510444.epv	293	round-trip	
+rEffectStrip	efs	stage/pd002/pd002_ver2_07/effect/efs/st/r_st0406_00.efs	300	round-trip	
+rEffectStrip	efs	stage/st0100/st0100_10/effect/efs/st/r_st0406_00.efs	300	round-trip	
+rEffectStrip	efs	stage/st0424/st0424/effect/efs/st/r_st0406_00.efs	300	round-trip	
+rEmBaseInfoSv	ebi_sv	em_common/obj/em/emParams/emBaseInfo.ebi_sv	3112	loads	
+rEmDamageDirInfo	edv	em_common/obj/em/emParams/emDamageDirInfo.edv	2609	loads	
+rEmDamageDirInfo	edv	game_common/obj/em/emParams/emDamageDirInfo.edv	2609	loads	
+rEmDmgTimerTbl	dtt	EM/EM010205/obj/em/em010205/params/em010205.dtt	32	loads	
+rEmDmgTimerTbl	dtt	EM/EM010518/obj/em/em010512/params/em010512.dtt	24	loads	
+rEmDmgTimerTbl	dtt	EM/EM015505/obj/em/em015505/params/em015505.dtt	40	loads	
+rEmEffectTable	eef	EM/EM010410/obj/em/em010410/params/em010410.eef	53	round-trip	
+rEmEffectTable	eef	EM/EM015721/obj/em/em015720/params/em015720.eef	53	round-trip	
+rEmEffectTable	eef	EM/EM071300/obj/em/em020402/params/em020402.eef	135	round-trip	
+rEmLvUpParam	lup	EM/EM010501/obj/em/EmLvUp/s_phy_c_ma_c.lup	3788	loads	
+rEmLvUpParam	lup	EM/EM015620/obj/em/EmLvUp/s_phy_b_ma_b_ver2.lup	3608	loads	
+rEmLvUpParam	lup	EM/EM015800/obj/em/EmLvUp/m_phy_b_ma_c.lup	3788	loads	
+rEmScaleTable	esl	EM/EM010300/obj/em/em010300/params/em010300.esl	48	loads	
+rEmScaleTable	esl	EM/EM015102/obj/em/em015102/params/em015102.esl	8	loads	
+rEmScaleTable	esl	EM/EM070041/obj/em/em015020/params/em015020.esl	8	loads	
+rEmScrAdjust	em_scr_adj	em_common/obj/em/emParams/em.em_scr_adj	120	loads	
+rEmSoundTable	esn	EM/EM010411/obj/em/em010411/params/em010411.esn	42	loads	
+rEmSoundTable	esn	EM/EM015711/obj/em/em015711/params/em015711.esn	76	loads	
+rEmSoundTable	esn	EM/EM070610/obj/em/em015303/params/em015303.esn	42	loads	
+rEmStatusAdj	esa	EM/EM015302/obj/em/emStatus_rage/EM_GRIFFIN_ma.esa	28	loads	
+rEmStatusAdj	esa	EM/EM020402/obj/em/emStatus_rage/EM_BEAST.esa	28	loads	
+rEmStatusAdj	esa	EM/EM070700/obj/em/emStatus_rage/EM_GRIFFIN_ma.esa	28	loads	
+rEmWarpParam	ewp	EM/EM020700/obj/em/em020700/params/em020700.ewp	42	loads	
+rEmWarpParam	ewp	EM/EM080500/obj/em/em020700/params/em020700.ewp	42	loads	
+rEmWarpParam	ewp	EM/EM080501/obj/em/em020700/params/em020700.ewp	42	loads	
+rEmWeakSafe	wallmaria	EM/EM015310/obj/em/em015300/params/em015300.wallmaria	32	loads	
+rEmWeakSafe	wallmaria	EM/EM015813/obj/em/em015800/params/em015800.wallmaria	32	loads	
+rEmWeakSafe	wallmaria	EM/EM070640/obj/em/em015300/params/em015300.wallmaria	32	loads	
+rEmWorkRateTable	ewk	EM/EM015020/obj/em/em015020/params/em015020.ewk	24	loads	
+rEmWorkRateTable	ewk	EM/EM015801/obj/em/em015800/params/em015800.ewk	24	loads	
+rEmWorkRateTable	ewk	EM/EM070830/obj/em/em015210/params/em015210.ewk	24	loads	
+rEmblemColorTable	ect	ui/menu_cmn/ui/02_clan/emblemColorTable.ect	520	loads	
+rEmoteGroup	peg	MyRoom/etc/npc/EmoteGroup.peg	992	pc-format	32-bit declared sizes
+rEnemyBloodStain	ebs	EM/EM021000/obj/em/em021000/params/em021000_blood.ebs	36	loads	
+rEnemyBloodStain	ebs	EM/EM071300/obj/em/em020402/params/em020402_blood.ebs	36	loads	
+rEnemyBloodStain	ebs	EM/EM080300/obj/em/em020402/params/em020402_blood.ebs	36	loads	
+rEnemyGroup	emg	game_common/param/enemy_group.emg	4980	loads	
+rEnemyLocalEst	ele	EM/EM010400/obj/em/em010400/params/em010400.ele	170	loads	
+rEnemyLocalEst	ele	EM/EM010504/obj/em/em010504/params/em010504.ele	89	loads	
+rEnemyLocalEst	ele	EM/EM075130/obj/em/em010309/params/em010309.ele	89	loads	
+rEnemyLocalShelTable	esh	EM/EM011150/obj/em/em011150/params/em011150.esh	21	loads	
+rEnemyMaterialTable	ema	EM/EM010503/obj/em/em010503/params/em010503.ema	71	loads	
+rEnemyMaterialTable	ema	EM/EM015310/obj/em/em015306/params/em015306.ema	71	loads	
+rEnemyMaterialTable	ema	EM/EM070610/obj/em/em015303/params/em015303.ema	71	loads	
+rEnemyReactResEx	era	EM/EM010318/obj/em/em010300/params/em010300_01.era	211	loads	
+rEnemyReactResEx	era	EM/EM010515/obj/em/em010513/params/em010513_01.era	211	loads	
+rEnemyReactResEx	era	EM/EM011132/obj/em/em011130/params/em011130_dodge.era	211	loads	
+rEnemyStatusChange	est	EM/EM015200/obj/em/em015200/params/em015200.est	1052	loads	
+rEnemyStatusChange	est	EM/EM015810/obj/em/em015800/params/em015800.est	530	loads	
+rEnemyStatusChange	est	EM/EM085012/obj/em/em010101/params/em010101.est	298	loads	
+rEquipPartsInfo	epi	character_edit_common/obj/pl/pl000000/param/etc/equip_parts.epi	204	pc-format	32-bit record tables
+rEquipPreset	equip_preset	character_edit/obj/pl/pl000000/edit/preset/equip/job03.equip_preset	48	loads	
+rEquipPreset	equip_preset	equip_preset_coordinate03/obj/pl/pl000000/edit/preset/equip/coordinate03.equip_preset	48	loads	
+rEquipPreset	equip_preset	equip_preset_job04/obj/pl/pl000000/edit/preset/equip/job04.equip_preset	48	loads	
+rEquipPresetPalette	epp	character_edit/obj/pl/pl000000/edit/palette/common/pl_equipPresetPalette.epp	80	loads	
+rEquipPresetPalette	epp	character_edit/obj/pl/pl000000/edit/palette/common/pw_equipPresetPalette.epp	80	loads	
+rEquipPresetPalette	epp	character_edit/obj/pl/pl000000/edit/palette/common/salon_equipPresetPalette.epp	32	loads	
+rErosionInfoRes	reg_info	EM/EM015310/obj/em/em015310/params/em015310.reg_info	168	loads	
+rErosionInfoRes	reg_info	EM/EM015712/obj/em/em015712/params/em015712.reg_info	136	loads	
+rErosionInfoRes	reg_info	EM/EM071310/obj/em/em071310/params/em071310.reg_info	136	loads	
+rErosionRegion	reg_ersion	EM/EM015310/obj/em/em015310/params/em015310.reg_ersion	216	loads	
+rErosionRegion	reg_ersion	EM/EM015712/obj/em/em015712/params/em015712.reg_ersion	164	loads	
+rErosionRegion	reg_ersion	EM/EM071310/obj/em/em020601/params/em020601.reg_ersion	164	loads	
+rErosionRegionScaleChange	scl_change	em_common/obj/em/emParams/emErosionScaleChange.scl_change	56	loads	
+rErosionShakeConvert	ero_addTime	em_common/obj/em/emParams/erosionShakeConvert.ero_addTime	80	loads	
+rErosionSmallInfoRes	eroSmall_info	EM/EM010170/obj/em/em010170/params/em010170.eroSmall_info	28	loads	
+rErosionSmallInfoRes	eroSmall_info	EM/EM010220/obj/em/em010220/params/em010220.eroSmall_info	28	loads	
+rErosionSmallInfoRes	eroSmall_info	EM/EM015813/obj/em/em015813/params/em015813.eroSmall_info	28	loads	
+rErosionSuperInfoRes	eroSuper_info	EM/EM015017/obj/em/em015017/params/em015017.eroSuper_info	72	loads	
+rErosionSuperInfoRes	eroSuper_info	EM/EM015310/obj/em/em015310/params/em015310.eroSuper_info	72	loads	
+rErosionSuperInfoRes	eroSuper_info	EM/EM015717/obj/em/em015717/params/em015317.eroSuper_info	72	loads	
+rEvaluationTable	evl	em_common/obj/em/emParams/evaluation.evl	148	loads	
+rEventParam	evp	base/event/event_list.evp	15479	loads	
+rFacialEditJointPreset	fedt_jntpreset	edit/eye16_fedt_jntpreset/obj/pl/pl000000/edit/preset/face/eye16.fedt_jntpreset	728	loads	
+rFacialEditJointPreset	fedt_jntpreset	event/st0200/st0200ev109/obj/pl/pl000000/edit/preset/face/mouth14.fedt_jntpreset	648	loads	
+rFacialEditJointPreset	fedt_jntpreset	event/st0403/st0403ev005/obj/pl/pl000000/edit/preset/face/nose10.fedt_jntpreset	288	loads	
+rFatAdjust	fat_adjust	character_edit_common/obj/pl/pl000000/edit/preset/body/custom.fat_adjust	316	loads	
+rFatAdjust	fat_adjust	character_edit_common/obj/pl/pl000000/edit/preset/body/event.fat_adjust	316	loads	
+rFatAdjust	fat_adjust	character_edit_common/obj/pl/pl000000/edit/preset/body/job.fat_adjust	316	loads	
+rFieldAreaAdjoinList	faa	FieldArea/FieldArea001_marker/etc/FieldArea/FieldArea001_adjoin.faa	9227	round-trip	
+rFieldAreaAdjoinList	faa	FieldArea/FieldArea002_marker/etc/FieldArea/FieldArea002_adjoin.faa	8127	round-trip	
+rFieldAreaAdjoinList	faa	FieldArea/FieldArea004_marker/etc/FieldArea/FieldArea004_adjoin.faa	12091	round-trip	
+rFieldAreaList	fal	game_common/etc/FieldArea/field_area_list.fal	204	round-trip	
+rFieldAreaMarkerInfo	fmi	quest/q00000023/quest/00000023/fa003_marker_om.fmi	112	round-trip	
+rFieldAreaMarkerInfo	fmi	quest/q20060001/quest/20060001/fa001_marker_npc.fmi	40	round-trip	
+rFieldAreaMarkerInfo	fmi	quest/q70022001/quest/70022001/fa005_marker_om.fmi	40	round-trip	
+rFieldMapData	fmd	ui/02_map/map/field000/field000_m00_1004_0000/ui/02_map/map/field000/field000_m00_1004_0000.fmd	176	loads	
+rFieldMapData	fmd	ui/02_map/map/field000/field000_m00_1006_0000/ui/02_map/map/field000/field000_m00_1006_0000.fmd	94	loads	
+rFieldMapData	fmd	ui/02_map/map/field004/field004_m00_0605_0000/ui/02_map/map/field004/field004_m00_0605_0000.fmd	340	loads	
+rFreeF32Tbl	f2p	game_common/pw/pw_info.f2p	1592	loads	
+rFreeF32Tbl	f2p	weather/scr/sky/weather_info.f2p	56	loads	
+rFullbodyIKHuman2	fbik_human2	em_common/obj/em/emParams/em2leg.fbik_human2	2824	pc-format	32-bit XFS
+rFurnitureData	fnd	MyRoom/scr/st0211/etc/st0211.fnd	3200	loads	
+rFurnitureGroup	fng	MyRoom/param/furniture_group.fng	125	loads	
+rFurnitureItem	fni	MyRoom/param/furniture_item.fni	1088	loads	
+rFurnitureLayout	fnl	MyRoom/param/furniture_layout.fnl	498	loads	
+rGUI	gui	ui/uGUIPopFilter/ui/00_common/numbox.gui	14976	pc-format	32-bit GUI records
+rGUIDogmaOrb	dgm	ui/uGUIDogmaOrb/ui/00_param/orb_devote/dgmorbres_pawn_1_br3.dgm	200	loads	
+rGUIDogmaOrb	dgm	ui/uGUIDogmaOrb/ui/00_param/orb_devote/dgmorbres_pawn_4_br1.dgm	200	loads	
+rGUIDogmaOrb	dgm	ui/uGUIDogmaOrb/ui/00_param/orb_devote/dgmorbres_pl_2_br3.dgm	200	loads	
+rGUIFont	gfd	stage/st0151/st0151/ui/00_font/ddo_font_cmagic.gfd	1311	round-trip	
+rGUIFont	gfd	ui/gui_cmn/ui/00_font/button_hud_win.gfd	478	round-trip	
+rGUIFont	gfd	ui/uGUIClanScout/ui/00_font/ddo_font_jpn.gfd	117284	round-trip	
+rGUIIconInfo	gii	launcher/ui/l_gui_cmn/ui/00_font/ddobtn.gii	1295	round-trip	
+rGUIIconInfo	gii	ui/gui_cmn/ui/00_font/ddobtn.gii	1442	round-trip	
+rGUIIconInfo	gii	ui/gui_cmn/ui/00_font/ddobtn_pc.gii	1074	round-trip	
+rGUIMapSetting	gmp	ui/02_map/map/pd001/pd001_m28/ui/02_map/map/pd001/pd001_m28.gmp	206	round-trip	
+rGUIMapSetting	gmp	ui/02_map/map/pd005/pd005_m02/ui/02_map/map/pd005/pd005_m02.gmp	206	round-trip	
+rGUIMapSetting	gmp	ui/02_map/map/rm110/rm110_m00/ui/02_map/map/rm110/rm110_m00.gmp	206	round-trip	
+rGUIMessage	gmd	pw_talk/pawn_talk_st0802_08/ui/00_message/pawn/talk/stage/st0802/pawn_talk_st0802_08.gmd	986	round-trip	
+rGUIMessage	gmd	pw_talk/pt_feature3028_persona08/ui/00_message/pawn/talk/stage/feature3028/persona08.gmd	662	round-trip	
+rGUIMessage	gmd	quest/q20035001/ui/00_message/quest_info/q20035001_00.gmd	1687	pc-format	32-bit message indices
+rGUIMessage	gmd	quest/q50202002/ui/00_message/examine_message/quest/quest_examine_q50202002.gmd	277	round-trip	
+rGatheringItem	gat	game_common/param/gathering_item.gat	200	loads	
+rGrass	grs	stage/pd002/pd002_ver2_10/scr/pd/pd002/model/grass/pd002_10_02.grs	18291	round-trip	
+rGrass	grs	stage/pd002/pd002_ver2_20/scr/pd/pd002/model/grass/pd002_10_00.grs	33029	round-trip	
+rGrass	grs	stage/st0100/st0100_19/scr/fd/model/grass/ja008_00.grs	93887	round-trip	
+rGrassWind	grw	SHL/SHL_job10_GR1/effect/grw/g_cm00_01.grw	223	round-trip	
+rGrassWind	grw	job02_cs02/effect/grw/g_cm00_00.grw	223	round-trip	
+rGrassWind	grw	job07_cs04/effect/grw/g_cm00_01.grw	223	round-trip	
+rHeadCtrl	head_ctrl	EM/EM010210/obj/em/em010200/ik/em010200.head_ctrl	155	loads	
+rHeadCtrl	head_ctrl	EM/EM011131/obj/em/em010100/ik/em010100.head_ctrl	122	loads	
+rHeadCtrl	head_ctrl	EM/EM070211/obj/em/em015500/ik/em015500.head_ctrl	155	loads	
+rHumanEnemyCustomSkill	hmcs	game_common/param/hmem/customlist.hmcs	2024	loads	
+rHumanEnemyEquip	hmeq	game_common/param/hmem/equiplist.hmeq	2516	loads	
+rHumanEnemyParam	hmeparam	EM/EM011034/obj/hmem/em011034/params/em011034.hmeparam	1112	loads	
+rHumanEnemyParam	hmeparam	EM/EM011057/obj/hmem/em011057/params/em011057.hmeparam	744	loads	
+rHumanEnemyParam	hmeparam	EM/EM011064/obj/hmem/em011064/params/em011064.hmeparam	1480	loads	
+rHumanEnemyPreset	hmpre	game_common/param/hmem/preset.hmpre	1091	loads	
+rIKCtrl	ikctrl	EM/EM010460/obj/em/em010400/ik/em010400.ikctrl	64	loads	
+rIKCtrl	ikctrl	EM/EM015104/obj/em/em015100/ik/em015100.ikctrl	64	loads	
+rIKCtrl	ikctrl	EM/EM070051/obj/em/em015000/ik/em015000.ikctrl	64	loads	
+rItemList	ipa	base/etc/itemlist.ipa	1257310	round-trip	
+rJobBaseParam	jobbase	base/obj/pl/pl000000/param/jobleveluptbl/base.jobbase	863	loads	
+rJobLevelUpTbl2	jlt2	base/obj/pl/pl000000/param/jobleveluptbl/job03.jlt2	448	loads	
+rJobLevelUpTbl2	jlt2	base/obj/pl/pl000000/param/jobleveluptbl/job05.jlt2	448	loads	
+rJobLevelUpTbl2	jlt2	base/obj/pl/pl000000/param/jobleveluptbl/job07.jlt2	448	loads	
+rJobMasterCtrl	jmc	game_common/etc/jobMasterCtrl.jmc	368	loads	
+rJobTutorialQuestList	jtq	game_common/quest/jobTutorialQuestList.jtq	66	round-trip	
+rJointEx2	jex2	EM/EM015305/obj/em/em015300/model/em015300.jex2	520	loads	
+rJointEx2	jex2	EM/EM015600/obj/em/em015600/model/em015600.jex2	200	loads	
+rJointEx2	jex2	EM/EM015811/obj/em/em015810/model/em015810.jex2	136	loads	
+rJointInfo	jnt_info	EM/EM010190/obj/em/em010190/params/em010190_jnt.jnt_info	52	loads	
+rJointInfo	jnt_info	EM/EM015507/obj/em/em015507/params/em015507_jnt.jnt_info	162	loads	
+rJointInfo	jnt_info	EM/EM085002/obj/em/em015800/params/em015800_jnt.jnt_info	52	loads	
+rJointOrder	jnt_order	EM/EM010162/obj/em/em010100/params/em010100.jnt_order	123	loads	
+rJointOrder	jnt_order	EM/EM010431/obj/em/em010400/params/em010400.jnt_order	140	loads	
+rJointOrder	jnt_order	EM/EM015012/obj/em/em015000/params/em015000.jnt_order	126	loads	
+rJumpParamTbl	jmp	job04/obj/pl/pl000000/param/jump/job04jmpparam.jmp	233	loads	
+rJumpParamTbl	jmp	job09_cs06/obj/pl/pl000000/param/jump/job09jmpparam.jmp	708	loads	
+rJumpParamTbl	jmp	job10/obj/pl/pl000000/param/jump/job10jmpparam.jmp	483	loads	
+rKeyConfigTextTable	kctt	ui/uGUIKeyConfig/ui/00_param/KeyConfigTextTable.kctt	1272	loads	
+rKeyCustomParam	kcp	keycustom/key_preset00/keycustom/key_job03_preset00.kcp	346	loads	
+rKeyCustomParam	kcp	keycustom/key_preset00/keycustom/key_job04_preset00.kcp	294	loads	
+rKeyCustomParam	kcp	keycustom/key_preset00/keycustom/key_job09_preset00.kcp	242	loads	
+rLandInfo	lai	game_common/scr/land_list.lai	104	round-trip	
+rLanguageResIDConverter	lrc	lng_jpn/lng/lng_jpn.lrc	405636	loads	
+rLargeCameraParam	lcp	camera/param/em_large_camera.lcp	2337	loads	
+rLayout	lot	stage/st0121/lot/st0121_23m19n/scr/st0121/etc/st0121_23m19n_p51.lot	427	loads	
+rLayout	lot	stage/st0500/lot/st0500_02m00n/scr/st0500/etc/st0500_02m00n_p211.lot	800	loads	
+rLayout	lot	stage/st0807/lot/st0807_10m00n/scr/st0807/etc/st0807_10m00n_t09.lot	272	loads	
+rLayoutGroupParamList	gpl	stage/st0345/st0345/scr/st0345/etc/st0345_e.gpl	2760	loads	save returned false
+rLayoutGroupParamList	gpl	stage/st0824/st0824/scr/pd/pd003/etc/pd003_25_p.gpl	2192	loads	save returned false
+rLayoutGroupParamList	gpl	stage/st0885/st0885/scr/pd/pd011/etc/pd011_16_s.gpl	2284	loads	save returned false
+rLayoutPreset	lop	base/param/preset.lop	6570	loads	
+rLegCtrl	leg_ctrl	EM/EM010411/obj/em/em010400/ik/em010400.leg_ctrl	89	loads	
+rLegCtrl	leg_ctrl	EM/EM015200/obj/em/em015200/ik/em015200.leg_ctrl	89	loads	
+rLegCtrl	leg_ctrl	EM/EM070200/obj/em/em015500/ik/em015500.leg_ctrl	89	loads	
+rLoadingParam	ldp	ui/gui_cmn/ui/00_param/LdParam.ldp	3123	pc-format	32-bit XFS
+rLocationData	lcd	stage/st0410/st0410/scr/st0410/etc/st0410.lcd	144	loads	
+rLocationData	lcd	stage/st0510/st0510/scr/st0510/etc/st0510.lcd	45	loads	
+rLocationData	lcd	stage/st0905/st0905/scr/st0905/etc/st0905.lcd	45	loads	
+rMagicChantParam	chant	EM/EM011033/obj/hmem/magic_chant/job06.chant	5928	loads	
+rMagicChantParam	chant	EM/EM011053/obj/hmem/magic_chant/job04.chant	5188	loads	
+rMagicChantParam	chant	job05/obj/pl/pl000000/param/magicchantparam/job05.chant	2968	loads	
+rMagicCommandList	mgcc	job06/obj/pl/pl000000/param/chantcommand/chantcommand.mgcc	1900	round-trip	
+rMagicCommandWord	mcw	job06/obj/pl/pl000000/param/chantcommand/magicword.mcw	1928	loads	
+rMapSpotData	msd	scr/msd/st0414/scr/msd/st0414.msd	87	loads	
+rMapSpotData	msd	scr/msd/st0554/scr/msd/st0554.msd	37	loads	
+rMapSpotData	msd	scr/msd/st0905/scr/msd/st0905.msd	37	loads	
+rMapSpotStageList	msl	ui/gui_cmn/scr/msd/mapSpotStageList.msl	64	loads	
+rMaterial	mrl	event/st0417/st0417ev010/obj/wp/wp309/wp309003/model/wp309003_00.mrl	2000	pc-format	32-bit material records
+rModel	mod	job10_cs08/effect/mod/cm/m_cm09_02/m_cm09_02_00.mod	228476	loads	save returned false
+rModel	mod	om/om520022/obj/om/om520020/model/om520022.mod	75332	loads	save returned false
+rModel	mod	stage/pd002/pd002_ver2_07/effect/mod/cm/m_cm06_05/m_cm06_05_11.mod	24920	loads	save returned false
+rMotionFilter	mot_filter	Human/obj/pl/pl000000/param/etc/motion_filter.mot_filter	44	loads	
+rMotionList	lmt	event/st0417/st0417ev010/event/st0417/ev010/list/motion/npc0005_000.lmt	106300	pc-format	32-bit motion offsets
+rMotionParam	motparam	EM/EM010610/obj/em/em010600/motion/em010600_dm/em010600_dm.motparam	3336	loads	
+rMotionParam	motparam	EM/EM015321/obj/em/em015301/motion/em015301_at_1/em015301_at_1.motparam	3336	loads	
+rMotionParam	motparam	EM/EM070810/obj/em/em015200/motion/em015200_co/em015200_co.motparam	3336	loads	
+rMsgSet	mss	pw_talk/pawn_talk_st0515_03/ui/00_message/pawn/talk/stage/st0515/pawn_talk_st0515_03.mss	574	round-trip	
+rMsgSet	mss	pw_talk/pt_feature3003_persona04/ui/00_message/pawn/talk/stage/feature3003/persona04.mss	294	round-trip	
+rMsgSet	mss	quest/q21000075/ui/00_message/examine_message/quest/quest_examine_q21000075.mss	182	round-trip	
+rMyRoomActParam	mra	MyRoom/etc/npc/myRoomAct.mra	1108	loads	
+rNPCEmoMyRoom	nem	MyRoom/etc/npc/NPCEmoMyRoom.nem	1638	pc-format	32-bit declared sizes
+rNPCMotMyRoom	nmm	MyRoom/etc/npc/NPCMotMyRoom.nmm	2819	pc-format	32-bit declared sizes
+rNPCMotionSet	nms	game_common/etc/npc/NPCMotSet.nms	21397	pc-format	32-bit declared sizes
+rNamedParam	ndp	game_common/param/named_param.ndp	63404	loads	
+rNavigationMesh	nav	stage/pd003/pd003_ver2_22/scr/pd/pd003/etc/pd003_22_nav.nav	117584	gap	reaches rAIPathBase::HierarchyArea::setID(unsigned int)
+rNormalSkillData	nsd	skill/normal_skill_data_07/ui/00_param/skill_ability/normal_skill_data_07.nsd	158	loads	
+rNormalSkillData	nsd	skill/normal_skill_data_08/ui/00_param/skill_ability/normal_skill_data_08.nsd	188	loads	
+rNormalSkillData	nsd	skill/normal_skill_data_09/ui/00_param/skill_ability/normal_skill_data_09.nsd	203	loads	
+rNpcConstItem	nci	npc/npc_common/etc/npc/npcConstItem.nci	216	loads	
+rNpcCustomSkill	ncs	npc/npc_common/obj/npc/npccustom.ncs	1064	loads	
+rNpcEditData	ned	event/st0411/st0411ev005/obj/np/np400000/edit/n0006_00.ned	80	round-trip	
+rNpcEditData	ned	npc/n1020/obj/np/np400000/edit/n1020_00.ned	80	round-trip	
+rNpcEditData	ned	npc/n2304/obj/np/np400000/edit/n2304_00.ned	80	round-trip	
+rNpcIsNoSetPS3	nsp	npc/npc_common/etc/npc/NPCIsNoSetPS3.nsp	44	loads	
+rNpcIsUseJobParamEx	ujp	npc/npc_common/etc/npc/NPCUseJobParam.ujp	404	loads	
+rNpcLedgerList	nll	npc/npc_common/etc/npc/npc.nll	20496	round-trip	
+rNpcMeetingPlace	nmp	npc/npc_common/etc/npc/NpcMeetingPlace.nmp	164	loads	
+rObjCollision	col	EM/EM010208/obj/em/em010207/collision/em010207_atk.col	1641	saves-other-bytes	8 bytes, the file 1641
+rObjCollision	col	EM/EM015814/obj/em/em015813/collision/em015813_shl.col	411	saves-other-bytes	8 bytes, the file 411
+rObjCollision	col	job02_cs13/obj/pl/pl000000/collision/job02/cs013/cs13.col	5765	saves-other-bytes	8 bytes, the file 5765
+rOccluder	occ	stage/st0212/st0212/scr/lb/lb011/etc/st0212_0.occ	207	round-trip	
+rOccluder	occ	stage/st0213/st0213/scr/lb/lb011/etc/st0213_0.occ	142	round-trip	
+rOccluder	occ	stage/st0400/st0400/scr/rm/rm105/etc/rm105_occ00_2.occ	77	round-trip	
+rOccluderEx	oce	stage/st0213/st0213/scr/lb/lb011/etc/st0213.oce	495	pc-format	32-bit XFS
+rOcdElectricParam	eoc	EM/EM011100/obj/em/em010100/params/em010100.eoc	12	loads	
+rOcdElectricParam	eoc	EM/EM015801/obj/em/em015800/params/em015800.eoc	12	loads	
+rOcdElectricParam	eoc	EM/EM085015/obj/em/em010100/params/em010100.eoc	12	loads	
+rOcdImmuneParamRes	oIp	EM/EM010511/obj/em/em010511/params/em010511.oIp	896	loads	
+rOcdImmuneParamRes	oIp	EM/EM015200/obj/em/em015200/params/em015200.oIp	896	loads	
+rOcdImmuneParamRes	oIp	EM/EM020403/obj/em/em020403/params/em020403.oIp	896	loads	
+rOcdIrAdj	ir_adj	em_common/obj/em/emParams/ocdIrAdj.ir_adj	168	loads	
+rOcdIrAdjPL	ir_adj_pl	em_common/obj/em/emParams/ocdIrAdjPl.ir_adj_pl	232	loads	
+rOcdPriorityParam	opp	game_common/etc/ocdPriority.opp	6983	loads	
+rOcdStatusParamRes	osp	EM/EM011001/obj/hmem/ocd/status_em011000.osp	2228	loads	
+rOcdStatusParamRes	osp	EM/EM015302/obj/em/em015302/params/em015302_status.osp	2228	loads	
+rOcdStatusParamRes	osp	EM/EM085002/obj/em/em015800/params/em015800_status.osp	2228	loads	
+rOmKey	omk	om/om_game_common/obj/om/omkey.omk	3591	pc-format	32-bit XFS
+rOmParam	omp	base/obj/om/pmparam.omp	682005	round-trip	
+rOmParam	omp	game_common/obj/om/pmparam.omp	682005	round-trip	
+rOutlineParamList	olp	effect_common/param/outline.olp	48641	pc-format	32-bit XFS
+rParentRegionStatusParam	prs	EM/EM010920/obj/em/em010904/params/em010904.prs	106	loads	
+rParentRegionStatusParam	prs	EM/EM015203/obj/em/em015203/params/em015203.prs	400	loads	
+rParentRegionStatusParam	prs	EM/EM015814/obj/em/em015813/params/em015813.prs	106	loads	
+rPartnerPawnTalk	ppt	MyRoom/etc/npc/PartnerPawnTalk.ppt	676	pc-format	32-bit declared sizes
+rPartnerReactParam	ppr	MyRoom/etc/npc/partnerReact.ppr	918	loads	
+rPartsCtrlTable	ptc	EM/EM010300/obj/em/em010300/params/em010300.ptc	76	loads	
+rPawnQuestTalk	pqt	quest/q80201008/quest/80201008/q80201008.pqt	68	round-trip	
+rPawnQuestTalk	pqt	quest/q80201023/quest/80201023/q80201023.pqt	68	round-trip	
+rPawnQuestTalk	pqt	quest/q80201037/quest/80201037/q80201037.pqt	68	round-trip	
+rPlPartsInfo	psi	game_common/obj/pl/pl000000/param/etc/pl_parts.psi	242	pc-format	32-bit record tables
+rPlantTree	plt	stage/st0100/st0100_01/scr/st0100/etc/st0100_ma001.plt	13164	pc-format	32-bit declared sizes
+rPlayerExpTable	exp	game_common/param/PlayerExpTable.exp	648	loads	
+rPriorityThink	ptk	pawn/pw/priothk.ptk	26603	loads	
+rPrologueHmStatus	phs	game_common/param/prologue_status.phs	92	loads	
+rPushRate	push_rate	collision_common/etc/collision/fix.push_rate	152	loads	
+rPushRate	push_rate	collision_common/etc/collision/move_move.push_rate	152	loads	
+rPushRate	push_rate	collision_common/etc/collision/stop_move.push_rate	152	loads	
+rQuestHistoryData	qhd	ui/history/history_data_001/ui/00_param/history/quest_history_001.qhd	440	loads	
+rQuestList	qst	quest/q60200202/quest/60200202/q60200202_st0122.qst	2125	pc-format	32-bit XFS
+rQuestMarkerInfo	qmi	marker/st0518_marker/scr/st0518/etc/st0518_marker_ect.qmi	56	round-trip	
+rQuestMarkerInfo	qmi	marker/st0721_marker/scr/st0721/etc/st0721_marker_ect.qmi	116	round-trip	
+rQuestMarkerInfo	qmi	quest/q00000007/quest/00000007/st0414_marker_npc.qmi	36	round-trip	
+rQuestSequenceList	qsq	game_common/quest/QuestSequence.qsq	2656	loads	
+rQuestTextData	qtd	quest/q00000002/ui/00_param/quest_text/q00000002_00.qtd	52	round-trip	
+rQuestTextData	qtd	quest/q21015009/ui/00_param/quest_text/q21015009_00.qtd	68	round-trip	
+rQuestTextData	qtd	quest/q40000296/ui/00_param/quest_text/q40000296_00.qtd	28	round-trip	
+rRageTable	rag	EM/EM015100/obj/em/em015100/params/em015100.rag	40	loads	
+rRageTable	rag	EM/EM015709/obj/em/em015709/params/em015709.rag	40	loads	
+rRageTable	rag	EM/EM070830/obj/em/em015210/params/em015210.rag	40	loads	
+rReaction	rac	EM/EM015010/obj/em/em015010/params/em015010.rac	575	loads	
+rReaction	rac	EM/EM015712/obj/em/em015712/params/em015712.rac	764	loads	
+rReaction	rac	EM/EM015720/obj/em/em015720/params/em015720.rac	1331	loads	
+rRenderTargetTexture	rtex	armor/ab210010_01/scr/sky/DDCube0_CM.rtex	16	round-trip	
+rRenderTargetTexture	rtex	armor/al230034_00/scr/sky/DDCube0_CM.rtex	16	round-trip	
+rRenderTargetTexture	rtex	ui/uGUIPhotoAlbum/ui/04_photo/photo_full.rtex	16	saves-other-bytes	first difference at 0x8
+rRenderTargetTexture	rtex	wp/wp300009/scr/sky/DDCube0_CM.rtex	16	round-trip	
+rReplaceWardGmdList	repgmdlist	ui/gui_cmn/ui/00_param/same_letter_list.repgmdlist	944	loads	
+rRigidBody	rbd	om/om513121/obj/om/om513110/etc/om513121_br.rbd	1308	pc-format	32-bit record tables
+rRoomWearParam	rwr	MyRoom/etc/npc/roomwear.rwr	512	loads	
+rScenario	sce	stage/st0122/st0122_76/scr/st0122/etc/st0122_fsm_76.sce	1579	pc-format	32-bit XFS
+rScheduler	sdl	event/st0201/st0201ev180/event/st0201/ev180/sdl/st0201ev180_night.sdl	1350	pc-format	32-bit scheduler offsets
+rShakeCtrl	shake_ctrl	EM/EM015030/obj/em/em015030/ik/em015030_damage.shake_ctrl	236	loads	
+rShakeCtrl	shake_ctrl	EM/EM015420/obj/em/em015410/ik/em015400_damage.shake_ctrl	56	loads	
+rShakeCtrl	shake_ctrl	EM/EM085112/obj/em/em015000/ik/em015000_damage.shake_ctrl	236	loads	
+rShlLimit	slm	game_common/param/shl_limit.slm	416	loads	
+rShlParamList	shl	EM/EM020402/obj/em/em020402/params/em_020402_00.shl	91161	pc-format	32-bit XFS
+rShopGoods	spg_tbl	sg300000/etc/goods_dogma01.spg_tbl	292	round-trip	
+rShopGoods	spg_tbl	sg300000/etc/goods_dogma02.spg_tbl	607	round-trip	
+rShopGoods	spg_tbl	sg300000/etc/goods_general.spg_tbl	747	round-trip	
+rShotReqInfo	sri	EM/EM010309/obj/em/em010309/params/em010309.sri	176	loads	
+rShotReqInfo	sri	EM/EM015320/obj/em/em015320/params/em015320.sri	1394	loads	
+rShotReqInfo	sri	EM/EM020500/obj/em/em020500/params/em020500.sri	1016	loads	
+rShotReqInfo2	sri2	EM/EM015721/obj/em/em015721/params/em015721.sri2	4040	loads	
+rShotReqInfo2	sri2	EM/EM015920/obj/em/em015920/params/em015920.sri2	2504	loads	
+rShotReqInfo2	sri2	EM/EM070820/obj/em/em015201/params/em015201.sri2	7304	loads	
+rShrinkBlowValue	sbv	game_common/etc/shrinkBlowValue.sbv	1160	loads	
+rSituationMsgCtrl	smc	npc/n1014/ui/00_message/npc/base/n1014.smc	82	round-trip	
+rSituationMsgCtrl	smc	npc/n1613/ui/00_message/npc/base/n1613.smc	68	round-trip	
+rSituationMsgCtrl	smc	npc/n8046/ui/00_message/npc/base/n8046.smc	96	round-trip	
+rSky	sky	stage/st0160/st0160/scr/sky/st_all_sky_F.sky	264	round-trip	
+rSky	sky	stage/st0416/st0416/scr/sky/st_all_sky_F.sky	264	round-trip	
+rSky	sky	stage/st0524/st0524/scr/sky/st_all_sky_F.sky	264	round-trip	
+rSndPitchLimit	spl	character_edit_select/sound/etc/voice_pitch.spl	392	loads	
+rSndPitchLimit	spl	character_edit_select/sound/etc/voice_pitch_pawn.spl	296	loads	
+rSoundAreaInfo	sar	stage/pd001/pd001_12/sound/etc/pd001/pd001_m12.sar	419	round-trip	
+rSoundAreaInfo	sar	stage/st0301/st0301/sound/etc/st0301/st0301.sar	620	round-trip	
+rSoundAreaInfo	sar	stage/st0582/st0582/sound/etc/st0582/st0582.sar	528	round-trip	
+rSoundAttributeSe	aser	sound/sound_game_common/sound/se/mt/mt_atribase.aser	8036	pc-format	32-bit XFS
+rSoundBank	sbkr	EM/EM015711/sound/se/com/lfe/com_lfe.sbkr	505	round-trip	
+rSoundBank	sbkr	stage/pd003/pd003_ver2_15/sound/se/mt/mt_stone/mt_stone.sbkr	2928	round-trip	
+rSoundBank	sbkr	stage/st0822/st0822/sound/se/mt/mt_rock/mt_rock.sbkr	2369	round-trip	
+rSoundBossBgm	sbb	sound/sound_game_common/sound/stream/bgm/bgm_battle/sound_boss_bgm.sbb	2764	round-trip	
+rSoundCurveSet	scsr	sound/sound_common/sound/set/cv/snd_int_cv_set.scsr	97604	pc-format	32-bit record tables
+rSoundDirectionalSet	sdsr	sound/sound_common/sound/set/cv/snd_int_di_set.sdsr	344	pc-format	32-bit record tables
+rSoundEQ	equr	sound/sound_common/sound/set/eq/snd_int_eq_list.equr	624	loads	
+rSoundHitInfo	shi	sound/sound_battle_common/sound/se/game/hit/wep301.shi	1884	round-trip	
+rSoundHitInfo	shi	sound/sound_battle_common/sound/se/game/hit/wep305.shi	1884	round-trip	
+rSoundHitInfo	shi	sound/sound_battle_common/sound/se/game/hit/wep309.shi	1884	round-trip	
+rSoundMotionSe	mser	EM/EM011132/sound/se/em/em011132/em011132.mser	5753	pc-format	32-bit XFS
+rSoundOptData	sot	sound/sound_common/sound/set/option.sot	488	loads	
+rSoundParamOfs	spo	sound/sound_game_common/sound/se/hm/hm_offset.spo	138	loads	
+rSoundRequest	srqr	stage/st0531/st0531/sound/se/mt/mt_bone/mt_bone.srqr	1984	pc-format	32-bit sound requests
+rSoundReverb	revr	stage/pd011/pd011_ver2_18/sound/set/rv/snd_reverb_list.revr	4812	loads	
+rSoundReverb	revr	stage/st0419/st0419/sound/set/rv/snd_reverb_list.revr	4812	loads	
+rSoundReverb	revr	stage/st0611/st0611/sound/set/rv/snd_reverb_list.revr	4812	loads	
+rSoundSequenceSe	ssqr	stage/st0365/st0365/sound/se/st/st0365/seq/bg_st0365_townbird_near.ssqr	655	pc-format	32-bit XFS
+rSoundStreamRequest	stqr	stage/st0312/st0312/sound/stream/bgm/bgm_field01/bgm_field01.stqr	17626	pc-format	32-bit sound requests
+rSoundSubMixer	smxr	sound/sound_common/sound/set/submix/smx/mix102_battle_end.smxr	228	round-trip	
+rSoundSubMixer	smxr	sound/sound_common/sound/set/submix/smx/mix302_pl.smxr	768	round-trip	
+rSoundSubMixer	smxr	sound/sound_common/sound/set/submix/smx/mix401_demo.smxr	768	round-trip	
+rSoundSubMixerSet	sms	sound/sound_common/sound/set/submix/snd_submixer_set.sms	16946	pc-format	32-bit XFS
+rStageAdjoinList	sal	marker/st0302_marker/scr/st0302/etc/st0302_adjoin.sal	3085	round-trip	
+rStageAdjoinList	sal	marker/st0530_marker/scr/st0530/etc/st0530_adjoin.sal	3085	round-trip	
+rStageAdjoinList	sal	marker/st0828_marker/scr/st0828/etc/st0828_adjoin.sal	11291	pc-format	data version 3
+rStageAdjoinList	sal	marker/st0871_marker/scr/st0871/etc/st0871_adjoin.sal	3085	round-trip	
+rStageConnect	scc	stage/st0565/st0565/scr/st0565/etc/st0565.scc	2160	loads	
+rStageConnect	scc	stage/st0800/st0800/scr/st0800/etc/st0800.scc	1684	loads	
+rStageConnect	scc	stage/st0865/st0865/scr/st0865/etc/st0865.scc	2628	loads	
+rStageCustom	sca	stage/st0512/st0512/scr/st0512/etc/st0512.sca	90	round-trip	
+rStageCustom	sca	stage/st0519/st0519/scr/st0519/etc/st0519.sca	114	round-trip	
+rStageCustom	sca	stage/st0553/st0553/scr/st0553/etc/st0553.sca	77	round-trip	
+rStageCustomParts	scp	stage/st0551/st0551/scr/pd/pd005/etc/pd005.scp	1307	round-trip	
+rStageCustomParts	scp	stage/st0552/st0552/scr/pd/pd005/etc/pd005.scp	1307	round-trip	
+rStageCustomParts	scp	stage/st0553/st0553/scr/pd/pd005/etc/pd005.scp	1307	round-trip	
+rStageCustomPartsEx	scpx	stage/st0521/st0521/scr/pd/pd002/etc/pd002_ver2.scpx	6470	round-trip	
+rStageCustomPartsEx	scpx	stage/st0826/st0826/scr/pd/pd003/etc/pd003_ver2.scpx	12355	round-trip	
+rStageCustomPartsEx	scpx	stage/st0880/st0880/scr/pd/pd011/etc/pd011_ver2.scpx	9269	round-trip	
+rStageInfo	sti	stage/st0356/st0356/scr/st0356/etc/st0356.sti	776	round-trip	
+rStageInfo	sti	stage/st0521/st0521/scr/st0521/etc/st0521.sti	462	round-trip	
+rStageInfo	sti	stage/st0824/st0824/scr/st0824/etc/st0824.sti	369	round-trip	
+rStageJoint	sja	stage/st0120/st0120/scr/st0120/etc/st0120.sja	22583	loads	
+rStageJoint	sja	stage/st0121/st0121/scr/st0121/etc/st0121.sja	15845	loads	
+rStageJoint	sja	stage/st0123/st0123/scr/st0123/etc/st0123.sja	11089	loads	
+rStageList	slt	base/scr/stage_list.slt	6319	round-trip	
+rStageMap	smp	ui/gui_cmn/param/stage_map.smp	17313	loads	
+rStageToSpot	sts	game_common/param/stage_to_spot.sts	1727	loads	
+rStaminaDecTbl	sdt	job02/obj/pl/pl000000/param/stamina/job02.sdt	1136	round-trip	
+rStaminaDecTbl	sdt	job07/obj/pl/pl000000/param/stamina/job07.sdt	956	round-trip	
+rStaminaDecTbl	sdt	job09/obj/pl/pl000000/param/stamina/job09.sdt	1044	round-trip	
+rStarCatalog	stc	stage/st0160/st0160/scr/sky/ddstar.stc	145772	round-trip	
+rStarCatalog	stc	stage/st0416/st0416/scr/sky/ddstar.stc	145772	round-trip	
+rStarCatalog	stc	stage/st0524/st0524/scr/sky/ddstar.stc	145772	round-trip	
+rStartPos	stp	stage/st0573/st0573/scr/st0573/etc/st0573.stp	717	pc-format	32-bit XFS
+rStartPosArea	sta	ui/gui_cmn/scr/st0100/etc/st0100.sta	800	loads	
+rStatusCheck	sck	EM/EM010510/obj/em/em010510/params/em010510.sck	62	loads	
+rStatusCheck	sck	EM/EM015701/obj/em/em015701/params/em015701.sck	305	loads	
+rStatusCheck	sck	EM/EM021001/obj/em/em021001/params/em021001.sck	224	loads	
+rStatusGainTable	sg_tbl	base/obj/pl/pl000000/param/etc/hp_gain_table.sg_tbl	88	loads	
+rStatusGainTable	sg_tbl	base/obj/pl/pl000000/param/etc/lostTimer_gain_table.sg_tbl	88	loads	
+rStatusGainTable	sg_tbl	base/obj/pl/pl000000/param/etc/stamina_gain_table.sg_tbl	88	loads	
+rSwingModel	swm	om/om500271/obj/om/om500270/etc/om500271_s00.swm	5948	loads	save returned false
+rSwingModel	swm	om/om500424/obj/om/om500420/etc/om500424_s00.swm	13476	loads	save returned false
+rSwingModel	swm	om/om500434/obj/om/om500420/etc/om500434_s00.swm	2740	loads	save returned false
+rTargetCursorOffset	tco	ui/gui_cmn/ui/01_hud/emTargetCursorOfs.tco	7588	loads	
+rTbl2ChatMacro	tcm	ui/gui_cmn/ui/00_param/chat_macro.tcm	8	loads	
+rTblMenuComm	tmc	ui/gui_cmn/ui/00_param/emotion_text.tmc	2794	pc-format	32-bit XFS
+rTblMenuOption	tmo	ui/uGUIOption/ui/00_param/MenuOptionSys_InTitle_win.tmo	5609	pc-format	32-bit XFS
+rTexDetailEdit	tde	base/etc/ddo_texture_detail.tde	1475	pc-format	32-bit XFS
+rTexture	tex	stage/pd002/pd002_ver2_16/scr/pd/pd002/model/pd002_glass01_BM.tex	174820	pc-format	32-bit texture offsets
+rTutorialDialogMessage	tdm	tguide/tutorial_guide_114/ui/00_param/tutorial_guide/tutorial_guide_114.tdm	36	round-trip	
+rTutorialDialogMessage	tdm	tguide/tutorial_guide_135/ui/00_param/tutorial_guide/tutorial_guide_135.tdm	44	round-trip	
+rTutorialDialogMessage	tdm	tguide/tutorial_guide_288/ui/00_param/tutorial_guide/tutorial_guide_288.tdm	36	round-trip	
+rTutorialList	tlt	tutorial_guide/ui/00_param/tutorial_guide/tutorial_guide_list.tlt	3492	round-trip	
+rTutorialQuestGroup	tqg	game_common/quest/tutorialQuestGroup.tqg	70	round-trip	
+rVfxLightInfluence	eli	effect_common/effect/vfxlightinf.eli	520	loads	
+rVibration	vib	EM/EM010311/obj/em/emParams/em_common.vib	1808	round-trip	
+rVibration	vib	EM/EM015320/obj/em/emParams/em_common.vib	1808	round-trip	
+rVibration	vib	EM/EM021002/obj/em/emParams/em_common.vib	1808	round-trip	
+rWarpLocation	wal	ui/gui_cmn/ui/03_warp/warpLocationList.wal	1777	loads	
+rWarpLocation	wal	ui/uGUIRimWarp/ui/03_warp/lobbyWarpLocationList.wal	269	loads	
+rWaypoint	wpt	stage/st0405/st0405/scr/st0405/etc/st0405_waypoint.wpt	10936	round-trip	
+rWaypoint2	wp2	stage/st0211/st0211/scr/st0211/etc/st0211_waypoint2.wp2	1864	round-trip	
+rWeaponOffset	wpn_ofs	Human/obj/pl/pl000000/param/weapon_offset/other.wpn_ofs	1592	loads	
+rWeaponOffset	wpn_ofs	Human/obj/pl/pl000000/param/weapon_offset/primary.wpn_ofs	1988	loads	
+rWeaponOffset	wpn_ofs	Human/obj/pl/pl000000/param/weapon_offset/secondary.wpn_ofs	1988	loads	
+rWeaponResTable	wrt	character_edit_select/etc/wepResTable.wrt	147478	loads	
+rWeaponResTable	wrt	wep_res_table/etc/wepResTable.wrt	147478	loads	
+rWeatherEffectParam	wep	stage/edit/character_edit_000/effect/wep/w_st0201_r.wep	1716	round-trip	
+rWeatherEffectParam	wep	stage/st0356/st0356/effect/wep/w_rm004_01_f.wep	1476	round-trip	
+rWeatherEffectParam	wep	stage/st0827/st0827/effect/wep/w_pd003_f.wep	276	round-trip	
+rWeatherFogInfo	wtf	stage/st0122/st0122/scr/sky/fog_def_f_fin.wtf	92	loads	
+rWeatherFogInfo	wtf	stage/st0411/st0411/scr/sky/fog_def_l_r.wtf	92	loads	
+rWeatherFogInfo	wtf	stage/st0522/st0522/scr/sky/fog_def_m_r.wtf	92	loads	
+rWeatherInfoTbl	wta	weather/scr/sky/weathertbl.wta	6312	loads	
+rWeatherParamEfcInfo	wte	stage/st0210/st0210/effect/wep/w_sky_def.wte	134	loads	
+rWeatherParamEfcInfo	wte	stage/st0436/st0436/effect/wep/w_sky_rm122.wte	143	loads	
+rWeatherParamEfcInfo	wte	stage/st0850/st0850/effect/wep/w_sky_pd002.wte	134	loads	
+rWeatherParamInfoTbl	wtl	stage/st0101/st0101/scr/sky/w_param_def.wtl	648	loads	
+rWeatherParamInfoTbl	wtl	stage/st0413/st0413/scr/sky/w_param_def_m.wtl	654	loads	
+rWeatherParamInfoTbl	wtl	stage/st0528/st0528/scr/sky/w_param_def_m.wtl	654	loads	
+rWeatherStageInfo	wsi	stage/st0509/st0509/scr/sky/w_st_no_sky.wsi	84	round-trip	
+rWeatherStageInfo	wsi	stage/st0721/st0721/scr/sky/w_st_no_sky.wsi	84	round-trip	
+rWeatherStageInfo	wsi	stage/st0907/st0907/scr/sky/w_st_no_sky.wsi	84	round-trip	
+rWepCateResTbl	wcrt	character_edit_select/etc/wepCateResTbl.wcrt	386	loads	
+rWepCateResTbl	wcrt	wep_res_table/etc/wepCateResTbl.wcrt	386	loads	
+rZone	zon	stage/st0373/st0373/sound/se/st/st0373/seg_st0373.zon	1353	pc-format	32-bit XFS
+rkThinkData	pen	EM/EM070520/obj/em/emParams/thinkVer2_015000.pen	116140	pc-format	32-bit declared sizes

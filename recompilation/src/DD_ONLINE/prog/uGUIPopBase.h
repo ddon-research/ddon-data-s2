@@ -16,6 +16,7 @@ class MtObject;
 class MtSize;
 class MtVector3;
 class uGUIBase;
+class uGUIBazaarItem;
 class uGUIBazaarItemSearch;
 
 // Declarations
@@ -30,6 +31,7 @@ using u32 = unsigned int;
 
 class uGUIPopBase : public uGUIsMenuBase
 {
+    friend class uGUIBazaarItem;
     friend class uGUIBazaarItemSearch;
 public:
     enum MODE
@@ -94,4 +96,17 @@ public:
 
 inline void* uGUIPopBase::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+// Included after the classes: the generic bodies below need these complete.
+#include "../../MT/MtAllocator.h"
+#include "../../MT/MtMemoryAllocator.h"
+
+template <typename T>
+void uGUIPopBase::clearZero(T& data) {
+    memset(&data, 0, sizeof(T));
+}
+
+inline void uGUIPopBase::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uGUIPopBase::DTI)->memFree(p_addr);
 }

@@ -60,6 +60,7 @@ class rSoundReverb;
 class rSoundSource;
 class rSoundSourceStreamAT9;
 class rSoundStreamRequest;
+class sSoundExt;
 class uCoord;
 
 // Declarations
@@ -92,6 +93,7 @@ using uintptr = __uintptr_t;
 
 class sSound : public cSystem
 {
+    friend class sSoundExt;
 public:
     enum VOICE_STATUS
     {
@@ -1232,6 +1234,7 @@ public:
 public:
     class AudioOutPort
     {
+        friend class sSound;
     public:
         AudioOutPort();
         virtual ~AudioOutPort();
@@ -1470,6 +1473,7 @@ public:
 public:
     class StreamEntry : public sSound::Entry
     {
+        friend class sSound;
     public:
         StreamEntry();
         ~StreamEntry();
@@ -2912,6 +2916,84 @@ inline sSound::NativeVoicePS4::NativeVoicePS4() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+#include <math.h>
+inline f32 sSound::calcDecibel2Float(f32 v) {
+    // unproven
+    return v <= -96.0f ? 0.0f : powf(10.0f, v / 20.0f);
+}
+
+inline f32 sSound::calcFloat2Decibel(f32 v) {
+    // unproven
+    return v == 0.0f ? -96.0f : 20.0f * log10f(v);
+}
+
+inline f32 sSound::getBgmMasterVolume(u32 volMode) {
+    // unproven
+    return volMode == VOLUME_MODE_DECIBEL ? calcFloat2Decibel(mBgmMasterVolume) : mBgmMasterVolume;
+}
+
+inline f32 sSound::getEnvMasterVolume(u32 volMode) {
+    // unproven
+    return volMode == VOLUME_MODE_DECIBEL ? calcFloat2Decibel(mEnvMasterVolume) : mEnvMasterVolume;
+}
+
+inline MtVector3 sSound::getListeningPosition(size_t index) const {
+    return MtVector3(mListening[index].ListeningMatrix.m[3]);
+}
+
+inline f32 sSound::getSeMasterVolume(u32 volMode) {
+    return volMode == VOLUME_MODE_DECIBEL ? calcFloat2Decibel(mSeMasterVolume) : mSeMasterVolume;
+}
+
+inline const sSound::StreamVoice* sSound::getStreamVoice(u32 index) {
+    return index < STREAM_VOICE_MAX ? &mStreamVoice[index] : nullptr;
+}
+
+inline f32 sSound::getSystemMasterVolume(u32 volMode) {
+    return volMode == VOLUME_MODE_DECIBEL ? calcFloat2Decibel(mSystemMasterVolume) : mSystemMasterVolume;
+}
+
+inline f32 sSound::getVoiceMasterVolume(u32 volMode) {
+    // unproven
+    return volMode == VOLUME_MODE_DECIBEL ? calcFloat2Decibel(mVoiceMasterVolume) : mVoiceMasterVolume;
+}
+
+inline bool sSound::isPause() const {
+    return mIsAllPause || mIsSystemPause;
+}
+
+inline sSound::SeVoiceAccessor::SeVoiceAccessor(sSound::Voice* pVoice) : sSound::VoiceAccessor(pVoice) {
+}
+
+inline sSound::SeVoiceAccessor::~SeVoiceAccessor() {
+    // unproven
+}
+
+inline sSound::StreamVoiceAccessor::StreamVoiceAccessor(sSound::Voice* pVoice) : sSound::VoiceAccessor(pVoice) {
+}
+
+inline sSound::StreamVoiceAccessor::~StreamVoiceAccessor() {
+    // unproven
+}
+
+inline bool sSound::Voice::isRequestKeyMatching(uintptr requestID, u32 reqNo, uintptr thisID) {
+    // unproven
+    if (mStatus != sSound::VOICE_STATUS_STOP) {
+        if (mVoiceCommand == sSound::VOICE_COMMAND_STOP) {
+            return false;
+        }
+    } else {
+        if (mVoiceCommand != sSound::VOICE_COMMAND_REQUEST && mVoiceCommand != sSound::VOICE_COMMAND_PREPARE) {
+            return false;
+        }
+    }
+    return ((requestID == mRequestId) || (requestID == 0)) + ((reqNo == mReqNo) || (reqNo == 0xFFFFFFFFu)) + ((thisID == mThisId) || (thisID == 0xFFFFFFFFFFFFFFFFul)) == 3;
+}
+
+inline void* sSound::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::sSound::DTI)->memAlloc(sz, align, ::sSound::DTI.::MtDTI::mID);
+}
 
 inline void sSound::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sSound::DTI)->memFree(p_addr);

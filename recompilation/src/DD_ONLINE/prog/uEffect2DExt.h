@@ -25,6 +25,7 @@ class uDDOModel;
 
 // Declarations
 class uEffect2DExt;
+class uEffect2DExtNoPause;
 
 // Type aliases from DWARF
 using MT_CHAR = char;
@@ -185,6 +186,38 @@ public:
     static MyDTI DTI;
 };
 
+class uEffect2DExtNoPause : public uEffect2DExt
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    uEffect2DExtNoPause();
+    virtual ~uEffect2DExtNoPause();
+    virtual void setup();  // vtable slot 6
+public:
+    static MyDTI DTI;
+};
+
 inline void* uEffect2DExt::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -218,9 +251,42 @@ inline uEffect2DExt::CORRECT_COLOR_PARAM::CORRECT_COLOR_PARAM() {
     this->mZoneParamNum = 0;
 }
 
+inline void* uEffect2DExtNoPause::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline uEffect2DExtNoPause::uEffect2DExtNoPause() {
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline void uEffect2DExt::setCameraEventOffFlag(bool flag) {
+    // unproven
+    mCameraEventOff = flag;
+}
+
+inline void uEffect2DExt::setGroupNo(u8 no) {
+    mGroupNo = no;
+}
+
+inline void uEffect2DExt::setParentActor(uDDOModel* pParent, bool Flg0, bool Flg1) {
+    // unproven
+    mpParentActor = pParent;
+    setHitStopMode(Flg0);
+    setWorkRateMode(Flg1);
+}
+
+inline void uEffect2DExt::setUnitEndType(u32 type) {
+    // unproven
+    mUnitEndType = type;
+}
+
+inline void uEffect2DExt::setWorkRateMode(bool Flg) {
+    // unproven
+    mWorkRateMode = Flg;
+}
 
 inline MtAllocator* uEffect2DExt::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uEffect2DExt::DTI);
@@ -232,4 +298,12 @@ inline void uEffect2DExt::operator delete(void* p_addr) {
 
 inline void uEffect2DExt::CORRECT_COLOR_PARAM::ZONE_PARAM::operator delete[](void* padr) {
     ::MtMemoryAllocator::getAllocator(::uEffect2DExt::DTI)->memFree(padr);
+}
+
+inline void* uEffect2DExtNoPause::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uEffect2DExtNoPause::DTI)->memAlloc(sz, align, ::uEffect2DExtNoPause::DTI.::MtDTI::getID());
+}
+
+inline void uEffect2DExtNoPause::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uEffect2DExtNoPause::DTI)->memFree(p_addr);
 }

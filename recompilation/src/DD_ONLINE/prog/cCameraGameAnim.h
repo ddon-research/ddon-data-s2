@@ -330,12 +330,18 @@ inline void* cCamExParamAnim::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline cCamExParamAnim::~cCamExParamAnim() {
+}
+
 inline void* cCamExParamAnim2::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
 inline cCamExParamAnim2::cCamExParamAnim2() {
     this->::cCamExParam::mType = static_cast<nCameraGame::CAMERA_TYPE>(18);
+}
+
+inline cCamExParamAnim2::~cCamExParamAnim2() {
 }
 
 inline void* cCamImpAnim::operator new(size_t sz, void* p_addr) {
@@ -349,13 +355,73 @@ inline void* cCamImpAnimTar::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cEditParam.h"
+#include "rCharacterEdit.h"
+#include "sContextManager.h"
+#include "uHuman.h"
+
+inline void cCamImpAnim::calcHumanEditAdjustVec(uHuman* pPlayerBase, MtVector3& vec) {
+    f32 height = 0.0f;
+    const cContextInstHm* pContext = sContextManager::getInstance()->getContextMyPlayer();
+    if (pContext != nullptr) {
+        const rCharacterEdit* pedit = cContextInterface::getCharacterEditConst(pContext);
+        if (pedit != nullptr) {
+            height = pedit->mpEditParam->mHeight.getValue();
+            height -= 180.0f;
+        }
+    }
+    f32 addHeight = height;
+    vec = pPlayerBase->getWorldMatrix(0).m[1];
+    vec.setLength(adjustAddPlayerHeight(addHeight));
+}
+
+inline void cCamImpAnim::calcRealAddress(cCamImpAnim::CAM_ANIM_HDR* pHdr) {
+    if (pHdr->mAvailable == 1) {
+        return;
+    }
+    for (u32 i = 0; i < pHdr->mParamNum; i++) {
+        reinterpret_cast<uintptr*>(pHdr + 1)[i] += reinterpret_cast<uintptr>(pHdr);
+    }
+    pHdr->mAvailable = 1;
+}
 
 inline MtAllocator* cCamImpAnim::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cCamImpAnim::DTI);
 }
 
+inline void cCamImpAnim::makeAnimationData() {
+    HermiteExport(mSeqNum, mSequence, mBuffer);
+    calcRealAddress(reinterpret_cast<CAM_ANIM_HDR*>(mBuffer));
+    mpData = reinterpret_cast<CAM_ANIM_HDR*>(mBuffer);
+}
+
 inline void* cCamImpAnim::operator new(size_t sz, u32 align) {
     return cCamImpAnim::getAllocator()->memAlloc(sz, align, cCamImpAnim::DTI.getID());
+}
+
+inline void cCamImpAnim::setAnimationData(const MtArray& list) {
+    mpData = nullptr;
+    mSeqNum = 0;
+    for (u32 i = 0; i < list.length(); i++) {
+        cCameraSeqInfo* pSeq = static_cast<cCameraSeqInfo*>(list.at(i));
+        setSequenceData(pSeq);
+    }
+    makeAnimationData();
+}
+
+inline void cCamImpAnim::setSequenceData(cCameraSeqInfo* pData) {
+    mSequence[mSeqNum++] = *pData;
+}
+
+inline cCamImpAnimTar::cCamImpAnimTar() : mpParamAnimTar(nullptr), mIsInitMarginInter(false) {
+}
+
+inline MtAllocator* cCamImpAnimTar::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cCamImpAnimTar::DTI);
+}
+
+inline void* cCamImpAnimTar::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cCamImpAnimTar::DTI.getID());
 }
 
 inline MtAllocator* cCamExParamAnim::getAllocator() {

@@ -11,6 +11,7 @@
 class MtAllocator;
 class MtDTI;
 class MtPropertyList;
+class rOcdPriorityParam;
 class sObjCondition;
 
 // Declarations
@@ -25,6 +26,7 @@ using u32 = unsigned int;
 
 class cOcdPriorityParam : public MtObject
 {
+    friend class rOcdPriorityParam;
     friend class sObjCondition;
 
     friend class rOcdPriorityParam;

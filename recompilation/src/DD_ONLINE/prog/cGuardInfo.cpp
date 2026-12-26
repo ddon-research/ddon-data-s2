@@ -1,11 +1,15 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cGuardInfo.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtObject.h"
 #include "cBlowShrinkDmInfo.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nObjCollision.h"
+#include "../../generated/shared/nSound.constants.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
@@ -19,7 +23,6 @@ void* cGuardInfo::operator new(size_t sz, u32 align) {
 }
 
 cGuardInfo::cGuardInfo() {
-    // Approximate from the ELF
     mIsJustGuardSuccess = false;
     mpBlowShrinkInfo = new (16u) cBlowShrinkDmInfo;
     mGuardDefenceBase = 0.0f;
@@ -58,7 +61,6 @@ inline cGuardInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32
 cGuardInfo::MyDTI cGuardInfo::DTI("cGuardInfo", &::MtObject::DTI, 104ul, 0u, 0u);
 
 MtObject* cGuardInfo::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cGuardInfo;
 }
 

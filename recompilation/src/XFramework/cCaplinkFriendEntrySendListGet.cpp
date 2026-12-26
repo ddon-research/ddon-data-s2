@@ -19,37 +19,6 @@
 #define DDON_STUB(name)
 #endif
 
-void nCaplink::FriendEntrySendListGetAns::init() {
-    // Approximate from the ELF
-    this->::nCaplink::ContextListener::init();
-    mFriendEntryInfoTbl.mAutoDelete = true;
-    if (mFriendEntryInfoTbl.mLength != 0) {
-        u32 v0_0 = mFriendEntryInfoTbl.mLength;
-        unsigned int i0_3 = 0;
-        u32 v1_0;
-        for (;;) {
-            if (mFriendEntryInfoTbl.mpArray[i0_3] == nullptr) {
-                v1_0 = v0_0;
-            } else {
-                delete mFriendEntryInfoTbl.mpArray[i0_3];
-                v1_0 = mFriendEntryInfoTbl.mLength;
-            }
-            if ((i0_3 + 1u) < v1_0) {
-                v0_0 = v1_0;
-                i0_3 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    if (mFriendEntryInfoTbl.mpArray != nullptr) {
-        ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(mFriendEntryInfoTbl.mpArray));
-    }
-    mFriendEntryInfoTbl.mpArray = nullptr;
-    mFriendEntryInfoTbl.mBufsiz = 0;
-    mFriendEntryInfoTbl.mLength = 0;
-}
-
 const MtDTI& nCaplink::FriendEntrySendListGetReqCtx::getDTI() const {
     return nCaplink::FriendEntrySendListGetReqCtx::DTI;
 }
@@ -59,20 +28,92 @@ void* nCaplink::FriendEntrySendListGetReqCtx::operator new(size_t sz, u32 align)
 }
 
 nCaplink::FriendEntrySendListGetReqCtx::FriendEntrySendListGetReqCtx(s32 offset, s32 count) : nCaplink::HttpRequestContext(15) {
-    // Approximate from the ELF
     mOffset = offset;
     mCount = count;
     mFriendEntryInfoTbl.mAutoDelete = true;
 }
 
-__attribute__((weak)) void nCaplink::FriendEntrySendListGetReqCtx::update() {
-    DDON_STUB("nCaplink::FriendEntrySendListGetReqCtx::update")
-    /* stub */
+void nCaplink::FriendEntrySendListGetReqCtx::update() {
+    nCaplink::HttpRequestContext::update();
+    switch (mHttpClientListener.getStatus()) {
+    case HttpClientListener::STATUS_FIN: {
+        MtString str;
+        s32 ret = nCaplink::Object::decryptString(str, mHttpClientListener.getRecieveStr(), nCaplink::Object::getCommonKey());
+        if (ret != 0) {
+            nCaplink::FriendEntrySendListGetAns* pListener = static_cast<nCaplink::FriendEntrySendListGetAns*>(mpListener);
+            if (pListener != nullptr) {
+                pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                pListener->setError(3, ret, "decryptString unknown error.");
+            }
+        } else {
+            MtMemoryStream stream(const_cast<char*>(str.ptr()), str.length(), 1);
+            MtJsonReader json_reader(stream);
+            JsonParser parser;
+            parser.setParent(this);
+            json_reader.parse(parser);
+            nCaplink::FriendEntrySendListGetAns* pListener = static_cast<nCaplink::FriendEntrySendListGetAns*>(mpListener);
+            if (pListener != nullptr) {
+                if (mCode == 20000) {
+                    pListener->clearFriendEntryInfoTbl();
+                    pListener->setTotal(mTotal);
+                    pListener->setStatus(nCaplink::ContextListener::STATUS_FINISH);
+                    pListener->setFriendEntryInfoTbl(mFriendEntryInfoTbl);
+                } else {
+                    pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                    pListener->setError(2, mCode, mDetailMessage.ptr());
+                }
+            }
+        }
+        mIsInProgress = false;
+        break;
+    }
+    case HttpClientListener::STATUS_ERROR: {
+        nCaplink::FriendEntrySendListGetAns* pListener = static_cast<nCaplink::FriendEntrySendListGetAns*>(mpListener);
+        if (pListener != nullptr) {
+            pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+            pListener->setError(0, mHttpClientListener.getError(), "cHttpClient Error.");
+        }
+        mIsInProgress = false;
+        break;
+    }
+    case HttpClientListener::STATUS_MAINTENANCE: {
+        nCaplink::FriendEntrySendListGetAns* pListener = static_cast<nCaplink::FriendEntrySendListGetAns*>(mpListener);
+        if (pListener != nullptr) {
+            pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+            pListener->setError(2, 9000, "Caplink Maintenance.");
+        }
+        mIsInProgress = false;
+        break;
+    }
+    }
 }
 
-__attribute__((weak)) void nCaplink::FriendEntrySendListGetReqCtx::request() {
-    DDON_STUB("nCaplink::FriendEntrySendListGetReqCtx::request")
-    /* stub */
+void nCaplink::FriendEntrySendListGetReqCtx::request() {
+    u32 index_num = 0;
+    mResultCode = 0;
+    if (mpHttpClient != nullptr) {
+        MtString data;
+        MtString tmp;
+        if (mOffset >= 0) {
+            data += tmp.format("offset=%d", mOffset);
+            index_num++;
+        }
+        if (mCount >= 0) {
+            if (index_num != 0) {
+                data += "&";
+            }
+            data += tmp.format("count=%d", mCount);
+        }
+        s32 ret = mpHttpClient->sendRequest(&mHttpClientListener, nCaplink::Object::sCaplinkUrl, makeRequestBody("/friend/request/send/list", data), cHttpClient::METHOD_GET, nullptr, nullptr, 0);
+        if (ret != 0) {
+            nCaplink::FriendEntrySendListGetAns* pListener = static_cast<nCaplink::FriendEntrySendListGetAns*>(mpListener);
+            if (pListener != nullptr) {
+                pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                pListener->setError(0, ret, "http send error.");
+            }
+            mIsInProgress = false;
+        }
+    }
 }
 
 inline nCaplink::FriendEntrySendListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -80,7 +121,6 @@ inline nCaplink::FriendEntrySendListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name,
 nCaplink::FriendEntrySendListGetReqCtx::MyDTI nCaplink::FriendEntrySendListGetReqCtx::DTI("FriendEntrySendListGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 152ul, 0u, 0u);
 
 MtObject* nCaplink::FriendEntrySendListGetReqCtx::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nCaplink::FriendEntrySendListGetReqCtx;
 }
 
@@ -92,12 +132,16 @@ void nCaplink::FriendEntrySendListGetReqCtx::JsonParser::endArray() {
     mbArray = false;
 }
 
-__attribute__((weak)) void nCaplink::FriendEntrySendListGetReqCtx::JsonParser::beginObject() {
+void nCaplink::FriendEntrySendListGetReqCtx::JsonParser::beginObject() {
 }
 
-__attribute__((weak)) void nCaplink::FriendEntrySendListGetReqCtx::JsonParser::endObject() {
-    DDON_STUB("nCaplink::FriendEntrySendListGetReqCtx::JsonParser::endObject")
-    /* stub */
+void nCaplink::FriendEntrySendListGetReqCtx::JsonParser::endObject() {
+    if (mbArray) {
+        cFriendEntryInfo* info = new (16u) cFriendEntryInfo(mUniqueId, mNickname, mIcon, mMessage, -1, mRequestAt, mUpdatedAt);
+        if (info != nullptr) {
+            mpParent->mFriendEntryInfoTbl.add(info);
+        }
+    }
 }
 
 void nCaplink::FriendEntrySendListGetReqCtx::JsonParser::fieldName(MT_CTSTR chars, const u32 length) {
@@ -213,12 +257,25 @@ void nCaplink::FriendEntrySendListGetReqCtx::JsonParser::fieldName(MT_CTSTR char
     }
 }
 
-__attribute__((weak)) void nCaplink::FriendEntrySendListGetReqCtx::JsonParser::string(MT_CTSTR chars, const u32 length) {
-    DDON_STUB("nCaplink::FriendEntrySendListGetReqCtx::JsonParser::string")
-    /* stub */
+void nCaplink::FriendEntrySendListGetReqCtx::JsonParser::string(MT_CTSTR chars, const u32 length) {
+    if (mbUniqueId) {
+        mUniqueId = chars;
+    } else if (mbNickname) {
+        mNickname = chars;
+    } else if (mbIcon) {
+        mIcon = chars;
+    } else if (mbMessage) {
+        mMessage = chars;
+    } else if (mbRequestAt) {
+        mRequestAt = chars;
+    } else if (mbUpdatedAt) {
+        mUpdatedAt = chars;
+    } else if (mbDetailMessage) {
+        mpParent->setDetailMessage(chars);
+    }
 }
 
-__attribute__((weak)) void nCaplink::FriendEntrySendListGetReqCtx::JsonParser::number(u64 value) {
+void nCaplink::FriendEntrySendListGetReqCtx::JsonParser::number(u64 value) {
 }
 
 void nCaplink::FriendEntrySendListGetReqCtx::JsonParser::number(s64 value) {
@@ -231,6 +288,6 @@ void nCaplink::FriendEntrySendListGetReqCtx::JsonParser::number(s64 value) {
     }
 }
 
-__attribute__((weak)) void nCaplink::FriendEntrySendListGetReqCtx::JsonParser::number(f64 value) {
+void nCaplink::FriendEntrySendListGetReqCtx::JsonParser::number(f64 value) {
 }
 

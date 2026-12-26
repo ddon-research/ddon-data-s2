@@ -14,6 +14,10 @@ class MtDTI;
 class MtObject;
 class MtVector3;
 class cCharParamEnemy;
+class cJob02AttackAirLLand00;
+class cJob02Custom14_ZentyuLand;
+class cJob07Custom12CaelumMitteLand;
+class cJob09Custom02Finish;
 class cpJob01;
 class uDDOModel;
 class uHuman;
@@ -32,6 +36,10 @@ using u32 = unsigned int;
 
 class cpAltitudeFallCtrl : public cpComponent
 {
+    friend class cJob02AttackAirLLand00;
+    friend class cJob02Custom14_ZentyuLand;
+    friend class cJob07Custom12CaelumMitteLand;
+    friend class cJob09Custom02Finish;
     friend class cpJob01;
     friend class uHuman;
 public:

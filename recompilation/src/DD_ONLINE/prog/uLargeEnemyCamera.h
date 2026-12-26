@@ -87,6 +87,43 @@ inline bool uLargeEnemyCamera::isLargeCamera() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "rLayoutGroupParam.h"
+#include "sEnemyManager.h"
+#include "uControl.h"
+#include "uEnemy.h"
+
+inline bool uLargeEnemyCamera::isSameGroupEnemy(uEnemy* pEnemy) {
+    uControl* pControl = pEnemy->getCtrl();
+    if (pControl == nullptr) {
+        return false;
+    }
+    if (pControl->getGroupParam() == nullptr) {
+        return false;
+    }
+    u32 group = pControl->getGroupParam()->getGroup();
+    for (u32 i = 0; i < sEnemyManager::getInstance()->getUnitNum(); i++) {
+        uDDOModel* pObjModel = static_cast<uDDOModel*>(sEnemyManager::getInstance()->mRefArray[static_cast<s32>(i)]);
+        if (pObjModel == pEnemy || pObjModel == nullptr) {
+            continue;
+        }
+        if (!pObjModel->isEnable()) {
+            continue;
+        }
+        if (!pObjModel->isEnemy()) {
+            continue;
+        }
+        uControl* pCtrl = pObjModel->getCtrl();
+        if (pCtrl == nullptr || pCtrl->getGroupParam() == nullptr) {
+            continue;
+        }
+        if (pCtrl->getGroupParam()->getGroup() == group) {
+            if (!pObjModel->isDead()) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
 
 inline MtAllocator* uLargeEnemyCamera::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uLargeEnemyCamera::DTI);

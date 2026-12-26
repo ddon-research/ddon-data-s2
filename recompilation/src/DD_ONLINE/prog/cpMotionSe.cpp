@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cpMotionSe.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -10,6 +11,9 @@
 #include "cDelegate.h"
 #include "../../XFramework/cResource.h"
 #include "cpComponent.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rSoundAreaInfo.h"
 #include "../../XFramework/rSoundRequest.h"
 #include "../../XFramework/rSoundStreamRequest.h"
@@ -24,6 +28,7 @@
 #include "uDDOModel.h"
 #include "uEnemy.h"
 #include "uHuman.h"
+#include "../../XFramework/uModel.h"
 #include "uSoundMotionSe.h"
 #include "uStageJoint.h"
 #include "uStageParts.h"
@@ -59,9 +64,18 @@ void cpMotionSe::setOwner(MtObject* pOwner) {
     mpModel = static_cast<uDDOModel*>(pOwner);
 }
 
-__attribute__((weak)) void cpMotionSe::setup() {
-    DDON_STUB("cpMotionSe::setup")
-    /* stub */
+void cpMotionSe::setup() {
+    this->cpComponent::setup();
+    MtObject* t0 = getOwner();
+    if (t0 != nullptr) {
+        if (t0->isKindOf(uDDOModel::DTI)) {
+            uDDOModel* pModel = static_cast<uDDOModel*>(mpOwner);
+            if (pModel != nullptr) {
+                pModel->updateMotion.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpMotionSe::updateMotion, "");
+            }
+        }
+    }
+    mMotionSe.mpTarModel = static_cast<uModel*>(t0);
 }
 
 void cpMotionSe::move() {

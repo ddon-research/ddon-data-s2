@@ -40,12 +40,7 @@ const MtDTI& rJointOrder::getDTI() const {
     return rJointOrder::DTI;
 }
 
-rJointOrder::~rJointOrder() {
-    // Approximate from the ELF
-}
-
 bool rJointOrder::loadData(MtDataReader& r, cJointOrder* pData) {
-    // Approximate from the ELF
     u8* t0 = pData->mpJointTable;
     if (t0 != nullptr) {
         pData->mNum = 0;
@@ -123,47 +118,47 @@ u32 rJointOrder::getDataVersion() const {
     return 3;
 }
 
-__attribute__((weak)) bool rJointOrder::loadCore(MtDataReader& r) {
-        u32 dat_num;
-        this->::rTbl2Base::readDataValue(r, dat_num);
-        u32 t0 = dat_num;
-        if (this->mpData != nullptr) {
-            size_t* t1 = reinterpret_cast<size_t*>(this->mpData) - 1;
-            cJointOrder* t9 = this->mpData;
-            cJointOrder* t7 = t9 + *t1;
-            while (t7 != t9) {
-                --t7;
-                t7->cJointOrder::~cJointOrder();
+bool rJointOrder::loadCore(MtDataReader& r) {
+    u32 dat_num;
+    this->::rTbl2Base::readDataValue(r, dat_num);
+    u32 t0 = dat_num;
+    if (this->mpData != nullptr) {
+        size_t* t1 = reinterpret_cast<size_t*>(this->mpData) - 1;
+        cJointOrder* t9 = this->mpData;
+        cJointOrder* t7 = t9 + *t1;
+        while (t7 != t9) {
+            --t7;
+            t7->cJointOrder::~cJointOrder();
+        }
+        MtMemoryAllocator::getAllocator(cJointOrder::DTI)->memFree(t1);
+        this->mpData = nullptr;
+    }
+    this->mDataNum = 0;
+    if (t0 != 0) {
+        size_t t2 = t0;
+        size_t t6 = t2 * sizeof(cJointOrder) + sizeof(size_t);
+        size_t* t3 = static_cast<size_t*>(MtMemoryAllocator::getAllocator(cJointOrder::DTI)->memAlloc(t6, 16u, cJointOrder::DTI.getID()));
+        *t3 = t2;
+        cJointOrder* t4 = reinterpret_cast<cJointOrder*>(t3 + 1);
+        cJointOrder* t5 = t4;
+        do {
+            new (t5) cJointOrder;
+            ++t5;
+        } while (t5 != reinterpret_cast<cJointOrder*>(reinterpret_cast<char*>(t3) + t6));
+        this->mpData = t4;
+        this->mDataNum = t0;
+    }
+    if (dat_num != 0) {
+        u32 i = 0;
+        cJointOrder* p_dat = this->mpData;
+        do {
+            if (!this->loadData(r, &p_dat[i])) {
+                return false;
             }
-            MtMemoryAllocator::getAllocator(cJointOrder::DTI)->memFree(t1);
-            this->mpData = nullptr;
-        }
-        this->mDataNum = 0;
-        if (t0 != 0) {
-            size_t t2 = t0;
-            size_t t6 = t2 * sizeof(cJointOrder) + sizeof(size_t);
-            size_t* t3 = static_cast<size_t*>(MtMemoryAllocator::getAllocator(cJointOrder::DTI)->memAlloc(t6, 16u, cJointOrder::DTI.getID()));
-            *t3 = t2;
-            cJointOrder* t4 = reinterpret_cast<cJointOrder*>(t3 + 1);
-            cJointOrder* t5 = t4;
-            do {
-                new (t5) cJointOrder;
-                ++t5;
-            } while (t5 != reinterpret_cast<cJointOrder*>(reinterpret_cast<char*>(t3) + t6));
-            this->mpData = t4;
-            this->mDataNum = t0;
-        }
-        if (dat_num != 0) {
-            u32 i = 0;
-            cJointOrder* p_dat = this->mpData;
-            do {
-                if (!this->loadData(r, &p_dat[i])) {
-                    return false;
-                }
-                i += 1u;
-            } while (i < dat_num);
-        }
-        return true;
+            i += 1u;
+        } while (i < dat_num);
+    }
+    return true;
 }
 
 inline rJointOrder::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -184,6 +179,9 @@ template const cJointOrder* rTbl2<cJointOrder>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cJointOrder>::getDataNum() const;
 
-// Approximate from the ELF
 template rTbl2<cJointOrder>::~rTbl2();
+
+template void rTbl2<cJointOrder>::allocData(unsigned int);
+
+template void rTbl2<cJointOrder>::deleteData();
 

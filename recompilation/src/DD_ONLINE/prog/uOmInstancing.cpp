@@ -2,6 +2,7 @@
 #include <new>
 #include <_pthread.h>
 #include <stdlib.h>
+#include <system_error>
 #include "uOmInstancing.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollisionDefine.h"
@@ -22,6 +23,9 @@
 #include "../../XFramework/nDrawMaterial.h"
 #include "../../XFramework/nDrawResource.h"
 #include "../../XFramework/nDrawVertexBuffer.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/rModel.h"
 #include "rOmParam.h"
 #include "../../XFramework/rSwingModel.h"
@@ -45,8 +49,12 @@ void* uOmSwingInstancing::operator new(size_t sz, u32 align) {
 }
 
 uOmSwingInstancing::uOmSwingInstancing() {
-    DDON_STUB("uOmSwingInstancing::uOmSwingInstancing")
-    /* stub */
+    mWorldOffset = MtVector3::Zero;
+    mHoldNum = 0;
+    for (u32 i = 0; i < HOLD_MAX; i++) {
+        mResID[i] = 0;
+        mHoldID[i] = 0;
+    }
 }
 
 uOmSwingInstancing::~uOmSwingInstancing() {
@@ -54,13 +62,11 @@ uOmSwingInstancing::~uOmSwingInstancing() {
     /* stub */
 }
 
-__attribute__((weak)) void uOmSwingInstancing::createProperty(MtPropertyList& s) {
-    DDON_STUB("uOmSwingInstancing::createProperty")
-    /* stub */
+void uOmSwingInstancing::createProperty(MtPropertyList& s) {
+    uParentuOmSwingModel::createProperty(s);
 }
 
 bool uOmSwingInstancing::delInstance(u64 resID) {
-    // Approximate from the ELF
     if (scePthreadMutexLock(&mCS.mCSection) == 0) {
         if (mHoldNum != 0) {
             u32 v0_0 = mHoldNum;
@@ -111,11 +117,10 @@ __attribute__((weak)) void uOmSwingInstancing::addInstance(MtMatrix* pMat, u32 M
     /* stub */
 }
 
-__attribute__((weak)) void uOmSwingInstancing::init(s32 omNumber) {
+void uOmSwingInstancing::init(s32 omNumber) {
 }
 
 void uOmSwingInstancing::setup() {
-    // Approximate from the ELF
     this->uOmSwingModel::setup();
     (&mInstance)->setup();
 }
@@ -125,14 +130,14 @@ __attribute__((weak)) void uOmSwingInstancing::move() {
     /* stub */
 }
 
-__attribute__((weak)) void uOmSwingInstancing::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    DDON_STUB("uOmSwingInstancing::applyWorldOffset")
-    /* stub */
+void uOmSwingInstancing::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    mWmat.m[3] += MtVector4(offset, 0.0f);
+    if (mpParent == nullptr) {
+        mPos += offset;
+    }
+    mWorldOffset = offset;
+    mWorldAbsOffset = absolute_offset;
 }
-
-inline uOmSwingInstancing::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uOmSwingInstancing::MyDTI uOmSwingInstancing::DTI("uOmSwingInstancing", &::uOmSwingModelInstancing::DTI, 22496ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uOmSwingInstancing::MyDTI::newInstance() const {
     DDON_STUB("uOmSwingInstancing::MyDTI::newInstance")
@@ -143,29 +148,169 @@ const MtDTI& uOmSwingModelInstancing::getDTI() const {
     return uOmSwingModelInstancing::DTI;
 }
 
-__attribute__((weak)) void uOmSwingModelInstancing::move() {
-    DDON_STUB("uOmSwingModelInstancing::move")
-    /* stub */
+void uOmSwingModelInstancing::move() {
+    uParentuOmSwingModel::move();
+    if (getModel() != nullptr) {
+        rModel::MODEL_INFO ModelInfo = *getModel()->getModelInfo();
+        if (sOmManager::getInstance()->mAQCLODScale > 0.0f) {
+            ModelInfo.middist = 1.0f / sOmManager::getInstance()->mAQCLODScale * ModelInfo.middist;
+            ModelInfo.lowdist = 1.0f / sOmManager::getInstance()->mAQCLODScale * ModelInfo.lowdist;
+        }
+        mInstance.updateLODParam(&ModelInfo);
+        mInstance.move();
+    }
 }
 
-__attribute__((weak)) void uOmSwingModelInstancing::drawModel(cDraw* pdraw, rModel* pmod, nDraw::Material* * pmaterials, const MtVector3& cpos, s32 basecullmask, s32 shadow_cullmask) {
-    DDON_STUB("uOmSwingModelInstancing::drawModel")
-    /* stub */
+void uOmSwingModelInstancing::drawModel(cDraw* pdraw, rModel* pmod, nDraw::Material* * pmaterials, const MtVector3& cpos, s32 basecullmask, s32 shadow_cullmask) {
+    if (isPossibleDrawFromDrawBuffer() == false) {
+        return;
+    }
+    
+    rSwingModel* p_swing = mSwing.getSwing();
+    if (p_swing == nullptr || p_swing->mpPrimQuantInfo == nullptr) {
+        drawModelNonSkinInstance(pdraw, pmod, pmaterials, cpos, basecullmask, shadow_cullmask);
+        return;
+    }
+    
+    if (pdraw->getDrawMode() & nDraw::MODE_MOTIONBLUR) {
+        return;
+    }
+    
+    const rModel::PRIMITIVE_INFO* pprim = pmod->getPrimitives();
+    u32 prim_num = pmod->getPrimitiveNum();
+    nDraw::VertexBuffer* pvbuf = pmod->getVertexBuffer();
+    if (prim_num == 0) {
+        return;
+    }
+    
+    s32 material = -1;
+    pdraw->setIndexBuffer(pmod->getIndexBuffer(), 0);
+    
+    bool light_cull = false;
+    if ((mLightAttr & LIGHT_PARTS_CULLING) && (pdraw->getDrawMode() & (nDraw::MODE_DEFAULT | nDraw::MODE_REFLECTION | nDraw::MODE_ENV | nDraw::MODE_REFRACTION))) {
+        light_cull = true;
+    }
+    bool is_cached = mCacheMode != CACHE_NONE;
+    
+    cSwingModel::SWING_CONTEXT context;
+    mSwing.initContext(context);
+    
+    for (u32 i = 0; i < prim_num; i++) {
+        const rModel::PRIMITIVE_INFO* pp = &pprim[i];
+        mSwing.updateQuant(context, i);
+    
+        if (isPartsDisp(pp->parts_no) == false || pp->disp == 0) {
+            continue;
+        }
+        if ((pp->draw_mode & pdraw->getDrawMode()) == 0) {
+            continue;
+        }
+    
+        if (material != pp->material_no || mSwing.updateCheck(context)) {
+            if (material != pp->material_no) {
+                if (material >= 0) {
+                    pdraw->endMaterial();
+                }
+                material = pp->material_no;
+                nDraw::Material* pm = pmaterials[material];
+                pdraw->beginMaterial(pm);
+                resetShaderFunction(pdraw);
+            }
+            mSwing.apply(pdraw, context);
+        }
+    
+        setPrimState(pdraw, pp);
+        pdraw->setVertexBuffer(0, pvbuf, pp->vertex_stride, pp->vertex_base);
+    
+        if (light_cull && !is_cached) {
+            MtSphere bs = pp->boundary->sphere.transform(mWmat);
+            sScene::getInstance()->setLightState(pdraw, mLightGroup, mMaxLightNum, bs);
+        }
+    
+        mSwing.applyWind(pdraw, pp->boundary->aabb, context);
+    
+        pdraw->beginDraw();
+        drawInstance(pdraw, pp, pmaterials[pp->material_no]);
+        pdraw->endDraw();
+    }
+    
+    if (material >= 0) {
+        pdraw->endMaterial();
+    }
+    pdraw->setFunction(0xc270e61cu, 0xc270e61cu);
 }
 
-__attribute__((weak)) void uOmSwingModelInstancing::drawModelNonSkinInstance(cDraw* pdraw, rModel* pmod, nDraw::Material* * pmaterials, const MtVector3& cpos, s32 basecullmask, s32 shadow_cullmask) {
-    DDON_STUB("uOmSwingModelInstancing::drawModelNonSkinInstance")
-    /* stub */
+void uOmSwingModelInstancing::drawModelNonSkinInstance(cDraw* pdraw, rModel* pmod, nDraw::Material* * pmaterials, const MtVector3& cpos, s32 basecullmask, s32 shadow_cullmask) {
+    if (isPossibleDrawFromDrawBuffer() == false) {
+        return;
+    }
+    if (pdraw->getDrawMode() & nDraw::MODE_MOTIONBLUR) {
+        return;
+    }
+    
+    const rModel::PRIMITIVE_INFO* pprim = pmod->getPrimitives();
+    u32 prim_num = pmod->getPrimitiveNum();
+    nDraw::VertexBuffer* pvbuf = pmod->getVertexBuffer();
+    if (prim_num == 0) {
+        return;
+    }
+    
+    s32 material = -1;
+    pdraw->setIndexBuffer(pmod->getIndexBuffer(), 0);
+    
+    bool light_cull = false;
+    if ((mLightAttr & LIGHT_PARTS_CULLING) && (pdraw->getDrawMode() & (nDraw::MODE_DEFAULT | nDraw::MODE_REFLECTION | nDraw::MODE_ENV | nDraw::MODE_REFRACTION))) {
+        light_cull = true;
+    }
+    bool is_cached = mCacheMode != CACHE_NONE;
+    
+    for (u32 i = 0; i < prim_num; i++) {
+        const rModel::PRIMITIVE_INFO* pp = &pprim[i];
+    
+        if (isPartsDisp(pp->parts_no) == false || pp->disp == 0) {
+            continue;
+        }
+        if ((pp->draw_mode & pdraw->getDrawMode()) == 0) {
+            continue;
+        }
+    
+        if (material != pp->material_no) {
+            if (material >= 0) {
+                pdraw->endMaterial();
+            }
+            material = pp->material_no;
+            pdraw->beginMaterial(pmaterials[material]);
+        }
+    
+        setPrimState(pdraw, pp);
+        pdraw->setVertexBuffer(0, pvbuf, pp->vertex_stride, pp->vertex_base);
+    
+        if (light_cull && !is_cached) {
+            MtSphere bs = pp->boundary->sphere.transform(mWmat);
+            sScene::getInstance()->setLightState(pdraw, mLightGroup, mMaxLightNum, bs);
+        }
+    
+        pdraw->beginDraw();
+        drawInstance(pdraw, pp, pmaterials[pp->material_no]);
+        pdraw->endDraw();
+    }
+    
+    if (material >= 0) {
+        pdraw->endMaterial();
+    }
+}
+
+MtObject* uOmSwingModelInstancing::MyDTI::newInstance() const {
+    return new (16u) uOmSwingModelInstancing;
 }
 
 inline uOmSwingModelInstancing::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uOmSwingModelInstancing::MyDTI uOmSwingModelInstancing::DTI("uOmSwingModelInstancing", &::uOmSwingModel::DTI, 10160ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uOmSwingModelInstancing::MyDTI::newInstance() const {
-    DDON_STUB("uOmSwingModelInstancing::MyDTI::newInstance")
-    return nullptr;
-}
+inline uOmSwingInstancing::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uOmSwingInstancing::MyDTI uOmSwingInstancing::DTI("uOmSwingInstancing", &::uOmSwingModelInstancing::DTI, 22496ul, 0u, 0u);
 
 template void uInstancing<uOmSwingModel, cInstancingFromMatrices>::createProperty(MtPropertyList&);
 
@@ -173,6 +318,7 @@ template void uInstancing<uOmSwingModel, cInstancingFromMatrices>::kill();
 
 template void uInstancing<uOmSwingModel, cInstancingFromMatrices>::move();
 
-// Approximate from the ELF
 template void uInstancing<uOmSwingModel, cInstancingFromMatrices>::setup();
+
+template void uInstancing<uOmSwingModel, cInstancingFromMatrices>::sync();
 

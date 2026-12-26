@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "rTblMenuOption.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -10,6 +11,9 @@
 #include "../../MT/MtPropertyList.h"
 #include "../../MT/MtSerializer.h"
 #include "../../XFramework/cResource.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
@@ -19,7 +23,6 @@ const MtDTI& rTblMenuOption::getDTI() const {
 }
 
 rTblMenuOption::~rTblMenuOption() {
-    // Approximate from the ELF
     if (mCtgr.mLength != 0) {
         u32 v0_0 = mCtgr.mLength;
         unsigned int i0_3 = 0;
@@ -70,7 +73,6 @@ bool rTblMenuOption::save(MtStream& out) {
 }
 
 void rTblMenuOption::clear() {
-    // Approximate from the ELF
     if (mCtgr.mLength != 0) {
         u32 v0_0 = mCtgr.mLength;
         unsigned int i0_3 = 0;
@@ -98,10 +100,6 @@ void rTblMenuOption::clear() {
     mCtgr.mLength = 0;
 }
 
-inline rTblMenuOption::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rTblMenuOption::MyDTI rTblMenuOption::DTI("rTblMenuOption", &::cResource::DTI, 144ul, 0u, 0u);
-
 MtObject* rTblMenuOption::MyDTI::newInstance() const {
     return new (16u) rTblMenuOption;
 }
@@ -111,7 +109,6 @@ const MtDTI& rTblMenuOption::cCtgr::getDTI() const {
 }
 
 rTblMenuOption::cCtgr::~cCtgr() {
-    // Approximate from the ELF
     if (mTab.mLength != 0) {
         u32 v0_0 = mTab.mLength;
         unsigned int i0_3 = 0;
@@ -153,11 +150,7 @@ bool rTblMenuOption::cCtgr::save(MtDataWriter& w) {
     return true;
 }
 
-inline rTblMenuOption::cCtgr::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rTblMenuOption::cCtgr::MyDTI rTblMenuOption::cCtgr::DTI("rTblMenuOption::cCtgr", &::MtObject::DTI, 48ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* rTblMenuOption::cCtgr::MyDTI::newInstance() const {
+MtObject* rTblMenuOption::cCtgr::MyDTI::newInstance() const {
     return new (16u) cCtgr;
 }
 
@@ -182,10 +175,6 @@ bool rTblMenuOption::cTab::save(MtDataWriter& w) {
     return true;
 }
 
-inline rTblMenuOption::cTab::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rTblMenuOption::cTab::MyDTI rTblMenuOption::cTab::DTI("rTblMenuOption::cTab", &::MtObject::DTI, 48ul, 0u, 0u);
-
 MtObject* rTblMenuOption::cTab::MyDTI::newInstance() const {
     return new (16u) rTblMenuOption::cTab;
 }
@@ -195,7 +184,6 @@ const MtDTI& rTblMenuOption::cCaption::getDTI() const {
 }
 
 rTblMenuOption::cCaption::~cCaption() {
-    // Approximate from the ELF
     if (mData.mLength != 0) {
         u32 v0_0 = mData.mLength;
         unsigned int i0_3 = 0;
@@ -237,11 +225,7 @@ bool rTblMenuOption::cCaption::save(MtDataWriter& w) {
     return true;
 }
 
-inline rTblMenuOption::cCaption::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rTblMenuOption::cCaption::MyDTI rTblMenuOption::cCaption::DTI("rTblMenuOption::cCaption", &::MtObject::DTI, 48ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* rTblMenuOption::cCaption::MyDTI::newInstance() const {
+MtObject* rTblMenuOption::cCaption::MyDTI::newInstance() const {
     return new (16u) cCaption;
 }
 
@@ -250,7 +234,6 @@ const MtDTI& rTblMenuOption::cData::getDTI() const {
 }
 
 rTblMenuOption::cData::~cData() {
-    // Approximate from the ELF
     if (mPulldown.mLength != 0) {
         u32 v0_0 = mPulldown.mLength;
         unsigned int i0_3 = 0;
@@ -293,10 +276,6 @@ bool rTblMenuOption::cData::save(MtDataWriter& w) {
     return true;
 }
 
-inline rTblMenuOption::cData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rTblMenuOption::cData::MyDTI rTblMenuOption::cData::DTI("rTblMenuOption::cData", &::MtObject::DTI, 56ul, 0u, 0u);
-
 MtObject* rTblMenuOption::cData::MyDTI::newInstance() const {
     return new (16u) rTblMenuOption::cData;
 }
@@ -321,13 +300,33 @@ bool rTblMenuOption::cPulldown::save(MtDataWriter& w) {
     return true;
 }
 
+MtObject* rTblMenuOption::cPulldown::MyDTI::newInstance() const {
+    return new (16u) rTblMenuOption::cPulldown;
+}
+
+inline rTblMenuOption::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rTblMenuOption::MyDTI rTblMenuOption::DTI("rTblMenuOption", &::cResource::DTI, 144ul, 0u, 0u);
+
 inline rTblMenuOption::cPulldown::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 rTblMenuOption::cPulldown::MyDTI rTblMenuOption::cPulldown::DTI("rTblMenuOption::cPulldown", &::MtObject::DTI, 16ul, 0u, 0u);
 
-MtObject* rTblMenuOption::cPulldown::MyDTI::newInstance() const {
-    return new (16u) rTblMenuOption::cPulldown;
-}
+inline rTblMenuOption::cData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rTblMenuOption::cData::MyDTI rTblMenuOption::cData::DTI("rTblMenuOption::cData", &::MtObject::DTI, 56ul, 0u, 0u);
+
+inline rTblMenuOption::cCaption::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rTblMenuOption::cCaption::MyDTI rTblMenuOption::cCaption::DTI("rTblMenuOption::cCaption", &::MtObject::DTI, 48ul, 0u, 0u);
+
+inline rTblMenuOption::cTab::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rTblMenuOption::cTab::MyDTI rTblMenuOption::cTab::DTI("rTblMenuOption::cTab", &::MtObject::DTI, 48ul, 0u, 0u);
+
+inline rTblMenuOption::cCtgr::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rTblMenuOption::cCtgr::MyDTI rTblMenuOption::cCtgr::DTI("rTblMenuOption::cCtgr", &::MtObject::DTI, 48ul, 0u, 0u);
 
 template MtTypedArray<rTblMenuOption::cCaption>::~MtTypedArray();
 

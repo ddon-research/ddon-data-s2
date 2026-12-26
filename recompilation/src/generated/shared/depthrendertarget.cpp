@@ -7,24 +7,20 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) sce::Gnm::ZFormat sce::Gnm::DepthRenderTarget::getZFormat() const {
-    DDON_STUB("sce::Gnm::DepthRenderTarget::getZFormat")
-    return {};
+sce::Gnm::ZFormat sce::Gnm::DepthRenderTarget::getZFormat() const {
+    return static_cast<ZFormat>((m_regs[0] & static_cast<long>(0x00000003)) >> 0);
 }
 
-__attribute__((weak)) sce::Gnm::NumFragments sce::Gnm::DepthRenderTarget::getNumFragments() const {
-    DDON_STUB("sce::Gnm::DepthRenderTarget::getNumFragments")
-    return {};
+sce::Gnm::NumFragments sce::Gnm::DepthRenderTarget::getNumFragments() const {
+    return static_cast<NumFragments>((m_regs[0] & static_cast<long>(0x0000000C)) >> 2);
 }
 
-__attribute__((weak)) uint32_t sce::Gnm::DepthRenderTarget::getZWriteAddress256ByteBlocks() const {
-    DDON_STUB("sce::Gnm::DepthRenderTarget::getZWriteAddress256ByteBlocks")
-    return {};
+uint32_t sce::Gnm::DepthRenderTarget::getZWriteAddress256ByteBlocks() const {
+    return (m_regs[4] & static_cast<long>(0xFFFFFFFF)) >> 0;
 }
 
-__attribute__((weak)) uint32_t sce::Gnm::DepthRenderTarget::getSliceSizeDiv64Minus1() const {
-    DDON_STUB("sce::Gnm::DepthRenderTarget::getSliceSizeDiv64Minus1")
-    return {};
+uint32_t sce::Gnm::DepthRenderTarget::getSliceSizeDiv64Minus1() const {
+    return (m_regs[7] & static_cast<long>(0x003FFFFF)) >> 0;
 }
 
 __attribute__((weak)) uint32_t sce::Gnm::DepthRenderTarget::getZSliceSizeInBytes() const {

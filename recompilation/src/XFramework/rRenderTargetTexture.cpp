@@ -26,7 +26,7 @@ void rRenderTargetTexture::clear() {
     this->rTexture::clear();
 }
 
-__attribute__((weak)) bool rRenderTargetTexture::load(MtStream& in) {
+bool rRenderTargetTexture::load(MtStream& in) {
     rTexture::HEADER hdr;
     in.read(&hdr, 16);
     if (hdr.magic != 0x585452u) {
@@ -63,7 +63,7 @@ __attribute__((weak)) bool rRenderTargetTexture::load(MtStream& in) {
     return createRenderTarget(hdr.type, hdr.width, hdr.height, hdr.level_count, (nDraw::FORMAT_TYPE)hdr.format, hdr.auto_resize);
 }
 
-__attribute__((weak)) bool rRenderTargetTexture::save(MtStream& out) {
+bool rRenderTargetTexture::save(MtStream& out) {
     nDraw::Texture* phandle = mpTexture;
     if (phandle == nullptr) {
         return false;
@@ -98,7 +98,7 @@ void rRenderTargetTexture::createProperty(MtPropertyList& s) {
     this->rTexture::createProperty(s);
 }
 
-__attribute__((weak)) bool rRenderTargetTexture::createRenderTarget(u32 type, u32 width, u32 height, u32 level_count, nDraw::FORMAT_TYPE format, bool auto_resize) {
+bool rRenderTargetTexture::createRenderTarget(u32 type, u32 width, u32 height, u32 level_count, nDraw::FORMAT_TYPE format, bool auto_resize) {
     nDraw::Texture* ptex = nullptr;
     if (type == 6) {
         ptex = new (16u) nDraw::Texture(width, width, level_count, 6u, format, (nDraw::USAGE_TYPE)2, 0x408008u, nullptr, 0u, nullptr, (nDraw::TEXMEMORY_TYPE)16);

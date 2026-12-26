@@ -13,11 +13,6 @@ const MtDTI& uJobEquip::getDTI() const {
     return uJobEquip::DTI;
 }
 
-uJobEquip::~uJobEquip() {
-    // Approximate from the ELF
-    return;
-}
-
 void uJobEquip::updateMatrix() {
     updateLocalMatrix();
     updateWorldMatrix();

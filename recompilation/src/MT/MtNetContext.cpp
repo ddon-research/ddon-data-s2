@@ -3,30 +3,50 @@
 #include <_kernel.h>
 #include <_pthread.h>
 #include <stdlib.h>
+#include <string.h>
 #include "MtNetContext.h"
 #include "MtNetCore.h"
 #include "MtNetDevice.h"
 #include "MtNetObject.h"
 #include "MtNetRequest.h"
 #include "MtNetSession.h"
-#include "MtProfiler.h"
 #include "MtSynchronize.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
 
 MtNetContext::MtNetContext(s32 user_index) {
-    DDON_STUB("MtNetContext::MtNetContext")
-    /* stub */
+    if (MtNetCore::getInstance() != nullptr) {
+        MtNetCore::getInstance()->addDependency(this);
+        MtNetCore::getInstance()->addContext(this);
+    }
+    memset(mpDependObject, 0, sizeof(mpDependObject));
+    mRequestController.addListener(this);
+    mpListener = nullptr;
+    mIsNeedFinalize = false;
+    mIsDestructor = false;
+    mUserIndex = user_index;
+    MtNetServiceError::getInstance()->addTarget(this);
 }
 
-__attribute__((noinline)) MtNetContext::~MtNetContext() {
-    DDON_STUB("MtNetContext::~MtNetContext")
-    /* stub */
+MtNetContext::~MtNetContext() {
+    lock();
+    if (mpListener != nullptr) {
+        mpListener->onNtcDestruct();
+    }
+    for (s32 i = 0; i < MAX_NUM_DEPEND_OBJECT; i++) {
+        if (mpDependObject[i] != nullptr) {
+            mpDependObject[i] = nullptr;
+        }
+    }
+    unlock();
+    if (MtNetCore::getInstance() != nullptr) {
+        MtNetCore::getInstance()->removeContext(this);
+        MtNetCore::getInstance()->removeDependency(this);
+    }
 }
 
 void MtNetContext::addDependency(MtNetObject* obj) {
-    // Approximate from the ELF
     if (mIsThreadSafe) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -51,7 +71,6 @@ void MtNetContext::addDependency(MtNetObject* obj) {
 }
 
 void MtNetContext::removeDependency(MtNetObject* obj) {
-    // Approximate from the ELF
     if (mIsThreadSafe) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -76,7 +95,6 @@ void MtNetContext::removeDependency(MtNetObject* obj) {
 }
 
 void MtNetContext::addListener(MtNetContext::Listener* listener) {
-    // Approximate from the ELF
     if (mIsThreadSafe) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -96,7 +114,6 @@ void MtNetContext::addListener(MtNetContext::Listener* listener) {
 }
 
 void MtNetContext::reqStart(u32* req_seq, s32 sign_in_level) {
-    // Approximate from the ELF
     mRequestController.add(req_seq, 257, 1u, 1, static_cast<unsigned int>(sign_in_level));
 }
 
@@ -106,7 +123,6 @@ void MtNetContext::reqFinalize(u32* req_seq) {
 }
 
 void MtNetContext::beginDestruct() {
-    // Approximate from the ELF
     mIsDestructor = true;
     if (mRequestController.isExist()) {
         setFatal(-2147483626, 0, static_cast<s32>(-2147483648));
@@ -137,16 +153,27 @@ void MtNetContext::beginDestruct() {
     }
 }
 
-__attribute__((weak)) void MtNetContext::beginMove() {
-    DDON_STUB("MtNetContext::beginMove")
-    /* stub */
+void MtNetContext::beginMove() {
+    if ((MtNetCore::mpInstance) != nullptr) {
+        if ((MtNetCore::mpInstance)->isFatal()) {
+            if (!isFatal()) {
+                MtNetError err;
+                (MtNetCore::mpInstance)->getFatal(&err);
+                setFatal(&err);
+            }
+        }
+    } else {
+        if (!isFatal()) {
+            setFatal(-2147483624, 0, static_cast<s32>(-2147483648));
+        }
+    }
+    mRequestController.move();
 }
 
-__attribute__((weak)) void MtNetContext::endMove() {
+void MtNetContext::endMove() {
 }
 
 void MtNetContext::cbNtcSignInChange(s32 sign_in_level, MtNetError* net_err) {
-    // Approximate from the ELF
     if (mIsThreadSafe) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -187,7 +214,6 @@ void MtNetContext::cbNtcSignInChange(s32 sign_in_level, MtNetError* net_err) {
 }
 
 void MtNetContext::cbNtcFriendListChange(MtNetFriendList* friend_list) {
-    // Approximate from the ELF
     if (mIsThreadSafe) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -228,7 +254,6 @@ void MtNetContext::cbNtcFriendListChange(MtNetFriendList* friend_list) {
 }
 
 void MtNetContext::cbNtcInviteAccept() {
-    // Approximate from the ELF
     if (mIsThreadSafe) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -268,19 +293,52 @@ void MtNetContext::cbNtcInviteAccept() {
     }
 }
 
-__attribute__((weak)) void MtNetContext::cbNtcInviteAcceptSucceed(MtNetSessionInfo* info) {
-    DDON_STUB("MtNetContext::cbNtcInviteAcceptSucceed")
-    /* stub */
+void MtNetContext::cbNtcInviteAcceptSucceed(MtNetSessionInfo* info) {
+    if (mIsThreadSafe) {
+        mCS.lock();
+        mLockCount++;
+    }
+    if (mpListener != nullptr && !isFatal()) {
+        mpListener->onNtcInviteAcceptSucceed(info);
+    }
+    if (mIsThreadSafe) {
+        mLockCount--;
+        mCS.unlock();
+    }
 }
 
-__attribute__((weak)) void MtNetContext::cbAnsStartSucceed(MtNetRequest* req, s32 sign_in_level) {
-    DDON_STUB("MtNetContext::cbAnsStartSucceed")
-    /* stub */
+void MtNetContext::cbAnsStartSucceed(MtNetRequest* req, s32 sign_in_level) {
+    if (req->isNeedAnswer()) {
+        lock();
+        if (mpListener != nullptr) {
+            if (isFatal()) {
+                u32 sqn = req->getSequence();
+                MtNetError argerr;
+                getFatal(&argerr);
+                mpListener->onAnsStartFail(sqn, &argerr);
+            } else {
+                mpListener->onAnsStartSucceed(req->getSequence(), sign_in_level);
+            }
+        }
+        unlock();
+    }
 }
 
-__attribute__((weak)) void MtNetContext::cbAnsStartFail(MtNetRequest* req, MtNetError* net_err) {
-    DDON_STUB("MtNetContext::cbAnsStartFail")
-    /* stub */
+void MtNetContext::cbAnsStartFail(MtNetRequest* req, MtNetError* net_err) {
+    MtNetServiceError::getInstance()->add(MtNetServiceError::LEVEL_REQUEST, net_err, this);
+    if (req->isNeedAnswer()) {
+        lock();
+        if (mpListener != nullptr) {
+            MtNetError argerr;
+            if (isFatal()) {
+                getFatal(&argerr);
+            } else {
+                argerr = *net_err;
+            }
+            mpListener->onAnsStartFail(req->getSequence(), &argerr);
+        }
+        unlock();
+    }
 }
 
 void MtNetContext::cbAnsFinalize(MtNetRequest* req) {
@@ -326,7 +384,6 @@ void MtNetContext::cbAnsFinalize(MtNetRequest* req) {
 }
 
 bool MtNetContext::canMoveRequest(MtNetRequest* req) {
-    // Approximate from the ELF
     s32 t0 = req->getId();
     if (t0 == 258) {
         if (mRequestController.isMove(257)) {
@@ -342,9 +399,30 @@ bool MtNetContext::canMoveRequest(MtNetRequest* req) {
     return true;
 }
 
-__attribute__((weak)) s32 MtNetContext::startRequest(MtNetRequest* req) {
-    DDON_STUB("MtNetContext::startRequest")
-    return {};
+s32 MtNetContext::startRequest(MtNetRequest* req) {
+    if (req != nullptr) {
+        if ((MtNetCore::mpInstance) == nullptr) {
+            if (!isFatal()) {
+                setFatal(-2147483624, 0, static_cast<s32>(-2147483648));
+            }
+        }
+        if (isFatal()) {
+            MtNetError err;
+            getFatal(&err);
+            req->setFatal(&err);
+            if (req->getId() != 257) {
+                req->getId();
+                return 0;
+            } else {
+                return -1;
+            }
+        } else {
+            req->getId();
+            return 0;
+        }
+    } else {
+        return 0;
+    }
 }
 
 s32 MtNetContext::moveRequest(MtNetRequest* req) {

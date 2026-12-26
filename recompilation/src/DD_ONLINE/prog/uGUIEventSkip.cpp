@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uGUIEventSkip.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -10,6 +11,9 @@
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -47,7 +51,6 @@ uGUIEventSkip::uGUIEventSkip(uGUIEventSkip::SKIP_MODE mode) : uGUIBase(1u, false
 }
 
 uGUIEventSkip::~uGUIEventSkip() {
-    // Approximate from the ELF
     if (mpGUIRes != nullptr) {
         mpGUIRes->release();
         mpGUIRes = nullptr;
@@ -88,7 +91,6 @@ void uGUIEventSkip::updateInit() {
 }
 
 void uGUIEventSkip::updateWait() {
-    // Approximate from the ELF
     if (mpInstSkip == nullptr) {
         return;
     }
@@ -116,9 +118,30 @@ void uGUIEventSkip::updateWait() {
     }
 }
 
-__attribute__((weak)) void uGUIEventSkip::updateAlpha() {
-    DDON_STUB("uGUIEventSkip::updateAlpha")
-    /* stub */
+void uGUIEventSkip::updateAlpha() {
+    if (mpInstSkip == nullptr) {
+        return;
+    }
+    if (mIsDisp) {
+        mAlpha += 0.2f;
+        if (mAlpha > 1.0f) {
+            mAlpha = 1.0f;
+        }
+        mTimeFade += sMain::getInstance()->getDeltaTime() / sMain::getInstance()->getFps();
+        if (mTimeFade >= 5.0f) {
+            mIsDisp = false;
+        }
+    } else {
+        mAlpha -= 0.2f;
+        if (mAlpha < 0.0f) {
+            mAlpha = 0.0f;
+        }
+    }
+    if (sPad::getInstance()->getOn(0) != 0 || static_cast<sKeyboardExt*>(sKeyboard::getInstance())->isKbGetOn() || static_cast<sGUIExt*>(sGUI::getInstance())->mMouse.isMouseMode()) {
+        mIsDisp = true;
+        mTimeFade = 0.0f;
+    }
+    mpInstSkip->setColorScale(MtVector4(1.0f, 1.0f, 1.0f, mAlpha));
 }
 
 __attribute__((weak)) void uGUIEventSkip::updateEventMode() {
@@ -130,7 +153,7 @@ inline uGUIEventSkip::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 
 uGUIEventSkip::MyDTI uGUIEventSkip::DTI("uGUIEventSkip", &::uGUIBase::DTI, 2448ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIEventSkip::MyDTI::newInstance() const {
+MtObject* uGUIEventSkip::MyDTI::newInstance() const {
     return new (16u) uGUIEventSkip(uGUIEventSkip::EVENT_SKIP_MODE);
 }
 

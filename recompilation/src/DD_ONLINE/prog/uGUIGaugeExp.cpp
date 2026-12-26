@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uGUIGaugeExp.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -18,8 +19,11 @@
 #include "cPlayPointInfo.h"
 #include "../../XFramework/cResource.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nHumanMsg.h"
 #include "nJobParam.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "sContextManager.h"
@@ -123,7 +127,7 @@ void uGUIGaugeExp::updateInit() {
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIGaugeExp::updateWait);
 }
 
-__attribute__((weak)) void uGUIGaugeExp::updateWait() {
+void uGUIGaugeExp::updateWait() {
     updateGaugeType();
     if (mGaugeType == GAUGE_TYPE_NONE) {
         return setInstanceVisible(mpINST_PL_gauge00, false);
@@ -150,7 +154,6 @@ __attribute__((weak)) void uGUIGaugeExp::updateWait() {
 }
 
 void uGUIGaugeExp::setupExpEnablePP() {
-    // Approximate from the ELF
     if (mpINST_msg_fix_gauge != nullptr) {
         mpINST_msg_fix_gauge->setSequenceId(0xF4245u);
         play(0.0f);
@@ -185,7 +188,6 @@ void uGUIGaugeExp::setupExpEnablePP() {
 }
 
 void uGUIGaugeExp::setupPp() {
-    // Approximate from the ELF
     if (mpINST_msg_fix_gauge != nullptr) {
         mpINST_msg_fix_gauge->setSequenceId(0xF4244u);
         play(0.0f);
@@ -224,9 +226,33 @@ __attribute__((weak)) void uGUIGaugeExp::updateGaugeType() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIGaugeExp::updatePp() {
-    DDON_STUB("uGUIGaugeExp::updatePp")
-    /* stub */
+void uGUIGaugeExp::updatePp() {
+    if (mpOBJ_msg_fix_gauge_f_exp == nullptr) {
+        return;
+    }
+    cPlayPointInfo* pInfo = sGame::getInstance()->getPlayPointInfo();
+    if (pInfo == nullptr) {
+        return;
+    }
+    cPlayPointInfo::cPlayPoint* pPlayPoint = pInfo->getMyPlayPoint();
+    if (pPlayPoint == nullptr) {
+        return;
+    }
+    u32 limit = pInfo->getPlayPointLimit();
+    u32 point = pPlayPoint->mPlayPoint;
+    if (mGaugeInfo.mJobIdLatest == pPlayPoint->mJobId && mGaugeInfo.mPlayPointLatest == point) {
+        return;
+    }
+    if (point >= limit) {
+        point = limit;
+    }
+    const f32 frame = static_cast<f32>(point) / static_cast<f32>(limit) * 99.0f;
+    cGUIUtility::setCurrentFrame(mpOBJ_msg_fix_gauge_f_exp, frame, true);
+    MtStringEx<16> str;
+    str.format("%u/%u", point, limit);
+    setObjectMessage(mpOBJ_msg_fix_gauge_m_num02, str, 0, false);
+    mGaugeInfo.mJobIdLatest = pPlayPoint->mJobId;
+    mGaugeInfo.mPlayPointLatest = pPlayPoint->mPlayPoint;
 }
 
 __attribute__((weak)) void uGUIGaugeExp::updateExpGauge() {

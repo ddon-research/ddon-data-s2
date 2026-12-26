@@ -1,28 +1,43 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <stdio.h>
 #include <string.h>
 #include "MtMemoryAllocator.h"
 #include "MtAllocator.h"
-#include "MtAllocatorEx.h"
 #include "MtDTI.h"
 #include "MtMemory.h"
 #include "MtObject.h"
-#include "MtScalableAllocator.h"
-#include "MtString.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
 
-void elf_v_Z21recursiveSetAllocatorP5MtDTIRKN17MtMemoryAllocator11InitializerE(MtDTI*, const MtMemoryAllocator::Initializer&) __asm__("_Z21recursiveSetAllocatorP5MtDTIRKN17MtMemoryAllocator11InitializerE");
+void recursiveSetAllocator(MtDTI* p_dti, const MtMemoryAllocator::Initializer& init);
+extern MemoryAllocatorType elf_AllocatorRegistry_25bbf08 __asm__("_ZL17AllocatorRegistry") __attribute__((visibility("hidden")));
 
 static MT_STR gWorkBuffer;
+
+MemoryAllocatorType::MemoryAllocatorType() {
+    memset(mAllocatorTypeStr, 0, sizeof(mAllocatorTypeStr));
+    registerAllocatorType(MtMemoryAllocator::DEFAULT, "DEFAULT");
+    registerAllocatorType(MtMemoryAllocator::GLOBAL, "GLOBAL");
+    registerAllocatorType(MtMemoryAllocator::STRING, "STRING");
+    registerAllocatorType(MtMemoryAllocator::ARRAY, "ARRAY");
+    registerAllocatorType(MtMemoryAllocator::COLLISION, "COLLISION");
+    registerAllocatorType(MtMemoryAllocator::ONION, "ONION");
+    registerAllocatorType(MtMemoryAllocator::GARLIC, "GARLIC");
+    registerAllocatorType(MtMemoryAllocator::TEMPORARY, "TEMPORARY");
+    registerAllocatorType(MtMemoryAllocator::DEVELOP, "DEVELOP");
+    registerAllocatorType(MtMemoryAllocator::UI, "UI");
+    registerAllocatorType(MtMemoryAllocator::COLLADA, "COLLADA");
+    registerAllocatorType(MtMemoryAllocator::UNDEFINED, "UNDEFINED");
+    mAllocatorTypeNum = MtMemoryAllocator::USER_ALLOCATOR;
+}
 
 MtAllocator* MtMemoryAllocator::getAllocator(const MtDTI& dti) {
     return MtMemory::mpAllocatorType[dti.mAllocatorIndex];
 }
 
 void MtMemoryAllocator::setMtMemoryAllocator(const MtMemoryAllocator::Initializer& init) {
-    // Approximate from the ELF
     MT_CTSTR t0 = MtObject::DTI.mName;
     u32 idx = init.getAllocatorID(t0);
     if (idx != 0x7FFFFFFF) {
@@ -39,7 +54,7 @@ void MtMemoryAllocator::setMtMemoryAllocator(const MtMemoryAllocator::Initialize
         v2_0 = t5;
     } else {
         for (MtDTI* v0_3 = t7;;) {
-            elf_v_Z21recursiveSetAllocatorP5MtDTIRKN17MtMemoryAllocator11InitializerE(v0_3, init);
+            recursiveSetAllocator(v0_3, init);
             MtDTI* t9 = v0_3->mpNext;
             if (t9 != nullptr) {
                 v0_3 = t9;
@@ -56,19 +71,8 @@ void MtMemoryAllocator::setMtMemoryAllocator(const MtMemoryAllocator::Initialize
     gWorkBuffer = nullptr;
 }
 
-__attribute__((weak)) void MtMemoryAllocator::setAvailableAllocatorType(u32 num) {
-    DDON_STUB("MtMemoryAllocator::setAvailableAllocatorType")
-    /* stub */
-}
-
-__attribute__((weak)) void MtMemoryAllocator::setDefaultAppAllocator() {
-    DDON_STUB("MtMemoryAllocator::setDefaultAppAllocator")
-    /* stub */
-}
-
-__attribute__((weak)) void MtMemoryAllocator::allocateDefaultMemory() {
-    DDON_STUB("MtMemoryAllocator::allocateDefaultMemory")
-    /* stub */
+void MtMemoryAllocator::setAvailableAllocatorType(u32 num) {
+    elf_AllocatorRegistry_25bbf08.mAllocatorTypeNum = num;
 }
 
 MtMemoryAllocator::Initializer::Initializer(u32 max_entry) {
@@ -79,7 +83,6 @@ MtMemoryAllocator::Initializer::Initializer(u32 max_entry) {
 }
 
 MtMemoryAllocator::Initializer::~Initializer() {
-    // Approximate from the ELF
     if (mEntryNum != 0) {
         u32 v0_0 = mEntryNum;
         unsigned int i0_3 = 0;
@@ -104,7 +107,7 @@ MtMemoryAllocator::Initializer::~Initializer() {
     (*::MtMemory::mpAllocatorType)->memFree(static_cast<void*>(mAllocIdTable));
 }
 
-__attribute__((weak)) s32 MtMemoryAllocator::Initializer::createAllocatorInfo(u32 length, u32 alloc_id) {
+s32 MtMemoryAllocator::Initializer::createAllocatorInfo(u32 length, u32 alloc_id) {
     if (mEntryNum == mMaxEntryNum) {
         return -1;
     }
@@ -119,7 +122,7 @@ __attribute__((weak)) s32 MtMemoryAllocator::Initializer::createAllocatorInfo(u3
     return ret;
 }
 
-__attribute__((weak)) s32 MtMemoryAllocator::Initializer::addAllocatorInfo(MT_CTSTR name, u32 alloc_id) {
+s32 MtMemoryAllocator::Initializer::addAllocatorInfo(MT_CTSTR name, u32 alloc_id) {
     if (mEntryNum == mMaxEntryNum) {
         return -1;
     }
@@ -135,7 +138,6 @@ __attribute__((weak)) s32 MtMemoryAllocator::Initializer::addAllocatorInfo(MT_CT
 }
 
 u32 MtMemoryAllocator::Initializer::getAllocatorID(MT_CTSTR obj_name) const {
-    // Approximate from the ELF
     u32 v0_8 = mEntryNum;
     u32 v2_0;
     if (v0_8 == 0) {
@@ -158,5 +160,15 @@ u32 MtMemoryAllocator::Initializer::getAllocatorID(MT_CTSTR obj_name) const {
         v2_0 = 0x7FFFFFFF;
     }
     return v2_0;
+}
+
+__attribute__((weak)) void recursiveSetAllocator(MtDTI* p_dti, const MtMemoryAllocator::Initializer& init) {
+    DDON_STUB("recursiveSetAllocator")
+    /* stub */
+}
+
+inline void MemoryAllocatorType::registerAllocatorType(u32 id, MT_CTSTR name) {
+    snprintf(mAllocatorTypeStr[id], sizeof(mAllocatorTypeStr[id]), "%s", name);
+    mAllocatorTypeStr[id][sizeof(mAllocatorTypeStr[id]) - 1] = 0;
 }
 

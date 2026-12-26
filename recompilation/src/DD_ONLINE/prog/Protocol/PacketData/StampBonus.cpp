@@ -18,7 +18,7 @@ void* CDataStampBonus::operator new(size_t sz, u32 align) {
     return CDataStampBonus::getAllocator()->memAlloc(sz, align, CDataStampBonus::DTI.getID());
 }
 
-__attribute__((weak)) void CDataStampBonus::operator delete(void* p_addr) {
+void CDataStampBonus::operator delete(void* p_addr) {
     CDataStampBonus::getAllocator()->memFree(p_addr);
 }
 
@@ -38,7 +38,7 @@ void* CDataStampBonusDaily::operator new(size_t sz, u32 align) {
     return CDataStampBonusDaily::getAllocator()->memAlloc(sz, align, CDataStampBonusDaily::DTI.getID());
 }
 
-__attribute__((weak)) void CDataStampBonusDaily::operator delete(void* p_addr) {
+void CDataStampBonusDaily::operator delete(void* p_addr) {
     CDataStampBonusDaily::getAllocator()->memFree(p_addr);
 }
 
@@ -58,7 +58,7 @@ void* CDataStampBonusTotal::operator new(size_t sz, u32 align) {
     return CDataStampBonusTotal::getAllocator()->memAlloc(sz, align, CDataStampBonusTotal::DTI.getID());
 }
 
-__attribute__((weak)) void CDataStampBonusTotal::operator delete(void* p_addr) {
+void CDataStampBonusTotal::operator delete(void* p_addr) {
     CDataStampBonusTotal::getAllocator()->memFree(p_addr);
 }
 

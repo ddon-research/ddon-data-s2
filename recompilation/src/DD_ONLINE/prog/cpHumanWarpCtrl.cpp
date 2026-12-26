@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cpHumanWarpCtrl.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -10,6 +11,9 @@
 #include "cpComponent.h"
 #include "cpSafePos.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/sCamera.h"
 #include "sCameraExt.h"
 #include "sPlayerManager.h"
@@ -31,7 +35,6 @@ void* cpHumanWarpCtrl::operator new(size_t sz, u32 align) {
 }
 
 cpHumanWarpCtrl::cpHumanWarpCtrl() {
-    // Approximate from the ELF
     const f32 t0 = MtVector3::Zero.y;
     const f32 t1 = MtVector3::Zero.z;
     mHumanWarpInfo.elems[0].mWarpWorldPos.x = MtVector3::Zero.x;
@@ -43,51 +46,39 @@ cpHumanWarpCtrl::cpHumanWarpCtrl() {
     mpHuman = nullptr;
 }
 
-__attribute__((weak)) void cpHumanWarpCtrl::setup() {
-    DDON_STUB("cpHumanWarpCtrl::setup")
-    /* stub */
+void cpHumanWarpCtrl::setup() {
+    this->cpComponent::setup();
+    if (mpHuman == nullptr) {
+        return;
+    }
+    mpHuman->uDDOModel::before.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpHumanWarpCtrl::before, "");
+    mpHuman->uDDOModel::update.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpHumanWarpCtrl::update, "");
+    mpHuman->uDDOModel::after.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpHumanWarpCtrl::after, "");
 }
 
-__attribute__((weak)) void cpHumanWarpCtrl::kill() {
+void cpHumanWarpCtrl::kill() {
 }
 
 void cpHumanWarpCtrl::updatePtr() {
     this->cpComponent::updatePtr();
 }
 
-__attribute__((weak)) void cpHumanWarpCtrl::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+void cpHumanWarpCtrl::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
 }
 
 void cpHumanWarpCtrl::before() {
     beforeSubOneWayOm();
 }
 
-__attribute__((weak)) void cpHumanWarpCtrl::update() {
+void cpHumanWarpCtrl::update() {
 }
 
-__attribute__((weak)) void cpHumanWarpCtrl::after() {
+void cpHumanWarpCtrl::after() {
 }
 
 void cpHumanWarpCtrl::setOwner(MtObject* pOwner) {
-    // Approximate from the ELF
-    mpOwner = pOwner;
-    const MtDTI& t0 = pOwner->getDTI();
-    MT_CTSTR v0_1 = uHuman::DTI.mName;
-    if (v0_1 != t0.mName) {
-        for (const MtDTI* v0_0 = &t0;;) {
-            if (v0_0->mpParent == nullptr) {
-                mpHuman = nullptr;
-                return;
-            } else {
-                if (v0_1 != v0_0->mpParent->mName) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    break;
-                }
-            }
-        }
-    }
-    mpHuman = static_cast<uHuman*>(pOwner);
+    cpComponent::setOwner(pOwner);
+    mpHuman = static_cast<uHuman*>(pOwner->cast(uHuman::DTI));
 }
 
 void cpHumanWarpCtrl::requestOneWayWarp(const MtVector3& worldPos, const f32 angle) {
@@ -106,7 +97,6 @@ inline cpHumanWarpCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 cpHumanWarpCtrl::MyDTI cpHumanWarpCtrl::DTI("cpHumanWarpCtrl", &::cpComponent::DTI, 128ul, 0u, 0u);
 
 MtObject* cpHumanWarpCtrl::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cpHumanWarpCtrl;
 }
 

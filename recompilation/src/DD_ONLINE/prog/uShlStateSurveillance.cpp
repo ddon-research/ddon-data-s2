@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uShlStateSurveillance.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -10,6 +11,9 @@
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
 #include "../../MT/MtString.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "uDDOModel.h"
 #include "uShlBase.h"
 #include "uShlStick.h"
@@ -25,7 +29,7 @@ MtDTI& cShlParamStateSurveillance::getShlDTI() const {
     return uShlStateSurveillance::DTI;
 }
 
-__attribute__((noinline)) cShlParamStateSurveillance::~cShlParamStateSurveillance() {
+cShlParamStateSurveillance::~cShlParamStateSurveillance() {
     for (u32 i = 0; i < mArrayInfo.mLength; i++) {
         delete mArrayInfo.mpArray[i];
     }
@@ -43,7 +47,6 @@ void cShlParamStateSurveillance::createProperty(MtPropertyList& s) {
 }
 
 void cShlParamStateSurveillance::copy(const cShlParamBase* pParamBase) {
-    // Approximate from the ELF
     this->cShlParamBase::copy(pParamBase);
     stickOption = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(pParamBase) + 352);
     if (mArrayInfo.mLength != 0) {
@@ -74,16 +77,16 @@ void cShlParamStateSurveillance::copy(const cShlParamBase* pParamBase) {
     addShlList(static_cast<const cShlParamStateSurveillance*>(pParamBase));
 }
 
-__attribute__((weak)) void cShlParamStateSurveillance::addShlList(const cShlParamStateSurveillance* pParam) {
-    DDON_STUB("cShlParamStateSurveillance::addShlList")
-    /* stub */
+void cShlParamStateSurveillance::addShlList(const cShlParamStateSurveillance* pParam) {
+    for (u32 i = 0; i < pParam->mArrayInfo.length(); i++) {
+        uShlStateSurveillance::cStateSurveillanceInfo* pDest = new (16) uShlStateSurveillance::cStateSurveillanceInfo;
+        uShlStateSurveillance::cStateSurveillanceInfo* pSrc = pParam->mArrayInfo[i];
+        *pDest = *pSrc;
+        mArrayInfo.add(pDest);
+    }
 }
 
-inline cShlParamStateSurveillance::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cShlParamStateSurveillance::MyDTI cShlParamStateSurveillance::DTI("cShlParamStateSurveillance", &::cShlParamStick::DTI, 400ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cShlParamStateSurveillance::MyDTI::newInstance() const {
+MtObject* cShlParamStateSurveillance::MyDTI::newInstance() const {
     return new (MtMemoryAllocator::getAllocator(cShlParamStateSurveillance::DTI)->memAlloc(sizeof(cShlParamStateSurveillance), 16u, cShlParamStateSurveillance::DTI.getID())) cShlParamStateSurveillance;
 }
 
@@ -92,7 +95,6 @@ const MtDTI& uShlStateSurveillance::getDTI() const {
 }
 
 uShlStateSurveillance::~uShlStateSurveillance() {
-    // Approximate from the ELF
     if (mCheckArray.mLength != 0) {
         u32 v0_0 = mCheckArray.mLength;
         unsigned int i0_3 = 0;
@@ -120,9 +122,19 @@ uShlStateSurveillance::~uShlStateSurveillance() {
     mCheckArray.mLength = 0;
 }
 
-__attribute__((weak)) void uShlStateSurveillance::setup() {
-    DDON_STUB("uShlStateSurveillance::setup")
-    /* stub */
+void uShlStateSurveillance::setup() {
+    uShlBase::setup();
+    const cShlParamStateSurveillance* pParam = getShlParam();
+    for (u32 i = 0; i < pParam->mArrayInfo.length(); i++) {
+        cStateSurveillanceInfo* pBase = pParam->mArrayInfo.at(i);
+        if (pBase != nullptr) {
+            cStateSurveillanceInfo* pInfo = new (16u) cStateSurveillanceInfo;
+            if (pInfo != nullptr) {
+                pInfo->copyData(*pBase);
+                mCheckArray.add(pInfo);
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void uShlStateSurveillance::updateSub() {
@@ -130,13 +142,8 @@ __attribute__((weak)) void uShlStateSurveillance::updateSub() {
     /* stub */
 }
 
-inline uShlStateSurveillance::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uShlStateSurveillance::MyDTI uShlStateSurveillance::DTI("uShlStateSurveillance", &::uShlStick::DTI, 10976ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uShlStateSurveillance::MyDTI::newInstance() const {
-    DDON_STUB("uShlStateSurveillance::MyDTI::newInstance")
-    return nullptr;
+MtObject* uShlStateSurveillance::MyDTI::newInstance() const {
+    return new (16u) uShlStateSurveillance;
 }
 
 const MtDTI& uShlStateSurveillance::cStateSurveillanceInfo::getDTI() const {
@@ -149,13 +156,21 @@ void uShlStateSurveillance::cStateSurveillanceInfo::createProperty(MtPropertyLis
     s << MtProperty(static_cast<MtObject*>(this), "mResultCallSeNo", &mResultCallSeNo, 0u, 0u);
 }
 
+MtObject* uShlStateSurveillance::cStateSurveillanceInfo::MyDTI::newInstance() const {
+    return new (16u) uShlStateSurveillance::cStateSurveillanceInfo;
+}
+
 inline uShlStateSurveillance::cStateSurveillanceInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uShlStateSurveillance::cStateSurveillanceInfo::MyDTI uShlStateSurveillance::cStateSurveillanceInfo::DTI("uShlStateSurveillance::cStateSurveillanceInfo", &::MtObject::DTI, 32ul, 0u, 0u);
 
-MtObject* uShlStateSurveillance::cStateSurveillanceInfo::MyDTI::newInstance() const {
-    return new (16u) uShlStateSurveillance::cStateSurveillanceInfo;
-}
+inline uShlStateSurveillance::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uShlStateSurveillance::MyDTI uShlStateSurveillance::DTI("uShlStateSurveillance", &::uShlStick::DTI, 10976ul, 0u, 0u);
+
+inline cShlParamStateSurveillance::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cShlParamStateSurveillance::MyDTI cShlParamStateSurveillance::DTI("cShlParamStateSurveillance", &::cShlParamStick::DTI, 400ul, 0u, 0u);
 
 template MtTypedArray<uShlStateSurveillance::cStateSurveillanceInfo>::~MtTypedArray();
 

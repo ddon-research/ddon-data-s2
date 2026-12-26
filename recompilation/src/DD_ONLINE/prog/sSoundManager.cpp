@@ -3,6 +3,7 @@
 #include <_pthread.h>
 #include <stdlib.h>
 #include <string.h>
+#include <system_error>
 #include "sSoundManager.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -26,6 +27,9 @@
 #include "cpComponent.h"
 #include "cpNpc.h"
 #include "../../generated/shared/nAbility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "rSoundAreaInfo.h"
 #include "rSoundBossBgm.h"
@@ -59,14 +63,295 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) void sSoundManager::final() {
-    DDON_STUB("sSoundManager::final")
-    /* stub */
+void sSoundManager::final() {
+    if (mprBtl != nullptr) {
+        mprBtl->release();
+        mprBtl = nullptr;
+    }
+    if (mprBtlWin != nullptr) {
+        mprBtlWin->release();
+        mprBtlWin = nullptr;
+    }
+    mBtlStateSndDying = 0;
+    mprBtl = nullptr;
+    mBtlStateSnd[2] = 0;
+    mBtlStateSnd[3] = 0;
+    mBtlStateSnd[0] = 0;
+    mBtlStateSnd[1] = 0;
+    mBtlReqNo = 0xFFFFFFFF;
+    mBtlWinReqNo = 0xFFFFFFFF;
+    mBtlBGMType = 0;
+    mprBtlTemp = nullptr;
+    mBtlReqNoTemp = 0xFFFFFFFF;
+    mBtlWinReqNoTemp = 0xFFFFFFFF;
+    mprBtlWin = nullptr;
+    mbWin = false;
+    mBtlBGMTypeTemp = 0;
+    mbDeath = false;
+    mbRebirth = false;
+    mbHelp = false;
+    mbAdv = false;
+    mBtlReqNoWin = 0xFFFFFFFF;
+    mBtlStgPausePos = 0;
+    mprBtlPause = nullptr;
+    mWinTimer = 0;
+    mWinRno = 0;
+    mBtlReqNoPause = 0xFFFFFFFF;
+    mBtlPausePos = 0;
+    mbBtlPause = false;
+    mbBtlPauseNoBgm = false;
+    mbEmAdv = false;
+    mEmState[2] = 0;
+    mEmState[3] = 0;
+    mEmState[0] = 0;
+    mEmState[1] = 0;
+    if (mEmSetState.mLength != 0) {
+        u32 v2_0 = mEmSetState.mLength;
+        unsigned int i2_3 = 0;
+        u32 v3_0;
+        for (;;) {
+            if (mEmSetState.mpArray[i2_3] == nullptr) {
+                v3_0 = v2_0;
+            } else {
+                delete mEmSetState.mpArray[i2_3];
+                v3_0 = mEmSetState.mLength;
+            }
+            if ((i2_3 + 1u) < v3_0) {
+                v2_0 = v3_0;
+                i2_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mEmSetState.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mEmSetState.mpArray));
+    }
+    mEmSetState.mpArray = nullptr;
+    mEmSetState.mBufsiz = 0;
+    mEmSetState.mLength = 0;
+    releaseStg();
+    if (mprFsm != nullptr) {
+        mprFsm->release();
+        mprFsm = nullptr;
+    }
+    if (mprFsmTemp != nullptr) {
+        mprFsmTemp->release();
+        mprFsmTemp = nullptr;
+    }
+    mFsmState[2] = 0;
+    mFsmState[3] = 0;
+    mFsmState[0] = 0;
+    mFsmState[1] = 0;
+    mprFsm = nullptr;
+    mFsmReqNo = 0xFFFFFFFF;
+    mprFsmTemp = nullptr;
+    mFsmReqNoTemp = 0xFFFFFFFF;
+    mFsmBgmType = 0;
+    if (mprQuest != nullptr) {
+        mprQuest->release();
+        mprQuest = nullptr;
+    }
+    mQuestState[2] = 0;
+    mQuestState[3] = 0;
+    mQuestState[0] = 0;
+    mQuestState[1] = 0;
+    mprQuest = nullptr;
+    mQuestReqNo = 0xFFFFFFFF;
+    mQuestReqNoTemp = 0xFFFFFFFF;
+    mQuestResourceType = 2;
+    mQuestBgmType = 0;
+    mbAdvQuest = false;
+    mprQuestPause = nullptr;
+    mQuestReqNoPause = 0xFFFFFFFF;
+    mEventState[2] = 0;
+    mEventState[3] = 0;
+    mEventState[0] = 0;
+    mEventState[1] = 0;
+    mIsStage_222 = false;
+    mIsBtl_222 = false;
+    mIsEm_222 = false;
+    mIsFsm_222 = false;
+    mIsQuest_222 = false;
+    mIsEvent_222 = false;
+    mbQuestPause = false;
+    mbQuestPauseNoBgm = false;
+    mQuestPausePos = 0;
+    if (mprBattle != nullptr) {
+        mprBattle->release();
+        mprBattle = nullptr;
+    }
+    if (mprSystem != nullptr) {
+        mprSystem->release();
+        mprSystem = nullptr;
+    }
+    if (mprLobby != nullptr) {
+        mprLobby->release();
+        mprLobby = nullptr;
+    }
+    if (mpr20System != nullptr) {
+        mpr20System->release();
+        mpr20System = nullptr;
+    }
+    if (mpr20Lobby != nullptr) {
+        mpr20Lobby->release();
+        mpr20Lobby = nullptr;
+    }
 }
 
-__attribute__((weak)) void sSoundManager::initStage() {
-    DDON_STUB("sSoundManager::initStage")
-    /* stub */
+void sSoundManager::initStage() {
+    mIsStage_222 = false;
+    mIsBtl_222 = false;
+    mIsEm_222 = true;
+    mIsFsm_222 = false;
+    mIsEvent_222 = false;
+    mbCycleZone = false;
+    sArchiveManager* t0 = sArchiveManager::getInstance();
+    ARC_TAGID t1 = rArchiveListArray::convTagId("sound_game_common");
+    mprBattle = static_cast<rSoundStreamRequest*>(t0->createRes(t1, rArchiveListArray::convSearchId("RES_ID_SND_BTL2"), 1u, false));
+    sArchiveManager* t2 = sArchiveManager::getInstance();
+    ARC_TAGID t3 = rArchiveListArray::convTagId("sound_common");
+    mprSystem = static_cast<rSoundStreamRequest*>(t2->createRes(t3, rArchiveListArray::convSearchId("RES_ID_SND_SYSTEM"), 1u, false));
+    sArchiveManager* t4 = sArchiveManager::getInstance();
+    ARC_TAGID t5 = rArchiveListArray::convTagId("sound_common");
+    mprLobby = static_cast<rSoundStreamRequest*>(t4->createRes(t5, rArchiveListArray::convSearchId("RES_ID_SND_LOBBY"), 1u, false));
+    sArchiveManager* t6 = sArchiveManager::getInstance();
+    ARC_TAGID t7 = rArchiveListArray::convTagId("sound_common");
+    mpr20System = static_cast<rSoundStreamRequest*>(t6->createRes(t7, rArchiveListArray::convSearchId("RES_ID_SND_20SYSTEM"), 1u, false));
+    sArchiveManager* t8 = sArchiveManager::getInstance();
+    ARC_TAGID t9 = rArchiveListArray::convTagId("sound_common");
+    mpr20Lobby = static_cast<rSoundStreamRequest*>(t8->createRes(t9, rArchiveListArray::convSearchId("RES_ID_SND_20LOBBY"), 1u, false));
+    mBtlStateSndDying = 0;
+    mprBtl = nullptr;
+    mBtlStateSnd[2] = 0;
+    mBtlStateSnd[3] = 0;
+    mBtlStateSnd[0] = 0;
+    mBtlStateSnd[1] = 0;
+    mBtlReqNo = 0xFFFFFFFF;
+    mBtlWinReqNo = 0xFFFFFFFF;
+    mBtlBGMType = 0;
+    mprBtlTemp = nullptr;
+    mBtlReqNoTemp = 0xFFFFFFFF;
+    mBtlWinReqNoTemp = 0xFFFFFFFF;
+    mprBtlWin = nullptr;
+    mbWin = false;
+    mBtlBGMTypeTemp = 0;
+    mbDeath = false;
+    mbRebirth = false;
+    mbHelp = false;
+    mbAdv = false;
+    mBtlReqNoWin = 0xFFFFFFFF;
+    mBtlStgPausePos = 0;
+    mprBtlPause = nullptr;
+    mWinTimer = 0;
+    mWinRno = 0;
+    mBtlReqNoPause = 0xFFFFFFFF;
+    mBtlPausePos = 0;
+    mbBtlPause = false;
+    mbBtlPauseNoBgm = false;
+    mbEmAdv = false;
+    mEmState[2] = 0;
+    mEmState[3] = 0;
+    mEmState[0] = 0;
+    mEmState[1] = 0;
+    if (mEmSetState.mLength != 0) {
+        u32 v0_0 = mEmSetState.mLength;
+        unsigned int i0_3 = 0;
+        u32 v1_0;
+        for (;;) {
+            if (mEmSetState.mpArray[i0_3] == nullptr) {
+                v1_0 = v0_0;
+            } else {
+                delete mEmSetState.mpArray[i0_3];
+                v1_0 = mEmSetState.mLength;
+            }
+            if ((i0_3 + 1u) < v1_0) {
+                v0_0 = v1_0;
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mEmSetState.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mEmSetState.mpArray));
+    }
+    mEmSetState.mpArray = nullptr;
+    mEmSetState.mBufsiz = 0;
+    mEmSetState.mLength = 0;
+    mprStg = nullptr;
+    mStgState[2] = 0;
+    mStgState[3] = 0;
+    mStgState[0] = 0;
+    mStgState[1] = 0;
+    mStgReqNo = 0xFFFFFFFF;
+    mStgBGMType = 0;
+    mprStgTemp = nullptr;
+    mStgReqNoTemp = 0xFFFFFFFF;
+    mStgBGMTypeTemp = 0;
+    mIsNPC_222 = false;
+    mIsSecond = false;
+    mIsBar_222 = false;
+    mIsBase_222 = false;
+    mIsJukeBox_222 = false;
+    mIsJukeBoxChg = false;
+    mprBar = nullptr;
+    mBarPos.x = MtVector3::Zero.x;
+    mBarPos.y = MtVector3::Zero.y;
+    mBarPos.z = MtVector3::Zero.z;
+    mBarPos.pad_ = 0.0f;
+    mprBase = nullptr;
+    mBaseReqNo = 0xFFFFFFFF;
+    mprStgPause = nullptr;
+    mStgReqNoPause = 0xFFFFFFFF;
+    mbStgPause = false;
+    mbStgPauseNoBgm = false;
+    mStgPausePos = 0;
+    mprCyclePause = nullptr;
+    mCycleReqNoPause = 0xFFFFFFFF;
+    mbCyclePause = false;
+    mbCyclePauseNoBgm = false;
+    mCyclePausePos = 0;
+    mbFade = false;
+    mprStgFade = nullptr;
+    mStgReqNoFade = 0xFFFFFFFF;
+    mbReq = false;
+    mReqTimer = 0;
+    mprStgArea = nullptr;
+    mStgReqNoArea = 0xFFFFFFFF;
+    mbAreaChg = false;
+    mFsmState[2] = 0;
+    mFsmState[3] = 0;
+    mFsmState[0] = 0;
+    mFsmState[1] = 0;
+    mprFsm = nullptr;
+    mFsmReqNo = 0xFFFFFFFF;
+    mprFsmTemp = nullptr;
+    mFsmReqNoTemp = 0xFFFFFFFF;
+    mFsmBgmType = 0;
+    mEventState[2] = 0;
+    mEventState[3] = 0;
+    mEventState[0] = 0;
+    mEventState[1] = 0;
+    mBattleState = 0;
+    mbBtlWin = false;
+    mbBtlEscape = false;
+    mBattleWinKeepTimer = 0.0f;
+    mBattleEscapeKeepTimer = 0.0f;
+    mBattleWinTimer = 0.0f;
+    mBattleEscapeTimer = 0.0f;
+    if (mEmSetStateBtl.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mEmSetStateBtl.mpArray));
+    }
+    mEmSetStateBtl.mpArray = nullptr;
+    mEmSetStateBtl.mLength = 0;
+    mEmSetStateBtl.mBufsiz = 0;
+    if (mIsQuest_222) {
+        mQuestState[0] = 5;
+    } else {
+        mIsStage_222 = false;
+        mIsBtl_222 = false;
+    }
 }
 
 void sSoundManager::startStage() {
@@ -83,17 +368,277 @@ void sSoundManager::startStage() {
     mIsBtl_222 = true;
 }
 
-__attribute__((weak)) void sSoundManager::finalStage() {
-    DDON_STUB("sSoundManager::finalStage")
-    /* stub */
+void sSoundManager::finalStage() {
+    mIsStage_222 = false;
+    mIsBtl_222 = false;
+    mIsEm_222 = false;
+    mIsFsm_222 = false;
+    mIsEvent_222 = false;
+    if (mprBtl != nullptr) {
+        mprBtl->release();
+        mprBtl = nullptr;
+    }
+    if (mprBtlWin != nullptr) {
+        mprBtlWin->release();
+        mprBtlWin = nullptr;
+    }
+    mBtlStateSndDying = 0;
+    mprBtl = nullptr;
+    mBtlStateSnd[2] = 0;
+    mBtlStateSnd[3] = 0;
+    mBtlStateSnd[0] = 0;
+    mBtlStateSnd[1] = 0;
+    mBtlReqNo = 0xFFFFFFFF;
+    mBtlWinReqNo = 0xFFFFFFFF;
+    mBtlBGMType = 0;
+    mprBtlTemp = nullptr;
+    mBtlReqNoTemp = 0xFFFFFFFF;
+    mBtlWinReqNoTemp = 0xFFFFFFFF;
+    mprBtlWin = nullptr;
+    mbWin = false;
+    mBtlBGMTypeTemp = 0;
+    mbDeath = false;
+    mbRebirth = false;
+    mbHelp = false;
+    mbAdv = false;
+    mBtlReqNoWin = 0xFFFFFFFF;
+    mBtlStgPausePos = 0;
+    mprBtlPause = nullptr;
+    mWinTimer = 0;
+    mWinRno = 0;
+    mBtlReqNoPause = 0xFFFFFFFF;
+    mBtlPausePos = 0;
+    mbBtlPause = false;
+    mbBtlPauseNoBgm = false;
+    mbEmAdv = false;
+    mEmState[2] = 0;
+    mEmState[3] = 0;
+    mEmState[0] = 0;
+    mEmState[1] = 0;
+    if (mEmSetState.mLength != 0) {
+        u32 v2_0 = mEmSetState.mLength;
+        unsigned int i2_3 = 0;
+        u32 v3_0;
+        for (;;) {
+            if (mEmSetState.mpArray[i2_3] == nullptr) {
+                v3_0 = v2_0;
+            } else {
+                delete mEmSetState.mpArray[i2_3];
+                v3_0 = mEmSetState.mLength;
+            }
+            if ((i2_3 + 1u) < v3_0) {
+                v2_0 = v3_0;
+                i2_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mEmSetState.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mEmSetState.mpArray));
+    }
+    mEmSetState.mpArray = nullptr;
+    mEmSetState.mBufsiz = 0;
+    mEmSetState.mLength = 0;
+    releaseStg();
+    if (mprFsm != nullptr) {
+        mprFsm->release();
+        mprFsm = nullptr;
+    }
+    if (mprFsmTemp != nullptr) {
+        mprFsmTemp->release();
+        mprFsmTemp = nullptr;
+    }
+    mFsmState[2] = 0;
+    mFsmState[3] = 0;
+    mFsmState[0] = 0;
+    mFsmState[1] = 0;
+    mprFsm = nullptr;
+    mFsmReqNo = 0xFFFFFFFF;
+    mprFsmTemp = nullptr;
+    mFsmReqNoTemp = 0xFFFFFFFF;
+    mFsmBgmType = 0;
+    mEventState[2] = 0;
+    mEventState[3] = 0;
+    mEventState[0] = 0;
+    mEventState[1] = 0;
+    if (mprBattle != nullptr) {
+        mprBattle->release();
+        mprBattle = nullptr;
+    }
+    if (mprSystem != nullptr) {
+        mprSystem->release();
+        mprSystem = nullptr;
+    }
+    if (mprLobby != nullptr) {
+        mprLobby->release();
+        mprLobby = nullptr;
+    }
+    if (mpr20System != nullptr) {
+        mpr20System->release();
+        mpr20System = nullptr;
+    }
+    if (mpr20Lobby != nullptr) {
+        mpr20Lobby->release();
+        mpr20Lobby = nullptr;
+    }
 }
 
-__attribute__((weak)) void sSoundManager::clear_222() {
-    DDON_STUB("sSoundManager::clear_222")
-    /* stub */
+void sSoundManager::clear_222() {
+    mIsStage_222 = false;
+    mIsEm_222 = false;
+    mIsFsm_222 = false;
+    mIsQuest_222 = false;
+    mIsEvent_222 = false;
+    mJukeBoxAbilityNo = 0;
+    mBtlStateSndDying = 0;
+    mprBtl = nullptr;
+    mBtlStateSnd[2] = 0;
+    mBtlStateSnd[3] = 0;
+    mBtlStateSnd[0] = 0;
+    mBtlStateSnd[1] = 0;
+    mIsBtl_222 = false;
+    mpr20Lobby = nullptr;
+    mpr20System = nullptr;
+    mprLobby = nullptr;
+    mprSystem = nullptr;
+    mBtlReqNo = 0xFFFFFFFF;
+    mBtlWinReqNo = 0xFFFFFFFF;
+    mBtlBGMType = 0;
+    mprBtlTemp = nullptr;
+    mBtlReqNoTemp = 0xFFFFFFFF;
+    mBtlWinReqNoTemp = 0xFFFFFFFF;
+    mprBtlWin = nullptr;
+    mbWin = false;
+    mBtlBGMTypeTemp = 0;
+    mbDeath = false;
+    mbRebirth = false;
+    mbHelp = false;
+    mbAdv = false;
+    mBtlReqNoWin = 0xFFFFFFFF;
+    mBtlStgPausePos = 0;
+    mprBtlPause = nullptr;
+    mWinTimer = 0;
+    mWinRno = 0;
+    mBtlReqNoPause = 0xFFFFFFFF;
+    mBtlPausePos = 0;
+    mbBtlPause = false;
+    mbBtlPauseNoBgm = false;
+    mbEmAdv = false;
+    mEmState[2] = 0;
+    mEmState[3] = 0;
+    mEmState[0] = 0;
+    mEmState[1] = 0;
+    if (mEmSetState.mLength != 0) {
+        u32 v0_0 = mEmSetState.mLength;
+        unsigned int i0_3 = 0;
+        u32 v1_0;
+        for (;;) {
+            if (mEmSetState.mpArray[i0_3] == nullptr) {
+                v1_0 = v0_0;
+            } else {
+                delete mEmSetState.mpArray[i0_3];
+                v1_0 = mEmSetState.mLength;
+            }
+            if ((i0_3 + 1u) < v1_0) {
+                v0_0 = v1_0;
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mEmSetState.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mEmSetState.mpArray));
+    }
+    mEmSetState.mpArray = nullptr;
+    mEmSetState.mBufsiz = 0;
+    mEmSetState.mLength = 0;
+    mprStg = nullptr;
+    mStgState[2] = 0;
+    mStgState[3] = 0;
+    mStgState[0] = 0;
+    mStgState[1] = 0;
+    mStgReqNo = 0xFFFFFFFF;
+    mStgBGMType = 0;
+    mprStgTemp = nullptr;
+    mStgReqNoTemp = 0xFFFFFFFF;
+    mStgBGMTypeTemp = 0;
+    mIsNPC_222 = false;
+    mIsSecond = false;
+    mIsBar_222 = false;
+    mIsBase_222 = false;
+    mIsJukeBox_222 = false;
+    mIsJukeBoxChg = false;
+    mprBar = nullptr;
+    mBarPos.x = MtVector3::Zero.x;
+    mBarPos.y = MtVector3::Zero.y;
+    mBarPos.z = MtVector3::Zero.z;
+    mBarPos.pad_ = 0.0f;
+    mprBase = nullptr;
+    mBaseReqNo = 0xFFFFFFFF;
+    mprStgPause = nullptr;
+    mStgReqNoPause = 0xFFFFFFFF;
+    mbStgPause = false;
+    mbStgPauseNoBgm = false;
+    mStgPausePos = 0;
+    mprCyclePause = nullptr;
+    mCycleReqNoPause = 0xFFFFFFFF;
+    mbCyclePause = false;
+    mbCyclePauseNoBgm = false;
+    mCyclePausePos = 0;
+    mbFade = false;
+    mprStgFade = nullptr;
+    mStgReqNoFade = 0xFFFFFFFF;
+    mbReq = false;
+    mReqTimer = 0;
+    mprStgArea = nullptr;
+    mStgReqNoArea = 0xFFFFFFFF;
+    mbAreaChg = false;
+    mFsmState[2] = 0;
+    mFsmState[3] = 0;
+    mFsmState[0] = 0;
+    mFsmState[1] = 0;
+    mprFsm = nullptr;
+    mFsmReqNo = 0xFFFFFFFF;
+    mprFsmTemp = nullptr;
+    mFsmReqNoTemp = 0xFFFFFFFF;
+    mFsmBgmType = 0;
+    mQuestState[2] = 0;
+    mQuestState[3] = 0;
+    mQuestState[0] = 0;
+    mQuestState[1] = 0;
+    mprQuest = nullptr;
+    mQuestReqNo = 0xFFFFFFFF;
+    mQuestReqNoTemp = 0xFFFFFFFF;
+    mQuestResourceType = 2;
+    mQuestBgmType = 0;
+    mbAdvQuest = false;
+    mprQuestPause = nullptr;
+    mQuestReqNoPause = 0xFFFFFFFF;
+    mQuestPausePos = 0;
+    mbQuestPause = false;
+    mbQuestPauseNoBgm = false;
+    mEventState[2] = 0;
+    mEventState[3] = 0;
+    mEventState[0] = 0;
+    mEventState[1] = 0;
+    mBattleState = 0;
+    mbBtlWin = false;
+    mbBtlEscape = false;
+    mBattleWinKeepTimer = 0.0f;
+    mBattleEscapeKeepTimer = 0.0f;
+    mBattleWinTimer = 0.0f;
+    mBattleEscapeTimer = 0.0f;
+    if (mEmSetStateBtl.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mEmSetStateBtl.mpArray));
+    }
+    mEmSetStateBtl.mpArray = nullptr;
+    mEmSetStateBtl.mLength = 0;
+    mEmSetStateBtl.mBufsiz = 0;
 }
 
-__attribute__((weak)) void sSoundManager::move_222() {
+void sSoundManager::move_222() {
     // Approximate from the ELF
     if (mIsEm_222) {
         if (sPlayerManager::getInstance()->getMyPlayer() != nullptr) {
@@ -157,9 +702,18 @@ __attribute__((weak)) void sSoundManager::move_222() {
     }
 }
 
-__attribute__((weak)) void sSoundManager::stopBtl() {
-    DDON_STUB("sSoundManager::stopBtl")
-    /* stub */
+void sSoundManager::stopBtl() {
+    if (!mIsBtl_222) {
+        return;
+    }
+    mIsBtl_222 = false;
+    static_cast<sSoundExt*>(sSound::getInstance())->fadeOutStream(mprBtl, mBtlReqNo, reinterpret_cast<uintptr>(this), 2000, sSoundExt::STREAM_SEARCH_KEY_RESOURCE_REQNO);
+    if (isStageBgmUseBattle()) {
+        rSoundStreamRequest* prBtl = getStageBgmResource();
+        u32 reqNo = getStageBgmReqNo();
+        static_cast<sSoundExt*>(sSound::getInstance())->fadeOutStream(prBtl, reqNo, reinterpret_cast<uintptr>(this), 2000, sSoundExt::STREAM_SEARCH_KEY_RESOURCE_REQNO);
+    }
+    releaseBtl();
 }
 
 __attribute__((weak)) void sSoundManager::updateBtl() {
@@ -173,142 +727,53 @@ __attribute__((weak)) void sSoundManager::updateBtlBGMTemp() {
 }
 
 void sSoundManager::resumeBtl(rSoundStreamRequest* prBtl, u32 reqNo) {
-    // Approximate from the ELF
-    if (prBtl != nullptr) {
-        if (reqNo != 0xFFFFFFFFu) {
-            if (mprBtlPause != nullptr) {
-                if (mBtlReqNoPause != 0xFFFFFFFFu) {
-                    if (mbBtlPauseNoBgm) {
-                        mbBtlPause = false;
-                        mbBtlPauseNoBgm = false;
-                        mprBtlPause->release();
-                        mprBtlPause = nullptr;
-                        mBtlReqNoPause = 0xFFFFFFFF;
-                    } else {
-                        if (prBtl == mprBtlPause) {
-                            if (mBtlReqNoPause == reqNo) {
-                                rSoundStreamRequest::Element* pelem = prBtl->getElement(reqNo);
-                                if (pelem != nullptr) {
-                                    const rSoundStreamRequest::SoundSource* psrc = pelem->mpSource;
-                                    if (psrc != nullptr) {
-                                        s32 lend = psrc->getLoopEnd();
-                                        if (lend > -1) {
-                                            if (mBtlPausePos <= 0x36EE800u) {
-                                                if (static_cast<unsigned int>(lend) < (mBtlPausePos + 0x17700u)) {
-                                                    if (mprBtlPause != nullptr) {
-                                                        if (mBtlReqNoPause != 0xFFFFFFFFu) {
-                                                            mbBtlPause = false;
-                                                            mbBtlPauseNoBgm = false;
-                                                            mprBtlPause->release();
-                                                            mprBtlPause = nullptr;
-                                                            mBtlReqNoPause = 0xFFFFFFFF;
-                                                            mBtlPausePos = 0;
-                                                        }
-                                                    }
-                                                } else {
-                                                    static_cast<sSoundExt*>(sSound::getInstance())->fadeInStream(mprBtlPause, mBtlReqNoPause, reinterpret_cast<const uintptr>(this), 2000u);
-                                                    if (mBtlPausePos != 0) {
-                                                        static_cast<sSoundExt*>(sSound::getInstance())->setPlayPos(mprBtlPause, mBtlReqNoPause, reinterpret_cast<const uintptr>(this), mBtlPausePos);
-                                                        mBtlPausePos = 0;
-                                                    }
-                                                    mbBtlPause = false;
-                                                    if (mprBtlPause != nullptr) {
-                                                        mprBtlPause->release();
-                                                        mprBtlPause = nullptr;
-                                                    }
-                                                    mBtlReqNoPause = 0xFFFFFFFF;
-                                                }
-                                            } else {
-                                                if (mprBtlPause != nullptr) {
-                                                    if (mBtlReqNoPause != 0xFFFFFFFFu) {
-                                                        mbBtlPause = false;
-                                                        mbBtlPauseNoBgm = false;
-                                                        mprBtlPause->release();
-                                                        mprBtlPause = nullptr;
-                                                        mBtlReqNoPause = 0xFFFFFFFF;
-                                                        mBtlPausePos = 0;
-                                                    }
-                                                }
-                                            }
-                                        } else {
-                                            if (mprBtlPause != nullptr) {
-                                                if (mBtlReqNoPause != 0xFFFFFFFFu) {
-                                                    mbBtlPause = false;
-                                                    mbBtlPauseNoBgm = false;
-                                                    mprBtlPause->release();
-                                                    mprBtlPause = nullptr;
-                                                    mBtlReqNoPause = 0xFFFFFFFF;
-                                                    mBtlPausePos = 0;
-                                                }
-                                            }
-                                        }
-                                    } else {
-                                        if (mprBtlPause != nullptr) {
-                                            if (mBtlReqNoPause != 0xFFFFFFFFu) {
-                                                mbBtlPause = false;
-                                                mbBtlPauseNoBgm = false;
-                                                mprBtlPause->release();
-                                                mprBtlPause = nullptr;
-                                                mBtlReqNoPause = 0xFFFFFFFF;
-                                                mBtlPausePos = 0;
-                                            }
-                                        }
-                                    }
-                                } else {
-                                    if (mprBtlPause != nullptr) {
-                                        if (mBtlReqNoPause != 0xFFFFFFFFu) {
-                                            mbBtlPause = false;
-                                            mbBtlPauseNoBgm = false;
-                                            mprBtlPause->release();
-                                            mprBtlPause = nullptr;
-                                            mBtlReqNoPause = 0xFFFFFFFF;
-                                            mBtlPausePos = 0;
-                                        }
-                                    }
-                                }
-                            } else {
-                                mbBtlPause = false;
-                                mbBtlPauseNoBgm = false;
-                                mprBtlPause->release();
-                                mprBtlPause = nullptr;
-                                mBtlReqNoPause = 0xFFFFFFFF;
-                                mBtlPausePos = 0;
-                            }
-                        } else {
-                            mbBtlPause = false;
-                            mbBtlPauseNoBgm = false;
-                            mprBtlPause->release();
-                            mprBtlPause = nullptr;
-                            mBtlReqNoPause = 0xFFFFFFFF;
-                            mBtlPausePos = 0;
-                        }
-                    }
-                }
-            }
-        } else {
-            if (mprBtlPause != nullptr) {
-                if (mBtlReqNoPause != 0xFFFFFFFFu) {
-                    mbBtlPause = false;
-                    mbBtlPauseNoBgm = false;
-                    mprBtlPause->release();
-                    mprBtlPause = nullptr;
-                    mBtlReqNoPause = 0xFFFFFFFF;
-                    mBtlPausePos = 0;
-                }
-            }
-        }
+    if (prBtl == nullptr || reqNo == 0xFFFFFFFFu) {
+        flushBtl();
+        return;
+    }
+    if (mprBtlPause == nullptr || mBtlReqNoPause == 0xFFFFFFFFu) {
+        return;
+    }
+    if (mbBtlPauseNoBgm) {
+        mbBtlPause = false;
+        mbBtlPauseNoBgm = false;
     } else {
-        if (mprBtlPause != nullptr) {
-            if (mBtlReqNoPause != 0xFFFFFFFFu) {
-                mbBtlPause = false;
-                mbBtlPauseNoBgm = false;
-                mprBtlPause->release();
-                mprBtlPause = nullptr;
-                mBtlReqNoPause = 0xFFFFFFFF;
+        if (prBtl != mprBtlPause || reqNo != mBtlReqNoPause) {
+            flushBtl();
+            return;
+        }
+        rSoundStreamRequest::Element* pelem = prBtl->getElement(reqNo);
+        if (pelem == nullptr) {
+            flushBtl();
+            return;
+        }
+        const rSoundStreamRequest::SoundSource* psrc = pelem->mpSource;
+        if (psrc == nullptr) {
+            flushBtl();
+            return;
+        }
+        s32 lend = psrc->getLoopEnd();
+        if (lend < 0 || mBtlPausePos >= 0x36EE801u) {
+            flushBtl();
+            return;
+        }
+        if (mBtlPausePos + 0x17700u <= static_cast<u32>(lend)) {
+            static_cast<sSoundExt*>(sSound::getInstance())->fadeInStream(mprBtlPause, mBtlReqNoPause, reinterpret_cast<const uintptr>(this), 2000u);
+            if (mBtlPausePos != 0) {
+                static_cast<sSoundExt*>(sSound::getInstance())->setPlayPos(mprBtlPause, mBtlReqNoPause, reinterpret_cast<const uintptr>(this), mBtlPausePos);
                 mBtlPausePos = 0;
             }
+            mbBtlPause = false;
+        } else {
+            flushBtl();
+            return;
         }
     }
+    if (mprBtlPause != nullptr) {
+        mprBtlPause->release();
+        mprBtlPause = nullptr;
+    }
+    mBtlReqNoPause = 0xFFFFFFFFu;
 }
 
 __attribute__((weak)) u32 sSoundManager::getEmState() {
@@ -329,20 +794,46 @@ const uDDOModel* sSoundManager::getBattleInfoUnit(u32 index) const {
     return nullptr;
 }
 
-__attribute__((weak)) bool sSoundManager::isExistBattleStateEnemyId(u32 emID) {
-    DDON_STUB("sSoundManager::isExistBattleStateEnemyId")
-    return {};
+bool sSoundManager::isExistBattleStateEnemyId(u32 emID) {
+    u32 num = mEmSetStateBtl.mLength;
+    u32 v3_0;
+    if (num == 0) {
+        v3_0 = 0;
+    } else {
+        for (unsigned int i0_3 = 0;;) {
+            MtObject* * t0 = mEmSetStateBtl.getBuffer();
+            MtObject* t1 = t0[static_cast<int>(i0_3)];
+            if (t1 != nullptr) {
+                cEmSetState* pem = static_cast<cEmSetState*>(t1);
+                uCharacter* t2 = pem->mpuChr;
+                if (t2 != nullptr) {
+                    u32 t3 = t2->getEnemyID();
+                    if (emID == t3) {
+                        v3_0 = (t3 & 0xFFFFFF00u) | 1u;
+                        return static_cast<bool>(static_cast<unsigned char>(v3_0));
+                    }
+                }
+            }
+            if ((i0_3 + 1u) < num) {
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+        v3_0 = 0;
+    }
+    return static_cast<bool>(static_cast<unsigned char>(v3_0));
 }
 
 u32 sSoundManager::getBattleStateAreaBossType() const {
-    // Approximate from the ELF
     if (mEmSetStateBtl.mLength != 0) {
         u32 cnt = 0;
         do {
-            if (mEmSetStateBtl.mpArray[cnt] != nullptr) {
-                if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mEmSetStateBtl.mpArray[cnt]) + 40)) != 0) {
-                    if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mEmSetStateBtl.mpArray[cnt]) + 40)) + 9782)) != 0) {
-                        return *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mEmSetStateBtl.mpArray[cnt]) + 40)) + 9776);
+            cEmSetState* pem = static_cast<cEmSetState*>(mEmSetStateBtl.mpArray[cnt]);
+            if (pem != nullptr) {
+                if (pem->mpuChr != nullptr) {
+                    if (pem->mpuChr->isAreaBoss()) {
+                        return pem->mpuChr->getTargetType();
                     }
                 }
             }
@@ -362,7 +853,6 @@ __attribute__((weak)) void sSoundManager::updateBtlState() {
 }
 
 u32 sSoundManager::getStgState() {
-    // Approximate from the ELF
     if (mBtlStateSnd[0] == 0) {
         if (!mIsEvent_222) {
             if (mIsBar_222) {
@@ -407,14 +897,110 @@ __attribute__((weak)) void sSoundManager::updateStg() {
     /* stub */
 }
 
-__attribute__((weak)) void sSoundManager::updateStgBGMTemp() {
-    DDON_STUB("sSoundManager::updateStgBGMTemp")
-    /* stub */
+void sSoundManager::updateStgBGMTemp() {
+    mprStgTemp = getStageBgmResource();
+    mStgReqNoTemp = getStageBgmReqNo();
+    mStgBGMTypeTemp = STG_BGM_NORMAL;
+    if (mIsBar_222) {
+        static const u32 reqTbl[5] = {50, 51, 52, 53, 54};
+        u32 index = 0;
+        for (u32 i = 0; i < 5; i++) {
+            if (mBarReqNoIndex == reqTbl[i]) {
+                index = i;
+            }
+        }
+        mprStgTemp = mprBar;
+                index += MtRandom::instance.randomU32() % 3 + 1;
+        mStgReqNoTemp = reqTbl[index % 5];
+        mStgBGMTypeTemp = STG_BGM_BAR;
+    } else if (isCycle()) {
+        mprStgTemp = static_cast<sSoundExt*>(sSound::getInstance())->getEventBgmResource();
+        rSoundAreaInfo* prsar = getSAR();
+        if (prsar != nullptr) {
+            mStgReqNoTemp = prsar->getCycleBgmNo();
+        }
+        mStgBGMTypeTemp = STG_BGM_CYCLE;
+    } else if (mIsBase_222) {
+        mprStgTemp = mprBase;
+        mStgReqNoTemp = mBaseReqNo;
+        mStgBGMTypeTemp = STG_BGM_BASE;
+    } else if (mIsJukeBox_222) {
+        mprStgTemp = mprBattle;
+        mStgReqNoTemp = getAbilityBgmReqNo(mJukeBoxAbilityNo);
+        mStgBGMTypeTemp = STG_BGM_JUKEBOX;
+    }
 }
 
-__attribute__((weak)) void sSoundManager::releaseStg() {
-    DDON_STUB("sSoundManager::releaseStg")
-    /* stub */
+void sSoundManager::releaseStg() {
+    if (mprStg != nullptr) {
+        mprStg->release();
+        mprStg = nullptr;
+    }
+    if (mprStgPause != nullptr) {
+        mprStgPause->release();
+        mprStgPause = nullptr;
+    }
+    if (mprCyclePause != nullptr) {
+        mprCyclePause->release();
+        mprCyclePause = nullptr;
+    }
+    if (mprStgFade != nullptr) {
+        mprStgFade->release();
+        mprStgFade = nullptr;
+    }
+    if (mprStgArea != nullptr) {
+        mprStgArea->release();
+        mprStgArea = nullptr;
+    }
+    if (mprBar != nullptr) {
+        mprBar->release();
+        mprBar = nullptr;
+    }
+    if (mprBase != nullptr) {
+        mprBase->release();
+        mprBase = nullptr;
+    }
+    mprStg = nullptr;
+    mStgState[2] = 0;
+    mStgState[3] = 0;
+    mStgState[0] = 0;
+    mStgState[1] = 0;
+    mStgReqNo = 0xFFFFFFFF;
+    mStgBGMType = 0;
+    mprStgTemp = nullptr;
+    mStgReqNoTemp = 0xFFFFFFFF;
+    mStgBGMTypeTemp = 0;
+    mIsNPC_222 = false;
+    mIsSecond = false;
+    mIsBar_222 = false;
+    mIsBase_222 = false;
+    mIsJukeBox_222 = false;
+    mIsJukeBoxChg = false;
+    mprBar = nullptr;
+    mBarPos.x = MtVector3::Zero.x;
+    mBarPos.y = MtVector3::Zero.y;
+    mBarPos.z = MtVector3::Zero.z;
+    mBarPos.pad_ = 0.0f;
+    mprBase = nullptr;
+    mBaseReqNo = 0xFFFFFFFF;
+    mprStgPause = nullptr;
+    mStgReqNoPause = 0xFFFFFFFF;
+    mbStgPause = false;
+    mbStgPauseNoBgm = false;
+    mStgPausePos = 0;
+    mprCyclePause = nullptr;
+    mCycleReqNoPause = 0xFFFFFFFF;
+    mbCyclePause = false;
+    mbCyclePauseNoBgm = false;
+    mCyclePausePos = 0;
+    mbFade = false;
+    mprStgFade = nullptr;
+    mStgReqNoFade = 0xFFFFFFFF;
+    mbReq = false;
+    mReqTimer = 0;
+    mprStgArea = nullptr;
+    mStgReqNoArea = 0xFFFFFFFF;
+    mbAreaChg = false;
 }
 
 void sSoundManager::reqAreaChg() {
@@ -422,86 +1008,35 @@ void sSoundManager::reqAreaChg() {
 }
 
 void sSoundManager::resumeStg(rSoundStreamRequest* prStg, u32 reqNo) {
-    // Approximate from the ELF
-    if (prStg != nullptr) {
-        if (reqNo != 0xFFFFFFFFu) {
-            if (mbStgPauseNoBgm) {
-                mbStgPause = false;
-                mbStgPauseNoBgm = false;
-                if (mprStgPause != nullptr) {
-                    mprStgPause->release();
-                    mprStgPause = nullptr;
-                }
-                mStgReqNoPause = 0xFFFFFFFF;
-            } else {
-                if (prStg == mprStgPause) {
-                    if (mStgReqNoPause == reqNo) {
-                        static_cast<sSoundExt*>(sSound::getInstance())->fadeInStream(prStg, reqNo, reinterpret_cast<const uintptr>(this), 2000u);
-                        if (mStgPausePos != 0) {
-                            static_cast<sSoundExt*>(sSound::getInstance())->setPlayPos(mprStgPause, mStgReqNoPause, reinterpret_cast<const uintptr>(this), mStgPausePos);
-                            mStgPausePos = 0;
-                        }
-                        mbStgPause = false;
-                        if (mprStgPause != nullptr) {
-                            mprStgPause->release();
-                            mprStgPause = nullptr;
-                        }
-                        mStgReqNoPause = 0xFFFFFFFF;
-                    } else {
-                        if (mprStgPause != nullptr) {
-                            if (mStgReqNoPause != 0xFFFFFFFFu) {
-                                mbStgPause = false;
-                                mbStgPauseNoBgm = false;
-                                mprStgPause->release();
-                                mprStgPause = nullptr;
-                                mStgReqNoPause = 0xFFFFFFFF;
-                                mStgPausePos = 0;
-                            }
-                        }
-                        static_cast<sSoundExt*>(sSound::getInstance())->fadeInStream(prStg, reqNo, reinterpret_cast<const uintptr>(this), 2000u);
-                    }
-                } else {
-                    if (mprStgPause != nullptr) {
-                        if (mStgReqNoPause != 0xFFFFFFFFu) {
-                            mbStgPause = false;
-                            mbStgPauseNoBgm = false;
-                            mprStgPause->release();
-                            mprStgPause = nullptr;
-                            mStgReqNoPause = 0xFFFFFFFF;
-                            mStgPausePos = 0;
-                        }
-                    }
-                    static_cast<sSoundExt*>(sSound::getInstance())->fadeInStream(prStg, reqNo, reinterpret_cast<const uintptr>(this), 2000u);
-                }
-            }
-        } else {
-            if (mprStgPause != nullptr) {
-                if (mStgReqNoPause != 0xFFFFFFFFu) {
-                    mbStgPause = false;
-                    mbStgPauseNoBgm = false;
-                    mprStgPause->release();
-                    mprStgPause = nullptr;
-                    mStgReqNoPause = 0xFFFFFFFF;
-                    mStgPausePos = 0;
-                }
-            }
-        }
-    } else {
+    if (prStg == nullptr || reqNo == 0xFFFFFFFFu) {
+        flushStg();
+    } else if (mbStgPauseNoBgm) {
+        mbStgPause = false;
+        mbStgPauseNoBgm = false;
         if (mprStgPause != nullptr) {
-            if (mStgReqNoPause != 0xFFFFFFFFu) {
-                mbStgPause = false;
-                mbStgPauseNoBgm = false;
-                mprStgPause->release();
-                mprStgPause = nullptr;
-                mStgReqNoPause = 0xFFFFFFFF;
-                mStgPausePos = 0;
-            }
+            mprStgPause->release();
+            mprStgPause = nullptr;
         }
+        mStgReqNoPause = 0xFFFFFFFFu;
+    } else if (prStg != mprStgPause || mStgReqNoPause != reqNo) {
+        flushStg();
+        static_cast<sSoundExt*>(sSound::getInstance())->fadeInStream(prStg, reqNo, reinterpret_cast<const uintptr>(this), 2000u);
+    } else {
+        static_cast<sSoundExt*>(sSound::getInstance())->fadeInStream(prStg, reqNo, reinterpret_cast<const uintptr>(this), 2000u);
+        if (mStgPausePos != 0) {
+            static_cast<sSoundExt*>(sSound::getInstance())->setPlayPos(mprStgPause, mStgReqNoPause, reinterpret_cast<const uintptr>(this), mStgPausePos);
+            mStgPausePos = 0;
+        }
+        mbStgPause = false;
+        if (mprStgPause != nullptr) {
+            mprStgPause->release();
+            mprStgPause = nullptr;
+        }
+        mStgReqNoPause = 0xFFFFFFFFu;
     }
 }
 
 void sSoundManager::resumeCycle(rSoundStreamRequest* prStg, u32 reqNo) {
-    // Approximate from the ELF
     if (prStg != nullptr) {
         if (reqNo != 0xFFFFFFFFu) {
             if (mbCyclePauseNoBgm) {
@@ -585,9 +1120,8 @@ __attribute__((weak)) void sSoundManager::updateFsm() {
 }
 
 void sSoundManager::startFsmReq(u32 bgmType, u32 reqNo) {
-    // Approximate from the ELF
     if (bgmType <= 4u) {
-        if (((21ul >> static_cast<unsigned long>(bgmType & 31u)) & 1ul) != 0) {
+        if (((21u >> (bgmType & 31u)) & 1u) != 0) {
             if (mIsFsm_222) {
                 mFsmState[0] = 4;
             }
@@ -608,13 +1142,115 @@ void sSoundManager::startFsmReq(u32 bgmType, u32 reqNo) {
     }
 }
 
-__attribute__((weak)) void sSoundManager::endFsmReq(bool isNotNormal) {
-    DDON_STUB("sSoundManager::endFsmReq")
-    /* stub */
+void sSoundManager::endFsmReq(bool isNotNormal) {
+    mIsFsm_222 = false;
+    static_cast<sSoundExt*>(sSound::getInstance())->fadeOutStream(mprFsm, mFsmReqNo, reinterpret_cast<const uintptr>(this), 2000u, sSoundExt::STREAM_SEARCH_KEY_RESOURCE_REQNO);
+    mFsmState[2] = 0;
+    mFsmState[3] = 0;
+    mFsmState[0] = 0;
+    mFsmState[1] = 0;
+    if (!isNotNormal) {
+        if (!mIsStage_222) {
+            mIsStage_222 = true;
+            mprStg = nullptr;
+            mStgState[2] = 0;
+            mStgState[3] = 0;
+            mStgState[0] = 0;
+            mStgState[1] = 0;
+            mStgReqNo = 0xFFFFFFFF;
+            mStgBGMType = 0;
+            mprStgTemp = nullptr;
+            mStgReqNoTemp = 0xFFFFFFFF;
+            mStgBGMTypeTemp = 0;
+            mIsNPC_222 = false;
+            mIsSecond = false;
+            mIsBar_222 = false;
+            mIsBase_222 = false;
+            mIsJukeBox_222 = false;
+            mIsJukeBoxChg = false;
+            mprBar = nullptr;
+            mBarPos.x = MtVector3::Zero.x;
+            mBarPos.y = MtVector3::Zero.y;
+            mBarPos.z = MtVector3::Zero.z;
+            mBarPos.pad_ = 0.0f;
+            mprBase = nullptr;
+            mBaseReqNo = 0xFFFFFFFF;
+            mprStgPause = nullptr;
+            mStgReqNoPause = 0xFFFFFFFF;
+            mbStgPause = false;
+            mbStgPauseNoBgm = false;
+            mStgPausePos = 0;
+            mprCyclePause = nullptr;
+            mCycleReqNoPause = 0xFFFFFFFF;
+            mbCyclePause = false;
+            mbCyclePauseNoBgm = false;
+            mCyclePausePos = 0;
+            mbFade = false;
+            mprStgFade = nullptr;
+            mStgReqNoFade = 0xFFFFFFFF;
+            mbReq = false;
+            mReqTimer = 0;
+            mprStgArea = nullptr;
+            mStgReqNoArea = 0xFFFFFFFF;
+            mbAreaChg = false;
+            if (sArea::getInstance()->mpArea[2] != nullptr) {
+                if (static_cast<aStage*>(sArea::getInstance()->mpArea[2])->getSoundTrigger() != nullptr) {
+                    static_cast<aStage*>(sArea::getInstance()->mpArea[2])->getSoundTrigger()->clearZoneHit();
+                }
+            }
+        }
+        if (!mIsBtl_222) {
+            mIsBtl_222 = true;
+            mBtlStateSndDying = 0;
+            mprBtl = nullptr;
+            mBtlStateSnd[2] = 0;
+            mBtlStateSnd[3] = 0;
+            mBtlStateSnd[0] = 0;
+            mBtlStateSnd[1] = 0;
+            mBtlReqNo = 0xFFFFFFFF;
+            mBtlWinReqNo = 0xFFFFFFFF;
+            mBtlBGMType = 0;
+            mprBtlTemp = nullptr;
+            mBtlReqNoTemp = 0xFFFFFFFF;
+            mBtlWinReqNoTemp = 0xFFFFFFFF;
+            mprBtlWin = nullptr;
+            mbWin = false;
+            mBtlBGMTypeTemp = 0;
+            mbDeath = false;
+            mbRebirth = false;
+            mbHelp = false;
+            mbAdv = false;
+            mBtlReqNoWin = 0xFFFFFFFF;
+            mBtlStgPausePos = 0;
+            mprBtlPause = nullptr;
+            mWinTimer = 0;
+            mWinRno = 0;
+            mBtlReqNoPause = 0xFFFFFFFF;
+            mBtlPausePos = 0;
+            mbBtlPause = false;
+            mbBtlPauseNoBgm = false;
+        }
+    }
+    if (mprFsm != nullptr) {
+        mprFsm->release();
+        mprFsm = nullptr;
+    }
+    if (mprFsmTemp != nullptr) {
+        mprFsmTemp->release();
+        mprFsmTemp = nullptr;
+    }
+    mFsmState[2] = 0;
+    mFsmState[3] = 0;
+    mFsmState[0] = 0;
+    mFsmState[1] = 0;
+    mprFsm = nullptr;
+    mFsmReqNo = 0xFFFFFFFF;
+    mprFsmTemp = nullptr;
+    mFsmReqNoTemp = 0xFFFFFFFF;
+    mFsmBgmType = 0;
 }
 
 void sSoundManager::startFsmReq(rSoundStreamRequest* pr, u32 reqNo) {
-    // Approximate from the ELF
     if (pr == nullptr) {
         return;
     }
@@ -644,7 +1280,6 @@ __attribute__((weak)) void sSoundManager::updateQuest() {
 }
 
 void sSoundManager::startQuestReq(s32 reqNo, u32 resourceType, u32 bgmType) {
-    // Approximate from the ELF
     if (resourceType <= 3u) {
         if (resourceType == 2) {
             if (mIsQuest_222) {
@@ -686,9 +1321,115 @@ void sSoundManager::startQuestReq(s32 reqNo, u32 resourceType, u32 bgmType) {
     }
 }
 
-__attribute__((weak)) void sSoundManager::endQuestReq(bool isNotNormal) {
-    DDON_STUB("sSoundManager::endQuestReq")
-    /* stub */
+void sSoundManager::endQuestReq(bool isNotNormal) {
+    static_cast<sSoundExt*>(sSound::getInstance())->fadeOutStream(mprQuest, mQuestReqNo, reinterpret_cast<const uintptr>(this), 2000u, sSoundExt::STREAM_SEARCH_KEY_RESOURCE_REQNO);
+    mIsQuest_222 = false;
+    if (mprQuest != nullptr) {
+        mprQuest->release();
+        mprQuest = nullptr;
+    }
+    mQuestState[2] = 0;
+    mQuestState[3] = 0;
+    mQuestState[0] = 0;
+    mQuestState[1] = 0;
+    mprQuest = nullptr;
+    mQuestReqNo = 0xFFFFFFFF;
+    mQuestReqNoTemp = 0xFFFFFFFF;
+    mQuestResourceType = 2;
+    mQuestBgmType = 0;
+    mbAdvQuest = false;
+    mprQuestPause = nullptr;
+    mQuestReqNoPause = 0xFFFFFFFF;
+    mQuestPausePos = 0;
+    mbQuestPause = false;
+    mbQuestPauseNoBgm = false;
+    if (mIsEvent_222) {
+        return;
+    }
+    if (isNotNormal) {
+        return;
+    }
+    if (!mIsStage_222) {
+        mIsStage_222 = true;
+        mprStg = nullptr;
+        mStgState[2] = 0;
+        mStgState[3] = 0;
+        mStgState[0] = 0;
+        mStgState[1] = 0;
+        mStgReqNo = 0xFFFFFFFF;
+        mStgBGMType = 0;
+        mprStgTemp = nullptr;
+        mStgReqNoTemp = 0xFFFFFFFF;
+        mStgBGMTypeTemp = 0;
+        mIsNPC_222 = false;
+        mIsSecond = false;
+        mIsBar_222 = false;
+        mIsBase_222 = false;
+        mIsJukeBox_222 = false;
+        mIsJukeBoxChg = false;
+        mprBar = nullptr;
+        mBarPos.x = MtVector3::Zero.x;
+        mBarPos.y = MtVector3::Zero.y;
+        mBarPos.z = MtVector3::Zero.z;
+        mBarPos.pad_ = 0.0f;
+        mprBase = nullptr;
+        mBaseReqNo = 0xFFFFFFFF;
+        mprStgPause = nullptr;
+        mStgReqNoPause = 0xFFFFFFFF;
+        mbStgPause = false;
+        mbStgPauseNoBgm = false;
+        mStgPausePos = 0;
+        mprCyclePause = nullptr;
+        mCycleReqNoPause = 0xFFFFFFFF;
+        mbCyclePause = false;
+        mbCyclePauseNoBgm = false;
+        mCyclePausePos = 0;
+        mbFade = false;
+        mprStgFade = nullptr;
+        mStgReqNoFade = 0xFFFFFFFF;
+        mbReq = false;
+        mReqTimer = 0;
+        mprStgArea = nullptr;
+        mStgReqNoArea = 0xFFFFFFFF;
+        mbAreaChg = false;
+        if (sArea::getInstance()->mpArea[2] != nullptr) {
+            if (static_cast<aStage*>(sArea::getInstance()->mpArea[2])->getSoundTrigger() != nullptr) {
+                static_cast<aStage*>(sArea::getInstance()->mpArea[2])->getSoundTrigger()->clearZoneHit();
+            }
+        }
+    }
+    if (mIsBtl_222) {
+        return;
+    }
+    mIsBtl_222 = true;
+    mBtlStateSndDying = 0;
+    mprBtl = nullptr;
+    mBtlStateSnd[2] = 0;
+    mBtlStateSnd[3] = 0;
+    mBtlStateSnd[0] = 0;
+    mBtlStateSnd[1] = 0;
+    mBtlReqNo = 0xFFFFFFFF;
+    mBtlWinReqNo = 0xFFFFFFFF;
+    mBtlBGMType = 0;
+    mprBtlTemp = nullptr;
+    mBtlReqNoTemp = 0xFFFFFFFF;
+    mBtlWinReqNoTemp = 0xFFFFFFFF;
+    mprBtlWin = nullptr;
+    mbWin = false;
+    mBtlBGMTypeTemp = 0;
+    mbDeath = false;
+    mbRebirth = false;
+    mbHelp = false;
+    mbAdv = false;
+    mBtlReqNoWin = 0xFFFFFFFF;
+    mBtlStgPausePos = 0;
+    mprBtlPause = nullptr;
+    mWinTimer = 0;
+    mWinRno = 0;
+    mBtlReqNoPause = 0xFFFFFFFF;
+    mBtlPausePos = 0;
+    mbBtlPause = false;
+    mbBtlPauseNoBgm = false;
 }
 
 inline void sSoundManager::updateEvent() {
@@ -708,7 +1449,6 @@ inline void sSoundManager::updateEvent() {
 }
 
 void sSoundManager::startEventReq(bool on_stg, bool on_btl) {
-    // Approximate from the ELF
     mIsEvent_222 = true;
     if (!on_stg) {
         if (mIsStage_222) {
@@ -722,9 +1462,99 @@ void sSoundManager::startEventReq(bool on_stg, bool on_btl) {
     }
 }
 
-__attribute__((weak)) void sSoundManager::endEventReq(bool isNotNormal) {
-    DDON_STUB("sSoundManager::endEventReq")
-    /* stub */
+void sSoundManager::endEventReq(bool isNotNormal) {
+    if (!mIsEvent_222) {
+        return;
+    }
+    mIsEvent_222 = false;
+    if (!mIsQuest_222) {
+        if (!isNotNormal) {
+            if (!mIsStage_222) {
+                mIsStage_222 = true;
+                mprStg = nullptr;
+                mStgState[2] = 0;
+                mStgState[3] = 0;
+                mStgState[0] = 0;
+                mStgState[1] = 0;
+                mStgReqNo = 0xFFFFFFFF;
+                mStgBGMType = 0;
+                mprStgTemp = nullptr;
+                mStgReqNoTemp = 0xFFFFFFFF;
+                mStgBGMTypeTemp = 0;
+                mIsNPC_222 = false;
+                mIsSecond = false;
+                mIsBar_222 = false;
+                mIsBase_222 = false;
+                mIsJukeBox_222 = false;
+                mIsJukeBoxChg = false;
+                mprBar = nullptr;
+                mBarPos.x = MtVector3::Zero.x;
+                mBarPos.y = MtVector3::Zero.y;
+                mBarPos.z = MtVector3::Zero.z;
+                mBarPos.pad_ = 0.0f;
+                mprBase = nullptr;
+                mBaseReqNo = 0xFFFFFFFF;
+                mprStgPause = nullptr;
+                mStgReqNoPause = 0xFFFFFFFF;
+                mbStgPause = false;
+                mbStgPauseNoBgm = false;
+                mStgPausePos = 0;
+                mprCyclePause = nullptr;
+                mCycleReqNoPause = 0xFFFFFFFF;
+                mbCyclePause = false;
+                mbCyclePauseNoBgm = false;
+                mCyclePausePos = 0;
+                mbFade = false;
+                mprStgFade = nullptr;
+                mStgReqNoFade = 0xFFFFFFFF;
+                mbReq = false;
+                mReqTimer = 0;
+                mprStgArea = nullptr;
+                mStgReqNoArea = 0xFFFFFFFF;
+                mbAreaChg = false;
+                if (sArea::getInstance()->mpArea[2] != nullptr) {
+                    if (static_cast<aStage*>(sArea::getInstance()->mpArea[2])->getSoundTrigger() != nullptr) {
+                        static_cast<aStage*>(sArea::getInstance()->mpArea[2])->getSoundTrigger()->clearZoneHit();
+                    }
+                }
+            }
+            if (!mIsBtl_222) {
+                mIsBtl_222 = true;
+                mBtlStateSndDying = 0;
+                mprBtl = nullptr;
+                mBtlStateSnd[2] = 0;
+                mBtlStateSnd[3] = 0;
+                mBtlStateSnd[0] = 0;
+                mBtlStateSnd[1] = 0;
+                mBtlReqNo = 0xFFFFFFFF;
+                mBtlWinReqNo = 0xFFFFFFFF;
+                mBtlBGMType = 0;
+                mprBtlTemp = nullptr;
+                mBtlReqNoTemp = 0xFFFFFFFF;
+                mBtlWinReqNoTemp = 0xFFFFFFFF;
+                mprBtlWin = nullptr;
+                mbWin = false;
+                mBtlBGMTypeTemp = 0;
+                mbDeath = false;
+                mbRebirth = false;
+                mbHelp = false;
+                mbAdv = false;
+                mBtlReqNoWin = 0xFFFFFFFF;
+                mBtlStgPausePos = 0;
+                mprBtlPause = nullptr;
+                mWinTimer = 0;
+                mWinRno = 0;
+                mBtlReqNoPause = 0xFFFFFFFF;
+                mBtlPausePos = 0;
+                mbBtlPause = false;
+                mbBtlPauseNoBgm = false;
+            }
+        }
+    }
+    mEventState[2] = 0;
+    mEventState[3] = 0;
+    mEventState[0] = 0;
+    mEventState[1] = 0;
 }
 
 void sSoundManager::startBarReq(rSoundStreamRequest* pRequest, u32 thisId, const MtVector3& pos) {
@@ -798,7 +1628,6 @@ void sSoundManager::endJukeBox() {
 }
 
 void sSoundManager::setCycleZone(bool v) {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -813,14 +1642,60 @@ void sSoundManager::setCycleZone(bool v) {
     }
 }
 
-__attribute__((weak)) u32 sSoundManager::getAbilityBgmReqNo() {
-    DDON_STUB("sSoundManager::getAbilityBgmReqNo")
-    return {};
+u32 sSoundManager::getAbilityBgmReqNo() {
+    // workaround
+    const auto sSoundManager__getAbilityBgmReqNoCore = [](cContextInstHm* pContext) -> u32 {
+        if (pContext != nullptr) {
+            cContextPlayerInfo* pInfo = cContextInterface::getContextPlayerInfo(pContext);
+            s32 val = -1;
+            for (nAbility::ABILITY_SLOT slot = nAbility::ABILITY_SLOT_01; slot < nAbility::ABILITY_SLOT_END; slot = static_cast<nAbility::ABILITY_SLOT>(slot + 1)) {
+                nAbility::ABILITY_ID id = nAbility::ABILITY_ID_NONE;
+                s32 lv = 0;
+                if (pInfo->getAbility(slot, id, lv)) {
+                    for (u32 i = 0; i < 15; i++) {
+                        if (id == sSoundManager::mBattleBgmChangeAbility[i]) {
+                            if (pInfo->checkAbility(id, lv, val, 0)) {
+                                return val;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return 0xFFFFFFFF;
+    };
+    cContextInstHm* pcontext = sContextManager::getInstance()->getContextMyPlayer();
+    u32 reqNo = sSoundManager__getAbilityBgmReqNoCore(pcontext);
+    if (reqNo == 0xFFFFFFFF) {
+        if (sGame::getInstance()->mCharData.mCharData.mOption.mIsPartyBattleBGM) {
+            pcontext = const_cast<cContextInstHm*>(sContextManager::getInstance()->getContextPartyLeader());
+            reqNo = sSoundManager__getAbilityBgmReqNoCore(pcontext);
+        }
+    }
+    return reqNo;
 }
 
-__attribute__((weak)) rSoundAreaInfo* sSoundManager::getSAR() {
-    DDON_STUB("sSoundManager::getSAR")
-    return nullptr;
+rSoundAreaInfo* sSoundManager::getSAR() {
+    if (sArea::getInstance()->getArea(2) == nullptr) {
+        return nullptr;
+    }
+    MtVector3 pos(MtVector3::Zero);
+    if (!static_cast<aStage*>(sArea::getInstance()->getArea(2))->isLestaniaStage()) {
+        return static_cast<sSoundExt*>(sSound::getInstance())->getSAR(pos);
+    }
+    uStageJointCtrl* pStageJointCtrl = static_cast<aStage*>(sArea::getInstance()->getArea(2))->mpStageJointCtrl;
+    if (pStageJointCtrl == nullptr) {
+        return static_cast<sSoundExt*>(sSound::getInstance())->getSAR(pos);
+    }
+    uHuman* pupl = sPlayerManager::getInstance()->getMyPlayer();
+    if (pupl != nullptr) {
+        pos = pupl->getWorldPos();
+        return static_cast<sSoundExt*>(sSound::getInstance())->getSAR(pos);
+    }
+    cContextInstHm* pContext = sContextManager::getInstance()->getContextMyPlayer();
+    MtVector3 ang;
+    static_cast<aStage*>(sArea::getInstance()->getArea(2))->getStartPosAng(cContextInterface::getStartPosNo(pContext), pos, ang, 0);
+    return static_cast<sSoundExt*>(sSound::getInstance())->getSAR(pos);
 }
 
 u32 sSoundManager::getStageBgmReqNo() {
@@ -898,8 +1773,12 @@ void* sSoundManager::operator new(size_t sz, u32 align) {
 }
 
 sSoundManager::sSoundManager() {
-    DDON_STUB("sSoundManager::sSoundManager")
-    /* stub */
+    mpInstance = this;
+    mb_222Mode = true;
+    mprBattle = nullptr;
+    init();
+    mBarReqNoIndex = 0;
+    mbCycleZone = false;
 }
 
 sSoundManager::~sSoundManager() {
@@ -916,7 +1795,7 @@ void sSoundManager::init() {
     clear_222();
 }
 
-__attribute__((weak)) void sSoundManager::reset() {
+void sSoundManager::reset() {
 }
 
 void sSoundManager::move() {
@@ -924,10 +1803,6 @@ void sSoundManager::move() {
 }
 
 alignas(4) unsigned char sSoundManager_mBattleBgmChangeAbility_bytes[60] __asm__("_ZN13sSoundManager23mBattleBgmChangeAbilityE") = {0x23, 0x01, 0x00, 0x00, 0x24, 0x01, 0x00, 0x00, 0x25, 0x01, 0x00, 0x00, 0x26, 0x01, 0x00, 0x00, 0x27, 0x01, 0x00, 0x00, 0xcd, 0x01, 0x00, 0x00, 0xce, 0x01, 0x00, 0x00, 0xcf, 0x01, 0x00, 0x00, 0xd0, 0x01, 0x00, 0x00, 0xd1, 0x01, 0x00, 0x00, 0xd2, 0x01, 0x00, 0x00, 0xd3, 0x01, 0x00, 0x00, 0xd4, 0x01, 0x00, 0x00, 0xd5, 0x01, 0x00, 0x00, 0xd6, 0x01, 0x00, 0x00};
-
-inline sSoundManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sSoundManager::MyDTI sSoundManager::DTI("sSoundManager", &::cSystem::DTI, 704ul, 0u, 0u);
 
 sSoundManager* sSoundManager::mpInstance;
 
@@ -957,23 +1832,40 @@ void sSoundManager::cEmSetState::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mprEm", "resource", static_cast<void*>(&mprEm), 0u, 0u);
 }
 
-__attribute__((weak)) bool sSoundManager::cEmSetState::sort(const sSoundManager::cEmSetState* _a, const sSoundManager::cEmSetState* _b, u32 param) {
-    DDON_STUB("sSoundManager::cEmSetState::sort")
-    return {};
+bool sSoundManager::cEmSetState::sort(const sSoundManager::cEmSetState* _a, const sSoundManager::cEmSetState* _b, u32 param) {
+    if (_a == nullptr || _b == nullptr) {
+        return false;
+    }
+    u32 rank_a = _a->mEmRank;
+    u32 rank_b = _b->mEmRank;
+    if (_a->mbDead) {
+        rank_a = 1;
+    } else if (_a->mbEscape) {
+        rank_a = 2;
+    }
+    if (_b->mbDead) {
+        rank_b = 1;
+    } else if (_b->mbEscape) {
+        rank_b = 2;
+    }
+    return rank_a <= rank_b;
+}
+
+MtObject* sSoundManager::cEmSetState::MyDTI::newInstance() const {
+    return new (16u) sSoundManager::cEmSetState;
+}
+
+MtObject* sSoundManager::MyDTI::newInstance() const {
+    return new (16u) sSoundManager;
 }
 
 inline sSoundManager::cEmSetState::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 sSoundManager::cEmSetState::MyDTI sSoundManager::cEmSetState::DTI("sSoundManager::cEmSetState", &::MtObject::DTI, 56ul, 0u, 0u);
 
-MtObject* sSoundManager::cEmSetState::MyDTI::newInstance() const {
-    return new (16u) sSoundManager::cEmSetState;
-}
+inline sSoundManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-__attribute__((weak)) MtObject* sSoundManager::MyDTI::newInstance() const {
-    DDON_STUB("sSoundManager::MyDTI::newInstance")
-    return nullptr;
-}
+sSoundManager::MyDTI sSoundManager::DTI("sSoundManager", &::cSystem::DTI, 704ul, 0u, 0u);
 
 template MtTypedArray<sSoundManager::cEmSetState>::~MtTypedArray();
 

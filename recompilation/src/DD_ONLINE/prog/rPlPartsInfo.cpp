@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "rPlPartsInfo.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -10,6 +11,9 @@
 #include "../../XFramework/cResource.h"
 #include "cpCharacterEdit.h"
 #include "cpEquip.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rCharacterEdit.h"
 #include "../../XFramework/uBaseModel.h"
 #include "uDDOActorModelPl.h"
@@ -35,7 +39,6 @@ void rPlPartsInfo::clear() {
 }
 
 bool rPlPartsInfo::load(MtStream& in) {
-    // Approximate from the ELF
     u32 size = in.getLength();
     void* t0 = MtMemoryAllocator::getAllocator(rPlPartsInfo::DTI)->memAlloc(size, 16u);
     mpHeader = static_cast<HEADER*>(t0);

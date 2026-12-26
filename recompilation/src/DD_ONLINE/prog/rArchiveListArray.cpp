@@ -31,7 +31,7 @@ MT_CTSTR rArchiveListArray::getExt() const {
     return "ala";
 }
 
-__attribute__((weak)) bool rArchiveListArray::load(MtStream& in) {
+bool rArchiveListArray::load(MtStream& in) {
     u32 len = in.getLength();
     allocMem(len);
     stHeader* p_header = mpHeader;
@@ -61,8 +61,26 @@ __attribute__((weak)) bool rArchiveListArray::load(MtStream& in) {
     return true;
 }
 
-__attribute__((weak)) cArchiveListTag* rArchiveListArray::searchListTag(u32 tagId) {
-    DDON_STUB("rArchiveListArray::searchListTag")
+cArchiveListTag* rArchiveListArray::searchListTag(u32 tagId) {
+    stHeader* p_header = mpHeader;
+    if (p_header == nullptr) {
+        return nullptr;
+    }
+    s32 min_idx = 0;
+    s32 max_idx = p_header->TagNum - 1;
+    while (min_idx <= max_idx) {
+        s32 c_idx = (min_idx + max_idx) / 2;
+        cArchiveListTag& tag = p_header->Tag[c_idx];
+        u32 chk_id = tag.mTagId;
+        if (chk_id == tagId) {
+            return &tag;
+        }
+        if (chk_id < tagId) {
+            min_idx = c_idx + 1;
+        } else {
+            max_idx = c_idx - 1;
+        }
+    }
     return nullptr;
 }
 

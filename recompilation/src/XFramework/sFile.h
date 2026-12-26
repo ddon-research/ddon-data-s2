@@ -155,6 +155,14 @@ inline void* sFile::operator new(size_t sz, void* p_addr) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline MT_CTSTR sFile::RealPath::getPath() {
+    return mPath;
+}
+
+inline sFile::RealPath::~RealPath() {
+    // unproven
+}
+
 inline void sFile::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sFile::DTI)->memFree(p_addr);
 }

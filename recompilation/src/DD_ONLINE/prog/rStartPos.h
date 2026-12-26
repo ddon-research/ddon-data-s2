@@ -173,6 +173,18 @@ inline u32 rStartPos::Info::getOfsAngNum() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline cStartPos::cStartPos() {
+    pos = ang = MtVector3::Zero;
+    for (s32 i = 0; i < 7; ++i) {
+        ofspos[i] = MtVector3(static_cast<f32>(i), 0.0f, static_cast<f32>(2 - i));
+        ofsang[i] = MtVector3::Zero;
+    }
+}
+
+inline u32 rStartPos::getInfoNum() {
+    return mInfoList.mLength;
+}
+
 inline void* rStartPos::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rStartPos::DTI)->memAlloc(sz, align, ::rStartPos::DTI.::MtDTI::getID());
 }

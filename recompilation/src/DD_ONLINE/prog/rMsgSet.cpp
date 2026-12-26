@@ -34,7 +34,7 @@ void rMsgSet::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mArray", static_cast<MtObject*>(&mArray), 0u, 0u);
 }
 
-__attribute__((weak)) bool rMsgSet::load(MtStream& in) {
+bool rMsgSet::load(MtStream& in) {
     MtDataReader r(in, 4096u);
     if (!r.isReadable()) {
         return false;
@@ -85,7 +85,7 @@ __attribute__((weak)) bool rMsgSet::load(MtStream& in) {
     return true;
 }
 
-__attribute__((weak)) bool rMsgSet::save(MtStream& out) {
+bool rMsgSet::save(MtStream& out) {
     MtDataWriter w(out, 4096u, 4096u);
     if (!w.isWritable()) {
         return false;
@@ -122,7 +122,6 @@ __attribute__((weak)) bool rMsgSet::save(MtStream& out) {
 }
 
 rMsgSet::cMsgGroup* rMsgSet::getGroupData(u32 Idx) {
-    // Approximate from the ELF
     if (Idx < mArray.mLength) {
         return static_cast<cMsgGroup*>(mArray.getBuffer()[static_cast<int>(Idx)]);
     } else {
@@ -130,8 +129,7 @@ rMsgSet::cMsgGroup* rMsgSet::getGroupData(u32 Idx) {
     }
 }
 
-__attribute__((weak)) void rMsgSet::deleteAllocateMemory() {
-    // Approximate from the ELF
+void rMsgSet::deleteAllocateMemory() {
     if (mArray.mAutoDelete) {
         if (mArray.mLength != 0) {
             u32 v0_0 = mArray.mLength;
@@ -194,10 +192,6 @@ __attribute__((weak)) void rMsgSet::deleteAllocateMemory() {
     }
 }
 
-inline rMsgSet::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rMsgSet::MyDTI rMsgSet::DTI("rMsgSet", &::cResource::DTI, 176ul, 0u, 0u);
-
 MtObject* rMsgSet::MyDTI::newInstance() const {
     return new (16u) rMsgSet;
 }
@@ -207,7 +201,6 @@ const MtDTI& rMsgSet::cMsgGroup::getDTI() const {
 }
 
 rMsgSet::cMsgGroup::~cMsgGroup() {
-    // Approximate from the ELF
     if (mMsgData.mAutoDelete) {
         u32 v3_0;
         if (mMsgData.mLength != 0) {
@@ -246,7 +239,7 @@ void rMsgSet::cMsgGroup::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mMsgData", static_cast<MtObject*>(&mMsgData), 0u, 0u);
 }
 
-__attribute__((weak)) bool rMsgSet::cMsgGroup::load(MtDataReader& r, rMsgSet::cMsgData* PreAllocMsgDataArray, u32& PreAllocMsgDataUseCount, const u32 PreAllocMsgDataMaxCount) {
+bool rMsgSet::cMsgGroup::load(MtDataReader& r, rMsgSet::cMsgData* PreAllocMsgDataArray, u32& PreAllocMsgDataUseCount, const u32 PreAllocMsgDataMaxCount) {
     nDDOIO::readData(r, mGroupSerial);
     nDDOIO::readData(r, mNpcId);
     nDDOIO::readData(r, mGroupNameSerial);
@@ -277,7 +270,7 @@ __attribute__((weak)) bool rMsgSet::cMsgGroup::load(MtDataReader& r, rMsgSet::cM
     return true;
 }
 
-__attribute__((weak)) bool rMsgSet::cMsgGroup::save(MtDataWriter& w) {
+bool rMsgSet::cMsgGroup::save(MtDataWriter& w) {
     nDDOIO::writeData(w, mGroupSerial);
     nDDOIO::writeData(w, mNpcId);
     nDDOIO::writeData(w, mGroupNameSerial);
@@ -298,7 +291,6 @@ __attribute__((weak)) bool rMsgSet::cMsgGroup::save(MtDataWriter& w) {
 }
 
 rMsgSet::cMsgData* rMsgSet::cMsgGroup::getMsgData(u32 Idx) {
-    // Approximate from the ELF
     if (Idx < mMsgData.mLength) {
         return static_cast<cMsgData*>(mMsgData.getBuffer()[static_cast<int>(Idx)]);
     } else {
@@ -306,13 +298,8 @@ rMsgSet::cMsgData* rMsgSet::cMsgGroup::getMsgData(u32 Idx) {
     }
 }
 
-inline rMsgSet::cMsgGroup::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rMsgSet::cMsgGroup::MyDTI rMsgSet::cMsgGroup::DTI("rMsgSet::cMsgGroup", &::MtObject::DTI, 64ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* rMsgSet::cMsgGroup::MyDTI::newInstance() const {
-    DDON_STUB("rMsgSet::cMsgGroup::MyDTI::newInstance")
-    return nullptr;
+MtObject* rMsgSet::cMsgGroup::MyDTI::newInstance() const {
+    return new (16u) cMsgGroup(0u, 0u, 0u, 0u, false);
 }
 
 const MtDTI& rMsgSet::cMsgData::getDTI() const {
@@ -347,8 +334,7 @@ bool rMsgSet::cMsgData::load(MtDataReader& r) {
     return true;
 }
 
-__attribute__((weak)) bool rMsgSet::cMsgData::save(MtDataWriter& w) {
-    // Approximate from the ELF
+bool rMsgSet::cMsgData::save(MtDataWriter& w) {
     w.writeU32(mMsgSerial);
     w.writeU32(mGmdIndex);
     w.writeU32(mMsgType);
@@ -366,14 +352,21 @@ __attribute__((weak)) bool rMsgSet::cMsgData::save(MtDataWriter& w) {
     return true;
 }
 
+MtObject* rMsgSet::cMsgData::MyDTI::newInstance() const {
+    return new (16u) cMsgData;
+}
+
+inline rMsgSet::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rMsgSet::MyDTI rMsgSet::DTI("rMsgSet", &::cResource::DTI, 176ul, 0u, 0u);
+
 inline rMsgSet::cMsgData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 rMsgSet::cMsgData::MyDTI rMsgSet::cMsgData::DTI("rMsgSet::cMsgData", &::MtObject::DTI, 48ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* rMsgSet::cMsgData::MyDTI::newInstance() const {
-    DDON_STUB("rMsgSet::cMsgData::MyDTI::newInstance")
-    return nullptr;
-}
+inline rMsgSet::cMsgGroup::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rMsgSet::cMsgGroup::MyDTI rMsgSet::cMsgGroup::DTI("rMsgSet::cMsgGroup", &::MtObject::DTI, 64ul, 0u, 0u);
 
 template MtTypedArray<rMsgSet::cMsgData>::~MtTypedArray();
 

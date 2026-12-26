@@ -14,6 +14,7 @@ class MtDTI;
 class MtDataReader;
 class MtObject;
 class MtPropertyList;
+class sObjCondition;
 
 // Declarations
 class cOcdIrAdj;
@@ -75,6 +76,7 @@ public:
 class cOcdIrAdjPL : public MtObject
 {
     friend class rOcdIrAdjPL;
+    friend class sObjCondition;
 public:
     enum RES_STATUS
     {
@@ -216,6 +218,10 @@ inline void* rOcdIrAdjPL::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline f32 cOcdIrAdj::getLv() const {
+    return static_cast<f32>(mLv);
+}
 
 inline void cOcdIrAdj::operator delete[](void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cOcdIrAdj::DTI)->memFree(p_addr);

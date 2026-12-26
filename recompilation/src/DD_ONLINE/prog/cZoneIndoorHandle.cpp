@@ -8,12 +8,14 @@
 #endif
 
 cZoneIndoorHandle::cZoneIndoorHandle() {
-    DDON_STUB("cZoneIndoorHandle::cZoneIndoorHandle")
-    /* stub */
+    for (u32 i = 0; i < 5; i++) {
+        mHandles.elems[i] = cZoneLayout::INVALID_HANDLE;
+    }
 }
 
-__attribute__((weak)) void cZoneIndoorHandle::clear() {
-    DDON_STUB("cZoneIndoorHandle::clear")
-    /* stub */
+void cZoneIndoorHandle::clear() {
+    for (u32 i = 0; i < 5; i++) {
+        mHandles.elems[i] = cZoneLayout::INVALID_HANDLE;
+    }
 }
 

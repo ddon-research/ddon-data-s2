@@ -20,6 +20,7 @@ class MtVector3;
 class cCamImpAnimTar;
 class cCamImpLock;
 class cCamImpMotTar;
+class cCamImpTarget;
 class uCamera;
 class uCameraGame;
 
@@ -50,6 +51,7 @@ class cCamInterporate<MtVector3> : public MtObject
     friend class cCamImpAnimTar;
     friend class cCamImpLock;
     friend class cCamImpMotTar;
+    friend class cCamImpTarget;
     friend class cCamInterAll;
     friend class uCameraGame;
 public:
@@ -111,6 +113,7 @@ class cCamInterporate<float> : public MtObject
     friend class cCamImpAnimTar;
     friend class cCamImpLock;
     friend class cCamImpMotTar;
+    friend class cCamImpTarget;
     friend class cCamInterAll;
     friend class uCameraGame;
 public:
@@ -161,8 +164,8 @@ public:
     static MyDTI DTI;
 };
 
-template <typename Type>
-class cCamInterporateTime : public cCamInterporate<Type>
+template <>
+class cCamInterporateTime<MtVector3> : public cCamInterporate<MtVector3>
 {
 public:
     class MyDTI;
@@ -187,10 +190,10 @@ public:
     static void operator delete(void* p_addr, u32 align);
     static void operator delete[](void* p_addr, u32 align);
     cCamInterporateTime();
-    virtual ~cCamInterporateTime() {}
-    void initializeTime(const Type& pos, const Type& velocity, f32 spring, f32 time, f32 nearlyZero);
-    const Type& interporateTime(const Type& targetPos, f32 time);
-    virtual void copy(const cCamInterporate<Type>* pParam);  // vtable slot 6
+    virtual ~cCamInterporateTime();
+    void initializeTime(const MtVector3& pos, const MtVector3& velocity, f32 spring, f32 time, f32 nearlyZero);
+    const MtVector3& interporateTime(const MtVector3& targetPos, f32 time);
+    virtual void copy(const cCamInterporate<MtVector3>* pParam);  // vtable slot 6
     bool endCheck();
     void end();
     bool isEnd() const;
@@ -200,7 +203,46 @@ private:
     f32 mTimeMax;  // offset: 0x40
     f32 mStartSpring;  // offset: 0x44
     f32 mNearlyZero;  // offset: 0x48
-    Type mDisplace;  // offset: 0x50
+    MtVector3 mDisplace;  // offset: 0x50
+public:
+    static MyDTI DTI;
+};
+
+template <>
+class cCamInterporateTime<float> : public cCamInterporate<float>
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    cCamInterporateTime();
+    virtual ~cCamInterporateTime();
+    virtual void copy(const cCamInterporate<float>* pParam);  // vtable slot 6
+    bool endCheck();
+private:
+    bool mIsEnd;  // offset: 0x18
+    f32 mTime;  // offset: 0x1c
+    f32 mTimeMax;  // offset: 0x20
+    f32 mStartSpring;  // offset: 0x24
+    f32 mNearlyZero;  // offset: 0x28
+    float mDisplace;  // offset: 0x2c
 public:
     static MyDTI DTI;
 };
@@ -478,12 +520,16 @@ public:
     static MyDTI DTI;
 };
 
+#include <math.h>
 inline void* cCamInterAll::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
 inline void* cCamInterporateAng::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline cCamInterporateAng::cCamInterporateAng() {
 }
 
 inline void* cCamInterporateAng3Time::operator new(size_t sz, void* p_addr) {
@@ -501,8 +547,14 @@ inline void* cCamInterporateRangeAng::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline cCamInterporateRangeAng::cCamInterporateRangeAng() {
+}
+
 inline void* cCamInterporateRangeF32::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline cCamInterporateRangeF32::cCamInterporateRangeF32() {
 }
 
 inline void* cCamInterporateVec3::operator new(size_t sz, void* p_addr) {
@@ -512,36 +564,200 @@ inline void* cCamInterporateVec3::operator new(size_t sz, void* p_addr) {
 inline cCamInterporateVec3::cCamInterporateVec3() {
 }
 
+inline cCamInterporate<MtVector3>::cCamInterporate() : mNow(0.0f), mVelocity(0.0f), mSpring(0.0f), mDamping(0.0f) {
+}
+
+inline void cCamInterporate<MtVector3>::initialize(const MtVector3& pos, const MtVector3& velocity, f32 spring) {
+    mNow = pos;
+    mVelocity = velocity;
+    mSpring = spring;
+}
+
+inline void cCamInterporate<MtVector3>::setNow(const MtVector3& vec) {
+    mNow = vec;
+}
+
+inline void cCamInterporate<MtVector3>::setVelocity(const MtVector3& vec) {
+    mVelocity = vec;
+}
+
+inline void cCamInterporate<MtVector3>::calcAngle(f32& outX, f32& outY, const MtVector3& vec) const {
+    // workaround
+    extern f32 clampRadian(f32) __asm__("_ZN8nDDOMath11clampRadianEf");
+    f32 dist = vec.length();
+    if (dist <= 1.1920929e-07f) {
+        outX = 0.0f;
+        outY = 0.0f;
+    } else {
+        outY = clampRadian(atan2f(vec.x, vec.z));
+        f32 f = vec.y / dist;
+        if (f <= -1.0f) {
+            outX = 1.57079637f;
+        } else if (f >= 1.0f) {
+            outX = -1.57079637f;
+        } else {
+            outX = clampRadian(acos(f) - 1.57079637f);
+        }
+    }
+}
+
+inline cCamInterporate<MtVector3>::~cCamInterporate() {
+}
+
+inline cCamInterporate<float>::cCamInterporate() {
+    this->mSpring = 0.0f;
+    this->mDamping = 0.0f;
+    this->mNow = 0.0f;
+    this->mVelocity = 0.0f;
+}
+
+inline void cCamInterporate<f32>::initialize(const float& pos, const float& velocity, f32 spring) {
+    mNow = pos;
+    mVelocity = velocity;
+    mSpring = spring;
+}
+
+inline const float& cCamInterporate<f32>::interporate(const float& targetPos, f32 rate) {
+    if (mSpring > 1.0f) {
+        mSpring = 1.0f;
+    }
+    mDamping = 2.0f * sqrt(mSpring);
+    if (mDamping > 1.0f) {
+        mDamping = 1.0f;
+    }
+    if (rate < 0.0f) {
+        mNow = targetPos;
+    } else {
+        while (rate > 0.0f) {
+            const f32 step = rate < 1.1f ? rate : 1.1f;
+            float vDisplace = calcDisplace(mNow, targetPos);
+            float vAccel = calcAccel(vDisplace, mVelocity);
+            vAccel *= step;
+            mVelocity *= step;
+            updateVelocity(vAccel);
+            updatePosition(mVelocity);
+            rate -= 1.1f;
+        }
+    }
+    return mNow;
+}
+
+inline void cCamInterporate<f32>::setNow(const float& vec) {
+    mNow = vec;
+}
+
+inline void cCamInterporate<f32>::setVelocity(const float& vec) {
+    mVelocity = vec;
+}
+
+inline cCamInterporate<float>::~cCamInterporate() {
+}
+
+inline cCamInterporateTime<MtVector3>::cCamInterporateTime() {
+    this->mIsEnd = true;
+    this->mTime = 0.0f;
+    this->mTimeMax = 0.0f;
+    this->mStartSpring = 0.0f;
+    this->mNearlyZero = 0.01f;
+}
+
+inline bool cCamInterporateTime<MtVector3>::isEnd() const {
+    return mIsEnd;
+}
+
+inline cCamInterporateTime<MtVector3>::~cCamInterporateTime() {
+}
+
+inline cCamInterporateTime<f32>::cCamInterporateTime() {
+    this->mIsEnd = true;
+    this->mTime = 0.0f;
+    this->mTimeMax = 0.0f;
+    this->mStartSpring = 0.0f;
+    this->mNearlyZero = 0.01f;
+}
+
+inline cCamInterporateTime<float>::~cCamInterporateTime() {
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
-template <typename Type>
-const MtDTI& cCamInterporateTime<Type>::getDTI() const {
-    return cCamInterporateTime<Type>::DTI;
+#include <math.h>
+inline cCamInterAll::cCamInterAll() : mIsEnd(true), mInterFrameNow(0.0f), mInterFrame(0.0f), mInitC(MtVector3::Zero), mInitT(MtVector3::Zero), mInitU(MtVector3::Zero), mInitF(0.0f) {
+}
+
+inline cCamInterporateAng3Time::cCamInterporateAng3Time() {
+    // unproven
+}
+
+inline void* cCamInterporateAng3Time::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cCamInterporateAng3Time::DTI)->memAlloc(sz, align, ::cCamInterporateAng3Time::DTI.getID());
+}
+
+inline bool cCamInterporateRange::calcAdjustElem(f32& target, f32 now, f32 range) const {
+    if (range <= 0.0f) {
+        return false;
+    }
+    f32 dist = target - now;
+    if (fabsf(dist) > range) {
+        if (dist < 0.0f) {
+            range = -range;
+        }
+        range = now + range;
+        dist = target - range;
+        target = now + dist;
+        return true;
+    }
+    target = now;
+    return true;
+}
+
+inline f32 cCamInterporateRangeF32::interporateRange(f32 targetPos, f32 radius, f32 rate) {
+    f32 dist = targetPos - mNow;
+    if (fabs(dist) > radius) {
+        if (dist < 0.0f) {
+            radius = -radius;
+        }
+        dist = mNow + radius;
+        dist = targetPos - dist;
+        targetPos = mNow + dist;
+    } else {
+        targetPos = mNow;
+    }
+    return interporate(targetPos, rate);
 }
 
 inline void* cCamInterAll::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cCamInterAll::DTI)->memAlloc(sz, align, ::cCamInterAll::DTI.::MtDTI::getID());
 }
 
-inline cCamInterAll::cCamInterAll() {
-    this->mIsEnd = true;
-    this->mInterFrameNow = 0.0f;
-    this->mInterFrame = 0.0f;
-    this->mInitC.x = ::MtVector3::Zero.x;
-    this->mInitC.y = ::MtVector3::Zero.y;
-    this->mInitC.z = ::MtVector3::Zero.z;
-    this->mInitC.pad_ = 0.0f;
-    this->mInitT.x = ::MtVector3::Zero.x;
-    this->mInitT.y = ::MtVector3::Zero.y;
-    this->mInitT.z = ::MtVector3::Zero.z;
-    this->mInitT.pad_ = 0.0f;
-    this->mInitU.x = ::MtVector3::Zero.x;
-    this->mInitU.y = ::MtVector3::Zero.y;
-    this->mInitU.z = ::MtVector3::Zero.z;
-    this->mInitU.pad_ = 0.0f;
-    this->mInitF = 0.0f;
+inline void cCamInterAll::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cCamInterAll::DTI)->memFree(p_addr);
+}
+
+inline void* cCamInterporate<MtVector3>::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cCamInterporate<MtVector3>::DTI)->memAlloc(sz, align, ::cCamInterporate<MtVector3>::DTI.::MtDTI::getID());
+}
+
+inline MtAllocator* cCamInterporate<float>::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cCamInterporate<float>::DTI);
+}
+
+inline void* cCamInterporate<float>::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cCamInterporate<float>::DTI)->memAlloc(sz, align, ::cCamInterporate<float>::DTI.::MtDTI::getID());
+}
+
+inline void* cCamInterporateAng::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cCamInterporateAng::DTI)->memAlloc(sz, align, ::cCamInterporateAng::DTI.::MtDTI::getID());
+}
+
+inline void cCamInterporateAng::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cCamInterporateAng::DTI)->memFree(p_addr);
+}
+
+inline void cCamInterporateAng3Time::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cCamInterporateAng3Time::DTI)->memFree(p_addr);
 }
 
 inline MtAllocator* cCamInterporateRange::getAllocator() {
@@ -554,6 +770,26 @@ inline void* cCamInterporateRange::operator new(size_t sz, u32 align) {
 
 inline MtAllocator* cCamInterporateRangeAng::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cCamInterporateRangeAng::DTI);
+}
+
+inline void* cCamInterporateRangeAng::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cCamInterporateRangeAng::DTI)->memAlloc(sz, align, ::cCamInterporateRangeAng::DTI.::MtDTI::getID());
+}
+
+inline void* cCamInterporateRangeF32::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cCamInterporateRangeF32::DTI)->memAlloc(sz, align, ::cCamInterporateRangeF32::DTI.::MtDTI::getID());
+}
+
+inline void cCamInterporateRangeF32::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cCamInterporateRangeF32::DTI)->memFree(p_addr);
+}
+
+inline void* cCamInterporateTime<MtVector3>::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cCamInterporateTime<MtVector3>::DTI)->memAlloc(sz, align, ::cCamInterporateTime<MtVector3>::DTI.::MtDTI::getID());
+}
+
+inline void* cCamInterporateTime<float>::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cCamInterporateTime<float>::DTI)->memAlloc(sz, align, ::cCamInterporateTime<float>::DTI.::MtDTI::getID());
 }
 
 inline MtAllocator* cCamInterporateVec3::getAllocator() {

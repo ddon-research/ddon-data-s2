@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIFreeGroupChat.h"
 #include "Protocol/PacketData/Community.h"
 #include "../../MT/MtAllocator.h"
@@ -18,6 +19,9 @@
 #include "cNetGameServer.h"
 #include "../../XFramework/cResource.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/sGUI.h"
@@ -36,8 +40,27 @@ const MtDTI& uGUIFreeGroupChat::getDTI() const {
     return uGUIFreeGroupChat::DTI;
 }
 
+uGUIFreeGroupChat::uGUIFreeGroupChat() : uGUIsMenuBase(0u, false) {
+    mpGUIRes = nullptr;
+    mpCtrl = nullptr;
+    mpVCtrl = nullptr;
+    mpHCtrl = nullptr;
+    mpPageCtrl = nullptr;
+    memset(&mGUIFreeGrpChatInst, 0, sizeof(mGUIFreeGrpChatInst));
+    memset(&mGUIFreeGrpChatObj, 0, sizeof(mGUIFreeGrpChatObj));
+    mCurrentPos = 0;
+    mProc = 0;
+    mpCommList = nullptr;
+    mIsListComplete = false;
+    mDispMode = DM_DEFAULT;
+    mPlInfoArray.setAutoDelete(true);
+    orBaseF(BASEF_AAM | BASEF_WINDOW);
+    setEndType(ENDTYPE_EXIT);
+    setArcTag(rArchiveListArray::convTagId("uGUIFreeGroupChat"), 0, false);
+    setOpenSE(36);
+}
+
 uGUIFreeGroupChat::~uGUIFreeGroupChat() {
-    // Approximate from the ELF
     if (mpGUIRes != nullptr) {
         mpGUIRes->release();
         mpGUIRes = nullptr;
@@ -82,17 +105,26 @@ void uGUIFreeGroupChat::move() {
     this->uGUIsMenuBase::move();
 }
 
-__attribute__((weak)) s32 uGUIFreeGroupChat::getSMenuCursorX() {
-    DDON_STUB("uGUIFreeGroupChat::getSMenuCursorX")
-    return {};
+s32 uGUIFreeGroupChat::getSMenuCursorX() {
+    return mpPageCtrl != nullptr ? mpPageCtrl->getCurrentPos() : DISABLE_IDX;
 }
 
-__attribute__((weak)) s32 uGUIFreeGroupChat::getSMenuCursorY() {
-    DDON_STUB("uGUIFreeGroupChat::getSMenuCursorY")
-    return {};
+s32 uGUIFreeGroupChat::getSMenuCursorY() {
+    if (mpVCtrl != nullptr && mpHCtrl != nullptr) {
+        if (mpVCtrl->getCurrentPos() < mpVCtrl->getItemNum() - 1) {
+            return mpVCtrl->getCurrentPos();
+        }
+        if (mBtn[0].isFocus()) {
+            return sMenu::getInstance()->mMenuGroupChatMemberList.getConvertCursorIdx(cMenuGroupChatMemberList::GROUP_CHAT_MEMBER_LIST_INVITE);
+        }
+        if (mBtn[1].isFocus()) {
+            return sMenu::getInstance()->mMenuGroupChatMemberList.getConvertCursorIdx(cMenuGroupChatMemberList::GROUP_CHAT_MEMBER_LIST_LEAVE);
+        }
+    }
+    return DISABLE_IDX;
 }
 
-__attribute__((weak)) void uGUIFreeGroupChat::updatePtr() {
+void uGUIFreeGroupChat::updatePtr() {
 }
 
 __attribute__((weak)) void uGUIFreeGroupChat::setupListInfo() {
@@ -136,7 +168,6 @@ void uGUIFreeGroupChat::updateExit() {
 }
 
 void uGUIFreeGroupChat::changeDisp() {
-    // Approximate from the ELF
     if (mDispMode != 0) {
         mGUIFreeGrpChatObj.msg_slct_union->setVisible(false);
         cGUIObjMessage* t0 = mGUIFreeGrpChatObj.msg_slct_lobby;
@@ -159,14 +190,82 @@ void uGUIFreeGroupChat::changeDisp() {
     }
 }
 
-__attribute__((weak)) void uGUIFreeGroupChat::moveInput() {
-    DDON_STUB("uGUIFreeGroupChat::moveInput")
-    /* stub */
+void uGUIFreeGroupChat::moveInput() {
+    if (sMenu::getInstance()->mMenuGroupChatMemberList.mMenuRno[cMenuGroupChatMemberList::GROUP_CHAT_MEMBER_LIST_RNO_BASE] != cMenuGroupChatMemberList::RNO_LIST) {
+        return;
+    }
+    mCloseBtn.execute();
+    if (!mIsListComplete) {
+        setInputEvent(INPUTEVENT_LIST_UPDATE);
+        return;
+    }
+    if (mpVCtrl->getCurrentPos() < mpVCtrl->getItemNum() - 1) {
+        if (mpPageCtrl != nullptr) {
+            mpPageCtrl->execute();
+        }
+    } else {
+        if (mpHCtrl != nullptr) {
+            mpHCtrl->execute();
+        }
+    }
+    if (mpVCtrl != nullptr) {
+        mpVCtrl->execute();
+    }
+    if (mpCtrl != nullptr) {
+        mpCtrl->execute();
+    }
+    mNumPager.execute();
 }
 
-__attribute__((weak)) void uGUIFreeGroupChat::moveEvent() {
-    DDON_STUB("uGUIFreeGroupChat::moveEvent")
-    /* stub */
+void uGUIFreeGroupChat::moveEvent() {
+    // Approximate from the ELF
+    if (static_cast<int>(getInputEvent()) <= 51) {
+        if (getInputEvent() != 4) {
+            if (getInputEvent() == 5) {
+                mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIFreeGroupChat::updateExit);
+            }
+        } else {
+            if (mpVCtrl != nullptr) {
+                mSlctCursor.setCtrlPos(mpVCtrl->getCurrentPos(), false);
+            }
+        }
+    } else {
+        if (static_cast<int>(getInputEvent()) <= 65) {
+            if ((getInputEvent() - 52u) <= 1u) {
+                updateList();
+            }
+        } else {
+            switch (getInputEvent() - 66u) {
+                case 0:
+                {
+                    if (mpVCtrl != nullptr) {
+                        mSlctCursor.setCtrlPos(mpVCtrl->getCurrentPos(), false);
+                    }
+                    break;
+                }
+                case 1:
+                {
+                    updateList();
+                    break;
+                }
+                case 3:
+                {
+                    mDispMode = (~mDispMode) & 1u;
+                    changeDisp();
+                    break;
+                }
+                case 4:
+                {
+                    updateList();
+                    break;
+                }
+                default:
+                {
+                    break;
+                }
+            }
+        }
+    }
 }
 
 u32 uGUIFreeGroupChat::evCtrlEnd(cControl::Message* msg) {
@@ -219,7 +318,11 @@ u32 uGUIFreeGroupChat::evCtrlBtnClick(cControl::Message* msg) {
     return 0;
 }
 
-__attribute__((weak)) MtObject* uGUIFreeGroupChat::MyDTI::newInstance() const {
+inline uGUIFreeGroupChat::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIFreeGroupChat::MyDTI uGUIFreeGroupChat::DTI("uGUIFreeGroupChat", &::uGUIsMenuBase::DTI, 4240ul, 0u, 0u);
+
+MtObject* uGUIFreeGroupChat::MyDTI::newInstance() const {
     return new (16u) uGUIFreeGroupChat;
 }
 
@@ -231,9 +334,8 @@ inline uGUIFreeGroupChat::cPlInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, 
 
 uGUIFreeGroupChat::cPlInfo::MyDTI uGUIFreeGroupChat::cPlInfo::DTI("uGUIFreeGroupChat::cPlInfo", &::MtObject::DTI, 848ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIFreeGroupChat::cPlInfo::MyDTI::newInstance() const {
-    DDON_STUB("uGUIFreeGroupChat::cPlInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIFreeGroupChat::cPlInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIFreeGroupChat::cPlInfo;
 }
 
 template MtTypedArray<uGUIFreeGroupChat::cPlInfo>::~MtTypedArray();

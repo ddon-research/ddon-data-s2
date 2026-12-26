@@ -43,8 +43,7 @@ MT_CTSTR rStageCustomParts::getExt() const {
     return "scp";
 }
 
-__attribute__((weak)) void rStageCustomParts::destruct() {
-    // Approximate from the ELF
+void rStageCustomParts::destruct() {
     if (mArrayInfoNum != 0) {
         for (unsigned int i0_3 = 0;;) {
             mpArrayInfo[i0_3].~Info();
@@ -73,7 +72,7 @@ __attribute__((weak)) void rStageCustomParts::destruct() {
     mArrayFilterNum = 0;
 }
 
-__attribute__((weak)) bool rStageCustomParts::load(MtStream& in) {
+bool rStageCustomParts::load(MtStream& in) {
     MtDataReader r(in, 4096u);
     if (r.readU32() != 0x706373u) {
         return false;
@@ -109,7 +108,6 @@ __attribute__((weak)) bool rStageCustomParts::load(MtStream& in) {
 }
 
 bool rStageCustomParts::save(MtStream& out) {
-    // Approximate from the ELF
     MtDataWriter w(out, 4096u, 4096u);
     w.MtDataWriter::writeU32(0x706373u);
     w.MtDataWriter::writeU32(17u);
@@ -182,7 +180,6 @@ MT_CTSTR rStageCustomParts::getFilterName(u32 index) {
 }
 
 rStageCustomParts::Info* rStageCustomParts::searchInfo(u32 areaNo) const {
-    // Approximate from the ELF
     if (getInfoNum() != 0) {
         for (unsigned int i0_3 = 0;;) {
             if (getInfo(i0_3)->mAreaNo == areaNo) {
@@ -198,10 +195,6 @@ rStageCustomParts::Info* rStageCustomParts::searchInfo(u32 areaNo) const {
     }
     return nullptr;
 }
-
-inline rStageCustomParts::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rStageCustomParts::MyDTI rStageCustomParts::DTI("rStageCustomParts", &::cResource::DTI, 160ul, 0u, 0u);
 
 MtObject* rStageCustomParts::MyDTI::newInstance() const {
     return new (16u) rStageCustomParts;
@@ -227,10 +220,6 @@ bool rStageCustomParts::Param::save(MtDataWriter& w) {
     nDDOIO::writeData(w, mOffsetY);
     return true;
 }
-
-inline rStageCustomParts::Param::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rStageCustomParts::Param::MyDTI rStageCustomParts::Param::DTI("rStageCustomParts::Param", &::MtObject::DTI, 16ul, 0u, 0u);
 
 MtObject* rStageCustomParts::Param::MyDTI::newInstance() const {
     return new (16u) rStageCustomParts::Param;
@@ -285,7 +274,7 @@ MtUI* rStageCustomParts::Info::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-__attribute__((weak)) bool rStageCustomParts::Info::load(MtDataReader& r) {
+bool rStageCustomParts::Info::load(MtDataReader& r) {
     r.readString(mModel, 64u);
     for (u32 i = 0; i < 3; i++) {
         r.readString(mScrSbc[i], 64u);
@@ -317,7 +306,7 @@ __attribute__((weak)) bool rStageCustomParts::Info::load(MtDataReader& r) {
     return true;
 }
 
-__attribute__((weak)) bool rStageCustomParts::Info::save(MtDataWriter& w) {
+bool rStageCustomParts::Info::save(MtDataWriter& w) {
     w.writeString(&mModel[0]);
     w.writeString(&mScrSbc[0][0]);
     w.writeString(&mEffSbc[0][0]);
@@ -390,29 +379,27 @@ void rStageCustomParts::Info::setModelName(const MtString& name) {
 static auto ddon_emit_0x01ab2cd0 __attribute__((used)) = &rStageCustomParts::Info::getModelName;
 
 void rStageCustomParts::Info::setScrSbcName(const MtString& name, u32 idx) {
-    snprintf(reinterpret_cast<char*>(mScrSbc[idx]), 64ul, "%s", name.ptr());
+    snprintf(&mScrSbc[idx][0], 64ul, "%s", name.ptr());
 }
 
-__attribute__((weak)) MT_CTSTR rStageCustomParts::Info::getScrSbcName(u32 idx) const {
-    DDON_STUB("rStageCustomParts::Info::getScrSbcName")
-    return {};
+MT_CTSTR rStageCustomParts::Info::getScrSbcName(u32 idx) const {
+    return &mScrSbc[idx][0];
 }
 
-__attribute__((weak)) void rStageCustomParts::Info::setScrSbcNameNum(u32) {
+void rStageCustomParts::Info::setScrSbcNameNum(u32) {
 }
 
 static auto ddon_emit_0x01ab2cf0 __attribute__((used)) = &rStageCustomParts::Info::getScrSbcNameNum;
 
 void rStageCustomParts::Info::setEffSbcName(const MtString& name, u32 idx) {
-    snprintf(reinterpret_cast<char*>(mEffSbc[idx]), 64ul, "%s", name.ptr());
+    snprintf(&mEffSbc[idx][0], 64ul, "%s", name.ptr());
 }
 
-__attribute__((weak)) MT_CTSTR rStageCustomParts::Info::getEffSbcName(u32 idx) const {
-    DDON_STUB("rStageCustomParts::Info::getEffSbcName")
-    return {};
+MT_CTSTR rStageCustomParts::Info::getEffSbcName(u32 idx) const {
+    return &mEffSbc[idx][0];
 }
 
-__attribute__((weak)) void rStageCustomParts::Info::setEffSbcNameNum(u32) {
+void rStageCustomParts::Info::setEffSbcNameNum(u32) {
 }
 
 static auto ddon_emit_0x01ab2d20 __attribute__((used)) = &rStageCustomParts::Info::getEffSbcNameNum;
@@ -448,10 +435,6 @@ u64 rStageCustomParts::Info::getZoneUnitCtrl(ZONE_UNIT_CTRL_TYPE type) const {
         return 0;
     }
 }
-
-inline rStageCustomParts::Info::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rStageCustomParts::Info::MyDTI rStageCustomParts::Info::DTI("rStageCustomParts::Info", &::MtObject::DTI, 832ul, 0u, 0u);
 
 MtObject* rStageCustomParts::Info::MyDTI::newInstance() const {
     return new (16u) rStageCustomParts::Info;
@@ -489,11 +472,23 @@ void rStageCustomParts::Filter::setFilterName(const MtString& name) {
 
 static auto ddon_emit_0x01ab2d90 __attribute__((used)) = &rStageCustomParts::Filter::getFilterName;
 
+MtObject* rStageCustomParts::Filter::MyDTI::newInstance() const {
+    return new (16u) rStageCustomParts::Filter;
+}
+
+inline rStageCustomParts::Info::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rStageCustomParts::Info::MyDTI rStageCustomParts::Info::DTI("rStageCustomParts::Info", &::MtObject::DTI, 832ul, 0u, 0u);
+
 inline rStageCustomParts::Filter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 rStageCustomParts::Filter::MyDTI rStageCustomParts::Filter::DTI("rStageCustomParts::Filter", &::MtObject::DTI, 72ul, 0u, 0u);
 
-MtObject* rStageCustomParts::Filter::MyDTI::newInstance() const {
-    return new (16u) rStageCustomParts::Filter;
-}
+inline rStageCustomParts::Param::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rStageCustomParts::Param::MyDTI rStageCustomParts::Param::DTI("rStageCustomParts::Param", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline rStageCustomParts::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rStageCustomParts::MyDTI rStageCustomParts::DTI("rStageCustomParts", &::cResource::DTI, 160ul, 0u, 0u);
 

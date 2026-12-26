@@ -20,10 +20,6 @@ void cQuestSequence::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mQstId", &mQstId, 0u, 0u);
 }
 
-inline cQuestSequence::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cQuestSequence::MyDTI cQuestSequence::DTI("cQuestSequence", &::MtObject::DTI, 16ul, 0u, 0u);
-
 MtObject* cQuestSequence::MyDTI::newInstance() const {
     return new (16u) cQuestSequence;
 }
@@ -33,7 +29,6 @@ const MtDTI& rQuestSequenceList::getDTI() const {
 }
 
 rQuestSequenceList::~rQuestSequenceList() {
-    // Approximate from the ELF
 }
 
 bool rQuestSequenceList::loadData(MtDataReader& r, cQuestSequence* pData) {
@@ -56,25 +51,27 @@ u32 rQuestSequenceList::getDataVersion() const {
     return 256;
 }
 
+MtObject* rQuestSequenceList::MyDTI::newInstance() const {
+    return new (16u) rQuestSequenceList;
+}
+
 inline rQuestSequenceList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 rQuestSequenceList::MyDTI rQuestSequenceList::DTI("rQuestSequenceList", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
-MtObject* rQuestSequenceList::MyDTI::newInstance() const {
-    return new (16u) rQuestSequenceList;
-}
+inline cQuestSequence::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cQuestSequence::MyDTI cQuestSequence::DTI("cQuestSequence", &::MtObject::DTI, 16ul, 0u, 0u);
 
 template cQuestSequence* rTbl2<cQuestSequence>::getData(unsigned int);
 
 template bool rTbl2<cQuestSequence>::load(MtStream&);
 
-// Approximate from the ELF
 template bool rTbl2<cQuestSequence>::loadCore(MtDataReader&);
 
 template const cQuestSequence* rTbl2<cQuestSequence>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cQuestSequence>::getDataNum() const;
 
-// Approximate from the ELF
 template rTbl2<cQuestSequence>::~rTbl2();
 

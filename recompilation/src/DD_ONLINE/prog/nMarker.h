@@ -51,6 +51,7 @@ namespace nMarker {
         class cVector3 : public ::MtObject
         {
             friend class nMarker::cMarkerInfo;
+            friend class nMarker::cWarpMarkerInfo;
         public:
             class MyDTI;
         public:
@@ -318,6 +319,13 @@ inline nMarker::cWarpMarkerInfoStage::cTargetInfo::cTargetInfo() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline nMarker::cMarkerInfo::cCtrlFlag::cCtrlFlag(u32 questId, u32 flagNo) : mQuestId(questId), mFlagNo(flagNo) {
+}
+
+inline const MtVector3& nMarker::cMarkerInfo::cVector3::getVector3() const {
+    return mRealPos;
+}
 
 inline MtAllocator* nMarker::cMarkerInfo::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nMarker::cMarkerInfo::DTI);

@@ -22,6 +22,7 @@ class cNetGameServer;
 class rGUIMessage;
 class rTexture;
 class rTextureJpeg;
+class uGUIPhotoUpload;
 
 // Declarations
 class sScreenShot;
@@ -41,6 +42,7 @@ using u8 = unsigned char;
 class sScreenShot : public cSystem
 {
     friend class cNetGameServer;
+    friend class uGUIPhotoUpload;
 public:
     enum
     {
@@ -259,6 +261,10 @@ inline bool sScreenShot::isRequest() {
     return this->mIsSShotReq;
 }
 
+inline bool sScreenShot::isCreateScreenShotTexture() {
+    return this->mReqDeleteScreenShot;
+}
+
 inline s32 sScreenShot::getShotStageNo() {
     return this->mShotStageNo;
 }
@@ -273,10 +279,45 @@ inline void sScreenShot::setGetAuthAddr(bool flg) {
 
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
+#include "../../MT/MtMemory.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline void sScreenShot::finishScreenShot() {
+    if (!mIsSetup) {
+        return;
+    }
+    releaseJpg();
+    mIsSetup = false;
+}
+
+inline void sScreenShot::releaseJpg() {
+    if (mpJpg != nullptr) {
+        MtMemory::getAllocator(7u)->memFree(mpJpg);
+    }
+    mpJpg = nullptr;
+    mJpg_size = 0;
+}
+
+inline void sScreenShot::releaseScreenShot() {
+    if (mpScreenShotJpg != nullptr) {
+        getAllocator()->memFree(mpScreenShotJpg);
+    }
+    mpScreenShotJpg = nullptr;
+    mScreenShotJpgSize = 0;
+}
 
 inline void sScreenShot::setAuthAddrReqSucces(bool flg) {
     mIsAuthAddrReqSucces = flg;
+}
+
+inline sScreenShot::HttpResult::HttpResult() {
+    clear();
+}
+
+inline void sScreenShot::HttpResult::clear() {
+    mIsError = false;
+    MtMemory::clear(mResultBuf, sizeof(mResultBuf));
+    mResultSize = 0;
 }
 
 inline MtAllocator* sScreenShot::getAllocator() {

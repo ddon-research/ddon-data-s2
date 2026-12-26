@@ -688,6 +688,13 @@ inline void* uGUIArisenCard::cScrollHistoryInfoList::operator new(size_t sz, voi
 #include "../../MT/MtMemoryAllocator.h"
 #include "uGUIPopDetail01.h"
 
+inline uGUIArisenCard::cScrollHistoryInfoList::cScrollHistoryInfoList() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f), mType(0), mIndex(0), mTime(0) {
+}
+
+inline void* uGUIArisenCard::cScrollHistoryInfoList::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIArisenCard::cScrollHistoryInfoList::DTI)->memAlloc(sz, align, ::uGUIArisenCard::cScrollHistoryInfoList::DTI.::MtDTI::getID());
+}
+
 inline MtAllocator* uGUIArisenCard::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIArisenCard::DTI);
 }
@@ -749,4 +756,8 @@ inline void* uGUIArisenCard::cScrollAbilityList::operator new(size_t sz, u32 ali
 
 inline void uGUIArisenCard::cScrollAbilityList::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIArisenCard::cScrollAbilityList::DTI)->memFree(p_addr);
+}
+
+inline void uGUIArisenCard::cScrollHistoryInfoList::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uGUIArisenCard::cScrollHistoryInfoList::DTI)->memFree(p_addr);
 }

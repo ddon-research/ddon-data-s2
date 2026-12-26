@@ -25,7 +25,6 @@ MT_CTSTR rCycleQuestInfo::getExt() const {
 }
 
 rCycleQuestInfo::~rCycleQuestInfo() {
-    // Approximate from the ELF
     if (mCycleQuestInfo.mLength != 0) {
         u32 v0_0 = mCycleQuestInfo.mLength;
         unsigned int i0_3 = 0;
@@ -58,7 +57,6 @@ void rCycleQuestInfo::createProperty(MtPropertyList& s) {
 }
 
 bool rCycleQuestInfo::save(MtStream& out) {
-    // Approximate from the ELF
     MtDataWriter w(out, 4096u, 4096u);
     (&w)->writeU32(0x495143u);
     (&w)->writeU32(2u);
@@ -98,7 +96,6 @@ const MtDTI& rCycleQuestInfo::cCycleQuestInfo::getDTI() const {
 }
 
 rCycleQuestInfo::cCycleQuestInfo::~cCycleQuestInfo() {
-    // Approximate from the ELF
     if (mSituationInfo.mLength != 0) {
         u32 v0_0 = mSituationInfo.mLength;
         unsigned int i0_3 = 0;
@@ -138,8 +135,7 @@ void rCycleQuestInfo::cCycleQuestInfo::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mGatherStartPos", &mGatherStartPos, 0u, 0u);
 }
 
-__attribute__((weak)) bool rCycleQuestInfo::cCycleQuestInfo::save(MtDataWriter& w) {
-    // Approximate from the ELF
+bool rCycleQuestInfo::cCycleQuestInfo::save(MtDataWriter& w) {
     w.writeU32(mCycleNo);
     w.writeU32(mCycleSubNo);
     w.writeU32(mContentNameIdx);

@@ -260,12 +260,22 @@ inline void* cAIUserProcess::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline cAIUserProcess::~cAIUserProcess() {
+}
+
 inline void* cAIUserProcessCallback::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline cAIUserProcessCallback::~cAIUserProcessCallback() {
+}
+
 inline void* cAIUserProcessContainer::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline cAIUserProcessContainer::~cAIUserProcessContainer() {
+    eraseProcessAll();
 }
 
 inline void* cAIUserProcessReference::operator new(size_t sz, void* p_addr) {
@@ -275,9 +285,42 @@ inline void* cAIUserProcessReference::operator new(size_t sz, void* p_addr) {
 inline cAIUserProcessReference::cAIUserProcessReference() {
 }
 
+inline cAIUserProcessReference::~cAIUserProcessReference() {
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline cAIUserProcess::cAIUserProcess(MT_CTSTR n, const MtDTI* pOwnerDTI, const MtDTI* pParamDTI) : mName(n) {
+    mpOwnerDTI = pOwnerDTI;
+    mpParamDTI = pParamDTI;
+    mpPrev = nullptr;
+    mpNext = nullptr;
+}
+
+inline const MtDTI* cAIUserProcess::getOwnerDTI() {
+    return mpOwnerDTI;
+}
+
+inline cAIUserProcessCallback::cAIUserProcessCallback(MT_CTSTR n, const MtDTI* pOwnerDTI, cAIUserProcessCallback::CALLBACK_FUNC pfunc, const MtDTI* pParamDTI) : cAIUserProcess(nullptr, nullptr, nullptr) {
+    // unproven
+    mpFunc = pfunc;
+    mName = n;
+    mpOwnerDTI = pOwnerDTI;
+    mpParamDTI = pParamDTI;
+}
+
+inline cAIUserProcessContainer::cAIUserProcessContainer(MT_CTSTR n) : mName(n) {
+    mpProcessListTop = nullptr;
+    mpProcessListBottom = nullptr;
+    mpPrev = nullptr;
+    mpNext = nullptr;
+}
+
+inline void cAIUserProcessContainer::setName(MT_CTSTR n) {
+    mName = n;
+}
 
 inline void cAICopiableParameter::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cAICopiableParameter::DTI)->memFree(p_addr);
@@ -289,6 +332,10 @@ inline void cAIUserProcess::operator delete(void* p_addr) {
 
 inline void cAIUserProcessCallback::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cAIUserProcessCallback::DTI)->memFree(p_addr);
+}
+
+inline void cAIUserProcessContainer::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cAIUserProcessContainer::DTI)->memFree(p_addr);
 }
 
 inline void* cAIUserProcessReference::operator new(size_t sz, u32 align) {

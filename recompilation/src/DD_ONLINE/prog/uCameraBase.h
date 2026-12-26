@@ -20,6 +20,7 @@ class MtSphere;
 class MtUI;
 class MtVector3;
 class MtVector4;
+class cCamImpBase;
 class cDraw;
 class cQuakeParam;
 namespace nFsm { class cCameraCtrl; }
@@ -318,6 +319,7 @@ public:
 
 class uCameraBase : public uCamera
 {
+    friend class cCamImpBase;
     friend class cQuakeParam;
     friend class nFsm::cCameraCtrl;
     friend class sCameraExt;
@@ -456,6 +458,22 @@ inline bool uCameraBase::isInitial() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline cCameraQuake::cCameraQuake() {
+    cCameraQuake::init();
+}
+
+inline void* cCameraQuake::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cCameraQuake::DTI)->memAlloc(sz, align, ::cCameraQuake::DTI.::MtDTI::getID());
+}
+
+inline f32 uCameraBase::getAngleY() {
+    return calcAngleY(mTargetPos - mCameraPos);
+}
+
+inline void uCameraBase::setQuake(uintptr taskNo, f32 headTime, f32 mainTime, f32 tailTime, const MtVector3& magnitude, const MtVector3& pos, f32 radius, f32 spread, f32 damping, f32 period, f32 roll, f32 balance, bool bAsync, f32 cam1QuakeTime, f32 tar1QuakeTime, f32 roll1QuakeTime, f32 randDrop, cCameraQuake::EASE_TYPE headCurve, cCameraQuake::EASE_TYPE tailCurve) {
+    mQuake.set(taskNo, headTime, mainTime, tailTime, magnitude, pos, radius, spread, damping, period, cam1QuakeTime, tar1QuakeTime, roll1QuakeTime, randDrop, headCurve, tailCurve, roll, balance, bAsync);
+}
 
 inline void* cCameraInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cCameraInfo::DTI)->memAlloc(sz, align, ::cCameraInfo::DTI.::MtDTI::getID());

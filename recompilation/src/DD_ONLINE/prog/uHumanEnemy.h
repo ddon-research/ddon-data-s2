@@ -28,6 +28,7 @@ class rHumanEnemyParam;
 class rMotionList;
 class rParentRegionStatusParam;
 class rShlParamList;
+class sControlManager;
 
 // Declarations
 class uHumanEnemy;
@@ -42,6 +43,7 @@ using u32 = unsigned int;
 
 class uHumanEnemy : public uHuman
 {
+    friend class sControlManager;
 public:
     class MyDTI;
 public:
@@ -158,8 +160,16 @@ inline void uHumanEnemy::setStartThinkTbl(u32 no) {
     this->mThinkTbl_Select = no;
 }
 
+inline nEnemy::ENEMY_ID uHumanEnemy::getEnemyEnumID() const {
+    return this->mEnemyResID;
+}
+
 inline void uHumanEnemy::disableMontageRandom() {
     this->mIsMontageRandom = false;
+}
+
+inline bool uHumanEnemy::isMontageRandom() const {
+    return this->mIsMontageRandom;
 }
 
 inline cpErosionEnemySmall* uHumanEnemy::getErosionEnemySmall() const {
@@ -169,6 +179,41 @@ inline cpErosionEnemySmall* uHumanEnemy::getErosionEnemySmall() const {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline MtAllocator* uHumanEnemy::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uHumanEnemy::DTI);
+}
+
+inline void* uHumanEnemy::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uHumanEnemy::DTI.getID());
+}
+
+inline uHumanEnemy::uHumanEnemy() {
+    mIsHumanEnemy = true;
+    mEnemyID = 0xffffffffu;
+    mEnemyResID = static_cast<nEnemy::ENEMY_ID>(-1);
+    mThinkMode = 0;
+    mShieldStagger = 0;
+    mThinkTbl_Select = 0;
+    mpEmEffect = nullptr;
+    mpDamageNode = nullptr;
+    mprHumanEnemyParam = nullptr;
+    mIsMontageRandom = true;
+    mprHmEmComMotion = nullptr;
+    mprHmEmAtkMotion = nullptr;
+    mprHmEmShlParamList = nullptr;
+    mprHmEmPRegion = nullptr;
+    mprHmEmCRegion = nullptr;
+    mIsBloodOrbEff = false;
+    mHmEmWepAtk = 0.0f;
+    mHmEmWepMAtk = 0.0f;
+    mGuardCounterCnt = 0;
+    mShrinkCnt = 0;
+    mResetAtkCnt = 0;
+    mResetActNo = 0;
+    mShrinkCntResetTimer = 0.0f;
+    mpErosionEnemySmall = nullptr;
+}
 
 inline void uHumanEnemy::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uHumanEnemy::DTI)->memFree(p_addr);

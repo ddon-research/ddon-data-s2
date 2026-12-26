@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "cQuestResourceManager.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -15,6 +16,7 @@
 #include "cQuestTask.h"
 #include "../../XFramework/cResource.h"
 #include "cTalkMsgData.h"
+#include "../../generated/shared/nGUIExt.constants.h"
 #include "nQuest.h"
 #include "rArchiveListArray.h"
 #include "rCycleQuestInfo.h"
@@ -53,9 +55,12 @@ __attribute__((weak)) MT_CTSTR cQuestResourceManager::getRewardBoxQuestName(nQue
     return {};
 }
 
-__attribute__((weak)) MT_CTSTR cQuestResourceManager::getOrderMsg(nQuest::QUEST_ID questId) const {
-    DDON_STUB("cQuestResourceManager::getOrderMsg")
-    return {};
+MT_CTSTR cQuestResourceManager::getOrderMsg(nQuest::QUEST_ID questId) const {
+    cQuestResource* pRes = getQuestResource(questId);
+    if (pRes == nullptr) {
+        return "";
+    }
+    return pRes->getOrderMsg();
 }
 
 __attribute__((weak)) MT_CTSTR cQuestResourceManager::getPurposeMsg(nQuest::QUEST_ID questId, s32 purposeNo) const {
@@ -88,24 +93,57 @@ __attribute__((weak)) MT_CTSTR cQuestResourceManager::getCycleContentsDetailMsg(
     return {};
 }
 
-__attribute__((weak)) cTalkMsgData* cQuestResourceManager::getMessageData(nQuest::QUEST_ID questId) const {
-    DDON_STUB("cQuestResourceManager::getMessageData")
-    return nullptr;
+cTalkMsgData* cQuestResourceManager::getMessageData(nQuest::QUEST_ID questId) const {
+    cQuestResource* pRes = getQuestResource(questId);
+    if (pRes == nullptr) {
+        return nullptr;
+    }
+    return pRes->getMessageData();
 }
 
-__attribute__((weak)) cTalkMsgData* cQuestResourceManager::getExmineData(nQuest::QUEST_ID questId) const {
-    DDON_STUB("cQuestResourceManager::getExmineData")
-    return nullptr;
+cTalkMsgData* cQuestResourceManager::getExmineData(nQuest::QUEST_ID questId) const {
+    cQuestResource* pRes = getQuestResource(questId);
+    if (pRes == nullptr) {
+        return nullptr;
+    }
+    return pRes->getExmineData();
 }
 
-__attribute__((weak)) rPawnQuestTalk* cQuestResourceManager::getPawnQuestTalk(nQuest::QUEST_ID questId) const {
-    DDON_STUB("cQuestResourceManager::getPawnQuestTalk")
-    return nullptr;
+rPawnQuestTalk* cQuestResourceManager::getPawnQuestTalk(nQuest::QUEST_ID questId) const {
+    cQuestResource* pRes = getQuestResource(questId);
+    if (pRes == nullptr) {
+        return nullptr;
+    }
+    return pRes->getPawnQuestTalk();
 }
 
-__attribute__((weak)) u32 cQuestResourceManager::getQuestSequence(nQuest::QUEST_ID questId) const {
-    DDON_STUB("cQuestResourceManager::getQuestSequence")
-    return {};
+u32 cQuestResourceManager::getQuestSequence(nQuest::QUEST_ID questId) const {
+    u32 b2_0;
+    if (mpQuestSequence == nullptr) {
+        b2_0 = 0;
+    } else {
+        const u32 num = mpQuestSequence->getDataNum();
+        if (num == 0) {
+            b2_0 = 0;
+        } else {
+            for (unsigned int i0_3 = 0;;) {
+                cQuestSequence* pSeq = mpQuestSequence->getData(i0_3);
+                u32 t0 = pSeq->mQstId;
+                if (t0 != questId.nQuest::QUEST_ID::operator unsigned int()) {
+                    if ((i0_3 + 1u) < num) {
+                        i0_3 += 1u;
+                    } else {
+                        break;
+                    }
+                } else {
+                    b2_0 = pSeq->mSeqNo;
+                    return b2_0;
+                }
+            }
+            b2_0 = 0;
+        }
+    }
+    return b2_0;
 }
 
 MT_CTSTR cQuestResourceManager::getOrderCondition(u32 Idx) const {
@@ -127,7 +165,6 @@ MT_CTSTR cQuestResourceManager::getLightQuestPurpose(u32 Idx) const {
 }
 
 cJobMasterCtrl* cQuestResourceManager::getJobMasterCtrlData(u32 JobId) const {
-    // Approximate from the ELF
     cJobMasterCtrl* v2_8;
     if (mpJobMasterCtrl == nullptr) {
         v2_8 = nullptr;
@@ -161,13 +198,15 @@ u32 cQuestResourceManager::getJobTutorialQuestNum() const {
     }
 }
 
-__attribute__((weak)) nQuest::QUEST_ID cQuestResourceManager::getJobTutorialQuestId(u32 idx) const {
-    DDON_STUB("cQuestResourceManager::getJobTutorialQuestId")
-    __builtin_unreachable();
+nQuest::QUEST_ID cQuestResourceManager::getJobTutorialQuestId(u32 idx) const {
+    if (mpJobTutoQuestList != nullptr) {
+        return mpJobTutoQuestList->getJobTutorialQuestId(idx);
+    } else {
+        return nQuest::INVALID_QUEST_ID;
+    }
 }
 
 MT_CTSTR cQuestResourceManager::getCycleContentsName(u32 ContentType, u32 ContentSubType) {
-    // Approximate from the ELF
     if (mpCycleQuestInfo != nullptr) {
         u32 v0_2 = mpCycleQuestInfo->mCycleQuestInfo.mLength;
         if (v0_2 != 0) {
@@ -228,7 +267,6 @@ MT_CTSTR cQuestResourceManager::getCycleContentsName(u32 ContentType, u32 Conten
 }
 
 MT_CTSTR cQuestResourceManager::getCycleContentsInfo(u32 ContentType, u32 ContentSubType) {
-    // Approximate from the ELF
     if (mpCycleQuestInfo != nullptr) {
         u32 v0_2 = mpCycleQuestInfo->mCycleQuestInfo.mLength;
         if (v0_2 != 0) {
@@ -236,16 +274,15 @@ MT_CTSTR cQuestResourceManager::getCycleContentsInfo(u32 ContentType, u32 Conten
             unsigned int i0_0 = 0;
             unsigned int i3_0;
             for (;;) {
-                MtObject* v1_1 = v0_3[static_cast<int>(i0_0)];
-                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v1_1) + 8)) == ContentType) {
-                    if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v1_1) + 12)) == ContentSubType) {
-                        if (v1_1 != nullptr) {
+                rCycleQuestInfo::cCycleQuestInfo* pInfo = static_cast<rCycleQuestInfo::cCycleQuestInfo*>(v0_3[static_cast<int>(i0_0)]);
+                if (pInfo->mCycleNo == ContentType) {
+                    if (pInfo->mCycleSubNo == ContentSubType) {
+                        if (pInfo != nullptr) {
                             u32 v2_3 = mContentResource.mLength;
                             if (v2_3 == 0) {
                                 break;
                             } else {
-                                rCycleQuestInfo::cCycleQuestInfo* pInfo = static_cast<rCycleQuestInfo::cCycleQuestInfo*>(v1_1);
-                                unsigned int v3_3 = pInfo->mContentInfoIdx;
+                                u32 v3_3 = pInfo->mContentInfoIdx;
                                 MtObject* * v3_2 = mContentResource.mpArray;
                                 i3_0 = 0;
                                 for (;;) {
@@ -290,7 +327,6 @@ MT_CTSTR cQuestResourceManager::getCycleContentsInfo(u32 ContentType, u32 Conten
 }
 
 MT_CTSTR cQuestResourceManager::getCycleContentsOrderPlace(u32 ContentType, u32 ContentSubType) {
-    // Approximate from the ELF
     if (mpCycleQuestInfo != nullptr) {
         u32 v0_2 = mpCycleQuestInfo->mCycleQuestInfo.mLength;
         if (v0_2 != 0) {
@@ -351,7 +387,6 @@ MT_CTSTR cQuestResourceManager::getCycleContentsOrderPlace(u32 ContentType, u32 
 }
 
 u32 cQuestResourceManager::getCycleContentsGatherStageNo(u32 ContentType, u32 ContentSubType) {
-    // Approximate from the ELF
     unsigned int v3_0;
     if (mpCycleQuestInfo == nullptr) {
         v3_0 = 0;
@@ -362,12 +397,13 @@ u32 cQuestResourceManager::getCycleContentsGatherStageNo(u32 ContentType, u32 Co
         } else {
             MtObject* * v0_3 = mpCycleQuestInfo->mCycleQuestInfo.getBuffer();
             for (unsigned int i0_0 = 0;;) {
-                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_3[static_cast<int>(i0_0)]) + 8)) == ContentType) {
-                    if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_3[static_cast<int>(i0_0)]) + 12)) == ContentSubType) {
-                        if (v0_3[static_cast<int>(i0_0)] == nullptr) {
+                rCycleQuestInfo::cCycleQuestInfo* pInfo = static_cast<rCycleQuestInfo::cCycleQuestInfo*>(v0_3[static_cast<int>(i0_0)]);
+                if (pInfo->mCycleNo == ContentType) {
+                    if (pInfo->mCycleSubNo == ContentSubType) {
+                        if (pInfo == nullptr) {
                             v3_0 = 0;
                         } else {
-                            v3_0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_3[static_cast<int>(i0_0)]) + 68);
+                            v3_0 = pInfo->mGatherStageNo;
                         }
                         return v3_0;
                     }
@@ -385,7 +421,6 @@ u32 cQuestResourceManager::getCycleContentsGatherStageNo(u32 ContentType, u32 Co
 }
 
 u32 cQuestResourceManager::getCycleContentsGatherStartPos(u32 ContentType, u32 ContentSubType) {
-    // Approximate from the ELF
     unsigned int v3_0;
     if (mpCycleQuestInfo == nullptr) {
         v3_0 = 0;
@@ -419,7 +454,6 @@ u32 cQuestResourceManager::getCycleContentsGatherStartPos(u32 ContentType, u32 C
 }
 
 u32 cQuestResourceManager::getCycleContentsGatherNpcId(u32 ContentType, u32 ContentSubType) {
-    // Approximate from the ELF
     unsigned int v3_0;
     if (mpCycleQuestInfo == nullptr) {
         v3_0 = 0;
@@ -453,7 +487,6 @@ u32 cQuestResourceManager::getCycleContentsGatherNpcId(u32 ContentType, u32 Cont
 }
 
 u32 cQuestResourceManager::getCycleContentsCategory(u32 NpcId) {
-    // Approximate from the ELF
     unsigned int v2_0;
     if (mpCycleQuestInfo == nullptr) {
         v2_0 = 0;
@@ -482,7 +515,6 @@ u32 cQuestResourceManager::getCycleContentsCategory(u32 NpcId) {
 }
 
 u32 cQuestResourceManager::getCycleContentsSubCategory(u32 NpcId) {
-    // Approximate from the ELF
     unsigned int v2_0;
     if (mpCycleQuestInfo == nullptr) {
         v2_0 = 0;
@@ -511,7 +543,6 @@ u32 cQuestResourceManager::getCycleContentsSubCategory(u32 NpcId) {
 }
 
 u32 cQuestResourceManager::getCycleContentsSubCategory(u32 NpcId, u32 Id) {
-    // Approximate from the ELF
     if (mpCycleQuestInfo != nullptr) {
         u32 v0_2 = mpCycleQuestInfo->mCycleQuestInfo.mLength;
         if (v0_2 != 0) {
@@ -541,9 +572,17 @@ u32 cQuestResourceManager::getCycleContentsSubCategory(u32 NpcId, u32 Id) {
     return 0;
 }
 
-__attribute__((weak)) u32 cQuestResourceManager::getCycleContentsSubCategoryNum(u32 NpcId) {
-    DDON_STUB("cQuestResourceManager::getCycleContentsSubCategoryNum")
-    return {};
+u32 cQuestResourceManager::getCycleContentsSubCategoryNum(u32 NpcId) {
+    u32 num = 0;
+    if (mpCycleQuestInfo == nullptr) {
+        return num;
+    }
+    for (u32 i = 0; i < mpCycleQuestInfo->mCycleQuestInfo.length(); i++) {
+        if (mpCycleQuestInfo->mCycleQuestInfo[i]->mGatherNpcId == NpcId) {
+            num++;
+        }
+    }
+    return num;
 }
 
 const rTutorialQuestGroup::cGroup* cQuestResourceManager::getTutorialQuestGroup(u32 groupId) const {
@@ -554,9 +593,12 @@ const rTutorialQuestGroup::cGroup* cQuestResourceManager::getTutorialQuestGroup(
     }
 }
 
-__attribute__((weak)) bool cQuestResourceManager::isFinishedLoading(nQuest::QUEST_ID questId) const {
-    DDON_STUB("cQuestResourceManager::isFinishedLoading")
-    return {};
+bool cQuestResourceManager::isFinishedLoading(nQuest::QUEST_ID questId) const {
+    cQuestResource* pRes = getQuestResource(questId);
+    if (pRes != nullptr) {
+        return pRes->isFinishedLoading();
+    }
+    return false;
 }
 
 __attribute__((weak)) bool cQuestResourceManager::isFinishedLoadingRewardBox(nQuest::QUEST_ID questId) const {
@@ -564,9 +606,8 @@ __attribute__((weak)) bool cQuestResourceManager::isFinishedLoadingRewardBox(nQu
     return {};
 }
 
-__attribute__((weak)) bool cQuestResourceManager::hasRequest(nQuest::QUEST_ID questId) const {
-    DDON_STUB("cQuestResourceManager::hasRequest")
-    return {};
+bool cQuestResourceManager::hasRequest(nQuest::QUEST_ID questId) const {
+    return getQuestResource(questId) != nullptr;
 }
 
 __attribute__((weak)) void cQuestResourceManager::setFlagContentRelease(u32 ContentCategory, u32 ContentSubCategory, bool isContentRelease) {
@@ -589,9 +630,17 @@ __attribute__((weak)) void cQuestResourceManager::requestLoadResourceRewardBox(n
     /* stub */
 }
 
-__attribute__((weak)) void cQuestResourceManager::initContentCategory(u32 ContentCategory, u32 ContentSubCategory) {
-    DDON_STUB("cQuestResourceManager::initContentCategory")
-    /* stub */
+void cQuestResourceManager::initContentCategory(u32 ContentCategory, u32 ContentSubCategory) {
+    cQuestContentResource* pRes = getQuestContentResource(ContentCategory, ContentSubCategory);
+    if (pRes == nullptr) {
+        pRes = new (16) cQuestContentResource;
+        if (pRes != nullptr) {
+            mContentResource.add(pRes);
+            pRes->initContentCategory(ContentCategory, ContentSubCategory);
+        }
+    } else {
+        pRes->setIsContentRelease(false);
+    }
 }
 
 __attribute__((weak)) void cQuestResourceManager::move() {
@@ -599,13 +648,41 @@ __attribute__((weak)) void cQuestResourceManager::move() {
     /* stub */
 }
 
-__attribute__((weak)) void cQuestResourceManager::release() {
-    DDON_STUB("cQuestResourceManager::release")
-    /* stub */
+void cQuestResourceManager::release() {
+    for (u32 i = 0; i < QUEST_RESOURCE_NUM; i++) {
+        deleteInstanceQuestResource(&mpQuestResource[i]);
+    }
+    if (mpQuestSequence != nullptr) {
+        mpQuestSequence->release();
+        mpQuestSequence = nullptr;
+    }
+    if (mpJobTutoQuestList != nullptr) {
+        mpJobTutoQuestList->release();
+        mpJobTutoQuestList = nullptr;
+    }
+    if (mpOrderCondition != nullptr) {
+        mpOrderCondition->release();
+        mpOrderCondition = nullptr;
+    }
+    if (mpLightQuestText != nullptr) {
+        mpLightQuestText->release();
+        mpLightQuestText = nullptr;
+    }
+    if (mpJobMasterCtrl != nullptr) {
+        mpJobMasterCtrl->release();
+        mpJobMasterCtrl = nullptr;
+    }
+    if (mpCycleQuestInfo != nullptr) {
+        mpCycleQuestInfo->release();
+        mpCycleQuestInfo = nullptr;
+    }
+    if (mpTutoQuestGroup != nullptr) {
+        mpTutoQuestGroup->release();
+        mpTutoQuestGroup = nullptr;
+    }
 }
 
 void cQuestResourceManager::releaseRewardBox() {
-    // Approximate from the ELF
     if (mRewardBoxResource.mLength != 0) {
         u32 v0_0 = mRewardBoxResource.mLength;
         unsigned int i0_3 = 0;
@@ -634,7 +711,6 @@ void cQuestResourceManager::releaseRewardBox() {
 }
 
 void cQuestResourceManager::initGame() {
-    // Approximate from the ELF
     if (mpQuestSequence != nullptr) {
         mpQuestSequence->release();
         mpQuestSequence = nullptr;
@@ -713,26 +789,255 @@ __attribute__((weak)) void cQuestResourceManager::releaseQuestResource() {
     /* stub */
 }
 
-cQuestResourceManager::cQuestResourceManager() {
-    DDON_STUB("cQuestResourceManager::cQuestResourceManager")
-    /* stub */
+cQuestResourceManager::cQuestResourceManager() : mpQuestSequence(nullptr), mpJobTutoQuestList(nullptr), mpOrderCondition(nullptr), mpLightQuestText(nullptr), mpJobMasterCtrl(nullptr), mpCycleQuestInfo(nullptr), mpTutoQuestGroup(nullptr), mQuestResourceNum(0) {
+    mIsOpenNews = false;
+    mpQuestResource[0] = nullptr;
+    mpQuestResource[1] = nullptr;
+    mpQuestResource[2] = nullptr;
+    mpQuestResource[3] = nullptr;
+    mpQuestResource[4] = nullptr;
+    mpQuestResource[5] = nullptr;
+    mpQuestResource[6] = nullptr;
+    mpQuestResource[7] = nullptr;
+    mpQuestResource[8] = nullptr;
+    mpQuestResource[9] = nullptr;
+    mpQuestResource[10] = nullptr;
+    mpQuestResource[11] = nullptr;
+    mpQuestResource[12] = nullptr;
+    mpQuestResource[13] = nullptr;
+    mpQuestResource[14] = nullptr;
+    mpQuestResource[15] = nullptr;
+    mpQuestResource[16] = nullptr;
+    mpQuestResource[17] = nullptr;
+    mpQuestResource[18] = nullptr;
+    mpQuestResource[19] = nullptr;
+    mpQuestResource[20] = nullptr;
+    mpQuestResource[21] = nullptr;
+    mpQuestResource[22] = nullptr;
+    mpQuestResource[23] = nullptr;
+    mpQuestResource[24] = nullptr;
+    mpQuestResource[25] = nullptr;
+    mpQuestResource[26] = nullptr;
+    mpQuestResource[27] = nullptr;
+    mpQuestResource[28] = nullptr;
+    mpQuestResource[29] = nullptr;
+    mpQuestResource[30] = nullptr;
+    mpQuestResource[31] = nullptr;
+    mpQuestResource[32] = nullptr;
+    mpQuestResource[33] = nullptr;
+    mpQuestResource[34] = nullptr;
+    mpQuestResource[35] = nullptr;
+    mpQuestResource[36] = nullptr;
+    mpQuestResource[37] = nullptr;
+    mpQuestResource[38] = nullptr;
+    mpQuestResource[39] = nullptr;
+    mpQuestResource[40] = nullptr;
+    mpQuestResource[41] = nullptr;
+    mpQuestResource[42] = nullptr;
+    mpQuestResource[43] = nullptr;
+    mpQuestResource[44] = nullptr;
+    mpQuestResource[45] = nullptr;
+    mpQuestResource[46] = nullptr;
+    mpQuestResource[47] = nullptr;
+    mpQuestResource[48] = nullptr;
+    mpQuestResource[49] = nullptr;
+    mpQuestResource[50] = nullptr;
+    mpQuestResource[51] = nullptr;
+    mpQuestResource[52] = nullptr;
+    mpQuestResource[53] = nullptr;
+    mpQuestResource[54] = nullptr;
+    mpQuestResource[55] = nullptr;
+    mpQuestResource[56] = nullptr;
+    mpQuestResource[57] = nullptr;
+    mpQuestResource[58] = nullptr;
+    mpQuestResource[59] = nullptr;
+    mpQuestResource[60] = nullptr;
+    mpQuestResource[61] = nullptr;
+    mpQuestResource[62] = nullptr;
+    mpQuestResource[63] = nullptr;
+    mpQuestResource[64] = nullptr;
+    mpQuestResource[65] = nullptr;
+    mpQuestResource[66] = nullptr;
+    mpQuestResource[67] = nullptr;
+    mpQuestResource[68] = nullptr;
+    mpQuestResource[69] = nullptr;
+    mpQuestResource[70] = nullptr;
+    mpQuestResource[71] = nullptr;
+    mpQuestResource[72] = nullptr;
+    mpQuestResource[73] = nullptr;
+    mpQuestResource[74] = nullptr;
+    mpQuestResource[75] = nullptr;
+    mpQuestResource[76] = nullptr;
+    mpQuestResource[77] = nullptr;
+    mpQuestResource[78] = nullptr;
+    mpQuestResource[79] = nullptr;
+    mpQuestResource[80] = nullptr;
+    mpQuestResource[81] = nullptr;
+    mpQuestResource[82] = nullptr;
+    mpQuestResource[83] = nullptr;
+    mpQuestResource[84] = nullptr;
+    mpQuestResource[85] = nullptr;
+    mpQuestResource[86] = nullptr;
+    mpQuestResource[87] = nullptr;
+    mpQuestResource[88] = nullptr;
+    mpQuestResource[89] = nullptr;
+    mpQuestResource[90] = nullptr;
+    mpQuestResource[91] = nullptr;
+    mpQuestResource[92] = nullptr;
+    mpQuestResource[93] = nullptr;
+    mpQuestResource[94] = nullptr;
+    mpQuestResource[95] = nullptr;
+    mpQuestResource[96] = nullptr;
+    mpQuestResource[97] = nullptr;
+    mpQuestResource[98] = nullptr;
+    mpQuestResource[99] = nullptr;
+    mpQuestResource[100] = nullptr;
+    mpQuestResource[101] = nullptr;
+    mpQuestResource[102] = nullptr;
+    mpQuestResource[103] = nullptr;
+    mpQuestResource[104] = nullptr;
+    mpQuestResource[105] = nullptr;
+    mpQuestResource[106] = nullptr;
+    mpQuestResource[107] = nullptr;
+    mpQuestResource[108] = nullptr;
+    mpQuestResource[109] = nullptr;
+    mpQuestResource[110] = nullptr;
+    mpQuestResource[111] = nullptr;
+    mpQuestResource[112] = nullptr;
+    mpQuestResource[113] = nullptr;
+    mpQuestResource[114] = nullptr;
+    mpQuestResource[115] = nullptr;
+    mpQuestResource[116] = nullptr;
+    mpQuestResource[117] = nullptr;
+    mpQuestResource[118] = nullptr;
+    mpQuestResource[119] = nullptr;
+    mpQuestResource[120] = nullptr;
+    mpQuestResource[121] = nullptr;
+    mpQuestResource[122] = nullptr;
+    mpQuestResource[123] = nullptr;
+    mpQuestResource[124] = nullptr;
+    mpQuestResource[125] = nullptr;
+    mpQuestResource[126] = nullptr;
+    mpQuestResource[127] = nullptr;
+    mpQuestResource[128] = nullptr;
+    mpQuestResource[129] = nullptr;
+    mpQuestResource[130] = nullptr;
+    mpQuestResource[131] = nullptr;
+    mpQuestResource[132] = nullptr;
+    mpQuestResource[133] = nullptr;
+    mpQuestResource[134] = nullptr;
+    mpQuestResource[135] = nullptr;
+    mpQuestResource[136] = nullptr;
+    mpQuestResource[137] = nullptr;
+    mpQuestResource[138] = nullptr;
+    mpQuestResource[139] = nullptr;
+    mpQuestResource[140] = nullptr;
+    mpQuestResource[141] = nullptr;
+    mpQuestResource[142] = nullptr;
+    mpQuestResource[143] = nullptr;
+    mpQuestResource[144] = nullptr;
+    mpQuestResource[145] = nullptr;
+    mpQuestResource[146] = nullptr;
+    mpQuestResource[147] = nullptr;
+    mpQuestResource[148] = nullptr;
+    mpQuestResource[149] = nullptr;
+    mpQuestResource[150] = nullptr;
+    mpQuestResource[151] = nullptr;
+    mpQuestResource[152] = nullptr;
+    mpQuestResource[153] = nullptr;
+    mpQuestResource[154] = nullptr;
+    mpQuestResource[155] = nullptr;
+    mpQuestResource[156] = nullptr;
+    mpQuestResource[157] = nullptr;
+    mpQuestResource[158] = nullptr;
+    mpQuestResource[159] = nullptr;
+    mpQuestResource[160] = nullptr;
+    mpQuestResource[161] = nullptr;
+    mpQuestResource[162] = nullptr;
+    mpQuestResource[163] = nullptr;
+    mpQuestResource[164] = nullptr;
+    mpQuestResource[165] = nullptr;
+    mpQuestResource[166] = nullptr;
+    mpQuestResource[167] = nullptr;
+    mpQuestResource[168] = nullptr;
+    mpQuestResource[169] = nullptr;
+    mpQuestResource[170] = nullptr;
+    mpQuestResource[171] = nullptr;
+    mpQuestResource[172] = nullptr;
+    mpQuestResource[173] = nullptr;
+    mpQuestResource[174] = nullptr;
+    mpQuestResource[175] = nullptr;
+    mpQuestResource[176] = nullptr;
+    mpQuestResource[177] = nullptr;
+    mpQuestResource[178] = nullptr;
+    mpQuestResource[179] = nullptr;
+    mpQuestResource[180] = nullptr;
+    mpQuestResource[181] = nullptr;
+    mpQuestResource[182] = nullptr;
+    mpQuestResource[183] = nullptr;
+    mpQuestResource[184] = nullptr;
+    mpQuestResource[185] = nullptr;
+    mpQuestResource[186] = nullptr;
+    mpQuestResource[187] = nullptr;
+    mpQuestResource[188] = nullptr;
+    mpQuestResource[189] = nullptr;
+    mpQuestResource[190] = nullptr;
+    mpQuestResource[191] = nullptr;
+    mpQuestResource[192] = nullptr;
+    mpQuestResource[193] = nullptr;
+    mpQuestResource[194] = nullptr;
+    mpQuestResource[195] = nullptr;
+    mpQuestResource[196] = nullptr;
+    mpQuestResource[197] = nullptr;
+    mpQuestResource[198] = nullptr;
+    mpQuestResource[199] = nullptr;
 }
 
-__attribute__((noinline)) cQuestResourceManager::~cQuestResourceManager() {
-    DDON_STUB("cQuestResourceManager::~cQuestResourceManager")
-    /* stub */
+cQuestResourceManager::~cQuestResourceManager() {
+    if (mpCycleQuestInfo != nullptr) {
+        mpCycleQuestInfo->release();
+        mpCycleQuestInfo = nullptr;
+    }
+    if (mpJobMasterCtrl != nullptr) {
+        mpJobMasterCtrl->release();
+        mpJobMasterCtrl = nullptr;
+    }
+    if (mpLightQuestText != nullptr) {
+        mpLightQuestText->release();
+        mpLightQuestText = nullptr;
+    }
+    if (mpOrderCondition != nullptr) {
+        mpOrderCondition->release();
+        mpOrderCondition = nullptr;
+    }
+    if (mpQuestSequence != nullptr) {
+        mpQuestSequence->release();
+        mpQuestSequence = nullptr;
+    }
+    if (mpJobTutoQuestList != nullptr) {
+        mpJobTutoQuestList->release();
+        mpJobTutoQuestList = nullptr;
+    }
+    if (mpTutoQuestGroup != nullptr) {
+        mpTutoQuestGroup->release();
+        mpTutoQuestGroup = nullptr;
+    }
+    for (u32 i = 0; i < QUEST_RESOURCE_NUM; i++) {
+        deleteInstanceQuestResource(&mpQuestResource[i]);
+    }
+    mRewardBoxResource.deleteAll(true);
+    mContentResource.deleteAll(true);
 }
 
-__attribute__((weak)) void cQuestResourceManager::createProperty(MtPropertyList& s) {
+void cQuestResourceManager::createProperty(MtPropertyList& s) {
 }
 
 inline cQuestResourceManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cQuestResourceManager::MyDTI cQuestResourceManager::DTI("cQuestResourceManager", &::cQuestFunctionManagerBase::DTI, 1744ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cQuestResourceManager::MyDTI::newInstance() const {
-    DDON_STUB("cQuestResourceManager::MyDTI::newInstance")
-    return nullptr;
+MtObject* cQuestResourceManager::MyDTI::newInstance() const {
+    return new (16u) cQuestResourceManager;
 }
 
 const MtDTI& cQuestResourceManager::cQuestResource::getDTI() const {
@@ -754,9 +1059,13 @@ __attribute__((weak)) u32 cQuestResourceManager::cQuestResource::getPriority() c
     return {};
 }
 
-__attribute__((weak)) void cQuestResourceManager::cQuestResource::init(nQuest::QUEST_ID questId) {
-    DDON_STUB("cQuestResourceManager::cQuestResource::init")
-    /* stub */
+void cQuestResourceManager::cQuestResource::init(nQuest::QUEST_ID questId) {
+    mQuestId = questId;
+    MtString archiveName;
+    archiveName.format("q%08d", mQuestId.toU32());
+    mArcTicket = sArchiveManager::getInstance()->IssueTicket();
+    sArchiveManager::getInstance()->addTagEx(mArcTicket, rArchiveListArray::convTagId(archiveName));
+    sArchiveManager::getInstance()->attestationTicket(mArcTicket);
 }
 
 __attribute__((weak)) void cQuestResourceManager::cQuestResource::loadResource() {
@@ -764,18 +1073,46 @@ __attribute__((weak)) void cQuestResourceManager::cQuestResource::loadResource()
     /* stub */
 }
 
-__attribute__((weak)) void cQuestResourceManager::cQuestResource::loadMessageData() {
-    DDON_STUB("cQuestResourceManager::cQuestResource::loadMessageData")
-    /* stub */
+void cQuestResourceManager::cQuestResource::loadMessageData() {
+    mpQuestMessageData = new (16u) cTalkMsgData;
+    if (mpQuestMessageData == nullptr) {
+        return;
+    }
+    MtString archiveName;
+    archiveName.format("q%08d", mQuestId.toU32());
+    rGUIMessage* pGMD = static_cast<rGUIMessage*>(sArchiveManager::getInstance()->createRes(archiveName.ptr(), "RES_ID_GMD", 128, false));
+    mpQuestMessageData->setMsgData(pGMD);
+    if (pGMD != nullptr) {
+        pGMD->release();
+    }
+    rMsgSet* pMsgSet = static_cast<rMsgSet*>(sArchiveManager::getInstance()->createRes(archiveName.ptr(), "RES_ID_MSS", 128, false));
+    mpQuestMessageData->setMsgSetData(pMsgSet);
+    if (pMsgSet != nullptr) {
+        pMsgSet->release();
+    }
+    mpQuestMessageData->setVoiceReqTblFromQuest(mQuestId);
 }
 
-__attribute__((weak)) void cQuestResourceManager::cQuestResource::loadExmineData() {
-    DDON_STUB("cQuestResourceManager::cQuestResource::loadExmineData")
-    /* stub */
+void cQuestResourceManager::cQuestResource::loadExmineData() {
+    mpQuestExmineData = new (16u) cTalkMsgData;
+    if (mpQuestExmineData == nullptr) {
+        return;
+    }
+    MtString archiveName;
+    archiveName.format("q%08d", mQuestId.toU32());
+    rGUIMessage* pGMD = static_cast<rGUIMessage*>(sArchiveManager::getInstance()->createRes(archiveName.ptr(), "RES_ID_EXAMINE_GMD", 128, false));
+    mpQuestExmineData->setMsgData(pGMD);
+    if (pGMD != nullptr) {
+        pGMD->release();
+    }
+    rMsgSet* pMsgSet = static_cast<rMsgSet*>(sArchiveManager::getInstance()->createRes(archiveName.ptr(), "RES_ID_EXAMINE_MSS", 128, false));
+    mpQuestExmineData->setMsgSetData(pMsgSet);
+    if (pMsgSet != nullptr) {
+        pMsgSet->release();
+    }
 }
 
-__attribute__((noinline)) cQuestResourceManager::cQuestResource::~cQuestResource() {
-    // Approximate from the ELF
+cQuestResourceManager::cQuestResource::~cQuestResource() {
     if (mpQuestText != nullptr) {
         mpQuestText->release();
         mpQuestText = nullptr;
@@ -809,34 +1146,45 @@ __attribute__((noinline)) cQuestResourceManager::cQuestResource::~cQuestResource
     }
 }
 
-__attribute__((weak)) void cQuestResourceManager::cQuestResource::createProperty(MtPropertyList& s) {
+void cQuestResourceManager::cQuestResource::createProperty(MtPropertyList& s) {
 }
 
 inline cQuestResourceManager::cQuestResource::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cQuestResourceManager::cQuestResource::MyDTI cQuestResourceManager::cQuestResource::DTI("cQuestResourceManager::cQuestResource", &::MtObject::DTI, 88ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cQuestResourceManager::cQuestResource::MyDTI::newInstance() const {
-    DDON_STUB("cQuestResourceManager::cQuestResource::MyDTI::newInstance")
-    return nullptr;
+MtObject* cQuestResourceManager::cQuestResource::MyDTI::newInstance() const {
+    return new (16u) cQuestResourceManager::cQuestResource;
 }
 
 const MtDTI& cQuestResourceManager::cQuestContentResource::getDTI() const {
     return cQuestResourceManager::cQuestContentResource::DTI;
 }
 
-__attribute__((weak)) void cQuestResourceManager::cQuestContentResource::initContentCategory(u32 ContentCategory, u32 ContentSubCategory) {
-    DDON_STUB("cQuestResourceManager::cQuestContentResource::initContentCategory")
-    /* stub */
+void cQuestResourceManager::cQuestContentResource::initContentCategory(u32 ContentCategory, u32 ContentSubCategory) {
+    mContentCategory = ContentCategory;
+    mContentSubCategory = ContentSubCategory;
+    mIsContentRelease = false;
+    MtString archiveName;
+    archiveName.format("qci_%02d_%04d", ContentCategory, ContentSubCategory);
+    mArcTicket = sArchiveManager::getInstance()->IssueTicket();
+    sArchiveManager::getInstance()->addTagEx(mArcTicket, rArchiveListArray::convTagId(archiveName));
+    sArchiveManager::getInstance()->attestationTicket(mArcTicket);
 }
 
-__attribute__((weak)) void cQuestResourceManager::cQuestContentResource::loadResource() {
-    DDON_STUB("cQuestResourceManager::cQuestContentResource::loadResource")
-    /* stub */
+void cQuestResourceManager::cQuestContentResource::loadResource() {
+    MtString archiveName;
+    archiveName.format("qci_%02d_%04d", getContentCategory(), getContentSubCategory());
+    MtString resourceName;
+    resourceName.format("RES_ID_CYCLE_QUEST_%d_%d_GMD", mContentCategory, mContentSubCategory);
+    if (mpCycleQuestInfo != nullptr) {
+        mpCycleQuestInfo->release();
+        mpCycleQuestInfo = nullptr;
+    }
+    mpCycleQuestInfo = static_cast<rGUIMessage*>(sArchiveManager::getInstance()->createRes(archiveName.ptr(), resourceName.ptr(), 1, false));
 }
 
 cQuestResourceManager::cQuestContentResource::~cQuestContentResource() {
-    // Approximate from the ELF
     cArcLoaderBase* const t0 = sArchiveManager::INVALID_TICKET;
     if (mArcTicket != t0) {
         sArchiveManager::getInstance()->returnTicket(mArcTicket);
@@ -849,7 +1197,7 @@ cQuestResourceManager::cQuestContentResource::~cQuestContentResource() {
     mpCycleQuestInfo = nullptr;
 }
 
-__attribute__((weak)) void cQuestResourceManager::cQuestContentResource::createProperty(MtPropertyList& s) {
+void cQuestResourceManager::cQuestContentResource::createProperty(MtPropertyList& s) {
 }
 
 inline cQuestResourceManager::cQuestContentResource::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

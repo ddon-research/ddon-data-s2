@@ -8,8 +8,10 @@ struct MtFloat3A;
 struct MtFloat4A;
 class MtVector3;
 class MtVector4;
+namespace nPhysics { namespace Constraint { class BallJoint; } }
 namespace nPhysics { namespace Math { class Quaternion; } }
 namespace nPhysics { namespace Math { class Vector3; } }
+namespace nPhysics { class SHAPE; }
 
 // Declarations
 namespace nPhysics { namespace Math { class Vector4; } }
@@ -25,6 +27,8 @@ namespace nPhysics {
     namespace Math {
         class Vector4
         {
+            friend class nPhysics::Constraint::BallJoint;
+            friend class nPhysics::SHAPE;
         public:
             Vector4();
             Vector4(const f32 x, const f32 y, const f32 z, const f32 w);
@@ -121,4 +125,144 @@ namespace nPhysics {
 }  // namespace nPhysics
 
 inline nPhysics::Math::Vector4::Vector4() {
+}
+
+// Included after the classes: the generic bodies below need these complete.
+#include "../MT/MtMath.h"
+#include "nPhysicsMathVector3.h"
+
+inline nPhysics::Math::Vector4::Vector4(const f32 x, const f32 y, const f32 z, const f32 w) {
+    // unproven
+    mF32[0] = x;
+    mF32[1] = y;
+    mF32[2] = z;
+    mF32[3] = w;
+}
+
+inline nPhysics::Math::Vector4::Vector4(const MtVector4& value) {
+    mF32[0] = value.x;
+    mF32[1] = value.y;
+    mF32[2] = value.z;
+    mF32[3] = value.w;
+}
+
+inline void nPhysics::Math::Vector4::clear() {
+    mF32[0] = 0.0f;
+    mF32[1] = 0.0f;
+    mF32[2] = 0.0f;
+    mF32[3] = 0.0f;
+}
+
+inline f32 nPhysics::Math::Vector4::getW() const {
+    return mF32[3];
+}
+
+inline f32 nPhysics::Math::Vector4::getX() const {
+    return mF32[0];
+}
+
+inline f32 nPhysics::Math::Vector4::getY() const {
+    return mF32[1];
+}
+
+inline f32 nPhysics::Math::Vector4::getZ() const {
+    return mF32[2];
+}
+
+inline void nPhysics::Math::Vector4::load(const f32 value) {
+    mF32[0] = value;
+    mF32[1] = value;
+    mF32[2] = value;
+    mF32[3] = value;
+}
+
+inline void nPhysics::Math::Vector4::load(const MtVector3& value) {
+    mF32[0] = value.x;
+    mF32[1] = value.y;
+    mF32[2] = value.z;
+    mF32[3] = 0.0f;
+}
+
+inline void nPhysics::Math::Vector4::load(const MtFloat3A& value) {
+    mF32[0] = value.x;
+    mF32[1] = value.y;
+    mF32[2] = value.z;
+    mF32[3] = 0.0f;
+}
+
+inline void nPhysics::Math::Vector4::load(const nPhysics::Math::Vector3& value) {
+    // unproven
+    mF32[0] = value.getX();
+    mF32[1] = value.getY();
+    mF32[2] = value.getZ();
+    mF32[3] = 0.0f;
+}
+
+inline void nPhysics::Math::Vector4::load(const nPhysics::Math::Vector4& value) {
+    mF32[0] = value.mF32[0];
+    mF32[1] = value.mF32[1];
+    mF32[2] = value.mF32[2];
+    mF32[3] = value.mF32[3];
+}
+
+inline nPhysics::Math::Vector4 nPhysics::Math::Vector4::operator+(const nPhysics::Math::Vector4& value) const {
+    // unproven
+    nPhysics::Math::Vector4 result = *this;
+    result += value;
+    return result;
+}
+
+inline void nPhysics::Math::Vector4::operator+=(const nPhysics::Math::Vector4& value) {
+    // unproven
+    mF32[0] += value.mF32[0];
+    mF32[1] += value.mF32[1];
+    mF32[2] += value.mF32[2];
+    mF32[3] += value.mF32[3];
+}
+
+inline nPhysics::Math::Vector4 nPhysics::Math::Vector4::operator-(const nPhysics::Math::Vector4& value) const {
+    // unproven
+    nPhysics::Math::Vector4 result = *this;
+    result -= value;
+    return result;
+}
+
+inline void nPhysics::Math::Vector4::operator-=(const nPhysics::Math::Vector4& value) {
+    // unproven
+    mF32[0] -= value.mF32[0];
+    mF32[1] -= value.mF32[1];
+    mF32[2] -= value.mF32[2];
+    mF32[3] -= value.mF32[3];
+}
+
+inline void nPhysics::Math::Vector4::operator=(const nPhysics::Math::Vector3& value) {
+    // unproven
+    load(value);
+}
+
+inline void nPhysics::Math::Vector4::operator=(const nPhysics::Math::Vector4& value) {
+    // unproven
+    load(value);
+}
+
+inline void nPhysics::Math::Vector4::setW(const f32 value) {
+    mF32[3] = value;
+}
+
+inline void nPhysics::Math::Vector4::setX(const f32 value) {
+    mF32[0] = value;
+}
+
+inline void nPhysics::Math::Vector4::setY(const f32 value) {
+    mF32[1] = value;
+}
+
+inline void nPhysics::Math::Vector4::setZ(const f32 value) {
+    mF32[2] = value;
+}
+
+inline void nPhysics::Math::Vector4::store(MtVector3& output) const {
+    output.x = mF32[0];
+    output.y = mF32[1];
+    output.z = mF32[2];
 }

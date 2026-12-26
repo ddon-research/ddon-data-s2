@@ -131,6 +131,10 @@ inline void* uCorePointSearch::cCoreSearchInfo::operator new(size_t sz, void* p_
     return p_addr;
 }
 
+inline uCorePointSearch::cCoreSearchInfo::~cCoreSearchInfo() {
+    return;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"

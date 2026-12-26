@@ -195,6 +195,7 @@ public:
     public:
         PARAM();
         void clear();
+        template <typename T> PARAM(u32 _msgIndex, T _pFunc, const MtDTI* _pDti, u32 _arg, u32 _visibleFlag);
     public:
         u32 msgIndex;  // offset: 0x0
         MT_MFUNC pFunc;  // offset: 0x8
@@ -501,13 +502,98 @@ inline uGUIGameMenu::cGameMenuUnitWatcher::cGameMenuUnitWatcher() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "sBrowser.h"
+#include "uGUIInfo.h"
+
+inline void uGUIGameMenu::checkMouseToPad() {
+    if (sPad::getInstance()->getOn(0) != 0) {
+        mIsMouseMode = false;
+        adjustContentsPos(getCategoryNo(), false);
+    }
+}
+
+inline void uGUIGameMenu::endInfoWindow() {
+    uGUIInfo* const t1 = static_cast<sGUIExt*>(sGUI::getInstance())->getGUIInfo();
+    if (t1 != nullptr) {
+        t1->endInfoWindow();
+    }
+}
 
 inline MtAllocator* uGUIGameMenu::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIGameMenu::DTI);
 }
 
+inline uGUIGameMenu::stCategoryItem& uGUIGameMenu::getCategory(u32 categoryNo) {
+    if (categoryNo < CATEGORY_NUM) {
+        return mCategoryItem[categoryNo];
+    }
+    return DUMMY_CATEGORY;
+}
+
+inline u32 uGUIGameMenu::getCategoryNo() {
+    const u32 t1 = mpHorizonCtrl != nullptr ? mpHorizonCtrl->getCurrentPos() : 0;
+    const u32 t2 = 6;
+    return t1 < t2 ? t1 : t2;
+}
+
+inline MT_CTSTR uGUIGameMenu::getCmnMsg(u32 index) {
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), index);
+}
+
+inline uGUIGameMenu::stContentsItem& uGUIGameMenu::getContents(u32 categoryNo, u32 contentsNo) {
+    // workaround
+    extern const u32 elf_CONTENTS_NUM_1bf8b00[7] __asm__("_ZL12CONTENTS_NUM") __attribute__((visibility("hidden")));
+    if (categoryNo < CATEGORY_NUM && contentsNo < elf_CONTENTS_NUM_1bf8b00[categoryNo]) {
+        return mCategoryItem[categoryNo].mContents[contentsNo];
+    }
+    return DUMMY_CONTENTS;
+}
+
+inline u32 uGUIGameMenu::getContentsNo(u32 categoryNo) {
+    // workaround
+    extern const u32 elf_CONTENTS_NUM_1bf8b00[7] __asm__("_ZL12CONTENTS_NUM") __attribute__((visibility("hidden")));
+    if (categoryNo < CATEGORY_NUM) {
+        const u32 no = mpVerticalCtrl[categoryNo] != nullptr ? mpVerticalCtrl[categoryNo]->getCurrentPos() : 0;
+        const u32 max = elf_CONTENTS_NUM_1bf8b00[categoryNo] - 1;
+        return no < max ? no : max;
+    }
+    return 0;
+}
+
+inline u32 uGUIGameMenu::getContentsNo() {
+    return getContentsNo(getCategoryNo());
+}
+
+inline MT_CTSTR uGUIGameMenu::getGameMenuMsg(u32 index) {
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgGameMenu(), index);
+}
+
+inline bool uGUIGameMenu::isImmediateMenu() {
+    return mReqMenuIdSCM != 0xFFFFFFFFu || mReqMenuInfoFlag >= 0;
+}
+
 inline void* uGUIGameMenu::operator new(size_t sz, u32 align) {
     return uGUIGameMenu::getAllocator()->memAlloc(sz, align, uGUIGameMenu::DTI.getID());
+}
+
+inline void uGUIGameMenu::sleepBanner() {
+    if (mIsDispBanner) {
+        if (!mIsBrowser) {
+            static_cast<sGUIExt*>(sGUI::getInstance())->sleepEventBanner();
+        }
+        mIsDispBanner = false;
+    }
+    sBrowser::getInstance()->resetJSCallback_jumpSetPosSize();
+}
+
+inline uGUIGameMenu::stContentsItem::stContentsItem() : mpInstAnim(nullptr) {
+    mIsEnable = false;
+    mIsEnableRT = false;
+    mInvisibleFlag = 0;
+    mpParam = nullptr;
+}
+
+inline uGUIGameMenu::stMoney::stMoney() : mpInstAnim(nullptr), mpObjMsgVal(nullptr), mpObjMsgUnit(nullptr), mpObjTexCenter(nullptr), mpObjTexLeft(nullptr), mVal(0xffffffffffffffffu) {
 }
 
 inline void uGUIGameMenu::operator delete(void* p_addr) {

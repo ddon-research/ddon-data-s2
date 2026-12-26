@@ -29,6 +29,7 @@ namespace MtMemoryAllocator {
 }  // namespace MtMemoryAllocator
 
 // Declarations
+class MemoryAllocatorType;
 namespace MtMemoryAllocator { class MemoryCfg; }
 namespace MtMemoryAllocator { class Initializer; }
 namespace MtMemoryAllocator { class AllocatorFactory; }
@@ -43,6 +44,9 @@ using size_t = _Sizet;
 using u16 = unsigned short;
 using u32 = unsigned int;
 using u8 = unsigned char;
+
+// Functions the classes below befriend, declared first
+namespace MtMemoryAllocator { void setAvailableAllocatorType(u32 num); }
 
 namespace MtMemoryAllocator {
 
@@ -210,3 +214,27 @@ namespace MtMemoryAllocator {
     void allocateDefaultMemory();
 
 }  // namespace MtMemoryAllocator
+
+class MemoryAllocatorType
+{
+    friend void MtMemoryAllocator::setAvailableAllocatorType(u32 num);
+public:
+    MemoryAllocatorType();
+    ~MemoryAllocatorType();
+    MT_CTSTR getAllocatorType(u32 id);
+    u32 getAllocatorType(MT_CTSTR name) const;
+    void registerAllocatorType(u32 id, MT_CTSTR name);
+    u32 getAllocatorTypeNum() const;
+    void setAllocatorTypeNum(u32 num);
+private:
+    MT_CHAR mAllocatorTypeStr[64][64];  // offset: 0x0
+    u32 mAllocatorTypeNum;  // offset: 0x1000
+};
+
+// Included after the classes: the generic bodies below need these complete.
+#include "MtAllocator.h"
+#include "MtMemory.h"
+
+inline void MtMemoryAllocator::Initializer::operator delete(void* p_addr) {
+    (*::MtMemory::mpAllocatorType)->memFree(p_addr);
+}

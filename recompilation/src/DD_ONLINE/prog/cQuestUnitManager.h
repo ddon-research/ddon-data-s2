@@ -18,6 +18,7 @@ class cOmControl;
 class cQuestGroup;
 class cQuestSet;
 class rQuestList;
+class sSetManager;
 class uControlNpc;
 
 // Declarations
@@ -78,6 +79,7 @@ public:
 
 class cQuestUnitManager : public MtObject
 {
+    friend class sSetManager;
 public:
     class MyDTI;
 public:

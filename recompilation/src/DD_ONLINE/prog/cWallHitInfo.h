@@ -10,6 +10,7 @@
 // Forward declarations
 class MtAllocator;
 class MtDTI;
+class cpWallExitCtrl;
 
 // Declarations
 class cWallHitInfo;
@@ -23,6 +24,7 @@ using u32 = unsigned int;
 
 class cWallHitInfo : public MtObject
 {
+    friend class cpWallExitCtrl;
 public:
     class MyDTI;
 public:

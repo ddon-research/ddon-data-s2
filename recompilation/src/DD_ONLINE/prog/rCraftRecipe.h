@@ -191,6 +191,14 @@ inline u32 rCraftRecipe::cMaterialData::getItemId() const {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline u32 rCraftRecipe::cCraftRecipe::getGold() const {
+    return mGold;
+}
+
+inline u32 rCraftRecipe::cCraftRecipe::getRecipeId() const {
+    return mRecipeId;
+}
+
 inline void* rCraftRecipe::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rCraftRecipe::DTI)->memAlloc(sz, align, ::rCraftRecipe::DTI.::MtDTI::getID());
 }

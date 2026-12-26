@@ -19,7 +19,7 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) void rSwingModel::usage() {
+void rSwingModel::usage() {
 }
 
 const MtDTI& rSwingModel::getDTI() const {
@@ -27,7 +27,6 @@ const MtDTI& rSwingModel::getDTI() const {
 }
 
 rSwingModel::~rSwingModel() {
-    // Approximate from the ELF
     PRIMITIVE_QUANT_INFO* t0 = mpPrimQuantInfo;
     if (t0 != nullptr) {
         MtMemoryAllocator::getAllocator(rSwingModel::DTI)->memFree(static_cast<void*>(t0));
@@ -54,7 +53,7 @@ bool rSwingModel::save(MtStream& out) {
     return false;
 }
 
-__attribute__((weak)) bool rSwingModel::load(MtStream& in) {
+bool rSwingModel::load(MtStream& in) {
     HEADER header;
     in.read(&header, sizeof(HEADER));
     if (header.magic != HEADER_MAGIC) {
@@ -111,9 +110,24 @@ MT_CTSTR rSwingModel::getExt() const {
     return "swm";
 }
 
-__attribute__((weak)) MtTime rSwingModel::getUpdateTime(MT_CTSTR fullpath) {
-    DDON_STUB("rSwingModel::getUpdateTime")
-    __builtin_unreachable();
+MtTime rSwingModel::getUpdateTime(MT_CTSTR fullpath) {
+    MtTime time = cResource::getUpdateTime(fullpath);
+    MtFile::FileInfo info;
+    MtFilePath path(fullpath);
+    MT_CHAR cipath[1024];
+    sprintf(cipath, "%s\\%s.mod", path.getDir(), path.getFileTitle());
+    if (MtFile::findFile(info, cipath)) {
+        if (info.mLastWrite.getTime() > time.getTime()) {
+            time = info.mLastWrite;
+        }
+    }
+    sprintf(cipath, "%s\\%s.mdi", path.getDir(), path.getFileTitle());
+    if (MtFile::findFile(info, cipath)) {
+        if (info.mLastWrite.getTime() > time.getTime()) {
+            time = info.mLastWrite;
+        }
+    }
+    return time;
 }
 
 inline rSwingModel::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

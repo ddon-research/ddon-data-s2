@@ -124,6 +124,22 @@ inline nCaplink::FriendTagFreeReqCtx::FriendTagFreeReqCtx() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline void nCaplink::FriendTagFreeAns::setLimmit(s32 limmit) {
+    mLimmit = limmit;
+}
+
+inline void nCaplink::FriendTagFreeAns::setTotal(s32 total) {
+    mTotal = total;
+}
+
+inline nCaplink::FriendTagFreeReqCtx::JsonParser::JsonParser() {
+    // unproven
+}
+
+inline void nCaplink::FriendTagFreeReqCtx::JsonParser::setParent(nCaplink::FriendTagFreeReqCtx* parent) {
+    mpParent = parent;
+}
+
 inline void nCaplink::FriendTagFreeReqCtx::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCaplink::FriendTagFreeReqCtx::DTI)->memFree(p_addr);
 }

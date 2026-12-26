@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIDialogTextBox.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -14,6 +15,9 @@
 #include "../../XFramework/cGUIObject.h"
 #include "cGUIUtility.h"
 #include "../../XFramework/cResource.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -30,6 +34,19 @@ const MtDTI& uGUIDialogTextBox::getDTI() const {
 
 void* uGUIDialogTextBox::operator new(size_t sz, u32 align) {
     return uGUIDialogTextBox::getAllocator()->memAlloc(sz, align, uGUIDialogTextBox::DTI.getID());
+}
+
+uGUIDialogTextBox::uGUIDialogTextBox() : uGUIBase(1u, false), mpGUIRes(nullptr) {
+    mMsgMax = 12;
+    mIsCancel = false;
+    mpHL = nullptr;
+    mKIType = 0;
+    mpVL = nullptr;
+    mIsTitleAnalyze = true;
+    mCheckNGWord = false;
+    mEndType = 1u;
+    mBaseF |= 80u;
+    uGUIBase::setArcTag(rArchiveListArray::convTagId("uGUIDialogTextBox"), 0u, false);
 }
 
 uGUIDialogTextBox::~uGUIDialogTextBox() {
@@ -78,7 +95,6 @@ void uGUIDialogTextBox::moveInput() {
 }
 
 void uGUIDialogTextBox::moveEvent() {
-    // Approximate from the ELF
     if (getInputEvent() == 68) {
         evDecide();
         return;
@@ -139,9 +155,19 @@ void uGUIDialogTextBox::updateInit() {
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIDialogTextBox::updateWait);
 }
 
-__attribute__((weak)) void uGUIDialogTextBox::updateWait() {
-    DDON_STUB("uGUIDialogTextBox::updateWait")
-    /* stub */
+void uGUIDialogTextBox::updateWait() {
+    mTextBox.update();
+    mBtnY.update();
+    mBtnN.update();
+    switch (mRno0) {
+    case 1:
+        if (mTextBox.isEndKeyboard()) {
+            endInput();
+            mRno0 = 0;
+            updateDisp();
+        }
+        break;
+    }
 }
 
 void uGUIDialogTextBox::updateExit() {
@@ -184,8 +210,7 @@ inline uGUIDialogTextBox::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 
 uGUIDialogTextBox::MyDTI uGUIDialogTextBox::DTI("uGUIDialogTextBox", &::uGUIBase::DTI, 3600ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIDialogTextBox::MyDTI::newInstance() const {
-    DDON_STUB("uGUIDialogTextBox::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIDialogTextBox::MyDTI::newInstance() const {
+    return new (16u) uGUIDialogTextBox;
 }
 

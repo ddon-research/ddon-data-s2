@@ -13,11 +13,14 @@
 #include "../MT/MtMemoryAllocator.h"
 #include "../MT/MtObject.h"
 #include "../MT/MtPrimitive2D.h"
+#include "../MT/MtPrimitive3D.h"
 #include "../MT/MtProperty.h"
 #include "../MT/MtPropertyList.h"
+#include "../MT/MtRandom.h"
 #include "cDraw.h"
 #include "cResource.h"
 #include "cUnit.h"
+#include "nDraw.h"
 #include "nDrawBlendState.h"
 #include "nDrawConstantTable.h"
 #include "nDrawDepthStencilState.h"
@@ -42,8 +45,7 @@ const MtDTI& uBloomFilter::getDTI() const {
 }
 
 uBloomFilter::~uBloomFilter() {
-    DDON_STUB("uBloomFilter::~uBloomFilter")
-    /* stub */
+    mParam.releaseTextures();
 }
 
 void uBloomFilter::draw(cDraw* pdraw) {
@@ -69,9 +71,15 @@ MtUI* uBloomFilter::createUI(MtProperty& prop) {
     return this->cUnit::createUI(prop);
 }
 
-__attribute__((weak)) void uBloomFilter::move() {
-    DDON_STUB("uBloomFilter::move")
-    /* stub */
+void uBloomFilter::move() {
+    f32 BloomCorrectRate = sScene::getInstance()->getCorrectBloomPassageFrame() / sScene::getInstance()->getCorrectBloomUseFrame();
+    if (BloomCorrectRate >= 1.0f) {
+        setVisible(false);
+        setDraw(false);
+    } else {
+        setVisible(true);
+        setDraw(true);
+    }
 }
 
 __attribute__((weak)) void uBloomFilter::drawBloom(cDraw* pdraw, uFilter* pOwner, const uBloomFilter::BloomParam& Param, f32 Transparency) {
@@ -83,10 +91,6 @@ __attribute__((weak)) void uBloomFilter::drawBloomPass(cDraw* pdraw, uFilter* pO
     DDON_STUB("uBloomFilter::drawBloomPass")
     /* stub */
 }
-
-inline uBloomFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uBloomFilter::MyDTI uBloomFilter::DTI("uBloomFilter", &::uFilter::DTI, 256ul, 0u, 0u);
 
 bool uBloomFilter::mCTREmulation;
 
@@ -110,9 +114,18 @@ void uBloomFilter::BloomParam::init() {
     mStencilID = -1;
 }
 
-__attribute__((weak)) void uBloomFilter::BloomParam::update(const uBloomFilter::BloomParam& Param) {
-    DDON_STUB("uBloomFilter::BloomParam::update")
-    /* stub */
+void uBloomFilter::BloomParam::update(const uBloomFilter::BloomParam& Param) {
+    nDraw::Texture* pGlare[4];
+    nDraw::Texture* pBloom[4];
+    for (s32 ctr = 0; ctr < 4; ctr++) {
+        pGlare[ctr] = mpRTGlareTemp[ctr];
+        pBloom[ctr] = mpRTBloom[ctr];
+    }
+    memcpy(this, &Param, sizeof(*this));
+    for (s32 ctr = 0; ctr < 4; ctr++) {
+        mpRTGlareTemp[ctr] = pGlare[ctr];
+        mpRTBloom[ctr] = pBloom[ctr];
+    }
 }
 
 __attribute__((weak)) void uBloomFilter::BloomParam::createTextures(uFilter* pOwner) {
@@ -174,24 +187,346 @@ bool uBloomFilter::BloomParam::isTexturesCreated() const {
     return false;
 }
 
-__attribute__((weak)) void uBloomFilter::BloomParam::setAttenuation(f32 StartZ, f32 EndZ) {
+void uBloomFilter::BloomParam::setAttenuation(f32 StartZ, f32 EndZ) {
     mStartZ = StartZ;
     mEndZ = EndZ;
     mAttenuationEnable = (*reinterpret_cast<u32*>(&mStartZ) | *reinterpret_cast<u32*>(&mEndZ)) != 0;
+}
+
+const MtDTI& uBlurFilter::getDTI() const {
+    return uBlurFilter::DTI;
+}
+
+uBlurFilter::uBlurFilter() {
+    nDraw::FORMAT_TYPE fmt = sRender::getInstance()->isSRGBEnable() ? nDraw::FORMAT_B8G8R8A8_UNORM_SRGB : nDraw::FORMAT_B8G8R8A8_UNORM;
+    mPriority = 0x1021;
+    mType = BLUR_GAUSSIAN;
+    mColor = MtVector4::One;
+    mBlendStateType = BS_BLENDALPHA;
+    mBlurCount = 1;
+    mBlurParam = 1.79f;
+    mpTempTexture[0] = new (16u) nDraw::Texture(DTI.getName(), "TempTexture00", sRender::getInstance()->getScreenSize().w / 2, sRender::getInstance()->getScreenSize().h / 2, 1, 1, fmt, nDraw::USAGE_RENDERTARGET, 2, nDraw::TEXMEMORY_VRAM);
+    mpTempTexture[1] = new (16u) nDraw::Texture(DTI.getName(), "TempTexture01", sRender::getInstance()->getScreenSize().w / 2, sRender::getInstance()->getScreenSize().h / 2, 1, 1, fmt, nDraw::USAGE_RENDERTARGET, 2, nDraw::TEXMEMORY_VRAM);
+    mNearDistance = 0.0f;
+    mAttenuation = 1.0f;
+    mStencilID = -1;
+    mUseAlphaMask = false;
+    memset(mSpheres, 0, sizeof(mSpheres));
+}
+
+uBlurFilter::~uBlurFilter() {
+    for (s32 i = 0; i < 2; i++) {
+        if (mpTempTexture[i] != nullptr) {
+            mpTempTexture[i]->release();
+            mpTempTexture[i] = nullptr;
+        }
+    }
+}
+
+void uBlurFilter::move() {
+}
+
+MtUI* uBlurFilter::createUI(MtProperty& prop) {
+    return this->cUnit::createUI(prop);
+}
+
+void uBlurFilter::createProperty(MtPropertyList& s) {
+    this->uFilter::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mBlendStateType", &mBlendStateType, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mType", &mType, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mBlurCount", &mBlurCount, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mBlurParam", &mBlurParam, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mColor", &mColor, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mStencilID", &mStencilID, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mUseAlphaMask", &mUseAlphaMask, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mAttenuation", &mAttenuation, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mNearDistance", &mNearDistance, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mSpheres", &mSpheres[0], 32u, 4u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpTempTexture", reinterpret_cast<MtObject* *>(&mpTempTexture[0]), 35u, 2u);
+}
+
+__attribute__((weak)) void uBlurFilter::draw(cDraw* pdraw) {
+    DDON_STUB("uBlurFilter::draw")
+    /* stub */
+}
+
+__attribute__((weak)) void uBlurFilter::setupMaskParam(cDraw* pdraw) {
+    DDON_STUB("uBlurFilter::setupMaskParam")
+    /* stub */
+}
+
+MtObject* uBlurFilter::MyDTI::newInstance() const {
+    return new (16u) uBlurFilter;
+}
+
+const MtDTI& uBokehFilter::getDTI() const {
+    return uBokehFilter::DTI;
+}
+
+uBokehFilter::~uBokehFilter() {
+    if (mpNearTexture != nullptr) {
+        mpNearTexture->release();
+        mpNearTexture = nullptr;
+    }
+    if (mpFarTexture != nullptr) {
+        mpFarTexture->release();
+        mpFarTexture = nullptr;
+    }
+    if (mpSmallZ != nullptr) {
+        mpSmallZ->release();
+        mpSmallZ = nullptr;
+    }
+    if (mpInflateZ == nullptr) {
+        return;
+    }
+    mpInflateZ->release();
+    mpInflateZ = nullptr;
+}
+
+void uBokehFilter::sync() {
+    // Approximate from the ELF
+    if ((sRender::mpInstance)->mSRGBEnable) {
+        if (mpSmallZ == nullptr) {
+            mpSmallZ = new (16u) nDraw::Texture(uBokehFilter::DTI.mName, "tt1", static_cast<u32>(static_cast<int>((sRender::mpInstance)->mScreenSize.wh + (static_cast<unsigned int>(static_cast<int>((sRender::mpInstance)->mScreenSize.wh) >> 31) >> 30)) >> 2), static_cast<u32>(static_cast<int>(((sRender::mpInstance)->mScreenSize.wh >> 32) + (static_cast<unsigned int>(static_cast<long>((sRender::mpInstance)->mScreenSize.wh) >> 63) >> 30)) >> 2), 1u, 1u, nDraw::FORMAT_B8G8R8A8_UNORM, nDraw::USAGE_RENDERTARGET, 2u, nDraw::TEXMEMORY_VRAM);
+        }
+        if (mpInflateZ == nullptr) {
+            mpInflateZ = new (16u) nDraw::Texture(uBokehFilter::DTI.mName, "tt2", static_cast<unsigned int>((static_cast<unsigned long>(static_cast<long>(static_cast<int>((sRender::mpInstance)->mScreenSize.wh)) * 1717986919) >> 63) + (static_cast<int>(static_cast<unsigned long>(static_cast<long>(static_cast<int>((sRender::mpInstance)->mScreenSize.wh)) * 1717986919) >> 32) >> 1)), static_cast<unsigned int>((static_cast<unsigned long>(static_cast<long>(static_cast<int>((sRender::mpInstance)->mScreenSize.wh >> 32)) * 1717986919) >> 63) + (static_cast<int>(static_cast<unsigned long>(static_cast<long>(static_cast<int>((sRender::mpInstance)->mScreenSize.wh >> 32)) * 1717986919) >> 32) >> 1)), 1u, 1u, nDraw::FORMAT_B8G8R8A8_UNORM, nDraw::USAGE_RENDERTARGET, 2u, nDraw::TEXMEMORY_VRAM);
+        }
+        if (mpTempTexture[0] == nullptr) {
+            mpTempTexture[0] = new (16u) nDraw::Texture(uBokehFilter::DTI.mName, "tt3", static_cast<u32>(static_cast<int>((sRender::mpInstance)->mScreenSize.wh + (static_cast<unsigned int>((sRender::mpInstance)->mScreenSize.wh) >> 31)) >> 1), static_cast<u32>(static_cast<int>(((sRender::mpInstance)->mScreenSize.wh >> 32) + ((sRender::mpInstance)->mScreenSize.wh >> 63)) >> 1), 3u, 1u, nDraw::FORMAT_R16G16B16A16_FLOAT, nDraw::USAGE_RENDERTARGET, 2u, nDraw::TEXMEMORY_VRAM);
+        }
+        if (mDisableNear) {
+            if (mpNearTexture != nullptr) {
+                mpNearTexture->release();
+                mpNearTexture = nullptr;
+            }
+        } else {
+            if (mpNearTexture == nullptr) {
+                mpNearTexture = new (16u) nDraw::Texture(uBokehFilter::DTI.mName, "tt4", static_cast<u32>(static_cast<int>((sRender::mpInstance)->mScreenSize.wh) / 3), static_cast<u32>(static_cast<int>((sRender::mpInstance)->mScreenSize.wh >> 32) / 3), 1u, 1u, nDraw::FORMAT_B8G8R8A8_UNORM_SRGB, nDraw::USAGE_RENDERTARGET, 2u, nDraw::TEXMEMORY_VRAM);
+            }
+        }
+        if (mDisableFar) {
+            if (mpFarTexture != nullptr) {
+                mpFarTexture->release();
+                mpFarTexture = nullptr;
+            }
+        } else {
+            if (mpFarTexture == nullptr) {
+                mpFarTexture = new (16u) nDraw::Texture(uBokehFilter::DTI.mName, "tt5", static_cast<u32>(static_cast<int>((sRender::mpInstance)->mScreenSize.wh) / 3), static_cast<u32>(static_cast<int>((sRender::mpInstance)->mScreenSize.wh >> 32) / 3), 1u, 1u, nDraw::FORMAT_B8G8R8A8_UNORM_SRGB, nDraw::USAGE_RENDERTARGET, 2u, nDraw::TEXMEMORY_VRAM);
+            }
+        }
+    } else {
+        if (mpSmallZ == nullptr) {
+            mpSmallZ = new (16u) nDraw::Texture(uBokehFilter::DTI.mName, "tt1", static_cast<u32>(static_cast<int>((sRender::mpInstance)->mScreenSize.wh + (static_cast<unsigned int>(static_cast<int>((sRender::mpInstance)->mScreenSize.wh) >> 31) >> 30)) >> 2), static_cast<u32>(static_cast<int>(((sRender::mpInstance)->mScreenSize.wh >> 32) + (static_cast<unsigned int>(static_cast<long>((sRender::mpInstance)->mScreenSize.wh) >> 63) >> 30)) >> 2), 1u, 1u, nDraw::FORMAT_B8G8R8A8_UNORM, nDraw::USAGE_RENDERTARGET, 2u, nDraw::TEXMEMORY_VRAM);
+        }
+        if (mpInflateZ == nullptr) {
+            mpInflateZ = new (16u) nDraw::Texture(uBokehFilter::DTI.mName, "tt2", static_cast<unsigned int>((static_cast<unsigned long>(static_cast<long>(static_cast<int>((sRender::mpInstance)->mScreenSize.wh)) * 1717986919) >> 63) + (static_cast<int>(static_cast<unsigned long>(static_cast<long>(static_cast<int>((sRender::mpInstance)->mScreenSize.wh)) * 1717986919) >> 32) >> 1)), static_cast<unsigned int>((static_cast<unsigned long>(static_cast<long>(static_cast<int>((sRender::mpInstance)->mScreenSize.wh >> 32)) * 1717986919) >> 63) + (static_cast<int>(static_cast<unsigned long>(static_cast<long>(static_cast<int>((sRender::mpInstance)->mScreenSize.wh >> 32)) * 1717986919) >> 32) >> 1)), 1u, 1u, nDraw::FORMAT_B8G8R8A8_UNORM, nDraw::USAGE_RENDERTARGET, 2u, nDraw::TEXMEMORY_VRAM);
+        }
+        if (mpTempTexture[0] == nullptr) {
+            mpTempTexture[0] = new (16u) nDraw::Texture(uBokehFilter::DTI.mName, "tt3", static_cast<u32>(static_cast<int>((sRender::mpInstance)->mScreenSize.wh + (static_cast<unsigned int>((sRender::mpInstance)->mScreenSize.wh) >> 31)) >> 1), static_cast<u32>(static_cast<int>(((sRender::mpInstance)->mScreenSize.wh >> 32) + ((sRender::mpInstance)->mScreenSize.wh >> 63)) >> 1), 3u, 1u, nDraw::FORMAT_R16G16B16A16_FLOAT, nDraw::USAGE_RENDERTARGET, 2u, nDraw::TEXMEMORY_VRAM);
+        }
+        if (mDisableNear) {
+            if (mpNearTexture != nullptr) {
+                mpNearTexture->release();
+                mpNearTexture = nullptr;
+            }
+        } else {
+            if (mpNearTexture == nullptr) {
+                mpNearTexture = new (16u) nDraw::Texture(uBokehFilter::DTI.mName, "tt4", static_cast<u32>(static_cast<int>((sRender::mpInstance)->mScreenSize.wh) / 3), static_cast<u32>(static_cast<int>((sRender::mpInstance)->mScreenSize.wh >> 32) / 3), 1u, 1u, nDraw::FORMAT_B8G8R8A8_UNORM, nDraw::USAGE_RENDERTARGET, 2u, nDraw::TEXMEMORY_VRAM);
+            }
+        }
+        if (mDisableFar) {
+            if (mpFarTexture != nullptr) {
+                mpFarTexture->release();
+                mpFarTexture = nullptr;
+            }
+        } else {
+            if (mpFarTexture == nullptr) {
+                mpFarTexture = new (16u) nDraw::Texture(uBokehFilter::DTI.mName, "tt5", static_cast<u32>(static_cast<int>((sRender::mpInstance)->mScreenSize.wh) / 3), static_cast<u32>(static_cast<int>((sRender::mpInstance)->mScreenSize.wh >> 32) / 3), 1u, 1u, nDraw::FORMAT_B8G8R8A8_UNORM, nDraw::USAGE_RENDERTARGET, 2u, nDraw::TEXMEMORY_VRAM);
+            }
+        }
+    }
+}
+
+__attribute__((weak)) void uBokehFilter::moveAfter() {
+    DDON_STUB("uBokehFilter::moveAfter")
+    /* stub */
+}
+
+MtUI* uBokehFilter::createUI(MtProperty& prop) {
+    return this->cUnit::createUI(prop);
+}
+
+void uBokehFilter::createProperty(MtPropertyList& s) {
+    this->uFilter::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mGradateColor", &mGradateColor, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mNearBlurLimit", &mNearBlurLimit, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFarBlurLimit", &mFarBlurLimit, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_F32, "mFocal", reinterpret_cast<MT_MFUNC>(&::uDOFFilter::getFocal), reinterpret_cast<MT_MFUNC>(&::uDOFFilter::setFocal), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_F32, "mNear", reinterpret_cast<MT_MFUNC>(&::uDOFFilter::getNear), reinterpret_cast<MT_MFUNC>(&::uDOFFilter::setNear), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_F32, "mFar", reinterpret_cast<MT_MFUNC>(&::uDOFFilter::getFar), reinterpret_cast<MT_MFUNC>(&::uDOFFilter::setFar), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "mAperture", &mAperture, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFocalLength", &mFocalLength, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCoCScale", &mCoCScale, 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCoCBias", &mCoCBias, 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mLowCoCScale", &mLowCoCScale, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mPreset", &mPreset, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mPattern", &mPattern, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mMipScale", &mMipScale, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mMipBias", &mMipBias, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mMipScaleNear", &mMipScaleNear, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mMipScaleFar", &mMipScaleFar, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mAlphaScale", &mAlphaScale, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mScale", &mScale, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mScaleNear", &mScaleNear, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mScaleFar", &mScaleFar, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mDisableNear", &mDisableNear, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mDisableFar", &mDisableFar, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mUseFarReduction", &mUseFarReduction, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCorrectReductionNoise", &mCorrectReductionNoise, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFast", &mFast, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFP16", &mFP16, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mDithering", &mDithering, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mTapPattern", &mTapPattern[0], 32u, 25u);
+    s << MtProperty(static_cast<MtObject*>(this), "mTapCount", &mTapCount, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpNearTexture", reinterpret_cast<MtObject* *>(&mpNearTexture), 2u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpFarTexture", reinterpret_cast<MtObject* *>(&mpFarTexture), 2u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpTempTexture[0]", reinterpret_cast<MtObject* *>(&mpTempTexture[0]), 2u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpTempTexture[1]", reinterpret_cast<MtObject* *>(&mpTempTexture[1]), 2u, 0u);
+}
+
+__attribute__((weak)) void uBokehFilter::draw(cDraw* pdraw) {
+    DDON_STUB("uBokehFilter::draw")
+    /* stub */
+}
+
+__attribute__((weak)) void uBokehFilter::setComposite(cDraw* pdraw, f32 mipscale, MtFloat2* tappattern) {
+    DDON_STUB("uBokehFilter::setComposite")
+    /* stub */
+}
+
+MtObject* uBokehFilter::MyDTI::newInstance() const {
+    return new (16u) uBokehFilter;
+}
+
+const MtDTI& uChromaticAberrationFilter::getDTI() const {
+    return uChromaticAberrationFilter::DTI;
+}
+
+uChromaticAberrationFilter::uChromaticAberrationFilter() {
+    mDistortion = -1.0f;
+    mFocusBegin = 1000.0f;
+    mFocusEnd = 100.0f;
+    mUseMask = false;
+    mSoftness = 0.0f;
+    mScaler = 1.0f;
+    nDraw::Scene* p_scene = sRender::getInstance()->getPrimaryScene();
+    nDraw::FORMAT_TYPE fmt = p_scene->getTexture(nDraw::PASS_FILTER)->getFormat();
+    mpTexture = new (16u) nDraw::Texture(getDTI().getName(), "mpTexture", sRender::getInstance()->getScreenSize().w, sRender::getInstance()->getScreenSize().h, 3, 1, fmt, nDraw::USAGE_RENDERTARGET, 2, nDraw::TEXMEMORY_VRAM);
+    mpTempTexture[0] = new (16u) nDraw::Texture(getDTI().getName(), "mpTexture1", sRender::getInstance()->getScreenSize().w >> 1, sRender::getInstance()->getScreenSize().h >> 1, 1, 1, fmt, nDraw::USAGE_RENDERTARGET, 2, nDraw::TEXMEMORY_VRAM);
+    mpTempTexture[1] = new (16u) nDraw::Texture(getDTI().getName(), "mpTexture2", sRender::getInstance()->getScreenSize().w >> 2, sRender::getInstance()->getScreenSize().h >> 2, 1, 1, fmt, nDraw::USAGE_RENDERTARGET, 2, nDraw::TEXMEMORY_VRAM);
+    if (sRender::getInstance()->isSRGBEnable()) {
+        if (sRender::getInstance()->getPrimaryScene()->getHDRType() == nDraw::HDR_FLOAT && (sRender::getInstance()->getCaps().rtf & 4)) {
+            mpToneMap = new (16u) nDraw::Texture(1024, 1, 1, nDraw::FORMAT_R10G10B10A2_UNORM, nDraw::USAGE_RENDERTARGET, 0, nullptr, 0, nullptr, nDraw::TEXMEMORY_VRAM);
+        } else {
+            mpToneMap = new (16u) nDraw::Texture(1024, 1, 1, nDraw::FORMAT_B8G8R8A8_UNORM_SRGB, nDraw::USAGE_RENDERTARGET, 0, nullptr, 0, nullptr, nDraw::TEXMEMORY_VRAM);
+        }
+    } else {
+        mpToneMap = new (16u) nDraw::Texture(256, 1, 1, nDraw::FORMAT_B8G8R8A8_UNORM, nDraw::USAGE_RENDERTARGET, 0, nullptr, 0, nullptr, nDraw::TEXMEMORY_VRAM);
+    }
+    mpDistortionTexture = nullptr;
+    mToneCurve = false;
+    mSampleCount = 2;
+    mToneCurveR = MtHermiteCurve::Linear;
+    mToneCurveG = MtHermiteCurve::Linear;
+    mToneCurveB = MtHermiteCurve::Linear;
+}
+
+uChromaticAberrationFilter::~uChromaticAberrationFilter() {
+    if (mpDistortionTexture != nullptr) {
+        mpDistortionTexture->release();
+        mpDistortionTexture = nullptr;
+    }
+    if (mpTexture != nullptr) {
+        mpTexture->release();
+        mpTexture = nullptr;
+    }
+    if (mpToneMap != nullptr) {
+        mpToneMap->release();
+        mpToneMap = nullptr;
+    }
+    for (u32 i = 0; i < 2; i++) {
+        if (mpTempTexture[i] != nullptr) {
+            mpTempTexture[i]->release();
+            mpTempTexture[i] = nullptr;
+        }
+    }
+}
+
+void uChromaticAberrationFilter::createProperty(MtPropertyList& s) {
+    this->uFilter::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mDistortion", &mDistortion, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mScaler", &mScaler, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mSoftness", &mSoftness, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpDistortionTexture", "resource", static_cast<void*>(&mpDistortionTexture), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mUseMask", &mUseMask, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFocusBegin", &mFocusBegin, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFocusEnd", &mFocusEnd, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mSampleCount", &mSampleCount, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mToneCurve", &mToneCurve, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mToneCurveR", &mToneCurveR, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mToneCurveG", &mToneCurveG, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mToneCurveB", &mToneCurveB, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpToneMap", reinterpret_cast<MtObject* *>(&mpToneMap), 2u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpTexture", reinterpret_cast<MtObject* *>(&mpTexture), 2u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpTempTexture[0]", reinterpret_cast<MtObject* *>(&mpTempTexture[0]), 2u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpTempTexture[1]", reinterpret_cast<MtObject* *>(&mpTempTexture[1]), 2u, 0u);
+}
+
+MtUI* uChromaticAberrationFilter::createUI(MtProperty& prop) {
+    return this->cUnit::createUI(prop);
+}
+
+void uChromaticAberrationFilter::move() {
+}
+
+__attribute__((weak)) void uChromaticAberrationFilter::draw(cDraw* pdraw) {
+    DDON_STUB("uChromaticAberrationFilter::draw")
+    /* stub */
+}
+
+MtObject* uChromaticAberrationFilter::MyDTI::newInstance() const {
+    return new (16u) uChromaticAberrationFilter;
 }
 
 const MtDTI& uColorCorrectFilter::getDTI() const {
     return uColorCorrectFilter::DTI;
 }
 
-uColorCorrectFilter::~uColorCorrectFilter() {
-    DDON_STUB("uColorCorrectFilter::~uColorCorrectFilter")
-    /* stub */
+uColorCorrectFilter::uColorCorrectFilter() {
+    mPriority = 0x6590;
+    mParam.init();
+    mParam.createTextures();
 }
 
-__attribute__((weak)) void uColorCorrectFilter::move() {
-    DDON_STUB("uColorCorrectFilter::move")
-    /* stub */
+uColorCorrectFilter::~uColorCorrectFilter() {
+    if (mParam.mpToneMap != nullptr) {
+        mParam.mpToneMap->release();
+        mParam.mpToneMap = nullptr;
+    }
+    if (mParam.mpVolumeColorCorrect != nullptr) {
+        mParam.mpVolumeColorCorrect->release();
+        mParam.mpVolumeColorCorrect = nullptr;
+    }
+}
+
+void uColorCorrectFilter::move() {
+    mParam.mMatrix = MtMatrix::Identity;
+    for (u32 i = 0; i < 16; i++) {
+        if (mCorrector[i].mParams.mEnable && mCorrector[i].mParams.mType != 0) {
+            mParam.mMatrix *= mCorrector[i].mParams.getMatrix();
+        }
+    }
 }
 
 void uColorCorrectFilter::draw(cDraw* pdraw) {
@@ -224,14 +559,18 @@ void uColorCorrectFilter::createProperty(MtPropertyList& s) {
 
 static auto ddon_emit_0x01b5eb70 __attribute__((used)) = &uColorCorrectFilter::getAttenuationStartZ;
 
-__attribute__((weak)) void uColorCorrectFilter::setAttenuationStartZ(f32 StartZ) {
-    DDON_STUB("uColorCorrectFilter::setAttenuationStartZ")
-    /* stub */
+void uColorCorrectFilter::setAttenuationStartZ(f32 StartZ) {
+    mParam.mStartZ = StartZ;
+    if (*reinterpret_cast<u32*>(&mParam.mStartZ) != 0 || *reinterpret_cast<u32*>(&mParam.mEndZ) != 0) {
+        mParam.mAttenuationEnable = 1;
+    } else {
+        mParam.mAttenuationEnable = 0;
+    }
 }
 
 static auto ddon_emit_0x01b5ebb0 __attribute__((used)) = &uColorCorrectFilter::getAttenuationEndZ;
 
-__attribute__((weak)) void uColorCorrectFilter::setAttenuationEndZ(f32 EndZ) {
+void uColorCorrectFilter::setAttenuationEndZ(f32 EndZ) {
     mParam.mEndZ = EndZ;
     mParam.mAttenuationEnable = (*reinterpret_cast<u32*>(&mParam.mStartZ) | *reinterpret_cast<u32*>(&mParam.mEndZ)) != 0;
 }
@@ -241,18 +580,15 @@ __attribute__((weak)) void uColorCorrectFilter::drawColorCorrect(cDraw* pdraw, u
     /* stub */
 }
 
-__attribute__((weak)) void uColorCorrectFilter::setToneCurve(const MtHermiteCurve& curve) {
-    DDON_STUB("uColorCorrectFilter::setToneCurve")
-    /* stub */
+void uColorCorrectFilter::setToneCurve(const MtHermiteCurve& curve) {
+    mParam.mToneCurveR = curve;
+    mParam.mToneCurveG = curve;
+    mParam.mToneCurveB = curve;
 }
 
 MtHermiteCurve uColorCorrectFilter::getToneCurve() {
     return mParam.mToneCurveR;
 }
-
-inline uColorCorrectFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uColorCorrectFilter::MyDTI uColorCorrectFilter::DTI("uColorCorrectFilter", &::uFilter::DTI, 2272ul, 0u, 0u);
 
 MtObject* uColorCorrectFilter::MyDTI::newInstance() const {
     return new (16u) uColorCorrectFilter;
@@ -273,13 +609,8 @@ void uColorCorrectFilter::Corrector::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mFactor2", &mParams.mFactor2, 0u, 0u);
 }
 
-inline uColorCorrectFilter::Corrector::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uColorCorrectFilter::Corrector::MyDTI uColorCorrectFilter::Corrector::DTI("uColorCorrectFilter::Corrector", &::MtObject::DTI, 64ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uColorCorrectFilter::Corrector::MyDTI::newInstance() const {
-    DDON_STUB("uColorCorrectFilter::Corrector::MyDTI::newInstance")
-    return nullptr;
+MtObject* uColorCorrectFilter::Corrector::MyDTI::newInstance() const {
+    return new (16) uColorCorrectFilter::Corrector;
 }
 
 __attribute__((weak)) MtMatrix uColorCorrectFilter::Params::getMatrix() const {
@@ -287,12 +618,53 @@ __attribute__((weak)) MtMatrix uColorCorrectFilter::Params::getMatrix() const {
     __builtin_unreachable();
 }
 
-__attribute__((weak)) void uColorCorrectFilter::ColorCorrectParam::init() {
-    DDON_STUB("uColorCorrectFilter::ColorCorrectParam::init")
-    /* stub */
+void uColorCorrectFilter::ColorCorrectParam::init() {
+    for (u32 i = 0;;) {
+        mParams[i].mFactor.x = 0.5f;
+        mParams[i].mFactor.y = 0.5f;
+        mParams[i].mFactor.z = 0.5f;
+        mParams[i].mFactor.pad_ = 0.0f;
+        mParams[i].mFactor2.x = 1.0f;
+        mParams[i].mFactor2.y = 1.0f;
+        mParams[i].mFactor2.z = 1.0f;
+        mParams[i].mFactor2.pad_ = 0.0f;
+        mParams[i].mType = 0;
+        mParams[i].mEnable = true;
+        if (i != 15) {
+            i = i + 1u;
+        } else {
+            break;
+        }
+    }
+    mPos.x = MtVector3::Zero.x;
+    mPos.y = MtVector3::Zero.y;
+    mPos.z = MtVector3::Zero.z;
+    mPos.pad_ = 0.0f;
+    mMatrix.m[0].x = MtMatrix::Identity.m[0].x;
+    mMatrix.m[0].y = MtMatrix::Identity.m[0].y;
+    mMatrix.m[0].z = MtMatrix::Identity.m[0].z;
+    mMatrix.m[0].w = MtMatrix::Identity.m[0].w;
+    mMatrix.m[1] = MtMatrix::Identity.m[1];
+    mMatrix.m[2] = MtMatrix::Identity.m[2];
+    mMatrix.m[3] = MtMatrix::Identity.m[3];
+    mToneCurveR = MtHermiteCurve::Linear;
+    mToneCurveG = MtHermiteCurve::Linear;
+    mToneCurveB = MtHermiteCurve::Linear;
+    mGamma.x = MtVector3::One.x;
+    mGamma.y = MtVector3::One.y;
+    mGamma.z = MtVector3::One.z;
+    mpVolumeColorCorrect = nullptr;
+    mCullingEnable = false;
+    mScreenAttenuateFlag = false;
+    mVolumeInterpolateQuality = 0;
+    mEndZ = 0.0f;
+    mAttenuationEnable = 0;
+    mGamma.pad_ = 0.0f;
+    mpToneMap = nullptr;
+    mStartZ = 0.0f;
 }
 
-__attribute__((weak)) void uColorCorrectFilter::ColorCorrectParam::update(const uColorCorrectFilter::ColorCorrectParam& Param) {
+void uColorCorrectFilter::ColorCorrectParam::update(const uColorCorrectFilter::ColorCorrectParam& Param) {
     nDraw::Texture* pToneMap = mpToneMap;
     rTexture* pVolumeColorCorrect = mpVolumeColorCorrect;
     
@@ -303,9 +675,16 @@ __attribute__((weak)) void uColorCorrectFilter::ColorCorrectParam::update(const 
     mpToneMap = pToneMap;
 }
 
-__attribute__((weak)) void uColorCorrectFilter::ColorCorrectParam::createTextures() {
-    DDON_STUB("uColorCorrectFilter::ColorCorrectParam::createTextures")
-    /* stub */
+void uColorCorrectFilter::ColorCorrectParam::createTextures() {
+    if ((sRender::mpInstance)->mSRGBEnable) {
+        if (((sRender::mpInstance)->mpPrimaryScene->mHDRType == nDraw::HDR_FLOAT) && (((sRender::mpInstance)->mCaps.rtf & 4u) != 0)) {
+            mpToneMap = new (16u) nDraw::Texture(1024u, 1u, 1u, nDraw::FORMAT_R10G10B10A2_UNORM, nDraw::USAGE_RENDERTARGET, 0u, static_cast<nDraw::Texture*>(nullptr), 0u, static_cast<void*>(nullptr), nDraw::TEXMEMORY_VRAM);
+        } else {
+            mpToneMap = new (16u) nDraw::Texture(1024u, 1u, 1u, nDraw::FORMAT_B8G8R8A8_UNORM_SRGB, nDraw::USAGE_RENDERTARGET, 0u, static_cast<nDraw::Texture*>(nullptr), 0u, static_cast<void*>(nullptr), nDraw::TEXMEMORY_VRAM);
+        }
+    } else {
+        mpToneMap = new (16u) nDraw::Texture(256u, 1u, 1u, nDraw::FORMAT_B8G8R8A8_UNORM, nDraw::USAGE_RENDERTARGET, 0u, static_cast<nDraw::Texture*>(nullptr), 0u, static_cast<void*>(nullptr), nDraw::TEXMEMORY_VRAM);
+    }
 }
 
 void uColorCorrectFilter::ColorCorrectParam::releaseTextures() {
@@ -328,7 +707,7 @@ bool uColorCorrectFilter::ColorCorrectParam::isTexturesCreated() const {
     }
 }
 
-__attribute__((weak)) void uColorCorrectFilter::ColorCorrectParam::setAttenuation(f32 StartZ, f32 EndZ) {
+void uColorCorrectFilter::ColorCorrectParam::setAttenuation(f32 StartZ, f32 EndZ) {
     mStartZ = StartZ;
     mEndZ = EndZ;
     mAttenuationEnable = (*reinterpret_cast<u32*>(&mStartZ) | *reinterpret_cast<u32*>(&mEndZ)) != 0;
@@ -339,20 +718,105 @@ __attribute__((weak)) void uColorCorrectFilter::ColorCorrectParam::updateMatrix(
     /* stub */
 }
 
+const MtDTI& uColorFogFilter::getDTI() const {
+    return uColorFogFilter::DTI;
+}
+
+void uColorFogFilter::move() {
+}
+
+void uColorFogFilter::draw(cDraw* pdraw) {
+}
+
+MtUI* uColorFogFilter::createUI(MtProperty& prop) {
+    return this->cUnit::createUI(prop);
+}
+
+void uColorFogFilter::createProperty(MtPropertyList& s) {
+    this->uFilter::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mBlendStateType", &mBlendStateType, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mType", &mType, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mColor", &mColor, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mDepthStart", &mDepthStart, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mDepthEnd", &mDepthEnd, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mEaseCurve", &mEaseCurve, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mDensity", &mDensity, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mHeightStart", &mHeightStart, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mHeightEnd", &mHeightEnd, 0u, 0u);
+}
+
+__attribute__((weak)) MtObject* uColorFogFilter::MyDTI::newInstance() const {
+    DDON_STUB("uColorFogFilter::MyDTI::newInstance")
+    return nullptr;
+}
+
+const MtDTI& uCrossFadeFilter::getDTI() const {
+    return uCrossFadeFilter::DTI;
+}
+
+uCrossFadeFilter::~uCrossFadeFilter() {
+    DDON_STUB("uCrossFadeFilter::~uCrossFadeFilter")
+    /* stub */
+}
+
+__attribute__((weak)) void uCrossFadeFilter::draw(cDraw* pdraw) {
+    DDON_STUB("uCrossFadeFilter::draw")
+    /* stub */
+}
+
+MtUI* uCrossFadeFilter::createUI(MtProperty& prop) {
+    return this->cUnit::createUI(prop);
+}
+
+void uCrossFadeFilter::createProperty(MtPropertyList& s) {
+    this->uFilter::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "Capture", static_cast<MT_MFUNC>(&::uCrossFadeFilter::capture), 10u);
+    s << MtProperty(static_cast<MtObject*>(this), "mBlend", &mBlend, 0u, 0u);
+}
+
+void uCrossFadeFilter::capture() {
+    (sRender::mpInstance)->sRender::beginFrameCache();
+    mCached = true;
+}
+
+__attribute__((weak)) MtObject* uCrossFadeFilter::MyDTI::newInstance() const {
+    DDON_STUB("uCrossFadeFilter::MyDTI::newInstance")
+    return nullptr;
+}
+
 const MtDTI& uDOFFilter::getDTI() const {
     return uDOFFilter::DTI;
 }
 
-__attribute__((noinline)) uDOFFilter::~uDOFFilter() {
-    DDON_STUB("uDOFFilter::~uDOFFilter")
-    /* stub */
+uDOFFilter::~uDOFFilter() {
+    for (s32 i = 0; i < 2; i++) {
+        if (mpTempTexture[i] != nullptr) {
+            mpTempTexture[i]->release();
+            mpTempTexture[i] = nullptr;
+        }
+    }
+    if (mpTempAccTexture != nullptr) {
+        mpTempAccTexture->release();
+        mpTempAccTexture = nullptr;
+    }
+    if (mpDiaphragm != nullptr) {
+        mpDiaphragm->release();
+        mpDiaphragm = nullptr;
+    }
+    if (mpGSDOFBlendState != nullptr) {
+        mpGSDOFBlendState->release();
+        mpGSDOFBlendState = nullptr;
+    }
+    if (mpGSDOFDepthState != nullptr) {
+        mpGSDOFDepthState->release();
+        mpGSDOFDepthState = nullptr;
+    }
 }
 
-__attribute__((weak)) void uDOFFilter::move() {
+void uDOFFilter::move() {
 }
 
 void uDOFFilter::sync() {
-    // Approximate from the ELF
     if (!(sRender::mpInstance)->mSRGBEnable) {
         if (mbGSDOF) {
             if (mpDiaphragm == nullptr) {
@@ -363,10 +827,10 @@ void uDOFFilter::sync() {
             }
         } else {
             if (mpTempTexture[0] == nullptr) {
-                mpTempTexture[0] = new (16u) nDraw::Texture(uDOFFilter::DTI.mName, "TempTexture00", static_cast<u32>(static_cast<int>(static_cast<unsigned long>((sRender::mpInstance)->mScreenSize.wh) + static_cast<unsigned long>(static_cast<unsigned int>((sRender::mpInstance)->mScreenSize.wh) >> 31)) >> 1), static_cast<u32>(static_cast<int>(((sRender::mpInstance)->mScreenSize.wh >> 32) + ((sRender::mpInstance)->mScreenSize.wh >> 63)) >> 1), 1u, 1u, nDraw::FORMAT_B8G8R8A8_UNORM, nDraw::USAGE_RENDERTARGET, 2u, nDraw::TEXMEMORY_VRAM);
+                mpTempTexture[0] = new (16u) nDraw::Texture(uDOFFilter::DTI.mName, "TempTexture00", static_cast<u32>(static_cast<int>((sRender::mpInstance)->mScreenSize.wh + (static_cast<unsigned int>((sRender::mpInstance)->mScreenSize.wh) >> 31)) >> 1), static_cast<u32>(static_cast<int>(((sRender::mpInstance)->mScreenSize.wh >> 32) + ((sRender::mpInstance)->mScreenSize.wh >> 63)) >> 1), 1u, 1u, nDraw::FORMAT_B8G8R8A8_UNORM, nDraw::USAGE_RENDERTARGET, 2u, nDraw::TEXMEMORY_VRAM);
             }
             if (mpTempTexture[1] == nullptr) {
-                mpTempTexture[1] = new (16u) nDraw::Texture(uDOFFilter::DTI.mName, "TempTexture01", static_cast<u32>(static_cast<int>(static_cast<unsigned long>((sRender::mpInstance)->mScreenSize.wh) + static_cast<unsigned long>(static_cast<unsigned int>((sRender::mpInstance)->mScreenSize.wh) >> 31)) >> 1), static_cast<u32>(static_cast<int>(((sRender::mpInstance)->mScreenSize.wh >> 32) + ((sRender::mpInstance)->mScreenSize.wh >> 63)) >> 1), 1u, 1u, nDraw::FORMAT_B8G8R8A8_UNORM, nDraw::USAGE_RENDERTARGET, 2u, nDraw::TEXMEMORY_VRAM);
+                mpTempTexture[1] = new (16u) nDraw::Texture(uDOFFilter::DTI.mName, "TempTexture01", static_cast<u32>(static_cast<int>((sRender::mpInstance)->mScreenSize.wh + (static_cast<unsigned int>((sRender::mpInstance)->mScreenSize.wh) >> 31)) >> 1), static_cast<u32>(static_cast<int>(((sRender::mpInstance)->mScreenSize.wh >> 32) + ((sRender::mpInstance)->mScreenSize.wh >> 63)) >> 1), 1u, 1u, nDraw::FORMAT_B8G8R8A8_UNORM, nDraw::USAGE_RENDERTARGET, 2u, nDraw::TEXMEMORY_VRAM);
             }
         }
     } else {
@@ -379,10 +843,10 @@ void uDOFFilter::sync() {
             }
         } else {
             if (mpTempTexture[0] == nullptr) {
-                mpTempTexture[0] = new (16u) nDraw::Texture(uDOFFilter::DTI.mName, "TempTexture00", static_cast<u32>(static_cast<int>(static_cast<unsigned long>((sRender::mpInstance)->mScreenSize.wh) + static_cast<unsigned long>(static_cast<unsigned int>((sRender::mpInstance)->mScreenSize.wh) >> 31)) >> 1), static_cast<u32>(static_cast<int>(((sRender::mpInstance)->mScreenSize.wh >> 32) + ((sRender::mpInstance)->mScreenSize.wh >> 63)) >> 1), 1u, 1u, nDraw::FORMAT_B8G8R8A8_UNORM_SRGB, nDraw::USAGE_RENDERTARGET, 2u, nDraw::TEXMEMORY_VRAM);
+                mpTempTexture[0] = new (16u) nDraw::Texture(uDOFFilter::DTI.mName, "TempTexture00", static_cast<u32>(static_cast<int>((sRender::mpInstance)->mScreenSize.wh + (static_cast<unsigned int>((sRender::mpInstance)->mScreenSize.wh) >> 31)) >> 1), static_cast<u32>(static_cast<int>(((sRender::mpInstance)->mScreenSize.wh >> 32) + ((sRender::mpInstance)->mScreenSize.wh >> 63)) >> 1), 1u, 1u, nDraw::FORMAT_B8G8R8A8_UNORM_SRGB, nDraw::USAGE_RENDERTARGET, 2u, nDraw::TEXMEMORY_VRAM);
             }
             if (mpTempTexture[1] == nullptr) {
-                mpTempTexture[1] = new (16u) nDraw::Texture(uDOFFilter::DTI.mName, "TempTexture01", static_cast<u32>(static_cast<int>(static_cast<unsigned long>((sRender::mpInstance)->mScreenSize.wh) + static_cast<unsigned long>(static_cast<unsigned int>((sRender::mpInstance)->mScreenSize.wh) >> 31)) >> 1), static_cast<u32>(static_cast<int>(((sRender::mpInstance)->mScreenSize.wh >> 32) + ((sRender::mpInstance)->mScreenSize.wh >> 63)) >> 1), 1u, 1u, nDraw::FORMAT_B8G8R8A8_UNORM_SRGB, nDraw::USAGE_RENDERTARGET, 2u, nDraw::TEXMEMORY_VRAM);
+                mpTempTexture[1] = new (16u) nDraw::Texture(uDOFFilter::DTI.mName, "TempTexture01", static_cast<u32>(static_cast<int>((sRender::mpInstance)->mScreenSize.wh + (static_cast<unsigned int>((sRender::mpInstance)->mScreenSize.wh) >> 31)) >> 1), static_cast<u32>(static_cast<int>(((sRender::mpInstance)->mScreenSize.wh >> 32) + ((sRender::mpInstance)->mScreenSize.wh >> 63)) >> 1), 1u, 1u, nDraw::FORMAT_B8G8R8A8_UNORM_SRGB, nDraw::USAGE_RENDERTARGET, 2u, nDraw::TEXMEMORY_VRAM);
             }
         }
     }
@@ -515,28 +979,170 @@ __attribute__((weak)) void uDOFFilter::drawGSDOF(cDraw* pdraw) {
     /* stub */
 }
 
-inline uDOFFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uDOFFilter::MyDTI uDOFFilter::DTI("uDOFFilter", &::uFilter::DTI, 224ul, 0u, 0u);
-
 __attribute__((weak)) MtObject* uDOFFilter::MyDTI::newInstance() const {
     DDON_STUB("uDOFFilter::MyDTI::newInstance")
     return nullptr;
 }
 
-uGodRaysFilter::~uGodRaysFilter() {
-    DDON_STUB("uGodRaysFilter::~uGodRaysFilter")
+const MtDTI& uEdgeAntiAliasingFilter::getDTI() const {
+    return uEdgeAntiAliasingFilter::DTI;
+}
+
+uEdgeAntiAliasingFilter::~uEdgeAntiAliasingFilter() {
+    if (mpTempTexture != nullptr) {
+        mpTempTexture->release();
+        mpTempTexture = nullptr;
+    }
+}
+
+void uEdgeAntiAliasingFilter::sync() {
+}
+
+__attribute__((weak)) void uEdgeAntiAliasingFilter::draw(cDraw* pdraw) {
+    DDON_STUB("uEdgeAntiAliasingFilter::draw")
     /* stub */
 }
 
-__attribute__((noinline)) uMotionBlurFilter::~uMotionBlurFilter() {
-    DDON_STUB("uMotionBlurFilter::~uMotionBlurFilter")
-    /* stub */
+MtUI* uEdgeAntiAliasingFilter::createUI(MtProperty& prop) {
+    return this->cUnit::createUI(prop);
+}
+
+void uEdgeAntiAliasingFilter::createProperty(MtPropertyList& s) {
+    this->uFilter::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mEdgeDetectionType", reinterpret_cast<s32*>(&mEdgeDetectionType), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mAntiAliasingType", reinterpret_cast<s32*>(&mAntiAliasingType), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mDepthFactor", &mDepthFactor, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mDepthMinimum", &mDepthMinimum, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mSamplingFactor", &mSamplingFactor, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpTempTexture", reinterpret_cast<MtObject* *>(&mpTempTexture), 3u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mEnableTransparent", &mEnableTransparent, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCheckEdgeWeight", &mCheckEdgeWeight, 2u, 0u);
+}
+
+__attribute__((weak)) MtObject* uEdgeAntiAliasingFilter::MyDTI::newInstance() const {
+    DDON_STUB("uEdgeAntiAliasingFilter::MyDTI::newInstance")
+    return nullptr;
+}
+
+uFishEyeFilter::~uFishEyeFilter() {
+    if (mpTempTexture != nullptr) {
+        mpTempTexture->release();
+        mpTempTexture = nullptr;
+    }
+}
+
+uGodRaysFilter::~uGodRaysFilter() {
+    mParam.releaseTextures();
+}
+
+uHazeFilter::~uHazeFilter() {
+    if (mpTempTexture != nullptr) {
+        mpTempTexture->release();
+        mpTempTexture = nullptr;
+    }
+    if (mpVolumeNoiseTexture != nullptr) {
+        mpVolumeNoiseTexture->release();
+        mpVolumeNoiseTexture = nullptr;
+    }
+    if (mpHazeSrc != nullptr) {
+        mpHazeSrc->release();
+        mpHazeSrc = nullptr;
+    }
+}
+
+uImagePlaneFilter::~uImagePlaneFilter() {
+    if (mpTexture != nullptr) {
+        mpTexture->release();
+        mpTexture = nullptr;
+    }
+}
+
+uMotionBlurFilter::~uMotionBlurFilter() {
+    if (mpVelocityMap != nullptr) {
+        mpVelocityMap->release();
+        mpVelocityMap = nullptr;
+    }
+    if (mpTempTexture != nullptr) {
+        mpTempTexture->release();
+        mpTempTexture = nullptr;
+    }
+    if (mpBlurTempTexture != nullptr) {
+        mpBlurTempTexture->release();
+        mpBlurTempTexture = nullptr;
+    }
+    if (mpVelocityDepthMap != nullptr) {
+        mpVelocityDepthMap->release();
+        mpVelocityDepthMap = nullptr;
+    }
+    if (mpTileMax != nullptr) {
+        mpTileMax->release();
+        mpTileMax = nullptr;
+    }
+    if (mpNeighborMax != nullptr) {
+        mpNeighborMax->release();
+        mpNeighborMax = nullptr;
+    }
+}
+
+uNoiseFogFilter::~uNoiseFogFilter() {
+    if (mpVolumeNoiseTexture != nullptr) {
+        mpVolumeNoiseTexture->release();
+        mpVolumeNoiseTexture = nullptr;
+    }
+}
+
+uOutlineFilter::~uOutlineFilter() {
+    if (mpTempTexture != nullptr) {
+        mpTempTexture->release();
+        mpTempTexture = nullptr;
+    }
+    if (mpTempTexture2 != nullptr) {
+        mpTempTexture2->release();
+        mpTempTexture2 = nullptr;
+    }
+    if (mpMiniTexture != nullptr) {
+        mpMiniTexture->release();
+        mpMiniTexture = nullptr;
+    }
+    if (mpMiniTexture2 != nullptr) {
+        mpMiniTexture2->release();
+        mpMiniTexture2 = nullptr;
+    }
 }
 
 uRadialBlurFilter::~uRadialBlurFilter() {
-    DDON_STUB("uRadialBlurFilter::~uRadialBlurFilter")
+    if (mParam.mpMaskTexture != nullptr) {
+        mParam.mpMaskTexture->release();
+        mParam.mpMaskTexture = nullptr;
+    }
+    mParam.releaseTextures();
+}
+
+uTVNoiseFilter::~uTVNoiseFilter() {
+    if (mpTVNoiseTexture != nullptr) {
+        mpTVNoiseTexture->release();
+        mpTVNoiseTexture = nullptr;
+    }
+    if (mpTVMaskTexture != nullptr) {
+        mpTVMaskTexture->release();
+        mpTVMaskTexture = nullptr;
+    }
+    if (mpTempTexture != nullptr) {
+        mpTempTexture->release();
+        mpTempTexture = nullptr;
+    }
+}
+
+__attribute__((noinline)) uToneMapControl::~uToneMapControl() {
+    DDON_STUB("uToneMapControl::~uToneMapControl")
     /* stub */
+}
+
+uVolumeNoiseFilter::~uVolumeNoiseFilter() {
+    if (mpVolumeNoiseTexture != nullptr) {
+        mpVolumeNoiseTexture->release();
+        mpVolumeNoiseTexture = nullptr;
+    }
 }
 
 const MtDTI& uFilter::getDTI() const {
@@ -553,7 +1159,7 @@ uFilter::uFilter() {
 uFilter::~uFilter() {
 }
 
-__attribute__((weak)) void uFilter::createProperty(MtPropertyList& s) {
+void uFilter::createProperty(MtPropertyList& s) {
     this->cUnit::createProperty(s);
     s << MtProperty(static_cast<MtObject*>(this), "mPass", &mPass, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mPriority", &mPriority, 0u, 0u);
@@ -568,46 +1174,309 @@ u64 uFilter::getSystemUnitGroup() const {
     return 1;
 }
 
-__attribute__((weak)) void uFilter::copyRegion(cDraw* pdraw, const MtRect& dst_rect, const MtRect& src_rect, const MtSize& src_size) {
-    DDON_STUB("uFilter::copyRegion")
-    /* stub */
+void uFilter::copyRegion(cDraw* pdraw, const MtRect& dst_rect, const MtRect& src_rect, const MtSize& src_size) {
+    pdraw->setViewport(dst_rect);
+    drawRegion(pdraw, dst_rect, src_rect, src_size);
 }
 
-__attribute__((weak)) void uFilter::drawRegion(cDraw* pdraw, const MtRect& dst_rect, const MtRect& src_rect, const MtSize& src_size) {
-    DDON_STUB("uFilter::drawRegion")
-    /* stub */
+void uFilter::drawRegion(cDraw* pdraw, const MtRect& dst_rect, const MtRect& src_rect, const MtSize& src_size) {
+    struct VERTEX {
+        MtFloat2 pos;
+        MtFloat2 uv;
+    };
+    // workaround
+    pdraw->setInputLayout(0xd6c17009, 0);
+    f32 sl = (f32)src_rect.l / (f32)src_size.w;
+    f32 st = (f32)src_rect.t / (f32)src_size.h;
+    f32 sr = (f32)src_rect.r / (f32)src_size.w;
+    f32 sb = (f32)src_rect.b / (f32)src_size.h;
+    f32 pixelofsx = 0.0f;
+    f32 pixelofsy = 0.0f;
+    pdraw->setPrimitiveTopology(nDraw::PT_TRIANGLESTRIP);
+    pdraw->beginDraw();
+    VERTEX* vertices = (VERTEX*)pdraw->drawUP(4, sizeof(VERTEX));
+    if (vertices != nullptr) {
+        vertices[0].pos = MtFloat2(-1.0f + pixelofsx, 1.0f + pixelofsy);
+        vertices[0].uv = MtFloat2(sl, st);
+        vertices[1].pos = MtFloat2(-1.0f + pixelofsx, -1.0f + pixelofsy);
+        vertices[1].uv = MtFloat2(sl, sb);
+        vertices[2].pos = MtFloat2(1.0f + pixelofsx, 1.0f + pixelofsy);
+        vertices[2].uv = MtFloat2(sr, st);
+        vertices[3].pos = MtFloat2(1.0f + pixelofsx, -1.0f + pixelofsy);
+        vertices[3].uv = MtFloat2(sr, sb);
+    }
+    pdraw->endDraw();
 }
 
-__attribute__((weak)) void uFilter::setSampleCount(cDraw* pdraw, u32 nSamples) {
-    DDON_STUB("uFilter::setSampleCount")
-    /* stub */
+void uFilter::setSampleCount(cDraw* pdraw, u32 nSamples) {
+    static const SO_HANDLE func[33] = {
+        1120449714,
+        1944839347,
+        3874505908,
+        2516133045,
+        3701675190,
+        2947183799,
+        984732856,
+        1236841657,
+        3093406906,
+        3412640955,
+        2962330812,
+        3281581245,
+        1451447486,
+        629814463,
+        1825572032,
+        534340801,
+        2328020162,
+        4190872771,
+        135443652,
+        2065421509,
+        1705878726,
+        379897031,
+        2210358472,
+        4038460617,
+        3119264970,
+        3404027083,
+        1610544332,
+        754422989,
+        3710813390,
+        2921850063,
+        3602494672,
+        2779829457,
+        816542930,
+    };
+    if (nSamples > 32u) {
+        if ((*reinterpret_cast<const unsigned long*>(reinterpret_cast<const char*>(pdraw->mDefaultStates) + 19744)) != (*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(pdraw) + 20040))) {
+            if ((pdraw->mES & 128u) != 0) {
+                u32 t0 = pdraw->mStateCuePt;
+                pdraw->mStateCue[t0].index = 1202;
+                pdraw->mStateCue[t0].layout = 0;
+                unsigned long t1 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(pdraw) + 20040);
+                pdraw->mStateCue[t0].state = pdraw->mContext.states[1202];
+                pdraw->mStateCuePt = pdraw->mStateCuePt + 1u;
+                *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(pdraw) + 20040) = *reinterpret_cast<const unsigned long*>(reinterpret_cast<const char*>(pdraw->mDefaultStates) + 19744);
+                pdraw->mContext.states[1202].crc = 0x7263C4D2;
+                pdraw->mContext.sstate.modified = 1;
+                pdraw->mContext.sstate.modifiedcrc = 1;
+            } else {
+                *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(pdraw) + 20040) = *reinterpret_cast<const unsigned long*>(reinterpret_cast<const char*>(pdraw->mDefaultStates) + 19744);
+                pdraw->mContext.states[1202].crc = 0x7263C4D2;
+                pdraw->mContext.sstate.modified = 1;
+                pdraw->mContext.sstate.modifiedcrc = 1;
+            }
+        }
+    } else {
+        const unsigned int t2 = func[nSamples];
+        if ((*reinterpret_cast<const unsigned long*>(reinterpret_cast<const char*>(&pdraw->mDefaultStates[t2 & 4095u]) + 0)) != (*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(pdraw) + 20040))) {
+            if ((pdraw->mES & 128u) != 0) {
+                u32 t3 = pdraw->mStateCuePt;
+                pdraw->mStateCue[t3].index = 1202;
+                pdraw->mStateCue[t3].layout = 0;
+                unsigned long t4 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(pdraw) + 20040);
+                pdraw->mStateCue[t3].state = pdraw->mContext.states[1202];
+                pdraw->mStateCuePt = pdraw->mStateCuePt + 1u;
+                *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(pdraw) + 20040) = *reinterpret_cast<const unsigned long*>(reinterpret_cast<const char*>(&pdraw->mDefaultStates[t2 & 4095u]) + 0);
+                pdraw->mContext.states[1202].crc = t2 ^ 0x42C8B000u;
+                pdraw->mContext.sstate.modified = 1;
+                pdraw->mContext.sstate.modifiedcrc = 1;
+            } else {
+                *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(pdraw) + 20040) = *reinterpret_cast<const unsigned long*>(reinterpret_cast<const char*>(&pdraw->mDefaultStates[t2 & 4095u]) + 0);
+                pdraw->mContext.states[1202].crc = t2 ^ 0x42C8B000u;
+                pdraw->mContext.sstate.modified = 1;
+                pdraw->mContext.sstate.modifiedcrc = 1;
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void uFilter::drawImage(cDraw* pdraw, const MtRect& dstRect, const MtRect& srcRect, const MtSize& srcTex, MtColor c, f32 tl, f32 tt, f32 tw, f32 th) {
-    DDON_STUB("uFilter::drawImage")
-    /* stub */
+void uFilter::drawImage(cDraw* pdraw, const MtRect& dstRect, const MtRect& srcRect, const MtSize& srcTex, MtColor c, f32 tl, f32 tt, f32 tw, f32 th) {
+    struct VERTEX {
+        MtFloat2 pos;
+        MtFloat2 uv0;
+        MtFloat2 uv1;
+        MtColor col;
+    };
+    pdraw->setViewport(dstRect);
+    // workaround
+    pdraw->setInputLayout(0x97c15006, 0);
+    pdraw->setPrimitiveTopology(nDraw::PT_TRIANGLESTRIP);
+    f32 sl = (f32)srcRect.l / (f32)srcTex.w;
+    f32 st = (f32)srcRect.t / (f32)srcTex.h;
+    f32 sr = (f32)srcRect.r / (f32)srcTex.w;
+    f32 sb = (f32)srcRect.b / (f32)srcTex.h;
+    f32 pixelofsx = 0.0f;
+    f32 pixelofsy = 0.0f;
+    pdraw->beginDraw();
+    VERTEX* vertices = (VERTEX*)pdraw->drawUP(4, sizeof(VERTEX));
+    if (vertices != nullptr) {
+        vertices[0].pos = MtFloat2(-1.0f + pixelofsx, 1.0f + pixelofsy);
+        vertices[0].uv0 = MtFloat2(sl, st);
+        vertices[0].uv1 = MtFloat2(tl, tt);
+        vertices[0].col = c;
+        vertices[1].pos = MtFloat2(-1.0f + pixelofsx, -1.0f + pixelofsy);
+        vertices[1].uv0 = MtFloat2(sl, sb);
+        vertices[1].uv1 = MtFloat2(tl, th);
+        vertices[1].col = c;
+        vertices[2].pos = MtFloat2(1.0f + pixelofsx, 1.0f + pixelofsy);
+        vertices[2].uv0 = MtFloat2(sr, st);
+        vertices[2].uv1 = MtFloat2(tw, tt);
+        vertices[2].col = c;
+        vertices[3].pos = MtFloat2(1.0f + pixelofsx, -1.0f + pixelofsy);
+        vertices[3].uv0 = MtFloat2(sr, sb);
+        vertices[3].uv1 = MtFloat2(tw, th);
+        vertices[3].col = c;
+    }
+    pdraw->endDraw();
 }
 
-__attribute__((weak)) void uFilter::drawImage(cDraw* pdraw, f32 off_x, f32 off_y, MtColor c, f32 tl, f32 tt, f32 tw, f32 th) {
-    DDON_STUB("uFilter::drawImage")
-    /* stub */
+void uFilter::drawImage(cDraw* pdraw, f32 off_x, f32 off_y, MtColor c, f32 tl, f32 tt, f32 tw, f32 th) {
+    struct VERTEX {
+        MtFloat2 pos;
+        MtFloat2 uv0;
+        MtFloat2 uv1;
+        MtColor col;
+    };
+    // workaround
+    pdraw->setInputLayout(0x97c15006, 0);
+    pdraw->setPrimitiveTopology(nDraw::PT_TRIANGLESTRIP);
+    pdraw->beginDraw();
+    VERTEX* vertices = static_cast<VERTEX*>(pdraw->drawUP(4, sizeof(VERTEX)));
+    if (vertices != nullptr) {
+        vertices[0].pos = MtFloat2(-1.0f - off_x, 1.0f + off_y);
+        vertices[0].uv0 = MtFloat2(0.0f, 0.0f);
+        vertices[0].uv1 = MtFloat2(tl, tt);
+        vertices[0].col = c;
+        vertices[1].pos = MtFloat2(-1.0f - off_x, -1.0f + off_y);
+        vertices[1].uv0 = MtFloat2(0.0f, 1.0f);
+        vertices[1].uv1 = MtFloat2(tl, th);
+        vertices[1].col = c;
+        vertices[2].pos = MtFloat2(1.0f - off_x, 1.0f + off_y);
+        vertices[2].uv0 = MtFloat2(1.0f, 0.0f);
+        vertices[2].uv1 = MtFloat2(tw, tt);
+        vertices[2].col = c;
+        vertices[3].pos = MtFloat2(1.0f - off_x, -1.0f + off_y);
+        vertices[3].uv0 = MtFloat2(1.0f, 1.0f);
+        vertices[3].uv1 = MtFloat2(tw, th);
+        vertices[3].col = c;
+    }
+    pdraw->endDraw();
 }
 
-__attribute__((weak)) f32 uFilter::calcCullingAngleRate(f32 CullingRate, f32 CullingAngleStart, f32 CullingAngleEnd, bool CullingBothDir, bool CullingOverlap, const MtVector3& CameraDir, const MtVector3& ParticleDir) {
-    DDON_STUB("uFilter::calcCullingAngleRate")
-    return {};
+f32 uFilter::calcCullingAngleRate(f32 CullingRate, f32 CullingAngleStart, f32 CullingAngleEnd, bool CullingBothDir, bool CullingOverlap, const MtVector3& CameraDir, const MtVector3& ParticleDir) {
+    MtVector3 particleDir = ParticleDir.normalize();
+    f32 value = CameraDir.innerProduct(particleDir);
+    if (value < -1.0f) {
+        value = -1.0f;
+    } else if (value > 1.0f) {
+        value = 1.0f;
+    }
+    value = acosf(value);
+    f32 cullingAngleRate = 0.0f;
+    if (value <= CullingAngleStart) {
+        cullingAngleRate = 1.0f;
+    } else if (value >= CullingAngleEnd) {
+        cullingAngleRate = 0.0f;
+    } else {
+        cullingAngleRate = 1.0f - (value - CullingAngleStart) / (CullingAngleEnd - CullingAngleStart);
+    }
+    if (CullingBothDir) {
+        value = CameraDir.innerProduct(-particleDir);
+        if (value < -1.0f) {
+            value = -1.0f;
+        } else if (value > 1.0f) {
+            value = 1.0f;
+        }
+        value = acosf(value);
+        f32 cullingAngleRateRev = 0.0f;
+        if (value <= CullingAngleStart) {
+            cullingAngleRateRev = 1.0f;
+        } else if (value >= CullingAngleEnd) {
+            cullingAngleRateRev = 0.0f;
+        } else {
+            cullingAngleRateRev = 1.0f - (value - CullingAngleStart) / (CullingAngleEnd - CullingAngleStart);
+        }
+        if (CullingOverlap) {
+            if (cullingAngleRate > cullingAngleRateRev) {
+                cullingAngleRate = cullingAngleRateRev;
+            }
+        } else {
+            if (cullingAngleRate < cullingAngleRateRev) {
+                cullingAngleRate = cullingAngleRateRev;
+            }
+        }
+    }
+    return (1.0f - CullingRate) * cullingAngleRate + CullingRate;
 }
 
-__attribute__((weak)) f32 uFilter::calcScreenAttenuate(cDraw* pDraw, f32 ScreenAttenuateRate, f32 ScreenAttenuateDist, const MtVector3& Pos) {
-    DDON_STUB("uFilter::calcScreenAttenuate")
-    return {};
+f32 uFilter::calcScreenAttenuate(cDraw* pDraw, f32 ScreenAttenuateRate, f32 ScreenAttenuateDist, const MtVector3& Pos) {
+    MtVector4 scrnPos = pDraw->getSVPosition(Pos);
+    if (scrnPos.w >= 0.0f) {
+        f32 rate = 1.0f;
+        MtRect scrnRect = pDraw->getViewport();
+        f32 scrnW = static_cast<f32>(scrnRect.w());
+        f32 scrnH = static_cast<f32>(scrnRect.h());
+        f32 scrnDistX = 0.0f;
+        f32 scrnDistY = 0.0f;
+        if (scrnPos.x < 0.0f) {
+            scrnDistX = -scrnPos.x;
+        } else if (scrnPos.x > scrnW) {
+            scrnDistX = scrnPos.x - scrnW;
+        }
+        if (scrnPos.y < 0.0f) {
+            scrnDistY = -scrnPos.y;
+        } else if (scrnPos.y > scrnH) {
+            scrnDistY = scrnPos.y - scrnH;
+        }
+        if (scrnDistX > 0.0f || scrnDistY > 0.0f) {
+            if (scrnDistX > 0.0f) {
+                if (scrnDistX < ScreenAttenuateDist) {
+                    rate *= 1.0f - scrnDistX / ScreenAttenuateDist;
+                } else {
+                    rate = 0.0f;
+                }
+            }
+            if (scrnDistY > 0.0f) {
+                if (scrnDistY < ScreenAttenuateDist) {
+                    rate *= 1.0f - scrnDistY / ScreenAttenuateDist;
+                } else {
+                    rate = 0.0f;
+                }
+            }
+        }
+        return (1.0f - ScreenAttenuateRate) * rate + ScreenAttenuateRate;
+    }
+    return 0.0f;
 }
-
-inline uFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uFilter::MyDTI uFilter::DTI("uFilter", &::cUnit::DTI, 88ul, 0u, 1u);
 
 MtObject* uFilter::MyDTI::newInstance() const {
+    return nullptr;
+}
+
+uColorFogFilter::~uColorFogFilter() {
+}
+
+const MtDTI& uFishEyeFilter::getDTI() const {
+    return uFishEyeFilter::DTI;
+}
+
+void uFishEyeFilter::move() {
+}
+
+__attribute__((weak)) void uFishEyeFilter::draw(cDraw* pdraw) {
+    DDON_STUB("uFishEyeFilter::draw")
+    /* stub */
+}
+
+MtUI* uFishEyeFilter::createUI(MtProperty& prop) {
+    return this->cUnit::createUI(prop);
+}
+
+void uFishEyeFilter::createProperty(MtPropertyList& s) {
+    this->uFilter::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mCurvature", &mCurvature, 0u, 0u);
+}
+
+__attribute__((weak)) MtObject* uFishEyeFilter::MyDTI::newInstance() const {
+    DDON_STUB("uFishEyeFilter::MyDTI::newInstance")
     return nullptr;
 }
 
@@ -616,8 +1485,9 @@ const MtDTI& uGodRaysFilter::getDTI() const {
 }
 
 uGodRaysFilter::uGodRaysFilter() {
-    DDON_STUB("uGodRaysFilter::uGodRaysFilter")
-    /* stub */
+    mPriority = 0x400;
+    mParam.init();
+    mUpdate = true;
 }
 
 void uGodRaysFilter::createProperty(MtPropertyList& s) {
@@ -694,38 +1564,19 @@ __attribute__((weak)) void uGodRaysFilter::drawGodRaysOrthonormalCoordinateFast(
     /* stub */
 }
 
-void uGodRaysFilter::setMode(u32 mode) {
-    // Approximate from the ELF
-    if (((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 144)) & 15u) != mode) {
-        mUpdate = true;
-    }
-    mParam.mMode = mode;
-}
+static auto ddon_emit_0x01b5ec90 __attribute__((used)) = &uGodRaysFilter::setMode;
 
-u32 uGodRaysFilter::getMode() {
-    // Approximate from the ELF
-    return (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 144)) & 15u;
-}
+static auto ddon_emit_0x01b5ec80 __attribute__((used)) = &uGodRaysFilter::getMode;
 
-void uGodRaysFilter::setLevel(u32 quality) {
-    // Approximate from the ELF
-    if ((((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 144)) >> 4) & 15u) != quality) {
-        mUpdate = true;
-    }
-    mParam.mQuality = quality;
-}
+static auto ddon_emit_0x01b5ecd0 __attribute__((used)) = &uGodRaysFilter::setLevel;
 
-u32 uGodRaysFilter::getLevel() {
-    // Approximate from the ELF
-    return ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 144)) >> 4) & 15u;
-}
+static auto ddon_emit_0x01b5ecc0 __attribute__((used)) = &uGodRaysFilter::getLevel;
 
 bool uGodRaysFilter::isShadow() {
-    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 146)) & 8) >> 3);
 }
 
-__attribute__((weak)) void uGodRaysFilter::setShadow(bool b) {
+void uGodRaysFilter::setShadow(bool b) {
     if (mParam.mShadow ? !b : b) {
         mUpdate = true;
     }
@@ -733,67 +1584,57 @@ __attribute__((weak)) void uGodRaysFilter::setShadow(bool b) {
 }
 
 bool uGodRaysFilter::isUsePoint() {
-    // Approximate from the ELF
-    return static_cast<bool>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 146)) & 1);
+    return static_cast<bool>(mParam.mUsePoint);
 }
 
 static auto ddon_emit_0x01b5ee10 __attribute__((used)) = &uGodRaysFilter::setUsePoint;
 
 bool uGodRaysFilter::isUseLDR() {
-    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 146)) & 2) >> 1);
 }
 
 static auto ddon_emit_0x01b5ed40 __attribute__((used)) = &uGodRaysFilter::setUseLDR;
 
 bool uGodRaysFilter::isCutoff() {
-    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 146)) & 4) >> 2);
 }
 
 static auto ddon_emit_0x01b5ed10 __attribute__((used)) = &uGodRaysFilter::setCutoff;
 
-u32 uGodRaysFilter::getIterativeNum() {
-    // Approximate from the ELF
-    return ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 144)) >> 8) & 255u;
-}
+static auto ddon_emit_0x01b5edb0 __attribute__((used)) = &uGodRaysFilter::getIterativeNum;
 
 static auto ddon_emit_0x01b5edc0 __attribute__((used)) = &uGodRaysFilter::setIterativeNum;
 
 bool uGodRaysFilter::isGray() {
-    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 146)) & 16) >> 4);
 }
 
 static auto ddon_emit_0x01b5ede0 __attribute__((used)) = &uGodRaysFilter::setGray;
 
 bool uGodRaysFilter::isOcclusionAlphaEnable() {
-    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 147)) & 16) >> 4);
 }
 
-__attribute__((weak)) void uGodRaysFilter::setOcclusionAlphaEnable(bool b) {
-    DDON_STUB("uGodRaysFilter::setOcclusionAlphaEnable")
-    /* stub */
+void uGodRaysFilter::setOcclusionAlphaEnable(bool b) {
+    if (isOcclusionFactorEnable() != b) {
+        mUpdate = true;
+    }
+    mParam.mOcclusionAlphaEnable = b ? 1 : 0;
 }
 
 bool uGodRaysFilter::isOcclusionBlurWidthEnable() {
-    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 147)) & 32) >> 5);
 }
 
-__attribute__((weak)) void uGodRaysFilter::setOcclusionBlurWidthEnable(bool b) {
-    DDON_STUB("uGodRaysFilter::setOcclusionBlurWidthEnable")
-    /* stub */
+void uGodRaysFilter::setOcclusionBlurWidthEnable(bool b) {
+    if (isOcclusionFactorEnable() != b) {
+        mUpdate = true;
+    }
+    mParam.mOcclusionBlurWidthEnable = b ? 1 : 0;
 }
 
-inline uGodRaysFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGodRaysFilter::MyDTI uGodRaysFilter::DTI("uGodRaysFilter", &::uFilter::DTI, 336ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uGodRaysFilter::MyDTI::newInstance() const {
-    DDON_STUB("uGodRaysFilter::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGodRaysFilter::MyDTI::newInstance() const {
+    return new (16u) uGodRaysFilter;
 }
 
 void uGodRaysFilter::GodRaysParam::init() {
@@ -842,7 +1683,7 @@ void uGodRaysFilter::GodRaysParam::init() {
     mOcclusionBlurWidthScale = 0.0f;
 }
 
-__attribute__((weak)) void uGodRaysFilter::GodRaysParam::update(const uGodRaysFilter::GodRaysParam& Param) {
+void uGodRaysFilter::GodRaysParam::update(const uGodRaysFilter::GodRaysParam& Param) {
     nDraw::Texture* pBlur[5];
     for (s32 ctr = 0; ctr < 5; ++ctr) {
         pBlur[ctr] = mpBlur[ctr];
@@ -867,7 +1708,7 @@ __attribute__((weak)) void uGodRaysFilter::GodRaysParam::createTextures(uFilter*
     /* stub */
 }
 
-__attribute__((weak)) void uGodRaysFilter::GodRaysParam::releaseTextures() {
+void uGodRaysFilter::GodRaysParam::releaseTextures() {
     if (mpBlur[0] != nullptr) {
         mpBlur[0]->release();
         mpBlur[0] = nullptr;
@@ -921,6 +1762,162 @@ bool uGodRaysFilter::GodRaysParam::isTexturesCreated() const {
     return false;
 }
 
+const MtDTI& uHazeFilter::getDTI() const {
+    return uHazeFilter::DTI;
+}
+
+void uHazeFilter::move() {
+    uCamera* pCamera = sCamera::getInstance()->getCamera(sCamera::VIEWPORT_0);
+    if (pCamera != nullptr) {
+        MtMatrix vimat = pCamera->getViewMat();
+    }
+    MtVector3 move = mCameraPos - mCameraPosPrev;
+    mUVWOffset += move * (1.0f / 1280.0f) * mMoveScale * getDeltaTime();
+    mUVWOffset += mDirection * mSpeed * getDeltaTime();
+    if (mUVWOffset.x > 1.0f) {
+        mUVWOffset.x = -1.0f;
+    }
+    if (mUVWOffset.y > 1.0f) {
+        mUVWOffset.y = -1.0f;
+    }
+    if (mUVWOffset.z > 1.0f) {
+        mUVWOffset.z = -1.0f;
+    }
+    if (mUVWOffset.x < -1.0f) {
+        mUVWOffset.x = 1.0f;
+    }
+    if (mUVWOffset.y < -1.0f) {
+        mUVWOffset.y = 1.0f;
+    }
+    if (mUVWOffset.z < -1.0f) {
+        mUVWOffset.z = 1.0f;
+    }
+    mCameraPosPrev = mCameraPos;
+}
+
+__attribute__((weak)) void uHazeFilter::draw(cDraw* pdraw) {
+    DDON_STUB("uHazeFilter::draw")
+    /* stub */
+}
+
+MtUI* uHazeFilter::createUI(MtProperty& prop) {
+    return this->cUnit::createUI(prop);
+}
+
+void uHazeFilter::createProperty(MtPropertyList& s) {
+    this->uFilter::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mpVolumeNoiseTexture", "resource", static_cast<void*>(&mpVolumeNoiseTexture), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpHazeSrc", "resource", static_cast<void*>(&mpHazeSrc), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mNoiseTexScale", &mNoiseTexScale, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mInvSrc", &mInvSrc, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mHazeScale", &mHazeScale, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mUVWOffset", &mUVWOffset, 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mDirection", &mDirection, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mSpeed", &mSpeed, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mMoveScale", &mMoveScale, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mSrcZ", &mSrcZ, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mDepthStart", &mDepthStart, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mDepthEnd", &mDepthEnd, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mHeightStart", &mHeightStart, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mHeightEnd", &mHeightEnd, 0u, 0u);
+}
+
+MtObject* uHazeFilter::MyDTI::newInstance() const {
+    return new (16u) uHazeFilter;
+}
+
+const MtDTI& uImagePlaneFilter::getDTI() const {
+    return uImagePlaneFilter::DTI;
+}
+
+void* uImagePlaneFilter::operator new(size_t sz, u32 align) {
+    return MtMemoryAllocator::getAllocator(uImagePlaneFilter::DTI)->memAlloc(sz, align, uImagePlaneFilter::DTI.mID);
+}
+
+uImagePlaneFilter::uImagePlaneFilter() {
+    mpTexture = nullptr;
+    mColor.x = 1.0f;
+    mColor.y = 1.0f;
+    mColor.z = 1.0f;
+    mColor.w = 1.0f;
+    mPos.x = 0.0f;
+    mPos.y = 0.0f;
+    mScale.x = 1.0f;
+    mScale.y = 1.0f;
+    mAngle = 0.0f;
+    mBlendType = BLEND_ALPHA;
+}
+
+void uImagePlaneFilter::move() {
+}
+
+__attribute__((weak)) void uImagePlaneFilter::draw(cDraw* pdraw) {
+    DDON_STUB("uImagePlaneFilter::draw")
+    /* stub */
+}
+
+MtUI* uImagePlaneFilter::createUI(MtProperty& prop) {
+    return this->cUnit::createUI(prop);
+}
+
+void uImagePlaneFilter::createProperty(MtPropertyList& s) {
+    this->uFilter::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mColor", &mColor, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpTexture", "resource", static_cast<void*>(&mpTexture), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mBlendType", reinterpret_cast<s32*>(&mBlendType), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mPos", &mPos, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mScale", &mScale, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mAngle", &mAngle, 0u, 0u);
+}
+
+void uImagePlaneFilter::setTexture(rTexture* ptex) {
+    if (mpTexture != nullptr) {
+        mpTexture->release();
+        mpTexture = nullptr;
+    }
+    mpTexture = ptex;
+    if (ptex == nullptr) {
+        return;
+    }
+    ptex->addRef();
+}
+
+MtObject* uImagePlaneFilter::MyDTI::newInstance() const {
+    return new (16u) uImagePlaneFilter;
+}
+
+const MtDTI& uLightScatteringFilter::getDTI() const {
+    return uLightScatteringFilter::DTI;
+}
+
+uLightScatteringFilter::~uLightScatteringFilter() {
+}
+
+void uLightScatteringFilter::move() {
+}
+
+void uLightScatteringFilter::draw(cDraw* pdraw) {
+}
+
+MtUI* uLightScatteringFilter::createUI(MtProperty& prop) {
+    return this->cUnit::createUI(prop);
+}
+
+void uLightScatteringFilter::createProperty(MtPropertyList& s) {
+    this->uFilter::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mRaylieghScattering", &mRaylieghScattering, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mMeiScattering", &mMeiScattering, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mBlendFactor", &mBlendFactor, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mMeiDirective", &mMeiDirective, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mSunColor", &mSunColor, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mSunDir", &mSunDir, 0u, 0u);
+}
+
+__attribute__((weak)) MtObject* uLightScatteringFilter::MyDTI::newInstance() const {
+    DDON_STUB("uLightScatteringFilter::MyDTI::newInstance")
+    return nullptr;
+}
+
 const MtDTI& uMotionBlurFilter::getDTI() const {
     return uMotionBlurFilter::DTI;
 }
@@ -930,13 +1927,122 @@ void* uMotionBlurFilter::operator new(size_t sz, u32 align) {
 }
 
 uMotionBlurFilter::uMotionBlurFilter() {
-    DDON_STUB("uMotionBlurFilter::uMotionBlurFilter")
-    /* stub */
+    mPriority = 2;
+    mDepthLimit = 3000.0f;
+    mOBLimit = 0.1f;
+    mSBScale = 0.5f;
+    mSBDepthBias = 20.0f;
+    mFBLimit = 0.05f;
+    mFBScale = 0.5f;
+    mFBDepthBias = 20.0f;
+    mRBScale = 0.5f;
+    mFeedbackNum = 0;
+    mStretchBlur = true;
+    mCameraBlur = false;
+    mMedianBlur = false;
+    mReconstructBlur = true;
+    mSampleLevel = SAMPLE_8;
+    mResolution = RESOLUTION_FULL;
+    mpNeighborMax = nullptr;
+    mpTileMax = nullptr;
+    mpVelocityDepthMap = nullptr;
+    mpVelocityMap = nullptr;
+    mpBlurTempTexture = nullptr;
+    mpTempTexture = nullptr;
+    mPrevFrameResolution = __RESOLUTION__U32;
+    mVelocityResolution = VRESOLUTION_FULL;
+    mPrevFrameVelocityResolution = __VRESOLUTION__U32;
 }
 
-__attribute__((weak)) void uMotionBlurFilter::sync() {
-    DDON_STUB("uMotionBlurFilter::sync")
-    /* stub */
+void uMotionBlurFilter::sync() {
+    if (mPrevFrameResolution == mResolution && mPrevFrameVelocityResolution == mVelocityResolution) {
+        return;
+    }
+    mPrevFrameResolution = mResolution;
+    mPrevFrameVelocityResolution = mVelocityResolution;
+    if (mpVelocityDepthMap != nullptr) {
+        mpVelocityDepthMap->release();
+        mpVelocityDepthMap = nullptr;
+    }
+    if (mpVelocityMap != nullptr) {
+        mpVelocityMap->release();
+        mpVelocityMap = nullptr;
+    }
+    if (mpTempTexture != nullptr) {
+        mpTempTexture->release();
+        mpTempTexture = nullptr;
+    }
+    if (mpBlurTempTexture != nullptr) {
+        mpBlurTempTexture->release();
+        mpBlurTempTexture = nullptr;
+    }
+    if (mpTileMax != nullptr) {
+        mpTileMax->release();
+        mpTileMax = nullptr;
+    }
+    if (mpNeighborMax != nullptr) {
+        mpNeighborMax->release();
+        mpNeighborMax = nullptr;
+    }
+    f32 scale = 1.0f;
+    u32 velocity_scale = 1;
+    switch (mResolution) {
+    case RESOLUTION_FULL:
+        scale = 1.0f;
+        break;
+    case RESOLUTION_THREE_QUARTER:
+        scale = 0.75f;
+        break;
+    case RESOLUTION_TWO_THIRD:
+        scale = 2.0f / 3.0f;
+        break;
+    case RESOLUTION_HALF:
+        scale = 0.5f;
+        break;
+    }
+    switch (mVelocityResolution) {
+    case VRESOLUTION_FULL:
+        velocity_scale = 1;
+        break;
+    case VRESOLUTION_HALF:
+        velocity_scale = 2;
+        break;
+    case VRESOLUTION_ONE_THIRD:
+        velocity_scale = 3;
+        break;
+    case VRESOLUTION_ONE_QUARTER:
+        velocity_scale = 4;
+        break;
+    }
+    if (mReconstructBlur) {
+        scale = 1.0f;
+        velocity_scale = 1;
+    }
+    if (sRender::getInstance()->getCaps().rtf & 4) {
+        mpVelocityMap = new (16u) nDraw::Texture(sRender::getInstance()->getScreenSize().w / velocity_scale, sRender::getInstance()->getScreenSize().h / velocity_scale, 1, 1, nDraw::FORMAT_R10G10B10A2_UNORM, nDraw::USAGE_RENDERTARGET, 2, sRender::getInstance()->getPrimaryScene()->getTexture(nDraw::PASS_FILTER), 0, nullptr, nDraw::TEXMEMORY_VRAM);
+    } else {
+        mpVelocityMap = new (16u) nDraw::Texture(sRender::getInstance()->getScreenSize().w / velocity_scale, sRender::getInstance()->getScreenSize().h / velocity_scale, 1, 1, nDraw::FORMAT_B8G8R8A8_UNORM, nDraw::USAGE_RENDERTARGET, 2, nullptr, 0, nullptr, nDraw::TEXMEMORY_VRAM);
+    }
+    if (mReconstructBlur) {
+        MtSize size = sRender::getInstance()->getScreenSize();
+        size.w = (size.w + 19) / 20;
+        size.h = (size.h + 19) / 20;
+        nDraw::FORMAT_TYPE fmt = (sRender::getInstance()->getCaps().rtf & 4) ? nDraw::FORMAT_R10G10B10A2_UNORM : nDraw::FORMAT_B8G8R8A8_UNORM;
+        mpTileMax = new (16u) nDraw::Texture(size.w, size.h, 1, 1, fmt, nDraw::USAGE_RENDERTARGET, 2, nullptr, 0, nullptr, nDraw::TEXMEMORY_VRAM);
+        mpNeighborMax = new (16u) nDraw::Texture(size.w, size.h, 1, 1, fmt, nDraw::USAGE_RENDERTARGET, 2, nullptr, 0, nullptr, nDraw::TEXMEMORY_VRAM);
+    } else {
+        if (mVelocityResolution != VRESOLUTION_FULL) {
+            mpVelocityDepthMap = new (16u) nDraw::Texture(getDTI().getName(), "TempD", sRender::getInstance()->getScreenSize().w / velocity_scale, sRender::getInstance()->getScreenSize().h / velocity_scale, 1, 1, nDraw::FORMAT_D24_UNORM_S8_UINT, nDraw::USAGE_DEPTHSTENCIL, 0, nDraw::TEXMEMORY_VRAM);
+        }
+        nDraw::FORMAT_TYPE fmt = nDraw::FORMAT_B8G8R8A8_UNORM;
+        if (sRender::getInstance()->getPrimaryScene()->getHDRType() != nDraw::HDR_FLOAT && sRender::getInstance()->isSRGBEnable()) {
+            fmt = nDraw::FORMAT_B8G8R8A8_UNORM_SRGB;
+        }
+        mpTempTexture = new (16u) nDraw::Texture(getDTI().getName(), "Temp", sRender::getInstance()->getScreenSize().w * scale, sRender::getInstance()->getScreenSize().h * scale, 1, 1, fmt, nDraw::USAGE_RENDERTARGET, 2, nDraw::TEXMEMORY_VRAM);
+        if (mResolution != RESOLUTION_FULL) {
+            mpBlurTempTexture = new (16u) nDraw::Texture(getDTI().getName(), "Tmp2", sRender::getInstance()->getScreenSize().w * scale, sRender::getInstance()->getScreenSize().h * scale, 1, 1, fmt, nDraw::USAGE_RENDERTARGET, 2, nDraw::TEXMEMORY_VRAM);
+        }
+    }
 }
 
 void uMotionBlurFilter::draw(cDraw* pdraw) {
@@ -996,13 +2102,142 @@ __attribute__((weak)) void uMotionBlurFilter::drawReconstructBlur(cDraw* pdraw) 
     /* stub */
 }
 
-inline uMotionBlurFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+MtObject* uMotionBlurFilter::MyDTI::newInstance() const {
+    return new (16u) uMotionBlurFilter;
+}
 
-uMotionBlurFilter::MyDTI uMotionBlurFilter::DTI("uMotionBlurFilter", &::uFilter::DTI, 200ul, 0u, 0u);
+const MtDTI& uNoiseFogFilter::getDTI() const {
+    return uNoiseFogFilter::DTI;
+}
 
-__attribute__((weak)) MtObject* uMotionBlurFilter::MyDTI::newInstance() const {
-    DDON_STUB("uMotionBlurFilter::MyDTI::newInstance")
-    return nullptr;
+void uNoiseFogFilter::move() {
+    uCamera* pCamera = sCamera::getInstance()->getCamera(sCamera::VIEWPORT_0);
+    if (pCamera != nullptr) {
+        MtMatrix vimat = pCamera->getViewMat();
+    }
+    MtVector3 move = mCameraPos - mCameraPosPrev;
+    mUVWOffset += move * (1.0f / 1280.0f) * mMoveScale * getDeltaTime();
+    mUVWOffset += mDirection * mSpeed * getDeltaTime();
+    if (mUVWOffset.x > 1.0f) {
+        mUVWOffset.x = -1.0f;
+    }
+    if (mUVWOffset.y > 1.0f) {
+        mUVWOffset.y = -1.0f;
+    }
+    if (mUVWOffset.z > 1.0f) {
+        mUVWOffset.z = -1.0f;
+    }
+    if (mUVWOffset.x < -1.0f) {
+        mUVWOffset.x = 1.0f;
+    }
+    if (mUVWOffset.y < -1.0f) {
+        mUVWOffset.y = 1.0f;
+    }
+    if (mUVWOffset.z < -1.0f) {
+        mUVWOffset.z = 1.0f;
+    }
+    mCameraPosPrev = mCameraPos;
+}
+
+MtUI* uNoiseFogFilter::createUI(MtProperty& prop) {
+    return this->cUnit::createUI(prop);
+}
+
+void uNoiseFogFilter::createProperty(MtPropertyList& s) {
+    this->uFilter::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mpVolumeNoiseTexture", "resource", static_cast<void*>(&mpVolumeNoiseTexture), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mColor", &mColor, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mTexScale", &mTexScale, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mBias", &mBias, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mUVWOffset", &mUVWOffset, 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mDirection", &mDirection, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mSpeed", &mSpeed, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mMoveScale", &mMoveScale, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mDepthStart", &mDepthStart, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mDepthEnd", &mDepthEnd, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mHeightStart", &mHeightStart, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mHeightEnd", &mHeightEnd, 0u, 0u);
+}
+
+MtObject* uNoiseFogFilter::MyDTI::newInstance() const {
+    return new (16u) uNoiseFogFilter;
+}
+
+const MtDTI& uOutlineFilter::getDTI() const {
+    return uOutlineFilter::DTI;
+}
+
+__attribute__((weak)) void uOutlineFilter::draw(cDraw* pdraw) {
+    DDON_STUB("uOutlineFilter::draw")
+    /* stub */
+}
+
+void uOutlineFilter::createProperty(MtPropertyList& s) {
+    this->uFilter::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_S32, "mOutlineType", reinterpret_cast<MT_MFUNC>(&::uOutlineFilter::getOutlineType), reinterpret_cast<MT_MFUNC>(&::uOutlineFilter::setOutlineType), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "mGeometryThick", &mGeometryThick, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mGeometryIDTest", &mGeometryIDTest, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mDetector", static_cast<MtObject*>(&mDetector[0]), 32u, 4u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFadeEnable", &mFadeEnable, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFadeStart", &mFadeStart, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFadeEnd", &mFadeEnd, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFadeLimite", &mFadeLimite, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFilterType", reinterpret_cast<s32*>(&mFilterType), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFilterLevel", &mFilterLevel, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCompositeType", reinterpret_cast<s32*>(&mCompositeType), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mMultiColor", &mMultiColor, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mColor", &mColor[0], 32u, 4u);
+}
+
+MtUI* uOutlineFilter::createUI(MtProperty& prop) {
+    return this->cUnit::createUI(prop);
+}
+
+static auto ddon_emit_0x01b5ec40 __attribute__((used)) = &uOutlineFilter::getOutlineType;
+
+__attribute__((weak)) void uOutlineFilter::setOutlineType(uOutlineFilter::OUTLINE_TYPE v) {
+    DDON_STUB("uOutlineFilter::setOutlineType")
+    /* stub */
+}
+
+__attribute__((weak)) void uOutlineFilter::drawComplex(cDraw* pdraw) {
+    DDON_STUB("uOutlineFilter::drawComplex")
+    /* stub */
+}
+
+__attribute__((weak)) void uOutlineFilter::drawGeometry(cDraw* pdraw) {
+    DDON_STUB("uOutlineFilter::drawGeometry")
+    /* stub */
+}
+
+__attribute__((weak)) void uOutlineFilter::drawImageBase(cDraw* pdraw) {
+    DDON_STUB("uOutlineFilter::drawImageBase")
+    /* stub */
+}
+
+MtObject* uOutlineFilter::MyDTI::newInstance() const {
+    return new (16u) uOutlineFilter;
+}
+
+const MtDTI& uOutlineFilter::Detector::getDTI() const {
+    return uOutlineFilter::Detector::DTI;
+}
+
+void uOutlineFilter::Detector::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mType", reinterpret_cast<s32*>(&mType), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mIDStart", &mIDStart, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mIDEnd", &mIDEnd, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mDepthStart", &mDepthStart, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mDepthEnd", &mDepthEnd, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mDepthBias", &mDepthBias, 0u, 0u);
+}
+
+MtUI* uOutlineFilter::Detector::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
+
+MtObject* uOutlineFilter::Detector::MyDTI::newInstance() const {
+    return new (16u) uOutlineFilter::Detector;
 }
 
 const MtDTI& uRadialBlurFilter::getDTI() const {
@@ -1049,24 +2284,15 @@ void uRadialBlurFilter::createProperty(MtPropertyList& s) {
 
 static auto ddon_emit_0x01b5e9c0 __attribute__((used)) = &uRadialBlurFilter::setMode;
 
-u32 uRadialBlurFilter::getMode() {
-    // Approximate from the ELF
-    return *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 160);
-}
+static auto ddon_emit_0x01b5e9b0 __attribute__((used)) = &uRadialBlurFilter::getMode;
 
-u32 uRadialBlurFilter::getSamples() {
-    // Approximate from the ELF
-    return ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 160)) >> 8) & 255u;
-}
+static auto ddon_emit_0x01b5e9d0 __attribute__((used)) = &uRadialBlurFilter::getSamples;
 
 static auto ddon_emit_0x01b5e9e0 __attribute__((used)) = &uRadialBlurFilter::setSamples;
 
 static auto ddon_emit_0x01b5e9a0 __attribute__((used)) = &uRadialBlurFilter::setBlendStateType;
 
-u32 uRadialBlurFilter::getBlendStateType() {
-    // Approximate from the ELF
-    return *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 162);
-}
+static auto ddon_emit_0x01b5e990 __attribute__((used)) = &uRadialBlurFilter::getBlendStateType;
 
 static auto ddon_emit_0x01b5e9f0 __attribute__((used)) = &uRadialBlurFilter::getMaskTexture;
 
@@ -1082,29 +2308,25 @@ void uRadialBlurFilter::setMaskTexture(rTexture* ptex) {
     ptex->addRef();
 }
 
-__attribute__((weak)) const MtFloat2 uRadialBlurFilter::getMaskLT() {
-    DDON_STUB("uRadialBlurFilter::getMaskLT")
-    __builtin_unreachable();
+const MtFloat2 uRadialBlurFilter::getMaskLT() {
+    return MtFloat2(mParam.mMaskRectUV.x, mParam.mMaskRectUV.y);
 }
 
 static auto ddon_emit_0x01b5ea20 __attribute__((used)) = &uRadialBlurFilter::setMaskLT;
 
-__attribute__((weak)) const MtFloat2 uRadialBlurFilter::getMaskRB() {
-    DDON_STUB("uRadialBlurFilter::getMaskRB")
-    __builtin_unreachable();
+const MtFloat2 uRadialBlurFilter::getMaskRB() {
+    return MtFloat2(mParam.mMaskRectUV.z, mParam.mMaskRectUV.w);
 }
 
 static auto ddon_emit_0x01b5ea60 __attribute__((used)) = &uRadialBlurFilter::setMaskRB;
 
 bool uRadialBlurFilter::isOcclusionBlurWidthEnable() {
-    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 255)) & 2) >> 1);
 }
 
 static auto ddon_emit_0x01b5ea90 __attribute__((used)) = &uRadialBlurFilter::setOcclusionBlurWidthEnable;
 
 bool uRadialBlurFilter::isOcclusionAlphaEnable() {
-    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 255)) & 4) >> 2);
 }
 
@@ -1115,21 +2337,42 @@ __attribute__((weak)) void uRadialBlurFilter::drawRadialBlur(cDraw* pdraw, uFilt
     /* stub */
 }
 
-inline uRadialBlurFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uRadialBlurFilter::MyDTI uRadialBlurFilter::DTI("uRadialBlurFilter", &::uFilter::DTI, 304ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uRadialBlurFilter::MyDTI::newInstance() const {
-    DDON_STUB("uRadialBlurFilter::MyDTI::newInstance")
-    return nullptr;
+MtObject* uRadialBlurFilter::MyDTI::newInstance() const {
+    return new (16u) uRadialBlurFilter;
 }
 
-__attribute__((weak)) void uRadialBlurFilter::RadialBlurParam::init() {
-    DDON_STUB("uRadialBlurFilter::RadialBlurParam::init")
-    /* stub */
+void uRadialBlurFilter::RadialBlurParam::init() {
+    mBlurStart = 1.0f;
+    mBlurWidth = -0.1f;
+    mCenter = MtVector4(0.5f, 0.5f, 0.0f, 0.0f);
+    mMode = MODE_2D;
+    mSamples = 15;
+    mPos = MtVector3::Zero;
+    mStartZ = 0.0f;
+    mEndZ = 10000.0f;
+    mStartW = 0.5f;
+    mEndW = 1.0f;
+    mStartH = 0.5f;
+    mEndH = 1.0f;
+    mColor = MtVector4::One;
+    mBrightThreshold = 0.0f;
+    mMaskRectUV = MtVector4(0.0f, 0.0f, 1.0f, 1.0f);
+    mBlendStateType = 0;
+    mMaskRectEnable = 1;
+    mMaskScale = 1.0f;
+    mpMaskTexture = nullptr;
+    mpLinearRTexture = nullptr;
+    mCullingEnable = 0;
+    mScreenAttenuateFlag = 0;
+    mpOcclusionFactor = nullptr;
+    mOcclusionSphereRadius = 1.0f;
+    mOcclusionBlurWidthEnable = 0;
+    mOcclusionAlphaEnable = 0;
+    mOcclusionBlurWidthScale = 0.0f;
+    mOcclusionBlurWidthOffset = 1.0f;
 }
 
-__attribute__((weak)) void uRadialBlurFilter::RadialBlurParam::update(const uRadialBlurFilter::RadialBlurParam& Param) {
+void uRadialBlurFilter::RadialBlurParam::update(const uRadialBlurFilter::RadialBlurParam& Param) {
     rTexture* pMaskTexture = mpMaskTexture;
     nDraw::Texture* pOcclusionFactor = mpOcclusionFactor;
     nDraw::Texture* pLinearRTexture = mpLinearRTexture;
@@ -1140,9 +2383,19 @@ __attribute__((weak)) void uRadialBlurFilter::RadialBlurParam::update(const uRad
     mpLinearRTexture = pLinearRTexture;
 }
 
-__attribute__((weak)) void uRadialBlurFilter::RadialBlurParam::createTextures(uFilter* pOwner) {
-    DDON_STUB("uRadialBlurFilter::RadialBlurParam::createTextures")
-    /* stub */
+void uRadialBlurFilter::RadialBlurParam::createTextures(uFilter* pOwner) {
+    if (sRender::getInstance()->getPrimaryScene()->getHDRType() != nDraw::HDR_FLOAT && sRender::getInstance()->isSRGBEnable()) {
+        const u32 WIDTH = sRender::getInstance()->getScreenSize().w;
+        const u32 HEIGHT = sRender::getInstance()->getScreenSize().h;
+        if ((sRender::getInstance()->getCaps().rtf & 4u) != 0) {
+            mpLinearRTexture = new (16u) nDraw::Texture(pOwner->getDTI().getName(), "mpLinearRTexture", WIDTH, HEIGHT, 1u, 1u, nDraw::FORMAT_R10G10B10A2_UNORM, nDraw::USAGE_RENDERTARGET, 2u, nDraw::TEXMEMORY_VRAM);
+        } else if ((sRender::getInstance()->getCaps().rtf & 8u) != 0) {
+            mpLinearRTexture = new (16u) nDraw::Texture(pOwner->getDTI().getName(), "mpLinearRTexture", WIDTH, HEIGHT, 1u, 1u, nDraw::FORMAT_R11G11B10_FLOAT, nDraw::USAGE_RENDERTARGET, 2u, nDraw::TEXMEMORY_VRAM);
+        } else if ((sRender::getInstance()->getCaps().rtf & 2u) != 0) {
+            mpLinearRTexture = new (16u) nDraw::Texture(pOwner->getDTI().getName(), "mpLinearRTexture", WIDTH, HEIGHT, 1u, 1u, nDraw::FORMAT_R16G16B16A16_FLOAT, nDraw::USAGE_RENDERTARGET, 2u, nDraw::TEXMEMORY_VRAM);
+        }
+    }
+    mpOcclusionFactor = new (16u) nDraw::Texture(pOwner->getDTI().getName(), "OcclusionFactor", 1u, 1u, 1u, 1u, nDraw::FORMAT_R32_FLOAT, nDraw::USAGE_RENDERTARGET, 0u, nDraw::TEXMEMORY_VRAM);
 }
 
 void uRadialBlurFilter::RadialBlurParam::releaseTextures() {
@@ -1163,5 +2416,516 @@ bool uRadialBlurFilter::RadialBlurParam::isTexturesCreated() const {
     } else {
         return false;
     }
+}
+
+const MtDTI& uTVNoiseFilter::getDTI() const {
+    return uTVNoiseFilter::DTI;
+}
+
+void uTVNoiseFilter::move() {
+    if (mRandomUVOffset) {
+        u32 t0 = MtRandom::instance.nrand();
+        u32 t1 = MtRandom::instance.nrand();
+        mNoisyUVOffset.x = 2.3283064e-10f * static_cast<float>(t0);
+        mNoisyUVOffset.y = 2.3283064e-10f * static_cast<float>(t1);
+        mNoisyUVOffset.z = 0.0f;
+        mNoisyUVOffset.pad_ = 0.0f;
+        mBlankOfs_y = mBlankOfs_y - mBlankSpeed;
+        if (mShockNoiseTime != 0) {
+            f32 t2 = mHSyncNoiseValue;
+            u32 t3 = MtRandom::instance.nrand();
+            mHSyncLag = t2 * (2.3283064e-10f * static_cast<float>(t3));
+            f32 t4 = mVSyncNoiseValue;
+            u32 t5 = MtRandom::instance.nrand();
+            mVSyncLag = t4 * (1.0f + ((2.3283064e-10f * static_cast<float>(t5)) / 10.0f));
+            f32 t6 = mShockDetailReduction;
+            u32 t7 = MtRandom::instance.nrand();
+            mDetailReduction = t6 * (1.0f + ((2.3283064e-10f * static_cast<float>(t7)) / 10.0f));
+            mShockNoiseTime = mShockNoiseTime - 1u;
+        } else {
+            u32 t8 = MtRandom::instance.nrand();
+            if (mShockNoiseFreq > (2.3283064e-10f * static_cast<float>(t8))) {
+                mShockNoiseTime = MtRandom::instance.nrand() & 15u;
+                u32 t9 = MtRandom::instance.nrand();
+                mHSyncNoiseValue = mHSyncNoiseAmplitude * (-1.0f + ((2.3283064e-10f * static_cast<float>(t9)) + (2.3283064e-10f * static_cast<float>(t9))));
+                u32 t10 = MtRandom::instance.nrand();
+                mVSyncNoiseValue = mVSyncNoiseAmplitude * (-1.0f + ((2.3283064e-10f * static_cast<float>(t10)) + (2.3283064e-10f * static_cast<float>(t10))));
+                u32 t11 = MtRandom::instance.nrand();
+                mHSyncNoiseOffset = 2.3283064e-10f * static_cast<float>(t11);
+                mHSyncLag = 0.0f;
+                mVSyncLag = 0.0f;
+                mDetailReduction = 0.0f;
+            } else {
+                mHSyncLag = 0.0f;
+                mVSyncLag = 0.0f;
+                mDetailReduction = 0.0f;
+            }
+        }
+    } else {
+        mBlankOfs_y = mBlankOfs_y - mBlankSpeed;
+        if (mShockNoiseTime != 0) {
+            f32 t2 = mHSyncNoiseValue;
+            u32 t3 = MtRandom::instance.nrand();
+            mHSyncLag = t2 * (2.3283064e-10f * static_cast<float>(t3));
+            f32 t4 = mVSyncNoiseValue;
+            u32 t5 = MtRandom::instance.nrand();
+            mVSyncLag = t4 * (1.0f + ((2.3283064e-10f * static_cast<float>(t5)) / 10.0f));
+            f32 t6 = mShockDetailReduction;
+            u32 t7 = MtRandom::instance.nrand();
+            mDetailReduction = t6 * (1.0f + ((2.3283064e-10f * static_cast<float>(t7)) / 10.0f));
+            mShockNoiseTime = mShockNoiseTime - 1u;
+        } else {
+            u32 t8 = MtRandom::instance.nrand();
+            if (mShockNoiseFreq > (2.3283064e-10f * static_cast<float>(t8))) {
+                mShockNoiseTime = MtRandom::instance.nrand() & 15u;
+                u32 t9 = MtRandom::instance.nrand();
+                mHSyncNoiseValue = mHSyncNoiseAmplitude * (-1.0f + ((2.3283064e-10f * static_cast<float>(t9)) + (2.3283064e-10f * static_cast<float>(t9))));
+                u32 t10 = MtRandom::instance.nrand();
+                mVSyncNoiseValue = mVSyncNoiseAmplitude * (-1.0f + ((2.3283064e-10f * static_cast<float>(t10)) + (2.3283064e-10f * static_cast<float>(t10))));
+                u32 t11 = MtRandom::instance.nrand();
+                mHSyncNoiseOffset = 2.3283064e-10f * static_cast<float>(t11);
+                mHSyncLag = 0.0f;
+                mVSyncLag = 0.0f;
+                mDetailReduction = 0.0f;
+            } else {
+                mHSyncLag = 0.0f;
+                mVSyncLag = 0.0f;
+                mDetailReduction = 0.0f;
+            }
+        }
+    }
+}
+
+__attribute__((weak)) void uTVNoiseFilter::draw(cDraw* pdraw) {
+    DDON_STUB("uTVNoiseFilter::draw")
+    /* stub */
+}
+
+MtUI* uTVNoiseFilter::createUI(MtProperty& prop) {
+    return this->cUnit::createUI(prop);
+}
+
+__attribute__((weak)) void uTVNoiseFilter::createProperty(MtPropertyList& s) {
+    DDON_STUB("uTVNoiseFilter::createProperty")
+    /* stub */
+}
+
+__attribute__((weak)) MtObject* uTVNoiseFilter::MyDTI::newInstance() const {
+    DDON_STUB("uTVNoiseFilter::MyDTI::newInstance")
+    return nullptr;
+}
+
+const MtDTI& uTangentBlurFilter::getDTI() const {
+    return uTangentBlurFilter::DTI;
+}
+
+uTangentBlurFilter::~uTangentBlurFilter() {
+}
+
+void uTangentBlurFilter::createProperty(MtPropertyList& s) {
+    this->uFilter::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mBlurType", &mBlurType, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mVelocityScale", &mVelocityScale, 0u, 0u);
+}
+
+MtUI* uTangentBlurFilter::createUI(MtProperty& prop) {
+    return this->cUnit::createUI(prop);
+}
+
+void uTangentBlurFilter::move() {
+}
+
+__attribute__((weak)) void uTangentBlurFilter::draw(cDraw* pdraw) {
+    DDON_STUB("uTangentBlurFilter::draw")
+    /* stub */
+}
+
+__attribute__((weak)) MtObject* uTangentBlurFilter::MyDTI::newInstance() const {
+    DDON_STUB("uTangentBlurFilter::MyDTI::newInstance")
+    return nullptr;
+}
+
+const MtDTI& uToneMapControl::getDTI() const {
+    return uToneMapControl::DTI;
+}
+
+uToneMapControl::uToneMapControl() {
+    setDrawMode(1);
+    mpLogScene = new (16u) nDraw::Texture(DTI.getName(), "LogScene", sRender::getInstance()->getScreenSize().w / 8, sRender::getInstance()->getScreenSize().h / 8, 1, 1, nDraw::FORMAT_R32_FLOAT, nDraw::USAGE_RENDERTARGET, 2, nDraw::TEXMEMORY_VRAM);
+    mpLogScene64 = new (16u) nDraw::Texture(DTI.getName(), "LogScene64", 64, 64, 1, 1, nDraw::FORMAT_R32_FLOAT, nDraw::USAGE_RENDERTARGET, 0, nDraw::TEXMEMORY_VRAM);
+    mpLogScene16 = new (16u) nDraw::Texture(DTI.getName(), "LogScene16", 16, 16, 1, 1, nDraw::FORMAT_R32_FLOAT, nDraw::USAGE_RENDERTARGET, 0, nDraw::TEXMEMORY_VRAM);
+    mpLogScene4 = new (16u) nDraw::Texture(DTI.getName(), "LogScene4", 4, 4, 1, 1, nDraw::FORMAT_R32_FLOAT, nDraw::USAGE_RENDERTARGET, 0, nDraw::TEXMEMORY_VRAM);
+    mpLogScene4C = new (16u) nDraw::Texture(DTI.getName(), "LogScene4C", 4, 4, 1, 1, nDraw::FORMAT_R32_FLOAT, nDraw::USAGE_RENDERTARGET, 0, nDraw::TEXMEMORY_VRAM);
+    for (u32 i = 0; i < 4; i++) {
+        mpAvgLuminance[i] = new (16u) nDraw::Texture(16, 1, 1, 1, nDraw::FORMAT_R32_FLOAT, nDraw::USAGE_RENDERTARGET, 0, nullptr, 0, nullptr, nDraw::TEXMEMORY_VRAM);
+    }
+    mToneMapType = TONEMAP_LINEAR;
+    mMidGray = 0.18f;
+    mMinLuminance = 0.1f;
+    mMaxLuminance = 50.0f;
+    mBtSensitivity = 0.05f;
+    mDkSensitivity = 0.05f;
+    mDelayTime = 0.0f;
+    mAdjustCurve = MtHermiteCurve::Linear;
+    mCenterRegion = 0.5f;
+    mCenterWeight = 0.5f;
+    mCompressRange = 2.0f;
+    for (u32 i = 0; i < 10; i++) {
+        mAvgLuminance[i] = 1.0f / mMidGray;
+        mCurLuminance[i] = mAvgLuminance[i];
+        mToneMapFactor[i] = 1.0f;
+    }
+    sScene::getInstance()->attach(this);
+}
+
+__attribute__((weak)) void uToneMapControl::move() {
+    DDON_STUB("uToneMapControl::move")
+    /* stub */
+}
+
+void uToneMapControl::draw(cDraw* pdraw) {
+    if (pdraw->mContext.pscene == nullptr) {
+        return;
+    }
+    drawAvgLuminance(pdraw);
+}
+
+void uToneMapControl::createProperty(MtPropertyList& s) {
+    this->uFilter::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mToneMapType", &mToneMapType, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mAdjustCurve", &mAdjustCurve, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mMidGray", &mMidGray, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mMinLuminance", &mMinLuminance, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mMaxLuminance", &mMaxLuminance, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mBtSensitivity", &mBtSensitivity, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mDkSensitivity", &mDkSensitivity, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCenterRegion", &mCenterRegion, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCenterWeight", &mCenterWeight, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCompressRange", &mCompressRange, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mAvgLuminance", &mAvgLuminance[0], 32u, 10u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCurLuminance", &mCurLuminance[0], 33u, 10u);
+    s << MtProperty(static_cast<MtObject*>(this), "mToneMapFactor", &mToneMapFactor[0], 33u, 10u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpLogScene", reinterpret_cast<MtObject* *>(&mpLogScene), 3u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpLogScene64", reinterpret_cast<MtObject* *>(&mpLogScene64), 3u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpLogScene16", reinterpret_cast<MtObject* *>(&mpLogScene16), 3u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpLogScene4", reinterpret_cast<MtObject* *>(&mpLogScene4), 3u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpLogScene4C", reinterpret_cast<MtObject* *>(&mpLogScene4C), 3u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpAvgLuminance", reinterpret_cast<MtObject* *>(&mpAvgLuminance[0]), 3u, 0u);
+}
+
+MtUI* uToneMapControl::createUI(MtProperty& prop) {
+    return this->cUnit::createUI(prop);
+}
+
+__attribute__((weak)) void uToneMapControl::setState(cDraw* pdraw) {
+    DDON_STUB("uToneMapControl::setState")
+    /* stub */
+}
+
+void uToneMapControl::getDrawUnitState(u32& type, u32& priority) const {
+    type = 6;
+    priority = 0;
+}
+
+__attribute__((weak)) void uToneMapControl::drawAvgLuminance(cDraw* pdraw) {
+    DDON_STUB("uToneMapControl::drawAvgLuminance")
+    /* stub */
+}
+
+MtObject* uToneMapControl::MyDTI::newInstance() const {
+    return new (16u) uToneMapControl;
+}
+
+const MtDTI& uVolumeNoiseFilter::getDTI() const {
+    return uVolumeNoiseFilter::DTI;
+}
+
+void uVolumeNoiseFilter::move() {
+    uCamera* pCamera = sCamera::getInstance()->getCamera(sCamera::VIEWPORT_0);
+    if (pCamera != nullptr) {
+        MtMatrix vimat = pCamera->getViewMat();
+    }
+    MtVector3 move = mCameraPos - mCameraPosPrev;
+    mUVWOffset += move * (1.0f / 1280.0f) * mMoveScale * getDeltaTime();
+    mUVWOffset += mDirection * mSpeed * getDeltaTime();
+    if (mUVWOffset.x > 1.0f) {
+        mUVWOffset.x = -1.0f;
+    }
+    if (mUVWOffset.y > 1.0f) {
+        mUVWOffset.y = -1.0f;
+    }
+    if (mUVWOffset.z > 1.0f) {
+        mUVWOffset.z = -1.0f;
+    }
+    if (mUVWOffset.x < -1.0f) {
+        mUVWOffset.x = 1.0f;
+    }
+    if (mUVWOffset.y < -1.0f) {
+        mUVWOffset.y = 1.0f;
+    }
+    if (mUVWOffset.z < -1.0f) {
+        mUVWOffset.z = 1.0f;
+    }
+    mCameraPosPrev = mCameraPos;
+}
+
+__attribute__((weak)) void uVolumeNoiseFilter::draw(cDraw* pdraw) {
+    DDON_STUB("uVolumeNoiseFilter::draw")
+    /* stub */
+}
+
+MtUI* uVolumeNoiseFilter::createUI(MtProperty& prop) {
+    return this->cUnit::createUI(prop);
+}
+
+void uVolumeNoiseFilter::createProperty(MtPropertyList& s) {
+    this->uFilter::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mBlendStateType", &mBlendStateType, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpVolumeNoiseTexture", "resource", static_cast<void*>(&mpVolumeNoiseTexture), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mColor", &mColor, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mTexScale", &mTexScale, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mBias", &mBias, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mEaseCurve", &mEaseCurve, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mDepthCenter", &mDepthCenter, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mUVWOffset", &mUVWOffset, 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mDirection", &mDirection, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mSpeed", &mSpeed, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mMoveScale", &mMoveScale, 0u, 0u);
+}
+
+MtObject* uVolumeNoiseFilter::MyDTI::newInstance() const {
+    return new (16u) uVolumeNoiseFilter;
+}
+
+inline uFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uFilter::MyDTI uFilter::DTI("uFilter", &::cUnit::DTI, 88ul, 0u, 1u);
+
+inline uDOFFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uDOFFilter::MyDTI uDOFFilter::DTI("uDOFFilter", &::uFilter::DTI, 224ul, 0u, 0u);
+
+inline uTVNoiseFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uTVNoiseFilter::MyDTI uTVNoiseFilter::DTI("uTVNoiseFilter", &::uFilter::DTI, 272ul, 0u, 0u);
+
+inline uImagePlaneFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uImagePlaneFilter::MyDTI uImagePlaneFilter::DTI("uImagePlaneFilter", &::uFilter::DTI, 144ul, 0u, 0u);
+
+inline uCrossFadeFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uCrossFadeFilter::MyDTI uCrossFadeFilter::DTI("uCrossFadeFilter", &::uFilter::DTI, 96ul, 0u, 0u);
+
+inline uVolumeNoiseFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uVolumeNoiseFilter::MyDTI uVolumeNoiseFilter::DTI("uVolumeNoiseFilter", &::uFilter::DTI, 240ul, 0u, 2u);
+
+inline uNoiseFogFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uNoiseFogFilter::MyDTI uNoiseFogFilter::DTI("uNoiseFogFilter", &::uFilter::DTI, 224ul, 0u, 2u);
+
+inline uRadialBlurFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uRadialBlurFilter::MyDTI uRadialBlurFilter::DTI("uRadialBlurFilter", &::uFilter::DTI, 304ul, 0u, 0u);
+
+inline uMotionBlurFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uMotionBlurFilter::MyDTI uMotionBlurFilter::DTI("uMotionBlurFilter", &::uFilter::DTI, 200ul, 0u, 0u);
+
+inline uHazeFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uHazeFilter::MyDTI uHazeFilter::DTI("uHazeFilter", &::uFilter::DTI, 224ul, 0u, 0u);
+
+inline uFishEyeFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uFishEyeFilter::MyDTI uFishEyeFilter::DTI("uFishEyeFilter", &::uFilter::DTI, 104ul, 0u, 0u);
+
+inline uColorFogFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uColorFogFilter::MyDTI uColorFogFilter::DTI("uColorFogFilter", &::uFilter::DTI, 144ul, 0u, 2u);
+
+inline uBlurFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uBlurFilter::MyDTI uBlurFilter::DTI("uBlurFilter", &::uFilter::DTI, 240ul, 0u, 0u);
+
+inline uColorCorrectFilter::Corrector::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uColorCorrectFilter::Corrector::MyDTI uColorCorrectFilter::Corrector::DTI("uColorCorrectFilter::Corrector", &::MtObject::DTI, 64ul, 0u, 0u);
+
+inline uColorCorrectFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uColorCorrectFilter::MyDTI uColorCorrectFilter::DTI("uColorCorrectFilter", &::uFilter::DTI, 2272ul, 0u, 0u);
+
+inline uLightScatteringFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uLightScatteringFilter::MyDTI uLightScatteringFilter::DTI("uLightScatteringFilter", &::uFilter::DTI, 176ul, 0u, 2u);
+
+inline uBloomFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uBloomFilter::MyDTI uBloomFilter::DTI("uBloomFilter", &::uFilter::DTI, 256ul, 0u, 0u);
+
+inline uToneMapControl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uToneMapControl::MyDTI uToneMapControl::DTI("uToneMapControl", &::uFilter::DTI, 384ul, 0u, 0u);
+
+inline uOutlineFilter::Detector::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uOutlineFilter::Detector::MyDTI uOutlineFilter::Detector::DTI("uOutlineFilter::Detector", &::MtObject::DTI, 32ul, 0u, 0u);
+
+inline uOutlineFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uOutlineFilter::MyDTI uOutlineFilter::DTI("uOutlineFilter", &::uFilter::DTI, 400ul, 0u, 0u);
+
+inline uBokehFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uBokehFilter::MyDTI uBokehFilter::DTI("uBokehFilter", &::uDOFFilter::DTI, 512ul, 0u, 0u);
+
+inline uEdgeAntiAliasingFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uEdgeAntiAliasingFilter::MyDTI uEdgeAntiAliasingFilter::DTI("uEdgeAntiAliasingFilter", &::uFilter::DTI, 120ul, 0u, 0u);
+
+inline uGodRaysFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGodRaysFilter::MyDTI uGodRaysFilter::DTI("uGodRaysFilter", &::uFilter::DTI, 336ul, 0u, 0u);
+
+inline uChromaticAberrationFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uChromaticAberrationFilter::MyDTI uChromaticAberrationFilter::DTI("uChromaticAberrationFilter", &::uFilter::DTI, 368ul, 0u, 0u);
+
+inline uTangentBlurFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uTangentBlurFilter::MyDTI uTangentBlurFilter::DTI("uTangentBlurFilter", &::uFilter::DTI, 104ul, 0u, 0u);
+
+inline uColorCorrectFilter::Corrector::Corrector() {
+    mParams.mFactor = MtVector3(0.5f, 0.5f, 0.5f);
+    mParams.mFactor2 = MtVector3(1.0f, 1.0f, 1.0f);
+    mParams.mType = 0;
+    mParams.mEnable = true;
+}
+
+inline void* uColorCorrectFilter::Corrector::operator new(size_t sz, u32 align) {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uColorCorrectFilter::Corrector::DTI)->memAlloc(sz, align, ::uColorCorrectFilter::Corrector::DTI.::MtDTI::getID());
+}
+
+inline void* uGodRaysFilter::operator new(size_t sz, u32 align) {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uGodRaysFilter::DTI)->memAlloc(sz, align, ::uGodRaysFilter::DTI.getID());
+}
+
+inline void* uHazeFilter::operator new(size_t sz, u32 align) {
+    // unproven
+    return MtMemoryAllocator::getAllocator(uHazeFilter::DTI)->memAlloc(sz, align, uHazeFilter::DTI.getID());
+}
+
+inline uHazeFilter::uHazeFilter() {
+    // unproven
+    setPriority(0x1020);
+    mUVWOffset = MtVector3(0.0f, 0.0f, 0.0f);
+    mNoiseTexScale = 1.0f;
+    mDirection = -MtVector4::AxisY;
+    mSpeed = 0.005f;
+    mHazeScale = 0.05f;
+    mMoveScale = 0.0f;
+    mCameraPosPrev = MtVector3::Zero;
+    mCameraPos = MtVector3::Zero;
+    mpVolumeNoiseTexture = static_cast<rTexture*>(sResource::getInstance()->create(rTexture::DTI, "system\\filter\\VolumeNoise_LIN", 1u));
+    mpHazeSrc = nullptr;
+    mInvSrc = false;
+    mSrcZ = false;
+    mDepthStart = 1000.0f;
+    mDepthEnd = 30000.0f;
+    mHeightStart = 100.0f;
+    mHeightEnd = 0.0f;
+    mpTempTexture = nullptr;
+}
+
+inline void* uNoiseFogFilter::operator new(size_t sz, u32 align) {
+    // unproven
+    return MtMemoryAllocator::getAllocator(uNoiseFogFilter::DTI)->memAlloc(sz, align, uNoiseFogFilter::DTI.getID());
+}
+
+inline uNoiseFogFilter::uNoiseFogFilter() {
+    // unproven
+    setPriority(8);
+    mColor = MtVector4::One;
+    mTexScale = 0.4f;
+    mBias = 0.0f;
+    mUVWOffset = MtVector3(0.0f, 0.0f, 0.0f);
+    mDirection = MtVector4::AxisZ;
+    mSpeed = 0.001f;
+    mMoveScale = 1.0f;
+    mCameraPosPrev = MtVector3::Zero;
+    mCameraPos = MtVector3::Zero;
+    mDepthStart = 1000.0f;
+    mDepthEnd = 30000.0f;
+    mHeightStart = 100.0f;
+    mHeightEnd = 0.0f;
+    mpVolumeNoiseTexture = static_cast<rTexture*>(sResource::getInstance()->create(rTexture::DTI, "system\\filter\\VolumeNoise_LIN", 1u));
+}
+
+inline void* uOutlineFilter::operator new(size_t sz, u32 align) {
+    // unproven
+    return MtMemoryAllocator::getAllocator(uOutlineFilter::DTI)->memAlloc(sz, align, uOutlineFilter::DTI.getID());
+}
+
+inline uOutlineFilter::uOutlineFilter() {
+    // unproven
+    setDrawMode(1);
+    setPass(PASS_FILTER);
+    setPriority(0);
+    mOutlineType = OUTLINE_NONE;
+    mFilterType = FILTER_NONE;
+    mFilterLevel = 0;
+    mCompositeType = COMPOSITE_MODULATE;
+    for (u32 i = 0; i < 4; i++) {
+        mColor[i] = MtVector4::One;
+    }
+    mMultiColor = false;
+    mFadeEnable = false;
+    mFadeStart = 0.0f;
+    mFadeEnd = 10000.0f;
+    mFadeLimite = 0.0f;
+    mGeometryThick = 2.0f;
+    mGeometryIDTest = false;
+    mpTempTexture = nullptr;
+    mpTempTexture2 = nullptr;
+    mpMiniTexture = nullptr;
+    mpMiniTexture2 = nullptr;
+}
+
+inline void* uRadialBlurFilter::operator new(size_t sz, u32 align) {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uRadialBlurFilter::DTI)->memAlloc(sz, align, ::uRadialBlurFilter::DTI.getID());
+}
+
+inline uRadialBlurFilter::uRadialBlurFilter() {
+    mPriority = 0x1004;
+    mParam.init();
+    mParam.createTextures(this);
+}
+
+inline void* uVolumeNoiseFilter::operator new(size_t sz, u32 align) {
+    // unproven
+    return MtMemoryAllocator::getAllocator(uVolumeNoiseFilter::DTI)->memAlloc(sz, align, uVolumeNoiseFilter::DTI.getID());
+}
+
+inline uVolumeNoiseFilter::uVolumeNoiseFilter() {
+    // unproven
+    setPriority(8);
+    mColor = MtVector4::One;
+    mTexScale = 0.4f;
+    mBias = 0.0f;
+    mUVWOffset = MtVector3(0.0f, 0.0f, 0.0f);
+    mDirection = MtVector4::AxisZ;
+    mSpeed = 0.001f;
+    mEaseCurve = MtEaseCurve::Exponent;
+    mMoveScale = 0.0f;
+    mDepthCenter = 0.5f;
+    mCameraPosPrev = MtVector3::Zero;
+    mCameraPos = MtVector3::Zero;
+    mBlendStateType = BS_BLENDADD;
+    mpVolumeNoiseTexture = static_cast<rTexture*>(sResource::getInstance()->create(rTexture::DTI, "system\\filter\\VolumeNoise_LIN", 1u));
 }
 

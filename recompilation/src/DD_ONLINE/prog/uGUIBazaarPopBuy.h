@@ -151,6 +151,64 @@ inline void* uGUIBazaarPopBuy::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void uGUIBazaarPopBuy::eventDirectSetting(u32 tag) {
+    switch (tag) {
+    case MENU_TAG_BAG_SELECT:
+        mBagBoxBtn.setMode(uGUIBase::cReferenceUINumBox::MODE_EDIT);
+        break;
+    case MENU_TAG_STORAGE_SELECT:
+        mStorageBoxBtn.setMode(uGUIBase::cReferenceUINumBox::MODE_EDIT);
+        break;
+    }
+    mpMenuCtrl->setFocus(false);
+    mpBagNumBoxCtrl->setFocus(false);
+    mpStorageNumBoxCtrl->setFocus(false);
+    mpDecToCanCtrl->setFocus(false);
+}
+
+inline void uGUIBazaarPopBuy::eventSelectStorage(u32 tag) {
+    switch (tag) {
+    case MENU_TAG_BAG_SELECT:
+        mBagBoxBtn.setFocus(true);
+        mStorageBoxBtn.setFocus(false);
+        mDecideBtn.setFocus(false);
+        mCancelBtn.setFocus(false);
+        if (mpBagNumBoxCtrl != nullptr) {
+            mpBagNumBoxCtrl->clrCtrlF(cControl::CTRLF_DISABLEKEY);
+        }
+        if (mpStorageNumBoxCtrl != nullptr) {
+            mpStorageNumBoxCtrl->orCtrlF(cControl::CTRLF_DISABLEKEY);
+        }
+        if (mpDecToCanCtrl != nullptr) {
+            mpDecToCanCtrl->orCtrlF(cControl::CTRLF_DISABLEKEY);
+        }
+        break;
+    case MENU_TAG_STORAGE_SELECT:
+        mBagBoxBtn.setFocus(false);
+        mStorageBoxBtn.setFocus(true);
+        mDecideBtn.setFocus(false);
+        mCancelBtn.setFocus(false);
+        if (mpBagNumBoxCtrl != nullptr) {
+            mpBagNumBoxCtrl->orCtrlF(cControl::CTRLF_DISABLEKEY);
+        }
+        if (mpStorageNumBoxCtrl != nullptr) {
+            mpStorageNumBoxCtrl->clrCtrlF(cControl::CTRLF_DISABLEKEY);
+        }
+        if (mpDecToCanCtrl != nullptr) {
+            mpDecToCanCtrl->orCtrlF(cControl::CTRLF_DISABLEKEY);
+        }
+        break;
+    }
+}
+
+inline MT_CTSTR uGUIBazaarPopBuy::getCmnMsg(u32 index) {
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), index);
+}
+
+inline MT_CTSTR uGUIBazaarPopBuy::getMsg(u32 index) {
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, index);
+}
+
 inline MtAllocator* uGUIBazaarPopBuy::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIBazaarPopBuy::DTI);
 }

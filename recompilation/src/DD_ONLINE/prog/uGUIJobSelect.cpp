@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIJobSelect.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -17,7 +18,11 @@
 #include "../../XFramework/cUnit.h"
 #include "nDDOUtility.h"
 #include "../../XFramework/nGUI.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "../../generated/shared/nHuman.h"
+#include "../../generated/shared/nKeyCustom.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -32,12 +37,38 @@
 #define DDON_STUB(name)
 #endif
 
+extern const uGUIJobSelect::cJobInfo elf_JOB_INFO_TBL_25afe40[11] __asm__("_ZL12JOB_INFO_TBL") __attribute__((visibility("hidden")));
+namespace nGUIExt { using StringKeyCustomIconTag = MtStringEx<128>; }
+namespace nCharacterEdit { using GuideIconTag = nGUIExt::StringKeyCustomIconTag; }
+namespace nCharacterEdit { void getGuideIconTag(nCharacterEdit::GuideIconTag& guideIconTag, nKeyCustom::KB_CUSTOM keyCustom); }
+
 const MtDTI& uGUIJobSelect::getDTI() const {
     return uGUIJobSelect::DTI;
 }
 
 void* uGUIJobSelect::operator new(size_t sz, u32 align) {
     return uGUIJobSelect::getAllocator()->memAlloc(sz, align, uGUIJobSelect::DTI.getID());
+}
+
+uGUIJobSelect::uGUIJobSelect() : uGUIsMenuBase(0u, false) {
+    memset(&mData, 0, sizeof(mData));
+    mpGUIRes = nullptr;
+    mProc = PR_SELECT;
+    mpButtonCtrl = nullptr;
+    mpCtrlV = nullptr;
+    mItemArray.setAutoDelete(true);
+    setEndType(ENDTYPE_EXIT);
+    setArcTag(rArchiveListArray::convTagId("uGUIJobSelect"), 0u, false);
+    mVAR_change_flow = 2;
+    mpOBJ_msg_info_m_arms00 = nullptr;
+    mpOBJ_msg_info_m_arms01 = nullptr;
+    mpOBJ_msg_info_m_caption = nullptr;
+    mpOBJ_msg_info_m_header0 = nullptr;
+    mpOBJ_msg_info_m_name0 = nullptr;
+    mpOBJ_msg_info_m_top = nullptr;
+    mpGUISystemMsg = nullptr;
+    mEditDialogRno = EDIT_DIALOG_INIT;
+    mpGUIMsgsSecond.fill(nullptr);
 }
 
 uGUIJobSelect::~uGUIJobSelect() {
@@ -143,19 +174,114 @@ void uGUIJobSelect::move() {
     this->uGUIsMenuBase::move();
 }
 
-__attribute__((weak)) nHuman::JOB_ENUM uGUIJobSelect::getSelectJob() {
-    DDON_STUB("uGUIJobSelect::getSelectJob")
-    return {};
+nHuman::JOB_ENUM uGUIJobSelect::getSelectJob() {
+    if (mpCtrlV != nullptr) {
+        if (static_cast<unsigned long>(mpCtrlV->mCurrentPos) <= 3) {
+            return static_cast<nHuman::JOB_ENUM>(elf_JOB_INFO_TBL_25afe40[uGUIJobSelect::JOB_ID_LIST[mpCtrlV->mCurrentPos]].mJobID);
+        } else {
+            return static_cast<nHuman::JOB_ENUM>(elf_JOB_INFO_TBL_25afe40->mJobID);
+        }
+    } else {
+        return nHuman::JOB_ID_TOP;
+    }
 }
 
-__attribute__((weak)) void uGUIJobSelect::setupInstObj() {
-    DDON_STUB("uGUIJobSelect::setupInstObj")
-    /* stub */
+void uGUIJobSelect::setupInstObj() {
+    setObjectMessageFromId(206, 11, getGMDMsg(0, EDIT_GMD_TYPE_JOB), 0, false);
+    getCastInstance(mData.mpINST_msg_info, 566);
+    mpOBJ_msg_info_m_arms00 = static_cast<cGUIObjMessage*>(getObjectFromId(566, 26));
+    mpOBJ_msg_info_m_arms01 = static_cast<cGUIObjMessage*>(getObjectFromId(566, 27));
+    mpOBJ_msg_info_m_caption = static_cast<cGUIObjMessage*>(getObjectFromId(566, 17));
+    getCastObjectMessage(mpOBJ_msg_info_m_header0, 566, 16, getGMDMsgSecond(28, EDIT_GMD_TYPE_SECOND_SKILL));
+    getCastObjectMessage(mpOBJ_msg_info_m_name0, 566, 28, getGMDMsgSecond(29, EDIT_GMD_TYPE_SECOND_SKILL));
+    getCastObjectMessage(mpOBJ_msg_info_m_top, 566, 3, getGMDMsgSecond(27, EDIT_GMD_TYPE_SECOND_SKILL));
+    struct GuideParam
+    {
+        u32 mIconObjId;
+        u32 mMessageObjId;
+        u32 mMessageId;
+        nKeyCustom::KB_CUSTOM mButtonType;
+    };
+    const GuideParam guide_params[2] = {
+        {3, 5, 22, nKeyCustom::KEY_CUSTOM_LSTICK_UP},
+        {6, 7, 23, nKeyCustom::KEY_CUSTOM_RSTICK_UP},
+    };
+    for (u32 i = 0; i < 2; i++) {
+        const GuideParam& guide_param = guide_params[i];
+        MtStringEx<128> guide_icon_tag;
+        ::nCharacterEdit::getGuideIconTag(guide_icon_tag, guide_param.mButtonType);
+        cGUIObjMessage* obj_message_icon;
+        getCastObjectMessage(obj_message_icon, 487, guide_param.mIconObjId, guide_icon_tag.ptr());
+        cGUIObjMessage* obj_message_text;
+        getCastObjectMessage(obj_message_text, 487, guide_param.mMessageObjId, getGMDMsg(guide_param.mMessageId, EDIT_GMD_TYPE_HELP));
+        const f32 icon_w = cGUIUtility::getMsgWidth(obj_message_icon) * 0.5f + 4.0f;
+        cGUIUtility::setPosX(obj_message_text, icon_w);
+    }
+    mRefCursor.setup(this, getInstance(540, false), MtFloat2(getVariableInitParamS32FromId(19), getVariableInitParamS32FromId(18)), getVariableInitParamS32FromId(26));
+    mRefCursor.setPosPointerReqAuto(false);
+    for (u32 i = 0; i < 4; i++) {
+        cItem* pItemData = new (16u) cItem();
+        if (pItemData != nullptr) {
+            cGUIInstance* pOrgInst = getInstance(570, false);
+            cGUIInstance* pInst = getInstance(570, false);
+            pItemData->mInst.setup(this, pOrgInst, pInst != nullptr ? ManageDuplicateAuto(pInst) : nullptr);
+            pItemData->mJob.setup(this, pItemData->mInst.getInstance(569));
+            pItemData->mJob.set(static_cast<nHuman::JOB_ENUM>(::elf_JOB_INFO_TBL_25afe40[getJobLocalIdx(i)].mJobID));
+            if (pItemData->mInst.isSafePtr()) {
+                pItemData->mpInstAnim = static_cast<cGUIInstAnimation*>(pItemData->mInst.getInsDupli()->getDuplicateInstanceFromId(568));
+            }
+            cGUIObjPolygon*& pObj = pItemData->mpObjJobMouseOver;
+            if (pItemData->mInst.isSafePtr()) {
+                cGUIInstAnimation* pInstAnim = static_cast<cGUIInstAnimation*>(pItemData->mInst.getInsDupli()->getDuplicateInstanceFromId(568));
+                if (pInstAnim != nullptr) {
+                    pObj = static_cast<cGUIObjPolygon*>(pInstAnim->getObjectFromId(568));
+                    if (pObj != nullptr) {
+                        pObj->setAutoClear(pItemData->mInst.getAutoClear());
+                    }
+                }
+            } else {
+                pObj = nullptr;
+            }
+            MT_CTSTR name = getGMDMsg(::elf_JOB_INFO_TBL_25afe40[getJobLocalIdx(i)].mJobNameGmdIdx, EDIT_GMD_TYPE_JOB);
+            if (pItemData->mInst.isSafePtr()) {
+                cGUIInstAnimation* pInstAnim = static_cast<cGUIInstAnimation*>(pItemData->mInst.getInsDupli()->getDuplicateInstanceFromId(568));
+                if (pInstAnim != nullptr) {
+                    pItemData->mpMsg = static_cast<cGUIObjMessage*>(pInstAnim->getObjectFromId(4));
+                    if (pItemData->mpMsg != nullptr) {
+                        pItemData->mpMsg->setAutoClear(pItemData->mInst.getAutoClear());
+                    }
+                }
+            } else {
+                pItemData->mpMsg = nullptr;
+            }
+            pItemData->mInst.setObjectMessage(pItemData->mpMsg, name, 0, false);
+            pItemData->mInst.setRefPositionY(getVariableInitParamS32FromId(26) * i);
+            mItemArray.add(pItemData);
+        }
+    }
+    cGUIUtility::setVisible(getInstance(570, false), false);
 }
 
-__attribute__((weak)) void uGUIJobSelect::setupCtrl() {
-    DDON_STUB("uGUIJobSelect::setupCtrl")
-    /* stub */
+void uGUIJobSelect::setupCtrl() {
+    uGUIBase::cVerticalList* pCtrl = createControl<uGUIBase::cVerticalList>(4, nullptr, 4);
+    mpCtrlV = pCtrl;
+    if (pCtrl != nullptr) {
+        pCtrl->setMessageEvent(&uGUIJobSelect::evCtrlDecide, nGUIExt::TRG_DECIDE, nullptr);
+        pCtrl->setMessageEvent(&uGUIJobSelect::evCtrlCancel, nGUIExt::TRG_CANCEL, nullptr);
+        pCtrl->setMessageEvent(&uGUIJobSelect::evCtrlVMove, nGUIExt::TRG_UP, nullptr);
+        pCtrl->setMessageEvent(&uGUIJobSelect::evCtrlVMove, nGUIExt::TRG_DOWN, nullptr);
+        pCtrl->setMessageEvent(&uGUIJobSelect::evCtrlMouseClick, nGUIExt::MOUSE_LCLICK, nullptr);
+        u32 itemNum = 4;
+        for (u32 i = 0; i < itemNum; i++) {
+            const cItem* pItemData = mItemArray[i];
+            if (pItemData != nullptr) {
+                pCtrl->addMouseTouchList(pItemData->mpInstAnim, pItemData->mpObjJobMouseOver, i, nullptr, 1, 1, -1);
+            }
+        }
+        pCtrl->setUsePresetSE(true);
+        pCtrl->setTrgLoop(true);
+        pCtrl->setFocus(true);
+    }
 }
 
 void uGUIJobSelect::updateInit() {
@@ -206,7 +332,6 @@ u32 uGUIJobSelect::evCtrlMouseClick(cControl::Message* msg) {
 }
 
 void uGUIJobSelect::moveInput() {
-    // Approximate from the ELF
     this->uGUIBase::moveInput();
     if (mProc == PR_WARNING) {
         return;
@@ -367,9 +492,8 @@ uGUIJobSelect::MyDTI uGUIJobSelect::DTI("uGUIJobSelect", &::uGUIsMenuBase::DTI, 
 
 alignas(4) unsigned char uGUIJobSelect_JOB_ID_LIST_bytes[16] __asm__("_ZN13uGUIJobSelect11JOB_ID_LISTE") = {0x01, 0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x05, 0x00, 0x00, 0x00};
 
-__attribute__((weak)) MtObject* uGUIJobSelect::MyDTI::newInstance() const {
-    DDON_STUB("uGUIJobSelect::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIJobSelect::MyDTI::newInstance() const {
+    return new (16u) uGUIJobSelect;
 }
 
 const MtDTI& uGUIJobSelect::cItem::getDTI() const {
@@ -380,9 +504,8 @@ inline uGUIJobSelect::cItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t
 
 uGUIJobSelect::cItem::MyDTI uGUIJobSelect::cItem::DTI("uGUIJobSelect::cItem", &::MtObject::DTI, 160ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIJobSelect::cItem::MyDTI::newInstance() const {
-    DDON_STUB("uGUIJobSelect::cItem::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIJobSelect::cItem::MyDTI::newInstance() const {
+    return new (16u) uGUIJobSelect::cItem;
 }
 
 const MtDTI& uGUIJobSelect::cJobInfo::getDTI() const {

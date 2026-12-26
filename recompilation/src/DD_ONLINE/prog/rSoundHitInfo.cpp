@@ -33,7 +33,7 @@ rSoundHitInfo::~rSoundHitInfo() {
     mArrayDataNum = 0;
 }
 
-__attribute__((weak)) bool rSoundHitInfo::load(MtStream& in) {
+bool rSoundHitInfo::load(MtStream& in) {
     MtDataReader r(in, 4096u);
     u32 magic = r.readU32();
     mVersion = r.readU32();
@@ -73,7 +73,7 @@ MT_CTSTR rSoundHitInfo::getExt() const {
     return "shi";
 }
 
-__attribute__((weak)) rSoundHitInfo::cSoundHitInfo* rSoundHitInfo::getHitInfo(u32 AttackType, u32 AttackLevel, u32 AttackReaction, bool isThrust) {
+rSoundHitInfo::cSoundHitInfo* rSoundHitInfo::getHitInfo(u32 AttackType, u32 AttackLevel, u32 AttackReaction, bool isThrust) {
     u32 base = 26;
     if (AttackType == 3) {
         base = AttackReaction == 0 ? 25 : 24;
@@ -102,10 +102,6 @@ __attribute__((weak)) rSoundHitInfo::cSoundHitInfo* rSoundHitInfo::getHitInfo(u3
     }
     return nullptr;
 }
-
-inline rSoundHitInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rSoundHitInfo::MyDTI rSoundHitInfo::DTI("rSoundHitInfo", &::cResource::DTI, 128ul, 0u, 0u);
 
 MtObject* rSoundHitInfo::MyDTI::newInstance() const {
     return new (16u) rSoundHitInfo;
@@ -165,7 +161,7 @@ bool rSoundHitInfo::cSoundHitInfo::load(MtDataReader& in) {
     return true;
 }
 
-__attribute__((weak)) bool rSoundHitInfo::cSoundHitInfo::save(MtDataWriter& out) {
+bool rSoundHitInfo::cSoundHitInfo::save(MtDataWriter& out) {
     nDDOIO::writeData(out, mBody);
     nDDOIO::writeData(out, mBone);
     nDDOIO::writeData(out, mIron);
@@ -187,11 +183,15 @@ __attribute__((weak)) bool rSoundHitInfo::cSoundHitInfo::save(MtDataWriter& out)
     return true;
 }
 
+MtObject* rSoundHitInfo::cSoundHitInfo::MyDTI::newInstance() const {
+    return new (16u) rSoundHitInfo::cSoundHitInfo;
+}
+
 inline rSoundHitInfo::cSoundHitInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 rSoundHitInfo::cSoundHitInfo::MyDTI rSoundHitInfo::cSoundHitInfo::DTI("rSoundHitInfo::cSoundHitInfo", &::MtObject::DTI, 80ul, 0u, 0u);
 
-MtObject* rSoundHitInfo::cSoundHitInfo::MyDTI::newInstance() const {
-    return new (16u) rSoundHitInfo::cSoundHitInfo;
-}
+inline rSoundHitInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rSoundHitInfo::MyDTI rSoundHitInfo::DTI("rSoundHitInfo", &::cResource::DTI, 128ul, 0u, 0u);
 

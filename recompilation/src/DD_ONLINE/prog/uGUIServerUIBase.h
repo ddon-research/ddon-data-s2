@@ -113,12 +113,18 @@ inline void* uGUIServerUIBase::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline uGUIServerUIBase::CommandInfo::CommandInfo() {
-}
-
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline uGUIServerUIBase::CommandInfo::CommandInfo() {
+    // unproven
+    mCommandId = 0;
+    mEndType = 0;
+    mArgNum1 = 0;
+    mArgNum2 = 0;
+    mpCallbackCommndFunc = nullptr;
+}
 
 inline void uGUIServerUIBase::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIServerUIBase::DTI)->memFree(p_addr);

@@ -305,6 +305,47 @@ inline void* uSoundZoneBase::cGroupManager::operator new(size_t sz, void* p_addr
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline bool cSoundLayoutInfo::checkZoneHit(cSoundLayoutInfo::ZONE_HIT bit) const {
+    return (mZoneHit & bit) != 0;
+}
+
+inline void cSoundLayoutInfo::onZoneHit(cSoundLayoutInfo::ZONE_HIT bit) {
+    mZoneHit |= bit;
+}
+
+inline uSoundZoneBase::cGroupManager* uSoundZoneBase::getGroupManager(u32 index) {
+    cZoneLayout* pMyZoneLayout = getZoneLayout();
+    if (pMyZoneLayout == nullptr) {
+        return nullptr;
+    }
+    return static_cast<uSoundZoneBase::cGroupManager*>(pMyZoneLayout->getGroupManagerFromIndex(index));
+}
+
+inline u32 uSoundZoneBase::getGroupManagerNum() {
+    cZoneLayout* pMyZoneLayout = getZoneLayout();
+    if (pMyZoneLayout == nullptr) {
+        return 0;
+    }
+    return pMyZoneLayout->getGroupManagerNum();
+}
+
+inline void* uSoundZoneBase::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uSoundZoneBase::DTI)->memAlloc(sz, align, ::uSoundZoneBase::DTI.::MtDTI::getID());
+}
+
+inline void uSoundZoneBase::setEnableGroup(bool flag, uSoundZoneBase::cGroupManager* pManager) {
+    cZoneLayout* pZone = getZoneLayout();
+    if (pZone == nullptr) {
+        return;
+    }
+    
+    if (!flag) {
+        disableGroupProc(pManager);
+    }
+    pManager->setEnable(flag);
+    pManager->setLayoutEnableAll(flag);
+}
+
 inline void* cSoundLayoutInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cSoundLayoutInfo::DTI)->memAlloc(sz, align, ::cSoundLayoutInfo::DTI.::MtDTI::getID());
 }

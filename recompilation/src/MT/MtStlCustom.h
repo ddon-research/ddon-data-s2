@@ -46,3 +46,7 @@ class MtStlVector : public std::vector<Type, Alloc>
 public:
     MtStlVector();
 };
+
+template <typename Type, typename Alloc>
+inline MtStlVector<Type, Alloc>::MtStlVector() {
+}

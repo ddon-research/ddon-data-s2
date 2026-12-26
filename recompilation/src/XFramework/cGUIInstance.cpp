@@ -44,18 +44,30 @@ void cGUIInstAnimControl::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_BOOL, "UseSequence", reinterpret_cast<MT_MFUNC>(&::cGUIInstAnimControl::isUseSequence), reinterpret_cast<MT_MFUNC>(&::cGUIInstAnimControl::setUseSequence), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
 }
 
-__attribute__((weak)) void cGUIInstAnimControl::init() {
-    DDON_STUB("cGUIInstAnimControl::init")
-    /* stub */
+void cGUIInstAnimControl::init() {
+    cGUIInstAnimation::init();
+    setCurrentFrame(-1.0f, false);
+    mNowValue = -1;
 }
 
 bool cGUIInstAnimControl::isAnimationEnd() const {
     return mpNowAnimSection == nullptr;
 }
 
-__attribute__((weak)) void cGUIInstAnimControl::restart() {
-    DDON_STUB("cGUIInstAnimControl::restart")
-    /* stub */
+void cGUIInstAnimControl::restart() {
+    if (mpNowAnimSection == nullptr) {
+        mpNowAnimSection = searchSection(mNowValue);
+        if (mpNowAnimSection == nullptr) {
+            return;
+        }
+    }
+    if (mpNowAnimSection->attr & nGUI::ANIM_SECTION::ATTR_REVERSE) {
+        gotoAndPlay(mpNowAnimSection->endFrame, false);
+        mSectionCurrentFrame = mpNowAnimSection->endFrame;
+    } else {
+        gotoAndPlay(mpNowAnimSection->startFrame, false);
+        mSectionCurrentFrame = mpNowAnimSection->startFrame;
+    }
 }
 
 void cGUIInstAnimControl::resetCurrentFrame() {
@@ -91,7 +103,7 @@ __attribute__((weak)) void cGUIInstAnimControl::playSequence(f32 delta) {
     /* stub */
 }
 
-__attribute__((weak)) void cGUIInstAnimControl::setExtendData(void* pData) {
+void cGUIInstAnimControl::setExtendData(void* pData) {
     mAnimSectionNum = *static_cast<u32*>(pData);
     mpAnimSection = reinterpret_cast<nGUI::ANIM_SECTION*>(static_cast<u32*>(pData) + 1);
 }
@@ -102,13 +114,8 @@ void cGUIInstAnimControl::copyExtendData(cGUIInstance* pInstance) {
     pDist->mpAnimSection = mpAnimSection;
 }
 
-inline cGUIInstAnimControl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cGUIInstAnimControl::MyDTI cGUIInstAnimControl::DTI("cGUIInstAnimControl", &::cGUIInstAnimVariable::DTI, 320ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cGUIInstAnimControl::MyDTI::newInstance() const {
-    // workaround
-    return new (MtMemoryAllocator::getAllocator(cGUIInstAnimControl::DTI)->memAlloc(sizeof(cGUIInstAnimControl), 16u, cGUIInstAnimControl::DTI.getID())) cGUIInstAnimControl;
+MtObject* cGUIInstAnimControl::MyDTI::newInstance() const {
+    return new (16u) cGUIInstAnimControl;
 }
 
 const MtDTI& cGUIInstAnimVariable::getDTI() const {
@@ -131,9 +138,9 @@ void cGUIInstAnimVariable::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "Variable", reinterpret_cast<MT_MFUNC>(&::cGUIInstAnimVariable::getVariableId), reinterpret_cast<MT_MFUNC>(&::cGUIInstAnimVariable::setVariableId), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
 }
 
-__attribute__((weak)) void cGUIInstAnimVariable::init() {
-    DDON_STUB("cGUIInstAnimVariable::init")
-    /* stub */
+void cGUIInstAnimVariable::init() {
+    cGUIInstAnimation::init();
+    setCurrentFrame(-1.0f, false);
 }
 
 void cGUIInstAnimVariable::setVariableId(u32 id) {
@@ -151,22 +158,37 @@ bool cGUIInstAnimVariable::isAnimationEnd() const {
     return true;
 }
 
-__attribute__((weak)) void cGUIInstAnimVariable::play(f32 delta) {
-    DDON_STUB("cGUIInstAnimVariable::play")
-    /* stub */
+void cGUIInstAnimVariable::play(f32 delta) {
+    cGUIObjRoot* pObjRoot = getRootObject();
+    if (pObjRoot == nullptr) {
+        return;
+    }
+    if (mpVariable == nullptr) {
+        return;
+    }
+    f32 value = 0.0f;
+    if (mpVariable->isKindOf(cGUIVarInt::DTI)) {
+        cGUIVarInt* pVarInt = static_cast<cGUIVarInt*>(mpVariable);
+        value = pVarInt->get();
+    } else if (mpVariable->isKindOf(cGUIVarFloat::DTI)) {
+        cGUIVarFloat* pVarFloat = static_cast<cGUIVarFloat*>(mpVariable);
+        value = pVarFloat->get();
+    }
+    if (value < 0.0f) {
+        value = 0.0f;
+    }
+    if (value == getCurrentFrame()) {
+        return;
+    }
+    setCurrentFrame(value, false);
+    pObjRoot->msgPlay(0.0f, false);
 }
 
-inline cGUIInstAnimVariable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cGUIInstAnimVariable::MyDTI cGUIInstAnimVariable::DTI("cGUIInstAnimVariable", &::cGUIInstAnimation::DTI, 288ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cGUIInstAnimVariable::MyDTI::newInstance() const {
-    // workaround
-    return new (MtMemoryAllocator::getAllocator(cGUIInstAnimVariable::DTI)->memAlloc(sizeof(cGUIInstAnimVariable), 16u, cGUIInstAnimVariable::DTI.getID())) cGUIInstAnimVariable;
+MtObject* cGUIInstAnimVariable::MyDTI::newInstance() const {
+    return new (16u) cGUIInstAnimVariable;
 }
 
 cGUIInstAnimControl::~cGUIInstAnimControl() {
-    // Approximate from the ELF
 }
 
 const MtDTI& cGUIInstAnimation::getDTI() const {
@@ -184,15 +206,25 @@ cGUIInstAnimation::cGUIInstAnimation() : mCurrentFrame(0.0f), mStopFrame(-1.0f),
 }
 
 cGUIInstAnimation::~cGUIInstAnimation() {
-    DDON_STUB("cGUIInstAnimation::~cGUIInstAnimation")
-    /* stub */
+    if (mDeleteGUIObject) {
+        if (mpObjRoot != nullptr) {
+            delete mpObjRoot;
+            mpObjRoot = nullptr;
+        }
+    }
+    if (mDelete_pObjectBuffer) {
+        if (mpObject != nullptr) {
+            memFree(mpObject);
+            mpObject = nullptr;
+        }
+    }
 }
 
 MtUI* cGUIInstAnimation::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-__attribute__((weak)) void cGUIInstAnimation::createProperty(MtPropertyList& s) {
+void cGUIInstAnimation::createProperty(MtPropertyList& s) {
     this->cGUIInstNull::createProperty(s);
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "ResourceId", reinterpret_cast<MT_MFUNC>(&::cGUIInstAnimation::getResourceId), reinterpret_cast<MT_MFUNC>(&::cGUIInstAnimation::setResourceId), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "AnimationId", reinterpret_cast<MT_MFUNC>(&::cGUIInstAnimation::getAnimationId), reinterpret_cast<MT_MFUNC>(&::cGUIInstAnimation::setAnimationId), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
@@ -208,26 +240,7 @@ void cGUIInstAnimation::createEventProperty(MtPropertyList& s) {
 }
 
 void cGUIInstAnimation::init() {
-    // Approximate from the ELF
-    *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 90) = (*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 90)) | 1;
-    if (mpParent != nullptr) {
-        mpParent->mAttr = mpParent->mAttr | 0x40000u;
-    }
-    if (mInitParamNum <= 0u) {
-        mCurrentFrame = -1.0f;
-        mStopFrame = -1.0f;
-        if (mpObjRoot != nullptr) {
-            mpObjRoot->msgInit();
-        }
-        return;
-    }
-    unsigned int i3 = 0;
-    nGUI::INIT_PARAM* p8 = mpInitParam;
-    do {
-        nGUI::initProperty(static_cast<MtObject*>(this), p8);
-        i3 += 1u;
-        p8 += static_cast<int>(1);
-    } while (i3 < mInitParamNum);
+    cGUIInstance::init();
     mCurrentFrame = -1.0f;
     mStopFrame = -1.0f;
     if (mpObjRoot != nullptr) {
@@ -236,7 +249,6 @@ void cGUIInstAnimation::init() {
 }
 
 void cGUIInstAnimation::clear() {
-    // Approximate from the ELF
     mAnimationId = 0xFFFFFFFF;
     if ((((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 232)) >> 8) & 2u) != 0) {
         if (mpObjRoot != nullptr) {
@@ -268,7 +280,6 @@ static auto ddon_emit_0x01b71900 __attribute__((used)) = &cGUIInstAnimation::set
 static auto ddon_emit_0x01b718f0 __attribute__((used)) = &cGUIInstAnimation::isFoundation;
 
 void cGUIInstAnimation::setResourceId(u32 id) {
-    // Approximate from the ELF
     if (mResourceId == id) {
         return;
     }
@@ -278,11 +289,11 @@ void cGUIInstAnimation::setResourceId(u32 id) {
     }
     u32 animationId = mAnimationId;
     if (animationId != 0xFFFFFFFFu) {
-        if ((((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 232)) >> 8) & 2u) != 0) {
+        if ((mDeleteGUIObject & 1u) != 0) {
             delete mpObjRoot;
             mpObjRoot = nullptr;
         }
-        if ((((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 232)) >> 8) & 4u) != 0) {
+        if ((mDelete_pObjectBuffer & 1u) != 0) {
             cGUIObject* * t0 = mpObject;
             if (t0 != nullptr) {
                 MtMemoryAllocator::getAllocator(cGUIInstance::DTI)->memFree(static_cast<void*>(t0));
@@ -301,7 +312,7 @@ void cGUIInstAnimation::setResourceId(u32 id) {
 
 static auto ddon_emit_0x01b71880 __attribute__((used)) = &cGUIInstAnimation::getResourceId;
 
-__attribute__((weak)) void cGUIInstAnimation::setAnimationId(u32 id) {
+void cGUIInstAnimation::setAnimationId(u32 id) {
     // Approximate from the ELF
     if (mAnimationId == id) {
         if (mpObjRoot != nullptr) {
@@ -362,7 +373,7 @@ __attribute__((weak)) void cGUIInstAnimation::setAnimationId(u32 id) {
     }
     v6_0->setInstanceId(mId);
     if (mpObjRoot != nullptr) {
-        mpObjRoot->setParentResolutionAdjust((((((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 144)) >> 16) & 15u) == 0) ? ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 144)) >> 20) : ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 144)) >> 16)) & 15u);
+        mpObjRoot->setParentResolutionAdjust((mResolutionAdjust == 0) ? mParentResolutionAdjust : mResolutionAdjust);
     }
     return;
 }
@@ -404,7 +415,6 @@ u32 cGUIInstAnimation::getSequenceId() const {
 }
 
 void cGUIInstAnimation::setBillboard(u32 type) {
-    // Approximate from the ELF
     if (mBillboard == type) {
         return;
     }
@@ -437,7 +447,6 @@ void cGUIInstAnimation::setCurrentFrame(f32 frame, bool changeFixFrame) {
 }
 
 bool cGUIInstAnimation::isAnimationEnd() const {
-    // Approximate from the ELF
     if (mpObjRoot != nullptr) {
         if (mStopFrame >= 0.0f) {
             if (mCurrentFrame >= mStopFrame) {
@@ -461,7 +470,6 @@ bool cGUIInstAnimation::isAnimationEnd() const {
 }
 
 void cGUIInstAnimation::gotoAndPlay(f32 frame, bool changeFixFrame) {
-    // Approximate from the ELF
     if (mpObjRoot == nullptr) {
         return;
     }
@@ -472,7 +480,6 @@ void cGUIInstAnimation::gotoAndPlay(f32 frame, bool changeFixFrame) {
 }
 
 void cGUIInstAnimation::gotoAndStop(f32 frame, bool changeFixFrame) {
-    // Approximate from the ELF
     if (mpObjRoot == nullptr) {
         return;
     }
@@ -492,7 +499,6 @@ u32 cGUIInstAnimation::getFrameCount() const {
 }
 
 void cGUIInstAnimation::setResolutionAdjust(u32 type) {
-    // Approximate from the ELF
     unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 144);
     if (mResolutionAdjust == type) {
         return;
@@ -503,11 +509,10 @@ void cGUIInstAnimation::setResolutionAdjust(u32 type) {
     if (mpObjRoot == nullptr) {
         return;
     }
-    mpObjRoot->setParentResolutionAdjust((((((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 144)) >> 16) & 15u) == 0) ? ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 144)) >> 20) : ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 144)) >> 16)) & 15u);
+    mpObjRoot->setParentResolutionAdjust((mResolutionAdjust == 0) ? mParentResolutionAdjust : mResolutionAdjust);
 }
 
 void cGUIInstAnimation::play(f32 delta) {
-    // Approximate from the ELF
     f32 j0;
     cGUIObjRoot* t0 = mpObjRoot;
     if (t0 == nullptr) {
@@ -554,9 +559,15 @@ __attribute__((weak)) void cGUIInstAnimation::draw(nGUI::Draw& drawObj) {
     /* stub */
 }
 
-__attribute__((weak)) void cGUIInstAnimation::drawFinaly(nGUI::Draw& drawObj) {
-    DDON_STUB("cGUIInstAnimation::drawFinaly")
-    /* stub */
+void cGUIInstAnimation::drawFinaly(nGUI::Draw& drawObj) {
+    if (is3D()) {
+        if (isFoundation()) {
+            drawObj.applyMask(nGUI::MASK_TYPE_ON);
+            drawObj.setDepthState(1);
+        }
+    } else {
+        drawObj.applyMask(mMaskType);
+    }
 }
 
 __attribute__((weak)) void cGUIInstAnimation::endDraw(nGUI::Draw& drawObj) {
@@ -564,9 +575,28 @@ __attribute__((weak)) void cGUIInstAnimation::endDraw(nGUI::Draw& drawObj) {
     /* stub */
 }
 
-__attribute__((weak)) void cGUIInstAnimation::calcMatrix(const MtMatrix& wmat) {
-    DDON_STUB("cGUIInstAnimation::calcMatrix")
-    /* stub */
+void cGUIInstAnimation::calcMatrix(const MtMatrix& wmat) {
+    cGUIInstNull::calcMatrix(wmat);
+    if (mpObjRoot == nullptr) {
+        return;
+    }
+    if (isUpdateMatrix() || mpObjRoot->isUpdateRootMatrix()) {
+        if (is3D()) {
+            switch (mBillboard) {
+                case nGUI::BILLBOARD_NONE:
+                    mpObjRoot->msgCalcMatrix(mMat, isUpdateMatrix());
+                    break;
+                case nGUI::BILLBOARD_XYZ:
+                    mpObjRoot->msgCalcMatrix(MtMatrix::Identity, isUpdateMatrix());
+                    break;
+                case nGUI::BILLBOARD_Y:
+                    mpObjRoot->msgCalcMatrix(MtMatrix::Identity, isUpdateMatrix());
+                    break;
+            }
+        } else {
+            mpObjRoot->msgCalcMatrix(mMat, isUpdateMatrix());
+        }
+    }
 }
 
 void cGUIInstAnimation::invisible() {
@@ -581,18 +611,50 @@ __attribute__((weak)) bool cGUIInstAnimation::checkHit(const MtVector3& pt, f32 
     return {};
 }
 
-__attribute__((weak)) MtAABB cGUIInstAnimation::calcBoundingBox(const MtMatrix* pInvViewMat) const {
-    DDON_STUB("cGUIInstAnimation::calcBoundingBox")
-    __builtin_unreachable();
+MtAABB cGUIInstAnimation::calcBoundingBox(const MtMatrix* pInvViewMat) const {
+    if (mpObjRoot != nullptr) {
+        if (mAttr & ATTR_3D) {
+            MtMatrix mat;
+            switch (mBillboard) {
+                case nGUI::BILLBOARD_NONE:
+                    mat = mpUnit->getWorldMatrix(0);
+                    break;
+                case nGUI::BILLBOARD_XYZ:
+                case nGUI::BILLBOARD_Y:
+                    calcBillboardMatrix(mat, mBillboard, pInvViewMat);
+                    break;
+            }
+            MtAABB box = mpObjRoot->getBoundingBox3D();
+            MtVector3 pos[8];
+            pos[0] = MtVector3(box.minpos.x, box.minpos.y, box.minpos.z);
+            pos[1] = MtVector3(box.maxpos.x, box.minpos.y, box.minpos.z);
+            pos[2] = MtVector3(box.minpos.x, box.minpos.y, box.maxpos.z);
+            pos[3] = MtVector3(box.maxpos.x, box.minpos.y, box.maxpos.z);
+            pos[4] = MtVector3(box.minpos.x, box.maxpos.y, box.minpos.z);
+            pos[5] = MtVector3(box.maxpos.x, box.maxpos.y, box.minpos.z);
+            pos[6] = MtVector3(box.minpos.x, box.maxpos.y, box.maxpos.z);
+            pos[7] = MtVector3(box.maxpos.x, box.maxpos.y, box.maxpos.z);
+            for (u32 i = 0; i < 8; i++) {
+                pos[i] = pos[i].transform(mat);
+            }
+            return MtAABB(pos, 8);
+        }
+        return mpObjRoot->getBoundingBox3D();
+    }
+    return MtAABB(MtVector3::Zero, MtVector3::Zero);
 }
 
-__attribute__((weak)) void cGUIInstAnimation::setParentResolutionAdjust(u32 type) {
-    DDON_STUB("cGUIInstAnimation::setParentResolutionAdjust")
-    /* stub */
+void cGUIInstAnimation::setParentResolutionAdjust(u32 type) {
+    if (mParentResolutionAdjust == type) {
+        return;
+    }
+    mParentResolutionAdjust = type;
+    if (mpObjRoot != nullptr) {
+        mpObjRoot->setParentResolutionAdjust(mResolutionAdjust != 0 ? mResolutionAdjust : mParentResolutionAdjust);
+    }
 }
 
-__attribute__((weak)) void cGUIInstAnimation::setCurrentFrame(cGUIObject* pObject, f32 frame, bool changeFixFrame) {
-    // Approximate from the ELF
+void cGUIInstAnimation::setCurrentFrame(cGUIObject* pObject, f32 frame, bool changeFixFrame) {
     pObject->setCurrentFrame(frame, changeFixFrame);
     const MtDTI& t0 = pObject->getDTI();
     MT_CTSTR v0_1 = cGUIObjChildAnimationRoot::DTI.mName;
@@ -617,17 +679,11 @@ __attribute__((weak)) void cGUIInstAnimation::setCurrentFrame(cGUIObject* pObjec
     }
 }
 
-inline cGUIInstAnimation::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cGUIInstAnimation::MyDTI cGUIInstAnimation::DTI("cGUIInstAnimation", &::cGUIInstNull::DTI, 272ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cGUIInstAnimation::MyDTI::newInstance() const {
-    // workaround
-    return new (MtMemoryAllocator::getAllocator(cGUIInstAnimation::DTI)->memAlloc(sizeof(cGUIInstAnimation), 16u, cGUIInstAnimation::DTI.getID())) cGUIInstAnimation;
+MtObject* cGUIInstAnimation::MyDTI::newInstance() const {
+    return new (16u) cGUIInstAnimation;
 }
 
 cGUIInstAnimVariable::~cGUIInstAnimVariable() {
-    // Approximate from the ELF
 }
 
 cGUIInstScissorMask::~cGUIInstScissorMask() {
@@ -675,7 +731,7 @@ MtUI* cGUIInstNull::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-__attribute__((weak)) void cGUIInstNull::createProperty(MtPropertyList& s) {
+void cGUIInstNull::createProperty(MtPropertyList& s) {
     this->cGUIInstance::createProperty(s);
     if (cGUIInstNull::DTI == getDTI()) {
         s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "DrawPass", reinterpret_cast<MT_MFUNC>(&::cGUIInstNull::getDrawPass), reinterpret_cast<MT_MFUNC>(&::cGUIInstNull::setDrawPass), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
@@ -715,7 +771,6 @@ static auto ddon_emit_0x01b71670 __attribute__((used)) = &cGUIInstNull::setDepth
 static auto ddon_emit_0x01b71660 __attribute__((used)) = &cGUIInstNull::getDepthState;
 
 void cGUIInstNull::setAlignment(u32 align) {
-    // Approximate from the ELF
     if (mAlignment == align) {
         return;
     }
@@ -735,7 +790,6 @@ void cGUIInstNull::setColorControl(u32 type) {
 static auto ddon_emit_0x01b717c0 __attribute__((used)) = &cGUIInstNull::getColorControl;
 
 void cGUIInstNull::setResolutionAdjust(u32 type) {
-    // Approximate from the ELF
     unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 144);
     if (mResolutionAdjust != type) {
         *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 144) = ((type & 15u) * 0x10000u) | (t0 & 0xFFF0FFFFu);
@@ -746,7 +800,7 @@ void cGUIInstNull::setResolutionAdjust(u32 type) {
 
 static auto ddon_emit_0x01b716a0 __attribute__((used)) = &cGUIInstNull::getResolutionAdjust;
 
-__attribute__((weak)) void cGUIInstNull::setReferencePosition(bool v) {
+void cGUIInstNull::setReferencePosition(bool v) {
     if (isReferencePosition() == v) {
         return;
     }
@@ -756,7 +810,7 @@ __attribute__((weak)) void cGUIInstNull::setReferencePosition(bool v) {
 
 static auto ddon_emit_0x01b716b0 __attribute__((used)) = &cGUIInstNull::isReferencePosition;
 
-__attribute__((weak)) void cGUIInstNull::setReferenceRotation(bool v) {
+void cGUIInstNull::setReferenceRotation(bool v) {
     if (isReferenceRotation() == v) {
         return;
     }
@@ -767,7 +821,6 @@ __attribute__((weak)) void cGUIInstNull::setReferenceRotation(bool v) {
 static auto ddon_emit_0x01b716c0 __attribute__((used)) = &cGUIInstNull::isReferenceRotation;
 
 void cGUIInstNull::setReferenceScaleX(u32 type) {
-    // Approximate from the ELF
     if (mReferenceScaleX == type) {
         return;
     }
@@ -778,7 +831,6 @@ void cGUIInstNull::setReferenceScaleX(u32 type) {
 static auto ddon_emit_0x01b716d0 __attribute__((used)) = &cGUIInstNull::getReferenceScaleX;
 
 void cGUIInstNull::setReferenceScaleY(u32 type) {
-    // Approximate from the ELF
     if (mReferenceScaleY == type) {
         return;
     }
@@ -789,7 +841,6 @@ void cGUIInstNull::setReferenceScaleY(u32 type) {
 static auto ddon_emit_0x01b716e0 __attribute__((used)) = &cGUIInstNull::getReferenceScaleY;
 
 void cGUIInstNull::setReferenceScaleZ(u32 type) {
-    // Approximate from the ELF
     if (mReferenceScaleZ == type) {
         return;
     }
@@ -800,30 +851,13 @@ void cGUIInstNull::setReferenceScaleZ(u32 type) {
 static auto ddon_emit_0x01b716f0 __attribute__((used)) = &cGUIInstNull::getReferenceScaleZ;
 
 void cGUIInstNull::setPosition(const MtVector4& pos) {
-    // Approximate from the ELF
-    if (mPosition.x == pos.x) {
-        if (mPosition.y == pos.y) {
-            if (mPosition.z == pos.z) {
-                if (mPosition.w != pos.w) {
-                    mPosition = pos;
-                    *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 90) = (*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 90)) | 1;
-                }
-            } else {
-                mPosition = pos;
-                *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 90) = (*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 90)) | 1;
-            }
-        } else {
-            mPosition = pos;
-            *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 90) = (*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 90)) | 1;
-        }
-    } else {
+    if ((mPosition.x != pos.x) || ((mPosition.y != pos.y) || ((mPosition.z != pos.z) || (mPosition.w != pos.w)))) {
         mPosition = pos;
         *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 90) = (*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 90)) | 1;
     }
 }
 
 void cGUIInstNull::setPositionX(f32 v) {
-    // Approximate from the ELF
     if (mPosition.x == v) {
         return;
     }
@@ -834,7 +868,6 @@ void cGUIInstNull::setPositionX(f32 v) {
 static auto ddon_emit_0x01b71700 __attribute__((used)) = &cGUIInstNull::getPositionX;
 
 void cGUIInstNull::setPositionY(f32 v) {
-    // Approximate from the ELF
     if (mPosition.y == v) {
         return;
     }
@@ -845,7 +878,6 @@ void cGUIInstNull::setPositionY(f32 v) {
 static auto ddon_emit_0x01b71710 __attribute__((used)) = &cGUIInstNull::getPositionY;
 
 void cGUIInstNull::setPositionZ(f32 v) {
-    // Approximate from the ELF
     if (mPosition.z == v) {
         return;
     }
@@ -856,7 +888,6 @@ void cGUIInstNull::setPositionZ(f32 v) {
 static auto ddon_emit_0x01b71720 __attribute__((used)) = &cGUIInstNull::getPositionZ;
 
 void cGUIInstNull::setScaleX(f32 v) {
-    // Approximate from the ELF
     if (mScale.x == v) {
         return;
     }
@@ -867,7 +898,6 @@ void cGUIInstNull::setScaleX(f32 v) {
 static auto ddon_emit_0x01b71730 __attribute__((used)) = &cGUIInstNull::getScaleX;
 
 void cGUIInstNull::setScaleY(f32 v) {
-    // Approximate from the ELF
     if (mScale.y == v) {
         return;
     }
@@ -878,7 +908,6 @@ void cGUIInstNull::setScaleY(f32 v) {
 static auto ddon_emit_0x01b71740 __attribute__((used)) = &cGUIInstNull::getScaleY;
 
 void cGUIInstNull::setScaleZ(f32 v) {
-    // Approximate from the ELF
     if (mScale.z == v) {
         return;
     }
@@ -889,7 +918,6 @@ void cGUIInstNull::setScaleZ(f32 v) {
 static auto ddon_emit_0x01b71750 __attribute__((used)) = &cGUIInstNull::getScaleZ;
 
 void cGUIInstNull::setRotationX(f32 v) {
-    // Approximate from the ELF
     if (mRotation.x == (0.017453294f * v)) {
         return;
     }
@@ -900,7 +928,6 @@ void cGUIInstNull::setRotationX(f32 v) {
 static auto ddon_emit_0x01b71760 __attribute__((used)) = &cGUIInstNull::getRotationX;
 
 void cGUIInstNull::setRotationY(f32 v) {
-    // Approximate from the ELF
     if (mRotation.y == (0.017453294f * v)) {
         return;
     }
@@ -911,7 +938,6 @@ void cGUIInstNull::setRotationY(f32 v) {
 static auto ddon_emit_0x01b71780 __attribute__((used)) = &cGUIInstNull::getRotationY;
 
 void cGUIInstNull::setRotationZ(f32 v) {
-    // Approximate from the ELF
     if (mRotation.z == (0.017453294f * v)) {
         return;
     }
@@ -941,9 +967,18 @@ static auto ddon_emit_0x01b71810 __attribute__((used)) = &cGUIInstNull::setSatur
 
 static auto ddon_emit_0x01b71800 __attribute__((used)) = &cGUIInstNull::getSaturation;
 
-__attribute__((weak)) void cGUIInstNull::beginDraw(nGUI::Draw& drawObj) {
-    DDON_STUB("cGUIInstNull::beginDraw")
-    /* stub */
+void cGUIInstNull::beginDraw(nGUI::Draw& drawObj) {
+    switch (mColorControl) {
+        case 0:
+            if (mColorScale != MtVector4::One || mAmbientColor.rgba != 0) {
+                MtVector4 ambientColor(static_cast<u32>(mAmbientColor.r) * (1.0f / 255.0f), static_cast<u32>(mAmbientColor.g) * (1.0f / 255.0f), static_cast<u32>(mAmbientColor.b) * (1.0f / 255.0f), static_cast<u32>(mAmbientColor.a) * (1.0f / 255.0f));
+                drawObj.pushColorConstantBuffer(mColorScale, ambientColor);
+            }
+            break;
+        case 1:
+            drawObj.setColorAttribute(true, mColorScale.w);
+            break;
+    }
 }
 
 void cGUIInstNull::draw(nGUI::Draw& drawObj) {
@@ -951,60 +986,132 @@ void cGUIInstNull::draw(nGUI::Draw& drawObj) {
 }
 
 void cGUIInstNull::endDraw(nGUI::Draw& drawObj) {
-    // Approximate from the ELF
     if (((static_cast<unsigned int>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 144)) >> 12) & 15u) == 1) {
         drawObj.setColorAttribute(false, 0.0f);
     } else {
         if (((static_cast<unsigned int>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 144)) >> 12) & 15u) == 0) {
-            if (mColorScale.x == MtVector4::One.x) {
-                if (mColorScale.y == MtVector4::One.y) {
-                    if (mColorScale.z == MtVector4::One.z) {
-                        if (mColorScale.w == MtVector4::One.w) {
-                            if (((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 144)) >> 32) != 0) {
-                                drawObj.popColorConstantBuffer();
-                            }
-                        } else {
-                            drawObj.popColorConstantBuffer();
-                        }
-                    } else {
-                        drawObj.popColorConstantBuffer();
-                    }
-                } else {
-                    drawObj.popColorConstantBuffer();
-                }
-            } else {
+            if (!((mColorScale.x == MtVector4::One.x) && ((mColorScale.y == MtVector4::One.y) && ((mColorScale.z == MtVector4::One.z) && ((mColorScale.w == MtVector4::One.w) && (((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 144)) >> 32) == 0)))))) {
                 drawObj.popColorConstantBuffer();
             }
         }
     }
 }
 
-__attribute__((weak)) void cGUIInstNull::calcMatrix(const MtMatrix& wmat) {
-    DDON_STUB("cGUIInstNull::calcMatrix")
-    /* stub */
+void cGUIInstNull::calcMatrix(const MtMatrix& wmat) {
+    if (!(mAttr & ATTR_UPDATE_MATRIX)) {
+        return;
+    }
+    MtMatrix pmat = MtMatrix::Identity;
+    MtMatrix lmat;
+    lmat.setRotTransXYZ(mRotation, mPosition);
+    if (isReferencePosition()) {
+        MtVector3 pos;
+        if (is3D() || getAlignment() == nGUI::ALIGNMENT_NONE) {
+            pos = wmat.m[3];
+        } else {
+            const MtVector2& alignmentPos = mpUnit->getAlignmentPosition(static_cast<nGUI::ALIGNMENT>(getAlignment()));
+            pos.x = alignmentPos.x;
+            pos.y = alignmentPos.y;
+            pos.z = 0.0f;
+        }
+        pmat.setTranslate(pos);
+    }
+    MtVector4 parentScale(wmat.m[0].length(), wmat.m[1].length(), wmat.m[2].length(), 1.0f);
+    if (isReferenceRotation()) {
+        if (__builtin_fabsf(parentScale.x) < 1.1920929e-07f) {
+            pmat.m[0] = wmat.m[0];
+        } else {
+            pmat.m[0] = wmat.m[0] * (1.0f / parentScale.x);
+        }
+        if (__builtin_fabsf(parentScale.y) < 1.1920929e-07f) {
+            pmat.m[1] = wmat.m[1];
+        } else {
+            pmat.m[1] = wmat.m[1] * (1.0f / parentScale.y);
+        }
+        if (__builtin_fabsf(parentScale.z) < 1.1920929e-07f) {
+            pmat.m[2] = wmat.m[2];
+        } else {
+            pmat.m[2] = wmat.m[2] * (1.0f / parentScale.z);
+        }
+    }
+    if (!is3D()) {
+        const MtVector2& parentResolutionScale = mpUnit->getResolutionAdjustScale(static_cast<nGUI::RESOLUTION_ADJUST>(getParentResolutionAdjust()));
+        parentScale.x /= parentResolutionScale.x;
+        parentScale.y /= parentResolutionScale.y;
+    }
+    MtVector4 offsetScale;
+    MtVector4 objectScale;
+    nGUI::calcScale(offsetScale.x, objectScale.x, mScale.x, parentScale.x, static_cast<nGUI::SCALING_TYPE>(getReferenceScaleX()));
+    nGUI::calcScale(offsetScale.y, objectScale.y, mScale.y, parentScale.y, static_cast<nGUI::SCALING_TYPE>(getReferenceScaleY()));
+    nGUI::calcScale(offsetScale.z, objectScale.z, mScale.z, parentScale.z, static_cast<nGUI::SCALING_TYPE>(getReferenceScaleZ()));
+    offsetScale.w = 1.0f;
+    lmat.m[0] *= objectScale.x;
+    lmat.m[1] *= objectScale.y;
+    lmat.m[2] *= objectScale.z;
+    if (!is3D()) {
+        const MtVector2& resolutionScale = mpUnit->getResolutionAdjustScale(static_cast<nGUI::RESOLUTION_ADJUST>(getValidResolutionAdjust()));
+        offsetScale.x *= resolutionScale.x;
+        offsetScale.y *= resolutionScale.y;
+    }
+    lmat.m[3] *= offsetScale;
+    mMat = lmat * pmat;
+    if (!is3D()) {
+        const MtVector2& resolutionScale = mpUnit->getResolutionAdjustScale(static_cast<nGUI::RESOLUTION_ADJUST>(getValidResolutionAdjust()));
+        mMat.m[0] *= resolutionScale.x;
+        mMat.m[1] *= resolutionScale.y;
+    }
 }
 
-__attribute__((weak)) void cGUIInstNull::setCDrawPass(nGUI::Draw& drawObj) {
-    DDON_STUB("cGUIInstNull::setCDrawPass")
-    /* stub */
+void cGUIInstNull::setCDrawPass(nGUI::Draw& drawObj) {
+    bool isChange = drawObj.setDrawPass(mDrawPass);
+    if (isChange && !is3D()) {
+        if (drawObj.getNDrawPass() == nDraw::PASS_SCREEN) {
+            drawObj.getDraw()->setDrawPriority((getUnit()->getScreenLayer() << 20) + getUnit()->getPriority());
+        }
+    }
+    drawObj.setDepthState(mDepthState);
 }
 
 void cGUIInstNull::setParentResolutionAdjust(u32 type) {
     mParentResolutionAdjust = type;
 }
 
-__attribute__((weak)) void cGUIInstNull::setChildResolutionAdjust(cGUIInstance* pInstance, u32 type) {
-    DDON_STUB("cGUIInstNull::setChildResolutionAdjust")
-    /* stub */
+void cGUIInstNull::setChildResolutionAdjust(cGUIInstance* pInstance, u32 type) {
+    if (pInstance->mpChild != nullptr) {
+        cGUIInstance* pChild = pInstance->mpChild;
+        const MtDTI* v1_0;
+        for (;;) {
+            const MtDTI& t0 = pChild->getDTI();
+            MT_CTSTR v1_1 = cGUIInstNull::DTI.mName;
+            v1_0 = &t0;
+            for (;;) {
+                if (v1_1 != v1_0->mName) {
+                    if (v1_0->mpParent != nullptr) {
+                        v1_0 = v1_0->mpParent;
+                    } else {
+                        setChildResolutionAdjust(pChild, type);
+                        break;
+                    }
+                } else {
+                    cGUIInstNull* pInstNull = static_cast<cGUIInstNull*>(pChild);
+                    pInstNull->setParentResolutionAdjust(type);
+                    if ((pInstNull->mResolutionAdjust & 15u) == 0) {
+                        setChildResolutionAdjust(pChild, type);
+                    }
+                    break;
+                }
+            }
+            if (pChild->mpNext != nullptr) {
+                pChild = pChild->mpNext;
+            } else {
+                break;
+            }
+        }
+    }
 }
 
-inline cGUIInstNull::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cGUIInstNull::MyDTI cGUIInstNull::DTI("cGUIInstNull", &::cGUIInstance::DTI, 224ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cGUIInstNull::MyDTI::newInstance() const {
-    // workaround
-    return new (MtMemoryAllocator::getAllocator(cGUIInstNull::DTI)->memAlloc(sizeof(cGUIInstNull), 16u, cGUIInstNull::DTI.getID())) cGUIInstNull;
+MtObject* cGUIInstNull::MyDTI::newInstance() const {
+    return new (16u) cGUIInstNull;
 }
 
 const MtDTI& cGUIInstRoot::getDTI() const {
@@ -1028,7 +1135,7 @@ MtUI* cGUIInstRoot::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-__attribute__((weak)) void cGUIInstRoot::createProperty(MtPropertyList& s) {
+void cGUIInstRoot::createProperty(MtPropertyList& s) {
     this->cGUIInstance::createProperty(s);
     if (MtProperty* t1 = s.find("Mouse Reaction")) {
         t1->mAttr |= MtProperty::ATTR_READONLY;
@@ -1061,7 +1168,6 @@ __attribute__((weak)) void cGUIInstRoot::createProperty(MtPropertyList& s) {
 }
 
 void cGUIInstRoot::calcMatrix(const MtMatrix& wmat) {
-    // Approximate from the ELF
     if ((mAttr & 0x10000u) == 0) {
         return;
     }
@@ -1086,11 +1192,7 @@ void cGUIInstRoot::triggerEvent(u32 eventNo) {
     t0->callbackFlowEvent(t1->id, eventNo);
 }
 
-inline cGUIInstRoot::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cGUIInstRoot::MyDTI cGUIInstRoot::DTI("cGUIInstRoot", &::cGUIInstance::DTI, 144ul, 0u, 2u);
-
-__attribute__((weak)) MtObject* cGUIInstRoot::MyDTI::newInstance() const {
+MtObject* cGUIInstRoot::MyDTI::newInstance() const {
     return new (16u) cGUIInstRoot;
 }
 
@@ -1117,12 +1219,10 @@ void cGUIInstScissorMask::createProperty(MtPropertyList& s) {
 }
 
 void cGUIInstScissorMask::setEnableScissor(bool v) {
-    // Approximate from the ELF
     *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 224) = static_cast<unsigned int>(static_cast<unsigned long>((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 224)) & 0xFFFFFFFEu) | static_cast<unsigned long>(v));
 }
 
 bool cGUIInstScissorMask::isEnableScissor() const {
-    // Approximate from the ELF
     return static_cast<bool>((*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this) + 224)) & 1u);
 }
 
@@ -1135,20 +1235,25 @@ void cGUIInstScissorMask::setSize(const MtSize& size) {
     mUpdateSize = 1;
 }
 
-MtSize cGUIInstScissorMask::getSize() const {
-    MtSize result;
-    result.wh = mSize.wh;
-    return result;
+static auto ddon_emit_0x01b71860 __attribute__((used)) = &cGUIInstScissorMask::getSize;
+
+void cGUIInstScissorMask::calcMatrix(const MtMatrix& wmat) {
+    cGUIInstNull::calcMatrix(wmat);
+    if (mUpdateSize || isUpdateMatrix()) {
+        calcScissorMask(mScissorRect);
+        mUpdateSize = 0;
+    }
 }
 
-__attribute__((weak)) void cGUIInstScissorMask::calcMatrix(const MtMatrix& wmat) {
-    DDON_STUB("cGUIInstScissorMask::calcMatrix")
-    /* stub */
-}
-
-__attribute__((weak)) void cGUIInstScissorMask::beginDraw(nGUI::Draw& drawObj) {
-    DDON_STUB("cGUIInstScissorMask::beginDraw")
-    /* stub */
+void cGUIInstScissorMask::beginDraw(nGUI::Draw& drawObj) {
+    mEnabledScissor = drawObj.isEnableScissor();
+    drawObj.setEnableScissor(true);
+    drawObj.getScissorRect(mParentScissorRect);
+    MtRect rect = mScissorRect;
+    if (!mParentScissorRect.isEmpty()) {
+        rect &= mParentScissorRect;
+    }
+    drawObj.setScissorRect(rect);
 }
 
 __attribute__((weak)) void cGUIInstScissorMask::endDraw(nGUI::Draw& drawObj) {
@@ -1156,18 +1261,23 @@ __attribute__((weak)) void cGUIInstScissorMask::endDraw(nGUI::Draw& drawObj) {
     /* stub */
 }
 
-__attribute__((weak)) bool cGUIInstScissorMask::checkHit(const MtVector3& pt, f32 ratio, const MtRay* const pRay, const MtMatrix* const pInvViewMat) const {
-    DDON_STUB("cGUIInstScissorMask::checkHit")
-    return {};
+bool cGUIInstScissorMask::checkHit(const MtVector3& pt, f32 ratio, const MtRay* const pRay, const MtMatrix* const pInvViewMat) const {
+    if (is3D()) {
+        return false;
+    }
+    MtRect rect;
+    calcScissorMask(rect);
+    if (ratio != 1.0f) {
+        f32 x = (rect.w() * ratio - rect.w()) * 0.5f;
+        f32 y = (rect.h() * ratio - rect.h()) * 0.5f;
+        rect.inflate(static_cast<s32>(x), static_cast<s32>(y));
+    }
+    MtPoint pos(static_cast<s32>(pt.x), static_cast<s32>(pt.y));
+    return rect.intersect(pos);
 }
 
-inline cGUIInstScissorMask::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cGUIInstScissorMask::MyDTI cGUIInstScissorMask::DTI("cGUIInstScissorMask", &::cGUIInstNull::DTI, 272ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cGUIInstScissorMask::MyDTI::newInstance() const {
-    // workaround
-    return new (MtMemoryAllocator::getAllocator(cGUIInstScissorMask::DTI)->memAlloc(sizeof(cGUIInstScissorMask), 16u, cGUIInstScissorMask::DTI.getID())) cGUIInstScissorMask;
+MtObject* cGUIInstScissorMask::MyDTI::newInstance() const {
+    return new (16u) cGUIInstScissorMask;
 }
 
 const MtDTI& cGUIInstance::getDTI() const {
@@ -1175,18 +1285,12 @@ const MtDTI& cGUIInstance::getDTI() const {
 }
 
 cGUIInstance::~cGUIInstance() {
-    // Approximate from the ELF
     if (mIsDeleteChild) {
-        if (mpChild != nullptr) {
-            for (cGUIInstance* v0_5 = mpChild;;) {
-                cGUIInstance* t0 = v0_5->mpNext;
-                delete v0_5;
-                if (t0 != nullptr) {
-                    v0_5 = t0;
-                } else {
-                    break;
-                }
-            }
+        cGUIInstance* pChild = mpChild;
+        while (pChild != nullptr) {
+            cGUIInstance* pTemp = pChild->mpNext;
+            delete pChild;
+            pChild = pTemp;
         }
     }
 }
@@ -1203,36 +1307,53 @@ void cGUIInstance::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "Priority", reinterpret_cast<MT_MFUNC>(&::cGUIInstance::getPriority), reinterpret_cast<MT_MFUNC>(&::cGUIInstance::setPriority), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
 }
 
-__attribute__((weak)) void cGUIInstance::createEditProperty(MtPropertyList& s) {
+void cGUIInstance::createEditProperty(MtPropertyList& s) {
 }
 
-__attribute__((weak)) void cGUIInstance::createEventProperty(MtPropertyList& s) {
+void cGUIInstance::createEventProperty(MtPropertyList& s) {
 }
 
 void cGUIInstance::init() {
-    // Approximate from the ELF
-    mAttr = mAttr | 0x10000u;
+    mAttr |= ATTR_UPDATE_MATRIX;
     if (mpParent != nullptr) {
-        mpParent->mAttr = mpParent->mAttr | 0x40000u;
+        mpParent->mAttr |= ATTR_UPDATE_PRIORITY;
     }
-    if (mInitParamNum <= 0u) {
-        return;
+    nGUI::INIT_PARAM* pInitParam = mpInitParam;
+    for (u32 i = 0; i < mInitParamNum; i++, pInitParam++) {
+        nGUI::initProperty(this, pInitParam);
     }
-    u32 i = 0;
-    nGUI::INIT_PARAM* p8 = mpInitParam;
+}
+
+void cGUIInstance::clear() {
+}
+
+void cGUIInstance::msgPlay(f32 delta) {
+    cGUIInstance* pCurrent = this;
+    bool backParent = false;
     do {
-        nGUI::initProperty(static_cast<MtObject*>(this), p8);
-        i += 1u;
-        p8 += static_cast<int>(1);
-    } while (i < mInitParamNum);
-}
-
-__attribute__((weak)) void cGUIInstance::clear() {
-}
-
-__attribute__((weak)) void cGUIInstance::msgPlay(f32 delta) {
-    DDON_STUB("cGUIInstance::msgPlay")
-    /* stub */
+        if (!backParent) {
+            if ((pCurrent->mAttr & 0xa) == 0xa) {
+                if ((pCurrent->mAttr & 0x10) != 0) {
+                    pCurrent->play(delta);
+                }
+                pCurrent->mAttr |= 0x100000;
+            }
+            if ((pCurrent->mAttr & 0x100000) != 0 && pCurrent->mpChild != nullptr) {
+                pCurrent = pCurrent->mpChild;
+                continue;
+            }
+        }
+        cGUIInstance* t0 = pCurrent->mpNext;
+        pCurrent->mAttr &= ~0x100000u;
+        if (t0 != nullptr) {
+            pCurrent = t0;
+            backParent = false;
+        } else {
+            pCurrent = pCurrent->mpParent;
+            backParent = true;
+        }
+    } while (pCurrent != nullptr && pCurrent != this);
+    mAttr &= ~0x100000u;
 }
 
 __attribute__((weak)) void cGUIInstance::msgDraw(nGUI::Draw& drawObj) {
@@ -1240,14 +1361,89 @@ __attribute__((weak)) void cGUIInstance::msgDraw(nGUI::Draw& drawObj) {
     /* stub */
 }
 
-__attribute__((weak)) void cGUIInstance::msgCalcMatrix(const MtMatrix& wmat) {
-    DDON_STUB("cGUIInstance::msgCalcMatrix")
-    /* stub */
+void cGUIInstance::msgCalcMatrix(const MtMatrix& wmat) {
+    cGUIInstance* pCurrent = this;
+    cGUIInstance* pParent = mpParent;
+    bool backParent = false;
+    do {
+        if (!backParent) {
+            if (pCurrent->isExecute()) {
+                if (pParent != nullptr) {
+                    pCurrent->calcMatrix(pParent->getMatrix());
+                } else {
+                    pCurrent->calcMatrix(wmat);
+                }
+                pCurrent->setExecuteMsg(true);
+            }
+            if (pCurrent->isExecuteMsg() && pCurrent->mpChild != nullptr) {
+                if (pCurrent->isUpdateParentMatrix() || pCurrent->isUpdateMatrix()) {
+                    for (cGUIInstance* pChild = pCurrent->mpChild; pChild != nullptr; pChild = pChild->mpNext) {
+                        pChild->setUpdateMatrix(true);
+                        pChild->setUpdateParentMatrix(true);
+                    }
+                }
+                pParent = pCurrent;
+                pCurrent = pCurrent->mpChild;
+                continue;
+            }
+        }
+        if (pCurrent->mpNext != nullptr) {
+            if (pCurrent->isExecuteMsg()) {
+                pCurrent->setUpdateMatrixOld(pCurrent->isUpdateMatrix());
+                pCurrent->setUpdateMatrix(false);
+                pCurrent->setUpdateParentMatrix(false);
+                pCurrent->setExecuteMsg(false);
+            }
+            pCurrent = pCurrent->mpNext;
+            backParent = false;
+        } else {
+            if (pCurrent->isExecuteMsg()) {
+                pCurrent->setUpdateMatrixOld(pCurrent->isUpdateMatrix());
+                pCurrent->setUpdateMatrix(false);
+                pCurrent->setUpdateParentMatrix(false);
+                pCurrent->setExecuteMsg(false);
+            }
+            pCurrent = pCurrent->mpParent;
+            if (pCurrent == nullptr) {
+                break;
+            }
+            pParent = pCurrent->mpParent;
+            backParent = true;
+        }
+    } while (pCurrent != this);
+    setUpdateMatrix(false);
+    setUpdateParentMatrix(false);
+    setExecuteMsg(false);
 }
 
-__attribute__((weak)) u32 cGUIInstance::msgCheckHit(const MtVector3& pt, bool checkMouseReaction, f32 ratio, const MtRay* const pRay, const MtMatrix* const pInvViewMat) {
-    DDON_STUB("cGUIInstance::msgCheckHit")
-    return {};
+u32 cGUIInstance::msgCheckHit(const MtVector3& pt, bool checkMouseReaction, f32 ratio, const MtRay* const pRay, const MtMatrix* const pInvViewMat) {
+    if (getDTI().getID() == cGUIInstScissorMask::DTI.getID()) {
+        if (!checkHit(pt, ratio, pRay, pInvViewMat)) {
+            return 0xFFFFFFFF;
+        }
+    }
+    cGUIInstance* pChild = mpChild;
+    cGUIInstance* pEnd = nullptr;
+    while (pChild != pEnd) {
+        if (pChild->mpNext == pEnd) {
+            if (pChild->isExecute() && pChild->isVisible()) {
+                u32 id = pChild->msgCheckHit(pt, checkMouseReaction, ratio, pRay, pInvViewMat);
+                if (id != 0xFFFFFFFF) {
+                    return id;
+                }
+                if (!checkMouseReaction || pChild->isMouseReaction()) {
+                    if (pChild->checkHit(pt, ratio, pRay, pInvViewMat)) {
+                        return pChild->mId;
+                    }
+                }
+            }
+            pEnd = pChild;
+            pChild = mpChild;
+        } else {
+            pChild = pChild->mpNext;
+        }
+    }
+    return 0xFFFFFFFF;
 }
 
 void cGUIInstance::setPriority(u32 prio) {
@@ -1263,12 +1459,7 @@ void cGUIInstance::setPriority(u32 prio) {
 
 static auto ddon_emit_0x01b71600 __attribute__((used)) = &cGUIInstance::getPriority;
 
-bool cGUIInstance::isVisible() const {
-    // Approximate from the ELF
-    return static_cast<bool>(mAttr & 1u);
-}
-
-__attribute__((weak)) void cGUIInstance::setVisible(bool v) {
+void cGUIInstance::setVisible(bool v) {
     if (static_cast<bool>(mAttr & ATTR_VISIBLE) == v) {
         return;
     }
@@ -1280,20 +1471,18 @@ __attribute__((weak)) void cGUIInstance::setVisible(bool v) {
 }
 
 bool cGUIInstance::isPlay() const {
-    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 88)) & 2) >> 1);
 }
 
 static auto ddon_emit_0x01b715b0 __attribute__((used)) = &cGUIInstance::setPlay;
 
 bool cGUIInstance::isMouseReaction() const {
-    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 88)) & 4) >> 2);
 }
 
 static auto ddon_emit_0x01b715e0 __attribute__((used)) = &cGUIInstance::setMouseReaction;
 
-__attribute__((weak)) void cGUIInstance::setExecute(bool v) {
+void cGUIInstance::setExecute(bool v) {
     if (static_cast<bool>(mAttr & ATTR_EXECUTE) == v) {
         return;
     }
@@ -1308,13 +1497,16 @@ bool cGUIInstance::isAnimationEnd() const {
     return true;
 }
 
-__attribute__((weak)) void cGUIInstance::setExecuteTree(bool e) {
-    DDON_STUB("cGUIInstance::setExecuteTree")
-    /* stub */
+void cGUIInstance::setExecuteTree(bool e) {
+    setExecute(e);
+    cGUIInstance* pChild = mpChild;
+    while (pChild != nullptr) {
+        pChild->setExecuteTree(e);
+        pChild = pChild->mpNext;
+    }
 }
 
 void cGUIInstance::addChild(cGUIInstance* pInstance) {
-    // Approximate from the ELF
     if (pInstance != nullptr) {
         pInstance->mpParent = this;
     }
@@ -1338,7 +1530,6 @@ void cGUIInstance::addChild(cGUIInstance* pInstance) {
 }
 
 cGUIInstance* cGUIInstance::getInstanceFromId(u32 id) {
-    // Approximate from the ELF
     cGUIInstance* v1_0;
     if (mId == id) {
         v1_0 = this;
@@ -1361,42 +1552,95 @@ cGUIInstance* cGUIInstance::getInstanceFromId(u32 id) {
     return v1_0;
 }
 
-__attribute__((weak)) cGUIInstance* cGUIInstance::getDuplicateInstanceFromId(u32 id) const {
-    DDON_STUB("cGUIInstance::getDuplicateInstanceFromId")
+cGUIInstance* cGUIInstance::getDuplicateInstanceFromId(u32 id) const {
+    if (mDuplicateId == id) {
+        return const_cast<cGUIInstance*>(this);
+    }
+    for (cGUIInstance* pChild = mpChild; pChild != nullptr; pChild = pChild->mpNext) {
+        cGUIInstance* pInstance = pChild->getDuplicateInstanceFromId(id);
+        if (pInstance != nullptr) {
+            return pInstance;
+        }
+    }
     return nullptr;
 }
 
-__attribute__((weak)) MtRect cGUIInstance::getBoundingBox2D() const {
-    DDON_STUB("cGUIInstance::getBoundingBox2D")
-    __builtin_unreachable();
+MtRect cGUIInstance::getBoundingBox2D() const {
+    MtAABB box(getBoundingBox3D(static_cast<const MtMatrix*>(nullptr)));
+    return MtRect(static_cast<int>(box.minpos.x), static_cast<int>(box.minpos.y), static_cast<int>(box.maxpos.x), static_cast<int>(box.maxpos.y));
 }
 
-__attribute__((weak)) MtAABB cGUIInstance::getBoundingBox3D(const MtMatrix* pInvViewMat) const {
-    DDON_STUB("cGUIInstance::getBoundingBox3D")
-    __builtin_unreachable();
+MtAABB cGUIInstance::getBoundingBox3D(const MtMatrix* pInvViewMat) const {
+    MtAABB box = calcBoundingBox(pInvViewMat);
+    for (cGUIInstance* pChild = mpChild; pChild != nullptr; pChild = pChild->mpNext) {
+        if (pChild->isExecute() && pChild->isVisible()) {
+            MtAABB b = pChild->getBoundingBox3D(pInvViewMat);
+            if (b.minpos != MtVector3::Zero || b.maxpos != MtVector3::Zero) {
+                box.inflate(b);
+            }
+        }
+    }
+    return box;
 }
 
 bool cGUIInstance::checkHit(const MtVector3& pt, f32 ratio, const MtRay* const pRay, const MtMatrix* const pInvViewMat) const {
     return false;
 }
 
-__attribute__((weak)) void cGUIInstance::calcBillboardMatrix(MtMatrix& mat, const u32 type, const MtMatrix* pInvViewMat) const {
-    DDON_STUB("cGUIInstance::calcBillboardMatrix")
-    /* stub */
+void cGUIInstance::calcBillboardMatrix(MtMatrix& mat, const u32 type, const MtMatrix* pInvViewMat) const {
+    if (pInvViewMat == nullptr) {
+        mat = mpUnit->getWorldMatrix(0);
+        return;
+    }
+    switch (type) {
+    case 1: {
+        MtMatrix wmat = mMat * mpUnit->getWorldMatrix(0);
+        MtVector3 scale(wmat.m[0].length(), wmat.m[1].length(), wmat.m[2].length());
+        mat.m[0][0] = pInvViewMat->m[0][0] * scale.x;
+        mat.m[0][1] = pInvViewMat->m[0][1] * scale.x;
+        mat.m[0][2] = pInvViewMat->m[0][2] * scale.x;
+        mat.m[0][3] = 0.0f;
+        mat.m[1][0] = pInvViewMat->m[1][0] * scale.y;
+        mat.m[1][1] = pInvViewMat->m[1][1] * scale.y;
+        mat.m[1][2] = pInvViewMat->m[1][2] * scale.y;
+        mat.m[1][3] = 0.0f;
+        mat.m[2][0] = pInvViewMat->m[2][0] * scale.z;
+        mat.m[2][1] = pInvViewMat->m[2][1] * scale.z;
+        mat.m[2][2] = pInvViewMat->m[2][2] * scale.z;
+        mat.m[2][3] = 0.0f;
+        mat.m[3] = wmat.m[3];
+        break;
+    }
+    case 2: {
+        MtMatrix wmat = mMat * mpUnit->getWorldMatrix(0);
+        MtVector3 scale(wmat.m[0].length(), wmat.m[1].length(), wmat.m[2].length());
+        mat.setScale(scale);
+        MtMatrix view;
+        MtVector3 axisX = MtVector3::AxisY.outerProduct(pInvViewMat->m[2]);
+        axisX = axisX.normalizeFast();
+        MtVector3 axisZ = axisX.outerProduct(MtVector3::AxisY);
+        axisZ = axisZ.normalizeFast();
+        view.m[0] = MtVector4(axisX, 0.0f);
+        view.m[1] = MtVector4(MtVector3::AxisY, 0.0f);
+        view.m[2] = MtVector4(axisZ, 0.0f);
+        view.m[3] = MtVector4::Identity;
+        mat *= view;
+        mat.m[3] = wmat.m[3];
+        break;
+    }
+    }
 }
 
-__attribute__((weak)) MtAABB cGUIInstance::calcBoundingBox(const MtMatrix* pInvViewMat) const {
-    DDON_STUB("cGUIInstance::calcBoundingBox")
-    __builtin_unreachable();
+MtAABB cGUIInstance::calcBoundingBox(const MtMatrix* pInvViewMat) const {
+    MtVector3 t0(mMat.m[3]);
+    return MtAABB(t0, t0);
 }
 
 bool cGUIInstance::isUpdateParentMatrix() const {
-    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>(*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 90)) >> 7);
 }
 
 void cGUIInstance::setupParent() {
-    // Approximate from the ELF
     for (cGUIInstance* pChild = mpChild;;) {
         if (pChild == nullptr) {
             break;
@@ -1408,16 +1652,87 @@ void cGUIInstance::setupParent() {
     }
 }
 
-inline cGUIInstance::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cGUIInstance::MyDTI cGUIInstance::DTI("cGUIInstance", &::MtObject::DTI, 144ul, 0u, 1u);
-
 MtObject* cGUIInstance::MyDTI::newInstance() const {
     return nullptr;
 }
 
 cGUIInstNull::~cGUIInstNull() {
-    // Approximate from the ELF
+}
+
+inline cGUIInstance::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cGUIInstance::MyDTI cGUIInstance::DTI("cGUIInstance", &::MtObject::DTI, 144ul, 0u, 1u);
+
+inline cGUIInstRoot::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cGUIInstRoot::MyDTI cGUIInstRoot::DTI("cGUIInstRoot", &::cGUIInstance::DTI, 144ul, 0u, 2u);
+
+inline cGUIInstNull::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cGUIInstNull::MyDTI cGUIInstNull::DTI("cGUIInstNull", &::cGUIInstance::DTI, 224ul, 0u, 0u);
+
+inline cGUIInstScissorMask::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cGUIInstScissorMask::MyDTI cGUIInstScissorMask::DTI("cGUIInstScissorMask", &::cGUIInstNull::DTI, 272ul, 0u, 0u);
+
+inline cGUIInstAnimation::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cGUIInstAnimation::MyDTI cGUIInstAnimation::DTI("cGUIInstAnimation", &::cGUIInstNull::DTI, 272ul, 0u, 0u);
+
+inline cGUIInstAnimVariable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cGUIInstAnimVariable::MyDTI cGUIInstAnimVariable::DTI("cGUIInstAnimVariable", &::cGUIInstAnimation::DTI, 288ul, 0u, 0u);
+
+inline cGUIInstAnimControl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cGUIInstAnimControl::MyDTI cGUIInstAnimControl::DTI("cGUIInstAnimControl", &::cGUIInstAnimVariable::DTI, 320ul, 0u, 0u);
+
+inline void cGUIInstAnimControl::operator delete(void* p_addr) {
+    // unproven
+    MtMemoryAllocator::getAllocator(DTI)->memFree(p_addr);
+}
+
+inline nGUI::ANIM_SECTION* cGUIInstAnimControl::searchSection(s32 value) const {
+    const u32 num = mAnimSectionNum;
+    nGUI::ANIM_SECTION* pSection = mpAnimSection;
+    if (num != 0 && pSection != nullptr) {
+        for (u32 i = 0; i < num; i++, pSection++) {
+            if (pSection->value == value) {
+                return pSection;
+            }
+        }
+    }
+    return nullptr;
+}
+
+inline void cGUIInstAnimVariable::operator delete(void* p_addr) {
+    // unproven
+    MtMemoryAllocator::getAllocator(DTI)->memFree(p_addr);
+}
+
+inline void cGUIInstAnimation::operator delete(void* p_addr) {
+    // unproven
+    MtMemoryAllocator::getAllocator(DTI)->memFree(p_addr);
+}
+
+inline void cGUIInstScissorMask::calcScissorMask(MtRect& rect) const {
+    const f32 w = mSize.w;
+    const f32 h = mSize.h;
+    MtVector3 pos[4];
+    pos[0] = MtVector3(0.0f, 0.0f, 0.0f).transform(mMat);
+    pos[1] = MtVector3(0.0f, h, 0.0f).transform(mMat);
+    pos[2] = MtVector3(w, h, 0.0f).transform(mMat);
+    pos[3] = MtVector3(w, 0.0f, 0.0f).transform(mMat);
+    rect.l = rect.r = static_cast<s32>(pos[0].x);
+    rect.t = rect.b = static_cast<s32>(pos[0].y);
+    for (u32 i = 1; i < 4; i++) {
+        const s32 x = static_cast<s32>(pos[i].x);
+        rect.l = rect.l < x ? rect.l : x;
+        const s32 y = static_cast<s32>(pos[i].y);
+        rect.t = rect.t < y ? rect.t : y;
+        rect.r = x < rect.r ? rect.r : x;
+        rect.b = y < rect.b ? rect.b : y;
+    }
 }
 
 inline cGUIInstance::cGUIInstance() {

@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cpEnemySound.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -8,6 +9,9 @@
 #include "../../XFramework/cResource.h"
 #include "cpComponent.h"
 #include "cpMotionSe.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rEmSoundTable.h"
 #include "../../XFramework/rSoundRequest.h"
 #include "../../XFramework/rSoundStreamRequest.h"
@@ -60,7 +64,6 @@ void cpEnemySound::setResource(rEmSoundTable* pRes) {
 }
 
 void cpEnemySound::playSoundIdx(u32 idx) {
-    // Approximate from the ELF
     if (mpEmSoundTableRes != nullptr) {
         if (mpEmSoundTableRes->getDataNum() != 0) {
             for (unsigned int i0_3 = 0;;) {

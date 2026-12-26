@@ -1,6 +1,8 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <sce_atomic.h>
 #include <string.h>
+#include <system_error>
 #include "uGUICaplinkFriendList.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -24,6 +26,9 @@
 #include "cUIObject.h"
 #include "../../XFramework/cUnit.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -50,9 +55,25 @@ void* uGUICaplinkFriendList::operator new(size_t sz, u32 align) {
     return uGUICaplinkFriendList::getAllocator()->memAlloc(sz, align, uGUICaplinkFriendList::DTI.getID());
 }
 
-__attribute__((noinline)) uGUICaplinkFriendList::~uGUICaplinkFriendList() {
-    DDON_STUB("uGUICaplinkFriendList::~uGUICaplinkFriendList")
-    /* stub */
+uGUICaplinkFriendList::uGUICaplinkFriendList() : uGUICaplinkMenuBase(0u), mpGUIRes(nullptr), mMode(0), mFlowId(0), mRequestFlowId(2), mSortNo(3), mSearchMode(0), mButtonNum(0), mIsSelectButton(false), mIdType(0) {
+    mpGUICaplinkFilter = nullptr;
+    mpTabCtrl = nullptr;
+    mpPageCtrl = nullptr;
+    mpButtonCtrl = nullptr;
+    mpListCtrl = nullptr;
+    mpCancelCtrl = nullptr;
+    mpDecideCtrl = nullptr;
+    mEndType = 1u;
+    mIndexList.mAutoDelete = true;
+    mBaseF |= 80u;
+    uGUIBase::setArcTag(rArchiveListArray::convTagId("uGUICaplinkFriendList"), 0u, false);
+}
+
+uGUICaplinkFriendList::~uGUICaplinkFriendList() {
+    if (mpGUIRes != nullptr) {
+        mpGUIRes->release();
+        mpGUIRes = nullptr;
+    }
 }
 
 void uGUICaplinkFriendList::createProperty(MtPropertyList& s) {
@@ -72,7 +93,6 @@ __attribute__((weak)) void uGUICaplinkFriendList::setup() {
 }
 
 void uGUICaplinkFriendList::kill() {
-    // Approximate from the ELF
     sCaplinkManager* v0_10 = sCaplinkManager::getInstance();
     v0_10->mUserSearchAns.nCaplink::ContextListener::init();
     v0_10->mUserSearchAns.mUserInfoTbl.mAutoDelete = true;
@@ -144,7 +164,6 @@ void uGUICaplinkFriendList::beginNewTalkSearch() {
 }
 
 void uGUICaplinkFriendList::beginAddTalkFriend(MT_CTSTR unique_id, s32 id_type) {
-    // Approximate from the ELF
     mMode = 2;
     mRequestFlowId = 2;
     if (unique_id != nullptr) {
@@ -152,7 +171,7 @@ void uGUICaplinkFriendList::beginAddTalkFriend(MT_CTSTR unique_id, s32 id_type) 
             size_t t0 = strlen(unique_id);
             mGroupId.mLength = (static_cast<int>(t0) <= 32) ? static_cast<unsigned int>(t0) : 32u;
             if (((static_cast<int>(t0) <= 32) ? static_cast<unsigned int>(t0) : 32u) != 0) {
-                memcpy(static_cast<void*>(&mGroupId.mStr[0]), static_cast<const void*>(unique_id), static_cast<size_t>((static_cast<int>(t0) <= 32) ? static_cast<unsigned int>(t0) : 32u));
+                memcpy(static_cast<void*>(&mGroupId.mStr[0]), static_cast<const void*>(unique_id), (static_cast<int>(t0) <= 32) ? static_cast<unsigned int>(t0) : 32u);
                 mGroupId.mStr[(static_cast<int>(t0) <= 32) ? static_cast<unsigned int>(t0) : 32u] = 0;
             } else {
                 mGroupId.mStr[0] = 0;
@@ -168,7 +187,7 @@ void uGUICaplinkFriendList::beginAddTalkFriend(MT_CTSTR unique_id, s32 id_type) 
     }
 }
 
-__attribute__((weak)) void uGUICaplinkFriendList::beginAddTalkSearch(MT_CTSTR unique_id, s32 id_type) {
+void uGUICaplinkFriendList::beginAddTalkSearch(MT_CTSTR unique_id, s32 id_type) {
     mMode = MODE_ADD_TALK;
     mRequestFlowId = FLOW_SEARCH_SELECT;
     if (unique_id != nullptr) {
@@ -197,15 +216,24 @@ __attribute__((weak)) void uGUICaplinkFriendList::setFlowId(u32 flow_id, bool is
     /* stub */
 }
 
-__attribute__((weak)) void uGUICaplinkFriendList::setFlowProcess(u32 flow_id) {
-    DDON_STUB("uGUICaplinkFriendList::setFlowProcess")
-    /* stub */
+void uGUICaplinkFriendList::setFlowProcess(u32 flow_id) {
+    setPlayingFlow(getFlow(flow_id), true);
+    play(0.0f);
+    const u32 seq_id = cGUIUtility::getSequenceId(mMain.mList[0].mpInstAnim);
+    const f32 pos_new = cGUIUtility::getPosX(mMain.mList[0].mpInstAnimNew);
+    const f32 pos_icon = cGUIUtility::getPosX(mMain.mList[0].mFriendIcon.getInstance());
+    for (u32 i = 1; i < 8; i++) {
+        setSequenceId(mMain.mList[i].mpInstAnim, seq_id, false);
+        cGUIUtility::setPosX(mMain.mList[i].mpInstAnimNew, pos_new);
+        cGUIUtility::setPosX(mMain.mList[i].mFriendIcon.getInstance(), pos_icon);
+    }
+    mMain.mButton[BUTTON_LEFT].setEnable(true);
+    mMain.mButton[BUTTON_RIGHT].setEnable(true);
 }
 
 void uGUICaplinkFriendList::moveInput() {
-    // Approximate from the ELF
     if (mFlowId <= 43u) {
-        if (((0x81020204004ul >> static_cast<unsigned long>(mFlowId & 63u)) & 1ul) != 0) {
+        if (((0x81020204004ul >> (mFlowId & 63u)) & 1ul) != 0) {
             mMain.mClose.execute();
             if (mpCancelCtrl != nullptr) {
                 mpCancelCtrl->execute();
@@ -246,7 +274,7 @@ void uGUICaplinkFriendList::moveEvent() {
             case 1:
             {
                 if (mFlowId <= 43u) {
-                    if (((0x81020204004ul >> static_cast<unsigned long>(mFlowId & 63u)) & 1ul) != 0) {
+                    if (((0x81020204004ul >> (mFlowId & 63u)) & 1ul) != 0) {
                         setFlowId(53u, true);
                     }
                 }
@@ -285,7 +313,6 @@ void uGUICaplinkFriendList::updateExit() {
 }
 
 void uGUICaplinkFriendList::setupInit() {
-    // Approximate from the ELF
     u32 t0 = mMode;
     u32 t1 = mRequestFlowId;
     if (t0 != 0) {
@@ -341,7 +368,6 @@ __attribute__((weak)) void uGUICaplinkFriendList::setupFriendListItem(uGUICaplin
 }
 
 void uGUICaplinkFriendList::initFriendSort() {
-    // Approximate from the ELF
     if (mpGUISystemMsg != nullptr) {
         mpGUISystemMsg->mEndType = 0;
         mpGUISystemMsg->end();
@@ -389,9 +415,61 @@ void uGUICaplinkFriendList::initFriendSort() {
     }
 }
 
-__attribute__((weak)) void uGUICaplinkFriendList::initFriendSubMenu() {
-    DDON_STUB("uGUICaplinkFriendList::initFriendSubMenu")
-    /* stub */
+void uGUICaplinkFriendList::initFriendSubMenu() {
+    sCaplinkManager* t0 = sCaplinkManager::getInstance();
+    u32 t1 = t0->getFriendIndex(getUniqueId());
+    if (t1 < t0->mFriendNum) {
+        if ((&t0->mFriendData[t1]) != nullptr) {
+            u8 t2 = t0->mFriendData[t1].mFlag;
+            MT_CTSTR t3 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 15u);
+            MT_CTSTR t4 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 69u);
+            MT_CTSTR t5 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 70u);
+            MT_CTSTR t6 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 13u);
+            MT_CTSTR t7 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 14u);
+            MT_CTSTR t8 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 72u);
+            MT_CTSTR t9 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 73u);
+            createSubMenu();
+            addSubMenu(t3, true, 6u);
+            addSubMenu(t4, true, 7u);
+            addSubMenu(t5, true, 8u);
+            addSubMenu(t6, static_cast<bool>(t2 & 1), 9u);
+            addSubMenu(t7, true, 10u);
+            addSubMenu(t8, true, 11u);
+            addSubMenu(t9, true, 12u);
+        } else {
+            MT_CTSTR t3 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 15u);
+            MT_CTSTR t4 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 69u);
+            MT_CTSTR t5 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 70u);
+            MT_CTSTR t6 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 13u);
+            MT_CTSTR t7 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 14u);
+            MT_CTSTR t8 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 72u);
+            MT_CTSTR t9 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 73u);
+            createSubMenu();
+            addSubMenu(t3, true, 6u);
+            addSubMenu(t4, true, 7u);
+            addSubMenu(t5, true, 8u);
+            addSubMenu(t6, false, 9u);
+            addSubMenu(t7, true, 10u);
+            addSubMenu(t8, true, 11u);
+            addSubMenu(t9, true, 12u);
+        }
+    } else {
+        MT_CTSTR t3 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 15u);
+        MT_CTSTR t4 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 69u);
+        MT_CTSTR t5 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 70u);
+        MT_CTSTR t6 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 13u);
+        MT_CTSTR t7 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 14u);
+        MT_CTSTR t8 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 72u);
+        MT_CTSTR t9 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 73u);
+        createSubMenu();
+        addSubMenu(t3, true, 6u);
+        addSubMenu(t4, true, 7u);
+        addSubMenu(t5, true, 8u);
+        addSubMenu(t6, false, 9u);
+        addSubMenu(t7, true, 10u);
+        addSubMenu(t8, true, 11u);
+        addSubMenu(t9, true, 12u);
+    }
 }
 
 __attribute__((weak)) void uGUICaplinkFriendList::initRequest() {
@@ -399,9 +477,14 @@ __attribute__((weak)) void uGUICaplinkFriendList::initRequest() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUICaplinkFriendList::setupRequestListItem(uGUICaplinkFriendList::stListItem& list, u32 index) {
-    DDON_STUB("uGUICaplinkFriendList::setupRequestListItem")
-    /* stub */
+void uGUICaplinkFriendList::setupRequestListItem(uGUICaplinkFriendList::stListItem& list, u32 index) {
+    const nCaplink::cFriendEntryInfo* pInfo = getRequestListInfo(index);
+    if (pInfo != nullptr) {
+        setObjectMessageFit(list.mpObjMsgName, pInfo->getNickname(), 81);
+        setObjectMessageFit(list.mpObjMsgPass, pInfo->getUniqueId(), 33);
+        setObjectMessage(list.mpObjMsgDate, getDateStr(pInfo->getRequestAt()), 0, false);
+        list.mProfIcon.request(pInfo->getIcon());
+    }
 }
 
 void uGUICaplinkFriendList::initRequestSubMenu() {
@@ -421,9 +504,14 @@ __attribute__((weak)) void uGUICaplinkFriendList::initReceive() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUICaplinkFriendList::setupReceiveListItem(uGUICaplinkFriendList::stListItem& list, u32 index) {
-    DDON_STUB("uGUICaplinkFriendList::setupReceiveListItem")
-    /* stub */
+void uGUICaplinkFriendList::setupReceiveListItem(uGUICaplinkFriendList::stListItem& list, u32 index) {
+    const sCaplinkManager::cFriendRecvData* pInfo = getReceiveListInfo(index);
+    if (pInfo != nullptr) {
+        setObjectMessageFit(list.mpObjMsgName, pInfo->mNickname);
+        setObjectMessageFit(list.mpObjMsgPass, pInfo->mUniqueId);
+        setObjectMessage(list.mpObjMsgDate, getDateStr(pInfo->mRequestAt), 0, false);
+        list.mProfIcon.request(pInfo->mIconIndex);
+    }
 }
 
 void uGUICaplinkFriendList::initReceiveSubMenu() {
@@ -447,9 +535,14 @@ __attribute__((weak)) void uGUICaplinkFriendList::initIgnore() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUICaplinkFriendList::setupIgnoreListItem(uGUICaplinkFriendList::stListItem& list, u32 index) {
-    DDON_STUB("uGUICaplinkFriendList::setupIgnoreListItem")
-    /* stub */
+void uGUICaplinkFriendList::setupIgnoreListItem(uGUICaplinkFriendList::stListItem& list, u32 index) {
+    const nCaplink::cIgnoreUserInfo* pInfo = getIgnoreListInfo(index);
+    if (pInfo != nullptr) {
+        setObjectMessageFit(list.mpObjMsgName, pInfo->getNickname(), 81);
+        setObjectMessageFit(list.mpObjMsgPass, pInfo->getUniqueId(), 33);
+        setObjectMessage(list.mpObjMsgDate, getDateStr(pInfo->getIgnoreAt()), 0, false);
+        list.mProfIcon.request(pInfo->getIconNormalUrl());
+    }
 }
 
 void uGUICaplinkFriendList::initIgnoreSubMenu() {
@@ -469,9 +562,18 @@ __attribute__((weak)) void uGUICaplinkFriendList::initInvited() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUICaplinkFriendList::setupInvitedListItem(uGUICaplinkFriendList::stListItem& list, u32 index) {
-    DDON_STUB("uGUICaplinkFriendList::setupInvitedListItem")
-    /* stub */
+void uGUICaplinkFriendList::setupInvitedListItem(uGUICaplinkFriendList::stListItem& list, u32 index) {
+    const nCaplink::cContentInviteUserInfo* pInfo = getInvitedListInfo(index);
+    if (pInfo != nullptr) {
+        setObjectMessageFit(list.mpObjMsgName, pInfo->getNickname(), 81);
+        setObjectMessageFit(list.mpObjMsgPass, pInfo->getUniqueId(), 33);
+        const sCaplinkManager::cContentData* pData = sCaplinkManager::getInstance()->getContentData(pInfo->getContentId());
+        if (pData != nullptr) {
+            setObjectMessageFit(list.mpObjMsgContentName, pData->mContentName);
+        }
+        setObjectMessage(list.mpObjMsgDate, getDateStr(pInfo->getCreateAt()), 0, false);
+        list.mProfIcon.request(pInfo->getIcon());
+    }
 }
 
 void uGUICaplinkFriendList::initInvitedSubMenu() {
@@ -491,13 +593,68 @@ __attribute__((weak)) void uGUICaplinkFriendList::initInvitedDelete() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUICaplinkFriendList::updateInvitedDelete() {
-    DDON_STUB("uGUICaplinkFriendList::updateInvitedDelete")
-    /* stub */
+void uGUICaplinkFriendList::updateInvitedDelete() {
+    enum {
+        RNO_DIALOG = 0,
+        RNO_DIALOG_WAIT = 1,
+        RNO_REQ = 2,
+        RNO_REQ_WAIT = 3,
+        RNO_NOTICE = 4,
+        RNO_NOTICE_WAIT = 5,
+        RNO_END = 6,
+    };
+    switch (mRnoSubMenu) {
+        case RNO_DIALOG:
+            reqMessageDialog(getGMDMsg(181, 0), mMessage.ptr(), getGMDMsg(217, 0), mName.ptr(),
+                static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 1),
+                static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 2), false);
+            mRnoSubMenu = RNO_DIALOG_WAIT;
+            break;
+        case RNO_DIALOG_WAIT:
+            switch (updateMessageDialog()) {
+                case 0:
+                    mRnoSubMenu = RNO_REQ;
+                    break;
+                case 1:
+                    mRnoSubMenu = RNO_END;
+                    break;
+            }
+            break;
+        case RNO_REQ:
+            sCaplinkManager::getInstance()->contentInviteRemove(mUniqueId.ptr(), mContentId.ptr());
+            mRnoSubMenu = RNO_REQ_WAIT;
+            break;
+        case RNO_REQ_WAIT:
+            switch (sCaplinkManager::getInstance()->mContentInviteRemoveAns.getStatus()) {
+                case nCaplink::ContextListener::STATUS_FINISH:
+                    mRnoSubMenu = RNO_NOTICE;
+                    break;
+                case nCaplink::ContextListener::STATUS_NONE:
+                case nCaplink::ContextListener::STATUS_ERROR:
+                    mRnoSubMenu = RNO_END;
+                    break;
+            }
+            break;
+        case RNO_NOTICE:
+            reqNotice(getGMDMsg(218, 0), mName.ptr(), nullptr);
+            mRnoSubMenu = RNO_NOTICE_WAIT;
+            break;
+        case RNO_NOTICE_WAIT:
+            if (isEndNotice()) {
+                mSubResult = SUB_RESULT_SUCCESS;
+                mRnoSubMenu = RNO_END;
+            }
+            break;
+        default: {
+            clearString();
+            const bool isInit = mSubResult == SUB_RESULT_SUCCESS;
+            setTopFlow(isInit);
+            break;
+        }
+    }
 }
 
 void uGUICaplinkFriendList::initSearch() {
-    // Approximate from the ELF
     if (mMode != 0) {
         setFlowProcess(20u);
         cGUIObjMessage* t0 = mMain.mpObjMsgTitle;
@@ -522,13 +679,16 @@ void uGUICaplinkFriendList::initSearch() {
     }
 }
 
-__attribute__((weak)) void uGUICaplinkFriendList::initSearchList() {
-    DDON_STUB("uGUICaplinkFriendList::initSearchList")
-    /* stub */
+void uGUICaplinkFriendList::initSearchList() {
+    mIndexList.deleteAll(true);
+    const nCaplink::UserSearchAns& listener = sCaplinkManager::getInstance()->getUserSearchAns();
+    for (u32 i = 0; i < listener.getUserCount(); i++) {
+        mIndexList.add(new (16) cIndex(i));
+    }
+    initPage(8, true);
 }
 
 void uGUICaplinkFriendList::initSearchSelect() {
-    // Approximate from the ELF
     if (mpGUISystemMsg != nullptr) {
         mpGUISystemMsg->mEndType = 0;
         mpGUISystemMsg->end();
@@ -584,7 +744,7 @@ void uGUICaplinkFriendList::initSearchInput() {
                         size_t t2 = strlen(t1);
                         t0->mTitle.mLength = (static_cast<int>(t2) <= 127) ? static_cast<unsigned int>(t2) : 127u;
                         if (((static_cast<int>(t2) <= 127) ? static_cast<unsigned int>(t2) : 127u) != 0) {
-                            memcpy(static_cast<void*>(&t0->mTitle.mStr[0]), static_cast<const void*>(t1), static_cast<size_t>((static_cast<int>(t2) <= 127) ? static_cast<unsigned int>(t2) : 127u));
+                            memcpy(static_cast<void*>(&t0->mTitle.mStr[0]), static_cast<const void*>(t1), (static_cast<int>(t2) <= 127) ? static_cast<unsigned int>(t2) : 127u);
                             t0->mTitle.mStr[(static_cast<int>(t2) <= 127) ? static_cast<unsigned int>(t2) : 127u] = 0;
                             mpGUITextBox->mMsgMax = 32;
                             mpGUITextBox->mKIType = 1;
@@ -618,7 +778,7 @@ void uGUICaplinkFriendList::initSearchInput() {
                         size_t t4 = strlen(t3);
                         t0->mTitle.mLength = (static_cast<int>(t4) <= 127) ? static_cast<unsigned int>(t4) : 127u;
                         if (((static_cast<int>(t4) <= 127) ? static_cast<unsigned int>(t4) : 127u) != 0) {
-                            memcpy(static_cast<void*>(&t0->mTitle.mStr[0]), static_cast<const void*>(t3), static_cast<size_t>((static_cast<int>(t4) <= 127) ? static_cast<unsigned int>(t4) : 127u));
+                            memcpy(static_cast<void*>(&t0->mTitle.mStr[0]), static_cast<const void*>(t3), (static_cast<int>(t4) <= 127) ? static_cast<unsigned int>(t4) : 127u);
                             t0->mTitle.mStr[(static_cast<int>(t4) <= 127) ? static_cast<unsigned int>(t4) : 127u] = 0;
                             mpGUITextBox->mMsgMax = 10;
                             mpGUITextBox->mKIType = 2;
@@ -660,7 +820,7 @@ void uGUICaplinkFriendList::initSearchInput() {
                         size_t t2 = strlen(t1);
                         t0->mTitle.mLength = (static_cast<int>(t2) <= 127) ? static_cast<unsigned int>(t2) : 127u;
                         if (((static_cast<int>(t2) <= 127) ? static_cast<unsigned int>(t2) : 127u) != 0) {
-                            memcpy(static_cast<void*>(&t0->mTitle.mStr[0]), static_cast<const void*>(t1), static_cast<size_t>((static_cast<int>(t2) <= 127) ? static_cast<unsigned int>(t2) : 127u));
+                            memcpy(static_cast<void*>(&t0->mTitle.mStr[0]), static_cast<const void*>(t1), (static_cast<int>(t2) <= 127) ? static_cast<unsigned int>(t2) : 127u);
                             t0->mTitle.mStr[(static_cast<int>(t2) <= 127) ? static_cast<unsigned int>(t2) : 127u] = 0;
                             mpGUITextBox->mMsgMax = 32;
                             mpGUITextBox->mKIType = 1;
@@ -694,7 +854,7 @@ void uGUICaplinkFriendList::initSearchInput() {
                         size_t t4 = strlen(t3);
                         t0->mTitle.mLength = (static_cast<int>(t4) <= 127) ? static_cast<unsigned int>(t4) : 127u;
                         if (((static_cast<int>(t4) <= 127) ? static_cast<unsigned int>(t4) : 127u) != 0) {
-                            memcpy(static_cast<void*>(&t0->mTitle.mStr[0]), static_cast<const void*>(t3), static_cast<size_t>((static_cast<int>(t4) <= 127) ? static_cast<unsigned int>(t4) : 127u));
+                            memcpy(static_cast<void*>(&t0->mTitle.mStr[0]), static_cast<const void*>(t3), (static_cast<int>(t4) <= 127) ? static_cast<unsigned int>(t4) : 127u);
                             t0->mTitle.mStr[(static_cast<int>(t4) <= 127) ? static_cast<unsigned int>(t4) : 127u] = 0;
                             mpGUITextBox->mMsgMax = 10;
                             mpGUITextBox->mKIType = 2;
@@ -727,14 +887,68 @@ void uGUICaplinkFriendList::initSearchInput() {
     }
 }
 
-__attribute__((weak)) void uGUICaplinkFriendList::updateSearchInput() {
-    DDON_STUB("uGUICaplinkFriendList::updateSearchInput")
-    /* stub */
+void uGUICaplinkFriendList::updateSearchInput() {
+    // Approximate from the ELF
+    if (mpGUITextBox != nullptr) {
+        if (mpGUITextBox->mResult == RESULT_EXIT) {
+            if (!mpGUITextBox->mIsCancel) {
+                MT_CHAR buf[81];
+                cGUIUtility::convSJIStoUTF8(mpGUITextBox->mMsg.ptr(), buf, 81u);
+                if (sCaplinkManager::getInstance()->isEnableMessage(buf)) {
+                    if (mSearchMode != 0) {
+                        sCaplinkManager::getInstance()->userSearch(0, buf, 0, 100);
+                    } else {
+                        sCaplinkManager::getInstance()->userSearch(1, buf, 0, 100);
+                    }
+                    if (mpGUITextBox != nullptr) {
+                        mpGUITextBox->mEndType = 0;
+                        mpGUITextBox->end();
+                    }
+                    mpGUITextBox = nullptr;
+                    static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
+                    setFlowId(46u, true);
+                } else {
+                    sGUI* t0 = sGUI::getInstance();
+                    if (mSearchMode != 0) {
+                        static_cast<sGUIExt*>(t0)->requestAnnounce(static_cast<sGUIExt*>(t0)->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 203u), 1u, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0u, 0u, true);
+                    } else {
+                        static_cast<sGUIExt*>(t0)->requestAnnounce(static_cast<sGUIExt*>(t0)->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 202u), 1u, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0u, 0u, true);
+                    }
+                    if (mpGUITextBox != nullptr) {
+                        mpGUITextBox->mEndType = 0;
+                        mpGUITextBox->end();
+                    }
+                    mpGUITextBox = nullptr;
+                    static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
+                    setFlowId(45u, true);
+                }
+            } else {
+                if (mpGUITextBox != nullptr) {
+                    mpGUITextBox->mEndType = 0;
+                    mpGUITextBox->end();
+                }
+                mpGUITextBox = nullptr;
+                static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
+                setFlowId(43u, true);
+            }
+        }
+    } else {
+        setFlowId(43u, true);
+    }
 }
 
-__attribute__((weak)) void uGUICaplinkFriendList::updateSearchWait() {
-    DDON_STUB("uGUICaplinkFriendList::updateSearchWait")
-    /* stub */
+void uGUICaplinkFriendList::updateSearchWait() {
+    switch (sCaplinkManager::getInstance()->getUserSearchAns().getStatus()) {
+    case nCaplink::ContextListener::STATUS_FINISH:
+        mTempStr.format("%s %s", getGMDMsg(23, 0), getGMDMsg(21, 0));
+        static_cast<sGUIExt*>(sGUI::getInstance())->requestAnnounce(mTempStr.ptr(), 0, nullptr, nullptr, sCaplinkManager::getInstance()->getUserSearchAns().getUserCount(), 0, true);
+        setFlowId(FLOW_SEARCH, true);
+        break;
+    case nCaplink::ContextListener::STATUS_NONE:
+    case nCaplink::ContextListener::STATUS_ERROR:
+        setFlowId(FLOW_SEARCH, false);
+        break;
+    }
 }
 
 __attribute__((weak)) void uGUICaplinkFriendList::initSearchSubMenu() {
@@ -752,14 +966,400 @@ __attribute__((weak)) MT_CTSTR uGUICaplinkFriendList::getNickName() {
     return {};
 }
 
-__attribute__((weak)) void uGUICaplinkFriendList::initRequestCancel() {
-    DDON_STUB("uGUICaplinkFriendList::initRequestCancel")
-    /* stub */
+void uGUICaplinkFriendList::initRequestCancel() {
+    MT_CTSTR t0 = getUniqueId();
+    if (t0 == mUniqueId.ptr()) {
+        MT_CTSTR t3 = getNickName();
+        if (t3 == mName.ptr()) {
+            mRnoSubMenu = 0;
+        } else {
+            if (mName.value != nullptr) {
+                if (sceAtomicAdd32Relaxed(&mName.value->ref, -1) == 1) {
+                    (MtString::mpAllocator)->memFree(static_cast<void*>(mName.value));
+                }
+                mName.value = nullptr;
+            }
+            if (t3 != nullptr) {
+                size_t t4 = strlen(t3);
+                if (static_cast<unsigned int>(t4) != 0) {
+                    void* t5 = (MtString::mpAllocator)->memAlloc((t4 & 0xFFFFFFFFul) + 12ul, 16u);
+                    mName.value = static_cast<MtString::STRING*>(t5);
+                    mName.value->ref = 1;
+                    mName.value->length = static_cast<unsigned int>(t4);
+                    strcpy(reinterpret_cast<char*>(mName.value->str), t3);
+                    mRnoSubMenu = 0;
+                } else {
+                    mName.value = nullptr;
+                    mRnoSubMenu = 0;
+                }
+            } else {
+                mName.value = nullptr;
+                mRnoSubMenu = 0;
+            }
+        }
+    } else {
+        if (mUniqueId.value == nullptr) {
+            if (t0 == nullptr) {
+                mUniqueId.value = nullptr;
+                MT_CTSTR t3 = getNickName();
+                if (t3 == mName.ptr()) {
+                    mRnoSubMenu = 0;
+                } else {
+                    if (mName.value != nullptr) {
+                        if (sceAtomicAdd32Relaxed(&mName.value->ref, -1) == 1) {
+                            (MtString::mpAllocator)->memFree(static_cast<void*>(mName.value));
+                        }
+                        mName.value = nullptr;
+                    }
+                    if (t3 != nullptr) {
+                        size_t t4 = strlen(t3);
+                        if (static_cast<unsigned int>(t4) != 0) {
+                            void* t5 = (MtString::mpAllocator)->memAlloc((t4 & 0xFFFFFFFFul) + 12ul, 16u);
+                            mName.value = static_cast<MtString::STRING*>(t5);
+                            mName.value->ref = 1;
+                            mName.value->length = static_cast<unsigned int>(t4);
+                            strcpy(reinterpret_cast<char*>(mName.value->str), t3);
+                            mRnoSubMenu = 0;
+                        } else {
+                            mName.value = nullptr;
+                            mRnoSubMenu = 0;
+                        }
+                    } else {
+                        mName.value = nullptr;
+                        mRnoSubMenu = 0;
+                    }
+                }
+            } else {
+                size_t t1 = strlen(t0);
+                if (static_cast<unsigned int>(t1) != 0) {
+                    void* t2 = (MtString::mpAllocator)->memAlloc((t1 & 0xFFFFFFFFul) + 12ul, 16u);
+                    mUniqueId.value = static_cast<MtString::STRING*>(t2);
+                    mUniqueId.value->ref = 1;
+                    mUniqueId.value->length = static_cast<unsigned int>(t1);
+                    strcpy(reinterpret_cast<char*>(mUniqueId.value->str), t0);
+                    MT_CTSTR t3 = getNickName();
+                    if (t3 == mName.ptr()) {
+                        mRnoSubMenu = 0;
+                    } else {
+                        if (mName.value != nullptr) {
+                            if (sceAtomicAdd32Relaxed(&mName.value->ref, -1) == 1) {
+                                (MtString::mpAllocator)->memFree(static_cast<void*>(mName.value));
+                            }
+                            mName.value = nullptr;
+                        }
+                        if (t3 != nullptr) {
+                            size_t t4 = strlen(t3);
+                            if (static_cast<unsigned int>(t4) != 0) {
+                                void* t5 = (MtString::mpAllocator)->memAlloc((t4 & 0xFFFFFFFFul) + 12ul, 16u);
+                                mName.value = static_cast<MtString::STRING*>(t5);
+                                mName.value->ref = 1;
+                                mName.value->length = static_cast<unsigned int>(t4);
+                                strcpy(reinterpret_cast<char*>(mName.value->str), t3);
+                                mRnoSubMenu = 0;
+                            } else {
+                                mName.value = nullptr;
+                                mRnoSubMenu = 0;
+                            }
+                        } else {
+                            mName.value = nullptr;
+                            mRnoSubMenu = 0;
+                        }
+                    }
+                } else {
+                    mUniqueId.value = nullptr;
+                    MT_CTSTR t3 = getNickName();
+                    if (t3 == mName.ptr()) {
+                        mRnoSubMenu = 0;
+                    } else {
+                        if (mName.value != nullptr) {
+                            if (sceAtomicAdd32Relaxed(&mName.value->ref, -1) == 1) {
+                                (MtString::mpAllocator)->memFree(static_cast<void*>(mName.value));
+                            }
+                            mName.value = nullptr;
+                        }
+                        if (t3 != nullptr) {
+                            size_t t4 = strlen(t3);
+                            if (static_cast<unsigned int>(t4) != 0) {
+                                void* t5 = (MtString::mpAllocator)->memAlloc((t4 & 0xFFFFFFFFul) + 12ul, 16u);
+                                mName.value = static_cast<MtString::STRING*>(t5);
+                                mName.value->ref = 1;
+                                mName.value->length = static_cast<unsigned int>(t4);
+                                strcpy(reinterpret_cast<char*>(mName.value->str), t3);
+                                mRnoSubMenu = 0;
+                            } else {
+                                mName.value = nullptr;
+                                mRnoSubMenu = 0;
+                            }
+                        } else {
+                            mName.value = nullptr;
+                            mRnoSubMenu = 0;
+                        }
+                    }
+                }
+            }
+        } else {
+            if (sceAtomicAdd32Relaxed(&mUniqueId.value->ref, -1) != 1) {
+                mUniqueId.value = nullptr;
+                if (t0 != nullptr) {
+                    size_t t1 = strlen(t0);
+                    if (static_cast<unsigned int>(t1) != 0) {
+                        void* t2 = (MtString::mpAllocator)->memAlloc((t1 & 0xFFFFFFFFul) + 12ul, 16u);
+                        mUniqueId.value = static_cast<MtString::STRING*>(t2);
+                        mUniqueId.value->ref = 1;
+                        mUniqueId.value->length = static_cast<unsigned int>(t1);
+                        strcpy(reinterpret_cast<char*>(mUniqueId.value->str), t0);
+                        MT_CTSTR t3 = getNickName();
+                        if (t3 == mName.ptr()) {
+                            mRnoSubMenu = 0;
+                        } else {
+                            if (mName.value != nullptr) {
+                                if (sceAtomicAdd32Relaxed(&mName.value->ref, -1) == 1) {
+                                    (MtString::mpAllocator)->memFree(static_cast<void*>(mName.value));
+                                }
+                                mName.value = nullptr;
+                            }
+                            if (t3 != nullptr) {
+                                size_t t4 = strlen(t3);
+                                if (static_cast<unsigned int>(t4) != 0) {
+                                    void* t5 = (MtString::mpAllocator)->memAlloc((t4 & 0xFFFFFFFFul) + 12ul, 16u);
+                                    mName.value = static_cast<MtString::STRING*>(t5);
+                                    mName.value->ref = 1;
+                                    mName.value->length = static_cast<unsigned int>(t4);
+                                    strcpy(reinterpret_cast<char*>(mName.value->str), t3);
+                                    mRnoSubMenu = 0;
+                                } else {
+                                    mName.value = nullptr;
+                                    mRnoSubMenu = 0;
+                                }
+                            } else {
+                                mName.value = nullptr;
+                                mRnoSubMenu = 0;
+                            }
+                        }
+                    } else {
+                        mUniqueId.value = nullptr;
+                        MT_CTSTR t3 = getNickName();
+                        if (t3 != mName.ptr()) {
+                            if (mName.value != nullptr) {
+                                if (sceAtomicAdd32Relaxed(&mName.value->ref, -1) == 1) {
+                                    (MtString::mpAllocator)->memFree(static_cast<void*>(mName.value));
+                                }
+                                mName.value = nullptr;
+                            }
+                            if (t3 != nullptr) {
+                                size_t t4 = strlen(t3);
+                                if (static_cast<unsigned int>(t4) != 0) {
+                                    void* t5 = (MtString::mpAllocator)->memAlloc((t4 & 0xFFFFFFFFul) + 12ul, 16u);
+                                    mName.value = static_cast<MtString::STRING*>(t5);
+                                    mName.value->ref = 1;
+                                    mName.value->length = static_cast<unsigned int>(t4);
+                                    strcpy(reinterpret_cast<char*>(mName.value->str), t3);
+                                    mRnoSubMenu = 0;
+                                } else {
+                                    mName.value = nullptr;
+                                    mRnoSubMenu = 0;
+                                }
+                            } else {
+                                mName.value = nullptr;
+                                mRnoSubMenu = 0;
+                            }
+                        } else {
+                            mRnoSubMenu = 0;
+                        }
+                    }
+                } else {
+                    mUniqueId.value = nullptr;
+                    MT_CTSTR t3 = getNickName();
+                    if (t3 != mName.ptr()) {
+                        if (mName.value != nullptr) {
+                            if (sceAtomicAdd32Relaxed(&mName.value->ref, -1) == 1) {
+                                (MtString::mpAllocator)->memFree(static_cast<void*>(mName.value));
+                            }
+                            mName.value = nullptr;
+                        }
+                        if (t3 != nullptr) {
+                            size_t t4 = strlen(t3);
+                            if (static_cast<unsigned int>(t4) != 0) {
+                                void* t5 = (MtString::mpAllocator)->memAlloc((t4 & 0xFFFFFFFFul) + 12ul, 16u);
+                                mName.value = static_cast<MtString::STRING*>(t5);
+                                mName.value->ref = 1;
+                                mName.value->length = static_cast<unsigned int>(t4);
+                                strcpy(reinterpret_cast<char*>(mName.value->str), t3);
+                                mRnoSubMenu = 0;
+                            } else {
+                                mName.value = nullptr;
+                                mRnoSubMenu = 0;
+                            }
+                        } else {
+                            mName.value = nullptr;
+                            mRnoSubMenu = 0;
+                        }
+                    } else {
+                        mRnoSubMenu = 0;
+                    }
+                }
+            } else {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(mUniqueId.value));
+                mUniqueId.value = nullptr;
+                if (t0 != nullptr) {
+                    size_t t1 = strlen(t0);
+                    if (static_cast<unsigned int>(t1) != 0) {
+                        void* t2 = (MtString::mpAllocator)->memAlloc((t1 & 0xFFFFFFFFul) + 12ul, 16u);
+                        mUniqueId.value = static_cast<MtString::STRING*>(t2);
+                        mUniqueId.value->ref = 1;
+                        mUniqueId.value->length = static_cast<unsigned int>(t1);
+                        strcpy(reinterpret_cast<char*>(mUniqueId.value->str), t0);
+                        MT_CTSTR t3 = getNickName();
+                        if (t3 == mName.ptr()) {
+                            mRnoSubMenu = 0;
+                        } else {
+                            if (mName.value != nullptr) {
+                                if (sceAtomicAdd32Relaxed(&mName.value->ref, -1) == 1) {
+                                    (MtString::mpAllocator)->memFree(static_cast<void*>(mName.value));
+                                }
+                                mName.value = nullptr;
+                            }
+                            if (t3 != nullptr) {
+                                size_t t4 = strlen(t3);
+                                if (static_cast<unsigned int>(t4) != 0) {
+                                    void* t5 = (MtString::mpAllocator)->memAlloc((t4 & 0xFFFFFFFFul) + 12ul, 16u);
+                                    mName.value = static_cast<MtString::STRING*>(t5);
+                                    mName.value->ref = 1;
+                                    mName.value->length = static_cast<unsigned int>(t4);
+                                    strcpy(reinterpret_cast<char*>(mName.value->str), t3);
+                                    mRnoSubMenu = 0;
+                                } else {
+                                    mName.value = nullptr;
+                                    mRnoSubMenu = 0;
+                                }
+                            } else {
+                                mName.value = nullptr;
+                                mRnoSubMenu = 0;
+                            }
+                        }
+                    } else {
+                        mUniqueId.value = nullptr;
+                        MT_CTSTR t3 = getNickName();
+                        if (t3 == mName.ptr()) {
+                            mRnoSubMenu = 0;
+                        } else {
+                            if (mName.value != nullptr) {
+                                if (sceAtomicAdd32Relaxed(&mName.value->ref, -1) == 1) {
+                                    (MtString::mpAllocator)->memFree(static_cast<void*>(mName.value));
+                                }
+                                mName.value = nullptr;
+                            }
+                            if (t3 != nullptr) {
+                                size_t t4 = strlen(t3);
+                                if (static_cast<unsigned int>(t4) != 0) {
+                                    void* t5 = (MtString::mpAllocator)->memAlloc((t4 & 0xFFFFFFFFul) + 12ul, 16u);
+                                    mName.value = static_cast<MtString::STRING*>(t5);
+                                    mName.value->ref = 1;
+                                    mName.value->length = static_cast<unsigned int>(t4);
+                                    strcpy(reinterpret_cast<char*>(mName.value->str), t3);
+                                    mRnoSubMenu = 0;
+                                } else {
+                                    mName.value = nullptr;
+                                    mRnoSubMenu = 0;
+                                }
+                            } else {
+                                mName.value = nullptr;
+                                mRnoSubMenu = 0;
+                            }
+                        }
+                    }
+                } else {
+                    mUniqueId.value = nullptr;
+                    MT_CTSTR t3 = getNickName();
+                    if (t3 != mName.ptr()) {
+                        if (mName.value != nullptr) {
+                            if (sceAtomicAdd32Relaxed(&mName.value->ref, -1) == 1) {
+                                (MtString::mpAllocator)->memFree(static_cast<void*>(mName.value));
+                            }
+                            mName.value = nullptr;
+                        }
+                        if (t3 != nullptr) {
+                            size_t t4 = strlen(t3);
+                            if (static_cast<unsigned int>(t4) != 0) {
+                                void* t5 = (MtString::mpAllocator)->memAlloc((t4 & 0xFFFFFFFFul) + 12ul, 16u);
+                                mName.value = static_cast<MtString::STRING*>(t5);
+                                mName.value->ref = 1;
+                                mName.value->length = static_cast<unsigned int>(t4);
+                                strcpy(reinterpret_cast<char*>(mName.value->str), t3);
+                                mRnoSubMenu = 0;
+                            } else {
+                                mName.value = nullptr;
+                                mRnoSubMenu = 0;
+                            }
+                        } else {
+                            mName.value = nullptr;
+                            mRnoSubMenu = 0;
+                        }
+                    } else {
+                        mRnoSubMenu = 0;
+                    }
+                }
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void uGUICaplinkFriendList::updateRequestCancel() {
-    DDON_STUB("uGUICaplinkFriendList::updateRequestCancel")
-    /* stub */
+void uGUICaplinkFriendList::updateRequestCancel() {
+    enum {
+        RNO_DIALOG = 0,
+        RNO_DIALOG_WAIT = 1,
+        RNO_REQ = 2,
+        RNO_REQ_WAIT = 3,
+        RNO_NOTICE = 4,
+        RNO_NOTICE_WAIT = 5,
+        RNO_END = 6
+    };
+    switch (mRnoSubMenu) {
+        case RNO_DIALOG:
+            reqDialog(getGMDMsg(93, 0), mName.ptr(), nullptr, 0);
+            mRnoSubMenu = RNO_DIALOG_WAIT;
+            break;
+        case RNO_DIALOG_WAIT: {
+            s32 result = updateDialog();
+            if (result == 0) {
+                mRnoSubMenu = RNO_REQ;
+            } else if (result == 1) {
+                mRnoSubMenu = RNO_END;
+            }
+            break;
+        }
+        case RNO_REQ:
+            sCaplinkManager::getInstance()->friendEntryCancel(mUniqueId.ptr());
+            mRnoSubMenu = RNO_REQ_WAIT;
+            break;
+        case RNO_REQ_WAIT:
+            switch (sCaplinkManager::getInstance()->mFriendEntryCancelAns.getStatus()) {
+                case 2:
+                    mRnoSubMenu = RNO_NOTICE;
+                    break;
+                case 0:
+                case 3:
+                    mRnoSubMenu = RNO_END;
+                    break;
+            }
+            break;
+        case RNO_NOTICE:
+            reqNotice(getGMDMsg(94, 0), mName.ptr(), nullptr);
+            mRnoSubMenu = RNO_NOTICE_WAIT;
+            break;
+        case RNO_NOTICE_WAIT:
+            if (isEndNotice()) {
+                mSubResult = SUB_RESULT_SUCCESS;
+                mRnoSubMenu = RNO_END;
+            }
+            break;
+        default: {
+            clearString();
+            const bool isInit = mSubResult == SUB_RESULT_SUCCESS;
+            setTopFlow(isInit);
+            break;
+        }
+    }
 }
 
 __attribute__((weak)) void uGUICaplinkFriendList::initReceiveConsent() {
@@ -767,44 +1367,1284 @@ __attribute__((weak)) void uGUICaplinkFriendList::initReceiveConsent() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUICaplinkFriendList::updateReceiveConsent() {
-    DDON_STUB("uGUICaplinkFriendList::updateReceiveConsent")
-    /* stub */
+void uGUICaplinkFriendList::updateReceiveConsent() {
+    enum {
+        RNO_DIALOG = 0,
+        RNO_DIALOG_WAIT = 1,
+        RNO_REQ = 2,
+        RNO_REQ_WAIT = 3,
+        RNO_UPDATE_REQ = 4,
+        RNO_UPDATE_REQ_WAIT = 5,
+        RNO_NOTICE = 6,
+        RNO_NOTICE_WAIT = 7,
+        RNO_END = 8,
+    };
+    switch (mRnoSubMenu) {
+        case RNO_DIALOG:
+            reqMessageDialog(getGMDMsg(181, 0), mMessage.ptr(), getGMDMsg(182, 0), mName.ptr(),
+                static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 1),
+                static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 2), false);
+            mRnoSubMenu = RNO_DIALOG_WAIT;
+            break;
+        case RNO_DIALOG_WAIT:
+            switch (updateMessageDialog()) {
+                case 0:
+                    mRnoSubMenu = RNO_REQ;
+                    break;
+                case 1:
+                    mRnoSubMenu = RNO_END;
+                    break;
+            }
+            break;
+        case RNO_REQ:
+            sCaplinkManager::getInstance()->friendEntryReply(mUniqueId.ptr(), 1);
+            mRnoSubMenu = RNO_REQ_WAIT;
+            break;
+        case RNO_REQ_WAIT:
+            switch (sCaplinkManager::getInstance()->mFriendEntryReplyAns.getStatus()) {
+                case nCaplink::ContextListener::STATUS_FINISH:
+                    sCaplinkManager::getInstance()->deleteFriendRecvData(mUniqueId.ptr());
+                    mRnoSubMenu = RNO_UPDATE_REQ;
+                    break;
+                case nCaplink::ContextListener::STATUS_NONE:
+                case nCaplink::ContextListener::STATUS_ERROR:
+                    mRnoSubMenu = RNO_END;
+                    break;
+            }
+            break;
+        case RNO_UPDATE_REQ:
+            sCaplinkManager::getInstance()->reqFriendListUpdate(true);
+            mRnoSubMenu = RNO_UPDATE_REQ_WAIT;
+            break;
+        case RNO_UPDATE_REQ_WAIT:
+            if (sCaplinkManager::getInstance()->isCompleteRequest()) {
+                mRnoSubMenu = RNO_NOTICE;
+            }
+            break;
+        case RNO_NOTICE:
+            reqNotice(getGMDMsg(201, 0), mName.ptr(), nullptr);
+            mRnoSubMenu = RNO_NOTICE_WAIT;
+            break;
+        case RNO_NOTICE_WAIT:
+            if (isEndNotice()) {
+                mSubResult = SUB_RESULT_SUCCESS;
+                mRnoSubMenu = RNO_END;
+            }
+            break;
+        default: {
+            clearString();
+            const bool isInit = mSubResult == SUB_RESULT_SUCCESS;
+            setTopFlow(isInit);
+            break;
+        }
+    }
 }
 
-__attribute__((weak)) void uGUICaplinkFriendList::initReceiveDelete() {
-    DDON_STUB("uGUICaplinkFriendList::initReceiveDelete")
-    /* stub */
+void uGUICaplinkFriendList::initReceiveDelete() {
+    MT_CTSTR t0 = getUniqueId();
+    if (t0 == mUniqueId.ptr()) {
+        MT_CTSTR t3 = getNickName();
+        if (t3 == mName.ptr()) {
+            mRnoSubMenu = 0;
+        } else {
+            if (mName.value != nullptr) {
+                if (sceAtomicAdd32Relaxed(&mName.value->ref, -1) == 1) {
+                    (MtString::mpAllocator)->memFree(static_cast<void*>(mName.value));
+                }
+                mName.value = nullptr;
+            }
+            if (t3 != nullptr) {
+                size_t t4 = strlen(t3);
+                if (static_cast<unsigned int>(t4) != 0) {
+                    void* t5 = (MtString::mpAllocator)->memAlloc((t4 & 0xFFFFFFFFul) + 12ul, 16u);
+                    mName.value = static_cast<MtString::STRING*>(t5);
+                    mName.value->ref = 1;
+                    mName.value->length = static_cast<unsigned int>(t4);
+                    strcpy(reinterpret_cast<char*>(mName.value->str), t3);
+                    mRnoSubMenu = 0;
+                } else {
+                    mName.value = nullptr;
+                    mRnoSubMenu = 0;
+                }
+            } else {
+                mName.value = nullptr;
+                mRnoSubMenu = 0;
+            }
+        }
+    } else {
+        if (mUniqueId.value == nullptr) {
+            if (t0 == nullptr) {
+                mUniqueId.value = nullptr;
+                MT_CTSTR t3 = getNickName();
+                if (t3 == mName.ptr()) {
+                    mRnoSubMenu = 0;
+                } else {
+                    if (mName.value != nullptr) {
+                        if (sceAtomicAdd32Relaxed(&mName.value->ref, -1) == 1) {
+                            (MtString::mpAllocator)->memFree(static_cast<void*>(mName.value));
+                        }
+                        mName.value = nullptr;
+                    }
+                    if (t3 != nullptr) {
+                        size_t t4 = strlen(t3);
+                        if (static_cast<unsigned int>(t4) != 0) {
+                            void* t5 = (MtString::mpAllocator)->memAlloc((t4 & 0xFFFFFFFFul) + 12ul, 16u);
+                            mName.value = static_cast<MtString::STRING*>(t5);
+                            mName.value->ref = 1;
+                            mName.value->length = static_cast<unsigned int>(t4);
+                            strcpy(reinterpret_cast<char*>(mName.value->str), t3);
+                            mRnoSubMenu = 0;
+                        } else {
+                            mName.value = nullptr;
+                            mRnoSubMenu = 0;
+                        }
+                    } else {
+                        mName.value = nullptr;
+                        mRnoSubMenu = 0;
+                    }
+                }
+            } else {
+                size_t t1 = strlen(t0);
+                if (static_cast<unsigned int>(t1) != 0) {
+                    void* t2 = (MtString::mpAllocator)->memAlloc((t1 & 0xFFFFFFFFul) + 12ul, 16u);
+                    mUniqueId.value = static_cast<MtString::STRING*>(t2);
+                    mUniqueId.value->ref = 1;
+                    mUniqueId.value->length = static_cast<unsigned int>(t1);
+                    strcpy(reinterpret_cast<char*>(mUniqueId.value->str), t0);
+                    MT_CTSTR t3 = getNickName();
+                    if (t3 == mName.ptr()) {
+                        mRnoSubMenu = 0;
+                    } else {
+                        if (mName.value != nullptr) {
+                            if (sceAtomicAdd32Relaxed(&mName.value->ref, -1) == 1) {
+                                (MtString::mpAllocator)->memFree(static_cast<void*>(mName.value));
+                            }
+                            mName.value = nullptr;
+                        }
+                        if (t3 != nullptr) {
+                            size_t t4 = strlen(t3);
+                            if (static_cast<unsigned int>(t4) != 0) {
+                                void* t5 = (MtString::mpAllocator)->memAlloc((t4 & 0xFFFFFFFFul) + 12ul, 16u);
+                                mName.value = static_cast<MtString::STRING*>(t5);
+                                mName.value->ref = 1;
+                                mName.value->length = static_cast<unsigned int>(t4);
+                                strcpy(reinterpret_cast<char*>(mName.value->str), t3);
+                                mRnoSubMenu = 0;
+                            } else {
+                                mName.value = nullptr;
+                                mRnoSubMenu = 0;
+                            }
+                        } else {
+                            mName.value = nullptr;
+                            mRnoSubMenu = 0;
+                        }
+                    }
+                } else {
+                    mUniqueId.value = nullptr;
+                    MT_CTSTR t3 = getNickName();
+                    if (t3 == mName.ptr()) {
+                        mRnoSubMenu = 0;
+                    } else {
+                        if (mName.value != nullptr) {
+                            if (sceAtomicAdd32Relaxed(&mName.value->ref, -1) == 1) {
+                                (MtString::mpAllocator)->memFree(static_cast<void*>(mName.value));
+                            }
+                            mName.value = nullptr;
+                        }
+                        if (t3 != nullptr) {
+                            size_t t4 = strlen(t3);
+                            if (static_cast<unsigned int>(t4) != 0) {
+                                void* t5 = (MtString::mpAllocator)->memAlloc((t4 & 0xFFFFFFFFul) + 12ul, 16u);
+                                mName.value = static_cast<MtString::STRING*>(t5);
+                                mName.value->ref = 1;
+                                mName.value->length = static_cast<unsigned int>(t4);
+                                strcpy(reinterpret_cast<char*>(mName.value->str), t3);
+                                mRnoSubMenu = 0;
+                            } else {
+                                mName.value = nullptr;
+                                mRnoSubMenu = 0;
+                            }
+                        } else {
+                            mName.value = nullptr;
+                            mRnoSubMenu = 0;
+                        }
+                    }
+                }
+            }
+        } else {
+            if (sceAtomicAdd32Relaxed(&mUniqueId.value->ref, -1) != 1) {
+                mUniqueId.value = nullptr;
+                if (t0 != nullptr) {
+                    size_t t1 = strlen(t0);
+                    if (static_cast<unsigned int>(t1) != 0) {
+                        void* t2 = (MtString::mpAllocator)->memAlloc((t1 & 0xFFFFFFFFul) + 12ul, 16u);
+                        mUniqueId.value = static_cast<MtString::STRING*>(t2);
+                        mUniqueId.value->ref = 1;
+                        mUniqueId.value->length = static_cast<unsigned int>(t1);
+                        strcpy(reinterpret_cast<char*>(mUniqueId.value->str), t0);
+                        MT_CTSTR t3 = getNickName();
+                        if (t3 == mName.ptr()) {
+                            mRnoSubMenu = 0;
+                        } else {
+                            if (mName.value != nullptr) {
+                                if (sceAtomicAdd32Relaxed(&mName.value->ref, -1) == 1) {
+                                    (MtString::mpAllocator)->memFree(static_cast<void*>(mName.value));
+                                }
+                                mName.value = nullptr;
+                            }
+                            if (t3 != nullptr) {
+                                size_t t4 = strlen(t3);
+                                if (static_cast<unsigned int>(t4) != 0) {
+                                    void* t5 = (MtString::mpAllocator)->memAlloc((t4 & 0xFFFFFFFFul) + 12ul, 16u);
+                                    mName.value = static_cast<MtString::STRING*>(t5);
+                                    mName.value->ref = 1;
+                                    mName.value->length = static_cast<unsigned int>(t4);
+                                    strcpy(reinterpret_cast<char*>(mName.value->str), t3);
+                                    mRnoSubMenu = 0;
+                                } else {
+                                    mName.value = nullptr;
+                                    mRnoSubMenu = 0;
+                                }
+                            } else {
+                                mName.value = nullptr;
+                                mRnoSubMenu = 0;
+                            }
+                        }
+                    } else {
+                        mUniqueId.value = nullptr;
+                        MT_CTSTR t3 = getNickName();
+                        if (t3 != mName.ptr()) {
+                            if (mName.value != nullptr) {
+                                if (sceAtomicAdd32Relaxed(&mName.value->ref, -1) == 1) {
+                                    (MtString::mpAllocator)->memFree(static_cast<void*>(mName.value));
+                                }
+                                mName.value = nullptr;
+                            }
+                            if (t3 != nullptr) {
+                                size_t t4 = strlen(t3);
+                                if (static_cast<unsigned int>(t4) != 0) {
+                                    void* t5 = (MtString::mpAllocator)->memAlloc((t4 & 0xFFFFFFFFul) + 12ul, 16u);
+                                    mName.value = static_cast<MtString::STRING*>(t5);
+                                    mName.value->ref = 1;
+                                    mName.value->length = static_cast<unsigned int>(t4);
+                                    strcpy(reinterpret_cast<char*>(mName.value->str), t3);
+                                    mRnoSubMenu = 0;
+                                } else {
+                                    mName.value = nullptr;
+                                    mRnoSubMenu = 0;
+                                }
+                            } else {
+                                mName.value = nullptr;
+                                mRnoSubMenu = 0;
+                            }
+                        } else {
+                            mRnoSubMenu = 0;
+                        }
+                    }
+                } else {
+                    mUniqueId.value = nullptr;
+                    MT_CTSTR t3 = getNickName();
+                    if (t3 != mName.ptr()) {
+                        if (mName.value != nullptr) {
+                            if (sceAtomicAdd32Relaxed(&mName.value->ref, -1) == 1) {
+                                (MtString::mpAllocator)->memFree(static_cast<void*>(mName.value));
+                            }
+                            mName.value = nullptr;
+                        }
+                        if (t3 != nullptr) {
+                            size_t t4 = strlen(t3);
+                            if (static_cast<unsigned int>(t4) != 0) {
+                                void* t5 = (MtString::mpAllocator)->memAlloc((t4 & 0xFFFFFFFFul) + 12ul, 16u);
+                                mName.value = static_cast<MtString::STRING*>(t5);
+                                mName.value->ref = 1;
+                                mName.value->length = static_cast<unsigned int>(t4);
+                                strcpy(reinterpret_cast<char*>(mName.value->str), t3);
+                                mRnoSubMenu = 0;
+                            } else {
+                                mName.value = nullptr;
+                                mRnoSubMenu = 0;
+                            }
+                        } else {
+                            mName.value = nullptr;
+                            mRnoSubMenu = 0;
+                        }
+                    } else {
+                        mRnoSubMenu = 0;
+                    }
+                }
+            } else {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(mUniqueId.value));
+                mUniqueId.value = nullptr;
+                if (t0 != nullptr) {
+                    size_t t1 = strlen(t0);
+                    if (static_cast<unsigned int>(t1) != 0) {
+                        void* t2 = (MtString::mpAllocator)->memAlloc((t1 & 0xFFFFFFFFul) + 12ul, 16u);
+                        mUniqueId.value = static_cast<MtString::STRING*>(t2);
+                        mUniqueId.value->ref = 1;
+                        mUniqueId.value->length = static_cast<unsigned int>(t1);
+                        strcpy(reinterpret_cast<char*>(mUniqueId.value->str), t0);
+                        MT_CTSTR t3 = getNickName();
+                        if (t3 == mName.ptr()) {
+                            mRnoSubMenu = 0;
+                        } else {
+                            if (mName.value != nullptr) {
+                                if (sceAtomicAdd32Relaxed(&mName.value->ref, -1) == 1) {
+                                    (MtString::mpAllocator)->memFree(static_cast<void*>(mName.value));
+                                }
+                                mName.value = nullptr;
+                            }
+                            if (t3 != nullptr) {
+                                size_t t4 = strlen(t3);
+                                if (static_cast<unsigned int>(t4) != 0) {
+                                    void* t5 = (MtString::mpAllocator)->memAlloc((t4 & 0xFFFFFFFFul) + 12ul, 16u);
+                                    mName.value = static_cast<MtString::STRING*>(t5);
+                                    mName.value->ref = 1;
+                                    mName.value->length = static_cast<unsigned int>(t4);
+                                    strcpy(reinterpret_cast<char*>(mName.value->str), t3);
+                                    mRnoSubMenu = 0;
+                                } else {
+                                    mName.value = nullptr;
+                                    mRnoSubMenu = 0;
+                                }
+                            } else {
+                                mName.value = nullptr;
+                                mRnoSubMenu = 0;
+                            }
+                        }
+                    } else {
+                        mUniqueId.value = nullptr;
+                        MT_CTSTR t3 = getNickName();
+                        if (t3 == mName.ptr()) {
+                            mRnoSubMenu = 0;
+                        } else {
+                            if (mName.value != nullptr) {
+                                if (sceAtomicAdd32Relaxed(&mName.value->ref, -1) == 1) {
+                                    (MtString::mpAllocator)->memFree(static_cast<void*>(mName.value));
+                                }
+                                mName.value = nullptr;
+                            }
+                            if (t3 != nullptr) {
+                                size_t t4 = strlen(t3);
+                                if (static_cast<unsigned int>(t4) != 0) {
+                                    void* t5 = (MtString::mpAllocator)->memAlloc((t4 & 0xFFFFFFFFul) + 12ul, 16u);
+                                    mName.value = static_cast<MtString::STRING*>(t5);
+                                    mName.value->ref = 1;
+                                    mName.value->length = static_cast<unsigned int>(t4);
+                                    strcpy(reinterpret_cast<char*>(mName.value->str), t3);
+                                    mRnoSubMenu = 0;
+                                } else {
+                                    mName.value = nullptr;
+                                    mRnoSubMenu = 0;
+                                }
+                            } else {
+                                mName.value = nullptr;
+                                mRnoSubMenu = 0;
+                            }
+                        }
+                    }
+                } else {
+                    mUniqueId.value = nullptr;
+                    MT_CTSTR t3 = getNickName();
+                    if (t3 != mName.ptr()) {
+                        if (mName.value != nullptr) {
+                            if (sceAtomicAdd32Relaxed(&mName.value->ref, -1) == 1) {
+                                (MtString::mpAllocator)->memFree(static_cast<void*>(mName.value));
+                            }
+                            mName.value = nullptr;
+                        }
+                        if (t3 != nullptr) {
+                            size_t t4 = strlen(t3);
+                            if (static_cast<unsigned int>(t4) != 0) {
+                                void* t5 = (MtString::mpAllocator)->memAlloc((t4 & 0xFFFFFFFFul) + 12ul, 16u);
+                                mName.value = static_cast<MtString::STRING*>(t5);
+                                mName.value->ref = 1;
+                                mName.value->length = static_cast<unsigned int>(t4);
+                                strcpy(reinterpret_cast<char*>(mName.value->str), t3);
+                                mRnoSubMenu = 0;
+                            } else {
+                                mName.value = nullptr;
+                                mRnoSubMenu = 0;
+                            }
+                        } else {
+                            mName.value = nullptr;
+                            mRnoSubMenu = 0;
+                        }
+                    } else {
+                        mRnoSubMenu = 0;
+                    }
+                }
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void uGUICaplinkFriendList::updateReceiveDelete() {
-    DDON_STUB("uGUICaplinkFriendList::updateReceiveDelete")
-    /* stub */
+void uGUICaplinkFriendList::updateReceiveDelete() {
+    enum {
+        RNO_DIALOG = 0,
+        RNO_DIALOG_WAIT = 1,
+        RNO_REQ = 2,
+        RNO_REQ_WAIT = 3,
+        RNO_NOTICE = 4,
+        RNO_NOTICE_WAIT = 5,
+        RNO_END = 6
+    };
+    switch (mRnoSubMenu) {
+        case RNO_DIALOG:
+            reqDialog(getGMDMsg(97, 0), mName.ptr(), nullptr, 0);
+            mRnoSubMenu = RNO_DIALOG_WAIT;
+            break;
+        case RNO_DIALOG_WAIT: {
+            s32 result = updateDialog();
+            if (result == 0) {
+                mRnoSubMenu = RNO_REQ;
+            } else if (result == 1) {
+                mRnoSubMenu = RNO_END;
+            }
+            break;
+        }
+        case RNO_REQ:
+            sCaplinkManager::getInstance()->friendEntryReply(mUniqueId.ptr(), 2);
+            mRnoSubMenu = RNO_REQ_WAIT;
+            break;
+        case RNO_REQ_WAIT:
+            switch (sCaplinkManager::getInstance()->mFriendEntryReplyAns.getStatus()) {
+                case 2:
+                    sCaplinkManager::getInstance()->deleteFriendRecvData(mUniqueId.ptr());
+                    mRnoSubMenu = RNO_NOTICE;
+                    break;
+                case 0:
+                case 3:
+                    mRnoSubMenu = RNO_END;
+                    break;
+            }
+            break;
+        case RNO_NOTICE:
+            reqNotice(getGMDMsg(98, 0), mName.ptr(), nullptr);
+            mRnoSubMenu = RNO_NOTICE_WAIT;
+            break;
+        case RNO_NOTICE_WAIT:
+            if (isEndNotice()) {
+                mSubResult = SUB_RESULT_SUCCESS;
+                mRnoSubMenu = RNO_END;
+            }
+            break;
+        default: {
+            clearString();
+            const bool isInit = mSubResult == SUB_RESULT_SUCCESS;
+            setTopFlow(isInit);
+            break;
+        }
+    }
 }
 
-__attribute__((weak)) void uGUICaplinkFriendList::initReceiveInvisible() {
-    DDON_STUB("uGUICaplinkFriendList::initReceiveInvisible")
-    /* stub */
+void uGUICaplinkFriendList::initReceiveInvisible() {
+    MT_CTSTR t0 = getUniqueId();
+    if (t0 == mUniqueId.ptr()) {
+        MT_CTSTR t3 = getNickName();
+        if (t3 == mName.ptr()) {
+            mRnoSubMenu = 0;
+        } else {
+            if (mName.value != nullptr) {
+                if (sceAtomicAdd32Relaxed(&mName.value->ref, -1) == 1) {
+                    (MtString::mpAllocator)->memFree(static_cast<void*>(mName.value));
+                }
+                mName.value = nullptr;
+            }
+            if (t3 != nullptr) {
+                size_t t4 = strlen(t3);
+                if (static_cast<unsigned int>(t4) != 0) {
+                    void* t5 = (MtString::mpAllocator)->memAlloc((t4 & 0xFFFFFFFFul) + 12ul, 16u);
+                    mName.value = static_cast<MtString::STRING*>(t5);
+                    mName.value->ref = 1;
+                    mName.value->length = static_cast<unsigned int>(t4);
+                    strcpy(reinterpret_cast<char*>(mName.value->str), t3);
+                    mRnoSubMenu = 0;
+                } else {
+                    mName.value = nullptr;
+                    mRnoSubMenu = 0;
+                }
+            } else {
+                mName.value = nullptr;
+                mRnoSubMenu = 0;
+            }
+        }
+    } else {
+        if (mUniqueId.value == nullptr) {
+            if (t0 == nullptr) {
+                mUniqueId.value = nullptr;
+                MT_CTSTR t3 = getNickName();
+                if (t3 == mName.ptr()) {
+                    mRnoSubMenu = 0;
+                } else {
+                    if (mName.value != nullptr) {
+                        if (sceAtomicAdd32Relaxed(&mName.value->ref, -1) == 1) {
+                            (MtString::mpAllocator)->memFree(static_cast<void*>(mName.value));
+                        }
+                        mName.value = nullptr;
+                    }
+                    if (t3 != nullptr) {
+                        size_t t4 = strlen(t3);
+                        if (static_cast<unsigned int>(t4) != 0) {
+                            void* t5 = (MtString::mpAllocator)->memAlloc((t4 & 0xFFFFFFFFul) + 12ul, 16u);
+                            mName.value = static_cast<MtString::STRING*>(t5);
+                            mName.value->ref = 1;
+                            mName.value->length = static_cast<unsigned int>(t4);
+                            strcpy(reinterpret_cast<char*>(mName.value->str), t3);
+                            mRnoSubMenu = 0;
+                        } else {
+                            mName.value = nullptr;
+                            mRnoSubMenu = 0;
+                        }
+                    } else {
+                        mName.value = nullptr;
+                        mRnoSubMenu = 0;
+                    }
+                }
+            } else {
+                size_t t1 = strlen(t0);
+                if (static_cast<unsigned int>(t1) != 0) {
+                    void* t2 = (MtString::mpAllocator)->memAlloc((t1 & 0xFFFFFFFFul) + 12ul, 16u);
+                    mUniqueId.value = static_cast<MtString::STRING*>(t2);
+                    mUniqueId.value->ref = 1;
+                    mUniqueId.value->length = static_cast<unsigned int>(t1);
+                    strcpy(reinterpret_cast<char*>(mUniqueId.value->str), t0);
+                    MT_CTSTR t3 = getNickName();
+                    if (t3 == mName.ptr()) {
+                        mRnoSubMenu = 0;
+                    } else {
+                        if (mName.value != nullptr) {
+                            if (sceAtomicAdd32Relaxed(&mName.value->ref, -1) == 1) {
+                                (MtString::mpAllocator)->memFree(static_cast<void*>(mName.value));
+                            }
+                            mName.value = nullptr;
+                        }
+                        if (t3 != nullptr) {
+                            size_t t4 = strlen(t3);
+                            if (static_cast<unsigned int>(t4) != 0) {
+                                void* t5 = (MtString::mpAllocator)->memAlloc((t4 & 0xFFFFFFFFul) + 12ul, 16u);
+                                mName.value = static_cast<MtString::STRING*>(t5);
+                                mName.value->ref = 1;
+                                mName.value->length = static_cast<unsigned int>(t4);
+                                strcpy(reinterpret_cast<char*>(mName.value->str), t3);
+                                mRnoSubMenu = 0;
+                            } else {
+                                mName.value = nullptr;
+                                mRnoSubMenu = 0;
+                            }
+                        } else {
+                            mName.value = nullptr;
+                            mRnoSubMenu = 0;
+                        }
+                    }
+                } else {
+                    mUniqueId.value = nullptr;
+                    MT_CTSTR t3 = getNickName();
+                    if (t3 == mName.ptr()) {
+                        mRnoSubMenu = 0;
+                    } else {
+                        if (mName.value != nullptr) {
+                            if (sceAtomicAdd32Relaxed(&mName.value->ref, -1) == 1) {
+                                (MtString::mpAllocator)->memFree(static_cast<void*>(mName.value));
+                            }
+                            mName.value = nullptr;
+                        }
+                        if (t3 != nullptr) {
+                            size_t t4 = strlen(t3);
+                            if (static_cast<unsigned int>(t4) != 0) {
+                                void* t5 = (MtString::mpAllocator)->memAlloc((t4 & 0xFFFFFFFFul) + 12ul, 16u);
+                                mName.value = static_cast<MtString::STRING*>(t5);
+                                mName.value->ref = 1;
+                                mName.value->length = static_cast<unsigned int>(t4);
+                                strcpy(reinterpret_cast<char*>(mName.value->str), t3);
+                                mRnoSubMenu = 0;
+                            } else {
+                                mName.value = nullptr;
+                                mRnoSubMenu = 0;
+                            }
+                        } else {
+                            mName.value = nullptr;
+                            mRnoSubMenu = 0;
+                        }
+                    }
+                }
+            }
+        } else {
+            if (sceAtomicAdd32Relaxed(&mUniqueId.value->ref, -1) != 1) {
+                mUniqueId.value = nullptr;
+                if (t0 != nullptr) {
+                    size_t t1 = strlen(t0);
+                    if (static_cast<unsigned int>(t1) != 0) {
+                        void* t2 = (MtString::mpAllocator)->memAlloc((t1 & 0xFFFFFFFFul) + 12ul, 16u);
+                        mUniqueId.value = static_cast<MtString::STRING*>(t2);
+                        mUniqueId.value->ref = 1;
+                        mUniqueId.value->length = static_cast<unsigned int>(t1);
+                        strcpy(reinterpret_cast<char*>(mUniqueId.value->str), t0);
+                        MT_CTSTR t3 = getNickName();
+                        if (t3 == mName.ptr()) {
+                            mRnoSubMenu = 0;
+                        } else {
+                            if (mName.value != nullptr) {
+                                if (sceAtomicAdd32Relaxed(&mName.value->ref, -1) == 1) {
+                                    (MtString::mpAllocator)->memFree(static_cast<void*>(mName.value));
+                                }
+                                mName.value = nullptr;
+                            }
+                            if (t3 != nullptr) {
+                                size_t t4 = strlen(t3);
+                                if (static_cast<unsigned int>(t4) != 0) {
+                                    void* t5 = (MtString::mpAllocator)->memAlloc((t4 & 0xFFFFFFFFul) + 12ul, 16u);
+                                    mName.value = static_cast<MtString::STRING*>(t5);
+                                    mName.value->ref = 1;
+                                    mName.value->length = static_cast<unsigned int>(t4);
+                                    strcpy(reinterpret_cast<char*>(mName.value->str), t3);
+                                    mRnoSubMenu = 0;
+                                } else {
+                                    mName.value = nullptr;
+                                    mRnoSubMenu = 0;
+                                }
+                            } else {
+                                mName.value = nullptr;
+                                mRnoSubMenu = 0;
+                            }
+                        }
+                    } else {
+                        mUniqueId.value = nullptr;
+                        MT_CTSTR t3 = getNickName();
+                        if (t3 != mName.ptr()) {
+                            if (mName.value != nullptr) {
+                                if (sceAtomicAdd32Relaxed(&mName.value->ref, -1) == 1) {
+                                    (MtString::mpAllocator)->memFree(static_cast<void*>(mName.value));
+                                }
+                                mName.value = nullptr;
+                            }
+                            if (t3 != nullptr) {
+                                size_t t4 = strlen(t3);
+                                if (static_cast<unsigned int>(t4) != 0) {
+                                    void* t5 = (MtString::mpAllocator)->memAlloc((t4 & 0xFFFFFFFFul) + 12ul, 16u);
+                                    mName.value = static_cast<MtString::STRING*>(t5);
+                                    mName.value->ref = 1;
+                                    mName.value->length = static_cast<unsigned int>(t4);
+                                    strcpy(reinterpret_cast<char*>(mName.value->str), t3);
+                                    mRnoSubMenu = 0;
+                                } else {
+                                    mName.value = nullptr;
+                                    mRnoSubMenu = 0;
+                                }
+                            } else {
+                                mName.value = nullptr;
+                                mRnoSubMenu = 0;
+                            }
+                        } else {
+                            mRnoSubMenu = 0;
+                        }
+                    }
+                } else {
+                    mUniqueId.value = nullptr;
+                    MT_CTSTR t3 = getNickName();
+                    if (t3 != mName.ptr()) {
+                        if (mName.value != nullptr) {
+                            if (sceAtomicAdd32Relaxed(&mName.value->ref, -1) == 1) {
+                                (MtString::mpAllocator)->memFree(static_cast<void*>(mName.value));
+                            }
+                            mName.value = nullptr;
+                        }
+                        if (t3 != nullptr) {
+                            size_t t4 = strlen(t3);
+                            if (static_cast<unsigned int>(t4) != 0) {
+                                void* t5 = (MtString::mpAllocator)->memAlloc((t4 & 0xFFFFFFFFul) + 12ul, 16u);
+                                mName.value = static_cast<MtString::STRING*>(t5);
+                                mName.value->ref = 1;
+                                mName.value->length = static_cast<unsigned int>(t4);
+                                strcpy(reinterpret_cast<char*>(mName.value->str), t3);
+                                mRnoSubMenu = 0;
+                            } else {
+                                mName.value = nullptr;
+                                mRnoSubMenu = 0;
+                            }
+                        } else {
+                            mName.value = nullptr;
+                            mRnoSubMenu = 0;
+                        }
+                    } else {
+                        mRnoSubMenu = 0;
+                    }
+                }
+            } else {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(mUniqueId.value));
+                mUniqueId.value = nullptr;
+                if (t0 != nullptr) {
+                    size_t t1 = strlen(t0);
+                    if (static_cast<unsigned int>(t1) != 0) {
+                        void* t2 = (MtString::mpAllocator)->memAlloc((t1 & 0xFFFFFFFFul) + 12ul, 16u);
+                        mUniqueId.value = static_cast<MtString::STRING*>(t2);
+                        mUniqueId.value->ref = 1;
+                        mUniqueId.value->length = static_cast<unsigned int>(t1);
+                        strcpy(reinterpret_cast<char*>(mUniqueId.value->str), t0);
+                        MT_CTSTR t3 = getNickName();
+                        if (t3 == mName.ptr()) {
+                            mRnoSubMenu = 0;
+                        } else {
+                            if (mName.value != nullptr) {
+                                if (sceAtomicAdd32Relaxed(&mName.value->ref, -1) == 1) {
+                                    (MtString::mpAllocator)->memFree(static_cast<void*>(mName.value));
+                                }
+                                mName.value = nullptr;
+                            }
+                            if (t3 != nullptr) {
+                                size_t t4 = strlen(t3);
+                                if (static_cast<unsigned int>(t4) != 0) {
+                                    void* t5 = (MtString::mpAllocator)->memAlloc((t4 & 0xFFFFFFFFul) + 12ul, 16u);
+                                    mName.value = static_cast<MtString::STRING*>(t5);
+                                    mName.value->ref = 1;
+                                    mName.value->length = static_cast<unsigned int>(t4);
+                                    strcpy(reinterpret_cast<char*>(mName.value->str), t3);
+                                    mRnoSubMenu = 0;
+                                } else {
+                                    mName.value = nullptr;
+                                    mRnoSubMenu = 0;
+                                }
+                            } else {
+                                mName.value = nullptr;
+                                mRnoSubMenu = 0;
+                            }
+                        }
+                    } else {
+                        mUniqueId.value = nullptr;
+                        MT_CTSTR t3 = getNickName();
+                        if (t3 == mName.ptr()) {
+                            mRnoSubMenu = 0;
+                        } else {
+                            if (mName.value != nullptr) {
+                                if (sceAtomicAdd32Relaxed(&mName.value->ref, -1) == 1) {
+                                    (MtString::mpAllocator)->memFree(static_cast<void*>(mName.value));
+                                }
+                                mName.value = nullptr;
+                            }
+                            if (t3 != nullptr) {
+                                size_t t4 = strlen(t3);
+                                if (static_cast<unsigned int>(t4) != 0) {
+                                    void* t5 = (MtString::mpAllocator)->memAlloc((t4 & 0xFFFFFFFFul) + 12ul, 16u);
+                                    mName.value = static_cast<MtString::STRING*>(t5);
+                                    mName.value->ref = 1;
+                                    mName.value->length = static_cast<unsigned int>(t4);
+                                    strcpy(reinterpret_cast<char*>(mName.value->str), t3);
+                                    mRnoSubMenu = 0;
+                                } else {
+                                    mName.value = nullptr;
+                                    mRnoSubMenu = 0;
+                                }
+                            } else {
+                                mName.value = nullptr;
+                                mRnoSubMenu = 0;
+                            }
+                        }
+                    }
+                } else {
+                    mUniqueId.value = nullptr;
+                    MT_CTSTR t3 = getNickName();
+                    if (t3 != mName.ptr()) {
+                        if (mName.value != nullptr) {
+                            if (sceAtomicAdd32Relaxed(&mName.value->ref, -1) == 1) {
+                                (MtString::mpAllocator)->memFree(static_cast<void*>(mName.value));
+                            }
+                            mName.value = nullptr;
+                        }
+                        if (t3 != nullptr) {
+                            size_t t4 = strlen(t3);
+                            if (static_cast<unsigned int>(t4) != 0) {
+                                void* t5 = (MtString::mpAllocator)->memAlloc((t4 & 0xFFFFFFFFul) + 12ul, 16u);
+                                mName.value = static_cast<MtString::STRING*>(t5);
+                                mName.value->ref = 1;
+                                mName.value->length = static_cast<unsigned int>(t4);
+                                strcpy(reinterpret_cast<char*>(mName.value->str), t3);
+                                mRnoSubMenu = 0;
+                            } else {
+                                mName.value = nullptr;
+                                mRnoSubMenu = 0;
+                            }
+                        } else {
+                            mName.value = nullptr;
+                            mRnoSubMenu = 0;
+                        }
+                    } else {
+                        mRnoSubMenu = 0;
+                    }
+                }
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void uGUICaplinkFriendList::updateReceiveInvisible() {
-    DDON_STUB("uGUICaplinkFriendList::updateReceiveInvisible")
-    /* stub */
+void uGUICaplinkFriendList::updateReceiveInvisible() {
+    enum {
+        RNO_DIALOG = 0,
+        RNO_DIALOG_WAIT = 1,
+        RNO_REQ = 2,
+        RNO_REQ_WAIT = 3,
+        RNO_NOTICE = 4,
+        RNO_NOTICE_WAIT = 5,
+        RNO_END = 6,
+    };
+    switch (mRnoSubMenu) {
+        case RNO_DIALOG:
+            reqDialog(getGMDMsg(99, 0), mName.ptr(), nullptr, 0);
+            mRnoSubMenu = RNO_DIALOG_WAIT;
+            break;
+        case RNO_DIALOG_WAIT:
+            switch (updateDialog()) {
+                case 0:
+                    mRnoSubMenu = RNO_REQ;
+                    break;
+                case 1:
+                    mRnoSubMenu = RNO_END;
+                    break;
+            }
+            break;
+        case RNO_REQ:
+            sCaplinkManager::getInstance()->friendEntryReply(mUniqueId.ptr(), 3);
+            mRnoSubMenu = RNO_REQ_WAIT;
+            break;
+        case RNO_REQ_WAIT:
+            switch (sCaplinkManager::getInstance()->mFriendEntryReplyAns.getStatus()) {
+                case nCaplink::ContextListener::STATUS_FINISH:
+                    sCaplinkManager::getInstance()->deleteFriendRecvData(mUniqueId.ptr());
+                    mRnoSubMenu = RNO_NOTICE;
+                    break;
+                case nCaplink::ContextListener::STATUS_NONE:
+                case nCaplink::ContextListener::STATUS_ERROR:
+                    mRnoSubMenu = RNO_END;
+                    break;
+            }
+            break;
+        case RNO_NOTICE:
+            reqNotice(getGMDMsg(100, 0), mName.ptr(), nullptr);
+            mRnoSubMenu = RNO_NOTICE_WAIT;
+            break;
+        case RNO_NOTICE_WAIT:
+            if (isEndNotice()) {
+                mSubResult = SUB_RESULT_SUCCESS;
+                mRnoSubMenu = RNO_END;
+            }
+            break;
+        default: {
+            clearString();
+            const bool isInit = mSubResult == SUB_RESULT_SUCCESS;
+            setTopFlow(isInit);
+            break;
+        }
+    }
 }
 
-__attribute__((weak)) void uGUICaplinkFriendList::initIgnoreCancel() {
-    DDON_STUB("uGUICaplinkFriendList::initIgnoreCancel")
-    /* stub */
+void uGUICaplinkFriendList::initIgnoreCancel() {
+    MT_CTSTR t0 = getUniqueId();
+    if (t0 == mUniqueId.ptr()) {
+        MT_CTSTR t3 = getNickName();
+        if (t3 == mName.ptr()) {
+            mRnoSubMenu = 0;
+        } else {
+            if (mName.value != nullptr) {
+                if (sceAtomicAdd32Relaxed(&mName.value->ref, -1) == 1) {
+                    (MtString::mpAllocator)->memFree(static_cast<void*>(mName.value));
+                }
+                mName.value = nullptr;
+            }
+            if (t3 != nullptr) {
+                size_t t4 = strlen(t3);
+                if (static_cast<unsigned int>(t4) != 0) {
+                    void* t5 = (MtString::mpAllocator)->memAlloc((t4 & 0xFFFFFFFFul) + 12ul, 16u);
+                    mName.value = static_cast<MtString::STRING*>(t5);
+                    mName.value->ref = 1;
+                    mName.value->length = static_cast<unsigned int>(t4);
+                    strcpy(reinterpret_cast<char*>(mName.value->str), t3);
+                    mRnoSubMenu = 0;
+                } else {
+                    mName.value = nullptr;
+                    mRnoSubMenu = 0;
+                }
+            } else {
+                mName.value = nullptr;
+                mRnoSubMenu = 0;
+            }
+        }
+    } else {
+        if (mUniqueId.value == nullptr) {
+            if (t0 == nullptr) {
+                mUniqueId.value = nullptr;
+                MT_CTSTR t3 = getNickName();
+                if (t3 == mName.ptr()) {
+                    mRnoSubMenu = 0;
+                } else {
+                    if (mName.value != nullptr) {
+                        if (sceAtomicAdd32Relaxed(&mName.value->ref, -1) == 1) {
+                            (MtString::mpAllocator)->memFree(static_cast<void*>(mName.value));
+                        }
+                        mName.value = nullptr;
+                    }
+                    if (t3 != nullptr) {
+                        size_t t4 = strlen(t3);
+                        if (static_cast<unsigned int>(t4) != 0) {
+                            void* t5 = (MtString::mpAllocator)->memAlloc((t4 & 0xFFFFFFFFul) + 12ul, 16u);
+                            mName.value = static_cast<MtString::STRING*>(t5);
+                            mName.value->ref = 1;
+                            mName.value->length = static_cast<unsigned int>(t4);
+                            strcpy(reinterpret_cast<char*>(mName.value->str), t3);
+                            mRnoSubMenu = 0;
+                        } else {
+                            mName.value = nullptr;
+                            mRnoSubMenu = 0;
+                        }
+                    } else {
+                        mName.value = nullptr;
+                        mRnoSubMenu = 0;
+                    }
+                }
+            } else {
+                size_t t1 = strlen(t0);
+                if (static_cast<unsigned int>(t1) != 0) {
+                    void* t2 = (MtString::mpAllocator)->memAlloc((t1 & 0xFFFFFFFFul) + 12ul, 16u);
+                    mUniqueId.value = static_cast<MtString::STRING*>(t2);
+                    mUniqueId.value->ref = 1;
+                    mUniqueId.value->length = static_cast<unsigned int>(t1);
+                    strcpy(reinterpret_cast<char*>(mUniqueId.value->str), t0);
+                    MT_CTSTR t3 = getNickName();
+                    if (t3 == mName.ptr()) {
+                        mRnoSubMenu = 0;
+                    } else {
+                        if (mName.value != nullptr) {
+                            if (sceAtomicAdd32Relaxed(&mName.value->ref, -1) == 1) {
+                                (MtString::mpAllocator)->memFree(static_cast<void*>(mName.value));
+                            }
+                            mName.value = nullptr;
+                        }
+                        if (t3 != nullptr) {
+                            size_t t4 = strlen(t3);
+                            if (static_cast<unsigned int>(t4) != 0) {
+                                void* t5 = (MtString::mpAllocator)->memAlloc((t4 & 0xFFFFFFFFul) + 12ul, 16u);
+                                mName.value = static_cast<MtString::STRING*>(t5);
+                                mName.value->ref = 1;
+                                mName.value->length = static_cast<unsigned int>(t4);
+                                strcpy(reinterpret_cast<char*>(mName.value->str), t3);
+                                mRnoSubMenu = 0;
+                            } else {
+                                mName.value = nullptr;
+                                mRnoSubMenu = 0;
+                            }
+                        } else {
+                            mName.value = nullptr;
+                            mRnoSubMenu = 0;
+                        }
+                    }
+                } else {
+                    mUniqueId.value = nullptr;
+                    MT_CTSTR t3 = getNickName();
+                    if (t3 == mName.ptr()) {
+                        mRnoSubMenu = 0;
+                    } else {
+                        if (mName.value != nullptr) {
+                            if (sceAtomicAdd32Relaxed(&mName.value->ref, -1) == 1) {
+                                (MtString::mpAllocator)->memFree(static_cast<void*>(mName.value));
+                            }
+                            mName.value = nullptr;
+                        }
+                        if (t3 != nullptr) {
+                            size_t t4 = strlen(t3);
+                            if (static_cast<unsigned int>(t4) != 0) {
+                                void* t5 = (MtString::mpAllocator)->memAlloc((t4 & 0xFFFFFFFFul) + 12ul, 16u);
+                                mName.value = static_cast<MtString::STRING*>(t5);
+                                mName.value->ref = 1;
+                                mName.value->length = static_cast<unsigned int>(t4);
+                                strcpy(reinterpret_cast<char*>(mName.value->str), t3);
+                                mRnoSubMenu = 0;
+                            } else {
+                                mName.value = nullptr;
+                                mRnoSubMenu = 0;
+                            }
+                        } else {
+                            mName.value = nullptr;
+                            mRnoSubMenu = 0;
+                        }
+                    }
+                }
+            }
+        } else {
+            if (sceAtomicAdd32Relaxed(&mUniqueId.value->ref, -1) != 1) {
+                mUniqueId.value = nullptr;
+                if (t0 != nullptr) {
+                    size_t t1 = strlen(t0);
+                    if (static_cast<unsigned int>(t1) != 0) {
+                        void* t2 = (MtString::mpAllocator)->memAlloc((t1 & 0xFFFFFFFFul) + 12ul, 16u);
+                        mUniqueId.value = static_cast<MtString::STRING*>(t2);
+                        mUniqueId.value->ref = 1;
+                        mUniqueId.value->length = static_cast<unsigned int>(t1);
+                        strcpy(reinterpret_cast<char*>(mUniqueId.value->str), t0);
+                        MT_CTSTR t3 = getNickName();
+                        if (t3 == mName.ptr()) {
+                            mRnoSubMenu = 0;
+                        } else {
+                            if (mName.value != nullptr) {
+                                if (sceAtomicAdd32Relaxed(&mName.value->ref, -1) == 1) {
+                                    (MtString::mpAllocator)->memFree(static_cast<void*>(mName.value));
+                                }
+                                mName.value = nullptr;
+                            }
+                            if (t3 != nullptr) {
+                                size_t t4 = strlen(t3);
+                                if (static_cast<unsigned int>(t4) != 0) {
+                                    void* t5 = (MtString::mpAllocator)->memAlloc((t4 & 0xFFFFFFFFul) + 12ul, 16u);
+                                    mName.value = static_cast<MtString::STRING*>(t5);
+                                    mName.value->ref = 1;
+                                    mName.value->length = static_cast<unsigned int>(t4);
+                                    strcpy(reinterpret_cast<char*>(mName.value->str), t3);
+                                    mRnoSubMenu = 0;
+                                } else {
+                                    mName.value = nullptr;
+                                    mRnoSubMenu = 0;
+                                }
+                            } else {
+                                mName.value = nullptr;
+                                mRnoSubMenu = 0;
+                            }
+                        }
+                    } else {
+                        mUniqueId.value = nullptr;
+                        MT_CTSTR t3 = getNickName();
+                        if (t3 != mName.ptr()) {
+                            if (mName.value != nullptr) {
+                                if (sceAtomicAdd32Relaxed(&mName.value->ref, -1) == 1) {
+                                    (MtString::mpAllocator)->memFree(static_cast<void*>(mName.value));
+                                }
+                                mName.value = nullptr;
+                            }
+                            if (t3 != nullptr) {
+                                size_t t4 = strlen(t3);
+                                if (static_cast<unsigned int>(t4) != 0) {
+                                    void* t5 = (MtString::mpAllocator)->memAlloc((t4 & 0xFFFFFFFFul) + 12ul, 16u);
+                                    mName.value = static_cast<MtString::STRING*>(t5);
+                                    mName.value->ref = 1;
+                                    mName.value->length = static_cast<unsigned int>(t4);
+                                    strcpy(reinterpret_cast<char*>(mName.value->str), t3);
+                                    mRnoSubMenu = 0;
+                                } else {
+                                    mName.value = nullptr;
+                                    mRnoSubMenu = 0;
+                                }
+                            } else {
+                                mName.value = nullptr;
+                                mRnoSubMenu = 0;
+                            }
+                        } else {
+                            mRnoSubMenu = 0;
+                        }
+                    }
+                } else {
+                    mUniqueId.value = nullptr;
+                    MT_CTSTR t3 = getNickName();
+                    if (t3 != mName.ptr()) {
+                        if (mName.value != nullptr) {
+                            if (sceAtomicAdd32Relaxed(&mName.value->ref, -1) == 1) {
+                                (MtString::mpAllocator)->memFree(static_cast<void*>(mName.value));
+                            }
+                            mName.value = nullptr;
+                        }
+                        if (t3 != nullptr) {
+                            size_t t4 = strlen(t3);
+                            if (static_cast<unsigned int>(t4) != 0) {
+                                void* t5 = (MtString::mpAllocator)->memAlloc((t4 & 0xFFFFFFFFul) + 12ul, 16u);
+                                mName.value = static_cast<MtString::STRING*>(t5);
+                                mName.value->ref = 1;
+                                mName.value->length = static_cast<unsigned int>(t4);
+                                strcpy(reinterpret_cast<char*>(mName.value->str), t3);
+                                mRnoSubMenu = 0;
+                            } else {
+                                mName.value = nullptr;
+                                mRnoSubMenu = 0;
+                            }
+                        } else {
+                            mName.value = nullptr;
+                            mRnoSubMenu = 0;
+                        }
+                    } else {
+                        mRnoSubMenu = 0;
+                    }
+                }
+            } else {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(mUniqueId.value));
+                mUniqueId.value = nullptr;
+                if (t0 != nullptr) {
+                    size_t t1 = strlen(t0);
+                    if (static_cast<unsigned int>(t1) != 0) {
+                        void* t2 = (MtString::mpAllocator)->memAlloc((t1 & 0xFFFFFFFFul) + 12ul, 16u);
+                        mUniqueId.value = static_cast<MtString::STRING*>(t2);
+                        mUniqueId.value->ref = 1;
+                        mUniqueId.value->length = static_cast<unsigned int>(t1);
+                        strcpy(reinterpret_cast<char*>(mUniqueId.value->str), t0);
+                        MT_CTSTR t3 = getNickName();
+                        if (t3 == mName.ptr()) {
+                            mRnoSubMenu = 0;
+                        } else {
+                            if (mName.value != nullptr) {
+                                if (sceAtomicAdd32Relaxed(&mName.value->ref, -1) == 1) {
+                                    (MtString::mpAllocator)->memFree(static_cast<void*>(mName.value));
+                                }
+                                mName.value = nullptr;
+                            }
+                            if (t3 != nullptr) {
+                                size_t t4 = strlen(t3);
+                                if (static_cast<unsigned int>(t4) != 0) {
+                                    void* t5 = (MtString::mpAllocator)->memAlloc((t4 & 0xFFFFFFFFul) + 12ul, 16u);
+                                    mName.value = static_cast<MtString::STRING*>(t5);
+                                    mName.value->ref = 1;
+                                    mName.value->length = static_cast<unsigned int>(t4);
+                                    strcpy(reinterpret_cast<char*>(mName.value->str), t3);
+                                    mRnoSubMenu = 0;
+                                } else {
+                                    mName.value = nullptr;
+                                    mRnoSubMenu = 0;
+                                }
+                            } else {
+                                mName.value = nullptr;
+                                mRnoSubMenu = 0;
+                            }
+                        }
+                    } else {
+                        mUniqueId.value = nullptr;
+                        MT_CTSTR t3 = getNickName();
+                        if (t3 == mName.ptr()) {
+                            mRnoSubMenu = 0;
+                        } else {
+                            if (mName.value != nullptr) {
+                                if (sceAtomicAdd32Relaxed(&mName.value->ref, -1) == 1) {
+                                    (MtString::mpAllocator)->memFree(static_cast<void*>(mName.value));
+                                }
+                                mName.value = nullptr;
+                            }
+                            if (t3 != nullptr) {
+                                size_t t4 = strlen(t3);
+                                if (static_cast<unsigned int>(t4) != 0) {
+                                    void* t5 = (MtString::mpAllocator)->memAlloc((t4 & 0xFFFFFFFFul) + 12ul, 16u);
+                                    mName.value = static_cast<MtString::STRING*>(t5);
+                                    mName.value->ref = 1;
+                                    mName.value->length = static_cast<unsigned int>(t4);
+                                    strcpy(reinterpret_cast<char*>(mName.value->str), t3);
+                                    mRnoSubMenu = 0;
+                                } else {
+                                    mName.value = nullptr;
+                                    mRnoSubMenu = 0;
+                                }
+                            } else {
+                                mName.value = nullptr;
+                                mRnoSubMenu = 0;
+                            }
+                        }
+                    }
+                } else {
+                    mUniqueId.value = nullptr;
+                    MT_CTSTR t3 = getNickName();
+                    if (t3 != mName.ptr()) {
+                        if (mName.value != nullptr) {
+                            if (sceAtomicAdd32Relaxed(&mName.value->ref, -1) == 1) {
+                                (MtString::mpAllocator)->memFree(static_cast<void*>(mName.value));
+                            }
+                            mName.value = nullptr;
+                        }
+                        if (t3 != nullptr) {
+                            size_t t4 = strlen(t3);
+                            if (static_cast<unsigned int>(t4) != 0) {
+                                void* t5 = (MtString::mpAllocator)->memAlloc((t4 & 0xFFFFFFFFul) + 12ul, 16u);
+                                mName.value = static_cast<MtString::STRING*>(t5);
+                                mName.value->ref = 1;
+                                mName.value->length = static_cast<unsigned int>(t4);
+                                strcpy(reinterpret_cast<char*>(mName.value->str), t3);
+                                mRnoSubMenu = 0;
+                            } else {
+                                mName.value = nullptr;
+                                mRnoSubMenu = 0;
+                            }
+                        } else {
+                            mName.value = nullptr;
+                            mRnoSubMenu = 0;
+                        }
+                    } else {
+                        mRnoSubMenu = 0;
+                    }
+                }
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void uGUICaplinkFriendList::updateIgnoreCancel() {
-    DDON_STUB("uGUICaplinkFriendList::updateIgnoreCancel")
-    /* stub */
+void uGUICaplinkFriendList::updateIgnoreCancel() {
+    enum {
+        RNO_DIALOG = 0,
+        RNO_DIALOG_WAIT = 1,
+        RNO_REQ = 2,
+        RNO_REQ_WAIT = 3,
+        RNO_UPDATE = 4,
+        RNO_UPDATE_WAIT = 5,
+        RNO_NOTICE = 6,
+        RNO_NOTICE_WAIT = 7,
+        RNO_END = 8,
+    };
+    switch (mRnoSubMenu) {
+        case RNO_DIALOG:
+            reqDialog(getGMDMsg(101, 0), mName.ptr(), nullptr, 0);
+            mRnoSubMenu = RNO_DIALOG_WAIT;
+            break;
+        case RNO_DIALOG_WAIT:
+            switch (updateDialog()) {
+                case 0:
+                    mRnoSubMenu = RNO_REQ;
+                    break;
+                case 1:
+                    mRnoSubMenu = RNO_END;
+                    break;
+            }
+            break;
+        case RNO_REQ:
+            sCaplinkManager::getInstance()->userIgnoreRemove(mUniqueId.ptr());
+            mRnoSubMenu = RNO_REQ_WAIT;
+            break;
+        case RNO_REQ_WAIT:
+            switch (sCaplinkManager::getInstance()->mUserIgnoreRemoveAns.getStatus()) {
+                case nCaplink::ContextListener::STATUS_FINISH:
+                    mRnoSubMenu = RNO_UPDATE;
+                    break;
+                case nCaplink::ContextListener::STATUS_NONE:
+                case nCaplink::ContextListener::STATUS_ERROR:
+                    mRnoSubMenu = RNO_END;
+                    break;
+            }
+            break;
+        case RNO_UPDATE:
+            sCaplinkManager::getInstance()->reqFriendRecvUpdate(true);
+            mRnoSubMenu = RNO_UPDATE_WAIT;
+            break;
+        case RNO_UPDATE_WAIT:
+            if (sCaplinkManager::getInstance()->isCompleteRequest()) {
+                mRnoSubMenu = RNO_NOTICE;
+            }
+            break;
+        case RNO_NOTICE:
+            reqNotice(getGMDMsg(102, 0), mName.ptr(), nullptr);
+            mRnoSubMenu = RNO_NOTICE_WAIT;
+            break;
+        case RNO_NOTICE_WAIT:
+            if (isEndNotice()) {
+                mSubResult = SUB_RESULT_SUCCESS;
+                mRnoSubMenu = RNO_END;
+            }
+            break;
+        default: {
+            clearString();
+            const bool isInit = mSubResult == SUB_RESULT_SUCCESS;
+            setTopFlow(isInit);
+            break;
+        }
+    }
 }
 
-__attribute__((weak)) void uGUICaplinkFriendList::returnFlow() {
-    DDON_STUB("uGUICaplinkFriendList::returnFlow")
-    /* stub */
+void uGUICaplinkFriendList::returnFlow() {
+    setTopFlow(false);
 }
 
 void uGUICaplinkFriendList::returnEnd() {
@@ -816,8 +2656,7 @@ __attribute__((weak)) void uGUICaplinkFriendList::eventDecide() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUICaplinkFriendList::eventAdjustPage() {
-    // Approximate from the ELF
+void uGUICaplinkFriendList::eventAdjustPage() {
     if (mpPageCtrl != nullptr) {
         mMain.mPage.mNum = mpPageCtrl->getCurrentPos();
     } else {
@@ -858,7 +2697,7 @@ __attribute__((weak)) void uGUICaplinkFriendList::eventAdjustPage() {
     }
 }
 
-__attribute__((weak)) void uGUICaplinkFriendList::eventAdjustTab() {
+void uGUICaplinkFriendList::eventAdjustTab() {
     if (mpListCtrl != nullptr) {
         mpListCtrl->setCurrentPos(0, false);
     }
@@ -961,14 +2800,11 @@ inline uGUICaplinkFriendList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_
 
 uGUICaplinkFriendList::MyDTI uGUICaplinkFriendList::DTI("uGUICaplinkFriendList", &::uGUICaplinkMenuBase::DTI, 6832ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUICaplinkFriendList::MyDTI::newInstance() const {
-    DDON_STUB("uGUICaplinkFriendList::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUICaplinkFriendList::MyDTI::newInstance() const {
+    return new (16u) uGUICaplinkFriendList;
 }
 
-uGUICaplinkFriendList::stMain::stMain() {
-    DDON_STUB("uGUICaplinkFriendList::stMain::stMain")
-    /* stub */
+uGUICaplinkFriendList::stMain::stMain() : mpInstNullPointer(nullptr), mpObjMsgTitle(nullptr), mpObjMsgTitleSub(nullptr), mpObjMsgName(nullptr), mpObjMsgPass(nullptr), mpObjMsgStatus(nullptr), mpObjMsgDate(nullptr), mpObjMsgContent(nullptr), mpObjMsgNotice(nullptr), mpObjMsgNum(nullptr), mpObjMsgSort(nullptr) {
 }
 
 const MtDTI& uGUICaplinkFriendList::cIndex::getDTI() const {
@@ -979,9 +2815,8 @@ inline uGUICaplinkFriendList::cIndex::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* p
 
 uGUICaplinkFriendList::cIndex::MyDTI uGUICaplinkFriendList::cIndex::DTI("uGUICaplinkFriendList::cIndex", &::cUIObject::DTI, 64ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUICaplinkFriendList::cIndex::MyDTI::newInstance() const {
-    DDON_STUB("uGUICaplinkFriendList::cIndex::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUICaplinkFriendList::cIndex::MyDTI::newInstance() const {
+    return new (16u) uGUICaplinkFriendList::cIndex(0);
 }
 
 template MtTypedArray<uGUICaplinkFriendList::cIndex>::~MtTypedArray();

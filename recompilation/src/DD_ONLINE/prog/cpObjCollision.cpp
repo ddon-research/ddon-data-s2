@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include <ymath.h>
 #include "cpObjCollision.h"
 #include "../../MT/MtAllocator.h"
@@ -32,7 +33,10 @@
 #include "cpWorkRate.h"
 #include "../../XFramework/nCollisionNode.h"
 #include "../../generated/shared/nDDOMath.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nObjCollision.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rAttackParam.h"
 #include "rCollGeom.h"
 #include "rCollIndex.h"
@@ -102,7 +106,7 @@ void cHitInfo::setAttackParam(const cAttackParam* pAttackParam) {
 
 uDDOModel* cHitInfo::getAttackerUnitPtr() const {
     if (mpAtkModel != nullptr) {
-        if ((mpAtkModel->mUnitId & 32u) != 0) {
+        if (mpAtkModel->mIsShlBase) {
             return static_cast<uShlBase*>(mpAtkModel)->getOwner();
         } else {
             return mpAtkModel;
@@ -113,17 +117,12 @@ uDDOModel* cHitInfo::getAttackerUnitPtr() const {
 }
 
 bool cHitInfo::isAttackerShl() const {
-    // Approximate from the ELF
     if (mpAtkModel != nullptr) {
         return static_cast<bool>(static_cast<unsigned long>(static_cast<unsigned char>(mpAtkModel->mUnitId) & 32) >> 5);
     } else {
         return false;
     }
 }
-
-inline cHitInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cHitInfo::MyDTI cHitInfo::DTI("cHitInfo", &::MtObject::DTI, 1792ul, 0u, 0u);
 
 MtObject* cHitInfo::MyDTI::newInstance() const {
     return new (16u) cHitInfo;
@@ -234,7 +233,6 @@ void cModelList::add_unsafe(uDDOModel* pModel) {
 }
 
 void cModelList::remove_unsafe(uDDOModel* pModel) {
-    // Approximate from the ELF
     u32 v0_0 = mModelList.mLength;
     if (v0_0 != 0) {
         MtObject* * v0_1 = mModelList.getBuffer();
@@ -254,7 +252,6 @@ void cModelList::remove_unsafe(uDDOModel* pModel) {
 }
 
 bool cModelList::find_unsafe(uDDOModel* pModel) {
-    // Approximate from the ELF
     if (mModelList.mLength != 0) {
         u32 i = 0;
         do {
@@ -268,7 +265,6 @@ bool cModelList::find_unsafe(uDDOModel* pModel) {
 }
 
 bool cModelList::isEmpty_unsafe() {
-    // Approximate from the ELF
     u32 v0_1 = mModelList.mLength;
     bool b0_0;
     if (v0_1 == 0) {
@@ -307,13 +303,8 @@ void cModelList::clear_unsafe() {
     }
 }
 
-inline cModelList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cModelList::MyDTI cModelList::DTI("cModelList", &::MtObject::DTI, 40ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cModelList::MyDTI::newInstance() const {
-    DDON_STUB("cModelList::MyDTI::newInstance")
-    return nullptr;
+MtObject* cModelList::MyDTI::newInstance() const {
+    return new (16u) cModelList;
 }
 
 const MtDTI& cpObjCollisionBase::getDTI() const {
@@ -338,7 +329,6 @@ void cpObjCollisionBase::setResource(rObjCollision* pRes, u32 bank) {
 }
 
 void cpObjCollisionBase::setAttackParam(rAttackParam* pRes, u32 bank) {
-    // Approximate from the ELF
     if (bank <= 15u) {
         if (mpAttackParam[bank] != nullptr) {
             sObjCollision::getInstance()->releaseAttackParamTable(mpAttackParam[bank]);
@@ -389,9 +379,74 @@ __attribute__((weak)) const cHitGeom* cpObjCollisionBase::findClosest(const MtVe
     return nullptr;
 }
 
-__attribute__((weak)) const cHitGeom* cpObjCollisionBase::findIntersect(const MtLineSegment& sg, u32 attr, MtVector3& ResultHitPos, MtVector3& ResultHitNormal) {
-    DDON_STUB("cpObjCollisionBase::findIntersect")
-    return nullptr;
+const cHitGeom* cpObjCollisionBase::findIntersect(const MtLineSegment& sg, u32 attr, MtVector3& ResultHitPos, MtVector3& ResultHitNormal) {
+    const cHitGeom* pClosestGeom = nullptr;
+    if (mpModel == nullptr) {
+        return pClosestGeom;
+    }
+    const cHitGeom* pGeom;
+    MtVector3 tmp_cpos, tmp_normal;
+    f32 MinDist = 3.40282347e+38f;
+    f32 dist;
+    ResultHitPos = sg.p1;
+    cGeomIterator itr;
+    for (itr.begin(this, 0); !itr.isEnd(); itr.next()) {
+        pGeom = itr.getGeom();
+        if (pGeom == nullptr || pGeom->mpNode == nullptr) {
+            continue;
+        }
+        if (!pGeom->mIsActive) {
+            continue;
+        }
+        u32 CollAttr = mpModel->replaceCollisionAttr(pGeom->mpNode->mpCollNode->getAttr(), pGeom->mpNode->mpCollNode);
+        if (attr != 0 && (CollAttr & attr) == 0) {
+            continue;
+        }
+        if (pGeom->mpSrcGeom == nullptr) {
+            continue;
+        }
+        switch (pGeom->mpSrcGeom->mShape) {
+        case 0: {
+            const MtSphere* pSphere = pGeom->getSphere();
+            if (pSphere != nullptr) {
+                f32 line_t;
+                MtContact ContactSG;
+                MtContact ContactGeom;
+                bool isHit = MtCollision::find(sg, *pSphere, &line_t, &ContactSG, &ContactGeom);
+                if (isHit) {
+                    dist = (sg.p0 - ContactGeom.pos).lengthSq();
+                    if (dist < MinDist) {
+                        ResultHitPos = ContactGeom.pos;
+                        ResultHitNormal = ContactGeom.normal;
+                        MinDist = dist;
+                        pClosestGeom = pGeom;
+                    }
+                }
+            }
+            break;
+        }
+        case 1: {
+            const MtCapsule* pCapsule = pGeom->getCapsule();
+            if (pCapsule != nullptr) {
+                f32 line_t;
+                MtContact ContactSG;
+                MtContact ContactGeom;
+                bool isHit = MtCollision::find(sg, *pCapsule, &line_t, &ContactSG, &ContactGeom);
+                if (isHit) {
+                    dist = (sg.p0 - ContactGeom.pos).lengthSq();
+                    if (dist < MinDist) {
+                        ResultHitPos = ContactGeom.pos;
+                        ResultHitNormal = ContactGeom.normal;
+                        MinDist = dist;
+                        pClosestGeom = pGeom;
+                    }
+                }
+            }
+            break;
+        }
+        }
+    }
+    return pClosestGeom;
 }
 
 __attribute__((weak)) bool cpObjCollisionBase::findIntersect(const MtSphere& sphere, u32 attr, MtTypedArray<cHitGeom>& result) {
@@ -404,14 +459,159 @@ __attribute__((weak)) bool cpObjCollisionBase::findIntersect(const MtCapsule& ca
     return {};
 }
 
-__attribute__((weak)) const cHitGeom* cpObjCollisionBase::getGeom(u16 NodeIndex, u16 GeomIndex) {
-    DDON_STUB("cpObjCollisionBase::getGeom")
+const cHitGeom* cpObjCollisionBase::getGeom(u16 NodeIndex, u16 GeomIndex) {
+    cGeomIterator itr;
+    for (itr.begin(this, 0); !itr.isEnd(); itr.next()) {
+        const cHitGeom* pGeom = itr.getGeom();
+        if (pGeom != nullptr) {
+            if (pGeom->mpSrcNode != nullptr && pGeom->mpSrcNode->mIndex == NodeIndex && pGeom->mpSrcGeom != nullptr && pGeom->mpSrcGeom->mIndex == GeomIndex) {
+                return pGeom;
+            }
+        }
+    }
     return nullptr;
 }
 
-__attribute__((weak)) void cpObjCollisionBase::calcHitPos(cObjHitCache* pCache, MtVector3& HitPos, MtVector3& HitNormal) {
-    DDON_STUB("cpObjCollisionBase::calcHitPos")
-    /* stub */
+void cpObjCollisionBase::calcHitPos(cObjHitCache* pCache, MtVector3& HitPos, MtVector3& HitNormal) {
+    if (pCache == nullptr) {
+        return;
+    }
+    if (pCache->mpAtkModel == nullptr) {
+        return;
+    }
+    if (pCache->mpAtkNode == nullptr) {
+        return;
+    }
+    if (pCache->mpDfdNode == nullptr) {
+        return;
+    }
+    if (pCache->mpAtkGeom == nullptr) {
+        return;
+    }
+    if (pCache->mpDfdGeom == nullptr) {
+        return;
+    }
+    if (pCache->mpAtkGeom->mpSrcGeom == nullptr) {
+        return;
+    }
+    if (pCache->mpDfdGeom->mpSrcGeom == nullptr) {
+        return;
+    }
+    if (pCache->mpAtkNode->getAttackParam() == nullptr) {
+        return;
+    }
+    uDDOModel* pAtkModel = pCache->mpAtkModel;
+    uDDOModel* pDfdModel = pCache->mpDfdModel;
+    const cAttackParam* pAttackParam = pCache->mpAtkNode->getAttackParam();
+    cHitGeom* pAtkGeom = pCache->mpAtkGeom;
+    cHitGeom* pDfdGeom = pCache->mpDfdGeom;
+    HitPos = MtVector3::Zero;
+    HitNormal = MtVector3::AxisX;
+    const MtSphere* pAtkSphere = nullptr;
+    const MtSphere* pDfdSphere = nullptr;
+    const MtCapsule* pAtkCapsule = nullptr;
+    const MtCapsule* pDfdCapsule = nullptr;
+    const MtOBB* pDfdOBB = nullptr;
+    MtContact AtkContact;
+    MtContact DfdContact;
+    u32 AtkGeomType = pAtkGeom->mpSrcGeom->mShape;
+    u32 DfdGeomType = pDfdGeom->mpSrcGeom->mShape;
+    switch (AtkGeomType) {
+    case 0:
+        if (pAtkGeom->isInterpolate()) {
+            pAtkCapsule = pAtkGeom->getInterpolateCapsule();
+            AtkGeomType = 1;
+        } else {
+            pAtkSphere = pAtkGeom->getSphere();
+        }
+        break;
+    case 1:
+        pAtkCapsule = pAtkGeom->getCapsule();
+        break;
+    case 2:
+        return;
+    }
+    switch (DfdGeomType) {
+    case 0:
+        if (pDfdGeom->isInterpolate()) {
+            pDfdCapsule = pDfdGeom->getInterpolateCapsule();
+            DfdGeomType = 1;
+        } else {
+            pDfdSphere = pDfdGeom->getSphere();
+        }
+        break;
+    case 1:
+        pDfdCapsule = pDfdGeom->getCapsule();
+        break;
+    case 2:
+        pDfdOBB = pDfdGeom->getOBB();
+        break;
+    }
+    if (AtkGeomType == 0 && DfdGeomType == 0) {
+        if (pAtkSphere != nullptr && pDfdSphere != nullptr) {
+            nDDOMath::closest(pAtkModel->getWorldPos(), *pDfdSphere, HitPos, HitNormal);
+            MtCollision::closest(*pAtkSphere, *pDfdSphere, &AtkContact, &DfdContact);
+            HitPos = DfdContact.pos;
+            HitNormal = pAtkModel->getWorldPos() - pDfdModel->getWorldPos();
+        }
+    } else if (AtkGeomType == 0 && DfdGeomType == 1) {
+        if (pAtkSphere != nullptr && pDfdCapsule != nullptr) {
+            nDDOMath::closest(pAtkModel->getWorldPos(), *pDfdCapsule, HitPos, HitNormal);
+            MtCollision::closest(*pAtkSphere, *pDfdCapsule, &AtkContact, &DfdContact);
+            HitPos = DfdContact.pos;
+            HitNormal = pAtkModel->getWorldPos() - pDfdModel->getWorldPos();
+        }
+    } else if (AtkGeomType == 0 && DfdGeomType == 2) {
+        if (pAtkSphere != nullptr && pDfdOBB != nullptr) {
+            MtCollision::closest(*pAtkSphere, *pDfdOBB, &AtkContact, &DfdContact);
+            HitPos = DfdContact.pos;
+            HitNormal = DfdContact.normal;
+        }
+    }
+    if (AtkGeomType == 1 && DfdGeomType == 0) {
+        if (pAtkCapsule != nullptr && pDfdSphere != nullptr) {
+            nDDOMath::closest(pAtkModel->getWorldPos(), *pDfdSphere, HitPos, HitNormal);
+            MtCollision::closest(*pAtkCapsule, *pDfdSphere, &AtkContact, &DfdContact);
+            HitPos = DfdContact.pos;
+            HitNormal = pAtkModel->getWorldPos() - pDfdModel->getWorldPos();
+        }
+    } else if (AtkGeomType == 1 && DfdGeomType == 1) {
+        if (pAtkCapsule != nullptr && pDfdCapsule != nullptr) {
+            nDDOMath::closest(pAtkModel->getWorldPos(), *pDfdCapsule, HitPos, HitNormal);
+            MtCollision::closest(*pAtkCapsule, *pDfdCapsule, &AtkContact, &DfdContact);
+            HitPos = DfdContact.pos;
+            HitNormal = pAtkModel->getWorldPos() - pDfdModel->getWorldPos();
+        }
+    } else if (AtkGeomType == 1 && DfdGeomType == 2) {
+        if (pAtkCapsule != nullptr && pDfdOBB != nullptr) {
+            MtCollision::closest(*pAtkCapsule, *pDfdOBB, &AtkContact, &DfdContact);
+            HitPos = DfdContact.pos;
+            HitNormal = pAtkModel->getWorldPos() - pDfdModel->getWorldPos();
+        }
+    }
+    MtVector3 spDir;
+    if (pAtkModel->isShlBase()) {
+        const uShlBase* pShlBase = static_cast<const uShlBase*>(pAtkModel);
+        spDir = pShlBase->mShlMoveDir;
+    } else {
+        spDir = pAtkModel->getWorldMatrix(-1).m[2];
+    }
+    if (pAtkModel->isShlBase() && (pAttackParam->mDamageFlag & 8) == 0) {
+        HitNormal = -spDir;
+    }
+    if (pAttackParam->mDamageFlag & 2) {
+        HitNormal = -spDir;
+    } else if (pAttackParam->mDamageFlag & 1) {
+        HitNormal = pAtkModel->getWorldPos() - HitPos;
+    }
+    HitNormal = pAtkModel->callbackReplaceHitNormal(HitNormal);
+    HitNormal.y = 0.0f;
+    if (HitNormal.lengthSq() > 1.1920929e-07f) {
+        HitNormal.setLength(1.0f);
+    }
+    MtMatrix DamageAngle;
+    DamageAngle.setRotateY(pAttackParam->mDamageAngle * 0.0174532942f);
+    HitNormal = HitNormal.transformNormal(DamageAngle);
 }
 
 __attribute__((weak)) bool cpObjCollisionBase::isFriendHitAttr(u32 AtkHitGroup, u32 DfdHitGroup) {
@@ -420,7 +620,6 @@ __attribute__((weak)) bool cpObjCollisionBase::isFriendHitAttr(u32 AtkHitGroup, 
 }
 
 void cpObjCollisionBase::allHangedRemove() {
-    // Approximate from the ELF
     u32 v0_8 = mHangedList.mModelList.mLength;
     if (v0_8 != 0) {
         for (u32 i = 0;;) {
@@ -440,20 +639,19 @@ void cpObjCollisionBase::allHangedRemove() {
     }
 }
 
-__attribute__((weak)) void cpObjCollisionBase::setLayerOn(u32 no, bool on) {
-        u64 layer = mLayer;
-        u64 bit = u64(1) << no;
-        if (on) {
-            layer |= bit;
-        } else {
-            layer &= ~bit;
-        }
-        mLayer = layer;
+void cpObjCollisionBase::setLayerOn(u32 no, bool on) {
+    u64 layer = mLayer;
+    u64 bit = u64(1) << no;
+    if (on) {
+        layer |= bit;
+    } else {
+        layer &= ~bit;
+    }
+    mLayer = layer;
 }
 
 bool cpObjCollisionBase::isLayerOn(u32 no) {
-    // Approximate from the ELF
-    return ((static_cast<unsigned long>(mLayer) >> static_cast<unsigned long>(no & 63u)) & 1ul) != 0;
+    return ((mLayer >> (no & 63u)) & 1ul) != 0;
 }
 
 void cpObjCollisionBase::setLayerBit(u64 bit) {
@@ -468,9 +666,10 @@ void cpObjCollisionBase::setBitTableRes(rBitTable* pRes) {
     mBitCtrl.setResource(pRes);
 }
 
-__attribute__((weak)) void cpObjCollisionBase::makeSharedUID() {
-    DDON_STUB("cpObjCollisionBase::makeSharedUID")
-    /* stub */
+void cpObjCollisionBase::makeSharedUID() {
+    for (u32 i = 0; i < 8; ++i) {
+        mSharedUID[i] = makeUID();
+    }
 }
 
 void cpObjCollisionBase::copySharedUID(cpObjCollisionBase* pSrc) {
@@ -487,13 +686,15 @@ void cpObjCollisionBase::copySharedUID(cpObjCollisionBase* pSrc) {
     mSharedUID[7] = pSrc->mSharedUID[7];
 }
 
-__attribute__((weak)) bool cpObjCollisionBase::isAttackHitSub(u32 filter, bool test) {
-    DDON_STUB("cpObjCollisionBase::isAttackHitSub")
-    return {};
+bool cpObjCollisionBase::isAttackHitSub(u32 filter, bool test) {
+    if ((filter & 0xff000000) == 0x01000000) {
+        filter = makeOpponentHitGroupMask(filter);
+    }
+    cHitFlag *pHitFlag = test ? &mHitTestFlag : &mHitFlag;
+    return (pHitFlag->mAttackHit & filter) != 0;
 }
 
 nObjCollision::HIT_GROUP_BIT cpObjCollisionBase::getHitGroupAtk(cHitInfo* pHitInfo) {
-    // Approximate from the ELF
     if (pHitInfo != nullptr) {
         if (pHitInfo->mpAtkModel != nullptr) {
             if (pHitInfo->mpAtkModel->getObjCollisionPtr() != nullptr) {
@@ -505,7 +706,6 @@ nObjCollision::HIT_GROUP_BIT cpObjCollisionBase::getHitGroupAtk(cHitInfo* pHitIn
 }
 
 nObjCollision::HIT_GROUP_BIT cpObjCollisionBase::getHitGroupDfd(cHitInfo* pHitInfo) {
-    // Approximate from the ELF
     if (pHitInfo != nullptr) {
         if (pHitInfo->mpDfdModel != nullptr) {
             if (pHitInfo->mpDfdModel->getObjCollisionPtr() != nullptr) {
@@ -517,7 +717,6 @@ nObjCollision::HIT_GROUP_BIT cpObjCollisionBase::getHitGroupDfd(cHitInfo* pHitIn
 }
 
 nObjCollision::HIT_GROUP_BIT cpObjCollisionBase::getHitGroupAtk(cHitInfoAfter* pHitInfoAfter) {
-    // Approximate from the ELF
     if (pHitInfoAfter != nullptr) {
         if (pHitInfoAfter->mCommonInfo.getAttckerPtr() != nullptr) {
             uDDOModel* t1 = pHitInfoAfter->mCommonInfo.getAttckerPtr();
@@ -537,7 +736,6 @@ nObjCollision::HIT_GROUP_BIT cpObjCollisionBase::getHitGroupAtk(cHitInfoAfter* p
 }
 
 nObjCollision::HIT_GROUP_BIT cpObjCollisionBase::getHitGroupDfd(cHitInfoAfter* pHitInfoAfter) {
-    // Approximate from the ELF
     if (pHitInfoAfter != nullptr) {
         if (pHitInfoAfter->mCommonInfo.mpDfdModel != nullptr) {
             if (pHitInfoAfter->mCommonInfo.mpDfdModel->getObjCollisionPtr() != nullptr) {
@@ -549,8 +747,33 @@ nObjCollision::HIT_GROUP_BIT cpObjCollisionBase::getHitGroupDfd(cHitInfoAfter* p
 }
 
 cpObjCollisionBase::cpObjCollisionBase() {
-    DDON_STUB("cpObjCollisionBase::cpObjCollisionBase")
-    /* stub */
+    mUID = 0;
+    if (sObjCollision::getInstance() != nullptr) {
+        mUID = sObjCollision::getInstance()->createUID();
+    }
+    mNodeUID = 0;
+    for (u32 i = 0; i < 8; ++i) {
+        mSharedUID[i] = 0;
+    }
+    for (u32 i = 0; i < 16; ++i) {
+        mpResource[i] = nullptr;
+        mpAttackParam[i] = nullptr;
+    }
+    mLayer = 0xffffffffffffffffu;
+    initLinkCache();
+    mPush = MtVector3::Zero;
+    for (u32 i = 0; i < 6; ++i) {
+        mDistance[i] = -1.0f;
+        mPushTmp[i] = MtVector3::Zero;
+        mpPushModelTmp[i] = nullptr;
+    }
+    mHitGroup = 9999;
+    mPushGroup = 0;
+    mFlag = 0;
+    mInnerFlag = 0;
+    mpModel = nullptr;
+    mIsMotSeqColNoEntry = false;
+    clearColNodeProgFlag();
 }
 
 __attribute__((noinline)) cpObjCollisionBase::~cpObjCollisionBase() {
@@ -563,17 +786,33 @@ void cpObjCollisionBase::setOwner(MtObject* pOwner) {
     mpModel = static_cast<uDDOModel*>(pOwner);
 }
 
-__attribute__((weak)) void cpObjCollisionBase::setup() {
-    DDON_STUB("cpObjCollisionBase::setup")
-    /* stub */
+void cpObjCollisionBase::setup() {
+    // Approximate from the ELF
+    this->cpComponent::setup();
+    if (mpModel != nullptr) {
+        mpModel->callbackMoveEnd.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpObjCollisionBase::callbackMoveEnd, "");
+        cpRootComponent* pRootComponent = static_cast<cpRootComponent*>(getRootComponent());
+        if (pRootComponent != nullptr) {
+            pRootComponent->compSync.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpObjCollisionBase::compSync, "");
+            pRootComponent->compMoveAfter.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpObjCollisionBase::compMoveAfter, "");
+        }
+    } else {
+        cpRootComponent* pRootComponent = static_cast<cpRootComponent*>(getRootComponent());
+        if (pRootComponent != nullptr) {
+            pRootComponent->compSync.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpObjCollisionBase::compSync, "");
+            pRootComponent->compMoveAfter.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpObjCollisionBase::compMoveAfter, "");
+        }
+    }
 }
 
-__attribute__((weak)) void cpObjCollisionBase::move() {
-    DDON_STUB("cpObjCollisionBase::move")
-    /* stub */
+void cpObjCollisionBase::move() {
+    mInnerFlag = 0;
+    updateCache();
+    updateLinkCache();
+    mPushNodeArray.clear(true);
 }
 
-__attribute__((weak)) void cpObjCollisionBase::kill() {
+void cpObjCollisionBase::kill() {
 }
 
 __attribute__((weak)) void cpObjCollisionBase::updatePtr() {
@@ -600,7 +839,7 @@ void cpObjCollisionBase::update() {
     }
 }
 
-__attribute__((weak)) cHitNode* cpObjCollisionBase::createNodeFromIndex(u32 bank, s32 index, bool MotionSync, u32 ExplicitUID) {
+cHitNode* cpObjCollisionBase::createNodeFromIndex(u32 bank, s32 index, bool MotionSync, u32 ExplicitUID) {
     if (bank >= 16u) {
         return nullptr;
     }
@@ -653,9 +892,36 @@ __attribute__((weak)) cHitNode* cpObjCollisionBase::createNodeFromIndex(u32 bank
     return pNode;
 }
 
-__attribute__((weak)) cHitNode* cpObjCollisionBase::createNode(u32 bank, s32 NodeNo, s32 AttackNo, u32 ExplicitUID) {
-    DDON_STUB("cpObjCollisionBase::createNode")
-    return nullptr;
+cHitNode* cpObjCollisionBase::createNode(u32 bank, s32 NodeNo, s32 AttackNo, u32 ExplicitUID) {
+    if (bank >= 16) {
+        return nullptr;
+    }
+    cHitNode* pNode = nullptr;
+    rObjCollision* pRes = mpResource[bank];
+    if (pRes == nullptr || mpModel == nullptr) {
+        return nullptr;
+    }
+    cCollNode* pCollNode = nullptr;
+    cAttackParam* pAttackParam = nullptr;
+    rAttackParam* pAttackParamRes = nullptr;
+    if (NodeNo >= 0 && pRes->mpCollNode != nullptr && pRes->mpCollNode->getDataNum() != 0) {
+        pCollNode = pRes->mpCollNode->getData(NodeNo);
+    }
+    if (AttackNo >= 0) {
+        if (mpAttackParam[bank] == nullptr) {
+            if (pRes->mpAttackParam != nullptr && pRes->mpAttackParam->getDataNum() != 0) {
+                pAttackParam = pRes->mpAttackParam->getData(AttackNo);
+            }
+            pAttackParamRes = pRes->mpAttackParam;
+        } else {
+            pAttackParam = mpAttackParam[bank]->getData(AttackNo);
+            pAttackParamRes = mpAttackParam[bank];
+        }
+    }
+    if (pCollNode != nullptr) {
+        pNode = createNodeCore(mpResource[bank], pAttackParamRes, pCollNode, pAttackParam, nullptr, false, ExplicitUID);
+    }
+    return pNode;
 }
 
 __attribute__((weak)) cHitNode* cpObjCollisionBase::createNodeCore(rObjCollision* pRes, rAttackParam* pAttackParamRes, cCollNode* pCollNode, cAttackParam* pAttackParam, cCollIndex* pSrcIndex, bool MotionSync, u32 ExplicitUID) {
@@ -663,9 +929,28 @@ __attribute__((weak)) cHitNode* cpObjCollisionBase::createNodeCore(rObjCollision
     return nullptr;
 }
 
-__attribute__((weak)) void cpObjCollisionBase::killNode(u32 bank, u32 index) {
-    DDON_STUB("cpObjCollisionBase::killNode")
-    /* stub */
+void cpObjCollisionBase::killNode(u32 bank, u32 index) {
+    if (bank >= 16) {
+        return;
+    }
+    
+    rObjCollision* pRes = mpResource[bank];
+    if (pRes == nullptr) {
+        return;
+    }
+    
+    cCollIndex* pCollIndex = pRes->mpCollIndex->getData(index);
+    if (pCollIndex == nullptr) {
+        return;
+    }
+    
+    u32 Num = mNodeArray.length();
+    for (u32 i = 0; i < Num; ++i) {
+        cHitNode* pNode = static_cast<cHitNode*>(mNodeArray[i]);
+        if (pNode != nullptr && pNode->mpCollIndex == pCollIndex) {
+            pNode->kill();
+        }
+    }
 }
 
 void cpObjCollisionBase::killNode(cHitNode* pNode) {
@@ -676,12 +961,12 @@ void cpObjCollisionBase::killNode(cHitNode* pNode) {
 }
 
 void cpObjCollisionBase::killNodeAll() {
-    // Approximate from the ELF
     if (mNodeArray.mLength != 0) {
         u32 v0_0 = mNodeArray.mLength;
         for (MtObject* * p0_1 = mNodeArray.mpArray;;) {
-            if ((*p0_1) != nullptr) {
-                *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(*p0_1) + 189) = 1;
+            cHitNode* pNode = static_cast<cHitNode*>(*p0_1);
+            if (pNode != nullptr) {
+                pNode->mKillReq = true;
             }
             if ((v0_0 - 1u) != 0) {
                 v0_0 += 0xFFFFFFFFu;
@@ -693,9 +978,17 @@ void cpObjCollisionBase::killNodeAll() {
     }
 }
 
-__attribute__((weak)) void cpObjCollisionBase::callbackSequenceTrigger(cpSequenceCtrl* pSeqCtrl, u32 page, u32 bit, u16 work) {
-    DDON_STUB("cpObjCollisionBase::callbackSequenceTrigger")
-    /* stub */
+void cpObjCollisionBase::callbackSequenceTrigger(cpSequenceCtrl* pSeqCtrl, u32 page, u32 bit, u16 work) {
+    if (!mIsMotSeqColNoEntry && page == 0 && static_cast<s32>(bit) >= 0 && static_cast<s32>(bit) < 30) {
+        u32 bank = work / 1000;
+        u32 index = work % 1000;
+        if (bank < 16) {
+            rObjCollision* pRes = mpResource[bank];
+            if (pRes != nullptr) {
+                createNodeFromIndex(bank, index, true, 0xffffffff);
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void cpObjCollisionBase::callbackSequenceRelease(cpSequenceCtrl* pSeqCtrl, u32 page, u32 bit, u16 work) {
@@ -704,7 +997,6 @@ __attribute__((weak)) void cpObjCollisionBase::callbackSequenceRelease(cpSequenc
 }
 
 void cpObjCollisionBase::callbackSetMotion(u32 blend, u32 mot_no, f32 hokan, f32 frame, f32 speed, u32 attr) {
-    // Approximate from the ELF
     if (blend == 0) {
         if (mNodeArray.mLength != 0) {
             u32 v0_0 = mNodeArray.mLength;
@@ -750,9 +1042,14 @@ void cpObjCollisionBase::callbackMoveEnd() {
     mHitTestFlag.mDamageHit = 0;
 }
 
-__attribute__((weak)) void cpObjCollisionBase::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    DDON_STUB("cpObjCollisionBase::applyWorldOffset")
-    /* stub */
+void cpObjCollisionBase::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    cGeomIterator itr;
+    for (itr.begin(this, 0); !itr.isEnd(); itr.next()) {
+        cHitGeom* pGeom = itr.getGeom();
+        if (pGeom != nullptr) {
+            pGeom->applyWorldOffset(offset, absolute_offset);
+        }
+    }
 }
 
 __attribute__((weak)) void cpObjCollisionBase::entryNode() {
@@ -766,62 +1063,14 @@ __attribute__((weak)) void cpObjCollisionBase::updateNode() {
 }
 
 void cpObjCollisionBase::deleteNodeAll() {
-    // Approximate from the ELF
-    u32 v0_8 = mNodeArray.mLength;
-    if (v0_8 == 0) {
-        if (mNodeArray.mpArray != nullptr) {
-            MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mNodeArray.mpArray));
-        }
-        mNodeArray.mpArray = nullptr;
-        mNodeArray.mBufsiz = 0;
-        mNodeArray.mLength = 0;
-        return;
-    } else {
-        for (u32 i = 0;;) {
-            if (mNodeArray.mpArray[i] != nullptr) {
-                sAIPawnNotice::getInstance()->reqDelHitNodeNotice(static_cast<cHitNode*>(mNodeArray.mpArray[i]));
-            }
-            if (v0_8 != (i + 1u)) {
-                i = i + 1u;
-            } else {
-                break;
-            }
-        }
-        if (mNodeArray.mLength == 0) {
-            if (mNodeArray.mpArray != nullptr) {
-                MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mNodeArray.mpArray));
-            }
-            mNodeArray.mpArray = nullptr;
-            mNodeArray.mBufsiz = 0;
-            mNodeArray.mLength = 0;
-            return;
-        } else {
-            u32 v3_0 = mNodeArray.mLength;
-            unsigned int i3_3 = 0;
-            u32 v4_0;
-            for (;;) {
-                if (mNodeArray.mpArray[i3_3] == nullptr) {
-                    v4_0 = v3_0;
-                } else {
-                    delete mNodeArray.mpArray[i3_3];
-                    v4_0 = mNodeArray.mLength;
-                }
-                if ((i3_3 + 1u) < v4_0) {
-                    v3_0 = v4_0;
-                    i3_3 += 1u;
-                } else {
-                    break;
-                }
-            }
-            if (mNodeArray.mpArray != nullptr) {
-                MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mNodeArray.mpArray));
-            }
-            mNodeArray.mpArray = nullptr;
-            mNodeArray.mBufsiz = 0;
-            mNodeArray.mLength = 0;
-            return;
+    u32 Num = mNodeArray.length();
+    for (u32 i = 0; i < Num; i++) {
+        cHitNode* pNode = static_cast<cHitNode*>(mNodeArray[i]);
+        if (pNode != nullptr) {
+            sAIPawnNotice::getInstance()->reqDelHitNodeNotice(pNode);
         }
     }
+    mNodeArray.deleteAll(true);
 }
 
 __attribute__((weak)) void cpObjCollisionBase::callbackNodeHit(sCollision::CALLBACK_MODE mode, sCollision::Node* pThisNode, sCollision::Node* pNode, MtContact* pContact, u32 param, sCollision::TriangleInfo* pTriInfo, u32 HitGeomThisID, u32 HitGeomID, bool IsHit) {
@@ -830,7 +1079,6 @@ __attribute__((weak)) void cpObjCollisionBase::callbackNodeHit(sCollision::CALLB
 }
 
 void cpObjCollisionBase::initCache() {
-    // Approximate from the ELF
     if (mHitCacheSize == 0) {
         initTmpCache();
         return;
@@ -843,14 +1091,178 @@ void cpObjCollisionBase::initCache() {
     initTmpCache();
 }
 
-__attribute__((weak)) void cpObjCollisionBase::initTmpCache() {
-    DDON_STUB("cpObjCollisionBase::initTmpCache")
-    /* stub */
+void cpObjCollisionBase::initTmpCache() {
+    mHitCacheHandleNum[0] = 0;
+    if (mHitCacheHandleTmpSize != 0) {
+        unsigned int* v0_0 = mpHitCacheHandleTmp[0];
+        unsigned int i0_1 = 0;
+        u32 v1_2;
+        for (;;) {
+            v0_0[i0_1] = 0xFFFFFFFF;
+            v1_2 = mHitCacheHandleTmpSize;
+            if ((i0_1 + 1u) < v1_2) {
+                i0_1 += 1u;
+            } else {
+                break;
+            }
+        }
+        mHitCacheHandleNum[1] = 0;
+        if (v1_2 != 0) {
+            unsigned int* v2_0 = mpHitCacheHandleTmp[1];
+            unsigned int i2_1 = 0;
+            u32 v3_2;
+            for (;;) {
+                v2_0[i2_1] = 0xFFFFFFFF;
+                v3_2 = mHitCacheHandleTmpSize;
+                if ((i2_1 + 1u) < v3_2) {
+                    i2_1 += 1u;
+                } else {
+                    break;
+                }
+            }
+            mHitCacheHandleNum[2] = 0;
+            if (v3_2 == 0) {
+                goto region_4d556a;
+            } else {
+                unsigned int* v4_0 = mpHitCacheHandleTmp[2];
+                unsigned int i4_1 = 0;
+                u32 v5_2;
+                for (;;) {
+                    v4_0[i4_1] = 0xFFFFFFFF;
+                    v5_2 = mHitCacheHandleTmpSize;
+                    if ((i4_1 + 1u) < v5_2) {
+                        i4_1 += 1u;
+                    } else {
+                        break;
+                    }
+                }
+                mHitCacheHandleNum[3] = 0;
+                if (v5_2 == 0) {
+                    goto region_4d5574;
+                } else {
+                    unsigned int* v6_0 = mpHitCacheHandleTmp[3];
+                    unsigned int i6_1 = 0;
+                    u32 v7_2;
+                    for (;;) {
+                        v6_0[i6_1] = 0xFFFFFFFF;
+                        v7_2 = mHitCacheHandleTmpSize;
+                        if ((i6_1 + 1u) < v7_2) {
+                            i6_1 += 1u;
+                        } else {
+                            break;
+                        }
+                    }
+                    mHitCacheHandleNum[4] = 0;
+                    if (v7_2 == 0) {
+                        goto region_4d557e;
+                    } else {
+                        unsigned int* v8_0 = mpHitCacheHandleTmp[4];
+                        unsigned int i8_1 = 0;
+                        u32 v9_2;
+                        for (;;) {
+                            v8_0[i8_1] = 0xFFFFFFFF;
+                            v9_2 = mHitCacheHandleTmpSize;
+                            if ((i8_1 + 1u) < v9_2) {
+                                i8_1 += 1u;
+                            } else {
+                                break;
+                            }
+                        }
+                        mHitCacheHandleNum[5] = 0;
+                        if (v9_2 == 0) {
+                            goto region_4d5588;
+                        } else {
+                            unsigned int* v10_0 = mpHitCacheHandleTmp[5];
+                            for (unsigned int i10_1 = 0;;) {
+                                v10_0[i10_1] = 0xFFFFFFFF;
+                                if ((i10_1 + 1u) < mHitCacheHandleTmpSize) {
+                                    i10_1 += 1u;
+                                } else {
+                                    break;
+                                }
+                            }
+                            goto region_4d5588;
+                        }
+                    }
+                }
+            }
+        }
+    } else {
+        mHitCacheHandleNum[1] = 0;
+    }
+    mHitCacheHandleNum[2] = 0;
+    region_4d556a:;
+    mHitCacheHandleNum[3] = 0;
+    region_4d5574:;
+    mHitCacheHandleNum[4] = 0;
+    region_4d557e:;
+    mHitCacheHandleNum[5] = 0;
+    region_4d5588:;
+    if (mHitCacheMergeSize != 0) {
+        for (unsigned int i17_3 = 0;;) {
+            mpHitCacheMerge[i17_3].clear();
+            if ((i17_3 + 1u) < mHitCacheMergeSize) {
+                i17_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
 }
 
-__attribute__((weak)) bool cpObjCollisionBase::isThrough(uDDOModel* pAtkModel, uDDOModel* pDfdModel) const {
-    DDON_STUB("cpObjCollisionBase::isThrough")
-    return {};
+bool cpObjCollisionBase::isThrough(uDDOModel* pAtkModel, uDDOModel* pDfdModel) const {
+    if (pAtkModel == nullptr || pDfdModel == nullptr) {
+        return true;
+    }
+    MtVector3 JntPosAtk = pAtkModel->getWorldPos();
+    MtVector3 JntPosDfd = pDfdModel->getWorldPos();
+    uModel::Joint* pJntAtk = pAtkModel->getJointFromNo(0);
+    uModel::Joint* pJntDfd = pDfdModel->getJointFromNo(0);
+    if (pJntAtk != nullptr) {
+        JntPosAtk = pJntAtk->getWorldPos();
+    }
+    if (pJntDfd != nullptr) {
+        JntPosDfd = pJntDfd->getWorldPos();
+    }
+    if (pAtkModel->mIsAimCheck) {
+        JntPosAtk = pAtkModel->mPos;
+    }
+    if (pAtkModel->mIsCoreSearch) {
+        JntPosAtk = pAtkModel->mPos;
+    }
+    JntPosAtk += MtVector3::AxisY * 100.0f;
+    JntPosDfd += MtVector3::AxisY * 100.0f;
+    MtLineSegment sg;
+    sg.p0 = JntPosAtk;
+    sg.p1 = JntPosDfd;
+    u32 filter = 0x20070000;
+    if (pDfdModel->isEnemy()) {
+        if ((pDfdModel->mObjStatus & 0x80000000ul) || (pDfdModel->mObjStatusOld & 0x80000000ul)) {
+            return true;
+        }
+    }
+    if (pAtkModel->mIsAimCheck) {
+        filter |= 0x101;
+    }
+    sCollision::Param param(0x7FFFFFFFu, 0x3FFFFFFFu, nullptr, 0, 10, nullptr, true, 1, 0, true);
+    param.setCollisionTarget(1, filter, 1, true);
+    sCollision::TriangleInfo tri;
+    bool isBothSide = false;
+    u32 hit = static_cast<sCollisionExt*>(sCollision::getInstance())->findIntersectionEx(sg, isBothSide, &tri, param);
+    if (hit != 0) {
+        if (pDfdModel->isKindOf(uOmModel::DTI)) {
+            uOmModel* pOmModel = static_cast<uOmModel*>(pDfdModel);
+            for (u32 type = 0; type < 2; type++) {
+                for (u32 index = 0; index <= 1; index++) {
+                    if (pOmModel->getSBCHandle(type, index) == tri.SbcHandle) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+    return true;
 }
 
 __attribute__((weak)) void cpObjCollisionBase::addHitCacheByThread(uDDOModel* pAtkModel, uDDOModel* pDfdModel, cHitNode* pAtkNode, cHitNode* pDfdNode, cHitGeom* pAtkGeom, cHitGeom* pDfdGeom, f32 keep_frame) {
@@ -858,9 +1270,95 @@ __attribute__((weak)) void cpObjCollisionBase::addHitCacheByThread(uDDOModel* pA
     /* stub */
 }
 
-__attribute__((weak)) bool cpObjCollisionBase::checkRange(cObjHitCache* pCache) {
-    DDON_STUB("cpObjCollisionBase::checkRange")
-    return {};
+bool cpObjCollisionBase::checkRange(cObjHitCache* pCache) {
+    if (pCache == nullptr) {
+        return false;
+    }
+    if (pCache->mpAtkNode == nullptr) {
+        return false;
+    }
+    if (pCache->mpAtkNode->getObjCollision() == nullptr) {
+        return false;
+    }
+    if (pCache->mpAtkNode->mpObjCollision->mpModel == nullptr) {
+        return false;
+    }
+    MtVector3 org_pos;
+    MtVector3 hit_pos;
+    MtVector3 hit_normal;
+    MtVector3 dir;
+    MtVector3 dirXZ;
+    MtVector3 dirYZ;
+    MtMatrix& mat = pCache->mpDfdGeom->mRangeCheckMat;
+    bool xz_hit = false;
+    const cAttackParam* pAttackParam = pCache->mpAtkNode->mpAttackParam;
+    if (pAttackParam == nullptr) {
+        return false;
+    }
+    calcHitPos(pCache, hit_pos, hit_normal);
+    dirXZ = hit_normal.transformNormal(mat.transpose());
+    dirXZ.y = 0.0f;
+    if (dirXZ.lengthSq() < 1.1920929e-07f) {
+        return false;
+    }
+    dirXZ = dirXZ.normalizeFast();
+    MtVector3 ang0s;
+    MtVector3 ang0e;
+    f32 start;
+    f32 end;
+    start = pCache->mpDfdGeom->mpSrcGeom->mAngle0.x;
+    end = pCache->mpDfdGeom->mpSrcGeom->mAngle0.y;
+    if (start > end) {
+        f32 tmp = start;
+        start = end;
+        end = tmp;
+    }
+    ang0s.x = sinf(start * 0.0174532942f);
+    ang0s.y = 0.0f;
+    ang0s.z = cosf(start * 0.0174532942f);
+    ang0e.x = sinf(end * 0.0174532942f);
+    ang0e.y = 0.0f;
+    ang0e.z = cosf(end * 0.0174532942f);
+    MtVector3 op0 = ang0s.outerProduct(dirXZ);
+    MtVector3 op1 = dirXZ.outerProduct(ang0e);
+    if (op0.innerProduct(op1) > 0.0f && op0.y > 0.0f) {
+        xz_hit = true;
+    }
+    if (pCache->mpDfdGeom->mpSrcGeom->mShape == 1 || !xz_hit) {
+        return xz_hit;
+    }
+    {
+        MtMatrix mat2;
+        nDDOMath::calcRotateVectorYZPos(mat2, mat.m[1], hit_normal, mat.m[3]);
+        dirYZ = hit_normal.transformNormal(mat2.transpose());
+        dirYZ.x = 0.0f;
+        if (dirYZ.lengthSq() < 1.1920929e-07f) {
+            xz_hit = false;
+            return xz_hit;
+        }
+        dirYZ = dirYZ.normalizeFast();
+        MtVector3 ang1s;
+        MtVector3 ang1e;
+        start = pCache->mpDfdGeom->mpSrcGeom->mAngle1.x;
+        end = pCache->mpDfdGeom->mpSrcGeom->mAngle1.y;
+        if (start > end) {
+            f32 tmp = start;
+            start = end;
+            end = tmp;
+        }
+        ang1s.x = 0.0f;
+        ang1s.y = -sinf(start * 0.0174532942f);
+        ang1s.z = cosf(start * 0.0174532942f);
+        ang1e.x = 0.0f;
+        ang1e.y = -sinf(end * 0.0174532942f);
+        ang1e.z = cosf(end * 0.0174532942f);
+        MtVector3 op0 = ang1s.outerProduct(dirYZ);
+        MtVector3 op1 = dirYZ.outerProduct(ang1e);
+                if (op0.innerProduct(op1) > 0.0f && op0.x > 0.0f) {
+            return true;
+        }
+    }
+    return false;
 }
 
 __attribute__((weak)) void cpObjCollisionBase::executeCallback(cObjHitCache* pCache) {
@@ -931,10 +1429,6 @@ bool cpObjCollisionBase::isCollisionGeomActive(u32 regionNo) const {
     return false;
 }
 
-inline cpObjCollisionBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpObjCollisionBase::MyDTI cpObjCollisionBase::DTI("cpObjCollisionBase", &::cpComponent::DTI, 1440ul, 0u, 1u);
-
 MtObject* cpObjCollisionBase::MyDTI::newInstance() const {
     return nullptr;
 }
@@ -943,13 +1437,34 @@ const MtDTI& cpObjCollisionBase::cHitFlag::getDTI() const {
     return cpObjCollisionBase::cHitFlag::DTI;
 }
 
+MtObject* cpObjCollisionBase::cHitFlag::MyDTI::newInstance() const {
+    return new (16u) cpObjCollisionBase::cHitFlag;
+}
+
+inline cpObjCollisionBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpObjCollisionBase::MyDTI cpObjCollisionBase::DTI("cpObjCollisionBase", &::cpComponent::DTI, 1440ul, 0u, 1u);
+
+inline cHitInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cHitInfo::MyDTI cHitInfo::DTI("cHitInfo", &::MtObject::DTI, 1792ul, 0u, 0u);
+
 inline cpObjCollisionBase::cHitFlag::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cpObjCollisionBase::cHitFlag::MyDTI cpObjCollisionBase::cHitFlag::DTI("cpObjCollisionBase::cHitFlag", &::MtObject::DTI, 56ul, 0u, 0u);
 
-MtObject* cpObjCollisionBase::cHitFlag::MyDTI::newInstance() const {
-    return new (16u) cpObjCollisionBase::cHitFlag;
+inline cModelList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cModelList::MyDTI cModelList::DTI("cModelList", &::MtObject::DTI, 40ul, 0u, 0u);
+
+template <unsigned int chachSize, unsigned int chachTempSize>
+void* cpObjCollisionInst<chachSize, chachTempSize>::operator new(size_t sz, u32 align) {
+    return ::cpObjCollisionInst<chachSize, chachTempSize>::getAllocator()->memAlloc(sz, align, ::cpObjCollisionInst<chachSize, chachTempSize>::DTI.MtDTI::getID());
 }
+
+template void* cpObjCollisionInst<128, 64>::operator new(long unsigned int, unsigned int);
+
+template void* cpObjCollisionInst<64, 8>::operator new(long unsigned int, unsigned int);
 
 template const MtDTI& cpObjCollisionInst<128, 64>::getDTI() const;
 

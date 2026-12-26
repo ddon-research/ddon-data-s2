@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cLayoutSetNpc.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -13,7 +14,10 @@
 #include "cSetInfoNpc.h"
 #include "../../XFramework/cUnit.h"
 #include "cpLayout.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nLayout.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rLayout.h"
 #include "rLayoutGroupParam.h"
 #include "sContextManager.h"
@@ -57,7 +61,7 @@ void cLayoutSetNpc::finish() {
     deleteAllUnit();
 }
 
-__attribute__((weak)) void cLayoutSetNpc::createProperty(MtPropertyList& s) {
+void cLayoutSetNpc::createProperty(MtPropertyList& s) {
 }
 
 __attribute__((weak)) MtObject* cLayoutSetNpc::setLayoutUnit(rLayout* pLayout, u32 no, bool isFroceSet, u32 mode) {
@@ -65,19 +69,30 @@ __attribute__((weak)) MtObject* cLayoutSetNpc::setLayoutUnit(rLayout* pLayout, u
     return nullptr;
 }
 
-__attribute__((weak)) bool cLayoutSetNpc::deleteAllUnit() {
-    DDON_STUB("cLayoutSetNpc::deleteAllUnit")
-    return {};
+bool cLayoutSetNpc::deleteAllUnit() {
+    bool ret = false;
+    for (u32 i = 0; i < mUnitArray.length(); i++) {
+        uControlNpc* pUnit = static_cast<uControlNpc*>(mUnitArray[i]);
+        if (pUnit == nullptr) {
+            continue;
+        }
+        if (pUnit->getObjModel() != nullptr && sTalkManager::getInstance()->getTalkTarget() == pUnit->getObjModel()) {
+            continue;
+        }
+        sControlManager::getInstance()->releaseUnit(pUnit);
+        ret = true;
+    }
+    return ret;
 }
 
 MtObject* cLayoutSetNpc::getUnit(u32 id) {
-    // Approximate from the ELF
     if (mUnitArray.mLength != 0) {
         u32 i = 0;
         do {
-            if (mUnitArray.mpArray[i] != nullptr) {
-                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mUnitArray.mpArray[i]) + 476)) == id) {
-                    return mUnitArray.mpArray[i];
+            uControlNpc* pCB = static_cast<uControlNpc*>(mUnitArray.mpArray[i]);
+            if (pCB != nullptr) {
+                if (pCB->mLayout.mSetNo == static_cast<int>(id)) {
+                    return pCB;
                 }
             }
             i += 1u;

@@ -19,6 +19,8 @@ class cHitInfo;
 class cShlParamCompCondition;
 class cShlParamComponent;
 class cpShlBase;
+class cpShlList;
+class cpShlSelector;
 
 // Declarations
 class cShlParamComponentCtrl;
@@ -35,6 +37,7 @@ using u32 = unsigned int;
 
 class cShlParamComponentCtrl : public cShlParamBase
 {
+    friend class uShlComponentCtrl;
 public:
     class MyDTI;
 public:
@@ -70,6 +73,8 @@ public:
 
 class uShlComponentCtrl : public uShlBase
 {
+    friend class cpShlList;
+    friend class cpShlSelector;
 public:
     class MyDTI;
 public:
@@ -126,6 +131,10 @@ inline void* uShlComponentCtrl::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline void* cShlParamComponentCtrl::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cShlParamComponentCtrl::DTI)->memAlloc(sz, align, ::cShlParamComponentCtrl::DTI.::MtDTI::getID());
+}
 
 inline void cShlParamComponentCtrl::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cShlParamComponentCtrl::DTI)->memFree(p_addr);

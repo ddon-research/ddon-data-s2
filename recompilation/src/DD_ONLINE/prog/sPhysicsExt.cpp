@@ -54,8 +54,7 @@ inline sPhysicsExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u3
 
 sPhysicsExt::MyDTI sPhysicsExt::DTI("sPhysicsExt", &::nPhysics::System::DTI, 38432ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* sPhysicsExt::MyDTI::newInstance() const {
-    DDON_STUB("sPhysicsExt::MyDTI::newInstance")
-    return nullptr;
+MtObject* sPhysicsExt::MyDTI::newInstance() const {
+    return new (16u) sPhysicsExt(nPhysics::INITIALIZE_PARAMETER());
 }
 

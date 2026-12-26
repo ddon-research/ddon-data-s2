@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "cQuestSvNoticeManager.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -10,6 +11,7 @@
 #include "../../MT/MtPropertyList.h"
 #include "cQuestFunctionManagerBAse.h"
 #include "cQuestSvNotice.h"
+#include "../../generated/shared/nGUIExt.constants.h"
 #include "sQuestManagerExt.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
@@ -34,13 +36,20 @@ bool cQuestSvNoticeManager::isEmpty() const {
     return mNoticeList.mLength == 0;
 }
 
-__attribute__((weak)) cQuestSvNoticeManager& cQuestSvNoticeManager::addCallbackFunc(cQuestSvNoticeCallback* pSvNotCallback) {
-    DDON_STUB("cQuestSvNoticeManager::addCallbackFunc")
-    __builtin_unreachable();
+cQuestSvNoticeManager& cQuestSvNoticeManager::addCallbackFunc(cQuestSvNoticeCallback* pSvNotCallback) {
+    const u32 callbackNum = mCallbackList.length();
+    for (u32 i = 0; i < callbackNum; i++) {
+        cQuestSvNoticeCallback* pCallback = mCallbackList[i];
+        if (pCallback->getNoticeClassDTI() != pSvNotCallback->getNoticeClassDTI()) {
+            continue;
+        }
+        return *this;
+    }
+    mCallbackList.add(pSvNotCallback);
+    return *this;
 }
 
 cQuestSvNoticeManager& cQuestSvNoticeManager::pushNotice(cQuestSvNotice* pSvNot) {
-    // Approximate from the ELF
     u32 t0 = mNoticeList.mLength;
     u32 t1 = mNoticeList.mBufsiz;
     if (t0 < t1) {
@@ -67,7 +76,6 @@ __attribute__((weak)) void cQuestSvNoticeManager::updateNotice() {
 }
 
 void cQuestSvNoticeManager::release() {
-    // Approximate from the ELF
     if (mNoticeList.mLength != 0) {
         u32 v0_0 = mNoticeList.mLength;
         unsigned int i0_3 = 0;
@@ -95,16 +103,29 @@ void cQuestSvNoticeManager::release() {
     mNoticeList.mLength = 0;
 }
 
-__attribute__((weak)) void cQuestSvNoticeManager::popNotice(const MtDTI& popNoticeDti) {
-    DDON_STUB("cQuestSvNoticeManager::popNotice")
-    /* stub */
+void cQuestSvNoticeManager::popNotice(const MtDTI& popNoticeDti) {
+    u32 i = 0;
+    u32 num = mNoticeList.length();
+    while (i < num) {
+        cQuestSvNotice* pNotice = mNoticeList[i];
+        if (pNotice == nullptr) {
+            i++;
+            continue;
+        }
+        if (!pNotice->isKindOf(popNoticeDti)) {
+            i++;
+            continue;
+        }
+        mNoticeList.erase(pNotice);
+        delete pNotice;
+        num--;
+    }
 }
 
 cQuestSvNoticeManager::cQuestSvNoticeManager() {
 }
 
-__attribute__((noinline)) cQuestSvNoticeManager::~cQuestSvNoticeManager() {
-    // Approximate from the ELF
+cQuestSvNoticeManager::~cQuestSvNoticeManager() {
     if (mCallbackList.mLength != 0) {
         u32 v0_0 = mCallbackList.mLength;
         unsigned int i0_3 = 0;
@@ -157,7 +178,7 @@ __attribute__((noinline)) cQuestSvNoticeManager::~cQuestSvNoticeManager() {
     mNoticeList.mLength = 0;
 }
 
-__attribute__((weak)) void cQuestSvNoticeManager::createProperty(MtPropertyList& s) {
+void cQuestSvNoticeManager::createProperty(MtPropertyList& s) {
 }
 
 inline cQuestSvNoticeManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

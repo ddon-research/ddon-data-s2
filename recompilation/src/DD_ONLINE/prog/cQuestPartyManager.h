@@ -44,6 +44,7 @@ public:
 public:
     class cLeaderScheduleInfo : public nQuest::cScheduleInfo
     {
+        friend class cQuestPartyManager;
     public:
         class MyDTI;
     public:
@@ -144,6 +145,21 @@ inline cQuestPartyManager::cLeaderScheduleInfo::cLeaderScheduleInfo() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline cQuestPartyManager::cLeaderScheduleInfo* cQuestPartyManager::getLeadersQuestSchedule(nQuest::SCHEDULE_ID scheduleId) {
+    const u32 questNum = mLeaderQuestArray.length();
+    for (u32 i = 0; i < questNum; i++) {
+        cLeaderScheduleInfo* pInfo = mLeaderQuestArray[i];
+        if (pInfo == nullptr) {
+            continue;
+        }
+        if (pInfo->getScheduleId() != scheduleId) {
+            continue;
+        }
+        return pInfo;
+    }
+    return nullptr;
+}
 
 inline MtAllocator* cQuestPartyManager::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cQuestPartyManager::DTI);

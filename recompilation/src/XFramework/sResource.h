@@ -7,12 +7,17 @@
 #include "../MT/MtDTI.h"
 #include "../MT/MtObject.h"
 #include "../MT/MtProperty.h"
+#include "../MT/MtPropertyList.h"
 #include "../MT/MtStream.h"
 #include "../MT/MtString.h"
 #include "../MT/MtSynchronize.h"
 #include "cResource.h"
 #include "cSystem.h"
 #include "../ZLIB/1.2.8/zlib.h"
+
+// Standard library
+#include <memory>
+#include <vector>
 
 // Forward declarations
 class MtAllocator;
@@ -25,6 +30,8 @@ class MtSemaphore;
 class MtStream;
 class MtString;
 class MtUI;
+class aStage;
+class aTitle;
 class cResource;
 namespace nWin32Detour { class eventFlag; }
 struct pthread;
@@ -35,14 +42,20 @@ class rGrass;
 class rMaterial;
 class rModel;
 class rNavigationMesh;
+class rSky;
 class rSoundStreamRequest;
+class sArchiveManager;
 class uCharacterEdit;
 class uCharacterEditBase;
 class uDOFFilter;
+class uDynamicSbc;
+class uEnvMap;
 class uSky;
+class uWater;
 struct z_stream_s;
 
 // Declarations
+class rIniLocal;
 class sResource;
 
 // Type aliases from DWARF
@@ -63,8 +76,57 @@ using u64 = __uint64_t;
 using u8 = unsigned char;
 using z_stream = z_stream_s;
 
+class rIniLocal : public cResource
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    rIniLocal();
+    virtual ~rIniLocal();
+    virtual MT_CTSTR getExt() const;  // vtable slot 7
+    virtual bool load(MtStream& in);  // vtable slot 11
+    MtProperty* find(MT_CTSTR);
+protected:
+    void freeWork();
+    void addItem(MT_CHAR* pGroupStr, s32 nGroup, MT_CHAR* pKeyStr, s32 nKey, MT_CHAR* pValueStr, s32 nValue);
+    MT_CHAR* createKey(MT_CHAR* pGroupStr, s32 nGroup, MT_CHAR* pKeyStr, s32 nKey);
+    MT_CHAR* passBlank(MT_CHAR* pPtr);
+    MT_CHAR* passLine(MT_CHAR* pPtr);
+    MT_CHAR* passCRLF(MT_CHAR* pPtr);
+private:
+    MtPropertyList mValueList;  // offset: 0x70
+    std::vector<char*, std::allocator<char*> > mKeyStr;  // offset: 0x80
+    std::vector<MtString*, std::allocator<MtString*> > mString;  // offset: 0xa0
+    std::vector<unsigned int*, std::allocator<unsigned int*> > mU32;  // offset: 0xc0
+    std::vector<float*, std::allocator<float*> > mF32;  // offset: 0xe0
+public:
+    static MyDTI DTI;
+};
+
 class sResource : public cSystem
 {
+    friend class aStage;
+    friend class aTitle;
     friend class cResource;
     friend class rCollision;
     friend class rEffectList;
@@ -72,11 +134,16 @@ class sResource : public cSystem
     friend class rMaterial;
     friend class rModel;
     friend class rNavigationMesh;
+    friend class rSky;
     friend class rSoundStreamRequest;
+    friend class sArchiveManager;
     friend class uCharacterEdit;
     friend class uCharacterEditBase;
     friend class uDOFFilter;
+    friend class uDynamicSbc;
+    friend class uEnvMap;
     friend class uSky;
+    friend class uWater;
 public:
     enum MODE
     {
@@ -524,6 +591,10 @@ protected:
     static RemoteInfo* mpRemoteInfo;
 };
 
+inline void* rIniLocal::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
 inline void* sResource::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -572,6 +643,29 @@ inline u32 sResource::getRTextureDataReaderBufferSizeByte() const {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline MT_CTSTR sResource::getNativePath() const {
+    // unproven
+    return mNativePath;
+}
+
+inline MT_CTSTR sResource::getResourcePath() const {
+    // unproven
+    return mResourcePath;
+}
+
+inline MtAllocator* sResource::DecompressStream::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::sResource::DecompressStream::DTI);
+}
+
+inline void rIniLocal::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::rIniLocal::DTI)->memFree(p_addr);
+}
+
+inline void* sResource::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::sResource::DTI)->memAlloc(sz, align, ::sResource::DTI.::MtDTI::mID);
+}
 
 inline void sResource::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sResource::DTI)->memFree(p_addr);

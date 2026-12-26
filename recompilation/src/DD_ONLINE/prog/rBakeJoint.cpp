@@ -32,10 +32,6 @@ const MtDTI& rBakeJoint::getDTI() const {
     return rBakeJoint::DTI;
 }
 
-rBakeJoint::~rBakeJoint() {
-    // Approximate from the ELF
-}
-
 bool rBakeJoint::loadData(MtDataReader& r, cBakeJoint* pData) {
     nDDOIO::readData(r, pData->mBake);
     pData->mRefJnt = r.readU8();
@@ -50,7 +46,7 @@ u32 rBakeJoint::getDataVersion() const {
     return 3;
 }
 
-__attribute__((weak)) bool rBakeJoint::loadCore(MtDataReader& r) {
+bool rBakeJoint::loadCore(MtDataReader& r) {
     u32 t1;
     this->rTbl2Base::readDataValue(r, t1);
     u32 t2 = t1;
@@ -94,6 +90,7 @@ template const cBakeJoint* rTbl2<cBakeJoint>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cBakeJoint>::getDataNum() const;
 
-// Approximate from the ELF
 template rTbl2<cBakeJoint>::~rTbl2();
+
+template void rTbl2<cBakeJoint>::allocData(unsigned int);
 

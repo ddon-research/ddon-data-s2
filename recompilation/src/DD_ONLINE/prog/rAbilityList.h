@@ -273,7 +273,7 @@ inline cAbilityData::cAbilityData() {
 }
 
 inline u32 cAbilityData::getParamNum() const {
-    return this->mParamArray.::MtArray::mLength;
+    return this->mParamArray.::MtArray::length();
 }
 
 inline void* cAbilityParam::operator new(size_t sz, void* p_addr) {
@@ -284,6 +284,10 @@ inline cAbilityParam::cAbilityParam() {
     this->mParamType = 0;
     this->mCorrectType = 0;
     this->mParamDataArray.::MtArray::mAutoDelete = true;
+}
+
+inline s32 cAbilityParam::getParamType() const {
+    return this->mParamType;
 }
 
 inline void* cAbilityParam::cParamData::operator new(size_t sz, void* p_addr) {

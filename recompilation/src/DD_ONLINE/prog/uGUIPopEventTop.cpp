@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIPopEventTop.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -14,7 +15,10 @@
 #include "../../XFramework/cGUIObject.h"
 #include "cGUIUtility.h"
 #include "../../XFramework/cResource.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nQuest.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -37,7 +41,6 @@ void* uGUIPopEventTop::operator new(size_t sz, u32 align) {
 }
 
 uGUIPopEventTop::uGUIPopEventTop() : uGUIsMenuBase(2u, false) {
-    // Approximate from the ELF
     mEndType = 0;
     memset(static_cast<void*>(&mDataInst), 0, 740ul);
     mbSetupInfo = false;
@@ -120,7 +123,6 @@ inline uGUIPopEventTop::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 uGUIPopEventTop::MyDTI uGUIPopEventTop::DTI("uGUIPopEventTop", &::uGUIsMenuBase::DTI, 3168ul, 0u, 0u);
 
 MtObject* uGUIPopEventTop::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) uGUIPopEventTop;
 }
 

@@ -29,19 +29,78 @@ void* nCaplink::ContentInviteRemoveReqCtx::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nCaplink::ContentInviteRemoveReqCtx::DTI)->memAlloc(sz, align, ::nCaplink::ContentInviteRemoveReqCtx::DTI.mID);
 }
 
-nCaplink::ContentInviteRemoveReqCtx::ContentInviteRemoveReqCtx(MT_CTSTR unique_id, MT_CTSTR content_id) {
-    DDON_STUB("nCaplink::ContentInviteRemoveReqCtx::ContentInviteRemoveReqCtx")
-    /* stub */
+nCaplink::ContentInviteRemoveReqCtx::ContentInviteRemoveReqCtx(MT_CTSTR unique_id, MT_CTSTR content_id) : nCaplink::HttpRequestContext(37) {
+    mUniqueId = unique_id;
+    mContentId = content_id;
 }
 
-__attribute__((weak)) void nCaplink::ContentInviteRemoveReqCtx::update() {
-    DDON_STUB("nCaplink::ContentInviteRemoveReqCtx::update")
-    /* stub */
+void nCaplink::ContentInviteRemoveReqCtx::update() {
+    nCaplink::HttpRequestContext::update();
+    switch (mHttpClientListener.getStatus()) {
+    case HttpClientListener::STATUS_FIN: {
+        MtString str;
+        s32 ret = nCaplink::Object::decryptString(str, mHttpClientListener.getRecieveStr(), nCaplink::Object::getCommonKey());
+        if (ret != 0) {
+            nCaplink::ContentInviteRemoveAns* pListener = static_cast<nCaplink::ContentInviteRemoveAns*>(mpListener);
+            if (pListener != nullptr) {
+                pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                pListener->setError(3, ret, mDetailMessage.ptr());
+            }
+        } else {
+            MtMemoryStream stream(const_cast<char*>(str.ptr()), str.length(), 1);
+            MtJsonReader json_reader(stream);
+            JsonParser parser;
+            parser.setParent(this);
+            json_reader.parse(parser);
+            nCaplink::ContentInviteRemoveAns* pListener = static_cast<nCaplink::ContentInviteRemoveAns*>(mpListener);
+            if (pListener != nullptr) {
+                if (mCode == 20000) {
+                    pListener->setStatus(nCaplink::ContextListener::STATUS_FINISH);
+                } else {
+                    pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                    pListener->setError(2, mCode, mDetailMessage.ptr());
+                }
+            }
+        }
+        mIsInProgress = false;
+        break;
+    }
+    case HttpClientListener::STATUS_ERROR: {
+        nCaplink::ContentInviteRemoveAns* pListener = static_cast<nCaplink::ContentInviteRemoveAns*>(mpListener);
+        if (pListener != nullptr) {
+            pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+            pListener->setError(0, mHttpClientListener.getError(), "cHttpClient Error.");
+        }
+        mIsInProgress = false;
+        break;
+    }
+    case HttpClientListener::STATUS_MAINTENANCE: {
+        nCaplink::ContentInviteRemoveAns* pListener = static_cast<nCaplink::ContentInviteRemoveAns*>(mpListener);
+        if (pListener != nullptr) {
+            pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+            pListener->setError(2, 9000, "Caplink Maintenance.");
+        }
+        mIsInProgress = false;
+        break;
+    }
+    }
 }
 
-__attribute__((weak)) void nCaplink::ContentInviteRemoveReqCtx::request() {
-    DDON_STUB("nCaplink::ContentInviteRemoveReqCtx::request")
-    /* stub */
+void nCaplink::ContentInviteRemoveReqCtx::request() {
+    mResultCode = 0;
+    if (mpHttpClient != nullptr) {
+        MtString data, tmp;
+        data.format("unique_id=%s&content_id=%s", mUniqueId.ptr(), mContentId.ptr());
+        s32 ret = mpHttpClient->sendRequest(&mHttpClientListener, nCaplink::Object::sCaplinkUrl, makeRequestBody("/content/invite/remove", data), cHttpClient::METHOD_GET, nullptr, nullptr, 0);
+        if (ret != 0) {
+            nCaplink::ContentInviteRemoveAns* pListener = static_cast<nCaplink::ContentInviteRemoveAns*>(mpListener);
+            if (pListener != nullptr) {
+                pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                pListener->setError(0, ret, "http send error.");
+            }
+            mIsInProgress = false;
+        }
+    }
 }
 
 inline nCaplink::ContentInviteRemoveReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -49,7 +108,6 @@ inline nCaplink::ContentInviteRemoveReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, Mt
 nCaplink::ContentInviteRemoveReqCtx::MyDTI nCaplink::ContentInviteRemoveReqCtx::DTI("ContentInviteRemoveReqCtx", &::nCaplink::HttpRequestContext::DTI, 120ul, 0u, 0u);
 
 MtObject* nCaplink::ContentInviteRemoveReqCtx::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nCaplink::ContentInviteRemoveReqCtx;
 }
 
@@ -68,7 +126,7 @@ void nCaplink::ContentInviteRemoveReqCtx::JsonParser::fieldName(MT_CTSTR chars, 
     }
 }
 
-__attribute__((weak)) void nCaplink::ContentInviteRemoveReqCtx::JsonParser::string(MT_CTSTR chars, const u32 length) {
+void nCaplink::ContentInviteRemoveReqCtx::JsonParser::string(MT_CTSTR chars, const u32 length) {
     if (mbDetailMessage) {
         nCaplink::ContentInviteRemoveReqCtx* t2 = mpParent;
         char t1[256];
@@ -77,7 +135,7 @@ __attribute__((weak)) void nCaplink::ContentInviteRemoveReqCtx::JsonParser::stri
     }
 }
 
-__attribute__((weak)) void nCaplink::ContentInviteRemoveReqCtx::JsonParser::number(u64 value) {
+void nCaplink::ContentInviteRemoveReqCtx::JsonParser::number(u64 value) {
 }
 
 void nCaplink::ContentInviteRemoveReqCtx::JsonParser::number(s64 value) {
@@ -87,6 +145,6 @@ void nCaplink::ContentInviteRemoveReqCtx::JsonParser::number(s64 value) {
     mpParent->mCode = static_cast<s32>(static_cast<unsigned int>(value));
 }
 
-__attribute__((weak)) void nCaplink::ContentInviteRemoveReqCtx::JsonParser::number(f64 value) {
+void nCaplink::ContentInviteRemoveReqCtx::JsonParser::number(f64 value) {
 }
 

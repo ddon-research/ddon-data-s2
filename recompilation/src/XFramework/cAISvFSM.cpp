@@ -17,18 +17,7 @@ const MtDTI& cAISvFSM::getDTI() const {
 }
 
 cAISvFSM::~cAISvFSM() {
-    // Approximate from the ELF
-    if (mpFSMTop != nullptr) {
-        for (FSMInfo* v0_5 = mpFSMTop;;) {
-            FSMInfo* t0 = v0_5->mpNext;
-            delete v0_5;
-            if (t0 != nullptr) {
-                v0_5 = t0;
-            } else {
-                break;
-            }
-        }
-    }
+    destroyFSMList();
 }
 
 MtUI* cAISvFSM::createUI(MtProperty& prop) {
@@ -40,22 +29,39 @@ void cAISvFSM::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_CLASSREF, "mFSMList", reinterpret_cast<MT_MFUNC>(&::cAISvFSM::getFSMInfo), reinterpret_cast<MT_MFUNC>(&::cAISvFSM::setFSMInfo), 1184u, reinterpret_cast<MT_MFUNC>(&::cAISvFSM::getFSMInfoNum), reinterpret_cast<MT_MFUNC>(&::cAISvFSM::setFSMInfoNum));
 }
 
-__attribute__((weak)) void cAISvFSM::reset() {
+void cAISvFSM::reset() {
 }
 
-__attribute__((weak)) void cAISvFSM::move() {
+void cAISvFSM::move() {
 }
 
-__attribute__((weak)) void cAISvFSM::drawDebug() {
+void cAISvFSM::drawDebug() {
 }
 
-__attribute__((weak)) void cAISvFSM::entryFSM(cAIFSM* pFSM) {
-    DDON_STUB("cAISvFSM::entryFSM")
-    /* stub */
+void cAISvFSM::entryFSM(cAIFSM* pFSM) {
+    lock();
+    if (pFSM == nullptr) {
+        unlock();
+        return;
+    }
+    FSMInfo* pInfo = new (16u) FSMInfo(pFSM, this);
+    if (pInfo == nullptr) {
+        unlock();
+        return;
+    }
+    if (mpFSMTop == nullptr) {
+        mpFSMTop = pInfo;
+        pInfo->mpPrev = nullptr;
+    } else {
+        mpFSMBottom->mpNext = pInfo;
+        pInfo->mpPrev = mpFSMBottom;
+    }
+    pInfo->mpNext = nullptr;
+    mpFSMBottom = pInfo;
+    unlock();
 }
 
 void cAISvFSM::removeFSM(cAIFSM* pFSM) {
-    // Approximate from the ELF
     lock();
     if (pFSM != nullptr) {
         for (FSMInfo* v0_4 = mpFSMTop;;) {
@@ -92,27 +98,19 @@ void cAISvFSM::removeFSM(cAIFSM* pFSM) {
 }
 
 cAISvFSM::FSMInfo* cAISvFSM::getFSMInfo(u32 index) {
-    // Approximate from the ELF
-    if (mpFSMTop != nullptr) {
-        FSMInfo* pFSM = mpFSMTop;
-        for (u32 v0_1 = index + 1u;;) {
-            if ((v0_1 - 1u) == 0) {
-                return pFSM;
-            } else {
-                if (pFSM->mpNext != nullptr) {
-                    pFSM = pFSM->mpNext;
-                    v0_1 += 0xFFFFFFFFu;
-                } else {
-                    break;
-                }
-            }
+    FSMInfo* pFSM = mpFSMTop;
+    u32 n = 0;
+    while (pFSM != nullptr) {
+        if (n == index) {
+            return pFSM;
         }
+        n++;
+        pFSM = pFSM->mpNext;
     }
     return nullptr;
 }
 
 u32 cAISvFSM::getFSMInfoNum() {
-    // Approximate from the ELF
     unsigned int i0_0 = 0;
     for (FSMInfo* pFSM = mpFSMTop;;) {
         if (pFSM == nullptr) {
@@ -125,10 +123,10 @@ u32 cAISvFSM::getFSMInfoNum() {
     return i0_0;
 }
 
-__attribute__((weak)) void cAISvFSM::setFSMInfo(cAISvFSM::FSMInfo*, u32) {
+void cAISvFSM::setFSMInfo(cAISvFSM::FSMInfo*, u32) {
 }
 
-__attribute__((weak)) void cAISvFSM::setFSMInfoNum(u32) {
+void cAISvFSM::setFSMInfoNum(u32) {
 }
 
 inline cAISvFSM::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -143,10 +141,6 @@ const MtDTI& cAISvFSM::FSMInfo::getDTI() const {
     return cAISvFSM::FSMInfo::DTI;
 }
 
-cAISvFSM::FSMInfo::~FSMInfo() {
-    mpOwner = nullptr;
-}
-
 void cAISvFSM::FSMInfo::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U64, "mInfoID", reinterpret_cast<MT_MFUNC>(&::cAISvFSM::FSMInfo::getInfoID), reinterpret_cast<MT_MFUNC>(&::cAISvFSM::FSMInfo::setInfoID), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
     s << MtProperty(static_cast<MtObject*>(this), "mpFSM", reinterpret_cast<MtObject* *>(&mpFSM), 0u, 0u);
@@ -156,12 +150,11 @@ MtUI* cAISvFSM::FSMInfo::createUI(MtProperty& prop) {
     return nullptr;
 }
 
-__attribute__((weak)) uintptr cAISvFSM::FSMInfo::getInfoID() {
-    DDON_STUB("cAISvFSM::FSMInfo::getInfoID")
-    return {};
+uintptr cAISvFSM::FSMInfo::getInfoID() {
+    return reinterpret_cast<uintptr>(this);
 }
 
-__attribute__((weak)) void cAISvFSM::FSMInfo::setInfoID(uintptr) {
+void cAISvFSM::FSMInfo::setInfoID(uintptr) {
 }
 
 inline cAISvFSM::FSMInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -171,5 +164,19 @@ cAISvFSM::FSMInfo::MyDTI cAISvFSM::FSMInfo::DTI("cAISvFSM::FSMInfo", &::MtObject
 __attribute__((weak)) MtObject* cAISvFSM::FSMInfo::MyDTI::newInstance() const {
     DDON_STUB("cAISvFSM::FSMInfo::MyDTI::newInstance")
     return nullptr;
+}
+
+inline void cAISvFSM::destroyFSMList() {
+    cAISvFSM::FSMInfo* pFSM = mpFSMTop;
+    while (pFSM != nullptr) {
+        cAISvFSM::FSMInfo* pDelFSM = pFSM;
+        pFSM = pFSM->mpNext;
+        delete pDelFSM;
+    }
+}
+
+inline void* cAISvFSM::FSMInfo::operator new(size_t sz, u32 align) {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::cAISvFSM::FSMInfo::DTI)->memAlloc(sz, align, ::cAISvFSM::FSMInfo::DTI.getID());
 }
 

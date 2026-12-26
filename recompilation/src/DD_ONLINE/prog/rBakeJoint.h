@@ -115,6 +115,9 @@ inline void* rBakeJoint::operator new(size_t sz, void* p_addr) {
 inline rBakeJoint::rBakeJoint() {
 }
 
+inline rBakeJoint::~rBakeJoint() {
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"

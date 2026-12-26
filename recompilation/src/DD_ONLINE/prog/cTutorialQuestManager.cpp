@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cTutorialQuestManager.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -12,6 +13,7 @@
 #include "cQuestSvRequest.h"
 #include "cQuestSvRequestManager.h"
 #include "cQuestTask.h"
+#include "../../generated/shared/nGUIExt.constants.h"
 #include "nQuest.h"
 #include "../../XFramework/sNetwork.h"
 #include "sNetworkExt.h"
@@ -32,9 +34,22 @@ u32 cTutorialQuestManager::getQuestManagerType() const {
     return 3;
 }
 
-__attribute__((weak)) void cTutorialQuestManager::getQuestList(u32 stageNo) {
-    DDON_STUB("cTutorialQuestManager::getQuestList")
-    /* stub */
+void cTutorialQuestManager::getQuestList(u32 stageNo) {
+    if (mStageNo == stageNo) {
+        return;
+    }
+    mStageNo = stageNo;
+    if (stageNo == 0) {
+        return;
+    }
+    this->cQuestManagerBase::getQuestList();
+    cQuestSvRequest* t0 = cQuestSvRequestManager::pushRequest(cQuestSvReqGetTutorialQuestList::DTI);
+    if (t0 == nullptr) {
+        return;
+    }
+    cQuestSvReqGetTutorialQuestList* pGetTutorialQuestList = static_cast<cQuestSvReqGetTutorialQuestList*>(t0);
+    t0->setFromClass(static_cast<MtObject*>(this)).setCallbackFunc(static_cast<cQuestSvRequest::PCallbackFunc>(&::cTutorialQuestManager::callbackGetQuestList));
+    pGetTutorialQuestList->mStageNo = mStageNo;
 }
 
 __attribute__((weak)) void cTutorialQuestManager::registQuestList() {
@@ -42,14 +57,23 @@ __attribute__((weak)) void cTutorialQuestManager::registQuestList() {
     /* stub */
 }
 
-__attribute__((weak)) void cTutorialQuestManager::callbackClear(nQuest::SCHEDULE_ID scheduleId, bool isParty) {
-    DDON_STUB("cTutorialQuestManager::callbackClear")
-    /* stub */
+void cTutorialQuestManager::callbackClear(nQuest::SCHEDULE_ID scheduleId, bool isParty) {
+    if (getQuestTask(scheduleId) != nullptr) {
+        sQuestManagerExt::getInstance()->requestGetQuestCompleteList(static_cast<nQuest::SV_QUEST_TYPE>(4));
+    }
+    cQuestManagerBase::callbackClear(scheduleId, isParty);
 }
 
-__attribute__((weak)) void cTutorialQuestManager::registTask(const TutorialQuestOrderListVec& list) {
-    DDON_STUB("cTutorialQuestManager::registTask")
-    /* stub */
+void cTutorialQuestManager::registTask(const TutorialQuestOrderListVec& list) {
+    const u32 taskNum = list.length();
+    for (u32 i = 0; i < taskNum; i++) {
+        CDataTutorialQuestOrderList* pOrder = list[i];
+        cQuestTask* pTask = nullptr;
+        cQuestManagerBase::registTask(pOrder->m_Param, &pTask);
+        if (pTask != nullptr) {
+            pTask->setEnableCancel(pOrder->m_ucEnableCancel);
+        }
+    }
 }
 
 void cTutorialQuestManager::release() {

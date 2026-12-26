@@ -31,45 +31,26 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((noinline)) cGUIObjMessage::~cGUIObjMessage() {
-    DDON_STUB("cGUIObjMessage::~cGUIObjMessage")
-    /* stub */
-}
-
-cGUIObjNull::~cGUIObjNull() {
-    DDON_STUB("cGUIObjNull::~cGUIObjNull")
-    /* stub */
+cGUIObjMessage::~cGUIObjMessage() {
+    cGUIObjMessage::clearMessage();
 }
 
 cGUIObjPolygon::~cGUIObjPolygon() {
-    DDON_STUB("cGUIObjPolygon::~cGUIObjPolygon")
-    /* stub */
-}
-
-cGUIObjScissorMask::~cGUIObjScissorMask() {
-    DDON_STUB("cGUIObjScissorMask::~cGUIObjScissorMask")
-    /* stub */
+    sGUI::getInstance()->freeVertexBuffer(mVertexObject);
 }
 
 const MtDTI& cGUIObj2D::getDTI() const {
     return cGUIObj2D::DTI;
 }
 
-cGUIObj2D::cGUIObj2D() {
-    DDON_STUB("cGUIObj2D::cGUIObj2D")
-    /* stub */
-}
-
-cGUIObj2D::~cGUIObj2D() {
-    DDON_STUB("cGUIObj2D::~cGUIObj2D")
-    /* stub */
+cGUIObj2D::cGUIObj2D() : mPosition(0.0f, 0.0f, 0.0f, 1.0f), mRotation(0.0f, 0.0f, 0.0f, 0.0f), mControlPoint(CTRLPNT_LT), mReferencePosition(1), mReferenceRotation(1), mReferenceScaleX(3), mReferenceScaleY(3), mReferenceScaleZ(3) {
 }
 
 MtUI* cGUIObj2D::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-__attribute__((weak)) void cGUIObj2D::createProperty(MtPropertyList& s) {
+void cGUIObj2D::createProperty(MtPropertyList& s) {
     this->cGUIObject::createProperty(s);
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "ControlPoint", reinterpret_cast<MT_MFUNC>(&::cGUIObj2D::getControlPoint), reinterpret_cast<MT_MFUNC>(&::cGUIObj2D::setControlPoint), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_BOOL, "ReferencePosition", reinterpret_cast<MT_MFUNC>(&::cGUIObj2D::isReferencePosition), reinterpret_cast<MT_MFUNC>(&::cGUIObj2D::setReferencePosition), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
@@ -87,30 +68,13 @@ __attribute__((weak)) void cGUIObj2D::createProperty(MtPropertyList& s) {
 }
 
 void cGUIObj2D::setPosition(const MtVector4& pos) {
-    // Approximate from the ELF
-    if (mPosition.x == pos.x) {
-        if (mPosition.y == pos.y) {
-            if (mPosition.z == pos.z) {
-                if (mPosition.w != pos.w) {
-                    mPosition = pos;
-                    *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 86) = (*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 86)) | 2;
-                }
-            } else {
-                mPosition = pos;
-                *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 86) = (*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 86)) | 2;
-            }
-        } else {
-            mPosition = pos;
-            *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 86) = (*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 86)) | 2;
-        }
-    } else {
+    if ((mPosition.x != pos.x) || ((mPosition.y != pos.y) || ((mPosition.z != pos.z) || (mPosition.w != pos.w)))) {
         mPosition = pos;
         *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 86) = (*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 86)) | 2;
     }
 }
 
 void cGUIObj2D::setPositionX(f32 v) {
-    // Approximate from the ELF
     if (mPosition.x == v) {
         return;
     }
@@ -121,7 +85,6 @@ void cGUIObj2D::setPositionX(f32 v) {
 static auto ddon_emit_0x01b72740 __attribute__((used)) = &cGUIObj2D::getPositionX;
 
 void cGUIObj2D::setPositionY(f32 v) {
-    // Approximate from the ELF
     if (mPosition.y == v) {
         return;
     }
@@ -132,7 +95,6 @@ void cGUIObj2D::setPositionY(f32 v) {
 static auto ddon_emit_0x01b72750 __attribute__((used)) = &cGUIObj2D::getPositionY;
 
 void cGUIObj2D::setPositionZ(f32 v) {
-    // Approximate from the ELF
     if (mPosition.z == v) {
         return;
     }
@@ -143,7 +105,6 @@ void cGUIObj2D::setPositionZ(f32 v) {
 static auto ddon_emit_0x01b72760 __attribute__((used)) = &cGUIObj2D::getPositionZ;
 
 void cGUIObj2D::setRotationX(f32 v) {
-    // Approximate from the ELF
     if (mRotation.x == (0.017453294f * v)) {
         return;
     }
@@ -154,7 +115,6 @@ void cGUIObj2D::setRotationX(f32 v) {
 static auto ddon_emit_0x01b72770 __attribute__((used)) = &cGUIObj2D::getRotationX;
 
 void cGUIObj2D::setRotationY(f32 v) {
-    // Approximate from the ELF
     if (mRotation.y == (0.017453294f * v)) {
         return;
     }
@@ -165,7 +125,6 @@ void cGUIObj2D::setRotationY(f32 v) {
 static auto ddon_emit_0x01b72790 __attribute__((used)) = &cGUIObj2D::getRotationY;
 
 void cGUIObj2D::setRotationZ(f32 v) {
-    // Approximate from the ELF
     if (mRotation.z == (0.017453294f * v)) {
         return;
     }
@@ -184,7 +143,7 @@ void cGUIObj2D::setControlPoint(u32 cp) {
 
 static auto ddon_emit_0x01b726e0 __attribute__((used)) = &cGUIObj2D::getControlPoint;
 
-__attribute__((weak)) void cGUIObj2D::setReferencePosition(bool v) {
+void cGUIObj2D::setReferencePosition(bool v) {
     if (static_cast<u8>(mReferencePosition) ^ static_cast<u8>(v)) {
         mReferencePosition = v;
         *reinterpret_cast<u32*>(reinterpret_cast<u8*>(this) + 0x54) |= 0x20000u;
@@ -193,7 +152,7 @@ __attribute__((weak)) void cGUIObj2D::setReferencePosition(bool v) {
 
 static auto ddon_emit_0x01b726f0 __attribute__((used)) = &cGUIObj2D::isReferencePosition;
 
-__attribute__((weak)) void cGUIObj2D::setReferenceRotation(bool v) {
+void cGUIObj2D::setReferenceRotation(bool v) {
     if (isReferenceRotation() != v) {
         mReferenceRotation = v;
         *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 86) |= 2;
@@ -203,7 +162,6 @@ __attribute__((weak)) void cGUIObj2D::setReferenceRotation(bool v) {
 static auto ddon_emit_0x01b72700 __attribute__((used)) = &cGUIObj2D::isReferenceRotation;
 
 void cGUIObj2D::setReferenceScaleX(u32 type) {
-    // Approximate from the ELF
     if (mReferenceScaleX == type) {
         return;
     }
@@ -214,7 +172,6 @@ void cGUIObj2D::setReferenceScaleX(u32 type) {
 static auto ddon_emit_0x01b72710 __attribute__((used)) = &cGUIObj2D::getReferenceScaleX;
 
 void cGUIObj2D::setReferenceScaleY(u32 type) {
-    // Approximate from the ELF
     if (mReferenceScaleY == type) {
         return;
     }
@@ -225,7 +182,6 @@ void cGUIObj2D::setReferenceScaleY(u32 type) {
 static auto ddon_emit_0x01b72720 __attribute__((used)) = &cGUIObj2D::getReferenceScaleY;
 
 void cGUIObj2D::setReferenceScaleZ(u32 type) {
-    // Approximate from the ELF
     if (mReferenceScaleZ == type) {
         return;
     }
@@ -235,24 +191,95 @@ void cGUIObj2D::setReferenceScaleZ(u32 type) {
 
 static auto ddon_emit_0x01b72730 __attribute__((used)) = &cGUIObj2D::getReferenceScaleZ;
 
-__attribute__((weak)) void cGUIObj2D::getRectFromSize(MtRectF& rect, const MtFloat2& size) const {
-    DDON_STUB("cGUIObj2D::getRectFromSize")
-    /* stub */
+void cGUIObj2D::getRectFromSize(MtRectF& rect, const MtFloat2& size) const {
+    switch (mControlPoint & CTRLPNT_H_MASK) {
+    case CTRLPNT_LEFT:
+        rect.l = 0.0f;
+        rect.r = size.x;
+        break;
+    case CTRLPNT_CENTERH:
+        rect.l = size.x * -0.5f;
+        rect.r = -rect.l;
+        break;
+    case CTRLPNT_RIGHT:
+        rect.l = -size.x;
+        rect.r = 0.0f;
+        break;
+    }
+    f32 axis = is3D() ? -1.0f : 1.0f;
+    switch (mControlPoint & CTRLPNT_V_MASK) {
+    case CTRLPNT_TOP:
+        rect.t = 0.0f;
+        rect.b = size.y * axis;
+        break;
+    case CTRLPNT_CENTERV:
+        rect.t = size.y * axis * -0.5f;
+        rect.b = -rect.t;
+        break;
+    case CTRLPNT_BOTTOM:
+        rect.t = -(size.y * axis);
+        rect.b = 0.0f;
+        break;
+    }
 }
 
-__attribute__((weak)) void cGUIObj2D::calcMatrix(const MtMatrix& wmat) {
-    DDON_STUB("cGUIObj2D::calcMatrix")
-    /* stub */
+void cGUIObj2D::calcMatrix(const MtMatrix& wmat) {
+    MtMatrix pmat = MtMatrix::Identity;
+    MtMatrix lmat;
+    lmat.setRotTransXYZ(mRotation, mPosition);
+    if (isReferencePosition()) {
+        pmat.setTranslate(wmat.m[3]);
+    }
+    MtVector4 parentScale(wmat.m[0].length(), wmat.m[1].length(), wmat.m[2].length(), 1.0f);
+    if (isReferenceRotation()) {
+        if (__builtin_fabsf(parentScale.x) < 1.1920929e-07f) {
+            pmat.m[0] = wmat.m[0];
+        } else {
+            pmat.m[0] = wmat.m[0] * (1.0f / parentScale.x);
+        }
+        if (__builtin_fabsf(parentScale.y) < 1.1920929e-07f) {
+            pmat.m[1] = wmat.m[1];
+        } else {
+            pmat.m[1] = wmat.m[1] * (1.0f / parentScale.y);
+        }
+        if (__builtin_fabsf(parentScale.z) < 1.1920929e-07f) {
+            pmat.m[2] = wmat.m[2];
+        } else {
+            pmat.m[2] = wmat.m[2] * (1.0f / parentScale.z);
+        }
+    }
+    if (!is3D()) {
+        const MtVector2& parentResolutionScale = getUnit()->getResolutionAdjustScale(static_cast<nGUI::RESOLUTION_ADJUST>(getParentResolutionAdjust()));
+        parentScale.x /= parentResolutionScale.x;
+        parentScale.y /= parentResolutionScale.y;
+    }
+    MtVector4 offsetScale;
+    MtVector4 objectScale;
+    nGUI::calcScale(offsetScale.x, objectScale.x, MtVector4::One.x, parentScale.x, static_cast<nGUI::SCALING_TYPE>(getReferenceScaleX()));
+    nGUI::calcScale(offsetScale.y, objectScale.y, MtVector4::One.y, parentScale.y, static_cast<nGUI::SCALING_TYPE>(getReferenceScaleY()));
+    nGUI::calcScale(offsetScale.z, objectScale.z, MtVector4::One.z, parentScale.z, static_cast<nGUI::SCALING_TYPE>(getReferenceScaleZ()));
+    offsetScale.w = 1.0f;
+    lmat.m[0] *= objectScale.x;
+    lmat.m[1] *= objectScale.y;
+    lmat.m[2] *= objectScale.z;
+    if (!is3D()) {
+        const MtVector2& resolutionScale = getUnit()->getResolutionAdjustScale(static_cast<nGUI::RESOLUTION_ADJUST>(getValidResolutionAdjust()));
+        offsetScale.x *= resolutionScale.x;
+        offsetScale.y *= resolutionScale.y;
+    }
+    lmat.m[3] *= offsetScale;
+    mMat = lmat * pmat;
+    if (!is3D()) {
+        const MtVector2& resolutionScale = getUnit()->getResolutionAdjustScale(static_cast<nGUI::RESOLUTION_ADJUST>(getValidResolutionAdjust()));
+        mMat.m[0] *= resolutionScale.x;
+        mMat.m[1] *= resolutionScale.y;
+    }
 }
 
 __attribute__((weak)) void cGUIObj2D::calcBoundingPosition(MtVector3* pPosition, const MtFloat2& size, f32 ratio) const {
     DDON_STUB("cGUIObj2D::calcBoundingPosition")
     /* stub */
 }
-
-inline cGUIObj2D::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cGUIObj2D::MyDTI cGUIObj2D::DTI("cGUIObj2D", &::cGUIObject::DTI, 208ul, 0u, 1u);
 
 MtObject* cGUIObj2D::MyDTI::newInstance() const {
     return nullptr;
@@ -266,9 +293,25 @@ void* cGUIObjChildAnimationRoot::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+cGUIObjChildAnimationRoot::cGUIObjChildAnimationRoot() : mChildAnimPlay(1), mSequenceId(1), mpObject(nullptr), mpChildRoot(nullptr), mChildAnimCurrentFrame(0.0f) {
+    setPlayable(true);
+    setDrawable(true);
+    mDelete_pObjectBuffer = true;
+}
+
 cGUIObjChildAnimationRoot::~cGUIObjChildAnimationRoot() {
-    DDON_STUB("cGUIObjChildAnimationRoot::~cGUIObjChildAnimationRoot")
-    /* stub */
+    if (mpChildRoot != nullptr) {
+        if (mDeleteChild) {
+            delete mpChildRoot;
+            mpChildRoot = nullptr;
+        }
+    }
+    if (mDelete_pObjectBuffer) {
+        if (mpObject != nullptr) {
+            memFree(mpObject);
+            mpObject = nullptr;
+        }
+    }
 }
 
 MtUI* cGUIObjChildAnimationRoot::createUI(MtProperty& prop) {
@@ -357,7 +400,6 @@ bool cGUIObjChildAnimationRoot::isChildAnimationEnd() const {
 }
 
 void cGUIObjChildAnimationRoot::init() {
-    // Approximate from the ELF
     if (mpChildRoot != nullptr) {
         mChildAnimCurrentFrame = 0.0f;
         mpChildRoot->msgInit();
@@ -367,7 +409,6 @@ void cGUIObjChildAnimationRoot::init() {
 }
 
 void cGUIObjChildAnimationRoot::initProperty() {
-    // Approximate from the ELF
     if (mpChildRoot != nullptr) {
         mpChildRoot->initProperty();
     }
@@ -390,7 +431,6 @@ void cGUIObjChildAnimationRoot::initProperty() {
 }
 
 void cGUIObjChildAnimationRoot::play(f32 delta) {
-    // Approximate from the ELF
     cGUIObjRoot* j0;
     cGUIObjRoot* t0 = mpChildRoot;
     if (t0 == nullptr) {
@@ -414,7 +454,6 @@ void cGUIObjChildAnimationRoot::draw(nGUI::Draw& drawObj) {
 }
 
 void cGUIObjChildAnimationRoot::calcMatrix(const MtMatrix& wmat) {
-    // Approximate from the ELF
     this->cGUIObjNull::calcMatrix(wmat);
     if (mpChildRoot == nullptr) {
         return;
@@ -430,13 +469,19 @@ bool cGUIObjChildAnimationRoot::checkHit(const MtVector3& pt, f32 ratio, const M
     }
 }
 
-__attribute__((weak)) void cGUIObjChildAnimationRoot::setParentResolutionAdjust(u32 type) {
-    DDON_STUB("cGUIObjChildAnimationRoot::setParentResolutionAdjust")
-    /* stub */
+void cGUIObjChildAnimationRoot::setParentResolutionAdjust(u32 type) {
+    if (mParentResolutionAdjust != type) {
+        mParentResolutionAdjust = type;
+        for (cGUIObject* pChild = mpChild; pChild != nullptr; pChild = pChild->mpNext) {
+            pChild->setParentResolutionAdjust(type);
+        }
+        if (mpChildRoot != nullptr) {
+            mpChildRoot->setParentResolutionAdjust(type);
+        }
+    }
 }
 
-__attribute__((weak)) void cGUIObjChildAnimationRoot::setChildAnimationCurrentFrame2(cGUIObject* pObject, f32 frame) {
-    // Approximate from the ELF
+void cGUIObjChildAnimationRoot::setChildAnimationCurrentFrame2(cGUIObject* pObject, f32 frame) {
     pObject->setCurrentFrame(frame, true);
     for (cGUIObject* pChild = pObject->mpChild;;) {
         if (pChild == nullptr) {
@@ -448,14 +493,27 @@ __attribute__((weak)) void cGUIObjChildAnimationRoot::setChildAnimationCurrentFr
     }
 }
 
-__attribute__((weak)) void cGUIObjChildAnimationRoot::setExtendData(void* pData) {
-    DDON_STUB("cGUIObjChildAnimationRoot::setExtendData")
-    /* stub */
+void cGUIObjChildAnimationRoot::setExtendData(void* pData) {
+    if (getResource() == nullptr) {
+        return;
+    }
+    u32 animationId = *static_cast<const u32*>(pData);
+    if (isDeleteChild()) {
+        if (mpChildRoot != nullptr) {
+            delete mpChildRoot;
+            mpChildRoot = nullptr;
+        }
+    }
+    if (isDeleteObjectBuffer()) {
+        if (mpObject != nullptr) {
+            memFree(mpObject);
+            mpObject = nullptr;
+        }
+    }
+    bool IsAllocByPlacementNew = false;
+    mpChildRoot = cGUIInstAnimation::createAnimation(getUnit(), getResource(), animationId, mpObject, IsAllocByPlacementNew);
+    setDeleteObjectBuffer(!IsAllocByPlacementNew);
 }
-
-inline cGUIObjChildAnimationRoot::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cGUIObjChildAnimationRoot::MyDTI cGUIObjChildAnimationRoot::DTI("cGUIObjChildAnimationRoot", &::cGUIObjNull::DTI, 256ul, 0u, 2u);
 
 MtObject* cGUIObjChildAnimationRoot::MyDTI::newInstance() const {
     return new (16u) cGUIObjChildAnimationRoot;
@@ -469,9 +527,8 @@ void* cGUIObjColorAdjust::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-cGUIObjColorAdjust::cGUIObjColorAdjust() {
-    DDON_STUB("cGUIObjColorAdjust::cGUIObjColorAdjust")
-    /* stub */
+cGUIObjColorAdjust::cGUIObjColorAdjust() : mColorControl(0), mAmbientColor(0u), mColorScale(1.0f, 1.0f, 1.0f, 1.0f) {
+    setDrawable(true);
 }
 
 MtUI* cGUIObjColorAdjust::createUI(MtProperty& prop) {
@@ -505,10 +562,6 @@ void cGUIObjColorAdjust::setColorScale(const MtVector4& color) {
 
 static auto ddon_emit_0x01b72680 __attribute__((used)) = &cGUIObjColorAdjust::getColorScale;
 
-void cGUIObjColorAdjust::setAmbientColor(const MtColor& color) {
-    mAmbientColor.rgba = color.rgba;
-}
-
 MtColor cGUIObjColorAdjust::getAmbientColor() const {
     MtColor result;
     result.rgba = mAmbientColor.rgba;
@@ -519,9 +572,19 @@ static auto ddon_emit_0x01b726c0 __attribute__((used)) = &cGUIObjColorAdjust::se
 
 static auto ddon_emit_0x01b726b0 __attribute__((used)) = &cGUIObjColorAdjust::getSaturation;
 
-__attribute__((weak)) void cGUIObjColorAdjust::beginDraw(nGUI::Draw& drawObj) {
-    DDON_STUB("cGUIObjColorAdjust::beginDraw")
-    /* stub */
+void cGUIObjColorAdjust::beginDraw(nGUI::Draw& drawObj) {
+    switch (mColorControl) {
+    case 0: {
+        MtVector4 ambientColor(static_cast<f32>(static_cast<u32>(mAmbientColor.r)) * (1.0f / 255.0f), static_cast<f32>(static_cast<u32>(mAmbientColor.g)) * (1.0f / 255.0f), static_cast<f32>(static_cast<u32>(mAmbientColor.b)) * (1.0f / 255.0f), static_cast<f32>(static_cast<u32>(mAmbientColor.a)) * (1.0f / 255.0f));
+        drawObj.pushColorConstantBuffer(mColorScale, ambientColor);
+        break;
+    }
+    case 1:
+        drawObj.setColorAttribute(true, mColorScale.w);
+        break;
+    default:
+        break;
+    }
 }
 
 void cGUIObjColorAdjust::endDraw(nGUI::Draw& drawObj) {
@@ -534,13 +597,8 @@ void cGUIObjColorAdjust::endDraw(nGUI::Draw& drawObj) {
     }
 }
 
-inline cGUIObjColorAdjust::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cGUIObjColorAdjust::MyDTI cGUIObjColorAdjust::DTI("cGUIObjColorAdjust", &::cGUIObject::DTI, 192ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cGUIObjColorAdjust::MyDTI::newInstance() const {
-    DDON_STUB("cGUIObjColorAdjust::MyDTI::newInstance")
-    return nullptr;
+MtObject* cGUIObjColorAdjust::MyDTI::newInstance() const {
+    return new (16u) cGUIObjColorAdjust;
 }
 
 const MtDTI& cGUIObjMessage::getDTI() const {
@@ -551,9 +609,12 @@ void* cGUIObjMessage::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-cGUIObjMessage::cGUIObjMessage() {
-    DDON_STUB("cGUIObjMessage::cGUIObjMessage")
-    /* stub */
+cGUIObjMessage::cGUIObjMessage() : mpMTag(nullptr), mpDrawMTag(nullptr), mMsgWidth(0.0f), mMsgHeight(0.0f), mColor(MtColor::White), mFontSize(16, 16), mSize(0.0f, 0.0f), mMsgAttr(ATTR_ANALYZE_TAG), mFontSlot(0u), mLayout(0u), mLetterHAlign(0u), mLetterVAlign(3u), mSamplerState(0u), mIconColorType(2u), mAutoWrap(0u), mResolutionAdjust(0u), mLineSpace(0), mLetterSpace(0), mMessageId(0xFFFFFFFFu), mpMessageIndexName(nullptr), mOldSamplerState(0u), mSamplerChangeFlag(0u) {
+    mAttr |= ATTR_PLAYABLE;
+    for (u32 i = 0; i < 2; i++) {
+        mFontFilterId[i] = 0xFFFFFFFFu;
+        mpFFDrawMTag[i] = nullptr;
+    }
 }
 
 MtUI* cGUIObjMessage::createUI(MtProperty& prop) {
@@ -569,9 +630,8 @@ bool cGUIObjMessage::isDrawableStatic() const {
     return true;
 }
 
-__attribute__((weak)) void cGUIObjMessage::setAutoWrap(u32 wrapMode) {
-    DDON_STUB("cGUIObjMessage::setAutoWrap")
-    /* stub */
+void cGUIObjMessage::setAutoWrap(u32 wrapMode) {
+    mAutoWrap = wrapMode;
 }
 
 static auto ddon_emit_0x01b72f00 __attribute__((used)) = &cGUIObjMessage::getAutoWrap;
@@ -580,17 +640,11 @@ void cGUIObjMessage::setAutoScale(bool e) {
     mMsgAttr = !e ? (mMsgAttr & 0xFFFFFFFEu) : (mMsgAttr | 1u);
 }
 
-bool cGUIObjMessage::isAutoScale() const {
-    // Approximate from the ELF
-    return static_cast<bool>(mMsgAttr & 1u);
-}
-
 void cGUIObjMessage::setMonospace(bool e) {
     mMsgAttr = !e ? (mMsgAttr & 0xFFFFFFFDu) : (mMsgAttr | 2u);
 }
 
 bool cGUIObjMessage::isMonospace() const {
-    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 296)) & 2) >> 1);
 }
 
@@ -599,7 +653,6 @@ void cGUIObjMessage::setUseRuby(bool e) {
 }
 
 bool cGUIObjMessage::isUseRuby() const {
-    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 296)) & 4) >> 2);
 }
 
@@ -623,16 +676,14 @@ void cGUIObjMessage::setLayout(u32 layout) {
 
 static auto ddon_emit_0x01b72f60 __attribute__((used)) = &cGUIObjMessage::getLayout;
 
-__attribute__((weak)) void cGUIObjMessage::setLetterHAlign(u32 letterHAlign) {
-    DDON_STUB("cGUIObjMessage::setLetterHAlign")
-    /* stub */
+void cGUIObjMessage::setLetterHAlign(u32 letterHAlign) {
+    mLetterHAlign = letterHAlign;
 }
 
 static auto ddon_emit_0x01b72f70 __attribute__((used)) = &cGUIObjMessage::getLetterHAlign;
 
-__attribute__((weak)) void cGUIObjMessage::setLetterVAlign(u32 letterVAlign) {
-    DDON_STUB("cGUIObjMessage::setLetterVAlign")
-    /* stub */
+void cGUIObjMessage::setLetterVAlign(u32 letterVAlign) {
+    mLetterVAlign = letterVAlign;
 }
 
 static auto ddon_emit_0x01b72f80 __attribute__((used)) = &cGUIObjMessage::getLetterVAlign;
@@ -641,21 +692,13 @@ void cGUIObjMessage::setLineSpace(s32 space) {
     mLineSpace = space;
 }
 
-s32 cGUIObjMessage::getLineSpace() const {
-    // Approximate from the ELF
-    return static_cast<short>(*reinterpret_cast<const unsigned short*>(reinterpret_cast<const char*>(this) + 308));
-}
+static auto ddon_emit_0x01b72f40 __attribute__((used)) = &cGUIObjMessage::getLineSpace;
 
 void cGUIObjMessage::setLetterSpace(s32 space) {
     mLetterSpace = space;
 }
 
-s32 cGUIObjMessage::getLetterSpace() const {
-    // Approximate from the ELF
-    return static_cast<s32>(static_cast<unsigned int>(static_cast<long>(*reinterpret_cast<const unsigned long*>(reinterpret_cast<const char*>(this) + 304)) >> 48));
-}
-
-__attribute__((weak)) void cGUIObjMessage::setMessageId(u32 id) {
+void cGUIObjMessage::setMessageId(u32 id) {
     if (mMessageId != id) {
         mMessageId = id;
         MT_CTSTR t1 = nullptr;
@@ -666,9 +709,20 @@ __attribute__((weak)) void cGUIObjMessage::setMessageId(u32 id) {
 
 static auto ddon_emit_0x01b72ff0 __attribute__((used)) = &cGUIObjMessage::getMessageId;
 
-__attribute__((weak)) void cGUIObjMessage::setMessageIndexName(const MtString& name) {
-    DDON_STUB("cGUIObjMessage::setMessageIndexName")
-    /* stub */
+void cGUIObjMessage::setMessageIndexName(const MtString& name) {
+    rGUIMessage* pResource = getMessageResource();
+    if (pResource == nullptr) {
+        return;
+    }
+    const rGUIMessage::INDEX* pIndex = pResource->getIndex(name);
+    if (pIndex == nullptr) {
+        return;
+    }
+    if (mpMessageIndexName != nullptr && strcmp(mpMessageIndexName, name) == 0) {
+        return;
+    }
+    mpMessageIndexName = pIndex->pName;
+    setMessage(pResource->getMessage(pIndex->index));
 }
 
 static auto ddon_emit_0x01b73000 __attribute__((used)) = &cGUIObjMessage::getMessageIndexName;
@@ -682,11 +736,7 @@ void cGUIObjMessage::setFontSize(const MtSize& size) {
     mMsgAttr = mMsgAttr | 0x10000u;
 }
 
-MtSize cGUIObjMessage::getFontSize() const {
-    MtSize result;
-    result.wh = mFontSize.wh;
-    return result;
-}
+static auto ddon_emit_0x01b72fd0 __attribute__((used)) = &cGUIObjMessage::getFontSize;
 
 void cGUIObjMessage::setSize(const MtFloat2& size) {
     mSize = size;
@@ -701,33 +751,27 @@ void cGUIObjMessage::setColor(const MtColor& color) {
     }
 }
 
-MtColor cGUIObjMessage::getColor() const {
-    MtColor result;
-    result.rgba = mColor.rgba;
-    return result;
-}
-
-__attribute__((weak)) void cGUIObjMessage::setAlpha(u8 alpha) {
-    DDON_STUB("cGUIObjMessage::setAlpha")
-    /* stub */
+void cGUIObjMessage::setAlpha(u8 alpha) {
+    if (mColor.a != alpha) {
+        mColor.a = alpha;
+        setUpdateDraw();
+    }
 }
 
 u8 cGUIObjMessage::getAlpha() const {
-    // Approximate from the ELF
-    return *reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 231);
+    return static_cast<u8>(mColor.a);
 }
 
 void cGUIObjMessage::setRGB(const MtColor& rgb) {
-    // Approximate from the ELF
     u32 t0 = mColor.rgba;
     const u32 t1 = rgb.rgba;
     if (((t0 ^ t1) & 0xFFFFFFu) == 0) {
         return;
     }
-    mColor.rgba = static_cast<u32>(static_cast<unsigned long>(t0 & 0xFFFFFF00u) | static_cast<unsigned long>(static_cast<unsigned char>(t1)));
+    mColor.rgba = (t0 & 0xFFFFFF00u) | static_cast<unsigned char>(t1);
     const u32 t2 = rgb.rgba;
-    mColor.rgba = static_cast<u32>(static_cast<unsigned long>(t2 & 0xFF00u) | ((static_cast<unsigned long>(t0 & 0xFFFFFF00u) | static_cast<unsigned long>(static_cast<unsigned char>(t1))) & 0xFFFF00FFul));
-    mColor.rgba = static_cast<u32>(static_cast<unsigned long>(rgb.rgba & 0xFF0000u) | ((static_cast<unsigned long>(t2 & 0xFF00u) | ((static_cast<unsigned long>(t0 & 0xFFFFFF00u) | static_cast<unsigned long>(static_cast<unsigned char>(t1))) & 0xFFFF00FFul)) & 0xFF00FFFFul));
+    mColor.rgba = (t2 & 0xFF00u) | (((t0 & 0xFFFFFF00u) | static_cast<unsigned char>(t1)) & 0xFFFF00FFu);
+    mColor.rgba = (rgb.rgba & 0xFF0000u) | (((t2 & 0xFF00u) | (((t0 & 0xFFFFFF00u) | static_cast<unsigned char>(t1)) & 0xFFFF00FFu)) & 0xFF00FFFFu);
     setUpdateDraw();
 }
 
@@ -737,26 +781,29 @@ MtColor cGUIObjMessage::getRGB() const {
     return result;
 }
 
-__attribute__((weak)) void cGUIObjMessage::setSamplerState(u32 state) {
-    DDON_STUB("cGUIObjMessage::setSamplerState")
-    /* stub */
+void cGUIObjMessage::setSamplerState(u32 state) {
+    if (mSamplerState != state) {
+        mSamplerState = state;
+        setUpdateDraw();
+    }
 }
 
 static auto ddon_emit_0x01b72ef0 __attribute__((used)) = &cGUIObjMessage::getSamplerState;
 
-__attribute__((weak)) void cGUIObjMessage::setIconColorType(u32 type) {
-    DDON_STUB("cGUIObjMessage::setIconColorType")
-    /* stub */
+void cGUIObjMessage::setIconColorType(u32 type) {
+    mIconColorType = type;
 }
 
-__attribute__((weak)) u32 cGUIObjMessage::getIconColorType() const {
-    DDON_STUB("cGUIObjMessage::getIconColorType")
-    return {};
+u32 cGUIObjMessage::getIconColorType() const {
+    return mIconColorType;
 }
 
-__attribute__((weak)) void cGUIObjMessage::setResolutionAdjust(u32 type) {
-    DDON_STUB("cGUIObjMessage::setResolutionAdjust")
-    /* stub */
+void cGUIObjMessage::setResolutionAdjust(u32 type) {
+    if (mResolutionAdjust == type) {
+        return;
+    }
+    mResolutionAdjust = type;
+    mAttr |= ATTR_UPDATE_MATRIX;
 }
 
 static auto ddon_emit_0x01b72e40 __attribute__((used)) = &cGUIObjMessage::getResolutionAdjust;
@@ -856,7 +903,6 @@ u32 cGUIObjMessage::getLineNum(u32 pageIndex) const {
 }
 
 f32 cGUIObjMessage::getLineHeight(u32 lineIndex, u32 pageIndex) const {
-    // Approximate from the ELF
     nGUI::MTAG* pMTag = cGUIMessageAnalyzer::getPage(mpMTag, pageIndex);
     f32 v1_9;
     if (pMTag == nullptr) {
@@ -895,18 +941,18 @@ u32 cGUIObjMessage::getLineCharCount(u32 lineIndex, u32 pageIndex, bool countIco
     return cGUIMessageAnalyzer::getLineCharCount(mpMTag, lineIndex, pageIndex, countIcon);
 }
 
-__attribute__((weak)) MtFloat2 cGUIObjMessage::getCharPos(u32 charIndex, u32 lineIndex, u32 pageIndex, bool countIcon) const {
-    DDON_STUB("cGUIObjMessage::getCharPos")
-    __builtin_unreachable();
+MtFloat2 cGUIObjMessage::getCharPos(u32 charIndex, u32 lineIndex, u32 pageIndex, bool countIcon) const {
+    return cGUIMessageAnalyzer::getCharPos(mpMTag, charIndex, lineIndex, pageIndex, countIcon);
 }
 
 MtSizeF cGUIObjMessage::getCharSize(u32 charIndex, u32 lineIndex, u32 pageIndex, bool countIcon) const {
     return cGUIMessageAnalyzer::getCharSize(mpMTag, charIndex, lineIndex, pageIndex, countIcon);
 }
 
-__attribute__((weak)) MtAABB cGUIObjMessage::calcBoundingBox() const {
-    DDON_STUB("cGUIObjMessage::calcBoundingBox")
-    __builtin_unreachable();
+MtAABB cGUIObjMessage::calcBoundingBox() const {
+    MtVector3 pos[4];
+    calcBoundingPosition(pos, mSize, 1.0f);
+    return MtAABB(pos, 4);
 }
 
 void cGUIObjMessage::play(f32 delta) {
@@ -922,9 +968,34 @@ __attribute__((weak)) void cGUIObjMessage::draw(nGUI::Draw& drawObj) {
     /* stub */
 }
 
-__attribute__((weak)) bool cGUIObjMessage::checkHit(const MtVector3& pt, f32 ratio, const MtRay* const pRay) const {
-    DDON_STUB("cGUIObjMessage::checkHit")
-    return {};
+bool cGUIObjMessage::checkHit(const MtVector3& pt, f32 ratio, const MtRay* const pRay) const {
+    if (mSize == MtFloat2::Zero) {
+        return false;
+    }
+    if (is3D()) {
+        if (pRay == nullptr) {
+            return false;
+        }
+        MtMatrix mat = mMat.inverse();
+        MtVector3 normal = pRay->dir.transformNormal(mat);
+                MtRay ray(MtVector4(pRay->from, 1.0f).transform(mat), normal.normalizeFast());
+        const f32 a = ray.dir.innerProduct(MtVector3::AxisZ);
+        if (a > -1.1920929e-07f && a < 1.1920929e-07f) {
+            return false;
+        }
+                f32 t = -ray.from.innerProduct(MtVector3::AxisZ) / a;
+        MtPointF p(ray.from.x + ray.dir.x * t, ray.from.y + ray.dir.y * t);
+        MtRectF rect;
+        getRectFromSize(rect, mSize);
+        rect.normalize();
+        f32 x = (rect.w() * ratio - rect.w()) * 0.5f;
+        f32 y = (rect.h() * ratio - rect.h()) * 0.5f;
+        rect.inflate(x, y);
+        return rect.intersect(p);
+    }
+    MtVector3 pos[4];
+    calcBoundingPosition(pos, mSize, ratio);
+    return checkHitLine(pos, 4, pt);
 }
 
 void cGUIObjMessage::invisible() {
@@ -934,19 +1005,45 @@ void cGUIObjMessage::invisible() {
     clearMessage();
 }
 
-__attribute__((weak)) void cGUIObjMessage::analyzeMessage(MT_CTSTR msg, u32 length, s32 pageIndex) {
-    DDON_STUB("cGUIObjMessage::analyzeMessage")
-    /* stub */
+void cGUIObjMessage::analyzeMessage(MT_CTSTR msg, u32 length, s32 pageIndex) {
+    clearMessage();
+    if (msg == nullptr) {
+        return;
+    }
+    cGUIMessageAnalyzer analyzer(this, pageIndex);
+    mpMTag = analyzer.analyze(msg, length);
+    mMsgWidth = analyzer.getMessageWidth();
+    mMsgHeight = analyzer.getMessageHeight();
+    setDrawable(true);
 }
 
-__attribute__((weak)) void cGUIObjMessage::analyzeGenderMessage(MT_CTSTR msg, nGUI::GENDER speakerGender, nGUI::GENDER listenerGender, u32 length) {
-    DDON_STUB("cGUIObjMessage::analyzeGenderMessage")
-    /* stub */
+void cGUIObjMessage::analyzeGenderMessage(MT_CTSTR msg, nGUI::GENDER speakerGender, nGUI::GENDER listenerGender, u32 length) {
+    clearMessage();
+    if (msg == nullptr) {
+        return;
+    }
+    cGUIMessageAnalyzer analyzer(this, -1);
+    analyzer.setSpeakerGender(speakerGender);
+    analyzer.setListenerGender(listenerGender);
+    mpMTag = analyzer.analyze(msg, length);
+    mMsgWidth = analyzer.getMessageWidth();
+    mMsgHeight = analyzer.getMessageHeight();
+    setDrawable(true);
 }
 
-__attribute__((weak)) void cGUIObjMessage::clearMessage() {
-    DDON_STUB("cGUIObjMessage::clearMessage")
-    /* stub */
+void cGUIObjMessage::clearMessage() {
+    sGUI::getInstance()->freeMTAGList(mpMTag);
+    clearDrawMTag();
+    mpMTag = nullptr;
+    mMsgWidth = 0.0f;
+    mMsgHeight = 0.0f;
+    if (mAttr & ATTR_DRAWABLE) {
+        mAttr &= ~ATTR_DRAWABLE;
+        cGUIObjRoot* pRoot = getRoot();
+        if (pRoot != nullptr) {
+            pRoot->mRootAttr |= 1;
+        }
+    }
 }
 
 void cGUIObjMessage::clearDrawMTag() {
@@ -971,14 +1068,49 @@ void cGUIObjMessage::recalcFontSize() {
     setUpdateDraw();
 }
 
-__attribute__((weak)) void cGUIObjMessage::setUpdateDraw() {
-    DDON_STUB("cGUIObjMessage::setUpdateDraw")
-    /* stub */
+void cGUIObjMessage::setUpdateDraw() {
+    mVertexObject.update = (sGUI::mpInstance)->mBufferBit;
+    mFFVertexObject[0].update = (sGUI::mpInstance)->mBufferBit;
+    mFFVertexObject[1].update = (sGUI::mpInstance)->mBufferBit;
 }
 
-__attribute__((weak)) void cGUIObjMessage::checkFontFilter() {
-    DDON_STUB("cGUIObjMessage::checkFontFilter")
-    /* stub */
+void cGUIObjMessage::checkFontFilter() {
+    mMsgAttr = mMsgAttr & 0xFFFBFFFFu;
+    unsigned int v0_1 = mFontFilterId[0];
+    cGUIFontFilter* pFontFilter;
+    if ((mFontFilterId[0] & 0x1000000u) != 0) {
+        pFontFilter = (sGUI::mpInstance)->sGUI::getFontFilter(v0_1 & 0xFEFFFFFFu);
+    } else {
+        rGUI* v0_2 = mpResource;
+        if (v0_2 != nullptr) {
+            pFontFilter = v0_2->getFontFilterFromId(v0_1);
+        } else {
+            goto region_108b6b3;
+        }
+    }
+    if (pFontFilter != nullptr) {
+        if (!pFontFilter->isDrawFont()) {
+            mMsgAttr = mMsgAttr | 0x40000u;
+        }
+    }
+    region_108b6b3:;
+    unsigned int v3_3 = mFontFilterId[1];
+    cGUIFontFilter* v4_0;
+    if ((mFontFilterId[1] & 0x1000000u) != 0) {
+        v4_0 = (sGUI::mpInstance)->sGUI::getFontFilter(v3_3 & 0xFEFFFFFFu);
+    } else {
+        rGUI* v3_4 = mpResource;
+        if (v3_4 != nullptr) {
+            v4_0 = v3_4->getFontFilterFromId(v3_3);
+        } else {
+            return;
+        }
+    }
+    if (v4_0 != nullptr) {
+        if (!v4_0->isDrawFont()) {
+            mMsgAttr = mMsgAttr | 0x40000u;
+        }
+    }
 }
 
 nGUI::MTAG* cGUIObjMessage::getDrawStartMTag() const {
@@ -998,39 +1130,264 @@ __attribute__((weak)) void cGUIObjMessage::createDrawMTagList(nGUI::MessageDrawS
     /* stub */
 }
 
-__attribute__((weak)) void cGUIObjMessage::allocBuffer(nGUI::MessageDrawState& state) {
-    DDON_STUB("cGUIObjMessage::allocBuffer")
-    /* stub */
+void cGUIObjMessage::allocBuffer(nGUI::MessageDrawState& state) {
+    u32 vertexCount = 0;
+    u32 indexCount = 0;
+    for (nGUI::MTAG* pMTag = *state.ppDrawMTagTop; pMTag != nullptr; pMTag = pMTag->pNext) {
+        if (pMTag->type == nGUI::MTAG::TYPE_DRAW) {
+            if (state.pFontFilter != nullptr) {
+                state.pFontFilter->calcBufferSize(pMTag->draw);
+            } else {
+                pMTag->draw.totalVertexNum = pMTag->draw.totalCharNum * 4;
+                pMTag->draw.totalIndexNum = pMTag->draw.totalCharNum * 6 - 2;
+            }
+            vertexCount += pMTag->draw.totalVertexNum;
+            indexCount += pMTag->draw.totalIndexNum;
+        }
+    }
+    u32 vertexSize = vertexCount * static_cast<u32>(sizeof(nGUI::VERTEX));
+    if (vertexSize == 0) {
+        return;
+    }
+    if (!sGUI::getInstance()->allocVertexBuffer(*state.pVertexObject, vertexSize)) {
+        return;
+    }
+    u32 indexSize = indexCount * static_cast<u32>(sizeof(u16));
+    if (indexSize == 0) {
+        return;
+    }
+    if (!sGUI::getInstance()->allocIndexBuffer(*state.pIndexObject, indexSize)) {
+        sGUI::getInstance()->freeVertexBuffer(*state.pVertexObject);
+        return;
+    }
+    u32 vertexPos = 0;
+    u32 indexPos = 0;
+    for (nGUI::MTAG* pMTag = *state.ppDrawMTagTop; pMTag != nullptr; pMTag = pMTag->pNext) {
+        if (pMTag->type == nGUI::MTAG::TYPE_DRAW) {
+            pMTag->draw.vertexPos = vertexPos;
+            vertexPos += pMTag->draw.totalVertexNum;
+            pMTag->draw.indexPos = indexPos;
+            indexPos += pMTag->draw.totalIndexNum;
+        }
+    }
 }
 
-__attribute__((weak)) void cGUIObjMessage::updateDraw(nGUI::MessageDrawState& state) {
-    DDON_STUB("cGUIObjMessage::updateDraw")
-    /* stub */
+void cGUIObjMessage::updateDraw(nGUI::MessageDrawState& state) {
+    nGUI::MTAG* pMTag;
+    for (pMTag = *state.ppDrawMTagTop; pMTag != nullptr; pMTag = pMTag->pNext) {
+        switch (pMTag->type) {
+        case nGUI::MTAG::TYPE_DRAW:
+            pMTag->draw.charNum = 0;
+            pMTag->draw.vertexNum = 0;
+            pMTag->draw.indexNum = 0;
+            break;
+        case nGUI::MTAG::TYPE_EXTEND:
+            pMTag->attr &= ~nGUI::MTAG::ATTR_DRAW;
+            break;
+        }
+    }
+    pMTag = state.pDrawStartMTag;
+    state.pDrawSearchTopMTag = *state.ppDrawMTagTop;
+    nGUI::MTAG* pEndMTag = state.pDrawEndMTag;
+    bool pageEnd = state.pageEnd;
+    bool end = false;
+    while (pMTag != pEndMTag && !end) {
+        switch (pMTag->type) {
+        case nGUI::MTAG::TYPE_FONT:
+            state.pFont = pMTag->font.pFont;
+            break;
+        case nGUI::MTAG::TYPE_COLOR:
+            if (pMTag->attr & nGUI::MTAG::ATTR_POP_END) {
+                state.setColor(mColor, mIconColorType);
+            } else {
+                state.setColor(pMTag->color.color, mIconColorType);
+            }
+            break;
+        case nGUI::MTAG::TYPE_RGB:
+            if (pMTag->attr & nGUI::MTAG::ATTR_POP_END) {
+                state.setColor(mColor, mIconColorType);
+            } else {
+                state.setColor((state.color & 0xff000000) | (pMTag->rgb.color & 0xffffff), mIconColorType);
+            }
+            break;
+        case nGUI::MTAG::TYPE_SIZE:
+            state.fontWidth = pMTag->size.fw;
+            state.fontHeight = pMTag->size.fh;
+            break;
+        case nGUI::MTAG::TYPE_CHAR:
+        case nGUI::MTAG::TYPE_ICON:
+            if (pMTag->attr & nGUI::MTAG::ATTR_DRAW) {
+                if (state.pFontFilter == nullptr) {
+                    updateDrawMTagChar(state, pMTag);
+                } else {
+                    if (pMTag->type == nGUI::MTAG::TYPE_ICON && !(sGUI::getInstance()->mAttr & sGUI::ATTR_USE_ICONFONTFILTER) && state.pFontFilter->isDrawFont()) {
+                        break;
+                    }
+                    state.pFontFilter->updateDrawMTagChar(state, pMTag);
+                }
+            }
+            break;
+        case nGUI::MTAG::TYPE_EXTEND: {
+            nGUI::MTAG* pExntedMTag = state.searchDrawExtendMTag(state.pDrawSearchTopMTag, pMTag);
+            if (pExntedMTag != nullptr) {
+                pExntedMTag->attr |= nGUI::MTAG::ATTR_DRAW;
+            }
+            updateDrawMTagExtend(state, pMTag);
+            break;
+        }
+        case nGUI::MTAG::TYPE_PAGE:
+            if (pageEnd && pMTag != getDrawStartMTag()) {
+                end = true;
+            }
+            break;
+        case nGUI::MTAG::TYPE_LINE:
+            if (state.pFontFilter != nullptr && state.pFontFilter->isChangeLine()) {
+                nGUI::MTAG* pLineMTag = state.searchDrawLineMTag(state.pDrawSearchTopMTag, pMTag);
+                if (pLineMTag != nullptr) {
+                    state.pDrawSearchTopMTag = pLineMTag;
+                }
+            }
+            break;
+        }
+        pMTag = pMTag->pNext;
+    }
+    for (pMTag = *state.ppDrawMTagTop; pMTag != nullptr; pMTag = pMTag->pNext) {
+        switch (pMTag->type) {
+        case nGUI::MTAG::TYPE_DRAW:
+            if (state.pFontFilter == nullptr) {
+                nGUI::MTAG::DRAW& dw = pMTag->draw;
+                u16* pIndex = state.pIndex + dw.indexPos;
+                u32 vertexPos = dw.vertexPos;
+                for (u32 i = 0; i < dw.charNum; i++) {
+                    *pIndex++ = vertexPos;
+                    if (i != 0) {
+                        *pIndex++ = vertexPos;
+                    }
+                    *pIndex++ = vertexPos + 1;
+                    *pIndex++ = vertexPos + 2;
+                    *pIndex++ = vertexPos + 3;
+                    if (i + 1 < dw.charNum) {
+                        *pIndex++ = vertexPos + 3;
+                    }
+                    vertexPos += 4;
+                }
+                dw.indexNum = dw.charNum * 6 - 2;
+            } else {
+                state.pFontFilter->updateDrawMTagDraw(state, pMTag);
+            }
+            break;
+        case nGUI::MTAG::TYPE_FFLINE:
+            state.pFontFilter->updateDrawMTagLine(state, pMTag);
+            break;
+        }
+    }
 }
 
-__attribute__((weak)) void cGUIObjMessage::updateDrawMTagChar(nGUI::MessageDrawState& state, nGUI::MTAG* pMTag) {
-    DDON_STUB("cGUIObjMessage::updateDrawMTagChar")
-    /* stub */
+void cGUIObjMessage::updateDrawMTagChar(nGUI::MessageDrawState& state, nGUI::MTAG* pMTag) {
+    nGUI::MTAG::CHAR& ch = pMTag->ch;
+    if (ch.pt == nullptr) {
+        return;
+    }
+    rGUIFont::CHAR* pChar = static_cast<rGUIFont::CHAR*>(ch.pt);
+    nDraw::Texture* pTexture = state.pFont->getTexture(pChar->textureIndex);
+    nGUI::MTAG* pDrawMTag = state.searchDrawMTag(state.pDrawSearchTopMTag, pTexture);
+    if (pDrawMTag == nullptr) {
+        return;
+    }
+    nGUI::MTAG::DRAW& dw = pDrawMTag->draw;
+    u32 col = (pMTag->type == nGUI::MTAG::TYPE_ICON) ? state.iconColor : state.color;
+    nGUI::VERTEX* pVertex = state.pVertex + dw.vertexPos + dw.vertexNum;
+    if ((mAttr & ATTR_3D) != 0) {
+        pVertex[0].x = ch.x;
+        pVertex[0].y = -ch.y;
+        pVertex[0].z = 0.0f;
+        pVertex[0].u = pChar->u + 0.5f;
+        pVertex[0].v = pChar->v + 0.5f;
+        pVertex[0].color = col;
+        pVertex[1].x = ch.x + ch.width;
+        pVertex[1].y = -ch.y;
+        pVertex[1].z = 0.0f;
+        pVertex[1].u = pChar->u + pChar->tw - 0.5f;
+        pVertex[1].v = pChar->v + 0.5f;
+        pVertex[1].color = col;
+        pVertex[2].x = ch.x;
+        pVertex[2].y = -(ch.y + pMTag->height);
+        pVertex[2].z = 0.0f;
+        pVertex[2].u = pChar->u + 0.5f;
+        pVertex[2].v = pChar->v + pChar->th - 0.5f;
+        pVertex[2].color = col;
+        pVertex[3].x = ch.x + ch.width;
+        pVertex[3].y = -(ch.y + pMTag->height);
+        pVertex[3].z = 0.0f;
+        pVertex[3].u = pChar->u + pChar->tw - 0.5f;
+        pVertex[3].v = pChar->v + pChar->th - 0.5f;
+        pVertex[3].color = col;
+    } else {
+        pVertex[0].x = ch.x;
+        pVertex[0].y = ch.y;
+        pVertex[0].z = 0.0f;
+        pVertex[0].u = pChar->u + 0.5f;
+        pVertex[0].v = pChar->v + 0.5f;
+        pVertex[0].color = col;
+        pVertex[1].x = ch.x + ch.width;
+        pVertex[1].y = ch.y;
+        pVertex[1].z = 0.0f;
+        pVertex[1].u = pChar->u + pChar->tw - 0.5f;
+        pVertex[1].v = pChar->v + 0.5f;
+        pVertex[1].color = col;
+        pVertex[2].x = ch.x;
+        pVertex[2].y = ch.y + pMTag->height;
+        pVertex[2].z = 0.0f;
+        pVertex[2].u = pChar->u + 0.5f;
+        pVertex[2].v = pChar->v + pChar->th - 0.5f;
+        pVertex[2].color = col;
+        pVertex[3].x = ch.x + ch.width;
+        pVertex[3].y = ch.y + pMTag->height;
+        pVertex[3].z = 0.0f;
+        pVertex[3].u = pChar->u + pChar->tw - 0.5f;
+        pVertex[3].v = pChar->v + pChar->th - 0.5f;
+        pVertex[3].color = col;
+    }
+    dw.charNum++;
+    dw.vertexNum = dw.charNum * 4;
 }
 
-__attribute__((weak)) void cGUIObjMessage::updateDrawMTagExtend(nGUI::MessageDrawState& state, nGUI::MTAG* pMTag) {
+void cGUIObjMessage::updateDrawMTagExtend(nGUI::MessageDrawState& state, nGUI::MTAG* pMTag) {
 }
 
-__attribute__((weak)) void cGUIObjMessage::executeDraw(nGUI::MessageDrawState& state, nGUI::Draw& drawObj) {
-    DDON_STUB("cGUIObjMessage::executeDraw")
-    /* stub */
+void cGUIObjMessage::executeDraw(nGUI::MessageDrawState& state, nGUI::Draw& drawObj) {
+    drawObj.setVertexBuffer(sGUI::getInstance()->getVertexBuffer(), state.pVertexObject->pos);
+    drawObj.setIndexBuffer(sGUI::getInstance()->getIndexBuffer(), 0);
+    nGUI::MTAG* pMTag = *state.ppDrawMTagTop;
+    cDraw* pDraw = drawObj.getDraw();
+    while (pMTag != nullptr) {
+        switch (pMTag->type) {
+            case nGUI::MTAG::TYPE_DRAW:
+                if (pMTag->draw.vertexNum != 0) {
+                    drawObj.setFontTexture(pMTag->draw.pTexture);
+                    pDraw->beginDraw();
+                    pDraw->drawIndexed(pMTag->draw.indexNum, pMTag->draw.indexPos + state.pIndexObject->pos / 2, 0);
+                    pDraw->endDraw();
+                }
+                break;
+            case nGUI::MTAG::TYPE_EXTEND:
+                if (pMTag->attr & nGUI::MTAG::ATTR_DRAW) {
+                    drawMTagExtend(drawObj, pMTag->draw.pExtend);
+                }
+                break;
+            case nGUI::MTAG::TYPE_FFLINE:
+                state.pFontFilter->executeDrawLine(drawObj, pMTag);
+                break;
+        }
+        pMTag = pMTag->pNext;
+    }
 }
 
-__attribute__((weak)) void cGUIObjMessage::drawMTagExtend(nGUI::Draw& drawObj, nGUI::MTAG* pMTag) {
+void cGUIObjMessage::drawMTagExtend(nGUI::Draw& drawObj, nGUI::MTAG* pMTag) {
 }
 
-inline cGUIObjMessage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cGUIObjMessage::MyDTI cGUIObjMessage::DTI("cGUIObjMessage", &::cGUIObj2D::DTI, 464ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cGUIObjMessage::MyDTI::newInstance() const {
-    DDON_STUB("cGUIObjMessage::MyDTI::newInstance")
-    return nullptr;
+MtObject* cGUIObjMessage::MyDTI::newInstance() const {
+    return new (16u) cGUIObjMessage;
 }
 
 const MtDTI& cGUIObjNull::getDTI() const {
@@ -1041,16 +1398,14 @@ void* cGUIObjNull::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-cGUIObjNull::cGUIObjNull() {
-    DDON_STUB("cGUIObjNull::cGUIObjNull")
-    /* stub */
+cGUIObjNull::cGUIObjNull() : mScale(1.0f, 1.0f, 1.0f, 0.0f) {
 }
 
 MtUI* cGUIObjNull::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-__attribute__((weak)) void cGUIObjNull::createProperty(MtPropertyList& s) {
+void cGUIObjNull::createProperty(MtPropertyList& s) {
     this->cGUIObj2D::createProperty(s);
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_F32, "SclX", reinterpret_cast<MT_MFUNC>(&::cGUIObjNull::getScaleX), reinterpret_cast<MT_MFUNC>(&::cGUIObjNull::setScaleX), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_F32, "SclY", reinterpret_cast<MT_MFUNC>(&::cGUIObjNull::getScaleY), reinterpret_cast<MT_MFUNC>(&::cGUIObjNull::setScaleY), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
@@ -1058,7 +1413,6 @@ __attribute__((weak)) void cGUIObjNull::createProperty(MtPropertyList& s) {
 }
 
 void cGUIObjNull::setScaleX(f32 v) {
-    // Approximate from the ELF
     if (mScale.x == v) {
         return;
     }
@@ -1069,7 +1423,6 @@ void cGUIObjNull::setScaleX(f32 v) {
 static auto ddon_emit_0x01b72830 __attribute__((used)) = &cGUIObjNull::getScaleX;
 
 void cGUIObjNull::setScaleY(f32 v) {
-    // Approximate from the ELF
     if (mScale.y == v) {
         return;
     }
@@ -1080,7 +1433,6 @@ void cGUIObjNull::setScaleY(f32 v) {
 static auto ddon_emit_0x01b72840 __attribute__((used)) = &cGUIObjNull::getScaleY;
 
 void cGUIObjNull::setScaleZ(f32 v) {
-    // Approximate from the ELF
     if (mScale.z == v) {
         return;
     }
@@ -1090,23 +1442,65 @@ void cGUIObjNull::setScaleZ(f32 v) {
 
 static auto ddon_emit_0x01b72850 __attribute__((used)) = &cGUIObjNull::getScaleZ;
 
-__attribute__((weak)) void cGUIObjNull::calcMatrix(const MtMatrix& wmat) {
-    DDON_STUB("cGUIObjNull::calcMatrix")
-    /* stub */
+void cGUIObjNull::calcMatrix(const MtMatrix& wmat) {
+    MtMatrix pmat = MtMatrix::Identity;
+    MtMatrix lmat;
+    lmat.setRotTransXYZ(mRotation, mPosition);
+    if (isReferencePosition()) {
+        pmat.setTranslate(wmat.m[3]);
+    }
+    MtVector4 parentScale(wmat.m[0].length(), wmat.m[1].length(), wmat.m[2].length(), 1.0f);
+    if (isReferenceRotation()) {
+        if (__builtin_fabsf(parentScale.x) < 1.1920929e-07f) {
+            pmat.m[0] = wmat.m[0];
+        } else {
+            pmat.m[0] = wmat.m[0] * (1.0f / parentScale.x);
+        }
+        if (__builtin_fabsf(parentScale.y) < 1.1920929e-07f) {
+            pmat.m[1] = wmat.m[1];
+        } else {
+            pmat.m[1] = wmat.m[1] * (1.0f / parentScale.y);
+        }
+        if (__builtin_fabsf(parentScale.z) < 1.1920929e-07f) {
+            pmat.m[2] = wmat.m[2];
+        } else {
+            pmat.m[2] = wmat.m[2] * (1.0f / parentScale.z);
+        }
+    }
+    if (!is3D()) {
+        const MtVector2& parentResolutionScale = getUnit()->getResolutionAdjustScale(static_cast<nGUI::RESOLUTION_ADJUST>(getParentResolutionAdjust()));
+        parentScale.x /= parentResolutionScale.x;
+        parentScale.y /= parentResolutionScale.y;
+    }
+    MtVector4 offsetScale;
+    MtVector4 objectScale;
+    nGUI::calcScale(offsetScale.x, objectScale.x, mScale.x, parentScale.x, static_cast<nGUI::SCALING_TYPE>(getReferenceScaleX()));
+    nGUI::calcScale(offsetScale.y, objectScale.y, mScale.y, parentScale.y, static_cast<nGUI::SCALING_TYPE>(getReferenceScaleY()));
+    nGUI::calcScale(offsetScale.z, objectScale.z, mScale.z, parentScale.z, static_cast<nGUI::SCALING_TYPE>(getReferenceScaleZ()));
+    offsetScale.w = 1.0f;
+    lmat.m[0] *= objectScale.x;
+    lmat.m[1] *= objectScale.y;
+    lmat.m[2] *= objectScale.z;
+    if (!is3D()) {
+        const MtVector2& resolutionScale = getUnit()->getResolutionAdjustScale(static_cast<nGUI::RESOLUTION_ADJUST>(getValidResolutionAdjust()));
+        offsetScale.x *= resolutionScale.x;
+        offsetScale.y *= resolutionScale.y;
+    }
+    lmat.m[3] *= offsetScale;
+    mMat = lmat * pmat;
+    if (!is3D()) {
+        const MtVector2& resolutionScale = getUnit()->getResolutionAdjustScale(static_cast<nGUI::RESOLUTION_ADJUST>(getValidResolutionAdjust()));
+        mMat.m[0] *= resolutionScale.x;
+        mMat.m[1] *= resolutionScale.y;
+    }
 }
 
-inline cGUIObjNull::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cGUIObjNull::MyDTI cGUIObjNull::DTI("cGUIObjNull", &::cGUIObj2D::DTI, 224ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cGUIObjNull::MyDTI::newInstance() const {
-    DDON_STUB("cGUIObjNull::MyDTI::newInstance")
-    return nullptr;
+MtObject* cGUIObjNull::MyDTI::newInstance() const {
+    return new (16u) cGUIObjNull;
 }
 
 cGUIObjTexture::~cGUIObjTexture() {
-    DDON_STUB("cGUIObjTexture::~cGUIObjTexture")
-    /* stub */
+    sGUI::getInstance()->freeIndexBuffer(mIndexObject);
 }
 
 const MtDTI& cGUIObjPolygon::getDTI() const {
@@ -1117,11 +1511,18 @@ void* cGUIObjPolygon::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+cGUIObjPolygon::cGUIObjPolygon() : mSize(32.0f, 32.0f), mMaskType(0), mBlendState(1), mPolygonAttr(0) {
+    for (u32 i = 0; i < VERTEX_NUM; ++i) {
+        mColor[i] = MtColor::White;
+    }
+    setDrawable(true);
+}
+
 MtUI* cGUIObjPolygon::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-__attribute__((weak)) void cGUIObjPolygon::createProperty(MtPropertyList& s) {
+void cGUIObjPolygon::createProperty(MtPropertyList& s) {
     this->cGUIObj2D::createProperty(s);
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "BlendState", reinterpret_cast<MT_MFUNC>(&::cGUIObjPolygon::getBlendState), reinterpret_cast<MT_MFUNC>(&::cGUIObjPolygon::setBlendState), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_FLOAT2, "Size", reinterpret_cast<MT_MFUNC>(&::cGUIObjPolygon::getSize), reinterpret_cast<MT_MFUNC>(&::cGUIObjPolygon::setSize), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
@@ -1268,9 +1669,12 @@ MtColor cGUIObjPolygon::getVertexColorRight() const {
     return result;
 }
 
-__attribute__((weak)) void cGUIObjPolygon::setVertexColor(const MtColor& color) {
-    DDON_STUB("cGUIObjPolygon::setVertexColor")
-    /* stub */
+void cGUIObjPolygon::setVertexColor(const MtColor& color) {
+    if (color.rgba != mColor[0].rgba) {
+        mColor[0] = mColor[1] = mColor[2] = mColor[3] = color;
+        updateColorState();
+        setUpdateDraw();
+    }
 }
 
 MtColor cGUIObjPolygon::getVertexColor() const {
@@ -1289,35 +1693,42 @@ void cGUIObjPolygon::setColor(const MtColor& color, u32 index) {
     }
 }
 
-__attribute__((weak)) MtColor cGUIObjPolygon::getColor(u32 index) const {
-    DDON_STUB("cGUIObjPolygon::getColor")
-    __builtin_unreachable();
+MtColor cGUIObjPolygon::getColor(u32 index) const {
+    return index < 4 ? mColor[index] : MtColor::Black;
 }
 
-__attribute__((weak)) void cGUIObjPolygon::setVertexAlpha(u8 alpha) {
-    DDON_STUB("cGUIObjPolygon::setVertexAlpha")
-    /* stub */
+void cGUIObjPolygon::setVertexAlpha(u8 alpha) {
+    if (mColor[VERTEX_LT].a == alpha) {
+        return;
+    }
+    mColor[VERTEX_LT].a = mColor[VERTEX_RT].a = mColor[VERTEX_LB].a = mColor[VERTEX_RB].a = alpha;
+    updateColorState();
+    setUpdateDraw();
 }
 
 u8 cGUIObjPolygon::getVertexAlpha() const {
-    // Approximate from the ELF
-    return *reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 199);
+    return static_cast<u8>(mColor[0].a);
 }
 
 void cGUIObjPolygon::setAlpha(u8 alpha, u32 index) {
-    // Approximate from the ELF
     if (index <= 3u) {
         if ((mColor[index].rgba >> 24) != alpha) {
-            mColor[index].rgba = static_cast<unsigned int>(static_cast<unsigned long>(static_cast<long>(alpha) * 16777216) | static_cast<unsigned long>(mColor[index].rgba & 0xFFFFFFu));
+            mColor[index].rgba = static_cast<int>(static_cast<unsigned int>(alpha) * 0x1000000) | (mColor[index].rgba & 0xFFFFFFu);
             updateColorState();
             setUpdateDraw();
         }
     }
 }
 
-__attribute__((weak)) void cGUIObjPolygon::setVertexRGB(const MtColor& rgb) {
-    DDON_STUB("cGUIObjPolygon::setVertexRGB")
-    /* stub */
+void cGUIObjPolygon::setVertexRGB(const MtColor& rgb) {
+    if (mColor[VERTEX_LT].r == rgb.r && mColor[VERTEX_LT].g == rgb.g && mColor[VERTEX_LT].b == rgb.b) {
+        return;
+    }
+    mColor[VERTEX_LT].r = mColor[VERTEX_RT].r = mColor[VERTEX_LB].r = mColor[VERTEX_RB].r = rgb.r;
+    mColor[VERTEX_LT].g = mColor[VERTEX_RT].g = mColor[VERTEX_LB].g = mColor[VERTEX_RB].g = rgb.g;
+    mColor[VERTEX_LT].b = mColor[VERTEX_RT].b = mColor[VERTEX_LB].b = mColor[VERTEX_RB].b = rgb.b;
+    updateColorState();
+    setUpdateDraw();
 }
 
 MtColor cGUIObjPolygon::getVertexRGB() const {
@@ -1330,7 +1741,7 @@ static auto ddon_emit_0x01b728e0 __attribute__((used)) = &cGUIObjPolygon::setBle
 
 static auto ddon_emit_0x01b728d0 __attribute__((used)) = &cGUIObjPolygon::getBlendState;
 
-__attribute__((weak)) void cGUIObjPolygon::setReverseClockwise(bool v) {
+void cGUIObjPolygon::setReverseClockwise(bool v) {
     if (((mPolygonAttr & ATTR_RCW) != 0) != v) {
         if (v) {
             mPolygonAttr |= ATTR_RCW;
@@ -1342,17 +1753,11 @@ __attribute__((weak)) void cGUIObjPolygon::setReverseClockwise(bool v) {
 }
 
 bool cGUIObjPolygon::isReverseClockwise() const {
-    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 249)) & 16) >> 4);
 }
 
 void cGUIObjPolygon::setSize(const MtFloat2& size) {
-    if (mSize.x == size.x) {
-        if (mSize.y != size.y) {
-            mSize = size;
-            setUpdateDraw();
-        }
-    } else {
+    if ((mSize.x != size.x) || (mSize.y != size.y)) {
         mSize = size;
         setUpdateDraw();
     }
@@ -1360,13 +1765,13 @@ void cGUIObjPolygon::setSize(const MtFloat2& size) {
 
 static auto ddon_emit_0x01b72900 __attribute__((used)) = &cGUIObjPolygon::getSize;
 
-__attribute__((weak)) MtAABB cGUIObjPolygon::calcBoundingBox() const {
-    DDON_STUB("cGUIObjPolygon::calcBoundingBox")
-    __builtin_unreachable();
+MtAABB cGUIObjPolygon::calcBoundingBox() const {
+    MtVector3 pos[VERTEX_NUM];
+    calcBoundingPosition(pos, mSize, 1.0f);
+    return MtAABB(pos, VERTEX_NUM);
 }
 
 void cGUIObjPolygon::beginDraw(nGUI::Draw& drawObj) {
-    // Approximate from the ELF
     if (mMaskType <= 6u) {
         if (((54ul >> static_cast<unsigned long>(mMaskType)) & 1ul) != 0) {
             if ((drawObj.mAttr & 4u) == 0) {
@@ -1386,7 +1791,6 @@ __attribute__((weak)) void cGUIObjPolygon::draw(nGUI::Draw& drawObj) {
 }
 
 void cGUIObjPolygon::endDraw(nGUI::Draw& drawObj) {
-    // Approximate from the ELF
     if (mMaskType <= 6u) {
         if (((54ul >> static_cast<unsigned long>(mMaskType)) & 1ul) != 0) {
             if ((drawObj.mAttr & 4u) == 0) {
@@ -1409,14 +1813,13 @@ void cGUIObjPolygon::setUpdateDraw() {
     mVertexObject.update = (sGUI::mpInstance)->mBufferBit;
 }
 
-__attribute__((weak)) void cGUIObjPolygon::updateColorState() {
-    DDON_STUB("cGUIObjPolygon::updateColorState")
-    /* stub */
+void cGUIObjPolygon::updateColorState() {
+    if (mColor[VERTEX_LT].a == 0 && mColor[VERTEX_RT].a == 0 && mColor[VERTEX_LB].a == 0 && mColor[VERTEX_RB].a == 0) {
+        setDrawable(false);
+    } else {
+        setDrawable(true);
+    }
 }
-
-inline cGUIObjPolygon::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cGUIObjPolygon::MyDTI cGUIObjPolygon::DTI("cGUIObjPolygon", &::cGUIObj2D::DTI, 256ul, 0u, 0u);
 
 MtObject* cGUIObjPolygon::MyDTI::newInstance() const {
     return new (16u) cGUIObjPolygon;
@@ -1430,23 +1833,47 @@ void* cGUIObjRoot::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-cGUIObjRoot::cGUIObjRoot() {
-    DDON_STUB("cGUIObjRoot::cGUIObjRoot")
-    /* stub */
+cGUIObjRoot::cGUIObjRoot() : mpDrawList(nullptr), mInstanceId(static_cast<u32>(-1)), mAnimationId(static_cast<u32>(-1)), mRootAttr(ATTR_CREATE_DRAW_LIST), mSequenceNum(0), mpPlayingSequence(nullptr), mpSequence(nullptr), mpAnimation(nullptr), mpObject(nullptr), mpParamWorkTop(nullptr) {
+    mIsDeleteParamWorkTop = true;
 }
 
 cGUIObjRoot::~cGUIObjRoot() {
-    DDON_STUB("cGUIObjRoot::~cGUIObjRoot")
-    /* stub */
+    if (mIsDeleteParamWorkTop) {
+        if (mpParamWorkTop != nullptr) {
+            cGUIObject::memFree(mpParamWorkTop);
+            mpParamWorkTop = nullptr;
+        }
+    }
 }
 
 MtUI* cGUIObjRoot::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-__attribute__((weak)) void cGUIObjRoot::createProperty(MtPropertyList& s) {
-    DDON_STUB("cGUIObjRoot::createProperty")
-    /* stub */
+void cGUIObjRoot::createProperty(MtPropertyList& s) {
+    cGUIObject::createProperty(s);
+    for (u32 i = 0; i < s.length(); i++) {
+        MtProperty* pProperty = s[i];
+        if (pProperty != nullptr) {
+            pProperty->mAttr |= MtProperty::ATTR_READONLY;
+        }
+    }
+    s << MtProperty(static_cast<MtObject*>(this), "Event00", reinterpret_cast<MT_MFUNC32>(&cGUIObjRoot::triggerEvent), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "Event01", reinterpret_cast<MT_MFUNC32>(&cGUIObjRoot::triggerEvent), 0u, 1u);
+    s << MtProperty(static_cast<MtObject*>(this), "Event02", reinterpret_cast<MT_MFUNC32>(&cGUIObjRoot::triggerEvent), 0u, 2u);
+    s << MtProperty(static_cast<MtObject*>(this), "Event03", reinterpret_cast<MT_MFUNC32>(&cGUIObjRoot::triggerEvent), 0u, 3u);
+    s << MtProperty(static_cast<MtObject*>(this), "Event04", reinterpret_cast<MT_MFUNC32>(&cGUIObjRoot::triggerEvent), 0u, 4u);
+    s << MtProperty(static_cast<MtObject*>(this), "Event05", reinterpret_cast<MT_MFUNC32>(&cGUIObjRoot::triggerEvent), 0u, 5u);
+    s << MtProperty(static_cast<MtObject*>(this), "Event06", reinterpret_cast<MT_MFUNC32>(&cGUIObjRoot::triggerEvent), 0u, 6u);
+    s << MtProperty(static_cast<MtObject*>(this), "Event07", reinterpret_cast<MT_MFUNC32>(&cGUIObjRoot::triggerEvent), 0u, 7u);
+    s << MtProperty(static_cast<MtObject*>(this), "Event08", reinterpret_cast<MT_MFUNC32>(&cGUIObjRoot::triggerEvent), 0u, 8u);
+    s << MtProperty(static_cast<MtObject*>(this), "Event09", reinterpret_cast<MT_MFUNC32>(&cGUIObjRoot::triggerEvent), 0u, 9u);
+    s << MtProperty(static_cast<MtObject*>(this), "Event10", reinterpret_cast<MT_MFUNC32>(&cGUIObjRoot::triggerEvent), 0u, 10u);
+    s << MtProperty(static_cast<MtObject*>(this), "Event11", reinterpret_cast<MT_MFUNC32>(&cGUIObjRoot::triggerEvent), 0u, 11u);
+    s << MtProperty(static_cast<MtObject*>(this), "Event12", reinterpret_cast<MT_MFUNC32>(&cGUIObjRoot::triggerEvent), 0u, 12u);
+    s << MtProperty(static_cast<MtObject*>(this), "Event13", reinterpret_cast<MT_MFUNC32>(&cGUIObjRoot::triggerEvent), 0u, 13u);
+    s << MtProperty(static_cast<MtObject*>(this), "Event14", reinterpret_cast<MT_MFUNC32>(&cGUIObjRoot::triggerEvent), 0u, 14u);
+    s << MtProperty(static_cast<MtObject*>(this), "Event15", reinterpret_cast<MT_MFUNC32>(&cGUIObjRoot::triggerEvent), 0u, 15u);
 }
 
 void cGUIObjRoot::msgInit() {
@@ -1464,14 +1891,86 @@ __attribute__((weak)) void cGUIObjRoot::msgPlay(f32 delta, bool force) {
     /* stub */
 }
 
-__attribute__((weak)) void cGUIObjRoot::msgDraw(nGUI::Draw& drawObj) {
-    DDON_STUB("cGUIObjRoot::msgDraw")
-    /* stub */
+void cGUIObjRoot::msgDraw(nGUI::Draw& drawObj) {
+    if (mpDrawList == nullptr) {
+        return;
+    }
+    if (isRequestCreateDrawList()) {
+        createDrawList();
+        setRequestCreateDrawList(false);
+    }
+    for (nGUI::DRAW_LIST* pList = mpDrawList; pList->type != nGUI::DRAW_LIST::TYPE_END; ++pList) {
+        switch (pList->type) {
+        case nGUI::DRAW_LIST::TYPE_DRAW_BEGIN:
+            pList->pObject->beginDraw(drawObj);
+            pList->pObject->draw(drawObj);
+            break;
+        case nGUI::DRAW_LIST::TYPE_DRAW_END:
+            pList->pObject->endDraw(drawObj);
+            pList->pObject->setUpdateMatrixOld(false);
+            break;
+        }
+    }
 }
 
-__attribute__((weak)) void cGUIObjRoot::msgCalcMatrix(const MtMatrix& wmat, bool update) {
-    DDON_STUB("cGUIObjRoot::msgCalcMatrix")
-    /* stub */
+void cGUIObjRoot::msgCalcMatrix(const MtMatrix& wmat, bool update) {
+    cGUIObject* pCurrent = this;
+    cGUIObject* pParent = mpParent;
+    bool backParent = false;
+    if (update) {
+        setUpdateMatrix(true);
+        setUpdateParentMatrix(true);
+    }
+    do {
+        if (!backParent) {
+            if (pCurrent->isUpdateMatrix()) {
+                if (pParent != nullptr) {
+                    pCurrent->calcMatrix(pParent->mMat);
+                } else {
+                    pCurrent->calcMatrix(wmat);
+                }
+                pCurrent->setExecuteMsg(true);
+            }
+            if (pCurrent->mpChild != nullptr) {
+                if (pCurrent->isUpdateMatrix() || pCurrent->isUpdateParentMatrix()) {
+                    for (cGUIObject* pChild = pCurrent->mpChild; pChild != nullptr; pChild = pChild->mpNext) {
+                        pChild->setUpdateMatrix(true);
+                        pChild->setUpdateParentMatrix(true);
+                    }
+                }
+                pParent = pCurrent;
+                pCurrent = pCurrent->mpChild;
+                continue;
+            }
+        }
+        if (pCurrent->mpNext != nullptr) {
+            if (pCurrent->isExecuteMsg()) {
+                pCurrent->setUpdateMatrixOld(pCurrent->isUpdateMatrix());
+                pCurrent->setUpdateMatrix(false);
+                pCurrent->setUpdateParentMatrix(false);
+                pCurrent->setExecuteMsg(false);
+            }
+            pCurrent = pCurrent->mpNext;
+            backParent = false;
+        } else {
+            if (pCurrent->isExecuteMsg()) {
+                pCurrent->setUpdateMatrixOld(pCurrent->isUpdateMatrix());
+                pCurrent->setUpdateMatrix(false);
+                pCurrent->setUpdateParentMatrix(false);
+                pCurrent->setExecuteMsg(false);
+            }
+            pCurrent = pCurrent->mpParent;
+            if (pCurrent == nullptr) {
+                break;
+            }
+            pParent = pCurrent->mpParent;
+            backParent = true;
+        }
+    } while (pCurrent != this);
+    setUpdateMatrix(false);
+    setUpdateParentMatrix(false);
+    setExecuteMsg(false);
+    setUpdateRootMatrix(false);
 }
 
 __attribute__((weak)) void cGUIObjRoot::setSequenceId(u32 id) {
@@ -1505,13 +2004,17 @@ cGUIObject* cGUIObjRoot::getObjectFromName(MT_CTSTR name) const {
     return v1_3;
 }
 
-__attribute__((weak)) void cGUIObjRoot::setParentResolutionAdjust(u32 type) {
-    DDON_STUB("cGUIObjRoot::setParentResolutionAdjust")
-    /* stub */
+void cGUIObjRoot::setParentResolutionAdjust(u32 type) {
+    if (mParentResolutionAdjust != type) {
+        mParentResolutionAdjust = type;
+        for (cGUIObject* pChild = mpChild; pChild != nullptr; pChild = pChild->mpNext) {
+            pChild->setParentResolutionAdjust(type);
+        }
+        mAttr |= ATTR_UPDATE_MATRIX;
+    }
 }
 
 void cGUIObjRoot::init() {
-    // Approximate from the ELF
     mCurrentFrame = -1.0f;
     *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 86) = (*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 86)) | 2;
     if (mpDrawList == nullptr) {
@@ -1528,9 +2031,29 @@ void cGUIObjRoot::triggerEvent(u32 eventNo) {
     mpUnit->callbackAnimationEvent(mInstanceId, mAnimationId, eventNo);
 }
 
-__attribute__((weak)) void cGUIObjRoot::setObject(nGUI::ANIMATION* pAnimation, cGUIObject* * pObject) {
-    DDON_STUB("cGUIObjRoot::setObject")
-    /* stub */
+void cGUIObjRoot::setObject(nGUI::ANIMATION* pAnimation, cGUIObject* * pObject) {
+    u32 allocSize = 0;
+    mpAnimation = pAnimation;
+    mpObject = pObject;
+    if (pAnimation->animateParamNum != 0) {
+        allocSize = pAnimation->animateParamNum * sizeof(nGUI::PARAM_WORK);
+    }
+    if (pAnimation->drawableObjectNum != 0) {
+        allocSize += pAnimation->drawableObjectNum * 32 + 16;
+    }
+    if (allocSize != 0) {
+        void* pt;
+        if (mpUnit != nullptr && (pt = mpUnit->allocBufferForDuplicateInstance(allocSize)) != nullptr) {
+            mIsDeleteParamWorkTop = false;
+        } else {
+            pt = memAlloc(allocSize);
+            mIsDeleteParamWorkTop = true;
+        }
+        mpParamWorkTop = static_cast<nGUI::PARAM_WORK*>(pt);
+        if (mpAnimation->drawableObjectNum != 0) {
+            mpDrawList = reinterpret_cast<nGUI::DRAW_LIST*>(mpParamWorkTop + mpAnimation->animateParamNum);
+        }
+    }
 }
 
 void cGUIObjRoot::setSequence(u32 sequenceNum, nGUI::SEQUENCE* pSequence) {
@@ -1538,18 +2061,17 @@ void cGUIObjRoot::setSequence(u32 sequenceNum, nGUI::SEQUENCE* pSequence) {
     mpSequence = pSequence;
 }
 
-__attribute__((weak)) void cGUIObjRoot::setInstanceId(u32 id) {
-    DDON_STUB("cGUIObjRoot::setInstanceId")
-    /* stub */
+void cGUIObjRoot::setInstanceId(u32 id) {
+    mInstanceId = id;
+    for (u32 i = 0; i < mpAnimation->objectNum; ++i) {
+        if (mpObject[i]->isKindOf(cGUIObjChildAnimationRoot::DTI)) {
+            static_cast<cGUIObjChildAnimationRoot*>(mpObject[i])->setInstanceId(id);
+        }
+    }
 }
 
-inline cGUIObjRoot::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cGUIObjRoot::MyDTI cGUIObjRoot::DTI("cGUIObjRoot", &::cGUIObject::DTI, 240ul, 0u, 2u);
-
-__attribute__((weak)) MtObject* cGUIObjRoot::MyDTI::newInstance() const {
-    DDON_STUB("cGUIObjRoot::MyDTI::newInstance")
-    return nullptr;
+MtObject* cGUIObjRoot::MyDTI::newInstance() const {
+    return new (16u) cGUIObjRoot;
 }
 
 const MtDTI& cGUIObjScissorMask::getDTI() const {
@@ -1558,6 +2080,11 @@ const MtDTI& cGUIObjScissorMask::getDTI() const {
 
 void* cGUIObjScissorMask::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+cGUIObjScissorMask::cGUIObjScissorMask() : mEnableScissor(1), mSize(128, 128), mScissorRect(0, 0, 0, 0), mParentScissorRect(0, 0, 0, 0) {
+    mUpdateSize = true;
+    setDrawable(true);
 }
 
 MtUI* cGUIObjScissorMask::createUI(MtProperty& prop) {
@@ -1575,12 +2102,10 @@ bool cGUIObjScissorMask::isDrawableStatic() const {
 }
 
 void cGUIObjScissorMask::setEnableScissor(bool v) {
-    // Approximate from the ELF
     *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 196) = static_cast<unsigned int>(static_cast<unsigned long>((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 196)) & 0xFFFFFFFEu) | static_cast<unsigned long>(v));
 }
 
 bool cGUIObjScissorMask::isEnableScissor() const {
-    // Approximate from the ELF
     return static_cast<bool>((*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this) + 196)) & 1u);
 }
 
@@ -1593,20 +2118,26 @@ void cGUIObjScissorMask::setSize(const MtSize& size) {
     mUpdateSize = 1;
 }
 
-MtSize cGUIObjScissorMask::getSize() const {
-    MtSize result;
-    result.wh = mSize.wh;
-    return result;
-}
+static auto ddon_emit_0x01b72810 __attribute__((used)) = &cGUIObjScissorMask::getSize;
 
 void cGUIObjScissorMask::calcMatrix(const MtMatrix& wmat) {
     this->cGUIObj2D::calcMatrix(wmat);
     mUpdateSize = 1;
 }
 
-__attribute__((weak)) void cGUIObjScissorMask::beginDraw(nGUI::Draw& drawObj) {
-    DDON_STUB("cGUIObjScissorMask::beginDraw")
-    /* stub */
+void cGUIObjScissorMask::beginDraw(nGUI::Draw& drawObj) {
+    if (isUpdateSize()) {
+        calcScissorMask(mScissorRect);
+        setUpdateSize(false);
+    }
+    mEnabledScissor = drawObj.isEnableScissor();
+    drawObj.setEnableScissor(true);
+    drawObj.getScissorRect(mParentScissorRect);
+    MtRect rect = mScissorRect;
+    if (!mParentScissorRect.isEmpty()) {
+        rect &= mParentScissorRect;
+    }
+    drawObj.setScissorRect(rect);
 }
 
 __attribute__((weak)) void cGUIObjScissorMask::endDraw(nGUI::Draw& drawObj) {
@@ -1614,14 +2145,20 @@ __attribute__((weak)) void cGUIObjScissorMask::endDraw(nGUI::Draw& drawObj) {
     /* stub */
 }
 
-__attribute__((weak)) bool cGUIObjScissorMask::checkHit(const MtVector3& pt, f32 ratio, const MtRay* const pRay) const {
-    DDON_STUB("cGUIObjScissorMask::checkHit")
-    return {};
+bool cGUIObjScissorMask::checkHit(const MtVector3& pt, f32 ratio, const MtRay* const pRay) const {
+    if (mAttr & ATTR_3D) {
+        return false;
+    }
+    MtRect rect;
+    calcScissorMask(rect);
+    if (ratio != 1.0f) {
+        const f32 x = (static_cast<f32>(rect.w()) * ratio - static_cast<f32>(rect.w())) * 0.5f;
+        const f32 y = (static_cast<f32>(rect.h()) * ratio - static_cast<f32>(rect.h())) * 0.5f;
+        rect.inflate(static_cast<s32>(x), static_cast<s32>(y));
+    }
+    const MtPoint pos(static_cast<s32>(pt.x), static_cast<s32>(pt.y));
+    return rect.intersect(pos);
 }
-
-inline cGUIObjScissorMask::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cGUIObjScissorMask::MyDTI cGUIObjScissorMask::DTI("cGUIObjScissorMask", &::cGUIObj2D::DTI, 240ul, 0u, 0u);
 
 MtObject* cGUIObjScissorMask::MyDTI::newInstance() const {
     return new (16u) cGUIObjScissorMask;
@@ -1635,13 +2172,10 @@ void* cGUIObjText::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-cGUIObjText::cGUIObjText() {
-    DDON_STUB("cGUIObjText::cGUIObjText")
-    /* stub */
+cGUIObjText::cGUIObjText() : mTextAttr(0u), mTypingSpeed(10.0f), mCondition(CONDITION_STOP), mTextCurrentFrame(0.0f), mDrawCharNum(0u), mpStartMTag(nullptr), mpNowMTag(nullptr) {
 }
 
 cGUIObjText::~cGUIObjText() {
-    // Approximate from the ELF
 }
 
 MtUI* cGUIObjText::createUI(MtProperty& prop) {
@@ -1664,7 +2198,6 @@ static auto ddon_emit_0x01b73020 __attribute__((used)) = &cGUIObjText::getTyping
 static auto ddon_emit_0x01b73040 __attribute__((used)) = &cGUIObjText::setTypingEvent;
 
 bool cGUIObjText::isTypingEvent() const {
-    // Approximate from the ELF
     return static_cast<bool>(mTextAttr & 1u);
 }
 
@@ -1673,27 +2206,142 @@ __attribute__((weak)) void cGUIObjText::play(f32 delta) {
     /* stub */
 }
 
-__attribute__((weak)) void cGUIObjText::analyzeMessage(MT_CTSTR msg, u32 length, s32 pageIndex) {
-    DDON_STUB("cGUIObjText::analyzeMessage")
-    /* stub */
+void cGUIObjText::analyzeMessage(MT_CTSTR msg, u32 length, s32 pageIndex) {
+    clearMessage();
+    if (msg == nullptr) {
+        return;
+    }
+    cGUIMessageAnalyzer analyzer(this, pageIndex);
+    mpMTag = analyzer.analyze(msg, length);
+    mMsgWidth = analyzer.getMessageWidth();
+    mMsgHeight = analyzer.getMessageHeight();
+    setDrawable(true);
+    mpNowMTag = mpStartMTag = mpMTag;
+    if (mCondition != CONDITION_NORMAL) {
+        u32 oldCondition = mCondition;
+        mCondition = CONDITION_NORMAL;
+        if (getUnit() != nullptr) {
+            getUnit()->callbackTextCondition(this, CONDITION_NORMAL, oldCondition);
+        }
+    }
+    resetRequest();
+    mTextCurrentFrame = 0.0f;
+    mDrawCharNum = 0;
 }
 
-__attribute__((weak)) void cGUIObjText::analyzeGenderMessage(MT_CTSTR msg, nGUI::GENDER speakerGender, nGUI::GENDER listenerGender, u32 length) {
-    DDON_STUB("cGUIObjText::analyzeGenderMessage")
-    /* stub */
+void cGUIObjText::analyzeGenderMessage(MT_CTSTR msg, nGUI::GENDER speakerGender, nGUI::GENDER listenerGender, u32 length) {
+    clearMessage();
+    if (msg == nullptr) {
+        return;
+    }
+    cGUIMessageAnalyzer analyzer(this, -1);
+    analyzer.setSpeakerGender(speakerGender);
+    analyzer.setListenerGender(listenerGender);
+    mpMTag = analyzer.analyze(msg, length);
+    mMsgWidth = analyzer.getMessageWidth();
+    mMsgHeight = analyzer.getMessageHeight();
+    setDrawable(true);
+    mpNowMTag = mpStartMTag = mpMTag;
+    if (mCondition != CONDITION_NORMAL) {
+        u32 oldCondition = mCondition;
+        mCondition = CONDITION_NORMAL;
+        if (getUnit() != nullptr) {
+            getUnit()->callbackTextCondition(this, CONDITION_NORMAL, oldCondition);
+        }
+    }
+    resetRequest();
+    mTextCurrentFrame = 0.0f;
+    mDrawCharNum = 0;
 }
 
-__attribute__((weak)) void cGUIObjText::clearMessage() {
-    DDON_STUB("cGUIObjText::clearMessage")
-    /* stub */
+void cGUIObjText::clearMessage() {
+    cGUIObjMessage::clearMessage();
+    mpNowMTag = nullptr;
+    mpStartMTag = nullptr;
+    u32 old = mCondition;
+    if (old != 0) {
+        mCondition = 0;
+        if (mpUnit != nullptr) {
+            mpUnit->callbackTextCondition(this, 0, old);
+        }
+    }
+    mTextAttr &= ~0xF00u;
+    mTextCurrentFrame = 0.0f;
+    mDrawCharNum = 0;
 }
 
-__attribute__((weak)) void cGUIObjText::executeMTag() {
-    DDON_STUB("cGUIObjText::executeMTag")
-    /* stub */
+void cGUIObjText::executeMTag() {
+    bool rubyRT = false;
+    bool isSkip = false;
+    if (mTextAttr & ATTR_REQ_PLAY_SKIP2) {
+        isSkip = true;
+        mTextAttr &= ~ATTR_REQ_PLAY_SKIP2;
+    }
+    while (mpNowMTag != nullptr) {
+        switch (mpNowMTag->type) {
+        case nGUI::MTAG::TYPE_SPEED:
+            mNowTypingSpeed = mpNowMTag->speed.speed;
+            break;
+        case nGUI::MTAG::TYPE_CHAR:
+        case nGUI::MTAG::TYPE_ICON:
+        case nGUI::MTAG::TYPE_SPACE:
+            if (!rubyRT) {
+                if (mTextCurrentFrame >= mNowTypingSpeed || isSkip) {
+                    mDrawCharNum++;
+                    mTextCurrentFrame -= mNowTypingSpeed;
+                    if (mpNowMTag->type == nGUI::MTAG::TYPE_CHAR && mpNowMTag->ch.pt != nullptr && isTypingCodeEvent()) {
+                        rGUIFont::CHAR* pChar = static_cast<rGUIFont::CHAR*>(mpNowMTag->ch.pt);
+                        getUnit()->callbackTextTypingCode(this, pChar->code);
+                    }
+                } else {
+                    return;
+                }
+            }
+            break;
+        case nGUI::MTAG::TYPE_TIME:
+            mTextCurrentFrame = 0.0f;
+            setCondition(CONDITION_TIME);
+            return;
+        case nGUI::MTAG::TYPE_STAY:
+            setCondition(CONDITION_STAY);
+            return;
+        case nGUI::MTAG::TYPE_PAGE:
+            if (mpNowMTag != mpStartMTag) {
+                setCondition(CONDITION_PAGE);
+                return;
+            }
+            break;
+        case nGUI::MTAG::TYPE_DISP:
+            mTextCurrentFrame = 0.0f;
+            setCondition(CONDITION_DISP);
+            return;
+        case nGUI::MTAG::TYPE_RUBY_RT:
+            rubyRT = !(mpNowMTag->attr & nGUI::MTAG::ATTR_POP_END);
+            break;
+        case nGUI::MTAG::TYPE_EVENT:
+            getUnit()->callbackTextEvent(mpNowMTag->event.type, mpNowMTag->event.param0, mpNowMTag->event.param1);
+            break;
+        case nGUI::MTAG::TYPE_EXTEND:
+            if (mpNowMTag->attr & nGUI::MTAG::ATTR_DRAW) {
+                if (mTextCurrentFrame >= mNowTypingSpeed || isSkip) {
+                    mDrawCharNum++;
+                    mTextCurrentFrame -= mNowTypingSpeed;
+                } else {
+                    return;
+                }
+            }
+            executeMTagExtend(mpNowMTag->extend.pData);
+            break;
+        }
+        if (mCondition != CONDITION_NORMAL) {
+            return;
+        }
+        mpNowMTag = mpNowMTag->pNext;
+    }
+    setCondition(CONDITION_STOP);
 }
 
-__attribute__((weak)) void cGUIObjText::executeMTagExtend(void* pData) {
+void cGUIObjText::executeMTagExtend(void* pData) {
 }
 
 nGUI::MTAG* cGUIObjText::getDrawStartMTag() const {
@@ -1708,13 +2356,8 @@ bool cGUIObjText::isPageEnd() const {
     return true;
 }
 
-inline cGUIObjText::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cGUIObjText::MyDTI cGUIObjText::DTI("cGUIObjText", &::cGUIObjMessage::DTI, 496ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cGUIObjText::MyDTI::newInstance() const {
-    DDON_STUB("cGUIObjText::MyDTI::newInstance")
-    return nullptr;
+MtObject* cGUIObjText::MyDTI::newInstance() const {
+    return new (16u) cGUIObjText;
 }
 
 const MtDTI& cGUIObjTexture::getDTI() const {
@@ -1725,16 +2368,15 @@ void* cGUIObjTexture::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-cGUIObjTexture::cGUIObjTexture() {
-    DDON_STUB("cGUIObjTexture::cGUIObjTexture")
-    /* stub */
+cGUIObjTexture::cGUIObjTexture() : mTextureId(-1), mpTexture(nullptr), mSamplerState(0), mTiling(TILING_NONE), mTextureRect(0.0f, 0.0f, 32.0f, 32.0f), mOldSamplerState(0), mSamplerChangeFlag(0) {
+    setUpdateDraw();
 }
 
 MtUI* cGUIObjTexture::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-__attribute__((weak)) void cGUIObjTexture::createProperty(MtPropertyList& s) {
+void cGUIObjTexture::createProperty(MtPropertyList& s) {
     this->cGUIObjPolygon::createProperty(s);
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "SamplerState", reinterpret_cast<MT_MFUNC>(&::cGUIObjTexture::getSamplerState), reinterpret_cast<MT_MFUNC>(&::cGUIObjTexture::setSamplerState), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "Tiling", reinterpret_cast<MT_MFUNC>(&::cGUIObjTexture::getTiling), reinterpret_cast<MT_MFUNC>(&::cGUIObjTexture::setTiling), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
@@ -1752,16 +2394,7 @@ void cGUIObjTexture::setSamplerState(u32 state) {
 static auto ddon_emit_0x01b72a50 __attribute__((used)) = &cGUIObjTexture::getSamplerState;
 
 void cGUIObjTexture::setSize(const MtFloat2& size) {
-    if (mSize.x == size.x) {
-        if (mSize.y != size.y) {
-            mSize = size;
-            if ((mTiling & 3u) != 0) {
-                (sGUI::mpInstance)->sGUI::freeVertexBuffer(mVertexObject);
-                (sGUI::mpInstance)->sGUI::freeIndexBuffer(mIndexObject);
-            }
-            setUpdateDraw();
-        }
-    } else {
+    if ((mSize.x != size.x) || (mSize.y != size.y)) {
         mSize = size;
         if ((mTiling & 3u) != 0) {
             (sGUI::mpInstance)->sGUI::freeVertexBuffer(mVertexObject);
@@ -1772,7 +2405,6 @@ void cGUIObjTexture::setSize(const MtFloat2& size) {
 }
 
 void cGUIObjTexture::setTiling(u32 mode) {
-    // Approximate from the ELF
     if (mode <= 2u) {
         if (mTiling != mode) {
             *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 264) = ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 264)) & 0xFFFFFFCFu) | ((mode * 16u) & 48u);
@@ -1806,16 +2438,22 @@ void cGUIObjTexture::setTextureId(u32 id) {
 
 static auto ddon_emit_0x01b72a70 __attribute__((used)) = &cGUIObjTexture::getTextureId;
 
-__attribute__((weak)) void cGUIObjTexture::setTextureRect(const MtFloat4& rect) {
-    DDON_STUB("cGUIObjTexture::setTextureRect")
-    /* stub */
+void cGUIObjTexture::setTextureRect(const MtFloat4& rect) {
+    if ((mTextureRect.x != rect.x) || ((mTextureRect.y != rect.y) || ((mTextureRect.z != rect.z) || (mTextureRect.w != rect.w)))) {
+        mTextureRect = rect;
+        if ((mTiling & 3u) != 0) {
+            (sGUI::mpInstance)->sGUI::freeVertexBuffer(mVertexObject);
+            (sGUI::mpInstance)->sGUI::freeIndexBuffer(mIndexObject);
+        }
+        setUpdateDraw();
+    }
 }
 
 static auto ddon_emit_0x01b72a80 __attribute__((used)) = &cGUIObjTexture::getTextureRect;
 
-__attribute__((weak)) void cGUIObjTexture::setUpdateDraw() {
-    DDON_STUB("cGUIObjTexture::setUpdateDraw")
-    /* stub */
+void cGUIObjTexture::setUpdateDraw() {
+    mVertexObject.update = (sGUI::mpInstance)->mBufferBit;
+    mIndexObject.update = (sGUI::mpInstance)->mBufferBit;
 }
 
 __attribute__((weak)) void cGUIObjTexture::draw(nGUI::Draw& drawObj) {
@@ -1833,13 +2471,9 @@ __attribute__((weak)) bool cGUIObjTexture::drawWithoutTiling(nGUI::Draw& drawObj
     return {};
 }
 
-inline cGUIObjTexture::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cGUIObjTexture::MyDTI cGUIObjTexture::DTI("cGUIObjTexture", &::cGUIObjPolygon::DTI, 320ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cGUIObjTexture::MyDTI::newInstance() const {
-    DDON_STUB("cGUIObjTexture::MyDTI::newInstance")
-    return nullptr;
+MtObject* cGUIObjTexture::MyDTI::newInstance() const {
+    // workaround
+    return new (MtMemoryAllocator::getAllocator(cGUIObjTexture::DTI)->memAlloc(sizeof(cGUIObjTexture), 16u, cGUIObjTexture::DTI.getID())) cGUIObjTexture;
 }
 
 const MtDTI& cGUIObjTextureSet::getDTI() const {
@@ -1850,13 +2484,11 @@ void* cGUIObjTextureSet::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-cGUIObjTextureSet::cGUIObjTextureSet() {
-    DDON_STUB("cGUIObjTextureSet::cGUIObjTextureSet")
-    /* stub */
+cGUIObjTextureSet::cGUIObjTextureSet() : mDataNum(0), mpData(nullptr), mVertexBufferOffset(0), mpVertexBuffer(nullptr) {
+    sGUI::getInstance()->freeVertexBuffer(mVertexObject);
 }
 
 cGUIObjTextureSet::~cGUIObjTextureSet() {
-    // Approximate from the ELF
 }
 
 MtUI* cGUIObjTextureSet::createUI(MtProperty& prop) {
@@ -1864,7 +2496,6 @@ MtUI* cGUIObjTextureSet::createUI(MtProperty& prop) {
 }
 
 void cGUIObjTextureSet::createProperty(MtPropertyList& s) {
-    // Approximate from the ELF
     this->cGUIObjTexture::createProperty(s);
     MtProperty* t0 = s.find("ControlPoint");
     if (t0 != nullptr) {
@@ -2016,9 +2647,31 @@ __attribute__((weak)) MtAABB cGUIObjTextureSet::calcBoundingBox() const {
     __builtin_unreachable();
 }
 
-__attribute__((weak)) void cGUIObjTextureSet::draw(nGUI::Draw& drawObj) {
-    DDON_STUB("cGUIObjTextureSet::draw")
-    /* stub */
+void cGUIObjTextureSet::draw(nGUI::Draw& drawObj) {
+    if (mpTexture == nullptr || mpVertexBuffer == nullptr) {
+        applyMask(drawObj);
+        return;
+    }
+    if (is3D()) {
+        drawObj.setMatrix3D(mMat);
+    } else {
+        drawObj.setMatrix2D(mMat);
+    }
+    updateSamplerState();
+    drawObj.setTechnique(nGUI::Draw::TECHNIQUE_PASS_TEXTURE);
+    drawObj.setTexture(mpTexture);
+    drawObj.setBlendState(static_cast<nGUI::BlendState::BLEND_MODE>(getBlendState()));
+    drawObj.setSamplerState(static_cast<nGUI::SamplerState::SAMPLER_MODE>(getSamplerState()), true);
+    drawObj.setStaticColor(mColor[0]);
+    drawObj.setVertexBuffer(mpVertexBuffer, 0);
+    cDraw* pDraw = drawObj.getDraw();
+    pDraw->setFunction(0x933u, 0x8aa8f934u);
+    pDraw->beginDraw();
+    pDraw->draw(mDataNum * 6 - 2, mVertexBufferOffset);
+    pDraw->endDraw();
+    drawObj.setVertexBuffer(nullptr, 0);
+    pDraw->setFunction(0x933u, 0x933u);
+    applyMask(drawObj);
 }
 
 __attribute__((weak)) bool cGUIObjTextureSet::checkHit(const MtVector3& pt, f32 ratio, const MtRay* const pRay) const {
@@ -2026,18 +2679,24 @@ __attribute__((weak)) bool cGUIObjTextureSet::checkHit(const MtVector3& pt, f32 
     return {};
 }
 
-__attribute__((weak)) void cGUIObjTextureSet::setExtendData(void* pData) {
-    DDON_STUB("cGUIObjTextureSet::setExtendData")
-    /* stub */
+void cGUIObjTextureSet::setExtendData(void* pData) {
+    if (getResource() == nullptr) {
+        return;
+    }
+    const u32* pHeader = static_cast<const u32*>(pData);
+    mDataNum = pHeader[0];
+    mVertexBufferOffset = pHeader[1];
+    if (mDataNum != 0) {
+        mpData = reinterpret_cast<DATA*>(static_cast<u32*>(pData) + 2);
+        mpVertexBuffer = getResource()->getVertexBuffer();
+    } else {
+        mpData = nullptr;
+        mpVertexBuffer = nullptr;
+    }
 }
 
-inline cGUIObjTextureSet::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cGUIObjTextureSet::MyDTI cGUIObjTextureSet::DTI("cGUIObjTextureSet", &::cGUIObjTexture::DTI, 352ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cGUIObjTextureSet::MyDTI::newInstance() const {
-    DDON_STUB("cGUIObjTextureSet::MyDTI::newInstance")
-    return nullptr;
+MtObject* cGUIObjTextureSet::MyDTI::newInstance() const {
+    return new (16u) cGUIObjTextureSet;
 }
 
 const MtDTI& cGUIObject::getDTI() const {
@@ -2045,18 +2704,12 @@ const MtDTI& cGUIObject::getDTI() const {
 }
 
 cGUIObject::~cGUIObject() {
-    // Approximate from the ELF
-    if ((mDeleteChild & 1u) != 0) {
-        if (mpChild != nullptr) {
-            for (cGUIObject* v0_5 = mpChild;;) {
-                cGUIObject* t0 = v0_5->mpNext;
-                delete v0_5;
-                if (t0 != nullptr) {
-                    v0_5 = t0;
-                } else {
-                    break;
-                }
-            }
+    if (mDeleteChild) {
+        cGUIObject* pChild = mpChild;
+        while (pChild != nullptr) {
+            cGUIObject* pTemp = pChild->mpNext;
+            delete pChild;
+            pChild = pTemp;
         }
     }
 }
@@ -2065,7 +2718,7 @@ MtUI* cGUIObject::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-__attribute__((weak)) void cGUIObject::createProperty(MtPropertyList& s) {
+void cGUIObject::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mId", &mId, 1u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_BOOL, "Visible", reinterpret_cast<MT_MFUNC>(&::cGUIObject::isVisible), reinterpret_cast<MT_MFUNC>(&::cGUIObject::setVisible), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "Priority", reinterpret_cast<MT_MFUNC>(&::cGUIObject::getPriority), reinterpret_cast<MT_MFUNC>(&::cGUIObject::setPriority), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
@@ -2078,14 +2731,41 @@ bool cGUIObject::isDrawableStatic() const {
     return false;
 }
 
-__attribute__((weak)) u32 cGUIObject::msgCheckHit(const MtVector3& pt, f32 ratio, const MtRay* const pRay) {
-    DDON_STUB("cGUIObject::msgCheckHit")
-    return {};
+u32 cGUIObject::msgCheckHit(const MtVector3& pt, f32 ratio, const MtRay* const pRay) {
+    if (getDTI().getID() == cGUIObjScissorMask::DTI.getID()) {
+        if (!checkHit(pt, ratio, pRay)) {
+            return static_cast<u32>(-1);
+        }
+    }
+    cGUIObject* pChild = mpChild;
+    cGUIObject* pEnd = nullptr;
+    while (pChild != pEnd) {
+        if (pChild->mpNext == pEnd) {
+            if (pChild->isVisible()) {
+                u32 id = pChild->msgCheckHit(pt, ratio, pRay);
+                if (id != static_cast<u32>(-1)) {
+                    return id;
+                }
+            }
+            pEnd = pChild;
+            pChild = mpChild;
+        } else {
+            pChild = pChild->mpNext;
+        }
+    }
+    if (checkHit(pt, ratio, pRay)) {
+        return mId;
+    }
+    return static_cast<u32>(-1);
 }
 
-__attribute__((weak)) void cGUIObject::setPriority(u32 prio) {
-    DDON_STUB("cGUIObject::setPriority")
-    /* stub */
+void cGUIObject::setPriority(u32 prio) {
+    if (mPriority != prio) {
+        mPriority = prio > 0xffff ? 0xffff : prio;
+        if (mpParent != nullptr) {
+            mpParent->mAttr |= 0x80000;
+        }
+    }
 }
 
 static auto ddon_emit_0x01b725c0 __attribute__((used)) = &cGUIObject::getPriority;
@@ -2095,22 +2775,15 @@ __attribute__((weak)) void cGUIObject::setVisible(bool v) {
     /* stub */
 }
 
-bool cGUIObject::isVisible() const {
-    // Approximate from the ELF
-    return static_cast<bool>(mAttr & 1u);
-}
-
 static auto ddon_emit_0x01b725e0 __attribute__((used)) = &cGUIObject::setLoop;
 
 bool cGUIObject::isLoop() const {
-    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 84)) & 4) >> 2);
 }
 
 static auto ddon_emit_0x01b72630 __attribute__((used)) = &cGUIObject::setFixFrame;
 
 bool cGUIObject::isFixFrame() const {
-    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 84)) & 8) >> 3);
 }
 
@@ -2123,24 +2796,39 @@ __attribute__((weak)) void cGUIObject::setCurrentFrame(f32 frame, bool changeFix
     /* stub */
 }
 
-__attribute__((weak)) cGUIObject* cGUIObject::getObjectFromId(u32 id) const {
-    DDON_STUB("cGUIObject::getObjectFromId")
+cGUIObject* cGUIObject::getObjectFromId(u32 id) const {
+    if (mId == id) {
+        return const_cast<cGUIObject*>(this);
+    }
+    for (cGUIObject* pChild = mpChild; pChild != nullptr; pChild = pChild->mpNext) {
+        cGUIObject* pObject = pChild->getObjectFromId(id);
+        if (pObject != nullptr) {
+            return pObject;
+        }
+    }
     return nullptr;
 }
 
-__attribute__((weak)) MtRect cGUIObject::getBoundingBox2D() const {
-    DDON_STUB("cGUIObject::getBoundingBox2D")
-    __builtin_unreachable();
+MtRect cGUIObject::getBoundingBox2D() const {
+    MtAABB box(getBoundingBox3D());
+    return MtRect(static_cast<int>(box.minpos.x), static_cast<int>(box.minpos.y), static_cast<int>(box.maxpos.x), static_cast<int>(box.maxpos.y));
 }
 
-__attribute__((weak)) MtAABB cGUIObject::getBoundingBox3D() const {
-    DDON_STUB("cGUIObject::getBoundingBox3D")
-    __builtin_unreachable();
+MtAABB cGUIObject::getBoundingBox3D() const {
+    MtAABB box = calcBoundingBox();
+    for (cGUIObject* pChild = mpChild; pChild != nullptr; pChild = pChild->mpNext) {
+        if (pChild->isVisible()) {
+            MtAABB b = pChild->getBoundingBox3D();
+            if (b.minpos != MtVector3::Zero || b.maxpos != MtVector3::Zero) {
+                box.inflate(b);
+            }
+        }
+    }
+    return box;
 }
 
-__attribute__((weak)) MtAABB cGUIObject::calcBoundingBox() const {
-    DDON_STUB("cGUIObject::calcBoundingBox")
-    __builtin_unreachable();
+MtAABB cGUIObject::calcBoundingBox() const {
+    return MtAABB(mMat.m[3], mMat.m[3]);
 }
 
 u32 cGUIObject::getValidResolutionAdjust() const {
@@ -2153,7 +2841,6 @@ void cGUIObject::init() {
 }
 
 void cGUIObject::initProperty() {
-    // Approximate from the ELF
     if (mpObjectInfo->initParamNum == 0) {
         if (mpParent != nullptr) {
             mpParent->mAttr = mpParent->mAttr | 0x80000u;
@@ -2173,7 +2860,6 @@ void cGUIObject::initProperty() {
 }
 
 void cGUIObject::calcMatrix(const MtMatrix& wmat) {
-    // Approximate from the ELF
     mMat.m[0].x = wmat.m[0].x;
     mMat.m[0].y = wmat.m[0].y;
     mMat.m[0].z = wmat.m[0].z;
@@ -2187,11 +2873,10 @@ bool cGUIObject::checkHit(const MtVector3& pt, f32 ratio, const MtRay* const pRa
     return false;
 }
 
-__attribute__((weak)) void cGUIObject::msgInvisible() {
+void cGUIObject::msgInvisible() {
 }
 
 void cGUIObject::setParentResolutionAdjust(u32 type) {
-    // Approximate from the ELF
     mParentResolutionAdjust = type;
     for (cGUIObject* pChild = mpChild;;) {
         if (pChild == nullptr) {
@@ -2203,9 +2888,18 @@ void cGUIObject::setParentResolutionAdjust(u32 type) {
     }
 }
 
-__attribute__((weak)) void cGUIObject::setDrawable(bool v) {
-    DDON_STUB("cGUIObject::setDrawable")
-    /* stub */
+void cGUIObject::setDrawable(bool v) {
+    if (isDrawable() != v) {
+        if (v) {
+            mAttr |= ATTR_DRAWABLE;
+        } else {
+            mAttr &= ~ATTR_DRAWABLE;
+        }
+        cGUIObjRoot* pRoot = getRoot();
+        if (pRoot != nullptr) {
+            pRoot->requestCreateDrawList();
+        }
+    }
 }
 
 void* cGUIObject::memAlloc(u32 size) {
@@ -2250,15 +2944,236 @@ void cGUIObject::setObjectInfo(nGUI::OBJECT* pObjectInfo, nGUI::PARAM_WORK* pPar
     }
 }
 
-inline cGUIObject::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cGUIObject::MyDTI cGUIObject::DTI("cGUIObject", &::MtObject::DTI, 160ul, 0u, 1u);
-
 MtObject* cGUIObject::MyDTI::newInstance() const {
     return nullptr;
 }
 
 cGUIObjColorAdjust::~cGUIObjColorAdjust() {
-    // Approximate from the ELF
+}
+
+inline cGUIObject::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cGUIObject::MyDTI cGUIObject::DTI("cGUIObject", &::MtObject::DTI, 160ul, 0u, 1u);
+
+inline cGUIObjRoot::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cGUIObjRoot::MyDTI cGUIObjRoot::DTI("cGUIObjRoot", &::cGUIObject::DTI, 240ul, 0u, 2u);
+
+inline cGUIObjColorAdjust::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cGUIObjColorAdjust::MyDTI cGUIObjColorAdjust::DTI("cGUIObjColorAdjust", &::cGUIObject::DTI, 192ul, 0u, 0u);
+
+inline cGUIObj2D::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cGUIObj2D::MyDTI cGUIObj2D::DTI("cGUIObj2D", &::cGUIObject::DTI, 208ul, 0u, 1u);
+
+inline cGUIObjScissorMask::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cGUIObjScissorMask::MyDTI cGUIObjScissorMask::DTI("cGUIObjScissorMask", &::cGUIObj2D::DTI, 240ul, 0u, 0u);
+
+inline cGUIObjNull::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cGUIObjNull::MyDTI cGUIObjNull::DTI("cGUIObjNull", &::cGUIObj2D::DTI, 224ul, 0u, 0u);
+
+inline cGUIObjChildAnimationRoot::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cGUIObjChildAnimationRoot::MyDTI cGUIObjChildAnimationRoot::DTI("cGUIObjChildAnimationRoot", &::cGUIObjNull::DTI, 256ul, 0u, 2u);
+
+inline cGUIObjPolygon::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cGUIObjPolygon::MyDTI cGUIObjPolygon::DTI("cGUIObjPolygon", &::cGUIObj2D::DTI, 256ul, 0u, 0u);
+
+inline cGUIObjTexture::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cGUIObjTexture::MyDTI cGUIObjTexture::DTI("cGUIObjTexture", &::cGUIObjPolygon::DTI, 320ul, 0u, 0u);
+
+inline cGUIObjTextureSet::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cGUIObjTextureSet::MyDTI cGUIObjTextureSet::DTI("cGUIObjTextureSet", &::cGUIObjTexture::DTI, 352ul, 0u, 0u);
+
+inline cGUIObjMessage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cGUIObjMessage::MyDTI cGUIObjMessage::DTI("cGUIObjMessage", &::cGUIObj2D::DTI, 464ul, 0u, 0u);
+
+inline cGUIObjText::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cGUIObjText::MyDTI cGUIObjText::DTI("cGUIObjText", &::cGUIObjMessage::DTI, 496ul, 0u, 0u);
+
+inline bool cGUIObj2D::checkHitLine(const MtVector3* pLine, u32 lineNum, const MtVector3& pt) const {
+    f32 total = 0.0f;
+    for (u32 i = 0; i < lineNum; i++) {
+        const u32 next = (i + 1 == lineNum) ? 0 : i + 1;
+        const MtVector3 edge = pLine[next] - pLine[i];
+        if (edge.lengthSq() <= 0.0f) {
+            return false;
+        }
+        const f32 dot = edge.innerProduct(pt - pLine[i]);
+        if (dot < 0.0f) {
+            return false;
+        }
+        total += dot;
+    }
+    return total > 1.1920929e-07f;
+}
+
+inline void* cGUIObjColorAdjust::operator new(size_t sz, u32 align) {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::cGUIObjColorAdjust::DTI)->memAlloc(sz, align, ::cGUIObjColorAdjust::DTI.::MtDTI::mID);
+}
+
+inline rGUIMessage* cGUIObjMessage::getMessageResource() const {
+    if (mpResource != nullptr) {
+        nGUI::MESSAGE* pMessage = mpResource->getMessageFromId(mMessageId);
+        if (pMessage != nullptr) {
+            return static_cast<rGUIMessage*>(pMessage->pMessage);
+        }
+    }
+    return nullptr;
+}
+
+inline void* cGUIObjMessage::operator new(size_t sz, u32 align) {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::cGUIObjMessage::DTI)->memAlloc(sz, align, ::cGUIObjMessage::DTI.getID());
+}
+
+inline void* cGUIObjNull::operator new(size_t sz, u32 align) {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::cGUIObjNull::DTI)->memAlloc(sz, align, ::cGUIObjNull::DTI.::MtDTI::mID);
+}
+
+inline void cGUIObjRoot::createDrawList() {
+    nGUI::DRAW_LIST* pList = mpDrawList;
+    cGUIObject* pCurrent = mpChild;
+    if (pCurrent == nullptr) {
+        pList->type = nGUI::DRAW_LIST::TYPE_END;
+        return;
+    }
+    bool backParent = false;
+    do {
+        if (backParent) {
+            if (pCurrent->isDrawable()) {
+                pList->type = nGUI::DRAW_LIST::TYPE_DRAW_END;
+                pList->pObject = pCurrent;
+                ++pList;
+            }
+            if (pCurrent->mpNext != nullptr) {
+                pCurrent = pCurrent->mpNext;
+                backParent = false;
+            } else {
+                pCurrent = pCurrent->mpParent;
+            }
+        } else {
+            if (pCurrent->isVisible()) {
+                if (pCurrent->isDrawable()) {
+                    pList->type = nGUI::DRAW_LIST::TYPE_DRAW_BEGIN;
+                    pList->pObject = pCurrent;
+                    ++pList;
+                }
+                if (pCurrent->mpChild != nullptr) {
+                    pCurrent = pCurrent->mpChild;
+                    continue;
+                }
+                if (pCurrent->isDrawable()) {
+                    pList->type = nGUI::DRAW_LIST::TYPE_DRAW_END;
+                    pList->pObject = pCurrent;
+                    ++pList;
+                }
+            }
+            if (pCurrent->mpNext != nullptr) {
+                pCurrent = pCurrent->mpNext;
+            } else {
+                pCurrent = pCurrent->mpParent;
+                backParent = true;
+            }
+        }
+    } while (pCurrent != this);
+    pList->type = nGUI::DRAW_LIST::TYPE_END;
+}
+
+inline void* cGUIObjRoot::operator new(size_t sz, u32 align) {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::cGUIObjRoot::DTI)->memAlloc(sz, align, ::cGUIObjRoot::DTI.::MtDTI::mID);
+}
+
+inline void cGUIObjScissorMask::calcScissorMask(MtRect& rect) const {
+    MtVector3 pos[4];
+    calcBoundingPosition(pos, MtFloat2(static_cast<f32>(mSize.w), static_cast<f32>(mSize.h)), 1.0f);
+    rect.l = rect.r = static_cast<s32>(pos[0].x);
+    rect.t = rect.b = static_cast<s32>(pos[0].y);
+    for (u32 i = 1; i < 4; i++) {
+        rect.l = std::min(static_cast<s32>(pos[i].x), rect.l);
+        rect.t = std::min(static_cast<s32>(pos[i].y), rect.t);
+        rect.r = std::max(static_cast<s32>(pos[i].x), rect.r);
+        rect.b = std::max(static_cast<s32>(pos[i].y), rect.b);
+    }
+}
+
+inline void* cGUIObjText::operator new(size_t sz, u32 align) {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::cGUIObjText::DTI)->memAlloc(sz, align, ::cGUIObjText::DTI.getID());
+}
+
+inline void cGUIObjText::setCondition(u32 v) {
+    if (mCondition != v) {
+        u32 oldCondition = mCondition;
+        mCondition = v;
+        if (getUnit() != nullptr) {
+            getUnit()->callbackTextCondition(this, v, oldCondition);
+        }
+    }
+}
+
+inline void cGUIObjTexture::updateSamplerState() {
+    if (mpUnit == nullptr) {
+        return;
+    }
+    if (mpUnit->isForceSamplerLinear(this)) {
+        const u32 oldState = mSamplerState;
+        u32 state = oldState;
+        switch (oldState) {
+        case nGUI::SamplerState::SAMPLER_WrapPoint:
+            state = nGUI::SamplerState::SAMPLER_WrapLinear;
+            break;
+        case nGUI::SamplerState::SAMPLER_ClampPoint:
+            state = nGUI::SamplerState::SAMPLER_ClampLinear;
+            break;
+        }
+        if (state != oldState) {
+            mSamplerState = state;
+            setUpdateDraw();
+            mOldSamplerState = oldState;
+            mSamplerChangeFlag = 1;
+        }
+    } else if (mSamplerChangeFlag) {
+        setSamplerState(mOldSamplerState);
+        mSamplerChangeFlag = 0;
+    }
+}
+
+inline void cGUIObjTextureSet::operator delete(void* p_addr) {
+    // unproven
+    ::MtMemoryAllocator::getAllocator(::cGUIObjTextureSet::DTI)->memFree(p_addr);
+}
+
+inline void* cGUIObjTextureSet::operator new(size_t sz, u32 align) {
+    // unproven
+    return ::cGUIObjTextureSet::getAllocator()->memAlloc(sz, align, ::cGUIObjTextureSet::DTI.getID());
+}
+
+inline cGUIObject::cGUIObject() : mId(static_cast<u32>(-1)), mCurrentFrame(-1.0f), mFrameCount(0), mLoopStartFrame(0), mPriority(0), mParentResolutionAdjust(1), mAnimateParamNum(0), mpParamWork(nullptr), mpChild(nullptr), mpNext(nullptr), mpParent(nullptr), mpUnit(nullptr), mpResource(nullptr), mpObjectInfo(nullptr) {
+    mMat = MtMatrix::Identity;
+    mAttr = ATTR_VISIBLE | ATTR_UPDATE_MATRIX | ATTR_UPDATE_PRIORITY;
+    mDeleteChild = true;
+}
+
+inline cGUIObjRoot* cGUIObject::getRoot() {
+    cGUIObject* pObj = this;
+    do {
+        if (pObj->isKindOf(cGUIObjRoot::DTI)) {
+            return static_cast<cGUIObjRoot*>(pObj);
+        }
+        pObj = pObj->mpParent;
+    } while (pObj != nullptr);
+    return nullptr;
 }
 

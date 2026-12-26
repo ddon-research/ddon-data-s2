@@ -289,9 +289,6 @@ inline void uGUIPopListDialog::eventCancel() {
     this->mSelect = static_cast<uGUIPopListDialog::SELECT_ID>(2);
 }
 
-inline uGUIPopListDialog::stMain::stMain() {
-}
-
 inline void* uGUIPopListDialog::cListItem::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -305,9 +302,46 @@ inline void* uGUIPopListDialog::cListInfo::operator new(size_t sz, void* p_addr)
     return p_addr;
 }
 
+inline uGUIPopListDialog::cListInfo::cListInfo() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
+    this->mId = 0;
+    this->mQuality = 0;
+    this->mNum = 0;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline void uGUIPopListDialog::addPos(cGUIObjTexture* pObj, f32 add) {
+    if (pObj != nullptr) {
+        pObj->setPositionY(pObj->getPositionY() + add);
+    }
+}
+
+inline void uGUIPopListDialog::addSize(cGUIObjTexture* pObj, f32 add) {
+    if (pObj != nullptr) {
+        MtFloat2 size = pObj->getSize();
+        size.y += add;
+        pObj->setSize(size);
+    }
+}
+
+inline uGUIPopListDialog::stMain::stMain() {
+    mpInstAnimText = nullptr;
+    mpObjMsgText = nullptr;
+    mpObjTexTopLeft = nullptr;
+    mpObjTexTopCenter = nullptr;
+    mpObjTexTopRight = nullptr;
+    mpObjTexCenterLeft = nullptr;
+    mpObjTexCenterCenter = nullptr;
+    mpObjTexCenterRight = nullptr;
+    mpObjTexBottomLeft = nullptr;
+    mpObjTexBottomCenter = nullptr;
+    mpObjTexBottomRight = nullptr;
+}
+
+inline uGUIPopListDialog::stVariable::stVariable() : mParam_list_y(0), mParam_size_h(0) {
+}
 
 inline MtAllocator* uGUIPopListDialog::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIPopListDialog::DTI);
@@ -323,6 +357,10 @@ inline void* uGUIPopListDialog::cListItem::operator new(size_t sz, u32 align) {
 
 inline void uGUIPopListDialog::cListItem::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIPopListDialog::cListItem::DTI)->memFree(p_addr);
+}
+
+inline void* uGUIPopListDialog::cListInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIPopListDialog::cListInfo::DTI)->memAlloc(sz, align, ::uGUIPopListDialog::cListInfo::DTI.::MtDTI::getID());
 }
 
 inline void uGUIPopListDialog::cListInfo::operator delete(void* p_addr) {

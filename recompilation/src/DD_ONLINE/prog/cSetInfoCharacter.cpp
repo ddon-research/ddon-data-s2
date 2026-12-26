@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cSetInfoCharacter.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtObject.h"
@@ -7,6 +8,9 @@
 #include "cSetInfo.h"
 #include "cSetInfoCoord.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "uCharacter.h"
 #include "uControl.h"
 #ifndef DDON_STUB
@@ -27,7 +31,7 @@ void cSetInfoCharacter::createProperty(MtPropertyList& s) {
     this->cSetInfoCoord::createProperty(s);
 }
 
-__attribute__((weak)) void cSetInfoCharacter::createToolProperty(MtPropertyList& s) {
+void cSetInfoCharacter::createToolProperty(MtPropertyList& s) {
 }
 
 bool cSetInfoCharacter::load(MtDataReader& r) {
@@ -76,7 +80,6 @@ bool cSetInfoCharacter::applyInfo(cUnit* pu) const {
 }
 
 void cSetInfoCharacter::copy(cSetInfo* p) {
-    // Approximate from the ELF
     this->cSetInfoCoord::copy(p);
     const MtDTI& t0 = p->getDTI();
     MT_CTSTR v0_1 = cSetInfoCharacter::DTI.mName;

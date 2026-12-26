@@ -3,6 +3,7 @@
 #include <_pthread.h>
 #include <stdlib.h>
 #include <string.h>
+#include <system_error>
 #include "sDialogBase.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -16,6 +17,9 @@
 #include "cNetSessionManager.h"
 #include "../../XFramework/cSystem.h"
 #include "nDialog.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/rGUIMessage.h"
 #include "../../XFramework/sArea.h"
 #include "../../XFramework/sCommonDialog.h"
@@ -37,12 +41,16 @@ void* sDialogBase::operator new(size_t sz, u32 align) {
     return sDialogBase::getAllocator()->memAlloc(sz, align, sDialogBase::DTI.getID());
 }
 
-sDialogBase::~sDialogBase() {
+sDialogBase::sDialogBase() {
+    if (sDialogBase::mpInstance == nullptr) {
+        sDialogBase::mpInstance = this;
+        sDialogBase::reset();
+        mIsReqReturnTitle = false;
+        mIsReqReturnLauncher = false;
+    }
 }
 
-__attribute__((weak)) void sDialogBase::reset() {
-    DDON_STUB("sDialogBase::reset")
-    /* stub */
+sDialogBase::~sDialogBase() {
 }
 
 __attribute__((weak)) void sDialogBase::move() {
@@ -68,7 +76,6 @@ __attribute__((weak)) u32 sDialogBase::request(nDialog::MSG_NO msgNo, nDialog::D
 }
 
 void sDialogBase::setFreeMessage(u32 handle, MT_CTSTR str) {
-    // Approximate from the ELF
     for (int i0_0 = 0; i0_0 <= 7; i0_0 = i0_0 + 1) {
         if (mInfo[i0_0].state != nDialog::STATE_NONE) {
             if (mInfo[i0_0].handle == handle) {
@@ -80,7 +87,6 @@ void sDialogBase::setFreeMessage(u32 handle, MT_CTSTR str) {
 }
 
 void sDialogBase::closeDialog(u32 handle) {
-    // Approximate from the ELF
     for (int i0_0 = 0; i0_0 <= 7; i0_0 = i0_0 + 1) {
         if (mInfo[i0_0].state != nDialog::STATE_NONE) {
             if (mInfo[i0_0].handle == handle) {
@@ -109,7 +115,6 @@ __attribute__((weak)) void sDialogBase::callbackCommonDialog(s32 result) {
 }
 
 nDialog::stInfo* sDialogBase::getInfo(u32 handle) {
-    // Approximate from the ELF
     s32 i = 0;
     nDialog::stInfo* p2 = &mInfo[0];
     do {
@@ -138,19 +143,38 @@ __attribute__((weak)) void sDialogBase::setOrderInfo(nDialog::stInfo& info) {
     /* stub */
 }
 
-__attribute__((weak)) void sDialogBase::callbackReturnTitle() {
-    DDON_STUB("sDialogBase::callbackReturnTitle")
-    /* stub */
+void sDialogBase::callbackReturnTitle() {
+    MtNetError error;
+    error.mNo = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getErrorCode(1);
+    error.mCause = error.mNative = 0;
+    static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->getListener(1)->onDrop(&error);
+    static_cast<sNetworkExt*>(sNetwork::getInstance())->getLoginServer()->clearAll();
+    static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->clearAll();
+    sDialogBase::getInstance()->setReqReturnTitle(true);
+    sArea::getInstance()->jump(aTitle::DTI);
 }
 
-__attribute__((weak)) void sDialogBase::callbackReturnLauncher() {
-    DDON_STUB("sDialogBase::callbackReturnLauncher")
-    /* stub */
+void sDialogBase::callbackReturnLauncher() {
+    extern bool isRunLauncher;
+    if (isRunLauncher) {
+        return;
+    }
+    MtNetError error;
+    error.mNo = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getErrorCode(1);
+    error.mCause = error.mNative = 0;
+    static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->getListener(1)->onDrop(&error);
+    static_cast<sNetworkExt*>(sNetwork::getInstance())->getLoginServer()->clearAll();
+    static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->clearAll();
+    sDialogBase::getInstance()->setReqReturnLauncher(true);
+    isRunLauncher = true;
+    sMain::getInstance()->exit();
 }
 
-__attribute__((weak)) void sDialogBase::callbackOffline() {
-    DDON_STUB("sDialogBase::callbackOffline")
-    /* stub */
+void sDialogBase::callbackOffline() {
+    MtNetError error;
+    error.mNo = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getErrorCode(1);
+    error.mCause = error.mNative = 0;
+    static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->getListener(1)->onDrop(&error);
 }
 
 s32 sDialogBase::convReturnMsgNo(s32 msgNo) {

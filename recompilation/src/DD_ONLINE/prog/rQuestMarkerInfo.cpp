@@ -27,7 +27,6 @@ MT_CTSTR rQuestMarkerInfo::getExt() const {
 }
 
 rQuestMarkerInfo::~rQuestMarkerInfo() {
-    // Approximate from the ELF
     if (mInfoList.mLength != 0) {
         u32 v0_0 = mInfoList.mLength;
         unsigned int i0_3 = 0;
@@ -72,17 +71,17 @@ bool rQuestMarkerInfo::load(MtStream& in) {
     return false;
 }
 
-__attribute__((weak)) bool rQuestMarkerInfo::save(MtStream& out) {
-        MtDataWriter w(out, 4096, 4096);
-        (&w)->writeU32(0x494D51);
-        (&w)->writeU32(1);
-        u32 t2 = mStageNo;
-        (&w)->writeU32(t2);
-        (&w)->writeU32(mInfoList.mLength);
-        for (u32 t1 = 0; t1 < mInfoList.mLength; ++t1) {
-            static_cast<cInfo*>(mInfoList.mpArray[(s32)t1])->save(w);
-        }
-        return true;
+bool rQuestMarkerInfo::save(MtStream& out) {
+    MtDataWriter w(out, 4096, 4096);
+    (&w)->writeU32(0x494D51);
+    (&w)->writeU32(1);
+    u32 t2 = mStageNo;
+    (&w)->writeU32(t2);
+    (&w)->writeU32(mInfoList.mLength);
+    for (u32 t1 = 0; t1 < mInfoList.mLength; ++t1) {
+        static_cast<cInfo*>(mInfoList.mpArray[(s32)t1])->save(w);
+    }
+    return true;
 }
 
 inline rQuestMarkerInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -113,7 +112,6 @@ void rQuestMarkerInfo::cInfo::load(MtDataReader& r) {
 }
 
 void rQuestMarkerInfo::cInfo::save(MtDataWriter& w) {
-    // Approximate from the ELF
     MtFloat3 frame56;
     frame56.x = mPos.x;
     frame56.y = mPos.y;
@@ -128,7 +126,6 @@ inline rQuestMarkerInfo::cInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, siz
 rQuestMarkerInfo::cInfo::MyDTI rQuestMarkerInfo::cInfo::DTI("rQuestMarkerInfo::cInfo", &::MtObject::DTI, 32ul, 0u, 0u);
 
 MtObject* rQuestMarkerInfo::cInfo::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) rQuestMarkerInfo::cInfo;
 }
 

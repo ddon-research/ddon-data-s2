@@ -117,6 +117,12 @@ inline void* uGUIHudJob10Gauge::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline uGUIHudJob10Gauge::State::State() {
+    mGaugeMode = static_cast<nGUIHudJob10::GAUGE_MODE>(-1);
+    mGaugeValue = 0.0f;
+    mGaugeValueMax = 0.0f;
+}
+
 inline MtAllocator* uGUIHudJob10Gauge::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIHudJob10Gauge::DTI);
 }

@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIGaugeEnemyBoss.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -20,6 +21,9 @@
 #include "cpOcdCtrl.h"
 #include "nDDOUtility.h"
 #include "nGUIExt.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -49,6 +53,35 @@ void* uGUIGaugeEnemyBoss::operator new(size_t sz, u32 align) {
     return uGUIGaugeEnemyBoss::getAllocator()->memAlloc(sz, align, uGUIGaugeEnemyBoss::DTI.getID());
 }
 
+uGUIGaugeEnemyBoss::uGUIGaugeEnemyBoss() : uGUIBase(0u, false) {
+    memset(&mData, 0, sizeof(mData));
+    mpGUIRes = nullptr;
+    mpSdlRes = nullptr;
+    mpScheduler = nullptr;
+    for (u32 i = 0; i < 27; i++) {
+        OcdInfo& ocd_info = mGoodOcdInfos[i];
+        ocd_info.mFrame = 0.0f;
+        ocd_info.mIconAnim = nGUIExt::OCD_ICON_ANIM_NONE;
+    }
+    for (u32 i = 0; i < 31; i++) {
+        OcdInfo& ocd_info = mBadOcdInfos[i];
+        ocd_info.mFrame = 0.0f;
+        ocd_info.mIconAnim = nGUIExt::OCD_ICON_ANIM_NONE;
+    }
+    mpCharacter = nullptr;
+    memset(&mGaugeInfo, 0, sizeof(mGaugeInfo));
+    mDelayWaitTime = 15.0f;
+    mDelayDecreaseTime = 30.0f;
+    mSpacingLvAndLvNum = 0.0f;
+    mSpacingLvNumAndName = 0.0f;
+    mOmCtrledType = -1;
+    mForceUpdate = false;
+    mIsInitDisp = false;
+    orBaseF(BASEF_HUD);
+    setEndType(ENDTYPE_KILL);
+    setArcTag(rArchiveListArray::convTagId("uGUIGaugeEnemyBoss"), 0u, false);
+}
+
 uGUIGaugeEnemyBoss::~uGUIGaugeEnemyBoss() {
     if (mpSdlRes != nullptr) {
         mpSdlRes->release();
@@ -62,7 +95,6 @@ uGUIGaugeEnemyBoss::~uGUIGaugeEnemyBoss() {
 }
 
 bool uGUIGaugeEnemyBoss::loadResource() {
-    // Approximate from the ELF
     if (mpGUIRes == nullptr) {
         u32 t0 = getArcTag(0u);
         if ((mpGUIRes = static_cast<rGUI*>(uiCreateResource(t0, rArchiveListArray::convSearchId("RES_ID_GAUGE_ENEMY00_GUI"), 129u, 1474016572l))) != nullptr) {
@@ -149,9 +181,28 @@ void uGUIGaugeEnemyBoss::updatePtr() {
     mpCharacter = nullptr;
 }
 
-__attribute__((weak)) void uGUIGaugeEnemyBoss::setCharacter(uCharacter* pCharacter) {
-    DDON_STUB("uGUIGaugeEnemyBoss::setCharacter")
-    /* stub */
+void uGUIGaugeEnemyBoss::setCharacter(uCharacter* pCharacter) {
+    if (pCharacter != nullptr) {
+        if (!pCharacter->isEnemy() && !pCharacter->isHumanEnemy()) {
+            return;
+        }
+        mOmCtrledType = sOmManager::getInstance()->isCtrledEM(pCharacter);
+        if (mpCharacter != pCharacter) {
+            for (u32 i = 0; i < 27; i++) {
+                mGoodOcdInfos[i].mFrame = 0.0f;
+                mGoodOcdInfos[i].mIconAnim = nGUIExt::OCD_ICON_ANIM_NONE;
+            }
+            for (u32 i = 0; i < 31; i++) {
+                mBadOcdInfos[i].mFrame = 0.0f;
+                mBadOcdInfos[i].mIconAnim = nGUIExt::OCD_ICON_ANIM_NONE;
+            }
+            memset(&mGaugeInfo, 0, sizeof(mGaugeInfo));
+            mData.mHateIcon.resetEvaluationPoint();
+            mData.mHateIcon.updateEvaluationPoint(pCharacter);
+            mIsInitDisp = true;
+        }
+    }
+    mpCharacter = pCharacter;
 }
 
 void uGUIGaugeEnemyBoss::changeFlow(u32 flowId) {
@@ -175,7 +226,7 @@ void uGUIGaugeEnemyBoss::updateExit() {
     end();
 }
 
-__attribute__((weak)) void uGUIGaugeEnemyBoss::updateWait() {
+void uGUIGaugeEnemyBoss::updateWait() {
     if (mpCharacter == nullptr || !mpCharacter->isEnable() || mpCharacter->getHp(0u) == 0) {
         changeFlow(8u);
     } else if (!mIsInitDisp) {
@@ -194,7 +245,6 @@ __attribute__((weak)) void uGUIGaugeEnemyBoss::updateWait() {
 }
 
 void uGUIGaugeEnemyBoss::updateDamage() {
-    // Approximate from the ELF
     bool t0 = mIsInitDisp;
     if (!t0) {
         uCharacter* t1 = mpCharacter;
@@ -267,7 +317,6 @@ void uGUIGaugeEnemyBoss::updateDamage() {
 }
 
 void uGUIGaugeEnemyBoss::updateDead() {
-    // Approximate from the ELF
     if (mIsInitDisp) {
         changeFlow(3u);
         updateDisp();

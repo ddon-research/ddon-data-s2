@@ -24,7 +24,22 @@ class cContextInstHm;
 class cContextInstNpc;
 class cContextInstOm;
 class cContextInstance;
+class cContextInterface;
+class cMenuMyPawnList;
+class cMenuRentalPawnList;
+class cMenuSubMenu;
+class cNetGameServer;
+class cQuestSvRequestManager;
 namespace nLayout { struct stLayoutID; }
+namespace nNetMsg { class cNetMsgBase; }
+namespace nSessionManager { class cNetSessionManager; }
+class sAIPawnSys;
+class sGame;
+class sSetManager;
+class uGUIGaugeNpcBase;
+class uGUIPopTopSel;
+class uGUIShop;
+class uHuman;
 
 // Declarations
 class sContextManager;
@@ -41,6 +56,21 @@ using u8 = unsigned char;
 
 class sContextManager : public cSystem
 {
+    friend class cContextInterface;
+    friend class cMenuMyPawnList;
+    friend class cMenuRentalPawnList;
+    friend class cMenuSubMenu;
+    friend class cNetGameServer;
+    friend class cQuestSvRequestManager;
+    friend class nNetMsg::cNetMsgBase;
+    friend class nSessionManager::cNetSessionManager;
+    friend class sAIPawnSys;
+    friend class sGame;
+    friend class sSetManager;
+    friend class uGUIGaugeNpcBase;
+    friend class uGUIPopTopSel;
+    friend class uGUIShop;
+    friend class uHuman;
 public:
     class MyDTI;
     class List;
@@ -207,6 +237,27 @@ inline cContext* sContextManager::List::getTop() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cContext.h"
+
+inline void sContextManager::List::remove(cContext* pContext) {
+    for (cContext* p = mpTop; p != nullptr; p = p->mpNext) {
+        if (p == pContext) {
+            if (pContext->mpPrev != nullptr) {
+                pContext->mpPrev->mpNext = pContext->mpNext;
+            } else {
+                mpTop = pContext->mpNext;
+            }
+            if (pContext->mpNext != nullptr) {
+                pContext->mpNext->mpPrev = pContext->mpPrev;
+            } else {
+                mpEnd = pContext->mpPrev;
+            }
+            pContext->mpPrev = pContext->mpNext = nullptr;
+            mNum--;
+            break;
+        }
+    }
+}
 
 inline MtAllocator* sContextManager::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::sContextManager::DTI);

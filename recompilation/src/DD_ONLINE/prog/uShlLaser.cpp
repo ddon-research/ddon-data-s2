@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uShlLaser.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -11,6 +12,9 @@
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
 #include "cEfcHandle.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rEffectProvider.h"
 #include "../../XFramework/sCollision.h"
 #include "sCollisionExt.h"
@@ -54,10 +58,6 @@ void cShlParamLaser::copy(const cShlParamBase* pParamBase) {
     mMaxScale = pParam->mMaxScale;
     mLandEffectNo = pParam->mLandEffectNo;
 }
-
-inline cShlParamLaser::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cShlParamLaser::MyDTI cShlParamLaser::DTI("cShlParamLaser", &::cShlParamBase::DTI, 368ul, 0u, 0u);
 
 MtObject* cShlParamLaser::MyDTI::newInstance() const {
     return new (16u) cShlParamLaser;
@@ -104,12 +104,15 @@ void uShlLaser::applyWorldOffset(const MtVector3& offset, const MtVector3& absol
     mHitLandPos.z = offset.z + mHitLandPos.z;
 }
 
+MtObject* uShlLaser::MyDTI::newInstance() const {
+    return new (16u) uShlLaser;
+}
+
 inline uShlLaser::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uShlLaser::MyDTI uShlLaser::DTI("uShlLaser", &::uShlBase::DTI, 10976ul, 0u, 0u);
 
-MtObject* uShlLaser::MyDTI::newInstance() const {
-    // Approximate from the ELF
-    return new (16u) uShlLaser;
-}
+inline cShlParamLaser::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cShlParamLaser::MyDTI cShlParamLaser::DTI("cShlParamLaser", &::cShlParamBase::DTI, 368ul, 0u, 0u);
 

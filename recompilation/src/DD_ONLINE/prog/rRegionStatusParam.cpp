@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "rRegionStatusParam.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -9,6 +10,9 @@
 #include "../../MT/MtObject.h"
 #include "../../XFramework/cResource.h"
 #include "../../generated/shared/nDDOIO.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rRegionBreakInfo.h"
 #include "rTbl2.h"
 #ifndef DDON_STUB
@@ -24,10 +28,6 @@ extern template __attribute__((noinline)) void rTbl2<cParentRegionStatusParam>::
 const MtDTI& cChildRegionStatusParam::getDTI() const {
     return cChildRegionStatusParam::DTI;
 }
-
-inline cChildRegionStatusParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cChildRegionStatusParam::MyDTI cChildRegionStatusParam::DTI("cChildRegionStatusParam", &::MtObject::DTI, 352ul, 0u, 0u);
 
 MtObject* cChildRegionStatusParam::MyDTI::newInstance() const {
     // Approximate from the ELF
@@ -46,11 +46,7 @@ cChildRegionStatusParamList::~cChildRegionStatusParamList() {
     mpChildRegion = nullptr;
 }
 
-inline cChildRegionStatusParamList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cChildRegionStatusParamList::MyDTI cChildRegionStatusParamList::DTI("cChildRegionStatusParamList", &::MtObject::DTI, 32ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cChildRegionStatusParamList::MyDTI::newInstance() const {
+MtObject* cChildRegionStatusParamList::MyDTI::newInstance() const {
     return new (16u) cChildRegionStatusParamList;
 }
 
@@ -66,11 +62,7 @@ cParentRegionStatusParam::~cParentRegionStatusParam() {
     mpBreakInfo = nullptr;
 }
 
-inline cParentRegionStatusParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cParentRegionStatusParam::MyDTI cParentRegionStatusParam::DTI("cParentRegionStatusParam", &::MtObject::DTI, 128ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cParentRegionStatusParam::MyDTI::newInstance() const {
+MtObject* cParentRegionStatusParam::MyDTI::newInstance() const {
     return new (16u) cParentRegionStatusParam;
 }
 
@@ -78,7 +70,7 @@ const MtDTI& rChildRegionStatusParam::getDTI() const {
     return rChildRegionStatusParam::DTI;
 }
 
-__attribute__((weak)) bool rChildRegionStatusParam::loadData(MtDataReader& in, cChildRegionStatusParam* pData) {
+bool rChildRegionStatusParam::loadData(MtDataReader& in, cChildRegionStatusParam* pData) {
     nDDOIO::readData(in, pData->mNo);
     for (u32 i = 0u; i < 2u; i++) {
         nDDOIO::readData(in, pData->mParentNo[i]);
@@ -151,10 +143,6 @@ u32 rChildRegionStatusParam::getDataVersion() const {
     return 65;
 }
 
-inline rChildRegionStatusParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rChildRegionStatusParam::MyDTI rChildRegionStatusParam::DTI("rChildRegionStatusParam", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
 MtObject* rChildRegionStatusParam::MyDTI::newInstance() const {
     return new (16u) rChildRegionStatusParam;
 }
@@ -163,7 +151,7 @@ const MtDTI& rChildRegionStatusParamList::getDTI() const {
     return rChildRegionStatusParamList::DTI;
 }
 
-__attribute__((weak)) bool rChildRegionStatusParamList::loadData(MtDataReader& in, cChildRegionStatusParamList* pData) {
+bool rChildRegionStatusParamList::loadData(MtDataReader& in, cChildRegionStatusParamList* pData) {
     if (pData->mpChildRegion != nullptr && pData->mpChildRegion->loadRoot(in)) {
         nDDOIO::readData(in, pData->mStatusNo);
         nDDOIO::readData(in, pData->mStatusType);
@@ -181,10 +169,6 @@ u32 rChildRegionStatusParamList::getDataVersion() const {
     return 65;
 }
 
-inline rChildRegionStatusParamList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rChildRegionStatusParamList::MyDTI rChildRegionStatusParamList::DTI("rChildRegionStatusParamList", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
 MtObject* rChildRegionStatusParamList::MyDTI::newInstance() const {
     return new (16u) rChildRegionStatusParamList;
 }
@@ -193,7 +177,7 @@ const MtDTI& rParentRegionStatusParam::getDTI() const {
     return rParentRegionStatusParam::DTI;
 }
 
-__attribute__((weak)) bool rParentRegionStatusParam::loadData(MtDataReader& in, cParentRegionStatusParam* pData) {
+bool rParentRegionStatusParam::loadData(MtDataReader& in, cParentRegionStatusParam* pData) {
     nDDOIO::readData(in, pData->mNo);
     nDDOIO::readData(in, pData->mRegionCategory);
     nDDOIO::readData(in, pData->mIsReGenerate);
@@ -234,13 +218,33 @@ u32 rParentRegionStatusParam::getDataVersion() const {
     return 65;
 }
 
+MtObject* rParentRegionStatusParam::MyDTI::newInstance() const {
+    return new (16u) rParentRegionStatusParam;
+}
+
+inline cParentRegionStatusParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cParentRegionStatusParam::MyDTI cParentRegionStatusParam::DTI("cParentRegionStatusParam", &::MtObject::DTI, 128ul, 0u, 0u);
+
 inline rParentRegionStatusParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 rParentRegionStatusParam::MyDTI rParentRegionStatusParam::DTI("rParentRegionStatusParam", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
-MtObject* rParentRegionStatusParam::MyDTI::newInstance() const {
-    return new (16u) rParentRegionStatusParam;
-}
+inline cChildRegionStatusParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cChildRegionStatusParam::MyDTI cChildRegionStatusParam::DTI("cChildRegionStatusParam", &::MtObject::DTI, 352ul, 0u, 0u);
+
+inline rChildRegionStatusParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rChildRegionStatusParam::MyDTI rChildRegionStatusParam::DTI("rChildRegionStatusParam", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+inline cChildRegionStatusParamList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cChildRegionStatusParamList::MyDTI cChildRegionStatusParamList::DTI("cChildRegionStatusParamList", &::MtObject::DTI, 32ul, 0u, 0u);
+
+inline rChildRegionStatusParamList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rChildRegionStatusParamList::MyDTI rChildRegionStatusParamList::DTI("rChildRegionStatusParamList", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
 template cChildRegionStatusParam* rTbl2<cChildRegionStatusParam>::getData(unsigned int);
 
@@ -272,12 +276,15 @@ template unsigned int rTbl2<cChildRegionStatusParamList>::getDataNum() const;
 
 template unsigned int rTbl2<cParentRegionStatusParam>::getDataNum() const;
 
-// Approximate from the ELF
 template rTbl2<cChildRegionStatusParam>::~rTbl2();
 
-// Approximate from the ELF
 template rTbl2<cChildRegionStatusParamList>::~rTbl2();
 
-// Approximate from the ELF
 template rTbl2<cParentRegionStatusParam>::~rTbl2();
+
+template void rTbl2<cChildRegionStatusParam>::allocData(unsigned int);
+
+template void rTbl2<cChildRegionStatusParamList>::allocData(unsigned int);
+
+template void rTbl2<cParentRegionStatusParam>::allocData(unsigned int);
 

@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cJumpParamCtrl.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -10,6 +11,9 @@
 #include "cpActionSelect.h"
 #include "cpInput.h"
 #include "../../generated/shared/nDDOMath.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rJumpParamTbl.h"
 #include "uDDOModel.h"
 #include "uHuman.h"
@@ -21,13 +25,31 @@ const MtDTI& cJumpParamCtrl::getDTI() const {
     return cJumpParamCtrl::DTI;
 }
 
-__attribute__((weak)) void cJumpParamCtrl::operator delete(void* p_addr) {
+void cJumpParamCtrl::operator delete(void* p_addr) {
     cJumpParamCtrl::getAllocator()->memFree(p_addr);
 }
 
-__attribute__((weak)) void cJumpParamCtrl::initialize(uHuman* pHuman, u32 bank, u32 jpIndex, bool isCheckLever) {
-    DDON_STUB("cJumpParamCtrl::initialize")
-    /* stub */
+void cJumpParamCtrl::initialize(uHuman* pHuman, u32 bank, u32 jpIndex, bool isCheckLever) {
+    if (pHuman == nullptr) {
+        return;
+    }
+    cpActionSelect* pActSelect = pHuman->getActionSelectPtr();
+    if (pActSelect == nullptr) {
+        return;
+    }
+    setupParam(pHuman, bank, jpIndex);
+    cJumpParam* pJumpParam = pHuman->getJumpParam();
+    if (isCheckLever) {
+        MtVector3 v = nDDOMath::calcVelocityXZ(pJumpParam->mSpeedZ, pActSelect->getAngleY());
+        pHuman->mVelocity.x = v.x;
+        pHuman->mVelocity.z = v.z;
+    } else {
+        MtVector3 v = pHuman->getFinalQuat().getDirection() * pJumpParam->mSpeedZ;
+        pHuman->mVelocity.x = v.x;
+        pHuman->mVelocity.z = v.z;
+    }
+    pHuman->mVelocity.y = pJumpParam->mSpeedY;
+    pHuman->mAcceleration = MtVector3::AxisY * pJumpParam->mGravity;
 }
 
 void cJumpParamCtrl::initializeY(uHuman* pHuman, u32 bank, u32 jpIndex) {
@@ -44,9 +66,18 @@ void cJumpParamCtrl::initializeY(uHuman* pHuman, u32 bank, u32 jpIndex) {
     pHuman->mAcceleration.pad_ = 0.0f;
 }
 
-__attribute__((weak)) void cJumpParamCtrl::initializeMoveRad(uHuman* pHuman, u32 bank, u32 jpIndex) {
-    DDON_STUB("cJumpParamCtrl::initializeMoveRad")
-    /* stub */
+void cJumpParamCtrl::initializeMoveRad(uHuman* pHuman, u32 bank, u32 jpIndex) {
+    if (pHuman == nullptr) {
+        return;
+    }
+    setupParam(pHuman, bank, jpIndex);
+    cJumpParam* pJumpParam = pHuman->getJumpParam();
+    MtVector3 v = pHuman->mMoveVelocity.normalize();
+    v.y = 0.0f;
+    v = v.normalize();
+    pHuman->mVelocity = v * pJumpParam->mSpeedZ;
+    pHuman->mVelocity.y = pJumpParam->mSpeedY;
+    pHuman->mAcceleration = MtVector3::AxisY * pJumpParam->mGravity;
 }
 
 void cJumpParamCtrl::initializeG(uHuman* pHuman, u32 bank, u32 jpIndex) {
@@ -67,9 +98,30 @@ __attribute__((weak)) void cJumpParamCtrl::addInitialize(uHuman* pHuman, u32 ban
     /* stub */
 }
 
-__attribute__((weak)) void cJumpParamCtrl::updateParam(uHuman* pHuman) {
-    DDON_STUB("cJumpParamCtrl::updateParam")
-    /* stub */
+void cJumpParamCtrl::updateParam(uHuman* pHuman) {
+    if (pHuman == nullptr) {
+        return;
+    }
+    f32 damping = pHuman->mJumpParam.mDampingZ * pHuman->getDeltaTime();
+    if (damping > 1.1920928955078125e-07f) {
+        f32 t0 = pHuman->mVelocity.x;
+        f32 tmpY = pHuman->mVelocity.y;
+        f32 t1 = pHuman->mVelocity.z;
+        f32 t2 = sqrtf(((t0 * t0) + 0.0f) + (t1 * t1));
+        f32 t3 = 0.0f;
+        f32 t4 = 0.0f;
+        if (t2 > damping) {
+            f32 speed = t2 - damping;
+            speed = !(speed <= 1.1920928955078125e-07f) ? speed : 0.0f;
+            f32 t5 = speed * (1.0f / t2);
+            t3 = t0 * t5;
+            t4 = t1 * t5;
+        }
+        pHuman->mVelocity.x = t3;
+        pHuman->mVelocity.y = tmpY;
+        pHuman->mVelocity.z = t4;
+        pHuman->mVelocity.pad_ = 0.0f;
+    }
 }
 
 void cJumpParamCtrl::updatePadAdjustPos(uHuman* pHuman) {
@@ -94,7 +146,7 @@ inline cJumpParamCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 
 cJumpParamCtrl::MyDTI cJumpParamCtrl::DTI("cJumpParamCtrl", &::MtObject::DTI, 8ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cJumpParamCtrl::MyDTI::newInstance() const {
+MtObject* cJumpParamCtrl::MyDTI::newInstance() const {
     return new (MtMemoryAllocator::getAllocator(cJumpParamCtrl::DTI)->memAlloc(sizeof(cJumpParamCtrl), 16u, cJumpParamCtrl::DTI.getID())) cJumpParamCtrl;
 }
 

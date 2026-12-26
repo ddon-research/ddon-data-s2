@@ -147,6 +147,20 @@ inline void* cQuestEventArgLeaveParty::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline cQuestEventArgEntryParty::cQuestEventArgEntryParty() : mCharacterId(0), mIsPawn(false) {
+}
+
+inline void* cQuestEventArgEntryParty::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cQuestEventArgEntryParty::DTI)->memAlloc(sz, align, ::cQuestEventArgEntryParty::DTI.::MtDTI::getID());
+}
+
+inline cQuestEventArgLeaveParty::cQuestEventArgLeaveParty() : mCharacterId(0), mIsPawn(false) {
+}
+
+inline void* cQuestEventArgLeaveParty::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cQuestEventArgLeaveParty::DTI)->memAlloc(sz, align, ::cQuestEventArgLeaveParty::DTI.::MtDTI::getID());
+}
+
 inline void* cQuestEventArg::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cQuestEventArg::DTI)->memAlloc(sz, align, ::cQuestEventArg::DTI.::MtDTI::getID());
 }

@@ -7,6 +7,7 @@
 #include "../MT/MtCollection.h"
 #include "../MT/MtDTI.h"
 #include "../MT/MtMath.h"
+#include "../MT/MtObject.h"
 #include "../MT/MtPrimitive2D.h"
 #include "../MT/MtStlAllocator.h"
 #include "../MT/MtStlCustom.h"
@@ -27,6 +28,7 @@ class MtPropertyList;
 class MtRay;
 class MtRect;
 class MtSize;
+class MtString;
 class MtUI;
 class MtVector2;
 class MtVector3;
@@ -59,13 +61,18 @@ namespace nGUI { struct PARAM_WORK; }
 namespace nGUI { struct PROCESS_WORK; }
 namespace nGUI { struct SWITCH_CONDITION; }
 class rGUI;
+class rGUIMessage;
 class uGUIArisenCard;
 class uGUIBase;
+class uGUICharacterEdit;
 class uGUIJobSelect;
 class uGUINpcWindow;
+class uGUIShakeStick;
 
 // Declarations
 class uGUI;
+class uGUIScheduler;
+class uGUISubtitles;
 
 // Type aliases from DWARF
 using MT_CHAR = char;
@@ -84,10 +91,15 @@ class uGUI : public uCoord
 {
     friend class cGUIInstAnimation;
     friend class cGUIInstRoot;
+    friend class cGUIObjRoot;
     friend class uGUIArisenCard;
     friend class uGUIBase;
+    friend class uGUICharacterEdit;
     friend class uGUIJobSelect;
     friend class uGUINpcWindow;
+    friend class uGUIScheduler;
+    friend class uGUIShakeStick;
+    friend class uGUISubtitles;
 public:
     class MyDTI;
     struct DuplicateBuffer;
@@ -374,6 +386,138 @@ private:
     static const u32 ATTR_MANUAL_3D_PRIORITY = 1048576;
 };
 
+class uGUIScheduler : public uGUI
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    uGUIScheduler();
+    virtual ~uGUIScheduler();
+    virtual MtUI* createUI(MtProperty& prop);  // vtable slot 2
+    virtual void createProperty(MtPropertyList& s);  // vtable slot 4
+    virtual void setResource(rGUI* pResource);  // vtable slot 30
+    void setFlowId(u32 id);
+    u32 getFlowId() const;
+protected:
+    virtual void clear();  // vtable slot 43
+public:
+    static MyDTI DTI;
+};
+
+class uGUISubtitles : public uGUI
+{
+public:
+    class MyDTI;
+    class Subtitles;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    class Subtitles : public MtObject
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        Subtitles();
+        virtual ~Subtitles();
+        virtual MtUI* createUI(MtProperty& prop);  // vtable slot 2
+        virtual void createProperty(MtPropertyList& s);  // vtable slot 4
+        void setIndexName(const MtString& name);
+        MT_CTSTR getIndexName() const;
+        void setVisible(bool v);
+        bool getVisible() const;
+    private:
+        void setUnit(uGUISubtitles* pUnit);
+    private:
+        u32 mLanguageFlag;  // offset: 0x8
+        u32 mMessageIndex;  // offset: 0xc
+        bool mVisible;  // offset: 0x10
+        MT_CHAR mIndexName[64];  // offset: 0x11
+        uGUISubtitles* mpUnit;  // offset: 0x58
+    public:
+        static MyDTI DTI;
+    private:
+        static const u32 INDEX_NAME_MAX = 64;
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    uGUISubtitles();
+    virtual ~uGUISubtitles();
+    virtual MtUI* createUI(MtProperty& prop);  // vtable slot 2
+    virtual void createProperty(MtPropertyList& s);  // vtable slot 4
+    void setMsgResourcePath(const MtString& path);
+    MT_CTSTR getMsgResourcePath() const;
+    void setMsgInstanceId(u32 id);
+    u32 getMsgInstanceId() const;
+    void setMessageIndex(MT_CTSTR name);
+    void setVisible(bool v);
+protected:
+    virtual void clear();  // vtable slot 43
+private:
+    rGUIMessage* mpMsgResource;  // offset: 0x438
+    u32 mMsgInstanceId;  // offset: 0x440
+    Subtitles mSubtitlesArray[22];  // offset: 0x448
+    MT_CHAR mMsgResourcePath[64];  // offset: 0xc88
+public:
+    static MyDTI DTI;
+};
+
 inline void* uGUI::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -426,9 +570,69 @@ inline u32 uGUI::getScreenLayer() const {
     return this->mScreenLayer;
 }
 
+inline bool uGUI::isInitFlow() const {
+    return (this->mAttr & 512u) != 0;
+}
+
+inline void* uGUIScheduler::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline void* uGUISubtitles::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline MT_CTSTR uGUISubtitles::getMsgResourcePath() const {
+    return &this->mMsgResourcePath[0];
+}
+
+inline u32 uGUISubtitles::getMsgInstanceId() const {
+    return this->mMsgInstanceId;
+}
+
+inline void* uGUISubtitles::Subtitles::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline uGUISubtitles::Subtitles::Subtitles() {
+    this->mLanguageFlag = 0;
+    this->mMessageIndex = 0xFFFFFFFF;
+    this->mVisible = true;
+    this->mpUnit = nullptr;
+    this->mIndexName[0] = 0;
+}
+
+inline MT_CTSTR uGUISubtitles::Subtitles::getIndexName() const {
+    return &this->mIndexName[0];
+}
+
+inline bool uGUISubtitles::Subtitles::getVisible() const {
+    return this->mVisible;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline const MtVector2& uGUI::getAlignmentPosition(nGUI::ALIGNMENT type) const {
+    return mAlignmentPosition[type];
+}
+
+inline const MtVector2& uGUI::getResolutionAdjustScale(nGUI::RESOLUTION_ADJUST type) const {
+    return mResolutionAdjustScale[type];
+}
+
+inline cGUIInstance* uGUI::getRootChild() const {
+    return (mpInstanceRoot != nullptr) ? mpInstanceRoot->getChild() : nullptr;
+}
+
+inline void uGUI::setUpdateMatrix(bool v) {
+    if (v) {
+        mAttr |= ATTR_UPDATE_MATRIX;
+    } else {
+        mAttr &= ~ATTR_UPDATE_MATRIX;
+    }
+}
 
 inline MtAllocator* uGUI::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUI::DTI);
@@ -440,4 +644,20 @@ inline void* uGUI::operator new(size_t sz, u32 align) {
 
 inline void uGUI::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUI::DTI)->memFree(p_addr);
+}
+
+inline void uGUIScheduler::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uGUIScheduler::DTI)->memFree(p_addr);
+}
+
+inline void uGUISubtitles::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uGUISubtitles::DTI)->memFree(p_addr);
+}
+
+inline void* uGUISubtitles::Subtitles::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUISubtitles::Subtitles::DTI)->memAlloc(sz, align, ::uGUISubtitles::Subtitles::DTI.::MtDTI::mID);
+}
+
+inline void uGUISubtitles::Subtitles::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uGUISubtitles::Subtitles::DTI)->memFree(p_addr);
 }

@@ -2,6 +2,7 @@
 #include <new>
 #include <_pthread.h>
 #include <stdlib.h>
+#include <system_error>
 #include "uSoundTrigger.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollision.h"
@@ -19,6 +20,9 @@
 #include "../../XFramework/cZoneContents.h"
 #include "../../XFramework/cZoneLayout.h"
 #include "../../XFramework/cZoneListener.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../generated/shared/nSoundZone.h"
 #include "../../XFramework/nZone.h"
 #include "../../XFramework/rSoundCurveSet.h"
@@ -155,14 +159,61 @@ s32 cSoundTriggerLayoutInfo::getContentsIndex(u32 index) {
     }
 }
 
-__attribute__((weak)) void cSoundTriggerLayoutInfo::checkPanelVsLine(const nZone::ShapeInfoPanel& panel, const MtLineSegment& line) {
-    DDON_STUB("cSoundTriggerLayoutInfo::checkPanelVsLine")
-    /* stub */
+void cSoundTriggerLayoutInfo::checkPanelVsLine(const nZone::ShapeInfoPanel& panel, const MtLineSegment& line) {
+    MtTriangle triangle[2];
+    const MtVector3 direction = line.getDir();
+    f32 inn;
+    if ((mPanelType & nSoundTrigger::PANEL_TYPE_A) != 0) {
+        inn = direction.innerProduct(mPanelNormal[0]);
+        if (inn > 0.0f) {
+            triangle[0] = panel.getTriangle(0u);
+            if (MtCollision::intersect(line, triangle[0])) {
+                onZoneHit(ZONE_HIT_THROUGH_A);
+                return;
+            }
+        }
+        inn = direction.innerProduct(mPanelNormal[1]);
+        if (inn > 0.0f) {
+            triangle[1] = panel.getTriangle(1u);
+            if (MtCollision::intersect(line, triangle[1])) {
+                onZoneHit(ZONE_HIT_THROUGH_A);
+                return;
+            }
+        }
+    }
+    if ((mPanelType & nSoundTrigger::PANEL_TYPE_B) != 0) {
+        inn = direction.innerProduct(mPanelNormal[0]);
+        if (inn < -0.0f) {
+            triangle[0] = panel.getTriangle(0u);
+            if (MtCollision::intersect(line, triangle[0])) {
+                onZoneHit(ZONE_HIT_THROUGH_B);
+                return;
+            }
+        }
+        inn = direction.innerProduct(mPanelNormal[1]);
+        if (inn < -0.0f) {
+            triangle[1] = panel.getTriangle(1u);
+            if (MtCollision::intersect(line, triangle[1])) {
+                onZoneHit(ZONE_HIT_THROUGH_B);
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void cSoundTriggerLayoutInfo::calcPanelNormal(nZone::ShapeInfoPanel* pShape) {
-    DDON_STUB("cSoundTriggerLayoutInfo::calcPanelNormal")
-    /* stub */
+void cSoundTriggerLayoutInfo::calcPanelNormal(nZone::ShapeInfoPanel* pShape) {
+    if (pShape == nullptr) {
+        for (u32 i = 0; i < 2; i++) {
+            mPanelNormal[i] = MtVector3::Zero;
+        }
+        return;
+    }
+    nZone::ShapeInfoPanel* pPanel = pShape;
+    MtVector3 vertex[4];
+    for (u32 i = 0; i < 4; i++) {
+        vertex[i] = pPanel->getVertex(i);
+    }
+    mPanelNormal[0] = nSoundZone::calcNormal(vertex[3], vertex[0], vertex[1]);
+    mPanelNormal[1] = nSoundZone::calcNormal(vertex[2], vertex[3], vertex[1]);
 }
 
 __attribute__((weak)) void cSoundTriggerLayoutInfo::checkSetPanelType(nZone::cLayoutElement* pLayout) {
@@ -170,12 +221,7 @@ __attribute__((weak)) void cSoundTriggerLayoutInfo::checkSetPanelType(nZone::cLa
     /* stub */
 }
 
-inline cSoundTriggerLayoutInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cSoundTriggerLayoutInfo::MyDTI cSoundTriggerLayoutInfo::DTI("cSoundTriggerLayoutInfo", &::cSoundLayoutInfo::DTI, 128ul, 0u, 0u);
-
 MtObject* cSoundTriggerLayoutInfo::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cSoundTriggerLayoutInfo;
 }
 
@@ -187,7 +233,6 @@ cSoundTriggerListener::~cSoundTriggerListener() {
 }
 
 void cSoundTriggerListener::notified(const nZone::cLayoutElement& e) {
-    // Approximate from the ELF
     MtObject* v0_3 = e.getExtendObj();
     if (v0_3 != nullptr) {
         const MtDTI& t0 = e.mpShapeInfo->getDTI();
@@ -211,10 +256,6 @@ void cSoundTriggerListener::notified(const nZone::cLayoutElement& e) {
     }
 }
 
-inline cSoundTriggerListener::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cSoundTriggerListener::MyDTI cSoundTriggerListener::DTI("cSoundTriggerListener", &::cSoundZoneListener::DTI, 64ul, 0u, 0u);
-
 MtObject* cSoundTriggerListener::MyDTI::newInstance() const {
     return new (16u) cSoundTriggerListener;
 }
@@ -232,16 +273,11 @@ void nSoundTrigger::cBaseContents::createProperty(MtPropertyList& s) {
     s << ::MtProperty(static_cast<MtObject*>(this), "Option", &mOption, 0u, 0u);
 }
 
-inline nSoundTrigger::cBaseContents::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nSoundTrigger::cBaseContents::MyDTI nSoundTrigger::cBaseContents::DTI("nSoundTrigger::cBaseContents", &::nSoundTrigger::cCategory::DTI, 32ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* nSoundTrigger::cBaseContents::MyDTI::newInstance() const {
+MtObject* nSoundTrigger::cBaseContents::MyDTI::newInstance() const {
     return new (16u) ::nSoundTrigger::cBaseContents;
 }
 
 nSoundTrigger::cCurveSetContents::~cCurveSetContents() {
-    // Approximate from the ELF
     if (mpCurveSetA != nullptr) {
         mpCurveSetA->release();
         mpCurveSetA = nullptr;
@@ -254,7 +290,6 @@ nSoundTrigger::cCurveSetContents::~cCurveSetContents() {
 }
 
 nSoundTrigger::cDirectionalSetContents::~cDirectionalSetContents() {
-    // Approximate from the ELF
     if (mpDirectionalSetA != nullptr) {
         mpDirectionalSetA->release();
         mpDirectionalSetA = nullptr;
@@ -267,7 +302,6 @@ nSoundTrigger::cDirectionalSetContents::~cDirectionalSetContents() {
 }
 
 nSoundTrigger::cEQContents::~cEQContents() {
-    // Approximate from the ELF
     if (mpEQA != nullptr) {
         mpEQA->release();
         mpEQA = nullptr;
@@ -280,7 +314,6 @@ nSoundTrigger::cEQContents::~cEQContents() {
 }
 
 nSoundTrigger::cPlaySeqSeContents::~cPlaySeqSeContents() {
-    // Approximate from the ELF
     if (mpSequenceSeA != nullptr) {
         mpSequenceSeA->release();
         mpSequenceSeA = nullptr;
@@ -293,7 +326,6 @@ nSoundTrigger::cPlaySeqSeContents::~cPlaySeqSeContents() {
 }
 
 nSoundTrigger::cReverbContents::~cReverbContents() {
-    // Approximate from the ELF
     if (mpReverbA != nullptr) {
         mpReverbA->release();
         mpReverbA = nullptr;
@@ -306,7 +338,6 @@ nSoundTrigger::cReverbContents::~cReverbContents() {
 }
 
 nSoundTrigger::cSeContents::~cSeContents() {
-    // Approximate from the ELF
     if (mpRequestA != nullptr) {
         mpRequestA->release();
         mpRequestA = nullptr;
@@ -319,7 +350,6 @@ nSoundTrigger::cSeContents::~cSeContents() {
 }
 
 nSoundTrigger::cStreamContents::~cStreamContents() {
-    // Approximate from the ELF
     if (mpStreamRequestA != nullptr) {
         mpStreamRequestA->release();
         mpStreamRequestA = nullptr;
@@ -332,7 +362,6 @@ nSoundTrigger::cStreamContents::~cStreamContents() {
 }
 
 nSoundTrigger::cSubMixerContents::~cSubMixerContents() {
-    // Approximate from the ELF
     if (mpSubMixerA != nullptr) {
         mpSubMixerA->release();
         mpSubMixerA = nullptr;
@@ -365,10 +394,6 @@ MtUI* nSoundTrigger::cCategory::createUI(MtProperty& prop) {
 void nSoundTrigger::cCategory::createProperty(MtPropertyList& s) {
     this->::cZoneContents::createProperty(s);
 }
-
-inline nSoundTrigger::cCategory::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nSoundTrigger::cCategory::MyDTI nSoundTrigger::cCategory::DTI("nSoundTrigger::cCategory", &::nSoundZoneBase::cSoundZoneContents::DTI, 32ul, 0u, 1u);
 
 MtObject* nSoundTrigger::cCategory::MyDTI::newInstance() const {
     return nullptr;
@@ -425,13 +450,8 @@ void nSoundTrigger::cCurveSetContents::copyBToA() {
     t0->addRef();
 }
 
-inline nSoundTrigger::cCurveSetContents::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nSoundTrigger::cCurveSetContents::MyDTI nSoundTrigger::cCurveSetContents::DTI("nSoundTrigger::cCurveSetContents", &::nSoundTrigger::cCategory::DTI, 48ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* nSoundTrigger::cCurveSetContents::MyDTI::newInstance() const {
-    DDON_STUB("nSoundTrigger::cCurveSetContents::MyDTI::newInstance")
-    return nullptr;
+MtObject* nSoundTrigger::cCurveSetContents::MyDTI::newInstance() const {
+    return new (16u) nSoundTrigger::cCurveSetContents;
 }
 
 const MtDTI& nSoundTrigger::cDirectionalSetContents::getDTI() const {
@@ -482,13 +502,8 @@ void nSoundTrigger::cDirectionalSetContents::copyBToA() {
     t0->addRef();
 }
 
-inline nSoundTrigger::cDirectionalSetContents::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nSoundTrigger::cDirectionalSetContents::MyDTI nSoundTrigger::cDirectionalSetContents::DTI("nSoundTrigger::cDirectionalSetContents", &::nSoundTrigger::cCategory::DTI, 48ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* nSoundTrigger::cDirectionalSetContents::MyDTI::newInstance() const {
-    DDON_STUB("nSoundTrigger::cDirectionalSetContents::MyDTI::newInstance")
-    return nullptr;
+MtObject* nSoundTrigger::cDirectionalSetContents::MyDTI::newInstance() const {
+    return new (16u) nSoundTrigger::cDirectionalSetContents;
 }
 
 const MtDTI& nSoundTrigger::cEQContents::getDTI() const {
@@ -547,13 +562,8 @@ void nSoundTrigger::cEQContents::copyBToA() {
     t0->addRef();
 }
 
-inline nSoundTrigger::cEQContents::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nSoundTrigger::cEQContents::MyDTI nSoundTrigger::cEQContents::DTI("nSoundTrigger::cEQContents", &::nSoundTrigger::cCategory::DTI, 64ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* nSoundTrigger::cEQContents::MyDTI::newInstance() const {
-    DDON_STUB("nSoundTrigger::cEQContents::MyDTI::newInstance")
-    return nullptr;
+MtObject* nSoundTrigger::cEQContents::MyDTI::newInstance() const {
+    return new (16u) nSoundTrigger::cEQContents;
 }
 
 const MtDTI& nSoundTrigger::cFreeWorkContents::getDTI() const {
@@ -582,7 +592,6 @@ void nSoundTrigger::cFreeWorkContents::createProperty(MtPropertyList& s) {
 }
 
 void nSoundTrigger::cFreeWorkContents::copyAToB() {
-    // Approximate from the ELF
     mFreeWorkB[0] = mFreeWorkA[0];
     mFreeWorkB[1] = mFreeWorkA[1];
     mFreeWorkB[2] = mFreeWorkA[2];
@@ -590,18 +599,13 @@ void nSoundTrigger::cFreeWorkContents::copyAToB() {
 }
 
 void nSoundTrigger::cFreeWorkContents::copyBToA() {
-    // Approximate from the ELF
     mFreeWorkA[0] = mFreeWorkB[0];
     mFreeWorkA[1] = mFreeWorkB[1];
     mFreeWorkA[2] = mFreeWorkB[2];
     mFreeWorkA[3] = mFreeWorkB[3];
 }
 
-inline nSoundTrigger::cFreeWorkContents::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nSoundTrigger::cFreeWorkContents::MyDTI nSoundTrigger::cFreeWorkContents::DTI("nSoundTrigger::cFreeWorkContents", &::nSoundTrigger::cCategory::DTI, 64ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* nSoundTrigger::cFreeWorkContents::MyDTI::newInstance() const {
+MtObject* nSoundTrigger::cFreeWorkContents::MyDTI::newInstance() const {
     return new (16u) ::nSoundTrigger::cFreeWorkContents;
 }
 
@@ -653,13 +657,8 @@ void nSoundTrigger::cPlaySeqSeContents::copyBToA() {
     t0->addRef();
 }
 
-inline nSoundTrigger::cPlaySeqSeContents::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nSoundTrigger::cPlaySeqSeContents::MyDTI nSoundTrigger::cPlaySeqSeContents::DTI("nSoundTrigger::cPlaySeqSeContents", &::nSoundTrigger::cCategory::DTI, 48ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* nSoundTrigger::cPlaySeqSeContents::MyDTI::newInstance() const {
-    DDON_STUB("nSoundTrigger::cPlaySeqSeContents::MyDTI::newInstance")
-    return nullptr;
+MtObject* nSoundTrigger::cPlaySeqSeContents::MyDTI::newInstance() const {
+    return new (16u) nSoundTrigger::cPlaySeqSeContents;
 }
 
 const MtDTI& nSoundTrigger::cReverbContents::getDTI() const {
@@ -722,11 +721,7 @@ void nSoundTrigger::cReverbContents::copyBToA() {
     t0->addRef();
 }
 
-inline nSoundTrigger::cReverbContents::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nSoundTrigger::cReverbContents::MyDTI nSoundTrigger::cReverbContents::DTI("nSoundTrigger::cReverbContents", &::nSoundTrigger::cCategory::DTI, 72ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* nSoundTrigger::cReverbContents::MyDTI::newInstance() const {
+MtObject* nSoundTrigger::cReverbContents::MyDTI::newInstance() const {
     return new (16u) ::nSoundTrigger::cReverbContents;
 }
 
@@ -782,11 +777,7 @@ void nSoundTrigger::cSeContents::copyBToA() {
     t0->addRef();
 }
 
-inline nSoundTrigger::cSeContents::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nSoundTrigger::cSeContents::MyDTI nSoundTrigger::cSeContents::DTI("nSoundTrigger::cSeContents", &::nSoundTrigger::cCategory::DTI, 56ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* nSoundTrigger::cSeContents::MyDTI::newInstance() const {
+MtObject* nSoundTrigger::cSeContents::MyDTI::newInstance() const {
     return new (16u) ::nSoundTrigger::cSeContents;
 }
 
@@ -795,7 +786,6 @@ const MtDTI& nSoundTrigger::cStopSeqSeContents::getDTI() const {
 }
 
 nSoundTrigger::cStopSeqSeContents::~cStopSeqSeContents() {
-    // Approximate from the ELF
 }
 
 MtUI* nSoundTrigger::cStopSeqSeContents::createUI(MtProperty& prop) {
@@ -824,13 +814,8 @@ void nSoundTrigger::cStopSeqSeContents::copyBToA() {
     mStopGroupId[0][3] = mStopGroupId[1][3];
 }
 
-inline nSoundTrigger::cStopSeqSeContents::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nSoundTrigger::cStopSeqSeContents::MyDTI nSoundTrigger::cStopSeqSeContents::DTI("nSoundTrigger::cStopSeqSeContents", &::nSoundTrigger::cCategory::DTI, 48ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* nSoundTrigger::cStopSeqSeContents::MyDTI::newInstance() const {
-    DDON_STUB("nSoundTrigger::cStopSeqSeContents::MyDTI::newInstance")
-    return nullptr;
+MtObject* nSoundTrigger::cStopSeqSeContents::MyDTI::newInstance() const {
+    return new (16u) nSoundTrigger::cStopSeqSeContents;
 }
 
 const MtDTI& nSoundTrigger::cStreamContents::getDTI() const {
@@ -885,11 +870,7 @@ void nSoundTrigger::cStreamContents::copyBToA() {
     t0->addRef();
 }
 
-inline nSoundTrigger::cStreamContents::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nSoundTrigger::cStreamContents::MyDTI nSoundTrigger::cStreamContents::DTI("nSoundTrigger::cStreamContents", &::nSoundTrigger::cCategory::DTI, 56ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* nSoundTrigger::cStreamContents::MyDTI::newInstance() const {
+MtObject* nSoundTrigger::cStreamContents::MyDTI::newInstance() const {
     return new (16u) ::nSoundTrigger::cStreamContents;
 }
 
@@ -921,13 +902,8 @@ void nSoundTrigger::cSubMixerContents::copyBToA() {
     mpSubMixerA = mpSubMixerB;
 }
 
-inline nSoundTrigger::cSubMixerContents::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nSoundTrigger::cSubMixerContents::MyDTI nSoundTrigger::cSubMixerContents::DTI("nSoundTrigger::cSubMixerContents", &::nSoundTrigger::cCategory::DTI, 48ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* nSoundTrigger::cSubMixerContents::MyDTI::newInstance() const {
-    DDON_STUB("nSoundTrigger::cSubMixerContents::MyDTI::newInstance")
-    return nullptr;
+MtObject* nSoundTrigger::cSubMixerContents::MyDTI::newInstance() const {
+    return new (16u) nSoundTrigger::cSubMixerContents;
 }
 
 const MtDTI& uSoundTrigger::getDTI() const {
@@ -939,13 +915,20 @@ void* uSoundTrigger::operator new(size_t sz, u32 align) {
 }
 
 uSoundTrigger::uSoundTrigger() {
-    DDON_STUB("uSoundTrigger::uSoundTrigger")
-    /* stub */
+    mbCalledBaseBGM = false;
+    mbCalledCycleBGM = false;
+    mOldListenerPos = mZoneListener.myPos();
 }
 
-__attribute__((noinline)) uSoundTrigger::~uSoundTrigger() {
-    DDON_STUB("uSoundTrigger::~uSoundTrigger")
-    /* stub */
+uSoundTrigger::~uSoundTrigger() {
+    if (mbCalledBaseBGM) {
+        sSoundManager::getInstance()->setBase(false);
+    }
+    if (mbCalledCycleBGM) {
+        sSoundManager::getInstance()->setCycleZone(false);
+    }
+    cSoundZoneListener* pListener = getZoneListener();
+    sZone::getInstance()->removeListener(pListener);
 }
 
 MtUI* uSoundTrigger::createUI(MtProperty& prop) {
@@ -968,7 +951,6 @@ __attribute__((weak)) void uSoundTrigger::move() {
 }
 
 void uSoundTrigger::sync() {
-    // Approximate from the ELF
     this->uSoundZoneBase::sync();
     cZoneLayout* pZone = getZoneLayout();
     if (pZone != nullptr) {
@@ -1015,17 +997,14 @@ cSoundZoneListener* uSoundTrigger::getZoneListener() {
 }
 
 MtVector3 uSoundTrigger::getZoneListenerPos() {
-    // Approximate from the ELF
     return (&mZoneListener)->myPos();
 }
 
 void uSoundTrigger::setZoneListenerPos(const MtVector3& NewListenerPos) {
-    // Approximate from the ELF
     (&mZoneListener)->setMyPos(NewListenerPos);
 }
 
 void uSoundTrigger::clearZoneHit() {
-    // Approximate from the ELF
     this->uSoundZoneBase::clearZoneHit();
     cZoneLayout* t0 = getZoneLayout();
     if (t0 != nullptr) {
@@ -1038,7 +1017,8 @@ void uSoundTrigger::clearZoneHit() {
                         cZoneLayout::cInGameGroupManager* t2 = t1->getGroupManagerFromIndex(static_cast<s32>(i0_3));
                         if (t2 != nullptr) {
                             if (t2->isEnable()) {
-                                static_cast<uSoundTrigger::cTriggerGroupManager*>(t2)->mHitCount = 0;
+                                cTriggerGroupManager* pManager = static_cast<cTriggerGroupManager*>(t2);
+                                pManager->mHitCount = 0;
                             }
                         }
                     }
@@ -1058,18 +1038,110 @@ __attribute__((weak)) void uSoundTrigger::triggerMainInOut() {
     /* stub */
 }
 
-__attribute__((weak)) void uSoundTrigger::triggerMainThrough() {
-    DDON_STUB("uSoundTrigger::triggerMainThrough")
-    /* stub */
+void uSoundTrigger::triggerMainThrough() {
+    const u32 GroupManagerNum = getGroupManagerNum();
+    if (GroupManagerNum == 0) {
+        return;
+    }
+    cZoneLayout* pZone = getZoneLayout();
+    if (pZone == nullptr) {
+        return;
+    }
+    
+    for (u32 i = 0; i < GroupManagerNum; ++i) {
+        cTriggerGroupManager* pManager = static_cast<cTriggerGroupManager*>(getGroupManager(i));
+        if (pManager == nullptr) {
+            continue;
+        }
+        if (!pManager->isEnable()) {
+            continue;
+        }
+    
+        nZone::cLayoutElement* pLayoutThrough = nullptr;
+        const u32 GroupLayoutNum = pManager->getGroupLayoutIndexNum();
+        for (u32 k = 0; k < GroupLayoutNum; ++k) {
+            const u32 NowLayoutIndex = pManager->getGroupLayoutIndex(k);
+            nZone::cLayoutElement* pLayout = pZone->getLayoutElement(NowLayoutIndex);
+            if (pLayout == nullptr) {
+                continue;
+            }
+    
+            if (!pLayout->isEnable()) {
+                continue;
+            }
+    
+            cSoundTriggerLayoutInfo* pLayoutInfo = static_cast<cSoundTriggerLayoutInfo*>(pLayout->getExtendObj());
+            if (pLayoutInfo == nullptr) {
+                continue;
+            }
+    
+            if (pLayoutInfo->checkZoneHit(cSoundLayoutInfo::ZONE_HIT_THROUGH_A) ||
+                pLayoutInfo->checkZoneHit(cSoundLayoutInfo::ZONE_HIT_THROUGH_B)) {
+                pLayoutThrough = pLayout;
+                break;
+            }
+        }
+    
+        if (pLayoutThrough == nullptr) {
+            continue;
+        }
+    
+        cSoundTriggerLayoutInfo* pLayoutInfoThrough = static_cast<cSoundTriggerLayoutInfo*>(pLayoutThrough->getExtendObj());
+        if (pLayoutInfoThrough->checkZoneHit(cSoundLayoutInfo::ZONE_HIT_THROUGH_A)) {
+            successIn(*pLayoutThrough);
+        } else {
+            successOut(*pLayoutThrough);
+        }
+    
+        nSoundTrigger::cBaseContents* pBaseContents = static_cast<nSoundTrigger::cBaseContents*>(nSoundZone::getContentsFromLayout(pLayoutThrough, 0));
+        if (pBaseContents != nullptr && (pBaseContents->getOption() & 1)) {
+            if (pManager->isNoGroupLayoutManager()) {
+                pLayoutThrough->setEnable(false);
+            } else {
+                setEnableGroup(false, pManager);
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void uSoundTrigger::checkHitPanel() {
-    DDON_STUB("uSoundTrigger::checkHitPanel")
-    /* stub */
+void uSoundTrigger::checkHitPanel() {
+    cZoneLayout* pZone = getZoneLayout();
+    if (pZone == nullptr) {
+        return;
+    }
+    const MtMatrix& invMatrix = mZoneListener.getZoneLayoutWorldInverseMatrix();
+    const bool isRotate = mZoneListener.isRotateZoneLayout();
+    const MtVector3& offset = mZoneListener.getZoneLayoutWorldOffset();
+    const MtLineSegment ls(isRotate ? MtVector3(mOldListenerPos.transform(invMatrix)) : mOldListenerPos - offset,
+                           isRotate ? MtVector3(mZoneListener.myPos().transform(invMatrix)) : mZoneListener.myPos() - offset);
+    if (ls.isDegeneracy(1.1920929e-07f)) {
+        return;
+    }
+    const u32 layoutNum = pZone->getLayoutElementNum();
+    for (u32 i = 0; i < layoutNum; i++) {
+        nZone::cLayoutElement* pLayout = pZone->getLayoutElement(i);
+        if (pLayout == nullptr) {
+            continue;
+        }
+        const nZone::ShapeInfoBase* pShape = pLayout->getShapeInfo();
+        if (pShape == nullptr) {
+            continue;
+        }
+        if (pShape->getShapeType() != nZone::ShapeInfoBase::SHAPE_TYPE_PANEL) {
+            continue;
+        }
+        if (!pLayout->isEnable()) {
+            continue;
+        }
+        cSoundTriggerLayoutInfo* pLayoutInfo = static_cast<cSoundTriggerLayoutInfo*>(pLayout->getExtendObj());
+        if (pLayoutInfo == nullptr) {
+            continue;
+        }
+        pLayoutInfo->checkPanelVsLine(*static_cast<const nZone::ShapeInfoPanel*>(pShape), ls);
+    }
 }
 
-__attribute__((weak)) void uSoundTrigger::initPanel() {
-    // Approximate from the ELF
+void uSoundTrigger::initPanel() {
     cZoneLayout* pZone = getZoneLayout();
     if (pZone != nullptr) {
         const u32 layoutNum = pZone->getLayoutElementNum();
@@ -1113,7 +1185,7 @@ __attribute__((weak)) void uSoundTrigger::stopSequenceSeFlow(nSoundTrigger::cSto
     /* stub */
 }
 
-__attribute__((weak)) void uSoundTrigger::requestStream(rSoundStreamRequest* pRequest, u32 reqNo, s32 free0, s32 free1, s32 free2) {
+void uSoundTrigger::requestStream(rSoundStreamRequest* pRequest, u32 reqNo, s32 free0, s32 free1, s32 free2) {
     if (free0 == 4) {
         if (free2 == 0) {
             mbCalledCycleBGM = true;
@@ -1135,13 +1207,8 @@ __attribute__((weak)) void uSoundTrigger::requestStream(rSoundStreamRequest* pRe
     }
 }
 
-inline uSoundTrigger::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uSoundTrigger::MyDTI uSoundTrigger::DTI("uSoundTrigger", &::uSoundZoneBase::DTI, 352ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uSoundTrigger::MyDTI::newInstance() const {
-    DDON_STUB("uSoundTrigger::MyDTI::newInstance")
-    return nullptr;
+MtObject* uSoundTrigger::MyDTI::newInstance() const {
+    return new (16u) uSoundTrigger;
 }
 
 const MtDTI& uSoundTrigger::cTriggerGroupManager::getDTI() const {
@@ -1160,11 +1227,71 @@ void uSoundTrigger::cTriggerGroupManager::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mHitCount", &mHitCount, 1u, 0u);
 }
 
+MtObject* uSoundTrigger::cTriggerGroupManager::MyDTI::newInstance() const {
+    return new (16u) uSoundTrigger::cTriggerGroupManager;
+}
+
+inline nSoundTrigger::cCategory::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nSoundTrigger::cCategory::MyDTI nSoundTrigger::cCategory::DTI("nSoundTrigger::cCategory", &::nSoundZoneBase::cSoundZoneContents::DTI, 32ul, 0u, 1u);
+
+inline nSoundTrigger::cBaseContents::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nSoundTrigger::cBaseContents::MyDTI nSoundTrigger::cBaseContents::DTI("nSoundTrigger::cBaseContents", &::nSoundTrigger::cCategory::DTI, 32ul, 0u, 0u);
+
+inline nSoundTrigger::cSeContents::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nSoundTrigger::cSeContents::MyDTI nSoundTrigger::cSeContents::DTI("nSoundTrigger::cSeContents", &::nSoundTrigger::cCategory::DTI, 56ul, 0u, 0u);
+
+inline nSoundTrigger::cStreamContents::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nSoundTrigger::cStreamContents::MyDTI nSoundTrigger::cStreamContents::DTI("nSoundTrigger::cStreamContents", &::nSoundTrigger::cCategory::DTI, 56ul, 0u, 0u);
+
+inline nSoundTrigger::cPlaySeqSeContents::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nSoundTrigger::cPlaySeqSeContents::MyDTI nSoundTrigger::cPlaySeqSeContents::DTI("nSoundTrigger::cPlaySeqSeContents", &::nSoundTrigger::cCategory::DTI, 48ul, 0u, 0u);
+
+inline nSoundTrigger::cStopSeqSeContents::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nSoundTrigger::cStopSeqSeContents::MyDTI nSoundTrigger::cStopSeqSeContents::DTI("nSoundTrigger::cStopSeqSeContents", &::nSoundTrigger::cCategory::DTI, 48ul, 0u, 0u);
+
+inline nSoundTrigger::cReverbContents::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nSoundTrigger::cReverbContents::MyDTI nSoundTrigger::cReverbContents::DTI("nSoundTrigger::cReverbContents", &::nSoundTrigger::cCategory::DTI, 72ul, 0u, 0u);
+
+inline nSoundTrigger::cEQContents::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nSoundTrigger::cEQContents::MyDTI nSoundTrigger::cEQContents::DTI("nSoundTrigger::cEQContents", &::nSoundTrigger::cCategory::DTI, 64ul, 0u, 0u);
+
+inline nSoundTrigger::cCurveSetContents::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nSoundTrigger::cCurveSetContents::MyDTI nSoundTrigger::cCurveSetContents::DTI("nSoundTrigger::cCurveSetContents", &::nSoundTrigger::cCategory::DTI, 48ul, 0u, 0u);
+
+inline nSoundTrigger::cDirectionalSetContents::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nSoundTrigger::cDirectionalSetContents::MyDTI nSoundTrigger::cDirectionalSetContents::DTI("nSoundTrigger::cDirectionalSetContents", &::nSoundTrigger::cCategory::DTI, 48ul, 0u, 0u);
+
+inline nSoundTrigger::cSubMixerContents::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nSoundTrigger::cSubMixerContents::MyDTI nSoundTrigger::cSubMixerContents::DTI("nSoundTrigger::cSubMixerContents", &::nSoundTrigger::cCategory::DTI, 48ul, 0u, 0u);
+
+inline nSoundTrigger::cFreeWorkContents::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nSoundTrigger::cFreeWorkContents::MyDTI nSoundTrigger::cFreeWorkContents::DTI("nSoundTrigger::cFreeWorkContents", &::nSoundTrigger::cCategory::DTI, 64ul, 0u, 0u);
+
 inline uSoundTrigger::cTriggerGroupManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uSoundTrigger::cTriggerGroupManager::MyDTI uSoundTrigger::cTriggerGroupManager::DTI("uSoundTrigger::cTriggerGroupManager", &::uSoundZoneBase::cGroupManager::DTI, 64ul, 0u, 0u);
 
-MtObject* uSoundTrigger::cTriggerGroupManager::MyDTI::newInstance() const {
-    return new (16u) uSoundTrigger::cTriggerGroupManager;
-}
+inline uSoundTrigger::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uSoundTrigger::MyDTI uSoundTrigger::DTI("uSoundTrigger", &::uSoundZoneBase::DTI, 352ul, 0u, 0u);
+
+inline cSoundTriggerLayoutInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cSoundTriggerLayoutInfo::MyDTI cSoundTriggerLayoutInfo::DTI("cSoundTriggerLayoutInfo", &::cSoundLayoutInfo::DTI, 128ul, 0u, 0u);
+
+inline cSoundTriggerListener::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cSoundTriggerListener::MyDTI cSoundTriggerListener::DTI("cSoundTriggerListener", &::cSoundZoneListener::DTI, 64ul, 0u, 0u);
 

@@ -3,6 +3,7 @@
 #include <_pthread.h>
 #include <stdlib.h>
 #include <string.h>
+#include <system_error>
 #include "sReward.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -13,8 +14,10 @@
 #include "../../MT/MtPropertyList.h"
 #include "../../MT/MtSynchronize.h"
 #include "Protocol/PacketData/Pawn.h"
+#include "Protocol/UserSession/S2C.h"
 #include "cNetGameServer.h"
 #include "../../XFramework/cSystem.h"
+#include "../../generated/shared/nGUIExt.constants.h"
 #include "../../XFramework/sNetwork.h"
 #include "sNetworkExt.h"
 #ifndef DDON_STUB
@@ -29,9 +32,138 @@ void* sReward::operator new(size_t sz, u32 align) {
     return sReward::getAllocator()->memAlloc(sz, align, sReward::DTI.getID());
 }
 
-__attribute__((noinline)) sReward::~sReward() {
-    DDON_STUB("sReward::~sReward")
-    /* stub */
+sReward::~sReward() {
+    mStatusReceiveReward = 3;
+    mStatusAvailableList = 3;
+    mStatusReleaseList = 3;
+    mStatusAvailableAchieve = 3;
+    mIsAvailableAchieve = false;
+    if (mAvailableReward.mLength != 0) {
+        u32 v0_0 = mAvailableReward.mLength;
+        unsigned int i0_3 = 0;
+        u32 v1_0;
+        for (;;) {
+            if (mAvailableReward.mpArray[i0_3] == nullptr) {
+                v1_0 = v0_0;
+            } else {
+                delete mAvailableReward.mpArray[i0_3];
+                v1_0 = mAvailableReward.mLength;
+            }
+            if ((i0_3 + 1u) < v1_0) {
+                v0_0 = v1_0;
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mAvailableReward.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mAvailableReward.mpArray));
+    }
+    mAvailableReward.mpArray = nullptr;
+    mAvailableReward.mBufsiz = 0;
+    mAvailableReward.mLength = 0;
+    if (mReleaseEmote.mLength != 0) {
+        u32 v3_0 = mReleaseEmote.mLength;
+        unsigned int i3_3 = 0;
+        u32 v4_0;
+        for (;;) {
+            if (mReleaseEmote.mpArray[i3_3] == nullptr) {
+                v4_0 = v3_0;
+            } else {
+                delete mReleaseEmote.mpArray[i3_3];
+                v4_0 = mReleaseEmote.mLength;
+            }
+            if ((i3_3 + 1u) < v4_0) {
+                v3_0 = v4_0;
+                i3_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mReleaseEmote.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mReleaseEmote.mpArray));
+    }
+    mReleaseEmote.mpArray = nullptr;
+    mReleaseEmote.mBufsiz = 0;
+    mReleaseEmote.mLength = 0;
+    if (mReleaseTalk.mLength != 0) {
+        u32 v6_0 = mReleaseTalk.mLength;
+        unsigned int i6_3 = 0;
+        u32 v7_0;
+        for (;;) {
+            if (mReleaseTalk.mpArray[i6_3] == nullptr) {
+                v7_0 = v6_0;
+            } else {
+                delete mReleaseTalk.mpArray[i6_3];
+                v7_0 = mReleaseTalk.mLength;
+            }
+            if ((i6_3 + 1u) < v7_0) {
+                v6_0 = v7_0;
+                i6_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mReleaseTalk.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mReleaseTalk.mpArray));
+    }
+    mReleaseTalk.mpArray = nullptr;
+    mReleaseTalk.mBufsiz = 0;
+    mReleaseTalk.mLength = 0;
+    if (mReleaseEdit.mLength != 0) {
+        u32 v9_0 = mReleaseEdit.mLength;
+        unsigned int i9_3 = 0;
+        u32 v10_0;
+        for (;;) {
+            if (mReleaseEdit.mpArray[i9_3] == nullptr) {
+                v10_0 = v9_0;
+            } else {
+                delete mReleaseEdit.mpArray[i9_3];
+                v10_0 = mReleaseEdit.mLength;
+            }
+            if ((i9_3 + 1u) < v10_0) {
+                v9_0 = v10_0;
+                i9_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mReleaseEdit.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mReleaseEdit.mpArray));
+    }
+    mReleaseEdit.mpArray = nullptr;
+    mReleaseEdit.mBufsiz = 0;
+    mReleaseEdit.mLength = 0;
+    if (mReleaseAbility.mLength != 0) {
+        u32 v12_0 = mReleaseAbility.mLength;
+        unsigned int i12_3 = 0;
+        u32 v13_0;
+        for (;;) {
+            if (mReleaseAbility.mpArray[i12_3] == nullptr) {
+                v13_0 = v12_0;
+            } else {
+                delete mReleaseAbility.mpArray[i12_3];
+                v13_0 = mReleaseAbility.mLength;
+            }
+            if ((i12_3 + 1u) < v13_0) {
+                v12_0 = v13_0;
+                i12_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mReleaseAbility.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mReleaseAbility.mpArray));
+    }
+    mReleaseAbility.mpArray = nullptr;
+    mReleaseAbility.mBufsiz = 0;
+    mReleaseAbility.mLength = 0;
+    sReward::mpInstance = nullptr;
 }
 
 void sReward::createProperty(MtPropertyList& s) {
@@ -47,12 +179,20 @@ MtUI* sReward::createUI(MtProperty& prop) {
     return this->cSystem::createUI(prop);
 }
 
-__attribute__((weak)) void sReward::reset() {
-    DDON_STUB("sReward::reset")
-    /* stub */
+void sReward::reset() {
+    mStatusReceiveReward = STATUS_SUCCESS;
+    mStatusAvailableList = STATUS_SUCCESS;
+    mStatusReleaseList = STATUS_SUCCESS;
+    mStatusAvailableAchieve = STATUS_SUCCESS;
+    mIsAvailableAchieve = false;
+    mAvailableReward.deleteAll(true);
+    mReleaseEmote.deleteAll(true);
+    mReleaseTalk.deleteAll(true);
+    mReleaseEdit.deleteAll(true);
+    mReleaseAbility.deleteAll(true);
 }
 
-__attribute__((weak)) void sReward::move() {
+void sReward::move() {
     moveReceiveReward();
     
     switch (mStatusAvailableList) {
@@ -131,7 +271,6 @@ bool sReward::isAvailableReward() {
 }
 
 bool sReward::isAvailableRewardEdit() {
-    // Approximate from the ELF
     if (mAvailableReward.mLength != 0) {
         u32 i = 0;
         do {
@@ -145,7 +284,6 @@ bool sReward::isAvailableRewardEdit() {
 }
 
 u32 sReward::getAvailableRewardEditNo() {
-    // Approximate from the ELF
     if (mAvailableReward.mLength != 0) {
         u32 i = 0;
         do {
@@ -159,7 +297,6 @@ u32 sReward::getAvailableRewardEditNo() {
 }
 
 void sReward::requestGetAvailableList() {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -177,7 +314,6 @@ void sReward::requestGetAvailableList() {
 }
 
 void sReward::requestGetReleaseList() {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -195,7 +331,6 @@ void sReward::requestGetReleaseList() {
 }
 
 void sReward::requestReceiveReward(bool update) {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -217,7 +352,6 @@ void sReward::requestReceiveReward(bool update) {
 }
 
 void sReward::requestAvailableAchieve() {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -251,7 +385,6 @@ bool sReward::isFinishAvailableAchieve() {
 }
 
 u32 sReward::getNextRewardType() {
-    // Approximate from the ELF
     if (mAvailableReward.mLength != 0) {
         return *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(*mAvailableReward.mpArray) + 8);
     } else {
@@ -260,7 +393,6 @@ u32 sReward::getNextRewardType() {
 }
 
 u32 sReward::getNextRewardNo() {
-    // Approximate from the ELF
     if (mAvailableReward.mLength != 0) {
         return *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*mAvailableReward.mpArray) + 16);
     } else {
@@ -268,14 +400,30 @@ u32 sReward::getNextRewardNo() {
     }
 }
 
-__attribute__((weak)) u32 sReward::getTalkReleaseLv() {
-    DDON_STUB("sReward::getTalkReleaseLv")
-    return {};
+u32 sReward::getTalkReleaseLv() {
+    u32 lv = TALK_RELEASE_LV_1;
+    for (u32 i = 0; i < mReleaseTalk.length(); i++) {
+        if (lv < mReleaseTalk.at(i)->mRewardNo) {
+            lv = mReleaseTalk.at(i)->mRewardNo;
+        }
+    }
+    if (lv > TALK_RELEASE_LV_MAX) {
+        lv = TALK_RELEASE_LV_MAX;
+    }
+    return lv;
 }
 
-__attribute__((weak)) void sReward::setAvailableReward(const MtTypedArray<CDataPartnerPawnReward>& list) {
-    DDON_STUB("sReward::setAvailableReward")
-    /* stub */
+void sReward::setAvailableReward(const MtTypedArray<CDataPartnerPawnReward>& list) {
+    resetAvailableReward();
+    for (u32 i = 0; i < list.length(); i++) {
+        cAvailableReward* pParam = new (16) cAvailableReward;
+        if (pParam != nullptr) {
+            pParam->mRewardType = list[i]->m_ucType;
+            pParam->mParamTypeId = list[i]->m_Value.m_unParamTypeId;
+            pParam->mUid = list[i]->m_Value.m_unUID;
+            mAvailableReward.add(pParam);
+        }
+    }
 }
 
 __attribute__((weak)) void sReward::setReleaseReward(const MtTypedArray<CDataPartnerPawnReward>& list) {
@@ -289,7 +437,6 @@ __attribute__((weak)) void sReward::moveReceiveReward() {
 }
 
 void sReward::resetReleaseReward() {
-    // Approximate from the ELF
     if (mReleaseEmote.mLength != 0) {
         u32 v0_0 = mReleaseEmote.mLength;
         unsigned int i0_3 = 0;

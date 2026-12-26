@@ -2,9 +2,11 @@
 #include <new>
 #include <stdio.h>
 #include <string.h>
+#include <system_error>
 #include "cNetLoginServer.h"
 #include "Protocol/LoginSession/C2L.h"
 #include "Protocol/PacketData/Character.h"
+#include "Protocol/PacketData/CharacterCommon.h"
 #include "Protocol/PacketData/CharacterParam.h"
 #include "../../generated/shared/Error.h"
 #include "Protocol/PacketData/GP.h"
@@ -35,9 +37,12 @@
 #include "nCharacterData.h"
 #include "nDDOUtility.h"
 #include "nDialog.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nHumanMsg.h"
 #include "nJobParam.h"
 #include "nNet.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "sDDOMain.h"
 #include "sDialogBase.h"
 #include "../../XFramework/sGUI.h"
@@ -59,8 +64,28 @@ void* cNetLoginServer::operator new(size_t sz, u32 align) {
     return cNetLoginServer::getAllocator()->memAlloc(sz, align, cNetLoginServer::DTI.getID());
 }
 
+cNetLoginServer::cNetLoginServer() {
+    MT_CHAR InitKey[32];
+    memset(InitKey, 0, sizeof(InitKey));
+    setSvAddrPrivate(InitKey);
+    setSvPort(59595u);
+    mpConnection = new (16u) cSeedLoginSvConnection(this);
+    memset(mStatus, 0, sizeof(mStatus));
+    memset(mErrorCode, 0, sizeof(mErrorCode));
+    clearComTimerAll();
+    mErrorDialogHandle = 0xffffffffu;
+    memset(mIsNgErrorDialog, 0, sizeof(mIsNgErrorDialog));
+    setIsNgErrorDialog(COM_PING, true);
+    allClearFlow();
+    clearAll();
+    setLoginOnetimeTokenPrivate(InitKey);
+    mCipher.initializeBF();
+    mIsReceivedOpenKey = false;
+    mNewCharacterId = 0u;
+    mDecideCharacterId = 0u;
+}
+
 cNetLoginServer::~cNetLoginServer() {
-    // Approximate from the ELF
     if (mpConnection == nullptr) {
         return;
     }
@@ -100,7 +125,6 @@ void cNetLoginServer::reqErrorDialog(u32 comId, s32 errNo) {
 }
 
 bool cNetLoginServer::isDispErrorDialog() {
-    // Approximate from the ELF
     if (sDialogBase::getInstance() != nullptr) {
         nDialog::stInfo* t0 = sDialogBase::getInstance()->getInfo(mErrorDialogHandle);
         if (t0 != nullptr) {
@@ -142,19 +166,82 @@ __attribute__((weak)) s32 cNetLoginServer::connectServerFlow() {
     return {};
 }
 
-__attribute__((weak)) void cNetLoginServer::disconnect(bool isAbort) {
-    DDON_STUB("cNetLoginServer::disconnect")
-    /* stub */
+void cNetLoginServer::disconnect(bool isAbort) {
+    if (isAbort || isConnectServer()) {
+        for (u32 t1 = 0; t1 < 18; t1++) {
+            mStatus[t1] = sNetworkExt::NET_STAT_NONE;
+        }
+        setCommnadStatusReqToError();
+        if (mpConnection != nullptr) {
+            mpConnection->disconnect(cSeedServerConnection::CONN_DISCONNECTED);
+        }
+    }
 }
 
-__attribute__((weak)) bool cNetLoginServer::logout() {
-    DDON_STUB("cNetLoginServer::logout")
-    return {};
+bool cNetLoginServer::logout() {
+    if (!isLogin()) {
+        disconnect(false);
+        mStatus[COM_LOGOUT] = sNetworkExt::NET_STAT_SUCCESS;
+        return true;
+    }
+    if (!sendStartBeforeLogin(COM_LOGOUT)) {
+        return false;
+    }
+    if (mpConnection->Send_C2L_LOGOUT_REQ() == 0) {
+        return false;
+    }
+    return sendEnd(COM_LOGOUT);
 }
 
-__attribute__((weak)) bool cNetLoginServer::clientChallenge() {
-    DDON_STUB("cNetLoginServer::clientChallenge")
-    return {};
+bool cNetLoginServer::clientChallenge() {
+    if (mpConnection == nullptr) {
+        return false;
+    }
+    if (!sendStartBeforeLogin(COM_CLIENT_CHALLENGE)) {
+        return false;
+    }
+    u8 commonKeySrcSize = 48;
+    u8 commonKeyEnc[259] = {};
+    u8 passwordSrcSize = 16;
+    u8 passwordEncSize = 0;
+    u8 passwordEnc[62] = {};
+    static const u8 cc[65] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+    MT_CHAR CommonKey[56];
+    getCommonKey(CommonKey);
+    for (s32 i = 0; i < commonKeySrcSize; i++) {
+        CommonKey[i] = cc[MtRandom::getInstance().randomU32() & 63];
+    }
+    CommonKey[commonKeySrcSize] = '\0';
+    mpConnection->setCommonKey(CommonKey);
+    u32 enc_ret_size = getCipher()->getPlainBufferSizePKCS1v15();
+    if (enc_ret_size < commonKeySrcSize) {
+        return false;
+    }
+    if (getCipher()->mBlockSize_Guard > sizeof(commonKeyEnc)) {
+        return false;
+    }
+    getCipher()->encryptRSA_PKCS1v15(reinterpret_cast<const u8*>(CommonKey), commonKeyEnc, commonKeySrcSize);
+    getCipher()->setKeyString(CommonKey);
+    const u32 pas_str_len = 16;
+    const u32 pas_al8_len = 16;
+    void* inbuf = MtMemory::getAllocator(7)->memAlloc(pas_al8_len, 16);
+    memset(inbuf, 0, pas_al8_len);
+    memcpy(inbuf, "0123456789abcdef", pas_str_len);
+    void* outbuf = MtMemory::getAllocator(7)->memAlloc(pas_al8_len, 16);
+    {
+        u32 enc_ret_size = getCipher()->encryptBF(static_cast<u8*>(inbuf), static_cast<u8*>(outbuf), pas_al8_len);
+        if (enc_ret_size > pas_al8_len) {
+            MtMemory::getAllocator(7)->memFree(outbuf);
+            MtMemory::getAllocator(7)->memFree(inbuf);
+            return false;
+        }
+        passwordEncSize = static_cast<u8>(enc_ret_size);
+        memcpy(passwordEnc, outbuf, enc_ret_size);
+    }
+    MtMemory::getAllocator(7)->memFree(outbuf);
+    MtMemory::getAllocator(7)->memFree(inbuf);
+    mpConnection->Send_C2L_CLIENT_CHALLENGE_REQ(commonKeySrcSize, commonKeyEnc, passwordSrcSize, passwordEncSize, passwordEnc);
+    return sendEnd(COM_CLIENT_CHALLENGE);
 }
 
 bool cNetLoginServer::isConnectServer() {
@@ -193,9 +280,16 @@ bool cNetLoginServer::getGameSessionKey() {
     return false;
 }
 
-__attribute__((weak)) bool cNetLoginServer::getErrorMessageList() {
-    DDON_STUB("cNetLoginServer::getErrorMessageList")
-    return {};
+bool cNetLoginServer::getErrorMessageList() {
+    if (mpConnection != nullptr) {
+        mpConnection->clearGetErrorMessageListPacket();
+    }
+    if (sendStart(COM_GET_ERROR_MESSAGE_LIST)) {
+        if (mpConnection->Send_C2L_GET_ERROR_MESSAGE_LIST_REQ() != 0) {
+            return sendEnd(COM_GET_ERROR_MESSAGE_LIST);
+        }
+    }
+    return false;
 }
 
 bool cNetLoginServer::getGameSetting() {
@@ -259,9 +353,21 @@ bool cNetLoginServer::sendGetCharacterInfo(cCharacterData* pCharData, s32 id) {
     return true;
 }
 
-__attribute__((weak)) bool cNetLoginServer::decideCharacterId(u32 characterId) {
-    DDON_STUB("cNetLoginServer::decideCharacterId")
-    return {};
+bool cNetLoginServer::decideCharacterId(u32 characterId) {
+    if (!sendStart(COM_DECIDE_CHAR_ID)) {
+        return false;
+    }
+    setDecideCharacterId(characterId);
+    setLoginWaitNum(0);
+    setIsWaitDecideCharacter(true);
+    u8 rotationServerNo = 0;
+    rotationServerNo = static_cast<u8>(sHttpClient::getInstance()->getConnectServerNo());
+    u32 waitNum = 0;
+    mDecideCharReqHandle++;
+    if (mpConnection->Send_C2L_DECIDE_CHARACTER_ID_REQ(characterId, nNet::getClientVersion(), 1, rotationServerNo, waitNum, mDecideCharReqHandle) == 0) {
+        return false;
+    }
+    return sendEnd(COM_DECIDE_CHAR_ID);
 }
 
 bool cNetLoginServer::cancelDecideCharacterId() {
@@ -310,7 +416,6 @@ __attribute__((weak)) bool cNetLoginServer::createCharacter(cCharacterData* pCha
 }
 
 bool cNetLoginServer::isPrologueCharacter(u32 characterId) {
-    // Approximate from the ELF
     u32 num = getGetCharacterListPacket()->m_CharacterList.mLength;
     bool b3_0;
     if (num == 0) {
@@ -352,7 +457,7 @@ bool cNetLoginServer::isCreateCharacterTimeOut() {
     return true;
 }
 
-__attribute__((weak)) void cNetLoginServer::updateRTT() {
+void cNetLoginServer::updateRTT() {
     if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getLoginServer()->mpConnection == nullptr) {
         return;
     }
@@ -383,20 +488,36 @@ __attribute__((weak)) void cNetLoginServer::updateRTT() {
 }
 
 void cNetLoginServer::reqSpecialError(s32 errCode, s32 msgNo, bool isDisconnect, bool isReturnLauncher) {
-        MtNetError error;
-        error.mNo = errCode;
-        error.mNative = 0;
-        error.mCause = 0;
-        if (msgNo < 0) {
-            msgNo = 9;
-        }
-        reqSpecialErrorCore(msgNo, 0, &error, isDisconnect, isReturnLauncher);
-        mErrorCode[COM_DROP] = (nError::ERROR_CODE)errCode;
+    MtNetError error;
+    error.mNo = errCode;
+    error.mNative = 0;
+    error.mCause = 0;
+    if (msgNo < 0) {
+        msgNo = 9;
+    }
+    reqSpecialErrorCore(msgNo, 0, &error, isDisconnect, isReturnLauncher);
+    mErrorCode[COM_DROP] = (nError::ERROR_CODE)errCode;
 }
 
-__attribute__((weak)) void cNetLoginServer::reqSpecialErrorCore(s32 msgNo, MT_CTSTR pMsg, MtNetError* pErr, bool isLogout, bool isReturnLauncher) {
-    DDON_STUB("cNetLoginServer::reqSpecialErrorCore")
-    /* stub */
+void cNetLoginServer::reqSpecialErrorCore(s32 msgNo, MT_CTSTR pMsg, MtNetError* pErr, bool isLogout, bool isReturnLauncher) {
+    if (isLogout) {
+        disconnect(false);
+    }
+    void (*pFunc)();
+    if (isReturnLauncher) {
+        static_cast<sNetworkExt*>(sNetwork::getInstance())->setIsToLauncher(true);
+        pFunc = &sDialogBase::callbackReturnLauncher;
+    } else {
+        pFunc = &sDialogBase::callbackReturnTitle;
+    }
+    if (sGame::getInstance()->isPlayerEditNow()) {
+        msgNo = sDialogBase::getInstance()->convReturnMsgNo(msgNo);
+        pFunc = &sDialogBase::callbackOffline;
+    }
+    mErrorDialogHandle = sDialogBase::getInstance()->request(static_cast<nDialog::MSG_NO>(msgNo), nDialog::DLOG_TYPE_OK, nDialog::DLOG_ATTR_NETWORK_ERROR, nDialog::DLOG_PRIO_HIGH, pErr, nullptr, nullptr, pFunc, nullptr, nullptr, nullptr);
+    if (mErrorDialogHandle != 0xffffffffu && msgNo == -1) {
+        sDialogBase::getInstance()->setFreeMessage(mErrorDialogHandle, pMsg);
+    }
 }
 
 __attribute__((weak)) void cNetLoginServer::onConnectionClosed(s32 errCode) {
@@ -459,7 +580,6 @@ const MtDTI& cSeedLoginSvConnection::getDTI() const {
 }
 
 void cSeedLoginSvConnection::init() {
-    // Approximate from the ELF
     this->cSeedServerConnection::mGuardData.mIsEnableCipher = true;
     mpGetGameServerListPacket = new (16u) nLoginSession::CPacket_L2C_GET_GAME_SERVER_LIST_RES;
     mpGetGameSettingPacket = new (16u) nLoginSession::CPacket_L2C_GET_LOGIN_SETTING_RES;
@@ -497,7 +617,6 @@ void cSeedLoginSvConnection::initialize() {
 }
 
 void cSeedLoginSvConnection::disconnect(cSeedServerConnection::eConnStatus aNextStatus) {
-    // Approximate from the ELF
     mGuardData.mIsLoginSuccess = false;
     mGuardData.mSessionKey[0] = 100;
     mGuardData.mSessionKey[1] = 117;
@@ -582,7 +701,7 @@ void cSeedLoginSvConnection::onHandshakeDone(bool result) {
     this->cSeedServerConnection::onHandshakeDone(result);
 }
 
-__attribute__((weak)) void cSeedLoginSvConnection::reqLoginError(s32 errCode) {
+void cSeedLoginSvConnection::reqLoginError(s32 errCode) {
     CPacket packet;
     
     if (nPacket::Write(packet, static_cast<u16>(0)) == 0 ||
@@ -614,23 +733,15 @@ bool cSeedLoginSvConnection::isLoginWithSessionKeyPrivate() const {
     return mGuardData.mIsLoginWithSessionKey;
 }
 
-void cSeedLoginSvConnection::setLoginWithSessionKeyPrivate(bool NewValue) {
-    mGuardData.mIsLoginWithSessionKey = NewValue;
-}
-
 bool cSeedLoginSvConnection::isLoginSuccessPrivate() const {
     return mGuardData.mIsLoginSuccess;
-}
-
-void cSeedLoginSvConnection::setLoginSuccessPrivate(bool NewValue) {
-    mGuardData.mIsLoginSuccess = NewValue;
 }
 
 BOOL cSeedLoginSvConnection::OnPacket_L2C_NONE(CPacket* pPacket) {
     return 1;
 }
 
-__attribute__((weak)) BOOL cSeedLoginSvConnection::OnPacket_L2C_PING_RES(CPacket* pPacket) {
+BOOL cSeedLoginSvConnection::OnPacket_L2C_PING_RES(CPacket* pPacket) {
     nLoginSession::CPacket_L2C_PING_RES packet;
     if (packet.ReadPacket(pPacket) == 0) {
         return 0;
@@ -657,7 +768,7 @@ __attribute__((weak)) BOOL cSeedLoginSvConnection::OnPacket_L2C_PING_RES(CPacket
     return 1;
 }
 
-__attribute__((weak)) BOOL cSeedLoginSvConnection::OnPacket_L2C_LOGIN_RES(CPacket* pPacket) {
+BOOL cSeedLoginSvConnection::OnPacket_L2C_LOGIN_RES(CPacket* pPacket) {
     nLoginSession::CPacket_L2C_LOGIN_RES packet;
     if (packet.ReadPacket(pPacket) == 0) {
         return 0;
@@ -676,7 +787,7 @@ __attribute__((weak)) BOOL cSeedLoginSvConnection::OnPacket_L2C_LOGIN_RES(CPacke
     return 1;
 }
 
-__attribute__((weak)) BOOL cSeedLoginSvConnection::OnPacket_L2C_LOGOUT_RES(CPacket* pPacket) {
+BOOL cSeedLoginSvConnection::OnPacket_L2C_LOGOUT_RES(CPacket* pPacket) {
     nLoginSession::CPacket_L2C_LOGOUT_RES packet;
     
     if (!packet.ReadPacket(pPacket)) {
@@ -702,7 +813,7 @@ __attribute__((weak)) BOOL cSeedLoginSvConnection::OnPacket_L2C_LOGOUT_RES(CPack
     return 1;
 }
 
-__attribute__((weak)) BOOL cSeedLoginSvConnection::OnPacket_L2C_GET_GAME_SERVER_LIST_RES(CPacket* pPacket) {
+BOOL cSeedLoginSvConnection::OnPacket_L2C_GET_GAME_SERVER_LIST_RES(CPacket* pPacket) {
     if (mpGetGameServerListPacket != nullptr) {
         delete mpGetGameServerListPacket;
         mpGetGameServerListPacket = nullptr;
@@ -730,7 +841,7 @@ __attribute__((weak)) BOOL cSeedLoginSvConnection::OnPacket_L2C_GET_GAME_SERVER_
     return 1;
 }
 
-__attribute__((weak)) BOOL cSeedLoginSvConnection::OnPacket_L2C_GET_GAME_SESSION_KEY_RES(CPacket* pPacket) {
+BOOL cSeedLoginSvConnection::OnPacket_L2C_GET_GAME_SESSION_KEY_RES(CPacket* pPacket) {
     nLoginSession::CPacket_L2C_GET_GAME_SESSION_KEY_RES packet;
     if (packet.ReadPacket(pPacket) == 0) {
         return 0;
@@ -761,7 +872,7 @@ __attribute__((weak)) BOOL cSeedLoginSvConnection::OnPacket_L2C_CLIENT_CHALLENGE
     return {};
 }
 
-__attribute__((weak)) BOOL cSeedLoginSvConnection::OnPacket_L2C_GET_ERROR_MESSAGE_LIST_RES(CPacket* pPacket) {
+BOOL cSeedLoginSvConnection::OnPacket_L2C_GET_ERROR_MESSAGE_LIST_RES(CPacket* pPacket) {
     nLoginSession::CPacket_L2C_GET_ERROR_MESSAGE_LIST_RES packet;
     s32& t2 = reinterpret_cast<s32&>(reinterpret_cast<char*>(&packet)[0xc]);
     
@@ -782,12 +893,12 @@ __attribute__((weak)) BOOL cSeedLoginSvConnection::OnPacket_L2C_GET_ERROR_MESSAG
     return 1;
 }
 
-__attribute__((weak)) BOOL cSeedLoginSvConnection::OnPacket_L2C_GET_ERROR_MESSAGE_LIST_NTC(CPacket* pPacket) {
+BOOL cSeedLoginSvConnection::OnPacket_L2C_GET_ERROR_MESSAGE_LIST_NTC(CPacket* pPacket) {
     mpGetErrorMessageListPacket->ReadPacket(pPacket);
     return 1;
 }
 
-__attribute__((weak)) BOOL cSeedLoginSvConnection::OnPacket_L2C_GET_LOGIN_SETTING_RES(CPacket* pPacket) {
+BOOL cSeedLoginSvConnection::OnPacket_L2C_GET_LOGIN_SETTING_RES(CPacket* pPacket) {
     if (mpGetGameSettingPacket != nullptr) {
         delete mpGetGameSettingPacket;
         mpGetGameSettingPacket = nullptr;
@@ -815,7 +926,6 @@ __attribute__((weak)) BOOL cSeedLoginSvConnection::OnPacket_L2C_GET_LOGIN_SETTIN
 }
 
 BOOL cSeedLoginSvConnection::OnPacket_L2C_GP_COURSE_GET_INFO_RES(CPacket* pPacket) {
-    // Approximate from the ELF
     sGame* t0 = sGame::getInstance();
     t0->clearChargeCourse();
     if (t0->mPacketGPCourseInfo.ReadPacket(pPacket) != 0) {
@@ -843,7 +953,7 @@ BOOL cSeedLoginSvConnection::OnPacket_L2C_GP_COURSE_GET_INFO_RES(CPacket* pPacke
     }
 }
 
-__attribute__((weak)) BOOL cSeedLoginSvConnection::OnPacket_L2C_GET_CHARACTER_LIST_RES(CPacket* pPacket) {
+BOOL cSeedLoginSvConnection::OnPacket_L2C_GET_CHARACTER_LIST_RES(CPacket* pPacket) {
     if (mpGetCharacterListPacket != nullptr) {
         delete mpGetCharacterListPacket;
         mpGetCharacterListPacket = nullptr;
@@ -892,7 +1002,7 @@ __attribute__((weak)) BOOL cSeedLoginSvConnection::OnPacket_L2C_GET_CHARACTER_LI
     return 0;
 }
 
-__attribute__((weak)) BOOL cSeedLoginSvConnection::OnPacket_L2C_DECIDE_CHARACTER_ID_RES(CPacket* pPacket) {
+BOOL cSeedLoginSvConnection::OnPacket_L2C_DECIDE_CHARACTER_ID_RES(CPacket* pPacket) {
     nLoginSession::CPacket_L2C_DECIDE_CHARACTER_ID_RES packet;
     if (packet.ReadPacket(pPacket) == 0) {
         return 0;
@@ -913,7 +1023,7 @@ __attribute__((weak)) BOOL cSeedLoginSvConnection::OnPacket_L2C_DECIDE_CHARACTER
     return 1;
 }
 
-__attribute__((weak)) BOOL cSeedLoginSvConnection::OnPacket_L2C_DECIDE_CANCEL_CHARACTER_RES(CPacket* pPacket) {
+BOOL cSeedLoginSvConnection::OnPacket_L2C_DECIDE_CANCEL_CHARACTER_RES(CPacket* pPacket) {
     nLoginSession::CPacket_L2C_DECIDE_CANCEL_CHARACTER_RES packet;
     s32& t2 = reinterpret_cast<s32&>(reinterpret_cast<char*>(&packet)[0xc]);
     
@@ -934,7 +1044,7 @@ __attribute__((weak)) BOOL cSeedLoginSvConnection::OnPacket_L2C_DECIDE_CANCEL_CH
     return 1;
 }
 
-__attribute__((weak)) BOOL cSeedLoginSvConnection::OnPacket_L2C_LOGIN_WAIT_NUM_NTC(CPacket* pPacket) {
+BOOL cSeedLoginSvConnection::OnPacket_L2C_LOGIN_WAIT_NUM_NTC(CPacket* pPacket) {
     nLoginSession::CPacket_L2C_LOGIN_WAIT_NUM_NTC packet;
     if (packet.ReadPacket(pPacket) == 0) {
         return 0;
@@ -945,7 +1055,7 @@ __attribute__((weak)) BOOL cSeedLoginSvConnection::OnPacket_L2C_LOGIN_WAIT_NUM_N
     return 1;
 }
 
-__attribute__((weak)) BOOL cSeedLoginSvConnection::OnPacket_L2C_CREATE_CHARACTER_DATA_RES(CPacket* pPacket) {
+BOOL cSeedLoginSvConnection::OnPacket_L2C_CREATE_CHARACTER_DATA_RES(CPacket* pPacket) {
     nLoginSession::CPacket_L2C_CREATE_CHARACTER_DATA_RES packet;
     if (packet.ReadPacket(pPacket) == 0) {
         return 0;
@@ -967,7 +1077,7 @@ __attribute__((weak)) BOOL cSeedLoginSvConnection::OnPacket_L2C_CREATE_CHARACTER
     return 1;
 }
 
-__attribute__((weak)) BOOL cSeedLoginSvConnection::OnPacket_L2C_CREATE_CHARACTER_DATA_NTC(CPacket* pPacket) {
+BOOL cSeedLoginSvConnection::OnPacket_L2C_CREATE_CHARACTER_DATA_NTC(CPacket* pPacket) {
     nLoginSession::CPacket_L2C_CREATE_CHARACTER_DATA_NTC packet;
     if (packet.ReadPacket(pPacket) == 0) {
         return 0;
@@ -985,7 +1095,7 @@ __attribute__((weak)) BOOL cSeedLoginSvConnection::OnPacket_L2C_CREATE_CHARACTER
     return 1;
 }
 
-__attribute__((weak)) BOOL cSeedLoginSvConnection::OnPacket_L2C_DELETE_CHARACTER_INFO_RES(CPacket* pPacket) {
+BOOL cSeedLoginSvConnection::OnPacket_L2C_DELETE_CHARACTER_INFO_RES(CPacket* pPacket) {
     nLoginSession::CPacket_L2C_DELETE_CHARACTER_INFO_RES packet;
     if (!packet.ReadPacket(pPacket)) {
         return 0;
@@ -1005,7 +1115,7 @@ __attribute__((weak)) BOOL cSeedLoginSvConnection::OnPacket_L2C_DELETE_CHARACTER
     return 1;
 }
 
-__attribute__((weak)) BOOL cSeedLoginSvConnection::OnPacket_L2C_NEXT_CONNECT_SERVER_NTC(CPacket* pPacket) {
+BOOL cSeedLoginSvConnection::OnPacket_L2C_NEXT_CONNECT_SERVER_NTC(CPacket* pPacket) {
     nLoginSession::CPacket_L2C_NEXT_CONNECT_SERVER_NTC* ptr = new (16u) nLoginSession::CPacket_L2C_NEXT_CONNECT_SERVER_NTC;
     nLoginSession::CPacket_L2C_NEXT_CONNECT_SERVER_NTC& packet = *ptr;
     if (packet.ReadPacket(pPacket) == 0) {
@@ -1051,7 +1161,7 @@ __attribute__((weak)) BOOL cSeedLoginSvConnection::OnPacket_L2C_NEXT_CONNECT_SER
     return 1;
 }
 
-__attribute__((weak)) BOOL cSeedLoginSvConnection::OnPacket_L2C_EJECTION_NTC(CPacket* pPacket) {
+BOOL cSeedLoginSvConnection::OnPacket_L2C_EJECTION_NTC(CPacket* pPacket) {
     nLoginSession::CPacket_L2C_EJECTION_NTC packet;
     BOOL ret = 0;
     if (packet.ReadPacket(pPacket) != 0) {
@@ -1061,16 +1171,15 @@ __attribute__((weak)) BOOL cSeedLoginSvConnection::OnPacket_L2C_EJECTION_NTC(CPa
     return ret;
 }
 
-__attribute__((weak)) BOOL cSeedLoginSvConnection::callOnPacketFunc(u32 index, CPacket* pPacket) {
-    DDON_STUB("cSeedLoginSvConnection::callOnPacketFunc")
-    return {};
+BOOL cSeedLoginSvConnection::callOnPacketFunc(u32 index, CPacket* pPacket) {
+    return (this->*L2C_OnPacketFuncTbl[index])(pPacket);
 }
 
 u32 cSeedLoginSvConnection::getOnPacketFuncNum() {
     return 21;
 }
 
-__attribute__((weak)) s32 cSeedLoginSvConnection::Send_C2L_PING_REQ() {
+s32 cSeedLoginSvConnection::Send_C2L_PING_REQ() {
     nLoginSession::CPacket_C2L_PING_REQ sendStream;
     CPacket sendPacket;
     if (sendStream.WritePacket(&sendPacket) != 0) {
@@ -1080,7 +1189,7 @@ __attribute__((weak)) s32 cSeedLoginSvConnection::Send_C2L_PING_REQ() {
     return 0;
 }
 
-__attribute__((weak)) s32 cSeedLoginSvConnection::Send_C2L_LOGIN_REQ(const char* in_strOnetimeToken, u8 in_Platform) {
+s32 cSeedLoginSvConnection::Send_C2L_LOGIN_REQ(const char* in_strOnetimeToken, u8 in_Platform) {
     nLoginSession::CPacket_C2L_LOGIN_REQ sendStream;
     CPacket sendPacket;
     if (sendStream.WritePacket(&sendPacket, in_strOnetimeToken, in_Platform) != 0) {
@@ -1090,7 +1199,7 @@ __attribute__((weak)) s32 cSeedLoginSvConnection::Send_C2L_LOGIN_REQ(const char*
     return 0;
 }
 
-__attribute__((weak)) s32 cSeedLoginSvConnection::Send_C2L_LOGOUT_REQ() {
+s32 cSeedLoginSvConnection::Send_C2L_LOGOUT_REQ() {
     nLoginSession::CPacket_C2L_LOGOUT_REQ sendStream;
     CPacket sendPacket;
     if (sendStream.WritePacket(&sendPacket) != 0) {
@@ -1100,7 +1209,7 @@ __attribute__((weak)) s32 cSeedLoginSvConnection::Send_C2L_LOGOUT_REQ() {
     return 0;
 }
 
-__attribute__((weak)) s32 cSeedLoginSvConnection::Send_C2L_GET_GAME_SESSION_KEY_REQ() {
+s32 cSeedLoginSvConnection::Send_C2L_GET_GAME_SESSION_KEY_REQ() {
     nLoginSession::CPacket_C2L_GET_GAME_SESSION_KEY_REQ sendStream;
     CPacket sendPacket;
     if (sendStream.WritePacket(&sendPacket) != 0) {
@@ -1110,7 +1219,7 @@ __attribute__((weak)) s32 cSeedLoginSvConnection::Send_C2L_GET_GAME_SESSION_KEY_
     return 0;
 }
 
-__attribute__((weak)) s32 cSeedLoginSvConnection::Send_C2L_GET_ERROR_MESSAGE_LIST_REQ() {
+s32 cSeedLoginSvConnection::Send_C2L_GET_ERROR_MESSAGE_LIST_REQ() {
     nLoginSession::CPacket_C2L_GET_ERROR_MESSAGE_LIST_REQ sendStream;
     CPacket sendPacket;
     if (sendStream.WritePacket(&sendPacket) != 0) {
@@ -1120,7 +1229,7 @@ __attribute__((weak)) s32 cSeedLoginSvConnection::Send_C2L_GET_ERROR_MESSAGE_LIS
     return 0;
 }
 
-__attribute__((weak)) s32 cSeedLoginSvConnection::Send_C2L_GET_LOGIN_SETTING_REQ() {
+s32 cSeedLoginSvConnection::Send_C2L_GET_LOGIN_SETTING_REQ() {
     nLoginSession::CPacket_C2L_GET_LOGIN_SETTING_REQ sendStream;
     CPacket sendPacket;
     if (sendStream.WritePacket(&sendPacket) != 0) {
@@ -1130,7 +1239,7 @@ __attribute__((weak)) s32 cSeedLoginSvConnection::Send_C2L_GET_LOGIN_SETTING_REQ
     return 0;
 }
 
-__attribute__((weak)) s32 cSeedLoginSvConnection::Send_C2L_GP_COURSE_GET_INFO_REQ() {
+s32 cSeedLoginSvConnection::Send_C2L_GP_COURSE_GET_INFO_REQ() {
     nLoginSession::CPacket_C2L_GP_COURSE_GET_INFO_REQ sendStream;
     CPacket sendPacket;
     if (sendStream.WritePacket(&sendPacket) != 0) {
@@ -1140,7 +1249,7 @@ __attribute__((weak)) s32 cSeedLoginSvConnection::Send_C2L_GP_COURSE_GET_INFO_RE
     return 0;
 }
 
-__attribute__((weak)) s32 cSeedLoginSvConnection::Send_C2L_GET_CHARACTER_LIST_REQ() {
+s32 cSeedLoginSvConnection::Send_C2L_GET_CHARACTER_LIST_REQ() {
     nLoginSession::CPacket_C2L_GET_CHARACTER_LIST_REQ sendStream;
     CPacket sendPacket;
     if (sendStream.WritePacket(&sendPacket) != 0) {
@@ -1150,7 +1259,7 @@ __attribute__((weak)) s32 cSeedLoginSvConnection::Send_C2L_GET_CHARACTER_LIST_RE
     return 0;
 }
 
-__attribute__((weak)) s32 cSeedLoginSvConnection::Send_C2L_DECIDE_CANCEL_CHARACTER_REQ() {
+s32 cSeedLoginSvConnection::Send_C2L_DECIDE_CANCEL_CHARACTER_REQ() {
     nLoginSession::CPacket_C2L_DECIDE_CANCEL_CHARACTER_REQ sendStream;
     CPacket sendPacket;
     if (sendStream.WritePacket(&sendPacket) != 0) {
@@ -1160,12 +1269,17 @@ __attribute__((weak)) s32 cSeedLoginSvConnection::Send_C2L_DECIDE_CANCEL_CHARACT
     return 0;
 }
 
-__attribute__((weak)) s32 cSeedLoginSvConnection::Send_C2L_CREATE_CHARACTER_DATA_REQ(const CCharacterInfo& in_CharacterInfo, u32 in_WaitNum, u8 in_RotationServerID) {
-    DDON_STUB("cSeedLoginSvConnection::Send_C2L_CREATE_CHARACTER_DATA_REQ")
-    return {};
+s32 cSeedLoginSvConnection::Send_C2L_CREATE_CHARACTER_DATA_REQ(const CCharacterInfo& in_CharacterInfo, u32 in_WaitNum, u8 in_RotationServerID) {
+    nLoginSession::CPacket_C2L_CREATE_CHARACTER_DATA_REQ sendStream;
+    CPacket sendPacket;
+    if (sendStream.WritePacket(&sendPacket, in_CharacterInfo, in_WaitNum, in_RotationServerID) != 0) {
+        Send((char*)sendPacket.Data(), sendPacket.Size());
+        return 1;
+    }
+    return 0;
 }
 
-__attribute__((weak)) s32 cSeedLoginSvConnection::Send_C2L_DELETE_CHARACTER_INFO_REQ(u32 in_CharacterID) {
+s32 cSeedLoginSvConnection::Send_C2L_DELETE_CHARACTER_INFO_REQ(u32 in_CharacterID) {
     nLoginSession::CPacket_C2L_DELETE_CHARACTER_INFO_REQ sendStream;
     CPacket sendPacket;
     if (sendStream.WritePacket(&sendPacket, in_CharacterID) != 0) {
@@ -1186,6 +1300,8 @@ __attribute__((weak)) MtObject* cSeedLoginSvConnection::MyDTI::newInstance() con
 
 template MtTypedArray<CDataErrorMessage>::~MtTypedArray();
 
+static auto ddon_emit_0x01a3eea0 __attribute__((used)) = static_cast<auto (*)(CPacket&, CDataCharacterListInfo&) -> int>(&nPacket::Read<CDataCharacterListInfo>);
+
 static auto ddon_emit_0x01a3f460 __attribute__((used)) = static_cast<auto (*)(CPacket&, CDataGPCourseInfo&) -> int>(&nPacket::Read<CDataGPCourseInfo>);
 
 static auto ddon_emit_0x01a3f630 __attribute__((used)) = static_cast<auto (*)(CPacket&, CDataLoginSetting&) -> int>(&nPacket::Read<CDataLoginSetting>);
@@ -1197,4 +1313,40 @@ template int nPacket::Read(CPacket&, MtTypedArray<CDataGPCourseInfo>&);
 template int nPacket::Read(CPacket&, MtTypedArray<CDataGPCourseEffectParam>&);
 
 template int nPacket::Read(CPacket&, MtTypedArray<CDataErrorMessage>&);
+
+static auto ddon_emit_0x01a40000 __attribute__((used)) = static_cast<auto (*)(CPacket&, const CDataCharacterInfo&) -> int>(&nPacket::Write<CDataCharacterInfo>);
+
+static auto ddon_emit_0x01a405f0 __attribute__((used)) = static_cast<auto (*)(CPacket&, const CDataStatusInfo&) -> int>(&nPacket::Write<CDataStatusInfo>);
+
+template <>
+int nPacket::Write<CDataJobPlayPoint>(CPacket& packet, const MtTypedArray<CDataJobPlayPoint>& mtar) {
+    u32 dwSize = mtar.mLength;
+    if (dwSize > mtar.mBufsiz) {
+        return 0;
+    }
+    int nRet = ::nPacket::Write(packet, dwSize);
+    if (nRet > 0) {
+        for (u32 i = 0; i < dwSize; i++) {
+            const CDataJobPlayPoint& t = *mtar.at(i);
+            ::nPacket::Write(packet, t);
+        }
+    }
+    return nRet;
+}
+
+template <>
+int nPacket::Write<CDataOrbPageStatus>(CPacket& packet, const MtTypedArray<CDataOrbPageStatus>& mtar) {
+    u32 dwSize = mtar.mLength;
+    if (dwSize > mtar.mBufsiz) {
+        return 0;
+    }
+    int nRet = ::nPacket::Write(packet, dwSize);
+    if (nRet > 0) {
+        for (u32 i = 0; i < dwSize; i++) {
+            const CDataOrbPageStatus& t = *mtar.at(i);
+            ::nPacket::Write(packet, t);
+        }
+    }
+    return nRet;
+}
 

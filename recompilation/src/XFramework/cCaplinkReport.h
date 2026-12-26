@@ -108,6 +108,14 @@ inline nCaplink::ReportReqCtx::ReportReqCtx() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline nCaplink::ReportReqCtx::JsonParser::JsonParser() {
+    // unproven
+}
+
+inline void nCaplink::ReportReqCtx::JsonParser::setParent(nCaplink::ReportReqCtx* parent) {
+    mpParent = parent;
+}
+
 inline void nCaplink::ReportReqCtx::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCaplink::ReportReqCtx::DTI)->memFree(p_addr);
 }

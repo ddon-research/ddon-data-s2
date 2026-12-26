@@ -304,12 +304,68 @@ inline void uGUICaplinkTalk::initAdd() {
     this->mSubFlowId = 0;
 }
 
-inline uGUICaplinkTalk::stVariable::stVariable() {
-}
-
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline u32 uGUICaplinkTalk::getListIndex() {
+    return getListOffset() + (mpListCtrl != nullptr ? mpListCtrl->getCurrentPos() : 0);
+}
+
+inline u32 uGUICaplinkTalk::getListNum() {
+    return getTopFlow() == FLOW_TALK_LIST ? 15 : 8;
+}
+
+inline u32 uGUICaplinkTalk::getListOffset() {
+    return getListNum() * mMain.mPage.getNum();
+}
+
+inline const nCaplink::cUserBaseInfo* uGUICaplinkTalk::getMemberInfo(u32 index) {
+    if (mGroupData.mIdType == 1) {
+        if (index == 0) {
+            return mpMyInfo;
+        }
+        return mpChatTarget;
+    }
+    const nCaplink::ChatGroupMemberListGetAns& listener = sCaplinkManager::getInstance()->mChatGroupMemberListGetAns;
+    if (index < listener.getUserInfoCount()) {
+        return listener.getUserInfo(index);
+    }
+    return nullptr;
+}
+
+inline const nCaplink::cUserBaseInfo* uGUICaplinkTalk::getMemberInfo() {
+    return getMemberInfo(getListIndex());
+}
+
+inline u32 uGUICaplinkTalk::getTopFlow() {
+    static const u32 top_flow_id[] = {
+        FLOW_NONE,
+        FLOW_TALK_LIST,
+        FLOW_MEMBER_LIST,
+        FLOW_END,
+    };
+    for (u32 i = 1; i < 4; i++) {
+        if (top_flow_id[i - 1] <= mFlowId && mFlowId < top_flow_id[i]) {
+            return top_flow_id[i - 1];
+        }
+    }
+    return FLOW_END;
+}
+
+inline void uGUICaplinkTalk::setTopFlow(bool isInit) {
+    setFlowId(getTopFlow(), isInit);
+}
+
+inline uGUICaplinkTalk::stMemberItem::stMemberItem() : mpInstNull(nullptr), mpInstNullPointer(nullptr), mpInstNullSubMenu(nullptr), mpInstAnim(nullptr), mpObjMsgName(nullptr), mpObjMsgPass(nullptr), mpObjMsgDate(nullptr), mpObjNullMouseCollision(nullptr) {
+}
+
+inline uGUICaplinkTalk::stTalkItem::stTalkItem() : mpInstNull(nullptr), mpInstNullPointer(nullptr), mpInstAnim(nullptr), mpInstAnimNew(nullptr), mpObjMsgName(nullptr), mpObjMsgGroup(nullptr), mpObjMsgNumber(nullptr), mpObjMsgState(nullptr), mpObjMsgDate(nullptr), mpObjNullMouseCollision(nullptr) {
+}
+
+inline uGUICaplinkTalk::stVariable::stVariable() : mParam_cr_list_y01(0), mParam_cr_list_y(0), mParam_cr_list_x(0), mParam_list(0), mParam_list01(0) {
+    // unproven
+}
 
 inline MtAllocator* uGUICaplinkTalk::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUICaplinkTalk::DTI);

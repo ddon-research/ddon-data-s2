@@ -50,7 +50,6 @@ cResource* sResourceExt::create(u64 id) {
 }
 
 cResource* sResourceExt::findResourceTbl(const MtDTI& dti, MT_CTSTR path) {
-    // Approximate from the ELF
     u64 id = makeID(dti, path);
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
@@ -90,14 +89,14 @@ MtUI* sResourceExt::createUI(MtProperty& prop) {
     return this->sResource::createUI(prop);
 }
 
-__attribute__((weak)) void sResourceExt::onLoadListAppend() {
+void sResourceExt::onLoadListAppend() {
 }
 
 inline sResourceExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 sResourceExt::MyDTI sResourceExt::DTI("sResourceExt", &::sResource::DTI, 0x4A1D0ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* sResourceExt::MyDTI::newInstance() const {
+MtObject* sResourceExt::MyDTI::newInstance() const {
     return new (MtMemoryAllocator::getAllocator(sResourceExt::DTI)->memAlloc(sizeof(sResourceExt), 16u, sResourceExt::DTI.getID())) sResourceExt(0x1000000u);
 }
 

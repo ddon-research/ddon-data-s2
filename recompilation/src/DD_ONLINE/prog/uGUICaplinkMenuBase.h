@@ -214,6 +214,24 @@ inline uGUICaplinkMenuBase::cCmdVal::cCmdVal() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void uGUICaplinkMenuBase::clearString() {
+    mUniqueId = nullptr;
+    mName = nullptr;
+    mMessage = nullptr;
+}
+
+inline MtAllocator* uGUICaplinkMenuBase::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uGUICaplinkMenuBase::DTI);
+}
+
+inline void* uGUICaplinkMenuBase::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uGUICaplinkMenuBase::DTI.getID());
+}
+
+inline uGUICaplinkMenuBase::cCmdVal::cCmdVal(u32 val) : mVal(val) {
+}
+
 inline void uGUICaplinkMenuBase::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUICaplinkMenuBase::DTI)->memFree(p_addr);
 }

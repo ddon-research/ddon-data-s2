@@ -100,6 +100,10 @@ inline void cOcdMsgCtrl2::clearReceiveFlag() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void* cOcdMsgCtrl2::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cOcdMsgCtrl2::DTI)->memAlloc(sz, align, ::cOcdMsgCtrl2::DTI.::MtDTI::getID());
+}
+
 inline void cOcdMsgCtrl2::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cOcdMsgCtrl2::DTI)->memFree(p_addr);
 }

@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "cCycle01QuestManager.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -15,7 +16,11 @@
 #include "cCycleQuestSubCategoryManager.h"
 #include "cQuestSvNotice.h"
 #include "cQuestSvNoticeManager.h"
+#include "cState.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nQuest.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/rGUIMessage.h"
 #include "sChat.h"
 #include "sControlManager.h"
@@ -37,9 +42,35 @@ void* cCycle01QuestManager::operator new(size_t sz, u32 align) {
     return cCycle01QuestManager::getAllocator()->memAlloc(sz, align, cCycle01QuestManager::DTI.getID());
 }
 
-__attribute__((weak)) u32 cCycle01QuestManager::getMainStageNo(nQuest::SCHEDULE_ID cycleContentsScheduleId) const {
-    DDON_STUB("cCycle01QuestManager::getMainStageNo")
-    return {};
+u32 cCycle01QuestManager::getMainStageNo(nQuest::SCHEDULE_ID cycleContentsScheduleId) const {
+    cCycleQuestSubCategoryManager* pMgr = getSubCategoryMgr(cycleContentsScheduleId);
+    if (pMgr != nullptr) {
+        nQuest::CYCLE_CONTENTS_SUB_CATEGORY t0 = pMgr->getSubCategoryType();
+        switch (static_cast<unsigned int>(t0 - 1001)) {
+            case 0:
+            {
+                return 405;
+            }
+            case 1:
+            {
+                return 407;
+            }
+            case 2:
+            {
+                return 437;
+            }
+            case 3:
+            {
+                return 433;
+            }
+            default:
+            {
+                return 0;
+            }
+        }
+    } else {
+        return 0;
+    }
 }
 
 u32 cCycle01QuestManager::getQuestManagerType() const {
@@ -50,14 +81,58 @@ nQuest::CYCLE_CONTENTS_CATEGORY cCycle01QuestManager::getCycleContentsCategory()
     return nQuest::CYCLE_CONTENTS_CATEGORY_FORT_DEFENSE;
 }
 
-__attribute__((weak)) u32 cCycle01QuestManager::getStartDemoStageNo() const {
-    DDON_STUB("cCycle01QuestManager::getStartDemoStageNo")
-    return {};
+u32 cCycle01QuestManager::getStartDemoStageNo() const {
+    cCycleQuestSubCategoryManager* pMgr = getSubCategoryMgr(mPlayCycleContentsScheduleId);
+    if (pMgr != nullptr) {
+        nQuest::CYCLE_CONTENTS_SUB_CATEGORY t0 = pMgr->getSubCategoryType();
+        switch (static_cast<unsigned int>(t0 - 1001)) {
+            case 0:
+            {
+                return 405;
+            }
+            case 2:
+            {
+                return 437;
+            }
+            case 3:
+            {
+                return 433;
+            }
+            default:
+            {
+                return 0;
+            }
+        }
+    } else {
+        return 0;
+    }
 }
 
-__attribute__((weak)) u32 cCycle01QuestManager::getStartDemoNo() const {
-    DDON_STUB("cCycle01QuestManager::getStartDemoNo")
-    return {};
+u32 cCycle01QuestManager::getStartDemoNo() const {
+    cCycleQuestSubCategoryManager* pMgr = getSubCategoryMgr(mPlayCycleContentsScheduleId);
+    if (pMgr != nullptr) {
+        nQuest::CYCLE_CONTENTS_SUB_CATEGORY t0 = pMgr->getSubCategoryType();
+        switch (static_cast<unsigned int>(t0 - 1001)) {
+            case 0:
+            {
+                return 300;
+            }
+            case 1:
+            {
+                return 300;
+            }
+            case 3:
+            {
+                return 0;
+            }
+            default:
+            {
+                return 0;
+            }
+        }
+    } else {
+        return 0;
+    }
 }
 
 __attribute__((weak)) void cCycle01QuestManager::callbackPhase(void* pPacket) {
@@ -65,9 +140,39 @@ __attribute__((weak)) void cCycle01QuestManager::callbackPhase(void* pPacket) {
     /* stub */
 }
 
-__attribute__((weak)) void cCycle01QuestManager::mainMove() {
-    DDON_STUB("cCycle01QuestManager::mainMove")
-    /* stub */
+void cCycle01QuestManager::mainMove() {
+    f32 rateHP = 100.0f;
+    u32 num = sControlManager::getInstance()->getUnitNum();
+    for (u32 i = 0; i < num; i++) {
+        uControl* pControl = sControlManager::getInstance()->getUnitDirect(i);
+        if (pControl == nullptr || pControl->mCtrlType != 16) {
+            continue;
+        }
+        if (pControl->getObjModel() == nullptr || !pControl->getObjModel()->isSetupPassed()) {
+            continue;
+        }
+        uControlNpc* pControlNpc = static_cast<uControlNpc*>(pControl);
+        if (!pControlNpc->isAttend()) {
+            continue;
+        }
+        u32 state = cContextInterface::getStateLive(pControlNpc->getContextInst(), nullptr);
+        if (state == cState::STATE_INJURED || state == cState::STATE_LOST || state == cState::STATE_LOST_END) {
+            setFailedQuestAnnounce(245);
+            failedCycleQuest();
+            continue;
+        }
+        HP_DATATYPE maxHP = cContextInterface::getHpMax(pControlNpc->getContextInst(), nullptr, 0);
+        HP_DATATYPE nowHP = cContextInterface::getHp(pControlNpc->getContextInst(), nullptr, 0);
+        if (maxHP == 0) {
+            continue;
+        }
+        rateHP = static_cast<f64>(nowHP) / static_cast<f64>(maxHP);
+        if (mAttendHPRateOld > 0.2f && rateHP <= 0.2f) {
+            sChat::getInstance()->addMessage(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgSystemLog(), 163), sChat::CHAT_FILTER_GROUP_LOCAL_SYSTEM, nullptr, true, nullptr, nullptr, 0, 0, 0, 0, nullptr, nullptr, nullptr, 0);
+        }
+    }
+    mAttendHPRateOld = rateHP;
+    cCycleQuestManagerBase::mainMove();
 }
 
 cCycle01QuestManager::cCycle01QuestManager() : cCycleQuestManagerBase("Grand Mission:Fort Defense") {

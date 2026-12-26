@@ -117,6 +117,9 @@ inline cShlParamJob10CS04::cShlParamJob10CS04() {
     this->mDieDistance = -1.0f;
 }
 
+inline cShlParamJob10CS04::~cShlParamJob10CS04() {
+}
+
 inline void* uShlJob10CS04::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }

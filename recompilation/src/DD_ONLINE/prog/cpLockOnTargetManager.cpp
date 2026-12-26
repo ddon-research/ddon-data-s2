@@ -1,11 +1,13 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cpLockOnTargetManager.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
+#include "cGeneralPoint.h"
 #include "cGeneralPointPtr.h"
 #include "../../XFramework/cResource.h"
 #include "cpComponent.h"
@@ -14,6 +16,9 @@
 #include "../../generated/shared/nDDOModel.h"
 #include "nDDOUtility.h"
 #include "../../generated/shared/nGUIAim.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/rSoundRequest.h"
 #include "sArchiveManager.h"
 #include "../../XFramework/sGUI.h"
@@ -26,7 +31,8 @@
 #define DDON_STUB(name)
 #endif
 
-void elf_v_Z29GUIAIM_TARGET_MARKER_SAFE_ENDRj(unsigned int&) __asm__("_Z29GUIAIM_TARGET_MARKER_SAFE_ENDRj");
+using u32 = unsigned int;
+void GUIAIM_TARGET_MARKER_SAFE_END(u32& targetMarkerId);
 
 const MtDTI& cpLockOnTargetManager::getDTI() const {
     return cpLockOnTargetManager::DTI;
@@ -36,7 +42,7 @@ void* cpLockOnTargetManager::operator new(size_t sz, u32 align) {
     return cpLockOnTargetManager::getAllocator()->memAlloc(sz, align, cpLockOnTargetManager::DTI.getID());
 }
 
-__attribute__((noinline)) cpLockOnTargetManager::cpLockOnTargetManager() {
+cpLockOnTargetManager::cpLockOnTargetManager() {
     mMaxNum = 0;
     mNextIndex = 0;
     for (u32 i = 0; i < 8; ++i) {
@@ -64,7 +70,6 @@ cpLockOnTargetManager::~cpLockOnTargetManager() {
 }
 
 void cpLockOnTargetManager::init(u32 maxLockOnNum, bool isSameMulti, nGUIAim::TARGET_MARKER_TYPE targetMarkerType, nDDOModel::LOCKON_TARGET_TYPE lockOnTargetType) {
-    // Approximate from the ELF
     mMaxNum = maxLockOnNum;
     mNextIndex = 0;
     mTargetMarkerIdNow = 0xFFFFFFFF;
@@ -108,14 +113,61 @@ __attribute__((weak)) void cpLockOnTargetManager::erase(const cpLockOn::cLockOnT
     /* stub */
 }
 
-__attribute__((weak)) void cpLockOnTargetManager::setup() {
-    DDON_STUB("cpLockOnTargetManager::setup")
-    /* stub */
+void cpLockOnTargetManager::setup() {
+    this->cpComponent::setup();
+    uDDOModel* p = static_cast<uDDOModel*>(this->mpOwner);
+    this->mpModel = p;
+    if (p != nullptr && p->isMyPlayer()) {
+        rSoundRequest* pRes = static_cast<rSoundRequest*>(sArchiveManager::mpInstance->createRes("Human", "RES_ID_HM_COM_SRQR", 1u, false));
+        if (pRes != nullptr) {
+            this->mprSE = pRes;
+        }
+        this->mSENoLockOn = 201;
+    }
 }
 
-__attribute__((weak)) void cpLockOnTargetManager::move() {
-    DDON_STUB("cpLockOnTargetManager::move")
-    /* stub */
+void cpLockOnTargetManager::move() {
+    if (mMaxNum != 0) {
+        for (unsigned int i0_3 = 0;;) {
+            cGeneralPoint* t0 = mPtrs.elems[(i0_3 <= 7u) ? i0_3 : 0u].mpPtr;
+            if (t0 != nullptr) {
+                if (!t0->mIsActive) {
+                    mPtrs.elems[(i0_3 <= 7u) ? i0_3 : 0u].mpPtr = nullptr;
+                    GUIAIM_TARGET_MARKER_SAFE_END(mTargetMarkerIds.elems[(i0_3 <= 7u) ? i0_3 : 0u]);
+                    GUIAIM_TARGET_MARKER_SAFE_END(mTargetMarkerIdNow);
+                }
+                uDDOModel* t1 = mpModel;
+                if (((((t0->mPos.x - t1->getWorldPos().x) * (t0->mPos.x - t1->getWorldPos().x)) + ((t0->mPos.y - t1->getWorldPos().y) * (t0->mPos.y - t1->getWorldPos().y))) + ((t0->mPos.z - t1->getWorldPos().z) * (t0->mPos.z - t1->getWorldPos().z))) > (mEffectiveDist * mEffectiveDist)) {
+                    mPtrs.elems[(i0_3 <= 7u) ? i0_3 : 0u].mpPtr = nullptr;
+                    GUIAIM_TARGET_MARKER_SAFE_END(mTargetMarkerIds.elems[(i0_3 <= 7u) ? i0_3 : 0u]);
+                    GUIAIM_TARGET_MARKER_SAFE_END(mTargetMarkerIdNow);
+                } else {
+                    if (t1->isMaster()) {
+                        if (t1->mIsPlayer) {
+                            if (mTargetMarkerIds.elems[(i0_3 <= 7u) ? i0_3 : 0u] != 0xFFFFFFFFu) {
+                                static_cast<sGUIExt*>(sGUI::getInstance())->setAimTargetMarkerPos(mTargetMarkerIds.elems[(i0_3 <= 7u) ? i0_3 : 0u], t0->mPos);
+                            }
+                            if (mTargetMarkerIdNow != 0xFFFFFFFFu) {
+                                if (mpLockOnLast != nullptr) {
+                                    static_cast<sGUIExt*>(sGUI::getInstance())->setAimTargetMarkerPos(mTargetMarkerIdNow, mpLockOnLast->mPos);
+                                } else {
+                                    GUIAIM_TARGET_MARKER_SAFE_END(mTargetMarkerIdNow);
+                                }
+                            }
+                        }
+                    }
+                }
+            } else {
+                GUIAIM_TARGET_MARKER_SAFE_END(mTargetMarkerIds.elems[(i0_3 <= 7u) ? i0_3 : 0u]);
+                GUIAIM_TARGET_MARKER_SAFE_END(mTargetMarkerIdNow);
+            }
+            if ((i0_3 + 1u) < mMaxNum) {
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
 }
 
 void cpLockOnTargetManager::updateEfcHandle() {
@@ -131,15 +183,31 @@ void cpLockOnTargetManager::updateEfcHandle() {
 }
 
 void cpLockOnTargetManager::end(u32 index) {
-    // Approximate from the ELF
     mPtrs.elems[(index <= 7u) ? index : 0u].mpPtr = nullptr;
-    elf_v_Z29GUIAIM_TARGET_MARKER_SAFE_ENDRj(mTargetMarkerIds.elems[(index <= 7u) ? index : 0u]);
-    elf_v_Z29GUIAIM_TARGET_MARKER_SAFE_ENDRj(mTargetMarkerIdNow);
+    GUIAIM_TARGET_MARKER_SAFE_END(mTargetMarkerIds.elems[(index <= 7u) ? index : 0u]);
+    GUIAIM_TARGET_MARKER_SAFE_END(mTargetMarkerIdNow);
 }
 
-__attribute__((weak)) void cpLockOnTargetManager::endAll() {
-    DDON_STUB("cpLockOnTargetManager::endAll")
-    /* stub */
+void cpLockOnTargetManager::endAll() {
+    mPtrs.elems[0].mpPtr = nullptr;
+    GUIAIM_TARGET_MARKER_SAFE_END(mTargetMarkerIds.elems[0]);
+    mPtrs.elems[1].mpPtr = nullptr;
+    GUIAIM_TARGET_MARKER_SAFE_END(mTargetMarkerIds.elems[1]);
+    mPtrs.elems[2].mpPtr = nullptr;
+    GUIAIM_TARGET_MARKER_SAFE_END(mTargetMarkerIds.elems[2]);
+    mPtrs.elems[3].mpPtr = nullptr;
+    GUIAIM_TARGET_MARKER_SAFE_END(mTargetMarkerIds.elems[3]);
+    mPtrs.elems[4].mpPtr = nullptr;
+    GUIAIM_TARGET_MARKER_SAFE_END(mTargetMarkerIds.elems[4]);
+    mPtrs.elems[5].mpPtr = nullptr;
+    GUIAIM_TARGET_MARKER_SAFE_END(mTargetMarkerIds.elems[5]);
+    mPtrs.elems[6].mpPtr = nullptr;
+    GUIAIM_TARGET_MARKER_SAFE_END(mTargetMarkerIds.elems[6]);
+    mPtrs.elems[7].mpPtr = nullptr;
+    GUIAIM_TARGET_MARKER_SAFE_END(mTargetMarkerIds.elems[7]);
+    mNextIndex = 0;
+    GUIAIM_TARGET_MARKER_SAFE_END(mTargetMarkerIdNow);
+    mIsInit = false;
 }
 
 __attribute__((weak)) u32 cpLockOnTargetManager::getLockNum() const {
@@ -166,8 +234,7 @@ inline cpLockOnTargetManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_
 
 cpLockOnTargetManager::MyDTI cpLockOnTargetManager::DTI("cpLockOnTargetManager", &::cpComponent::DTI, 304ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cpLockOnTargetManager::MyDTI::newInstance() const {
-    DDON_STUB("cpLockOnTargetManager::MyDTI::newInstance")
-    return nullptr;
+MtObject* cpLockOnTargetManager::MyDTI::newInstance() const {
+    return new (16u) cpLockOnTargetManager;
 }
 

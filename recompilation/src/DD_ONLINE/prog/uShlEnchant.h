@@ -173,6 +173,10 @@ inline s32 cShlParamEnchant::getCustomSkillId() const {
     return this->mCustomSkillNo;
 }
 
+inline f32 cShlParamEnchant::getKillDistance() const {
+    return this->mKillDistance;
+}
+
 inline void* uShlEnchant::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -184,6 +188,42 @@ inline uShlEnchant::uShlEnchant() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "uHuman.h"
+
+__attribute__((used)) inline void cShlParamEnchant::copy(const cShlParamBase* pParamBase) {
+    cShlParamBase::copy(pParamBase);
+    const cShlParamEnchant* pParam = static_cast<const cShlParamEnchant*>(pParamBase);
+    mElementType = pParam->mElementType;
+    mEnchantTime = pParam->mEnchantTime;
+    mEnchantRate = pParam->mEnchantRate;
+    mAilmentDamage = pParam->mAilmentDamage;
+    mEnchantIntervalTime = pParam->mEnchantIntervalTime;
+    mCustomSkillNo = pParam->mCustomSkillNo;
+    for (u32 i = 0; i < 10; ++i) {
+        mEnchantExtendTime[i] = pParam->mEnchantExtendTime[i];
+        mEnchantExtendRate[i] = pParam->mEnchantExtendRate[i];
+    }
+    mKillDistance = pParam->mKillDistance;
+}
+
+inline void uShlEnchant::storeCustomSkillLevel() {
+    const cShlParamEnchant* pParam = getShlParam();
+    if (pParam == nullptr) {
+        return;
+    }
+    s32 skill_id = pParam->getCustomSkillId();
+    if (skill_id < 0 || skill_id > nHuman::CUSTOM_SKILL_ID_20) {
+        return;
+    }
+    if (!mpOwner->isHuman()) {
+        return;
+    }
+    uHuman* pHuman = static_cast<uHuman*>(mpOwner);
+    if (pHuman == nullptr) {
+        return;
+    }
+    mOwnerCustomSkillLv = pHuman->getCustomSkillLv(static_cast<nHuman::CUSTOM_SKILL_ENUM>(skill_id));
+}
 
 inline void* cShlParamEnchant::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cShlParamEnchant::DTI)->memAlloc(sz, align, ::cShlParamEnchant::DTI.::MtDTI::getID());

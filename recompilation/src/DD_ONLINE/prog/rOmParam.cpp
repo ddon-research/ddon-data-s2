@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "rOmParam.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -15,6 +16,9 @@
 #include "../../MT/MtString.h"
 #include "cResPath.h"
 #include "../../generated/shared/nDDOIO.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rCaughtInfoParam.h"
 #include "../../XFramework/rCollision.h"
 #include "../../XFramework/rDeformWeightMap.h"
@@ -38,7 +42,7 @@ const MtDTI& cOmParam::getDTI() const {
     return cOmParam::DTI;
 }
 
-__attribute__((weak)) void cOmParam::createProperty(MtPropertyList& s) {
+void cOmParam::createProperty(MtPropertyList& s) {
 }
 
 u32 cOmParam::getOmUnitID() const {
@@ -69,7 +73,7 @@ inline cOmParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 i
 
 cOmParam::MyDTI cOmParam::DTI("cOmParam", &::MtObject::DTI, 416ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cOmParam::MyDTI::newInstance() const {
+MtObject* cOmParam::MyDTI::newInstance() const {
     return new (16u) cOmParam;
 }
 
@@ -94,7 +98,7 @@ bool rOmParam::load(MtStream& in) {
     return loadData(r);
 }
 
-__attribute__((weak)) bool rOmParam::loadData(MtDataReader& in) {
+bool rOmParam::loadData(MtDataReader& in) {
     u32 magic = in.readU32();
     u32 version = in.readU16();
     if (magic != mMagic || version != cOmParam::DATA_VERSION) {
@@ -113,7 +117,7 @@ __attribute__((weak)) bool rOmParam::loadData(MtDataReader& in) {
     return ret;
 }
 
-__attribute__((weak)) bool rOmParam::save(MtStream& out) {
+bool rOmParam::save(MtStream& out) {
     MtDataWriter w(out, MtDataWriter::DEFAULT_BUFFERSIZE, MtDataWriter::DEFAULT_LABELSIZE);
     return saveData(w);
 }
@@ -182,7 +186,7 @@ bool rOmParam::loadData(MtDataReader& in, cOmParam* pData) {
     return true;
 }
 
-__attribute__((weak)) bool rOmParam::saveData(MtDataWriter& out, cOmParam* pData) {
+bool rOmParam::saveData(MtDataWriter& out, cOmParam* pData) {
     nDDOIO::writeData(out, pData->mOmID);
     nDDOIO::writeData(out, pData->mrModel);
     nDDOIO::writeData(out, pData->mrObjCollision);

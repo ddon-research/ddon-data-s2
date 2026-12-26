@@ -437,6 +437,13 @@ inline uGUIPSStore::cHistoryListInfo::~cHistoryListInfo() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline uGUIPSStore::cHistoryListInfo::cHistoryListInfo() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f), mDate(0) {
+}
+
+inline void* uGUIPSStore::cHistoryListInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIPSStore::cHistoryListInfo::DTI)->memAlloc(sz, align, ::uGUIPSStore::cHistoryListInfo::DTI.::MtDTI::getID());
+}
+
 inline MtAllocator* uGUIPSStore::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIPSStore::DTI);
 }
@@ -467,4 +474,8 @@ inline void* uGUIPSStore::cStationListInfo::operator new(size_t sz, u32 align) {
 
 inline void uGUIPSStore::cStationListInfo::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIPSStore::cStationListInfo::DTI)->memFree(p_addr);
+}
+
+inline void uGUIPSStore::cHistoryListInfo::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uGUIPSStore::cHistoryListInfo::DTI)->memFree(p_addr);
 }

@@ -17,7 +17,7 @@ void* cCaplinkObject::operator new[](size_t sz, u32 align) {
     return cCaplinkObject::getAllocator()->memAlloc(sz, align, cCaplinkObject::DTI.getID());
 }
 
-__attribute__((weak)) void cCaplinkObject::operator delete(void* p_addr) {
+void cCaplinkObject::operator delete(void* p_addr) {
     cCaplinkObject::getAllocator()->memFree(p_addr);
 }
 
@@ -29,7 +29,7 @@ MtUI* cCaplinkObject::createUI(MtProperty& prop) {
     return nullptr;
 }
 
-__attribute__((weak)) void cCaplinkObject::createProperty(MtPropertyList& s) {
+void cCaplinkObject::createProperty(MtPropertyList& s) {
 }
 
 inline cCaplinkObject::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

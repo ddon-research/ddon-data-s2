@@ -1,10 +1,10 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "sArea.h"
 #include "../MT/MtDTI.h"
 #include "../MT/MtMemoryAllocator.h"
 #include "../MT/MtObject.h"
-#include "../MT/MtProfiler.h"
 #include "../MT/MtProperty.h"
 #include "../MT/MtPropertyList.h"
 #include "cArea.h"
@@ -18,28 +18,95 @@ const MtDTI& sArea::getDTI() const {
 }
 
 sArea::sArea() {
-    DDON_STUB("sArea::sArea")
-    /* stub */
+    mpInstance = this;
+    mAreaNum = 0;
+    mAreaPt = 0;
+    mpJumpArea = nullptr;
+    memset(mpArea, 0, sizeof(mpArea));
+    AreaInfo* pinfo = getAreaInfo(cArea::DTI);
+    pinfo->mName = "AreaRoot";
+    createAreaInfo(cArea::DTI);
 }
 
 sArea::~sArea() {
-    DDON_STUB("sArea::~sArea")
-    /* stub */
+    for (s32 i = 7; i >= 0; i--) {
+        if (mpArea[i] != nullptr) {
+            mpArea[i]->final();
+            delete mpArea[i];
+            mpArea[i] = nullptr;
+        }
+    }
+    mpInstance = nullptr;
 }
 
-__attribute__((weak)) void sArea::move() {
-    DDON_STUB("sArea::move")
-    /* stub */
+void sArea::move() {
+    s32 i = 0;
+    cArea* v3_4;
+    for (;;) {
+        cArea* v1_0 = mpArea[i];
+        if (v1_0 == nullptr) {
+            break;
+        }
+        if (v1_0->mInit) {
+            v3_4 = v1_0;
+        } else {
+            if (!v1_0->load()) {
+                break;
+            } else {
+                mpArea[i]->init();
+                mpArea[i]->mInit = true;
+                v3_4 = mpArea[i];
+            }
+        }
+        v3_4->move();
+        if ((i + 1) <= 7) {
+            i = i + 1;
+        } else {
+            break;
+        }
+    }
+    const MtDTI* v5_4 = mpJumpArea;
+    if (v5_4 != nullptr) {
+        if (mAreaPt != 0) {
+            if (!mpArea[mAreaPt - 1u]->mInit) {
+                return;
+            }
+        }
+    } else {
+        return;
+    }
+    setupArea(v5_4);
+    mpJumpArea = nullptr;
 }
 
-__attribute__((weak)) void sArea::reload() {
-    DDON_STUB("sArea::reload")
-    /* stub */
+void sArea::reload() {
+    const MtDTI* plist[8];
+    for (u32 i = 0; i < mAreaPt; i++) {
+        plist[i] = &mpArea[i]->getDTI();
+    }
+    for (s32 i = static_cast<s32>(mAreaPt) - 1; i >= 0; i--) {
+        mpArea[i]->final();
+        if (mpArea[i] != nullptr) {
+            delete mpArea[i];
+        }
+        mpArea[i] = nullptr;
+    }
+    for (u32 i = 0; i < mAreaPt; i++) {
+        mpArea[i] = static_cast<cArea*>(plist[i]->newInstance());
+        mpArea[i]->mAreaPt = i;
+    }
 }
 
-__attribute__((weak)) void sArea::reset() {
-    DDON_STUB("sArea::reset")
-    /* stub */
+void sArea::reset() {
+    for (s32 i = 7; i >= 0; i--) {
+        if (mpArea[i] != nullptr) {
+            mpArea[i]->final();
+            delete mpArea[i];
+            mpArea[i] = nullptr;
+        }
+    }
+    mpJumpArea = nullptr;
+    mAreaPt = 0;
 }
 
 void sArea::jump(const MtDTI& dti) {
@@ -51,9 +118,15 @@ void sArea::createMenu(MtPropertyList& s) {
     addMenu(s, &mAreaInfo[0]);
 }
 
-__attribute__((weak)) sArea::AreaInfo* sArea::getAreaInfo(const MtDTI& dti) {
-    DDON_STUB("sArea::getAreaInfo")
-    return nullptr;
+sArea::AreaInfo* sArea::getAreaInfo(const MtDTI& dti) {
+    for (u32 i = 0; i < mAreaNum; i++) {
+        if (mAreaInfo[i].mpDTI == &dti) {
+            return &mAreaInfo[i];
+        }
+    }
+    AreaInfo* parea = &mAreaInfo[mAreaNum++];
+    parea->mpDTI = &dti;
+    return parea;
 }
 
 static auto ddon_emit_0x01b9e7a0 __attribute__((used)) = &sArea::getArea;
@@ -62,7 +135,7 @@ static auto ddon_emit_0x01b9e7c0 __attribute__((used)) = &sArea::getAreaNum;
 
 static auto ddon_emit_0x01b9e7b0 __attribute__((used)) = &sArea::setArea;
 
-__attribute__((weak)) void sArea::setAreaNum(u32) {
+void sArea::setAreaNum(u32) {
 }
 
 void sArea::createProperty(MtPropertyList& s) {
@@ -71,14 +144,72 @@ void sArea::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mAreaPt", &mAreaPt, 1u, 0u);
 }
 
-__attribute__((weak)) void sArea::createAreaInfo(const MtDTI& dti) {
-    DDON_STUB("sArea::createAreaInfo")
-    /* stub */
+void sArea::createAreaInfo(const MtDTI& dti) {
+    const MtDTI* pdti = dti.mpChild;
+    while (pdti != nullptr) {
+        if ((pdti->mAttr & MtDTI::ATTR_ABSTRACT) == 0) {
+            AreaInfo* pinfo = getAreaInfo(*pdti);
+            cArea* parea = static_cast<cArea*>(pdti->newInstance());
+            pinfo->mpDTI = pdti;
+            pinfo->mName = parea->getName();
+            AreaInfo* pparent = getAreaInfo(parea->getParentType());
+            AreaInfo* pbase = pparent->mpChild;
+            if (pbase != nullptr) {
+                while (pbase->mpNext != nullptr) {
+                    pbase = pbase->mpNext;
+                }
+                pbase->mpNext = pinfo;
+                pinfo->mpPrev = pbase;
+                pinfo->mpParent = pbase->mpParent;
+            } else {
+                pparent->mpChild = pinfo;
+                pinfo->mpParent = pparent;
+            }
+            delete parea;
+        }
+        createAreaInfo(*pdti);
+        pdti = pdti->mpNext;
+    }
 }
 
-__attribute__((weak)) void sArea::setupArea(const MtDTI* pdti) {
-    DDON_STUB("sArea::setupArea")
-    /* stub */
+void sArea::setupArea(const MtDTI* pdti) {
+    AreaInfo* pinfo = getAreaInfo(*pdti);
+    AreaInfo* plist[8];
+    s32 num = -1;
+    AreaInfo* pi = pinfo;
+    while (pi != nullptr) {
+        num++;
+        pi = pi->mpParent;
+    }
+    s32 n = num;
+    pi = pinfo;
+    for (; pi != nullptr; n--) {
+        plist[n - 1] = pi;
+        if (n == 1) {
+            break;
+        }
+        pi = pi->mpParent;
+    }
+    s32 pt = 0;
+    for (s32 i = 0; i < static_cast<s32>(mAreaPt) && i < num; i++) {
+        if (mpArea[i]->getDTI() != *plist[i]->mpDTI) {
+            break;
+        }
+        pt++;
+    }
+    if (pt != 0 && num == static_cast<s32>(mAreaPt) && pt == static_cast<s32>(mAreaPt)) {
+        pt--;
+    }
+    for (s32 i = mAreaPt; i > pt; i--) {
+        mpArea[i - 1]->final();
+        delete mpArea[i - 1];
+        mpArea[i - 1] = nullptr;
+    }
+    for (s32 i = pt; i < num; i++) {
+        mpArea[i] = static_cast<cArea*>(plist[i]->mpDTI->newInstance());
+        mpArea[i]->mAreaPt = i;
+    }
+    mAreaPt = num;
 }
 
 __attribute__((weak)) void sArea::addMenu(MtPropertyList& s, sArea::AreaInfo* pinfo) {
@@ -86,26 +217,30 @@ __attribute__((weak)) void sArea::addMenu(MtPropertyList& s, sArea::AreaInfo* pi
     /* stub */
 }
 
-inline sArea::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sArea::MyDTI sArea::DTI("sArea", &::cSystem::DTI, 28776ul, 0u, 0u);
-
 sArea* sArea::mpInstance;
 
-__attribute__((weak)) MtObject* sArea::MyDTI::newInstance() const {
-    DDON_STUB("sArea::MyDTI::newInstance")
-    return nullptr;
+MtObject* sArea::MyDTI::newInstance() const {
+    return new (16u) sArea;
 }
 
 const MtDTI& sArea::AreaInfo::getDTI() const {
     return sArea::AreaInfo::DTI;
 }
 
+MtObject* sArea::AreaInfo::MyDTI::newInstance() const {
+    return new (16u) sArea::AreaInfo;
+}
+
 inline sArea::AreaInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 sArea::AreaInfo::MyDTI sArea::AreaInfo::DTI("sArea::AreaInfo", &::MtObject::DTI, 56ul, 0u, 0u);
 
-MtObject* sArea::AreaInfo::MyDTI::newInstance() const {
-    return new (16u) sArea::AreaInfo;
+inline sArea::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sArea::MyDTI sArea::DTI("sArea", &::cSystem::DTI, 28776ul, 0u, 0u);
+
+inline void* sArea::operator new(size_t sz, u32 align) {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::sArea::DTI)->memAlloc(sz, align, ::sArea::DTI.::MtDTI::mID);
 }
 

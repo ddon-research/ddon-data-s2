@@ -1,14 +1,17 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uGUIQueueAnnounceLvUp.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtString.h"
+#include "../../XFramework/cGUIInstance.h"
 #include "../../XFramework/cGUIObject.h"
-#include "cGUIUtility.h"
 #include "../../XFramework/cResource.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/sGUI.h"
@@ -29,8 +32,19 @@ void* uGUIQueueAnnounceLvUp::operator new(size_t sz, u32 align) {
 }
 
 uGUIQueueAnnounceLvUp::uGUIQueueAnnounceLvUp() {
-    DDON_STUB("uGUIQueueAnnounceLvUp::uGUIQueueAnnounceLvUp")
-    /* stub */
+    mFadeCount = 0.0f;
+    mLevelName.mStr[0] = 0;
+    mCraftRank = 0;
+    mLevelName.mLength = 0;
+    mpOBJ_msg_joblv_symbol00 = nullptr;
+    mpOBJ_msg_joblv_craft = nullptr;
+    mpOBJ_msg_joblv_m_lvup = nullptr;
+    mpINST_msg_joblv = nullptr;
+    mpINST_Null = nullptr;
+    mpGUIRes = nullptr;
+    mFadeCountChk = 3.0f;
+    mEndType = 0;
+    setArcTag(rArchiveListArray::convTagId("uGUIQueueAnnounceLvUp"), 0u, false);
 }
 
 uGUIQueueAnnounceLvUp::~uGUIQueueAnnounceLvUp() {
@@ -48,9 +62,45 @@ bool uGUIQueueAnnounceLvUp::loadResource() {
     return true;
 }
 
-__attribute__((weak)) void uGUIQueueAnnounceLvUp::setup() {
-    DDON_STUB("uGUIQueueAnnounceLvUp::setup")
-    /* stub */
+void uGUIQueueAnnounceLvUp::setup() {
+    this->uGUIBase::setup();
+    if (!mIsEndLoadResource) {
+        return;
+    }
+    setPriority(static_cast<sGUIExt*>(sGUI::getInstance())->issuePriority(7u), true);
+    setPlay(true);
+    setChangeFlowVariable(2u, false);
+    mpINST_Null = static_cast<cGUIInstNull*>(getInstance(5u, false));
+    cGUIInstance* t0 = getInstance(2u, false);
+    mpINST_msg_joblv = static_cast<cGUIInstAnimation*>(t0);
+    mpOBJ_msg_joblv_m_lvup = static_cast<cGUIObjMessage*>(getObjectFromId(t0, 2u));
+    mpOBJ_msg_joblv_craft = static_cast<cGUIObjTexture*>(getObjectFromId(static_cast<cGUIInstance*>(mpINST_msg_joblv), 19u));
+    mpOBJ_msg_joblv_symbol00 = static_cast<cGUIObjTexture*>(getObjectFromId(static_cast<cGUIInstance*>(mpINST_msg_joblv), 23u));
+    if (mState == STATE_JOB_LVUP) {
+        mLevelName.format("%d", mNumber);
+        setObjectMessage(static_cast<cGUIObject*>(mpOBJ_msg_joblv_m_lvup), &mLevelName.mStr[0], 0u, false);
+        static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 451u);
+        STATE t2 = mState;
+        if (mpOBJ_msg_joblv_craft != nullptr) {
+            mpOBJ_msg_joblv_craft->setVisible(t2 != STATE_JOB_LVUP);
+        }
+        if (mpOBJ_msg_joblv_symbol00 != nullptr) {
+            mpOBJ_msg_joblv_symbol00->setVisible(t2 == STATE_JOB_LVUP);
+        }
+        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIQueueAnnounceLvUp::updateInit);
+    } else {
+        mLevelName.format("%d", mCraftRank);
+        setObjectMessage(static_cast<cGUIObject*>(mpOBJ_msg_joblv_m_lvup), &mLevelName.mStr[0], 0u, false);
+        static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(1u, 3u);
+        STATE t2 = mState;
+        if (mpOBJ_msg_joblv_craft != nullptr) {
+            mpOBJ_msg_joblv_craft->setVisible(t2 != STATE_JOB_LVUP);
+        }
+        if (mpOBJ_msg_joblv_symbol00 != nullptr) {
+            mpOBJ_msg_joblv_symbol00->setVisible(t2 == STATE_JOB_LVUP);
+        }
+        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIQueueAnnounceLvUp::updateInit);
+    }
 }
 
 void uGUIQueueAnnounceLvUp::kill() {
@@ -63,7 +113,6 @@ void uGUIQueueAnnounceLvUp::kill() {
 }
 
 void uGUIQueueAnnounceLvUp::updateInit() {
-    // Approximate from the ELF
     if (mpINST_msg_joblv != nullptr) {
         setSequenceId(mpINST_msg_joblv, 2u, true);
         STATE t0 = mState;
@@ -87,7 +136,6 @@ void uGUIQueueAnnounceLvUp::updateInit() {
 }
 
 void uGUIQueueAnnounceLvUp::updateIn() {
-    // Approximate from the ELF
     if (!mIsFlowEnd) {
         return;
     }
@@ -114,7 +162,6 @@ void uGUIQueueAnnounceLvUp::updateIn() {
 }
 
 void uGUIQueueAnnounceLvUp::updateWait() {
-    // Approximate from the ELF
     mFadeCount = mFadeCount + (sMain::getInstance()->mDeltaTime / sMain::getInstance()->mFps);
     if (mFadeCountChk > mFadeCount) {
     } else {
@@ -158,8 +205,7 @@ inline uGUIQueueAnnounceLvUp::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_
 
 uGUIQueueAnnounceLvUp::MyDTI uGUIQueueAnnounceLvUp::DTI("uGUIQueueAnnounceLvUp", &::uGUIBase::DTI, 2896ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIQueueAnnounceLvUp::MyDTI::newInstance() const {
-    DDON_STUB("uGUIQueueAnnounceLvUp::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIQueueAnnounceLvUp::MyDTI::newInstance() const {
+    return new (16u) uGUIQueueAnnounceLvUp;
 }
 

@@ -30,12 +30,17 @@ class MtUI;
 class MtVector3;
 class cAIGraph;
 class cAIQuadTree;
+class cAISvOpenField;
+class rAIWayPoint;
+class rAIWayPointGraph;
 class rNavigationMesh;
 class sAIExt;
 
 // Declarations
 class cAISvNavPathFinding;
 class cAISvPathFinding;
+class cAISvWayPathFinding;
+class cAISvWayPointGraph;
 
 // Type aliases from DWARF
 using MT_CHAR = char;
@@ -50,6 +55,7 @@ using u8 = unsigned char;
 
 class cAISvPathFinding : public cAIService
 {
+    friend class cAISvOpenField;
     friend class sAIExt;
 public:
     enum BOOLEAN
@@ -243,6 +249,203 @@ public:
     static MyDTI DTI;
 };
 
+class cAISvWayPathFinding : public cAISvPathFinding
+{
+    friend class cAISvOpenField;
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    cAISvWayPathFinding();
+    virtual ~cAISvWayPathFinding();
+    virtual void reset();  // vtable slot 6
+    virtual void createProperty(MtPropertyList& s);  // vtable slot 4
+    virtual MtUI* createUI(MtProperty& prop);  // vtable slot 2
+    static cAISvWayPathFinding* getInstance();
+    static cAISvWayPathFinding* getInstance(MT_CTSTR);
+    void setWayPoint(rAIWayPoint* _pWayPoint);
+    void removeWayPoint();
+    bool isWayPoint();
+    MtGeometry* getGeometry(u32 index);
+    MtGeometry* getGeometry(cAIGraph::Node* pNode);
+    void setSearchDistance(f32);
+    void getPluralNode(bool useWorldOffset, const MtVector3& pos, u32 num, MtArray* pArray, u32 attr, u32 index, u32 boolean, u32 exception);
+    void setLinkToEdge(bool useWorldOffset, const MtSphere& sphere, bool f, const MtMatrix& mat);
+    void setLinkToEdge(bool useWorldOffset, const MtCapsule& capsule, bool f, const MtMatrix& mat);
+    void setLinkToEdge(bool useWorldOffset, const MtAABB& aabb, bool f, const MtMatrix& mat);
+    void setLinkToEdge(bool useWorldOffset, const MtOBB& obb, bool f, const MtMatrix& mat);
+    void setNumberOfLimitNode(u32 num);
+protected:
+    virtual cAIGraph::Node* getNodeCore(bool useWorldOffset, const MtVector3& pos, bool f, f32 low, f32 high, u32 attr, u32 index, u32 boolean, u32 exception);  // vtable slot 12
+    virtual void getNodeToAABB(MtArray& a, const MtAABB& aabb, bool useWorldOffset);  // vtable slot 13
+    void setTree(cAIQuadTree* pTree);
+    virtual bool intersectNode(cAIGraph::Node* pNode, const MtSphere& s, bool useWorldOffset);  // vtable slot 14
+    virtual bool intersectNode(cAIGraph::Node* pNode, const MtCapsule& c, bool useWorldOffset);  // vtable slot 15
+    virtual bool intersectNode(cAIGraph::Node* pNode, const MtAABB& a, bool useWorldOffset);  // vtable slot 16
+    virtual bool intersectNode(cAIGraph::Node* pNode, const MtOBB& o, bool useWorldOffset);  // vtable slot 17
+protected:
+    bool mPointEnable;  // offset: 0xa0
+    f32 mDistance;  // offset: 0xa4
+    u32 mGetNodeNum;  // offset: 0xa8
+public:
+    static MyDTI DTI;
+    static const u32 SEARCH_COUNT = 3;
+};
+
+class cAISvWayPointGraph : public cAISvPathFinding
+{
+public:
+    enum GET_NODE_ATTR
+    {
+        GET_NODE_HIGH = 0,
+        GET_NODE_LOW = 1,
+        GET_NODE_HIGH_AND_LOW = 2,
+    };
+public:
+    class MyDTI;
+    class LowNode;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    class LowNode : public cAISvPathFinding::Node
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        LowNode();
+        virtual ~LowNode();
+    public:
+        u16 mParentLink;  // offset: 0x60
+        u16 mGraphIndex;  // offset: 0x62
+        static MyDTI DTI;
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    cAISvWayPointGraph();
+    virtual ~cAISvWayPointGraph();
+    virtual void reset();  // vtable slot 6
+    virtual void createProperty(MtPropertyList& s);  // vtable slot 4
+    virtual MtUI* createUI(MtProperty& prop);  // vtable slot 2
+    static cAISvWayPointGraph* getInstance();
+    static cAISvWayPointGraph* getInstance(MT_CTSTR);
+    void setWayPointGraph(rAIWayPointGraph* _pWayGraph);
+    void setWayPointGraph(rAIWayPoint* _pWayPoint);
+    void removeWayPointGraph();
+    bool isWayPoint();
+    cAISvPathFinding::Node* getHighNode(const MtVector3& pos, bool useWorldOffset);
+    cAISvPathFinding::Node* getHighNode(const MtVector3& pos, u32 index, bool useWorldOffset);
+    cAIGraph::Node* getHighGraph(const MtVector3& pos, bool useWorldOffset);
+    cAIGraph::Node* getHighGraph(const MtVector3& pos, u32 index, bool useWorldOffset);
+    cAISvPathFinding::Node* getLowNode(const MtVector3& pos, bool useWorldOffset);
+    cAISvPathFinding::Node* getLowNode(bool useWorldOffset, cAIGraph::Node* pHigh, const MtVector3& pos, s32* lIndex);
+    cAISvPathFinding::Node* getLowNode(bool useWorldOffset, cAISvPathFinding::Node* pHigh, const MtVector3& pos, s32* lIndex);
+    cAISvPathFinding::Node* getLowNode(cAIGraph::Node* pHigh, u32 hIndex, u32 lIndex);
+    cAISvPathFinding::Node* getLowNode(cAISvPathFinding::Node* pHigh, u32 hIndex, u32 lIndex);
+    cAISvPathFinding::Node* getLowNode(u32 lIndex, u32 index);
+    cAIGraph::Node* getLowGraph(const MtVector3& pos, bool useWorldOffset);
+    cAIGraph::Node* getLowGraph(bool useWorldOffset, cAIGraph::Node* pHigh, const MtVector3& pos, s32* lIndex);
+    cAIGraph::Node* getLowGraph(bool useWorldOffset, cAISvPathFinding::Node* pHigh, const MtVector3& pos, s32* lIndex);
+    cAIGraph::Node* getLowGraph(cAIGraph::Node* pHigh, u32 hIndex, u32 lIndex);
+    cAIGraph::Node* getLowGraph(cAISvPathFinding::Node* pHigh, u32 hIndex, u32 lIndex);
+    cAIGraph::Node* getLowGraph(u32 lIndex, u32 index);
+    u32 getNumberOfHighLink(cAISvPathFinding::Node*);
+    u32 getNumberOfHighLink(cAIGraph::Node*);
+    u32 getNumberOfLowLink(cAISvPathFinding::Node* pHigh, u32 hIndex);
+    u32 getNumberOfLowLink(cAIGraph::Node* pHigh, u32 hIndex);
+    void getLowNodeArea(u32 index, u32& s, u32& e);
+    void setSearchDistance(f32);
+    MtGeometry* getGeometry(u32 index);
+    MtGeometry* getGeometry(cAIGraph::Node* pNode);
+    cAISvPathFinding::Link* getHighToLowLink(cAISvPathFinding::Node* pNode);
+    u32 getHighToLowLinkAttribute(cAISvPathFinding::Node* pNode, u32 index);
+    virtual bool AreaFunc(MtObject* adr1, u32& num, u32& index, f32& cost, u32& param, bool f);  // vtable slot 11
+protected:
+    virtual cAIGraph::Node* getNodeCore(bool useWorldOffset, const MtVector3& pos, bool f, f32 low, f32 high, u32 attr, u32 index, u32 boolean, u32 exception);  // vtable slot 12
+    virtual void getNodeToAABB(MtArray& a, const MtAABB& aabb, bool useWorldOffset);  // vtable slot 13
+    cAIGraph::Node* getNodeCore(bool useWorldOffset, const MtVector3& pos, u32 index, bool f);
+    cAIGraph::Node* getLowTableData(bool useWorldOffset, const MtVector3& pos, s32 index);
+    cAIGraph::Node* getLowTableData(s32 index, s32 offset);
+    virtual bool intersectNode(cAIGraph::Node* pNode, const MtSphere& s, bool useWorldOffset);  // vtable slot 14
+    virtual bool intersectNode(cAIGraph::Node* pNode, const MtCapsule& c, bool useWorldOffset);  // vtable slot 15
+    virtual bool intersectNode(cAIGraph::Node* pNode, const MtAABB& a, bool useWorldOffset);  // vtable slot 16
+    virtual bool intersectNode(cAIGraph::Node* pNode, const MtOBB& o, bool useWorldOffset);  // vtable slot 17
+    void setHashLowNode(u32 size);
+    void setIndexTable(u32 size);
+    void setHashLowAttribute(u32 size);
+    void setHashLowLinkAttribute(u32 size);
+    void setTree(cAIQuadTree* pTree);
+protected:
+    bool mPointEnable;  // offset: 0xa0
+    u8 mEditAttribute;  // offset: 0xa1
+    u32* mpIndexTable;  // offset: 0xa8
+    u32 mNumberOfGraph;  // offset: 0xb0
+    u32* mpLowAttribute;  // offset: 0xb8
+    u32 mNumberOfLowAttribute;  // offset: 0xc0
+    u32* mpLowLinkAttribute;  // offset: 0xc8
+    u32 mNumberOfLowLinkAttribute;  // offset: 0xd0
+    f32 mDistance;  // offset: 0xd4
+    LowNode* mpLow;  // offset: 0xd8
+public:
+    static MyDTI DTI;
+    static const u32 SEARCH_COUNT = 5;
+};
+
 class cAISvNavPathFinding : public cAISvPathFinding
 {
 public:
@@ -416,6 +619,24 @@ inline void* cAISvNavPathFinding::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline cAISvNavPathFinding::cAISvNavPathFinding() {
+    this->mNumberOfVertex = 0;
+    this->mNumberOfCell = 0;
+    this->::cAISvPathFinding::mpTree = nullptr;
+    this->mMeshEnable = false;
+    this->mAroundOffset = 0.0f;
+    this->mpNavCell = nullptr;
+    this->mpVertex = nullptr;
+    this->mpPortal = nullptr;
+    this->mpVertexIndex = nullptr;
+    this->mpArea = nullptr;
+    this->mAroundLimitSq = 3.4028235e38f;
+    this->mpWallDistance = nullptr;
+    this->mpNearWall = nullptr;
+    this->::cAISvPathFinding::mOver = 70.0f;
+    this->::cAISvPathFinding::mUnder = 3.4028235e38f;
+}
+
 inline bool cAISvNavPathFinding::isNavigationMesh() {
     return this->mMeshEnable;
 }
@@ -454,9 +675,125 @@ inline void* cAISvPathFinding::Node::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline void* cAISvWayPathFinding::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline cAISvWayPathFinding::cAISvWayPathFinding() {
+    this->::cAISvPathFinding::mpTree = nullptr;
+    this->mPointEnable = false;
+    this->mDistance = 200.0f;
+    this->::cAISvPathFinding::mOver = 3.4028235e38f;
+    this->::cAISvPathFinding::mUnder = 3.4028235e38f;
+    this->mGetNodeNum = 6;
+}
+
+inline void* cAISvWayPointGraph::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline cAISvWayPointGraph::cAISvWayPointGraph() {
+    this->::cAISvPathFinding::mpTree = nullptr;
+    this->mpLow = nullptr;
+    this->mpIndexTable = nullptr;
+    this->mpLowAttribute = nullptr;
+    this->mpLowLinkAttribute = nullptr;
+    this->mNumberOfGraph = 0;
+    this->mNumberOfLowAttribute = 0;
+    this->mNumberOfLowLinkAttribute = 0;
+    this->mPointEnable = false;
+    this->mDistance = 200.0f;
+    this->mEditAttribute = 0;
+    this->::cAISvPathFinding::mOver = 3.4028235e38f;
+    this->::cAISvPathFinding::mUnder = 3.4028235e38f;
+}
+
+inline void* cAISvWayPointGraph::LowNode::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline cAISvNavPathFinding::navCell* cAISvNavPathFinding::getNavCell(u32 index) {
+    if (index <= mNumberOfCell) {
+        return &mpNavCell[index];
+    }
+    return nullptr;
+}
+
+inline cAIGraph::Node* cAISvNavPathFinding::getNode(bool useWorldOffset, const MtVector3& pos, bool f) {
+    // unproven
+    return getNodeCore(useWorldOffset, pos, f, mUnder, mOver, 0, 0, 0, 0);
+}
+
+inline MtVector3 cAISvNavPathFinding::getVertex(u32 index) {
+    if (index <= mNumberOfVertex) {
+        return mpVertex[index];
+    }
+    return MtVector3::Zero;
+}
+
+inline MtMatrix cAISvPathFinding::getMatrix() {
+    // unproven
+    return (mNumberOfMatrix != 0) ? mpMatrix[0] : MtMatrix::Identity;
+}
+
+inline cAIGraph::Node* cAISvPathFinding::getNode(bool useWorldOffset, const MtVector3& pos, bool f) {
+    return getNodeCore(useWorldOffset, pos, f, mUnder, mOver, 0, 0, 0, 0);
+}
+
+inline cAIGraph::Node* cAISvPathFinding::getNodeToIndex(u32 index) {
+    if (mpGraph != nullptr) {
+        return mpGraph->getNode(index);
+    }
+    return nullptr;
+}
+
+inline u32 cAISvPathFinding::getNumberOfArea() {
+    if (mpGraph != nullptr) {
+        return mpGraph->getNumberOfArea();
+    }
+    return 0;
+}
+
+inline u32 cAISvPathFinding::getNumberOfNode() {
+    if (mpGraph != nullptr) {
+        return mpGraph->getNumberOfNode();
+    }
+    return 0;
+}
+
+inline MtAABB cAISvPathFinding::getRegion() {
+    return mpTree->getRegion();
+}
+
+inline cAIGraph::Area* cAISvPathFinding::getRootArea() {
+    if (mpGraph != nullptr) {
+        return mpGraph->getArea(0);
+    }
+    return nullptr;
+}
+
+inline MtVector3 cAISvPathFinding::getWorldOffset() {
+    // unproven
+    return mWorldOffset;
+}
+
+inline bool cAISvPathFinding::isEnableWorldOffset() {
+    // unproven
+    return mEnableWorldOffset;
+}
+
+inline bool cAISvPathFinding::isMovement() {
+    // unproven
+    return mMovement;
+}
+
+inline void* cAISvNavPathFinding::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cAISvNavPathFinding::DTI)->memAlloc(sz, align, ::cAISvNavPathFinding::DTI.::MtDTI::mID);
+}
 
 inline void cAISvNavPathFinding::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cAISvNavPathFinding::DTI)->memFree(p_addr);
@@ -474,6 +811,10 @@ inline void* cAISvNavPathFinding::NavArea::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cAISvNavPathFinding::NavArea::DTI)->memAlloc(sz, align, ::cAISvNavPathFinding::NavArea::DTI.::MtDTI::mID);
 }
 
+inline void cAISvNavPathFinding::NavArea::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cAISvNavPathFinding::NavArea::DTI)->memFree(p_addr);
+}
+
 inline void cAISvPathFinding::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cAISvPathFinding::DTI)->memFree(p_addr);
 }
@@ -484,4 +825,24 @@ inline void* cAISvPathFinding::Node::operator new(size_t sz, u32 align) {
 
 inline void cAISvPathFinding::Node::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cAISvPathFinding::Node::DTI)->memFree(p_addr);
+}
+
+inline void* cAISvWayPathFinding::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cAISvWayPathFinding::DTI)->memAlloc(sz, align, ::cAISvWayPathFinding::DTI.::MtDTI::mID);
+}
+
+inline void cAISvWayPathFinding::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cAISvWayPathFinding::DTI)->memFree(p_addr);
+}
+
+inline void* cAISvWayPointGraph::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cAISvWayPointGraph::DTI)->memAlloc(sz, align, ::cAISvWayPointGraph::DTI.::MtDTI::mID);
+}
+
+inline void cAISvWayPointGraph::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cAISvWayPointGraph::DTI)->memFree(p_addr);
+}
+
+inline void cAISvWayPointGraph::LowNode::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cAISvWayPointGraph::LowNode::DTI)->memFree(p_addr);
 }

@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uResetFlag.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtObject.h"

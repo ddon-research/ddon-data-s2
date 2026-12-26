@@ -112,6 +112,38 @@ inline rShaderCache::rShaderCache() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline nDraw::SHADER_CODE* rShaderCache::getCSCode() const {
+    return mpHeader->cs.codesize != 0 ? &mpHeader->cs : nullptr;
+}
+
+inline nDraw::SHADER_CODE* rShaderCache::getDSCode() const {
+    return mpHeader->ds.codesize != 0 ? &mpHeader->ds : nullptr;
+}
+
+inline nDraw::SHADER_CODE* rShaderCache::getGSCode() const {
+    return mpHeader->gs.codesize != 0 ? &mpHeader->gs : nullptr;
+}
+
+inline nDraw::SHADER_CODE* rShaderCache::getHSCode() const {
+    return mpHeader->hs.codesize != 0 ? &mpHeader->hs : nullptr;
+}
+
+inline u64 rShaderCache::getID() const {
+    return mpHeader->id;
+}
+
+inline nDraw::SHADER_INPUT* rShaderCache::getInput() const {
+    return &mpHeader->ia;
+}
+
+inline nDraw::SHADER_CODE* rShaderCache::getPSCode() const {
+    return mpHeader->ps.codesize != 0 ? &mpHeader->ps : nullptr;
+}
+
+inline nDraw::SHADER_CODE* rShaderCache::getVSCode() const {
+    return mpHeader->vs.codesize != 0 ? &mpHeader->vs : nullptr;
+}
+
 inline void* rShaderCache::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rShaderCache::DTI)->memAlloc(sz, align, ::rShaderCache::DTI.::MtDTI::mID);
 }

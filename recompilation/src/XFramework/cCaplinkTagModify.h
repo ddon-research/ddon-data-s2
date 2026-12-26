@@ -105,6 +105,14 @@ inline nCaplink::TagModifyReqCtx::TagModifyReqCtx() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline nCaplink::TagModifyReqCtx::JsonParser::JsonParser() {
+    // unproven
+}
+
+inline void nCaplink::TagModifyReqCtx::JsonParser::setParent(nCaplink::TagModifyReqCtx* parent) {
+    mpParent = parent;
+}
+
 inline void nCaplink::TagModifyReqCtx::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCaplink::TagModifyReqCtx::DTI)->memFree(p_addr);
 }

@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIShopBuy.h"
 #include "Protocol/PacketData/Common.h"
 #include "Protocol/PacketData/Item.h"
@@ -19,7 +20,10 @@
 #include "cItemParam.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
 #include "nGUIItem.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -44,8 +48,16 @@ void* uGUIShopBuy::operator new(size_t sz, u32 align) {
     return uGUIShopBuy::getAllocator()->memAlloc(sz, align, uGUIShopBuy::DTI.getID());
 }
 
-__attribute__((noinline)) uGUIShopBuy::~uGUIShopBuy() {
-    // Approximate from the ELF
+uGUIShopBuy::uGUIShopBuy() : uGUIBase(5u, false), mpGUIRes(nullptr), mpGMDRes(nullptr), mpCtrl(nullptr), mVerticalNum(1), mpCallUnit(nullptr), mpDialog(nullptr), mMode(0), mIsEditMode(false), mButtonCursorPos(0), mpMoney(nullptr), mpMoneyMark(nullptr), mpBuyItemInfo(nullptr), mBuyGoodsIdx(0), mPrice(0), mpSellItemInfo(nullptr), mNowSelectNum(0), mNowMoney(0), mIsBuyOK(false), mType(static_cast<sItemManager::cShop::ShopType>(0)), mIsGoldType(true), mSellHaveMax(99) {
+    for (u32 i = 0; i < 7; ++i) {
+        mBuyHaveMax[i] = 99;
+    }
+    mEndType = 1u;
+    mItemList.mAutoDelete = true;
+    uGUIBase::setArcTag(rArchiveListArray::convTagId("uGUIShopBuy"), 0u, false);
+}
+
+uGUIShopBuy::~uGUIShopBuy() {
     if (mpGUIRes != nullptr) {
         mpGUIRes->release();
         mpGUIRes = nullptr;
@@ -167,7 +179,6 @@ void uGUIShopBuy::setInfoSell(const nGUIItem::cItem* pItemInfo) {
 }
 
 bool uGUIShopBuy::isActive() {
-    // Approximate from the ELF
     if ((mBaseF & 128u) != 0) {
         if (isNoRegistSystemCallBack()) {
             return false;
@@ -197,7 +208,6 @@ void uGUIShopBuy::moveInput() {
 }
 
 void uGUIShopBuy::moveEvent() {
-    // Approximate from the ELF
     if (static_cast<int>(getInputEvent()) <= 65) {
         if (getInputEvent() != 0) {
             mNumBox0.moveEvent();
@@ -569,7 +579,6 @@ u32 uGUIShopBuy::evCtrlCursorUD(cControl::Message* pMsg) {
 }
 
 u32 uGUIShopBuy::evCtrlCursorLR(cControl::Message* pMsg) {
-    // Approximate from the ELF
     if (mMode == 2) {
         if (mpCtrl->getCurrentPos() == 1) {
             mButtonCursorPos = static_cast<u32>(mButtonCursorPos == 0);
@@ -593,8 +602,7 @@ u32 uGUIShopBuy::evCtrlCursorLR(cControl::Message* pMsg) {
     return 1;
 }
 
-__attribute__((weak)) u32 uGUIShopBuy::evCtrlCursorLRBuy(cControl::Message* pMsg) {
-    // Approximate from the ELF
+u32 uGUIShopBuy::evCtrlCursorLRBuy(cControl::Message* pMsg) {
     if (mpCtrl->getCurrentPos() != 2) {
         if (mpCtrl->getCurrentPos() == 1) {
             if (pMsg->reason == nGUIExt::TRG_RIGHT) {
@@ -647,13 +655,305 @@ void uGUIShopBuy::initCommon() {
     mGuide.mpGuideDataPtr = &mTblGuide[0];
 }
 
-__attribute__((weak)) void uGUIShopBuy::initBuy() {
-    DDON_STUB("uGUIShopBuy::initBuy")
-    /* stub */
+void uGUIShopBuy::initBuy() {
+    changeFlow(3u, 1u, 4u);
+    cGUIObjMessage* t0 = mpMessage;
+    if (t0 != nullptr) {
+        setObjectMessage(static_cast<cGUIObject*>(t0), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 9u), 0u, false);
+    }
+    if (mpMonetaryUnit == nullptr) {
+        cGUIInstAnimation* t3 = mpButton0;
+        if (t3 == nullptr) {
+            cGUIInstAnimation* t5 = mpButton1;
+            if (t5 == nullptr) {
+                if (mpNumBox0 != nullptr) {
+                    mNumBox0.setup(static_cast<uGUIBase*>(this), mpNumBox0, 0, 99, 0);
+                    mNumBox0.mIsUseComma = true;
+                }
+                if (mpNumBox1 != nullptr) {
+                    mNumBox1.setup(static_cast<uGUIBase*>(this), mpNumBox1, 0, 99, 0);
+                    mNumBox1.mIsUseComma = true;
+                }
+                updateMoney();
+            } else {
+                MT_CTSTR t6 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 8u);
+                mButton1.uGUIBase::cReferenceUIButton::setup(static_cast<uGUIBase*>(this), static_cast<cGUIInstance*>(t5), t6, mButtonSizeX);
+                if (mpNumBox0 != nullptr) {
+                    mNumBox0.setup(static_cast<uGUIBase*>(this), mpNumBox0, 0, 99, 0);
+                    mNumBox0.mIsUseComma = true;
+                }
+                if (mpNumBox1 != nullptr) {
+                    mNumBox1.setup(static_cast<uGUIBase*>(this), mpNumBox1, 0, 99, 0);
+                    mNumBox1.mIsUseComma = true;
+                }
+                updateMoney();
+            }
+        } else {
+            MT_CTSTR t4 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 6u);
+            mButton0.uGUIBase::cReferenceUIButton::setup(static_cast<uGUIBase*>(this), static_cast<cGUIInstance*>(t3), t4, mButtonSizeX);
+            cGUIInstAnimation* t5 = mpButton1;
+            if (t5 == nullptr) {
+                if (mpNumBox0 != nullptr) {
+                    mNumBox0.setup(static_cast<uGUIBase*>(this), mpNumBox0, 0, 99, 0);
+                    mNumBox0.mIsUseComma = true;
+                }
+                if (mpNumBox1 != nullptr) {
+                    mNumBox1.setup(static_cast<uGUIBase*>(this), mpNumBox1, 0, 99, 0);
+                    mNumBox1.mIsUseComma = true;
+                }
+                updateMoney();
+            } else {
+                MT_CTSTR t6 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 8u);
+                mButton1.uGUIBase::cReferenceUIButton::setup(static_cast<uGUIBase*>(this), static_cast<cGUIInstance*>(t5), t6, mButtonSizeX);
+                if (mpNumBox0 != nullptr) {
+                    mNumBox0.setup(static_cast<uGUIBase*>(this), mpNumBox0, 0, 99, 0);
+                    mNumBox0.mIsUseComma = true;
+                }
+                if (mpNumBox1 != nullptr) {
+                    mNumBox1.setup(static_cast<uGUIBase*>(this), mpNumBox1, 0, 99, 0);
+                    mNumBox1.mIsUseComma = true;
+                }
+                updateMoney();
+            }
+        }
+    } else {
+        if (static_cast<unsigned int>(mType - 4) <= 2) {
+            mpMonetaryUnit->setCurrentFrame(1.0f, true);
+            cGUIObjMessage* t1 = mpMonetaryUnit;
+            setObjectMessage(static_cast<cGUIObject*>(t1), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 12u), 0u, false);
+            if (mpMoneyMark == nullptr) {
+                cGUIInstAnimation* t3 = mpButton0;
+                if (t3 == nullptr) {
+                    cGUIInstAnimation* t5 = mpButton1;
+                    if (t5 == nullptr) {
+                        if (mpNumBox0 != nullptr) {
+                            mNumBox0.setup(static_cast<uGUIBase*>(this), mpNumBox0, 0, 99, 0);
+                            mNumBox0.mIsUseComma = true;
+                        }
+                        if (mpNumBox1 != nullptr) {
+                            mNumBox1.setup(static_cast<uGUIBase*>(this), mpNumBox1, 0, 99, 0);
+                            mNumBox1.mIsUseComma = true;
+                        }
+                        updateMoney();
+                    } else {
+                        MT_CTSTR t6 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 8u);
+                        mButton1.uGUIBase::cReferenceUIButton::setup(static_cast<uGUIBase*>(this), static_cast<cGUIInstance*>(t5), t6, mButtonSizeX);
+                        if (mpNumBox0 != nullptr) {
+                            mNumBox0.setup(static_cast<uGUIBase*>(this), mpNumBox0, 0, 99, 0);
+                            mNumBox0.mIsUseComma = true;
+                        }
+                        if (mpNumBox1 != nullptr) {
+                            mNumBox1.setup(static_cast<uGUIBase*>(this), mpNumBox1, 0, 99, 0);
+                            mNumBox1.mIsUseComma = true;
+                        }
+                        updateMoney();
+                    }
+                } else {
+                    MT_CTSTR t4 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 6u);
+                    mButton0.uGUIBase::cReferenceUIButton::setup(static_cast<uGUIBase*>(this), static_cast<cGUIInstance*>(t3), t4, mButtonSizeX);
+                    cGUIInstAnimation* t5 = mpButton1;
+                    if (t5 == nullptr) {
+                        if (mpNumBox0 != nullptr) {
+                            mNumBox0.setup(static_cast<uGUIBase*>(this), mpNumBox0, 0, 99, 0);
+                            mNumBox0.mIsUseComma = true;
+                        }
+                        if (mpNumBox1 != nullptr) {
+                            mNumBox1.setup(static_cast<uGUIBase*>(this), mpNumBox1, 0, 99, 0);
+                            mNumBox1.mIsUseComma = true;
+                        }
+                        updateMoney();
+                    } else {
+                        MT_CTSTR t6 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 8u);
+                        mButton1.uGUIBase::cReferenceUIButton::setup(static_cast<uGUIBase*>(this), static_cast<cGUIInstance*>(t5), t6, mButtonSizeX);
+                        if (mpNumBox0 != nullptr) {
+                            mNumBox0.setup(static_cast<uGUIBase*>(this), mpNumBox0, 0, 99, 0);
+                            mNumBox0.mIsUseComma = true;
+                        }
+                        if (mpNumBox1 != nullptr) {
+                            mNumBox1.setup(static_cast<uGUIBase*>(this), mpNumBox1, 0, 99, 0);
+                            mNumBox1.mIsUseComma = true;
+                        }
+                        updateMoney();
+                    }
+                }
+            } else {
+                mpMoneyMark->setCurrentFrame(1.0f, true);
+                cGUIInstAnimation* t3 = mpButton0;
+                if (t3 == nullptr) {
+                    cGUIInstAnimation* t5 = mpButton1;
+                    if (t5 == nullptr) {
+                        if (mpNumBox0 != nullptr) {
+                            mNumBox0.setup(static_cast<uGUIBase*>(this), mpNumBox0, 0, 99, 0);
+                            mNumBox0.mIsUseComma = true;
+                        }
+                        if (mpNumBox1 != nullptr) {
+                            mNumBox1.setup(static_cast<uGUIBase*>(this), mpNumBox1, 0, 99, 0);
+                            mNumBox1.mIsUseComma = true;
+                        }
+                        updateMoney();
+                    } else {
+                        MT_CTSTR t6 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 8u);
+                        mButton1.uGUIBase::cReferenceUIButton::setup(static_cast<uGUIBase*>(this), static_cast<cGUIInstance*>(t5), t6, mButtonSizeX);
+                        if (mpNumBox0 != nullptr) {
+                            mNumBox0.setup(static_cast<uGUIBase*>(this), mpNumBox0, 0, 99, 0);
+                            mNumBox0.mIsUseComma = true;
+                        }
+                        if (mpNumBox1 != nullptr) {
+                            mNumBox1.setup(static_cast<uGUIBase*>(this), mpNumBox1, 0, 99, 0);
+                            mNumBox1.mIsUseComma = true;
+                        }
+                        updateMoney();
+                    }
+                } else {
+                    MT_CTSTR t4 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 6u);
+                    mButton0.uGUIBase::cReferenceUIButton::setup(static_cast<uGUIBase*>(this), static_cast<cGUIInstance*>(t3), t4, mButtonSizeX);
+                    cGUIInstAnimation* t5 = mpButton1;
+                    if (t5 == nullptr) {
+                        if (mpNumBox0 != nullptr) {
+                            mNumBox0.setup(static_cast<uGUIBase*>(this), mpNumBox0, 0, 99, 0);
+                            mNumBox0.mIsUseComma = true;
+                        }
+                        if (mpNumBox1 != nullptr) {
+                            mNumBox1.setup(static_cast<uGUIBase*>(this), mpNumBox1, 0, 99, 0);
+                            mNumBox1.mIsUseComma = true;
+                        }
+                        updateMoney();
+                    } else {
+                        MT_CTSTR t6 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 8u);
+                        mButton1.uGUIBase::cReferenceUIButton::setup(static_cast<uGUIBase*>(this), static_cast<cGUIInstance*>(t5), t6, mButtonSizeX);
+                        if (mpNumBox0 != nullptr) {
+                            mNumBox0.setup(static_cast<uGUIBase*>(this), mpNumBox0, 0, 99, 0);
+                            mNumBox0.mIsUseComma = true;
+                        }
+                        if (mpNumBox1 != nullptr) {
+                            mNumBox1.setup(static_cast<uGUIBase*>(this), mpNumBox1, 0, 99, 0);
+                            mNumBox1.mIsUseComma = true;
+                        }
+                        updateMoney();
+                    }
+                }
+            }
+        } else {
+            mpMonetaryUnit->setCurrentFrame(0.0f, true);
+            cGUIObjMessage* t2 = mpMonetaryUnit;
+            setObjectMessage(static_cast<cGUIObject*>(t2), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 10u), 0u, false);
+            if (mpMoneyMark == nullptr) {
+                cGUIInstAnimation* t3 = mpButton0;
+                if (t3 == nullptr) {
+                    cGUIInstAnimation* t5 = mpButton1;
+                    if (t5 == nullptr) {
+                        if (mpNumBox0 != nullptr) {
+                            mNumBox0.setup(static_cast<uGUIBase*>(this), mpNumBox0, 0, 99, 0);
+                            mNumBox0.mIsUseComma = true;
+                        }
+                        if (mpNumBox1 != nullptr) {
+                            mNumBox1.setup(static_cast<uGUIBase*>(this), mpNumBox1, 0, 99, 0);
+                            mNumBox1.mIsUseComma = true;
+                        }
+                        updateMoney();
+                    } else {
+                        MT_CTSTR t6 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 8u);
+                        mButton1.uGUIBase::cReferenceUIButton::setup(static_cast<uGUIBase*>(this), static_cast<cGUIInstance*>(t5), t6, mButtonSizeX);
+                        if (mpNumBox0 != nullptr) {
+                            mNumBox0.setup(static_cast<uGUIBase*>(this), mpNumBox0, 0, 99, 0);
+                            mNumBox0.mIsUseComma = true;
+                        }
+                        if (mpNumBox1 != nullptr) {
+                            mNumBox1.setup(static_cast<uGUIBase*>(this), mpNumBox1, 0, 99, 0);
+                            mNumBox1.mIsUseComma = true;
+                        }
+                        updateMoney();
+                    }
+                } else {
+                    MT_CTSTR t4 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 6u);
+                    mButton0.uGUIBase::cReferenceUIButton::setup(static_cast<uGUIBase*>(this), static_cast<cGUIInstance*>(t3), t4, mButtonSizeX);
+                    cGUIInstAnimation* t5 = mpButton1;
+                    if (t5 == nullptr) {
+                        if (mpNumBox0 != nullptr) {
+                            mNumBox0.setup(static_cast<uGUIBase*>(this), mpNumBox0, 0, 99, 0);
+                            mNumBox0.mIsUseComma = true;
+                        }
+                        if (mpNumBox1 != nullptr) {
+                            mNumBox1.setup(static_cast<uGUIBase*>(this), mpNumBox1, 0, 99, 0);
+                            mNumBox1.mIsUseComma = true;
+                        }
+                        updateMoney();
+                    } else {
+                        MT_CTSTR t6 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 8u);
+                        mButton1.uGUIBase::cReferenceUIButton::setup(static_cast<uGUIBase*>(this), static_cast<cGUIInstance*>(t5), t6, mButtonSizeX);
+                        if (mpNumBox0 != nullptr) {
+                            mNumBox0.setup(static_cast<uGUIBase*>(this), mpNumBox0, 0, 99, 0);
+                            mNumBox0.mIsUseComma = true;
+                        }
+                        if (mpNumBox1 != nullptr) {
+                            mNumBox1.setup(static_cast<uGUIBase*>(this), mpNumBox1, 0, 99, 0);
+                            mNumBox1.mIsUseComma = true;
+                        }
+                        updateMoney();
+                    }
+                }
+            } else {
+                mpMoneyMark->setCurrentFrame(0.0f, true);
+                cGUIInstAnimation* t3 = mpButton0;
+                if (t3 == nullptr) {
+                    cGUIInstAnimation* t5 = mpButton1;
+                    if (t5 == nullptr) {
+                        if (mpNumBox0 != nullptr) {
+                            mNumBox0.setup(static_cast<uGUIBase*>(this), mpNumBox0, 0, 99, 0);
+                            mNumBox0.mIsUseComma = true;
+                        }
+                        if (mpNumBox1 != nullptr) {
+                            mNumBox1.setup(static_cast<uGUIBase*>(this), mpNumBox1, 0, 99, 0);
+                            mNumBox1.mIsUseComma = true;
+                        }
+                        updateMoney();
+                    } else {
+                        MT_CTSTR t6 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 8u);
+                        mButton1.uGUIBase::cReferenceUIButton::setup(static_cast<uGUIBase*>(this), static_cast<cGUIInstance*>(t5), t6, mButtonSizeX);
+                        if (mpNumBox0 != nullptr) {
+                            mNumBox0.setup(static_cast<uGUIBase*>(this), mpNumBox0, 0, 99, 0);
+                            mNumBox0.mIsUseComma = true;
+                        }
+                        if (mpNumBox1 != nullptr) {
+                            mNumBox1.setup(static_cast<uGUIBase*>(this), mpNumBox1, 0, 99, 0);
+                            mNumBox1.mIsUseComma = true;
+                        }
+                        updateMoney();
+                    }
+                } else {
+                    MT_CTSTR t4 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 6u);
+                    mButton0.uGUIBase::cReferenceUIButton::setup(static_cast<uGUIBase*>(this), static_cast<cGUIInstance*>(t3), t4, mButtonSizeX);
+                    cGUIInstAnimation* t5 = mpButton1;
+                    if (t5 == nullptr) {
+                        if (mpNumBox0 != nullptr) {
+                            mNumBox0.setup(static_cast<uGUIBase*>(this), mpNumBox0, 0, 99, 0);
+                            mNumBox0.mIsUseComma = true;
+                        }
+                        if (mpNumBox1 != nullptr) {
+                            mNumBox1.setup(static_cast<uGUIBase*>(this), mpNumBox1, 0, 99, 0);
+                            mNumBox1.mIsUseComma = true;
+                        }
+                        updateMoney();
+                    } else {
+                        MT_CTSTR t6 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 8u);
+                        mButton1.uGUIBase::cReferenceUIButton::setup(static_cast<uGUIBase*>(this), static_cast<cGUIInstance*>(t5), t6, mButtonSizeX);
+                        if (mpNumBox0 != nullptr) {
+                            mNumBox0.setup(static_cast<uGUIBase*>(this), mpNumBox0, 0, 99, 0);
+                            mNumBox0.mIsUseComma = true;
+                        }
+                        if (mpNumBox1 != nullptr) {
+                            mNumBox1.setup(static_cast<uGUIBase*>(this), mpNumBox1, 0, 99, 0);
+                            mNumBox1.mIsUseComma = true;
+                        }
+                        updateMoney();
+                    }
+                }
+            }
+        }
+    }
 }
 
 void uGUIShopBuy::initSell() {
-    // Approximate from the ELF
     changeFlow(3u, 0u, 4u);
     cGUIObjMessage* t0 = mpMessage;
     if (t0 != nullptr) {
@@ -824,7 +1124,7 @@ void uGUIShopBuy::initSell() {
     }
 }
 
-__attribute__((weak)) void uGUIShopBuy::updateMoney() {
+void uGUIShopBuy::updateMoney() {
     switch (mMode) {
     case MODE_BUY:
         mNowSelectNum = mNumBox0.mCurrentNum + mNumBox1.mCurrentNum;
@@ -852,7 +1152,7 @@ __attribute__((weak)) void uGUIShopBuy::updateMoney() {
     }
 }
 
-__attribute__((weak)) void uGUIShopBuy::updateCursor() {
+void uGUIShopBuy::updateCursor() {
     if (mpCtrl == nullptr) {
         return;
     }
@@ -985,7 +1285,7 @@ __attribute__((weak)) void uGUIShopBuy::setDecide() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIShopBuy::setBuy() {
+void uGUIShopBuy::setBuy() {
     sItemManager::cShop* pshop = sItemManager::getInstance()->getActiveShop();
     if (pshop == nullptr) {
         return;
@@ -1011,7 +1311,6 @@ __attribute__((weak)) void uGUIShopBuy::setSell() {
 }
 
 void uGUIShopBuy::announceCallBack(void* pParam) {
-    // Approximate from the ELF
     if (pParam == nullptr) {
         return;
     }
@@ -1026,7 +1325,6 @@ void uGUIShopBuy::announceCallBack(void* pParam) {
 }
 
 void uGUIShopBuy::announceCallBack1(void* pParam) {
-    // Approximate from the ELF
     if (pParam == nullptr) {
         return;
     }
@@ -1041,12 +1339,10 @@ void uGUIShopBuy::announceCallBack1(void* pParam) {
 }
 
 void uGUIShopBuy::dummyCallBack(void*) {
-    // Approximate from the ELF
     static_cast<sGUIExt*>(sGUI::getInstance())->mItemCBF = static_cast<sGUIExt*>(sGUI::getInstance())->mItemCBF & 0xFFFFDFFFu;
 }
 
 void uGUIShopBuy::sellCallBack(void*) {
-    // Approximate from the ELF
     static_cast<sGUIExt*>(sGUI::getInstance())->mItemCBF = static_cast<sGUIExt*>(sGUI::getInstance())->mItemCBF & 0xFFFFEFFFu;
     if (mItemList.mLength != 0) {
         u32 v0_0 = mItemList.mLength;
@@ -1075,7 +1371,7 @@ void uGUIShopBuy::sellCallBack(void*) {
     mItemList.mLength = 0;
 }
 
-__attribute__((weak)) void uGUIShopBuy::initParams() {
+void uGUIShopBuy::initParams() {
     mNowSelectNum = 0;
     mNowMoney = 0;
     mNumBox0.setNum(0);
@@ -1109,7 +1405,7 @@ __attribute__((weak)) void uGUIShopBuy::initParams() {
     updateCursor();
 }
 
-__attribute__((weak)) bool uGUIShopBuy::isMoveDialog() {
+bool uGUIShopBuy::isMoveDialog() {
     if (mpDialog != nullptr) {
         if (mpDialog->mResult == RESULT_EXIT) {
             if (mpDialog->getChoicePos(-1) == 0) {
@@ -1135,9 +1431,94 @@ __attribute__((weak)) bool uGUIShopBuy::isMoveDialog() {
     }
 }
 
-__attribute__((weak)) bool uGUIShopBuy::checkEnableUse() {
-    DDON_STUB("uGUIShopBuy::checkEnableUse")
-    return {};
+bool uGUIShopBuy::checkEnableUse() {
+    if (mpBuyItemInfo != nullptr) {
+        if (mpBuyItemInfo->mCategory != 3) {
+            if (mpBuyItemInfo->mCategory == 5) {
+                cContextInstHm* pcontext = sContextManager::getInstance()->getContextMyPlayer();
+                if (pcontext != nullptr) {
+                    u8 t0 = mpBuyItemInfo->getSex();
+                    if (t0 == 3) {
+                        if (cContextInterface::getSex(pcontext) != 1) {
+                            return false;
+                        } else {
+                            u32 job = cContextInterface::getJob(pcontext);
+                            if (mpBuyItemInfo->getUseJob(static_cast<unsigned char>(job))) {
+                                u32 t1 = mpBuyItemInfo->getUseLv();
+                                if (cContextInterface::getLv(static_cast<const cContextInstance*>(pcontext), static_cast<const cContextCharacter*>(nullptr)) >= static_cast<int>(t1)) {
+                                    return true;
+                                } else {
+                                    return false;
+                                }
+                            } else {
+                                return false;
+                            }
+                        }
+                    } else {
+                        if ((t0 == 2) && (cContextInterface::getSex(pcontext) != 0)) {
+                            return false;
+                        }
+                        u32 job = cContextInterface::getJob(pcontext);
+                        if (mpBuyItemInfo->getUseJob(static_cast<unsigned char>(job))) {
+                            u32 t1 = mpBuyItemInfo->getUseLv();
+                            if (cContextInterface::getLv(static_cast<const cContextInstance*>(pcontext), static_cast<const cContextCharacter*>(nullptr)) >= static_cast<int>(t1)) {
+                                return true;
+                            } else {
+                                return false;
+                            }
+                        } else {
+                            return false;
+                        }
+                    }
+                } else {
+                    return true;
+                }
+            } else {
+                return true;
+            }
+        } else {
+            cContextInstHm* pcontext = sContextManager::getInstance()->getContextMyPlayer();
+            if (pcontext != nullptr) {
+                u8 t0 = mpBuyItemInfo->getSex();
+                if (t0 == 3) {
+                    if (cContextInterface::getSex(pcontext) != 1) {
+                        return false;
+                    } else {
+                        u32 job = cContextInterface::getJob(pcontext);
+                        if (mpBuyItemInfo->getUseJob(static_cast<unsigned char>(job))) {
+                            u32 t1 = mpBuyItemInfo->getUseLv();
+                            if (cContextInterface::getLv(static_cast<const cContextInstance*>(pcontext), static_cast<const cContextCharacter*>(nullptr)) >= static_cast<int>(t1)) {
+                                return true;
+                            } else {
+                                return false;
+                            }
+                        } else {
+                            return false;
+                        }
+                    }
+                } else {
+                    if ((t0 == 2) && (cContextInterface::getSex(pcontext) != 0)) {
+                        return false;
+                    }
+                    u32 job = cContextInterface::getJob(pcontext);
+                    if (mpBuyItemInfo->getUseJob(static_cast<unsigned char>(job))) {
+                        u32 t1 = mpBuyItemInfo->getUseLv();
+                        if (cContextInterface::getLv(static_cast<const cContextInstance*>(pcontext), static_cast<const cContextCharacter*>(nullptr)) >= static_cast<int>(t1)) {
+                            return true;
+                        } else {
+                            return false;
+                        }
+                    } else {
+                        return false;
+                    }
+                }
+            } else {
+                return true;
+            }
+        }
+    } else {
+        return true;
+    }
 }
 
 void uGUIShopBuy::initIcon() {

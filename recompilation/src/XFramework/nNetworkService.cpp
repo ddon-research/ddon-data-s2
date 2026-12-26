@@ -3,7 +3,6 @@
 #include <string.h>
 #include "nNetworkService.h"
 #include "../MT/MtDTI.h"
-#include "../MT/MtMemoryAllocator.h"
 #include "../MT/MtNetContext.h"
 #include "../MT/MtNetCore.h"
 #include "../MT/MtNetObject.h"
@@ -12,6 +11,7 @@
 #include "../MT/MtProperty.h"
 #include "../MT/MtPropertyList.h"
 #include "nNetworkRanking.h"
+#include "nNetworkSession.h"
 #include "nNetworkSessionDriver.h"
 #include "nNetworkStorage.h"
 #include "sNetwork.h"
@@ -24,8 +24,24 @@ const MtDTI& nNetwork::Context::getDTI() const {
 }
 
 nNetwork::Context::Context() {
-    DDON_STUB("nNetwork::Context::Context")
-    /* stub */
+    mpContext = nullptr;
+    mState = STATE_NULL;
+    mService = 0;
+    mOption = 0;
+    mReqLevel = 2;
+    mUserIndex = 0;
+    memset(&mInviteSessionInfo, 0, sizeof(mInviteSessionInfo) + sizeof(mInviteError));
+    mServiceError.mNative = 0;
+    mServiceError.mNo = 0;
+    mServiceError.mCause = 0;
+    mpFriendList = nullptr;
+    mStart = false;
+    mFinal = false;
+    mIsFriendListChange = false;
+    mIsSignInChange = false;
+    mInviteState = INVITE_NOT_ACCEPT;
+    mReqStart = 0;
+    mReqFinal = 0;
 }
 
 nNetwork::Context::~Context() {
@@ -83,9 +99,38 @@ void nNetwork::Context::reset() {
     (::sNetwork::mpInstance)->::sNetwork::notifyServiceStateChange(mUserIndex, 0, static_cast<const MtNetError*>(nullptr));
 }
 
-__attribute__((weak)) void nNetwork::Context::bootup() {
-    DDON_STUB("nNetwork::Context::bootup")
-    /* stub */
+void nNetwork::Context::bootup() {
+    if (mState == STATE_SHUTDOWN || mState == STATE_ERROR) {
+        return;
+    }
+    if (mpContext == nullptr) {
+        init();
+        if (mpContext == nullptr) {
+            return;
+        }
+    }
+    if (mReqLevel == 0) {
+        if (mState == STATE_NONE || mState == STATE_SHUTDOWN || mState == STATE_ERROR) {
+            return;
+        }
+        if (mpContext != nullptr && mpContext->isFatal()) {
+            return;
+        }
+        mState = STATE_NONE;
+        sNetwork::getInstance()->notifyServiceStateChange(mUserIndex, STATE_NONE, nullptr);
+    } else {
+        mServiceError.mNative = 0;
+        mServiceError.mNo = 0;
+        mServiceError.mCause = 0;
+        if (mState == STATE_SHUTDOWN || mState == STATE_ERROR) {
+            return;
+        }
+        if (mpContext != nullptr && mpContext->isFatal()) {
+            return;
+        }
+        mState = STATE_BOOTUP;
+        sNetwork::getInstance()->notifyServiceStateChange(mUserIndex, STATE_BOOTUP, nullptr);
+    }
 }
 
 void nNetwork::Context::shutdown() {
@@ -101,22 +146,414 @@ void nNetwork::Context::shutdown() {
     }
 }
 
-__attribute__((weak)) void nNetwork::Context::tryFinal() {
-    DDON_STUB("nNetwork::Context::tryFinal")
-    /* stub */
+void nNetwork::Context::tryFinal() {
+    if (mpContext == nullptr) {
+        return;
+    }
+    bool ready = true;
+    Session* t0 = sNetwork::getInstance()->getSession();
+    if (t0 != nullptr && t0->mDriver.mState != Session::STATE_DEAD && t0->mUserIndex == mUserIndex) {
+        if (t0->mDriver.mState != Session::STATE_FINAL) {
+            t0->mDriver.tryFinal();
+        }
+        ready = false;
+    }
+    if (sNetwork::getInstance()->getRanking() != nullptr) {
+        if (sNetwork::getInstance()->getRanking()->mpDriver != nullptr) {
+            if (sNetwork::getInstance()->getRanking()->mUserIndex == mUserIndex) {
+                if (sNetwork::getInstance()->getRanking()->mState == nRanking::Object::STATE_WAIT) {
+                    sNetwork::getInstance()->getRanking()->kill();
+                } else {
+                    ready = false;
+                }
+            }
+        }
+    }
+    if (sNetwork::getInstance()->getStorage() != nullptr) {
+        if (!sNetwork::getInstance()->getStorage()->autoFinal(mpContext)) {
+            ready = false;
+        }
+    }
+    if (ready && mFinal && mReqFinal == 0) {
+        mpContext->reqFinalize(&mReqFinal);
+    }
 }
 
-__attribute__((weak)) void nNetwork::Context::updateServiceState(s32 level, MtNetError* net_err) {
-    DDON_STUB("nNetwork::Context::updateServiceState")
-    /* stub */
+void nNetwork::Context::updateServiceState(s32 level, MtNetError* net_err) {
+    if (mStart) {
+        if (level < mpContext->getSignInLevel()) {
+            if (level >= mReqLevel) {
+                if (mReqLevel != 2) {
+                    if (mReqLevel == 1) {
+                        if (static_cast<unsigned int>(mState) <= 6) {
+                            if (((104u >> (mState & 31)) & 1u) == 0) {
+                                if (mpContext != nullptr) {
+                                    if (!mpContext->isFatal()) {
+                                        if (net_err != nullptr) {
+                                            mServiceError = *net_err;
+                                        }
+                                        mState = 3;
+                                        (::sNetwork::mpInstance)->::sNetwork::notifyServiceStateChange(mUserIndex, 3, net_err);
+                                    }
+                                } else {
+                                    if (net_err != nullptr) {
+                                        mServiceError = *net_err;
+                                    }
+                                    mState = 3;
+                                    (::sNetwork::mpInstance)->::sNetwork::notifyServiceStateChange(mUserIndex, 3, net_err);
+                                }
+                            }
+                        } else {
+                            if (mpContext != nullptr) {
+                                if (!mpContext->isFatal()) {
+                                    if (net_err != nullptr) {
+                                        mServiceError = *net_err;
+                                    }
+                                    mState = 3;
+                                    (::sNetwork::mpInstance)->::sNetwork::notifyServiceStateChange(mUserIndex, 3, net_err);
+                                }
+                            } else {
+                                if (net_err != nullptr) {
+                                    mServiceError = *net_err;
+                                }
+                                mState = 3;
+                                (::sNetwork::mpInstance)->::sNetwork::notifyServiceStateChange(mUserIndex, 3, net_err);
+                            }
+                        }
+                    } else {
+                        if (mReqLevel == 0) {
+                            if (static_cast<unsigned int>(mState) <= 6) {
+                                if (((100u >> (mState & 31)) & 1u) == 0) {
+                                    if (mpContext != nullptr) {
+                                        if (!mpContext->isFatal()) {
+                                            if (net_err != nullptr) {
+                                                mServiceError = *net_err;
+                                            }
+                                            mState = 2;
+                                            (::sNetwork::mpInstance)->::sNetwork::notifyServiceStateChange(mUserIndex, 2, net_err);
+                                        }
+                                    } else {
+                                        if (net_err != nullptr) {
+                                            mServiceError = *net_err;
+                                        }
+                                        mState = 2;
+                                        (::sNetwork::mpInstance)->::sNetwork::notifyServiceStateChange(mUserIndex, 2, net_err);
+                                    }
+                                }
+                            } else {
+                                if (mpContext != nullptr) {
+                                    if (!mpContext->isFatal()) {
+                                        if (net_err != nullptr) {
+                                            mServiceError = *net_err;
+                                        }
+                                        mState = 2;
+                                        (::sNetwork::mpInstance)->::sNetwork::notifyServiceStateChange(mUserIndex, 2, net_err);
+                                    }
+                                } else {
+                                    if (net_err != nullptr) {
+                                        mServiceError = *net_err;
+                                    }
+                                    mState = 2;
+                                    (::sNetwork::mpInstance)->::sNetwork::notifyServiceStateChange(mUserIndex, 2, net_err);
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    if (static_cast<unsigned int>(mState - 4) > 2) {
+                        if (mpContext != nullptr) {
+                            if (!mpContext->isFatal()) {
+                                if (net_err != nullptr) {
+                                    mServiceError = *net_err;
+                                }
+                                mState = 4;
+                                (::sNetwork::mpInstance)->::sNetwork::notifyServiceStateChange(mUserIndex, 4, net_err);
+                            }
+                        } else {
+                            if (net_err != nullptr) {
+                                mServiceError = *net_err;
+                            }
+                            mState = 4;
+                            (::sNetwork::mpInstance)->::sNetwork::notifyServiceStateChange(mUserIndex, 4, net_err);
+                        }
+                    }
+                }
+            } else {
+                mReqLevel = level;
+                if (level != 2) {
+                    if (level == 1) {
+                        if (static_cast<unsigned int>(mState) <= 6) {
+                            if (((104u >> (mState & 31)) & 1u) == 0) {
+                                if (mpContext != nullptr) {
+                                    if (!mpContext->isFatal()) {
+                                        if (net_err != nullptr) {
+                                            mServiceError = *net_err;
+                                        }
+                                        mState = 3;
+                                        (::sNetwork::mpInstance)->::sNetwork::notifyServiceStateChange(mUserIndex, 3, net_err);
+                                    }
+                                } else {
+                                    if (net_err != nullptr) {
+                                        mServiceError = *net_err;
+                                    }
+                                    mState = 3;
+                                    (::sNetwork::mpInstance)->::sNetwork::notifyServiceStateChange(mUserIndex, 3, net_err);
+                                }
+                            }
+                        } else {
+                            if (mpContext != nullptr) {
+                                if (!mpContext->isFatal()) {
+                                    if (net_err != nullptr) {
+                                        mServiceError = *net_err;
+                                    }
+                                    mState = 3;
+                                    (::sNetwork::mpInstance)->::sNetwork::notifyServiceStateChange(mUserIndex, 3, net_err);
+                                }
+                            } else {
+                                if (net_err != nullptr) {
+                                    mServiceError = *net_err;
+                                }
+                                mState = 3;
+                                (::sNetwork::mpInstance)->::sNetwork::notifyServiceStateChange(mUserIndex, 3, net_err);
+                            }
+                        }
+                    } else {
+                        if (level == 0) {
+                            if (static_cast<unsigned int>(mState) <= 6) {
+                                if (((100u >> (mState & 31)) & 1u) == 0) {
+                                    if (mpContext != nullptr) {
+                                        if (!mpContext->isFatal()) {
+                                            if (net_err != nullptr) {
+                                                mServiceError = *net_err;
+                                            }
+                                            mState = 2;
+                                            (::sNetwork::mpInstance)->::sNetwork::notifyServiceStateChange(mUserIndex, 2, net_err);
+                                        }
+                                    } else {
+                                        if (net_err != nullptr) {
+                                            mServiceError = *net_err;
+                                        }
+                                        mState = 2;
+                                        (::sNetwork::mpInstance)->::sNetwork::notifyServiceStateChange(mUserIndex, 2, net_err);
+                                    }
+                                }
+                            } else {
+                                if (mpContext != nullptr) {
+                                    if (!mpContext->isFatal()) {
+                                        if (net_err != nullptr) {
+                                            mServiceError = *net_err;
+                                        }
+                                        mState = 2;
+                                        (::sNetwork::mpInstance)->::sNetwork::notifyServiceStateChange(mUserIndex, 2, net_err);
+                                    }
+                                } else {
+                                    if (net_err != nullptr) {
+                                        mServiceError = *net_err;
+                                    }
+                                    mState = 2;
+                                    (::sNetwork::mpInstance)->::sNetwork::notifyServiceStateChange(mUserIndex, 2, net_err);
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    if (static_cast<unsigned int>(mState - 4) > 2) {
+                        if (mpContext != nullptr) {
+                            if (!mpContext->isFatal()) {
+                                if (net_err != nullptr) {
+                                    mServiceError = *net_err;
+                                }
+                                mState = 4;
+                                (::sNetwork::mpInstance)->::sNetwork::notifyServiceStateChange(mUserIndex, 4, net_err);
+                            }
+                        } else {
+                            if (net_err != nullptr) {
+                                mServiceError = *net_err;
+                            }
+                            mState = 4;
+                            (::sNetwork::mpInstance)->::sNetwork::notifyServiceStateChange(mUserIndex, 4, net_err);
+                        }
+                    }
+                }
+            }
+        } else {
+            s32 t0 = mpContext->getSignInLevel();
+            if (t0 < mReqLevel) {
+                mReqLevel = t0;
+            }
+            if (mReqLevel != 2) {
+                if (mReqLevel == 1) {
+                    if (static_cast<unsigned int>(mState) <= 6) {
+                        if (((104u >> (mState & 31)) & 1u) == 0) {
+                            if (mpContext != nullptr) {
+                                if (!mpContext->isFatal()) {
+                                    if (net_err != nullptr) {
+                                        mServiceError = *net_err;
+                                    }
+                                    mState = 3;
+                                    (::sNetwork::mpInstance)->::sNetwork::notifyServiceStateChange(mUserIndex, 3, net_err);
+                                }
+                            } else {
+                                if (net_err != nullptr) {
+                                    mServiceError = *net_err;
+                                }
+                                mState = 3;
+                                (::sNetwork::mpInstance)->::sNetwork::notifyServiceStateChange(mUserIndex, 3, net_err);
+                            }
+                        }
+                    } else {
+                        if (mpContext != nullptr) {
+                            if (!mpContext->isFatal()) {
+                                if (net_err != nullptr) {
+                                    mServiceError = *net_err;
+                                }
+                                mState = 3;
+                                (::sNetwork::mpInstance)->::sNetwork::notifyServiceStateChange(mUserIndex, 3, net_err);
+                            }
+                        } else {
+                            if (net_err != nullptr) {
+                                mServiceError = *net_err;
+                            }
+                            mState = 3;
+                            (::sNetwork::mpInstance)->::sNetwork::notifyServiceStateChange(mUserIndex, 3, net_err);
+                        }
+                    }
+                } else {
+                    if (mReqLevel == 0) {
+                        if (static_cast<unsigned int>(mState) <= 6) {
+                            if (((100u >> (mState & 31)) & 1u) == 0) {
+                                if (mpContext != nullptr) {
+                                    if (!mpContext->isFatal()) {
+                                        if (net_err != nullptr) {
+                                            mServiceError = *net_err;
+                                        }
+                                        mState = 2;
+                                        (::sNetwork::mpInstance)->::sNetwork::notifyServiceStateChange(mUserIndex, 2, net_err);
+                                    }
+                                } else {
+                                    if (net_err != nullptr) {
+                                        mServiceError = *net_err;
+                                    }
+                                    mState = 2;
+                                    (::sNetwork::mpInstance)->::sNetwork::notifyServiceStateChange(mUserIndex, 2, net_err);
+                                }
+                            }
+                        } else {
+                            if (mpContext != nullptr) {
+                                if (!mpContext->isFatal()) {
+                                    if (net_err != nullptr) {
+                                        mServiceError = *net_err;
+                                    }
+                                    mState = 2;
+                                    (::sNetwork::mpInstance)->::sNetwork::notifyServiceStateChange(mUserIndex, 2, net_err);
+                                }
+                            } else {
+                                if (net_err != nullptr) {
+                                    mServiceError = *net_err;
+                                }
+                                mState = 2;
+                                (::sNetwork::mpInstance)->::sNetwork::notifyServiceStateChange(mUserIndex, 2, net_err);
+                            }
+                        }
+                    }
+                }
+            } else {
+                if (static_cast<unsigned int>(mState - 4) > 2) {
+                    if (mpContext != nullptr) {
+                        if (!mpContext->isFatal()) {
+                            if (net_err != nullptr) {
+                                mServiceError = *net_err;
+                            }
+                            mState = 4;
+                            (::sNetwork::mpInstance)->::sNetwork::notifyServiceStateChange(mUserIndex, 4, net_err);
+                        }
+                    } else {
+                        if (net_err != nullptr) {
+                            mServiceError = *net_err;
+                        }
+                        mState = 4;
+                        (::sNetwork::mpInstance)->::sNetwork::notifyServiceStateChange(mUserIndex, 4, net_err);
+                    }
+                }
+            }
+        }
+    } else {
+        if (static_cast<unsigned int>(mState) <= 6) {
+            if (((100u >> (mState & 31)) & 1u) == 0) {
+                if (mpContext != nullptr) {
+                    if (!mpContext->isFatal()) {
+                        if (net_err != nullptr) {
+                            mServiceError = *net_err;
+                        }
+                        mState = 2;
+                        (::sNetwork::mpInstance)->::sNetwork::notifyServiceStateChange(mUserIndex, 2, net_err);
+                    }
+                } else {
+                    if (net_err != nullptr) {
+                        mServiceError = *net_err;
+                    }
+                    mState = 2;
+                    (::sNetwork::mpInstance)->::sNetwork::notifyServiceStateChange(mUserIndex, 2, net_err);
+                }
+            }
+        } else {
+            if (mpContext != nullptr) {
+                if (!mpContext->isFatal()) {
+                    if (net_err != nullptr) {
+                        mServiceError = *net_err;
+                    }
+                    mState = 2;
+                    (::sNetwork::mpInstance)->::sNetwork::notifyServiceStateChange(mUserIndex, 2, net_err);
+                }
+            } else {
+                if (net_err != nullptr) {
+                    mServiceError = *net_err;
+                }
+                mState = 2;
+                (::sNetwork::mpInstance)->::sNetwork::notifyServiceStateChange(mUserIndex, 2, net_err);
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void nNetwork::Context::onNtcDestruct() {
+void nNetwork::Context::onNtcDestruct() {
 }
 
-__attribute__((weak)) void nNetwork::Context::onNtcSignInChange(s32 sign_in_level, MtNetError* net_err) {
-    DDON_STUB("nNetwork::Context::onNtcSignInChange")
-    /* stub */
+void nNetwork::Context::onNtcSignInChange(s32 sign_in_level, MtNetError* net_err) {
+    mIsSignInChange = true;
+    (::sNetwork::mpInstance)->::sNetwork::procError(net_err);
+    if (net_err != nullptr) {
+        mSignInError = *net_err;
+        if (mState == 1) {
+            if (mpContext != nullptr) {
+                if (!mpContext->isFatal()) {
+                    mServiceError = *net_err;
+                    mState = 1;
+                    (::sNetwork::mpInstance)->::sNetwork::notifyServiceStateChange(mUserIndex, 1, net_err);
+                }
+            } else {
+                mServiceError = *net_err;
+                mState = 1;
+                (::sNetwork::mpInstance)->::sNetwork::notifyServiceStateChange(mUserIndex, 1, net_err);
+            }
+        } else {
+            updateServiceState(sign_in_level, net_err);
+        }
+    } else {
+        if (mState == 1) {
+            if (mpContext != nullptr) {
+                if (!mpContext->isFatal()) {
+                    mState = 1;
+                    (::sNetwork::mpInstance)->::sNetwork::notifyServiceStateChange(mUserIndex, 1, net_err);
+                }
+            } else {
+                mState = 1;
+                (::sNetwork::mpInstance)->::sNetwork::notifyServiceStateChange(mUserIndex, 1, net_err);
+            }
+        } else {
+            updateServiceState(sign_in_level, net_err);
+        }
+    }
 }
 
 void nNetwork::Context::onNtcFriendListChange(MtNetFriendList* friend_list) {
@@ -133,9 +570,9 @@ void nNetwork::Context::onNtcInviteAcceptSucceed(MtNetSessionInfo* info) {
     ::memcpy(static_cast<void*>(&mInviteSessionInfo), static_cast<const void*>(info), 520ul);
 }
 
-__attribute__((weak)) void nNetwork::Context::onNtcInviteAcceptFail(MtNetError* net_err) {
-    DDON_STUB("nNetwork::Context::onNtcInviteAcceptFail")
-    /* stub */
+void nNetwork::Context::onNtcInviteAcceptFail(MtNetError* net_err) {
+    mInviteState = 3;
+    mInviteError = *net_err;
 }
 
 void nNetwork::Context::onAnsStartSucceed(u32 req_seq, s32 sign_in_level) {
@@ -144,9 +581,19 @@ void nNetwork::Context::onAnsStartSucceed(u32 req_seq, s32 sign_in_level) {
     updateServiceState(sign_in_level, static_cast<MtNetError*>(nullptr));
 }
 
-__attribute__((weak)) void nNetwork::Context::onAnsStartFail(u32 req_seq, MtNetError* net_err) {
-    DDON_STUB("nNetwork::Context::onAnsStartFail")
-    /* stub */
+void nNetwork::Context::onAnsStartFail(u32 req_seq, MtNetError* net_err) {
+    (::sNetwork::mpInstance)->::sNetwork::procError(net_err);
+    mReqStart = 0;
+    if (static_cast<unsigned int>(mState - 5) > 1) {
+        if (mpContext != nullptr) {
+            mpContext->isFatal();
+        }
+        if (net_err != nullptr) {
+            mServiceError = *net_err;
+        }
+        mState = 6;
+        (::sNetwork::mpInstance)->::sNetwork::notifyServiceStateChange(mUserIndex, 6, net_err);
+    }
 }
 
 void nNetwork::Context::onAnsFinalize(u32 req_seq) {
@@ -157,8 +604,26 @@ inline nNetwork::Context::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 
 nNetwork::Context::MyDTI nNetwork::Context::DTI("nNetwork::Context", &::MtObject::DTI, 632ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nNetwork::Context::MyDTI::newInstance() const {
-    DDON_STUB("nNetwork::Context::MyDTI::newInstance")
-    return nullptr;
+MtObject* nNetwork::Context::MyDTI::newInstance() const {
+    return new (16u) ::nNetwork::Context;
+}
+
+inline void nNetwork::Context::init() {
+    mpContext = MtNetCore::getInstance()->newContext(mUserIndex, mService, mOption);
+    if (mpContext != nullptr) {
+        mpFriendList = mpContext->getFriendList();
+        mpContext->addListener(this);
+        mIsSignInChange = true;
+    } else {
+        MtNetError err;
+        err.mNo = 0x80000013;
+        err.mCause = 0;
+        err.mNative = 0x80000000;
+        if (mState != STATE_ERROR && mState != STATE_SHUTDOWN) {
+            mServiceError = err;
+            mState = STATE_ERROR;
+            sNetwork::getInstance()->notifyServiceStateChange(mUserIndex, STATE_ERROR, &err);
+        }
+    }
 }
 

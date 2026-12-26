@@ -135,6 +135,14 @@ inline sObjCondition* sObjCondition::getInstance() {
 #include "rOcdIrAdj.h"
 #include "rOcdPriority.h"
 
+inline rOcdIrAdjPL* sObjCondition::getOcdIrAdjPLRes() const {
+    return mpOcdIrAdjPLRes;
+}
+
+inline rOcdIrAdj* sObjCondition::getOcdIrAdjRes() const {
+    return mpOcdIrAdjRes;
+}
+
 inline MtAllocator* sObjCondition::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::sObjCondition::DTI);
 }

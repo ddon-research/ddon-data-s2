@@ -1,13 +1,16 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "sPadExt.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "sInputManager.h"
 #include "../../XFramework/sMain.h"
 #include "../../XFramework/sPad.h"
@@ -23,9 +26,28 @@ void* sPadExt::operator new(size_t sz, u32 align) {
     return sPadExt::getAllocator()->memAlloc(sz, align, sPadExt::DTI.getID());
 }
 
+sPadExt::sPadExt() : sPad(0u) {
+    mPrevTimer = 0;
+    mDeltaTime = 0;
+    mPadInfo[0].mPadId = 0;
+    mPadInfo[0].mIsEnable = false;
+    mGamePadId = 0;
+    mIsIgnore = false;
+    mIgnoreTimer = 0;
+    mPadInfo[0].mIsVibEnable = true;
+    mPad[0].Info.Input_attr = mPad[0].Info.Input_attr & 0xFFFFFFFDu;
+    mPad[1].Info.Input_attr = mPad[1].Info.Input_attr & 0xFFFFFFFDu;
+    mPad[2].Info.Input_attr = mPad[2].Info.Input_attr & 0xFFFFFFFDu;
+    mPad[3].Info.Input_attr = mPad[3].Info.Input_attr & 0xFFFFFFFDu;
+    mIsRemotePlay = false;
+    mIsAutoRunButtonHold = false;
+    mOldActive = false;
+    mIsEnableActiveWindow = false;
+    mIsEnableWindowPadNo = false;
+    mIsEnableReplaceDC = false;
+}
+
 sPadExt::~sPadExt() {
-    DDON_STUB("sPadExt::~sPadExt")
-    /* stub */
 }
 
 __attribute__((weak)) void sPadExt::move() {
@@ -33,7 +55,7 @@ __attribute__((weak)) void sPadExt::move() {
     /* stub */
 }
 
-__attribute__((weak)) void sPadExt::reset() {
+void sPadExt::reset() {
 }
 
 void sPadExt::createProperty(MtPropertyList& s) {
@@ -151,9 +173,8 @@ inline sPadExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id
 
 sPadExt::MyDTI sPadExt::DTI("sPadExt", &::sPad::DTI, 5632ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* sPadExt::MyDTI::newInstance() const {
-    DDON_STUB("sPadExt::MyDTI::newInstance")
-    return nullptr;
+MtObject* sPadExt::MyDTI::newInstance() const {
+    return new (16u) sPadExt;
 }
 
 const MtDTI& sPadExt::cPadInfo::getDTI() const {

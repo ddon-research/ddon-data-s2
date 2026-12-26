@@ -1,9 +1,14 @@
-// The host stand-in for a PS4 SDK header that a unit includes and calls
-// nothing from: a stub's unit includes the SDK headers of the imports its
-// code calls, so a writer can call them, while the unit's own bodies call
-// none (each import a body calls is declared from its ELF symbol). The PS4
-// compile reads the SDK's own; the host needs only that the include
-// resolves. A unit that comes to call one of these imports fails to compile
-// on the host, and the header then gets a stand-in of its own that declares
-// it, as `<net.h>` does.
+// The host stand-in for the PS4 SDK's `<system_service.h>`: only what the
+// units call (sApp's language, aInit's start, sSound's start and end), spelled as SDK 2.500's
+// header does (C linkage), with `SceSystemServiceParamId` written out as the `int32_t` it names.
+// They have no definition, so a program's link traps each by name.
 #pragma once
+
+#include <cstdint>
+
+extern "C" {
+int32_t sceSystemServiceParamGetInt(int32_t paramId, int32_t* value);
+int32_t sceSystemServiceHideSplashScreen();
+int32_t sceSystemServiceDisableMusicPlayer();
+int32_t sceSystemServiceReenableMusicPlayer();
+}

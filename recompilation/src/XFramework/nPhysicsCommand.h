@@ -174,3 +174,29 @@ namespace nPhysics {
 
 inline nPhysics::Command::SET_ADDITIONAL_SPRING_POWER::SET_ADDITIONAL_SPRING_POWER() {
 }
+
+inline nPhysics::Command::ADD_FORCE::ADD_FORCE() {
+    // unproven
+    Type = TYPE_ADD_FORCE;
+}
+
+inline nPhysics::Command::ADD_POSITION_FORCE::ADD_POSITION_FORCE() {
+    Type = TYPE_ADD_POSITION_FORCE;
+}
+
+inline nPhysics::Command::ADD_TORQUE::ADD_TORQUE() {
+    Type = 9;
+}
+
+inline nPhysics::Command::APPLY_WORLD_OFFSET::APPLY_WORLD_OFFSET() {
+    Type = nPhysics::Command::TYPE_APPLY_WORLD_OFFSET;
+    ID = 0;
+}
+
+inline nPhysics::Command::SET_LINEAR_VELOCITY::SET_LINEAR_VELOCITY() {
+    Type = nPhysics::Command::TYPE_SET_LINEAR_VELOCITY;
+}
+
+inline nPhysics::Command::SET_POSTURE::SET_POSTURE() {
+    Type = nPhysics::Command::TYPE_SET_POSTURE;
+}

@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIPopPartyMember.h"
 #include "Protocol/PacketData/Community.h"
 #include "../../MT/MtAllocator.h"
@@ -17,6 +18,9 @@
 #include "cMenuBase.h"
 #include "../../XFramework/cResource.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -48,9 +52,44 @@ bool uGUIPopPartyMember::loadResource() {
     return loadGMDarc(getArcTag(0u), "RES_ID_POPPARTYMEMBER_RES_GMD", 0u);
 }
 
-__attribute__((weak)) void uGUIPopPartyMember::setup() {
-    DDON_STUB("uGUIPopPartyMember::setup")
-    /* stub */
+void uGUIPopPartyMember::setup() {
+    uGUIBase::setup();
+    if (!mIsEndLoadResource) {
+        return;
+    }
+    setPriority(static_cast<sGUIExt*>(sGUI::getInstance())->issuePriority(sGUIExt::PRIOGRP_HIGH), true);
+    setPlay(true);
+    getCastInstance(mData.mpINST_Null_all, 3);
+    cGUIUtility::setVisible(mData.mpINST_Null_all, false);
+    setObjectMessageFromId(6, 4, getGMDMsg(0, 0), 0, false);
+    setObjectMessageFromId(84, 2, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 30), 0, false);
+    setObjectMessageFromId(84, 3, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 31), 0, false);
+    const f32 offset_y = getVariableInitParamS32FromId(3);
+    for (u32 i = 0; i < 8; i++) {
+        cGUIInstNull* const inst_null_list = (i == 0) ? nullptr : mPartyMembers[0].mpINST_Null_list;
+        partyMemberSetup(mPartyMembers[i], inst_null_list, offset_y * i);
+    }
+    cGUIInstAnimation* inst;
+    getCastInstance(inst, 152);
+    if (inst != nullptr) {
+        mButton.setup(this, inst, getGMDMsg(1, 0), -1.0f);
+        mButton.setFocus(true);
+        mButton.setPosPointerReqAuto(true);
+    }
+    uGUIBase::cVerticalList* const ctrl = createControl<uGUIBase::cVerticalList>(1, nullptr, 1);
+    if (ctrl != nullptr) {
+        ctrl->setMessageEvent<uGUIPopPartyMember>(&uGUIPopPartyMember::evCtrlDecide, nGUIExt::TRG_DECIDE, nullptr);
+        ctrl->setMessageEvent<uGUIPopPartyMember>(&uGUIPopPartyMember::evCtrlCancel, nGUIExt::TRG_CANCEL, nullptr);
+        ctrl->setMessageEvent<uGUIPopPartyMember>(&uGUIPopPartyMember::evCtrlDecide, nGUIExt::MOUSE_LCLICK, nullptr);
+        ctrl->setTrgLoop(true);
+        ctrl->setFocus(true);
+        mpCtrlV = ctrl;
+        mButton.addMouseTouchList(ctrl, 0, -1, true);
+    }
+    mIsSetup = true;
+    if (!sMenu::getInstance()->getMenuPartyManager()->isMove()) {
+        setNextFunc(&uGUIPopPartyMember::updateInit);
+    }
 }
 
 void uGUIPopPartyMember::kill() {
@@ -90,7 +129,7 @@ void uGUIPopPartyMember::moveInput() {
     mpCtrlV->execute();
 }
 
-__attribute__((weak)) void uGUIPopPartyMember::moveEvent() {
+void uGUIPopPartyMember::moveEvent() {
 }
 
 __attribute__((weak)) void uGUIPopPartyMember::updateInit() {
@@ -113,7 +152,7 @@ u32 uGUIPopPartyMember::evCtrlCancel(cControl::Message* msg) {
     return 0;
 }
 
-__attribute__((weak)) void uGUIPopPartyMember::partyMemberSetup(uGUIPopPartyMember::PartyMember& partyMember, cGUIInstNull* pINST_Null_list, f32 offsetY) {
+void uGUIPopPartyMember::partyMemberSetup(uGUIPopPartyMember::PartyMember& partyMember, cGUIInstNull* pINST_Null_list, f32 offsetY) {
     cGUIInstNull* inst_null_list;
     if (pINST_Null_list != nullptr) {
         inst_null_list = static_cast<cGUIInstNull*>(ManageDuplicate(pINST_Null_list, pINST_Null_list->getParent()));
@@ -168,8 +207,11 @@ inline uGUIPopPartyMember::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 
 uGUIPopPartyMember::MyDTI uGUIPopPartyMember::DTI("uGUIPopPartyMember", &::uGUIsMenuBase::DTI, 4368ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIPopPartyMember::MyDTI::newInstance() const {
-    DDON_STUB("uGUIPopPartyMember::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIPopPartyMember::MyDTI::newInstance() const {
+    return new (16u) uGUIPopPartyMember;
+}
+
+inline uGUIPopPartyMember::PartyMember::PartyMember() {
+    // unproven
 }
 

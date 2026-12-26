@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cPcTouchAction.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtObject.h"
@@ -7,6 +8,9 @@
 #include "cMenuBase.h"
 #include "cUIObject.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "sMenu.h"
 #include "uDDOModel.h"
 #ifndef DDON_STUB
@@ -41,9 +45,33 @@ void cPcTouchAction::updatePtr() {
     mpTarget = nullptr;
 }
 
-__attribute__((weak)) void cPcTouchAction::init(uDDOModel* pOwner, uDDOModel* pTarget) {
-    DDON_STUB("cPcTouchAction::init")
-    /* stub */
+void cPcTouchAction::init(uDDOModel* pOwner, uDDOModel* pTarget) {
+    // Approximate from the ELF
+    if (mRno != 0) {
+        return;
+    }
+    if (pOwner == nullptr) {
+        return;
+    }
+    if (pOwner->isEnable()) {
+        if (pTarget != nullptr) {
+            if (pTarget->isEnable()) {
+                mpOwner = pOwner;
+                mpTarget = pTarget;
+                unsigned short t0 = *reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pTarget) + 8040);
+                sMenu* t1 = sMenu::mpInstance;
+                cContextInstance* t2 = pTarget->getContextInst();
+                if (pTarget->mIsPlayer) {
+                    t1->mMenuSubMenu.initSubMenu(24, cContextInterface::getPlCharacterId(t2), 1, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr));
+                    mRno = 1;
+                } else {
+                    u32 t3 = cContextInterface::getPawnId(t2);
+                    t1->mMenuSubMenu.initSubMenu(25, t3, 0, cContextInterface::getPawnOwnerCharacterId(mpTarget->getContextInst()));
+                    mRno = 1;
+                }
+            }
+        }
+    }
 }
 
 void cPcTouchAction::move() {

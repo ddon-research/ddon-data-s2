@@ -111,6 +111,10 @@ inline void* sToolExt::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtMemoryAllocator.h"
 
+inline sToolExt::sToolExt(u32 buf_size) : sTool(buf_size) {
+    // unproven
+}
+
 inline MtAllocator* sToolExt::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::sToolExt::DTI);
 }

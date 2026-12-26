@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUITitle.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -17,6 +18,9 @@
 #include "cOpeningMovie.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -40,6 +44,9 @@
 #define DDON_STUB(name)
 #endif
 
+extern const MtFloat4 elf_mMenuUVTable_25b54b0[6] __asm__("_ZL12mMenuUVTable") __attribute__((visibility("hidden")));
+extern bool isRunLauncher;
+
 MT_CHAR gResourceVersion[64];
 
 const MtDTI& uGUITitle::getDTI() const {
@@ -51,7 +58,6 @@ void* uGUITitle::operator new(size_t sz, u32 align) {
 }
 
 uGUITitle::uGUITitle() : uGUIBase(0u, false) {
-    // Approximate from the ELF
     mpInstAnimLogoBack = nullptr;
     mpInstAnimFixLogo = nullptr;
     mpInstScr = nullptr;
@@ -171,12 +177,25 @@ void uGUITitle::kill() {
     sGame::getInstance()->fadeIn(0.0f, 0u);
 }
 
-__attribute__((weak)) void uGUITitle::updatePtr() {
+void uGUITitle::updatePtr() {
 }
 
-__attribute__((weak)) void uGUITitle::updateInit() {
-    DDON_STUB("uGUITitle::updateInit")
-    /* stub */
+void uGUITitle::updateInit() {
+    MtSize DefaultSize;
+    MtSize size;
+    DefaultSize = MtSizeF(mpObjWindows[1]->getSize());
+    applyCast(mpObjMsg, getObjectFromId(getInstance(42, false), 2));
+    size.h = DefaultSize.h * mpObjMsg->getLineNum(0);
+    size.w = mpObjMsg->mMsgWidth;
+    MtSize tmpSize = size - DefaultSize;
+    MtFloat2 ofs;
+    ofs.x = tmpSize.w;
+    mpObjWindows[0]->setPositionX(mpObjWindows[0]->getPositionX() - ofs.x);
+    size.w = floor(static_cast<f32>(size.w));
+    size.h = floor(static_cast<f32>(size.h));
+    mpObjWindows[1]->setSize(MtFloat2(size.w, size.h));
+    sGame::getInstance()->fadeIn(0.0f, 0);
+    setNextFunc(&uGUITitle::updateIn);
 }
 
 void uGUITitle::updateIn() {
@@ -212,19 +231,196 @@ void uGUITitle::updateOut() {
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUITitle::updateExit);
 }
 
-__attribute__((weak)) void uGUITitle::updateMovie() {
-    DDON_STUB("uGUITitle::updateMovie")
-    /* stub */
+void uGUITitle::updateMovie() {
+    updateDisp();
+    switch (static_cast<unsigned int>(mRno - 1)) {
+        case 0:
+        {
+            if (mIsFlowEnd) {
+                mRno = 2;
+            }
+            break;
+        }
+        case 1:
+        {
+            mIsEffectOff = true;
+            if (mpOpeningMovie != nullptr) {
+                delete mpOpeningMovie;
+                mpOpeningMovie = nullptr;
+                cOpeningMovie* t2 = new (16u) cOpeningMovie;
+                if ((mpOpeningMovie = t2) != nullptr) {
+                    t2->mEndFadeType = 0;
+                    t2->initMovie(0u);
+                    mRno = 3;
+                }
+            } else {
+                cOpeningMovie* t2 = new (16u) cOpeningMovie;
+                if ((mpOpeningMovie = t2) != nullptr) {
+                    t2->mEndFadeType = 0;
+                    t2->initMovie(0u);
+                    mRno = 3;
+                }
+            }
+            break;
+        }
+        case 2:
+        {
+            if (mpOpeningMovie != nullptr) {
+                if (mRno == 3) {
+                    if (static_cast<unsigned char>(mpOpeningMovie->mRno0 + 253) <= 1) {
+                        mpInstNull->setVisible(false);
+                        sGame::getInstance()->fadeIn(0.0f, 0u);
+                        mRno = 4;
+                        if (mpOpeningMovie->moveMovie()) {
+                            if (mpOpeningMovie != nullptr) {
+                                delete mpOpeningMovie;
+                                mpOpeningMovie = nullptr;
+                                mRno = 5;
+                                mIsEffectOff = false;
+                            } else {
+                                mRno = 5;
+                                mIsEffectOff = false;
+                            }
+                        }
+                    } else {
+                        if (mpOpeningMovie->moveMovie()) {
+                            if (mpOpeningMovie != nullptr) {
+                                delete mpOpeningMovie;
+                                mpOpeningMovie = nullptr;
+                                mRno = 5;
+                                mIsEffectOff = false;
+                            } else {
+                                mRno = 5;
+                                mIsEffectOff = false;
+                            }
+                        }
+                    }
+                } else {
+                    if (mpOpeningMovie->moveMovie()) {
+                        if (mpOpeningMovie != nullptr) {
+                            delete mpOpeningMovie;
+                            mpOpeningMovie = nullptr;
+                            mRno = 5;
+                            mIsEffectOff = false;
+                        } else {
+                            mRno = 5;
+                            mIsEffectOff = false;
+                        }
+                    }
+                }
+            }
+            break;
+        }
+        case 3:
+        {
+            if (mpOpeningMovie != nullptr) {
+                if (mRno == 3) {
+                    if (static_cast<unsigned char>(mpOpeningMovie->mRno0 + 253) <= 1) {
+                        mpInstNull->setVisible(false);
+                        sGame::getInstance()->fadeIn(0.0f, 0u);
+                        mRno = 4;
+                        if (mpOpeningMovie->moveMovie()) {
+                            if (mpOpeningMovie != nullptr) {
+                                delete mpOpeningMovie;
+                                mpOpeningMovie = nullptr;
+                                mRno = 5;
+                                mIsEffectOff = false;
+                            } else {
+                                mRno = 5;
+                                mIsEffectOff = false;
+                            }
+                        }
+                    } else {
+                        if (mpOpeningMovie->moveMovie()) {
+                            if (mpOpeningMovie != nullptr) {
+                                delete mpOpeningMovie;
+                                mpOpeningMovie = nullptr;
+                                mRno = 5;
+                                mIsEffectOff = false;
+                            } else {
+                                mRno = 5;
+                                mIsEffectOff = false;
+                            }
+                        }
+                    }
+                } else {
+                    if (mpOpeningMovie->moveMovie()) {
+                        if (mpOpeningMovie != nullptr) {
+                            delete mpOpeningMovie;
+                            mpOpeningMovie = nullptr;
+                            mRno = 5;
+                            mIsEffectOff = false;
+                        } else {
+                            mRno = 5;
+                            mIsEffectOff = false;
+                        }
+                    }
+                }
+            }
+            break;
+        }
+        case 4:
+        {
+            if (sWeatherManager::getInstance()->isEnableWeather()) {
+                mpInstNull->setVisible(true);
+                rSoundStreamRequest* prRequest = static_cast<sSoundExt*>(sSound::getInstance())->getNoStopStream(static_cast<const MtDTI*>(&aMenu::DTI));
+                if (prRequest != nullptr) {
+                    static_cast<sSoundExt*>(sSound::getInstance())->requestStream(prRequest, 30u, reinterpret_cast<const uintptr>(this), static_cast<sSound::CALLBACK_FUNC>(nullptr), static_cast<void*>(nullptr));
+                    sGame::getInstance()->fadeIn(0.0f, 0u);
+                    setFlowAndInit(8u, false);
+                    mpInstAnimFixLogo->setSequenceId(0xF4242u);
+                    mpInstAnimLogoBack->setSequenceId(0xF4242u);
+                } else {
+                    sGame::getInstance()->fadeIn(0.0f, 0u);
+                    setFlowAndInit(8u, false);
+                    mpInstAnimFixLogo->setSequenceId(0xF4242u);
+                    mpInstAnimLogoBack->setSequenceId(0xF4242u);
+                }
+                mRno = 6;
+            }
+            break;
+        }
+        default:
+        {
+            if (mIsFlowEnd) {
+                mRno = 0;
+                mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUITitle::updateWait);
+                setSequenceIdWithTexRect(mpCtrl->getCurrentPos(), 4u);
+                mpInstAnimFixLogo->setSequenceId(1u);
+                mpInstAnimLogoBack->setSequenceId(1u);
+            }
+            break;
+        }
+    }
 }
 
 void uGUITitle::updateCredit() {
-    // Approximate from the ELF
-    unsigned int j0;
     updateDisp();
     if (!mIsFlowEnd) {
         return;
     }
-    if (mRno == 8) {
+    switch (mRno) {
+    case RNO_CREDIT_INIT:
+        if (mpGUIMenuChild != nullptr) {
+            mpGUIMenuChild->kill();
+            mpGUIMenuChild = nullptr;
+        }
+        if (mpCtrl->getCurrentTag() == 3) {
+            mpGUIMenuChild = new (16u) uGUICredit;
+            if (mpGUIMenuChild != nullptr) {
+                sUnit::getInstance()->addBottom(LINE_18, mpGUIMenuChild, sUnitExt::GPT_UI_SUB);
+                static_cast<uGUICredit*>(mpGUIMenuChild)->setCreditType(0);
+            }
+        } else {
+            mpGUIMenuChild = new (16u) uGUIOption;
+            if (mpGUIMenuChild != nullptr) {
+                sUnit::getInstance()->addBottom(LINE_18, mpGUIMenuChild, sUnitExt::GPT_UI_SUB);
+                static_cast<uGUIOption*>(mpGUIMenuChild)->setOptionType(1);
+            }
+        }
+        mRno = RNO_CREDIT_WAIT;
+        break;
+    case RNO_CREDIT_WAIT:
         if (mpGUIMenuChild != nullptr) {
             if (mpGUIMenuChild->mResult == RESULT_EXIT) {
                 mpGUIMenuChild->kill();
@@ -232,41 +428,17 @@ void uGUITitle::updateCredit() {
                 mpInstAnimFixLogo->setSequenceId(0xF4242u);
                 mpInstAnimLogoBack->setSequenceId(0xF4242u);
                 setFlowAndInit(8u, false);
-                mRno = 9;
+                mRno = RNO_CREDIT_END;
             }
         }
-    } else {
-        if (mRno == 7) {
-            if (mpGUIMenuChild != nullptr) {
-                mpGUIMenuChild->kill();
-                mpGUIMenuChild = nullptr;
-            }
-            if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpCtrl) + 3120)) != 0) {
-                j0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpCtrl) + 3120)) + (static_cast<long>(static_cast<int>(mpCtrl->getCurrentTag())) * 4)) + 0);
-            } else {
-                j0 = mpCtrl->getCurrentTag();
-            }
-            if (j0 == 3) {
-                uGUICredit* t0 = new (16u) uGUICredit;
-                if ((mpGUIMenuChild = static_cast<uGUIBase*>(t0)) != nullptr) {
-                    sUnit::getInstance()->addBottom(LINE_18, static_cast<cUnit*>(t0), sUnitExt::GPT_UI_SUB);
-                    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpGUIMenuChild) + 6208) = 0;
-                }
-            } else {
-                uGUIOption* t1 = new (16u) uGUIOption;
-                if ((mpGUIMenuChild = static_cast<uGUIBase*>(t1)) != nullptr) {
-                    sUnit::getInstance()->addBottom(LINE_18, static_cast<cUnit*>(t1), sUnitExt::GPT_UI_SUB);
-                    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpGUIMenuChild) + 2400) = 1;
-                }
-            }
-            mRno = 8;
-        } else {
-            mRno = 0;
-            mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUITitle::updateWait);
-            setSequenceIdWithTexRect(mpCtrl->getCurrentPos(), 4u);
-            mpInstAnimFixLogo->setSequenceId(1u);
-            mpInstAnimLogoBack->setSequenceId(1u);
-        }
+        break;
+    default:
+        mRno = RNO_NONE;
+        mpCurrentFunc = static_cast<void (uGUIBase::*)()>(&uGUITitle::updateWait);
+        setSequenceIdWithTexRect(mpCtrl->getCurrentPos(), 4u);
+        mpInstAnimFixLogo->setSequenceId(1u);
+        mpInstAnimLogoBack->setSequenceId(1u);
+        break;
     }
 }
 
@@ -275,9 +447,15 @@ void uGUITitle::updateExit() {
     end();
 }
 
-__attribute__((weak)) void uGUITitle::updateGameExit() {
-    DDON_STUB("uGUITitle::updateGameExit")
-    /* stub */
+void uGUITitle::updateGameExit() {
+    updateDisp();
+    if (!mIsFlowEnd) {
+        return;
+    }
+    mIsEffectOff = true;
+    sGame::getInstance()->fadeOut(0.0f, 0u);
+    isRunLauncher = true;
+    sMain::getInstance()->exit();
 }
 
 u32 uGUITitle::evCtrlDecide(cControl::Message* msg) {
@@ -493,14 +671,55 @@ u32 uGUITitle::evCtrlDecide(cControl::Message* msg) {
     }
 }
 
-__attribute__((weak)) u32 uGUITitle::evCtrlMove(cControl::Message* msg) {
-    DDON_STUB("uGUITitle::evCtrlMove")
-    return {};
+u32 uGUITitle::evCtrlMove(cControl::Message* msg) {
+    if (msg != nullptr) {
+        if (msg->reason != nGUIExt::MOUSE_OVER && msg->reason != nGUIExt::MOUSE_DECIDE) {
+            static_cast<sSoundExt*>(sSound::getInstance())->requestSe(mpSeRes, 1, reinterpret_cast<uintptr>(this), 0, nullptr, nullptr);
+        }
+        mPosYCursorTgt = mPosYCursorInit + mDistCursor * msg->pSender->getCurrentPos();
+        for (s32 i = 0; i < mMenuNum; i++) {
+            if (i == msg->pSender->getCurrentPos()) {
+                setSequenceIdWithTexRect(i, 4);
+            } else {
+                setSequenceIdWithTexRect(i, 1);
+            }
+        }
+        updateDisp();
+    }
+    return 0;
 }
 
-__attribute__((weak)) void uGUITitle::updateDisp() {
-    DDON_STUB("uGUITitle::updateDisp")
-    /* stub */
+void uGUITitle::updateDisp() {
+    if (mpCtrl == nullptr) {
+        return;
+    }
+    if (mpInstNull == nullptr || mpInstNull->getDTI() != cGUIInstNull::DTI) {
+        return;
+    }
+    if (mpInstScr == nullptr || mpInstScr->getDTI() != cGUIInstNull::DTI) {
+        return;
+    }
+    if (mpGUIMenuChild != nullptr) {
+        if (mpCtrl->getCurrentTag() != SEL_CREDITS) {
+            mAlpha -= sMain::getInstance()->getDeltaTime() / sMain::getInstance()->getFps();
+            if (mAlpha < 0.5f) {
+                mAlpha = 0.5f;
+            }
+        }
+    } else {
+        mAlpha += sMain::getInstance()->getDeltaTime() / sMain::getInstance()->getFps();
+        if (mAlpha > 1.0f) {
+            mAlpha = 1.0f;
+        }
+    }
+    static_cast<cGUIInstNull*>(mpInstNull)->setColorScale(MtVector4(1.0f, 1.0f, 1.0f, mAlpha));
+    f32 fMove = mPosYCursorTgt - static_cast<cGUIInstNull*>(mpInstScr)->getPositionY();
+    if (fabsf(fMove) > 1.0f) {
+        fMove *= 0.5f;
+        static_cast<cGUIInstNull*>(mpInstScr)->setPositionY(static_cast<cGUIInstNull*>(mpInstScr)->getPositionY() + fMove);
+    } else {
+        static_cast<cGUIInstNull*>(mpInstScr)->setPositionY(mPosYCursorTgt);
+    }
 }
 
 __attribute__((weak)) void uGUITitle::createMenu() {
@@ -508,9 +727,24 @@ __attribute__((weak)) void uGUITitle::createMenu() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUITitle::setSequenceIdWithTexRect(s32 index, u32 seqId) {
-    DDON_STUB("uGUITitle::setSequenceIdWithTexRect")
-    /* stub */
+void uGUITitle::setSequenceIdWithTexRect(s32 index, u32 seqId) {
+    if (index > -1) {
+        if (index < mMenuNum) {
+            setSequenceId(static_cast<cGUIInstAnimation*>(mpInstMenu[index]), seqId, false);
+            cGUIObjTexture* pTex00 = static_cast<cGUIObjTexture*>(getObjectFromId(mpInstMenu[index], 4u));
+            cGUIObjTexture* pTex01 = static_cast<cGUIObjTexture*>(getObjectFromId(mpInstMenu[index], 5u));
+            cGUIObjTexture* pTex02 = static_cast<cGUIObjTexture*>(getObjectFromId(mpInstMenu[index], 2u));
+            if (pTex00 != nullptr) {
+                if (pTex01 != nullptr) {
+                    if (pTex02 != nullptr) {
+                        pTex00->setTextureRect(elf_mMenuUVTable_25b54b0[mMenuTag[index]]);
+                        pTex01->setTextureRect(elf_mMenuUVTable_25b54b0[mMenuTag[index]]);
+                        pTex02->setTextureRect(elf_mMenuUVTable_25b54b0[mMenuTag[index]]);
+                    }
+                }
+            }
+        }
+    }
 }
 
 inline uGUITitle::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -518,7 +752,6 @@ inline uGUITitle::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 
 uGUITitle::MyDTI uGUITitle::DTI("uGUITitle", &::uGUIBase::DTI, 2640ul, 0u, 0u);
 
 MtObject* uGUITitle::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) uGUITitle;
 }
 

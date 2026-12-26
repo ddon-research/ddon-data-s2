@@ -18,7 +18,5 @@ s32 via::Atomic::dec(volatile s32* addend) {
 }
 
 via_atomic_bool::~via_atomic_bool() {
-    DDON_STUB("via_atomic_bool::~via_atomic_bool")
-    /* stub */
 }
 

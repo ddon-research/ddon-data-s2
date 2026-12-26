@@ -12,6 +12,19 @@
 #define DDON_STUB(name)
 #endif
 
+const MtDTI& nAI::EnumObject::getDTI() const {
+    return nAI::EnumObject::DTI;
+}
+
+const MT_ENUM* nAI::EnumObject::getTable(s32& count) {
+    count = 0;
+    return nullptr;
+}
+
+MtObject* nAI::EnumObject::MyDTI::newInstance() const {
+    return new (16u) ::nAI::EnumObject;
+}
+
 const MtDTI& nAI::EnumProp::getDTI() const {
     return nAI::EnumProp::DTI;
 }
@@ -25,7 +38,7 @@ void nAI::EnumProp::createProperty(MtPropertyList& s) {
     s << ::MtProperty(static_cast<MtObject*>(this), "mEnumName", &mEnumName, 0u, 0u);
 }
 
-__attribute__((weak)) void nAI::EnumProp::open() {
+void nAI::EnumProp::open() {
     struct TABLE {
         MT_CTSTR name;
         s32 value;
@@ -53,16 +66,43 @@ __attribute__((weak)) void nAI::EnumProp::open() {
     }
 }
 
-__attribute__((weak)) nAI::EnumProp& nAI::EnumProp::operator=(nAI::EnumProp& p) {
-    DDON_STUB("nAI::EnumProp::operator=")
-    __builtin_unreachable();
+nAI::EnumProp& nAI::EnumProp::operator=(nAI::EnumProp& p) {
+    mValue = p.mValue;
+    mName = p.mName.ptr();
+    mEnumName = p.mEnumName.ptr();
+    return *this;
 }
+
+MtObject* nAI::EnumProp::MyDTI::newInstance() const {
+    return new (MtMemoryAllocator::getAllocator(::nAI::EnumProp::DTI)->memAlloc(sizeof(::nAI::EnumProp), 16u, ::nAI::EnumProp::DTI.getID())) ::nAI::EnumProp;
+}
+
+const MtDTI& nAI::LocalPropertyList::getDTI() const {
+    return nAI::LocalPropertyList::DTI;
+}
+
+MtObject* nAI::LocalPropertyList::MyDTI::newInstance() const {
+    return new (16u) ::nAI::LocalPropertyList;
+}
+
+inline nAI::LocalPropertyList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nAI::LocalPropertyList::MyDTI nAI::LocalPropertyList::DTI("nAI::LocalPropertyList", &::MtObject::DTI, 24ul, 0u, 0u);
+
+inline nAI::EnumObject::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nAI::EnumObject::MyDTI nAI::EnumObject::DTI("nAI::EnumObject", &::MtObject::DTI, 8ul, 0u, 0u);
 
 inline nAI::EnumProp::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nAI::EnumProp::MyDTI nAI::EnumProp::DTI("nAI::EnumProp", &::MtObject::DTI, 40ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nAI::EnumProp::MyDTI::newInstance() const {
-    return new (MtMemoryAllocator::getAllocator(::nAI::EnumProp::DTI)->memAlloc(sizeof(::nAI::EnumProp), 16u, ::nAI::EnumProp::DTI.getID())) ::nAI::EnumProp;
+inline void nAI::LocalPropertyList::destroyPool() {
+    // unproven
+    if (mPool != nullptr) {
+        delete[] mPool;
+    }
+    mPoolLength = 0;
+    mPool = nullptr;
 }
 

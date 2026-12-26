@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cpEmDmgTimer.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -8,6 +9,9 @@
 #include "../../XFramework/cUnit.h"
 #include "cpComponent.h"
 #include "../../generated/shared/nEnemy.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rEmDmgTimerTbl.h"
 #include "../../XFramework/sMain.h"
 #include "uDDOModel.h"
@@ -72,14 +76,53 @@ void cpEmDmgTimer::updatePtr() {
     mpModel = nullptr;
 }
 
-__attribute__((weak)) void cpEmDmgTimer::setDownTimer(nEnemy::DMG_TIMER_TYPE type) {
-    DDON_STUB("cpEmDmgTimer::setDownTimer")
-    /* stub */
+void cpEmDmgTimer::setDownTimer(nEnemy::DMG_TIMER_TYPE type) {
+    f32 timer = 0.0f;
+    f32 defaultTimer = 0.0f;
+    switch (type) {
+    case nEnemy::DTT_FROM_BLOW:
+        timer = setTimer(type);
+        defaultTimer = 60.0f;
+        break;
+    case nEnemy::DTT_FROM_CRUSH:
+        timer = setTimer(type);
+        defaultTimer = 150.0f;
+        break;
+    case nEnemy::DTT_FROM_TAKE_DOWN:
+        timer = setTimer(type);
+        defaultTimer = 240.0f;
+        if (mCurrentType == nEnemy::DTT_FROM_SWAYED) {
+            timer += mSwayTimer;
+        }
+        break;
+    default:
+        break;
+    }
+    if (mSwayTimer <= 0.0f || mCurrentType != type) {
+        mDownTimer = timer == 0.0f ? defaultTimer : timer;
+        mCurrentType = type;
+    }
 }
 
-__attribute__((weak)) void cpEmDmgTimer::setSwayTimer(nEnemy::DMG_TIMER_TYPE type) {
-    DDON_STUB("cpEmDmgTimer::setSwayTimer")
-    /* stub */
+void cpEmDmgTimer::setSwayTimer(nEnemy::DMG_TIMER_TYPE type) {
+    f32 timer = 0.0f;
+    f32 defaultTimer = 0.0f;
+    switch (type) {
+    case nEnemy::DTT_FROM_SWAYED:
+        timer = setTimer(type);
+        defaultTimer = 150.0f;
+        break;
+    case nEnemy::DTT_FROM_YOROYORO:
+        timer = setTimer(type);
+        defaultTimer = 150.0f;
+        break;
+    default:
+        break;
+    }
+    if (mSwayTimer <= 0.0f || mCurrentType != type) {
+        mSwayTimer = timer == 0.0f ? defaultTimer : timer;
+        mCurrentType = type;
+    }
 }
 
 void cpEmDmgTimer::setDownTimerEx(nEnemy::DMG_TIMER_TYPE type, f32 addTime) {

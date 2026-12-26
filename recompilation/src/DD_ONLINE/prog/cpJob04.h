@@ -13,6 +13,11 @@ class MtAllocator;
 class MtDTI;
 class MtObject;
 class cHitInfo;
+class cJob04CircleShiftBegin;
+class cJob04Custom03Shot;
+class cJob04Custom04Shot;
+class cJob04Custom10Shot;
+class cJob04ShortChargeEnd;
 class cOcdInfo;
 class uBaseModel;
 class uDDOModel;
@@ -34,6 +39,11 @@ using u8 = unsigned char;
 
 class cpJob04 : public cpJobBase
 {
+    friend class cJob04CircleShiftBegin;
+    friend class cJob04Custom03Shot;
+    friend class cJob04Custom04Shot;
+    friend class cJob04Custom10Shot;
+    friend class cJob04ShortChargeEnd;
 public:
     enum CUSTOM_WORK_NORMAL_CURCLE_TYPE
     {
@@ -295,6 +305,9 @@ inline void* cpJob04::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline cpJob04::~cpJob04() {
+}
+
 inline void cpJob04::setFeildBit(u32 bit) {
     this->mCircleFlgs = bit;
 }
@@ -342,6 +355,40 @@ inline s32 cpJob04::getAirChantCount() const {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "uHuman.h"
+
+inline void cpJob04::deleteCustomShiftCircle(const cpJob04::CIRCLE_PARAM& data) {
+    mpHuman->addShlDeleteBit(data.ShiftDeleteBit);
+    setShiftBitFlg(data.FieldBit, false);
+}
+
+inline void cpJob04::deleteNormalCircle(const cpJob04::CIRCLE_PARAM& data) {
+    mpHuman->setLimitedActInfo(data.BeginAct, false);
+    mpHuman->setLimitedActInfo(data.ClimbAct, false);
+    setFeildBitFlg(data.FieldBit, false);
+    mpHuman->addShlDeleteBit(data.DeleteBit);
+}
+
+inline void cpJob04::deleteNormalShiftCircle(const cpJob04::CIRCLE_PARAM& data) {
+    mpHuman->addShlDeleteBit(data.ShiftDeleteBit);
+    setShiftBitFlg(data.FieldBit, false);
+}
+
+inline bool cpJob04::isSoulFull() {
+    return checkFeildBitFlg(FIELD_TYPE_SOUL);
+}
+
+inline void cpJob04::setShiftBitFlg(u32 bit, bool flg) {
+    if (flg) {
+        mShiftFlgs |= bit;
+    } else {
+        mShiftFlgs &= ~bit;
+    }
+}
+
+inline void cpJob04::setSoulFullFlg(bool flg) {
+    setFeildBitFlg(FIELD_TYPE_SOUL, flg);
+}
 
 inline MtAllocator* cpJob04::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpJob04::DTI);

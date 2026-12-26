@@ -38,10 +38,31 @@ class cComponentManager;
 class cContextCharacter;
 class cContextInstance;
 class cContextInterface;
+class cCorePointInfo;
 class cDamageMsg;
 class cDamageSeInfo;
 class cDraw;
+class cEmAct015720ChanceDownPreGetup;
+class cEmActAirSwayedGetup;
+class cEmActAirSwayedLanding;
+class cEmActCatchFailedStretch;
+class cEmActCatchStartStretch;
+class cEmActCatchSuccessStretch;
+class cEmActCatchWaitStretch;
+class cEmActCaughtBeardownLoop;
+class cEmActChanceDown;
+class cEmActCrushLandingToDown;
+class cEmActDeadSelf;
+class cEmActDown;
+class cEmActFallSwayedLanding;
+class cEmActJumpSwayedGetup;
+class cEmActJumpSwayedLanding;
+class cEmActNmlTraceMove;
+class cEmActRigidLanding;
+class cEmActSwayed;
 class cEmWorkRateCtrl;
+namespace cEnemyThinkName { class cEnemyThink; }
+namespace cEvaluationName { class cCalcEvaluation; }
 class cGUIUtility;
 class cGeneralPoint;
 class cGeneralPointIterator;
@@ -51,17 +72,133 @@ class cHitGeom;
 class cHitInfo;
 class cHitInfoAfter;
 class cHitNode;
+class cHmActBringOMJumpLand;
+class cHmActBringOMLoop;
+class cHmActBringOMRelease;
+class cHmActBringOMThrow;
+class cHmActBringOMThrowAir;
+class cHmActCatchFailed;
+class cHmActCaughtBeardownLoop;
+class cHmMagicChantCustomBegin;
+class cHmMagicChantNormalBegin;
+class cHumanActBaphometEXMWarpEnd;
+class cHumanActCatapult;
+class cHumanActDeathWarp;
+class cHumanActEmotionMoving;
+class cHumanActEmotionRabbitJumpJump;
+class cHumanActErosionLost;
+class cHumanActFootwork;
+class cHumanActGetOffLadderSummit;
+class cHumanActGraspedLoop;
+class cHumanActInjuredLoop;
+class cHumanActInjuredLoopNext;
+class cHumanActItemPickOutWait;
+class cHumanActNpcTurn;
+class cHumanActOcdRescue;
+class cHumanActRun;
+class cHumanActSetMotion;
+class cHumanActSitChairBegin;
+class cHumanActSitChairSuccess;
+class cHumanActStaminaOutLand;
+class cHumanActStaminaRescue;
+class cHumanActTouchAct;
+class cHumanActTouchActBase;
+class cHumanActTouchActLoop;
+class cHumanActUkemi;
+class cHumanActVerticalJump;
+class cHumanActWalk;
+class cHumanActWallClimbDetach;
+class cJob010Custom01AirStrike;
+class cJob01Guard;
+class cJob02Custom01_attack01;
+class cJob02Custom14_ZentyuLoop;
+class cJob02WallJump;
+class cJob02WireWait;
+class cJob03ClimbAttack;
+class cJob04AttackAirS;
+class cJob04AttackS;
+class cJob04CircleShiftBegin;
+class cJob04ShortChargeEnd;
+class cJob04SoulImpact;
+class cJob05ClimbEnemyAttackLoop;
+class cJob05ClimbEnemyAttackStart;
+class cJob05Custom12Shot;
+class cJob05Custom13Attack;
+class cJob05ElementalGuard;
+class cJob05Guard;
+class cJob05GuardAirReaction;
+class cJob05LightBase_Loop;
+class cJob06BackStep;
+class cJob06IceSpearChargeShotSpear;
+class cJob06ProminentSphereControlSphere;
+class cJob06ProminentSphereNextChant;
+class cJob06ProminentSphereShot;
+class cJob07AttackAirS00;
+class cJob07ClimbEnemyAttack;
+class cJob07Custom11PurificationBringerLoop;
+class cJob09ReleaseAlchemy;
+class cJob10Custom06Fire;
+class cJob10Custom06FireClimb;
+class cNetGameServer;
+class cOcdBadErosionBase;
+class cOcdBadMgcAtkHuman;
+class cOcdBadMgcDefHuman;
+class cOcdBadOilHuman;
+class cOcdBadPhysAtkHuman;
+class cOcdBadPhysDefHuman;
+class cOcdBadWeakening;
+class cOcdCurseHuman;
+class cOcdElectricEnemy;
 class cOcdElementCover;
+class cOcdGoodDarkDefHuman;
+class cOcdGoodElectricDefHuman;
+class cOcdGoodEnduranceHuman;
+class cOcdGoodFireDefHuman;
+class cOcdGoodGutsHuman;
+class cOcdGoodHitPointHuman;
+class cOcdGoodHolyDefHuman;
+class cOcdGoodIceDefHuman;
+class cOcdGoodMgcAtkHuman;
+class cOcdGoodMgcDefHuman;
+class cOcdGoodPhysAtkHuman;
+class cOcdGoodPhysDefHuman;
+class cOcdGoodPowerHuman;
+class cOcdGoodStaminaHuman;
+class cOcdGoodStatusHuman;
+class cOcdHumanErosionEndurance;
+class cOcdHumanSolaceFeild;
 class cOcdInfo;
+class cOcdSleepHuman;
+class cOcdSlow;
+class cOcdSoftBodyHuman;
+class cOcdSpreadHuman;
+class cOcdStunHuman;
+class cOcdWetHuman;
 class cParentRegionStatus;
+class cPawnAIAction;
+class cPawnActInterAutoMotion;
+class cPawnActInterBase;
 class cPawnActInterDamage;
+class cPawnActInterEnemyClimbAttack;
+class cPawnActInterEscapeNotice;
+class cPawnActInterMove;
 class cPawnActInterReload;
 class cPawnActInterSearchCorePoint;
 class cPawnActInterSearchMaskPoint;
+class cPlActWpnBow;
+class cPlActWpnBowBase;
+class cPlDeadFlow;
+class cPrioThkCmdAddPartyAction;
+class cPrioThkCmdAddPartyStamina;
+class cQuestTask;
 class cShlNotifyInfo;
 class cState;
+class cStateActCatch;
+class cStateActCaught;
 class cStateActCliff;
 class cStateActEnemyClimb;
+class cStateActJob01AttackL;
+class cStateEnemyActDead;
 class cUnitDieInfo;
 class cUseCompNpc;
 class cpAISensor;
@@ -69,6 +206,7 @@ class cpActionManager;
 class cpActionRequest;
 class cpActionSelect;
 class cpCatchCtrl;
+class cpCharacterEdit;
 class cpChargeCtrl;
 class cpCheckWallCliff;
 class cpComponent;
@@ -87,6 +225,7 @@ class cpHugeble;
 class cpInput;
 class cpInvincibleCtrl;
 class cpItemThrow;
+class cpJob01;
 class cpJob02;
 class cpJob03;
 class cpJob04;
@@ -109,11 +248,13 @@ class cpOmBase;
 class cpOmBath;
 class cpOmCarrying;
 class cpOmDelivery;
+class cpOmEventBoard;
 class cpOmLever;
 class cpOmNoticeBorad;
 class cpOmOutPost;
 class cpOmRim;
 class cpOmSpa;
+class cpOmTreasureBox;
 class cpPartsCtrl;
 class cpPathFinding;
 class cpPawnThink;
@@ -141,19 +282,26 @@ class rArchive;
 class rModel;
 class rShlParamList;
 class sAIPawnSys;
+class sControlManager;
+class sGUIExt;
 class uAimCheck;
 class uCharacter;
 class uControl;
 class uControlNpc;
+class uEm015010;
 class uEnemy;
 class uGUIGaugeNpc;
+class uGUIGaugeNpcBase;
 class uHuman;
 class uHumanEnemy;
 class uNpc;
 class uOmModel;
 class uPawn;
 class uPlayer;
+class uShlAlchemyObj;
+class uShlBakuensen;
 class uShlBase;
+class uShlStick;
 
 // Declarations
 class uDDOModel;
@@ -177,18 +325,156 @@ class uDDOModel : public uModel
 {
     friend class aStage;
     friend class cAction;
+    friend class cCorePointInfo;
+    friend class cEmAct015720ChanceDownPreGetup;
+    friend class cEmActAirSwayedGetup;
+    friend class cEmActAirSwayedLanding;
+    friend class cEmActCatchFailedStretch;
+    friend class cEmActCatchStartStretch;
+    friend class cEmActCatchSuccessStretch;
+    friend class cEmActCatchWaitStretch;
+    friend class cEmActCaughtBeardownLoop;
+    friend class cEmActChanceDown;
+    friend class cEmActCrushLandingToDown;
+    friend class cEmActDeadSelf;
+    friend class cEmActDown;
+    friend class cEmActFallSwayedLanding;
+    friend class cEmActJumpSwayedGetup;
+    friend class cEmActJumpSwayedLanding;
+    friend class cEmActNmlTraceMove;
+    friend class cEmActRigidLanding;
+    friend class cEmActSwayed;
     friend class cEmWorkRateCtrl;
+    friend class cEnemyThinkName::cEnemyThink;
+    friend class cEvaluationName::cCalcEvaluation;
     friend class cGUIUtility;
+    friend class cHmActBringOMJumpLand;
+    friend class cHmActBringOMLoop;
+    friend class cHmActBringOMRelease;
+    friend class cHmActBringOMThrow;
+    friend class cHmActBringOMThrowAir;
+    friend class cHmActCatchFailed;
+    friend class cHmActCaughtBeardownLoop;
+    friend class cHmMagicChantCustomBegin;
+    friend class cHmMagicChantNormalBegin;
+    friend class cHumanActBaphometEXMWarpEnd;
+    friend class cHumanActCatapult;
+    friend class cHumanActDeathWarp;
+    friend class cHumanActEmotionMoving;
+    friend class cHumanActEmotionRabbitJumpJump;
+    friend class cHumanActErosionLost;
+    friend class cHumanActFootwork;
+    friend class cHumanActGetOffLadderSummit;
+    friend class cHumanActGraspedLoop;
+    friend class cHumanActInjuredLoop;
+    friend class cHumanActInjuredLoopNext;
+    friend class cHumanActItemPickOutWait;
+    friend class cHumanActNpcTurn;
+    friend class cHumanActOcdRescue;
+    friend class cHumanActRun;
+    friend class cHumanActSetMotion;
+    friend class cHumanActSitChairBegin;
+    friend class cHumanActSitChairSuccess;
+    friend class cHumanActStaminaOutLand;
+    friend class cHumanActStaminaRescue;
+    friend class cHumanActTouchAct;
+    friend class cHumanActTouchActBase;
+    friend class cHumanActTouchActLoop;
+    friend class cHumanActUkemi;
+    friend class cHumanActVerticalJump;
+    friend class cHumanActWalk;
+    friend class cHumanActWallClimbDetach;
+    friend class cJob010Custom01AirStrike;
+    friend class cJob01Guard;
+    friend class cJob02Custom01_attack01;
+    friend class cJob02Custom14_ZentyuLoop;
+    friend class cJob02WallJump;
+    friend class cJob02WireWait;
+    friend class cJob03ClimbAttack;
+    friend class cJob04AttackAirS;
+    friend class cJob04AttackS;
+    friend class cJob04CircleShiftBegin;
+    friend class cJob04ShortChargeEnd;
+    friend class cJob04SoulImpact;
+    friend class cJob05ClimbEnemyAttackLoop;
+    friend class cJob05ClimbEnemyAttackStart;
+    friend class cJob05Custom12Shot;
+    friend class cJob05Custom13Attack;
+    friend class cJob05ElementalGuard;
+    friend class cJob05Guard;
+    friend class cJob05GuardAirReaction;
+    friend class cJob05LightBase_Loop;
+    friend class cJob06BackStep;
+    friend class cJob06IceSpearChargeShotSpear;
+    friend class cJob06ProminentSphereControlSphere;
+    friend class cJob06ProminentSphereNextChant;
+    friend class cJob06ProminentSphereShot;
+    friend class cJob07AttackAirS00;
+    friend class cJob07ClimbEnemyAttack;
+    friend class cJob07Custom11PurificationBringerLoop;
+    friend class cJob09ReleaseAlchemy;
+    friend class cJob10Custom06Fire;
+    friend class cJob10Custom06FireClimb;
+    friend class cNetGameServer;
+    friend class cOcdBadErosionBase;
+    friend class cOcdBadMgcAtkHuman;
+    friend class cOcdBadMgcDefHuman;
+    friend class cOcdBadOilHuman;
+    friend class cOcdBadPhysAtkHuman;
+    friend class cOcdBadPhysDefHuman;
+    friend class cOcdBadWeakening;
+    friend class cOcdCurseHuman;
+    friend class cOcdElectricEnemy;
     friend class cOcdElementCover;
+    friend class cOcdGoodDarkDefHuman;
+    friend class cOcdGoodElectricDefHuman;
+    friend class cOcdGoodEnduranceHuman;
+    friend class cOcdGoodFireDefHuman;
+    friend class cOcdGoodGutsHuman;
+    friend class cOcdGoodHitPointHuman;
+    friend class cOcdGoodHolyDefHuman;
+    friend class cOcdGoodIceDefHuman;
+    friend class cOcdGoodMgcAtkHuman;
+    friend class cOcdGoodMgcDefHuman;
+    friend class cOcdGoodPhysAtkHuman;
+    friend class cOcdGoodPhysDefHuman;
+    friend class cOcdGoodPowerHuman;
+    friend class cOcdGoodStaminaHuman;
+    friend class cOcdGoodStatusHuman;
+    friend class cOcdHumanErosionEndurance;
+    friend class cOcdHumanSolaceFeild;
+    friend class cOcdSleepHuman;
+    friend class cOcdSlow;
+    friend class cOcdSoftBodyHuman;
+    friend class cOcdSpreadHuman;
+    friend class cOcdStunHuman;
+    friend class cOcdWetHuman;
     friend class cParentRegionStatus;
+    friend class cPawnAIAction;
+    friend class cPawnActInterAutoMotion;
+    friend class cPawnActInterBase;
     friend class cPawnActInterDamage;
+    friend class cPawnActInterEnemyClimbAttack;
+    friend class cPawnActInterEscapeNotice;
+    friend class cPawnActInterMove;
     friend class cPawnActInterReload;
     friend class cPawnActInterSearchCorePoint;
     friend class cPawnActInterSearchMaskPoint;
+    friend class cPlActWpnBow;
+    friend class cPlActWpnBowBase;
+    friend class cPlDeadFlow;
+    friend class cPrioThkCmdAddPartyAction;
+    friend class cPrioThkCmdAddPartyStamina;
+    friend class cQuestTask;
+    friend class cStateActCatch;
+    friend class cStateActCaught;
     friend class cStateActCliff;
     friend class cStateActEnemyClimb;
+    friend class cStateActJob01AttackL;
+    friend class cStateEnemyActDead;
     friend class cUseCompNpc;
     friend class cpCatchCtrl;
+    friend class cpCharacterEdit;
     friend class cpCorePointCtrl;
     friend class cpEmParamCtrl;
     friend class cpEnemyThink;
@@ -197,6 +483,7 @@ class uDDOModel : public uModel
     friend class cpFlightCtrl;
     friend class cpHpDamageCtrl;
     friend class cpItemThrow;
+    friend class cpJob01;
     friend class cpJob02;
     friend class cpJob03;
     friend class cpJob04;
@@ -212,23 +499,35 @@ class uDDOModel : public uModel
     friend class cpOmBath;
     friend class cpOmCarrying;
     friend class cpOmDelivery;
+    friend class cpOmEventBoard;
     friend class cpOmLever;
     friend class cpOmNoticeBorad;
     friend class cpOmOutPost;
     friend class cpOmRim;
     friend class cpOmSpa;
+    friend class cpOmTreasureBox;
     friend class cpPawnThink;
     friend class cpSlave;
     friend class cpStatusChange;
     friend class cpStatusChangeEx;
     friend class sAIPawnSys;
+    friend class sControlManager;
+    friend class sGUIExt;
     friend class uCharacter;
     friend class uControl;
+    friend class uEm015010;
     friend class uEnemy;
     friend class uGUIGaugeNpc;
+    friend class uGUIGaugeNpcBase;
     friend class uHuman;
     friend class uHumanEnemy;
     friend class uNpc;
+    friend class uOmModel;
+    friend class uPlayer;
+    friend class uShlAlchemyObj;
+    friend class uShlBakuensen;
+    friend class uShlBase;
+    friend class uShlStick;
 public:
     enum PROFILE_TYPE
     {
@@ -637,7 +936,7 @@ public:
     bool isObjStatusExt(const u64 sts) const;
     bool isObjStatusExtOld(const u64);
     u64 getObjStatus();
-    void addObjStatus(const u64 sts);
+    void addObjStatus(const u64 sts = 8388608);
     const MtVector3& getVelocity() const;
     const MtVector3& getAcceleration() const;
     void setVelocity(const MtVector3& vel);
@@ -937,19 +1236,19 @@ inline void* uDDOModel::operator new(size_t sz, void* p_addr) {
 }
 
 inline bool uDDOModel::isEnemy() const {
-    return (this->mUnitId & 2u) != 0;
+    return this->mIsEnemy;
 }
 
 inline bool uDDOModel::isCharacter() const {
-    return (this->mUnitId & 4u) != 0;
+    return this->mIsCharacter;
 }
 
 inline bool uDDOModel::isHuman() const {
-    return (this->mUnitId & 16u) != 0;
+    return this->mIsHuman;
 }
 
 inline bool uDDOModel::isNpc() const {
-    return (this->mUnitId & 128u) != 0;
+    return this->mIsNpc;
 }
 
 inline uControl* uDDOModel::getCtrl() const {
@@ -958,6 +1257,10 @@ inline uControl* uDDOModel::getCtrl() const {
 
 inline void uDDOModel::releaseContextInst() {
     this->mContextInterface.mpContextInstance = nullptr;
+}
+
+inline rShlParamList* uDDOModel::getShlParamList() const {
+    return this->mprShlParamList;
 }
 
 inline cpWorkRate* uDDOModel::getWorkRatePtr() const {
@@ -998,6 +1301,10 @@ inline cpInput* uDDOModel::getInputPtr() const {
 
 inline void uDDOModel::setInputPtr(cpInput* NewValue) {
     this->mGuardComponent.mpInput = NewValue;
+}
+
+inline cpActionSelect* uDDOModel::getActionSelectPtr() const {
+    return this->mGuardComponent.mpActionSelect;
 }
 
 inline void uDDOModel::setActionSelectPtr(cpActionSelect* NewValue) {
@@ -1096,6 +1403,10 @@ inline void uDDOModel::setSlavePtr(cpSlave* NewValue) {
     this->mGuardComponent.mpSlave = NewValue;
 }
 
+inline cpLockOnTargetManager* uDDOModel::getLockOnTargetMgrPtr() const {
+    return this->mGuardComponent.mpLockOnTargetMgr;
+}
+
 inline void uDDOModel::setLockOnTargetMgrPtr(cpLockOnTargetManager* NewValue) {
     this->mGuardComponent.mpLockOnTargetMgr = NewValue;
 }
@@ -1106,6 +1417,10 @@ inline cpKeepAtkAdjust* uDDOModel::getKeepAtkAdjustPtr() const {
 
 inline void uDDOModel::setKeepAtkAdjustPtr(cpKeepAtkAdjust* NewValue) {
     this->mGuardComponent.mpKeepAtkAdjust = NewValue;
+}
+
+inline cpPathFinding* uDDOModel::getPathFindingPtr() const {
+    return this->mGuardComponent.mpPathFinding;
 }
 
 inline void uDDOModel::setPathFindingPtr(cpPathFinding* NewValue) {
@@ -1156,6 +1471,10 @@ inline u64 uDDOModel::getObjStatus() {
     return this->mObjStatus;
 }
 
+inline void uDDOModel::addObjStatus(const u64 sts) {
+    this->mObjStatus = this->mObjStatus | 0x800000ul;
+}
+
 inline nDDOModel::TOUCH_TYPE uDDOModel::getTouchType() const {
     return this->mTouchType;
 }
@@ -1168,6 +1487,10 @@ inline u32 uDDOModel::getTouchedTargetNum() const {
     return static_cast<unsigned int>(this->mTouchedArray.mBufferPt);
 }
 
+inline u32 uDDOModel::getGpCategory() const {
+    return this->mGpCategoy;
+}
+
 inline uDDOModel::cOutLineController::cOutLineController() {
     this->mOutLineNo = 0;
     this->mTimer = 0.0f;
@@ -1177,15 +1500,160 @@ inline uDDOModel::cOutLineController::cOutLineController() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cHitInfoAfter.h"
+#include "rAttackParam.h"
+
+inline void uDDOModel::addShlDeleteBit(u32 deletebit) {
+    mShlDeleteBit |= deletebit;
+}
+
+inline void uDDOModel::callbackShlHitStop(cHitInfoAfter* pHitInfo) {
+    if (pHitInfo == nullptr) {
+        return;
+    }
+    if (pHitInfo->mCommonInfo.mpDfdModel == nullptr) {
+        return;
+    }
+    if (pHitInfo->mCommonInfo.mpAttackParam == nullptr) {
+        return;
+    }
+    if (pHitInfo->mCommonInfo.mpAttackParam->mHitStopTime > 0.0f) {
+        if (pHitInfo->mCommonInfo.mpAttackParam->mHitSlowRate > 0.0f) {
+            pHitInfo->mCommonInfo.mHitStopSlowResultType = 2;
+        } else {
+            pHitInfo->mCommonInfo.mHitStopSlowResultType = 1;
+        }
+    } else {
+        pHitInfo->mCommonInfo.mHitStopSlowResultType = 0;
+    }
+}
+
+inline cpAISensor* uDDOModel::getAISensorPtr() const {
+    return mGuardComponent.mpAISensor;
+}
 
 inline MtAllocator* uDDOModel::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uDDOModel::DTI);
+}
+
+inline cContextInterface& uDDOModel::getContextInterface() {
+    // unproven
+    return mContextInterface;
+}
+
+inline cpOcdCtrl* uDDOModel::getOcdCtrl() const {
+    return this->getOcdCtrlPtr();
+}
+
+inline cpComponent* uDDOModel::getRootComponent() const {
+    return this->mComponentMgr.getRootComponent();
+}
+
+inline bool uDDOModel::isDDOModelFlag(u32 flag) {
+    return (mDDOModelFlag & flag) != 0;
+}
+
+inline bool uDDOModel::isHumanEnemy() const {
+    // unproven
+    return this->mIsHumanEnemy;
+}
+
+inline bool uDDOModel::isMyPawn() const {
+    return isMaster() && mIsPawn;
+}
+
+inline bool uDDOModel::isMyPlayer() const {
+    return this->isMaster() && this->mIsPlayer;
+}
+
+inline bool uDDOModel::isObjStatus(const u64 sts) const {
+    return (this->mObjStatus & sts) != static_cast<u64>(0);
+}
+
+inline bool uDDOModel::isObjStatusExt(const u64 sts) const {
+    return (mObjStatusExt & sts) != 0;
+}
+
+inline bool uDDOModel::isObjStatusOld(const u64 sts) const {
+    return (mObjStatusOld & sts) != 0;
+}
+
+inline bool uDDOModel::isOmModel() const {
+    return mIsOmModel;
+}
+
+inline bool uDDOModel::isPawn() const {
+    return this->mIsPawn;
+}
+
+inline bool uDDOModel::isPlayer() const {
+    return this->mIsPlayer;
+}
+
+inline bool uDDOModel::isSetupPassed() {
+    return this->mIsSetupPassed;
+}
+
+inline bool uDDOModel::isShlBase() const {
+    return this->mIsShlBase;
+}
+
+inline void uDDOModel::offDDOModelFlag(u32 flag) {
+    mDDOModelFlag &= ~flag;
+}
+
+inline void uDDOModel::onDDOModelFlag(u32 flag) {
+    mDDOModelFlag |= flag;
 }
 
 inline void* uDDOModel::operator new(size_t sz, u32 align) {
     return uDDOModel::getAllocator()->memAlloc(sz, align, uDDOModel::DTI.getID());
 }
 
+inline void uDDOModel::setCtrl(uControl* pCtrl) {
+    mpCtrl = pCtrl;
+    mContextInterface.setContextInstance(getContextInst());
+    mContextInterface.setContextCharacter(getContext());
+}
+
+inline void uDDOModel::setDDOMotion(u32 motNo, bool forcible, u32 attr, f32 hokan, f32 frame, f32 speed) {
+    setDDOMotion(MOT_BASE, motNo, forcible, attr, hokan, frame, speed);
+}
+
+inline bool uDDOModel::setDmInfoToContext(const cDamageMsg* pDmMsg) {
+    mContextInterface.addDamageMsg(pDmMsg);
+    return true;
+}
+
+inline void uDDOModel::setLockOnPtr(cpLockOn* NewValue) {
+    // unproven
+    mGuardComponent.mpLockOn = NewValue;
+}
+
+inline void uDDOModel::setMayaScale(bool enable) {
+    mMayaScale = enable;
+    mForceScale = false;
+}
+
+inline void uDDOModel::setTouchType(nDDOModel::TOUCH_TYPE type) {
+    mTouchType = type;
+}
+
+inline void uDDOModel::setVelocity(const MtVector3& vel) {
+    mVelocity = vel;
+}
+
+inline bool uDDOModel::cOutLineController::isExecute() {
+    return mTimer > 0.0f;
+}
+
 inline void uDDOModel::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uDDOModel::DTI)->memFree(p_addr);
+}
+
+inline void uDDOModel::setAcceleration(const MtVector3& acc) {
+    this->mAcceleration.x = acc.x;
+    this->mAcceleration.y = acc.y;
+    this->mAcceleration.z = acc.z;
+    this->mAcceleration.pad_ = 0.0f;
 }

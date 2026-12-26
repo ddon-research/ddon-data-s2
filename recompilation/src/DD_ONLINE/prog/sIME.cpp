@@ -20,14 +20,29 @@ void nIME::CandidateDispInfo::clear() {
     mListSelectIndex = 0;
 }
 
-__attribute__((weak)) u32 nIME::CandidateDispInfo::getDispStartIndex() const {
-    DDON_STUB("nIME::CandidateDispInfo::getDispStartIndex")
-    return {};
+u32 nIME::CandidateDispInfo::getDispStartIndex() const {
+    u32 disp_start_index = 0;
+    const u32 disp_num_max = getDispNumMax();
+    if (disp_num_max != 0) {
+        disp_start_index = mListSelectIndex - mListSelectIndex % disp_num_max;
+    }
+    return disp_start_index;
 }
 
-__attribute__((weak)) u32 nIME::CandidateDispInfo::getDispNum() const {
-    DDON_STUB("nIME::CandidateDispInfo::getDispNum")
-    return {};
+u32 nIME::CandidateDispInfo::getDispNum() const {
+    u32 disp_num;
+    const u32 list_num = mListNum;
+    const u32 disp_num_max = getDispNumMax();
+    const u32 disp_start_index = getDispStartIndex();
+    if (list_num != 0 && disp_num_max != 0 && disp_start_index < list_num) {
+        disp_num = list_num - getDispStartIndex();
+        if (disp_num > disp_num_max) {
+            disp_num = disp_num_max;
+        }
+    } else {
+        disp_num = 0;
+    }
+    return disp_num;
 }
 
 void nIME::InputEvent::clear() {
@@ -46,8 +61,9 @@ const MtDTI& sIME::getDTI() const {
 }
 
 sIME::sIME() {
-    DDON_STUB("sIME::sIME")
-    /* stub */
+    mActive = false;
+    mKeyboardHook = nullptr;
+    sIME::mpInstance = this;
 }
 
 sIME::~sIME() {
@@ -62,7 +78,7 @@ MtUI* sIME::createUI(MtProperty& prop) {
     return this->cSystem::createUI(prop);
 }
 
-__attribute__((weak)) void sIME::move() {
+void sIME::move() {
 }
 
 bool sIME::start(MT_CWSTR initialString, cInputTextKeyboardHook* keyboardHook) {
@@ -94,7 +110,7 @@ MT_CWSTR sIME::getConfirmString() const {
     return nullptr;
 }
 
-__attribute__((weak)) void sIME::clearConfirmString() {
+void sIME::clearConfirmString() {
 }
 
 inline sIME::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

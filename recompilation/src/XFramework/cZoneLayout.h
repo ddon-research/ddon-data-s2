@@ -24,6 +24,7 @@ class cDynamicBVHCollision;
 class cGridCollision;
 class cGridCollisionRegistInfo;
 class cZoneListener;
+class cZoneMultiStackNode;
 namespace nZone { class cContentsPool; }
 namespace nZone { class cLayoutElement; }
 class rZone;
@@ -45,6 +46,7 @@ using u32 = unsigned int;
 class cZoneLayout : public MtObject
 {
     friend class cZoneListener;
+    friend class cZoneMultiStackNode;
     friend class nZone::cLayoutElement;
     friend class sZone;
     friend class uSoundZoneBase;
@@ -284,6 +286,93 @@ inline void* cZoneLayout::cDynamicBVHMaster::operator new(size_t sz, void* p_add
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline u32 cZoneLayout::getBroadPhaseMode() const {
+    if (mpNativeResource == nullptr) {
+        return 0;
+    }
+    return mpNativeResource->getBroadPhaseMode();
+}
+
+inline cDynamicBVHCollision* cZoneLayout::getDynamicBVH() {
+    if (mpDynamicBvhMaster == nullptr) {
+        return nullptr;
+    }
+    return &mpDynamicBvhMaster->getDynamicBVH();
+}
+
+inline cGridCollision* cZoneLayout::getGrid() const {
+    if (mpNativeResource == nullptr) {
+        return nullptr;
+    }
+    return mpNativeResource->getGrid();
+}
+
+inline cGridCollisionRegistInfo* cZoneLayout::getGridRegisterInfoFromResource(nZone::cLayoutElement& src) {
+    if (mpNativeResource == nullptr) {
+        return nullptr;
+    }
+    return mpNativeResource->getGridRegisterInfo(src.getIndex());
+}
+
+inline u32 cZoneLayout::getIndex() const {
+    return mIndex;
+}
+
+inline cDynamicBVHCollision& cZoneLayout::cDynamicBVHMaster::getDynamicBVH() {
+    return mDynamicBVH;
+}
+
+inline cDynamicBVHCollision* cZoneLayout::cInGameGroupManager::getDynamicBVH() {
+    if (mpDynamicBvhMaster == nullptr) {
+        return nullptr;
+    }
+    return &mpDynamicBvhMaster->getDynamicBVH();
+}
+
+inline cGridCollision* cZoneLayout::cInGameGroupManager::getGrid() const {
+    if (mpResourceGroupManager == nullptr) {
+        return nullptr;
+    }
+    return mpResourceGroupManager->getGrid();
+}
+
+inline cGridCollisionRegistInfo* cZoneLayout::cInGameGroupManager::getGridRegisterInfoFromResource(nZone::cLayoutElement& src) {
+    if (mpResourceGroupManager == nullptr) {
+        return nullptr;
+    }
+    return mpResourceGroupManager->getGridRegisterInfo(*reinterpret_cast<const u32*>(reinterpret_cast<const u8*>(&src) + 0x34));
+}
+
+inline s32 cZoneLayout::cInGameGroupManager::getGroupID() const {
+    return mpResourceGroupManager->getGroupID();
+}
+
+inline s32 cZoneLayout::cInGameGroupManager::getGroupLayoutIndex(u32 index) const {
+    // unproven
+    return mpResourceGroupManager->getGroupLayoutIndex(index);
+}
+
+inline u32 cZoneLayout::cInGameGroupManager::getGroupLayoutIndexNum() const {
+    return mpResourceGroupManager->getGroupLayoutIndexNum();
+}
+
+inline u32 cZoneLayout::cInGameGroupManager::getIndex() const {
+    // unproven
+    return mIndex;
+}
+
+inline cZoneLayout* cZoneLayout::cInGameGroupManager::getSystemOwner() const {
+    return mpSystemOwner;
+}
+
+inline bool cZoneLayout::cInGameGroupManager::isNoGroupLayoutManager() const {
+    return mpResourceGroupManager->isNoGroupLayoutManager();
+}
+
+inline void cZoneLayout::cInGameGroupManager::setEnable(bool enable) {
+    mFlgEnable = enable;
+}
 
 inline void cZoneLayout::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cZoneLayout::DTI)->memFree(p_addr);

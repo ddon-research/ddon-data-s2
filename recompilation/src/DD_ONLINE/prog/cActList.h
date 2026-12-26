@@ -5,6 +5,59 @@
 
 // Forward declarations
 class MtDTI;
+class cEmActAirShrink;
+class cEmActAirShrinkBlow;
+class cEmActAirSwayed;
+class cEmActCatchStart;
+class cEmActCrush;
+class cEmActDamageBase;
+class cEmActFallSwayed;
+class cEmActFsmWait;
+class cEmActJumpSwayed;
+class cEmActRigid;
+class cEmActRigidAir;
+class cEmActRigidLanding;
+class cEmActShrink;
+class cHmActCatchFailed;
+class cHmActCatchStart;
+class cHmActCatchWait;
+class cHmMagicChantCustomBegin;
+class cHmMagicChantCustomShot;
+class cHmMagicChantNormalBegin;
+class cHumanActEm011040Summon;
+class cHumanActEnemyClimbEnd;
+class cHumanActFreeze;
+class cHumanActSlipSlope;
+class cHumanActSlipSlopeEnd;
+class cHumanActWallClimbBase;
+class cHumanActWallClimbBegin;
+class cHumanActWallClimbBeginTop;
+class cHumanActWallClimbFastMove;
+class cJob01Custom06;
+class cJob01Custom13CancelAttack;
+class cJob02AttackAirL00;
+class cJob02AttackAirS00;
+class cJob02Custom12;
+class cJob02WallJump;
+class cJob02WallJumpPre;
+class cJob03Custom13Atk;
+class cJob05Custom05;
+class cJob05Custom05_End;
+class cJob05Custom13Attack;
+class cJob07AttackAirL00;
+class cJob07Custom02ShaftImpetus;
+class cJob07Custom11PurificationBringerBegin;
+class cJob07Custom11PurificationBringerFinish;
+class cJob07Custom11PurificationBringerLoop;
+class cJob08MyHeal;
+class cJob09AirAttackS;
+class cJob09Custom02Finish;
+class cJob09Custom08Finish;
+class cJob09Custom10ComAction;
+class cJob09ReleaseAlchemy;
+class cpActionManager;
+class cpSlave;
+class sGUIExt;
 
 // Declarations
 class cActList;
@@ -19,6 +72,7 @@ using u8 = unsigned char;
 
 class cActNetParam
 {
+    friend class cpSlave;
 public:
     cActNetParam();
     cActNetParam(u8 interpolate, u8 msg, u8 periodic, u8 pri);
@@ -40,6 +94,53 @@ private:
 
 class cActParam
 {
+    friend class cEmActAirShrink;
+    friend class cEmActAirShrinkBlow;
+    friend class cEmActAirSwayed;
+    friend class cEmActCatchStart;
+    friend class cEmActCrush;
+    friend class cEmActDamageBase;
+    friend class cEmActFallSwayed;
+    friend class cEmActFsmWait;
+    friend class cEmActJumpSwayed;
+    friend class cEmActRigid;
+    friend class cEmActRigidAir;
+    friend class cEmActRigidLanding;
+    friend class cEmActShrink;
+    friend class cHmActCatchFailed;
+    friend class cHmActCatchStart;
+    friend class cHmActCatchWait;
+    friend class cHmMagicChantCustomBegin;
+    friend class cHmMagicChantCustomShot;
+    friend class cHmMagicChantNormalBegin;
+    friend class cHumanActEm011040Summon;
+    friend class cHumanActFreeze;
+    friend class cHumanActSlipSlope;
+    friend class cHumanActSlipSlopeEnd;
+    friend class cHumanActWallClimbFastMove;
+    friend class cJob01Custom06;
+    friend class cJob02AttackAirL00;
+    friend class cJob02AttackAirS00;
+    friend class cJob02Custom12;
+    friend class cJob02WallJump;
+    friend class cJob02WallJumpPre;
+    friend class cJob03Custom13Atk;
+    friend class cJob05Custom05;
+    friend class cJob05Custom05_End;
+    friend class cJob05Custom13Attack;
+    friend class cJob07AttackAirL00;
+    friend class cJob07Custom02ShaftImpetus;
+    friend class cJob07Custom11PurificationBringerBegin;
+    friend class cJob07Custom11PurificationBringerFinish;
+    friend class cJob07Custom11PurificationBringerLoop;
+    friend class cJob08MyHeal;
+    friend class cJob09AirAttackS;
+    friend class cJob09Custom02Finish;
+    friend class cJob09Custom08Finish;
+    friend class cJob09Custom10ComAction;
+    friend class cJob09ReleaseAlchemy;
+    friend class cpActionManager;
+    friend class sGUIExt;
 public:
     cActParam();
     cActParam(u32 param0, u32 param1, u32 param2, u32 param3, f32 param4, f32 param5, f32 param6, f32 param7, u16 bitwork, u16 turnType, f32 rotSpeed);
@@ -94,6 +195,11 @@ private:
 
 class cActList
 {
+    friend class cHumanActEnemyClimbEnd;
+    friend class cHumanActWallClimbBase;
+    friend class cHumanActWallClimbBegin;
+    friend class cHumanActWallClimbBeginTop;
+    friend class cJob01Custom13CancelAttack;
 public:
     cActList(const MtDTI* pDTI, u16 state, cActParam param, cActNetParam net_param);
     const MtDTI* getDtiPtr() const;
@@ -108,6 +214,26 @@ public:
     cActNetParam mNetParam;  // offset: 0x34
 };
 
+namespace nEnemy {
+extern const cActList EnemyNormalActionList[133];
+}
+
+namespace nEnemy {
+extern const cActList EnemyDamageActionList[124];
+}
+
+namespace nEnemy {
+extern const cActList EnemyAttackActionList[166];
+}
+
+namespace nEnemy {
+extern const cActList EnemyCaughtActionList[12];
+}
+
+inline const MtDTI* cActList::getDtiPtr() const {
+    return this->mpDTI;
+}
+
 inline cActNetParam::cActNetParam() {
 }
 
@@ -115,14 +241,94 @@ inline u32 cActParam::getUParam0() const {
     return this->mParam0;
 }
 
+inline u32 cActParam::getUParam1() const {
+    return this->mParam1;
+}
+
+inline u32 cActParam::getUParam2() const {
+    return this->mParam2;
+}
+
+inline u32 cActParam::getUParam3() const {
+    return this->mParam3;
+}
+
+inline f32 cActParam::getFParam0() const {
+    return this->mParam4;
+}
+
+inline f32 cActParam::getFParam1() const {
+    return this->mParam5;
+}
+
+inline f32 cActParam::getFParam2() const {
+    return this->mParam6;
+}
+
 inline u32 cActParam::getMotNo0() const {
     return this->mParam0;
 }
 
+inline u32 cActParam::getMotNo1() const {
+    return this->mParam1;
+}
+
+inline u32 cActParam::getNextAction() const {
+    return this->mParam3;
+}
+
 inline u32 cActParam::getDmDetailType() const {
-    return static_cast<unsigned int>(static_cast<long>(this->mParam4));
+    return (static_cast<unsigned int>(static_cast<long>(this->mParam4)) == 6) ? 1u : static_cast<unsigned int>(static_cast<long>(this->mParam4));
+}
+
+inline u32 cActParam::getParam0() const {
+    return this->mParam0;
+}
+
+inline u32 cActParam::getParam1() const {
+    return this->mParam1;
+}
+
+inline u32 cActParam::getParam2() const {
+    return this->mParam2;
 }
 
 inline u16 cActParam::getTurnType() const {
     return this->mTurnType;
+}
+
+inline u32 cActList::getState() const {
+    return mState;
+}
+
+inline cActParam::cActParam() : mParam0(0), mParam1(0), mParam2(0), mParam3(0), mParam4(0.0f), mParam5(0.0f), mParam6(0.0f), mParam7(0.0f), mBitWork(0), mTurnType(0), mRotSpeed(-1.0f) {
+}
+
+inline u16 cActParam::getBitWork() const {
+    // unproven
+    return this->mBitWork;
+}
+
+inline u32 cActParam::getParam3() const {
+    // unproven
+    return mParam3;
+}
+
+inline f32 cActParam::getParam4() const {
+    // unproven
+    return mParam4;
+}
+
+inline f32 cActParam::getParam5() const {
+    // unproven
+    return mParam5;
+}
+
+inline f32 cActParam::getParam6() const {
+    // unproven
+    return mParam6;
+}
+
+inline f32 cActParam::getRotSpeed() const {
+    return mRotSpeed;
 }

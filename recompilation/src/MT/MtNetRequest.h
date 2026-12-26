@@ -8,7 +8,9 @@
 #include "MtNetObject.h"
 
 // Forward declarations
+class MtNetAchievement;
 struct MtNetError;
+class MtNetRanking;
 class MtPropertyList;
 
 // Declarations
@@ -25,6 +27,8 @@ using uintptr = __uintptr_t;
 
 class MtNetRequest : public MtNetObject
 {
+    friend class MtNetAchievement;
+    friend class MtNetRanking;
     friend class MtNetRequestController;
 public:
     enum
@@ -93,6 +97,7 @@ private:
 
 class MtNetRequestController : public MtNetObject
 {
+    friend class MtNetAchievement;
 public:
     class Listener;
 public:
@@ -135,4 +140,8 @@ public:
 };
 
 inline MtNetRequestController::Listener::Listener() {
+}
+
+inline void MtNetRequestController::addListener(MtNetRequestController::Listener* listener) {
+    mpListener = listener;
 }

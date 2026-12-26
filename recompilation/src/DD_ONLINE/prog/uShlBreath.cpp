@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uShlBreath.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -16,9 +17,13 @@
 #include "cHitNode.h"
 #include "cpObjCollision.h"
 #include "../../generated/shared/nDDOMath.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/rCollisionHeightField.h"
 #include "rEffectProvider.h"
 #include "../../XFramework/sCollision.h"
+#include "sCollisionExt.h"
 #include "../../XFramework/sEffect.h"
 #include "sEffectExt.h"
 #include "../../XFramework/uCoord.h"
@@ -41,10 +46,6 @@ inline void cShlParamBreath::operator delete(void* p_addr) {
 
 MtDTI& cShlParamBreath::getShlDTI() const {
     return uShlBreath::DTI;
-}
-
-cShlParamBreath::~cShlParamBreath() {
-    // Approximate from the ELF
 }
 
 void cShlParamBreath::createProperty(MtPropertyList& s) {
@@ -85,16 +86,34 @@ void cShlParamBreath::createPropertySE(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "seNoHitSlowStop", &seNoHitSlowStop, 0u, 0u);
 }
 
-__attribute__((weak)) void cShlParamBreath::copy(const cShlParamBase* pParamBase) {
-    DDON_STUB("cShlParamBreath::copy")
-    /* stub */
+void cShlParamBreath::copy(const cShlParamBase* pParamBase) {
+    cShlParamBase::copy(pParamBase);
+    const cShlParamBreath* pParam = static_cast<const cShlParamBreath*>(pParamBase);
+    FireMatrix = pParam->FireMatrix;
+    mHitEpvIndex = pParam->mHitEpvIndex;
+    mHitEpvNo = pParam->mHitEpvNo;
+    mHitStartSize = pParam->mHitStartSize;
+    mHitLimitSize = pParam->mHitLimitSize;
+    mHitSizeChangeStartDist = pParam->mHitSizeChangeStartDist;
+    mHitStepDist = pParam->mHitStepDist;
+    mHitStepSize = pParam->mHitStepSize;
+    dieDist = pParam->dieDist;
+    dieFlag = pParam->dieFlag;
+    dirAdjustDist = pParam->dirAdjustDist;
+    hitShlNo = pParam->hitShlNo;
+    floorHitShlNo = pParam->floorHitShlNo;
+    isEnchantShotSE = pParam->isEnchantShotSE;
+    epvNoScrHit = pParam->epvNoScrHit;
+    scrHitEfType = pParam->scrHitEfType;
+    epvNoHitSlow = pParam->epvNoHitSlow;
+    seNoScrHit = pParam->seNoScrHit;
+    seNoHitSlow = pParam->seNoHitSlow;
+    seNoHitSlowStop = pParam->seNoHitSlowStop;
+    limitAngle = pParam->limitAngle;
+    mNoneLockOnShopType = pParam->mNoneLockOnShopType;
 }
 
-inline cShlParamBreath::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cShlParamBreath::MyDTI cShlParamBreath::DTI("cShlParamBreath", &::cShlParamBase::DTI, 512ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cShlParamBreath::MyDTI::newInstance() const {
+MtObject* cShlParamBreath::MyDTI::newInstance() const {
     return new (MtMemoryAllocator::getAllocator(cShlParamBreath::DTI)->memAlloc(sizeof(cShlParamBreath), 16u, cShlParamBreath::DTI.getID())) cShlParamBreath;
 }
 
@@ -158,16 +177,37 @@ __attribute__((weak)) void uShlBreath::updateCollision() {
     /* stub */
 }
 
-__attribute__((weak)) void uShlBreath::checkScr() {
-    DDON_STUB("uShlBreath::checkScr")
-    /* stub */
+void uShlBreath::checkScr() {
+    if (getShlParam()->dieFlag & 4) {
+        MtVector3 vec = mPos - mOldPos;
+        bool isCheck = true;
+        if (isCheck && vec.lengthSq() > FLT_EPSILON) {
+            sCollision::TriangleInfo info;
+            if (isCollisionWall(info, mPos, mOldPos, nullptr)) {
+                mHitResultFlag = HIT_RESULT_SCR;
+                MtVector3 newPos = MtVector3(info.hit_plane.normal) + info.hit_pos;
+                mOldPos += newPos - mPos;
+                mPos = mHitPos = newPos;
+                mHitNormal = info.hit_plane.normal;
+                if (info.getAttribute() & sCollisionExt::SCR_FILTER_PAWNTHROUGH) {
+                    if (mLandMaterialFlag & 2) {
+                        mHitResultFlag |= HIT_RESULT_WATER;
+                    }
+                }
+            }
+        }
+    }
+}
+
+MtObject* uShlBreath::MyDTI::newInstance() const {
+    return new (16u) uShlBreath;
 }
 
 inline uShlBreath::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uShlBreath::MyDTI uShlBreath::DTI("uShlBreath", &::uShlBase::DTI, 11136ul, 0u, 0u);
 
-MtObject* uShlBreath::MyDTI::newInstance() const {
-    return new (16u) uShlBreath;
-}
+inline cShlParamBreath::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cShlParamBreath::MyDTI cShlParamBreath::DTI("cShlParamBreath", &::cShlParamBase::DTI, 512ul, 0u, 0u);
 

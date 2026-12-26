@@ -168,6 +168,22 @@ inline bool sMouse::isActive() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline s32 sMouse::getAxisX(sMouse::TYPE type) const {
+    return mState[type].ax;
+}
+
+inline s32 sMouse::getAxisY(sMouse::TYPE type) const {
+    return mState[type].ay;
+}
+
+inline s32 sMouse::getAxisZ(sMouse::TYPE type) const {
+    return mState[type].az;
+}
+
+inline MtPoint sMouse::getPosition(sMouse::TYPE type) {
+    return mState[type].pos;
+}
+
 inline void* sMouse::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::sMouse::DTI)->memAlloc(sz, align, ::sMouse::DTI.::MtDTI::mID);
 }

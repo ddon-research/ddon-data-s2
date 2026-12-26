@@ -2,6 +2,7 @@
 #include <new>
 #include <stdio.h>
 #include <string.h>
+#include <system_error>
 #include "cPartsGroupList.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -11,6 +12,9 @@
 #include "../../MT/MtObject.h"
 #include "cAreaHit.h"
 #include "../../XFramework/cResource.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rLayout.h"
 #include "rLayoutGroupParam.h"
 #include "sArchiveManager.h"
@@ -29,13 +33,10 @@ void* cPartsGroupList::operator new(size_t sz, u32 align) {
     return cPartsGroupList::getAllocator()->memAlloc(sz, align, cPartsGroupList::DTI.getID());
 }
 
-cPartsGroupList::cPartsGroupList() {
-    DDON_STUB("cPartsGroupList::cPartsGroupList")
-    /* stub */
+cPartsGroupList::cPartsGroupList() : mPartsGroup(0), mAreaNo(0), mLotType(), mGroupTop(0), mOffset(MtVector3::Zero), mpGroupParamList(nullptr) {
 }
 
 cPartsGroupList::~cPartsGroupList() {
-    // Approximate from the ELF
     if (mpGroupParamList != nullptr) {
         mpGroupParamList->release();
         mpGroupParamList = nullptr;
@@ -76,9 +77,8 @@ inline cPartsGroupList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 
 cPartsGroupList::MyDTI cPartsGroupList::DTI("cPartsGroupList", &::MtObject::DTI, 96ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cPartsGroupList::MyDTI::newInstance() const {
-    DDON_STUB("cPartsGroupList::MyDTI::newInstance")
-    return nullptr;
+MtObject* cPartsGroupList::MyDTI::newInstance() const {
+    return new (16u) cPartsGroupList;
 }
 
 template MtTypedArray<AreaHitShape>::~MtTypedArray();

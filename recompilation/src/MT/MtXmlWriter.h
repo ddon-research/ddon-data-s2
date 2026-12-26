@@ -80,3 +80,26 @@ private:
     static const s32 mCacheSize = 4096;
     static const s32 mCacheMax = 3500;
 };
+
+inline void MtXmlWriter::writeBeginTag() {
+    writeCode('<');
+}
+
+inline void MtXmlWriter::writeCode(char code) {
+    // unproven
+    mCache[mCachePt++] = code;
+}
+
+inline void MtXmlWriter::writeEndTag() {
+    writeCode('>');
+}
+
+inline void MtXmlWriter::writeSlash() {
+    writeCode('/');
+}
+
+inline void MtXmlWriter::writeTab(s32 n) {
+    for (s32 i = 0; i < n; i++) {
+        writeCode('\t');
+    }
+}

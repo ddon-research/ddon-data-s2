@@ -27,10 +27,13 @@ class cGUIObjNull;
 class cGUIObjPolygon;
 class cGUIObjTexture;
 class cGUIUtility;
+class cMenuDialogFlow;
 class rGUI;
 class rSoundRequest;
+class sEventManager;
 class sGUIExt;
 class sScenario;
+class uGUIAchievement;
 class uGUIAreaMaster;
 class uGUIBazaar;
 class uGUIBoxGachaInfo;
@@ -38,10 +41,16 @@ class uGUICaplinkFriendList;
 class uGUICaplinkMenuBase;
 class uGUICaplinkProfileEdit;
 class uGUICaplinkTrophyReceive;
+class uGUIClanShop;
+class uGUIGPShop;
 class uGUIGameMenu;
 class uGUIItemBase01;
+class uGUIJobOrbTree;
 class uGUINewspaper;
+class uGUINpcWindow;
 class uGUIOption;
+class uGUIPPShopBuy;
+class uGUIPSStore;
 class uGUIQuestBoard;
 class uGUIQuestDelivery;
 class uGUIQuestList;
@@ -64,8 +73,11 @@ using u32 = unsigned int;
 class uGUISystemMsg : public uGUIBase
 {
     friend class cGUIUtility;
+    friend class cMenuDialogFlow;
+    friend class sEventManager;
     friend class sGUIExt;
     friend class sScenario;
+    friend class uGUIAchievement;
     friend class uGUIAreaMaster;
     friend class uGUIBazaar;
     friend class uGUIBoxGachaInfo;
@@ -73,10 +85,15 @@ class uGUISystemMsg : public uGUIBase
     friend class uGUICaplinkMenuBase;
     friend class uGUICaplinkProfileEdit;
     friend class uGUICaplinkTrophyReceive;
+    friend class uGUIClanShop;
+    friend class uGUIGPShop;
     friend class uGUIGameMenu;
     friend class uGUIItemBase01;
+    friend class uGUIJobOrbTree;
     friend class uGUINewspaper;
     friend class uGUIOption;
+    friend class uGUIPPShopBuy;
+    friend class uGUIPSStore;
     friend class uGUIQuestBoard;
     friend class uGUIQuestDelivery;
     friend class uGUIQuestList;
@@ -141,6 +158,8 @@ public:
 public:
     class cChoiceInfo : public MtObject
     {
+        friend class uGUINpcWindow;
+        friend class uGUISystemMsg;
     public:
         class MyDTI;
     public:
@@ -416,6 +435,103 @@ inline void* uGUISystemMsg::cChoiceInfo::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+#include <string.h>
+inline s32 uGUISystemMsg::getEnablePage(s32 sPage) {
+    if (sPage < 0) {
+        sPage = mCurrentPage;
+        if (sPage < 0 || sPage >= static_cast<s32>(mArrayPageInfo.length())) {
+            return -1;
+        }
+    } else if (static_cast<s32>(mArrayPageInfo.length()) <= sPage) {
+        return -1;
+    }
+    return sPage;
+}
+
+inline cControl* uGUISystemMsg::getListCtrl() {
+    cControl* control;
+    switch (mMode) {
+    case MODE_LIST:
+        control = mScrollList.getCtrl();
+        break;
+    case MODE_YON:
+        control = mpCtrlYoN;
+        break;
+    default:
+        control = mpCtrl;
+        break;
+    }
+    return control;
+}
+
+inline void uGUISystemMsg::setMode(u32 uMode) {
+    mMode = uMode;
+}
+
+inline void uGUISystemMsg::setSerialNo(u32 uSerialNo) {
+    mSerialNo = uSerialNo;
+}
+
+inline void uGUISystemMsg::setSkipType(u32 uSkipType) {
+    mSkipType = uSkipType;
+}
+
+inline uGUISystemMsg::cChoiceInfo::cChoiceInfo() {
+    mSdlId = 0u;
+    mJobId = 0u;
+    mIsEnable = true;
+    mIsDispLv = false;
+    memset(mMsg, 0, sizeof(mMsg));
+}
+
+inline MtAllocator* uGUISystemMsg::cChoiceInfo::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUISystemMsg::cChoiceInfo::DTI);
+}
+
+inline MT_CTSTR uGUISystemMsg::cChoiceInfo::getErrorMsg() {
+    return mErrorMsg;
+}
+
+inline void* uGUISystemMsg::cChoiceInfo::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uGUISystemMsg::cChoiceInfo::DTI.getID());
+}
+
+inline void uGUISystemMsg::cChoiceInfo::setErrorMsg(MT_CTSTR msg) {
+    u32& length = *reinterpret_cast<u32*>(&mErrorMsg);
+    char* const str = reinterpret_cast<char*>(&mErrorMsg) + 0x4;
+    if (msg == nullptr) {
+        str[0] = 0;
+        length = 0;
+    } else if (str != msg) {
+        const s32 len = strlen(msg);
+        length = len <= 127 ? len : 127;
+        if (length != 0) {
+            memcpy(str, msg, length);
+            str[length] = 0;
+        } else {
+            str[0] = 0;
+        }
+    }
+}
+
+inline uGUISystemMsg::cPageInfo::cPageInfo() {
+    memset(mText, 0, sizeof(mText));
+    memset(mChoiceTitle, 0, sizeof(mChoiceTitle));
+    mArrayChoiceInfo.deleteAll(true);
+    mArrayChoiceInfo.reserve(64u);
+    mChoicePos = -1;
+    mCancelChoicePos = -2;
+    mDefaultChoicePos = 0;
+}
+
+inline MtAllocator* uGUISystemMsg::cPageInfo::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUISystemMsg::cPageInfo::DTI);
+}
+
+inline void* uGUISystemMsg::cPageInfo::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uGUISystemMsg::cPageInfo::DTI.getID());
+}
 
 inline MtAllocator* uGUISystemMsg::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUISystemMsg::DTI);

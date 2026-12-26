@@ -17,6 +17,7 @@ class MtProperty;
 class MtPropertyList;
 class MtStream;
 class MtUI;
+namespace nPhysics { class System; }
 class rSoundRequest;
 class uRigidBody;
 
@@ -35,6 +36,7 @@ using u32 = unsigned int;
 
 class rSoundPhysicsRigidBody : public cResource
 {
+    friend class nPhysics::System;
     friend class uRigidBody;
 public:
     enum SOUND_PHYSICAL_TYPE

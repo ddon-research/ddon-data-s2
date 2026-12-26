@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uShlFireWall.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -13,6 +14,9 @@
 #include "cpShlShotCtrl.h"
 #include "../../generated/shared/nDDOMath.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/sCollision.h"
 #include "uDDOModel.h"
 #include "uShlBase.h"
@@ -61,18 +65,29 @@ void cShlParamFireWallCtrl::createPropertySE(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "seNoYochoR", &seNoYochoR, 0u, 0u);
 }
 
-cShlParamFireWallCtrl::~cShlParamFireWallCtrl() {
-    // Approximate from the ELF
+void cShlParamFireWallCtrl::copy(const cShlParamBase* pParamBase) {
+    this->cShlParamBase::copy(pParamBase);
+    const cShlParamFireWallCtrl* pParam = static_cast<const cShlParamFireWallCtrl*>(pParamBase);
+    laserDist = pParam->laserDist;
+    laserRange = pParam->laserRange;
+    laserHeight = pParam->laserHeight;
+    wallInter = pParam->wallInter;
+    wallRandom = pParam->wallRandom;
+    wait_0 = pParam->wait_0;
+    wait_1 = pParam->wait_1;
+    wait_2 = pParam->wait_2;
+    wait_3 = pParam->wait_3;
+    shlNoWall = pParam->shlNoWall;
+    epvNoLight = pParam->epvNoLight;
+    seNoLoopL = pParam->seNoLoopL;
+    seNoLoopC = pParam->seNoLoopC;
+    seNoLoopR = pParam->seNoLoopR;
+    seNoLoopStopL = pParam->seNoLoopStopL;
+    seNoLoopStopC = pParam->seNoLoopStopC;
+    seNoLoopStopR = pParam->seNoLoopStopR;
+    seNoYochoL = pParam->seNoYochoL;
+    seNoYochoR = pParam->seNoYochoR;
 }
-
-__attribute__((weak)) void cShlParamFireWallCtrl::copy(const cShlParamBase* pParamBase) {
-    DDON_STUB("cShlParamFireWallCtrl::copy")
-    /* stub */
-}
-
-inline cShlParamFireWallCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cShlParamFireWallCtrl::MyDTI cShlParamFireWallCtrl::DTI("cShlParamFireWallCtrl", &::cShlParamBase::DTI, 432ul, 0u, 0u);
 
 MtObject* cShlParamFireWallCtrl::MyDTI::newInstance() const {
     return new (16u) cShlParamFireWallCtrl;
@@ -85,35 +100,105 @@ const MtDTI& uShlFireWallCtrl::getDTI() const {
 uShlFireWallCtrl::~uShlFireWallCtrl() {
 }
 
-__attribute__((weak)) void uShlFireWallCtrl::setup() {
-    DDON_STUB("uShlFireWallCtrl::setup")
-    /* stub */
+void uShlFireWallCtrl::setup() {
+    uShlBase::setup();
+    mSpline.init();
+    MtVector3 center(0.0f, getShlParam()->laserHeight, getShlParam()->laserDist);
+    MtVector3 left(getShlParam()->laserRange, getShlParam()->laserHeight, getShlParam()->laserDist);
+    MtVector3 right(-getShlParam()->laserRange, getShlParam()->laserHeight, getShlParam()->laserDist);
+    mSpline.addNode(right);
+    mSpline.addNode(center);
+    mSpline.addNode(left);
+    mSpline.buildSpline();
 }
 
-__attribute__((weak)) void uShlFireWallCtrl::updateSub() {
-    DDON_STUB("uShlFireWallCtrl::updateSub")
-    /* stub */
+void uShlFireWallCtrl::updateSub() {
+    switch (mRNoFireWall) {
+    case 0: {
+        f32 rate = 0.0f;
+        while (mWallNum < 10 && rate < 1.0f) {
+            rate = static_cast<f32>(mWallNum) * getShlParam()->wallInter / mSpline.getMaxDistance();
+            MtVector3 pos = mSpline.getPosition(rate < 1.0f ? rate : 1.0f).transform(mWmat);
+            pos.y -= 300.0f;
+            MtVector3 pos2(pos.x, pos.y + 600.0f, pos.z);
+            sCollision::TriangleInfo info;
+            if (isCollisionWall(info, pos, pos2, nullptr)) {
+                pos = info.hit_pos;
+                cpShlShotCtrl::cShlShotReqInfo info;
+                info.mShotGroup = getShlParamGroup();
+                info.mShotIndex = getShlParam()->shlNoWall;
+                info.mPos = pos;
+                info.mDirection = mWmat.m[3];
+                info.mShotTimer = nDDOMath::random(0.0f, getShlParam()->wallRandom);
+                info.mIsUseShotCoordMatrix = true;
+                info.mShlMatrix = mWmat;
+                info.copySharedUID(getObjCollisionPtr());
+                getShlShotCtrlPtr()->requestShotShell(info, false);
+            }
+            mWallPos[mWallNum] = pos;
+            mWallNum++;
+        }
+        u32 left = 0;
+        requestSE(getShlParam()->seNoYochoL, mWallPos[left]);
+        s32 right = mWallNum - 1;
+        if (right > 1) {
+            requestSE(getShlParam()->seNoYochoR, mWallPos[right]);
+        }
+        mWaitFrame = getShlParam()->wait_2;
+        mRNoFireWall++;
+        break;
+    }
+    case 1:
+        mWaitFrame -= getDeltaTime();
+        if (mWaitFrame < 0.0f) {
+            setEffect(getShlParam()->epvNoLight);
+            u32 left = 0;
+            requestSE(getShlParam()->seNoLoopL, mWallPos[left]);
+            u32 center = mWallNum / 2;
+            if (center > 0) {
+                requestSE(getShlParam()->seNoLoopC, mWallPos[center]);
+            }
+            s32 right = mWallNum - 1;
+            if (right > 1) {
+                requestSE(getShlParam()->seNoLoopR, mWallPos[right]);
+            }
+            mWaitFrame = getShlParam()->wait_3;
+            mLookPos.y += 300.0f;
+            mRNoFireWall++;
+        }
+        break;
+    case 2:
+        mWaitFrame -= getDeltaTime();
+        if (mWaitFrame < 0.0f) {
+            requestKill();
+        }
+        break;
+    }
 }
 
 void uShlFireWallCtrl::kill() {
-    // Approximate from the ELF
     requestSE(static_cast<s32>(*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(getShlParamBase()) + 408)), mPos);
     requestSE(static_cast<s32>(*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(getShlParamBase()) + 412)), mPos);
     requestSE(static_cast<s32>(*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(getShlParamBase()) + 416)), mPos);
     this->uShlBase::kill();
 }
 
-__attribute__((weak)) void uShlFireWallCtrl::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    DDON_STUB("uShlFireWallCtrl::applyWorldOffset")
-    /* stub */
+void uShlFireWallCtrl::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    uShlBase::applyWorldOffset(offset, absolute_offset);
+    for (u32 i = 0; i < 10; i++) {
+        mWallPos[i] += offset;
+    }
+}
+
+MtObject* uShlFireWallCtrl::MyDTI::newInstance() const {
+    return new (16u) uShlFireWallCtrl;
 }
 
 inline uShlFireWallCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uShlFireWallCtrl::MyDTI uShlFireWallCtrl::DTI("uShlFireWallCtrl", &::uShlBase::DTI, 11568ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uShlFireWallCtrl::MyDTI::newInstance() const {
-    DDON_STUB("uShlFireWallCtrl::MyDTI::newInstance")
-    return nullptr;
-}
+inline cShlParamFireWallCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cShlParamFireWallCtrl::MyDTI cShlParamFireWallCtrl::DTI("cShlParamFireWallCtrl", &::cShlParamBase::DTI, 432ul, 0u, 0u);
 

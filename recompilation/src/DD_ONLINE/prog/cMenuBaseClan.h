@@ -29,10 +29,13 @@ namespace nCharacterData { struct stCharacterName; }
 namespace nMenu { struct MENU_PARTS; }
 namespace nNet { struct stClanEmblem; }
 class uGUIBase;
+class uGUIClanEditCommon;
 class uGUIClanEditInputName;
 class uGUIClanEditInputNickname;
 class uGUIClanScoutEntry;
+class uGUIClanSearchFilter;
 class uGUIClanStatus;
+class uGUIEmblemEdit;
 class uGUIPopFilter;
 
 // Declarations
@@ -1170,6 +1173,7 @@ public:
 
 class cMenuClanList : public cMenuBase
 {
+    friend class uGUIClanSearchFilter;
 public:
     enum
     {
@@ -1532,6 +1536,7 @@ public:
 
 class cMenuEditClan : public cMenuBase
 {
+    friend class uGUIClanEditCommon;
 public:
     enum
     {
@@ -1733,6 +1738,7 @@ public:
 
 class cMenuEditClanEmblem : public cMenuBase
 {
+    friend class uGUIEmblemEdit;
 public:
     enum
     {
@@ -2488,7 +2494,7 @@ namespace nMenuClanHistory {
     {
     public:
         ListItems(const ClanHistoryElementVec& clanHistoryList);
-        virtual ~ListItems();
+        inline virtual ~ListItems();
         virtual u32 getItemNum() const;  // vtable slot 2
         virtual u64 getDate(u32 itemIndex) const;  // vtable slot 3
         virtual u8 getHistoryType(u32 itemIndex) const;  // vtable slot 4
@@ -2725,12 +2731,18 @@ inline void* cMenuCreateClan::operator new(size_t sz, void* p_addr) {
 inline cMenuCreateClan::cMenuCreateClan() {
 }
 
+inline cMenuCreateClan::~cMenuCreateClan() {
+}
+
 inline void* cMenuEditClan::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
 inline cMenuEditClan::cMenuEditClan() {
     this->mpClanParam = nullptr;
+}
+
+inline cMenuEditClan::~cMenuEditClan() {
 }
 
 inline void* cMenuEditClanComment::operator new(size_t sz, void* p_addr) {
@@ -2848,24 +2860,87 @@ inline void* cMenuSetClanNickName::operator new(size_t sz, void* p_addr) {
 inline cMenuSetClanNickName::cMenuSetClanNickName() {
 }
 
+inline nMenuClanHistory::ListItems::~ListItems() {
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void cMenuClanHistory::initClanHistory(uGUIBase* refGUI) {
+    initMenu();
+    mMenuRno[CLAN_MEMBER_LIST_RNO_BASE] = MOVE_CLAN_HISTORY_RNO_INIT;
+    setRefGUI(refGUI, true);
+}
+
+inline void cMenuClanInfoDisp::initClanInfoDisp(CClanParam& dstParam, uGUIBase* pRefGUI) {
+    initMenu();
+    mMenuRno[CLAN_INFO_DISP_RNO_BASE] = RNO_INIT;
+    mMenuCursor[CLAN_INFO_DISP_CURSOR_SELECT] = 0;
+    mpClanParam = &dstParam;
+    setRefGUI(pRefGUI, true);
+}
+
+inline CClanScoutEntryParam& cMenuClanScoutEntry::getScoutEntryParam() {
+    return mEntryParam;
+}
+
+inline u32 cMenuEditClanDay::getClanDayIndex(u32 cursor) {
+    return getBaseListIndexFromCursor(cursor) + 1;
+}
+
+inline u32 cMenuEditClanFeature::getClanFeatureIndex(u32 cursor) {
+    return getBaseListIndexFromCursor(cursor) + 1;
+}
+
+inline u32 cMenuEditClanHour::getClanHourIndex(u32 cursor) {
+    return getBaseListIndexFromCursor(cursor) + 1;
+}
+
+inline u32 cMenuEditClanMotto::getClanMottoIndex(u32 cursor) {
+    return getBaseListIndexFromCursor(cursor) + 1;
+}
+
+inline const CClanHistoryElement& nMenuClanHistory::ListItems::getElement(u32 itemIndex) const {
+    if (itemIndex < this->getItemNum()) {
+        const CClanHistoryElement* pElement = this->mClanHistoryList[itemIndex];
+        if (pElement != nullptr) {
+            return *pElement;
+        }
+    }
+    return this->mDummyElement;
+}
+
 inline void* cMenuApplyClan::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cMenuApplyClan::DTI)->memAlloc(sz, align, ::cMenuApplyClan::DTI.::MtDTI::getID());
+}
+
+inline void cMenuApplyClan::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cMenuApplyClan::DTI)->memFree(p_addr);
 }
 
 inline void* cMenuApproveClan::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cMenuApproveClan::DTI)->memAlloc(sz, align, ::cMenuApproveClan::DTI.::MtDTI::getID());
 }
 
+inline void cMenuApproveClan::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cMenuApproveClan::DTI)->memFree(p_addr);
+}
+
 inline void* cMenuApproveInvitedClan::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cMenuApproveInvitedClan::DTI)->memAlloc(sz, align, ::cMenuApproveInvitedClan::DTI.::MtDTI::getID());
 }
 
+inline void cMenuApproveInvitedClan::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cMenuApproveInvitedClan::DTI)->memFree(p_addr);
+}
+
 inline void* cMenuCancelApplyClan::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cMenuCancelApplyClan::DTI)->memAlloc(sz, align, ::cMenuCancelApplyClan::DTI.::MtDTI::getID());
+}
+
+inline void cMenuCancelApplyClan::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cMenuCancelApplyClan::DTI)->memFree(p_addr);
 }
 
 inline void* cMenuCancelClanScoutEntry::operator new(size_t sz, u32 align) {
@@ -2904,16 +2979,32 @@ inline void* cMenuClanApproveDirectInvite::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cMenuClanApproveDirectInvite::DTI)->memAlloc(sz, align, ::cMenuClanApproveDirectInvite::DTI.::MtDTI::getID());
 }
 
+inline void cMenuClanApproveDirectInvite::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cMenuClanApproveDirectInvite::DTI)->memFree(p_addr);
+}
+
 inline void* cMenuClanAuthority::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cMenuClanAuthority::DTI)->memAlloc(sz, align, ::cMenuClanAuthority::DTI.::MtDTI::getID());
+}
+
+inline void cMenuClanAuthority::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cMenuClanAuthority::DTI)->memFree(p_addr);
 }
 
 inline void* cMenuClanChangeMaster::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cMenuClanChangeMaster::DTI)->memAlloc(sz, align, ::cMenuClanChangeMaster::DTI.::MtDTI::getID());
 }
 
+inline void cMenuClanChangeMaster::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cMenuClanChangeMaster::DTI)->memFree(p_addr);
+}
+
 inline void* cMenuClanDirectInvite::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cMenuClanDirectInvite::DTI)->memAlloc(sz, align, ::cMenuClanDirectInvite::DTI.::MtDTI::getID());
+}
+
+inline void cMenuClanDirectInvite::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cMenuClanDirectInvite::DTI)->memFree(p_addr);
 }
 
 inline void* cMenuClanDirectInvitedList::operator new(size_t sz, u32 align) {
@@ -2926,6 +3017,10 @@ inline void cMenuClanDirectInvitedList::operator delete(void* p_addr) {
 
 inline void* cMenuClanExpelMember::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cMenuClanExpelMember::DTI)->memAlloc(sz, align, ::cMenuClanExpelMember::DTI.::MtDTI::getID());
+}
+
+inline void cMenuClanExpelMember::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cMenuClanExpelMember::DTI)->memFree(p_addr);
 }
 
 inline void* cMenuClanHistory::operator new(size_t sz, u32 align) {
@@ -2996,6 +3091,10 @@ inline void* cMenuClanScoutEntry::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cMenuClanScoutEntry::DTI)->memAlloc(sz, align, ::cMenuClanScoutEntry::DTI.::MtDTI::getID());
 }
 
+inline void cMenuClanScoutEntry::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cMenuClanScoutEntry::DTI)->memFree(p_addr);
+}
+
 inline void* cMenuClanScoutEntryList::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cMenuClanScoutEntryList::DTI)->memAlloc(sz, align, ::cMenuClanScoutEntryList::DTI.::MtDTI::getID());
 }
@@ -3006,6 +3105,10 @@ inline void cMenuClanScoutEntryList::operator delete(void* p_addr) {
 
 inline void* cMenuClanSetMemberRank::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cMenuClanSetMemberRank::DTI)->memAlloc(sz, align, ::cMenuClanSetMemberRank::DTI.::MtDTI::getID());
+}
+
+inline void cMenuClanSetMemberRank::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cMenuClanSetMemberRank::DTI)->memFree(p_addr);
 }
 
 inline void* cMenuCreateClan::operator new(size_t sz, u32 align) {
@@ -3122,6 +3225,10 @@ inline void cMenuGetMyScoutEntry::operator delete(void* p_addr) {
 
 inline void* cMenuInviteClan::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cMenuInviteClan::DTI)->memAlloc(sz, align, ::cMenuInviteClan::DTI.::MtDTI::getID());
+}
+
+inline void cMenuInviteClan::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cMenuInviteClan::DTI)->memFree(p_addr);
 }
 
 inline void* cMenuQuitClan::operator new(size_t sz, u32 align) {

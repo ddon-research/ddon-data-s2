@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uShlRenmadanCtrl.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -15,7 +16,10 @@
 #include "cpObjCollision.h"
 #include "cpShlShotCtrl.h"
 #include "../../generated/shared/nDDOMath.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nShlStick.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rEffectProvider.h"
 #include "../../XFramework/sEffect.h"
 #include "sEffectExt.h"
@@ -47,7 +51,7 @@ void cShlParamRenmadanCtrl::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "renmaSubInterval", &renmaSubInterval, 0u, 0u);
 }
 
-__attribute__((noinline)) cShlParamRenmadanCtrl::~cShlParamRenmadanCtrl() {
+cShlParamRenmadanCtrl::~cShlParamRenmadanCtrl() {
     for (u32 i = 0; i < renmaSubList.mLength; i++) {
         delete renmaSubList.mpArray[i];
     }
@@ -60,7 +64,6 @@ __attribute__((noinline)) cShlParamRenmadanCtrl::~cShlParamRenmadanCtrl() {
 }
 
 void cShlParamRenmadanCtrl::copy(const cShlParamBase* pParamBase) {
-    // Approximate from the ELF
     this->cShlParamBase::copy(pParamBase);
     const cShlParamRenmadanCtrl* pParam = static_cast<const cShlParamRenmadanCtrl*>(pParamBase);
     renmaMainShotNo = pParam->renmaMainShotNo;
@@ -96,14 +99,14 @@ void cShlParamRenmadanCtrl::copy(const cShlParamBase* pParamBase) {
     addShlList(pParam);
 }
 
-__attribute__((weak)) void cShlParamRenmadanCtrl::addShlList(const cShlParamRenmadanCtrl* pParam) {
-    DDON_STUB("cShlParamRenmadanCtrl::addShlList")
-    /* stub */
+void cShlParamRenmadanCtrl::addShlList(const cShlParamRenmadanCtrl* pParam) {
+    for (u32 i = 0; i < pParam->renmaSubList.length(); i++) {
+        cRenmaSubCtrlParam* pDest = new (16) cRenmaSubCtrlParam;
+        cRenmaSubCtrlParam* pSrc = static_cast<cRenmaSubCtrlParam*>(pParam->renmaSubList[i]);
+        *pDest = *pSrc;
+        renmaSubList.add(pDest);
+    }
 }
-
-inline cShlParamRenmadanCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cShlParamRenmadanCtrl::MyDTI cShlParamRenmadanCtrl::DTI("cShlParamRenmadanCtrl", &::cShlParamBase::DTI, 416ul, 0u, 0u);
 
 MtObject* cShlParamRenmadanCtrl::MyDTI::newInstance() const {
     return new (16u) cShlParamRenmadanCtrl;
@@ -129,12 +132,7 @@ void cShlParamRenmadanCtrl::cRenmaSubCtrlParam::createPropertyTool(MtPropertyLis
     s << MtProperty(static_cast<MtObject*>(this), "発射角度Y", &degY, 0u, 0u);
 }
 
-inline cShlParamRenmadanCtrl::cRenmaSubCtrlParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cShlParamRenmadanCtrl::cRenmaSubCtrlParam::MyDTI cShlParamRenmadanCtrl::cRenmaSubCtrlParam::DTI("cShlParamRenmadanCtrl::cRenmaSubCtrlParam", &::MtObject::DTI, 48ul, 0u, 0u);
-
 MtObject* cShlParamRenmadanCtrl::cRenmaSubCtrlParam::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cShlParamRenmadanCtrl::cRenmaSubCtrlParam;
 }
 
@@ -150,15 +148,7 @@ MtDTI& cShlParamRenmadanMain::getShlDTI() const {
     return uShlRenmadanMain::DTI;
 }
 
-cShlParamRenmadanMain::~cShlParamRenmadanMain() {
-    // Approximate from the ELF
-}
-
-inline cShlParamRenmadanMain::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cShlParamRenmadanMain::MyDTI cShlParamRenmadanMain::DTI("cShlParamRenmadanMain", &::cShlParamHoming::DTI, 592ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cShlParamRenmadanMain::MyDTI::newInstance() const {
+MtObject* cShlParamRenmadanMain::MyDTI::newInstance() const {
     return new (MtMemoryAllocator::getAllocator(cShlParamRenmadanMain::DTI)->memAlloc(sizeof(cShlParamRenmadanMain), 16u, cShlParamRenmadanMain::DTI.getID())) cShlParamRenmadanMain;
 }
 
@@ -170,7 +160,6 @@ uShlRenmadanCtrl::~uShlRenmadanCtrl() {
 }
 
 void uShlRenmadanCtrl::setup() {
-    // Approximate from the ELF
     this->uShlBase::setup();
     if (static_cast<int>(*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(getShlParamBase()) + 352)) > -1) {
         uShlBase* v0_9 = setShl(*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(getShlParamBase()) + 352), MtVector3::Zero, 0.0f, 0.0f, mTargetUId, mLockOnIndex);
@@ -209,9 +198,26 @@ __attribute__((weak)) void uShlRenmadanCtrl::updateSub() {
     /* stub */
 }
 
-__attribute__((weak)) void uShlRenmadanCtrl::updatePtr() {
-    DDON_STUB("uShlRenmadanCtrl::updatePtr")
-    /* stub */
+void uShlRenmadanCtrl::updatePtr() {
+    uShlBase::updatePtr();
+    nDDOUtility::updateUnitPtr(&mpRenmaMain);
+    nDDOUtility::updateUnitPtr(&mpRenmaTarget);
+    for (u32 i = 0; i < mSubHomingFirstArray.length(); i++) {
+        uShlHoming* pShl = mSubHomingFirstArray.at(i);
+        nDDOUtility::updateUnitPtr(&pShl);
+        if (pShl == nullptr) {
+            mSubHomingFirstArray.erase(i);
+            i--;
+        }
+    }
+    for (u32 i = 0; i < mSubHomingSecondArray.length(); i++) {
+        uShlHoming* pShl = mSubHomingSecondArray.at(i);
+        nDDOUtility::updateUnitPtr(&pShl);
+        if (pShl == nullptr) {
+            mSubHomingSecondArray.erase(i);
+            i--;
+        }
+    }
 }
 
 void uShlRenmadanCtrl::updateEfcHandle() {
@@ -226,27 +232,30 @@ void uShlRenmadanCtrl::updateEfcHandle() {
     mpTargetEfcHandle = nullptr;
 }
 
-__attribute__((weak)) uShlBase* uShlRenmadanCtrl::setShl(u32 shlNo, const MtVector3& offset, f32 degX, f32 degY, u32 tagUid, s32 lockIndex) {
-    DDON_STUB("uShlRenmadanCtrl::setShl")
-    return nullptr;
+uShlBase* uShlRenmadanCtrl::setShl(u32 shlNo, const MtVector3& offset, f32 degX, f32 degY, u32 tagUid, s32 lockIndex) {
+    cpShlShotCtrl::cShlShotReqInfo info;
+    info.copyParam(mShotReqInfo);
+    info.mIsInherit = true;
+    info.mShotGroup = getShlParamGroup();
+    info.mShotIndex = shlNo;
+    MtMatrix mat;
+    mat.setRotateXFast(nDDOMath::clampRadian(degX * 0.017453294f));
+    mat.mulRotateYFast(nDDOMath::clampRadian(degY * 0.017453294f));
+    mat = mat * mWmat;
+    MtVector3 pos(offset.transform(mat));
+    info.mPos = pos;
+    info.mDirection = mat.m[2];
+    info.mTargetUId = tagUid;
+    info.mLockOnIndex = lockIndex;
+    return getShlShotCtrlPtr()->requestShotShell(info, true);
 }
 
-inline uShlRenmadanCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uShlRenmadanCtrl::MyDTI uShlRenmadanCtrl::DTI("uShlRenmadanCtrl", &::uShlBase::DTI, 11072ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uShlRenmadanCtrl::MyDTI::newInstance() const {
-    DDON_STUB("uShlRenmadanCtrl::MyDTI::newInstance")
-    return nullptr;
+MtObject* uShlRenmadanCtrl::MyDTI::newInstance() const {
+    return new (16u) uShlRenmadanCtrl;
 }
 
 const MtDTI& uShlRenmadanMain::getDTI() const {
     return uShlRenmadanMain::DTI;
-}
-
-uShlRenmadanMain::~uShlRenmadanMain() {
-    // Approximate from the ELF
-    return;
 }
 
 void uShlRenmadanMain::updatePtr() {
@@ -265,13 +274,29 @@ __attribute__((weak)) void uShlRenmadanMain::callbackAttack(cHitInfo* pHitInfo) 
     /* stub */
 }
 
+MtObject* uShlRenmadanMain::MyDTI::newInstance() const {
+    return new (16u) uShlRenmadanMain;
+}
+
+inline uShlRenmadanCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uShlRenmadanCtrl::MyDTI uShlRenmadanCtrl::DTI("uShlRenmadanCtrl", &::uShlBase::DTI, 11072ul, 0u, 0u);
+
+inline cShlParamRenmadanCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cShlParamRenmadanCtrl::MyDTI cShlParamRenmadanCtrl::DTI("cShlParamRenmadanCtrl", &::cShlParamBase::DTI, 416ul, 0u, 0u);
+
 inline uShlRenmadanMain::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uShlRenmadanMain::MyDTI uShlRenmadanMain::DTI("uShlRenmadanMain", &::uShlHoming::DTI, 11248ul, 0u, 0u);
 
-MtObject* uShlRenmadanMain::MyDTI::newInstance() const {
-    return new (16u) uShlRenmadanMain;
-}
+inline cShlParamRenmadanMain::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cShlParamRenmadanMain::MyDTI cShlParamRenmadanMain::DTI("cShlParamRenmadanMain", &::cShlParamHoming::DTI, 592ul, 0u, 0u);
+
+inline cShlParamRenmadanCtrl::cRenmaSubCtrlParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cShlParamRenmadanCtrl::cRenmaSubCtrlParam::MyDTI cShlParamRenmadanCtrl::cRenmaSubCtrlParam::DTI("cShlParamRenmadanCtrl::cRenmaSubCtrlParam", &::MtObject::DTI, 48ul, 0u, 0u);
 
 template MtTypedArray<uShlHoming>::~MtTypedArray();
 

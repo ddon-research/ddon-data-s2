@@ -1,15 +1,18 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uShlReflectWall.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
 #include "cpLockOn.h"
 #include "cpShlShotCtrl.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "sEffectExt.h"
 #include "sLockOnManager.h"
 #include "uDDOModel.h"
@@ -32,10 +35,6 @@ MtDTI& cShlParamReflectWall::getShlDTI() const {
     return uShlReflectWall::DTI;
 }
 
-cShlParamReflectWall::~cShlParamReflectWall() {
-    // Approximate from the ELF
-}
-
 void cShlParamReflectWall::createProperty(MtPropertyList& s) {
     this->cShlParamHoming::createProperty(s);
     s << MtProperty(static_cast<MtObject*>(this), "isReflectWall", &isReflectWall, 0u, 0u);
@@ -49,7 +48,7 @@ void cShlParamReflectWall::createPropertyEffect(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "epvNoReflectWall", &epvNoReflectWall, 0u, 0u);
 }
 
-__attribute__((weak)) void cShlParamReflectWall::copy(const cShlParamBase* pParamBase) {
+void cShlParamReflectWall::copy(const cShlParamBase* pParamBase) {
     // workaround
     this->cShlParamSpeed::copy(pParamBase);
     const cShlParamReflectWall* pParam = static_cast<const cShlParamReflectWall*>(pParamBase);
@@ -86,11 +85,7 @@ __attribute__((weak)) void cShlParamReflectWall::copy(const cShlParamBase* pPara
     this->epvNoReflectWall = pParam->epvNoReflectWall;
 }
 
-inline cShlParamReflectWall::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cShlParamReflectWall::MyDTI cShlParamReflectWall::DTI("cShlParamReflectWall", &::cShlParamHoming::DTI, 608ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cShlParamReflectWall::MyDTI::newInstance() const {
+MtObject* cShlParamReflectWall::MyDTI::newInstance() const {
     return new (MtMemoryAllocator::getAllocator(cShlParamReflectWall::DTI)->memAlloc(sizeof(cShlParamReflectWall), 16u, cShlParamReflectWall::DTI.getID())) cShlParamReflectWall;
 }
 
@@ -101,16 +96,60 @@ const MtDTI& uShlReflectWall::getDTI() const {
 uShlReflectWall::~uShlReflectWall() {
 }
 
-__attribute__((weak)) void uShlReflectWall::updateSub() {
-    DDON_STUB("uShlReflectWall::updateSub")
-    /* stub */
+void uShlReflectWall::updateSub() {
+    if (getShlParam()->isReflectWall && mWallReflectCnt < getShlParam()->reflectCnt) {
+        if ((mHitResultFlag & 2) != 0) {
+            cpShlShotCtrl::cShlShotReqInfo info;
+            info.mIsInherit = true;
+            info.mShotGroup = getShlParamGroup();
+            info.mShotIndex = getShlParam()->shlNoReflectWall;
+            MtVector3 pos;
+            MtVector3 dir;
+            if ((mWallReflectCnt & 1) != 0) {
+                dir = mShlMoveDir + mHitNormal * (mShlMoveDir * -1.0f).innerProduct(mHitNormal) * 2.0f;
+            } else {
+                cpLockOn::cLockOnTarget* pTrgt = sLockOnManager::getInstance()->searchLockOnTarget(this, cpLockOn::MODE_NEAREST, getShlParam()->reflectCheckRadius, -1.0f, 0, 0.0f, nullptr);
+                if (pTrgt != nullptr) {
+                    dir = (pTrgt->mPos - mHitPos).normalize();
+                    if (dir.innerProduct(mHitNormal) < 0.0f) {
+                        dir = mShlMoveDir + mHitNormal * (mShlMoveDir * -1.0f).innerProduct(mHitNormal) * 2.0f;
+                    }
+                } else {
+                    dir = mShlMoveDir + mHitNormal * (mShlMoveDir * -1.0f).innerProduct(mHitNormal) * 2.0f;
+                }
+            }
+            pos = mHitPos;
+            MtVector3 adjVec = mHitNormal;
+            adjVec.setLength(10.0f);
+            pos += adjVec;
+            sEffectExt::EfcParam param;
+            param.setPos(mPos);
+            param.setDir(dir, 6);
+            setEffect(getShlParam()->epvNoReflectWall, param);
+            info.mPos = pos;
+            info.mDirection = dir;
+            uShlBase* pShl = getShlShotCtrlPtr()->requestShotShell(info, true);
+            mWallReflectCnt++;
+            if (pShl != nullptr) {
+                uShlReflectWall* pRefShl = static_cast<uShlReflectWall*>(pShl->cast(uShlReflectWall::DTI));
+                if (pRefShl != nullptr) {
+                    pRefShl->setWallReflectCnt(mWallReflectCnt);
+                }
+            }
+        }
+    }
+    uShlSpeed::updateSub();
+}
+
+MtObject* uShlReflectWall::MyDTI::newInstance() const {
+    return new (16u) uShlReflectWall;
 }
 
 inline uShlReflectWall::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uShlReflectWall::MyDTI uShlReflectWall::DTI("uShlReflectWall", &::uShlHoming::DTI, 11232ul, 0u, 0u);
 
-MtObject* uShlReflectWall::MyDTI::newInstance() const {
-    return new (16u) uShlReflectWall;
-}
+inline cShlParamReflectWall::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cShlParamReflectWall::MyDTI cShlParamReflectWall::DTI("cShlParamReflectWall", &::cShlParamHoming::DTI, 608ul, 0u, 0u);
 

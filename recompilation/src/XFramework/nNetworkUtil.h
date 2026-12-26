@@ -5,6 +5,7 @@
 
 // Dependencies
 #include "../MT/MtDTI.h"
+#include "../MT/MtNetRanking.h"
 #include "../MT/MtNetSession.h"
 #include "../MT/MtObject.h"
 
@@ -19,6 +20,7 @@ class MtUI;
 namespace nNetwork { class SessionDatabase; }
 
 // Declarations
+namespace nNetwork { class ScoreOptionPtr; }
 namespace nNetwork { class SearchFilterListPtr; }
 namespace nNetwork { class SearchFilterPtr; }
 namespace nNetwork { class SearchKeyListPtr; }
@@ -27,6 +29,7 @@ namespace nNetwork { class SearchResultListPtr; }
 namespace nNetwork { class SearchResultPtr; }
 namespace nNetwork { class SessionBinaryPtr; }
 namespace nNetwork { class SessionInfoPtr; }
+namespace nNetwork { class UpdaterPtr; }
 
 // Type aliases from DWARF
 using MT_CHAR = char;
@@ -36,11 +39,50 @@ using size_t = _Sizet;
 using u32 = unsigned int;
 
 namespace nNetwork {
+    class ScoreOptionPtr : public ::MtObject
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        ScoreOptionPtr();
+        ScoreOptionPtr(MtNetRanking::ScoreOption& o);
+        virtual ~ScoreOptionPtr() {}
+        virtual void createProperty(MtPropertyList& s);  // vtable slot 4
+        virtual MtUI* createUI(MtProperty& prop);  // vtable slot 2
+    private:
+        MtNetRanking::ScoreOption* mpScoreOption;  // offset: 0x8
+    public:
+        static MyDTI DTI;
+    };
+}  // namespace nNetwork
+
+namespace nNetwork {
     class SearchKeyPtr : public ::MtObject
     {
         friend class nNetwork::SearchFilterListPtr;
         friend class nNetwork::SearchKeyListPtr;
         friend class nNetwork::SearchResultListPtr;
+        friend class nNetwork::SessionInfoPtr;
     public:
         class MyDTI;
     public:
@@ -81,6 +123,7 @@ namespace nNetwork {
     class SessionBinaryPtr : public ::MtObject
     {
         friend class nNetwork::SearchResultListPtr;
+        friend class nNetwork::SessionInfoPtr;
     public:
         SessionBinaryPtr();
         SessionBinaryPtr(MtNetSessionInfo::Binary& bin);
@@ -91,6 +134,47 @@ namespace nNetwork {
         void exportString(MtString& str);
     private:
         MtNetSessionInfo::Binary* mpBinary;  // offset: 0x8
+    };
+}  // namespace nNetwork
+
+namespace nNetwork {
+    class UpdaterPtr : public ::MtObject
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        UpdaterPtr();
+        UpdaterPtr(MtNetRanking::Updater& u);
+        virtual ~UpdaterPtr() {}
+        virtual void createProperty(MtPropertyList& s);  // vtable slot 4
+        virtual MtUI* createUI(MtProperty& prop);  // vtable slot 2
+        const MtNetRanking::Updater* getUpdater() const;
+        MtNetRanking::Updater* getUpdater();
+    private:
+        MtNetRanking::Updater* const mpUpdater;  // offset: 0x8
+        nNetwork::ScoreOptionPtr mScoreOptionPtr[8];  // offset: 0x10
+    public:
+        static MyDTI DTI;
     };
 }  // namespace nNetwork
 
@@ -139,6 +223,7 @@ namespace nNetwork {
     class SearchKeyListPtr : public ::MtObject
     {
         friend class nNetwork::SearchResultListPtr;
+        friend class nNetwork::SessionInfoPtr;
     public:
         class MyDTI;
     public:
@@ -280,6 +365,14 @@ namespace nNetwork {
     };
 }  // namespace nNetwork
 
+inline void* nNetwork::ScoreOptionPtr::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline nNetwork::ScoreOptionPtr::ScoreOptionPtr() {
+    this->mpScoreOption = nullptr;
+}
+
 inline void* nNetwork::SearchFilterListPtr::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -300,9 +393,53 @@ inline nNetwork::SearchKeyPtr::SearchKeyPtr() {
     this->mpKey = nullptr;
 }
 
+inline void* nNetwork::UpdaterPtr::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline nNetwork::SearchFilterListPtr::SearchFilterListPtr() : mpList(nullptr) {
+}
+
+inline nNetwork::SearchFilterPtr::SearchFilterPtr() : mpFilter(nullptr) {
+}
+
+inline nNetwork::SearchKeyListPtr::SearchKeyListPtr() : mpSearchKeyList(nullptr) {
+}
+
+inline nNetwork::SearchResultListPtr::SearchResultListPtr() : mpSearchResultList(nullptr) {
+    // unproven
+}
+
+inline nNetwork::SearchResultPtr::SearchResultPtr() : mpSearchResult(nullptr) {
+    // unproven
+    mPing.mRtt = 0;
+}
+
+inline nNetwork::SessionBinaryPtr::SessionBinaryPtr() {
+    // unproven
+    mpBinary = nullptr;
+}
+
+inline nNetwork::SessionBinaryPtr::SessionBinaryPtr(MtNetSessionInfo::Binary& bin) {
+    // unproven
+    mpBinary = &bin;
+}
+
+inline nNetwork::SessionInfoPtr::SessionInfoPtr() : mpSessionInfo(nullptr) {
+    // unproven
+}
+
+inline void* nNetwork::ScoreOptionPtr::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nNetwork::ScoreOptionPtr::DTI)->memAlloc(sz, align, ::nNetwork::ScoreOptionPtr::DTI.::MtDTI::mID);
+}
+
+inline void nNetwork::ScoreOptionPtr::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nNetwork::ScoreOptionPtr::DTI)->memFree(p_addr);
+}
 
 inline void nNetwork::SearchFilterListPtr::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nNetwork::SearchFilterListPtr::DTI)->memFree(p_addr);
@@ -322,4 +459,8 @@ inline void* nNetwork::SearchKeyPtr::operator new(size_t sz, u32 align) {
 
 inline void nNetwork::SearchKeyPtr::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nNetwork::SearchKeyPtr::DTI)->memFree(p_addr);
+}
+
+inline void nNetwork::UpdaterPtr::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nNetwork::UpdaterPtr::DTI)->memFree(p_addr);
 }

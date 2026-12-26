@@ -22,6 +22,9 @@ class cCamExParam;
 class cContextInstHm;
 class cEfcHandle;
 class cEventParam;
+class cFSMEvent;
+class cFSMOrder;
+class cFSMUnit;
 class cQuestTask;
 namespace nStage { struct stEventParam; }
 class rCameraParamList;
@@ -30,6 +33,7 @@ class rEventParam;
 class rSoundRequest;
 class rSoundStreamRequest;
 class rVibration;
+class sQuestManagerExt;
 class uControl;
 class uCoord;
 class uDDOModel;
@@ -53,7 +57,11 @@ using u32 = unsigned int;
 
 class sEventManager : public cSystem
 {
+    friend class cFSMEvent;
+    friend class cFSMOrder;
+    friend class cFSMUnit;
     friend class cQuestTask;
+    friend class sQuestManagerExt;
 public:
     enum SYNC_FLAG
     {
@@ -355,6 +363,10 @@ inline rSoundStreamRequest* sEventManager::getFsmBgmStqr() {
     return this->mpFsmBgmStqr;
 }
 
+inline u32 sEventManager::getRnoSkip() {
+    return this->mRno2;
+}
+
 inline void sEventManager::setAdjustTarget(uHuman* target) {
     this->mpAdjustTarget = target;
 }
@@ -382,6 +394,80 @@ inline sEventManager::cNpcId::cNpcId() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cNetGameServer.h"
+#include "rEventParam.h"
+#include "sGame.h"
+#include "../../XFramework/sNetwork.h"
+#include "sNetworkExt.h"
+#include "../../XFramework/uMovie.h"
+
+inline rEffectProvider* sEventManager::getEfcPvdEx(u32 index) {
+    return mprEfcPvdEx[index];
+}
+
+inline bool sEventManager::isEventPlay() {
+    return mEventPlay;
+}
+
+inline bool sEventManager::isPlaying() {
+    return mprEventParam != nullptr && mRno0 != 0;
+}
+
+inline bool sEventManager::isReserveEvent() {
+    return mReserveEventParam.mEventId >= 0;
+}
+
+inline bool sEventManager::movieSync() {
+    if (mpScheduler == nullptr || !mpScheduler->isEnable()) {
+        mpScheduler = nullptr;
+        return true;
+    }
+    s32 index = mpScheduler->getUnitIndex(uMovie::DTI, "Movie");
+    if (index >= 0) {
+        uMovie* pMovie = static_cast<uMovie*>(mpScheduler->getUnit(index));
+        if (pMovie != nullptr) {
+            if (!pMovie->isPlayable()) {
+                return false;
+            }
+            mpuMovie = pMovie;
+        }
+    }
+    return true;
+}
+
+inline void sEventManager::resetEfcOm() {
+    for (s32 i = 0; i < 16; i++) {
+        mEvtEPVOM[i].mOmId = 0;
+        mEvtEPVOM[i].mprEfcPvd = nullptr;
+    }
+}
+
+inline void sEventManager::setSyncEvent(sEventManager::SYNC_FLAG type, u32 index, bool isSend) {
+    if (!static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isLogin()) {
+        return;
+    }
+    switch (type) {
+    case SYNC_FLAG_READY:
+        static_cast<sNetworkExt*>(sNetwork::getInstance())->setNotifySync(mReadyBit, index);
+        break;
+    case SYNC_FLAG_CANCEL:
+        static_cast<sNetworkExt*>(sNetwork::getInstance())->setNotifySync(mCancelBit, index);
+        break;
+    case SYNC_FLAG_FINISH:
+        static_cast<sNetworkExt*>(sNetwork::getInstance())->setNotifySync(mFinishBit, index);
+        break;
+    }
+    if (mpParam != nullptr && (mpParam->mFlag & cEventParam::FLAG_NO_PARTY) != 0) {
+        return;
+    }
+    if (isSend && static_cast<u32>(sGame::getInstance()->getSelfMemberIndex()) == index) {
+        mIsSendBit = true;
+    }
+}
+
+inline void sEventManager::setSyncFinishEvent() {
+    setSyncEvent(SYNC_FLAG_FINISH, sGame::getInstance()->getSelfMemberIndex(), true);
+}
 
 inline MtAllocator* sEventManager::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::sEventManager::DTI);

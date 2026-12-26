@@ -389,6 +389,10 @@ inline void uGUIGPShopDialog::setOnlineShopOpen() {
     this->mIsOnlineShopOpen = true;
 }
 
+inline bool uGUIGPShopDialog::isSelectedGSBuy() {
+    return this->mIsGSBuyClose;
+}
+
 inline void* uGUIGPShopDialog::cScrollLimitDispList::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -426,6 +430,30 @@ inline void* uGUIGPShopDialog::cScrollHistoryItemList::operator new(size_t sz, v
 #include "../../XFramework/cGUIInstance.h"
 #include "../../XFramework/cGUIObject.h"
 
+#include <cstring>
+inline bool uGUIGPShopDialog::isEnableEventCodeButton() {
+    for (u32 i = 0; i < 4; i++) {
+        if (strlen(mTextBox[i].getMessage()) != 4) {
+            return false;
+        }
+    }
+    return true;
+}
+
+inline uGUIGPShopDialog::cScrollHistoryItemList::cScrollHistoryItemList() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f), mNum(0), mType(0), mIsFree(false), mTime(0) {
+}
+
+inline void* uGUIGPShopDialog::cScrollHistoryItemList::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIGPShopDialog::cScrollHistoryItemList::DTI)->memAlloc(sz, align, ::uGUIGPShopDialog::cScrollHistoryItemList::DTI.::MtDTI::getID());
+}
+
+inline uGUIGPShopDialog::cScrollLimitItemList::cScrollLimitItemList() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f), mFreeNum(0), mChargedNum(0), mTime(0) {
+}
+
+inline void* uGUIGPShopDialog::cScrollLimitItemList::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIGPShopDialog::cScrollLimitItemList::DTI)->memAlloc(sz, align, ::uGUIGPShopDialog::cScrollLimitItemList::DTI.::MtDTI::getID());
+}
+
 inline MtAllocator* uGUIGPShopDialog::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIGPShopDialog::DTI);
 }
@@ -461,4 +489,12 @@ inline void* uGUIGPShopDialog::cScrollHistoryDispList::operator new(size_t sz, u
 
 inline void uGUIGPShopDialog::cScrollHistoryDispList::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIGPShopDialog::cScrollHistoryDispList::DTI)->memFree(p_addr);
+}
+
+inline void uGUIGPShopDialog::cScrollLimitItemList::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uGUIGPShopDialog::cScrollLimitItemList::DTI)->memFree(p_addr);
+}
+
+inline void uGUIGPShopDialog::cScrollHistoryItemList::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uGUIGPShopDialog::cScrollHistoryItemList::DTI)->memFree(p_addr);
 }

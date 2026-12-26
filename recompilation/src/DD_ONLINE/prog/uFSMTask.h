@@ -85,6 +85,7 @@ public:
 
 class uFSMTask : public cUnit
 {
+    friend class cFSMTaskCtrl;
 public:
     enum
     {
@@ -159,6 +160,11 @@ inline uFSMTask::uFSMTask() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline void uFSMTask::setFSMOrder(cFSMCore* pCore, u32 taskType) {
+    mpCore = pCore;
+    mType = taskType;
+}
 
 inline MtAllocator* cFSMTaskCtrl::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cFSMTaskCtrl::DTI);

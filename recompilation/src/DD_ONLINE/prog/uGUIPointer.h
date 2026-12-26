@@ -180,6 +180,12 @@ inline void* uGUIPointer::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void uGUIPointer::setVisibleIcon(bool b) {
+    mIcon.setVisibleIcon(b);
+    mIcon.setVisibleBG(b);
+    mIcon.setVisibleInfo(b);
+}
+
 inline MtAllocator* uGUIPointer::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIPointer::DTI);
 }

@@ -899,6 +899,10 @@ inline CDataMDataCraftRecipe::CDataMDataCraftRecipe() : m_bIsHide(false), m_unNe
 #include "../../../../MT/MtAllocator.h"
 #include "../../../../MT/MtMemoryAllocator.h"
 
+inline CDataCraftElement::CDataCraftElement(const char* in_strItemUID, u8 in_SlotNo) {
+    m_ucSlotNo = in_SlotNo;
+}
+
 inline MtAllocator* CDataCraftColorant::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataCraftColorant::DTI);
 }
@@ -1097,6 +1101,28 @@ inline int nPacket::Read<CDataMDataCraftRecipe>(CPacket& packet, CDataMDataCraft
         }
     }
     return 0;
+}
+
+template <> inline int nPacket::Read<CDataMDataCraftGradeupRecipe>(CPacket& packet, CDataMDataCraftGradeupRecipe& d) {
+    if (::nPacket::Read(packet, d.m_unRecipeID) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unItemID) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unGradeupItemID) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unCost) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unExp) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_CraftMaterialList) == 0) {
+        return 0;
+    }
+    return 1;
 }
 
 template <> inline int nPacket::Read<CDataCraftSkillRate>(CPacket& packet, CDataCraftSkillRate& d) {

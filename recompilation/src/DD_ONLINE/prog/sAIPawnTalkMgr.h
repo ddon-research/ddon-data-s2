@@ -24,6 +24,7 @@ class MtVector3;
 class cAIPawnAutoMotionNode;
 class cAIPawnAutoWordNode;
 class cTalkMsgData;
+class cpPawnThink;
 class rAIPawnAutoMotionTbl;
 class rAIPawnAutoWordTbl;
 class rSoundStreamRequest;
@@ -45,6 +46,7 @@ using u32 = unsigned int;
 
 class sAIPawnTalkMgr : public cSystem
 {
+    friend class cpPawnThink;
 public:
     enum
     {
@@ -303,6 +305,68 @@ inline void* sAIPawnTalkMgr::cAIPawnTalkWaitNode::operator new(size_t sz, void* 
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../XFramework/sSound.h"
+#include "sSoundExt.h"
+
+inline void sAIPawnTalkMgr::releasePawnTalkMsgActive() {
+    if (mActiveSoundHandle != 0) {
+        static_cast<sSoundExt*>(sSound::getInstance())->releaseRequestVoice(mActiveSoundHandle);
+        mActiveSoundHandle = 0;
+    }
+    mActiveNode.releasePawnTalkWaitNode();
+    mActiveRno = 0;
+}
+
+inline sAIPawnTalkMgr::cAIPawnTalkInfo::cAIPawnTalkInfo() {
+    resetPawnTalkInfo();
+}
+
+inline void sAIPawnTalkMgr::cAIPawnTalkInfo::decRefCntPawnTalkInfo() {
+    ::sceAtomicDecrement32(&mRefCnt);
+}
+
+inline void* sAIPawnTalkMgr::cAIPawnTalkInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::sAIPawnTalkMgr::cAIPawnTalkInfo::DTI)->memAlloc(sz, align, ::sAIPawnTalkMgr::cAIPawnTalkInfo::DTI.getID());
+}
+
+inline void sAIPawnTalkMgr::cAIPawnTalkInfo::resetPawnTalkInfo() {
+    mPawnRealPos = MtVector3::Zero;
+    mRefCnt = 0;
+    mPawnMemberIndex = PW_ID_INV;
+    mPawnStageNo = -1;
+    mPawnFirstName.fill(0);
+    mPawnSex = 0u;
+    mPawnVoiceType = 0u;
+    mPawnPersonality = 0u;
+    mPawnPitch = 0;
+    mPawnMaster = false;
+    mPawnLeave = false;
+    mInfoLifeTime = 0.0f;
+    mpVoiceRes.releasePtr();
+    mTalkMsgData.reset();
+}
+
+inline sAIPawnTalkMgr::cAIPawnTalkWaitNode::cAIPawnTalkWaitNode() {
+    mpTalkInfo = nullptr;
+    mReqMsgNo = 0u;
+    mReqSndNo = 0u;
+    mLifeTime = 300.0f;
+}
+
+inline void* sAIPawnTalkMgr::cAIPawnTalkWaitNode::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::sAIPawnTalkMgr::cAIPawnTalkWaitNode::DTI)->memAlloc(sz, align, ::sAIPawnTalkMgr::cAIPawnTalkWaitNode::DTI.getID());
+}
+
+inline void sAIPawnTalkMgr::cAIPawnTalkWaitNode::releasePawnTalkWaitNode() {
+    if (mpTalkInfo != nullptr) {
+        mpTalkInfo->decRefCntPawnTalkInfo();
+        mpTalkInfo = nullptr;
+    }
+    mCtrlFlag.clear();
+    mReqMsgNo = 0u;
+    mReqSndNo = 0u;
+    mLifeTime = 300.0f;
+}
 
 inline MtAllocator* sAIPawnTalkMgr::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::sAIPawnTalkMgr::DTI);
@@ -310,4 +374,8 @@ inline MtAllocator* sAIPawnTalkMgr::getAllocator() {
 
 inline void sAIPawnTalkMgr::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sAIPawnTalkMgr::DTI)->memFree(p_addr);
+}
+
+inline void sAIPawnTalkMgr::cAIPawnTalkWaitNode::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::sAIPawnTalkMgr::cAIPawnTalkWaitNode::DTI)->memFree(p_addr);
 }

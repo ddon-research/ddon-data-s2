@@ -394,6 +394,98 @@ inline uGUIPresetEquip::cListInfo::cListInfo() : uGUIBase::cScrollListInfoBase(0
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void uGUIPresetEquip::adjustListCursor() {
+    mList.mListCtrl.setEnableKey(true);
+    mList.mListCtrl.setAutoDispCursorPointer(true);
+    cListInfo* pInfo = getListInfo();
+    if (pInfo != nullptr) {
+        mPresetNo = pInfo->mPresetNo;
+        mIsDrawMockup = static_cast<sGUIExt*>(sGUI::getInstance())->getPresetEquipInfo(mPresetNo).JobId != 0;
+    }
+    setupEquipList();
+    mIsMoveList = true;
+}
+
+inline void uGUIPresetEquip::adjustRenameCursor() {
+    mName.mTextBox.setFocus(false);
+    mName.mButton[BTN_YES].setFocus(false);
+    mName.mButton[BTN_NO].setFocus(false);
+    if (mpButtonCtrl != nullptr) {
+        mpButtonCtrl->orCtrlF(cControl::CTRLF_DISABLEKEY);
+    }
+    if (getCtrlPos(mpRenameCtrl) == 0) {
+        mName.mTextBox.setFocus(true);
+    } else {
+        if (mpButtonCtrl != nullptr) {
+            mpButtonCtrl->clrCtrlF(cControl::CTRLF_DISABLEKEY);
+        }
+        if (getCtrlPos(mpButtonCtrl) == BTN_YES) {
+            mName.mButton[BTN_YES].setFocus(true);
+        } else {
+            mName.mButton[BTN_NO].setFocus(true);
+        }
+    }
+}
+
+inline s32 uGUIPresetEquip::getCtrlPos(cControl* pCtrl) {
+    return pCtrl != nullptr ? pCtrl->getCurrentPos() : 0;
+}
+
+inline uGUIPresetEquip::cListInfo* uGUIPresetEquip::getListInfo(u32 index) {
+    return static_cast<cListInfo*>(mList.mListCtrl.getInfo(index));
+}
+
+inline uGUIPresetEquip::cListInfo* uGUIPresetEquip::getListInfo() {
+    return getListInfo(mList.mListCtrl.getListPos());
+}
+
+inline void uGUIPresetEquip::setRequest(u32 flag) {
+    mRequestFlag |= 1 << flag;
+}
+
+inline void uGUIPresetEquip::setupRename() {
+    const cGUIExtNetMgr::PresetEquipInfo& info = static_cast<sGUIExt*>(sGUI::getInstance())->getPresetEquipInfo(mPresetNo);
+    const bool isChange = mPresetName != info.Name;
+    mName.mButton[BTN_YES].setEnable(isChange);
+}
+
+inline void uGUIPresetEquip::setupRenameInput() {
+    mName.mTextBox.wakeupKeyboard(2, mPresetName.ptr());
+}
+
+inline void uGUIPresetEquip::updateChangeWait() {
+    if (static_cast<sGUIExt*>(sGUI::getInstance())->mpEquipList == nullptr) {
+        setFlowId(FLOW_EQUIP_JOB_ITEM_WAIT, true);
+    }
+}
+
+inline void uGUIPresetEquip::updateCmd() {
+    if (mpGUIPopCmd != nullptr) {
+        return;
+    }
+    switch (mCmdResult) {
+    case CMD_NONE:
+        setFlowId(FLOW_LIST, true);
+        break;
+    case CMD_00:
+        changeEquip();
+        break;
+    case CMD_01:
+        setRequest(REQ_FLAG_SET_PRESET_EQUIP);
+        requestServer(FLOW_LIST);
+        break;
+    case CMD_02:
+        setFlowId(FLOW_RENAME, true);
+        break;
+    }
+}
+
+inline uGUIPresetEquip::stEquipItem::stEquipItem() : mpInstNull(nullptr) {
+}
+
+inline uGUIPresetEquip::stMain::stMain() : mpInstNull(nullptr), mpInstAnimFrame(nullptr), mpObjMsgTitle(nullptr) {
+}
+
 inline MtAllocator* uGUIPresetEquip::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIPresetEquip::DTI);
 }

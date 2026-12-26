@@ -4,6 +4,7 @@
 #include <sce_atomic.h>
 #include <stdlib.h>
 #include <string.h>
+#include <system_error>
 #include "uGUIPresetEquip.h"
 #include "Protocol/PacketData/Item.h"
 #include "../../MT/MtAllocator.h"
@@ -31,8 +32,11 @@
 #include "../../XFramework/cUnit.h"
 #include "nCharacterData.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nHumanMsg.h"
 #include "nJobParam.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -59,8 +63,17 @@ void* uGUIPresetEquip::operator new(size_t sz, u32 align) {
     return uGUIPresetEquip::getAllocator()->memAlloc(sz, align, uGUIPresetEquip::DTI.getID());
 }
 
-__attribute__((noinline)) uGUIPresetEquip::~uGUIPresetEquip() {
-    // Approximate from the ELF
+uGUIPresetEquip::uGUIPresetEquip() : uGUIBase(1u, false), mpInstNull(nullptr), mpGUIRes(nullptr), mpGMDRes(nullptr), mpGMDMenuCmn(nullptr), mFlowId(FLOW_NONE), mNextFlowId(FLOW_NONE), mCmdResult(CMD_NONE), mRequestFlag(0u), mPresetResult(PRESET_RESULT_NONE), mPresetNo(0), mPawnId(0), mSex(0u), mHeight(0.0f), mIsMirage(false), mIsChange(false), mIsMoveList(false), mIsLoading(false), mIsDrawMockup(false), mIsInitList(false), mpDecideCtrl(nullptr), mpCancelCtrl(nullptr), mpRenameCtrl(nullptr), mpButtonCtrl(nullptr), mpGUIPopCmd(nullptr), mpContext(nullptr) {
+    orBaseF(BASEF_AAM | BASEF_WINDOW);
+    setEndType(ENDTYPE_EXIT);
+    setBasePointerPriority(9, 2);
+    
+    mEquipJobItem.setAutoDelete(true);
+    
+    setArcTag(rArchiveListArray::convTagId("uGUIPresetEquip"), 0, false);
+}
+
+uGUIPresetEquip::~uGUIPresetEquip() {
     if (mpGMDMenuCmn != nullptr) {
         mpGMDMenuCmn->release();
         mpGMDMenuCmn = nullptr;
@@ -124,17 +137,118 @@ void uGUIPresetEquip::setData(const cContextInstHm* pContext, u32 pawn_id, u32 s
     mIsMirage = is_mirage;
 }
 
-__attribute__((weak)) void uGUIPresetEquip::setFlowId(u32 flow_id, bool isInit) {
-    DDON_STUB("uGUIPresetEquip::setFlowId")
-    /* stub */
+void uGUIPresetEquip::setFlowId(u32 flow_id, bool isInit) {
+    mFlowId = flow_id;
+    if (mpDecideCtrl != nullptr) {
+        mpDecideCtrl->orCtrlF(cControl::CTRLF_DISABLEKEY);
+    }
+    if (mpCancelCtrl != nullptr) {
+        mpCancelCtrl->orCtrlF(cControl::CTRLF_DISABLEKEY);
+    }
+    if (mpRenameCtrl != nullptr) {
+        mpRenameCtrl->orCtrlF(cControl::CTRLF_DISABLEKEY);
+    }
+    if (mpButtonCtrl != nullptr) {
+        mpButtonCtrl->orCtrlF(cControl::CTRLF_DISABLEKEY);
+    }
+    mList.mListCtrl.setEnableKey(false);
+    mList.mListCtrl.setAutoDispCursorPointer(false);
+    cGUIUtility::setVisible(mName.mpInstNull, false);
+    mList.mListCtrl.setDecide(false);
+    if (FLOW_CMD <= mFlowId && mFlowId <= FLOW_CHANGE_WAIT) {
+        mList.mListCtrl.setDecide(true);
+    }
+    switch (mFlowId) {
+    case FLOW_LIST:
+        if (mpDecideCtrl != nullptr) {
+            mpDecideCtrl->clrCtrlF(cControl::CTRLF_DISABLEKEY);
+        }
+        if (mpCancelCtrl != nullptr) {
+            mpCancelCtrl->clrCtrlF(cControl::CTRLF_DISABLEKEY);
+        }
+        setupList();
+        adjustListCursor();
+        break;
+    case FLOW_CMD:
+        mList.mListCtrl.setAutoDispCursorPointer(true);
+        setupCmd();
+        break;
+    case FLOW_RENAME:
+        if (mpDecideCtrl != nullptr) {
+            mpDecideCtrl->clrCtrlF(cControl::CTRLF_DISABLEKEY);
+        }
+        if (mpCancelCtrl != nullptr) {
+            mpCancelCtrl->clrCtrlF(cControl::CTRLF_DISABLEKEY);
+        }
+        if (mpRenameCtrl != nullptr) {
+            mpRenameCtrl->clrCtrlF(cControl::CTRLF_DISABLEKEY);
+        }
+        cGUIUtility::setVisible(mName.mpInstNull, true);
+        if (isInit) {
+            initRename();
+        }
+        setupRename();
+        adjustRenameCursor();
+        break;
+    case FLOW_RENAME_INPUT:
+        cGUIUtility::setVisible(mName.mpInstNull, true);
+        setupRenameInput();
+        break;
+    case FLOW_EQUIP_JOB_ITEM_WAIT:
+        if (mEquipJobItem.length() == 0) {
+            setFlowId(FLOW_CHANGE_COMPLETE, true);
+        } else {
+            setRequest(REQ_FLAG_SET_EQUIP_JOB_ITEM);
+            requestServer(FLOW_CHANGE_COMPLETE);
+        }
+        break;
+    case FLOW_CHANGE_COMPLETE:
+        static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 470u);
+        setFlowId(FLOW_LIST, true);
+        break;
+    case FLOW_END:
+        setNextFunc(&uGUIPresetEquip::updateExit);
+        break;
+    }
 }
 
-__attribute__((weak)) void uGUIPresetEquip::moveInput() {
-    DDON_STUB("uGUIPresetEquip::moveInput")
-    /* stub */
+void uGUIPresetEquip::moveInput() {
+    u32 v0_0 = mFlowId;
+    if (v0_0 == 5) {
+        mName.mTextBox.execute();
+        return;
+    }
+    cControl* v6_4;
+    if (v0_0 == 4) {
+        if (mpDecideCtrl != nullptr) {
+            mpDecideCtrl->execute();
+        }
+        if (mpCancelCtrl != nullptr) {
+            mpCancelCtrl->execute();
+        }
+        if (mpRenameCtrl != nullptr) {
+            mpRenameCtrl->execute();
+        }
+        v6_4 = mpButtonCtrl;
+    } else {
+        if (v0_0 != 2) {
+            return;
+        } else {
+            mMain.mClose.execute();
+            mList.mListCtrl.executeCtrl();
+            if (mpDecideCtrl != nullptr) {
+                mpDecideCtrl->execute();
+            }
+            v6_4 = mpCancelCtrl;
+        }
+    }
+    if (v6_4 != nullptr) {
+        v6_4->execute();
+    }
+    return;
 }
 
-__attribute__((weak)) void uGUIPresetEquip::moveEvent() {
+void uGUIPresetEquip::moveEvent() {
     cScrollList& t1 = mList.mListCtrl;
     if (t1.moveEvent()) {
         t1.setEnableKey(true);
@@ -205,18 +319,60 @@ __attribute__((weak)) void uGUIPresetEquip::moveEvent() {
     }
 }
 
-__attribute__((weak)) void uGUIPresetEquip::updateMove() {
-    DDON_STUB("uGUIPresetEquip::updateMove")
-    /* stub */
+void uGUIPresetEquip::updateMove() {
+    mMain.mClose.update();
+    switch (mFlowId) {
+    case FLOW_CMD:
+        updateCmd();
+        break;
+    case FLOW_RENAME:
+        mName.mTextBox.update();
+        mName.mButton[0].update();
+        mName.mButton[1].update();
+        break;
+    case FLOW_RENAME_INPUT:
+        updateRenameInput();
+        break;
+    case FLOW_CHANGE_WAIT:
+        updateChangeWait();
+        break;
+    }
+    if (mFlowId != FLOW_NONE && mFlowId != FLOW_END) {
+        for (u32 i = 0; i < 17; i++) {
+            mEquip.mItem[i].mIcon.update();
+        }
+        mList.mListCtrl.update(getDeltaTime());
+    }
+    if (mIsDrawMockup) {
+        cGUIUtility::setVisible(mEquip.mpObjTexMockup, !mIsLoading);
+        cGUIUtility::setVisible(mEquip.mpInstAnimLoadIcon, mIsLoading);
+    } else {
+        cGUIUtility::setVisible(mEquip.mpObjTexMockup, false);
+        cGUIUtility::setVisible(mEquip.mpInstAnimLoadIcon, false);
+    }
 }
 
 void uGUIPresetEquip::updateExit() {
     end();
 }
 
-__attribute__((weak)) void uGUIPresetEquip::setupList() {
-    DDON_STUB("uGUIPresetEquip::setupList")
-    /* stub */
+void uGUIPresetEquip::setupList() {
+    uGUIBase::cScrollList& list_ctrl = mList.mListCtrl;
+    if (!mIsInitList) {
+        list_ctrl.clear();
+        list_ctrl.clearInfo();
+        for (u32 i = 0; i < 10; i++) {
+            cListInfo* pInfo = new (16) cListInfo;
+            pInfo->mPresetNo = i + 1;
+            pInfo->mTopPos = list_ctrl.getInfoNum() * mList.mListOffset;
+            pInfo->mBottomPos = pInfo->mTopPos + mList.mListOffset;
+            list_ctrl.addInfo(pInfo);
+        }
+        list_ctrl.setupList(mList.mpInstAnimMask, 2, 3, 4, 0, 0.0f, true);
+        mIsInitList = true;
+    } else {
+        list_ctrl.setupAllItem();
+    }
 }
 
 __attribute__((weak)) void uGUIPresetEquip::setupEquipList() {
@@ -243,7 +399,7 @@ __attribute__((weak)) void uGUIPresetEquip::setupCmd() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIPresetEquip::initRename() {
+void uGUIPresetEquip::initRename() {
     sGUI* t1 = sGUI::getInstance();
     const u32 t2 = mPresetNo;
     // workaround
@@ -505,7 +661,7 @@ __attribute__((weak)) void uGUIPresetEquip::requestServer(u32 next_flow_id) {
     /* stub */
 }
 
-__attribute__((weak)) bool uGUIPresetEquip::requestSetPresetEquip() {
+bool uGUIPresetEquip::requestSetPresetEquip() {
     sGUI* const t1 = sGUI::getInstance();
     const u32 t2 = static_cast<u32>(mPresetNo);
     const u32 t3 = 0x6b60;
@@ -542,7 +698,6 @@ bool uGUIPresetEquip::requestSetEquipJobItem() {
 }
 
 void uGUIPresetEquip::callbackSetEquipJobItem() {
-    // Approximate from the ELF
     if (mEquipJobItem.mLength != 0) {
         u32 v0_0 = mEquipJobItem.mLength;
         unsigned int i0_3 = 0;
@@ -572,7 +727,7 @@ void uGUIPresetEquip::callbackSetEquipJobItem() {
     requestServer(mNextFlowId);
 }
 
-__attribute__((weak)) bool uGUIPresetEquip::isEnableItem(u32 slot, cItemParam* pParam) {
+bool uGUIPresetEquip::isEnableItem(u32 slot, cItemParam* pParam) {
     // workaround
     if (pParam == nullptr || *reinterpret_cast<const u32*>(&reinterpret_cast<const u8*>(pParam)[0x60]) != 0)
         return false;
@@ -664,9 +819,7 @@ MtObject* uGUIPresetEquip::cListItem::MyDTI::newInstance() const {
     return new (16u) uGUIPresetEquip::cListItem;
 }
 
-uGUIPresetEquip::stEquip::stEquip() {
-    DDON_STUB("uGUIPresetEquip::stEquip::stEquip")
-    /* stub */
+uGUIPresetEquip::stEquip::stEquip() : mpInstAnimLoadIcon(nullptr), mpObjMsgTall(nullptr), mpObjMsgWeight(nullptr), mpObjMsgWeightRank(nullptr), mpObjTexMockup(nullptr), mpObjTexSex(nullptr), mpObjPolyGauge(nullptr) {
 }
 
 const MtDTI& uGUIPresetEquip::cListInfo::getDTI() const {

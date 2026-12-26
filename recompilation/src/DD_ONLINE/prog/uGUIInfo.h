@@ -289,9 +289,43 @@ inline void* uGUIInfo::cListInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline uGUIInfo::cListInfo::cListInfo() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
+    this->mFlag = 0;
+    this->mID = 0;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline void uGUIInfo::createFlagList() {
+    setFlagList(&mList);
+}
+
+inline void uGUIInfo::endInfoWindow() {
+    if (mFlowId != FLOW_ANNOUNCE) {
+        setFlowId(FLOW_NONE);
+    }
+}
+
+inline void uGUIInfo::eventCancel() {
+    if (mFlowId == FLOW_LIST) {
+        mInfoResult = INFO_RESULT_CANCEL;
+        sQuestManagerExt::getInstance()->offEndDistributionQuestCnacel();
+    }
+    static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 5u);
+}
+
+__attribute__((used)) inline uGUIInfo::stList::stList() : mpInstAnimSmallIcon(nullptr), mpInstAnimMask(nullptr), mListBasePos(0.0f), mListDist(0) {
+    // unproven
+        for (u32 i = 0; i < LIST_MAX; i++) {
+            mFlag[i] = 0xFFFFFFFF;
+            mID[i] = 0;
+        }
+}
+
+inline uGUIInfo::stMain::stMain() : mpInstNull(nullptr), mpInstAnimWindow(nullptr), mpInstAnimBtn(nullptr), mpObjMsgBtn(nullptr), mFlag(0u) {
+}
 
 inline MtAllocator* uGUIInfo::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIInfo::DTI);
@@ -307,6 +341,10 @@ inline void* uGUIInfo::cListItem::operator new(size_t sz, u32 align) {
 
 inline void uGUIInfo::cListItem::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIInfo::cListItem::DTI)->memFree(p_addr);
+}
+
+inline void* uGUIInfo::cListInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIInfo::cListInfo::DTI)->memAlloc(sz, align, ::uGUIInfo::cListInfo::DTI.::MtDTI::getID());
 }
 
 inline void uGUIInfo::cListInfo::operator delete(void* p_addr) {

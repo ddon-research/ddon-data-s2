@@ -268,6 +268,50 @@ inline void cWind::setSpeedAmpRate(f32 AmpRate) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+#include "../MT/MtPrimitive2D.h"
+
+inline void cWind::setDirPitch(const MtRangeF& Param, f32 Cycle, f32 CycleAdd, f32 AmpValue, f32 AmpRate) {
+    mDirPitch.setCycle(Cycle);
+    mDirPitch.setCycleAdd(CycleAdd);
+    mDirPitch.setAmpValue(AmpValue);
+    mDirPitch.setAmpRate(AmpRate);
+    setDirPitchParam(Param);
+}
+
+__attribute__((used)) inline void cWind::setDirPitchParam(const MtRangeF& Param) {
+    mDirPitchParamBase = Param.getBase();
+    mDirPitchParamAmp = Param.getAmp();
+}
+
+inline void cWind::setDirYaw(const MtRangeF& Param, f32 Cycle, f32 CycleAdd, f32 AmpValue, f32 AmpRate) {
+    mDirYaw.setCycle(Cycle);
+    mDirYaw.setCycleAdd(CycleAdd);
+    mDirYaw.setAmpValue(AmpValue);
+    mDirYaw.setAmpRate(AmpRate);
+    setDirYawParam(Param);
+}
+
+__attribute__((used)) inline void cWind::setDirYawParam(const MtRangeF& Param) {
+    mDirYawParamBase = Param.getBase();
+    mDirYawParamAmp = Param.getAmp();
+}
+
+inline void cWind::setSpeed(const MtRangeF& Param, f32 Cycle, f32 CycleAdd, f32 AmpValue, f32 AmpRate) {
+    mSpeed.setCycle(Cycle);
+    mSpeed.setCycleAdd(CycleAdd);
+    mSpeed.setAmpValue(AmpValue);
+    mSpeed.setAmpRate(AmpRate);
+    setSpeedParam(Param);
+}
+
+__attribute__((used)) inline void cWind::setSpeedParam(const MtRangeF& Param) {
+    mSpeedParamBase = Param.getBase();
+    mSpeedParamAmp = Param.getAmp();
+}
+
+inline void* cWind::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cWind::DTI)->memAlloc(sz, align, ::cWind::DTI.::MtDTI::mID);
+}
 
 inline void cWind::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cWind::DTI)->memFree(p_addr);

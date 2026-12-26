@@ -43,14 +43,85 @@ sEffect::~sEffect() {
     mTempBuffSize = 0;
 }
 
-__attribute__((weak)) void sEffect::reset() {
-    DDON_STUB("sEffect::reset")
-    /* stub */
+void sEffect::reset() {
+    mOcclusionParticleDraw = true;
+    mForceVec.x = MtVector3::Zero.x;
+    mForceVec.y = MtVector3::Zero.y;
+    mForceVec.z = MtVector3::Zero.z;
+    mForceVec.pad_ = 0.0f;
+    mForceDir.x = MtVector3::AxisZ.x;
+    mForceDir.y = MtVector3::AxisZ.y;
+    mForceDir.z = MtVector3::AxisZ.z;
+    mForceDir.pad_ = 0.0f;
+    mForcePower = 0.0f;
+    mTimer = 0;
+    mKillNoMin = 1;
+    mKillNoMax = 1;
+    mUnitNo = 0;
+    mMultiBlurFilterControl.mpFilter[7] = nullptr;
+    mMultiBlurFilterControl.mpFilter[6] = nullptr;
+    mMultiBlurFilterControl.mpFilter[5] = nullptr;
+    mMultiBlurFilterControl.mpFilter[4] = nullptr;
+    mMultiBlurFilterControl.mpFilter[3] = nullptr;
+    mMultiBlurFilterControl.mpFilter[2] = nullptr;
+    mMultiBlurFilterControl.mpFilter[1] = nullptr;
+    mMultiBlurFilterControl.mpFilter[0] = nullptr;
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 760) = 0x1100500;
+    mMultiBlurFilterControl.mDrawPriority = 4100;
+    mMultiColorCorrectFilterControl.mpFilter[7] = nullptr;
+    mMultiColorCorrectFilterControl.mpFilter[6] = nullptr;
+    mMultiColorCorrectFilterControl.mpFilter[5] = nullptr;
+    mMultiColorCorrectFilterControl.mpFilter[4] = nullptr;
+    mMultiColorCorrectFilterControl.mpFilter[3] = nullptr;
+    mMultiColorCorrectFilterControl.mpFilter[2] = nullptr;
+    mMultiColorCorrectFilterControl.mpFilter[1] = nullptr;
+    mMultiColorCorrectFilterControl.mpFilter[0] = nullptr;
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 832) = 0x1100501;
+    mMultiColorCorrectFilterControl.mDrawPriority = 26000;
+    mMultiGodRaysFilterControl.mpFilter[7] = nullptr;
+    mMultiGodRaysFilterControl.mpFilter[6] = nullptr;
+    mMultiGodRaysFilterControl.mpFilter[5] = nullptr;
+    mMultiGodRaysFilterControl.mpFilter[4] = nullptr;
+    mMultiGodRaysFilterControl.mpFilter[3] = nullptr;
+    mMultiGodRaysFilterControl.mpFilter[2] = nullptr;
+    mMultiGodRaysFilterControl.mpFilter[1] = nullptr;
+    mMultiGodRaysFilterControl.mpFilter[0] = nullptr;
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 904) = 0x1100502;
+    mMultiGodRaysFilterControl.mDrawPriority = 1024;
+    mMultiBloomFilterControl.mpFilter[7] = nullptr;
+    mMultiBloomFilterControl.mpFilter[6] = nullptr;
+    mMultiBloomFilterControl.mpFilter[5] = nullptr;
+    mMultiBloomFilterControl.mpFilter[4] = nullptr;
+    mMultiBloomFilterControl.mpFilter[3] = nullptr;
+    mMultiBloomFilterControl.mpFilter[2] = nullptr;
+    mMultiBloomFilterControl.mpFilter[1] = nullptr;
+    mMultiBloomFilterControl.mpFilter[0] = nullptr;
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 976) = 0x1100503;
+    mMultiBloomFilterControl.mDrawPriority = 1000;
+    mLensFlareScale[0] = 1.0f;
+    mLensFlareScale[1] = 1.0f;
+    mLensFlareScale[2] = 1.0f;
+    mLensFlareScale[3] = 1.0f;
+    mLensFlareScale[4] = 1.0f;
+    mLensFlareScale[5] = 1.0f;
+    mLensFlareScale[6] = 1.0f;
+    mLensFlareScale[7] = 1.0f;
+    mAdhesionLimitMax = 32;
+    mAdhesionLimitCount = 0;
+    mAdhesionDivideMax = 16;
 }
 
-__attribute__((weak)) void sEffect::move() {
-    DDON_STUB("sEffect::move")
-    /* stub */
+void sEffect::move() {
+    mTimer++;
+    if (mWindMove && (sMain::mpInstance->mSkip != 0 || !sMain::mpInstance->mPause)) {
+        if (mWindDeltaTimeActive) {
+            mForceVec = mWind.move(mWindDeltaTime);
+        } else {
+            mForceVec = mWind.move(sMain::mpInstance->mDeltaTime);
+        }
+        mForcePower = mForceVec.length();
+        mForceDir = mForceVec.normalize();
+    }
 }
 
 void sEffect::createProperty(MtPropertyList& s) {
@@ -117,7 +188,6 @@ void sEffect::setup() {
 }
 
 u32 sEffect::getRandomU32(u32 EventMode) {
-    // Approximate from the ELF
     if (EventMode != 0) {
         if (mThreadSafe || (cSystem::mJobSafe)) {
             if (scePthreadMutexLock(&mCS.mCSection) != 0) {
@@ -216,7 +286,6 @@ MOVE_LINE sEffect::getEffectForceEventMoveLine() const {
 }
 
 bool sEffect::isValidMaterial(const nDraw::Material* pMaterial) const {
-    // Approximate from the ELF
     const MtDTI& t0 = pMaterial->getDTI();
     MT_CTSTR v0_1 = nDraw::MaterialStd::DTI.mName;
     for (const MtDTI* v0_0 = &t0;;) {
@@ -235,15 +304,30 @@ bool sEffect::isValidMaterial(const nDraw::Material* pMaterial) const {
 
 static auto ddon_emit_0x01b9efa0 __attribute__((used)) = &sEffect::getForceVec;
 
-__attribute__((weak)) void sEffect::setForceVec(const MtVector3& ForceVec) {
-    DDON_STUB("sEffect::setForceVec")
-    /* stub */
+void sEffect::setForceVec(const MtVector3& ForceVec) {
+    const f32 t0 = ForceVec.x;
+    mForceVec.x = t0;
+    const f32 t1 = ForceVec.y;
+    mForceVec.y = t1;
+    const f32 t2 = ForceVec.z;
+    mForceVec.z = t2;
+    mForceVec.pad_ = 0.0f;
+    mForcePower = __builtin_sqrtf(((t0 * t0) + (t1 * t1)) + (t2 * t2));
+    if (1.1920929e-7f > mForcePower) {
+        mForceDir.x = mForceVec.x;
+        mForceDir.y = mForceVec.y;
+        mForceDir.z = mForceVec.z;
+    } else {
+        mForceDir.x = t0 * (1.0f / __builtin_sqrtf(((t0 * t0) + (t1 * t1)) + (t2 * t2)));
+        mForceDir.y = t1 * (1.0f / __builtin_sqrtf(((t0 * t0) + (t1 * t1)) + (t2 * t2)));
+        mForceDir.z = t2 * (1.0f / __builtin_sqrtf(((t0 * t0) + (t1 * t1)) + (t2 * t2)));
+    }
+    mForceDir.pad_ = 0.0f;
 }
 
 static auto ddon_emit_0x01b9efd0 __attribute__((used)) = &sEffect::getForceDir;
 
 void sEffect::setForceDir(const MtVector3& ForceDir) {
-    // Approximate from the ELF
     mForceDir.x = ForceDir.x;
     mForceDir.y = ForceDir.y;
     mForceDir.z = ForceDir.z;
@@ -293,7 +377,7 @@ u8* sEffect::getTempBuff(u32 ThreadIndex, u32 TempBuffSize) {
     return nullptr;
 }
 
-__attribute__((weak)) void sEffect::setDummyU32(u32) {
+void sEffect::setDummyU32(u32) {
 }
 
 f32 sEffect::getFps() {
@@ -329,20 +413,18 @@ static auto ddon_emit_0x01b9eab0 __attribute__((used)) = &sEffect::getKillNoMin;
 static auto ddon_emit_0x01b9eac0 __attribute__((used)) = &sEffect::getKillNoMax;
 
 void sEffect::setKillNoMin(u32 KillNoMin) {
-    // Approximate from the ELF
     if (KillNoMin == 0) {
         return;
     }
     if (KillNoMin <= 0xFFFFu) {
         mKillNoMin = KillNoMin;
         if (mKillNoMax < static_cast<unsigned short>(KillNoMin)) {
-            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 560) = static_cast<unsigned int>(static_cast<unsigned long>(KillNoMin * 0x10000u) | static_cast<unsigned long>(static_cast<unsigned short>(KillNoMin)));
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 560) = (KillNoMin * 0x10000u) | static_cast<unsigned short>(KillNoMin);
         }
     }
 }
 
 void sEffect::setKillNoMax(u32 KillNoMax) {
-    // Approximate from the ELF
     if (KillNoMax == 0) {
         return;
     }
@@ -350,7 +432,7 @@ void sEffect::setKillNoMax(u32 KillNoMax) {
         u32 t0 = mKillNoMin;
         *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 560) = (KillNoMax * 0x10000u) + t0;
         if (static_cast<unsigned short>(KillNoMax) < t0) {
-            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 560) = static_cast<unsigned int>(static_cast<unsigned long>(KillNoMax * 0x10000u) | static_cast<unsigned long>(static_cast<unsigned short>(KillNoMax)));
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 560) = (KillNoMax * 0x10000u) | static_cast<unsigned short>(KillNoMax);
         }
     }
 }
@@ -469,13 +551,25 @@ void sEffect::setLODMHHDist(const MtRangeF& Dist) {
     mLODDist[5][1] = Dist.s + Dist.r;
 }
 
-__attribute__((weak)) u32 sEffect::getLODSkipMask(u32 LODType, f32 Dist) const {
-    DDON_STUB("sEffect::getLODSkipMask")
-    return {};
+u32 sEffect::getLODSkipMask(u32 LODType, f32 Dist) const {
+    static const u32 LODSkipMaskTbl[6][3] = {
+        {0, 1, 3},
+        {0, 1, 1},
+        {0, 0, 1},
+        {3, 1, 0},
+        {1, 1, 0},
+        {1, 0, 0},
+    };
+    if (Dist >= mLODDist[LODType][1]) {
+        return LODSkipMaskTbl[LODType][2];
+    }
+    if (Dist >= mLODDist[LODType][0]) {
+        return LODSkipMaskTbl[LODType][1];
+    }
+    return LODSkipMaskTbl[LODType][0];
 }
 
 u32 sEffect::getUnitNo() {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -500,14 +594,13 @@ u32 sEffect::getUnitNo() {
     }
 }
 
-__attribute__((weak)) f32 sEffect::getCullingDist(u32 No) const {
-    DDON_STUB("sEffect::getCullingDist")
-    return {};
+f32 sEffect::getCullingDist(u32 No) const {
+    return mCullingDist[No][0];
 }
 
-__attribute__((weak)) void sEffect::setCullingDist(f32 Dist, u32 No) {
-    DDON_STUB("sEffect::setCullingDist")
-    /* stub */
+void sEffect::setCullingDist(f32 Dist, u32 No) {
+    mCullingDist[No][0] = Dist;
+    mCullingDist[No][1] = Dist * Dist;
 }
 
 static auto ddon_emit_0x01b9ef20 __attribute__((used)) = &sEffect::getCullingDistTblNum;
@@ -516,38 +609,25 @@ static auto ddon_emit_0x01b9eb30 __attribute__((used)) = &sEffect::getMultiBlurF
 
 static auto ddon_emit_0x01b9eb40 __attribute__((used)) = &sEffect::setMultiBlurFilterDrawPriority;
 
-u32 sEffect::getMultiBlurFilterPass() const {
-    // Approximate from the ELF
-    return ((*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this) + 760)) >> 8) & 255u;
-}
+static auto ddon_emit_0x01b9ead0 __attribute__((used)) = &sEffect::getMultiBlurFilterPass;
 
 void sEffect::setMultiBlurFilterPass(u32 FilterPass) {
-    // Approximate from the ELF
-    *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 761) = static_cast<unsigned char>(FilterPass);
+    mMultiBlurFilterControl.mFilterPass = FilterPass;
 }
 
-u32 sEffect::getMultiBlurFilterNum() const {
-    // Approximate from the ELF
-    return *reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 762);
-}
+static auto ddon_emit_0x01b9eaf0 __attribute__((used)) = &sEffect::getMultiBlurFilterNum;
 
 void sEffect::setMultiBlurFilterNum(u32 FilterNum) {
-    // Approximate from the ELF
-    *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 762) = static_cast<unsigned char>(FilterNum);
+    mMultiBlurFilterControl.mFilterNum = FilterNum;
 }
 
-u32 sEffect::getMultiBlurFilterDrawMax() const {
-    // Approximate from the ELF
-    return *reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 763);
-}
+static auto ddon_emit_0x01b9eb10 __attribute__((used)) = &sEffect::getMultiBlurFilterDrawMax;
 
 void sEffect::setMultiBlurFilterDrawMax(u32 FilterDrawMax) {
-    // Approximate from the ELF
-    *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 763) = static_cast<unsigned char>(FilterDrawMax);
+    mMultiBlurFilterControl.mDrawMax = FilterDrawMax;
 }
 
 void sEffect::setMultiBlurFilter(void* pParam, rTexture* pAlphaMap) {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -566,38 +646,25 @@ static auto ddon_emit_0x01b9ebb0 __attribute__((used)) = &sEffect::getMultiColor
 
 static auto ddon_emit_0x01b9ebc0 __attribute__((used)) = &sEffect::setMultiColorCorrectFilterDrawPriority;
 
-u32 sEffect::getMultiColorCorrectFilterPass() const {
-    // Approximate from the ELF
-    return ((*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this) + 832)) >> 8) & 255u;
-}
+static auto ddon_emit_0x01b9eb50 __attribute__((used)) = &sEffect::getMultiColorCorrectFilterPass;
 
 void sEffect::setMultiColorCorrectFilterPass(u32 FilterPass) {
-    // Approximate from the ELF
-    *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 833) = static_cast<unsigned char>(FilterPass);
+    mMultiColorCorrectFilterControl.mFilterPass = FilterPass;
 }
 
-u32 sEffect::getMultiColorCorrectFilterNum() const {
-    // Approximate from the ELF
-    return *reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 834);
-}
+static auto ddon_emit_0x01b9eb70 __attribute__((used)) = &sEffect::getMultiColorCorrectFilterNum;
 
 void sEffect::setMultiColorCorrectFilterNum(u32 FilterNum) {
-    // Approximate from the ELF
-    *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 834) = static_cast<unsigned char>(FilterNum);
+    mMultiColorCorrectFilterControl.mFilterNum = FilterNum;
 }
 
-u32 sEffect::getMultiColorCorrectFilterDrawMax() const {
-    // Approximate from the ELF
-    return *reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 835);
-}
+static auto ddon_emit_0x01b9eb90 __attribute__((used)) = &sEffect::getMultiColorCorrectFilterDrawMax;
 
 void sEffect::setMultiColorCorrectFilterDrawMax(u32 FilterDrawMax) {
-    // Approximate from the ELF
-    *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 835) = static_cast<unsigned char>(FilterDrawMax);
+    mMultiColorCorrectFilterControl.mDrawMax = FilterDrawMax;
 }
 
 void sEffect::setMultiColorCorrectFilter(void* pParam) {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -616,38 +683,25 @@ static auto ddon_emit_0x01b9ec30 __attribute__((used)) = &sEffect::getMultiGodRa
 
 static auto ddon_emit_0x01b9ec40 __attribute__((used)) = &sEffect::setMultiGodRaysFilterDrawPriority;
 
-u32 sEffect::getMultiGodRaysFilterPass() const {
-    // Approximate from the ELF
-    return ((*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this) + 904)) >> 8) & 255u;
-}
+static auto ddon_emit_0x01b9ebd0 __attribute__((used)) = &sEffect::getMultiGodRaysFilterPass;
 
 void sEffect::setMultiGodRaysFilterPass(u32 FilterPass) {
-    // Approximate from the ELF
-    *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 905) = static_cast<unsigned char>(FilterPass);
+    mMultiGodRaysFilterControl.mFilterPass = FilterPass;
 }
 
-u32 sEffect::getMultiGodRaysFilterNum() const {
-    // Approximate from the ELF
-    return *reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 906);
-}
+static auto ddon_emit_0x01b9ebf0 __attribute__((used)) = &sEffect::getMultiGodRaysFilterNum;
 
 void sEffect::setMultiGodRaysFilterNum(u32 FilterNum) {
-    // Approximate from the ELF
-    *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 906) = static_cast<unsigned char>(FilterNum);
+    mMultiGodRaysFilterControl.mFilterNum = FilterNum;
 }
 
-u32 sEffect::getMultiGodRaysFilterDrawMax() const {
-    // Approximate from the ELF
-    return *reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 907);
-}
+static auto ddon_emit_0x01b9ec10 __attribute__((used)) = &sEffect::getMultiGodRaysFilterDrawMax;
 
 void sEffect::setMultiGodRaysFilterDrawMax(u32 FilterDrawMax) {
-    // Approximate from the ELF
-    *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 907) = static_cast<unsigned char>(FilterDrawMax);
+    mMultiGodRaysFilterControl.mDrawMax = FilterDrawMax;
 }
 
 void sEffect::setMultiGodRaysFilter(void* pParam) {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -666,38 +720,25 @@ static auto ddon_emit_0x01b9ecb0 __attribute__((used)) = &sEffect::getMultiBloom
 
 static auto ddon_emit_0x01b9ecc0 __attribute__((used)) = &sEffect::setMultiBloomFilterDrawPriority;
 
-u32 sEffect::getMultiBloomFilterPass() const {
-    // Approximate from the ELF
-    return ((*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this) + 976)) >> 8) & 255u;
-}
+static auto ddon_emit_0x01b9ec50 __attribute__((used)) = &sEffect::getMultiBloomFilterPass;
 
 void sEffect::setMultiBloomFilterPass(u32 FilterPass) {
-    // Approximate from the ELF
-    *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 977) = static_cast<unsigned char>(FilterPass);
+    mMultiBloomFilterControl.mFilterPass = FilterPass;
 }
 
-u32 sEffect::getMultiBloomFilterNum() const {
-    // Approximate from the ELF
-    return *reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 978);
-}
+static auto ddon_emit_0x01b9ec70 __attribute__((used)) = &sEffect::getMultiBloomFilterNum;
 
 void sEffect::setMultiBloomFilterNum(u32 FilterNum) {
-    // Approximate from the ELF
-    *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 978) = static_cast<unsigned char>(FilterNum);
+    mMultiBloomFilterControl.mFilterNum = FilterNum;
 }
 
-u32 sEffect::getMultiBloomFilterDrawMax() const {
-    // Approximate from the ELF
-    return *reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 979);
-}
+static auto ddon_emit_0x01b9ec90 __attribute__((used)) = &sEffect::getMultiBloomFilterDrawMax;
 
 void sEffect::setMultiBloomFilterDrawMax(u32 FilterDrawMax) {
-    // Approximate from the ELF
-    *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 979) = static_cast<unsigned char>(FilterDrawMax);
+    mMultiBloomFilterControl.mDrawMax = FilterDrawMax;
 }
 
 void sEffect::setMultiBloomFilter(void* pParam) {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -713,7 +754,6 @@ void sEffect::setMultiBloomFilter(void* pParam) {
 }
 
 u32 sEffect::getAdhesionLimitMax() {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -732,7 +772,6 @@ u32 sEffect::getAdhesionLimitMax() {
 }
 
 void sEffect::setAdhesionLimitMax(u32 Max) {
-    // Approximate from the ELF
     if (Max <= 256u) {
         if (mThreadSafe || (cSystem::mJobSafe)) {
             if (scePthreadMutexLock(&mCS.mCSection) != 0) {
@@ -749,7 +788,6 @@ void sEffect::setAdhesionLimitMax(u32 Max) {
 }
 
 void sEffect::addAdhesionLimitCount() {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -765,7 +803,6 @@ void sEffect::addAdhesionLimitCount() {
 }
 
 void sEffect::subtractAdhesionLimitCount() {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -783,7 +820,6 @@ void sEffect::subtractAdhesionLimitCount() {
 }
 
 u32 sEffect::isCreateAdhesion() {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -803,16 +839,6 @@ u32 sEffect::isCreateAdhesion() {
     }
 }
 
-void sEffect::setAdhesionDivideMax(u32 Max) {
-    // Approximate from the ELF
-    if (Max == 0) {
-        return;
-    }
-    if (Max <= 255u) {
-        mAdhesionDivideMax = Max;
-    }
-}
-
 static auto ddon_emit_0x01b9ef40 __attribute__((used)) = &sEffect::getAdhesionDivideMax;
 
 inline sEffect::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -825,8 +851,7 @@ MtObject* sEffect::MyDTI::newInstance() const {
     return new (16u) sEffect;
 }
 
-__attribute__((weak)) void sEffect::MultiFilterControl::setup() {
-    // Approximate from the ELF
+void sEffect::MultiFilterControl::setup() {
     if (mpFilter[0] != nullptr) {
         if ((mpFilter[0]->::cUnit::mBeFlag - 1u) > 1u) {
             mpFilter[0] = nullptr;
@@ -874,8 +899,36 @@ __attribute__((weak)) void sEffect::MultiFilterControl::setFilter(void* pParam, 
     /* stub */
 }
 
-__attribute__((weak)) bool sEffect::MultiFilterControl::setupMultiFilter(uMultiFilter* pFilter, u32 No) {
-    DDON_STUB("sEffect::MultiFilterControl::setupMultiFilter")
-    return {};
+bool sEffect::MultiFilterControl::setupMultiFilter(uMultiFilter* pFilter, u32 No) {
+    if (pFilter != nullptr) {
+        sUnit::getInstance()->addBottom(sEffect::getInstance()->getEffectMultiFilterMoveLine(), pFilter, sEffect::getInstance()->getEffectFilterUnitGroupBit());
+        pFilter->setDrawNum(mFilterNum);
+        if (pFilter->getDrawNum() != 0) {
+            pFilter->setDraw(true);
+            pFilter->setDrawView(1 << No);
+            uFilter::PASS Pass;
+            switch (mFilterPass) {
+            case uFilter::PASS_SOLID:
+                Pass = uFilter::PASS_SOLID;
+                break;
+            case uFilter::PASS_TRANSPARENT:
+                Pass = uFilter::PASS_TRANSPARENT;
+                break;
+            case uFilter::PASS_SCREEN:
+                Pass = uFilter::PASS_SCREEN;
+                break;
+            default:
+                Pass = uFilter::PASS_FILTER;
+                break;
+            }
+            pFilter->setPass(Pass);
+            pFilter->setPriority(mDrawPriority);
+            pFilter->setDrawMax(mDrawMax);
+            mpFilter[No] = pFilter;
+            return true;
+        }
+        pFilter->kill();
+    }
+    return false;
 }
 

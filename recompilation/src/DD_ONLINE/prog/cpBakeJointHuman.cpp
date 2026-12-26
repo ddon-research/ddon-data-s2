@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cpBakeJointHuman.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -15,6 +16,9 @@
 #include "cpCharacterEdit.h"
 #include "cpComponent.h"
 #include "cpEquip.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rBakeJoint.h"
 #include "../../XFramework/rModel.h"
 #include "../../XFramework/rMotionList.h"
@@ -64,7 +68,7 @@ void cpBakeJointHuman::setOwner(MtObject* pOwner) {
     this->cpBakeJoint::setOwner(pOwner);
 }
 
-__attribute__((weak)) void cpBakeJointHuman::setupComponentPtr() {
+void cpBakeJointHuman::setupComponentPtr() {
 }
 
 void cpBakeJointHuman::createProperty(MtPropertyList& s) {
@@ -95,19 +99,138 @@ __attribute__((weak)) bool cpBakeJointHuman::initBake(u32 type) {
     return {};
 }
 
-__attribute__((weak)) void cpBakeJointHuman::setBakeMotion(uModel* pBuildModel) {
-    DDON_STUB("cpBakeJointHuman::setBakeMotion")
-    /* stub */
+void cpBakeJointHuman::setBakeMotion(uModel* pBuildModel) {
+    rMotionList* pMotList = nullptr;
+    u32 MotNo = 0;
+    if (mpModel->isKindOf(uDDOModel::DTI)) {
+        uDDOModel* pDDOModel = static_cast<uDDOModel*>(mpModel);
+        if (pDDOModel != nullptr) {
+            if (pDDOModel->isPlayer() || pDDOModel->isPawn() || pDDOModel->isHumanEnemy()) {
+                uHuman* pHuman = static_cast<uHuman*>(pDDOModel);
+                pMotList = static_cast<rMotionList*>(sArchiveManager::getInstance()->createRes(rMotionList::DTI, "obj\\pl\\pl000000\\motion\\finger\\m0000_cof", 1, false));
+                MotNo = pHuman->getJob() + 230;
+            } else if (pDDOModel->isNpc()) {
+                pMotList = pDDOModel->getMotionList(12);
+                if (pMotList != nullptr) {
+                    pMotList->addRef();
+                }
+                MotNo = pDDOModel->getMotionNo(3);
+                MotNo = MotNo != 0xffff ? MotNo & 0xff : 5;
+            }
+        }
+    } else if (mpModel->isKindOf(uDDOActorModelPl::DTI)) {
+        uDDOActorModelPl* pActor = static_cast<uDDOActorModelPl*>(mpModel);
+        if (pActor != nullptr) {
+            switch (pActor->getUnitType()) {
+            case 0:
+            case 1:
+            case 2: {
+                pMotList = static_cast<rMotionList*>(sArchiveManager::getInstance()->createRes(rMotionList::DTI, "obj\\pl\\pl000000\\motion\\finger\\m0000_cof", 1, false));
+                cContextInstHm* pContext = pActor->getContext();
+                if (pContext != nullptr) {
+                    MotNo = cContextInterface::getJob(pContext);
+                }
+                break;
+            }
+            case 3:
+                pMotList = static_cast<rMotionList*>(sArchiveManager::getInstance()->createRes(rMotionList::DTI, "obj\\np\\np400000\\motion\\np400000_finger\\np400000_cof", 1, false));
+                MotNo = 5;
+                break;
+            }
+        }
+    }
+    pBuildModel->setMotionList(pMotList, 0);
+    pBuildModel->setMotion(MotNo, 0.0f, 0.0f, 1.0f, 0);
+    if (pMotList != nullptr) {
+        pMotList->release();
+    }
 }
 
-__attribute__((weak)) bool cpBakeJointHuman::setRenewalEnvelope() {
-    DDON_STUB("cpBakeJointHuman::setRenewalEnvelope")
-    return {};
+bool cpBakeJointHuman::setRenewalEnvelope() {
+    if (cpBakeJoint::setRenewalEnvelope()) {
+        mBakeType = mBakeRequestType;
+        if (mpModel != nullptr) {
+            cpEquip* pEquip = nullptr;
+            cpCharacterEdit* pCharacterEdit = nullptr;
+            if (mpModel->isKindOf(uDDOModel::DTI)) {
+                pEquip = static_cast<cpEquip*>(static_cast<uDDOModel*>(mpModel)->mComponentMgr.find(cpEquip::DTI, true));
+                pCharacterEdit = static_cast<cpCharacterEdit*>(static_cast<uDDOModel*>(mpModel)->mComponentMgr.find(cpCharacterEdit::DTI, true));
+            }
+            if (mpModel != nullptr && mpModel->isKindOf(uDDOActorModel::DTI)) {
+                pEquip = static_cast<cpEquip*>(static_cast<uDDOActorModel*>(mpModel)->mComponentMgr.find(cpEquip::DTI, true));
+                pCharacterEdit = static_cast<cpCharacterEdit*>(static_cast<uDDOActorModel*>(mpModel)->mComponentMgr.find(cpCharacterEdit::DTI, true));
+            }
+            if (pEquip != nullptr) {
+                pEquip->killAllArmorBJ();
+                pEquip->killHairBJ();
+                pEquip->killBeardBJ();
+                pEquip->killMakeupBJ();
+                pEquip->killUnderwearBJ();
+                pEquip->killUnderwear2BJ();
+                if (pEquip->getWeaponInfo(0)->mWepCategory == 8) {
+                    pEquip->killWeaponBJ(0);
+                }
+            }
+            if (pCharacterEdit != nullptr) {
+                pCharacterEdit->setSleep(false);
+                pCharacterEdit->move();
+            }
+            if (pEquip != nullptr) {
+                pEquip->applyAllArmorMontage();
+            }
+        }
+        return true;
+    }
+    return false;
 }
 
-__attribute__((weak)) bool cpBakeJointHuman::setOriginalEnvelope() {
-    DDON_STUB("cpBakeJointHuman::setOriginalEnvelope")
-    return {};
+bool cpBakeJointHuman::setOriginalEnvelope() {
+    if (this->cpBakeJoint::setOriginalEnvelope()) {
+        mIsBaked = false;
+        mBakeType = 0;
+        if (mpModel->isEnable()) {
+            if (!mpModel->isKindOf(uHuman::DTI)) {
+                if (!mpModel->isKindOf(uDDOActorModelPl::DTI)) {
+                    return true;
+                } else {
+                    uDDOActorModelPl* pActor = static_cast<uDDOActorModelPl*>(mpModel);
+                    if (pActor != nullptr) {
+                        pActor->initEquip();
+                        if (pActor->mpEquip != nullptr) {
+                            if (pActor->mpEquip->mWeapon[0].mWepCategory == nWeapon::GUN) {
+                                pActor->createGunUnit();
+                            }
+                        }
+                        if (pActor->mpCharacterEdit != nullptr) {
+                            pActor->mpCharacterEdit->mSleepRno = 0;
+                            pActor->mpCharacterEdit->mSleep = false;
+                            pActor->mpCharacterEdit->updateAll();
+                            pActor->mpCharacterEdit->move();
+                        }
+                    }
+                    return true;
+                }
+            } else {
+                uHuman* pHuman = static_cast<uHuman*>(mpModel);
+                if (pHuman != nullptr) {
+                    pHuman->createArmorUnit();
+                    pHuman->createGunUnit();
+                    if (pHuman->mpCharacterEdit != nullptr) {
+                        pHuman->mpCharacterEdit->mSleepRno = 0;
+                        pHuman->mpCharacterEdit->mSleep = false;
+                        pHuman->mpCharacterEdit->updateAll();
+                        pHuman->mpCharacterEdit->move();
+                    }
+                    mpModel->setMotionEx(3u, static_cast<u32>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mpModel) + 5768)) | 3072), 10.0f, 0.0f, 1.0f, 0u);
+                }
+                return true;
+            }
+        } else {
+            return true;
+        }
+    } else {
+        return false;
+    }
 }
 
 inline cpBakeJointHuman::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

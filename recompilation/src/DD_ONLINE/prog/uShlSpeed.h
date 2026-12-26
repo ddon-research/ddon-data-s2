@@ -252,6 +252,9 @@ inline cShlParamSpeed::cShlParamSpeed() {
     this->useGravityMin = false;
 }
 
+inline cShlParamSpeed::~cShlParamSpeed() {
+}
+
 inline void* uShlSpeed::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -271,6 +274,18 @@ inline void uShlSpeed::addExtendSpeedMax(f32 speed) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline f32 uShlSpeed::getDistance() const {
+    return mDistance;
+}
+
+inline const cShlParamSpeed* uShlSpeed::getShlParam() const {
+    return static_cast<const cShlParamSpeed*>(getShlParamBase());
+}
+
+inline void* uShlSpeed::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uShlSpeed::DTI)->memAlloc(sz, align, ::uShlSpeed::DTI.::MtDTI::getID());
+}
 
 inline void* cShlParamSpeed::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cShlParamSpeed::DTI)->memAlloc(sz, align, ::cShlParamSpeed::DTI.::MtDTI::getID());

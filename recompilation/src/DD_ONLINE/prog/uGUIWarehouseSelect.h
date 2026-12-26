@@ -167,6 +167,59 @@ inline void* uGUIWarehouseSelect::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "uGUISystemMsg.h"
+
+inline void uGUIWarehouseSelect::adjustCursor() {
+    u32 index = (mpListCtrl != nullptr) ? mpListCtrl->getCurrentPos() : 0;
+    setBtnFocus(index);
+    if (index < SEL_NUM) {
+        mPointerPos = getObjectScreenPos(mMain.mButton[index].mpObjNullPointer, MtVector3::Zero);
+    }
+}
+
+inline MtAllocator* uGUIWarehouseSelect::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIWarehouseSelect::DTI);
+}
+
+inline MT_CTSTR uGUIWarehouseSelect::getMsg(u32 index) {
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, index);
+}
+
+inline void* uGUIWarehouseSelect::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uGUIWarehouseSelect::DTI.getID());
+}
+
+inline void uGUIWarehouseSelect::setupWindowActive() {
+    switch (mFlowId) {
+        case FLOW_NONE:
+        case FLOW_END:
+            break;
+        case FLOW_CHARA_SELECT:
+            if (mpSystemMsg != nullptr && !mpSystemMsg->isWindowActive()) {
+                mpSystemMsg->setWindowActive(true);
+            }
+            break;
+        case FLOW_MENU:
+            if (mpMenu != nullptr && !mpMenu->isWindowActive()) {
+                mpMenu->setWindowActive(true);
+            }
+            break;
+        default:
+            setWindowActive(true);
+            break;
+    }
+}
+
+inline uGUIWarehouseSelect::uGUIWarehouseSelect() : uGUIBase(1u, false), mpGUIRes(nullptr), mpGMDRes(nullptr), mpInstNull(nullptr), mPointerPos(MtVector2::Zero), mFlowId(FLOW_NONE), mpDecideCtrl(nullptr), mpCancelCtrl(nullptr), mpListCtrl(nullptr), mpMenu(nullptr), mpSystemMsg(nullptr), mPawnId(0u) {
+    setEndType(ENDTYPE_EXIT);
+    setArcTag(rArchiveListArray::convTagId("uGUIWarehouseSelect"), 0u, true);
+}
+
+inline uGUIWarehouseSelect::stButton::stButton() : mpInstAnim(nullptr), mpObjMsg(nullptr), mpObjPolyMouseCollision(nullptr), mpObjNullPointer(nullptr), mIsEnable(true) {
+}
+
+inline uGUIWarehouseSelect::stMain::stMain() : mpObjMsgTitle(nullptr), mpObjMsgTitleSub(nullptr) {
+}
 
 inline void uGUIWarehouseSelect::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIWarehouseSelect::DTI)->memFree(p_addr);

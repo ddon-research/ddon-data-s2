@@ -23,25 +23,90 @@ class cContextCharacter;
 class cContextInstHm;
 class cContextInstance;
 class cContextPlayerInfo;
+class cCorePointInfo;
 class cCorePointMsg;
 class cDamageMsg;
+class cEmActCatchFailedStretch;
+class cEmActCatchStartStretch;
+class cEmActCatchSuccessStretch;
+class cEmActCatchWaitStretch;
+class cEmActNmlTraceMove;
+namespace cEnemyThinkName { class cEnemyThink; }
 class cEquipData;
+namespace cEvaluationName { class cCalcEvaluation; }
 class cGUIUtility;
+class cHmActBringOMJumpLand;
+class cHumanActBaphometEXMWarpEnd;
+class cHumanActDeathWarp;
+class cHumanActItemPickOutWait;
+class cHumanActOcdRescue;
+class cHumanActStaminaRescue;
+class cHumanActTouchActBase;
+class cHumanActUkemi;
+class cHumanActVerticalJump;
 class cItemParam;
+class cJob02Custom14_ZentyuLoop;
+class cJob02WallJump;
+class cJob02WireWait;
+class cJob03ClimbAttack;
+class cJob04CircleShiftBegin;
+class cJob05ClimbEnemyAttackStart;
+class cJob05ElementalGuard;
+class cJob06BackStep;
+class cJob06IceSpearChargeShotSpear;
+class cJob06ProminentSphereNextChant;
+class cJob06ProminentSphereShot;
+class cJob09ReleaseAlchemy;
+class cOcdBadMgcAtkHuman;
+class cOcdBadMgcDefHuman;
+class cOcdBadOilHuman;
+class cOcdBadPhysAtkHuman;
+class cOcdBadPhysDefHuman;
+class cOcdBadWeakening;
+class cOcdCurseHuman;
 class cOcdElementCover;
+class cOcdGoodDarkDefHuman;
+class cOcdGoodElectricDefHuman;
+class cOcdGoodEnduranceHuman;
+class cOcdGoodFireDefHuman;
+class cOcdGoodGutsHuman;
+class cOcdGoodHitPointHuman;
+class cOcdGoodHolyDefHuman;
+class cOcdGoodIceDefHuman;
+class cOcdGoodMgcAtkHuman;
+class cOcdGoodMgcDefHuman;
+class cOcdGoodPhysAtkHuman;
+class cOcdGoodPhysDefHuman;
+class cOcdGoodPowerHuman;
+class cOcdGoodStaminaHuman;
+class cOcdGoodStatusHuman;
+class cOcdHumanErosionEndurance;
+class cOcdHumanSolaceFeild;
+class cOcdSoftBodyHuman;
+class cOcdWetHuman;
 class cParentRegionStatus;
+class cPawnAIAction;
+class cPawnActInterAutoMotion;
 class cPawnActInterDamage;
+class cPawnActInterEnemyClimbAttack;
+class cPawnActInterEscapeNotice;
+class cPawnActInterMove;
 class cPawnActInterReload;
 class cPawnActInterSearchCorePoint;
 class cPawnActInterSearchMaskPoint;
+class cPlDeadFlow;
 class cPlayerLoadManager;
+class cPrioThkCmdAddPartyAction;
+class cQuestTask;
 class cSeedGameSvConnection;
+class cStateEnemyActDead;
 class cpCatchCtrl;
 class cpCorePointCtrl;
 class cpErosionEnemySmall;
 class cpFlightCtrl;
 class cpHpDamageCtrl;
 class cpItemThrow;
+class cpJob02;
 class cpJob03;
 class cpJob04;
 class cpJob05;
@@ -59,6 +124,8 @@ namespace nCharacterData { struct stEquipData; }
 namespace nHuman { struct stShellRequestInfo; }
 namespace nHuman { struct stShellRequestMsg; }
 namespace nHumanBow { struct stNetData; }
+namespace nNetMsg { class cNetMsgCtrlAction; }
+namespace nNetMsg { class cNetMsgCtrlBase; }
 namespace nNetMsgData { struct stNetPos; }
 namespace nObjCondition { struct stHolyAbsorpReqInfo; }
 namespace nObjCondition { struct stHolyAbsorpReqMsg; }
@@ -79,6 +146,8 @@ class uHuman;
 class uHumanEnemy;
 class uNpc;
 class uPlayer;
+class uShlAlchemyObj;
+class uShlBase;
 
 // Declarations
 class cContextInterface;
@@ -102,20 +171,85 @@ using u8 = unsigned char;
 class cContextInterface : public MtObject
 {
     friend class aStage;
+    friend class cCorePointInfo;
+    friend class cEmActCatchFailedStretch;
+    friend class cEmActCatchStartStretch;
+    friend class cEmActCatchSuccessStretch;
+    friend class cEmActCatchWaitStretch;
+    friend class cEmActNmlTraceMove;
+    friend class cEnemyThinkName::cEnemyThink;
+    friend class cEvaluationName::cCalcEvaluation;
     friend class cGUIUtility;
+    friend class cHmActBringOMJumpLand;
+    friend class cHumanActBaphometEXMWarpEnd;
+    friend class cHumanActDeathWarp;
+    friend class cHumanActItemPickOutWait;
+    friend class cHumanActOcdRescue;
+    friend class cHumanActStaminaRescue;
+    friend class cHumanActTouchActBase;
+    friend class cHumanActUkemi;
+    friend class cHumanActVerticalJump;
+    friend class cJob02Custom14_ZentyuLoop;
+    friend class cJob02WallJump;
+    friend class cJob02WireWait;
+    friend class cJob03ClimbAttack;
+    friend class cJob04CircleShiftBegin;
+    friend class cJob05ClimbEnemyAttackStart;
+    friend class cJob05ElementalGuard;
+    friend class cJob06BackStep;
+    friend class cJob06IceSpearChargeShotSpear;
+    friend class cJob06ProminentSphereNextChant;
+    friend class cJob06ProminentSphereShot;
+    friend class cJob09ReleaseAlchemy;
+    friend class cOcdBadMgcAtkHuman;
+    friend class cOcdBadMgcDefHuman;
+    friend class cOcdBadOilHuman;
+    friend class cOcdBadPhysAtkHuman;
+    friend class cOcdBadPhysDefHuman;
+    friend class cOcdBadWeakening;
+    friend class cOcdCurseHuman;
     friend class cOcdElementCover;
+    friend class cOcdGoodDarkDefHuman;
+    friend class cOcdGoodElectricDefHuman;
+    friend class cOcdGoodEnduranceHuman;
+    friend class cOcdGoodFireDefHuman;
+    friend class cOcdGoodGutsHuman;
+    friend class cOcdGoodHitPointHuman;
+    friend class cOcdGoodHolyDefHuman;
+    friend class cOcdGoodIceDefHuman;
+    friend class cOcdGoodMgcAtkHuman;
+    friend class cOcdGoodMgcDefHuman;
+    friend class cOcdGoodPhysAtkHuman;
+    friend class cOcdGoodPhysDefHuman;
+    friend class cOcdGoodPowerHuman;
+    friend class cOcdGoodStaminaHuman;
+    friend class cOcdGoodStatusHuman;
+    friend class cOcdHumanErosionEndurance;
+    friend class cOcdHumanSolaceFeild;
+    friend class cOcdSoftBodyHuman;
+    friend class cOcdWetHuman;
     friend class cParentRegionStatus;
+    friend class cPawnAIAction;
+    friend class cPawnActInterAutoMotion;
     friend class cPawnActInterDamage;
+    friend class cPawnActInterEnemyClimbAttack;
+    friend class cPawnActInterEscapeNotice;
+    friend class cPawnActInterMove;
     friend class cPawnActInterReload;
     friend class cPawnActInterSearchCorePoint;
     friend class cPawnActInterSearchMaskPoint;
+    friend class cPlDeadFlow;
+    friend class cPrioThkCmdAddPartyAction;
+    friend class cQuestTask;
     friend class cSeedGameSvConnection;
+    friend class cStateEnemyActDead;
     friend class cpCatchCtrl;
     friend class cpCorePointCtrl;
     friend class cpErosionEnemySmall;
     friend class cpFlightCtrl;
     friend class cpHpDamageCtrl;
     friend class cpItemThrow;
+    friend class cpJob02;
     friend class cpJob03;
     friend class cpJob04;
     friend class cpJob05;
@@ -127,6 +261,8 @@ class cContextInterface : public MtObject
     friend class cpPawnThink;
     friend class cpSlave;
     friend class cpStatusChange;
+    friend class nNetMsg::cNetMsgCtrlAction;
+    friend class nNetMsg::cNetMsgCtrlBase;
     friend class sControlManager;
     friend class sSetManager;
     friend class uCharacter;
@@ -139,6 +275,8 @@ class cContextInterface : public MtObject
     friend class uHumanEnemy;
     friend class uNpc;
     friend class uPlayer;
+    friend class uShlAlchemyObj;
+    friend class uShlBase;
 public:
     class MyDTI;
 public:
@@ -1439,6 +1577,439 @@ inline void* cContextInterface::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "cContextInstance.h"
+
+inline void cContextInterface::addCommonWork(u16 work) {
+    addCommonWork(mpContextInstance, mpContextCharacter, work);
+}
+
+inline void cContextInterface::addCustomWork(u16 work) {
+    addCustomWork(mpContextInstance, mpContextCharacter, work);
+}
+
+inline void cContextInterface::addDamageMsg(const cDamageMsg* pMsg) {
+    addDamageMsg(mpContextInstance, mpContextCharacter, pMsg);
+}
+
+inline void cContextInterface::addServerDamageMsg(const cDamageMsg* pMsg) {
+    addServerDamageMsg(mpContextInstance, mpContextCharacter, pMsg);
+}
+
+inline void cContextInterface::addShlStickInfo(nShlBase::cShlStickContextInfo* pinfo) {
+    addShlStickInfo(mpContextInstance, mpContextCharacter, pinfo);
+}
+
+inline void cContextInterface::clearShellRequestInfoTop() {
+    clearShellRequestInfoTop(mpContextInstance, mpContextCharacter);
+}
+
+inline u32 cContextInterface::getActFreeWork() const {
+    return getActFreeWork(mpContextInstance, mpContextCharacter);
+}
+
+inline u32 cContextInterface::getBodySize() const {
+    return getBodySize(mpContextInstance, mpContextCharacter);
+}
+
+inline u32 cContextInterface::getBowNetUpdateFlag() const {
+    return getBowNetUpdateFlag(mpContextInstance, mpContextCharacter);
+}
+
+inline MtVector3 cContextInterface::getCatchHitPos() const {
+    return getCatchHitPos(mpContextInstance, mpContextCharacter);
+}
+
+inline u8 cContextInterface::getCatchJointNo() const {
+    return getCatchJointNo(mpContextInstance, mpContextCharacter);
+}
+
+inline u32 cContextInterface::getCatchTargetUID() const {
+    return getCatchTargetUID(mpContextInstance, mpContextCharacter);
+}
+
+inline u8 cContextInterface::getCatchType() const {
+    return getCatchType(mpContextInstance, mpContextCharacter);
+}
+
+inline const rCharacterEdit* cContextInterface::getCharacterEditConst(const cContextInstHm* pInst) {
+    return getCharacterEdit(pInst);
+}
+
+inline cEquipData& cContextInterface::getContextEquip() {
+    return getContextEquip(mpContextInstance);
+}
+
+inline cContextPlayerInfo* cContextInterface::getContextPlayerInfo() {
+    return getContextPlayerInfo(this->mpContextInstance);
+}
+
+inline u16 cContextInterface::getCustomWork() const {
+    return getCustomWork(mpContextInstance, mpContextCharacter);
+}
+
+inline f32 cContextInterface::getElementGuardTime() const {
+    return getElementGuardTime(mpContextInstance);
+}
+
+inline u64 cContextInterface::getEnemyBitCtrParts() const {
+    return getEnemyBitCtrParts(mpContextInstance, mpContextCharacter);
+}
+
+inline u64 cContextInterface::getEnemyBitCtrlCollision() const {
+    return getEnemyBitCtrlCollision(mpContextInstance, mpContextCharacter);
+}
+
+inline u64 cContextInterface::getEnemyBitCtrlMontage() const {
+    return getEnemyBitCtrlMontage(mpContextInstance, mpContextCharacter);
+}
+
+inline u32 cContextInterface::getEnemyBitCtrlSyncBit() const {
+    return getEnemyBitCtrlSyncBit(mpContextInstance, mpContextCharacter);
+}
+
+inline u8 cContextInterface::getEnemyCtrRegionSelectNo() const {
+    return getEnemyCtrRegionSelectNo(mpContextInstance, mpContextCharacter);
+}
+
+inline u64 cContextInterface::getEnemyScale() const {
+    return getEnemyScale(mpContextInstance, mpContextCharacter);
+}
+
+inline bool cContextInterface::getEnemyStartWait() const {
+    return getEnemyStartWait(mpContextInstance, mpContextCharacter);
+}
+
+inline u32 cContextInterface::getEnemyStatusGroup(u32 idx) const {
+    return getEnemyStatusGroup(mpContextInstance, mpContextCharacter, idx);
+}
+
+inline u32 cContextInterface::getEnemyStatusGroupNum() const {
+    return getEnemyStatusGroupNum(mpContextInstance, mpContextCharacter);
+}
+
+inline u32 cContextInterface::getEnemyStatusSubGroup(u32 idx) const {
+    return getEnemyStatusSubGroup(mpContextInstance, mpContextCharacter, idx);
+}
+
+inline bool cContextInterface::getEnemyWaitting() const {
+    return getEnemyWaitting(mpContextInstance, mpContextCharacter);
+}
+
+inline u64 cContextInterface::getEnemyWorkRate() const {
+    return getEnemyWorkRate(mpContextInstance, mpContextCharacter);
+}
+
+inline f32 cContextInterface::getFJobWork0() const {
+    return getFJobWork0(mpContextInstance);
+}
+
+inline f32 cContextInterface::getFJobWork1() const {
+    return getFJobWork1(mpContextInstance);
+}
+
+inline u32 cContextInterface::getHmEmId() const {
+    return getHmEmId(mpContextInstance);
+}
+
+inline u32 cContextInterface::getHmEmPresetId() const {
+    return getHmEmPresetId(mpContextInstance);
+}
+
+inline HP_DATATYPE cContextInterface::getHpMax(u32 i) const {
+    return getHpMax(mpContextInstance, mpContextCharacter, i);
+}
+
+inline HP_DATATYPE cContextInterface::getHpWhite() const {
+    return getHpWhite(mpContextInstance, mpContextCharacter);
+}
+
+inline u8 cContextInterface::getJob() const {
+    return getJob(this->mpContextInstance);
+}
+
+inline MtVector3 cContextInterface::getLastSafePos() const {
+    return getLastSafePos(mpContextInstance);
+}
+
+inline s32 cContextInterface::getLv() const {
+    return getLv(this->mpContextInstance, this->mpContextCharacter);
+}
+
+inline bool cContextInterface::getMasterChangeFlag() const {
+    return getMasterChangeFlag(mpContextInstance);
+}
+
+inline s32 cContextInterface::getMemberIndex() const {
+    return getMemberIndex(mpContextInstance);
+}
+
+inline f32 cContextInterface::getNetDir() const {
+    return getNetDir(mpContextInstance, mpContextCharacter);
+}
+
+inline MtVector3 cContextInterface::getNetPos() const {
+    return getNetPos(mpContextInstance, mpContextCharacter);
+}
+
+inline const nObjCondition::stOcdActiveData& cContextInterface::getOcdActiveData(u32 bank, u32 index) const {
+    return getOcdActiveData(mpContextInstance, mpContextCharacter, bank, index);
+}
+
+inline u16 cContextInterface::getPawnAutoMotion(const cContextInstHm* pInst, u32 situation) {
+    if (pInst == nullptr || situation >= 10) {
+        return 1;
+    }
+    return pInst->getPawnAutoMotion(situation);
+}
+
+inline u32 cContextInterface::getPawnId() const {
+    return cContextInterface::getPawnId(this->mpContextInstance);
+}
+
+inline u16 cContextInterface::getPawnPersonality() const {
+    return getPawnPersonality(mpContextInstance);
+}
+
+inline bool cContextInterface::getPawnTalkSituationFlag(const cContextInstHm* pInst, u32 flag) {
+    return pInst->getPawnTalkSituationFlag(flag);
+}
+
+inline s32 cContextInterface::getPosReceiveInterval() const {
+    return getPosReceiveInterval(mpContextInstance, mpContextCharacter);
+}
+
+inline f32 cContextInterface::getRageShrinkEndurance() const {
+    return getRageShrinkEndurance(mpContextInstance, mpContextCharacter);
+}
+
+inline s32 cContextInterface::getSJobWork0() const {
+    return getSJobWork0(mpContextInstance);
+}
+
+inline u16 cContextInterface::getSendBuffActAtkAdjustUniqueId() const {
+    return getSendBuffActAtkAdjustUniqueId(mpContextCharacter);
+}
+
+inline u32 cContextInterface::getSendBuffActFreeWork() const {
+    return getSendBuffActFreeWork(mpContextCharacter);
+}
+
+inline u32 cContextInterface::getSendBuffActNo(u32 idx) const {
+    return getSendBuffActNo(mpContextCharacter, idx);
+}
+
+inline u8 cContextInterface::getSendBuffActReqPrio() const {
+    return getSendBuffActReqPrio(mpContextCharacter);
+}
+
+inline const nHuman::stShellRequestInfo& cContextInterface::getShellRequestInfoTop() const {
+    return getShellRequestInfoTop(mpContextInstance, mpContextCharacter);
+}
+
+inline MtVector3 cContextInterface::getShlPos(u32 index) const {
+    return getShlPos(mpContextInstance, mpContextCharacter, index);
+}
+
+inline u32 cContextInterface::getStateLive() const {
+    return getStateLive(mpContextInstance, mpContextCharacter);
+}
+
+inline MtVector3 cContextInterface::getTargetPos() const {
+    return getTargetPos(mpContextInstance, mpContextCharacter);
+}
+
+inline bool cContextInterface::isCommonWork(u16 work) const {
+    return isCommonWork(mpContextInstance, mpContextCharacter, work);
+}
+
+inline bool cContextInterface::isCustomWork(u16 work) const {
+    return isCustomWork(mpContextInstance, mpContextCharacter, work);
+}
+
+inline bool cContextInterface::isDead(u32 i) const {
+    return isDead(mpContextInstance, mpContextCharacter, i);
+}
+
+inline bool cContextInterface::isInjured() const {
+    return isInjured(mpContextInstance, mpContextCharacter);
+}
+
+inline const nHumanBow::stNetData& cContextInterface::popBowLowNetData() const {
+    return popBowLowNetData(mpContextInstance, mpContextCharacter);
+}
+
+inline const nHumanBow::stNetData& cContextInterface::popBowPeriodNetData() const {
+    return popBowPeriodNetData(mpContextInstance, mpContextCharacter);
+}
+
+inline const nHumanBow::stNetData& cContextInterface::popBowUpNetData() const {
+    return popBowUpNetData(mpContextInstance, mpContextCharacter);
+}
+
+inline void cContextInterface::registShellRequestMsg(const nHuman::stShellRequestMsg& srcMsg) {
+    registShellRequestMsg(mpContextInstance, mpContextCharacter, srcMsg);
+}
+
+inline void cContextInterface::setActFreeWork(u32 work) {
+    setActFreeWork(mpContextInstance, mpContextCharacter, work);
+}
+
+inline void cContextInterface::setAilmentDamage(f32 ailment) {
+    setAilmentDamage(this->mpContextInstance, this->mpContextCharacter, ailment);
+}
+
+inline void cContextInterface::setBowNetUpdateFlag(u32 rad) {
+    setBowNetUpdateFlag(mpContextInstance, mpContextCharacter, rad);
+}
+
+inline void cContextInterface::setCatchHitPos(MtVector3& vec) {
+    setCatchHitPos(mpContextInstance, mpContextCharacter, vec);
+}
+
+inline void cContextInterface::setCatchJointNo(u8 no) {
+    setCatchJointNo(mpContextInstance, mpContextCharacter, no);
+}
+
+inline void cContextInterface::setCatchTargetUID(u32 uid) {
+    setCatchTargetUID(mpContextInstance, mpContextCharacter, uid);
+}
+
+inline void cContextInterface::setCatchType(u8 type) {
+    setCatchType(mpContextInstance, mpContextCharacter, type);
+}
+
+inline void cContextInterface::setCliffNormal(const MtVector3& vec) {
+    setCliffNormal(mpContextInstance, mpContextCharacter, vec);
+}
+
+inline void cContextInterface::setCliffPos(const MtVector3& pos) {
+    setCliffPos(mpContextInstance, mpContextCharacter, pos);
+}
+
+inline void cContextInterface::setClimbEnemyJointNo(s32 no) {
+    setClimbEnemyJointNo(mpContextInstance, mpContextCharacter, no);
+}
+
+inline void cContextInterface::setClimbEnemyJointOffset(const MtVector3& offset) {
+    setClimbEnemyJointOffset(mpContextInstance, mpContextCharacter, offset);
+}
+
+inline void cContextInterface::setClimbEnemyUId(u32 no) {
+    setClimbEnemyUId(mpContextInstance, mpContextCharacter, no);
+}
+
+inline void cContextInterface::setContextCharacter(cContextCharacter* pChara) {
+    mpContextCharacter = pChara;
+}
+
+inline void cContextInterface::setContextInstance(cContextInstance* pInst) {
+    mpContextInstance = pInst;
+}
+
+inline void cContextInterface::setCustomWork(u16 work) {
+    setCustomWork(mpContextInstance, mpContextCharacter, work);
+}
+
+inline void cContextInterface::setElementGuardTime(f32 time) {
+    setElementGuardTime(mpContextInstance, time);
+}
+
+inline void cContextInterface::setEnchantRate(f32 rate) {
+    setEnchantRate(this->mpContextInstance, this->mpContextCharacter, rate);
+}
+
+inline void cContextInterface::setEnemyStartWait(bool enable) {
+    setEnemyStartWait(mpContextInstance, mpContextCharacter, enable);
+}
+
+inline void cContextInterface::setEnemyStartWaitChange(bool enable) {
+    setEnemyStartWaitChange(mpContextInstance, mpContextCharacter, enable);
+}
+
+inline void cContextInterface::setEnemyWaitting(bool enable) {
+    setEnemyWaitting(mpContextInstance, mpContextCharacter, enable);
+}
+
+inline void cContextInterface::setEnemyWaittingChange(bool enable) {
+    setEnemyWaittingChange(mpContextInstance, mpContextCharacter, enable);
+}
+
+inline void cContextInterface::setFJobWork0(f32 work) {
+    setFJobWork0(mpContextInstance, work);
+}
+
+inline void cContextInterface::setHp(HP_DATATYPE hp, u32 i) {
+    setHp(mpContextInstance, mpContextCharacter, hp, i);
+}
+
+inline void cContextInterface::setHpWhite(HP_DATATYPE hp) {
+    setHpWhite(mpContextInstance, mpContextCharacter, hp);
+}
+
+inline void cContextInterface::setIsCatchHit() {
+    setIsCatchHit(mpContextInstance, mpContextCharacter);
+}
+
+inline void cContextInterface::setIsDead(bool isDead, u32 i) {
+    setIsDead(mpContextInstance, mpContextCharacter, isDead, i);
+}
+
+inline void cContextInterface::setIsGutsDisable(bool flag) {
+    setIsGutsDisable(mpContextInstance, flag);
+}
+
+inline void cContextInterface::setIsServerDamage() {
+    setIsServerDamage(mpContextInstance, mpContextCharacter);
+}
+
+inline void cContextInterface::setIsSlaveDamage() {
+    setIsSlaveDamage(mpContextInstance, mpContextCharacter);
+}
+
+inline void cContextInterface::setJob(u8 Job) {
+    setJob(this->mpContextInstance, Job);
+}
+
+inline void cContextInterface::setLastSafePos(const MtVector3& pos) {
+    setLastSafePos(mpContextInstance, pos);
+}
+
+inline void cContextInterface::setName(const CHAR_NAME& name) {
+    setName(this->mpContextInstance, name);
+}
+
+inline void cContextInterface::setNetDir(f32 dir) {
+    setNetDir(mpContextInstance, mpContextCharacter, dir);
+}
+
+inline void cContextInterface::setNetPos(const MtVector3& pos) {
+    setNetPos(mpContextInstance, mpContextCharacter, pos);
+}
+
+inline void cContextInterface::setPawnTalkCharId(cContextInstHm* pInst, u32 idx, u32 charId) {
+    if (pInst != nullptr) {
+        pInst->setPawnTalkCharId(idx, charId);
+    }
+}
+
+inline void cContextInterface::setSex(u32 sex) {
+    setSex(this->mpContextInstance, sex);
+}
+
+inline void cContextInterface::setStateLive(u32 state) {
+    setStateLive(mpContextInstance, mpContextCharacter, state);
+}
+
+inline void cContextInterface::setTargetPos(const MtVector3& pos) {
+    setTargetPos(mpContextInstance, mpContextCharacter, pos);
+}
+
+inline void cContextInterface::shellRequestNetFlagOn() {
+    shellRequestNetFlagOn(mpContextInstance, mpContextCharacter);
+}
+
+inline void cContextInterface::subCommonWork(u16 work) {
+    subCommonWork(mpContextInstance, mpContextCharacter, work);
+}
 
 inline void* cContextInterface::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cContextInterface::DTI)->memAlloc(sz, align, ::cContextInterface::DTI.::MtDTI::getID());

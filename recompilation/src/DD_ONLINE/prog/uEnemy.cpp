@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uEnemy.h"
 #include "Protocol/PacketData/Enemy.h"
 #include "../../MT/MtAllocator.h"
@@ -29,6 +30,7 @@
 #include "cContextInterface.h"
 #include "cContextPlayerInfo.h"
 #include "cDelegate.h"
+#include "cEnemyAction.h"
 #include "cEvaluation.h"
 #include "cGuardInfo.h"
 #include "cHitInfoAfter.h"
@@ -41,6 +43,7 @@
 #include "cParentRegionStatus.h"
 #include "../../XFramework/cResource.h"
 #include "cState.h"
+#include "cStateEnemy.h"
 #include "cThinkMgr.h"
 #include "../../XFramework/cUnit.h"
 #include "cUnitDieInfo.h"
@@ -120,9 +123,12 @@
 #include "nEnemyID.h"
 #include "../../generated/shared/nErosionEnemy.h"
 #include "../../generated/shared/nErosionEnemyBase.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nLayout.h"
 #include "nObjCollision.h"
 #include "nRegionStatus.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rAIPawnEmParam.h"
 #include "rAISensor.h"
 #include "rArchiveListArray.h"
@@ -134,6 +140,7 @@
 #include "rCharParamEnemy.h"
 #include "../../XFramework/rCnsTinyChain.h"
 #include "rCollNode.h"
+#include "rConstModelParam.h"
 #include "rDDOModelMontageEm.h"
 #include "../../XFramework/rDeformWeightMap.h"
 #include "rEffectProvider.h"
@@ -222,13 +229,50 @@
 #define DDON_STUB(name)
 #endif
 
+namespace nEnemy { extern cOcdInfo BigEnemyEnemyList[3]; }
+namespace nEnemy { extern cOcdInfo EnemyBadStatusList[31]; }
+namespace nEnemy { extern cOcdInfo EnemyGoodStatusList[27]; }
+namespace nEnemy { extern cOcdInfo EnemyOcdEnchantList[5]; }
+namespace nEnemy { extern cOcdInfo BigEnemyBadStatusList[31]; }
+namespace nEnemy { extern cOcdInfo FlyEnemyBadStatusList[31]; }
+namespace nEnemy { extern cOcdInfo BigEnemyGoodStatusList[27]; }
+namespace nEnemy { extern cOcdInfo ErosionEnemyOrgOcdList[3]; }
+namespace nEnemy { extern cOcdInfo FlyEnemyGoodStatusList[27]; }
+namespace nEnemy { extern cOcdInfo FloatEnemyBadStatusList[31]; }
+namespace nEnemy { extern cOcdInfo FloatEnemyGoodStatusList[27]; }
+namespace nEnemy { extern cOcdInfo FlyBigEnemyBadStatusList[31]; }
+namespace nEnemy { extern cOcdInfo FlyBigEnemyGoodStatusList[27]; }
+
 const MtDTI& uEnemy::getDTI() const {
     return uEnemy::DTI;
 }
 
-uEnemy::uEnemy() {
-    DDON_STUB("uEnemy::uEnemy")
-    /* stub */
+uEnemy::uEnemy() : mpEnemyThink(nullptr), mpTransparencyCtrl(nullptr), mpFlightCtrl(nullptr), mpEmLvUpCtrl(nullptr), mpEmDmgTimer(nullptr), mpEnemyLocalEst(nullptr), mpEnemySound(nullptr), mpEnemyEffect(nullptr), mpEnemyMaterial(nullptr), mpEnemyLocalShel(nullptr), mpEmParamCtrl(nullptr), mpShakeCtrl2(nullptr), mpCorePointCtrl(nullptr), mpEnemyReact(nullptr), mpStatusCheck(nullptr), mpMontageCtrl(nullptr), mpReaction(nullptr), mpEmWarpCtrl(nullptr), mEnemyResID(static_cast<nEnemy::ENEMY_ID>(-1)), mEnemyID(0xffffffff), mpCharParamEnemy(nullptr), mpEmStatusAdjRes(nullptr), mEmReactNo(2), mIsSetFsmTarget(false), mpFsmTargetModel(nullptr), mFsmTargetPos(MtVector3::Zero), mFsmTargetJointId(-1), mIsShakeSign(false), mIsResetSign(false), mThinkTbl_Select(0), mIsWaitting(false), mIsStartWait(false), mIsShakeChance(false), mShakeChanceIndex(0), mTraceEnd(false), mTraceExist(false) {
+    mIsEnemy = true;
+    mKeyFrameNum = 8;
+    mSeqWorkParamHokan = 0;
+    mSeqWorkParamHokan_Ang = 0;
+    mSeqWorkParamXaxisHokan = 0;
+    mSeqWorkParamXaxisHokan_Ang = 0;
+    mSeqWorkParamDistHokan = 0;
+    mSeqWorkParamDistHokan_Add = 0;
+    mEnemyName = "NO_NAME";
+    mThinkMode = 0;
+    mDownDir = nEnemy::DOWN_DIR_NOTHING;
+    mInsuranceTimer = 0.0f;
+    mContinuousGuardCnt = 0;
+    mContinuousGuardTimer = 0.0f;
+    mpWallMaria = nullptr;
+    mIsReqPartsAllOff = false;
+    mTraceExistWarpTimer = 0.0f;
+    mpErosionEnemy = nullptr;
+    mpEnemyBloodStain = nullptr;
+    mKeyFrameBlendNo = 0xffffffff;
+    stEnchantInfo info = {0xffffffff, -1.0f, false, false, true};
+    mEnchantColList.fill(info);
+    mEnchaColUidListIndex = 0;
+    mEnchaColUidListBottom = 0;
+    mIsActorDead = false;
 }
 
 uEnemy::~uEnemy() {
@@ -321,9 +365,93 @@ void uEnemy::callbackMoveBegin() {
     mpShakeCtrl2->setActive(true);
 }
 
-__attribute__((weak)) void uEnemy::before() {
-    DDON_STUB("uEnemy::before")
-    /* stub */
+void uEnemy::before() {
+    uCharacter::before();
+    moveInsuranceWarp();
+    mcEvaluation.calcAllEvaValue();
+    if (mpEnemyThink != nullptr) {
+        bool isRage = false;
+        if (mpEnemyThink->isChangeRage()) {
+            getHpDamageCtrlPtr()->resetEndurance_RageStart();
+        }
+        isRage = mpEnemyThink->mIsRage;
+        mpEnemyThink->mcThink.setUserFlg(30, isRage);
+        if (!disableRageEffect() && getHpDamageCtrlPtr() != nullptr && !getHpDamageCtrlPtr()->isDead()) {
+            if (isRageNow()) {
+                requestOutline(sEffectExt::OUTLINE_ENEMY_ANGRY);
+            }
+            if (getStatusChangePtr() != nullptr && isRage) {
+                if (mpDDMrlMgr != nullptr) {
+                    mpDDMrlMgr->requestMaterialAnimationAngry();
+                }
+            }
+        }
+    }
+    if (getStatusChangePtr() != nullptr) {
+        getStatusChangePtr()->updateChangeStatus();
+    }
+    if (isReturnTerritoryFlag()) {
+        if (isMaster()) {
+            mThinkMode = nEnemy::EM_THINK_MODE_NORMAL;
+        }
+        mcEvaluation.deleteCategory(cEvaluationName::cEvaluationPoint::CAT_ENEMY_SENSER);
+    } else {
+        bool isSencerEnable = true;
+        if (mThinkMode != nEnemy::EM_THINK_MODE_BATTLE) {
+            if (nEnemy::emBaseInfoTbl[static_cast<u32>(mEnemyResID)].classType == nEnemy::EM_CLASS_PEACE || nEnemy::emBaseInfoTbl[static_cast<u32>(mEnemyResID)].classType == nEnemy::EM_CLASS_WEAK) {
+                isSencerEnable = false;
+            }
+        }
+        if (isSencerEnable) {
+            cpAISensor* p_sensor = getAISensorPtr();
+            if (p_sensor == nullptr) {
+                return;
+            }
+            cAISensorGetParam param;
+            param.setCategory(1);
+            if (getThinkMode() == nEnemy::EM_THINK_MODE_NORMAL) {
+                p_sensor->setActiveGroupOnly(1);
+            } else {
+                p_sensor->setActiveGroupOnly(2);
+            }
+            MtTypedArray<uDDOModel> enemys;
+            p_sensor->searchSensor(enemys, param);
+            u32 num = enemys.length();
+            if (num != 0) {
+                bool enable = false;
+                for (u32 i = 0; i < num; i++) {
+                    if (!enemys[i]->isDead()) {
+                        enable = true;
+                    }
+                }
+                if (enable) {
+                    if (isMaster()) {
+                        mThinkMode = nEnemy::EM_THINK_MODE_BATTLE;
+                    }
+                    for (u32 i = 0; i < num; i++) {
+                        mcEvaluation.addEvaluation(enemys[i], cEvaluationName::cEvaluationPoint::CAT_ENEMY_SENSER, 1.0f, 0.0f, true, true, 0.0f, false);
+                    }
+                } else {
+                    mcEvaluation.deleteCategory(cEvaluationName::cEvaluationPoint::CAT_ENEMY_SENSER);
+                }
+            } else {
+                mcEvaluation.deleteCategory(cEvaluationName::cEvaluationPoint::CAT_ENEMY_SENSER);
+            }
+        }
+    }
+    if (isMaster()) {
+        if (getThinkMode() == nEnemy::EM_THINK_MODE_NORMAL) {
+            mContextInterface.subCommonWork(2);
+        } else {
+            mContextInterface.addCommonWork(2);
+        }
+    } else {
+        if (mContextInterface.isCommonWork(2)) {
+            mThinkMode = nEnemy::EM_THINK_MODE_BATTLE;
+        } else {
+            mThinkMode = nEnemy::EM_THINK_MODE_NORMAL;
+        }
+    }
 }
 
 void uEnemy::updatePtr() {
@@ -375,18 +503,61 @@ void uEnemy::callbackUpdateAfter() {
     updateEnchantColInfo();
 }
 
-__attribute__((weak)) void uEnemy::after() {
-    DDON_STUB("uEnemy::after")
-    /* stub */
+void uEnemy::after() {
+    uCharacter::after();
+    if (getStatusChangePtr() != nullptr) {
+        getStatusChangePtr()->checkStatusChangeBit(false);
+        if (!static_cast<aStage*>(sArea::getInstance()->getArea(2))->isFsmEventPlay()) {
+            getStatusChangePtr()->applyMontagePartsDisp();
+        }
+        if (mpMontageCtrl != nullptr && !mpMontageCtrl->isDisableMotSeq()) {
+            if (mMotion[0].mMotionNo != 0xFFFF) {
+                u32 seqFlag = mMotion[0].getSequence(1);
+                setSequencePartsOff(seqFlag, SEQ_NO_PARTSOFF_A);
+                setSequencePartsOff(seqFlag, SEQ_NO_PARTSOFF_B);
+            }
+        }
+        if (mpMontageCtrl != nullptr) {
+            mpMontageCtrl->seqPartsOff();
+        }
+        getStatusChangePtr()->afterMethodConstantMgr();
+    }
+    if (mpIKCtrl != nullptr) {
+        mpIKCtrl->after();
+    }
+    mIsShakeChance = false;
+    if (sPlayerManager::getInstance()->isEnableNewBattleFlow() && !isSwitchShakeToDown()) {
+        bool isChanceOutLine = false;
+        if (isRageNow()) {
+            if (getOcdCtrl()->isOcdActive(nObjCondition::OCD_BAD_FAINT) || getOcdCtrl()->isOcdActive(nObjCondition::OCD_BAD_BLIND)
+                || getOcdCtrl()->isOcdActive(nObjCondition::OCD_BAD_SOFT_BODY)) {
+                isChanceOutLine = true;
+            }
+            uModel::Motion* pMot = &mMotion[0];
+            u32 seq = pMot->mSequence[1];
+            if (seq & (1 << SEQ_NO_SHAKE_CHANCE)) {
+                mIsShakeChance = true;
+                mShakeChanceIndex = pMot->getSequenceWork(1, SEQ_NO_SHAKE_CHANCE);
+            }
+            if (isChanceOutLine) {
+                requestOutline(sEffectExt::OUTLINE_OCD_SHAKE_CHANE);
+            }
+        }
+    }
+    if (mpWallMaria != nullptr) {
+        mpWallMaria->after();
+    }
 }
 
-__attribute__((weak)) void uEnemy::registDelegate() {
-    DDON_STUB("uEnemy::registDelegate")
-    /* stub */
+void uEnemy::registDelegate() {
+    this->uDDOModel::registDelegate();
+    if (getCpTinyChain() == nullptr) {
+        return;
+    }
+    this->uDDOModel::update.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(getCpTinyChain()), &::cpTinyChain::updateActiveSequence, "");
 }
 
 void uEnemy::setTouch(uDDOModel* pReqOwner, bool isTouchSave) {
-    // Approximate from the ELF
     this->uDDOModel::setTouch(pReqOwner, isTouchSave);
     if (pReqOwner == nullptr) {
         return;
@@ -404,14 +575,116 @@ void uEnemy::setTouch(uDDOModel* pReqOwner, bool isTouchSave) {
     pCp->setTouch(pReqOwner);
 }
 
-__attribute__((weak)) void uEnemy::updateMatrix() {
-    DDON_STUB("uEnemy::updateMatrix")
-    /* stub */
+void uEnemy::updateMatrix() {
+    updateLocalMatrix();
+    if (mpIKCtrl != nullptr) {
+        if (mpLegCtrl != nullptr) {
+            u32 IKFlag = 0;
+            for (u32 i = 0; i < mBlendNum; i++) {
+                u32 MotNo = getMotionNo(i);
+                if (MotNo != 0xFFFF) {
+                    u32 bank = (MotNo >> 8) & 0xF;
+                    rMotionParam* pMotParam = getMotionParam(bank);
+                    if (pMotParam != nullptr) {
+                        cMotionParam* pData = pMotParam->getData(MotNo & 0xFF);
+                        if (pData != nullptr) {
+                            IKFlag |= pData->mIKFlag;
+                        }
+                    }
+                }
+            }
+            if (IKFlag & cMotionParam::IK_LEG_ON) {
+                mpLegCtrl->setActive(true);
+            } else {
+                mpLegCtrl->setActive(false);
+            }
+        }
+        if (mpShakeCtrl != nullptr) {
+            mpShakeCtrl->enableConstraint(false);
+        }
+        if (mpShakeCtrl2 != nullptr) {
+            mpShakeCtrl2->enableConstraint(false);
+        }
+        if (mpIKCtrl != nullptr) {
+            mpIKCtrl->enableConstraint(false);
+        }
+        if (mpLegCtrl != nullptr) {
+            mpLegCtrl->enableConstraint(false);
+        }
+        calcWorldMatrix(2, false, MtColor::Green);
+        if (mpIKCtrl != nullptr) {
+            mpIKCtrl->updateChestMatrix(mpIKCtrl->mChestMat);
+        }
+        cIKHandle* pIKHandle;
+        for (u32 i = 0; i < 5; i++) {
+            pIKHandle = mpIKCtrl->getIKHandle(static_cast<nIKCtrl::IK_TYPE>(i));
+            pIKHandle->setIKActive(false);
+        }
+        bool ik = false;
+        if (mpLegCtrl != nullptr) {
+            ik = mpLegCtrl->updateLegCtrl();
+        }
+        if (!ik) {
+            for (u32 i = 0; i < 5; i++) {
+                pIKHandle = mpIKCtrl->getIKHandle(static_cast<nIKCtrl::IK_TYPE>(i));
+                uModel::Joint* pJnt = getJointFromNo(pIKHandle->getEffectorJoint());
+                if (pJnt != nullptr) {
+                    pIKHandle->setEffector(pJnt->mWmat);
+                }
+            }
+        }
+        if (mpShakeCtrl != nullptr) {
+            mpShakeCtrl->enableConstraint(true);
+        }
+        if (mpShakeCtrl2 != nullptr) {
+            mpShakeCtrl2->enableConstraint(true);
+        }
+        if (mpIKCtrl != nullptr) {
+            mpIKCtrl->enableConstraint(true);
+        }
+        if (mpLegCtrl != nullptr) {
+            mpLegCtrl->enableConstraint(true);
+        }
+    }
+    updateHeadCtrl();
+    updateShakeCtrl();
+    if (mpIKCtrl != nullptr) {
+        mpIKCtrl->updateIKHandle();
+    }
+    updateWorldMatrix();
+    if (mpShakeCtrl != nullptr) {
+        mpShakeCtrl->enableConstraint(false);
+    }
+    if (mpShakeCtrl2 != nullptr) {
+        mpShakeCtrl2->enableConstraint(false);
+    }
+    if (mpIKCtrl != nullptr) {
+        mpIKCtrl->enableConstraint(false);
+    }
+    if (mpLegCtrl != nullptr) {
+        mpLegCtrl->enableConstraint(false);
+    }
 }
 
-__attribute__((weak)) void uEnemy::calcWorldMatrix(u32 mode, bool debug_disp, MtColor col) {
-    DDON_STUB("uEnemy::calcWorldMatrix")
-    /* stub */
+void uEnemy::calcWorldMatrix(u32 mode, bool debug_disp, MtColor col) {
+    if (mJointNum == 0) {
+        uBaseModel::updateWorldMatrix();
+        return;
+    }
+    rJointOrder* pJointOrderRes = nullptr;
+    cJointOrder* pJointOrder = nullptr;
+    bool calc = false;
+    if (mpJointOrder != nullptr && (pJointOrderRes = mpJointOrder->getResource()) != nullptr && mode != 0) {
+        pJointOrder = pJointOrderRes->getData(mode);
+        if (pJointOrder != nullptr && pJointOrder->mpJointTable != nullptr) {
+            uBaseModel::updateWorldMatrix();
+            updateJointWorldMatrixEx(pJointOrder->mpJointTable, pJointOrder->mNum, 0);
+            calc = true;
+        }
+    }
+    if (!calc) {
+        uCharacter::calcWorldMatrix(0, debug_disp, MtColor::Green);
+    }
 }
 
 __attribute__((weak)) void uEnemy::updateHeadCtrl() {
@@ -425,9 +698,113 @@ void uEnemy::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "UIが大きいか", &mIsBigUI, 0u, 0u);
 }
 
-__attribute__((weak)) void uEnemy::setupBeforeContext(bool initSet) {
-    DDON_STUB("uEnemy::setupBeforeContext")
-    /* stub */
+void uEnemy::setupBeforeContext(bool initSet) {
+    if (static_cast<unsigned int>(mEnemyResID) <= 385) {
+        mEnemyID = nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].id;
+        registOcdList(initSet);
+        registResource(initSet);
+        cpEmLvUpCtrl* t0 = mpEmLvUpCtrl;
+        if (t0 != nullptr) {
+            t0->changeLv(static_cast<u32>(cContextInterface::getLv(mContextInterface.mpContextInstance, mContextInterface.mpContextCharacter)), static_cast<nEnemy::PARAM_RESET_TYPE>(!initSet));
+            cpErosionEnemyBase* pErosionEnemy = getErosionEnemyBase();
+            if (pErosionEnemy != nullptr) {
+                pErosionEnemy->setupBeforeContext(initSet);
+            }
+            if (mpEnemyBloodStain != nullptr) {
+                mpEnemyBloodStain->setUpResourceAfter();
+            }
+            if (mGuardComponent.mpStatusChange != nullptr) {
+                if (static_cast<aStage*>(sArea::getInstance()->mpArea[2])->mbFsmEvent) {
+                    u32 t1 = nLayout::getUniqueIDLayoutID(getCtrl()->getUniqueId());
+                    getStatusChangePtr()->applyMontageFirstSet(t1 % 5u);
+                } else {
+                    u32 t2 = cContextInterface::getMontageFixNo(mContextInterface.mpContextInstance);
+                    if (t2 == 0) {
+                        u32 t3 = cContextInterface::getMontageRandom(mContextInterface.mpContextInstance);
+                        s32 t4 = getSetNo();
+                        getStatusChangePtr()->applyMontageFirstSet((t3 + t4) + (((t3 + t4) / 5u) * 0xFFFFFFFBu));
+                    } else {
+                        getStatusChangePtr()->applyMontageFirstSet(t2 % 5u);
+                    }
+                }
+            }
+        } else {
+            cpErosionEnemyBase* pErosionEnemy = getErosionEnemyBase();
+            if (pErosionEnemy != nullptr) {
+                pErosionEnemy->setupBeforeContext(initSet);
+            }
+            if (mpEnemyBloodStain != nullptr) {
+                mpEnemyBloodStain->setUpResourceAfter();
+            }
+            if (mGuardComponent.mpStatusChange != nullptr) {
+                if (static_cast<aStage*>(sArea::getInstance()->mpArea[2])->mbFsmEvent) {
+                    u32 t1 = nLayout::getUniqueIDLayoutID(getCtrl()->getUniqueId());
+                    getStatusChangePtr()->applyMontageFirstSet(t1 % 5u);
+                } else {
+                    u32 t2 = cContextInterface::getMontageFixNo(mContextInterface.mpContextInstance);
+                    if (t2 == 0) {
+                        u32 t3 = cContextInterface::getMontageRandom(mContextInterface.mpContextInstance);
+                        s32 t4 = getSetNo();
+                        getStatusChangePtr()->applyMontageFirstSet((t3 + t4) + (((t3 + t4) / 5u) * 0xFFFFFFFBu));
+                    } else {
+                        getStatusChangePtr()->applyMontageFirstSet(t2 % 5u);
+                    }
+                }
+            }
+        }
+    } else {
+        registOcdList(initSet);
+        registResource(initSet);
+        cpEmLvUpCtrl* t0 = mpEmLvUpCtrl;
+        if (t0 != nullptr) {
+            t0->changeLv(static_cast<u32>(cContextInterface::getLv(mContextInterface.mpContextInstance, mContextInterface.mpContextCharacter)), static_cast<nEnemy::PARAM_RESET_TYPE>(!initSet));
+            cpErosionEnemyBase* pErosionEnemy = getErosionEnemyBase();
+            if (pErosionEnemy != nullptr) {
+                pErosionEnemy->setupBeforeContext(initSet);
+            }
+            if (mpEnemyBloodStain != nullptr) {
+                mpEnemyBloodStain->setUpResourceAfter();
+            }
+            if (mGuardComponent.mpStatusChange != nullptr) {
+                if (static_cast<aStage*>(sArea::getInstance()->mpArea[2])->mbFsmEvent) {
+                    u32 t1 = nLayout::getUniqueIDLayoutID(getCtrl()->getUniqueId());
+                    getStatusChangePtr()->applyMontageFirstSet(t1 % 5u);
+                } else {
+                    u32 t2 = cContextInterface::getMontageFixNo(mContextInterface.mpContextInstance);
+                    if (t2 == 0) {
+                        u32 t3 = cContextInterface::getMontageRandom(mContextInterface.mpContextInstance);
+                        s32 t4 = getSetNo();
+                        getStatusChangePtr()->applyMontageFirstSet((t3 + t4) + (((t3 + t4) / 5u) * 0xFFFFFFFBu));
+                    } else {
+                        getStatusChangePtr()->applyMontageFirstSet(t2 % 5u);
+                    }
+                }
+            }
+        } else {
+            cpErosionEnemyBase* pErosionEnemy = getErosionEnemyBase();
+            if (pErosionEnemy != nullptr) {
+                pErosionEnemy->setupBeforeContext(initSet);
+            }
+            if (mpEnemyBloodStain != nullptr) {
+                mpEnemyBloodStain->setUpResourceAfter();
+            }
+            if (mGuardComponent.mpStatusChange != nullptr) {
+                if (static_cast<aStage*>(sArea::getInstance()->mpArea[2])->mbFsmEvent) {
+                    u32 t1 = nLayout::getUniqueIDLayoutID(getCtrl()->getUniqueId());
+                    getStatusChangePtr()->applyMontageFirstSet(t1 % 5u);
+                } else {
+                    u32 t2 = cContextInterface::getMontageFixNo(mContextInterface.mpContextInstance);
+                    if (t2 == 0) {
+                        u32 t3 = cContextInterface::getMontageRandom(mContextInterface.mpContextInstance);
+                        s32 t4 = getSetNo();
+                        getStatusChangePtr()->applyMontageFirstSet((t3 + t4) + (((t3 + t4) / 5u) * 0xFFFFFFFBu));
+                    } else {
+                        getStatusChangePtr()->applyMontageFirstSet(t2 % 5u);
+                    }
+                }
+            }
+        }
+    }
 }
 
 void uEnemy::setupContextParam() {
@@ -506,9 +883,21 @@ bool uEnemy::isCategoryActive(nEnemy::ENEMY_CATEGORY category) const {
     return sEnemyManager::getInstance()->isCategoryActive(category, mEnemyID);
 }
 
-__attribute__((weak)) bool uEnemy::loadFsm(MT_CTSTR filePath) {
-    DDON_STUB("uEnemy::loadFsm")
-    return {};
+bool uEnemy::loadFsm(MT_CTSTR filePath) {
+    if (filePath == nullptr || MtString() == filePath) {
+        return false;
+    }
+    cpComponent* pRootCp = getRootComponent();
+    if (pRootCp == nullptr) {
+        return false;
+    }
+    cpFsmCtrl* pFsmCtrl = static_cast<cpFsmCtrl*>(pRootCp->find(cpFsmCtrl::DTI, true, true));
+    if (pFsmCtrl == nullptr) {
+        pFsmCtrl = new (16u) cpFsmCtrl;
+        pFsmCtrl->setParent(pRootCp);
+    }
+    pFsmCtrl->setOwner(this);
+    return pFsmCtrl->setupFSM(filePath);
 }
 
 void uEnemy::setFsmTarget(uDDOModel* pTargetModel, const MtVector3& targetPos, s32 jointId) {
@@ -532,7 +921,7 @@ cpErosionSuperEnemy* uEnemy::getErosionEnemySuper() const {
     return nullptr;
 }
 
-__attribute__((weak)) void uEnemy::callbackFall() {
+void uEnemy::callbackFall() {
     if (isDead()) {
         getActionRequestPtr()->mFallAction = static_cast<u32>(-1);
     }
@@ -567,34 +956,20 @@ __attribute__((weak)) void uEnemy::callbackFall() {
 }
 
 void uEnemy::callbackAltitudeFall() {
-    // Approximate from the ELF
-    this->uCharacter::callbackAltitudeFall();
-    if (!getActMgrPtr()->checkPriority(nAction::PRIO_ALTITUDE_FALL, static_cast<cHitInfoAfter*>(nullptr), false)) {
-        return;
-    }
-    if (getActionRequestPtr() != nullptr) {
-        if (static_cast<unsigned int>(mEnemyResID) <= 385) {
-            if (static_cast<unsigned int>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType - 2) <= 4) {
-                if (((19ul >> static_cast<unsigned long>(static_cast<unsigned int>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType - 2) & 31)) & 1ul) != 0) {
-                    getActionRequestPtr()->mFallAction = 52;
-                    getActionRequestPtr()->mFallActionReq = 52;
-                } else {
-                    getActionRequestPtr()->mFallAction = 8228;
-                    getActionRequestPtr()->mFallActionReq = 8228;
-                }
+    uCharacter::callbackAltitudeFall();
+    if (getActMgrPtr()->checkPriority(nAction::PRIO_ALTITUDE_FALL, nullptr, false)) {
+        if (getActionRequestPtr() != nullptr) {
+            if (isFlyEnemy()) {
+                getActionRequestPtr()->setFallAction(52);
             } else {
-                getActionRequestPtr()->mFallAction = 8228;
-                getActionRequestPtr()->mFallActionReq = 8228;
+                getActionRequestPtr()->setFallAction(8228);
             }
-        } else {
-            getActionRequestPtr()->mFallAction = 8228;
-            getActionRequestPtr()->mFallActionReq = 8228;
+            getActionRequestPtr()->reqFallAction();
+        }
+        if (mpEnemyThink != nullptr) {
+            mpEnemyThink->getcThink()->startMainThinkTbl();
         }
     }
-    if (mpEnemyThink == nullptr) {
-        return;
-    }
-    mpEnemyThink->mcThink.startMainThinkTbl();
 }
 
 void uEnemy::callbackAltitudeFallLand() {
@@ -602,9 +977,32 @@ void uEnemy::callbackAltitudeFallLand() {
     addDamage(100ul, false, 0u);
 }
 
-__attribute__((weak)) void uEnemy::callbackChanceDown() {
-    DDON_STUB("uEnemy::callbackChanceDown")
-    /* stub */
+void uEnemy::callbackChanceDown() {
+    f64 hpMax = getHpMaxRoot();
+    f64 rate = hpMax != 0.0 ? getHpRoot() / hpMax : 0.0;
+    if (rate <= 0.4f) {
+        setAdvantage(true);
+    }
+    if (isAbnormalConditionActive(nObjCondition::OCD_BAD_FAINT)) {
+        recoverAbnormalCondition(nObjCondition::OCD_BAD_FAINT);
+    }
+    if (isAbnormalConditionActive(nObjCondition::OCD_BAD_SLEEP)) {
+        recoverAbnormalCondition(nObjCondition::OCD_BAD_SLEEP);
+    }
+    rCharParamEnemy* prCharParamEnemy = getCharaParamEnemy();
+    if (prCharParamEnemy == nullptr) {
+        return;
+    }
+    cCharParamEnemy* pEnemyParam = prCharParamEnemy->getCharParamEnemy();
+    if (pEnemyParam == nullptr) {
+        return;
+    }
+    if (!pEnemyParam->mDownPerformanceOff) {
+        rSoundRequest* pRes = static_cast<sGUIExt*>(sGUI::getInstance())->getSndReqCmn();
+        if (pRes != nullptr) {
+            static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(pRes, 503, this);
+        }
+    }
 }
 
 void uEnemy::callbackGetUpFromChanceDown() {
@@ -617,9 +1015,28 @@ void uEnemy::callbackGetUpFromChanceDown() {
     static_cast<cpErosionSuperEnemy*>(getErosionEnemyBase())->callbackGetUpFromChanceDown();
 }
 
-__attribute__((weak)) void uEnemy::callbackGuard(cHitInfo* pHitInfo) {
-    DDON_STUB("uEnemy::callbackGuard")
-    /* stub */
+void uEnemy::callbackGuard(cHitInfo* pHitInfo) {
+    if (pHitInfo == nullptr || !isCtrlEnemy() || pHitInfo->mpGuardInfo == nullptr) {
+        return;
+    }
+    uCharacter::callbackGuard(pHitInfo);
+    if (mpEnemyReact != nullptr && mpEnemyReact->checkReaction(5u, this, nullptr, pHitInfo)) {
+        return;
+    }
+    if (pHitInfo->mpGuardInfo->mGuardDefenceResultType != 1u) {
+        return;
+    }
+    
+    sEffectExt::EfcParam param;
+    MtVector3 guardPos = pHitInfo->mHitPos;
+    param.setPos(guardPos);
+    typedef float t0 __attribute__((vector_size(16)));
+    const MtVector4& row = this->getWorldMatrix(-1).m[2];
+    f32 rate = 1.0f / __builtin_sqrtf(row.x * row.x + row.y * row.y + row.z * row.z + row.w * row.w);
+    t0 dir = *reinterpret_cast<const t0*>(&row) * (t0){rate, rate, rate, rate};
+    param.setDir(MtVector3(dir[0], dir[1], dir[2]), 6u);
+    param.setAngle(getAngle());
+    static_cast<sEffectExt*>(sEffect::getInstance())->setCommonEffect(4, 0, param, this, 0u);
 }
 
 void uEnemy::callbackAttack(cHitInfo* pHitInfo) {
@@ -627,12 +1044,26 @@ void uEnemy::callbackAttack(cHitInfo* pHitInfo) {
     callbackAttackEva(pHitInfo);
 }
 
-__attribute__((weak)) void uEnemy::callbackDamage(cHitInfo* pHitInfo) {
-    DDON_STUB("uEnemy::callbackDamage")
-    /* stub */
+void uEnemy::callbackDamage(cHitInfo* pHitInfo) {
+    if (pHitInfo == nullptr) {
+        return;
+    }
+    if (pHitInfo->getAttackParam() != nullptr && checkCalc(pHitInfo->getAttackParam())) {
+        return;
+    }
+    bool flick = !isMaster();
+    if (pHitInfo->getAttackParam() != nullptr) {
+        if (pHitInfo->getAttackParam()->mAttackID == 8) {
+            flick = true;
+        }
+    }
+    if (flick) {
+        callbackFlickLocal(pHitInfo);
+    }
+    uDDOModel::callbackDamage(pHitInfo);
 }
 
-__attribute__((weak)) void uEnemy::callbackDamageAfter(cHitInfoAfter* pHitInfo) {
+void uEnemy::callbackDamageAfter(cHitInfoAfter* pHitInfo) {
     if (pHitInfo == nullptr) {
         return;
     }
@@ -707,7 +1138,6 @@ void uEnemy::callbackDamageAfter_apply(cHitInfoAfter* pHitInfo) {
 }
 
 void uEnemy::callbackGuard_make(cHitInfo* pHitInfo) {
-    // Approximate from the ELF
     this->uDDOModel::callbackGuard_make(pHitInfo);
     if (mpEnemyThink == nullptr) {
         return;
@@ -787,12 +1217,44 @@ __attribute__((weak)) void uEnemy::callbackShrink(cHitInfoAfter* pHitInfo) {
     /* stub */
 }
 
-__attribute__((weak)) void uEnemy::callbackBlow(cHitInfoAfter* pHitInfo) {
-    DDON_STUB("uEnemy::callbackBlow")
-    /* stub */
+void uEnemy::callbackBlow(cHitInfoAfter* pHitInfo) {
+    uCharacter::callbackBlow(pHitInfo);
+    if (pHitInfo == nullptr || getActMgrPtr() == nullptr || getActionRequestPtr() == nullptr) {
+        return;
+    }
+    if (!getActMgrPtr()->checkPriority(nAction::PRIO_DMG_BLOW, pHitInfo, false)) {
+        return;
+    }
+    u32 ActNo = actSelectBlowActNo(pHitInfo);
+    checkErosionCancel(pHitInfo, ActNo, nObjCollision::REACTION_BLOW);
+    getActionRequestPtr()->setDamageAction(ActNo);
+    getActionRequestPtr()->reqDamageAction();
+    cpHpDamageCtrl* pHpDamageCtrl = getHpDamageCtrlPtr();
+    if (isObjStatus(2) && pHpDamageCtrl != nullptr) {
+        pHpDamageCtrl->startReactionRestraint(cpHpDamageCtrl::RESTRAINT_BLOW, 9.0f);
+    }
+    getOcdCtrlPtr()->reqOcdCure(0x1003);
+    if (ActNo != 0xffffffff && pHpDamageCtrl != nullptr) {
+        const cBlowShrinkDmInfo& blowShrinkInfo = pHitInfo->mBlowShrinkDmInfo;
+        if (blowShrinkInfo.getBlowReason(nObjCollision::REACTION_BLOW) == nObjCollision::BLOW_REASON_RAGE_SHRINK) {
+            if (isActiveRageShrink()) {
+                pHpDamageCtrl->setShrinkBounusInfo(pHitInfo);
+                getOcdCtrlPtr()->reqOcdApply(0x4003, nObjCondition::OCD_REASON_HIT, -1.0f, 0, nObjCollision::INV_THROUGH_TYPE_NONE);
+            }
+        }
+    }
+    mpEnemyThink->getcThink()->startMainThinkTbl();
+    if (getStatusChangePtr() != nullptr) {
+        if (pHitInfo->mCommonInfo.mpParentRegion[1] != nullptr) {
+            getStatusChangePtr()->callbackChangeStatus(nStatusEnemy::TYPE_REGION_STATUS_BLOW, pHitInfo->mCommonInfo.mpParentRegion[1]->getNo(), 0, 0.0f, 0.0f);
+        }
+    }
+    if (mpEnemyReact != nullptr) {
+        mpEnemyReact->checkReaction(2, this, pHitInfo, nullptr);
+    }
 }
 
-__attribute__((weak)) bool uEnemy::callbackDown(cHitInfoAfter* pHitInfo) {
+bool uEnemy::callbackDown(cHitInfoAfter* pHitInfo) {
     if (!uCharacter::callbackDown(pHitInfo)) {
         return false;
     }
@@ -845,9 +1307,63 @@ __attribute__((weak)) bool uEnemy::callbackDown(cHitInfoAfter* pHitInfo) {
     return ret;
 }
 
-__attribute__((weak)) bool uEnemy::callbackShake(cHitInfoAfter* pHitInfo) {
-    DDON_STUB("uEnemy::callbackShake")
-    return {};
+bool uEnemy::callbackShake(cHitInfoAfter* pHitInfo) {
+    bool ret = uCharacter::callbackShake(pHitInfo);
+    if (!ret) {
+        return false;
+    }
+    if (getActMgrPtr() == nullptr || getActionRequestPtr() == nullptr) {
+        return false;
+    }
+    if (!getActMgrPtr()->checkPriority(nAction::PRIO_DMG_SHAKE, pHitInfo, false)) {
+        return false;
+    }
+    const cAttackParam* pAttackParam = pHitInfo->mCommonInfo.mpAttackParam;
+    if (pAttackParam == nullptr) {
+        return false;
+    }
+    if (getHpDamageCtrlPtr() != nullptr && getHpDamageCtrlPtr()->isRequestDie()) {
+        return false;
+    }
+    if (isObjStatus(static_cast<u64>(1) << 34)) {
+        pHitInfo->mBlowShrinkDmInfo.setForceDownType(nObjCollision::FORCE_REACTION_COMPONENT);
+    }
+    u32 ActNo = actSelectDmgShake(pHitInfo);
+    getActionRequestPtr()->setDamageAction(ActNo);
+    getActionRequestPtr()->reqDamageAction();
+    getOcdCtrlPtr()->reqOcdCure(nObjCondition::OCD_BAD_SLEEP);
+    cpHpDamageCtrl* pHpDamageCtrl = getHpDamageCtrlPtr();
+    if (pHpDamageCtrl != nullptr) {
+        if (isActiveDamageBounusFlag(nObjCollision::BONOUS_RAGE_SHRINK_BOUNUS_FLAG)) {
+            pHpDamageCtrl->cancelShrinkBounusInfo(pHitInfo, nObjCollision::RESULT_BONOUS_PRIORITY_OTHER_DAMAGE);
+            getOcdCtrlPtr()->reqOcdCure(nObjCondition::OCD_ENEMY_RAGE_SHRINK_AFTER_CHANCE);
+        }
+        pHpDamageCtrl->getRageShrinkInfo()->reset();
+    }
+    uHuman* pHm = sPlayerManager::getInstance()->getMyPlayer();
+    if (pHm != nullptr) {
+        switch (pHm->getJob()) {
+        case nHuman::JOB_ID_01:
+            nDDOUtility::requestOnTutorialFlg(54);
+            break;
+        case nHuman::JOB_ID_03:
+            nDDOUtility::requestOnTutorialFlg(62);
+            break;
+        case nHuman::JOB_ID_04:
+            nDDOUtility::requestOnTutorialFlg(72);
+            break;
+        case nHuman::JOB_ID_05:
+            nDDOUtility::requestOnTutorialFlg(81);
+            break;
+        default:
+            break;
+        }
+    }
+    if (mpEnemyThink == nullptr) {
+        return false;
+    }
+    mpEnemyThink->getcThink()->startMainThinkTbl();
+    return true;
 }
 
 void uEnemy::callbackQuake(cHitInfoAfter* pHitInfo) {
@@ -891,7 +1407,6 @@ void uEnemy::callbackStorm(cHitInfoAfter* pHitInfo) {
 }
 
 bool uEnemy::isEnableStorm(cHitInfoAfter* pHitInfo) {
-    // Approximate from the ELF
     if (this->uCharacter::isEnableStorm(pHitInfo)) {
         if (mGuardComponent.mpActMgr != nullptr) {
             if (mGuardComponent.mpActionRequest != nullptr) {
@@ -942,7 +1457,6 @@ bool uEnemy::isEnableStorm(cHitInfoAfter* pHitInfo) {
 }
 
 bool uEnemy::isEnableQuake(cHitInfoAfter* pHitInfo) {
-    // Approximate from the ELF
     if (this->uCharacter::isEnableQuake(pHitInfo)) {
         if (mGuardComponent.mpActMgr != nullptr) {
             if (mGuardComponent.mpActionRequest != nullptr) {
@@ -952,7 +1466,7 @@ bool uEnemy::isEnableQuake(cHitInfoAfter* pHitInfo) {
                         } else {
                             if (isHitLand()) {
                                 if (static_cast<unsigned int>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType) <= 11) {
-                                    if (((21ul >> static_cast<unsigned long>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType & 31)) & 1ul) != 0) {
+                                    if (((21u >> (nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType & 31)) & 1u) != 0) {
                                         if (getActMgrPtr()->checkPriority(nAction::PRIO_DMG_SHRINK, pHitInfo, false)) {
                                             if (getHpDamageCtrlPtr() != nullptr) {
                                                 if (getHpDamageCtrlPtr()->mIsRequestDie) {
@@ -968,7 +1482,7 @@ bool uEnemy::isEnableQuake(cHitInfoAfter* pHitInfo) {
                     } else {
                         if (isHitLand()) {
                             if (static_cast<unsigned int>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType) <= 11) {
-                                if (((21ul >> static_cast<unsigned long>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType & 31)) & 1ul) != 0) {
+                                if (((21u >> (nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType & 31)) & 1u) != 0) {
                                     if (getActMgrPtr()->checkPriority(nAction::PRIO_DMG_SHRINK, pHitInfo, false)) {
                                         if (getHpDamageCtrlPtr() != nullptr) {
                                             if (getHpDamageCtrlPtr()->mIsRequestDie) {
@@ -1044,7 +1558,7 @@ void uEnemy::callbackCheck(cHitInfo* pHitInfo) {
     uDDOModel* t0 = pHitInfo->mpDfdModel;
     if (t0 != nullptr) {
         if (t0->isMaster()) {
-            if ((t0->mUnitId & 8u) != 0) {
+            if (t0->mIsPlayer) {
                 const cCollNode* pNode = pHitInfo->mpAtkNode->getCollNode();
                 if (pNode != nullptr) {
                     if (pNode->mNodeID == 8) {
@@ -1081,13 +1595,32 @@ void uEnemy::callbackCheck(cHitInfo* pHitInfo) {
     }
 }
 
-__attribute__((weak)) void uEnemy::callbackExceptiveAirShrink(cHitInfoAfter* pHitInfo) {
-    DDON_STUB("uEnemy::callbackExceptiveAirShrink")
-    /* stub */
+void uEnemy::callbackExceptiveAirShrink(cHitInfoAfter* pHitInfo) {
+    if (!getActMgrPtr()->checkPriority(nAction::PRIO_DMG_BLOW, pHitInfo, false)) {
+        return;
+    }
+    u32 ActNo = actSelectExceptiveAirShrinkActNo(pHitInfo);
+    checkErosionCancel(pHitInfo, ActNo, nObjCollision::REACTION_SHRINK);
+    getActionRequestPtr()->setDamageAction(ActNo);
+    getActionRequestPtr()->reqDamageAction();
+    cpHpDamageCtrl* pHpDamageCtrl = getHpDamageCtrlPtr();
+    if (pHpDamageCtrl != nullptr) {
+        pHpDamageCtrl->startReactionRestraint(cpHpDamageCtrl::RESTRAINT_SHRINK, 9.0f);
+    }
+    if (mpEnemyThink != nullptr) {
+        mpEnemyThink->getcThink()->startMainThinkTbl();
+        if (getStatusChangePtr() != nullptr) {
+            if (pHitInfo->mCommonInfo.mpParentRegion[1] != nullptr) {
+                getStatusChangePtr()->callbackChangeStatus(nStatusEnemy::TYPE_REGION_STATUS_BEND, pHitInfo->mCommonInfo.mpParentRegion[1]->getNo(), 0, 0.0f, 0.0f);
+            }
+        }
+        if (mpEnemyReact != nullptr) {
+            mpEnemyReact->checkReaction(2, this, pHitInfo, nullptr);
+        }
+    }
 }
 
-__attribute__((weak)) void uEnemy::applyOcdAdjEm(cHitInfoAfter* pHitInfo) {
-    // Approximate from the ELF
+void uEnemy::applyOcdAdjEm(cHitInfoAfter* pHitInfo) {
     cAttackParam* t0 = pHitInfo->mCommonInfo.mpAttackParam;
     if (t0 != nullptr) {
         cChildRegionStatus* t1 = pHitInfo->mCommonInfo.mpChildRegion;
@@ -1163,31 +1696,23 @@ void uEnemy::callbackChangeErosionCurrentLevel(nErosionEnemyBase::EROSION_LEVEL 
 }
 
 void uEnemy::callbackChangeErosionRealLevel(nErosionEnemyBase::EROSION_LEVEL level, nErosionEnemyBase::EROSION_LEVEL oldLevel) {
-    // Approximate from the ELF
     cpStatusChange* pStatusChange = getStatusChangePtr();
     if (pStatusChange != nullptr) {
         pStatusChange->callbackChangeStatus(nStatusEnemy::TYPE_EROSION_REAL_LEVEL, static_cast<u32>(level), 0u, 0.0f, 0.0f);
-        cContextInstance* t0 = getContextInst();
-        if (t0 != nullptr) {
-            if ((this->uDDOModel::mUnitId & 2u) != 0) {
-                if (!static_cast<cContextInstEm*>(t0)->mFirstErosionAction) {
-                    if (static_cast<int>(oldLevel) < static_cast<int>(level)) {
-                        static_cast<cContextInstEm*>(t0)->mFirstErosionAction = true;
-                    }
-                }
-            }
-        }
-    } else {
-        cContextInstance* t0 = getContextInst();
-        if (t0 != nullptr) {
-            if ((this->uDDOModel::mUnitId & 2u) != 0) {
-                if (!static_cast<cContextInstEm*>(t0)->mFirstErosionAction) {
-                    if (static_cast<int>(oldLevel) < static_cast<int>(level)) {
-                        static_cast<cContextInstEm*>(t0)->mFirstErosionAction = true;
-                    }
-                }
-            }
-        }
+    }
+    cContextInstance* t0 = getContextInst();
+    if (t0 == nullptr) {
+        return;
+    }
+    if (!this->uDDOModel::mIsEnemy) {
+        return;
+    }
+    cContextInstEm* pContextInstEm = static_cast<cContextInstEm*>(t0);
+    if (pContextInstEm->mFirstErosionAction) {
+        return;
+    }
+    if (static_cast<int>(oldLevel) < static_cast<int>(level)) {
+        pContextInstEm->mFirstErosionAction = true;
     }
 }
 
@@ -1278,7 +1803,6 @@ void uEnemy::setHugebleDeath() {
 }
 
 void uEnemy::moveInsuranceWarp() {
-    // Approximate from the ELF
     if (sArea::getInstance()->mpArea[2] != nullptr) {
         if (static_cast<aStage*>(sArea::getInstance()->mpArea[2])->mEventBusy) {
             return;
@@ -1330,9 +1854,229 @@ void uEnemy::moveInsuranceWarp() {
     }
 }
 
-__attribute__((weak)) u32 uEnemy::subActSelectShrinkActNo(cHitInfoAfter* pHitInfo) {
-    DDON_STUB("uEnemy::subActSelectShrinkActNo")
-    return {};
+u32 uEnemy::subActSelectShrinkActNo(cHitInfoAfter* pHitInfo) {
+    // Approximate from the ELF
+    const cAttackParam* pAttackParam = pHitInfo->mCommonInfo.mpAttackParam;
+    if (pAttackParam != nullptr) {
+        const u8 t0 = pAttackParam->mShrinkType2;
+        if (((mObjStatus >> 8) & 2ul) != 0) {
+            if (pHitInfo->checkAttackParamFlag(512ul)) {
+                if (((mObjStatus >> 8) & 24ul) != 0) {
+                    if (pAttackParam->mShrinkType2 != 2) {
+                        return decideDamageReaction(pHitInfo, 8198u, 8198u, 8198u, 8198u, nObjCollision::REACTION_SHRINK, t0);
+                    } else {
+                        return decideDamageReaction(pHitInfo, 8199u, 8199u, 8199u, 8199u, nObjCollision::REACTION_SHRINK, t0);
+                    }
+                } else {
+                    if ((mObjStatus & 2ul) != 0) {
+                        if (static_cast<unsigned int>(mEnemyResID) <= 385) {
+                            if (static_cast<unsigned int>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType - 1) <= 5) {
+                                if (((53u >> (static_cast<unsigned int>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType - 1) & 31)) & 1u) == 0) {
+                                    if (static_cast<unsigned int>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType - 8) <= 4) {
+                                        if (((19u >> (static_cast<unsigned int>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType - 8) & 31)) & 1u) != 0) {
+                                            if (static_cast<unsigned int>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType - 2) <= 4) {
+                                                if (((19u >> (static_cast<unsigned int>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType - 2) & 31)) & 1u) != 0) {
+                                                    if (pAttackParam->mShrinkType2 != 2) {
+                                                        return decideDamageReaction(pHitInfo, 8198u, 8198u, 8198u, 8198u, nObjCollision::REACTION_SHRINK, t0);
+                                                    } else {
+                                                        return decideDamageReaction(pHitInfo, 8199u, 8199u, 8199u, 8199u, nObjCollision::REACTION_SHRINK, t0);
+                                                    }
+                                                } else {
+                                                    return decideDamageReaction(pHitInfo, 0xFFFFFFFFu, 0xFFFFFFFFu, 0xFFFFFFFFu, 0xFFFFFFFFu, nObjCollision::REACTION_SHRINK, t0);
+                                                }
+                                            } else {
+                                                return decideDamageReaction(pHitInfo, 0xFFFFFFFFu, 0xFFFFFFFFu, 0xFFFFFFFFu, 0xFFFFFFFFu, nObjCollision::REACTION_SHRINK, t0);
+                                            }
+                                        } else {
+                                            if (pAttackParam->mShrinkType2 != 2) {
+                                                return decideDamageReaction(pHitInfo, 8200u, 8200u, 8200u, 8200u, nObjCollision::REACTION_SHRINK, t0);
+                                            } else {
+                                                return decideDamageReaction(pHitInfo, 8201u, 8201u, 8201u, 8201u, nObjCollision::REACTION_SHRINK, t0);
+                                            }
+                                        }
+                                    } else {
+                                        if (pAttackParam->mShrinkType2 != 2) {
+                                            return decideDamageReaction(pHitInfo, 8200u, 8200u, 8200u, 8200u, nObjCollision::REACTION_SHRINK, t0);
+                                        } else {
+                                            return decideDamageReaction(pHitInfo, 8201u, 8201u, 8201u, 8201u, nObjCollision::REACTION_SHRINK, t0);
+                                        }
+                                    }
+                                } else {
+                                    if (static_cast<unsigned int>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType - 2) <= 4) {
+                                        if (((19u >> (static_cast<unsigned int>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType - 2) & 31)) & 1u) != 0) {
+                                            if (pAttackParam->mShrinkType2 != 2) {
+                                                return decideDamageReaction(pHitInfo, 8198u, 8198u, 8198u, 8198u, nObjCollision::REACTION_SHRINK, t0);
+                                            } else {
+                                                return decideDamageReaction(pHitInfo, 8199u, 8199u, 8199u, 8199u, nObjCollision::REACTION_SHRINK, t0);
+                                            }
+                                        } else {
+                                            return decideDamageReaction(pHitInfo, 0xFFFFFFFFu, 0xFFFFFFFFu, 0xFFFFFFFFu, 0xFFFFFFFFu, nObjCollision::REACTION_SHRINK, t0);
+                                        }
+                                    } else {
+                                        return decideDamageReaction(pHitInfo, 0xFFFFFFFFu, 0xFFFFFFFFu, 0xFFFFFFFFu, 0xFFFFFFFFu, nObjCollision::REACTION_SHRINK, t0);
+                                    }
+                                }
+                            } else {
+                                if (static_cast<unsigned int>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType - 8) <= 4) {
+                                    if (((19u >> (static_cast<unsigned int>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType - 8) & 31)) & 1u) != 0) {
+                                        if (static_cast<unsigned int>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType - 2) <= 4) {
+                                            if (((19u >> (static_cast<unsigned int>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType - 2) & 31)) & 1u) != 0) {
+                                                if (pAttackParam->mShrinkType2 != 2) {
+                                                    return decideDamageReaction(pHitInfo, 8198u, 8198u, 8198u, 8198u, nObjCollision::REACTION_SHRINK, t0);
+                                                } else {
+                                                    return decideDamageReaction(pHitInfo, 8199u, 8199u, 8199u, 8199u, nObjCollision::REACTION_SHRINK, t0);
+                                                }
+                                            } else {
+                                                return decideDamageReaction(pHitInfo, 0xFFFFFFFFu, 0xFFFFFFFFu, 0xFFFFFFFFu, 0xFFFFFFFFu, nObjCollision::REACTION_SHRINK, t0);
+                                            }
+                                        } else {
+                                            return decideDamageReaction(pHitInfo, 0xFFFFFFFFu, 0xFFFFFFFFu, 0xFFFFFFFFu, 0xFFFFFFFFu, nObjCollision::REACTION_SHRINK, t0);
+                                        }
+                                    } else {
+                                        if (pAttackParam->mShrinkType2 != 2) {
+                                            return decideDamageReaction(pHitInfo, 8200u, 8200u, 8200u, 8200u, nObjCollision::REACTION_SHRINK, t0);
+                                        } else {
+                                            return decideDamageReaction(pHitInfo, 8201u, 8201u, 8201u, 8201u, nObjCollision::REACTION_SHRINK, t0);
+                                        }
+                                    }
+                                } else {
+                                    if (pAttackParam->mShrinkType2 != 2) {
+                                        return decideDamageReaction(pHitInfo, 8200u, 8200u, 8200u, 8200u, nObjCollision::REACTION_SHRINK, t0);
+                                    } else {
+                                        return decideDamageReaction(pHitInfo, 8201u, 8201u, 8201u, 8201u, nObjCollision::REACTION_SHRINK, t0);
+                                    }
+                                }
+                            }
+                        } else {
+                            if (pAttackParam->mShrinkType2 != 2) {
+                                return decideDamageReaction(pHitInfo, 8200u, 8200u, 8200u, 8200u, nObjCollision::REACTION_SHRINK, t0);
+                            } else {
+                                return decideDamageReaction(pHitInfo, 8201u, 8201u, 8201u, 8201u, nObjCollision::REACTION_SHRINK, t0);
+                            }
+                        }
+                    } else {
+                        return decideDamageReaction(pHitInfo, static_cast<u32>((t0 == 2) ? 8196 : 8192), static_cast<u32>((t0 == 2) ? 8197 : 8193), 8195u, 8194u, nObjCollision::REACTION_SHRINK, t0);
+                    }
+                }
+            } else {
+                if (static_cast<unsigned int>(mEnemyResID) <= 385) {
+                    if ((static_cast<unsigned int>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType - 1) <= 5) && (((53u >> (static_cast<unsigned int>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType - 1) & 31)) & 1u) != 0)) {
+                        if (mpShakeCtrl != nullptr) {
+                            if (!isMoveFreeze()) {
+                                mpShakeCtrl->shake(pHitInfo, false, 0);
+                            }
+                        }
+                        return 0xFFFFFFFF;
+                    }
+                }
+                if (static_cast<unsigned int>(mDownDir - 2) <= 2) {
+                    return [](unsigned int x) -> unsigned int { switch (x) { case 0u: return 8239; case 1u: return 8241; case 2u: return 8240; default: return 8239; } }(static_cast<unsigned int>(mDownDir - 2));
+                } else {
+                    return 8238;
+                }
+            }
+        } else {
+            if (((mObjStatus >> 8) & 24ul) != 0) {
+                if (pAttackParam->mShrinkType2 != 2) {
+                    return decideDamageReaction(pHitInfo, 8198u, 8198u, 8198u, 8198u, nObjCollision::REACTION_SHRINK, t0);
+                } else {
+                    return decideDamageReaction(pHitInfo, 8199u, 8199u, 8199u, 8199u, nObjCollision::REACTION_SHRINK, t0);
+                }
+            } else {
+                if ((mObjStatus & 2ul) != 0) {
+                    if (static_cast<unsigned int>(mEnemyResID) <= 385) {
+                        if (static_cast<unsigned int>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType - 1) <= 5) {
+                            if (((53u >> (static_cast<unsigned int>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType - 1) & 31)) & 1u) == 0) {
+                                if (static_cast<unsigned int>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType - 8) <= 4) {
+                                    if (((19u >> (static_cast<unsigned int>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType - 8) & 31)) & 1u) != 0) {
+                                        if (static_cast<unsigned int>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType - 2) <= 4) {
+                                            if (((19u >> (static_cast<unsigned int>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType - 2) & 31)) & 1u) != 0) {
+                                                if (pAttackParam->mShrinkType2 != 2) {
+                                                    return decideDamageReaction(pHitInfo, 8198u, 8198u, 8198u, 8198u, nObjCollision::REACTION_SHRINK, t0);
+                                                } else {
+                                                    return decideDamageReaction(pHitInfo, 8199u, 8199u, 8199u, 8199u, nObjCollision::REACTION_SHRINK, t0);
+                                                }
+                                            } else {
+                                                return decideDamageReaction(pHitInfo, 0xFFFFFFFFu, 0xFFFFFFFFu, 0xFFFFFFFFu, 0xFFFFFFFFu, nObjCollision::REACTION_SHRINK, t0);
+                                            }
+                                        } else {
+                                            return decideDamageReaction(pHitInfo, 0xFFFFFFFFu, 0xFFFFFFFFu, 0xFFFFFFFFu, 0xFFFFFFFFu, nObjCollision::REACTION_SHRINK, t0);
+                                        }
+                                    } else {
+                                        if (pAttackParam->mShrinkType2 != 2) {
+                                            return decideDamageReaction(pHitInfo, 8200u, 8200u, 8200u, 8200u, nObjCollision::REACTION_SHRINK, t0);
+                                        } else {
+                                            return decideDamageReaction(pHitInfo, 8201u, 8201u, 8201u, 8201u, nObjCollision::REACTION_SHRINK, t0);
+                                        }
+                                    }
+                                } else {
+                                    if (pAttackParam->mShrinkType2 != 2) {
+                                        return decideDamageReaction(pHitInfo, 8200u, 8200u, 8200u, 8200u, nObjCollision::REACTION_SHRINK, t0);
+                                    } else {
+                                        return decideDamageReaction(pHitInfo, 8201u, 8201u, 8201u, 8201u, nObjCollision::REACTION_SHRINK, t0);
+                                    }
+                                }
+                            } else {
+                                if (static_cast<unsigned int>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType - 2) <= 4) {
+                                    if (((19u >> (static_cast<unsigned int>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType - 2) & 31)) & 1u) != 0) {
+                                        if (pAttackParam->mShrinkType2 != 2) {
+                                            return decideDamageReaction(pHitInfo, 8198u, 8198u, 8198u, 8198u, nObjCollision::REACTION_SHRINK, t0);
+                                        } else {
+                                            return decideDamageReaction(pHitInfo, 8199u, 8199u, 8199u, 8199u, nObjCollision::REACTION_SHRINK, t0);
+                                        }
+                                    } else {
+                                        return decideDamageReaction(pHitInfo, 0xFFFFFFFFu, 0xFFFFFFFFu, 0xFFFFFFFFu, 0xFFFFFFFFu, nObjCollision::REACTION_SHRINK, t0);
+                                    }
+                                } else {
+                                    return decideDamageReaction(pHitInfo, 0xFFFFFFFFu, 0xFFFFFFFFu, 0xFFFFFFFFu, 0xFFFFFFFFu, nObjCollision::REACTION_SHRINK, t0);
+                                }
+                            }
+                        } else {
+                            if (static_cast<unsigned int>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType - 8) <= 4) {
+                                if (((19u >> (static_cast<unsigned int>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType - 8) & 31)) & 1u) != 0) {
+                                    if (static_cast<unsigned int>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType - 2) <= 4) {
+                                        if (((19u >> (static_cast<unsigned int>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType - 2) & 31)) & 1u) != 0) {
+                                            if (pAttackParam->mShrinkType2 != 2) {
+                                                return decideDamageReaction(pHitInfo, 8198u, 8198u, 8198u, 8198u, nObjCollision::REACTION_SHRINK, t0);
+                                            } else {
+                                                return decideDamageReaction(pHitInfo, 8199u, 8199u, 8199u, 8199u, nObjCollision::REACTION_SHRINK, t0);
+                                            }
+                                        } else {
+                                            return decideDamageReaction(pHitInfo, 0xFFFFFFFFu, 0xFFFFFFFFu, 0xFFFFFFFFu, 0xFFFFFFFFu, nObjCollision::REACTION_SHRINK, t0);
+                                        }
+                                    } else {
+                                        return decideDamageReaction(pHitInfo, 0xFFFFFFFFu, 0xFFFFFFFFu, 0xFFFFFFFFu, 0xFFFFFFFFu, nObjCollision::REACTION_SHRINK, t0);
+                                    }
+                                } else {
+                                    if (pAttackParam->mShrinkType2 != 2) {
+                                        return decideDamageReaction(pHitInfo, 8200u, 8200u, 8200u, 8200u, nObjCollision::REACTION_SHRINK, t0);
+                                    } else {
+                                        return decideDamageReaction(pHitInfo, 8201u, 8201u, 8201u, 8201u, nObjCollision::REACTION_SHRINK, t0);
+                                    }
+                                }
+                            } else {
+                                if (pAttackParam->mShrinkType2 != 2) {
+                                    return decideDamageReaction(pHitInfo, 8200u, 8200u, 8200u, 8200u, nObjCollision::REACTION_SHRINK, t0);
+                                } else {
+                                    return decideDamageReaction(pHitInfo, 8201u, 8201u, 8201u, 8201u, nObjCollision::REACTION_SHRINK, t0);
+                                }
+                            }
+                        }
+                    } else {
+                        if (pAttackParam->mShrinkType2 != 2) {
+                            return decideDamageReaction(pHitInfo, 8200u, 8200u, 8200u, 8200u, nObjCollision::REACTION_SHRINK, t0);
+                        } else {
+                            return decideDamageReaction(pHitInfo, 8201u, 8201u, 8201u, 8201u, nObjCollision::REACTION_SHRINK, t0);
+                        }
+                    }
+                } else {
+                    return decideDamageReaction(pHitInfo, static_cast<u32>((t0 == 2) ? 8196 : 8192), static_cast<u32>((t0 == 2) ? 8197 : 8193), 8195u, 8194u, nObjCollision::REACTION_SHRINK, t0);
+                }
+            }
+        }
+    } else {
+        return 0xFFFFFFFF;
+    }
 }
 
 __attribute__((weak)) u32 uEnemy::subActSelectBlowActNo(cHitInfoAfter* pHitInfo) {
@@ -1341,14 +2085,13 @@ __attribute__((weak)) u32 uEnemy::subActSelectBlowActNo(cHitInfoAfter* pHitInfo)
 }
 
 u32 uEnemy::subActSelectDmgShake(cHitInfoAfter* pHitInfo) {
-    // Approximate from the ELF
     if (((mObjStatus >> 8) & 24ul) == 0) {
         if ((mObjStatus & 2ul) != 0) {
             if (static_cast<unsigned int>(mEnemyResID) <= 385) {
                 if (static_cast<unsigned int>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType - 1) <= 5) {
-                    if (((53ul >> static_cast<unsigned long>(static_cast<unsigned int>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType - 1) & 31)) & 1ul) != 0) {
+                    if (((53u >> (static_cast<unsigned int>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType - 1) & 31)) & 1u) != 0) {
                         if (static_cast<unsigned int>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType - 2) <= 4) {
-                            return (((19ul >> static_cast<unsigned long>(static_cast<unsigned int>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType - 2) & 31)) & 1ul) == 0) ? 8301u : 8207u;
+                            return (((19u >> (static_cast<unsigned int>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType - 2) & 31)) & 1u) == 0) ? 8301u : 8207u;
                         } else {
                             return 8301;
                         }
@@ -1373,11 +2116,11 @@ u32 uEnemy::subActSelectDmgChanceDown(cHitInfoAfter* pHitInfo) {
     // Approximate from the ELF
     if (static_cast<unsigned int>(mEnemyResID) <= 385) {
         if (static_cast<unsigned int>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType - 1) <= 5) {
-            if (((53ul >> static_cast<unsigned long>(static_cast<unsigned int>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType - 1) & 31)) & 1ul) != 0) {
+            if (((53u >> (static_cast<unsigned int>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType - 1) & 31)) & 1u) != 0) {
                 if ((mObjStatus & 6144ul) == 0) {
                     if ((mObjStatus & 2ul) != 0) {
                         if (static_cast<unsigned int>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType - 2) <= 4) {
-                            return static_cast<unsigned int>((((19ul >> static_cast<unsigned long>(static_cast<unsigned char>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType + 254) & 31)) & 1ul) * 2ul) ^ 8299ul);
+                            return (((19u >> (static_cast<unsigned char>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType + 254) & 31)) & 1u) * 2u) ^ 8299u;
                         } else {
                             return 8299;
                         }
@@ -1453,9 +2196,18 @@ __attribute__((weak)) void uEnemy::callbackDie(cUnitDieInfo& dieInfo) {
     /* stub */
 }
 
-__attribute__((weak)) u32 uEnemy::replaceCollisionAttr(u32 attr, const cCollNode* pCollNode) {
-    DDON_STUB("uEnemy::replaceCollisionAttr")
-    return {};
+u32 uEnemy::replaceCollisionAttr(u32 attr, const cCollNode* pCollNode) {
+    attr = uCharacter::replaceCollisionAttr(attr, pCollNode);
+    if (isReturnTerritoryFlag()) {
+        attr &= ~1u;
+    }
+    if (getEnemyWaitting()) {
+        attr &= 0xfffff7b2;
+    }
+    if (mObjStatus & 0x20000) {
+        attr &= ~1u;
+    }
+    return attr;
 }
 
 cpEnemyThink* uEnemy::findcpEnemyThink() const {
@@ -1480,7 +2232,6 @@ bool uEnemy::isEnemyGroup(nEnemy::ENEMY_GROUP grp) {
 }
 
 bool uEnemy::is4LegEnemy() const {
-    // Approximate from the ELF
     if (static_cast<unsigned int>(mEnemyResID) > 385) {
         return false;
     } else {
@@ -1489,11 +2240,17 @@ bool uEnemy::is4LegEnemy() const {
 }
 
 bool uEnemy::isFlyEnemy() const {
-    // Approximate from the ELF
-    if (static_cast<unsigned int>(mEnemyResID) <= 385) {
-        if (static_cast<unsigned int>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType - 2) <= 4) {
-            return static_cast<bool>((19ul >> static_cast<unsigned long>(static_cast<unsigned char>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType + 254) & 31)) & 1ul);
-        }
+    if (static_cast<u32>(mEnemyResID) >= sizeof(nEnemy::emBaseInfoTbl) / sizeof(nEnemy::emBaseInfoTbl[0])) {
+        return false;
+    }
+    nEnemy::EM_CLASS_TYPE type = nEnemy::emBaseInfoTbl[static_cast<u32>(mEnemyResID)].classType;
+    switch (type) {
+        case nEnemy::EM_CLASS_2LEG_FLYS:
+        case nEnemy::EM_CLASS_2LEG_FLYL:
+        case nEnemy::EM_CLASS_4LEG_FLYL:
+            return true;
+        default:
+            break;
     }
     return false;
 }
@@ -1507,33 +2264,38 @@ bool uEnemy::isFloatEnemy() const {
 }
 
 bool uEnemy::isBigEnemy() const {
-    // Approximate from the ELF
-    if (static_cast<unsigned int>(mEnemyResID) <= 385) {
-        if (static_cast<unsigned int>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType - 1) <= 5) {
-            return static_cast<bool>((53ul >> static_cast<unsigned long>(static_cast<unsigned char>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType + 255) & 31)) & 1ul);
-        }
+    if (static_cast<u32>(mEnemyResID) >= nEnemy::EM_ALL_NUM) {
+        return false;
     }
-    return false;
+    nEnemy::EM_CLASS_TYPE type = nEnemy::emBaseInfoTbl[static_cast<u32>(mEnemyResID)].classType;
+    switch (type) {
+    case nEnemy::EM_CLASS_2LEGL:
+    case nEnemy::EM_CLASS_2LEG_FLYL:
+    case nEnemy::EM_CLASS_4LEGL:
+    case nEnemy::EM_CLASS_4LEG_FLYL:
+        return true;
+    default:
+        return false;
+    }
 }
 
 bool uEnemy::isAnimal() const {
-    // Approximate from the ELF
-    if (static_cast<unsigned int>(mEnemyResID) <= 385) {
-        if (static_cast<unsigned int>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType - 8) <= 4) {
-            return static_cast<bool>((19ul >> static_cast<unsigned long>(static_cast<unsigned char>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType + 248) & 31)) & 1ul);
-        }
-    }
-    return false;
+    return isAnimal(mEnemyResID);
 }
 
 bool uEnemy::isAnimal(nEnemy::ENEMY_ID emId) {
-    // Approximate from the ELF
-    if (static_cast<unsigned int>(emId) <= 385) {
-        if (static_cast<unsigned int>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(emId)].classType - 8) <= 4) {
-            return static_cast<bool>((19ul >> static_cast<unsigned long>(static_cast<unsigned char>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(emId)].classType + 248) & 31)) & 1ul);
-        }
+    if (static_cast<u32>(emId) >= nEnemy::EM_ALL_NUM) {
+        return false;
     }
-    return false;
+    nEnemy::EM_CLASS_TYPE type = nEnemy::emBaseInfoTbl[static_cast<u32>(emId)].classType;
+    switch (type) {
+    case nEnemy::EM_CLASS_PEACE:
+    case nEnemy::EM_CLASS_WEAK:
+    case nEnemy::EM_CLASS_WEAK_AGGRESSIVE:
+        return true;
+    default:
+        return false;
+    }
 }
 
 bool uEnemy::isShakedActionEnemy() const {
@@ -1603,9 +2365,12 @@ nEnemy::ENEMY_MODE uEnemy::getEnemyMode() const {
     }
 }
 
-__attribute__((weak)) f32 uEnemy::getEnemyGuiDispRate() const {
-    DDON_STUB("uEnemy::getEnemyGuiDispRate")
-    return {};
+f32 uEnemy::getEnemyGuiDispRate() const {
+    const cCharParamEnemy* pParam = getCharaParamEnemyObj();
+    if (pParam != nullptr) {
+        return pParam->mScaleDispGui;
+    }
+    return 1.0f;
 }
 
 cCharParamEnemy* uEnemy::getCharaParamEnemyObj() const {
@@ -1616,9 +2381,143 @@ cCharParamEnemy* uEnemy::getCharaParamEnemyObj() const {
     }
 }
 
-__attribute__((weak)) void uEnemy::registOcdList(bool initSet) {
-    DDON_STUB("uEnemy::registOcdList")
-    /* stub */
+void uEnemy::registOcdList(bool initSet) {
+    // Approximate from the ELF
+    nEnemy::ENEMY_ID v0_0 = mEnemyResID;
+    if (static_cast<unsigned int>(v0_0) <= 385) {
+        cpOcdCtrl* v1_1 = getOcdCtrlPtr();
+        if (v1_1 != nullptr) {
+            cOcdInfo* v2_2;
+            cpOcdCtrl* v2_4;
+            switch (nEnemy::emBaseInfoTbl[v0_0].classType) {
+                case nEnemy::EM_CLASS_2LEG:
+                {
+                    v1_1->setOcdList(0u, nEnemy::EnemyGoodStatusList, 27u);
+                    v2_2 = nEnemy::EnemyBadStatusList;
+                    v2_4 = getOcdCtrlPtr();
+                    break;
+                }
+                case nEnemy::EM_CLASS_2LEGL:
+                {
+                    v1_1->setOcdList(0u, nEnemy::BigEnemyGoodStatusList, 27u);
+                    v2_2 = nEnemy::BigEnemyBadStatusList;
+                    v2_4 = getOcdCtrlPtr();
+                    break;
+                }
+                case nEnemy::EM_CLASS_2LEG_FLYS:
+                {
+                    v1_1->setOcdList(0u, nEnemy::FlyEnemyGoodStatusList, 27u);
+                    v2_2 = nEnemy::FlyEnemyBadStatusList;
+                    v2_4 = getOcdCtrlPtr();
+                    break;
+                }
+                case nEnemy::EM_CLASS_2LEG_FLYL:
+                {
+                    v1_1->setOcdList(0u, nEnemy::FlyBigEnemyGoodStatusList, 27u);
+                    v2_2 = nEnemy::FlyBigEnemyBadStatusList;
+                    v2_4 = getOcdCtrlPtr();
+                    break;
+                }
+                case nEnemy::EM_CLASS_4LEG:
+                {
+                    v1_1->setOcdList(0u, nEnemy::EnemyGoodStatusList, 27u);
+                    v2_2 = nEnemy::EnemyBadStatusList;
+                    v2_4 = getOcdCtrlPtr();
+                    break;
+                }
+                case nEnemy::EM_CLASS_4LEGL:
+                {
+                    v1_1->setOcdList(0u, nEnemy::BigEnemyGoodStatusList, 27u);
+                    v2_2 = nEnemy::BigEnemyBadStatusList;
+                    v2_4 = getOcdCtrlPtr();
+                    break;
+                }
+                case nEnemy::EM_CLASS_4LEG_FLYL:
+                {
+                    v1_1->setOcdList(0u, nEnemy::FlyBigEnemyGoodStatusList, 27u);
+                    v2_2 = nEnemy::FlyBigEnemyBadStatusList;
+                    v2_4 = getOcdCtrlPtr();
+                    break;
+                }
+                case nEnemy::EM_CLASS_FLOAT:
+                {
+                    v1_1->setOcdList(0u, nEnemy::FloatEnemyGoodStatusList, 27u);
+                    v2_2 = nEnemy::FloatEnemyBadStatusList;
+                    v2_4 = getOcdCtrlPtr();
+                    break;
+                }
+                case nEnemy::EM_CLASS_PEACE:
+                {
+                    v1_1->setOcdList(0u, nEnemy::EnemyGoodStatusList, 27u);
+                    v2_2 = nEnemy::EnemyBadStatusList;
+                    v2_4 = getOcdCtrlPtr();
+                    break;
+                }
+                case nEnemy::EM_CLASS_WEAK:
+                {
+                    v1_1->setOcdList(0u, nEnemy::EnemyGoodStatusList, 27u);
+                    v2_2 = nEnemy::EnemyBadStatusList;
+                    v2_4 = getOcdCtrlPtr();
+                    break;
+                }
+                case nEnemy::EM_CLASS_OM:
+                {
+                    v1_1->setOcdList(0u, nEnemy::EnemyGoodStatusList, 27u);
+                    if (static_cast<unsigned int>(mEnemyResID) > 385) {
+                        goto region_8f281a;
+                    } else {
+                        if (static_cast<unsigned int>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType - 1) > 5) {
+                            goto region_8f281a;
+                        } else {
+                            if (((53u >> (static_cast<unsigned int>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType - 1) & 31)) & 1u) == 0) {
+                                goto region_8f281a;
+                            } else {
+                                getOcdCtrlPtr()->setOcdList(4u, nEnemy::BigEnemyEnemyList, 3u);
+                                goto region_8f281a;
+                            }
+                        }
+                    }
+                    break;
+                }
+                default:
+                {
+                    if (static_cast<unsigned int>(mEnemyResID) > 385) {
+                        goto region_8f281a;
+                    } else {
+                        if (static_cast<unsigned int>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType - 1) > 5) {
+                            goto region_8f281a;
+                        } else {
+                            if (((53u >> (static_cast<unsigned int>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType - 1) & 31)) & 1u) == 0) {
+                                goto region_8f281a;
+                            } else {
+                                getOcdCtrlPtr()->setOcdList(4u, nEnemy::BigEnemyEnemyList, 3u);
+                                goto region_8f281a;
+                            }
+                        }
+                    }
+                    break;
+                }
+            }
+            v2_4->setOcdList(1u, v2_2, 31u);
+            if (static_cast<unsigned int>(mEnemyResID) <= 385) {
+                if (static_cast<unsigned int>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType - 1) <= 5) {
+                    if (((53u >> (static_cast<unsigned int>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType - 1) & 31)) & 1u) != 0) {
+                        getOcdCtrlPtr()->setOcdList(4u, nEnemy::BigEnemyEnemyList, 3u);
+                    }
+                }
+            }
+            region_8f281a:;
+            if (mpErosionEnemy != nullptr) {
+                if (mpErosionEnemy->isErosionEnemy()) {
+                    getOcdCtrlPtr()->setOcdList(4u, nEnemy::ErosionEnemyOrgOcdList, 3u);
+                }
+            }
+            if ((nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].enemyFlag & 32u) != 0) {
+                getOcdCtrlPtr()->setOcdList(2u, nEnemy::EnemyOcdEnchantList, 5u);
+                return;
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void uEnemy::registResource(bool initSet) {
@@ -1640,7 +2539,6 @@ void uEnemy::setLv(u32 Lv) {
 }
 
 bool uEnemy::setStatusChangeCnsBoneScale(u32 no, u32 param0, f32 param1, f32 param2, f32 param3, f32 param4) {
-    // Approximate from the ELF
     for (unsigned int i0_0 = 0; i0_0 <= 4u; i0_0 = i0_0 + 1u) {
         if (mCnsBoneScaleCtrl[i0_0].isEnable()) {
             if (mCnsBoneScaleCtrl[i0_0].mJointNo == param0) {
@@ -1658,7 +2556,6 @@ bool uEnemy::setStatusChangeCnsBoneScale(u32 no, u32 param0, f32 param1, f32 par
 }
 
 bool uEnemy::setStatusChangeCnsBoneScale(u32 no, u32 jointNo, const MtVector3& initScale, const MtVector3& endScale, f32 frame) {
-    // Approximate from the ELF
     for (unsigned int i0_1 = 0; i0_1 <= 4u; i0_1 = i0_1 + 1u) {
         if (mCnsBoneScaleCtrl[i0_1].isEnable()) {
             if (mCnsBoneScaleCtrl[i0_1].mJointNo == jointNo) {
@@ -1821,7 +2718,6 @@ void uEnemy::callbackGuardedBefore(cHitInfo* pHitInfo) {
 }
 
 void uEnemy::makeGuardAttackInfo(cHitInfo* pHitInfo) {
-    // Approximate from the ELF
     this->uDDOModel::makeGuardAttackInfo(pHitInfo);
     if (mpEnemyThink == nullptr) {
         return;
@@ -1856,8 +2752,7 @@ void uEnemy::makeHitSeInfo_Attack(cDamageSeInfo* pSeInfo) {
     pSeInfo->mEnemyWeaponType = cContextInterface::getWeaponTypeSe(mContextInterface.mpContextInstance, mContextInterface.mpContextCharacter);
 }
 
-__attribute__((weak)) void uEnemy::makeDamageStatusAdj(cHitInfoAfter* pHitInfo) {
-    // Approximate from the ELF
+void uEnemy::makeDamageStatusAdj(cHitInfoAfter* pHitInfo) {
     if (pHitInfo != nullptr) {
         if (mpEnemyThink != nullptr) {
             if (mpEnemyThink->mIsRage) {
@@ -1898,13 +2793,57 @@ cEvaluationName::cEvaluation* uEnemy::getEvaluation() {
     return &mcEvaluation;
 }
 
-__attribute__((weak)) u32 uEnemy::decideDamageReaction(cHitInfoAfter* pHitInfo, u32 ActNoF, u32 ActNoB, u32 ActNoL, u32 ActNoR, nObjCollision::REACTION_TYPE reactionType, u32 detailType) {
-    DDON_STUB("uEnemy::decideDamageReaction")
-    return {};
+u32 uEnemy::decideDamageReaction(cHitInfoAfter* pHitInfo, u32 ActNoF, u32 ActNoB, u32 ActNoL, u32 ActNoR, nObjCollision::REACTION_TYPE reactionType, u32 detailType) {
+    const cAttackParam* pAttackParam = pHitInfo->mCommonInfo.mpAttackParam;
+    if (pAttackParam == nullptr) {
+        return 0xffffffff;
+    }
+    bool isAir = isObjStatus(2);
+    nEnemy::EM_CLASS_TYPE classType = nEnemy::emBaseInfoTbl[static_cast<u32>(mEnemyResID)].classType;
+    const cEmDamageDirInfo* pDmDirInfo = nullptr;
+    switch (reactionType) {
+        case nObjCollision::REACTION_BLOW:
+            pDmDirInfo = sObjCollision::getInstance()->getEmDamageDirBlowInfo(classType, detailType, isAir);
+            break;
+        case nObjCollision::REACTION_SHRINK:
+            pDmDirInfo = sObjCollision::getInstance()->getEmDamageDirShrinkInfo(classType, detailType, isAir);
+            break;
+        case nObjCollision::REACTION_STORM:
+            pDmDirInfo = sObjCollision::getInstance()->getEmDamageDirStormInfo(classType, isAir);
+            break;
+        default:
+            break;
+    }
+    if (pDmDirInfo == nullptr) {
+        return 0xffffffff;
+    }
+    u32 judgeTyep = pDmDirInfo->mDirJudgeType;
+    bool isAdjust = pDmDirInfo->mIsAdjustDir;
+    u32 ActNo = 0xffffffff;
+    bool isForceFrontOnly = pHitInfo->checkAttackParamAngleFlag(4);
+    if (isForceFrontOnly) {
+        if (judgeTyep == 1 || judgeTyep == 3) {
+            judgeTyep = 0;
+        }
+    }
+    switch (judgeTyep) {
+        case 0:
+            ActNo = decideDamageReactionOnlyFront(pHitInfo, ActNoF, isAdjust);
+            break;
+        case 1:
+            ActNo = decideDamageReaction2DirFB(pHitInfo, ActNoF, ActNoB, isAdjust);
+            break;
+        case 2:
+            ActNo = decideDamageReaction2DirLR(pHitInfo, ActNoR, ActNoL, isAdjust);
+            break;
+        case 3:
+            ActNo = decideDamageReaction4Dir(pHitInfo, ActNoF, ActNoB, ActNoL, ActNoR, isAdjust);
+            break;
+    }
+    return ActNo;
 }
 
 bool uEnemy::callbackMotRateCheck(uModel::Motion* pMotion) {
-    // Approximate from the ELF
     if (mpEnemyThink != nullptr) {
         u32 v0_1 = mpEnemyThink->mRage.mLength;
         if (v0_1 == 0) {
@@ -1941,7 +2880,6 @@ void uEnemy::callSwayedSuccessSe() {
 }
 
 bool uEnemy::checkCalc(const cAttackParam* pAtkParam) {
-    // Approximate from the ELF
     if (pAtkParam->mAttackID == 5) {
         if (!sEnemyManager::getInstance()->isCategoryActive(nEnemy::EM_CATEGORY_ZOMBIE, mEnemyID)) {
             if (!sEnemyManager::getInstance()->isCategoryActive(nEnemy::EM_CATEGORY_GHOST, mEnemyID) && !sEnemyManager::getInstance()->isCategoryActive(nEnemy::EM_CATEGORY_SKELETON, mEnemyID)) {
@@ -1956,7 +2894,7 @@ void uEnemy::setLODData() {
     sEnemyManager::getInstance()->setLODDist(static_cast<uBaseModel*>(this));
 }
 
-__attribute__((weak)) void uEnemy::setDefNPCMotAct(u32 noHokan) {
+void uEnemy::setDefNPCMotAct(u32 noHokan) {
     uControl* pCtrl = getCtrl();
     if (pCtrl == nullptr) {
         return;
@@ -1986,9 +2924,31 @@ __attribute__((weak)) void uEnemy::setDefNPCMotAct(u32 noHokan) {
     static_cast<cpActionRequest*>(pActReqCp)->mFparam3 = 0.0f;
 }
 
-__attribute__((weak)) void uEnemy::setTalkMotAct(s16 talkMotNo) {
-    DDON_STUB("uEnemy::setTalkMotAct")
-    /* stub */
+void uEnemy::setTalkMotAct(s16 talkMotNo) {
+    if (getCtrl() == nullptr) {
+        return;
+    }
+    if (getCtrl()->mCtrlType != 16) {
+        return;
+    }
+    cpComponent* pRootCp = mComponentMgr.getRootComponent();
+    if (pRootCp == nullptr) {
+        return;
+    }
+    cpActionRequest* pActReqCp = static_cast<cpActionRequest*>(pRootCp->find(cpActionRequest::DTI, true, true));
+    if (pActReqCp == nullptr) {
+        return;
+    }
+    pActReqCp->mRequestActionReq = 92;
+    pActReqCp->mIsArgument = true;
+    pActReqCp->mUparam0 = 6;
+    pActReqCp->mUparam1 = talkMotNo;
+    pActReqCp->mUparam2 = 0;
+    pActReqCp->mUparam3 = 0;
+    pActReqCp->mFparam0 = 0.0f;
+    pActReqCp->mFparam1 = 0.0f;
+    pActReqCp->mFparam2 = 0.0f;
+    pActReqCp->mFparam3 = 0.0f;
 }
 
 void uEnemy::lockOnTarget_off() {
@@ -2031,7 +2991,6 @@ bool uEnemy::isErosionSuperEnemy() const {
 }
 
 bool uEnemy::isErosionInitZero() const {
-    // Approximate from the ELF
     if (((nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].enemyFlag >> 8) & 2u) == 0) {
         return static_cast<bool>((nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].enemyFlag & 4u) >> 2);
     } else {
@@ -2057,7 +3016,6 @@ bool uEnemy::isActiveRageShrink() const {
 }
 
 bool uEnemy::isRageShrinkInvisible() const {
-    // Approximate from the ELF
     if ((getInvincibleCtrlPtr() != nullptr) && getInvincibleCtrlPtr()->isDamageAttrActive(96u)) {
         return true;
     }
@@ -2136,28 +3094,163 @@ void uEnemy::activateShakeChanceTime(nObjCollision::SHAKE_CHANCE_TYPE chanceType
     }
 }
 
-__attribute__((weak)) void uEnemy::updateShakeChanceTime() {
-    DDON_STUB("uEnemy::updateShakeChanceTime")
-    /* stub */
+void uEnemy::updateShakeChanceTime() {
+    if (mpCharParamEnemy != nullptr) {
+        if (mpCharParamEnemy->getCharParamEnemy() != nullptr) {
+            if ((mpCharParamEnemy->getCharParamEnemy()->mDamageBounisFlag & 2u) != 0) {
+                if (mpEnemyThink != nullptr) {
+                    if (mpEnemyThink->mIsRage) {
+                        if (!isDead()) {
+                            if ((mObjStatus & 0x80020000ul) == 0) {
+                                if (mShakeChanceInfo[0].mIsActive) {
+                                    f32 t0 = sWorkRate::getInstance()->calc(3u);
+                                    mShakeChanceInfo[0].mTimer = mShakeChanceInfo[0].mTimer - t0;
+                                    if (0.0f >= mShakeChanceInfo[0].mTimer) {
+                                        mShakeChanceInfo[0].mIsActive = false;
+                                        mShakeChanceInfo[0].mTimer = 0.0f;
+                                    }
+                                }
+                                if (mShakeChanceInfo[1].mIsActive) {
+                                    f32 t1 = sWorkRate::getInstance()->calc(3u);
+                                    mShakeChanceInfo[1].mTimer = mShakeChanceInfo[1].mTimer - t1;
+                                    if (0.0f >= mShakeChanceInfo[1].mTimer) {
+                                        mShakeChanceInfo[1].mIsActive = false;
+                                        mShakeChanceInfo[1].mTimer = 0.0f;
+                                    }
+                                }
+                                if ((mMotion[0].mSequence[1] & 256u) != 0) {
+                                    if (mpCharParamEnemy != nullptr) {
+                                        if (mpCharParamEnemy->getCharParamEnemy() != nullptr) {
+                                            if ((mpCharParamEnemy->getCharParamEnemy()->mDamageBounisFlag & 2u) != 0) {
+                                                if (mpEnemyThink != nullptr) {
+                                                    if (mpEnemyThink->mIsRage) {
+                                                        if (!isDead()) {
+                                                            if ((mObjStatus & 0x80020000ul) == 0) {
+                                                                mShakeChanceInfo[0].mIsActive = true;
+                                                                if (5.0f > mShakeChanceInfo[0].mTimer) {
+                                                                    mShakeChanceInfo[0].mTimer = 5.0f;
+                                                                    return;
+                                                                } else {
+                                                                    return;
+                                                                }
+                                                            } else {
+                                                                return;
+                                                            }
+                                                        } else {
+                                                            return;
+                                                        }
+                                                    } else {
+                                                        return;
+                                                    }
+                                                } else {
+                                                    return;
+                                                }
+                                            } else {
+                                                return;
+                                            }
+                                        } else {
+                                            return;
+                                        }
+                                    } else {
+                                        return;
+                                    }
+                                } else {
+                                    return;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    mShakeChanceInfo[0].mIsActive = false;
+    mShakeChanceInfo[0].mTimer = 0.0f;
+    mShakeChanceInfo[1].mIsActive = false;
+    mShakeChanceInfo[1].mTimer = 0.0f;
 }
 
-__attribute__((weak)) void uEnemy::updateMotionBlendKeyFrame() {
-    DDON_STUB("uEnemy::updateMotionBlendKeyFrame")
-    /* stub */
+void uEnemy::updateMotionBlendKeyFrame() {
+    if (mKeyFrameBlendNo == 0xFFFFFFFFu) {
+        return;
+    }
+    if (mKeyFrameBlendNo < mBlendNum) {
+        if (mMotion[0].mMotionNo != 0xFFFF) {
+            f32 t0 = mMotion[0].getKeyFrameF32(4u);
+            u32 work = mMotion[0].getKeyFrameWork(4u);
+            MOT_TYPE type = static_cast<MOT_TYPE>(mKeyFrameBlendNo);
+            if (static_cast<unsigned short>(work) != 0) {
+                setDDOMotion(type, (static_cast<unsigned short>(work) <= 9999) ? static_cast<unsigned short>(work) : static_cast<unsigned int>(static_cast<unsigned short>(work) - 10000), false, 0u, -1.0f, 0.0f, 1.0f);
+                if (static_cast<unsigned short>(work) > 9999) {
+                    setMotionFrame(static_cast<u32>(type), mMotion[0].getFrame());
+                }
+                setMotionBlendRate(static_cast<u32>(type), t0);
+            } else {
+                if (getMotionNo(static_cast<u32>(type)) != 0xFFFF) {
+                    setDDOMotion(type, 0xFFFFu, true, 0u, -1.0f, 0.0f, 1.0f);
+                    setMotionBlendRate(static_cast<u32>(type), 1.0f);
+                }
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void uEnemy::callbackCheckedSubNode(cHitInfo* pHitInfo) {
-    DDON_STUB("uEnemy::callbackCheckedSubNode")
-    /* stub */
+void uEnemy::callbackCheckedSubNode(cHitInfo* pHitInfo) {
+    if (pHitInfo == nullptr) {
+        return;
+    }
+    uDDOModel* pAtk = pHitInfo->mpAtkModel;
+    if (pAtk == nullptr || !pAtk->isEnable()) {
+        return;
+    }
+    u16 nodeID = pHitInfo->mpAtkNode->getCollNode()->mNodeID;
+    if (nodeID != 2) {
+        return;
+    }
+    if (pHitInfo->mpDfdModel == nullptr) {
+        return;
+    }
+    if (pAtk->getObjCollisionPtr() == nullptr) {
+        return;
+    }
+    if (pHitInfo->mpDfdModel->getObjCollisionPtr() == nullptr) {
+        return;
+    }
+    if ((nEnemy::emBaseInfoTbl[static_cast<u32>(mEnemyResID)].enemyFlag & 32u) == 0) {
+        return;
+    }
+    bool IsFriend = cpObjCollisionBase::isFriendHitAttr(pAtk->getObjCollisionPtr()->getHitGroup(), pHitInfo->mpDfdModel->getObjCollisionPtr()->getHitGroup());
+    if (IsFriend) {
+        if (pAtk->isShlBase()) {
+            uShlEnchant* pShl = static_cast<uShlEnchant*>(pAtk);
+            u32 uid = pHitInfo->mpAtkNode->getUID();
+            if (registerEnchantUid(uid, pShl->getEnchantIntervalTime())) {
+                cContextInterface& pInterface = mContextInterface;
+                pInterface.setEnchantRate(pShl->getEnchantRate() - 1.0f);
+                pInterface.setAilmentDamage(pShl->getAilmentDamage());
+                nDDOGame::ELEMENT_TYPE elementType = pShl->getElementType();
+                u32 enchantType = sObjCondition::getInstance()->convertElementToOcd(elementType);
+                cOcdCustomReqInfo reqInfo;
+                reqInfo.mActiveTime = pShl->getEnchantTime();
+                if (getOcdCtrlPtr()->isOcdActive(enchantType)) {
+                    cOcdStatusParam* pOcdParam = getOcdCtrlPtr()->getStatusParam(enchantType);
+                    if (pOcdParam != nullptr && pOcdParam->getActiveTime() < reqInfo.mActiveTime) {
+                        pOcdParam->setActiveTime(reqInfo.mActiveTime);
+                        pOcdParam->setActiveTimeMax(reqInfo.mActiveTime);
+                    }
+                } else {
+                    getOcdCtrlPtr()->reqOcdApplyCustom(enchantType, reqInfo, static_cast<nObjCondition::OCD_REASON>(1), 60.0f, 0);
+                }
+            }
+        }
+    }
 }
 
 bool uEnemy::isEnemyFreeEnchant() const {
-    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(&nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)]) + 12)) & 32) >> 5);
 }
 
-__attribute__((weak)) void uEnemy::updateEnchantColInfo() {
-    // Approximate from the ELF
+void uEnemy::updateEnchantColInfo() {
     if (mEnchaColUidListIndex < mEnchaColUidListBottom) {
         s32 i;
         if (mEnchaColUidListIndex <= -1) {
@@ -2234,9 +3327,57 @@ __attribute__((weak)) void uEnemy::updateEnchantColInfo() {
     }
 }
 
-__attribute__((weak)) bool uEnemy::registerEnchantUid(u32 uid, f32 interval_time) {
-    DDON_STUB("uEnemy::registerEnchantUid")
-    return {};
+bool uEnemy::registerEnchantUid(u32 uid, f32 interval_time) {
+    u32 index = 0xffffffff;
+    if (mEnchaColUidListIndex < mEnchaColUidListBottom) {
+        for (s32 i = 0; i <= mEnchaColUidListIndex; i++) {
+            if (mEnchantColList[i].mEnchantColUID == uid) {
+                index = i;
+            }
+        }
+        for (s32 i = mEnchaColUidListBottom; i < 16; i++) {
+            if (mEnchantColList[i].mEnchantColUID == uid) {
+                index = i;
+            }
+        }
+    } else {
+        for (s32 i = mEnchaColUidListIndex; i >= mEnchaColUidListBottom; i--) {
+            if (mEnchantColList[i].mEnchantColUID == uid) {
+                index = i;
+            }
+        }
+    }
+    if (index != 0xffffffff) {
+        if (mEnchantColList[index].mEnchantIntervalTime < 0.0f) {
+            return false;
+        }
+        mEnchantColList[index].mEnchantArea = true;
+        if (mEnchantColList[index].mEnchantIntervalTime > 0.0f) {
+            return false;
+        }
+        if (mEnchantColList[index].mCanReEnchant) {
+            mEnchantColList[index].mEnchantIntervalTime = interval_time;
+            mEnchantColList[index].mCanReEnchant = false;
+            return true;
+        }
+        return false;
+    }
+    mEnchantColList[mEnchaColUidListIndex].mEnchantColUID = uid;
+    mEnchantColList[mEnchaColUidListIndex].mEnchantIntervalTime = interval_time;
+    mEnchantColList[mEnchaColUidListIndex].mEnchantArea = true;
+    mEnchantColList[mEnchaColUidListIndex].mEnchantAreaOld = false;
+    mEnchantColList[mEnchaColUidListIndex].mCanReEnchant = false;
+    mEnchaColUidListIndex++;
+    if (mEnchaColUidListIndex >= 16) {
+        mEnchaColUidListIndex = 0;
+    }
+    if (mEnchaColUidListIndex == mEnchaColUidListBottom) {
+        mEnchaColUidListBottom++;
+        if (mEnchaColUidListBottom >= 16) {
+            mEnchaColUidListBottom = 0;
+        }
+    }
+    return true;
 }
 
 bool uEnemy::checkRegionStatusOriginal1() const {

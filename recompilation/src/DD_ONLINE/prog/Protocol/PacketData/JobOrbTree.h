@@ -109,18 +109,6 @@ inline void* CDataJobOrbDevoteElement::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataJobOrbDevoteElement::CDataJobOrbDevoteElement() {
-    this->m_unElementID = 0;
-    this->m_ucJobID = 0;
-    this->m_unRequireOrb = 0;
-    this->m_ucOrbRewardType = 0;
-    this->m_bIsReleased = false;
-    this->m_unPosX = 0;
-    this->m_unPosY = 0;
-    this->m_unParamID = 0;
-    this->m_unParamValue = 0;
-}
-
 inline void* CDataJobOrbTreeStatus::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -133,6 +121,9 @@ inline CDataJobOrbTreeStatus::CDataJobOrbTreeStatus() {
 
 // Included after the classes: the generic bodies below need these complete.
 #include "../../../../MT/MtMemoryAllocator.h"
+
+inline CDataJobOrbDevoteElement::CDataJobOrbDevoteElement() : m_unElementID(0), m_ucJobID(0), m_unRequireOrb(0), m_ucOrbRewardType(0), m_unParamID(0), m_unParamValue(0), m_unPosX(0), m_unPosY(0), m_bIsReleased(false) {
+}
 
 inline MtAllocator* CDataJobOrbDevoteElement::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataJobOrbDevoteElement::DTI);

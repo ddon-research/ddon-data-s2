@@ -23,13 +23,22 @@ const MtDTI& cAIConditionTree::getDTI() const {
 }
 
 cAIConditionTree::cAIConditionTree() {
-    DDON_STUB("cAIConditionTree::cAIConditionTree")
-    /* stub */
+    mpResource = nullptr;
+    mResultType = 0;
+    mResultBool = false;
+    mResultS32 = 0;
+    mResultS64 = 0;
+    mResultF32 = 0.0f;
+    mResultF64 = 0.0;
+    mResultString = "";
+    mTreeNum = 0;
+    mpOwnerObject = nullptr;
+    mpReferenceObject = nullptr;
+    mTreeList = nullptr;
 }
 
 cAIConditionTree::~cAIConditionTree() {
-    DDON_STUB("cAIConditionTree::~cAIConditionTree")
-    /* stub */
+    destroyTreeList();
 }
 
 void cAIConditionTree::setReferenceObject(MtObject* pObj) {
@@ -111,32 +120,53 @@ __attribute__((weak)) bool cAIConditionTree::operate(cAIConditionTree::TreeInfo*
     return {};
 }
 
-__attribute__((weak)) void cAIConditionTree::destroyTreeList() {
-    DDON_STUB("cAIConditionTree::destroyTreeList")
-    /* stub */
+void cAIConditionTree::destroyTreeList() {
+    if (mTreeList != nullptr) {
+        for (u32 i = 0; i < mTreeNum; i++) {
+            delete mTreeList[i].mpRootNode;
+        }
+        delete[] mTreeList;
+    }
+    mTreeNum = 0;
+    mTreeList = nullptr;
 }
 
-__attribute__((weak)) cAIConditionTreeNode* cAIConditionTree::createWorkNode(rAIConditionTreeNode* pResNode) {
-    DDON_STUB("cAIConditionTree::createWorkNode")
-    return nullptr;
+cAIConditionTreeNode* cAIConditionTree::createWorkNode(rAIConditionTreeNode* pResNode) {
+    const MtDTI& dti = pResNode->getWorkNodeClassDTI();
+    cAIConditionTreeNode* pWorkNode = static_cast<cAIConditionTreeNode*>(dti.newInstance());
+    if (pWorkNode == nullptr) {
+        return nullptr;
+    }
+    pWorkNode->mpResource = pResNode;
+    u32 childNum = pResNode->getChildNum();
+    if (childNum != 0) {
+        if (!pWorkNode->createChildList(childNum)) {
+            return nullptr;
+        }
+        for (u32 i = 0; i < childNum; i++) {
+            rAIConditionTreeNode* pResChild = pResNode->getChild(i);
+            if (pResChild != nullptr) {
+                cAIConditionTreeNode* pChildWork = createWorkNode(pResChild);
+                if (pChildWork == nullptr) {
+                    return nullptr;
+                }
+                if (i < pWorkNode->mChildNum) {
+                    pWorkNode->mpChildList[i] = pChildWork;
+                }
+            }
+        }
+    }
+    pWorkNode->setup();
+    return pWorkNode;
 }
 
-inline cAIConditionTree::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cAIConditionTree::MyDTI cAIConditionTree::DTI("cAIConditionTree", &::cAIObject::DTI, 112ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cAIConditionTree::MyDTI::newInstance() const {
-    DDON_STUB("cAIConditionTree::MyDTI::newInstance")
-    return nullptr;
+MtObject* cAIConditionTree::MyDTI::newInstance() const {
+    return new (16u) cAIConditionTree;
 }
 
 const MtDTI& cAIConditionTree::TreeInfo::getDTI() const {
     return cAIConditionTree::TreeInfo::DTI;
 }
-
-inline cAIConditionTree::TreeInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cAIConditionTree::TreeInfo::MyDTI cAIConditionTree::TreeInfo::DTI("cAIConditionTree::TreeInfo", &::cAIObject::DTI, 40ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* cAIConditionTree::TreeInfo::MyDTI::newInstance() const {
     DDON_STUB("cAIConditionTree::TreeInfo::MyDTI::newInstance")
@@ -152,9 +182,29 @@ cAIConditionTree::OperationWorkNode::~OperationWorkNode() {
     /* stub */
 }
 
-__attribute__((weak)) bool cAIConditionTree::OperationWorkNode::operate(cAIConditionTree* pOwner) {
-    DDON_STUB("cAIConditionTree::OperationWorkNode::operate")
-    return {};
+bool cAIConditionTree::OperationWorkNode::operate(cAIConditionTree* pOwner) {
+    if (!operateChild(pOwner)) {
+        return false;
+    }
+    rAIConditionTreeNode::STATE_TYPE result = rAIConditionTreeNode::STATE_TRUE;
+    if (mChildNum > 0) {
+        rAIConditionTree::OperationNode* pRes = static_cast<rAIConditionTree::OperationNode*>(mpResource);
+        u32 ope = pRes->getOperator();
+        cAIConditionTreeNode* pNodeL = mpChildList[0];
+        if (mChildNum == 1) {
+            result = compare(pNodeL, nullptr, ope);
+        } else {
+            for (u32 i = 1; i < mChildNum; i++) {
+                cAIConditionTreeNode* pNodeR = mpChildList[i];
+                if (compare(pNodeL, pNodeR, ope) == rAIConditionTreeNode::STATE_FALSE) {
+                    result = rAIConditionTreeNode::STATE_FALSE;
+                }
+                pNodeL = pNodeR;
+            }
+        }
+    }
+    mResult = result;
+    return true;
 }
 
 rAIConditionTreeNode::VALUE_TYPE cAIConditionTree::OperationWorkNode::getValueType() {
@@ -166,7 +216,6 @@ s32 cAIConditionTree::OperationWorkNode::getState() {
 }
 
 rAIConditionTreeNode::STATE_TYPE cAIConditionTree::OperationWorkNode::compare(cAIConditionTreeNode* pNodeL, cAIConditionTreeNode* pNodeR, u32 ope) {
-    // Approximate from the ELF
     switch (ope - 1u) {
         case 0:
         {
@@ -320,14 +369,136 @@ __attribute__((weak)) bool cAIConditionTree::OperationWorkNode::compareGreater(c
     return {};
 }
 
-__attribute__((weak)) bool cAIConditionTree::OperationWorkNode::compareBitOnAnd(cAIConditionTreeNode* pNodeL, cAIConditionTreeNode* pNodeR) {
-    DDON_STUB("cAIConditionTree::OperationWorkNode::compareBitOnAnd")
-    return {};
+bool cAIConditionTree::OperationWorkNode::compareBitOnAnd(cAIConditionTreeNode* pNodeL, cAIConditionTreeNode* pNodeR) {
+    if (pNodeL == nullptr || pNodeR == nullptr) {
+        return false;
+    }
+    switch (pNodeL->getValueType()) {
+    case rAIConditionTreeNode::VTYPE_S32:
+    case rAIConditionTreeNode::VTYPE_BITNO: {
+        s32 lparam = pNodeL->getS32();
+        s32 rparam = 0;
+        switch (pNodeR->getValueType()) {
+        case rAIConditionTreeNode::VTYPE_BOOL:
+            rparam = pNodeR->getBool() ? -1 : 0;
+            break;
+        case rAIConditionTreeNode::VTYPE_S32:
+        case rAIConditionTreeNode::VTYPE_BITNO:
+        case rAIConditionTreeNode::VTYPE_S64:
+            rparam = pNodeR->getS32();
+            break;
+        case rAIConditionTreeNode::VTYPE_F32:
+        case rAIConditionTreeNode::VTYPE_F64:
+            rparam = static_cast<s32>(pNodeR->getF32());
+            break;
+        case rAIConditionTreeNode::VTYPE_STATE:
+            rparam = (pNodeR->getState() == rAIConditionTreeNode::STATE_TRUE) ? -1 : 0;
+            break;
+        default:
+            return false;
+        }
+        if ((lparam & rparam) == rparam) {
+            return true;
+        }
+        break;
+    }
+    case rAIConditionTreeNode::VTYPE_S64: {
+        s64 lparam = pNodeL->getS64();
+        s64 rparam = 0;
+        switch (pNodeR->getValueType()) {
+        case rAIConditionTreeNode::VTYPE_BOOL:
+            rparam = pNodeR->getBool() ? -1 : 0;
+            break;
+        case rAIConditionTreeNode::VTYPE_S32:
+        case rAIConditionTreeNode::VTYPE_BITNO:
+        case rAIConditionTreeNode::VTYPE_S64:
+            rparam = pNodeR->getS64();
+            break;
+        case rAIConditionTreeNode::VTYPE_F32:
+        case rAIConditionTreeNode::VTYPE_F64:
+            rparam = static_cast<s64>(pNodeR->getF64());
+            break;
+        case rAIConditionTreeNode::VTYPE_STATE:
+            rparam = (pNodeR->getState() == rAIConditionTreeNode::STATE_TRUE) ? -1 : 0;
+            break;
+        default:
+            return false;
+        }
+        if ((lparam & rparam) == rparam) {
+            return true;
+        }
+        break;
+    }
+    default:
+        break;
+    }
+    return false;
 }
 
-__attribute__((weak)) bool cAIConditionTree::OperationWorkNode::compareBitOnOr(cAIConditionTreeNode* pNodeL, cAIConditionTreeNode* pNodeR) {
-    DDON_STUB("cAIConditionTree::OperationWorkNode::compareBitOnOr")
-    return {};
+bool cAIConditionTree::OperationWorkNode::compareBitOnOr(cAIConditionTreeNode* pNodeL, cAIConditionTreeNode* pNodeR) {
+    if (pNodeL == nullptr || pNodeR == nullptr) {
+        return false;
+    }
+    switch (pNodeL->getValueType()) {
+    case rAIConditionTreeNode::VTYPE_S32:
+    case rAIConditionTreeNode::VTYPE_BITNO: {
+        s32 lparam = pNodeL->getS32();
+        s32 rparam = 0;
+        switch (pNodeR->getValueType()) {
+        case rAIConditionTreeNode::VTYPE_BOOL:
+            rparam = pNodeR->getBool() ? -1 : 0;
+            break;
+        case rAIConditionTreeNode::VTYPE_S32:
+        case rAIConditionTreeNode::VTYPE_BITNO:
+        case rAIConditionTreeNode::VTYPE_S64:
+            rparam = pNodeR->getS32();
+            break;
+        case rAIConditionTreeNode::VTYPE_F32:
+        case rAIConditionTreeNode::VTYPE_F64:
+            rparam = static_cast<s32>(pNodeR->getF32());
+            break;
+        case rAIConditionTreeNode::VTYPE_STATE:
+            rparam = (pNodeR->getState() == rAIConditionTreeNode::STATE_TRUE) ? -1 : 0;
+            break;
+        default:
+            return false;
+        }
+        if ((lparam & rparam) != 0) {
+            return true;
+        }
+        break;
+    }
+    case rAIConditionTreeNode::VTYPE_S64: {
+        s64 lparam = pNodeL->getS64();
+        s64 rparam = 0;
+        switch (pNodeR->getValueType()) {
+        case rAIConditionTreeNode::VTYPE_BOOL:
+            rparam = pNodeR->getBool() ? -1 : 0;
+            break;
+        case rAIConditionTreeNode::VTYPE_S32:
+        case rAIConditionTreeNode::VTYPE_BITNO:
+        case rAIConditionTreeNode::VTYPE_S64:
+            rparam = pNodeR->getS64();
+            break;
+        case rAIConditionTreeNode::VTYPE_F32:
+        case rAIConditionTreeNode::VTYPE_F64:
+            rparam = static_cast<s64>(pNodeR->getF64());
+            break;
+        case rAIConditionTreeNode::VTYPE_STATE:
+            rparam = (pNodeR->getState() == rAIConditionTreeNode::STATE_TRUE) ? -1 : 0;
+            break;
+        default:
+            return false;
+        }
+        if ((lparam & rparam) != 0) {
+            return true;
+        }
+        break;
+    }
+    default:
+        break;
+    }
+    return false;
 }
 
 __attribute__((weak)) bool cAIConditionTree::OperationWorkNode::compareAnd(cAIConditionTreeNode* pNodeL, cAIConditionTreeNode* pNodeR) {
@@ -339,10 +510,6 @@ __attribute__((weak)) bool cAIConditionTree::OperationWorkNode::compareOr(cAICon
     DDON_STUB("cAIConditionTree::OperationWorkNode::compareOr")
     return {};
 }
-
-inline cAIConditionTree::OperationWorkNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cAIConditionTree::OperationWorkNode::MyDTI cAIConditionTree::OperationWorkNode::DTI("cAIConditionTree::OperationWorkNode", &::cAIConditionTreeNode::DTI, 40ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* cAIConditionTree::OperationWorkNode::MyDTI::newInstance() const {
     DDON_STUB("cAIConditionTree::OperationWorkNode::MyDTI::newInstance")
@@ -434,10 +601,6 @@ s32 cAIConditionTree::ConstWorkNode::getState() {
     }
 }
 
-inline cAIConditionTree::ConstWorkNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cAIConditionTree::ConstWorkNode::MyDTI cAIConditionTree::ConstWorkNode::DTI("cAIConditionTree::ConstWorkNode", &::cAIConditionTreeNode::DTI, 32ul, 0u, 0u);
-
 __attribute__((weak)) MtObject* cAIConditionTree::ConstWorkNode::MyDTI::newInstance() const {
     DDON_STUB("cAIConditionTree::ConstWorkNode::MyDTI::newInstance")
     return nullptr;
@@ -452,7 +615,7 @@ cAIConditionTree::ConstEnumWorkNode::~ConstEnumWorkNode() {
     /* stub */
 }
 
-__attribute__((weak)) void cAIConditionTree::ConstEnumWorkNode::setup() {
+void cAIConditionTree::ConstEnumWorkNode::setup() {
     rAIConditionTree::ConstEnumNode* pRes = static_cast<rAIConditionTree::ConstEnumNode*>(mpResource);
     if (pRes != nullptr) {
         alignas(nAI::EnumProp) unsigned char t1[sizeof(nAI::EnumProp)];
@@ -484,10 +647,6 @@ s32 cAIConditionTree::ConstEnumWorkNode::getS32() {
     return mValue;
 }
 
-inline cAIConditionTree::ConstEnumWorkNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cAIConditionTree::ConstEnumWorkNode::MyDTI cAIConditionTree::ConstEnumWorkNode::DTI("cAIConditionTree::ConstEnumWorkNode", &::cAIConditionTreeNode::DTI, 40ul, 0u, 0u);
-
 __attribute__((weak)) MtObject* cAIConditionTree::ConstEnumWorkNode::MyDTI::newInstance() const {
     DDON_STUB("cAIConditionTree::ConstEnumWorkNode::MyDTI::newInstance")
     return nullptr;
@@ -502,7 +661,7 @@ __attribute__((noinline)) cAIConditionTree::VariableWorkNode::~VariableWorkNode(
     /* stub */
 }
 
-__attribute__((weak)) void cAIConditionTree::VariableWorkNode::setup() {
+void cAIConditionTree::VariableWorkNode::setup() {
     rAIConditionTree::VariableNode* pRes = static_cast<rAIConditionTree::VariableNode*>(mpResource);
     if (pRes != nullptr) {
         if (*reinterpret_cast<bool*>(reinterpret_cast<char*>(pRes) + 0x88)) {
@@ -535,7 +694,8 @@ bool cAIConditionTree::VariableWorkNode::getBool() {
 
 s32 cAIConditionTree::VariableWorkNode::getS32() {
     // Approximate from the ELF
-    if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mpResource) + 96)) == 0) {
+    rAIConditionTree::VariableNode* pRes = static_cast<rAIConditionTree::VariableNode*>(mpResource);
+    if (!pRes->mIsBitNo) {
         return mS32;
     } else {
         return static_cast<s32>(static_cast<unsigned int>(1ul << static_cast<unsigned long>(static_cast<unsigned char>(mS32) & 31)));
@@ -543,8 +703,8 @@ s32 cAIConditionTree::VariableWorkNode::getS32() {
 }
 
 s64 cAIConditionTree::VariableWorkNode::getS64() {
-    // Approximate from the ELF
-    if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mpResource) + 96)) == 0) {
+    rAIConditionTree::VariableNode* pRes = static_cast<rAIConditionTree::VariableNode*>(mpResource);
+    if (!pRes->mIsBitNo) {
         return mS64;
     } else {
         return static_cast<s64>(1ul << static_cast<unsigned long>(static_cast<unsigned char>(mS64) & 63));
@@ -563,23 +723,38 @@ s32 cAIConditionTree::VariableWorkNode::getBitNo() {
     return mS32;
 }
 
-__attribute__((weak)) MT_CTSTR cAIConditionTree::VariableWorkNode::getString() {
-    DDON_STUB("cAIConditionTree::VariableWorkNode::getString")
-    return {};
+MT_CTSTR cAIConditionTree::VariableWorkNode::getString() {
+    return mString.ptr();
 }
 
 s32 cAIConditionTree::VariableWorkNode::getState() {
     return mS32;
 }
 
-__attribute__((weak)) bool cAIConditionTree::VariableWorkNode::getVariableProperty(MtProperty& prop, const rAIConditionTree::VariableNode::VariableInfo& val, cAIConditionTree* pOwner) {
-    DDON_STUB("cAIConditionTree::VariableWorkNode::getVariableProperty")
-    return {};
+bool cAIConditionTree::VariableWorkNode::getVariableProperty(MtProperty& prop, const rAIConditionTree::VariableNode::VariableInfo& val, cAIConditionTree* pOwner) {
+    if (val.mIsSingletonOwner) {
+        if (cAISvUserProcess::getInstance(nullptr) == nullptr) {
+            return false;
+        }
+        cAISvUserProcess::UserObjectInfo* pInfo = cAISvUserProcess::getInstance(nullptr)->searchUserObjectInfo(val.mOwnerName.ptr());
+        if (pInfo == nullptr) {
+            return false;
+        }
+        if (!pInfo->isSingleton()) {
+            return false;
+        }
+        MtProperty* pp = pInfo->getObjectProperty().find(val.mPropertyName.ptr());
+        if (pp != nullptr) {
+            prop = *pp;
+        }
+    } else {
+        MtProperty* pp = pOwner->getReferenceObjectProperty().find(val.mPropertyName.ptr());
+        if (pp != nullptr) {
+            prop = *pp;
+        }
+    }
+    return true;
 }
-
-inline cAIConditionTree::VariableWorkNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cAIConditionTree::VariableWorkNode::MyDTI cAIConditionTree::VariableWorkNode::DTI("cAIConditionTree::VariableWorkNode", &::cAIConditionTreeNode::DTI, 192ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* cAIConditionTree::VariableWorkNode::MyDTI::newInstance() const {
     DDON_STUB("cAIConditionTree::VariableWorkNode::MyDTI::newInstance")
@@ -591,90 +766,24 @@ const MtDTI& cAIConditionTreeNode::getDTI() const {
 }
 
 cAIConditionTreeNode::~cAIConditionTreeNode() {
-    // Approximate from the ELF
-    if (mpChildList != nullptr) {
-        if (mChildNum != 0) {
-            u32 v0_0 = mChildNum;
-            cAIConditionTreeNode* * v0_1 = mpChildList;
-            for (unsigned int i0_3 = 1;;) {
-                if (v0_1 != nullptr) {
-                    if (v0_1[i0_3 - 1u] != nullptr) {
-                        delete v0_1[i0_3 - 1u];
-                        mpChildList[i0_3 - 1u] = nullptr;
-                        if (i0_3 >= mChildNum) {
-                            break;
-                        }
-                        v0_0 = mChildNum;
-                    } else {
-                        if (i0_3 >= v0_0) {
-                            break;
-                        }
-                    }
-                } else {
-                    if (i0_3 >= v0_0) {
-                        break;
-                    }
-                }
-                v0_1 = mpChildList;
-                i0_3 += 1u;
-            }
-        }
-        MtMemoryAllocator::getAllocator(cAIConditionTreeNode::DTI)->memFree(static_cast<void*>(mpChildList));
-    }
-    mChildNum = 0;
-    mpChildList = nullptr;
+    destroyChildList();
 }
 
 bool cAIConditionTreeNode::createChildList(u32 num) {
-    // Approximate from the ELF
-    if (mpChildList != nullptr) {
-        if (mChildNum != 0) {
-            u32 v0_0 = mChildNum;
-            cAIConditionTreeNode* * v0_1 = mpChildList;
-            for (unsigned int i0_3 = 1;;) {
-                if (v0_1 != nullptr) {
-                    if (v0_1[i0_3 - 1u] != nullptr) {
-                        delete v0_1[i0_3 - 1u];
-                        mpChildList[i0_3 - 1u] = nullptr;
-                        if (i0_3 >= mChildNum) {
-                            break;
-                        }
-                        v0_0 = mChildNum;
-                    } else {
-                        if (i0_3 >= v0_0) {
-                            break;
-                        }
-                    }
-                } else {
-                    if (i0_3 >= v0_0) {
-                        break;
-                    }
-                }
-                v0_1 = mpChildList;
-                i0_3 += 1u;
-            }
-        }
-        MtMemoryAllocator::getAllocator(cAIConditionTreeNode::DTI)->memFree(static_cast<void*>(mpChildList));
-    }
-    mChildNum = 0;
-    mpChildList = nullptr;
+    destroyChildList();
     if (num != 0) {
-        void* t0 = MtMemoryAllocator::getAllocator(cAIConditionTreeNode::DTI)->memAlloc(static_cast<size_t>(num) * 8, 16u);
-        if ((mpChildList = static_cast<cAIConditionTreeNode* *>(t0)) != nullptr) {
-            mChildNum = num;
-            memset(t0, 0, static_cast<size_t>(num) * 8);
-            return true;
-        } else {
+        mpChildList = static_cast<cAIConditionTreeNode**>(getAllocator()->memAlloc(sizeof(cAIConditionTreeNode*) * num, 16u));
+        if (mpChildList == nullptr) {
             return false;
         }
-    } else {
-        return true;
+        mChildNum = num;
+        memset(mpChildList, 0, sizeof(cAIConditionTreeNode*) * num);
     }
+    return true;
 }
 
-__attribute__((weak)) bool cAIConditionTreeNode::operate(cAIConditionTree* pOwner) {
-    DDON_STUB("cAIConditionTreeNode::operate")
-    return {};
+bool cAIConditionTreeNode::operate(cAIConditionTree* pOwner) {
+    return operateChild(pOwner);
 }
 
 rAIConditionTreeNode::VALUE_TYPE cAIConditionTreeNode::getValueType() {
@@ -713,11 +822,73 @@ s32 cAIConditionTreeNode::getState() {
     return 0;
 }
 
+MtObject* cAIConditionTreeNode::MyDTI::newInstance() const {
+    return new (16u) cAIConditionTreeNode;
+}
+
 inline cAIConditionTreeNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cAIConditionTreeNode::MyDTI cAIConditionTreeNode::DTI("cAIConditionTreeNode", &::cAIObject::DTI, 32ul, 0u, 0u);
 
-MtObject* cAIConditionTreeNode::MyDTI::newInstance() const {
-    return new (16u) cAIConditionTreeNode;
+inline cAIConditionTree::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cAIConditionTree::MyDTI cAIConditionTree::DTI("cAIConditionTree", &::cAIObject::DTI, 112ul, 0u, 0u);
+
+inline cAIConditionTree::TreeInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cAIConditionTree::TreeInfo::MyDTI cAIConditionTree::TreeInfo::DTI("cAIConditionTree::TreeInfo", &::cAIObject::DTI, 40ul, 0u, 0u);
+
+inline cAIConditionTree::OperationWorkNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cAIConditionTree::OperationWorkNode::MyDTI cAIConditionTree::OperationWorkNode::DTI("cAIConditionTree::OperationWorkNode", &::cAIConditionTreeNode::DTI, 40ul, 0u, 0u);
+
+inline cAIConditionTree::ConstWorkNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cAIConditionTree::ConstWorkNode::MyDTI cAIConditionTree::ConstWorkNode::DTI("cAIConditionTree::ConstWorkNode", &::cAIConditionTreeNode::DTI, 32ul, 0u, 0u);
+
+inline cAIConditionTree::ConstEnumWorkNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cAIConditionTree::ConstEnumWorkNode::MyDTI cAIConditionTree::ConstEnumWorkNode::DTI("cAIConditionTree::ConstEnumWorkNode", &::cAIConditionTreeNode::DTI, 40ul, 0u, 0u);
+
+inline cAIConditionTree::VariableWorkNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cAIConditionTree::VariableWorkNode::MyDTI cAIConditionTree::VariableWorkNode::DTI("cAIConditionTree::VariableWorkNode", &::cAIConditionTreeNode::DTI, 192ul, 0u, 0u);
+
+inline void* cAIConditionTree::operator new(size_t sz, u32 align) {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::cAIConditionTree::DTI)->memAlloc(sz, align, ::cAIConditionTree::DTI.getID());
+}
+
+inline void cAIConditionTree::TreeInfo::operator delete[](void* p_addr) {
+    // unproven
+    ::MtMemoryAllocator::getAllocator(::cAIConditionTree::TreeInfo::DTI)->memFree(p_addr);
+}
+
+inline void cAIConditionTreeNode::destroyChildList() {
+    // unproven
+    if (mpChildList != nullptr) {
+        for (u32 i = 0; i < mChildNum; i++) {
+            if (mpChildList != nullptr && mpChildList[i] != nullptr) {
+                delete mpChildList[i];
+                mpChildList[i] = nullptr;
+            }
+        }
+        getAllocator()->memFree(mpChildList);
+    }
+    mChildNum = 0;
+    mpChildList = nullptr;
+}
+
+inline bool cAIConditionTreeNode::operateChild(cAIConditionTree* pOwner) {
+    if (mpChildList != nullptr) {
+        for (u32 i = 0; i < mChildNum; i++) {
+            if (mpChildList[i] != nullptr) {
+                if (!mpChildList[i]->operate(pOwner)) {
+                    return false;
+                }
+            }
+        }
+    }
+    return true;
 }
 

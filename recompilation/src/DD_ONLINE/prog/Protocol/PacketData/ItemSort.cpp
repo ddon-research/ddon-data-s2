@@ -18,7 +18,7 @@ void* CDataItemSort::operator new(size_t sz, u32 align) {
     return CDataItemSort::getAllocator()->memAlloc(sz, align, CDataItemSort::DTI.getID());
 }
 
-__attribute__((weak)) void CDataItemSort::operator delete(void* p_addr) {
+void CDataItemSort::operator delete(void* p_addr) {
     CDataItemSort::getAllocator()->memFree(p_addr);
 }
 

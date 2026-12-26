@@ -18,7 +18,7 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) void uGeometry3::usage() {
+void uGeometry3::usage() {
 }
 
 const MtDTI& uGeometry3::getDTI() const {
@@ -50,9 +50,46 @@ void uGeometry3::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "RestoreGeometry", static_cast<MT_MFUNC>(&::uGeometry3::restoreGeometryFromResource), 10u);
 }
 
-__attribute__((weak)) void uGeometry3::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    DDON_STUB("uGeometry3::applyWorldOffset")
-    /* stub */
+void uGeometry3::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    if (mGeometryGroup.getAttachModel() != nullptr) {
+        return;
+    }
+    rGeometry3* pResourceGeometry = mpRGeometry;
+    nCollision::cGeometryJointGroup& MyGroup = mGeometryGroup;
+    const u32 MyGeometryNum = MyGroup.getGeometryNum();
+    if (pResourceGeometry != nullptr && absolute_offset.x == MtVector3::Zero.x && absolute_offset.y == MtVector3::Zero.y &&
+        absolute_offset.z == MtVector3::Zero.z && absolute_offset.pad_ == MtVector3::Zero.pad_) {
+        const nCollision::cGeometryJointGroup* pResourceGroup =
+            mFlgUseGroupID ? pResourceGeometry->getGeometryGroupFromID(mUseGroupID) : pResourceGeometry->getGeometryGroupFromIndex(mUseGroupIndex);
+        if (pResourceGroup == nullptr) {
+            return;
+        }
+        const u32 ResourceGeometryNum = pResourceGroup->getGeometryNum();
+        const u32 LoopNum = (ResourceGeometryNum < MyGeometryNum) ? ResourceGeometryNum : MyGeometryNum;
+        for (u32 i = 0; i < LoopNum; i++) {
+            MtGeomConvex* pMyConvex = MyGroup.getGeometryConst(i);
+            if (pMyConvex == nullptr) {
+                continue;
+            }
+            const MtGeomConvex* pResourceConvex = pResourceGroup->getGeometryConst(i);
+            if (pResourceConvex == nullptr) {
+                continue;
+            }
+            if (pMyConvex->getType() != pResourceConvex->getType()) {
+                continue;
+            }
+            pMyConvex->copy(*pResourceConvex);
+            pMyConvex->addPos(absolute_offset);
+        }
+    } else {
+        for (u32 i = 0; i < MyGeometryNum; i++) {
+            MtGeomConvex* pMyConvex = MyGroup.getGeometryConst(i);
+            if (pMyConvex == nullptr) {
+                continue;
+            }
+            pMyConvex->addPos(offset);
+        }
+    }
 }
 
 MT_CTSTR uGeometry3::getName() {
@@ -68,13 +105,13 @@ void uGeometry3::move() {
     setGeometryToColliderNode(mpColliderNode);
 }
 
-__attribute__((weak)) void uGeometry3::sync() {
+void uGeometry3::sync() {
 }
 
-__attribute__((weak)) void uGeometry3::moveAfter() {
+void uGeometry3::moveAfter() {
 }
 
-__attribute__((weak)) void uGeometry3::draw(cDraw* pdraw) {
+void uGeometry3::draw(cDraw* pdraw) {
 }
 
 void uGeometry3::registAttachModel(uModel* pAttachModel) {
@@ -85,8 +122,7 @@ uModel* uGeometry3::getAttachModel() const {
     return static_cast<const nCollision::cGeometryJointGroup&>(mGeometryGroup).getAttachModel();
 }
 
-__attribute__((weak)) bool uGeometry3::loadResource(rGeometry3* pRGeometry) {
-    // Approximate from the ELF
+bool uGeometry3::loadResource(rGeometry3* pRGeometry) {
     if (pRGeometry != mpRGeometry) {
         if (mpRGeometry != nullptr) {
             mpRGeometry->release();
@@ -154,7 +190,6 @@ u32 uGeometry3::getUseGroupID() const {
 }
 
 void uGeometry3::setUseGroupID(u32 NewTargetGroupID) {
-    // Approximate from the ELF
     if (mUseGroupID == NewTargetGroupID) {
         return;
     }
@@ -185,7 +220,6 @@ u32 uGeometry3::getUseGroupIndex() const {
 }
 
 void uGeometry3::setUseGroupIndex(u32 NewGroupIndex) {
-    // Approximate from the ELF
     if (mUseGroupIndex == NewGroupIndex) {
         return;
     }
@@ -211,7 +245,7 @@ void uGeometry3::setUseGroupIndex(u32 NewGroupIndex) {
     mGeometryGroup.setAttachModel(t1);
 }
 
-__attribute__((weak)) void uGeometry3::setGeometryToColliderNode(sCollision::Node* pTargetNode) {
+void uGeometry3::setGeometryToColliderNode(sCollision::Node* pTargetNode) {
     // Approximate from the ELF
     if (pTargetNode == nullptr) {
         return;
@@ -278,8 +312,17 @@ inline uGeometry3::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32
 
 uGeometry3::MyDTI uGeometry3::DTI("uGeometry3", &::cUnit::DTI, 304ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGeometry3::MyDTI::newInstance() const {
-    DDON_STUB("uGeometry3::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGeometry3::MyDTI::newInstance() const {
+    // workaround
+    return new (MtMemoryAllocator::getAllocator(uGeometry3::DTI)->memAlloc(sizeof(uGeometry3), 16u, uGeometry3::DTI.getID())) uGeometry3;
+}
+
+inline uGeometry3::uGeometry3() : mGeometryGroup(&nCollision::cGeometryJoint::DTI) {
+    mpRGeometry = nullptr;
+    mpColliderNode = nullptr;
+    mFlgUseGroupID = true;
+    mUseGroupID = -1;
+    mUseGroupIndex = -1;
+    mUserPtrUseMode = USER_PTR_DEFAULT;
 }
 

@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <math.h>
+#include <system_error>
 #include <ymath.h>
 #include "cCameraGameMot.h"
 #include "../../MT/MtAllocator.h"
@@ -18,6 +19,9 @@
 #include "../../generated/shared/nCameraGame.h"
 #include "../../generated/shared/nDDOMath.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/rCameraList.h"
 #include "rCameraParamList.h"
 #include "../../XFramework/sCamera.h"
@@ -61,11 +65,7 @@ void cCamExParamMot::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mOptionFlag", &mOptionFlag, 0u, 0u);
 }
 
-cCamExParamMot::~cCamExParamMot() {
-    // Approximate from the ELF
-}
-
-__attribute__((weak)) cCamImpBase* cCamExParamMot::createCamImpInstance(uCameraGame* pCamera) const {
+cCamImpBase* cCamExParamMot::createCamImpInstance(uCameraGame* pCamera) const {
     // workaround
     cCamImpBase* pImp = new (::MtMemoryAllocator::getAllocator(::cCamImpMot::DTI)->memAlloc(sizeof(cCamImpMot), 16u, ::cCamImpMot::DTI.getID())) cCamImpMot();
     // workaround
@@ -75,9 +75,12 @@ __attribute__((weak)) cCamImpBase* cCamExParamMot::createCamImpInstance(uCameraG
     return pImp;
 }
 
-__attribute__((weak)) void cCamExParamMot::copy(const cCamExParam* pParam) {
-    DDON_STUB("cCamExParamMot::copy")
-    /* stub */
+void cCamExParamMot::copy(const cCamExParam* pParam) {
+    this->cCamExParam::copy(pParam);
+    const cCamExParamMot* pParamMot = static_cast<const cCamExParamMot*>(pParam);
+    mCutNo = pParamMot->mCutNo;
+    mStartFrame = pParamMot->mStartFrame;
+    mOptionFlag = pParamMot->mOptionFlag;
 }
 
 inline cCamExParamMot::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -90,8 +93,6 @@ __attribute__((weak)) MtObject* cCamExParamMot::MyDTI::newInstance() const {
 }
 
 cCamImpMotTar::~cCamImpMotTar() {
-    DDON_STUB("cCamImpMotTar::~cCamImpMotTar")
-    /* stub */
 }
 
 const MtDTI& cCamImpMot::getDTI() const {
@@ -101,14 +102,38 @@ const MtDTI& cCamImpMot::getDTI() const {
 cCamImpMot::~cCamImpMot() {
 }
 
-__attribute__((weak)) void cCamImpMot::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    DDON_STUB("cCamImpMot::applyWorldOffset")
-    /* stub */
+void cCamImpMot::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    mInitMat.m[3] += MtVector4(offset, 0.0f);
 }
 
-__attribute__((weak)) void cCamImpMot::updateInitMat(bool isRotate) {
-    DDON_STUB("cCamImpMot::updateInitMat")
-    /* stub */
+void cCamImpMot::updateInitMat(bool isRotate) {
+        const uCoord* pTarget = getCameraTarget();
+        if (pTarget != nullptr) {
+            if (mpParamMot->mOptionFlag & cCamExParamMot::OP_CAM2TARGET_BASE) {
+                if (isRotate) {
+                    MtVector3 vec = mpC->getCameraPos() - pTarget->getWorldPos();
+                    vec.y = 0.0f;
+                    if (vec.lengthSq() <= FLT_EPSILON) {
+                        vec = pTarget->getWorldMatrix(-1).m[2];
+                    } else {
+                        vec = vec.normalize();
+                    }
+                    if (!nDDOMath::calcRotateVectorZY(mInitMat, vec, MtVector3::AxisY, MtVector3::AxisX, pTarget->getWorldPos())) {
+                        mInitMat = pTarget->getWorldMatrix(-1);
+                    }
+                } else {
+                    mInitMat.m[3] = MtVector4(pTarget->getWorldPos(), 1.0f);
+                }
+            } else {
+                if (isRotate) {
+                    mInitMat = pTarget->getWorldMatrix(-1);
+                } else {
+                    mInitMat.m[3] = MtVector4(pTarget->getWorldPos(), 1.0f);
+                }
+            }
+        } else {
+            mInitMat = MtMatrix::Identity;
+        }
 }
 
 __attribute__((weak)) void cCamImpMot::initSub(MtVector3& cameraPos, MtVector3& targetPos, f32& angX, f32& angY) {
@@ -116,16 +141,61 @@ __attribute__((weak)) void cCamImpMot::initSub(MtVector3& cameraPos, MtVector3& 
     /* stub */
 }
 
-__attribute__((weak)) void cCamImpMot::ctrlSub(MtVector3& idealCam, MtVector3& idealTar, f32& angX, f32& angY) {
+void cCamImpMot::ctrlSub(MtVector3& idealCam, MtVector3& idealTar, f32& angX, f32& angY) {
 }
 
-__attribute__((weak)) void cCamImpMot::moveSub(MtVector3& idealCam, MtVector3& idealTar, f32& angX, f32& angY) {
-    DDON_STUB("cCamImpMot::moveSub")
-    /* stub */
+void cCamImpMot::moveSub(MtVector3& idealCam, MtVector3& idealTar, f32& angX, f32& angY) {
+        if (!static_cast<sCameraExt*>(sCamera::getInstance())->gcfCk(sCameraExt::GCF_PAUSE)) {
+            f32 workRate = mpC->getCameraWorkRate();
+            mMotCamera.setDeltaTime(workRate);
+            mMotCamera.move();
+        } else {
+            static_cast<sCameraExt*>(sCamera::getInstance())->gcfOff(sCameraExt::GCF_PAUSE);
+        }
+        if (mpParamMot->mCameraTarget == nCameraGame::TARGET_TYPE_WORLD) {
+            idealCam = mMotCamera.getCameraPos() + sWorldOffset::getInstance()->getWorldAbsoluteOffset();
+            idealTar = mMotCamera.getTargetPos() + sWorldOffset::getInstance()->getWorldAbsoluteOffset();
+        } else {
+            idealCam = mMotCamera.getCameraPos();
+            idealTar = mMotCamera.getTargetPos();
+        }
+        bool isStayInit = (mpParamMot->mOptionFlag & cCamExParamMot::OP_STAY_INIT) != 0;
+        if (isStayInit) {
+            if (mpC->isInter() && (mpParamMot->mOptionFlag & cCamExParamMot::OP_FOLLOW_INTER)) {
+                updateInitMat(false);
+            }
+            MtVector3 cameraUp = MtVector3::AxisY;
+            idealCam = idealCam.transform(mInitMat);
+            idealTar = idealTar.transform(mInitMat);
+            cameraUp = cameraUp.transform(mInitMat);
+        } else {
+            const uCoord* pTarget = getCameraTarget();
+            MtVector3 cameraUp = MtVector3::AxisY;
+            if (pTarget != nullptr) {
+                idealCam = idealCam.transform(pTarget->getWorldMatrix(-1));
+                idealTar = idealTar.transform(pTarget->getWorldMatrix(-1));
+                cameraUp = cameraUp.transform(pTarget->getWorldMatrix(-1));
+            }
+        }
+        idealCam += mAdjVecCam;
+        idealTar += mAdjVecTar;
+        mpC->setRoll(mMotCamera.getRoll());
+        f32 fov = mMotCamera.getFov();
+        if (mMotCamera.getCameraList() != nullptr) {
+            const rCameraList::CAMERA_INFO* pCameraInfo = mMotCamera.getCameraList()->getCameraInfo(mpParamMot->mCutNo);
+            if (pCameraInfo != nullptr && pCameraInfo->fovtype == 1) {
+                fov = atan(tan(fov * 0.017453294f * 0.5f) * sCameraExt::CINESCO_SCREEN_RECT_V_RATIO) * 57.295776f * 2.0f;
+            }
+        }
+        mpC->setFov(fov);
+        if (mpParamMot->mOptionFlag & cCamExParamMot::OP_END_MOTION) {
+            if (mMotCamera.getFrame() >= mMotCamera.getFrameMax() - 1.0f) {
+                mIsActEnd = true;
+            }
+        }
 }
 
 void cCamImpMot::interporateSub(MtVector3& cameraPos, MtVector3& targetPos) {
-    // Approximate from the ELF
     uCameraGame* t0 = mpC;
     cameraPos = t0->mIdealPosCam;
     targetPos = t0->mIdealPosTar;
@@ -135,7 +205,7 @@ void cCamImpMot::adjustSub(MtVector3& cameraPos, MtVector3& targetPos, MtVector3
     mpC->dodgeScroll();
 }
 
-__attribute__((weak)) void cCamImpMot::finalSub() {
+void cCamImpMot::finalSub() {
 }
 
 nCameraGame::CAMERA_TYPE cCamImpMot::getType() const {
@@ -147,7 +217,6 @@ inline cCamImpMot::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32
 cCamImpMot::MyDTI cCamImpMot::DTI("cCamImpMot", &::cCamImpBase::DTI, 704ul, 0u, 0u);
 
 MtObject* cCamImpMot::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cCamImpMot;
 }
 
@@ -166,7 +235,7 @@ __attribute__((weak)) void cCamImpMotTar::initSub(MtVector3& cameraPos, MtVector
     /* stub */
 }
 
-__attribute__((weak)) void cCamImpMotTar::ctrlSub(MtVector3& idealCam, MtVector3& idealTar, f32& angX, f32& angY) {
+void cCamImpMotTar::ctrlSub(MtVector3& idealCam, MtVector3& idealTar, f32& angX, f32& angY) {
 }
 
 __attribute__((weak)) void cCamImpMotTar::moveSub(MtVector3& idealCam, MtVector3& idealTar, f32& angX, f32& angY) {
@@ -175,7 +244,6 @@ __attribute__((weak)) void cCamImpMotTar::moveSub(MtVector3& idealCam, MtVector3
 }
 
 void cCamImpMotTar::interporateSub(MtVector3& cameraPos, MtVector3& targetPos) {
-    // Approximate from the ELF
     uCameraGame* t0 = mpC;
     cameraPos = t0->mIdealPosCam;
     targetPos = t0->mIdealPosTar;
@@ -185,7 +253,7 @@ void cCamImpMotTar::adjustSub(MtVector3& cameraPos, MtVector3& targetPos, MtVect
     mpC->dodgeScroll();
 }
 
-__attribute__((weak)) void cCamImpMotTar::finalSub() {
+void cCamImpMotTar::finalSub() {
 }
 
 nCameraGame::CAMERA_TYPE cCamImpMotTar::getType() const {
@@ -197,7 +265,6 @@ inline cCamImpMotTar::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 cCamImpMotTar::MyDTI cCamImpMotTar::DTI("cCamImpMotTar", &::cCamImpMot::DTI, 832ul, 0u, 0u);
 
 MtObject* cCamImpMotTar::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cCamImpMotTar;
 }
 

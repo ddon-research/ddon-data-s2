@@ -185,6 +185,7 @@ public:
 
 class uGUICaplinkTopMenu : public uGUIBase
 {
+    friend class uGUICaplinkTrophyList;
     friend class uGUICaplinkTrophyTop;
 public:
     enum

@@ -10,6 +10,8 @@
 // Forward declarations
 class MtAllocator;
 class MtDTI;
+class sMain;
+namespace via { namespace module { namespace http_patch { class ResultBase; } } }
 
 // Declarations
 class MtPerformance;
@@ -30,6 +32,8 @@ using u32 = unsigned int;
 
 class MtPerformanceCounter : public MtObject
 {
+    friend class MtPerformance;
+    friend class sMain;
 public:
     class MyDTI;
     struct PerfTime;
@@ -91,6 +95,7 @@ private:
 
 class MtPerformanceTimer : public MtObject
 {
+    friend class via::module::http_patch::ResultBase;
 public:
     class MyDTI;
     struct PerfTime;
@@ -148,6 +153,7 @@ public:
 
 class MtPerformance : public MtObject
 {
+    friend class sMain;
 public:
     class MyDTI;
     struct PerfTime;
@@ -236,6 +242,86 @@ inline void* MtPerformanceTimer::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "MtAllocator.h"
 #include "MtMemoryAllocator.h"
+
+#include <kernel.h>
+inline f64 MtPerformance::getAppTime() const {
+    // unproven
+    return mPerfTime.app_time;
+}
+
+inline const MtPerformanceCounter& MtPerformance::getPerformanceCounter() const {
+    return mPerfCtr;
+}
+
+inline const MtPerformance::PerfInfo& MtPerformance::getPerformanceInfo() const {
+    return mPerfInfo;
+}
+
+inline void MtPerformance::initialize(bool auto_start) {
+    updateInfo(&mPerfInfo);
+    mPerfCtr.initialize(false);
+    mPerfTime.last_time = static_cast<f64>(mPerfCtr.getLastTicks()) * mPerfInfo.secs_per_tick;
+    mPerfTime.app_time = mPerfTime.last_time;
+    mPerfTime.app_d_time = 0.0f;
+    if (auto_start) {
+        start();
+    }
+}
+
+inline void MtPerformance::measurePerf(MtPerformance::PerfTime* p_perf) {
+    // unproven
+    p_perf->app_d_time = static_cast<f32>(p_perf->last_time - p_perf->app_time);
+    p_perf->app_time = p_perf->last_time;
+}
+
+inline void MtPerformance::sample(bool update_info) {
+    if (update_info) {
+        updateInfo(&mPerfInfo);
+    }
+    mPerfCtr.sample();
+    mPerfTime.last_time = static_cast<f64>(mPerfCtr.getLastTicks()) * mPerfInfo.secs_per_tick;
+    measurePerf(&mPerfTime);
+}
+
+inline void MtPerformance::updateInfo(MtPerformance::PerfInfo* p_info) {
+    // unproven
+    p_info->ticks_per_sec = MtPerformanceCounter::getFrequency();
+    p_info->secs_per_tick = 1.0 / static_cast<f64>(p_info->ticks_per_sec);
+}
+
+inline s64 MtPerformanceCounter::getLastTicks() const {
+    return mPerfTime.last_ticks;
+}
+
+inline void MtPerformanceCounter::initialize(bool auto_start) {
+    mPerfTime.last_ticks = getCurrent();
+    mPerfTime.app_ticks = mPerfTime.last_ticks;
+    mPerfTime.app_d_ticks = 0;
+    mStartTicks = 0;
+    mEndTicks = 0;
+    if (auto_start) {
+        start();
+    }
+}
+
+inline void MtPerformanceCounter::measurePerf(MtPerformanceCounter::PerfTime* p_perf) {
+    // unproven
+    p_perf->app_d_ticks = static_cast<s32>(p_perf->last_ticks - p_perf->app_ticks);
+    p_perf->app_ticks = p_perf->last_ticks;
+}
+
+inline void MtPerformanceCounter::sample() {
+    mPerfTime.last_ticks = getCurrent();
+    measurePerf(&mPerfTime);
+}
+
+inline MtPerformanceTimer::MtPerformanceTimer() {
+    // unproven
+}
+
+inline u32 MtPerformanceTimer::getAppTime() const {
+    return mPerfTime.app_ticks;
+}
 
 inline void* MtPerformance::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::MtPerformance::DTI)->memAlloc(sz, align, ::MtPerformance::DTI.::MtDTI::mID);

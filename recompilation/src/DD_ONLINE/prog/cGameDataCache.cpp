@@ -1,10 +1,14 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "cGameDataCache.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtObject.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "sFlag.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)

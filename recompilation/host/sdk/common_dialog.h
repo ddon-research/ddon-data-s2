@@ -1,9 +1,18 @@
-// The host stand-in for a PS4 SDK header that a unit includes and calls
-// nothing from: a stub's unit includes the SDK headers of the imports its
-// code calls, so a writer can call them, while the unit's own bodies call
-// none (each import a body calls is declared from its ELF symbol). The PS4
-// compile reads the SDK's own; the host needs only that the include
-// resolves. A unit that comes to call one of these imports fails to compile
-// on the host, and the header then gets a stand-in of its own that declares
-// it, as `<net.h>` does.
+// The host stand-in for the PS4 SDK's `<common_dialog.h>`: only what the units
+// use (sCommonDialog, MtNetMediator), spelled as SDK 2.500's
+// `common_dialog/types.h` and `common_api.h` do (C linkage). The call has no
+// definition, so a program's link traps it by name.
 #pragma once
+
+#include <cstdint>
+
+typedef enum SceCommonDialogStatus {
+    SCE_COMMON_DIALOG_STATUS_NONE = 0,
+    SCE_COMMON_DIALOG_STATUS_INITIALIZED = 1,
+    SCE_COMMON_DIALOG_STATUS_RUNNING = 2,
+    SCE_COMMON_DIALOG_STATUS_FINISHED = 3
+} SceCommonDialogStatus;
+
+extern "C" {
+int32_t sceCommonDialogInitialize();
+}

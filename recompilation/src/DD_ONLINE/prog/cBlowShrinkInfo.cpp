@@ -14,7 +14,6 @@ const MtDTI& cBlowShrinkInfo::getDTI() const {
 }
 
 cBlowShrinkInfo::cBlowShrinkInfo() {
-    // Approximate from the ELF
     mIsActive = false;
     mEndurance = 0.0f;
     mEnduranceBaseMax = 100.0f;
@@ -30,7 +29,6 @@ cBlowShrinkInfo::cBlowShrinkInfo() {
 }
 
 void cBlowShrinkInfo::update(f32 deltaTime) {
-    // Approximate from the ELF
     if (!mIsTimerActive) {
         f32 t0 = mCureSpeed;
         f32 t1 = mCureSpeedRateResult;
@@ -115,20 +113,19 @@ void cBlowShrinkInfo::reCalcCureSpeedRate() {
     mCureSpeedRateResult = mCureSpeedRate[2] * (mCureSpeedRate[0] * mCureSpeedRate[1]);
 }
 
-inline cBlowShrinkInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cBlowShrinkInfo::MyDTI cBlowShrinkInfo::DTI("cBlowShrinkInfo", &::cDurableInfoBase::DTI, 56ul, 0u, 0u);
-
 MtObject* cBlowShrinkInfo::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cBlowShrinkInfo;
+}
+
+MtObject* cDurableInfoBase::MyDTI::newInstance() const {
+    return nullptr;
 }
 
 inline cDurableInfoBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cDurableInfoBase::MyDTI cDurableInfoBase::DTI("cDurableInfoBase", &::MtObject::DTI, 8ul, 0u, 1u);
 
-MtObject* cDurableInfoBase::MyDTI::newInstance() const {
-    return nullptr;
-}
+inline cBlowShrinkInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cBlowShrinkInfo::MyDTI cBlowShrinkInfo::DTI("cBlowShrinkInfo", &::cDurableInfoBase::DTI, 56ul, 0u, 0u);
 

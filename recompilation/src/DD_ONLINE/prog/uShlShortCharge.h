@@ -103,6 +103,9 @@ inline cShlParamShortCharge::cShlParamShortCharge() {
     this->PysChargeRate = 1.0f;
 }
 
+inline cShlParamShortCharge::~cShlParamShortCharge() {
+}
+
 inline void* uShlShortCharge::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }

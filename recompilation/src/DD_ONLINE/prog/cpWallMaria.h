@@ -16,6 +16,7 @@ class MtObject;
 class MtSphere;
 class MtVector3;
 class rEmWeakSafe;
+class uCharacter;
 class uDDOModel;
 
 // Declarations
@@ -32,6 +33,7 @@ using u32 = unsigned int;
 
 class cpWallMaria : public cpComponent
 {
+    friend class uCharacter;
 public:
     class MyDTI;
 public:

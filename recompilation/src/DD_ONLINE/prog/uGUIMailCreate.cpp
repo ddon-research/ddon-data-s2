@@ -1,0 +1,534 @@
+// Reconstructed from the game's DWARF debug information.
+#include <new>
+#include <string.h>
+#include <system_error>
+#include "uGUIMailCreate.h"
+#include "Protocol/PacketData/Community.h"
+#include "../../MT/MtCollection.h"
+#include "../../MT/MtDTI.h"
+#include "../../MT/MtMath.h"
+#include "../../MT/MtObject.h"
+#include "../../MT/MtString.h"
+#include "cControl.h"
+#include "../../XFramework/cGUIInstance.h"
+#include "../../XFramework/cGUIObject.h"
+#include "cGUIUtility.h"
+#include "cMenuBase.h"
+#include "cMenuSupport.h"
+#include "../../XFramework/cResource.h"
+#include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "nMenu.h"
+#include "../../generated/shared/nSound.constants.h"
+#include "rArchiveListArray.h"
+#include "../../XFramework/rGUI.h"
+#include "../../XFramework/rGUIMessage.h"
+#include "../../XFramework/sGUI.h"
+#include "sGUIExt.h"
+#include "sMenu.h"
+#include "uGUIBase.h"
+#include "uGUIsMenuBase.h"
+#ifndef DDON_STUB
+#define DDON_STUB(name)
+#endif
+
+const MtDTI& uGUIMailCreate::getDTI() const {
+    return uGUIMailCreate::DTI;
+}
+
+uGUIMailCreate::uGUIMailCreate() : uGUIsMenuBase(0u, false) {
+    mProc = PROC_MAIN;
+    mpAddressCtrl = nullptr;
+    mpVCtrl = nullptr;
+    mpCtrl = nullptr;
+    mpGUIRes = nullptr;
+    memset(&mInst, 0, sizeof(mInst));
+    memset(&mObj, 0, sizeof(mObj));
+    orBaseF(BASEF_AAM | BASEF_WINDOW);
+    setEndType(ENDTYPE_EXIT);
+    setBasePointerPriority(10u, 2u);
+    setArcTag(rArchiveListArray::convTagId("uGUIMail"), 0u, false);
+}
+
+uGUIMailCreate::~uGUIMailCreate() {
+    DDON_STUB("uGUIMailCreate::~uGUIMailCreate")
+    /* stub */
+}
+
+void uGUIMailCreate::createProperty(MtPropertyList& s) {
+    this->uGUIsMenuBase::createProperty(s);
+}
+
+bool uGUIMailCreate::loadResource() {
+    if ((mpGUIRes == nullptr) && ((mpGUIRes = static_cast<rGUI*>(uiCreateResource(getArcTag(0u), rArchiveListArray::convSearchId("RES_ID_MAIL_GUI"), 129u, 1419397718l))) == nullptr)) {
+        return false;
+    }
+    return loadGMDarc(getArcTag(0u), "RES_ID_MAIL_BOX_GMD", 0u);
+}
+
+void uGUIMailCreate::setup() {
+    this->uGUIBase::setup();
+    if (!mIsEndLoadResource) {
+        return;
+    }
+    setPlay(true);
+    setFlowAndInit(5u, false);
+    setPriority(static_cast<sGUIExt*>(sGUI::getInstance())->issuePriority(11u), true);
+    setInstNull(static_cast<cGUIInstNull*>(getInstance(4u, false)), true);
+    mInst.Null = static_cast<cGUIInstNull*>(getInstance(4u, false));
+    mInst.Null_all = static_cast<cGUIInstNull*>(getInstance(5u, false));
+    mCloseBtn.setup(static_cast<uGUIBase*>(this), getInstance(50u, false), static_cast<cReferenceUICloseBtn::CloseFunc>(&::uGUIMailCreate::evCtrlEnd));
+    cGUIInstance* t0 = getInstance(58u, false);
+    if (t0 != nullptr) {
+        t0->setVisible(false);
+    }
+    mInst.mainActiveBar = static_cast<cGUIInstAnimation*>(getInstance(3u, false));
+    mInst.addressActiveBar = static_cast<cGUIInstAnimation*>(getInstance(21u, false));
+    setFocusForActiveBar(mIsWindowActive);
+    initMailCreate();
+    initMailToList();
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIMailCreate::updateInit);
+}
+
+void uGUIMailCreate::kill() {
+    if (mpGUIRes != nullptr) {
+        mpGUIRes->release();
+        mpGUIRes = nullptr;
+    }
+    this->uGUIBase::kill();
+}
+
+void uGUIMailCreate::move() {
+    this->uGUIsMenuBase::move();
+}
+
+void uGUIMailCreate::setFocusForActiveBar(bool IsActive) {
+    if (mInst.mainActiveBar != nullptr) {
+        if (mInst.addressActiveBar != nullptr) {
+            if (mProc == 2) {
+                mInst.mainActiveBar->setVisible(false);
+                mInst.addressActiveBar->setVisible(IsActive);
+            } else {
+                mInst.mainActiveBar->setVisible(IsActive);
+                mInst.addressActiveBar->setVisible(false);
+            }
+        } else {
+            this->uGUIBase::setFocusForActiveBar(IsActive);
+        }
+    } else {
+        this->uGUIBase::setFocusForActiveBar(IsActive);
+    }
+}
+
+bool uGUIMailCreate::isInputMailContent() {
+    if (mTextBox.isRegister()) {
+        return (*mTextBox.mMsg.ptr()) != 0;
+    } else {
+        return false;
+    }
+}
+
+MT_CTSTR uGUIMailCreate::getMailContent() {
+    if (mTextBox.isRegister()) {
+        if ((*mTextBox.mMsg.ptr()) != 0) {
+            return mTextBox.mMsg.ptr();
+        }
+    }
+    return "";
+}
+
+s32 uGUIMailCreate::getSMenuCursorY() {
+    if (mpVCtrl != nullptr) {
+        if (mpVCtrl->getCurrentPos() != 2) {
+            if (mpVCtrl->getCurrentPos() == 1) {
+                return (sMenu::mpInstance)->mMenuMailCreate.cMenuBase::getConvertCursorIdx(1);
+            } else {
+                if (mpVCtrl->getCurrentPos() == 0) {
+                    return (sMenu::mpInstance)->mMenuMailCreate.cMenuBase::getConvertCursorIdx(0);
+                } else {
+                    return uGUIBase::DISABLE_IDX;
+                }
+            }
+        } else {
+            return (sMenu::mpInstance)->mMenuMailCreate.cMenuBase::getConvertCursorIdx(2);
+        }
+    } else {
+        return (sMenu::mpInstance)->mMenuMailCreate.cMenuBase::getConvertCursorIdx(0);
+    }
+}
+
+void uGUIMailCreate::moveInput() {
+    if (sMenu::getInstance()->mMenuMailCreate.mMenuRno[0] == 1) {
+        mCloseBtn.execute();
+        mTextBox.execute();
+        cVerticalList* v2_4;
+        if (mProc == 0) {
+            cVerticalList* v0_4 = mpVCtrl;
+            if (v0_4 != nullptr) {
+                v0_4->mCtrlF = v0_4->mCtrlF & 0xFFFFFFF7u;
+            }
+            if (mpAddressCtrl != nullptr) {
+                mpAddressCtrl->mCtrlF = mpAddressCtrl->mCtrlF | 8u;
+            }
+            v2_4 = v0_4;
+        } else {
+            if (mProc == 2) {
+                cVerticalList* v1_4 = mpVCtrl;
+                if (v1_4 != nullptr) {
+                    v1_4->mCtrlF = v1_4->mCtrlF | 8u;
+                }
+                if (mpAddressCtrl != nullptr) {
+                    mpAddressCtrl->mCtrlF = mpAddressCtrl->mCtrlF & 0xFFFFFFF7u;
+                }
+                v2_4 = v1_4;
+            } else {
+                v2_4 = mpVCtrl;
+            }
+        }
+        if (v2_4 != nullptr) {
+            v2_4->execute();
+        }
+        if (mpAddressCtrl != nullptr) {
+            mpAddressCtrl->execute();
+        }
+        if (mpCtrl != nullptr) {
+            mpCtrl->execute();
+            return;
+        }
+    }
+}
+
+void uGUIMailCreate::moveEvent() {
+    if (static_cast<int>(getInputEvent()) <= 65) {
+        if (getInputEvent() == 5) {
+            mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIMailCreate::updateExit);
+        }
+    } else {
+        switch (getInputEvent() - 66u) {
+            case 0:
+            {
+                if (mProc == 2) {
+                    if (mpAddressCtrl != nullptr) {
+                        (sMenu::mpInstance)->mMenuMailCreate.cMenuMailCreate::eraseList(static_cast<u32>(mpAddressCtrl->getCurrentPos()));
+                        updateAddressList();
+                        setAddressList();
+                        if (sMenu::getInstance()->mMenuMailCreate.mList.mLength == 0) {
+                            evStart();
+                        }
+                    } else {
+                        (sMenu::mpInstance)->mMenuMailCreate.cMenuMailCreate::eraseList(0u);
+                        updateAddressList();
+                        setAddressList();
+                        if (sMenu::getInstance()->mMenuMailCreate.mList.mLength == 0) {
+                            evStart();
+                        }
+                    }
+                } else {
+                    if (mProc == 0) {
+                        if (mpVCtrl != nullptr) {
+                            if (mpVCtrl->mCurrentPos == 1) {
+                                mTextBox.wakeupKeyboard();
+                            }
+                        }
+                    }
+                }
+                break;
+            }
+            case 1:
+            {
+                evAdjCursor();
+                break;
+            }
+            case 4:
+            {
+                evStart();
+                break;
+            }
+            case 5:
+            {
+                evStart();
+                evAdjCursor();
+                if (mProc == 2) {
+                    if (mpAddressCtrl != nullptr) {
+                        (sMenu::mpInstance)->mMenuMailCreate.cMenuMailCreate::eraseList(static_cast<u32>(mpAddressCtrl->getCurrentPos()));
+                        updateAddressList();
+                        setAddressList();
+                        if (sMenu::getInstance()->mMenuMailCreate.mList.mLength == 0) {
+                            evStart();
+                        }
+                    } else {
+                        (sMenu::mpInstance)->mMenuMailCreate.cMenuMailCreate::eraseList(0u);
+                        updateAddressList();
+                        setAddressList();
+                        if (sMenu::getInstance()->mMenuMailCreate.mList.mLength == 0) {
+                            evStart();
+                        }
+                    }
+                } else {
+                    if (mProc == 0) {
+                        if (mpVCtrl != nullptr) {
+                            if (mpVCtrl->mCurrentPos == 1) {
+                                mTextBox.wakeupKeyboard();
+                            }
+                        }
+                    }
+                }
+                break;
+            }
+            case 6:
+            {
+                evStart();
+                break;
+            }
+            default:
+            {
+                break;
+            }
+        }
+    }
+}
+
+__attribute__((weak)) void uGUIMailCreate::initMailCreate() {
+    DDON_STUB("uGUIMailCreate::initMailCreate")
+    /* stub */
+}
+
+__attribute__((weak)) void uGUIMailCreate::initMailToList() {
+    DDON_STUB("uGUIMailCreate::initMailToList")
+    /* stub */
+}
+
+void uGUIMailCreate::updateInit() {
+    evAdjCursor();
+    updateAddressList();
+    setAddressList();
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIMailCreate::updateWait);
+}
+
+__attribute__((weak)) void uGUIMailCreate::updateWait() {
+    DDON_STUB("uGUIMailCreate::updateWait")
+    /* stub */
+}
+
+void uGUIMailCreate::updateExit() {
+    end();
+}
+
+__attribute__((weak)) void uGUIMailCreate::updateAddressList() {
+    DDON_STUB("uGUIMailCreate::updateAddressList")
+    /* stub */
+}
+
+__attribute__((weak)) void uGUIMailCreate::setAddressList() {
+    DDON_STUB("uGUIMailCreate::setAddressList")
+    /* stub */
+}
+
+void uGUIMailCreate::evStart() {
+    if (mProc == 2) {
+        mProc = 0;
+        if (mCursor.mpInstance != nullptr) {
+            mCursor.mpInstance->setVisible(false);
+        }
+        mBtnGuideAddressList.setVisible(false);
+        if (sMenu::getInstance()->mMenuMailCreate.mList.mLength != 0) {
+            mBtnGuide.setVisible(true);
+        }
+    } else {
+        if (mProc == 0) {
+            mProc = 2;
+            if (mCursor.mpInstance != nullptr) {
+                mCursor.mpInstance->setVisible(true);
+            }
+            mBtnGuideAddressList.setVisible(true);
+            mBtnGuide.setVisible(false);
+        }
+    }
+    setFocusForActiveBar(true);
+}
+
+void uGUIMailCreate::evAdjCursor() {
+    mIconBtn.uGUIBase::cReferenceUIIconButton::setFocus(false);
+    mBtnSend.uGUIBase::cReferenceUIButton::setFocus(false);
+    mTextBox.uGUIBase::cReferenceUITextBox::setFocus(false);
+    if (mpVCtrl != nullptr) {
+        if (mpVCtrl->getCurrentPos() != 2) {
+            if (mpVCtrl->getCurrentPos() == 1) {
+                mTextBox.uGUIBase::cReferenceUITextBox::setFocus(true);
+            } else {
+                if (mpVCtrl->getCurrentPos() == 0) {
+                    mIconBtn.uGUIBase::cReferenceUIIconButton::setFocus(true);
+                }
+            }
+        } else {
+            mBtnSend.uGUIBase::cReferenceUIButton::setFocus(true);
+        }
+    } else {
+        mIconBtn.uGUIBase::cReferenceUIIconButton::setFocus(true);
+    }
+}
+
+u32 uGUIMailCreate::evCtrlClick(cControl::Message* msg) {
+    if (mProc == 2) {
+        setInputEvent(71u);
+    } else {
+        if (mProc == 0) {
+            if (mpVCtrl != nullptr) {
+                if (mpVCtrl->mCurrentPos == 1) {
+                    setInputEvent(66u);
+                } else {
+                    if (sMenu::getInstance()->mMenuMailCreate.mMenuRno[0] == 1) {
+                        setInputEvent(4u);
+                    }
+                }
+            } else {
+                if (sMenu::getInstance()->mMenuMailCreate.mMenuRno[0] == 1) {
+                    setInputEvent(4u);
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+u32 uGUIMailCreate::evCtrlClickToList(cControl::Message* msg) {
+    // Approximate from the ELF
+    u32 t0 = mProc;
+    if (t0 == 2) {
+        cVerticalList* t1 = mpAddressCtrl;
+        if (t1 != nullptr) {
+            s32 t2 = t1->getCurrentPos();
+            s32 t3 = t1->mOldPos;
+            if (t2 == t3) {
+                msg->changeSE = 4;
+                cVerticalList* t4 = mpVCtrl;
+                if (t4 != nullptr) {
+                    s32 t5 = t4->mCurrentPos;
+                }
+                setInputEvent(66u);
+                return 0;
+            } else {
+                setInputEvent(69u);
+                return 0;
+            }
+        } else {
+            msg->changeSE = 4;
+            cVerticalList* t4 = mpVCtrl;
+            if (t4 != nullptr) {
+                s32 t5 = t4->mCurrentPos;
+            }
+            setInputEvent(66u);
+            return 0;
+        }
+    } else {
+        if (t0 == 0) {
+            setInputEvent(72u);
+        }
+        return 0;
+    }
+}
+
+u32 uGUIMailCreate::evCtrlDecide(cControl::Message* msg) {
+    if (mpVCtrl != nullptr) {
+        if (mpVCtrl->mCurrentPos != 1) {
+            if (mProc == 2) {
+                setInputEvent(66u);
+            } else {
+                if (mProc == 0) {
+                    if (sMenu::getInstance()->mMenuMailCreate.mMenuRno[0] == 1) {
+                        setInputEvent(4u);
+                    }
+                }
+            }
+        } else {
+            setInputEvent(66u);
+        }
+    } else {
+        if (mProc == 2) {
+            setInputEvent(66u);
+        } else {
+            if (mProc == 0) {
+                if (sMenu::getInstance()->mMenuMailCreate.mMenuRno[0] == 1) {
+                    setInputEvent(4u);
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+u32 uGUIMailCreate::evCtrlCancel(cControl::Message* msg) {
+    if (mProc == 0) {
+        if (sMenu::getInstance()->mMenuMailCreate.mMenuRno[0] == 1) {
+            setInputEvent(5u);
+        }
+    }
+    return 0;
+}
+
+u32 uGUIMailCreate::evCtrlEnd(cControl::Message* msg) {
+    if (mProc != 2) {
+        if (mProc == 0) {
+            if (sMenu::getInstance()->mMenuMailCreate.mMenuRno[0] == 1) {
+                setInputEvent(5u);
+            }
+        }
+    } else {
+        setInputEvent(5u);
+    }
+    return 0;
+}
+
+u32 uGUIMailCreate::evCtrlStart(cControl::Message* msg) {
+    if (mProc != 2) {
+        if (mProc == 0) {
+            if (sMenu::getInstance()->mMenuMailCreate.mMenuRno[0] == 1) {
+                if (sMenu::getInstance()->mMenuMailCreate.mList.mLength != 0) {
+                    setInputEvent(70u);
+                }
+            }
+        }
+    } else {
+        setInputEvent(70u);
+    }
+    return 0;
+}
+
+u32 uGUIMailCreate::evCtrlAdjCursor(cControl::Message* msg) {
+    setInputEvent(67u);
+    return 0;
+}
+
+u32 uGUIMailCreate::evCtrlAdjCursorToList(cControl::Message* msg) {
+    setInputEvent(69u);
+    return 0;
+}
+
+u32 uGUIMailCreate::evCtrlClickWindow(cControl::Message* msg) {
+    if (mProc == 2) {
+        if (msg->click_vol == 0) {
+            setInputEvent(70u);
+        }
+    } else {
+        if (mProc == 0) {
+            if (msg->click_vol == 1) {
+                if (sMenu::getInstance()->mMenuMailCreate.mMenuRno[0] == 1) {
+                    if (sMenu::getInstance()->mMenuMailCreate.mList.mLength != 0) {
+                        setInputEvent(70u);
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline uGUIMailCreate::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIMailCreate::MyDTI uGUIMailCreate::DTI("uGUIMailCreate", &::uGUIsMenuBase::DTI, 5728ul, 0u, 0u);
+
+MtObject* uGUIMailCreate::MyDTI::newInstance() const {
+    return new (16u) uGUIMailCreate;
+}
+

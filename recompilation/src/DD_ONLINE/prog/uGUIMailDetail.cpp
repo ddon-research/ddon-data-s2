@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIMailDetail.h"
 #include "Protocol/PacketData/Mail.h"
 #include "../../MT/MtAllocator.h"
@@ -20,7 +21,10 @@
 #include "cNetGameServer.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nMenu.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -45,8 +49,32 @@ const MtDTI& uGUIMailDetail::getDTI() const {
     return uGUIMailDetail::DTI;
 }
 
-__attribute__((noinline)) uGUIMailDetail::~uGUIMailDetail() {
-    // Approximate from the ELF
+uGUIMailDetail::uGUIMailDetail() : uGUIBase(1u, false) {
+    mProc = PROC_MAIN;
+    mpCtrl = nullptr;
+    mpDetail = nullptr;
+    mpGUIRes = nullptr;
+    mpParent = nullptr;
+    mpItemCtrl = nullptr;
+    mpBtnCtrl = nullptr;
+    mpVCtrl = nullptr;
+    mpMailInfo = nullptr;
+    
+    mDispPosition = MtVector4::Zero;
+    mIsSystemMail = false;
+    mReqDispUpdate = false;
+    
+    memset(&mInst, 0, sizeof(mInst));
+    memset(&mObj, 0, sizeof(mObj));
+    
+    orBaseF(BASEF_AAM | BASEF_WINDOW | BASEF_USE_ITEM_INFO);
+    setEndType(ENDTYPE_EXIT);
+    setBasePointerPriority(9, 1);
+    
+    setArcTag(rArchiveListArray::convTagId("uGUIMailDetail"), 0, false);
+}
+
+uGUIMailDetail::~uGUIMailDetail() {
     if (mpDetail != nullptr) {
         mpDetail->kill();
         mpDetail = nullptr;
@@ -97,9 +125,18 @@ void uGUIMailDetail::updatePtr() {
     mpDetail = nullptr;
 }
 
-__attribute__((weak)) s32 uGUIMailDetail::getSMenuCursorY() {
-    DDON_STUB("uGUIMailDetail::getSMenuCursorY")
-    return {};
+s32 uGUIMailDetail::getSMenuCursorY() {
+    if (mpVCtrl != nullptr && mpVCtrl->getCurrentPos() == V_CURSOR_BTN) {
+        switch (getBtnType(mpBtnCtrl != nullptr ? mpBtnCtrl->getCurrentPos() : 0)) {
+        case BTN_ITEM_GET:
+            return sMenu::getInstance()->mMenuMailDetail.getConvertCursorIdx(1);
+        case BTN_REPLY:
+            return sMenu::getInstance()->mMenuMailDetail.getConvertCursorIdx(0);
+        case BTN_DELETE:
+            return sMenu::getInstance()->mMenuMailDetail.getConvertCursorIdx(2);
+        }
+    }
+    return DISABLE_IDX;
 }
 
 void uGUIMailDetail::updateInit() {
@@ -125,44 +162,212 @@ __attribute__((weak)) void uGUIMailDetail::setMailData() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIMailDetail::moveInput() {
-    if (mReqDispUpdate) {
+void uGUIMailDetail::moveInput() {
+    if (!mReqDispUpdate) {
+        if (sMenu::getInstance()->mMenuMailDetail.mMenuRno[0] == 4) {
+            mCloseBtn.execute();
+            if (mpCtrl == nullptr) {
+                if (mpVCtrl == nullptr) {
+                    if (mpItemCtrl != nullptr) {
+                        mpItemCtrl->execute();
+                    }
+                    if (mpBtnCtrl != nullptr) {
+                        mpBtnCtrl->execute();
+                    }
+                } else {
+                    mpVCtrl->execute();
+                    if (mpVCtrl == nullptr) {
+                        if (mpItemCtrl != nullptr) {
+                            mpItemCtrl->execute();
+                        }
+                        if (mpBtnCtrl != nullptr) {
+                            mpBtnCtrl->execute();
+                        }
+                    } else {
+                        if (mpVCtrl->getCurrentPos() == mpVCtrl->mOldPos) {
+                            if (mpItemCtrl != nullptr) {
+                                mpItemCtrl->execute();
+                            }
+                            if (mpBtnCtrl != nullptr) {
+                                mpBtnCtrl->execute();
+                            }
+                        }
+                    }
+                }
+            } else {
+                mpCtrl->execute();
+                if (mpVCtrl != nullptr) {
+                    mpVCtrl->execute();
+                    if (mpVCtrl == nullptr) {
+                        if (mpItemCtrl != nullptr) {
+                            mpItemCtrl->execute();
+                        }
+                        if (mpBtnCtrl != nullptr) {
+                            mpBtnCtrl->execute();
+                        }
+                    } else {
+                        if (mpVCtrl->getCurrentPos() == mpVCtrl->mOldPos) {
+                            if (mpItemCtrl != nullptr) {
+                                mpItemCtrl->execute();
+                            }
+                            if (mpBtnCtrl != nullptr) {
+                                mpBtnCtrl->execute();
+                            }
+                        }
+                    }
+                } else {
+                    if (mpItemCtrl != nullptr) {
+                        mpItemCtrl->execute();
+                    }
+                    if (mpBtnCtrl != nullptr) {
+                        mpBtnCtrl->execute();
+                    }
+                }
+            }
+        }
+    } else {
         f32 mailIconFrame = uGUIMail::getMailIconFrame(mpMailInfo);
         if (mInst.fix_icon != nullptr) {
             mInst.fix_icon->setCurrentFrame(mailIconFrame, true);
         }
         setMailData();
         mReqDispUpdate = false;
-    }
-    
-    if (sMenu::getInstance()->mMenuMailDetail.mMenuRno[0] != 4) {
-        return;
-    }
-    
-    mCloseBtn.execute();
-    if (mpCtrl != nullptr) {
-        mpCtrl->execute();
-    }
-    if (mpVCtrl != nullptr) {
-        mpVCtrl->execute();
-        if (mpVCtrl != nullptr && mpVCtrl->getCurrentPos() != mpVCtrl->getOldPos()) {
-            return;
+        if (sMenu::getInstance()->mMenuMailDetail.mMenuRno[0] == 4) {
+            mCloseBtn.execute();
+            if (mpCtrl != nullptr) {
+                mpCtrl->execute();
+            }
+            if (mpVCtrl == nullptr) {
+                if (mpItemCtrl != nullptr) {
+                    mpItemCtrl->execute();
+                }
+                if (mpBtnCtrl != nullptr) {
+                    mpBtnCtrl->execute();
+                }
+            } else {
+                mpVCtrl->execute();
+                if (mpVCtrl == nullptr) {
+                    if (mpItemCtrl != nullptr) {
+                        mpItemCtrl->execute();
+                    }
+                    if (mpBtnCtrl != nullptr) {
+                        mpBtnCtrl->execute();
+                    }
+                } else {
+                    if (mpVCtrl->getCurrentPos() == mpVCtrl->mOldPos) {
+                        if (mpItemCtrl != nullptr) {
+                            mpItemCtrl->execute();
+                        }
+                        if (mpBtnCtrl != nullptr) {
+                            mpBtnCtrl->execute();
+                        }
+                    }
+                }
+            }
         }
     }
-    if (mpItemCtrl != nullptr) {
-        mpItemCtrl->execute();
-    }
-    if (mpBtnCtrl != nullptr) {
-        mpBtnCtrl->execute();
-    }
 }
 
-__attribute__((weak)) void uGUIMailDetail::moveEvent() {
-    DDON_STUB("uGUIMailDetail::moveEvent")
-    /* stub */
+void uGUIMailDetail::moveEvent() {
+    s32 v2_0;
+    sItemManager* v2_2;
+    s32 v6_1;
+    if (static_cast<int>(getInputEvent()) <= 67) {
+        if (getInputEvent() != 4) {
+            if (getInputEvent() == 5) {
+                mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIMailDetail::updateExit);
+            }
+            return;
+        } else {
+            goto region_b0a1ca;
+        }
+    } else {
+        switch (getInputEvent() - 68u) {
+            case 0:
+            {
+                evAdjCursor();
+                return;
+            }
+            case 1:
+            {
+                if (mpItemCtrl == nullptr) {
+                    v6_1 = 0;
+                    goto region_b0a225;
+                } else {
+                    v6_1 = mpItemCtrl->getCurrentPos();
+                    goto region_b0a225;
+                }
+                break;
+            }
+            case 2:
+            {
+                goto region_b0a1ef;
+            }
+            case 3:
+            {
+                goto region_b0a1ca;
+            }
+            case 4:
+            {
+                v2_0 = mMouseOverId;
+                v2_2 = sItemManager::getInstance();
+                goto region_b0a278;
+            }
+            case 5:
+            {
+                if (mpDetail != nullptr) {
+                    mpDetail->mIsDraw = false;
+                }
+                break;
+            }
+            default:
+            {
+                return;
+            }
+        }
+    }
+    s32 v1_0;
+    if (mpItemCtrl == nullptr) {
+        v1_0 = 0;
+    } else {
+        v1_0 = mpItemCtrl->mCurrentPos;
+    }
+    v2_0 = v1_0;
+    v2_2 = sItemManager::getInstance();
+    region_b0a278:;
+    rItemList::rItemParam* t0;
+    t0 = v2_2->getItemParam(mItemIcon[v2_0].getItemId());
+    if (t0 != nullptr) {
+        if (mpDetail != nullptr) {
+            mpDetail->setItemParam(static_cast<cItemParam*>(nullptr), t0, nCharacterData::EQUIP_SLOT_TYPE_START);
+            mpDetail->mIsDraw = true;
+            mpDetail->reqRefresh();
+        }
+    }
+    return;
+    region_b0a1ca:;
+    evAdjCursor();
+    if (mpVCtrl != nullptr) {
+        if (mpVCtrl->mCurrentPos != 1) {
+            return;
+        }
+    } else {
+        return;
+    }
+    region_b0a1ef:;
+    s32 v5_3;
+    if (mpBtnCtrl == nullptr) {
+        v5_3 = 0;
+    } else {
+        v5_3 = mpBtnCtrl->getCurrentPos();
+    }
+    setBtnCursor(v5_3);
+    return;
+    region_b0a225:;
+    setItemCursor(v6_1);
 }
 
-__attribute__((weak)) void uGUIMailDetail::evAdjCursor() {
+void uGUIMailDetail::evAdjCursor() {
     static_cast<sGUIExt*>(sGUI::getInstance())->clearPointerGuideMsg();
     // workaround
     if (mpDetail != nullptr) {
@@ -200,14 +405,290 @@ __attribute__((weak)) void uGUIMailDetail::evAdjCursor() {
     }
 }
 
-__attribute__((weak)) void uGUIMailDetail::setItemCursor(s32 point) {
-    DDON_STUB("uGUIMailDetail::setItemCursor")
-    /* stub */
+void uGUIMailDetail::setItemCursor(s32 point) {
+    static_cast<sGUIExt*>(sGUI::getInstance())->clearPointerGuideMsg();
+    if (mpDetail != nullptr) {
+        mpDetail->mIsDraw = false;
+    }
+    if (point != 0) {
+        (&mItemIcon[0])->setFocus(false);
+        if (point == 1) {
+            (&mItemIcon[1])->setFocus(true);
+            rItemList::rItemParam* t2 = sItemManager::getInstance()->getItemParam(mItemIcon[1].getItemId());
+            if (t2 != nullptr) {
+                if (mpDetail == nullptr) {
+                    sGUI* t3 = sGUI::getInstance();
+                    static_cast<sGUIExt*>(t3)->setPointerGuideMsg(t2->getItemName(), 1u, false, nKeyCustom::KEY_CUSTOM_NOTHING);
+                    if (point == 2) {
+                        (&mItemIcon[2])->setFocus(true);
+                        rItemList::rItemParam* t4 = sItemManager::getInstance()->getItemParam(mItemIcon[2].getItemId());
+                        if (t4 != nullptr) {
+                            if (mpDetail == nullptr) {
+                                sGUI* t5 = sGUI::getInstance();
+                                static_cast<sGUIExt*>(t5)->setPointerGuideMsg(t4->getItemName(), 1u, false, nKeyCustom::KEY_CUSTOM_NOTHING);
+                            } else {
+                                mpDetail->setItemParam(static_cast<cItemParam*>(nullptr), t4, nCharacterData::EQUIP_SLOT_TYPE_START);
+                                mpDetail->mIsDraw = true;
+                                mpDetail->reqRefresh();
+                                sGUI* t5 = sGUI::getInstance();
+                                static_cast<sGUIExt*>(t5)->setPointerGuideMsg(t4->getItemName(), 1u, false, nKeyCustom::KEY_CUSTOM_NOTHING);
+                            }
+                        }
+                    } else {
+                        (&mItemIcon[2])->setFocus(false);
+                    }
+                } else {
+                    mpDetail->setItemParam(static_cast<cItemParam*>(nullptr), t2, nCharacterData::EQUIP_SLOT_TYPE_START);
+                    mpDetail->mIsDraw = true;
+                    mpDetail->reqRefresh();
+                    sGUI* t3 = sGUI::getInstance();
+                    static_cast<sGUIExt*>(t3)->setPointerGuideMsg(t2->getItemName(), 1u, false, nKeyCustom::KEY_CUSTOM_NOTHING);
+                    if (point == 2) {
+                        (&mItemIcon[2])->setFocus(true);
+                        rItemList::rItemParam* t4 = sItemManager::getInstance()->getItemParam(mItemIcon[2].getItemId());
+                        if (t4 != nullptr) {
+                            if (mpDetail == nullptr) {
+                                sGUI* t5 = sGUI::getInstance();
+                                static_cast<sGUIExt*>(t5)->setPointerGuideMsg(t4->getItemName(), 1u, false, nKeyCustom::KEY_CUSTOM_NOTHING);
+                            } else {
+                                mpDetail->setItemParam(static_cast<cItemParam*>(nullptr), t4, nCharacterData::EQUIP_SLOT_TYPE_START);
+                                mpDetail->mIsDraw = true;
+                                mpDetail->reqRefresh();
+                                sGUI* t5 = sGUI::getInstance();
+                                static_cast<sGUIExt*>(t5)->setPointerGuideMsg(t4->getItemName(), 1u, false, nKeyCustom::KEY_CUSTOM_NOTHING);
+                            }
+                        }
+                    } else {
+                        (&mItemIcon[2])->setFocus(false);
+                    }
+                }
+            } else {
+                (&mItemIcon[2])->setFocus(false);
+            }
+        } else {
+            (&mItemIcon[1])->setFocus(false);
+            if (point == 2) {
+                (&mItemIcon[2])->setFocus(true);
+                rItemList::rItemParam* t4 = sItemManager::getInstance()->getItemParam(mItemIcon[2].getItemId());
+                if (t4 != nullptr) {
+                    if (mpDetail == nullptr) {
+                        sGUI* t5 = sGUI::getInstance();
+                        static_cast<sGUIExt*>(t5)->setPointerGuideMsg(t4->getItemName(), 1u, false, nKeyCustom::KEY_CUSTOM_NOTHING);
+                    } else {
+                        mpDetail->setItemParam(static_cast<cItemParam*>(nullptr), t4, nCharacterData::EQUIP_SLOT_TYPE_START);
+                        mpDetail->mIsDraw = true;
+                        mpDetail->reqRefresh();
+                        sGUI* t5 = sGUI::getInstance();
+                        static_cast<sGUIExt*>(t5)->setPointerGuideMsg(t4->getItemName(), 1u, false, nKeyCustom::KEY_CUSTOM_NOTHING);
+                    }
+                }
+            } else {
+                (&mItemIcon[2])->setFocus(false);
+            }
+        }
+    } else {
+        (&mItemIcon[0])->setFocus(true);
+        rItemList::rItemParam* t0 = sItemManager::getInstance()->getItemParam(mItemIcon[0].getItemId());
+        if (t0 != nullptr) {
+            if (mpDetail == nullptr) {
+                sGUI* t1 = sGUI::getInstance();
+                static_cast<sGUIExt*>(t1)->setPointerGuideMsg(t0->getItemName(), 1u, false, nKeyCustom::KEY_CUSTOM_NOTHING);
+                if (point != 1) {
+                    (&mItemIcon[1])->setFocus(false);
+                    if (point == 2) {
+                        (&mItemIcon[2])->setFocus(true);
+                        rItemList::rItemParam* t4 = sItemManager::getInstance()->getItemParam(mItemIcon[2].getItemId());
+                        if (t4 != nullptr) {
+                            if (mpDetail == nullptr) {
+                                sGUI* t5 = sGUI::getInstance();
+                                static_cast<sGUIExt*>(t5)->setPointerGuideMsg(t4->getItemName(), 1u, false, nKeyCustom::KEY_CUSTOM_NOTHING);
+                            } else {
+                                mpDetail->setItemParam(static_cast<cItemParam*>(nullptr), t4, nCharacterData::EQUIP_SLOT_TYPE_START);
+                                mpDetail->mIsDraw = true;
+                                mpDetail->reqRefresh();
+                                sGUI* t5 = sGUI::getInstance();
+                                static_cast<sGUIExt*>(t5)->setPointerGuideMsg(t4->getItemName(), 1u, false, nKeyCustom::KEY_CUSTOM_NOTHING);
+                            }
+                        }
+                    } else {
+                        (&mItemIcon[2])->setFocus(false);
+                    }
+                } else {
+                    (&mItemIcon[1])->setFocus(true);
+                    rItemList::rItemParam* t2 = sItemManager::getInstance()->getItemParam(mItemIcon[1].getItemId());
+                    if (t2 != nullptr) {
+                        if (mpDetail == nullptr) {
+                            sGUI* t3 = sGUI::getInstance();
+                            static_cast<sGUIExt*>(t3)->setPointerGuideMsg(t2->getItemName(), 1u, false, nKeyCustom::KEY_CUSTOM_NOTHING);
+                            if (point == 2) {
+                                (&mItemIcon[2])->setFocus(true);
+                                rItemList::rItemParam* t4 = sItemManager::getInstance()->getItemParam(mItemIcon[2].getItemId());
+                                if (t4 != nullptr) {
+                                    if (mpDetail == nullptr) {
+                                        sGUI* t5 = sGUI::getInstance();
+                                        static_cast<sGUIExt*>(t5)->setPointerGuideMsg(t4->getItemName(), 1u, false, nKeyCustom::KEY_CUSTOM_NOTHING);
+                                    } else {
+                                        mpDetail->setItemParam(static_cast<cItemParam*>(nullptr), t4, nCharacterData::EQUIP_SLOT_TYPE_START);
+                                        mpDetail->mIsDraw = true;
+                                        mpDetail->reqRefresh();
+                                        sGUI* t5 = sGUI::getInstance();
+                                        static_cast<sGUIExt*>(t5)->setPointerGuideMsg(t4->getItemName(), 1u, false, nKeyCustom::KEY_CUSTOM_NOTHING);
+                                    }
+                                }
+                            } else {
+                                (&mItemIcon[2])->setFocus(false);
+                            }
+                        } else {
+                            mpDetail->setItemParam(static_cast<cItemParam*>(nullptr), t2, nCharacterData::EQUIP_SLOT_TYPE_START);
+                            mpDetail->mIsDraw = true;
+                            mpDetail->reqRefresh();
+                            sGUI* t3 = sGUI::getInstance();
+                            static_cast<sGUIExt*>(t3)->setPointerGuideMsg(t2->getItemName(), 1u, false, nKeyCustom::KEY_CUSTOM_NOTHING);
+                            if (point == 2) {
+                                (&mItemIcon[2])->setFocus(true);
+                                rItemList::rItemParam* t4 = sItemManager::getInstance()->getItemParam(mItemIcon[2].getItemId());
+                                if (t4 != nullptr) {
+                                    if (mpDetail == nullptr) {
+                                        sGUI* t5 = sGUI::getInstance();
+                                        static_cast<sGUIExt*>(t5)->setPointerGuideMsg(t4->getItemName(), 1u, false, nKeyCustom::KEY_CUSTOM_NOTHING);
+                                    } else {
+                                        mpDetail->setItemParam(static_cast<cItemParam*>(nullptr), t4, nCharacterData::EQUIP_SLOT_TYPE_START);
+                                        mpDetail->mIsDraw = true;
+                                        mpDetail->reqRefresh();
+                                        sGUI* t5 = sGUI::getInstance();
+                                        static_cast<sGUIExt*>(t5)->setPointerGuideMsg(t4->getItemName(), 1u, false, nKeyCustom::KEY_CUSTOM_NOTHING);
+                                    }
+                                }
+                            } else {
+                                (&mItemIcon[2])->setFocus(false);
+                            }
+                        }
+                    } else {
+                        (&mItemIcon[2])->setFocus(false);
+                    }
+                }
+            } else {
+                mpDetail->setItemParam(static_cast<cItemParam*>(nullptr), t0, nCharacterData::EQUIP_SLOT_TYPE_START);
+                mpDetail->mIsDraw = true;
+                mpDetail->reqRefresh();
+                sGUI* t1 = sGUI::getInstance();
+                static_cast<sGUIExt*>(t1)->setPointerGuideMsg(t0->getItemName(), 1u, false, nKeyCustom::KEY_CUSTOM_NOTHING);
+                if (point == 1) {
+                    (&mItemIcon[1])->setFocus(true);
+                    rItemList::rItemParam* t2 = sItemManager::getInstance()->getItemParam(mItemIcon[1].getItemId());
+                    if (t2 != nullptr) {
+                        if (mpDetail == nullptr) {
+                            sGUI* t3 = sGUI::getInstance();
+                            static_cast<sGUIExt*>(t3)->setPointerGuideMsg(t2->getItemName(), 1u, false, nKeyCustom::KEY_CUSTOM_NOTHING);
+                            if (point == 2) {
+                                (&mItemIcon[2])->setFocus(true);
+                                rItemList::rItemParam* t4 = sItemManager::getInstance()->getItemParam(mItemIcon[2].getItemId());
+                                if (t4 != nullptr) {
+                                    if (mpDetail == nullptr) {
+                                        sGUI* t5 = sGUI::getInstance();
+                                        static_cast<sGUIExt*>(t5)->setPointerGuideMsg(t4->getItemName(), 1u, false, nKeyCustom::KEY_CUSTOM_NOTHING);
+                                    } else {
+                                        mpDetail->setItemParam(static_cast<cItemParam*>(nullptr), t4, nCharacterData::EQUIP_SLOT_TYPE_START);
+                                        mpDetail->mIsDraw = true;
+                                        mpDetail->reqRefresh();
+                                        sGUI* t5 = sGUI::getInstance();
+                                        static_cast<sGUIExt*>(t5)->setPointerGuideMsg(t4->getItemName(), 1u, false, nKeyCustom::KEY_CUSTOM_NOTHING);
+                                    }
+                                }
+                            } else {
+                                (&mItemIcon[2])->setFocus(false);
+                            }
+                        } else {
+                            mpDetail->setItemParam(static_cast<cItemParam*>(nullptr), t2, nCharacterData::EQUIP_SLOT_TYPE_START);
+                            mpDetail->mIsDraw = true;
+                            mpDetail->reqRefresh();
+                            sGUI* t3 = sGUI::getInstance();
+                            static_cast<sGUIExt*>(t3)->setPointerGuideMsg(t2->getItemName(), 1u, false, nKeyCustom::KEY_CUSTOM_NOTHING);
+                            if (point == 2) {
+                                (&mItemIcon[2])->setFocus(true);
+                                rItemList::rItemParam* t4 = sItemManager::getInstance()->getItemParam(mItemIcon[2].getItemId());
+                                if (t4 != nullptr) {
+                                    if (mpDetail == nullptr) {
+                                        sGUI* t5 = sGUI::getInstance();
+                                        static_cast<sGUIExt*>(t5)->setPointerGuideMsg(t4->getItemName(), 1u, false, nKeyCustom::KEY_CUSTOM_NOTHING);
+                                    } else {
+                                        mpDetail->setItemParam(static_cast<cItemParam*>(nullptr), t4, nCharacterData::EQUIP_SLOT_TYPE_START);
+                                        mpDetail->mIsDraw = true;
+                                        mpDetail->reqRefresh();
+                                        sGUI* t5 = sGUI::getInstance();
+                                        static_cast<sGUIExt*>(t5)->setPointerGuideMsg(t4->getItemName(), 1u, false, nKeyCustom::KEY_CUSTOM_NOTHING);
+                                    }
+                                }
+                            } else {
+                                (&mItemIcon[2])->setFocus(false);
+                            }
+                        }
+                    } else {
+                        (&mItemIcon[2])->setFocus(false);
+                    }
+                } else {
+                    (&mItemIcon[1])->setFocus(false);
+                    if (point == 2) {
+                        (&mItemIcon[2])->setFocus(true);
+                        rItemList::rItemParam* t4 = sItemManager::getInstance()->getItemParam(mItemIcon[2].getItemId());
+                        if (t4 != nullptr) {
+                            if (mpDetail == nullptr) {
+                                sGUI* t5 = sGUI::getInstance();
+                                static_cast<sGUIExt*>(t5)->setPointerGuideMsg(t4->getItemName(), 1u, false, nKeyCustom::KEY_CUSTOM_NOTHING);
+                            } else {
+                                mpDetail->setItemParam(static_cast<cItemParam*>(nullptr), t4, nCharacterData::EQUIP_SLOT_TYPE_START);
+                                mpDetail->mIsDraw = true;
+                                mpDetail->reqRefresh();
+                                sGUI* t5 = sGUI::getInstance();
+                                static_cast<sGUIExt*>(t5)->setPointerGuideMsg(t4->getItemName(), 1u, false, nKeyCustom::KEY_CUSTOM_NOTHING);
+                            }
+                        }
+                    } else {
+                        (&mItemIcon[2])->setFocus(false);
+                    }
+                }
+            }
+        } else {
+            (&mItemIcon[1])->setFocus(false);
+            if (point == 2) {
+                (&mItemIcon[2])->setFocus(true);
+                rItemList::rItemParam* t4 = sItemManager::getInstance()->getItemParam(mItemIcon[2].getItemId());
+                if (t4 != nullptr) {
+                    if (mpDetail == nullptr) {
+                        sGUI* t5 = sGUI::getInstance();
+                        static_cast<sGUIExt*>(t5)->setPointerGuideMsg(t4->getItemName(), 1u, false, nKeyCustom::KEY_CUSTOM_NOTHING);
+                    } else {
+                        mpDetail->setItemParam(static_cast<cItemParam*>(nullptr), t4, nCharacterData::EQUIP_SLOT_TYPE_START);
+                        mpDetail->mIsDraw = true;
+                        mpDetail->reqRefresh();
+                        sGUI* t5 = sGUI::getInstance();
+                        static_cast<sGUIExt*>(t5)->setPointerGuideMsg(t4->getItemName(), 1u, false, nKeyCustom::KEY_CUSTOM_NOTHING);
+                    }
+                }
+            } else {
+                (&mItemIcon[2])->setFocus(false);
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void uGUIMailDetail::setBtnCursor(s32 point) {
-    DDON_STUB("uGUIMailDetail::setBtnCursor")
-    /* stub */
+void uGUIMailDetail::setBtnCursor(s32 point) {
+    mBtnAllGet.setFocus(false);
+    mBtnReply.setFocus(false);
+    mBtnDelete.setFocus(false);
+    if (point >= 0) {
+        switch (getBtnType(point)) {
+        case BTN_ITEM_GET:
+            mBtnAllGet.setFocus(true);
+            break;
+        case BTN_REPLY:
+            mBtnReply.setFocus(true);
+            break;
+        case BTN_DELETE:
+            mBtnDelete.setFocus(true);
+            break;
+        }
+    }
 }
 
 u32 uGUIMailDetail::evCtrlDecide(cControl::Message* msg) {
@@ -243,9 +724,28 @@ u32 uGUIMailDetail::evCtrlAdjCursorBtn(cControl::Message* msg) {
     return 0;
 }
 
-__attribute__((weak)) u32 uGUIMailDetail::evCtrlBtnClick(cControl::Message* msg) {
-    DDON_STUB("uGUIMailDetail::evCtrlBtnClick")
-    return {};
+u32 uGUIMailDetail::evCtrlBtnClick(cControl::Message* msg) {
+    cVerticalList* v0_1 = mpVCtrl;
+    if (v0_1 != nullptr) {
+        if (v0_1->mCurrentPos != 1) {
+            v0_1->setCurrentPos(1, false);
+        } else {
+            setInputEvent(4u);
+            return 0;
+        }
+    }
+    if (sMenu::getInstance()->mMenuMailDetail.mMenuRno[0] != 4) {
+        return 0;
+    }
+    cVerticalList* v3_0 = mpVCtrl;
+    if (v3_0 == nullptr) {
+        return 0;
+    }
+    if (v3_0->mCurrentPos != 1) {
+        return 0;
+    }
+    setInputEvent(4u);
+    return 0;
 }
 
 u32 uGUIMailDetail::evCtrlItemClick(cControl::Message* msg) {
@@ -294,7 +794,7 @@ inline uGUIMailDetail::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 
 uGUIMailDetail::MyDTI uGUIMailDetail::DTI("uGUIMailDetail", &::uGUIBase::DTI, 5104ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIMailDetail::MyDTI::newInstance() const {
+MtObject* uGUIMailDetail::MyDTI::newInstance() const {
     return new (16u) uGUIMailDetail;
 }
 

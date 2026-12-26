@@ -34,7 +34,7 @@ void cpComponent::setup() {
     getDTI();
 }
 
-__attribute__((weak)) void cpComponent::updatePtr() {
+void cpComponent::updatePtr() {
 }
 
 void cpComponent::setActive(bool active) {
@@ -63,15 +63,6 @@ __attribute__((weak)) cpComponent* cpComponent::find(MT_CTSTR name, bool from_ro
 
 MT_CTSTR cpComponent::getName() {
     return mName.ptr();
-}
-
-void cpComponent::setName(const MtString& name) {
-    // Approximate from the ELF
-    mName = name;
-}
-
-void cpComponent::setOwner(MtObject* pOwner) {
-    mpOwner = pOwner;
 }
 
 void cpComponent::setParent(cpComponent* pParent) {
@@ -141,50 +132,37 @@ void cpComponent::Iterator::begin(cpComponent* pBegin) {
 }
 
 void cpComponent::Iterator::next() {
-    // Approximate from the ELF
-    if (mpCurrent != nullptr) {
-        if (mpCurrent->getChildTop() == nullptr) {
-            cpComponent* v1_1;
-            if (mpCurrent->getNext() != nullptr) {
-                if (mpCurrent == mpRoot) {
-                    mEnd = true;
-                    mpCurrent = nullptr;
-                    mIndex = 0;
-                    return;
-                } else {
-                    v1_1 = mpCurrent->getNext();
-                }
-            } else {
-                for (cpComponent* v0_0 = mpCurrent;;) {
-                    cpComponent* t0 = v0_0->getParent();
-                    mpCurrent = t0;
-                    mDepth = mDepth - 1;
-                    if (mpCurrent != nullptr) {
-                        if (mpCurrent == mpRoot) {
-                            mEnd = true;
-                            mpCurrent = nullptr;
-                            return;
-                        } else {
-                            if (t0->getNext() == nullptr) {
-                                v0_0 = t0;
-                            } else {
-                                v1_1 = t0->getNext();
-                                break;
-                            }
-                        }
-                    } else {
-                        mEnd = true;
-                        mpCurrent = nullptr;
-                        return;
-                    }
-                }
-            }
-            mpCurrent = v1_1;
+    if (mpCurrent == nullptr) {
+        return;
+    }
+    if (mpCurrent->getChildTop() != nullptr) {
+        mpCurrent = mpCurrent->getChildTop();
+        mDepth++;
+        mIndex++;
+    } else if (mpCurrent->getNext() != nullptr) {
+        if (mpCurrent == mpRoot) {
+            mEnd = true;
+            mpCurrent = nullptr;
+            mIndex = 0;
         } else {
-            mpCurrent = mpCurrent->getChildTop();
-            mDepth = mDepth + 1;
+            mpCurrent = mpCurrent->getNext();
+            mIndex++;
         }
-        mIndex = mIndex + 1;
+    } else {
+        bool loop = true;
+        while (loop) {
+            mpCurrent = mpCurrent->getParent();
+            mDepth--;
+            if (mpCurrent == nullptr || mpCurrent == mpRoot) {
+                mEnd = true;
+                mpCurrent = nullptr;
+                loop = false;
+            } else if (mpCurrent->getNext() != nullptr) {
+                mpCurrent = mpCurrent->getNext();
+                mIndex++;
+                loop = false;
+            }
+        }
     }
 }
 

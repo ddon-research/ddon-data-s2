@@ -27,7 +27,7 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) void rModel::usage() {
+void rModel::usage() {
 }
 
 const MtDTI& rModel::getDTI() const {
@@ -67,20 +67,7 @@ inline u32 sResource::getRModelDataReaderBufferSizeByte() const {
     return this->mRModelDataReaderBufferSizeKB << 10;
 }
 
-inline MtSphere& MtSphere::operator=(const MtSphere& s) {
-    __builtin_memcpy(this, &s, sizeof(MtSphere));
-    return *this;
-}
-
-inline const MtVector3& MtVector3::operator=(const MtVector4& v) {
-    this->x = v.x;
-    this->y = v.y;
-    this->z = v.z;
-    this->pad_ = 0.0f;
-    return *this;
-}
-
-__attribute__((weak)) bool rModel::load(MtStream& in) {
+bool rModel::load(MtStream& in) {
     u32 t1 = sResource::getInstance()->getRModelDataReaderBufferSizeByte();
     u32 t2 = in.getLength();
     MtDataReader r(in, t2 < t1 ? t2 : t1);
@@ -251,92 +238,92 @@ void rModel::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mMaterialNum", &mMaterialNum, 1u, 0u);
 }
 
-__attribute__((weak)) void rModel::clear() {
-        if (sRender::mpInstance == nullptr) {
-            return;
+void rModel::clear() {
+    if (sRender::mpInstance == nullptr) {
+        return;
+    }
+    if (mpMaterials != nullptr) {
+        for (u32 i = 0; i < mMaterialNum; i++) {
+            if (mpMaterials[i] != nullptr) {
+                mpMaterials[i]->release();
+                mpMaterials[i] = nullptr;
+            }
         }
-        if (mpMaterials != nullptr) {
-            for (u32 i = 0; i < mMaterialNum; i++) {
-                if (mpMaterials[i] != nullptr) {
-                    mpMaterials[i]->release();
-                    mpMaterials[i] = nullptr;
-                }
-            }
-            if (mMaterialNum > 4) {
-                {
-                    void* p = mpMaterials;
-                    MtMemoryAllocator::getAllocator(rModel::DTI)->memFree(p);
-                }
-            }
-            mpMaterials = nullptr;
-        }
-        if (mpVertexBuffer != nullptr) {
-            mpVertexBuffer->release();
-            mpVertexBuffer = nullptr;
-        }
-        if (mpIndexBuffer != nullptr) {
-            mpIndexBuffer->release();
-            mpIndexBuffer = nullptr;
-        }
-        if (mpMaterial != nullptr) {
-            mpMaterial->release();
-            mpMaterial = nullptr;
-        }
-        u32 id = getDTI().mID;
-        void* pLmat = mLmat;
-        u32 modelId = rModel::DTI.mID;
-        MtMemoryAllocator::getAllocator(rModel::DTI)->memFree(pLmat);
-        if (id != modelId) {
+        if (mMaterialNum > 4) {
             {
-                void* p = mImat;
-                MtMemoryAllocator::getAllocator(rModel::DTI)->memFree(p);
-            }
-            {
-                void* p = mJointInfo;
-                MtMemoryAllocator::getAllocator(rModel::DTI)->memFree(p);
-            }
-            {
-                void* p = mPrimitiveInfo;
-                MtMemoryAllocator::getAllocator(rModel::DTI)->memFree(p);
-            }
-            {
-                void* p = mPartsInfo;
-                MtMemoryAllocator::getAllocator(rModel::DTI)->memFree(p);
-            }
-            {
-                void* p = mBoundaryInfo;
-                MtMemoryAllocator::getAllocator(rModel::DTI)->memFree(p);
-            }
-            {
-                void* p = mMaterialName;
+                void* p = mpMaterials;
                 MtMemoryAllocator::getAllocator(rModel::DTI)->memFree(p);
             }
         }
-        mLmat = nullptr;
-        mImat = nullptr;
-        mJointInfo = nullptr;
-        mPrimitiveInfo = nullptr;
-        mBoundaryInfo = nullptr;
-        mPartsInfo = nullptr;
-        mMaterialName = nullptr;
-        mPrimitiveNum = 0;
-        mMaterialNum = 0;
-        mJointNum = 0;
-        mPartsNum = 0;
-        mRCNInfo.triangle_num = 0;
-        if (mRCNInfo.triangle != nullptr) {
-            mRCNInfo.triangle->release();
-            mRCNInfo.triangle = nullptr;
-        }
-        if (mRCNInfo.vertex_to_index != nullptr) {
-            mRCNInfo.vertex_to_index->release();
-            mRCNInfo.vertex_to_index = nullptr;
-        }
+        mpMaterials = nullptr;
+    }
+    if (mpVertexBuffer != nullptr) {
+        mpVertexBuffer->release();
+        mpVertexBuffer = nullptr;
+    }
+    if (mpIndexBuffer != nullptr) {
+        mpIndexBuffer->release();
+        mpIndexBuffer = nullptr;
+    }
+    if (mpMaterial != nullptr) {
+        mpMaterial->release();
+        mpMaterial = nullptr;
+    }
+    u32 id = getDTI().mID;
+    void* pLmat = mLmat;
+    u32 modelId = rModel::DTI.mID;
+    MtMemoryAllocator::getAllocator(rModel::DTI)->memFree(pLmat);
+    if (id != modelId) {
         {
-            void* p = mRCNInfo.map_vertex_base;
+            void* p = mImat;
             MtMemoryAllocator::getAllocator(rModel::DTI)->memFree(p);
         }
-        mRCNInfo.map_vertex_base = nullptr;
+        {
+            void* p = mJointInfo;
+            MtMemoryAllocator::getAllocator(rModel::DTI)->memFree(p);
+        }
+        {
+            void* p = mPrimitiveInfo;
+            MtMemoryAllocator::getAllocator(rModel::DTI)->memFree(p);
+        }
+        {
+            void* p = mPartsInfo;
+            MtMemoryAllocator::getAllocator(rModel::DTI)->memFree(p);
+        }
+        {
+            void* p = mBoundaryInfo;
+            MtMemoryAllocator::getAllocator(rModel::DTI)->memFree(p);
+        }
+        {
+            void* p = mMaterialName;
+            MtMemoryAllocator::getAllocator(rModel::DTI)->memFree(p);
+        }
+    }
+    mLmat = nullptr;
+    mImat = nullptr;
+    mJointInfo = nullptr;
+    mPrimitiveInfo = nullptr;
+    mBoundaryInfo = nullptr;
+    mPartsInfo = nullptr;
+    mMaterialName = nullptr;
+    mPrimitiveNum = 0;
+    mMaterialNum = 0;
+    mJointNum = 0;
+    mPartsNum = 0;
+    mRCNInfo.triangle_num = 0;
+    if (mRCNInfo.triangle != nullptr) {
+        mRCNInfo.triangle->release();
+        mRCNInfo.triangle = nullptr;
+    }
+    if (mRCNInfo.vertex_to_index != nullptr) {
+        mRCNInfo.vertex_to_index->release();
+        mRCNInfo.vertex_to_index = nullptr;
+    }
+    {
+        void* p = mRCNInfo.map_vertex_base;
+        MtMemoryAllocator::getAllocator(rModel::DTI)->memFree(p);
+    }
+    mRCNInfo.map_vertex_base = nullptr;
 }
 
 MT_CTSTR rModel::getExt() const {
@@ -352,7 +339,6 @@ rMaterial* rModel::getMaterialResource() {
 }
 
 u32 rModel::getPrimitiveIndexFromParts(u32 parts_no) {
-    // Approximate from the ELF
     if (mPrimitiveNum != 0) {
         u32 i = 0;
         PRIMITIVE_INFO* p2 = mPrimitiveInfo;
@@ -379,8 +365,7 @@ rModel::~rModel() {
     this->rModel::clear();
 }
 
-__attribute__((weak)) void rModel::initMaterial() {
-    // Approximate from the ELF
+void rModel::initMaterial() {
     sResource* t0 = sResource::mpInstance;
     cResource* t1 = t0->create(rMaterial::DTI, &mPath[0], 1u);
     mpMaterial = static_cast<rMaterial*>(t1);
@@ -443,7 +428,6 @@ inline rModel::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id,
 rModel::MyDTI rModel::DTI("rModel", &::cResource::DTI, 672ul, 0u, 0u);
 
 MtObject* rModel::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) rModel;
 }
 

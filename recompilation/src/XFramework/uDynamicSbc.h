@@ -27,6 +27,7 @@ class cDraw;
 namespace nCollision { struct ScrMaterialInfo; }
 namespace nCollision { class cScrCommonFilter; }
 class rDynamicSbc;
+class sCollision;
 class uModel;
 
 // Declarations
@@ -42,6 +43,7 @@ using u8 = unsigned char;
 
 class uDynamicSbc : public cUnit
 {
+    friend class sCollision;
 public:
     class MyDTI;
     struct CpuSkiningJobInfo;
@@ -223,6 +225,53 @@ inline void uDynamicSbc::setSbcGroup(u8 GroupIndex) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline cBVHCollision& uDynamicSbc::getBvh(u32 PartsIndex, u32 BVHIndex) {
+    return *mpPartsInfo[PartsIndex].getBvhInfo(BVHIndex).getBvhPtr();
+}
+
+inline u32 uDynamicSbc::getBvhNum(u32 PartsIndex) const {
+    return mpPartsInfo[PartsIndex].getBvhInfoNum();
+}
+
+inline const uDynamicSbc::cPartsInfo& uDynamicSbc::getPartsInfoConst(u32 PartsIndex) const {
+    // unproven
+    return mpPartsInfo[PartsIndex];
+}
+
+inline MtTriangle uDynamicSbc::getTriangle(u32 PartsIndex, u32 BvhIndex, u32 TriIndex) const {
+    const rDynamicSbc::Triangle& Tri = mpStaticData->getTriangle(PartsIndex, getPartsInfoConst(PartsIndex).getBvhInfoConst(BvhIndex).mRootTriangleIndex + TriIndex);
+    return MtTriangle(mpSkinX[Tri.v0], mpSkinX[Tri.v2], mpSkinX[Tri.v1]);
+}
+
+inline bool uDynamicSbc::isPartsActiveByIndex(u32 PartsIndex) const {
+    return mFlgPartsActive[mpPartsInfo[PartsIndex].mPartsID];
+}
+
+inline cBVHCollision* uDynamicSbc::cBvhJobInfo::getBvhPtr() {
+    // unproven
+    return mpBvh;
+}
+
+inline void uDynamicSbc::cBvhJobInfo::memFree(void* padr) {
+    // unproven
+    MtMemoryAllocator::getAllocator(uDynamicSbc::DTI)->memFree(padr);
+}
+
+inline uDynamicSbc::cBvhJobInfo& uDynamicSbc::cPartsInfo::getBvhInfo(u32 BvhIndex) {
+    // unproven
+    return mBvhInfo[BvhIndex];
+}
+
+inline const uDynamicSbc::cBvhJobInfo& uDynamicSbc::cPartsInfo::getBvhInfoConst(u32 BvhIndex) const {
+    // unproven
+    return mBvhInfo[BvhIndex];
+}
+
+inline u32 uDynamicSbc::cPartsInfo::getBvhInfoNum() const {
+    // unproven
+    return mBvhInfoNum;
+}
 
 inline void uDynamicSbc::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uDynamicSbc::DTI)->memFree(p_addr);

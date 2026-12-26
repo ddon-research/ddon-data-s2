@@ -33,6 +33,7 @@ using u8 = unsigned char;
 
 class cArcLoaderBase : public MtObject
 {
+    friend class cTagArcLoad;
 public:
     enum
     {
@@ -188,12 +189,63 @@ public:
     bool moveArcTag();
 };
 
+#include <string.h>
 inline void* cArcLoaderBase::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline cArcLoader<16>::cArcLoader() {
+    mppArc = mArcBuff;
+    mpTag = mTagBuff;
+    mMaxNum = 16;
+    for (u32 i = 0; i < 16; i++) {
+        mArcBuff[i] = nullptr;
+        mTagBuff[i] = 0;
+    }
+}
+
+inline cArcLoader<1>::cArcLoader() {
+    mppArc = mArcBuff;
+    mpTag = mTagBuff;
+    mMaxNum = 1;
+    for (u32 i = 0; i < 1; i++) {
+        mArcBuff[i] = nullptr;
+        mTagBuff[i] = 0u;
+    }
+}
+
+inline cArcLoader<32>::cArcLoader() {
+    mppArc = mArcBuff;
+    mpTag = mTagBuff;
+    mMaxNum = 32;
+    memset(mArcBuff, 0, sizeof(mArcBuff));
+    memset(mTagBuff, 0, sizeof(mTagBuff));
+}
+
+inline cArcLoader<4>::cArcLoader() {
+    mppArc = mArcBuff;
+    mpTag = mTagBuff;
+    mMaxNum = 4;
+    for (u32 i = 0; i < 4; i++) {
+        mArcBuff[i] = nullptr;
+        mTagBuff[i] = 0u;
+    }
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtMemoryAllocator.h"
+
+inline bool cArcLoaderBase::isResultCancel() const {
+    return (mRetFlag & FLAG_ON_CANCEL) != 0;
+}
+
+inline bool cArcLoaderBase::isResultFailed() const {
+    return (mRetFlag & FLAG_ON_FAILED) != 0;
+}
+
+inline void cArcLoaderBase::setPrio(s16 pri) {
+    mPri = pri;
+}
 
 inline MtAllocator* cArcLoaderBase::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cArcLoaderBase::DTI);

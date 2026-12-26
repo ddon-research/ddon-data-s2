@@ -11,22 +11,55 @@ MtDTI::MtDTI() {
 }
 
 MtDTI::MtDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr, u32 alloc_id) {
-    DDON_STUB("MtDTI::MtDTI")
-    /* stub */
+    mName = class_name;
+    mSize = size >> 2;
+    mAttr = attr;
+    mpLink = nullptr;
+    if (id == 0) {
+        id = MtCRC::getCRC(class_name, 0xffffffff) & 0x7fffffff;
+    }
+    mID = id;
+    mAllocatorIndex = alloc_id;
+    if (ps == nullptr) {
+        ps = &mDTI;
+    }
+    mpParent = ps;
+    if (ps->mpChild != nullptr) {
+        MtDTI* pnext = ps->mpChild;
+        while (pnext->mpNext != nullptr) {
+            pnext = pnext->mpNext;
+        }
+        pnext->mpNext = this;
+        mpNext = nullptr;
+    } else {
+        ps->mpChild = this;
+    }
+    MtDTI* plink = mpHashTable[id & 0xff];
+    if (plink != nullptr) {
+        while (plink != nullptr) {
+            if (plink->mpLink == nullptr) {
+                plink->mpLink = this;
+                break;
+            }
+            plink = plink->mpLink;
+        }
+    } else {
+        mpHashTable[id & 0xff] = this;
+    }
 }
 
-__attribute__((weak)) const MtDTI* MtDTI::from(MT_CTSTR name, const MtDTI& root) {
-    if (name == nullptr) {
+const MtDTI* MtDTI::from(MT_CTSTR name, const MtDTI& root) {
+    if (name != nullptr) {
+        if ((root.mName != nullptr) && (strcmp(root.mName, name) == 0)) {
+            return &root;
+        }
+        return root.getType(name);
+    } else {
         return nullptr;
     }
-    if (root.mName != nullptr && strcmp(root.mName, name) == 0) {
-        return &root;
-    }
-    return root.getType(name);
 }
 
 const MtDTI* MtDTI::from(u32 id) {
-    // Approximate from the ELF
     MtDTI* v2_0;
     if (MtDTI::mpHashTable[static_cast<unsigned char>(id)] == nullptr) {
         v2_0 = nullptr;
@@ -49,7 +82,6 @@ const MtDTI* MtDTI::from(u32 id) {
 }
 
 void MtDTI::trace() {
-    // Approximate from the ELF
     u32 i = 0;
     MtDTI* * v1_0;
     for (;;) {
@@ -77,13 +109,46 @@ MtObject* MtDTI::newInstance() const {
     return nullptr;
 }
 
-__attribute__((weak)) void MtDTI::sort() {
-    DDON_STUB("MtDTI::sort")
-    /* stub */
+void MtDTI::sort() {
+    MtDTI* pentry = nullptr;
+    MtDTI* pchild = nullptr;
+    while (mpChild != nullptr) {
+        MtDTI* pdti = mpChild;
+        MtDTI* pmin = mpChild;
+        MtDTI* pminprev = nullptr;
+        MtDTI* pprev = nullptr;
+        while (pdti != nullptr) {
+            if (strcmp(pmin->mName, pdti->mName) > 0) {
+                pmin = pdti;
+                pminprev = pprev;
+            }
+            pprev = pdti;
+            pdti = pdti->mpNext;
+        }
+        if (pminprev != nullptr) {
+            pminprev->mpNext = pmin->mpNext;
+            pmin->mpNext = nullptr;
+        } else {
+            mpChild = pmin->mpNext;
+            pmin->mpNext = nullptr;
+        }
+        if (pchild != nullptr) {
+            pchild->mpNext = pmin;
+            pchild = pmin;
+        } else {
+            pentry = pmin;
+            pchild = pmin;
+        }
+    }
+    mpChild = pentry;
+    MtDTI* pdti = mpChild;
+    while (pdti != nullptr) {
+        pdti->sort();
+        pdti = pdti->mpNext;
+    }
 }
 
 MtDTI* MtDTI::getType(MT_CTSTR name) const {
-    // Approximate from the ELF
     MtDTI* pt = mpChild;
     MtDTI* v1_0;
     for (;;) {
@@ -109,7 +174,6 @@ MtDTI* MtDTI::getType(MT_CTSTR name) const {
 }
 
 void MtDTI::updateChildAlloc() {
-    // Approximate from the ELF
     if (mpChild != nullptr) {
         for (MtDTI* p_child = mpChild;;) {
             p_child->mAllocatorIndex = mAllocatorIndex;

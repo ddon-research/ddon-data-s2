@@ -99,8 +99,13 @@ inline void* cpOmDropItem::operator new(size_t sz, void* p_addr) {
 }
 
 // Included after the classes: the generic bodies below need these complete.
+#include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
 inline MtAllocator* cpOmDropItem::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpOmDropItem::DTI);
+}
+
+inline void cpOmDropItem::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cpOmDropItem::DTI)->memFree(p_addr);
 }

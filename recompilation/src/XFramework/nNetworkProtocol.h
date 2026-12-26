@@ -25,6 +25,8 @@ namespace nNetwork { class Session; }
 
 // Declarations
 namespace nNetwork { class Protocol; }
+namespace nNetwork { class ProtocolBroadcast; }
+namespace nNetwork { class ProtocolMinimum; }
 namespace nNetwork { class ProtocolStandard; }
 
 // Type aliases from DWARF
@@ -94,8 +96,139 @@ namespace nNetwork {
 }  // namespace nNetwork
 
 namespace nNetwork {
+    class ProtocolBroadcast : public nNetwork::Protocol
+    {
+    public:
+        enum
+        {
+            STATE_NONE = 0,
+            STATE_SEND = 1,
+            STATE_RECV = 2,
+        };
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        ProtocolBroadcast(MT_CTSTR name);
+        virtual ~ProtocolBroadcast();
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        virtual void createProperty(MtPropertyList& s);  // vtable slot 4
+        virtual void move();  // vtable slot 7
+        virtual bool put(const void* data_ptr, u32 data_size, s32 index, u32 param, u32 callback, s32 tag);  // vtable slot 10
+        virtual bool get(s32 index, nNetwork::PacketWriter& packet, u32 target, const nNetwork::Route* route);  // vtable slot 11
+        virtual void receive(s32 index, nNetwork::PacketReader& packet);  // vtable slot 12
+        bool isReady() const;
+        u32 getProgress() const;
+    protected:
+        void clear();
+    protected:
+        s32 mState;  // offset: 0x18
+        u32 mIndex;  // offset: 0x1c
+        u32 mParam;  // offset: 0x20
+        u32 mProgress;  // offset: 0x24
+        u32 mSendPos;  // offset: 0x28
+        u32 mSendSize;  // offset: 0x2c
+        u32 mSendSequence;  // offset: 0x30
+        u8* mpSendBuffer;  // offset: 0x38
+        u32 mSendStart;  // offset: 0x40
+        u32 mRecvSize;  // offset: 0x44
+        u32 mSrcKey;  // offset: 0x48
+        u8* mpRecvBuffer;  // offset: 0x50
+        u32 mLastSec;  // offset: 0x58
+        u32 mUnrelSize;  // offset: 0x5c
+        u8 mUnrelBuffer[448];  // offset: 0x60
+        u32 mRecvSequence[16];  // offset: 0x220
+        u32 mRecvPos[16];  // offset: 0x260
+        u8 mRecvAck[16][256];  // offset: 0x2a0
+    public:
+        static const u32 UNIT_NUM = 65536;
+        static const u32 UNIT_SIZE = 448;
+        static const u32 HEAD_SIZE = 8;
+        static const u32 DATA_SIZE = 29360128;
+        static const u32 ACK_SIZE = 256;
+        static MyDTI DTI;
+    protected:
+        static const u32 MASK_CALLBACK = 15;
+    };
+}  // namespace nNetwork
+
+namespace nNetwork {
+    class ProtocolMinimum : public nNetwork::Protocol
+    {
+    public:
+        class MyDTI;
+        struct Buffer;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        struct Buffer
+        {
+        public:
+            void clear();
+        public:
+            u8 mFlag;  // offset: 0x0
+            u8 mLength;  // offset: 0x1
+            u8 mBuffer[255];  // offset: 0x2
+        };
+    public:
+        ProtocolMinimum(MT_CTSTR name);
+        virtual ~ProtocolMinimum() {}
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        virtual void remove(s32 index);  // vtable slot 9
+        virtual bool put(const void* data_ptr, u32 data_size, s32 index, u32 param, u32 callback, s32 tag);  // vtable slot 10
+        virtual bool get(s32 index, nNetwork::PacketWriter& packet, u32 target, const nNetwork::Route* route);  // vtable slot 11
+        virtual void receive(s32 index, nNetwork::PacketReader& packet);  // vtable slot 12
+        virtual void dbgGetSummary(s32 index, MtString& sum);  // vtable slot 13
+    protected:
+        Buffer mBuffer[16];  // offset: 0x18
+    public:
+        static const u32 HEAD_SIZE = 2;
+        static const u32 DATA_SIZE = 255;
+        static MyDTI DTI;
+    protected:
+        static const u32 MASK_CALLBACK = 15;
+    };
+}  // namespace nNetwork
+
+namespace nNetwork {
     class ProtocolStandard : public nNetwork::Protocol
     {
+        friend class nNetwork::Session;
     public:
         class MyDTI;
         class Queue;
@@ -256,6 +389,14 @@ inline void* nNetwork::Protocol::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline void* nNetwork::ProtocolBroadcast::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline void* nNetwork::ProtocolMinimum::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
 inline void* nNetwork::ProtocolStandard::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -295,6 +436,54 @@ inline nNetwork::ProtocolStandard::Queue::Queue() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline bool nNetwork::Protocol::isBroadcast() const {
+    return mBroadcast;
+}
+
+inline bool nNetwork::Protocol::isSystem() const {
+    return mSystem;
+}
+
+inline MtAllocator* nNetwork::ProtocolBroadcast::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
+inline nNetwork::ProtocolStandard::Buffer::Buffer() {
+    // unproven
+    mFatal = false;
+    mSequence = 0;
+    mpBlock = nullptr;
+    mpExtra = nullptr;
+    mLength = 0;
+    mTag = 0;
+}
+
+inline const void* nNetwork::ProtocolStandard::Buffer::getBuffer() const {
+    return mpExtra != nullptr ? mpExtra : mpBlock;
+}
+
+inline u32 nNetwork::ProtocolStandard::Buffer::getLength() const {
+    return mLength;
+}
+
+inline nNetwork::ProtocolStandard::Buffer::~Buffer() {
+    // unproven
+    clear();
+}
+
+inline u32 nNetwork::ProtocolStandard::Queue::pos(u16 seq) const {
+    return (seq - mHeadSequence) & 0xffff;
+}
+
+inline void nNetwork::ProtocolBroadcast::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nNetwork::ProtocolBroadcast::DTI)->memFree(p_addr);
+}
+
+inline void nNetwork::ProtocolMinimum::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nNetwork::ProtocolMinimum::DTI)->memFree(p_addr);
+}
 
 inline void nNetwork::ProtocolStandard::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nNetwork::ProtocolStandard::DTI)->memFree(p_addr);

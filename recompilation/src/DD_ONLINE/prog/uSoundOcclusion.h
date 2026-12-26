@@ -560,6 +560,30 @@ inline uSoundOcclusion::cOcclusionGroupManager::cOcclusionGroupManager() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemory.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../XFramework/cZoneContents.h"
+
+inline nSoundOcclusion::cFreeWorkContents::cFreeWorkContents() {
+    cZoneContents::setContentsName("FreeWork");
+    for (u32 i = 0; i < 4; ++i) {
+        mFreeWork[i] = 0;
+    }
+}
+
+inline void* nSoundOcclusion::cFreeWorkContents::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nSoundOcclusion::cFreeWorkContents::DTI)->memAlloc(sz, align, ::nSoundOcclusion::cFreeWorkContents::DTI.::MtDTI::getID());
+}
+
+inline uSoundOcclusion::cBoundingBox::PairWork::PairWork() {
+    IsEnd = false;
+    IsSetBounding = false;
+    MyLayoutIndex = 0xFFFFFFFF;
+    NearWorkIndex = 0xFFFFFFFF;
+    NearDist = 3.40282347e+38f;
+}
+
+inline void* uSoundOcclusion::cBoundingBox::PairWork::operator new[](size_t sz) {
+    return MtMemory::getAllocator(14)->memAlloc(sz, 16);
+}
 
 inline void cSoundOcclusionLayoutInfo::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cSoundOcclusionLayoutInfo::DTI)->memFree(p_addr);

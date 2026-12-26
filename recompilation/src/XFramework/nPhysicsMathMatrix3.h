@@ -62,3 +62,44 @@ namespace nPhysics {
 
 inline nPhysics::Math::Matrix3::Matrix3() {
 }
+
+// Included after the classes: the generic bodies below need these complete.
+#include "nPhysicsMathQuaternion.h"
+
+inline nPhysics::Math::Matrix3::Matrix3(const nPhysics::Math::Quaternion& value) {
+    load(value);
+}
+
+inline void nPhysics::Math::Matrix3::load(const nPhysics::Math::Quaternion& value) {
+    // unproven
+    const f32 x2 = value.getX() * 2.0f;
+    const f32 y2 = value.getY() * 2.0f;
+    const f32 z2 = value.getZ() * 2.0f;
+    const f32 wx = x2 * value.getW();
+    const f32 wy = y2 * value.getW();
+    const f32 wz = z2 * value.getW();
+    const f32 xx = value.getX() * x2;
+    const f32 xy = value.getX() * y2;
+    const f32 xz = value.getX() * z2;
+    const f32 yy = value.getY() * y2;
+    const f32 yz = value.getY() * z2;
+    const f32 zz = value.getZ() * z2;
+    mInstance[0].setX(1.0f - (yy + zz));
+    mInstance[0].setY(xy + wz);
+    mInstance[0].setZ(xz - wy);
+    mInstance[1].setX(xy - wz);
+    mInstance[1].setY(1.0f - (xx + zz));
+    mInstance[1].setZ(yz + wx);
+    mInstance[2].setX(xz + wy);
+    mInstance[2].setY(yz - wx);
+    mInstance[2].setZ(1.0f - (xx + yy));
+}
+
+inline const nPhysics::Math::Vector3& nPhysics::Math::Matrix3::operator[](const u32 index) const {
+    // unproven
+    return mInstance[index];
+}
+
+inline nPhysics::Math::Matrix3::~Matrix3() {
+    // unproven
+}

@@ -40,6 +40,7 @@ using u32 = unsigned int;
 
 class cAIConditionTreeNode : public cAIObject
 {
+    friend class cAIConditionTree;
 public:
     class MyDTI;
 public:
@@ -418,6 +419,14 @@ inline cAIConditionTreeNode::cAIConditionTreeNode() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline MtPropertyList& cAIConditionTree::getReferenceObjectProperty() {
+    return mReferenceObjectProperty;
+}
+
+inline MtAllocator* cAIConditionTreeNode::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(cAIConditionTreeNode::DTI);
+}
 
 inline void cAIConditionTree::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cAIConditionTree::DTI)->memFree(p_addr);

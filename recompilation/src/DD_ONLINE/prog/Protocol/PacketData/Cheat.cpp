@@ -17,7 +17,7 @@ void* CDataCheatInfo::operator new(size_t sz, u32 align) {
     return CDataCheatInfo::getAllocator()->memAlloc(sz, align, CDataCheatInfo::DTI.getID());
 }
 
-__attribute__((weak)) void CDataCheatInfo::operator delete(void* p_addr) {
+void CDataCheatInfo::operator delete(void* p_addr) {
     CDataCheatInfo::getAllocator()->memFree(p_addr);
 }
 

@@ -293,6 +293,17 @@ inline void* nShlBase::cShlStickContextInfo::operator new(size_t sz, void* p_add
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtMemoryAllocator.h"
 
+inline nShlBase::cShlFuwaMove::cShlFuwaMove() : mPos(0.0f), mDisplace(0.0f), mTimer(0.0f), mPeriod(0.0f), mScale(0.0f), mInitPeriod(0.0f), mInitScale(0.0f), mInitRandom(0.0f) {
+}
+
+inline void nShlBase::cShlFuwaMove::init(const MtVector3& period, const MtVector3& scale, const MtVector3& random) {
+    mPeriod = mInitPeriod = period;
+    mScale = mInitScale = scale;
+    mInitRandom = random;
+    mTimer = period;
+    update(1.0f);
+}
+
 inline MtAllocator* nShlBase::cShlStickContextInfo::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nShlBase::cShlStickContextInfo::DTI);
 }

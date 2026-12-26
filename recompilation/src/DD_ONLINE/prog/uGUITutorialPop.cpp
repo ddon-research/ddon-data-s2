@@ -1,10 +1,12 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUITutorialPop.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
 #include "../../MT/MtDTI.h"
+#include "../../MT/MtMath.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtString.h"
@@ -13,6 +15,9 @@
 #include "cGUIObjTextureRef.h"
 #include "../../XFramework/cGUIObject.h"
 #include "../../XFramework/cResource.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -35,7 +40,26 @@ void* uGUITutorialPop::operator new(size_t sz, u32 align) {
     return uGUITutorialPop::getAllocator()->memAlloc(sz, align, uGUITutorialPop::DTI.getID());
 }
 
-__attribute__((noinline)) uGUITutorialPop::~uGUITutorialPop() {
+uGUITutorialPop::uGUITutorialPop() : uGUIBase(1u, false) {
+    mpGUIRes = nullptr;
+    mpGUIMsg = nullptr;
+    mTagName = "";
+    mGuideNo = 100u;
+    mPageNo = 0u;
+    mImgNo = 0u;
+    mIsCreateGuideRequest = false;
+    mpInstLoading = nullptr;
+    mpObjMsg = nullptr;
+    mpObjTexImg = nullptr;
+    mpHLPage = nullptr;
+    mImgArcTicket = sArchiveManager::INVALID_TICKET;
+    mpTexImg = nullptr;
+    orBaseF(BASEF_AAM | BASEF_WINDOW);
+    setEndType(ENDTYPE_EXIT);
+    setArcTag(rArchiveListArray::convTagId("uGUITutorialPop"), 0u, false);
+}
+
+uGUITutorialPop::~uGUITutorialPop() {
     const TICKET t1 = mImgArcTicket;
     const TICKET t2 = sArchiveManager::INVALID_TICKET;
     if (t1 != t2) {
@@ -61,7 +85,6 @@ void uGUITutorialPop::createProperty(MtPropertyList& s) {
 }
 
 bool uGUITutorialPop::loadResource() {
-    // Approximate from the ELF
     if (sTutorialGuide::getInstance()->isFinishLoadGuideData(mGuideNo)) {
         if (mImgArcTicket == (sArchiveManager::INVALID_TICKET)) {
             sTutorialGuide::cOpenGuideNo* pOpenGude = sTutorialGuide::getInstance()->getOpenGuideData(mGuideNo);
@@ -186,7 +209,6 @@ __attribute__((weak)) void uGUITutorialPop::setup() {
 }
 
 void uGUITutorialPop::kill() {
-    // Approximate from the ELF
     this->uGUIBase::kill();
     sTutorialGuide* t0 = sTutorialGuide::getInstance();
     if (t0->mpTutorialDetail != nullptr) {
@@ -240,7 +262,6 @@ void uGUITutorialPop::updateInit() {
 }
 
 void uGUITutorialPop::updateWait() {
-    // Approximate from the ELF
     (&mButton)->update();
     mCloseBtn.uGUIBase::cReferenceUICloseBtn::update();
     mPager.uGUIBase::cReferenceUINumPager::update();

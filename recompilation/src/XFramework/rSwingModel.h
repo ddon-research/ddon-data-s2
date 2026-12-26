@@ -18,6 +18,7 @@ class MtTime;
 class MtVector3;
 class cSwingModel;
 namespace nDraw { class VertexBuffer; }
+class uOmSwingModelInstancing;
 
 // Declarations
 class rSwingModel;
@@ -34,6 +35,7 @@ using u32 = unsigned int;
 class rSwingModel : public cResource
 {
     friend class cSwingModel;
+    friend class uOmSwingModelInstancing;
 public:
     enum SWING_MODE
     {

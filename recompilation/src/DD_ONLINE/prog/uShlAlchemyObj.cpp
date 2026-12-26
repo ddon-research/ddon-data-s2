@@ -1,10 +1,10 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uShlAlchemyObj.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtPrimitive3D.h"
 #include "../../MT/MtProperty.h"
@@ -15,7 +15,11 @@
 #include "../../XFramework/cUnit.h"
 #include "cpJob09.h"
 #include "cpObjCollision.h"
+#include "../../generated/shared/nDDOMath.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nShlBase.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rEffectProvider.h"
 #include "rObjCollision.h"
 #include "rShlParamList.h"
@@ -78,18 +82,13 @@ void cShlParamAlchemyObj::createPropertySE(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mActiveSe", &mActiveSe, 0u, 0u);
 }
 
-cShlParamAlchemyObj::~cShlParamAlchemyObj() {
-    // Approximate from the ELF
-}
-
 void cShlParamAlchemyObj::copy(const cShlParamBase* pParamBase) {
-    // Approximate from the ELF
     this->cShlParamBase::copy(pParamBase);
     const cShlParamAlchemyObj* pParam = static_cast<const cShlParamAlchemyObj*>(pParamBase);
     mHp = pParam->mHp;
-    mPushCollisionNo = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(pParamBase) + 360);
-    mPushGroup = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(pParamBase) + 364);
-    mActiveEffect = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(pParamBase) + 368);
+    mPushCollisionNo = pParam->mPushCollisionNo;
+    mPushGroup = pParam->mPushGroup;
+    mActiveEffect = pParam->mActiveEffect;
     mActiveSe = pParam->mActiveSe;
     mDamageActive = pParam->mDamageActive;
     isFuwaMove = pParam->isFuwaMove;
@@ -107,10 +106,6 @@ void cShlParamAlchemyObj::copy(const cShlParamBase* pParamBase) {
     mLimitHeightSpeed = pParam->mLimitHeightSpeed;
 }
 
-inline cShlParamAlchemyObj::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cShlParamAlchemyObj::MyDTI cShlParamAlchemyObj::DTI("cShlParamAlchemyObj", &::cShlParamBase::DTI, 432ul, 0u, 0u);
-
 MtObject* cShlParamAlchemyObj::MyDTI::newInstance() const {
     return new (16u) cShlParamAlchemyObj;
 }
@@ -120,8 +115,17 @@ const MtDTI& uShlAlchemyObj::getDTI() const {
 }
 
 uShlAlchemyObj::uShlAlchemyObj() {
-    DDON_STUB("uShlAlchemyObj::uShlAlchemyObj")
-    /* stub */
+    mHp = 1;
+    mFinalAngY = 0.0f;
+    mAngleRotateRno = ARR_STOP;
+    mKillWaitFrame = -1.0f;
+    mpEfcAreaHandle = nullptr;
+    mCameraShakeOnce = false;
+    mFlgRequestActiveEffect = false;
+    mFlgRequestActiveSe = false;
+    mpRequestActiveSeTarget = nullptr;
+    mLandHomingPosY = 0.0f;
+    mLandHomingRno = 0u;
 }
 
 uShlAlchemyObj::~uShlAlchemyObj() {
@@ -129,9 +133,24 @@ uShlAlchemyObj::~uShlAlchemyObj() {
     /* stub */
 }
 
-__attribute__((weak)) void uShlAlchemyObj::setup() {
-    DDON_STUB("uShlAlchemyObj::setup")
-    /* stub */
+void uShlAlchemyObj::setup() {
+    uShlBase::setup();
+    const cShlParamAlchemyObj* pParam = getShlParam();
+    if (pParam == nullptr) {
+        return;
+    }
+    mHp = pParam->mHp;
+    s32 add_collision = pParam->mPushCollisionNo;
+    setAddCollision(add_collision);
+    if (pParam->isFuwaMove) {
+        mFuwaMove.init(MtVector3(pParam->fuwaPeriod), MtVector3(pParam->fuwaScale), MtVector3(pParam->fuwaRandom));
+    }
+    if (pParam->mFlgUseAreaEffect && mpOwner->isHuman()) {
+        uHuman* pHuman = static_cast<uHuman*>(mpOwner);
+        if (pHuman != nullptr && pHuman->getJob() == nHuman::JOB_ID_09 && pHuman->mpJob09 != nullptr) {
+            mpEfcAreaHandle = pHuman->mpJob09->requestAreaEffect(pParam->mAreaEffectTime, this);
+        }
+    }
 }
 
 void uShlAlchemyObj::kill() {
@@ -153,23 +172,162 @@ void uShlAlchemyObj::updatePtr() {
     mpRequestActiveSeTarget = nullptr;
 }
 
-__attribute__((weak)) void uShlAlchemyObj::updateSub() {
-    DDON_STUB("uShlAlchemyObj::updateSub")
-    /* stub */
+void uShlAlchemyObj::updateSub() {
+    this->uShlBase::updateSub();
+    if (static_cast<const cShlParamAlchemyObj*>(mpShlParam2)->isFuwaMove) {
+        mFuwaMove.update(getDeltaTime());
+        mPos.x = mFuwaMove.mDisplace.x + mPos.x;
+        mPos.y = mFuwaMove.mDisplace.y + mPos.y;
+        mPos.z = mFuwaMove.mDisplace.z + mPos.z;
+    }
+    if (mFlgRequestActiveEffect) {
+        mFlgRequestActiveEffect = false;
+        requestActiveEffectCore();
+    }
+    if (mFlgRequestActiveSe) {
+        mFlgRequestActiveSe = false;
+        requestActiveSeCore();
+    }
+    if (mpOwner != nullptr) {
+        if (static_cast<const cShlParamAlchemyObj*>(mpShlParam2) != nullptr) {
+            if (0.0f > static_cast<const cShlParamAlchemyObj*>(mpShlParam2)->mKillDistance) {
+            } else {
+                if ((static_cast<const cShlParamAlchemyObj*>(mpShlParam2)->mKillDistance * static_cast<const cShlParamAlchemyObj*>(mpShlParam2)->mKillDistance) >= ((((getWorldPos().x - mpOwner->getWorldPos().x) * (getWorldPos().x - mpOwner->getWorldPos().x)) + ((getWorldPos().y - mpOwner->getWorldPos().y) * (getWorldPos().y - mpOwner->getWorldPos().y))) + ((getWorldPos().z - mpOwner->getWorldPos().z) * (getWorldPos().z - mpOwner->getWorldPos().z)))) {
+                } else {
+                    requestKill();
+                }
+            }
+        }
+    }
+    updateLandHoming();
+    f32 v4_9 = mKillWaitFrame;
+    if (v4_9 >= 0.0f) {
+        mKillWaitFrame = v4_9 - mDeltaTime;
+        if (0.0f > mKillWaitFrame) {
+            if (!isMaster()) {
+                if ((static_cast<const cShlParamAlchemyObj*>(mpShlParam2)->shlOption & 16u) != 0) {
+                    if (!mIsBreakSlaveSync) {
+                        mIsBreakSlaveSync = true;
+                        cContextInterface::setIsShlSlaveKill(mContextInterface.mpContextInstance, mContextInterface.mpContextCharacter, true);
+                    }
+                } else {
+                    requestKill();
+                }
+            } else {
+                if ((static_cast<const cShlParamAlchemyObj*>(mpShlParam2)->shlOption & 16u) != 0) {
+                    cContextInterface::setSlaveKillSyncSts(mContextInterface.mpContextInstance, mContextInterface.mpContextCharacter, static_cast<u8>(2));
+                }
+                requestKill();
+            }
+            return;
+        } else {
+            return;
+        }
+    } else {
+        return;
+    }
 }
 
-__attribute__((weak)) void uShlAlchemyObj::callbackDamage(cHitInfo* pInfo) {
-    DDON_STUB("uShlAlchemyObj::callbackDamage")
-    /* stub */
+void uShlAlchemyObj::callbackDamage(cHitInfo* pInfo) {
+    this->uShlBase::callbackDamage(pInfo);
+    const cShlParamAlchemyObj* t0 = static_cast<const cShlParamAlchemyObj*>(mpShlParam2);
+    if (t0 == nullptr) {
+        return;
+    }
+    if (!t0->mDamageActive) {
+        return;
+    }
+    mDamage = 0.0f;
+    if (!mIsCreateDamageShl) {
+        return;
+    }
+    if (mKillWaitFrame > 0.0f) {
+    } else {
+        mFlgRequestActiveEffect = true;
+        uDDOModel* t1 = pInfo->mpAtkModel;
+        mFlgRequestActiveSe = true;
+        mpRequestActiveSeTarget = t1;
+        s32 t2 = mHp;
+        mHp = t2 - 1;
+        if (t2 <= 0) {
+            if (t0->mIsWaitForKill) {
+                mKillWaitFrame = t0->mWaitForKillFrame;
+                mExtendDieTime = mExtendDieTime + 3.4028235e38f;
+                getObjCollisionPtr()->killNode(0u, static_cast<u32>(mCreateSeqNo));
+                uDDOModel* pModel = pInfo->getAttackerUnitPtr();
+                if (pModel != nullptr) {
+                    if (pModel->isMaster()) {
+                        if (pModel->mIsPlayer) {
+                            if (mCameraShakeOnce) {
+                                if (t0->mDamageCameraShake2 > -1) {
+                                    static_cast<sCameraExt*>(sCamera::getInstance())->setQuakePos(static_cast<u32>(t0->mDamageCameraShake2), 6ul, pModel->mPos);
+                                }
+                            } else {
+                                if (t0->mDamageCameraShake > -1) {
+                                    static_cast<sCameraExt*>(sCamera::getInstance())->setQuakePos(static_cast<u32>(t0->mDamageCameraShake), 6ul, pModel->mPos);
+                                }
+                                mCameraShakeOnce = true;
+                            }
+                        }
+                    }
+                }
+            } else {
+                requestKill();
+                uDDOModel* pModel = pInfo->getAttackerUnitPtr();
+                if (pModel != nullptr) {
+                    if (pModel->isMaster()) {
+                        if (pModel->mIsPlayer) {
+                            if (mCameraShakeOnce) {
+                                if (t0->mDamageCameraShake2 > -1) {
+                                    static_cast<sCameraExt*>(sCamera::getInstance())->setQuakePos(static_cast<u32>(t0->mDamageCameraShake2), 6ul, pModel->mPos);
+                                }
+                            } else {
+                                if (t0->mDamageCameraShake > -1) {
+                                    static_cast<sCameraExt*>(sCamera::getInstance())->setQuakePos(static_cast<u32>(t0->mDamageCameraShake), 6ul, pModel->mPos);
+                                }
+                                mCameraShakeOnce = true;
+                            }
+                        }
+                    }
+                }
+            }
+        } else {
+            uDDOModel* pModel = pInfo->getAttackerUnitPtr();
+            if (pModel != nullptr) {
+                if (pModel->isMaster()) {
+                    if (pModel->mIsPlayer) {
+                        if (mCameraShakeOnce) {
+                            if (t0->mDamageCameraShake2 > -1) {
+                                static_cast<sCameraExt*>(sCamera::getInstance())->setQuakePos(static_cast<u32>(t0->mDamageCameraShake2), 6ul, pModel->mPos);
+                            }
+                        } else {
+                            if (t0->mDamageCameraShake > -1) {
+                                static_cast<sCameraExt*>(sCamera::getInstance())->setQuakePos(static_cast<u32>(t0->mDamageCameraShake), 6ul, pModel->mPos);
+                            }
+                            mCameraShakeOnce = true;
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
 void uShlAlchemyObj::requestAngle(const MtQuaternion& quat) {
     mQuat = quat;
 }
 
-__attribute__((weak)) void uShlAlchemyObj::progKillRequest() {
-    DDON_STUB("uShlAlchemyObj::progKillRequest")
-    /* stub */
+void uShlAlchemyObj::progKillRequest() {
+    if (static_cast<const cShlParamAlchemyObj*>(mpShlParam2) == nullptr) {
+        return;
+    }
+    if (static_cast<const cShlParamAlchemyObj*>(mpShlParam2)->mIsWaitForKill) {
+        mKillWaitFrame = static_cast<const cShlParamAlchemyObj*>(mpShlParam2)->mWaitForKillFrame;
+        mExtendDieTime = mExtendDieTime + 3.4028235e38f;
+        getObjCollisionPtr()->killNode(0u, static_cast<u32>(mCreateSeqNo));
+    } else {
+        requestKill();
+    }
 }
 
 void uShlAlchemyObj::updateEfcHandle() {
@@ -191,14 +349,74 @@ void uShlAlchemyObj::applyWorldOffset(const MtVector3& offset, const MtVector3& 
     mFuwaMove.mPos.z = offset.z + mFuwaMove.mPos.z;
 }
 
-__attribute__((weak)) void uShlAlchemyObj::requestActiveEffectCore() {
-    DDON_STUB("uShlAlchemyObj::requestActiveEffectCore")
-    /* stub */
+void uShlAlchemyObj::requestActiveEffectCore() {
+    if (mprEpv == nullptr) {
+        return;
+    }
+    if (mpOwner != nullptr && !mpOwner->mIsPlayer &&
+        (getShlParamBase()->efOption & cShlParamBase::EO_PL_ONLY) != 0) {
+        return;
+    }
+    if (static_cast<const cShlParamAlchemyObj*>(getShlParamBase())->mActiveEffect < 0) {
+        return;
+    }
+    
+    sEffectExt::EfcParam param;
+    if ((getShlParamBase()->efOption & cShlParamBase::EO_SHL_CONST) != 0) {
+        param.setParent(getEfctParent(), -1);
+    } else {
+        param.setPos(mPos);
+    }
+    uDDOModel* pOrigin = this;
+    if ((getShlParamBase()->efOption & cShlParamBase::EO_ORIGIN_ONER) != 0) {
+        pOrigin = mpOwner;
+    }
+    param.setMaterialFlag(mMaterialFlag);
+    if (mpEfcHandle != nullptr) {
+        static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mpEfcHandle, 4u);
+        mpEfcHandle = nullptr;
+    }
+    mpEfcHandle = static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(
+        mprEpv, getEpvIndex(), static_cast<const cShlParamAlchemyObj*>(getShlParamBase())->mActiveEffect, param, pOrigin);
 }
 
 __attribute__((weak)) void uShlAlchemyObj::requestActiveSeCore() {
-    DDON_STUB("uShlAlchemyObj::requestActiveSeCore")
-    /* stub */
+    uDDOModel* v0_0 = mpRequestActiveSeTarget;
+    s32 reqNo;
+    rSoundRequest* v0_2;
+    unsigned int v1_1;
+    sSound* v1_3;
+    if (v0_0 != nullptr) {
+        v0_2 = mprSE;
+        if (v0_2 != nullptr) {
+            if (static_cast<const cShlParamAlchemyObj*>(mpShlParam2) != nullptr) {
+                reqNo = static_cast<const cShlParamAlchemyObj*>(mpShlParam2)->mActiveSe;
+                if (reqNo <= -1) {
+                    return;
+                } else {
+                    if (mpOwner != nullptr) {
+                        if ((static_cast<const cShlParamAlchemyObj*>(mpShlParam2)->getGroupParam()->seOption & 1u) != 0) {
+                            if (mpOwner->mIsEnemy) {
+                                v1_1 = reqNo + 100;
+                                v1_3 = sSound::getInstance();
+                                goto region_cbb09e;
+                            }
+                        }
+                    }
+                }
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    } else {
+        return;
+    }
+    v1_1 = reqNo;
+    v1_3 = sSound::getInstance();
+    region_cbb09e:;
+    static_cast<sSoundExt*>(v1_3)->requestSeEx(v0_2, v1_1, static_cast<MtObject*>(v0_0), mPos);
 }
 
 __attribute__((weak)) void uShlAlchemyObj::updateLandHoming() {
@@ -206,12 +424,15 @@ __attribute__((weak)) void uShlAlchemyObj::updateLandHoming() {
     /* stub */
 }
 
+MtObject* uShlAlchemyObj::MyDTI::newInstance() const {
+    return new (16u) uShlAlchemyObj;
+}
+
 inline uShlAlchemyObj::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uShlAlchemyObj::MyDTI uShlAlchemyObj::DTI("uShlAlchemyObj", &::uShlBase::DTI, 11136ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uShlAlchemyObj::MyDTI::newInstance() const {
-    DDON_STUB("uShlAlchemyObj::MyDTI::newInstance")
-    return nullptr;
-}
+inline cShlParamAlchemyObj::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cShlParamAlchemyObj::MyDTI cShlParamAlchemyObj::DTI("cShlParamAlchemyObj", &::cShlParamBase::DTI, 432ul, 0u, 0u);
 

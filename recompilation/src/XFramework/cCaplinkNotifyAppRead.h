@@ -108,6 +108,14 @@ inline nCaplink::NotifyAppReadReqCtx::NotifyAppReadReqCtx() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline nCaplink::NotifyAppReadReqCtx::JsonParser::JsonParser() {
+    // unproven
+}
+
+inline void nCaplink::NotifyAppReadReqCtx::JsonParser::setParent(nCaplink::NotifyAppReadReqCtx* parent) {
+    mpParent = parent;
+}
+
 inline void nCaplink::NotifyAppReadReqCtx::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCaplink::NotifyAppReadReqCtx::DTI)->memFree(p_addr);
 }

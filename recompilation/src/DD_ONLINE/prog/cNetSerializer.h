@@ -161,6 +161,10 @@ private:
     static const u32 BUFFER = 64;
 };
 
+inline bool BitWriter::isEliasDelta() const {
+    return this->mIsEliasDelta;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtStream.h"
 
@@ -168,6 +172,70 @@ inline BitReader::BitReader(MtStream& in) : mStream(in), mBitPos(64), mIsEliasDe
     fillBuffer();
 }
 
+inline u32 BitReader::alphaDecode() {
+    u32 value = 0;
+    while (readBit() == 0 && value + 1 < BUFFER) {
+        value++;
+    }
+    return value;
+}
+
+inline u32 BitReader::gammaDecode() {
+    u32 length = alphaDecode();
+    u32 value = readNumber<u32>(length) | (1u << length);
+    return value;
+}
+
+inline bool BitReader::isEliasDelta() const {
+    return mIsEliasDelta;
+}
+
+inline u32 BitReader::readBit() {
+    return readU32(1);
+}
+
+inline bool BitReader::readBool() {
+    return readBit() != 0;
+}
+
+inline s32 BitReader::readEliasS32() {
+    s32 sign = readBool() ? -1 : 1;
+    u32 length = gammaDecode() - 1;
+    return sign * static_cast<s32>(((readNumber<u64>(length) | (1ul << length)) - 1));
+}
+
+inline u16 BitReader::readEliasU16() {
+    u32 length = gammaDecode() - 1;
+    return (readNumber<u32>(length) | (1ul << length)) - 1;
+}
+
+inline u32 BitReader::readEliasU32() {
+    u32 length = gammaDecode() - 1;
+    return (readNumber<u64>(length) | (1ul << length)) - 1;
+}
+
+inline u64 BitReader::readEliasU64() {
+    u32 length = gammaDecode() - 1;
+    return (readNumber<u64>(length) | (1ul << length)) - 1;
+}
+
+inline u8 BitReader::readEliasU8() {
+    u32 length = gammaDecode() - 1;
+    return (readNumber<u16>(length) | (1ul << length)) - 1;
+}
+
 inline BitReader::~BitReader() {
     mStream.seek(static_cast<s32>((mBitPos + 7) / 8 - mBytesInBuffer), MtStream::ORG_CURRENT);
+}
+
+inline void BitWriter::writeEliasU16(u16 val) {
+    deltaEncode<u32>(val);
+}
+
+inline void BitWriter::writeEliasU32(u32 val) {
+    deltaEncode<u64>(val);
+}
+
+inline void BitWriter::writeEliasU64(u64 val) {
+    deltaEncode(val);
 }

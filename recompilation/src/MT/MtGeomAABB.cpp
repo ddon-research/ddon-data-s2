@@ -65,9 +65,17 @@ void MtGeomAABB::getBoundingAABB(MtAABB& aabb) const {
     aabb.maxpos.pad_ = 0.0f;
 }
 
-__attribute__((weak)) void MtGeomAABB::getBoundingSphere(MtSphere& sphere) const {
-    DDON_STUB("MtGeomAABB::getBoundingSphere")
-    /* stub */
+void MtGeomAABB::getBoundingSphere(MtSphere& sphere) const {
+    const f32 t0 = mAABB.maxpos.x;
+    const f32 t1 = mAABB.maxpos.y;
+    const f32 t2 = mAABB.minpos.x;
+    const f32 t3 = mAABB.minpos.y;
+    const f32 t4 = mAABB.maxpos.z;
+    const f32 t5 = mAABB.minpos.z;
+    sphere.pos.x = 0.5f * (t0 + t2);
+    sphere.pos.y = 0.5f * (t1 + t3);
+    sphere.pos.z = 0.5f * (t4 + t5);
+    sphere.r = __builtin_sqrtf((((t0 - (0.5f * (t0 + t2))) * (t0 - (0.5f * (t0 + t2)))) + ((t1 - (0.5f * (t1 + t3))) * (t1 - (0.5f * (t1 + t3))))) + ((t4 - (0.5f * (t4 + t5))) * (t4 - (0.5f * (t4 + t5)))));
 }
 
 bool MtGeomAABB::isIntersect(const MtVector3& pos) const {
@@ -246,22 +254,26 @@ bool MtGeomAABB::isFind(const MtTriangle& tri, const MtVector3& v, MtContact* pC
     return MtCollision::find(mAABB, tri, v, static_cast<f32*>(nullptr), pContact, static_cast<MtContact*>(nullptr), 0.0001f, 0.001f);
 }
 
-__attribute__((weak)) MtVector3 MtGeomAABB::getSupportConst(const MtVector3& v) const {
-    DDON_STUB("MtGeomAABB::getSupportConst")
-    __builtin_unreachable();
+MtVector3 MtGeomAABB::getSupportConst(const MtVector3& v) const {
+    MtVector3 result;
+    result.x = mAABB.minpos.x;
+    result.y = mAABB.minpos.y;
+    result.z = mAABB.minpos.z;
+    result.pad_ = 0.0f;
+    if (v.x > 0.0f) {
+        result.x = mAABB.maxpos.x;
+    }
+    if (v.y > 0.0f) {
+        result.y = mAABB.maxpos.y;
+    }
+    if (v.z > 0.0f) {
+        result.z = mAABB.maxpos.z;
+    }
+    return result;
 }
 
 MtVector3 MtGeomAABB::getInternalPos() const {
-    MtVector3 result;
-    const f32 t0 = mAABB.minpos.y;
-    const f32 t1 = mAABB.maxpos.y;
-    const f32 t2 = mAABB.minpos.z;
-    const f32 t3 = mAABB.maxpos.z;
-    result.x = 0.5f * (mAABB.minpos.x + mAABB.maxpos.x);
-    result.y = 0.5f * (t0 + t1);
-    result.z = 0.5f * (t2 + t3);
-    result.pad_ = 0.0f;
-    return result;
+    return MtVector3(0.5f * (mAABB.minpos.x + mAABB.maxpos.x), 0.5f * (mAABB.minpos.y + mAABB.maxpos.y), 0.5f * (mAABB.minpos.z + mAABB.maxpos.z));
 }
 
 void MtGeomAABB::addPos(const MtVector3& pos) {
@@ -273,7 +285,7 @@ void MtGeomAABB::addPos(const MtVector3& pos) {
     mAABB.maxpos.z = pos.z + mAABB.maxpos.z;
 }
 
-__attribute__((weak)) void MtGeomAABB::copy(const MtGeometry& input) {
+void MtGeomAABB::copy(const MtGeometry& input) {
     mAABB = static_cast<const MtGeomAABB&>(input).mAABB;
 }
 
@@ -281,8 +293,7 @@ inline MtGeomAABB::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32
 
 MtGeomAABB::MyDTI MtGeomAABB::DTI("MtGeomAABB", &::MtGeomConvex::DTI, 48ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* MtGeomAABB::MyDTI::newInstance() const {
-    DDON_STUB("MtGeomAABB::MyDTI::newInstance")
-    return nullptr;
+MtObject* MtGeomAABB::MyDTI::newInstance() const {
+    return new (16) MtGeomAABB;
 }
 

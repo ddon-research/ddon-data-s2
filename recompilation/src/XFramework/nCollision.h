@@ -6,6 +6,7 @@
 // Dependencies
 #include "../MT/MtDTI.h"
 #include "../MT/MtObject.h"
+#include "uModel.h"
 
 #include "../MT/MtAllocator.h"
 
@@ -26,6 +27,7 @@ namespace nCollision { struct ScrMaterialInfo; }
 namespace nCollision { class cAllocaterIntermediate; }
 namespace nCollision { class cScrCollisionMoveMatrix; }
 namespace nCollision { class cScrCommonFilter; }
+namespace nCollision { class uPreviewModel; }
 namespace nCollisionUtil { struct LoadBuffer; }
 namespace nCollisionUtil { class cOwnerSystem; }
 
@@ -326,6 +328,45 @@ namespace nCollision {
     };
 }  // namespace nCollision
 
+namespace nCollision {
+    class uPreviewModel : public ::uModel
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        uPreviewModel();
+        virtual ~uPreviewModel() {}
+        virtual void move();  // vtable slot 9
+        void setOwner(MtObject*);
+        void registOwner(MtObject*);
+        void unregistOwner();
+    protected:
+        MtObject* mpOwner;  // offset: 0x1f60
+    public:
+        static MyDTI DTI;
+    };
+}  // namespace nCollision
+
 namespace nCollisionUtil {
     struct LoadBuffer
     {
@@ -335,6 +376,7 @@ namespace nCollisionUtil {
 
         template <typename _CLASS> inline _CLASS* allocateNewBy(u32 ClassNum);
         void adjustmentAlignment(u32 align);
+        template <typename _TYPE> _TYPE* allocateBy(u32 AllocateNum);
     public:
         u8* pBuffer;  // offset: 0x0
         u32 Position;  // offset: 0x8
@@ -433,13 +475,75 @@ inline u8 nCollision::cScrCommonFilter::getScrGroupIndex() const {
     return this->mScrGroupIndex;
 }
 
+inline void* nCollision::uPreviewModel::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline nCollision::uPreviewModel::uPreviewModel() {
+    this->mpOwner = nullptr;
+}
+
 inline void* nCollisionUtil::cOwnerSystem::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
+#include "../MT/MtMemory.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline MtAllocator* nCollision::ScrMaterialInfo::getAllocator() {
+    // unproven
+    return MtMemory::getAllocator(4);
+}
+
+inline void* nCollision::ScrMaterialInfo::operator new[](size_t sz) {
+    // unproven
+    return getAllocator()->memAlloc(sz, 16u);
+}
+
+inline const MtMatrix& nCollision::cScrCollisionMoveMatrix::getMatrix() const {
+    return *mpaMatrix[MAT_ID_NOW];
+}
+
+inline MtMatrix& nCollision::cScrCollisionMoveMatrix::getMatrixByID(u32 id) {
+    // unproven
+    return *mpaMatrix[id];
+}
+
+inline MtMatrix& nCollision::cScrCollisionMoveMatrix::getMatrixInverseByID(u32 id) {
+    // unproven
+    return *mpaMatrixInverse[id];
+}
+
+inline const MtMatrix& nCollision::cScrCollisionMoveMatrix::getOldMatrix() const {
+    // unproven
+    return *mpaMatrix[MAT_ID_OLD];
+}
+
+inline bool nCollision::cScrCollisionMoveMatrix::isMatResetSet() const {
+    // unproven
+    return mFlgMatResetSet;
+}
+
+inline bool nCollision::cScrCollisionMoveMatrix::isMove() const {
+    return mFlgMoveEnable;
+}
+
+inline bool nCollision::cScrCommonFilter::isTarget(u32 TargetType, u32 TargetGroup) const {
+    // unproven
+    return isTargetType(TargetType) && isTargetGroup(TargetGroup);
+}
+
+inline bool nCollision::cScrCommonFilter::isTargetGroup(u32 TargetGroup) const {
+    // unproven
+    return (mScrGroup & TargetGroup) != 0;
+}
+
+inline bool nCollision::cScrCommonFilter::isTargetType(u32 TargetType) const {
+    // unproven
+    return (mScrType & TargetType) != 0;
+}
 
 inline void nCollision::cAllocaterIntermediate::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCollision::cAllocaterIntermediate::DTI)->memFree(p_addr);
@@ -455,6 +559,14 @@ inline void* nCollision::cScrCommonFilter::operator new(size_t sz, u32 align) {
 
 inline void nCollision::cScrCommonFilter::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCollision::cScrCommonFilter::DTI)->memFree(p_addr);
+}
+
+inline void* nCollision::uPreviewModel::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nCollision::uPreviewModel::DTI)->memAlloc(sz, align, ::nCollision::uPreviewModel::DTI.::MtDTI::mID);
+}
+
+inline void nCollision::uPreviewModel::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nCollision::uPreviewModel::DTI)->memFree(p_addr);
 }
 
 inline void* nCollisionUtil::cOwnerSystem::operator new(size_t sz, u32 align) {

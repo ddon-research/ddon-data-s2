@@ -19,33 +19,8 @@ const MtDTI& cAISvUserProcess::getDTI() const {
 }
 
 cAISvUserProcess::~cAISvUserProcess() {
-    // Approximate from the ELF
-    if (mpContainerListTop != nullptr) {
-        for (cAIUserProcessContainer* v0_5 = mpContainerListTop;;) {
-            cAIUserProcessContainer* t0 = v0_5->mpNext;
-            delete v0_5;
-            if (t0 != nullptr) {
-                v0_5 = t0;
-            } else {
-                break;
-            }
-        }
-    }
-    mpContainerListBottom = nullptr;
-    mpContainerListTop = nullptr;
-    if (mpUserObjectInfoListTop != nullptr) {
-        for (UserObjectInfo* v2_5 = mpUserObjectInfoListTop;;) {
-            UserObjectInfo* t1 = v2_5->mpNext;
-            delete v2_5;
-            if (t1 != nullptr) {
-                v2_5 = t1;
-            } else {
-                break;
-            }
-        }
-    }
-    mpUserObjectInfoListBottom = nullptr;
-    mpUserObjectInfoListTop = nullptr;
+    eraseContainerAll();
+    eraseUserObjectInfoAll();
 }
 
 MtUI* cAISvUserProcess::createUI(MtProperty& prop) {
@@ -57,19 +32,36 @@ void cAISvUserProcess::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_CLASSREF, "ContainerList", reinterpret_cast<MT_MFUNC>(&::cAISvUserProcess::getContainer), reinterpret_cast<MT_MFUNC>(&::cAISvUserProcess::setContainer), 160u, reinterpret_cast<MT_MFUNC>(&::cAISvUserProcess::getContainerNum), reinterpret_cast<MT_MFUNC>(&::cAISvUserProcess::setContainerNum));
 }
 
-__attribute__((weak)) void cAISvUserProcess::reset() {
+void cAISvUserProcess::reset() {
 }
 
-__attribute__((weak)) void cAISvUserProcess::move() {
+void cAISvUserProcess::move() {
 }
 
-__attribute__((weak)) void cAISvUserProcess::addContainer(cAIUserProcessContainer* pContainer) {
-    DDON_STUB("cAISvUserProcess::addContainer")
-    /* stub */
+void cAISvUserProcess::addContainer(cAIUserProcessContainer* pContainer) {
+    if (pContainer == nullptr) {
+        return;
+    }
+    if (searchContainer(pContainer->mName) != nullptr) {
+        delete pContainer;
+        return;
+    }
+    if (mpContainerListTop == nullptr) {
+        mpContainerListTop = pContainer;
+        pContainer->mpPrev = nullptr;
+    } else {
+        mpContainerListBottom->mpNext = pContainer;
+        pContainer->mpPrev = mpContainerListBottom;
+    }
+    pContainer->mpNext = nullptr;
+    mpContainerListBottom = pContainer;
+    for (u32 i = 0; i < pContainer->getProcessNum(); i++) {
+        cAIUserProcess* pProcess = pContainer->getProcess(i);
+        entryUserObject(pProcess->getOwnerDTI(), nullptr);
+    }
 }
 
 u32 cAISvUserProcess::getContainerNum() {
-    // Approximate from the ELF
     unsigned int i0_0 = 0;
     for (cAIUserProcessContainer* pc = mpContainerListTop;;) {
         if (pc == nullptr) {
@@ -82,11 +74,10 @@ u32 cAISvUserProcess::getContainerNum() {
     return i0_0;
 }
 
-__attribute__((weak)) void cAISvUserProcess::setContainerNum(u32 num) {
+void cAISvUserProcess::setContainerNum(u32 num) {
 }
 
 cAIUserProcessContainer* cAISvUserProcess::getContainer(u32 index) {
-    // Approximate from the ELF
     cAIUserProcessContainer* v1_0;
     if (index == 0) {
         v1_0 = mpContainerListTop;
@@ -115,62 +106,76 @@ cAIUserProcessContainer* cAISvUserProcess::getContainer(u32 index) {
 }
 
 cAIUserProcessContainer* cAISvUserProcess::searchContainer(MT_CTSTR n) {
-    // Approximate from the ELF
-    cAIUserProcessContainer* v2_8;
+    cAIUserProcessContainer* pc;
+    for (pc = mpContainerListTop; pc != nullptr; pc = pc->mpNext) {
+        s32 diff = (pc->mName.value != nullptr) ? strcmp(n, reinterpret_cast<MT_CTSTR>(pc->mName.value->str)) : strcmp(n, "");
+        if (diff == 0) {
+            break;
+        }
+    }
+    return pc;
+}
+
+cAIUserProcessContainer* cAISvUserProcess::searchContainer(MT_CTSTR n, const MtDTI& dti) {
+    cAIUserProcessContainer* v4_8;
     if (mpContainerListTop == nullptr) {
-        v2_8 = nullptr;
+        v4_8 = nullptr;
     } else {
-        for (cAIUserProcessContainer* pc = mpContainerListTop;;) {
-            if (pc->mName.value != nullptr) {
-                if (strcmp(n, reinterpret_cast<const char*>(pc->mName.value->str)) != 0) {
-                    if (pc->mpNext != nullptr) {
-                        pc = pc->mpNext;
+        cAIUserProcessContainer* pc = mpContainerListTop;
+        const MtDTI* v1_0;
+        for (;;) {
+            const MtDTI& t0 = pc->getDTI();
+            MT_CTSTR v1_1 = dti.mName;
+            v1_0 = &t0;
+            for (;;) {
+                if (v1_1 != v1_0->mName) {
+                    if (v1_0->mpParent != nullptr) {
+                        v1_0 = v1_0->mpParent;
                     } else {
                         break;
                     }
                 } else {
-                    v2_8 = pc;
-                    return v2_8;
+                    if (pc->mName.value != nullptr) {
+                        if (strcmp(n, reinterpret_cast<const char*>(pc->mName.value->str)) != 0) {
+                            break;
+                        }
+                    } else {
+                        if ((*n) != '\0') {
+                            break;
+                        }
+                    }
+                    v4_8 = pc;
+                    return v4_8;
                 }
+            }
+            if (pc->mpNext != nullptr) {
+                pc = pc->mpNext;
             } else {
-                if ((*n) != '\0') {
-                    if (pc->mpNext != nullptr) {
-                        pc = pc->mpNext;
-                    } else {
-                        break;
-                    }
-                } else {
-                    v2_8 = pc;
-                    return v2_8;
-                }
+                break;
             }
         }
-        v2_8 = nullptr;
+        v4_8 = nullptr;
     }
-    return v2_8;
+    return v4_8;
 }
 
-__attribute__((weak)) cAIUserProcessContainer* cAISvUserProcess::searchContainer(MT_CTSTR n, const MtDTI& dti) {
-    for (cAIUserProcessContainer* pc = mpContainerListTop; pc != nullptr; pc = pc->mpNext) {
-        if (pc->getDTI() == dti) {
-            if (strcmp(n, pc->mName.ptr()) == 0) {
-                return pc;
-            }
-        }
+void cAISvUserProcess::setContainer(cAIUserProcessContainer* pc, u32 index) {
+}
+
+void cAISvUserProcess::entryUserObject(const MtDTI* pDTI, MT_CTSTR listName) {
+    UserObjectInfo* pInfo = searchUserObjectInfo(pDTI);
+    if (pInfo != nullptr) {
+        return;
     }
-    return nullptr;
-}
-
-__attribute__((weak)) void cAISvUserProcess::setContainer(cAIUserProcessContainer* pc, u32 index) {
-}
-
-__attribute__((weak)) void cAISvUserProcess::entryUserObject(const MtDTI* pDTI, MT_CTSTR listName) {
-    DDON_STUB("cAISvUserProcess::entryUserObject")
-    /* stub */
+    pInfo = new (16u) UserObjectInfo;
+    if (pInfo != nullptr) {
+        addUserObjectInfo(pInfo);
+        pInfo->mpObjectDTI = pDTI;
+        pInfo->mpObjectInstance = nullptr;
+    }
 }
 
 cAISvUserProcess::UserObjectInfo* cAISvUserProcess::searchUserObjectInfo(MT_CTSTR n) {
-    // Approximate from the ELF
     UserObjectInfo* v2_8;
     if (mpUserObjectInfoListTop == nullptr) {
         v2_8 = nullptr;
@@ -204,14 +209,55 @@ const MtDTI& cAISvUserProcess::UserObjectInfo::getDTI() const {
     return cAISvUserProcess::UserObjectInfo::DTI;
 }
 
-cAISvUserProcess::UserObjectInfo::~UserObjectInfo() {
-}
-
 inline cAISvUserProcess::UserObjectInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cAISvUserProcess::UserObjectInfo::MyDTI cAISvUserProcess::UserObjectInfo::DTI("cAISvUserProcess::UserObjectInfo", &::MtObject::DTI, 56ul, 0u, 0u);
 
 MtObject* cAISvUserProcess::UserObjectInfo::MyDTI::newInstance() const {
     return new (16u) cAISvUserProcess::UserObjectInfo;
+}
+
+inline void cAISvUserProcess::addUserObjectInfo(cAISvUserProcess::UserObjectInfo* pInfo) {
+    if (pInfo == nullptr) {
+        return;
+    }
+    if (mpUserObjectInfoListTop == nullptr) {
+        mpUserObjectInfoListTop = pInfo;
+        pInfo->mpPrev = nullptr;
+    } else {
+        mpUserObjectInfoListBottom->mpNext = pInfo;
+        pInfo->mpPrev = mpUserObjectInfoListBottom;
+    }
+    pInfo->mpNext = nullptr;
+    mpUserObjectInfoListBottom = pInfo;
+}
+
+inline void cAISvUserProcess::eraseContainerAll() {
+    cAIUserProcessContainer* pc = mpContainerListTop;
+    while (pc != nullptr) {
+        cAIUserProcessContainer* pdel = pc;
+        pc = pc->mpNext;
+        delete pdel;
+    }
+    mpContainerListTop = mpContainerListBottom = nullptr;
+}
+
+inline void cAISvUserProcess::eraseUserObjectInfoAll() {
+    cAISvUserProcess::UserObjectInfo* pc = mpUserObjectInfoListTop;
+    while (pc != nullptr) {
+        cAISvUserProcess::UserObjectInfo* pdel = pc;
+        pc = pc->mpNext;
+        delete pdel;
+    }
+    mpUserObjectInfoListTop = mpUserObjectInfoListBottom = nullptr;
+}
+
+inline cAISvUserProcess::UserObjectInfo* cAISvUserProcess::searchUserObjectInfo(const MtDTI* pdti) {
+    for (UserObjectInfo* pc = mpUserObjectInfoListTop; pc != nullptr; pc = pc->mpNext) {
+        if (pc->mpObjectDTI == pdti) {
+            return pc;
+        }
+    }
+    return nullptr;
 }
 

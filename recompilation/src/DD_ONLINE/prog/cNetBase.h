@@ -18,6 +18,10 @@ class MtPropertyList;
 class MtString;
 class MtUI;
 class cRemoteCall;
+namespace nNetBase { class cNetCtrl; }
+namespace nNetBase { class cNetGame; }
+namespace nNetBase { class cNetSet; }
+namespace nNetBase { class cNetTool; }
 namespace nNetMsg { class cNetMsgBase; }
 class uControl;
 
@@ -37,6 +41,10 @@ using u8 = unsigned char;
 namespace nNetBase {
     class cNetBase : public ::cRemoteProcedure
     {
+        friend class nNetBase::cNetCtrl;
+        friend class nNetBase::cNetGame;
+        friend class nNetBase::cNetSet;
+        friend class nNetBase::cNetTool;
     public:
         class MyDTI;
     public:
@@ -83,7 +91,7 @@ namespace nNetBase {
         void setGITK(u32 gitk);
         void setGITKGroup(u8 g);
         void setGITKId(u8 i);
-        void setGITKType(u8 t);
+        void setGITKType(u8 t = 0);
         void setGITKKind(u8 k);
         void setMsgId(u8);
         u8 getGITKGroup();
@@ -142,8 +150,16 @@ inline RPC_ID nNetBase::cNetBase::getRpcId() {
     return this->mRpcId;
 }
 
+inline void nNetBase::cNetBase::setGITKType(u8 t) {
+    this->mType = 0;
+}
+
 inline void nNetBase::cNetBase::setLastSendMsgId(u8 id) {
     this->mLastSendMsgId = id;
+}
+
+inline void nNetBase::cNetBase::setLastRecvMsgId(u8 id) {
+    this->mLastRecvMsgId = id;
 }
 
 inline void nNetBase::cNetBase::setLastSendFrame(u32 frame) {
@@ -161,6 +177,46 @@ inline u32 nNetBase::cNetBase::getCharacterId() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline nNetMsg::MSG_ADR nNetBase::cNetBase::getAdr() {
+    return mAdr;
+}
+
+inline void nNetBase::cNetBase::setAdr(nNetMsg::MSG_ADR adr) {
+    mAdr = adr;
+}
+
+inline void nNetBase::cNetBase::setCharacterId(u32 id) {
+    mCharacterId = id;
+}
+
+inline void nNetBase::cNetBase::setGITK(u32 gitk) {
+    setGITKGroup(gitk >> 24);
+    setGITKId(gitk >> 16);
+    setGITKType(gitk >> 8);
+    setGITKKind(gitk);
+}
+
+inline void nNetBase::cNetBase::setGITKGroup(u8 g) {
+    mGroup = g;
+}
+
+inline void nNetBase::cNetBase::setGITKId(u8 i) {
+    mId = i;
+}
+
+inline void nNetBase::cNetBase::setGITKKind(u8 k) {
+    mKind = k;
+}
+
+inline void nNetBase::cNetBase::setPrio(nNetMsg::MSG_PRIO prio) {
+    mPrio = prio;
+}
+
+inline void nNetBase::cNetBase::setup(RPC_ID id) {
+    mRpcId = id;
+    cRemoteProcedure::setup(id, "");
+}
 
 inline void nNetBase::cNetBase::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nNetBase::cNetBase::DTI)->memFree(p_addr);

@@ -22,11 +22,13 @@ class MtString;
 namespace via { namespace module { namespace http_patch { class ClientManager; } } }
 namespace via { namespace module { namespace http_patch { struct ExeFileInfo; } } }
 namespace via { namespace module { namespace http_patch { class FileController; } } }
+namespace via { namespace module { namespace http_patch { struct VersionInfo; } } }
 
 // Declarations
 namespace via { namespace module { namespace http_patch { class ExeVersionListener; } } }
 namespace via { namespace module { namespace http_patch { class FileListener; } } }
 namespace via { namespace module { namespace http_patch { class ParallelsListenerManager; } } }
+namespace via { namespace module { namespace http_patch { class VersionListListener; } } }
 
 // Type aliases from DWARF
 using MT_CHAR = char;
@@ -40,6 +42,7 @@ using size_t = _Sizet;
 using u32 = unsigned int;
 using u8 = unsigned char;
 namespace via { namespace module { namespace http_patch { using exefileinfo_array_t = MtCollisionUtil::MtArrayTemplateEx<via::module::http_patch::ExeFileInfo, true, 1>; } } }
+namespace via { namespace module { namespace http_patch { using versioninfo_array_t = MtCollisionUtil::MtArrayTemplateEx<via::module::http_patch::VersionInfo, true, 1>; } } }
 namespace via { using sha256 = via::hash<via::HashType_SHA256>; }
 namespace via { using sha256hash_t = via::hash<via::HashType_SHA256>::value_type; }
 
@@ -179,6 +182,23 @@ namespace via {
 namespace via {
     namespace module {
         namespace http_patch {
+            class VersionListListener : public via::module::http_patch::FileListener
+            {
+            public:
+                VersionListListener(via::module::http_patch::FileController* controller_ptr);
+                const via::module::http_patch::versioninfo_array_t& getVersionList();
+            private:
+                virtual bool secceedAfter();  // vtable slot 2
+            private:
+                via::module::http_patch::versioninfo_array_t mVersions;  // offset: 0x680
+            };
+        }  // namespace http_patch
+    }  // namespace module
+}  // namespace via
+
+namespace via {
+    namespace module {
+        namespace http_patch {
             class ExeVersionListener : public via::module::http_patch::FileListener
             {
             public:
@@ -200,6 +220,9 @@ namespace via {
     }  // namespace module
 }  // namespace via
 
+inline via::module::http_patch::FileListener::~FileListener() {
+}
+
 inline via::module::http_patch::PacketSaveType via::module::http_patch::FileListener::getSaveType() const {
     return this->mSaveType;
 }
@@ -212,8 +235,16 @@ inline size_t via::module::http_patch::FileListener::getDownloadFileSize() const
     return this->mDownloadFileSize;
 }
 
+inline size_t via::module::http_patch::FileListener::getMemoryStoreMaxSize() const {
+    return this->mStoreMaxSize;
+}
+
 inline const MtString& via::module::http_patch::FileListener::getCopyFileName() const {
     return this->mCopyFileName;
+}
+
+inline via::module::http_patch::FileController* via::module::http_patch::FileListener::getFileControllerPtr() const {
+    return this->mFileControllerPtr;
 }
 
 inline via::module::http_patch::FileListener& via::module::http_patch::ParallelsListenerManager::getListener(const size_t task_index) {
@@ -222,4 +253,29 @@ inline via::module::http_patch::FileListener& via::module::http_patch::Parallels
 
 inline via::module::http_patch::FileListener* via::module::http_patch::ParallelsListenerManager::getListenerPtr(const size_t task_index) {
     return this->mListenerPtr[task_index];
+}
+
+inline MT_CTSTR via::module::http_patch::FileListener::getTempPath() {
+    return mTempPath.ptr();
+}
+
+inline bool via::module::http_patch::FileListener::isAppendFile() const {
+    return mDownloadSplit;
+}
+
+inline bool via::module::http_patch::FileListener::isCopy() const {
+    return getSaveType() == PacketSaveType_DownloadFromTemp || getSaveType() == PacketSaveType_Download;
+}
+
+inline void via::module::http_patch::FileListener::setCopyFileName(MT_CTSTR dest_str, bool direct) {
+    setSaveType(via::module::http_patch::PacketSaveType_Temp);
+    mCopyFileName = dest_str;
+}
+
+inline void via::module::http_patch::FileListener::setPhase(via::module::http_patch::FileListener::Phase Phase) {
+    mPhase = Phase;
+}
+
+inline void via::module::http_patch::FileListener::setSaveType(via::module::http_patch::PacketSaveType type) {
+    mSaveType = type;
 }

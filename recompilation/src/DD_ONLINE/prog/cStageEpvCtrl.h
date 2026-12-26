@@ -87,6 +87,10 @@ inline void* cStageEpvCtrl::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void* cStageEpvCtrl::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cStageEpvCtrl::DTI)->memAlloc(sz, align, ::cStageEpvCtrl::DTI.::MtDTI::getID());
+}
+
 inline void cStageEpvCtrl::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cStageEpvCtrl::DTI)->memFree(p_addr);
 }

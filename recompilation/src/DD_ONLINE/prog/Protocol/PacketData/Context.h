@@ -1020,7 +1020,15 @@ inline CDataVector3::CDataVector3() {
 inline CDataContextBase::CDataContextBase() : m_nMemberIndex(0), m_unPawnId(0), m_nStageNo(0), m_nStartPosNo(0), m_Pos(), m_fAngleY(0.0f), m_ucSex(0), m_ucColor(0), m_wstrFirstName(), m_wstrLastName(), m_ContextEquipPerformanceList(), m_ContextEquipVisualList(), m_ContextEquipJobItemList(), m_bHideEquipHead(false), m_bHideEquipLantern(false), m_ucHmType(0), m_ucPawnType(0), m_unCharacterId(0), m_bSetWaitFlag(false), m_ContextNormalSkillList(), m_ContextSkillList(), m_ContextAbilityList(), m_unAbilityCostSum(0), m_unAbilityCostMax(0) {
 }
 
+inline void* CDataContextBase::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataContextBase::DTI)->memAlloc(sz, align, ::CDataContextBase::DTI.::MtDTI::getID());
+}
+
 inline CDataContextPlayerInfo::CDataContextPlayerInfo() : m_ucJob(0), m_fHP(0.0f), m_fMaxHP(0.0f), m_fWhiteHP(0.0f), m_fStamina(0.0f), m_fMaxStamina(0.0f), m_fWeight(0.0f), m_usLv(0), m_ullExp(0), m_unAtk(0), m_unDef(0), m_unMAtk(0), m_unMDef(0), m_unStrength(0), m_unDownPower(0), m_unShakePower(0), m_unStanPower(0), m_unConstitution(0), m_unGuts(0), m_ullJobPoint(0), m_unGainHp(0), m_unGainStamina(0), m_unGainAttack(0), m_unGainDefense(0), m_unGainMagicAttack(0), m_unGainMagicDefense(0), m_unActNo(0), m_ucRevivePoint(0), m_ucCustomSkillGroup(0), m_JobList(), m_ChargeEffectList(), m_OcdActiveList(), m_CliffPos(), m_CliffNormal(), m_CliffStartPos(), m_CliffStartOldPos(), m_ucCatchType(0), m_ucCatchJointNo(0), m_unCatchTargetUID(0), m_usCustomWork(0) {
+}
+
+inline void* CDataContextPlayerInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataContextPlayerInfo::DTI)->memAlloc(sz, align, ::CDataContextPlayerInfo::DTI.::MtDTI::getID());
 }
 
 inline CDataContextSetAdditional::CDataContextSetAdditional() : m_nMasterIndex(0), m_bMasterChangeFlag(false), m_fMoveSpeed(0.0f), m_fMoveAngle(0.0f), m_fAngleY(0.0f), m_unActNo(0u), m_ucActReqPrio(static_cast<u8>(0)), m_usActAtkAdjustUniqueID(static_cast<u16>(0)), m_unActFreeWork(0u), m_usUseRegionBit(static_cast<u16>(0)), m_ullHpWhite(static_cast<u64>(0)), m_usCommonWork(static_cast<u16>(0)), m_usCustomWork(static_cast<u16>(0)), m_fEnchantRate(0.0f), m_fAilmentDamage(0.0f), m_unClimbEnemyID(0u), m_nJointNo(0), m_usNodeIndex(static_cast<u16>(0)), m_usGeomIndex(static_cast<u16>(0)), m_unTargetUID(0u), m_unEnemyStatusGroupNoNum(0u), m_ullEnemyBitCtrlCollision(static_cast<u64>(0)), m_ucEnemyCtrlRegionSelectNo(static_cast<u8>(0)), m_ullEnemyBitCtrlParts(static_cast<u64>(0)), m_ullEnemyBitCtrlWorkRate(static_cast<u64>(0)), m_ullEnemyBitCtrlScale(static_cast<u64>(0)), m_ullEnemyBitCtrlMontage(static_cast<u64>(0)), m_unEnemyBitCtrlSyncBit(0u), m_bIsEnemyWaitting(false), m_bIsEnemyStartWait(false), m_ullAttackParamUIDForDmVec(static_cast<u64>(0)), m_unStateLive(0u), m_ucCatchType(static_cast<u8>(0)), m_ucCatchJointNo(static_cast<u8>(0)), m_unCatchTargetUID(0u), m_unQuestID(0u) {
@@ -1146,6 +1154,64 @@ inline void* CDataVector3::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::CDataVector3::DTI)->memAlloc(sz, align, ::CDataVector3::DTI.::MtDTI::getID());
 }
 
+template <> inline int nPacket::Write<CDataOcdActive>(CPacket& packet, const MtTypedArray<CDataOcdActive>& mtar);
+
+template <> inline int nPacket::Write<CDataOcdImmuneLv>(CPacket& packet, const MtTypedArray<CDataOcdImmuneLv>& mtar);
+
+template <> inline int nPacket::Write<CDataVector3>(CPacket& packet, const CDataVector3& d) {
+    if (::nPacket::Write(packet, d.m_fx) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_fy) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_fz) == 0) {
+        return 0;
+    }
+    packet.Update();
+    return 1;
+}
+
+template <> inline int nPacket::Read<CDataVector3>(CPacket& packet, CDataVector3& d) {
+    if (::nPacket::Read(packet, d.m_fx) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_fy) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_fz) == 0) {
+        return 0;
+    }
+    return 1;
+}
+
+template <> inline int nPacket::Write<CDataNetPos>(CPacket& packet, const CDataNetPos& d) {
+    if (::nPacket::Write(packet, d.m_dx) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_fy) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_dz) == 0) {
+        return 0;
+    }
+    packet.Update();
+    return 1;
+}
+
+template <> inline int nPacket::Read<CDataNetPos>(CPacket& packet, CDataNetPos& d) {
+    if (::nPacket::Read(packet, d.m_dx) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_fy) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_dz) == 0) {
+        return 0;
+    }
+    return 1;
+}
+
 template <> inline int nPacket::Read<CDataContextCrestData>(CPacket& packet, CDataContextCrestData& d) {
     return ::nPacket::Read(packet, d.m_usItemID) != 0;
 }
@@ -1168,6 +1234,17 @@ template <> inline int nPacket::Read<CDataContextJobData>(CPacket& packet, CData
     return 0;
 }
 
+template <> inline int nPacket::Write<CDataOcdActive>(CPacket& packet, const CDataOcdActive& d) {
+    if (::nPacket::Write(packet, d.m_ucOcdUID) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucOcdActiveLv) == 0) {
+        return 0;
+    }
+    packet.Update();
+    return 1;
+}
+
 template <> inline int nPacket::Read<CDataOcdActive>(CPacket& packet, CDataOcdActive& d) {
     if (::nPacket::Read(packet, d.m_ucOcdUID) != 0) {
         return ::nPacket::Read(packet, d.m_ucOcdActiveLv) != 0;
@@ -1175,11 +1252,319 @@ template <> inline int nPacket::Read<CDataOcdActive>(CPacket& packet, CDataOcdAc
     return 0;
 }
 
+template <> inline int nPacket::Write<CDataOcdImmuneLv>(CPacket& packet, const CDataOcdImmuneLv& d) {
+    if (::nPacket::Write(packet, d.m_ucIndex) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucImmuneLv) == 0) {
+        return 0;
+    }
+    packet.Update();
+    return 1;
+}
+
 template <> inline int nPacket::Read<CDataOcdImmuneLv>(CPacket& packet, CDataOcdImmuneLv& d) {
     if (::nPacket::Read(packet, d.m_ucIndex) != 0) {
         return ::nPacket::Read(packet, d.m_ucImmuneLv) != 0;
     }
     return 0;
+}
+
+template <>
+inline int nPacket::Read<CDataContextBase>(CPacket& packet, CDataContextBase& d) {
+    if (::nPacket::Read(packet, d.m_nMemberIndex) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unPawnId) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_nStageNo) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_nStartPosNo) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_Pos) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_fAngleY) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucSex) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucColor) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_wstrFirstName) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_wstrLastName) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ContextEquipPerformanceList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ContextEquipVisualList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ContextEquipJobItemList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_bHideEquipHead) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_bHideEquipLantern) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucHmType) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucPawnType) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unCharacterId) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_bSetWaitFlag) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ContextNormalSkillList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ContextSkillList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ContextAbilityList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unAbilityCostSum) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unAbilityCostMax) == 0) {
+        return 0;
+    }
+    return 1;
+}
+
+template <>
+inline int nPacket::Read<CDataContextPlayerInfo>(CPacket& packet, CDataContextPlayerInfo& d) {
+    if (::nPacket::Read(packet, d.m_ucJob) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_fHP) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_fMaxHP) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_fWhiteHP) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_fStamina) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_fMaxStamina) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_fWeight) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usLv) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ullExp) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unAtk) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unDef) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unMAtk) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unMDef) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unStrength) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unDownPower) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unShakePower) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unStanPower) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unConstitution) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unGuts) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ullJobPoint) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unGainHp) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unGainStamina) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unGainAttack) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unGainDefense) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unGainMagicAttack) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unGainMagicDefense) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unActNo) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucRevivePoint) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucCustomSkillGroup) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_JobList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ChargeEffectList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_OcdActiveList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_CliffPos) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_CliffNormal) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_CliffStartPos) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_CliffStartOldPos) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucCatchType) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucCatchJointNo) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unCatchTargetUID) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usCustomWork) == 0) {
+        return 0;
+    }
+    return 1;
+}
+
+template <>
+inline int nPacket::Read<CDataContextResist>(CPacket& packet, CDataContextResist& d) {
+    if (::nPacket::Read(packet, d.m_ucFireResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucIceResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucThunderResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucHolyResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucDarkResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucSpreadResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucFreezeResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucShockResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucAbsorbResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucDarkElmResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucPoisonResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucSlowResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucSleepResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucStunResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucWetResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucOilResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucSealResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucCurseResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucSoftResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucStoneResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucGoldResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucFireReduceResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucIceReduceResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucThunderReduceResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucHolyReduceResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucDarkReduceResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucAtkDownResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucDefDownResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucMAtkDownResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucMDefDownResist) == 0) {
+        return 0;
+    }
+    return 1;
 }
 
 template <> inline int nPacket::Read<CDataContextPawnInfo>(CPacket& packet, CDataContextPawnInfo& d) {
@@ -1259,9 +1644,362 @@ template <> inline int nPacket::Read<CDataContextSetBase>(CPacket& packet, CData
     return 0;
 }
 
+template <>
+inline int nPacket::Write<CDataContextSetAdditional>(CPacket& packet, const CDataContextSetAdditional& d) {
+    if (::nPacket::Write(packet, d.m_nMasterIndex) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_bMasterChangeFlag) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_Pos) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_fMoveSpeed) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_fMoveAngle) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_fAngleY) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unActNo) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucActReqPrio) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usActAtkAdjustUniqueID) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unActFreeWork) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ullHp) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usUseRegionBit) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ullHpWhite) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usCommonWork) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usCustomWork) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_OcdActiveList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_OcdImmuneLvList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_fEnchantRate) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_fAilmentDamage) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_CliffPos) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_CliffNormal) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_CliffStartPos) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_CliffStartOldPos) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unClimbEnemyID) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_nJointNo) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_JointOffset) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usNodeIndex) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usGeomIndex) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unTargetUID) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_TargetPos) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_nEncountAreaBuff) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unEnemyStatusGroupNoNum) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unEnemyStatusGroupNo) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unEnemyStatusSubGroupNo) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ullEnemyBitCtrlCollision) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucEnemyCtrlRegionSelectNo) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ullEnemyBitCtrlParts) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ullEnemyBitCtrlWorkRate) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ullEnemyBitCtrlScale) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ullEnemyBitCtrlMontage) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unEnemyBitCtrlSyncBit) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_bIsEnemyWaitting) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_bIsEnemyStartWait) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ullAttackParamUIDForDmVec) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_WallClimbPos) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_WallClimbNormal) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_WallClimbLandPos) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unStateLive) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucCatchType) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucCatchJointNo) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unCatchTargetUID) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unQuestID) == 0) {
+        return 0;
+    }
+    packet.Update();
+    return 1;
+}
+
+template <>
+inline int nPacket::Read<CDataContextSetAdditional>(CPacket& packet, CDataContextSetAdditional& d) {
+    if (::nPacket::Read(packet, d.m_nMasterIndex) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_bMasterChangeFlag) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_Pos) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_fMoveSpeed) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_fMoveAngle) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_fAngleY) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unActNo) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucActReqPrio) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usActAtkAdjustUniqueID) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unActFreeWork) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ullHp) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usUseRegionBit) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ullHpWhite) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usCommonWork) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usCustomWork) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_OcdActiveList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_OcdImmuneLvList) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_fEnchantRate) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_fAilmentDamage) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_CliffPos) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_CliffNormal) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_CliffStartPos) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_CliffStartOldPos) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unClimbEnemyID) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_nJointNo) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_JointOffset) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usNodeIndex) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usGeomIndex) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unTargetUID) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_TargetPos) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_nEncountAreaBuff) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unEnemyStatusGroupNoNum) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unEnemyStatusGroupNo) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unEnemyStatusSubGroupNo) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ullEnemyBitCtrlCollision) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucEnemyCtrlRegionSelectNo) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ullEnemyBitCtrlParts) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ullEnemyBitCtrlWorkRate) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ullEnemyBitCtrlScale) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ullEnemyBitCtrlMontage) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unEnemyBitCtrlSyncBit) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_bIsEnemyWaitting) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_bIsEnemyStartWait) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ullAttackParamUIDForDmVec) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_WallClimbPos) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_WallClimbNormal) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_WallClimbLandPos) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unStateLive) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucCatchType) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucCatchJointNo) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unCatchTargetUID) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unQuestID) == 0) {
+        return 0;
+    }
+    return 1;
+}
+
 template <> inline int nPacket::Read<CDataContextSetInfo>(CPacket& packet, CDataContextSetInfo& d) {
     if (::nPacket::Read(packet, d.m_Base) != 0) {
         return ::nPacket::Read(packet, d.m_Additional) != 0;
     }
     return 0;
+}
+
+template <> inline int nPacket::Write<CDataOcdActive>(CPacket& packet, const MtTypedArray<CDataOcdActive>& mtar) {
+    u32 dwSize = mtar.mLength;
+    if (dwSize > mtar.mBufsiz) {
+        return 0;
+    }
+    int nRet = ::nPacket::Write(packet, dwSize);
+    if (nRet > 0) {
+        for (u32 i = 0; i < dwSize; i++) {
+            const CDataOcdActive& t = *mtar.at(i);
+            ::nPacket::Write(packet, t);
+        }
+    }
+    return nRet;
+}
+
+template <> inline int nPacket::Write<CDataOcdImmuneLv>(CPacket& packet, const MtTypedArray<CDataOcdImmuneLv>& mtar) {
+    u32 dwSize = mtar.mLength;
+    if (dwSize > mtar.mBufsiz) {
+        return 0;
+    }
+    int nRet = ::nPacket::Write(packet, dwSize);
+    if (nRet > 0) {
+        for (u32 i = 0; i < dwSize; i++) {
+            const CDataOcdImmuneLv& t = *mtar.at(i);
+            ::nPacket::Write(packet, t);
+        }
+    }
+    return nRet;
 }

@@ -31,6 +31,7 @@ class rTexture;
 class cGUIFontFilter;
 class cGUIFontFilterBorder;
 class cGUIFontFilterGradationOverlay;
+class cGUIFontFilterShading;
 class cGUIFontFilterShadow;
 class cGUIFontFilterTextureBlend;
 
@@ -202,6 +203,46 @@ public:
     static MyDTI DTI;
 };
 
+class cGUIFontFilterShading : public cGUIFontFilter
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    cGUIFontFilterShading();
+    virtual ~cGUIFontFilterShading();
+    virtual MtUI* createUI(MtProperty& prop);  // vtable slot 2
+    virtual void createProperty(MtPropertyList& s);  // vtable slot 4
+    virtual void createParamProperty(MtPropertyList& s);  // vtable slot 6
+    virtual void updateDrawMTagChar(nGUI::MessageDrawState& state, nGUI::MTAG* pMTag);  // vtable slot 9
+    MtColor getColor() const;
+private:
+    void setColor(const MtColor& v);
+private:
+    MtColor mColor;  // offset: 0x10
+public:
+    static MyDTI DTI;
+};
+
 class cGUIFontFilterShadow : public cGUIFontFilter
 {
 public:
@@ -338,6 +379,10 @@ inline rTexture* cGUIFontFilterGradationOverlay::getTexture() {
     return this->mpTexture;
 }
 
+inline void* cGUIFontFilterShading::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
 inline void* cGUIFontFilterShadow::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -371,6 +416,35 @@ inline rTexture* cGUIFontFilterTextureBlend::getTexture() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline nGUI::VERTEX* cGUIFontFilter::writeCharVertices(nGUI::VERTEX* pVertex, f32 l, f32 t, f32 r, f32 b, f32 z, MtColor color, const rGUIFont::CHAR& ch) const {
+    // unproven
+    pVertex[0].x = l;
+    pVertex[0].y = t;
+    pVertex[0].z = z;
+    pVertex[0].u = ch.u + 0.5f;
+    pVertex[0].v = ch.v + 0.5f;
+    pVertex[0].color = color.rgba;
+    pVertex[1].x = r;
+    pVertex[1].y = t;
+    pVertex[1].z = z;
+    pVertex[1].u = ch.u + ch.tw - 0.5f;
+    pVertex[1].v = ch.v + 0.5f;
+    pVertex[1].color = color.rgba;
+    pVertex[2].x = l;
+    pVertex[2].y = b;
+    pVertex[2].z = z;
+    pVertex[2].u = ch.u + 0.5f;
+    pVertex[2].v = ch.v + ch.th - 0.5f;
+    pVertex[2].color = color.rgba;
+    pVertex[3].x = r;
+    pVertex[3].y = b;
+    pVertex[3].z = z;
+    pVertex[3].u = ch.u + ch.tw - 0.5f;
+    pVertex[3].v = ch.v + ch.th - 0.5f;
+    pVertex[3].color = color.rgba;
+    return pVertex + 4;
+}
+
 inline void cGUIFontFilterShadow::calcPosition() {
     mPosition.x = static_cast<f32>(mDistance) * MtMath::cosI(static_cast<s32>(static_cast<f32>(mRotation) * (4096.0f / 360.0f)));
     mPosition.y = static_cast<f32>(mDistance) * MtMath::sinI(static_cast<s32>(static_cast<f32>(mRotation) * (4096.0f / 360.0f)));
@@ -386,6 +460,10 @@ inline void* cGUIFontFilterGradationOverlay::operator new(size_t sz, u32 align) 
 
 inline void cGUIFontFilterGradationOverlay::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cGUIFontFilterGradationOverlay::DTI)->memFree(p_addr);
+}
+
+inline void cGUIFontFilterShading::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cGUIFontFilterShading::DTI)->memFree(p_addr);
 }
 
 inline void cGUIFontFilterShadow::operator delete(void* p_addr) {

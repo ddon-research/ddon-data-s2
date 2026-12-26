@@ -118,6 +118,10 @@ inline void* cpTalkPawn::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline u32 cpTalkPawn::getSex() {
+    return this->mSex;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"

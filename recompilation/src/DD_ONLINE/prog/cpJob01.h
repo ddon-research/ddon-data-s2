@@ -13,6 +13,8 @@ class MtDTI;
 class MtObject;
 class cHitInfo;
 class cHitInfoAfter;
+class cJob01Custom11;
+class cJob01Custom14;
 class uHuman;
 
 // Declarations
@@ -28,6 +30,8 @@ using u32 = unsigned int;
 
 class cpJob01 : public cpJobBase
 {
+    friend class cJob01Custom11;
+    friend class cJob01Custom14;
     friend class uHuman;
 public:
     enum GUARD_COLL_INDEX
@@ -105,6 +109,9 @@ inline cpJob01::cpJob01() {
     this->mGuardModeNoCancelTimer = 0.0f;
 }
 
+inline cpJob01::~cpJob01() {
+}
+
 inline void cpJob01::setGuardModeNoCancelTimer(f32 time) {
     this->mGuardModeNoCancelTimer = time;
 }
@@ -112,6 +119,14 @@ inline void cpJob01::setGuardModeNoCancelTimer(f32 time) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline bool cpJob01::isSuccessCounter() const {
+    return mIsSuccessCounter;
+}
+
+inline void cpJob01::setCounterWait(bool flag) {
+    mIsCaounterWait = flag;
+}
 
 inline MtAllocator* cpJob01::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpJob01::DTI);

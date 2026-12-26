@@ -22,6 +22,8 @@ class MtVector3;
 class MtVector4;
 class cAIPawnOrderParam;
 class cAIPawnSkillParamNode;
+class cPawnActInterReload;
+class cpPawnThink;
 class rAIPawnOrder;
 class rAIPawnSkillParamTbl;
 class rEffectProvider;
@@ -45,6 +47,8 @@ using u32 = unsigned int;
 
 class sAIPawnSys : public cSystem
 {
+    friend class cPawnActInterReload;
+    friend class cpPawnThink;
 public:
     enum
     {

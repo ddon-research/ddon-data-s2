@@ -24,11 +24,13 @@ class cGUIInstNull;
 class cGUIObjMessage;
 class cGUIObjPolygon;
 class cGUIObjTexture;
+class cMenuClanMemberList;
 class rGUI;
 class rGUIMessage;
 class uGUIMenuAreaInfo;
 
 // Declarations
+class uGUIClanMemberSelect;
 class uGUIClanStatus;
 class uGUIClanStatusBase;
 
@@ -47,6 +49,7 @@ using u8 = unsigned char;
 
 class uGUIClanStatusBase : public uGUIBase
 {
+    friend class cMenuClanMemberList;
 public:
     enum MEMBER_DISP_MODE
     {
@@ -258,6 +261,61 @@ protected:
     static const u32 COMMENT_BUFFER_SIZE = 1024;
 };
 
+class uGUIClanMemberSelect : public uGUIClanStatusBase
+{
+public:
+    enum CONTROL_ID
+    {
+        CONTROL_BUTTON = 0,
+        CONTROL_MEMBER = 1,
+    };
+    enum CONTROL_CATEGORY
+    {
+        CONTROL_CATEGORY_DEFAULT = 0,
+    };
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    uGUIClanMemberSelect();
+    virtual ~uGUIClanMemberSelect();
+    virtual s32 getSMenuCursorX();  // vtable slot 70
+    virtual s32 getSMenuCursorY();  // vtable slot 72
+protected:
+    virtual u32 getMemberListCursorPos();  // vtable slot 91
+    virtual void resetMemberListSize(u32 listSize, u32 cursorPos);  // vtable slot 92
+    virtual void initMembers();  // vtable slot 93
+    virtual void setupInstances();  // vtable slot 95
+    virtual void setupObjects();  // vtable slot 96
+    virtual void setupRefrenceUIs();  // vtable slot 97
+    virtual void setupControls();  // vtable slot 98
+    virtual void moveInput();  // vtable slot 87
+    virtual void moveEvent();  // vtable slot 88
+    virtual void onUpdateInit();  // vtable slot 99
+    virtual void onUpdateWait();  // vtable slot 100
+public:
+    static MyDTI DTI;
+};
+
 class uGUIClanStatus : public uGUIClanStatusBase
 {
 public:
@@ -329,6 +387,7 @@ public:
 public:
     class cHistoryItem : public uGUIBase::cScrollListItemBase
     {
+        friend class uGUIClanStatus;
     public:
         class MyDTI;
     public:
@@ -518,6 +577,15 @@ protected:
     static const s32 HISTORY_ITEM_NUM_MAX = 22;
 };
 
+inline void* uGUIClanMemberSelect::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline uGUIClanMemberSelect::uGUIClanMemberSelect() {
+    this->::uGUIBase::mBasePointerPrio = 7;
+    this->::uGUIBase::mPointerPrioRange = 1;
+}
+
 inline void* uGUIClanStatus::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -534,6 +602,10 @@ inline uGUIClanStatus::cHistoryItem::cHistoryItem() {
 
 inline void* uGUIClanStatus::cHistoryInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline uGUIClanStatus::cHistoryInfo::cHistoryInfo() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
+    this->mDate = 0;
 }
 
 inline uGUIClanStatus::cHistoryInfo::~cHistoryInfo() {
@@ -576,12 +648,24 @@ inline void* uGUIClanStatus::operator new(size_t sz, u32 align) {
     return uGUIClanStatus::getAllocator()->memAlloc(sz, align, uGUIClanStatus::DTI.getID());
 }
 
+inline bool uGUIClanStatusBase::Show(uGUIBase* gui) {
+    bool is_show = false;
+    if (gui != nullptr) {
+        is_show = static_cast<uGUIClanStatusBase*>(gui)->show();
+    }
+    return is_show;
+}
+
 inline MtAllocator* uGUIClanStatusBase::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIClanStatusBase::DTI);
 }
 
 inline void* uGUIClanStatusBase::operator new(size_t sz, u32 align) {
     return uGUIClanStatusBase::getAllocator()->memAlloc(sz, align, uGUIClanStatusBase::DTI.getID());
+}
+
+inline void uGUIClanMemberSelect::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uGUIClanMemberSelect::DTI)->memFree(p_addr);
 }
 
 inline void uGUIClanStatus::operator delete(void* p_addr) {
@@ -594,6 +678,14 @@ inline void* uGUIClanStatus::cHistoryItem::operator new(size_t sz, u32 align) {
 
 inline void uGUIClanStatus::cHistoryItem::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIClanStatus::cHistoryItem::DTI)->memFree(p_addr);
+}
+
+inline void* uGUIClanStatus::cHistoryInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIClanStatus::cHistoryInfo::DTI)->memAlloc(sz, align, ::uGUIClanStatus::cHistoryInfo::DTI.::MtDTI::getID());
+}
+
+inline void uGUIClanStatus::cHistoryInfo::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uGUIClanStatus::cHistoryInfo::DTI)->memFree(p_addr);
 }
 
 inline void uGUIClanStatusBase::operator delete(void* p_addr) {

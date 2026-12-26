@@ -2,6 +2,7 @@
 #include <new>
 #include "nPhysicsPhantom.h"
 #include "../MT/MtObject.h"
+#include "nPhysicsCollision.h"
 #include "nPhysicsList.h"
 #include "nPhysicsMathVector4.h"
 #include "nPhysicsShape.h"
@@ -11,34 +12,40 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) nPhysics::AABB nPhysics::Phantom::get_circumscribed_aabb() const {
-    DDON_STUB("nPhysics::Phantom::get_circumscribed_aabb")
-    __builtin_unreachable();
+nPhysics::AABB nPhysics::Phantom::get_circumscribed_aabb() const {
+    nPhysics::AABB output_aabb;
+    if (!isEnable()) {
+        output_aabb.Maximum.clear();
+        output_aabb.Minimum.clear();
+    } else {
+        output_aabb = mShape.get_circumscribed_aabb();
+    }
+    return output_aabb;
 }
 
 void nPhysics::Phantom::update() {
-    // Approximate from the ELF
-    if (!mUpdate) {
-        return;
+    if (mUpdate) {
+        mShape = mUpdateShape;
+        mUpdate = false;
     }
-    mShape.Type = mUpdateShape.Type;
-    mShape.MaterialNo = mUpdateShape.MaterialNo;
-    *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 48) = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 128);
-    *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 56) = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 136);
-    *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 64) = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 144);
-    *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 72) = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 152);
-    *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 80) = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 160);
-    *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 88) = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 168);
-    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 96) = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 176);
-    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 100) = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 180);
-    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 104) = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 184);
-    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 108) = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 188);
-    mUpdate = false;
 }
 
-__attribute__((weak)) nPhysics::CONTACT_INFO nPhysics::Phantom::closest(const nPhysics::SHAPES& shapes) const {
-    DDON_STUB("nPhysics::Phantom::closest")
-    __builtin_unreachable();
+nPhysics::CONTACT_INFO nPhysics::Phantom::closest(const nPhysics::SHAPES& shapes) const {
+    nPhysics::CONTACT_INFO result;
+    result.Distance = 1000.0f;
+    for (u32 j = 0; j < shapes.NumShape; j++) {
+        const nPhysics::SHAPE& shape = shapes.Shape[j];
+        nPhysics::CONTACT_INFO work_contact_info;
+        if (nPhysics::Collision::Closest(mShape, shape, work_contact_info)) {
+            if (work_contact_info.Distance < result.Distance) {
+                result = work_contact_info;
+                result.MaterialNo1 = 0;
+                result.MaterialNo2 = shape.get_material_no();
+                result.CubeMapID = nPhysics::CUBE_MAP_ID_INVALID;
+            }
+        }
+    }
+    return result;
 }
 
 bool nPhysics::Phantom::is_enable_collide_callback() const {

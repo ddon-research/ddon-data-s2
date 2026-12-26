@@ -757,6 +757,9 @@ inline void* uGUIBoxGachaInfo::cListInfo::operator new(size_t sz, void* p_addr) 
     return p_addr;
 }
 
+inline uGUIBoxGachaInfo::cListInfo::cListInfo() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
+}
+
 inline void* uGUIBoxGachaInfo::cItemInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -772,6 +775,54 @@ inline uGUIBoxGachaInfo::cItemInfo::cItemInfo() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "Protocol/UserSession/S2C.h"
+#include "cNetGameServer.h"
+#include "sItemManager.h"
+#include "sNetworkExt.h"
+
+inline void uGUIBoxGachaInfo::checkPriceInfo(u32 settlement, u32 price, u32 draw_num, s32 draw) {
+    s32 size = 0;
+    if (mBox) {
+        size = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getBoxGachaListPacket()->m_BoxGachaList.size();
+    } else {
+        size = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGachaListPacket()->m_GachaList.size();
+    }
+    if (mInfoIndex >= 0 && mInfoIndex < size) {
+        mBtnFlag = GACHA_BTN_NONE;
+        if (mBoughtItemNum + draw_num > 400) {
+            setBtnFlag(GACHA_BTN_BOUGHT_BOX_MAX);
+        }
+        if (settlement == GP_SETTLEMENT) {
+            u64 stone = sItemManager::getInstance()->getGp();
+            if (stone < price) {
+                setBtnFlag(GACHA_BTN_GP_NOT_ENOUGH);
+            }
+        } else {
+            u64 ticket = sItemManager::getInstance()->getTicket();
+            if (ticket < price) {
+                setBtnFlag(GACHA_BTN_CT_NOT_ENOUGH);
+            }
+        }
+        if (draw == 0) {
+            setBtnFlag(GACHA_BTN_DRAW_FAIL);
+        }
+    }
+}
+
+inline s32 uGUIBoxGachaInfo::getCtrlPos(cControl* pCtrl) {
+    if (pCtrl == nullptr) {
+        return 0;
+    }
+    return pCtrl->getCurrentPos();
+}
+
+inline uGUIBoxGachaInfo::cLotInfo* uGUIBoxGachaInfo::getLotInfo(u32 index) {
+    return static_cast<cLotInfo*>(mLotList.mListCtrl.getInfo(index));
+}
+
+inline void uGUIBoxGachaInfo::setBtnFlag(const uGUIBoxGachaInfo::GACHA_BTN_FLAG flag) {
+    mBtnFlag |= flag;
+}
 
 inline MtAllocator* uGUIBoxGachaInfo::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIBoxGachaInfo::DTI);
@@ -807,6 +858,10 @@ inline void uGUIBoxGachaInfo::cListItem::operator delete(void* p_addr) {
 
 inline void uGUIBoxGachaInfo::cLotInfo::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIBoxGachaInfo::cLotInfo::DTI)->memFree(p_addr);
+}
+
+inline void* uGUIBoxGachaInfo::cListInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIBoxGachaInfo::cListInfo::DTI)->memAlloc(sz, align, ::uGUIBoxGachaInfo::cListInfo::DTI.::MtDTI::getID());
 }
 
 inline void uGUIBoxGachaInfo::cListInfo::operator delete(void* p_addr) {

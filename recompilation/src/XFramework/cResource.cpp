@@ -47,9 +47,17 @@ void cResource::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mQuality", reinterpret_cast<MT_MFUNC>(&::cResource::getQuality), reinterpret_cast<MT_MFUNC>(&::cResource::setQuality), 145u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
 }
 
-__attribute__((weak)) MtTime cResource::getUpdateTime(MT_CTSTR fullpath) {
-    DDON_STUB("cResource::getUpdateTime")
-    __builtin_unreachable();
+MtTime cResource::getUpdateTime(MT_CTSTR fullpath) {
+    MtFile::FileInfo info;
+    MtTime base_time(0);
+    if (MtFile::findFile(info, fullpath)) {
+        if (mAttr & ATTR_NATIVE) {
+            base_time = info.mCreation;
+        } else {
+            base_time = info.mLastWrite;
+        }
+    }
+    return base_time;
 }
 
 MT_CTSTR cResource::getExt() const {
@@ -102,7 +110,7 @@ bool cResource::convertEx(MtStream&, cResource::CONVERT_TYPE type) {
     return false;
 }
 
-__attribute__((weak)) void cResource::clear() {
+void cResource::clear() {
 }
 
 u32 cResource::getState() {
@@ -121,7 +129,7 @@ void cResource::setTag(u32 tag) {
     mTag = tag;
 }
 
-__attribute__((weak)) void cResource::setPath(const MtString& s) {
+void cResource::setPath(const MtString& s) {
 }
 
 inline cResource::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

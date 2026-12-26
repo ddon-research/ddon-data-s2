@@ -35,10 +35,6 @@ const MtDTI& rCharacterEditTexturePalette::getDTI() const {
     return rCharacterEditTexturePalette::DTI;
 }
 
-rCharacterEditTexturePalette::~rCharacterEditTexturePalette() {
-    // Approximate from the ELF
-}
-
 bool rCharacterEditTexturePalette::loadData(MtDataReader& r, cCharacterEditTexturePalette* pData) {
     pData->loadData(r);
     nDDOIO::readData(r, pData->mUID);
@@ -55,7 +51,7 @@ u32 rCharacterEditTexturePalette::getDataVersion() const {
     return 34;
 }
 
-__attribute__((weak)) bool rCharacterEditTexturePalette::loadCore(MtDataReader& r) {
+bool rCharacterEditTexturePalette::loadCore(MtDataReader& r) {
     u32 t1;
     this->::rTbl2Base::readDataValue(r, t1);
     u32 t4 = t1;
@@ -102,6 +98,7 @@ template const cCharacterEditTexturePalette* rTbl2<cCharacterEditTexturePalette>
 
 template unsigned int rTbl2<cCharacterEditTexturePalette>::getDataNum() const;
 
-// Approximate from the ELF
 template rTbl2<cCharacterEditTexturePalette>::~rTbl2();
+
+template void rTbl2<cCharacterEditTexturePalette>::allocData(unsigned int);
 

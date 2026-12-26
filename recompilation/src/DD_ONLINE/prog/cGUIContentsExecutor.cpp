@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cGUIContentsExecutor.h"
 #include "Protocol/PacketData/EntryBoard.h"
 #include "../../MT/MtAllocator.h"
@@ -20,8 +21,11 @@
 #include "cQuestSvRequestManager.h"
 #include "cUIObject.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nNet.h"
 #include "nQuest.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUIMessage.h"
 #include "sArchiveManager.h"
@@ -58,8 +62,7 @@ void* cGUIContentsExecutor::operator new(size_t sz, u32 align) {
 }
 
 cGUIContentsExecutor::cGUIContentsExecutor(bool isLeader) {
-    DDON_STUB("cGUIContentsExecutor::cGUIContentsExecutor")
-    /* stub */
+    init(isLeader);
 }
 
 cGUIContentsExecutor::~cGUIContentsExecutor() {
@@ -78,8 +81,7 @@ void cGUIContentsExecutor::createProperty(MtPropertyList& s) {
     this->cUIObject::createProperty(s);
 }
 
-__attribute__((weak)) void cGUIContentsExecutor::release() {
-    // Approximate from the ELF
+void cGUIContentsExecutor::release() {
     if ((sUnit::mpInstance) != nullptr) {
         if (mpUnitTopSel != nullptr) {
             mpUnitTopSel->kill();
@@ -129,7 +131,6 @@ __attribute__((weak)) void cGUIContentsExecutor::update() {
 }
 
 void cGUIContentsExecutor::updateUnitPtr() {
-    // Approximate from the ELF
     if (mpUnitTopSel != nullptr) {
         if (!mpUnitTopSel->cUnit::isEnable()) {
             mpUnitTopSel = nullptr;
@@ -189,8 +190,11 @@ void cGUIContentsExecutor::cycleContentsCallback(u32 ErrorCode) {
     mStatus = mStatus & 0xFFFFFFFEu;
 }
 
-__attribute__((weak)) MtObject* cGUIContentsExecutor::MyDTI::newInstance() const {
-    DDON_STUB("cGUIContentsExecutor::MyDTI::newInstance")
-    return nullptr;
+inline cGUIContentsExecutor::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cGUIContentsExecutor::MyDTI cGUIContentsExecutor::DTI("cGUIContentsExecutor", &::cUIObject::DTI, 352ul, 0u, 0u);
+
+MtObject* cGUIContentsExecutor::MyDTI::newInstance() const {
+    return new (16u) cGUIContentsExecutor;
 }
 

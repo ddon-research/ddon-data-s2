@@ -29,10 +29,6 @@ cAdjLimitParam::cAdjLimitParam() {
     mDamageMin = 0.0f;
 }
 
-inline cAdjLimitParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cAdjLimitParam::MyDTI cAdjLimitParam::DTI("cAdjLimitParam", &::MtObject::DTI, 816ul, 0u, 0u);
-
 MtObject* cAdjLimitParam::MyDTI::newInstance() const {
     return new (16u) cAdjLimitParam;
 }
@@ -45,10 +41,6 @@ void cBlowSaveEmLvParam::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "Lv", &mKeyLv, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "減算値", &mSaveRate, 0u, 0u);
 }
-
-inline cBlowSaveEmLvParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cBlowSaveEmLvParam::MyDTI cBlowSaveEmLvParam::DTI("cBlowSaveEmLvParam", &::MtObject::DTI, 16ul, 0u, 0u);
 
 MtObject* cBlowSaveEmLvParam::MyDTI::newInstance() const {
     return new (16u) cBlowSaveEmLvParam;
@@ -63,10 +55,6 @@ void cCalcDamageAtdmAdj::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "ダメージ補正", &mDamageAdj, 0u, 0u);
 }
 
-inline cCalcDamageAtdmAdj::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cCalcDamageAtdmAdj::MyDTI cCalcDamageAtdmAdj::DTI("cCalcDamageAtdmAdj", &::MtObject::DTI, 16ul, 0u, 0u);
-
 MtObject* cCalcDamageAtdmAdj::MyDTI::newInstance() const {
     return new (16u) cCalcDamageAtdmAdj;
 }
@@ -79,10 +67,6 @@ void cCalcDamageAtdmAdjRate::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "武器攻撃防御力", &mKeyValue, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "攻防比への補正", &mAtdmAdjRate, 0u, 0u);
 }
-
-inline cCalcDamageAtdmAdjRate::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cCalcDamageAtdmAdjRate::MyDTI cCalcDamageAtdmAdjRate::DTI("cCalcDamageAtdmAdjRate", &::MtObject::DTI, 16ul, 0u, 0u);
 
 MtObject* cCalcDamageAtdmAdjRate::MyDTI::newInstance() const {
     return new (16u) cCalcDamageAtdmAdjRate;
@@ -102,12 +86,7 @@ void cCalcDamageLvAdj::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "スタミナダメージ補正", &mLvAdj[5], 0u, 0u);
 }
 
-inline cCalcDamageLvAdj::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cCalcDamageLvAdj::MyDTI cCalcDamageLvAdj::DTI("cCalcDamageLvAdj", &::MtObject::DTI, 40ul, 0u, 0u);
-
 MtObject* cCalcDamageLvAdj::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cCalcDamageLvAdj;
 }
 
@@ -122,10 +101,6 @@ void cDamageSaveEmLvParam::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "減算値係数C", &mSaveParamC, 0u, 0u);
 }
 
-inline cDamageSaveEmLvParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cDamageSaveEmLvParam::MyDTI cDamageSaveEmLvParam::DTI("cDamageSaveEmLvParam", &::MtObject::DTI, 24ul, 0u, 0u);
-
 MtObject* cDamageSaveEmLvParam::MyDTI::newInstance() const {
     return new (16u) cDamageSaveEmLvParam;
 }
@@ -137,10 +112,6 @@ const MtDTI& cDamageSpecialAdj::getDTI() const {
 void cDamageSpecialAdj::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "ダメージへの割合", &mDamageRate, 0u, 0u);
 }
-
-inline cDamageSpecialAdj::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cDamageSpecialAdj::MyDTI cDamageSpecialAdj::DTI("cDamageSpecialAdj", &::MtObject::DTI, 16ul, 0u, 0u);
 
 MtObject* cDamageSpecialAdj::MyDTI::newInstance() const {
     return new (16u) cDamageSpecialAdj;
@@ -169,10 +140,6 @@ void cDmJobAdjParam::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "吹き飛ばし値へ減算値係数", &mShrinkBlowSaveAdj, 0u, 0u);
 }
 
-inline cDmJobAdjParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cDmJobAdjParam::MyDTI cDmJobAdjParam::DTI("cDmJobAdjParam", &::MtObject::DTI, 72ul, 0u, 0u);
-
 MtObject* cDmJobAdjParam::MyDTI::newInstance() const {
     return new (16u) cDmJobAdjParam;
 }
@@ -188,10 +155,6 @@ void cDmJobPawnAdjParam::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "のけぞりぶっ飛び攻撃に対する補正", &mBaseBlowShrinkAdj, 0u, 0u);
 }
 
-inline cDmJobPawnAdjParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cDmJobPawnAdjParam::MyDTI cDmJobPawnAdjParam::DTI("cDmJobPawnAdjParam", &::MtObject::DTI, 24ul, 0u, 0u);
-
 MtObject* cDmJobPawnAdjParam::MyDTI::newInstance() const {
     return new (16u) cDmJobPawnAdjParam;
 }
@@ -206,10 +169,6 @@ void cDmLvPawnAdjParam::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "LV下駄(Wep)", &mLvAdjRateWep, 0u, 0u);
 }
 
-inline cDmLvPawnAdjParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cDmLvPawnAdjParam::MyDTI cDmLvPawnAdjParam::DTI("cDmLvPawnAdjParam", &::MtObject::DTI, 24ul, 0u, 0u);
-
 MtObject* cDmLvPawnAdjParam::MyDTI::newInstance() const {
     return new (16u) cDmLvPawnAdjParam;
 }
@@ -222,10 +181,6 @@ void cErosionShakeConvert::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "攻撃揺さぶりレート", &mKeyShakesRate, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "コアポイントの加算時間(Frame)", &mAddCoreTime, 0u, 0u);
 }
-
-inline cErosionShakeConvert::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cErosionShakeConvert::MyDTI cErosionShakeConvert::DTI("cErosionShakeConvert", &::MtObject::DTI, 16ul, 0u, 0u);
 
 MtObject* cErosionShakeConvert::MyDTI::newInstance() const {
     return new (16u) cErosionShakeConvert;
@@ -243,10 +198,6 @@ void cShrinkBlowValue::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "Y軸方向速度", &mSpeedY, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "Y軸方向減速", &mGravityY, 0u, 0u);
 }
-
-inline cShrinkBlowValue::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cShrinkBlowValue::MyDTI cShrinkBlowValue::DTI("cShrinkBlowValue", &::MtObject::DTI, 32ul, 0u, 0u);
 
 MtObject* cShrinkBlowValue::MyDTI::newInstance() const {
     return new (16u) cShrinkBlowValue;
@@ -470,10 +421,6 @@ u32 rAdjLimitParam::getDataVersion() const {
     return 5;
 }
 
-inline rAdjLimitParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rAdjLimitParam::MyDTI rAdjLimitParam::DTI("rAdjLimitParam", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
 MtObject* rAdjLimitParam::MyDTI::newInstance() const {
     return new (16u) rAdjLimitParam;
 }
@@ -495,10 +442,6 @@ MT_CTSTR rBlowSaveEmLvParam::getExt() const {
 u32 rBlowSaveEmLvParam::getDataVersion() const {
     return 2;
 }
-
-inline rBlowSaveEmLvParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rBlowSaveEmLvParam::MyDTI rBlowSaveEmLvParam::DTI("rBlowSaveEmLvParam", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
 MtObject* rBlowSaveEmLvParam::MyDTI::newInstance() const {
     return new (16u) rBlowSaveEmLvParam;
@@ -522,10 +465,6 @@ u32 rCalcDamageAtdmAdj::getDataVersion() const {
     return 1;
 }
 
-inline rCalcDamageAtdmAdj::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rCalcDamageAtdmAdj::MyDTI rCalcDamageAtdmAdj::DTI("rCalcDamageAtdmAdj", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
 MtObject* rCalcDamageAtdmAdj::MyDTI::newInstance() const {
     return new (16u) rCalcDamageAtdmAdj;
 }
@@ -547,10 +486,6 @@ MT_CTSTR rCalcDamageAtdmAdjRate::getExt() const {
 u32 rCalcDamageAtdmAdjRate::getDataVersion() const {
     return 1;
 }
-
-inline rCalcDamageAtdmAdjRate::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rCalcDamageAtdmAdjRate::MyDTI rCalcDamageAtdmAdjRate::DTI("rCalcDamageAtdmAdjRate", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
 MtObject* rCalcDamageAtdmAdjRate::MyDTI::newInstance() const {
     return new (16u) rCalcDamageAtdmAdjRate;
@@ -579,10 +514,6 @@ u32 rCalcDamageLvAdj::getDataVersion() const {
     return 17;
 }
 
-inline rCalcDamageLvAdj::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rCalcDamageLvAdj::MyDTI rCalcDamageLvAdj::DTI("rCalcDamageLvAdj", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
 MtObject* rCalcDamageLvAdj::MyDTI::newInstance() const {
     return new (16u) rCalcDamageLvAdj;
 }
@@ -607,10 +538,6 @@ u32 rDamageSaveEmLvParam::getDataVersion() const {
     return 2;
 }
 
-inline rDamageSaveEmLvParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rDamageSaveEmLvParam::MyDTI rDamageSaveEmLvParam::DTI("rDamageSaveEmLvParam", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
 MtObject* rDamageSaveEmLvParam::MyDTI::newInstance() const {
     return new (16u) rDamageSaveEmLvParam;
 }
@@ -631,10 +558,6 @@ MT_CTSTR rDamageSpecialAdj::getExt() const {
 u32 rDamageSpecialAdj::getDataVersion() const {
     return 2;
 }
-
-inline rDamageSpecialAdj::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rDamageSpecialAdj::MyDTI rDamageSpecialAdj::DTI("rDamageSpecialAdj", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
 MtObject* rDamageSpecialAdj::MyDTI::newInstance() const {
     return new (16u) rDamageSpecialAdj;
@@ -672,10 +595,6 @@ u32 rDmJobAdjParam::getDataVersion() const {
     return 9;
 }
 
-inline rDmJobAdjParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rDmJobAdjParam::MyDTI rDmJobAdjParam::DTI("rDmJobAdjParam", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
 MtObject* rDmJobAdjParam::MyDTI::newInstance() const {
     return new (16u) rDmJobAdjParam;
 }
@@ -700,10 +619,6 @@ u32 rDmJobPawnAdjParam::getDataVersion() const {
     return 2;
 }
 
-inline rDmJobPawnAdjParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rDmJobPawnAdjParam::MyDTI rDmJobPawnAdjParam::DTI("rDmJobPawnAdjParam", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
 MtObject* rDmJobPawnAdjParam::MyDTI::newInstance() const {
     return new (16u) rDmJobPawnAdjParam;
 }
@@ -727,10 +642,6 @@ u32 rDmLvPawnAdjParam::getDataVersion() const {
     return 2;
 }
 
-inline rDmLvPawnAdjParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rDmLvPawnAdjParam::MyDTI rDmLvPawnAdjParam::DTI("rDmLvPawnAdjParam", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
 MtObject* rDmLvPawnAdjParam::MyDTI::newInstance() const {
     return new (16u) rDmLvPawnAdjParam;
 }
@@ -752,10 +663,6 @@ MT_CTSTR rErosionShakeConvert::getExt() const {
 u32 rErosionShakeConvert::getDataVersion() const {
     return 1;
 }
-
-inline rErosionShakeConvert::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rErosionShakeConvert::MyDTI rErosionShakeConvert::DTI("rErosionShakeConvert", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
 MtObject* rErosionShakeConvert::MyDTI::newInstance() const {
     return new (16u) rErosionShakeConvert;
@@ -783,13 +690,105 @@ u32 rShrinkBlowValue::getDataVersion() const {
     return 2;
 }
 
+MtObject* rShrinkBlowValue::MyDTI::newInstance() const {
+    return new (16u) rShrinkBlowValue;
+}
+
+inline cCalcDamageLvAdj::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cCalcDamageLvAdj::MyDTI cCalcDamageLvAdj::DTI("cCalcDamageLvAdj", &::MtObject::DTI, 40ul, 0u, 0u);
+
+inline rCalcDamageLvAdj::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rCalcDamageLvAdj::MyDTI rCalcDamageLvAdj::DTI("rCalcDamageLvAdj", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+inline cCalcDamageAtdmAdj::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cCalcDamageAtdmAdj::MyDTI cCalcDamageAtdmAdj::DTI("cCalcDamageAtdmAdj", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline rCalcDamageAtdmAdj::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rCalcDamageAtdmAdj::MyDTI rCalcDamageAtdmAdj::DTI("rCalcDamageAtdmAdj", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+inline cCalcDamageAtdmAdjRate::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cCalcDamageAtdmAdjRate::MyDTI cCalcDamageAtdmAdjRate::DTI("cCalcDamageAtdmAdjRate", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline rCalcDamageAtdmAdjRate::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rCalcDamageAtdmAdjRate::MyDTI rCalcDamageAtdmAdjRate::DTI("rCalcDamageAtdmAdjRate", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+inline cDmJobAdjParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cDmJobAdjParam::MyDTI cDmJobAdjParam::DTI("cDmJobAdjParam", &::MtObject::DTI, 72ul, 0u, 0u);
+
+inline rDmJobAdjParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rDmJobAdjParam::MyDTI rDmJobAdjParam::DTI("rDmJobAdjParam", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+inline cShrinkBlowValue::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cShrinkBlowValue::MyDTI cShrinkBlowValue::DTI("cShrinkBlowValue", &::MtObject::DTI, 32ul, 0u, 0u);
+
 inline rShrinkBlowValue::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 rShrinkBlowValue::MyDTI rShrinkBlowValue::DTI("rShrinkBlowValue", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
-MtObject* rShrinkBlowValue::MyDTI::newInstance() const {
-    return new (16u) rShrinkBlowValue;
-}
+inline cAdjLimitParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cAdjLimitParam::MyDTI cAdjLimitParam::DTI("cAdjLimitParam", &::MtObject::DTI, 816ul, 0u, 0u);
+
+inline rAdjLimitParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rAdjLimitParam::MyDTI rAdjLimitParam::DTI("rAdjLimitParam", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+inline cDmJobPawnAdjParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cDmJobPawnAdjParam::MyDTI cDmJobPawnAdjParam::DTI("cDmJobPawnAdjParam", &::MtObject::DTI, 24ul, 0u, 0u);
+
+inline rDmJobPawnAdjParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rDmJobPawnAdjParam::MyDTI rDmJobPawnAdjParam::DTI("rDmJobPawnAdjParam", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+inline cDmLvPawnAdjParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cDmLvPawnAdjParam::MyDTI cDmLvPawnAdjParam::DTI("cDmLvPawnAdjParam", &::MtObject::DTI, 24ul, 0u, 0u);
+
+inline rDmLvPawnAdjParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rDmLvPawnAdjParam::MyDTI rDmLvPawnAdjParam::DTI("rDmLvPawnAdjParam", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+inline cDamageSaveEmLvParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cDamageSaveEmLvParam::MyDTI cDamageSaveEmLvParam::DTI("cDamageSaveEmLvParam", &::MtObject::DTI, 24ul, 0u, 0u);
+
+inline rDamageSaveEmLvParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rDamageSaveEmLvParam::MyDTI rDamageSaveEmLvParam::DTI("rDamageSaveEmLvParam", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+inline cBlowSaveEmLvParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cBlowSaveEmLvParam::MyDTI cBlowSaveEmLvParam::DTI("cBlowSaveEmLvParam", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline rBlowSaveEmLvParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rBlowSaveEmLvParam::MyDTI rBlowSaveEmLvParam::DTI("rBlowSaveEmLvParam", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+inline cDamageSpecialAdj::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cDamageSpecialAdj::MyDTI cDamageSpecialAdj::DTI("cDamageSpecialAdj", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline rDamageSpecialAdj::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rDamageSpecialAdj::MyDTI rDamageSpecialAdj::DTI("rDamageSpecialAdj", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+inline cErosionShakeConvert::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cErosionShakeConvert::MyDTI cErosionShakeConvert::DTI("cErosionShakeConvert", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline rErosionShakeConvert::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rErosionShakeConvert::MyDTI rErosionShakeConvert::DTI("rErosionShakeConvert", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
 template cAdjLimitParam* rTbl2<cAdjLimitParam>::getData(unsigned int);
 
@@ -839,39 +838,28 @@ template bool rTbl2<cErosionShakeConvert>::load(MtStream&);
 
 template bool rTbl2<cShrinkBlowValue>::load(MtStream&);
 
-// Approximate from the ELF
 template bool rTbl2<cAdjLimitParam>::loadCore(MtDataReader&);
 
-// Approximate from the ELF
 template bool rTbl2<cBlowSaveEmLvParam>::loadCore(MtDataReader&);
 
-// Approximate from the ELF
 template bool rTbl2<cCalcDamageAtdmAdj>::loadCore(MtDataReader&);
 
-// Approximate from the ELF
 template bool rTbl2<cCalcDamageAtdmAdjRate>::loadCore(MtDataReader&);
 
-// Approximate from the ELF
 template bool rTbl2<cCalcDamageLvAdj>::loadCore(MtDataReader&);
 
-// Approximate from the ELF
 template bool rTbl2<cDamageSaveEmLvParam>::loadCore(MtDataReader&);
 
-// Approximate from the ELF
 template bool rTbl2<cDamageSpecialAdj>::loadCore(MtDataReader&);
 
 template bool rTbl2<cDmJobAdjParam>::loadCore(MtDataReader&);
 
-// Approximate from the ELF
 template bool rTbl2<cDmJobPawnAdjParam>::loadCore(MtDataReader&);
 
-// Approximate from the ELF
 template bool rTbl2<cDmLvPawnAdjParam>::loadCore(MtDataReader&);
 
-// Approximate from the ELF
 template bool rTbl2<cErosionShakeConvert>::loadCore(MtDataReader&);
 
-// Approximate from the ELF
 template bool rTbl2<cShrinkBlowValue>::loadCore(MtDataReader&);
 
 template const cAdjLimitParam* rTbl2<cAdjLimitParam>::getData(unsigned int) const;
@@ -922,39 +910,29 @@ template unsigned int rTbl2<cErosionShakeConvert>::getDataNum() const;
 
 template unsigned int rTbl2<cShrinkBlowValue>::getDataNum() const;
 
-// Approximate from the ELF
 template rTbl2<cAdjLimitParam>::~rTbl2();
 
-// Approximate from the ELF
 template rTbl2<cBlowSaveEmLvParam>::~rTbl2();
 
-// Approximate from the ELF
 template rTbl2<cCalcDamageAtdmAdj>::~rTbl2();
 
-// Approximate from the ELF
 template rTbl2<cCalcDamageAtdmAdjRate>::~rTbl2();
 
-// Approximate from the ELF
 template rTbl2<cCalcDamageLvAdj>::~rTbl2();
 
-// Approximate from the ELF
 template rTbl2<cDamageSaveEmLvParam>::~rTbl2();
 
-// Approximate from the ELF
 template rTbl2<cDamageSpecialAdj>::~rTbl2();
 
-// Approximate from the ELF
 template rTbl2<cDmJobAdjParam>::~rTbl2();
 
-// Approximate from the ELF
 template rTbl2<cDmJobPawnAdjParam>::~rTbl2();
 
-// Approximate from the ELF
 template rTbl2<cDmLvPawnAdjParam>::~rTbl2();
 
-// Approximate from the ELF
 template rTbl2<cErosionShakeConvert>::~rTbl2();
 
-// Approximate from the ELF
 template rTbl2<cShrinkBlowValue>::~rTbl2();
+
+template void rTbl2<cDmJobAdjParam>::allocData(unsigned int);
 

@@ -23,13 +23,16 @@ void* sGuideExt::operator new(size_t sz, u32 align) {
 }
 
 sGuideExt::sGuideExt() {
-    DDON_STUB("sGuideExt::sGuideExt")
-    /* stub */
+    setThreadSafe(true);
+    mpInstance = this;
+    mpNav = nullptr;
+    mpRichPresence = nullptr;
 }
 
 sGuideExt::~sGuideExt() {
-    DDON_STUB("sGuideExt::~sGuideExt")
-    /* stub */
+    if (mpRichPresence != nullptr) {
+        mpRichPresence->Release();
+    }
 }
 
 void sGuideExt::createProperty(MtPropertyList& s) {
@@ -37,7 +40,7 @@ void sGuideExt::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "内部文言の初期化", static_cast<MT_MFUNC>(&::sGuideExt::initInnerString), 10u);
 }
 
-__attribute__((weak)) void sGuideExt::initInnerString() {
+void sGuideExt::initInnerString() {
 }
 
 void sGuideExt::moveEx() {
@@ -47,7 +50,7 @@ void sGuideExt::moveEx() {
     mpRichPresence->update();
 }
 
-__attribute__((weak)) void sGuideExt::onNotifyEvent(u32 notifyID, u32 param) {
+void sGuideExt::onNotifyEvent(u32 notifyID, u32 param) {
 }
 
 inline sGuideExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -56,8 +59,7 @@ sGuideExt::MyDTI sGuideExt::DTI("sGuideExt", &::cSystem::DTI, 64ul, 0u, 0u);
 
 sGuideExt* sGuideExt::mpInstance;
 
-__attribute__((weak)) MtObject* sGuideExt::MyDTI::newInstance() const {
-    DDON_STUB("sGuideExt::MyDTI::newInstance")
-    return nullptr;
+MtObject* sGuideExt::MyDTI::newInstance() const {
+    return new (16u) sGuideExt;
 }
 

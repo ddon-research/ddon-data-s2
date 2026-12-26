@@ -21,6 +21,7 @@ class cQuestResourceManager;
 class sGUIExt;
 class sNpcManager;
 class sTalkManager;
+class uGUIQuestHistory;
 
 // Declarations
 class rGUIMessage;
@@ -43,6 +44,7 @@ class rGUIMessage : public cResource
     friend class sGUIExt;
     friend class sNpcManager;
     friend class sTalkManager;
+    friend class uGUIQuestHistory;
 public:
     enum INSERT_RESULT
     {
@@ -169,6 +171,11 @@ inline u32 rGUIMessage::getIndexNum() const {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline u32 rGUIMessage::getMessageNum() const {
+    // unproven
+    return mMessageNum;
+}
 
 inline void* rGUIMessage::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rGUIMessage::DTI)->memAlloc(sz, align, ::rGUIMessage::DTI.::MtDTI::mID);

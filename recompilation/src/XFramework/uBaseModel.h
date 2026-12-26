@@ -25,23 +25,33 @@ class cBakeModel;
 class cBakeModelEx;
 class cDDMaterialCtrl;
 class cDraw;
+class cFSMUnit;
+class cJob02WireReady;
+class cJob02WireReadyEnd;
+class cStateJob02Wire;
 class cpBakeJoint;
+class cpDDMrlMgr;
 class cpEnemyLocalEst;
 class cpEquip;
 class cpOmFell;
 class cpOmGather;
 class cpOmLever;
 class cpOmMine;
+class cpOmTreasureBox;
 class cpTransparencyCtrl;
 namespace nDraw { class CommandCache; }
 namespace nDraw { class Material; }
+class rDDOModelMontage;
 class rMaterial;
 class rModel;
+class sEventManager;
 class sUnitManager;
 class uControl;
 class uCustomSimSoftBody;
 class uDDOModel;
 class uDynamicSbc;
+class uISC;
+class uMaterialControl;
 class uSimSoftBody;
 
 // Declarations
@@ -65,19 +75,29 @@ class uBaseModel : public uCoord
     friend class cBakeModel;
     friend class cBakeModelEx;
     friend class cDDMaterialCtrl;
+    friend class cFSMUnit;
+    friend class cJob02WireReady;
+    friend class cJob02WireReadyEnd;
+    friend class cStateJob02Wire;
     friend class cpBakeJoint;
+    friend class cpDDMrlMgr;
     friend class cpEnemyLocalEst;
     friend class cpEquip;
     friend class cpOmFell;
     friend class cpOmGather;
     friend class cpOmLever;
     friend class cpOmMine;
+    friend class cpOmTreasureBox;
     friend class cpTransparencyCtrl;
+    friend class rDDOModelMontage;
+    friend class sEventManager;
     friend class sUnitManager;
     friend class uControl;
     friend class uCustomSimSoftBody;
     friend class uDDOModel;
     friend class uDynamicSbc;
+    friend class uISC;
+    friend class uMaterialControl;
     friend class uSimSoftBody;
 public:
     enum VFCULL_LEVEL
@@ -401,6 +421,10 @@ inline void uBaseModel::setVFCullLevel(uBaseModel::VFCULL_LEVEL level) {
     this->mVFCullLevel = level;
 }
 
+inline uBaseModel::VFCULL_LEVEL uBaseModel::getVFCullLevel() const {
+    return static_cast<uBaseModel::VFCULL_LEVEL>(this->mVFCullLevel);
+}
+
 inline s32 uBaseModel::getZPrepassDist() const {
     return this->mZPrepassDist;
 }
@@ -540,9 +564,99 @@ inline u32 uBaseModel::getViewDraw() const {
     return this->mViewDraw;
 }
 
+inline void uBaseModel::setMaxLightNum() {
+    this->mMaxLightNum = this->getHitLightToModel();
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+#include <math.h>
+#include <string.h>
+inline f32 uBaseModel::fVtxDispPerlinNoiseTurbulence(const MtVector3& p, u32 octaves, f32 lacunarity, f32 gain) {
+    f32 sum = 0.0f;
+    f32 freq = 1.0f;
+    f32 amp = 1.0f;
+    for (u32 i = 0; i < octaves; i++) {
+        sum += amp * fabsf(fVtxDispPseudoNoise(p * freq));
+        freq *= lacunarity;
+        amp *= gain;
+    }
+    return sum;
+}
+
+inline f32 uBaseModel::fVtxDispPseudoNoise(const MtVector3& t) {
+    // unproven
+    MtVector3 p = t * 0.01f;
+    p.z = p.z + p.x * 0.000100270729f + 0.272727281f - floorf(p.z);
+    p.z *= p.z;
+    p.y += p.z;
+    p.y -= floorf(p.y);
+    p.x += p.y;
+    p.x -= floorf(p.x);
+    p.z += p.x * 0.000100270729f + 0.272727281f - floorf(p.z);
+    p.z *= p.z;
+    p.y += p.z;
+    p.y -= floorf(p.y);
+    p.y += p.x;
+    p.y -= floorf(p.y);
+    return (p.x + p.y) * 0.5f;
+}
+
+inline MtAllocator* uBaseModel::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uBaseModel::DTI);
+}
+
+inline const MtOBB& uBaseModel::getBoundingBox() const {
+    return mBoundingBox;
+}
+
+__attribute__((used)) inline bool uBaseModel::isPartsDisp(u32 no) const {
+    return (mPartsDisp[no >> 5] & (1 << (no & 31))) != 0;
+}
+
+inline void uBaseModel::requestCommandCacheOff() {
+    mCommandCacheOffNow = true;
+}
+
+inline void uBaseModel::setFromTextureCalcTangent(bool isEnable) {
+    mIsFromTextureCalcTangent = isEnable;
+}
+
+inline void uBaseModel::setLightGroup(u32 group) {
+    // unproven
+    mLightGroup = group;
+}
+
+__attribute__((used)) inline void uBaseModel::setMaxLightNum(u32 n) {
+    // unproven
+    mMaxLightNum = n;
+}
+
+__attribute__((used)) inline void uBaseModel::setPartsDisp(bool disp, u32 no) {
+    u32 index = no >> 5;
+    u32 shift = no & 31;
+    mPartsDisp[index] &= ~(1 << shift);
+    mPartsDisp[index] |= disp << shift;
+}
+
+__attribute__((used)) inline void uBaseModel::setPartsDispAll(bool disp) {
+    if (disp) {
+        memset(mPartsDisp, 0xFF, sizeof(mPartsDisp));
+    } else {
+        memset(mPartsDisp, 0, sizeof(mPartsDisp));
+    }
+}
+
+inline void uBaseModel::setRCNEnable(bool isEnable) {
+    mIsRCNEnable = isEnable;
+}
+
+inline void uBaseModel::setTransparency(f32 v) {
+    mTransparency = v;
+}
 
 inline void uBaseModel::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uBaseModel::DTI)->memFree(p_addr);

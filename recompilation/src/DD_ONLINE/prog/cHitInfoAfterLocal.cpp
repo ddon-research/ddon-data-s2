@@ -13,7 +13,7 @@ const MtDTI& cHitInfoAfterLocal::getDTI() const {
     return cHitInfoAfterLocal::DTI;
 }
 
-__attribute__((weak)) void cHitInfoAfterLocal::operator delete(void* p_addr) {
+void cHitInfoAfterLocal::operator delete(void* p_addr) {
     cHitInfoAfterLocal::getAllocator()->memFree(p_addr);
 }
 

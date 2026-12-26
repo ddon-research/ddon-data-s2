@@ -193,6 +193,15 @@ inline void uGUIRetrySelect::eventDecide() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+#include <string.h>
+inline void uGUIRetrySelect::restart() {
+    setFlowId(FLOW_SELECT);
+}
+
+inline uGUIRetrySelect::stObjects::stObjects() {
+    memset(this, 0, sizeof(*this));
+}
+
 inline MtAllocator* uGUIRetrySelect::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIRetrySelect::DTI);
 }

@@ -3,7 +3,6 @@
 #include "cpMotionRate.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "cpComponent.h"
 #include "uDDOModel.h"
@@ -21,8 +20,27 @@ void* cpMotionRate::operator new(size_t sz, u32 align) {
 }
 
 cpMotionRate::cpMotionRate() {
-    DDON_STUB("cpMotionRate::cpMotionRate")
-    /* stub */
+    mSeqPage = 1;
+    mSeqNo = 22;
+    mMkfNo = 2;
+    *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 168) = 0;
+    *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 160) = 0;
+    mSpeed[0] = 1.0f;
+    mSpeed[1] = 1.0f;
+    mSpeed[2] = 1.0f;
+    mSpeed[3] = 1.0f;
+    mSaveMotSpeed[0] = 1.0f;
+    mSaveMotSpeed[1] = 1.0f;
+    mSaveMotSpeed[2] = 1.0f;
+    mSaveMotSpeed[3] = 1.0f;
+    mSpeed[4] = 1.0f;
+    mSpeed[5] = 1.0f;
+    mSaveMotSpeed[4] = 1.0f;
+    mSaveMotSpeed[5] = 1.0f;
+    mSpeed[6] = 1.0f;
+    mSpeed[7] = 1.0f;
+    mSaveMotSpeed[6] = 1.0f;
+    mSaveMotSpeed[7] = 1.0f;
 }
 
 cpMotionRate::~cpMotionRate() {
@@ -59,8 +77,7 @@ inline cpMotionRate::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u
 
 cpMotionRate::MyDTI cpMotionRate::DTI("cpMotionRate", &::cpComponent::DTI, 176ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cpMotionRate::MyDTI::newInstance() const {
-    DDON_STUB("cpMotionRate::MyDTI::newInstance")
-    return nullptr;
+MtObject* cpMotionRate::MyDTI::newInstance() const {
+    return new (16u) cpMotionRate;
 }
 

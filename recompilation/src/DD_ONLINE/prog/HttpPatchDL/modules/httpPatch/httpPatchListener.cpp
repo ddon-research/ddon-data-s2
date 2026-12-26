@@ -32,16 +32,19 @@ __attribute__((weak)) bool via::module::http_patch::ExeVersionListener::secceedA
     return {};
 }
 
-via::module::http_patch::FileListener::~FileListener() {
-    DDON_STUB("via::module::http_patch::FileListener::~FileListener")
-    /* stub */
+via::module::http_patch::FileListener::FileListener(via::module::http_patch::FileController* controller_ptr) : mPhase(Phase_None), mSaveType(PacketSaveType_None), mDirectHash(false), mFileControllerPtr(controller_ptr), mhTempFile(nullptr, MtFile::MODE_UNDEFINED), mDownloadSplit(false), mDownloadSize(0u), mDownloadFileSize(0u), mTempBufferBlockPtr(nullptr), mDownloadSplitSize(0u) {
+    mTempPath = HttpPatchManager::getTempDirectory();
+    mTempPath += "dl_file.tmp";
+    mCopyFileName = "";
+    mEcType = HPDE_None;
+    mErCode = 0;
 }
 
 bool via::module::http_patch::FileListener::secceedAfter() {
     return true;
 }
 
-__attribute__((weak)) void via::module::http_patch::FileListener::reset() {
+void via::module::http_patch::FileListener::reset() {
 }
 
 __attribute__((weak)) void via::module::http_patch::FileListener::onReceiveHeader(const HttpClient::ResponseHeader& header, const u32 attribute, HttpClient::RecvBuf& next_buf) {
@@ -49,9 +52,49 @@ __attribute__((weak)) void via::module::http_patch::FileListener::onReceiveHeade
     /* stub */
 }
 
-__attribute__((weak)) void via::module::http_patch::FileListener::onReceiveData(const void* data_ptr, size_t data_size, HttpClient::RecvBuf& next_buf) {
-    DDON_STUB("via::module::http_patch::FileListener::onReceiveData")
-    /* stub */
+void via::module::http_patch::FileListener::onReceiveData(const void* data_ptr, size_t data_size, HttpClient::RecvBuf& next_buf) {
+    if (mPhase != Phase_Running) {
+        setPhase(Phase_Abort);
+        via::module::http_patch::HttpPatchManager::instance()->abort();
+        return;
+    }
+    s32 res = mHash.update(data_ptr, data_size);
+    if (res != 0) {
+        setPhase(Phase_Abort);
+        via::module::http_patch::HttpPatchManager::instance()->abort();
+        via::module::http_patch::HttpPatchManager::instance()->setResultDetail(HPDE_Hash, 0);
+        return;
+    }
+    size_t w_size = data_size;
+    if (isCopy()) {
+        getFileControllerPtr()->reauestCommand(data_ptr, w_size);
+        getFileControllerPtr()->getTempBlockBuffer(next_buf.ptr, next_buf.size);
+        mTempBufferBlockPtr = next_buf.ptr;
+    } else if (mSaveType == PacketSaveType_Memory) {
+        if (mStoreOffset + w_size <= mStoreMaxSize) {
+            memcpy(mStoreBufferPtr + mStoreOffset, data_ptr, w_size);
+            mStoreOffset += w_size;
+        }
+    } else if (mSaveType == PacketSaveType_Temp) {
+        while (mhTempFileStream.write(data_ptr, w_size) == 0) {
+            via::Thread::msecSleep(10);
+        }
+    }
+    {
+        MtAutoCriticalSection am(&via::module::http_patch::HttpPatchManager::instance()->mMutex_Download_Size);
+        mDownloadSize += data_size;
+        mDownloadSplitSize += data_size;
+    }
+    if (isCopy()) {
+        if (isAppendFile()) {
+            if (mDownloadSplitSize > 0x8000000) {
+                getFileControllerPtr()->reauestCommand();
+                getFileControllerPtr()->reauestCommand(getTempPath(), mCopyFileName, mDownloadSplitSize, true, true);
+                getFileControllerPtr()->reauestCommand(getTempPath(), 0, 0);
+                mDownloadSplitSize = 0;
+            }
+        }
+    }
 }
 
 __attribute__((weak)) bool via::module::http_patch::FileListener::onSucceed() {
@@ -59,9 +102,40 @@ __attribute__((weak)) bool via::module::http_patch::FileListener::onSucceed() {
     return {};
 }
 
-__attribute__((weak)) void via::module::http_patch::FileListener::onFail(HPDErrCategory ecType, s32 error) {
-    DDON_STUB("via::module::http_patch::FileListener::onFail")
-    /* stub */
+void via::module::http_patch::FileListener::onFail(HPDErrCategory ecType, s32 error) {
+    getFileControllerPtr()->returnTempBlockBuffer(mTempBufferBlockPtr);
+    if ((static_cast<unsigned int>(mSaveType) & 0xFFFFFFFEu) == 2) {
+        getFileControllerPtr()->reauestCommand();
+        getFileControllerPtr()->reauestCommand(&mTempPath.mStr[0]);
+    } else {
+        if (getSaveType() == ::via::module::http_patch::PacketSaveType_Memory) {
+            ::memset(static_cast<void*>(mStoreBufferPtr), 0, getMemoryStoreMaxSize());
+        } else {
+            if (getSaveType() == ::via::module::http_patch::PacketSaveType_Temp) {
+                mhTempFileStream.::MtFileStream::close();
+                ::io::file::remove(&mTempPath.mStr[0]);
+            }
+        }
+    }
+    if (ecType != ::HPDE_HttpDlNotAll) {
+        if (ecType == ::HPDE_Http) {
+            if (error != 404) {
+                mPhase = Phase_Failed;
+            }
+        } else {
+            mPhase = Phase_Failed;
+        }
+    }
+    mEcType = ecType;
+    mErCode = error;
+}
+
+via::module::http_patch::ParallelsListenerManager::ParallelsListenerManager(via::module::http_patch::FileListener* listener_ptr) : mListenerPtr(), mPhase(), mCreateListenerEventMutex(), mDownloadFileNum(0), mDownloadSize(0), mFailedCount(0), AuthorizationOutside(true), MaxTaskCount(1u) {
+    mListenerPtr = new via::module::http_patch::FileListener*[2];
+    mListenerPtr[0] = nullptr;
+    mListenerPtr[1] = listener_ptr;
+    mEcType = HPDE_None;
+    mErCode = 0;
 }
 
 via::module::http_patch::ParallelsListenerManager::~ParallelsListenerManager() {
@@ -86,9 +160,10 @@ void via::module::http_patch::ParallelsListenerManager::onReceiveHeader(size_t t
     mListenerPtr[task_index]->onReceiveHeader(header, 0u, next_buf);
 }
 
-__attribute__((weak)) void via::module::http_patch::ParallelsListenerManager::onReceiveData(size_t task_index, size_t uri_index, const MtString& uri_path_str, const void* data_ptr, size_t data_size, HttpClient::RecvBuf& next_buf) {
-    DDON_STUB("via::module::http_patch::ParallelsListenerManager::onReceiveData")
-    /* stub */
+void via::module::http_patch::ParallelsListenerManager::onReceiveData(size_t task_index, size_t uri_index, const MtString& uri_path_str, const void* data_ptr, size_t data_size, HttpClient::RecvBuf& next_buf) {
+    via::module::http_patch::FileListener& listener = *mListenerPtr[task_index];
+    listener.onReceiveData(data_ptr, data_size, next_buf);
+    listener.getFileControllerPtr()->reauestCommand(&::via::module::http_patch::ParallelsListenerManager::addDownloadSizeProc, static_cast<void*>(this), static_cast<const s64>(data_size));
 }
 
 void via::module::http_patch::ParallelsListenerManager::onSucceed(size_t task_index, size_t uri_index, const MtString& uri_path_str) {
@@ -106,9 +181,23 @@ bool via::module::http_patch::ParallelsListenerManager::onSucceedCore(size_t tas
     return mListenerPtr[task_index]->onSucceed();
 }
 
-__attribute__((weak)) void via::module::http_patch::ParallelsListenerManager::onFail(size_t task_index, size_t uri_index, const MtString& uri_path_str, HPDErrCategory ecType, s32 error) {
-    DDON_STUB("via::module::http_patch::ParallelsListenerManager::onFail")
-    /* stub */
+void via::module::http_patch::ParallelsListenerManager::onFail(size_t task_index, size_t uri_index, const MtString& uri_path_str, HPDErrCategory ecType, s32 error) {
+    ::via::module::http_patch::HttpPatchManager::instance()->setResultDetail(ecType, error);
+    via::module::http_patch::FileListener* t1 = mListenerPtr[task_index];
+    if (t1 != nullptr) {
+        t1->onFail(ecType, error);
+        if ((static_cast<unsigned int>(t1->mSaveType) & 0xFFFFFFFEu) == 2) {
+            t1->getFileControllerPtr()->reauestCommand(&::via::module::http_patch::ParallelsListenerManager::subDownloadSizeProc, static_cast<void*>(this), static_cast<const s64>(t1->getDownloadSize()));
+        }
+    }
+    if (!AuthorizationOutside) {
+        if (mListenerPtr[task_index] != nullptr) {
+            delete mListenerPtr[task_index];
+            mListenerPtr[task_index] = nullptr;
+        }
+    }
+    mListenerPtr[task_index] = nullptr;
+    ::via::Atomic::inc(&mFailedCount);
 }
 
 bool via::module::http_patch::ParallelsListenerManager::isAbortFlagInCB() {
@@ -132,26 +221,56 @@ void via::module::http_patch::ParallelsListenerManager::storeDLRetryStatus(HTTPD
 }
 
 void via::module::http_patch::ParallelsListenerManager::addDownloadSizeProc(void* this_ptr, const s64 size) {
-    // Approximate from the ELF
     via::module::http_patch::HttpPatchManager* t0 = ::via::module::http_patch::HttpPatchManager::instance();
     if (::scePthreadMutexLock(&t0->mMutex_Download_Size.mCSection) != 0) {
         ::abort();
     }
-    *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this_ptr) + 48) = size + (*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this_ptr) + 48));
+    via::module::http_patch::ParallelsListenerManager& pfm = *static_cast<via::module::http_patch::ParallelsListenerManager*>(this_ptr);
+    pfm.mDownloadSize = size + pfm.mDownloadSize;
     if (::scePthreadMutexUnlock(&t0->mMutex_Download_Size.mCSection) != 0) {
         ::abort();
     }
 }
 
 void via::module::http_patch::ParallelsListenerManager::subDownloadSizeProc(void* this_ptr, const s64 size) {
-    // Approximate from the ELF
     via::module::http_patch::HttpPatchManager* t0 = ::via::module::http_patch::HttpPatchManager::instance();
     if (::scePthreadMutexLock(&t0->mMutex_Download_Size.mCSection) != 0) {
         ::abort();
     }
-    *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this_ptr) + 48) = (*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this_ptr) + 48)) - size;
+    via::module::http_patch::ParallelsListenerManager& pfm = *static_cast<via::module::http_patch::ParallelsListenerManager*>(this_ptr);
+    pfm.mDownloadSize = pfm.mDownloadSize - size;
     if (::scePthreadMutexUnlock(&t0->mMutex_Download_Size.mCSection) != 0) {
         ::abort();
     }
 }
+
+via::module::http_patch::VersionListListener::VersionListListener(via::module::http_patch::FileController* controller_ptr) : via::module::http_patch::FileListener(controller_ptr) {
+    setCopyFileName("", false);
+    mVersions.clear();
+}
+
+__attribute__((weak)) bool via::module::http_patch::VersionListListener::secceedAfter() {
+    DDON_STUB("via::module::http_patch::VersionListListener::secceedAfter")
+    return {};
+}
+
+template void MtCollisionUtil::MtArrayTemplate<MtString, true, 1>::clear();
+
+template void MtCollisionUtil::MtArrayTemplate<via::module::http_patch::ExeFileInfo, true, 1>::clear();
+
+template void MtCollisionUtil::MtArrayTemplate<via::module::http_patch::VersionInfo, true, 1>::clear();
+
+template MtCollisionUtil::MtArrayTemplate<MtString, true, 1>::~MtArrayTemplate();
+
+template MtCollisionUtil::MtArrayTemplate<via::module::http_patch::ExeFileInfo, true, 1>::~MtArrayTemplate();
+
+template MtCollisionUtil::MtArrayTemplate<via::module::http_patch::VersionInfo, true, 1>::~MtArrayTemplate();
+
+template const char* MtStringEx<16>::format(const char*, ...);
+
+template MtCollisionUtil::MtArrayTemplateEx<MtString, true, 1>::~MtArrayTemplateEx();
+
+template MtCollisionUtil::MtArrayTemplateEx<via::module::http_patch::ExeFileInfo, true, 1>::~MtArrayTemplateEx();
+
+template MtCollisionUtil::MtArrayTemplateEx<via::module::http_patch::VersionInfo, true, 1>::~MtArrayTemplateEx();
 

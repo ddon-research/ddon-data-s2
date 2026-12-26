@@ -29,14 +29,22 @@ class MtSphere;
 class MtUI;
 class MtVector3;
 class MtVector4;
+class cBakeModelEx;
+class cConeVolume;
 class cInstancingCulling;
+class cPrim;
+class cSphereVolume;
+class cSwingModel;
 namespace nDraw { class BlendState; }
 namespace nDraw { class CommandCache; }
 namespace nDraw { class ConstantTable; }
+namespace nDraw { class DDMrlStdEstScrWater; }
 namespace nDraw { class DepthStencilState; }
 namespace nDraw { class DepthStencilView; }
 namespace nDraw { class IndexBuffer; }
 namespace nDraw { class Material; }
+namespace nDraw { class MaterialNull; }
+namespace nDraw { class MaterialSSS; }
 namespace nDraw { class MaterialStd; }
 namespace nDraw { struct OBJECT; }
 namespace nDraw { struct OBJECT_INFO; }
@@ -49,11 +57,38 @@ namespace nDraw { class Scene; }
 namespace nDraw { struct TECHNIQUE; }
 namespace nDraw { class Texture; }
 namespace nDraw { class VertexBuffer; }
+namespace nGUI { class Draw; }
+class sBrowser;
+class sCamera;
 class sGpuParticle;
+class sPrimitive;
+class sRender;
+class sScene;
+class sShadow;
+class uBaseModel;
 class uBloomFilter;
 class uColorCorrectFilter;
+class uDDOModel;
+class uEffect;
 class uEffect2D;
+class uFilter;
+class uFog;
+class uGrassReceiver;
+class uMultiColorCorrectFilter;
+class uPointShadow;
+class uProjectionEffect;
+class uProjectionShadow;
+class uProjectionTexture;
 class uRadialBlurFilter;
+class uScrBaseModel;
+class uScrModel;
+class uShadow;
+class uSimSoftBody;
+class uSkyWaterModel;
+class uSpotShadow;
+class uSynchroAdhesion;
+class uSynchroModel;
+class uToneMapControl;
 
 // Declarations
 class cDraw;
@@ -75,13 +110,49 @@ using uintptr = __uintptr_t;
 
 class cDraw : public MtObject
 {
+    friend class cBakeModelEx;
+    friend class cConeVolume;
     friend class cInstancingCulling;
+    friend class cPrim;
+    friend class cSphereVolume;
+    friend class cSwingModel;
+    friend class nDraw::DDMrlStdEstScrWater;
+    friend class nDraw::Material;
+    friend class nDraw::MaterialNull;
+    friend class nDraw::MaterialSSS;
     friend class nDraw::MaterialStd;
+    friend class nGUI::Draw;
+    friend class sBrowser;
+    friend class sCamera;
     friend class sGpuParticle;
+    friend class sPrimitive;
+    friend class sRender;
+    friend class sScene;
+    friend class sShadow;
+    friend class uBaseModel;
     friend class uBloomFilter;
     friend class uColorCorrectFilter;
+    friend class uDDOModel;
+    friend class uEffect;
     friend class uEffect2D;
+    friend class uFilter;
+    friend class uFog;
+    friend class uGrassReceiver;
+    friend class uMultiColorCorrectFilter;
+    friend class uPointShadow;
+    friend class uProjectionEffect;
+    friend class uProjectionShadow;
+    friend class uProjectionTexture;
     friend class uRadialBlurFilter;
+    friend class uScrBaseModel;
+    friend class uScrModel;
+    friend class uShadow;
+    friend class uSimSoftBody;
+    friend class uSkyWaterModel;
+    friend class uSpotShadow;
+    friend class uSynchroAdhesion;
+    friend class uSynchroModel;
+    friend class uToneMapControl;
 public:
     enum ENTRY_STATE
     {
@@ -487,7 +558,7 @@ public:
     void setCacheId(uintptr cacheId);
     uintptr getCacheId();
     void setVertexBuffer(u32 slot, nDraw::VertexBuffer* pvbuf, u32 stride, u32 offset);
-    void setIndexBuffer(nDraw::IndexBuffer* pibuf, u32 offset = 0);
+    void setIndexBuffer(nDraw::IndexBuffer* pibuf, u32 offset);
     void setTechnique(SO_HANDLE handle, s32 pass, SO_HANDLE dmytechnique);
     void setPrimitiveTopology(nDraw::PRIMITIVE_TOPOLOGY topology);
     void setAlphaTest(bool enable, nDraw::COMPARISON_FUNC cmpfunc, u8 ref, bool rop_test);
@@ -657,17 +728,376 @@ inline nDraw::Scene* cDraw::getScene() const {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 #include "nDrawIndexBuffer.h"
-#include "nDrawResource.h"
+#include "nDrawShader.h"
+#include "nDrawTexture.h"
+#include "nDrawVertexBuffer.h"
 
-inline void cDraw::operator delete(void* p_addr) {
-    ::MtMemoryAllocator::getAllocator(::cDraw::DTI)->memFree(p_addr);
+#include <math.h>
+#include <string.h>
+inline void cDraw::addState(u32 index) {
+    STATE_CUE& cue = mStateCue[mStateCuePt];
+    cue.index = index;
+    cue.layout = 0;
+    cue.state = mContext.states[index];
+    mStateCuePt++;
+}
+
+inline void* cDraw::allocBuf(size_t size) {
+    // unproven
+    size_t asize = (size + 15) & ~static_cast<size_t>(15);
+    if (mpBuffer + asize > mpBufferEnd) {
+        nextBuffer(asize);
+    }
+    void* pbuf = mpBuffer;
+    mpBuffer += asize;
+    return pbuf;
+}
+
+inline nDraw::ConstantTable* cDraw::beginConstantBuffer(SO_HANDLE handle, bool initialize) {
+    // unproven
+    mES |= ES_CONSTANT_SET;
+    if (mES & ES_MATERIAL_MULTIPASS) {
+        addState(handle & 0xFFFu);
+    }
+    if (initialize) {
+        return newConstantBuffer(handle);
+    }
+    const nDraw::CBUFFER* pcb = static_cast<const nDraw::CBUFFER*>(mpObjects[handle & 0xFFFu]);
+    nDraw::ConstantTable* pct = static_cast<nDraw::ConstantTable*>(allocBuf(pcb->size * 4));
+    mContext.states[handle & 0xFFFu].pvalue = pct;
+    mContext.sstate.modified = 1;
+    return pct;
+}
+
+inline nDraw::ConstantTable* cDraw::duplicateConstantBuffer(SO_HANDLE handle) {
+    // unproven
+    const nDraw::CBUFFER* t0 = static_cast<const nDraw::CBUFFER*>(mpObjects[handle & 0xFFFu]);
+    nDraw::ConstantTable* t1 = static_cast<nDraw::ConstantTable*>(allocBuf(t0->size * 4));
+    memcpy(t1, mContext.states[handle & 0xFFFu].pvalue, t0->size * 4);
+    mContext.states[handle & 0xFFFu].pvalue = t1;
+    mContext.sstate.modified = 1;
+    return t1;
+}
+
+inline void cDraw::endConstantBuffer(SO_HANDLE handle) {
+    // unproven
+    mES &= ~ES_CONSTANT_SET;
+}
+
+inline uintptr cDraw::getCacheId() {
+    return mContext.cacheId;
+}
+
+inline const nDraw::ConstantTable* cDraw::getConstantBuffer(SO_HANDLE handle) const {
+    // unproven
+    return reinterpret_cast<const nDraw::ConstantTable*>(mContext.states[handle & 0xFFFu].ivalue & ~static_cast<uintptr>(15));
+}
+
+inline nDraw::DepthStencilView* cDraw::getDepthStencil() {
+    return mContext.tstate.pdepthstencil;
+}
+
+inline u32 cDraw::getDrawMode() const {
+    // unproven
+    return mContext.drawmode;
+}
+
+inline nDraw::PASS_TYPE cDraw::getDrawPass() const {
+    // unproven
+    return static_cast<nDraw::PASS_TYPE>(mContext.pass);
+}
+
+inline nDraw::DRAW_VIEW cDraw::getDrawView() const {
+    // unproven
+    return static_cast<nDraw::DRAW_VIEW>(mContext.view);
+}
+
+inline SO_HANDLE cDraw::getFunction(SO_HANDLE handle) {
+    // unproven
+    u32 index = mContext.states[handle & 0xFFFu].crc & 0xFFFu;
+    return (mObjectInfos[index].id << 12) | index;
+}
+
+inline u32 cDraw::getJobThreadIndex() const {
+    return mJobThreadIndex;
+}
+
+inline f32 cDraw::getLODDistance(const MtVector3& world_pos) {
+    // unproven
+    const MtFloat3& base = mContext.mstate.lod_base_pos;
+    f32 x = world_pos.x - base.x;
+    f32 y = world_pos.y - base.y;
+    f32 z = world_pos.z - base.z;
+    return sqrtf(x * x + y * y + z * z);
+}
+
+inline nDraw::RenderTargetView* cDraw::getRenderTarget(u32 slot) {
+    return mContext.tstate.ptargets[slot];
+}
+
+inline const MtSize cDraw::getRenderTargetSize() const {
+    return MtSize(mContext.tstate.target_width, mContext.tstate.target_height);
+}
+
+inline cDraw::TAG* cDraw::getTags() {
+    return mTags;
+}
+
+inline nDraw::Texture* cDraw::getTexture(SO_HANDLE handle) const {
+    return static_cast<nDraw::Texture*>(mContext.states[handle & 0xFFFu].pvalue);
+}
+
+inline const u32& cDraw::getTotalTagNum() const {
+    return mTotalTagNum;
+}
+
+inline u32 cDraw::getTransparentPriority(f32 view_dist) {
+    // unproven
+    s32 dist = static_cast<s32>(view_dist);
+    if (dist > 0x7fff) {
+        dist = 0x7fff;
+    }
+    if (dist <= 0) {
+        dist = 0;
+    }
+    return static_cast<u32>(0x7fff - dist) << 12;
+}
+
+inline f32 cDraw::getViewDistance(const MtVector3& world_pos) {
+    // unproven
+    const MtMatrix& view = getViewMat();
+    return -(world_pos.x * view.m[0].z + world_pos.y * view.m[1].z + world_pos.z * view.m[2].z + view.m[3].z);
+}
+
+inline MtRect cDraw::getViewport() const {
+    // unproven
+    return mContext.tstate.viewport.r[0];
+}
+
+inline bool cDraw::isClockwise() {
+    return mContext.dstate.clockwise;
+}
+
+inline bool cDraw::isStretch() {
+    return !mContext.mstate.disable_stretch;
+}
+
+inline nDraw::ConstantTable* cDraw::newConstantBuffer(SO_HANDLE handle) {
+    // unproven
+    const nDraw::CBUFFER* pBuffer = static_cast<const nDraw::CBUFFER*>(mpObjects[handle & 0xFFFu]);
+    nDraw::ConstantTable* pTable = static_cast<nDraw::ConstantTable*>(allocBuf(pBuffer->size * 4));
+    mContext.states[handle & 0xFFFu].pvalue = pTable;
+    mContext.sstate.modified = 1;
+    if (pTable != nullptr) {
+        memcpy(pTable, pBuffer->pinitvalues, pBuffer->size * 4);
+    }
+    return pTable;
+}
+
+inline void cDraw::setAlphaTest(bool enable, nDraw::COMPARISON_FUNC cmpfunc, u8 ref, bool rop_test) {
+    // unproven
+    if (mContext.sstate.atest_enable != enable || mContext.sstate.atest_func != cmpfunc || mContext.sstate.atest_ref != ref || mContext.sstate.atest_rop != rop_test) {
+        mContext.sstate.atest_enable = enable;
+        mContext.sstate.atest_func = cmpfunc;
+        mContext.sstate.atest_ref = ref;
+        mContext.sstate.atest_rop = rop_test;
+        mContext.sstate.modified = 1;
+    }
+}
+
+inline void cDraw::setBlendState(SO_HANDLE handle, MtColor blendfactor) {
+    // unproven
+    setBlendState(static_cast<nDraw::BlendState*>(mContext.states[handle & 0xFFF].pvalue), blendfactor);
+}
+
+inline void cDraw::setBlendState(nDraw::BlendState* pbs, MtColor blendfactor) {
+    if (mContext.dstate.pbstate != pbs || blendfactor != mContext.dstate.blendfactor) {
+        mContext.dstate.pbstate = pbs;
+        mContext.dstate.blendfactor = blendfactor;
+        mContext.dstate.modified = 1;
+    }
+}
+
+inline void cDraw::setCacheId(uintptr cacheId) {
+    mContext.cacheId = cacheId;
+}
+
+inline void cDraw::setConstantBuffer(SO_HANDLE handle, const nDraw::ConstantTable* pct, u32 block_num) {
+    // unproven
+    nDraw::SHADER_STATE& state = mContext.states[handle & 0xFFFu];
+    const void* pvalue = pct != nullptr ? pct : mDefaultStates[handle & 0xFFFu].pvalue;
+    if ((state.ivalue & ~static_cast<uintptr>(15)) != reinterpret_cast<uintptr>(pvalue) || state.crc != 0) {
+        if (mES & ES_MATERIAL_MULTIPASS) {
+            addState(handle & 0xFFFu);
+        }
+        state.ivalue = reinterpret_cast<uintptr>(pvalue) | block_num;
+        if (state.crc != 0) {
+            state.crc = 0;
+            mContext.sstate.modifiedcrc = 1;
+        }
+        mContext.sstate.modified = 1;
+    }
+}
+
+inline void cDraw::setDepthStencilState(SO_HANDLE handle, u8 stencilref) {
+    // unproven
+    nDraw::DepthStencilState* t0 = static_cast<nDraw::DepthStencilState*>(mContext.states[handle & 0xFFFu].pvalue);
+    if (mContext.dstate.pdstate != t0 || mContext.dstate.stencilref != stencilref) {
+        mContext.dstate.pdstate = t0;
+        mContext.dstate.stencilref = stencilref;
+        mContext.dstate.modified = 1;
+    }
+}
+
+inline void cDraw::setDrawPriority(u32 pri) {
+    // unproven
+    mContext.priority = pri;
+}
+
+inline void cDraw::setDrawView(nDraw::DRAW_VIEW view) {
+    mContext.view = view;
+}
+
+inline void cDraw::setFunction(SO_HANDLE handle, SO_HANDLE function_handle) {
+    // unproven
+    nDraw::SHADER_STATE& state = mContext.states[handle & 0xFFFu];
+    if (state.pvalue != mDefaultStates[function_handle & 0xFFFu].pvalue) {
+        if (mES & ES_MATERIAL_MULTIPASS) {
+            addState(handle & 0xFFFu);
+        }
+        state.pvalue = mDefaultStates[function_handle & 0xFFFu].pvalue;
+        state.crc = ((handle ^ function_handle) & 0xFFFFF000u) | (function_handle & 0xFFFu);
+        mContext.sstate.modified = 1;
+        mContext.sstate.modifiedcrc = 1;
+    }
 }
 
 inline void cDraw::setIndexBuffer(nDraw::IndexBuffer* pibuf, u32 offset) {
     if (pibuf == this->mContext.gstate.pibuf) {
         return;
     }
-    pibuf->::nDraw::Resource::mRefFrame = (::nDraw::Resource::mProtectFrame) + (::nDraw::Resource::mRenderFrame);
+    pibuf->protect();
     this->mContext.gstate.pibuf = pibuf;
     this->mContext.gstate.modified = 1;
+}
+
+inline void cDraw::setInputLayout(SO_HANDLE handle, u32 slot) {
+    // unproven
+    if (mContext.layouts[slot] != handle) {
+        if (mES & ES_MATERIAL_MULTIPASS) {
+            u32 pt = mStateCuePt;
+            mStateCue[pt].index = slot;
+            mStateCue[pt].layout = 1;
+            mStateCue[pt].state.crc = mContext.layouts[slot];
+            mStateCuePt = pt + 1;
+        }
+        mContext.layouts[slot] = handle;
+        mContext.sstate.modified = 1;
+        mContext.sstate.modifiedcrc = 1;
+    }
+}
+
+inline void cDraw::setLODBase(const MtVector3& pos) {
+    mContext.mstate.lod_base_pos.x = pos.x;
+    mContext.mstate.lod_base_pos.y = pos.y;
+    mContext.mstate.lod_base_pos.z = pos.z;
+}
+
+inline void cDraw::setOcclusion(bool autoupdate) {
+    // unproven
+    mContext.mstate.occ_autoupdate = autoupdate;
+}
+
+inline void cDraw::setOverrideDrawPass(nDraw::PASS_TYPE pass) {
+    mContext.override_pass = pass;
+}
+
+inline void cDraw::setPrimitiveTopology(nDraw::PRIMITIVE_TOPOLOGY topology) {
+    // unproven
+    if (mContext.sstate.topology != topology) {
+        mContext.sstate.modified = 1;
+        mContext.sstate.topology = topology;
+    }
+}
+
+inline void cDraw::setRasterizerState(SO_HANDLE handle) {
+    // unproven
+    if (mContext.dstate.prstate != mContext.states[handle & 0xFFFu].pvalue) {
+        mContext.dstate.prstate = static_cast<nDraw::RasterizerState*>(mContext.states[handle & 0xFFFu].pvalue);
+        mContext.dstate.modified = 1;
+    }
+}
+
+inline void cDraw::setSamplerState(SO_HANDLE handle, SO_HANDLE sampler_handle) {
+    setFunction(handle, sampler_handle);
+}
+
+inline void cDraw::setScissorRect(const MtRect& rect) {
+    if (rect != mContext.tstate.scissor) {
+        mContext.tstate.scissor = rect;
+        mContext.tstate.rscissor = rect;
+        mContext.tstate.rscissor.l /= 2;
+        mContext.tstate.rscissor.t /= 2;
+        mContext.tstate.rscissor.r /= 2;
+        mContext.tstate.rscissor.b /= 2;
+        mContext.tstate.modified = 1;
+    }
+}
+
+inline void cDraw::setTechnique(SO_HANDLE handle, s32 pass, SO_HANDLE dmytechnique) {
+    // unproven
+    if (mContext.technique != handle || mContext.techpass != pass || mContext.dmytechnique != dmytechnique) {
+        mContext.technique = handle;
+        mContext.techpass = pass;
+        mContext.dmytechnique = dmytechnique;
+        mContext.sstate.tech_index = handle & 0xFFFu;
+        mContext.sstate.tech_pass = pass;
+        mContext.sstate.modified = 1;
+        mContext.sstate.modifiedcrc = 1;
+    }
+}
+
+inline void cDraw::setTexture(SO_HANDLE handle, nDraw::Texture* ptex) {
+    // unproven
+    nDraw::SHADER_STATE& state = mContext.states[handle & 0xFFFu];
+    if (state.pvalue != ptex) {
+        if (mES & ES_MATERIAL_MULTIPASS) {
+            addState(handle & 0xFFFu);
+        }
+        u32 crc;
+        if (ptex != nullptr) {
+            ptex->protect();
+            state.pvalue = ptex;
+            crc = (handle & 0xFFFFF000u) | ptex->getCRC();
+        } else {
+            state.pvalue = nullptr;
+            crc = 0;
+        }
+        if (state.crc != crc) {
+            state.crc = crc;
+            mContext.sstate.modifiedcrc = 1;
+        }
+        mContext.sstate.modified = 1;
+    }
+}
+
+inline void cDraw::setVertexBuffer(u32 slot, nDraw::VertexBuffer* pvbuf, u32 stride, u32 offset) {
+    // unproven
+    if (mContext.gstate.offset[slot] != offset || mContext.gstate.pvbuf[slot] != pvbuf || mContext.gstate.stride[slot] != stride) {
+        if (pvbuf != nullptr) {
+            pvbuf->protect();
+        }
+        mContext.gstate.pvbuf[slot] = pvbuf;
+        mContext.gstate.stride[slot] = stride;
+        mContext.gstate.offset[slot] = offset;
+        mContext.gstate.modified = 1;
+    }
+}
+
+inline void* cDraw::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cDraw::DTI)->memAlloc(sz, align, ::cDraw::DTI.::MtDTI::mID);
+}
+
+inline void cDraw::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cDraw::DTI)->memFree(p_addr);
 }

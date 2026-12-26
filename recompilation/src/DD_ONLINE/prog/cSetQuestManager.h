@@ -136,6 +136,14 @@ inline cSetQuestManager::cMemberInfo::cMemberInfo() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* cSetQuestManager::cMemberInfo::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(cSetQuestManager::cMemberInfo::DTI);
+}
+
+inline void* cSetQuestManager::cMemberInfo::operator new[](size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, cSetQuestManager::cMemberInfo::DTI.getID());
+}
+
 inline MtAllocator* cSetQuestManager::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cSetQuestManager::DTI);
 }

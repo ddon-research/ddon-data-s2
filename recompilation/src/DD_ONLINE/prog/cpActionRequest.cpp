@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cpActionRequest.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -8,6 +9,9 @@
 #include "../../XFramework/cUnit.h"
 #include "cpActionSelect.h"
 #include "cpComponent.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "uDDOModel.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
@@ -67,9 +71,21 @@ void cpActionRequest::setOwner(MtObject* pOwner) {
     mpModel = static_cast<uDDOModel*>(pOwner);
 }
 
-__attribute__((weak)) void cpActionRequest::setup() {
-    DDON_STUB("cpActionRequest::setup")
-    /* stub */
+void cpActionRequest::setup() {
+    this->cpComponent::setup();
+    mpModel = static_cast<uDDOModel*>(getOwner());
+    if (mpModel == nullptr) {
+        return;
+    }
+    if (static_cast<uDDOModel*>(getOwner())->getActionSelectPtr() == nullptr) {
+        return;
+    }
+    static_cast<uDDOModel*>(getOwner())->getActionSelectPtr()->callbackGetAutoAction.cDelegateCore<unsigned int, unsigned int (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpActionRequest::callbackGetAutoAction, "");
+    mpModel->getActionSelectPtr()->callbackGetDamageAction.cDelegateCore<unsigned int, unsigned int (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpActionRequest::callbackGetDamageAction, "");
+    mpModel->getActionSelectPtr()->callbackGetTouchAction.cDelegateCore<unsigned int, unsigned int (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpActionRequest::callbackGetTouchAction, "");
+    mpModel->getActionSelectPtr()->callbackGetEndAction.cDelegateCore<unsigned int, unsigned int (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpActionRequest::callbackGetEndAction, "");
+    mpModel->getActionSelectPtr()->callbackGetRequestAction.cDelegateCore<unsigned int, unsigned int (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpActionRequest::callbackGetRequestAction, "");
+    mpModel->getActionSelectPtr()->callbackGetHighPriorityAction.cDelegateCore<unsigned int, unsigned int (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpActionRequest::callbackGetHighPriorityAction, "");
 }
 
 void cpActionRequest::updatePtr() {

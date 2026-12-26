@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cpSlave.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -14,6 +15,9 @@
 #include "cpComponent.h"
 #include "cpThinkBase.h"
 #include "../../generated/shared/nDDOMath.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/sArea.h"
 #include "sAreaExt.h"
 #include "../../XFramework/sMain.h"
@@ -33,7 +37,6 @@ void* cpSlave::operator new(size_t sz, u32 align) {
 }
 
 cpSlave::cpSlave() {
-    // Approximate from the ELF
     mMoveTargetPos = MtVector3::Zero;
     mRotTargetAngle = 0.0f;
     mWalkBorder = 50.0f;
@@ -69,9 +72,29 @@ void cpSlave::setOwner(MtObject* pOwner) {
     mpModel = static_cast<uDDOModel*>(pOwner);
 }
 
-__attribute__((weak)) void cpSlave::setup() {
-    DDON_STUB("cpSlave::setup")
-    /* stub */
+void cpSlave::setup() {
+    // Approximate from the ELF
+    this->cpComponent::setup();
+    mpModel = static_cast<uDDOModel*>(getOwner());
+    if (mpModel != nullptr) {
+        if (getOwner()->isKindOf(uDDOModel::DTI)) {
+            if (mpOwner != nullptr) {
+                if (static_cast<uDDOModel*>(mpOwner)->getActionSelectPtr() != nullptr) {
+                    static_cast<uDDOModel*>(mpOwner)->getActionSelectPtr()->callbackGetAction.cDelegateCore<unsigned int, unsigned int (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpSlave::callbackGetAction, "");
+                }
+            }
+        }
+    }
+    mMoveTargetPos.x = mpModel->mPos.x;
+    mMoveTargetPos.y = mpModel->mPos.y;
+    mMoveTargetPos.z = mpModel->mPos.z;
+    mMoveTargetPos.pad_ = 0.0f;
+    mBeginMyPos.x = mpModel->mPos.x;
+    mBeginMyPos.y = mpModel->mPos.y;
+    mBeginMyPos.z = mpModel->mPos.z;
+    mBeginMyPos.pad_ = 0.0f;
+    mRotTargetAngle = mpModel->getFinalAngleY();
+    mMoveAngle = mpModel->getFinalAngleY();
 }
 
 void cpSlave::updatePtr() {
@@ -102,9 +125,32 @@ __attribute__((weak)) u32 cpSlave::callbackGetAction() {
     return {};
 }
 
-__attribute__((weak)) void cpSlave::setInterpolateType(u32 interpolate) {
-    DDON_STUB("cpSlave::setInterpolateType")
-    /* stub */
+void cpSlave::setInterpolateType(u32 interpolate) {
+    mInterpolateType = interpolate;
+    if (mInterpolateType == 0 || mInterpolateType == 6) {
+        mInterpolateType = 1;
+        if (mpModel == nullptr) {
+            return;
+        }
+        if (mpModel->getActMgrPtr() != nullptr) {
+            const cActNetParam* pParam = mpModel->getActMgrPtr()->getActNetParam();
+            if (pParam != nullptr && pParam->mMsg == 128) {
+                if (static_cast<sAreaExt*>(sArea::getInstance())->isLobby()) {
+                    mInterpolateType = 4;
+                    return;
+                }
+                mInterpolateType = interpolate;
+            }
+        }
+    }
+    if (mInterpolateType == 5) {
+        mForceSetPos = true;
+        mForceSetAngle = true;
+    } else if (mInterpolateType == 3) {
+        mForceSetPos = true;
+    } else if (mInterpolateType == 2) {
+        mForceSetAngle = true;
+    }
 }
 
 void cpSlave::moveInterpolate() {
@@ -150,9 +196,117 @@ __attribute__((weak)) void cpSlave::interpolate() {
     /* stub */
 }
 
-__attribute__((weak)) u32 cpSlave::getMoveAction() {
-    DDON_STUB("cpSlave::getMoveAction")
-    return {};
+u32 cpSlave::getMoveAction() {
+    u32 ActNo = 0xffffffff;
+    if (mpModel == nullptr) {
+        return ActNo;
+    }
+    if (mpModel->getActMgrPtr() == nullptr) {
+        return ActNo;
+    }
+    MtVector3 goal = getMoveTargetPos();
+    f32 lengthSq = (goal - mpModel->getPos()).lengthSq();
+    u32 NowActNo = mpModel->getActMgrPtr()->getActionNo();
+    bool updateDir = false;
+    cContextInterface& pInterface = mpModel->getContextInterface();
+    f32 distRate = 1.0f;
+    if (pInterface.getPosReceiveInterval() > 0) {
+        distRate = pInterface.getPosReceiveInterval() / 333.0f;
+    }
+    f32 MoveSpeed = 0.0f;
+    switch (NowActNo) {
+    case nHuman::ACT_FOOTWORK:
+    case nHuman::ACT_FOOTWORK_WARP:
+    case nHuman::ACT_FOOTWORK_LOBBY:
+        if (lengthSq >= nDDOMath::Sq(mWalkBorder + (mDashBorder - mWalkBorder) * distRate)) {
+            ActNo = nHuman::ACT_DASH;
+        } else if (lengthSq >= nDDOMath::Sq(mWalkBorder + (mRunBorder - mWalkBorder) * distRate)) {
+            ActNo = nHuman::ACT_RUN;
+        } else if (lengthSq >= nDDOMath::Sq(mWalkBorder)) {
+            ActNo = nHuman::ACT_WALK;
+        }
+        break;
+    case nHuman::ACT_WALK:
+        if (lengthSq >= nDDOMath::Sq(mWalkBorder + (mDashBorder - mWalkBorder) * distRate)) {
+            ActNo = nHuman::ACT_DASH;
+        } else if (lengthSq >= nDDOMath::Sq(mWalkBorder + (mRunBorder - mWalkBorder) * distRate)) {
+            ActNo = nHuman::ACT_RUN;
+        }
+        if (lengthSq < nDDOMath::Sq(mWalkBorder)) {
+            ActNo = nHuman::ACT_FOOTWORK;
+        }
+        updateDir = true;
+        if (mpModel->isHuman()) {
+            uHuman* pHm = static_cast<uHuman*>(mpModel);
+            MoveSpeed = pHm->getComAdjustParam(29) * 0.9f;
+        }
+        break;
+    case nHuman::ACT_RUN:
+        if (lengthSq >= nDDOMath::Sq(mWalkBorder + (mDashBorder - mWalkBorder) * distRate)) {
+            ActNo = nHuman::ACT_DASH;
+        } else if (lengthSq < nDDOMath::Sq(mWalkBorder)) {
+            ActNo = nHuman::ACT_FOOTWORK;
+        }
+        updateDir = true;
+        if (mpModel->isHuman()) {
+            uHuman* pHm = static_cast<uHuman*>(mpModel);
+            MoveSpeed = pHm->getComAdjustParam(26) * 0.9f;
+        }
+        break;
+    case nHuman::ACT_DASH:
+        if (lengthSq < nDDOMath::Sq(mWalkBorder + (mRunBorder - 200.0f - mWalkBorder) * distRate)) {
+            ActNo = nHuman::ACT_DASH_STOP;
+        }
+        updateDir = true;
+        if (mpModel->isHuman()) {
+            uHuman* pHm = static_cast<uHuman*>(mpModel);
+            MoveSpeed = pHm->getComAdjustParam(5) * 0.9f;
+        }
+        break;
+    default:
+        mClogTimer = 0.0f;
+        break;
+    }
+    if (mpModel->isHuman()) {
+        uHuman* pHm = static_cast<uHuman*>(mpModel);
+        if (!pHm->isFootWork()) {
+            MoveSpeed *= sMain::getInstance()->getDeltaTime();
+            mMoveLength = (mpModel->getWorldPos() - mMoveTargetPos).length();
+            if (MoveSpeed > MtMath::absf(mMoveLength - mOldMoveLength)) {
+                mClogTimer += sMain::getInstance()->getDeltaTime();
+            } else {
+                mClogTimer = 0.0f;
+            }
+            if (mClogTimer > 90.0f) {
+                mClogTimer = 0.0f;
+                mForceSetPos = true;
+                ActNo = nHuman::ACT_FOOTWORK;
+                setPos();
+                return ActNo;
+            }
+        }
+        mOldMoveLength = mMoveLength;
+    }
+    if (mForceSetPos) {
+        setPos();
+    }
+    if (updateDir) {
+        const cActParam* pActParam;
+        if (ActNo != 0xffffffff) {
+            pActParam = mpModel->getActMgrPtr()->getActParam(ActNo);
+        } else {
+            pActParam = mpModel->getActMgrPtr()->getActParam();
+        }
+        if (pActParam != nullptr) {
+            if (pActParam->getTurnType() != 0) {
+                MtQuaternion quat;
+                setRotTargetAngle(nDDOMath::calcXZAngle(mpModel->getPos(), mMoveTargetPos));
+                quat = nDDOMath::getQuatAngleY(mRotTargetAngle);
+                mpModel->setFinalQuat(quat, -1.0f);
+            }
+        }
+    }
+    return ActNo;
 }
 
 void cpSlave::interpolatePos() {
@@ -201,9 +355,68 @@ void cpSlave::interpolatePos() {
     }
 }
 
-__attribute__((weak)) bool cpSlave::interpolatePosForMove() {
-    DDON_STUB("cpSlave::interpolatePosForMove")
-    return {};
+bool cpSlave::interpolatePosForMove() {
+    if (mForceSetPos) {
+        setPos();
+        return false;
+    }
+    if (mInterpolatePosTimer <= 0.0f) {
+        return false;
+    }
+    if (mpModel == nullptr) {
+        return false;
+    }
+    if (mpModel->getActMgrPtr() == nullptr || !mpModel->isHuman()) {
+        return false;
+    }
+    f32 deltaTime = sMain::getInstance()->getDeltaTime();
+    MtVector3 targetPos = getMoveTargetPos();
+    MtVector3 myPos = mpModel->getWorldPos();
+    f32 targetAngle;
+    f32 nowAngle = mpModel->getAngle().y;
+    MtVector3 distanceVec = targetPos - mBeginMyPos;
+    f32 distance = distanceVec.length();
+    f32 speedHosei = 22.0f;
+    minterpolateForMoveTime -= deltaTime;
+    if (minterpolateForMoveTime <= 0.0f) {
+        minterpolateForMoveTime = 0.0f;
+    }
+    if (distance < 1.0f) {
+        targetPos += nDDOMath::calcVelocityXZ(speedHosei * 30.0f, getRotTargetAngle());
+        targetAngle = getRotTargetAngle();
+    } else {
+        targetPos += distanceVec.normalize() * speedHosei * 30.0f;
+        targetAngle = nDDOMath::getTargetRadianY(targetPos, myPos);
+    }
+    MtVector3 myPosNoY = myPos, targetPosNoY = targetPos;
+    myPosNoY.y = targetPosNoY.y = 0.0f;
+    if (MtMath::absf((myPosNoY - targetPosNoY).length()) < speedHosei) {
+        mpModel->mVelocity = MtVector3::Zero;
+        return false;
+    }
+    f32 rad = nDDOMath::getRadianDifference(nowAngle, targetAngle);
+    f32 speed = getMyMoveSpeed(distance);
+    mMoveLength = (mpModel->getWorldPos() - mMoveTargetPos).length();
+    if (mMoveLength > mTargetLength) {
+        mClogTimer += sMain::getInstance()->getDeltaTime();
+    } else {
+        mClogTimer = 0.0f;
+    }
+    if (mClogTimer > 90.0f) {
+        mClogTimer = 0.0f;
+        mForceSetPos = true;
+        setPos();
+        return false;
+    }
+    if (!nDDOMath::isFront(mBeginMyPos, mMoveTargetPos, nowAngle, 1.57079649f) && distance > 1.0f) {
+        if (MtMath::absf(nDDOMath::getRadianDifference(nowAngle, getRotTargetAngle())) < 0.9f) {
+            mpModel->mVelocity = nDDOMath::calcVelocityXZ(speed, nowAngle) * 0.4f;
+            return false;
+        }
+    }
+    mpModel->mVelocity = nDDOMath::calcVelocityXZ(speed, targetAngle);
+    mMoveAngle = targetAngle;
+    return true;
 }
 
 __attribute__((weak)) void cpSlave::interpolatePosForSpecialMove() {
@@ -220,7 +433,6 @@ f32 cpSlave::getMoveAngle() {
 }
 
 const MtVector3& cpSlave::getTargetPos() {
-    // Approximate from the ELF
     if (mpModel != nullptr) {
         MtVector3 frame56(cContextInterface::getTargetPos(mpModel->mContextInterface.mpContextInstance, mpModel->mContextInterface.mpContextCharacter));
         mTargetPos.x = frame56.x;
@@ -246,7 +458,6 @@ inline cpSlave::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id
 cpSlave::MyDTI cpSlave::DTI("cpSlave", &::cpThinkBase::DTI, 320ul, 0u, 0u);
 
 MtObject* cpSlave::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cpSlave;
 }
 

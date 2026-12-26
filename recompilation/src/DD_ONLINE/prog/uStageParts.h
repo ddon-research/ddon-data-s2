@@ -346,12 +346,86 @@ inline uSoundOcclusion* uStagePartsMdl::getSoundOcclusion() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../XFramework/cResource.h"
+#include "../../XFramework/cZoneLayout.h"
 #include "../../XFramework/rNavigationMesh.h"
 #include "rOccluderExt.h"
+#include "rStageCustom.h"
 #include "../../XFramework/sAI.h"
 #include "sAIExt.h"
+#include "sArchiveManager.h"
 #include "../../XFramework/sOccluder.h"
 #include "sOccluderExt.h"
+
+inline rStageCustomParts::Info* uStagePartsCtrl::getInfo(s32 areaNo) const {
+    if (mpStageResource == nullptr) {
+        return nullptr;
+    }
+    return mpStageResource->getAreaInfo(areaNo);
+}
+
+inline u32 uStagePartsCtrl::uStageCustomCtrlGetCustomAreaList(const s32 areaZ, s32* list, const u32 list_max) {
+    if (mpStageResource == nullptr || mpStageResource->getAreaNum() <= static_cast<u32>(areaZ)) {
+        return 0;
+    }
+    u32 partsInList = 0;
+    s32 maxFrontBackPartsToLoad = 1;
+    list[partsInList] = areaZ;
+    partsInList++;
+    for (s32 partsSeparated = 1; partsSeparated <= maxFrontBackPartsToLoad; partsSeparated++) {
+        if (areaZ - partsSeparated >= 0 && areaZ - partsSeparated >= mStartZ) {
+            list[partsInList] = areaZ - partsSeparated;
+            partsInList++;
+        }
+        if (areaZ + partsSeparated < static_cast<s32>(mpStageResource->getAreaNum())) {
+            list[partsInList] = areaZ + partsSeparated;
+            partsInList++;
+        }
+    }
+    return partsInList;
+}
+
+inline MtAllocator* uStagePartsMdl::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uStagePartsMdl::DTI);
+}
+
+inline void* uStagePartsMdl::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uStagePartsMdl::DTI.getID());
+}
+
+inline uStagePartsMdl::uStagePartsMdl(uStagePartsCtrl* parent, s32 index, s32 areaNo, bool isBlocking) {
+    mAreaIdx = index;
+    mAreaNo = areaNo;
+    mIsBlocking = isBlocking;
+    mIsSetResource = false;
+    mpSdlRsrc = nullptr;
+    mpScrSchdl = nullptr;
+    mpLightSdlRsrc = nullptr;
+    mpLightSchdl = nullptr;
+    mpParent = parent;
+    mArcTicket = sArchiveManager::INVALID_TICKET;
+    for (u32 i = 0; i < 3; i++) {
+        mScrSbcHandle[i] = 0xffffffffu;
+        mEffSbcHandle[i] = 0xffffffffu;
+    }
+    mpNaviMesh = nullptr;
+    mNavMeshSetHandle = -1;
+    mpEfcColorZone = nullptr;
+    mpEfcCtrlZone = nullptr;
+    mEfcColorHandle = cZoneLayout::INVALID_HANDLE;
+    mEfcCtrlHandle = cZoneLayout::INVALID_HANDLE;
+    mLightAndFogZoneHandle = cZoneLayout::INVALID_HANDLE;
+    for (u32 i = 0; i < 3; i++) {
+        mZoneUnitCtrlHandle[i] = cZoneLayout::INVALID_HANDLE;
+    }
+    mZoneStatusHandle = cZoneLayout::INVALID_HANDLE;
+    mpSoundAreaInfo = nullptr;
+    mpSoundTrigger = nullptr;
+    mpSoundGenerator = nullptr;
+    mpSoundOcclusion = nullptr;
+    mGrassReceiverTime = 0;
+    mpGrassReceiver = nullptr;
+    mpSbcGeometry = nullptr;
+}
 
 inline MtAllocator* uStagePartsCtrl::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uStagePartsCtrl::DTI);

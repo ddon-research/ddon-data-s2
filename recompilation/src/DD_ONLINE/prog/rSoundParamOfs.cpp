@@ -46,47 +46,47 @@ const MtDTI& rSoundParamOfs::getDTI() const {
     return rSoundParamOfs::DTI;
 }
 
-__attribute__((weak)) bool rSoundParamOfs::loadData(MtDataReader& in, cSoundParamOfs* pData) {
-        nDDOIO::readData(in, pData->mVolume);
-        nDDOIO::readData(in, pData->mPitchShift);
-        nDDOIO::readData(in, pData->mProgramNo);
-        {
-            s8& data = pData->mPriority;
-            data = in.readS8();
-        }
-        {
-            s8& data = pData->mGlobal;
-            data = in.readS8();
-        }
-        {
-            s8& data = pData->mID1;
-            data = in.readS8();
-        }
-        {
-            s8& data = pData->mID2;
-            data = in.readS8();
-        }
-        {
-            s8& data = pData->mID3;
-            data = in.readS8();
-        }
-        {
-            s8& data = pData->mLimit;
-            data = in.readS8();
-        }
-        {
-            s8& data = pData->mCenterVol;
-            data = in.readS8();
-        }
-        nDDOIO::readData(in, pData->mVolCurveId);
-        nDDOIO::readData(in, pData->mEffectCurveId);
-        nDDOIO::readData(in, pData->mLfeCurveId);
-        nDDOIO::readData(in, pData->mDirectionalCurveId);
-        {
-            s8& data = pData->mSubmixer;
-            data = in.readS8();
-        }
-        return true;
+bool rSoundParamOfs::loadData(MtDataReader& in, cSoundParamOfs* pData) {
+    nDDOIO::readData(in, pData->mVolume);
+    nDDOIO::readData(in, pData->mPitchShift);
+    nDDOIO::readData(in, pData->mProgramNo);
+    {
+        s8& data = pData->mPriority;
+        data = in.readS8();
+    }
+    {
+        s8& data = pData->mGlobal;
+        data = in.readS8();
+    }
+    {
+        s8& data = pData->mID1;
+        data = in.readS8();
+    }
+    {
+        s8& data = pData->mID2;
+        data = in.readS8();
+    }
+    {
+        s8& data = pData->mID3;
+        data = in.readS8();
+    }
+    {
+        s8& data = pData->mLimit;
+        data = in.readS8();
+    }
+    {
+        s8& data = pData->mCenterVol;
+        data = in.readS8();
+    }
+    nDDOIO::readData(in, pData->mVolCurveId);
+    nDDOIO::readData(in, pData->mEffectCurveId);
+    nDDOIO::readData(in, pData->mLfeCurveId);
+    nDDOIO::readData(in, pData->mDirectionalCurveId);
+    {
+        s8& data = pData->mSubmixer;
+        data = in.readS8();
+    }
+    return true;
 }
 
 MT_CTSTR rSoundParamOfs::getExt() const {
@@ -109,13 +109,11 @@ template cSoundParamOfs* rTbl2<cSoundParamOfs>::getData(unsigned int);
 
 template bool rTbl2<cSoundParamOfs>::load(MtStream&);
 
-// Approximate from the ELF
 template bool rTbl2<cSoundParamOfs>::loadCore(MtDataReader&);
 
 template const cSoundParamOfs* rTbl2<cSoundParamOfs>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cSoundParamOfs>::getDataNum() const;
 
-// Approximate from the ELF
 template rTbl2<cSoundParamOfs>::~rTbl2();
 

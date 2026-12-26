@@ -127,6 +127,46 @@ inline sGeneralPoint* sGeneralPoint::getInstance() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cGeneralPoint.h"
+
+template <typename T>
+T* cGeneralPointIterator::getGpCast() {
+    cGeneralPoint* p_ptr = getGeneralPoint();
+    if (p_ptr == nullptr) {
+        return nullptr;
+    }
+    return static_cast<T*>(p_ptr->cast(T::DTI));
+}
+
+inline cGeneralPointIterator::cGeneralPointIterator() : mCurIdx(0), mpOwner(nullptr), mpOwnerDTI(nullptr), mObjectID(0) {
+}
+
+inline cGpCategoryFlag& cGeneralPointIterator::categoryFlag() {
+    return mCategoryFlag;
+}
+
+inline void cGeneralPointIterator::setObjectID(s32 id) {
+    mObjectID = id;
+}
+
+inline s32 sGeneralPoint::getCategoryEndIdx(s32 category) const {
+    if (static_cast<u32>(category) < 32u) {
+        return mPointRefEnd[category];
+    }
+    return -1;
+}
+
+inline cGeneralPoint* sGeneralPoint::getGeneralPoint(s32 idx) {
+    if (idx < mPointRefNum) {
+        cGeneralPoint* p_gp = mPointRefArray[idx];
+        return p_gp;
+    }
+    return nullptr;
+}
+
+inline s32 sGeneralPoint::getGeneralPointNum() const {
+    return mPointRefNum;
+}
 
 inline MtAllocator* sGeneralPoint::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::sGeneralPoint::DTI);

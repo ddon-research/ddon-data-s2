@@ -27,6 +27,7 @@ public:
 public:
     class Resample
     {
+        friend class cSoundPicolaPitchShift;
     public:
         Resample();
         Resample(u32 inputSample, f32* inputData, u32 outputSample, u32 fs, u32 degree, u32 bessel, u32 alpha);
@@ -161,4 +162,25 @@ private:
 };
 
 inline cSoundPicolaPitchShift::Resample::Resample() {
+}
+
+inline bool cSoundPicolaPitchShift::getIsProcess() {
+    return mIsProcess;
+}
+
+inline void cSoundPicolaPitchShift::processLock() {
+    mProcessSection.lock();
+}
+
+inline void cSoundPicolaPitchShift::processUnLock() {
+    mProcessSection.unlock();
+}
+
+inline f32* cSoundPicolaPitchShift::Resample::getOutputData() {
+    // unproven
+    return mOutput;
+}
+
+inline void cSoundPicolaPitchShift::Resample::setInputData(f32* input) {
+    mpInput = input;
 }

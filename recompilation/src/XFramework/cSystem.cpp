@@ -18,7 +18,7 @@ const MtDTI& cSystem::getDTI() const {
     return cSystem::DTI;
 }
 
-__attribute__((weak)) void cSystem::createProperty(MtPropertyList& s) {
+void cSystem::createProperty(MtPropertyList& s) {
 }
 
 MtUI* cSystem::createUI(MtProperty& prop) {
@@ -30,11 +30,9 @@ cSystem::cSystem() {
 }
 
 cSystem::~cSystem() {
-    DDON_STUB("cSystem::~cSystem")
-    /* stub */
 }
 
-__attribute__((weak)) void cSystem::operator delete(void* p_addr) {
+void cSystem::operator delete(void* p_addr) {
     MtMemoryAllocator::getAllocator(cSystem::DTI)->memFree(p_addr);
 }
 

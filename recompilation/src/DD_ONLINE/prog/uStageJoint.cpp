@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <system_error>
 #include <ymath.h>
 #include "uStageJoint.h"
 #include "../../MT/MtAllocator.h"
@@ -33,7 +34,11 @@
 #include "cZoneIndoorHandle.h"
 #include "../../XFramework/cZoneLayout.h"
 #include "../../generated/shared/nDDOMath.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "nStage.h"
+#include "../../generated/shared/nStageSetUtility.h"
 #include "../../generated/shared/nZoneUnitCtrl.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rCollision.h"
@@ -70,6 +75,7 @@
 #include "sZoneStatus.h"
 #include "sZoneUnitCtrl.h"
 #include "../../XFramework/uCoord.h"
+#include "../../XFramework/uGrassReceiver.h"
 #include "uLightExt.h"
 #include "uPlayer.h"
 #include "../../XFramework/uScheduler.h"
@@ -125,11 +131,6 @@ uStageJointCtrl::uStageJointCtrl() : mPlayerCurrentAreaNo(-1), mIsSetup(false), 
     mSplitArcAry.mAutoDelete = true;
 }
 
-uStageJointCtrl::~uStageJointCtrl() {
-    DDON_STUB("uStageJointCtrl::~uStageJointCtrl")
-    /* stub */
-}
-
 __attribute__((weak)) void uStageJointCtrl::setup() {
     DDON_STUB("uStageJointCtrl::setup")
     /* stub */
@@ -140,55 +141,77 @@ __attribute__((weak)) void uStageJointCtrl::move() {
     /* stub */
 }
 
-__attribute__((weak)) void uStageJointCtrl::draw(cDraw* pDraw) {
+void uStageJointCtrl::draw(cDraw* pDraw) {
 }
 
-__attribute__((weak)) void uStageJointCtrl::kill() {
-    DDON_STUB("uStageJointCtrl::kill")
-    /* stub */
+void uStageJointCtrl::kill() {
+    cUnit::kill();
+    u32 idx = 0;
+    while (idx < mJointMdlAry.length()) {
+        uStageJointMdl* pMdl = mJointMdlAry[idx];
+        if (pMdl != nullptr) {
+            pMdl->kill();
+            mJointMdlAry.erase(idx);
+        } else {
+            idx++;
+        }
+    }
+    mJointMdlAry.deleteAll(true);
+    mpPersistentMdl = nullptr;
+    if (mpJointArea != nullptr) {
+        mpJointArea->release();
+        mpJointArea = nullptr;
+    }
+    if (mpNaviMesh != nullptr) {
+        mpNaviMesh->release();
+        mpNaviMesh = nullptr;
+    }
+    idx = 0;
+    while (idx < mSplitLotAry.length()) {
+        cSplitLot* pSplitLot = mSplitLotAry[idx];
+        if (pSplitLot != nullptr) {
+            mCS.lock();
+            mSplitLotAry.erase(idx);
+            mCS.unlock();
+        } else {
+            idx++;
+        }
+    }
+    idx = 0;
+    while (idx < mSplitArcAry.length()) {
+        cSplitArc* pSplitArc = mSplitArcAry[idx];
+        if (pSplitArc != nullptr) {
+            mSplitArcAry.erase(idx);
+        } else {
+            idx++;
+        }
+    }
 }
 
 void uStageJointCtrl::updatePtr() {
-    // Approximate from the ELF
-    u32 v0_0 = mJointMdlAry.mLength;
-    if (v0_0 != 0) {
-        for (unsigned int i0_1 = 0;;) {
-            if (mJointMdlAry.getBuffer()[static_cast<int>(i0_1)] != nullptr) {
-                if (!static_cast<cUnit*>(mJointMdlAry.getBuffer()[static_cast<int>(i0_1)])->isEnable()) {
-                    mJointMdlAry.getBuffer()[static_cast<int>(i0_1)] = nullptr;
-                }
-            }
-            if ((i0_1 + 1u) < v0_0) {
-                i0_1 += 1u;
-            } else {
-                break;
-            }
+    for (u32 i = 0; i < mJointMdlAry.length(); i++) {
+        if (mJointMdlAry[i] != nullptr) {
+            nDDOUtility::updateUnitPtr(&mJointMdlAry[i]);
         }
     }
-    if (mSplitLotAry.mLength != 0) {
-        u32 v3_0 = mSplitLotAry.mLength;
-        unsigned int i3_3 = 0;
-        u32 v4_0;
-        for (;;) {
-            if (mSplitLotAry.getBuffer()[static_cast<int>(i3_3)] == nullptr) {
-                v4_0 = v3_0;
-            } else {
-                static_cast<cSplitLot*>(mSplitLotAry.getBuffer()[static_cast<int>(i3_3)])->updatePtr();
-                v4_0 = mSplitLotAry.mLength;
-            }
-            if ((i3_3 + 1u) < v4_0) {
-                v3_0 = v4_0;
-                i3_3 += 1u;
-            } else {
-                break;
-            }
+    u32 idx = 0;
+    while (idx < mSplitLotAry.length()) {
+        cSplitLot* pSplitLot = mSplitLotAry[idx];
+        if (pSplitLot != nullptr) {
+            pSplitLot->updatePtr();
         }
+        idx++;
     }
 }
 
-__attribute__((weak)) void uStageJointCtrl::setResource(s32 stageNo) {
-    DDON_STUB("uStageJointCtrl::setResource")
-    /* stub */
+void uStageJointCtrl::setResource(s32 stageNo) {
+    if (mpJointArea != nullptr) {
+        mpJointArea->release();
+        mpJointArea = nullptr;
+    }
+    MT_CHAR path[1024];
+    snprintf(path, 1024ul, "scr\\st%04d\\etc\\st%04d", stageNo, stageNo);
+    mpJointArea = static_cast<rStageJoint*>(sArchiveManager::getInstance()->createRes(rStageJoint::DTI, path, 1u, false));
 }
 
 bool uStageJointCtrl::calcJointArea(const MtVector3& pos, s32& outX, s32& outZ) {
@@ -214,26 +237,15 @@ bool uStageJointCtrl::calcJointArea(const MtVector3& pos, s32& outX, s32& outZ) 
 }
 
 bool uStageJointCtrl::isSetup() {
-    // Approximate from the ELF
-    if (!mIsSetup) {
+    if (!mIsSetup || mJointMdlAry.length() == 0) {
         return false;
     }
-    if (mJointMdlAry.mLength == 0) {
-        return false;
-    }
-    u32 idx = 0;
-    do {
-        if (mJointMdlAry.getBuffer()[static_cast<int>(idx)] != nullptr) {
-            if (static_cast<uStageJointMdl*>(mJointMdlAry.getBuffer()[static_cast<int>(idx)])->isSetResource()) {
-                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mJointMdlAry.getBuffer()[static_cast<int>(idx)]) + 364)) != 2) {
-                    return false;
-                }
-            } else {
-                return false;
-            }
+    for (u32 idx = 0; idx < mJointMdlAry.length(); idx++) {
+        uStageJointMdl* pModel = mJointMdlAry[idx];
+        if (pModel != nullptr && !pModel->isSetResource()) {
+            return false;
         }
-        idx += 1u;
-    } while (idx < mJointMdlAry.mLength);
+    }
     return true;
 }
 
@@ -242,27 +254,23 @@ __attribute__((weak)) void uStageJointCtrl::sbcSetMatrix() {
     /* stub */
 }
 
-__attribute__((weak)) bool uStageJointCtrl::isSbc(s32 x, s32 z) {
-    DDON_STUB("uStageJointCtrl::isSbc")
-    return {};
+bool uStageJointCtrl::isSbc(s32 x, s32 z) {
+    if (mpJointArea != nullptr) {
+        s8 areaNo = mpJointArea->getParam()->getAreaData(z, x);
+        if (areaNo >= 0) {
+            return isSbc(areaNo);
+        }
+    }
+    return false;
 }
 
 bool uStageJointCtrl::isSbc(s32 areaNo) {
-    // Approximate from the ELF
-    if (mJointMdlAry.mLength != 0) {
-        u32 i = 0;
-        do {
-            if (mJointMdlAry.getBuffer()[static_cast<int>(i)] != nullptr) {
-                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mJointMdlAry.getBuffer()[static_cast<int>(i)]) + 344)) == static_cast<unsigned int>(areaNo)) {
-                    if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mJointMdlAry.getBuffer()[static_cast<int>(i)]) + 360)) != 0) {
-                        if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mJointMdlAry.getBuffer()[static_cast<int>(i)]) + 364)) == 2) {
-                            return true;
-                        }
-                    }
-                }
-            }
-            i += 1u;
-        } while (i < mJointMdlAry.mLength);
+    uStageJointMdl* pMdl;
+    for (u32 i = 0; i < mJointMdlAry.length(); i++) {
+        pMdl = mJointMdlAry[i];
+        if (pMdl != nullptr && pMdl->mAreaNo == areaNo && pMdl->isSetResource()) {
+            return true;
+        }
     }
     return false;
 }
@@ -277,7 +285,6 @@ cSplitBgm* uStageJointCtrl::getSplitBgmInfo() {
 }
 
 cSplitBgm* uStageJointCtrl::getSplitBgmInfo(const MtVector3& targetPos) {
-    // Approximate from the ELF
     if (mpJointArea != nullptr) {
         MtVector3 frame56(sWorldOffset::getInstance()->getRealPos(targetPos));
         if (mpJointArea != nullptr) {
@@ -304,9 +311,14 @@ __attribute__((weak)) void uStageJointCtrl::setBlockArcLoad(s32 stageNo, MtVecto
     /* stub */
 }
 
-__attribute__((weak)) bool uStageJointCtrl::isBlockArcLoadOk() {
-    DDON_STUB("uStageJointCtrl::isBlockArcLoadOk")
-    return {};
+bool uStageJointCtrl::isBlockArcLoadOk() {
+    for (u32 i = 0; i < mSplitArcAry.length(); i++) {
+        cSplitArc* pSplitArc = mSplitArcAry[i];
+        if (pSplitArc != nullptr && pSplitArc->mArcTicket != sArchiveManager::INVALID_TICKET && !sArchiveManager::getInstance()->isTicketLoadFinish(pSplitArc->mArcTicket)) {
+            return false;
+        }
+    }
+    return true;
 }
 
 s32 uStageJointCtrl::getInsideAreaNo(MtVector3& realPos) {
@@ -325,13 +337,20 @@ s32 uStageJointCtrl::getInsideAreaNo(MtVector3& realPos) {
     }
 }
 
-__attribute__((weak)) uSoundOcclusion* uStageJointCtrl::getSoundOcclusion() {
-    DDON_STUB("uStageJointCtrl::getSoundOcclusion")
+uSoundOcclusion* uStageJointCtrl::getSoundOcclusion() {
+    if (mpJointArea != nullptr) {
+        const s8 areaNo = mpJointArea->getParam()->getAreaData(mNowZ, mNowX);
+        for (u32 i = 0; i < mJointMdlAry.length(); i++) {
+            uStageJointMdl* pMdl = mJointMdlAry[i];
+            if (pMdl != nullptr && pMdl->isEnable() && pMdl->mAreaNo == areaNo) {
+                return pMdl->getSoundOcclusion();
+            }
+        }
+    }
     return nullptr;
 }
 
 void uStageJointCtrl::stopMoveUnitLight(bool sleep) {
-    // Approximate from the ELF
     if (mJointMdlAry.mLength != 0) {
         u32 v0_0 = mJointMdlAry.mLength;
         unsigned int i0_9 = 0;
@@ -403,29 +422,114 @@ __attribute__((weak)) void uStageJointCtrl::addJointMdlsInsideLoadedArea(const M
     /* stub */
 }
 
-__attribute__((weak)) void uStageJointCtrl::updateNaviMesh(bool isBlocking, bool update) {
-    DDON_STUB("uStageJointCtrl::updateNaviMesh")
-    /* stub */
+void uStageJointCtrl::updateNaviMesh(bool isBlocking, bool update) {
+    if (mpJointArea != nullptr) {
+        if (mNowX > -1) {
+            if (mNowZ > -1) {
+                s8 t0 = mpJointArea->mParam.getAreaData(static_cast<u32>(mNowZ), static_cast<u32>(mNowX));
+                if (t0 > -1) {
+                    if (mNaviMeshArea != static_cast<int>(t0)) {
+                        if (mpJointArea->getInfo(t0) != nullptr) {
+                            u32 v0_0 = mJointMdlAry.mLength;
+                            if (v0_0 != 0) {
+                                MtObject* * v0_1 = mJointMdlAry.getBuffer();
+                                unsigned int i0_2 = 0;
+                                for (unsigned int v0_9 = t0;;) {
+                                    uStageJointMdl* pMdl = static_cast<uStageJointMdl*>(v0_1[static_cast<int>(i0_2)]);
+                                    if (pMdl != nullptr) {
+                                        if (pMdl->mAreaNo == static_cast<int>(v0_9)) {
+                                            if (pMdl->mIsSetResource) {
+                                                if (pMdl->mSbcStatus == 2) {
+                                                    if (mpJointArea->getInfo(v0_9)->mNaviMesh[0] != 0) {
+                                                        if (mpNaviMesh != nullptr) {
+                                                            mpNaviMesh->release();
+                                                            mpNaviMesh = nullptr;
+                                                        }
+                                                        sArchiveManager* t1 = sArchiveManager::getInstance();
+                                                        cResource* t2 = t1->createRes(rNavigationMesh::DTI, &mpJointArea->getInfo(v0_9)->mNaviMesh[0], 1u, false);
+                                                        if ((mpNaviMesh = static_cast<rNavigationMesh*>(t2)) != nullptr) {
+                                                            if (t2->isUsage()) {
+                                                                static_cast<sAIExt*>(sAI::getInstance())->resetNavigationMeshAll();
+                                                                if (static_cast<sAIExt*>(sAI::getInstance())->setNavigationMesh(static_cast<void*>(this), mpNaviMesh, MtVector3::Zero) != -1) {
+                                                                    mNaviMeshArea = static_cast<s32>(v0_9);
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                    return;
+                                                }
+                                            }
+                                        }
+                                    }
+                                    if ((i0_2 + 1u) < v0_0) {
+                                        i0_2 += 1u;
+                                    } else {
+                                        break;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void uStageJointCtrl::updatePlayerCurrentArea() {
-    DDON_STUB("uStageJointCtrl::updatePlayerCurrentArea")
-    /* stub */
+void uStageJointCtrl::updatePlayerCurrentArea() {
+    MtVector3 pos = sWorldOffset::getInstance()->getRealPos(getMyPlayerPos());
+    mPlayerCurrentAreaNo = getInsideAreaNo(pos);
 }
 
-__attribute__((weak)) MtStlVector<int, MtStlAllocator<int> > uStageJointCtrl::getJointAreaList(s32 areaX, s32 areaZ) {
-    DDON_STUB("uStageJointCtrl::getJointAreaList")
-    __builtin_unreachable();
+MtStlVector<int, MtStlAllocator<int> > uStageJointCtrl::getJointAreaList(s32 areaX, s32 areaZ) {
+    MtStlVector<s32, MtStlAllocator<int> > jointAreas;
+    if (mpJointArea == nullptr) {
+        return jointAreas;
+    }
+    if (areaX >= mpJointArea->getParam()->mAreaNumX || areaZ >= mpJointArea->getParam()->mAreaNumZ) {
+        return jointAreas;
+    }
+    const s8 areaIdx = mpJointArea->getParam()->getAreaData(areaZ, areaX);
+    if (areaIdx >= 0) {
+        jointAreas.push_back(areaIdx);
+        rStageJoint::Info* info = mpJointArea->getInfo(areaIdx);
+        if (info != nullptr) {
+            for (u32 i = 0; i < 16; i++) {
+                if (info->mJoint[i] >= 0) {
+                    jointAreas.push_back(info->mJoint[i]);
+                }
+            }
+        }
+    }
+    return jointAreas;
 }
 
-__attribute__((weak)) bool uStageJointCtrl::checkPlayerRange(s32 x, s32 z) {
-    DDON_STUB("uStageJointCtrl::checkPlayerRange")
-    return {};
+bool uStageJointCtrl::checkPlayerRange(s32 x, s32 z) {
+    MtVector3 plPos = getMyPlayerPos();
+    plPos = sWorldOffset::getInstance()->getRealPos(plPos);
+    return checkPlayerRangePos(x, z, plPos);
 }
 
-__attribute__((weak)) bool uStageJointCtrl::checkPlayerRangePos(s32 x, s32 z, MtVector3& pos) const {
-    DDON_STUB("uStageJointCtrl::checkPlayerRangePos")
-    return {};
+bool uStageJointCtrl::checkPlayerRangePos(s32 x, s32 z, MtVector3& pos) const {
+    const MtVector3 offset(mSplitData.mLengthX * 0.5f, 0.0f, mSplitData.mLengthZ * 0.5f);
+    const MtVector3 split = sWorldOffset::getInstance()->getRealOffset(x, z);
+    const MtVector3 splitCenter = split + offset;
+    f32 enableLength = mSplitData.mLengthX * 1.25f;
+    const MtVector3 plXZPos(pos.x, 0.0f, pos.z);
+    const MtVector3 plPos = plXZPos.normalize();
+    const MtVector3 splitPos = splitCenter.normalize();
+    const MtVector3 baseVector(0.0f, 0.0f, 1.0f);
+    MtVector3 ar = plPos - splitPos;
+    MtVector3 subvec = ar.normalize();
+    f32 tc = subvec.innerProduct(baseVector);
+    f32 rad_atc = nDDOMath::dd_acos(tc);
+    rad_atc *= 2.0f;
+    f32 ts = fabs(sinf(rad_atc));
+    f32 Compensation = mSplitData.mLengthX * 1.41421354f - mSplitData.mLengthX;
+    f32 ex = ts * Compensation;
+    enableLength += ex;
+    f32 length = nDDOMath::getLengthXZ(splitCenter, pos);
+    return length < enableLength;
 }
 
 __attribute__((weak)) bool uStageJointCtrl::updateLot(bool isBlocking, bool update) {
@@ -437,10 +541,6 @@ __attribute__((weak)) bool uStageJointCtrl::updateArc(bool isBlocking, bool upda
     DDON_STUB("uStageJointCtrl::updateArc")
     return {};
 }
-
-inline uStageJointCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uStageJointCtrl::MyDTI uStageJointCtrl::DTI("uStageJointCtrl", &::cUnit::DTI, 256ul, 0u, 0u);
 
 MtObject* uStageJointCtrl::MyDTI::newInstance() const {
     return new (16u) uStageJointCtrl;
@@ -672,12 +772,97 @@ void uStageJointMdl::updatePtr() {
     mStageEpvCtrl.updatePtr();
 }
 
-__attribute__((weak)) void uStageJointMdl::loadResource() {
-    DDON_STUB("uStageJointMdl::loadResource")
-    /* stub */
+void uStageJointMdl::loadResource() {
+    if (mpParent == nullptr || mpInfo == nullptr) {
+        return;
+    }
+    MT_CTSTR str;
+    str = mpInfo->getModelName();
+    if (str[0] != '\0') {
+        mpMdlRsrc = static_cast<rScheduler*>(sArchiveManager::getInstance()->createRes(rScheduler::DTI, str, 1u, false));
+    }
+    str = mpInfo->getLightName();
+    if (str[0] != '\0') {
+        mpLightSdlRsrc = static_cast<rScheduler*>(sArchiveManager::getInstance()->createRes(rScheduler::DTI, str, 1u, false));
+    }
+    rCollision* pCol;
+    MtMatrix wmat;
+    for (u32 i = 0; i < 3; i++) {
+        str = mpInfo->mScrSbc[i];
+        if (str[0] != '\0') {
+            pCol = static_cast<rCollision*>(sArchiveManager::getInstance()->createRes(rCollision::DTI, str, 1u, false));
+            if (pCol != nullptr) {
+                sCollision::getInstance()->reserveRegistResource(pCol, mScrSbcHandle[i], 4u, 0);
+                sCollision::getInstance()->setActive(mScrSbcHandle[i], false);
+                pCol->release();
+            }
+        }
+        str = mpInfo->mEffSbc[i];
+        if (str[0] != '\0') {
+            pCol = static_cast<rCollision*>(sArchiveManager::getInstance()->createRes(rCollision::DTI, str, 1u, false));
+            if (pCol != nullptr) {
+                sCollision::getInstance()->reserveRegistResource(pCol, mEffSbcHandle[i], 8u, 0);
+                sCollision::getInstance()->setActive(mEffSbcHandle[i], false);
+                pCol->release();
+            }
+        }
+    }
+    setSbcStatus(SBC_STATUS_LOADING);
+    str = mpInfo->getSndInfoName();
+    if (str[0] != '\0') {
+        rSoundAreaInfo* pSndAreaInfo = static_cast<rSoundAreaInfo*>(sArchiveManager::getInstance()->createRes(rSoundAreaInfo::DTI, str, 1u, false));
+        if (pSndAreaInfo != nullptr) {
+            mpSoundAreaInfo = pSndAreaInfo;
+            pSndAreaInfo->addRef();
+            if (isPersistentArea()) {
+                static_cast<sSoundExt*>(sSound::getInstance())->loadBgmResource(false, true, pSndAreaInfo);
+            } else {
+                static_cast<sSoundExt*>(sSound::getInstance())->loadBgmSplitAreaResource(pSndAreaInfo, static_cast<s8>(mAreaNo), reinterpret_cast<uintptr>(this));
+            }
+            pSndAreaInfo->release();
+        }
+    }
+    str = mpInfo->getPlantTreeName();
+    if (str[0] != '\0') {
+        mpPlantTree = static_cast<rPlantTree*>(sArchiveManager::getInstance()->createRes(rPlantTree::DTI, str, 1u, false));
+    }
+    str = mpInfo->getEpvName();
+    if (str[0] != '\0') {
+        rEffectProvider* p_epv = static_cast<rEffectProvider*>(sArchiveManager::getInstance()->createRes(rEffectProvider::DTI, str, 1u, false));
+        mStageEpvCtrl.setEffectProvider(p_epv);
+        if (p_epv != nullptr) {
+            p_epv->release();
+        }
+        if (sWorldOffset::getInstance()->getStatus() == sWorldOffset::ST_MOVE) {
+            mStageEpvCtrl.setOfsPos(sWorldOffset::getInstance()->getWorldAbsoluteOffset());
+        }
+        mStageEpvCtrl.setEffectProviderIndex(mpInfo->mEpvIndexAlways, mpInfo->mEpvIndexDay, mpInfo->mEpvIndexNight);
+    }
+    if (static_cast<aStage*>(sArea::getInstance()->getArea(2))->getStageInfo() != nullptr) {
+        MT_CHAR path[64];
+        rScenario* pSce;
+        u32 load_flag = static_cast<aStage*>(sArea::getInstance()->getArea(2))->getStageInfo()->getSceLoadFlag();
+        const u32 loadMode = 129;
+        if (load_flag & rStageInfo::LOAD_FLAG_SCE_DOOR) {
+            snprintf(path, sizeof(path), "scr\\st%04d\\etc\\st%04d_door_%02d", sGame::getInstance()->getStageNo(), sGame::getInstance()->getStageNo(), mAreaNo);
+            pSce = static_cast<rScenario*>(sArchiveManager::getInstance()->createRes(rScenario::DTI, path, loadMode, true));
+            if (pSce != nullptr) {
+                sScenario::getInstance()->addResourceField(pSce, mSceArray);
+                pSce->release();
+            }
+        }
+        if (load_flag & rStageInfo::LOAD_FLAG_SCE_FSM) {
+            snprintf(path, sizeof(path), "scr\\st%04d\\etc\\st%04d_fsm_%02d", sGame::getInstance()->getStageNo(), sGame::getInstance()->getStageNo(), mAreaNo);
+            pSce = static_cast<rScenario*>(sArchiveManager::getInstance()->createRes(rScenario::DTI, path, loadMode, true));
+            if (pSce != nullptr) {
+                sScenario::getInstance()->addResourceField(pSce, mSceArray);
+                pSce->release();
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void uStageJointMdl::setResource() {
+void uStageJointMdl::setResource() {
     if (mpMdlRsrc != nullptr) {
         mpMdlSchdl = new (16u) uScheduler;
         if (mpMdlSchdl != nullptr) {
@@ -706,7 +891,7 @@ __attribute__((weak)) void uStageJointMdl::setResource() {
     mIsSetResource = true;
 }
 
-__attribute__((weak)) void uStageJointMdl::updateGrassReceiver() {
+void uStageJointMdl::updateGrassReceiver() {
     if (mpGrassReceiver == nullptr) {
         return;
     }
@@ -755,7 +940,6 @@ __attribute__((weak)) void uStageJointMdl::updateGrassReceiver() {
 }
 
 void uStageJointMdl::movePlantTree() {
-    // Approximate from the ELF
     if (mpPlantTree == nullptr) {
         return;
     } else {
@@ -855,14 +1039,17 @@ void uStageJointMdl::finishSbcReposition() {
     }
 }
 
+MtObject* uStageJointMdl::MyDTI::newInstance() const {
+    return new (16u) uStageJointMdl;
+}
+
 inline uStageJointMdl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uStageJointMdl::MyDTI uStageJointMdl::DTI("uStageJointMdl", &::uCoord::DTI, 752ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uStageJointMdl::MyDTI::newInstance() const {
-    DDON_STUB("uStageJointMdl::MyDTI::newInstance")
-    return nullptr;
-}
+inline uStageJointCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uStageJointCtrl::MyDTI uStageJointCtrl::DTI("uStageJointCtrl", &::cUnit::DTI, 256ul, 0u, 0u);
 
 template MtTypedArray<uStageJointMdl>::~MtTypedArray();
 

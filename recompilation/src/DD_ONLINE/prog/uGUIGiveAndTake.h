@@ -366,6 +366,63 @@ inline uGUIGiveAndTake::cItemList::~cItemList() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "sGUIExt.h"
+#include "uGUIPopDetail01.h"
+
+inline void uGUIGiveAndTake::checkAllDelivery() {
+    if (mMode != MODE_GIVE) {
+        return;
+    }
+    for (u32 i = 0; i < mItemInfoList.length(); i++) {
+        if (mItemInfoList[i]->mItemNum != 0) {
+            return;
+        }
+    }
+    mCtrlFocus = CF_ENDCMD;
+    if (mpCtrlFoC != nullptr) {
+        mpCtrlFoC->setCurrentPos(0, false);
+    }
+}
+
+inline u32 uGUIGiveAndTake::getEndParam() {
+    return mEndParam;
+}
+
+inline uGUIGiveAndTake::cItemGiveList* uGUIGiveAndTake::getGiveItemFromUIDPtr(MT_CTSTR pUID) {
+    for (u32 i = 0; i < mItemGiveList.length(); i++) {
+        cItemGiveList* pGive = mItemGiveList[i];
+        if (pGive != nullptr && pGive->mItemUID == pUID) {
+            return pGive;
+        }
+    }
+    return nullptr;
+}
+
+inline uGUIGiveAndTake::cItemInfoList* uGUIGiveAndTake::getItemInfoFromItemId(u32 uItemId) {
+    for (u32 i = 0; i < mItemInfoList.length(); i++) {
+        cItemInfoList* pInfo = mItemInfoList[i];
+        if (pInfo != nullptr && pInfo->mItemNo == uItemId) {
+            return pInfo;
+        }
+    }
+    return nullptr;
+}
+
+inline MT_CTSTR uGUIGiveAndTake::getMsg(u32 index) {
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsg, index);
+}
+
+inline void uGUIGiveAndTake::hideDetail() {
+    if (mpGUIPopDetail != nullptr) {
+        mpGUIPopDetail->setItemParam(nullptr, nullptr, static_cast<nCharacterData::EQUIP_SLOT_TYPE>(0));
+    }
+    mDrawItem.init(0);
+    mSelectItem.init(0);
+}
+
+inline void uGUIGiveAndTake::setSleep(bool bSleep) {
+    mSleep = bSleep;
+}
 
 inline MtAllocator* uGUIGiveAndTake::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIGiveAndTake::DTI);
@@ -393,4 +450,8 @@ inline void uGUIGiveAndTake::cItemGiveList::operator delete(void* p_addr) {
 
 inline void* uGUIGiveAndTake::cItemList::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uGUIGiveAndTake::cItemList::DTI)->memAlloc(sz, align, ::uGUIGiveAndTake::cItemList::DTI.::MtDTI::getID());
+}
+
+inline void uGUIGiveAndTake::cItemList::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uGUIGiveAndTake::cItemList::DTI)->memFree(p_addr);
 }

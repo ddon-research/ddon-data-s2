@@ -44,9 +44,12 @@ __attribute__((weak)) HttpClient::Error via::module::network::utility::HttpDownl
     return {};
 }
 
-__attribute__((weak)) void via::module::network::utility::HttpDownloadManager::abortAll() {
-    DDON_STUB("via::module::network::utility::HttpDownloadManager::abortAll")
-    /* stub */
+void via::module::network::utility::HttpDownloadManager::abortAll() {
+    mPathUriTbl.abort();
+    for (size_t i = 0; i < mTaskTbl.length(); i++) {
+        Task& t = *mTaskTbl.at(i);
+        t.abort();
+    }
 }
 
 bool via::module::network::utility::HttpDownloadManager::isInProgress() const {
@@ -54,7 +57,6 @@ bool via::module::network::utility::HttpDownloadManager::isInProgress() const {
 }
 
 void via::module::network::utility::HttpDownloadManager::setReceiveDataMaxSize(size_t data_size) {
-    // Approximate from the ELF
     if (::scePthreadMutexLock(&mCS.mCSection) != 0) {
         ::abort();
     }
@@ -65,7 +67,6 @@ void via::module::network::utility::HttpDownloadManager::setReceiveDataMaxSize(s
 }
 
 void via::module::network::utility::HttpDownloadManager::setUserAgent(MT_CTSTR str_ptr) {
-    // Approximate from the ELF
     if (mIsThreadSafe) {
         if (::scePthreadMutexLock(&mCS.mCSection) != 0) {
             ::abort();
@@ -85,7 +86,6 @@ void via::module::network::utility::HttpDownloadManager::setUserAgent(MT_CTSTR s
 }
 
 void via::module::network::utility::HttpDownloadManager::setProxyServer(MT_CTSTR str_ptr) {
-    // Approximate from the ELF
     if (mIsThreadSafe) {
         if (::scePthreadMutexLock(&mCS.mCSection) != 0) {
             ::abort();
@@ -104,33 +104,23 @@ void via::module::network::utility::HttpDownloadManager::setProxyServer(MT_CTSTR
     }
 }
 
-__attribute__((weak)) void via::module::network::utility::HttpDownloadManager::setAllowInsecure(bool flag) {
-    DDON_STUB("via::module::network::utility::HttpDownloadManager::setAllowInsecure")
-    /* stub */
+void via::module::network::utility::HttpDownloadManager::setAllowInsecure(bool flag) {
+    lock();
+    if (flag) {
+        setSecurityFlags(HttpClient::Security_IgnoreUnknownCA | HttpClient::Security_IgnoreCertCnInvalid | HttpClient::Security_IgnoreCertDateInvalid | HttpClient::Security_IgnoreCertWrongUsage | HttpClient::Security_AllowRejectedCert | HttpClient::Security_IgnoreValidationCache);
+    } else {
+        setSecurityFlags(0);
+    }
+    unlock();
 }
 
 void via::module::network::utility::HttpDownloadManager::setSecurityFlags(u32 flags) {
-    // Approximate from the ELF
-    if (mIsThreadSafe) {
-        if (::scePthreadMutexLock(&mCS.mCSection) != 0) {
-            ::abort();
-        }
-        s32 t0 = mLockCount;
-        mLockCount = t0 + 1;
-        mSecurityFlags = flags;
-        if (mIsThreadSafe) {
-            mLockCount = t0;
-            if (::scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                ::abort();
-            }
-        }
-    } else {
-        mSecurityFlags = flags;
-    }
+    lock();
+    mSecurityFlags = flags;
+    unlock();
 }
 
 void via::module::network::utility::HttpDownloadManager::setRedirectPolicy(HttpClient::RedirectPolicy policy) {
-    // Approximate from the ELF
     if (mIsThreadSafe) {
         if (::scePthreadMutexLock(&mCS.mCSection) != 0) {
             ::abort();
@@ -150,7 +140,6 @@ void via::module::network::utility::HttpDownloadManager::setRedirectPolicy(HttpC
 }
 
 void via::module::network::utility::HttpDownloadManager::taskInit(HttpClient* ptr) {
-    // Approximate from the ELF
     if (mIsThreadSafe) {
         if (::scePthreadMutexLock(&mCS.mCSection) != 0) {
             ::abort();
@@ -174,13 +163,7 @@ void via::module::network::utility::HttpDownloadManager::taskInit(HttpClient* pt
 via::module::network::utility::HttpDownloadManager* via::module::network::utility::HttpDownloadManager::mpInstance;
 
 via::module::network::utility::HttpDownloadManager::Task::Task() {
-    DDON_STUB("via::module::network::utility::HttpDownloadManager::Task::Task")
-    /* stub */
-}
-
-via::module::network::utility::HttpDownloadManager::Task::~Task() {
-    DDON_STUB("via::module::network::utility::HttpDownloadManager::Task::~Task")
-    /* stub */
+    clear();
 }
 
 __attribute__((weak)) void via::module::network::utility::HttpDownloadManager::Task::update() {
@@ -188,9 +171,12 @@ __attribute__((weak)) void via::module::network::utility::HttpDownloadManager::T
     /* stub */
 }
 
-__attribute__((weak)) void via::module::network::utility::HttpDownloadManager::Task::onReceiveHeader(const HttpClient::ResponseHeader& header, HttpClient::RecvBuf& next_buf) {
-    DDON_STUB("via::module::network::utility::HttpDownloadManager::Task::onReceiveHeader")
-    /* stub */
+void via::module::network::utility::HttpDownloadManager::Task::onReceiveHeader(const HttpClient::ResponseHeader& header, HttpClient::RecvBuf& next_buf) {
+    mCbEcType = HPDE_Http;
+    mCbStatusCode = header.mStatusCode;
+    mCbContentLength = header.mContentLength;
+    mCbReceiveLength = 0;
+    mManagerPtr->taskReceiveHeader(mIndex, mUriIdx, mUriStr, header, next_buf);
 }
 
 void via::module::network::utility::HttpDownloadManager::Task::onReceiveData(const void* data_ptr, size_t data_size, HttpClient::RecvBuf& next_buf) {
@@ -229,7 +215,7 @@ void via::module::network::utility::HttpDownloadManager::Task::onFail(HPDErrCate
     t0->mListenerPtr->onFail(t1, t2, mUriStr, ecType, error);
 }
 
-__attribute__((weak)) void via::module::network::utility::HttpDownloadManager::Task::onWait() {
+void via::module::network::utility::HttpDownloadManager::Task::onWait() {
 }
 
 void via::module::network::utility::HttpDownloadManager::Task::setProgressDL1File(f32 per) {
@@ -240,7 +226,6 @@ void via::module::network::utility::HttpDownloadManager::Task::setProgressDL1Fil
 }
 
 void via::module::network::utility::HttpDownloadManager::Task::getDLRetryParams(HTTPDL_RETRY_PARAMS* buff) {
-    // Approximate from the ELF
     if (mManagerPtr->mListenerPtr != nullptr) {
         mManagerPtr->mListenerPtr->getDLRetryParams(buff);
     } else {
@@ -268,7 +253,6 @@ bool via::module::network::utility::HttpDownloadManager::Task::isAbortFlagInCB()
 }
 
 u32 via::module::network::utility::HttpDownloadManager::Task::getCbContentLength() {
-    // Approximate from the ELF
     return *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 96);
 }
 
@@ -305,7 +289,31 @@ inline via::module::network::utility::HttpDownloadManager::UriTbl::Uri::MyDTI::M
 
 via::module::network::utility::HttpDownloadManager::UriTbl::Uri::MyDTI via::module::network::utility::HttpDownloadManager::UriTbl::Uri::DTI("via::module::network::utility::HttpDownloadManager::UriTbl::Uri", &::MtObject::DTI, 32ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* via::module::network::utility::HttpDownloadManager::UriTbl::Uri::MyDTI::newInstance() const {
+MtObject* via::module::network::utility::HttpDownloadManager::UriTbl::Uri::MyDTI::newInstance() const {
     return new (MtMemoryAllocator::getAllocator(UriTbl::Uri::DTI)->memAlloc(sizeof(UriTbl::Uri), 16u, UriTbl::Uri::DTI.getID())) UriTbl::Uri;
 }
+
+template void MtCollisionUtil::MtArrayTemplate<MtStringEx<256>, true, 1>::clear();
+
+template void MtCollisionUtil::MtArrayTemplate<int, false, 1>::clear();
+
+template void MtCollisionUtil::MtArrayTemplate<via::module::network::utility::HttpDownloadManager::Task*, true, 1>::clear();
+
+template void MtCollisionUtil::MtArrayTemplate<via::module::network::utility::HttpDownloadManager::UriTbl::Uri, true, 1>::clear();
+
+template MtCollisionUtil::MtArrayTemplate<MtStringEx<256>, true, 1>::~MtArrayTemplate();
+
+template MtCollisionUtil::MtArrayTemplate<int, false, 1>::~MtArrayTemplate();
+
+template MtCollisionUtil::MtArrayTemplate<via::module::network::utility::HttpDownloadManager::Task*, true, 1>::~MtArrayTemplate();
+
+template MtCollisionUtil::MtArrayTemplate<via::module::network::utility::HttpDownloadManager::UriTbl::Uri, true, 1>::~MtArrayTemplate();
+
+template MtCollisionUtil::MtArrayTemplateEx<MtStringEx<256>, true, 1>::~MtArrayTemplateEx();
+
+template MtCollisionUtil::MtArrayTemplateEx<int, false, 1>::~MtArrayTemplateEx();
+
+template MtCollisionUtil::MtArrayTemplateEx<via::module::network::utility::HttpDownloadManager::Task*, true, 1>::~MtArrayTemplateEx();
+
+template MtCollisionUtil::MtArrayTemplateEx<via::module::network::utility::HttpDownloadManager::UriTbl::Uri, true, 1>::~MtArrayTemplateEx();
 

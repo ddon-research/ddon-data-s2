@@ -15,7 +15,7 @@ const MtDTI& cAreaExt::getDTI() const {
 cAreaExt::cAreaExt() {
 }
 
-__attribute__((weak)) void cAreaExt::init() {
+void cAreaExt::init() {
 }
 
 void cAreaExt::final() {

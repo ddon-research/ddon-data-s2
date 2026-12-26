@@ -141,6 +141,48 @@ inline rModel* uArmor::getModelRes() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "rDDOModelMontage.h"
+#include "sArchiveManager.h"
+
+inline void* uArmor::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uArmor::DTI)->memAlloc(sz, align, ::uArmor::DTI.::MtDTI::getID());
+}
+
+inline void uArmor::setColor(ARC_TAGID ArcTagId, ARC_SEARCHID SearchId, s8 colorPatern) {
+    if (mpOwner == nullptr) {
+        return;
+    }
+    if (colorPatern >= 0) {
+        bool result = sArchiveManager::getInstance()->isEnableArcRes(ArcTagId, SearchId);
+        if (result) {
+            rDDOModelMontage* pMontage = static_cast<rDDOModelMontage*>(sArchiveManager::getInstance()->createRes(ArcTagId, SearchId, 1u, false));
+            if (pMontage != nullptr) {
+                pMontage->applyColor(this, colorPatern, false);
+                pMontage->release();
+            }
+        }
+    }
+    mColorPatern = colorPatern;
+}
+
+inline void uArmor::setParts(ARC_TAGID ArcTagId, ARC_SEARCHID SearchId, u8 partsPatern) {
+    if (mpOwner == nullptr) {
+        return;
+    }
+    bool result = sArchiveManager::getInstance()->isEnableArcRes(ArcTagId, SearchId);
+    if (result) {
+        rDDOModelMontage* pMontage = static_cast<rDDOModelMontage*>(sArchiveManager::getInstance()->createRes(ArcTagId, SearchId, 1u, false));
+        if (pMontage != nullptr) {
+            pMontage->applyParts(this, partsPatern);
+            pMontage->release();
+        }
+    }
+    mPartsPatern = partsPatern;
+}
+
+inline uArmor::uArmor() : mPartsPatern(0), mColorPatern(-1), mModelType(10), mOtherInfo(0), mHideInfo(0), mpMontage(nullptr), mMontageType(0), mChangeColor(false), mpSimSoftBody(nullptr), mpOwner(nullptr), mpWepResData(nullptr), mpModelRes(nullptr), mpDwmRes(nullptr), mUseHumanEnemyMontage(false) {
+    mColor = MtVector4::Zero;
+}
 
 inline void uArmor::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uArmor::DTI)->memFree(p_addr);

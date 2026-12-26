@@ -20,11 +20,14 @@ class MtString;
 // Declarations
 class CDataCAPtoGPChangeElement;
 class CDataGPCourseAvailable;
+class CDataGPCourseEffect;
 class CDataGPCourseEffectParam;
+class CDataGPCourseEffectSet;
 class CDataGPCourseInfo;
 class CDataGPCourseValid;
 class CDataGPDetail;
 class CDataGPEditVoiceBuyHistory;
+class CDataGPGetHistroy;
 class CDataGPPeriod;
 class CDataGPShopBuyHistoryElement;
 class CDataGPShopDisplayLineup;
@@ -123,6 +126,39 @@ public:
     static MyDTI DTI;
 };
 
+class CDataGPCourseEffect : public CPacketDataBase
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    explicit CDataGPCourseEffect();
+    explicit CDataGPCourseEffect(u32, const char*);
+public:
+    u32 m_unID;  // offset: 0x8
+    MtString m_wstrName;  // offset: 0x10
+    static MyDTI DTI;
+};
+
 class CDataGPCourseEffectParam : public CPacketDataBase
 {
 public:
@@ -152,6 +188,41 @@ public:
     explicit CDataGPCourseEffectParam(u32, u32, u32, u32);
 public:
     u32 m_unEffectUID;  // offset: 0x8
+    u32 m_unEffectID;  // offset: 0xc
+    u32 m_unParam0;  // offset: 0x10
+    u32 m_unParam1;  // offset: 0x14
+    static MyDTI DTI;
+};
+
+class CDataGPCourseEffectSet : public CPacketDataBase
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    explicit CDataGPCourseEffectSet();
+    explicit CDataGPCourseEffectSet(u32, u32, u32, u32);
+public:
+    u32 m_unCourseID;  // offset: 0x8
     u32 m_unEffectID;  // offset: 0xc
     u32 m_unParam0;  // offset: 0x10
     u32 m_unParam1;  // offset: 0x14
@@ -301,6 +372,39 @@ public:
     u32 m_unVoiceID;  // offset: 0x8
     MtString m_wstrName;  // offset: 0x10
     u64 m_ullAcquisitionTime;  // offset: 0x18
+    static MyDTI DTI;
+};
+
+class CDataGPGetHistroy : public CPacketDataBase
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    explicit CDataGPGetHistroy();
+    explicit CDataGPGetHistroy(u32, const char*);
+public:
+    u32 m_unID;  // offset: 0x8
+    MtString m_wstrName;  // offset: 0x10
     static MyDTI DTI;
 };
 
@@ -678,6 +782,13 @@ inline CDataGPCourseAvailable::CDataGPCourseAvailable() : m_unID(0u) {
     this->m_ullUseLimitTime = 0;
 }
 
+inline void* CDataGPCourseEffect::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline CDataGPCourseEffect::CDataGPCourseEffect() : m_unID(0u) {
+}
+
 inline void* CDataGPCourseEffectParam::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -689,15 +800,19 @@ inline CDataGPCourseEffectParam::CDataGPCourseEffectParam() {
     this->m_unEffectID = 0;
 }
 
-inline void* CDataGPCourseInfo::operator new(size_t sz, void* p_addr) {
+inline void* CDataGPCourseEffectSet::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataGPCourseInfo::CDataGPCourseInfo() : m_unCourseID(0u) {
-    this->m_bDoubleCourseTarget = false;
-    this->m_ucPrioGroup = 0;
-    this->m_ucPrioSameTime = 0;
-    this->m_ucAnnounceType = 0;
+inline CDataGPCourseEffectSet::CDataGPCourseEffectSet() {
+    this->m_unParam0 = 0;
+    this->m_unParam1 = 0;
+    this->m_unCourseID = 0;
+    this->m_unEffectID = 0;
+}
+
+inline void* CDataGPCourseInfo::operator new(size_t sz, void* p_addr) {
+    return p_addr;
 }
 
 inline void* CDataGPCourseValid::operator new(size_t sz, void* p_addr) {
@@ -716,12 +831,28 @@ inline void* CDataGPDetail::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline CDataGPDetail::CDataGPDetail() {
+    this->m_unGP = 0;
+    this->m_unMax = 0;
+    this->m_bIsFree = false;
+    this->m_unGetType = 0;
+    this->m_ullExpire = 0;
+    this->m_ullCreated = 0;
+}
+
 inline void* CDataGPEditVoiceBuyHistory::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
 inline CDataGPEditVoiceBuyHistory::CDataGPEditVoiceBuyHistory() : m_unVoiceID(0u) {
     this->m_ullAcquisitionTime = 0;
+}
+
+inline void* CDataGPGetHistroy::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline CDataGPGetHistroy::CDataGPGetHistroy() : m_unID(0u) {
 }
 
 inline void* CDataGPPeriod::operator new(size_t sz, void* p_addr) {
@@ -745,6 +876,19 @@ inline CDataGPShopBuyHistoryElement::CDataGPShopBuyHistoryElement() : m_unID(0u)
 
 inline void* CDataGPShopDisplayLineup::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline CDataGPShopDisplayLineup::CDataGPShopDisplayLineup() {
+    this->m_unID = 0;
+    this->m_unCategory = 0;
+    this->m_ucIconId = 0;
+    this->m_unBehaviorAfterBuyingType = 0;
+    this->m_unBackIconID = 0;
+    this->m_unFrameIconID = 0;
+    this->m_unLineupID = 0;
+    this->m_unDiscountGP = 0;
+    this->m_unGP = 0;
+    this->m_unDiscountType = 0;
 }
 
 inline void* CDataGPShopDisplayType::operator new(size_t sz, void* p_addr) {
@@ -814,6 +958,9 @@ inline CDataGPShopPickupElement::CDataGPShopPickupElement() {
 #include "../../../../MT/MtAllocator.h"
 #include "../../../../MT/MtMemoryAllocator.h"
 
+inline CDataGPCourseInfo::CDataGPCourseInfo() : m_unCourseID(0), m_bDoubleCourseTarget(false), m_ucPrioGroup(0), m_ucPrioSameTime(0), m_ucAnnounceType(0) {
+}
+
 inline MtAllocator* CDataCAPtoGPChangeElement::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataCAPtoGPChangeElement::DTI);
 }
@@ -822,8 +969,24 @@ inline MtAllocator* CDataGPCourseAvailable::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataGPCourseAvailable::DTI);
 }
 
+inline void* CDataGPCourseEffect::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataGPCourseEffect::DTI)->memAlloc(sz, align, ::CDataGPCourseEffect::DTI.::MtDTI::getID());
+}
+
+inline void CDataGPCourseEffect::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::CDataGPCourseEffect::DTI)->memFree(p_addr);
+}
+
 inline MtAllocator* CDataGPCourseEffectParam::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataGPCourseEffectParam::DTI);
+}
+
+inline void* CDataGPCourseEffectSet::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataGPCourseEffectSet::DTI)->memAlloc(sz, align, ::CDataGPCourseEffectSet::DTI.::MtDTI::getID());
+}
+
+inline void CDataGPCourseEffectSet::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::CDataGPCourseEffectSet::DTI)->memFree(p_addr);
 }
 
 inline MtAllocator* CDataGPCourseInfo::getAllocator() {
@@ -840,6 +1003,14 @@ inline MtAllocator* CDataGPDetail::getAllocator() {
 
 inline MtAllocator* CDataGPEditVoiceBuyHistory::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataGPEditVoiceBuyHistory::DTI);
+}
+
+inline void* CDataGPGetHistroy::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataGPGetHistroy::DTI)->memAlloc(sz, align, ::CDataGPGetHistroy::DTI.::MtDTI::getID());
+}
+
+inline void CDataGPGetHistroy::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::CDataGPGetHistroy::DTI)->memFree(p_addr);
 }
 
 inline MtAllocator* CDataGPPeriod::getAllocator() {
@@ -907,6 +1078,28 @@ template <> inline int nPacket::Read<CDataCAPtoGPChangeElement>(CPacket& packet,
         }
     }
     return 0;
+}
+
+template <> inline int nPacket::Read<CDataGPDetail>(CPacket& packet, CDataGPDetail& d) {
+    if (::nPacket::Read(packet, d.m_unGP) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unMax) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_bIsFree) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unGetType) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ullExpire) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ullCreated) == 0) {
+        return 0;
+    }
+    return 1;
 }
 
 template <> inline int nPacket::Read<CDataGPPeriod>(CPacket& packet, CDataGPPeriod& d) {

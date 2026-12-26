@@ -14,6 +14,7 @@ class MtObject;
 class MtVector2;
 class cEfcHandle;
 class cMagicCommandWord;
+class cStateMagicChant;
 class cpChargeCtrl;
 class cpInput;
 class rMagicCommandList;
@@ -34,6 +35,7 @@ using u32 = unsigned int;
 
 class cpChantCommand : public cpComponent
 {
+    friend class cStateMagicChant;
 public:
     enum
     {
@@ -182,6 +184,10 @@ inline void* cpChantCommand::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline u32 cpChantCommand::getChantSuccessCnt() const {
+    return this->mChantSuccessCnt_Gi;
+}
+
 inline void cpChantCommand::setOldChantSuccessCnt(u32 NewValue) {
     this->mOldChantSuccessCnt_Gi = NewValue;
 }
@@ -201,6 +207,50 @@ inline s32 cpChantCommand::getNowWordNo() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline u32 cpChantCommand::getNowDifficult() {
+    const short leng = static_cast<short>(mMagicWordsNum * mWordsLoopNum + mNowWord);
+    mCommandPointNum = 0;
+    switch (mChantType) {
+    case 0:
+        if (leng < 4) {
+            return 0;
+        }
+        return leng < 8 ? 1 : 2;
+    case 1:
+        if (leng < 6) {
+            return 0;
+        }
+        return leng < 12 ? 1 : 2;
+    case 2:
+        if (leng < 8) {
+            return 0;
+        }
+        return leng < 20 ? 1 : 2;
+    default:
+        break;
+    }
+    return 0;
+}
+
+inline u32 cpChantCommand::getOldChantSuccessCnt() const {
+    return mOldChantSuccessCnt_Gi;
+}
+
+inline bool cpChantCommand::isChantMode() {
+    return mIsChantMode;
+}
+
+inline void cpChantCommand::setChantSuccessCnt(u32 NewValue) {
+    mChantSuccessCnt_Gi = NewValue;
+}
+
+inline void cpChantCommand::setIsBeginCommand(bool flg) {
+    mIsBeginCommand = flg;
+    if (flg) {
+        mIsChantMode = true;
+    }
+}
 
 inline MtAllocator* cpChantCommand::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpChantCommand::DTI);

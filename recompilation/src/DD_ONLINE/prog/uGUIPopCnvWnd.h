@@ -135,6 +135,13 @@ inline void* uGUIPopCnvWnd::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline uGUIPopCnvWnd::cStrData::cStrData() : mpInst_list(nullptr), mpInst_msgText(nullptr), mpObj_m_txt(nullptr), mpObj_cursor(nullptr) {
+}
+
+inline uGUIPopCnvWnd::cStrData::~cStrData() {
+    // unproven
+}
+
 inline MtAllocator* uGUIPopCnvWnd::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIPopCnvWnd::DTI);
 }

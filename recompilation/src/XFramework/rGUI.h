@@ -49,6 +49,8 @@ namespace nGUI { struct VARIABLE; }
 namespace nGUI { struct VERTEX; }
 class rTexture;
 class uGUI;
+class uGUIScheduler;
+class uGUISubtitles;
 
 // Declarations
 class rGUI;
@@ -68,6 +70,8 @@ using u8 = unsigned char;
 class rGUI : public cResource
 {
     friend class uGUI;
+    friend class uGUIScheduler;
+    friend class uGUISubtitles;
 public:
     class MyDTI;
     struct HEADER;
@@ -583,6 +587,18 @@ inline void rGUI::setFramerateMode(nGUI::FRAMERATE_MODE mode) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline u32 rGUI::getCreateAnimationBufferSize() const {
+    return mCreateAnimationBufferSize;
+}
+
+inline u32 rGUI::getObjRootNeedSetObjectBufferSize() const {
+    return mObjRootNeedSetObjectBufferSize;
+}
+
+inline nDraw::VertexBuffer* rGUI::getVertexBuffer() const {
+    return mpVertexBuffer;
+}
 
 inline void* rGUI::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rGUI::DTI)->memAlloc(sz, align, ::rGUI::DTI.::MtDTI::mID);

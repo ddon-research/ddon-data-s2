@@ -20,6 +20,7 @@ struct MtNetAddress;
 class MtNetResolver;
 class MtNetSocket;
 class MtString;
+namespace nCaplink { class Object; }
 class sCaplinkManager;
 
 // Declarations
@@ -36,6 +37,7 @@ using u32 = unsigned int;
 
 class cWebsocketClient : public MtObject
 {
+    friend class nCaplink::Object;
     friend class sCaplinkManager;
 public:
     enum wsState

@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUICaplinkTrophyTop.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -18,6 +19,9 @@
 #include "cGUIUtility.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "sCaplinkManager.h"
@@ -40,7 +44,6 @@ void* uGUICaplinkTrophyTop::operator new(size_t sz, u32 align) {
 }
 
 uGUICaplinkTrophyTop::~uGUICaplinkTrophyTop() {
-    // Approximate from the ELF
     if (mpGUIRes == nullptr) {
         return;
     }
@@ -72,7 +75,7 @@ void uGUICaplinkTrophyTop::move() {
     this->uGUIBase::move();
 }
 
-__attribute__((weak)) void uGUICaplinkTrophyTop::updatePtr() {
+void uGUICaplinkTrophyTop::updatePtr() {
 }
 
 void uGUICaplinkTrophyTop::setFlowId(u32 flow_id) {
@@ -404,7 +407,7 @@ void uGUICaplinkTrophyTop::moveInput() {
     mList.mListCtrl.executeCtrl();
 }
 
-__attribute__((weak)) void uGUICaplinkTrophyTop::moveEvent() {
+void uGUICaplinkTrophyTop::moveEvent() {
     if (mList.mListCtrl.moveEvent()) {
         return;
     }
@@ -414,7 +417,7 @@ __attribute__((weak)) void uGUICaplinkTrophyTop::moveEvent() {
             // workaround
             char* t2 = reinterpret_cast<char*>(&mList.mListCtrl);
             const u32 t3 = *reinterpret_cast<const u32*>(t2 + 0x26c);
-            const cListInfo* t4 = static_cast<cListInfo*>(reinterpret_cast<MtTypedArray<cScrollListInfoBase>*>(t2 + 0x110)->at(t3));
+            const cListInfo* t4 = static_cast<cListInfo*>(t3 < reinterpret_cast<MtTypedArray<cScrollListInfoBase>*>(t2 + 0x110)->length() ? (*reinterpret_cast<MtTypedArray<cScrollListInfoBase>*>(t2 + 0x110))[t3] : nullptr);
             if (t4 != nullptr) {
                 const char* t5 = reinterpret_cast<const char*>(&t4->mContentId);
                 char* t6 = reinterpret_cast<char*>(t1);
@@ -462,14 +465,56 @@ void uGUICaplinkTrophyTop::updateExit() {
     end();
 }
 
-__attribute__((weak)) void uGUICaplinkTrophyTop::updateGetAchieveList() {
-    DDON_STUB("uGUICaplinkTrophyTop::updateGetAchieveList")
-    /* stub */
+void uGUICaplinkTrophyTop::updateGetAchieveList() {
+    const nCaplink::ContentAchievementListGetAns& listener = sCaplinkManager::getInstance()->getContentAchievementListGetAns();
+    switch (listener.getStatus()) {
+    case nCaplink::ContextListener::STATUS_FINISH: {
+        const s32 total = listener.getTotal();
+        if (mpOwner != nullptr) {
+            mpOwner->setupCaptrophyListInfo();
+        }
+        sCaplinkManager::getInstance()->initContentAchievementList();
+        if (mRequestOffset + mRequestCount < total) {
+            mRequestOffset += mRequestCount;
+            setupGetAchieveList();
+        } else {
+            setFlowId(FLOW_GET_ACHIEVE_RELATION);
+        }
+        break;
+    }
+    case nCaplink::ContextListener::STATUS_NONE:
+    case nCaplink::ContextListener::STATUS_ERROR:
+        setFlowId(FLOW_END);
+        break;
+    default:
+        break;
+    }
 }
 
-__attribute__((weak)) void uGUICaplinkTrophyTop::updateGetAchieveRelation() {
-    DDON_STUB("uGUICaplinkTrophyTop::updateGetAchieveRelation")
-    /* stub */
+void uGUICaplinkTrophyTop::updateGetAchieveRelation() {
+    const nCaplink::ContentAchievementRelationGetAns& listener = sCaplinkManager::getInstance()->getContentAchievementRelationGetAns();
+    switch (listener.getStatus()) {
+    case nCaplink::ContextListener::STATUS_FINISH: {
+        const s32 total = listener.getTotal();
+        if (mpOwner != nullptr) {
+            mpOwner->setupCaptrophyRelationInfo();
+        }
+        sCaplinkManager::getInstance()->initContentAchievementRelation();
+        if (mRequestOffset + mRequestCount < total) {
+            mRequestOffset += mRequestCount;
+            setupGetAchieveRelation();
+        } else {
+            setFlowId(FLOW_GET_ACHIEVE);
+        }
+        break;
+    }
+    case nCaplink::ContextListener::STATUS_NONE:
+    case nCaplink::ContextListener::STATUS_ERROR:
+        setFlowId(FLOW_END);
+        break;
+    default:
+        break;
+    }
 }
 
 __attribute__((weak)) void uGUICaplinkTrophyTop::setupList() {
@@ -532,10 +577,6 @@ bool uGUICaplinkTrophyTop::evCtrlScrl(cControl::Message* msg) {
     return true;
 }
 
-inline uGUICaplinkTrophyTop::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUICaplinkTrophyTop::MyDTI uGUICaplinkTrophyTop::DTI("uGUICaplinkTrophyTop", &::uGUIBase::DTI, 4544ul, 0u, 0u);
-
 MtObject* uGUICaplinkTrophyTop::MyDTI::newInstance() const {
     return new (16u) uGUICaplinkTrophyTop;
 }
@@ -543,14 +584,6 @@ MtObject* uGUICaplinkTrophyTop::MyDTI::newInstance() const {
 const MtDTI& uGUICaplinkTrophyTop::cListItem::getDTI() const {
     return uGUICaplinkTrophyTop::cListItem::DTI;
 }
-
-uGUICaplinkTrophyTop::cListItem::~cListItem() {
-    // Approximate from the ELF
-}
-
-inline uGUICaplinkTrophyTop::cListItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUICaplinkTrophyTop::cListItem::MyDTI uGUICaplinkTrophyTop::cListItem::DTI("uGUICaplinkTrophyTop::cListItem", &::uGUIBase::cScrollListItemBase::DTI, 160ul, 0u, 0u);
 
 MtObject* uGUICaplinkTrophyTop::cListItem::MyDTI::newInstance() const {
     return new (16u) uGUICaplinkTrophyTop::cListItem;
@@ -560,12 +593,19 @@ const MtDTI& uGUICaplinkTrophyTop::cListInfo::getDTI() const {
     return uGUICaplinkTrophyTop::cListInfo::DTI;
 }
 
+MtObject* uGUICaplinkTrophyTop::cListInfo::MyDTI::newInstance() const {
+    return new (16u) cListInfo;
+}
+
+inline uGUICaplinkTrophyTop::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUICaplinkTrophyTop::MyDTI uGUICaplinkTrophyTop::DTI("uGUICaplinkTrophyTop", &::uGUIBase::DTI, 4544ul, 0u, 0u);
+
 inline uGUICaplinkTrophyTop::cListInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uGUICaplinkTrophyTop::cListInfo::MyDTI uGUICaplinkTrophyTop::cListInfo::DTI("uGUICaplinkTrophyTop::cListInfo", &::uGUIBase::cScrollListInfoBase::DTI, 80ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUICaplinkTrophyTop::cListInfo::MyDTI::newInstance() const {
-    DDON_STUB("uGUICaplinkTrophyTop::cListInfo::MyDTI::newInstance")
-    return nullptr;
-}
+inline uGUICaplinkTrophyTop::cListItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUICaplinkTrophyTop::cListItem::MyDTI uGUICaplinkTrophyTop::cListItem::DTI("uGUICaplinkTrophyTop::cListItem", &::uGUIBase::cScrollListItemBase::DTI, 160ul, 0u, 0u);
 

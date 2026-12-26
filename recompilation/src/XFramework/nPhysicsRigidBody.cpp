@@ -8,9 +8,9 @@
 #include "../MT/MtMath.h"
 #include "../MT/MtMemoryAllocator.h"
 #include "../MT/MtObject.h"
-#include "../MT/MtPrimitive3D.h"
 #include "nPhysicsBase.h"
 #include "nPhysicsCommand.h"
+#include "nPhysicsConstant.h"
 #include "nPhysicsInertiaTensor.h"
 #include "nPhysicsList.h"
 #include "nPhysicsMass.h"
@@ -36,8 +36,16 @@ void nPhysics::RigidBody::operator delete[](void* p_addr) {
 }
 
 nPhysics::RigidBody::RigidBody() {
-    DDON_STUB("nPhysics::RigidBody::RigidBody")
-    /* stub */
+    mCollisionInformation = nullptr;
+    mStatus = nullptr;
+    mInformation = nullptr;
+    mPower = nullptr;
+    mTransformedShapes = nullptr;
+    mShapes = nullptr;
+    mInterpolationData = nullptr;
+    mNextData = nullptr;
+    mPreviousData = nullptr;
+    mCurrentData = nullptr;
 }
 
 nPhysics::RigidBody::~RigidBody() {
@@ -45,44 +53,47 @@ nPhysics::RigidBody::~RigidBody() {
     /* stub */
 }
 
-__attribute__((weak)) MtVector3 nPhysics::RigidBody::getPosition() const {
-    DDON_STUB("nPhysics::RigidBody::getPosition")
-    __builtin_unreachable();
+MtVector3 nPhysics::RigidBody::getPosition() const {
+    return mInterpolationData->Position;
 }
 
-__attribute__((weak)) MtQuaternion nPhysics::RigidBody::getRotation() const {
-    DDON_STUB("nPhysics::RigidBody::getRotation")
-    __builtin_unreachable();
+MtQuaternion nPhysics::RigidBody::getRotation() const {
+    return reinterpret_cast<const MtQuaternion&>(mInterpolationData->Rotation);
 }
 
-__attribute__((weak)) MtVector3 nPhysics::RigidBody::getLinearVelocity() const {
-    DDON_STUB("nPhysics::RigidBody::getLinearVelocity")
-    __builtin_unreachable();
+MtVector3 nPhysics::RigidBody::getLinearVelocity() const {
+    const MtVector3 t0 = mInterpolationData->LinearVelocity;
+    return MtVector3(nPhysics::System::mInstance->mRealStepPerSecond * t0.x, nPhysics::System::mInstance->mRealStepPerSecond * t0.y, nPhysics::System::mInstance->mRealStepPerSecond * t0.z);
 }
 
-__attribute__((weak)) void nPhysics::RigidBody::setLinearVelocity(const MtVector3& velocity) {
-    DDON_STUB("nPhysics::RigidBody::setLinearVelocity")
-    /* stub */
+void nPhysics::RigidBody::setLinearVelocity(const MtVector3& velocity) {
+    mInterpolationData->LinearVelocity = velocity * nPhysics::System::mInstance->mStepTime;
+    nPhysics::Command::SET_LINEAR_VELOCITY command;
+    command.ID = mID;
+    nPhysics::System::mInstance->send_command(&command, sizeof(command));
 }
 
-__attribute__((weak)) MtVector3 nPhysics::RigidBody::getAngularVelocity() const {
-    DDON_STUB("nPhysics::RigidBody::getAngularVelocity")
-    __builtin_unreachable();
+MtVector3 nPhysics::RigidBody::getAngularVelocity() const {
+    const MtVector3 t0 = mInterpolationData->AngularVelocity;
+    return MtVector3(nPhysics::System::mInstance->mRealStepPerSecond * t0.x, nPhysics::System::mInstance->mRealStepPerSecond * t0.y, nPhysics::System::mInstance->mRealStepPerSecond * t0.z);
 }
 
-__attribute__((weak)) void nPhysics::RigidBody::setPosture(const MtVector3& position, const MtQuaternion& rotation, const MtVector3& linear_velocity, const MtVector3& angular_velocity) {
-    DDON_STUB("nPhysics::RigidBody::setPosture")
-    /* stub */
+void nPhysics::RigidBody::setPosture(const MtVector3& position, const MtQuaternion& rotation, const MtVector3& linear_velocity, const MtVector3& angular_velocity) {
+    mInterpolationData->Position = position;
+    mInterpolationData->Rotation = rotation;
+    mInterpolationData->LinearVelocity = linear_velocity * nPhysics::System::mInstance->mStepTime;
+    mInterpolationData->AngularVelocity = angular_velocity * nPhysics::System::mInstance->mStepTime;
+    nPhysics::Command::SET_POSTURE command;
+    command.ID = mID;
+    nPhysics::System::mInstance->send_command(&command, sizeof(command));
 }
 
-__attribute__((weak)) void nPhysics::RigidBody::addForcePrivate(const MtVector4& force) {
-    DDON_STUB("nPhysics::RigidBody::addForcePrivate")
-    /* stub */
+void nPhysics::RigidBody::addForcePrivate(const MtVector4& force) {
+    mPower->add_force(nPhysics::Math::Vector4(force));
 }
 
-__attribute__((weak)) void nPhysics::RigidBody::addTorquePrivate(const MtVector4& torque) {
-    DDON_STUB("nPhysics::RigidBody::addTorquePrivate")
-    /* stub */
+void nPhysics::RigidBody::addTorquePrivate(const MtVector4& torque) {
+    mPower->add_torque(nPhysics::Math::Vector4(torque));
 }
 
 __attribute__((weak)) void nPhysics::RigidBody::sleepSystem() {
@@ -95,19 +106,39 @@ __attribute__((weak)) void nPhysics::RigidBody::wakeupSystem() {
     /* stub */
 }
 
-__attribute__((weak)) void nPhysics::RigidBody::addForce(const MtVector3& force, const MtVector3& position, const f32 time) {
-    DDON_STUB("nPhysics::RigidBody::addForce")
-    /* stub */
+void nPhysics::RigidBody::addForce(const MtVector3& force, const MtVector3& position, const f32 time) {
+    if (mStatus->CurrentStatus & 0x81c010) {
+        return;
+    }
+    nPhysics::Command::ADD_POSITION_FORCE command;
+    command.ID = mID;
+    nPhysics::System* t0 = nPhysics::System::mInstance;
+    command.Force.x = force.x * t0->mStepTime;
+    command.Force.y = force.y * t0->mStepTime;
+    command.Force.z = force.z * t0->mStepTime;
+    command.Time = time * t0->mRealStepPerSecond;
+    command.Position.x = position.x;
+    command.Position.y = position.y;
+    command.Position.z = position.z;
+    t0->send_command(&command, sizeof(command));
 }
 
-__attribute__((weak)) void nPhysics::RigidBody::addTorque(const MtVector3& torque, const f32 time) {
-    DDON_STUB("nPhysics::RigidBody::addTorque")
-    /* stub */
+void nPhysics::RigidBody::addTorque(const MtVector3& torque, const f32 time) {
+    if (mStatus->CurrentStatus & 0x81c010) {
+        return;
+    }
+    nPhysics::Command::ADD_TORQUE command;
+    command.ID = mID;
+    nPhysics::System* t0 = nPhysics::System::mInstance;
+    command.Torque.x = torque.x * t0->mStepTime;
+    command.Torque.y = torque.y * t0->mStepTime;
+    command.Torque.z = torque.z * t0->mStepTime;
+    command.Time = time * t0->mRealStepPerSecond;
+    t0->send_command(&command, sizeof(command));
 }
 
-__attribute__((weak)) MtVector3 nPhysics::RigidBody::getVelocityOfPosition(const MtVector3& position) const {
-    DDON_STUB("nPhysics::RigidBody::getVelocityOfPosition")
-    __builtin_unreachable();
+MtVector3 nPhysics::RigidBody::getVelocityOfPosition(const MtVector3& position) const {
+    return mInterpolationData->LinearVelocity * nPhysics::System::mInstance->mRealStepPerSecond + (mInterpolationData->AngularVelocity * nPhysics::System::mInstance->mRealStepPerSecond).cross(position);
 }
 
 __attribute__((weak)) void nPhysics::RigidBody::initialize(const nPhysics::RigidBody::INITIALIZER& initializer) {
@@ -115,9 +146,47 @@ __attribute__((weak)) void nPhysics::RigidBody::initialize(const nPhysics::Rigid
     /* stub */
 }
 
-__attribute__((weak)) void nPhysics::RigidBody::clear() {
-    DDON_STUB("nPhysics::RigidBody::clear")
-    /* stub */
+void nPhysics::RigidBody::clear() {
+    mCollisionInformation->PrimaryFilter = 0xffffffffu;
+    mCollisionInformation->SecondaryFilter = 0xffffffffu;
+    mCollisionInformation->PrimaryAttribute = 0xffffffffu;
+    mCollisionInformation->SecondaryAttribute = 0xffffffffu;
+    mCollisionInformation->ID = 0;
+    mCollisionInformation->Bit = 0;
+    mCollisionInformation->Group = mID;
+    mCollisionInformation->reserve = 0;
+    mCurrentData->Position = MtVector3::Zero;
+    mCurrentData->Rotation = MtQuaternion::Identity;
+    mCurrentData->LinearVelocity = MtVector3::Zero;
+    mCurrentData->AngularVelocity = MtVector3::Zero;
+    *mPreviousData = *mCurrentData;
+    *mInterpolationData = *mCurrentData;
+    mStatus->clear();
+    mInformation->VelocityParameter.setZ(1.0f);
+    mInformation->VelocityParameter.setW(1.0f);
+    mInformation->VelocityParameter.setX(nPhysics::Constant::DEFAULT_MAX_LINEAR_VELOCITY * nPhysics::System::mInstance->mStepTime);
+    mInformation->VelocityParameter.setY(nPhysics::Constant::DEFAULT_MAX_ANGULAR_VELOCITY * nPhysics::System::mInstance->mStepTime);
+    mInformation->clear_aggressive_sleep_count();
+    mInformation->Parameter.setZ(1.6f);
+    mInformation->Parameter.setX(0.0f);
+    mInformation->Parameter.setY(2.0f);
+    mStatusListener2 = nullptr;
+    mCollisionListener2 = nullptr;
+    mCollisionListener = nullptr;
+    mCollideFunction = nullptr;
+    mContactFunction = nullptr;
+    mSeparateFunction = nullptr;
+    mStatusListener = nullptr;
+    mSleepFunction = nullptr;
+    mWakeupFunction = nullptr;
+    mInertiaTensor = MtMatrix::Zero;
+    mMass = 0.0f;
+    mOriginalMass = 0.0f;
+    mUserData = 0;
+    mShapes->NumShape = 0;
+    mShapes->ScrollType = 0x7fffffffu;
+    mShapes->ScrollFilter = 0x3fffffffu;
+    clearVelocity();
 }
 
 __attribute__((weak)) void nPhysics::RigidBody::sleep() {
@@ -131,7 +200,6 @@ __attribute__((weak)) void nPhysics::RigidBody::wakeup() {
 }
 
 void nPhysics::RigidBody::destroy() {
-    // Approximate from the ELF
     nPhysics::RIGID_BODY_STATUS* t0 = mStatus;
     if ((t0->CurrentStatus & 0x800000u) != 0) {
         if ((t0->Status & 0x800000u) != 0) {
@@ -145,7 +213,6 @@ void nPhysics::RigidBody::destroy() {
 }
 
 void nPhysics::RigidBody::enable() {
-    // Approximate from the ELF
     nPhysics::RIGID_BODY_STATUS* t0 = mStatus;
     if ((t0->CurrentStatus & 0x800000u) == 0) {
         return;
@@ -160,7 +227,6 @@ void nPhysics::RigidBody::enable() {
 }
 
 void nPhysics::RigidBody::disable() {
-    // Approximate from the ELF
     nPhysics::RIGID_BODY_STATUS* t0 = mStatus;
     if ((t0->CurrentStatus & 0x800000u) != 0) {
         return;
@@ -174,54 +240,36 @@ void nPhysics::RigidBody::disable() {
 }
 
 void nPhysics::RigidBody::setID(const u32 id) {
-    // Approximate from the ELF
     mID = id;
-    mCurrentData = &(::nPhysics::System::mInstance)->mCurrentRigidBodyData[id];
-    mPreviousData = &(::nPhysics::System::mInstance)->mPreservedRigidBodyData[id * 2u];
-    mNextData = &(::nPhysics::System::mInstance)->mPreservedRigidBodyData[(id * 2u) | 1u];
-    mInterpolationData = &(::nPhysics::System::mInstance)->mInterpolationRigidBodyData[id];
-    mShapes = &(::nPhysics::System::mInstance)->mRigidBodyShapes[id];
-    mTransformedShapes = &(::nPhysics::System::mInstance)->mTransformedRigidBodyShapes[id];
-    mPower = &(::nPhysics::System::mInstance)->mRigidBodyPower[id];
-    mInformation = &(::nPhysics::System::mInstance)->mRigidBodyInformation[id];
-    mStatus = &(::nPhysics::System::mInstance)->mRigidBodyStatus[id];
-    mCollisionInformation = &(::nPhysics::System::mInstance)->mCollisionInformation[id];
+    mCurrentData = &nPhysics::System::mInstance->mCurrentRigidBodyData[id];
+    mPreviousData = &nPhysics::System::mInstance->mPreservedRigidBodyData[id * 2];
+    mNextData = &nPhysics::System::mInstance->mPreservedRigidBodyData[(id * 2) + 1ul];
+    mInterpolationData = &nPhysics::System::mInstance->mInterpolationRigidBodyData[id];
+    mShapes = &nPhysics::System::mInstance->mRigidBodyShapes[id];
+    mTransformedShapes = &nPhysics::System::mInstance->mTransformedRigidBodyShapes[id];
+    mPower = &nPhysics::System::mInstance->mRigidBodyPower[id];
+    mInformation = &nPhysics::System::mInstance->mRigidBodyInformation[id];
+    mStatus = &nPhysics::System::mInstance->mRigidBodyStatus[id];
+    mCollisionInformation = &nPhysics::System::mInstance->mCollisionInformation[id];
 }
 
 inline nPhysics::RigidBody::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nPhysics::RigidBody::MyDTI nPhysics::RigidBody::DTI("nPhysics::RigidBody", &::nPhysics::Base::DTI, 336ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nPhysics::RigidBody::MyDTI::newInstance() const {
-    DDON_STUB("nPhysics::RigidBody::MyDTI::newInstance")
-    return nullptr;
+MtObject* nPhysics::RigidBody::MyDTI::newInstance() const {
+    return new (16u) ::nPhysics::RigidBody;
 }
 
-nPhysics::RigidBody::INITIALIZER::INITIALIZER() {
-    DDON_STUB("nPhysics::RigidBody::INITIALIZER::INITIALIZER")
-    /* stub */
+inline void nPhysics::RigidBody::clearVelocity() {
+    mCurrentData->LinearVelocity = MtVector3::Zero;
+    mPreviousData->LinearVelocity = MtVector3::Zero;
+    mCurrentData->AngularVelocity = MtVector3::Zero;
+    mPreviousData->AngularVelocity = MtVector3::Zero;
 }
 
-nPhysics::RigidBody::INITIALIZER::~INITIALIZER() {
-}
-
-__attribute__((weak)) void nPhysics::RigidBody::INITIALIZER::add_shape(const MtSphere& sphere, const f32 density, const s32 material_no, const u32 flag) {
-    DDON_STUB("nPhysics::RigidBody::INITIALIZER::add_shape")
-    /* stub */
-}
-
-__attribute__((weak)) void nPhysics::RigidBody::INITIALIZER::add_shape(const MtCapsule& capsule, const f32 density, const s32 material_no, const u32 flag) {
-    DDON_STUB("nPhysics::RigidBody::INITIALIZER::add_shape")
-    /* stub */
-}
-
-__attribute__((weak)) void nPhysics::RigidBody::INITIALIZER::add_shape(const MtCylinder& cylinder, const f32 density, const s32 material_no, const u32 flag) {
-    DDON_STUB("nPhysics::RigidBody::INITIALIZER::add_shape")
-    /* stub */
-}
-
-__attribute__((weak)) void nPhysics::RigidBody::INITIALIZER::add_shape(const MtOBB& obb, const f32 density, const s32 material_no, const u32 flag) {
-    DDON_STUB("nPhysics::RigidBody::INITIALIZER::add_shape")
-    /* stub */
+inline void* nPhysics::RigidBody::operator new(size_t sz, u32 align) {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::nPhysics::RigidBody::DTI)->memAlloc(sz, align, ::nPhysics::RigidBody::DTI.::MtDTI::getID());
 }
 

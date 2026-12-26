@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "sCollisionExt.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -45,9 +46,19 @@ void sCollisionExt::move() {
     this->sCollision::move();
 }
 
-__attribute__((weak)) f32 sCollisionExt::checkHeight(const MtVector3& Pos, u32 CheckType, u32 CheckFilter, f32 CheckHeight) {
-    DDON_STUB("sCollisionExt::checkHeight")
-    return {};
+f32 sCollisionExt::checkHeight(const MtVector3& Pos, u32 CheckType, u32 CheckFilter, f32 CheckHeight) {
+    f32 height = -1.0f;
+    sCollision::Param param(TYPE_ALL, FILTER_ALL, nullptr, 0, 10, nullptr, true, 1, MODE_AUTO, true);
+    sCollision::TriangleInfo info;
+    MtLineSegment ls;
+    ls.p0 = Pos;
+    ls.p1 = Pos;
+    ls.p1.y -= CheckHeight;
+    param.setCollisionTarget(CheckType, CheckFilter, 1, true);
+    if (findIntersection(ls, false, &info, param)) {
+        height = Pos.y - info.hit_pos.y;
+    }
+    return height;
 }
 
 u32 sCollisionExt::findIntersectionEx(const MtLineSegment& ls, const bool both_sides, sCollision::TriangleInfo* pTriInfo, const sCollision::Param& param) {
@@ -66,19 +77,34 @@ bool sCollisionExt::isIntersectEx(const MtLineSegment& ls, const sCollision::Par
     }
 }
 
-__attribute__((weak)) bool sCollisionExt::isTargetPolygon(u32 TargetPolygonAttribute, const rCollision::MaterialInfo& RSbcPolygonMaterial, u32 type) {
-    DDON_STUB("sCollisionExt::isTargetPolygon")
-    return {};
+bool sCollisionExt::isTargetPolygon(u32 TargetPolygonAttribute, const rCollision::MaterialInfo& RSbcPolygonMaterial, u32 type) {
+    u32 attribute = RSbcPolygonMaterial.attribute;
+    if (type & 2) {
+        attribute |= 0x20000000;
+    }
+    u32 through_filter = TargetPolygonAttribute & 0xFF;
+    u32 through_attr = attribute & 0xFF;
+    u32 stop_filter = TargetPolygonAttribute & 0xFFFFFF00;
+    u32 stop_attr = attribute & 0xFFFFFF00;
+    if (through_filter != 0) {
+        if ((type & 1) && (RSbcPolygonMaterial.attr[0] & 2)) {
+            return (TargetPolygonAttribute & 0x2000) != 0;
+        }
+        if (through_attr != 0 && (through_filter & through_attr) != 0) {
+            return false;
+        }
+    }
+    return (stop_filter & stop_attr) != 0;
 }
 
-__attribute__((weak)) void sCollisionExt::replaceAttribute(rCollision::MaterialInfo& material) {
+void sCollisionExt::replaceAttribute(rCollision::MaterialInfo& material) {
 }
 
 inline sCollisionExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 sCollisionExt::MyDTI sCollisionExt::DTI("sCollisionExt", &::sCollision::DTI, 0x11660ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* sCollisionExt::MyDTI::newInstance() const {
+MtObject* sCollisionExt::MyDTI::newInstance() const {
     return new (16u) sCollisionExt(nullptr);
 }
 

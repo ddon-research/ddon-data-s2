@@ -12,8 +12,15 @@ class MtAllocator;
 class MtDTI;
 class MtPropertyList;
 class MtVector3;
+namespace cEnemyThinkName { class cEnemyThink; }
+class cFSMUnit;
+class cGroupParam;
+class cOmComponent;
 class cpComponent;
+class cpFsmCtrl;
+class cpNpc;
 class cpRootComponent;
+class sSetManager;
 
 // Declarations
 class cComponentManager;
@@ -27,6 +34,13 @@ using u32 = unsigned int;
 
 class cComponentManager : public MtObject
 {
+    friend class cEnemyThinkName::cEnemyThink;
+    friend class cFSMUnit;
+    friend class cGroupParam;
+    friend class cOmComponent;
+    friend class cpFsmCtrl;
+    friend class cpNpc;
+    friend class sSetManager;
 public:
     class MyDTI;
 public:
@@ -87,6 +101,14 @@ inline void* cComponentManager::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtMemoryAllocator.h"
 #include "cpComponent.h"
 #include "cpRootComponent.h"
+
+inline MtAllocator* cComponentManager::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cComponentManager::DTI);
+}
+
+inline void* cComponentManager::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cComponentManager::DTI.getID());
+}
 
 inline void cComponentManager::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cComponentManager::DTI)->memFree(p_addr);

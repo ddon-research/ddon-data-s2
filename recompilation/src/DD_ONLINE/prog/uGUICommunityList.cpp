@@ -2,6 +2,7 @@
 #include <new>
 #include <stdio.h>
 #include <string.h>
+#include <system_error>
 #include "uGUICommunityList.h"
 #include "Protocol/PacketData/Clan.h"
 #include "Protocol/PacketData/Community.h"
@@ -23,7 +24,10 @@
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
 #include "nCharacterData.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nMenu.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -46,8 +50,42 @@ void* uGUICommunityList::operator new(size_t sz, u32 align) {
     return uGUICommunityList::getAllocator()->memAlloc(sz, align, uGUICommunityList::DTI.getID());
 }
 
-__attribute__((noinline)) uGUICommunityList::~uGUICommunityList() {
-    // Approximate from the ELF
+uGUICommunityList::uGUICommunityList(u32 Mode, u32 ActiveModeBit, u32 ActionRestrictBit, bool isChatSubMenu) : uGUIBase(1u, isChatSubMenu) {
+    static_cast<sGUIExt*>(sGUI::getInstance())->setOpenCommunityList(this);
+    mClearFlag = false;
+    orBaseF(BASEF_AAM | BASEF_WINDOW);
+    if (ActionRestrictBit & CTRL_CHAT_BIT) {
+        orBaseF(BASEF_CTRL_EXECCHAT);
+    }
+    setEndType(ENDTYPE_EXIT);
+    mRoNo = 0;
+    mpTabCtrl = nullptr;
+    mpGMDComList = nullptr;
+    mpGUIRes = nullptr;
+    setArcTag(rArchiveListArray::convTagId("uGUICommunityList"), 0, false);
+    mTabPos = Mode;
+    mOldTabPos = Mode;
+    mModeBit = ActiveModeBit;
+    mActionRestrictBit = ActionRestrictBit;
+    if ((ActiveModeBit & (1 << Mode)) == 0) {
+        mModeBit |= 1 << Mode;
+    }
+    mTabNum = 0;
+    for (u32 i = 0; i < 32; i++) {
+        if (mModeBit & (1 << i)) {
+            mTabNum++;
+        }
+    }
+    mExEndType = 0;
+    mDispMode = false;
+    mpExcludeList = nullptr;
+    mReqClose = false;
+    mDstCharacterId = 0;
+    setOpenSE(36);
+    static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->reqUpdateCommunityCharacterStatus();
+}
+
+uGUICommunityList::~uGUICommunityList() {
     if (!mClearFlag) {
         static_cast<sGUIExt*>(sGUI::getInstance())->mpGUICommunityList = nullptr;
     }
@@ -96,9 +134,32 @@ bool uGUICommunityList::loadResource() {
     return true;
 }
 
-__attribute__((weak)) void uGUICommunityList::setup() {
-    DDON_STUB("uGUICommunityList::setup")
-    /* stub */
+void uGUICommunityList::setup() {
+    this->uGUIBase::setup();
+    if (!mIsEndLoadResource) {
+        return;
+    }
+    u32 t0 = mActionRestrictBit;
+    if ((mActionRestrictBit & 4u) != 0) {
+        (sMenu::mpInstance)->mMenuFriendList.cMenuFriendList::initFriendList(static_cast<uGUIBase*>(this), 1u, &mDstName, &mDstCharacterId, mpExcludeList);
+        (sMenu::mpInstance)->mMenuActiveList.cMenuActiveList::initActiveList(static_cast<uGUIBase*>(this), 2, &mDstName, &mDstCharacterId, mpExcludeList);
+    } else {
+        (sMenu::mpInstance)->mMenuFriendList.cMenuFriendList::initFriendList(static_cast<uGUIBase*>(this), 0u, static_cast<nCharacterData::stCharacterName*>(nullptr), static_cast<u32*>(nullptr), static_cast<CommunityCharacterBaseInfoVec*>(nullptr));
+        sMenu::getInstance()->mMenuActiveList.initActiveList(static_cast<uGUIBase*>(this), static_cast<s32>(t0 & 1u), static_cast<nCharacterData::stCharacterName*>(nullptr), static_cast<u32*>(nullptr), static_cast<CommunityCharacterBaseInfoVec*>(nullptr));
+    }
+    sMenu::getInstance()->mMenuRecentList.initRecentList(static_cast<uGUIBase*>(this));
+    sMenu::getInstance()->mMenuBlackList.initBlackList(static_cast<uGUIBase*>(this));
+    setPriority(static_cast<sGUIExt*>(sGUI::getInstance())->issuePriority(11u), true);
+    setPlay(true);
+    createDisplay();
+    createCtrl();
+    createTabData();
+    setFixedMessage();
+    setInstanceVisible(213u, false);
+    mRoNo = 0;
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUICommunityList::loop);
+    mBaseF = mBaseF | 16u;
+    setInstNull(static_cast<cGUIInstNull*>(getInstance(3u, false)), true);
 }
 
 void uGUICommunityList::kill() {
@@ -112,26 +173,35 @@ void uGUICommunityList::createProperty(MtPropertyList& s) {
 }
 
 void uGUICommunityList::moveInput() {
-    // Approximate from the ELF
-    MtObject* t0 = mTabData.mpArray[static_cast<unsigned int>(mTabPos)];
-    if (mRoNo == 1) {
-        if (static_cast<cTabData*>(t0)->getMyMenu()->mBusyFlag) {
+    u32 t0 = mRoNo;
+    s32 t1 = mTabPos;
+    MtObject* * t2 = mTabData.mpArray;
+    MtObject* t3 = t2[static_cast<unsigned int>(t1)];
+    if (t0 == 1) {
+        cTabData* NowTabData = static_cast<cTabData*>(t3);
+        cMenuBase* t4 = static_cast<cTabData*>(t3)->getMyMenu();
+        bool t6 = t4->mBusyFlag;
+        if (t6) {
             return;
         } else {
             mCloseBtn.execute();
-            static_cast<cTabData*>(t0)->mScrollList.executeCtrl();
+            NowTabData->mScrollList.executeCtrl();
         }
     } else {
-        if (mRoNo == 0) {
-            if (!static_cast<cTabData*>(t0)->getMyMenu()->mBusyFlag) {
-                if (static_cast<cTabData*>(t0)->isMenuListCompListup()) {
+        if (t0 == 0) {
+            cTabData* NowTabData = static_cast<cTabData*>(t3);
+            cMenuBase* t10 = static_cast<cTabData*>(t3)->getMyMenu();
+            bool t12 = t10->mBusyFlag;
+            if (!t12) {
+                if (static_cast<cTabData*>(t3)->isMenuListCompListup()) {
                     setInputEvent(73u);
                     return;
                 } else {
-                    const MtDTI& t2 = t0->getDTI();
+                    const MtDTI& t0_ = t3->getDTI();
                     MT_CTSTR v0_1 = uGUICommunityList::cTabDataActiveList::DTI.mName;
-                    for (const MtDTI* v0_0 = &t2;;) {
-                        if (v0_1 != v0_0->mName) {
+                    for (const MtDTI* v0_0 = &t0_;;) {
+                        const MT_CTSTR t14 = v0_0->mName;
+                        if (v0_1 != t14) {
                             if (v0_0->mpParent == nullptr) {
                                 return;
                             } else {
@@ -149,8 +219,9 @@ void uGUICommunityList::moveInput() {
             return;
         }
     }
-    if (mpTabCtrl != nullptr) {
-        mpTabCtrl->execute();
+    cHorizontalList* t15 = mpTabCtrl;
+    if (t15 != nullptr) {
+        t15->execute();
     }
 }
 
@@ -178,7 +249,7 @@ void uGUICommunityList::moveEvent() {
                     unsigned int i2_4 = 0;
                     unsigned int v3_0;
                     for (;;) {
-                        if (((static_cast<unsigned long>(v2_2) >> static_cast<unsigned long>(i2_3 & 31u)) & 1ul) != 0) {
+                        if (((v2_2 >> (i2_3 & 31u)) & 1u) != 0) {
                             if (v2_1 == static_cast<int>(i2_4)) {
                                 mTabPos = static_cast<s32>(i2_3);
                                 if (v2_0 != static_cast<int>(i2_3)) {
@@ -222,7 +293,7 @@ void uGUICommunityList::moveEvent() {
                     unsigned int i0_4 = 0;
                     unsigned int v1_0;
                     for (;;) {
-                        if (((static_cast<unsigned long>(v0_2) >> static_cast<unsigned long>(i0_3 & 31u)) & 1ul) != 0) {
+                        if (((v0_2 >> (i0_3 & 31u)) & 1u) != 0) {
                             if (v0_1 == static_cast<int>(i0_4)) {
                                 mTabPos = static_cast<s32>(i0_3);
                                 if (v0_0 != static_cast<int>(i0_3)) {
@@ -312,7 +383,6 @@ u32 uGUICommunityList::evCtrlCancel(cControl::Message* msg) {
 }
 
 void uGUICommunityList::createDisplay() {
-    // Approximate from the ELF
     cGUIInstance* t0 = getInstance(221u, false);
     u32 t1 = mTabNum;
     mTab.setup(static_cast<uGUIBase*>(this), t0, t1, getTabWidth(2u, 3u), uGUIBase::cReferenceUITab::ALIGN_CENTER);
@@ -344,9 +414,27 @@ __attribute__((weak)) void uGUICommunityList::updateScrollList(uGUICommunityList
     /* stub */
 }
 
-__attribute__((weak)) void uGUICommunityList::updateScrollListDisp(uGUIBase::cScrollListItemBase* pDispItem, uGUIBase::cScrollListInfoBase* pListItem, u32 Index) {
-    DDON_STUB("uGUICommunityList::updateScrollListDisp")
-    /* stub */
+void uGUICommunityList::updateScrollListDisp(uGUIBase::cScrollListItemBase* pDispItem, uGUIBase::cScrollListInfoBase* pListItem, u32 Index) {
+    cScrollDispList* pdisp = static_cast<cScrollDispList*>(pDispItem);
+    cScrollItemList* pinfo = static_cast<cScrollItemList*>(pListItem);
+    if (pinfo != nullptr && pdisp != nullptr) {
+        if (pdisp->mpInstance != nullptr) {
+            pdisp->mpInstance->setVisible(true);
+            pdisp->mpInstance->setExecute(true);
+            pdisp->mpInstance->setPositionY(pinfo->mTopPos);
+        }
+        if (pdisp->mpInData != nullptr) {
+            cTabData* pTab = mTabData.at(pdisp->mpInData->mOwnerTabId);
+            if (pTab != nullptr) {
+                pTab->setInDataParam(pdisp->mpInData, pinfo->mListType, pinfo->mIndex);
+                if (pdisp->mpInData != nullptr) {
+                    pinfo->mIsDisable = pdisp->mpInData->mIsDisable;
+                }
+                pdisp->mpInData->reflectMessage();
+                pdisp->mpInData->reflectIcon();
+            }
+        }
+    }
 }
 
 void uGUICommunityList::updateScrollListHide(uGUIBase::cScrollListItemBase* pDispItem) {
@@ -436,6 +524,7 @@ void uGUICommunityList::loop() {
     MtObject* t0 = mTabData.mpArray[static_cast<unsigned int>(mTabPos)];
     mCloseBtn.uGUIBase::cReferenceUICloseBtn::update();
     if (mRoNo <= 1u) {
+        cTabData* NowTabData = static_cast<cTabData*>(t0);
         nMenu::MENU_RET t2 = static_cast<cTabData*>(t0)->move();
         if (t2 != nMenu::MENU_RET_SUCCESS) {
             if (t2 != nMenu::MENU_RET_EXIT) {
@@ -473,7 +562,7 @@ const MtDTI& uGUICommunityList::cTabData::getDTI() const {
     return uGUICommunityList::cTabData::DTI;
 }
 
-__attribute__((noinline)) uGUICommunityList::cTabData::~cTabData() {
+uGUICommunityList::cTabData::~cTabData() {
     // Approximate from the ELF
     if (mDataArray.mLength != 0) {
         u32 v0_0 = mDataArray.mLength;
@@ -502,7 +591,7 @@ __attribute__((noinline)) uGUICommunityList::cTabData::~cTabData() {
     mDataArray.mLength = 0;
 }
 
-__attribute__((weak)) void uGUICommunityList::cTabData::init() {
+void uGUICommunityList::cTabData::init() {
 }
 
 nMenu::MENU_RET uGUICommunityList::cTabData::move() {
@@ -526,7 +615,6 @@ void uGUICommunityList::cTabData::updateScrollList() {
 }
 
 void uGUICommunityList::cTabData::copyExecuteFlag() {
-    // Approximate from the ELF
     if (mDataArray.mLength != 0) {
         unsigned int i0_3 = 0;
         MtObject* * v1_1;
@@ -550,9 +638,12 @@ void uGUICommunityList::cTabData::copyExecuteFlag() {
     }
 }
 
-__attribute__((weak)) void uGUICommunityList::cTabData::createData(u32 tabIndex) {
-    DDON_STUB("uGUICommunityList::cTabData::createData")
-    /* stub */
+void uGUICommunityList::cTabData::createData(u32 tabIndex) {
+    for (u32 i = 0; i < getDispDataNum(); i++) {
+        mDataArray.add(new (16) cTabDataInData);
+        mDataArray.at(i)->mpOwner = mpOwner;
+        mDataArray.at(i)->mOwnerTabId = tabIndex;
+    }
 }
 
 void uGUICommunityList::cTabData::linkInstancePointer(u32 DataPos, cGUIInstNull* pInst) {
@@ -605,10 +696,6 @@ s32 uGUICommunityList::cTabData::getListType(u32 index) {
     return 0;
 }
 
-inline uGUICommunityList::cTabData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUICommunityList::cTabData::MyDTI uGUICommunityList::cTabData::DTI("uGUICommunityList::cTabData", &::MtObject::DTI, 2320ul, 0u, 0u);
-
 MtObject* uGUICommunityList::cTabData::MyDTI::newInstance() const {
     return new (16u) uGUICommunityList::cTabData;
 }
@@ -617,8 +704,7 @@ const MtDTI& uGUICommunityList::cTabDataInData::getDTI() const {
     return uGUICommunityList::cTabDataInData::DTI;
 }
 
-__attribute__((weak)) void uGUICommunityList::cTabDataInData::setInstancePointer(cGUIInstNull* pInst) {
-    // Approximate from the ELF
+void uGUICommunityList::cTabDataInData::setInstancePointer(cGUIInstNull* pInst) {
     mpInst = pInst;
     if (pInst->mDuplicateId != 0xFFFFFFFFu) {
         mpInstMesList00 = pInst->getDuplicateInstanceFromId(11u);
@@ -639,9 +725,69 @@ __attribute__((weak)) void uGUICommunityList::cTabDataInData::setInstancePointer
     }
 }
 
-__attribute__((weak)) void uGUICommunityList::cTabDataInData::reflectMessage() {
-    DDON_STUB("uGUICommunityList::cTabDataInData::reflectMessage")
-    /* stub */
+void uGUICommunityList::cTabDataInData::reflectMessage() {
+    bool isVisibleNullList00 = false;
+    MT_CHAR lvName[256] = {};
+    MT_CHAR lobbyName[256] = {};
+    cGUIInstance* pInstJobIcon = getInstancePointer(mpInst, 217);
+    cGUIInstance* pInstCommentIcon = getInstancePointer(mpInst, 293);
+    cGUIUtility::setVisible(pInstCommentIcon, false);
+    if (mDispPattern != 3) {
+        if (mLv != 0) {
+            snprintf(lvName, sizeof(lvName), "%d", mLv);
+            if (mServer != 0) {
+                MtStringEx<32> lobbyStr;
+                snprintf(lobbyName, sizeof(lobbyName), "%s", cGUIUtility::getServerLobbyStr(lobbyStr, mServer, mLobby, mOnlineStatus));
+            } else {
+                snprintf(lobbyName, sizeof(lobbyName), "");
+            }
+        } else {
+            snprintf(lvName, sizeof(lvName), "");
+            snprintf(lobbyName, sizeof(lobbyName), "");
+        }
+        mpOwner->setObjectMessage(mpOwner->getObjectFromId(mpInstMesList00, 2), mpName, 0, false);
+        mpOwner->setObjectMessage(mpOwner->getObjectFromId(mpInstMesList00, 11), lvName, 0, false);
+        mpOwner->setObjectMessage(mpOwner->getObjectFromId(mpInstMesList00, 23), lobbyName, 0, false);
+        mpOwner->setObjectMessage(mpOwner->getObjectFromId(mpInstMesList00, 40), mpComment, 0, false);
+        mpOwner->setObjectMessage(mpOwner->getObjectFromId(mpInstMesList00, 26), mpUnion, 0, false);
+        switch (mAddInfo) {
+            case 0:
+                cGUIUtility::setVisible(mpOwner->getObjectFromId(mpInstMesList00, 38), false);
+                break;
+            case 2:
+                mpOwner->setObjectMessageColor(mpOwner->getObjectFromId(mpInstMesList00, 38), getGMDMessage(2), MtColor(160, 120, 70), 0, false);
+                cGUIUtility::setVisible(mpOwner->getObjectFromId(mpInstMesList00, 38), true);
+                break;
+            case 1:
+                mpOwner->setObjectMessageColor(mpOwner->getObjectFromId(mpInstMesList00, 38), getGMDMessage(1), MtColor(130, 150, 75), 0, false);
+                cGUIUtility::setVisible(mpOwner->getObjectFromId(mpInstMesList00, 38), true);
+                break;
+        }
+        cGUIUtility::setVisible(mpOwner->getObjectFromId(mpInstMesList00, 11), false);
+        cGUIUtility::setVisible(mpOwner->getObjectFromId(mpInstMesList00, 23), false);
+        cGUIUtility::setVisible(mpOwner->getObjectFromId(mpInstMesList00, 26), false);
+        cGUIUtility::setVisible(mpOwner->getObjectFromId(mpInstMesList00, 40), false);
+        cGUIUtility::setVisible(pInstJobIcon, false);
+        if (mpComment[0] != '\0') {
+            cGUIUtility::setVisible(pInstCommentIcon, true);
+        }
+        if (mDispPattern == 1) {
+            mpOwner->setObjectMessage(mpOwner->getObjectFromId(mpInstMesList00, 37), getGMDMessage(4), 0, false);
+        } else if (mDispPattern == 2) {
+            mpOwner->setObjectMessage(mpOwner->getObjectFromId(mpInstMesList00, 37), getGMDMessage(5), 0, false);
+        } else {
+            if (mLv != 0) {
+                cGUIUtility::setVisible(mpOwner->getObjectFromId(mpInstMesList00, 11), true);
+                cGUIUtility::setVisible(pInstJobIcon, true);
+                cGUIUtility::setCurrentFrame(static_cast<cGUIInstAnimation*>(pInstJobIcon), mJob - 1, true);
+            }
+            mpOwner->setObjectMessage(mpOwner->getObjectFromId(mpInstMesList00, 37), "", 0, false);
+        }
+        switchCommentUnion(mpOwner->mDispMode);
+        isVisibleNullList00 = true;
+    }
+    cGUIInstance* pInst = getInstancePointer(mpInst, 213);
+    cGUIUtility::setVisible(pInst, isVisibleNullList00);
 }
 
 void uGUICommunityList::cTabDataInData::reflectIcon() {
@@ -757,10 +903,6 @@ void uGUICommunityList::cTabDataInData::switchCommentUnion(bool IsComment) {
     }
 }
 
-inline uGUICommunityList::cTabDataInData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUICommunityList::cTabDataInData::MyDTI uGUICommunityList::cTabDataInData::DTI("uGUICommunityList::cTabDataInData", &::MtObject::DTI, 936ul, 0u, 0u);
-
 MtObject* uGUICommunityList::cTabDataInData::MyDTI::newInstance() const {
     return new (16u) uGUICommunityList::cTabDataInData;
 }
@@ -769,10 +911,6 @@ const MtDTI& uGUICommunityList::cScrollDispList::getDTI() const {
     return uGUICommunityList::cScrollDispList::DTI;
 }
 
-inline uGUICommunityList::cScrollDispList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUICommunityList::cScrollDispList::MyDTI uGUICommunityList::cScrollDispList::DTI("uGUICommunityList::cScrollDispList", &::uGUIBase::cScrollListItemBase::DTI, 104ul, 0u, 0u);
-
 MtObject* uGUICommunityList::cScrollDispList::MyDTI::newInstance() const {
     return new (16u) uGUICommunityList::cScrollDispList;
 }
@@ -780,10 +918,6 @@ MtObject* uGUICommunityList::cScrollDispList::MyDTI::newInstance() const {
 const MtDTI& uGUICommunityList::cScrollItemList::getDTI() const {
     return uGUICommunityList::cScrollItemList::DTI;
 }
-
-inline uGUICommunityList::cScrollItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUICommunityList::cScrollItemList::MyDTI uGUICommunityList::cScrollItemList::DTI("uGUICommunityList::cScrollItemList", &::uGUIBase::cScrollListInfoBase::DTI, 48ul, 0u, 0u);
 
 MtObject* uGUICommunityList::cScrollItemList::MyDTI::newInstance() const {
     return new (16u) uGUICommunityList::cScrollItemList;
@@ -797,9 +931,15 @@ void uGUICommunityList::cTabDataFriendList::init() {
     mpOwner->initScrollList(static_cast<cTabData*>(this));
 }
 
-__attribute__((weak)) nMenu::MENU_RET uGUICommunityList::cTabDataFriendList::move() {
-    DDON_STUB("uGUICommunityList::cTabDataFriendList::move")
-    return {};
+nMenu::MENU_RET uGUICommunityList::cTabDataFriendList::move() {
+    mScrollList.uGUIBase::cScrollList::update(getOwner()->getDeltaTime());
+    if (mScrollList.mInfoArray.mLength == 0) {
+        static_cast<sGUIExt*>(sGUI::getInstance())->hidePointer(getOwner()->getBasePointerPriority());
+    }
+    sMenu::getInstance()->updateMenu(static_cast<cMenuBase*>(&sMenu::getInstance()->mMenuActiveList));
+    sMenu::getInstance()->updateMenu(static_cast<cMenuBase*>(&sMenu::getInstance()->mMenuRecentList));
+    sMenu::getInstance()->updateMenu(static_cast<cMenuBase*>(&sMenu::getInstance()->mMenuBlackList));
+    return (sMenu::mpInstance)->mMenuFriendList.cMenuFriendList::moveFriendList();
 }
 
 u32 uGUICommunityList::cTabDataFriendList::getMakeArrayDataNum() {
@@ -810,13 +950,55 @@ bool uGUICommunityList::cTabDataFriendList::isMenuListCompListup() {
     return sMenu::getInstance()->mMenuFriendList.mMenuRno[0] == 3;
 }
 
-__attribute__((weak)) void uGUICommunityList::cTabDataFriendList::setInDataParam(uGUICommunityList::cTabDataInData* pInData, s32 listType, u32 listIndex) {
-    DDON_STUB("uGUICommunityList::cTabDataFriendList::setInDataParam")
-    /* stub */
+void uGUICommunityList::cTabDataFriendList::setInDataParam(uGUICommunityList::cTabDataInData* pInData, s32 listType, u32 listIndex) {
+    if (pInData == nullptr) {
+        return;
+    }
+    pInData->clearData();
+    CFriendInfo* pFriendInfo = nullptr;
+    CCharacterListElement* pCharListElem = nullptr;
+    switch (listType) {
+        case cMenuFriendList::LIST_TYPE_APPLYING:
+            pCharListElem = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getApplyingFriendListRef()[listIndex];
+            pInData->mDispPattern = uGUICommunityList::cTabDataInData::APPLY;
+            break;
+        case cMenuFriendList::LIST_TYPE_APPROVING:
+            pCharListElem = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getApprovingFriendListRef()[listIndex];
+            pInData->mDispPattern = uGUICommunityList::cTabDataInData::CONFIRM;
+            break;
+        default:
+            pFriendInfo = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getFriendListRef()[listIndex];
+            if (pFriendInfo != nullptr) {
+                pCharListElem = &pFriendInfo->m_CharacterListElement;
+                pInData->mDispPattern = uGUICommunityList::cTabDataInData::DEFAULT;
+            }
+            break;
+    }
+    if (pCharListElem == nullptr) {
+        return;
+    }
+    pInData->mIsDisable = getOwner()->isExclude(pCharListElem->m_BaseInfo.m_unCharacterID);
+    {
+        MtString charName;
+        cGUIUtility::makeCharName(charName, nGUIExt::NAME_TYPE_FULL_FULL, pCharListElem->m_BaseInfo.m_CharacterName.m_wstrFirstName.ptr(),
+            pCharListElem->m_BaseInfo.m_CharacterName.m_wstrLastName.ptr(), nullptr);
+        snprintf(pInData->mpName, uGUICommunityList::cTabDataInData::STR_MAX_LENGTH, "%s", charName.ptr());
+    }
+    pInData->mJob = pCharListElem->m_CurrentJobInfo.m_ucJob;
+    pInData->mLv = pCharListElem->m_CurrentJobInfo.m_ucLv;
+    pInData->mServer = static_cast<u8>(pCharListElem->m_usServerID);
+    pInData->mLobby = 0;
+    setComment(pInData->mpComment, pCharListElem->m_wstrMatchingPlofile.ptr());
+    snprintf(pInData->mpUnion, uGUICommunityList::cTabDataInData::STR_MAX_LENGTH, "%s", pCharListElem->m_BaseInfo.m_wstrClanName.ptr());
+    if (pFriendInfo != nullptr) {
+        pInData->mIsFavorite = pFriendInfo->m_bFavorite;
+    } else {
+        pInData->mIsFavorite = false;
+    }
+    pInData->mOnlineStatus = pCharListElem->m_ucOnlineStatus;
 }
 
 void uGUICommunityList::cTabDataFriendList::setNoListMessage() {
-    // Approximate from the ELF
     u32 t0 = mScrollList.mInfoArray.mLength;
     cGUIInstance* t1 = getOwner()->getInstance(295u, false);
     if (t0 != 0) {
@@ -857,18 +1039,12 @@ u32 uGUICommunityList::cTabDataFriendList::getListIndex(u32 index) {
     }
 }
 
-__attribute__((weak)) s32 uGUICommunityList::cTabDataFriendList::getListType(u32 index) {
-    DDON_STUB("uGUICommunityList::cTabDataFriendList::getListType")
-    return {};
+s32 uGUICommunityList::cTabDataFriendList::getListType(u32 index) {
+    return static_cast<s32>((sMenu::mpInstance)->mMenuFriendList.cMenuFriendList::getListType(index));
 }
 
-inline uGUICommunityList::cTabDataFriendList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUICommunityList::cTabDataFriendList::MyDTI uGUICommunityList::cTabDataFriendList::DTI("uGUICommunityList::cTabDataFriendList", &::uGUICommunityList::cTabData::DTI, 2320ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uGUICommunityList::cTabDataFriendList::MyDTI::newInstance() const {
-    DDON_STUB("uGUICommunityList::cTabDataFriendList::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUICommunityList::cTabDataFriendList::MyDTI::newInstance() const {
+    return new (16u) uGUICommunityList::cTabDataFriendList;
 }
 
 const MtDTI& uGUICommunityList::cTabDataActiveList::getDTI() const {
@@ -879,9 +1055,15 @@ void uGUICommunityList::cTabDataActiveList::init() {
     mpOwner->initScrollList(static_cast<cTabData*>(this));
 }
 
-__attribute__((weak)) nMenu::MENU_RET uGUICommunityList::cTabDataActiveList::move() {
-    DDON_STUB("uGUICommunityList::cTabDataActiveList::move")
-    return {};
+nMenu::MENU_RET uGUICommunityList::cTabDataActiveList::move() {
+    mScrollList.uGUIBase::cScrollList::update(getOwner()->getDeltaTime());
+    if (mScrollList.mInfoArray.mLength == 0) {
+        static_cast<sGUIExt*>(sGUI::getInstance())->hidePointer(getOwner()->getBasePointerPriority());
+    }
+    sMenu::getInstance()->updateMenu(static_cast<cMenuBase*>(&sMenu::getInstance()->mMenuFriendList));
+    sMenu::getInstance()->updateMenu(static_cast<cMenuBase*>(&sMenu::getInstance()->mMenuRecentList));
+    sMenu::getInstance()->updateMenu(static_cast<cMenuBase*>(&sMenu::getInstance()->mMenuBlackList));
+    return (sMenu::mpInstance)->mMenuActiveList.cMenuActiveList::moveActiveList();
 }
 
 u32 uGUICommunityList::cTabDataActiveList::getMakeArrayDataNum() {
@@ -892,13 +1074,56 @@ bool uGUICommunityList::cTabDataActiveList::isMenuListCompListup() {
     return sMenu::getInstance()->mMenuActiveList.mMenuRno[0] == 2;
 }
 
-__attribute__((weak)) void uGUICommunityList::cTabDataActiveList::setInDataParam(uGUICommunityList::cTabDataInData* pInData, s32 listType, u32 listIndex) {
-    DDON_STUB("uGUICommunityList::cTabDataActiveList::setInDataParam")
-    /* stub */
+void uGUICommunityList::cTabDataActiveList::setInDataParam(uGUICommunityList::cTabDataInData* pInData, s32 listType, u32 listIndex) {
+    if (pInData == nullptr) {
+        return;
+    }
+    pInData->clearData();
+    const CClanMemberInfo* pInfoClan = nullptr;
+    const CFriendInfo* pFriendInfo = nullptr;
+    const CCharacterListElement* pCharListElem = nullptr;
+    switch (listType) {
+        case cMenuActiveList::LIST_TYPE_CLAN:
+            pInfoClan = static_cast<sNetworkExt*>(sNetwork::getInstance())->getMyClanMemberListRef()[listIndex];
+            if (pInfoClan != nullptr) {
+                pCharListElem = &pInfoClan->m_CharacterListElement;
+                pInData->mAddInfo = uGUICommunityList::cTabDataInData::INFO_CLAN;
+                pFriendInfo = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getFriendInfoCharId(pCharListElem->m_BaseInfo.m_unCharacterID);
+            }
+            break;
+        case cMenuActiveList::LIST_TYPE_FRIEND:
+            pFriendInfo = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getFriendListRef()[listIndex];
+            if (pFriendInfo != nullptr) {
+                pCharListElem = &pFriendInfo->m_CharacterListElement;
+                pInData->mAddInfo = uGUICommunityList::cTabDataInData::INFO_FRIEND;
+            }
+            break;
+    }
+    if (pCharListElem == nullptr) {
+        return;
+    }
+    pInData->mIsDisable = getOwner()->isExclude(pCharListElem->m_BaseInfo.m_unCharacterID);
+    {
+        MtString charName;
+        cGUIUtility::makeCharName(charName, nGUIExt::NAME_TYPE_FULL_FULL, pCharListElem->m_BaseInfo.m_CharacterName.m_wstrFirstName.ptr(),
+            pCharListElem->m_BaseInfo.m_CharacterName.m_wstrLastName.ptr(), nullptr);
+        snprintf(pInData->mpName, uGUICommunityList::cTabDataInData::STR_MAX_LENGTH, "%s", charName.ptr());
+    }
+    pInData->mJob = pCharListElem->m_CurrentJobInfo.m_ucJob;
+    pInData->mLv = pCharListElem->m_CurrentJobInfo.m_ucLv;
+    pInData->mServer = static_cast<u8>(pCharListElem->m_usServerID);
+    pInData->mLobby = 0;
+    setComment(pInData->mpComment, pCharListElem->m_wstrMatchingPlofile.ptr());
+    snprintf(pInData->mpUnion, uGUICommunityList::cTabDataInData::STR_MAX_LENGTH, "%s", pCharListElem->m_BaseInfo.m_wstrClanName.ptr());
+    if (pFriendInfo != nullptr) {
+        pInData->mIsFavorite = pFriendInfo->m_bFavorite;
+    } else {
+        pInData->mIsFavorite = false;
+    }
+    pInData->mOnlineStatus = pCharListElem->m_ucOnlineStatus;
 }
 
 void uGUICommunityList::cTabDataActiveList::setNoListMessage() {
-    // Approximate from the ELF
     u32 t0 = mScrollList.mInfoArray.mLength;
     cGUIInstance* t1 = getOwner()->getInstance(295u, false);
     if (t0 != 0) {
@@ -954,13 +1179,8 @@ s32 uGUICommunityList::cTabDataActiveList::getListType(u32 index) {
     }
 }
 
-inline uGUICommunityList::cTabDataActiveList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUICommunityList::cTabDataActiveList::MyDTI uGUICommunityList::cTabDataActiveList::DTI("uGUICommunityList::cTabDataActiveList", &::uGUICommunityList::cTabData::DTI, 2320ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uGUICommunityList::cTabDataActiveList::MyDTI::newInstance() const {
-    DDON_STUB("uGUICommunityList::cTabDataActiveList::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUICommunityList::cTabDataActiveList::MyDTI::newInstance() const {
+    return new (16u) uGUICommunityList::cTabDataActiveList;
 }
 
 const MtDTI& uGUICommunityList::cTabDataNearPlayerList::getDTI() const {
@@ -971,9 +1191,15 @@ void uGUICommunityList::cTabDataNearPlayerList::init() {
     mpOwner->initScrollList(static_cast<cTabData*>(this));
 }
 
-__attribute__((weak)) nMenu::MENU_RET uGUICommunityList::cTabDataNearPlayerList::move() {
-    DDON_STUB("uGUICommunityList::cTabDataNearPlayerList::move")
-    return {};
+nMenu::MENU_RET uGUICommunityList::cTabDataNearPlayerList::move() {
+    mScrollList.uGUIBase::cScrollList::update(getOwner()->getDeltaTime());
+    if (mScrollList.mInfoArray.mLength == 0) {
+        static_cast<sGUIExt*>(sGUI::getInstance())->hidePointer(getOwner()->getBasePointerPriority());
+    }
+    sMenu::getInstance()->updateMenu(static_cast<cMenuBase*>(&sMenu::getInstance()->mMenuFriendList));
+    sMenu::getInstance()->updateMenu(static_cast<cMenuBase*>(&sMenu::getInstance()->mMenuActiveList));
+    sMenu::getInstance()->updateMenu(static_cast<cMenuBase*>(&sMenu::getInstance()->mMenuBlackList));
+    return (sMenu::mpInstance)->mMenuRecentList.cMenuRecentList::moveRecentList();
 }
 
 u32 uGUICommunityList::cTabDataNearPlayerList::getMakeArrayDataNum() {
@@ -990,13 +1216,41 @@ bool uGUICommunityList::cTabDataNearPlayerList::isMenuListCompListup() {
     return sMenu::getInstance()->mMenuRecentList.mMenuRno[0] == 1;
 }
 
-__attribute__((weak)) void uGUICommunityList::cTabDataNearPlayerList::setInDataParam(uGUICommunityList::cTabDataInData* pInData, s32 listType, u32 listIndex) {
-    DDON_STUB("uGUICommunityList::cTabDataNearPlayerList::setInDataParam")
-    /* stub */
+void uGUICommunityList::cTabDataNearPlayerList::setInDataParam(uGUICommunityList::cTabDataInData* pInData, s32 listType, u32 listIndex) {
+    if (pInData == nullptr) {
+        return;
+    }
+    pInData->clearData();
+    const CharacterListElementVec& list = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getRecentListRef();
+    const CCharacterListElement* pCharListElem = list[listIndex];
+    if (pCharListElem == nullptr) {
+        return;
+    }
+    const CFriendInfo* pFriendInfo = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getFriendInfoCharId(pCharListElem->m_BaseInfo.m_unCharacterID);
+    pInData->mIsDisable = getOwner()->isExclude(pCharListElem->m_BaseInfo.m_unCharacterID);
+    pInData->mDispPattern = uGUICommunityList::cTabDataInData::DEFAULT;
+    {
+        MtString charName;
+        cGUIUtility::makeCharName(charName, nGUIExt::NAME_TYPE_FULL_FULL, pCharListElem->m_BaseInfo.m_CharacterName.m_wstrFirstName.ptr(),
+            pCharListElem->m_BaseInfo.m_CharacterName.m_wstrLastName.ptr(), nullptr);
+        snprintf(pInData->mpName, uGUICommunityList::cTabDataInData::STR_MAX_LENGTH, "%s", charName.ptr());
+    }
+    pInData->mJob = pCharListElem->m_CurrentJobInfo.m_ucJob;
+    pInData->mLv = pCharListElem->m_CurrentJobInfo.m_ucLv;
+    pInData->mServer = static_cast<u8>(pCharListElem->m_usServerID);
+    pInData->mLobby = 0;
+    setComment(pInData->mpComment, pCharListElem->m_wstrMatchingPlofile.ptr());
+    snprintf(pInData->mpUnion, uGUICommunityList::cTabDataInData::STR_MAX_LENGTH, "%s", pCharListElem->m_BaseInfo.m_wstrClanName.ptr());
+    pInData->mIsFavorite = false;
+    if (pFriendInfo != nullptr) {
+        pInData->mIsFavorite = pFriendInfo->m_bFavorite;
+    } else {
+        pInData->mIsFavorite = false;
+    }
+    pInData->mOnlineStatus = pCharListElem->m_ucOnlineStatus;
 }
 
 void uGUICommunityList::cTabDataNearPlayerList::setNoListMessage() {
-    // Approximate from the ELF
     u32 t0 = mScrollList.mInfoArray.mLength;
     cGUIInstance* t1 = getOwner()->getInstance(295u, false);
     if (t0 != 0) {
@@ -1037,13 +1291,8 @@ u32 uGUICommunityList::cTabDataNearPlayerList::getListIndex(u32 index) {
     }
 }
 
-inline uGUICommunityList::cTabDataNearPlayerList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUICommunityList::cTabDataNearPlayerList::MyDTI uGUICommunityList::cTabDataNearPlayerList::DTI("uGUICommunityList::cTabDataNearPlayerList", &::uGUICommunityList::cTabData::DTI, 2320ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uGUICommunityList::cTabDataNearPlayerList::MyDTI::newInstance() const {
-    DDON_STUB("uGUICommunityList::cTabDataNearPlayerList::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUICommunityList::cTabDataNearPlayerList::MyDTI::newInstance() const {
+    return new (16u) uGUICommunityList::cTabDataNearPlayerList;
 }
 
 const MtDTI& uGUICommunityList::cTabDataBlackList::getDTI() const {
@@ -1054,9 +1303,15 @@ void uGUICommunityList::cTabDataBlackList::init() {
     mpOwner->initScrollList(static_cast<cTabData*>(this));
 }
 
-__attribute__((weak)) nMenu::MENU_RET uGUICommunityList::cTabDataBlackList::move() {
-    DDON_STUB("uGUICommunityList::cTabDataBlackList::move")
-    return {};
+nMenu::MENU_RET uGUICommunityList::cTabDataBlackList::move() {
+    mScrollList.uGUIBase::cScrollList::update(getOwner()->getDeltaTime());
+    if (mScrollList.mInfoArray.mLength == 0) {
+        static_cast<sGUIExt*>(sGUI::getInstance())->hidePointer(getOwner()->getBasePointerPriority());
+    }
+    sMenu::getInstance()->updateMenu(static_cast<cMenuBase*>(&sMenu::getInstance()->mMenuFriendList));
+    sMenu::getInstance()->updateMenu(static_cast<cMenuBase*>(&sMenu::getInstance()->mMenuActiveList));
+    sMenu::getInstance()->updateMenu(static_cast<cMenuBase*>(&sMenu::getInstance()->mMenuRecentList));
+    return (sMenu::mpInstance)->mMenuBlackList.cMenuBlackList::moveBlackList();
 }
 
 u32 uGUICommunityList::cTabDataBlackList::getMakeArrayDataNum() {
@@ -1073,13 +1328,35 @@ bool uGUICommunityList::cTabDataBlackList::isMenuListCompListup() {
     return sMenu::getInstance()->mMenuBlackList.mMenuRno[0] == 1;
 }
 
-__attribute__((weak)) void uGUICommunityList::cTabDataBlackList::setInDataParam(uGUICommunityList::cTabDataInData* pInData, s32 listType, u32 listIndex) {
-    DDON_STUB("uGUICommunityList::cTabDataBlackList::setInDataParam")
-    /* stub */
+void uGUICommunityList::cTabDataBlackList::setInDataParam(uGUICommunityList::cTabDataInData* pInData, s32 listType, u32 listIndex) {
+    if (pInData == nullptr) {
+        return;
+    }
+    pInData->clearData();
+    const CommunityCharacterBaseInfoVec& list = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getBlackListRef();
+    const CCommunityCharacterBaseInfo* pInfo = list[listIndex];
+    if (pInfo == nullptr) {
+        return;
+    }
+    pInData->mIsDisable = getOwner()->isExclude(pInfo->m_unCharacterID);
+    pInData->mDispPattern = uGUICommunityList::cTabDataInData::DEFAULT;
+    {
+        MtString charName;
+        cGUIUtility::makeCharName(charName, nGUIExt::NAME_TYPE_FULL_FULL, pInfo->m_CharacterName.m_wstrFirstName.ptr(),
+            pInfo->m_CharacterName.m_wstrLastName.ptr(), nullptr);
+        snprintf(pInData->mpName, uGUICommunityList::cTabDataInData::STR_MAX_LENGTH, "%s", charName.ptr());
+    }
+    pInData->mJob = 0;
+    pInData->mLv = 0;
+    pInData->mServer = 0;
+    pInData->mLobby = 0;
+    snprintf(pInData->mpComment, uGUICommunityList::cTabDataInData::STR_MAX_LENGTH, "");
+    snprintf(pInData->mpUnion, uGUICommunityList::cTabDataInData::STR_MAX_LENGTH, "");
+    pInData->mIsFavorite = false;
+    pInData->mOnlineStatus = nCharacter::ONLINE_STATUS_NONE;
 }
 
 void uGUICommunityList::cTabDataBlackList::setNoListMessage() {
-    // Approximate from the ELF
     u32 t0 = mScrollList.mInfoArray.mLength;
     cGUIInstance* t1 = getOwner()->getInstance(295u, false);
     if (t0 != 0) {
@@ -1120,19 +1397,54 @@ u32 uGUICommunityList::cTabDataBlackList::getListCount() {
     }
 }
 
-__attribute__((weak)) u32 uGUICommunityList::cTabDataBlackList::getListIndex(u32 index) {
-    DDON_STUB("uGUICommunityList::cTabDataBlackList::getListIndex")
-    return {};
+u32 uGUICommunityList::cTabDataBlackList::getListIndex(u32 index) {
+    if (sMenu::getInstance()->mMenuBlackList.mpList != nullptr) {
+        s32 listIndex = sMenu::getInstance()->mMenuBlackList.mpList->getBaseListIndex(index);
+        return (listIndex <= -1) ? 0u : static_cast<unsigned int>(listIndex);
+    } else {
+        return 0;
+    }
 }
+
+MtObject* uGUICommunityList::cTabDataBlackList::MyDTI::newInstance() const {
+    return new (16u) uGUICommunityList::cTabDataBlackList;
+}
+
+inline uGUICommunityList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUICommunityList::MyDTI uGUICommunityList::DTI("uGUICommunityList", &::uGUIBase::DTI, 2816ul, 0u, 0u);
+
+inline uGUICommunityList::cScrollDispList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUICommunityList::cScrollDispList::MyDTI uGUICommunityList::cScrollDispList::DTI("uGUICommunityList::cScrollDispList", &::uGUIBase::cScrollListItemBase::DTI, 104ul, 0u, 0u);
+
+inline uGUICommunityList::cScrollItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUICommunityList::cScrollItemList::MyDTI uGUICommunityList::cScrollItemList::DTI("uGUICommunityList::cScrollItemList", &::uGUIBase::cScrollListInfoBase::DTI, 48ul, 0u, 0u);
+
+inline uGUICommunityList::cTabDataInData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUICommunityList::cTabDataInData::MyDTI uGUICommunityList::cTabDataInData::DTI("uGUICommunityList::cTabDataInData", &::MtObject::DTI, 936ul, 0u, 0u);
+
+inline uGUICommunityList::cTabData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUICommunityList::cTabData::MyDTI uGUICommunityList::cTabData::DTI("uGUICommunityList::cTabData", &::MtObject::DTI, 2320ul, 0u, 0u);
+
+inline uGUICommunityList::cTabDataFriendList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUICommunityList::cTabDataFriendList::MyDTI uGUICommunityList::cTabDataFriendList::DTI("uGUICommunityList::cTabDataFriendList", &::uGUICommunityList::cTabData::DTI, 2320ul, 0u, 0u);
+
+inline uGUICommunityList::cTabDataActiveList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUICommunityList::cTabDataActiveList::MyDTI uGUICommunityList::cTabDataActiveList::DTI("uGUICommunityList::cTabDataActiveList", &::uGUICommunityList::cTabData::DTI, 2320ul, 0u, 0u);
+
+inline uGUICommunityList::cTabDataNearPlayerList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUICommunityList::cTabDataNearPlayerList::MyDTI uGUICommunityList::cTabDataNearPlayerList::DTI("uGUICommunityList::cTabDataNearPlayerList", &::uGUICommunityList::cTabData::DTI, 2320ul, 0u, 0u);
 
 inline uGUICommunityList::cTabDataBlackList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uGUICommunityList::cTabDataBlackList::MyDTI uGUICommunityList::cTabDataBlackList::DTI("uGUICommunityList::cTabDataBlackList", &::uGUICommunityList::cTabData::DTI, 2320ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uGUICommunityList::cTabDataBlackList::MyDTI::newInstance() const {
-    DDON_STUB("uGUICommunityList::cTabDataBlackList::MyDTI::newInstance")
-    return nullptr;
-}
 
 template MtTypedArray<uGUICommunityList::cTabData>::~MtTypedArray();
 

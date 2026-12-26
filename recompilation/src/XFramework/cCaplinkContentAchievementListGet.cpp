@@ -20,39 +20,6 @@
 #define DDON_STUB(name)
 #endif
 
-void nCaplink::ContentAchievementListGetAns::init() {
-    // Approximate from the ELF
-    this->::nCaplink::ContextListener::init();
-    mTotal = 0;
-    mCount = 0;
-    mAchievementList.mAutoDelete = true;
-    if (mAchievementList.mLength != 0) {
-        u32 v0_0 = mAchievementList.mLength;
-        unsigned int i0_3 = 0;
-        u32 v1_0;
-        for (;;) {
-            if (mAchievementList.mpArray[i0_3] == nullptr) {
-                v1_0 = v0_0;
-            } else {
-                delete mAchievementList.mpArray[i0_3];
-                v1_0 = mAchievementList.mLength;
-            }
-            if ((i0_3 + 1u) < v1_0) {
-                v0_0 = v1_0;
-                i0_3 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    if (mAchievementList.mpArray != nullptr) {
-        ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(mAchievementList.mpArray));
-    }
-    mAchievementList.mpArray = nullptr;
-    mAchievementList.mBufsiz = 0;
-    mAchievementList.mLength = 0;
-}
-
 const MtDTI& nCaplink::ContentAchievementListGetReqCtx::getDTI() const {
     return nCaplink::ContentAchievementListGetReqCtx::DTI;
 }
@@ -62,7 +29,6 @@ void* nCaplink::ContentAchievementListGetReqCtx::operator new(size_t sz, u32 ali
 }
 
 nCaplink::ContentAchievementListGetReqCtx::ContentAchievementListGetReqCtx(MT_CTSTR content_id, s32 category, s32 alive, s32 orderby, s32 offset, s32 count) : nCaplink::HttpRequestContext(39) {
-    // Approximate from the ELF
     mContentId.value = nullptr;
     if (content_id != "") {
         if (content_id != nullptr) {
@@ -103,14 +69,81 @@ nCaplink::ContentAchievementListGetReqCtx::ContentAchievementListGetReqCtx(MT_CT
     }
 }
 
-__attribute__((weak)) void nCaplink::ContentAchievementListGetReqCtx::update() {
-    DDON_STUB("nCaplink::ContentAchievementListGetReqCtx::update")
-    /* stub */
+void nCaplink::ContentAchievementListGetReqCtx::update() {
+    nCaplink::HttpRequestContext::update();
+    switch (mHttpClientListener.getStatus()) {
+    case HttpClientListener::STATUS_FIN: {
+        MtString str;
+        s32 ret = nCaplink::Object::decryptString(str, mHttpClientListener.getRecieveStr(), nCaplink::Object::getCommonKey());
+        if (ret != 0) {
+            nCaplink::ContentAchievementListGetAns* pListener = static_cast<nCaplink::ContentAchievementListGetAns*>(mpListener);
+            if (pListener != nullptr) {
+                pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                pListener->setError(3, ret, "decryptString unknown error.");
+            }
+        } else {
+            MtMemoryStream stream(const_cast<char*>(str.ptr()), str.length(), 1);
+            MtJsonReader json_reader(stream);
+            nCaplink::ContentAchievementListGetReqCtx::JsonParser parser;
+            parser.setParent(this);
+            json_reader.parse(parser);
+            nCaplink::ContentAchievementListGetAns* pListener = static_cast<nCaplink::ContentAchievementListGetAns*>(mpListener);
+            if (pListener != nullptr) {
+                if (mCode == 20000) {
+                    pListener->setStatus(nCaplink::ContextListener::STATUS_FINISH);
+                } else {
+                    pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                    pListener->setError(2, mCode, mDetailMessage.ptr());
+                }
+            }
+        }
+        mIsInProgress = false;
+        break;
+    }
+    case HttpClientListener::STATUS_ERROR: {
+        nCaplink::ContentAchievementListGetAns* pListener = static_cast<nCaplink::ContentAchievementListGetAns*>(mpListener);
+        if (pListener != nullptr) {
+            pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+            pListener->setError(0, mHttpClientListener.getError(), "cHttpClient Error.");
+        }
+        mIsInProgress = false;
+        break;
+    }
+    case HttpClientListener::STATUS_MAINTENANCE: {
+        nCaplink::ContentAchievementListGetAns* pListener = static_cast<nCaplink::ContentAchievementListGetAns*>(mpListener);
+        if (pListener != nullptr) {
+            pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+            pListener->setError(2, 9000, "Caplink Maintenance.");
+        }
+        mIsInProgress = false;
+        break;
+    }
+    }
 }
 
-__attribute__((weak)) void nCaplink::ContentAchievementListGetReqCtx::request() {
-    DDON_STUB("nCaplink::ContentAchievementListGetReqCtx::request")
-    /* stub */
+void nCaplink::ContentAchievementListGetReqCtx::request() {
+    mResultCode = 0;
+    if (mpHttpClient != nullptr) {
+        MtStringEx<256> data("");
+        MtStringEx<64> temp("");
+        data += temp.format("content_id=%s", mContentId.ptr());
+        data += temp.format("&category=%d", mCategory);
+        if (mAlive != -1) {
+            data += temp.format("&alive=%d", mAlive);
+        }
+        data += temp.format("&orderby=%d", mOrderby);
+        data += temp.format("&offset=%d", mOffset);
+        data += temp.format("&count=%d", mCount);
+        s32 ret = mpHttpClient->sendRequest(&mHttpClientListener, nCaplink::Object::sCaplinkUrl, makeRequestBody("/content/achievement/list", data), 0, nullptr, nullptr, 0);
+        if (ret != 0) {
+            nCaplink::ContentAchievementListGetAns* pListener = static_cast<nCaplink::ContentAchievementListGetAns*>(mpListener);
+            if (pListener != nullptr) {
+                pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                pListener->setError(0, ret, "http send error.");
+            }
+            mIsInProgress = false;
+        }
+    }
 }
 
 inline nCaplink::ContentAchievementListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -118,7 +151,6 @@ inline nCaplink::ContentAchievementListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_na
 nCaplink::ContentAchievementListGetReqCtx::MyDTI nCaplink::ContentAchievementListGetReqCtx::DTI("ContentAchievementListGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 136ul, 0u, 0u);
 
 MtObject* nCaplink::ContentAchievementListGetReqCtx::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nCaplink::ContentAchievementListGetReqCtx;
 }
 
@@ -138,13 +170,17 @@ void nCaplink::ContentAchievementListGetReqCtx::JsonParser::endArray() {
     mbArray = false;
 }
 
-__attribute__((weak)) void nCaplink::ContentAchievementListGetReqCtx::JsonParser::beginObject() {
-    DDON_STUB("nCaplink::ContentAchievementListGetReqCtx::JsonParser::beginObject")
-    /* stub */
+void nCaplink::ContentAchievementListGetReqCtx::JsonParser::beginObject() {
+    if (mbArray) {
+        if (mpAddInfo != nullptr) {
+            delete mpAddInfo;
+            mpAddInfo = nullptr;
+        }
+        mpAddInfo = new (16u) cAchievementListInfo;
+    }
 }
 
 void nCaplink::ContentAchievementListGetReqCtx::JsonParser::endObject() {
-    // Approximate from the ELF
     nCaplink::cAchievementListInfo* t0 = mpAddInfo;
     if (t0 == nullptr) {
         return;
@@ -170,21 +206,84 @@ void nCaplink::ContentAchievementListGetReqCtx::JsonParser::endObject() {
     }
 }
 
-__attribute__((weak)) void nCaplink::ContentAchievementListGetReqCtx::JsonParser::fieldName(MT_CTSTR chars, const u32 length) {
-    DDON_STUB("nCaplink::ContentAchievementListGetReqCtx::JsonParser::fieldName")
-    /* stub */
+void nCaplink::ContentAchievementListGetReqCtx::JsonParser::fieldName(MT_CTSTR chars, const u32 length) {
+    MT_CTSTR name_list[17] = {
+        "code",
+        "detail_message",
+        "total",
+        "count",
+        "achievement_id",
+        "achievement_detail",
+        "achievement_text",
+        "extended",
+        "category",
+        "alive",
+        "difficulty",
+        "icon_url",
+        "indefinite_flag",
+        "start_at",
+        "end_at",
+        "bit",
+        "achievement_count",
+    };
+    mFieldName = 17;
+    for (u32 i = 0; i < 17; i++) {
+        if (strcmp(chars, name_list[i]) == 0) {
+            mFieldName = i;
+            break;
+        }
+    }
 }
 
-__attribute__((weak)) void nCaplink::ContentAchievementListGetReqCtx::JsonParser::string(MT_CTSTR chars, const u32 length) {
-    DDON_STUB("nCaplink::ContentAchievementListGetReqCtx::JsonParser::string")
-    /* stub */
+void nCaplink::ContentAchievementListGetReqCtx::JsonParser::string(MT_CTSTR chars, const u32 length) {
+    switch (mFieldName) {
+        case DETAIL_MESSAGE: {
+            nCaplink::ContentAchievementListGetReqCtx* pParent = mpParent;
+            char buff[256];
+            MtCharset::convertUTF8toSJIS(chars, -1, buff, 256);
+            pParent->mDetailMessage = buff;
+            break;
+        }
+        case ACHIEVEMENT_DETAIL: {
+            if (mpAddInfo != nullptr) {
+                snprintf(mpAddInfo->mDetail, sizeof(mpAddInfo->mDetail), "%s", chars);
+            }
+            break;
+        }
+        case ACHIEVEMENT_TEXT: {
+            if (mpAddInfo != nullptr) {
+                snprintf(mpAddInfo->mText, sizeof(mpAddInfo->mText), "%s", chars);
+            }
+            break;
+        }
+        case ICON_URL: {
+            if (mpAddInfo != nullptr) {
+                snprintf(mpAddInfo->mIconUrl, sizeof(mpAddInfo->mIconUrl), "%s", chars);
+            }
+            break;
+        }
+        case START_AT: {
+            if (mpAddInfo != nullptr) {
+                snprintf(mpAddInfo->mStartAt, sizeof(mpAddInfo->mStartAt), "%s", chars);
+            }
+            break;
+        }
+        case END_AT: {
+            if (mpAddInfo != nullptr) {
+                snprintf(mpAddInfo->mEndAt, sizeof(mpAddInfo->mEndAt), "%s", chars);
+            }
+            break;
+        }
+        default: {
+            break;
+        }
+    }
 }
 
-__attribute__((weak)) void nCaplink::ContentAchievementListGetReqCtx::JsonParser::number(u64 value) {
+void nCaplink::ContentAchievementListGetReqCtx::JsonParser::number(u64 value) {
 }
 
 void nCaplink::ContentAchievementListGetReqCtx::JsonParser::number(s64 value) {
-    // Approximate from the ELF
     switch (mFieldName) {
         case 0:
         {
@@ -264,6 +363,11 @@ void nCaplink::ContentAchievementListGetReqCtx::JsonParser::number(s64 value) {
     }
 }
 
-__attribute__((weak)) void nCaplink::ContentAchievementListGetReqCtx::JsonParser::number(f64 value) {
+void nCaplink::ContentAchievementListGetReqCtx::JsonParser::number(f64 value) {
+}
+
+inline void nCaplink::ContentAchievementListGetReqCtx::JsonParser::setParent(nCaplink::ContentAchievementListGetReqCtx* parent) {
+    mpParent = parent;
+    mpListener = static_cast<nCaplink::ContentAchievementListGetAns*>(parent->mpListener);
 }
 

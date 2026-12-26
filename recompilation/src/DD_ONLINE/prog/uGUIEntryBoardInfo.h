@@ -255,6 +255,10 @@ inline void* uGUIEntryBoardInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline uGUIEntryBoardInfo::PR uGUIEntryBoardInfo::getProc() {
+    return this->mProc;
+}
+
 inline void uGUIEntryBoardInfo::reqCancel() {
     this->mReqCancel = true;
 }
@@ -267,9 +271,59 @@ inline void* uGUIEntryBoardInfo::cData::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline uGUIEntryBoardInfo::cData::cData() {
+    this->mCursorState = static_cast<uGUIEntryBoardInfo::CURSOR_STATE>(0);
+    this->mCharacterId = 0;
+    this->mbValid = false;
+    this->mpInstLeaderIcon = nullptr;
+    this->mpInstIconOnline = nullptr;
+    this->mpInstAnim = nullptr;
+    this->mpMouseOver = nullptr;
+    this->mpMsgJob = nullptr;
+    this->mpMsgTxt = nullptr;
+    this->mpMsgName = nullptr;
+    this->mpMsgNum = nullptr;
+    this->mpMsgLv = nullptr;
+    this->mpNullPointer = nullptr;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cNetGameServer.h"
+
+inline void uGUIEntryBoardInfo::evAdjustCursor() {
+    if (mpVCtrl == nullptr || mProc != PR_SELECT) {
+        return;
+    }
+    for (u32 i = 0; i < mDataArray.size(); i++) {
+        if (mpVCtrl->getCurrentPos() == static_cast<s32>(i)) {
+            mDataArray[i]->mCursorState = CURSOR_FOCUS;
+        } else {
+            mDataArray[i]->mCursorState = CURSOR_UNFOCUS;
+        }
+    }
+}
+
+inline void uGUIEntryBoardInfo::evCancel() {
+    if (mProc == PR_SELECT) {
+        setProc(PR_VIEW, false);
+    }
+}
+
+inline void uGUIEntryBoardInfo::evDecide() {
+    if (mProc == PR_SELECT) {
+        if (mpVCtrl != nullptr) {
+            if (mDataArray[mpVCtrl->getCurrentPos()]->mCharacterId == static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mLobbyCharacterId) {
+                return;
+            }
+            if (!mDataArray[mpVCtrl->getCurrentPos()]->mbValid) {
+                return;
+            }
+        }
+        setProc(PR_POPUP, false);
+    }
+}
 
 inline MtAllocator* uGUIEntryBoardInfo::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIEntryBoardInfo::DTI);
@@ -281,6 +335,10 @@ inline void* uGUIEntryBoardInfo::operator new(size_t sz, u32 align) {
 
 inline void uGUIEntryBoardInfo::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIEntryBoardInfo::DTI)->memFree(p_addr);
+}
+
+inline void* uGUIEntryBoardInfo::cData::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIEntryBoardInfo::cData::DTI)->memAlloc(sz, align, ::uGUIEntryBoardInfo::cData::DTI.::MtDTI::getID());
 }
 
 inline void uGUIEntryBoardInfo::cData::operator delete(void* p_addr) {

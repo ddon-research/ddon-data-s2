@@ -42,24 +42,24 @@ MT_CTSTR rLocationData::getName() const {
     return "rLocationData";
 }
 
-__attribute__((weak)) bool rLocationData::load(MtStream& in) {
-        MtDataReader r(in, 4096u);
-        if (r.readU32() != 0x64636c) {
-            return false;
-        }
-        u32 ver = r.readU32();
-        if (ver != 16) {
-            return false;
-        }
-        const u32 nArray = r.readU32();
-        void* pArray = MtMemoryAllocator::getAllocator(rLocationData::DTI)->memAlloc(nArray * sizeof(Data), 16);
-        for (u32 i = 0; i < nArray; i++) {
-            Data* pData = new (&static_cast<Data*>(pArray)[i]) Data;
-            pData->load(r);
-        }
-        this->mpArray = static_cast<Data*>(pArray);
-        this->mArrayNum = nArray;
-        return true;
+bool rLocationData::load(MtStream& in) {
+    MtDataReader r(in, 4096u);
+    if (r.readU32() != 0x64636c) {
+        return false;
+    }
+    u32 ver = r.readU32();
+    if (ver != 16) {
+        return false;
+    }
+    const u32 nArray = r.readU32();
+    void* pArray = MtMemoryAllocator::getAllocator(rLocationData::DTI)->memAlloc(nArray * sizeof(Data), 16);
+    for (u32 i = 0; i < nArray; i++) {
+        Data* pData = new (&static_cast<Data*>(pArray)[i]) Data;
+        pData->load(r);
+    }
+    this->mpArray = static_cast<Data*>(pArray);
+    this->mArrayNum = nArray;
+    return true;
 }
 
 rLocationData::Data* rLocationData::getData(u32 index) const {
@@ -69,10 +69,6 @@ rLocationData::Data* rLocationData::getData(u32 index) const {
 u32 rLocationData::getDataNum() const {
     return mArrayNum;
 }
-
-inline rLocationData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rLocationData::MyDTI rLocationData::DTI("rLocationData", &::cResource::DTI, 128ul, 0u, 0u);
 
 MtObject* rLocationData::MyDTI::newInstance() const {
     return new (16u) rLocationData;
@@ -110,22 +106,40 @@ bool rLocationData::Data::load(MtDataReader& r) {
     return true;
 }
 
-__attribute__((weak)) bool rLocationData::Data::hitcheck(MtVector3& pl_pos, f32 pl_ang_y) {
-    DDON_STUB("rLocationData::Data::hitcheck")
-    return {};
+bool rLocationData::Data::hitcheck(MtVector3& pl_pos, f32 pl_ang_y) {
+    f32 angle = mAngle * 0.01745329424738884f;
+    f32 range = mRange * 0.01745329424738884f;
+    MtVector3 ofs_pos = sWorldOffset::getInstance()->getOffsetPos(mPos);
+    if ((pl_pos - ofs_pos).length() > mRadius) {
+        return false;
+    }
+    if (range > 0.0f && range < 6.2831854820251465f) {
+        // workaround
+        f32 t0 = pl_ang_y - angle + range * 0.5f;
+        s32 t1 = static_cast<s32>(t0 / 6.2831854820251465f);
+        f32 t2 = t0 - t1 * 6.2831854820251465f;
+        f32 rot = t0 >= 0.0f ? t2 : t2 + 6.2831854820251465f;
+        if (rot >= range) {
+            return false;
+        }
+    }
+    return true;
 }
 
-__attribute__((weak)) bool rLocationData::Data::hitcheck(MtVector3& pl_pos) {
-    DDON_STUB("rLocationData::Data::hitcheck")
-    return {};
+bool rLocationData::Data::hitcheck(MtVector3& pl_pos) {
+    MtVector3 frame56(sWorldOffset::getInstance()->getOffsetPos(mPos));
+    return !(__builtin_sqrtf((((pl_pos.x - frame56.x) * (pl_pos.x - frame56.x)) + ((pl_pos.y - frame56.y) * (pl_pos.y - frame56.y))) + ((pl_pos.z - frame56.z) * (pl_pos.z - frame56.z))) > mRadius);
+}
+
+MtObject* rLocationData::Data::MyDTI::newInstance() const {
+    return new (16u) rLocationData::Data;
 }
 
 inline rLocationData::Data::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 rLocationData::Data::MyDTI rLocationData::Data::DTI("rLocationData::Data", &::MtObject::DTI, 64ul, 0u, 0u);
 
-MtObject* rLocationData::Data::MyDTI::newInstance() const {
-    // Approximate from the ELF
-    return new (16u) rLocationData::Data;
-}
+inline rLocationData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rLocationData::MyDTI rLocationData::DTI("rLocationData", &::cResource::DTI, 128ul, 0u, 0u);
 

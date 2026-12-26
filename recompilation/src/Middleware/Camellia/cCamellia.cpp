@@ -500,7 +500,7 @@ __attribute__((weak)) void cCamellia::decryptBlock(const s32 n, const u8* c, con
     /* stub */
 }
 
-__attribute__((weak)) void cCamellia::feistel(const u8* x, const u8* k, u8* y) const {
+void cCamellia::feistel(const u8* x, const u8* k, u8* y) const {
     u8 t[8];
     t[0] = SBOX[x[0] ^ k[0]];
     t[1] = static_cast<u8>(((SBOX[x[1] ^ k[1]] >> 7) ^ (SBOX[x[1] ^ k[1]] << 1)) & 0xff);

@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cNetBase.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtObject.h"
@@ -9,8 +10,11 @@
 #include "cNetSessionManager.h"
 #include "../../XFramework/cRemoteCall.h"
 #include "../../XFramework/cRemoteProcedure.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nNetMsgData.h"
 #include "../../XFramework/nNetworkCoder.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "sGame.h"
 #include "../../XFramework/sMain.h"
 #include "../../XFramework/sNetwork.h"
@@ -52,7 +56,6 @@ MtUI* nNetBase::cNetBase::createUI(MtProperty& prop) {
 }
 
 void nNetBase::cNetBase::castMsgAddress(nNetMsg::cNetMsgBase* pMsg) {
-    // Approximate from the ELF
     switch (mAdr) {
         case ::nNetMsg::MSG_ADR_LOCAL:
         {
@@ -117,7 +120,6 @@ __attribute__((weak)) bool nNetBase::cNetBase::sendLocal(RPC_ID receiver_id, nNe
 }
 
 nNetBase::cNetBase* nNetBase::cNetBase::createNetRpc(u32 rpcType) {
-    // Approximate from the ELF
     const MtDTI* t0 = ::MtDTI::from(rpcType * 0x1000000u);
     MtObject* v2_0;
     if (t0 == nullptr) {
@@ -153,15 +155,21 @@ uControl* nNetBase::cNetBase::getOwner() const {
     return nullptr;
 }
 
-__attribute__((weak)) void nNetBase::cNetBase::sendNetMessage(u32 netMsgId) {
+void nNetBase::cNetBase::sendNetMessage(u32 netMsgId) {
 }
 
-__attribute__((weak)) void nNetBase::cNetBase::receiveNetMessage(nNetMsg::cNetMsgBase& call, s32 member_index) {
+void nNetBase::cNetBase::receiveNetMessage(nNetMsg::cNetMsgBase& call, s32 member_index) {
 }
 
-__attribute__((weak)) bool nNetBase::cNetBase::processRemoteCall(cRemoteCall& rpc, bool isParallel, s32 member_id) {
-    DDON_STUB("nNetBase::cNetBase::processRemoteCall")
-    return {};
+bool nNetBase::cNetBase::processRemoteCall(cRemoteCall& rpc, bool isParallel, s32 member_id) {
+    if (isParallel) {
+        receiveNetMessage(static_cast<nNetMsg::cNetMsgBase&>(rpc), member_id);
+        return true;
+    }
+    if (cRemoteProcedure::processRemoteCall(rpc, false, member_id)) {
+        return true;
+    }
+    return processRemoteCallDefault(rpc, false, member_id);
 }
 
 inline nNetBase::cNetBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

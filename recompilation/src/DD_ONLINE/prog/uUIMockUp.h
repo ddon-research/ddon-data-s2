@@ -32,6 +32,7 @@ class rMotionList;
 class rRenderTargetTexture;
 class uGUIArisenCard;
 class uGUIPawnReview;
+class uGUIPopDetail01;
 class uInfiniteLightExt;
 class uMockUpModel;
 
@@ -52,6 +53,7 @@ class uUIMockUp : public uScreenSpace
 {
     friend class uGUIArisenCard;
     friend class uGUIPawnReview;
+    friend class uGUIPopDetail01;
 public:
     enum
     {
@@ -254,6 +256,43 @@ inline void uUIMockUp::setupCameraDist() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline void uUIMockUp::setCamYOfsDef(f32 fYOfs) {
+    mCamYOfsDef = fYOfs;
+}
+
+inline void uUIMockUp::setHideEnable(bool isEnable) {
+    mIsHideEnable = isEnable;
+}
+
+inline void uUIMockUp::updateCameraPos() {
+    setupCameraDist();
+    if (mCamDist == 0.0f) {
+        mCamDist = 1.0f;
+    }
+    MtVector3 target = MtVector3::Zero;
+    if (mpModel != nullptr) {
+        uModel::Joint* pJoint = mpModel->getJointFromNo(static_cast<u8>(mJointNo));
+        if (pJoint != nullptr) {
+            target.x = pJoint->mWmat.m[3].x;
+            target.y = mCamYOfs;
+            target.z = pJoint->mWmat.m[3].z;
+        }
+    }
+    MtVector3 pos = target;
+    pos.z += mCamDist;
+    setCameraPos(pos);
+    setCameraTarget(target);
+    setCameraUp(MtVector3::AxisY);
+}
+
+inline uUIMockUp::cAutoCriticalSection::cAutoCriticalSection() {
+    mCS.lock();
+}
+
+inline uUIMockUp::cAutoCriticalSection::~cAutoCriticalSection() {
+    mCS.unlock();
+}
 
 inline MtAllocator* uUIMockUp::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uUIMockUp::DTI);

@@ -2,6 +2,7 @@
 #include <new>
 #include <_pthread.h>
 #include <kernel.h>
+#include <system_error>
 #include "sDDOMain.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
@@ -12,7 +13,10 @@
 #include "../../MT/MtSynchronize.h"
 #include "../../MT/MtThread.h"
 #include "../../XFramework/cPlatformUtilCommon.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "../../XFramework/nPhysicsSystem.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/sAI.h"
 #include "sAIExt.h"
 #include "sAIPawnNotice.h"
@@ -101,6 +105,8 @@
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
+
+void* browser_main(void* arg);
 
 static MT_CTSTR download_path[1] = {
     "nativePS4\\ps4_rom",
@@ -424,7 +430,7 @@ void sDDOMain::inBackGroundCallback(const char* pparam, const u32 size, const u8
     }
 }
 
-__attribute__((weak)) void sDDOMain::resumeCallback(const char* pparam, const u32 size, const u8* parg, nPlatformUtil::nSystemService::CALL_TYPE::TYPE call_type) {
+void sDDOMain::resumeCallback(const char* pparam, const u32 size, const u8* parg, nPlatformUtil::nSystemService::CALL_TYPE::TYPE call_type) {
 }
 
 bool sDDOMain::isFromLauncher() {
@@ -442,5 +448,10 @@ MtObject* sDDOMain::MyDTI::newInstance() const {
 __attribute__((weak)) void sDDOMain::AsyncThread::execute(void* pcontext) {
     DDON_STUB("sDDOMain::AsyncThread::execute")
     /* stub */
+}
+
+__attribute__((weak)) void* browser_main(void* arg) {
+    DDON_STUB("browser_main")
+    return nullptr;
 }
 

@@ -16,7 +16,7 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) void rEffectAnim::usage() {
+void rEffectAnim::usage() {
 }
 
 const MtDTI& rEffectAnim::getDTI() const {
@@ -28,7 +28,6 @@ MT_CTSTR rEffectAnim::getExt() const {
 }
 
 bool rEffectAnim::load(MtStream& in) {
-    // Approximate from the ELF
     u32 fileSize = in.getLength();
     if (fileSize != 0) {
         u8* pTempBuff = static_cast<u8*>(MtMemory::mpAllocatorType[7]->memAlloc(fileSize, 16u));
@@ -49,7 +48,7 @@ bool rEffectAnim::load(MtStream& in) {
                                     mParamBuffSize = t0;
                                     unsigned int t2 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(reinterpret_cast<EAN_HEADER*>(pTempBuff)) + 12);
                                     mSeqNum = t2;
-                                    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 116) = static_cast<unsigned int>(static_cast<unsigned long>((reinterpret_cast<EAN_HEADER*>(pTempBuff)->OptionFlag > 0u) * 16777216) | static_cast<unsigned long>(t2 & 0xFFFFFFu));
+                                    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 116) = ((reinterpret_cast<EAN_HEADER*>(pTempBuff)->OptionFlag > 0u) * 16777216) | (t2 & 0xFFFFFFu);
                                     memcpy(reinterpret_cast<void*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 120)), static_cast<const void*>(&pTempBuff[16]), t0);
                                     MtMemory::mpAllocatorType[7]->memFree(static_cast<void*>(pTempBuff));
                                     return true;
@@ -65,7 +64,7 @@ bool rEffectAnim::load(MtStream& in) {
                                     mParamBuffSize = t0;
                                     unsigned int t2 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(reinterpret_cast<EAN_HEADER*>(pTempBuff)) + 12);
                                     mSeqNum = t2;
-                                    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 116) = static_cast<unsigned int>(static_cast<unsigned long>((reinterpret_cast<EAN_HEADER*>(pTempBuff)->OptionFlag > 0u) * 16777216) | static_cast<unsigned long>(t2 & 0xFFFFFFu));
+                                    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 116) = ((reinterpret_cast<EAN_HEADER*>(pTempBuff)->OptionFlag > 0u) * 16777216) | (t2 & 0xFFFFFFu);
                                     memcpy(reinterpret_cast<void*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 120)), static_cast<const void*>(&pTempBuff[16]), t0);
                                     MtMemory::mpAllocatorType[7]->memFree(static_cast<void*>(pTempBuff));
                                     return true;
@@ -97,7 +96,6 @@ bool rEffectAnim::load(MtStream& in) {
 }
 
 bool rEffectAnim::save(MtStream& out) {
-    // Approximate from the ELF
     MtDataWriter w(out, 4096u, 4096u);
     if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 120)) != 0) {
         u32 t0 = mParamBuffSize;
@@ -121,7 +119,7 @@ bool rEffectAnim::save(MtStream& out) {
     }
 }
 
-__attribute__((weak)) void rEffectAnim::clear() {
+void rEffectAnim::clear() {
     if (mpParamBuff != nullptr) {
         MtMemoryAllocator::getAllocator(rEffectAnim::DTI)->memFree(static_cast<void*>(mpParamBuff));
         mpParamBuff = nullptr;
@@ -142,7 +140,6 @@ MtUI* rEffectAnim::createUI(MtProperty& prop) {
 }
 
 rEffectAnim::~rEffectAnim() {
-    // Approximate from the ELF
     if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 120)) == 0) {
         return;
     }
@@ -155,7 +152,6 @@ inline rEffectAnim::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u3
 rEffectAnim::MyDTI rEffectAnim::DTI("rEffectAnim", &::cResource::DTI, 128ul, 0u, 0u);
 
 MtObject* rEffectAnim::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) rEffectAnim;
 }
 

@@ -2,6 +2,7 @@
 #include <new>
 #include <_pthread.h>
 #include <stdlib.h>
+#include <system_error>
 #include "cEvaluation.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -17,7 +18,10 @@
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
 #include "cpStateManager.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nHumanMsg.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rCharParamEnemy.h"
 #include "rEvaluationTable.h"
 #include "../../XFramework/sMain.h"
@@ -34,14 +38,66 @@ const MtDTI& cEvaluationName::cCalcEvaluation::getDTI() const {
     return cEvaluationName::cCalcEvaluation::DTI;
 }
 
-__attribute__((weak)) void cEvaluationName::cCalcEvaluation::calcDistEvaluation(cEvaluationName::cEvaluation* pEva, const MtVector3& pos, MtArray* pList, bool evaCorpse) {
-    DDON_STUB("cEvaluationName::cCalcEvaluation::calcDistEvaluation")
-    /* stub */
+void cEvaluationName::cCalcEvaluation::calcDistEvaluation(cEvaluationName::cEvaluation* pEva, const MtVector3& pos, MtArray* pList, bool evaCorpse) {
+    // Approximate from the ELF
+    if (pEva != nullptr) {
+        if (pList->mLength != 0) {
+            unsigned int i0_8 = 0;
+            unsigned int i1_1;
+            uDDOModel* * v1_2;
+            for (;;) {
+                MtObject* v1_3 = pList->mpArray[i0_8];
+                if (v1_3 != nullptr) {
+                    if (static_cast<uDDOModel*>(v1_3)->getHpRoot() != 0) {
+                        i1_1 = 0;
+                        v1_2 = &pEva->mEvaList[0].mpObject;
+                        for (;;) {
+                            if (v1_3 != (*v1_2)) {
+                                if ((i1_1 + 1u) <= 15u) {
+                                    i1_1 = i1_1 + 1u;
+                                    v1_2 += 101;
+                                } else {
+                                    uDDOModel* pObjModel = static_cast<uDDOModel*>(v1_3);
+                                    if (!::cContextInterface::isSessionLost(pObjModel->mContextInterface.mpContextInstance)) {
+                                        if (::__builtin_sqrtf((((static_cast<uCoord*>(v1_3)->getWorldPos().x - pos.x) * (static_cast<uCoord*>(v1_3)->getWorldPos().x - pos.x)) + ((static_cast<uCoord*>(v1_3)->getWorldPos().y - pos.y) * (static_cast<uCoord*>(v1_3)->getWorldPos().y - pos.y))) + ((static_cast<uCoord*>(v1_3)->getWorldPos().z - pos.z) * (static_cast<uCoord*>(v1_3)->getWorldPos().z - pos.z))) > 1000.0f) {
+                                            pEva->addEvaluation(pObjModel, 4u, 0.0f, 0.0f, true, true, 0.0f, false);
+                                        } else {
+                                            if (::__builtin_sqrtf((((static_cast<uCoord*>(v1_3)->getWorldPos().x - pos.x) * (static_cast<uCoord*>(v1_3)->getWorldPos().x - pos.x)) + ((static_cast<uCoord*>(v1_3)->getWorldPos().y - pos.y) * (static_cast<uCoord*>(v1_3)->getWorldPos().y - pos.y))) + ((static_cast<uCoord*>(v1_3)->getWorldPos().z - pos.z) * (static_cast<uCoord*>(v1_3)->getWorldPos().z - pos.z))) > 500.0f) {
+                                                pEva->addEvaluation(pObjModel, 4u, 10.0f + ::__builtin_fabsf(90.0f * (-1.0f + ((-500.0f + ::__builtin_sqrtf((((static_cast<uCoord*>(v1_3)->getWorldPos().x - pos.x) * (static_cast<uCoord*>(v1_3)->getWorldPos().x - pos.x)) + ((static_cast<uCoord*>(v1_3)->getWorldPos().y - pos.y) * (static_cast<uCoord*>(v1_3)->getWorldPos().y - pos.y))) + ((static_cast<uCoord*>(v1_3)->getWorldPos().z - pos.z) * (static_cast<uCoord*>(v1_3)->getWorldPos().z - pos.z)))) / 1000.0f))), 0.0f, true, true, 0.0f, false);
+                                            } else {
+                                                pEva->addEvaluation(pObjModel, 4u, 100.0f, 0.0f, true, true, 0.0f, false);
+                                            }
+                                        }
+                                    }
+                                    break;
+                                }
+                            } else {
+                                if (!pEva->mEvaList[i1_1].mIsSessionLost) {
+                                    uDDOModel* pObjModel = static_cast<uDDOModel*>(v1_3);
+                                    if (::__builtin_sqrtf((((static_cast<uCoord*>(v1_3)->getWorldPos().x - pos.x) * (static_cast<uCoord*>(v1_3)->getWorldPos().x - pos.x)) + ((static_cast<uCoord*>(v1_3)->getWorldPos().y - pos.y) * (static_cast<uCoord*>(v1_3)->getWorldPos().y - pos.y))) + ((static_cast<uCoord*>(v1_3)->getWorldPos().z - pos.z) * (static_cast<uCoord*>(v1_3)->getWorldPos().z - pos.z))) > 1000.0f) {
+                                        pEva->addEvaluation(pObjModel, 4u, 0.0f, 0.0f, true, true, 0.0f, false);
+                                    } else {
+                                        if (::__builtin_sqrtf((((static_cast<uCoord*>(v1_3)->getWorldPos().x - pos.x) * (static_cast<uCoord*>(v1_3)->getWorldPos().x - pos.x)) + ((static_cast<uCoord*>(v1_3)->getWorldPos().y - pos.y) * (static_cast<uCoord*>(v1_3)->getWorldPos().y - pos.y))) + ((static_cast<uCoord*>(v1_3)->getWorldPos().z - pos.z) * (static_cast<uCoord*>(v1_3)->getWorldPos().z - pos.z))) > 500.0f) {
+                                            pEva->addEvaluation(pObjModel, 4u, 10.0f + ::__builtin_fabsf(90.0f * (-1.0f + ((-500.0f + ::__builtin_sqrtf((((static_cast<uCoord*>(v1_3)->getWorldPos().x - pos.x) * (static_cast<uCoord*>(v1_3)->getWorldPos().x - pos.x)) + ((static_cast<uCoord*>(v1_3)->getWorldPos().y - pos.y) * (static_cast<uCoord*>(v1_3)->getWorldPos().y - pos.y))) + ((static_cast<uCoord*>(v1_3)->getWorldPos().z - pos.z) * (static_cast<uCoord*>(v1_3)->getWorldPos().z - pos.z)))) / 1000.0f))), 0.0f, true, true, 0.0f, false);
+                                        } else {
+                                            pEva->addEvaluation(pObjModel, 4u, 100.0f, 0.0f, true, true, 0.0f, false);
+                                        }
+                                    }
+                                }
+                                break;
+                            }
+                        }
+                    }
+                }
+                if ((i0_8 + 1u) < pList->mLength) {
+                    i0_8 += 1u;
+                } else {
+                    break;
+                }
+            }
+        }
+    }
 }
-
-inline cEvaluationName::cCalcEvaluation::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cEvaluationName::cCalcEvaluation::MyDTI cEvaluationName::cCalcEvaluation::DTI("cCalcEvaluation", &::MtObject::DTI, 8ul, 0u, 0u);
 
 MtObject* cEvaluationName::cCalcEvaluation::MyDTI::newInstance() const {
     return new (16u) ::cEvaluationName::cCalcEvaluation;
@@ -52,16 +108,21 @@ const MtDTI& cEvaluationName::cEvaluation::getDTI() const {
 }
 
 cEvaluationName::cEvaluation::cEvaluation() {
-    DDON_STUB("cEvaluationName::cEvaluation::cEvaluation")
-    /* stub */
+    mpMyObj = nullptr;
+    mpEvaTopObj = nullptr;
+    mpEvaluationTableRes = nullptr;
+    mTopEvaPoint = 0.0f;
+    mCatDamageRate = 0.0f;
 }
 
 cEvaluationName::cEvaluation::~cEvaluation() {
-    DDON_STUB("cEvaluationName::cEvaluation::~cEvaluation")
-    /* stub */
+    if (mpEvaluationTableRes != nullptr) {
+        mpEvaluationTableRes->release();
+        mpEvaluationTableRes = nullptr;
+    }
 }
 
-__attribute__((weak)) void cEvaluationName::cEvaluation::createProperty(MtPropertyList& s) {
+void cEvaluationName::cEvaluation::createProperty(MtPropertyList& s) {
 }
 
 MtUI* cEvaluationName::cEvaluation::createUI(MtProperty& prop) {
@@ -73,9 +134,34 @@ __attribute__((weak)) uDDOModel* cEvaluationName::cEvaluation::getEvaHigh(u32 ex
     return nullptr;
 }
 
-__attribute__((weak)) f32 cEvaluationName::cEvaluation::getUnitEvaPoint(uDDOModel* pMod, u32 categoryNo) {
-    DDON_STUB("cEvaluationName::cEvaluation::getUnitEvaPoint")
-    return {};
+f32 cEvaluationName::cEvaluation::getUnitEvaPoint(uDDOModel* pMod, u32 categoryNo) {
+    if (pMod == nullptr) {
+        return 0.0f;
+    }
+    for (u32 i = 0; i < EVADATALIST_MAX; i++) {
+        cEvaluationData* pEvaData = &mEvaList[i];
+        if (!pEvaData->mEnable) {
+            continue;
+        }
+        if (pEvaData->mpObject != pMod) {
+            continue;
+        }
+        f32 point = 0.0f;
+        for (u32 k = 0; k < 32; k++) {
+            if (!pEvaData->mEvaPointList[k].mEnable) {
+                continue;
+            }
+            if (categoryNo != cEvaluationPoint::CAT_UNKNOWN && pEvaData->mEvaPointList[k].mCategory != categoryNo) {
+                continue;
+            }
+            point += pEvaData->mEvaPointList[k].mAddValue;
+        }
+        if (categoryNo == cEvaluationPoint::CAT_UNKNOWN || categoryNo == cEvaluationPoint::CAT_SPECIAL) {
+            point += pEvaData->mNeverAddValue;
+        }
+        return point;
+    }
+    return 0.0f;
 }
 
 __attribute__((weak)) void cEvaluationName::cEvaluation::deleteCategory(uDDOModel* pObjModel, u32 category) {
@@ -170,7 +256,7 @@ __attribute__((weak)) bool cEvaluationName::cEvaluation::addEvaluation(uDDOModel
     return {};
 }
 
-__attribute__((weak)) bool cEvaluationName::cEvaluation::addEvaluationLimitHeight(uDDOModel* pObjModel, u32 category, f32 addValue, f32 decValue, bool scription, bool isPlHosei, f32 neverAdd, bool ignoreAbility, f32 height) {
+bool cEvaluationName::cEvaluation::addEvaluationLimitHeight(uDDOModel* pObjModel, u32 category, f32 addValue, f32 decValue, bool scription, bool isPlHosei, f32 neverAdd, bool ignoreAbility, f32 height) {
     if (!mpMyObj || !pObjModel) {
         return false;
     }
@@ -249,7 +335,6 @@ __attribute__((weak)) void cEvaluationName::cEvaluation::calcAllEvaValue() {
 }
 
 void cEvaluationName::cEvaluation::perNeverEvaValue(MtObject* pSrcObject, f32 perData) {
-    // Approximate from the ELF
     if (::scePthreadMutexLock(&mCS.mCSection) == 0) {
         for (u32 i = 0;;) {
             if (pSrcObject == mEvaList[i].mpObject) {
@@ -284,7 +369,6 @@ void cEvaluationName::cEvaluation::setResource(rEvaluationTable* pRes) {
 }
 
 cEvaluationName::cEvaluation::EVALUATION_RESULT cEvaluationName::cEvaluation::getCategoryData(u32 categorys) {
-    // Approximate from the ELF
     cEvaluationName::cEvaluation::EVALUATION_RESULT resultdata;
     resultdata.mEvalutionCategoryEizokuHosei = 0.0f;
     resultdata.mEvalutionCategoryDecPer = 0.0f;
@@ -316,18 +400,52 @@ cEvaluationName::cEvaluation::EVALUATION_RESULT cEvaluationName::cEvaluation::ge
     return resultdata;
 }
 
-__attribute__((weak)) f32 cEvaluationName::cEvaluation::getCategoryMax(rEvaluationTable* pRes, u32 categorys) {
-    DDON_STUB("cEvaluationName::cEvaluation::getCategoryMax")
-    return {};
+f32 cEvaluationName::cEvaluation::getCategoryMax(rEvaluationTable* pRes, u32 categorys) {
+    if (pRes != nullptr) {
+        for (u32 i = 0; i < pRes->getDataNum(); i++) {
+            cEvaluationTable* pResData = pRes->getData(i);
+            if (pResData != nullptr && pResData->mEvalutionCategory == categorys) {
+                return static_cast<f32>(pResData->mEvalutionCategoryMax);
+            }
+        }
+    }
+    switch (categorys) {
+        case cEvaluationPoint::CAT_DAMAGE:
+            return 350.0f;
+        case cEvaluationPoint::CAT_DAMAGEREACT:
+            return 500.0f;
+        case cEvaluationPoint::CAT_DAMAGE_EX:
+            return 1000.0f;
+        case cEvaluationPoint::CAT_DISTANCE:
+            return 100.0f;
+        case cEvaluationPoint::CAT_PROVO:
+            return 300.0f;
+        case cEvaluationPoint::CAT_MAGIC_HEAL:
+            return 400.0f;
+        case cEvaluationPoint::CAT_ITEM:
+            return 1000.0f;
+        case cEvaluationPoint::CAT_NPC:
+            return 1000.0f;
+        case cEvaluationPoint::CAT_OBJ:
+            return 1000.0f;
+        case cEvaluationPoint::CAT_ENEMY_1:
+            return 1000.0f;
+        case cEvaluationPoint::CAT_MAGIC_DMG:
+            return 500.0f;
+        case cEvaluationPoint::CAT_DAMAGE2:
+            return 350.0f;
+        case cEvaluationPoint::CAT_SPECIAL:
+            return 150.0f;
+        case cEvaluationPoint::CAT_YOJINOBORI_DMG:
+            return 350.0f;
+        case cEvaluationPoint::CAT_ENEMY_TARGET:
+            return 500.0f;
+    }
+    return 100.0f;
 }
 
-inline cEvaluationName::cEvaluation::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cEvaluationName::cEvaluation::MyDTI cEvaluationName::cEvaluation::DTI("cEvaluation", &::MtObject::DTI, 12976ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cEvaluationName::cEvaluation::MyDTI::newInstance() const {
-    DDON_STUB("cEvaluationName::cEvaluation::MyDTI::newInstance")
-    return nullptr;
+MtObject* cEvaluationName::cEvaluation::MyDTI::newInstance() const {
+    return new (16u) cEvaluation;
 }
 
 const MtDTI& cEvaluationName::cEvaluationData::getDTI() const {
@@ -337,16 +455,12 @@ const MtDTI& cEvaluationName::cEvaluationData::getDTI() const {
 cEvaluationName::cEvaluationData::~cEvaluationData() {
 }
 
-__attribute__((weak)) void cEvaluationName::cEvaluationData::createProperty(MtPropertyList& s) {
+void cEvaluationName::cEvaluationData::createProperty(MtPropertyList& s) {
 }
 
 MtUI* cEvaluationName::cEvaluationData::createUI(MtProperty& prop) {
     return this->::MtObject::createUI(prop);
 }
-
-inline cEvaluationName::cEvaluationData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cEvaluationName::cEvaluationData::MyDTI cEvaluationName::cEvaluationData::DTI("cEvaluationData", &::MtObject::DTI, 808ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* cEvaluationName::cEvaluationData::MyDTI::newInstance() const {
     DDON_STUB("cEvaluationName::cEvaluationData::MyDTI::newInstance")
@@ -357,18 +471,30 @@ const MtDTI& cEvaluationName::cEvaluationPoint::getDTI() const {
     return cEvaluationName::cEvaluationPoint::DTI;
 }
 
-__attribute__((weak)) void cEvaluationName::cEvaluationPoint::createProperty(MtPropertyList& s) {
+void cEvaluationName::cEvaluationPoint::createProperty(MtPropertyList& s) {
 }
 
 MtUI* cEvaluationName::cEvaluationPoint::createUI(MtProperty& prop) {
     return this->::MtObject::createUI(prop);
 }
 
+MtObject* cEvaluationName::cEvaluationPoint::MyDTI::newInstance() const {
+    return new (16u) ::cEvaluationName::cEvaluationPoint;
+}
+
+inline cEvaluationName::cEvaluation::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cEvaluationName::cEvaluation::MyDTI cEvaluationName::cEvaluation::DTI("cEvaluation", &::MtObject::DTI, 12976ul, 0u, 0u);
+
+inline cEvaluationName::cEvaluationData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cEvaluationName::cEvaluationData::MyDTI cEvaluationName::cEvaluationData::DTI("cEvaluationData", &::MtObject::DTI, 808ul, 0u, 0u);
+
 inline cEvaluationName::cEvaluationPoint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cEvaluationName::cEvaluationPoint::MyDTI cEvaluationName::cEvaluationPoint::DTI("cEvaluationPoint", &::MtObject::DTI, 24ul, 0u, 0u);
 
-MtObject* cEvaluationName::cEvaluationPoint::MyDTI::newInstance() const {
-    return new (16u) ::cEvaluationName::cEvaluationPoint;
-}
+inline cEvaluationName::cCalcEvaluation::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cEvaluationName::cCalcEvaluation::MyDTI cEvaluationName::cCalcEvaluation::DTI("cCalcEvaluation", &::MtObject::DTI, 8ul, 0u, 0u);
 

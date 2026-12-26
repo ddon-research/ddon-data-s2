@@ -3,6 +3,7 @@
 #include <_pthread.h>
 #include <stdlib.h>
 #include <string.h>
+#include <system_error>
 #include "sShlManager.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -16,7 +17,10 @@
 #include "../../XFramework/cSystem.h"
 #include "../../XFramework/cUnit.h"
 #include "nCastUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nShlBase.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rShlLimit.h"
 #include "rShlParamList.h"
 #include "sArchiveManager.h"
@@ -42,8 +46,20 @@ void* sShlManager::operator new(size_t sz, u32 align) {
     return sShlManager::getAllocator()->memAlloc(sz, align, sShlManager::DTI.getID());
 }
 
+sShlManager::sShlManager() {
+    mpInstance = this;
+    init();
+    mprShlLimit = nullptr;
+    mprCustomShlLimit = nullptr;
+    for (u32 i = 0; i < 8; i++) {
+        mShlShotCnt[i] = 0;
+    }
+    mLimitShlArray.clear(true);
+    mLimitShlArray.setAutoDelete(false);
+    clearLimitCount();
+}
+
 sShlManager::~sShlManager() {
-    // Approximate from the ELF
     sShlManager::mpInstance = nullptr;
 }
 
@@ -66,9 +82,22 @@ __attribute__((weak)) estUnitType<uDDOModel, void> sShlManager::createUnit(rShlP
     __builtin_unreachable();
 }
 
-__attribute__((weak)) u32 sShlManager::getShlUniqueId() {
-    DDON_STUB("sShlManager::getShlUniqueId")
-    return {};
+u32 sShlManager::getShlUniqueId() {
+    lock();
+    const s32 index = sGame::getInstance()->getSelfMemberIndex();
+    const u32 uniqId = 0x10000u << index;
+    u32 cnt;
+    cRemoteProcedure* t0;
+    do {
+        cnt = mShlShotCnt[index];
+        t0 = static_cast<sRemoteProcedure*>(sRemoteProcedure::getInstance())->getObject(uniqId + cnt * 8 + 0xbbe);
+        mShlShotCnt[index]++;
+    } while (t0 != nullptr);
+    if (mShlShotCnt[index] >= 0xfff9) {
+        mShlShotCnt[index] = 0;
+    }
+    unlock();
+    return uniqId + cnt * 8 + 6;
 }
 
 void sShlManager::releaseResource() {
@@ -88,14 +117,90 @@ __attribute__((weak)) void sShlManager::moveShlLimit() {
     /* stub */
 }
 
-__attribute__((weak)) void sShlManager::progCustomLimit(cCustomShlLimit* pLimit, uShlBase* pAddShl, MtTypedArray<uShlBase> ar) {
-    DDON_STUB("sShlManager::progCustomLimit")
-    /* stub */
+void sShlManager::progCustomLimit(cCustomShlLimit* pLimit, uShlBase* pAddShl, MtTypedArray<uShlBase> ar) {
+    if (pAddShl == nullptr) {
+        return;
+    }
+    uDDOModel* pOwner = pAddShl->getOwner();
+    if (pOwner == nullptr) {
+        return;
+    }
+    if (pLimit->mLimitType == 0) {
+        mShlLimitCount[0].mShlCnt++;
+        if (mShlLimitCount[0].mShlCnt > pLimit->mShlMaxNum) {
+            bool found = false;
+            if (pLimit->mKillType == 1) {
+                for (u32 i = 0; i < ar.length(); i++) {
+                    uShlBase* pShl = ar.at(i);
+                    if (pShl != nullptr && pShl->isEnable() && pShl != pAddShl) {
+                        if (pShl->getShlId() == pAddShl->getShlId()) {
+                            found = true;
+                            pShl->kill();
+                            break;
+                        }
+                    }
+                }
+            }
+            if (!found) {
+                uShlBase* pshl = ar.at(0);
+                if (pshl != nullptr) {
+                    pshl->kill();
+                }
+            }
+        }
+    } else if (pLimit->mLimitType == 1) {
+        u32 index = 0;
+        for (u32 i = 0; i < 15; i++) {
+            if (mShlLimitCount[i].mpOwner == nullptr) {
+                mShlLimitCount[i].mpOwner = pOwner;
+                index = i;
+                mShlLimitCount[index].mShlCnt++;
+                break;
+            }
+            if (mShlLimitCount[i].mpOwner == pOwner) {
+                index = i;
+                mShlLimitCount[index].mShlCnt++;
+                break;
+            }
+        }
+        if (mShlLimitCount[index].mShlCnt > pLimit->mShlMaxNum) {
+            uShlBase* pTmpKillShl = nullptr;
+            bool found = false;
+            for (u32 i = 0; i < ar.length(); i++) {
+                uShlBase* pShl = ar.at(i);
+                if (pShl == nullptr) {
+                    continue;
+                }
+                if (pShl == pAddShl) {
+                    continue;
+                }
+                if (!pShl->isEnable()) {
+                    continue;
+                }
+                if (pShl->getOwner() != pOwner) {
+                    continue;
+                }
+                if (pTmpKillShl == nullptr) {
+                    pTmpKillShl = pShl;
+                }
+                if (pLimit->mKillType == 1) {
+                    if (pShl->getShlId() != pAddShl->getShlId()) {
+                        continue;
+                    }
+                }
+                pShl->kill();
+                found = true;
+                break;
+            }
+            if (!found && pTmpKillShl != nullptr) {
+                pTmpKillShl->kill();
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void sShlManager::makeSearchNameShlParamList(MT_CHAR* outName) {
-    DDON_STUB("sShlManager::makeSearchNameShlParamList")
-    /* stub */
+void sShlManager::makeSearchNameShlParamList(MT_CHAR* outName) {
+    ::strcpy(outName, "SHL_PALAM_LIST");
 }
 
 __attribute__((weak)) void sShlManager::searchShlFromShlId(nShlBase::SHL_ID id, MtTypedArray<uShlBase>* pAr, uDDOModel* pOwner) {
@@ -104,7 +209,6 @@ __attribute__((weak)) void sShlManager::searchShlFromShlId(nShlBase::SHL_ID id, 
 }
 
 void sShlManager::createShlLimitResource() {
-    // Approximate from the ELF
     cResource* t0 = sArchiveManager::getInstance()->createRes("game_common", "RES_ID_SHL_LIMIT_SLM", 1u, false);
     if (t0 != nullptr) {
         mprShlLimit = static_cast<rShlLimit*>(t0);
@@ -126,9 +230,18 @@ void sShlManager::createShlLimitResource() {
     }
 }
 
-__attribute__((weak)) void sShlManager::deleteShlFromOwner(uDDOModel* pOwner) {
-    DDON_STUB("sShlManager::deleteShlFromOwner")
-    /* stub */
+void sShlManager::deleteShlFromOwner(uDDOModel* pOwner) {
+    if (pOwner == nullptr) {
+        return;
+    }
+    for (u32 i = 0; i < getUnitNum(); i++) {
+        uShlBase* pShl = getUnit<uShlBase>(i);
+        if (pShl != nullptr && pShl->getOwner() != nullptr) {
+            if (pOwner->getUnitParam() == pShl->getOwner()->getUnitParam()) {
+                pShl->kill();
+            }
+        }
+    }
 }
 
 sShlManager* sShlManager::mpInstance;
@@ -145,11 +258,6 @@ const MtDTI& sShlManager::cShlLimitCtrl::getDTI() const {
     return sShlManager::cShlLimitCtrl::DTI;
 }
 
-sShlManager::cShlLimitCtrl::~cShlLimitCtrl() {
-    // Approximate from the ELF
-    return;
-}
-
 inline sShlManager::cShlLimitCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 sShlManager::cShlLimitCtrl::MyDTI sShlManager::cShlLimitCtrl::DTI("sShlManager::cShlLimitCtrl", &::MtObject::DTI, 24ul, 0u, 0u);
@@ -160,11 +268,6 @@ MtObject* sShlManager::cShlLimitCtrl::MyDTI::newInstance() const {
 
 const MtDTI& sShlManager::cShlLimitCnt::getDTI() const {
     return sShlManager::cShlLimitCnt::DTI;
-}
-
-sShlManager::cShlLimitCnt::~cShlLimitCnt() {
-    // Approximate from the ELF
-    return;
 }
 
 inline sShlManager::cShlLimitCnt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

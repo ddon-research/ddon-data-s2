@@ -42,12 +42,17 @@ class uGUIBazaarItem;
 class uGUICharacter;
 class uGUICraft;
 class uGUIGiveAndTake;
+class uGUIItemAppraise;
 class uGUILoginBonus;
+class uGUIMailDetail;
 class uGUIMissionInfo;
 class uGUIMissionResult;
 class uGUINewspaper;
 class uGUIPopCraftDetail;
 class uGUIQuestInfo;
+class uGUIQuestReward;
+class uGUIShop;
+class uGUIShopItem;
 class uGUIStorage;
 class uUIMockUp;
 
@@ -82,11 +87,16 @@ class uGUIPopDetail01 : public uGUIPopBase
     friend class uGUICharacter;
     friend class uGUICraft;
     friend class uGUIGiveAndTake;
+    friend class uGUIItemAppraise;
     friend class uGUILoginBonus;
+    friend class uGUIMailDetail;
     friend class uGUIMissionInfo;
     friend class uGUIMissionResult;
     friend class uGUINewspaper;
     friend class uGUIQuestInfo;
+    friend class uGUIQuestReward;
+    friend class uGUIShop;
+    friend class uGUIShopItem;
     friend class uGUIStorage;
 public:
     enum REFRESH_MODE
@@ -773,46 +783,114 @@ inline void* uGUIPopDetail01::cDupParam::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline uGUIPopDetail01::cDupParam::cDupParam() : mpMsgParams() {
+    this->mpMsgName = nullptr;
+    this->mpInst_msg_fix_effect = nullptr;
+}
+
 inline void* uGUIPopDetail01::cDupCraftParam::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline uGUIPopDetail01::cDupCraftParam::cDupCraftParam() {
+    this->mpMsgName = nullptr;
+    this->mpINST_msg_fix_crest = nullptr;
 }
 
 inline void* uGUIPopDetail01::cPartsBase::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline uGUIPopDetail01::cPartsBase::cPartsBase() {
+}
+
 inline void* uGUIPopDetail01::cPartsCraft::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline uGUIPopDetail01::cPartsCraft::cPartsCraft() {
 }
 
 inline void* uGUIPopDetail01::cPartsParam::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline uGUIPopDetail01::cPartsParam::cPartsParam() {
+}
+
 inline void* uGUIPopDetail01::cPartsItemRank::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline uGUIPopDetail01::cPartsItemRank::cPartsItemRank() {
 }
 
 inline void* uGUIPopDetail01::cPartsStatus::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline uGUIPopDetail01::cPartsStatus::cPartsStatus() {
+}
+
 inline void* uGUIPopDetail01::cPartsCaption::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline uGUIPopDetail01::cPartsCaption::cPartsCaption() {
 }
 
 inline void* uGUIPopDetail01::cPartsFooter::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline uGUIPopDetail01::cPartsFooter::cPartsFooter() {
+}
+
 inline void* uGUIPopDetail01::cPartsJob::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline uGUIPopDetail01::cPartsJob::cPartsJob() {
 }
 
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../XFramework/cGUIInstance.h"
+
+inline u8 uGUIPopDetail01::getGrade() {
+    rItemList::rItemParam* pParam = mItem.getResourceParam();
+    return pParam != nullptr ? pParam->getGrade() : 0;
+}
+
+inline nGUIItem::cItem& uGUIPopDetail01::getItemParam() {
+    // unproven
+    return mItem;
+}
+
+inline s32 uGUIPopDetail01::getMaxPageNum() {
+    return mRefPageDot.getDispPageNum();
+}
+
+inline MT_CTSTR uGUIPopDetail01::getMsgParam(u32 id) {
+    return getGMDMsg(id, GMD_PARAMETER);
+}
+
+inline void uGUIPopDetail01::setDraw(bool b) {
+    mIsDraw = b;
+}
+
+inline void uGUIPopDetail01::setPageType(uGUIPopDetail01::PAGE_TYPE type) {
+    mPageType = type;
+}
+
+inline void uGUIPopDetail01::setUseCompare(bool b) {
+    mFlag.onoff(FLAG_NOT_COMPARE, !b);
+}
+
+inline void uGUIPopDetail01::setUseMockupOnly(bool b) {
+    mFlag.onoff(FLAG_ONLY_MOCKUP, b);
+}
 
 inline MtAllocator* uGUIPopDetail01::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIPopDetail01::DTI);
@@ -846,40 +924,80 @@ inline void uGUIPopDetail01::createPartsCaption() {
     this->mPartsY = this->mPartsY + 110;
 }
 
+inline void* uGUIPopDetail01::cDupParam::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIPopDetail01::cDupParam::DTI)->memAlloc(sz, align, ::uGUIPopDetail01::cDupParam::DTI.::MtDTI::getID());
+}
+
 inline void uGUIPopDetail01::cDupParam::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIPopDetail01::cDupParam::DTI)->memFree(p_addr);
+}
+
+inline void* uGUIPopDetail01::cDupCraftParam::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIPopDetail01::cDupCraftParam::DTI)->memAlloc(sz, align, ::uGUIPopDetail01::cDupCraftParam::DTI.::MtDTI::getID());
 }
 
 inline void uGUIPopDetail01::cDupCraftParam::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIPopDetail01::cDupCraftParam::DTI)->memFree(p_addr);
 }
 
+inline void* uGUIPopDetail01::cPartsBase::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIPopDetail01::cPartsBase::DTI)->memAlloc(sz, align, ::uGUIPopDetail01::cPartsBase::DTI.::MtDTI::getID());
+}
+
 inline void uGUIPopDetail01::cPartsBase::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIPopDetail01::cPartsBase::DTI)->memFree(p_addr);
+}
+
+inline void* uGUIPopDetail01::cPartsCraft::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIPopDetail01::cPartsCraft::DTI)->memAlloc(sz, align, ::uGUIPopDetail01::cPartsCraft::DTI.::MtDTI::getID());
 }
 
 inline void uGUIPopDetail01::cPartsCraft::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIPopDetail01::cPartsCraft::DTI)->memFree(p_addr);
 }
 
+inline void* uGUIPopDetail01::cPartsParam::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIPopDetail01::cPartsParam::DTI)->memAlloc(sz, align, ::uGUIPopDetail01::cPartsParam::DTI.::MtDTI::getID());
+}
+
 inline void uGUIPopDetail01::cPartsParam::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIPopDetail01::cPartsParam::DTI)->memFree(p_addr);
+}
+
+inline void* uGUIPopDetail01::cPartsItemRank::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIPopDetail01::cPartsItemRank::DTI)->memAlloc(sz, align, ::uGUIPopDetail01::cPartsItemRank::DTI.::MtDTI::getID());
 }
 
 inline void uGUIPopDetail01::cPartsItemRank::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIPopDetail01::cPartsItemRank::DTI)->memFree(p_addr);
 }
 
+inline void* uGUIPopDetail01::cPartsStatus::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIPopDetail01::cPartsStatus::DTI)->memAlloc(sz, align, ::uGUIPopDetail01::cPartsStatus::DTI.::MtDTI::getID());
+}
+
 inline void uGUIPopDetail01::cPartsStatus::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIPopDetail01::cPartsStatus::DTI)->memFree(p_addr);
+}
+
+inline void* uGUIPopDetail01::cPartsCaption::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIPopDetail01::cPartsCaption::DTI)->memAlloc(sz, align, ::uGUIPopDetail01::cPartsCaption::DTI.::MtDTI::getID());
 }
 
 inline void uGUIPopDetail01::cPartsCaption::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIPopDetail01::cPartsCaption::DTI)->memFree(p_addr);
 }
 
+inline void* uGUIPopDetail01::cPartsFooter::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIPopDetail01::cPartsFooter::DTI)->memAlloc(sz, align, ::uGUIPopDetail01::cPartsFooter::DTI.::MtDTI::getID());
+}
+
 inline void uGUIPopDetail01::cPartsFooter::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIPopDetail01::cPartsFooter::DTI)->memFree(p_addr);
+}
+
+inline void* uGUIPopDetail01::cPartsJob::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIPopDetail01::cPartsJob::DTI)->memAlloc(sz, align, ::uGUIPopDetail01::cPartsJob::DTI.::MtDTI::getID());
 }
 
 inline void uGUIPopDetail01::cPartsJob::operator delete(void* p_addr) {

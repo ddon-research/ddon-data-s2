@@ -31,17 +31,17 @@ nDraw::IndexBuffer::IndexBuffer(u32 size, nDraw::USAGE_TYPE usage, const void* p
     ::memcpy(t0, pinitvalues, size);
 }
 
-__attribute__((weak)) void nDraw::IndexBuffer::suspend() {
+void nDraw::IndexBuffer::suspend() {
 }
 
-__attribute__((weak)) void nDraw::IndexBuffer::resume() {
+void nDraw::IndexBuffer::resume() {
 }
 
 void* nDraw::IndexBuffer::map(nDraw::MAP_TYPE type) {
     return mpBuffer;
 }
 
-__attribute__((weak)) void nDraw::IndexBuffer::unmap() {
+void nDraw::IndexBuffer::unmap() {
 }
 
 nDraw::IndexBuffer::~IndexBuffer() {
@@ -56,7 +56,7 @@ inline nDraw::IndexBuffer::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 
 nDraw::IndexBuffer::MyDTI nDraw::IndexBuffer::DTI("nDraw::IndexBuffer", &::nDraw::Buffer::DTI, 56ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nDraw::IndexBuffer::MyDTI::newInstance() const {
+MtObject* nDraw::IndexBuffer::MyDTI::newInstance() const {
     return new (16u) nDraw::IndexBuffer(0u, nDraw::USAGE_DEFAULT, nullptr);
 }
 

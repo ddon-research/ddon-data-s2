@@ -146,13 +146,6 @@ inline void* CDataUIListElement::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataUIListElement::CDataUIListElement() {
-    this->m_ullTime = 0;
-    this->m_unArgNum3 = 0;
-    this->m_unArgNum1 = 0;
-    this->m_unArgNum2 = 0;
-}
-
 inline void* CDataUIListElementChild::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -162,6 +155,9 @@ inline CDataUIListElementChild::CDataUIListElementChild() : m_unArgNum1(0u) {
 
 // Included after the classes: the generic bodies below need these complete.
 #include "../../../../MT/MtMemoryAllocator.h"
+
+inline CDataUIListElement::CDataUIListElement() : m_unArgNum1(0), m_unArgNum2(0), m_unArgNum3(0), m_ullTime(0) {
+}
 
 inline MtAllocator* CDataUIListCommand::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataUIListCommand::DTI);

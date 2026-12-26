@@ -35,7 +35,7 @@ rGUIFont::~rGUIFont() {
     this->rGUIFont::clear();
 }
 
-__attribute__((weak)) bool rGUIFont::load(MtStream& in) {
+bool rGUIFont::load(MtStream& in) {
     clear();
     MtDataReader r(in, 4096u);
     if (r.readU32() != 0x444647u) {
@@ -147,7 +147,7 @@ bool rGUIFont::save(MtStream& out) {
     return true;
 }
 
-__attribute__((weak)) void rGUIFont::clear() {
+void rGUIFont::clear() {
     cResource::clear();
     if (mpChar != nullptr) {
         memFree(mpChar);
@@ -222,13 +222,7 @@ MT_CTSTR rGUIFont::getExt() const {
 
 static auto ddon_emit_0x01b9e1f0 __attribute__((used)) = &rGUIFont::getSuffix;
 
-bool rGUIFont::isDynamic() const {
-    // Approximate from the ELF
-    return static_cast<bool>(mAttr & 1u);
-}
-
 bool rGUIFont::isLayoutEvenIntervals() const {
-    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 244)) & 2) >> 1);
 }
 
@@ -255,8 +249,26 @@ static auto ddon_emit_0x01b9e1d0 __attribute__((used)) = &rGUIFont::getMaxAscent
 
 static auto ddon_emit_0x01b9e1e0 __attribute__((used)) = &rGUIFont::getMaxDescent;
 
-__attribute__((weak)) const rGUIFont::CHAR* rGUIFont::searchChar(u32 code) const {
-    DDON_STUB("rGUIFont::searchChar")
+const rGUIFont::CHAR* rGUIFont::searchChar(u32 code) const {
+    if (mpChar[0].code > code || mpChar[mCharNum - 1].code < code) {
+        return nullptr;
+    }
+    u32 begin = 0;
+    u32 end = mCharNum - 1;
+    while (begin <= end) {
+        u32 middle = begin + (end - begin) / 2;
+        if (mpChar[middle].code == code) {
+            return &mpChar[middle];
+        }
+        if (mpChar[middle].code > code) {
+            end = middle - 1;
+        } else {
+            begin = middle + 1;
+        }
+    }
+    if (mpChar[begin].code == code) {
+        return &mpChar[begin];
+    }
     return nullptr;
 }
 
@@ -338,7 +350,7 @@ const MtSize rGUIFont::TEXTURE_SIZE[14] = {
     MtSize(4096, 4096),
 };
 
-__attribute__((weak)) MtObject* rGUIFont::MyDTI::newInstance() const {
+MtObject* rGUIFont::MyDTI::newInstance() const {
     return new (16u) rGUIFont;
 }
 

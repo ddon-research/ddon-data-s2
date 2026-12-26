@@ -1,11 +1,10 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cOcdBase.h"
-#include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
@@ -23,9 +22,12 @@
 #include "cpOcdCtrl.h"
 #include "../../generated/shared/nAbility.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nObjCollision.h"
 #include "nObjCondition.h"
 #include "nOcdMsg.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/rSoundRequest.h"
 #include "../../XFramework/sEffect.h"
 #include "sEffectExt.h"
@@ -49,9 +51,15 @@ const MtDTI& cOcdBase::getDTI() const {
     return cOcdBase::DTI;
 }
 
-cOcdBase::cOcdBase() {
-    DDON_STUB("cOcdBase::cOcdBase")
-    /* stub */
+cOcdBase::cOcdBase() : mNonInitOST(0), mRequreOST(0), mpOcdCtrl(nullptr), mpModel(nullptr), mpOwner(nullptr), mActiveTimerRate(1.0f) {
+    mOcdUID = 0;
+    mIsEndReaction = true;
+    mCureMode = OCD_CURE_WAIT;
+    for (u32 i = 0; i < 31; i++) {
+        mOcdBadNonDamageList.elems[i] = false;
+    }
+    mFlgCallInitFinishlEffect = true;
+    mImmuneMode = nObjCondition::OCD_IMMUNE_MODE_NORMAL;
 }
 
 cOcdBase::~cOcdBase() {
@@ -65,7 +73,6 @@ void cOcdBase::createProperty(MtPropertyList& s) {
 }
 
 void cOcdBase::setup() {
-    // Approximate from the ELF
     const cOcdPriorityParam* pData = sObjCondition::getInstance()->getPriorityData(mOcdUID);
     if (pData != nullptr) {
         mStatusParam.mIsMultiApply = pData->isMultiApply();
@@ -74,7 +81,7 @@ void cOcdBase::setup() {
         mStatusParam.mMultiApplyNum = t0;
         mStatusParam.mMultiApplyNumMax = mStatusParam.mMultiApplyNum;
         mImmuneMode = nObjCondition::OCD_IMMUNE_MODE_NORMAL;
-        if ((mpModel->mUnitId & 16u) != 0) {
+        if (mpModel->mIsHuman) {
             mImmuneMode = nObjCondition::OCD_IMMUNE_MODE_BOOST;
             mImmuneParam.mImmuneLv = 0;
             mImmuneParam.mImmuneLvMax = 7;
@@ -83,7 +90,7 @@ void cOcdBase::setup() {
         }
     } else {
         mImmuneMode = nObjCondition::OCD_IMMUNE_MODE_NORMAL;
-        if ((mpModel->mUnitId & 16u) != 0) {
+        if (mpModel->mIsHuman) {
             mImmuneMode = nObjCondition::OCD_IMMUNE_MODE_BOOST;
             mImmuneParam.mImmuneLv = 0;
             mImmuneParam.mImmuneLvMax = 7;
@@ -103,9 +110,8 @@ void cOcdBase::updatePtr() {
     mpModel = nullptr;
 }
 
-__attribute__((weak)) void cOcdBase::updateEfcHandle() {
-    DDON_STUB("cOcdBase::updateEfcHandle")
-    /* stub */
+void cOcdBase::updateEfcHandle() {
+    static_cast<sEffectExt*>(sEffect::getInstance())->updateEffectHandlePtrArray(&mEfcHandle);
 }
 
 __attribute__((weak)) void cOcdBase::init(bool initFlag) {
@@ -148,14 +154,45 @@ __attribute__((weak)) void cOcdBase::final() {
     /* stub */
 }
 
-__attribute__((weak)) void cOcdBase::multiInit(bool initFlag) {
-    DDON_STUB("cOcdBase::multiInit")
-    /* stub */
+void cOcdBase::multiInit(bool initFlag) {
+    if (mpOwner != nullptr) {
+        if (mpOwner->isCustomRequest()) {
+            const cOcdCustomReqInfo& info = mpOwner->getCustomRequest();
+            applyCustomRequestMulti(info);
+        } else {
+            mStatusParam.mEndurance = mStatusParam.mEnduranceMax;
+            mStatusParam.mEnduranceCheatCheck = mStatusParam.mEndurance;
+            mStatusParam.mActiveTime = mStatusParam.mActiveTimeMax;
+            mStatusParam.mActiveTimeCheatCheck = mStatusParam.mActiveTime;
+            mStatusParam.mAccumulationValue = 0.0f;
+            if (mStatusParam.mIsMultiNumLimit) {
+                if (mStatusParam.mMultiApplyNum != 0) {
+                    mStatusParam.mMultiApplyNum = mStatusParam.mMultiApplyNum - 1u;
+                }
+            }
+        }
+    } else {
+        mStatusParam.mEndurance = mStatusParam.mEnduranceMax;
+        mStatusParam.mEnduranceCheatCheck = mStatusParam.mEndurance;
+        mStatusParam.mActiveTime = mStatusParam.mActiveTimeMax;
+        mStatusParam.mActiveTimeCheatCheck = mStatusParam.mActiveTime;
+        mStatusParam.mAccumulationValue = 0.0f;
+        if (mStatusParam.mIsMultiNumLimit) {
+            if (mStatusParam.mMultiApplyNum != 0) {
+                mStatusParam.mMultiApplyNum = mStatusParam.mMultiApplyNum - 1u;
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void cOcdBase::resetParam() {
-    DDON_STUB("cOcdBase::resetParam")
-    /* stub */
+void cOcdBase::resetParam() {
+    mStatusParam.mEndurance = mStatusParam.mEnduranceMax;
+    mStatusParam.mEnduranceCheatCheck = mStatusParam.mEndurance;
+    mStatusParam.mAccumulationValue = 0.0f;
+    mStatusParam.mActiveTime = mStatusParam.mActiveTimeMax;
+    mStatusParam.mActiveTimeCheatCheck = mStatusParam.mActiveTime;
+    mStatusParam.mCureWaitTime = mStatusParam.mCureWaitTimeMax;
+    mStatusParam.mMultiApplyNum = mStatusParam.mMultiApplyNumMax;
 }
 
 void cOcdBase::update() {
@@ -206,7 +243,7 @@ bool cOcdBase::isEffective() const {
     return mStatusParam.mIsEffective;
 }
 
-__attribute__((weak)) void cOcdBase::setStatusParamRes(const cOcdStatusParamRes& data) {
+void cOcdBase::setStatusParamRes(const cOcdStatusParamRes& data) {
     mStatusParamRes.copyParam(data);
     mStatusParam.setParamFromRes(&data);
     mStatusParamOrignal.setParamFromRes(&data);
@@ -218,9 +255,16 @@ void cOcdBase::setImuuneParamRes(const cOcdImmuneParamRes& data) {
     mImmuneParam.mImmuneLvMax = data.mImmuneNum;
 }
 
-__attribute__((weak)) void cOcdBase::applyImmuneNormal(u32 immuneLv) {
-    DDON_STUB("cOcdBase::applyImmuneNormal")
-    /* stub */
+void cOcdBase::applyImmuneNormal(u32 immuneLv) {
+    mImmuneParam.setImmuneLv(immuneLv);
+    if (mpModel != nullptr && mpModel->isEnemy()) {
+        cpEmParamCtrl* pEmCtrl = static_cast<uEnemy*>(mpModel)->mpEmParamCtrl;
+        if (pEmCtrl != nullptr) {
+            pEmCtrl->calcOcdEnduranceMax(mOcdUID, nEnemy::PARAM_RESET_TYPE_OCD);
+        }
+    }
+    mStatusParam.setEndurance(mStatusParam.getEnduranceMax());
+    mStatusParam.setAccumulationValue(0.0f);
 }
 
 void cOcdBase::applyImmuneBoost(u32 immuneLv) {
@@ -240,17 +284,84 @@ __attribute__((weak)) void cOcdBase::addOcdDamage(f32 damage, nObjCondition::OCD
     /* stub */
 }
 
-__attribute__((weak)) void cOcdBase::callbackHitShlCondition_Catch(const cShlConditionInfo* pShlInfo) {
+void cOcdBase::callbackHitShlCondition_Catch(const cShlConditionInfo* pShlInfo) {
 }
 
-__attribute__((weak)) void cOcdBase::resetActiveTimer() {
-    DDON_STUB("cOcdBase::resetActiveTimer")
-    /* stub */
+void cOcdBase::resetActiveTimer() {
+    this->mStatusParam.setActiveTime(this->mStatusParam.getActiveTimeMax());
 }
 
-__attribute__((weak)) void cOcdBase::checkCheatOcd() {
-    DDON_STUB("cOcdBase::checkCheatOcd")
-    /* stub */
+void cOcdBase::checkCheatOcd() {
+    if (mpModel != nullptr) {
+        if (__builtin_fabsf(mStatusParam.mEndurance - mStatusParam.mEnduranceCheatCheck) > 0.1f) {
+            mpOwner->reportCheatOcd();
+        }
+        if (__builtin_fabsf(mStatusParam.mEnduranceMax - mStatusParam.mEnduranceMaxCheatCheck) > 0.1f) {
+            mpOwner->reportCheatOcd();
+        }
+        if (__builtin_fabsf(mStatusParam.mActiveTime - mStatusParam.mActiveTimeCheatCheck) > 0.1f) {
+            mpOwner->reportCheatOcd();
+        }
+        if (__builtin_fabsf(mStatusParam.mActiveTimeMax - mStatusParam.mActiveTimeMaxCheatCheck) > 0.1f) {
+            mpOwner->reportCheatOcd();
+        }
+        if (__builtin_fabsf(mStatusParam.mCureValue - mStatusParam.mCureValueCheatCheck) > 0.1f) {
+            mpOwner->reportCheatOcd();
+        }
+        if (__builtin_fabsf(mStatusParam.mFreeParam0 - mStatusParam.mFreeParam0CheatCheck) > 0.1f) {
+            mpOwner->reportCheatOcd();
+        }
+        if (__builtin_fabsf(mStatusParam.mFreeParam1 - mStatusParam.mFreeParam1CheatCheck) > 0.1f) {
+            mpOwner->reportCheatOcd();
+        }
+        if (__builtin_fabsf(mStatusParamOrignal.mEndurance - mStatusParamOrignal.mEnduranceCheatCheck) > 0.1f) {
+            mpOwner->reportCheatOcd();
+        }
+        if (__builtin_fabsf(mStatusParamOrignal.mEnduranceMax - mStatusParamOrignal.mEnduranceMaxCheatCheck) > 0.1f) {
+            mpOwner->reportCheatOcd();
+        }
+        if (__builtin_fabsf(mStatusParamOrignal.mActiveTime - mStatusParamOrignal.mActiveTimeCheatCheck) > 0.1f) {
+            mpOwner->reportCheatOcd();
+        }
+        if (__builtin_fabsf(mStatusParamOrignal.mActiveTimeMax - mStatusParamOrignal.mActiveTimeMaxCheatCheck) > 0.1f) {
+            mpOwner->reportCheatOcd();
+        }
+        if (__builtin_fabsf(mStatusParamOrignal.mCureValue - mStatusParamOrignal.mCureValueCheatCheck) > 0.1f) {
+            mpOwner->reportCheatOcd();
+        }
+        if (__builtin_fabsf(mStatusParamOrignal.mFreeParam0 - mStatusParamOrignal.mFreeParam0CheatCheck) > 0.1f) {
+            mpOwner->reportCheatOcd();
+        }
+        if (__builtin_fabsf(mStatusParamOrignal.mFreeParam1 - mStatusParamOrignal.mFreeParam1CheatCheck) > 0.1f) {
+            mpOwner->reportCheatOcd();
+        }
+        f32 t0 = mStatusParamRes.getEndurance();
+        f32 t1 = mStatusParamRes.getEnduranceCheatCheck();
+        if (__builtin_fabsf(t0 - t1) > 0.1f) {
+            mpOwner->reportCheatOcd();
+        }
+        f32 t2 = mStatusParamRes.getActiveTime();
+        f32 t3 = mStatusParamRes.getActiveTimeCheatCheck();
+        if (__builtin_fabsf(t2 - t3) > 0.1f) {
+            mpOwner->reportCheatOcd();
+        }
+        f32 t4 = mStatusParamRes.getCureValue();
+        f32 t5 = mStatusParamRes.getCureValueCheatCheck();
+        if (__builtin_fabsf(t4 - t5) > 0.1f) {
+            mpOwner->reportCheatOcd();
+        }
+        f32 t6 = mStatusParamRes.getFreeParam0();
+        f32 t7 = mStatusParamRes.getFreeParam0CheatCheck();
+        if (__builtin_fabsf(t6 - t7) > 0.1f) {
+            mpOwner->reportCheatOcd();
+        }
+        f32 t8 = mStatusParamRes.getFreeParam1();
+        f32 t9 = mStatusParamRes.getFreeParam1CheatCheck();
+        if (__builtin_fabsf(t8 - t9) > 0.1f) {
+            mpOwner->reportCheatOcd();
+            return;
+        }
+    }
 }
 
 bool cOcdBase::isActive() const {
@@ -282,13 +393,27 @@ void cOcdBase::applyCustomRequest(const cOcdCustomReqInfo& info) {
     mImmuneParam.mImmuneLv = static_cast<u32>(info.mImmuneBoostLv);
 }
 
-__attribute__((weak)) void cOcdBase::applyCustomRequestMulti(const cOcdCustomReqInfo& info) {
-    DDON_STUB("cOcdBase::applyCustomRequestMulti")
-    /* stub */
+void cOcdBase::applyCustomRequestMulti(const cOcdCustomReqInfo& info) {
+    if (info.mActiveTime > mStatusParam.mActiveTime) {
+        mStatusParam.mActiveTime = info.mActiveTime;
+        mStatusParam.mActiveTimeCheatCheck = mStatusParam.mActiveTime;
+        if (mStatusParam.mIsMultiNumLimit) {
+            if (mStatusParam.mMultiApplyNum != 0) {
+                mStatusParam.mMultiApplyNum = mStatusParam.mMultiApplyNum - 1u;
+            }
+        }
+    }
+    if (mImmuneMode == nObjCondition::OCD_IMMUNE_MODE_BOOST) {
+        if (info.mImmuneBoostLv != nObjCondition::IMMUNE_BOOST_LV_INVALID) {
+            mImmuneParam.mImmuneLv = static_cast<u32>(info.mImmuneBoostLv);
+        }
+    }
+    mStatusParam.mEndurance = mStatusParam.mEnduranceMax;
+    mStatusParam.mEnduranceCheatCheck = mStatusParam.mEndurance;
+    mStatusParam.mAccumulationValue = 0.0f;
 }
 
 bool cOcdBase::isCustomRequest() const {
-    // Approximate from the ELF
     if (mpOwner != nullptr) {
         return mpOwner->isCustomRequest();
     } else {
@@ -296,9 +421,22 @@ bool cOcdBase::isCustomRequest() const {
     }
 }
 
-__attribute__((weak)) void cOcdBase::setActiveTimerRateByAbility(nAbility::ABILITY_ID AbilityId) {
-    DDON_STUB("cOcdBase::setActiveTimerRateByAbility")
-    /* stub */
+void cOcdBase::setActiveTimerRateByAbility(nAbility::ABILITY_ID AbilityId) {
+    if (mpModel == nullptr) {
+        return;
+    }
+    if ((mpModel->mUnitId & 72u) == 0) {
+        return;
+    }
+    if (static_cast<uHuman*>(mpModel)->getContextPlayerInfo() == nullptr) {
+        return;
+    }
+    s32 level;
+    s32 param;
+    if (!static_cast<uHuman*>(mpModel)->getContextPlayerInfo()->checkAbility(AbilityId, level, param, 0u)) {
+        return;
+    }
+    mActiveTimerRate = mStatusParam.mActiveTimeMax / (mStatusParam.mActiveTimeMax * (static_cast<float>(param) / 100.0f));
 }
 
 __attribute__((weak)) void cOcdBase::checkEnduranceCure() {
@@ -306,9 +444,52 @@ __attribute__((weak)) void cOcdBase::checkEnduranceCure() {
     /* stub */
 }
 
-__attribute__((weak)) void cOcdBase::updateActiveTimer() {
-    DDON_STUB("cOcdBase::updateActiveTimer")
-    /* stub */
+void cOcdBase::updateActiveTimer() {
+    if (mpModel != nullptr) {
+        if (!mpModel->isDamageAttrActive(0x20000u)) {
+            if (!mpModel->isDamageAttrOldActive(0x20000u)) {
+                if (mStatusParam.isTimeRecover()) {
+                    f32 t0 = mStatusParam.mActiveTime;
+                    f32 t1 = sWorkRate::getInstance()->calc(3u);
+                    mStatusParam.mActiveTime = t0 - (mActiveTimerRate * t1);
+                    mStatusParam.mActiveTimeCheatCheck = mStatusParam.mActiveTime;
+                    if (0.0f >= mStatusParam.mActiveTimeCheatCheck) {
+                        mStatusParam.mActiveTime = 0.0f;
+                        mStatusParam.mActiveTimeCheatCheck = 0.0f;
+                        if (mpOwner != nullptr) {
+                            if (mpModel != nullptr) {
+                                if (mpModel->isEnable()) {
+                                    if (mpModel->isMaster()) {
+                                        mpOwner->reqChangeOcdMode(nObjCondition::OCD_REQ_TIME_END, nObjCollision::INV_THROUGH_TYPE_NONE);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    } else {
+        if (mStatusParam.isTimeRecover()) {
+            f32 t0 = mStatusParam.mActiveTime;
+            f32 t1 = sWorkRate::getInstance()->calc(3u);
+            mStatusParam.mActiveTime = t0 - (mActiveTimerRate * t1);
+            mStatusParam.mActiveTimeCheatCheck = mStatusParam.mActiveTime;
+            if (0.0f >= mStatusParam.mActiveTimeCheatCheck) {
+                mStatusParam.mActiveTime = 0.0f;
+                mStatusParam.mActiveTimeCheatCheck = 0.0f;
+                if (mpOwner != nullptr) {
+                    if (mpModel != nullptr) {
+                        if (mpModel->isEnable()) {
+                            if (mpModel->isMaster()) {
+                                mpOwner->reqChangeOcdMode(nObjCondition::OCD_REQ_TIME_END, nObjCollision::INV_THROUGH_TYPE_NONE);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void cOcdBase::callOcdEffectInit() {
@@ -331,7 +512,7 @@ __attribute__((weak)) void cOcdBase::callOcdDamageOutLineSe(u32 OcdUID) {
     /* stub */
 }
 
-__attribute__((weak)) void cOcdBase::registOcdShader(u32 OcdUID) {
+void cOcdBase::registOcdShader(u32 OcdUID) {
     if (mpOcdCtrl == nullptr) {
         return;
     }
@@ -428,41 +609,71 @@ __attribute__((weak)) void cOcdBase::requestOcdSeInit(u32 OcdUID) {
     /* stub */
 }
 
-__attribute__((weak)) s32 cOcdBase::getOcdSeOffset() const {
-    DDON_STUB("cOcdBase::getOcdSeOffset")
-    return {};
+s32 cOcdBase::getOcdSeOffset() const {
+    if (mpModel != nullptr) {
+        if (mpModel->mIsEnemy) {
+            switch (static_cast<uEnemy*>(mpModel)->getBodySize()) {
+                case nEnemy::SIZE_SMALL:
+                {
+                    return 1000;
+                }
+                case nEnemy::SIZE_NORMAL:
+                {
+                    return 2000;
+                }
+                case nEnemy::SIZE_LARGE:
+                {
+                    return 2000;
+                }
+                case nEnemy::SIZE_VERY_LARGE:
+                {
+                    return 2000;
+                }
+                default:
+                {
+                    return 1000;
+                }
+            }
+        } else {
+            return 0;
+        }
+    } else {
+        return 0;
+    }
 }
 
-__attribute__((weak)) s32 cOcdBase::getCenterJointNo() const {
-    DDON_STUB("cOcdBase::getCenterJointNo")
-    return {};
+s32 cOcdBase::getCenterJointNo() const {
+    if (mpModel == nullptr) {
+        return -1;
+    }
+    if (mpModel->isEnemy()) {
+        return 1;
+    }
+    if (mpModel->isHuman()) {
+        return 2;
+    }
+    return -1;
 }
 
 void cOcdBase::addOcdBadNonDamageList(nObjCondition::OCD_BAD_TYPE type) {
-    // Approximate from the ELF
     if (static_cast<unsigned int>(type - 4097) <= 30) {
         mOcdBadNonDamageList.elems[static_cast<unsigned int>(type - 4097)] = true;
     }
 }
 
-__attribute__((weak)) MtObject* cOcdBase::MyDTI::newInstance() const {
-    DDON_STUB("cOcdBase::MyDTI::newInstance")
-    return nullptr;
+MtObject* cOcdBase::MyDTI::newInstance() const {
+    return new (16u) cOcdBase;
 }
 
 const MtDTI& cOcdImmuneParam::getDTI() const {
     return cOcdImmuneParam::DTI;
 }
 
-__attribute__((weak)) void cOcdImmuneParam::createProperty(MtPropertyList& s) {
+void cOcdImmuneParam::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mImmuneRate", &mImmuneRate, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mImmuneLv", &mImmuneLv, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mImmuneLvMax", &mImmuneLvMax, 0u, 0u);
 }
-
-inline cOcdImmuneParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cOcdImmuneParam::MyDTI cOcdImmuneParam::DTI("cOcdImmuneParam", &::MtObject::DTI, 24ul, 0u, 0u);
 
 MtObject* cOcdImmuneParam::MyDTI::newInstance() const {
     return new (16u) cOcdImmuneParam;
@@ -509,7 +720,7 @@ void cOcdStatusParam::resetActiveTime() {
     mActiveTimeCheatCheck = mActiveTime;
 }
 
-__attribute__((weak)) void cOcdStatusParam::createProperty(MtPropertyList& s) {
+void cOcdStatusParam::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mIsEffective", &mIsEffective, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_F32, "mEndurance", reinterpret_cast<MT_MFUNC>(&::cOcdStatusParam::getEndurance), reinterpret_cast<MT_MFUNC>(&::cOcdStatusParam::setEndurance), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_F32, "mEnduranceMax", reinterpret_cast<MT_MFUNC>(&::cOcdStatusParam::getEnduranceMax), reinterpret_cast<MT_MFUNC>(&::cOcdStatusParam::setEnduranceMax), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
@@ -590,11 +801,19 @@ void cOcdStatusParam::setFreeParam1(f32 FreeParam1) {
     mFreeParam1CheatCheck = FreeParam1;
 }
 
+MtObject* cOcdStatusParam::MyDTI::newInstance() const {
+    return new (16u) cOcdStatusParam;
+}
+
+inline cOcdBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cOcdBase::MyDTI cOcdBase::DTI("cOcdBase", &::MtObject::DTI, 480ul, 0u, 0u);
+
 inline cOcdStatusParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cOcdStatusParam::MyDTI cOcdStatusParam::DTI("cOcdStatusParam", &::MtObject::DTI, 96ul, 0u, 0u);
 
-MtObject* cOcdStatusParam::MyDTI::newInstance() const {
-    return new (16u) cOcdStatusParam;
-}
+inline cOcdImmuneParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cOcdImmuneParam::MyDTI cOcdImmuneParam::DTI("cOcdImmuneParam", &::MtObject::DTI, 24ul, 0u, 0u);
 

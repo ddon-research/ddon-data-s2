@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIContentsBoard.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -19,7 +20,10 @@
 #include "cNetGameServer.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nQuest.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUIMessage.h"
 #include "../../XFramework/sArea.h"
@@ -43,8 +47,12 @@ void* uGUIContentsBoard::operator new(size_t sz, u32 align) {
     return uGUIContentsBoard::getAllocator()->memAlloc(sz, align, uGUIContentsBoard::DTI.getID());
 }
 
+uGUIContentsBoard::uGUIContentsBoard() : uGUIQuestBoardBase(1u), mpGMDRes(nullptr), mpDecideCtrl(nullptr), mpCancelCtrl(nullptr), mpChkoutCtrl(nullptr), mMissionInfoPos(MtVector3::Zero), mFlowId(FLOW_NONE), mFlowIdNext(FLOW_NONE), mbCallNews(false), mIsDecide(false), mIsDecideMouse(false), mIsCancel(false), mIsExecuteCtrl(true), mIsSetupMissionInfo(false), mIsFromNewspPaper(false) {
+    memset(&mTblGuide[0], 0, sizeof(mTblGuide));
+    setCheckExitGUIFunc(&uGUIContentsBoard::isExitContentBoard);
+}
+
 uGUIContentsBoard::~uGUIContentsBoard() {
-    // Approximate from the ELF
     if (mpGMDRes == nullptr) {
         return;
     }
@@ -76,7 +84,7 @@ void uGUIContentsBoard::kill() {
     this->uGUIQuestBoardBase::kill();
 }
 
-__attribute__((weak)) void uGUIContentsBoard::updatePtr() {
+void uGUIContentsBoard::updatePtr() {
 }
 
 void uGUIContentsBoard::cancelMissionInfo() {
@@ -88,7 +96,7 @@ void uGUIContentsBoard::outsideDecide() {
     mList.mListCtrl.setListFocus(false);
 }
 
-__attribute__((weak)) void uGUIContentsBoard::setFlowId(u32 flow_id) {
+void uGUIContentsBoard::setFlowId(u32 flow_id) {
     mFlowId = flow_id;
     
     if (mpDecideCtrl) {
@@ -319,18 +327,43 @@ __attribute__((weak)) void uGUIContentsBoard::createList() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIContentsBoard::adjustListCursor() {
-    DDON_STUB("uGUIContentsBoard::adjustListCursor")
-    /* stub */
+void uGUIContentsBoard::adjustListCursor() {
+    const u32 select = mList.mListCtrl.getCurrentPos();
+    
+    u32 id = getScheduleID();
+    sQuestManagerExt::getInstance()->setNowCallEntryBoardScheduleID(id);
+    sQuestManagerExt::getInstance()->setNowCallEntryBoardQuestID(getQuestID());
+    
+    if (sQuestManagerExt::getInstance()->getNowCallEntryBoardContentsType() == nNetSv::CONTENT_TYPE_END) {
+        sQuestManagerExt::getInstance()->setNowCallCycleContentsScheduleId(0u);
+        static_cast<cEndContentsManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_END_CONTENTS))->setEndContentsListIndex(select);
+        static_cast<cEndContentsManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_END_CONTENTS))->setQuestId(getQuestID());
+        static_cast<cEndContentsManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_END_CONTENTS))->setScheduleId(getScheduleID());
+    } else {
+        u32 csid = sQuestManagerExt::getInstance()->getCycleContentsScheduleIdFromQuestScheduleId(nQuest::SCHEDULE_ID(id));
+        sQuestManagerExt::getInstance()->setNowCallCycleContentsScheduleId(csid);
+    }
 }
 
 bool uGUIContentsBoard::isExitContentBoard() {
     return static_cast<aStage*>(sArea::getInstance()->mpArea[2])->isExecuteMenuJump();
 }
 
-__attribute__((weak)) u32 uGUIContentsBoard::evCtrlDecide(cControl::Message* msg) {
-    DDON_STUB("uGUIContentsBoard::evCtrlDecide")
-    return {};
+u32 uGUIContentsBoard::evCtrlDecide(cControl::Message* msg) {
+    if (mFlowId == FLOW_LIST) {
+        u32 list_num = 0;
+        if (sQuestManagerExt::getInstance()->getNowCallEntryBoardContentsType() == nNetSv::CONTENT_TYPE_END) {
+            const CEndContentsGroup& group = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getEndContentsGroupPacket()->EndContentsGroup();
+            list_num = group.m_TimeGainQuestList.size();
+        } else {
+            QuestContentsSituationInfoVec& contents = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getQuestCOntentsSituationInfoRef();
+            list_num = contents.length();
+        }
+        if (list_num > 0) {
+            setInputEvent(INPUTEVENT_DECIDE);
+        }
+    }
+    return 0;
 }
 
 u32 uGUIContentsBoard::evCtrlMouse(cControl::Message* msg) {
@@ -373,9 +406,8 @@ inline uGUIContentsBoard::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 
 uGUIContentsBoard::MyDTI uGUIContentsBoard::DTI("uGUIContentsBoard", &::uGUIQuestBoardBase::DTI, 8352ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIContentsBoard::MyDTI::newInstance() const {
-    DDON_STUB("uGUIContentsBoard::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIContentsBoard::MyDTI::newInstance() const {
+    return new (16u) uGUIContentsBoard;
 }
 
 const MtDTI& uGUIContentsBoard::cListItemInfo::getDTI() const {

@@ -142,6 +142,13 @@ inline nCaplink::UserProfileContentListGetReqCtx::UserProfileContentListGetReqCt
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+__attribute__((used)) inline void nCaplink::UserProfileContentListGetAns::init() {
+    nCaplink::ContextListener::init();
+    mUserContentTagInfoTbl.setAutoDelete(true);
+    mUserContentTagInfoTbl.deleteAll(true);
+    mTotal = 0;
+}
+
 inline void nCaplink::UserProfileContentListGetReqCtx::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCaplink::UserProfileContentListGetReqCtx::DTI)->memFree(p_addr);
 }

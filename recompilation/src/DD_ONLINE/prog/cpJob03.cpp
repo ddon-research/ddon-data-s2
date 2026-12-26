@@ -3,6 +3,7 @@
 #include <math.h>
 #include <stdio.h>
 #include <string.h>
+#include <system_error>
 #include "cpJob03.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -22,6 +23,7 @@
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
 #include "cpActionManager.h"
+#include "cpComponent.h"
 #include "cpEffectProvider.h"
 #include "cpEquip.h"
 #include "cpInput.h"
@@ -36,11 +38,15 @@
 #include "nCharacterData.h"
 #include "../../generated/shared/nDDOMath.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nHumanMsg.h"
 #include "nKeyCommand.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rAttackParam.h"
 #include "rEffectProvider.h"
 #include "../../XFramework/rModel.h"
+#include "../../XFramework/rMotionList.h"
 #include "../../XFramework/rSoundRequest.h"
 #include "sArchiveManager.h"
 #include "../../XFramework/sArea.h"
@@ -115,8 +121,64 @@ void* cpJob03::operator new(size_t sz, u32 align) {
     return cpJob03::getAllocator()->memAlloc(sz, align, cpJob03::DTI.getID());
 }
 
-__attribute__((noinline)) cpJob03::~cpJob03() {
-    // Approximate from the ELF
+cpJob03::cpJob03() {
+    mJustReloadTime = 0.0f;
+    mActiveReloadTime = 0.0f;
+    mActiveReloadLast = 0.0f;
+    mReloadTime = 0.0f;
+    mReloadTimeMax = 0.0f;
+    mShotArrowType = 0;
+    mReloadType = RELOAD_TYPE_NONE;
+    mArrowEquipType = 0;
+    mArrowType = 0;
+    mArrowNum_Gi = 0;
+    mArrowNumMax_Gi = 0;
+    mpArrowMod = nullptr;
+    mRangeMax = 0.0f;
+    mRangeNow = 0.0f;
+    mRangeMin = 0.0f;
+    mRangeDefault = 0.0f;
+    mRangeSpeed = 0.0f;
+    mRangePawn = 1000.0f;
+    mShotUpVecXZ = MtVector3::Zero;
+    mCs05EffRate = 1.0f;
+    mIsArrowNoneEff = false;
+    mIsReloadCheck = false;
+    mIsReloadEnd = false;
+    mIsJustShot = false;
+    mIsMoveSpline = false;
+    mIsLandHit = false;
+    mIsCs05Eff = false;
+    mIsHitFallHit = false;
+    mMoveSplineWait = false;
+    mpEfcBakuretsu = nullptr;
+    mpAimCheck = nullptr;
+    mpShlCommonSe = nullptr;
+    memset(&mpCstmSkillShlSeList, 0, sizeof(mpCstmSkillShlSeList));
+    mpCs05EfcUnit = nullptr;
+    mpLandHitEfcUnit = nullptr;
+    mpLandEfcUnit = nullptr;
+    mBlurreAcc = 0.0f;
+    mBlurreRad = 0.0f;
+    mCriticalFar = 0.0f;
+    mAccurate = 0.0f;
+    mTargetLength = 0.0f;
+    mCriticalNear = 0.0f;
+    mShotUpTopPos = MtVector3::Zero;
+    mShotUpUnderPos = MtVector3::Zero;
+    mShotUpBasePos = MtVector3::Zero;
+    mShotUpTargetPos = MtVector3::Zero;
+    mShotUpShotPos = MtVector3::Zero;
+    mShotUpVecXZ = MtVector3::AxisZ;
+    mReserveCustomSkill = cPlActWpnBow::SKILL_TYPE_NONE;
+    mIsUpShotCalcEnd = false;
+    mCS14BowStance = false;
+    clearCS14RendaInfo();
+    mCS14BeforeChargeLv = 0xffffffffu;
+    mChangeReason = REASON_NONE;
+}
+
+cpJob03::~cpJob03() {
     if (mpLandEfcUnit != nullptr) {
         sUnit::getInstance()->remove(static_cast<cUnit*>(mpLandEfcUnit));
         if (mpLandEfcUnit != nullptr) {
@@ -165,7 +227,6 @@ void cpJob03::setup() {
 }
 
 void cpJob03::kill() {
-    // Approximate from the ELF
     if (mpCstmSkillShlSeList.elems[0] != nullptr) {
         mpCstmSkillShlSeList.elems[0]->cResource::release();
         mpCstmSkillShlSeList.elems[0] = nullptr;
@@ -221,9 +282,92 @@ void cpJob03::before() {
     mChangeReason = REASON_RESET;
 }
 
-__attribute__((weak)) void cpJob03::callbackUpdateAfter() {
-    DDON_STUB("cpJob03::callbackUpdateAfter")
-    /* stub */
+void cpJob03::callbackUpdateAfter() {
+    if (sArea::getInstance() != nullptr && static_cast<sAreaExt*>(sArea::getInstance())->isJobActArea()) {
+        uDDOModel* pBow = mpHuman->mpEquip->getWeapon(cpEquip::WEAPON_MAIN);
+        if (pBow != nullptr && pBow->isEnable()) {
+            uModel::Motion* pMot = mpHuman->getMotion(MOT_BLEND1);
+            u32 motNo = pMot->getMotionNo();
+            if (motNo != 0xFFFF) {
+                u32 bank = motNo & 0xFF00;
+                if (bank == 0x400) {
+                    pBow->setDDOMotion(motNo & 0xFF, false, 0, -1.0f, 0.0f, 1.0f);
+                    pBow->setMotionSpeed(MOT_BASE, pMot->getSpeed());
+                    pBow->setMotionFrame(MOT_BASE, pMot->getFrame());
+                }
+            } else {
+                bool mot_set = false;
+                uModel::Motion* pTmpMot = mpHuman->getMotion(MOT_BASE);
+                u32 tmpMotNo = pTmpMot->getMotionNo();
+                if (tmpMotNo != 0xFFFF) {
+                    u32 bank = tmpMotNo & 0xFF00;
+                    if (bank == 0x400) {
+                        pBow->setDDOMotion(tmpMotNo & 0xFF, false, 0, -1.0f, 0.0f, 1.0f);
+                        pBow->setMotionSpeed(MOT_BASE, pTmpMot->getSpeed());
+                        pBow->setMotionFrame(MOT_BASE, pTmpMot->getFrame());
+                        mot_set = true;
+                    }
+                }
+                if (!mot_set) {
+                    pBow->setDDOMotion(0xFFFF, false, 0, -1.0f, 0.0f, 1.0f);
+                }
+            }
+            if (pBow->getMotionList(0) == nullptr) {
+                cResource* pRes = sArchiveManager::getInstance()->createRes("job03", "RES_ID_M0003_BOW_LMT", 1, false);
+                if (pRes != nullptr) {
+                    pBow->setMotionList(static_cast<rMotionList*>(pRes), 0);
+                    pRes->release();
+                }
+            }
+        }
+    }
+    if (mCS14BowStance) {
+        if (mpArrowMod != nullptr && mpHuman->getOcdCtrlPtr()->isOcdActive(nObjCondition::OCD_HUMAN_EXPLOSIVE_ARROW)) {
+            if (mpArrowMod->isDraw() && mpEfcBakuretsu == nullptr) {
+                u32 index = mpHuman->getCustomEffectEpvIndex(nHuman::CUSTOM_SKILL_ID_07);
+                rEffectProvider* pEpv = mpHuman->mpEffectProvider->getResource(static_cast<cpEffectProvider::EPV_TYPE>(index));
+                sEffectExt::EfcParam param;
+                param.setParent(mpArrowMod, -1);
+                mpEfcBakuretsu = static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(pEpv, 1, 0, param, mpHuman);
+                static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(mpHuman->mpMotionSe->getRequest(3), 110, mpHuman, mpArrowMod, -1);
+            }
+        }
+    } else {
+        if (mpArrowMod != nullptr && mpHuman->getOcdCtrlPtr()->isOcdActive(nObjCondition::OCD_HUMAN_EXPLOSIVE_ARROW) && mpHuman->isBowAimUpWait()) {
+            if (mpArrowMod->isDraw() && mpEfcBakuretsu == nullptr) {
+                u32 index = mpHuman->getCustomEffectEpvIndex(nHuman::CUSTOM_SKILL_ID_07);
+                rEffectProvider* pEpv = mpHuman->mpEffectProvider->getResource(static_cast<cpEffectProvider::EPV_TYPE>(index));
+                sEffectExt::EfcParam param;
+                param.setParent(mpArrowMod, -1);
+                mpEfcBakuretsu = static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(pEpv, 1, 0, param, mpHuman);
+                static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(mpHuman->mpMotionSe->getRequest(3), 110, mpHuman, mpArrowMod, -1);
+            } else if (!mpArrowMod->isDraw() && mpEfcBakuretsu != nullptr) {
+                static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mpEfcBakuretsu, 4);
+                mpEfcBakuretsu = nullptr;
+                static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(mpHuman->mpMotionSe->getRequest(3), 111, mpHuman, mpArrowMod, -1);
+            }
+        } else {
+            if (mpEfcBakuretsu != nullptr) {
+                static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mpEfcBakuretsu, 4);
+                mpEfcBakuretsu = nullptr;
+                static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(mpHuman->mpMotionSe->getRequest(3), 111, mpHuman, mpArrowMod, -1);
+            }
+        }
+        if (mpEfcBakuretsu != nullptr) {
+            if (!mpHuman->isBowAim()) {
+                static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mpEfcBakuretsu, 4);
+                mpEfcBakuretsu = nullptr;
+                static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(mpHuman->mpMotionSe->getRequest(3), 111, mpHuman, mpArrowMod, -1);
+            }
+        }
+    }
+    if (mpHuman->getOcdCtrl()->isOcdActive(nObjCondition::OCD_HUMAN_EXPLOSIVE_ARROW)) {
+        bool isRightPallet = false;
+        nHuman::CUSTOM_SKILL_PALLET skillPalletNo = nHuman::CUSTOM_SKILL_PALLET_NONE;
+        if (!mpHuman->getCustomSkillPalletFromSkillID(nHuman::CUSTOM_SKILL_ID_07, skillPalletNo, isRightPallet)) {
+            mpHuman->getOcdCtrl()->reqOcdCure(nObjCondition::OCD_HUMAN_EXPLOSIVE_ARROW);
+        }
+    }
 }
 
 __attribute__((weak)) void cpJob03::after() {
@@ -288,7 +432,7 @@ void cpJob03::updatePtr() {
     }
 }
 
-__attribute__((weak)) void cpJob03::updateEfcHandle() {
+void cpJob03::updateEfcHandle() {
     uLineCtrlUnit* t1 = mpLandEfcUnit;
     cEfcHandle** t2;
     
@@ -333,9 +477,24 @@ __attribute__((weak)) void cpJob03::setupJobData() {
     /* stub */
 }
 
-__attribute__((weak)) void cpJob03::setupJobDataSafeArea() {
-    DDON_STUB("cpJob03::setupJobDataSafeArea")
-    /* stub */
+void cpJob03::setupJobDataSafeArea() {
+    if (mpHuman->getContextInterface().getSJobWork0() != 0) {
+        setIsJustShot(true);
+    }
+    u32 arrowNumMax = mpHuman->getContextInterface().getContextEquip().getArrowNum();
+    if (arrowNumMax == 0) {
+        arrowNumMax = 15;
+    }
+    u32 arrowNum = arrowNumMax;
+    s32 level = 0;
+    s32 param = 0;
+    if (mpHuman->getContextPlayerInfo() != nullptr && mpHuman->getContextPlayerInfo()->checkAbility(nAbility::ABILITY_0029, level, param, 0)) {
+        arrowNum += param;
+    }
+    if (isJustShot()) {
+        arrowNum += 2;
+    }
+    setArrowNum(arrowNum);
 }
 
 void cpJob03::setupCustomData(u32 csId, u32 index) {
@@ -362,16 +521,27 @@ void cpJob03::setupCustomData(u32 csId, u32 index) {
     }
 }
 
-__attribute__((weak)) void cpJob03::callbackCreateShl(uShlBase* pShl) {
-    DDON_STUB("cpJob03::callbackCreateShl")
-    /* stub */
+void cpJob03::callbackCreateShl(uShlBase* pShl) {
+    if (pShl != nullptr) {
+        if (pShl->getDTI() == uShlArrow::DTI) {
+            uShlArrow* pArrow = static_cast<uShlArrow*>(pShl);
+            pArrow->setArrowType(static_cast<nWeapon::ARROW_TYPE>(mShotArrowType));
+            const cShlParamArrow* pParam = pArrow->getShlParam();
+            bool useModel = true;
+            if (pParam != nullptr) {
+                useModel = pParam->useModel;
+            }
+            if (mpArrowMod != nullptr && useModel) {
+                pShl->setModel(mpArrowMod->getModel());
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void cpJob03::makeOcdAttackInfo(cHitInfoAfter* pHitInfo) {
+void cpJob03::makeOcdAttackInfo(cHitInfoAfter* pHitInfo) {
 }
 
 void cpJob03::callbackAttack(cHitInfo* pHitInfo) {
-    // Approximate from the ELF
     uDDOModel* t0 = pHitInfo->mpAtkModel;
     if (t0 == nullptr) {
         return;
@@ -379,7 +549,7 @@ void cpJob03::callbackAttack(cHitInfo* pHitInfo) {
     if (!t0->isMaster()) {
         return;
     }
-    if ((t0->mUnitId & 8u) == 0) {
+    if (!t0->mIsPlayer) {
         return;
     }
     if (pHitInfo->getAttackParam() == nullptr) {
@@ -391,9 +561,19 @@ void cpJob03::callbackAttack(cHitInfo* pHitInfo) {
     nDDOUtility::requestOnTutorialFlg(14);
 }
 
-__attribute__((weak)) void cpJob03::callbackDamageAfter_make(cHitInfoAfter* pHitInfo) {
-    DDON_STUB("cpJob03::callbackDamageAfter_make")
-    /* stub */
+void cpJob03::callbackDamageAfter_make(cHitInfoAfter* pHitInfo) {
+    u32 actNo = mpHuman->mGuardComponent.mpActMgr->getActionNo();
+    if (actNo != 4104 && actNo != 4105) {
+        return;
+    }
+    u32 lv = mpHuman->getCustomSkillLv(nHuman::CUSTOM_SKILL_ID_09);
+    if (lv == 0) {
+        return;
+    }
+    u32 adjustIndex = lv + 28;
+    f32 rate = mpHuman->getJobAdjustParam(adjustIndex) - 1.0f;
+    pHitInfo->mBlowShrinkDmInfo.addShrinkDefenceAdj(static_cast<nObjCollision::SHRINK_DEFENCE_ADJ_TYPE>(0), rate);
+    pHitInfo->mBlowShrinkDmInfo.addBlowDefenceAdj(static_cast<nObjCollision::BLOW_DEFENCE_ADJ_TYPE>(0), rate);
 }
 
 __attribute__((weak)) void cpJob03::makeShlDamageAttackInfo(cHitInfoAfter* pHitInfo) {
@@ -401,9 +581,33 @@ __attribute__((weak)) void cpJob03::makeShlDamageAttackInfo(cHitInfoAfter* pHitI
     /* stub */
 }
 
-__attribute__((weak)) void cpJob03::callbackEquipJob(nCharacterData::EQUIP_SLOT_TYPE category) {
-    DDON_STUB("cpJob03::callbackEquipJob")
-    /* stub */
+void cpJob03::callbackEquipJob(nCharacterData::EQUIP_SLOT_TYPE category) {
+    if (category == nCharacterData::EQUIP_SLOT_WEP_MAIN) {
+        u32 arrowNumMax = mpHuman->getContextInterface().getContextEquip().getArrowNum();
+        if (arrowNumMax == 0) {
+            arrowNumMax = 15;
+        }
+        setArrowNumMax(arrowNumMax);
+        u32 max = arrowNumMax;
+        s32 level = 0;
+        s32 param = 0;
+        if (mpHuman->getContextPlayerInfo() != nullptr && mpHuman->getContextPlayerInfo()->checkAbility(nAbility::ABILITY_0029, level, param, 0)) {
+            max += param;
+        }
+        if (isJustShot()) {
+            max += 2;
+        }
+        u32 arrowNum = getArrowNum();
+        if (arrowNum > max) {
+            arrowNum = max;
+        }
+        if (sArea::getInstance() != nullptr && !static_cast<sAreaExt*>(sArea::getInstance())->isJobActArea()) {
+            if (arrowNum < max) {
+                arrowNum = max;
+            }
+        }
+        setArrowNum(arrowNum);
+    }
 }
 
 void cpJob03::callbackOcdSeal() {
@@ -411,7 +615,7 @@ void cpJob03::callbackOcdSeal() {
 }
 
 void cpJob03::shotArrow(u32 num) {
-    if ((mpHuman->uDDOModel::mUnitId & 1024u) != 0) {
+    if (mpHuman->uDDOModel::mIsHumanEnemy) {
         return;
     }
     if (getArrowNum() >= num) {
@@ -419,19 +623,112 @@ void cpJob03::shotArrow(u32 num) {
     }
 }
 
-__attribute__((weak)) void cpJob03::reloadBegin() {
-    DDON_STUB("cpJob03::reloadBegin")
-    /* stub */
+void cpJob03::reloadBegin() {
+    setIsJustShot(false);
+    mIsReloadCheck = true;
+    mIsReloadEnd = false;
+    mReloadType = 0;
+    mReloadTime = 0.0f;
+    mReloadTimeMax = mpHuman->getJobAdjustParam(6);
+    mActiveReloadTime = mpHuman->getJobAdjustParam(7);
+    mActiveReloadLast = mpHuman->getJobAdjustParam(8);
+    mJustReloadTime = mpHuman->getJobAdjustParam(9);
+    s32 level;
+    s32 param;
+    if (mpHuman->getContextPlayerInfo() != nullptr && mpHuman->getContextPlayerInfo()->checkAbility(nAbility::ABILITY_0030, level, param, 0)) {
+        mActiveReloadLast += static_cast<f32>(param);
+    }
+    level = 0;
+    param = 0;
+    if (mpHuman->getContextPlayerInfo() != nullptr && mpHuman->getContextPlayerInfo()->checkAbility(nAbility::ABILITY_0033, level, param, 0)) {
+        mJustReloadTime += static_cast<f32>(param);
+    }
 }
 
-__attribute__((weak)) void cpJob03::reloadMove() {
-    DDON_STUB("cpJob03::reloadMove")
-    /* stub */
+void cpJob03::reloadMove() {
+    if (!mpHuman->isMaster() || !mIsReloadCheck) {
+        return;
+    }
+    if (mReloadType == RELOAD_TYPE_NONE) {
+        bool padReload = false;
+        if (sInputManager::getInstance()->getInputMode() == 0) {
+            padReload = mpHuman->getInputPtr()->mBtnInfo.trg.touch;
+        }
+        if (mpHuman->checkEnableMenuUIAct() && (mpHuman->getInputPtr()->mBtnInfo.trg.special0 || mpHuman->getInputPtr()->mBtnInfo.trg.special1 || padReload)) {
+            if (isActiveReloadTime()) {
+                if (mpHuman->isMyPlayer()) {
+                    nDDOUtility::requestOnTutorialFlg(60);
+                }
+                s32 level, dummy;
+                if (mpHuman->getContextPlayerInfo() != nullptr && mpHuman->getContextPlayerInfo()->checkAbility(nAbility::ABILITY_0031, level, dummy, 0)) {
+                    mpHuman->requestStaminaUpdate(nHuman::STMN_BANK_JOB, 9, level, false);
+                }
+                rEffectProvider* pEpv = mpHuman->mpEffectProvider->getResource(cpEffectProvider::EPV_TYPE_CATEGORY_COMMON);
+                sEffectExt::EfcParam param;
+                param.setParent(mpHuman, -1);
+                static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(pEpv, 4, 2, param, mpHuman);
+                if (isJustReloadTime()) {
+                    mReloadType = RELOAD_TYPE_JUST;
+                    setIsJustShot(true);
+                    mpHuman->requestOutline(sEffectExt::OUTLINE_CS_JUSTRELOAD);
+                    if (mpHuman->isMyPlayer()) {
+                        static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(mpHuman->mpMotionSe->getRequest(3), 101, mpHuman, mpHuman, -1);
+                    }
+                } else {
+                    mReloadType = RELOAD_TYPE_ACTIVE;
+                    uWeapon* pWpn = mpHuman->mpEquip->getWeapon(cpEquip::WEAPON_MAIN);
+                    if (pWpn != nullptr) {
+                        pWpn->requestOutline(sEffectExt::OUTLINE_CS_JUSTRELOAD);
+                    }
+                    pWpn = mpHuman->mpEquip->getWeapon(cpEquip::WEAPON_MAIN2);
+                    if (pWpn != nullptr) {
+                        pWpn->requestOutline(sEffectExt::OUTLINE_CS_JUSTRELOAD);
+                    }
+                    if (mpHuman->isMyPlayer()) {
+                        static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(mpHuman->mpMotionSe->getRequest(3), 100, mpHuman, mpHuman, -1);
+                    }
+                }
+            } else {
+                mReloadType = RELOAD_TYPE_FAILED;
+                mReloadTimeMax += mpHuman->getJobAdjustParam(10);
+                if (mpHuman->isMyPlayer()) {
+                    static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(mpHuman->mpMotionSe->getRequest(3), 102, mpHuman, mpHuman, -1);
+                }
+            }
+        }
+    }
+    mReloadTime += mpHuman->getDeltaTime();
+    switch (mReloadType) {
+    case RELOAD_TYPE_NONE:
+    case RELOAD_TYPE_FAILED:
+        if (mReloadTime >= mReloadTimeMax) {
+            mIsReloadEnd = true;
+        }
+        break;
+    case RELOAD_TYPE_NORMAL:
+    case RELOAD_TYPE_ACTIVE:
+    case RELOAD_TYPE_JUST:
+        mIsReloadEnd = true;
+        break;
+    }
+    if (mIsReloadEnd) {
+        reloadEnd();
+    }
 }
 
-__attribute__((weak)) void cpJob03::reloadEnd() {
-    DDON_STUB("cpJob03::reloadEnd")
-    /* stub */
+void cpJob03::reloadEnd() {
+    mReloadTime = 0.0f;
+    mIsReloadCheck = false;
+    u32 arrowNum = getArrowNumMax();
+    if (mReloadType == 3) {
+        arrowNum += 2;
+    }
+    s32 level = 0;
+    s32 param = 0;
+    if (mpHuman->getContextPlayerInfo() != nullptr && mpHuman->getContextPlayerInfo()->checkAbility(nAbility::ABILITY_0029, level, param, 0)) {
+        arrowNum += param;
+    }
+    setArrowNum(arrowNum);
 }
 
 void cpJob03::setIsJustShot(bool flag) {
@@ -449,7 +746,7 @@ void cpJob03::changeArrowType() {
     } else {
         uHuman* t0 = mpHuman;
         if (t0->isMaster()) {
-            if ((t0->uDDOModel::mUnitId & 8u) != 0) {
+            if (t0->uDDOModel::mIsPlayer) {
                 sSound* t1 = sSound::getInstance();
                 rSoundRequest* t2 = mpHuman->mpMotionSe->getRequest(3u);
                 static_cast<sSoundExt*>(t1)->requestSeEx(t2, 103u, static_cast<MtObject*>(mpHuman), static_cast<const uCoord*>(mpHuman), -1);
@@ -469,24 +766,126 @@ void cpJob03::changeArrowType() {
     }
 }
 
-__attribute__((weak)) u32 cpJob03::getArrowType(u32 uId) {
-    DDON_STUB("cpJob03::getArrowType")
-    return {};
+u32 cpJob03::getArrowType(u32 uId) {
+    if (uId == 0) {
+        switch (mArrowEquipType) {
+        case 1:
+            uId = mpHuman->getContextInterface().getContextEquip().getEquip(17, 0, true);
+            break;
+        case 2:
+            uId = mpHuman->getContextInterface().getContextEquip().getEquip(18, 0, true);
+            break;
+        }
+    }
+    if (mpHuman->isMaster()) {
+        return convArrowTypeFromId(uId);
+    }
+    return 0;
 }
 
-__attribute__((weak)) void cpJob03::setKeepAdjustSpecialArrow(u32 arrowType) {
-    DDON_STUB("cpJob03::setKeepAdjustSpecialArrow")
-    /* stub */
+void cpJob03::setKeepAdjustSpecialArrow(u32 arrowType) {
+    f32 addValue = 50.0f;
+    switch (arrowType) {
+    case nWeapon::ARROW_TYPE_POISON:
+        addValue = mpHuman->getJobAdjustParam(62);
+        break;
+    case nWeapon::ARROW_TYPE_OIL:
+        addValue = mpHuman->getJobAdjustParam(63);
+        break;
+    case nWeapon::ARROW_TYPE_SLEEP:
+        addValue = mpHuman->getJobAdjustParam(64);
+        break;
+    case nWeapon::ARROW_TYPE_SILENT:
+        addValue = mpHuman->getJobAdjustParam(65);
+        break;
+    case nWeapon::ARROW_TYPE_SLOW:
+        addValue = mpHuman->getJobAdjustParam(66);
+        break;
+    default:
+        break;
+    }
+    s32 level;
+    s32 param;
+    if (mpHuman->getContextPlayerInfo() != nullptr && mpHuman->getContextPlayerInfo()->checkAbility(nAbility::ABILITY_0032, level, param, 0)) {
+        addValue *= static_cast<f32>(param) / 100.0f;
+    }
+    switch (arrowType) {
+    case nWeapon::ARROW_TYPE_POISON:
+        mpHuman->getKeepAtkAdjustPtr()->setOcdAdjust(addValue, 2);
+        break;
+    case nWeapon::ARROW_TYPE_OIL:
+        mpHuman->getKeepAtkAdjustPtr()->setOcdAdjust(addValue, 3);
+        break;
+    case nWeapon::ARROW_TYPE_SLEEP:
+        mpHuman->getKeepAtkAdjustPtr()->setOcdAdjust(addValue, 4);
+        break;
+    case nWeapon::ARROW_TYPE_SILENT:
+        mpHuman->getKeepAtkAdjustPtr()->setOcdAdjust(addValue, 5);
+        break;
+    case nWeapon::ARROW_TYPE_SLOW:
+        mpHuman->getKeepAtkAdjustPtr()->setOcdAdjust(addValue, 6);
+        break;
+    default:
+        break;
+    }
 }
 
-__attribute__((weak)) u32 cpJob03::convArrowTypeFromId(u32 id) {
-    DDON_STUB("cpJob03::convArrowTypeFromId")
-    return {};
+u32 cpJob03::convArrowTypeFromId(u32 id) {
+    switch (id - 9858u) {
+        case 0:
+        {
+            return 1;
+        }
+        case 1:
+        {
+            return 2;
+        }
+        case 2:
+        {
+            return 3;
+        }
+        case 3:
+        {
+            return 4;
+        }
+        case 4:
+        {
+            return 5;
+        }
+        default:
+        {
+            return 0;
+        }
+    }
 }
 
-__attribute__((weak)) u32 cpJob03::getArrowId(u32 arrowType) {
-    DDON_STUB("cpJob03::getArrowId")
-    return {};
+u32 cpJob03::getArrowId(u32 arrowType) {
+    switch (arrowType - 1u) {
+        case 0:
+        {
+            return 9858;
+        }
+        case 1:
+        {
+            return 9859;
+        }
+        case 2:
+        {
+            return 9860;
+        }
+        case 3:
+        {
+            return 9861;
+        }
+        case 4:
+        {
+            return 9862;
+        }
+        default:
+        {
+            return 0;
+        }
+    }
 }
 
 __attribute__((weak)) void cpJob03::useSpecialArrow(u32 useNum) {
@@ -515,9 +914,48 @@ __attribute__((weak)) void cpJob03::calcShotSpline() {
     /* stub */
 }
 
-__attribute__((weak)) void cpJob03::calcTargetLine(const MtVector3& base, MtVector3& target) {
-    DDON_STUB("cpJob03::calcTargetLine")
-    /* stub */
+void cpJob03::calcTargetLine(const MtVector3& base, MtVector3& target) {
+    MtVector3 top, under;
+    sCollision::Param Param(0x7FFFFFFF, 0x3FFFFFFF, nullptr, 0, 10, nullptr, true, 1, 0, true);
+    Param.setCollisionTarget(2, 0x20000101, 1, true);
+    sCollision::TriangleInfo HitInfo;
+    MtLineSegment sg;
+    sg.p0 = base;
+    sg.p1 = target;
+    if (static_cast<sCollisionExt*>(sCollision::getInstance())->findIntersectionEx(sg, false, &HitInfo, Param)) {
+        MtVector3 vec = (target - base).normalizeFast();
+        target = HitInfo.hit_pos - vec * 50.0f;
+        mRangeNow = (HitInfo.hit_pos - base).length();
+    }
+    mShotUpBasePos = mShotUpTopPos = mShotUpUnderPos = target;
+    sg.p0 = sg.p1 = mShotUpBasePos;
+    sg.p1.y -= mpHuman->getJobAdjustParam(21);
+    mShotUpTargetPos = sg.p1;
+    if (static_cast<sCollisionExt*>(sCollision::getInstance())->findIntersectionEx(sg, false, &HitInfo, Param)) {
+        mShotUpTargetPos = HitInfo.hit_pos;
+        mIsLandHit = true;
+    }
+    sg.p0 = sg.p1 = mShotUpTargetPos;
+    sg.p0.y += 10.0f;
+    sg.p1.y += mpHuman->getJobAdjustParam(20);
+    mShotUpShotPos = sg.p1;
+    if (static_cast<sCollisionExt*>(sCollision::getInstance())->findIntersectionEx(sg, false, &HitInfo, Param)) {
+        mShotUpShotPos = HitInfo.hit_pos;
+    } else {
+        MtVector3 tmp = sg.p0;
+        sg.p0 = sg.p1;
+        sg.p1 = tmp;
+        if (static_cast<sCollisionExt*>(sCollision::getInstance())->findIntersectionEx(sg, false, &HitInfo, Param)) {
+            mShotUpShotPos = HitInfo.hit_pos;
+            mShotUpShotPos.y += -30.0f;
+        } else {
+            mShotUpShotPos = sg.p0;
+        }
+    }
+    if (mpHuman->isMyPlayer()) {
+        mShotUpTopPos.y += 1000.0f;
+        mShotUpUnderPos.y -= 1000.0f;
+    }
 }
 
 void cpJob03::callbackCSChange() {
@@ -534,11 +972,6 @@ MtObject* cpJob03::MyDTI::newInstance() const {
 
 const MtDTI& cpJob03::uLineCtrlUnit::getDTI() const {
     return cpJob03::uLineCtrlUnit::DTI;
-}
-
-cpJob03::uLineCtrlUnit::~uLineCtrlUnit() {
-    DDON_STUB("cpJob03::uLineCtrlUnit::~uLineCtrlUnit")
-    /* stub */
 }
 
 void cpJob03::uLineCtrlUnit::kill() {
@@ -562,12 +995,13 @@ inline cpJob03::uLineCtrlUnit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size
 
 cpJob03::uLineCtrlUnit::MyDTI cpJob03::uLineCtrlUnit::DTI("cpJob03::uLineCtrlUnit", &::uDDOModel::DTI, 9504ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cpJob03::uLineCtrlUnit::MyDTI::newInstance() const {
-    DDON_STUB("cpJob03::uLineCtrlUnit::MyDTI::newInstance")
-    return nullptr;
+MtObject* cpJob03::uLineCtrlUnit::MyDTI::newInstance() const {
+    return new (16u) cpJob03::uLineCtrlUnit;
 }
 
 template nDDOUtility::cRNSplineBase::stSplineData* nDDOUtility::cRNSpline<8>::getNodePtr();
+
+template void nDDOUtility::cRNSpline<8>::addNode(const MtVector3&);
 
 template nDDOUtility::cRNSpline<8>::~cRNSpline();
 

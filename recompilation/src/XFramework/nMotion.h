@@ -537,3 +537,8 @@ namespace nMotion {
     template <typename T> f32 getFrame_KEY(const void* pkey);
 
 }  // namespace nMotion
+
+template <typename T>
+f32 nMotion::getFrame_KEY(const void* pkey) {
+    return static_cast<f32>(static_cast<const T*>(pkey)->frame);
+}

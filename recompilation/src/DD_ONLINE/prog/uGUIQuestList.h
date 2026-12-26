@@ -766,6 +766,59 @@ inline uGUIQuestList::cDetailInfo::cDetailInfo() : uGUIBase::cScrollListInfoBase
 #include "../../MT/MtMemoryAllocator.h"
 #include "uGUIPopDetail01.h"
 
+inline const nQuest::cGUIListData* uGUIQuestList::getIndexData() {
+    cListInfo* pInfo = getListInfo();
+    return pInfo != nullptr ? pInfo->mpData : nullptr;
+}
+
+inline uGUIQuestList::cListInfo* uGUIQuestList::getListInfo(u32 index) {
+    return static_cast<cListInfo*>(mList.mListCtrl.getInfo(index));
+}
+
+inline uGUIQuestList::cListInfo* uGUIQuestList::getListInfo() {
+    return getListInfo(mList.mListCtrl.getListPos());
+}
+
+inline MT_CTSTR uGUIQuestList::getMsg(u32 index) {
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, index);
+}
+
+inline u32 uGUIQuestList::getSelectInfoFlowId() {
+    return mpTabCtrl != nullptr && mpTabCtrl->getCurrentPos() == TAB_REWARD ? FLOW_REWARD : FLOW_DETAIL;
+}
+
+inline bool uGUIQuestList::isWaitOrderQuest() {
+    cListInfo* pInfo = getListInfo();
+    if (pInfo != nullptr) {
+        return pInfo->mIsWaitOrder;
+    }
+    return false;
+}
+
+inline void uGUIQuestList::setDispDetail(u32 itemId) {
+    if (mpPopDetail != nullptr) {
+        rItemList::rItemParam* pParam = sItemManager::getInstance()->getItemParam(itemId);
+        if (pParam != nullptr) {
+            mpPopDetail->setItemParam(nullptr, pParam, nCharacterData::EQUIP_SLOT_TYPE_START);
+        }
+        mDrawItemId = itemId;
+    }
+}
+
+inline void uGUIQuestList::setInputEvent(u32 event_id) {
+    uGUIBase::setInputEvent(event_id);
+}
+
+inline void uGUIQuestList::setInstAddPosY(cGUIInstNull* pInst, f32 add) {
+    if (pInst != nullptr) {
+        pInst->setPositionY(pInst->getPositionY() + add);
+    }
+}
+
+inline void uGUIQuestList::setListCursorPos(uGUIQuestList::cListInfo* pInfo, bool isImmediate) {
+    mList.mCursor.setPosTargetY(pInfo->mBottomPos - static_cast<f32>(mList.mListHeight), isImmediate);
+}
+
 inline MtAllocator* uGUIQuestList::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIQuestList::DTI);
 }

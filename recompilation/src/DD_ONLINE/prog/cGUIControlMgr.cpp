@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "cGUIControlMgr.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -10,6 +11,9 @@
 #include "cControl.h"
 #include "cUIObject.h"
 #include "nGUIExt.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "uGUIBase.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
@@ -154,7 +158,6 @@ u32 cGUIControlMgr::addChildControl(u32 ParentMgrId, s32 MovePos, s32 TopOfs, cG
 }
 
 u32 cGUIControlMgr::addChildControl(u32 ParentMgrId, s32 MovePos, s32 TopOfs, uGUIBase::cScrollList* pScrollList, u32 MgrId) {
-    // Approximate from the ELF
     if (ParentMgrId <= 15u) {
         if (mControl[ParentMgrId].mpScrollList != nullptr) {
             if (mControl[ParentMgrId].mpScrollList->getCtrl() != nullptr) {
@@ -300,38 +303,157 @@ void cGUIControlMgr::addMouseTouchListLight(u32 MgrId, cGUIInstance* pInst, cGUI
     }
 }
 
-__attribute__((weak)) void cGUIControlMgr::setEventCancelCommon(u32 MgrId) {
-    DDON_STUB("cGUIControlMgr::setEventCancelCommon")
-    /* stub */
+void cGUIControlMgr::setEventCancelCommon(u32 MgrId) {
+    if (mpParent == nullptr) {
+        return;
+    }
+    if (MgrId <= 15u) {
+        if (mControl[MgrId].mpScrollList != nullptr) {
+            uGUIBase::cVerticalList* t0 = mControl[MgrId].mpScrollList->getCtrl();
+            if (t0 != nullptr) {
+                t0->messageEvent[5] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIBase::evCtrlControlMgrCancel);
+                t0->mpMessageEventData[5] = static_cast<void*>(&mControl[MgrId]);
+                t0->mAutoDispatch = true;
+            }
+        } else {
+            cControl* t1 = mControl[MgrId].mpCtrl;
+            if (t1 != nullptr) {
+                t1->messageEvent[5] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIBase::evCtrlControlMgrCancel);
+                t1->mpMessageEventData[5] = static_cast<void*>(&mControl[MgrId]);
+                t1->mAutoDispatch = true;
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void cGUIControlMgr::setEventStartCommon(u32 MgrId) {
-    DDON_STUB("cGUIControlMgr::setEventStartCommon")
-    /* stub */
+void cGUIControlMgr::setEventStartCommon(u32 MgrId) {
+    if (mpParent == nullptr) {
+        return;
+    }
+    if (MgrId <= 15u) {
+        if (mControl[MgrId].mpScrollList != nullptr) {
+            uGUIBase::cVerticalList* t0 = mControl[MgrId].mpScrollList->getCtrl();
+            if (t0 != nullptr) {
+                t0->messageEvent[8] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIBase::evCtrlControlMgrStart);
+                t0->mpMessageEventData[8] = static_cast<void*>(&mControl[MgrId]);
+                t0->mAutoDispatch = true;
+            }
+        } else {
+            cControl* t1 = mControl[MgrId].mpCtrl;
+            if (t1 != nullptr) {
+                t1->messageEvent[8] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIBase::evCtrlControlMgrStart);
+                t1->mpMessageEventData[8] = static_cast<void*>(&mControl[MgrId]);
+                t1->mAutoDispatch = true;
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void cGUIControlMgr::setEventDecideCommon(u32 MgrId) {
-    DDON_STUB("cGUIControlMgr::setEventDecideCommon")
-    /* stub */
+void cGUIControlMgr::setEventDecideCommon(u32 MgrId) {
+    if (mpParent == nullptr) {
+        return;
+    }
+    if (MgrId <= 15u) {
+        if (mControl[MgrId].mpScrollList != nullptr) {
+            uGUIBase::cVerticalList* t0 = mControl[MgrId].mpScrollList->getCtrl();
+            if (t0 != nullptr) {
+                t0->messageEvent[4] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIBase::evCtrlControlMgrDecide);
+                t0->mpMessageEventData[4] = static_cast<void*>(&mControl[MgrId]);
+                t0->mAutoDispatch = true;
+            }
+        } else {
+            cControl* t1 = mControl[MgrId].mpCtrl;
+            if (t1 != nullptr) {
+                t1->messageEvent[4] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIBase::evCtrlControlMgrDecide);
+                t1->mpMessageEventData[4] = static_cast<void*>(&mControl[MgrId]);
+                t1->mAutoDispatch = true;
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void cGUIControlMgr::setEventTabCommon(u32 MgrId) {
-    DDON_STUB("cGUIControlMgr::setEventTabCommon")
-    /* stub */
+void cGUIControlMgr::setEventTabCommon(u32 MgrId) {
+    if (mpParent == nullptr) {
+        return;
+    }
+    if (MgrId <= 15u) {
+        if (mControl[MgrId].mpScrollList != nullptr) {
+            uGUIBase::cVerticalList* t0 = mControl[MgrId].mpScrollList->getCtrl();
+            if (t0 != nullptr) {
+                t0->messageEvent[12] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIBase::evCtrlControlMgrTabMove);
+                t0->mpMessageEventData[12] = static_cast<void*>(&mControl[MgrId]);
+                t0->messageEvent[13] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIBase::evCtrlControlMgrTabMove);
+                t0->mpMessageEventData[13] = static_cast<void*>(&mControl[MgrId]);
+                t0->mAutoDispatch = true;
+            }
+        } else {
+            cControl* t1 = mControl[MgrId].mpCtrl;
+            if (t1 != nullptr) {
+                t1->messageEvent[12] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIBase::evCtrlControlMgrTabMove);
+                t1->mpMessageEventData[12] = static_cast<void*>(&mControl[MgrId]);
+                t1->messageEvent[13] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIBase::evCtrlControlMgrTabMove);
+                t1->mpMessageEventData[13] = static_cast<void*>(&mControl[MgrId]);
+                t1->mAutoDispatch = true;
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void cGUIControlMgr::setEventVListCommon(u32 MgrId) {
-    DDON_STUB("cGUIControlMgr::setEventVListCommon")
-    /* stub */
+void cGUIControlMgr::setEventVListCommon(u32 MgrId) {
+    if (mpParent == nullptr) {
+        return;
+    }
+    if (MgrId <= 15u) {
+        if (mControl[MgrId].mpScrollList != nullptr) {
+            uGUIBase::cVerticalList* t0 = mControl[MgrId].mpScrollList->getCtrl();
+            if (t0 != nullptr) {
+                t0->messageEvent[0] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIBase::evCtrlControlMgrVListMove);
+                t0->mpMessageEventData[0] = static_cast<void*>(&mControl[MgrId]);
+                t0->messageEvent[1] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIBase::evCtrlControlMgrVListMove);
+                t0->mpMessageEventData[1] = static_cast<void*>(&mControl[MgrId]);
+                t0->mAutoDispatch = true;
+            }
+        } else {
+            cControl* t1 = mControl[MgrId].mpCtrl;
+            if (t1 != nullptr) {
+                t1->messageEvent[0] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIBase::evCtrlControlMgrVListMove);
+                t1->mpMessageEventData[0] = static_cast<void*>(&mControl[MgrId]);
+                t1->messageEvent[1] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIBase::evCtrlControlMgrVListMove);
+                t1->mpMessageEventData[1] = static_cast<void*>(&mControl[MgrId]);
+                t1->mAutoDispatch = true;
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void cGUIControlMgr::setEventHListCommon(u32 MgrId) {
-    DDON_STUB("cGUIControlMgr::setEventHListCommon")
-    /* stub */
+void cGUIControlMgr::setEventHListCommon(u32 MgrId) {
+    if (mpParent == nullptr) {
+        return;
+    }
+    if (MgrId <= 15u) {
+        if (mControl[MgrId].mpScrollList != nullptr) {
+            uGUIBase::cVerticalList* t0 = mControl[MgrId].mpScrollList->getCtrl();
+            if (t0 != nullptr) {
+                t0->messageEvent[2] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIBase::evCtrlControlMgrHListMove);
+                t0->mpMessageEventData[2] = static_cast<void*>(&mControl[MgrId]);
+                t0->messageEvent[3] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIBase::evCtrlControlMgrHListMove);
+                t0->mpMessageEventData[3] = static_cast<void*>(&mControl[MgrId]);
+                t0->mAutoDispatch = true;
+            }
+        } else {
+            cControl* t1 = mControl[MgrId].mpCtrl;
+            if (t1 != nullptr) {
+                t1->messageEvent[2] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIBase::evCtrlControlMgrHListMove);
+                t1->mpMessageEventData[2] = static_cast<void*>(&mControl[MgrId]);
+                t1->messageEvent[3] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIBase::evCtrlControlMgrHListMove);
+                t1->mpMessageEventData[3] = static_cast<void*>(&mControl[MgrId]);
+                t1->mAutoDispatch = true;
+            }
+        }
+    }
 }
 
 void cGUIControlMgr::setCategoryFocus(u32 CategoryId, bool IsActive) {
-    // Approximate from the ELF
     for (u32 idx = 0;;) {
         if (mControl[idx].mCategoryId == CategoryId) {
             mControl[idx].mIsActive = IsActive;
@@ -364,7 +486,6 @@ void cGUIControlMgr::offAllFocus() {
 }
 
 void cGUIControlMgr::setFocus(u32 MgrId, bool IsActive) {
-    // Approximate from the ELF
     if (MgrId <= 15u) {
         mControl[MgrId].mIsActive = IsActive;
     }
@@ -385,23 +506,33 @@ __attribute__((weak)) bool cGUIControlMgr::enablePadControls(u32 MgrId) {
     return {};
 }
 
-__attribute__((weak)) void cGUIControlMgr::disablePadControls(u32 CategoryId) {
-    DDON_STUB("cGUIControlMgr::disablePadControls")
-    /* stub */
+void cGUIControlMgr::disablePadControls(u32 CategoryId) {
+    for (u32 idx = 0; idx < 16u; ++idx) {
+        if (mControl[idx].mCategoryId == CategoryId) {
+            if (getControl(idx) != nullptr) {
+                getControl(idx)->orCtrlF(8u);
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void cGUIControlMgr::enablePadControl(u32 MgrId) {
-    DDON_STUB("cGUIControlMgr::enablePadControl")
-    /* stub */
+void cGUIControlMgr::enablePadControl(u32 MgrId) {
+    if (MgrId < 16 && mControl[MgrId].mItemNum != 0) {
+        if (getControl(MgrId) != nullptr) {
+            getControl(MgrId)->clrCtrlF(cControl::CTRLF_DISABLEKEY);
+        }
+    }
 }
 
-__attribute__((weak)) void cGUIControlMgr::disablePadControl(u32 MgrId) {
-    DDON_STUB("cGUIControlMgr::disablePadControl")
-    /* stub */
+void cGUIControlMgr::disablePadControl(u32 MgrId) {
+    if (MgrId < 16 && mControl[MgrId].mItemNum != 0) {
+        if (getControl(MgrId) != nullptr) {
+            getControl(MgrId)->orCtrlF(cControl::CTRLF_DISABLEKEY);
+        }
+    }
 }
 
 bool cGUIControlMgr::isEnablePadControl(u32 MgrId) {
-    // Approximate from the ELF
     if (MgrId <= 15u) {
         if (mControl[MgrId].mpScrollList != nullptr) {
             if (mControl[MgrId].mpScrollList->getCtrl() != nullptr) {
@@ -417,7 +548,6 @@ bool cGUIControlMgr::isEnablePadControl(u32 MgrId) {
 }
 
 s32 cGUIControlMgr::getCurrentPos(u32 MgrId) const {
-    // Approximate from the ELF
     if (MgrId <= 15u) {
         if (mControl[MgrId].mpScrollList != nullptr) {
             if (mControl[MgrId].mpScrollList->getCtrl() != nullptr) {
@@ -433,7 +563,6 @@ s32 cGUIControlMgr::getCurrentPos(u32 MgrId) const {
 }
 
 s32 cGUIControlMgr::getOldPos(u32 MgrId) const {
-    // Approximate from the ELF
     if (MgrId <= 15u) {
         if (mControl[MgrId].mpScrollList != nullptr) {
             if (mControl[MgrId].mpScrollList->getCtrl() != nullptr) {
@@ -460,14 +589,54 @@ void cGUIControlMgr::setCurrentPos(u32 MgrId, s32 Pos) {
     }
 }
 
-__attribute__((weak)) s32 cGUIControlMgr::getCurrentChildPos(u32 ParentMgrId) const {
-    DDON_STUB("cGUIControlMgr::getCurrentChildPos")
-    return {};
+s32 cGUIControlMgr::getCurrentChildPos(u32 ParentMgrId) const {
+    if (ParentMgrId <= 15u) {
+        if (mControl[ParentMgrId].mpCtrl == nullptr) {
+            return 0;
+        } else {
+            s32 pos = mControl[ParentMgrId].mpCtrl->getCurrentPos();
+            u32 idx = 0;
+            cControl* v1_1;
+            for (;;) {
+                if (mControl[idx].mParentMgrId == ParentMgrId) {
+                    if (mControl[idx].mMovePos == pos) {
+                        if (mControl[idx].mpScrollList != nullptr) {
+                            v1_1 = mControl[idx].mpScrollList->getCtrl();
+                        } else {
+                            v1_1 = mControl[idx].mpCtrl;
+                        }
+                        break;
+                    }
+                }
+                if ((idx + 1u) <= 15u) {
+                    idx = idx + 1u;
+                } else {
+                    goto region_d60fb;
+                }
+            }
+            if (v1_1 != nullptr) {
+                return v1_1->getCurrentPos();
+            } else {
+                return 0;
+            }
+            region_d60fb:;
+            return 0;
+        }
+    } else {
+        return 0;
+    }
 }
 
-__attribute__((weak)) void cGUIControlMgr::resetItemNum(u32 MgrId, u32 ItemNum, u32 ResetPos) {
-    DDON_STUB("cGUIControlMgr::resetItemNum")
-    /* stub */
+void cGUIControlMgr::resetItemNum(u32 MgrId, u32 ItemNum, u32 ResetPos) {
+    cControl* pCtrl = this->getControl(MgrId);
+    if (pCtrl != nullptr) {
+        this->mControl[MgrId].mItemNum = ItemNum;
+        s32 num = ItemNum != 0u ? ItemNum : 1;
+        pCtrl->resetItemNum(num, nullptr, 0);
+        if (ResetPos < static_cast<u32>(num)) {
+            pCtrl->setCurrentPos(ResetPos, 0u);
+        }
+    }
 }
 
 void cGUIControlMgr::setMovePos(u32 MgrId, s32 movePos) {
@@ -479,8 +648,17 @@ void cGUIControlMgr::setMovePos(u32 MgrId, s32 movePos) {
 }
 
 cGUIControlMgr::cGUIControlMgr() {
-    DDON_STUB("cGUIControlMgr::cGUIControlMgr")
-    /* stub */
+    mpParent = nullptr;
+    mIsPrioritizeEarlyEvent = true;
+    mIsChildPosTransfar = true;
+    mControlNum = 0;
+    for (u32 i = 0; i < 16; ++i) {
+        mControl[i].mIsRegist = false;
+        mControl[i].mpMsgEventFunc = nullptr;
+        mControl[i].mpCtrl = nullptr;
+        mControl[i].mType = static_cast<cGUIControlMgr::CONTROL_TYPE>(0);
+        mControl[i].mpScrollList = nullptr;
+    }
 }
 
 cGUIControlMgr::~cGUIControlMgr() {
@@ -491,9 +669,29 @@ __attribute__((weak)) u32 cGUIControlMgr::addControl(cGUIControlMgr::CONTROL_TYP
     return {};
 }
 
-__attribute__((weak)) u32 cGUIControlMgr::addControl(cGUIControlMgr::CONTROL_KIND Kind, u32 MgrId, u32 CategoryId, u32 ItemNum, u32 InitPos, cGUIControlMgr::MOVE_PRIO MovePrio) {
-    DDON_STUB("cGUIControlMgr::addControl")
-    return {};
+u32 cGUIControlMgr::addControl(cGUIControlMgr::CONTROL_KIND Kind, u32 MgrId, u32 CategoryId, u32 ItemNum, u32 InitPos, cGUIControlMgr::MOVE_PRIO MovePrio) {
+    MgrId = addControl(mCTKindTable[Kind], MgrId, CategoryId, ItemNum, InitPos, MovePrio);
+    if (getControl(MgrId) != nullptr) {
+        switch (Kind) {
+        case KIND_TAB: {
+            uGUIBase::cHorizontalList* pctrl = static_cast<uGUIBase::cHorizontalList*>(mControl[MgrId].mpCtrl);
+            pctrl->setTabType(true);
+            pctrl->setUsePresetSE(true);
+            break;
+        }
+        case KIND_VLIST:
+            mControl[MgrId].mpCtrl->setUsePresetSE(true);
+            break;
+        case KIND_HLIST:
+            mControl[MgrId].mpCtrl->setUsePresetSE(true);
+            break;
+        case KIND_SCROLLLIST:
+            break;
+        default:
+            return 0xff;
+        }
+    }
+    return MgrId;
 }
 
 u32 cGUIControlMgr::addControl(uGUIBase::cScrollList* pScrollList, u32 MgrId, u32 CategoryId, cGUIControlMgr::MOVE_PRIO MovePrio) {
@@ -612,8 +810,7 @@ inline cGUIControlMgr::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 
 cGUIControlMgr::MyDTI cGUIControlMgr::DTI("cGUIControlMgr", &::cUIObject::DTI, 1200ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cGUIControlMgr::MyDTI::newInstance() const {
-    DDON_STUB("cGUIControlMgr::MyDTI::newInstance")
-    return nullptr;
+MtObject* cGUIControlMgr::MyDTI::newInstance() const {
+    return new (16u) cGUIControlMgr;
 }
 

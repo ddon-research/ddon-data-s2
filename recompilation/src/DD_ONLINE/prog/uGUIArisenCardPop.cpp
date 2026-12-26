@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIArisenCardPop.h"
 #include "Protocol/PacketData/Achievement.h"
 #include "Protocol/PacketData/Common.h"
@@ -19,6 +20,9 @@
 #include "cNetGameServer.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rAchievement.h"
 #include "rArchiveListArray.h"
 #include "rCharacterEdit.h"
@@ -44,8 +48,7 @@ void* uGUIArisenCardPop::operator new(size_t sz, u32 align) {
     return uGUIArisenCardPop::getAllocator()->memAlloc(sz, align, uGUIArisenCardPop::DTI.getID());
 }
 
-__attribute__((noinline)) uGUIArisenCardPop::~uGUIArisenCardPop() {
-    // Approximate from the ELF
+uGUIArisenCardPop::~uGUIArisenCardPop() {
     if (mpGUIRes != nullptr) {
         mpGUIRes->release();
         mpGUIRes = nullptr;
@@ -120,7 +123,6 @@ void uGUIArisenCardPop::updatePtr() {
 }
 
 void uGUIArisenCardPop::setup() {
-    // Approximate from the ELF
     this->uGUIBase::setup();
     bool t2 = mIsEndLoadResource;
     if (!t2) {
@@ -334,7 +336,7 @@ __attribute__((weak)) void uGUIArisenCardPop::moveEvent() {
     /* stub */
 }
 
-__attribute__((weak)) bool uGUIArisenCardPop::moveInputSlider() {
+bool uGUIArisenCardPop::moveInputSlider() {
     if (mIsSliderMode) {
         if (mpSliderCtrl != nullptr) {
             if (mInputEventId == 0) {
@@ -367,8 +369,7 @@ void uGUIArisenCardPop::updateWaitInit() {
     updateWait();
 }
 
-__attribute__((weak)) void uGUIArisenCardPop::updateWait() {
-    // Approximate from the ELF
+void uGUIArisenCardPop::updateWait() {
     mClose.uGUIBase::cReferenceUICloseBtn::update();
     if (mIsSliderMode) {
         if (mpSliderCtrl != nullptr) {
@@ -487,9 +488,59 @@ __attribute__((weak)) void uGUIArisenCardPop::initAchieve() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIArisenCardPop::initAchieveList() {
-    DDON_STUB("uGUIArisenCardPop::initAchieveList")
-    /* stub */
+void uGUIArisenCardPop::initAchieveList() {
+    mScrollList.clearInfo();
+    for (u32 idx = 0; idx < LIST_MAX; idx++) {
+        if (mDispList[idx].mpText != nullptr) {
+            setObjectMessage(mDispList[idx].mpText, "", 0, false);
+        }
+    }
+    f32 posy = mListBasePosY;
+    f32 ofsy = mListOfsY;
+    const nUserSession::CPacket_S2C_ACHIEVEMENT_GET_PROGRESS_LIST_RES* pdata = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getAchievementGetProgressListPacket();
+    const MtTypedArray<CDataAchievementProgress>& list = pdata->AchievementProgressList();
+    u32 len = list.length();
+    u32 num = 0;
+    for (u32 idx = 0; idx < len; idx++) {
+        const CDataAchievementProgress* pList = list[idx];
+        if (pList == nullptr) {
+            continue;
+        }
+        const cAchievementData* pinfo = static_cast<sGUIExt*>(sGUI::getInstance())->getAchievementData(pList->m_AchieveIdenfier.m_unUid);
+        if (pinfo == nullptr) {
+            continue;
+        }
+        if (pinfo->mCategory != mScrollMenu.getCurrentPos() + 1) {
+            continue;
+        }
+        if (pinfo->mTargetNum > pList->m_unCurrentNum) {
+            continue;
+        }
+        cScrollListInfo* plist = new (16u) cScrollListInfo(posy, posy + ofsy, idx, pList->m_AchieveIdenfier.m_unUid);
+        mScrollList.addInfo(plist);
+        posy += ofsy;
+        num++;
+    }
+    if (mScrollMenu.getCurrentPos() == 4) {
+        cScrollListInfo* plist = new (16u) cScrollListInfo(posy, posy + ofsy, len, -1);
+        mScrollList.addInfo(plist);
+        num++;
+    }
+    mListNum = num;
+    f32 sizeh = 100.0f;
+    cGUIObjPolygon* ppoly = nullptr;
+    getCastObject(ppoly, 95, 4);
+    if (ppoly != nullptr) {
+        sizeh = ppoly->getSize().y;
+    }
+    mScrollList.setupList(sizeh, sizeh, 0.0f, sizeh, 0, 0.0f, true);
+    if (mScrollList.getCtrl() != nullptr) {
+        mScrollList.getCtrl()->setMessageEvent(&uGUIArisenCardPop::evCtrlCancelSub, nGUIExt::TRG_CANCEL, nullptr);
+        mScrollList.getCtrl()->setMessageEvent(&uGUIArisenCardPop::evCtrlDecideSub, nGUIExt::TRG_DECIDE, nullptr);
+        mScrollList.getCtrl()->setPresetSE(5, 5);
+        mScrollList.getCtrl()->setPresetSE(4, 4);
+    }
+    initListFocus();
 }
 
 __attribute__((weak)) void uGUIArisenCardPop::initEmotion() {
@@ -502,14 +553,38 @@ __attribute__((weak)) void uGUIArisenCardPop::initEmotionFrame() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIArisenCardPop::initEmotionList() {
-    DDON_STUB("uGUIArisenCardPop::initEmotionList")
-    /* stub */
+void uGUIArisenCardPop::initEmotionList() {
+    mScrollList.clearInfo();
+    for (u32 idx = 0; idx < LIST_MAX; idx++) {
+        if (mDispList[idx].mpText != nullptr) {
+            setObjectMessage(mDispList[idx].mpText, "", 0, false);
+        }
+    }
+    f32 posy = mListBasePosY;
+    f32 ofsy = mListOfsY;
+    mListNum = static_cast<sGUIExt*>(sGUI::getInstance())->getProfileEmotionCtgrMsgNum(mCategoryNo);
+    for (u32 idx = 0; idx < mListNum; idx++) {
+        cScrollListInfo* pinfo = new (16u) cScrollListInfo(posy, posy + ofsy, idx, 0);
+        mScrollList.addInfo(pinfo);
+        posy += ofsy;
+    }
+    f32 sizeh = 100.0f;
+    cGUIObjPolygon* ppoly = nullptr;
+    getCastObject(ppoly, 95, 4);
+    if (ppoly != nullptr) {
+        sizeh = ppoly->getSize().y;
+    }
+    mScrollList.setupList(sizeh, sizeh, 0.0f, sizeh, 0, 0.0f, true);
+    if (mScrollList.getCtrl() != nullptr) {
+        mScrollList.getCtrl()->setMessageEvent(&uGUIArisenCardPop::evCtrlCancelSub, nGUIExt::TRG_CANCEL, nullptr);
+        mScrollList.getCtrl()->setMessageEvent(&uGUIArisenCardPop::evCtrlDecideSub, nGUIExt::TRG_DECIDE, nullptr);
+        mScrollList.getCtrl()->setPresetSE(5, 5);
+        mScrollList.getCtrl()->setPresetSE(4, 4);
+    }
+    initListFocus();
 }
 
 void uGUIArisenCardPop::updateBGDisp(uGUIBase::cScrollListItemBase* pDispItem, uGUIBase::cScrollListInfoBase* pListItem, u32 Index) {
-    // Approximate from the ELF
-    s32 j0;
     if (pDispItem == nullptr) {
         return;
     }
@@ -519,12 +594,13 @@ void uGUIArisenCardPop::updateBGDisp(uGUIBase::cScrollListItemBase* pDispItem, u
         pinst->setVisible(true);
         pinst->setPositionY(mListBasePosY + (mListOfsY * static_cast<float>(Index)));
         if (mScrollBG.mpVCtrl != nullptr) {
-            j0 = mScrollBG.mpVCtrl->getCurrentPos();
+            if (mScrollBG.mpVCtrl->getCurrentPos() == static_cast<int>(Index)) {
+                pinst->setSequenceId(4u);
+            }
         } else {
-            j0 = 0;
-        }
-        if (Index == static_cast<unsigned int>(j0)) {
-            pinst->setSequenceId(4u);
+            if (Index == 0) {
+                pinst->setSequenceId(4u);
+            }
         }
     }
     const nUserSession::CPacket_S2C_GET_AVAILABLE_BACKGROUND_LIST_RES* pdata = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getArisenCardBGListPacket();
@@ -551,20 +627,19 @@ void uGUIArisenCardPop::updateBGHide(uGUIBase::cScrollListItemBase* pDispItem) {
 }
 
 void uGUIArisenCardPop::updateAchieveMenuDisp(uGUIBase::cScrollListItemBase* pDispItem, uGUIBase::cScrollListInfoBase* pListItem, u32 Index) {
-    // Approximate from the ELF
-    s32 j0;
     cGUIInstAnimation* pinst = static_cast<cGUIInstAnimation*>(pDispItem->mpInstPointerTarget);
     if (pinst != nullptr) {
         pinst->setExecute(true);
         pinst->setVisible(true);
         pinst->setPositionY(mMenuBasePosY + (mMenuOfsY * static_cast<float>(Index)));
         if (mScrollMenu.mpVCtrl != nullptr) {
-            j0 = mScrollMenu.mpVCtrl->getCurrentPos();
+            if (mScrollMenu.mpVCtrl->getCurrentPos() == static_cast<int>(Index)) {
+                pinst->setSequenceId(4u);
+            }
         } else {
-            j0 = 0;
-        }
-        if (Index == static_cast<unsigned int>(j0)) {
-            pinst->setSequenceId(4u);
+            if (Index == 0) {
+                pinst->setSequenceId(4u);
+            }
         }
     }
     cScrollDispList* pdisp = static_cast<cScrollDispList*>(pDispItem);
@@ -584,20 +659,19 @@ void uGUIArisenCardPop::updateAchieveMenuHide(uGUIBase::cScrollListItemBase* pDi
 }
 
 void uGUIArisenCardPop::updateAchieveDisp(uGUIBase::cScrollListItemBase* pDispItem, uGUIBase::cScrollListInfoBase* pListItem, u32 Index) {
-    // Approximate from the ELF
-    s32 j0;
     cGUIInstAnimation* pinst = static_cast<cGUIInstAnimation*>(pDispItem->mpInstPointerTarget);
     if (pinst != nullptr) {
         pinst->setExecute(true);
         pinst->setVisible(true);
         pinst->setPositionY(mListBasePosY + (mListOfsY * static_cast<float>(Index)));
         if (mScrollList.mpVCtrl != nullptr) {
-            j0 = mScrollList.mpVCtrl->getCurrentPos();
+            if (mScrollList.mpVCtrl->getCurrentPos() == static_cast<int>(Index)) {
+                pinst->setSequenceId(4u);
+            }
         } else {
-            j0 = 0;
-        }
-        if (Index == static_cast<unsigned int>(j0)) {
-            pinst->setSequenceId(4u);
+            if (Index == 0) {
+                pinst->setSequenceId(4u);
+            }
         }
     }
     cScrollDispList* pdisp = static_cast<cScrollDispList*>(pDispItem);
@@ -626,20 +700,19 @@ void uGUIArisenCardPop::updateAchieveHide(uGUIBase::cScrollListItemBase* pDispIt
 }
 
 void uGUIArisenCardPop::updateEmotionMenuDisp(uGUIBase::cScrollListItemBase* pDispItem, uGUIBase::cScrollListInfoBase* pListItem, u32 Index) {
-    // Approximate from the ELF
-    s32 j0;
     cGUIInstAnimation* pinst = static_cast<cGUIInstAnimation*>(pDispItem->mpInstPointerTarget);
     if (pinst != nullptr) {
         pinst->setExecute(true);
         pinst->setVisible(true);
         pinst->setPositionY(mMenuBasePosY + (mMenuOfsY * static_cast<float>(Index)));
         if (mScrollMenu.mpVCtrl != nullptr) {
-            j0 = mScrollMenu.mpVCtrl->getCurrentPos();
+            if (mScrollMenu.mpVCtrl->getCurrentPos() == static_cast<int>(Index)) {
+                pinst->setSequenceId(4u);
+            }
         } else {
-            j0 = 0;
-        }
-        if (Index == static_cast<unsigned int>(j0)) {
-            pinst->setSequenceId(4u);
+            if (Index == 0) {
+                pinst->setSequenceId(4u);
+            }
         }
     }
     cScrollDispList* pdisp = static_cast<cScrollDispList*>(pDispItem);
@@ -659,20 +732,19 @@ void uGUIArisenCardPop::updateEmotionMenuHide(uGUIBase::cScrollListItemBase* pDi
 }
 
 void uGUIArisenCardPop::updateEmotionDisp(uGUIBase::cScrollListItemBase* pDispItem, uGUIBase::cScrollListInfoBase* pListItem, u32 Index) {
-    // Approximate from the ELF
-    s32 j0;
     cGUIInstAnimation* pinst = static_cast<cGUIInstAnimation*>(pDispItem->mpInstPointerTarget);
     if (pinst != nullptr) {
         pinst->setExecute(true);
         pinst->setVisible(true);
         pinst->setPositionY(mListBasePosY + (mListOfsY * static_cast<float>(Index)));
         if (mScrollList.mpVCtrl != nullptr) {
-            j0 = mScrollList.mpVCtrl->getCurrentPos();
+            if (mScrollList.mpVCtrl->getCurrentPos() == static_cast<int>(Index)) {
+                pinst->setSequenceId(4u);
+            }
         } else {
-            j0 = 0;
-        }
-        if (Index == static_cast<unsigned int>(j0)) {
-            pinst->setSequenceId(4u);
+            if (Index == 0) {
+                pinst->setSequenceId(4u);
+            }
         }
     }
     cScrollDispList* pdisp = static_cast<cScrollDispList*>(pDispItem);
@@ -719,9 +791,35 @@ bool uGUIArisenCardPop::requestBGServer() {
     return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getAvailableBackgroundList();
 }
 
-__attribute__((weak)) void uGUIArisenCardPop::callbackBGServer() {
-    DDON_STUB("uGUIArisenCardPop::callbackBGServer")
-    /* stub */
+void uGUIArisenCardPop::callbackBGServer() {
+    const nUserSession::CPacket_S2C_GET_AVAILABLE_BACKGROUND_LIST_RES* pdata = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getArisenCardBGListPacket();
+    if (pdata == nullptr) {
+        return;
+    }
+    const MtTypedArray<CDataCommonU32>& list = pdata->BackgroundIdList();
+    f32 ofsy = mListOfsY;
+    f32 posy = mListBasePosY;
+    for (u32 idx = 0; idx < list.length(); idx++) {
+        cScrollListInfo* pinfo = new (16u) cScrollListInfo(posy, posy + ofsy, idx, 0);
+        mScrollBG.addInfo(pinfo);
+        posy += ofsy;
+    }
+    f32 sizeh = 100.0f;
+    cGUIObjPolygon* ppoly = nullptr;
+    getCastObject(ppoly, 94, 4);
+    if (ppoly != nullptr) {
+        sizeh = ppoly->getSize().y;
+    }
+    mScrollBG.setupList(sizeh, sizeh, 0.0f, sizeh, 0, 0.0f, true);
+    if (mScrollBG.getCtrl() != nullptr) {
+        mScrollBG.getCtrl()->setMessageEvent(&uGUIArisenCardPop::evCtrlCancel, nGUIExt::TRG_CANCEL, nullptr);
+        mScrollBG.getCtrl()->setMessageEvent(&uGUIArisenCardPop::evCtrlDecide, nGUIExt::TRG_DECIDE, nullptr);
+        mScrollBG.getCtrl()->setPresetSE(5, 5);
+        mScrollBG.getCtrl()->setPresetSE(4, 4);
+    }
+    setBGFocus();
+    mMainCursor.setVisible(true);
+    setNextFunc(&uGUIArisenCardPop::updateWait);
 }
 
 bool uGUIArisenCardPop::requestAchieveServer() {

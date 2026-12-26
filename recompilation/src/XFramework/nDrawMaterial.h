@@ -27,8 +27,13 @@ class MtVector2;
 class MtVector4;
 class cDDMaterialCtrl;
 class cDraw;
+class cpDDMrlMgr;
 namespace nDraw { class BlendState; }
 namespace nDraw { class ConstantTable; }
+namespace nDraw { class DDMrlStdEstScr; }
+namespace nDraw { class DDMrlStdEstScrVtxAlpBld; }
+namespace nDraw { class DDMrlStdEstScrWater; }
+namespace nDraw { class DDMrlStdEstVfx; }
 namespace nDraw { class DepthStencilState; }
 namespace nDraw { class MaterialStd; }
 namespace nDraw { class MaterialStdDM; }
@@ -38,8 +43,10 @@ namespace nDraw { class RasterizerState; }
 namespace nDraw { struct SHADER_STATE; }
 namespace nDraw { class Texture; }
 class uArmor;
+class uMaterialControl;
 
 // Declarations
+struct OUTLINE_DETECTOR;
 namespace nDraw { class Animation; }
 namespace nDraw { class CBuffer; }
 namespace nDraw { class CBufferSystem; }
@@ -58,9 +65,20 @@ using size_t = _Sizet;
 using u16 = unsigned short;
 using u8 = unsigned char;
 
+struct OUTLINE_DETECTOR
+{
+public:
+    f32 idstart;  // offset: 0x0
+    f32 idend;  // offset: 0x4
+    f32 zstart;  // offset: 0x8
+    f32 zinvrange;  // offset: 0xc
+};
+
 namespace nDraw {
     class Animation : public nDraw::Resource
     {
+        friend class nDraw::Material;
+        friend class ::uMaterialControl;
     public:
         enum TYPE
         {
@@ -294,6 +312,7 @@ namespace nDraw {
 namespace nDraw {
     class CBuffer : public nDraw::Resource
     {
+        friend class nDraw::Material;
     public:
         class MyDTI;
     public:
@@ -388,11 +407,17 @@ namespace nDraw {
     class Material : public nDraw::Resource
     {
         friend class ::cDDMaterialCtrl;
+        friend class ::cpDDMrlMgr;
+        friend class nDraw::DDMrlStdEstScr;
+        friend class nDraw::DDMrlStdEstScrVtxAlpBld;
+        friend class nDraw::DDMrlStdEstScrWater;
+        friend class nDraw::DDMrlStdEstVfx;
         friend class nDraw::MaterialStd;
         friend class nDraw::MaterialStdDM;
         friend class nDraw::MaterialStdEst;
         friend class nDraw::MaterialStdPN;
         friend class ::uArmor;
+        friend class ::uMaterialControl;
     public:
         enum SLOT_TYPE
         {
@@ -644,6 +669,62 @@ inline nDraw::Animation* nDraw::Material::getAnimationData() const {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline const nDraw::Animation::ANIMATION* nDraw::Animation::getAnimation(u32 no) const {
+    return mpList->animations[no];
+}
+
+inline nDraw::PASS_TYPE nDraw::Material::getDrawPass() const {
+    return static_cast<nDraw::PASS_TYPE>(mDrawPass);
+}
+
+inline const nDraw::RasterizerState* nDraw::Material::getRasterizerState() const {
+    return mpRasterizerState;
+}
+
+inline nDraw::Material::STATE* nDraw::Material::searchState(nDraw::Material::STATE_TYPE state, SO_HANDLE handle) const {
+    u32 num = mStateAccessTableNum[state];
+    if (num == 0) {
+        return nullptr;
+    }
+    const u32* ptable = mpStateAccessTable[state];
+    if (num <= 2) {
+        for (u32 i = 0; i < num; i++) {
+            STATE* pstate = &mStates[ptable[i]];
+            if (pstate->index == (handle & 0xFFFu)) {
+                return pstate;
+            }
+        }
+        return nullptr;
+    }
+    u32 low = 0;
+    u32 high = num - 1u;
+    while (true) {
+        const u32 middle = (low + high) / 2u;
+        STATE* pstate = &mStates[ptable[middle]];
+        const u32 index = pstate->index;
+        if (index == (handle & 0xFFFu)) {
+            return pstate;
+        } else if (low >= high) {
+            return nullptr;
+        } else if (index < (handle & 0xFFFu)) {
+            low = middle + 1u;
+        } else {
+            if (middle == 0) {
+                return nullptr;
+            }
+            high = middle - 1u;
+        }
+    }
+}
+
+inline void nDraw::Material::setFrame(nDraw::Material::SLOT_TYPE slot, f32 frame) {
+    mAnimationState[slot].frame = frame;
+}
+
+inline void nDraw::Material::setTechnique(SO_HANDLE handle) {
+    mTechnique = handle;
+}
 
 inline void nDraw::Animation::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nDraw::Animation::DTI)->memFree(p_addr);

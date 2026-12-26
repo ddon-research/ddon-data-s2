@@ -34,6 +34,7 @@ class rGUI;
 class rSoundRequest;
 
 // Declarations
+struct CategoryObjectParam;
 class uGUIRimStone;
 
 // Type aliases from DWARF
@@ -45,6 +46,14 @@ using f32 = float;
 using s32 = int;
 using size_t = _Sizet;
 using u32 = unsigned int;
+
+struct CategoryObjectParam
+{
+public:
+    u32 mObjId;  // offset: 0x0
+    u32 mObjMouseOverId;  // offset: 0x4
+    u32 mMsgId;  // offset: 0x8
+};
 
 class uGUIRimStone : public uGUIBase
 {
@@ -601,6 +610,15 @@ inline uGUIRimStone::cGUIPageListLostPawn::cGUIPageListLostPawn() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "sMenu.h"
+
+inline bool uGUIRimStone::Show(uGUIBase* base) {
+    bool result = true;
+    if (base != nullptr) {
+        result = static_cast<uGUIRimStone*>(base)->show();
+    }
+    return result;
+}
 
 inline MtAllocator* uGUIRimStone::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIRimStone::DTI);
@@ -608,6 +626,29 @@ inline MtAllocator* uGUIRimStone::getAllocator() {
 
 inline void* uGUIRimStone::operator new(size_t sz, u32 align) {
     return uGUIRimStone::getAllocator()->memAlloc(sz, align, uGUIRimStone::DTI.getID());
+}
+
+inline const cPawnListVec& uGUIRimStone::refLostPawnList() const {
+    return sMenu::getInstance()->mPawnManager.isMove() ? static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getLostPawnListRef() : mDummyPawnList;
+}
+
+inline const cPawnListVec& uGUIRimStone::refMainPawnList() const {
+    return sMenu::getInstance()->mPawnManager.isMove() ? static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getMyPawnListRef() : mDummyPawnList;
+}
+
+inline const cPawnListVec& uGUIRimStone::refSearchPawnList() const {
+    return sMenu::getInstance()->mPawnManager.isMove() ? static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getRegisterdPawnListRef() : mDummyPawnList;
+}
+
+inline const cPawnListVec& uGUIRimStone::refSupportPawnList() const {
+    return sMenu::getInstance()->mPawnManager.isMove() ? static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getRentalPawnListRef() : mDummyPawnList;
+}
+
+inline uGUIRimStone::DispPawn::DispPawn() : mpOwner(nullptr), mIndex(-1), mpINST_msg_list00(nullptr), mpINST_fix_job(nullptr), mpINST_fix_craftlv(nullptr), mpINST_favorite(nullptr), mpINST_fix_icon_online(nullptr), mpINST_comment(nullptr), mpINST_msg_charges(nullptr), mpOBJ_msg_list_m_name(nullptr), mpOBJ_msg_list_m_job(nullptr), mpOBJ_msg_list_m_craft(nullptr), mpOBJ_msg_list_m_point(nullptr), mpOBJ_msg_list_m_cost(nullptr), mpOBJ_msg_list_m_r(nullptr), mpOBJ_msg_list_m_limit_battle(nullptr), mpOBJ_msg_list_m_limit_craft(nullptr), mpOBJ_msg_list_m_num(nullptr), mpOBJ_msg_list_m_share(nullptr), mpOBJ_msg_list_looks(nullptr), mpOBJ_msg_list_battle(nullptr), mpOBJ_msg_list_craft(nullptr), mpOBJ_msg_list_list(nullptr), mpOBJ_msg_list_Null_legend(nullptr), mpOBJ_msg_list_m_nocost(nullptr), mpOBJ_msg_list_mouseover(nullptr), mNameColor(sGUIExt::FONT_COLOR_DEFAULT) {
+}
+
+inline uGUIRimStone::cGUIPageListCommon::~cGUIPageListCommon() {
+    // unproven
 }
 
 inline void uGUIRimStone::operator delete(void* p_addr) {

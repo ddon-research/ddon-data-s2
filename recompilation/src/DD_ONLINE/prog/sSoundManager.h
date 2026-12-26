@@ -19,6 +19,9 @@ class MtDTI;
 class MtObject;
 class MtPropertyList;
 class MtVector3;
+class cFSMCamEv;
+class cFSMOrder;
+class cPlDeadFlow;
 class rSoundAreaInfo;
 class rSoundStreamRequest;
 class uCharacter;
@@ -50,6 +53,9 @@ using u32 = unsigned int;
 
 class sSoundManager : public cSystem
 {
+    friend class cFSMCamEv;
+    friend class cFSMOrder;
+    friend class cPlDeadFlow;
     friend class uHuman;
 public:
     enum
@@ -550,7 +556,132 @@ inline sSoundManager::cEmSetState::cEmSetState() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../XFramework/cResource.h"
+#include "rSoundAreaInfo.h"
 #include "../../XFramework/rSoundStreamRequest.h"
+#include "sQuestManagerExt.h"
+
+inline void sSoundManager::clrBtl() {
+    mprBtl = nullptr;
+    mBtlReqNo = 0xFFFFFFFF;
+    mBtlWinReqNo = 0xFFFFFFFF;
+    mBtlBGMType = 0;
+    mprBtlTemp = nullptr;
+    mBtlReqNoTemp = 0xFFFFFFFF;
+    mBtlWinReqNoTemp = 0xFFFFFFFF;
+    mBtlBGMTypeTemp = 0;
+    mprBtlWin = nullptr;
+    mBtlReqNoWin = 0xFFFFFFFF;
+    for (u32 i = 0; i < 4; i++) {
+        mBtlStateSnd[i] = 0;
+    }
+    mBtlStateSndDying = 0;
+    mbDeath = false;
+    mbRebirth = false;
+    mbHelp = false;
+    mbAdv = false;
+    mbWin = false;
+    mWinTimer = 0;
+    mWinRno = 0;
+    mBtlStgPausePos = 0;
+    mprBtlPause = nullptr;
+    mBtlReqNoPause = 0xFFFFFFFF;
+    mBtlPausePos = 0;
+    mbBtlPause = false;
+    mbBtlPauseNoBgm = false;
+}
+
+inline void sSoundManager::flushBtl() {
+    if (mprBtlPause != nullptr && mBtlReqNoPause != 0xFFFFFFFFu) {
+        mbBtlPause = false;
+        mbBtlPauseNoBgm = false;
+        mprBtlPause->release();
+        mprBtlPause = nullptr;
+        mBtlReqNoPause = 0xFFFFFFFFu;
+        mBtlPausePos = 0;
+    }
+}
+
+inline void sSoundManager::flushStg() {
+    if (mprStgPause != nullptr && mStgReqNoPause != 0xFFFFFFFFu) {
+        mbStgPause = false;
+        mbStgPauseNoBgm = false;
+        mprStgPause->release();
+        mprStgPause = nullptr;
+        mStgReqNoPause = 0xFFFFFFFFu;
+        mStgPausePos = 0;
+    }
+}
+
+inline s32 sSoundManager::getAbilityBgmReqNo(u32 ability) {
+    switch (ability) {
+    case nAbility::ABILITY_0291:
+        return 80;
+    case nAbility::ABILITY_0292:
+        return 81;
+    case nAbility::ABILITY_0293:
+        return 82;
+    case nAbility::ABILITY_0294:
+        return 83;
+    case nAbility::ABILITY_0295:
+        return 84;
+    }
+    return -1;
+}
+
+inline rSoundStreamRequest* sSoundManager::getStageBgmResource() {
+    rSoundAreaInfo* prsar = getSAR();
+    if (prsar == nullptr) {
+        return nullptr;
+    }
+    rSoundStreamRequest* prstg = prsar->getSndBgmRes();
+    if (prstg == nullptr) {
+        return nullptr;
+    }
+    if (prstg == mprSystem) {
+        prstg = mpr20System;
+    }
+    if (prstg == mprLobby) {
+        prstg = mpr20Lobby;
+    }
+    return prstg;
+}
+
+inline bool sSoundManager::isCycle() {
+    rSoundAreaInfo* prsar = getSAR();
+    if (prsar == nullptr) {
+        return false;
+    }
+    if (!prsar->isCycleStage()) {
+        return false;
+    }
+    if (!mbCycleZone) {
+        return false;
+    }
+    return sQuestManagerExt::getInstance()->isCycleContentsHolding();
+}
+
+inline bool sSoundManager::isStageBgmUseBattle() {
+    rSoundAreaInfo* prsar = getSAR();
+    return prsar != nullptr && prsar->mBtlBgmNo == 0xFFFFFFFF;
+}
+
+inline void sSoundManager::releaseBtl() {
+    if (mprBtl != nullptr) {
+        mprBtl->release();
+        mprBtl = nullptr;
+    }
+    if (mprBtlWin != nullptr) {
+        mprBtlWin->release();
+        mprBtlWin = nullptr;
+    }
+    clrBtl();
+}
+
+inline void sSoundManager::setBase(bool v) {
+    lock();
+    this->mIsBase_222 = v;
+    unlock();
+}
 
 inline void sSoundManager::setBtlStqr(rSoundStreamRequest* pr) {
     if (pr == this->mprBtl) {

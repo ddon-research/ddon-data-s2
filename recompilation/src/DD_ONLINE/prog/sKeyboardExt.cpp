@@ -25,7 +25,6 @@ sKeyboardExt::~sKeyboardExt() {
 }
 
 void sKeyboardExt::move() {
-    // Approximate from the ELF
     this->sKeyboard::move();
     if (mKeyStateClearNum != 0) {
         mKeyState[6] = 0;
@@ -50,9 +49,21 @@ MtUI* sKeyboardExt::createUI(MtProperty& prop) {
     return this->sKeyboard::createUI(prop);
 }
 
-__attribute__((weak)) bool sKeyboardExt::isKbGetOn() {
-    DDON_STUB("sKeyboardExt::isKbGetOn")
-    return {};
+bool sKeyboardExt::isKbGetOn() {
+    const TYPE type = getCurrentType();
+    for (u32 i = 0; i < 8; i++) {
+        if (mState[type].on[i] == 0) {
+            continue;
+        }
+        if ((mState[type].on[i] & (1u << KB_HANJA)) != 0 && i == 0) {
+            continue;
+        }
+        if ((mState[type].on[i] & ((1u << KB_LBUTTON) | (1u << KB_RBUTTON) | (1u << KB_MBUTTON) | (1u << KB_XBUTTON1) | (1u << KB_XBUTTON2))) != 0 && i == 0) {
+            continue;
+        }
+        return true;
+    }
+    return false;
 }
 
 bool sKeyboardExt::isConnect() {

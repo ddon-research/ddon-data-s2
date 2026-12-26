@@ -188,8 +188,36 @@ public:
     static MyDTI DTI;
 };
 
+inline u32 cOcdActParam::getMainActionNo() const {
+    return this->mMainActionNo;
+}
+
+inline nAction::ACT_PRIO cOcdActParam::getMainActPriority() const {
+    return this->mMainActPriority;
+}
+
 inline void* cOcdInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline nObjCondition::OCD_MODE cOcdInfo::getOcdModeCheatCheck() const {
+    return static_cast<nObjCondition::OCD_MODE>(this->mOcdModeCheatCheck);
+}
+
+inline void cOcdInfo::setModeCheatCheck(nObjCondition::OCD_MODE mode) {
+    this->mOcdModeCheatCheck = static_cast<u32>(~mode);
+}
+
+inline nObjCondition::OCD_REQ_MODE cOcdInfo::getOcdModeReqCheatCheck() const {
+    return static_cast<nObjCondition::OCD_REQ_MODE>(this->mOcdModeReqCheatCheck);
+}
+
+inline nObjCondition::OCD_MODE_REQ_RESULT cOcdInfo::getOcdReqResultCheatCheck() const {
+    return static_cast<nObjCondition::OCD_MODE_REQ_RESULT>(this->mOcdReqResultCheatCheck);
+}
+
+inline void cOcdInfo::setOcdReqResultCheatCheck(nObjCondition::OCD_MODE_REQ_RESULT mode) {
+    this->mOcdReqResultCheatCheck = static_cast<u32>(~mode);
 }
 
 inline void cOcdInfo::setDtiPtr(const MtDTI* NewValue) {
@@ -239,6 +267,196 @@ inline void cOcdInfo::setOcdReqResultCheatCheckPrivate(u32 NewValue) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline cOcdActParam::cOcdActParam(u32 InitLandActNo, nAction::ACT_PRIO InitLandPrio, u32 InitActNo, nAction::ACT_PRIO InitPriority, u32 InitFallActNo, nAction::ACT_PRIO InitFallPrio, u32 InitDownActNo, nAction::ACT_PRIO InitDownPrio, u32 ResetActNo, nAction::ACT_PRIO ResetPriority, u32 EndActNo, nAction::ACT_PRIO EndPriority, u32 MainActNo, nAction::ACT_PRIO MainPriority, u8 ReactionStartTiming, u8 TimerStartTiming) {
+    setInitLandActNo(InitLandActNo);
+    setInitLandActPrio(InitLandPrio);
+    setInitActionNo(InitActNo);
+    setInitActPriority(InitPriority);
+    setInitFallActNo(InitFallActNo);
+    setInitFallActPrio(InitFallPrio);
+    setInitDownActNo(InitDownActNo);
+    setInitDownActPrio(InitDownPrio);
+    setResetActionNo(ResetActNo);
+    setResetPrority(ResetPriority);
+    setEndActionNo(EndActNo);
+    setEndActPriority(EndPriority);
+    setMainActionNo(MainActNo);
+    setMainActPriority(MainPriority);
+    setReactionStartTiming(ReactionStartTiming);
+    setTimerStartTiming(TimerStartTiming);
+}
+
+inline nAction::ACT_PRIO cOcdActParam::getEndActPriority() const {
+    return mEndActPriority;
+}
+
+inline u32 cOcdActParam::getEndActionNo() const {
+    return mEndActionNo;
+}
+
+inline nAction::ACT_PRIO cOcdActParam::getInitActPriority() const {
+    return mInitActPriority;
+}
+
+inline u32 cOcdActParam::getInitActionNo() const {
+    return mInitActionNo;
+}
+
+inline u32 cOcdActParam::getInitDownActNo() const {
+    return mInitDownActNo;
+}
+
+inline nAction::ACT_PRIO cOcdActParam::getInitDownActPrio() const {
+    return mInitDownActPrio;
+}
+
+inline u32 cOcdActParam::getInitFallActNo() const {
+    return mInitFallActNo;
+}
+
+inline u32 cOcdActParam::getInitLandActNo() const {
+    return mInitLandActNo;
+}
+
+inline nAction::ACT_PRIO cOcdActParam::getInitLandActPrio() const {
+    return mInitLandActPrio;
+}
+
+inline u8 cOcdActParam::getReactionStartTiming() const {
+    return mReactionStartTiming;
+}
+
+inline u32 cOcdActParam::getResetActionNo() const {
+    return mResetActionNo;
+}
+
+inline nAction::ACT_PRIO cOcdActParam::getResetPrority() const {
+    return mResetPrority;
+}
+
+inline u8 cOcdActParam::getTimerStartTiming() const {
+    return mTimerStartTiming;
+}
+
+inline const cOcdActParam& cOcdActParam::operator=(const cOcdActParam& src) {
+    setInitLandActNo(src.getInitLandActNo());
+    setInitLandActPrio(src.getInitLandActPrio());
+    setInitActionNo(src.getInitActionNo());
+    setInitActPriority(src.getInitActPriority());
+    setInitFallActNo(src.getInitFallActNo());
+    setInitFallActPrio(src.mInitFallActPrio);
+    setInitDownActNo(src.getInitDownActNo());
+    setInitDownActPrio(src.getInitDownActPrio());
+    setResetActionNo(src.getResetActionNo());
+    setResetPrority(src.getResetPrority());
+    setEndActionNo(src.getEndActionNo());
+    setEndActPriority(src.mEndActPriority);
+    setMainActionNo(src.mMainActionNo);
+    setMainActPriority(src.mMainActPriority);
+    setReactionStartTiming(src.getReactionStartTiming());
+    setTimerStartTiming(src.getTimerStartTiming());
+    return *this;
+}
+
+inline void cOcdActParam::setEndActPriority(nAction::ACT_PRIO NewValue) {
+    mEndActPriority = NewValue;
+}
+
+inline void cOcdActParam::setEndActionNo(u32 NewValue) {
+    mEndActionNo = NewValue;
+}
+
+inline void cOcdActParam::setInitActPriority(nAction::ACT_PRIO NewValue) {
+    mInitActPriority = NewValue;
+}
+
+inline void cOcdActParam::setInitActionNo(u32 NewValue) {
+    mInitActionNo = NewValue;
+}
+
+inline void cOcdActParam::setInitDownActNo(u32 NewValue) {
+    mInitDownActNo = NewValue;
+}
+
+inline void cOcdActParam::setInitDownActPrio(nAction::ACT_PRIO NewValue) {
+    mInitDownActPrio = NewValue;
+}
+
+inline void cOcdActParam::setInitFallActNo(u32 NewValue) {
+    mInitFallActNo = NewValue;
+}
+
+inline void cOcdActParam::setInitFallActPrio(nAction::ACT_PRIO NewValue) {
+    mInitFallActPrio = NewValue;
+}
+
+inline void cOcdActParam::setInitLandActNo(u32 NewValue) {
+    mInitLandActNo = NewValue;
+}
+
+inline void cOcdActParam::setInitLandActPrio(nAction::ACT_PRIO NewValue) {
+    mInitLandActPrio = NewValue;
+}
+
+inline void cOcdActParam::setMainActPriority(nAction::ACT_PRIO NewValue) {
+    mMainActPriority = NewValue;
+}
+
+inline void cOcdActParam::setMainActionNo(u32 NewValue) {
+    mMainActionNo = NewValue;
+}
+
+inline void cOcdActParam::setReactionStartTiming(u8 NewValue) {
+    mReactionStartTiming = NewValue;
+}
+
+inline void cOcdActParam::setResetActionNo(u32 NewValue) {
+    mResetActionNo = NewValue;
+}
+
+inline void cOcdActParam::setResetPrority(nAction::ACT_PRIO NewValue) {
+    mResetPrority = NewValue;
+}
+
+inline void cOcdActParam::setTimerStartTiming(u8 NewValue) {
+    mTimerStartTiming = NewValue;
+}
+
+inline void cOcdInfo::changeMode(nObjCondition::OCD_MODE mode) {
+    setOcdMode(mode);
+}
+
+inline const cOcdActParam& cOcdInfo::getOcdActParam() const {
+    return mOcdActParam;
+}
+
+inline void cOcdInfo::init() {
+    mpOcdCtrl = nullptr;
+    mpObjCondition = nullptr;
+    mpModel = nullptr;
+    setOcdMode(static_cast<nObjCondition::OCD_MODE>(0));
+    setOcdModeReq(static_cast<nObjCondition::OCD_REQ_MODE>(0));
+    setOcdReqResult(static_cast<nObjCondition::OCD_MODE_REQ_RESULT>(0));
+    mOcdUID = 0;
+}
+
+inline void cOcdInfo::setOcdModeReq(nObjCondition::OCD_REQ_MODE mode) {
+    setOcdModeReqPrivate(mode);
+    setOcdModeReqCheatCheck(mode);
+}
+
+inline void cOcdInfo::setOcdModeReqCheatCheck(nObjCondition::OCD_REQ_MODE mode) {
+    setOcdModeReqCheatCheckPrivate(~static_cast<u32>(mode));
+}
+
+inline void cOcdInfo::setOcdModeReqCheatCheckPrivate(u32 NewValue) {
+    mOcdModeReqCheatCheck = NewValue;
+}
+
+inline void cOcdInfo::setOcdModeReqPrivate(nObjCondition::OCD_REQ_MODE NewValue) {
+    mOcdModeReq = NewValue;
+}
 
 inline MtAllocator* cOcdInfo::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cOcdInfo::DTI);

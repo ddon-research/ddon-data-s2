@@ -34,10 +34,6 @@ void cOcdImmuneParamRes::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "補正回数", &mImmuneNum, 0u, 0u);
 }
 
-inline cOcdImmuneParamRes::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cOcdImmuneParamRes::MyDTI cOcdImmuneParamRes::DTI("cOcdImmuneParamRes", &::MtObject::DTI, 24ul, 0u, 0u);
-
 MtObject* cOcdImmuneParamRes::MyDTI::newInstance() const {
     return new (16u) cOcdImmuneParamRes;
 }
@@ -196,11 +192,15 @@ f32 cOcdStatusParamRes::getFreeParam1CheatCheck() const {
     return mFreeParam1CheatCheck;
 }
 
+MtObject* cOcdStatusParamRes::MyDTI::newInstance() const {
+    return new (16u) cOcdStatusParamRes;
+}
+
 inline cOcdStatusParamRes::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cOcdStatusParamRes::MyDTI cOcdStatusParamRes::DTI("cOcdStatusParamRes", &::MtObject::DTI, 64ul, 0u, 0u);
 
-MtObject* cOcdStatusParamRes::MyDTI::newInstance() const {
-    return new (16u) cOcdStatusParamRes;
-}
+inline cOcdImmuneParamRes::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cOcdImmuneParamRes::MyDTI cOcdImmuneParamRes::DTI("cOcdImmuneParamRes", &::MtObject::DTI, 24ul, 0u, 0u);
 

@@ -93,6 +93,7 @@ public:
 public:
     class cRegionBreakReward : public MtObject
     {
+        friend class cCycle04QuestManager;
     public:
         class MyDTI;
     public:
@@ -191,6 +192,13 @@ inline cCycle04QuestManager::cRegionBreakReward::cRegionBreakReward() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline cCycle04QuestManager::cClearTimeBonus::cClearTimeBonus(u32 seconds, u32 ratio) : mSeconds(seconds), mRatio(ratio) {
+}
+
+inline cCycle04QuestManager::cRegionBreakReward::cRegionBreakReward(u32 regionNo) {
+    mRegionNo = regionNo;
+}
 
 inline MtAllocator* cCycle04QuestManager::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cCycle04QuestManager::DTI);

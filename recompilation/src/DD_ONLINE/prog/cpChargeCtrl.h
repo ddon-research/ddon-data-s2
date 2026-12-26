@@ -12,8 +12,14 @@
 class MtAllocator;
 class MtDTI;
 class MtObject;
+class cJob06BackStep;
+class cPlActWpnBow;
+class cStateActJob01AttackL;
+class cStateMagicChant;
 class cpJob10;
 class uDDOModel;
+class uGUIGaugeSkill;
+class uHuman;
 
 // Declarations
 class cpChargeCtrl;
@@ -30,7 +36,13 @@ using u8 = unsigned char;
 
 class cpChargeCtrl : public cpComponent
 {
+    friend class cJob06BackStep;
+    friend class cPlActWpnBow;
+    friend class cStateActJob01AttackL;
+    friend class cStateMagicChant;
     friend class cpJob10;
+    friend class uGUIGaugeSkill;
+    friend class uHuman;
 public:
     enum
     {
@@ -191,13 +203,37 @@ inline f32 cpChargeCtrl::getCharge(u8 level) const {
     return this->mCharge_Gi[0];
 }
 
+inline bool cpChargeCtrl::isCharging() {
+    return this->mIsCharging;
+}
+
+inline u8 cpChargeCtrl::getNowChargeLevel() const {
+    return this->mNowChargeLevel;
+}
+
 inline u8 cpChargeCtrl::getMaxChargeLevel() const {
     return this->mMaxChargeLevel;
+}
+
+inline bool cpChargeCtrl::getIsEnableGage() {
+    return this->mIsEnableGage;
+}
+
+inline bool cpChargeCtrl::getIsGoingNextLevel() {
+    return this->mIsGoingNextLevel;
 }
 
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline bool cpChargeCtrl::isChargeComplete() const {
+    bool result = false;
+    if (mNowChargeLevel == mMaxChargeLevel) {
+        result = true;
+    }
+    return result;
+}
 
 inline MtAllocator* cpChargeCtrl::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpChargeCtrl::DTI);

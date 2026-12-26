@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uStageCraftPawnCtrl.h"
 #include "Protocol/PacketData/Craft.h"
 #include "../../MT/MtAllocator.h"
@@ -12,6 +13,9 @@
 #include "../../XFramework/cArea.h"
 #include "cNetGameServer.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/sArea.h"
 #include "sControlManager.h"
 #include "sCraftManager.h"
@@ -49,13 +53,12 @@ void uStageCraftPawnCtrl::setup() {
 }
 
 void uStageCraftPawnCtrl::move() {
-    // Approximate from the ELF
-    if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 8)) == 1) {
+    if (this->cUnit::mRno0 == 1) {
         moveMain();
     } else {
-        if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 8)) == 0) {
+        if (this->cUnit::mRno0 == 0) {
             if (sArea::getInstance()->mpArea[2]->cArea::isInit()) {
-                if (sCraftManager::getInstance()->mCraftCtrl.mIsCraftProgressComplete) {
+                if (sCraftManager::getInstance()->mCraftCtrl.isCraftProgressComplete()) {
                     updatePawnList();
                     updatePawnDisp();
                     this->cUnit::mRno = 1;
@@ -68,24 +71,49 @@ void uStageCraftPawnCtrl::move() {
 }
 
 void uStageCraftPawnCtrl::requestUpdatePawn() {
-    // Approximate from the ELF
-    if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 8)) != 1) {
+    if (this->cUnit::mRno0 != 1) {
         return;
     }
     updatePawnList();
     updatePawnDisp();
 }
 
-__attribute__((weak)) void uStageCraftPawnCtrl::createProperty(MtPropertyList& s) {
+void uStageCraftPawnCtrl::createProperty(MtPropertyList& s) {
 }
 
-__attribute__((weak)) void uStageCraftPawnCtrl::moveMain() {
-    DDON_STUB("uStageCraftPawnCtrl::moveMain")
-    /* stub */
+void uStageCraftPawnCtrl::moveMain() {
+    mUpdateTimer -= sMain::getInstance()->getDeltaTime();
+    if (mUpdateTimer > 0.0f) {
+        return;
+    }
+    mUpdateTimer = mUpdateTime;
+    bool isUpdate = false;
+    for (u32 i = 0; i < 10; i++) {
+        u32 pawnId = 0;
+        if (static_cast<s32>(i) < sCraftManager::getInstance()->getMyPawnNum()) {
+            pawnId = sCraftManager::getInstance()->getMyPawnId(i);
+        }
+        if (mMainPawnList[i] != pawnId) {
+            isUpdate = true;
+            break;
+        }
+    }
+    for (u32 i = 0; i < 10; i++) {
+        u32 pawnId = 0;
+        if (static_cast<s32>(i) < sCraftManager::getInstance()->getRentalPawnNum()) {
+            pawnId = sCraftManager::getInstance()->getRentalPawnId(i);
+        }
+        if (mRentalPawnList[i] != pawnId) {
+            isUpdate = true;
+            break;
+        }
+    }
+    if (isUpdate) {
+        requestUpdatePawn();
+    }
 }
 
-__attribute__((weak)) void uStageCraftPawnCtrl::updatePawnList() {
-    // Approximate from the ELF
+void uStageCraftPawnCtrl::updatePawnList() {
     memset(static_cast<void*>(&mMainPawnList[0]), 0, 640ul);
     if (sCraftManager::getInstance()->getMyPawnNum() > 0) {
         for (int i0_3 = 0;;) {
@@ -143,7 +171,6 @@ __attribute__((weak)) void uStageCraftPawnCtrl::updateWorkPawnDispCore(u32(*Pawn
 }
 
 void uStageCraftPawnCtrl::onDispPawn(uControlNpc* pCtrlNpc, u32 PawnId) {
-    // Approximate from the ELF
     cNetGameServer* v1_0;
     if (pCtrlNpc == nullptr) {
         return;

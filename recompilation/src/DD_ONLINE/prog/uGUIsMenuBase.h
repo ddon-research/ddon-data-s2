@@ -169,9 +169,23 @@ inline void* uGUIsMenuBase::cPulldown::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline uGUIsMenuBase::cPulldown::cPulldown() {
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline void uGUIsMenuBase::resetItemNum(cControl* pCtrl, s32 num, s32 pos) {
+    if (pCtrl != nullptr) {
+        pCtrl->resetItemNum(num > 0 ? num : 1, nullptr, pos < 0 ? pCtrl->getCurrentPos() : pos);
+    }
+}
+
+inline uGUIsMenuBase::cVar::cVar() {
+    mpPtr = nullptr;
+    mNum = 0u;
+}
 
 inline void uGUIsMenuBase::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIsMenuBase::DTI)->memFree(p_addr);

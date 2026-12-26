@@ -40,3 +40,7 @@ namespace nPhysics {
         u32 mHash;  // offset: 0xc
     };
 }  // namespace nPhysics
+
+inline void nPhysics::ISLAND::wakeup() {
+    mAggressiveSleepCount = 0;
+}

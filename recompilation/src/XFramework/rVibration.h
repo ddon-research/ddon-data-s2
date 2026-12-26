@@ -191,6 +191,39 @@ inline u32 rVibration::getResourceSize() const {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline f32 rVibration::getBaseFps() const {
+    return mBaseFps;
+}
+
+inline rVibration::VIB_COMMON* rVibration::getCamVibParam(rVibration::VIB_INDEX* pIndex) {
+    if (pIndex == nullptr || pIndex->CamVibParamOffset == 0) {
+        return nullptr;
+    }
+    return reinterpret_cast<rVibration::VIB_COMMON*>(mpParamBuff + pIndex->CamVibParamOffset);
+}
+
+inline rVibration::VIB_COMMON* rVibration::getCamVibParam(u32 ListNo) {
+    return getCamVibParam(getVIBIndex(ListNo));
+}
+
+inline rVibration::VIB_COMMON* rVibration::getPadVibParam(rVibration::VIB_INDEX* pIndex) {
+    if (pIndex == nullptr || pIndex->PadVibParamOffset == 0) {
+        return nullptr;
+    }
+    return reinterpret_cast<rVibration::VIB_COMMON*>(mpParamBuff + pIndex->PadVibParamOffset);
+}
+
+inline rVibration::VIB_COMMON* rVibration::getPadVibParam(u32 ListNo) {
+    return getPadVibParam(getVIBIndex(ListNo));
+}
+
+inline rVibration::VIB_INDEX* rVibration::getVIBIndex(u32 ListNo) {
+    if (ListNo >= mListNum) {
+        return nullptr;
+    }
+    return reinterpret_cast<rVibration::VIB_INDEX*>(mpParamBuff) + ListNo;
+}
+
 inline void* rVibration::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rVibration::DTI)->memAlloc(sz, align, ::rVibration::DTI.::MtDTI::mID);
 }

@@ -1,21 +1,24 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uGUIHudJob10Gauge.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../XFramework/cGUIInstance.h"
 #include "../../XFramework/cGUIObject.h"
 #include "cGUIUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
 #include "../../generated/shared/nGUIHudJob10.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "uGUIBase.h"
 #include "uGUIBaseExt.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
 
-static bool IsEndObjectAnimation(cGUIObject* object) {
+static __attribute__((used)) bool IsEndObjectAnimation(cGUIObject* object) {
     DDON_STUB("IsEndObjectAnimation")
     return {};
 }
@@ -28,9 +31,8 @@ void* uGUIHudJob10Gauge::operator new(size_t sz, u32 align) {
     return uGUIHudJob10Gauge::getAllocator()->memAlloc(sz, align, uGUIHudJob10Gauge::DTI.getID());
 }
 
-uGUIHudJob10Gauge::uGUIHudJob10Gauge() {
-    DDON_STUB("uGUIHudJob10Gauge::uGUIHudJob10Gauge")
-    /* stub */
+uGUIHudJob10Gauge::uGUIHudJob10Gauge() : mMode(static_cast<uGUIHudJob10Gauge::MODE>(-1)), mpINST_fix_job10(nullptr), mpOBJ_fix_job10_fix_icon01(nullptr), mpOBJ_fix_job10_fix_icon02(nullptr), mpOBJ_fix_job10_fix_gauge00(nullptr), mpOBJ_fix_gauge00_Null_root(nullptr), mpOBJ_fix_gauge00_Null_gauge(nullptr), mpOBJ_fix_gauge00_gauge_light(nullptr) {
+    mEndType = 0u;
 }
 
 uGUIHudJob10Gauge::~uGUIHudJob10Gauge() {
@@ -76,17 +78,24 @@ __attribute__((weak)) void uGUIHudJob10Gauge::onUpdateShow() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIHudJob10Gauge::setupObjects() {
-    DDON_STUB("uGUIHudJob10Gauge::setupObjects")
-    /* stub */
+void uGUIHudJob10Gauge::setupObjects() {
+    mpINST_fix_job10 = static_cast<cGUIInstAnimation*>(getInstance(0xd2, false));
+    mpOBJ_fix_job10_fix_icon01 = static_cast<cGUIObjChildAnimationRoot*>(getObjectFromId(0xd2, 0x3f));
+    mpOBJ_fix_job10_fix_icon02 = static_cast<cGUIObjChildAnimationRoot*>(getObjectFromId(0xd2, 0x40));
+    mpOBJ_fix_job10_fix_gauge00 = static_cast<cGUIObjChildAnimationRoot*>(getObjectFromId(0xd2, 0x1f));
+    if (mpOBJ_fix_job10_fix_gauge00 != nullptr) {
+        mpOBJ_fix_gauge00_Null_root = static_cast<cGUIObjNull*>(mpOBJ_fix_job10_fix_gauge00 != nullptr ? mpOBJ_fix_job10_fix_gauge00->getChildAnimationObjectFromId(0x21) : nullptr);
+        mpOBJ_fix_gauge00_Null_gauge = static_cast<cGUIObjNull*>(mpOBJ_fix_job10_fix_gauge00 != nullptr ? mpOBJ_fix_job10_fix_gauge00->getChildAnimationObjectFromId(2) : nullptr);
+        cGUIObjChildAnimationRoot*& pDest = mpOBJ_fix_gauge00_gauge_light;
+        pDest = static_cast<cGUIObjChildAnimationRoot*>(mpOBJ_fix_job10_fix_gauge00 != nullptr ? mpOBJ_fix_job10_fix_gauge00->getChildAnimationObjectFromId(0x22) : nullptr);
+    }
 }
 
 inline uGUIHudJob10Gauge::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uGUIHudJob10Gauge::MyDTI uGUIHudJob10Gauge::DTI("uGUIHudJob10Gauge", &::uGUIBaseExtHud::DTI, 2400ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIHudJob10Gauge::MyDTI::newInstance() const {
-    DDON_STUB("uGUIHudJob10Gauge::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIHudJob10Gauge::MyDTI::newInstance() const {
+    return new (16u) uGUIHudJob10Gauge;
 }
 

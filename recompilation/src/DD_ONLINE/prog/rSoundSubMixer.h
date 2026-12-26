@@ -56,6 +56,7 @@ public:
     {
 
     friend class rSoundSubMixer;
+        friend class rSoundSubMixer;
     public:
         enum FADER_MODE
         {
@@ -412,6 +413,42 @@ inline void rSoundSubMixer::Fader::setSetFlag(bool setFlag) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline rSoundSubMixer::Fader* rSoundSubMixer::getFader(u8 index) {
+    return mFaders[index];
+}
+
+inline u16 rSoundSubMixer::getFaderSize() {
+    return static_cast<u16>(this->mFaders.size());
+}
+
+inline void rSoundSubMixer::setActive(bool active) {
+    this->mActive = active;
+}
+
+inline void rSoundSubMixer::setCalc(u8 index, bool calc) {
+    this->mpCalc[index] = calc;
+}
+
+inline void rSoundSubMixer::setCalcAbs(u8 index, u8 sendIndex, bool abs) {
+    mpaAbs[index][sendIndex] = abs;
+}
+
+inline void rSoundSubMixer::setCalcBypass(u8 index, u8 sendIndex, bool bypass) {
+    this->mpaBypass[index][sendIndex] = bypass;
+}
+
+inline void rSoundSubMixer::setCalcEffectNo(u8 index, u8 sendIndex, s8 no) {
+    mpaEffectNo[index][sendIndex] = no;
+}
+
+inline void rSoundSubMixer::setCalcEqNo(u8 index, u8 sendIndex, s8 no) {
+    mpaEqNo[index][sendIndex] = no;
+}
+
+inline void rSoundSubMixer::setCalcVol(u8 index, u8 sendIndex, f32 vol) {
+    mpaVol[index][sendIndex] = vol;
+}
 
 inline MtAllocator* rSoundSubMixer::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::rSoundSubMixer::DTI);

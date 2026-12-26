@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cEditParam.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -12,6 +13,7 @@
 #include "../../XFramework/cResource.h"
 #include "../../generated/shared/nDDOIO.h"
 #include "../../generated/shared/nDDOMath.h"
+#include "../../generated/shared/nGUIExt.constants.h"
 #include "rCharacterEdit.h"
 #include "sArchiveManager.h"
 #include "sSavedataExt.h"
@@ -652,7 +654,6 @@ bool cEditParam::load(MtDataReader& in) {
 }
 
 bool cEditParam::save(MtDataWriter& out) {
-    // Approximate from the ELF
     out.writeU32(mVersion);
     out.writeU32(mUnitType);
     out.writeU32(mFlag);
@@ -943,7 +944,6 @@ __attribute__((weak)) void cEditParam::copy(const cEditParam* pSrc, bool DoNotCo
 }
 
 void cEditParam::copyConstValue(u32 sex) {
-    // Approximate from the ELF
     if (sex != 0) {
         cResource* pRes = sArchiveManager::getInstance()->createRes("character_edit_common", "RES_ID_HUMAN_F_PRESET_EDT", 1u, false);
         if (pRes != nullptr) {
@@ -959,9 +959,90 @@ void cEditParam::copyConstValue(u32 sex) {
     }
 }
 
-__attribute__((weak)) void cEditParam::copyConstValue(const cEditParam* pSrc) {
-    DDON_STUB("cEditParam::copyConstValue")
-    /* stub */
+void cEditParam::copyConstValue(const cEditParam* pSrc) {
+    if (pSrc != nullptr) {
+        copyRange(mHeight, pSrc->mHeight);
+        copyRange(mSokutoubu, pSrc->mSokutoubu);
+        copyRange(mHitai, pSrc->mHitai);
+        copyRange(mMimijyouge, pSrc->mMimijyouge);
+        copyRange(mKannkaku, pSrc->mKannkaku);
+        copyRange(mMabisasijyouge, pSrc->mMabisasijyouge);
+        copyRange(mHanakuchijyouge, pSrc->mHanakuchijyouge);
+        copyRange(mAgosakihaba, pSrc->mAgosakihaba);
+        copyRange(mAgozengo, pSrc->mAgozengo);
+        copyRange(mAgosakijyouge, pSrc->mAgosakijyouge);
+        copyRange(mHitomiookisa, pSrc->mHitomiookisa);
+        copyRange(mMeookisa, pSrc->mMeookisa);
+        copyRange(mMekaiten, pSrc->mMekaiten);
+        copyRange(mMayukaiten, pSrc->mMayukaiten);
+        copyRange(mMimiookisa, pSrc->mMimiookisa);
+        copyRange(mMimimuki, pSrc->mMimimuki);
+        copyRange(mElfmimi, pSrc->mElfmimi);
+        copyRange(mMikentakasa, pSrc->mMikentakasa);
+        copyRange(mMikenhaba, pSrc->mMikenhaba);
+        copyRange(mHohoboneryou, pSrc->mHohoboneryou);
+        copyRange(mHohobonejyouge, pSrc->mHohobonejyouge);
+        copyRange(mHohoniku, pSrc->mHohoniku);
+        copyRange(mErahonejyouge, pSrc->mErahonejyouge);
+        copyRange(mErahonehaba, pSrc->mErahonehaba);
+        copyRange(mHanajyouge, pSrc->mHanajyouge);
+        copyRange(mHanahaba, pSrc->mHanahaba);
+        copyRange(mHanatakasa, pSrc->mHanatakasa);
+        copyRange(mHanakakudo, pSrc->mHanakakudo);
+        copyRange(mKuchihaba, pSrc->mKuchihaba);
+        copyRange(mKuchiatsusa, pSrc->mKuchiatsusa);
+        copyRange(mEyebrowUVOffsetX, pSrc->mEyebrowUVOffsetX);
+        copyRange(mEyebrowUVOffsetY, pSrc->mEyebrowUVOffsetY);
+        copyRange(mWrinkle, pSrc->mWrinkle);
+        copyRange(mWrinkleAlbedoBlendRate, pSrc->mWrinkleAlbedoBlendRate);
+        copyRange(mWrinkleDetailNormalPower, pSrc->mWrinkleDetailNormalPower);
+        copyRange(mMuscleAlbedoBlendRate, pSrc->mMuscleAlbedoBlendRate);
+        copyRange(mMuscleDetailNormalPower, pSrc->mMuscleDetailNormalPower);
+        copyRange(mHeight, pSrc->mHeight);
+        copyRange(mHeightScaleArmRateP, pSrc->mHeightScaleArmRateP);
+        copyRange(mHeightScaleArmRateM, pSrc->mHeightScaleArmRateM);
+        copyRange(mHeightScaleLegRateP, pSrc->mHeightScaleLegRateP);
+        copyRange(mHeightScaleLegRateM, pSrc->mHeightScaleLegRateM);
+        copyRange(mHeightScaleBodyRateP, pSrc->mHeightScaleBodyRateP);
+        copyRange(mHeightScaleBodyRateM, pSrc->mHeightScaleBodyRateM);
+        copyRange(mHeadSize, pSrc->mHeadSize);
+        copyRange(mHeadRateP, pSrc->mHeadRateP);
+        copyRange(mHeadRateM, pSrc->mHeadRateM);
+        copyRange(mNeckOffset, pSrc->mNeckOffset);
+        copyRange(mNeckScale, pSrc->mNeckScale);
+        copyRange(mUpperBodyScaleX, pSrc->mUpperBodyScaleX);
+        copyRange(mUpperBodyScaleZ, pSrc->mUpperBodyScaleZ);
+        copyRange(mBellySize, pSrc->mBellySize);
+        copyRange(mTeatScale, pSrc->mTeatScale);
+        copyRange(mTekubiSize, pSrc->mTekubiSize);
+        copyRange(mTekubiOffset, pSrc->mTekubiOffset);
+        copyRange(mArmScaleYZ, pSrc->mArmScaleYZ);
+        copyRange(mKoshiOffset, pSrc->mKoshiOffset);
+        copyRange(mKoshiSize, pSrc->mKoshiSize);
+        copyRange(mKoshiScale, pSrc->mKoshiScale);
+        copyRange(mThighScale, pSrc->mThighScale);
+        copyRange(mAnkleOffset, pSrc->mAnkleOffset);
+        copyRange(mFat, pSrc->mFat);
+        copyRange(mMuscle, pSrc->mMuscle);
+        copyRange(mMotionFilter, pSrc->mMotionFilter);
+        mHeightScaleArmRateP.mValue = pSrc->mHeightScaleArmRateP.mValue;
+        mHeightScaleArmRateM.mValue = pSrc->mHeightScaleArmRateM.mValue;
+        mHeightScaleLegRateP.mValue = pSrc->mHeightScaleLegRateP.mValue;
+        mHeightScaleLegRateM.mValue = pSrc->mHeightScaleLegRateM.mValue;
+        mHeightScaleBodyRateP.mValue = pSrc->mHeightScaleBodyRateP.mValue;
+        mHeightScaleBodyRateM.mValue = pSrc->mHeightScaleBodyRateM.mValue;
+        mHeadRateP.mValue = pSrc->mHeadRateP.mValue;
+        mHeadRateM.mValue = pSrc->mHeadRateM.mValue;
+        mUpperBodyScaleZ.mValue = pSrc->mUpperBodyScaleZ.mValue;
+        mTekubiOffset.mValue = pSrc->mTekubiOffset.mValue;
+        mArmScaleYZ.mValue = pSrc->mArmScaleYZ.mValue;
+        mKoshiScale.mValue = pSrc->mKoshiScale.mValue;
+        mThighScale.mValue = pSrc->mThighScale.mValue;
+        mMuscleAlbedoBlendRate.mValue = pSrc->mMuscleAlbedoBlendRate.mValue;
+        mMuscleDetailNormalPower.mValue = pSrc->mMuscleDetailNormalPower.mValue;
+        mWrinkleAlbedoBlendRate.mValue = pSrc->mWrinkleAlbedoBlendRate.mValue;
+        mWrinkleDetailNormalPower.mValue = pSrc->mWrinkleDetailNormalPower.mValue;
+    }
 }
 
 void cEditParam::copyToCharacterData(cCharacterData::stCharacterEdit* pDst) {
@@ -1041,7 +1122,6 @@ void cEditParam::copyToCharacterData(cCharacterData::stCharacterEdit* pDst) {
 }
 
 void cEditParam::copyFromCharacterData(const cCharacterData::stCharacterEdit* pSrc) {
-    // Approximate from the ELF
     mVersion = pSrc->mVersion;
     const u8 t0 = pSrc->mBodyType;
     mBodyType = t0;
@@ -1221,7 +1301,6 @@ void cEditParam::copyFromCharacterData(const cCharacterData::stCharacterEdit* pS
 }
 
 void cEditParam::copyToStrageData(cStorageDataEdit* pDstData) const {
-    // Approximate from the ELF
     if (pDstData == nullptr) {
         return;
     }
@@ -1290,7 +1369,6 @@ void cEditParam::copyToStrageData(cStorageDataEdit* pDstData) const {
 }
 
 void cEditParam::copyFromStrageData(const cStorageDataEdit* pSrcData) {
-    // Approximate from the ELF
     if (pSrcData == nullptr) {
         return;
     }

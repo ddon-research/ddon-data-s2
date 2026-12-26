@@ -320,6 +320,33 @@ inline void sChat::setChatView() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+#include <string.h>
+inline void sChat::resetLog() {
+    mQueueIndex = 0;
+    mQueueHead = 0;
+    for (u32 i = 0; i < QUEUE_SIZE_MAX; i++) {
+        clearMsgQueue(mMsgArray[i]);
+    }
+    memset(mOutputText_utf8, 0, sizeof(mOutputText_utf8));
+    mOutputTextLength = 0;
+    mOutputTextDefault = "";
+    mDispFilterGroup = CHAT_FILTER_GROUP_ALL;
+    for (s32 i = 0; i < CHAT_FILTER_GROUP_MAX; i++) {
+        mpFilterGroupTop[i] = nullptr;
+        mpFilterGroupBottom[i] = nullptr;
+        mFilterGroupMsgNum[i] = 0;
+    }
+}
+
+inline void sChat::setChatArea(s32 chatArea) {
+    this->mChatArea = chatArea;
+}
+
+inline void sChat::setShoutIntervalTime(u32 time) {
+    mShoutIntervalTime = time;
+    mShoutWaitTime = 0.0f;
+}
+
 inline MtAllocator* sChat::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::sChat::DTI);
 }

@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uShlArrow.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
@@ -19,7 +20,10 @@
 #include "cpShlShotCtrl.h"
 #include "../../XFramework/nCollision.h"
 #include "../../generated/shared/nDDOMath.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nHumanMsg.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../generated/shared/nWeapon.h"
 #include "rAttackParam.h"
 #include "../../XFramework/rCollision.h"
@@ -54,10 +58,6 @@ MtDTI& cShlParamArrow::getShlDTI() const {
     return uShlArrow::DTI;
 }
 
-cShlParamArrow::~cShlParamArrow() {
-    // Approximate from the ELF
-}
-
 void cShlParamArrow::createProperty(MtPropertyList& s) {
     this->cShlParamSpeed::createProperty(s);
     s << MtProperty(static_cast<MtObject*>(this), "isRepelled", &isRepelled, 0u, 0u);
@@ -83,10 +83,6 @@ void cShlParamArrow::copy(const cShlParamBase* pParamBase) {
     useModel = pParam->useModel;
 }
 
-inline cShlParamArrow::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cShlParamArrow::MyDTI cShlParamArrow::DTI("cShlParamArrow", &::cShlParamSpeed::DTI, 512ul, 0u, 0u);
-
 MtObject* cShlParamArrow::MyDTI::newInstance() const {
     return new (16u) cShlParamArrow;
 }
@@ -99,10 +95,6 @@ MtDTI& cShlParamArrowInc::getShlDTI() const {
     return uShlArrowInc::DTI;
 }
 
-cShlParamArrowInc::~cShlParamArrowInc() {
-    // Approximate from the ELF
-}
-
 void cShlParamArrowInc::createProperty(MtPropertyList& s) {
     this->cShlParamBase::createProperty(s);
 }
@@ -110,10 +102,6 @@ void cShlParamArrowInc::createProperty(MtPropertyList& s) {
 void cShlParamArrowInc::copy(const cShlParamBase* pParamBase) {
     this->cShlParamBase::copy(pParamBase);
 }
-
-inline cShlParamArrowInc::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cShlParamArrowInc::MyDTI cShlParamArrowInc::DTI("cShlParamArrowInc", &::cShlParamBase::DTI, 352ul, 0u, 0u);
 
 MtObject* cShlParamArrowInc::MyDTI::newInstance() const {
     return new (16u) cShlParamArrowInc;
@@ -141,7 +129,7 @@ void uShlArrow::setup() {
         return;
     }
     if (t0->isEnable()) {
-        if ((t0->mUnitId & 16u) != 0) {
+        if (t0->mIsHuman) {
             if (t0->getOcdCtrlPtr()->isOcdActive(12292u)) {
                 unsigned long t1 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t0) + 13376);
                 if (t1 != 0) {
@@ -204,13 +192,32 @@ void uShlArrow::floorHit(const MtVector3& hitPos) {
     setSPShl();
 }
 
-__attribute__((weak)) void uShlArrow::setShlEfct() {
-    DDON_STUB("uShlArrow::setShlEfct")
-    /* stub */
+void uShlArrow::setShlEfct() {
+    if (mprEpv == nullptr || getShlParamBase()->epvNoShl < 0) {
+        return;
+    }
+    if (mpOwner != nullptr && !mpOwner->mIsPlayer &&
+        (getShlParamBase()->efOption & cShlParamBase::EO_PL_ONLY) != 0) {
+        return;
+    }
+    
+    uShlBase::setShlEfct();
+    if (mExplosionLv != 0u) {
+        sEffectExt::EfcParam param;
+        if ((getShlParamBase()->efOption & cShlParamBase::EO_SHL_CONST) != 0) {
+            param.setParent(getEfctParent(), -1);
+        } else {
+            param.setPos(mPos);
+        }
+        uDDOModel* pOrigin = this;
+        if ((getShlParamBase()->efOption & cShlParamBase::EO_ORIGIN_ONER) != 0) {
+            pOrigin = mpOwner;
+        }
+        mpEfcExplosionHandle = static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(mprEpv, 4, 19, param, pOrigin);
+    }
 }
 
 void uShlArrow::requestShotSE() {
-    // Approximate from the ELF
     this->uShlBase::requestShotSE();
     if (mIsSkipShotEffect) {
         return;
@@ -224,7 +231,7 @@ void uShlArrow::requestShotSE() {
         return;
     }
     if (t1->isEnable()) {
-        if ((t1->mUnitId & 16u) != 0) {
+        if (t1->mIsHuman) {
             if (t1->mpMotionSe != nullptr) {
                 sSound* t2 = sSound::getInstance();
                 static_cast<sSoundExt*>(t2)->requestSeEx(t1->mpMotionSe->getRequest(3u), (t0 == 1) ? 121u : 221u, static_cast<MtObject*>(t1), static_cast<const uCoord*>(this), -1);
@@ -239,13 +246,12 @@ __attribute__((weak)) void uShlArrow::setSPShl() {
 }
 
 void uShlArrow::requestSpLandHitSE(sCollision::TriangleInfo* info) {
-    // Approximate from the ELF
     const unsigned int t0 = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(getShlParamBase()) + 500);
     if (static_cast<int>(t0) > -1) {
         cArea* t1 = sArea::getInstance()->mpArea[2];
         if (t1 != nullptr) {
             if (mpOwner != nullptr) {
-                if ((mpOwner->mUnitId & 16u) != 0) {
+                if (mpOwner->mIsHuman) {
                     if (info->HitHeightFieldHandle != 0xFFFFFFFFu) {
                         u32 reqNo = static_cast<aStage*>(t1)->getSoundAttributeRequestSeNo(t0, sCollision::getInstance()->getSbcHeightFieldByHandle(info->HitHeightFieldHandle)->getHeightFieldResource()->getGridMaterial(static_cast<u32>(info->HitHeightFieldU), static_cast<u32>(info->HitHeightFieldV), info->HitHeightFieldTriID).attr[0]);
                         cArea* t2 = sArea::getInstance()->mpArea[2];
@@ -384,14 +390,37 @@ void uShlArrow::requestSpLandHitSE(sCollision::TriangleInfo* info) {
     }
 }
 
-__attribute__((weak)) void uShlArrow::setWaterHitEfct(const MtVector3& pos) {
-    DDON_STUB("uShlArrow::setWaterHitEfct")
-    /* stub */
+void uShlArrow::setWaterHitEfct(const MtVector3& pos) {
+    if (mprEpv != nullptr && getShlParam()->epvNoScrHit >= 0) {
+        sEffectExt::EfcParam param;
+        param.setPos(pos);
+        switch (getShlParam()->scrHitEfType) {
+            case cShlParamBase::HIT_MARK_TYPE_INV_MOVE:
+                param.setDir(MtVector3::AxisY, 6u);
+                break;
+            case cShlParamBase::HIT_MARK_TYPE_AXIS_Y:
+                param.setDir(MtVector3::AxisY, 6u);
+                break;
+            case cShlParamBase::HIT_MARK_TYPE_HIT_NORMAL:
+                param.setDir(mHitNormal, 6u);
+                break;
+            case cShlParamBase::HIT_MARK_TYPE_LAND_NORMAL_MOVE: {
+                MtMatrix mat;
+                if (nDDOMath::calcRotateVectorYZ(mat, mHitNormal, mShlMoveDir, MtVector3::AxisZ, MtVector3::Zero)) {
+                    MtVector3 vec = mat.eulerAngleZXY();
+                    vec.x *= 57.2957763671875f;
+                    vec.y *= 57.2957763671875f;
+                    vec.z *= 57.2957763671875f;
+                    param.setAngle(vec);
+                }
+                break;
+            }
+        }
+        u32 material = mMaterialFlag | rEffectProvider::EFC_MATERIAL_GROUP_WATER;
+        param.setMaterialFlag(material);
+        setEffect(getShlParam()->epvNoScrHit, param);
+    }
 }
-
-inline uShlArrow::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uShlArrow::MyDTI uShlArrow::DTI("uShlArrow", &::uShlSpeed::DTI, 11200ul, 0u, 0u);
 
 MtObject* uShlArrow::MyDTI::newInstance() const {
     return new (16u) uShlArrow;
@@ -424,11 +453,23 @@ void uShlArrowInc::kill() {
     this->uShlBase::kill();
 }
 
+MtObject* uShlArrowInc::MyDTI::newInstance() const {
+    return new (16u) uShlArrowInc;
+}
+
+inline uShlArrow::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uShlArrow::MyDTI uShlArrow::DTI("uShlArrow", &::uShlSpeed::DTI, 11200ul, 0u, 0u);
+
+inline cShlParamArrow::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cShlParamArrow::MyDTI cShlParamArrow::DTI("cShlParamArrow", &::cShlParamSpeed::DTI, 512ul, 0u, 0u);
+
 inline uShlArrowInc::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uShlArrowInc::MyDTI uShlArrowInc::DTI("uShlArrowInc", &::uShlBase::DTI, 10928ul, 0u, 0u);
 
-MtObject* uShlArrowInc::MyDTI::newInstance() const {
-    return new (16u) uShlArrowInc;
-}
+inline cShlParamArrowInc::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cShlParamArrowInc::MyDTI cShlParamArrowInc::DTI("cShlParamArrowInc", &::cShlParamBase::DTI, 352ul, 0u, 0u);
 

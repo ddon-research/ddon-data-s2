@@ -2,6 +2,7 @@
 #include <new>
 #include <stdio.h>
 #include <string.h>
+#include <system_error>
 #include "sTutorialGuide.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -14,7 +15,10 @@
 #include "cCharacterData.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cSystem.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nQuest.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUIMessage.h"
 #include "rTutorialDialogMessage.h"
@@ -72,18 +76,35 @@ void sTutorialGuide::createResouce() {
     }
 }
 
-__attribute__((weak)) void sTutorialGuide::move() {
-    DDON_STUB("sTutorialGuide::move")
-    /* stub */
+void sTutorialGuide::move() {
+    for (u32 i = 0; i < mOpenGuideList.length(); i++) {
+        mOpenGuideList[i]->move();
+    }
+    for (u32 i = 0; i < mpTutorialList->mArray.length(); i++) {
+        if (!isOpenGuide(mpTutorialList->mArray[i]->mId)) {
+            continue;
+        }
+        if (sQuestManagerExt::getInstance()->isClearedMainQuest(nQuest::QUEST_ID(mpTutorialList->mArray[i]->mOpenQuestId))
+            || sQuestManagerExt::getInstance()->isClearedEndContents(nQuest::QUEST_ID(mpTutorialList->mArray[i]->mOpenQuestId))
+            || sQuestManagerExt::getInstance()->isClearedTutorialQuest(nQuest::QUEST_ID(mpTutorialList->mArray[i]->mOpenQuestId))) {
+            openGuide(mpTutorialList->mArray[i]->mId);
+        }
+    }
 }
 
-__attribute__((weak)) void sTutorialGuide::loadGuideArc(u32 GuideNo) {
-    DDON_STUB("sTutorialGuide::loadGuideArc")
-    /* stub */
+void sTutorialGuide::loadGuideArc(u32 GuideNo) {
+    for (u32 i = 0; i < mOpenGuideList.length(); i++) {
+        mOpenGuideList[i]->releaseArchive();
+    }
+    for (u32 i = 0; i < mOpenGuideList.length(); i++) {
+        if (mOpenGuideList[i]->mGuideNo == GuideNo) {
+            mOpenGuideList[i]->requestArchive();
+            break;
+        }
+    }
 }
 
 bool sTutorialGuide::isFinishLoadGuideData(u32 GuideNo) {
-    // Approximate from the ELF
     if (mOpenGuideList.mLength != 0) {
         u32 i = 0;
         do {
@@ -112,7 +133,6 @@ void sTutorialGuide::createGuideData(u32 GuideNo) {
 }
 
 sTutorialGuide::cOpenGuideNo* sTutorialGuide::getOpenGuideData(u32 GuideNo) {
-    // Approximate from the ELF
     if (mOpenGuideList.mLength != 0) {
         u32 i = 0;
         do {
@@ -126,16 +146,16 @@ sTutorialGuide::cOpenGuideNo* sTutorialGuide::getOpenGuideData(u32 GuideNo) {
 }
 
 MT_CTSTR sTutorialGuide::getGuideName(u32 GuideNo) {
-    // Approximate from the ELF
     if (mpTutorialList != nullptr) {
         u32 v0_3 = mpTutorialList->mArray.mLength;
         if (v0_3 != 0) {
             MtObject* * v0_1 = mpTutorialList->mArray.getBuffer();
             for (unsigned int i0_2 = 0;;) {
-                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_1[static_cast<int>(i0_2)]) + 8)) == GuideNo) {
-                    if (v0_1[static_cast<int>(i0_2)] != nullptr) {
+                rTutorialList::cTutorialNode* pNode = static_cast<rTutorialList::cTutorialNode*>(v0_1[static_cast<int>(i0_2)]);
+                if (pNode->mId == GuideNo) {
+                    if (pNode != nullptr) {
                         if (mpTutorialName != nullptr) {
-                            return mpTutorialName->getMessage(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_1[static_cast<int>(i0_2)]) + 16));
+                            return mpTutorialName->getMessage(pNode->mTitleGmdIdx);
                         }
                     }
                     return "";
@@ -153,7 +173,6 @@ MT_CTSTR sTutorialGuide::getGuideName(u32 GuideNo) {
 }
 
 u32 sTutorialGuide::getCategory(u32 GuideNo) {
-    // Approximate from the ELF
     unsigned int v2_0;
     if (mpTutorialList == nullptr) {
         v2_0 = 0;
@@ -185,27 +204,40 @@ u32 sTutorialGuide::getCategory(u32 GuideNo) {
     return v2_0;
 }
 
-__attribute__((weak)) void sTutorialGuide::registerGuideFromSavedata() {
-    DDON_STUB("sTutorialGuide::registerGuideFromSavedata")
-    /* stub */
+void sTutorialGuide::registerGuideFromSavedata() {
+    cCharacterData::stTutorialGuide* pTutorialGuide = &sGame::getInstance()->mCharData.mCharData.mTutorialGuide;
+    for (u32 i = 0; i < cCharacterData::stTutorialGuide::TUTORIAL_GUIDE_NUM; i++) {
+        if (pTutorialGuide->mFinishTutorial[i / 32] & (1u << (i % 32))) {
+            if (isOpenGuide(i)) {
+                addOpenGuideNo(i);
+            }
+        }
+    }
+    mOpenGuideList.sort(guideSort, 0);
 }
 
-__attribute__((weak)) u32 sTutorialGuide::getLatestTutorialGuideNum() {
-    DDON_STUB("sTutorialGuide::getLatestTutorialGuideNum")
-    return {};
+u32 sTutorialGuide::getLatestTutorialGuideNum() {
+    u32 num = 0;
+    cCharacterData::stTutorialGuide* pTutorialGuide = &sGame::getInstance()->mCharData.mCharData.mTutorialGuide;
+    for (u32 i = 0; i < 5; i++) {
+        if (pTutorialGuide->mLatestTutorial[i] == 0) {
+            break;
+        }
+        num++;
+    }
+    return num;
 }
 
 u32 sTutorialGuide::getLatestTutorialGuide(u32 index) {
     return sGame::getInstance()->mCharData.mCharData.mTutorialGuide.mLatestTutorial[index];
 }
 
-__attribute__((weak)) void sTutorialGuide::addOpenGuideNo(u32 openGuideNo) {
-    DDON_STUB("sTutorialGuide::addOpenGuideNo")
-    /* stub */
+void sTutorialGuide::addOpenGuideNo(u32 openGuideNo) {
+    cOpenGuideNo* pGuideNo = new (16u) cOpenGuideNo(openGuideNo, getSortNo(openGuideNo));
+    mOpenGuideList.add(pGuideNo);
 }
 
 void sTutorialGuide::finalGame() {
-    // Approximate from the ELF
     if (mpTutorialDetail != nullptr) {
         mpTutorialDetail->release();
         mpTutorialDetail = nullptr;
@@ -266,7 +298,6 @@ sTutorialGuide::sTutorialGuide() {
 }
 
 sTutorialGuide::~sTutorialGuide() {
-    // Approximate from the ELF
     if (mOpenGuideList.mLength != 0) {
         u32 v0_0 = mOpenGuideList.mLength;
         unsigned int i0_3 = 0;
@@ -305,7 +336,7 @@ sTutorialGuide::MyDTI sTutorialGuide::DTI("sTutorialGuide", &::cSystem::DTI, 104
 
 sTutorialGuide* sTutorialGuide::mpInstance;
 
-__attribute__((weak)) MtObject* sTutorialGuide::MyDTI::newInstance() const {
+MtObject* sTutorialGuide::MyDTI::newInstance() const {
     return new (16u) sTutorialGuide;
 }
 
@@ -314,7 +345,6 @@ const MtDTI& sTutorialGuide::cOpenGuideNo::getDTI() const {
 }
 
 sTutorialGuide::cOpenGuideNo::~cOpenGuideNo() {
-    // Approximate from the ELF
     if (mpMessage != nullptr) {
         mpMessage->release();
         mpMessage = nullptr;
@@ -340,13 +370,19 @@ void sTutorialGuide::cOpenGuideNo::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mGuideNo", &mGuideNo, 0u, 0u);
 }
 
-__attribute__((weak)) void sTutorialGuide::cOpenGuideNo::move() {
-    DDON_STUB("sTutorialGuide::cOpenGuideNo::move")
-    /* stub */
+void sTutorialGuide::cOpenGuideNo::move() {
+    if (mRno == 0) {
+        if (isArcLoadFinish()) {
+            MtString tagName;
+            tagName.format("tutorial_guide_%d", mGuideNo);
+            mpDialogMsg = static_cast<rTutorialDialogMessage*>(sArchiveManager::getInstance()->createRes(tagName.ptr(), "RES_ID_TGUIDE_TDM", 1u, false));
+            mpMessage = static_cast<rGUIMessage*>(sArchiveManager::getInstance()->createRes(tagName.ptr(), "RES_ID_TGUIDE_GMD", 1u, false));
+            mRno = 1;
+        }
+    }
 }
 
 u32 sTutorialGuide::cOpenGuideNo::getImageId(u32 PageIdx) {
-    // Approximate from the ELF
     if (mpDialogMsg != nullptr) {
         if (PageIdx < mpDialogMsg->mPageInfo.mLength) {
             return static_cast<rTutorialDialogMessage::cDialogPage*>(mpDialogMsg->mPageInfo.getBuffer()[static_cast<int>(PageIdx)])->mImageId;
@@ -359,9 +395,8 @@ inline sTutorialGuide::cOpenGuideNo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps
 
 sTutorialGuide::cOpenGuideNo::MyDTI sTutorialGuide::cOpenGuideNo::DTI("sTutorialGuide::cOpenGuideNo", &::MtObject::DTI, 48ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* sTutorialGuide::cOpenGuideNo::MyDTI::newInstance() const {
-    DDON_STUB("sTutorialGuide::cOpenGuideNo::MyDTI::newInstance")
-    return nullptr;
+MtObject* sTutorialGuide::cOpenGuideNo::MyDTI::newInstance() const {
+    return new (16u) sTutorialGuide::cOpenGuideNo(0, 0);
 }
 
 template MtTypedArray<sTutorialGuide::cOpenGuideNo>::~MtTypedArray();

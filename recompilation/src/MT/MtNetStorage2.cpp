@@ -14,7 +14,6 @@
 #endif
 
 void MtNetStorage2::addListener(MtNetStorage2::Listener* listener) {
-    // Approximate from the ELF
     if (mIsThreadSafe) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -34,7 +33,6 @@ void MtNetStorage2::addListener(MtNetStorage2::Listener* listener) {
 }
 
 void MtNetStorage2::removeListener(MtNetStorage2::Listener* listener) {
-    // Approximate from the ELF
     if (mIsThreadSafe) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -61,37 +59,37 @@ void MtNetStorage2::abortRequest(u32 req_seq) {
     mRequestController.abort(req_seq);
 }
 
-__attribute__((weak)) void MtNetStorage2::Listener::onNtcDestruct() {
+void MtNetStorage2::Listener::onNtcDestruct() {
 }
 
-__attribute__((weak)) void MtNetStorage2::Listener::onAnsGetListSucceed(u32 req_seq, MtNetStorageList* storage_list) {
+void MtNetStorage2::Listener::onAnsGetListSucceed(u32 req_seq, MtNetStorageList* storage_list) {
 }
 
-__attribute__((weak)) void MtNetStorage2::Listener::onAnsGetListFail(u32 req_seq, MtNetError* net_err) {
+void MtNetStorage2::Listener::onAnsGetListFail(u32 req_seq, MtNetError* net_err) {
 }
 
-__attribute__((weak)) void MtNetStorage2::Listener::onAnsUnlinkSucceed(u32 req_seq) {
+void MtNetStorage2::Listener::onAnsUnlinkSucceed(u32 req_seq) {
 }
 
-__attribute__((weak)) void MtNetStorage2::Listener::onAnsUnlinkFail(u32 req_seq, MtNetError* net_err) {
+void MtNetStorage2::Listener::onAnsUnlinkFail(u32 req_seq, MtNetError* net_err) {
 }
 
-__attribute__((weak)) void MtNetStorage2::Listener::onAnsOpenSucceed(u32 req_seq) {
+void MtNetStorage2::Listener::onAnsOpenSucceed(u32 req_seq) {
 }
 
-__attribute__((weak)) void MtNetStorage2::Listener::onAnsOpenFail(u32 req_seq, MtNetError* net_err) {
+void MtNetStorage2::Listener::onAnsOpenFail(u32 req_seq, MtNetError* net_err) {
 }
 
-__attribute__((weak)) void MtNetStorage2::Listener::onAnsWriteSucceed(u32 req_seq) {
+void MtNetStorage2::Listener::onAnsWriteSucceed(u32 req_seq) {
 }
 
-__attribute__((weak)) void MtNetStorage2::Listener::onAnsWriteFail(u32 req_seq, MtNetError* net_err) {
+void MtNetStorage2::Listener::onAnsWriteFail(u32 req_seq, MtNetError* net_err) {
 }
 
-__attribute__((weak)) void MtNetStorage2::Listener::onAnsReadSucceed(u32 req_seq, s32 data_size) {
+void MtNetStorage2::Listener::onAnsReadSucceed(u32 req_seq, s32 data_size) {
 }
 
-__attribute__((weak)) void MtNetStorage2::Listener::onAnsReadFail(u32 req_seq, MtNetError* net_err) {
+void MtNetStorage2::Listener::onAnsReadFail(u32 req_seq, MtNetError* net_err) {
 }
 
 MtNetStorageInfo& MtNetStorageInfo::operator=(const MtNetStorageInfo& info) {

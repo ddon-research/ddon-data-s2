@@ -23,12 +23,17 @@ class MtSphere;
 class MtStream;
 class MtUI;
 class MtVector3;
+class cDDMaterialCtrl;
 class cParticleGeneratorModel;
+class cPrim;
 namespace nDraw { class IndexBuffer; }
 namespace nDraw { class Material; }
 namespace nDraw { class VertexBuffer; }
 class rMaterial;
 class rTexture;
+class uBaseModel;
+class uFog;
+class uISC;
 class uModel;
 class uOmSwingModel;
 class uSimSoftBody;
@@ -50,7 +55,12 @@ using u8 = unsigned char;
 
 class rModel : public cResource
 {
+    friend class cDDMaterialCtrl;
     friend class cParticleGeneratorModel;
+    friend class cPrim;
+    friend class uBaseModel;
+    friend class uFog;
+    friend class uISC;
     friend class uModel;
     friend class uOmSwingModel;
     friend class uSimSoftBody;
@@ -318,6 +328,44 @@ inline u32 rModel::getPrimitiveNum() const {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline const MtAABB& rModel::getBoundingBox() {
+    // unproven
+    return mBoundingBox;
+}
+
+inline const MtSphere& rModel::getBoundingSphere() {
+    return mBoundingSphere;
+}
+
+inline nDraw::IndexBuffer* rModel::getIndexBuffer() const {
+    return mpIndexBuffer;
+}
+
+inline const MtMatrix* rModel::getJointLocalMatrix() const {
+    return mLmat;
+}
+
+inline const u8* rModel::getJointTable() {
+    return mJointTable;
+}
+
+inline u32 rModel::getMaterialNum() const {
+    return this->mMaterialNum;
+}
+
+inline rModel::MODEL_INFO* rModel::getModelInfo() {
+    return &mModelInfo;
+}
+
+inline const rModel::PRIMITIVE_INFO* rModel::getPrimitives() const {
+    return mPrimitiveInfo;
+}
+
+inline const MtVector3& rModel::getQuantPosOffset() const {
+    // unproven
+    return mQuantPosOffset;
+}
 
 inline void* rModel::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rModel::DTI)->memAlloc(sz, align, ::rModel::DTI.::MtDTI::mID);

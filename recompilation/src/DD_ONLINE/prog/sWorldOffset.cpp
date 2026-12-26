@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "sWorldOffset.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -10,8 +11,10 @@
 #include "aStage.h"
 #include "../../XFramework/cArea.h"
 #include "../../XFramework/cSystem.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nNetMsgData.h"
-#include "nStage.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/sArea.h"
 #include "sAreaExt.h"
 #include "../../XFramework/sGUI.h"
@@ -37,15 +40,15 @@ void* sWorldOffset::operator new(size_t sz, u32 align) {
 }
 
 sWorldOffset::sWorldOffset() {
-    DDON_STUB("sWorldOffset::sWorldOffset")
-    /* stub */
+    mpInstance = this;
+    clear();
 }
 
 sWorldOffset::~sWorldOffset() {
     sWorldOffset::mpInstance = nullptr;
 }
 
-__attribute__((weak)) void sWorldOffset::createProperty(MtPropertyList& s) {
+void sWorldOffset::createProperty(MtPropertyList& s) {
 }
 
 __attribute__((weak)) void sWorldOffset::move() {
@@ -71,7 +74,7 @@ void sWorldOffset::clear() {
     mUpdate = false;
 }
 
-__attribute__((weak)) void sWorldOffset::InitEdit(const MtVector3& targetPos) {
+void sWorldOffset::InitEdit(const MtVector3& targetPos) {
     f32 startX = 300000.0f;
     f32 startZ = 500000.0f;
     f32 lengthX = 10000.0f;
@@ -103,9 +106,12 @@ void sWorldOffset::clearEdit() {
     mStatus = 1;
 }
 
-__attribute__((weak)) MtVector3 sWorldOffset::getRealPos(const MtVector3& worldPos) const {
-    DDON_STUB("sWorldOffset::getRealPos")
-    __builtin_unreachable();
+MtVector3 sWorldOffset::getRealPos(const MtVector3& worldPos) const {
+    MtVector3 realPos = worldPos;
+    if (this->isWorldOffset()) {
+        realPos -= this->mWorldAbsoluteOffset;
+    }
+    return realPos;
 }
 
 nNetMsgData::stNetPos sWorldOffset::getRealNetPos(const MtVector3& worldPos) const {
@@ -124,19 +130,47 @@ nNetMsgData::stNetPos sWorldOffset::getRealNetPos(const MtVector3& worldPos) con
     return realPos;
 }
 
-__attribute__((weak)) MtVector3 sWorldOffset::getRealOffset(s32 splitN, s32 splitM) {
-    DDON_STUB("sWorldOffset::getRealOffset")
-    __builtin_unreachable();
+MtVector3 sWorldOffset::getRealOffset(s32 splitN, s32 splitM) {
+    MtVector3 offset;
+    offset.x = MtVector3::Zero.x;
+    offset.y = MtVector3::Zero.y;
+    offset.z = MtVector3::Zero.z;
+    offset.pad_ = 0.0f;
+    if (sArea::getInstance()->mpArea[2] != nullptr) {
+        if (static_cast<aStage*>(sArea::getInstance()->mpArea[2])->getStageJointCtrl() != nullptr) {
+            offset.x = static_cast<aStage*>(sArea::getInstance()->mpArea[2])->getStageJointCtrl()->mSplitData.mStartPosX + (static_cast<aStage*>(sArea::getInstance()->mpArea[2])->getStageJointCtrl()->mSplitData.mLengthX * static_cast<float>(splitN));
+            offset.z = static_cast<aStage*>(sArea::getInstance()->mpArea[2])->getStageJointCtrl()->mSplitData.mStartPosZ + (static_cast<aStage*>(sArea::getInstance()->mpArea[2])->getStageJointCtrl()->mSplitData.mLengthZ * static_cast<float>(splitM));
+        } else {
+            if (static_cast<aStage*>(sArea::getInstance()->mpArea[2])->getStageFieldCtrl() != nullptr) {
+                offset.x = static_cast<aStage*>(sArea::getInstance()->mpArea[2])->getStageFieldCtrl()->mSplitData.mStartPosX + (static_cast<aStage*>(sArea::getInstance()->mpArea[2])->getStageFieldCtrl()->mSplitData.mLengthX * static_cast<float>(splitN));
+                offset.z = static_cast<aStage*>(sArea::getInstance()->mpArea[2])->getStageFieldCtrl()->mSplitData.mStartPosZ + (static_cast<aStage*>(sArea::getInstance()->mpArea[2])->getStageFieldCtrl()->mSplitData.mLengthZ * static_cast<float>(splitM));
+            }
+        }
+    }
+    return offset;
 }
 
-__attribute__((weak)) MtVector3 sWorldOffset::getOffsetPos(const MtVector3& RealPos) const {
-    DDON_STUB("sWorldOffset::getOffsetPos")
-    __builtin_unreachable();
+MtVector3 sWorldOffset::getOffsetPos(const MtVector3& RealPos) const {
+    MtVector3 world_pos = RealPos;
+    if (this->isWorldOffset()) {
+        world_pos += this->mWorldAbsoluteOffset;
+    }
+    return world_pos;
 }
 
-__attribute__((weak)) MtVector3 sWorldOffset::getOffsetNetPos(const nNetMsgData::stNetPos& RealPos) const {
-    DDON_STUB("sWorldOffset::getOffsetNetPos")
-    __builtin_unreachable();
+MtVector3 sWorldOffset::getOffsetNetPos(const nNetMsgData::stNetPos& RealPos) const {
+    MtVector3 world_pos;
+    world_pos.pad_ = 0.0f;
+    if (isWorldOffset()) {
+        world_pos.x = static_cast<float>(RealPos.x + static_cast<double>(mWorldAbsoluteOffset.x));
+        world_pos.y = RealPos.y + mWorldAbsoluteOffset.y;
+        world_pos.z = static_cast<float>(RealPos.z + static_cast<double>(mWorldAbsoluteOffset.z));
+    } else {
+        world_pos.x = static_cast<float>(RealPos.x);
+        world_pos.y = RealPos.y;
+        world_pos.z = static_cast<float>(RealPos.z);
+    }
+    return world_pos;
 }
 
 __attribute__((weak)) bool sWorldOffset::calcOffset(const MtVector3& targetPos) {
@@ -155,17 +189,7 @@ sWorldOffset::MyDTI sWorldOffset::DTI("sWorldOffset", &::cSystem::DTI, 96ul, 0u,
 
 sWorldOffset* sWorldOffset::mpInstance;
 
-__attribute__((weak)) MtObject* sWorldOffset::MyDTI::newInstance() const {
-    sWorldOffset* t1 = new (16u) sWorldOffset;
-    sWorldOffset::mpInstance = t1;
-    t1->mRno = 0;
-    t1->mIdZ = -1;
-    t1->mIdX = -1;
-    t1->mEnabelWorldOffset = false;
-    t1->mStatus = ST_INIT;
-    t1->mWorldOffset = MtVector3::Zero;
-    t1->mWorldAbsoluteOffset = MtVector3::Zero;
-    t1->mUpdate = false;
-    return t1;
+MtObject* sWorldOffset::MyDTI::newInstance() const {
+    return new (16u) sWorldOffset;
 }
 

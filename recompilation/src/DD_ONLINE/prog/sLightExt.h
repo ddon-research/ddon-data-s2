@@ -287,6 +287,10 @@ inline uDDOModel* sLightExt::getTargetModel() {
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../XFramework/cResource.h"
 
+inline void sLightExt::setTargetModel(uDDOModel* target) {
+    mpuTargetModel = target;
+}
+
 inline void* rActorLight::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rActorLight::DTI)->memAlloc(sz, align, ::rActorLight::DTI.::MtDTI::getID());
 }

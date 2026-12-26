@@ -25,6 +25,7 @@ class cMenuActiveList;
 class cMenuBase;
 class cMenuBlackList;
 class cMenuFriendList;
+class cMenuGetCharacterName;
 class cMenuRecentList;
 namespace nCharacterData { struct stCharacterName; }
 class rGUI;
@@ -48,6 +49,7 @@ using u32 = unsigned int;
 
 class uGUICommunityList : public uGUIBase
 {
+    friend class cMenuGetCharacterName;
     friend class sGUIExt;
 public:
     enum
@@ -596,6 +598,10 @@ inline void* uGUICommunityList::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline u32 uGUICommunityList::getDstCharacterId() {
+    return this->mDstCharacterId;
+}
+
 inline void uGUICommunityList::reqCloseUI() {
     this->mReqClose = true;
 }
@@ -658,21 +664,81 @@ inline void* uGUICommunityList::cTabDataFriendList::operator new(size_t sz, void
     return p_addr;
 }
 
+inline uGUICommunityList::cTabDataFriendList::cTabDataFriendList() {
+}
+
 inline void* uGUICommunityList::cTabDataActiveList::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline uGUICommunityList::cTabDataActiveList::cTabDataActiveList() {
 }
 
 inline void* uGUICommunityList::cTabDataNearPlayerList::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline uGUICommunityList::cTabDataNearPlayerList::cTabDataNearPlayerList() {
+}
+
 inline void* uGUICommunityList::cTabDataBlackList::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline uGUICommunityList::cTabDataBlackList::cTabDataBlackList() {
 }
 
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../XFramework/cGUIInstance.h"
+#include "sGUIExt.h"
+
+#include <stdio.h>
+inline bool uGUICommunityList::isExclude(u32 characterId) {
+    if (mpExcludeList != nullptr) {
+        for (u32 i = 0; i < mpExcludeList->length(); i++) {
+            if ((*mpExcludeList)[i]->m_unCharacterID == characterId) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+inline void uGUICommunityList::cTabData::setComment(MT_STR pDst, MT_CTSTR pSrc) {
+    MT_CHAR tmpComment[61];
+    cGUIUtility::getStrFromCharNum(tmpComment, pSrc, 20, sizeof(tmpComment));
+    MtString replaceWord;
+    cGUIUtility::replaceNGWord(replaceWord, tmpComment, 0);
+    snprintf(pDst, uGUICommunityList::cTabDataInData::STR_MAX_LENGTH, "%s", replaceWord.ptr());
+}
+
+inline void uGUICommunityList::cTabDataInData::clearData() {
+    mpName[0] = '\0';
+    mJob = 0;
+    mLv = 1;
+    mServer = 0;
+    mLobby = 0;
+    mpComment[0] = '\0';
+    mpUnion[0] = '\0';
+    mIsFavorite = false;
+    mIsDisable = false;
+    mOnlineStatus = 0;
+    mDispPattern = 0;
+    mAddInfo = 0;
+}
+
+inline MT_CTSTR uGUICommunityList::cTabDataInData::getGMDMessage(u32 GmdIdx) {
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpOwner->getMessageRes(), GmdIdx);
+}
+
+inline cGUIInstance* uGUICommunityList::cTabDataInData::getInstancePointer(cGUIInstNull* pInst, u32 instId) {
+    if (pInst->getDuplicateId() != 0xffffffff) {
+        return pInst->getDuplicateInstanceFromId(instId);
+    }
+    return pInst->getInstanceFromId(instId);
+}
 
 inline MtAllocator* uGUICommunityList::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUICommunityList::DTI);
@@ -714,16 +780,32 @@ inline void uGUICommunityList::cScrollItemList::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUICommunityList::cScrollItemList::DTI)->memFree(p_addr);
 }
 
+inline void* uGUICommunityList::cTabDataFriendList::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUICommunityList::cTabDataFriendList::DTI)->memAlloc(sz, align, ::uGUICommunityList::cTabDataFriendList::DTI.::MtDTI::getID());
+}
+
 inline void uGUICommunityList::cTabDataFriendList::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUICommunityList::cTabDataFriendList::DTI)->memFree(p_addr);
+}
+
+inline void* uGUICommunityList::cTabDataActiveList::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUICommunityList::cTabDataActiveList::DTI)->memAlloc(sz, align, ::uGUICommunityList::cTabDataActiveList::DTI.::MtDTI::getID());
 }
 
 inline void uGUICommunityList::cTabDataActiveList::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUICommunityList::cTabDataActiveList::DTI)->memFree(p_addr);
 }
 
+inline void* uGUICommunityList::cTabDataNearPlayerList::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUICommunityList::cTabDataNearPlayerList::DTI)->memAlloc(sz, align, ::uGUICommunityList::cTabDataNearPlayerList::DTI.::MtDTI::getID());
+}
+
 inline void uGUICommunityList::cTabDataNearPlayerList::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUICommunityList::cTabDataNearPlayerList::DTI)->memFree(p_addr);
+}
+
+inline void* uGUICommunityList::cTabDataBlackList::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUICommunityList::cTabDataBlackList::DTI)->memAlloc(sz, align, ::uGUICommunityList::cTabDataBlackList::DTI.::MtDTI::getID());
 }
 
 inline void uGUICommunityList::cTabDataBlackList::operator delete(void* p_addr) {

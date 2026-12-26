@@ -45,7 +45,6 @@ MT_CTSTR rFieldAreaMarkerInfo::getExt() const {
 }
 
 rFieldAreaMarkerInfo::~rFieldAreaMarkerInfo() {
-    // Approximate from the ELF
     if (mMarkerInfoList.mLength != 0) {
         u32 v0_0 = mMarkerInfoList.mLength;
         unsigned int i0_3 = 0;
@@ -85,16 +84,16 @@ bool rFieldAreaMarkerInfo::load(MtStream& in) {
     return false;
 }
 
-__attribute__((weak)) bool rFieldAreaMarkerInfo::save(MtStream& out) {
-        MtDataWriter w(out, 4096, 4096);
-        nDDOIO::writeData(w, 0x494D46u);
-        nDDOIO::writeData(w, 1u);
-        nDDOIO::writeData(w, mFieldAreaId);
-        (&w)->writeU32(mMarkerInfoList.size());
-        for (u32 t1 = 0; t1 < mMarkerInfoList.size(); ++t1) {
-            static_cast<cMarkerInfo*>(mMarkerInfoList.mpArray[(s32)t1])->save(w);
-        }
-        return true;
+bool rFieldAreaMarkerInfo::save(MtStream& out) {
+    MtDataWriter w(out, 4096, 4096);
+    nDDOIO::writeData(w, 0x494D46u);
+    nDDOIO::writeData(w, 1u);
+    nDDOIO::writeData(w, mFieldAreaId);
+    (&w)->writeU32(mMarkerInfoList.size());
+    for (u32 t1 = 0; t1 < mMarkerInfoList.size(); ++t1) {
+        static_cast<cMarkerInfo*>(mMarkerInfoList.mpArray[(s32)t1])->save(w);
+    }
+    return true;
 }
 
 inline rFieldAreaMarkerInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -127,7 +126,6 @@ void rFieldAreaMarkerInfo::cMarkerInfo::load(MtDataReader& r) {
 }
 
 void rFieldAreaMarkerInfo::cMarkerInfo::save(MtDataWriter& w) {
-    // Approximate from the ELF
     MtFloat3 frame56;
     frame56.x = mPos.x;
     frame56.y = mPos.y;
@@ -143,7 +141,6 @@ inline rFieldAreaMarkerInfo::cMarkerInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDT
 rFieldAreaMarkerInfo::cMarkerInfo::MyDTI rFieldAreaMarkerInfo::cMarkerInfo::DTI("rFieldAreaMarkerInfo::cMarkerInfo", &::MtObject::DTI, 48ul, 0u, 0u);
 
 MtObject* rFieldAreaMarkerInfo::cMarkerInfo::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) rFieldAreaMarkerInfo::cMarkerInfo;
 }
 

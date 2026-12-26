@@ -139,6 +139,50 @@ inline void* cpEmParamCtrl::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cpOcdCtrl.h"
+#include "rNamedParam.h"
+#include "uEnemy.h"
+
+inline f32 cpEmParamCtrl::calcShrinkBlowAdj(cpEmParamCtrl::ENDURANCE_TYPE type, u32 regionNo, cpEmParamCtrl::stTempInfoSet& info) const {
+    f32 adj = 1.0f;
+    if (info.mpOcdCtrl->isOcdActive(nObjCondition::OCD_GOOD_ENDURANCE)) {
+        adj = info.mpOcdCtrl->getOcdFreeParam(nObjCondition::OCD_GOOD_ENDURANCE, 0);
+    }
+    switch (type) {
+        case TYPE_SHRINK: {
+            const cNamedParam* pNamedParam = mpEnemy->getNamedParam();
+            if (pNamedParam != nullptr) {
+                if (regionNo == 0) {
+                    adj *= pNamedParam->getShrinkEnduranceMain() / 100.0f;
+                } else {
+                    adj *= pNamedParam->getShrinkEnduranceSub() / 100.0f;
+                }
+            }
+            break;
+        }
+        case TYPE_BLOW: {
+            const cNamedParam* pNamedParam = mpEnemy->getNamedParam();
+            if (pNamedParam != nullptr) {
+                if (regionNo == 0) {
+                    adj *= pNamedParam->getBlowEnduranceMain() / 100.0f;
+                } else {
+                    adj *= pNamedParam->getBlowEnduranceSub() / 100.0f;
+                }
+            }
+            break;
+        }
+        case TYPE_RAGE_SHRINK: {
+            const cNamedParam* pNamedParam = mpEnemy->getNamedParam();
+            if (pNamedParam != nullptr) {
+                adj *= pNamedParam->getBlowEnduranceMain() / 100.0f;
+            }
+            break;
+        }
+        default:
+            break;
+    }
+    return adj;
+}
 
 inline MtAllocator* cpEmParamCtrl::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpEmParamCtrl::DTI);

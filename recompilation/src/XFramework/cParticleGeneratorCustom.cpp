@@ -35,9 +35,14 @@ bool cParticleGeneratorCustom::constructParam(uEffect* pOwner, u32 ListNo, u32 M
     }
 }
 
-__attribute__((weak)) void cParticleGeneratorCustom::initParam() {
-    DDON_STUB("cParticleGeneratorCustom::initParam")
-    /* stub */
+void cParticleGeneratorCustom::initParam() {
+    cParticleGenerator::initParam();
+    mDrawType = 49;
+    rEffectList::EFL_PARTICLE_CUSTOM* t0 = static_cast<rEffectList::EFL_PARTICLE_CUSTOM*>(mpParticleParam);
+    mColorFlag = t0->ColorFlag;
+    mColor[0].rgba = t0->Color[0].rgba;
+    mColor[1].rgba = t0->Color[1].rgba;
+    mpOrgColor = t0->Color;
 }
 
 bool cParticleGeneratorCustom::allocMemory() {
@@ -63,7 +68,6 @@ void cParticleGeneratorCustom::draw(cDraw* pDraw, s32 Transparency, u8* pDrawBuf
 }
 
 bool cParticleGeneratorCustom::initParticle(cParticle* pParticle, cParticleGenerator::ParticleParam& Param) {
-    // Approximate from the ELF
     if (this->cParticleGenerator::initParticle(pParticle, Param)) {
         mpOwner->initParticleCustom(static_cast<cParticleGenerator*>(this), pParticle, Param.mLifeRate);
         setVolumeBlendRate(pParticle);
@@ -73,9 +77,26 @@ bool cParticleGeneratorCustom::initParticle(cParticle* pParticle, cParticleGener
     }
 }
 
-__attribute__((weak)) bool cParticleGeneratorCustom::moveParticleLoop() {
-    DDON_STUB("cParticleGeneratorCustom::moveParticleLoop")
-    return {};
+bool cParticleGeneratorCustom::moveParticleLoop() {
+    if (!cParticleGenerator::moveParticleLoop()) {
+        return false;
+    }
+    cParticle* pParticle = mpMoveTopParticle;
+    while (pParticle != nullptr) {
+        pParticle->prefetch4();
+        if (mpOwner->moveParticleCustom(this, pParticle)) {
+            pParticle = pParticle->mpNext;
+        } else {
+            pParticle = closeParticle(pParticle);
+        }
+        mParticleMoveNum++;
+    }
+    if (mColorCorrectType != 0) {
+        for (cCustomParticle* pCustom = static_cast<cCustomParticle*>(mpMoveTopParticle); pCustom != nullptr; pCustom = static_cast<cCustomParticle*>(pCustom->mpNext)) {
+            mpOwner->correctColorIntensity(this, &pCustom->mColor[pCustom->mCurDataIndex], 1, &pCustom->mIntensity[pCustom->mCurDataIndex]);
+        }
+    }
+    return true;
 }
 
 inline cParticleGeneratorCustom::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

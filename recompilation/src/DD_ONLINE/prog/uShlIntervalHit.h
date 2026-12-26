@@ -156,17 +156,26 @@ public:
     static MyDTI DTI;
 };
 
-inline cShlParamIntervalHit<uShlIntervalHit<uShlBase>, cShlParamBase>::cShlParamIntervalHit() : mHitInterVal(0.0f), mSeNo(-1), mEfNo(-1), mColNo(-1), mIsUseRandamInterVal(false) {
-    for (u32 i = 0; i < 10u; i++) {
-        mRandamInterVal.elems[i] = 0.0f;
-    }
+inline cShlParamIntervalHit<uShlIntervalHit<uShlBase>, cShlParamBase>::cShlParamIntervalHit() : mRandamInterVal() {
+    this->mHitInterVal = 0.0f;
+    this->mSeNo = -1;
+    this->mEfNo = -1;
+    this->mColNo = -1;
+    this->mIsUseRandamInterVal = false;
 }
 
-inline cShlParamIntervalHit<uShlIntervalHit<uShlStick>, cShlParamStick>::cShlParamIntervalHit() : mHitInterVal(0.0f), mSeNo(-1), mEfNo(-1), mColNo(-1), mIsUseRandamInterVal(false) {
-    for (u32 i = 0; i < 10u; i++) {
-        mRandamInterVal.elems[i] = 0.0f;
-    }
+inline cShlParamIntervalHit<uShlIntervalHit<uShlStick>, cShlParamStick>::cShlParamIntervalHit() : mRandamInterVal() {
+    this->mHitInterVal = 0.0f;
+    this->mSeNo = -1;
+    this->mEfNo = -1;
+    this->mColNo = -1;
+    this->mIsUseRandamInterVal = false;
 }
+
+// Included after the classes: the generic bodies below need these complete.
+#include "../../MT/MtAllocator.h"
+#include "../../MT/MtMemoryAllocator.h"
+#include "../../MT/MtObject.h"
 
 template <typename ParentClass>
 const MtDTI& uShlIntervalHit<ParentClass>::getDTI() const {
@@ -175,4 +184,27 @@ const MtDTI& uShlIntervalHit<ParentClass>::getDTI() const {
 
 template <typename ParentClass>
 uShlIntervalHit<ParentClass>::~uShlIntervalHit() {
+}
+
+template <typename ParentClass>
+inline void* uShlIntervalHit<ParentClass>::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uShlIntervalHit<ParentClass>::DTI)->memAlloc(sz, align, ::uShlIntervalHit<ParentClass>::DTI.MtDTI::getID());
+}
+
+template <typename ParentClass>
+inline uShlIntervalHit<ParentClass>::uShlIntervalHit() {
+    this->mpIntervalAtkNode = nullptr;
+    this->mCounter = 0;
+    this->mIsCreatedCol = false;
+    this->mIsOnce = false;
+    this->mIntervalTimer = 0.0f;
+    this->mHitingTimer = 0.0f;
+}
+
+inline void* cShlParamIntervalHit<uShlIntervalHit<uShlBase>, cShlParamBase>::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cShlParamIntervalHit<uShlIntervalHit<uShlBase>, cShlParamBase>::DTI)->memAlloc(sz, align, ::cShlParamIntervalHit<uShlIntervalHit<uShlBase>, cShlParamBase>::DTI.::MtDTI::getID());
+}
+
+inline void* cShlParamIntervalHit<uShlIntervalHit<uShlStick>, cShlParamStick>::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cShlParamIntervalHit<uShlIntervalHit<uShlStick>, cShlParamStick>::DTI)->memAlloc(sz, align, ::cShlParamIntervalHit<uShlIntervalHit<uShlStick>, cShlParamStick>::DTI.::MtDTI::getID());
 }

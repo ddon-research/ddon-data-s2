@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIQuestInfo.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -19,7 +20,10 @@
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
 #include "nGUIExt.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nQuest.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -35,6 +39,7 @@
 #include "uGUIBase.h"
 #include "uGUIPopDetail01.h"
 #include "uGUIPopRmcQuestInfo.h"
+#include "uGUIQuestBoardBase.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
@@ -47,8 +52,17 @@ void* uGUIQuestInfo::operator new(size_t sz, u32 align) {
     return uGUIQuestInfo::getAllocator()->memAlloc(sz, align, uGUIQuestInfo::DTI.getID());
 }
 
-__attribute__((noinline)) uGUIQuestInfo::~uGUIQuestInfo() {
-    // Approximate from the ELF
+uGUIQuestInfo::uGUIQuestInfo(u32 initFlags) : uGUIBase(initFlags | 1u, false), mpGUIRes(nullptr), mpGMDRes(nullptr), mpInstNull(nullptr), mFlowId(FLOW_NONE), mDrawItemId(0u), mSelectItemId(0u), mVar(), mpDecideCtrl(nullptr), mpCancelCtrl(nullptr), mpUDCtrl(nullptr), mpLRCtrl(nullptr), mpBtnCtrl(nullptr), mpOwner(nullptr), mpPopDetail(nullptr), mpPopBonus(nullptr), mQuestInfoResult(QUEST_INFO_RESULT_NONE), mDispPos(MtVector3::Zero), mIsCleared(true), mIsUpdateDetail(false), mIsMove(false), mIsOrderEnable(false), mIsEnd(false), mIsUpdateAfterDraw(false), mIsWaitOrderProgress(false), mMode(0u) {
+    for (u32 i = 0; i < QI_BIT_MAX; i++) {
+        memset(&mTblGuide[i], 0, sizeof(mTblGuide[i]));
+    }
+    orBaseF(BASEF_USE_ITEM_INFO);
+    setEndType(ENDTYPE_EXIT);
+    setBasePointerPriority(8, 1);
+    setArcTag(rArchiveListArray::convTagId("uGUIQuestInfo"), 0, false);
+}
+
+uGUIQuestInfo::~uGUIQuestInfo() {
     if (mpGMDRes != nullptr) {
         mpGMDRes->release();
         mpGMDRes = nullptr;
@@ -60,7 +74,7 @@ __attribute__((noinline)) uGUIQuestInfo::~uGUIQuestInfo() {
     mpGUIRes = nullptr;
 }
 
-__attribute__((weak)) void uGUIQuestInfo::createProperty(MtPropertyList& s) {
+void uGUIQuestInfo::createProperty(MtPropertyList& s) {
 }
 
 bool uGUIQuestInfo::loadResource() {
@@ -109,9 +123,20 @@ void uGUIQuestInfo::updatePtr() {
     mpPopBonus = nullptr;
 }
 
-__attribute__((weak)) void uGUIQuestInfo::setIndexData(nQuest::SCHEDULE_ID scheduleId) {
-    DDON_STUB("uGUIQuestInfo::setIndexData")
-    /* stub */
+void uGUIQuestInfo::setIndexData(nQuest::SCHEDULE_ID scheduleId) {
+    if (scheduleId == nQuest::INVALID_SCHEDULE_ID) {
+        clearDetail();
+        return;
+    }
+    if (scheduleId != mIndexData.getScheduleId() || mIsCleared) {
+        mIndexData = nQuest::cGUIInfoData(scheduleId);
+        if (nQuest::getQuestLogDispType(mIndexData.getQuestType()) == nQuest::QUEST_UI_DISP_TYPE_MAIN) {
+            mTexLoader.request(mIndexData.getQuestIdU32(), false);
+        }
+        mQuestInfoResult = 0;
+        mIsUpdateDetail = true;
+        setFlowId(FLOW_WAIT);
+    }
 }
 
 void uGUIQuestInfo::setFocus(bool isFocus) {
@@ -239,8 +264,7 @@ void uGUIQuestInfo::adjustScale() {
     }
 }
 
-__attribute__((weak)) void uGUIQuestInfo::setFlowId(u32 flow_id) {
-    // Approximate from the ELF
+void uGUIQuestInfo::setFlowId(u32 flow_id) {
     mFlowId = flow_id;
     if (mpDecideCtrl != nullptr) {
         mpDecideCtrl->mCtrlF = mpDecideCtrl->mCtrlF | 8u;
@@ -292,9 +316,48 @@ __attribute__((weak)) void uGUIQuestInfo::setFlowId(u32 flow_id) {
     }
 }
 
-__attribute__((weak)) void uGUIQuestInfo::moveInput() {
-    DDON_STUB("uGUIQuestInfo::moveInput")
-    /* stub */
+void uGUIQuestInfo::moveInput() {
+    if (mpOwner != nullptr && mpOwner->mInputEventId != 0) {
+        return;
+    }
+    if (mQuestInfoResult != 0) {
+        return;
+    }
+    switch (mFlowId) {
+        case FLOW_WAIT:
+            if (mIsMove) {
+                if (mpCancelCtrl != nullptr) {
+                    mpCancelCtrl->execute();
+                }
+            } else if (!mIsUpdateDetail && mIndexData.getScheduleId() != nQuest::INVALID_SCHEDULE_ID) {
+                if (mpLRCtrl != nullptr) {
+                    mpLRCtrl->execute();
+                }
+                if (mpBtnCtrl != nullptr) {
+                    mpBtnCtrl->execute();
+                }
+            }
+            break;
+        case FLOW_INFO:
+            mIsOrderEnable = sQuestManagerExt::getInstance()->isEnableOrderButton(mIndexData.getScheduleId());
+            if (mpCancelCtrl != nullptr) {
+                mpCancelCtrl->execute();
+            }
+            if (mpUDCtrl != nullptr) {
+                mpUDCtrl->execute();
+            }
+            if (mpLRCtrl != nullptr) {
+                mpLRCtrl->execute();
+            }
+            if (mpBtnCtrl != nullptr) {
+                mpBtnCtrl->execute();
+            }
+            mDetail.mScrollCtrl.executeCtrl();
+            if (mpDecideCtrl != nullptr) {
+                mpDecideCtrl->execute();
+            }
+            break;
+    }
 }
 
 void uGUIQuestInfo::moveEvent() {
@@ -329,13 +392,309 @@ void uGUIQuestInfo::moveEvent() {
     }
 }
 
-__attribute__((weak)) void uGUIQuestInfo::updateMove() {
-    DDON_STUB("uGUIQuestInfo::updateMove")
-    /* stub */
+void uGUIQuestInfo::updateMove() {
+    // Approximate from the ELF
+    if (!mIsWaitOrderProgress) {
+        if (mIsEnd) {
+            mEndType = 0;
+            setFlowId(4u);
+        } else {
+            if (mFlowId != 3) {
+                if (mFlowId == 1) {
+                    if (!mIsUpdateDetail) {
+                        if (mIsMove) {
+                            setFlowId(2u);
+                        }
+                    } else {
+                        setupDetail();
+                        if (!mIsUpdateDetail) {
+                            if (mIsMove) {
+                                setFlowId(2u);
+                            }
+                        }
+                    }
+                }
+            } else {
+                if (sQuestManagerExt::getInstance()->isFinishedOrderLightQuest()) {
+                    setFlowId(1u);
+                }
+            }
+            if (!mIsUpdateDetail) {
+                mMain.mBtnYes.setEnable(mIsOrderEnable);
+                if (mDetail.mReward.mRewardIndex < mDetail.mScrollCtrl.mInfoArray.mLength) {
+                    cListInfo* pInfo = static_cast<cListInfo*>(mDetail.mScrollCtrl.mInfoArray.getBuffer()[static_cast<int>(mDetail.mReward.mRewardIndex)]);
+                    if (pInfo != nullptr) {
+                        if (pInfo->mIsReward) {
+                            bool t2 = pInfo->mIsMouseCheck;
+                            (&mDetail.mReward.mReward[0].mIcon)->update();
+                            mDetail.mReward.mReward[0].mIcon.setAutoDispName(t2, true);
+                            (&mDetail.mReward.mReward[1].mIcon)->update();
+                            mDetail.mReward.mReward[1].mIcon.setAutoDispName(t2, true);
+                            (&mDetail.mReward.mReward[2].mIcon)->update();
+                            mDetail.mReward.mReward[2].mIcon.setAutoDispName(t2, true);
+                            (&mDetail.mReward.mReward[3].mIcon)->update();
+                            mDetail.mReward.mReward[3].mIcon.setAutoDispName(t2, true);
+                            (&mDetail.mReward.mReward[4].mIcon)->update();
+                            mDetail.mReward.mReward[4].mIcon.setAutoDispName(t2, true);
+                            mDetail.mScrollCtrl.uGUIBase::cScrollList::update(getDeltaTime());
+                            (&mMain.mBtnYes)->update();
+                            (&mMain.mBtnNo)->update();
+                            updateItemDetail();
+                        } else {
+                            (&mDetail.mReward.mReward[0].mIcon)->update();
+                            mDetail.mReward.mReward[0].mIcon.setAutoDispName(false, true);
+                            (&mDetail.mReward.mReward[1].mIcon)->update();
+                            mDetail.mReward.mReward[1].mIcon.setAutoDispName(false, true);
+                            (&mDetail.mReward.mReward[2].mIcon)->update();
+                            mDetail.mReward.mReward[2].mIcon.setAutoDispName(false, true);
+                            (&mDetail.mReward.mReward[3].mIcon)->update();
+                            mDetail.mReward.mReward[3].mIcon.setAutoDispName(false, true);
+                            (&mDetail.mReward.mReward[4].mIcon)->update();
+                            mDetail.mReward.mReward[4].mIcon.setAutoDispName(false, true);
+                            mDetail.mScrollCtrl.uGUIBase::cScrollList::update(getDeltaTime());
+                            (&mMain.mBtnYes)->update();
+                            (&mMain.mBtnNo)->update();
+                            updateItemDetail();
+                        }
+                    } else {
+                        (&mDetail.mReward.mReward[0].mIcon)->update();
+                        mDetail.mReward.mReward[0].mIcon.setAutoDispName(false, true);
+                        (&mDetail.mReward.mReward[1].mIcon)->update();
+                        mDetail.mReward.mReward[1].mIcon.setAutoDispName(false, true);
+                        (&mDetail.mReward.mReward[2].mIcon)->update();
+                        mDetail.mReward.mReward[2].mIcon.setAutoDispName(false, true);
+                        (&mDetail.mReward.mReward[3].mIcon)->update();
+                        mDetail.mReward.mReward[3].mIcon.setAutoDispName(false, true);
+                        (&mDetail.mReward.mReward[4].mIcon)->update();
+                        mDetail.mReward.mReward[4].mIcon.setAutoDispName(false, true);
+                        mDetail.mScrollCtrl.uGUIBase::cScrollList::update(getDeltaTime());
+                        (&mMain.mBtnYes)->update();
+                        (&mMain.mBtnNo)->update();
+                        updateItemDetail();
+                    }
+                } else {
+                    (&mDetail.mReward.mReward[0].mIcon)->update();
+                    mDetail.mReward.mReward[0].mIcon.setAutoDispName(false, true);
+                    (&mDetail.mReward.mReward[1].mIcon)->update();
+                    mDetail.mReward.mReward[1].mIcon.setAutoDispName(false, true);
+                    (&mDetail.mReward.mReward[2].mIcon)->update();
+                    mDetail.mReward.mReward[2].mIcon.setAutoDispName(false, true);
+                    (&mDetail.mReward.mReward[3].mIcon)->update();
+                    mDetail.mReward.mReward[3].mIcon.setAutoDispName(false, true);
+                    (&mDetail.mReward.mReward[4].mIcon)->update();
+                    mDetail.mReward.mReward[4].mIcon.setAutoDispName(false, true);
+                    mDetail.mScrollCtrl.uGUIBase::cScrollList::update(getDeltaTime());
+                    (&mMain.mBtnYes)->update();
+                    (&mMain.mBtnNo)->update();
+                    updateItemDetail();
+                }
+            }
+            mTexLoader.update(getDeltaTime());
+        }
+    } else {
+        sQuestManagerExt* t0 = sQuestManagerExt::getInstance();
+        bool t1 = t0->isQuestOrderProgress(mIndexData.getScheduleId());
+        if (!t1) {
+            if (mIsEnd) {
+                mEndType = 0;
+                setFlowId(4u);
+            } else {
+                if (mFlowId == 3) {
+                    if (sQuestManagerExt::getInstance()->isFinishedOrderLightQuest()) {
+                        setFlowId(1u);
+                    }
+                } else {
+                    if (mFlowId == 1) {
+                        if (!mIsUpdateDetail) {
+                            if (mIsMove) {
+                                setFlowId(2u);
+                            }
+                        } else {
+                            setupDetail();
+                            if (!mIsUpdateDetail) {
+                                if (mIsMove) {
+                                    setFlowId(2u);
+                                }
+                            }
+                        }
+                    }
+                }
+                if (!mIsUpdateDetail) {
+                    mMain.mBtnYes.setEnable(mIsOrderEnable);
+                    if (mDetail.mReward.mRewardIndex < mDetail.mScrollCtrl.mInfoArray.mLength) {
+                        cListInfo* pInfo = static_cast<cListInfo*>(mDetail.mScrollCtrl.mInfoArray.getBuffer()[static_cast<int>(mDetail.mReward.mRewardIndex)]);
+                        if (pInfo != nullptr) {
+                            if (pInfo->mIsReward) {
+                                bool t2 = pInfo->mIsMouseCheck;
+                                (&mDetail.mReward.mReward[0].mIcon)->update();
+                                mDetail.mReward.mReward[0].mIcon.setAutoDispName(t2, true);
+                                (&mDetail.mReward.mReward[1].mIcon)->update();
+                                mDetail.mReward.mReward[1].mIcon.setAutoDispName(t2, true);
+                                (&mDetail.mReward.mReward[2].mIcon)->update();
+                                mDetail.mReward.mReward[2].mIcon.setAutoDispName(t2, true);
+                                (&mDetail.mReward.mReward[3].mIcon)->update();
+                                mDetail.mReward.mReward[3].mIcon.setAutoDispName(t2, true);
+                                (&mDetail.mReward.mReward[4].mIcon)->update();
+                                mDetail.mReward.mReward[4].mIcon.setAutoDispName(t2, true);
+                                mDetail.mScrollCtrl.uGUIBase::cScrollList::update(getDeltaTime());
+                                (&mMain.mBtnYes)->update();
+                                (&mMain.mBtnNo)->update();
+                                updateItemDetail();
+                            } else {
+                                (&mDetail.mReward.mReward[0].mIcon)->update();
+                                mDetail.mReward.mReward[0].mIcon.setAutoDispName(false, true);
+                                (&mDetail.mReward.mReward[1].mIcon)->update();
+                                mDetail.mReward.mReward[1].mIcon.setAutoDispName(false, true);
+                                (&mDetail.mReward.mReward[2].mIcon)->update();
+                                mDetail.mReward.mReward[2].mIcon.setAutoDispName(false, true);
+                                (&mDetail.mReward.mReward[3].mIcon)->update();
+                                mDetail.mReward.mReward[3].mIcon.setAutoDispName(false, true);
+                                (&mDetail.mReward.mReward[4].mIcon)->update();
+                                mDetail.mReward.mReward[4].mIcon.setAutoDispName(false, true);
+                                mDetail.mScrollCtrl.uGUIBase::cScrollList::update(getDeltaTime());
+                                (&mMain.mBtnYes)->update();
+                                (&mMain.mBtnNo)->update();
+                                updateItemDetail();
+                            }
+                        } else {
+                            (&mDetail.mReward.mReward[0].mIcon)->update();
+                            mDetail.mReward.mReward[0].mIcon.setAutoDispName(false, true);
+                            (&mDetail.mReward.mReward[1].mIcon)->update();
+                            mDetail.mReward.mReward[1].mIcon.setAutoDispName(false, true);
+                            (&mDetail.mReward.mReward[2].mIcon)->update();
+                            mDetail.mReward.mReward[2].mIcon.setAutoDispName(false, true);
+                            (&mDetail.mReward.mReward[3].mIcon)->update();
+                            mDetail.mReward.mReward[3].mIcon.setAutoDispName(false, true);
+                            (&mDetail.mReward.mReward[4].mIcon)->update();
+                            mDetail.mReward.mReward[4].mIcon.setAutoDispName(false, true);
+                            mDetail.mScrollCtrl.uGUIBase::cScrollList::update(getDeltaTime());
+                            (&mMain.mBtnYes)->update();
+                            (&mMain.mBtnNo)->update();
+                            updateItemDetail();
+                        }
+                    } else {
+                        (&mDetail.mReward.mReward[0].mIcon)->update();
+                        mDetail.mReward.mReward[0].mIcon.setAutoDispName(false, true);
+                        (&mDetail.mReward.mReward[1].mIcon)->update();
+                        mDetail.mReward.mReward[1].mIcon.setAutoDispName(false, true);
+                        (&mDetail.mReward.mReward[2].mIcon)->update();
+                        mDetail.mReward.mReward[2].mIcon.setAutoDispName(false, true);
+                        (&mDetail.mReward.mReward[3].mIcon)->update();
+                        mDetail.mReward.mReward[3].mIcon.setAutoDispName(false, true);
+                        (&mDetail.mReward.mReward[4].mIcon)->update();
+                        mDetail.mReward.mReward[4].mIcon.setAutoDispName(false, true);
+                        mDetail.mScrollCtrl.uGUIBase::cScrollList::update(getDeltaTime());
+                        (&mMain.mBtnYes)->update();
+                        (&mMain.mBtnNo)->update();
+                        updateItemDetail();
+                    }
+                }
+                mTexLoader.update(getDeltaTime());
+            }
+        } else {
+            order();
+            mIsWaitOrderProgress = false;
+            if (mIsEnd) {
+                mEndType = 0;
+                setFlowId(4u);
+            } else {
+                if (mFlowId == 3) {
+                    if (sQuestManagerExt::getInstance()->isFinishedOrderLightQuest()) {
+                        setFlowId(1u);
+                    }
+                } else {
+                    if (mFlowId == 1) {
+                        if (mIsUpdateDetail) {
+                            setupDetail();
+                            if (!mIsUpdateDetail) {
+                                if (mIsMove) {
+                                    setFlowId(2u);
+                                }
+                            }
+                        } else {
+                            if (mIsMove) {
+                                setFlowId(2u);
+                            }
+                        }
+                    }
+                }
+                if (!mIsUpdateDetail) {
+                    mMain.mBtnYes.setEnable(mIsOrderEnable);
+                    if (mDetail.mReward.mRewardIndex < mDetail.mScrollCtrl.mInfoArray.mLength) {
+                        cListInfo* pInfo = static_cast<cListInfo*>(mDetail.mScrollCtrl.mInfoArray.getBuffer()[static_cast<int>(mDetail.mReward.mRewardIndex)]);
+                        if (pInfo != nullptr) {
+                            if (pInfo->mIsReward) {
+                                bool t2 = pInfo->mIsMouseCheck;
+                                (&mDetail.mReward.mReward[0].mIcon)->update();
+                                mDetail.mReward.mReward[0].mIcon.setAutoDispName(t2, true);
+                                (&mDetail.mReward.mReward[1].mIcon)->update();
+                                mDetail.mReward.mReward[1].mIcon.setAutoDispName(t2, true);
+                                (&mDetail.mReward.mReward[2].mIcon)->update();
+                                mDetail.mReward.mReward[2].mIcon.setAutoDispName(t2, true);
+                                (&mDetail.mReward.mReward[3].mIcon)->update();
+                                mDetail.mReward.mReward[3].mIcon.setAutoDispName(t2, true);
+                                (&mDetail.mReward.mReward[4].mIcon)->update();
+                                mDetail.mReward.mReward[4].mIcon.setAutoDispName(t2, true);
+                                mDetail.mScrollCtrl.uGUIBase::cScrollList::update(getDeltaTime());
+                                (&mMain.mBtnYes)->update();
+                                (&mMain.mBtnNo)->update();
+                                updateItemDetail();
+                            } else {
+                                (&mDetail.mReward.mReward[0].mIcon)->update();
+                                mDetail.mReward.mReward[0].mIcon.setAutoDispName(false, true);
+                                (&mDetail.mReward.mReward[1].mIcon)->update();
+                                mDetail.mReward.mReward[1].mIcon.setAutoDispName(false, true);
+                                (&mDetail.mReward.mReward[2].mIcon)->update();
+                                mDetail.mReward.mReward[2].mIcon.setAutoDispName(false, true);
+                                (&mDetail.mReward.mReward[3].mIcon)->update();
+                                mDetail.mReward.mReward[3].mIcon.setAutoDispName(false, true);
+                                (&mDetail.mReward.mReward[4].mIcon)->update();
+                                mDetail.mReward.mReward[4].mIcon.setAutoDispName(false, true);
+                                mDetail.mScrollCtrl.uGUIBase::cScrollList::update(getDeltaTime());
+                                (&mMain.mBtnYes)->update();
+                                (&mMain.mBtnNo)->update();
+                                updateItemDetail();
+                            }
+                        } else {
+                            (&mDetail.mReward.mReward[0].mIcon)->update();
+                            mDetail.mReward.mReward[0].mIcon.setAutoDispName(false, true);
+                            (&mDetail.mReward.mReward[1].mIcon)->update();
+                            mDetail.mReward.mReward[1].mIcon.setAutoDispName(false, true);
+                            (&mDetail.mReward.mReward[2].mIcon)->update();
+                            mDetail.mReward.mReward[2].mIcon.setAutoDispName(false, true);
+                            (&mDetail.mReward.mReward[3].mIcon)->update();
+                            mDetail.mReward.mReward[3].mIcon.setAutoDispName(false, true);
+                            (&mDetail.mReward.mReward[4].mIcon)->update();
+                            mDetail.mReward.mReward[4].mIcon.setAutoDispName(false, true);
+                            mDetail.mScrollCtrl.uGUIBase::cScrollList::update(getDeltaTime());
+                            (&mMain.mBtnYes)->update();
+                            (&mMain.mBtnNo)->update();
+                            updateItemDetail();
+                        }
+                    } else {
+                        (&mDetail.mReward.mReward[0].mIcon)->update();
+                        mDetail.mReward.mReward[0].mIcon.setAutoDispName(false, true);
+                        (&mDetail.mReward.mReward[1].mIcon)->update();
+                        mDetail.mReward.mReward[1].mIcon.setAutoDispName(false, true);
+                        (&mDetail.mReward.mReward[2].mIcon)->update();
+                        mDetail.mReward.mReward[2].mIcon.setAutoDispName(false, true);
+                        (&mDetail.mReward.mReward[3].mIcon)->update();
+                        mDetail.mReward.mReward[3].mIcon.setAutoDispName(false, true);
+                        (&mDetail.mReward.mReward[4].mIcon)->update();
+                        mDetail.mReward.mReward[4].mIcon.setAutoDispName(false, true);
+                        mDetail.mScrollCtrl.uGUIBase::cScrollList::update(getDeltaTime());
+                        (&mMain.mBtnYes)->update();
+                        (&mMain.mBtnNo)->update();
+                        updateItemDetail();
+                    }
+                }
+                mTexLoader.update(getDeltaTime());
+            }
+        }
+    }
 }
 
 void uGUIQuestInfo::updateExit() {
-    // Approximate from the ELF
     end();
     if (mpPopDetail != nullptr) {
         mpPopDetail->mIsDraw = false;
@@ -356,14 +715,251 @@ __attribute__((weak)) void uGUIQuestInfo::setupDetail() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIQuestInfo::addInfo(cGUIInstance* pInst, cGUIObject* pObj, s32& list_pos, s32& length, bool isReward) {
-    DDON_STUB("uGUIQuestInfo::addInfo")
-    /* stub */
+void uGUIQuestInfo::addInfo(cGUIInstance* pInst, cGUIObject* pObj, s32& list_pos, s32& length, bool isReward) {
+    uGUIQuestInfo::cListInfo* t0 = new (16u) uGUIQuestInfo::cListInfo;
+    s32 t1 = list_pos;
+    t0->mTopPos = static_cast<float>(t1);
+    t0->mBottomPos = static_cast<float>(t1 + (length));
+    t0->mpInstPointerTarget = pInst;
+    t0->mpObjPointerTarget = pObj;
+    t0->mIsReward = isReward;
+    if (isReward) {
+        t0->mItemType = 1;
+        t0->mMouseTopPos = static_cast<float>(t1);
+        t0->mMouseBottomPos = 42.0f + static_cast<float>(t1);
+        mDetail.mReward.mRewardIndex = mDetail.mScrollCtrl.length();
+    }
+    if (t0 != nullptr) {
+        u32 t2 = mDetail.mScrollCtrl.mInfoArray.mLength;
+        u32 t3 = mDetail.mScrollCtrl.mInfoArray.mBufsiz;
+        if (t2 < t3) {
+            mDetail.mScrollCtrl.mInfoArray.mLength = t2 + 1u;
+            mDetail.mScrollCtrl.mInfoArray.mpArray[t2] = static_cast<MtObject*>(t0);
+            list_pos = (length) + (list_pos);
+            length = 0;
+        } else {
+            void* t4 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(t3 + 32u) * 8, 16u);
+            memset(t4, 0, static_cast<size_t>(t3 + 32u) * 8);
+            memcpy(t4, static_cast<const void*>(mDetail.mScrollCtrl.mInfoArray.mpArray), static_cast<size_t>(mDetail.mScrollCtrl.mInfoArray.mLength) * 8);
+            MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mDetail.mScrollCtrl.mInfoArray.mpArray));
+            mDetail.mScrollCtrl.mInfoArray.mpArray = static_cast<MtObject* *>(t4);
+            mDetail.mScrollCtrl.mInfoArray.mBufsiz = t3 + 32u;
+            u32 t5 = mDetail.mScrollCtrl.mInfoArray.mLength;
+            mDetail.mScrollCtrl.mInfoArray.mLength = t5 + 1u;
+            mDetail.mScrollCtrl.mInfoArray.mpArray[t5] = static_cast<MtObject*>(t0);
+            list_pos = (length) + (list_pos);
+            length = 0;
+        }
+    } else {
+        list_pos = (length) + (list_pos);
+        length = 0;
+    }
 }
 
-__attribute__((weak)) void uGUIQuestInfo::setupItemIcon(u32& count, u32 id, u32 num, bool isRandom, bool isOffset) {
-    DDON_STUB("uGUIQuestInfo::setupItemIcon")
-    /* stub */
+void uGUIQuestInfo::setupItemIcon(u32& count, u32 id, u32 num, bool isRandom, bool isOffset) {
+    // Approximate from the ELF
+    u32 t0 = count;
+    if (t0 <= 4u) {
+        if (t0 != 0) {
+            cGUIInstNull* t1 = mDetail.mReward.mReward[0].mpInstNull;
+            if (t1 != nullptr) {
+                const f32 base_pos = t1->mPosition.x;
+                s32 t2 = mVar.param_itemlist;
+                if (isOffset) {
+                    s32 t3 = mVar.param_spacing_reward;
+                    cGUIInstNull* t4 = mDetail.mReward.mReward[t0].mpInstNull;
+                    if (t4 != nullptr) {
+                        t4->setPositionX(base_pos + static_cast<float>(t3 + (t0 * t2)));
+                    }
+                    if (isRandom) {
+                        mDetail.mReward.mReward[t0].mIcon.setUnknown(false);
+                        cGUIInstNull* t8 = mDetail.mReward.mReward[t0].mpInstNull;
+                        setInstanceVisible(static_cast<cGUIInstance*>(t8), true);
+                        u32 t11 = count;
+                        count = t11 + 1u;
+                    } else {
+                        if (id != 0) {
+                            if (num != 0) {
+                                sItemManager* t12 = sItemManager::getInstance();
+                                rItemList::rItemParam* pParam = t12->getItemParam(id);
+                                mDetail.mReward.mReward[t0].mIcon.setIconFromId(id);
+                                if (pParam != nullptr) {
+                                    u8 t15 = pParam->mCategory;
+                                    if (t15 != 3) {
+                                        mDetail.mReward.mReward[t0].mIcon.setNum(num);
+                                        cGUIInstNull* t8 = mDetail.mReward.mReward[t0].mpInstNull;
+                                        setInstanceVisible(static_cast<cGUIInstance*>(t8), true);
+                                        u32 t11 = count;
+                                    } else {
+                                        cGUIInstNull* t8 = mDetail.mReward.mReward[t0].mpInstNull;
+                                        setInstanceVisible(static_cast<cGUIInstance*>(t8), true);
+                                        u32 t11 = count;
+                                    }
+                                } else {
+                                    cGUIInstNull* t8 = mDetail.mReward.mReward[t0].mpInstNull;
+                                    setInstanceVisible(static_cast<cGUIInstance*>(t8), true);
+                                    u32 t11 = count;
+                                }
+                                count = (count) + 1u;
+                            }
+                        }
+                    }
+                } else {
+                    cGUIInstNull* t4 = mDetail.mReward.mReward[t0].mpInstNull;
+                    if (t4 != nullptr) {
+                        t4->setPositionX(base_pos + static_cast<float>(t0 * t2));
+                    }
+                    if (isRandom) {
+                        mDetail.mReward.mReward[t0].mIcon.setUnknown(false);
+                        cGUIInstNull* t8 = mDetail.mReward.mReward[t0].mpInstNull;
+                        setInstanceVisible(static_cast<cGUIInstance*>(t8), true);
+                        u32 t11 = count;
+                        count = t11 + 1u;
+                    } else {
+                        if (id != 0) {
+                            if (num != 0) {
+                                sItemManager* t12 = sItemManager::getInstance();
+                                rItemList::rItemParam* pParam = t12->getItemParam(id);
+                                mDetail.mReward.mReward[t0].mIcon.setIconFromId(id);
+                                if (pParam != nullptr) {
+                                    u8 t15 = pParam->mCategory;
+                                    if (t15 != 3) {
+                                        mDetail.mReward.mReward[t0].mIcon.setNum(num);
+                                        cGUIInstNull* t8 = mDetail.mReward.mReward[t0].mpInstNull;
+                                        setInstanceVisible(static_cast<cGUIInstance*>(t8), true);
+                                        u32 t11 = count;
+                                    } else {
+                                        cGUIInstNull* t8 = mDetail.mReward.mReward[t0].mpInstNull;
+                                        setInstanceVisible(static_cast<cGUIInstance*>(t8), true);
+                                        u32 t11 = count;
+                                    }
+                                } else {
+                                    cGUIInstNull* t8 = mDetail.mReward.mReward[t0].mpInstNull;
+                                    setInstanceVisible(static_cast<cGUIInstance*>(t8), true);
+                                    u32 t11 = count;
+                                }
+                                count = (count) + 1u;
+                            }
+                        }
+                    }
+                }
+            } else {
+                s32 t2 = mVar.param_itemlist;
+                if (isOffset) {
+                    s32 t3 = mVar.param_spacing_reward;
+                    cGUIInstNull* t4 = mDetail.mReward.mReward[t0].mpInstNull;
+                    if (t4 != nullptr) {
+                        t4->setPositionX(0.0f + static_cast<float>(t3 + (t0 * t2)));
+                    }
+                    if (isRandom) {
+                        mDetail.mReward.mReward[t0].mIcon.setUnknown(false);
+                        cGUIInstNull* t8 = mDetail.mReward.mReward[t0].mpInstNull;
+                        setInstanceVisible(static_cast<cGUIInstance*>(t8), true);
+                        u32 t11 = count;
+                        count = t11 + 1u;
+                    } else {
+                        if (id != 0) {
+                            if (num != 0) {
+                                sItemManager* t12 = sItemManager::getInstance();
+                                rItemList::rItemParam* pParam = t12->getItemParam(id);
+                                mDetail.mReward.mReward[t0].mIcon.setIconFromId(id);
+                                if (pParam != nullptr) {
+                                    u8 t15 = pParam->mCategory;
+                                    if (t15 != 3) {
+                                        mDetail.mReward.mReward[t0].mIcon.setNum(num);
+                                        cGUIInstNull* t8 = mDetail.mReward.mReward[t0].mpInstNull;
+                                        setInstanceVisible(static_cast<cGUIInstance*>(t8), true);
+                                        u32 t11 = count;
+                                    } else {
+                                        cGUIInstNull* t8 = mDetail.mReward.mReward[t0].mpInstNull;
+                                        setInstanceVisible(static_cast<cGUIInstance*>(t8), true);
+                                        u32 t11 = count;
+                                    }
+                                } else {
+                                    cGUIInstNull* t8 = mDetail.mReward.mReward[t0].mpInstNull;
+                                    setInstanceVisible(static_cast<cGUIInstance*>(t8), true);
+                                    u32 t11 = count;
+                                }
+                                count = (count) + 1u;
+                            }
+                        }
+                    }
+                } else {
+                    cGUIInstNull* t4 = mDetail.mReward.mReward[t0].mpInstNull;
+                    if (t4 != nullptr) {
+                        t4->setPositionX(0.0f + static_cast<float>(t0 * t2));
+                    }
+                    if (isRandom) {
+                        mDetail.mReward.mReward[t0].mIcon.setUnknown(false);
+                        cGUIInstNull* t8 = mDetail.mReward.mReward[t0].mpInstNull;
+                        setInstanceVisible(static_cast<cGUIInstance*>(t8), true);
+                        u32 t11 = count;
+                        count = t11 + 1u;
+                    } else {
+                        if (id != 0) {
+                            if (num != 0) {
+                                sItemManager* t12 = sItemManager::getInstance();
+                                rItemList::rItemParam* pParam = t12->getItemParam(id);
+                                mDetail.mReward.mReward[t0].mIcon.setIconFromId(id);
+                                if (pParam != nullptr) {
+                                    u8 t15 = pParam->mCategory;
+                                    if (t15 != 3) {
+                                        mDetail.mReward.mReward[t0].mIcon.setNum(num);
+                                        cGUIInstNull* t8 = mDetail.mReward.mReward[t0].mpInstNull;
+                                        setInstanceVisible(static_cast<cGUIInstance*>(t8), true);
+                                        u32 t11 = count;
+                                    } else {
+                                        cGUIInstNull* t8 = mDetail.mReward.mReward[t0].mpInstNull;
+                                        setInstanceVisible(static_cast<cGUIInstance*>(t8), true);
+                                        u32 t11 = count;
+                                    }
+                                } else {
+                                    cGUIInstNull* t8 = mDetail.mReward.mReward[t0].mpInstNull;
+                                    setInstanceVisible(static_cast<cGUIInstance*>(t8), true);
+                                    u32 t11 = count;
+                                }
+                                count = (count) + 1u;
+                            }
+                        }
+                    }
+                }
+            }
+        } else {
+            if (isRandom) {
+                mDetail.mReward.mReward[t0].mIcon.setUnknown(false);
+                cGUIInstNull* t8 = mDetail.mReward.mReward[t0].mpInstNull;
+                setInstanceVisible(static_cast<cGUIInstance*>(t8), true);
+                u32 t11 = count;
+                count = t11 + 1u;
+            } else {
+                if (id != 0) {
+                    if (num != 0) {
+                        sItemManager* t12 = sItemManager::getInstance();
+                        rItemList::rItemParam* pParam = t12->getItemParam(id);
+                        mDetail.mReward.mReward[t0].mIcon.setIconFromId(id);
+                        if (pParam != nullptr) {
+                            u8 t15 = pParam->mCategory;
+                            if (t15 != 3) {
+                                mDetail.mReward.mReward[t0].mIcon.setNum(num);
+                                cGUIInstNull* t8 = mDetail.mReward.mReward[t0].mpInstNull;
+                                setInstanceVisible(static_cast<cGUIInstance*>(t8), true);
+                                u32 t11 = count;
+                            } else {
+                                cGUIInstNull* t8 = mDetail.mReward.mReward[t0].mpInstNull;
+                                setInstanceVisible(static_cast<cGUIInstance*>(t8), true);
+                                u32 t11 = count;
+                            }
+                        } else {
+                            cGUIInstNull* t8 = mDetail.mReward.mReward[t0].mpInstNull;
+                            setInstanceVisible(static_cast<cGUIInstance*>(t8), true);
+                            u32 t11 = count;
+                        }
+                        count = (count) + 1u;
+                    }
+                }
+            }
+        }
+    }
 }
 
 void uGUIQuestInfo::setupListItem(uGUIBase::cScrollListItemBase* pItemBase, uGUIBase::cScrollListInfoBase* pInfoBase, u32 index) {
@@ -378,12 +974,19 @@ void uGUIQuestInfo::setupListItem(uGUIBase::cScrollListItemBase* pItemBase, uGUI
     pItemBase->mpInstPointerTarget = pInfo->mpInstPointerTarget;
 }
 
-__attribute__((weak)) void uGUIQuestInfo::hideListItem(uGUIBase::cScrollListItemBase* pItemBase) {
+void uGUIQuestInfo::hideListItem(uGUIBase::cScrollListItemBase* pItemBase) {
 }
 
-__attribute__((weak)) void uGUIQuestInfo::order() {
-    DDON_STUB("uGUIQuestInfo::order")
-    /* stub */
+void uGUIQuestInfo::order() {
+    mQuestInfoResult = QUEST_INFO_RESULT_DECIDE;
+    u32 next_flow = FLOW_WAIT;
+    if (nQuest::getQuestLogDispType(mIndexData.getQuestType()) == 2) {
+        sQuestManagerExt::getInstance()->requestOrderLightQuest(mIndexData.getScheduleId());
+        next_flow = FLOW_ORDER_WAIT;
+    }
+    mIsMove = false;
+    setFlowId(next_flow);
+    clearFocus();
 }
 
 void uGUIQuestInfo::cancelInfo() {
@@ -393,12 +996,85 @@ void uGUIQuestInfo::cancelInfo() {
     clearFocus();
 }
 
-__attribute__((weak)) void uGUIQuestInfo::adjustCursor() {
-    DDON_STUB("uGUIQuestInfo::adjustCursor")
-    /* stub */
+void uGUIQuestInfo::adjustCursor() {
+    if (mpLRCtrl != nullptr) {
+        mpLRCtrl->mCtrlF = mpLRCtrl->mCtrlF | 8u;
+    }
+    if (mpBtnCtrl != nullptr) {
+        mpBtnCtrl->mCtrlF = mpBtnCtrl->mCtrlF | 8u;
+    }
+    if (mpPopDetail != nullptr) {
+        mpPopDetail->mIsDraw = false;
+        mMain.mGuide.setDispBit(0u);
+    }
+    mDrawItemId = 0;
+    mSelectItemId = 0;
+    if (mpPopBonus != nullptr) {
+        unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpPopBonus) + 16);
+        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpPopBonus) + 16) = t0 | 2048u;
+        if ((t0 & 18439u) == 18434) {
+            if (((t0 | 2048u) & 18439u) != 18434) {
+                mpPopBonus->callbackChangeVisibleTrueToFalse();
+            }
+        }
+    }
+    clearFocus();
+    s32 v4_9;
+    if (mpUDCtrl == nullptr) {
+        v4_9 = 0;
+    } else {
+        v4_9 = mpUDCtrl->getCurrentPos();
+    }
+    s32 v5_10;
+    if (mpLRCtrl == nullptr) {
+        v5_10 = 0;
+    } else {
+        v5_10 = mpLRCtrl->getCurrentPos();
+    }
+    if (static_cast<unsigned int>(v4_9) >= mDetail.mScrollCtrl.mInfoArray.mLength) {
+        cHorizontalList* t2 = mpBtnCtrl;
+        if (t2 != nullptr) {
+            t2->mCtrlF = t2->mCtrlF & 0xFFFFFFF7u;
+            if (t2->mCurrentPos != 0) {
+                mMain.mBtnNo.uGUIBase::cReferenceUIButton::setFocus(true);
+                return;
+            }
+        }
+        (&mMain.mBtnYes)->setFocus(true);
+        return;
+    } else {
+        mDetail.mScrollCtrl.setListPos(static_cast<u32>(v4_9), false);
+        if (static_cast<unsigned int>(v4_9) < mDetail.mScrollCtrl.mInfoArray.mLength) {
+            MtObject* * v6_1 = mDetail.mScrollCtrl.mInfoArray.mpArray;
+            if (v6_1[v4_9] != nullptr) {
+                if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(v6_1[v4_9]) + 56)) != 0) {
+                    if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(v6_1[v4_9]) + 8)) != 0) {
+                        if (static_cast<unsigned int>(v5_10) <= 4) {
+                            if (mpLRCtrl != nullptr) {
+                                mpLRCtrl->mCtrlF = mpLRCtrl->mCtrlF & 0xFFFFFFF7u;
+                            }
+                            (&mDetail.mReward.mReward[static_cast<unsigned int>(v5_10)].mIcon)->setFocus(true);
+                            u32 t1 = mDetail.mReward.mReward[static_cast<unsigned int>(v5_10)].mIcon.getItemId();
+                            mSelectItemId = t1;
+                            setupItemDetail(t1);
+                            return;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    u32 v8_0;
+    if (mDetail.mScrollCtrl.mpOwner == nullptr) {
+        v8_0 = 10;
+    } else {
+        v8_0 = mDetail.mScrollCtrl.mpOwner->getBasePointerPriority();
+    }
+    mDetail.mScrollCtrl.mIsAutoDispPointer = true;
+    mDetail.mScrollCtrl.mPointerPrio = v8_0;
 }
 
-__attribute__((weak)) void uGUIQuestInfo::clearFocus() {
+void uGUIQuestInfo::clearFocus() {
     // Approximate from the ELF
     mDetail.mReward.mReward[0].mIcon.uGUIBase::cReferenceUIIconItem::setFocus(false);
     mDetail.mReward.mReward[1].mIcon.uGUIBase::cReferenceUIIconItem::setFocus(false);
@@ -417,7 +1093,6 @@ __attribute__((weak)) void uGUIQuestInfo::clearFocus() {
 }
 
 void uGUIQuestInfo::setupItemDetail(u32 item_id) {
-    // Approximate from the ELF
     if (mpPopDetail == nullptr) {
         return;
     }
@@ -450,8 +1125,7 @@ __attribute__((weak)) void uGUIQuestInfo::updateItemDetail() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIQuestInfo::eventDecide() {
-    // Approximate from the ELF
+void uGUIQuestInfo::eventDecide() {
     if (mFlowId != 2) {
         return;
     }
@@ -492,9 +1166,33 @@ u32 uGUIQuestInfo::evCtrlCancel(cControl::Message* msg) {
     return 0;
 }
 
-__attribute__((weak)) u32 uGUIQuestInfo::evCtrlAdjustCursor(cControl::Message* msg) {
-    DDON_STUB("uGUIQuestInfo::evCtrlAdjustCursor")
-    return {};
+u32 uGUIQuestInfo::evCtrlAdjustCursor(cControl::Message* msg) {
+    if (msg != nullptr) {
+        msg->changeSE = 0;
+    }
+    if (mFlowId == FLOW_INFO) {
+        if (msg != nullptr) {
+            if (msg->pSender == mpUDCtrl) {
+                const u32 select = mpUDCtrl != nullptr ? mpUDCtrl->getCurrentPos() : 0;
+                if (select < mDetail.mScrollCtrl.mInfoArray.length()) {
+                    if (mpLRCtrl != nullptr) {
+                        mpLRCtrl->setCurrentPos(0, false);
+                    }
+                } else if (mIsOrderEnable) {
+                    if (mpBtnCtrl != nullptr) {
+                        mpBtnCtrl->setCurrentPos(0, false);
+                    }
+                } else {
+                    if (mpBtnCtrl != nullptr) {
+                        mpBtnCtrl->setCurrentPos(1, false);
+                    }
+                }
+            }
+            msg->changeSE = 2;
+        }
+        setInputEvent(68);
+    }
+    return 0;
 }
 
 __attribute__((weak)) u32 uGUIQuestInfo::evCtrlMouseClick(cControl::Message* msg) {
@@ -523,18 +1221,22 @@ inline uGUIQuestInfo::cRewardItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, 
 
 uGUIQuestInfo::cRewardItem::MyDTI uGUIQuestInfo::cRewardItem::DTI("uGUIQuestInfo::cRewardItem", &::uGUIBase::cScrollListItemBase::DTI, 2096ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIQuestInfo::cRewardItem::MyDTI::newInstance() const {
-    DDON_STUB("uGUIQuestInfo::cRewardItem::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIQuestInfo::cRewardItem::MyDTI::newInstance() const {
+    return new (16u) uGUIQuestInfo::cRewardItem;
 }
 
 const MtDTI& uGUIQuestInfo::cListInfo::getDTI() const {
     return uGUIQuestInfo::cListInfo::DTI;
 }
 
-__attribute__((weak)) void uGUIQuestInfo::cListInfo::addMouseTouchList(cControl* pCtrl, s32 pos) {
-    DDON_STUB("uGUIQuestInfo::cListInfo::addMouseTouchList")
-    /* stub */
+void uGUIQuestInfo::cListInfo::addMouseTouchList(cControl* pCtrl, s32 pos) {
+    if (mIsReward && pCtrl != nullptr && mpItem != nullptr) {
+        cRewardItem* pItem = static_cast<cRewardItem*>(mpItem);
+        const u32 num = pItem->mRewardNum < cRewardItem::reward_num ? pItem->mRewardNum : cRewardItem::reward_num;
+        for (u32 i = 0; i < num; i++) {
+            pItem->mReward[i].mIcon.addMouseTouchList(pCtrl, pos, i);
+        }
+    }
 }
 
 inline uGUIQuestInfo::cListInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

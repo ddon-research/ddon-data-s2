@@ -1241,12 +1241,24 @@ inline void* cMenuEditCommentEntryBoardItem::operator new(size_t sz, u32 align) 
     return ::MtMemoryAllocator::getAllocator(::cMenuEditCommentEntryBoardItem::DTI)->memAlloc(sz, align, ::cMenuEditCommentEntryBoardItem::DTI.::MtDTI::getID());
 }
 
+inline void cMenuEditCommentEntryBoardItem::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cMenuEditCommentEntryBoardItem::DTI)->memFree(p_addr);
+}
+
 inline void* cMenuEntryBoardInvite::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cMenuEntryBoardInvite::DTI)->memAlloc(sz, align, ::cMenuEntryBoardInvite::DTI.::MtDTI::getID());
 }
 
+inline void cMenuEntryBoardInvite::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cMenuEntryBoardInvite::DTI)->memFree(p_addr);
+}
+
 inline void* cMenuEntryBoardItem::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cMenuEntryBoardItem::DTI)->memAlloc(sz, align, ::cMenuEntryBoardItem::DTI.::MtDTI::getID());
+}
+
+inline void cMenuEntryBoardItem::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cMenuEntryBoardItem::DTI)->memFree(p_addr);
 }
 
 inline void* cMenuEntryBoardItemList::operator new(size_t sz, u32 align) {
@@ -1301,8 +1313,16 @@ inline void* cMenuJoinEntryBoardItem::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cMenuJoinEntryBoardItem::DTI)->memAlloc(sz, align, ::cMenuJoinEntryBoardItem::DTI.::MtDTI::getID());
 }
 
+inline void cMenuJoinEntryBoardItem::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cMenuJoinEntryBoardItem::DTI)->memFree(p_addr);
+}
+
 inline void* cMenuLeaveEntryBoardItem::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cMenuLeaveEntryBoardItem::DTI)->memAlloc(sz, align, ::cMenuLeaveEntryBoardItem::DTI.::MtDTI::getID());
+}
+
+inline void cMenuLeaveEntryBoardItem::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cMenuLeaveEntryBoardItem::DTI)->memFree(p_addr);
 }
 
 inline void* cMenuReadyEntryBoardItem::operator new(size_t sz, u32 align) {

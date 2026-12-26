@@ -14,6 +14,7 @@ class MtObject;
 class cGUIInstAnimation;
 class rGUI;
 class rGUIMessage;
+class uGUIGachaAnnounce;
 
 // Declarations
 class uGUIEventSkip;
@@ -28,6 +29,7 @@ using u32 = unsigned int;
 
 class uGUIEventSkip : public uGUIBase
 {
+    friend class uGUIGachaAnnounce;
 public:
     enum SKIP_MODE
     {

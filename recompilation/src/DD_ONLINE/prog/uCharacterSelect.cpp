@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uCharacterSelect.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -11,6 +12,9 @@
 #include "../../XFramework/cUnit.h"
 #include "nCharacterData.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "rCharacterEditCameraParam.h"
 #include "../../XFramework/rMotionList.h"
@@ -37,7 +41,6 @@ void* uCharacterSelect::operator new(size_t sz, u32 align) {
 }
 
 uCharacterSelect::uCharacterSelect() : mMotionWaits() {
-    // Approximate from the ELF
     mSelectIndex = 0xFFFFFFFF;
     mCharaNumOld = 0;
     mpCharaNum = nullptr;
@@ -89,25 +92,17 @@ void uCharacterSelect::updatePtr() {
 }
 
 void uCharacterSelect::release() {
-    // Approximate from the ELF
     this->uCharacterEditBase::release();
-    if (mpGUI == nullptr) {
-        return;
+    if (mpGUI != nullptr) {
+        mpGUI->setVisible(false);
+        if (mpGUI != nullptr) {
+            mpGUI->kill();
+            mpGUI = nullptr;
+        }
     }
-    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpGUI) + 16);
-    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpGUI) + 16) = t0 & 0xFFFFBFFFu;
-    if ((t0 & 18439u) == 18434) {
-        mpGUI->callbackChangeVisibleTrueToFalse();
-    }
-    if (mpGUI == nullptr) {
-        return;
-    }
-    mpGUI->kill();
-    mpGUI = nullptr;
 }
 
 bool uCharacterSelect::moveLoadArc() {
-    // Approximate from the ELF
     bool t0 = this->uCharacterEditBase::moveLoadArc();
     mLoadingTimer = mLoadingTimer - sMain::getInstance()->mDeltaTime;
     if (0.0f > mLoadingTimer) {
@@ -184,7 +179,6 @@ __attribute__((weak)) void uCharacterSelect::moveMain() {
 }
 
 void uCharacterSelect::wakeup() {
-    // Approximate from the ELF
     uGUICharacterSelect* t0 = mpGUI;
     if (t0 == nullptr) {
         return;
@@ -239,7 +233,6 @@ inline uCharacterSelect::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 uCharacterSelect::MyDTI uCharacterSelect::DTI("uCharacterSelect", &::uCharacterEditBase::DTI, 5392ul, 0u, 0u);
 
 MtObject* uCharacterSelect::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) uCharacterSelect;
 }
 

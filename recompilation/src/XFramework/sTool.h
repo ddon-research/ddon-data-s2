@@ -87,6 +87,10 @@ inline void* sTool::operator new(size_t sz, void* p_addr) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline sTool::sTool(u32 buf_size) : sToolBase(buf_size) {
+    // unproven
+}
+
 inline void sTool::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sTool::DTI)->memFree(p_addr);
 }

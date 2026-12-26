@@ -44,3 +44,8 @@ protected:
 
 inline _localArrayBase::_localArrayBase() {
 }
+
+template <typename T, long unsigned int WARN_SIZE, long unsigned int ERR_SIZE>
+inline T& localArray<T, WARN_SIZE, ERR_SIZE>::operator[](size_t index) {
+    return static_cast<T*>(mpBuffer)[index];
+}

@@ -105,6 +105,10 @@ inline void* nDraw::DepthStencilState::operator new(size_t sz, void* p_addr) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline const nDraw::DepthStencilState::DEPTHSTENCIL_STATES* nDraw::DepthStencilState::getHandle() const {
+    return &mDepthStencilStates;
+}
+
 inline void nDraw::DepthStencilState::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nDraw::DepthStencilState::DTI)->memFree(p_addr);
 }

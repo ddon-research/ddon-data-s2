@@ -19,38 +19,6 @@
 #define DDON_STUB(name)
 #endif
 
-void nCaplink::FriendTagContentListGetAns::init() {
-    // Approximate from the ELF
-    this->::nCaplink::ContextListener::init();
-    mContentTagInfoTbl.mAutoDelete = true;
-    if (mContentTagInfoTbl.mLength != 0) {
-        u32 v0_0 = mContentTagInfoTbl.mLength;
-        unsigned int i0_3 = 0;
-        u32 v1_0;
-        for (;;) {
-            if (mContentTagInfoTbl.mpArray[i0_3] == nullptr) {
-                v1_0 = v0_0;
-            } else {
-                delete mContentTagInfoTbl.mpArray[i0_3];
-                v1_0 = mContentTagInfoTbl.mLength;
-            }
-            if ((i0_3 + 1u) < v1_0) {
-                v0_0 = v1_0;
-                i0_3 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    if (mContentTagInfoTbl.mpArray != nullptr) {
-        ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(mContentTagInfoTbl.mpArray));
-    }
-    mContentTagInfoTbl.mpArray = nullptr;
-    mContentTagInfoTbl.mBufsiz = 0;
-    mContentTagInfoTbl.mLength = 0;
-    mTotal = 0;
-}
-
 const MtDTI& nCaplink::FriendTagContentListGetReqCtx::getDTI() const {
     return nCaplink::FriendTagContentListGetReqCtx::DTI;
 }
@@ -60,7 +28,6 @@ void* nCaplink::FriendTagContentListGetReqCtx::operator new(size_t sz, u32 align
 }
 
 nCaplink::FriendTagContentListGetReqCtx::FriendTagContentListGetReqCtx(MT_CTSTR from_datetime, s32 offset, s32 count) : nCaplink::HttpRequestContext(20) {
-    // Approximate from the ELF
     mFromDatetime.value = nullptr;
     if (from_datetime != "") {
         if (from_datetime != nullptr) {
@@ -98,9 +65,39 @@ __attribute__((weak)) void nCaplink::FriendTagContentListGetReqCtx::update() {
     /* stub */
 }
 
-__attribute__((weak)) void nCaplink::FriendTagContentListGetReqCtx::request() {
-    DDON_STUB("nCaplink::FriendTagContentListGetReqCtx::request")
-    /* stub */
+void nCaplink::FriendTagContentListGetReqCtx::request() {
+    u32 index_num = 0;
+    mResultCode = 0;
+    if (mpHttpClient != nullptr) {
+        MtString data;
+        MtString tmp;
+        if (mFromDatetime.length() != 0) {
+            data += tmp.format("from_datetime=%s", mFromDatetime.ptr());
+            index_num++;
+        }
+        if (mOffset >= 0) {
+            if (index_num != 0) {
+                data += "&";
+            }
+            data += tmp.format("offset=%d", mOffset);
+            index_num++;
+        }
+        if (mCount >= 0) {
+            if (index_num != 0) {
+                data += "&";
+            }
+            data += tmp.format("count=%d", mCount);
+        }
+        s32 ret = mpHttpClient->sendRequest(&mHttpClientListener, nCaplink::Object::sCaplinkUrl, makeRequestBody("/friend/tag/content/list", data), cHttpClient::METHOD_GET, nullptr, nullptr, 0);
+        if (ret != 0) {
+            nCaplink::FriendTagContentListGetAns* pListener = static_cast<nCaplink::FriendTagContentListGetAns*>(mpListener);
+            if (pListener != nullptr) {
+                pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                pListener->setError(0, ret, "http send error.");
+            }
+            mIsInProgress = false;
+        }
+    }
 }
 
 inline nCaplink::FriendTagContentListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -108,7 +105,6 @@ inline nCaplink::FriendTagContentListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name
 nCaplink::FriendTagContentListGetReqCtx::MyDTI nCaplink::FriendTagContentListGetReqCtx::DTI("FriendTagContentListGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 160ul, 0u, 0u);
 
 MtObject* nCaplink::FriendTagContentListGetReqCtx::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nCaplink::FriendTagContentListGetReqCtx;
 }
 
@@ -120,12 +116,16 @@ void nCaplink::FriendTagContentListGetReqCtx::JsonParser::endArray() {
     mbArray = false;
 }
 
-__attribute__((weak)) void nCaplink::FriendTagContentListGetReqCtx::JsonParser::beginObject() {
+void nCaplink::FriendTagContentListGetReqCtx::JsonParser::beginObject() {
 }
 
-__attribute__((weak)) void nCaplink::FriendTagContentListGetReqCtx::JsonParser::endObject() {
-    DDON_STUB("nCaplink::FriendTagContentListGetReqCtx::JsonParser::endObject")
-    /* stub */
+void nCaplink::FriendTagContentListGetReqCtx::JsonParser::endObject() {
+    if (mbArray) {
+        cContentTagInfo* info = new (16u) cContentTagInfo(mUniqueId, mTagId, mCharacterName, mOnline, mVisible, mUpdateAt);
+        if (info != nullptr) {
+            mpParent->mContentTagInfoTbl.add(info);
+        }
+    }
 }
 
 void nCaplink::FriendTagContentListGetReqCtx::JsonParser::fieldName(MT_CTSTR chars, const u32 length) {
@@ -241,16 +241,22 @@ void nCaplink::FriendTagContentListGetReqCtx::JsonParser::fieldName(MT_CTSTR cha
     }
 }
 
-__attribute__((weak)) void nCaplink::FriendTagContentListGetReqCtx::JsonParser::string(MT_CTSTR chars, const u32 length) {
-    DDON_STUB("nCaplink::FriendTagContentListGetReqCtx::JsonParser::string")
-    /* stub */
+void nCaplink::FriendTagContentListGetReqCtx::JsonParser::string(MT_CTSTR chars, const u32 length) {
+    if (mbUniqueId) {
+        mUniqueId = chars;
+    } else if (mbCharacterName) {
+        mCharacterName = chars;
+    } else if (mbUpdateAt) {
+        mUpdateAt = chars;
+    } else if (mbDetailMessage) {
+        mpParent->setDetailMessage(chars);
+    }
 }
 
-__attribute__((weak)) void nCaplink::FriendTagContentListGetReqCtx::JsonParser::number(u64 value) {
+void nCaplink::FriendTagContentListGetReqCtx::JsonParser::number(u64 value) {
 }
 
 void nCaplink::FriendTagContentListGetReqCtx::JsonParser::number(s64 value) {
-    // Approximate from the ELF
     if (mbTotal) {
         mpParent->mTotal = static_cast<s32>(static_cast<unsigned int>(value));
     } else {
@@ -272,6 +278,6 @@ void nCaplink::FriendTagContentListGetReqCtx::JsonParser::number(s64 value) {
     }
 }
 
-__attribute__((weak)) void nCaplink::FriendTagContentListGetReqCtx::JsonParser::number(f64 value) {
+void nCaplink::FriendTagContentListGetReqCtx::JsonParser::number(f64 value) {
 }
 

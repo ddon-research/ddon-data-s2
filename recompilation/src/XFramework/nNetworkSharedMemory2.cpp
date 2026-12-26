@@ -28,32 +28,18 @@ const MtDTI& nNetwork::nSharedMemory2::CConsistentHash::getDTI() const {
     return nNetwork::nSharedMemory2::CConsistentHash::DTI;
 }
 
-nNetwork::nSharedMemory2::CConsistentHash::~CConsistentHash() {
-    DDON_STUB("nNetwork::nSharedMemory2::CConsistentHash::~CConsistentHash")
-    /* stub */
-}
-
 __attribute__((weak)) void nNetwork::nSharedMemory2::CConsistentHash::clear() {
     DDON_STUB("nNetwork::nSharedMemory2::CConsistentHash::clear")
     /* stub */
 }
 
-inline nNetwork::nSharedMemory2::CConsistentHash::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nNetwork::nSharedMemory2::CConsistentHash::MyDTI nNetwork::nSharedMemory2::CConsistentHash::DTI("nNetwork::nSharedMemory2::CConsistentHash", &::MtObject::DTI, 18472ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* nNetwork::nSharedMemory2::CConsistentHash::MyDTI::newInstance() const {
-    DDON_STUB("nNetwork::nSharedMemory2::CConsistentHash::MyDTI::newInstance")
-    return nullptr;
+MtObject* nNetwork::nSharedMemory2::CConsistentHash::MyDTI::newInstance() const {
+    return new (16u) nNetwork::nSharedMemory2::CConsistentHash;
 }
 
 const MtDTI& nNetwork::nSharedMemory2::CNode::getDTI() const {
     return nNetwork::nSharedMemory2::CNode::DTI;
 }
-
-inline nNetwork::nSharedMemory2::CNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nNetwork::nSharedMemory2::CNode::MyDTI nNetwork::nSharedMemory2::CNode::DTI("nNetwork::nSharedMemory2::CNode", &::MtObject::DTI, 16ul, 0u, 0u);
 
 MtObject* nNetwork::nSharedMemory2::CNode::MyDTI::newInstance() const {
     return new (16u) ::nNetwork::nSharedMemory2::CNode;
@@ -73,10 +59,6 @@ void nNetwork::nSharedMemory2::CProtocol::get(s32 src_index, const void* data, u
     mpParent->receive(src_index, data, data_size);
 }
 
-inline nNetwork::nSharedMemory2::CProtocol::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nNetwork::nSharedMemory2::CProtocol::MyDTI nNetwork::nSharedMemory2::CProtocol::DTI("nNetwork::nSharedMemory2::CProtocol", &::MtObject::DTI, 24ul, 0u, 0u);
-
 MtObject* nNetwork::nSharedMemory2::CProtocol::MyDTI::newInstance() const {
     return new (16u) ::nNetwork::nSharedMemory2::CProtocol;
 }
@@ -85,17 +67,11 @@ const MtDTI& nNetwork::nSharedMemory2::CRecord::getDTI() const {
     return nNetwork::nSharedMemory2::CRecord::DTI;
 }
 
-inline nNetwork::nSharedMemory2::CRecord::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nNetwork::nSharedMemory2::CRecord::MyDTI nNetwork::nSharedMemory2::CRecord::DTI("nNetwork::nSharedMemory2::CRecord", &::MtObject::DTI, 32ul, 0u, 0u);
-
 MtObject* nNetwork::nSharedMemory2::CRecord::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nNetwork::nSharedMemory2::CRecord;
 }
 
 void nNetwork::nSharedMemory2::CSessionListener::onLeaveMember(s32 index, MtNetSession::Member* member) {
-    // Approximate from the ELF
     if (mpParent->mRecordMap.mListNum != 0) {
         unsigned int i0_3 = 0;
         nNetwork::nSharedMemory2::Object* v0_5 = mpParent;
@@ -133,9 +109,20 @@ void nNetwork::nSharedMemory2::CSessionListener::onLeaveMember(s32 index, MtNetS
     }
 }
 
-__attribute__((weak)) void nNetwork::nSharedMemory2::CSessionListener::onHostMemberChange(s32 index, MtNetSession::Member* member) {
-    DDON_STUB("nNetwork::nSharedMemory2::CSessionListener::onHostMemberChange")
-    /* stub */
+void nNetwork::nSharedMemory2::CSessionListener::onHostMemberChange(s32 index, MtNetSession::Member* member) {
+    if (sNetwork::getInstance()->getSessionDatabase()->getSelfIndex() != index) {
+        return;
+    }
+    for (u32 i = 0; i < mpParent->mRecordMap.size(); i++) {
+        MtObject* pobj = mpParent->mRecordMap.at(i);
+        if (!pobj->isKindOf(CRecord::DTI)) {
+            continue;
+        }
+        CRecord* pRecord = static_cast<CRecord*>(pobj);
+        if (pRecord != nullptr) {
+            mpParent->mirror(index, pRecord->getName(), pRecord);
+        }
+    }
 }
 
 const MtDTI& nNetwork::nSharedMemory2::Object::getDTI() const {
@@ -165,17 +152,36 @@ __attribute__((weak)) bool nNetwork::nSharedMemory2::Object::init(s32 type) {
     return {};
 }
 
-__attribute__((weak)) void nNetwork::nSharedMemory2::Object::final() {
-    DDON_STUB("nNetwork::nSharedMemory2::Object::final")
-    /* stub */
+void nNetwork::nSharedMemory2::Object::final() {
+    if (mInit) {
+        if (mCHash.mInit) {
+            mCHash.clear();
+            mCHash.mInit = false;
+        }
+        CProtocol* t1 = mpProtocol;
+        if (t1->mInit) {
+            sNetwork::getInstance()->clearReceiveCallback(t1->mCallbackIndex);
+            t1->mInit = false;
+        }
+        if (mpProtocol != nullptr) {
+            delete mpProtocol;
+            mpProtocol = nullptr;
+        }
+        mInit = false;
+    }
 }
 
-__attribute__((weak)) void nNetwork::nSharedMemory2::Object::mirror(s32 dst_index, MtString key, nNetwork::nSharedMemory2::CRecord* record) {
-    DDON_STUB("nNetwork::nSharedMemory2::Object::mirror")
-    /* stub */
+void nNetwork::nSharedMemory2::Object::mirror(s32 dst_index, MtString key, nNetwork::nSharedMemory2::CRecord* record) {
+    if (record->getNode()->getMemberId() != sNetwork::getInstance()->getSessionDatabase()->getSelfIndex()) {
+        return;
+    }
+    MtMemoryStream stream(0x1000, 6, nullptr);
+    convert(stream, key, 0, MSG_KIND_REQ_MIRROR);
+    record->serialize(stream);
+    mpProtocol->put(reinterpret_cast<char*>(stream.mBuffer), stream.getPosition(), dst_index, record->getReliable());
 }
 
-__attribute__((weak)) void nNetwork::nSharedMemory2::Object::convert(MtMemoryStream& stream, MtString key, u32 req_seq, s32 msg_kind) {
+void nNetwork::nSharedMemory2::Object::convert(MtMemoryStream& stream, MtString key, u32 req_seq, s32 msg_kind) {
     Coder coder(stream);
     coder.writeU32(req_seq);
     
@@ -217,11 +223,42 @@ __attribute__((weak)) void nNetwork::nSharedMemory2::Object::checkReqLockList() 
     /* stub */
 }
 
+MtObject* nNetwork::nSharedMemory2::Object::MyDTI::newInstance() const {
+    return new (16u) ::nNetwork::nSharedMemory2::Object;
+}
+
+inline nNetwork::nSharedMemory2::CNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nNetwork::nSharedMemory2::CNode::MyDTI nNetwork::nSharedMemory2::CNode::DTI("nNetwork::nSharedMemory2::CNode", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline nNetwork::nSharedMemory2::CConsistentHash::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nNetwork::nSharedMemory2::CConsistentHash::MyDTI nNetwork::nSharedMemory2::CConsistentHash::DTI("nNetwork::nSharedMemory2::CConsistentHash", &::MtObject::DTI, 18472ul, 0u, 0u);
+
+inline nNetwork::nSharedMemory2::CProtocol::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nNetwork::nSharedMemory2::CProtocol::MyDTI nNetwork::nSharedMemory2::CProtocol::DTI("nNetwork::nSharedMemory2::CProtocol", &::MtObject::DTI, 24ul, 0u, 0u);
+
 inline nNetwork::nSharedMemory2::Object::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nNetwork::nSharedMemory2::Object::MyDTI nNetwork::nSharedMemory2::Object::DTI("nNetwork::nSharedMemory2::Object", &::MtObject::DTI, 37048ul, 0u, 0u);
 
-MtObject* nNetwork::nSharedMemory2::Object::MyDTI::newInstance() const {
-    return new (16u) ::nNetwork::nSharedMemory2::Object;
+inline nNetwork::nSharedMemory2::CRecord::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nNetwork::nSharedMemory2::CRecord::MyDTI nNetwork::nSharedMemory2::CRecord::DTI("nNetwork::nSharedMemory2::CRecord", &::MtObject::DTI, 32ul, 0u, 0u);
+
+inline void* nNetwork::nSharedMemory2::CConsistentHash::operator new(size_t sz, u32 align) {
+    // unproven
+    return ::nNetwork::nSharedMemory2::CConsistentHash::getAllocator()->memAlloc(sz, align, ::nNetwork::nSharedMemory2::CConsistentHash::DTI.getID());
+}
+
+inline void nNetwork::nSharedMemory2::CProtocol::put(char* buff, s32 size, s32 dst_index, bool reliable) {
+    if (mInit) {
+        if (reliable) {
+            sNetwork::getInstance()->getSession()->put(buff, size, dst_index, sNetwork::RELIABLE, mCallbackIndex);
+        } else {
+            sNetwork::getInstance()->getSession()->put(buff, size, dst_index, sNetwork::UNRELIABLE, mCallbackIndex);
+        }
+    }
 }
 

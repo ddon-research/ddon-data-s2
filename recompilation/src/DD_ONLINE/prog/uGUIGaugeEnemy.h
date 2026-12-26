@@ -257,6 +257,18 @@ inline void* uGUIGaugeEnemy::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline bool uGUIGaugeEnemy::calcBoundingBox(MtRectF& boundingBox) {
+    bool result = false;
+    cGUIInstNull* inst_null = mData.mpINST_Null;
+    if (inst_null != nullptr) {
+        setUpdateMatrix(true);
+        calcMatrix(sCamera::getInstance()->getRegion(sCamera::VIEWPORT_0));
+        boundingBox = inst_null->getBoundingBox2D();
+        result = true;
+    }
+    return result;
+}
+
 inline MtAllocator* uGUIGaugeEnemy::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIGaugeEnemy::DTI);
 }

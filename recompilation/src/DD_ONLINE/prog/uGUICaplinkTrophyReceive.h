@@ -350,6 +350,40 @@ inline uGUICaplinkTrophyReceive::cListInfo::cListInfo() : uGUIBase::cScrollListI
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline u32 uGUICaplinkTrophyReceive::getItemId(s32 type, s32 id) {
+    switch (type) {
+        case 1:
+            return getItemIdFromWalletPointType(id);
+        case 2:
+            return id;
+        case 3:
+            return 10665;
+        default:
+            return 0;
+    }
+}
+
+inline u32 uGUICaplinkTrophyReceive::getItemIdFromWalletPointType(s32 type) {
+    switch (type) {
+        case 1:
+            return 7789;
+        case 2:
+            return 7792;
+        case 3:
+            return 7795;
+        case 4:
+            return 10682;
+        case 5:
+            return 10664;
+        case 7:
+            return 11261;
+        case 8:
+            return 11262;
+        default:
+            return 0;
+    }
+}
+
 inline MtAllocator* uGUICaplinkTrophyReceive::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUICaplinkTrophyReceive::DTI);
 }

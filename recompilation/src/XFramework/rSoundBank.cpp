@@ -10,6 +10,7 @@
 #include "../MT/MtRandom.h"
 #include "../MT/MtStream.h"
 #include "cResource.h"
+#include "../generated/shared/nSound.constants.h"
 #include "sResource.h"
 #include "sSound.h"
 
@@ -22,7 +23,7 @@ inline void* rSoundBank::memAlloc(u32 size, u32 align) {
     return MtMemoryAllocator::getAllocator(rSoundBank::DTI)->memAlloc(size, align, rSoundBank::DTI.mID);
 }
 
-__attribute__((weak)) void rSoundBank::usage() {
+void rSoundBank::usage() {
 }
 
 const MtDTI& rSoundBank::getDTI() const {
@@ -37,7 +38,7 @@ MT_CTSTR rSoundBank::getExt() const {
     return "sbkr";
 }
 
-__attribute__((weak)) bool rSoundBank::load(MtStream& in) {
+bool rSoundBank::load(MtStream& in) {
     MtDataReader r(in, MtDataReader::DEFAULT_BUFFERSIZE);
     char path[64];
     Header header;
@@ -78,7 +79,7 @@ __attribute__((weak)) bool rSoundBank::load(MtStream& in) {
     return true;
 }
 
-__attribute__((weak)) bool rSoundBank::loadEnd() {
+bool rSoundBank::loadEnd() {
     for (u32 i = 0; i < mElementNum; i++) {
         if (mpElementArray[i].mpSource != nullptr) {
             if (mpElementArray[i].mpSource->isUsage()) {
@@ -96,7 +97,7 @@ __attribute__((weak)) bool rSoundBank::loadEnd() {
     return true;
 }
 
-__attribute__((weak)) bool rSoundBank::save(MtStream& out) {
+bool rSoundBank::save(MtStream& out) {
     MtDataWriter w(out, MtDataWriter::DEFAULT_BUFFERSIZE, MtDataWriter::DEFAULT_LABELSIZE);
     Header header;
     header.mMagic = 0x524B4253;
@@ -134,7 +135,6 @@ __attribute__((weak)) bool rSoundBank::save(MtStream& out) {
 }
 
 const rSoundBank::Program* rSoundBank::findProgram(u32 no) const {
-    // Approximate from the ELF
     if (mProgramNum != 0) {
         u32 i = 0;
         Program* p2 = mpProgramArray;
@@ -166,9 +166,8 @@ const rSoundBank::Bus* rSoundBank::getBus(u32 no) const {
     return nullptr;
 }
 
-__attribute__((weak)) u32 rSoundBank::getElementIndex(const rSoundBank::Element* pElement) const {
-    DDON_STUB("rSoundBank::getElementIndex")
-    return {};
+u32 rSoundBank::getElementIndex(const rSoundBank::Element* pElement) const {
+    return static_cast<u32>(pElement - mpElementArray);
 }
 
 __attribute__((weak)) u32 rSoundBank::enumAdaptedElement(bool(*pfunc)(const rSoundBank::Element*, void*, const u32), void* pArg, u32 prg_num, u32 key, u32 vel) const {
@@ -176,7 +175,7 @@ __attribute__((weak)) u32 rSoundBank::enumAdaptedElement(bool(*pfunc)(const rSou
     return {};
 }
 
-__attribute__((weak)) void rSoundBank::freeAll() {
+void rSoundBank::freeAll() {
     if (mpElementArray != nullptr) {
         for (u32 i = 0; i < mElementNum; i++) {
             if (mpElementArray[i].mpSource != nullptr) {

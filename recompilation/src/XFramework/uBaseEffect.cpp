@@ -27,8 +27,7 @@ const MtDTI& uBaseEffect::getDTI() const {
 }
 
 uBaseEffect::uBaseEffect() {
-    DDON_STUB("uBaseEffect::uBaseEffect")
-    /* stub */
+    constructBaseEffect();
 }
 
 uBaseEffect::~uBaseEffect() {
@@ -48,7 +47,6 @@ u64 uBaseEffect::getSystemUnitGroup() const {
 }
 
 MT_CTSTR uBaseEffect::getName() {
-    // Approximate from the ELF
     rEffectList* v0_0 = mpEffectList;
     unsigned int i0_1;
     unsigned int v0_3;
@@ -71,14 +69,58 @@ MT_CTSTR uBaseEffect::getName() {
     return &v0_0->mPath[v0_3];
 }
 
-__attribute__((weak)) void uBaseEffect::updateWorldMatrix() {
-    DDON_STUB("uBaseEffect::updateWorldMatrix")
-    /* stub */
+void uBaseEffect::updateWorldMatrix() {
+    if (mpParent != nullptr) {
+        if (mpParent->getBeFlag() == cUnit::BEFLAG_PRE_MOVE || mpParent->getBeFlag() == cUnit::BEFLAG_MOVE) {
+            MtMatrix lmat;
+            lmat.setRotateQuaternion(mQuat);
+            lmat.m[3] = MtVector4(mOfs, 1.0f);
+            if (mRelationType == 3) {
+                mWmatBase.m[0] = lmat.m[0];
+                mWmatBase.m[1] = lmat.m[1];
+                mWmatBase.m[2] = lmat.m[2];
+                mWmatBase.m[3] = MtVector4(mPos, 1.0f);
+            } else {
+                if (mParentNo < 0) {
+                    mWmatBase = lmat * mpParent->mWmat;
+                } else {
+                    mWmatBase = lmat * mpParent->getWorldMatrix(mParentNo);
+                }
+                mPos = MtVector3(mWmatBase.m[3]);
+                if (mRelationType == 2) {
+                    mWmatBase.m[0] = lmat.m[0];
+                    mWmatBase.m[1] = lmat.m[1];
+                    mWmatBase.m[2] = lmat.m[2];
+                }
+            }
+            if (!checkRelation()) {
+                if (checkEnd()) {
+                    mStatus |= STATUS_FINISH;
+                }
+            }
+        } else {
+            setEffectParent(nullptr);
+            mQuat.setRotationMatrix(mWmatBase);
+            mPos = MtVector3(mWmatBase.m[3]);
+            if (checkEnd()) {
+                mStatus |= STATUS_FINISH;
+            }
+            mParentDisableFlag = 1;
+        }
+    } else {
+        mWmatBase.setRotateQuaternion(mQuat);
+        mWmatBase.m[3] = MtVector4(mPos, 1.0f);
+    }
+    mWmat.m[0] = mWmatBase.m[0] * mScale.x;
+    mWmat.m[1] = mWmatBase.m[1] * mScale.y;
+    mWmat.m[2] = mWmatBase.m[2] * mScale.z;
+    mWmat.m[3] = mWmatBase.m[3];
 }
 
-__attribute__((weak)) void uBaseEffect::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    DDON_STUB("uBaseEffect::applyWorldOffset")
-    /* stub */
+void uBaseEffect::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    mWmat.m[3] += MtVector4(offset, 0.0f);
+    mWmatBase.m[3] += MtVector4(offset, 0.0f);
+    mPos += offset;
 }
 
 void uBaseEffect::setParent(uCoord* pParent, s32 ParentNo) {
@@ -92,7 +134,6 @@ void uBaseEffect::setEffectParent(uCoord* pParent) {
 }
 
 bool uBaseEffect::getSleepMode() const {
-    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 272)) & 2) >> 1);
 }
 
@@ -101,49 +142,42 @@ void uBaseEffect::setSleepMode(bool Mode) {
 }
 
 bool uBaseEffect::getSchedulerMode() const {
-    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 272)) & 4) >> 2);
 }
 
 static auto ddon_emit_0x01b659f0 __attribute__((used)) = &uBaseEffect::setSchedulerMode;
 
 bool uBaseEffect::getEventMode() const {
-    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 272)) & 8) >> 3);
 }
 
 static auto ddon_emit_0x01b65a20 __attribute__((used)) = &uBaseEffect::setEventMode;
 
 bool uBaseEffect::getTimerControlMode() const {
-    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 272)) & 64) >> 6);
 }
 
 static auto ddon_emit_0x01b65a40 __attribute__((used)) = &uBaseEffect::setTimerControlMode;
 
 bool uBaseEffect::getTextureOmitMode() const {
-    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>(*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 272)) >> 7);
 }
 
 static auto ddon_emit_0x01b65ae0 __attribute__((used)) = &uBaseEffect::setTextureOmitMode;
 
 bool uBaseEffect::getVBInvalidMode() const {
-    // Approximate from the ELF
     return static_cast<bool>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 273)) & 1);
 }
 
 static auto ddon_emit_0x01b65b10 __attribute__((used)) = &uBaseEffect::setVBInvalidMode;
 
 bool uBaseEffect::getNoFogMode() const {
-    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 273)) & 2) >> 1);
 }
 
 static auto ddon_emit_0x01b65b40 __attribute__((used)) = &uBaseEffect::setNoFogMode;
 
 bool uBaseEffect::getRestartFlag() const {
-    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 272)) & 16) >> 4);
 }
 
@@ -160,16 +194,6 @@ static auto ddon_emit_0x01b65cb0 __attribute__((used)) = &uBaseEffect::getTimer;
 static auto ddon_emit_0x01b65cc0 __attribute__((used)) = &uBaseEffect::setTimer;
 
 static auto ddon_emit_0x01b65d50 __attribute__((used)) = &uBaseEffect::getLoopFrame;
-
-void uBaseEffect::setLoopFrame(u32 LoopFrame) {
-    // Approximate from the ELF
-    if (LoopFrame == 0) {
-        return;
-    }
-    if (LoopFrame <= 600u) {
-        mLoopFrame = LoopFrame;
-    }
-}
 
 static auto ddon_emit_0x01b65f10 __attribute__((used)) = &uBaseEffect::getKillNo;
 
@@ -202,19 +226,25 @@ static auto ddon_emit_0x01b65c80 __attribute__((used)) = &uBaseEffect::setEndTyp
 
 static auto ddon_emit_0x01b661b0 __attribute__((used)) = &uBaseEffect::getEffectList;
 
-__attribute__((weak)) void uBaseEffect::setEffectList(rEffectList* pEffectList) {
-    DDON_STUB("uBaseEffect::setEffectList")
-    /* stub */
+void uBaseEffect::setEffectList(rEffectList* pEffectList) {
+    if (mpEffectList != nullptr) {
+        mpEffectList->release();
+        mpEffectList = nullptr;
+    }
+    mpEffectList = pEffectList;
+    applyUnitParam();
+    if (mpEffectList != nullptr) {
+        pEffectList->addRef();
+        mBaseFps = mpEffectList->getBaseFps();
+    } else {
+        mStatus |= STATUS_IMPROPER_RESOURCE;
+        mBaseFps = sMain::getInstance()->getFps();
+        return;
+    }
+    mDrawMode = 0;
 }
 
 static auto ddon_emit_0x01b65e50 __attribute__((used)) = &uBaseEffect::getOfs;
-
-void uBaseEffect::setOfs(const MtVector3& Ofs) {
-    mOfs.x = Ofs.x;
-    mOfs.y = Ofs.y;
-    mOfs.z = Ofs.z;
-    mOfs.pad_ = 0.0f;
-}
 
 static auto ddon_emit_0x01b65ed0 __attribute__((used)) = &uBaseEffect::getDir;
 
@@ -223,29 +253,78 @@ __attribute__((weak)) void uBaseEffect::setDir(const MtVector3& Dir) {
     /* stub */
 }
 
-__attribute__((weak)) void uBaseEffect::setQuatParentOfs(const MtQuaternion& Quat, uCoord* pParent, s32 ParentNo, const MtVector3& Ofs, u32 Order) {
-    DDON_STUB("uBaseEffect::setQuatParentOfs")
-    /* stub */
+void uBaseEffect::setQuatParentOfs(const MtQuaternion& Quat, uCoord* pParent, s32 ParentNo, const MtVector3& Ofs, u32 Order) {
+    mQuat = Quat;
+    setEffectParent(pParent);
+    mParentNo = ParentNo;
+    mOfs = Ofs;
+    if (mpParent != nullptr && (mpParent->getBeFlag() == cUnit::BEFLAG_PRE_MOVE || mpParent->getBeFlag() == cUnit::BEFLAG_MOVE)) {
+        MtMatrix lmat;
+        lmat.setRotateQuaternion(mQuat);
+        lmat.m[3] = MtVector4(mOfs, 1.0f);
+        if (mRelationType == 3) {
+            mWmatBase.m[0] = lmat.m[0];
+            mWmatBase.m[1] = lmat.m[1];
+            mWmatBase.m[2] = lmat.m[2];
+            mWmatBase.m[3] = MtVector4(mPos, 1.0f);
+        } else {
+            if (mParentNo < 0) {
+                mWmatBase = lmat * mpParent->mWmat;
+            } else {
+                mWmatBase = lmat * mpParent->getWorldMatrix(mParentNo);
+            }
+            mPos = MtVector3(mWmatBase.m[3]);
+            if (mRelationType == 2) {
+                mWmatBase.m[0] = lmat.m[0];
+                mWmatBase.m[1] = lmat.m[1];
+                mWmatBase.m[2] = lmat.m[2];
+            }
+        }
+    } else {
+        mPos = Ofs;
+        mWmatBase.setRotateQuaternion(mQuat);
+        mWmatBase.m[3] = MtVector4(mPos, 1.0f);
+    }
+    mWmat.m[0] = mWmatBase.m[0] * mScale.x;
+    mWmat.m[1] = mWmatBase.m[1] * mScale.y;
+    mWmat.m[2] = mWmatBase.m[2] * mScale.z;
+    mWmat.m[3] = mWmatBase.m[3];
+    mOrder = Order;
 }
 
-__attribute__((weak)) void uBaseEffect::setQuatPos(const MtQuaternion& Quat, const MtVector3& Pos, u32 Order) {
-    DDON_STUB("uBaseEffect::setQuatPos")
-    /* stub */
+void uBaseEffect::setQuatPos(const MtQuaternion& Quat, const MtVector3& Pos, u32 Order) {
+    setQuat(Quat);
+    setEffectParent(nullptr);
+    mParentNo = -1;
+    mOfs = MtVector3::Zero;
+    setPos(Pos);
+    mWmatBase.setRotateQuaternion(mQuat);
+    mWmatBase.m[3] = MtVector4(mPos, 1.0f);
+    mWmat.m[0] = mWmatBase.m[0] * mScale.x;
+    mWmat.m[1] = mWmatBase.m[1] * mScale.y;
+    mWmat.m[2] = mWmatBase.m[2] * mScale.z;
+    mWmat.m[3] = mWmatBase.m[3];
+    setOrder(Order);
 }
 
-__attribute__((weak)) void uBaseEffect::setWmatOfs(const MtMatrix& Wmat, const MtVector3& Ofs, u32 Order) {
-    DDON_STUB("uBaseEffect::setWmatOfs")
-    /* stub */
+void uBaseEffect::setWmatOfs(const MtMatrix& Wmat, const MtVector3& Ofs, u32 Order) {
+    mWmat = mWmatBase = Wmat;
+    mOfs = Ofs;
+    mQuat.setRotationMatrix(mWmat);
+    mPos = mOfs.transform(mWmat);
+    setOrder(Order);
 }
 
-__attribute__((weak)) void uBaseEffect::setDirParentOfs(const MtVector3& Dir, uCoord* pParent, s32 ParentNo, const MtVector3& Ofs, u32 Order, u32 AxisType) {
-    DDON_STUB("uBaseEffect::setDirParentOfs")
-    /* stub */
+void uBaseEffect::setDirParentOfs(const MtVector3& Dir, uCoord* pParent, s32 ParentNo, const MtVector3& Ofs, u32 Order, u32 AxisType) {
+    setQuatParentOfs(MtQuaternion::Identity, pParent, ParentNo, Ofs, Order);
+    mAxisType = AxisType;
+    setDir(Dir);
 }
 
-__attribute__((weak)) void uBaseEffect::setDirPos(const MtVector3& Dir, const MtVector3& Pos, u32 Order, u32 AxisType) {
-    DDON_STUB("uBaseEffect::setDirPos")
-    /* stub */
+void uBaseEffect::setDirPos(const MtVector3& Dir, const MtVector3& Pos, u32 Order, u32 AxisType) {
+    setQuatPos(MtQuaternion::Identity, Pos, Order);
+    mAxisType = AxisType;
+    setDir(Dir);
 }
 
 static auto ddon_emit_0x01b65f50 __attribute__((used)) = &uBaseEffect::getParticleVolume;
@@ -262,10 +341,7 @@ static auto ddon_emit_0x01b65f60 __attribute__((used)) = &uBaseEffect::getFilter
 
 static auto ddon_emit_0x01b65f70 __attribute__((used)) = &uBaseEffect::setFilterVolume;
 
-__attribute__((weak)) u32 uBaseEffect::getLifeFrameVolume() const {
-    DDON_STUB("uBaseEffect::getLifeFrameVolume")
-    return {};
-}
+static auto ddon_emit_0x01b65fa0 __attribute__((used)) = &uBaseEffect::getLifeFrameVolume;
 
 static auto ddon_emit_0x01b65fb0 __attribute__((used)) = &uBaseEffect::setLifeFrameVolume;
 
@@ -273,10 +349,10 @@ static auto ddon_emit_0x01b66070 __attribute__((used)) = &uBaseEffect::getBounda
 
 static auto ddon_emit_0x01b66080 __attribute__((used)) = &uBaseEffect::setBoundaryType;
 
-__attribute__((weak)) void uBaseEffect::setDummyU32(u32) {
+void uBaseEffect::setDummyU32(u32) {
 }
 
-__attribute__((weak)) void uBaseEffect::doFinish() {
+void uBaseEffect::doFinish() {
 }
 
 void uBaseEffect::doRestart() {
@@ -284,7 +360,6 @@ void uBaseEffect::doRestart() {
 }
 
 void uBaseEffect::doClear() {
-    // Approximate from the ELF
     if (mpEffectList != nullptr) {
         mpEffectList->release();
         mpEffectList = nullptr;
@@ -295,12 +370,12 @@ void uBaseEffect::doClear() {
     mLoopNum = 0;
 }
 
-__attribute__((weak)) void uBaseEffect::doKeepHoldOff() {
+void uBaseEffect::doKeepHoldOff() {
 }
 
 static auto ddon_emit_0x01b660c0 __attribute__((used)) = &uBaseEffect::getTransparency;
 
-__attribute__((weak)) void uBaseEffect::setTransparency(f32 Rate) {
+void uBaseEffect::setTransparency(f32 Rate) {
     for (u32 t1 = 0; t1 < 8u; t1++) {
         mTransparencyParam.mTransparency[t1] = Rate;
     }
@@ -316,18 +391,163 @@ __attribute__((weak)) nPrim::Material uBaseEffect::getPrimMaterial(u32 BlendStat
     __builtin_unreachable();
 }
 
-__attribute__((weak)) nPrim::Material uBaseEffect::addPrimMaterialAttribute(const nPrim::Material& BaseMaterial, u32 AnimFlag) {
-    DDON_STUB("uBaseEffect::addPrimMaterialAttribute")
-    __builtin_unreachable();
+nPrim::Material uBaseEffect::addPrimMaterialAttribute(const nPrim::Material& BaseMaterial, u32 AnimFlag) {
+    nPrim::Material material = BaseMaterial;
+    if (AnimFlag & 0x200) {
+        material.transform |= nPrim::Material::XFORM_VFLIP;
+    }
+    if (AnimFlag & 0x100) {
+        material.transform |= nPrim::Material::XFORM_HFLIP;
+    }
+    if (AnimFlag & 0x1000) {
+        material.transform |= nPrim::Material::XFORM_LROTATE90;
+    }
+    return material;
 }
 
-__attribute__((weak)) void uBaseEffect::calcPolygonVertexPos(MtVector3* pPos, u32 PolygonFixType, u32 RotAxisType, const MtPoint& PatCenter, const f32* pDistortRate, const MtMatrix& Wmat, f32 Width, f32 Height, rEffectAnim::SEQ_PAT* pSeqPat, u32 AnimFlag) {
-    DDON_STUB("uBaseEffect::calcPolygonVertexPos")
-    /* stub */
+void uBaseEffect::calcPolygonVertexPos(MtVector3* pPos, u32 PolygonFixType, u32 RotAxisType, const MtPoint& PatCenter, const f32* pDistortRate, const MtMatrix& Wmat, f32 Width, f32 Height, rEffectAnim::SEQ_PAT* pSeqPat, u32 AnimFlag) {
+    f32 w0 = 0.0f, w1 = 0.0f, h0 = 0.0f, h1 = 0.0f;
+    switch (PolygonFixType) {
+    case 0:
+        w0 = -Width;
+        w1 = Width;
+        h0 = Height;
+        h1 = -Height;
+        break;
+    case 1:
+        w0 = 0.0f;
+        w1 = Width * 2.0f;
+        h0 = 0.0f;
+        h1 = Height * -2.0f;
+        break;
+    case 2:
+        w0 = Width * -2.0f;
+        w1 = 0.0f;
+        h0 = 0.0f;
+        h1 = Height * -2.0f;
+        break;
+    case 3:
+        w0 = 0.0f;
+        w1 = Width * 2.0f;
+        h0 = Height * 2.0f;
+        h1 = 0.0f;
+        break;
+    case 4:
+        w0 = Width * -2.0f;
+        w1 = 0.0f;
+        h0 = Height * 2.0f;
+        h1 = 0.0f;
+        break;
+    case 5:
+        w0 = -Width;
+        w1 = Width;
+        h0 = 0.0f;
+        h1 = Height * -2.0f;
+        break;
+    case 6:
+        w0 = -Width;
+        w1 = Width;
+        h0 = Height * 2.0f;
+        h1 = 0.0f;
+        break;
+    case 7:
+        w0 = 0.0f;
+        w1 = Width * 2.0f;
+        h0 = Height;
+        h1 = -Height;
+        break;
+    case 8:
+        w0 = Width * -2.0f;
+        w1 = 0.0f;
+        h0 = Height;
+        h1 = -Height;
+        break;
+    case 9: {
+        f32 wCoef = 1.0f, hCoef = 1.0f;
+        if (pSeqPat) {
+            wCoef = PatCenter.x / static_cast<f32>(pSeqPat->W) * 2.0f;
+            hCoef = PatCenter.y / static_cast<f32>(pSeqPat->H) * 2.0f;
+        }
+        if (AnimFlag & rEffectAnim::ANIM_FLAG_HFLIP) {
+            wCoef = 2.0f - wCoef;
+        }
+        if (AnimFlag & rEffectAnim::ANIM_FLAG_VFLIP) {
+            hCoef = 2.0f - hCoef;
+        }
+        if (AnimFlag & rEffectAnim::ANIM_FLAG_ROT) {
+            f32 ctemp = 2.0f - wCoef;
+            wCoef = hCoef;
+            hCoef = ctemp;
+        }
+        w0 = -(wCoef * Width);
+        w1 = (2.0f - wCoef) * Width;
+        h0 = hCoef * Height;
+        h1 = (hCoef - 2.0f) * Height;
+        break;
+    }
+    }
+    MtVector3 vec[4];
+    switch (RotAxisType) {
+    case 0:
+        vec[0] = MtVector3(0.0f, w0, h0);
+        vec[1] = MtVector3(0.0f, w1, h0);
+        vec[2] = MtVector3(0.0f, w0, h1);
+        vec[3] = MtVector3(0.0f, w1, h1);
+        break;
+    case 1:
+        vec[0] = MtVector3(0.0f, -w0, h0);
+        vec[1] = MtVector3(0.0f, -w1, h0);
+        vec[2] = MtVector3(0.0f, -w0, h1);
+        vec[3] = MtVector3(0.0f, -w1, h1);
+        break;
+    case 2:
+        vec[0] = MtVector3(-w0, 0.0f, h0);
+        vec[1] = MtVector3(-w1, 0.0f, h0);
+        vec[2] = MtVector3(-w0, 0.0f, h1);
+        vec[3] = MtVector3(-w1, 0.0f, h1);
+        break;
+    case 3:
+        vec[0] = MtVector3(w0, 0.0f, h0);
+        vec[1] = MtVector3(w1, 0.0f, h0);
+        vec[2] = MtVector3(w0, 0.0f, h1);
+        vec[3] = MtVector3(w1, 0.0f, h1);
+        break;
+    case 4:
+    case 6:
+        vec[0] = MtVector3(w0, h0, 0.0f);
+        vec[1] = MtVector3(w1, h0, 0.0f);
+        vec[2] = MtVector3(w0, h1, 0.0f);
+        vec[3] = MtVector3(w1, h1, 0.0f);
+        break;
+    case 5:
+        vec[0] = MtVector3(-w0, h0, 0.0f);
+        vec[1] = MtVector3(-w1, h0, 0.0f);
+        vec[2] = MtVector3(-w0, h1, 0.0f);
+        vec[3] = MtVector3(-w1, h1, 0.0f);
+        break;
+    default:
+        vec[0] = vec[1] = vec[2] = vec[3] = MtVector3::Zero;
+        break;
+    }
+    u32 index[4];
+    if (AnimFlag & rEffectAnim::ANIM_FLAG_ROT) {
+        index[0] = 1;
+        index[1] = 3;
+        index[2] = 0;
+        index[3] = 2;
+    } else {
+        index[0] = 0;
+        index[1] = 1;
+        index[2] = 2;
+        index[3] = 3;
+    }
+    for (u32 ctr = 0; ctr < 4; ++ctr) {
+        vec[ctr] *= pDistortRate[ctr];
+        pPos[index[ctr]] = vec[ctr].transform(Wmat);
+    }
 }
 
 void uBaseEffect::restart() {
-    // Approximate from the ELF
     mStatus = (mStatus & 0xE0FFFFCCu) | 1u;
     mTimeInterpolationRate = 1.0f;
     mIntTimeInterpolationRate = 256;
@@ -337,7 +557,6 @@ void uBaseEffect::restart() {
 }
 
 bool uBaseEffect::finish() {
-    // Approximate from the ELF
     u32 t0 = mStatus;
     mStatus = t0 & 0xFFFFFFDFu;
     if ((mStatus & 4u) != 0) {
@@ -376,24 +595,121 @@ bool uBaseEffect::checkEnd() {
     }
 }
 
-__attribute__((weak)) u32 uBaseEffect::updateBoundaryControl() {
-    DDON_STUB("uBaseEffect::updateBoundaryControl")
-    return {};
+u32 uBaseEffect::updateBoundaryControl() {
+    mBoundaryResult = 4;
+    if (isBoundaryEnable()) {
+        bool clipFlag = true;
+        u32 drawView = getDrawView();
+        for (u32 ctr = 0; ctr < 8; ctr++) {
+            if (sCamera::getInstance()->getViewport(static_cast<sCamera::VIEWPORT_NO>(ctr))->getCamera() == nullptr) {
+                continue;
+            }
+            if (!(drawView & (1 << ctr))) {
+                continue;
+            }
+            if (!isBoundaryCulling(ctr)) {
+                clipFlag = false;
+                break;
+            }
+        }
+        switch (mBoundaryType) {
+        case 1:
+            if (clipFlag) {
+                mBoundaryResult = 1;
+            }
+            break;
+        case 2:
+            if (clipFlag) {
+                mBoundaryResult = 2;
+            }
+            break;
+        case 3:
+            if (clipFlag) {
+                mBoundaryResult = 3;
+            }
+            break;
+        default:
+            mBoundaryResult = 0;
+            break;
+        }
+    }
+    return mBoundaryResult;
 }
 
-__attribute__((weak)) bool uBaseEffect::isCulling(cDraw* pDraw) const {
-    DDON_STUB("uBaseEffect::isCulling")
-    return {};
+bool uBaseEffect::isCulling(cDraw* pDraw) const {
+    // workaround
+    extern MtVector3 getCameraPos(cDraw*) __asm__("_ZN7nEffect12getCameraPosEP5cDraw");
+    if (!mBoundaryFlag || mBoundaryType == 2) {
+        return false;
+    }
+    rEffectList::EFL_UNIT* pUnitParam = mpEffectList->getUnitParam();
+    if (pUnitParam == nullptr) {
+        return false;
+    }
+    rEffectList::EFL_PARAM_BOUNDARY* pBoundaryParam = pUnitParam->getBoundaryParam();
+    if (pBoundaryParam == nullptr) {
+        return false;
+    }
+    f32 largestScale;
+    if (pUnitParam->UnitOptionFlag & 0x20) {
+        f32 xy = mScale.x > mScale.y ? mScale.x : mScale.y;
+        largestScale = mScale.z > xy ? mScale.z : xy;
+    } else {
+        MtVector3 scale;
+        scale.x = mWmatBase.m[0].lengthSq();
+        scale.y = mWmatBase.m[1].lengthSq();
+        scale.z = mWmatBase.m[2].lengthSq();
+        f32 xy = scale.x > scale.y ? scale.x : scale.y;
+        largestScale = __builtin_sqrtf(scale.z > xy ? scale.z : xy);
+    }
+    u32 boundaryFlag = pUnitParam->BoundaryFlag;
+    if (boundaryFlag & 4) {
+        if (pBoundaryParam->BoundingDistanceSQ < (mPos - getCameraPos(pDraw)).lengthSq()) {
+            return true;
+        }
+    }
+    if (boundaryFlag & 1) {
+        if (pDraw->intersectSphere(MtSphere(mPos, largestScale * pBoundaryParam->BoundingRadius)) >= 0) {
+            return false;
+        }
+    }
+    if (boundaryFlag & 2) {
+        MtAABB aabb(pBoundaryParam->BoundingBox.minpos * largestScale, pBoundaryParam->BoundingBox.maxpos * largestScale);
+        aabb += mPos;
+        if (pDraw->intersectAABB(aabb) >= 0) {
+            return false;
+        }
+    }
+    return (boundaryFlag & 3) != 0;
 }
 
-__attribute__((weak)) u32 uBaseEffect::calcAnimFlag(u32 AnimFlag, u32* pRandCtr) {
-    DDON_STUB("uBaseEffect::calcAnimFlag")
-    return {};
+u32 uBaseEffect::calcAnimFlag(u32 AnimFlag, u32* pRandCtr) {
+    u32 animFlag = AnimFlag;
+    if (animFlag & 0x10) {
+        animFlag |= (MtMath::randomT(++(*pRandCtr)) & 1) << 2;
+    }
+    if (animFlag & 0x800) {
+        animFlag |= (MtMath::randomT(++(*pRandCtr)) & 1) << 9;
+    }
+    if (animFlag & 0x400) {
+        animFlag |= (MtMath::randomT(++(*pRandCtr)) & 1) << 8;
+    }
+    return animFlag;
 }
 
-__attribute__((weak)) MtColor uBaseEffect::calcSrcColor(MtColor* pResColor, u32 ColorFlag, u32* pRandCtr) {
-    DDON_STUB("uBaseEffect::calcSrcColor")
-    __builtin_unreachable();
+MtColor uBaseEffect::calcSrcColor(MtColor* pResColor, u32 ColorFlag, u32* pRandCtr) {
+    if (ColorFlag & 0xf) {
+        if (ColorFlag & 0x10) {
+            return MtColor::lerp(pResColor[0], pResColor[1], MtFloat4(MtMath::randomTF(++(*pRandCtr)), MtMath::randomTF(++(*pRandCtr)), MtMath::randomTF(++(*pRandCtr)), MtMath::randomTF(++(*pRandCtr))));
+        }
+        return MtColor::lerp(pResColor[0], pResColor[1], MtMath::randomTF(++(*pRandCtr)));
+    }
+    if (ColorFlag & 0x20) {
+        if (!(MtMath::randomT(++(*pRandCtr)) & 1)) {
+            return pResColor[1];
+        }
+    }
+    return pResColor[0];
 }
 
 __attribute__((weak)) bool uBaseEffect::isBoundaryCulling(u32 ViewportNo) const {
@@ -407,5 +723,57 @@ uBaseEffect::MyDTI uBaseEffect::DTI("uBaseEffect", &::uCoord::DTI, 464ul, 0u, 1u
 
 MtObject* uBaseEffect::MyDTI::newInstance() const {
     return nullptr;
+}
+
+inline void uBaseEffect::applyUnitParam() {
+    mBoundaryFlag = 0;
+    if (mpEffectList != nullptr) {
+        rEffectList::EFL_UNIT* pUnitParam = mpEffectList->getUnitParam();
+        if (pUnitParam != nullptr) {
+            if (pUnitParam->UnitOptionFlag & rEffectList::UNIT_OPTION_FLAG_DRAW_VIEW) {
+                setDrawView(pUnitParam->DrawView);
+            }
+            if (pUnitParam->UnitOptionFlag & rEffectList::UNIT_OPTION_FLAG_BOUNDARY_TYPE) {
+                mBoundaryType = pUnitParam->BoundaryType;
+            }
+            if (pUnitParam->BoundaryFlag != 0) {
+                mBoundaryFlag = 1;
+            }
+        }
+    }
+}
+
+inline void uBaseEffect::constructBaseEffect() {
+    mDrawMode = 0;
+    mStatus = STATUS_INIT;
+    mpEffectList = nullptr;
+    mBaseFps = sMain::getInstance()->getFps();
+    mDeltaTimeRate = 1.0f;
+    mDeltaTimeCoef = 1.0f;
+    mTimeInterpolationRate = 1.0f;
+    mIntTimeInterpolationRate = 256;
+    mTimer = 0;
+    mLoopNum = 0;
+    mLoopFrame = 1;
+    mKillNo = 0;
+    mExclusionTrait = 0;
+    mAxisType = 6;
+    mRelationType = 0;
+    mEndType = 0;
+    mCullingGroup = 8;
+    mCreateFlag = 0;
+    mParentDisableFlag = 0;
+    setParticleVolume(2);
+    mFilterVolume = 2;
+    mLifeFrameVolume = 2;
+    mBoundaryType = 0;
+    mParentModelFlag = 0;
+    mBoundaryFlag = 0;
+    mBoundaryResult = 4;
+    mpRelationParent = nullptr;
+    mWmat = mWmatBase = MtMatrix::Identity;
+    mOfs = MtVector3::Zero;
+    mDir = MtVector3::Zero;
+    mTransparencyParam.setTransparency(1.0f);
 }
 

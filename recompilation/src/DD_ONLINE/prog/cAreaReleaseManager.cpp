@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "cAreaReleaseManager.h"
 #include "Protocol/PacketData/AreaMaster.h"
 #include "Protocol/PacketData/Common.h"
@@ -15,6 +16,9 @@
 #include "cContextInterface.h"
 #include "cNetGameServer.h"
 #include "cQuestFunctionManagerBAse.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "sContextManager.h"
 #include "sGame.h"
 #include "../../XFramework/sNetwork.h"
@@ -33,7 +37,6 @@ void* cAreaReleaseManager::operator new(size_t sz, u32 align) {
 }
 
 bool cAreaReleaseManager::isAreaRelease(u16 id) const {
-    // Approximate from the ELF
     if (mAreaReleaseInfo.mLength != 0) {
         u32 i = 0;
         do {
@@ -46,13 +49,13 @@ bool cAreaReleaseManager::isAreaRelease(u16 id) const {
     return false;
 }
 
-__attribute__((weak)) void cAreaReleaseManager::setAreaRelease(u16 id) {
+void cAreaReleaseManager::setAreaRelease(u16 id) {
     cAreaReleaseInfo* pParam = new (16) cAreaReleaseInfo();
     pParam->mId = id;
     mAreaReleaseInfo.add(pParam);
 }
 
-__attribute__((weak)) void cAreaReleaseManager::setAreaReleaseByRankUp(u16 id) {
+void cAreaReleaseManager::setAreaReleaseByRankUp(u16 id) {
     cAreaReleaseInfo* pParam = new (16u) cAreaReleaseInfo;
     pParam->mId = id;
     mAreaReleaseInfoByRankUp.add(pParam);
@@ -68,13 +71,29 @@ __attribute__((weak)) bool cAreaReleaseManager::reqGetAreaReleaseInfo() {
     return {};
 }
 
-__attribute__((weak)) bool cAreaReleaseManager::getAreaReleaseInfo() {
-    DDON_STUB("cAreaReleaseManager::getAreaReleaseInfo")
-    return {};
+bool cAreaReleaseManager::getAreaReleaseInfo() {
+    switch (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getStatus(cNetGameServer::COM_GET_LEADER_AREA_RELEASE_LIST)) {
+    case sNetworkExt::NET_STAT_SUCCESS: {
+        nUserSession::CPacket_S2C_GET_LEADER_AREA_RELEASE_LIST_RES* pPacket = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getLeaderAreaReleaseListPacket();
+        for (u32 i = 0; i < pPacket->m_ReleaseAreaInfoSetList.length(); i++) {
+            for (u32 j = 0; j < pPacket->m_ReleaseAreaInfoSetList.at(i)->m_ReleaseList.length(); j++) {
+                setAreaRelease(pPacket->m_ReleaseAreaInfoSetList.at(i)->m_ReleaseList.at(j)->m_unvalue);
+            }
+        }
+        if (mResetStageNo != sGame::getInstance()->getStageNo()) {
+            mIsRequested = true;
+        }
+        return true;
+    }
+    case sNetworkExt::NET_STAT_ERROR:
+        return true;
+    default:
+        break;
+    }
+    return false;
 }
 
 void cAreaReleaseManager::resetAreaRelease() {
-    // Approximate from the ELF
     if (mAreaReleaseInfo.mLength != 0) {
         u32 v0_0 = mAreaReleaseInfo.mLength;
         unsigned int i0_3 = 0;
@@ -103,7 +122,6 @@ void cAreaReleaseManager::resetAreaRelease() {
 }
 
 void cAreaReleaseManager::resetAreaReleaseByRankUp() {
-    // Approximate from the ELF
     if (mAreaReleaseInfoByRankUp.mLength != 0) {
         u32 v0_0 = mAreaReleaseInfoByRankUp.mLength;
         unsigned int i0_3 = 0;
@@ -140,7 +158,7 @@ void cAreaReleaseManager::disableReleaseInfoRequest() {
     mIsRequested = true;
 }
 
-__attribute__((weak)) void cAreaReleaseManager::callbackInstanceAreaReset() {
+void cAreaReleaseManager::callbackInstanceAreaReset() {
     for (u32 i = 0; i < 8; ++i) {
         mResetStageNoPt[i] = -1;
         cContextInstance* pInst = sContextManager::getInstance()->getContextPartyPlayerIndex(i, true);
@@ -153,7 +171,6 @@ __attribute__((weak)) void cAreaReleaseManager::callbackInstanceAreaReset() {
 }
 
 bool cAreaReleaseManager::isEnableSendMsg() {
-    // Approximate from the ELF
     u32 i = 0;
     do {
         sContextManager* t0 = sContextManager::getInstance();
@@ -171,7 +188,6 @@ bool cAreaReleaseManager::isEnableSendMsg() {
 }
 
 cAreaReleaseManager::cAreaReleaseManager() {
-    // Approximate from the ELF
     mAreaId = 0;
     mIsRequested = false;
     mResetStageNo = 0;
@@ -187,8 +203,7 @@ cAreaReleaseManager::cAreaReleaseManager() {
     mResetStageNoPt[1] = -1;
 }
 
-__attribute__((noinline)) cAreaReleaseManager::~cAreaReleaseManager() {
-    // Approximate from the ELF
+cAreaReleaseManager::~cAreaReleaseManager() {
     if (mAreaReleaseInfo.mLength != 0) {
         u32 v0_0 = mAreaReleaseInfo.mLength;
         unsigned int i0_3 = 0;
@@ -241,7 +256,7 @@ __attribute__((noinline)) cAreaReleaseManager::~cAreaReleaseManager() {
     mAreaReleaseInfoByRankUp.mLength = 0;
 }
 
-__attribute__((weak)) void cAreaReleaseManager::createProperty(MtPropertyList& s) {
+void cAreaReleaseManager::createProperty(MtPropertyList& s) {
 }
 
 inline cAreaReleaseManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -249,7 +264,6 @@ inline cAreaReleaseManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 cAreaReleaseManager::MyDTI cAreaReleaseManager::DTI("cAreaReleaseManager", &::cQuestFunctionManagerBase::DTI, 120ul, 0u, 0u);
 
 MtObject* cAreaReleaseManager::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cAreaReleaseManager;
 }
 

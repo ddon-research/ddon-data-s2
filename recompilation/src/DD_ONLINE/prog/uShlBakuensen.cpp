@@ -1,10 +1,10 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uShlBakuensen.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtPrimitive3D.h"
 #include "../../MT/MtProperty.h"
@@ -19,7 +19,10 @@
 #include "cpRotateCtrl.h"
 #include "cpShlShotCtrl.h"
 #include "../../generated/shared/nDDOMath.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nHumanMsg.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rEffectProvider.h"
 #include "../../XFramework/rSoundRequest.h"
 #include "../../XFramework/sCollision.h"
@@ -50,14 +53,18 @@ void cShlBakuensenLogNode::keepLog() {
     adjustGround();
 }
 
-__attribute__((weak)) void cShlBakuensenLogNode::adjustGround() {
-    DDON_STUB("cShlBakuensenLogNode::adjustGround")
-    /* stub */
+void cShlBakuensenLogNode::adjustGround() {
+    sCollision::TriangleInfo tri;
+    sCollision::Param param(0x7FFFFFFF, 0x3FFFFFFF, nullptr, 0, 10, nullptr, true, 1, 0, true);
+    param.setCollisionTarget(1, 0x3FFFFFFF, 1, true);
+    MtLineSegment sg;
+    sg.p0 = mPos + MtVector3(0.0f, 100.0f, 0.0f);
+    sg.p1 = mPos + MtVector3(0.0f, -1000.0f, 0.0f);
+    u32 hit = static_cast<sCollisionExt*>(sCollision::getInstance())->findIntersectionEx(sg, false, &tri, param);
+    if (hit & 1) {
+        mPos = tri.hit_pos;
+    }
 }
-
-inline cShlBakuensenLogNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cShlBakuensenLogNode::MyDTI cShlBakuensenLogNode::DTI("cShlBakuensenLogNode", &::cShlLogNode::DTI, 64ul, 0u, 0u);
 
 MtObject* cShlBakuensenLogNode::MyDTI::newInstance() const {
     return new (16u) cShlBakuensenLogNode;
@@ -83,14 +90,21 @@ void cShlParamBakuensen::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mShotWaitTime", &mShotWaitTime, 0u, 0u);
 }
 
-__attribute__((weak)) void cShlParamBakuensen::copy(const cShlParamBase* pParamBase) {
-    DDON_STUB("cShlParamBakuensen::copy")
-    /* stub */
+void cShlParamBakuensen::copy(const cShlParamBase* pParamBase) {
+    this->cShlParamBase::copy(pParamBase);
+    const cShlParamBakuensen* pParam = static_cast<const cShlParamBakuensen*>(pParamBase);
+    mLogOptionFlag = pParam->mLogOptionFlag;
+    mLogNodeNumMax = pParam->mLogNodeNumMax;
+    mExecuteAttrFlag = pParam->mExecuteAttrFlag;
+    mExeLogTime = pParam->mExeLogTime;
+    mExeLogDistance = pParam->mExeLogDistance;
+    mWaitAttrFlag = pParam->mWaitAttrFlag;
+    mWaitObjStatus = pParam->mWaitObjStatus;
+    mLimitDistance = pParam->mLimitDistance;
+    mLimitTime = pParam->mLimitTime;
+    mReverseSpeed = pParam->mReverseSpeed;
+    mShotWaitTime = pParam->mShotWaitTime;
 }
-
-inline cShlParamBakuensen::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cShlParamBakuensen::MyDTI cShlParamBakuensen::DTI("cShlParamBakuensen", &::cShlParamKeepLog::DTI, 400ul, 0u, 0u);
 
 MtObject* cShlParamBakuensen::MyDTI::newInstance() const {
     return new (16u) cShlParamBakuensen;
@@ -107,10 +121,6 @@ inline void cShlParamBakuensenSpark::operator delete(void* p_addr) {
 MtDTI& cShlParamBakuensenSpark::getShlDTI() const {
     return uBakuenseSpark::DTI;
 }
-
-inline cShlParamBakuensenSpark::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cShlParamBakuensenSpark::MyDTI cShlParamBakuensenSpark::DTI("cShlParamBakuensenSpark", &::cShlParamBase::DTI, 352ul, 0u, 0u);
 
 MtObject* cShlParamBakuensenSpark::MyDTI::newInstance() const {
     return new (16u) cShlParamBakuensenSpark;
@@ -161,10 +171,6 @@ void uBakuenseSpark::createComponent() {
     t0->setParent(mComponentMgr.getRootComponent());
     t0->setOwner(static_cast<MtObject*>(this));
 }
-
-inline uBakuenseSpark::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uBakuenseSpark::MyDTI uBakuenseSpark::DTI("uBakuenseSpark", &::uShlBase::DTI, 10944ul, 0u, 0u);
 
 MtObject* uBakuenseSpark::MyDTI::newInstance() const {
     return new (16u) uBakuenseSpark;
@@ -235,13 +241,13 @@ void uShlBakuensen::draw(cDraw* pDraw) {
     this->uShlKeepOwnerLog::draw(pDraw);
 }
 
-__attribute__((weak)) void uShlBakuensen::initSub() {
-    DDON_STUB("uShlBakuensen::initSub")
-    /* stub */
+void uShlBakuensen::initSub() {
+    this->uShlKeepOwnerLog::initSub();
+    mBakuenPhase = nShlBakuensen::MODE_BAKUEN_TRACE;
+    mLimitTimer = static_cast<const cShlParamBakuensen*>(mpShlParam2)->mLimitTime;
 }
 
 void uShlBakuensen::updateSub() {
-    // Approximate from the ELF
     if (mpOwner == nullptr) {
         return;
     }
@@ -295,14 +301,79 @@ void uShlBakuensen::requestIgnite() {
     mBakuenPhase = nShlBakuensen::MODE_BAKUEN_SET_UP_REVERSE;
 }
 
-__attribute__((weak)) void uShlBakuensen::traceWait() {
-    DDON_STUB("uShlBakuensen::traceWait")
-    /* stub */
+void uShlBakuensen::traceWait() {
+    if (mpFireUnitDummy != nullptr) {
+        mpFireUnitDummy->mPos.x = mpOwner->mPos.x;
+        mpFireUnitDummy->mPos.y = mpOwner->mPos.y;
+        mpFireUnitDummy->mPos.z = mpOwner->mPos.z;
+        mpFireUnitDummy->mPos.pad_ = 0.0f;
+    }
+    if (__builtin_sqrtf((((mPos.x - mpOwner->mPos.x) * (mPos.x - mpOwner->mPos.x)) + ((mPos.y - mpOwner->mPos.y) * (mPos.y - mpOwner->mPos.y))) + ((mPos.z - mpOwner->mPos.z) * (mPos.z - mpOwner->mPos.z))) > static_cast<const cShlParamBakuensen*>(mpShlParam2)->mLimitDistance) {
+        if (mpOwner != nullptr) {
+            if (mpOwner->isMaster()) {
+                mLogPhase = nShlKeepLog::MODE_STOP;
+                mpOwner->mShlDeleteBit = mpOwner->mShlDeleteBit | 0x40000000u;
+                mBakuenPhase = nShlBakuensen::MODE_BAKUEN_END;
+            }
+        }
+    }
+    mLimitTimer = mLimitTimer - mDeltaTime;
+    if (0.0f > mLimitTimer) {
+        if (mpOwner != nullptr) {
+            if (mpOwner->isMaster()) {
+                mLogPhase = nShlKeepLog::MODE_STOP;
+                mpOwner->mShlDeleteBit = mpOwner->mShlDeleteBit | 0x40000000u;
+                mBakuenPhase = nShlBakuensen::MODE_BAKUEN_END;
+            }
+        }
+    }
 }
 
-__attribute__((weak)) bool uShlBakuensen::setupReverse() {
-    DDON_STUB("uShlBakuensen::setupReverse")
-    return {};
+bool uShlBakuensen::setupReverse() {
+    mReverseSpeed = getShlParam()->mReverseSpeed;
+    if (mpOwner == nullptr) {
+        return false;
+    }
+    if (mpOwner->mpEffectProvider == nullptr) {
+        if (mpOwner != nullptr && mpOwner->isMaster()) {
+            mLogPhase = nShlKeepLog::MODE_STOP;
+            mpOwner->addShlDeleteBit(0x40000000u);
+            mBakuenPhase = nShlBakuensen::MODE_BAKUEN_END;
+        }
+        return false;
+    }
+    
+    alignas(cpShlShotCtrl::cShlShotReqInfo) unsigned char t1[sizeof(cpShlShotCtrl::cShlShotReqInfo)];
+    // workaround
+    cpShlShotCtrl::cShlShotReqInfo& info = *new (t1) cpShlShotCtrl::cShlShotReqInfo;
+    info.mPos = mpOwner->mPos;
+    info.mShotGroup = 1;
+    info.mShotIndex = 12;
+    mpFireUnitDummy = static_cast<uBakuenseSpark*>(getShlShotCtrlPtr()->requestShotShell(info, true));
+    if (mpFireUnitDummy == nullptr) {
+        if (mpOwner != nullptr && mpOwner->isMaster()) {
+            mLogPhase = nShlKeepLog::MODE_STOP;
+            mpOwner->addShlDeleteBit(0x40000000u);
+            mBakuenPhase = nShlBakuensen::MODE_BAKUEN_END;
+        }
+        return false;
+    }
+    
+    uHuman* pHuman = static_cast<uHuman*>(mpOwner);
+    const cpEffectProvider::EPV_TYPE epvType = static_cast<cpEffectProvider::EPV_TYPE>(pHuman->getCustomEffectEpvIndex(static_cast<nHuman::CUSTOM_SKILL_ENUM>(8)));
+    rEffectProvider* pEPV = pHuman->mpEffectProvider->getResource(epvType);
+    sEffectExt::EfcParam param;
+    mpFireUnitDummy->setPos(mpOwner->mPos);
+    pHuman->getWorldMatrix(-1);
+    param.setParent(mpFireUnitDummy, -1);
+    mpFireUnitDummy->updateLocalMatrix();
+    mpFireUnitDummy->updateWorldMatrix();
+    mpBakuenEfcHandle = static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(pEPV, 0, 1, param, mpFireUnitDummy);
+    rSoundRequest* pRes = pHuman->getCstmMotionSe(static_cast<nHuman::CUSTOM_SKILL_ENUM>(8));
+    if (pRes != nullptr) {
+        static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(pRes, 101u, mpOwner, mpFireUnitDummy, -1);
+    }
+    return true;
 }
 
 __attribute__((weak)) void uShlBakuensen::updateReverse() {
@@ -315,12 +386,27 @@ __attribute__((weak)) void uShlBakuensen::shotBakuensen() {
     /* stub */
 }
 
+MtObject* uShlBakuensen::MyDTI::newInstance() const {
+    return new (16u) uShlBakuensen;
+}
+
+inline cShlBakuensenLogNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cShlBakuensenLogNode::MyDTI cShlBakuensenLogNode::DTI("cShlBakuensenLogNode", &::cShlLogNode::DTI, 64ul, 0u, 0u);
+
 inline uShlBakuensen::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uShlBakuensen::MyDTI uShlBakuensen::DTI("uShlBakuensen", &::uShlKeepOwnerLog::DTI, 11040ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uShlBakuensen::MyDTI::newInstance() const {
-    DDON_STUB("uShlBakuensen::MyDTI::newInstance")
-    return nullptr;
-}
+inline cShlParamBakuensen::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cShlParamBakuensen::MyDTI cShlParamBakuensen::DTI("cShlParamBakuensen", &::cShlParamKeepLog::DTI, 400ul, 0u, 0u);
+
+inline uBakuenseSpark::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uBakuenseSpark::MyDTI uBakuenseSpark::DTI("uBakuenseSpark", &::uShlBase::DTI, 10944ul, 0u, 0u);
+
+inline cShlParamBakuensenSpark::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cShlParamBakuensenSpark::MyDTI cShlParamBakuensenSpark::DTI("cShlParamBakuensenSpark", &::cShlParamBase::DTI, 352ul, 0u, 0u);
 

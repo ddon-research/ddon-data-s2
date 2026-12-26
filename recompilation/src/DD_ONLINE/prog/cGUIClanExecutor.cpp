@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cGUIClanExecutor.h"
 #include "Protocol/PacketData/Clan.h"
 #include "../../MT/MtAllocator.h"
@@ -9,6 +10,9 @@
 #include "cNetGameServer.h"
 #include "cUIObject.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUIMessage.h"
 #include "sArchiveManager.h"
@@ -45,7 +49,6 @@ cGUIClanExecutor::cGUIClanExecutor() {
 }
 
 cGUIClanExecutor::~cGUIClanExecutor() {
-    // Approximate from the ELF
     if ((sUnit::mpInstance) != nullptr) {
         if (mpUnitTopSel != nullptr) {
             mpUnitTopSel->kill();
@@ -86,7 +89,6 @@ void cGUIClanExecutor::updateUnitPtr() {
 }
 
 void cGUIClanExecutor::start(u32 flags) {
-    // Approximate from the ELF
     mFlags = flags;
     mOldProc = mProc;
     mProc = PR_INIT;
@@ -110,6 +112,10 @@ void cGUIClanExecutor::start(u32 flags) {
     sArchiveManager::getInstance()->returnTicket(mArc);
     mArc = t0;
 }
+
+inline cGUIClanExecutor::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cGUIClanExecutor::MyDTI cGUIClanExecutor::DTI("cGUIClanExecutor", &::cUIObject::DTI, 40ul, 0u, 0u);
 
 MtObject* cGUIClanExecutor::MyDTI::newInstance() const {
     return new (16u) cGUIClanExecutor;

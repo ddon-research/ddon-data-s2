@@ -223,6 +223,16 @@ inline void* uGUIEntryBoard::cData::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline uGUIEntryBoard::cData::cData() {
+    this->mIsEnable = false;
+    this->msg_fix_list_mouseover = nullptr;
+    this->msg_fix_list_f_pass = nullptr;
+    this->msg_fix_list_m_num = nullptr;
+    this->msg_fix_list_m_comment = nullptr;
+    this->msg_fix_list_m_name = nullptr;
+    this->mpInstAnim = nullptr;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
@@ -237,6 +247,10 @@ inline void* uGUIEntryBoard::operator new(size_t sz, u32 align) {
 
 inline void uGUIEntryBoard::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIEntryBoard::DTI)->memFree(p_addr);
+}
+
+inline void* uGUIEntryBoard::cData::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIEntryBoard::cData::DTI)->memAlloc(sz, align, ::uGUIEntryBoard::cData::DTI.::MtDTI::getID());
 }
 
 inline void uGUIEntryBoard::cData::operator delete(void* p_addr) {

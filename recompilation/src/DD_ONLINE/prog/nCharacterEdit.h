@@ -317,12 +317,22 @@ inline nCharacterEdit::cPaletteParams::cPaletteParams() {
     this->mFlag = 0;
 }
 
-inline nCharacterEdit::stEquipIconCash::stEquipIconCash() {
-}
-
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline void nCharacterEdit::stEquipIconCash::copy(const nCharacterEdit::stEquipIconCash& src) {
+    mIsLeft = src.mIsLeft;
+}
+
+inline nCharacterEdit::stEquipIconCash::stEquipIconCash() {
+    // unproven
+    mIsLeft = false;
+}
+
+inline nCharacterEdit::stStageIconCash::stStageIconCash() {
+    mIsLeft = true;
+}
 
 inline MtAllocator* nCharacterEdit::cPaletteParams::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nCharacterEdit::cPaletteParams::DTI);

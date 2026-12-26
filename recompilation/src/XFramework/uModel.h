@@ -30,14 +30,72 @@ class MtSphere;
 class MtUI;
 class MtVector3;
 class MtVector4;
+class cAction;
 class cBakeModel;
 class cBakeModelEx;
 class cDraw;
+class cEm010820ActDead;
+class cEmAct015850AtkDashEnd;
+class cEmAct015850AtkDashFinish;
+class cEmAct015850AtkDashMove;
+class cEmActAirSwayedGetup;
+class cEmActAtkBreath;
+class cEmActAtkBreathWait;
+class cEmActBaphoFoundationStart;
+class cEmActFsmWait;
+class cEmActHoverMotion;
+class cEmActHoverMove;
+class cEmActHoverTraceMove;
+class cEmActJumpSwayedGetup;
+class cEmActMoveFreezeDie;
+class cEmActRigid;
+class cEmActRigidAir;
+class cEmActTakeoff;
+class cEmActWarpStart;
+class cFSMUnit;
+class cHmActCatchWait;
+class cHmFreeMagic;
+class cHumanActCliffHang;
+class cHumanActEm011041Magic;
+class cHumanActEmotion;
+class cHumanActEmotionLoopBegin;
+class cHumanActGetOffLadder;
+class cHumanActInjuredLoop;
+class cHumanActLost;
+class cHumanActRescueEnd;
+class cHumanActSitChairSuccess;
+class cHumanActStaminaOutWalk;
+class cJob01Custom09;
+class cJob01GuardCounter;
+class cJob02Custom07;
+class cJob02Custom07Air;
+class cJob02Custom07Air_Jump;
+class cJob02Custom08_Ignite;
+class cJob03ArrowChange;
+class cJob03ArrowReload;
+class cJob03Custom07;
+class cJob03Custom09;
+class cJob05Custom02_Shot;
+class cJob05ElementalGuard;
+class cJob06ClimbEnemyAttack;
+class cJob06ClimbEnemyAttackCancel;
+class cJob07Custom14End;
+class cJob09AttackS;
+class cMockActWait;
+class cPlActWpnBow;
+class cPlActWpnBowBase;
 class cpBakeJoint;
+class cpJob09;
+class cpJobBase;
 class cpMotionHistory;
 class cpMotionRate;
+class cpOmBase;
+class cpOmFell;
+class cpOmMine;
+class cpReaction;
 class cpSequenceCtrl;
 class cpShakeCtrl;
+class cpShlShotCtrl;
 namespace nDraw { class CommandCache; }
 namespace nDraw { class Material; }
 namespace nDraw { class Texture; }
@@ -45,18 +103,33 @@ namespace nMotion { struct KEYFRAME_INFO; }
 namespace nMotion { struct MOTION_INFO; }
 namespace nMotion { struct MPARAM_WORK; }
 namespace nMotion { struct SEQUENCE_INFO; }
+class rEffectStrip;
 class rModel;
 class rMotionList;
+class sOmManager;
+class uActorModel;
 class uArmor;
+class uCharacter;
 class uCharacterEditBase;
+class uCnsChain;
 class uCnsDDOIK;
 class uCnsIK;
 class uCnsLookAt;
+class uCnsLookAtEyeball;
+class uCnsParent;
+class uCnsParentN;
+class uCnsRagdoll;
 class uCnsTinyChain;
+class uCnsTinyIK;
 class uConstraint;
 class uDDOModel;
+class uDynamicSbc;
+class uEnemy;
 class uHuman;
+class uISC;
+class uJointAnimator;
 class uSimSoftBody;
+class uSoundMotionSe;
 
 enum MOT_TYPE
 {
@@ -89,22 +162,91 @@ using u8 = unsigned char;
 
 class uModel : public uBaseModel
 {
+    friend class cAction;
     friend class cBakeModel;
     friend class cBakeModelEx;
+    friend class cEm010820ActDead;
+    friend class cEmAct015850AtkDashEnd;
+    friend class cEmAct015850AtkDashFinish;
+    friend class cEmAct015850AtkDashMove;
+    friend class cEmActAirSwayedGetup;
+    friend class cEmActAtkBreath;
+    friend class cEmActAtkBreathWait;
+    friend class cEmActBaphoFoundationStart;
+    friend class cEmActFsmWait;
+    friend class cEmActHoverMotion;
+    friend class cEmActHoverMove;
+    friend class cEmActHoverTraceMove;
+    friend class cEmActJumpSwayedGetup;
+    friend class cEmActMoveFreezeDie;
+    friend class cEmActRigid;
+    friend class cEmActRigidAir;
+    friend class cEmActTakeoff;
+    friend class cEmActWarpStart;
+    friend class cHmActCatchWait;
+    friend class cHmFreeMagic;
+    friend class cHumanActCliffHang;
+    friend class cHumanActEm011041Magic;
+    friend class cHumanActEmotion;
+    friend class cHumanActEmotionLoopBegin;
+    friend class cHumanActGetOffLadder;
+    friend class cHumanActInjuredLoop;
+    friend class cHumanActLost;
+    friend class cHumanActRescueEnd;
+    friend class cHumanActSitChairSuccess;
+    friend class cHumanActStaminaOutWalk;
+    friend class cJob01Custom09;
+    friend class cJob01GuardCounter;
+    friend class cJob02Custom07;
+    friend class cJob02Custom07Air;
+    friend class cJob02Custom07Air_Jump;
+    friend class cJob02Custom08_Ignite;
+    friend class cJob03ArrowChange;
+    friend class cJob03ArrowReload;
+    friend class cJob03Custom07;
+    friend class cJob03Custom09;
+    friend class cJob05Custom02_Shot;
+    friend class cJob05ElementalGuard;
+    friend class cJob06ClimbEnemyAttack;
+    friend class cJob06ClimbEnemyAttackCancel;
+    friend class cJob07Custom14End;
+    friend class cJob09AttackS;
+    friend class cMockActWait;
+    friend class cPlActWpnBow;
     friend class cpBakeJoint;
+    friend class cpJob09;
+    friend class cpJobBase;
     friend class cpMotionHistory;
     friend class cpMotionRate;
+    friend class cpOmBase;
+    friend class cpOmFell;
+    friend class cpOmMine;
+    friend class cpReaction;
     friend class cpSequenceCtrl;
     friend class cpShakeCtrl;
+    friend class cpShlShotCtrl;
+    friend class rEffectStrip;
+    friend class sOmManager;
+    friend class uActorModel;
     friend class uArmor;
     friend class uCharacterEditBase;
+    friend class uCnsChain;
     friend class uCnsDDOIK;
     friend class uCnsIK;
     friend class uCnsLookAt;
+    friend class uCnsLookAtEyeball;
+    friend class uCnsParent;
+    friend class uCnsParentN;
+    friend class uCnsRagdoll;
     friend class uCnsTinyChain;
+    friend class uCnsTinyIK;
     friend class uConstraint;
+    friend class uDynamicSbc;
     friend class uHuman;
+    friend class uISC;
+    friend class uJointAnimator;
     friend class uSimSoftBody;
+    friend class uSoundMotionSe;
 public:
     enum UPDATE_WORLD_MATRIX_MODE
     {
@@ -163,6 +305,7 @@ public:
 public:
     class Joint : public MtObject
     {
+        friend class uModel;
     public:
         enum ATTRIBUTE
         {
@@ -304,10 +447,50 @@ public:
 public:
     class Motion : public MtObject
     {
+        friend class cAction;
+        friend class cEm010820ActDead;
+        friend class cEmAct015850AtkDashEnd;
+        friend class cEmAct015850AtkDashFinish;
+        friend class cEmAct015850AtkDashMove;
+        friend class cEmActAirSwayedGetup;
+        friend class cEmActBaphoFoundationStart;
+        friend class cEmActHoverMotion;
+        friend class cEmActHoverMove;
+        friend class cEmActHoverTraceMove;
+        friend class cEmActJumpSwayedGetup;
+        friend class cEmActWarpStart;
+        friend class cFSMUnit;
+        friend class cHmActCatchWait;
+        friend class cHmFreeMagic;
+        friend class cHumanActCliffHang;
+        friend class cHumanActEmotion;
+        friend class cHumanActEmotionLoopBegin;
+        friend class cHumanActGetOffLadder;
+        friend class cHumanActLost;
+        friend class cHumanActRescueEnd;
+        friend class cHumanActStaminaOutWalk;
+        friend class cJob01Custom09;
+        friend class cJob01GuardCounter;
+        friend class cJob02Custom07;
+        friend class cJob02Custom07Air_Jump;
+        friend class cJob02Custom08_Ignite;
+        friend class cJob03ArrowChange;
+        friend class cJob03Custom07;
+        friend class cJob05Custom02_Shot;
+        friend class cJob07Custom14End;
+        friend class cJob09AttackS;
+        friend class cPlActWpnBow;
+        friend class cPlActWpnBowBase;
+        friend class cpJob09;
         friend class cpMotionHistory;
         friend class cpMotionRate;
+        friend class cpOmBase;
+        friend class cpOmFell;
+        friend class cpOmMine;
         friend class cpSequenceCtrl;
+        friend class uCharacter;
         friend class uDDOModel;
+        friend class uEnemy;
         friend class uHuman;
         friend class uModel;
     public:
@@ -847,6 +1030,10 @@ inline void* uModel::Joint::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline uModel::Joint::~Joint() {
+    this->mpModel = nullptr;
+}
+
 inline u32 uModel::Joint::getAttr() const {
     return this->mAttr;
 }
@@ -877,6 +1064,10 @@ inline u32 uModel::Joint::getNo() const {
 
 inline void uModel::Joint::setNo(u32 no) {
     this->mNo = no;
+}
+
+inline u32 uModel::Joint::getType() const {
+    return this->mType;
 }
 
 inline void uModel::Joint::setType(u32 type) {
@@ -944,6 +1135,127 @@ inline void* uModel::JointDAGNode::operator new(size_t sz, void* p_addr) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* uModel::getAllocator() {
+    return MtMemoryAllocator::getAllocator(uModel::DTI);
+}
+
+inline uModel::Joint* uModel::getJointFromIndex(u32 index) {
+    return &this->mJoint[index];
+}
+
+inline uModel::Joint* uModel::getJointFromNo(u32 no) {
+    u32 index = getJointIndexFromNo(no);
+    if (index == 255) {
+        return nullptr;
+    }
+    return getJointFromIndex(index);
+}
+
+inline u32 uModel::getJointIndexFromNo(u32 no) const {
+    return mJointTable[no & 0xff];
+}
+
+inline f32 uModel::getKeyFrameF32(u32 idx, MOT_TYPE s) const {
+    return getMotion(s)->getKeyFrameF32(idx);
+}
+
+inline u16 uModel::getKeyFrameWork(u32 idx, MOT_TYPE s) const {
+    return getMotion(s)->getKeyFrameWork(idx);
+}
+
+inline uModel::Motion* uModel::getMotion(MOT_TYPE s) {
+    return &this->mMotion[static_cast<u32>(s)];
+}
+
+inline const uModel::Motion* uModel::getMotion(MOT_TYPE s) const {
+    return &mMotion[s];
+}
+
+inline rMotionList* uModel::getMotionList(u32 bank) {
+    return mpMotionList[bank];
+}
+
+inline u32 uModel::getSequence(u32 page, MOT_TYPE s) const {
+    // unproven
+    return mMotion[s].getSequence(page);
+}
+
+inline u16 uModel::getSequenceWork(u32 page, u32 index, MOT_TYPE s) const {
+    return mMotion[s].getSequenceWork(page, index);
+}
+
+inline bool uModel::isMotionEnd(MOT_TYPE s) const {
+    return getMotion(s)->isMotionEnd();
+}
+
+inline bool uModel::isMotionNextEnd(MOT_TYPE s) const {
+    return getMotion(s)->isMotionNextEnd();
+}
+
+inline void uModel::setAnkleAdjust(bool f) {
+    mAnkleAdjust = f;
+}
+
+inline uModel::Constraint* uModel::Joint::getConstraint() {
+    return mpConstraint;
+}
+
+inline MtMatrix uModel::Joint::getLocalMat() const {
+    // unproven
+    MtMatrix mat;
+    mat.setRotTransQuaternion(mQuat, mTrans);
+    return mat;
+}
+
+inline uModel* uModel::Joint::getModel() {
+    // unproven
+    return mpModel;
+}
+
+inline const MtVector3& uModel::Joint::getPos() const {
+    return *reinterpret_cast<const MtVector3*>(&mWmat.m[3]);
+}
+
+inline const MtQuaternion& uModel::Joint::getQuat() const {
+    // unproven
+    return mQuat;
+}
+
+inline const MtMatrix& uModel::Joint::getWorldMat() const {
+    // unproven
+    return mWmat;
+}
+
+inline MtVector3 uModel::Joint::getWorldPos() const {
+    return MtVector3(this->mWmat.m[3]);
+}
+
+inline uModel::JointDAGNode::JointDAGNode() : mLink(4) {
+    mpJnt = nullptr;
+    mDepth = 0u;
+    mVisit = false;
+}
+
+inline u32 uModel::Motion::getSequence(u32 page) const {
+    return this->mSequence[page];
+}
+
+inline u32 uModel::Motion::getSequenceWork(u32 page, u32 index) const {
+    if (mpSeqInfo[page] != nullptr) {
+        return mpSeqInfo[page]->work[index];
+    }
+    return 0;
+}
+
+inline void uModel::Motion::setAttr(u32 attr) {
+    // unproven
+    mAttr = attr;
+}
+
+inline void uModel::Motion::setSequence(u32 page, u32 seq) {
+    mSequence[page] = seq;
+}
+
 inline void uModel::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uModel::DTI)->memFree(p_addr);
 }
@@ -960,6 +1272,10 @@ inline uModel::Joint::Joint() {
     this->mPreUpdate = 0;
     this->mpModel = nullptr;
     this->mShaderAttributes.rgba = 0;
+}
+
+inline void uModel::Motion::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uModel::Motion::DTI)->memFree(p_addr);
 }
 
 inline void uModel::JointDAGNode::operator delete(void* p_addr) {

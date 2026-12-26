@@ -17,7 +17,7 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) void rVibration::usage() {
+void rVibration::usage() {
 }
 
 const MtDTI& rVibration::getDTI() const {
@@ -29,7 +29,6 @@ MT_CTSTR rVibration::getExt() const {
 }
 
 bool rVibration::load(MtStream& in) {
-    // Approximate from the ELF
     u32 fileSize = in.getLength();
     if (fileSize != 0) {
         u8* pTempBuff = static_cast<u8*>(MtMemory::mpAllocatorType[7]->memAlloc(fileSize, 16u));
@@ -94,7 +93,6 @@ bool rVibration::load(MtStream& in) {
 }
 
 bool rVibration::save(MtStream& out) {
-    // Approximate from the ELF
     MtDataWriter w(out, 4096u, 4096u);
     if (mpParamBuff != nullptr) {
         u32 t0 = mParamBuffSize;
@@ -143,7 +141,7 @@ MtUI* rVibration::createUI(MtProperty& prop) {
 
 static auto ddon_emit_0x01b958a0 __attribute__((used)) = &rVibration::getResourceSize;
 
-__attribute__((weak)) void rVibration::setDummyU32(u32) {
+void rVibration::setDummyU32(u32) {
 }
 
 rVibration::~rVibration() {

@@ -36,14 +36,20 @@ f32 rFreeF32Tbl::getIndexF32(u32 idx, f32 def) {
     return def;
 }
 
-__attribute__((weak)) MtVector3 rFreeF32Tbl::getIndexVec3(u32 idx, const MtVector3& def) {
-    DDON_STUB("rFreeF32Tbl::getIndexVec3")
-    __builtin_unreachable();
+MtVector3 rFreeF32Tbl::getIndexVec3(u32 idx, const MtVector3& def) {
+    f32* p_top = getIndexTop(idx);
+    if (p_top != nullptr) {
+        return MtVector3(p_top[0], p_top[1], p_top[2]);
+    }
+    return def;
 }
 
-__attribute__((weak)) MtVector4 rFreeF32Tbl::getIndexVec4(u32 idx, const MtVector4& def) {
-    DDON_STUB("rFreeF32Tbl::getIndexVec4")
-    __builtin_unreachable();
+MtVector4 rFreeF32Tbl::getIndexVec4(u32 idx, const MtVector4& def) {
+    f32* p_top = mpHeader && idx < mpHeader->TagNum ? mpHeader->Tags[idx].pVal : nullptr;
+    if (p_top) {
+        return *reinterpret_cast<MtVector4*>(p_top);
+    }
+    return def;
 }
 
 f32 rFreeF32Tbl::getTagF32(u32 tag, f32 def) {
@@ -52,14 +58,12 @@ f32 rFreeF32Tbl::getTagF32(u32 tag, f32 def) {
 }
 
 MtVector3 rFreeF32Tbl::getTagVec3(u32 tag, const MtVector3& def) {
-    // Approximate from the ELF
     u32 idx = getTagIndex(tag);
     unsigned long t1 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 0);
     return getIndexVec3(idx, def);
 }
 
 MtVector4 rFreeF32Tbl::getTagVec4(u32 tag, const MtVector4& def) {
-    // Approximate from the ELF
     u32 idx = getTagIndex(tag);
     unsigned long t1 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 0);
     return getIndexVec4(idx, def);
@@ -99,7 +103,7 @@ MT_CTSTR rFreeF32Tbl::getExt() const {
     return "f2p";
 }
 
-__attribute__((weak)) bool rFreeF32Tbl::load(MtStream& in) {
+bool rFreeF32Tbl::load(MtStream& in) {
     MtDataReader r(in, MtDataReader::DEFAULT_BUFFERSIZE);
     u32 len = in.getLength();
     allocMem(len);

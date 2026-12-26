@@ -17,6 +17,8 @@ class MtObject;
 class MtProperty;
 class MtPropertyList;
 class MtUI;
+class cSeedGameSvConnection;
+class cTalkStatePartnerPawn;
 
 // Declarations
 class sReward;
@@ -31,6 +33,8 @@ using u8 = unsigned char;
 
 class sReward : public cSystem
 {
+    friend class cSeedGameSvConnection;
+    friend class cTalkStatePartnerPawn;
 public:
     enum
     {
@@ -239,6 +243,10 @@ inline void* sReward::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline sReward* sReward::getInstance() {
+    return ::sReward::mpInstance;
+}
+
 inline void* sReward::cAvailableReward::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -273,8 +281,8 @@ inline sReward::cReleaseRewardEdit::cReleaseRewardEdit() {
 #include "../../XFramework/sNetwork.h"
 #include "sNetworkExt.h"
 
-inline sReward* sReward::getInstance() {
-    return mpInstance;
+inline void sReward::resetAvailableReward() {
+    mAvailableReward.deleteAll(true);
 }
 
 inline void sReward::setAvailableAchieve(bool isAvailableAchieve) {

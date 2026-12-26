@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIRimWarp.h"
 #include "Protocol/PacketData/Clan.h"
 #include "../../MT/MtAllocator.h"
@@ -24,6 +25,9 @@
 #include "cNetGameServer.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -53,8 +57,7 @@ void* uGUIRimWarp::operator new(size_t sz, u32 align) {
     return uGUIRimWarp::getAllocator()->memAlloc(sz, align, uGUIRimWarp::DTI.getID());
 }
 
-__attribute__((noinline)) uGUIRimWarp::~uGUIRimWarp() {
-    // Approximate from the ELF
+uGUIRimWarp::~uGUIRimWarp() {
     if (mpGMDRes != nullptr) {
         mpGMDRes->release();
         mpGMDRes = nullptr;
@@ -125,9 +128,56 @@ __attribute__((weak)) s32 uGUIRimWarp::getStageNo() {
     return {};
 }
 
-__attribute__((weak)) u32 uGUIRimWarp::getPosNo() {
-    DDON_STUB("uGUIRimWarp::getPosNo")
-    return {};
+u32 uGUIRimWarp::getPosNo() {
+    s32 v0_0;
+    if (mList.mListCtrl.mpVCtrl == nullptr) {
+        v0_0 = 0;
+    } else {
+        v0_0 = mList.mListCtrl.mpVCtrl->getCurrentPos();
+    }
+    if (static_cast<unsigned int>(v0_0) >= mList.mListCtrl.mInfoArray.mLength) {
+        return getPosNo(0u);
+    } else {
+        MtObject* v5_0 = mList.mListCtrl.mInfoArray.mpArray[v0_0];
+        if (v5_0 == nullptr) {
+            return getPosNo(0u);
+        } else {
+            cListInfo* pInfo = static_cast<cListInfo*>(v5_0);
+            if (!pInfo->mIsPartyWarp) {
+                return getPosNo(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v5_0) + 44));
+            } else {
+                unsigned int v4_9;
+                if (mpWarpLoc == nullptr) {
+                    v4_9 = 0;
+                    return getPosNo(v4_9);
+                } else {
+                    u32 v1_10 = sGame::getInstance()->getPartyWarpId();
+                    u32 v1_11 = mpWarpLoc->getDataNum();
+                    if (v1_11 == 0) {
+                        v4_9 = 0;
+                        return getPosNo(v4_9);
+                    } else {
+                        for (unsigned int i1_3 = 0;;) {
+                            cWarpLocation* t0 = mpWarpLoc->getData(i1_3);
+                            if (t0 != nullptr) {
+                                if (t0->mId == v1_10) {
+                                    v4_9 = i1_3;
+                                    return getPosNo(v4_9);
+                                }
+                            }
+                            if ((i1_3 + 1u) < v1_11) {
+                                i1_3 += 1u;
+                            } else {
+                                break;
+                            }
+                        }
+                        v4_9 = 0;
+                        return getPosNo(v4_9);
+                    }
+                }
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void uGUIRimWarp::setFlowId(u32 flow_id, bool isInit) {
@@ -321,16 +371,16 @@ void uGUIRimWarp::updateMove() {
             mMain.mClose.uGUIBase::cReferenceUICloseBtn::update();
             mList.mListCtrl.uGUIBase::cScrollList::update(getDeltaTime());
             if (mFlowId <= 8u) {
-                if (((352ul >> static_cast<unsigned long>(mFlowId & 31u)) & 1ul) != 0) {
+                if (((352u >> (mFlowId & 31u)) & 1u) != 0) {
                     adjustMapPin(true);
                 } else {
-                    if (((144ul >> static_cast<unsigned long>(mFlowId & 31u)) & 1ul) != 0) {
+                    if (((144u >> (mFlowId & 31u)) & 1u) != 0) {
                         adjustMapPin(false);
                     }
                 }
             }
             if (mFlowId <= 11u) {
-                if (((3424ul >> static_cast<unsigned long>(mFlowId & 31u)) & 1ul) != 0) {
+                if (((3424u >> (mFlowId & 31u)) & 1u) != 0) {
                     updateSystemMsg();
                 } else {
                     if (mFlowId == 4) {
@@ -363,16 +413,16 @@ void uGUIRimWarp::updateMove() {
         mMain.mClose.uGUIBase::cReferenceUICloseBtn::update();
         mList.mListCtrl.uGUIBase::cScrollList::update(getDeltaTime());
         if (mFlowId <= 8u) {
-            if (((352ul >> static_cast<unsigned long>(mFlowId & 31u)) & 1ul) != 0) {
+            if (((352u >> (mFlowId & 31u)) & 1u) != 0) {
                 adjustMapPin(true);
             } else {
-                if (((144ul >> static_cast<unsigned long>(mFlowId & 31u)) & 1ul) != 0) {
+                if (((144u >> (mFlowId & 31u)) & 1u) != 0) {
                     adjustMapPin(false);
                 }
             }
         }
         if (mFlowId <= 11u) {
-            if (((3424ul >> static_cast<unsigned long>(mFlowId & 31u)) & 1ul) != 0) {
+            if (((3424u >> (mFlowId & 31u)) & 1u) != 0) {
                 updateSystemMsg();
             } else {
                 if (mFlowId == 4) {
@@ -412,7 +462,7 @@ __attribute__((weak)) void uGUIRimWarp::addPartyWarp(MtTypedArray<uGUIRimWarp::c
     /* stub */
 }
 
-__attribute__((weak)) void uGUIRimWarp::updateFavoriteList() {
+void uGUIRimWarp::updateFavoriteList() {
     if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mLeaderCharacterId == static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mLobbyCharacterId) {
         if (mPartyWarpSec != 0) {
             setFlowId(4u, true);
@@ -460,7 +510,6 @@ __attribute__((weak)) void uGUIRimWarp::setupSystemMsg() {
 }
 
 void uGUIRimWarp::setup2WayDialog(MT_CTSTR msg, MT_CTSTR ok, MT_CTSTR cancel, MT_CTSTR error_msg, s32 def_pos) {
-    // Approximate from the ELF
     if (mpSystemMsg != nullptr) {
         mpSystemMsg->mEndType = 0;
         mpSystemMsg->end();
@@ -483,7 +532,7 @@ void uGUIRimWarp::setup2WayDialog(MT_CTSTR msg, MT_CTSTR ok, MT_CTSTR cancel, MT
             if (t2 != nullptr) {
                 if (t2->mResult != RESULT_EXIT) {
                     if (mFlowId <= 8u) {
-                        if (((352ul >> static_cast<unsigned long>(mFlowId & 31u)) & 1ul) != 0) {
+                        if (((352u >> (mFlowId & 31u)) & 1u) != 0) {
                             t2->setChoiceEnable(0u, static_cast<sGUIExt*>(sGUI::getInstance())->isEnableRimWarpDecide(true), -1);
                         }
                     }
@@ -510,7 +559,7 @@ void uGUIRimWarp::setup2WayDialog(MT_CTSTR msg, MT_CTSTR ok, MT_CTSTR cancel, MT
             if (t2 != nullptr) {
                 if (t2->mResult != RESULT_EXIT) {
                     if (mFlowId <= 8u) {
-                        if (((352ul >> static_cast<unsigned long>(mFlowId & 31u)) & 1ul) != 0) {
+                        if (((352u >> (mFlowId & 31u)) & 1u) != 0) {
                             t2->setChoiceEnable(0u, static_cast<sGUIExt*>(sGUI::getInstance())->isEnableRimWarpDecide(true), -1);
                         }
                     }
@@ -557,18 +606,127 @@ __attribute__((weak)) u32 uGUIRimWarp::getPosNo(u32 index) {
     return {};
 }
 
-__attribute__((weak)) void uGUIRimWarp::requestServer(u32 next_flow_id) {
-    DDON_STUB("uGUIRimWarp::requestServer")
-    /* stub */
+void uGUIRimWarp::requestServer(u32 next_flow_id) {
+    mNextFlowId = next_flow_id;
+    if (mFlowId != FLOW_SERVER_WAIT) {
+        setFlowId(FLOW_SERVER_WAIT, true);
+    }
+    if (isRequest(REQ_FLAG_GET_WARP_POINT_LIST)) {
+        if (isRequestServerMove()) {
+            mpServerRequestFuncRsv = static_cast<ServerRequestFunc>(&uGUIRimWarp::requestGetWarpPointList);
+            mServerCommandStatusRsv = cNetGameServer::COM_GET_WARP_POINT_LIST;
+            mpServerSuccessFuncRsv = static_cast<ServerSuccessCallBack>(&uGUIRimWarp::callbackGetWarpPointList);
+            mpServerFailedFuncRsv = nullptr;
+        } else {
+            mpServerRequestFunc = static_cast<ServerRequestFunc>(&uGUIRimWarp::requestGetWarpPointList);
+            mServerCommandStatus = cNetGameServer::COM_GET_WARP_POINT_LIST;
+            mpServerSuccessFunc = static_cast<ServerSuccessCallBack>(&uGUIRimWarp::callbackGetWarpPointList);
+            mpServerFailedFunc = nullptr;
+            mServerRno = 0;
+            mServerResult = 0;
+        }
+    } else if (isRequest(REQ_FLAG_GET_FAVORITE_WARP_POINT_LIST)) {
+        if (isRequestServerMove()) {
+            mpServerRequestFuncRsv = static_cast<ServerRequestFunc>(&uGUIRimWarp::requestGetFavoriteWarpPointList);
+            mServerCommandStatusRsv = cNetGameServer::COM_GET_FAVORITE_WARP_POINT_LIST;
+            mpServerSuccessFuncRsv = static_cast<ServerSuccessCallBack>(&uGUIRimWarp::callbackGetFavoriteWarpPointList);
+            mpServerFailedFuncRsv = nullptr;
+        } else {
+            mpServerRequestFunc = static_cast<ServerRequestFunc>(&uGUIRimWarp::requestGetFavoriteWarpPointList);
+            mServerCommandStatus = cNetGameServer::COM_GET_FAVORITE_WARP_POINT_LIST;
+            mpServerSuccessFunc = static_cast<ServerSuccessCallBack>(&uGUIRimWarp::callbackGetFavoriteWarpPointList);
+            mpServerFailedFunc = nullptr;
+            mServerRno = 0;
+            mServerResult = 0;
+        }
+    } else if (isRequest(REQ_FLAG_REGISTER_FAVORITE_WARP)) {
+        if (isRequestServerMove()) {
+            mpServerRequestFuncRsv = static_cast<ServerRequestFunc>(&uGUIRimWarp::requestRegisterFavoriteWarpList);
+            mServerCommandStatusRsv = cNetGameServer::COM_REGISTER_FAVORITE_WARP;
+            mpServerSuccessFuncRsv = static_cast<ServerSuccessCallBack>(&uGUIRimWarp::callbackRegisterFavoriteWarpList);
+            mpServerFailedFuncRsv = nullptr;
+        } else {
+            mpServerRequestFunc = static_cast<ServerRequestFunc>(&uGUIRimWarp::requestRegisterFavoriteWarpList);
+            mServerCommandStatus = cNetGameServer::COM_REGISTER_FAVORITE_WARP;
+            mpServerSuccessFunc = static_cast<ServerSuccessCallBack>(&uGUIRimWarp::callbackRegisterFavoriteWarpList);
+            mpServerFailedFunc = nullptr;
+            mServerRno = 0;
+            mServerResult = 0;
+        }
+    } else if (isRequest(REQ_FLAG_WARP)) {
+        if (isRequestServerMove()) {
+            mpServerRequestFuncRsv = static_cast<ServerRequestFunc>(&uGUIRimWarp::requestWarp);
+            mServerCommandStatusRsv = cNetGameServer::COM_WARP;
+            mpServerSuccessFuncRsv = static_cast<ServerSuccessCallBack>(&uGUIRimWarp::callbackWarp);
+            mpServerFailedFuncRsv = nullptr;
+        } else {
+            mpServerRequestFunc = static_cast<ServerRequestFunc>(&uGUIRimWarp::requestWarp);
+            mServerCommandStatus = cNetGameServer::COM_WARP;
+            mpServerSuccessFunc = static_cast<ServerSuccessCallBack>(&uGUIRimWarp::callbackWarp);
+            mpServerFailedFunc = nullptr;
+            mServerRno = 0;
+            mServerResult = 0;
+        }
+    } else if (isRequest(REQ_FLAG_AREA_WARP)) {
+        if (isRequestServerMove()) {
+            mpServerRequestFuncRsv = static_cast<ServerRequestFunc>(&uGUIRimWarp::requestAreaWarp);
+            mServerCommandStatusRsv = cNetGameServer::COM_AREA_WARP;
+            mpServerSuccessFuncRsv = static_cast<ServerSuccessCallBack>(&uGUIRimWarp::callbackAreaWarp);
+            mpServerFailedFuncRsv = nullptr;
+        } else {
+            mpServerRequestFunc = static_cast<ServerRequestFunc>(&uGUIRimWarp::requestAreaWarp);
+            mServerCommandStatus = cNetGameServer::COM_AREA_WARP;
+            mpServerSuccessFunc = static_cast<ServerSuccessCallBack>(&uGUIRimWarp::callbackAreaWarp);
+            mpServerFailedFunc = nullptr;
+            mServerRno = 0;
+            mServerResult = 0;
+        }
+    } else if (isRequest(REQ_FLAG_PARTY_WARP)) {
+        if (isRequestServerMove()) {
+            mpServerRequestFuncRsv = static_cast<ServerRequestFunc>(&uGUIRimWarp::requestPartyWarp);
+            mServerCommandStatusRsv = cNetGameServer::COM_PARTY_WARP;
+            mpServerSuccessFuncRsv = static_cast<ServerSuccessCallBack>(&uGUIRimWarp::callbackPartyWarp);
+            mpServerFailedFuncRsv = nullptr;
+        } else {
+            mpServerRequestFunc = static_cast<ServerRequestFunc>(&uGUIRimWarp::requestPartyWarp);
+            mServerCommandStatus = cNetGameServer::COM_PARTY_WARP;
+            mpServerSuccessFunc = static_cast<ServerSuccessCallBack>(&uGUIRimWarp::callbackPartyWarp);
+            mpServerFailedFunc = nullptr;
+            mServerRno = 0;
+            mServerResult = 0;
+        }
+    } else {
+        setFlowId(mNextFlowId, true);
+    }
 }
 
 bool uGUIRimWarp::requestGetWarpPointList() {
     return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getWarpPointList(mNowPlaceId);
 }
 
-__attribute__((weak)) void uGUIRimWarp::callbackGetWarpPointList() {
-    DDON_STUB("uGUIRimWarp::callbackGetWarpPointList")
-    /* stub */
+void uGUIRimWarp::callbackGetWarpPointList() {
+    nUserSession::CPacket_S2C_GET_WARP_POINT_LIST_RES* pData = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGetWarpPointListPacket();
+    if (pData != nullptr) {
+        bool isRelease = false;
+        for (u32 i = 0; i < pData->m_WarpPointList.length(); i++) {
+            const CDataWarpPoint* pParam = static_cast<const CDataWarpPoint*>(pData->m_WarpPointList.MtArray::operator[](i));
+            if (pParam != nullptr) {
+                for (u32 j = 0; j < mpWarpLoc->getDataNum(); j++) {
+                    const cWarpLocation* t0 = mpWarpLoc->getData(j);
+                    if (t0 != nullptr && (pParam->m_ulID == t0->mId || mNowPlaceId == t0->mId) && t0->mIconType == 3) {
+                        sQuestManagerExt::getInstance()->notifyReleasePortal();
+                        isRelease = true;
+                        break;
+                    }
+                }
+            }
+            if (isRelease) {
+                break;
+            }
+        }
+    }
+    clearRequest(1);
+    requestServer(mNextFlowId);
 }
 
 bool uGUIRimWarp::requestGetFavoriteWarpPointList() {
@@ -635,7 +793,7 @@ __attribute__((weak)) void uGUIRimWarp::eventDecide() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIRimWarp::eventCancel() {
+void uGUIRimWarp::eventCancel() {
     if (mFlowId != 9) {
         if (mFlowId != 7) {
             if ((mFlowId - 2u) <= 2u) {
@@ -662,9 +820,12 @@ __attribute__((weak)) void uGUIRimWarp::eventAdjustCursor() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIRimWarp::eventAdjustTab() {
-    DDON_STUB("uGUIRimWarp::eventAdjustTab")
-    /* stub */
+void uGUIRimWarp::eventAdjustTab() {
+    if (mFlowId == FLOW_FAVORITE_LIST || mFlowId == FLOW_WARP_LIST) {
+        mMain.mTab.setFocus(mpTabCtrl != nullptr ? mpTabCtrl->getCurrentPos() : 0, true, true);
+        setupList();
+        adjustListCursor(true);
+    }
 }
 
 __attribute__((weak)) u32 uGUIRimWarp::evCtrlDecide(cControl::Message* msg) {
@@ -705,10 +866,9 @@ u32 uGUIRimWarp::evCtrlAdjustTab(cControl::Message* msg) {
 }
 
 u32 uGUIRimWarp::evCtrlMouseClick(cControl::Message* msg) {
-    // Approximate from the ELF
     if (msg != nullptr) {
         if (mFlowId <= 9u) {
-            if (((664ul >> static_cast<unsigned long>(mFlowId & 31u)) & 1ul) != 0) {
+            if (((664u >> (mFlowId & 31u)) & 1u) != 0) {
                 if (msg->reason == nGUIExt::MOUSE_MCLICK) {
                     if (msg->pSender != nullptr) {
                         if (msg->pSender->getCurrentPos() != msg->pSender->mOldPos) {
@@ -739,10 +899,6 @@ const MtDTI& uGUIRimWarp::cHeaderItem::getDTI() const {
     return uGUIRimWarp::cHeaderItem::DTI;
 }
 
-inline uGUIRimWarp::cHeaderItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIRimWarp::cHeaderItem::MyDTI uGUIRimWarp::cHeaderItem::DTI("uGUIRimWarp::cHeaderItem", &::uGUIBase::cScrollListItemBase::DTI, 96ul, 0u, 0u);
-
 MtObject* uGUIRimWarp::cHeaderItem::MyDTI::newInstance() const {
     return new (16u) uGUIRimWarp::cHeaderItem;
 }
@@ -750,10 +906,6 @@ MtObject* uGUIRimWarp::cHeaderItem::MyDTI::newInstance() const {
 const MtDTI& uGUIRimWarp::cListItem::getDTI() const {
     return uGUIRimWarp::cListItem::DTI;
 }
-
-inline uGUIRimWarp::cListItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIRimWarp::cListItem::MyDTI uGUIRimWarp::cListItem::DTI("uGUIRimWarp::cListItem", &::uGUIBase::cScrollListItemBase::DTI, 136ul, 0u, 0u);
 
 MtObject* uGUIRimWarp::cListItem::MyDTI::newInstance() const {
     return new (16u) uGUIRimWarp::cListItem;
@@ -763,10 +915,6 @@ const MtDTI& uGUIRimWarp::cListInfo::getDTI() const {
     return uGUIRimWarp::cListInfo::DTI;
 }
 
-inline uGUIRimWarp::cListInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIRimWarp::cListInfo::MyDTI uGUIRimWarp::cListInfo::DTI("uGUIRimWarp::cListInfo", &::uGUIBase::cScrollListInfoBase::DTI, 72ul, 0u, 0u);
-
 MtObject* uGUIRimWarp::cListInfo::MyDTI::newInstance() const {
     return new (16u) uGUIRimWarp::cListInfo;
 }
@@ -775,13 +923,29 @@ const MtDTI& uGUIRimWarp::cHeaderInfo::getDTI() const {
     return uGUIRimWarp::cHeaderInfo::DTI;
 }
 
+MtObject* uGUIRimWarp::cHeaderInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIRimWarp::cHeaderInfo;
+}
+
+inline uGUIRimWarp::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIRimWarp::MyDTI uGUIRimWarp::DTI("uGUIRimWarp", &::uGUIBase::DTI, 7232ul, 0u, 0u);
+
+inline uGUIRimWarp::cHeaderItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIRimWarp::cHeaderItem::MyDTI uGUIRimWarp::cHeaderItem::DTI("uGUIRimWarp::cHeaderItem", &::uGUIBase::cScrollListItemBase::DTI, 96ul, 0u, 0u);
+
 inline uGUIRimWarp::cHeaderInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uGUIRimWarp::cHeaderInfo::MyDTI uGUIRimWarp::cHeaderInfo::DTI("uGUIRimWarp::cHeaderInfo", &::uGUIBase::cScrollListInfoBase::DTI, 48ul, 0u, 0u);
 
-MtObject* uGUIRimWarp::cHeaderInfo::MyDTI::newInstance() const {
-    return new (16u) uGUIRimWarp::cHeaderInfo;
-}
+inline uGUIRimWarp::cListItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIRimWarp::cListItem::MyDTI uGUIRimWarp::cListItem::DTI("uGUIRimWarp::cListItem", &::uGUIBase::cScrollListItemBase::DTI, 136ul, 0u, 0u);
+
+inline uGUIRimWarp::cListInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIRimWarp::cListInfo::MyDTI uGUIRimWarp::cListInfo::DTI("uGUIRimWarp::cListInfo", &::uGUIBase::cScrollListInfoBase::DTI, 72ul, 0u, 0u);
 
 template MtTypedArray<uGUIRimWarp::cListInfo>::~MtTypedArray();
 

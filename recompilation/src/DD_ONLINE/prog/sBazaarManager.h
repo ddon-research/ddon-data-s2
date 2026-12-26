@@ -54,6 +54,7 @@ class sBazaarManager : public cSystem
     friend class uGUIBazaar;
     friend class uGUIBazaarDealSheet;
     friend class uGUIBazaarItemSearch;
+    friend class uGUIBazaarPopBuy;
     friend class uGUIBazaarPopItemList;
 public:
     enum
@@ -159,6 +160,8 @@ public:
 public:
     class cBazaarCharListData : public MtObject
     {
+        friend class sBazaarManager;
+        friend class uGUIBazaar;
     public:
         enum
         {
@@ -322,7 +325,9 @@ public:
 public:
     class cBazaarItemInfoData : public MtObject
     {
+        friend class uGUIBazaar;
         friend class uGUIBazaarPopBuy;
+        friend class uGUIBazaarPopItemList;
     public:
         class MyDTI;
     public:
@@ -529,6 +534,7 @@ public:
     class cBazaarCharListCtrl : public MtObject
     {
         friend class sBazaarManager;
+        friend class uGUIBazaar;
         friend class uGUIBazaarDealSheet;
     public:
         class MyDTI;
@@ -627,6 +633,7 @@ public:
 public:
     class cBazaarItemInfoCtrl : public MtObject
     {
+        friend class uGUIBazaarPopItemList;
     public:
         class MyDTI;
     public:
@@ -900,6 +907,10 @@ inline u32 sBazaarManager::cBazaarCharListData::getItemId() {
     return this->mItemId;
 }
 
+inline u32 sBazaarManager::cBazaarCharListData::getPrice() {
+    return this->mPrice;
+}
+
 inline s64 sBazaarManager::cBazaarCharListData::getTime() {
     return this->mTime;
 }
@@ -980,6 +991,10 @@ inline sBazaarManager::cBazaarItemInfoData::cBazaarItemInfoData() : mItemId(0u) 
 inline sBazaarManager::cBazaarItemInfoData::~cBazaarItemInfoData() {
 }
 
+inline u32 sBazaarManager::cBazaarItemInfoData::getItemId() {
+    return this->mItemId;
+}
+
 inline rItemList::rItemParam* sBazaarManager::cBazaarItemInfoData::getItemParam() {
     return this->mpItemParam;
 }
@@ -1032,6 +1047,142 @@ inline sBazaarManager::cBazaarExhibitItemCtrl::cBazaarExhibitItemCtrl() {
 #include "cNetGameServer.h"
 #include "../../XFramework/sNetwork.h"
 #include "sNetworkExt.h"
+
+inline bool sBazaarManager::changeAnExhibitItemProceedsList(u32 itemNum, u8 storageType) {
+    for (u32 i = 0; i < mPurchaseItemList.length(); i++) {
+        CDataItemStorageIndicateNum* pData = mPurchaseItemList.at(i);
+        if (pData == nullptr) {
+            continue;
+        }
+        u8 netStorageType = nItem::STORAGE_TYPE_GROUP_BAG;
+        if (storageType != 1) {
+            netStorageType = nItem::STORAGE_TYPE_GROUP_STORAGE;
+        }
+        if (pData->m_ucStorageType == netStorageType) {
+            pData->m_unItemNum = itemNum;
+            return true;
+        }
+    }
+    return false;
+}
+
+inline u32 sBazaarManager::cBazaarCharListCtrl::getPossibleNum() const {
+    return mPossibleNum;
+}
+
+inline void sBazaarManager::cBazaarCharListCtrl::setPossibleAddNum(u32 num) {
+    mAddNum = num;
+}
+
+inline void sBazaarManager::cBazaarCharListCtrl::setPossibleNum(u32 num) {
+    mPossibleNum = num;
+}
+
+inline void sBazaarManager::cBazaarCharListCtrl::setSelectNo(s32 index) {
+    mSelectNo = index;
+}
+
+inline s64 sBazaarManager::cBazaarCharListData::getProceeds() {
+    // unproven
+    return mProceeds;
+}
+
+inline u8 sBazaarManager::cBazaarCharListData::getState() {
+    // unproven
+    return mState;
+}
+
+inline u32 sBazaarManager::cBazaarExhibitItemCtrl::getItemId() {
+    return mItemId;
+}
+
+inline void sBazaarManager::cBazaarExhibitItemCtrl::setBazaarId(u64 bazaarId) {
+    mBazaarId = bazaarId;
+}
+
+inline void sBazaarManager::cBazaarExhibitItemCtrl::setErrorType(u16 errorType) {
+    mErrorType = errorType;
+}
+
+inline void sBazaarManager::cBazaarExhibitItemCtrl::setResult(s32 result) {
+    mResult = result;
+}
+
+inline void sBazaarManager::cBazaarItemHistoryData::setCreated(s64 created) {
+    mCreated = created;
+}
+
+inline void sBazaarManager::cBazaarItemHistoryData::setItemId(u32 itemId) {
+    mItemId = itemId;
+}
+
+inline void sBazaarManager::cBazaarItemHistoryData::setItemParam(rItemList::rItemParam* pParam) {
+    mpItemParam = pParam;
+}
+
+inline void sBazaarManager::cBazaarItemHistoryData::setNum(u16 num) {
+    mNum = num;
+}
+
+inline void sBazaarManager::cBazaarItemHistoryData::setPrice(u32 price) {
+    mPrice = price;
+}
+
+inline void sBazaarManager::cBazaarItemInfoCtrl::setProceedsResult(s32 result) {
+    mProceedsResult = result;
+}
+
+inline u32 sBazaarManager::cBazaarItemInfoData::getPrice() {
+    return mPrice;
+}
+
+inline void sBazaarManager::cBazaarItemInfoData::setBazaarId(u64 bazaarId) {
+    mBazaarId = bazaarId;
+}
+
+inline void sBazaarManager::cBazaarItemInfoData::setItemId(u32 itemId) {
+    mItemId = itemId;
+}
+
+inline void sBazaarManager::cBazaarItemInfoData::setItemParam(rItemList::rItemParam* pParam) {
+    mpItemParam = pParam;
+}
+
+inline void sBazaarManager::cBazaarItemInfoData::setNum(u16 num) {
+    mNum = num;
+}
+
+inline void sBazaarManager::cBazaarItemInfoData::setPrice(u32 price) {
+    mPrice = price;
+}
+
+inline void sBazaarManager::cBazaarItemInfoData::setSequence(u16 seq) {
+    mSequence = seq;
+}
+
+inline void sBazaarManager::cBazaarItemInfoData::setTime(s64 time) {
+    mTime = time;
+}
+
+inline void sBazaarManager::cBazaarItemPrimLimit::setHigh(u32 high) {
+    setHighPrivate(high);
+}
+
+inline void sBazaarManager::cBazaarItemPrimLimit::setItemId(u32 itemId) {
+    setItemIdPrivate(itemId);
+}
+
+inline void sBazaarManager::cBazaarItemPrimLimit::setLow(u32 low) {
+    setLowPrivate(low);
+}
+
+inline void sBazaarManager::cBazaarItemPrimLimit::setNumLimit(u32 num) {
+    mNumLimit = num;
+}
+
+inline void sBazaarManager::cBazaarProceedsCtrl::setProceeds(u32 num) {
+    mProceeds = num;
+}
 
 inline MtAllocator* sBazaarManager::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::sBazaarManager::DTI);
@@ -1126,6 +1277,10 @@ inline void* sBazaarManager::cBazaarCharListData::operator new(size_t sz, u32 al
     return ::MtMemoryAllocator::getAllocator(::sBazaarManager::cBazaarCharListData::DTI)->memAlloc(sz, align, ::sBazaarManager::cBazaarCharListData::DTI.::MtDTI::getID());
 }
 
+inline void sBazaarManager::cBazaarCharListData::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::sBazaarManager::cBazaarCharListData::DTI)->memFree(p_addr);
+}
+
 inline void* sBazaarManager::cBazaarProceedsCtrl::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::sBazaarManager::cBazaarProceedsCtrl::DTI)->memAlloc(sz, align, ::sBazaarManager::cBazaarProceedsCtrl::DTI.::MtDTI::getID());
 }
@@ -1160,6 +1315,10 @@ inline void sBazaarManager::cBazaarItemInfoCtrl::operator delete(void* p_addr) {
 
 inline void* sBazaarManager::cBazaarItemInfoData::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::sBazaarManager::cBazaarItemInfoData::DTI)->memAlloc(sz, align, ::sBazaarManager::cBazaarItemInfoData::DTI.::MtDTI::getID());
+}
+
+inline void sBazaarManager::cBazaarItemInfoData::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::sBazaarManager::cBazaarItemInfoData::DTI)->memFree(p_addr);
 }
 
 inline void* sBazaarManager::cBazaarItemHistoryData::operator new(size_t sz, u32 align) {

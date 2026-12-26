@@ -19,13 +19,9 @@ void* CDataAreaBaseInfo::operator new(size_t sz, u32 align) {
     return CDataAreaBaseInfo::getAllocator()->memAlloc(sz, align, CDataAreaBaseInfo::DTI.getID());
 }
 
-__attribute__((weak)) void CDataAreaBaseInfo::operator delete(void* p_addr) {
+void CDataAreaBaseInfo::operator delete(void* p_addr) {
     CDataAreaBaseInfo::getAllocator()->memFree(p_addr);
 }
-
-inline CDataAreaBaseInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataAreaBaseInfo::MyDTI CDataAreaBaseInfo::DTI("CDataAreaBaseInfo", &::CPacketDataBase::DTI, 48ul, 0u, 0u);
 
 MtObject* CDataAreaBaseInfo::MyDTI::newInstance() const {
     return new (16u) CDataAreaBaseInfo;
@@ -39,13 +35,9 @@ void* CDataAreaQuestHint::operator new(size_t sz, u32 align) {
     return CDataAreaQuestHint::getAllocator()->memAlloc(sz, align, CDataAreaQuestHint::DTI.getID());
 }
 
-__attribute__((weak)) void CDataAreaQuestHint::operator delete(void* p_addr) {
+void CDataAreaQuestHint::operator delete(void* p_addr) {
     CDataAreaQuestHint::getAllocator()->memFree(p_addr);
 }
-
-inline CDataAreaQuestHint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataAreaQuestHint::MyDTI CDataAreaQuestHint::DTI("CDataAreaQuestHint", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
 
 MtObject* CDataAreaQuestHint::MyDTI::newInstance() const {
     return new (16u) CDataAreaQuestHint;
@@ -59,13 +51,9 @@ void* CDataAreaRank::operator new(size_t sz, u32 align) {
     return CDataAreaRank::getAllocator()->memAlloc(sz, align, CDataAreaRank::DTI.getID());
 }
 
-__attribute__((weak)) void CDataAreaRank::operator delete(void* p_addr) {
+void CDataAreaRank::operator delete(void* p_addr) {
     CDataAreaRank::getAllocator()->memFree(p_addr);
 }
-
-inline CDataAreaRank::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataAreaRank::MyDTI CDataAreaRank::DTI("CDataAreaRank", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
 
 MtObject* CDataAreaRank::MyDTI::newInstance() const {
     return new (16u) CDataAreaRank;
@@ -79,13 +67,9 @@ void* CDataAreaRankUpQuestInfo::operator new(size_t sz, u32 align) {
     return CDataAreaRankUpQuestInfo::getAllocator()->memAlloc(sz, align, CDataAreaRankUpQuestInfo::DTI.getID());
 }
 
-__attribute__((weak)) void CDataAreaRankUpQuestInfo::operator delete(void* p_addr) {
+void CDataAreaRankUpQuestInfo::operator delete(void* p_addr) {
     CDataAreaRankUpQuestInfo::getAllocator()->memFree(p_addr);
 }
-
-inline CDataAreaRankUpQuestInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataAreaRankUpQuestInfo::MyDTI CDataAreaRankUpQuestInfo::DTI("CDataAreaRankUpQuestInfo", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
 
 MtObject* CDataAreaRankUpQuestInfo::MyDTI::newInstance() const {
     return new (16u) CDataAreaRankUpQuestInfo;
@@ -99,13 +83,9 @@ void* CDataAreaSpotSet::operator new(size_t sz, u32 align) {
     return CDataAreaSpotSet::getAllocator()->memAlloc(sz, align, CDataAreaSpotSet::DTI.getID());
 }
 
-__attribute__((weak)) void CDataAreaSpotSet::operator delete(void* p_addr) {
+void CDataAreaSpotSet::operator delete(void* p_addr) {
     CDataAreaSpotSet::getAllocator()->memFree(p_addr);
 }
-
-inline CDataAreaSpotSet::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataAreaSpotSet::MyDTI CDataAreaSpotSet::DTI("CDataAreaSpotSet", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
 
 MtObject* CDataAreaSpotSet::MyDTI::newInstance() const {
     return new (16u) CDataAreaSpotSet;
@@ -119,13 +99,9 @@ void* CDataBorderSupplyItem::operator new(size_t sz, u32 align) {
     return CDataBorderSupplyItem::getAllocator()->memAlloc(sz, align, CDataBorderSupplyItem::DTI.getID());
 }
 
-__attribute__((weak)) void CDataBorderSupplyItem::operator delete(void* p_addr) {
+void CDataBorderSupplyItem::operator delete(void* p_addr) {
     CDataBorderSupplyItem::getAllocator()->memFree(p_addr);
 }
-
-inline CDataBorderSupplyItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataBorderSupplyItem::MyDTI CDataBorderSupplyItem::DTI("CDataBorderSupplyItem", &::CPacketDataBase::DTI, 48ul, 0u, 0u);
 
 MtObject* CDataBorderSupplyItem::MyDTI::newInstance() const {
     return new (16u) CDataBorderSupplyItem;
@@ -139,13 +115,9 @@ void* CDataReleaseAreaInfoSet::operator new(size_t sz, u32 align) {
     return CDataReleaseAreaInfoSet::getAllocator()->memAlloc(sz, align, CDataReleaseAreaInfoSet::DTI.getID());
 }
 
-__attribute__((weak)) void CDataReleaseAreaInfoSet::operator delete(void* p_addr) {
+void CDataReleaseAreaInfoSet::operator delete(void* p_addr) {
     CDataReleaseAreaInfoSet::getAllocator()->memFree(p_addr);
 }
-
-inline CDataReleaseAreaInfoSet::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataReleaseAreaInfoSet::MyDTI CDataReleaseAreaInfoSet::DTI("CDataReleaseAreaInfoSet", &::CPacketDataBase::DTI, 48ul, 0u, 0u);
 
 MtObject* CDataReleaseAreaInfoSet::MyDTI::newInstance() const {
     return new (16u) CDataReleaseAreaInfoSet;
@@ -159,13 +131,9 @@ void* CDataRewardItemInfo::operator new(size_t sz, u32 align) {
     return CDataRewardItemInfo::getAllocator()->memAlloc(sz, align, CDataRewardItemInfo::DTI.getID());
 }
 
-__attribute__((weak)) void CDataRewardItemInfo::operator delete(void* p_addr) {
+void CDataRewardItemInfo::operator delete(void* p_addr) {
     CDataRewardItemInfo::getAllocator()->memFree(p_addr);
 }
-
-inline CDataRewardItemInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataRewardItemInfo::MyDTI CDataRewardItemInfo::DTI("CDataRewardItemInfo", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
 
 MtObject* CDataRewardItemInfo::MyDTI::newInstance() const {
     return new (16u) CDataRewardItemInfo;
@@ -179,13 +147,9 @@ void* CDataSelectItemInfo::operator new(size_t sz, u32 align) {
     return CDataSelectItemInfo::getAllocator()->memAlloc(sz, align, CDataSelectItemInfo::DTI.getID());
 }
 
-__attribute__((weak)) void CDataSelectItemInfo::operator delete(void* p_addr) {
+void CDataSelectItemInfo::operator delete(void* p_addr) {
     CDataSelectItemInfo::getAllocator()->memFree(p_addr);
 }
-
-inline CDataSelectItemInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataSelectItemInfo::MyDTI CDataSelectItemInfo::DTI("CDataSelectItemInfo", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
 
 MtObject* CDataSelectItemInfo::MyDTI::newInstance() const {
     return new (16u) CDataSelectItemInfo;
@@ -199,13 +163,9 @@ void* CDataSpotEnemyInfo::operator new(size_t sz, u32 align) {
     return CDataSpotEnemyInfo::getAllocator()->memAlloc(sz, align, CDataSpotEnemyInfo::DTI.getID());
 }
 
-__attribute__((weak)) void CDataSpotEnemyInfo::operator delete(void* p_addr) {
+void CDataSpotEnemyInfo::operator delete(void* p_addr) {
     CDataSpotEnemyInfo::getAllocator()->memFree(p_addr);
 }
-
-inline CDataSpotEnemyInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataSpotEnemyInfo::MyDTI CDataSpotEnemyInfo::DTI("CDataSpotEnemyInfo", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
 
 MtObject* CDataSpotEnemyInfo::MyDTI::newInstance() const {
     return new (16u) CDataSpotEnemyInfo;
@@ -219,13 +179,9 @@ void* CDataSpotInfo::operator new(size_t sz, u32 align) {
     return CDataSpotInfo::getAllocator()->memAlloc(sz, align, CDataSpotInfo::DTI.getID());
 }
 
-__attribute__((weak)) void CDataSpotInfo::operator delete(void* p_addr) {
+void CDataSpotInfo::operator delete(void* p_addr) {
     CDataSpotInfo::getAllocator()->memFree(p_addr);
 }
-
-inline CDataSpotInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataSpotInfo::MyDTI CDataSpotInfo::DTI("CDataSpotInfo", &::CPacketDataBase::DTI, 96ul, 0u, 0u);
 
 MtObject* CDataSpotInfo::MyDTI::newInstance() const {
     return new (16u) CDataSpotInfo;
@@ -239,13 +195,9 @@ void* CDataSpotItemInfo::operator new(size_t sz, u32 align) {
     return CDataSpotItemInfo::getAllocator()->memAlloc(sz, align, CDataSpotItemInfo::DTI.getID());
 }
 
-__attribute__((weak)) void CDataSpotItemInfo::operator delete(void* p_addr) {
+void CDataSpotItemInfo::operator delete(void* p_addr) {
     CDataSpotItemInfo::getAllocator()->memFree(p_addr);
 }
-
-inline CDataSpotItemInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataSpotItemInfo::MyDTI CDataSpotItemInfo::DTI("CDataSpotItemInfo", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
 
 MtObject* CDataSpotItemInfo::MyDTI::newInstance() const {
     return new (16u) CDataSpotItemInfo;
@@ -259,15 +211,63 @@ void* CDataSupplyItem::operator new(size_t sz, u32 align) {
     return CDataSupplyItem::getAllocator()->memAlloc(sz, align, CDataSupplyItem::DTI.getID());
 }
 
-__attribute__((weak)) void CDataSupplyItem::operator delete(void* p_addr) {
+void CDataSupplyItem::operator delete(void* p_addr) {
     CDataSupplyItem::getAllocator()->memFree(p_addr);
 }
+
+MtObject* CDataSupplyItem::MyDTI::newInstance() const {
+    return new (16u) CDataSupplyItem;
+}
+
+inline CDataSelectItemInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataSelectItemInfo::MyDTI CDataSelectItemInfo::DTI("CDataSelectItemInfo", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
+
+inline CDataRewardItemInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataRewardItemInfo::MyDTI CDataRewardItemInfo::DTI("CDataRewardItemInfo", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
+
+inline CDataReleaseAreaInfoSet::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataReleaseAreaInfoSet::MyDTI CDataReleaseAreaInfoSet::DTI("CDataReleaseAreaInfoSet", &::CPacketDataBase::DTI, 48ul, 0u, 0u);
+
+inline CDataAreaQuestHint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataAreaQuestHint::MyDTI CDataAreaQuestHint::DTI("CDataAreaQuestHint", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
+
+inline CDataSpotEnemyInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataSpotEnemyInfo::MyDTI CDataSpotEnemyInfo::DTI("CDataSpotEnemyInfo", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
+
+inline CDataSpotItemInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataSpotItemInfo::MyDTI CDataSpotItemInfo::DTI("CDataSpotItemInfo", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
+
+inline CDataSpotInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataSpotInfo::MyDTI CDataSpotInfo::DTI("CDataSpotInfo", &::CPacketDataBase::DTI, 96ul, 0u, 0u);
+
+inline CDataAreaRank::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataAreaRank::MyDTI CDataAreaRank::DTI("CDataAreaRank", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
+
+inline CDataAreaBaseInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataAreaBaseInfo::MyDTI CDataAreaBaseInfo::DTI("CDataAreaBaseInfo", &::CPacketDataBase::DTI, 48ul, 0u, 0u);
+
+inline CDataAreaSpotSet::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataAreaSpotSet::MyDTI CDataAreaSpotSet::DTI("CDataAreaSpotSet", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
 
 inline CDataSupplyItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 CDataSupplyItem::MyDTI CDataSupplyItem::DTI("CDataSupplyItem", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
 
-MtObject* CDataSupplyItem::MyDTI::newInstance() const {
-    return new (16u) CDataSupplyItem;
-}
+inline CDataBorderSupplyItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataBorderSupplyItem::MyDTI CDataBorderSupplyItem::DTI("CDataBorderSupplyItem", &::CPacketDataBase::DTI, 48ul, 0u, 0u);
+
+inline CDataAreaRankUpQuestInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataAreaRankUpQuestInfo::MyDTI CDataAreaRankUpQuestInfo::DTI("CDataAreaRankUpQuestInfo", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
 

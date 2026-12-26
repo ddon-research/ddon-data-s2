@@ -30,7 +30,6 @@ void* nCaplink::ContentInviteTotalGetReqCtx::operator new(size_t sz, u32 align) 
 }
 
 nCaplink::ContentInviteTotalGetReqCtx::ContentInviteTotalGetReqCtx(MT_CTSTR from_datetime) : nCaplink::HttpRequestContext(35) {
-    // Approximate from the ELF
     mFromDatetime.value = nullptr;
     if (from_datetime == "") {
         return;
@@ -51,14 +50,76 @@ nCaplink::ContentInviteTotalGetReqCtx::ContentInviteTotalGetReqCtx(MT_CTSTR from
     }
 }
 
-__attribute__((weak)) void nCaplink::ContentInviteTotalGetReqCtx::update() {
-    DDON_STUB("nCaplink::ContentInviteTotalGetReqCtx::update")
-    /* stub */
+void nCaplink::ContentInviteTotalGetReqCtx::update() {
+    nCaplink::HttpRequestContext::update();
+    switch (mHttpClientListener.getStatus()) {
+    case HttpClientListener::STATUS_FIN: {
+        MtString str;
+        s32 ret = nCaplink::Object::decryptString(str, mHttpClientListener.getRecieveStr(), nCaplink::Object::getCommonKey());
+        if (ret != 0) {
+            nCaplink::ContentInviteTotalGetAns* pListener = static_cast<nCaplink::ContentInviteTotalGetAns*>(mpListener);
+            if (pListener != nullptr) {
+                pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                pListener->setError(3, ret, "decryptString unknown error.");
+            }
+        } else {
+            MtMemoryStream stream(const_cast<char*>(str.ptr()), str.length(), 1);
+            MtJsonReader json_reader(stream);
+            JsonParser parser;
+            parser.setParent(this);
+            json_reader.parse(parser);
+            nCaplink::ContentInviteTotalGetAns* pListener = static_cast<nCaplink::ContentInviteTotalGetAns*>(mpListener);
+            if (pListener != nullptr) {
+                if (mCode == 20000) {
+                    pListener->setTotal(mTotal);
+                    pListener->setStatus(nCaplink::ContextListener::STATUS_FINISH);
+                } else {
+                    pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                    pListener->setError(2, mCode, mDetailMessage.ptr());
+                }
+            }
+        }
+        mIsInProgress = false;
+        break;
+    }
+    case HttpClientListener::STATUS_ERROR: {
+        nCaplink::ContentInviteTotalGetAns* pListener = static_cast<nCaplink::ContentInviteTotalGetAns*>(mpListener);
+        if (pListener != nullptr) {
+            pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+            pListener->setError(0, mHttpClientListener.getError(), "cHttpClient Error.");
+        }
+        mIsInProgress = false;
+        break;
+    }
+    case HttpClientListener::STATUS_MAINTENANCE: {
+        nCaplink::ContentInviteTotalGetAns* pListener = static_cast<nCaplink::ContentInviteTotalGetAns*>(mpListener);
+        if (pListener != nullptr) {
+            pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+            pListener->setError(2, 9000, "Caplink Maintenance.");
+        }
+        mIsInProgress = false;
+        break;
+    }
+    }
 }
 
-__attribute__((weak)) void nCaplink::ContentInviteTotalGetReqCtx::request() {
-    DDON_STUB("nCaplink::ContentInviteTotalGetReqCtx::request")
-    /* stub */
+void nCaplink::ContentInviteTotalGetReqCtx::request() {
+    mResultCode = 0;
+    if (mpHttpClient != nullptr) {
+        MtString data, tmp;
+        if (mFromDatetime.length() != 0) {
+            data += tmp.format("from_datetime=%s", mFromDatetime.ptr());
+        }
+        s32 ret = mpHttpClient->sendRequest(&mHttpClientListener, nCaplink::Object::sCaplinkUrl, makeRequestBody("/content/invite/total", data), 0, nullptr, nullptr, 0);
+        if (ret != 0) {
+            nCaplink::ContentInviteTotalGetAns* pListener = static_cast<nCaplink::ContentInviteTotalGetAns*>(mpListener);
+            if (pListener != nullptr) {
+                pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                pListener->setError(0, ret, "http send error.");
+            }
+            mIsInProgress = false;
+        }
+    }
 }
 
 inline nCaplink::ContentInviteTotalGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -66,7 +127,6 @@ inline nCaplink::ContentInviteTotalGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, 
 nCaplink::ContentInviteTotalGetReqCtx::MyDTI nCaplink::ContentInviteTotalGetReqCtx::DTI("ContentInviteTotalGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 120ul, 0u, 0u);
 
 MtObject* nCaplink::ContentInviteTotalGetReqCtx::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nCaplink::ContentInviteTotalGetReqCtx;
 }
 
@@ -93,12 +153,16 @@ void nCaplink::ContentInviteTotalGetReqCtx::JsonParser::fieldName(MT_CTSTR chars
     }
 }
 
-__attribute__((weak)) void nCaplink::ContentInviteTotalGetReqCtx::JsonParser::string(MT_CTSTR chars, const u32 length) {
-    DDON_STUB("nCaplink::ContentInviteTotalGetReqCtx::JsonParser::string")
-    /* stub */
+void nCaplink::ContentInviteTotalGetReqCtx::JsonParser::string(MT_CTSTR chars, const u32 length) {
+    if (mbDetailMessage) {
+        nCaplink::ContentInviteTotalGetReqCtx* t1 = mpParent;
+        char t0[256];
+        MtCharset::convertUTF8toSJIS(chars, -1, t0, 256);
+        t1->mDetailMessage = t0;
+    }
 }
 
-__attribute__((weak)) void nCaplink::ContentInviteTotalGetReqCtx::JsonParser::number(u64 value) {
+void nCaplink::ContentInviteTotalGetReqCtx::JsonParser::number(u64 value) {
 }
 
 void nCaplink::ContentInviteTotalGetReqCtx::JsonParser::number(s64 value) {
@@ -111,6 +175,6 @@ void nCaplink::ContentInviteTotalGetReqCtx::JsonParser::number(s64 value) {
     }
 }
 
-__attribute__((weak)) void nCaplink::ContentInviteTotalGetReqCtx::JsonParser::number(f64 value) {
+void nCaplink::ContentInviteTotalGetReqCtx::JsonParser::number(f64 value) {
 }
 

@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <system_error>
 #include "sQuestManagerExt.h"
 #include "Protocol/PacketData/AreaMaster.h"
 #include "Protocol/PacketData/Common.h"
@@ -72,9 +73,12 @@
 #include "cpNpc.h"
 #include "nCharacterData.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nLayout.h"
 #include "nNet.h"
 #include "nQuest.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/rGUIMessage.h"
 #include "rJobMasterCtrl.h"
 #include "rNamedParam.h"
@@ -121,19 +125,16 @@ void* sQuestManagerExt::operator new(size_t sz, u32 align) {
     return sQuestManagerExt::getAllocator()->memAlloc(sz, align, sQuestManagerExt::DTI.getID());
 }
 
-__attribute__((weak)) bool sQuestManagerExt::isReqDeliverItem() const {
-    DDON_STUB("sQuestManagerExt::isReqDeliverItem")
-    return {};
+bool sQuestManagerExt::isReqDeliverItem() const {
+    return this->getQuestDeliverMgr()->isReqDeliverItem();
 }
 
-__attribute__((weak)) const nQuest::cQuestDeliverRequestInfo* sQuestManagerExt::getQuestDeliverRequestInfo(const nQuest::SCHEDULE_ID& scheduleId) const {
-    DDON_STUB("sQuestManagerExt::getQuestDeliverRequestInfo")
-    return nullptr;
+const nQuest::cQuestDeliverRequestInfo* sQuestManagerExt::getQuestDeliverRequestInfo(const nQuest::SCHEDULE_ID& scheduleId) const {
+    return this->getQuestDeliverMgr()->getQuestDeliverRequestInfo(scheduleId);
 }
 
-__attribute__((weak)) const nQuest::cQuestDeliveredInfo* sQuestManagerExt::getQuestDeliveredInfo(const nQuest::SCHEDULE_ID& scheduleId) const {
-    DDON_STUB("sQuestManagerExt::getQuestDeliveredInfo")
-    return nullptr;
+const nQuest::cQuestDeliveredInfo* sQuestManagerExt::getQuestDeliveredInfo(const nQuest::SCHEDULE_ID& scheduleId) const {
+    return this->getQuestDeliverMgr()->getQuestDeliveredInfo(scheduleId);
 }
 
 __attribute__((weak)) bool sQuestManagerExt::fulfillDeliver(const nQuest::SCHEDULE_ID& scheduleId) const {
@@ -141,18 +142,21 @@ __attribute__((weak)) bool sQuestManagerExt::fulfillDeliver(const nQuest::SCHEDU
     return {};
 }
 
-__attribute__((weak)) void sQuestManagerExt::decideDeliverItem(const nQuest::SCHEDULE_ID& scheduleId) {
-    DDON_STUB("sQuestManagerExt::decideDeliverItem")
-    /* stub */
+void sQuestManagerExt::decideDeliverItem(const nQuest::SCHEDULE_ID& scheduleId) {
+    cQuestTask* pTask = getQuestTask(scheduleId);
+    if (pTask != nullptr) {
+        nQuest::cQuestDeliverRequestInfo* pReqInfo = pTask->getDeliverRequestInfo();
+        if (pReqInfo != nullptr && pReqInfo->mItemList.length() != 0) {
+            getQuestDeliverMgr()->decideDeliverItem(scheduleId, pReqInfo->mItemList[0]->mItemId);
+        }
+    }
 }
 
-__attribute__((weak)) void sQuestManagerExt::deliverItem(const nQuest::SCHEDULE_ID& scheduleId, ItemUIDListVec& itemUIDList) {
-    DDON_STUB("sQuestManagerExt::deliverItem")
-    /* stub */
+void sQuestManagerExt::deliverItem(const nQuest::SCHEDULE_ID& scheduleId, ItemUIDListVec& itemUIDList) {
+    this->getQuestDeliverMgr()->deliverItem(scheduleId, itemUIDList);
 }
 
 void sQuestManagerExt::updateDeliveredInfo(nQuest::SCHEDULE_ID scheduleId, u32 charcterId, const MtTypedArray<CDataDeliveredItem>& deliveredList) {
-    // Approximate from the ELF
     u32 v0_2 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v2_2;
     if (v0_2 == 0) {
@@ -182,16 +186,14 @@ nQuest::SCHEDULE_ID sQuestManagerExt::getEventBoardQuestAcceptedScheduleId() con
 }
 
 bool sQuestManagerExt::isDogmaOrb() const {
-    // Approximate from the ELF
-    return static_cast<bool>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 1865)) & 1);
+    return mNoticeInfo.check(8u);
 }
 
 bool sQuestManagerExt::isEndTextOm(u32 stageNo, u32 groupNo, s32 setNo) const {
-    // Approximate from the ELF
     if (mpTouchOmInfo != nullptr) {
         if (mpTouchOmInfo->mLayoutId.mLayoutID == ((groupNo * 1024u) | (stageNo & 1023u))) {
             if (mpTouchOmInfo->mSetNo == static_cast<unsigned int>(setNo)) {
-                return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 1866)) & 4) >> 2);
+                return mNoticeInfo.check(18u);
             }
         }
     }
@@ -217,7 +219,6 @@ u32 sQuestManagerExt::getTalkEndNpcId() const {
 }
 
 void sQuestManagerExt::notifyTalkEnd(u32 npcId) {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -408,7 +409,6 @@ void sQuestManagerExt::notifyReloadMasterData() {
 }
 
 void sQuestManagerExt::notifyAddItem(u8 itemType) {
-    // Approximate from the ELF
     if (itemType == 29) {
         if (mThreadSafe || (cSystem::mJobSafe)) {
             if (scePthreadMutexLock(&mCS.mCSection) != 0) {
@@ -442,7 +442,6 @@ __attribute__((weak)) void sQuestManagerExt::notifySetTouchOm(u32 stageNo, u32 g
 }
 
 void sQuestManagerExt::notifyReleaseTouchOm(u32 stageNo, u32 groupNo, s32 setNo, u32 questSeq) {
-    // Approximate from the ELF
     if (mpTouchOmInfo == nullptr) {
         return;
     }
@@ -470,7 +469,6 @@ void sQuestManagerExt::notifyReleaseTouchOm(u32 stageNo, u32 groupNo, s32 setNo,
 }
 
 void sQuestManagerExt::notifyClearSetQuest(u32 areaId) {
-    // Approximate from the ELF
     unsigned int* p0_0 = &mClearSetQuestAreaId[0];
     for (unsigned int i0_1 = 0; i0_1 <= 3u; p0_0 += 1, i0_1 += 1u) {
         if ((*p0_0) == 0) {
@@ -498,13 +496,23 @@ __attribute__((weak)) void sQuestManagerExt::notifyEntryParty() {
     /* stub */
 }
 
-__attribute__((weak)) void sQuestManagerExt::notifyLeaveParty() {
-    DDON_STUB("sQuestManagerExt::notifyLeaveParty")
-    /* stub */
+void sQuestManagerExt::notifyLeaveParty() {
+    onNoticeType(nQuest::NOTICE_TYPE_LEAVE_PARTY);
+    resetLeaderQuestOrderConditionInfo();
+    getQuestDeliverMgr()->callbackLeaveParty();
+    resetLoginInfo();
+    static_cast<cMainQuestManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_MAIN))->callbackChangeLeader();
+    getQuestPartyMgr()->callbackLeaveParty();
+    for (u32 i = 0; i < 5; ++i) {
+        mWaitOrderScheduleId[i] = nQuest::INVALID_SCHEDULE_ID;
+    }
+    mClearedQuestInfo.deleteAll(true);
+    static_cast<cCycleQuestManagerBase*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_CYCLE_01))->notifyLeaveParty();
+    static_cast<cCycleQuestManagerBase*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_CYCLE_04))->notifyLeaveParty();
+    static_cast<cEndContentsManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_END_CONTENTS))->notifyLeaveParty();
 }
 
 void sQuestManagerExt::notifyDogmaOrb() {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -520,7 +528,6 @@ void sQuestManagerExt::notifyDogmaOrb() {
 }
 
 void sQuestManagerExt::notifyTouchEventBoard() {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -536,7 +543,6 @@ void sQuestManagerExt::notifyTouchEventBoard() {
 }
 
 void sQuestManagerExt::notifyOpenJobMaster() {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -552,7 +558,6 @@ void sQuestManagerExt::notifyOpenJobMaster() {
 }
 
 void sQuestManagerExt::notifyTouchRimStone() {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -568,7 +573,6 @@ void sQuestManagerExt::notifyTouchRimStone() {
 }
 
 void sQuestManagerExt::notifyGetAchievement() {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -584,7 +588,6 @@ void sQuestManagerExt::notifyGetAchievement() {
 }
 
 void sQuestManagerExt::notifyEndTalkSpecial() {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -600,7 +603,6 @@ void sQuestManagerExt::notifyEndTalkSpecial() {
 }
 
 void sQuestManagerExt::notifyClearPartyQuest(const nQuest::SCHEDULE_ID& scheduleId) {
-    // Approximate from the ELF
     unsigned int i0_3 = 0;
     unsigned int i1_2;
     for (;;) {
@@ -635,7 +637,6 @@ void sQuestManagerExt::notifyClearPartyQuest(const nQuest::SCHEDULE_ID& schedule
 }
 
 void sQuestManagerExt::notifyEndTextOm(u32 stageNo, u32 groupNo, s32 setNo, u32 questSeq) {
-    // Approximate from the ELF
     if (mpTouchOmInfo == nullptr) {
         return;
     }
@@ -663,7 +664,6 @@ void sQuestManagerExt::notifyEndTextOm(u32 stageNo, u32 groupNo, s32 setNo, u32 
 }
 
 void sQuestManagerExt::notifySetSkill() {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -679,7 +679,6 @@ void sQuestManagerExt::notifySetSkill() {
 }
 
 void sQuestManagerExt::notifyOpenAreaMaster() {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -695,7 +694,6 @@ void sQuestManagerExt::notifyOpenAreaMaster() {
 }
 
 void sQuestManagerExt::notifyOpenNewspaper() {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -711,7 +709,6 @@ void sQuestManagerExt::notifyOpenNewspaper() {
 }
 
 void sQuestManagerExt::notifyOpenQuestBoard() {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -727,7 +724,6 @@ void sQuestManagerExt::notifyOpenQuestBoard() {
 }
 
 void sQuestManagerExt::notifyOrderLightQuest() {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -743,7 +739,6 @@ void sQuestManagerExt::notifyOrderLightQuest() {
 }
 
 void sQuestManagerExt::notifyOrderWorldQuest() {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -759,7 +754,6 @@ void sQuestManagerExt::notifyOrderWorldQuest() {
 }
 
 void sQuestManagerExt::notifyLostMainPawn() {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -775,7 +769,6 @@ void sQuestManagerExt::notifyLostMainPawn() {
 }
 
 void sQuestManagerExt::notifyHugeble() {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -791,7 +784,6 @@ void sQuestManagerExt::notifyHugeble() {
 }
 
 void sQuestManagerExt::notifyOpenAreaMasterSupplies() {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -807,7 +799,6 @@ void sQuestManagerExt::notifyOpenAreaMasterSupplies() {
 }
 
 void sQuestManagerExt::notifyOpenEntryBoard() {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -823,7 +814,6 @@ void sQuestManagerExt::notifyOpenEntryBoard() {
 }
 
 void sQuestManagerExt::notifyNoticeInterruptContents() {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -839,7 +829,6 @@ void sQuestManagerExt::notifyNoticeInterruptContents() {
 }
 
 void sQuestManagerExt::notifyOpenRetrySelect() {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -855,7 +844,6 @@ void sQuestManagerExt::notifyOpenRetrySelect() {
 }
 
 void sQuestManagerExt::notifyNoticePartyInvite() {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -871,7 +859,6 @@ void sQuestManagerExt::notifyNoticePartyInvite() {
 }
 
 void sQuestManagerExt::notifyPartyReward() {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -887,7 +874,6 @@ void sQuestManagerExt::notifyPartyReward() {
 }
 
 void sQuestManagerExt::notifyOpenCraftExam() {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -903,7 +889,6 @@ void sQuestManagerExt::notifyOpenCraftExam() {
 }
 
 void sQuestManagerExt::notifyLevelUpCraft() {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -919,7 +904,6 @@ void sQuestManagerExt::notifyLevelUpCraft() {
 }
 
 void sQuestManagerExt::notifyClearLightQuest() {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -935,7 +919,6 @@ void sQuestManagerExt::notifyClearLightQuest() {
 }
 
 void sQuestManagerExt::notifyOpenJobMasterReward() {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -951,7 +934,6 @@ void sQuestManagerExt::notifyOpenJobMasterReward() {
 }
 
 void sQuestManagerExt::notifyKilledAreaBoss() {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -967,7 +949,6 @@ void sQuestManagerExt::notifyKilledAreaBoss() {
 }
 
 void sQuestManagerExt::notifyOpenWarehouse() {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -983,7 +964,6 @@ void sQuestManagerExt::notifyOpenWarehouse() {
 }
 
 void sQuestManagerExt::notifyOpneRewardBox() {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -999,7 +979,6 @@ void sQuestManagerExt::notifyOpneRewardBox() {
 }
 
 void sQuestManagerExt::notifySearchClan() {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1015,7 +994,6 @@ void sQuestManagerExt::notifySearchClan() {
 }
 
 void sQuestManagerExt::notifyOpenAreaList() {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1031,7 +1009,6 @@ void sQuestManagerExt::notifyOpenAreaList() {
 }
 
 void sQuestManagerExt::notifyPresentPartnerPawn() {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1047,7 +1024,6 @@ void sQuestManagerExt::notifyPresentPartnerPawn() {
 }
 
 void sQuestManagerExt::notifyReleasePortal() {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1068,7 +1044,6 @@ __attribute__((weak)) void sQuestManagerExt::notifyDivideWarpPlayer(bool isSucce
 }
 
 void sQuestManagerExt::notifyOrderPawnQuest() {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1084,7 +1059,6 @@ void sQuestManagerExt::notifyOrderPawnQuest() {
 }
 
 void sQuestManagerExt::notifyOpenPPShop() {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1100,7 +1074,6 @@ void sQuestManagerExt::notifyOpenPPShop() {
 }
 
 void sQuestManagerExt::notifyTouchClanBoard() {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1116,7 +1089,6 @@ void sQuestManagerExt::notifyTouchClanBoard() {
 }
 
 void sQuestManagerExt::notifyOneOffGather() {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1142,7 +1114,6 @@ __attribute__((weak)) void sQuestManagerExt::removeCheckSayMessage(nQuest::QUEST
 }
 
 void sQuestManagerExt::checkSayMessage(MT_CTSTR message) {
-    // Approximate from the ELF
     u32 v0_8 = mSayInfoList.mLength;
     if (v0_8 != 0) {
         if ((*message) != 0) {
@@ -1158,14 +1129,119 @@ void sQuestManagerExt::checkSayMessage(MT_CTSTR message) {
     }
 }
 
-__attribute__((weak)) bool sQuestManagerExt::matchMessage(MT_CTSTR message, sQuestManagerExt::cSayInfo* pInfo) {
-    DDON_STUB("sQuestManagerExt::matchMessage")
-    return {};
+bool sQuestManagerExt::matchMessage(MT_CTSTR message, sQuestManagerExt::cSayInfo* pInfo) {
+    MT_CTSTR pattern = getQuestResourceMgr()->getSayPatternMsg(pInfo->getQuestId(), pInfo->getMsgIdx());
+    if (*pattern == '\0') {
+        return false;
+    }
+    MT_CHAR patternSub[4][512] = {};
+    u32 idx = 0;
+    u32 s = 0;
+    u32 e = 0;
+    const MT_CHAR* p = pattern;
+    while (*p != '\0') {
+        if (*p == '.') {
+            if (*++p == '*') {
+                memcpy(patternSub[idx++], pattern + s, e - s);
+                e += 2;
+                s = e;
+                continue;
+            }
+        }
+        ++e;
+        ++p;
+    }
+    memcpy(patternSub[idx], pattern + s, e - s);
+    MT_CTSTR _message = message;
+    idx = 0;
+    do {
+        _message = matchPattern(_message, patternSub[idx]);
+        ++idx;
+    } while (idx != 4 && patternSub[idx][0] != '\0' && _message != nullptr);
+    bool isMatch = _message != nullptr;
+    if (isMatch) {
+        cQuestTask* pTask = getQuestTask(pInfo->getQuestId());
+        if (pTask != nullptr) {
+            pTask->matchSayMessage();
+        }
+    }
+    return isMatch;
 }
 
-__attribute__((weak)) MT_CTSTR sQuestManagerExt::matchPattern(MT_CTSTR message, MT_CTSTR pattern) {
-    DDON_STUB("sQuestManagerExt::matchPattern")
-    return {};
+MT_CTSTR sQuestManagerExt::matchPattern(MT_CTSTR message, MT_CTSTR pattern) {
+    if (message == nullptr) {
+        return nullptr;
+    }
+    if (*message == '\0') {
+        return nullptr;
+    }
+    const MT_CHAR* p1 = message;
+    const MT_CHAR* p2 = pattern;
+    bool isMatch = false;
+    u16 group = 1;
+    while (*p1 != '\0') {
+        p2 = pattern;
+        const MT_CHAR* pC = p1;
+        const MT_CHAR* pGS = nullptr;
+        isMatch = true;
+        while (*p2 != '\0') {
+            switch (*p2) {
+            case '(':
+                group <<= 1;
+                pGS = pC;
+                ++p2;
+                continue;
+            case ')':
+                group >>= 1;
+                pGS = nullptr;
+                ++p2;
+                continue;
+            case '#':
+            case '|':
+                ++p2;
+                continue;
+            }
+            if (*pC != *p2) {
+                if (group < 2) {
+                    isMatch = false;
+                    break;
+                }
+                if (pGS == nullptr) {
+                    return nullptr;
+                }
+                bool isFinish = false;
+                while (*p2 != ')') {
+                    if (*p2 == '|') {
+                        pC = pGS;
+                        isFinish = true;
+                        break;
+                    }
+                    ++p2;
+                }
+                if (isFinish) {
+                    continue;
+                }
+                isMatch = false;
+                break;
+            }
+            ++pC;
+            ++p2;
+            if (*p2 == '|') {
+                if (group >= 2) {
+                    while (*p2 != ')') {
+                        ++p2;
+                    }
+                } else {
+                    break;
+                }
+            }
+        }
+        if (isMatch) {
+            return pC;
+        }
+        ++p1;
+    }
+    return nullptr;
 }
 
 __attribute__((weak)) void sQuestManagerExt::killedEnemy(u32 stageNo, u32 enemyId) {
@@ -1174,7 +1250,6 @@ __attribute__((weak)) void sQuestManagerExt::killedEnemy(u32 stageNo, u32 enemyI
 }
 
 u32 sQuestManagerExt::getKilledEnemyNum(u32 stageNo, u32 enemyId) {
-    // Approximate from the ELF
     if (mKilledEnemy.mLength != 0) {
         unsigned int i0 = 0;
         do {
@@ -1204,7 +1279,6 @@ __attribute__((weak)) void sQuestManagerExt::callFailedQuestAnnounce(nQuest::QUE
 }
 
 void sQuestManagerExt::requestOverWriteBgm(s32 bgmType, s32 bgmId, s32 callType) {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1226,7 +1300,6 @@ void sQuestManagerExt::requestOverWriteBgm(s32 bgmType, s32 bgmId, s32 callType)
 }
 
 void sQuestManagerExt::requestOverWriteBgmFix(s32 bgmType, s32 bgmId) {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1248,7 +1321,6 @@ void sQuestManagerExt::requestOverWriteBgmFix(s32 bgmType, s32 bgmId) {
 }
 
 void sQuestManagerExt::requestRestoreBgm(bool IsRequestEvent) {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1334,16 +1406,102 @@ __attribute__((weak)) void sQuestManagerExt::loadStage() {
     /* stub */
 }
 
-__attribute__((weak)) void sQuestManagerExt::initStage() {
-    DDON_STUB("sQuestManagerExt::initStage")
-    /* stub */
+void sQuestManagerExt::initStage() {
+    // Approximate from the ELF
+    cArea* v0_0 = sArea::getInstance()->mpArea[2];
+    mIsEnteredLobby = ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_0) + 48)) == 1) && (mIsLobbyOld != ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_0) + 48)) == 1));
+    mIsLobbyOld = (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_0) + 48)) == 1;
+    u32 v0_1 = sQuestManagerExt::getInstance()->mManagerInfo.mLength;
+    cQuestManagerBase* v2_5;
+    if (v0_1 == 0) {
+        v2_5 = nullptr;
+    } else {
+        MtObject* * v0_2 = sQuestManagerExt::getInstance()->mManagerInfo.mpArray;
+        for (unsigned int i0_4 = 0;;) {
+            if (v0_2[i0_4] != nullptr) {
+                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_2[i0_4]) + 8)) == 3) {
+                    v2_5 = static_cast<sQuestManagerExt::cManagerInfo*>(v0_2[i0_4])->getQuestManager();
+                    break;
+                }
+            }
+            if ((i0_4 + 1u) < v0_1) {
+                i0_4 = i0_4 + 1u;
+            } else {
+                v2_5 = nullptr;
+                break;
+            }
+        }
+    }
+    static_cast<cTutorialQuestManager*>(v2_5)->cTutorialQuestManager::getQuestList(static_cast<u32>(static_cast<aStage*>(v0_0)->getStageNo()));
+    u32 v3_0 = sQuestManagerExt::getInstance()->mManagerInfo.mLength;
+    cQuestManagerBase* v5_5;
+    if (v3_0 == 0) {
+        v5_5 = nullptr;
+    } else {
+        MtObject* * v3_1 = sQuestManagerExt::getInstance()->mManagerInfo.mpArray;
+        for (unsigned int i3_2 = 0;;) {
+            if (v3_1[i3_2] != nullptr) {
+                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v3_1[i3_2]) + 8)) == 10) {
+                    v5_5 = static_cast<sQuestManagerExt::cManagerInfo*>(v3_1[i3_2])->getQuestManager();
+                    break;
+                }
+            }
+            if ((i3_2 + 1u) < v3_0) {
+                i3_2 = i3_2 + 1u;
+            } else {
+                v5_5 = nullptr;
+                break;
+            }
+        }
+    }
+    v5_5->getQuestList();
+    if (static_cast<long>(mPartyBonusNextReloadTime.getTime()) < static_cast<long>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(sNetwork::getInstance()) + 4384))) {
+        cQuestSvRequest* t1 = cQuestSvRequestManager::pushRequest(cQuestSvReqGetQuestPartyBonusList::DTI);
+        if (t1 != nullptr) {
+            t1->setFromClass(static_cast<MtObject*>(this));
+            t1->setFromClass(static_cast<MtObject*>(nullptr)).setCallbackFunc(static_cast<cQuestSvRequest::PCallbackFunc>(0));
+        }
+        mHasUpdatedPartyBonus = false;
+    }
+    if (mpTouchOmInfo != nullptr) {
+        delete mpTouchOmInfo;
+        mpTouchOmInfo = nullptr;
+    }
+    unsigned int i6_3 = 0;
+    unsigned int i7_2;
+    for (;;) {
+        u32 v7_0 = mManagerInfo.mLength;
+        if (v7_0 != 0) {
+            MtObject* * v7_1 = mManagerInfo.mpArray;
+            i7_2 = 0;
+            for (;;) {
+                if (v7_1[i7_2] != nullptr) {
+                    if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v7_1[i7_2]) + 8)) == i6_3) {
+                        if (static_cast<sQuestManagerExt::cManagerInfo*>(v7_1[i7_2])->getQuestManager() != nullptr) {
+                            static_cast<sQuestManagerExt::cManagerInfo*>(v7_1[i7_2])->getQuestManager()->initStage();
+                        }
+                        break;
+                    }
+                }
+                if ((i7_2 + 1u) < v7_0) {
+                    i7_2 = i7_2 + 1u;
+                } else {
+                    break;
+                }
+            }
+        }
+        if ((i6_3 + 1u) != 12) {
+            i6_3 += 1u;
+        } else {
+            break;
+        }
+    }
 }
 
-__attribute__((weak)) void sQuestManagerExt::initLobby() {
+void sQuestManagerExt::initLobby() {
 }
 
 void sQuestManagerExt::initGame() {
-    // Approximate from the ELF
     mNowSetQuestDistId = 0;
     u32 v0_0 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v2_4;
@@ -1403,38 +1561,1651 @@ bool sQuestManagerExt::isResetInstanceArea() const {
     return mIsResetInstanceArea;
 }
 
-__attribute__((weak)) void sQuestManagerExt::setResetInstanceArea() {
-    DDON_STUB("sQuestManagerExt::setResetInstanceArea")
-    /* stub */
+void sQuestManagerExt::setResetInstanceArea() {
+    mResetStageNoPt[0] = -1;
+    cContextInstance* pInst = sContextManager::getInstance()->getContextPartyPlayerIndex(0u, true);
+    if (pInst == nullptr) {
+        mResetStageNoPt[1] = -1;
+        cContextInstHm* t0 = sContextManager::getInstance()->getContextPartyPlayerIndex(1u, true);
+        if (t0 == nullptr) {
+            mResetStageNoPt[2] = -1;
+            cContextInstHm* t1 = sContextManager::getInstance()->getContextPartyPlayerIndex(2u, true);
+            if (t1 == nullptr) {
+                mResetStageNoPt[3] = -1;
+                cContextInstHm* t2 = sContextManager::getInstance()->getContextPartyPlayerIndex(3u, true);
+                if (t2 == nullptr) {
+                    mResetStageNoPt[4] = -1;
+                    cContextInstHm* t3 = sContextManager::getInstance()->getContextPartyPlayerIndex(4u, true);
+                    if (t3 == nullptr) {
+                        mResetStageNoPt[5] = -1;
+                        cContextInstHm* t4 = sContextManager::getInstance()->getContextPartyPlayerIndex(5u, true);
+                        if (t4 == nullptr) {
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        } else {
+                            mResetStageNoPt[5] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t4), static_cast<const cContextCharacter*>(nullptr));
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        }
+                    } else {
+                        mResetStageNoPt[4] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t3), static_cast<const cContextCharacter*>(nullptr));
+                        mResetStageNoPt[5] = -1;
+                        cContextInstHm* t4 = sContextManager::getInstance()->getContextPartyPlayerIndex(5u, true);
+                        if (t4 == nullptr) {
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        } else {
+                            mResetStageNoPt[5] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t4), static_cast<const cContextCharacter*>(nullptr));
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        }
+                    }
+                } else {
+                    mResetStageNoPt[3] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t2), static_cast<const cContextCharacter*>(nullptr));
+                    mResetStageNoPt[4] = -1;
+                    cContextInstHm* t3 = sContextManager::getInstance()->getContextPartyPlayerIndex(4u, true);
+                    if (t3 == nullptr) {
+                        mResetStageNoPt[5] = -1;
+                        cContextInstHm* t4 = sContextManager::getInstance()->getContextPartyPlayerIndex(5u, true);
+                        if (t4 == nullptr) {
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        } else {
+                            mResetStageNoPt[5] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t4), static_cast<const cContextCharacter*>(nullptr));
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        }
+                    } else {
+                        mResetStageNoPt[4] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t3), static_cast<const cContextCharacter*>(nullptr));
+                        mResetStageNoPt[5] = -1;
+                        cContextInstHm* t4 = sContextManager::getInstance()->getContextPartyPlayerIndex(5u, true);
+                        if (t4 == nullptr) {
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        } else {
+                            mResetStageNoPt[5] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t4), static_cast<const cContextCharacter*>(nullptr));
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        }
+                    }
+                }
+            } else {
+                mResetStageNoPt[2] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t1), static_cast<const cContextCharacter*>(nullptr));
+                mResetStageNoPt[3] = -1;
+                cContextInstHm* t2 = sContextManager::getInstance()->getContextPartyPlayerIndex(3u, true);
+                if (t2 == nullptr) {
+                    mResetStageNoPt[4] = -1;
+                    cContextInstHm* t3 = sContextManager::getInstance()->getContextPartyPlayerIndex(4u, true);
+                    if (t3 == nullptr) {
+                        mResetStageNoPt[5] = -1;
+                        cContextInstHm* t4 = sContextManager::getInstance()->getContextPartyPlayerIndex(5u, true);
+                        if (t4 == nullptr) {
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        } else {
+                            mResetStageNoPt[5] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t4), static_cast<const cContextCharacter*>(nullptr));
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        }
+                    } else {
+                        mResetStageNoPt[4] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t3), static_cast<const cContextCharacter*>(nullptr));
+                        mResetStageNoPt[5] = -1;
+                        cContextInstHm* t4 = sContextManager::getInstance()->getContextPartyPlayerIndex(5u, true);
+                        if (t4 == nullptr) {
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        } else {
+                            mResetStageNoPt[5] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t4), static_cast<const cContextCharacter*>(nullptr));
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        }
+                    }
+                } else {
+                    mResetStageNoPt[3] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t2), static_cast<const cContextCharacter*>(nullptr));
+                    mResetStageNoPt[4] = -1;
+                    cContextInstHm* t3 = sContextManager::getInstance()->getContextPartyPlayerIndex(4u, true);
+                    if (t3 == nullptr) {
+                        mResetStageNoPt[5] = -1;
+                        cContextInstHm* t4 = sContextManager::getInstance()->getContextPartyPlayerIndex(5u, true);
+                        if (t4 == nullptr) {
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        } else {
+                            mResetStageNoPt[5] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t4), static_cast<const cContextCharacter*>(nullptr));
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        }
+                    } else {
+                        mResetStageNoPt[4] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t3), static_cast<const cContextCharacter*>(nullptr));
+                        mResetStageNoPt[5] = -1;
+                        cContextInstHm* t4 = sContextManager::getInstance()->getContextPartyPlayerIndex(5u, true);
+                        if (t4 == nullptr) {
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        } else {
+                            mResetStageNoPt[5] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t4), static_cast<const cContextCharacter*>(nullptr));
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        }
+                    }
+                }
+            }
+        } else {
+            mResetStageNoPt[1] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t0), static_cast<const cContextCharacter*>(nullptr));
+            mResetStageNoPt[2] = -1;
+            cContextInstHm* t1 = sContextManager::getInstance()->getContextPartyPlayerIndex(2u, true);
+            if (t1 == nullptr) {
+                mResetStageNoPt[3] = -1;
+                cContextInstHm* t2 = sContextManager::getInstance()->getContextPartyPlayerIndex(3u, true);
+                if (t2 == nullptr) {
+                    mResetStageNoPt[4] = -1;
+                    cContextInstHm* t3 = sContextManager::getInstance()->getContextPartyPlayerIndex(4u, true);
+                    if (t3 == nullptr) {
+                        mResetStageNoPt[5] = -1;
+                        cContextInstHm* t4 = sContextManager::getInstance()->getContextPartyPlayerIndex(5u, true);
+                        if (t4 == nullptr) {
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        } else {
+                            mResetStageNoPt[5] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t4), static_cast<const cContextCharacter*>(nullptr));
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        }
+                    } else {
+                        mResetStageNoPt[4] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t3), static_cast<const cContextCharacter*>(nullptr));
+                        mResetStageNoPt[5] = -1;
+                        cContextInstHm* t4 = sContextManager::getInstance()->getContextPartyPlayerIndex(5u, true);
+                        if (t4 == nullptr) {
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        } else {
+                            mResetStageNoPt[5] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t4), static_cast<const cContextCharacter*>(nullptr));
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        }
+                    }
+                } else {
+                    mResetStageNoPt[3] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t2), static_cast<const cContextCharacter*>(nullptr));
+                    mResetStageNoPt[4] = -1;
+                    cContextInstHm* t3 = sContextManager::getInstance()->getContextPartyPlayerIndex(4u, true);
+                    if (t3 == nullptr) {
+                        mResetStageNoPt[5] = -1;
+                        cContextInstHm* t4 = sContextManager::getInstance()->getContextPartyPlayerIndex(5u, true);
+                        if (t4 == nullptr) {
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        } else {
+                            mResetStageNoPt[5] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t4), static_cast<const cContextCharacter*>(nullptr));
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        }
+                    } else {
+                        mResetStageNoPt[4] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t3), static_cast<const cContextCharacter*>(nullptr));
+                        mResetStageNoPt[5] = -1;
+                        cContextInstHm* t4 = sContextManager::getInstance()->getContextPartyPlayerIndex(5u, true);
+                        if (t4 == nullptr) {
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        } else {
+                            mResetStageNoPt[5] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t4), static_cast<const cContextCharacter*>(nullptr));
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        }
+                    }
+                }
+            } else {
+                mResetStageNoPt[2] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t1), static_cast<const cContextCharacter*>(nullptr));
+                mResetStageNoPt[3] = -1;
+                cContextInstHm* t2 = sContextManager::getInstance()->getContextPartyPlayerIndex(3u, true);
+                if (t2 == nullptr) {
+                    mResetStageNoPt[4] = -1;
+                    cContextInstHm* t3 = sContextManager::getInstance()->getContextPartyPlayerIndex(4u, true);
+                    if (t3 == nullptr) {
+                        mResetStageNoPt[5] = -1;
+                        cContextInstHm* t4 = sContextManager::getInstance()->getContextPartyPlayerIndex(5u, true);
+                        if (t4 == nullptr) {
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        } else {
+                            mResetStageNoPt[5] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t4), static_cast<const cContextCharacter*>(nullptr));
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        }
+                    } else {
+                        mResetStageNoPt[4] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t3), static_cast<const cContextCharacter*>(nullptr));
+                        mResetStageNoPt[5] = -1;
+                        cContextInstHm* t4 = sContextManager::getInstance()->getContextPartyPlayerIndex(5u, true);
+                        if (t4 == nullptr) {
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        } else {
+                            mResetStageNoPt[5] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t4), static_cast<const cContextCharacter*>(nullptr));
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        }
+                    }
+                } else {
+                    mResetStageNoPt[3] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t2), static_cast<const cContextCharacter*>(nullptr));
+                    mResetStageNoPt[4] = -1;
+                    cContextInstHm* t3 = sContextManager::getInstance()->getContextPartyPlayerIndex(4u, true);
+                    if (t3 == nullptr) {
+                        mResetStageNoPt[5] = -1;
+                        cContextInstHm* t4 = sContextManager::getInstance()->getContextPartyPlayerIndex(5u, true);
+                        if (t4 == nullptr) {
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        } else {
+                            mResetStageNoPt[5] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t4), static_cast<const cContextCharacter*>(nullptr));
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        }
+                    } else {
+                        mResetStageNoPt[4] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t3), static_cast<const cContextCharacter*>(nullptr));
+                        mResetStageNoPt[5] = -1;
+                        cContextInstHm* t4 = sContextManager::getInstance()->getContextPartyPlayerIndex(5u, true);
+                        if (t4 == nullptr) {
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        } else {
+                            mResetStageNoPt[5] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t4), static_cast<const cContextCharacter*>(nullptr));
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    } else {
+        mResetStageNoPt[0] = cContextInterface::getStageNo(pInst, static_cast<const cContextCharacter*>(nullptr));
+        mResetStageNoPt[1] = -1;
+        cContextInstHm* t0 = sContextManager::getInstance()->getContextPartyPlayerIndex(1u, true);
+        if (t0 == nullptr) {
+            mResetStageNoPt[2] = -1;
+            cContextInstHm* t1 = sContextManager::getInstance()->getContextPartyPlayerIndex(2u, true);
+            if (t1 == nullptr) {
+                mResetStageNoPt[3] = -1;
+                cContextInstHm* t2 = sContextManager::getInstance()->getContextPartyPlayerIndex(3u, true);
+                if (t2 == nullptr) {
+                    mResetStageNoPt[4] = -1;
+                    cContextInstHm* t3 = sContextManager::getInstance()->getContextPartyPlayerIndex(4u, true);
+                    if (t3 == nullptr) {
+                        mResetStageNoPt[5] = -1;
+                        cContextInstHm* t4 = sContextManager::getInstance()->getContextPartyPlayerIndex(5u, true);
+                        if (t4 == nullptr) {
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        } else {
+                            mResetStageNoPt[5] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t4), static_cast<const cContextCharacter*>(nullptr));
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        }
+                    } else {
+                        mResetStageNoPt[4] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t3), static_cast<const cContextCharacter*>(nullptr));
+                        mResetStageNoPt[5] = -1;
+                        cContextInstHm* t4 = sContextManager::getInstance()->getContextPartyPlayerIndex(5u, true);
+                        if (t4 == nullptr) {
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        } else {
+                            mResetStageNoPt[5] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t4), static_cast<const cContextCharacter*>(nullptr));
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        }
+                    }
+                } else {
+                    mResetStageNoPt[3] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t2), static_cast<const cContextCharacter*>(nullptr));
+                    mResetStageNoPt[4] = -1;
+                    cContextInstHm* t3 = sContextManager::getInstance()->getContextPartyPlayerIndex(4u, true);
+                    if (t3 == nullptr) {
+                        mResetStageNoPt[5] = -1;
+                        cContextInstHm* t4 = sContextManager::getInstance()->getContextPartyPlayerIndex(5u, true);
+                        if (t4 == nullptr) {
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        } else {
+                            mResetStageNoPt[5] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t4), static_cast<const cContextCharacter*>(nullptr));
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        }
+                    } else {
+                        mResetStageNoPt[4] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t3), static_cast<const cContextCharacter*>(nullptr));
+                        mResetStageNoPt[5] = -1;
+                        cContextInstHm* t4 = sContextManager::getInstance()->getContextPartyPlayerIndex(5u, true);
+                        if (t4 == nullptr) {
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        } else {
+                            mResetStageNoPt[5] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t4), static_cast<const cContextCharacter*>(nullptr));
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        }
+                    }
+                }
+            } else {
+                mResetStageNoPt[2] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t1), static_cast<const cContextCharacter*>(nullptr));
+                mResetStageNoPt[3] = -1;
+                cContextInstHm* t2 = sContextManager::getInstance()->getContextPartyPlayerIndex(3u, true);
+                if (t2 == nullptr) {
+                    mResetStageNoPt[4] = -1;
+                    cContextInstHm* t3 = sContextManager::getInstance()->getContextPartyPlayerIndex(4u, true);
+                    if (t3 == nullptr) {
+                        mResetStageNoPt[5] = -1;
+                        cContextInstHm* t4 = sContextManager::getInstance()->getContextPartyPlayerIndex(5u, true);
+                        if (t4 == nullptr) {
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        } else {
+                            mResetStageNoPt[5] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t4), static_cast<const cContextCharacter*>(nullptr));
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        }
+                    } else {
+                        mResetStageNoPt[4] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t3), static_cast<const cContextCharacter*>(nullptr));
+                        mResetStageNoPt[5] = -1;
+                        cContextInstHm* t4 = sContextManager::getInstance()->getContextPartyPlayerIndex(5u, true);
+                        if (t4 == nullptr) {
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        } else {
+                            mResetStageNoPt[5] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t4), static_cast<const cContextCharacter*>(nullptr));
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        }
+                    }
+                } else {
+                    mResetStageNoPt[3] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t2), static_cast<const cContextCharacter*>(nullptr));
+                    mResetStageNoPt[4] = -1;
+                    cContextInstHm* t3 = sContextManager::getInstance()->getContextPartyPlayerIndex(4u, true);
+                    if (t3 == nullptr) {
+                        mResetStageNoPt[5] = -1;
+                        cContextInstHm* t4 = sContextManager::getInstance()->getContextPartyPlayerIndex(5u, true);
+                        if (t4 == nullptr) {
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        } else {
+                            mResetStageNoPt[5] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t4), static_cast<const cContextCharacter*>(nullptr));
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        }
+                    } else {
+                        mResetStageNoPt[4] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t3), static_cast<const cContextCharacter*>(nullptr));
+                        mResetStageNoPt[5] = -1;
+                        cContextInstHm* t4 = sContextManager::getInstance()->getContextPartyPlayerIndex(5u, true);
+                        if (t4 == nullptr) {
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        } else {
+                            mResetStageNoPt[5] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t4), static_cast<const cContextCharacter*>(nullptr));
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        }
+                    }
+                }
+            }
+        } else {
+            mResetStageNoPt[1] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t0), static_cast<const cContextCharacter*>(nullptr));
+            mResetStageNoPt[2] = -1;
+            cContextInstHm* t1 = sContextManager::getInstance()->getContextPartyPlayerIndex(2u, true);
+            if (t1 == nullptr) {
+                mResetStageNoPt[3] = -1;
+                cContextInstHm* t2 = sContextManager::getInstance()->getContextPartyPlayerIndex(3u, true);
+                if (t2 == nullptr) {
+                    mResetStageNoPt[4] = -1;
+                    cContextInstHm* t3 = sContextManager::getInstance()->getContextPartyPlayerIndex(4u, true);
+                    if (t3 == nullptr) {
+                        mResetStageNoPt[5] = -1;
+                        cContextInstHm* t4 = sContextManager::getInstance()->getContextPartyPlayerIndex(5u, true);
+                        if (t4 == nullptr) {
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        } else {
+                            mResetStageNoPt[5] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t4), static_cast<const cContextCharacter*>(nullptr));
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        }
+                    } else {
+                        mResetStageNoPt[4] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t3), static_cast<const cContextCharacter*>(nullptr));
+                        mResetStageNoPt[5] = -1;
+                        cContextInstHm* t4 = sContextManager::getInstance()->getContextPartyPlayerIndex(5u, true);
+                        if (t4 == nullptr) {
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        } else {
+                            mResetStageNoPt[5] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t4), static_cast<const cContextCharacter*>(nullptr));
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        }
+                    }
+                } else {
+                    mResetStageNoPt[3] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t2), static_cast<const cContextCharacter*>(nullptr));
+                    mResetStageNoPt[4] = -1;
+                    cContextInstHm* t3 = sContextManager::getInstance()->getContextPartyPlayerIndex(4u, true);
+                    if (t3 == nullptr) {
+                        mResetStageNoPt[5] = -1;
+                        cContextInstHm* t4 = sContextManager::getInstance()->getContextPartyPlayerIndex(5u, true);
+                        if (t4 == nullptr) {
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        } else {
+                            mResetStageNoPt[5] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t4), static_cast<const cContextCharacter*>(nullptr));
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        }
+                    } else {
+                        mResetStageNoPt[4] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t3), static_cast<const cContextCharacter*>(nullptr));
+                        mResetStageNoPt[5] = -1;
+                        cContextInstHm* t4 = sContextManager::getInstance()->getContextPartyPlayerIndex(5u, true);
+                        if (t4 == nullptr) {
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        } else {
+                            mResetStageNoPt[5] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t4), static_cast<const cContextCharacter*>(nullptr));
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        }
+                    }
+                }
+            } else {
+                mResetStageNoPt[2] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t1), static_cast<const cContextCharacter*>(nullptr));
+                mResetStageNoPt[3] = -1;
+                cContextInstHm* t2 = sContextManager::getInstance()->getContextPartyPlayerIndex(3u, true);
+                if (t2 == nullptr) {
+                    mResetStageNoPt[4] = -1;
+                    cContextInstHm* t3 = sContextManager::getInstance()->getContextPartyPlayerIndex(4u, true);
+                    if (t3 == nullptr) {
+                        mResetStageNoPt[5] = -1;
+                        cContextInstHm* t4 = sContextManager::getInstance()->getContextPartyPlayerIndex(5u, true);
+                        if (t4 == nullptr) {
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        } else {
+                            mResetStageNoPt[5] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t4), static_cast<const cContextCharacter*>(nullptr));
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        }
+                    } else {
+                        mResetStageNoPt[4] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t3), static_cast<const cContextCharacter*>(nullptr));
+                        mResetStageNoPt[5] = -1;
+                        cContextInstHm* t4 = sContextManager::getInstance()->getContextPartyPlayerIndex(5u, true);
+                        if (t4 == nullptr) {
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        } else {
+                            mResetStageNoPt[5] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t4), static_cast<const cContextCharacter*>(nullptr));
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        }
+                    }
+                } else {
+                    mResetStageNoPt[3] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t2), static_cast<const cContextCharacter*>(nullptr));
+                    mResetStageNoPt[4] = -1;
+                    cContextInstHm* t3 = sContextManager::getInstance()->getContextPartyPlayerIndex(4u, true);
+                    if (t3 == nullptr) {
+                        mResetStageNoPt[5] = -1;
+                        cContextInstHm* t4 = sContextManager::getInstance()->getContextPartyPlayerIndex(5u, true);
+                        if (t4 == nullptr) {
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        } else {
+                            mResetStageNoPt[5] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t4), static_cast<const cContextCharacter*>(nullptr));
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        }
+                    } else {
+                        mResetStageNoPt[4] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t3), static_cast<const cContextCharacter*>(nullptr));
+                        mResetStageNoPt[5] = -1;
+                        cContextInstHm* t4 = sContextManager::getInstance()->getContextPartyPlayerIndex(5u, true);
+                        if (t4 == nullptr) {
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        } else {
+                            mResetStageNoPt[5] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t4), static_cast<const cContextCharacter*>(nullptr));
+                            mResetStageNoPt[6] = -1;
+                            cContextInstHm* t5 = sContextManager::getInstance()->getContextPartyPlayerIndex(6u, true);
+                            if (t5 == nullptr) {
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            } else {
+                                mResetStageNoPt[6] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t5), static_cast<const cContextCharacter*>(nullptr));
+                                mResetStageNoPt[7] = -1;
+                                cContextInstHm* t6 = sContextManager::getInstance()->getContextPartyPlayerIndex(7u, true);
+                                if (t6 != nullptr) {
+                                    mResetStageNoPt[7] = cContextInterface::getStageNo(static_cast<const cContextInstance*>(t6), static_cast<const cContextCharacter*>(nullptr));
+                                }
+                                mIsResetInstanceArea = true;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
-__attribute__((weak)) u32 sQuestManagerExt::getQuestListSetNum() const {
-    DDON_STUB("sQuestManagerExt::getQuestListSetNum")
-    return {};
+u32 sQuestManagerExt::getQuestListSetNum() const {
+    u32 questNum = 0;
+    for (u32 i = 0; i < nQuest::QUEST_TYPE_MANAGER_NUM; i++) {
+        nQuest::QUEST_TYPE type = static_cast<nQuest::QUEST_TYPE>(i);
+        if (nQuest::isQuestListSet(type)) {
+            cQuestManagerBase* pMgr = getQuestManager(type);
+            if (pMgr != nullptr) {
+                questNum += pMgr->getQuestNum();
+            }
+        }
+    }
+    return questNum;
 }
 
-__attribute__((weak)) u32 sQuestManagerExt::getQuestListSetQuestId(u32 idx) const {
-    DDON_STUB("sQuestManagerExt::getQuestListSetQuestId")
-    return {};
+u32 sQuestManagerExt::getQuestListSetQuestId(u32 idx) const {
+    u32 questNum = 0;
+    for (u32 i = 0; i < nQuest::QUEST_TYPE_MANAGER_NUM; i++) {
+        if (!nQuest::isQuestListSet(static_cast<nQuest::QUEST_TYPE>(i))) {
+            continue;
+        }
+        cQuestManagerBase* pMgr = getQuestManager(static_cast<nQuest::QUEST_TYPE>(i));
+        if (pMgr == nullptr) {
+            continue;
+        }
+        const u32 overQuestNum = questNum + pMgr->getQuestNum();
+        if (overQuestNum <= idx) {
+            questNum = overQuestNum;
+            continue;
+        }
+        cQuestTask* pTask = pMgr->getQuestTask(idx - questNum);
+        if (pTask == nullptr) {
+            break;
+        }
+        if (!pTask->isValid()) {
+            return nQuest::INVALID_QUEST_ID;
+        }
+        return pTask->getQuestId();
+    }
+    return nQuest::INVALID_QUEST_ID;
 }
 
-__attribute__((weak)) cNamedParam* sQuestManagerExt::getRaidBossEnemyParam(u32 raidBossId) const {
-    DDON_STUB("sQuestManagerExt::getRaidBossEnemyParam")
-    return nullptr;
+cNamedParam* sQuestManagerExt::getRaidBossEnemyParam(u32 raidBossId) const {
+    return static_cast<cCycle04QuestManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_CYCLE_04))->getRaidBossEnemyParam(raidBossId);
 }
 
-__attribute__((weak)) bool sQuestManagerExt::isCycleContentsHolding() const {
-    DDON_STUB("sQuestManagerExt::isCycleContentsHolding")
-    return {};
+bool sQuestManagerExt::isCycleContentsHolding() const {
+    u32 v0_0 = sQuestManagerExt::getInstance()->mManagerInfo.mLength;
+    cQuestManagerBase* v2_4;
+    if (v0_0 == 0) {
+        v2_4 = nullptr;
+    } else {
+        MtObject* * v0_1 = sQuestManagerExt::getInstance()->mManagerInfo.mpArray;
+        for (unsigned int i0_2 = 0;;) {
+            if (v0_1[i0_2] != nullptr) {
+                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_1[i0_2]) + 8)) == 6) {
+                    v2_4 = static_cast<sQuestManagerExt::cManagerInfo*>(v0_1[i0_2])->getQuestManager();
+                    break;
+                }
+            }
+            if ((i0_2 + 1u) < v0_0) {
+                i0_2 = i0_2 + 1u;
+            } else {
+                v2_4 = nullptr;
+                break;
+            }
+        }
+    }
+    bool b6_0;
+    if (static_cast<cCycleQuestManagerBase*>(v2_4)->isThereInPeriod(nQuest::CYCLE_CONTENTS_PERIOD_HOLDING)) {
+        b6_0 = true;
+    } else {
+        u32 v3_0 = sQuestManagerExt::getInstance()->mManagerInfo.mLength;
+        cQuestManagerBase* v5_4;
+        if (v3_0 == 0) {
+            v5_4 = nullptr;
+        } else {
+            MtObject* * v3_1 = sQuestManagerExt::getInstance()->mManagerInfo.mpArray;
+            for (unsigned int i3_2 = 0;;) {
+                if (v3_1[i3_2] != nullptr) {
+                    if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v3_1[i3_2]) + 8)) == 7) {
+                        v5_4 = static_cast<sQuestManagerExt::cManagerInfo*>(v3_1[i3_2])->getQuestManager();
+                        break;
+                    }
+                }
+                if ((i3_2 + 1u) < v3_0) {
+                    i3_2 = i3_2 + 1u;
+                } else {
+                    v5_4 = nullptr;
+                    break;
+                }
+            }
+        }
+        b6_0 = static_cast<cCycleQuestManagerBase*>(v5_4)->isThereInPeriod(nQuest::CYCLE_CONTENTS_PERIOD_HOLDING);
+    }
+    return b6_0;
 }
 
 u32 sQuestManagerExt::getHoldingCycleContentsNum() const {
     return mCycleContentsInfoList.mLength;
 }
 
-__attribute__((weak)) nQuest::CYCLE_CONTENTS_PERIOD sQuestManagerExt::getHoldingContentsPeriod(nQuest::QUEST_ID questId) const {
-    DDON_STUB("sQuestManagerExt::getHoldingContentsPeriod")
-    return {};
+nQuest::CYCLE_CONTENTS_PERIOD sQuestManagerExt::getHoldingContentsPeriod(nQuest::QUEST_ID questId) const {
+    cQuestTask* pTask = getQuestTask(questId);
+    if (pTask == nullptr) {
+        return nQuest::CYCLE_CONTENTS_PERIOD_NONE;
+    }
+    nQuest::CYCLE_CONTENTS_PERIOD period = static_cast<cCycleQuestManagerBase*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_CYCLE_01))->getCycleContentsPeriodFromScheduleId(pTask->getScheduleId());
+    if (period != nQuest::CYCLE_CONTENTS_PERIOD_NONE) {
+        return period;
+    }
+    period = static_cast<cCycleQuestManagerBase*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_CYCLE_04))->getCycleContentsPeriodFromScheduleId(pTask->getScheduleId());
+    return period;
 }
 
 const nQuest::cCycleContentsInfo* sQuestManagerExt::getHoldingCycleContentsInfo(u32 idx) const {
@@ -1445,14 +3216,23 @@ const nQuest::cCycleContentsInfo* sQuestManagerExt::getHoldingCycleContentsInfo(
     }
 }
 
-__attribute__((weak)) u32 sQuestManagerExt::getHoldingCycleContentsListIndex(nQuest::SCHEDULE_ID scheduleId) const {
-    DDON_STUB("sQuestManagerExt::getHoldingCycleContentsListIndex")
-    return {};
+u32 sQuestManagerExt::getHoldingCycleContentsListIndex(nQuest::SCHEDULE_ID scheduleId) const {
+    u32 retIdx = 0;
+    const u32 listLength = mCycleContentsInfoList.length();
+    for (u32 idx = 0; idx < listLength; idx++) {
+        if (mCycleContentsInfoList[idx]->getCycleContentsScheduleId() == scheduleId) {
+            retIdx = idx;
+        }
+    }
+    return retIdx;
 }
 
-__attribute__((weak)) nQuest::QUEST_ID sQuestManagerExt::getCycleContentsPlayNowQuestId() const {
-    DDON_STUB("sQuestManagerExt::getCycleContentsPlayNowQuestId")
-    __builtin_unreachable();
+nQuest::QUEST_ID sQuestManagerExt::getCycleContentsPlayNowQuestId() const {
+    cCycleQuestManagerBase* pMgr = getCycleContentsMgrPlayNow();
+    if (pMgr != nullptr) {
+        return pMgr->getMainTaskQuestId();
+    }
+    return nQuest::INVALID_QUEST_ID;
 }
 
 bool sQuestManagerExt::isCycleContentsDemoNow() const {
@@ -1467,13 +3247,15 @@ bool sQuestManagerExt::isCycleContentsPlayNowAll() const {
     return getCycleContentsMgrPlayNowAll() != nullptr;
 }
 
-__attribute__((weak)) bool sQuestManagerExt::isCycleContentsPlayNowResult() const {
-    DDON_STUB("sQuestManagerExt::isCycleContentsPlayNowResult")
-    return {};
+bool sQuestManagerExt::isCycleContentsPlayNowResult() const {
+    if (getCycleContentsMgrPlayNow() != nullptr) {
+        return getCycleContentsMgrPlayNow()->getRno0() == 9;
+    } else {
+        return false;
+    }
 }
 
 bool sQuestManagerExt::isCycleContentsEndFlowNow() {
-    // Approximate from the ELF
     u32 v0_0 = sQuestManagerExt::getInstance()->mManagerInfo.mLength;
     cQuestManagerBase* v2_4;
     if (v0_0 == 0) {
@@ -1576,13 +3358,19 @@ u32 sQuestManagerExt::getCycleContentsPoint() const {
     }
 }
 
-__attribute__((weak)) bool sQuestManagerExt::isDispCycleContentsTimer() const {
-    DDON_STUB("sQuestManagerExt::isDispCycleContentsTimer")
-    return {};
+bool sQuestManagerExt::isDispCycleContentsTimer() const {
+    if (!hasStartedCycleContentsTimer()) {
+        return false;
+    }
+    const bool isPlayNow = static_cast<cCycleQuestManagerBase*>(getInstance()->getQuestManager(nQuest::QUEST_TYPE_CYCLE_04))->isPlayNow()
+        || static_cast<cCycleQuestManagerBase*>(getInstance()->getQuestManager(nQuest::QUEST_TYPE_CYCLE_01))->isPlayNow();
+    if (isPlayNow) {
+        return true;
+    }
+    return static_cast<cEndContentsManager*>(getInstance()->getQuestManager(nQuest::QUEST_TYPE_END_CONTENTS))->isDispTimer();
 }
 
-__attribute__((weak)) f32 sQuestManagerExt::getCycleContentsTimer() const {
-    // Approximate from the ELF
+f32 sQuestManagerExt::getCycleContentsTimer() const {
     u32 v0_0 = sQuestManagerExt::getInstance()->mManagerInfo.mLength;
     cQuestManagerBase* v2_4;
     if (v0_0 == 0) {
@@ -1661,14 +3449,15 @@ void sQuestManagerExt::finishCycleContentsTimer() {
     mIsDispContentsTimer = false;
 }
 
-__attribute__((weak)) void sQuestManagerExt::stopCycleContentsTimer() {
-    DDON_STUB("sQuestManagerExt::stopCycleContentsTimer")
-    /* stub */
+void sQuestManagerExt::stopCycleContentsTimer() {
+    mpCycleContentsTimer->stopTimer();
 }
 
-__attribute__((weak)) bool sQuestManagerExt::hasStartedCycleContentsTimer() const {
-    DDON_STUB("sQuestManagerExt::hasStartedCycleContentsTimer")
-    return {};
+bool sQuestManagerExt::hasStartedCycleContentsTimer() const {
+    if (static_cast<cEndContentsManager*>(getInstance()->getQuestManager(nQuest::QUEST_TYPE_END_CONTENTS))->isPlayNow()) {
+        return mIsDispContentsTimer;
+    }
+    return mpCycleContentsTimer->hasStarted();
 }
 
 u32 sQuestManagerExt::getCycleContentsPurposeNum() const {
@@ -1695,9 +3484,12 @@ MT_CTSTR sQuestManagerExt::getCycleContentsPurpose(u32 idx) const {
     }
 }
 
-__attribute__((weak)) MT_CTSTR sQuestManagerExt::getCycleContentsNamePlayNow() const {
-    DDON_STUB("sQuestManagerExt::getCycleContentsNamePlayNow")
-    return {};
+MT_CTSTR sQuestManagerExt::getCycleContentsNamePlayNow() const {
+    cCycleQuestManagerBase* pMgr = getCycleContentsMgrPlayNow();
+    if (pMgr != nullptr) {
+        return getQuestName(pMgr->getMainTaskQuestId());
+    }
+    return "";
 }
 
 const nQuest::cCycleContentsResultInfo& sQuestManagerExt::getCycleContentsResultInfo() const {
@@ -1724,9 +3516,41 @@ bool sQuestManagerExt::isCycleContentsTimerZero() const {
     return mIsContentsTimerTimeup;
 }
 
-__attribute__((weak)) f32 sQuestManagerExt::getCycleContentsPlayTime() const {
-    DDON_STUB("sQuestManagerExt::getCycleContentsPlayTime")
-    return {};
+f32 sQuestManagerExt::getCycleContentsPlayTime() const {
+    u32 v0_0 = sQuestManagerExt::getInstance()->mManagerInfo.mLength;
+    cQuestManagerBase* v3_4;
+    if (v0_0 == 0) {
+        v3_4 = nullptr;
+    } else {
+        MtObject* * v0_1 = sQuestManagerExt::getInstance()->mManagerInfo.mpArray;
+        for (unsigned int i0_2 = 0;;) {
+            if (v0_1[i0_2] != nullptr) {
+                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_1[i0_2]) + 8)) == 8) {
+                    v3_4 = static_cast<sQuestManagerExt::cManagerInfo*>(v0_1[i0_2])->getQuestManager();
+                    break;
+                }
+            }
+            if ((i0_2 + 1u) < v0_0) {
+                i0_2 = i0_2 + 1u;
+            } else {
+                v3_4 = nullptr;
+                break;
+            }
+        }
+    }
+    const bool* v4_0;
+    if (static_cast<cEndContentsManager*>(v3_4)->isPlayNow()) {
+        v4_0 = &mIsDispContentsTimer;
+    } else {
+        v4_0 = &mpCycleContentsTimer->mHasStarted;
+    }
+    f32 v5_9;
+    if (!(*v4_0)) {
+        v5_9 = 0.0f;
+    } else {
+        v5_9 = mpCycleContentsTimer->getMeasuringTime() - mpCycleContentsTimer->mRemainingTime;
+    }
+    return v5_9;
 }
 
 void sQuestManagerExt::clearRequestEntryInfoSave() {
@@ -1749,7 +3573,7 @@ void sQuestManagerExt::clearEntrySearchFilterSave() {
     mEntrySearchFilterSave.initSearchFilter(5);
 }
 
-__attribute__((weak)) void sQuestManagerExt::saveEntrySearchFilter(const cCharacterData::stSearchFilterSetting& info) {
+void sQuestManagerExt::saveEntrySearchFilter(const cCharacterData::stSearchFilterSetting& info) {
     mIsSaveEntrySearchFilterSave = true;
     // workaround
     memcpy(&mEntrySearchFilterSave, &info, (const char*)&info.mCharacterName - (const char*)&info);
@@ -1760,7 +3584,7 @@ __attribute__((weak)) void sQuestManagerExt::saveEntrySearchFilter(const cCharac
     memcpy(mEntrySearchFilterSave.mPawnName, info.mPawnName, (const char*)(&info.mIgnoreName + 1) - info.mPawnName);
 }
 
-__attribute__((weak)) void sQuestManagerExt::loadEntrySearchFilter(cCharacterData::stSearchFilterSetting& info) {
+void sQuestManagerExt::loadEntrySearchFilter(cCharacterData::stSearchFilterSetting& info) {
     // workaround
         memcpy(&info, &mEntrySearchFilterSave, (char*)&info.mCharacterName - (char*)&info);
         info.mCharacterName.clearName();
@@ -1769,19 +3593,27 @@ __attribute__((weak)) void sQuestManagerExt::loadEntrySearchFilter(cCharacterDat
         memcpy(info.mPawnName, mEntrySearchFilterSave.mPawnName, (char*)(&info.mIgnoreName + 1) - info.mPawnName);
 }
 
-__attribute__((weak)) MT_CTSTR sQuestManagerExt::getCycleContentsName(nQuest::CYCLE_CONTENTS_CATEGORY category, nQuest::CYCLE_CONTENTS_SUB_CATEGORY subCategory) const {
-    DDON_STUB("sQuestManagerExt::getCycleContentsName")
-    return {};
+MT_CTSTR sQuestManagerExt::getCycleContentsName(nQuest::CYCLE_CONTENTS_CATEGORY category, nQuest::CYCLE_CONTENTS_SUB_CATEGORY subCategory) const {
+    if (getQuestResourceMgr() != nullptr) {
+        return getQuestResourceMgr()->getCycleContentsName(category, subCategory);
+    }
+    return "";
 }
 
-__attribute__((weak)) MT_CTSTR sQuestManagerExt::getCycleContentsInfo(nQuest::CYCLE_CONTENTS_CATEGORY category, nQuest::CYCLE_CONTENTS_SUB_CATEGORY subCategory) const {
-    DDON_STUB("sQuestManagerExt::getCycleContentsInfo")
-    return {};
+MT_CTSTR sQuestManagerExt::getCycleContentsInfo(nQuest::CYCLE_CONTENTS_CATEGORY category, nQuest::CYCLE_CONTENTS_SUB_CATEGORY subCategory) const {
+    if (getQuestResourceMgr() != nullptr) {
+        return getQuestResourceMgr()->getCycleContentsInfo(category, subCategory);
+    }
+    return "";
 }
 
-__attribute__((weak)) MT_CTSTR sQuestManagerExt::getCycleContentsSituationName(nQuest::CYCLE_CONTENTS_CATEGORY category, nQuest::CYCLE_CONTENTS_SUB_CATEGORY subCategory, u32 period, u32 situation) const {
-    DDON_STUB("sQuestManagerExt::getCycleContentsSituationName")
-    return {};
+MT_CTSTR sQuestManagerExt::getCycleContentsSituationName(nQuest::CYCLE_CONTENTS_CATEGORY category, nQuest::CYCLE_CONTENTS_SUB_CATEGORY subCategory, u32 period, u32 situation) const {
+    cCycleQuestManagerBase* pMgr = getCycleContentsMgr(category, subCategory);
+    if (pMgr == nullptr) {
+        return "";
+    }
+    const nQuest::QUEST_ID questId = pMgr->getQuestId(period, situation, subCategory);
+    return getQuestResourceMgr()->getQuestName(questId);
 }
 
 MT_CTSTR sQuestManagerExt::getCycleContentsSituationNamePlayNow() const {
@@ -1793,29 +3625,68 @@ MT_CTSTR sQuestManagerExt::getCycleContentsSituationNamePlayNow() const {
     }
 }
 
-__attribute__((weak)) MT_CTSTR sQuestManagerExt::getCycleContentsSituationInfo(nQuest::CYCLE_CONTENTS_CATEGORY category, nQuest::CYCLE_CONTENTS_SUB_CATEGORY subCategory, u32 period, u32 situation) const {
-    DDON_STUB("sQuestManagerExt::getCycleContentsSituationInfo")
-    return {};
+MT_CTSTR sQuestManagerExt::getCycleContentsSituationInfo(nQuest::CYCLE_CONTENTS_CATEGORY category, nQuest::CYCLE_CONTENTS_SUB_CATEGORY subCategory, u32 period, u32 situation) const {
+    cCycleQuestManagerBase* pMgr = getCycleContentsMgr(category, subCategory);
+    if (pMgr == nullptr) {
+        return "";
+    }
+    const nQuest::QUEST_ID questId = pMgr->getQuestId(period, situation, subCategory);
+    return getQuestResourceMgr()->getCycleContentsDetailMsg(questId);
 }
 
-__attribute__((weak)) MT_CTSTR sQuestManagerExt::getCycleContentsSituationDetailedInfo(nQuest::CYCLE_CONTENTS_CATEGORY category, nQuest::CYCLE_CONTENTS_SUB_CATEGORY subCategory, u32 period, u32 situation) const {
-    DDON_STUB("sQuestManagerExt::getCycleContentsSituationDetailedInfo")
-    return {};
+MT_CTSTR sQuestManagerExt::getCycleContentsSituationDetailedInfo(nQuest::CYCLE_CONTENTS_CATEGORY category, nQuest::CYCLE_CONTENTS_SUB_CATEGORY subCategory, u32 period, u32 situation) const {
+    cCycleQuestManagerBase* pMgr = getCycleContentsMgr(category, subCategory);
+    if (pMgr == nullptr) {
+        return "";
+    }
+    const nQuest::QUEST_ID questId = pMgr->getQuestId(period, situation, subCategory);
+    return getQuestResourceMgr()->getOrderMsg(questId);
 }
 
-__attribute__((weak)) MT_CTSTR sQuestManagerExt::getCycleContentsOrderPlace(nQuest::CYCLE_CONTENTS_CATEGORY category, nQuest::CYCLE_CONTENTS_SUB_CATEGORY subCategory) const {
-    DDON_STUB("sQuestManagerExt::getCycleContentsOrderPlace")
-    return {};
+MT_CTSTR sQuestManagerExt::getCycleContentsOrderPlace(nQuest::CYCLE_CONTENTS_CATEGORY category, nQuest::CYCLE_CONTENTS_SUB_CATEGORY subCategory) const {
+    return this->getQuestResourceMgr()->getCycleContentsOrderPlace(category, subCategory);
 }
 
-__attribute__((weak)) const nQuest::cCycleContentsSituationInfo* sQuestManagerExt::getCycleContentsSituationData(nQuest::SCHEDULE_ID scheduleId) const {
-    DDON_STUB("sQuestManagerExt::getCycleContentsSituationData")
+const nQuest::cCycleContentsSituationInfo* sQuestManagerExt::getCycleContentsSituationData(nQuest::SCHEDULE_ID scheduleId) const {
+    const cCycleQuestManagerBase* pMgrs[] = {
+        static_cast<const cCycleQuestManagerBase*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_CYCLE_01)),
+        static_cast<const cCycleQuestManagerBase*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_CYCLE_04)),
+    };
+    const u32 mgrNum = sizeof(pMgrs) / sizeof(pMgrs[0]);
+    for (u32 i = 0; i < mgrNum; ++i) {
+        const cCycleQuestManagerBase* pMgr = pMgrs[i];
+        if (pMgr == nullptr) {
+            continue;
+        }
+        const nQuest::cCycleContentsSituationInfo* pInfo = pMgr->getSituationInfo(scheduleId);
+        if (pInfo != nullptr) {
+            return pInfo;
+        }
+    }
     return nullptr;
 }
 
-__attribute__((weak)) nQuest::QUEST_TYPE sQuestManagerExt::getCycleContentsQuestType(nQuest::SCHEDULE_ID scheduleId) const {
-    DDON_STUB("sQuestManagerExt::getCycleContentsQuestType")
-    return {};
+nQuest::QUEST_TYPE sQuestManagerExt::getCycleContentsQuestType(nQuest::SCHEDULE_ID scheduleId) const {
+    const cCycleQuestManagerBase* pMgrs[] = {
+        static_cast<const cCycleQuestManagerBase*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_CYCLE_01)),
+        static_cast<const cCycleQuestManagerBase*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_CYCLE_04)),
+    };
+    static const nQuest::QUEST_TYPE type[] = {
+        nQuest::QUEST_TYPE_CYCLE_01,
+        nQuest::QUEST_TYPE_CYCLE_04,
+    };
+    const u32 mgrNum = sizeof(pMgrs) / sizeof(pMgrs[0]);
+    for (u32 i = 0; i < mgrNum; ++i) {
+        const cCycleQuestManagerBase* pMgr = pMgrs[i];
+        if (pMgr == nullptr) {
+            continue;
+        }
+        const nQuest::cCycleContentsSituationInfo* pInfo = pMgr->getSituationInfo(scheduleId);
+        if (pInfo != nullptr) {
+            return type[i];
+        }
+    }
+    return nQuest::QUEST_TYPE_MANAGER_NUM;
 }
 
 void sQuestManagerExt::setEntryCycleContentCategory(u32 NpcId) {
@@ -1873,14 +3744,26 @@ void sQuestManagerExt::clearEntryCycleContentCategory() {
     mEntryContentSubCategory = 0;
 }
 
-__attribute__((weak)) u32 sQuestManagerExt::getCycleContentEntryStage() {
-    DDON_STUB("sQuestManagerExt::getCycleContentEntryStage")
-    return {};
+u32 sQuestManagerExt::getCycleContentEntryStage() {
+    cNpcMeetingPlace* pPlace = static_cast<sNpcManager*>(sNpcManager::getInstance())->getMeetingPlace(mEntryNpcId);
+    if (pPlace != nullptr) {
+        return pPlace->mStageNo;
+    }
+    if (getQuestResourceMgr() != nullptr) {
+        return getQuestResourceMgr()->getCycleContentsGatherStageNo(mEntryContentCategory, mEntryContentSubCategory);
+    }
+    return 0;
 }
 
-__attribute__((weak)) u32 sQuestManagerExt::getCycleContentEntryStartPos() {
-    DDON_STUB("sQuestManagerExt::getCycleContentEntryStartPos")
-    return {};
+u32 sQuestManagerExt::getCycleContentEntryStartPos() {
+    cNpcMeetingPlace* pPlace = static_cast<sNpcManager*>(sNpcManager::getInstance())->getMeetingPlace(mEntryNpcId);
+    if (pPlace != nullptr) {
+        return pPlace->mStartPosNo;
+    }
+    if (getQuestResourceMgr() != nullptr) {
+        return getQuestResourceMgr()->getCycleContentsGatherStartPos(mEntryContentCategory, mEntryContentSubCategory);
+    }
+    return 0;
 }
 
 __attribute__((weak)) void sQuestManagerExt::setCycleContentEntryNpcId(nQuest::SCHEDULE_ID ScheduleId) {
@@ -1961,43 +3844,11 @@ void sQuestManagerExt::setCycleContentEntryNpcId(nQuest::CYCLE_CONTENTS_CATEGORY
 }
 
 cCycleQuestManagerBase* sQuestManagerExt::getCycleContentsMgr(nQuest::CYCLE_CONTENTS_CATEGORY category, nQuest::CYCLE_CONTENTS_SUB_CATEGORY subCategory) const {
-    // Approximate from the ELF
-    if (category == nQuest::CYCLE_CONTENTS_CATEGORY_RAID_BOSS) {
-        u32 v0_0 = sQuestManagerExt::getInstance()->mManagerInfo.mLength;
-        if (v0_0 != 0) {
-            MtObject* * v0_1 = sQuestManagerExt::getInstance()->mManagerInfo.mpArray;
-            for (unsigned int i0_2 = 0;;) {
-                if (v0_1[i0_2] != nullptr) {
-                    if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_1[i0_2]) + 8)) == 7) {
-                        return static_cast<cCycleQuestManagerBase*>(static_cast<sQuestManagerExt::cManagerInfo*>(v0_1[i0_2])->getQuestManager());
-                    }
-                }
-                if ((i0_2 + 1u) < v0_0) {
-                    i0_2 = i0_2 + 1u;
-                } else {
-                    break;
-                }
-            }
-        }
-    } else {
-        if (category == nQuest::CYCLE_CONTENTS_CATEGORY_FORT_DEFENSE) {
-            u32 v3_0 = sQuestManagerExt::getInstance()->mManagerInfo.mLength;
-            if (v3_0 != 0) {
-                MtObject* * v3_1 = sQuestManagerExt::getInstance()->mManagerInfo.mpArray;
-                for (unsigned int i3_2 = 0;;) {
-                    if (v3_1[i3_2] != nullptr) {
-                        if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v3_1[i3_2]) + 8)) == 6) {
-                            return static_cast<cCycleQuestManagerBase*>(static_cast<sQuestManagerExt::cManagerInfo*>(v3_1[i3_2])->getQuestManager());
-                        }
-                    }
-                    if ((i3_2 + 1u) < v3_0) {
-                        i3_2 = i3_2 + 1u;
-                    } else {
-                        break;
-                    }
-                }
-            }
-        }
+    switch (category) {
+    case nQuest::CYCLE_CONTENTS_CATEGORY_FORT_DEFENSE:
+        return static_cast<cCycleQuestManagerBase*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_CYCLE_01));
+    case nQuest::CYCLE_CONTENTS_CATEGORY_RAID_BOSS:
+        return static_cast<cCycleQuestManagerBase*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_CYCLE_04));
     }
     return nullptr;
 }
@@ -2012,17 +3863,46 @@ __attribute__((weak)) cCycleQuestSubCategoryManager* sQuestManagerExt::getCycleC
     return nullptr;
 }
 
-__attribute__((weak)) u32 sQuestManagerExt::getCycleContentsScheduleIdFromQuestScheduleId(nQuest::SCHEDULE_ID ScheduleId) {
-    DDON_STUB("sQuestManagerExt::getCycleContentsScheduleIdFromQuestScheduleId")
-    return {};
+u32 sQuestManagerExt::getCycleContentsScheduleIdFromQuestScheduleId(nQuest::SCHEDULE_ID ScheduleId) {
+    u32 csid = 0;
+    cCycleQuestManagerBase* pMgr = static_cast<cCycleQuestManagerBase*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_CYCLE_01));
+    if (pMgr != nullptr) {
+        csid = pMgr->getCycleContentsScheduleIdFromQuestScheduleId(ScheduleId);
+        if (csid != 0) {
+            return csid;
+        }
+    }
+    pMgr = static_cast<cCycleQuestManagerBase*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_CYCLE_04));
+    if (pMgr != nullptr) {
+        csid = pMgr->getCycleContentsScheduleIdFromQuestScheduleId(ScheduleId);
+    }
+    return csid;
 }
 
-__attribute__((weak)) bool sQuestManagerExt::isEnableEntryBoard() {
-    DDON_STUB("sQuestManagerExt::isEnableEntryBoard")
-    return {};
+bool sQuestManagerExt::isEnableEntryBoard() {
+    switch (mNowCallEntryBoardContentsType) {
+    case nNetSv::CONTENT_TYPE_END:
+        return true;
+    case nNetSv::CONTENT_TYPE_CYCLE: {
+        u32 id = sQuestManagerExt::getInstance()->getNowCallCycleContentsScheduleId();
+        if (id == 0) {
+            return true;
+        }
+        cCycleQuestManagerBase* pMgr = static_cast<cCycleQuestManagerBase*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_CYCLE_01));
+        if (pMgr != nullptr && pMgr->isThereInPeriod(nQuest::CYCLE_CONTENTS_PERIOD_HOLDING, nQuest::SCHEDULE_ID(id))) {
+            return true;
+        }
+        pMgr = static_cast<cCycleQuestManagerBase*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_CYCLE_04));
+        if (pMgr != nullptr && pMgr->isThereInPeriod(nQuest::CYCLE_CONTENTS_PERIOD_HOLDING, nQuest::SCHEDULE_ID(id))) {
+            return true;
+        }
+        break;
+    }
+    }
+    return false;
 }
 
-__attribute__((weak)) void sQuestManagerExt::releaseEntryBoardChangePhase(nQuest::SCHEDULE_ID ScheduleId) {
+void sQuestManagerExt::releaseEntryBoardChangePhase(nQuest::SCHEDULE_ID ScheduleId) {
     if (mNowCallEntryBoardContentsType == nNetSv::CONTENT_TYPE_CYCLE) {
         if (ScheduleId == nQuest::INVALID_SCHEDULE_ID || ScheduleId == nQuest::SCHEDULE_ID(mNowCallCycleContentsScheduleId)) {
             static_cast<sNetworkExt*>(sNetwork::getInstance())->setEntryBoardReadyWait(false);
@@ -2057,8 +3937,7 @@ __attribute__((weak)) bool sQuestManagerExt::isHoldingAnyCycleContents() const {
     return {};
 }
 
-__attribute__((weak)) cCycleQuestManagerBase* sQuestManagerExt::getCycleContentsMgrDemoNow() const {
-    // Approximate from the ELF
+cCycleQuestManagerBase* sQuestManagerExt::getCycleContentsMgrDemoNow() const {
     u32 v0_0 = sQuestManagerExt::getInstance()->mManagerInfo.mLength;
     cQuestManagerBase* v2_4;
     if (v0_0 == 0) {
@@ -2152,8 +4031,7 @@ __attribute__((weak)) cCycleQuestManagerBase* sQuestManagerExt::getCycleContents
     return static_cast<cCycleQuestManagerBase*>(v12_0);
 }
 
-__attribute__((weak)) cCycleQuestManagerBase* sQuestManagerExt::getCycleContentsMgrPlayNow() const {
-    // Approximate from the ELF
+cCycleQuestManagerBase* sQuestManagerExt::getCycleContentsMgrPlayNow() const {
     u32 v0_0 = sQuestManagerExt::getInstance()->mManagerInfo.mLength;
     cQuestManagerBase* v2_4;
     if (v0_0 == 0) {
@@ -2247,8 +4125,7 @@ __attribute__((weak)) cCycleQuestManagerBase* sQuestManagerExt::getCycleContents
     return static_cast<cCycleQuestManagerBase*>(v12_0);
 }
 
-__attribute__((weak)) cCycleQuestManagerBase* sQuestManagerExt::getCycleContentsMgrPlayNowAll() const {
-    // Approximate from the ELF
+cCycleQuestManagerBase* sQuestManagerExt::getCycleContentsMgrPlayNowAll() const {
     u32 v0_0 = sQuestManagerExt::getInstance()->mManagerInfo.mLength;
     cQuestManagerBase* v2_4;
     if (v0_0 == 0) {
@@ -2343,7 +4220,6 @@ __attribute__((weak)) cCycleQuestManagerBase* sQuestManagerExt::getCycleContents
 }
 
 bool sQuestManagerExt::isActiveQuest(nQuest::SCHEDULE_ID scheduleId, u32* pIdx, s32 dispType) const {
-    // Approximate from the ELF
     u32 v0_2 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v2_2;
     if (v0_2 == 0) {
@@ -2369,24 +4245,20 @@ bool sQuestManagerExt::isActiveQuest(nQuest::SCHEDULE_ID scheduleId, u32* pIdx, 
     return t0;
 }
 
-__attribute__((weak)) u32 sQuestManagerExt::getActiveQuestDispType() const {
-    DDON_STUB("sQuestManagerExt::getActiveQuestDispType")
-    return {};
+u32 sQuestManagerExt::getActiveQuestDispType() const {
+    return this->getActiveQuestMgr()->getActiveQuestDispType();
 }
 
-__attribute__((weak)) nQuest::SCHEDULE_ID sQuestManagerExt::getActiveQuest(u32 idx) const {
-    DDON_STUB("sQuestManagerExt::getActiveQuest")
-    __builtin_unreachable();
+nQuest::SCHEDULE_ID sQuestManagerExt::getActiveQuest(u32 idx) const {
+    return this->getActiveQuestMgr()->getActiveQuest(idx);
 }
 
-__attribute__((weak)) nQuest::SCHEDULE_ID sQuestManagerExt::getActiveQuest(u32 dispType, u32 idx) const {
-    DDON_STUB("sQuestManagerExt::getActiveQuest")
-    __builtin_unreachable();
+nQuest::SCHEDULE_ID sQuestManagerExt::getActiveQuest(u32 dispType, u32 idx) const {
+    return this->getActiveQuestMgr()->getActiveQuest(static_cast<nQuest::ACTIVE_QUEST_TYPE>(dispType), idx);
 }
 
-__attribute__((weak)) void sQuestManagerExt::setActiveQuest(nQuest::SCHEDULE_ID scheduleId) {
-    DDON_STUB("sQuestManagerExt::setActiveQuest")
-    /* stub */
+void sQuestManagerExt::setActiveQuest(nQuest::SCHEDULE_ID scheduleId) {
+    getActiveQuestMgr()->setActiveQuest(scheduleId);
 }
 
 bool sQuestManagerExt::isEnableRequestActiveQuest() {
@@ -2485,23 +4357,22 @@ bool sQuestManagerExt::isEnableRequestAutoActiveQuest() {
     return v8_0;
 }
 
-__attribute__((weak)) void sQuestManagerExt::recvNoticeActiveQuest(u32 characterId, const PriorityQuestVec& priorityQuestList) {
-    DDON_STUB("sQuestManagerExt::recvNoticeActiveQuest")
-    /* stub */
+void sQuestManagerExt::recvNoticeActiveQuest(u32 characterId, const PriorityQuestVec& priorityQuestList) {
+    getActiveQuestMgr()->callbackNoticeSetActiveQuest(characterId, priorityQuestList);
+    sQuestManagerExt::getInstance()->csLock();
+    sQuestManagerExt::getInstance()->getQuestEventMgr()->pushEvent(1, cQuestEventArg());
+    sQuestManagerExt::getInstance()->csUnlock();
 }
 
-__attribute__((weak)) void sQuestManagerExt::deleteActiveQuestList(u32 characterId) {
-    DDON_STUB("sQuestManagerExt::deleteActiveQuestList")
-    /* stub */
+void sQuestManagerExt::deleteActiveQuestList(u32 characterId) {
+    this->getActiveQuestMgr()->deleteActiveQuest(characterId);
 }
 
-__attribute__((weak)) void sQuestManagerExt::reqGetActiveQuest() {
-    DDON_STUB("sQuestManagerExt::reqGetActiveQuest")
-    /* stub */
+void sQuestManagerExt::reqGetActiveQuest() {
+    this->getActiveQuestMgr()->requestGetActiveQuest();
 }
 
 void sQuestManagerExt::cancelActiveQuest(nQuest::SCHEDULE_ID scheduleId) {
-    // Approximate from the ELF
     u32 v0_1 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v2_4;
     if (v0_1 == 0) {
@@ -2577,23 +4448,28 @@ u32 sQuestManagerExt::getEndContentsPurposeNum() const {
     return static_cast<cEndContentsManager*>(v6_4)->getEndContentsPurposeNum();
 }
 
-__attribute__((weak)) MT_CTSTR sQuestManagerExt::getEndContentsPurpose(u32 idx) const {
-    DDON_STUB("sQuestManagerExt::getEndContentsPurpose")
-    return {};
+MT_CTSTR sQuestManagerExt::getEndContentsPurpose(u32 idx) const {
+    if (static_cast<cEndContentsManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_END_CONTENTS))->isPlayNow()) {
+        const s32 purposeNo = static_cast<cEndContentsManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_END_CONTENTS))->getEndContentsPurposeNo(idx);
+        if (purposeNo != -1) {
+            return getQuestPurposeMsg(static_cast<cEndContentsManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_END_CONTENTS))->getMainTaskQuestId(), purposeNo);
+        }
+    }
+    return "";
 }
 
-__attribute__((weak)) MT_CTSTR sQuestManagerExt::getEndContentsName() const {
-    DDON_STUB("sQuestManagerExt::getEndContentsName")
-    return {};
+MT_CTSTR sQuestManagerExt::getEndContentsName() const {
+    if (static_cast<cEndContentsManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_END_CONTENTS))->isPlayNow()) {
+        return getQuestName(static_cast<cEndContentsManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_END_CONTENTS))->getMainTaskQuestId());
+    }
+    return "";
 }
 
-__attribute__((weak)) MT_CTSTR sQuestManagerExt::getEndContentsName(nQuest::SCHEDULE_ID scheduleId) const {
-    DDON_STUB("sQuestManagerExt::getEndContentsName")
-    return {};
+MT_CTSTR sQuestManagerExt::getEndContentsName(nQuest::SCHEDULE_ID scheduleId) const {
+    return getQuestName(static_cast<cEndContentsManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_END_CONTENTS))->getDistEndContentsQuestId(scheduleId));
 }
 
 bool sQuestManagerExt::isLeftCycleTimer(f32 sec) const {
-    // Approximate from the ELF
     f32 t0 = sQuestManagerExt::getInstance()->getCycleContentsTimer();
     return (sec >= t0) && (t0 > 0.0f);
 }
@@ -2624,7 +4500,6 @@ u32 sQuestManagerExt::getEndContentEntryStartPos() {
 }
 
 u32 sQuestManagerExt::getEndContentsGroupNo(u32 NpcId) const {
-    // Approximate from the ELF
     u32 v0_0 = mManagerInfo.mLength;
     if (v0_0 != 0) {
         MtObject* * v0_1 = mManagerInfo.mpArray;
@@ -2683,7 +4558,6 @@ u32 sQuestManagerExt::getEndContentsGroupNo(nQuest::QUEST_ID QuestId) const {
 }
 
 u32 sQuestManagerExt::getEndContentsEntryNpcId(u32 GroupNo) const {
-    // Approximate from the ELF
     u32 v0_0 = mManagerInfo.mLength;
     if (v0_0 != 0) {
         MtObject* * v0_1 = mManagerInfo.mpArray;
@@ -2707,14 +4581,18 @@ u32 sQuestManagerExt::getEndContentsEntryNpcId(u32 GroupNo) const {
     return 0;
 }
 
-__attribute__((weak)) bool sQuestManagerExt::isEndContentsPlayNow() const {
-    DDON_STUB("sQuestManagerExt::isEndContentsPlayNow")
-    return {};
+bool sQuestManagerExt::isEndContentsPlayNow() const {
+    return static_cast<cEndContentsManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_END_CONTENTS))->isPlayNow();
 }
 
-__attribute__((weak)) bool sQuestManagerExt::isContentsPlayNowEndFlow() {
-    DDON_STUB("sQuestManagerExt::isContentsPlayNowEndFlow")
-    return {};
+bool sQuestManagerExt::isContentsPlayNowEndFlow() {
+    if (static_cast<cEndContentsManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_END_CONTENTS))->isPlayNow()) {
+        return static_cast<cEndContentsManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_END_CONTENTS))->isEndFlowNow();
+    }
+    if (isCycleContentsPlayNow()) {
+        return isCycleContentsEndFlowNow();
+    }
+    return false;
 }
 
 __attribute__((weak)) void sQuestManagerExt::registEndContents(const CEndContentsGroup& group) {
@@ -2723,13 +4601,13 @@ __attribute__((weak)) void sQuestManagerExt::registEndContents(const CEndContent
 }
 
 cQuestManagerBase* sQuestManagerExt::getQuestManager(nQuest::QUEST_TYPE type) const {
-    // Approximate from the ELF
     if (mManagerInfo.mLength != 0) {
         u32 i = 0;
         do {
-            if (mManagerInfo.mpArray[i] != nullptr) {
-                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mManagerInfo.mpArray[i]) + 8)) == static_cast<unsigned int>(type)) {
-                    return static_cast<sQuestManagerExt::cManagerInfo*>(mManagerInfo.mpArray[i])->getQuestManager();
+            cManagerInfo* pInfo = static_cast<cManagerInfo*>(mManagerInfo.mpArray[i]);
+            if (pInfo != nullptr) {
+                if (pInfo->mType == type) {
+                    return pInfo->getQuestManager();
                 }
             }
             i += 1u;
@@ -2738,18 +4616,39 @@ cQuestManagerBase* sQuestManagerExt::getQuestManager(nQuest::QUEST_TYPE type) co
     return nullptr;
 }
 
-__attribute__((weak)) bool sQuestManagerExt::registQuestManager(nQuest::QUEST_TYPE type, cQuestManagerBase* pMgr) {
-    DDON_STUB("sQuestManagerExt::registQuestManager")
-    return {};
+bool sQuestManagerExt::registQuestManager(nQuest::QUEST_TYPE type, cQuestManagerBase* pMgr) {
+    const u32 managerNum = mManagerInfo.length();
+    for (u32 i = 0; i < managerNum; i++) {
+        cManagerInfo* pInfo = mManagerInfo[i];
+        if (pInfo != nullptr && pInfo->isSameType(type)) {
+            return false;
+        }
+    }
+    cManagerInfo* pInfo = new (16) cManagerInfo(type, pMgr);
+    if (pInfo == nullptr) {
+        return false;
+    }
+    mManagerInfo.add(pInfo);
+    return true;
 }
 
-__attribute__((weak)) bool sQuestManagerExt::registFunctionManager(nQuest::FUNCTION_TYPE type, cQuestFunctionManagerBase* pMgr) {
-    DDON_STUB("sQuestManagerExt::registFunctionManager")
-    return {};
+bool sQuestManagerExt::registFunctionManager(nQuest::FUNCTION_TYPE type, cQuestFunctionManagerBase* pMgr) {
+    const u32 funcNum = mFunctionInfo.length();
+    for (u32 i = 0; i < funcNum; i++) {
+        cFunctionInfo* pInfo = mFunctionInfo[i];
+        if (pInfo != nullptr && pInfo->isSameType(type)) {
+            return false;
+        }
+    }
+    cFunctionInfo* pInfo = new (16u) cFunctionInfo(type, pMgr);
+    if (pInfo == nullptr) {
+        return false;
+    }
+    mFunctionInfo.add(pInfo);
+    return true;
 }
 
 cPRTManager* sQuestManagerExt::getPRTMgr() const {
-    // Approximate from the ELF
     if (mFunctionInfo.mLength != 0) {
         unsigned int i2 = 0;
         do {
@@ -2765,7 +4664,6 @@ cPRTManager* sQuestManagerExt::getPRTMgr() const {
 }
 
 cQuestMemoryPool* sQuestManagerExt::getQuestMemoryPool() const {
-    // Approximate from the ELF
     if (mFunctionInfo.mLength != 0) {
         unsigned int i2 = 0;
         do {
@@ -2781,7 +4679,6 @@ cQuestMemoryPool* sQuestManagerExt::getQuestMemoryPool() const {
 }
 
 cQuestMarkerManager* sQuestManagerExt::getQuestMarkerMgr() const {
-    // Approximate from the ELF
     if (mFunctionInfo.mLength != 0) {
         unsigned int i2 = 0;
         do {
@@ -2797,7 +4694,6 @@ cQuestMarkerManager* sQuestManagerExt::getQuestMarkerMgr() const {
 }
 
 cActiveQuestManager* sQuestManagerExt::getActiveQuestMgr() const {
-    // Approximate from the ELF
     if (mFunctionInfo.mLength != 0) {
         unsigned int i2 = 0;
         do {
@@ -2813,39 +4709,14 @@ cActiveQuestManager* sQuestManagerExt::getActiveQuestMgr() const {
 }
 
 cQuestResourceManager* sQuestManagerExt::getQuestResourceMgr() const {
-    // Approximate from the ELF
-    if (mFunctionInfo.mLength != 0) {
-        unsigned int i2 = 0;
-        do {
-            if (mFunctionInfo.mpArray[i2] != nullptr) {
-                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mFunctionInfo.mpArray[i2]) + 8)) == 4) {
-                    return static_cast<cQuestResourceManager*>(static_cast<sQuestManagerExt::cFunctionInfo*>(mFunctionInfo.mpArray[i2])->getFunctionManager());
-                }
-            }
-            i2 += 1u;
-        } while (i2 < mFunctionInfo.mLength);
-    }
-    return nullptr;
+    return static_cast<cQuestResourceManager*>(getFunctionManager(nQuest::FUNCTION_TYPE_RESOURCE));
 }
 
 cQuestResourceLoadManager* sQuestManagerExt::getQuestResourceLoadMgr() const {
-    // Approximate from the ELF
-    if (mFunctionInfo.mLength != 0) {
-        unsigned int i2 = 0;
-        do {
-            if (mFunctionInfo.mpArray[i2] != nullptr) {
-                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mFunctionInfo.mpArray[i2]) + 8)) == 5) {
-                    return static_cast<cQuestResourceLoadManager*>(static_cast<sQuestManagerExt::cFunctionInfo*>(mFunctionInfo.mpArray[i2])->getFunctionManager());
-                }
-            }
-            i2 += 1u;
-        } while (i2 < mFunctionInfo.mLength);
-    }
-    return nullptr;
+    return static_cast<cQuestResourceLoadManager*>(getFunctionManager(nQuest::FUNCTION_TYPE_RESOURCE_LOAD));
 }
 
 cQuestSvRequestManager* sQuestManagerExt::getQuestSvRequestMgr() const {
-    // Approximate from the ELF
     if (mFunctionInfo.mLength != 0) {
         unsigned int i2 = 0;
         do {
@@ -2861,7 +4732,6 @@ cQuestSvRequestManager* sQuestManagerExt::getQuestSvRequestMgr() const {
 }
 
 cQuestSvNoticeManager* sQuestManagerExt::getQuestSvNoticeMgr() const {
-    // Approximate from the ELF
     if (mFunctionInfo.mLength != 0) {
         unsigned int i2 = 0;
         do {
@@ -2877,7 +4747,6 @@ cQuestSvNoticeManager* sQuestManagerExt::getQuestSvNoticeMgr() const {
 }
 
 cQuestDeliverManager* sQuestManagerExt::getQuestDeliverMgr() const {
-    // Approximate from the ELF
     if (mFunctionInfo.mLength != 0) {
         unsigned int i2 = 0;
         do {
@@ -2893,7 +4762,6 @@ cQuestDeliverManager* sQuestManagerExt::getQuestDeliverMgr() const {
 }
 
 cQuestEventManager* sQuestManagerExt::getQuestEventMgr() const {
-    // Approximate from the ELF
     if (mFunctionInfo.mLength != 0) {
         unsigned int i2 = 0;
         do {
@@ -2909,34 +4777,67 @@ cQuestEventManager* sQuestManagerExt::getQuestEventMgr() const {
 }
 
 cQuestPhaseManager* sQuestManagerExt::getQuestPhaseMgr() const {
-    // Approximate from the ELF
-    if (mFunctionInfo.mLength != 0) {
-        unsigned int i2 = 0;
-        do {
-            if (mFunctionInfo.mpArray[i2] != nullptr) {
-                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mFunctionInfo.mpArray[i2]) + 8)) == 12) {
-                    return static_cast<cQuestPhaseManager*>(static_cast<sQuestManagerExt::cFunctionInfo*>(mFunctionInfo.mpArray[i2])->getFunctionManager());
-                }
+    return static_cast<cQuestPhaseManager*>(getFunctionManager(nQuest::FUNCTION_TYPE_PHASE));
+}
+
+bool sQuestManagerExt::isEmptyRequestQueue() const {
+    return this->getQuestSvRequestMgr()->isEmpty();
+}
+
+void sQuestManagerExt::moveManager() {
+    getPRTMgr()->move();
+    getQuestPartyMgr()->move();
+    const u32 managerNum = mManagerInfo.length();
+    for (u32 i = 0; i < managerNum; ++i) {
+        cManagerInfo* pInfo = mManagerInfo[i];
+        if (pInfo != nullptr) {
+            cQuestManagerBase* pMgr = pInfo->getQuestManager();
+            if (pMgr != nullptr) {
+                pMgr->move();
             }
-            i2 += 1u;
-        } while (i2 < mFunctionInfo.mLength);
+        }
     }
-    return nullptr;
+    getQuestEventMgr()->dispatch();
+    getQuestMarkerMgr()->move();
+    getQuestPhaseMgr()->move();
 }
 
-__attribute__((weak)) bool sQuestManagerExt::isEmptyRequestQueue() const {
-    DDON_STUB("sQuestManagerExt::isEmptyRequestQueue")
-    return {};
-}
-
-__attribute__((weak)) void sQuestManagerExt::moveManager() {
-    DDON_STUB("sQuestManagerExt::moveManager")
-    /* stub */
-}
-
-__attribute__((weak)) void sQuestManagerExt::moveManagerBefore() {
-    DDON_STUB("sQuestManagerExt::moveManagerBefore")
-    /* stub */
+void sQuestManagerExt::moveManagerBefore() {
+    const u32 managerNum = mManagerInfo.length();
+    for (u32 i = 0; i < managerNum; i++) {
+        cManagerInfo* pInfo = mManagerInfo[i];
+        if (pInfo == nullptr) {
+            continue;
+        }
+        cQuestManagerBase* pMgr = pInfo->getQuestManager();
+        if (pMgr == nullptr) {
+            continue;
+        }
+        for (u32 j = 0; j < pMgr->getQuestNum(); j++) {
+            cQuestTask* pTask = pMgr->getQuestTask(j);
+            if (pTask == nullptr) {
+                continue;
+            }
+            pTask->notifyNoticeInfo(mNoticeInfo, mpTouchOmInfo, mClearSetQuestAreaId);
+        }
+    }
+    for (u32 i = 0; i < 4; i++) {
+        mClearSetQuestAreaId[i] = 0;
+    }
+    mNoticeInfo.clear();
+    getQuestResourceMgr()->move();
+    getQuestResourceLoadMgr()->move();
+    mIsUpdateWaypoint = false;
+    const bool isTimerOk = mGetSetQuestTimer < 0.0f;
+    mGetSetQuestTimer -= sMain::getInstance()->mDeltaTime;
+    if (isTimerOk) {
+        if (getSetQuestList()) {
+            mGetSetQuestTimer = sMain::getInstance()->getFps() * 30.0f;
+        }
+    }
+    if (mpCycleContentsTimer->mStopTime == 0 && isDispCycleContentsTimer()) {
+        mpCycleContentsTimer->update();
+    }
 }
 
 __attribute__((weak)) void sQuestManagerExt::moveManagerAfter() {
@@ -2944,19 +4845,16 @@ __attribute__((weak)) void sQuestManagerExt::moveManagerAfter() {
     /* stub */
 }
 
-__attribute__((weak)) bool sQuestManagerExt::isClearedMainQuest(nQuest::QUEST_ID questId) const {
-    DDON_STUB("sQuestManagerExt::isClearedMainQuest")
-    return {};
+bool sQuestManagerExt::isClearedMainQuest(nQuest::QUEST_ID questId) const {
+    return isClearedQuest(nQuest::SV_QUEST_TYPE_MAIN, questId);
 }
 
-__attribute__((weak)) bool sQuestManagerExt::isClearedTutorialQuest(nQuest::QUEST_ID questId) const {
-    DDON_STUB("sQuestManagerExt::isClearedTutorialQuest")
-    return {};
+bool sQuestManagerExt::isClearedTutorialQuest(nQuest::QUEST_ID questId) const {
+    return isClearedQuest(nQuest::SV_QUEST_TYPE_TUTORIAL, questId);
 }
 
-__attribute__((weak)) bool sQuestManagerExt::isClearedEndContents(nQuest::QUEST_ID questId) const {
-    DDON_STUB("sQuestManagerExt::isClearedEndContents")
-    return {};
+bool sQuestManagerExt::isClearedEndContents(nQuest::QUEST_ID questId) const {
+    return isClearedQuest(nQuest::SV_QUEST_TYPE_TIME_GAIN, questId);
 }
 
 __attribute__((weak)) bool sQuestManagerExt::isClearedQuest(nQuest::QUEST_ID questId) const {
@@ -2964,22 +4862,70 @@ __attribute__((weak)) bool sQuestManagerExt::isClearedQuest(nQuest::QUEST_ID que
     return {};
 }
 
-__attribute__((weak)) bool sQuestManagerExt::isClearedQuest(nQuest::SCHEDULE_ID ScheduleId) const {
-    DDON_STUB("sQuestManagerExt::isClearedQuest")
-    return {};
+bool sQuestManagerExt::isClearedQuest(nQuest::SCHEDULE_ID ScheduleId) const {
+    cQuestTask* pTask = getQuestTask(ScheduleId);
+    if (pTask == nullptr) {
+        return false;
+    }
+    return pTask->getClearNum() != 0;
 }
 
 const nQuest::QuestIdArray& sQuestManagerExt::getClearedMainQuesetList() const {
     return mClearedMainQuestList;
 }
 
-__attribute__((weak)) bool sQuestManagerExt::isMainQuestHelper() {
-    DDON_STUB("sQuestManagerExt::isMainQuestHelper")
-    return {};
+bool sQuestManagerExt::isMainQuestHelper() {
+    bool b5_0;
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mLeaderCharacterId == static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mLobbyCharacterId) {
+        b5_0 = false;
+    } else {
+        unsigned int i0_8 = 0;
+        MtObject* * p1_0;
+        MtObject* v2_1;
+        MtObject* * p3_0;
+        MtObject* v4_1;
+        for (;;) {
+            p1_0 = sQuestManagerExt::getInstance()->mManagerInfo.mpArray;
+            for (;;) {
+                v2_1 = *p1_0;
+                if (v2_1 != nullptr) {
+                    if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v2_1) + 8)) == 0) {
+                        break;
+                    }
+                }
+                p1_0 += 1;
+            }
+            if (i0_8 < static_cast<sQuestManagerExt::cManagerInfo*>(v2_1)->getQuestManager()->getQuestNum()) {
+                p3_0 = sQuestManagerExt::getInstance()->mManagerInfo.mpArray;
+            } else {
+                b5_0 = false;
+                return b5_0;
+            }
+            for (;;) {
+                v4_1 = *p3_0;
+                if (v4_1 != nullptr) {
+                    if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v4_1) + 8)) == 0) {
+                        break;
+                    }
+                }
+                p3_0 += 1;
+            }
+            cQuestTask* t0 = static_cast<sQuestManagerExt::cManagerInfo*>(v4_1)->getQuestManager()->getQuestTask(i0_8);
+            if (t0 != nullptr) {
+                if (t0->isLeaderQuest()) {
+                    if (t0->isHelper()) {
+                        b5_0 = true;
+                        break;
+                    }
+                }
+            }
+            i0_8 += 1u;
+        }
+    }
+    return b5_0;
 }
 
 bool sQuestManagerExt::isOrderedSoloMainQuest() {
-    // Approximate from the ELF
     unsigned int i0_8 = 0;
     MtObject* * p1_0;
     MtObject* v2_1;
@@ -3043,7 +4989,6 @@ bool sQuestManagerExt::isOrderedSoloMainQuest() {
 }
 
 void sQuestManagerExt::requestGetQuestCompleteList(nQuest::SV_QUEST_TYPE questType) {
-    // Approximate from the ELF
     if (questType == nQuest::SV_QUEST_TYPE_MAIN) {
         mIsGetQuestClearList = false;
     }
@@ -3060,19 +5005,29 @@ void sQuestManagerExt::requestGetQuestCompleteList(nQuest::SV_QUEST_TYPE questTy
             } else {
                 cQuestSvRequest* t3 = cQuestSvRequestManager::pushRequest(cQuestSvReqGetQuestCompleteList::DTI);
                 if (t3 != nullptr) {
+                    cQuestSvReqGetQuestCompleteList* pGetQuestCompleteList = static_cast<cQuestSvReqGetQuestCompleteList*>(t3);
                     t3->setFromClass(static_cast<MtObject*>(this)).setCallbackFunc(static_cast<cQuestSvRequest::PCallbackFunc>(&::sQuestManagerExt::callbackGetQuestCompleteList));
+                    pGetQuestCompleteList->mQuestType = questType;
+                    return;
+                } else {
+                    cQuestSvReqGetQuestCompleteList* pGetQuestCompleteList = static_cast<cQuestSvReqGetQuestCompleteList*>(t3);
+                    pGetQuestCompleteList->mQuestType = questType;
+                    return;
                 }
-                *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t3) + 40) = static_cast<unsigned int>(questType);
-                return;
             }
         } else {
             if (pArea == nullptr) {
                 cQuestSvRequest* t3 = cQuestSvRequestManager::pushRequest(cQuestSvReqGetQuestCompleteList::DTI);
                 if (t3 != nullptr) {
+                    cQuestSvReqGetQuestCompleteList* pGetQuestCompleteList = static_cast<cQuestSvReqGetQuestCompleteList*>(t3);
                     t3->setFromClass(static_cast<MtObject*>(this)).setCallbackFunc(static_cast<cQuestSvRequest::PCallbackFunc>(&::sQuestManagerExt::callbackGetQuestCompleteList));
+                    pGetQuestCompleteList->mQuestType = questType;
+                    return;
+                } else {
+                    cQuestSvReqGetQuestCompleteList* pGetQuestCompleteList = static_cast<cQuestSvReqGetQuestCompleteList*>(t3);
+                    pGetQuestCompleteList->mQuestType = questType;
+                    return;
                 }
-                *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t3) + 40) = static_cast<unsigned int>(questType);
-                return;
             } else {
                 const MtDTI& t2 = pArea->getDTI();
                 v1_1 = aMenu::DTI.mName;
@@ -3096,24 +5051,115 @@ void sQuestManagerExt::requestGetQuestCompleteList(nQuest::SV_QUEST_TYPE questTy
     }
     cQuestSvRequest* t3 = cQuestSvRequestManager::pushRequest(cQuestSvReqGetQuestCompleteList::DTI);
     if (t3 != nullptr) {
+        cQuestSvReqGetQuestCompleteList* pGetQuestCompleteList = static_cast<cQuestSvReqGetQuestCompleteList*>(t3);
         t3->setFromClass(static_cast<MtObject*>(this)).setCallbackFunc(static_cast<cQuestSvRequest::PCallbackFunc>(&::sQuestManagerExt::callbackGetQuestCompleteList));
+        pGetQuestCompleteList->mQuestType = questType;
+        return;
+    } else {
+        cQuestSvReqGetQuestCompleteList* pGetQuestCompleteList = static_cast<cQuestSvReqGetQuestCompleteList*>(t3);
+        pGetQuestCompleteList->mQuestType = questType;
+        return;
     }
-    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t3) + 40) = static_cast<unsigned int>(questType);
 }
 
-__attribute__((weak)) void sQuestManagerExt::callbackGetQuestCompleteList(u32 errorCode) {
-    DDON_STUB("sQuestManagerExt::callbackGetQuestCompleteList")
-    /* stub */
+void sQuestManagerExt::callbackGetQuestCompleteList(u32 errorCode) {
+    // Approximate from the ELF
+    nQuest::QuestIdArray* v1_9;
+    if (errorCode == 0) {
+        nUserSession::CPacket_S2C_GET_QUEST_COMPLETE_LIST_RES* t0 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGetQuestCompleteListPacket();
+        if (t0->m_ucQuestType != 9) {
+            if (t0->m_ucQuestType == 4) {
+                v1_9 = &mClearedTutorialQuestList;
+            } else {
+                if (t0->m_ucQuestType == 3) {
+                    mIsGetQuestClearList = true;
+                    v1_9 = &mClearedMainQuestList;
+                } else {
+                    return;
+                }
+            }
+        } else {
+            v1_9 = &mClearedEndContentsQuestList;
+        }
+    } else {
+        return;
+    }
+    nQuest::QuestIdArray* f0;
+    if (v1_9->mLength == 0) {
+        f0 = v1_9;
+    } else {
+        f0 = v1_9;
+        u32 v2_0 = v1_9->mLength;
+        unsigned int i2_3 = 0;
+        u32 v3_0;
+        for (;;) {
+            if (v1_9->mpArray[i2_3] == nullptr) {
+                v3_0 = v2_0;
+            } else {
+                delete v1_9->mpArray[i2_3];
+                v3_0 = v1_9->mLength;
+            }
+            if ((i2_3 + 1u) < v3_0) {
+                v2_0 = v3_0;
+                i2_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (v1_9->mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(v1_9->mpArray));
+    }
+    v1_9->mpArray = nullptr;
+    *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(v1_9) + 8) = 0;
+    const u32 questNum = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGetQuestCompleteListPacket()->m_QuestIdList.mLength;
+    if (questNum != 0) {
+        nQuest::QuestIdArray* v6_11 = v1_9;
+        unsigned int i6_12 = 0;
+        nQuest::QuestIdArray* v7_11;
+        for (;;) {
+            MtObject* t1 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGetQuestCompleteListPacket()->m_QuestIdList.getBuffer()[static_cast<int>(i6_12)];
+            CDataQuestId* pId = static_cast<CDataQuestId*>(t1);
+            nQuest::QUEST_ID* t2 = new nQuest::QUEST_ID(pId->m_unQuestId);
+            if (t2 == nullptr) {
+                v7_11 = v6_11;
+            } else {
+                u32 t3 = v6_11->mLength;
+                u32 t4 = v6_11->mBufsiz;
+                if (t3 < t4) {
+                    v6_11->mLength = t3 + 1u;
+                    v6_11->mpArray[t3] = static_cast<MtObject*>(t2);
+                    v7_11 = v6_11;
+                } else {
+                    void* t5 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(t4 + 32u) * 8, 16u);
+                    memset(t5, 0, static_cast<size_t>(t4 + 32u) * 8);
+                    memcpy(t5, static_cast<const void*>(f0->mpArray), static_cast<size_t>(f0->mLength) * 8);
+                    MtAllocator* t6 = MtMemoryAllocator::getAllocator(MtArray::DTI);
+                    t6->memFree(static_cast<void*>(f0->mpArray));
+                    f0->mpArray = static_cast<MtObject* *>(t5);
+                    f0->mBufsiz = t4 + 32u;
+                    u32 t7 = f0->mLength;
+                    f0->mLength = t7 + 1u;
+                    f0->mpArray[t7] = static_cast<MtObject*>(t2);
+                    v7_11 = f0;
+                }
+            }
+            if (questNum != (i6_12 + 1u)) {
+                v6_11 = v7_11;
+                i6_12 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
 }
 
-__attribute__((weak)) const nQuest::QuestMarkerArray& sQuestManagerExt::getQuestMarkerCurrentStage() const {
-    DDON_STUB("sQuestManagerExt::getQuestMarkerCurrentStage")
-    __builtin_unreachable();
+const nQuest::QuestMarkerArray& sQuestManagerExt::getQuestMarkerCurrentStage() const {
+    return this->getQuestMarkerMgr()->getQuestMarker();
 }
 
-__attribute__((weak)) const nQuest::QuestMarkerArray& sQuestManagerExt::getQuestMarkerForMap() const {
-    DDON_STUB("sQuestManagerExt::getQuestMarkerForMap")
-    __builtin_unreachable();
+const nQuest::QuestMarkerArray& sQuestManagerExt::getQuestMarkerForMap() const {
+    return this->getQuestMarkerMgr()->getQuestMarkerForMap();
 }
 
 void sQuestManagerExt::requestGetRewardBoxList() {
@@ -3125,9 +5171,21 @@ const RewardBoxRecordVec& sQuestManagerExt::getRewardBoxData() const {
     return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getRewardBoxRecordListRef();
 }
 
-__attribute__((weak)) void sQuestManagerExt::completeRewardBoxList() {
-    DDON_STUB("sQuestManagerExt::completeRewardBoxList")
-    /* stub */
+void sQuestManagerExt::completeRewardBoxList() {
+    mIsCompleteGetRewardList = true;
+    if (!sGame::getInstance()->mCharData.mCharData.mOption.mIsRewardBoxDispWarning) {
+        return;
+    }
+    RewardBoxRecordVec& Data = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getRewardBoxRecordListRef();
+    if (Data.mLength > 99u) {
+        sChat* t0 = sChat::getInstance();
+        t0->addMessage(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgSystemLog(), 218u), 20, static_cast<MT_CTSTR>(nullptr), true, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0, 0, 0u, 0u, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0);
+    } else {
+        if (Data.mLength > 79u) {
+            sChat* t1 = sChat::getInstance();
+            t1->addMessage(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgSystemLog(), 52u), 20, static_cast<MT_CTSTR>(nullptr), true, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0, 0, 0u, 0u, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0);
+        }
+    }
 }
 
 void sQuestManagerExt::requestGetCycleContentsRewardList() {
@@ -3143,13 +5201,24 @@ const CycleContentsRewardRecordVec& sQuestManagerExt::getCycleContentsRewardExDa
     return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getCycleContentsRewardListPacket()->m_CycleContentsRewardRecordList;
 }
 
-__attribute__((weak)) void sQuestManagerExt::completeCycleContentsRewardList() {
-    DDON_STUB("sQuestManagerExt::completeCycleContentsRewardList")
-    /* stub */
+void sQuestManagerExt::completeCycleContentsRewardList() {
+    mIsCompleteGetCycleContentsRewardList = true;
+    if (!sGame::getInstance()->mCharData.mCharData.mOption.mIsRewardBoxDispWarning) {
+        return;
+    }
+    RewardBoxRecordVec& Data = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getRewardBoxRecordListRef();
+    if (Data.mLength > 99u) {
+        sChat* t0 = sChat::getInstance();
+        t0->addMessage(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgSystemLog(), 218u), 20, static_cast<MT_CTSTR>(nullptr), true, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0, 0, 0u, 0u, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0);
+    } else {
+        if (Data.mLength > 79u) {
+            sChat* t1 = sChat::getInstance();
+            t1->addMessage(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgSystemLog(), 52u), 20, static_cast<MT_CTSTR>(nullptr), true, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0, 0, 0u, 0u, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0);
+        }
+    }
 }
 
 MT_CTSTR sQuestManagerExt::getQuestName(nQuest::QUEST_ID questId) const {
-    // Approximate from the ELF
     u32 v0_1 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v2_4;
     if (v0_1 == 0) {
@@ -3176,7 +5245,6 @@ MT_CTSTR sQuestManagerExt::getQuestName(nQuest::QUEST_ID questId) const {
 }
 
 MT_CTSTR sQuestManagerExt::getRewardBoxQuestName(nQuest::QUEST_ID questId) const {
-    // Approximate from the ELF
     u32 v0_1 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v2_4;
     if (v0_1 == 0) {
@@ -3208,7 +5276,6 @@ __attribute__((weak)) MT_CTSTR sQuestManagerExt::getQuestNameMyMainQuest() const
 }
 
 MT_CTSTR sQuestManagerExt::getQuestDetail(nQuest::QUEST_ID questId) const {
-    // Approximate from the ELF
     u32 v0_1 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v2_4;
     if (v0_1 == 0) {
@@ -3234,18 +5301,39 @@ MT_CTSTR sQuestManagerExt::getQuestDetail(nQuest::QUEST_ID questId) const {
     return t0;
 }
 
-__attribute__((weak)) MT_CTSTR sQuestManagerExt::getQuestPartyPurposeMsg(nQuest::QUEST_ID questId) const {
-    DDON_STUB("sQuestManagerExt::getQuestPartyPurposeMsg")
-    return {};
+MT_CTSTR sQuestManagerExt::getQuestPartyPurposeMsg(nQuest::QUEST_ID questId) const {
+    cLightQuestManager::cLightQuestInfo* pInfo = static_cast<cLightQuestManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_LIGHT))->getLightQuestInfo(questId);
+    cQuestTask* pTask = getQuestTask(questId);
+    if (pTask == nullptr) {
+        return "";
+    }
+    if (pInfo != nullptr) {
+        u32 lightQuestType = 0;
+        if (pInfo->mEnemyGroupId == 0) {
+            lightQuestType = pTask->getPurposeForParty() + 1;
+        }
+        return getLightQuestPurpose(lightQuestType);
+    }
+    return getQuestResourceMgr()->getPurposeMsg(questId, pTask->getPurposeForParty());
 }
 
-__attribute__((weak)) MT_CTSTR sQuestManagerExt::getQuestPurposeMsg(nQuest::QUEST_ID questId, s32 idx) const {
-    DDON_STUB("sQuestManagerExt::getQuestPurposeMsg")
-    return {};
+MT_CTSTR sQuestManagerExt::getQuestPurposeMsg(nQuest::QUEST_ID questId, s32 idx) const {
+    cLightQuestManager::cLightQuestInfo* pInfo = static_cast<cLightQuestManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_LIGHT))->getLightQuestInfo(questId);
+    if (pInfo != nullptr) {
+        u32 lightQuestType = 0;
+        if (pInfo->mEnemyGroupId == 0) {
+            lightQuestType = idx + 1;
+        }
+        return getLightQuestPurpose(lightQuestType);
+    }
+    cQuestTask* pTask = getQuestTask(questId);
+    if (pTask == nullptr) {
+        return "";
+    }
+    return getQuestResourceMgr()->getPurposeMsg(questId, idx);
 }
 
 MT_CTSTR sQuestManagerExt::getQuestFindInfo(nQuest::QUEST_ID questId) const {
-    // Approximate from the ELF
     u32 v0_1 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v2_4;
     if (v0_1 == 0) {
@@ -3272,7 +5360,6 @@ MT_CTSTR sQuestManagerExt::getQuestFindInfo(nQuest::QUEST_ID questId) const {
 }
 
 MT_CTSTR sQuestManagerExt::getQuestFindInfoDetail(nQuest::QUEST_ID questId) const {
-    // Approximate from the ELF
     u32 v0_1 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v2_4;
     if (v0_1 == 0) {
@@ -3299,7 +5386,6 @@ MT_CTSTR sQuestManagerExt::getQuestFindInfoDetail(nQuest::QUEST_ID questId) cons
 }
 
 MT_CTSTR sQuestManagerExt::getQuestContentsDetail(nQuest::QUEST_ID questId) const {
-    // Approximate from the ELF
     u32 v0_1 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v2_4;
     if (v0_1 == 0) {
@@ -3325,13 +5411,12 @@ MT_CTSTR sQuestManagerExt::getQuestContentsDetail(nQuest::QUEST_ID questId) cons
     return t0;
 }
 
-__attribute__((weak)) u32 sQuestManagerExt::getQuestBaseLevel(nQuest::SCHEDULE_ID scheduleId) const {
-    DDON_STUB("sQuestManagerExt::getQuestBaseLevel")
-    return {};
+u32 sQuestManagerExt::getQuestBaseLevel(nQuest::SCHEDULE_ID scheduleId) const {
+    cQuestTask* pTask = this->getQuestTask(scheduleId);
+    return pTask != nullptr ? pTask->getBaseLevel() : 0;
 }
 
 bool sQuestManagerExt::isFinishedLoadingQuestResource(nQuest::QUEST_ID questId) const {
-    // Approximate from the ELF
     u32 v0_1 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v2_4;
     if (v0_1 == 0) {
@@ -3358,7 +5443,6 @@ bool sQuestManagerExt::isFinishedLoadingQuestResource(nQuest::QUEST_ID questId) 
 }
 
 bool sQuestManagerExt::isFinishedLoadingQuestResourceRewardBox(nQuest::QUEST_ID questId) const {
-    // Approximate from the ELF
     u32 v0_1 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v2_4;
     if (v0_1 == 0) {
@@ -3385,7 +5469,6 @@ bool sQuestManagerExt::isFinishedLoadingQuestResourceRewardBox(nQuest::QUEST_ID 
 }
 
 cTalkMsgData* sQuestManagerExt::getQuestMessageData(nQuest::QUEST_ID questId) const {
-    // Approximate from the ELF
     u32 v0_1 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v2_4;
     if (v0_1 == 0) {
@@ -3412,7 +5495,6 @@ cTalkMsgData* sQuestManagerExt::getQuestMessageData(nQuest::QUEST_ID questId) co
 }
 
 cTalkMsgData* sQuestManagerExt::getQuestExmineData(nQuest::QUEST_ID questId) const {
-    // Approximate from the ELF
     u32 v0_1 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v2_4;
     if (v0_1 == 0) {
@@ -3438,33 +5520,62 @@ cTalkMsgData* sQuestManagerExt::getQuestExmineData(nQuest::QUEST_ID questId) con
     return t0;
 }
 
-__attribute__((weak)) u32 sQuestManagerExt::getQuestArea(nQuest::SCHEDULE_ID scheduleId) const {
-    DDON_STUB("sQuestManagerExt::getQuestArea")
-    return {};
+u32 sQuestManagerExt::getQuestArea(nQuest::SCHEDULE_ID scheduleId) const {
+    cQuestTask* pTask = this->getQuestTask(scheduleId);
+    return pTask != nullptr ? pTask->getAreaId() : 0;
 }
 
-__attribute__((weak)) u32 sQuestManagerExt::getJobTutorialQuestOrderNum() const {
-    DDON_STUB("sQuestManagerExt::getJobTutorialQuestOrderNum")
-    return {};
+u32 sQuestManagerExt::getJobTutorialQuestOrderNum() const {
+    u32 orderNum = 0;
+    const u32 questNum = getQuestResourceMgr()->getJobTutorialQuestNum();
+    for (u32 i = 0; i < questNum; i++) {
+        nQuest::QUEST_ID jobTutoQuestId = getQuestResourceMgr()->getJobTutorialQuestId(i);
+        cQuestTask* pTask = getQuestTask(jobTutoQuestId);
+        if (pTask == nullptr) {
+            continue;
+        }
+        if (pTask->isMyOrder()) {
+            orderNum++;
+        }
+    }
+    return orderNum;
 }
 
-__attribute__((weak)) bool sQuestManagerExt::isOrderJobTutorialQuest(nQuest::QUEST_ID jobTutoQuestId) const {
-    DDON_STUB("sQuestManagerExt::isOrderJobTutorialQuest")
-    return {};
+bool sQuestManagerExt::isOrderJobTutorialQuest(nQuest::QUEST_ID jobTutoQuestId) const {
+    const u32 questNum = getQuestResourceMgr()->getJobTutorialQuestNum();
+    for (u32 i = 0; i < questNum; i++) {
+        nQuest::QUEST_ID questId = getQuestResourceMgr()->getJobTutorialQuestId(i);
+        if (questId != jobTutoQuestId) {
+            continue;
+        }
+        cQuestTask* pTask = getQuestTask(jobTutoQuestId);
+        if (pTask == nullptr) {
+            continue;
+        }
+        return pTask->isMyOrder();
+    }
+    return false;
 }
 
-__attribute__((weak)) void sQuestManagerExt::setIsOpenNewspaper(bool isOpen) {
-    DDON_STUB("sQuestManagerExt::setIsOpenNewspaper")
-    /* stub */
+void sQuestManagerExt::setIsOpenNewspaper(bool isOpen) {
+    this->getQuestResourceMgr()->setFlagOpenNewspaper(isOpen);
 }
 
-__attribute__((weak)) void sQuestManagerExt::setReleaseContentResouce(u32 category, nQuest::SCHEDULE_ID shceduleId) {
-    DDON_STUB("sQuestManagerExt::setReleaseContentResouce")
-    /* stub */
+void sQuestManagerExt::setReleaseContentResouce(u32 category, nQuest::SCHEDULE_ID shceduleId) {
+    nQuest::CYCLE_CONTENTS_CATEGORY ContentCategory = nQuest::CYCLE_CONTENTS_CATEGORY_NONE;
+    nQuest::CYCLE_CONTENTS_SUB_CATEGORY ContentSubCategory = nQuest::CYCLE_CONTENTS_SUB_CATEGORY_NONE;
+    switch (category) {
+    case nQuest::CYCLE_CONTENTS_CATEGORY_FORT_DEFENSE:
+        static_cast<cCycleQuestManagerBase*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_CYCLE_01))->getCategoryInfo(shceduleId, ContentCategory, ContentSubCategory);
+        break;
+    case nQuest::CYCLE_CONTENTS_CATEGORY_RAID_BOSS:
+        static_cast<cCycleQuestManagerBase*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_CYCLE_04))->getCategoryInfo(shceduleId, ContentCategory, ContentSubCategory);
+        break;
+    }
+    getQuestResourceMgr()->setFlagContentRelease(ContentCategory, ContentSubCategory, true);
 }
 
 void sQuestManagerExt::loadQuestResource(nQuest::QUEST_ID questId) const {
-    // Approximate from the ELF
     u32 v0_1 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v2_4;
     if (v0_1 == 0) {
@@ -3490,7 +5601,6 @@ void sQuestManagerExt::loadQuestResource(nQuest::QUEST_ID questId) const {
 }
 
 void sQuestManagerExt::loadQuestResourceRewardBox(nQuest::QUEST_ID questId) const {
-    // Approximate from the ELF
     u32 v0_1 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v2_4;
     if (v0_1 == 0) {
@@ -3516,7 +5626,6 @@ void sQuestManagerExt::loadQuestResourceRewardBox(nQuest::QUEST_ID questId) cons
 }
 
 void sQuestManagerExt::releaseRewardBox() {
-    // Approximate from the ELF
     u32 v0_1 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v3_4;
     if (v0_1 == 0) {
@@ -3553,9 +5662,34 @@ bool sQuestManagerExt::isQuestFlag(u32 flagNo) const {
     return t0;
 }
 
-__attribute__((weak)) bool sQuestManagerExt::isQuestFlag(u32 flagNo, nQuest::QUEST_ID questId) const {
-    DDON_STUB("sQuestManagerExt::isQuestFlag")
-    return {};
+bool sQuestManagerExt::isQuestFlag(u32 flagNo, nQuest::QUEST_ID questId) const {
+    if (!getQuestPartyMgr()->hasLeaderQuestInfo()) {
+        return false;
+    }
+    if (questId != nQuest::INVALID_QUEST_ID) {
+        cQuestTask* pTask = getQuestTask(questId);
+        if (pTask == nullptr) {
+            return false;
+        }
+        return pTask->isFlag(flagNo) || pTask->isFlagFsm(flagNo);
+    }
+    for (u32 i = 0; i < nQuest::QUEST_TYPE_MANAGER_NUM; i++) {
+        cQuestManagerBase* pMgr = getQuestManager(static_cast<nQuest::QUEST_TYPE>(i));
+        if (pMgr == nullptr) {
+            continue;
+        }
+        const u32 questNum = pMgr->getQuestNum();
+        for (u32 j = 0; j < questNum; j++) {
+            cQuestTask* pTask = pMgr->getQuestTask(j);
+            if (pTask == nullptr) {
+                continue;
+            }
+            if (pTask->isFlag(flagNo) || pTask->isFlagFsm(flagNo)) {
+                return true;
+            }
+        }
+    }
+    return false;
 }
 
 bool sQuestManagerExt::isMyQuestFlag(u32 flagNo) const {
@@ -3563,128 +5697,178 @@ bool sQuestManagerExt::isMyQuestFlag(u32 flagNo) const {
     return t0;
 }
 
-__attribute__((weak)) bool sQuestManagerExt::isMyQuestFlag(u32 flagNo, nQuest::QUEST_ID questId) const {
-    DDON_STUB("sQuestManagerExt::isMyQuestFlag")
-    return {};
+bool sQuestManagerExt::isMyQuestFlag(u32 flagNo, nQuest::QUEST_ID questId) const {
+    if (questId != nQuest::INVALID_QUEST_ID) {
+        cQuestTask* pTask = getQuestTask(questId);
+        if (pTask == nullptr) {
+            return false;
+        }
+        return pTask->isMyFlag(flagNo);
+    }
+    for (u32 i = 0; i < nQuest::QUEST_TYPE_MANAGER_NUM; i++) {
+        cQuestManagerBase* pMgr = getQuestManager(static_cast<nQuest::QUEST_TYPE>(i));
+        if (pMgr == nullptr) {
+            continue;
+        }
+        const u32 questNum = pMgr->getQuestNum();
+        for (u32 j = 0; j < questNum; j++) {
+            cQuestTask* pTask = pMgr->getQuestTask(j);
+            if (pTask == nullptr) {
+                continue;
+            }
+            if (pTask->isMyFlag(flagNo)) {
+                return true;
+            }
+        }
+    }
+    return false;
 }
 
-__attribute__((weak)) bool sQuestManagerExt::isQuestLayoutFlag(u32 flagNo, nQuest::QUEST_ID questId) const {
-    DDON_STUB("sQuestManagerExt::isQuestLayoutFlag")
-    return {};
+bool sQuestManagerExt::isQuestLayoutFlag(u32 flagNo, nQuest::QUEST_ID questId) const {
+    if (!getQuestPartyMgr()->hasLeaderQuestInfo()) {
+        return false;
+    }
+    if (questId != nQuest::INVALID_QUEST_ID) {
+        cQuestTask* pTask = getQuestTask(questId);
+        if (pTask == nullptr) {
+            return false;
+        }
+        return pTask->isLayoutFlag(flagNo);
+    }
+    for (u32 i = 0; i < 12; i++) {
+        cQuestManagerBase* pMgr = getQuestManager(static_cast<nQuest::QUEST_TYPE>(i));
+        if (pMgr == nullptr) {
+            continue;
+        }
+        u32 num = pMgr->getQuestNum();
+        for (u32 j = 0; j < num; j++) {
+            cQuestTask* pTask = pMgr->getQuestTask(j);
+            if (pTask != nullptr && pTask->isLayoutFlag(flagNo)) {
+                return true;
+            }
+        }
+    }
+    return false;
 }
 
 bool sQuestManagerExt::isEnableParty_Invite() {
-    // Approximate from the ELF
-    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 48)) & 2) >> 1);
+    return mReleaseContents.check(1u);
 }
 
 bool sQuestManagerExt::isEnableSetQuest() const {
-    // Approximate from the ELF
-    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 48)) & 8) >> 3);
+    return mReleaseContents.check(3u);
 }
 
 bool sQuestManagerExt::isEnableCycleQuest() {
-    // Approximate from the ELF
-    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 48)) & 16) >> 4);
+    return mReleaseContents.check(4u);
 }
 
 bool sQuestManagerExt::isEnableClan() {
-    // Approximate from the ELF
-    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 51)) & 8) >> 3);
+    return mReleaseContents.check(27u);
 }
 
 bool sQuestManagerExt::isEnableRimStone() {
-    // Approximate from the ELF
-    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 49)) & 16) >> 4);
+    return mReleaseContents.check(12u);
 }
 
 bool sQuestManagerExt::isEnableLightQuest() {
-    // Approximate from the ELF
-    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 49)) & 32) >> 5);
+    return mReleaseContents.check(13u);
 }
 
 bool sQuestManagerExt::isEnableQuickParty() {
-    // Approximate from the ELF
-    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 52)) & 4) >> 2);
+    return mReleaseContents.check(34u);
 }
 
 bool sQuestManagerExt::isEnableAreaMaster() {
-    // Approximate from the ELF
-    return static_cast<bool>(static_cast<unsigned long>(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 49)) >> 7);
+    return mReleaseContents.check(15u);
 }
 
 bool sQuestManagerExt::isEnableMenu_Option() {
-    // Approximate from the ELF
-    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 51)) & 16) >> 4);
+    return mReleaseContents.check(28u);
 }
 
 bool sQuestManagerExt::isEnableMenu_VisualEquip() {
-    // Approximate from the ELF
-    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 48)) & 64) >> 6);
+    return mReleaseContents.check(6u);
 }
 
 bool sQuestManagerExt::isEnableMenu_Pawn() {
-    // Approximate from the ELF
-    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 48)) & 4) >> 2);
+    return mReleaseContents.check(2u);
 }
 
-__attribute__((weak)) bool sQuestManagerExt::isEnableMenu_Newspaper() {
-    DDON_STUB("sQuestManagerExt::isEnableMenu_Newspaper")
-    return {};
+bool sQuestManagerExt::isEnableMenu_Newspaper() {
+    return isEnableNewspaper();
 }
 
-__attribute__((weak)) bool sQuestManagerExt::isEnableMenu_Master() {
-    DDON_STUB("sQuestManagerExt::isEnableMenu_Master")
-    return {};
+bool sQuestManagerExt::isEnableMenu_Master() {
+    if (mReleaseContents.check(8)) {
+        return true;
+    }
+    for (u32 i = 1; i < 10; i++) {
+        u32 jobMasterState = sNpcManager::getInstance()->getJobMasterState(i);
+        if (jobMasterState == 1 || jobMasterState == 5) {
+            if (sGame::getInstance()->getJobMasterInfo()->isJobMasterTalked(i) || sGame::getInstance()->getJobMasterInfo()->isJobMasterSkillTalked(i)) {
+                return true;
+            }
+        }
+    }
+    return false;
 }
 
-__attribute__((weak)) bool sQuestManagerExt::isEnableMenu_RimWarp() {
-    DDON_STUB("sQuestManagerExt::isEnableMenu_RimWarp")
-    return {};
+bool sQuestManagerExt::isEnableMenu_RimWarp() {
+    return mReleaseContents.check(9u);
 }
 
-__attribute__((weak)) bool sQuestManagerExt::isEnableMenu_Party() {
-    DDON_STUB("sQuestManagerExt::isEnableMenu_Party")
-    return {};
+bool sQuestManagerExt::isEnableMenu_Party() {
+    if (!mReleaseContents.check(1u)) {
+        return mReleaseContents.check(2u);
+    } else {
+        return true;
+    }
 }
 
 bool sQuestManagerExt::isEnableMenu_Clan() {
-    // Approximate from the ELF
-    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 51)) & 8) >> 3);
+    return mReleaseContents.check(27u);
 }
 
-__attribute__((weak)) bool sQuestManagerExt::isEnableMenu_MatchingProf() {
-    DDON_STUB("sQuestManagerExt::isEnableMenu_MatchingProf")
-    return {};
+bool sQuestManagerExt::isEnableMenu_MatchingProf() {
+    return mReleaseContents.check(1u);
 }
 
 bool sQuestManagerExt::isEnableMyRoom() {
-    // Approximate from the ELF
-    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 54)) & 2) >> 1);
+    return mReleaseContents.check(49u);
 }
 
 bool sQuestManagerExt::isChangeBgmIsland() {
-    // Approximate from the ELF
-    return static_cast<bool>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 54)) & 1);
+    return mReleaseContents.check(48u);
 }
 
 bool sQuestManagerExt::isEnablePlayPoint() {
-    // Approximate from the ELF
-    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 55)) & 2) >> 1);
+    return mReleaseContents.check(57u);
 }
 
-__attribute__((weak)) cQuestTask* sQuestManagerExt::getQuestTask(nQuest::SCHEDULE_ID scheduleId) const {
-    DDON_STUB("sQuestManagerExt::getQuestTask")
+cQuestTask* sQuestManagerExt::getQuestTask(nQuest::SCHEDULE_ID scheduleId) const {
+    for (u32 i = 0; i < nQuest::QUEST_TYPE_MANAGER_NUM; i++) {
+        cQuestManagerBase* pManager = this->getQuestManager(static_cast<nQuest::QUEST_TYPE>(i));
+        if (pManager != nullptr) {
+            cQuestTask* pTask = pManager->getQuestTask(scheduleId);
+            if (pTask != nullptr) {
+                return pTask;
+            }
+        }
+    }
     return nullptr;
 }
 
-__attribute__((weak)) cQuestTask* sQuestManagerExt::getQuestTask(nQuest::QUEST_ID questId) const {
-    DDON_STUB("sQuestManagerExt::getQuestTask")
-    return nullptr;
+cQuestTask* sQuestManagerExt::getQuestTask(nQuest::QUEST_ID questId) const {
+    cQuestManagerBase* pMgr = getQuestManager(getQuestType(questId));
+    if (pMgr == nullptr) {
+        return nullptr;
+    }
+    cQuestTask* pTask = pMgr->getQuestTask(questId);
+    return pTask;
 }
 
 bool sQuestManagerExt::isPlayMainQuest(nQuest::QUEST_ID questId) const {
-    // Approximate from the ELF
     MtObject* * p0_0 = sQuestManagerExt::getInstance()->mManagerInfo.mpArray;
     MtObject* v1_1;
     for (;;) {
@@ -3705,9 +5889,8 @@ bool sQuestManagerExt::isEnableOrder(nQuest::SCHEDULE_ID scheduleId) const {
     return t0 == nQuest::RET_DIS_ORDER_CONDITION_TYPE_NONE;
 }
 
-__attribute__((weak)) bool sQuestManagerExt::isEnableOrderMySelf(nQuest::SCHEDULE_ID scheduleId) const {
-    DDON_STUB("sQuestManagerExt::isEnableOrderMySelf")
-    return {};
+bool sQuestManagerExt::isEnableOrderMySelf(nQuest::SCHEDULE_ID scheduleId) const {
+    return getEnableOrderMySelf(scheduleId) == nQuest::RET_DIS_ORDER_CONDITION_TYPE_NONE;
 }
 
 __attribute__((weak)) nQuest::RET_DISABLE_ORDER_CONDITION_TYPE sQuestManagerExt::getEnableOrder(nQuest::SCHEDULE_ID scheduleId, bool IsLeader) const {
@@ -3720,14 +5903,28 @@ nQuest::RET_DISABLE_ORDER_CONDITION_TYPE sQuestManagerExt::getEnableOrderMySelf(
     return t0;
 }
 
-__attribute__((weak)) bool sQuestManagerExt::canProgress(nQuest::QUEST_ID questId) const {
-    DDON_STUB("sQuestManagerExt::canProgress")
-    return {};
+bool sQuestManagerExt::canProgress(nQuest::QUEST_ID questId) const {
+    cQuestTask* pTask = getQuestTask(questId);
+    if (pTask == nullptr) {
+        return false;
+    }
+    const bool isTaskCanProgress = pTask->canProgress();
+    cNetGameServer* t0 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer();
+    cPartyMemberInfo* pInfo = t0->getPartyMemberInfo(t0->getLeaderMemberIndex());
+    const bool isSessionLost = cContextInterface::isSessionLost(sContextManager::getInstance()->getContextPartyLeader());
+    return pInfo != nullptr && isTaskCanProgress && pInfo->isConnect() && !isSessionLost;
 }
 
-__attribute__((weak)) bool sQuestManagerExt::canProgress(nQuest::SCHEDULE_ID scheduleId) const {
-    DDON_STUB("sQuestManagerExt::canProgress")
-    return {};
+bool sQuestManagerExt::canProgress(nQuest::SCHEDULE_ID scheduleId) const {
+    cQuestTask* pTask = getQuestTask(scheduleId);
+    if (pTask == nullptr) {
+        return false;
+    }
+    const bool isTaskCanProgress = pTask->canProgress();
+    cNetGameServer* t0 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer();
+    cPartyMemberInfo* pInfo = t0->getPartyMemberInfo(t0->getLeaderMemberIndex());
+    const bool isSessionLost = cContextInterface::isSessionLost(sContextManager::getInstance()->getContextPartyLeader());
+    return pInfo != nullptr && isTaskCanProgress && pInfo->isConnect() && !isSessionLost;
 }
 
 __attribute__((weak)) u32 sQuestManagerExt::getOfferedChaliceNum() const {
@@ -3746,7 +5943,6 @@ __attribute__((weak)) nQuest::SCHEDULE_ID sQuestManagerExt::getScheduleIdMyMainQ
 }
 
 u32 sQuestManagerExt::getProgressMyMainQuest() const {
-    // Approximate from the ELF
     MtObject* * p0_0 = sQuestManagerExt::getInstance()->mManagerInfo.mpArray;
     MtObject* v1_1;
     for (;;) {
@@ -3798,19 +5994,32 @@ u32 sQuestManagerExt::getProgressMyMainQuest() const {
     return v7_11;
 }
 
-__attribute__((weak)) bool sQuestManagerExt::isHelper(nQuest::SCHEDULE_ID scheduleId) const {
-    DDON_STUB("sQuestManagerExt::isHelper")
-    return {};
+bool sQuestManagerExt::isHelper(nQuest::SCHEDULE_ID scheduleId) const {
+    cQuestTask* pTask = this->getQuestTask(scheduleId);
+    return pTask != nullptr ? pTask->isHelper() : false;
 }
 
-__attribute__((weak)) void sQuestManagerExt::cancelQuest(const nQuest::cGUIListData* pIndex) {
-    DDON_STUB("sQuestManagerExt::cancelQuest")
-    /* stub */
+void sQuestManagerExt::cancelQuest(const nQuest::cGUIListData* pIndex) {
+    if (pIndex == nullptr) {
+        return;
+    }
+    cQuestTask* pTask = getQuestTask(pIndex->getScheduleId());
+    if (pTask == nullptr) {
+        return;
+    }
+    pTask->requestCancel();
+    mReqCancelScheduleId = pTask->getScheduleId();
 }
 
-__attribute__((weak)) bool sQuestManagerExt::isFinishedCancelQuest() const {
-    DDON_STUB("sQuestManagerExt::isFinishedCancelQuest")
-    return {};
+bool sQuestManagerExt::isFinishedCancelQuest() const {
+    if (mReqCancelScheduleId == nQuest::INVALID_SCHEDULE_ID) {
+        return false;
+    }
+    cQuestTask* pTask = getQuestTask(mReqCancelScheduleId);
+    if (pTask == nullptr) {
+        return true;
+    }
+    return !pTask->isReqCancel();
 }
 
 __attribute__((weak)) u32 sQuestManagerExt::getBoardDataList(nQuest::GUIBoardDataArray& list) const {
@@ -3818,9 +6027,35 @@ __attribute__((weak)) u32 sQuestManagerExt::getBoardDataList(nQuest::GUIBoardDat
     return {};
 }
 
-__attribute__((weak)) u32 sQuestManagerExt::getOrderQuestListDataList(nQuest::QUEST_TYPE type, nQuest::GUIListDataArray& list) const {
-    DDON_STUB("sQuestManagerExt::getOrderQuestListDataList")
-    return {};
+u32 sQuestManagerExt::getOrderQuestListDataList(nQuest::QUEST_TYPE type, nQuest::GUIListDataArray& list) const {
+    cQuestManagerBase* pMgr = getQuestManager(type);
+    if (pMgr == nullptr || pMgr->mIsReqGetQuestList) {
+        return 0;
+    }
+    u32 indexNum = 0;
+    const u32 taskNum = pMgr->getQuestNum();
+    for (u32 i = 0; i < taskNum; ++i) {
+        const cQuestTask* pTask = pMgr->getQuestTask(i);
+        if (pTask->getQuestType() == nQuest::QUEST_TYPE_MAIN && !pTask->isMyMainQuest()) {
+            continue;
+        }
+        if (!pTask->isMyOrder()) {
+            continue;
+        }
+        if (pTask->isReqCancel()) {
+            continue;
+        }
+        if (pTask->isClearMySelf()) {
+            continue;
+        }
+        nQuest::cGUIListData* pListData = new (16u) nQuest::cGUIListData(pTask->getScheduleId());
+        if (pListData == nullptr) {
+            continue;
+        }
+        list.add(pListData);
+        ++indexNum;
+    }
+    return indexNum;
 }
 
 __attribute__((weak)) u32 sQuestManagerExt::getWaitOrderQuestListDataList(nQuest::GUIListDataArray& list) const {
@@ -3828,24 +6063,91 @@ __attribute__((weak)) u32 sQuestManagerExt::getWaitOrderQuestListDataList(nQuest
     return {};
 }
 
-__attribute__((weak)) u32 sQuestManagerExt::getWaitDeliverQuestDeliveryDataList(nQuest::QUEST_TYPE type, nQuest::GUIDeliveryDataArraay& list) const {
-    DDON_STUB("sQuestManagerExt::getWaitDeliverQuestDeliveryDataList")
-    return {};
+u32 sQuestManagerExt::getWaitDeliverQuestDeliveryDataList(nQuest::QUEST_TYPE type, nQuest::GUIDeliveryDataArraay& list) const {
+    cQuestManagerBase* pMgr = getQuestManager(type);
+    if (pMgr == nullptr || pMgr->mIsReqGetQuestList) {
+        return 0;
+    }
+    u32 indexNum = 0;
+    const u32 taskNum = pMgr->getQuestNum();
+    for (u32 i = 0; i < taskNum; ++i) {
+        const cQuestTask* pTask = pMgr->getQuestTask(i);
+        if (!pTask->isWaitDeliver() && !pTask->isPreWaitDeliver()) {
+            continue;
+        }
+        nQuest::cGUIDeliveryData* pDeloveryData = new (16u) nQuest::cGUIDeliveryData(pTask->getScheduleId(), pTask->getCurrentDeliverBlockNo());
+        if (pDeloveryData == nullptr) {
+            continue;
+        }
+        list.add(pDeloveryData);
+        ++indexNum;
+    }
+    return indexNum;
 }
 
-__attribute__((weak)) u32 sQuestManagerExt::getMoveQuestAreaMasterDataListNum(u32 areaId) const {
-    DDON_STUB("sQuestManagerExt::getMoveQuestAreaMasterDataListNum")
-    return {};
+u32 sQuestManagerExt::getMoveQuestAreaMasterDataListNum(u32 areaId) const {
+    u32 indexNum = 0;
+    cQuestManagerBase* pMgr = getQuestManager(nQuest::QUEST_TYPE_SET);
+    if (pMgr != nullptr && !pMgr->mIsReqGetQuestList) {
+        const u32 taskNum = pMgr->getQuestNum();
+        for (u32 i = 0; i < taskNum; i++) {
+            const cQuestTask* pTask = pMgr->getQuestTask(i);
+            if (pTask->getAreaId() != 0 && pTask->getAreaId() == areaId) {
+                indexNum++;
+            }
+        }
+    }
+    return indexNum;
 }
 
-__attribute__((weak)) u32 sQuestManagerExt::getMoveQuestAreaMasterDataList(u32 areaId, nQuest::GUIAreaMasterDataArray& list) const {
-    DDON_STUB("sQuestManagerExt::getMoveQuestAreaMasterDataList")
-    return {};
+u32 sQuestManagerExt::getMoveQuestAreaMasterDataList(u32 areaId, nQuest::GUIAreaMasterDataArray& list) const {
+    cQuestManagerBase* pMgr = getQuestManager(nQuest::QUEST_TYPE_SET);
+    if (pMgr == nullptr || pMgr->mIsReqGetQuestList) {
+        return 0;
+    }
+    u32 indexNum = 0;
+    const u32 taskNum = pMgr->getQuestNum();
+    for (u32 i = 0; i < taskNum; ++i) {
+        const cQuestTask* pTask = pMgr->getQuestTask(i);
+        if (pTask->getAreaId() == 0 || pTask->getAreaId() != areaId) {
+            continue;
+        }
+        nQuest::cGUIAreaMasterData* pAreaMasterData = new (16u) nQuest::cGUIAreaMasterData(pTask->getScheduleId());
+        if (pAreaMasterData == nullptr) {
+            continue;
+        }
+        list.add(pAreaMasterData);
+        ++indexNum;
+    }
+    return indexNum;
 }
 
-__attribute__((weak)) u32 sQuestManagerExt::getOrderQuestActiveDataList(nQuest::QUEST_TYPE type, nQuest::GUIActiveDataArray& list) const {
-    DDON_STUB("sQuestManagerExt::getOrderQuestActiveDataList")
-    return {};
+u32 sQuestManagerExt::getOrderQuestActiveDataList(nQuest::QUEST_TYPE type, nQuest::GUIActiveDataArray& list) const {
+    cQuestManagerBase* pMgr = getQuestManager(type);
+    if (pMgr == nullptr || pMgr->mIsReqGetQuestList) {
+        return 0;
+    }
+    u32 indexNum = 0;
+    const u32 taskNum = pMgr->getQuestNum();
+    for (u32 i = 0; i < taskNum; ++i) {
+        const cQuestTask* pTask = pMgr->getQuestTask(i);
+        if (!pTask->isOrder()) {
+            continue;
+        }
+        if (pTask->isReqCancel()) {
+            continue;
+        }
+        if (pTask->isClear()) {
+            continue;
+        }
+        nQuest::cGUIActiveData* pActiveData = new (16u) nQuest::cGUIActiveData(pTask->getScheduleId());
+        if (pActiveData == nullptr) {
+            continue;
+        }
+        list.add(pActiveData);
+        ++indexNum;
+    }
+    return indexNum;
 }
 
 __attribute__((weak)) u32 sQuestManagerExt::getLeaderOrderQuestListDataList(nQuest::QUEST_TYPE type, nQuest::GUIListDataArray& list) const {
@@ -3883,7 +6185,6 @@ __attribute__((weak)) bool sQuestManagerExt::isUpdateIndexListForOrder() const {
 }
 
 void sQuestManagerExt::requestOrderLightQuest(const nQuest::SCHEDULE_ID& scheduleId) {
-    // Approximate from the ELF
     u32 v0_0 = sQuestManagerExt::getInstance()->mManagerInfo.mLength;
     cQuestManagerBase* v2_4;
     if (v0_0 == 0) {
@@ -3908,18 +6209,15 @@ void sQuestManagerExt::requestOrderLightQuest(const nQuest::SCHEDULE_ID& schedul
     static_cast<cLightQuestManager*>(v2_4)->requestOrderQuest(scheduleId);
 }
 
-__attribute__((weak)) bool sQuestManagerExt::isFinishedOrderLightQuest() const {
-    DDON_STUB("sQuestManagerExt::isFinishedOrderLightQuest")
-    return {};
+bool sQuestManagerExt::isFinishedOrderLightQuest() const {
+    return static_cast<cLightQuestManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_LIGHT))->isFinishedQuesetOrder();
 }
 
-__attribute__((weak)) void sQuestManagerExt::requestGpCompleteLightQuest() {
-    DDON_STUB("sQuestManagerExt::requestGpCompleteLightQuest")
-    /* stub */
+void sQuestManagerExt::requestGpCompleteLightQuest() {
+    return static_cast<cLightQuestManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_LIGHT))->requestGpComplete();
 }
 
 bool sQuestManagerExt::isFinishedGpCompleteLightQuest() const {
-    // Approximate from the ELF
     MtObject* * p0_0 = sQuestManagerExt::getInstance()->mManagerInfo.mpArray;
     MtObject* v1_1;
     for (;;) {
@@ -3935,7 +6233,6 @@ bool sQuestManagerExt::isFinishedGpCompleteLightQuest() const {
 }
 
 u32 sQuestManagerExt::getGpCompleteLightQuestErrorCode() const {
-    // Approximate from the ELF
     MtObject* * p0_0 = sQuestManagerExt::getInstance()->mManagerInfo.mpArray;
     MtObject* v1_1;
     for (;;) {
@@ -3951,7 +6248,6 @@ u32 sQuestManagerExt::getGpCompleteLightQuestErrorCode() const {
 }
 
 bool sQuestManagerExt::isGpCompleteLightQuest() const {
-    // Approximate from the ELF
     MtObject* * p0_0 = sQuestManagerExt::getInstance()->mManagerInfo.mpArray;
     MtObject* v1_1;
     for (;;) {
@@ -3967,7 +6263,6 @@ bool sQuestManagerExt::isGpCompleteLightQuest() const {
 }
 
 u32 sQuestManagerExt::getNotCompleteLightQuestNum() const {
-    // Approximate from the ELF
     MtObject* * p0_0 = sQuestManagerExt::getInstance()->mManagerInfo.mpArray;
     MtObject* v1_1;
     for (;;) {
@@ -3983,7 +6278,6 @@ u32 sQuestManagerExt::getNotCompleteLightQuestNum() const {
 }
 
 u32 sQuestManagerExt::getGpCompleteLightQuestGp() const {
-    // Approximate from the ELF
     MtObject* * p0_0 = sQuestManagerExt::getInstance()->mManagerInfo.mpArray;
     MtObject* v1_1;
     for (;;) {
@@ -3998,14 +6292,20 @@ u32 sQuestManagerExt::getGpCompleteLightQuestGp() const {
     return static_cast<cLightQuestManager*>(static_cast<sQuestManagerExt::cManagerInfo*>(v1_1)->getQuestManager())->getCompleteGp();
 }
 
-__attribute__((weak)) sQuestManagerExt::QUEST_RET sQuestManagerExt::getQuestServerParam(const nQuest::SCHEDULE_ID& scheduleId) {
-    DDON_STUB("sQuestManagerExt::getQuestServerParam")
-    return {};
+sQuestManagerExt::QUEST_RET sQuestManagerExt::getQuestServerParam(const nQuest::SCHEDULE_ID& scheduleId) {
+    cQuestTask* pTask = getQuestTask(scheduleId);
+    if (pTask == nullptr) {
+        return sQuestManagerExt::RET_FAILED;
+    }
+    if (!pTask->loadOrderConditionQuest()) {
+        return sQuestManagerExt::RET_REQUEST;
+    }
+    pTask->updateOrderConditionMsg();
+    return sQuestManagerExt::RET_SUCCEEDED;
 }
 
-__attribute__((weak)) bool sQuestManagerExt::isBlankMyOrder() const {
-    DDON_STUB("sQuestManagerExt::isBlankMyOrder")
-    return {};
+bool sQuestManagerExt::isBlankMyOrder() const {
+    return getQuestOrderNowNum() < getQuestOrderMaxNum();
 }
 
 __attribute__((weak)) bool sQuestManagerExt::isBlankLeaderOrder() const {
@@ -4013,9 +6313,15 @@ __attribute__((weak)) bool sQuestManagerExt::isBlankLeaderOrder() const {
     return {};
 }
 
-__attribute__((weak)) u32 sQuestManagerExt::getQuestOrderNowNum() const {
-    DDON_STUB("sQuestManagerExt::getQuestOrderNowNum")
-    return {};
+u32 sQuestManagerExt::getQuestOrderNowNum() const {
+    static const nQuest::QUEST_TYPE checkType[] = {nQuest::QUEST_TYPE_MAIN, nQuest::QUEST_TYPE_SET, nQuest::QUEST_TYPE_LIGHT, nQuest::QUEST_TYPE_TUTORIAL, nQuest::QUEST_TYPE_TIME_LIMITED, nQuest::QUEST_TYPE_PAWN};
+    u32 questOrderNum = 0;
+    const u32 checkTypeNum = sizeof(checkType) / sizeof(checkType[0]);
+    for (u32 i = 0; i < checkTypeNum; i++) {
+        cQuestManagerBase* t0 = getQuestManager(checkType[i]);
+        questOrderNum += t0 != nullptr ? t0->getQuestOrderNum() : 0;
+    }
+    return questOrderNum;
 }
 
 u32 sQuestManagerExt::getQuestOrderMaxNum() const {
@@ -4044,9 +6350,14 @@ void sQuestManagerExt::interruptBarricade() {
     mInterruptBarricadeTimer = sMain::getInstance()->getFps() * 5.0f;
 }
 
-__attribute__((weak)) bool sQuestManagerExt::isEnableInterruptBarricade() {
-    DDON_STUB("sQuestManagerExt::isEnableInterruptBarricade")
-    return {};
+bool sQuestManagerExt::isEnableInterruptBarricade() {
+    if (sFlag::getInstance()->chkFlag_SystemFix(2)) {
+        return true;
+    }
+    if (isCycleContentsPlayNow() || static_cast<cEndContentsManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_END_CONTENTS))->isPlayNow()) {
+        return true;
+    }
+    return false;
 }
 
 __attribute__((weak)) bool sQuestManagerExt::isEnableOrderButton(nQuest::SCHEDULE_ID ScheduleId) {
@@ -4059,24 +6370,99 @@ void sQuestManagerExt::setEndContentsInfo(nQuest::QUEST_ID QuestId, bool isClear
     mEndContentsInfo.mIsClear = isClear;
 }
 
-__attribute__((weak)) bool sQuestManagerExt::getTargetEnemyGroupId(nQuest::SCHEDULE_ID scheduleId, u32& val) const {
-    DDON_STUB("sQuestManagerExt::getTargetEnemyGroupId")
-    return {};
+bool sQuestManagerExt::getTargetEnemyGroupId(nQuest::SCHEDULE_ID scheduleId, u32& val) const {
+    switch (getQuestType(scheduleId)) {
+    case nQuest::QUEST_TYPE_LIGHT: {
+        cLightQuestManager::cLightQuestInfo* pInfo = static_cast<cLightQuestManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_LIGHT))->getLightQuestInfo(scheduleId);
+        if (pInfo == nullptr) {
+            return false;
+        }
+        val = pInfo->mEnemyGroupId;
+        break;
+    }
+    case nQuest::QUEST_TYPE_PAWN: {
+        cPawnQuestManager::cPawnQuestInfo* pInfo = static_cast<cPawnQuestManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_PAWN))->getPawnQuestInfo(scheduleId);
+        if (pInfo == nullptr) {
+            return false;
+        }
+        val = pInfo->getEnemyGroupId();
+        break;
+    }
+    }
+    return true;
 }
 
-__attribute__((weak)) bool sQuestManagerExt::getTargetEnemyLevel(nQuest::SCHEDULE_ID scheduleId, u32& val) const {
-    DDON_STUB("sQuestManagerExt::getTargetEnemyLevel")
-    return {};
+bool sQuestManagerExt::getTargetEnemyLevel(nQuest::SCHEDULE_ID scheduleId, u32& val) const {
+    switch (getQuestType(scheduleId)) {
+    case nQuest::QUEST_TYPE_LIGHT: {
+        cLightQuestManager::cLightQuestInfo* pInfo = static_cast<cLightQuestManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_LIGHT))->getLightQuestInfo(scheduleId);
+        if (pInfo == nullptr) {
+            return false;
+        }
+        val = pInfo->mEnemyLevel;
+        break;
+    }
+    case nQuest::QUEST_TYPE_PAWN: {
+        cPawnQuestManager::cPawnQuestInfo* pInfo = static_cast<cPawnQuestManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_PAWN))->getPawnQuestInfo(scheduleId);
+        if (pInfo == nullptr) {
+            return false;
+        }
+        val = pInfo->getEnemyLv();
+        break;
+    }
+    }
+    return true;
 }
 
-__attribute__((weak)) bool sQuestManagerExt::getTargetItemId(nQuest::SCHEDULE_ID scheduleId, u32& val) const {
-    DDON_STUB("sQuestManagerExt::getTargetItemId")
-    return {};
+bool sQuestManagerExt::getTargetItemId(nQuest::SCHEDULE_ID scheduleId, u32& val) const {
+    switch (getQuestType(scheduleId)) {
+    case nQuest::QUEST_TYPE_LIGHT: {
+        cLightQuestManager::cLightQuestInfo* pInfo = static_cast<cLightQuestManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_LIGHT))->getLightQuestInfo(scheduleId);
+        if (pInfo == nullptr) {
+            return false;
+        }
+        val = pInfo->mItemId;
+        break;
+    }
+    case nQuest::QUEST_TYPE_PAWN: {
+        cPawnQuestManager::cPawnQuestInfo* pInfo = static_cast<cPawnQuestManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_PAWN))->getPawnQuestInfo(scheduleId);
+        if (pInfo == nullptr) {
+            return false;
+        }
+        val = pInfo->getItemId();
+        break;
+    }
+    }
+    return true;
 }
 
-__attribute__((weak)) bool sQuestManagerExt::getTargetNum(nQuest::SCHEDULE_ID scheduleId, u32& val) const {
-    DDON_STUB("sQuestManagerExt::getTargetNum")
-    return {};
+bool sQuestManagerExt::getTargetNum(nQuest::SCHEDULE_ID scheduleId, u32& val) const {
+    switch (getQuestType(scheduleId)) {
+    case nQuest::QUEST_TYPE_LIGHT: {
+        cLightQuestManager::cLightQuestInfo* pInfo = static_cast<cLightQuestManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_LIGHT))->getLightQuestInfo(scheduleId);
+        if (pInfo == nullptr) {
+            return false;
+        }
+        val = pInfo->mNum;
+        break;
+    }
+    case nQuest::QUEST_TYPE_PAWN: {
+        cPawnQuestManager::cPawnQuestInfo* pInfo = static_cast<cPawnQuestManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_PAWN))->getPawnQuestInfo(scheduleId);
+        if (pInfo == nullptr) {
+            return false;
+        }
+        switch (pInfo->getType()) {
+        case cPawnQuestManager::TYPE_BATTLE:
+            val = pInfo->getEnemyNum();
+            break;
+        case cPawnQuestManager::TYPE_DELIVER:
+            val = pInfo->getItemNum();
+            break;
+        }
+        break;
+    }
+    }
+    return true;
 }
 
 __attribute__((weak)) void sQuestManagerExt::move() {
@@ -4084,9 +6470,9 @@ __attribute__((weak)) void sQuestManagerExt::move() {
     /* stub */
 }
 
-__attribute__((weak)) bool sQuestManagerExt::isOrderQuest(nQuest::SCHEDULE_ID ScheduleId) const {
-    DDON_STUB("sQuestManagerExt::isOrderQuest")
-    return {};
+bool sQuestManagerExt::isOrderQuest(nQuest::SCHEDULE_ID ScheduleId) const {
+    cQuestTask* pTask = this->getQuestTask(ScheduleId);
+    return pTask != nullptr ? pTask->isOrder() : false;
 }
 
 bool sQuestManagerExt::isOrderQuest(nQuest::QUEST_ID QuestId) const {
@@ -4099,7 +6485,6 @@ bool sQuestManagerExt::isOrderQuest(nQuest::QUEST_ID QuestId) const {
 }
 
 bool sQuestManagerExt::isOrderMyMainQuest() const {
-    // Approximate from the ELF
     MtObject* * p0_0 = sQuestManagerExt::getInstance()->mManagerInfo.mpArray;
     MtObject* v1_1;
     for (;;) {
@@ -4148,13 +6533,12 @@ bool sQuestManagerExt::isOrderMyMainQuest() const {
     return b8_0;
 }
 
-__attribute__((weak)) bool sQuestManagerExt::isMyOrderQuest(nQuest::SCHEDULE_ID ScheduleId) const {
-    DDON_STUB("sQuestManagerExt::isMyOrderQuest")
-    return {};
+bool sQuestManagerExt::isMyOrderQuest(nQuest::SCHEDULE_ID ScheduleId) const {
+    cQuestTask* pTask = this->getQuestTask(ScheduleId);
+    return pTask != nullptr ? pTask->isMyOrder() : false;
 }
 
 bool sQuestManagerExt::isOrderPawnQuest() const {
-    // Approximate from the ELF
     MtObject* * p0_0 = sQuestManagerExt::getInstance()->mManagerInfo.mpArray;
     MtObject* v1_1;
     for (;;) {
@@ -4175,9 +6559,9 @@ bool sQuestManagerExt::isOrderPawnQuest() const {
     }
 }
 
-__attribute__((weak)) bool sQuestManagerExt::isDiscoverdQuest(nQuest::SCHEDULE_ID ScheduleId) const {
-    DDON_STUB("sQuestManagerExt::isDiscoverdQuest")
-    return {};
+bool sQuestManagerExt::isDiscoverdQuest(nQuest::SCHEDULE_ID ScheduleId) const {
+    cQuestTask* pTask = this->getQuestTask(ScheduleId);
+    return pTask != nullptr ? pTask->isDiscovery() : false;
 }
 
 bool sQuestManagerExt::isDiscoverdQuest(nQuest::QUEST_ID questId) const {
@@ -4189,14 +6573,54 @@ bool sQuestManagerExt::isDiscoverdQuest(nQuest::QUEST_ID questId) const {
     }
 }
 
-__attribute__((weak)) bool sQuestManagerExt::isEnableDeliveryLightQuest() const {
-    DDON_STUB("sQuestManagerExt::isEnableDeliveryLightQuest")
-    return {};
+bool sQuestManagerExt::isEnableDeliveryLightQuest() const {
+    cNetGameServer* t1 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer();
+    u32 leaderMemIdx = t1->getLeaderMemberIndex();
+    cPartyMemberInfo* pInfo = t1->getPartyMemberInfo(leaderMemIdx);
+    if (pInfo == nullptr) {
+        return false;
+    }
+    if (t1->isPartyMemberSessionLost(leaderMemIdx)) {
+        return false;
+    }
+    return true;
 }
 
-__attribute__((weak)) u32 sQuestManagerExt::getOnlyOneQuestTalkScheduleId(u32 NpcId) const {
-    DDON_STUB("sQuestManagerExt::getOnlyOneQuestTalkScheduleId")
-    return {};
+u32 sQuestManagerExt::getOnlyOneQuestTalkScheduleId(u32 NpcId) const {
+    u32 talkQuestScheduleId = 0;
+    for (u32 i = 0; i < nQuest::QUEST_TYPE_MANAGER_NUM; ++i) {
+        cQuestManagerBase* pMgr = getQuestManager(static_cast<nQuest::QUEST_TYPE>(i));
+        if (pMgr == nullptr) {
+            continue;
+        }
+        const u32 questNum = pMgr->getQuestNum();
+        for (u32 j = 0; j < questNum; ++j) {
+            cQuestTask* pTask = pMgr->getQuestTask(j);
+            if (pTask == nullptr || pTask->isDelete()) {
+                continue;
+            }
+            if (!pTask->isValid()) {
+                continue;
+            }
+            if (pTask->progresses()) {
+                continue;
+            }
+            nQuest::cTalkData* pTalkData = pTask->getTalkData(NpcId);
+            if (pTalkData == nullptr) {
+                continue;
+            }
+            if (pTask->getQuestType() == nQuest::QUEST_TYPE_SET) {
+                if (!sQuestManagerExt::getInstance()->isEnableSetQuest()) {
+                    continue;
+                }
+            }
+            if (talkQuestScheduleId != 0) {
+                return 0;
+            }
+            talkQuestScheduleId = pTask->getScheduleId();
+        }
+    }
+    return talkQuestScheduleId;
 }
 
 u32 sQuestManagerExt::getOnlyOneQuestTalkScheduleId(u32 NpcId, nQuest::QUEST_ID QuestId, bool IsChkQuestId) const {
@@ -4230,24 +6654,69 @@ __attribute__((weak)) bool sQuestManagerExt::isHaveEnableQuestTalk(nQuest::QUEST
     return {};
 }
 
-__attribute__((weak)) bool sQuestManagerExt::hasQuestTalk(u32 npcId) const {
-    DDON_STUB("sQuestManagerExt::hasQuestTalk")
-    return {};
+bool sQuestManagerExt::hasQuestTalk(u32 npcId) const {
+    return getHaveQuestTalkScheduleId(npcId) != nQuest::INVALID_SCHEDULE_ID;
 }
 
-__attribute__((weak)) u32 sQuestManagerExt::getHaveQuestTalkNum(nQuest::QUEST_TYPE questType, u32 npcId) const {
-    DDON_STUB("sQuestManagerExt::getHaveQuestTalkNum")
-    return {};
+u32 sQuestManagerExt::getHaveQuestTalkNum(nQuest::QUEST_TYPE questType, u32 npcId) const {
+    cQuestManagerBase* pMgr = getQuestManager(questType);
+    if (pMgr == nullptr) {
+        return 0;
+    }
+    u32 talkNum = 0;
+    const u32 questNum = pMgr->getQuestNum();
+    for (u32 i = 0; i < questNum; ++i) {
+        cQuestTask* pTask = pMgr->getQuestTask(i);
+        if (pTask == nullptr || pTask->isDelete()) {
+            continue;
+        }
+        if (!pTask->isValid()) {
+            continue;
+        }
+        if (pTask->progresses()) {
+            continue;
+        }
+        nQuest::cTalkData* pTalkData = pTask->getTalkData(npcId);
+        if (pTalkData != nullptr) {
+            ++talkNum;
+        }
+    }
+    return talkNum;
 }
 
-__attribute__((weak)) nQuest::SCHEDULE_ID sQuestManagerExt::getHaveQuestTalkScheduleId(u32 npcId) const {
-    DDON_STUB("sQuestManagerExt::getHaveQuestTalkScheduleId")
-    __builtin_unreachable();
+nQuest::SCHEDULE_ID sQuestManagerExt::getHaveQuestTalkScheduleId(u32 npcId) const {
+    for (u32 i = 0; i < 12; i++) {
+        nQuest::SCHEDULE_ID scheduleId = getHaveQuestTalkScheduleId(static_cast<nQuest::QUEST_TYPE>(i), npcId);
+        if (!(scheduleId == nQuest::INVALID_SCHEDULE_ID)) {
+            return scheduleId;
+        }
+    }
+    return nQuest::INVALID_SCHEDULE_ID;
 }
 
-__attribute__((weak)) nQuest::SCHEDULE_ID sQuestManagerExt::getHaveQuestTalkScheduleId(nQuest::QUEST_TYPE questType, u32 npcId) const {
-    DDON_STUB("sQuestManagerExt::getHaveQuestTalkScheduleId")
-    __builtin_unreachable();
+nQuest::SCHEDULE_ID sQuestManagerExt::getHaveQuestTalkScheduleId(nQuest::QUEST_TYPE questType, u32 npcId) const {
+    cQuestManagerBase* pMgr = getQuestManager(questType);
+    if (pMgr == nullptr) {
+        return nQuest::INVALID_SCHEDULE_ID;
+    }
+    const u32 questNum = pMgr->getQuestNum();
+    for (u32 i = 0; i < questNum; i++) {
+        cQuestTask* pTask = pMgr->getQuestTask(i);
+        if (pTask == nullptr || pTask->isDelete()) {
+            continue;
+        }
+        if (!pTask->isValid()) {
+            continue;
+        }
+        if (pTask->progresses()) {
+            continue;
+        }
+        nQuest::cTalkData* pTalkData = pTask->getTalkData(npcId);
+        if (pTalkData != nullptr) {
+            return pTask->getScheduleId();
+        }
+    }
+    return nQuest::INVALID_SCHEDULE_ID;
 }
 
 __attribute__((weak)) nQuest::SCHEDULE_ID sQuestManagerExt::getHaveQuestTalkConnectMarkerScheduleId(u32 npcId, nQuest::QUEST_ID npcQuestId, bool isDispElseQuestTalk) const {
@@ -4260,19 +6729,62 @@ __attribute__((weak)) void sQuestManagerExt::addQuestTalk(nQuest::QUEST_TYPE que
     /* stub */
 }
 
-__attribute__((weak)) bool sQuestManagerExt::buysHint(nQuest::SCHEDULE_ID scheduleId) {
-    DDON_STUB("sQuestManagerExt::buysHint")
-    return {};
+bool sQuestManagerExt::buysHint(nQuest::SCHEDULE_ID scheduleId) {
+    cQuestTask* pTask = getQuestTask(scheduleId);
+    if (pTask == nullptr) {
+        return false;
+    }
+    return pTask->hasHint();
 }
 
-__attribute__((weak)) nQuest::QUEST_TYPE sQuestManagerExt::getQuestType(nQuest::QUEST_ID questId) const {
-    DDON_STUB("sQuestManagerExt::getQuestType")
-    return {};
+nQuest::QUEST_TYPE sQuestManagerExt::getQuestType(nQuest::QUEST_ID questId) const {
+    if (questId == nQuest::INVALID_QUEST_ID) {
+        return nQuest::QUEST_TYPE_MANAGER_NUM;
+    }
+    switch (questId.toU32() / 10000000) {
+    case 0:
+        return nQuest::QUEST_TYPE_MAIN;
+    case 2:
+        return nQuest::QUEST_TYPE_SET;
+    case 3:
+    case 4:
+        return nQuest::QUEST_TYPE_LIGHT;
+    case 5:
+        return nQuest::QUEST_TYPE_END_CONTENTS;
+    case 6:
+        return nQuest::QUEST_TYPE_TUTORIAL;
+    case 7:
+        return nQuest::QUEST_TYPE_WORLD_SETTING;
+    case 8:
+        return nQuest::QUEST_TYPE_PAWN;
+    case 9:
+        switch ((questId.toU32() - 90000000) / 100) {
+        case 1:
+            return nQuest::QUEST_TYPE_CYCLE_01;
+        case 2:
+            return nQuest::QUEST_TYPE_CYCLE_01;
+        case 4:
+            return nQuest::QUEST_TYPE_CYCLE_04;
+        case 201:
+            return nQuest::QUEST_TYPE_CYCLE_01;
+        case 202:
+            return nQuest::QUEST_TYPE_CYCLE_04;
+        case 203:
+            return nQuest::QUEST_TYPE_CYCLE_01;
+        case 204:
+            return nQuest::QUEST_TYPE_CYCLE_04;
+        }
+        break;
+    }
+    return nQuest::QUEST_TYPE_MANAGER_NUM;
 }
 
-__attribute__((weak)) nQuest::QUEST_TYPE sQuestManagerExt::getQuestType(nQuest::SCHEDULE_ID ScheduleId) const {
-    DDON_STUB("sQuestManagerExt::getQuestType")
-    return {};
+nQuest::QUEST_TYPE sQuestManagerExt::getQuestType(nQuest::SCHEDULE_ID ScheduleId) const {
+    cQuestTask* pTask = getQuestTask(ScheduleId);
+    if (pTask != nullptr) {
+        return pTask->getQuestType();
+    }
+    return getQuestType(getQuestId(ScheduleId));
 }
 
 void sQuestManagerExt::getWaypointGoto(u32 npcId, s32& waypoint0, s32& waypoint1, s32& waypoint2) const {
@@ -4287,7 +6799,6 @@ void sQuestManagerExt::getWaypointGoto(u32 npcId, s32& waypoint0, s32& waypoint1
 }
 
 void sQuestManagerExt::setWaypointGoto(u32 npcId, s32 gotoPointNo0, s32 gotoPointNo1, s32 gotoPointNo2) {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -4311,7 +6822,6 @@ bool sQuestManagerExt::isUpdateWaypoint() const {
 }
 
 bool sQuestManagerExt::getSetQuestList() {
-    // Approximate from the ELF
     uPlayer* pPl = sPlayerManager::getInstance()->getMyPlayer();
     bool b3_3;
     if (pPl != nullptr) {
@@ -4372,7 +6882,6 @@ bool sQuestManagerExt::getSetQuestList() {
 }
 
 void sQuestManagerExt::forceGetSetQuestList() {
-    // Approximate from the ELF
     u32 v0_0 = sQuestManagerExt::getInstance()->mManagerInfo.mLength;
     cQuestManagerBase* v2_4;
     if (v0_0 == 0) {
@@ -4410,7 +6919,6 @@ const nQuest::GUINewspaperRecommededQuestInfoArray& sQuestManagerExt::getRecomme
 }
 
 u32 sQuestManagerExt::getQuestSeq(nQuest::QUEST_ID questId) const {
-    // Approximate from the ELF
     u32 v0_1 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v2_4;
     if (v0_1 == 0) {
@@ -4436,19 +6944,35 @@ u32 sQuestManagerExt::getQuestSeq(nQuest::QUEST_ID questId) const {
     return t0;
 }
 
-__attribute__((weak)) cQuestTask* sQuestManagerExt::addHelperTask(const CQuestOrderList* pOrder) {
-    DDON_STUB("sQuestManagerExt::addHelperTask")
-    return nullptr;
+cQuestTask* sQuestManagerExt::addHelperTask(const CQuestOrderList* pOrder) {
+    if (pOrder == nullptr) {
+        return nullptr;
+    }
+    nQuest::QUEST_TYPE questType = getQuestType(nQuest::QUEST_ID(pOrder->m_unQuestId));
+    cQuestManagerBase* pMgr = getQuestManager(questType);
+    if (pMgr == nullptr) {
+        return nullptr;
+    }
+    cQuestTask* pTask = nullptr;
+    pMgr->registHelperTask(*pOrder, &pTask);
+    return pTask;
 }
 
-__attribute__((weak)) cQuestTask* sQuestManagerExt::addHelperTask(const CMainQuestList* pOrder) {
-    DDON_STUB("sQuestManagerExt::addHelperTask")
-    return nullptr;
+cQuestTask* sQuestManagerExt::addHelperTask(const CMainQuestList* pOrder) {
+    if (pOrder == nullptr) {
+        return nullptr;
+    }
+    nQuest::QUEST_TYPE questType = getQuestType(nQuest::QUEST_ID(pOrder->m_Param.m_unQuestId));
+    if (questType != nQuest::QUEST_TYPE_MAIN) {
+        return nullptr;
+    }
+    cQuestTask* pTask = nullptr;
+    static_cast<cMainQuestManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_MAIN))->registHelperTask(*pOrder, &pTask);
+    return pTask;
 }
 
-__attribute__((weak)) MT_CTSTR sQuestManagerExt::getOrderConditionText(u32 ConditionType) {
-    DDON_STUB("sQuestManagerExt::getOrderConditionText")
-    return {};
+MT_CTSTR sQuestManagerExt::getOrderConditionText(u32 ConditionType) {
+    return this->getQuestResourceMgr()->getOrderCondition(ConditionType);
 }
 
 void sQuestManagerExt::requestRepairMyQuestInfo() {
@@ -4462,7 +6986,7 @@ void sQuestManagerExt::requestRepairMyQuestInfo() {
     pReq->setFromClass(static_cast<MtObject*>(this)).setCallbackFunc(static_cast<cQuestSvRequest::PCallbackFunc>(&::sQuestManagerExt::callbackRepairMyQuestInfo));
 }
 
-__attribute__((weak)) void sQuestManagerExt::setTutorialInvincible(uCharacter* pCharacter) {
+void sQuestManagerExt::setTutorialInvincible(uCharacter* pCharacter) {
     if (pCharacter == nullptr || sGame::getInstance()->getStageNo() != 0x226) {
         return;
     }
@@ -4478,19 +7002,65 @@ __attribute__((weak)) void sQuestManagerExt::setTutorialInvincible(uCharacter* p
     }
 }
 
-__attribute__((weak)) void sQuestManagerExt::endDistributionQuestCancel() {
-    DDON_STUB("sQuestManagerExt::endDistributionQuestCancel")
-    /* stub */
+void sQuestManagerExt::endDistributionQuestCancel() {
+    if (mIsReqEndDistQuestCancel) {
+        return;
+    }
+    bool hasEndDistributionQuest = false;
+    for (u32 i = 0; i < 12; i++) {
+        cQuestManagerBase* pMgr = getQuestManager(static_cast<nQuest::QUEST_TYPE>(i));
+        if (pMgr == nullptr) {
+            continue;
+        }
+        if (!pMgr->hasEndDistributionQuest()) {
+            continue;
+        }
+        pMgr->cancelQuestNotOrderEndDistribution();
+        hasEndDistributionQuest = true;
+    }
+    if (!hasEndDistributionQuest) {
+        return;
+    }
+    cQuestSvRequest* pReq = cQuestSvRequestManager::pushRequest(cQuestSvReqEndDistributionQuestCancel::DTI);
+    if (pReq != nullptr) {
+        pReq->setFromClass(this).setCallbackFunc(static_cast<cQuestSvRequest::PCallbackFunc>(&sQuestManagerExt::callbackEndDistributionQuestCancel));
+    }
+    mIsReqEndDistQuestCancel = true;
 }
 
-__attribute__((weak)) void sQuestManagerExt::resetMainQstSyncInfo() {
-    DDON_STUB("sQuestManagerExt::resetMainQstSyncInfo")
-    /* stub */
+void sQuestManagerExt::resetMainQstSyncInfo() {
+    u32 v0_0 = mManagerInfo.mLength;
+    if (v0_0 != 0) {
+        MtObject* * v0_1 = mManagerInfo.mpArray;
+        for (unsigned int i0_2 = 0;;) {
+            if (v0_1[i0_2] != nullptr) {
+                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_1[i0_2]) + 8)) == 0) {
+                    cMainQuestManager* pMgr = static_cast<cMainQuestManager*>(static_cast<sQuestManagerExt::cManagerInfo*>(v0_1[i0_2])->getQuestManager());
+                    if (pMgr != nullptr) {
+                        pMgr->mSyncDataMgr.reset();
+                        pMgr->mSyncDataMgr.clear(false);
+                    }
+                    return;
+                }
+            }
+            if ((i0_2 + 1u) < v0_0) {
+                i0_2 = i0_2 + 1u;
+            } else {
+                break;
+            }
+        }
+    }
 }
 
-__attribute__((weak)) bool sQuestManagerExt::isMainQstSyncFlag(nQuest::SCHEDULE_ID ScheduleId) {
-    DDON_STUB("sQuestManagerExt::isMainQstSyncFlag")
-    return {};
+bool sQuestManagerExt::isMainQstSyncFlag(nQuest::SCHEDULE_ID ScheduleId) {
+    cMainQuestManager* pMgr = static_cast<cMainQuestManager*>(getQuestManager(nQuest::QUEST_TYPE_MAIN));
+    if (pMgr == nullptr) {
+        return false;
+    }
+    if (!pMgr->checkSyncData(ScheduleId.toU32(), 0, 0)) {
+        return false;
+    }
+    return pMgr->isSyncFlag();
 }
 
 __attribute__((weak)) void sQuestManagerExt::reqQuestOrder(nQuest::SCHEDULE_ID ScheduleId) {
@@ -4503,9 +7073,14 @@ __attribute__((weak)) void sQuestManagerExt::cancelReqQuestOrder(nQuest::SCHEDUL
     /* stub */
 }
 
-__attribute__((weak)) bool sQuestManagerExt::isQuestOrderProgress(nQuest::SCHEDULE_ID ScheduleId) {
-    DDON_STUB("sQuestManagerExt::isQuestOrderProgress")
-    return {};
+bool sQuestManagerExt::isQuestOrderProgress(nQuest::SCHEDULE_ID ScheduleId) {
+    if (getQuestType(ScheduleId) != nQuest::QUEST_TYPE_MAIN) {
+        return true;
+    }
+    if (getEnableOrder(ScheduleId, true) != nQuest::RET_DIS_ORDER_CONDITION_TYPE_NONE) {
+        return false;
+    }
+    return isMainQstSyncFlag(ScheduleId);
 }
 
 __attribute__((weak)) bool sQuestManagerExt::isAutoPartyProgress(nQuest::SCHEDULE_ID ScheduleId) {
@@ -4513,23 +7088,106 @@ __attribute__((weak)) bool sQuestManagerExt::isAutoPartyProgress(nQuest::SCHEDUL
     return {};
 }
 
-__attribute__((weak)) void sQuestManagerExt::callbackInstanceAreaReset() {
-    DDON_STUB("sQuestManagerExt::callbackInstanceAreaReset")
-    /* stub */
+void sQuestManagerExt::callbackInstanceAreaReset() {
+    mClearedQuestInfo.deleteAll(true);
+    endDistributionQuestCancel();
+    static_cast<cSetQuestManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_SET))->getQuestList(mNowSetQuestDistId);
+    cQuestSvRequest* t0 = cQuestSvRequestManager::pushRequest(cQuestSvReqGetAreaBonusList::DTI);
+    if (t0 != nullptr) {
+        t0->setFromClass(this).setCallbackFunc(static_cast<cQuestSvRequest::PCallbackFunc>(&sQuestManagerExt::callbackGetAreaBonusList));
+    }
+    getAreaReleaseMgr()->callbackInstanceAreaReset();
+    setResetInstanceArea();
+    const u32 managerNum = mManagerInfo.length();
+    for (u32 i = 0; i < managerNum; ++i) {
+        cManagerInfo* pInfo = mManagerInfo[i];
+        if (pInfo != nullptr) {
+            cQuestManagerBase* pMgr = pInfo->getQuestManager();
+            if (pMgr != nullptr) {
+                const u32 questNum = pMgr->getQuestNum();
+                for (u32 j = 0; j < questNum; ++j) {
+                    cQuestTask* pTask = pMgr->getQuestTask(j);
+                    if (pTask != nullptr) {
+                        pTask->createTargetEnemyInfo();
+                    }
+                }
+            }
+        }
+    }
 }
 
 void sQuestManagerExt::reqSendLeaderQuestOrderConditionInfo() {
     mReqSendLeaderQuestOrderConditionInfo = true;
 }
 
-__attribute__((weak)) void sQuestManagerExt::sendLeaderQuestOrderConditionInfo() {
-    DDON_STUB("sQuestManagerExt::sendLeaderQuestOrderConditionInfo")
-    /* stub */
+void sQuestManagerExt::sendLeaderQuestOrderConditionInfo() {
+    mReqSendLeaderQuestOrderConditionInfo = false;
+    if (!static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isLeader()) {
+        return;
+    }
+    const bool isMultiPlay = static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->getGameSessionPlayerMemberNum(true) > 1;
+    if (!isMultiPlay) {
+        return;
+    }
+    cQuestSvReqSendLeaderQuestOrderConditionInfo* pOrderConditionInfo =
+        static_cast<cQuestSvReqSendLeaderQuestOrderConditionInfo*>(cQuestSvRequestManager::pushRequest(cQuestSvReqSendLeaderQuestOrderConditionInfo::DTI));
+    if (pOrderConditionInfo == nullptr) {
+        return;
+    }
+    pOrderConditionInfo->setFromClass(this);
+    nQuest::QUEST_TYPE notifyList[] = {
+        nQuest::QUEST_TYPE_MAIN,
+        nQuest::QUEST_TYPE_SET,
+        nQuest::QUEST_TYPE_CYCLE_01,
+        nQuest::QUEST_TYPE_CYCLE_04,
+        nQuest::QUEST_TYPE_END_CONTENTS,
+        nQuest::QUEST_TYPE_WORLD_SETTING,
+    };
+    const u32 notifyListNum = sizeof(notifyList) / sizeof(notifyList[0]);
+    for (u32 i = 0; i < notifyListNum; ++i) {
+        cQuestManagerBase* pMgr = getQuestManager(notifyList[i]);
+        if (pMgr == nullptr) {
+            continue;
+        }
+        const u32 questNum = pMgr->getQuestNum();
+        for (u32 j = 0; j < questNum; ++j) {
+            cQuestTask* pTask = pMgr->getQuestTask(j);
+            if (pTask == nullptr) {
+                continue;
+            }
+            CDataOrderConditionInfo* pInfo = new (16u) CDataOrderConditionInfo(pTask->getScheduleIdU32(), pTask->getEnableOrderList() == nQuest::RET_DIS_ORDER_CONDITION_TYPE_NONE);
+            if (pInfo == nullptr) {
+                continue;
+            }
+            pOrderConditionInfo->getOrderConditionInfoList().add(pInfo);
+        }
+    }
 }
 
-__attribute__((weak)) void sQuestManagerExt::resetLeaderQuestOrderConditionInfo() {
-    DDON_STUB("sQuestManagerExt::resetLeaderQuestOrderConditionInfo")
-    /* stub */
+void sQuestManagerExt::resetLeaderQuestOrderConditionInfo() {
+    nQuest::QUEST_TYPE notifyList[] = {
+        nQuest::QUEST_TYPE_MAIN,
+        nQuest::QUEST_TYPE_SET,
+        nQuest::QUEST_TYPE_CYCLE_01,
+        nQuest::QUEST_TYPE_CYCLE_04,
+        nQuest::QUEST_TYPE_END_CONTENTS,
+        nQuest::QUEST_TYPE_WORLD_SETTING,
+    };
+    const u32 notifyListNum = sizeof(notifyList) / sizeof(notifyList[0]);
+    for (u32 i = 0; i < notifyListNum; ++i) {
+        cQuestManagerBase* pMgr = getQuestManager(notifyList[i]);
+        if (pMgr == nullptr) {
+            continue;
+        }
+        const u32 questNum = pMgr->getQuestNum();
+        for (u32 j = 0; j < questNum; ++j) {
+            cQuestTask* pTask = pMgr->getQuestTask(j);
+            if (pTask == nullptr) {
+                continue;
+            }
+            pTask->resetCanProgressLeader();
+        }
+    }
 }
 
 __attribute__((weak)) void sQuestManagerExt::sendLeaderWaitOrderQuestList() {
@@ -4564,7 +7222,8 @@ bool sQuestManagerExt::isEnableOrderMainQuest() {
     if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->isNowPartyReq()) {
         return false;
     } else {
-        return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getPartyInviteJoinMemberPacket()->m_MemberMinimum.mLength == 0;
+        nUserSession::CPacket_S2C_PARTY_INVITE_JOIN_MEMBER_NTC* t0 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getPartyInviteJoinMemberPacket();
+        return t0->m_MemberMinimum.mLength == 0;
     }
 }
 
@@ -4572,12 +7231,12 @@ bool sQuestManagerExt::isEnableProgressSoloQuest() {
     if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->isNowPartyReq()) {
         return false;
     } else {
-        return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getPartyInviteJoinMemberPacket()->m_MemberMinimum.mLength == 0;
+        nUserSession::CPacket_S2C_PARTY_INVITE_JOIN_MEMBER_NTC* t0 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getPartyInviteJoinMemberPacket();
+        return t0->m_MemberMinimum.mLength == 0;
     }
 }
 
 void sQuestManagerExt::resetLoginInfo() {
-    // Approximate from the ELF
     unsigned int i0_8 = 0;
     unsigned int i1_2;
     unsigned int i2_3;
@@ -4625,9 +7284,14 @@ void sQuestManagerExt::resetLoginInfo() {
     }
 }
 
-__attribute__((weak)) bool sQuestManagerExt::isForceInBattleState() {
-    DDON_STUB("sQuestManagerExt::isForceInBattleState")
-    return {};
+bool sQuestManagerExt::isForceInBattleState() {
+    if (!sFlag::getInstance()->chkFlag_SystemFix(2)) {
+        return false;
+    }
+    if (sEventManager::getInstance()->mRno0 == 0) {
+        return true;
+    }
+    return false;
 }
 
 void sQuestManagerExt::resetEndContentsInfo() {
@@ -4636,19 +7300,38 @@ void sQuestManagerExt::resetEndContentsInfo() {
     mEndContentsInfo.mPlayTimeMillSec = 0;
 }
 
-__attribute__((weak)) void sQuestManagerExt::callbackQuestProgress(void* pPacket) {
-    DDON_STUB("sQuestManagerExt::callbackQuestProgress")
-    /* stub */
+void sQuestManagerExt::callbackQuestProgress(void* pPacket) {
+    nUserSession::CPacket_S2C_QUEST_PROGRESS_NOTICE* pNoticePacket = static_cast<nUserSession::CPacket_S2C_QUEST_PROGRESS_NOTICE*>(pPacket);
+    if (pNoticePacket != nullptr) {
+        cQuestTask* pTask = this->getQuestTask(nQuest::SCHEDULE_ID(pNoticePacket->QuestScheduleId()));
+        if (pTask != nullptr) {
+            const u32 processNum = pNoticePacket->QuestProcessStateList().length();
+            for (s32 i = 0; i < processNum; i++) {
+                pTask->addProcessState(static_cast<CDataQuestProcessState*>(pNoticePacket->QuestProcessStateList()[i]));
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void sQuestManagerExt::callbackGetSetQuestList(void* pPacket) {
-    DDON_STUB("sQuestManagerExt::callbackGetSetQuestList")
-    /* stub */
+void sQuestManagerExt::callbackGetSetQuestList(void* pPacket) {
+    if (pPacket == nullptr) {
+        return;
+    }
+    nUserSession::CPacket_S2C_GET_SET_QUEST_LIST_NOTICE* pNoticePacket = static_cast<nUserSession::CPacket_S2C_GET_SET_QUEST_LIST_NOTICE*>(pPacket);
+    static_cast<cSetQuestManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_SET))->registTask(pNoticePacket->DistributeId(), pNoticePacket->SetQuestList());
+    static_cast<cSetQuestManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_SET))->callbackGetSetQuestList(pNoticePacket->SelectCharacterId(), pNoticePacket->DistributeId());
 }
 
-__attribute__((weak)) void sQuestManagerExt::callbackQuestTimer(void* pPacket) {
-    DDON_STUB("sQuestManagerExt::callbackQuestTimer")
-    /* stub */
+void sQuestManagerExt::callbackQuestTimer(void* pPacket) {
+    if (pPacket == nullptr) {
+        return;
+    }
+    nUserSession::CPacket_S2C_QUEST_TIMER_NOTICE* pNoticePacket = static_cast<nUserSession::CPacket_S2C_QUEST_TIMER_NOTICE*>(pPacket);
+    cQuestTask* pTask = getQuestTask(nQuest::SCHEDULE_ID(pNoticePacket->QuestScheduleId()));
+    if (pTask == nullptr) {
+        return;
+    }
+    pTask->notifyQuestTimer(pNoticePacket->m_ucTimerNo);
 }
 
 __attribute__((weak)) void sQuestManagerExt::callbackQuestComplete(void* pPacket) {
@@ -4691,24 +7374,67 @@ __attribute__((weak)) void sQuestManagerExt::callbackLoadResourceListEndDistribu
     /* stub */
 }
 
-__attribute__((weak)) void sQuestManagerExt::callbackLeaderQuestProgress(void* pPacket) {
-    DDON_STUB("sQuestManagerExt::callbackLeaderQuestProgress")
-    /* stub */
+void sQuestManagerExt::callbackLeaderQuestProgress(void* pPacket) {
+    if (pPacket == nullptr) {
+        return;
+    }
+    nUserSession::CPacket_S2C_LEADER_QUEST_PROGRESS_REQUEST_NOTICE* pNoticePacket = static_cast<nUserSession::CPacket_S2C_LEADER_QUEST_PROGRESS_REQUEST_NOTICE*>(pPacket);
+    cQuestTask* pTask = getQuestTask(nQuest::SCHEDULE_ID(pNoticePacket->QuestScheduleId()));
+    if (pTask == nullptr) {
+        return;
+    }
+    if (!pTask->canProgress()) {
+        return;
+    }
+    if (!nQuest::isPartyQuest(pTask->getQuestType())) {
+        return;
+    }
+    pTask->leaderQuestProgress(pNoticePacket->m_usProcessNo, pNoticePacket->m_usBlockNo, pNoticePacket->RequestCharacterId());
 }
 
-__attribute__((weak)) void sQuestManagerExt::callbackGetMainQuestList(void* pPacket) {
-    DDON_STUB("sQuestManagerExt::callbackGetMainQuestList")
-    /* stub */
+void sQuestManagerExt::callbackGetMainQuestList(void* pPacket) {
+    if (pPacket == nullptr) {
+        return;
+    }
+    nUserSession::CPacket_S2C_GET_MAIN_QUEST_LIST_NOTICE* pNoticePacket = static_cast<nUserSession::CPacket_S2C_GET_MAIN_QUEST_LIST_NOTICE*>(pPacket);
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isLeader()) {
+        return;
+    }
+    const u32 questNum = pNoticePacket->m_MainQuestList.length();
+    for (u32 i = 0; i < questNum; i++) {
+        CMainQuestList* pNode = pNoticePacket->m_MainQuestList[i];
+        if (pNode == nullptr) {
+            continue;
+        }
+        cQuestTask* pTask = getQuestTask(nQuest::QUEST_ID(pNode->m_Param.m_unQuestId));
+        if (pTask == nullptr) {
+            pTask = addHelperTask(pNode);
+            if (pTask == nullptr) {
+                continue;
+            }
+        } else {
+            if (!pTask->isHelper()) {
+                pTask->setHelper(true);
+            }
+            pTask->setTaskParamForParty(pNode->m_Param, pNode->m_Param.m_QuestProcessStateList);
+        }
+        pTask->setLeaderQuest(true);
+        pTask->updateState();
+    }
 }
 
-__attribute__((weak)) void sQuestManagerExt::callbackStopTimer(void* pPacket) {
-    DDON_STUB("sQuestManagerExt::callbackStopTimer")
-    /* stub */
+void sQuestManagerExt::callbackStopTimer(void* pPacket) {
+    if (pPacket != nullptr) {
+        mpCycleContentsTimer->stopTimer();
+    }
 }
 
-__attribute__((weak)) void sQuestManagerExt::callbackRestartTimer(void* pPacket) {
-    DDON_STUB("sQuestManagerExt::callbackRestartTimer")
-    /* stub */
+void sQuestManagerExt::callbackRestartTimer(void* pPacket) {
+    if (pPacket == nullptr) {
+        return;
+    }
+    nUserSession::CPacket_S2C_PLAY_RESTART_TIMER_NOTICE* pNoticePacket = static_cast<nUserSession::CPacket_S2C_PLAY_RESTART_TIMER_NOTICE*>(pPacket);
+    mpCycleContentsTimer->restartTimer(pNoticePacket->PlayEndDateTime());
 }
 
 __attribute__((weak)) void sQuestManagerExt::callbackEndContentsPlayEnd(void* pPacket) {
@@ -4726,14 +7452,24 @@ __attribute__((weak)) void sQuestManagerExt::callbackQuestCancel(void* pPacket) 
     /* stub */
 }
 
-__attribute__((weak)) void sQuestManagerExt::callbackQuestOrder(void* pPacket) {
-    DDON_STUB("sQuestManagerExt::callbackQuestOrder")
-    /* stub */
+void sQuestManagerExt::callbackQuestOrder(void* pPacket) {
+    if (pPacket == nullptr) {
+        return;
+    }
+    nUserSession::CPacket_S2C_QUEST_ORDER_NOTICE* pNoticePacket = static_cast<nUserSession::CPacket_S2C_QUEST_ORDER_NOTICE*>(pPacket);
+    getQuestPartyMgr()->addLeaderOrderedQuest(nQuest::QUEST_ID(pNoticePacket->QuestId()), nQuest::SCHEDULE_ID(pNoticePacket->QuestScheduleId()), true);
 }
 
-__attribute__((weak)) void sQuestManagerExt::callbackQuestEnable(void* pPacket) {
-    DDON_STUB("sQuestManagerExt::callbackQuestEnable")
-    /* stub */
+void sQuestManagerExt::callbackQuestEnable(void* pPacket) {
+    if (pPacket == nullptr) {
+        return;
+    }
+    nUserSession::CPacket_S2C_QUEST_ENABLE_NOTICE* pNoticePacket = static_cast<nUserSession::CPacket_S2C_QUEST_ENABLE_NOTICE*>(pPacket);
+    cQuestTask* pTask = getQuestTask(nQuest::SCHEDULE_ID(pNoticePacket->QuestScheduleId()));
+    if (pTask == nullptr) {
+        return;
+    }
+    pTask->setIsDistEnable(pNoticePacket->m_bIsEnable);
 }
 
 __attribute__((weak)) void sQuestManagerExt::callbackCycleContentsEnable(void* pPacket) {
@@ -4746,14 +7482,14 @@ __attribute__((weak)) void sQuestManagerExt::callbackJoinLobbyQuestInfo(void* pP
     /* stub */
 }
 
-__attribute__((weak)) void sQuestManagerExt::callbackRemainingTime30Sec() {
-    DDON_STUB("sQuestManagerExt::callbackRemainingTime30Sec")
-    /* stub */
+void sQuestManagerExt::callbackRemainingTime30Sec() {
+    sChat* t0 = sChat::getInstance();
+    t0->addMessage(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgSystemLog(), 166u), 20, static_cast<MT_CTSTR>(nullptr), true, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0, 0, 0u, 0u, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0);
 }
 
-__attribute__((weak)) void sQuestManagerExt::callbackRemainingTime60Sec() {
-    DDON_STUB("sQuestManagerExt::callbackRemainingTime60Sec")
-    /* stub */
+void sQuestManagerExt::callbackRemainingTime60Sec() {
+    sChat* t0 = sChat::getInstance();
+    t0->addMessage(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgSystemLog(), 165u), 20, static_cast<MT_CTSTR>(nullptr), true, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0, 0, 0u, 0u, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0);
 }
 
 void sQuestManagerExt::callbackEntryParty(cQuestEventArg* pArg) {
@@ -4782,19 +7518,64 @@ __attribute__((weak)) void sQuestManagerExt::callbackSendLeaderWaitOrderQuestLis
     /* stub */
 }
 
-__attribute__((weak)) void sQuestManagerExt::callbackGetAreaBonusList(u32 errorCode) {
-    DDON_STUB("sQuestManagerExt::callbackGetAreaBonusList")
-    /* stub */
+void sQuestManagerExt::callbackGetAreaBonusList(u32 errorCode) {
+    if (errorCode != 0) {
+        return;
+    }
+    for (u32 i = 0; i < 17; i++) {
+        mAreaBonusList[i].mMaxRate = 100;
+    }
+    const u32 num = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getAreaBonusListPacket()->m_AreaBonusList.length();
+    for (u32 i = 0; i < num; i++) {
+        CDataAreaBonus* pAreaBonus = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getAreaBonusListPacket()->m_AreaBonusList[i];
+        if (pAreaBonus != nullptr) {
+            for (u32 j = 0; j < 17; j++) {
+                if (mAreaBonusList[j].mAreaId == pAreaBonus->m_unAreaId) {
+                    u16 rate = pAreaBonus->m_usGoldRatio;
+                    rate = pAreaBonus->m_usExpRatio >= rate ? pAreaBonus->m_usExpRatio : rate;
+                    rate = rate < pAreaBonus->m_usRimRatio ? pAreaBonus->m_usRimRatio : rate;
+                    rate = rate < pAreaBonus->m_usAreaPointRatio ? pAreaBonus->m_usAreaPointRatio : rate;
+                    mAreaBonusList[j].mMaxRate = rate;
+                }
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void sQuestManagerExt::callbackSetQuestUnreleasedArea(void* pPacket) {
-    DDON_STUB("sQuestManagerExt::callbackSetQuestUnreleasedArea")
-    /* stub */
+void sQuestManagerExt::callbackSetQuestUnreleasedArea(void* pPacket) {
+    if (pPacket == nullptr) {
+        return;
+    }
+    nUserSession::CPacket_S2C_SET_QUEST_UNRELEASED_AREA_NOTICE* pNoticePacket = static_cast<nUserSession::CPacket_S2C_SET_QUEST_UNRELEASED_AREA_NOTICE*>(pPacket);
+    mWQUnreleasedAreaList.deleteAll(true);
+    const u32 areaNum = pNoticePacket->m_AreaIdList.length();
+    for (u32 i = 0; i < areaNum; i++) {
+        const u32 areaId = pNoticePacket->m_AreaIdList[i]->m_unvalue;
+        mWQUnreleasedAreaList.add(new (16) cUnreleasedArea(areaId));
+    }
+    pNoticePacket->m_AreaIdList.deleteAll(true);
 }
 
-__attribute__((weak)) void sQuestManagerExt::callbackReleaseSetQuestArea(void* pPacket) {
-    DDON_STUB("sQuestManagerExt::callbackReleaseSetQuestArea")
-    /* stub */
+void sQuestManagerExt::callbackReleaseSetQuestArea(void* pPacket) {
+    if (pPacket == nullptr) {
+        return;
+    }
+    nUserSession::CPacket_S2C_RELEASE_SET_QUEST_AREA_NOTICE* pNoticePacket = static_cast<nUserSession::CPacket_S2C_RELEASE_SET_QUEST_AREA_NOTICE*>(pPacket);
+    const u32 areaNum = pNoticePacket->m_AreaIdList.length();
+    for (u32 i = 0; i < areaNum; i++) {
+        const u32 areaId = pNoticePacket->m_AreaIdList[i]->m_unvalue;
+        const u32 cacheNum = mWQUnreleasedAreaList.length();
+        for (u32 j = 0; j < cacheNum; j++) {
+            cUnreleasedArea* pUnreleasedArea = mWQUnreleasedAreaList[j];
+            const u32 cacheAreaId = pUnreleasedArea->mAreaId;
+            if (cacheAreaId != areaId) {
+                continue;
+            }
+            mWQUnreleasedAreaList.erase(pUnreleasedArea);
+            delete pUnreleasedArea;
+            break;
+        }
+    }
 }
 
 __attribute__((weak)) void sQuestManagerExt::setNewspaperQuestInfo(nQuest::cGUINewspaperSetQuestInfo* pInfo, CSetQuestInfoList* pSvInfo) {
@@ -4802,14 +7583,32 @@ __attribute__((weak)) void sQuestManagerExt::setNewspaperQuestInfo(nQuest::cGUIN
     /* stub */
 }
 
-__attribute__((weak)) bool sQuestManagerExt::isOrderUIDecide(nQuest::SCHEDULE_ID ScheduleId) const {
-    DDON_STUB("sQuestManagerExt::isOrderUIDecide")
-    return {};
+bool sQuestManagerExt::isOrderUIDecide(nQuest::SCHEDULE_ID ScheduleId) const {
+    if (mOrderUIScheduleId != ScheduleId) {
+        return false;
+    }
+    return mIsOrderUIDecide;
 }
 
-__attribute__((weak)) bool sQuestManagerExt::setOrderUI(nQuest::SCHEDULE_ID scheduleId, u32 npcId) {
-    DDON_STUB("sQuestManagerExt::setOrderUI")
-    return {};
+bool sQuestManagerExt::setOrderUI(nQuest::SCHEDULE_ID scheduleId, u32 npcId) {
+    cQuestTask* pTask = sQuestManagerExt::getInstance()->getQuestTask(scheduleId);
+    if (pTask == nullptr) {
+        return false;
+    }
+    if (pTask->progresses()) {
+        return false;
+    }
+    nQuest::cTalkData* pTalkData = pTask->getTalkData(npcId);
+    if (pTalkData == nullptr) {
+        return false;
+    }
+    if (!pTalkData->mIsDispOrderUI) {
+        return false;
+    }
+    static_cast<sGUIExt*>(sGUI::getInstance())->createQuestInfo(sGUIExt::NPC_QUEST_INFO_POS, &scheduleId);
+    mIsOrderUIDecide = false;
+    mOrderUIScheduleId = scheduleId;
+    return true;
 }
 
 sQuestManagerExt::QUEST_UI_RESULT sQuestManagerExt::moveOrderUI() {
@@ -4848,9 +7647,33 @@ __attribute__((weak)) void sQuestManagerExt::callbackGetRecommendedQuestInfoList
     /* stub */
 }
 
-__attribute__((weak)) void sQuestManagerExt::callbackGetSetQuestOpenDateList() {
-    DDON_STUB("sQuestManagerExt::callbackGetSetQuestOpenDateList")
-    /* stub */
+void sQuestManagerExt::callbackGetSetQuestOpenDateList() {
+    mSetQuestOpenDateInfoList.deleteAll(true);
+    const u32 openDateNum = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGetSetQuestOpenDateListPacket()->m_SetQuestOpenDateList.length();
+    for (u32 i = 0; i < openDateNum; i++) {
+        CDataSetQuestOpenDate* pOpenDate = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGetSetQuestOpenDateListPacket()->m_SetQuestOpenDateList[i];
+        nQuest::cGUINewspaperSetQuestOpenDateInfo* pInfo = new (16u) nQuest::cGUINewspaperSetQuestOpenDateInfo;
+        if (pInfo != nullptr) {
+            mSetQuestOpenDateInfoList.add(pInfo);
+            pInfo->mScheduleId = nQuest::SCHEDULE_ID(pOpenDate->m_SetQuestInfo.m_unQuestScheduleId);
+            pInfo->mQuestId = nQuest::QUEST_ID(pOpenDate->m_SetQuestInfo.m_unQuestId);
+            pInfo->mAreaId = pOpenDate->m_unAreaId;
+            pInfo->mEndDistributionDate = pOpenDate->m_SetQuestInfo.m_ullEndDistributionDate;
+            pInfo->mEndDistributionDate.getDay();
+            pInfo->mBaseLevel = pOpenDate->m_SetQuestInfo.m_unBaseLevel;
+            pInfo->mQuestThumbnailResourceId = pOpenDate->m_SetQuestInfo.m_unImageId != 0 ? pOpenDate->m_SetQuestInfo.m_unImageId : pInfo->mQuestId % 12 + 1;
+            pInfo->mDiscoverBonusItemId = pOpenDate->m_SetQuestInfo.m_unDiscoverRewardItemId;
+            pInfo->mDiscoverBonusGold = pOpenDate->m_SetQuestInfo.m_unDiscoverRewardBonusGold;
+            pInfo->mDiscoverBonusRim = pOpenDate->m_SetQuestInfo.m_unDiscoverRewardBonusRim;
+            pInfo->mDiscoverBonusExp = pOpenDate->m_SetQuestInfo.m_unDiscoverRewardBonusExp;
+            pInfo->mOpenDate = pOpenDate->m_ullOpenDate;
+            pInfo->mOpenDate.getDay();
+            loadQuestResource(pInfo->mQuestId);
+            pInfo->mSelectReward[1] = 8929;
+            pInfo->mFixReward[0] = 8929;
+            pInfo->mRandomRewardNum = 2;
+        }
+    }
 }
 
 __attribute__((weak)) void sQuestManagerExt::callbackGetCycleContentsNewsList() {
@@ -4873,14 +7696,38 @@ __attribute__((weak)) void sQuestManagerExt::callbackGetCycleContentsBorderRewar
     /* stub */
 }
 
-__attribute__((weak)) void sQuestManagerExt::callbackGetQuestPartyBonusList() {
-    DDON_STUB("sQuestManagerExt::callbackGetQuestPartyBonusList")
-    /* stub */
+void sQuestManagerExt::callbackGetQuestPartyBonusList() {
+    mPartyBonusInfoList.deleteAll(true);
+    mPartyBonusNextReloadTime = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getQuestPartyBonusListPacket()->NextReloadTime();
+    mPartyBonusNextReloadTime.getDay();
+    MtTypedArray<CDataQuestPartyBonusInfo>& list = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getQuestPartyBonusListPacket()->m_QuestPartyBonusInfoList;
+    const u32 num = list.length();
+    for (u32 i = 0; i < num; i++) {
+        CDataQuestPartyBonusInfo* pInfo = list[i];
+        if (pInfo != nullptr) {
+            nQuest::cPartyBonusInfo* pGUIInfo = new (16u) nQuest::cPartyBonusInfo(nQuest::QUEST_ID(pInfo->m_unQuestId), nQuest::SCHEDULE_ID(pInfo->m_unQuestScheduleId), pInfo->m_usGoldRatio, pInfo->m_usExpRatio, pInfo->m_usRimRatio, pInfo->m_usAreaPointRatio, pInfo->m_unDorb, pInfo->m_bIsReceived);
+            if (pGUIInfo != nullptr) {
+                mPartyBonusInfoList.add(pGUIInfo);
+            }
+        }
+    }
+    mHasUpdatedPartyBonus = true;
 }
 
-__attribute__((weak)) void sQuestManagerExt::callbackGetRankingBoardListByScheduleId() {
-    DDON_STUB("sQuestManagerExt::callbackGetRankingBoardListByScheduleId")
-    /* stub */
+void sQuestManagerExt::callbackGetRankingBoardListByScheduleId() {
+    mCycleContentsRankingList.deleteAll(true);
+    const MtTypedArray<CDataRankingData>& list = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getRankingDataRankByQuestScheduleIdPacket()->m_RankingData;
+    const u32 nodeNum = list.length();
+    for (u32 i = 0; i < nodeNum; i++) {
+        CDataRankingData* pRankingData = list[i];
+        nQuest::cCycleContentsRankingInfo* pInfo = nQuest::cCycleContentsRankingInfo::newInstance(pRankingData->m_unRank, pRankingData->m_llScore,
+            pRankingData->m_CommunityCharacterBaseInfo.m_CharacterName.m_wstrFirstName,
+            pRankingData->m_CommunityCharacterBaseInfo.m_CharacterName.m_wstrLastName,
+            pRankingData->m_CommunityCharacterBaseInfo.m_wstrClanName);
+        if (pInfo != nullptr) {
+            mCycleContentsRankingList.add(pInfo);
+        }
+    }
 }
 
 __attribute__((weak)) bool sQuestManagerExt::canRequestOrderWaitOrderQuest(const nQuest::SCHEDULE_ID& scheduleId) {
@@ -4888,19 +7735,32 @@ __attribute__((weak)) bool sQuestManagerExt::canRequestOrderWaitOrderQuest(const
     return {};
 }
 
-__attribute__((weak)) bool sQuestManagerExt::requestOrderWaitOrderQuest(const nQuest::SCHEDULE_ID& scheduleId) {
-    DDON_STUB("sQuestManagerExt::requestOrderWaitOrderQuest")
-    return {};
+bool sQuestManagerExt::requestOrderWaitOrderQuest(const nQuest::SCHEDULE_ID& scheduleId) {
+    if (!canRequestOrderWaitOrderQuest(scheduleId)) {
+        return false;
+    }
+    cQuestTask* pTask = getQuestTask(scheduleId);
+    if (pTask == nullptr) {
+        return false;
+    }
+    pTask->orderWaitOrder();
+    mReqOrderWaitOrderScheduleId = scheduleId;
+    return true;
 }
 
-__attribute__((weak)) bool sQuestManagerExt::isWaitOrderQuest(const nQuest::SCHEDULE_ID& scheduleId) {
-    DDON_STUB("sQuestManagerExt::isWaitOrderQuest")
-    return {};
+bool sQuestManagerExt::isWaitOrderQuest(const nQuest::SCHEDULE_ID& scheduleId) {
+    for (u32 i = 0; i < 5; i++) {
+        if (mWaitOrderScheduleId[i] != scheduleId) {
+            continue;
+        }
+        return true;
+    }
+    return false;
 }
 
-__attribute__((weak)) bool sQuestManagerExt::isFinishedOrderWaitOrder() const {
-    DDON_STUB("sQuestManagerExt::isFinishedOrderWaitOrder")
-    return {};
+bool sQuestManagerExt::isFinishedOrderWaitOrder() const {
+    cQuestTask* pTask = this->getQuestTask(mReqOrderWaitOrderScheduleId);
+    return pTask != nullptr ? pTask->isOrder() || pTask->isFinishedOrderWaitOrder() : false;
 }
 
 __attribute__((weak)) void sQuestManagerExt::addWaitOrder(nQuest::SCHEDULE_ID scheduleId) {
@@ -4908,13 +7768,25 @@ __attribute__((weak)) void sQuestManagerExt::addWaitOrder(nQuest::SCHEDULE_ID sc
     /* stub */
 }
 
-__attribute__((weak)) void sQuestManagerExt::removeWaitOrder(nQuest::SCHEDULE_ID scheduleId) {
-    DDON_STUB("sQuestManagerExt::removeWaitOrder")
-    /* stub */
+void sQuestManagerExt::removeWaitOrder(nQuest::SCHEDULE_ID scheduleId) {
+    u32 targetIdx = 5;
+    for (u32 i = 0; i < 5; i++) {
+        if (mWaitOrderScheduleId[i] != scheduleId) {
+            continue;
+        }
+        targetIdx = i;
+        break;
+    }
+    if (targetIdx == 5) {
+        return;
+    }
+    for (u32 i = targetIdx; i < 4; i++) {
+        mWaitOrderScheduleId[i] = mWaitOrderScheduleId[i + 1];
+    }
+    mWaitOrderScheduleId[4] = nQuest::INVALID_SCHEDULE_ID;
 }
 
 u32 sQuestManagerExt::getAreaReleaseByRankUp(u32 index) const {
-    // Approximate from the ELF
     u32 v0_3 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v3_3;
     if (v0_3 == 0) {
@@ -4939,13 +7811,11 @@ u32 sQuestManagerExt::getAreaReleaseByRankUp(u32 index) const {
     return static_cast<cAreaReleaseManager*>(v3_3)->getAreaReleaseByRankUp(index);
 }
 
-__attribute__((weak)) void sQuestManagerExt::setAreaReleaseByRankUp(u32 data) {
-    DDON_STUB("sQuestManagerExt::setAreaReleaseByRankUp")
-    /* stub */
+void sQuestManagerExt::setAreaReleaseByRankUp(u32 data) {
+    this->getAreaReleaseMgr()->setAreaReleaseByRankUp(static_cast<u16>(data));
 }
 
 u32 sQuestManagerExt::getAreaReleaseNumByRankUp() const {
-    // Approximate from the ELF
     MtObject* * p0_0 = mFunctionInfo.mpArray;
     MtObject* v1_1;
     for (;;) {
@@ -4960,13 +7830,11 @@ u32 sQuestManagerExt::getAreaReleaseNumByRankUp() const {
     return static_cast<cAreaReleaseManager*>(static_cast<sQuestManagerExt::cFunctionInfo*>(v1_1)->getFunctionManager())->getAreaReleaseNumByRankUp();
 }
 
-__attribute__((weak)) void sQuestManagerExt::setAreaRelease(u16 id) {
-    DDON_STUB("sQuestManagerExt::setAreaRelease")
-    /* stub */
+void sQuestManagerExt::setAreaRelease(u16 id) {
+    this->getAreaReleaseMgr()->setAreaRelease(id);
 }
 
 void sQuestManagerExt::setAreaId(u32 areaId) {
-    // Approximate from the ELF
     MtObject* * p0_0 = mFunctionInfo.mpArray;
     MtObject* v1_1;
     for (;;) {
@@ -4982,7 +7850,6 @@ void sQuestManagerExt::setAreaId(u32 areaId) {
 }
 
 u32 sQuestManagerExt::getAreaId() const {
-    // Approximate from the ELF
     MtObject* * p0_0 = mFunctionInfo.mpArray;
     MtObject* v1_1;
     for (;;) {
@@ -4997,9 +7864,8 @@ u32 sQuestManagerExt::getAreaId() const {
     return static_cast<cAreaReleaseManager*>(static_cast<sQuestManagerExt::cFunctionInfo*>(v1_1)->getFunctionManager())->getAreaId();
 }
 
-__attribute__((weak)) bool sQuestManagerExt::isAreaRelease(u16 id) {
-    DDON_STUB("sQuestManagerExt::isAreaRelease")
-    return {};
+bool sQuestManagerExt::isAreaRelease(u16 id) {
+    return this->getAreaReleaseMgr()->isAreaRelease(id);
 }
 
 u32 sQuestManagerExt::getAreaMasterRank(u32 areaNo) const {
@@ -5016,43 +7882,35 @@ void sQuestManagerExt::setAreaMasterRank(u32 areaNo, u32 rank) {
     }
 }
 
-__attribute__((weak)) bool sQuestManagerExt::reqGetAreaReleaseInfo() {
-    DDON_STUB("sQuestManagerExt::reqGetAreaReleaseInfo")
-    return {};
+bool sQuestManagerExt::reqGetAreaReleaseInfo() {
+    return this->getAreaReleaseMgr()->reqGetAreaReleaseInfo();
 }
 
-__attribute__((weak)) bool sQuestManagerExt::getAreaReleaseInfo() {
-    DDON_STUB("sQuestManagerExt::getAreaReleaseInfo")
-    return {};
+bool sQuestManagerExt::getAreaReleaseInfo() {
+    return this->getAreaReleaseMgr()->getAreaReleaseInfo();
 }
 
-__attribute__((weak)) void sQuestManagerExt::resetAreaRelease() {
-    DDON_STUB("sQuestManagerExt::resetAreaRelease")
-    /* stub */
+void sQuestManagerExt::resetAreaRelease() {
+    this->getAreaReleaseMgr()->resetAreaRelease();
 }
 
-__attribute__((weak)) void sQuestManagerExt::resetAreaReleaseByRankUp() {
-    DDON_STUB("sQuestManagerExt::resetAreaReleaseByRankUp")
-    /* stub */
+void sQuestManagerExt::resetAreaReleaseByRankUp() {
+    this->getAreaReleaseMgr()->resetAreaReleaseByRankUp();
 }
 
-__attribute__((weak)) void sQuestManagerExt::resetReleaseInfoRequest() {
-    DDON_STUB("sQuestManagerExt::resetReleaseInfoRequest")
-    /* stub */
+void sQuestManagerExt::resetReleaseInfoRequest() {
+    this->getAreaReleaseMgr()->resetReleaseInfoRequest();
 }
 
-__attribute__((weak)) void sQuestManagerExt::disableReleaseInfoRequest() {
-    DDON_STUB("sQuestManagerExt::disableReleaseInfoRequest")
-    /* stub */
+void sQuestManagerExt::disableReleaseInfoRequest() {
+    this->getAreaReleaseMgr()->disableReleaseInfoRequest();
 }
 
-__attribute__((weak)) bool sQuestManagerExt::isEnableReleaseInfoSendMsg() {
-    DDON_STUB("sQuestManagerExt::isEnableReleaseInfoSendMsg")
-    return {};
+bool sQuestManagerExt::isEnableReleaseInfoSendMsg() {
+    return this->getAreaReleaseMgr()->isEnableSendMsg();
 }
 
 void sQuestManagerExt::csLock() {
-    // Approximate from the ELF
     if (!(mThreadSafe || (cSystem::mJobSafe))) {
         return;
     }
@@ -5062,7 +7920,6 @@ void sQuestManagerExt::csLock() {
 }
 
 void sQuestManagerExt::csUnlock() {
-    // Approximate from the ELF
     if (!(mThreadSafe || (cSystem::mJobSafe))) {
         return;
     }
@@ -5077,34 +7934,52 @@ bool sQuestManagerExt::isLeaderReturn() const {
     return mIsLeaderLost && (mIsLeaderLost != t0);
 }
 
-__attribute__((weak)) void sQuestManagerExt::addLeaderOrderedQuest(nQuest::QUEST_ID questId, nQuest::SCHEDULE_ID scheduleId, bool hasOrdered) {
-    DDON_STUB("sQuestManagerExt::addLeaderOrderedQuest")
-    /* stub */
+void sQuestManagerExt::addLeaderOrderedQuest(nQuest::QUEST_ID questId, nQuest::SCHEDULE_ID scheduleId, bool hasOrdered) {
+    if (!static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isLeader()) {
+        if (nQuest::isPartyQuest(getQuestType(questId))) {
+            getQuestPartyMgr()->addLeaderOrderedQuest(questId, scheduleId, hasOrdered);
+        }
+    }
 }
 
-__attribute__((weak)) bool sQuestManagerExt::isPartyBonusOrb() const {
-    DDON_STUB("sQuestManagerExt::isPartyBonusOrb")
-    return {};
+bool sQuestManagerExt::isPartyBonusOrb() const {
+    return getPartyBonusOrbNum() != 0;
 }
 
-__attribute__((weak)) const nQuest::cPartyBonusInfo* sQuestManagerExt::getQuestPartyBonusInfo(nQuest::SCHEDULE_ID scheduleId) const {
-    DDON_STUB("sQuestManagerExt::getQuestPartyBonusInfo")
+const nQuest::cPartyBonusInfo* sQuestManagerExt::getQuestPartyBonusInfo(nQuest::SCHEDULE_ID scheduleId) const {
+    u32 num = mPartyBonusInfoList.length();
+    for (u32 i = 0; i < num; i++) {
+        const nQuest::cPartyBonusInfo* pInfo = mPartyBonusInfoList[i];
+        if (pInfo != nullptr && !(pInfo->getScheduleId() != scheduleId)) {
+            return pInfo;
+        }
+    }
     return nullptr;
 }
 
-__attribute__((weak)) void sQuestManagerExt::recievePartyBonus(nQuest::SCHEDULE_ID scheduleId) {
-    DDON_STUB("sQuestManagerExt::recievePartyBonus")
-    /* stub */
+void sQuestManagerExt::recievePartyBonus(nQuest::SCHEDULE_ID scheduleId) {
+    const u32 num = mPartyBonusInfoList.length();
+    for (u32 i = 0; i < num; i++) {
+        nQuest::cPartyBonusInfo* pInfo = mPartyBonusInfoList[i];
+        if (pInfo == nullptr) {
+            continue;
+        }
+        if (pInfo->getScheduleId() != scheduleId) {
+            continue;
+        }
+        pInfo->receive();
+        break;
+    }
 }
 
 bool sQuestManagerExt::isFavoriteWarpPoint(u32 warpPointId) const {
-    // Approximate from the ELF
     const u32 num = mFavoriteWarpPointList.mLength;
     if (num != 0) {
         MtObject* * v0_4 = mFavoriteWarpPointList.mpArray;
         for (u32 i = 0;;) {
-            if (v0_4[i] != nullptr) {
-                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_4[i]) + 12)) == warpPointId) {
+            CDataFavoriteWarpPoint* pFav = static_cast<CDataFavoriteWarpPoint*>(v0_4[i]);
+            if (pFav != nullptr) {
+                if (pFav->m_ulWarpPointID == warpPointId) {
                     return true;
                 }
             }
@@ -5118,18 +7993,36 @@ bool sQuestManagerExt::isFavoriteWarpPoint(u32 warpPointId) const {
     return false;
 }
 
-__attribute__((weak)) void sQuestManagerExt::callbackGetFavoriteWarpPointList(const MtTypedArray<CDataFavoriteWarpPoint>& list) {
-    DDON_STUB("sQuestManagerExt::callbackGetFavoriteWarpPointList")
-    /* stub */
+void sQuestManagerExt::callbackGetFavoriteWarpPointList(const MtTypedArray<CDataFavoriteWarpPoint>& list) {
+    mFavoriteWarpPointList.deleteAll(true);
+    const u32 num = list.length();
+    for (u32 i = 0; i < num; ++i) {
+        const CDataFavoriteWarpPoint* pSrc = list[i];
+        if (pSrc != nullptr) {
+            CDataFavoriteWarpPoint* pDest = new (16u) CDataFavoriteWarpPoint(pSrc->m_ulSlotNo, pSrc->m_ulWarpPointID, 0u);
+            if (pDest != nullptr) {
+                mFavoriteWarpPointList.add(pDest);
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void sQuestManagerExt::callbackRegisterFavoriteWarp(u32 slotNo, u32 warpPointId) {
-    DDON_STUB("sQuestManagerExt::callbackRegisterFavoriteWarp")
-    /* stub */
+void sQuestManagerExt::callbackRegisterFavoriteWarp(u32 slotNo, u32 warpPointId) {
+    const u32 num = mFavoriteWarpPointList.length();
+    for (u32 i = 0; i < num; i++) {
+        CDataFavoriteWarpPoint* pFav = mFavoriteWarpPointList[i];
+        if (pFav != nullptr && pFav->m_ulSlotNo == slotNo) {
+            pFav->m_ulWarpPointID = warpPointId;
+            return;
+        }
+    }
+    CDataFavoriteWarpPoint* pFav = new (16) CDataFavoriteWarpPoint(slotNo, warpPointId, 0);
+    if (pFav != nullptr) {
+        mFavoriteWarpPointList.add(pFav);
+    }
 }
 
 bool sQuestManagerExt::isJoinLeader() const {
-    // Approximate from the ELF
     u32 v0_6 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mLeaderCharacterId;
     bool b3_0;
     if (v0_6 == static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mLobbyCharacterId) {
@@ -5176,9 +8069,20 @@ bool sQuestManagerExt::isJoinLeader() const {
     return b3_0;
 }
 
-__attribute__((weak)) bool sQuestManagerExt::addSystemLog(MT_CTSTR message, nQuest::QUEST_ID quest_id, MT_CTSTR analizeMsg0, MT_CTSTR analizeMsg1, bool withAnnounce, u32 filter, bool isWarning) {
-    DDON_STUB("sQuestManagerExt::addSystemLog")
-    return {};
+bool sQuestManagerExt::addSystemLog(MT_CTSTR message, nQuest::QUEST_ID quest_id, MT_CTSTR analizeMsg0, MT_CTSTR analizeMsg1, bool withAnnounce, u32 filter, bool isWarning) {
+    if (getQuestType(quest_id) == nQuest::QUEST_TYPE_WORLD_SETTING) {
+        return false;
+    }
+    if (!nQuest::isContents(getQuestType(quest_id))) {
+        if (sGame::getInstance()->isParty()) {
+            cSystemLogNode* pLog = new (16u) cSystemLogNode(message, quest_id, analizeMsg0, analizeMsg1, withAnnounce, filter, isWarning);
+            if (pLog != nullptr) {
+                mSystemLogQueue.add(pLog);
+                return true;
+            }
+        }
+    }
+    return false;
 }
 
 __attribute__((weak)) void sQuestManagerExt::dispHelperSystemLog() {
@@ -5187,7 +8091,6 @@ __attribute__((weak)) void sQuestManagerExt::dispHelperSystemLog() {
 }
 
 bool sQuestManagerExt::isAreaBonus(u32 areaId) const {
-    // Approximate from the ELF
     for (u32 i = 0; i <= 16u; i = i + 1u) {
         if (mAreaBonusList[i].mAreaId == areaId) {
             if (mAreaBonusList[i].mMaxRate != 100) {
@@ -5214,9 +8117,16 @@ __attribute__((weak)) void sQuestManagerExt::setBarricade(nQuest::SCHEDULE_ID sc
     /* stub */
 }
 
-__attribute__((weak)) void sQuestManagerExt::resetBarricade(nQuest::SCHEDULE_ID scheduleId) {
-    DDON_STUB("sQuestManagerExt::resetBarricade")
-    /* stub */
+void sQuestManagerExt::resetBarricade(nQuest::SCHEDULE_ID scheduleId) {
+    if (scheduleId != mBarricadeScheduleId) {
+        return;
+    }
+    mBarricadeScheduleId = nQuest::INVALID_SCHEDULE_ID;
+    mBarricadeStageNo = -1;
+    mBarricadeStartPos = -1;
+    mBarricadeSceHitNo = -1;
+    mBarricadeInSceHitNo = -1;
+    sFlag::getInstance()->setFlagOff_SystemFix(2);
 }
 
 __attribute__((weak)) void sQuestManagerExt::updateBarricade() {
@@ -5224,22 +8134,25 @@ __attribute__((weak)) void sQuestManagerExt::updateBarricade() {
     /* stub */
 }
 
-__attribute__((weak)) bool sQuestManagerExt::isEnableStageJump() {
-    DDON_STUB("sQuestManagerExt::isEnableStageJump")
-    return {};
+bool sQuestManagerExt::isEnableStageJump() {
+    if (!sFlag::getInstance()->chkFlag_SystemFix(2)) {
+        return true;
+    }
+    if (isCycleContentsPlayNow() || static_cast<cEndContentsManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_END_CONTENTS))->isPlayNow()) {
+        return true;
+    }
+    return false;
 }
 
-__attribute__((weak)) cJobMasterCtrl* sQuestManagerExt::getJobMasterCtrlData(u32 JobId) const {
-    DDON_STUB("sQuestManagerExt::getJobMasterCtrlData")
-    return nullptr;
+cJobMasterCtrl* sQuestManagerExt::getJobMasterCtrlData(u32 JobId) const {
+    return this->getQuestResourceMgr()->getJobMasterCtrlData(JobId);
 }
 
-__attribute__((weak)) bool sQuestManagerExt::isEnableContents(u32 chkContents) const {
-    DDON_STUB("sQuestManagerExt::isEnableContents")
-    return {};
+bool sQuestManagerExt::isEnableContents(u32 chkContents) const {
+    return this->mReleaseContents.check(chkContents);
 }
 
-__attribute__((weak)) bool sQuestManagerExt::isJoinPartyPawn_Create() {
+bool sQuestManagerExt::isJoinPartyPawn_Create() {
     if (!isOrderQuest(nQuest::QUEST_ID(26))) {
         return false;
     }
@@ -5252,23 +8165,37 @@ __attribute__((weak)) bool sQuestManagerExt::isJoinPartyPawn_Create() {
     return sGame::getInstance()->getStageNo() == 201;
 }
 
-__attribute__((weak)) void sQuestManagerExt::addFuncChkData(u32 FunctionId, nQuest::SCHEDULE_ID ScheduleId, s32 Param) {
-    DDON_STUB("sQuestManagerExt::addFuncChkData")
-    /* stub */
+void sQuestManagerExt::addFuncChkData(u32 FunctionId, nQuest::SCHEDULE_ID ScheduleId, s32 Param) {
+    cQstFunctionCheck* pData = new cQstFunctionCheck(FunctionId, ScheduleId, Param);
+    if (pData != nullptr) {
+        mFuncChkArray.add(pData);
+    }
 }
 
-__attribute__((weak)) void sQuestManagerExt::deleteFuncChkData(nQuest::SCHEDULE_ID ScheduleId) {
-    DDON_STUB("sQuestManagerExt::deleteFuncChkData")
-    /* stub */
+void sQuestManagerExt::deleteFuncChkData(nQuest::SCHEDULE_ID ScheduleId) {
+    for (u32 i = 0; i < mFuncChkArray.length(); i++) {
+        if (mFuncChkArray[i]->mScheduleId == ScheduleId) {
+            mFuncChkArray.erase(i);
+            break;
+        }
+    }
 }
 
-__attribute__((weak)) u32 sQuestManagerExt::getFuncChkScheduleId(u32 FunctionId) {
-    DDON_STUB("sQuestManagerExt::getFuncChkScheduleId")
-    return {};
+u32 sQuestManagerExt::getFuncChkScheduleId(u32 FunctionId) {
+    for (u32 i = 0; i < mFuncChkArray.length(); ++i) {
+        if (mFuncChkArray[i]->mFunctionId == FunctionId) {
+            if (FunctionId == 21 && mFuncChkArray[i]->mParam != 0) {
+                if (sGame::getInstance()->getArea(nullptr) != mFuncChkArray[i]->mParam) {
+                    return 0;
+                }
+            }
+            return mFuncChkArray[i]->mScheduleId;
+        }
+    }
+    return 0;
 }
 
 bool sQuestManagerExt::isWQUnreleasedArea(u32 areaId) const {
-    // Approximate from the ELF
     if (mWQUnreleasedAreaList.mLength != 0) {
         u32 i = 0;
         do {
@@ -5282,7 +8209,6 @@ bool sQuestManagerExt::isWQUnreleasedArea(u32 areaId) const {
 }
 
 bool sQuestManagerExt::isWaitDivide() const {
-    // Approximate from the ELF
     u32 v0_1 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v3_4;
     if (v0_1 == 0) {
@@ -5308,7 +8234,6 @@ bool sQuestManagerExt::isWaitDivide() const {
 }
 
 bool sQuestManagerExt::isDivideSetup() const {
-    // Approximate from the ELF
     u32 v0_1 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v3_4;
     if (v0_1 == 0) {
@@ -5338,7 +8263,6 @@ bool sQuestManagerExt::isFinishDivide() const {
 }
 
 bool sQuestManagerExt::isSucceededDevide() const {
-    // Approximate from the ELF
     u32 v0_1 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v3_4;
     if (v0_1 == 0) {
@@ -5364,7 +8288,6 @@ bool sQuestManagerExt::isSucceededDevide() const {
 }
 
 bool sQuestManagerExt::isWarpCharacter(u32 characterId) const {
-    // Approximate from the ELF
     u32 v0_0 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v2_4;
     if (v0_0 == 0) {
@@ -5415,8 +8338,7 @@ bool sQuestManagerExt::isWarpCharacter(u32 characterId) const {
     return isReturnCharacter(characterId);
 }
 
-__attribute__((weak)) bool sQuestManagerExt::isReturnCharacter(u32 characterId) const {
-    // Approximate from the ELF
+bool sQuestManagerExt::isReturnCharacter(u32 characterId) const {
     u32 v0_0 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v2_4;
     if (v0_0 == 0) {
@@ -5468,7 +8390,6 @@ __attribute__((weak)) bool sQuestManagerExt::isReturnCharacter(u32 characterId) 
 }
 
 void sQuestManagerExt::getWarpPlayerStageNoStartPos(u32& stageNo, u32& startPos) const {
-    // Approximate from the ELF
     stageNo = 0;
     startPos = 0;
     u32 v0_0 = mFunctionInfo.mLength;
@@ -5544,7 +8465,6 @@ void sQuestManagerExt::getWarpPlayerStageNoStartPos(u32& stageNo, u32& startPos)
 }
 
 bool sQuestManagerExt::hasRequestedWarpPlayer(u32 characterId) const {
-    // Approximate from the ELF
     u32 v0_1 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v3_4;
     if (v0_1 == 0) {
@@ -5570,7 +8490,6 @@ bool sQuestManagerExt::hasRequestedWarpPlayer(u32 characterId) const {
 }
 
 void sQuestManagerExt::requestWarpPlayer(u32 characterId) {
-    // Approximate from the ELF
     u32 v0_1 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v3_4;
     if (v0_1 == 0) {
@@ -5597,7 +8516,6 @@ void sQuestManagerExt::requestWarpPlayer(u32 characterId) {
 }
 
 bool sQuestManagerExt::isExistDividePlayer() const {
-    // Approximate from the ELF
     u32 v0_1 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v3_4;
     if (v0_1 == 0) {
@@ -5623,7 +8541,6 @@ bool sQuestManagerExt::isExistDividePlayer() const {
 }
 
 bool sQuestManagerExt::isFinishedEnemyDivideAction() const {
-    // Approximate from the ELF
     u32 v0_1 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v3_4;
     if (v0_1 == 0) {
@@ -5649,7 +8566,6 @@ bool sQuestManagerExt::isFinishedEnemyDivideAction() const {
 }
 
 void sQuestManagerExt::finishEnemyDivideAction() {
-    // Approximate from the ELF
     u32 v0_1 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v3_4;
     if (v0_1 == 0) {
@@ -5680,10 +8596,6 @@ __attribute__((noinline)) sQuestManagerExt::~sQuestManagerExt() {
     /* stub */
 }
 
-inline sQuestManagerExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sQuestManagerExt::MyDTI sQuestManagerExt::DTI("sQuestManagerExt", &::cSystem::DTI, 1952ul, 0u, 0u);
-
 sQuestManagerExt* sQuestManagerExt::mpInstance;
 
 MtObject* sQuestManagerExt::MyDTI::newInstance() const {
@@ -5696,10 +8608,6 @@ const MtDTI& sQuestManagerExt::cKilledEnemy::getDTI() const {
 
 sQuestManagerExt::cKilledEnemy::~cKilledEnemy() {
 }
-
-inline sQuestManagerExt::cKilledEnemy::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sQuestManagerExt::cKilledEnemy::MyDTI sQuestManagerExt::cKilledEnemy::DTI("sQuestManagerExt::cKilledEnemy", &::MtObject::DTI, 24ul, 0u, 0u);
 
 MtObject* sQuestManagerExt::cKilledEnemy::MyDTI::newInstance() const {
     return new (16u) sQuestManagerExt::cKilledEnemy;
@@ -5717,12 +8625,8 @@ sQuestManagerExt::cManagerInfo::~cManagerInfo() {
     mpMgr = nullptr;
 }
 
-__attribute__((weak)) void sQuestManagerExt::cManagerInfo::createProperty(MtPropertyList& s) {
+void sQuestManagerExt::cManagerInfo::createProperty(MtPropertyList& s) {
 }
-
-inline sQuestManagerExt::cManagerInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sQuestManagerExt::cManagerInfo::MyDTI sQuestManagerExt::cManagerInfo::DTI("sQuestManagerExt::cManagerInfo", &::MtObject::DTI, 24ul, 0u, 0u);
 
 MtObject* sQuestManagerExt::cManagerInfo::MyDTI::newInstance() const {
     return new (16u) sQuestManagerExt::cManagerInfo;
@@ -5759,13 +8663,8 @@ u32 sQuestManagerExt::cTouchOmInfo::getUniqueId() const {
 sQuestManagerExt::cTouchOmInfo::~cTouchOmInfo() {
 }
 
-inline sQuestManagerExt::cTouchOmInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sQuestManagerExt::cTouchOmInfo::MyDTI sQuestManagerExt::cTouchOmInfo::DTI("sQuestManagerExt::cTouchOmInfo", &::MtObject::DTI, 24ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* sQuestManagerExt::cTouchOmInfo::MyDTI::newInstance() const {
-    DDON_STUB("sQuestManagerExt::cTouchOmInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* sQuestManagerExt::cTouchOmInfo::MyDTI::newInstance() const {
+    return new (16u) sQuestManagerExt::cTouchOmInfo;
 }
 
 const MtDTI& sQuestManagerExt::cFunctionInfo::getDTI() const {
@@ -5780,12 +8679,8 @@ sQuestManagerExt::cFunctionInfo::~cFunctionInfo() {
     mpFuncMgr = nullptr;
 }
 
-__attribute__((weak)) void sQuestManagerExt::cFunctionInfo::createProperty(MtPropertyList& s) {
+void sQuestManagerExt::cFunctionInfo::createProperty(MtPropertyList& s) {
 }
-
-inline sQuestManagerExt::cFunctionInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sQuestManagerExt::cFunctionInfo::MyDTI sQuestManagerExt::cFunctionInfo::DTI("sQuestManagerExt::cFunctionInfo", &::MtObject::DTI, 24ul, 0u, 0u);
 
 MtObject* sQuestManagerExt::cFunctionInfo::MyDTI::newInstance() const {
     return new (16u) sQuestManagerExt::cFunctionInfo;
@@ -5800,17 +8695,11 @@ __attribute__((weak)) void sQuestManagerExt::cSystemLogNode::update() {
     /* stub */
 }
 
-sQuestManagerExt::cSystemLogNode::cSystemLogNode(MT_CTSTR message, nQuest::QUEST_ID questId, MT_CTSTR analizeMsg0, MT_CTSTR analizeMsg1, bool withAnnounce, u32 filter, bool isWarning) {
-    DDON_STUB("sQuestManagerExt::cSystemLogNode::cSystemLogNode")
-    /* stub */
+sQuestManagerExt::cSystemLogNode::cSystemLogNode(MT_CTSTR message, nQuest::QUEST_ID questId, MT_CTSTR analizeMsg0, MT_CTSTR analizeMsg1, bool withAnnounce, u32 filter, bool isWarning) : mMessage(message), mAnalizeMsg0(analizeMsg0), mAnalizeMsg1(analizeMsg1), mQuestId(questId), mFilter(filter), mIsDelete(false), mWithAnnounce(withAnnounce), mIsWarning(isWarning) {
 }
 
 sQuestManagerExt::cSystemLogNode::~cSystemLogNode() {
 }
-
-inline sQuestManagerExt::cSystemLogNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sQuestManagerExt::cSystemLogNode::MyDTI sQuestManagerExt::cSystemLogNode::DTI("sQuestManagerExt::cSystemLogNode", &::MtObject::DTI, 56ul, 0u, 0u);
 
 MtObject* sQuestManagerExt::cSystemLogNode::MyDTI::newInstance() const {
     return new (16u) sQuestManagerExt::cSystemLogNode;
@@ -5820,22 +8709,20 @@ const MtDTI& sQuestManagerExt::cClearedQuestInfo::getDTI() const {
     return sQuestManagerExt::cClearedQuestInfo::DTI;
 }
 
-__attribute__((weak)) void sQuestManagerExt::cClearedQuestInfo::callbackFinish() {
-    DDON_STUB("sQuestManagerExt::cClearedQuestInfo::callbackFinish")
-    /* stub */
+void sQuestManagerExt::cClearedQuestInfo::callbackFinish() {
+    cQuestSvReqQuestCompleteFlagClear* pReq = static_cast<cQuestSvReqQuestCompleteFlagClear*>(cQuestSvRequestManager::pushRequest(cQuestSvReqQuestCompleteFlagClear::DTI));
+    if (pReq != nullptr) {
+        pReq->setFromClass(this);
+        pReq->setScheduleId(mScheduleId);
+    }
 }
 
 sQuestManagerExt::cClearedQuestInfo::~cClearedQuestInfo() {
-    DDON_STUB("sQuestManagerExt::cClearedQuestInfo::~cClearedQuestInfo")
-    /* stub */
+    mTimer.finish();
 }
 
-__attribute__((weak)) void sQuestManagerExt::cClearedQuestInfo::createProperty(MtPropertyList& s) {
+void sQuestManagerExt::cClearedQuestInfo::createProperty(MtPropertyList& s) {
 }
-
-inline sQuestManagerExt::cClearedQuestInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sQuestManagerExt::cClearedQuestInfo::MyDTI sQuestManagerExt::cClearedQuestInfo::DTI("sQuestManagerExt::cClearedQuestInfo", &::MtObject::DTI, 128ul, 0u, 0u);
 
 MtObject* sQuestManagerExt::cClearedQuestInfo::MyDTI::newInstance() const {
     return new (16u) sQuestManagerExt::cClearedQuestInfo;
@@ -5850,13 +8737,14 @@ __attribute__((weak)) void sQuestManagerExt::cTimer::update() {
     /* stub */
 }
 
-__attribute__((weak)) void sQuestManagerExt::cTimer::addCallbackElapsedTime(u32 time, MtObject* pClass, void(MtObject::*pCallback)()) {
-    DDON_STUB("sQuestManagerExt::cTimer::addCallbackElapsedTime")
-    /* stub */
+void sQuestManagerExt::cTimer::addCallbackElapsedTime(u32 time, MtObject* pClass, void(MtObject::*pCallback)()) {
+    cCallbackElapsedTime* pCallbackElapsedTime = new cCallbackElapsedTime(time, pClass, pCallback);
+    if (pCallbackElapsedTime != nullptr) {
+        mElapsedTimeArray.add(pCallbackElapsedTime);
+    }
 }
 
 sQuestManagerExt::cTimer::~cTimer() {
-    // Approximate from the ELF
     if (mElapsedTimeArray.mLength != 0) {
         u32 v0_0 = mElapsedTimeArray.mLength;
         unsigned int i0_3 = 0;
@@ -5884,12 +8772,8 @@ sQuestManagerExt::cTimer::~cTimer() {
     mElapsedTimeArray.mLength = 0;
 }
 
-__attribute__((weak)) void sQuestManagerExt::cTimer::createProperty(MtPropertyList& s) {
+void sQuestManagerExt::cTimer::createProperty(MtPropertyList& s) {
 }
-
-inline sQuestManagerExt::cTimer::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sQuestManagerExt::cTimer::MyDTI sQuestManagerExt::cTimer::DTI("sQuestManagerExt::cTimer", &::MtObject::DTI, 104ul, 0u, 0u);
 
 MtObject* sQuestManagerExt::cTimer::MyDTI::newInstance() const {
     return new (16u) sQuestManagerExt::cTimer;
@@ -5899,9 +8783,76 @@ const MtDTI& sQuestManagerExt::cCallQuestAnnounce::getDTI() const {
     return sQuestManagerExt::cCallQuestAnnounce::DTI;
 }
 
-__attribute__((weak)) void sQuestManagerExt::cCallQuestAnnounce::setParam(const cQuestTask* pTask, s32 announceType, s32 purposeNo, bool isDiscovered, s32 num) {
-    DDON_STUB("sQuestManagerExt::cCallQuestAnnounce::setParam")
-    /* stub */
+void sQuestManagerExt::cCallQuestAnnounce::setParam(const cQuestTask* pTask, s32 announceType, s32 purposeNo, bool isDiscovered, s32 num) {
+    if (pTask == nullptr) {
+        return;
+    }
+    mQuestId = pTask->getQuestId();
+    mPurposeNo = purposeNo;
+    static const u32 ANNOUNCE_STATE[] = {
+        0,
+        2,
+        3,
+        4,
+        5,
+        11,
+        8,
+        9,
+        10,
+        20,
+        21,
+        1,
+    };
+    u32 announceState = ANNOUNCE_STATE[announceType];
+    const bool isAcceptAnnounce = announceType == 0;
+    const bool isSetQueset = pTask->getQuestType() == nQuest::QUEST_TYPE_SET;
+    const bool hasCleared = pTask->getClearNum() != 0;
+    if (isAcceptAnnounce && isSetQueset && !isDiscovered && !hasCleared) {
+        announceState = 5;
+    }
+    const bool isHelper = pTask->isHelper();
+    const bool isClearAnnounce = announceType == 1;
+    if (isHelper && isClearAnnounce) {
+        announceState = 6;
+    }
+    mInfo.mScheduleId = pTask->getScheduleIdU32();
+    mInfo.mType = nQuest::getGUIQuestAnnounceTYPE(pTask->getQuestType());
+    mInfo.mState = announceState;
+    mInfo.mNumber = num;
+    nQuest::cQuestDeliverRequestInfo* pInfo = pTask->getDeliverRequestInfo();
+    if (pInfo != nullptr) {
+        mInfo.mDeliverItemId = pInfo->mItemList[0]->mItemId;
+        mInfo.mDeliverItemNum = pInfo->mItemList[0]->mNeedItemNum;
+    }
+    if (isClearAnnounce) {
+        mInfo.mRandRewardNum = pTask->getRandomRewardNum();
+        mInfo.mChargeRewardNum = pTask->getChargeRewardNum();
+        mInfo.mRandRewardNum += pTask->getProgressBonusNum();
+        if (!hasCleared && !isHelper) {
+            u32 itemIdList[13] = {};
+            for (u32 i = 0; i < 8; ++i) {
+                itemIdList[i] = pTask->getFixReward(i)->getItemId();
+            }
+            for (u32 i = 0; i < 1; ++i) {
+                for (u32 j = 0; j < 5; ++j) {
+                    u32 idx = 8 + i * 5 + j;
+                    itemIdList[idx] = pTask->getSelectReward(i)->getItemId(j);
+                }
+            }
+            u32 rewardNum = 0;
+            u32 ref = 0;
+            const u32 listNum = sizeof(itemIdList) / sizeof(itemIdList[0]);
+            while (rewardNum < 5 && ref < listNum) {
+                if (itemIdList[ref] == 0) {
+                    ++ref;
+                    continue;
+                }
+                mInfo.mRewardItem[rewardNum].mItemNo = itemIdList[ref];
+                ++ref;
+                ++rewardNum;
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void sQuestManagerExt::cCallQuestAnnounce::update() {
@@ -5912,16 +8863,11 @@ __attribute__((weak)) void sQuestManagerExt::cCallQuestAnnounce::update() {
 sQuestManagerExt::cCallQuestAnnounce::~cCallQuestAnnounce() {
 }
 
-__attribute__((weak)) void sQuestManagerExt::cCallQuestAnnounce::createProperty(MtPropertyList& s) {
+void sQuestManagerExt::cCallQuestAnnounce::createProperty(MtPropertyList& s) {
 }
 
-inline sQuestManagerExt::cCallQuestAnnounce::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sQuestManagerExt::cCallQuestAnnounce::MyDTI sQuestManagerExt::cCallQuestAnnounce::DTI("sQuestManagerExt::cCallQuestAnnounce", &::MtObject::DTI, 144ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* sQuestManagerExt::cCallQuestAnnounce::MyDTI::newInstance() const {
-    DDON_STUB("sQuestManagerExt::cCallQuestAnnounce::MyDTI::newInstance")
-    return nullptr;
+MtObject* sQuestManagerExt::cCallQuestAnnounce::MyDTI::newInstance() const {
+    return new (16u) cCallQuestAnnounce;
 }
 
 const MtDTI& sQuestManagerExt::cUnreleasedArea::getDTI() const {
@@ -5931,12 +8877,8 @@ const MtDTI& sQuestManagerExt::cUnreleasedArea::getDTI() const {
 sQuestManagerExt::cUnreleasedArea::~cUnreleasedArea() {
 }
 
-__attribute__((weak)) void sQuestManagerExt::cUnreleasedArea::createProperty(MtPropertyList& s) {
+void sQuestManagerExt::cUnreleasedArea::createProperty(MtPropertyList& s) {
 }
-
-inline sQuestManagerExt::cUnreleasedArea::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sQuestManagerExt::cUnreleasedArea::MyDTI sQuestManagerExt::cUnreleasedArea::DTI("sQuestManagerExt::cUnreleasedArea", &::MtObject::DTI, 16ul, 0u, 0u);
 
 MtObject* sQuestManagerExt::cUnreleasedArea::MyDTI::newInstance() const {
     return new (16u) sQuestManagerExt::cUnreleasedArea;
@@ -5949,14 +8891,53 @@ const MtDTI& sQuestManagerExt::cSayInfo::getDTI() const {
 sQuestManagerExt::cSayInfo::~cSayInfo() {
 }
 
+MtObject* sQuestManagerExt::cSayInfo::MyDTI::newInstance() const {
+    return new (16u) cSayInfo;
+}
+
+inline sQuestManagerExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sQuestManagerExt::MyDTI sQuestManagerExt::DTI("sQuestManagerExt", &::cSystem::DTI, 1952ul, 0u, 0u);
+
 inline sQuestManagerExt::cSayInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 sQuestManagerExt::cSayInfo::MyDTI sQuestManagerExt::cSayInfo::DTI("sQuestManagerExt::cSayInfo", &::MtObject::DTI, 32ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* sQuestManagerExt::cSayInfo::MyDTI::newInstance() const {
-    DDON_STUB("sQuestManagerExt::cSayInfo::MyDTI::newInstance")
-    return nullptr;
-}
+inline sQuestManagerExt::cKilledEnemy::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sQuestManagerExt::cKilledEnemy::MyDTI sQuestManagerExt::cKilledEnemy::DTI("sQuestManagerExt::cKilledEnemy", &::MtObject::DTI, 24ul, 0u, 0u);
+
+inline sQuestManagerExt::cTouchOmInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sQuestManagerExt::cTouchOmInfo::MyDTI sQuestManagerExt::cTouchOmInfo::DTI("sQuestManagerExt::cTouchOmInfo", &::MtObject::DTI, 24ul, 0u, 0u);
+
+inline sQuestManagerExt::cManagerInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sQuestManagerExt::cManagerInfo::MyDTI sQuestManagerExt::cManagerInfo::DTI("sQuestManagerExt::cManagerInfo", &::MtObject::DTI, 24ul, 0u, 0u);
+
+inline sQuestManagerExt::cFunctionInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sQuestManagerExt::cFunctionInfo::MyDTI sQuestManagerExt::cFunctionInfo::DTI("sQuestManagerExt::cFunctionInfo", &::MtObject::DTI, 24ul, 0u, 0u);
+
+inline sQuestManagerExt::cTimer::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sQuestManagerExt::cTimer::MyDTI sQuestManagerExt::cTimer::DTI("sQuestManagerExt::cTimer", &::MtObject::DTI, 104ul, 0u, 0u);
+
+inline sQuestManagerExt::cSystemLogNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sQuestManagerExt::cSystemLogNode::MyDTI sQuestManagerExt::cSystemLogNode::DTI("sQuestManagerExt::cSystemLogNode", &::MtObject::DTI, 56ul, 0u, 0u);
+
+inline sQuestManagerExt::cClearedQuestInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sQuestManagerExt::cClearedQuestInfo::MyDTI sQuestManagerExt::cClearedQuestInfo::DTI("sQuestManagerExt::cClearedQuestInfo", &::MtObject::DTI, 128ul, 0u, 0u);
+
+inline sQuestManagerExt::cCallQuestAnnounce::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sQuestManagerExt::cCallQuestAnnounce::MyDTI sQuestManagerExt::cCallQuestAnnounce::DTI("sQuestManagerExt::cCallQuestAnnounce", &::MtObject::DTI, 144ul, 0u, 0u);
+
+inline sQuestManagerExt::cUnreleasedArea::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sQuestManagerExt::cUnreleasedArea::MyDTI sQuestManagerExt::cUnreleasedArea::DTI("sQuestManagerExt::cUnreleasedArea", &::MtObject::DTI, 16ul, 0u, 0u);
 
 template MtTypedArray<nQuest::cCycleContentsBorderRewardInfo>::~MtTypedArray();
 

@@ -16,6 +16,39 @@ class MtProperty;
 class MtPropertyList;
 class MtUI;
 class cContextPlayerInfo;
+class cHmMagicChantWalk;
+class cHumanActStaminaOutLand;
+class cHumanActStaminaRecover;
+class cHumanActWallClimb;
+class cHumanActWallClimbFastMove;
+class cHumanActWallClimbShrink;
+class cJob01Custom06;
+class cJob02Custom12;
+class cJob05Custom11Shot;
+class cJob06BackStep;
+class cJob07Custom01UpthrustChop;
+class cJob07Custom03MajinStabEnd;
+class cJob07Custom05ColossalHelix;
+class cJob07Custom06MajinBreakCharge;
+class cJob07Custom06MajinBreakRelease;
+class cJob07Custom07DivineCounter00;
+class cJob07Custom07DivineCounter01;
+class cJob07Custom08AirStrike;
+class cJob07Custom09AttitudeOfFury;
+class cJob07Custom10WindmillSwordFinish;
+class cJob07Custom11PurificationBringerBegin;
+class cJob07Custom11PurificationBringerFinish;
+class cJob07Custom12CaelumMitte;
+class cJob07Custom12CaelumMitteJump;
+class cJob07Custom12CaelumMitteLand;
+class cJob07Custom14;
+class cJob07Custom14Air;
+class cJob07Custom14End;
+class cJob07Custom14Land;
+class cJob07Custom14Release;
+class cJob07CustomBase;
+class cJob10Custom02;
+class cJob10Custom02Air;
 class cStaminaDecList;
 class uDDOModel;
 class uHuman;
@@ -33,6 +66,39 @@ using u32 = unsigned int;
 
 class cStaminaCtrl : public MtObject
 {
+    friend class cHmMagicChantWalk;
+    friend class cHumanActStaminaOutLand;
+    friend class cHumanActStaminaRecover;
+    friend class cHumanActWallClimb;
+    friend class cHumanActWallClimbFastMove;
+    friend class cHumanActWallClimbShrink;
+    friend class cJob01Custom06;
+    friend class cJob02Custom12;
+    friend class cJob05Custom11Shot;
+    friend class cJob06BackStep;
+    friend class cJob07Custom01UpthrustChop;
+    friend class cJob07Custom03MajinStabEnd;
+    friend class cJob07Custom05ColossalHelix;
+    friend class cJob07Custom06MajinBreakCharge;
+    friend class cJob07Custom06MajinBreakRelease;
+    friend class cJob07Custom07DivineCounter00;
+    friend class cJob07Custom07DivineCounter01;
+    friend class cJob07Custom08AirStrike;
+    friend class cJob07Custom09AttitudeOfFury;
+    friend class cJob07Custom10WindmillSwordFinish;
+    friend class cJob07Custom11PurificationBringerBegin;
+    friend class cJob07Custom11PurificationBringerFinish;
+    friend class cJob07Custom12CaelumMitte;
+    friend class cJob07Custom12CaelumMitteJump;
+    friend class cJob07Custom12CaelumMitteLand;
+    friend class cJob07Custom14;
+    friend class cJob07Custom14Air;
+    friend class cJob07Custom14End;
+    friend class cJob07Custom14Land;
+    friend class cJob07Custom14Release;
+    friend class cJob07CustomBase;
+    friend class cJob10Custom02;
+    friend class cJob10Custom02Air;
     friend class uHuman;
 public:
     enum OVERRIDE_PRIO
@@ -141,6 +207,40 @@ inline void* cStaminaCtrl::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cContextPlayerInfo.h"
+#include "../../generated/shared/nDDOMath.h"
+#include "../../XFramework/sMain.h"
+
+inline void* cStaminaCtrl::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cStaminaCtrl::DTI)->memAlloc(sz, align, ::cStaminaCtrl::DTI.getID());
+}
+
+inline void cStaminaCtrl::requestStopRecover() {
+    mSleepRecover = true;
+}
+
+inline cStaminaCtrl::stOverRideParam::stOverRideParam() : mIsRequested(false), mPriority(PRIO_MIN) {
+}
+
+inline bool cStaminaCtrl::stProcParam::convertFromExternalRequest(uHuman& owner, const cStaminaCtrl::stProcParam& procParam, const cContextPlayerInfo& context) {
+    f32 stamina = procParam.mStamina;
+    mVType = procParam.mVType;
+    mUType = procParam.mUType;
+    mCType = procParam.mCType;
+    mStaminaType = procParam.mStaminaType;
+    if (mVType == nStamina::TYPE_RATE) {
+        stamina = nDDOMath::clampValue(stamina, 0.0f, 1.0f) * context.getFinalMaxStamina();
+    }
+    if (mCType == nStamina::TYPE_ALWAYS) {
+        stamina *= sMain::getInstance()->mDeltaTime;
+    }
+    mStamina = stamina;
+    return true;
+}
+
+inline cStaminaCtrl::stProcParam::stProcParam() : mStamina(0.0f), mVType(nStamina::TYPE_REAL), mUType(nStamina::TYPE_DECREASE), mCType(nStamina::TYPE_ONE_TIME), mStaminaType(0) {
+    // unproven
+}
 
 inline void cStaminaCtrl::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cStaminaCtrl::DTI)->memFree(p_addr);

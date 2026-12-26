@@ -496,6 +496,14 @@ inline uGUIMissionResult::cResultScrollInfo::cResultScrollInfo() : uGUIBase::cSc
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "uGUIPopDetail01.h"
+
+inline void uGUIMissionResult::hideDetail() {
+    if (mpGUIPopDetail != nullptr) {
+        mpGUIPopDetail->setDraw(false);
+        mpGUIPopDetail->setVisible(false);
+    }
+}
 
 inline MtAllocator* uGUIMissionResult::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIMissionResult::DTI);

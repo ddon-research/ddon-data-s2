@@ -21,6 +21,9 @@ class cAttackParam;
 class cHitGeom;
 class cHitInfo;
 class cHitInfoAfter;
+class cJob02Custom03;
+class cJob02Custom12;
+class cJob02Custom14_ZentyuLoop;
 class cShlNotifyInfo;
 class uDDOModel;
 class uHuman;
@@ -45,6 +48,9 @@ using u32 = unsigned int;
 
 class cpJob02 : public cpJobBase
 {
+    friend class cJob02Custom03;
+    friend class cJob02Custom12;
+    friend class cJob02Custom14_ZentyuLoop;
     friend class uHuman;
 public:
     enum eCS12CounterType
@@ -287,8 +293,16 @@ inline void cpJob02::clearPullUpInfo() {
     this->mPullUpInfo.mInfoArray.elems[2].mIsEnable = false;
 }
 
+inline bool cpJob02::checkCndSuccessAttackAvoid() const {
+    return this->mIsAvoid_CS03;
+}
+
 inline void cpJob02::setSuccessAttackAvoid(bool flag) {
     this->mIsAvoid_CS03 = false;
+}
+
+inline f32 cpJob02::getCS06WaitTimer() const {
+    return this->mCustom06WaitTime;
 }
 
 inline void cpJob02::clearCS12Counter() {
@@ -334,6 +348,34 @@ inline cpJob02::cKaenKoromoInfo::cKaenKoromoInfo() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline u32 cpJob02::getCHeckPhase() const {
+    // unproven
+    return mCheckPhase;
+}
+
+inline const cpJob02::cPullUpInfo& cpJob02::getPullUpInfo() const {
+    // unproven
+    return mPullUpInfo;
+}
+
+inline bool cpJob02::isEnableCustom06() const {
+    return this->mCustom06WaitTime <= 0.0f;
+}
+
+inline cpJob02::cPullUpInfo::cPullUpInfo() {
+    mCheckPhase = 0;
+    mInfoArray.elems[0].mIsEnable = false;
+    mInfoArray.elems[1].mIsEnable = false;
+    mInfoArray.elems[2].mIsEnable = false;
+}
+
+inline void cpJob02::cPullUpInfo::clear() {
+    // unproven
+    for (u32 i = 0; i < 3; i++) {
+        mInfoArray.elems[i].mIsEnable = false;
+    }
+}
 
 inline MtAllocator* cpJob02::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpJob02::DTI);

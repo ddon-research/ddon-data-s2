@@ -3,11 +3,11 @@
 #include "uSwingModel.h"
 #include "../MT/MtDTI.h"
 #include "../MT/MtMath.h"
-#include "../MT/MtMemoryAllocator.h"
 #include "../MT/MtObject.h"
 #include "../MT/MtPrimitive3D.h"
 #include "cDraw.h"
 #include "cSwing.h"
+#include "nDrawConstantTable.h"
 #include "nDrawMaterial.h"
 #include "nDrawResource.h"
 #include "nDrawVertexBuffer.h"
@@ -15,11 +15,49 @@
 #include "rSwingModel.h"
 #include "sScene.h"
 #include "uBaseModel.h"
+#include "uModel.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) void uSwingModel::usage() {
+const MtDTI& uSwingJointModel::getDTI() const {
+    return uSwingJointModel::DTI;
+}
+
+void uSwingJointModel::createProperty(MtPropertyList& s) {
+    this->uModel::createProperty(s);
+    mSwing.cSwingModel::createProperty(s);
+}
+
+MtUI* uSwingJointModel::createUI(MtProperty& prop) {
+    return this->uModel::createUI(prop);
+}
+
+__attribute__((weak)) void uSwingJointModel::draw(cDraw* pdraw) {
+    DDON_STUB("uSwingJointModel::draw")
+    /* stub */
+}
+
+__attribute__((weak)) void uSwingJointModel::resetShaderFunction(cDraw* pDraw) {
+    DDON_STUB("uSwingJointModel::resetShaderFunction")
+    /* stub */
+}
+
+__attribute__((weak)) void uSwingJointModel::setCommonState(cDraw* pdraw) {
+    DDON_STUB("uSwingJointModel::setCommonState")
+    /* stub */
+}
+
+__attribute__((weak)) void uSwingJointModel::drawModel(cDraw* pdraw, rModel* pmod, nDraw::Material* * pmaterials, const MtVector3& cpos, s32 basecullmask, s32 shadow_cullmask) {
+    DDON_STUB("uSwingJointModel::drawModel")
+    /* stub */
+}
+
+MtObject* uSwingJointModel::MyDTI::newInstance() const {
+    return new (16u) uSwingJointModel;
+}
+
+void uSwingModel::usage() {
 }
 
 const MtDTI& uSwingModel::getDTI() const {
@@ -48,17 +86,20 @@ void uSwingModel::setDepthBias(f32 bias) {
     mSwing.setDepthBias(bias);
 }
 
-__attribute__((weak)) void uSwingModel::resetShaderFunction(cDraw* pDraw) {
-    DDON_STUB("uSwingModel::resetShaderFunction")
-    /* stub */
+void uSwingModel::resetShaderFunction(cDraw* pDraw) {
+    pDraw->setFunction(0x61cu, 0x61cu);
+    pDraw->setFunction(0x4a3u, 0x4a3u);
+    pDraw->setFunction(0x600u, 0x600u);
+    pDraw->setFunction(0x601u, 0x601u);
+    pDraw->setFunction(0x5fcu, 0x5fcu);
+    pDraw->setTexture(0x3a6u, nullptr);
 }
 
-__attribute__((weak)) f32 uSwingModel::getLodDist(f32 vdist, const MtVector3& cpos) {
-    DDON_STUB("uSwingModel::getLodDist")
-    return {};
+f32 uSwingModel::getLodDist(f32 vdist, const MtVector3& cpos) {
+    return vdist;
 }
 
-__attribute__((weak)) void uSwingModel::setCommonState(cDraw* pdraw) {
+void uSwingModel::setCommonState(cDraw* pdraw) {
     uBaseModel::setCommonState(pdraw);
     
     const MtVector4& t1 = reinterpret_cast<const MtVector4&>(mBoundingSphere);
@@ -100,12 +141,15 @@ __attribute__((weak)) void uSwingModel::drawModel(cDraw* pdraw, rModel* pmod, nD
     /* stub */
 }
 
+MtObject* uSwingModel::MyDTI::newInstance() const {
+    return new (16u) uSwingModel;
+}
+
 inline uSwingModel::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uSwingModel::MyDTI uSwingModel::DTI("uSwingModel", &::uBaseModel::DTI, 4592ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uSwingModel::MyDTI::newInstance() const {
-    DDON_STUB("uSwingModel::MyDTI::newInstance")
-    return nullptr;
-}
+inline uSwingJointModel::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uSwingJointModel::MyDTI uSwingJointModel::DTI("uSwingJointModel", &::uModel::DTI, 8096ul, 0u, 0u);
 

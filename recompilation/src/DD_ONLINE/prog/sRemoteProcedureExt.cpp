@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "sRemoteProcedureExt.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -9,10 +10,14 @@
 #include "cContextInstance.h"
 #include "cContextInterface.h"
 #include "cNetMsgBase.h"
+#include "cNetMsgCtrl.h"
 #include "cNetSessionManager.h"
 #include "../../XFramework/cRemoteProcedure.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nNetMsgData.h"
 #include "../../XFramework/nNetworkCoder.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "sContextManager.h"
 #include "../../XFramework/sNetwork.h"
 #include "sNetworkExt.h"
@@ -59,7 +64,7 @@ void sRemoteProcedureExt::move() {
     this->sRemoteProcedure::move();
 }
 
-__attribute__((weak)) void sRemoteProcedureExt::sendNetwork(MtObject* pobj, s32 sendMemberType, u32 characterId, u32 protocol, u32 rpc_id) {
+void sRemoteProcedureExt::sendNetwork(MtObject* pobj, s32 sendMemberType, u32 characterId, u32 protocol, u32 rpc_id) {
     if (pobj) {
         nNetMsg::cNetMsgBase* pRpc = static_cast<nNetMsg::cNetMsgBase*>(pobj);
         // workaround
@@ -83,8 +88,7 @@ inline sRemoteProcedureExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 
 sRemoteProcedureExt::MyDTI sRemoteProcedureExt::DTI("sRemoteProcedureExt", &::sRemoteProcedure::DTI, 18544ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* sRemoteProcedureExt::MyDTI::newInstance() const {
-    DDON_STUB("sRemoteProcedureExt::MyDTI::newInstance")
-    return nullptr;
+MtObject* sRemoteProcedureExt::MyDTI::newInstance() const {
+    return new (16u) sRemoteProcedureExt;
 }
 

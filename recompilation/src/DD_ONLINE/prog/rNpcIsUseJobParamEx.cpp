@@ -66,13 +66,11 @@ template cNpcIsUseJobParamEx* rTbl2<cNpcIsUseJobParamEx>::getData(unsigned int);
 
 template bool rTbl2<cNpcIsUseJobParamEx>::load(MtStream&);
 
-// Approximate from the ELF
 template bool rTbl2<cNpcIsUseJobParamEx>::loadCore(MtDataReader&);
 
 template const cNpcIsUseJobParamEx* rTbl2<cNpcIsUseJobParamEx>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cNpcIsUseJobParamEx>::getDataNum() const;
 
-// Approximate from the ELF
 template rTbl2<cNpcIsUseJobParamEx>::~rTbl2();
 

@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "nLayout.h"
 #include "../../MT/MtDTI.h"
 #include "Protocol/PacketData/Stage.h"
@@ -8,7 +9,10 @@
 #include "cSetInfoGeneralPoint.h"
 #include "cSetInfoNpc.h"
 #include "cSetInfoOm.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nQuest.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/sArea.h"
 #include "sAreaExt.h"
 #include "../../XFramework/sNetwork.h"
@@ -51,25 +55,16 @@ static const MtDTI* SetInfoDtiTable[28] = {
 };
 }
 
-__attribute__((weak)) u32 nLayout::createUniqueID(nLayout::U_KIND kind, u32 layoutGroup, u32 layoutId, s32 stageNo) {
-    s32 stageId = static_cast<sAreaExt*>(sArea::getInstance())->convertStageId(stageNo);
-    return (static_cast<u32>(kind) & 7u) | ((static_cast<u32>(stageId) & 0x1ffu) << 3) | ((layoutGroup & 0x1ffu) << 12) | ((layoutId & 0x1fu) << 21) | 0x80000000u;
+u32 nLayout::createUniqueID(nLayout::U_KIND kind, u32 layoutGroup, u32 layoutId, s32 stageNo) {
+    return ((((kind & 7) + ((layoutGroup * 4096u) & 0x1FF000u)) | ((layoutId & 31u) * 0x200000u)) | (static_cast<s32>(static_cast<unsigned int>(static_cast<sAreaExt*>(sArea::getInstance())->convertStageId(stageNo)) * 8) & 0xFF8)) | 0x80000000u;
 }
 
-__attribute__((weak)) u32 nLayout::createUniqueID(nLayout::U_KIND kind, u32 layoutGroup, u32 layoutId, u32 innerId, s32 stageNo) {
-    s32 stageId = static_cast<const sAreaExt*>(sAreaExt::getInstance())->convertStageId(stageNo);
-    
-    u32 uniqueid = ((static_cast<u32>(kind) & 0x7u) + ((layoutGroup << 12) & 0x1ff000u))
-        | ((layoutId & 0x1fu) << 21)
-        | (innerId << 26)
-        | ((static_cast<u32>(stageId) << 3) & 0xff8u)
-        | 0x80000000u;
-    return uniqueid;
+u32 nLayout::createUniqueID(nLayout::U_KIND kind, u32 layoutGroup, u32 layoutId, u32 innerId, s32 stageNo) {
+    return (((((kind & 7) + ((layoutGroup * 4096u) & 0x1FF000u)) | (innerId * 0x4000000u)) | ((layoutId & 31u) * 0x200000u)) | (static_cast<s32>(static_cast<unsigned int>(static_cast<sAreaExt*>(sArea::getInstance())->convertStageId(stageNo)) * 8) & 0xFF8)) | 0x80000000u;
 }
 
-__attribute__((weak)) u32 nLayout::createUniqueIDQuestProcess(u32 q_no, u32 blockNo, s32 stageNo, u8 processNo) {
-    DDON_STUB("nLayout::createUniqueIDQuestProcess")
-    return {};
+u32 nLayout::createUniqueIDQuestProcess(u32 q_no, u32 blockNo, s32 stageNo, u8 processNo) {
+    return (((((blockNo & 63u) * 0x100000u) + ((q_no * 4096u) & 0xFF000u)) | static_cast<int>(static_cast<unsigned int>(processNo) * 0x4000000)) | (static_cast<s32>(static_cast<unsigned int>(static_cast<sAreaExt*>(sArea::getInstance())->convertStageId(stageNo)) * 8) & 0xFF8)) | 0x80000007u;
 }
 
 __attribute__((weak)) u32 nLayout::createUniqueIDQuestSet(u32 QuestNo, s32 StageNo, u32 LayoutGroup, u32 LayoutId) {
@@ -78,8 +73,7 @@ __attribute__((weak)) u32 nLayout::createUniqueIDQuestSet(u32 QuestNo, s32 Stage
 }
 
 u32 nLayout::createUniqueIDQuestSetSeq(u32 QuestSeq, s32 StageNo, u32 LayoutGroup, u32 LayoutId) {
-    // Approximate from the ELF
-    return static_cast<unsigned int>(((static_cast<unsigned long>(((LayoutGroup & 15u) * 0x800000u) + ((QuestSeq * 4096u) & 0x7FF000u)) | static_cast<unsigned long>(LayoutId * 0x8000000u)) | static_cast<unsigned long>(static_cast<s32>(static_cast<unsigned int>(static_cast<sAreaExt*>(sArea::getInstance())->convertStageId(StageNo)) * 8) & 0xFF8)) | 0x80000007ul);
+    return (((((LayoutGroup & 15u) * 0x800000u) + ((QuestSeq * 4096u) & 0x7FF000u)) | (LayoutId * 0x8000000u)) | (static_cast<s32>(static_cast<unsigned int>(static_cast<sAreaExt*>(sArea::getInstance())->convertStageId(StageNo)) * 8) & 0xFF8)) | 0x80000007u;
 }
 
 u32 nLayout::getUniqueIDStageId(u32 uniqueId) {
@@ -106,15 +100,19 @@ u32 nLayout::getUniqueIdQstSeq(u32 uniqueId) {
     return (uniqueId >> 12) & 2047u;
 }
 
-__attribute__((weak)) CDataStageLayoutID nLayout::createStageLayoutId(u32 stageNo, u32 layerNo, u32 groupNo) {
-    DDON_STUB("nLayout::createStageLayoutId")
-    __builtin_unreachable();
+CDataStageLayoutID nLayout::createStageLayoutId(u32 stageNo, u32 layerNo, u32 groupNo) {
+    const u32 stageId = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->convertStageNoToId(stageNo);
+    CDataStageLayoutID layoutId;
+    layoutId.m_unStageID = stageId;
+    layoutId.m_ucLayerNo = static_cast<u8>(layerNo);
+    layoutId.m_unGroupID = groupNo;
+    return layoutId;
 }
 
-__attribute__((weak)) const MtDTI* nLayout::getSetInfoDtiFromTable(s32 index) {
-        if (index >= 0 && static_cast<u32>(index) < 28u) {
-            return SetInfoDtiTable[index];
-        }
-        return nullptr;
+const MtDTI* nLayout::getSetInfoDtiFromTable(s32 index) {
+    if (index >= 0 && static_cast<u32>(index) < 28u) {
+        return SetInfoDtiTable[index];
+    }
+    return nullptr;
 }
 

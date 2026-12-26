@@ -17,10 +17,12 @@ class MtProperty;
 class MtPropertyList;
 class MtString;
 class MtUI;
+class sCollision;
 
 // Declarations
 namespace MtCollisionUtil { class MtArrayBasicBase; }
 namespace MtCollisionUtil { class MtArrayEx; }
+namespace MtCollisionUtil { struct MtDataPtr32; }
 namespace MtCollisionUtil { class MtDtiObject; }
 namespace MtCollisionUtil { class MtDtiSelecter; }
 namespace MtCollisionUtil { class MtDtiSelecterIntermediate; }
@@ -37,6 +39,7 @@ using u32 = unsigned int;
 namespace MtCollisionUtil {
     class MtArrayBasicBase
     {
+        friend class ::sCollision;
     public:
         MtArrayBasicBase();
         virtual ~MtArrayBasicBase() {}
@@ -57,6 +60,15 @@ namespace MtCollisionUtil {
         u32 mLength;  // offset: 0x8
         u32 mBufsiz;  // offset: 0xc
         void* mpParam;  // offset: 0x10
+    };
+}  // namespace MtCollisionUtil
+
+namespace MtCollisionUtil {
+    struct MtDataPtr32
+    {
+    public:
+        void* ptr;  // offset: 0x0
+        u32 param;  // offset: 0x8
     };
 }  // namespace MtCollisionUtil
 
@@ -330,7 +342,89 @@ inline MtCollisionUtil::MtFuncBase::MtFuncBase() {
 
 // Included after the classes: the generic bodies below need these complete.
 #include "MtAllocator.h"
+#include "MtMemory.h"
 #include "MtMemoryAllocator.h"
+
+template <typename type, bool _flag_class_mode, unsigned int _extend_buffer_over_mul>
+void MtCollisionUtil::MtArrayTemplate<type, _flag_class_mode, _extend_buffer_over_mul>::clear() {
+    const bool FlgClassMode = _flag_class_mode;
+    type* pArray = static_cast<type*>(mpParam);
+    if (pArray != nullptr) {
+        if (FlgClassMode) {
+            delete[] pArray;
+        } else {
+            memFree(pArray);
+        }
+        mpParam = nullptr;
+    }
+    mLength = 0;
+    mBufsiz = 0;
+}
+
+template <typename type, bool _flag_class_mode, unsigned int _extend_buffer_over_mul>
+MtCollisionUtil::MtArrayTemplate<type, _flag_class_mode, _extend_buffer_over_mul>::~MtArrayTemplate() {
+    clear();
+}
+
+template <typename type, bool _flag_class_mode, unsigned int _extend_buffer_over_mul>
+inline MtCollisionUtil::MtArrayTemplate<type, _flag_class_mode, _extend_buffer_over_mul>::MtArrayTemplate() {
+}
+
+template <typename type, bool _flag_class_mode, unsigned int _extend_buffer_over_mul>
+inline void MtCollisionUtil::MtArrayTemplate<type, _flag_class_mode, _extend_buffer_over_mul>::operator delete(void* padr) {
+    MtMemory::getAllocator(4)->memFree(padr);
+}
+
+template <typename type, bool _flag_class_mode, unsigned int _extend_buffer_over_mul>
+inline void* MtCollisionUtil::MtArrayTemplate<type, _flag_class_mode, _extend_buffer_over_mul>::operator new[](size_t sz) {
+    return MtMemory::getAllocator(MtMemoryAllocator::COLLISION)->memAlloc(sz, 16);
+}
+
+template <typename type, bool _flag_class_mode, unsigned int _extend_buffer_over_mul>
+inline type& MtCollisionUtil::MtArrayTemplate<type, _flag_class_mode, _extend_buffer_over_mul>::at(u32 index) {
+    type* pArray = static_cast<type*>(this->mpParam);
+    return pArray[index];
+}
+
+template <typename type, bool _flag_class_mode, unsigned int _extend_buffer_over_mul>
+inline void MtCollisionUtil::MtArrayTemplate<type, _flag_class_mode, _extend_buffer_over_mul>::deleteAll() {
+    type* pArray = static_cast<type*>(mpParam);
+    mpParam = nullptr;
+    mLength = 0;
+    mBufsiz = 0;
+    if (pArray != nullptr) {
+        memFree(pArray);
+    }
+}
+
+template <typename type, bool _flag_class_mode, unsigned int _extend_buffer_over_mul>
+inline void MtCollisionUtil::MtArrayTemplate<type, _flag_class_mode, _extend_buffer_over_mul>::memFree(void* padr) {
+    MtMemory::getAllocator(4)->memFree(padr);
+}
+
+inline MtCollisionUtil::MtArrayBasicBase::MtArrayBasicBase() : mLength(0), mBufsiz(0), mpParam(nullptr) {
+}
+
+inline MtCollisionUtil::MtArrayEx::MtArrayEx() : MtArray(), mAutoCreateDTI(nullptr), mAutoCreate(false) {
+}
+
+inline void MtCollisionUtil::MtArrayEx::setAutoCreate(const MtDTI* pDti, bool f) {
+    // unproven
+    mAutoCreateDTI.registDTI(pDti);
+    mAutoCreate = f;
+}
+
+inline void MtCollisionUtil::MtFuncBase::memFree(void* padr) {
+    // unproven
+    ::MtMemoryAllocator::getAllocator(::MtCollisionUtil::MtFuncBase::DTI)->memFree(padr);
+}
+
+__attribute__((used)) inline MtCollisionUtil::MtFuncBase::~MtFuncBase() {
+    // unproven
+    if (mpName != nullptr) {
+        memFree(mpName);
+    }
+}
 
 inline void MtCollisionUtil::MtArrayEx::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::MtCollisionUtil::MtArrayEx::DTI)->memFree(p_addr);

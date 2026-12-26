@@ -116,3 +116,44 @@ namespace nPhysics {
         static GET_INTERNAL_POSITION GetOriginalInternalPositionFunctionTable[7];
     };
 }  // namespace nPhysics
+
+// Included after the classes: the generic bodies below need these complete.
+#include "nPhysicsStruct.h"
+
+inline nPhysics::AABB nPhysics::SHAPE::get_circumscribed_aabb() const {
+    return GetCircumscribedAABBFunctionTable[Type](*this);
+}
+
+inline s32 nPhysics::SHAPE::get_material_no() const {
+    return MaterialNo;
+}
+
+inline u32 nPhysics::SHAPE::get_type() const {
+    return Type;
+}
+
+inline bool nPhysics::SHAPE::isEnable() const {
+    return Type != TYPE_UNKNOWN;
+}
+
+inline void nPhysics::SHAPE::operator=(const nPhysics::SHAPE& source) {
+    // unproven
+    Type = source.Type;
+    MaterialNo = source.MaterialNo;
+    Parameter[0].load(source.Parameter[0]);
+    Parameter[1].load(source.Parameter[1]);
+    Parameter[2].load(source.Parameter[2]);
+    Parameter[3].load(source.Parameter[3]);
+}
+
+inline void nPhysics::SHAPE::set_attribute(const u32 attribute) {
+    Attribute = attribute;
+}
+
+inline void nPhysics::SHAPE::set_material_no(const s32 no) {
+    MaterialNo = no;
+}
+
+inline void nPhysics::SHAPE::set_type(const u32 type) {
+    Type = type;
+}

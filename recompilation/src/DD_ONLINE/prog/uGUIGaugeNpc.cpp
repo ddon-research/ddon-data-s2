@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIGaugeNpc.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -36,7 +37,10 @@
 #include "nDDOUtility.h"
 #include "../../XFramework/nGUI.h"
 #include "nGUIExt.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nQuest.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -77,8 +81,25 @@ void* uGUIGaugeNpc::operator new(size_t sz, u32 align) {
     return uGUIGaugeNpc::getAllocator()->memAlloc(sz, align, uGUIGaugeNpc::DTI.getID());
 }
 
-__attribute__((noinline)) uGUIGaugeNpc::~uGUIGaugeNpc() {
-    // Approximate from the ELF
+uGUIGaugeNpc::uGUIGaugeNpc() {
+    memset(&mData, 0, sizeof(mData));
+    mMode = uGUIGaugeNpcBase::MODE_INVALID;
+    mModeOld = uGUIGaugeNpcBase::MODE_INVALID;
+    mHeadUiType = nGUIExt::HEAD_UI_TYPE_INVALID;
+    mForceVisible = true;
+    mIsDrawTargetIcon = false;
+    mOmWarpIndex = 0u;
+    mOmWarpFrame = 60.0f;
+    mOmWarpNum = 0u;
+    mDownRno = 0u;
+    mMarginIconStatus = 0;
+    mOffsetIconStatus = 0;
+    mOnlineIconWidth = 0.0f;
+    mMarginIconOnline = 0;
+    mSosIconAlpha = 0.1f;
+}
+
+uGUIGaugeNpc::~uGUIGaugeNpc() {
 }
 
 __attribute__((weak)) void uGUIGaugeNpc::setup() {
@@ -108,13 +129,12 @@ void uGUIGaugeNpc::resetMode(uGUIGaugeNpcBase::MODE mode) {
 }
 
 void uGUIGaugeNpc::setObjectName(MT_CTSTR name) {
-    // Approximate from the ELF
     if (name != nullptr) {
         if (name != (&mObjectName.mStr[0])) {
             size_t t0 = strlen(name);
             mObjectName.mLength = (static_cast<int>(t0) <= 127) ? static_cast<unsigned int>(t0) : 127u;
             if (((static_cast<int>(t0) <= 127) ? static_cast<unsigned int>(t0) : 127u) != 0) {
-                memcpy(static_cast<void*>(&mObjectName.mStr[0]), static_cast<const void*>(name), static_cast<size_t>((static_cast<int>(t0) <= 127) ? static_cast<unsigned int>(t0) : 127u));
+                memcpy(static_cast<void*>(&mObjectName.mStr[0]), static_cast<const void*>(name), (static_cast<int>(t0) <= 127) ? static_cast<unsigned int>(t0) : 127u);
                 mObjectName.mStr[(static_cast<int>(t0) <= 127) ? static_cast<unsigned int>(t0) : 127u] = 0;
             } else {
                 mObjectName.mStr[0] = 0;
@@ -127,13 +147,12 @@ void uGUIGaugeNpc::setObjectName(MT_CTSTR name) {
 }
 
 void uGUIGaugeNpc::setTitleName(MT_CTSTR name) {
-    // Approximate from the ELF
     if (name != nullptr) {
         if (name != (&mTitleName.mStr[0])) {
             size_t t0 = strlen(name);
             mTitleName.mLength = (static_cast<int>(t0) <= 127) ? static_cast<unsigned int>(t0) : 127u;
             if (((static_cast<int>(t0) <= 127) ? static_cast<unsigned int>(t0) : 127u) != 0) {
-                memcpy(static_cast<void*>(&mTitleName.mStr[0]), static_cast<const void*>(name), static_cast<size_t>((static_cast<int>(t0) <= 127) ? static_cast<unsigned int>(t0) : 127u));
+                memcpy(static_cast<void*>(&mTitleName.mStr[0]), static_cast<const void*>(name), (static_cast<int>(t0) <= 127) ? static_cast<unsigned int>(t0) : 127u);
                 mTitleName.mStr[(static_cast<int>(t0) <= 127) ? static_cast<unsigned int>(t0) : 127u] = 0;
             } else {
                 mTitleName.mStr[0] = 0;
@@ -197,7 +216,7 @@ void uGUIGaugeNpc::setOmWarpName(u32 warpIndex) {
                 if (((static_cast<int>(t1) <= 127) ? static_cast<unsigned int>(t1) : 127u) == 0) {
                     mTitleName.mStr[0] = 0;
                 } else {
-                    memcpy(static_cast<void*>(&mTitleName.mStr[0]), static_cast<const void*>(mOmWarpNames.elems[(warpIndex <= 2u) ? warpIndex : 0u].ptr()), static_cast<size_t>((static_cast<int>(t1) <= 127) ? static_cast<unsigned int>(t1) : 127u));
+                    memcpy(static_cast<void*>(&mTitleName.mStr[0]), static_cast<const void*>(mOmWarpNames.elems[(warpIndex <= 2u) ? warpIndex : 0u].ptr()), (static_cast<int>(t1) <= 127) ? static_cast<unsigned int>(t1) : 127u);
                     mTitleName.mStr[(static_cast<int>(t1) <= 127) ? static_cast<unsigned int>(t1) : 127u] = 0;
                 }
             }
@@ -207,7 +226,7 @@ void uGUIGaugeNpc::setOmWarpName(u32 warpIndex) {
                 size_t t3 = strlen(mOmWarpNames.elems[0].ptr());
                 mTitleName.mLength = (static_cast<int>(t3) <= 127) ? static_cast<unsigned int>(t3) : 127u;
                 if (((static_cast<int>(t3) <= 127) ? static_cast<unsigned int>(t3) : 127u) != 0) {
-                    memcpy(static_cast<void*>(&mTitleName.mStr[0]), static_cast<const void*>(mOmWarpNames.elems[0].ptr()), static_cast<size_t>((static_cast<int>(t3) <= 127) ? static_cast<unsigned int>(t3) : 127u));
+                    memcpy(static_cast<void*>(&mTitleName.mStr[0]), static_cast<const void*>(mOmWarpNames.elems[0].ptr()), (static_cast<int>(t3) <= 127) ? static_cast<unsigned int>(t3) : 127u);
                     mTitleName.mStr[(static_cast<int>(t3) <= 127) ? static_cast<unsigned int>(t3) : 127u] = 0;
                 } else {
                     mTitleName.mStr[0] = 0;
@@ -223,7 +242,6 @@ void uGUIGaugeNpc::setOmWarpName(u32 warpIndex) {
 }
 
 void uGUIGaugeNpc::setNameColor() {
-    // Approximate from the ELF
     switch (static_cast<unsigned int>(mMode - 1)) {
         case 0:
         {
@@ -295,7 +313,6 @@ void uGUIGaugeNpc::setNameColor() {
 }
 
 bool uGUIGaugeNpc::isVisibleAreaMasterIcon(u32 npcId) {
-    // Approximate from the ELF
     if (sNpcManager::getInstance()->isHaveEnableFunction(npcId, 21u)) {
         if (mpUnit != nullptr) {
             uControlNpc* t0 = mpUnit->getCtrlNpc();
@@ -327,14 +344,30 @@ bool uGUIGaugeNpc::isVisibleAreaMasterIcon(u32 npcId) {
     return false;
 }
 
-__attribute__((weak)) bool uGUIGaugeNpc::checkFloorGroup() const {
-    DDON_STUB("uGUIGaugeNpc::checkFloorGroup")
-    return {};
+bool uGUIGaugeNpc::checkFloorGroup() const {
+    bool is_my_player_floor_group = false;
+    if (mMode == MODE_PLAYER) {
+        is_my_player_floor_group = true;
+    } else if (mpUnit != nullptr && mpUnit->isEnable()) {
+        cGUIFloorManager* const floor_manager = static_cast<sGUIExt*>(sGUI::getInstance())->mMap.getFloorManager();
+        const s32 hit_floor_group_no = floor_manager != nullptr ? floor_manager->getHitFloorGroupNo() : cGUIFloorManager::DISABLE_GROUP;
+        if (mMode == MODE_OM && mpUnit->isOmModel()) {
+            uOmModel* const om_model = static_cast<uOmModel*>(mpUnit);
+            cOmControl* const om_ctrl = om_model->mOmComp.mpOmControl;
+            if (om_ctrl != nullptr) {
+                const s32 om_gloor_group_no = om_ctrl->mFloorGroupNo;
+                is_my_player_floor_group = om_gloor_group_no == cGUIFloorManager::DISABLE_GROUP || om_gloor_group_no == hit_floor_group_no;
+            }
+        } else {
+            cContextInstance* const unit_context = mpUnit->getContextInst();
+            if (unit_context != nullptr && unit_context->isValid()) {
+                const s32 unit_floor_group_no = cContextInterface::getFloorGroupNo(unit_context);
+                is_my_player_floor_group = unit_floor_group_no == cGUIFloorManager::DISABLE_GROUP || unit_floor_group_no == hit_floor_group_no;
+            }
+        }
+    }
+    return is_my_player_floor_group;
 }
-
-inline uGUIGaugeNpc::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIGaugeNpc::MyDTI uGUIGaugeNpc::DTI("uGUIGaugeNpc", &::uGUIGaugeNpcBase::DTI, 4064ul, 0u, 0u);
 
 MtObject* uGUIGaugeNpc::MyDTI::newInstance() const {
     return new (16u) uGUIGaugeNpc;
@@ -368,18 +401,72 @@ bool uGUIGaugeNpc::IOcdIcon::isOcdAccumulating(u32 ocdId) const {
     return false;
 }
 
-__attribute__((weak)) void uGUIGaugeNpc::IOcdIcon::setOcdIcon(u32 iconIndex, u32 ocdId, nGUIExt::OCD_ICON_ANIM iconAnim, f32 animFrame) {
-    DDON_STUB("uGUIGaugeNpc::IOcdIcon::setOcdIcon")
-    /* stub */
+void uGUIGaugeNpc::IOcdIcon::setOcdIcon(u32 iconIndex, u32 ocdId, nGUIExt::OCD_ICON_ANIM iconAnim, f32 animFrame) {
+    // Approximate from the ELF
+    cGUIInstAnimation* const inst_anim = mOwner.mpINST_fix_jyoutais.elems[(iconIndex <= 1u) ? iconIndex : 0u];
+    if (inst_anim == nullptr) {
+        return;
+    }
+    inst_anim->setVisible(true);
+    inst_anim->setExecute(true);
+    mOwner.mStatusIcons.elems[(iconIndex <= 1u) ? iconIndex : 0u].set(ocdId);
+    if (mOwner.mData.mpOBJ_fix_gaugepc_m_name != nullptr) {
+        inst_anim->setPositionX(((0.5f * (mOwner.mData.mpOBJ_fix_gaugepc_m_name->getMessageWidth() + static_cast<float>(mOwner.mOffsetIconStatus))) + static_cast<float>(static_cast<int>(iconIndex * mOwner.mOffsetIconStatus))) + static_cast<float>(mOwner.mMarginIconStatus));
+    } else {
+        inst_anim->setPositionX(((0.5f * (0.0f + static_cast<float>(mOwner.mOffsetIconStatus))) + static_cast<float>(static_cast<int>(iconIndex * mOwner.mOffsetIconStatus))) + static_cast<float>(mOwner.mMarginIconStatus));
+    }
 }
 
 const MtDTI& uGUIGaugeNpcBase::getDTI() const {
     return uGUIGaugeNpcBase::DTI;
 }
 
-__attribute__((weak)) uGUIGaugeNpcBase::MODE uGUIGaugeNpcBase::GetMode(uDDOModel* unit) {
-    DDON_STUB("uGUIGaugeNpcBase::GetMode")
-    return {};
+uGUIGaugeNpcBase::MODE uGUIGaugeNpcBase::GetMode(uDDOModel* unit) {
+    // Approximate from the ELF
+    if (unit != nullptr) {
+        if (unit->isEnable()) {
+            if (unit->mIsCharacter) {
+                if (unit->mIsPlayer) {
+                    if (unit != sPlayerManager::getInstance()->mpMyPlayer) {
+                        cContextInstHm* const context = unit->mContextInterface.getContextInstHm();
+                        if (context != nullptr) {
+                            if (context->isValid()) {
+                                const u32 character_id = cContextInterface::getPlCharacterId(context);
+                                return static_cast<MODE>(!sContextManager::getInstance()->isPartyMember(character_id, 0u) ? 3 : 1);
+                            }
+                        }
+                        return MODE_INVALID;
+                    } else {
+                        return MODE_PLAYER;
+                    }
+                } else {
+                    if (!unit->mIsPawn) {
+                        if (unit->getCtrl() != nullptr) {
+                            if (unit->getCtrl()->mCtrlType == 16) {
+                                if (static_cast<uControlNpc*>(unit->getCtrl())->isAttend()) {
+                                    return MODE_DEFENCE;
+                                } else {
+                                    return MODE_NPC;
+                                }
+                            } else {
+                                return MODE_INVALID;
+                            }
+                        } else {
+                            return MODE_INVALID;
+                        }
+                    } else {
+                        return MODE_CHARACTER_LIFE;
+                    }
+                }
+            } else {
+                return static_cast<MODE>(static_cast<unsigned int>((static_cast<unsigned long>((*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(unit) + 8040)) & 256) >> 8) * 5ul));
+            }
+        } else {
+            return MODE_INVALID;
+        }
+    } else {
+        return MODE_INVALID;
+    }
 }
 
 uGUIGaugeNpcBase::~uGUIGaugeNpcBase() {
@@ -412,7 +499,6 @@ void uGUIGaugeNpcBase::move() {
 }
 
 void uGUIGaugeNpcBase::moveAfter() {
-    // Approximate from the ELF
     this->uGUIBase::moveAfter();
     if (((mBeFlag & 7u) == 2) && ((mUnitAttr & 18u) == 18)) {
         setPriority(mPrioIssueIdx, true);
@@ -447,7 +533,7 @@ void uGUIGaugeNpcBase::applyWorldOffset(const MtVector3& offset, const MtVector3
 void uGUIGaugeNpcBase::setUnit(uDDOModel* pUnit) {
     mpUnit = pUnit;
     if (pUnit != nullptr) {
-        if ((pUnit->mUnitId & 16u) != 0) {
+        if (pUnit->mIsHuman) {
             mpHuman = static_cast<uHuman*>(pUnit);
         } else {
             mpHuman = nullptr;
@@ -457,7 +543,7 @@ void uGUIGaugeNpcBase::setUnit(uDDOModel* pUnit) {
     }
 }
 
-__attribute__((weak)) void uGUIGaugeNpcBase::setupInstances() {
+void uGUIGaugeNpcBase::setupInstances() {
     mpINST_Null = static_cast<cGUIInstNull*>(getInstance(467u, false));
     mpINST_Null_all = static_cast<cGUIInstNull*>(getInstance(370u, false));
     mpINST_target = static_cast<cGUIInstAnimation*>(getInstance(508u, false));
@@ -486,13 +572,8 @@ __attribute__((weak)) bool uGUIGaugeNpcBase::updatePos(const uDDOModel* unit) {
     return {};
 }
 
-inline uGUIGaugeNpcBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIGaugeNpcBase::MyDTI uGUIGaugeNpcBase::DTI("uGUIGaugeNpcBase", &::uGUIBase::DTI, 2432ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uGUIGaugeNpcBase::MyDTI::newInstance() const {
-    DDON_STUB("uGUIGaugeNpcBase::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIGaugeNpcBase::MyDTI::newInstance() const {
+    return new (16u) uGUIGaugeNpcBase;
 }
 
 const MtDTI& uGUITouchTargetSelector::getDTI() const {
@@ -503,13 +584,10 @@ void* uGUITouchTargetSelector::operator new(size_t sz, u32 align) {
     return uGUITouchTargetSelector::getAllocator()->memAlloc(sz, align, uGUITouchTargetSelector::DTI.getID());
 }
 
-uGUITouchTargetSelector::uGUITouchTargetSelector() {
-    DDON_STUB("uGUITouchTargetSelector::uGUITouchTargetSelector")
-    /* stub */
+uGUITouchTargetSelector::uGUITouchTargetSelector() : mpOBJ_target_m_key(nullptr), mpOBJ_target_left(nullptr), mpOBJ_target_right(nullptr), mpOBJ_target_center(nullptr) {
 }
 
 uGUITouchTargetSelector::~uGUITouchTargetSelector() {
-    // Approximate from the ELF
 }
 
 void uGUITouchTargetSelector::setup() {
@@ -542,12 +620,19 @@ __attribute__((weak)) void uGUITouchTargetSelector::updateWait() {
     /* stub */
 }
 
+MtObject* uGUITouchTargetSelector::MyDTI::newInstance() const {
+    return new (16u) uGUITouchTargetSelector;
+}
+
+inline uGUIGaugeNpcBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIGaugeNpcBase::MyDTI uGUIGaugeNpcBase::DTI("uGUIGaugeNpcBase", &::uGUIBase::DTI, 2432ul, 0u, 0u);
+
+inline uGUIGaugeNpc::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIGaugeNpc::MyDTI uGUIGaugeNpc::DTI("uGUIGaugeNpc", &::uGUIGaugeNpcBase::DTI, 4064ul, 0u, 0u);
+
 inline uGUITouchTargetSelector::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uGUITouchTargetSelector::MyDTI uGUITouchTargetSelector::DTI("uGUITouchTargetSelector", &::uGUIGaugeNpcBase::DTI, 2480ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uGUITouchTargetSelector::MyDTI::newInstance() const {
-    DDON_STUB("uGUITouchTargetSelector::MyDTI::newInstance")
-    return nullptr;
-}
 

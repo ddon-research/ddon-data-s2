@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "cpEnemyThink.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -25,9 +26,11 @@
 #include "cpThinkBase.h"
 #include "../../generated/shared/nDDOIO.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rTbl2.h"
 #include "res_ptr.h"
-#include "rkThinkData.h"
 #include "sPlayerManager.h"
 #include "sUnitManager.h"
 #include "../../XFramework/uBaseModel.h"
@@ -45,14 +48,44 @@ const MtDTI& cRage::getDTI() const {
     return cRage::DTI;
 }
 
-__attribute__((weak)) bool cRage::checkRageStatus(uDDOModel* pModel) {
-    DDON_STUB("cRage::checkRageStatus")
-    return {};
+bool cRage::checkRageStatus(uDDOModel* pModel) {
+    if (pModel == nullptr) {
+        return false;
+    }
+    mMindStatusFrame -= pModel->getDeltaTime();
+    if (mMindStatusFrame < 0.0f) {
+        mMindStatusFrame = 0.0f;
+    }
+    if (mMindStatusFrame > 0.0f) {
+        return mMindStatus == 1;
+    }
+    if (mMindStatusForced) {
+        return false;
+    }
+    cpHpDamageCtrl* pDamageCtrl = pModel->getHpDamageCtrlPtr();
+    if (pDamageCtrl == nullptr) {
+        return false;
+    }
+    cParentRegionStatus* pMainRegion = pDamageCtrl->findParentRegionFromNo(0);
+    if (pMainRegion != nullptr) {
+        f64 hpmax = pMainRegion->getHpMax();
+        if (!(hpmax > 0.0)) {
+            return false;
+        }
+        f64 rate = pMainRegion->getHp() / hpmax;
+        float hpPer = static_cast<f32>(rate) * 100.0f;
+        if (hpPer <= mStatusStartHpPer && (mEnable || hpPer >= mStatusEndHpPer)) {
+            mMindStatusFrame = mMindStatusFrameMax;
+            mEnable = false;
+            if (mMindStatus == 1) {
+                mNowMindStatus = 1;
+                return true;
+            }
+        }
+    }
+    mNowMindStatus = 0;
+    return false;
 }
-
-inline cRage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cRage::MyDTI cRage::DTI("cRage", &::MtObject::DTI, 40ul, 0u, 0u);
 
 MtObject* cRage::MyDTI::newInstance() const {
     return new (16u) cRage;
@@ -67,7 +100,6 @@ void* cpEnemyThink::operator new(size_t sz, u32 align) {
 }
 
 cpEnemyThink::cpEnemyThink() {
-    // Approximate from the ELF
     mDamagePos = MtVector3::Zero;
     mIsBigEnemy = false;
     mTargetJumpPos = MtVector3::Zero;
@@ -164,19 +196,60 @@ __attribute__((weak)) u32 cpEnemyThink::getActionNo() {
     return {};
 }
 
-__attribute__((weak)) bool cpEnemyThink::isChangeRage() {
-    DDON_STUB("cpEnemyThink::isChangeRage")
-    return {};
+bool cpEnemyThink::isChangeRage() {
+    bool result = false;
+    bool isRage = false;
+    for (u32 i = 0; i < mRage.size(); i++) {
+        if (mRage[i]->checkRageStatus(mpModel) && !isRage) {
+            isRage = true;
+        }
+    }
+    if (!mIsRage && isRage) {
+        result = true;
+    }
+    mIsRage = isRage;
+    return result;
 }
 
-__attribute__((weak)) uDDOModel* cpEnemyThink::getNewTarget() {
-    DDON_STUB("cpEnemyThink::getNewTarget")
+uDDOModel* cpEnemyThink::getNewTarget() {
+    cThinkMgrName::cThinkMgrTargetData* pTargetData = mcThink.mTargetMgr.getpNewTarget();
+    if (pTargetData == nullptr) {
+        return nullptr;
+    }
+    uDDOModel* pObjModel = static_cast<uDDOModel*>(pTargetData->mpTargetChar);
+    if (pObjModel != nullptr && pObjModel->isEnable() && pObjModel->mIsDDOModel) {
+        return pObjModel;
+    }
     return nullptr;
 }
 
-__attribute__((weak)) bool cpEnemyThink::setTargetThinkMgr(const kTHINKDATA& tbl, MtObject* pMtObj, cThinkMgrName::cThinkMgr* pThinkmgr, u32 targetDataIdx) {
-    DDON_STUB("cpEnemyThink::setTargetThinkMgr")
-    return {};
+bool cpEnemyThink::setTargetThinkMgr(const kTHINKDATA& tbl, MtObject* pMtObj, cThinkMgrName::cThinkMgr* pThinkmgr, u32 targetDataIdx) {
+    if (pMtObj != nullptr) {
+        if (!pMtObj->isKindOf(uCharacter::DTI)) {
+            return false;
+        } else {
+            if (targetDataIdx > 22u) {
+                return false;
+            } else {
+                if (pThinkmgr->mTargetMgr.mTargetData[targetDataIdx].mpTargetChar != nullptr) {
+                    if (!pThinkmgr->mTargetMgr.mTargetData[targetDataIdx].mpTargetChar->isKindOf(uDDOModel::DTI)) {
+                        return false;
+                    } else {
+                        uDDOModel* pTgt = static_cast<uDDOModel*>(pThinkmgr->mTargetMgr.mTargetData[targetDataIdx].mpTargetChar);
+                        static_cast<uDDOModel*>(pMtObj)->setTarget(pTgt);
+                        static_cast<uDDOModel*>(pMtObj)->setTargetPos(pTgt->getWorldPos());
+                        return true;
+                    }
+                } else {
+                    static_cast<uDDOModel*>(pMtObj)->setTarget(static_cast<uDDOModel*>(nullptr));
+                    static_cast<uDDOModel*>(pMtObj)->setTargetPos(pThinkmgr->mTargetMgr.mTargetData[targetDataIdx].mTargetPos);
+                    return true;
+                }
+            }
+        }
+    } else {
+        return false;
+    }
 }
 
 __attribute__((weak)) void cpEnemyThink::setResourceRage(rRageTable* pRes) {
@@ -184,12 +257,7 @@ __attribute__((weak)) void cpEnemyThink::setResourceRage(rRageTable* pRes) {
     /* stub */
 }
 
-inline cpEnemyThink::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpEnemyThink::MyDTI cpEnemyThink::DTI("cpEnemyThink", &::cpThinkBase::DTI, 5104ul, 0u, 0u);
-
 MtObject* cpEnemyThink::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cpEnemyThink;
 }
 
@@ -213,13 +281,21 @@ u32 rRageTable::getDataVersion() const {
     return 257;
 }
 
-inline rRageTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rRageTable::MyDTI rRageTable::DTI("rRageTable", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
 MtObject* rRageTable::MyDTI::newInstance() const {
     return new (16u) rRageTable;
 }
+
+inline cpEnemyThink::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpEnemyThink::MyDTI cpEnemyThink::DTI("cpEnemyThink", &::cpThinkBase::DTI, 5104ul, 0u, 0u);
+
+inline cRage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cRage::MyDTI cRage::DTI("cRage", &::MtObject::DTI, 40ul, 0u, 0u);
+
+inline rRageTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rRageTable::MyDTI rRageTable::DTI("rRageTable", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
 template MtTypedArray<cRage>::~MtTypedArray();
 
@@ -227,13 +303,11 @@ template cRage* rTbl2<cRage>::getData(unsigned int);
 
 template bool rTbl2<cRage>::load(MtStream&);
 
-// Approximate from the ELF
 template bool rTbl2<cRage>::loadCore(MtDataReader&);
 
 template const cRage* rTbl2<cRage>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cRage>::getDataNum() const;
 
-// Approximate from the ELF
 template rTbl2<cRage>::~rTbl2();
 

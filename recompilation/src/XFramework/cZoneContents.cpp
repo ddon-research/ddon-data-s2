@@ -21,7 +21,8 @@ const MtDTI& cZoneContents::getDTI() const {
 }
 
 cZoneContents::cZoneContents() {
-    // Approximate from the ELF
+    mCategoryName.value = nullptr;
+    mName.value = nullptr;
     mFlgUse = false;
     mIsNativeData = false;
 }
@@ -41,40 +42,45 @@ void cZoneContents::copy(cZoneContents* pContents) {
     nZone::cContentsPool::copyObjectProperty(static_cast<MtObject*>(this), static_cast<MtObject*>(pContents));
 }
 
-__attribute__((weak)) bool cZoneContents::copyResource(cZoneContents* pContents) {
-    DDON_STUB("cZoneContents::copyResource")
-    return {};
+bool cZoneContents::copyResource(cZoneContents* pContents) {
+    if (pContents == nullptr) {
+        return false;
+    }
+    mName = pContents->mName.ptr();
+    mCategoryName = pContents->mCategoryName.ptr();
+    mFlgUse = pContents->mFlgUse;
+    return false;
 }
 
-__attribute__((weak)) void cZoneContents::createPropertyContentsBase(MtPropertyList& s) {
+void cZoneContents::createPropertyContentsBase(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mName", &mName, 8193u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mCategoryName", &mCategoryName, 8193u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "Use", &mFlgUse, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "Native", &mIsNativeData, 1u, 0u);
 }
 
-__attribute__((weak)) void cZoneContents::setCategoryName(MT_CTSTR CategoryName) {
+void cZoneContents::setCategoryName(MT_CTSTR CategoryName) {
     mName = "";
     mCategoryName = CategoryName;
 }
 
-__attribute__((weak)) void cZoneContents::setContentsName(MT_CTSTR ContentsName) {
+void cZoneContents::setContentsName(MT_CTSTR ContentsName) {
     mName = ContentsName;
 }
 
-__attribute__((weak)) void cZoneContents::setAttribute(u32 attr) {
+void cZoneContents::setAttribute(u32 attr) {
 }
 
-__attribute__((weak)) void cZoneContents::setAttribute(u32 TargetAttribute, bool flag) {
+void cZoneContents::setAttribute(u32 TargetAttribute, bool flag) {
 }
 
-__attribute__((weak)) void cZoneContents::setBroadPhaseSearchMode(u32 SearchMode) {
+void cZoneContents::setBroadPhaseSearchMode(u32 SearchMode) {
 }
 
-__attribute__((weak)) void cZoneContents::setDefaultShapeType(u32 DefaultShapeType) {
+void cZoneContents::setDefaultShapeType(u32 DefaultShapeType) {
 }
 
-__attribute__((weak)) void cZoneContents::setExtendObjectDTI(const MtDTI& NewExtendObjectDTI) {
+void cZoneContents::setExtendObjectDTI(const MtDTI& NewExtendObjectDTI) {
 }
 
 void cZoneContents::copyMainFromGame(cZoneContents* pSourceContents) {
@@ -90,7 +96,6 @@ inline cZoneContents::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 cZoneContents::MyDTI cZoneContents::DTI("cZoneContents", &::MtObject::DTI, 32ul, 0u, 0u);
 
 MtObject* cZoneContents::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cZoneContents;
 }
 

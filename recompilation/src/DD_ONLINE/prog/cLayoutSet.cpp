@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "cLayoutSet.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -15,7 +16,10 @@
 #include "cSetInfoCoord.h"
 #include "../../XFramework/cUnit.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nLayout.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rLayout.h"
 #include "rLayoutGroupParam.h"
 #include "sArchiveManager.h"
@@ -37,8 +41,23 @@ const MtDTI& cLayoutSet::getDTI() const {
 }
 
 cLayoutSet::cLayoutSet() {
-    DDON_STUB("cLayoutSet::cLayoutSet")
-    /* stub */
+    mUnitArray.setAutoDelete(false);
+    mUnitDataArray.setAutoDelete(true);
+    mpRsrc = nullptr;
+    mIsRsrcUsage = false;
+    mIsSetup = false;
+    mAreaNo = -1;
+    mIsNoSet = false;
+    mAppearBit = 0;
+    mAreaHitBit = 0;
+    mSubGroupBit = 0;
+    mpGroupParam = nullptr;
+    mIsAutoSet = true;
+    mIsAutoSetComplete = false;
+    mIsDeleted = false;
+    mUnitScrollSbcComplete = false;
+    mUnitSetResourceComplete = false;
+    mIsBlocking = true;
 }
 
 cLayoutSet::~cLayoutSet() {
@@ -55,8 +74,7 @@ __attribute__((weak)) void cLayoutSet::update() {
     /* stub */
 }
 
-__attribute__((weak)) void cLayoutSet::kill() {
-    // Approximate from the ELF
+void cLayoutSet::kill() {
     finish();
     if (isUseUnitData()) {
         if (mUnitDataArray.mLength != 0) {
@@ -113,7 +131,6 @@ void cLayoutSet::setRequest() {
 }
 
 MtObject* cLayoutSet::getUnit(u32 id) {
-    // Approximate from the ELF
     u32 i = 0;
     if (mUnitArray.mLength != 0) {
         do {
@@ -187,7 +204,6 @@ bool cLayoutSet::isLoadAreaChangeSet() const {
 }
 
 void cLayoutSet::moveSetUnit() {
-    // Approximate from the ELF
     if (mpRsrc != nullptr) {
         if (mpRsrc->isUsage()) {
             if (canSetUnit()) {
@@ -200,7 +216,7 @@ void cLayoutSet::moveSetUnit() {
                                     if (t0 != nullptr) {
                                         if (t0->mpInfo != nullptr) {
                                             if (static_cast<cSetInfoCoord*>(t0->mpInfo)->getAreaHitNo() > -1) {
-                                                if (((static_cast<unsigned long>(getAreaHitBit()) >> static_cast<unsigned long>(static_cast<cSetInfoCoord*>(t0->mpInfo)->getAreaHitNo() & 31)) & 1ul) != 0) {
+                                                if (((getAreaHitBit() >> (static_cast<cSetInfoCoord*>(t0->mpInfo)->getAreaHitNo() & 31)) & 1u) != 0) {
                                                     MtObject* t1 = setLayoutUnit(mpRsrc, i0_3, false, 2u);
                                                     mUnitArray.mpArray[i0_3] = t1;
                                                 }
@@ -219,7 +235,7 @@ void cLayoutSet::moveSetUnit() {
                                 if (t0 != nullptr) {
                                     if (t0->mpInfo != nullptr) {
                                         if (static_cast<cSetInfoCoord*>(t0->mpInfo)->getAreaHitNo() > -1) {
-                                            if (((static_cast<unsigned long>(getAreaHitBit()) >> static_cast<unsigned long>(static_cast<cSetInfoCoord*>(t0->mpInfo)->getAreaHitNo() & 31)) & 1ul) != 0) {
+                                            if (((getAreaHitBit() >> (static_cast<cSetInfoCoord*>(t0->mpInfo)->getAreaHitNo() & 31)) & 1u) != 0) {
                                                 MtObject* t1 = setLayoutUnit(mpRsrc, i0_3, false, 2u);
                                                 mUnitArray.mpArray[i0_3] = t1;
                                             }
@@ -251,7 +267,6 @@ MtObject* cLayoutSet::setLayoutUnit(rLayout* pLayout, u32 no, bool isFroceSet, u
 }
 
 bool cLayoutSet::isUnitDataEmpty(u32 no) {
-    // Approximate from the ELF
     if (isUseUnitData()) {
         return static_cast<cUnitData*>(mUnitDataArray.getBuffer()[static_cast<int>(no)])->mState == STATE_EMPTY;
     } else {
@@ -280,9 +295,8 @@ inline cLayoutSet::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32
 
 cLayoutSet::MyDTI cLayoutSet::DTI("cLayoutSet", &::MtObject::DTI, 136ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cLayoutSet::MyDTI::newInstance() const {
-    DDON_STUB("cLayoutSet::MyDTI::newInstance")
-    return nullptr;
+MtObject* cLayoutSet::MyDTI::newInstance() const {
+    return new (16u) cLayoutSet;
 }
 
 const MtDTI& cLayoutSet::cUnitData::getDTI() const {

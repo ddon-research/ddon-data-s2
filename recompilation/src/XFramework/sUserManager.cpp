@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "sUserManager.h"
 #include "../MT/MtAllocator.h"
 #include "../MT/MtDTI.h"
@@ -15,6 +16,10 @@
 #define DDON_STUB(name)
 #endif
 
+using __int32_t = int;
+using int32_t = __int32_t;
+extern "C" int32_t sceUserServiceGetEvent(SceUserServiceEvent*);
+
 const MtDTI& sUserManager::getDTI() const {
     return sUserManager::DTI;
 }
@@ -28,14 +33,41 @@ __attribute__((noinline)) sUserManager::~sUserManager() {
     /* stub */
 }
 
-__attribute__((weak)) void sUserManager::move() {
-    DDON_STUB("sUserManager::move")
-    /* stub */
+void sUserManager::move() {
+    SceUserServiceEvent event;
+    while (::sceUserServiceGetEvent(&event) == 0) {
+        switch (event.eventType) {
+        case SCE_USER_SERVICE_EVENT_TYPE_LOGIN:
+            addUser(event.userId);
+            break;
+        case SCE_USER_SERVICE_EVENT_TYPE_LOGOUT:
+            removeUser(event.userId);
+            break;
+        }
+    }
+    checkPadConnection();
 }
 
-__attribute__((weak)) void sUserManager::initializeInfo() {
-    DDON_STUB("sUserManager::initializeInfo")
-    /* stub */
+void sUserManager::initializeInfo() {
+    for (int i = 0; i < 4; i++) {
+        mUser[i].initialize();
+    }
+    extern int scePadOpen(int32_t, int32_t, int32_t, const void*) __asm__("scePadOpen");
+    mPadTVRemote.mPortType = 16;
+    mPadTVRemote.mUserId = 255;
+    mPadTVRemote.mHandler = scePadOpen(255, 16, 0, nullptr);
+    if (mPadTVRemote.mHandler < 0) {
+        mPadTVRemote.mHandler = 0;
+        mPadTVRemote.mIsConnected = false;
+    }
+    SceUserServiceEvent event;
+    while (::sceUserServiceGetEvent(&event) == 0) {
+        if (event.eventType == SCE_USER_SERVICE_EVENT_TYPE_LOGIN) {
+            addUser(event.userId);
+        } else if (event.eventType == SCE_USER_SERVICE_EVENT_TYPE_LOGOUT) {
+            removeUser(event.userId);
+        }
+    }
 }
 
 s32 sUserManager::getUserId(s32 UserNo) {
@@ -50,14 +82,12 @@ bool sUserManager::isPadConnected(s32 padno) {
     return mUser[padno].mPad.mIsConnected;
 }
 
-__attribute__((weak)) void sUserManager::addListener(cUserManagerListener* listener) {
-    DDON_STUB("sUserManager::addListener")
-    /* stub */
+void sUserManager::addListener(cUserManagerListener* listener) {
+    mListener.insert(listener);
 }
 
-__attribute__((weak)) void sUserManager::removeListener(cUserManagerListener* listener) {
-    DDON_STUB("sUserManager::removeListener")
-    /* stub */
+void sUserManager::removeListener(cUserManagerListener* listener) {
+    mListener.erase(listener);
 }
 
 s32 sUserManager::getPadHandler(s32 userId) {
@@ -109,5 +139,22 @@ MtObject* sUserManager::MyDTI::newInstance() const {
 __attribute__((weak)) void sUserManager::UserInfo::makeUser(s32 ID) {
     DDON_STUB("sUserManager::UserInfo::makeUser")
     /* stub */
+}
+
+inline void sUserManager::GamepadInfo::initialize() {
+    mPortType = -1;
+    mUserId = -1;
+    mHandler = -1;
+    mIsConnected = false;
+}
+
+inline void sUserManager::UserInfo::initialize() {
+    mId = -1;
+    mColor = SCE_USER_SERVICE_USER_COLOR_BLUE;
+    memset(mUserName, 0, sizeof(mUserName));
+    mIsLogin = false;
+    mIsGuest = false;
+    mPad.initialize();
+    mPadSpec.initialize();
 }
 

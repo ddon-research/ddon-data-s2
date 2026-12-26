@@ -38,23 +38,32 @@ class MtUI;
 class MtVector3;
 class cContextInstance;
 class cGroupParam;
+class cHmActBringOMLoop;
+class cHmActBringOMSuccess;
+class cJob04AttackS;
 class cLayoutSet;
 class cLayoutSetEnemy;
 class cLayoutSetGeneralPoint;
 class cLayoutSetNpc;
 class cLayoutSetOm;
+class cMainQuestManager;
 class cNamedParam;
 class cOmControl;
 class cQuestUnitManager;
+class cTalkStatePawnExpeditionReward;
 class cUnit;
+class cpCatchCtrl;
+class cpLayout;
 namespace nLayout { class cGameDataCache; }
 namespace nLayout { struct stLayoutID; }
 namespace nLayout { struct stReserveID; }
 namespace nLayout { struct stSplitID; }
 namespace nNetBase { class cNetBase; }
+namespace nNetMsg { class cNetMsgGameNormal; }
 class rLayoutGroupParamList;
 class rLayoutPreset;
 class rNamedParam;
+class sContextManager;
 class uBaseModel;
 class uControl;
 class uControlEnemy;
@@ -85,6 +94,17 @@ using uintptr = __uintptr_t;
 
 class sSetManager : public cSystem
 {
+    friend class cHmActBringOMLoop;
+    friend class cHmActBringOMSuccess;
+    friend class cJob04AttackS;
+    friend class cLayoutSetEnemy;
+    friend class cMainQuestManager;
+    friend class cTalkStatePawnExpeditionReward;
+    friend class cpCatchCtrl;
+    friend class cpLayout;
+    friend class nNetMsg::cNetMsgGameNormal;
+    friend class sContextManager;
+    friend class uDDOModel;
 public:
     enum UNIT_STATE
     {
@@ -139,6 +159,7 @@ public:
 public:
     class cUnitData : public MtObject
     {
+        friend class sSetManager;
     public:
         class MyDTI;
     public:
@@ -277,6 +298,7 @@ public:
 public:
     class cEnemyDie : public MtObject
     {
+        friend class nNetMsg::cNetMsgGameNormal;
     public:
         class MyDTI;
     public:
@@ -716,7 +738,7 @@ inline sSetManager* sSetManager::getInstance() {
 }
 
 inline u32 sSetManager::getEnemyDieNum() {
-    return this->mEnemyDie.::MtArray::mLength;
+    return this->mEnemyDie.::MtArray::length();
 }
 
 inline u32 sSetManager::getSetCount() const {
@@ -743,12 +765,24 @@ inline void sSetManager::cUnitData::setPrio(u32 prio) {
     this->mPrio = prio;
 }
 
+inline u32 sSetManager::cUnitData::getReserveIDGroup() const {
+    return this->mReserveID.mGroup;
+}
+
+inline u32 sSetManager::cUnitData::getReserveIDID() const {
+    return this->mReserveID.mID;
+}
+
 inline void* sSetManager::cOmGroupData::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
 inline sSetManager::cOmGroupData::cOmGroupData() {
     this->mGroupData = 511;
+}
+
+inline bool sSetManager::cOmGroupData::isEmpty() const {
+    return (this->mGroupData & 511u) == 511;
 }
 
 inline void* sSetManager::cEnemyDie::operator new(size_t sz, void* p_addr) {
@@ -773,6 +807,120 @@ inline sSetManager::CreateContextParam::CreateContextParam() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../MT/MtProperty.h"
+#include "../../MT/MtPropertyList.h"
+#include "sNpcManager.h"
+#include "sOmManager.h"
+
+template <typename Type>
+const MtDTI& sSetManager::cLotMgr<Type>::getDTI() const {
+    return sSetManager::cLotMgr<Type>::DTI;
+}
+
+template <typename Type>
+sSetManager::cLotMgr<Type>::~cLotMgr() {
+}
+
+template <typename Type>
+void sSetManager::cLotMgr<Type>::erasePartsLot(const nLayout::stSplitID& splitID) {
+    Type* pLot;
+    u32 i = 0;
+    while (i < mArray.length()) {
+        pLot = static_cast<Type*>(mArray[i]);
+        if (pLot->getGroupParam() != nullptr && pLot->getGroupParam()->isParts()) {
+            if (pLot->mSplitID == splitID) {
+                pLot->splitKillSub();
+                pLot->kill();
+                mArray.erase(i);
+                continue;
+            }
+        }
+        i++;
+    }
+}
+
+template <typename Type>
+inline MtTypedArray<cGroupParam>& sSetManager::cLotMgr<Type>::getGroupList() {
+    return mGroupList;
+}
+
+template <typename Mgr>
+cGroupParam* sSetManager::getGroupParam(Mgr& mgr, u32 group) {
+    // workaround
+    MtTypedArray<cGroupParam>& list = *reinterpret_cast<MtTypedArray<cGroupParam>*>(reinterpret_cast<u8*>(&mgr) + 0x30);
+    for (u32 i = 0; i < list.length(); i++) {
+        cGroupParam* pParam = list[i];
+        if (pParam->getGroup() == group) {
+            return pParam;
+        }
+    }
+    return nullptr;
+}
+
+inline void sSetManager::callbackEmKilled(nLayout::stLayoutID layoutID, s32 setNo, u32 enemyId) {
+    sPlayerManager::getInstance()->callbackDeadEnemy();
+}
+
+inline MtArray& sSetManager::getGroupList(rLayout::TYPE lotType) {
+    // unproven
+    // workaround
+    switch (lotType) {
+    case rLayout::TYPE_SCR:
+        return *reinterpret_cast<MtArray*>(reinterpret_cast<u8*>(&mScrLotMgr) + 0x30);
+    case rLayout::TYPE_PLAN:
+        return *reinterpret_cast<MtArray*>(reinterpret_cast<u8*>(&mQOmLotMgr) + 0x30);
+    case rLayout::TYPE_ENEMY:
+        return *reinterpret_cast<MtArray*>(reinterpret_cast<u8*>(&mEmLotMgr) + 0x30);
+    case rLayout::TYPE_NPC:
+        return *reinterpret_cast<MtArray*>(reinterpret_cast<u8*>(&mNpcLotMgr) + 0x30);
+    case rLayout::TYPE_TARGET:
+        return *reinterpret_cast<MtArray*>(reinterpret_cast<u8*>(&mGpLotMgr) + 0x30);
+    default:
+        return *reinterpret_cast<MtArray*>(reinterpret_cast<u8*>(&mEmLotMgr) + 0x30);
+    }
+}
+
+inline uBaseModel* sSetManager::getLayoutUnitQuest(u32 uniqueId) {
+    uBaseModel* punit = sNpcManager::getInstance()->getLayoutUnit(uniqueId);
+    if (punit != nullptr) {
+        return punit;
+    }
+    return sOmManager::getInstance()->getLayoutUnit(uniqueId);
+}
+
+inline void sSetManager::parallelUpdateGroup(rLayout::TYPE lotType, uintptr interlock, bool isCheckKillArea) {
+    s32* interlock_address = reinterpret_cast<s32*>(interlock);
+    MtArray& ar = getGroupList(lotType);
+    for (;;) {
+        // workaround
+        s32 idx = ::sceAtomicDecrement32(interlock_address) - 1;
+        if (idx < 0) {
+            break;
+        }
+        cGroupParam* pGP = static_cast<cGroupParam*>(ar[idx]);
+        if (pGP != nullptr) {
+            pGP->update(isCheckKillArea);
+        }
+    }
+}
+
+inline void sSetManager::releaseOmSetData() {
+    mQOmLotMgr.kill();
+}
+
+inline void sSetManager::releaseScrSetData() {
+    mScrLotMgr.kill();
+}
+
+inline void sSetManager::updateGroup(rLayout::TYPE lotType, bool isCheckKillArea) {
+    MtArray& ar = getGroupList(lotType);
+    for (u32 i = 0; i < ar.length(); i++) {
+        cGroupParam* pGP = static_cast<cGroupParam*>(ar[i]);
+        if (pGP != nullptr) {
+            pGP->update(isCheckKillArea);
+        }
+    }
+}
 
 inline MtAllocator* sSetManager::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::sSetManager::DTI);
@@ -794,8 +942,18 @@ inline void sSetManager::cOmGroupData::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sSetManager::cOmGroupData::DTI)->memFree(p_addr);
 }
 
+inline void* sSetManager::cEnemyDie::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::sSetManager::cEnemyDie::DTI)->memAlloc(sz, align, ::sSetManager::cEnemyDie::DTI.::MtDTI::getID());
+}
+
 inline void sSetManager::cEnemyDie::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sSetManager::cEnemyDie::DTI)->memFree(p_addr);
+}
+
+inline sSetManager::cEnemyDie::cEnemyDie() {
+    this->mLayoutId.mLayoutID = 0x3FFFFFF;
+    this->mSetNo = -1;
+    this->mEnemyId = 0;
 }
 
 inline void* sSetManager::CreateContextParam::operator new(size_t sz, u32 align) {

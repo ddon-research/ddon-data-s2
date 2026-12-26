@@ -26,7 +26,6 @@ MT_CTSTR rLandInfo::getExt() const {
 }
 
 rLandInfo::~rLandInfo() {
-    // Approximate from the ELF
     if (mLandInfo.mLength != 0) {
         u32 v0_0 = mLandInfo.mLength;
         unsigned int i0_3 = 0;
@@ -58,7 +57,7 @@ void rLandInfo::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mLandInfo", static_cast<MtObject*>(&mLandInfo), 0u, 0u);
 }
 
-__attribute__((weak)) bool rLandInfo::save(MtStream& out) {
+bool rLandInfo::save(MtStream& out) {
     MtDataWriter w(out, 0x1000u, 0x1000u);
     w.writeU32(0x49414cu);
     w.writeU32(2u);
@@ -97,7 +96,6 @@ const MtDTI& rLandInfo::cLandInfo::getDTI() const {
 }
 
 rLandInfo::cLandInfo::~cLandInfo() {
-    // Approximate from the ELF
     if (mAreaArray.mLength != 0) {
         u32 v0_0 = mAreaArray.mLength;
         unsigned int i0_3 = 0;

@@ -202,6 +202,11 @@ inline CPacket::CPacket() {
     // unproven
 }
 
+inline void CPacket::Update() {
+    // unproven
+    *reinterpret_cast<u16*>(m_pReader) = __builtin_bswap16(static_cast<u16>(Size()));
+}
+
 __attribute__((used)) inline CPacket::~CPacket() {
     // unproven
 }
@@ -212,6 +217,14 @@ inline CPacketBase::CPacketBase() {
     m_pStart = m_pBuffer = static_cast<unsigned char*>(mpAllocator->memAlloc(BuffSize, 16));
     m_pEnd = m_pStart + BuffSize;
     m_pReader = m_pWriter = m_pStart;
+}
+
+inline const void* CPacketBase::Data() const {
+    return m_pReader;
+}
+
+inline DWORD CPacketBase::Size() const {
+    return static_cast<DWORD>(m_pWriter - m_pReader);
 }
 
 __attribute__((used)) inline CPacketBase::~CPacketBase() {

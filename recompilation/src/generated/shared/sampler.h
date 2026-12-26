@@ -66,3 +66,43 @@ namespace sce {
         };
     }  // namespace Gnm
 }  // namespace sce
+
+inline void sce::Gnm::Sampler::init() {
+    m_regs[0] = m_regs[1] = m_regs[2] = m_regs[3] = 0;
+}
+
+inline void sce::Gnm::Sampler::setAnisotropyRatio(sce::Gnm::AnisotropyRatio anisotropyRatio) {
+    m_regs[0] = (m_regs[0] & ~0xE00u) | ((anisotropyRatio << 9) & 0xE00u);
+}
+
+inline void sce::Gnm::Sampler::setBorderColor(sce::Gnm::BorderColor borderColorMode) {
+    m_regs[3] = (m_regs[3] & ~0xC0000000u) | ((borderColorMode << 30) & 0xC0000000u);
+}
+
+inline void sce::Gnm::Sampler::setDepthCompareFunction(sce::Gnm::DepthCompare depthCompareFunc) {
+    m_regs[0] = (m_regs[0] & ~0x7000u) | ((depthCompareFunc << 12) & 0x7000u);
+}
+
+inline void sce::Gnm::Sampler::setLodBias(int32_t bias, int32_t secBias) {
+    m_regs[2] = (m_regs[2] & ~(0x3FFFu | 0xFC000u)) | ((bias << 0) & 0x3FFFu) | ((secBias << 14) & 0xFC000u);
+}
+
+inline void sce::Gnm::Sampler::setLodRange(uint32_t minLod, uint32_t maxLod) {
+    m_regs[1] = (m_regs[1] & ~(0xFFFu | 0xFFF000u)) | ((minLod << 0) & 0xFFFu) | ((maxLod << 12) & 0xFFF000u);
+}
+
+inline void sce::Gnm::Sampler::setMipFilterMode(sce::Gnm::MipFilterMode mipFilter) {
+    m_regs[2] = (m_regs[2] & ~0xC000000u) | ((mipFilter << 26) & 0xC000000u);
+}
+
+inline void sce::Gnm::Sampler::setWrapMode(sce::Gnm::WrapMode x, sce::Gnm::WrapMode y, sce::Gnm::WrapMode z) {
+    m_regs[0] = (m_regs[0] & ~(0x7u | 0x38u | 0x1C0u)) | ((x << 0) & 0x7u) | ((y << 3) & 0x38u) | ((z << 6) & 0x1C0u);
+}
+
+inline void sce::Gnm::Sampler::setXyFilterMode(sce::Gnm::FilterMode magFilter, sce::Gnm::FilterMode minFilter) {
+    m_regs[2] = (m_regs[2] & ~(0x300000u | 0xC00000u)) | ((magFilter << 20) & 0x300000u) | ((minFilter << 22) & 0xC00000u);
+}
+
+inline void sce::Gnm::Sampler::setZFilterMode(sce::Gnm::ZFilterMode zFilter) {
+    m_regs[2] = (m_regs[2] & ~0x3000000u) | ((zFilter << 24) & 0x3000000u);
+}

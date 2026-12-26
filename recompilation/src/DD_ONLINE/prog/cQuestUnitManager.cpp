@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include <ymath.h>
 #include "cQuestUnitManager.h"
 #include "../../MT/MtAllocator.h"
@@ -20,8 +21,11 @@
 #include "cSetInfoOm.h"
 #include "../../XFramework/cUnit.h"
 #include "cpLayout.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nLayout.h"
 #include "nQuest.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rOmParam.h"
 #include "rQuestList.h"
 #include "sContextManager.h"
@@ -46,13 +50,44 @@ cQuestUnitGroup::~cQuestUnitGroup() {
     release();
 }
 
-__attribute__((weak)) void cQuestUnitGroup::move() {
-    DDON_STUB("cQuestUnitGroup::move")
-    /* stub */
+void cQuestUnitGroup::move() {
+    if (mpGroup == nullptr) {
+        return;
+    }
+    for (u32 i = 0; i < mCtrlListOm.length(); i++) {
+        cOmControl* pOm = mCtrlListOm[i];
+        if (pOm != nullptr && !pOm->isEnableCtrl()) {
+            mCtrlListOm.erase(pOm);
+            i--;
+        }
+    }
+    for (u32 i = 0; i < mCtrlListNpc.length(); i++) {
+        uControlNpc* pNpc = mCtrlListNpc[i];
+        if (pNpc != nullptr && !pNpc->isEnable()) {
+            mCtrlListNpc.erase(pNpc);
+            i--;
+        }
+    }
+    for (u32 i = 0; i < mpGroup->mQusetSet.length(); i++) {
+        cQuestSet* pSet = mpGroup->mQusetSet[i];
+        if (pSet == nullptr) {
+            continue;
+        }
+        if (pSet->mpSetInfo == nullptr) {
+            continue;
+        }
+        switch (pSet->mKind) {
+        case nLayout::U_OM:
+            updateOm(pSet, i);
+            break;
+        case nLayout::U_NPC:
+            updateNpc(pSet, i);
+            break;
+        }
+    }
 }
 
-__attribute__((weak)) void cQuestUnitGroup::release() {
-    // Approximate from the ELF
+void cQuestUnitGroup::release() {
     if (mpGroup != nullptr) {
         if (mCtrlListOm.mLength != 0) {
             for (unsigned int i0_3 = 0;;) {
@@ -79,7 +114,7 @@ __attribute__((weak)) void cQuestUnitGroup::release() {
                 if (mCtrlListNpc.getBuffer()[static_cast<int>(i3_3)] == nullptr) {
                     v4_0 = v3_0;
                 } else {
-                    if (!static_cast<cUnit*>(mCtrlListNpc.getBuffer()[static_cast<int>(i3_3)])->isEnable()) {
+                    if (!static_cast<uControlNpc*>(mCtrlListNpc.getBuffer()[static_cast<int>(i3_3)])->isEnable()) {
                         v4_0 = v3_0;
                     } else {
                         sControlManager::getInstance()->releaseUnit(static_cast<uControl*>(mCtrlListNpc.getBuffer()[static_cast<int>(i3_3)]));
@@ -111,14 +146,50 @@ __attribute__((weak)) void cQuestUnitGroup::release() {
     }
 }
 
-__attribute__((weak)) void cQuestUnitGroup::updateOm(cQuestSet* pSet, u32 idx) {
-    DDON_STUB("cQuestUnitGroup::updateOm")
-    /* stub */
+void cQuestUnitGroup::updateOm(cQuestSet* pSet, u32 idx) {
+    if (mpGroup == nullptr) {
+        return;
+    }
+    u32 uniqueId = nLayout::createUniqueIDQuestSet(mQuestId, sGame::getInstance()->getStageNo(), mpGroup->mGroupNo, pSet->mUnitNo);
+    cOmControl* pOm = sOmManager::getInstance()->getOmCtrl(uniqueId);
+    if (mpGroup->getEraseCondition() != 0 && !sQuestManagerExt::getInstance()->isQuestLayoutFlag(mpGroup->getEraseCondition(), nQuest::QUEST_ID(mQuestId))) {
+        if (pOm != nullptr) {
+            sOmManager::getInstance()->releaseOmCtrl(pOm);
+            mCtrlListOm.erase(pOm);
+        }
+        return;
+    }
+    if (mpGroup->getCondition() == 0 || sQuestManagerExt::getInstance()->isQuestLayoutFlag(mpGroup->getCondition(), nQuest::QUEST_ID(mQuestId))) {
+        if (pOm == nullptr) {
+            pOm = createOm(pSet);
+            if (pOm != nullptr) {
+                mCtrlListOm.add(pOm);
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void cQuestUnitGroup::updateNpc(cQuestSet* pSet, u32 idx) {
-    DDON_STUB("cQuestUnitGroup::updateNpc")
-    /* stub */
+void cQuestUnitGroup::updateNpc(cQuestSet* pSet, u32 idx) {
+    if (mpGroup == nullptr) {
+        return;
+    }
+    u32 uniqueId = nLayout::createUniqueIDQuestSet(mQuestId, sGame::getInstance()->getStageNo(), mpGroup->mGroupNo, pSet->mUnitNo);
+    uControlNpc* pNpc = static_cast<uControlNpc*>(sControlManager::getInstance()->getUnitFromUniqueId(uniqueId));
+    if (mpGroup->getEraseCondition() != 0 && !sQuestManagerExt::getInstance()->isQuestLayoutFlag(mpGroup->getEraseCondition(), nQuest::QUEST_ID(mQuestId))) {
+        if (pNpc != nullptr) {
+            sControlManager::getInstance()->releaseUnit(pNpc);
+            mCtrlListNpc.erase(pNpc);
+        }
+        return;
+    }
+    if (mpGroup->getCondition() == 0 || sQuestManagerExt::getInstance()->isQuestLayoutFlag(mpGroup->getCondition(), nQuest::QUEST_ID(mQuestId))) {
+        if (pNpc == nullptr) {
+            pNpc = createNpc(pSet);
+            if (pNpc != nullptr) {
+                mCtrlListNpc.add(pNpc);
+            }
+        }
+    }
 }
 
 __attribute__((weak)) cOmControl* cQuestUnitGroup::createOm(cQuestSet* pSet) {
@@ -166,7 +237,6 @@ __attribute__((weak)) void cQuestUnitManager::init(u32 questId, s32 stageNo, rQu
 }
 
 void cQuestUnitManager::move() {
-    // Approximate from the ELF
     u32 i = 0;
     if (mGroupList.mLength != 0) {
         do {
@@ -178,82 +248,19 @@ void cQuestUnitManager::move() {
     }
 }
 
-__attribute__((weak)) void cQuestUnitManager::release() {
-    // Approximate from the ELF
+void cQuestUnitManager::release() {
     mQuestId = 0;
     mStageNo = 0;
-    if (mGroupList.mLength == 0) {
-        if (mGroupList.mpArray != nullptr) {
-            MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mGroupList.mpArray));
+    for (u32 i = 0; i < mGroupList.length(); i++) {
+        cQuestUnitGroup* group = mGroupList[i];
+        if (group != nullptr) {
+            group->release();
         }
-        mGroupList.mpArray = nullptr;
-        mGroupList.mBufsiz = 0;
-        mGroupList.mLength = 0;
-        if (mpQuestList != nullptr) {
-            mpQuestList->release();
-            mpQuestList = nullptr;
-        }
-        return;
-    } else {
-        u32 v0_0 = mGroupList.mLength;
-        unsigned int i0_3 = 0;
-        u32 v1_0;
-        for (;;) {
-            if (mGroupList.getBuffer()[static_cast<int>(i0_3)] == nullptr) {
-                v1_0 = v0_0;
-            } else {
-                static_cast<cQuestUnitGroup*>(mGroupList.getBuffer()[static_cast<int>(i0_3)])->release();
-                v1_0 = mGroupList.mLength;
-            }
-            if ((i0_3 + 1u) < v1_0) {
-                v0_0 = v1_0;
-                i0_3 += 1u;
-            } else {
-                break;
-            }
-        }
-        if (v1_0 == 0) {
-            if (mGroupList.mpArray != nullptr) {
-                MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mGroupList.mpArray));
-            }
-            mGroupList.mpArray = nullptr;
-            mGroupList.mBufsiz = 0;
-            mGroupList.mLength = 0;
-            if (mpQuestList != nullptr) {
-                mpQuestList->release();
-                mpQuestList = nullptr;
-            }
-            return;
-        } else {
-            u32 v3_0 = v1_0;
-            unsigned int i3_3 = 0;
-            u32 v4_0;
-            for (;;) {
-                if (mGroupList.mpArray[i3_3] == nullptr) {
-                    v4_0 = v3_0;
-                } else {
-                    delete mGroupList.mpArray[i3_3];
-                    v4_0 = mGroupList.mLength;
-                }
-                if ((i3_3 + 1u) < v4_0) {
-                    v3_0 = v4_0;
-                    i3_3 += 1u;
-                } else {
-                    break;
-                }
-            }
-            if (mGroupList.mpArray != nullptr) {
-                MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mGroupList.mpArray));
-            }
-            mGroupList.mpArray = nullptr;
-            mGroupList.mBufsiz = 0;
-            mGroupList.mLength = 0;
-            if (mpQuestList != nullptr) {
-                mpQuestList->release();
-                mpQuestList = nullptr;
-            }
-            return;
-        }
+    }
+    mGroupList.deleteAll(true);
+    if (mpQuestList != nullptr) {
+        mpQuestList->release();
+        mpQuestList = nullptr;
     }
 }
 

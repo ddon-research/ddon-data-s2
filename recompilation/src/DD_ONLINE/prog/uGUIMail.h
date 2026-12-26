@@ -140,6 +140,7 @@ public:
 public:
     class cMailData : public MtObject
     {
+        friend class uGUIMail;
     public:
         class MyDTI;
     public:
@@ -409,6 +410,9 @@ inline void* uGUIMail::cTabData::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline uGUIMail::cTabData::~cTabData() {
+}
+
 inline void* uGUIMail::cMailData::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -446,6 +450,16 @@ inline MtAllocator* uGUIMail::getAllocator() {
 
 inline void* uGUIMail::operator new(size_t sz, u32 align) {
     return uGUIMail::getAllocator()->memAlloc(sz, align, uGUIMail::DTI.getID());
+}
+
+inline void uGUIMail::setListInfoTab(uGUIMail::cTabData* pTabData) {
+    for (u32 i = 0; i < 10; i++) {
+        pTabData->mDataArray[i].mpInstData = &mListData[i];
+    }
+}
+
+__attribute__((used)) inline uGUIMail::cTabData::cTabData() : mpMailListCtrl(nullptr) {
+    // unproven
 }
 
 inline void uGUIMail::operator delete(void* p_addr) {

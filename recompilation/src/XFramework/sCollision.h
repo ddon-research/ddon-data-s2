@@ -68,18 +68,22 @@ class MtVector3;
 class MtVector4;
 class cDynamicBVHCollision;
 class cOmControl;
+class cpOmWall;
 namespace nCollision { class cCollisionNode; }
 namespace nCollision { class cCollisionNodeGroup; }
 namespace nCollision { class cObjectBase; }
 namespace nCollision { class cScrCommonFilter; }
 class rCollision;
 class rCollisionHeightField;
+class uChain;
+class uCnsChain;
 class uCnsTinyChain;
 class uDynamicSbc;
 class uScrollCollisionGeometry;
 class uScrollCollisionSbc;
 
 // Declarations
+struct PartsWork;
 class sCollision;
 
 // Type aliases from DWARF
@@ -100,9 +104,19 @@ using size_t = _Sizet;
 using u8 = unsigned char;
 using uintptr = __uintptr_t;
 
+struct PartsWork
+{
+public:
+    MtMatrix MatrixNow;  // offset: 0x0
+    MtMatrix MatrixOld;  // offset: 0x40
+};
+
 class sCollision : public cSystem
 {
     friend class cOmControl;
+    friend class cpOmWall;
+    friend class uChain;
+    friend class uCnsChain;
     friend class uCnsTinyChain;
     friend class uScrollCollisionGeometry;
     friend class uScrollCollisionSbc;
@@ -753,6 +767,7 @@ public:
     public:
         class cRegisterInfo : public MtObject
         {
+            friend class sCollision;
         public:
             class MyDTI;
         public:
@@ -873,6 +888,7 @@ public:
     public:
         class cRegisterInfo : public MtObject
         {
+            friend class sCollision;
         public:
             class MyDTI;
         public:
@@ -1322,6 +1338,7 @@ public:
 public:
     class ColliderPassiveNodeInfo : public MtObject
     {
+        friend class sCollision;
     public:
         class MyDTI;
     public:
@@ -1426,6 +1443,7 @@ public:
 public:
     class Param : public MtObject
     {
+        friend class sCollision;
     public:
         enum SKIP_TARGET
         {
@@ -1576,6 +1594,7 @@ public:
 public:
     class PreTraverseInfo
     {
+        friend class sCollision;
     public:
         struct PreTraverseData;
     public:
@@ -2245,6 +2264,7 @@ public:
 public:
     class ColliderActiveNodeInfo : public sCollision::ActiveNodeInfo
     {
+        friend class sCollision;
     public:
         class MyDTI;
     public:
@@ -2407,6 +2427,7 @@ public:
 public:
     class ScrCollisionInfoBase : public MtObject
     {
+        friend class sCollision;
     public:
         class MyDTI;
     public:
@@ -2541,6 +2562,8 @@ public:
         MtObject* getWorkPtr(u32 WorkBufferIndex);
         void setWorkPtr(MtObject* ptr, u32 WorkBufferIndex);
         template <typename FUNC_HIT> void registCallbackHit(FUNC_HIT func);
+        template <typename FUNC_MV> void registerCallbackMove(FUNC_MV func);
+        template <typename FUNC_MV> void registerCallbackMove(FUNC_MV func, u32 index);
         template <typename FUNC_RESET> void registCallbackReset(FUNC_RESET func);
         template <typename FUNC_HIT_NODE> void registCallbackHitBasicScr(FUNC_HIT_NODE func);
         template <typename FUNC_HIT_HEIGHTFIELD> void registCallbackHitHeightField(FUNC_HIT_HEIGHTFIELD func);
@@ -2774,6 +2797,7 @@ public:
 public:
     class ScrCollisionInfoFind : public sCollision::ScrCollisionInfo
     {
+        friend class sCollision;
     public:
         class MyDTI;
     public:
@@ -2821,6 +2845,7 @@ public:
 public:
     class ScrCollisionInfoCastConvex : public sCollision::ScrCollisionInfoFind
     {
+        friend class sCollision;
     public:
         class MyDTI;
     public:
@@ -2955,6 +2980,7 @@ public:
 public:
     class ScrCollisionInfoGetAreaPoly : public sCollision::ScrCollisionInfo
     {
+        friend class sCollision;
     public:
         class MyDTI;
     public:
@@ -3044,6 +3070,7 @@ public:
 public:
     class ScrCollisionInfoPreTraverse : public sCollision::ScrCollisionInfo
     {
+        friend class sCollision;
     public:
         class MyDTI;
     public:
@@ -3982,6 +4009,22 @@ inline void* sCollision::Sbc::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline sCollision::Sbc::Sbc() {
+    this->mPartsArrayNum = 0;
+    this->mpPartsArray = nullptr;
+    this->mpRSbc = nullptr;
+    this->mDisp = true;
+    this->mActive = true;
+    this->mRefCount = 0;
+    this->mMovePartsNum = 0;
+    this->mpOwner = nullptr;
+    this->mFlgCreateAllMove = false;
+    this->mpUserPtr = nullptr;
+    this->mFlgUserPtrAutoDelete = true;
+    this->mDBVTType = 0xFFFFFFFF;
+    this->mpDBVTNode = nullptr;
+}
+
 inline u32 sCollision::Sbc::getPartsNum() const {
     return this->mPartsArrayNum;
 }
@@ -4073,10 +4116,6 @@ inline void* sCollision::SbcInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline u32 sCollision::SbcInfo::getSbcAttribute() const {
-    return this->pMaterialInfo->::nCollision::ScrMaterialInfo::attribute;
-}
-
 inline void* sCollision::SbcInfoBase::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -4131,6 +4170,9 @@ inline void* sCollision::ScrCollisionInfoBase::operator new(size_t sz, void* p_a
     return p_addr;
 }
 
+inline sCollision::ScrCollisionInfoBase::ScrCollisionInfoBase() {
+}
+
 inline void* sCollision::ScrCollisionInfoFind::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -4173,6 +4215,705 @@ inline sCollision::SbcLockInfoLight::SbcLockInfoLight() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+#include "rCollisionHeightField.h"
+
+#include <string.h>
+inline u32 sCollision::getAdjustContactType(u32 mode, f32 NormalY) {
+    // unproven
+    const bool FlgGround = isContactTypeGround(NormalY);
+    const bool FlgSlope = isContactTypeSlope(NormalY);
+    const bool FlgWall = isContactTypeWall(NormalY);
+    switch (mode & MODE_MASK) {
+    case MODE_AUTO:
+        if (FlgGround) {
+            return CONTACT_GROUND;
+        }
+        if (FlgSlope) {
+            return CONTACT_SLOPE;
+        }
+        return FlgWall ? CONTACT_WALL : CONTACT_CEILING;
+    case MODE_FORCEGROUND:
+        if (FlgGround || FlgSlope) {
+            return CONTACT_GROUND;
+        }
+        return FlgWall ? CONTACT_WALL : CONTACT_CEILING;
+    case MODE_FORCESLOPE:
+        if (FlgGround || FlgSlope) {
+            return CONTACT_SLOPE;
+        }
+        return FlgWall ? CONTACT_WALL : CONTACT_CEILING;
+    case MODE_FORCEWALL:
+        return (FlgSlope | FlgGround | FlgWall) ? CONTACT_WALL : CONTACT_CEILING;
+    case MODE_EMULATEOFF:
+        return CONTACT_EMULATEOFF;
+    case MODE_SLOPEFORCEWALL:
+        if (FlgGround) {
+            return CONTACT_GROUND;
+        }
+        return (FlgSlope | FlgWall) ? CONTACT_WALL : CONTACT_CEILING;
+    default:
+        break;
+    }
+    return CONTACT_SLOPE;
+}
+
+inline u32 sCollision::getAdjustContactTypeWithForceAttribute(u32 mode, f32 NormalY, u32 ScrollAttribute) {
+    if (ScrollAttribute & mTriangleAttributeForceGround) {
+        return CONTACT_GROUND | CONTACT_FORCEGROUND;
+    }
+    const bool FlgForce = (ScrollAttribute & (mTriangleAttributeForceSlope | mTriangleAttributeForceWall)) != 0;
+    u32 ContactType = CONTACT_WALL | CONTACT_FORCEWALL;
+    if (ScrollAttribute & mTriangleAttributeForceSlope) {
+        ContactType = CONTACT_SLOPE | CONTACT_FORCESLOPE;
+    }
+    if (!FlgForce) {
+        ContactType = getAdjustContactType(mode, NormalY);
+    }
+    return ContactType;
+}
+
+inline u32 sCollision::getAdjustContactTypeWithForceAttribute(u32 mode, const MtVector3& normal, u32 ScrollAttribute) {
+    return getAdjustContactTypeWithForceAttribute(mode, normal.y, ScrollAttribute);
+}
+
+inline sCollision::Collider* sCollision::getCollider() {
+    return &mCollider;
+}
+
+inline u32 sCollision::getDefaultMaterial() {
+    // unproven
+    return mDefaultMaterial;
+}
+
+inline sCollision::Sbc* sCollision::getSbc(u32 SbcIndex) {
+    if (SbcIndex < getSbcSize()) {
+        return static_cast<sCollision::Sbc*>(mSbcArray[SbcIndex]);
+    }
+    return nullptr;
+}
+
+inline sCollision::Sbc* sCollision::getSbcFast(u32 SbcIndex) {
+    return static_cast<sCollision::Sbc*>(mSbcArray[SbcIndex]);
+}
+
+inline sCollision::Sbc* sCollision::getSbcFromHandle(sCollision::SBC_HANDLE SbcHandle) {
+    // unproven
+    if (SbcHandle == sCollision::INVALID_HANDLE) {
+        return nullptr;
+    }
+    return getSbc(SbcHandle);
+}
+
+inline u32 sCollision::getSbcPartsNum(u32 SbcIndex) {
+    sCollision::Sbc* pSbc = getSbc(SbcIndex);
+    return pSbc != nullptr ? pSbc->getPartsNum() : 0;
+}
+
+inline u32 sCollision::getSbcPartsNumFromHandle(sCollision::SBC_HANDLE SbcHandle) {
+    if (SbcHandle == 0xffffffff) {
+        return 0;
+    }
+    return getSbcPartsNum(SbcHandle);
+}
+
+inline cDynamicBVHCollision& sCollision::getScrBroadPhaseDBVTMoveForBasicSCR(u32 GroupIndex) {
+    // unproven
+    return mSbcObject.getBroadPhaseDBVTForMove(GroupIndex);
+}
+
+inline cDynamicBVHCollision& sCollision::getScrBroadPhaseDBVTMoveForSbcParts(u32 GroupIndex) {
+    // unproven
+    return mSbcArray.getBroadPhaseDBVTMoveForSbcParts(GroupIndex);
+}
+
+inline bool sCollision::isContactTypeGround(f32 NormalY) {
+    // unproven
+    return NormalY > mSlopeSin;
+}
+
+inline bool sCollision::isContactTypeSlope(f32 NormalY) {
+    // unproven
+    return NormalY > mWallSin;
+}
+
+inline bool sCollision::isContactTypeWall(f32 NormalY) {
+    // unproven
+    if (NormalY > 0.0f) {
+        return NormalY <= mWallSin;
+    }
+    return NormalY >= mCeilingSin;
+}
+
+inline sCollision::Node* sCollision::ActiveNodeInfo::getNode() const {
+    // unproven
+    return mpActiveNode;
+}
+
+inline bool sCollision::ActiveNodeInfo::isRegistFilteringFuncGeometry() const {
+    // unproven
+    return mpCallbackOwner != nullptr && mpGeometryFilteringCallback != nullptr;
+}
+
+inline bool sCollision::ActiveNodeInfo::isRegistFilteringFuncNode() const {
+    // unproven
+    return mpCallbackOwner != nullptr && mpNodeFilteringCallback != nullptr;
+}
+
+inline bool sCollision::ActiveNodeInfo::isTargetGeometryByCallbackFunc(sCollision::Node& PassiveNode, u32 ActiveNodeGeometryIndex, u32 PassiveNodeGeometryIndex) {
+    return (mpCallbackOwner->*mpGeometryFilteringCallback)(*mpActiveNode, PassiveNode, ActiveNodeGeometryIndex, PassiveNodeGeometryIndex, mCallbackParam);
+}
+
+inline bool sCollision::ActiveNodeInfo::isTargetNodeByCallbackFunc(sCollision::Node& PassiveNode) const {
+    return (mpCallbackOwner->*mpNodeFilteringCallback)(*mpActiveNode, PassiveNode, mCallbackParam);
+}
+
+inline u32 sCollision::Collider::getRunCount() const {
+    return mRunCountInOneFrame;
+}
+
+inline sCollision::Node* sCollision::ColliderPassiveNodeInfo::getNode() const {
+    return mpNode;
+}
+
+inline u32 sCollision::NodeList::getTotalRequestNum() {
+    // unproven
+    return mContinuousActiveNodeArray.size() + mTotalRequestNum;
+}
+
+inline bool sCollision::NodeList::isEnableActiveNodeInfo() {
+    // unproven
+    return getTotalRequestNum() != 0;
+}
+
+inline MtObject* sCollision::Param::getHitSkipObject0(u32 TargetSkipType) const {
+    return mSkipTarget == TargetSkipType ? mpSkipTargetPhase0 : nullptr;
+}
+
+inline MtObject* sCollision::Param::getHitSkipObject1(u32 TargetSkipType) const {
+    return mSkipTarget == TargetSkipType ? mpSkipTargetPhase1 : nullptr;
+}
+
+inline bool sCollision::Param::isEnablePathBackSinkIn() const {
+    return FlgPathBackSinkIn;
+}
+
+inline bool sCollision::Param::isRegistTargetScrByScrCollisionFilteringCallback() const {
+    return mpScrFilteringCallbackOwnerObject != nullptr;
+}
+
+inline bool sCollision::Param::isTargetBasicSCR() const {
+    return (hitTarget & sCollision::HIT_TARGET_ID_OBJ) != 0;
+}
+
+inline bool sCollision::Param::isTargetScrByScrCollisionFilteringCallback(const sCollision::SbcInfo& info) const {
+    return (mpScrFilteringCallbackOwnerObject->*mpScrFilteringCallbackFunction)(info, mpScrFilteringCallbackFunctionParam);
+}
+
+inline cDynamicBVHCollision::Node* sCollision::Sbc::getDBVTNode() {
+    return mpDBVTNode;
+}
+
+inline u8 sCollision::Sbc::getGroupByIndex() const {
+    // unproven
+    return this->mScrFilter.mScrGroupIndex;
+}
+
+inline sCollision::Sbc::Parts* sCollision::Sbc::getParts(u32 index) {
+    if (index < this->mPartsArrayNum) {
+        return &this->mpPartsArray[index];
+    }
+    return nullptr;
+}
+
+inline const sCollision::Sbc::Parts* sCollision::Sbc::getPartsConst(u32 index) const {
+    if (index < mPartsArrayNum) {
+        return &mpPartsArray[index];
+    }
+    return nullptr;
+}
+
+inline u32 sCollision::Sbc::getRegistDBVTType() {
+    return mDBVTType;
+}
+
+inline rCollision* sCollision::Sbc::getResourceSbc() {
+    return mpRSbc;
+}
+
+inline const rCollision* sCollision::Sbc::getResourceSbcConst() const {
+    return mpRSbc;
+}
+
+inline u32 sCollision::Sbc::getSbcArrayIndex() const {
+    return mSbcArrayIndex;
+}
+
+inline const MtMatrix& sCollision::Sbc::getSbcMatrix() const {
+    return mMatrixInfo.getMatrix();
+}
+
+inline MtMatrix& sCollision::Sbc::getSbcMatrixFromID(u32 id) {
+    return mMatrixInfo.getMatrixByID(id);
+}
+
+inline MtMatrix& sCollision::Sbc::getSbcMatrixInverseFromID(u32 id) {
+    return mMatrixInfo.getMatrixInverseByID(id);
+}
+
+inline const MtMatrix& sCollision::Sbc::getSbcOldMatrix() const {
+    return mMatrixInfo.getOldMatrix();
+}
+
+inline bool sCollision::Sbc::isActive() const {
+    // unproven
+    return mActive;
+}
+
+inline bool sCollision::Sbc::isSbcMatResetSet() const {
+    return mMatrixInfo.isMatResetSet();
+}
+
+inline bool sCollision::Sbc::isSbcMove() const {
+    return mMatrixInfo.isMove();
+}
+
+inline bool sCollision::Sbc::isTargetSbc(u32 type, u32 group, const MtObject* pNonTargetOwnerObj, const sCollision::Sbc* pPathSbc) {
+    return isActive() && (mpOwner == nullptr || mpOwner != pNonTargetOwnerObj) && this != pPathSbc && mScrFilter.isTarget(type, group);
+}
+
+inline void sCollision::Sbc::setPartsActive(u32 parts, bool bActive) {
+    // unproven
+    sCollision::Sbc::Parts* pParts = getParts(parts);
+    if (pParts != nullptr) {
+        pParts->setActive(bActive);
+    }
+}
+
+inline void sCollision::Sbc::setPartsActiveID(u32 id, bool bActive) {
+    rCollision* pRSbc = getResourceSbc();
+    if (pRSbc == nullptr) {
+        return;
+    }
+    const u32 PartsNum = pRSbc->mHeader.PartsInfoNum;
+    for (u32 i = 0; i < PartsNum; i++) {
+        if (pRSbc->mpPartsInfo[i].Id == id) {
+            setPartsActive(i, bActive);
+        }
+    }
+}
+
+inline cDynamicBVHCollision::Node* sCollision::Sbc::Parts::getDBVTNode() {
+    return mpDBVTNode;
+}
+
+inline const MtMatrix& sCollision::Sbc::Parts::getMatrix() const {
+    return mMatrixInfo.getMatrix();
+}
+
+inline MtMatrix& sCollision::Sbc::Parts::getMatrixFromID(u32 id) {
+    return mMatrixInfo.getMatrixByID(id);
+}
+
+inline MtMatrix& sCollision::Sbc::Parts::getMatrixInverseFromID(u32 id) {
+    return mMatrixInfo.getMatrixInverseByID(id);
+}
+
+inline sCollision::Sbc* sCollision::Sbc::Parts::getOwnerSbc() {
+    return mpOwnerSbc;
+}
+
+inline u32 sCollision::Sbc::Parts::getPartsIndex() {
+    return mPartsIndex;
+}
+
+inline u32 sCollision::Sbc::Parts::getRegistDBVTType() const {
+    return mDBVTType;
+}
+
+inline bool sCollision::Sbc::Parts::isActive() const {
+    // unproven
+    return mFlgActive;
+}
+
+inline bool sCollision::Sbc::Parts::isMatResetSet() const {
+    return mMatrixInfo.isMatResetSet();
+}
+
+inline bool sCollision::Sbc::Parts::isMove() const {
+    return mMatrixInfo.isMove();
+}
+
+inline void sCollision::Sbc::Parts::setActive(bool set) {
+    // unproven
+    mFlgActive = set;
+}
+
+inline void sCollision::SbcInfo::copy(const sCollision::SbcInfo& src) {
+    // unproven
+    SbcInfoBase::copy(src);
+    pPartsInfo = src.pPartsInfo;
+    pTriangle = src.pTriangle;
+    pVertex = src.pVertex;
+    pMaterialInfo = src.pMaterialInfo;
+    HitNodeGeomID = src.HitNodeGeomID;
+    FlgMove = src.FlgMove;
+    FlgResetSet = src.FlgResetSet;
+    pMoveMatrix = src.pMoveMatrix;
+    pMoveMatrixInverse = src.pMoveMatrixInverse;
+    pMoveMatrixO = src.pMoveMatrixO;
+    pMoveMatrixOInverse = src.pMoveMatrixOInverse;
+}
+
+inline u32 sCollision::SbcInfo::getAttribute() const {
+    // unproven
+    if (isHitHeightField()) {
+        return sCollision::getInstance()->getSbcHeightFieldByHandle(HitHeightFieldHandle)->getHeightFieldResource()->getGridMaterial(HitHeightFieldU, HitHeightFieldV, HitHeightFieldTriID).attribute;
+    }
+    if (isHitSbc()) {
+        return pMaterialInfo->attribute;
+    }
+    if (isHitObject()) {
+        return getBasicCollisionAttribute();
+    }
+    if (isHitDynamicSbc()) {
+        return getDynamicSbcAttribute();
+    }
+    return 0x3fffffff;
+}
+
+inline rCollisionHeightField* sCollision::SbcInfo::getHeightFieldResource() const {
+    // unproven
+    return sCollision::getInstance()->getSbcHeightFieldByHandle(HitHeightFieldHandle)->getHeightFieldResource();
+}
+
+inline u32 sCollision::SbcInfo::getHeightFieldUserAttribute(u32 AttributeID) const {
+    rCollisionHeightField* pRSbcHF = getHeightFieldResource();
+    nCollision::ScrMaterialInfo& TargetMaterial = pRSbcHF->getGridMaterial(HitHeightFieldU, HitHeightFieldV, HitHeightFieldTriID);
+    return TargetMaterial.attr[AttributeID];
+}
+
+inline const MtMatrix& sCollision::SbcInfo::getMatrix() const {
+    return *pMoveMatrix;
+}
+
+inline const MtMatrix& sCollision::SbcInfo::getMatrixInverse() const {
+    return *pMoveMatrixInverse;
+}
+
+inline rCollision* sCollision::SbcInfo::getRSbc() const {
+    // unproven
+    return sCollision::getInstance()->getSbc(SbcNo)->mpRSbc;
+}
+
+inline sCollision::Sbc* sCollision::SbcInfo::getSbc() const {
+    return sCollision::getInstance()->getSbcFromHandle(SbcHandle);
+}
+
+inline const rCollision::Leaf* sCollision::SbcInfo::getSbcHitLeaf() const {
+    return getRSbc()->getLeafPtrConst(PartsNo, HitLeafIndex);
+}
+
+inline void sCollision::SbcInfo::getSbcTriangle(MtVector3& p0, MtVector3& p1, MtVector3& p2) const {
+    p0 = pVertex[pTriangle->vert_index[0]].castToVector3();
+    p1 = pVertex[pTriangle->vert_index[1]].castToVector3();
+    p2 = pVertex[pTriangle->vert_index[2]].castToVector3();
+}
+
+inline u32 sCollision::SbcInfo::getSbcUserAttribute(u32 AttributeID) const {
+    return pMaterialInfo->attr[AttributeID];
+}
+
+inline void sCollision::SbcInfo::getTriangle(MtTriangle& tri) const {
+    // unproven
+    getTriangle(tri.p0, tri.p1, tri.p2);
+}
+
+inline u32 sCollision::SbcInfo::getUserAttribute(u32 AttributeID) const {
+    if (isHitHeightField()) {
+        return getHeightFieldUserAttribute(AttributeID);
+    }
+    if (isHitSbc()) {
+        return getSbcUserAttribute(AttributeID);
+    }
+    if (isHitObject()) {
+        return getBasicCollisionUserAttribute(AttributeID);
+    }
+    if (isHitDynamicSbc()) {
+        return getDynamicSbcUserAttribute(AttributeID);
+    }
+    return sCollision::FILTER_ALL;
+}
+
+inline bool sCollision::SbcInfo::isCheckEdge(u32 EdgeID) const {
+    if (!isHitSbc()) {
+        return true;
+    }
+    const u8 EdgeParam = pTriangle->adjustParam[EdgeID];
+    if (EdgeParam == 0) {
+        return true;
+    }
+    return (EdgeParam & 2) != 0;
+}
+
+inline bool sCollision::SbcInfo::isHitHeightField() const {
+    return HitHeightFieldHandle != sCollision::INVALID_HANDLE;
+}
+
+inline bool sCollision::SbcInfo::isHitObject() const {
+    // unproven
+    return pHitScrGeometry != nullptr;
+}
+
+inline bool sCollision::SbcInfo::isHitSbc() const {
+    return pPartsInfo != nullptr;
+}
+
+inline bool sCollision::SbcInfo::isMove() const {
+    return FlgMove;
+}
+
+inline sCollision::SbcInfo& sCollision::SbcInfo::operator=(const sCollision::SbcInfo& info) {
+    // unproven
+    copy(info);
+    return *this;
+}
+
+inline cDynamicBVHCollision& sCollision::SbcObject::getBroadPhaseDBVTForMove(u32 GroupIndex) {
+    // unproven
+    return mDBVTMoveBasicSCR[GroupIndex];
+}
+
+inline cDynamicBVHCollision& sCollision::SbcObject::getBroadPhaseDBVTForStop(u32 GroupIndex) {
+    return mDBVTStopBasicSCR[GroupIndex];
+}
+
+inline bool sCollision::SbcObject::isActive() {
+    return mFlgActive;
+}
+
+inline MtGeometry* sCollision::ScrCollisionInfo::getGeometryUse() const {
+    return pGeomUse;
+}
+
+inline const MtLineSegment* sCollision::ScrCollisionInfoAdjustPosition::getUseAxisCheckLSWithCheckAllStatus() const {
+    return pCollisionParam->isRegistAdjPosAxisLSCheck() ? pAxisCheckLSUse : nullptr;
+}
+
+inline const MtVector3* sCollision::ScrCollisionInfoBase::getPosUse() const {
+    return pcposUse;
+}
+
+inline const MtVector3* sCollision::ScrCollisionInfoBase::getSpeedUse() const {
+    return pcspeedUse;
+}
+
+inline void sCollision::ScrCollisionInfoBase::registTraverseInfo(sCollision::TraverseInfo& MyTraverseInfo) {
+    pTraverseInfo = &MyTraverseInfo;
+}
+
+inline sCollision::TraverseInfo::TraverseInfo() {
+    mFlgExtendTraverseGeometry = false;
+    memset(mCallbackStack, 0, sizeof(mCallbackStack));
+    mRegistCallbackNum = 0;
+    mCallbackUseIndex = 0;
+    mpCollisionParam = nullptr;
+    mpCollisionInfo = nullptr;
+    mpSbc = nullptr;
+    mpDSbc = nullptr;
+    mpSbcInfo = nullptr;
+}
+
+inline u32 sCollision::TraverseInfo::getCollisionHitTarget() {
+    return mpCollisionParam->filter;
+}
+
+inline const sCollision::Param& sCollision::TraverseInfo::getCollisionParam() {
+    return *mpCollisionParam;
+}
+
+inline MtGeometry* sCollision::TraverseInfo::getExtendTraverseGeometryLocalSearch() const {
+    return mpExtendTraverseGeometryLocalSearch;
+}
+
+inline MtGeometry* sCollision::TraverseInfo::getExtendTraverseGeometryOriginal() const {
+    return mpExtendTraverseGeometryOriginal;
+}
+
+inline MtGeometry* sCollision::TraverseInfo::getExtendTraverseGeometryTransform() const {
+    return mpExtendTraverseGeometryTransform;
+}
+
+inline sCollision::SbcInfo& sCollision::TraverseInfo::getSbcInfo() {
+    return *mpSbcInfo;
+}
+
+inline u32 sCollision::TraverseInfo::getThreadID() {
+    return mThreadID;
+}
+
+inline MtObject* sCollision::TraverseInfo::getWorkPtr(u32 WorkBufferIndex) {
+    return mWorkPtr[WorkBufferIndex];
+}
+
+inline void sCollision::TraverseInfo::initialize(MtObject* _pOwnerObj, const sCollision::Param& _CollisionParam, bool _basenormal) {
+    mpOwnerObj = _pOwnerObj;
+    mpCollisionParam = &_CollisionParam;
+    mFlgBaseNormal = _basenormal;
+}
+
+inline void sCollision::TraverseInfo::initializeTraverseData(MtGeometry* _pTraverseConvex, sCollision::Sbc* _pSbc, sCollision::SbcInfo* _pSbcInfo, u32 _ThreadID) {
+    mpTraverseConvex = _pTraverseConvex;
+    mpSbc = _pSbc;
+    mpSbcInfo = _pSbcInfo;
+    mThreadID = _ThreadID;
+}
+
+inline void sCollision::TraverseInfo::initializeTraverseDataDSbc(MtGeometry* _pTraverseConvex, uDynamicSbc* _pDSbc, sCollision::SbcInfo* _pSbcInfo, u32 _ThreadID) {
+    mpTraverseConvex = _pTraverseConvex;
+    mpDSbc = _pDSbc;
+    mpSbcInfo = _pSbcInfo;
+    mThreadID = _ThreadID;
+}
+
+inline bool sCollision::TraverseInfo::isEnableExtendTraverseGeometry() const {
+    return mFlgExtendTraverseGeometry;
+}
+
+inline bool sCollision::TraverseInfo::isOneHitEnd() const {
+    return mFlgOneHitEnd;
+}
+
+inline bool sCollision::TraverseInfo::isUseCallback() {
+    return mpOwnerObj != nullptr && mCallbackStack[mCallbackUseIndex].mpFuncN != nullptr;
+}
+
+inline bool sCollision::TraverseInfo::isUseCallbackForPairPolygon() {
+    return mpOwnerObj != nullptr && mCallbackStack[mCallbackUseIndex].mpFuncPairPolygonN != nullptr;
+}
+
+inline bool sCollision::TraverseInfo::isUseCallbackHeightField() {
+    return mpOwnerObj != nullptr && mCallbackStack[mCallbackUseIndex].mpHeightFieldFunc != nullptr;
+}
+
+inline bool sCollision::TraverseInfo::isUseCallbackMv() {
+    return mpOwnerObj != nullptr && mCallbackStack[mCallbackUseIndex].mpMoveFuncN != nullptr;
+}
+
+inline bool sCollision::TraverseInfo::isUseCallbackNode() {
+    // unproven
+    return mpOwnerObj != nullptr && mCallbackStack[mCallbackUseIndex].mpNodeFunc != nullptr;
+}
+
+inline bool sCollision::TraverseInfo::isUseCallbackReset() {
+    return mpOwnerObj != nullptr && mCallbackStack[mCallbackUseIndex].mpResetFuncN != nullptr;
+}
+
+inline void sCollision::TraverseInfo::registCollisionInfo(sCollision::ScrCollisionInfoBase& _ScrColInfo) {
+    mpCollisionInfo = &_ScrColInfo;
+    mpCollisionInfo->pCollisionParam = mpCollisionParam;
+}
+
+inline void sCollision::TraverseInfo::registPreHitInfo(sCollision::TriangleInfo* pTraverseCached) {
+    // unproven
+    mpPreHitTriangleInfo = pTraverseCached;
+}
+
+inline void sCollision::TraverseInfo::registPreTraverseInfo(sCollision::PreTraverseInfo& TraverseCached) {
+    // unproven
+    mpPreTraverseInfo = &TraverseCached;
+}
+
+inline u32 sCollision::TraverseInfo::runCallbackFunc(const sCollision::SbcInfo& info) {
+    return (mpOwnerObj->*mCallbackStack[mCallbackUseIndex].mpFuncN)(info, *mpCollisionInfo);
+}
+
+inline bool sCollision::TraverseInfo::runCallbackFuncBasicScr(const MtGeometry* pTraverseGeometry, uScrollCollisionGeometry& ScrGeometry) {
+    if (!isUseCallbackNode()) {
+        return false;
+    }
+    return (mpOwnerObj->*mCallbackStack[mCallbackUseIndex].mpNodeFunc)(pTraverseGeometry, this, ScrGeometry, *mpCollisionInfo);
+}
+
+inline u32 sCollision::TraverseInfo::runCallbackFuncForPairPolygon(sCollision::SbcInfo& info) {
+    return (mpOwnerObj->*mCallbackStack[mCallbackUseIndex].mpFuncPairPolygonN)(info, *mpCollisionInfo);
+}
+
+inline u32 sCollision::TraverseInfo::runCallbackFuncMv(MtGeometry* pGeom, const sCollision::SbcInfo& info) {
+    return (mpOwnerObj->*mCallbackStack[mCallbackUseIndex].mpMoveFuncN)(pGeom, info, *mpCollisionInfo);
+}
+
+inline u32 sCollision::TraverseInfo::runCallbackFuncReset(MtGeometry* pGeom, const sCollision::SbcInfo& info) {
+    return (mpOwnerObj->*mCallbackStack[mCallbackUseIndex].mpResetFuncN)(pGeom, info, *mpCollisionInfo);
+}
+
+inline u32 sCollision::TraverseInfo::runCallbackFunc_HeightField() {
+    return (mpOwnerObj->*mCallbackStack[mCallbackUseIndex].mpHeightFieldFunc)(this, *mpCollisionInfo);
+}
+
+inline void sCollision::TraverseInfo::setEnableExtendTraverseGeometry(MtGeometry* pTraverseGeometryOriginal, MtGeometry* pTraverseGeometryTransform) {
+    mFlgExtendTraverseGeometry = true;
+    mpExtendTraverseGeometryOriginal = pTraverseGeometryOriginal;
+    mpExtendTraverseGeometryTransform = pTraverseGeometryTransform;
+    mpExtendTraverseGeometryLocalSearch = nullptr;
+}
+
+inline void sCollision::TraverseInfo::setExtendTraverseGeometryLocalSearch(MtGeometry* pLocalSearchTraverseGeomertry) {
+    mpExtendTraverseGeometryLocalSearch = pLocalSearchTraverseGeomertry;
+}
+
+inline void sCollision::TraverseInfo::setHitCheckDynamicSbcPartsBvhIndex(u32 NewBVHIndex) {
+    mDSbcBvhID = NewBVHIndex;
+}
+
+inline void sCollision::TraverseInfo::setHitCheckDynamicSbcPartsIndex(u32 NewPartsIndex) {
+    mDSbcPartsIndex = NewPartsIndex;
+}
+
+inline sCollision::TraverseInfo::~TraverseInfo() {
+    // unproven
+}
+
+inline cDynamicBVHCollision& sCollision::cSbcArrayBP::getBroadPhaseDBVTMoveForAllSbc(u32 GroupIndex) {
+    // unproven
+    return mDBVTMoveAllSbc[GroupIndex];
+}
+
+inline cDynamicBVHCollision& sCollision::cSbcArrayBP::getBroadPhaseDBVTMoveForSbcParts(u32 GroupIndex) {
+    return mDBVTMoveSbcParts[GroupIndex];
+}
+
+inline cDynamicBVHCollision& sCollision::cSbcArrayBP::getBroadPhaseDBVTStopForAllSbc(u32 GroupIndex) {
+    // unproven
+    return mDBVTStopAllSbc[GroupIndex];
+}
+
+inline cDynamicBVHCollision& sCollision::cSbcArrayBP::getBroadPhaseDBVTStopForSbc(u32 GroupIndex) {
+    return mDBVTStopSbc[GroupIndex];
+}
+
+inline cDynamicBVHCollision& sCollision::cSbcArrayBP::getBroadPhaseDBVTStopForSbcParts(u32 GroupIndex) {
+    return mDBVTStopSbcParts[GroupIndex];
+}
+
+inline const MtMatrix& sCollision::cSbcMoveReserveInfo::getRegistMatrix() const {
+    return mRegistMatrix;
+}
+
+inline sCollision::Sbc::Parts* sCollision::cSbcMoveReserveInfo::getTargetParts() const {
+    return mpTargetParts;
+}
+
+inline sCollision::Sbc* sCollision::cSbcMoveReserveInfo::getTargetSbc() const {
+    return mpTargetSbc;
+}
+
+inline bool sCollision::cSbcMoveReserveInfo::isMoveScrResetSet() const {
+    return mFlgResetSet;
+}
+
+inline void* sCollision::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::sCollision::DTI)->memAlloc(sz, align, ::sCollision::DTI.::MtDTI::mID);
+}
 
 inline void sCollision::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sCollision::DTI)->memFree(p_addr);
@@ -4194,6 +4935,10 @@ inline void sCollision::cSbcArrayBP::cDBVTMaster::operator delete(void* p_addr) 
     ::MtMemoryAllocator::getAllocator(::sCollision::cSbcArrayBP::cDBVTMaster::DTI)->memFree(p_addr);
 }
 
+inline void* sCollision::cColArray::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::sCollision::cColArray::DTI)->memAlloc(sz, align, ::sCollision::cColArray::DTI.::MtDTI::mID);
+}
+
 inline void sCollision::cColArray::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sCollision::cColArray::DTI)->memFree(p_addr);
 }
@@ -4204,6 +4949,10 @@ inline void* sCollision::cSbcMoveReserveInfo::operator new(size_t sz, u32 align)
 
 inline void sCollision::cSbcMoveReserveInfo::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sCollision::cSbcMoveReserveInfo::DTI)->memFree(p_addr);
+}
+
+inline void* sCollision::Sbc::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::sCollision::Sbc::DTI)->memAlloc(sz, align, ::sCollision::Sbc::DTI.::MtDTI::mID);
 }
 
 inline void sCollision::Sbc::operator delete(void* p_addr) {
@@ -4286,6 +5035,10 @@ inline void sCollision::cSbcSkinMesh::cRegisterInfo::operator delete(void* p_add
     ::MtMemoryAllocator::getAllocator(::sCollision::cSbcSkinMesh::cRegisterInfo::DTI)->memFree(p_addr);
 }
 
+inline void* sCollision::cSbcHeightField::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::sCollision::cSbcHeightField::DTI)->memAlloc(sz, align, ::sCollision::cSbcHeightField::DTI.::MtDTI::mID);
+}
+
 inline void sCollision::cSbcHeightField::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sCollision::cSbcHeightField::DTI)->memFree(p_addr);
 }
@@ -4296,6 +5049,10 @@ inline void* sCollision::cSbcHeightField::cHeightField::operator new(size_t sz, 
 
 inline void sCollision::cSbcHeightField::cHeightField::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sCollision::cSbcHeightField::cHeightField::DTI)->memFree(p_addr);
+}
+
+inline void* sCollision::Collider::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::sCollision::Collider::DTI)->memAlloc(sz, align, ::sCollision::Collider::DTI.::MtDTI::mID);
 }
 
 inline void sCollision::Collider::operator delete(void* p_addr) {
@@ -4314,8 +5071,16 @@ inline void sCollision::TriangleInfo::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sCollision::TriangleInfo::DTI)->memFree(p_addr);
 }
 
+inline void* sCollision::SbcInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::sCollision::SbcInfo::DTI)->memAlloc(sz, align, ::sCollision::SbcInfo::DTI.::MtDTI::mID);
+}
+
 inline void sCollision::SbcInfo::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sCollision::SbcInfo::DTI)->memFree(p_addr);
+}
+
+inline u32 sCollision::SbcInfo::getSbcAttribute() const {
+    return this->pMaterialInfo->::nCollision::ScrMaterialInfo::attribute;
 }
 
 inline void* sCollision::SbcInfoBase::operator new(size_t sz, u32 align) {
@@ -4358,12 +5123,20 @@ inline void sCollision::ScrCollisionInfo::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sCollision::ScrCollisionInfo::DTI)->memFree(p_addr);
 }
 
+inline void* sCollision::ScrCollisionInfoBase::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::sCollision::ScrCollisionInfoBase::DTI)->memAlloc(sz, align, ::sCollision::ScrCollisionInfoBase::DTI.::MtDTI::mID);
+}
+
 inline void sCollision::ScrCollisionInfoBase::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sCollision::ScrCollisionInfoBase::DTI)->memFree(p_addr);
 }
 
 inline void sCollision::ScrCollisionInfoFind::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sCollision::ScrCollisionInfoFind::DTI)->memFree(p_addr);
+}
+
+inline void* sCollision::ScrCollisionInfoCastConvex::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::sCollision::ScrCollisionInfoCastConvex::DTI)->memAlloc(sz, align, ::sCollision::ScrCollisionInfoCastConvex::DTI.::MtDTI::mID);
 }
 
 inline void sCollision::ScrCollisionInfoCastConvex::operator delete(void* p_addr) {
@@ -4380,6 +5153,10 @@ inline void sCollision::ScrCollisionInfoGetAreaPoly::operator delete(void* p_add
 
 inline void sCollision::ScrCollisionInfoOriginal::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sCollision::ScrCollisionInfoOriginal::DTI)->memFree(p_addr);
+}
+
+inline void* sCollision::ScrCollisionInfoPreTraverse::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::sCollision::ScrCollisionInfoPreTraverse::DTI)->memAlloc(sz, align, ::sCollision::ScrCollisionInfoPreTraverse::DTI.::MtDTI::mID);
 }
 
 inline void sCollision::ScrCollisionInfoPreTraverse::operator delete(void* p_addr) {

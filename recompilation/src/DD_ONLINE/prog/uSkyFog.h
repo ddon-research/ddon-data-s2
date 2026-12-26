@@ -8,6 +8,7 @@
 #include "../../MT/MtMath.h"
 #include "../../MT/MtObject.h"
 #include "nWeather.h"
+#include "uFogExt.h"
 
 // Forward declarations
 class MtAllocator;
@@ -21,6 +22,8 @@ class cWeatherFogInfo;
 // Declarations
 class cCommonSkyFogData;
 class cDayNightColorFogParam;
+class uDayNightColorFog;
+class uSkyColorFog;
 
 // Type aliases from DWARF
 using MT_CHAR = char;
@@ -165,6 +168,89 @@ public:
     static MyDTI DTI;
 };
 
+class uDayNightColorFog : public uColorFogExt
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    uDayNightColorFog();
+    virtual ~uDayNightColorFog();
+    virtual void setup();  // vtable slot 6
+    virtual void move();  // vtable slot 9
+    bool getDiffuseBlend() const;
+    void setDiffuseBlend(bool);
+    virtual void createProperty(MtPropertyList& s);  // vtable slot 4
+public:
+    cDayNightColorFogParam mBase;  // offset: 0x310
+    cDayNightColorFogParam mNight;  // offset: 0x380
+    f32 mChgSpeed;  // offset: 0x3f0
+    cDayNightColorFogParam mReflectData;  // offset: 0x400
+    cDayNightColorFogParam mStartData;  // offset: 0x470
+    cDayNightColorFogParam mEndData;  // offset: 0x4e0
+    f32 mBlendRatemBlendPassage;  // offset: 0x550
+    static MyDTI DTI;
+};
+
+class uSkyColorFog : public uColorFogExt
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    uSkyColorFog();
+    virtual ~uSkyColorFog();
+    virtual void move();  // vtable slot 9
+    void updateEndData(cCommonSkyFogData* lEndData);
+    cCommonSkyFogData* getSkyFogEndData();
+    virtual void createProperty(MtPropertyList& s);  // vtable slot 4
+private:
+    f32 mBlendPassage;  // offset: 0x304
+    cCommonSkyFogData mReflectData;  // offset: 0x310
+    cCommonSkyFogData mStartData;  // offset: 0x350
+    cCommonSkyFogData mEndData;  // offset: 0x390
+public:
+    static MyDTI DTI;
+};
+
 inline void* cCommonSkyFogData::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -173,9 +259,21 @@ inline void* cDayNightColorFogParam::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline void* uDayNightColorFog::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline void* uSkyColorFog::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline cCommonSkyFogData::cCommonSkyFogData() {
+    init();
+}
 
 inline MtAllocator* cCommonSkyFogData::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cCommonSkyFogData::DTI);
@@ -185,23 +283,22 @@ inline void* cCommonSkyFogData::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cCommonSkyFogData::DTI)->memAlloc(sz, align, ::cCommonSkyFogData::DTI.::MtDTI::getID());
 }
 
-inline cCommonSkyFogData::cCommonSkyFogData() {
-    this->mIsEnable = false;
-    this->mColor = ::MtVector3::One;
-    this->mIntensity = 1.0f;
-    this->mDensity = 1.0f;
-    this->mExponentDensity = 1.0f;
-    this->mStart = 1000.0f;
-    this->mEnd = 3000.0f;
-    this->mSupplementFrame = 30.0f;
-    this->mKind = 0;
-    this->mId = 0;
-}
-
 inline void* cDayNightColorFogParam::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cDayNightColorFogParam::DTI)->memAlloc(sz, align, ::cDayNightColorFogParam::DTI.::MtDTI::getID());
 }
 
 inline void cDayNightColorFogParam::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cDayNightColorFogParam::DTI)->memFree(p_addr);
+}
+
+inline void* uDayNightColorFog::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uDayNightColorFog::DTI)->memAlloc(sz, align, ::uDayNightColorFog::DTI.::MtDTI::getID());
+}
+
+inline void uDayNightColorFog::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uDayNightColorFog::DTI)->memFree(p_addr);
+}
+
+inline void uSkyColorFog::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uSkyColorFog::DTI)->memFree(p_addr);
 }

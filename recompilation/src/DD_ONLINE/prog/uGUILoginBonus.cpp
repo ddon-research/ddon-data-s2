@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUILoginBonus.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -17,6 +18,9 @@
 #include "cNetGameServer.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -46,8 +50,49 @@ void* uGUILoginBonus::operator new(size_t sz, u32 align) {
     return uGUILoginBonus::getAllocator()->memAlloc(sz, align, uGUILoginBonus::DTI.getID());
 }
 
-__attribute__((noinline)) uGUILoginBonus::~uGUILoginBonus() {
-    // Approximate from the ELF
+uGUILoginBonus::uGUILoginBonus() : uGUIBase(1u, false) {
+    mStat = 0;
+    mObj.date = nullptr;
+    mObj.name = nullptr;
+    mObj.title_jap = nullptr;
+    mObj.title_eng = nullptr;
+    mInst.close = nullptr;
+    mInst.scrbar = nullptr;
+    mInst.msg_btn = nullptr;
+    mInst.msg_tab = nullptr;
+    mInst.msg_date = nullptr;
+    mInst.msg_name = nullptr;
+    mInst.msg_title = nullptr;
+    mInst.null_detail = nullptr;
+    mInst.null_scr = nullptr;
+    mInst.null_all = nullptr;
+    mInst.null = nullptr;
+    mpPopDetail = nullptr;
+    mpCtrl = nullptr;
+    mpSeRes = nullptr;
+    mpGUIRes = nullptr;
+    mCtrlStat = 1;
+    mOldLocateCum = 0;
+    mOldLocateSeq = 0;
+    mpMatCtrl = nullptr;
+    mpBtnCtrl = nullptr;
+    mpTabCtrl = nullptr;
+    mPointerPos = MtVector2::Zero;
+    mIsCallFromMenu = false;
+    mIsPushUpBtn = false;
+    mIsMatrixClick = false;
+    mDrawItemId = 0;
+    mSelectItemId = 0;
+    for (u32 i = 0; i < 10; ++i) {
+        mAnmIdx[i] = -1;
+    }
+    mBaseF |= 2128u;
+    mEndType = 1u;
+    uGUIBase::setArcTag(rArchiveListArray::convTagId("uGUILoginBonus"), 0u, false);
+    mOpenSeNo = 39u;
+}
+
+uGUILoginBonus::~uGUILoginBonus() {
     if (mpGUIRes != nullptr) {
         mpGUIRes->release();
         mpGUIRes = nullptr;
@@ -107,7 +152,7 @@ void uGUILoginBonus::updatePtr() {
     mpPopDetail = nullptr;
 }
 
-__attribute__((weak)) void uGUILoginBonus::adjustScale() {
+void uGUILoginBonus::adjustScale() {
     const f32 fScaleRate = getScaleForDefaultResolution(1.0f);
     
     cGUIInstNull* const t1 = mpInstNullBase;
@@ -258,14 +303,64 @@ void uGUILoginBonus::setStampEffect(u32 idx) {
     }
 }
 
-__attribute__((weak)) void uGUILoginBonus::callStampEffect() {
-    DDON_STUB("uGUILoginBonus::callStampEffect")
-    /* stub */
+void uGUILoginBonus::callStampEffect() {
+    if (!isEndFlowAnimation(false)) {
+        return;
+    }
+    if (mStat != LOGINBONUS_CUMULATIVE && mStat != LOGINBONUS_SEQUENCIAL) {
+        return;
+    }
+    bool reqSe = false;
+    for (u32 cnt = 0; cnt < getSum(mStat); cnt++) {
+        if (mAnmIdx[cnt] == 0 && waitServerChk()) {
+            setStampEffect(cnt);
+            mAnmIdx[cnt] = -1;
+            MtString dispStr;
+            MtString str1;
+            MtString str2;
+            MtString itemName;
+            stIconInfo* pIcon = getIcon(cnt);
+            if (pIcon != nullptr) {
+                rItemList::rItemParam* pParam = sItemManager::getInstance()->getItemParam(convItemId(pIcon->mItemIdx));
+                if (pParam != nullptr) {
+                    str2.format("%s", getGMDMsg(6, 0));
+                    makeItemName(itemName, pParam->getItemName(), pIcon->mItemVal, pIcon->mItemIdx);
+                }
+            }
+            if (mStat == LOGINBONUS_SEQUENCIAL) {
+                str1.format("%s", getGMDMsg(4, 0));
+            } else {
+                str1.format("%s", getGMDMsg(5, 0));
+            }
+            dispStr.format("%s\n%s%s", str1.ptr(), itemName.ptr(), str2.ptr());
+            static_cast<sGUIExt*>(sGUI::getInstance())->requestAnnounce(dispStr.ptr(), 0, nullptr, nullptr, pIcon->mDate, 0, true);
+            reqSe = true;
+        }
+    }
+    if (reqSe) {
+        static_cast<sSoundExt*>(sSound::getInstance())->requestSe(mpSeRes, 1, reinterpret_cast<uintptr>(this), 0, nullptr, nullptr);
+    }
 }
 
-__attribute__((weak)) void uGUILoginBonus::reset() {
-    DDON_STUB("uGUILoginBonus::reset")
-    /* stub */
+void uGUILoginBonus::reset() {
+    mCtrlStat = LOGINBONUS_BTN_CTRL;
+    mOldLocateCum = 0;
+    mOldLocateSeq = 0;
+    mPointerPos = MtVector2::Zero;
+    hideItemDetail();
+    mpMatCtrl->setCurrentPos(0, false);
+    switch (mStat) {
+    case LOGINBONUS_CUMULATIVE:
+    case LOGINBONUS_CUMULATIVE_MENU:
+        resetDispAndExecute(mListCumIcon, 10, true);
+        resetDispAndExecute(mListSeqIcon, 8, false);
+        break;
+    case LOGINBONUS_SEQUENCIAL:
+    case LOGINBONUS_SEQUENCIAL_MENU:
+        resetDispAndExecute(mListCumIcon, 10, false);
+        resetDispAndExecute(mListSeqIcon, 8, true);
+        break;
+    }
 }
 
 __attribute__((weak)) void uGUILoginBonus::makeItemName(MtString& rStr, MT_CTSTR name, u32 plus_value, u32 idx) {
@@ -293,23 +388,81 @@ __attribute__((weak)) void uGUILoginBonus::setupServer() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUILoginBonus::initCumulative() {
-    DDON_STUB("uGUILoginBonus::initCumulative")
-    /* stub */
+void uGUILoginBonus::initCumulative() {
+    getCastObjectMessage(mObj.name, mInst.msg_name, 4, getGMDMsg(0, 0));
+    for (u32 cnt = 0; cnt < 10; cnt++) {
+        mListCumIcon[cnt].mIcon.update();
+        cGUIUtility::setCurrentFrame(mListCumIcon[cnt].mpTexEf, 1.0f, true);
+        cGUIUtility::setCurrentFrame(mListCumIcon[cnt].mpTexMsk, 1.0f, true);
+        cGUIUtility::setCurrentFrame(mListCumIcon[cnt].mpTexSt, 1.0f, true);
+    }
 }
 
-__attribute__((weak)) void uGUILoginBonus::initSequencial() {
-    DDON_STUB("uGUILoginBonus::initSequencial")
-    /* stub */
+void uGUILoginBonus::initSequencial() {
+    getCastObjectMessage(mObj.name, mInst.msg_name, 4, getGMDMsg(1, 0));
+    for (u32 cnt = 0; cnt < 8; cnt++) {
+        mListSeqIcon[cnt].mIcon.update();
+        cGUIUtility::setCurrentFrame(mListSeqIcon[cnt].mpTexEf, 0.0f, true);
+        cGUIUtility::setCurrentFrame(mListSeqIcon[cnt].mpTexMsk, 0.0f, true);
+        cGUIUtility::setCurrentFrame(mListSeqIcon[cnt].mpTexSt, 0.0f, true);
+    }
 }
 
-__attribute__((weak)) void uGUILoginBonus::updateInit() {
-    DDON_STUB("uGUILoginBonus::updateInit")
-    /* stub */
+void uGUILoginBonus::updateInit() {
+    unsigned int v0_2;
+    if (static_cast<unsigned long>(static_cast<int>(mStat)) > 3) {
+        v0_2 = 0;
+    } else {
+        v0_2 = [](unsigned int x) -> unsigned int { switch (x) { case 0u: return 6; case 1u: return 3; case 2u: return 7; case 3u: return 4; default: return 6; } }(static_cast<int>(mStat));
+    }
+    setFlowAndInit(v0_2, false);
+    if (mInst.null_all != nullptr) {
+        mInst.null_all->setVisible(true);
+    }
+    switch (mStat) {
+        case 0:
+        {
+            initCumulative();
+            break;
+        }
+        case 1:
+        {
+            initSequencial();
+            break;
+        }
+        case 2:
+        {
+            initCumulative();
+            break;
+        }
+        case 3:
+        {
+            initSequencial();
+            break;
+        }
+        default:
+        {
+            break;
+        }
+    }
+    reset();
+    setupFocus();
+    if (mpCtrl != nullptr) {
+        mpCtrl->setFocus(true);
+    }
+    if (mpBtnCtrl != nullptr) {
+        mpBtnCtrl->setFocus(true);
+    }
+    if (mpMatCtrl != nullptr) {
+        mpMatCtrl->setFocus(true);
+    }
+    if (mpTabCtrl != nullptr) {
+        mpTabCtrl->setFocus(true);
+    }
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUILoginBonus::updateWait);
 }
 
 void uGUILoginBonus::updateWait() {
-    // Approximate from the ELF
     switch (mStat) {
         case 0:
         {
@@ -520,9 +673,81 @@ void uGUILoginBonus::updateExit() {
     mpPopDetail->mIsDraw = false;
 }
 
-__attribute__((weak)) void uGUILoginBonus::setupFocus() {
-    DDON_STUB("uGUILoginBonus::setupFocus")
-    /* stub */
+void uGUILoginBonus::setupFocus() {
+    // Approximate from the ELF
+    for (unsigned int i0_3 = 0;;) {
+        if (static_cast<unsigned long>(static_cast<int>(mStat)) <= 3) {
+            if (i0_3 >= [](unsigned int x) -> unsigned int { switch (x) { case 0u: return 10; case 1u: return 8; case 2u: return 10; case 3u: return 8; default: return 10; } }(static_cast<int>(mStat))) {
+                break;
+            } else {
+                switch (mStat) {
+                    case 0:
+                    {
+                        mListCumIcon[i0_3].mIcon.uGUIBase::cReferenceUIIconItem::setFocus(false);
+                        break;
+                    }
+                    case 1:
+                    {
+                        mListSeqIcon[i0_3].mIcon.uGUIBase::cReferenceUIIconItem::setFocus(false);
+                        break;
+                    }
+                    case 2:
+                    {
+                        mListCumIcon[i0_3].mIcon.uGUIBase::cReferenceUIIconItem::setFocus(false);
+                        break;
+                    }
+                    case 3:
+                    {
+                        mListSeqIcon[i0_3].mIcon.uGUIBase::cReferenceUIIconItem::setFocus(false);
+                        break;
+                    }
+                    default:
+                    {
+                        break;
+                    }
+                }
+            }
+        } else {
+            break;
+        }
+        i0_3 += 1u;
+    }
+    if (mCtrlStat == 1) {
+        mBtn.uGUIBase::cReferenceUIButton::setFocus(true);
+        return;
+    } else {
+        if (mCtrlStat == 0) {
+            mBtn.uGUIBase::cReferenceUIButton::setFocus(false);
+            switch (mStat) {
+                case 0:
+                {
+                    mListCumIcon[mpMatCtrl->mCurrentPos].mIcon.uGUIBase::cReferenceUIIconItem::setFocus(true);
+                    return;
+                }
+                case 1:
+                {
+                    mListSeqIcon[mpMatCtrl->mCurrentPos].mIcon.uGUIBase::cReferenceUIIconItem::setFocus(true);
+                    return;
+                }
+                case 2:
+                {
+                    mListCumIcon[mpMatCtrl->mCurrentPos].mIcon.uGUIBase::cReferenceUIIconItem::setFocus(true);
+                    return;
+                }
+                case 3:
+                {
+                    mListSeqIcon[mpMatCtrl->mCurrentPos].mIcon.uGUIBase::cReferenceUIIconItem::setFocus(true);
+                    return;
+                }
+                default:
+                {
+                    return;
+                }
+            }
+        } else {
+            return;
+        }
+    }
 }
 
 __attribute__((weak)) void uGUILoginBonus::updateItemDetail() {
@@ -553,7 +778,6 @@ void uGUILoginBonus::moveInput() {
 }
 
 void uGUILoginBonus::moveEvent() {
-    // Approximate from the ELF
     switch (getInputEvent() - 66u) {
         case 0:
         {
@@ -612,7 +836,6 @@ u32 uGUILoginBonus::evCtrlAdjTab(cControl::Message* msg) {
 }
 
 u32 uGUILoginBonus::evCtrlAdjCursor(cControl::Message* msg) {
-    // Approximate from the ELF
     if (msg != nullptr) {
         cMatrix* t0 = mpMatCtrl;
         if (t0 != nullptr) {
@@ -682,7 +905,6 @@ u32 uGUILoginBonus::evCtrlAdjCursor(cControl::Message* msg) {
 }
 
 u32 uGUILoginBonus::evCtrlLClick(cControl::Message* msg) {
-    // Approximate from the ELF
     s32 t0 = msg->click_vol;
     if (t0 != -1) {
         mCtrlStat = 0;
@@ -770,6 +992,10 @@ u32 uGUILoginBonus::evCtrlLClick(cControl::Message* msg) {
         return 0;
     }
 }
+
+inline uGUILoginBonus::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUILoginBonus::MyDTI uGUILoginBonus::DTI("uGUILoginBonus", &::uGUIBase::DTI, 11824ul, 0u, 0u);
 
 MtObject* uGUILoginBonus::MyDTI::newInstance() const {
     return new (16u) uGUILoginBonus;

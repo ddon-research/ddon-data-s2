@@ -17,6 +17,7 @@ class cContextInstHm;
 class cContextInstance;
 class cWeaponResTable;
 class rCharacterEdit;
+class sNpcManager;
 class sPlayerManager;
 class uControl;
 class uControlNpc;
@@ -40,7 +41,9 @@ using u8 = unsigned char;
 
 class cPlayerLoadManager : public MtObject
 {
+    friend class sNpcManager;
     friend class sPlayerManager;
+    friend class uControl;
     friend class uControlNpc;
     friend class uPlayer;
 public:
@@ -172,6 +175,22 @@ inline void cPlayerLoadManager::finishJobChange() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline MtAllocator* cPlayerLoadManager::getAllocator() {
+    return MtMemoryAllocator::getAllocator(cPlayerLoadManager::DTI);
+}
+
+inline void* cPlayerLoadManager::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, cPlayerLoadManager::DTI.getID());
+}
+
+inline void cPlayerLoadManager::returnTicketOnly(u32 index) {
+    mArcTicket[index].clear();
+}
+
+inline void cPlayerLoadManager::setLoadStatus(s32 status) {
+    mPlayerLoadStatus = status;
+}
 
 inline void cPlayerLoadManager::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cPlayerLoadManager::DTI)->memFree(p_addr);

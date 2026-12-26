@@ -26,12 +26,18 @@ class MtVector3;
 class cAttackParam;
 class cBlowShrinkDmInfo;
 class cCollNode;
+class cEmActDamageBase;
 namespace cEvaluationName { class cEvaluation; }
 class cGeneralPoint;
 class cGeneralPointPtr;
 class cHitInfo;
 class cHitInfoAfter;
 class cHitNode;
+class cJob07Custom14Air;
+class cJob09Custom02AirStart;
+class cJob09Custom08;
+class cJob10ActCustom01Jump;
+class cJob10AirAttackL;
 class cNamedParam;
 class cOcdInfo;
 class cpAIPawnEmChecker;
@@ -55,6 +61,7 @@ class cpVibration;
 namespace nObjCollision { struct stDmageVecInfo; }
 class rAttackParam;
 class rMotionParam;
+class sControlManager;
 class uCoord;
 class uGUIGaugeEnemy;
 class uGUIGaugeNpc;
@@ -77,6 +84,13 @@ using u8 = unsigned char;
 
 class uCharacter : public uDDOModel
 {
+    friend class cEmActDamageBase;
+    friend class cJob07Custom14Air;
+    friend class cJob09Custom02AirStart;
+    friend class cJob09Custom08;
+    friend class cJob10ActCustom01Jump;
+    friend class cJob10AirAttackL;
+    friend class sControlManager;
 public:
     enum
     {
@@ -101,6 +115,7 @@ public:
 public:
     struct stDmActColParam
     {
+        friend class cEmActDamageBase;
         friend class uCharacter;
     public:
         stDmActColParam();
@@ -421,6 +436,14 @@ inline void uCharacter::setTargetType(u32 type) {
     this->mTargetType = type;
 }
 
+inline u32 uCharacter::getTargetType() const {
+    return this->mTargetType;
+}
+
+inline bool uCharacter::isAreaBoss() const {
+    return this->mIsAreaBoss;
+}
+
 inline void uCharacter::setNamedScaleRate(f32 rate) {
     this->mNamedScaleRate = rate;
 }
@@ -436,6 +459,78 @@ inline const cAttackParam* uCharacter::stDmActColParam::getAttackParam() const {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cpOcdCtrl.h"
+
+inline rMotionParam* uCharacter::getMotionParam(u32 bank) {
+    return mpMotionParam[bank];
+}
+
+inline bool uCharacter::isBigUI() const {
+    return this->mIsBigUI;
+}
+
+inline bool uCharacter::isMoveFreezeOld() const {
+    if (getOcdCtrlPtr()->isOcdActiveOld(nObjCondition::OCD_BAD_FREEZE)) {
+        return true;
+    }
+    if (getOcdCtrlPtr()->isOcdActiveOld(nObjCondition::OCD_BAD_GOLD)) {
+        return true;
+    }
+    if (getOcdCtrlPtr()->isOcdActiveOld(nObjCondition::OCD_BAD_STONE)) {
+        return true;
+    }
+    if (getOcdCtrlPtr()->isOcdActiveOld(nObjCondition::OCD_BAD_EROSION_LVMAX)) {
+        return true;
+    }
+    return false;
+}
+
+inline void uCharacter::setAdvantage(bool flag) {
+    mAdvantageFlag = flag;
+}
+
+inline void uCharacter::setAreaBoss(bool flag) {
+    mIsAreaBoss = flag;
+}
+
+inline void uCharacter::setBigUIFlag(bool flag) {
+    mIsBigUI = flag;
+}
+
+inline void uCharacter::setBloodEnemy(bool flag) {
+    mIsBloodEnemy = flag;
+}
+
+inline void uCharacter::setBtlBgmReqNo(u32 reqNo) {
+    mBattleBgmReqNo = reqNo;
+}
+
+inline void uCharacter::setIsAdvantageBgm(bool flag) {
+    mIsAdvantageBgm = flag;
+}
+
+inline const MtVector3& uCharacter::stDmActColParam::getDamageDir() const {
+    return mDamageDir;
+}
+
+inline uCharacter::stDmActColParam::stDmActColParam() {
+    mWeight = 10.0f;
+    mpAttackParamTable = nullptr;
+    mpAttackParam = nullptr;
+    mDamageDir = MtVector3::Zero;
+    mpAttackParam = new (16u) cAttackParam;
+}
+
+inline uCharacter::stDmActColParam::~stDmActColParam() {
+    if (mpAttackParam != nullptr) {
+        delete mpAttackParam;
+        mpAttackParam = nullptr;
+    }
+    if (mpAttackParamTable != nullptr) {
+        mpAttackParamTable->release();
+        mpAttackParamTable = nullptr;
+    }
+}
 
 inline void* uCharacter::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uCharacter::DTI)->memAlloc(sz, align, ::uCharacter::DTI.::MtDTI::getID());

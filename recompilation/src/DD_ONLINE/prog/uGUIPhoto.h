@@ -174,6 +174,20 @@ inline void* uGUIPhoto::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "sCameraExt.h"
+#include "sPlayerManager.h"
+#include "uPlayer.h"
+
+inline void uGUIPhoto::moveCamera() {
+    if (!isEnableControlExecution() || static_cast<sGUIExt*>(sGUI::getInstance())->isSCMExec() || mIsStopCameraOperation) {
+        static_cast<sCameraExt*>(sCamera::getInstance())->gcfOn(sCameraExt::GCF_NO_CTRL_UI);
+    } else {
+        static_cast<sCameraExt*>(sCamera::getInstance())->gcfOff(sCameraExt::GCF_NO_CTRL_UI);
+    }
+    if (static_cast<sCameraExt*>(sCamera::getInstance())->isPhotoMode()) {
+        static_cast<sCameraExt*>(sCamera::getInstance())->requestExGameCameraCmnActResource(sCameraExt::CAM_CMN_ACT_PHOTO_MODE, sPlayerManager::getInstance()->getMyPlayer(), false);
+    }
+}
 
 inline MtAllocator* uGUIPhoto::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIPhoto::DTI);

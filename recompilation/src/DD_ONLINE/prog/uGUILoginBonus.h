@@ -23,6 +23,7 @@ class cGUIObjMessage;
 class cGUIObjTexture;
 class rGUI;
 class rSoundRequest;
+class uGUIGameMenu;
 class uGUIPopDetail01;
 
 // Declarations
@@ -39,6 +40,7 @@ using u32 = unsigned int;
 
 class uGUILoginBonus : public uGUIBase
 {
+    friend class uGUIGameMenu;
 public:
     enum LOGINBONUS_IDX
     {
@@ -246,6 +248,78 @@ inline void* uGUILoginBonus::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cNetGameServer.h"
+#include "uGUIPopDetail01.h"
+
+inline u32 uGUILoginBonus::convItemId(u32 idx) {
+    switch (idx) {
+    case 1:
+        return 10664;
+    case 2:
+        return 10682;
+    case 3:
+        return 7792;
+    }
+    return idx;
+}
+
+inline uGUILoginBonus::stIconInfo* uGUILoginBonus::getIcon(u32 idx) {
+    stIconInfo* pInfo = nullptr;
+    switch (mStat) {
+    case LOGINBONUS_CUMULATIVE:
+    case LOGINBONUS_CUMULATIVE_MENU:
+        pInfo = &mListCumIcon[idx];
+        break;
+    case LOGINBONUS_SEQUENCIAL:
+    case LOGINBONUS_SEQUENCIAL_MENU:
+        pInfo = &mListSeqIcon[idx];
+        break;
+    }
+    return pInfo;
+}
+
+inline u32 uGUILoginBonus::getSum(u32 stat) {
+    u32 retVal = 0;
+    switch (stat) {
+    case LOGINBONUS_CUMULATIVE:
+    case LOGINBONUS_CUMULATIVE_MENU:
+        retVal = 10;
+        break;
+    case LOGINBONUS_SEQUENCIAL:
+    case LOGINBONUS_SEQUENCIAL_MENU:
+        retVal = 8;
+        break;
+    }
+    return retVal;
+}
+
+inline void uGUILoginBonus::hideItemDetail() {
+    if (mpPopDetail != nullptr) {
+        mpPopDetail->setDraw(false);
+    }
+    mDrawItemId = 0;
+    mSelectItemId = 0;
+}
+
+inline void uGUILoginBonus::resetDispAndExecute(uGUILoginBonus::stIconInfo* pInfo, const u32 num, bool bDispAndExecute) {
+    for (u32 cnt = 0; cnt < num; cnt++) {
+        if (pInfo[cnt].mpInstNull != nullptr) {
+            setInstanceExecuteTree(pInfo[cnt].mpInstNull, bDispAndExecute);
+            setInstanceVisibleTree(pInfo[cnt].mpInstNull, bDispAndExecute);
+            setInstanceExecuteTree(pInfo[cnt].mpInstNullEf, bDispAndExecute);
+            setInstanceVisibleTree(pInfo[cnt].mpInstNullEf, bDispAndExecute);
+        }
+    }
+}
+
+inline bool uGUILoginBonus::waitServerChk() {
+    sNetworkExt::NET_STAT state = sNetworkExt::NET_STAT_REQ;
+    state = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mStatus[cNetGameServer::COM_STAMP_BONUS_RECIEVE];
+    return state == sNetworkExt::NET_STAT_SUCCESS;
+}
+
+inline uGUILoginBonus::stIconInfo::stIconInfo() : mpInstNull(nullptr), mpInstNullEf(nullptr), mpInstEffect(nullptr), mpInstStamp(nullptr), mpInstIcon(nullptr), mpObjnum(nullptr), mpTexEf(nullptr), mpTexSt(nullptr), mpTexMsk(nullptr), mItemIdx(-1), mItemVal(-1), mDate(-1), mStat(-1) {
+}
 
 inline MtAllocator* uGUILoginBonus::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUILoginBonus::DTI);

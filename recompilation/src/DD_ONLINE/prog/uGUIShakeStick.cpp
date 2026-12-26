@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uGUIShakeStick.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -8,6 +9,9 @@
 #include "../../XFramework/cGUIObject.h"
 #include "cGUIUtility.h"
 #include "../../XFramework/cResource.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/sGUI.h"
@@ -57,9 +61,43 @@ bool uGUIShakeStick::loadResource() {
     return true;
 }
 
-__attribute__((weak)) void uGUIShakeStick::setup() {
-    DDON_STUB("uGUIShakeStick::setup")
-    /* stub */
+void uGUIShakeStick::setup() {
+    this->uGUIBase::setup();
+    if (!mIsEndLoadResource) {
+        return;
+    }
+    setPriority(static_cast<sGUIExt*>(sGUI::getInstance())->issuePriority(7u), true);
+    mpOBJ_fix_gauge_f_gauge = getObjectFromId(16u, 16u);
+    if (mpInstanceList != nullptr) {
+        mpInstAnim_gauge = static_cast<cGUIInstAnimation*>(mpInstanceList[2]);
+        mpInstAnim_lever = static_cast<cGUIInstAnimation*>(*mpInstanceList);
+        cGUIInstance* t0 = getInstance(24u, false);
+        if ((mpINST_Null_charges = static_cast<cGUIInstNull*>(t0)) != nullptr) {
+            t0->setVisible(false);
+            if (mpINST_Null_charges != nullptr) {
+                mpINST_Null_charges->setExecute(false);
+            }
+        }
+        mChargesInfo.setup(static_cast<uGUIBase*>(this), getInstance(25u, false), 0u);
+        setPlay(true);
+        mpInstAnim_gauge->setVisible(false);
+        mpInstAnim_lever->setVisible(false);
+    } else {
+        mpInstAnim_gauge = nullptr;
+        mpInstAnim_lever = nullptr;
+        cGUIInstance* t0 = getInstance(24u, false);
+        if ((mpINST_Null_charges = static_cast<cGUIInstNull*>(t0)) != nullptr) {
+            t0->setVisible(false);
+            if (mpINST_Null_charges != nullptr) {
+                mpINST_Null_charges->setExecute(false);
+            }
+        }
+        mChargesInfo.setup(static_cast<uGUIBase*>(this), getInstance(25u, false), 0u);
+        setPlay(true);
+        mpInstAnim_gauge->setVisible(false);
+        mpInstAnim_lever->setVisible(false);
+    }
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIShakeStick::updateInit);
 }
 
 void uGUIShakeStick::kill() {
@@ -86,7 +124,6 @@ void uGUIShakeStick::updateInit() {
 }
 
 void uGUIShakeStick::updateHide() {
-    // Approximate from the ELF
     mpInstAnim_gauge->setVisible(false);
     mpInstAnim_gauge->setExecute(false);
     mpInstAnim_lever->setVisible(false);
@@ -108,7 +145,6 @@ void uGUIShakeStick::updateHide() {
 }
 
 void uGUIShakeStick::updateWait() {
-    // Approximate from the ELF
     mpInstAnim_gauge->setVisible(true);
     mpInstAnim_gauge->setExecute(true);
     mpInstAnim_lever->setVisible(true);
@@ -146,7 +182,6 @@ void uGUIShakeStick::updateWait() {
 }
 
 void uGUIShakeStick::updateSuccess() {
-    // Approximate from the ELF
     if (mRoutine == 1) {
         if (isEndAnimation(static_cast<cGUIInstance*>(mpInstAnim_gauge))) {
             mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIShakeStick::updateHide);

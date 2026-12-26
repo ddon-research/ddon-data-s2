@@ -17,6 +17,7 @@ namespace nPhysics { struct CONTACT_INFO; }
 namespace nPhysics { class RigidBody; }
 namespace nPhysics { class SHAPE; }
 namespace nPhysics { class SHAPES; }
+namespace nPhysics { class System; }
 
 // Declarations
 namespace nPhysics { class Phantom; }
@@ -27,6 +28,7 @@ using u32 = unsigned int;
 namespace nPhysics {
     class Phantom
     {
+        friend class nPhysics::System;
     public:
         enum STATE
         {
@@ -90,3 +92,7 @@ namespace nPhysics {
         static u32 PHANTOM_UNIQUE_ID;
     };
 }  // namespace nPhysics
+
+inline bool nPhysics::Phantom::isEnable() const {
+    return mShape.isEnable();
+}

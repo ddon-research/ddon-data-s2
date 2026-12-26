@@ -20,6 +20,7 @@ class CDataCharacterName;
 class CDataCommunityCharacterBaseInfo;
 class CDataFriendInfo;
 class CDataJobBaseInfo;
+class CDataPendingCharacterInfo;
 class CDataUpdateMatchingProfileInfo;
 
 // Type aliases from DWARF
@@ -133,6 +134,39 @@ public:
 public:
     u8 m_ucJob;  // offset: 0x8
     u8 m_ucLv;  // offset: 0x9
+    static MyDTI DTI;
+};
+
+class CDataPendingCharacterInfo : public CPacketDataBase
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    explicit CDataPendingCharacterInfo();
+    explicit CDataPendingCharacterInfo(u32, const CCharacterName&);
+public:
+    u32 m_unCharacterID;  // offset: 0x8
+    CCharacterName m_CharacterName;  // offset: 0x10
     static MyDTI DTI;
 };
 
@@ -281,6 +315,14 @@ inline CDataJobBaseInfo::CDataJobBaseInfo() {
     this->m_ucLv = 0;
 }
 
+inline void* CDataPendingCharacterInfo::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline CDataPendingCharacterInfo::CDataPendingCharacterInfo() {
+    this->m_unCharacterID = 0;
+}
+
 inline void* CDataUpdateMatchingProfileInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -314,6 +356,14 @@ inline MtAllocator* CDataFriendInfo::getAllocator() {
 
 inline MtAllocator* CDataJobBaseInfo::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataJobBaseInfo::DTI);
+}
+
+inline void* CDataPendingCharacterInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataPendingCharacterInfo::DTI)->memAlloc(sz, align, ::CDataPendingCharacterInfo::DTI.::MtDTI::getID());
+}
+
+inline void CDataPendingCharacterInfo::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::CDataPendingCharacterInfo::DTI)->memFree(p_addr);
 }
 
 inline MtAllocator* CDataUpdateMatchingProfileInfo::getAllocator() {
@@ -391,4 +441,20 @@ template <> inline int nPacket::Read<CDataUpdateMatchingProfileInfo>(CPacket& pa
         return ::nPacket::Read(packet, d.m_wstrComment) != 0;
     }
     return 0;
+}
+
+template <> inline int nPacket::Read<CDataFriendInfo>(CPacket& packet, CDataFriendInfo& d) {
+    if (::nPacket::Read(packet, d.m_CharacterListElement) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucPendingStatus) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unFriendNo) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_bFavorite) == 0) {
+        return 0;
+    }
+    return 1;
 }

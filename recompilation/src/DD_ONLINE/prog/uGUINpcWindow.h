@@ -147,6 +147,10 @@ inline void uGUINpcWindow::reqUpdateDisp() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline f32 uGUINpcWindow::getGuideMsgPosY() {
+    return mScrollList.mCursor.mPosTarget.y + cGUIUtility::getPosY(static_cast<const cGUIInstNull*>(mpInstMask)) + cGUIUtility::getPosY(static_cast<const cGUIInstNull*>(mpInstScroll)) - 10.0f;
+}
+
 inline MtAllocator* uGUINpcWindow::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUINpcWindow::DTI);
 }

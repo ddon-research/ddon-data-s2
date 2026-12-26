@@ -162,6 +162,19 @@ inline void uGUIGachaAnnounce::evStart() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline uGUIGachaAnnounce::stMain::stMain() : mpInstAnmAnnounce(nullptr), mpInstNullIcon(nullptr), mpObjMsgItem(nullptr), mpObjTexRank(nullptr), mpObjTexCntrl(nullptr), mpObjMouseover(nullptr), mpObjColorAdjust(nullptr) {
+    for (u32 i = 0; i < 5; ++i) {
+        mpObjTexSetItem[i] = nullptr;
+    }
+    for (u32 i = 0; i < 5; ++i) {
+        mpObjTexSetRank[i] = nullptr;
+    }
+    for (u32 i = 0; i < 5; ++i) {
+        mEffectCallFrameOffset[i] = 0.0f;
+    }
+    mRank = 0;
+}
+
 inline MtAllocator* uGUIGachaAnnounce::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIGachaAnnounce::DTI);
 }

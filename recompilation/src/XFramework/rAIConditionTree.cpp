@@ -23,20 +23,12 @@ const MtDTI& cAIDEnum::getDTI() const {
     return cAIDEnum::DTI;
 }
 
-cAIDEnum::~cAIDEnum() {
-}
-
 void cAIDEnum::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mElementName", &mElementName, 8192u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mId", &mId, 0u, 0u);
 }
 
-inline cAIDEnum::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cAIDEnum::MyDTI cAIDEnum::DTI("cAIDEnum", &::cAIObject::DTI, 24ul, 0u, 0u);
-
 MtObject* cAIDEnum::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cAIDEnum;
 }
 
@@ -222,7 +214,7 @@ void rAIConditionTree::move(rAIConditionTree* pResource) {
     }
 }
 
-__attribute__((weak)) bool rAIConditionTree::createTreeList(u32 num) {
+bool rAIConditionTree::createTreeList(u32 num) {
     // Approximate from the ELF
     if (mpTreeList != nullptr) {
         if (mTreeNum != 0) {
@@ -287,10 +279,6 @@ static auto ddon_emit_0x01bd9300 __attribute__((used)) = &rAIConditionTree::getT
 
 static auto ddon_emit_0x01bd9310 __attribute__((used)) = &rAIConditionTree::setTreeNum;
 
-inline rAIConditionTree::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rAIConditionTree::MyDTI rAIConditionTree::DTI("rAIConditionTree", &::cResource::DTI, 128ul, 0u, 0u);
-
 MtObject* rAIConditionTree::MyDTI::newInstance() const {
     return new (16u) rAIConditionTree;
 }
@@ -299,33 +287,21 @@ const MtDTI& rAIConditionTree::TreeInfo::getDTI() const {
     return rAIConditionTree::TreeInfo::DTI;
 }
 
-rAIConditionTree::TreeInfo::~TreeInfo() {
-    delete mpRootNode;
-    mpRootNode = nullptr;
-}
-
 void rAIConditionTree::TreeInfo::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mName", static_cast<MtObject*>(&mName), 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mpRootNode", reinterpret_cast<MtObject* *>(&mpRootNode), 0u, 0u);
 }
 
-inline rAIConditionTree::TreeInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rAIConditionTree::TreeInfo::MyDTI rAIConditionTree::TreeInfo::DTI("rAIConditionTree::TreeInfo", &::MtObject::DTI, 40ul, 0u, 0u);
-
 inline rAIConditionTree::TreeInfo::TreeInfo() {
     mpRootNode = nullptr;
 }
 
-__attribute__((weak)) MtObject* rAIConditionTree::TreeInfo::MyDTI::newInstance() const {
+MtObject* rAIConditionTree::TreeInfo::MyDTI::newInstance() const {
     return new (MtMemoryAllocator::getAllocator(rAIConditionTree::TreeInfo::DTI)->memAlloc(sizeof(rAIConditionTree::TreeInfo), 16u, rAIConditionTree::TreeInfo::DTI.getID())) rAIConditionTree::TreeInfo;
 }
 
 const MtDTI& rAIConditionTree::OperationNode::getDTI() const {
     return rAIConditionTree::OperationNode::DTI;
-}
-
-__attribute__((noinline)) rAIConditionTree::OperationNode::~OperationNode() {
 }
 
 void rAIConditionTree::OperationNode::createProperty(MtPropertyList& s) {
@@ -338,9 +314,10 @@ rAIConditionTreeNode::VALUE_TYPE rAIConditionTree::OperationNode::getValueType()
     return VTYPE_STATE;
 }
 
-__attribute__((weak)) void rAIConditionTree::OperationNode::copy(rAIConditionTreeNode* pNode) {
-    DDON_STUB("rAIConditionTree::OperationNode::copy")
-    /* stub */
+void rAIConditionTree::OperationNode::copy(rAIConditionTreeNode* pNode) {
+    rAIConditionTreeNode::copy(pNode);
+    OperationNode* pOpe = static_cast<OperationNode*>(pNode);
+    mOperator = pOpe->mOperator;
 }
 
 const MtDTI& rAIConditionTree::OperationNode::getWorkNodeClassDTI() const {
@@ -350,10 +327,6 @@ const MtDTI& rAIConditionTree::OperationNode::getWorkNodeClassDTI() const {
 MT_CTSTR rAIConditionTree::OperationNode::getUIClassName() const {
     return "cAIConditionTreeExpressionFormBase::Expression";
 }
-
-inline rAIConditionTree::OperationNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rAIConditionTree::OperationNode::MyDTI rAIConditionTree::OperationNode::DTI("rAIConditionTree::OperationNode", &::rAIConditionTreeNode::DTI, 72ul, 0u, 0u);
 
 inline rAIConditionTreeNode::rAIConditionTreeNode() {
     mChildNum = 0;
@@ -365,7 +338,7 @@ inline rAIConditionTree::OperationNode::OperationNode() {
     mOperator = 0;
 }
 
-__attribute__((weak)) MtObject* rAIConditionTree::OperationNode::MyDTI::newInstance() const {
+MtObject* rAIConditionTree::OperationNode::MyDTI::newInstance() const {
     return new (MtMemoryAllocator::getAllocator(rAIConditionTree::OperationNode::DTI)->memAlloc(sizeof(rAIConditionTree::OperationNode), 16u, rAIConditionTree::OperationNode::DTI.getID())) rAIConditionTree::OperationNode;
 }
 
@@ -392,9 +365,10 @@ s32 rAIConditionTree::StateNode::getState() {
     return mState;
 }
 
-__attribute__((weak)) void rAIConditionTree::StateNode::copy(rAIConditionTreeNode* pNode) {
-    DDON_STUB("rAIConditionTree::StateNode::copy")
-    /* stub */
+void rAIConditionTree::StateNode::copy(rAIConditionTreeNode* pNode) {
+    rAIConditionTreeNode::copy(pNode);
+    StateNode* pState = static_cast<StateNode*>(pNode);
+    mState = pState->mState;
 }
 
 const MtDTI& rAIConditionTree::StateNode::getWorkNodeClassDTI() const {
@@ -405,20 +379,15 @@ MT_CTSTR rAIConditionTree::StateNode::getUIClassName() const {
     return "cAIConditionTreeExpressionFormBase::Parameter";
 }
 
-inline rAIConditionTree::StateNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rAIConditionTree::StateNode::MyDTI rAIConditionTree::StateNode::DTI("rAIConditionTree::StateNode", &::rAIConditionTreeNode::DTI, 72ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* rAIConditionTree::StateNode::MyDTI::newInstance() const {
-    DDON_STUB("rAIConditionTree::StateNode::MyDTI::newInstance")
-    return nullptr;
+MtObject* rAIConditionTree::StateNode::MyDTI::newInstance() const {
+    return new (16u) StateNode(1);
 }
 
 const MtDTI& rAIConditionTree::VariableNode::getDTI() const {
     return rAIConditionTree::VariableNode::DTI;
 }
 
-__attribute__((noinline)) rAIConditionTree::VariableNode::~VariableNode() {
+rAIConditionTree::VariableNode::~VariableNode() {
 }
 
 void rAIConditionTree::VariableNode::createProperty(MtPropertyList& s) {
@@ -438,9 +407,17 @@ rAIConditionTreeNode::VALUE_TYPE rAIConditionTree::VariableNode::getValueType() 
     return VTYPE_UNDEFINED;
 }
 
-__attribute__((weak)) void rAIConditionTree::VariableNode::copy(rAIConditionTreeNode* pNode) {
-    DDON_STUB("rAIConditionTree::VariableNode::copy")
-    /* stub */
+void rAIConditionTree::VariableNode::copy(rAIConditionTreeNode* pNode) {
+    rAIConditionTreeNode::copy(pNode);
+    VariableNode* pVar = static_cast<VariableNode*>(pNode);
+    mVariable = pVar->mVariable;
+    mIsBitNo = pVar->mIsBitNo;
+    mIsArray = pVar->mIsArray;
+    mIsDynamicIndex = pVar->mIsDynamicIndex;
+    mIndex = pVar->mIndex;
+    mIndexVariable = pVar->mIndexVariable;
+    mUseEnumIndex = pVar->mUseEnumIndex;
+    mIndexEnum = pVar->mIndexEnum;
 }
 
 const MtDTI& rAIConditionTree::VariableNode::getWorkNodeClassDTI() const {
@@ -455,9 +432,16 @@ MtUI* rAIConditionTree::VariableNode::createUI(MtProperty& prop) {
     return this->cAIResource::createUI(prop);
 }
 
-__attribute__((weak)) void rAIConditionTree::VariableNode::createEditProperty(MtPropertyList& s) {
-    DDON_STUB("rAIConditionTree::VariableNode::createEditProperty")
-    /* stub */
+void rAIConditionTree::VariableNode::createEditProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "Variable", &mVariable.mPropertyName, 1u, 0u);
+    if (mIsArray) {
+        if (!mIsDynamicIndex) {
+            s << MtProperty(static_cast<MtObject*>(this), "mIndex", &mIndex, 0u, 0u);
+        } else {
+            s << MtProperty(static_cast<MtObject*>(this), "Index Variable", &mIndexVariable.mPropertyName, 1u, 0u);
+        }
+    }
+    s << MtProperty(static_cast<MtObject*>(this), "mIsBitNo", &mIsBitNo, 0u, 0u);
 }
 
 bool rAIConditionTree::VariableNode::openEdit() {
@@ -468,10 +452,6 @@ bool rAIConditionTree::VariableNode::closeEdit() {
     return true;
 }
 
-inline rAIConditionTree::VariableNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rAIConditionTree::VariableNode::MyDTI rAIConditionTree::VariableNode::DTI("rAIConditionTree::VariableNode", &::rAIConditionTreeNode::DTI, 200ul, 0u, 0u);
-
 inline rAIConditionTree::VariableNode::VariableNode() {
     mIsBitNo = false;
     mIsArray = false;
@@ -481,15 +461,12 @@ inline rAIConditionTree::VariableNode::VariableNode() {
     mpOwnerInstance = nullptr;
 }
 
-__attribute__((weak)) MtObject* rAIConditionTree::VariableNode::MyDTI::newInstance() const {
+MtObject* rAIConditionTree::VariableNode::MyDTI::newInstance() const {
     return new (MtMemoryAllocator::getAllocator(rAIConditionTree::VariableNode::DTI)->memAlloc(sizeof(rAIConditionTree::VariableNode), 16u, rAIConditionTree::VariableNode::DTI.getID())) rAIConditionTree::VariableNode;
 }
 
 const MtDTI& rAIConditionTree::VariableNode::VariableInfo::getDTI() const {
     return rAIConditionTree::VariableNode::VariableInfo::DTI;
-}
-
-rAIConditionTree::VariableNode::VariableInfo::~VariableInfo() {
 }
 
 void rAIConditionTree::VariableNode::VariableInfo::createProperty(MtPropertyList& s) {
@@ -498,22 +475,12 @@ void rAIConditionTree::VariableNode::VariableInfo::createProperty(MtPropertyList
     s << MtProperty(static_cast<MtObject*>(this), "mIsSingletonOwner", &mIsSingletonOwner, 0u, 0u);
 }
 
-inline rAIConditionTree::VariableNode::VariableInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rAIConditionTree::VariableNode::VariableInfo::MyDTI rAIConditionTree::VariableNode::VariableInfo::DTI("rAIConditionTree::VariableNode::VariableInfo", &::MtObject::DTI, 32ul, 0u, 0u);
-
 MtObject* rAIConditionTree::VariableNode::VariableInfo::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) rAIConditionTree::VariableNode::VariableInfo;
 }
 
 const MtDTI& rAIConditionTree::ConstS32Node::getDTI() const {
     return rAIConditionTree::ConstS32Node::DTI;
-}
-
-rAIConditionTree::ConstS32Node::~ConstS32Node() {
-    DDON_STUB("rAIConditionTree::ConstS32Node::~ConstS32Node")
-    /* stub */
 }
 
 MtUI* rAIConditionTree::ConstS32Node::createUI(MtProperty& prop) {
@@ -536,16 +503,13 @@ rAIConditionTreeNode::VALUE_TYPE rAIConditionTree::ConstS32Node::getValueType() 
 }
 
 s32 rAIConditionTree::ConstS32Node::getS32() {
-    // Approximate from the ELF
     if (mIsBitNo) {
-        return static_cast<s32>(static_cast<unsigned int>(1ul << static_cast<unsigned long>(static_cast<unsigned char>(mValue) & 31)));
-    } else {
-        return mValue;
+        return 1 << mValue;
     }
+    return mValue;
 }
 
 s64 rAIConditionTree::ConstS32Node::getS64() {
-    // Approximate from the ELF
     if (mIsBitNo) {
         return static_cast<s64>(1ul << static_cast<unsigned long>(static_cast<unsigned char>(mValue) & 63));
     } else {
@@ -557,9 +521,11 @@ s32 rAIConditionTree::ConstS32Node::getBitNo() {
     return mValue;
 }
 
-__attribute__((weak)) void rAIConditionTree::ConstS32Node::copy(rAIConditionTreeNode* pNode) {
-    DDON_STUB("rAIConditionTree::ConstS32Node::copy")
-    /* stub */
+void rAIConditionTree::ConstS32Node::copy(rAIConditionTreeNode* pNode) {
+    rAIConditionTreeNode::copy(pNode);
+    ConstS32Node* pConst = static_cast<ConstS32Node*>(pNode);
+    mValue = pConst->mValue;
+    mIsBitNo = pConst->mIsBitNo;
 }
 
 const MtDTI& rAIConditionTree::ConstS32Node::getWorkNodeClassDTI() const {
@@ -574,10 +540,6 @@ void rAIConditionTree::ConstS32Node::createEditProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mValue", &mValue, 0u, 0u);
 }
 
-inline rAIConditionTree::ConstS32Node::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rAIConditionTree::ConstS32Node::MyDTI rAIConditionTree::ConstS32Node::DTI("rAIConditionTree::ConstS32Node", &::rAIConditionTreeNode::DTI, 80ul, 0u, 0u);
-
 __attribute__((weak)) MtObject* rAIConditionTree::ConstS32Node::MyDTI::newInstance() const {
     DDON_STUB("rAIConditionTree::ConstS32Node::MyDTI::newInstance")
     return nullptr;
@@ -587,18 +549,15 @@ const MtDTI& rAIConditionTree::ConstS64Node::getDTI() const {
     return rAIConditionTree::ConstS64Node::DTI;
 }
 
-rAIConditionTree::ConstS64Node::~ConstS64Node() {
-    DDON_STUB("rAIConditionTree::ConstS64Node::~ConstS64Node")
-    /* stub */
-}
-
 MtUI* rAIConditionTree::ConstS64Node::createUI(MtProperty& prop) {
     return this->cAIResource::createUI(prop);
 }
 
-__attribute__((weak)) void rAIConditionTree::ConstS64Node::createProperty(MtPropertyList& s) {
-    DDON_STUB("rAIConditionTree::ConstS64Node::createProperty")
-    /* stub */
+void rAIConditionTree::ConstS64Node::createProperty(MtPropertyList& s) {
+    this->cAIResource::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_CLASSREF, "mpChildList", reinterpret_cast<MT_MFUNC>(&::rAIConditionTreeNode::getChild), reinterpret_cast<MT_MFUNC>(&::rAIConditionTreeNode::setChild), 160u, reinterpret_cast<MT_MFUNC>(&::rAIConditionTreeNode::getChildNum), reinterpret_cast<MT_MFUNC>(&::rAIConditionTreeNode::setChildNum));
+    s << MtProperty(static_cast<MtObject*>(this), "mValue", &mValue, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mIsBitNo", &mIsBitNo, 0u, 0u);
 }
 
 rAIConditionTreeNode::VALUE_TYPE rAIConditionTree::ConstS64Node::getValueType() {
@@ -610,16 +569,13 @@ rAIConditionTreeNode::VALUE_TYPE rAIConditionTree::ConstS64Node::getValueType() 
 }
 
 s32 rAIConditionTree::ConstS64Node::getS32() {
-    // Approximate from the ELF
     if (mIsBitNo) {
-        return static_cast<s32>(static_cast<unsigned int>(1ul << static_cast<unsigned long>(static_cast<unsigned char>(mValue) & 31)));
-    } else {
-        return static_cast<s32>(static_cast<unsigned int>(mValue));
+        return 1 << mValue;
     }
+    return static_cast<s32>(mValue);
 }
 
 s64 rAIConditionTree::ConstS64Node::getS64() {
-    // Approximate from the ELF
     if (mIsBitNo) {
         return static_cast<s64>(1ul << static_cast<unsigned long>(static_cast<unsigned char>(mValue) & 63));
     } else {
@@ -628,13 +584,14 @@ s64 rAIConditionTree::ConstS64Node::getS64() {
 }
 
 s32 rAIConditionTree::ConstS64Node::getBitNo() {
-    // Approximate from the ELF
     return static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 64));
 }
 
-__attribute__((weak)) void rAIConditionTree::ConstS64Node::copy(rAIConditionTreeNode* pNode) {
-    DDON_STUB("rAIConditionTree::ConstS64Node::copy")
-    /* stub */
+void rAIConditionTree::ConstS64Node::copy(rAIConditionTreeNode* pNode) {
+    rAIConditionTreeNode::copy(pNode);
+    ConstS64Node* pConst = static_cast<ConstS64Node*>(pNode);
+    mValue = pConst->mValue;
+    mIsBitNo = pConst->mIsBitNo;
 }
 
 const MtDTI& rAIConditionTree::ConstS64Node::getWorkNodeClassDTI() const {
@@ -645,14 +602,9 @@ MT_CTSTR rAIConditionTree::ConstS64Node::getUIClassName() const {
     return "cAIConditionTreeExpressionFormBase::Parameter";
 }
 
-__attribute__((weak)) void rAIConditionTree::ConstS64Node::createEditProperty(MtPropertyList& s) {
-    DDON_STUB("rAIConditionTree::ConstS64Node::createEditProperty")
-    /* stub */
+void rAIConditionTree::ConstS64Node::createEditProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mValue", &mValue, 0u, 0u);
 }
-
-inline rAIConditionTree::ConstS64Node::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rAIConditionTree::ConstS64Node::MyDTI rAIConditionTree::ConstS64Node::DTI("rAIConditionTree::ConstS64Node", &::rAIConditionTreeNode::DTI, 88ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* rAIConditionTree::ConstS64Node::MyDTI::newInstance() const {
     DDON_STUB("rAIConditionTree::ConstS64Node::MyDTI::newInstance")
@@ -661,9 +613,6 @@ __attribute__((weak)) MtObject* rAIConditionTree::ConstS64Node::MyDTI::newInstan
 
 const MtDTI& rAIConditionTree::ConstF32Node::getDTI() const {
     return rAIConditionTree::ConstF32Node::DTI;
-}
-
-__attribute__((noinline)) rAIConditionTree::ConstF32Node::~ConstF32Node() {
 }
 
 void rAIConditionTree::ConstF32Node::createProperty(MtPropertyList& s) {
@@ -684,9 +633,10 @@ f64 rAIConditionTree::ConstF32Node::getF64() {
     return static_cast<double>(mValue);
 }
 
-__attribute__((weak)) void rAIConditionTree::ConstF32Node::copy(rAIConditionTreeNode* pNode) {
-    DDON_STUB("rAIConditionTree::ConstF32Node::copy")
-    /* stub */
+void rAIConditionTree::ConstF32Node::copy(rAIConditionTreeNode* pNode) {
+    rAIConditionTreeNode::copy(pNode);
+    ConstF32Node* pConst = static_cast<ConstF32Node*>(pNode);
+    mValue = pConst->mValue;
 }
 
 const MtDTI& rAIConditionTree::ConstF32Node::getWorkNodeClassDTI() const {
@@ -701,15 +651,11 @@ void rAIConditionTree::ConstF32Node::createEditProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mValue", &mValue, 0u, 0u);
 }
 
-inline rAIConditionTree::ConstF32Node::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rAIConditionTree::ConstF32Node::MyDTI rAIConditionTree::ConstF32Node::DTI("rAIConditionTree::ConstF32Node", &::rAIConditionTreeNode::DTI, 72ul, 0u, 0u);
-
 inline rAIConditionTree::ConstF32Node::ConstF32Node() {
     mValue = 0.0f;
 }
 
-__attribute__((weak)) MtObject* rAIConditionTree::ConstF32Node::MyDTI::newInstance() const {
+MtObject* rAIConditionTree::ConstF32Node::MyDTI::newInstance() const {
     return new (MtMemoryAllocator::getAllocator(rAIConditionTree::ConstF32Node::DTI)->memAlloc(sizeof(rAIConditionTree::ConstF32Node), 16u, rAIConditionTree::ConstF32Node::DTI.getID())) rAIConditionTree::ConstF32Node;
 }
 
@@ -740,9 +686,10 @@ f64 rAIConditionTree::ConstF64Node::getF64() {
     return mValue;
 }
 
-__attribute__((weak)) void rAIConditionTree::ConstF64Node::copy(rAIConditionTreeNode* pNode) {
-    DDON_STUB("rAIConditionTree::ConstF64Node::copy")
-    /* stub */
+void rAIConditionTree::ConstF64Node::copy(rAIConditionTreeNode* pNode) {
+    rAIConditionTreeNode::copy(pNode);
+    ConstF64Node* pConst = static_cast<ConstF64Node*>(pNode);
+    mValue = pConst->mValue;
 }
 
 const MtDTI& rAIConditionTree::ConstF64Node::getWorkNodeClassDTI() const {
@@ -757,10 +704,6 @@ void rAIConditionTree::ConstF64Node::createEditProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mValue", &mValue, 0u, 0u);
 }
 
-inline rAIConditionTree::ConstF64Node::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rAIConditionTree::ConstF64Node::MyDTI rAIConditionTree::ConstF64Node::DTI("rAIConditionTree::ConstF64Node", &::rAIConditionTreeNode::DTI, 72ul, 0u, 0u);
-
 __attribute__((weak)) MtObject* rAIConditionTree::ConstF64Node::MyDTI::newInstance() const {
     DDON_STUB("rAIConditionTree::ConstF64Node::MyDTI::newInstance")
     return nullptr;
@@ -768,11 +711,6 @@ __attribute__((weak)) MtObject* rAIConditionTree::ConstF64Node::MyDTI::newInstan
 
 const MtDTI& rAIConditionTree::ConstStringNode::getDTI() const {
     return rAIConditionTree::ConstStringNode::DTI;
-}
-
-rAIConditionTree::ConstStringNode::~ConstStringNode() {
-    DDON_STUB("rAIConditionTree::ConstStringNode::~ConstStringNode")
-    /* stub */
 }
 
 void rAIConditionTree::ConstStringNode::createProperty(MtPropertyList& s) {
@@ -785,14 +723,14 @@ rAIConditionTreeNode::VALUE_TYPE rAIConditionTree::ConstStringNode::getValueType
     return VTYPE_STRING;
 }
 
-__attribute__((weak)) MT_CTSTR rAIConditionTree::ConstStringNode::getString() {
-    DDON_STUB("rAIConditionTree::ConstStringNode::getString")
-    return {};
+MT_CTSTR rAIConditionTree::ConstStringNode::getString() {
+    return mValue.ptr();
 }
 
-__attribute__((weak)) void rAIConditionTree::ConstStringNode::copy(rAIConditionTreeNode* pNode) {
-    DDON_STUB("rAIConditionTree::ConstStringNode::copy")
-    /* stub */
+void rAIConditionTree::ConstStringNode::copy(rAIConditionTreeNode* pNode) {
+    rAIConditionTreeNode::copy(pNode);
+    ConstStringNode* pConst = static_cast<ConstStringNode*>(pNode);
+    mValue = pConst->mValue;
 }
 
 const MtDTI& rAIConditionTree::ConstStringNode::getWorkNodeClassDTI() const {
@@ -806,10 +744,6 @@ MT_CTSTR rAIConditionTree::ConstStringNode::getUIClassName() const {
 void rAIConditionTree::ConstStringNode::createEditProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mValue", &mValue, 0u, 0u);
 }
-
-inline rAIConditionTree::ConstStringNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rAIConditionTree::ConstStringNode::MyDTI rAIConditionTree::ConstStringNode::DTI("rAIConditionTree::ConstStringNode", &::rAIConditionTreeNode::DTI, 72ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* rAIConditionTree::ConstStringNode::MyDTI::newInstance() const {
     DDON_STUB("rAIConditionTree::ConstStringNode::MyDTI::newInstance")
@@ -845,21 +779,21 @@ rAIConditionTreeNode::VALUE_TYPE rAIConditionTree::ConstEnumNode::getValueType()
 }
 
 s32 rAIConditionTree::ConstEnumNode::getS32() {
-    // Approximate from the ELF
     if (mIsBitNo) {
-        return static_cast<s32>(static_cast<unsigned int>(1ul << static_cast<unsigned long>(static_cast<unsigned char>(mValue.mValue) & 31)));
-    } else {
-        return mValue.mValue;
+        return 1 << mValue.mValue;
     }
+    return mValue.mValue;
 }
 
 s32 rAIConditionTree::ConstEnumNode::getBitNo() {
     return mValue.mValue;
 }
 
-__attribute__((weak)) void rAIConditionTree::ConstEnumNode::copy(rAIConditionTreeNode* pNode) {
-    DDON_STUB("rAIConditionTree::ConstEnumNode::copy")
-    /* stub */
+void rAIConditionTree::ConstEnumNode::copy(rAIConditionTreeNode* pNode) {
+    rAIConditionTreeNode::copy(pNode);
+    ConstEnumNode* pConst = static_cast<ConstEnumNode*>(pNode);
+    mValue = pConst->mValue;
+    mIsBitNo = pConst->mIsBitNo;
 }
 
 const MtDTI& rAIConditionTree::ConstEnumNode::getWorkNodeClassDTI() const {
@@ -882,13 +816,9 @@ bool rAIConditionTree::ConstEnumNode::closeEdit() {
     return true;
 }
 
-inline rAIConditionTree::ConstEnumNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rAIConditionTree::ConstEnumNode::MyDTI rAIConditionTree::ConstEnumNode::DTI("rAIConditionTree::ConstEnumNode", &::rAIConditionTreeNode::DTI, 120ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* rAIConditionTree::ConstEnumNode::MyDTI::newInstance() const {
-    DDON_STUB("rAIConditionTree::ConstEnumNode::MyDTI::newInstance")
-    return nullptr;
+MtObject* rAIConditionTree::ConstEnumNode::MyDTI::newInstance() const {
+    // workaround
+    return new (MtMemoryAllocator::getAllocator(ConstEnumNode::DTI)->memAlloc(sizeof(ConstEnumNode), 16u, ConstEnumNode::DTI.getID())) ConstEnumNode;
 }
 
 const MtDTI& rAIConditionTreeNode::getDTI() const {
@@ -935,7 +865,7 @@ void rAIConditionTreeNode::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_CLASSREF, "mpChildList", reinterpret_cast<MT_MFUNC>(&::rAIConditionTreeNode::getChild), reinterpret_cast<MT_MFUNC>(&::rAIConditionTreeNode::setChild), 160u, reinterpret_cast<MT_MFUNC>(&::rAIConditionTreeNode::getChildNum), reinterpret_cast<MT_MFUNC>(&::rAIConditionTreeNode::setChildNum));
 }
 
-__attribute__((weak)) bool rAIConditionTreeNode::createChildList(u32 num) {
+bool rAIConditionTreeNode::createChildList(u32 num) {
     // Approximate from the ELF
     if (mpChildList != nullptr) {
         if (mChildNum != 0) {
@@ -1036,9 +966,22 @@ s32 rAIConditionTreeNode::getState() {
     return 0;
 }
 
-__attribute__((weak)) void rAIConditionTreeNode::copy(rAIConditionTreeNode* pNode) {
-    DDON_STUB("rAIConditionTreeNode::copy")
-    /* stub */
+void rAIConditionTreeNode::copy(rAIConditionTreeNode* pNode) {
+    if (!createChildList(pNode->mChildNum)) {
+        return;
+    }
+    for (u32 i = 0; i < pNode->mChildNum; i++) {
+        rAIConditionTreeNode* pChildNode = pNode->mpChildList[i];
+        rAIConditionTreeNode* pDestChildNode = nullptr;
+        if (pChildNode != nullptr) {
+            pDestChildNode = static_cast<rAIConditionTreeNode*>(pChildNode->getDTI().newInstance());
+            if (pDestChildNode == nullptr) {
+                return;
+            }
+            pDestChildNode->copy(pChildNode);
+        }
+        setChild(pDestChildNode, i);
+    }
 }
 
 bool rAIConditionTreeNode::openEdit() {
@@ -1057,12 +1000,69 @@ MT_CTSTR rAIConditionTreeNode::getUIClassName() const {
     return "cAIConditionTreeExpressionFormBase::Component";
 }
 
+__attribute__((weak)) MtObject* rAIConditionTreeNode::MyDTI::newInstance() const {
+    DDON_STUB("rAIConditionTreeNode::MyDTI::newInstance")
+    return nullptr;
+}
+
+inline cAIDEnum::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cAIDEnum::MyDTI cAIDEnum::DTI("cAIDEnum", &::cAIObject::DTI, 24ul, 0u, 0u);
+
 inline rAIConditionTreeNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 rAIConditionTreeNode::MyDTI rAIConditionTreeNode::DTI("rAIConditionTreeNode", &::cAIResource::DTI, 64ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* rAIConditionTreeNode::MyDTI::newInstance() const {
-    DDON_STUB("rAIConditionTreeNode::MyDTI::newInstance")
-    return nullptr;
+inline rAIConditionTree::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rAIConditionTree::MyDTI rAIConditionTree::DTI("rAIConditionTree", &::cResource::DTI, 128ul, 0u, 0u);
+
+inline rAIConditionTree::OperationNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rAIConditionTree::OperationNode::MyDTI rAIConditionTree::OperationNode::DTI("rAIConditionTree::OperationNode", &::rAIConditionTreeNode::DTI, 72ul, 0u, 0u);
+
+inline rAIConditionTree::StateNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rAIConditionTree::StateNode::MyDTI rAIConditionTree::StateNode::DTI("rAIConditionTree::StateNode", &::rAIConditionTreeNode::DTI, 72ul, 0u, 0u);
+
+inline rAIConditionTree::VariableNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rAIConditionTree::VariableNode::MyDTI rAIConditionTree::VariableNode::DTI("rAIConditionTree::VariableNode", &::rAIConditionTreeNode::DTI, 200ul, 0u, 0u);
+
+inline rAIConditionTree::VariableNode::VariableInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rAIConditionTree::VariableNode::VariableInfo::MyDTI rAIConditionTree::VariableNode::VariableInfo::DTI("rAIConditionTree::VariableNode::VariableInfo", &::MtObject::DTI, 32ul, 0u, 0u);
+
+inline rAIConditionTree::ConstS32Node::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rAIConditionTree::ConstS32Node::MyDTI rAIConditionTree::ConstS32Node::DTI("rAIConditionTree::ConstS32Node", &::rAIConditionTreeNode::DTI, 80ul, 0u, 0u);
+
+inline rAIConditionTree::ConstS64Node::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rAIConditionTree::ConstS64Node::MyDTI rAIConditionTree::ConstS64Node::DTI("rAIConditionTree::ConstS64Node", &::rAIConditionTreeNode::DTI, 88ul, 0u, 0u);
+
+inline rAIConditionTree::ConstF32Node::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rAIConditionTree::ConstF32Node::MyDTI rAIConditionTree::ConstF32Node::DTI("rAIConditionTree::ConstF32Node", &::rAIConditionTreeNode::DTI, 72ul, 0u, 0u);
+
+inline rAIConditionTree::ConstF64Node::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rAIConditionTree::ConstF64Node::MyDTI rAIConditionTree::ConstF64Node::DTI("rAIConditionTree::ConstF64Node", &::rAIConditionTreeNode::DTI, 72ul, 0u, 0u);
+
+inline rAIConditionTree::ConstStringNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rAIConditionTree::ConstStringNode::MyDTI rAIConditionTree::ConstStringNode::DTI("rAIConditionTree::ConstStringNode", &::rAIConditionTreeNode::DTI, 72ul, 0u, 0u);
+
+inline rAIConditionTree::ConstEnumNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rAIConditionTree::ConstEnumNode::MyDTI rAIConditionTree::ConstEnumNode::DTI("rAIConditionTree::ConstEnumNode", &::rAIConditionTreeNode::DTI, 120ul, 0u, 0u);
+
+inline rAIConditionTree::TreeInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rAIConditionTree::TreeInfo::MyDTI rAIConditionTree::TreeInfo::DTI("rAIConditionTree::TreeInfo", &::MtObject::DTI, 40ul, 0u, 0u);
+
+inline void* rAIConditionTree::StateNode::operator new(size_t sz, u32 align) {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::rAIConditionTree::StateNode::DTI)->memAlloc(sz, align, ::rAIConditionTree::StateNode::DTI.getID());
 }
 

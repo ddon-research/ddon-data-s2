@@ -45,9 +45,11 @@ void* nCaplink::LoginCogKeyReqCtx::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nCaplink::LoginCogKeyReqCtx::DTI)->memAlloc(sz, align, ::nCaplink::LoginCogKeyReqCtx::DTI.mID);
 }
 
-nCaplink::LoginCogKeyReqCtx::LoginCogKeyReqCtx(MT_CTSTR content_user_id, s32 platform_id) {
-    DDON_STUB("nCaplink::LoginCogKeyReqCtx::LoginCogKeyReqCtx")
-    /* stub */
+nCaplink::LoginCogKeyReqCtx::LoginCogKeyReqCtx(MT_CTSTR content_user_id, s32 platform_id) : nCaplink::HttpRequestContext(1) {
+    mContentUserId = content_user_id;
+    nCaplink::Object::setPlatformId(platform_id);
+    mPhase = 0;
+    mResultCode = 0;
 }
 
 __attribute__((weak)) void nCaplink::LoginCogKeyReqCtx::update() {
@@ -55,14 +57,44 @@ __attribute__((weak)) void nCaplink::LoginCogKeyReqCtx::update() {
     /* stub */
 }
 
-__attribute__((weak)) void nCaplink::LoginCogKeyReqCtx::reqCommonKey() {
-    DDON_STUB("nCaplink::LoginCogKeyReqCtx::reqCommonKey")
-    /* stub */
+void nCaplink::LoginCogKeyReqCtx::reqCommonKey() {
+    if (mpHttpClient == nullptr) {
+        return;
+    }
+    MtString path;
+    path.format("%s/crypt/commonkey/https?device_id=%s&platform_id=%d&content_id=%s&server_version=%s&client_version=%s", nCaplink::Object::sCaplinkPath.ptr(), nCaplink::Object::sDeviceId.ptr(), nCaplink::Object::sPlatformId, nCaplink::Object::sContentId.ptr(), nCaplink::Object::sServerVersion.ptr(), nCaplink::Object::sClientVersion.ptr());
+    s32 ret = mpHttpClient->sendRequest(&mHttpClientListener, nCaplink::Object::sCaplinkUrls, path, 0, nullptr, nullptr, 0);
+    if (ret != 0) {
+        nCaplink::LoginCogKeyAns* pListener = static_cast<nCaplink::LoginCogKeyAns*>(mpListener);
+        if (pListener != nullptr) {
+            pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+            pListener->setError(0, ret, "http send error.");
+        }
+        mPhase = 5;
+    }
 }
 
-__attribute__((weak)) void nCaplink::LoginCogKeyReqCtx::reqReauth() {
-    DDON_STUB("nCaplink::LoginCogKeyReqCtx::reqReauth")
-    /* stub */
+void nCaplink::LoginCogKeyReqCtx::reqReauth() {
+    if (mpHttpClient == nullptr) {
+        return;
+    }
+    MtString data, tmp;
+    data.format("cog_key=%s&device_id=%s&platform_id=%d&content_id=%s&server_version=%s&client_version=%s", nCaplink::Object::getCogKey().ptr(), nCaplink::Object::sDeviceId.ptr(), nCaplink::Object::sPlatformId, nCaplink::Object::sContentId.ptr(), nCaplink::Object::sServerVersion.ptr(), nCaplink::Object::sClientVersion.ptr());
+    if (mContentUserId.length() != 0) {
+        data += tmp.format("&content_user_id=%s", mContentUserId.ptr());
+    }
+    MtString str, path;
+    s32 ret = nCaplink::Object::encryptString(path, data, nCaplink::Object::getCommonKey());
+    str.format("%s/account/reauth?temp_key=%s&e=%s", nCaplink::Object::sCaplinkPath.ptr(), nCaplink::Object::getTempKey().ptr(), path.ptr());
+    ret = mpHttpClient->sendRequest(&mHttpClientListener, nCaplink::Object::sCaplinkUrl, str, 0, nullptr, nullptr, 0);
+    if (ret != 0) {
+        nCaplink::LoginCogKeyAns* pListener = static_cast<nCaplink::LoginCogKeyAns*>(mpListener);
+        if (pListener != nullptr) {
+            pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+            pListener->setError(0, ret, "http send error.");
+        }
+        mPhase = 5;
+    }
 }
 
 inline nCaplink::LoginCogKeyReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -70,7 +102,6 @@ inline nCaplink::LoginCogKeyReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps,
 nCaplink::LoginCogKeyReqCtx::MyDTI nCaplink::LoginCogKeyReqCtx::DTI("LoginCogKeyReqCtx", &::nCaplink::HttpRequestContext::DTI, 144ul, 0u, 0u);
 
 MtObject* nCaplink::LoginCogKeyReqCtx::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nCaplink::LoginCogKeyReqCtx;
 }
 
@@ -167,12 +198,30 @@ void nCaplink::LoginCogKeyReqCtx::JsonParser::fieldName(MT_CTSTR chars, const u3
     }
 }
 
-__attribute__((weak)) void nCaplink::LoginCogKeyReqCtx::JsonParser::string(MT_CTSTR chars, const u32 length) {
-    DDON_STUB("nCaplink::LoginCogKeyReqCtx::JsonParser::string")
-    /* stub */
+void nCaplink::LoginCogKeyReqCtx::JsonParser::string(MT_CTSTR chars, const u32 length) {
+    nCaplink::LoginCogKeyReqCtx* t1 = mpParent;
+    if (t1 != nullptr) {
+        if (mbTempKey) {
+            nCaplink::Object::setTempKey(chars);
+        } else if (mbCommonKey) {
+            nCaplink::Object::setCommonKey(chars);
+        } else if (mbUniqueId) {
+            t1->mUniqueId = chars;
+        } else if (mbNickname) {
+            t1->mNickname = chars;
+        } else if (mbKey) {
+            nCaplink::Object::setAccessKey(chars);
+        } else if (mbMessage) {
+            t1->mMessage = chars;
+        } else if (mDetailMessage) {
+            char t0[256];
+            MtCharset::convertUTF8toSJIS(chars, -1, t0, 256);
+            t1->mDetailMessage = t0;
+        }
+    }
 }
 
-__attribute__((weak)) void nCaplink::LoginCogKeyReqCtx::JsonParser::number(u64 value) {
+void nCaplink::LoginCogKeyReqCtx::JsonParser::number(u64 value) {
 }
 
 void nCaplink::LoginCogKeyReqCtx::JsonParser::number(s64 value) {
@@ -182,6 +231,6 @@ void nCaplink::LoginCogKeyReqCtx::JsonParser::number(s64 value) {
     mpParent->mCode = static_cast<s32>(static_cast<unsigned int>(value));
 }
 
-__attribute__((weak)) void nCaplink::LoginCogKeyReqCtx::JsonParser::number(f64 value) {
+void nCaplink::LoginCogKeyReqCtx::JsonParser::number(f64 value) {
 }
 

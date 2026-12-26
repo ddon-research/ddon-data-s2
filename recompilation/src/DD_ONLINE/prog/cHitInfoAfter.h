@@ -32,6 +32,7 @@ class cpJob08;
 class rAttackParam;
 class sObjCollision;
 class uDDOModel;
+class uHuman;
 class uHumanEnemy;
 
 // Declarations
@@ -229,8 +230,11 @@ public:
 
 class cHitInfoAfter : public MtObject
 {
+    friend class cParentRegionStatus;
     friend class cpHpDamageCtrl;
     friend class sObjCollision;
+    friend class uDDOModel;
+    friend class uHuman;
 public:
     class MyDTI;
 public:
@@ -404,6 +408,74 @@ inline cHpDamageInfo::cHpDamageInfo() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "rAttackParam.h"
+
+inline f32 cHealedInfo::getHpHealAttackAdj(nObjCollision::HP_HEAL_ATTACK_ADJ_TYPE type) const {
+    return mHpHealAtkAdj[type];
+}
+
+inline f32 cHealedInfo::getStaminaHealAttackAdj(nObjCollision::STAMINA_HEAL_ATTACK_ADJ_TYPE type) const {
+    return mStaminaHealAtkAdj[type];
+}
+
+inline f32 cHealedInfo::getStaminaHealDefenceAdj(nObjCollision::STAMINA_HEAL_DEFENCE_ADJ_TYPE type) const {
+    return mStaminaHealDefAdj[type];
+}
+
+inline bool cHitInfoAfter::isCalcFlick() const {
+    return mIsFlick;
+}
+
+inline bool cHitInfoAfter::isUseVisualEffect() const {
+    return this->mIsVisualEffect;
+}
+
+inline void* cHitInfoAfter::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cHitInfoAfter::DTI)->memAlloc(sz, align, ::cHitInfoAfter::DTI.getID());
+}
+
+__attribute__((used)) inline cHitInfoAfter::~cHitInfoAfter() {
+    // unproven
+}
+
+inline cHitInfoAfterCommon::cHitInfoAfterCommon() {
+    mpAttackParam = nullptr;
+    mpAttackParamOrg = nullptr;
+    clear();
+    mpAttackParam = new (16u) cAttackParam;
+}
+
+inline void cHitInfoAfterCommon::clear() {
+    mIsFriend = false;
+    mpAtkModel = nullptr;
+    mpDfdModel = nullptr;
+    mDamageDir = MtVector3::Zero;
+    mAttackAttr = 0u;
+    mpDfdCollNode = nullptr;
+    mpDfdCollGeom = nullptr;
+    mAtkAdjustUniqueId = 0u;
+    mIsAttackerShl = false;
+    mHitStopSlowResultType = 0u;
+    mpAttackParamTable = nullptr;
+    mpChildRegion = nullptr;
+    mpParentRegion[0] = nullptr;
+    mpParentRegion[1] = nullptr;
+    mpLvAdjData = nullptr;
+    mpAtkDmJobAdjParam = nullptr;
+    mpShlOwnerModel = nullptr;
+}
+
+inline void* cHitInfoAfterCommon::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cHitInfoAfterCommon::DTI)->memAlloc(sz, align, ::cHitInfoAfterCommon::DTI.getID());
+}
+
+inline f32 cHpDamageInfo::getDamageAttackAdj(nObjCollision::HP_DAMAGE_ATTACK_ADJ_TYPE type) const {
+    return mDamageAttackAdj[type];
+}
+
+inline f32 cHpDamageInfo::getDamageDefenceAdj(nObjCollision::HP_DAMAGE_DEFENCE_ADJ_TYPE type) const {
+    return mDamageDefenceAdj[type];
+}
 
 inline void* cHealedInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cHealedInfo::DTI)->memAlloc(sz, align, ::cHealedInfo::DTI.::MtDTI::getID());

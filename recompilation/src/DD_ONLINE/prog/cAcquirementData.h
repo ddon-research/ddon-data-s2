@@ -202,6 +202,18 @@ inline void* cAcquirement::cSkillDataBase::operator new(size_t sz, void* p_addr)
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "sArchiveManager.h"
+
+inline cAcquirement::cSkillDataBase::cSkillDataBase() : mTicket(sArchiveManager::INVALID_TICKET), mJobId(0), mTag() {
+}
+
+inline u32 cAcquirement::cSkillDataBase::getJobId() const {
+    return mJobId;
+}
+
+inline void* cAcquirement::cSkillDataBase::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cAcquirement::cSkillDataBase::DTI)->memAlloc(sz, align, ::cAcquirement::cSkillDataBase::DTI.::MtDTI::getID());
+}
 
 inline MtAllocator* cAcquirement::cCustomSkillData::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cAcquirement::cCustomSkillData::DTI);
@@ -217,4 +229,8 @@ inline MtAllocator* cAcquirement::cNormalSkillData::getAllocator() {
 
 inline void cAcquirement::cNormalSkillData::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cAcquirement::cNormalSkillData::DTI)->memFree(p_addr);
+}
+
+inline void cAcquirement::cSkillDataBase::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cAcquirement::cSkillDataBase::DTI)->memFree(p_addr);
 }

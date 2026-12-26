@@ -20,6 +20,7 @@ class MtVector3;
 class cDraw;
 class cSplitArc;
 class cSplitLot;
+class sWorldOffset;
 struct stStageSplitData;
 
 // Declarations
@@ -36,6 +37,7 @@ using u32 = unsigned int;
 
 class uStageFieldCtrl : public cUnit
 {
+    friend class sWorldOffset;
 public:
     enum
     {
@@ -126,6 +128,9 @@ inline void* uStageFieldCtrl::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline uStageFieldCtrl::~uStageFieldCtrl() {
+}
+
 inline bool uStageFieldCtrl::isSetup() {
     return this->mIsSetup;
 }
@@ -133,6 +138,24 @@ inline bool uStageFieldCtrl::isSetup() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cContextInterface.h"
+#include "sContextManager.h"
+#include "sPlayerManager.h"
+#include "uPlayer.h"
+
+inline MtVector3 uStageFieldCtrl::getMyPlayerPos() {
+    MtVector3 pos = MtVector3::Zero;
+    uPlayer* pPlayer = sPlayerManager::getInstance()->getMyPlayer();
+    if (pPlayer != nullptr) {
+        pos = pPlayer->getWorldPos();
+    } else {
+        cContextInstHm* pContext = sContextManager::getInstance()->getContextMyPlayer();
+        if (pContext != nullptr) {
+            pos = cContextInterface::getNetPos(pContext, nullptr);
+        }
+    }
+    return pos;
+}
 
 inline MtAllocator* uStageFieldCtrl::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uStageFieldCtrl::DTI);

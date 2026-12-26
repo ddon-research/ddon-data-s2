@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "sObjCondition.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -11,7 +12,10 @@
 #include "../../XFramework/cSystem.h"
 #include "../../generated/shared/nDDOGame.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nNetMsgData.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rAdjustParam.h"
 #include "rOcdIrAdj.h"
 #include "rOcdParam.h"
@@ -80,7 +84,7 @@ sObjCondition::~sObjCondition() {
     }
 }
 
-__attribute__((weak)) void sObjCondition::reset() {
+void sObjCondition::reset() {
 }
 
 void sObjCondition::move() {
@@ -88,7 +92,6 @@ void sObjCondition::move() {
 }
 
 void sObjCondition::createProperty(MtPropertyList& s) {
-    // Approximate from the ELF
     this->cSystem::createProperty(s);
     if (mpPriOrityTable != nullptr) {
         u32 v0_10 = mpPriOrityTable->getDataNum();
@@ -109,7 +112,6 @@ void sObjCondition::createProperty(MtPropertyList& s) {
 }
 
 bool sObjCondition::checkAnnihilation(u32 OcdUID, u32 otherOcdUID) const {
-    // Approximate from the ELF
     bool v3_0;
     if (mpPriOrityTable == nullptr) {
         v3_0 = false;
@@ -139,7 +141,6 @@ bool sObjCondition::checkAnnihilation(u32 OcdUID, u32 otherOcdUID) const {
 }
 
 const cOcdPriorityParam* sObjCondition::getPriorityData(u32 OcdUID) const {
-    // Approximate from the ELF
     cOcdPriorityParam* v2_0;
     if (mpPriOrityTable == nullptr) {
         v2_0 = nullptr;
@@ -192,18 +193,65 @@ u32 sObjCondition::getOcdUID(u32 index) {
     }
 }
 
-__attribute__((weak)) nDDOGame::ELEMENT_TYPE sObjCondition::convertOcdToElement(u32 OcdUID) const {
-    DDON_STUB("sObjCondition::convertOcdToElement")
-    return {};
+nDDOGame::ELEMENT_TYPE sObjCondition::convertOcdToElement(u32 OcdUID) const {
+    switch (OcdUID - 8193u) {
+        case 0:
+        {
+            return nDDOGame::ELEMENT_TYPE_START_ELEMENT;
+        }
+        case 1:
+        {
+            return nDDOGame::ELEMENT_TYPE_ICE;
+        }
+        case 2:
+        {
+            return nDDOGame::ELEMENT_TYPE_THUNDER;
+        }
+        case 3:
+        {
+            return nDDOGame::ELEMENT_TYPE_HOLY;
+        }
+        case 4:
+        {
+            return nDDOGame::ELEMENT_TYPE_DARK;
+        }
+        default:
+        {
+            return nDDOGame::ELEMENT_TYPE_INIT;
+        }
+    }
 }
 
-__attribute__((weak)) u32 sObjCondition::convertElementToOcd(nDDOGame::ELEMENT_TYPE type) const {
-    DDON_STUB("sObjCondition::convertElementToOcd")
-    return {};
+u32 sObjCondition::convertElementToOcd(nDDOGame::ELEMENT_TYPE type) const {
+    switch (static_cast<unsigned int>(type - 2)) {
+        case 0:
+        {
+            return 8193;
+        }
+        case 1:
+        {
+            return 8194;
+        }
+        case 2:
+        {
+            return 8195;
+        }
+        case 3:
+        {
+            return 8196;
+        }
+        case 4:
+        {
+            return 8197;
+        }
+        default:
+        {
+            return 0;
+        }
+    }
 }
 
 void sObjCondition::createResource() {
-    // Approximate from the ELF
     rOcdPriorityParam* pRes = static_cast<rOcdPriorityParam*>(sArchiveManager::getInstance()->createRes("game_common", "RES_ID_OCD_PRIORITY", 1u, false));
     if (pRes != nullptr) {
         if (mpPriOrityTable != pRes) {
@@ -303,8 +351,7 @@ void sObjCondition::releaseResource() {
     mpSystemParamRes = nullptr;
 }
 
-__attribute__((weak)) void sObjCondition::cheatCheck() {
-    // Approximate from the ELF
+void sObjCondition::cheatCheck() {
     f32 t0 = sWorkRate::getInstance()->calc(3u);
     mSendInterval = mSendInterval + t0;
     if (450.0f > mSendInterval) {
@@ -333,19 +380,47 @@ void sObjCondition::decomposeOcdActiveMsg(nObjCondition::stOcdActiveInfo& dstInf
     nNetMsgData::decomposeOcdActiveMsg(dstInfo, srcMsg);
 }
 
-__attribute__((weak)) rOcdStatusParamRes* sObjCondition::getOcdStatusCommonRes(sObjCondition::OCD_COMMON_PATAM_TYPE type) const {
-    DDON_STUB("sObjCondition::getOcdStatusCommonRes")
-    return nullptr;
+rOcdStatusParamRes* sObjCondition::getOcdStatusCommonRes(sObjCondition::OCD_COMMON_PATAM_TYPE type) const {
+    return this->mpOcdStatusCommonRes[type];
 }
 
-__attribute__((weak)) const cOcdIrAdj* sObjCondition::getOcdIrAdjData(u32 Lv) const {
-    DDON_STUB("sObjCondition::getOcdIrAdjData")
-    return nullptr;
+const cOcdIrAdj* sObjCondition::getOcdIrAdjData(u32 Lv) const {
+    rOcdIrAdj* pRes = getOcdIrAdjRes();
+    if (pRes == nullptr) {
+        return nullptr;
+    }
+    const u32 dataNum = pRes->getDataNum();
+    if (dataNum == 0) {
+        return nullptr;
+    }
+    for (u32 i = 0; i < dataNum; i++) {
+        const cOcdIrAdj* pData = pRes->getData(i);
+        if (pData != nullptr && pData->getLv() >= static_cast<f32>(Lv)) {
+            return pData;
+        }
+    }
+    return pRes->getData(dataNum - 1);
 }
 
-__attribute__((weak)) const cOcdIrAdjPL* sObjCondition::getOcdIrAdjPLData(u32 itemLank) const {
-    DDON_STUB("sObjCondition::getOcdIrAdjPLData")
-    return nullptr;
+const cOcdIrAdjPL* sObjCondition::getOcdIrAdjPLData(u32 itemLank) const {
+    rOcdIrAdjPL* pRes = getOcdIrAdjPLRes();
+    if (pRes == nullptr) {
+        return nullptr;
+    }
+    u32 dataNum = pRes->getDataNum();
+    if (dataNum == 0) {
+        return nullptr;
+    }
+    for (u32 i = 0; i < dataNum; ++i) {
+        const cOcdIrAdjPL* pData = pRes->getData(i);
+        if (pData != nullptr) {
+            if (itemLank <= pData->mItemLank) {
+                return pData;
+            }
+        }
+    }
+    const cOcdIrAdjPL* pData = pRes->getData(dataNum - 1);
+    return pData;
 }
 
 inline sObjCondition::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -354,8 +429,7 @@ sObjCondition::MyDTI sObjCondition::DTI("sObjCondition", &::cSystem::DTI, 104ul,
 
 sObjCondition* sObjCondition::mpInstance;
 
-__attribute__((weak)) MtObject* sObjCondition::MyDTI::newInstance() const {
-    DDON_STUB("sObjCondition::MyDTI::newInstance")
-    return nullptr;
+MtObject* sObjCondition::MyDTI::newInstance() const {
+    return new (16u) sObjCondition;
 }
 

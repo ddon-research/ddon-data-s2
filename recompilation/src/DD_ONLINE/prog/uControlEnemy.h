@@ -16,6 +16,8 @@ class MtDTI;
 class MtObject;
 class MtPropertyList;
 class MtString;
+class cpErosionEnemySmall;
+class cpLayout;
 class uCharacter;
 class uDDOModel;
 
@@ -34,6 +36,8 @@ using u32 = unsigned int;
 
 class uControlEnemy : public uControl
 {
+    friend class cpErosionEnemySmall;
+    friend class cpLayout;
     friend class uCharacter;
 public:
     class MyDTI;
@@ -153,6 +157,18 @@ inline u32 uControlEnemy::getTargetType() {
     return this->mTargetType;
 }
 
+inline bool uControlEnemy::isAreaBoss() {
+    return this->mIsAreaBoss;
+}
+
+inline bool uControlEnemy::isBigUI() const {
+    return this->mIsBigUI;
+}
+
+inline u32 uControlEnemy::getStartThinkTbl() {
+    return this->mThinkTbl_Select;
+}
+
 inline s32 uControlEnemy::getLifeAreaGroup() const {
     return this->mLifeAreaGroup;
 }
@@ -185,14 +201,54 @@ inline u32 uControlEnemy::getErosionMode() const {
     return this->mErosionMode;
 }
 
+inline bool uControlEnemy::isFsmEvent() const {
+    return this->mIsFsmEvent;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline MT_CTSTR uControlEnemy::getFsmPath() const {
+    return mFsmPath.ptr();
+}
+
+inline u32 uControlEnemy::getLv() const {
+    return mLv;
+}
+
+inline bool uControlEnemy::isReturnPoint2nd() const {
+    return mReturnPoint2nd;
+}
+
+inline bool uControlEnemy::isSetFsm() const {
+    return mFsmPath.length() != 0;
+}
+
+inline bool uControlEnemy::isWaitting() const {
+    return mIsWaitting;
+}
+
+inline void uControlEnemy::setEmReactNo(u32 no) {
+    mEmReactNo = no;
+}
 
 inline void uControlEnemy::setKillOneself(bool f) {
     mKillOneself = f;
 }
 
+inline void uControlEnemy::setLifeAreaGroup(s32 val) {
+    mLifeAreaGroup = val;
+}
+
+inline void uControlEnemy::setReturnPoint2nd(bool f) {
+    mReturnPoint2nd = f;
+}
+
 inline void* uControlEnemy::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uControlEnemy::DTI)->memAlloc(sz, align, ::uControlEnemy::DTI.::MtDTI::getID());
+}
+
+inline void uControlEnemy::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uControlEnemy::DTI)->memFree(p_addr);
 }

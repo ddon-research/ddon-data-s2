@@ -169,6 +169,49 @@ inline nCaplink::ChatGroupListGetReqCtx::ChatGroupListGetReqCtx() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+#include "cCaplinkDataDef.h"
+
+inline u32 nCaplink::ChatGroupListGetAns::getChatGroupCount() const {
+    return mChatGroupInfoTbl.length();
+}
+
+inline nCaplink::cChatGroupInfo* nCaplink::ChatGroupListGetAns::getChatGroupInfo(s32 index) const {
+    return static_cast<nCaplink::cChatGroupInfo*>(mChatGroupInfoTbl.at(index));
+}
+
+inline s32 nCaplink::ChatGroupListGetAns::getChatGroupTotal() const {
+    // unproven
+    return mTotal;
+}
+
+__attribute__((used)) inline void nCaplink::ChatGroupListGetAns::init() {
+    nCaplink::ContextListener::init();
+    mChatGroupInfoTbl.setAutoDelete(true);
+    mChatGroupInfoTbl.deleteAll(true);
+    mTotal = 0;
+}
+
+inline void nCaplink::ChatGroupListGetAns::setChatGroupInfoTbl(MtArray* user_list) {
+    for (u32 i = 0; i < user_list->length(); i++) {
+        nCaplink::cChatGroupInfo* info = new (16u) nCaplink::cChatGroupInfo(*static_cast<nCaplink::cChatGroupInfo*>((*user_list)[i]));
+        if (info != nullptr) {
+            mChatGroupInfoTbl.add(info);
+        }
+    }
+}
+
+inline void nCaplink::ChatGroupListGetAns::setTotal(s32 total) {
+    mTotal = total;
+}
+
+inline nCaplink::ChatGroupListGetReqCtx::JsonParser::JsonParser() {
+    // unproven
+}
+
+inline void nCaplink::ChatGroupListGetReqCtx::JsonParser::setParent(nCaplink::ChatGroupListGetReqCtx* parent) {
+    mpParent = parent;
+    mbArray = false;
+}
 
 inline void nCaplink::ChatGroupListGetReqCtx::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCaplink::ChatGroupListGetReqCtx::DTI)->memFree(p_addr);

@@ -13,7 +13,7 @@
 
 #include <cstddef>
 
-#include "runtime.h"
+#include "host.h"
 
 namespace ddon {
 namespace isolate {

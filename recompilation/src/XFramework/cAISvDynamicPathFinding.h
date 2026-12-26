@@ -43,6 +43,7 @@ using u8 = unsigned char;
 
 class cAISvDynamicPathFinding : public cAIService
 {
+    friend class cAIPathTrace;
 public:
     enum ATTRIBUTE
     {
@@ -208,6 +209,7 @@ public:
 public:
     class GroupManagement : public MtObject
     {
+        friend class cAIPathTrace;
         friend class cAISvDynamicPathFinding;
     public:
         enum AXIS_TYPE
@@ -421,16 +423,44 @@ inline cAISvDynamicPathFinding::TraceManagement::Trace::Trace() {
     this->mpAddr = nullptr;
 }
 
+inline cAISvDynamicPathFinding::TraceManagement::Trace::~Trace() {
+    this->mpAddr = nullptr;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline u32 cAISvDynamicPathFinding::getNumberOfGroup() {
+    return mGroup.mNumberOfGroup;
+}
+
+inline cAISvDynamicPathFinding::GroupManagement::Group::Group() {
+    mpUnitIndex = nullptr;
+    mNumberOfUnit = 0;
+    mpVertex = nullptr;
+    mNumberOfVertex = 0;
+    mAABB = MtAABB::Zero;
+}
+
+inline void cAISvDynamicPathFinding::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cAISvDynamicPathFinding::DTI)->memFree(p_addr);
+}
 
 inline void cAISvDynamicPathFinding::GroupManagement::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cAISvDynamicPathFinding::GroupManagement::DTI)->memFree(p_addr);
 }
 
+inline void cAISvDynamicPathFinding::GroupManagement::Group::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cAISvDynamicPathFinding::GroupManagement::Group::DTI)->memFree(p_addr);
+}
+
 inline void* cAISvDynamicPathFinding::UnitManagement::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cAISvDynamicPathFinding::UnitManagement::DTI)->memAlloc(sz, align, ::cAISvDynamicPathFinding::UnitManagement::DTI.::MtDTI::mID);
+}
+
+inline void cAISvDynamicPathFinding::UnitManagement::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cAISvDynamicPathFinding::UnitManagement::DTI)->memFree(p_addr);
 }
 
 inline void* cAISvDynamicPathFinding::UnitManagement::Unit::operator new(size_t sz, u32 align) {

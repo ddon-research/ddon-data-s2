@@ -3,6 +3,9 @@
 #include <cstdint>
 #include <cstddef>
 
+// Forward declarations
+namespace nPhysics { class System; }
+
 // Declarations
 namespace nPhysics { class StackMemory; }
 
@@ -13,6 +16,7 @@ using u8 = unsigned char;
 namespace nPhysics {
     class StackMemory
     {
+        friend class nPhysics::System;
     public:
         struct MEMORY_BLOCK;
     public:

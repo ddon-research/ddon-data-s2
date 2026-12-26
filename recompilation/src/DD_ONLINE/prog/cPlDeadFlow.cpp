@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <stdio.h>
+#include <system_error>
 #include "cPlDeadFlow.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
@@ -16,6 +17,9 @@
 #include "cpOcdCtrl.h"
 #include "cpStateManager.h"
 #include "../../generated/shared/nDDOMath.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/rGUIMessage.h"
 #include "sContextManager.h"
 #include "../../XFramework/sGUI.h"
@@ -29,6 +33,7 @@
 #include "../../XFramework/uCoord.h"
 #include "uDDOModel.h"
 #include "uHuman.h"
+#include "uPawn.h"
 #include "uPlayer.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
@@ -83,7 +88,6 @@ bool cPlDeadFlow::move() {
 }
 
 void cPlDeadFlow::moveWait() {
-    // Approximate from the ELF
     if (mpTouchPawn != nullptr) {
         if (!mpTouchPawn->isEnable()) {
             mpTouchPawn = nullptr;
@@ -121,9 +125,49 @@ __attribute__((weak)) void cPlDeadFlow::moveAlive() {
     /* stub */
 }
 
-__attribute__((weak)) void cPlDeadFlow::moveInjured() {
-    DDON_STUB("cPlDeadFlow::moveInjured")
-    /* stub */
+void cPlDeadFlow::moveInjured() {
+    if (mRno == 1) {
+        uPlayer* t0 = sPlayerManager::getInstance()->getMyPlayer();
+        if (t0 != nullptr) {
+            if (t0->isEnable()) {
+                if (t0->mGuardComponent.mpStateLive != nullptr) {
+                    if (cContextInterface::isRescue(t0->mContextInterface.mpContextInstance, t0->mContextInterface.mpContextCharacter)) {
+                        mState = STATE_ALIVE;
+                        mRno = 0;
+                        sSoundManager::getInstance()->mbHelp = true;
+                    } else {
+                        if (sMenu::getInstance()->mPlDeadMenu.movePlDeadMenu() != nMenu::MENU_RET_EXIT) {
+                            if (t0->getStateLivePtr()->getStateNo() == 514) {
+                                mState = STATE_LOST;
+                                mRno = 0;
+                                cContextInterface::setLostTimer(t0->mContextInterface.mpContextInstance, t0->mContextInterface.mpContextCharacter, 0.0f);
+                            } else {
+                                if (t0->getStateLivePtr()->getStateNo() != 513) {
+                                    mState = STATE_ALIVE;
+                                    mRno = 0;
+                                }
+                            }
+                        } else {
+                            mState = STATE_LOST;
+                            mRno = 0;
+                            cContextInterface::setLostTimer(t0->mContextInterface.mpContextInstance, t0->mContextInterface.mpContextCharacter, 0.0f);
+                        }
+                    }
+                } else {
+                    mRno = 0;
+                }
+            } else {
+                mRno = 0;
+            }
+        } else {
+            mRno = 0;
+        }
+    } else {
+        if (mRno == 0) {
+            mRno = 1;
+            (sMenu::mpInstance)->mPlDeadMenu.cMenuPlDeadMenu::initPlDeadMenu();
+        }
+    }
 }
 
 __attribute__((weak)) void cPlDeadFlow::moveLost() {

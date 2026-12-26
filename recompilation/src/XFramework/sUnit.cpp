@@ -33,22 +33,42 @@ const MtDTI& sUnit::getDTI() const {
 }
 
 sUnit::sUnit(u32 line_num, u32 group_num) {
-    DDON_STUB("sUnit::sUnit")
-    /* stub */
+    mpInstance = this;
+    mLineNum = line_num;
+    mCRC = 0;
+    mGroupCount = group_num;
+    mGroupMoveFlag = mGroupDrawFlag = 0xffffffffffffffff;
+    for (u32 i = 0; i < group_num; i++) {
+        mUnitGroup[i].mName = getGroupName(i);
+    }
+    mbDrawCommandCacheEnable = mbDrawCommandCacheEnableUpdate = true;
+    mbLimitCastReceiver = true;
+    mpDrawHookInstance = nullptr;
+    mpDrawHookCallBack = nullptr;
+    mpFlipFlowInstance = nullptr;
+    mpFlipFlowCallBack = nullptr;
 }
 
 sUnit::~sUnit() {
-    DDON_STUB("sUnit::~sUnit")
-    /* stub */
+    reset();
+    mpInstance = nullptr;
 }
 
-__attribute__((weak)) void sUnit::reset() {
-    DDON_STUB("sUnit::reset")
-    /* stub */
+void sUnit::reset() {
+    for (u32 i = 0; i < ::sUnit::getInstance()->mLineNum; i++) {
+        MoveLine* pl = &mMoveLine[getMoveLineId(i)];
+        cUnit* punit = pl->mpTop;
+        while (punit != nullptr) {
+            evRemoveUnit(*punit);
+            cUnit* pnext = punit->getNextUnit();
+            delete punit;
+            punit = pnext;
+        }
+        pl->mpTop = pl->mpBottom = nullptr;
+    }
 }
 
 void sUnit::move() {
-    // Approximate from the ELF
     nSyncPoint::cSyncPointDefinition syncPoint(nSyncPoint::SP_BEFORE_MOVE);
     if (((sMain::mpInstance)->mSkip == 0) && (sMain::mpInstance)->mPause) {
         return;
@@ -64,7 +84,6 @@ void sUnit::move() {
 }
 
 void sUnit::moveAfter() {
-    // Approximate from the ELF
     nSyncPoint::cSyncPointDefinition syncPoint(nSyncPoint::SP_BEFORE_MOVEAFTER);
     if (((sMain::mpInstance)->mSkip == 0) && (sMain::mpInstance)->mPause) {
         return;
@@ -80,7 +99,6 @@ void sUnit::moveAfter() {
 }
 
 void sUnit::sync() {
-    // Approximate from the ELF
     nSyncPoint::cSyncPointDefinition syncPoint(nSyncPoint::SP_BEFORE_SYNC);
     if (((sMain::mpInstance)->mSkip == 0) && (sMain::mpInstance)->mPause) {
         return;
@@ -200,23 +218,101 @@ __attribute__((weak)) void sUnit::move(MOVE_LINE n) {
     /* stub */
 }
 
-__attribute__((weak)) void sUnit::moveAfter(MOVE_LINE n) {
-    DDON_STUB("sUnit::moveAfter")
-    /* stub */
+void sUnit::moveAfter(MOVE_LINE n) {
+    if (::sMain::getInstance()->isPause()) {
+        return;
+    }
+    if (mMoveLine[n].isPause()) {
+        return;
+    }
+    cUnit* punit = mMoveLine[n].mpTop;
+    if (punit == nullptr) {
+        return;
+    }
+    bool parallel = mMoveLine[n].isParallel();
+    MT_CTSTR linename = getLineName(n);
+    u64 groupMoveFlag = mGroupMoveFlag;
+    while (punit != nullptr) {
+        cUnit* pnext = punit->getNextUnit();
+        __builtin_prefetch(pnext, 0, 3);
+        if ((punit->mUnitGroup & ~groupMoveFlag) == 0) {
+            u32 bf = punit->mBeFlag;
+            if (bf == cUnit::BEFLAG_MOVE && (punit->mUnitAttr & cUnit::UATTR_MOVE)) {
+                if (parallel) {
+                    ::sMain::getInstance()->addJob(punit, static_cast<MT_MFUNC>(&cUnit::moveAfter));
+                } else {
+                    punit->moveAfter();
+                }
+            }
+        }
+        punit = pnext;
+    }
+    if (parallel) {
+        ::sMain::getInstance()->executeJob(::sMain::JOB_DYNAMIC);
+    }
 }
 
-__attribute__((weak)) void sUnit::sync(MOVE_LINE n) {
-    DDON_STUB("sUnit::sync")
-    /* stub */
+void sUnit::sync(MOVE_LINE n) {
+    cUnit* v0_3;
+    u64 v0_10;
+    if ((sMain::mpInstance)->mSkip == 0) {
+        if (!(sMain::mpInstance)->mPause) {
+            if ((mMoveLine[n].mPause & 1u) == 0) {
+                cUnit* punit = mMoveLine[n].mpTop;
+                if (punit != nullptr) {
+                    getLineName(n);
+                    u64 groupMoveFlag = mGroupMoveFlag;
+                    v0_3 = punit;
+                    v0_10 = ~groupMoveFlag;
+                } else {
+                    return;
+                }
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    } else {
+        if ((mMoveLine[n].mPause & 1u) == 0) {
+            cUnit* punit = mMoveLine[n].mpTop;
+            if (punit != nullptr) {
+                getLineName(n);
+                u64 groupMoveFlag = mGroupMoveFlag;
+                v0_3 = punit;
+                v0_10 = ~groupMoveFlag;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+    for (;;) {
+        cUnit* pnext = v0_3->mpNextUnit;
+        if ((v0_10 & v0_3->mUnitGroup) == 0) {
+            if (!(((v0_3->mBeFlag & 7u) != 2) || ((v0_3->mUnitAttr & 1u) != 1))) {
+                v0_3->sync();
+            }
+        }
+        if (pnext != nullptr) {
+            v0_3 = pnext;
+        } else {
+            break;
+        }
+    }
 }
 
-__attribute__((weak)) void sUnit::applyWorldOffset(const MtVector3& offset, MOVE_LINE n, const MtVector3& absolute_offset) {
-    DDON_STUB("sUnit::applyWorldOffset")
-    /* stub */
+void sUnit::applyWorldOffset(const MtVector3& offset, MOVE_LINE n, const MtVector3& absolute_offset) {
+    cUnit* punit = mMoveLine[n].mpTop;
+    while (punit != nullptr) {
+        __builtin_prefetch(punit->mpNextUnit, 0, 3);
+        punit->applyWorldOffset(offset, absolute_offset);
+        punit = punit->mpNextUnit;
+    }
 }
 
 bool sUnit::remove(cUnit* punit) {
-    // Approximate from the ELF
     if (punit != nullptr) {
         if (mThreadSafe || (cSystem::mJobSafe)) {
             if (scePthreadMutexLock(&mCS.mCSection) != 0) {
@@ -266,7 +362,6 @@ bool sUnit::remove(cUnit* punit) {
 }
 
 bool sUnit::addTop(MOVE_LINE n, cUnit* punit, u64 groupbit) {
-    // Approximate from the ELF
     if (punit != nullptr) {
         if (mThreadSafe || (cSystem::mJobSafe)) {
             if (scePthreadMutexLock(&mCS.mCSection) != 0) {
@@ -319,8 +414,7 @@ bool sUnit::addTop(MOVE_LINE n, cUnit* punit, u64 groupbit) {
     }
 }
 
-__attribute__((weak)) bool sUnit::addBottom(MOVE_LINE n, cUnit* punit, u64 groupbit) {
-    // Approximate from the ELF
+bool sUnit::addBottom(MOVE_LINE n, cUnit* punit, u64 groupbit) {
     if (punit != nullptr) {
         if (mThreadSafe || (cSystem::mJobSafe)) {
             if (scePthreadMutexLock(&mCS.mCSection) != 0) {
@@ -382,7 +476,6 @@ bool sUnit::addBottom(MOVE_LINE n, cUnit* punit, const cUnit* pSrcUnit) {
 }
 
 s32 sUnit::getUnitNum(MOVE_LINE n) {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -407,7 +500,6 @@ s32 sUnit::getUnitNum(MOVE_LINE n) {
 }
 
 void sUnit::killAll(MOVE_LINE n) {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -433,7 +525,6 @@ void sUnit::killAll(MOVE_LINE n) {
 }
 
 void sUnit::killAll() {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -470,14 +561,60 @@ void sUnit::killAll() {
     }
 }
 
-__attribute__((weak)) bool sUnit::isDrawUnit(const cUnit* punit) const {
-    DDON_STUB("sUnit::isDrawUnit")
-    return {};
+bool sUnit::isDrawUnit(const cUnit* punit) const {
+    if (((punit->mBeFlag & 7u) == 2) && ((punit->mUnitAttr & 18u) == 18)) {
+        if ((mMoveLine[punit->mMoveLine].mDraw & 1u) != 0) {
+            return (punit->mUnitGroup & (~mGroupDrawFlag)) == 0;
+        }
+    }
+    return false;
 }
 
-__attribute__((weak)) void sUnit::forceFlushDrawCommandCache() {
-    DDON_STUB("sUnit::forceFlushDrawCommandCache")
-    /* stub */
+void sUnit::forceFlushDrawCommandCache() {
+    if ((sUnit::mpInstance)->mLineNum != 0) {
+        sUnit* v0_0 = sUnit::mpInstance;
+        unsigned int i0_8 = 0;
+        cUnit* v1_3;
+        const MtDTI* v2_0;
+        sUnit* v5_0;
+        for (;;) {
+            if (mMoveLine[i0_8].mpTop == nullptr) {
+                v5_0 = v0_0;
+            } else {
+                v1_3 = mMoveLine[i0_8].mpTop;
+                for (;;) {
+                    cUnit* pnext = v1_3->mpNextUnit;
+                    const MtDTI& t0 = v1_3->getDTI();
+                    MT_CTSTR v2_1 = uBaseModel::DTI.mName;
+                    v2_0 = &t0;
+                    for (;;) {
+                        if (v2_1 != v2_0->mName) {
+                            if (v2_0->mpParent != nullptr) {
+                                v2_0 = v2_0->mpParent;
+                            } else {
+                                break;
+                            }
+                        } else {
+                            static_cast<uBaseModel*>(v1_3)->clearCommandCache();
+                            break;
+                        }
+                    }
+                    if (pnext != nullptr) {
+                        v1_3 = pnext;
+                    } else {
+                        break;
+                    }
+                }
+                v5_0 = sUnit::mpInstance;
+            }
+            if ((i0_8 + 1u) < v5_0->mLineNum) {
+                v0_0 = v5_0;
+                i0_8 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
 }
 
 void sUnit::updateDrawCommandCache() {
@@ -487,7 +624,7 @@ void sUnit::updateDrawCommandCache() {
     }
 }
 
-__attribute__((weak)) void sUnit::setUnitGroupMove(u32 group, bool flag) {
+void sUnit::setUnitGroupMove(u32 group, bool flag) {
     if (group < mGroupCount) {
         const u64 t1 = static_cast<u64>(1) << static_cast<unsigned char>(group);
         if (flag) {
@@ -498,7 +635,7 @@ __attribute__((weak)) void sUnit::setUnitGroupMove(u32 group, bool flag) {
     }
 }
 
-__attribute__((weak)) void sUnit::setUnitGroupDraw(u32 group, bool flag) {
+void sUnit::setUnitGroupDraw(u32 group, bool flag) {
     if (group < mGroupCount) {
         const u64 t1 = static_cast<u64>(1) << static_cast<unsigned char>(group);
         if (flag) {
@@ -583,9 +720,28 @@ MT_CTSTR sUnit::getGroupName(u32 group) {
     }
 }
 
-__attribute__((weak)) void sUnit::setUnitGroupBit(cUnit* punit, u64 groupbit) {
-    DDON_STUB("sUnit::setUnitGroupBit")
-    /* stub */
+void sUnit::setUnitGroupBit(cUnit* punit, u64 groupbit) {
+    if (punit == nullptr) {
+        return;
+    }
+    if (mGroupCount == 0) {
+        return;
+    }
+    cAutoCriticalSection cs(this);
+    removeUnitGroupAll(punit);
+    if (groupbit == 0) {
+        setDefaultUnitGroup(punit);
+    } else {
+        punit->mUnitGroup = groupbit;
+    }
+    punit->mUnitGroup |= punit->getSystemUnitGroup();
+    u64 group = punit->mUnitGroup;
+    for (u32 i = 0; i < mGroupCount; i++) {
+        if (group & 1) {
+            mUnitGroup[i].mUnits.add(punit);
+        }
+        group >>= 1;
+    }
 }
 
 void sUnit::setDefaultUnitGroup(cUnit* punit) {
@@ -596,79 +752,52 @@ void sUnit::setDefaultUnitGroup(cUnit* punit) {
 }
 
 void sUnit::setUnitGroup(cUnit* punit, u32 group) {
-    // Approximate from the ELF
     if (punit == nullptr) {
         return;
     }
-    if (group < mGroupCount) {
-        if (group > 15u) {
-            if (mThreadSafe || (cSystem::mJobSafe)) {
-                if (scePthreadMutexLock(&mCS.mCSection) != 0) {
-                    abort();
-                }
-            }
-            if (((static_cast<unsigned long>(punit->mUnitGroup) >> static_cast<unsigned long>(group & 63u)) & 1ul) == 0) {
-                punit->mUnitGroup = static_cast<u64>(static_cast<unsigned long>(punit->mUnitGroup) | (1ul << static_cast<unsigned long>(static_cast<unsigned char>(group) & 63)));
-                u32 t0 = mUnitGroup[group].mUnits.mLength;
-                u32 t1 = mUnitGroup[group].mUnits.mBufsiz;
-                if (t0 < t1) {
-                    mUnitGroup[group].mUnits.mLength = t0 + 1u;
-                    mUnitGroup[group].mUnits.mpArray[t0] = static_cast<MtObject*>(punit);
-                    if (mThreadSafe || (cSystem::mJobSafe)) {
-                        if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                            abort();
-                        }
-                    }
-                } else {
-                    void* t2 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(t1 + 32u) * 8, 16u);
-                    memset(t2, 0, static_cast<size_t>(t1 + 32u) * 8);
-                    memcpy(t2, static_cast<const void*>(mUnitGroup[group].mUnits.mpArray), static_cast<size_t>(mUnitGroup[group].mUnits.mLength) * 8);
-                    MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mUnitGroup[group].mUnits.mpArray));
-                    mUnitGroup[group].mUnits.mpArray = static_cast<MtObject* *>(t2);
-                    mUnitGroup[group].mUnits.mBufsiz = t1 + 32u;
-                    u32 t3 = mUnitGroup[group].mUnits.mLength;
-                    mUnitGroup[group].mUnits.mLength = t3 + 1u;
-                    mUnitGroup[group].mUnits.mpArray[t3] = static_cast<MtObject*>(punit);
-                    if (mThreadSafe || (cSystem::mJobSafe)) {
-                        if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                            abort();
-                        }
-                    }
-                }
-            } else {
-                if (mThreadSafe || (cSystem::mJobSafe)) {
-                    if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                        abort();
-                    }
-                }
-            }
+    if (group < mGroupCount && group >= 16) {
+        lock();
+        if ((punit->mUnitGroup & (1ull << group)) == 0) {
+            punit->mUnitGroup |= 1ull << group;
+            mUnitGroup[group].mUnits.add(punit);
         }
+        unlock();
     }
 }
 
-__attribute__((weak)) void sUnit::removeUnitGroup(cUnit* punit, u32 group) {
-    DDON_STUB("sUnit::removeUnitGroup")
-    /* stub */
+void sUnit::removeUnitGroup(cUnit* punit, u32 group) {
+    if (punit == nullptr) {
+        return;
+    }
+    if (group >= mGroupCount || group < 16) {
+        return;
+    }
+    cAutoCriticalSection cs(this);
+    if (punit->mUnitGroup & (1ull << group)) {
+        punit->mUnitGroup &= ~(1ull << group);
+        mUnitGroup[group].mUnits.erase(punit);
+    }
 }
 
-__attribute__((weak)) bool sUnit::isGroupDraw(const cUnit* punit) const {
-    if (punit == nullptr) {
+bool sUnit::isGroupDraw(const cUnit* punit) const {
+    if (punit != nullptr) {
+        return (punit->mUnitGroup & (~mGroupDrawFlag)) == 0;
+    } else {
         return false;
     }
-    return (punit->mUnitGroup & ~mGroupDrawFlag) == 0;
 }
 
-__attribute__((weak)) bool sUnit::isGroupMove(const cUnit* punit) const {
-    if (punit == nullptr) {
+bool sUnit::isGroupMove(const cUnit* punit) const {
+    if (punit != nullptr) {
+        return (punit->mUnitGroup & (~mGroupMoveFlag)) == 0;
+    } else {
         return false;
     }
-    return (punit->mUnitGroup & ~mGroupMoveFlag) == 0;
 }
 
 bool sUnit::isGroupMove(u32 group) const {
-    // Approximate from the ELF
     if (group < mGroupCount) {
-        return ((static_cast<unsigned long>(mGroupMoveFlag) >> static_cast<unsigned long>(group & 63u)) & 1ul) != 0;
+        return ((mGroupMoveFlag >> (group & 63u)) & 1ul) != 0;
     } else {
         return false;
     }
@@ -682,88 +811,26 @@ const MtArray* sUnit::getGroupArray(u32 group) const {
     }
 }
 
-__attribute__((weak)) void sUnit::removeUnitGroupAll(cUnit* punit) {
-    // Approximate from the ELF
+void sUnit::removeUnitGroupAll(cUnit* punit) {
     if (punit == nullptr) {
         return;
     }
-    if (mThreadSafe || (cSystem::mJobSafe)) {
-        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
-            abort();
-            return;
+    lock();
+    u64 group = punit->mUnitGroup;
+    for (u32 i = 0; i < mGroupCount; i++) {
+        if (group & 1) {
+            mUnitGroup[i].mUnits.erase(punit);
         }
+        group >>= 1;
     }
-    if (mGroupCount != 0) {
-        u64 group = punit->mUnitGroup;
-        unsigned int i2_9 = 0;
-        unsigned int i3_2;
-        u32 v6_0;
-        unsigned int v6_2;
-        unsigned int v7_1;
-        u32 v7_2;
-        unsigned int v7_6;
-        for (;;) {
-            if ((group & 1ul) != 0) {
-                u32 v3_0 = mUnitGroup[i2_9].mUnits.mLength;
-                if (v3_0 != 0) {
-                    MtObject* * v3_1 = mUnitGroup[i2_9].mUnits.mpArray;
-                    i3_2 = 0;
-                    for (;;) {
-                        if (punit == v3_1[i3_2]) {
-                            if (!mUnitGroup[i2_9].mUnits.mAutoDelete) {
-                                v6_0 = v3_0;
-                            } else {
-                                delete punit;
-                                v6_0 = mUnitGroup[i2_9].mUnits.mLength;
-                            }
-                            v6_2 = i3_2 + 1u;
-                            if (v6_2 < v6_0) {
-                                v7_1 = v6_2;
-                                v7_2 = v6_0;
-                                v7_6 = i3_2;
-                                for (;;) {
-                                    mUnitGroup[i2_9].mUnits.mpArray[v7_6] = mUnitGroup[i2_9].mUnits.mpArray[v7_1];
-                                    if (v7_2 != (v7_1 + 1u)) {
-                                        v7_6 = v7_1;
-                                        v7_1 = v7_1 + 1u;
-                                    } else {
-                                        break;
-                                    }
-                                }
-                            }
-                            mUnitGroup[i2_9].mUnits.mLength = v6_0 - 1u;
-                            break;
-                        } else {
-                            if ((i3_2 + 1u) < v3_0) {
-                                i3_2 = i3_2 + 1u;
-                            } else {
-                                break;
-                            }
-                        }
-                    }
-                }
-            }
-            if ((i2_9 + 1u) < mGroupCount) {
-                group = group >> 1;
-                i2_9 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    if (mThreadSafe || (cSystem::mJobSafe)) {
-        if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-            abort();
-            return;
-        }
-    }
+    unlock();
     punit->mUnitGroup = 0;
 }
 
-__attribute__((weak)) void sUnit::resetDrawCommandCacheCount() {
+void sUnit::resetDrawCommandCacheCount() {
 }
 
-__attribute__((weak)) void sUnit::calcDrawCommandCacheRate() {
+void sUnit::calcDrawCommandCacheRate() {
 }
 
 __attribute__((weak)) u32 sUnit::getInvolveSphereUnits(cDraw* pDraw, cUnit* * pUnitArray, u32 maxUnitNum, MtSphere& sphere) {
@@ -772,21 +839,12 @@ __attribute__((weak)) u32 sUnit::getInvolveSphereUnits(cDraw* pDraw, cUnit* * pU
 }
 
 void sUnit::drawInvolvingArray(cDraw* pdraw, cUnit* * pUnitArray, u32 unit_num) {
-    // Approximate from the ELF
-    nPrim::beginBranch(pdraw, static_cast<cDraw*>(nullptr), 0u, true);
-    if (unit_num != 0) {
-        cUnit* * p0_3 = pUnitArray;
-        for (u32 v0_10 = unit_num;;) {
-            (*p0_3)->draw(pdraw);
-            if ((v0_10 - 1u) != 0) {
-                p0_3 += 1;
-                v0_10 += 0xFFFFFFFFu;
-            } else {
-                break;
-            }
-        }
+    nPrim::beginBranch(pdraw, nullptr, 0, true);
+    for (u32 i = 0; i < unit_num; ++i) {
+        cUnit* punit = pUnitArray[i];
+        punit->draw(pdraw);
     }
-    nPrim::endBranch(pdraw, static_cast<cDraw*>(nullptr), 0u);
+    nPrim::endBranch(pdraw, nullptr, 0);
 }
 
 u32 sUnit::getMoveLineId(u32 i) {
@@ -810,7 +868,6 @@ u32 sUnit::getMoveLineOrder(u32 i) {
 }
 
 void sUnit::updateHardwareDispCtrl() {
-    // Approximate from the ELF
     u32 LineNum = mLineNum;
     if (LineNum != 0) {
         u32 LineIdx = 0;
@@ -836,24 +893,26 @@ void sUnit::updateHardwareDispCtrl() {
     }
 }
 
-inline sUnit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sUnit::MyDTI sUnit::DTI("sUnit", &::cSystem::DTI, 0x372D90ul, 0u, 0u);
-
 sUnit* sUnit::mpInstance;
 
-__attribute__((weak)) MtObject* sUnit::MyDTI::newInstance() const {
-    DDON_STUB("sUnit::MyDTI::newInstance")
-    return nullptr;
+MtObject* sUnit::MyDTI::newInstance() const {
+    return new (16u) sUnit(32u, 64u);
 }
 
 const MtDTI& sUnit::MoveLine::getDTI() const {
     return sUnit::MoveLine::DTI;
 }
 
-__attribute__((weak)) void sUnit::MoveLine::createProperty(MtPropertyList& s) {
-    DDON_STUB("sUnit::MoveLine::createProperty")
-    /* stub */
+void sUnit::MoveLine::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mName", &mName, 3u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_BOOL, "mParallel", reinterpret_cast<MT_MFUNC>(&::sUnit::MoveLine::isParallel), reinterpret_cast<MT_MFUNC>(&::sUnit::MoveLine::setParallel), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_BOOL, "mPause", reinterpret_cast<MT_MFUNC>(&::sUnit::MoveLine::isPause), reinterpret_cast<MT_MFUNC>(&::sUnit::MoveLine::setPause), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_BOOL, "mDraw", reinterpret_cast<MT_MFUNC>(&::sUnit::MoveLine::isDraw), reinterpret_cast<MT_MFUNC>(&::sUnit::MoveLine::setDraw), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_F32, "mDeltaTime", reinterpret_cast<MT_MFUNC>(&::sUnit::MoveLine::getDeltaTime), reinterpret_cast<MT_MFUNC>(&::sUnit::MoveLine::setDeltaTime), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "UnitNum", reinterpret_cast<MT_MFUNC>(&::sUnit::MoveLine::getCount), reinterpret_cast<MT_MFUNC>(&::sUnit::MoveLine::setCount), 131u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_CLASSREF, "Unit", reinterpret_cast<MT_MFUNC>(&::sUnit::MoveLine::getUnit), reinterpret_cast<MT_MFUNC>(&::sUnit::MoveLine::setUnit), 161u, reinterpret_cast<MT_MFUNC>(&::sUnit::MoveLine::getCount), reinterpret_cast<MT_MFUNC>(&::sUnit::MoveLine::setCount));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_BOOL, "mCastDraw", reinterpret_cast<MT_MFUNC>(&::sUnit::MoveLine::getCastDraw), reinterpret_cast<MT_MFUNC>(&::sUnit::MoveLine::setCastDraw), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_BOOL, "mRecvDraw", reinterpret_cast<MT_MFUNC>(&::sUnit::MoveLine::getRecvDraw), reinterpret_cast<MT_MFUNC>(&::sUnit::MoveLine::setRecvDraw), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
 }
 
 MtUI* sUnit::MoveLine::createUI(MtProperty& prop) {
@@ -861,21 +920,12 @@ MtUI* sUnit::MoveLine::createUI(MtProperty& prop) {
 }
 
 cUnit* sUnit::MoveLine::getUnit(u32 index) {
-    // Approximate from the ELF
-    if (mpTop != nullptr) {
-        cUnit* punit = mpTop;
-        for (u32 v0_1 = index + 1u;;) {
-            if ((v0_1 - 1u) == 0) {
-                return punit;
-            } else {
-                if (punit->mpNextUnit != nullptr) {
-                    punit = punit->mpNextUnit;
-                    v0_1 += 0xFFFFFFFFu;
-                } else {
-                    break;
-                }
-            }
+    u32 i = 0;
+    for (cUnit* punit = mpTop; punit != nullptr; punit = punit->mpNextUnit) {
+        if (i == index) {
+            return punit;
         }
+        i++;
     }
     return nullptr;
 }
@@ -888,7 +938,6 @@ void sUnit::MoveLine::setUnit(cUnit* punit, u32 i) {
 }
 
 u32 sUnit::MoveLine::getCount() {
-    // Approximate from the ELF
     unsigned int i0_0 = 0;
     for (cUnit* punit = mpTop;;) {
         if (punit == nullptr) {
@@ -901,7 +950,7 @@ u32 sUnit::MoveLine::getCount() {
     return i0_0;
 }
 
-__attribute__((weak)) void sUnit::MoveLine::setCount(u32) {
+void sUnit::MoveLine::setCount(u32) {
 }
 
 static auto ddon_emit_0x01ba9270 __attribute__((used)) = &sUnit::MoveLine::isParallel;
@@ -928,10 +977,6 @@ static auto ddon_emit_0x01ba9350 __attribute__((used)) = &sUnit::MoveLine::setRe
 
 static auto ddon_emit_0x01ba9340 __attribute__((used)) = &sUnit::MoveLine::getRecvDraw;
 
-inline sUnit::MoveLine::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sUnit::MoveLine::MyDTI sUnit::MoveLine::DTI("sUnit::MoveLine", &::MtObject::DTI, 48ul, 0u, 0u);
-
 MtObject* sUnit::MoveLine::MyDTI::newInstance() const {
     return new (16u) sUnit::MoveLine;
 }
@@ -940,19 +985,38 @@ const MtDTI& sUnit::UnitGroup::getDTI() const {
     return sUnit::UnitGroup::DTI;
 }
 
-__attribute__((weak)) void sUnit::UnitGroup::createProperty(MtPropertyList& s) {
+void sUnit::UnitGroup::createProperty(MtPropertyList& s) {
 }
 
 MtUI* sUnit::UnitGroup::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
+MtObject* sUnit::UnitGroup::MyDTI::newInstance() const {
+    return new (16u) sUnit::UnitGroup;
+}
+
 inline sUnit::UnitGroup::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 sUnit::UnitGroup::MyDTI sUnit::UnitGroup::DTI("sUnit::UnitGroup", &::MtObject::DTI, 48ul, 0u, 0u);
 
-MtObject* sUnit::UnitGroup::MyDTI::newInstance() const {
-    // Approximate from the ELF
-    return new (16u) sUnit::UnitGroup;
+inline sUnit::MoveLine::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sUnit::MoveLine::MyDTI sUnit::MoveLine::DTI("sUnit::MoveLine", &::MtObject::DTI, 48ul, 0u, 0u);
+
+inline sUnit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sUnit::MyDTI sUnit::DTI("sUnit", &::cSystem::DTI, 0x372D90ul, 0u, 0u);
+
+inline sUnit::MoveLine::MoveLine() {
+    // unproven
+    mpTop = mpBottom = nullptr;
+    mParallel = 1;
+    mPause = 0;
+    mDraw = 1;
+    mLineType = 127;
+    mDeltaTime = 1.0f;
+    mPhase = 0;
+    mIsInParallel = 0;
 }
 

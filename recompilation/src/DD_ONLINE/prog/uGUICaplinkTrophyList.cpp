@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUICaplinkTrophyList.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -16,6 +17,9 @@
 #include "cGUIUtility.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/sGUI.h"
@@ -36,8 +40,7 @@ void* uGUICaplinkTrophyList::operator new(size_t sz, u32 align) {
     return uGUICaplinkTrophyList::getAllocator()->memAlloc(sz, align, uGUICaplinkTrophyList::DTI.getID());
 }
 
-__attribute__((noinline)) uGUICaplinkTrophyList::~uGUICaplinkTrophyList() {
-    // Approximate from the ELF
+uGUICaplinkTrophyList::~uGUICaplinkTrophyList() {
     if (mpGUIRes == nullptr) {
         return;
     }
@@ -69,8 +72,7 @@ void uGUICaplinkTrophyList::move() {
     this->uGUIBase::move();
 }
 
-__attribute__((weak)) void uGUICaplinkTrophyList::setFlowId(u32 flow_id) {
-    // Approximate from the ELF
+void uGUICaplinkTrophyList::setFlowId(u32 flow_id) {
     mFlowId = flow_id;
     if (mpCancelCtrl != nullptr) {
         mpCancelCtrl->mCtrlF = mpCancelCtrl->mCtrlF | 8u;
@@ -129,14 +131,43 @@ void uGUICaplinkTrophyList::updateExit() {
     end();
 }
 
-__attribute__((weak)) void uGUICaplinkTrophyList::setupList() {
-    DDON_STUB("uGUICaplinkTrophyList::setupList")
-    /* stub */
+void uGUICaplinkTrophyList::setupList() {
+    mList.mListCtrl.clearInfo();
+    s32 list_pos = 0;
+    if (mpOwner != nullptr) {
+        const MtTypedArray<cCaptrophyData>& list = mpOwner->mCaptrophyData;
+        for (u32 i = 0; i < list.length(); i++) {
+            const cCaptrophyData* pList = list[i];
+            if (pList == nullptr) {
+                continue;
+            }
+            cListInfo* pInfo = new (16u) cListInfo();
+            pInfo->mTopPos = static_cast<f32>(list_pos);
+            pInfo->mBottomPos = static_cast<f32>(list_pos + mVar.mParam_ofst_list_y);
+            pInfo->mId = pList->mId;
+            mList.mListCtrl.addInfo(pInfo);
+            list_pos += mVar.mParam_ofst_list_y;
+        }
+    }
+    mList.mListCtrl.setupList(mList.mpInstAnimMask, 4, 2, 3, 0, 0.0f, true);
 }
 
-__attribute__((weak)) void uGUICaplinkTrophyList::setupListItem(uGUIBase::cScrollListItemBase* pListItem, uGUIBase::cScrollListInfoBase* pListInfo, u32 index) {
-    DDON_STUB("uGUICaplinkTrophyList::setupListItem")
-    /* stub */
+void uGUICaplinkTrophyList::setupListItem(uGUIBase::cScrollListItemBase* pListItem, uGUIBase::cScrollListInfoBase* pListInfo, u32 index) {
+    if (pListItem != nullptr && pListInfo != nullptr) {
+        cListItem* pItem = static_cast<cListItem*>(pListItem);
+        cListInfo* pInfo = static_cast<cListInfo*>(pListInfo);
+        cGUIUtility::setExecuteTree(pItem->mpInstBase, true);
+        cGUIUtility::setPosY(pItem->mpInstBase, pInfo->mTopPos);
+        if (mpOwner != nullptr) {
+            cCaptrophyData* pData = mpOwner->getCaptrophyData(pInfo->mId);
+            if (pData != nullptr) {
+                setObjectMessage(pItem->mpObjMsgTrophyName, pData->mName.ptr(), 0, false);
+                const u32 msg_index = pData->mComplete ? 221 : 222;
+                const MtColor color(pData->mComplete ? 0xFF5BA68D : 0xFF646464);
+                setObjectMessageColor(pItem->mpObjMsgStatus, getGMDMsg(msg_index, 0), color, 0, false);
+            }
+        }
+    }
 }
 
 void uGUICaplinkTrophyList::hideListItem(uGUIBase::cScrollListItemBase* pListItem) {
@@ -161,10 +192,6 @@ u32 uGUICaplinkTrophyList::evCtrlCancel(cControl::Message* msg) {
     return 0;
 }
 
-inline uGUICaplinkTrophyList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUICaplinkTrophyList::MyDTI uGUICaplinkTrophyList::DTI("uGUICaplinkTrophyList", &::uGUIBase::DTI, 5584ul, 0u, 0u);
-
 MtObject* uGUICaplinkTrophyList::MyDTI::newInstance() const {
     return new (16u) uGUICaplinkTrophyList;
 }
@@ -172,10 +199,6 @@ MtObject* uGUICaplinkTrophyList::MyDTI::newInstance() const {
 const MtDTI& uGUICaplinkTrophyList::cListItem::getDTI() const {
     return uGUICaplinkTrophyList::cListItem::DTI;
 }
-
-inline uGUICaplinkTrophyList::cListItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUICaplinkTrophyList::cListItem::MyDTI uGUICaplinkTrophyList::cListItem::DTI("uGUICaplinkTrophyList::cListItem", &::uGUIBase::cScrollListItemBase::DTI, 112ul, 0u, 0u);
 
 MtObject* uGUICaplinkTrophyList::cListItem::MyDTI::newInstance() const {
     return new (16u) uGUICaplinkTrophyList::cListItem;
@@ -185,11 +208,19 @@ const MtDTI& uGUICaplinkTrophyList::cListInfo::getDTI() const {
     return uGUICaplinkTrophyList::cListInfo::DTI;
 }
 
+MtObject* uGUICaplinkTrophyList::cListInfo::MyDTI::newInstance() const {
+    return new (16u) uGUICaplinkTrophyList::cListInfo;
+}
+
+inline uGUICaplinkTrophyList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUICaplinkTrophyList::MyDTI uGUICaplinkTrophyList::DTI("uGUICaplinkTrophyList", &::uGUIBase::DTI, 5584ul, 0u, 0u);
+
 inline uGUICaplinkTrophyList::cListInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uGUICaplinkTrophyList::cListInfo::MyDTI uGUICaplinkTrophyList::cListInfo::DTI("uGUICaplinkTrophyList::cListInfo", &::uGUIBase::cScrollListInfoBase::DTI, 48ul, 0u, 0u);
 
-MtObject* uGUICaplinkTrophyList::cListInfo::MyDTI::newInstance() const {
-    return new (16u) uGUICaplinkTrophyList::cListInfo;
-}
+inline uGUICaplinkTrophyList::cListItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUICaplinkTrophyList::cListItem::MyDTI uGUICaplinkTrophyList::cListItem::DTI("uGUICaplinkTrophyList::cListItem", &::uGUIBase::cScrollListItemBase::DTI, 112ul, 0u, 0u);
 

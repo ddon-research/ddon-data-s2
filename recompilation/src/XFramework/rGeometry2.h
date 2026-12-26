@@ -47,6 +47,7 @@ using u8 = unsigned char;
 
 class rGeometry2 : public cResource
 {
+    friend class rGeometry2Group;
 public:
     class MyDTI;
     class cGeometryArray;

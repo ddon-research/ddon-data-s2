@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIPhotoUpload.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -17,6 +18,9 @@
 #include "cNetGameServer.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -41,7 +45,6 @@ void* uGUIPhotoUpload::operator new(size_t sz, u32 align) {
 }
 
 uGUIPhotoUpload::uGUIPhotoUpload() : uGUIBase(0u, false) {
-    // Approximate from the ELF
     mProc = PR_NONE;
     mTimer = 0.0f;
     memset(static_cast<void*>(&mpGUIRes), 0, 300ul);
@@ -115,11 +118,10 @@ void uGUIPhotoUpload::updateExit() {
 }
 
 void uGUIPhotoUpload::moveInput() {
-    // Approximate from the ELF
     if (static_cast<unsigned int>(mProc) <= 10) {
-        if (((12ul >> static_cast<unsigned long>(mProc & 31)) & 1ul) == 0) {
-            if (((48ul >> static_cast<unsigned long>(mProc & 31)) & 1ul) == 0) {
-                if (((1536ul >> static_cast<unsigned long>(mProc & 31)) & 1ul) != 0) {
+        if (((12u >> (mProc & 31)) & 1u) == 0) {
+            if (((48u >> (mProc & 31)) & 1u) == 0) {
+                if (((1536u >> (mProc & 31)) & 1u) != 0) {
                     if (mpButtonCtrl != nullptr) {
                         mpButtonCtrl->execute();
                     }
@@ -146,12 +148,76 @@ __attribute__((weak)) void uGUIPhotoUpload::moveEvent() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIPhotoUpload::setProc(uGUIPhotoUpload::PR proc) {
-    DDON_STUB("uGUIPhotoUpload::setProc")
-    /* stub */
+void uGUIPhotoUpload::setProc(uGUIPhotoUpload::PR proc) {
+    if (mProc != proc) {
+        mProc = proc;
+        switch (mProc) {
+            case PR_CATE_WAIT:
+                cGUIUtility::setVisible(mpInstNull, false);
+                break;
+            case PR_INIT:
+                cGUIUtility::setVisible(mpInstNull, true);
+                cGUIUtility::setVisible(mMain.null_window, true);
+                cGUIUtility::setVisible(mMain.null_pop, false);
+                adjustCursor();
+                break;
+            case PR_EDIT:
+                if (mpVCtrl != nullptr) {
+                    mpVCtrl->clrCtrlF(16);
+                }
+                break;
+            case PR_EDIT_COMMENT:
+                if (mpVCtrl != nullptr) {
+                    mpVCtrl->orCtrlF(16);
+                }
+                setupInput();
+                break;
+            case PR_EDIT_CATEGORY:
+                if (mpVCtrl != nullptr) {
+                    mpVCtrl->orCtrlF(16);
+                }
+                setupPulldown();
+                break;
+            case PR_AUTH_ADDR_WAIT:
+                cGUIUtility::setVisible(mMain.null_window, false);
+                cGUIUtility::setVisible(mMain.null_pop, true);
+                cGUIUtility::setVisible(mMain.null_pop00, true);
+                cGUIUtility::setVisible(mMain.null_pop01, false);
+                mTimer = 2.0f;
+                sScreenShot::getInstance()->setGetAuthAddr(false);
+                static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getPhotoAuthAddressReq();
+                break;
+            case PR_UPLOAD_PRE_WAIT:
+                preUpload();
+                break;
+            case PR_UPLOAD_WAIT:
+                upload();
+                break;
+            case PR_UPLOAD_SUCCES:
+                cGUIUtility::setVisible(mMain.null_window, false);
+                cGUIUtility::setVisible(mMain.null_pop, true);
+                cGUIUtility::setVisible(mMain.null_pop00, false);
+                cGUIUtility::setVisible(mMain.null_pop01, true);
+                cGUIUtility::setVisible(mMain.msg_pop01_m_txt00, true);
+                cGUIUtility::setVisible(mMain.msg_pop01_m_txt01, false);
+                adjustCursor();
+                break;
+            case PR_UPLOAD_FAILED:
+                cGUIUtility::setVisible(mMain.null_window, false);
+                cGUIUtility::setVisible(mMain.null_pop, true);
+                cGUIUtility::setVisible(mMain.null_pop00, false);
+                cGUIUtility::setVisible(mMain.null_pop01, true);
+                cGUIUtility::setVisible(mMain.msg_pop01_m_txt00, false);
+                cGUIUtility::setVisible(mMain.msg_pop01_m_txt01, true);
+                adjustCursor();
+                break;
+            default:
+                break;
+        }
+    }
 }
 
-__attribute__((weak)) void uGUIPhotoUpload::adjustCursor() {
+void uGUIPhotoUpload::adjustCursor() {
     // Approximate from the ELF
     unsigned int i0_3;
     s32 v0_8;
@@ -320,7 +386,7 @@ __attribute__((weak)) void uGUIPhotoUpload::adjustCursor() {
     }
 }
 
-__attribute__((weak)) void uGUIPhotoUpload::updateInput() {
+void uGUIPhotoUpload::updateInput() {
     if (mReference.mComment.isEndKeyboard()) {
         MtString replaceWord;
         cGUIUtility::replaceNGWord(
@@ -333,9 +399,25 @@ __attribute__((weak)) void uGUIPhotoUpload::updateInput() {
     }
 }
 
-__attribute__((weak)) bool uGUIPhotoUpload::setupCategory() {
-    DDON_STUB("uGUIPhotoUpload::setupCategory")
-    return {};
+bool uGUIPhotoUpload::setupCategory() {
+    MtTypedArray<CDataScreenShotCategory>* pVec = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getScreenShotCategory();
+    if (pVec == nullptr) {
+        return false;
+    }
+    mCateIdArray.deleteAll(true);
+    mReference.mPulldown.deleteMsgList();
+    u32 size = pVec->length();
+    if (size == 0) {
+        return false;
+    }
+    for (u32 i = 0; i < size; i++) {
+        mReference.mPulldown.addMessage(pVec->at(i)->m_wstrName, true);
+        mCateIdArray.add(new (16) cCate(pVec->at(i)->m_unId));
+    }
+    if (mCateIdArray.length() <= 6) {
+        mReference.mPulldown.setVisibleSize(mCateIdArray.length());
+    }
+    return true;
 }
 
 __attribute__((weak)) void uGUIPhotoUpload::upload() {
@@ -353,9 +435,26 @@ __attribute__((weak)) void uGUIPhotoUpload::updateSendScreenShotWait() {
     /* stub */
 }
 
-__attribute__((weak)) u32 uGUIPhotoUpload::evCtrlDecide(cControl::Message* msg) {
-    DDON_STUB("uGUIPhotoUpload::evCtrlDecide")
-    return {};
+u32 uGUIPhotoUpload::evCtrlDecide(cControl::Message* msg) {
+    s32 vPos = 0;
+    s32 hPos = 0;
+    if (mpVCtrl != nullptr) {
+        vPos = mpVCtrl->getCurrentPos();
+    }
+    if (mpHCtrl != nullptr) {
+        hPos = mpHCtrl->getCurrentPos();
+    }
+    if (mProc == PR_EDIT) {
+        if (vPos == 2 && hPos == 1) {
+            if (msg != nullptr) {
+                msg->changeSE = 5;
+            }
+            setInputEvent(67);
+            return 0;
+        }
+    }
+    setInputEvent(66);
+    return 0;
 }
 
 u32 uGUIPhotoUpload::evCtrlCancel(cControl::Message* msg) {
@@ -383,7 +482,6 @@ inline uGUIPhotoUpload::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 uGUIPhotoUpload::MyDTI uGUIPhotoUpload::DTI("uGUIPhotoUpload", &::uGUIBase::DTI, 5728ul, 0u, 0u);
 
 MtObject* uGUIPhotoUpload::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) uGUIPhotoUpload;
 }
 
@@ -395,9 +493,8 @@ inline uGUIPhotoUpload::cCate::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size
 
 uGUIPhotoUpload::cCate::MyDTI uGUIPhotoUpload::cCate::DTI("uGUIPhotoUpload::cCate", &::MtObject::DTI, 16ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIPhotoUpload::cCate::MyDTI::newInstance() const {
-    DDON_STUB("uGUIPhotoUpload::cCate::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIPhotoUpload::cCate::MyDTI::newInstance() const {
+    return new (16u) uGUIPhotoUpload::cCate(0);
 }
 
 template MtTypedArray<uGUIPhotoUpload::cCate>::~MtTypedArray();

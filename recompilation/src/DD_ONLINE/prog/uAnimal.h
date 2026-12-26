@@ -586,7 +586,29 @@ inline uAnimal::ActSleep::ActSleep() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cpActionManager.h"
 #include "sArchiveManager.h"
+
+inline void uAnimal::ActBase::setAction(u32 actNo) {
+    if (mpAnimal == nullptr || actNo > 9) {
+        return;
+    }
+    cpActionManager* pact = mpAnimal->getActMgrPtr();
+    if (pact != nullptr) {
+        pact->setAction(actNo, false, 0, 0, 0, 0, 0.0f, 0.0f, 0.0f, 0.0f);
+    }
+}
+
+inline void uAnimal::ActBase::setMotion(u32 motNo, bool isForce, u32 attr, f32 hokan, f32 frame, f32 speed) {
+    if (mpAnimal == nullptr) {
+        return;
+    }
+    if (mpAnimal->isExistMotionNo(motNo)) {
+        mpAnimal->setDDOMotion(motNo, isForce, attr, hokan, frame, speed);
+    } else {
+        mpAnimal->setDDOMotion(0, true, 0, -1.0f, 0.0f, 1.0f);
+    }
+}
 
 inline void* uAnimal::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uAnimal::DTI)->memAlloc(sz, align, ::uAnimal::DTI.::MtDTI::getID());

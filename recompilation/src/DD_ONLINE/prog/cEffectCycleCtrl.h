@@ -245,6 +245,10 @@ inline cCyclePartInfo::cCyclePartInfo() {
     this->mPartKillPhase = static_cast<nEffectCycle::CYCLE_PART_KILL_PAHSE>(1);
 }
 
+inline bool cCyclePartInfo::isKillRequest() const {
+    return (static_cast<unsigned int>(this->mPartKillPhase) & 0xFFFFFFFEu) == 2;
+}
+
 inline void* cCyclePartReqInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -270,6 +274,28 @@ inline void* cEffectCycleCtrl::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "uDDOModel.h"
+
+inline void cCyclePartInfo::reqestKill() {
+    mPartKillPhase = nEffectCycle::PART_KILL_PAHSE_STANBY;
+}
+
+inline void cCyclePartInfo::reqestKillReserve() {
+    mPartKillPhase = nEffectCycle::PART_KILL_PAHSE_RESERVE;
+}
+
+inline void cCyclePartInfo::updatePtr() {
+    nDDOUtility::updateUnitPtr(&mpModel);
+}
+
+inline s32 cEffectCycleCtrl::findCyclePartIndex(s32 Order) const {
+    for (u32 i = 0; i < mEffectPartArray.length(); i++) {
+        cCyclePartInfo* pInfo = mEffectPartArray[i];
+        if (pInfo != nullptr && pInfo->mCycleOrder == Order) {
+            return i;
+        }
+    }
+    return -1;
+}
 
 inline void* cCyclePartInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cCyclePartInfo::DTI)->memAlloc(sz, align, ::cCyclePartInfo::DTI.::MtDTI::getID());

@@ -18,7 +18,7 @@ const MtDTI& MtNetObject::getDTI() const {
     return MtNetObject::DTI;
 }
 
-__attribute__((weak)) void MtNetObject::operator delete(void* p_addr) {
+void MtNetObject::operator delete(void* p_addr) {
     MtMemoryAllocator::getAllocator(MtNetObject::DTI)->memFree(p_addr);
 }
 
@@ -35,8 +35,6 @@ MtNetObject::MtNetObject() {
 }
 
 MtNetObject::~MtNetObject() {
-    DDON_STUB("MtNetObject::~MtNetObject")
-    /* stub */
 }
 
 void MtNetObject::createProperty(MtPropertyList& s) {
@@ -52,7 +50,6 @@ bool MtNetObject::isFatal() const {
 }
 
 void MtNetObject::getFatal(MtNetError* err) {
-    // Approximate from the ELF
     if (err == nullptr) {
         return;
     }
@@ -73,7 +70,6 @@ void MtNetObject::getFatal(MtNetError* err) {
 }
 
 void MtNetObject::clearFatal() {
-    // Approximate from the ELF
     if (mIsThreadSafe) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -96,13 +92,29 @@ void MtNetObject::clearFatal() {
     }
 }
 
-__attribute__((weak)) void MtNetObject::setFatal(const MtNetError* err) {
-    DDON_STUB("MtNetObject::setFatal")
-    /* stub */
+void MtNetObject::setFatal(const MtNetError* err) {
+    if (err == nullptr) {
+        return;
+    }
+    if (mIsThreadSafe) {
+        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+            abort();
+        }
+        mLockCount = mLockCount + 1;
+    }
+    if (!isFatal()) {
+        mFatal = *err;
+    }
+    if (!mIsThreadSafe) {
+        return;
+    }
+    mLockCount = mLockCount - 1;
+    if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+        abort();
+    }
 }
 
 void MtNetObject::setFatal(s32 no, s32 cause, s32 native) {
-    // Approximate from the ELF
     if (mIsThreadSafe) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();

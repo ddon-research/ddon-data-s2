@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIPick01.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -22,7 +23,10 @@
 #include "../../XFramework/cUnit.h"
 #include "cpOmGather.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
 #include "nGUIItem.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -51,8 +55,34 @@ const MtDTI& uGUIPick01::getDTI() const {
     return uGUIPick01::DTI;
 }
 
-__attribute__((noinline)) uGUIPick01::~uGUIPick01() {
-    // Approximate from the ELF
+uGUIPick01::uGUIPick01() : uGUIUseItemBase(0u) {
+    mProc = PR_PICK;
+    mCtrlFocus = 0u;
+    mCtrlFocusOld = 0u;
+    mpOmCtrl = nullptr;
+    mIsGetAllItem = false;
+    mIsGetItem = false;
+    memset(&mDataInst, 0, sizeof(mDataInst));
+    memset(&mDataObj, 0, sizeof(mDataObj));
+    mpGUIRes = nullptr;
+    mListY = 0.0f;
+    mUseItemNum = 1;
+    mMatrixSelPos = 0;
+    mGUIUseItemArray.setAutoDelete(true);
+    mGUIItemArray.setAutoDelete(true);
+    setEndType(ENDTYPE_EXIT);
+    setArcTag(rArchiveListArray::convTagId("uGUIPick01"), 0u, false);
+    setArcTag(rArchiveListArray::convTagId("uGUIPopPopDetail"), 1u, true);
+    mpButtonCtrl = nullptr;
+    mpDebugCtrl = nullptr;
+    mpVCtrl = nullptr;
+    mpVCtrlPick = nullptr;
+    mpMatCtrl = nullptr;
+    mVAR_sw = 2u;
+    mVAR_change_flow = 1u;
+}
+
+uGUIPick01::~uGUIPick01() {
     static_cast<sGUIExt*>(sGUI::getInstance())->releaseGatheringData(static_cast<MtObject*>(this));
     if (mpGUIRes == nullptr) {
         return;
@@ -94,9 +124,32 @@ void uGUIPick01::move() {
     this->uGUIUseItemBase::move();
 }
 
-__attribute__((weak)) void uGUIPick01::moveInput() {
-    DDON_STUB("uGUIPick01::moveInput")
-    /* stub */
+void uGUIPick01::moveInput() {
+    uGUIBase::moveInput();
+    switch (mProc) {
+    case PR_ITEM:
+        if (mIsExeCtrl) {
+            mpVCtrl->execute();
+            mpButtonCtrl->execute();
+        }
+        break;
+    case PR_PICK:
+        if (mIsExeCtrl) {
+            mpButtonCtrl->execute();
+            if (mCtrlFocusOld == mCtrlFocus) {
+                switch (mCtrlFocusOld) {
+                case CF_PICKALL:
+                    mpVCtrlPick->execute();
+                    break;
+                case CF_ITEM:
+                    mpMatCtrl->execute();
+                    break;
+                }
+            }
+        }
+        mCloseButton.execute();
+        break;
+    }
 }
 
 __attribute__((weak)) void uGUIPick01::moveEvent() {
@@ -104,13 +157,28 @@ __attribute__((weak)) void uGUIPick01::moveEvent() {
     /* stub */
 }
 
-__attribute__((weak)) bool uGUIPick01::setProc(uGUIPick01::PR proc, bool force) {
-    DDON_STUB("uGUIPick01::setProc")
-    return {};
+bool uGUIPick01::setProc(uGUIPick01::PR proc, bool force) {
+    if (mProc == proc && !force) {
+        return false;
+    }
+    mProc = proc;
+    setFlowId(1);
+    setVisible(true);
+    mResult = RESULT_NONE;
+    clrBaseF(4);
+    switch (mProc) {
+    case PR_PICK:
+        static_cast<sGUIExt*>(sGUI::getInstance())->setEnableMenuUI(true);
+        reserveFlow(PR_PICK, force);
+        break;
+    case PR_ITEM:
+        reserveFlow(PR_ITEM, force);
+        break;
+    }
+    return true;
 }
 
 void uGUIPick01::setOM(cOmControl* pOmCtrl, u32 pick_type) {
-    // Approximate from the ELF
     mpOmCtrl = pOmCtrl;
     mPickType = pick_type;
     cGatherItemList* pGatherItemList = pOmCtrl->getGatherItemList();
@@ -171,9 +239,14 @@ void uGUIPick01::setOM(cOmControl* pOmCtrl, u32 pick_type) {
     }
 }
 
-__attribute__((weak)) bool uGUIPick01::isUseItem() {
-    DDON_STUB("uGUIPick01::isUseItem")
-    return {};
+bool uGUIPick01::isUseItem() {
+    if ((mBaseF & 4u) != 0) {
+        return false;
+    }
+    if (mpVCtrl != nullptr && mpVCtrl->getCurrentTag() != 0) {
+        return true;
+    }
+    return false;
 }
 
 void uGUIPick01::setFlowId(u32 flowId) {
@@ -251,7 +324,6 @@ void uGUIPick01::updateWaitServer() {
 }
 
 void uGUIPick01::updateWaitOM() {
-    // Approximate from the ELF
     cOmControl* t0 = mpOmCtrl;
     if (t0 != nullptr) {
         if (t0->getGatherItemList() != nullptr) {
@@ -315,7 +387,6 @@ void uGUIPick01::updateWaitOM() {
 }
 
 void uGUIPick01::updateExit() {
-    // Approximate from the ELF
     unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
     *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFBFFFu;
     if ((t0 & 18439u) == 18434) {
@@ -334,7 +405,6 @@ __attribute__((weak)) u32 uGUIPick01::evCtrlDecide(cControl::Message* msg) {
 }
 
 u32 uGUIPick01::evCtrlCancel(cControl::Message* msg) {
-    // Approximate from the ELF
     static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 5u);
     if (mProc == PR_PICK) {
         if (isCatchMode()) {
@@ -440,7 +510,6 @@ u32 uGUIPick01::evCtrlMoveFocusCtrl(cControl::Message* msg) {
 }
 
 u32 uGUIPick01::evCtrlMove(cControl::Message* msg) {
-    // Approximate from the ELF
     if (msg != nullptr) {
         static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 2u);
         s32 v0_11 = msg->current;
@@ -469,7 +538,6 @@ u32 uGUIPick01::evCtrlMove(cControl::Message* msg) {
 }
 
 u32 uGUIPick01::evCtrlMouseOver(cControl::Message* msg) {
-    // Approximate from the ELF
     if (msg != nullptr) {
         static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 2u);
         s32 v0_11 = msg->mouse_hit_id;
@@ -499,7 +567,6 @@ u32 uGUIPick01::evCtrlMouseOver(cControl::Message* msg) {
 }
 
 u32 uGUIPick01::evCtrlMouseOverBtn(cControl::Message* msg) {
-    // Approximate from the ELF
     if (msg == nullptr) {
         return 0;
     }
@@ -525,7 +592,6 @@ u32 uGUIPick01::evCtrlMouseOverBtn(cControl::Message* msg) {
 }
 
 u32 uGUIPick01::evCtrlMouseDecide(cControl::Message* msg) {
-    // Approximate from the ELF
     if (msg->reason == nGUIExt::MOUSE_LCLICK) {
         if (mProc == PR_PICK) {
             if (mpMatCtrl != nullptr) {
@@ -575,7 +641,7 @@ inline uGUIPick01::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32
 
 uGUIPick01::MyDTI uGUIPick01::DTI("uGUIPick01", &::uGUIUseItemBase::DTI, 5200ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIPick01::MyDTI::newInstance() const {
+MtObject* uGUIPick01::MyDTI::newInstance() const {
     return new (16u) uGUIPick01;
 }
 
@@ -587,9 +653,8 @@ inline uGUIPick01::cGUIUseItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, siz
 
 uGUIPick01::cGUIUseItem::MyDTI uGUIPick01::cGUIUseItem::DTI("uGUIPick01::cGUIUseItem", &::MtObject::DTI, 88ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIPick01::cGUIUseItem::MyDTI::newInstance() const {
-    DDON_STUB("uGUIPick01::cGUIUseItem::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIPick01::cGUIUseItem::MyDTI::newInstance() const {
+    return new (16u) uGUIPick01::cGUIUseItem;
 }
 
 const MtDTI& uGUIPick01::cGUIItem::getDTI() const {
@@ -600,9 +665,8 @@ inline uGUIPick01::cGUIItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t
 
 uGUIPick01::cGUIItem::MyDTI uGUIPick01::cGUIItem::DTI("uGUIPick01::cGUIItem", &::MtObject::DTI, 432ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIPick01::cGUIItem::MyDTI::newInstance() const {
-    DDON_STUB("uGUIPick01::cGUIItem::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIPick01::cGUIItem::MyDTI::newInstance() const {
+    return new (16u) uGUIPick01::cGUIItem;
 }
 
 template MtTypedArray<uGUIPick01::cGUIItem>::~MtTypedArray();

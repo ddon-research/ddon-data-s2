@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIBoughtBox.h"
 #include "Protocol/PacketData/Common.h"
 #include "../../MT/MtAllocator.h"
@@ -16,7 +17,10 @@
 #include "cItemParam.h"
 #include "cNetGameServer.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
 #include "nGUIItem.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/sArea.h"
 #include "sAreaExt.h"
 #include "../../XFramework/sGUI.h"
@@ -43,7 +47,6 @@ void* uGUIBoughtBox::operator new(size_t sz, u32 align) {
 }
 
 uGUIBoughtBox::uGUIBoughtBox() : uGUIItemBase01(0u) {
-    // Approximate from the ELF
     mBaseF = mBaseF | 80u;
     mSwitch = 3;
     mIsBoughtBoxListOk = false;
@@ -85,13 +88,10 @@ uGUIBoughtBox::uGUIBoughtBox() : uGUIItemBase01(0u) {
 }
 
 uGUIBoughtBox::~uGUIBoughtBox() {
-    // Approximate from the ELF
-    bool t0 = mIsBoughtBoxListOk;
-    if (!t0) {
+    if (!mIsBoughtBoxListOk) {
         return;
     }
-    sItemManager* t1 = sItemManager::getInstance();
-    sItemManager::cItemBag* pBag = t1->setLinkItem(nCharacterData::ITEM_BAG_TYPE_POST);
+    sItemManager::cItemBag* pBag = sItemManager::getInstance()->setLinkItem(nCharacterData::ITEM_BAG_TYPE_POST);
     if (pBag == nullptr) {
         return;
     }
@@ -104,7 +104,6 @@ __attribute__((weak)) void uGUIBoughtBox::setup() {
 }
 
 void uGUIBoughtBox::move() {
-    // Approximate from the ELF
     this->uGUIItemBase01::move();
     uGUIPopDetail01* t1 = mpDetail;
     if (t1 == nullptr) {
@@ -141,13 +140,11 @@ sItemManager::cItemBag::ITEM_CATEGORY uGUIBoughtBox::getTab2Category() {
 }
 
 void uGUIBoughtBox::setFlowId(u32 flowId) {
-    // Approximate from the ELF
     this->uGUIItemBase01::setFlowId(flowId);
     if (flowId != 2) {
         if (flowId == 8) {
             mIsExeCtrl = false;
-            *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 2056) = 0;
-            *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 2048) = 929;
+            mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIBoughtBox::updateWaitServer);
         } else {
             if (flowId == 13) {
                 mIsExeCtrl = true;
@@ -157,8 +154,7 @@ void uGUIBoughtBox::setFlowId(u32 flowId) {
     } else {
         if (mIsBoughtBoxListOk) {
             mIsExeCtrl = true;
-            *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 2056) = 0;
-            *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 2048) = 897;
+            mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIBoughtBox::updateWait);
         } else {
             mIsExeCtrl = false;
             mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIBoughtBox::updateItemList);
@@ -201,9 +197,21 @@ __attribute__((weak)) void uGUIBoughtBox::setupGuideBtn() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIBoughtBox::setGuideBtn() {
-    DDON_STUB("uGUIBoughtBox::setGuideBtn")
-    /* stub */
+void uGUIBoughtBox::setGuideBtn() {
+    u32 bit = 0;
+    nGUIItem::cItem* pItem = getSelectItem();
+    if (pItem != nullptr && pItem->getItemNo() != 0) {
+        bit = 1;
+    }
+    if (isCheckMode()) {
+        CHECK_MODE_STATE state = isCheckModeAll();
+        if (state == 1) {
+            bit |= 2;
+        } else if (state == 2) {
+            bit |= 4;
+        }
+    }
+    mButtonGuide.setDispBit(bit);
 }
 
 u32 uGUIBoughtBox::evSendsBagFromPost(MtObject* pCaller, MtObject* pData) {
@@ -244,9 +252,14 @@ void uGUIBoughtBox::getBoughtBoxListCallBack() {
     loadItem();
 }
 
-__attribute__((weak)) bool uGUIBoughtBox::getBoughtBoxSortDataRequestServer() {
-    DDON_STUB("uGUIBoughtBox::getBoughtBoxSortDataRequestServer")
-    return {};
+bool uGUIBoughtBox::getBoughtBoxSortDataRequestServer() {
+    CommonU32Vec reqList;
+    reqList.setAutoDelete(true);
+    CDataCommonU32* pData = new (16u) CDataCommonU32(9);
+    if (pData != nullptr) {
+        reqList.add(pData);
+    }
+    return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getItemSortData(reqList);
 }
 
 void uGUIBoughtBox::getBoughtBoxSortDataCallBack() {
@@ -273,13 +286,45 @@ __attribute__((weak)) bool uGUIBoughtBox::subMenuItemSetting(MtObject* p) {
     return {};
 }
 
-__attribute__((weak)) bool uGUIBoughtBox::subMenuItemsSetting(MtObject* p) {
-    DDON_STUB("uGUIBoughtBox::subMenuItemsSetting")
-    return {};
+bool uGUIBoughtBox::subMenuItemsSetting(MtObject* p) {
+    uGUIPopCmd01* pSubMenu;
+    kindCast(pSubMenu, p);
+    if (pSubMenu == nullptr) {
+        return false;
+    }
+    nGUIItem::cItem* pItem = getSelectItem();
+    nGUIItem::cItem& tmpItem = static_cast<sGUIExt*>(sGUI::getInstance())->getTmpItem();
+    nGUIItem::cItemList& tmpItemList = mItemList;
+    tmpItem.copy(*pItem);
+    tmpItem.setToSlotNo(-1);
+    uGUIPopBase::MODE mode = uGUIPopBase::MODE_DISABLE;
+    s32 errMsg = -1;
+    if (sArea::getInstance() != nullptr && static_cast<sAreaExt*>(sArea::getInstance())->isLobby()) {
+        checkAddListMaxNum(nCharacterData::ITEM_BAG_TYPE_PL, &tmpItemList.getCheckItemList(), &errMsg);
+        mode = errMsg == -1 ? uGUIPopBase::MODE_DEFAULT : uGUIPopBase::MODE_DISABLE;
+    } else {
+        errMsg = 227;
+    }
+    pSubMenu->addItem(this, getGMDMsg(23, 0), &uGUIBoughtBox::evSendsBagFromPost, &tmpItemList, mode, errMsg);
+    checkAddListMaxNum(nCharacterData::ITEM_BAG_TYPE_STORAGE, &tmpItemList.getCheckItemList(), &errMsg);
+    mode = errMsg == -1 ? uGUIPopBase::MODE_DEFAULT : uGUIPopBase::MODE_DISABLE;
+    pSubMenu->addItem(this, getGMDMsg(24, 0), &uGUIBoughtBox::evSendsBoxFromPost, &tmpItemList, mode, errMsg);
+    if (sGame::getInstance()->isChargeEffect(nGpCourse::GP_COURSE_EFFECT_STRAGE_EXTEND)) {
+        checkAddListMaxNum(nCharacterData::ITEM_BAG_TYPE_EX_STORAGE, &tmpItemList.getCheckItemList(), &errMsg);
+        mode = errMsg == -1 ? uGUIPopBase::MODE_DEFAULT : uGUIPopBase::MODE_DISABLE;
+        pSubMenu->addItem(this, getGMDMsg(25, 0), &uGUIBoughtBox::evSendsExFromPost, &tmpItemList, mode, errMsg);
+    } else {
+        errMsg = 271;
+        pSubMenu->addItem(this, getGMDMsg(25, 0), &uGUIBoughtBox::evSendsExFromPost, nullptr, uGUIPopBase::MODE_DISABLE, errMsg);
+    }
+    return true;
 }
 
+inline uGUIBoughtBox::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIBoughtBox::MyDTI uGUIBoughtBox::DTI("uGUIBoughtBox", &::uGUIItemBase01::DTI, 4144ul, 0u, 0u);
+
 MtObject* uGUIBoughtBox::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) uGUIBoughtBox;
 }
 

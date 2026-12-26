@@ -1,10 +1,10 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cpWallMaria.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtPrimitive3D.h"
 #include "../../XFramework/cResource.h"
@@ -28,9 +28,9 @@ void* cpWallMaria::operator new(size_t sz, u32 align) {
     return cpWallMaria::getAllocator()->memAlloc(sz, align, cpWallMaria::DTI.getID());
 }
 
-cpWallMaria::cpWallMaria() {
-    DDON_STUB("cpWallMaria::cpWallMaria")
-    /* stub */
+cpWallMaria::cpWallMaria() : mIsEnableWallMaria(false), mIsOldPosEnable(false), mParentJntNo(-1), mSafeJntNo(-1), mOldPos(MtVector3::Zero), mPushVel(MtVector3::Zero), mOffset(MtVector3::Zero), mpModel(nullptr), mpWeakSafe(nullptr) {
+    mSphere = MtSphere(MtVector3::Zero, 1.0f);
+    mSphereSafe = MtSphere(MtVector3::Zero, 1.0f);
 }
 
 void cpWallMaria::setup() {
@@ -66,17 +66,30 @@ void cpWallMaria::setOwner(MtObject* pOwner) {
     mpModel = static_cast<uDDOModel*>(pOwner);
 }
 
-__attribute__((weak)) void cpWallMaria::setResource(rEmWeakSafe* pRes) {
-    DDON_STUB("cpWallMaria::setResource")
-    /* stub */
+void cpWallMaria::setResource(rEmWeakSafe* pRes) {
+    if (pRes == nullptr) {
+        return;
+    }
+    if (mpWeakSafe != nullptr) {
+        mpWeakSafe->release();
+        mpWeakSafe = nullptr;
+    }
+    mpWeakSafe = pRes;
+    pRes->addRef();
+    cEmWeakSafe* pSafe = pRes->getData(0);
+    if (pSafe != nullptr) {
+        mParentJntNo = pSafe->mParentJntNo;
+        mSphere.r = pSafe->mKeepSphereRad;
+        mOffset = pSafe->mOffset;
+        mSafeJntNo = pSafe->mSafeJntNo;
+    }
 }
 
 inline cpWallMaria::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cpWallMaria::MyDTI cpWallMaria::DTI("cpWallMaria", &::cpComponent::DTI, 192ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cpWallMaria::MyDTI::newInstance() const {
-    DDON_STUB("cpWallMaria::MyDTI::newInstance")
-    return nullptr;
+MtObject* cpWallMaria::MyDTI::newInstance() const {
+    return new (16u) cpWallMaria;
 }
 

@@ -13,6 +13,7 @@ class MtDTI;
 class MtObject;
 class MtPropertyList;
 class cOmComponent;
+class uControl;
 class uDDOModel;
 
 // Declarations
@@ -29,6 +30,7 @@ using u32 = unsigned int;
 class cpTransparencyCtrl : public cpComponent
 {
     friend class cOmComponent;
+    friend class uControl;
 public:
     enum
     {

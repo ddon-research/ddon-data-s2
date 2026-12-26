@@ -4,6 +4,8 @@
 #include <sce_atomic.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
+#include <system_error>
 #include "sArchiveManager.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -16,6 +18,9 @@
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cSystem.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/rArchive.h"
 #include "rArchiveListArray.h"
 #include "rArchiveListTag.h"
@@ -35,7 +40,6 @@ void* sArchiveManager::operator new(size_t sz, u32 align) {
 }
 
 TICKET sArchiveManager::IssueTicket() {
-    // Approximate from the ELF
     int32_t t0 = sceAtomicAdd32Relaxed(&mTicket3ReqIndex, 1);
     if (static_cast<unsigned int>(t0) <= 2047) {
         TICKET p_ticket = mTicket3Stack.elems[static_cast<unsigned int>(t0)];
@@ -65,7 +69,6 @@ bool sArchiveManager::addTagEx(TICKET ticket, ARC_TAGID tag) {
 }
 
 bool sArchiveManager::addTagEx(TICKET ticket, MT_CTSTR tagName) {
-    // Approximate from the ELF
     ARC_TAGID t0 = rArchiveListArray::convTagId(tagName);
     if (ticket != nullptr) {
         ticket->addTag(t0);
@@ -106,7 +109,6 @@ __attribute__((weak)) void sArchiveManager::moveTicket() {
 }
 
 bool sArchiveManager::addArcLoader(cArcLoaderBase* pBase) {
-    // Approximate from the ELF
     if (pBase->mHandle == -1) {
         int32_t t0 = sceAtomicAdd32Relaxed(&mArcLoaderReqIndex, 1);
         if (static_cast<unsigned int>(t0) > 255) {
@@ -121,7 +123,7 @@ bool sArchiveManager::addArcLoader(cArcLoaderBase* pBase) {
     }
 }
 
-__attribute__((weak)) void sArchiveManager::eraseArcLoader(cArcLoaderBase* pBase) {
+void sArchiveManager::eraseArcLoader(cArcLoaderBase* pBase) {
     if (mpArcLoaderActive == pBase) {
         mpArcLoaderActive = nullptr;
     }
@@ -259,9 +261,62 @@ __attribute__((weak)) bool sArchiveManager::moveArcLoaderLoadReq(cArcLoaderBase*
     return {};
 }
 
-__attribute__((weak)) void sArchiveManager::moveArcLoaderLoadFinish(cArcLoaderBase* pLoader) {
-    DDON_STUB("sArchiveManager::moveArcLoaderLoadFinish")
-    /* stub */
+void sArchiveManager::moveArcLoaderLoadFinish(cArcLoaderBase* pLoader) {
+    // Approximate from the ELF
+    if (pLoader == nullptr) {
+        return;
+    } else {
+        if (pLoader->getStateArcLoader() <= 1) {
+            return;
+        } else {
+            if (pLoader->mNum == 0) {
+                if (pLoader->mHandle != -1) {
+                    mArcLoaderStack.elems[(static_cast<unsigned short>(pLoader->mHandle) <= 255) ? static_cast<unsigned int>(pLoader->mHandle) : 0u] = nullptr;
+                    mArcLoaderRelease = true;
+                    pLoader->mHandle = -1;
+                }
+                pLoader->setStateArcLoader(static_cast<u8>(3));
+                return;
+            } else {
+                unsigned int i0_3 = 0;
+                u8 v2_0;
+                for (;;) {
+                    rArchive* t0 = pLoader->getArcPtr(i0_3);
+                    if (t0 != nullptr) {
+                        if ((t0->mState & 81u) == 0) {
+                            return;
+                        }
+                    }
+                    v2_0 = pLoader->mNum;
+                    if ((i0_3 + 1u) < v2_0) {
+                        i0_3 += 1u;
+                    } else {
+                        break;
+                    }
+                }
+                if (v2_0 != 0) {
+                    for (unsigned int i3_3 = 0;;) {
+                        rArchive* t1 = pLoader->getArcPtr(i3_3);
+                        if (t1 != nullptr) {
+                            pLoader->setRetFlagArcLoader(static_cast<bool>(((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t1) + 84)) & 64u) >> 6), static_cast<bool>(((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t1) + 84)) & 16u) >> 4));
+                        }
+                        if ((i3_3 + 1u) < pLoader->mNum) {
+                            i3_3 += 1u;
+                        } else {
+                            break;
+                        }
+                    }
+                }
+                if (pLoader->mHandle != -1) {
+                    mArcLoaderStack.elems[(static_cast<unsigned short>(pLoader->mHandle) <= 255) ? static_cast<unsigned int>(pLoader->mHandle) : 0u] = nullptr;
+                    mArcLoaderRelease = true;
+                    pLoader->mHandle = -1;
+                }
+                pLoader->setStateArcLoader(static_cast<u8>(3));
+                return;
+            }
+        }
+    }
 }
 
 cResource* sArchiveManager::createRes(u64 resId, u32 mode, bool warningOff) {
@@ -356,9 +411,43 @@ cResource* sArchiveManager::createRes(MT_CTSTR tagName, MT_CTSTR searchName, u32
     }
 }
 
-__attribute__((weak)) u32 sArchiveManager::getTagLoadState(ARC_TAGID t) {
-    DDON_STUB("sArchiveManager::getTagLoadState")
-    return {};
+u32 sArchiveManager::getTagLoadState(ARC_TAGID t) {
+    if (t != 0) {
+        u32 t0 = rArchiveListArray::convTargetTagtNo(t);
+        loadAlaFile(t0);
+        if (mpArchiveListArray.elems[(t0 <= 127u) ? t0 : 0u].mpPtr != nullptr) {
+            cArchiveListTag* t1 = mpArchiveListArray.elems[(t0 <= 127u) ? t0 : 0u].mpPtr->searchListTag(t);
+            if (t1 != nullptr) {
+                MT_CTSTR p_path = t1->mpArcPath;
+                if (p_path != nullptr) {
+                    MT_CHAR path[64];
+                    snprintf(path, 64ul, "%s%s", "ps4_rom\\", p_path);
+                    cResource* t3 = static_cast<sResourceExt*>(sResource::getInstance())->findResourceTbl(rArchive::DTI, path);
+                    if (t3 != nullptr) {
+                        if ((t3->mState & 64u) == 0) {
+                            if ((t3->mState & 16u) == 0) {
+                                return (~(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t3) + 84))) & 1u;
+                            } else {
+                                return 2;
+                            }
+                        } else {
+                            return 4;
+                        }
+                    } else {
+                        return 6;
+                    }
+                } else {
+                    return 5;
+                }
+            } else {
+                return 5;
+            }
+        } else {
+            return 5;
+        }
+    } else {
+        return 5;
+    }
 }
 
 MT_CTSTR sArchiveManager::getArchivePath(ARC_TAGID tag) {
@@ -414,9 +503,21 @@ bool sArchiveManager::isEnableArcRes(ARC_TAGID tagId, ARC_SEARCHID searchId) {
     }
 }
 
-__attribute__((weak)) void sArchiveManager::loadAlaFile(u32 targetTagNo) {
-    DDON_STUB("sArchiveManager::loadAlaFile")
-    /* stub */
+void sArchiveManager::loadAlaFile(u32 targetTagNo) {
+    MT_CHAR tmp[32];
+    
+    snprintf(tmp, sizeof(tmp), "ala\\%02x", targetTagNo);
+    
+    cSystem::cAutoCriticalSection cs(this);
+    if (mpArchiveListArray[targetTagNo].mpPtr == nullptr) {
+        rArchiveListArray* p_res = static_cast<rArchiveListArray*>(
+            sResource::getInstance()->create(rArchiveListArray::DTI, tmp, 1));
+        mpArchiveListArray[targetTagNo] = p_res;
+    
+        if (p_res != nullptr) {
+            p_res->release();
+        }
+    }
 }
 
 ARC_TAGID sArchiveManager::getArchiveListNodeOnTag(ARC_TAGID tagId, ARC_SEARCHID searchId) {
@@ -442,13 +543,28 @@ void sArchiveManager::setArcLoadMode(u32 mode) {
     mArcLoaderMode = mode;
 }
 
+sArchiveManager::sArchiveManager() {
+    setThreadSafe(true);
+    mpInstance = this;
+    mLastError = 0;
+    memset(mprPack, 0, sizeof(mprPack));
+    initTicket();
+    initArcLoader();
+    mArcLoaderMode = 0;
+    mpAla = static_cast<rArchive*>(sResource::getInstance()->create(rArchive::DTI, "ps4_rom\\ala", 1));
+    loadAlaFileAll();
+    if (mpAla != nullptr) {
+        mpAla->release();
+        mpAla = nullptr;
+    }
+}
+
 __attribute__((noinline)) sArchiveManager::~sArchiveManager() {
     DDON_STUB("sArchiveManager::~sArchiveManager")
     /* stub */
 }
 
 void sArchiveManager::move() {
-    // Approximate from the ELF
     if (sResource::getInstance()->mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&sResource::getInstance()->mCS.mCSection) != 0) {
             abort();
@@ -464,9 +580,8 @@ void sArchiveManager::move() {
     }
 }
 
-__attribute__((weak)) void sArchiveManager::reset() {
-    DDON_STUB("sArchiveManager::reset")
-    /* stub */
+void sArchiveManager::reset() {
+    clearAlaFiles();
 }
 
 void sArchiveManager::createProperty(MtPropertyList& s) {
@@ -479,7 +594,6 @@ __attribute__((weak)) void sArchiveManager::initPack() {
 }
 
 void sArchiveManager::finalPack() {
-    // Approximate from the ELF
     for (u32 pcnt = 0; pcnt != 64; pcnt = pcnt + 1u) {
         if (mprPack[pcnt] != nullptr) {
             mprPack[pcnt]->cResource::release();

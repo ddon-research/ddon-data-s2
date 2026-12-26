@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIAreaMaster.h"
 #include "Protocol/PacketData/AreaMaster.h"
 #include "Protocol/PacketData/Clan.h"
@@ -28,11 +29,16 @@
 #include "cUIObject.h"
 #include "../../XFramework/cUnit.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nQuest.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "rAreaMasterSpotData.h"
+#include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
 #include "rItemList.h"
+#include "../../XFramework/rSoundRequest.h"
 #include "sArchiveManager.h"
 #include "../../XFramework/sArea.h"
 #include "sAreaExt.h"
@@ -72,23 +78,164 @@ void* uGUIAreaMaster::operator new(size_t sz, u32 align) {
     return uGUIAreaMaster::getAllocator()->memAlloc(sz, align, uGUIAreaMaster::DTI.getID());
 }
 
-__attribute__((weak)) void uGUIAreaMaster::setupMouseCollision(cControl* pCtrl, s32 pos, bool isReward, bool isButton, bool isQuickParty) {
-    DDON_STUB("uGUIAreaMaster::setupMouseCollision")
-    /* stub */
+void uGUIAreaMaster::setupMouseCollision(cControl* pCtrl, s32 pos, bool isReward, bool isButton, bool isQuickParty) {
+    if (!isReward) {
+        if (isButton) {
+            if (pCtrl != nullptr) {
+                cGUIInstAnimation* t1 = mQuestInfo.mButton.mpInstance;
+                pCtrl->addMouseTouchListLight(static_cast<cGUIInstance*>(t1), static_cast<cGUIObject*>((&mQuestInfo.mButton)->getMouseOverObject()), pos, -1);
+                return;
+            }
+        } else {
+            if (pCtrl != nullptr) {
+                if (isQuickParty) {
+                    pCtrl->addMouseTouchListLight(static_cast<cGUIInstance*>(mQuestInfo.mQuickParty.mpInstAnim), static_cast<cGUIObject*>(nullptr), pos, -1);
+                    return;
+                }
+            }
+        }
+    } else {
+        if (mQuestInfo.mRewardNum != 0) {
+            u32 v0_0 = mQuestInfo.mRewardNum;
+            unsigned int i0_3 = 0;
+            u32 v1_0;
+            for (;;) {
+                if (pCtrl == nullptr) {
+                    v1_0 = v0_0;
+                } else {
+                    cGUIInstAnimation* t0 = mQuestInfo.mReward[i0_3].mIcon.mpInstance;
+                    pCtrl->addMouseTouchListLight(static_cast<cGUIInstance*>(t0), static_cast<cGUIObject*>((&mQuestInfo.mReward[i0_3].mIcon)->getMouseOverObject()), pos, static_cast<s32>(i0_3));
+                    v1_0 = mQuestInfo.mRewardNum;
+                }
+                if ((i0_3 + 1u) < v1_0) {
+                    v0_0 = v1_0;
+                    i0_3 += 1u;
+                } else {
+                    break;
+                }
+            }
+        }
+    }
 }
 
-__attribute__((noinline)) uGUIAreaMaster::~uGUIAreaMaster() {
-    DDON_STUB("uGUIAreaMaster::~uGUIAreaMaster")
-    /* stub */
+uGUIAreaMaster::uGUIAreaMaster() : uGUIBase(1u, false), mpGUIRes(nullptr), mpGMDRes(nullptr), mpGMDQuestRes(nullptr), mpGMDRankRes(nullptr), mpGMDSpotNameRes(nullptr), mpGMDSpotInfoRes(nullptr), mpGMDSpotCategory(nullptr), mpSeRes(nullptr), mpRankRes(nullptr), mpSpotRes(nullptr), mpSpotDetailRes(nullptr), mpInstNull(nullptr), mMode(MODE_NORMAL), mFlowId(FLOW_NONE), mFlowIdNext(FLOW_NONE), mFlowIdBack(FLOW_NONE), mSubFlowId(FLOW_NONE), mRequestFlag(0u), mAreaId(0u), mScheduleId(nQuest::INVALID_SCHEDULE_ID), mSuppliesTalkNo(-1), mDrawItemId(0u), mSelectItemId(0u), mpDecideCtrl(nullptr), mpCancelCtrl(nullptr), mpMapCtrl(nullptr), mpInfoLRCtrl(nullptr), mpTabCtrl(nullptr), mMiniMapPos(0.0f), mPos2CenterMapOld(0.0f, 0.0f), mpGUIPopTopSel(nullptr), mpGUIGiveAndTake(nullptr), mpGUISystemMsg(nullptr), mpGUIMap(nullptr), mpGUILargeMap(nullptr), mpGUIPopDetail(nullptr), mIsInit(false), mIsCreateList(false), mIsPawnExpeditionSally(false), mIsPawnExpeditionReqSuccess(true), mIsPawnExpeditionUseGP(false) {
+    orBaseF(BASEF_AAM | BASEF_WINDOW | BASEF_USE_ITEM_INFO);
+    setEndType(ENDTYPE_EXIT);
+    setArcTag(rArchiveListArray::convTagId("uGUIAreaMaster"), 0u, false);
+    if (sQuestManagerExt::getInstance() != nullptr) {
+        mAreaId = sQuestManagerExt::getInstance()->getAreaId();
+    }
+}
+
+uGUIAreaMaster::~uGUIAreaMaster() {
+    static_cast<sGUIExt*>(sGUI::getInstance())->setFocusMap(nullptr);
+    static_cast<sGUIExt*>(sGUI::getInstance())->mMap.setQuestFocus(0, false);
+    static_cast<sGUIExt*>(sGUI::getInstance())->mMap.setPosFocusEnable(false, false);
+    if (mpGMDQuestRes != nullptr) {
+        mpGMDQuestRes->release();
+        mpGMDQuestRes = nullptr;
+    }
+    if (mpGMDRes != nullptr) {
+        mpGMDRes->release();
+        mpGMDRes = nullptr;
+    }
+    if (mpGUIRes != nullptr) {
+        mpGUIRes->release();
+        mpGUIRes = nullptr;
+    }
+    if (mpRankRes != nullptr) {
+        mpRankRes->release();
+        mpRankRes = nullptr;
+    }
+    if (mpSpotDetailRes != nullptr) {
+        mpSpotDetailRes->release();
+        mpSpotDetailRes = nullptr;
+    }
+    if (mpSpotRes != nullptr) {
+        mpSpotRes->release();
+        mpSpotRes = nullptr;
+    }
+    if (mpSeRes != nullptr) {
+        mpSeRes->release();
+        mpSeRes = nullptr;
+    }
+    if (mpGMDRankRes != nullptr) {
+        mpGMDRankRes->release();
+        mpGMDRankRes = nullptr;
+    }
+    if (mpGMDSpotCategory != nullptr) {
+        mpGMDSpotCategory->release();
+        mpGMDSpotCategory = nullptr;
+    }
+    if (mpGMDSpotInfoRes != nullptr) {
+        mpGMDSpotInfoRes->release();
+        mpGMDSpotInfoRes = nullptr;
+    }
+    if (mpGMDSpotNameRes != nullptr) {
+        mpGMDSpotNameRes->release();
+        mpGMDSpotNameRes = nullptr;
+    }
 }
 
 void uGUIAreaMaster::createProperty(MtPropertyList& s) {
     this->uGUI::createProperty(s);
 }
 
-__attribute__((weak)) bool uGUIAreaMaster::loadResource() {
-    DDON_STUB("uGUIAreaMaster::loadResource")
-    return {};
+bool uGUIAreaMaster::loadResource() {
+    if (mpGUIRes == nullptr && (mpGUIRes = static_cast<rGUI*>(uiCreateResource(getArcTag(0), rArchiveListArray::convSearchId("RES_ID_AREAMASTER_GUI"), sResource::MODE_BLOCKING | sResource::MODE_NOLOAD, 0x57F5E9F9))) == nullptr) {
+        return false;
+    }
+    if (mpGMDQuestRes == nullptr && (mpGMDQuestRes = static_cast<rGUIMessage*>(uiCreateResource(getArcTag(0), rArchiveListArray::convSearchId("RES_ID_QUEST_RES_GMD"), sResource::MODE_BLOCKING | sResource::MODE_NOLOAD, 0))) == nullptr) {
+        return false;
+    }
+    if (mpGMDRes == nullptr && (mpGMDRes = static_cast<rGUIMessage*>(uiCreateResource(getArcTag(0), rArchiveListArray::convSearchId("RES_ID_GMD"), sResource::MODE_BLOCKING | sResource::MODE_NOLOAD, 0))) == nullptr) {
+        return false;
+    }
+    loadGMD("RES_ID_PAWN_EXPEDITION_GMD", 0);
+    MtStringEx<128> searchId;
+    if (mpRankRes == nullptr) {
+        searchId.format("RES_ID_AM_RANK_%02d_AMR", mAreaId);
+        if (mpRankRes == nullptr && (mpRankRes = static_cast<rAreaMasterRankData*>(uiCreateResource(getArcTag(0), rArchiveListArray::convSearchId(searchId), sResource::MODE_BLOCKING | sResource::MODE_NOLOAD, 0))) == nullptr) {
+            return false;
+        }
+    }
+    if (mpSpotDetailRes == nullptr) {
+        searchId.format("RES_ID_AM_SPOT_DETAIL_%02d_AMSD", mAreaId);
+        if (mpSpotDetailRes == nullptr && (mpSpotDetailRes = static_cast<rAreaMasterSpotDetailData*>(uiCreateResource(getArcTag(0), rArchiveListArray::convSearchId(searchId), sResource::MODE_BLOCKING | sResource::MODE_NOLOAD, 0))) == nullptr) {
+            return false;
+        }
+    }
+    if (mpSpotRes == nullptr) {
+        searchId.format("RES_ID_AM_SPOT_%02d_AMS", mAreaId);
+        if (mpSpotRes == nullptr && (mpSpotRes = static_cast<rAreaMasterSpotData*>(uiCreateResource(getArcTag(0), rArchiveListArray::convSearchId(searchId), sResource::MODE_BLOCKING | sResource::MODE_NOLOAD, 0))) == nullptr) {
+            return false;
+        }
+    }
+    if (mpSeRes == nullptr && (mpSeRes = static_cast<rSoundRequest*>(uiCreateResource(getArcTag(0), rArchiveListArray::convSearchId("RES_ID_ID_MASTER_SRQR"), sResource::MODE_BLOCKING | sResource::MODE_NOLOAD, 0))) == nullptr) {
+        return false;
+    }
+    if (mpGMDRankRes == nullptr) {
+        searchId.format("RES_ID_AREA%d_RANK_REWARD_GMD", mAreaId);
+        if (mpGMDRankRes == nullptr && (mpGMDRankRes = static_cast<rGUIMessage*>(uiCreateResource(getArcTag(0), rArchiveListArray::convSearchId(searchId), sResource::MODE_BLOCKING | sResource::MODE_NOLOAD, 0))) == nullptr) {
+            return false;
+        }
+    }
+    if (mpGMDSpotCategory == nullptr && (mpGMDSpotCategory = static_cast<rGUIMessage*>(uiCreateResource(getArcTag(0), rArchiveListArray::convSearchId("RES_ID_SPOT_CATEGORY_GMD"), sResource::MODE_BLOCKING | sResource::MODE_NOLOAD, 0))) == nullptr) {
+        return false;
+    }
+    if (mpGMDSpotInfoRes == nullptr) {
+        searchId.format("RES_ID_AREA%d_SPOT_INFO_GMD", mAreaId);
+        if (mpGMDSpotInfoRes == nullptr && (mpGMDSpotInfoRes = static_cast<rGUIMessage*>(uiCreateResource(getArcTag(0), rArchiveListArray::convSearchId(searchId), sResource::MODE_BLOCKING | sResource::MODE_NOLOAD, 0))) == nullptr) {
+            return false;
+        }
+    }
+    if (mpGMDSpotNameRes == nullptr) {
+        searchId.format("RES_ID_AREA%d_SPOT_NAME_GMD", mAreaId);
+        if (mpGMDSpotNameRes == nullptr && (mpGMDSpotNameRes = static_cast<rGUIMessage*>(uiCreateResource(getArcTag(0), rArchiveListArray::convSearchId(searchId), sResource::MODE_BLOCKING | sResource::MODE_NOLOAD, 0))) == nullptr) {
+            return false;
+        }
+    }
+    return true;
 }
 
 __attribute__((weak)) void uGUIAreaMaster::setup() {
@@ -130,7 +277,6 @@ void uGUIAreaMaster::move() {
 }
 
 void uGUIAreaMaster::updatePtr() {
-    // Approximate from the ELF
     if (mpGUIPopTopSel != nullptr) {
         if (!mpGUIPopTopSel->cUnit::isEnable()) {
             mpGUIPopTopSel = nullptr;
@@ -178,9 +324,34 @@ __attribute__((weak)) void uGUIAreaMaster::setFlowId(u32 flow_id) {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIAreaMaster::setProcess(u32 flow_id, bool isInit) {
-    DDON_STUB("uGUIAreaMaster::setProcess")
-    /* stub */
+void uGUIAreaMaster::setProcess(u32 flow_id, bool isInit) {
+    setPlayingFlow(getFlow(flow_id), true);
+    play(0.0f);
+    if (!isInit) {
+        return;
+    }
+    mList.mListCtrl.mCursor.mPosInit = *((mList.mListCtrl.mCursor.mpInstance == nullptr) ? (&MtVector4::Zero) : (&mList.mListCtrl.mCursor.mpInstance->mPosition));
+    MtVector2 frame56;
+    frame56.x = 0.0f;
+    frame56.y = 0.0f;
+    mList.mListCtrl.mCursor.setPointerPosOfs(frame56);
+    mList.mListCtrl.mCursor.mPosTarget = mList.mListCtrl.mCursor.mPosInit;
+    if (mList.mListCtrl.mCursor.mpInstance != nullptr) {
+        mList.mListCtrl.mCursor.mpInstance->setPosition(mList.mListCtrl.mCursor.mPosInit);
+        mList.mListCtrl.mCursor.mFrmMove = 0.0f;
+        if (mList.mListCtrl.mCursor.mpInstance != nullptr) {
+            const f32 cursor_pos = mList.mListCtrl.mCursor.getInstance()->mPosition.y;
+            mList.mQuestListCursorOffset = cursor_pos - mList.mQuestListBasePos;
+            mList.mPointListCursorOffset = cursor_pos;
+        } else {
+            mList.mQuestListCursorOffset = 0.0f - mList.mQuestListBasePos;
+            mList.mPointListCursorOffset = 0.0f;
+        }
+    } else {
+        mList.mListCtrl.mCursor.mFrmMove = 0.0f;
+        mList.mQuestListCursorOffset = 0.0f - mList.mQuestListBasePos;
+        mList.mPointListCursorOffset = 0.0f;
+    }
 }
 
 void uGUIAreaMaster::setupWindowActive() {
@@ -289,9 +460,91 @@ void uGUIAreaMaster::setupWindowActive() {
     }
 }
 
-__attribute__((weak)) void uGUIAreaMaster::moveInput() {
-    DDON_STUB("uGUIAreaMaster::moveInput")
-    /* stub */
+void uGUIAreaMaster::moveInput() {
+    switch (mFlowId) {
+    case FLOW_QUEST_LIST:
+    case FLOW_QUEST_INFO_WAIT:
+    case FLOW_QUEST_INFO:
+    case FLOW_SPOT_LIST:
+    case FLOW_SPOT_INFO:
+    case FLOW_HISTORY:
+    case FLOW_SUPPLIES_LIST:
+        mCommon.mClose.execute();
+        break;
+    }
+    switch (mFlowId) {
+    case FLOW_TOP:
+        inputTop();
+        break;
+    case FLOW_QUEST_LIST:
+        mList.mListCtrl.executeCtrl();
+        mQuestInfo.mScrollCtrl.executeCtrl();
+        if (mpDecideCtrl != nullptr) {
+            mpDecideCtrl->execute();
+        }
+        if (mpTabCtrl != nullptr) {
+            mpTabCtrl->execute();
+        }
+        if (mpMapCtrl != nullptr) {
+            mpMapCtrl->execute();
+        }
+        break;
+    case FLOW_QUEST_INFO:
+        if (mpInfoLRCtrl != nullptr) {
+            mpInfoLRCtrl->execute();
+        }
+        mList.mListCtrl.executeCtrl();
+        mQuestInfo.mScrollCtrl.executeCtrl();
+        if (mpDecideCtrl != nullptr) {
+            mpDecideCtrl->execute();
+        }
+        if (mpTabCtrl != nullptr) {
+            mpTabCtrl->execute();
+        }
+        if (mpMapCtrl != nullptr) {
+            mpMapCtrl->execute();
+        }
+        break;
+    case FLOW_QUEST_CONFIRM:
+        updateQuestConfirm();
+        break;
+    case FLOW_SPOT_LIST:
+        mList.mListCtrl.executeCtrl();
+        mQuestInfo.mScrollCtrl.executeCtrl();
+        if (mpDecideCtrl != nullptr) {
+            mpDecideCtrl->execute();
+        }
+        if (mpMapCtrl != nullptr) {
+            mpMapCtrl->execute();
+        }
+        break;
+    case FLOW_SPOT_INFO:
+        if (mpInfoLRCtrl != nullptr) {
+            mpInfoLRCtrl->execute();
+        }
+        mList.mListCtrl.executeCtrl();
+        mQuestInfo.mScrollCtrl.executeCtrl();
+        if (mpDecideCtrl != nullptr) {
+            mpDecideCtrl->execute();
+        }
+        if (mpMapCtrl != nullptr) {
+            mpMapCtrl->execute();
+        }
+        break;
+    case FLOW_HISTORY:
+    case FLOW_SUPPLIES_LIST:
+        mList.mListCtrl.executeCtrl();
+        if (mpTabCtrl != nullptr) {
+            mpTabCtrl->execute();
+        }
+        break;
+    case FLOW_SUPPLIES_RECEIVE:
+        updateSuppliesReceive();
+        break;
+    }
+    if (mpCancelCtrl != nullptr) {
+        mpCancelCtrl->execute();
+    }
 }
 
 __attribute__((weak)) void uGUIAreaMaster::moveEvent() {
@@ -325,7 +578,7 @@ __attribute__((weak)) void uGUIAreaMaster::updateMove() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIAreaMaster::updateWait() {
+void uGUIAreaMaster::updateWait() {
 }
 
 __attribute__((weak)) void uGUIAreaMaster::initTop() {
@@ -333,7 +586,7 @@ __attribute__((weak)) void uGUIAreaMaster::initTop() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIAreaMaster::decideTop() {
+void uGUIAreaMaster::decideTop() {
     if (mpGUIPopTopSel == nullptr) {
         return;
     }
@@ -391,7 +644,7 @@ __attribute__((weak)) void uGUIAreaMaster::createQuestList() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIAreaMaster::clearInfoVisible() {
+void uGUIAreaMaster::clearInfoVisible() {
     // Approximate from the ELF
     setInstanceVisible(static_cast<cGUIInstance*>(mQuestInfo.mpInstNullImg), false);
     setInstanceVisible(static_cast<cGUIInstance*>(mQuestInfo.mpInstNullLv), false);
@@ -478,7 +731,7 @@ __attribute__((weak)) void uGUIAreaMaster::setupQuestInfo() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIAreaMaster::setupCaptionPos(s32& top_pos, s32& list_pos, bool isClient, bool isAddInfo) {
+void uGUIAreaMaster::setupCaptionPos(s32& top_pos, s32& list_pos, bool isClient, bool isAddInfo) {
     setInstanceVisible(mQuestInfo.mpInstNullCaption, true);
     if (mQuestInfo.mpInstNullCaption) {
         mQuestInfo.mpInstNullCaption->setPositionY(static_cast<f32>(list_pos));
@@ -509,24 +762,107 @@ __attribute__((weak)) void uGUIAreaMaster::setupCaptionPos(s32& top_pos, s32& li
     top_pos = list_pos;
 }
 
-__attribute__((weak)) void uGUIAreaMaster::setupMonsterPos(u32 lv, MT_CTSTR name, s32& top_pos, s32& list_pos) {
-    DDON_STUB("uGUIAreaMaster::setupMonsterPos")
-    /* stub */
+void uGUIAreaMaster::setupMonsterPos(u32 lv, MT_CTSTR name, s32& top_pos, s32& list_pos) {
+    if (mQuestInfo.mMonsterNum < mQuestInfo.monster_num) {
+        uGUIAreaMaster::stMonsterItem& item = mQuestInfo.mMonster[mQuestInfo.mMonsterNum];
+    
+        setInstanceVisible(item.mpInstAnim, true);
+        cGUIUtility::setPosY(item.mpInstAnim, static_cast<f32>(mVar.mParam_monsterlist * mQuestInfo.mMonsterNum));
+    
+        setObjectMessage(item.mpObjMsgLv, getCmnMsg(21u), 0u, false);
+        mTempStr.format("%d", lv);
+        setObjectMessage(item.mpObjMsgLvVal, mTempStr.ptr(), 0u, false);
+    
+        setObjectMessage(item.mpObjMsgName, name, 0u, false);
+    
+        s32 height = 0;
+        if (mQuestInfo.mMonsterNum == 0) {
+            setInstanceVisible(mQuestInfo.mpInstNullMonster, true);
+            cGUIUtility::setPosY(mQuestInfo.mpInstNullMonster, static_cast<f32>(list_pos));
+            height = mVar.mParam_size_monster;
+        } else {
+            height = mVar.mParam_monsterlist;
+        }
+    
+        addInfo(nullptr, item.mpObjNullPointer, top_pos, list_pos + height, -1);
+    
+        list_pos += height;
+        top_pos = list_pos;
+    
+        mQuestInfo.mMonsterNum++;
+    }
 }
 
-__attribute__((weak)) void uGUIAreaMaster::setupDeliverItemPos(u32 num, u32 itemId, s32& top_pos, s32& list_pos) {
-    DDON_STUB("uGUIAreaMaster::setupDeliverItemPos")
-    /* stub */
+void uGUIAreaMaster::setupDeliverItemPos(u32 num, u32 itemId, s32& top_pos, s32& list_pos) {
+    if (mQuestInfo.mDeliverItemNum >= mQuestInfo.deliver_item_num) {
+        return;
+    }
+    rItemList::rItemParam* deliverItem = sItemManager::getInstance()->getItemParam(itemId);
+    if (deliverItem == nullptr || itemId == 0) {
+        return;
+    }
+    
+    uGUIAreaMaster::stDeliverItem& item = mQuestInfo.mDeliverItem[mQuestInfo.mDeliverItemNum];
+    
+    setInstanceVisible(item.mpInstAnim, true);
+    cGUIUtility::setPosY(item.mpInstAnim, static_cast<f32>(mVar.mParam_monsterlist * mQuestInfo.mDeliverItemNum));
+    
+    mTempStr.format("%s %s%d", deliverItem->getItemName(), getMsg(35u), num);
+    setObjectMessage(item.mpObjMsgName, mTempStr.ptr(), 0u, false);
+    
+    s32 height = 0;
+    if (mQuestInfo.mDeliverItemNum == 0) {
+        setInstanceVisible(mQuestInfo.mpInstNullDeliveryItem, true);
+        cGUIUtility::setPosY(mQuestInfo.mpInstNullDeliveryItem, static_cast<f32>(list_pos));
+        height = mVar.mParam_size_monster;
+    } else {
+        height = mVar.mParam_monsterlist;
+    }
+    
+    addInfo(nullptr, item.mpObjNullPointer, top_pos, list_pos + height, -1);
+    
+    list_pos += height;
+    top_pos = list_pos;
+    
+    mQuestInfo.mDeliverItemNum++;
 }
 
-__attribute__((weak)) void uGUIAreaMaster::setupBonusPos(uGUIAreaMaster::stQuestBonusItem& bonus, s32& top_pos, s32& list_pos, s32 bonus_top) {
-    DDON_STUB("uGUIAreaMaster::setupBonusPos")
-    /* stub */
+void uGUIAreaMaster::setupBonusPos(uGUIAreaMaster::stQuestBonusItem& bonus, s32& top_pos, s32& list_pos, s32 bonus_top) {
+    const s32 title_length = 22;
+    const s32 line_length = 20;
+    const s32 bonus_margin = 14;
+    
+    setInstanceVisible(bonus.mpInstNull, true);
+    cGUIUtility::setPosY(bonus.mpInstNull, static_cast<f32>(list_pos - bonus_top));
+    
+    const u32 line_num = cGUIUtility::getMsgLineNum(bonus.mpObjMsgCaption);
+    s32 bonus_length = title_length + line_length * line_num;
+    cGUIUtility::setPosY(bonus.mpObjPolyLine, static_cast<f32>(bonus_length));
+    
+    addInfo(bonus.mpInstAnim, nullptr, top_pos, list_pos + bonus_length, -1);
+    
+    list_pos += bonus_length + bonus_margin;
+    top_pos = list_pos;
 }
 
-__attribute__((weak)) void uGUIAreaMaster::updateQuestInfo() {
-    DDON_STUB("uGUIAreaMaster::updateQuestInfo")
-    /* stub */
+void uGUIAreaMaster::updateQuestInfo() {
+    if (mQuestInfo.mIsUpdate) {
+        if (mQuestInfo.mUpdateTimer != 0.0f) {
+            mQuestInfo.mUpdateTimer -= mDeltaTime;
+            if (mQuestInfo.mUpdateTimer <= 0.0f) {
+                mQuestInfo.mUpdateTimer = 0.0f;
+            }
+        }
+        if (mQuestInfo.mUpdateTimer == 0.0f) {
+            cListInfo* pInfo = getListInfo();
+            if (pInfo != nullptr) {
+                sQuestManagerExt::QUEST_RET result = sQuestManagerExt::getInstance()->getQuestServerParam(pInfo->mIndexData.getScheduleId());
+                if (result == sQuestManagerExt::RET_SUCCEEDED) {
+                    setupQuestInfo();
+                }
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void uGUIAreaMaster::setupItemIcon(u32& count, u32 id, u32 num, bool isOffset, bool isSpecial) {
@@ -539,9 +875,58 @@ __attribute__((weak)) void uGUIAreaMaster::setupUnkownIcon(u32& count, bool isOf
     /* stub */
 }
 
-__attribute__((weak)) void uGUIAreaMaster::setupQuestConfirm() {
-    DDON_STUB("uGUIAreaMaster::setupQuestConfirm")
-    /* stub */
+void uGUIAreaMaster::setupQuestConfirm() {
+    if (mList.mListCtrl.mListPos < mList.mListCtrl.mInfoArray.mLength) {
+        cListInfo* pInfo = static_cast<cListInfo*>(mList.mListCtrl.mInfoArray.getBuffer()[static_cast<int>(mList.mListCtrl.mListPos)]);
+        if (pInfo != nullptr) {
+            if (pInfo->mItemType <= 1) {
+                if (mpGUISystemMsg != nullptr) {
+                    mpGUISystemMsg->mEndType = 0;
+                    mpGUISystemMsg->end();
+                    mpGUISystemMsg = nullptr;
+                    static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
+                    uGUISystemMsg* t0 = new (16u) uGUISystemMsg(0u, 0u, false);
+                    mpGUISystemMsg = t0;
+                    t0->mMode = 2;
+                    t0->mMsgAnalyzeAutoClear = false;
+                    t0->setMsgAnalyzerWork(0u, static_cast<s32>(pInfo->mPrice));
+                    uGUISystemMsg* t1 = mpGUISystemMsg;
+                    t1->setMsgAnalyzerWork(1u, pInfo->mIndexData.getQuestName());
+                    uGUISystemMsg* t2 = mpGUISystemMsg;
+                    t2->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 12u), -1);
+                    uGUISystemMsg* t3 = mpGUISystemMsg;
+                    t3->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 1u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                    uGUISystemMsg* t4 = mpGUISystemMsg;
+                    t4->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 2u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                    mpGUISystemMsg->setDefaultChoicePos(1, -1);
+                    mpGUISystemMsg->setCancelChoicePos(1, -1);
+                    sUnit* t5 = sUnit::getInstance();
+                    t5->addBottom(static_cast<MOVE_LINE>(t5->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
+                } else {
+                    mpGUISystemMsg = nullptr;
+                    static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
+                    uGUISystemMsg* t0 = new (16u) uGUISystemMsg(0u, 0u, false);
+                    mpGUISystemMsg = t0;
+                    t0->mMode = 2;
+                    t0->mMsgAnalyzeAutoClear = false;
+                    t0->setMsgAnalyzerWork(0u, static_cast<s32>(pInfo->mPrice));
+                    uGUISystemMsg* t1 = mpGUISystemMsg;
+                    t1->setMsgAnalyzerWork(1u, pInfo->mIndexData.getQuestName());
+                    uGUISystemMsg* t2 = mpGUISystemMsg;
+                    t2->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 12u), -1);
+                    uGUISystemMsg* t3 = mpGUISystemMsg;
+                    t3->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 1u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                    uGUISystemMsg* t4 = mpGUISystemMsg;
+                    t4->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 2u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                    mpGUISystemMsg->setDefaultChoicePos(1, -1);
+                    mpGUISystemMsg->setCancelChoicePos(1, -1);
+                    sUnit* t5 = sUnit::getInstance();
+                    t5->addBottom(static_cast<MOVE_LINE>(t5->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
+                }
+                mpGUISystemMsg->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void uGUIAreaMaster::adjustQuestListCursor() {
@@ -549,14 +934,106 @@ __attribute__((weak)) void uGUIAreaMaster::adjustQuestListCursor() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIAreaMaster::adjustQuestInfoCursor() {
-    DDON_STUB("uGUIAreaMaster::adjustQuestInfoCursor")
-    /* stub */
+void uGUIAreaMaster::adjustQuestInfoCursor() {
+    hideDetail();
+    for (u32 i = 0; i < 7; i++) {
+        mQuestInfo.mReward[i].mIcon.setFocus(false);
+    }
+    mQuestInfo.mButton.setFocus(false);
+    if (mpInfoLRCtrl != nullptr) {
+        mpInfoLRCtrl->orCtrlF(cControl::CTRLF_DISABLEKEY);
+    }
+    {
+        cListInfo* pInfo = getListInfo();
+        if (pInfo != nullptr) {
+            if (pInfo->mIsBought && mScheduleId != nQuest::INVALID_SCHEDULE_ID) {
+                setMapScheduleId(mScheduleId.toU32());
+            }
+        }
+    }
+    if (mFlowId == FLOW_QUEST_INFO) {
+        const s32 select = mQuestInfo.mScrollCtrl.getCtrl() != nullptr ? mQuestInfo.mScrollCtrl.getCtrl()->getCurrentPos() : 0;
+        mQuestInfo.mScrollCtrl.setListPos(select, false);
+        cDetailInfo* pInfo = static_cast<cDetailInfo*>(mQuestInfo.mScrollCtrl.getInfo(select));
+        if (pInfo != nullptr) {
+            if (pInfo->mIsReward) {
+                const u32 lr_pos = mpInfoLRCtrl != nullptr ? mpInfoLRCtrl->getCurrentPos() : 0;
+                if (lr_pos < 7) {
+                    stRewardItem& reward = mQuestInfo.mReward[lr_pos];
+                    reward.mIcon.setFocus(true);
+                    pInfo->mpObjPointerTarget = reward.mIcon.getObjPointer();
+                    if (pInfo->mpItem != nullptr) {
+                        pInfo->mpItem->mpObjPointerTarget = reward.mIcon.getObjPointer();
+                    }
+                    mQuestInfo.mScrollCtrl.resetPointerPos();
+                    mSelectItemId = reward.mIcon.getItemId();
+                    drawDetail(mSelectItemId);
+                }
+                if (mpInfoLRCtrl != nullptr) {
+                    mpInfoLRCtrl->clrCtrlF(cControl::CTRLF_DISABLEKEY);
+                }
+            } else if (pInfo->mIsButton) {
+                mQuestInfo.mButton.setFocus(true);
+            }
+        }
+    }
 }
 
-__attribute__((weak)) uGUIAreaMaster::cDetailInfo* uGUIAreaMaster::addInfo(cGUIInstance* pInst, cGUIObject* pObj, s32 top, s32 bottom, s32 mouse_top) {
-    DDON_STUB("uGUIAreaMaster::addInfo")
-    return nullptr;
+uGUIAreaMaster::cDetailInfo* uGUIAreaMaster::addInfo(cGUIInstance* pInst, cGUIObject* pObj, s32 top, s32 bottom, s32 mouse_top) {
+    uGUIAreaMaster::cDetailInfo* t0 = new (16u) uGUIAreaMaster::cDetailInfo;
+    t0->mTopPos = static_cast<float>(top);
+    t0->mBottomPos = static_cast<float>(bottom);
+    if (mouse_top != -1) {
+        t0->mMouseTopPos = static_cast<float>(mouse_top);
+        t0->mMouseBottomPos = static_cast<float>(bottom);
+        t0->mpInstPointerTarget = pInst;
+        t0->mpObjPointerTarget = pObj;
+        t0->mpOwner = this;
+        u32 t1 = mQuestInfo.mScrollCtrl.mInfoArray.mLength;
+        u32 t2 = mQuestInfo.mScrollCtrl.mInfoArray.mBufsiz;
+        if (t1 < t2) {
+            mQuestInfo.mScrollCtrl.mInfoArray.mLength = t1 + 1u;
+            mQuestInfo.mScrollCtrl.mInfoArray.mpArray[t1] = static_cast<MtObject*>(t0);
+            return t0;
+        } else {
+            void* t3 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(t2 + 32u) * 8, 16u);
+            memset(t3, 0, static_cast<size_t>(t2 + 32u) * 8);
+            memcpy(t3, static_cast<const void*>(mQuestInfo.mScrollCtrl.mInfoArray.mpArray), static_cast<size_t>(mQuestInfo.mScrollCtrl.mInfoArray.mLength) * 8);
+            MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mQuestInfo.mScrollCtrl.mInfoArray.mpArray));
+            mQuestInfo.mScrollCtrl.mInfoArray.mpArray = static_cast<MtObject* *>(t3);
+            mQuestInfo.mScrollCtrl.mInfoArray.mBufsiz = t2 + 32u;
+            u32 t4 = mQuestInfo.mScrollCtrl.mInfoArray.mLength;
+            mQuestInfo.mScrollCtrl.mInfoArray.mLength = t4 + 1u;
+            mQuestInfo.mScrollCtrl.mInfoArray.mpArray[t4] = static_cast<MtObject*>(t0);
+            return t0;
+        }
+    } else {
+        t0->mpInstPointerTarget = pInst;
+        t0->mpObjPointerTarget = pObj;
+        t0->mpOwner = this;
+        if (t0 != nullptr) {
+            u32 t1 = mQuestInfo.mScrollCtrl.mInfoArray.mLength;
+            u32 t2 = mQuestInfo.mScrollCtrl.mInfoArray.mBufsiz;
+            if (t1 < t2) {
+                mQuestInfo.mScrollCtrl.mInfoArray.mLength = t1 + 1u;
+                mQuestInfo.mScrollCtrl.mInfoArray.mpArray[t1] = static_cast<MtObject*>(t0);
+                return t0;
+            } else {
+                void* t3 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(t2 + 32u) * 8, 16u);
+                memset(t3, 0, static_cast<size_t>(t2 + 32u) * 8);
+                memcpy(t3, static_cast<const void*>(mQuestInfo.mScrollCtrl.mInfoArray.mpArray), static_cast<size_t>(mQuestInfo.mScrollCtrl.mInfoArray.mLength) * 8);
+                MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mQuestInfo.mScrollCtrl.mInfoArray.mpArray));
+                mQuestInfo.mScrollCtrl.mInfoArray.mpArray = static_cast<MtObject* *>(t3);
+                mQuestInfo.mScrollCtrl.mInfoArray.mBufsiz = t2 + 32u;
+                u32 t4 = mQuestInfo.mScrollCtrl.mInfoArray.mLength;
+                mQuestInfo.mScrollCtrl.mInfoArray.mLength = t4 + 1u;
+                mQuestInfo.mScrollCtrl.mInfoArray.mpArray[t4] = static_cast<MtObject*>(t0);
+                return t0;
+            }
+        } else {
+            return t0;
+        }
+    }
 }
 
 void uGUIAreaMaster::setupDetailItem(uGUIBase::cScrollListItemBase* pItemBase, uGUIBase::cScrollListInfoBase* pInfoBase, u32 index) {
@@ -571,7 +1048,7 @@ void uGUIAreaMaster::setupDetailItem(uGUIBase::cScrollListItemBase* pItemBase, u
     pItemBase->mpInstPointerTarget = pInfo->mpInstPointerTarget;
 }
 
-__attribute__((weak)) void uGUIAreaMaster::hideDetailItem(uGUIBase::cScrollListItemBase* pItemBase) {
+void uGUIAreaMaster::hideDetailItem(uGUIBase::cScrollListItemBase* pItemBase) {
 }
 
 __attribute__((weak)) void uGUIAreaMaster::initSpot() {
@@ -579,9 +1056,86 @@ __attribute__((weak)) void uGUIAreaMaster::initSpot() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIAreaMaster::createSpotList() {
-    DDON_STUB("uGUIAreaMaster::createSpotList")
-    /* stub */
+void uGUIAreaMaster::createSpotList() {
+    uGUIBase::cScrollList& list_ctrl = mList.mListCtrl;
+    list_ctrl.clear();
+    list_ctrl.clearInfo();
+    const nUserSession::CPacket_S2C_GET_SPOT_INFO_LIST_RES* pData = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getSpotInfoListPacket();
+    if (pData != nullptr) {
+        const MtTypedArray<CDataSpotInfo>& list = pData->SpotInfoList();
+        const s32 list_offset = mVar.mParam_questlist;
+        const s32 category_offset = mVar.mParam_questheader - list_offset;
+        clearListHeader();
+        s32 list_length = 0;
+        bool isHead = true;
+        for (u32 cate = 0; cate < SPOT_CATEGORY_NUM; cate++) {
+            if (list_ctrl.length() > 0) {
+                list_length += category_offset;
+            }
+            isHead = true;
+            for (u32 i = 0; i < list.length(); i++) {
+                const CDataSpotInfo* pSpotInfo = list[i];
+                if (pSpotInfo == nullptr) {
+                    continue;
+                }
+                const cAreaMasterSpotData* pSpotData = getSpotData(pSpotInfo->m_unSpotID);
+                if (pSpotData != nullptr && pSpotData->mCategoryNo == cate + 1) {
+                    cListInfo* pInfo = new (16u) cListInfo;
+                    if (mMode == MODE_PAWN) {
+                        pInfo->mItemType = ITEM_TYPE_PAWN;
+                        pInfo->mListType = LIST_TYPE_SPOT;
+                        pInfo->mId = pSpotInfo->m_unSpotID;
+                        pInfo->mIsRelease = true;
+                        pInfo->mIsHotSpot = isPawnHotSpot(pInfo->mId);
+                        pInfo->mNum = getSallyNum(pInfo->mId);
+                    } else {
+                        pInfo->mListType = LIST_TYPE_SPOT;
+                        pInfo->mId = pSpotInfo->m_unSpotID;
+                        pInfo->mIsNew = pSpotInfo->m_bIsNew;
+                        pInfo->mIsRelease = pSpotInfo->m_bIsRelease;
+                        pInfo->mIsHotSpot = pSpotInfo->m_unQuickPartyPopularity != 0;
+                        const cAreaMasterSpotDetailData* pSpotDetail = getSpotDetailData(pInfo->mId);
+                        if (pSpotDetail != nullptr) {
+                            const MtTypedArray<cSpotItemData>& item_list = pSpotDetail->mItemArray;
+                            for (u32 i = 0; i < item_list.length(); i++) {
+                                const cSpotItemData* pItem = item_list[i];
+                                if (pItem != nullptr && pItem->mIsFeature) {
+                                    rItemList::rItemParam* pItemParam = sItemManager::getInstance()->getItemParam(pItem->mItemId);
+                                    if (pItemParam != nullptr && pItemParam->getRank() > pInfo->mIR) {
+                                        pInfo->mIR = pItemParam->getRank();
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    s32 height = list_offset;
+                    if (isHead) {
+                        height += list_offset;
+                        if (cate < SPOT_CATEGORY_NUM) {
+                            stListHeader& header = mList.mHeader[cate];
+                            cGUIUtility::setSequenceId(header.mpInstAnim, 1000011, false);
+                            setInstanceVisible(header.mpInstAnim, true);
+                            cGUIUtility::setPosY(header.mpInstAnim, list_length + mList.mHeaderOffset);
+                            if (mpGMDSpotCategory != nullptr) {
+                                setObjectMessage(header.mpObjMsg, mpGMDSpotCategory->getMessage(cate), 0, false);
+                            }
+                        }
+                        isHead = false;
+                    }
+                    pInfo->mTopPos = list_length;
+                    pInfo->mBottomPos = pInfo->mTopPos + height;
+                    list_length += height;
+                    list_ctrl.addInfo(pInfo);
+                }
+            }
+        }
+        list_ctrl.setupList(mList.mpInstAnimMask, 4, 2, 3, 0, 0.0f, true);
+        cControl* pCtrl = list_ctrl.getCtrl();
+        if (pCtrl != nullptr) {
+            pCtrl->setMessageEvent(&uGUIAreaMaster::evCtrlMouseClick, nGUIExt::MOUSE_LCLICK, nullptr);
+        }
+    }
+    forceUpdateMatrix();
 }
 
 __attribute__((weak)) void uGUIAreaMaster::setupSpotInfo() {
@@ -589,14 +1143,59 @@ __attribute__((weak)) void uGUIAreaMaster::setupSpotInfo() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIAreaMaster::adjustSpotListCursor() {
-    DDON_STUB("uGUIAreaMaster::adjustSpotListCursor")
-    /* stub */
+void uGUIAreaMaster::adjustSpotListCursor() {
+    mList.mListCtrl.setVisibleCursor(false);
+    mList.mListCtrl.setAutoDispCursorPointer(false);
+    mList.mListCtrl.setListPos(mList.mListCtrl.getCtrl() != nullptr ? mList.mListCtrl.getCtrl()->getCurrentPos() : 0, false);
+    
+    uGUIAreaMaster::cListInfo* pInfo = getListInfo();
+    if (pInfo != nullptr) {
+        mList.mListCtrl.getCursor()->setPosTargetY(pInfo->mBottomPos - static_cast<f32>(mVar.mParam_questlist) + mList.mQuestListCursorOffset, false);
+        mList.mListCtrl.setVisibleCursor(true);
+        mList.mListCtrl.setAutoDispCursorPointer(true);
+        setupSpotInfo();
+    }
 }
 
-__attribute__((weak)) void uGUIAreaMaster::adjustSpotInfoCursor() {
-    DDON_STUB("uGUIAreaMaster::adjustSpotInfoCursor")
-    /* stub */
+void uGUIAreaMaster::adjustSpotInfoCursor() {
+    hideDetail();
+    const bool isLargeButtonEnable = mMode == MODE_PAWN || static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->isEnableQuickParty();
+    const f32 frame_offset = mMode == MODE_PAWN ? 10.0f : 0.0f;
+    for (u32 i = 0; i < 7; i++) {
+        mQuestInfo.mReward[i].mIcon.setFocus(false);
+    }
+    {
+        const u32 frame = static_cast<u32>(frame_offset + (isLargeButtonEnable ? 0.0f : 2.0f));
+        cGUIUtility::setCurrentFrame(mQuestInfo.mQuickParty.mpInstAnim, frame, true);
+    }
+    if (mpInfoLRCtrl != nullptr) {
+        mpInfoLRCtrl->orCtrlF(cControl::CTRLF_DISABLEKEY);
+    }
+    const s32 select = mQuestInfo.mScrollCtrl.getCtrl() != nullptr ? mQuestInfo.mScrollCtrl.getCtrl()->getCurrentPos() : 0;
+    mQuestInfo.mScrollCtrl.setListPos(select, false);
+    cDetailInfo* pInfo = static_cast<cDetailInfo*>(mQuestInfo.mScrollCtrl.getInfo(select));
+    if (pInfo != nullptr) {
+        if (pInfo->mIsReward) {
+            const u32 lr_pos = mpInfoLRCtrl != nullptr ? mpInfoLRCtrl->getCurrentPos() : 0;
+            if (lr_pos < 7) {
+                stRewardItem& reward = mQuestInfo.mReward[lr_pos];
+                reward.mIcon.setFocus(true);
+                pInfo->mpObjPointerTarget = reward.mIcon.getObjPointer();
+                if (pInfo->mpItem != nullptr) {
+                    pInfo->mpItem->mpObjPointerTarget = reward.mIcon.getObjPointer();
+                }
+                mQuestInfo.mScrollCtrl.resetPointerPos();
+                mSelectItemId = reward.mIcon.getItemId();
+                drawDetail(mSelectItemId);
+            }
+            if (mpInfoLRCtrl != nullptr) {
+                mpInfoLRCtrl->clrCtrlF(cControl::CTRLF_DISABLEKEY);
+            }
+        } else if (pInfo->mIsSpotButton) {
+            const u32 frame = static_cast<u32>(frame_offset + (isLargeButtonEnable ? 1.0f : 3.0f));
+            cGUIUtility::setCurrentFrame(mQuestInfo.mQuickParty.mpInstAnim, frame, true);
+        }
+    }
 }
 
 __attribute__((weak)) void uGUIAreaMaster::updatePawnExpedition() {
@@ -618,7 +1217,7 @@ void uGUIAreaMaster::makeYesNoDialog() {
     mpGUISystemMsg->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
 }
 
-__attribute__((weak)) void uGUIAreaMaster::makeNotice(MT_CTSTR msg) {
+void uGUIAreaMaster::makeNotice(MT_CTSTR msg) {
     if (mpGUISystemMsg != nullptr) {
         mpGUISystemMsg->kill();
         mpGUISystemMsg = nullptr;
@@ -645,14 +1244,14 @@ bool uGUIAreaMaster::reqSallyInfo() {
 }
 
 bool uGUIAreaMaster::reqSally() {
-    // Approximate from the ELF
     mIsPawnExpeditionReqSuccess = false;
     if (mList.mListCtrl.mListPos < mList.mListCtrl.mInfoArray.mLength) {
-        if (mList.mListCtrl.mInfoArray.mpArray[static_cast<int>(mList.mListCtrl.mListPos)] != nullptr) {
-            if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mList.mListCtrl.mInfoArray.mpArray[static_cast<int>(mList.mListCtrl.mListPos)]) + 32)) > 1) {
+        cListInfo* pInfo = static_cast<cListInfo*>(mList.mListCtrl.mInfoArray.getBuffer()[static_cast<int>(mList.mListCtrl.mListPos)]);
+        if (pInfo != nullptr) {
+            if (pInfo->mItemType > 1) {
                 return false;
             } else {
-                return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->reqPawnExpeditionSally(mAreaId, *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mList.mListCtrl.mInfoArray.mpArray[static_cast<int>(mList.mListCtrl.mListPos)]) + 72));
+                return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->reqPawnExpeditionSally(mAreaId, pInfo->mId);
             }
         } else {
             return false;
@@ -671,38 +1270,249 @@ void uGUIAreaMaster::callbackPawnExpeditionReq() {
     mIsPawnExpeditionReqSuccess = true;
 }
 
-__attribute__((weak)) void uGUIAreaMaster::initHistory() {
-    DDON_STUB("uGUIAreaMaster::initHistory")
-    /* stub */
+void uGUIAreaMaster::initHistory() {
+    setProcess(11, true);
+    mPointList.mTab.setupMouseTouchList(mpTabCtrl, -1);
+    mPointList.mTab.setTabMessage(TAB_POINT, getMsg(50));
+    mPointList.mTab.setTabMessage(TAB_SUPPLIES, getMsg(49));
+    if (mpTabCtrl != nullptr) {
+        mpTabCtrl->setCurrentPos(0, false);
+    }
+    mPointList.mTab.setFocus((mpTabCtrl != nullptr) ? mpTabCtrl->getCurrentPos() : 0, true, true);
+    setObjectMessage(mCommon.mpObjMsgHead00, getMsg(0), 0, false);
+    setObjectMessage(mCommon.mpObjMsgHead01, getMsg(29), 0, false);
+    setObjectMessage(mCommon.mpObjMsgHead02, "", 0, false);
+    setObjectMessage(mCommon.mpObjMsgHead03, "", 0, false);
+    setObjectMessage(mCommon.mpObjMsgHead04, "", 0, false);
+    setObjectMessage(mCommon.mpObjMsgTitle, getMsg(18), 0, false);
+    setObjectMessage(mCommon.mpObjMsgTitleSub, getMsg(17), 0, false);
+    setMessageHorizontalInterval(mCommon.mpObjMsgTitle, mCommon.mpObjMsgTitleSub, 8.0f, true);
+    setInstanceVisible(mPointInfo.mpInstNull, true);
+    const nUserSession::CPacket_S2C_GET_AREA_MASTER_INFO_RES* pData = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getAreaMasterInfoPacket();
+    if (pData == nullptr) {
+        return;
+    }
+    setObjectMessage(mPointList.mpObjMsgNext, getMsg(21), 0, false);
+    setObjectMessage(mPointList.mpObjMsgNextUnit, getCmnMsg(17), 0, false);
+    const u32 point = (pData->ToNextPoint() > pData->Point()) ? pData->ToNextPoint() - pData->Point() : 0;
+    mTempStr.format("%d", point);
+    setObjectMessage(mPointList.mpObjMsgNextVal, mTempStr, 0, false);
+    setObjectMessage(mPointInfo.mpObjMsgTitle, getMsg(23), 0, false);
+    setObjectMessage(mPointInfo.mpObjMsgPreWeek, getMsg(24), 0, false);
+    setObjectMessage(mPointInfo.mpObjMsgPrePt, getCmnMsg(17), 0, false);
+    mTempStr.format("%d", pData->LastWeekPoint());
+    setObjectMessage(mPointInfo.mpObjMsgPrePtVal, mTempStr, 0, false);
+    setObjectMessage(mPointInfo.mpObjMsgThisWeek, getMsg(25), 0, false);
+    setObjectMessage(mPointInfo.mpObjMsgThisPt, getCmnMsg(17), 0, false);
+    mTempStr.format("%d", pData->WeekPoint());
+    setObjectMessage(mPointInfo.mpObjMsgThisPtVal, mTempStr, 0, false);
 }
 
-__attribute__((weak)) void uGUIAreaMaster::createHistoryList() {
-    DDON_STUB("uGUIAreaMaster::createHistoryList")
-    /* stub */
+void uGUIAreaMaster::createHistoryList() {
+    mList.mListCtrl.clearInfo();
+    mList.mListCtrl.clear();
+    u32 sum_point = 0;
+    u32 prev_point = 0;
+    u32 list_pos = static_cast<u32>(-1);
+    const nUserSession::CPacket_S2C_GET_AREA_MASTER_INFO_RES* pData = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getAreaMasterInfoPacket();
+    if (pData != nullptr && mpRankRes != nullptr) {
+        const u32 list_num = mpRankRes->getDataNum();
+        const cAreaMasterRankData* pRankData = nullptr;
+        cGUIObjMessage* pObjMsg = mList.mPoint[0].mpObjMsgText;
+        s32 list_top = 0;
+        for (u32 i = 0; i < list_num; i++) {
+            pRankData = mpRankRes->getData(i);
+            if (pRankData == nullptr) {
+                continue;
+            }
+            cPointInfo* pInfo = new (16u) cPointInfo;
+            const u32 rank = i + 1;
+            setObjectMessage(pObjMsg, getMsg(mpGMDRankRes, i), 0, false);
+            const s32 height = mVar.mParam_size_bonuslist + mVar.mParam_ofst_bonuslist * cGUIUtility::getMsgLineNum(pObjMsg);
+            pInfo->mTopPos = list_top;
+            pInfo->mBottomPos = list_top + height;
+            pInfo->mIsRelease = (rank <= pData->Rank());
+            pInfo->mIndex = i;
+            pInfo->mPoint = sum_point - prev_point;
+            pInfo->mQuestId = getRankUpQuestId(rank, pData->AreaRankUpQuestInfoList());
+            pInfo->mBonusType = pRankData->mBonusType;
+            pInfo->mRank = rank;
+            pInfo->mIsDispQuestName = !pInfo->mIsRelease && pInfo->mQuestId != 0;
+            if (pInfo->mIsRelease) {
+                list_pos = mList.mListCtrl.length();
+            }
+            if (pInfo->mIsDispQuestName) {
+                static_cast<sQuestManagerExt*>(sQuestManagerExt::getInstance())->loadQuestResource(nQuest::QUEST_ID(pInfo->mQuestId));
+            }
+            mList.mListCtrl.addInfo(pInfo);
+            list_top += height;
+            prev_point = sum_point;
+            sum_point += pRankData->mPoint;
+        }
+        if (list_pos + 1 < mList.mListCtrl.length()) {
+            list_pos++;
+        }
+        if (list_pos == static_cast<u32>(-1)) {
+            list_pos = 0;
+        }
+        const MtFloat2 size(mVar.mParam_cr_list01_x, mVar.mParam_ofst_bonuslist);
+        mList.mListCtrl.getCursor()->setSize(size, size.y);
+        mList.mListCtrl.setupList(mList.mpInstAnimMask, 4, 2, 3, list_pos, 0.0f, true);
+        mList.mListCtrl.setupAllItem();
+    }
+    forceUpdateMatrix();
 }
 
-__attribute__((weak)) void uGUIAreaMaster::adjustHistoryCursor(bool isImmediate) {
-    DDON_STUB("uGUIAreaMaster::adjustHistoryCursor")
-    /* stub */
+void uGUIAreaMaster::adjustHistoryCursor(bool isImmediate) {
+    mList.mListCtrl.setAutoDispCursorPointer(false);
+    cGUIUtility::setVisible(mPointList.mpInstAnimTip, false);
+    mPointList.mIsRequestQuestName = false;
+    
+    uGUIAreaMaster::cPointInfo* pInfo = getPointInfo();
+    if (pInfo != nullptr) {
+        mList.mListCtrl.getCursor()->setPosTargetY(pInfo->mBottomPos - static_cast<f32>(mVar.mParam_ofst_bonuslist) + mList.mPointListCursorOffset, isImmediate);
+        mList.mListCtrl.setAutoDispCursorPointer(true);
+        if (pInfo->mIsDispQuestName) {
+            mPointList.mIsRequestQuestName = true;
+        }
+    }
 }
 
-__attribute__((weak)) void uGUIAreaMaster::createSuppliesList() {
-    DDON_STUB("uGUIAreaMaster::createSuppliesList")
-    /* stub */
+void uGUIAreaMaster::createSuppliesList() {
+    mList.mListCtrl.clearInfo();
+    mList.mListCtrl.clear();
+    const nUserSession::CPacket_S2C_GET_AREA_MASTER_INFO_RES* pData = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getAreaMasterInfoPacket();
+    if (pData == nullptr) {
+        return;
+    }
+    s32 pos = 0;
+    const MtTypedArray<CDataBorderSupplyItem>& list = pData->SupplyItemInfoList();
+    for (u32 i = 0; i < list.length(); i++) {
+        const CDataBorderSupplyItem* pList = list[i];
+        if (pList == nullptr) {
+            continue;
+        }
+        cSuppliesHeaderInfo* pHeader = new (16u) cSuppliesHeaderInfo;
+        pHeader->mTopPos = pos;
+        pHeader->mBottomPos = pos + mVar.mParam_size_suppliesheader;
+        pHeader->mPointLow = pList->m_unMinAreaPoint;
+        if (i + 1 < list.length() && list[i + 1] != nullptr) {
+            pHeader->mPointHigh = list[i + 1]->m_unMinAreaPoint - 1;
+        }
+        mList.mListCtrl.addVisualInfo(pHeader);
+        const MtTypedArray<CDataSupplyItem>& item = pList->m_SupplyItemList;
+        for (u32 j = 0; j < item.length(); j++) {
+            const CDataSupplyItem* pItem = item[j];
+            if (pItem == nullptr) {
+                continue;
+            }
+            cSuppliesInfo* pInfo = new (16u) cSuppliesInfo;
+            const bool isHead = (j == 0);
+            const s32 height = isHead ? mVar.mParam_size_supplieslist + mVar.mParam_size_suppliesheader : mVar.mParam_size_supplieslist;
+            pInfo->mTopPos = pos;
+            pInfo->mBottomPos = pos + height;
+            if (isHead) {
+                pInfo->mMouseTopPos = pos + mVar.mParam_size_suppliesheader;
+                pInfo->mMouseBottomPos = pInfo->mBottomPos;
+            }
+            pInfo->mItemId = pItem->m_unItemID;
+            pInfo->mItemNum = pItem->m_usItemNum;
+            mList.mListCtrl.addInfo(pInfo);
+            pos += height;
+        }
+    }
+    const MtFloat2 size(mVar.mParam_cr_list01_x, mVar.mParam_size_supplieslist);
+    mList.mListCtrl.getCursor()->setSize(size, size.y);
+    mList.mListCtrl.setupList(mList.mpInstAnimMask, 4, 2, 3, 0, 0.0f, true);
 }
 
-__attribute__((weak)) void uGUIAreaMaster::adjustSuppliesListCursor(bool isImmediate) {
-    DDON_STUB("uGUIAreaMaster::adjustSuppliesListCursor")
-    /* stub */
+void uGUIAreaMaster::adjustSuppliesListCursor(bool isImmediate) {
+    mList.mListCtrl.setListPos(mList.mListCtrl.getCtrl() != nullptr ? mList.mListCtrl.getCtrl()->getCurrentPos() : 0, false);
+    
+    uGUIAreaMaster::cSuppliesInfo* pInfo = static_cast<uGUIAreaMaster::cSuppliesInfo*>(mList.mListCtrl.getInfo(mList.mListCtrl.getListPos()));
+    if (pInfo != nullptr) {
+        uGUIBase::cReferenceUIVlCursor* pCursor = mList.mListCtrl.getCursor();
+        if (pCursor != nullptr) {
+            pCursor->setPosTargetY(pInfo->mBottomPos - static_cast<f32>(mVar.mParam_size_supplieslist), isImmediate);
+        }
+        drawDetail(pInfo->mItemId);
+    }
 }
 
-__attribute__((weak)) void uGUIAreaMaster::initSuppliesReceive() {
-    DDON_STUB("uGUIAreaMaster::initSuppliesReceive")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUIAreaMaster::decideSuppliesReceive() {
+void uGUIAreaMaster::initSuppliesReceive() {
     // Approximate from the ELF
+    nUserSession::CPacket_S2C_GET_AREA_MASTER_INFO_RES* t0 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getAreaMasterInfoPacket();
+    if (t0 != nullptr) {
+        if (t0->CanReciveSupply()) {
+            nUserSession::CPacket_S2C_GET_AREA_SUPPLY_INFO_RES* v0_10 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getAreaSupplyInfoListPacket();
+            if (v0_10 != nullptr) {
+                u32 v0_11 = v0_10->m_RewardItemInfoList.mLength;
+                if (mpGUIGiveAndTake == nullptr) {
+                    if (mpGUIGiveAndTake != nullptr) {
+                        mpGUIGiveAndTake->resetItemInfo();
+                        mpGUIGiveAndTake->mSleep = true;
+                    }
+                    if (mMode != 0) {
+                        setFlowId(20u);
+                    } else {
+                        setFlowId(2u);
+                    }
+                    return;
+                } else {
+                    mpGUIGiveAndTake->resetItemInfo();
+                    if (v0_11 != 0) {
+                        for (u32 i = 0;;) {
+                            if (v0_10->m_RewardItemInfoList.mpArray[i] != nullptr) {
+                                mpGUIGiveAndTake->addItemInfo(static_cast<CDataRewardItemInfo*>(v0_10->m_RewardItemInfoList.mpArray[i])->m_ulItemId, static_cast<CDataRewardItemInfo*>(v0_10->m_RewardItemInfoList.mpArray[i])->m_ucNum);
+                            }
+                            if (v0_11 != (i + 1u)) {
+                                i = i + 1u;
+                            } else {
+                                break;
+                            }
+                        }
+                    }
+                }
+            } else {
+                if (mpGUIGiveAndTake != nullptr) {
+                    mpGUIGiveAndTake->resetItemInfo();
+                    mpGUIGiveAndTake->mSleep = true;
+                }
+                if (mMode != 0) {
+                    setFlowId(20u);
+                } else {
+                    setFlowId(2u);
+                }
+                return;
+            }
+        } else {
+            if (mpGUIGiveAndTake != nullptr) {
+                mpGUIGiveAndTake->resetItemInfo();
+                mpGUIGiveAndTake->mSleep = true;
+            }
+            if (mMode != 0) {
+                setFlowId(20u);
+            } else {
+                setFlowId(2u);
+            }
+            return;
+        }
+    } else {
+        if (mpGUIGiveAndTake != nullptr) {
+            mpGUIGiveAndTake->resetItemInfo();
+            mpGUIGiveAndTake->mSleep = true;
+        }
+        if (mMode != 0) {
+            setFlowId(20u);
+        } else {
+            setFlowId(2u);
+        }
+        return;
+    }
+    mpGUIGiveAndTake->mSleep = false;
+}
+
+void uGUIAreaMaster::decideSuppliesReceive() {
     if (mpGUIGiveAndTake != nullptr) {
         u32 t0 = mpGUIGiveAndTake->mItemInfoList.mLength;
         sItemManager::cItemBag* pBag = sItemManager::getInstance()->setLinkItem(static_cast<nCharacterData::ITEM_BAG_TYPE>(mpGUIGiveAndTake->mBagRefF == 1));
@@ -753,13 +1563,86 @@ __attribute__((weak)) void uGUIAreaMaster::setupListItem(uGUIBase::cScrollListIt
     /* stub */
 }
 
-__attribute__((weak)) void uGUIAreaMaster::hideListItem(uGUIBase::cScrollListItemBase* pItemBase) {
-    DDON_STUB("uGUIAreaMaster::hideListItem")
-    /* stub */
+void uGUIAreaMaster::hideListItem(uGUIBase::cScrollListItemBase* pItemBase) {
+    if (pItemBase == nullptr) {
+        return;
+    }
+    switch (pItemBase->mItemType) {
+        case 0:
+        {
+            setInstanceExecuteTree(static_cast<cGUIInstance*>(pItemBase->mpInstBase), false);
+            pItemBase->mpInstFocus = nullptr;
+            cListItem* pItem = static_cast<cListItem*>(pItemBase);
+            setInstanceVisible(static_cast<cGUIInstance*>(pItem->mpInstAnimQuest), false);
+            setInstanceVisible(static_cast<cGUIInstance*>(pItem->mpInstAnimPrice), false);
+            setInstanceVisible(static_cast<cGUIInstance*>(pItem->mpInstAnimSpot), false);
+            setInstanceVisible(static_cast<cGUIInstance*>(pItem->mpInstAnimSpotIcon), false);
+            setInstanceVisible(static_cast<cGUIInstance*>(pItem->mpInstAnimDoor), false);
+            setObjectMessage(static_cast<cGUIObject*>(pItem->mpObjMsgQuestTitle), "", 0u, false);
+            setObjectMessage(static_cast<cGUIObject*>(pItem->mpObjMsgQuestLv), "", 0u, false);
+            setObjectMessage(static_cast<cGUIObject*>(pItem->mpObjMsgQuestLvVal), "", 0u, false);
+            setObjectMessage(static_cast<cGUIObject*>(pItem->mpObjMsgSpotTitle), "", 0u, false);
+            setObjectMessage(static_cast<cGUIObject*>(pItem->mpObjMsgSpotLv), "", 0u, false);
+            setObjectMessage(static_cast<cGUIObject*>(pItem->mpObjMsgSpotLvVal), "", 0u, false);
+            setObjectMessage(static_cast<cGUIObject*>(pItem->mpObjMsgIR), "", 0u, false);
+            setObjectMessage(static_cast<cGUIObject*>(pItem->mpObjMsgIRVal), "", 0u, false);
+            setObjectMessage(static_cast<cGUIObject*>(pItem->mpObjMsgPrice), "", 0u, false);
+            setObjectMessage(static_cast<cGUIObject*>(pItem->mpObjMsgPriceUnit), "", 0u, false);
+            setObjectMessage(static_cast<cGUIObject*>(pItem->mpObjMsgBought), "", 0u, false);
+            break;
+        }
+        case 1:
+        {
+            cGUIUtility::setExecuteTree(static_cast<cGUIInstance*>(pItemBase->mpInstBase), false);
+            cPawnListItem* pItem = static_cast<cPawnListItem*>(pItemBase);
+            if (pItem->mpInstAnimHotIcon != nullptr) {
+                pItem->mpInstAnimHotIcon->cGUIInstance::setVisible(false);
+                setObjectMessage(static_cast<cGUIObject*>(pItem->mpObjMsgName), "", 0u, false);
+                setObjectMessage(static_cast<cGUIObject*>(pItem->mpObjMsgNum), "", 0u, false);
+            } else {
+                setObjectMessage(static_cast<cGUIObject*>(pItem->mpObjMsgName), "", 0u, false);
+                setObjectMessage(static_cast<cGUIObject*>(pItem->mpObjMsgNum), "", 0u, false);
+            }
+            break;
+        }
+        case 2:
+        {
+            setInstanceExecuteTree(static_cast<cGUIInstance*>(pItemBase->mpInstBase), false);
+            cPointItem* pItem = static_cast<cPointItem*>(pItemBase);
+            setObjectMessage(static_cast<cGUIObject*>(pItem->mpObjMsgRank), "", 0u, false);
+            setObjectMessage(static_cast<cGUIObject*>(pItem->mpObjMsgRankVal), "", 0u, false);
+            setObjectMessage(static_cast<cGUIObject*>(pItem->mpObjMsgText), "", 0u, false);
+            setObjectMessage(static_cast<cGUIObject*>(pItem->mpObjMsgPt), "", 0u, false);
+            setObjectMessage(static_cast<cGUIObject*>(pItem->mpObjMsgPtVal), "", 0u, false);
+            setObjectMessage(static_cast<cGUIObject*>(pItem->mpObjMsgTest), "", 0u, false);
+            if (pItem->mQuestIcon.::uGUIBase::cSupportInstAnim::mpInstance != nullptr) {
+                pItem->mQuestIcon.::uGUIBase::cSupportInstAnim::mpInstance->cGUIInstance::setVisible(false);
+            }
+            break;
+        }
+        case 3:
+        {
+            setInstanceExecuteTree(static_cast<cGUIInstance*>(pItemBase->mpInstBase), false);
+            cSuppliesHeaderItem* pItem = static_cast<cSuppliesHeaderItem*>(pItemBase);
+            setObjectMessage(static_cast<cGUIObject*>(pItem->mpObjMsg), "", 0u, false);
+            break;
+        }
+        case 4:
+        {
+            setInstanceExecuteTree(static_cast<cGUIInstance*>(pItemBase->mpInstBase), false);
+            cSuppliesItem* pItem = static_cast<cSuppliesItem*>(pItemBase);
+            setObjectMessage(static_cast<cGUIObject*>(pItem->mpObjMsg), "", 0u, false);
+            pItem->mIcon.uGUIBase::cReferenceUIIconItem::setEmpty();
+            break;
+        }
+        default:
+        {
+            break;
+        }
+    }
 }
 
-__attribute__((weak)) void uGUIAreaMaster::setDrawMap(bool isDraw) {
-    // Approximate from the ELF
+void uGUIAreaMaster::setDrawMap(bool isDraw) {
     if (mpGUIMap != nullptr) {
         mMap.mIsDrawMap = isDraw;
         setInstanceVisible(static_cast<cGUIInstance*>(mMap.mpInstNull), isDraw);
@@ -808,14 +1691,14 @@ __attribute__((weak)) bool uGUIAreaMaster::setupQuestMap() {
 }
 
 void uGUIAreaMaster::setupSpotMap() {
-    // Approximate from the ELF
     if (mList.mListCtrl.mListPos < mList.mListCtrl.mInfoArray.mLength) {
-        if (mList.mListCtrl.mInfoArray.mpArray[static_cast<int>(mList.mListCtrl.mListPos)] != nullptr) {
-            if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mList.mListCtrl.mInfoArray.mpArray[static_cast<int>(mList.mListCtrl.mListPos)]) + 32)) > 1) {
+        cListInfo* pInfo = static_cast<cListInfo*>(mList.mListCtrl.mInfoArray.mpArray[static_cast<int>(mList.mListCtrl.mListPos)]);
+        if (pInfo != nullptr) {
+            if (pInfo->mItemType > 1) {
                 return;
             } else {
                 if (mpSpotRes != nullptr) {
-                    unsigned int v0_11 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mList.mListCtrl.mInfoArray.mpArray[static_cast<int>(mList.mListCtrl.mListPos)]) + 72);
+                    unsigned int v0_11 = pInfo->mId;
                     u32 v0_12 = mpSpotRes->getDataNum();
                     if (v0_12 != 0) {
                         for (unsigned int i0_3 = 0;;) {
@@ -872,14 +1755,83 @@ void uGUIAreaMaster::setupSpotMap() {
     setDrawMap(false);
 }
 
-__attribute__((weak)) void uGUIAreaMaster::setupLargeMap() {
-    DDON_STUB("uGUIAreaMaster::setupLargeMap")
-    /* stub */
+void uGUIAreaMaster::setupLargeMap() {
+    mpGUILargeMap = new (16u) uGUIMap;
+    if (mpGUILargeMap == nullptr) {
+        return;
+    }
+    static_cast<sGUIExt*>(sGUI::getInstance())->setMapMapType(sGUIExt::cMap::MAPTYPE_FIELD, 0);
+    switch (mFlowId) {
+    case FLOW_QUEST_MAP: {
+        cListInfo* pInfo = getListInfo();
+        if (pInfo != nullptr) {
+            nQuest::SCHEDULE_ID schedule_id = pInfo->mIndexData.getScheduleId();
+            static_cast<sGUIExt*>(sGUI::getInstance())->mMap.setPosFocusEnable(false, false);
+            static_cast<sGUIExt*>(sGUI::getInstance())->mMap.setQuestFocus(schedule_id.toU32(), false);
+            s32 sStageNo = getStageNoQuestMap(pInfo->mIndexData.getScheduleId());
+            if (sStageNo > 0 && !static_cast<sAreaExt*>(sArea::getInstance())->isField(sStageNo)) {
+                s32 num = sMarker::getInstance()->getDispFieldAreaNumFromStageNo(sStageNo);
+                if (num > 1) {
+                    static_cast<sGUIExt*>(sGUI::getInstance())->setMapMapType(sGUIExt::cMap::MAPTYPE_TGTSTG, sStageNo);
+                }
+            }
+            mpGUILargeMap->setLandType(sGame::getInstance()->getLandIdFromStage(sStageNo));
+        }
+        break;
+    }
+    case FLOW_SPOT_MAP: {
+        cListInfo* pInfo = getListInfo();
+        if (pInfo != nullptr) {
+            const cAreaMasterSpotData* pSpotData = getSpotData(pInfo->mId);
+            if (pSpotData != nullptr) {
+                static_cast<sGUIExt*>(sGUI::getInstance())->mMap.setPosFocusEnable(true, false);
+                static_cast<sGUIExt*>(sGUI::getInstance())->mMap.setPosFocus(MtVector3(pSpotData->mPosX, pSpotData->mPosY, pSpotData->mPosZ));
+                static_cast<sGUIExt*>(sGUI::getInstance())->mMap.setQuestFocus(0, false);
+                s32 sStageNo = pSpotData->mStageNoMap;
+                if (sStageNo > 0 && !static_cast<sAreaExt*>(sArea::getInstance())->isField(sStageNo)) {
+                    s32 num = sMarker::getInstance()->getDispFieldAreaNumFromStageNo(sStageNo);
+                    if (num > 1) {
+                        static_cast<sGUIExt*>(sGUI::getInstance())->setMapMapType(sGUIExt::cMap::MAPTYPE_TGTSTG, sStageNo);
+                    }
+                }
+                mpGUILargeMap->setLandType(sGame::getInstance()->getLandIdFromStage(sStageNo));
+            }
+        }
+        break;
+    }
+    }
+    static_cast<sGUIExt*>(sGUI::getInstance())->setFocusMap(mpGUILargeMap);
+    static_cast<sGUIExt*>(sGUI::getInstance())->mMap.setFollowPlPos(false);
+    mpGUILargeMap->setCtrlType(uGUIMap::CTRLTYPE_AREAMASTER_LARGE);
+    setDraw(false);
+    sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnit::getInstance()->getNextMoveLineId(getMoveLine())), mpGUILargeMap, getUnitGroup());
+    mpGUILargeMap->setBasePointerPriority(getNextBasePointerPriority(), 0);
 }
 
-__attribute__((weak)) void uGUIAreaMaster::updateLargeMap() {
-    DDON_STUB("uGUIAreaMaster::updateLargeMap")
-    /* stub */
+void uGUIAreaMaster::updateLargeMap() {
+    if (mpGUILargeMap != nullptr) {
+        if (mpGUILargeMap->mResult != RESULT_EXIT) {
+            return;
+        }
+        mpGUILargeMap->kill();
+        mpGUILargeMap = nullptr;
+    }
+    static_cast<sGUIExt*>(sGUI::getInstance())->mMap.setPosFocusEnable(false, false);
+    switch (mFlowId) {
+    case FLOW_SPOT_MAP:
+        setFlowId(mFlowIdBack);
+        setDraw(true);
+        break;
+    case FLOW_QUEST_MAP: {
+        setFlowId(mFlowIdBack);
+        setDraw(true);
+        uGUIAreaMaster::cListInfo* pInfo = getListInfo();
+        if (pInfo != nullptr && pInfo->mItemType <= 1 && pInfo->mIsBought) {
+            setMapScheduleId(pInfo->mIndexData.getScheduleId().toU32());
+        }
+        break;
+    }
+    }
 }
 
 __attribute__((weak)) void uGUIAreaMaster::updateDetail() {
@@ -893,7 +1845,6 @@ __attribute__((weak)) void uGUIAreaMaster::calcMapPos(bool in_force) {
 }
 
 bool uGUIAreaMaster::questListSort(const uGUIAreaMaster::cSortData* pA, const uGUIAreaMaster::cSortData* pB, u32 param) {
-    // Approximate from the ELF
     if (pA->mpData != nullptr) {
         if (pB->mpData != nullptr) {
             u32 t0 = pA->mpData->getBaseLevel();
@@ -915,9 +1866,82 @@ bool uGUIAreaMaster::questListSort(const uGUIAreaMaster::cSortData* pA, const uG
     }
 }
 
-__attribute__((weak)) void uGUIAreaMaster::requestServer(u32 next_flow_id) {
-    DDON_STUB("uGUIAreaMaster::requestServer")
-    /* stub */
+void uGUIAreaMaster::requestServer(u32 next_flow_id) {
+    mFlowIdNext = next_flow_id;
+    setNextFunc(&uGUIAreaMaster::updateWait);
+    if (isRequest(REQ_FLAG_GET_AREA_MASTER_INFO)) {
+        if (isRequestServerMove()) {
+            mpServerRequestFuncRsv = static_cast<ServerRequestFunc>(&uGUIAreaMaster::requestAreaMasterInfo);
+            mServerCommandStatusRsv = cNetGameServer::COM_GET_AREA_MASTER_INFO;
+            mpServerSuccessFuncRsv = static_cast<ServerSuccessCallBack>(&uGUIAreaMaster::callbackAreaMasterInfo);
+            mpServerFailedFuncRsv = nullptr;
+        } else {
+            mpServerRequestFunc = static_cast<ServerRequestFunc>(&uGUIAreaMaster::requestAreaMasterInfo);
+            mServerCommandStatus = cNetGameServer::COM_GET_AREA_MASTER_INFO;
+            mpServerSuccessFunc = static_cast<ServerSuccessCallBack>(&uGUIAreaMaster::callbackAreaMasterInfo);
+            mpServerFailedFunc = nullptr;
+            mServerRno = 0;
+            mServerResult = 0;
+        }
+    } else if (isRequest(REQ_FLAG_GET_SUPPLY_LIST)) {
+        if (isRequestServerMove()) {
+            mpServerRequestFuncRsv = static_cast<ServerRequestFunc>(&uGUIAreaMaster::requestGetSupplyList);
+            mServerCommandStatusRsv = cNetGameServer::COM_GET_AREA_SUPPLY_INFO_LIST;
+            mpServerSuccessFuncRsv = static_cast<ServerSuccessCallBack>(&uGUIAreaMaster::callbackGetSupplyList);
+            mpServerFailedFuncRsv = nullptr;
+        } else {
+            mpServerRequestFunc = static_cast<ServerRequestFunc>(&uGUIAreaMaster::requestGetSupplyList);
+            mServerCommandStatus = cNetGameServer::COM_GET_AREA_SUPPLY_INFO_LIST;
+            mpServerSuccessFunc = static_cast<ServerSuccessCallBack>(&uGUIAreaMaster::callbackGetSupplyList);
+            mpServerFailedFunc = nullptr;
+            mServerRno = 0;
+            mServerResult = 0;
+        }
+    } else if (isRequest(REQ_FLAG_GET_QUEST_LIST)) {
+        if (isRequestServerMove()) {
+            mpServerRequestFuncRsv = static_cast<ServerRequestFunc>(&uGUIAreaMaster::requestGetQuestList);
+            mServerCommandStatusRsv = cNetGameServer::COM_GET_AREA_QUEST_INFO_LIST;
+            mpServerSuccessFuncRsv = static_cast<ServerSuccessCallBack>(&uGUIAreaMaster::callbackGetQuestList);
+            mpServerFailedFuncRsv = nullptr;
+        } else {
+            mpServerRequestFunc = static_cast<ServerRequestFunc>(&uGUIAreaMaster::requestGetQuestList);
+            mServerCommandStatus = cNetGameServer::COM_GET_AREA_QUEST_INFO_LIST;
+            mpServerSuccessFunc = static_cast<ServerSuccessCallBack>(&uGUIAreaMaster::callbackGetQuestList);
+            mpServerFailedFunc = nullptr;
+            mServerRno = 0;
+            mServerResult = 0;
+        }
+    } else if (isRequest(REQ_FLAG_BUY_QUEST_INFO)) {
+        if (isRequestServerMove()) {
+            mpServerRequestFuncRsv = static_cast<ServerRequestFunc>(&uGUIAreaMaster::requestBuyQuestInfo);
+            mServerCommandStatusRsv = cNetGameServer::COM_BUY_AREA_QUEST_INFO;
+            mpServerSuccessFuncRsv = static_cast<ServerSuccessCallBack>(&uGUIAreaMaster::callbackBuyQuestInfo);
+            mpServerFailedFuncRsv = nullptr;
+        } else {
+            mpServerRequestFunc = static_cast<ServerRequestFunc>(&uGUIAreaMaster::requestBuyQuestInfo);
+            mServerCommandStatus = cNetGameServer::COM_BUY_AREA_QUEST_INFO;
+            mpServerSuccessFunc = static_cast<ServerSuccessCallBack>(&uGUIAreaMaster::callbackBuyQuestInfo);
+            mpServerFailedFunc = nullptr;
+            mServerRno = 0;
+            mServerResult = 0;
+        }
+    } else if (isRequest(REQ_FLAG_GET_SPOT_LIST)) {
+        if (isRequestServerMove()) {
+            mpServerRequestFuncRsv = static_cast<ServerRequestFunc>(&uGUIAreaMaster::requestGetSpotInfoList);
+            mServerCommandStatusRsv = cNetGameServer::COM_GET_SPOT_INFO_LIST;
+            mpServerSuccessFuncRsv = static_cast<ServerSuccessCallBack>(&uGUIAreaMaster::callbackGetSpotInfoList);
+            mpServerFailedFuncRsv = nullptr;
+        } else {
+            mpServerRequestFunc = static_cast<ServerRequestFunc>(&uGUIAreaMaster::requestGetSpotInfoList);
+            mServerCommandStatus = cNetGameServer::COM_GET_SPOT_INFO_LIST;
+            mpServerSuccessFunc = static_cast<ServerSuccessCallBack>(&uGUIAreaMaster::callbackGetSpotInfoList);
+            mpServerFailedFunc = nullptr;
+            mServerRno = 0;
+            mServerResult = 0;
+        }
+    } else {
+        setNextFunc(&uGUIAreaMaster::updateSetFlow);
+    }
 }
 
 bool uGUIAreaMaster::requestAreaMasterInfo() {
@@ -1155,8 +2179,7 @@ void uGUIAreaMaster::eventAdjustTab() {
     }
 }
 
-__attribute__((weak)) u32 uGUIAreaMaster::evCtrlDecide(cControl::Message* msg) {
-    // Approximate from the ELF
+u32 uGUIAreaMaster::evCtrlDecide(cControl::Message* msg) {
     if (msg != nullptr) {
         msg->changeSE = 0;
         switch (mFlowId - 3u) {
@@ -1169,12 +2192,13 @@ __attribute__((weak)) u32 uGUIAreaMaster::evCtrlDecide(cControl::Message* msg) {
             case 2:
             {
                 if (mList.mListCtrl.mListPos < mList.mListCtrl.mInfoArray.mLength) {
-                    if (mList.mListCtrl.mInfoArray.mpArray[static_cast<int>(mList.mListCtrl.mListPos)] != nullptr) {
-                        if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mList.mListCtrl.mInfoArray.mpArray[static_cast<int>(mList.mListCtrl.mListPos)]) + 32)) <= 1) {
-                            if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mList.mListCtrl.mInfoArray.mpArray[static_cast<int>(mList.mListCtrl.mListPos)]) + 92)) == 0) {
+                    cListInfo* pInfo = static_cast<cListInfo*>(mList.mListCtrl.mInfoArray.getBuffer()[static_cast<int>(mList.mListCtrl.mListPos)]);
+                    if (pInfo != nullptr) {
+                        if (pInfo->::uGUIBase::cScrollListInfoBase::mItemType <= 1) {
+                            if (!pInfo->mIsBought) {
                                 if (mQuestInfo.mScrollCtrl.getCtrl() != nullptr) {
                                     if (mQuestInfo.mScrollCtrl.getCtrl()->mItemNum == (mQuestInfo.mScrollCtrl.getCtrl()->getCurrentPos() + 1)) {
-                                        if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mList.mListCtrl.mInfoArray.mpArray[static_cast<int>(mList.mListCtrl.mListPos)]) + 93)) == 0) {
+                                        if (!pInfo->mIsBuyable) {
                                             msg->changeSE = 20;
                                             setInputEvent(2u);
                                             return 0;
@@ -1214,8 +2238,9 @@ __attribute__((weak)) u32 uGUIAreaMaster::evCtrlDecide(cControl::Message* msg) {
                 if (mMode != 4) {
                     if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->isEnableQuickParty()) {
                         if (mQuestInfo.mScrollCtrl.mListPos < mQuestInfo.mScrollCtrl.mInfoArray.mLength) {
-                            if (mQuestInfo.mScrollCtrl.mInfoArray.mpArray[static_cast<int>(mQuestInfo.mScrollCtrl.mListPos)] != nullptr) {
-                                if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mQuestInfo.mScrollCtrl.mInfoArray.mpArray[static_cast<int>(mQuestInfo.mScrollCtrl.mListPos)]) + 66)) != 0) {
+                            cDetailInfo* pInfo = static_cast<cDetailInfo*>(mQuestInfo.mScrollCtrl.mInfoArray.getBuffer()[static_cast<int>(mQuestInfo.mScrollCtrl.mListPos)]);
+                            if (pInfo != nullptr) {
+                                if (pInfo->mIsSpotButton) {
                                     msg->changeSE = 4;
                                     setInputEvent(66u);
                                     return 1;
@@ -1236,8 +2261,9 @@ __attribute__((weak)) u32 uGUIAreaMaster::evCtrlDecide(cControl::Message* msg) {
                     }
                 } else {
                     if (mQuestInfo.mScrollCtrl.mListPos < mQuestInfo.mScrollCtrl.mInfoArray.mLength) {
-                        if (mQuestInfo.mScrollCtrl.mInfoArray.mpArray[static_cast<int>(mQuestInfo.mScrollCtrl.mListPos)] != nullptr) {
-                            if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mQuestInfo.mScrollCtrl.mInfoArray.mpArray[static_cast<int>(mQuestInfo.mScrollCtrl.mListPos)]) + 66)) != 0) {
+                        cDetailInfo* pInfo = static_cast<cDetailInfo*>(mQuestInfo.mScrollCtrl.mInfoArray.getBuffer()[static_cast<int>(mQuestInfo.mScrollCtrl.mListPos)]);
+                        if (pInfo != nullptr) {
+                            if (pInfo->mIsSpotButton) {
                                 msg->changeSE = 4;
                                 setInputEvent(66u);
                                 return 1;
@@ -1268,12 +2294,13 @@ __attribute__((weak)) u32 uGUIAreaMaster::evCtrlDecide(cControl::Message* msg) {
             case 2:
             {
                 if (mList.mListCtrl.mListPos < mList.mListCtrl.mInfoArray.mLength) {
-                    if (mList.mListCtrl.mInfoArray.mpArray[static_cast<int>(mList.mListCtrl.mListPos)] != nullptr) {
-                        if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mList.mListCtrl.mInfoArray.mpArray[static_cast<int>(mList.mListCtrl.mListPos)]) + 32)) <= 1) {
-                            if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mList.mListCtrl.mInfoArray.mpArray[static_cast<int>(mList.mListCtrl.mListPos)]) + 92)) == 0) {
+                    cListInfo* pInfo = static_cast<cListInfo*>(mList.mListCtrl.mInfoArray.getBuffer()[static_cast<int>(mList.mListCtrl.mListPos)]);
+                    if (pInfo != nullptr) {
+                        if (pInfo->::uGUIBase::cScrollListInfoBase::mItemType <= 1) {
+                            if (!pInfo->mIsBought) {
                                 if (mQuestInfo.mScrollCtrl.getCtrl() != nullptr) {
                                     if (mQuestInfo.mScrollCtrl.getCtrl()->mItemNum == (mQuestInfo.mScrollCtrl.getCtrl()->getCurrentPos() + 1)) {
-                                        if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mList.mListCtrl.mInfoArray.mpArray[static_cast<int>(mList.mListCtrl.mListPos)]) + 93)) == 0) {
+                                        if (!pInfo->mIsBuyable) {
                                             setInputEvent(2u);
                                             return 0;
                                         } else {
@@ -1310,8 +2337,9 @@ __attribute__((weak)) u32 uGUIAreaMaster::evCtrlDecide(cControl::Message* msg) {
                 if (mMode != 4) {
                     if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->isEnableQuickParty()) {
                         if (mQuestInfo.mScrollCtrl.mListPos < mQuestInfo.mScrollCtrl.mInfoArray.mLength) {
-                            if (mQuestInfo.mScrollCtrl.mInfoArray.mpArray[static_cast<int>(mQuestInfo.mScrollCtrl.mListPos)] != nullptr) {
-                                if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mQuestInfo.mScrollCtrl.mInfoArray.mpArray[static_cast<int>(mQuestInfo.mScrollCtrl.mListPos)]) + 66)) != 0) {
+                            cDetailInfo* pInfo = static_cast<cDetailInfo*>(mQuestInfo.mScrollCtrl.mInfoArray.getBuffer()[static_cast<int>(mQuestInfo.mScrollCtrl.mListPos)]);
+                            if (pInfo != nullptr) {
+                                if (pInfo->mIsSpotButton) {
                                     setInputEvent(66u);
                                     return 1;
                                 } else {
@@ -1330,8 +2358,9 @@ __attribute__((weak)) u32 uGUIAreaMaster::evCtrlDecide(cControl::Message* msg) {
                     }
                 } else {
                     if (mQuestInfo.mScrollCtrl.mListPos < mQuestInfo.mScrollCtrl.mInfoArray.mLength) {
-                        if (mQuestInfo.mScrollCtrl.mInfoArray.mpArray[static_cast<int>(mQuestInfo.mScrollCtrl.mListPos)] != nullptr) {
-                            if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mQuestInfo.mScrollCtrl.mInfoArray.mpArray[static_cast<int>(mQuestInfo.mScrollCtrl.mListPos)]) + 66)) != 0) {
+                        cDetailInfo* pInfo = static_cast<cDetailInfo*>(mQuestInfo.mScrollCtrl.mInfoArray.getBuffer()[static_cast<int>(mQuestInfo.mScrollCtrl.mListPos)]);
+                        if (pInfo != nullptr) {
+                            if (pInfo->mIsSpotButton) {
                                 setInputEvent(66u);
                                 return 1;
                             } else {
@@ -1371,13 +2400,13 @@ u32 uGUIAreaMaster::evCtrlClose(cControl::Message* msg) {
 }
 
 u32 uGUIAreaMaster::evCtrlCheck(cControl::Message* msg) {
-    // Approximate from the ELF
     if ((mFlowId - 9u) <= 1u) {
         if (mList.mListCtrl.mListPos < mList.mListCtrl.mInfoArray.mLength) {
-            if (mList.mListCtrl.mInfoArray.mpArray[static_cast<int>(mList.mListCtrl.mListPos)] != nullptr) {
-                if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mList.mListCtrl.mInfoArray.mpArray[static_cast<int>(mList.mListCtrl.mListPos)]) + 32)) <= 1) {
+            cListInfo* pInfo = static_cast<cListInfo*>(mList.mListCtrl.mInfoArray.getBuffer()[static_cast<int>(mList.mListCtrl.mListPos)]);
+            if (pInfo != nullptr) {
+                if (pInfo->mItemType <= 1) {
                     if (mpSpotRes != nullptr) {
-                        unsigned int v0_10 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mList.mListCtrl.mInfoArray.mpArray[static_cast<int>(mList.mListCtrl.mListPos)]) + 72);
+                        u32 v0_10 = pInfo->mId;
                         u32 v0_11 = mpSpotRes->getDataNum();
                         if (v0_11 == 0) {
                             return 0;
@@ -1435,7 +2464,6 @@ u32 uGUIAreaMaster::evCtrlAdjustTab(cControl::Message* msg) {
 }
 
 u32 uGUIAreaMaster::evCtrlMouseClick(cControl::Message* msg) {
-    // Approximate from the ELF
     if (msg != nullptr) {
         if (static_cast<int>(mFlowId) <= 15) {
             if ((mFlowId - 9u) <= 1u) {
@@ -1445,9 +2473,10 @@ u32 uGUIAreaMaster::evCtrlMouseClick(cControl::Message* msg) {
                             setFlowId(10u);
                         }
                         if (static_cast<unsigned int>(msg->current) < mQuestInfo.mScrollCtrl.mInfoArray.mLength) {
-                            if (mQuestInfo.mScrollCtrl.mInfoArray.mpArray[msg->current] != nullptr) {
-                                if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mQuestInfo.mScrollCtrl.mInfoArray.mpArray[msg->current]) + 64)) == 0) {
-                                    if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mQuestInfo.mScrollCtrl.mInfoArray.mpArray[msg->current]) + 66)) == 0) {
+                            cDetailInfo* pInfo = static_cast<cDetailInfo*>(mQuestInfo.mScrollCtrl.mInfoArray.getBuffer()[msg->current]);
+                            if (pInfo != nullptr) {
+                                if (!pInfo->mIsReward) {
+                                    if (!pInfo->mIsSpotButton) {
                                         return 0;
                                     } else {
                                         eventAdjustCursor();
@@ -1495,20 +2524,22 @@ u32 uGUIAreaMaster::evCtrlMouseClick(cControl::Message* msg) {
                         if (msg->pSender != mList.mListCtrl.getCtrl()) {
                             if (msg->pSender == mQuestInfo.mScrollCtrl.mpVCtrl) {
                                 if (static_cast<unsigned int>(msg->current) < mQuestInfo.mScrollCtrl.mInfoArray.mLength) {
-                                    if (mQuestInfo.mScrollCtrl.mInfoArray.mpArray[msg->current] != nullptr) {
-                                        if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mQuestInfo.mScrollCtrl.mInfoArray.mpArray[msg->current]) + 64)) != 0) {
+                                    cDetailInfo* pInfo = static_cast<cDetailInfo*>(mQuestInfo.mScrollCtrl.mInfoArray.getBuffer()[msg->current]);
+                                    if (pInfo != nullptr) {
+                                        if (pInfo->mIsReward) {
                                             if (mpInfoLRCtrl != nullptr) {
                                                 mpInfoLRCtrl->setCurrentPos(msg->click_vol, false);
                                             }
                                             msg->changeSE = 2;
                                             setInputEvent(70u);
                                         } else {
-                                            if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mQuestInfo.mScrollCtrl.mInfoArray.mpArray[msg->current]) + 65)) != 0) {
+                                            if (pInfo->mIsButton) {
                                                 eventAdjustCursor();
                                                 return evCtrlDecide(msg);
                                             }
                                         }
                                     }
+                                    return 0;
                                 }
                             }
                         } else {
@@ -1527,20 +2558,22 @@ u32 uGUIAreaMaster::evCtrlMouseClick(cControl::Message* msg) {
                         if (msg->pSender == mQuestInfo.mScrollCtrl.mpVCtrl) {
                             setFlowId(5u);
                             if (static_cast<unsigned int>(msg->current) < mQuestInfo.mScrollCtrl.mInfoArray.mLength) {
-                                if (mQuestInfo.mScrollCtrl.mInfoArray.mpArray[msg->current] != nullptr) {
-                                    if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mQuestInfo.mScrollCtrl.mInfoArray.mpArray[msg->current]) + 64)) != 0) {
+                                cDetailInfo* pInfo = static_cast<cDetailInfo*>(mQuestInfo.mScrollCtrl.mInfoArray.getBuffer()[msg->current]);
+                                if (pInfo != nullptr) {
+                                    if (pInfo->mIsReward) {
                                         if (mpInfoLRCtrl != nullptr) {
                                             mpInfoLRCtrl->setCurrentPos(msg->click_vol, false);
                                         }
                                         msg->changeSE = 2;
                                         setInputEvent(70u);
                                     } else {
-                                        if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mQuestInfo.mScrollCtrl.mInfoArray.mpArray[msg->current]) + 65)) != 0) {
+                                        if (pInfo->mIsButton) {
                                             eventAdjustCursor();
                                             return evCtrlDecide(msg);
                                         }
                                     }
                                 }
+                                return 0;
                             }
                         }
                         return 0;
@@ -1568,10 +2601,6 @@ u32 uGUIAreaMaster::evCtrlMouseClick(cControl::Message* msg) {
     }
 }
 
-inline uGUIAreaMaster::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIAreaMaster::MyDTI uGUIAreaMaster::DTI("uGUIAreaMaster", &::uGUIBase::DTI, 38432ul, 0u, 0u);
-
 MtObject* uGUIAreaMaster::MyDTI::newInstance() const {
     return new (16u) uGUIAreaMaster;
 }
@@ -1585,10 +2614,6 @@ const MtDTI& uGUIAreaMaster::cListItem::getDTI() const {
     return uGUIAreaMaster::cListItem::DTI;
 }
 
-inline uGUIAreaMaster::cListItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIAreaMaster::cListItem::MyDTI uGUIAreaMaster::cListItem::DTI("uGUIAreaMaster::cListItem", &::uGUIBase::cScrollListItemBase::DTI, 216ul, 0u, 0u);
-
 MtObject* uGUIAreaMaster::cListItem::MyDTI::newInstance() const {
     return new (16u) uGUIAreaMaster::cListItem;
 }
@@ -1596,10 +2621,6 @@ MtObject* uGUIAreaMaster::cListItem::MyDTI::newInstance() const {
 const MtDTI& uGUIAreaMaster::cPawnListItem::getDTI() const {
     return uGUIAreaMaster::cPawnListItem::DTI;
 }
-
-inline uGUIAreaMaster::cPawnListItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIAreaMaster::cPawnListItem::MyDTI uGUIAreaMaster::cPawnListItem::DTI("uGUIAreaMaster::cPawnListItem", &::uGUIBase::cScrollListItemBase::DTI, 112ul, 0u, 0u);
 
 MtObject* uGUIAreaMaster::cPawnListItem::MyDTI::newInstance() const {
     return new (16u) uGUIAreaMaster::cPawnListItem;
@@ -1609,10 +2630,6 @@ const MtDTI& uGUIAreaMaster::cPointItem::getDTI() const {
     return uGUIAreaMaster::cPointItem::DTI;
 }
 
-inline uGUIAreaMaster::cPointItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIAreaMaster::cPointItem::MyDTI uGUIAreaMaster::cPointItem::DTI("uGUIAreaMaster::cPointItem", &::uGUIBase::cScrollListItemBase::DTI, 376ul, 0u, 0u);
-
 MtObject* uGUIAreaMaster::cPointItem::MyDTI::newInstance() const {
     return new (16u) uGUIAreaMaster::cPointItem;
 }
@@ -1621,10 +2638,6 @@ const MtDTI& uGUIAreaMaster::cSuppliesHeaderItem::getDTI() const {
     return uGUIAreaMaster::cSuppliesHeaderItem::DTI;
 }
 
-inline uGUIAreaMaster::cSuppliesHeaderItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIAreaMaster::cSuppliesHeaderItem::MyDTI uGUIAreaMaster::cSuppliesHeaderItem::DTI("uGUIAreaMaster::cSuppliesHeaderItem", &::uGUIBase::cScrollListItemBase::DTI, 104ul, 0u, 0u);
-
 MtObject* uGUIAreaMaster::cSuppliesHeaderItem::MyDTI::newInstance() const {
     return new (16u) uGUIAreaMaster::cSuppliesHeaderItem;
 }
@@ -1632,10 +2645,6 @@ MtObject* uGUIAreaMaster::cSuppliesHeaderItem::MyDTI::newInstance() const {
 const MtDTI& uGUIAreaMaster::cSuppliesItem::getDTI() const {
     return uGUIAreaMaster::cSuppliesItem::DTI;
 }
-
-inline uGUIAreaMaster::cSuppliesItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIAreaMaster::cSuppliesItem::MyDTI uGUIAreaMaster::cSuppliesItem::DTI("uGUIAreaMaster::cSuppliesItem", &::uGUIBase::cScrollListItemBase::DTI, 480ul, 0u, 0u);
 
 MtObject* uGUIAreaMaster::cSuppliesItem::MyDTI::newInstance() const {
     return new (16u) uGUIAreaMaster::cSuppliesItem;
@@ -1660,10 +2669,6 @@ void uGUIAreaMaster::cDetailInfo::addMouseTouchList(cControl* pCtrl, s32 pos) {
     mpOwner->setupMouseCollision(pCtrl, pos, mIsReward, mIsButton, mIsSpotButton);
 }
 
-inline uGUIAreaMaster::cDetailInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIAreaMaster::cDetailInfo::MyDTI uGUIAreaMaster::cDetailInfo::DTI("uGUIAreaMaster::cDetailInfo", &::uGUIBase::cScrollListInfoBase::DTI, 72ul, 0u, 0u);
-
 MtObject* uGUIAreaMaster::cDetailInfo::MyDTI::newInstance() const {
     return new (16u) uGUIAreaMaster::cDetailInfo;
 }
@@ -1672,22 +2677,13 @@ const MtDTI& uGUIAreaMaster::cListInfo::getDTI() const {
     return uGUIAreaMaster::cListInfo::DTI;
 }
 
-inline uGUIAreaMaster::cListInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIAreaMaster::cListInfo::MyDTI uGUIAreaMaster::cListInfo::DTI("uGUIAreaMaster::cListInfo", &::uGUIBase::cScrollListInfoBase::DTI, 96ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uGUIAreaMaster::cListInfo::MyDTI::newInstance() const {
-    DDON_STUB("uGUIAreaMaster::cListInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIAreaMaster::cListInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIAreaMaster::cListInfo;
 }
 
 const MtDTI& uGUIAreaMaster::cPointInfo::getDTI() const {
     return uGUIAreaMaster::cPointInfo::DTI;
 }
-
-inline uGUIAreaMaster::cPointInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIAreaMaster::cPointInfo::MyDTI uGUIAreaMaster::cPointInfo::DTI("uGUIAreaMaster::cPointInfo", &::uGUIBase::cScrollListInfoBase::DTI, 56ul, 0u, 0u);
 
 MtObject* uGUIAreaMaster::cPointInfo::MyDTI::newInstance() const {
     return new (16u) uGUIAreaMaster::cPointInfo;
@@ -1697,10 +2693,6 @@ const MtDTI& uGUIAreaMaster::cSuppliesHeaderInfo::getDTI() const {
     return uGUIAreaMaster::cSuppliesHeaderInfo::DTI;
 }
 
-inline uGUIAreaMaster::cSuppliesHeaderInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIAreaMaster::cSuppliesHeaderInfo::MyDTI uGUIAreaMaster::cSuppliesHeaderInfo::DTI("uGUIAreaMaster::cSuppliesHeaderInfo", &::uGUIBase::cScrollListInfoBase::DTI, 48ul, 0u, 0u);
-
 MtObject* uGUIAreaMaster::cSuppliesHeaderInfo::MyDTI::newInstance() const {
     return new (16u) uGUIAreaMaster::cSuppliesHeaderInfo;
 }
@@ -1709,13 +2701,57 @@ const MtDTI& uGUIAreaMaster::cSuppliesInfo::getDTI() const {
     return uGUIAreaMaster::cSuppliesInfo::DTI;
 }
 
-inline uGUIAreaMaster::cSuppliesInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIAreaMaster::cSuppliesInfo::MyDTI uGUIAreaMaster::cSuppliesInfo::DTI("uGUIAreaMaster::cSuppliesInfo", &::uGUIBase::cScrollListInfoBase::DTI, 48ul, 0u, 0u);
-
 MtObject* uGUIAreaMaster::cSuppliesInfo::MyDTI::newInstance() const {
     return new (16u) uGUIAreaMaster::cSuppliesInfo;
 }
 
+inline uGUIAreaMaster::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIAreaMaster::MyDTI uGUIAreaMaster::DTI("uGUIAreaMaster", &::uGUIBase::DTI, 38432ul, 0u, 0u);
+
+inline uGUIAreaMaster::cListItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIAreaMaster::cListItem::MyDTI uGUIAreaMaster::cListItem::DTI("uGUIAreaMaster::cListItem", &::uGUIBase::cScrollListItemBase::DTI, 216ul, 0u, 0u);
+
+inline uGUIAreaMaster::cPawnListItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIAreaMaster::cPawnListItem::MyDTI uGUIAreaMaster::cPawnListItem::DTI("uGUIAreaMaster::cPawnListItem", &::uGUIBase::cScrollListItemBase::DTI, 112ul, 0u, 0u);
+
+inline uGUIAreaMaster::cListInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIAreaMaster::cListInfo::MyDTI uGUIAreaMaster::cListInfo::DTI("uGUIAreaMaster::cListInfo", &::uGUIBase::cScrollListInfoBase::DTI, 96ul, 0u, 0u);
+
+inline uGUIAreaMaster::cPointItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIAreaMaster::cPointItem::MyDTI uGUIAreaMaster::cPointItem::DTI("uGUIAreaMaster::cPointItem", &::uGUIBase::cScrollListItemBase::DTI, 376ul, 0u, 0u);
+
+inline uGUIAreaMaster::cPointInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIAreaMaster::cPointInfo::MyDTI uGUIAreaMaster::cPointInfo::DTI("uGUIAreaMaster::cPointInfo", &::uGUIBase::cScrollListInfoBase::DTI, 56ul, 0u, 0u);
+
+inline uGUIAreaMaster::cDetailInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIAreaMaster::cDetailInfo::MyDTI uGUIAreaMaster::cDetailInfo::DTI("uGUIAreaMaster::cDetailInfo", &::uGUIBase::cScrollListInfoBase::DTI, 72ul, 0u, 0u);
+
+inline uGUIAreaMaster::cSuppliesHeaderItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIAreaMaster::cSuppliesHeaderItem::MyDTI uGUIAreaMaster::cSuppliesHeaderItem::DTI("uGUIAreaMaster::cSuppliesHeaderItem", &::uGUIBase::cScrollListItemBase::DTI, 104ul, 0u, 0u);
+
+inline uGUIAreaMaster::cSuppliesHeaderInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIAreaMaster::cSuppliesHeaderInfo::MyDTI uGUIAreaMaster::cSuppliesHeaderInfo::DTI("uGUIAreaMaster::cSuppliesHeaderInfo", &::uGUIBase::cScrollListInfoBase::DTI, 48ul, 0u, 0u);
+
+inline uGUIAreaMaster::cSuppliesItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIAreaMaster::cSuppliesItem::MyDTI uGUIAreaMaster::cSuppliesItem::DTI("uGUIAreaMaster::cSuppliesItem", &::uGUIBase::cScrollListItemBase::DTI, 480ul, 0u, 0u);
+
+inline uGUIAreaMaster::cSuppliesInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIAreaMaster::cSuppliesInfo::MyDTI uGUIAreaMaster::cSuppliesInfo::DTI("uGUIAreaMaster::cSuppliesInfo", &::uGUIBase::cScrollListInfoBase::DTI, 48ul, 0u, 0u);
+
 template MtTypedArray<nQuest::cGUIAreaMasterData>::~MtTypedArray();
+
+template MtTypedArray<uGUIAreaMaster::cSortData>::~MtTypedArray();
+
+template uGUIBase::cHorizontalList* uGUIBase::createControl<uGUIBase::cHorizontalList>(int, const unsigned int*, int);
 

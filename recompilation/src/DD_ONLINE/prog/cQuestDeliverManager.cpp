@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "cQuestDeliverManager.h"
 #include "Protocol/PacketData/Item.h"
 #include "../../MT/MtAllocator.h"
@@ -20,7 +21,10 @@
 #include "cQuestSvRequest.h"
 #include "cQuestSvRequestManager.h"
 #include "cQuestTask.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nQuest.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/rGUIMessage.h"
 #include "../../XFramework/sGUI.h"
 #include "sGUIExt.h"
@@ -58,8 +62,14 @@ const nQuest::cQuestDeliverRequestInfo* cQuestDeliverManager::getQuestDeliverReq
     }
 }
 
-__attribute__((weak)) nQuest::cQuestDeliveredInfo* cQuestDeliverManager::getQuestDeliveredInfo(const nQuest::SCHEDULE_ID& scheduleId) const {
-    DDON_STUB("cQuestDeliverManager::getQuestDeliveredInfo")
+nQuest::cQuestDeliveredInfo* cQuestDeliverManager::getQuestDeliveredInfo(const nQuest::SCHEDULE_ID& scheduleId) const {
+    const u32 delInfoNum = mDeliverInfo.length();
+    for (u32 i = 0; i < delInfoNum; i++) {
+        if (scheduleId != mDeliverInfo[i]->mScheduleId) {
+            continue;
+        }
+        return mDeliverInfo[i];
+    }
     return nullptr;
 }
 
@@ -79,7 +89,6 @@ __attribute__((weak)) void cQuestDeliverManager::updateDeliveredInfo(nQuest::SCH
 }
 
 void cQuestDeliverManager::release() {
-    // Approximate from the ELF
     if (mDeliverItemList.mLength != 0) {
         u32 v0_0 = mDeliverItemList.mLength;
         unsigned int i0_3 = 0;
@@ -151,18 +160,69 @@ void cQuestDeliverManager::decideDeliverItem(nQuest::SCHEDULE_ID scheduleId, u32
     }
 }
 
-__attribute__((weak)) void cQuestDeliverManager::callbackLeaveParty() {
-    DDON_STUB("cQuestDeliverManager::callbackLeaveParty")
-    /* stub */
+void cQuestDeliverManager::callbackLeaveParty() {
+    const u32 infoNum = mDeliverInfo.length();
+    for (u32 i = 0; i < infoNum; i++) {
+        nQuest::cQuestDeliveredInfo* pInfo = mDeliverInfo[i];
+        if (pInfo == nullptr) {
+            continue;
+        }
+        const u32 itemNum = pInfo->mItemList.length();
+        for (u32 j = 0; j < itemNum; j++) {
+            nQuest::cDeliveredItemInfo* pDelInfo = pInfo->mItemList[j];
+            if (pDelInfo == nullptr) {
+                continue;
+            }
+            u32 charNum = pDelInfo->mCharacterDeliverInfo.length();
+            for (u32 k = 0; k < charNum;) {
+                nQuest::cDeliveredItemInfo::cDeliverCharacterInfo* pCharInfo = pDelInfo->mCharacterDeliverInfo[k];
+                if (pCharInfo == nullptr) {
+                    k++;
+                    continue;
+                }
+                if (pCharInfo->mCharacterId == static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getCharacterId()) {
+                    k++;
+                    continue;
+                }
+                pDelInfo->mCharacterDeliverInfo.erase(pCharInfo);
+                charNum--;
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void cQuestDeliverManager::callbackLeaveParty(u32 characterId) {
-    DDON_STUB("cQuestDeliverManager::callbackLeaveParty")
-    /* stub */
+void cQuestDeliverManager::callbackLeaveParty(u32 characterId) {
+    const u32 infoNum = mDeliverInfo.length();
+    for (u32 i = 0; i < infoNum; i++) {
+        nQuest::cQuestDeliveredInfo* pInfo = mDeliverInfo[i];
+        if (pInfo == nullptr) {
+            continue;
+        }
+        const u32 itemNum = pInfo->mItemList.length();
+        for (u32 j = 0; j < itemNum; j++) {
+            nQuest::cDeliveredItemInfo* pDelInfo = pInfo->mItemList[j];
+            if (pDelInfo == nullptr) {
+                continue;
+            }
+            u32 charNum = pDelInfo->mCharacterDeliverInfo.length();
+            for (u32 k = 0; k < charNum;) {
+                nQuest::cDeliveredItemInfo::cDeliverCharacterInfo* pCharInfo = pDelInfo->mCharacterDeliverInfo[k];
+                if (pCharInfo == nullptr) {
+                    k++;
+                    continue;
+                }
+                if (pCharInfo->mCharacterId != characterId) {
+                    k++;
+                    continue;
+                }
+                pDelInfo->mCharacterDeliverInfo.erase(pCharInfo);
+                charNum--;
+            }
+        }
+    }
 }
 
 void cQuestDeliverManager::callbackDeliverItem(void* pParam) {
-    // Approximate from the ELF
     mIsReqDeliverItem = false;
     if (mDeliverItemList.mLength != 0) {
         u32 v0_0 = mDeliverItemList.mLength;
@@ -201,8 +261,7 @@ cQuestDeliverManager::cQuestDeliverManager() {
     cQuestSvNoticeManager::addCallbackFunc(cQuestSvNoticeCallback::DTI, cQuestSvNotDecideDeliveryItem::DTI)->cQuestSvNoticeCallback::setFromClass(static_cast<MtObject*>(this)).setCallbackFunc(static_cast<cQuestSvNoticeCallback::PCallbackFunc>(&::cQuestDeliverManager::callbackDecideDeliveryItem));
 }
 
-__attribute__((noinline)) cQuestDeliverManager::~cQuestDeliverManager() {
-    // Approximate from the ELF
+cQuestDeliverManager::~cQuestDeliverManager() {
     if (mDeliverItemList.mLength != 0) {
         u32 v0_0 = mDeliverItemList.mLength;
         unsigned int i0_3 = 0;
@@ -255,7 +314,7 @@ __attribute__((noinline)) cQuestDeliverManager::~cQuestDeliverManager() {
     mDeliverInfo.mLength = 0;
 }
 
-__attribute__((weak)) void cQuestDeliverManager::createProperty(MtPropertyList& s) {
+void cQuestDeliverManager::createProperty(MtPropertyList& s) {
 }
 
 inline cQuestDeliverManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

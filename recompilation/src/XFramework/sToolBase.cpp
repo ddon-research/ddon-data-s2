@@ -30,8 +30,12 @@ sToolBase::MyDTI sToolBase::DTI("sToolBase", &::cSystem::DTI, 24ul, 0u, 0u);
 
 sToolBase* sToolBase::mpInstance;
 
-__attribute__((weak)) MtObject* sToolBase::MyDTI::newInstance() const {
-    DDON_STUB("sToolBase::MyDTI::newInstance")
-    return nullptr;
+MtObject* sToolBase::MyDTI::newInstance() const {
+    return new (16u) sToolBase(0u);
+}
+
+inline void* sToolBase::operator new(size_t sz, u32 align) {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::sToolBase::DTI)->memAlloc(sz, align, ::sToolBase::DTI.getID());
 }
 

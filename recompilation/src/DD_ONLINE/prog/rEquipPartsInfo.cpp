@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "rEquipPartsInfo.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -8,6 +9,9 @@
 #include "../../MT/MtStream.h"
 #include "../../XFramework/cResource.h"
 #include "cpEquip.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
@@ -27,7 +31,6 @@ void rEquipPartsInfo::clear() {
 }
 
 bool rEquipPartsInfo::load(MtStream& in) {
-    // Approximate from the ELF
     u32 size = in.getLength();
     void* t0 = MtMemoryAllocator::getAllocator(rEquipPartsInfo::DTI)->memAlloc(size, 16u);
     mpHeader = static_cast<HEADER*>(t0);

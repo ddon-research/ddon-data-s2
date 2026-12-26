@@ -15,11 +15,23 @@
 class MtAllocator;
 class MtDTI;
 class MtObject;
+class cEmActAttackBase;
+class cEmActBase;
+class cEmActCatchBase;
+class cEmActCaughtBase;
+class cEmActDamageBase;
+class cEmActDeadBase;
+class cEmActFlyBase;
+class cEmActHoverBase;
+class cEmActMotPlay;
+class cEmActNormalBase;
+class cEmActTraceBase;
 class cHitInfo;
 class cHitInfoAfter;
 class cReaction;
 class rReaction;
 class uDDOModel;
+class uEnemy;
 
 // Declarations
 class cpReaction;
@@ -36,6 +48,18 @@ using u64 = __uint64_t;
 
 class cpReaction : public cpComponent
 {
+    friend class cEmActAttackBase;
+    friend class cEmActBase;
+    friend class cEmActCatchBase;
+    friend class cEmActCaughtBase;
+    friend class cEmActDamageBase;
+    friend class cEmActDeadBase;
+    friend class cEmActFlyBase;
+    friend class cEmActHoverBase;
+    friend class cEmActMotPlay;
+    friend class cEmActNormalBase;
+    friend class cEmActTraceBase;
+    friend class uEnemy;
 public:
     enum
     {
@@ -188,6 +212,101 @@ inline cpReaction::cTriggerFree::cTriggerFree() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cHitInfoAfter.h"
+#include "cpActionManager.h"
+#include "cpEnemyThink.h"
+#include "cpHpDamageCtrl.h"
+#include "cpOcdCtrl.h"
+#include "uDDOModel.h"
+#include "uEnemy.h"
+#include "../../XFramework/uModel.h"
+
+inline bool cpReaction::checkCondAction(cReaction::cCondition& cond) {
+    bool result = false;
+    cpActionManager* pActMgr = mpModel->getActMgrPtr();
+    if (pActMgr != nullptr) {
+        result = pActMgr->getActionNo() == static_cast<u32>(cond.mParam0);
+    }
+    return result;
+}
+
+inline bool cpReaction::checkCondCondition(cReaction::cCondition& cond) {
+    bool result = false;
+    cpOcdCtrl* pOcd = mpModel->getOcdCtrlPtr();
+    if (pOcd != nullptr) {
+        result = pOcd->isOcdActive(static_cast<u32>(cond.mParam0));
+    }
+    return result;
+}
+
+inline bool cpReaction::checkCondDistAttacker(cReaction::cCondition& cond, cHitInfoAfter& hitInfo) {
+    bool result = false;
+    f32 distNearSq = static_cast<f32>(cond.mParam0) * static_cast<f32>(cond.mParam0);
+    f32 distFarSq = static_cast<f32>(cond.mParam1) * static_cast<f32>(cond.mParam1);
+    uDDOModel* pAtk = hitInfo.mCommonInfo.getAttckerPtr();
+    if (pAtk != nullptr && pAtk->isEnable()) {
+        f32 distSq = (mpModel->getWorldPos() - pAtk->getWorldPos()).lengthSq();
+        if (distNearSq <= distSq && distSq <= distFarSq) {
+            result = true;
+        }
+    }
+    return result;
+}
+
+inline bool cpReaction::checkCondLife(cReaction::cCondition& cond) {
+    bool result = false;
+    cpHpDamageCtrl* pHp = mpModel->getHpDamageCtrlPtr();
+    if (pHp != nullptr) {
+        HP_DATATYPE hpMax = pHp->getHpMax(0);
+        if (hpMax != 0) {
+            const HP_DATATYPE hpRate = pHp->getHp(0) * 100 / hpMax;
+            if (hpRate >= cond.mParam0 && hpRate <= cond.mParam1) {
+                result = true;
+            }
+        }
+    }
+    return result;
+}
+
+inline bool cpReaction::checkCondMotSequence(cReaction::cCondition& cond) {
+    bool result = false;
+    u32 seq = mpModel->mMotion[MOT_BASE].getSequence(static_cast<u32>(cond.mParam0));
+    if (seq & (1 << static_cast<u32>(cond.mParam1))) {
+        result = true;
+    }
+    return result;
+}
+
+inline bool cpReaction::checkCondObjStatus(cReaction::cCondition& cond) {
+    bool result = (mpModel->mObjStatus & cond.mParam0) != 0;
+    return result;
+}
+
+inline bool cpReaction::checkCondObjStatusExt(cReaction::cCondition& cond) {
+    bool result = mpModel->isObjStatusExt(cond.mParam0);
+    return result;
+}
+
+inline bool cpReaction::checkCondRage(cReaction::cCondition& cond) {
+    bool result = false;
+    if (mpModel->isEnemy()) {
+        result = static_cast<uEnemy*>(mpModel)->mpEnemyThink != nullptr && static_cast<uEnemy*>(mpModel)->mpEnemyThink->mIsRage;
+    }
+    return result;
+}
+
+inline bool cpReaction::checkCondRegionBreak(cReaction::cCondition& cond) {
+    bool result = false;
+    cpHpDamageCtrl* pHp = mpModel->getHpDamageCtrlPtr();
+    if (pHp != nullptr) {
+        result = pHp->isDead(static_cast<u32>(cond.mParam0));
+    }
+    return result;
+}
+
+inline bool cpReaction::isChoiceOptionFlgOr(u32 flg) {
+    return (mChoiceOptionFlg & flg) != 0;
+}
 
 inline MtAllocator* cpReaction::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpReaction::DTI);

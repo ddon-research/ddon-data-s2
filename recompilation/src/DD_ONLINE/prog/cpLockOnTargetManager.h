@@ -17,6 +17,7 @@
 class MtAllocator;
 class MtDTI;
 class MtObject;
+class cPlActWpnMagicBow;
 class rSoundRequest;
 class uDDOModel;
 
@@ -34,6 +35,7 @@ using u32 = unsigned int;
 
 class cpLockOnTargetManager : public cpComponent
 {
+    friend class cPlActWpnMagicBow;
 public:
     class MyDTI;
 public:
@@ -116,6 +118,10 @@ inline void cpLockOnTargetManager::setEffectiveDist(f32 d) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline const cpLockOn::cLockOnTarget* cpLockOnTargetManager::getPtr(u32 index) const {
+    return mPtrs[index].get();
+}
 
 inline MtAllocator* cpLockOnTargetManager::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpLockOnTargetManager::DTI);

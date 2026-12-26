@@ -19,6 +19,11 @@ class cEfcHandle;
 class cGeneralPointPtr;
 class cHitInfo;
 class cHitInfoAfter;
+class cJob06IceSpearBegin;
+class cJob06IceSpearChargeShotSpear;
+class cJob06IceSpearShotSpearPre;
+class cJob06ProminentSphereControlSphere;
+class cJob06ProminentSphereShot;
 class uDDOModel;
 
 // Declarations
@@ -35,6 +40,11 @@ using u32 = unsigned int;
 
 class cpJob06 : public cpJobBase
 {
+    friend class cJob06IceSpearBegin;
+    friend class cJob06IceSpearChargeShotSpear;
+    friend class cJob06IceSpearShotSpearPre;
+    friend class cJob06ProminentSphereControlSphere;
+    friend class cJob06ProminentSphereShot;
 public:
     enum
     {
@@ -236,6 +246,32 @@ inline u32 cpJob06::getIceRemainingBullets() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline cpJob06::cpJob06() : mCanFloating(true), mClearFloating(false), mAirChantCount(0), tutorialSkillCount01(0), tutorialSkillCount02(0), mpEfcHandle(nullptr), mpAimEfcUnit(nullptr), mCheckInterval(0.0f) {
+    mpEfcCS12Unit = nullptr;
+    mEfcCS12Hnd = nullptr;
+    mIsCS12Effect = false;
+    mCS12Pos = MtVector3::Zero;
+    mIsCanCS12Shot = false;
+    mCS12Timer = 0;
+    mShotPrminentSphereSize = 0;
+    mCS01LastShotRate = 0.0f;
+    mpEfcCS14Unit = nullptr;
+    mEfcCS14Hnd = nullptr;
+    mEfcCS14AnchorHnd = nullptr;
+    mIsCS14Effect = false;
+    mIsCS14AnchorEffect = false;
+    mCS14UseTime = 0.0f;
+    mCS14LastShotRate = 0.0f;
+    mIceRemainingBullets = 0u;
+    mIsCanShotIceShot = false;
+    mIceShotBeforeLockMode = false;
+    mCS13TopDir = MtVector3::AxisZ;
+    mBeforeMagicTarget = nullptr;
+    mCS13LastShotRate = 0.0f;
+    mReqKillCS13LandEffect = false;
+    mIsPressAttack2 = false;
+}
 
 inline MtAllocator* cpJob06::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpJob06::DTI);

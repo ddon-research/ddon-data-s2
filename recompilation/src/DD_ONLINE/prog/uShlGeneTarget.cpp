@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include <ymath.h>
 #include "uShlGeneTarget.h"
 #include "../../MT/MtAllocator.h"
@@ -12,6 +13,9 @@
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
 #include "cpShlShotCtrl.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "uDDOModel.h"
 #include "uShlBase.h"
 #include "uShlGenerator.h"
@@ -27,7 +31,7 @@ MtDTI& cShlParamGeneTarget::getShlDTI() const {
     return uShlGeneTarget::DTI;
 }
 
-__attribute__((noinline)) cShlParamGeneTarget::~cShlParamGeneTarget() {
+cShlParamGeneTarget::~cShlParamGeneTarget() {
     for (u32 i = 0; i < shlList.mLength; i++) {
         delete shlList.mpArray[i];
     }
@@ -49,7 +53,6 @@ void cShlParamGeneTarget::createPropertyEffect(MtPropertyList& s) {
 }
 
 void cShlParamGeneTarget::copy(const cShlParamBase* pParamBase) {
-    // Approximate from the ELF
     this->cShlParamBase::copy(pParamBase);
     if (shlList.mLength != 0) {
         u32 v0_0 = shlList.mLength;
@@ -79,14 +82,14 @@ void cShlParamGeneTarget::copy(const cShlParamBase* pParamBase) {
     addShlList(static_cast<const cShlParamGeneTarget*>(pParamBase));
 }
 
-__attribute__((weak)) void cShlParamGeneTarget::addShlList(const cShlParamGeneTarget* pParam) {
-    DDON_STUB("cShlParamGeneTarget::addShlList")
-    /* stub */
+void cShlParamGeneTarget::addShlList(const cShlParamGeneTarget* pParam) {
+    for (u32 i = 0; i < pParam->shlList.length(); i++) {
+        cShootCtrlParamGeneTarget* pDest = new (16) cShootCtrlParamGeneTarget;
+        cShootCtrlParamGeneTarget* pSrc = static_cast<cShootCtrlParamGeneTarget*>(pParam->shlList[i]);
+        *pDest = *pSrc;
+        shlList.add(pDest);
+    }
 }
-
-inline cShlParamGeneTarget::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cShlParamGeneTarget::MyDTI cShlParamGeneTarget::DTI("cShlParamGeneTarget", &::cShlParamBase::DTI, 384ul, 0u, 0u);
 
 MtObject* cShlParamGeneTarget::MyDTI::newInstance() const {
     return new (16u) cShlParamGeneTarget;
@@ -104,12 +107,7 @@ void cShlParamGeneTarget::cShootCtrlParamGeneTarget::createProperty(MtPropertyLi
     s << MtProperty(static_cast<MtObject*>(this), "distScale", &distScale, 0u, 0u);
 }
 
-inline cShlParamGeneTarget::cShootCtrlParamGeneTarget::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cShlParamGeneTarget::cShootCtrlParamGeneTarget::MyDTI cShlParamGeneTarget::cShootCtrlParamGeneTarget::DTI("cShlParamGeneTarget::cShootCtrlParamGeneTarget", &::MtObject::DTI, 48ul, 0u, 0u);
-
 MtObject* cShlParamGeneTarget::cShootCtrlParamGeneTarget::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cShlParamGeneTarget::cShootCtrlParamGeneTarget;
 }
 
@@ -124,9 +122,28 @@ void uShlGeneTarget::setup() {
     this->uShlGenerator::setup();
 }
 
-__attribute__((weak)) void uShlGeneTarget::updateSub() {
-    DDON_STUB("uShlGeneTarget::updateSub")
-    /* stub */
+void uShlGeneTarget::updateSub() {
+    if (mShlSetNum >= getShlParam()->shlList.length()) {
+        requestKill();
+        return;
+    }
+    while (true) {
+        const cShlParamGeneTarget::cShootCtrlParamGeneTarget* pParam = static_cast<const cShlParamGeneTarget::cShootCtrlParamGeneTarget*>(getShlParam()->shlList[mShlSetNum]);
+        if (mShlSetFrame >= pParam->waitFrame) {
+            MtVector3 realOffset(pParam->offset);
+            MtVector3 pos(realOffset);
+            setShl(pParam->shlNo, pos, pParam->degY, pParam->distScale);
+            mShlSetNum++;
+            if (mShlSetNum >= getShlParam()->shlList.length()) {
+                requestKill();
+                mIsKillReq = true;
+                break;
+            }
+        } else {
+            mShlSetFrame += getDeltaTime();
+            break;
+        }
+    }
 }
 
 __attribute__((weak)) void uShlGeneTarget::setShl(u32 shlNo, const MtVector3& offset, f32 degY, f32 scale) {
@@ -134,11 +151,19 @@ __attribute__((weak)) void uShlGeneTarget::setShl(u32 shlNo, const MtVector3& of
     /* stub */
 }
 
+MtObject* uShlGeneTarget::MyDTI::newInstance() const {
+    return new (16u) uShlGeneTarget;
+}
+
 inline uShlGeneTarget::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uShlGeneTarget::MyDTI uShlGeneTarget::DTI("uShlGeneTarget", &::uShlGenerator::DTI, 10960ul, 0u, 0u);
 
-MtObject* uShlGeneTarget::MyDTI::newInstance() const {
-    return new (16u) uShlGeneTarget;
-}
+inline cShlParamGeneTarget::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cShlParamGeneTarget::MyDTI cShlParamGeneTarget::DTI("cShlParamGeneTarget", &::cShlParamBase::DTI, 384ul, 0u, 0u);
+
+inline cShlParamGeneTarget::cShootCtrlParamGeneTarget::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cShlParamGeneTarget::cShootCtrlParamGeneTarget::MyDTI cShlParamGeneTarget::cShootCtrlParamGeneTarget::DTI("cShlParamGeneTarget::cShootCtrlParamGeneTarget", &::MtObject::DTI, 48ul, 0u, 0u);
 

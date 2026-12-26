@@ -1,6 +1,8 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <float.h>
 #include <string.h>
+#include <system_error>
 #include <ymath.h>
 #include "cCameraGameAnim.h"
 #include "../../MT/MtAllocator.h"
@@ -21,6 +23,9 @@
 #include "../../generated/shared/nCameraGame.h"
 #include "../../generated/shared/nDDOMath.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rCharacterEdit.h"
 #include "../../XFramework/sArea.h"
 #include "../../XFramework/sCamera.h"
@@ -75,10 +80,6 @@ MtObject* cCamExParamAnimTar::MyDTI::newInstance() const {
     return new (16u) cCamExParamAnimTar;
 }
 
-cCamExParamAnim2::~cCamExParamAnim2() {
-    // Approximate from the ELF
-}
-
 const MtDTI& cCamExParamAnim::getDTI() const {
     return cCamExParamAnim::DTI;
 }
@@ -91,7 +92,7 @@ inline void cCamExParamAnim::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(cCamExParamAnim::DTI)->memFree(p_addr);
 }
 
-__attribute__((weak)) void cCamExParamAnim::createProperty(MtPropertyList& s) {
+void cCamExParamAnim::createProperty(MtPropertyList& s) {
     createPropertyCommon(s);
     createPropertyCameraTarget(s);
     createPropertyCoord(s);
@@ -113,11 +114,7 @@ cCamExParamAnim::cCamExParamAnim() {
     mScrAdjustFlag = 248u;
 }
 
-cCamExParamAnim::~cCamExParamAnim() {
-    // Approximate from the ELF
-}
-
-__attribute__((weak)) cCamImpBase* cCamExParamAnim::createCamImpInstance(uCameraGame* pCamera) const {
+cCamImpBase* cCamExParamAnim::createCamImpInstance(uCameraGame* pCamera) const {
     // workaround
     cCamImpBase* pImp = new (::MtMemoryAllocator::getAllocator(::cCamImpAnim::DTI)->memAlloc(sizeof(cCamImpAnim), 16u, ::cCamImpAnim::DTI.getID())) cCamImpAnim();
     // workaround
@@ -127,9 +124,17 @@ __attribute__((weak)) cCamImpBase* cCamExParamAnim::createCamImpInstance(uCamera
     return pImp;
 }
 
-__attribute__((weak)) void cCamExParamAnim::copy(const cCamExParam* pParam) {
-    DDON_STUB("cCamExParamAnim::copy")
-    /* stub */
+void cCamExParamAnim::copy(const cCamExParam* pParam) {
+    cCamExParam::copy(pParam);
+    const cCamExParamAnim* pParamAnim = static_cast<const cCamExParamAnim*>(pParam);
+    mOptionFlag = pParamAnim->mOptionFlag;
+    mCameraInfoList.deleteAll(true);
+    for (u32 i = 0; i < pParamAnim->mCameraInfoList.length(); i++) {
+        const cCameraSeqInfo* pInfo = static_cast<const cCameraSeqInfo*>(pParamAnim->mCameraInfoList[i]);
+        cCameraSeqInfo* pNew = new (16) cCameraSeqInfo;
+        *pNew = *pInfo;
+        mCameraInfoList.add(pNew);
+    }
 }
 
 inline cCamExParamAnim::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -156,7 +161,7 @@ void cCamExParamAnim2::createProperty(MtPropertyList& s) {
     this->cCamExParamAnim::createProperty(s);
 }
 
-__attribute__((weak)) cCamImpBase* cCamExParamAnim2::createCamImpInstance(uCameraGame* pCamera) const {
+cCamImpBase* cCamExParamAnim2::createCamImpInstance(uCameraGame* pCamera) const {
     // workaround
     cCamImpBase* pImp = new (::MtMemoryAllocator::getAllocator(::cCamImpAnim::DTI)->memAlloc(sizeof(cCamImpAnim), 16u, ::cCamImpAnim::DTI.getID())) cCamImpAnim();
     // workaround
@@ -166,9 +171,17 @@ __attribute__((weak)) cCamImpBase* cCamExParamAnim2::createCamImpInstance(uCamer
     return pImp;
 }
 
-__attribute__((weak)) void cCamExParamAnim2::copy(const cCamExParam* pParam) {
-    DDON_STUB("cCamExParamAnim2::copy")
-    /* stub */
+void cCamExParamAnim2::copy(const cCamExParam* pParam) {
+    cCamExParam::copy(pParam);
+    const cCamExParamAnim2* pParamAnim = static_cast<const cCamExParamAnim2*>(pParam);
+    mOptionFlag = pParamAnim->mOptionFlag;
+    mCameraInfoList.deleteAll(true);
+    for (u32 i = 0; i < pParamAnim->mCameraInfoList.length(); i++) {
+        const cCameraSeqInfo2* pInfo = static_cast<const cCameraSeqInfo2*>(pParamAnim->mCameraInfoList[i]);
+        cCameraSeqInfo2* pNew = new (16) cCameraSeqInfo2;
+        *pNew = *pInfo;
+        mCameraInfoList.add(pNew);
+    }
 }
 
 inline cCamExParamAnim2::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -180,28 +193,78 @@ cCamExParamAnimTar::MyDTI cCamExParamAnimTar::DTI("cCamExParamAnimTar", &::cCamE
 template <>
 cCamExParamLockCore<cCamExParamAnim>::MyDTI cCamExParamLockCore<cCamExParamAnim>::DTI("cCamExParamLockCore<cCamExParamAnim>", &::cCamExParamAnim::DTI, 608ul, 0u, 3u);
 
-__attribute__((weak)) MtObject* cCamExParamAnim2::MyDTI::newInstance() const {
+MtObject* cCamExParamAnim2::MyDTI::newInstance() const {
     return new (16u) cCamExParamAnim2;
 }
 
 cCamImpAnimTar::~cCamImpAnimTar() {
-    DDON_STUB("cCamImpAnimTar::~cCamImpAnimTar")
-    /* stub */
+    return;
 }
 
 const MtDTI& cCamImpAnim::getDTI() const {
     return cCamImpAnim::DTI;
 }
 
+cCamImpAnim::cCamImpAnim() : mpParamAnim(nullptr), mpData(nullptr), mSeqNum(0), mTimer(0.0f), mIsFirstSet(false), mInitMat(MtMatrix::Identity), mInitJointMat(MtMatrix::Identity), mQuake(-1), mNearBlurLimit(-1.0f), mFarBlurLimit(1.0f), mNear(-1.0f), mFar(-1.0f), mFocal(-1.0f), mAimNearBlurLimit(-1.0f), mAimFarBlurLimit(1.0f), mAimNear(-1.0f), mAimFar(-1.0f), mAimFocal(-1.0f) {
+    mAdjVecTar.y = 0.0f;
+    mAdjVecTar.z = 0.0f;
+    mAdjVecTar.x = 0.0f;
+    mAdjVecCam.y = 0.0f;
+    mAdjVecCam.z = 0.0f;
+    mMotionBlur = false;
+    mInvalidAdjust = false;
+    mInvAdjCam = false;
+    mInvAdjTar = false;
+    mAdjVecCam.x = 0.0f;
+}
+
 cCamImpAnim::~cCamImpAnim() {
 }
 
-__attribute__((weak)) void cCamImpAnim::initSub(MtVector3& cameraPos, MtVector3& targetPos, f32& angX, f32& angY) {
-    DDON_STUB("cCamImpAnim::initSub")
-    /* stub */
+void cCamImpAnim::initSub(MtVector3& cameraPos, MtVector3& targetPos, f32& angX, f32& angY) {
+    mpParamAnim = static_cast<const cCamExParamAnim*>(getParam());
+    mpData = nullptr;
+    mTimer = 0.0f;
+    mSeqNum = 0;
+    mIsFirstSet = false;
+    const nCameraGame::cTemplateParam* pTempParam = mpC->getTemplateParam();
+    if (getParam()->mCameraTarget == nCameraGame::TARGET_TYPE_TEMP_A || getParam()->mCameraTarget == nCameraGame::TARGET_TYPE_TEMP_B) {
+        if (pTempParam == nullptr) {
+            mIsActEnd = true;
+            return;
+        }
+        mTimer = pTempParam->mAnimStartFrame / 30.0f;
+    }
+    updateInitMat(true);
+    if (mpParamAnim->mCameraInfoList.length() > 0) {
+        setAnimationData(mpParamAnim->mCameraInfoList);
+    } else {
+        mIsActEnd = true;
+    }
+    mpC->initInterParam(1.0f, 1.0f);
+    uHuman* pPlayerBase = nullptr;
+    if (static_cast<aStage*>(sArea::getInstance()->getArea(2))->isEventBusy()) {
+        pPlayerBase = sEventManager::getInstance()->getAdjustTarget();
+    }
+    if (pPlayerBase == nullptr) {
+        pPlayerBase = sPlayerManager::getInstance()->getMyPlayer();
+    }
+    if (pPlayerBase != nullptr) {
+        if (mpParamAnim->mOptionFlag & cCamExParamAnim::OP_PL_EDIT_ADJ_CAM) {
+            calcHumanEditAdjustVec(pPlayerBase, mAdjVecCam);
+        }
+        if (mpParamAnim->mOptionFlag & cCamExParamAnim::OP_PL_EDIT_ADJ_TAR) {
+            calcHumanEditAdjustVec(pPlayerBase, mAdjVecTar);
+        }
+    }
+    if (mpParamAnim->mOptionFlag & cCamExParamAnim::OP_END_ANIMATION) {
+        mIsEndWithAnm = true;
+    } else {
+        mIsEndWithAnm = false;
+    }
 }
 
-__attribute__((weak)) void cCamImpAnim::ctrlSub(MtVector3& idealCam, MtVector3& idealTar, f32& angX, f32& angY) {
+void cCamImpAnim::ctrlSub(MtVector3& idealCam, MtVector3& idealTar, f32& angX, f32& angY) {
 }
 
 __attribute__((weak)) void cCamImpAnim::moveSub(MtVector3& idealCam, MtVector3& idealTar, f32& angX, f32& angY) {
@@ -210,13 +273,12 @@ __attribute__((weak)) void cCamImpAnim::moveSub(MtVector3& idealCam, MtVector3& 
 }
 
 void cCamImpAnim::interporateSub(MtVector3& cameraPos, MtVector3& targetPos) {
-    // Approximate from the ELF
     uCameraGame* t0 = mpC;
     cameraPos = t0->mIdealPosCam;
     targetPos = t0->mIdealPosTar;
 }
 
-__attribute__((weak)) void cCamImpAnim::adjustSub(MtVector3& cameraPos, MtVector3& targetPos, MtVector3& idealCam, MtVector3& idealTar) {
+void cCamImpAnim::adjustSub(MtVector3& cameraPos, MtVector3& targetPos, MtVector3& idealCam, MtVector3& idealTar) {
 }
 
 void cCamImpAnim::finalSub() {
@@ -231,9 +293,8 @@ nCameraGame::CAMERA_TYPE cCamImpAnim::getType() const {
     return nCameraGame::TYPE_ANIM;
 }
 
-__attribute__((weak)) void cCamImpAnim::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    DDON_STUB("cCamImpAnim::applyWorldOffset")
-    /* stub */
+void cCamImpAnim::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    mInitMat.m[3] += MtVector4(offset, 0.0f);
 }
 
 void cCamImpAnim::createProperty(MtPropertyList& s) {
@@ -241,9 +302,175 @@ void cCamImpAnim::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mSeqNum", &mSeqNum, 0u, 0u);
 }
 
-__attribute__((weak)) uintptr cCamImpAnim::HermiteExport(u32 seqNum, const cCameraSeqInfo* seqList, u8* pAnimDatBuff) {
-    DDON_STUB("cCamImpAnim::HermiteExport")
-    return {};
+uintptr cCamImpAnim::HermiteExport(u32 seqNum, const cCameraSeqInfo* seqList, u8* pAnimDatBuff) {
+    const u8 CAM_PARAM_NUM = 8;
+    u8* pBuff_top = pAnimDatBuff;
+    CAM_ANIM_HDR* pHdr = reinterpret_cast<CAM_ANIM_HDR*>(pAnimDatBuff);
+    f32* pKey_top;
+    uintptr* pOfs;
+    HERMITE_PARAM* pHermite;
+    pHdr->mVersion = 0;
+    pHdr->mAvailable = 0;
+    pHdr->mTimeMax = (seqList + seqNum - 1)->mTime;
+    pHdr->mParamNum = CAM_PARAM_NUM;
+    pAnimDatBuff += sizeof(CAM_ANIM_HDR);
+    pOfs = reinterpret_cast<uintptr*>(pAnimDatBuff);
+    for (u32 i = 0; i < CAM_PARAM_NUM; i++) {
+        pOfs[i] = 0;
+    }
+    pAnimDatBuff += sizeof(uintptr) * CAM_PARAM_NUM;
+    for (u32 i = 0; i < CAM_PARAM_NUM; i++) {
+        pOfs[i] = pAnimDatBuff - pBuff_top;
+        f32 Val = 0.0f;
+        f32 V_m = 0.0f;
+        f32 V_p = 0.0f;
+        MtVector3 Vec, Vec_m, Vec_p;
+        *reinterpret_cast<u32*>(pAnimDatBuff) = seqNum;
+        pAnimDatBuff += sizeof(u32);
+        pKey_top = reinterpret_cast<f32*>(pAnimDatBuff);
+        for (u32 k = 0; k < seqNum; k++) {
+            *reinterpret_cast<f32*>(pAnimDatBuff) = seqList[k].mTime;
+            pAnimDatBuff += sizeof(f32);
+        }
+        f32 maxFrm = 0.0f;
+        for (u32 k = 0; k < seqNum - 1; k++) {
+            if (pKey_top[k + 1] - pKey_top[k] > maxFrm) {
+                maxFrm = pKey_top[k + 1] - pKey_top[k];
+            }
+        }
+        for (u32 k = 0; k < seqNum; k++) {
+            s32 k_p = k + 1;
+            s32 k_m = k - 1;
+            if (k_p > static_cast<s32>(seqNum - 1)) {
+                k_p = seqNum - 1;
+            }
+            if (k_m < 0) {
+                k_m = 0;
+            }
+            pHermite = reinterpret_cast<HERMITE_PARAM*>(pAnimDatBuff);
+            pAnimDatBuff += sizeof(HERMITE_PARAM);
+            switch (i) {
+                case 0:
+                    Vec = seqList[k].mCameraPos;
+                    Vec_m = seqList[k_m].mCameraPos;
+                    Vec_p = seqList[k_p].mCameraPos;
+                    Val = Vec.x;
+                    V_m = Vec_m.x;
+                    V_p = Vec_p.x;
+                    break;
+                case 1:
+                    Vec = seqList[k].mCameraPos;
+                    Vec_m = seqList[k_m].mCameraPos;
+                    Vec_p = seqList[k_p].mCameraPos;
+                    Val = Vec.y;
+                    V_m = Vec_m.y;
+                    V_p = Vec_p.y;
+                    break;
+                case 2:
+                    Vec = seqList[k].mCameraPos;
+                    Vec_m = seqList[k_m].mCameraPos;
+                    Vec_p = seqList[k_p].mCameraPos;
+                    Val = Vec.z;
+                    V_m = Vec_m.z;
+                    V_p = Vec_p.z;
+                    break;
+                case 3:
+                    Vec = seqList[k].mTargetPos;
+                    Vec_m = seqList[k_m].mTargetPos;
+                    Vec_p = seqList[k_p].mTargetPos;
+                    Val = Vec.x;
+                    V_m = Vec_m.x;
+                    V_p = Vec_p.x;
+                    break;
+                case 4:
+                    Vec = seqList[k].mTargetPos;
+                    Vec_m = seqList[k_m].mTargetPos;
+                    Vec_p = seqList[k_p].mTargetPos;
+                    Val = Vec.y;
+                    V_m = Vec_m.y;
+                    V_p = Vec_p.y;
+                    break;
+                case 5:
+                    Vec = seqList[k].mTargetPos;
+                    Vec_m = seqList[k_m].mTargetPos;
+                    Vec_p = seqList[k_p].mTargetPos;
+                    Val = Vec.z;
+                    V_m = Vec_m.z;
+                    V_p = Vec_p.z;
+                    break;
+                case 6:
+                    Val = seqList[k].mRoll;
+                    V_m = seqList[k_m].mRoll;
+                    V_p = seqList[k_p].mRoll;
+                    break;
+                case 7:
+                    Val = seqList[k].mFov;
+                    V_m = seqList[k_m].mFov;
+                    V_p = seqList[k_p].mFov;
+                    break;
+            }
+            pHermite->value = Val;
+            pHermite->rate = seqList[k].mRate;
+            f32 frm_l;
+            f32 frm_r;
+            f32 handle = 0.0f;
+            MtVector3 Vec_r, Vec_r2;
+            frm_l = pKey_top[k] - pKey_top[k_m];
+            frm_r = pKey_top[k_p] - pKey_top[k];
+            if (k == 0) {
+                pHermite->handleL = 0.0f;
+                pHermite->handleR = 0.0f;
+            } else if (k == seqNum - 1) {
+                pHermite->handleL = 0.0f;
+                pHermite->handleR = 0.0f;
+            } else {
+                if (frm_l + frm_r <= FLT_EPSILON) {
+                    handle = 0.0f;
+                } else {
+                    handle = (V_p - V_m) / (frm_l + frm_r);
+                }
+                pHermite->handleL = frm_l * handle;
+                pHermite->handleR = frm_r * handle;
+                if (seqList[k].mTime == seqList[k_m].mTime) {
+                    pHermite->handleL = 0.0f;
+                    pHermite->handleR = V_p - Val;
+                }
+                if (seqList[k].mTime == seqList[k_p].mTime) {
+                    pHermite->handleL = Val - V_m;
+                    pHermite->handleR = 0.0f;
+                }
+                if (k + 1 != seqNum) {
+                    Vec_r = Vec_p - Vec_m;
+                    Vec_r *= frm_r;
+                    Vec_r *= 1.0f / (frm_l + frm_r);
+                    Vec_r2 = Vec_p - Vec;
+                    if (Vec_r.length() > Vec_r2.length()) {
+                        f32 rate = Vec_r2.length() / Vec_r.length();
+                        pHermite->handleR *= rate;
+                        pHermite->handleL *= rate;
+                    }
+                }
+            }
+            if (frm_r > 0.0f) {
+                pHermite->handleL *= maxFrm / frm_r;
+                pHermite->handleR *= maxFrm / frm_r;
+            }
+            if (seqList[k].mType == CAMSEQ_TYPE_LINEAR) {
+                pHermite->handleR = 0.0f;
+            }
+            if (k != 0 && seqList[k - 1].mType == CAMSEQ_TYPE_LINEAR) {
+                pHermite->handleL = 0.0f;
+            }
+            if (seqList[k].mType == CAMSEQ_TYPE_FIXED) {
+                pHermite->handleR = 0.0f;
+            }
+            if (k != 0 && seqList[k - 1].mType == CAMSEQ_TYPE_FIXED) {
+                pHermite->handleL = 0.0f;
+                pHermite->value = V_m;
+            }
+        }
+    }
+    return pAnimDatBuff - pBuff_top;
 }
 
 __attribute__((weak)) s32 cCamImpAnim::getAnimationParam(f32 time, cCameraSeqInfo& reInfo, f32& rate) {
@@ -264,7 +491,7 @@ inline cCamImpAnim::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u3
 
 cCamImpAnim::MyDTI cCamImpAnim::DTI("cCamImpAnim", &::cCamImpBase::DTI, 7616ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cCamImpAnim::MyDTI::newInstance() const {
+MtObject* cCamImpAnim::MyDTI::newInstance() const {
     return new (16u) cCamImpAnim;
 }
 
@@ -288,7 +515,7 @@ __attribute__((weak)) void cCamImpAnimTar::initSub(MtVector3& cameraPos, MtVecto
     /* stub */
 }
 
-__attribute__((weak)) void cCamImpAnimTar::ctrlSub(MtVector3& idealCam, MtVector3& idealTar, f32& angX, f32& angY) {
+void cCamImpAnimTar::ctrlSub(MtVector3& idealCam, MtVector3& idealTar, f32& angX, f32& angY) {
 }
 
 __attribute__((weak)) void cCamImpAnimTar::moveSub(MtVector3& idealCam, MtVector3& idealTar, f32& angX, f32& angY) {
@@ -297,7 +524,6 @@ __attribute__((weak)) void cCamImpAnimTar::moveSub(MtVector3& idealCam, MtVector
 }
 
 void cCamImpAnimTar::interporateSub(MtVector3& cameraPos, MtVector3& targetPos) {
-    // Approximate from the ELF
     uCameraGame* t0 = mpC;
     cameraPos = t0->mIdealPosCam;
     targetPos = t0->mIdealPosTar;
@@ -307,7 +533,7 @@ void cCamImpAnimTar::adjustSub(MtVector3& cameraPos, MtVector3& targetPos, MtVec
     mpC->dodgeScroll();
 }
 
-__attribute__((weak)) void cCamImpAnimTar::finalSub() {
+void cCamImpAnimTar::finalSub() {
 }
 
 nCameraGame::CAMERA_TYPE cCamImpAnimTar::getType() const {
@@ -318,8 +544,7 @@ inline cCamImpAnimTar::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 
 cCamImpAnimTar::MyDTI cCamImpAnimTar::DTI("cCamImpAnimTar", &::cCamImpAnim::DTI, 7744ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cCamImpAnimTar::MyDTI::newInstance() const {
-    DDON_STUB("cCamImpAnimTar::MyDTI::newInstance")
-    return nullptr;
+MtObject* cCamImpAnimTar::MyDTI::newInstance() const {
+    return new (16u) cCamImpAnimTar;
 }
 

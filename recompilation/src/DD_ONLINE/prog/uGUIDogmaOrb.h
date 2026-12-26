@@ -352,6 +352,75 @@ inline void* uGUIDogmaOrb::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../XFramework/sSound.h"
+#include "sSoundExt.h"
+
+inline u32 uGUIDogmaOrb::getTotalJobLevel() {
+    if (mIsPlayer) {
+        return cGUIUtility::getPlayerTotalJobLevel();
+    }
+    return cGUIUtility::getMyPawnTotalJobLevel(mPawnId);
+}
+
+inline bool uGUIDogmaOrb::isBuyCircleSkill() {
+    if (isNoBuyCircleSkill()) {
+        return true;
+    }
+    const _CIRCLE_INST* pCircle = &mScreen[mNowScreenNo].Circle[mCategoryPos];
+    s32 nol = (mpCircleCtrl->getCurrentPos() + CIRCLE_ICON_NUM - 1) % CIRCLE_ICON_NUM;
+    s32 nor = (nol + 2) % CIRCLE_ICON_NUM;
+    return pCircle->Icon[nol].IsBuyed || pCircle->Icon[nor].IsBuyed;
+}
+
+inline bool uGUIDogmaOrb::isBuyTreeSkill() {
+    const _SCRN_INST* pscrn = &mScreen[mNowScreenNo];
+    const s32 pos = mpTreeCtrl->getCurrentPos();
+    if (pos != 0) {
+        return pscrn->IconL[pos].Price <= getTotalJobLevel();
+    }
+    for (u32 circle = 0; circle < CATEGORY_CIRCLE_NUM; circle++) {
+        for (u32 icon = 0; icon < CIRCLE_ICON_NUM; icon++) {
+            if (!pscrn->Circle[circle].Icon[icon].IsBuyed) {
+                return false;
+            }
+        }
+    }
+    for (s32 icon = 1; icon < TREE_ICON_NUM; icon++) {
+        if (!pscrn->IconL[icon].IsBuyed) {
+            return false;
+        }
+    }
+    return true;
+}
+
+inline bool uGUIDogmaOrb::isFreeScreen(u32 ScreenNo) {
+    return ScreenNo <= sQuestManagerExt::getInstance()->getOfferedChaliceNum();
+}
+
+inline bool uGUIDogmaOrb::isNoBuyCircleSkill() {
+    const _CIRCLE_INST* pCircle = &mScreen[mNowScreenNo].Circle[mCategoryPos];
+    s32 idx;
+    for (idx = 0; idx < CIRCLE_ICON_NUM; idx++) {
+        if (pCircle->Icon[idx].IsBuyed) {
+            break;
+        }
+    }
+    return idx == CIRCLE_ICON_NUM;
+}
+
+inline void uGUIDogmaOrb::requestSe(u32 ReqNo) {
+    if (mpSoundRes != nullptr) {
+        static_cast<sSoundExt*>(sSound::getInstance())->requestSe(mpSoundRes, ReqNo, reinterpret_cast<uintptr>(this), 0u, nullptr, nullptr);
+    }
+}
+
+inline void uGUIDogmaOrb::updateDogmaOrbNum() {
+    if (mpDogmaOrbNum != nullptr) {
+        MtString str;
+        str.format("%d", sItemManager::getInstance()->getDogma());
+        setObjectMessage(mpDogmaOrbNum, str, 0u, false);
+    }
+}
 
 inline void* uGUIDogmaOrb::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uGUIDogmaOrb::DTI)->memAlloc(sz, align, ::uGUIDogmaOrb::DTI.::MtDTI::getID());

@@ -47,12 +47,14 @@ void MtGeomRay::save(MtDataWriter& fout) {
     fout.writeF32(mRay.dir.pad_);
 }
 
-__attribute__((weak)) void MtGeomRay::createProperty(MtPropertyList& s) {
-    DDON_STUB("MtGeomRay::createProperty")
-    /* stub */
+void MtGeomRay::createProperty(MtPropertyList& s) {
+    this->MtGeometry::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mRay.from", &mRay.from, 8192u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mRay.dir", &mRay.dir, 8192u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mRay", &mRay, 0u, 0u);
 }
 
-__attribute__((weak)) void MtGeomRay::copy(const MtGeometry& input) {
+void MtGeomRay::copy(const MtGeometry& input) {
     mRay.from.x = static_cast<const MtGeomRay&>(input).mRay.from.x;
     mRay.from.y = static_cast<const MtGeomRay&>(input).mRay.from.y;
     mRay.from.z = static_cast<const MtGeomRay&>(input).mRay.from.z;
@@ -112,7 +114,6 @@ bool MtGeomRay::isIntersect(const MtCylinder& cylinder) const {
 }
 
 bool MtGeomRay::getClosest(const MtVector3& pos, MtContact* pContact) const {
-    // Approximate from the ELF
     f32 t;
     f32 t1 = MtCollision::sqrDistance(mRay, pos, &t);
     if (pContact != nullptr) {
@@ -142,7 +143,6 @@ bool MtGeomRay::getClosest(const MtVector3& pos, MtContact* pContact) const {
 }
 
 bool MtGeomRay::getClosest(const MtLine& line, MtContact* pContact) const {
-    // Approximate from the ELF
     float t0 = 0.001f;
     f32 t;
     f32 t2 = MtCollision::sqrDistance(mRay, line, &t, static_cast<f32*>(nullptr), t0);
@@ -173,7 +173,6 @@ bool MtGeomRay::getClosest(const MtLine& line, MtContact* pContact) const {
 }
 
 bool MtGeomRay::getClosest(const MtRay& ray, MtContact* pContact) const {
-    // Approximate from the ELF
     float t0 = 0.001f;
     f32 t;
     f32 t2 = MtCollision::sqrDistance(mRay, ray, &t, static_cast<f32*>(nullptr), t0);
@@ -204,7 +203,6 @@ bool MtGeomRay::getClosest(const MtRay& ray, MtContact* pContact) const {
 }
 
 bool MtGeomRay::getClosest(const MtLineSegment& ls, MtContact* pContact) const {
-    // Approximate from the ELF
     float t0 = 0.001f;
     f32 t;
     f32 t2 = MtCollision::sqrDistance(mRay, ls, &t, static_cast<f32*>(nullptr), t0);
@@ -234,7 +232,7 @@ bool MtGeomRay::getClosest(const MtLineSegment& ls, MtContact* pContact) const {
     }
 }
 
-__attribute__((weak)) bool MtGeomRay::getClosest(const MtSphere& sphere, MtContact* pContact) const {
+bool MtGeomRay::getClosest(const MtSphere& sphere, MtContact* pContact) const {
     f32 t;
     bool ret = MtCollision::closest(sphere, mRay, static_cast<MtContact*>(nullptr), &t);
     if (pContact != nullptr) {
@@ -254,7 +252,7 @@ __attribute__((weak)) bool MtGeomRay::getClosest(const MtSphere& sphere, MtConta
     return ret;
 }
 
-__attribute__((weak)) bool MtGeomRay::getClosest(const MtCapsule& capsule, MtContact* pContact) const {
+bool MtGeomRay::getClosest(const MtCapsule& capsule, MtContact* pContact) const {
     f32 t;
     bool ret = MtCollision::closest(capsule, mRay, static_cast<MtContact*>(nullptr), &t);
     if (pContact != nullptr) {
@@ -274,7 +272,7 @@ __attribute__((weak)) bool MtGeomRay::getClosest(const MtCapsule& capsule, MtCon
     return ret;
 }
 
-__attribute__((weak)) bool MtGeomRay::getClosest(const MtAABB& aabb, MtContact* pContact) const {
+bool MtGeomRay::getClosest(const MtAABB& aabb, MtContact* pContact) const {
     f32 t;
     bool ret = MtCollision::closest(aabb, mRay, static_cast<MtContact*>(nullptr), &t);
     if (pContact != nullptr) {
@@ -294,7 +292,7 @@ __attribute__((weak)) bool MtGeomRay::getClosest(const MtAABB& aabb, MtContact* 
     return ret;
 }
 
-__attribute__((weak)) bool MtGeomRay::getClosest(const MtOBB& obb, MtContact* pContact) const {
+bool MtGeomRay::getClosest(const MtOBB& obb, MtContact* pContact) const {
     f32 t;
     bool ret = MtCollision::closest(obb, mRay, nullptr, &t);
     if (pContact != nullptr) {
@@ -315,7 +313,6 @@ __attribute__((weak)) bool MtGeomRay::getClosest(const MtOBB& obb, MtContact* pC
 }
 
 bool MtGeomRay::getClosest(const MtPlane& plane, MtContact* pContact) const {
-    // Approximate from the ELF
     f32 t;
     bool t0 = MtCollision::closest(mRay, plane, &t, static_cast<MtContact*>(nullptr));
     if (pContact != nullptr) {
@@ -347,7 +344,7 @@ bool MtGeomRay::getClosest(const MtPlaneXZ& planeXZ, MtContact* pContact) const 
     return false;
 }
 
-__attribute__((weak)) bool MtGeomRay::getClosest(const MtTriangle& tri, MtContact* pContact) const {
+bool MtGeomRay::getClosest(const MtTriangle& tri, MtContact* pContact) const {
     f32 t;
     bool ret = MtCollision::closest(tri, mRay, static_cast<MtContact*>(nullptr), &t);
     if (pContact != nullptr) {
@@ -399,9 +396,8 @@ inline MtGeomRay::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 
 
 MtGeomRay::MyDTI MtGeomRay::DTI("MtGeomRay", &::MtGeometry::DTI, 48ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* MtGeomRay::MyDTI::newInstance() const {
-    DDON_STUB("MtGeomRay::MyDTI::newInstance")
-    return nullptr;
+MtObject* MtGeomRay::MyDTI::newInstance() const {
+    return new (16) MtGeomRay;
 }
 
 const MtDTI& MtGeomRayY::getDTI() const {
@@ -434,7 +430,7 @@ void MtGeomRayY::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "dir", &mRayY.dir, 0u, 0u);
 }
 
-__attribute__((weak)) void MtGeomRayY::copy(const MtGeometry& input) {
+void MtGeomRayY::copy(const MtGeometry& input) {
     mRayY = static_cast<const MtGeomRayY&>(input).mRayY;
 }
 
@@ -463,7 +459,6 @@ bool MtGeomRayY::isIntersect(const MtCapsule& capsule) const {
 }
 
 bool MtGeomRayY::isIntersect(const MtAABB& aabb) const {
-    // Approximate from the ELF
     if (aabb.minpos.x > mRayY.from.x) {
         return false;
     } else {
@@ -528,9 +523,8 @@ bool MtGeomRayY::isFind(const MtOBB& obb, const MtVector3& v, MtContact* pContac
     return MtCollision::find(mRayY, obb, static_cast<f32*>(nullptr), pContact, static_cast<MtContact*>(nullptr));
 }
 
-__attribute__((weak)) bool MtGeomRayY::isFind(const MtPlane& plane, const MtVector3& v, MtContact* pContact) const {
-    DDON_STUB("MtGeomRayY::isFind")
-    return {};
+bool MtGeomRayY::isFind(const MtPlane& plane, const MtVector3& v, MtContact* pContact) const {
+    return MtCollision::find(mRayY, plane, static_cast<f32*>(nullptr), pContact, static_cast<MtContact*>(nullptr));
 }
 
 bool MtGeomRayY::isFind(const MtPlaneXZ& planeXZ, const MtVector3& v, MtContact* pContact) const {
@@ -545,8 +539,12 @@ inline MtGeomRayY::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32
 
 MtGeomRayY::MyDTI MtGeomRayY::DTI("MtGeomRayY", &::MtGeometry::DTI, 32ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* MtGeomRayY::MyDTI::newInstance() const {
-    DDON_STUB("MtGeomRayY::MyDTI::newInstance")
-    return nullptr;
+MtObject* MtGeomRayY::MyDTI::newInstance() const {
+    return new (16) MtGeomRayY;
+}
+
+inline void* MtGeomRayY::operator new(size_t sz, u32 align) {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::MtGeomRayY::DTI)->memAlloc(sz, align, ::MtGeomRayY::DTI.::MtDTI::getID());
 }
 

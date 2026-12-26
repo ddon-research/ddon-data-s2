@@ -5,6 +5,7 @@
 
 // Dependencies
 #include "../../MT/MtDTI.h"
+#include "../../generated/shared/nFlag.h"
 #include "uGUIBase.h"
 
 // Forward declarations
@@ -16,14 +17,24 @@ class cGUIObjMessage;
 class rGUI;
 
 // Declarations
+struct HintParam;
 class uGUIExHint;
 
 // Type aliases from DWARF
+using CheckHintTimingFunc = bool(*)();
 using MT_CHAR = char;
 using MT_CTSTR = const MT_CHAR*;
 using _Sizet = long unsigned int;
 using size_t = _Sizet;
 using u32 = unsigned int;
+
+struct HintParam
+{
+public:
+    nFlag::SYSTEM_FIX_FLAG mSystemFixFlag;  // offset: 0x0
+    u32 mMsgId;  // offset: 0x4
+    CheckHintTimingFunc mCheckFunc;  // offset: 0x8
+};
 
 class uGUIExHint : public uGUIBase
 {
@@ -87,6 +98,16 @@ inline void uGUIExHint::erase() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline void* uGUIExHint::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIExHint::DTI)->memAlloc(sz, align, ::uGUIExHint::DTI.::MtDTI::getID());
+}
+
+inline uGUIExHint::uGUIExHint() : uGUIBase(0, false), mpGUIRes(nullptr), mpINST_msg_hint(nullptr), mpOBJ_msg_hint_m_hint(nullptr), mMsgId(4), mRequestMsgId(4) {
+    mBaseF |= 32u;
+    mEndType = 0;
+    setArcTag(rArchiveListArray::convTagId("uGUIExHint"), 0, false);
+}
 
 inline void uGUIExHint::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIExHint::DTI)->memFree(p_addr);

@@ -115,8 +115,7 @@ inline cQuestPhaseState002::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 
 cQuestPhaseState002::MyDTI cQuestPhaseState002::DTI("cQuestPhaseState002", &::cQuestPhaseState::DTI, 320ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cQuestPhaseState002::MyDTI::newInstance() const {
-    DDON_STUB("cQuestPhaseState002::MyDTI::newInstance")
-    return nullptr;
+MtObject* cQuestPhaseState002::MyDTI::newInstance() const {
+    return new (16u) cQuestPhaseState002;
 }
 

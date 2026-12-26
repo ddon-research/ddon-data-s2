@@ -75,6 +75,7 @@ public:
 public:
     class cMarkerTask : public MtObject
     {
+        friend class cQuestMarkerManager;
     public:
         class MyDTI;
     public:
@@ -200,6 +201,7 @@ public:
 public:
     class cMarkerData : public MtObject
     {
+        friend class cQuestMarkerManager;
     public:
         class MyDTI;
     public:
@@ -468,6 +470,10 @@ inline u32 cQuestMarkerManager::cMarkerTask::getProcessNo() const {
     return this->mProcessNo;
 }
 
+inline u32 cQuestMarkerManager::cMarkerTask::getStageNo() const {
+    return this->mStageNo;
+}
+
 inline u32 cQuestMarkerManager::cMarkerTask::getGroupNo() const {
     return this->mGroupNo;
 }
@@ -486,6 +492,10 @@ inline cQuestMarkerManager::cQuestSetMarkerInfoBase::cQuestSetMarkerInfoBase() {
 
 inline void* cQuestMarkerManager::cMarkerData::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline const cQuestMarkerManager::cMarkerTask* cQuestMarkerManager::cMarkerData::getTask() const {
+    return this->mpParent;
 }
 
 inline cQuestMarkerManager::cMarkerData::cMarkerData() {
@@ -517,6 +527,131 @@ inline cQuestMarkerManager::cQuestSetMarkerInfoFieldArea::cQuestSetMarkerInfoFie
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "sQuestManagerExt.h"
+
+inline void cQuestMarkerManager::calcPriority() {
+    const u32 taskNum = mMarkerTask.length();
+    for (u32 i = 0; i < taskNum; i++) {
+        if (mMarkerTask[i] != nullptr) {
+            mMarkerTask[i]->move();
+        }
+    }
+}
+
+inline cQuestMarkerManager::cQuestSetMarkerInfoBase* cQuestMarkerManager::getMarkerInfoForQuest(cQuestMarkerManager::DATA_TYPE dataType, nQuest::QUEST_ID questId) const {
+    const u32 markerNum = mQuestListMarker[dataType].length();
+    for (u32 i = 0; i < markerNum; i++) {
+        cQuestSetMarkerInfoBase* pMarkerInfo = mQuestListMarker[dataType][i];
+        if (pMarkerInfo == nullptr) {
+            continue;
+        }
+        if (pMarkerInfo->getQuestId() != questId) {
+            continue;
+        }
+        return pMarkerInfo;
+    }
+    return nullptr;
+}
+
+inline bool cQuestMarkerManager::isModifiedPriority() const {
+    return mIsModifiedPriority;
+}
+
+inline void cQuestMarkerManager::modifyPriority() {
+    mIsModifiedPriority = true;
+}
+
+inline void cQuestMarkerManager::sortMarkerDataList() {
+    extern bool sortMarkerData(const cQuestMarkerManager::cMarkerData*, const cQuestMarkerManager::cMarkerData*, u32);
+    if (isModifiedPriority()) {
+        for (u32 i = 0; i < 2; i++) {
+            mMarkerData[i].sort(sortMarkerData, 0);
+        }
+        mIsModifiedPriority = false;
+    }
+}
+
+inline cQuestMarkerManager::DATA_TYPE cQuestMarkerManager::cMarkerData::getDataType() const {
+    return static_cast<cQuestMarkerManager::DATA_TYPE>(mDataType);
+}
+
+inline cQuestMarkerManager::cMarkerTask::cMarkerTask() : mPos(MtVector3::Zero), mQuestId(nQuest::INVALID_QUEST_ID), mScheduleId(nQuest::INVALID_SCHEDULE_ID), mProcessNo(0u), mStageNo(0u), mGroupNo(0u), mSetNo(0u), mUniqueId(0u), mQuestType(nQuest::QUEST_TYPE_MANAGER_NUM), mPriority(0u), mMapGroupNo(-1), mTargetType(nQuest::MARKER_DISP_TYPE_INVALID_VALUE) {
+}
+
+inline cQuestMarkerManager::cMarkerTask::cMarkerTask(nQuest::QUEST_TYPE questType, nQuest::SCHEDULE_ID scheduleId) : mPos(MtVector3::Zero), mQuestId(sQuestManagerExt::getInstance()->getQuestId(scheduleId)), mScheduleId(scheduleId), mProcessNo(0), mStageNo(0), mGroupNo(0), mSetNo(0), mUniqueId(0), mQuestType(questType), mPriority(0), mMapGroupNo(-1), mTargetType(21) {
+}
+
+inline u32 cQuestMarkerManager::cMarkerTask::calcPriority() const {
+    return nQuest::getQuestDispPriority(getScheduleId());
+}
+
+inline cQuestMarkerManager* cQuestMarkerManager::cMarkerTask::getManager() {
+    return cMarkerTask::mpParent;
+}
+
+inline nQuest::SCHEDULE_ID cQuestMarkerManager::cMarkerTask::getScheduleId() const {
+    return mScheduleId;
+}
+
+inline nQuest::MARKER_DISP_TYPE cQuestMarkerManager::cMarkerTask::getTargetType() const {
+    return static_cast<nQuest::MARKER_DISP_TYPE>(mTargetType);
+}
+
+inline u32 cQuestMarkerManager::cMarkerTask::getUniqueId() const {
+    // unproven
+    return mUniqueId;
+}
+
+inline void cQuestMarkerManager::cMarkerTask::move() {
+    const u32 prio = calcPriority();
+    if (prio != mPriority) {
+        getManager()->modifyPriority();
+        mPriority = prio;
+    }
+}
+
+inline void* cQuestMarkerManager::cMarkerTask::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cQuestMarkerManager::cMarkerTask::DTI)->memAlloc(sz, align, ::cQuestMarkerManager::cMarkerTask::DTI.getID());
+}
+
+inline cQuestMarkerManager::cMarkerTask& cQuestMarkerManager::cMarkerTask::setGroupNo(u32 groupNo) {
+    mGroupNo = groupNo;
+    return *this;
+}
+
+inline cQuestMarkerManager::cMarkerTask& cQuestMarkerManager::cMarkerTask::setPos(const MtVector3& pos) {
+    mPos = pos;
+    return *this;
+}
+
+inline cQuestMarkerManager::cMarkerTask& cQuestMarkerManager::cMarkerTask::setProcessNo(u32 processNo) {
+    mProcessNo = processNo;
+    return *this;
+}
+
+inline cQuestMarkerManager::cMarkerTask& cQuestMarkerManager::cMarkerTask::setSetNo(u32 setNo) {
+    mSetNo = setNo;
+    return *this;
+}
+
+inline cQuestMarkerManager::cMarkerTask& cQuestMarkerManager::cMarkerTask::setStageNo(u32 stageNo) {
+    mStageNo = stageNo;
+    return *this;
+}
+
+inline cQuestMarkerManager::cMarkerTask& cQuestMarkerManager::cMarkerTask::setTargetType(nQuest::MARKER_DISP_TYPE targetType) {
+    mTargetType = static_cast<u8>(targetType);
+    return *this;
+}
+
+inline cQuestMarkerManager::cMarkerTask& cQuestMarkerManager::cMarkerTask::setUniqueId(u32 uniqueId) {
+    mUniqueId = uniqueId;
+    return *this;
+}
+
+inline nQuest::QUEST_ID cQuestMarkerManager::cQuestSetMarkerInfoBase::getQuestId() const {
+    return mQuestId;
+}
 
 inline MtAllocator* cQuestMarkerManager::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cQuestMarkerManager::DTI);

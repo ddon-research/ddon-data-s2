@@ -18,7 +18,7 @@ void* CDataDLCLineupBought::operator new(size_t sz, u32 align) {
     return CDataDLCLineupBought::getAllocator()->memAlloc(sz, align, CDataDLCLineupBought::DTI.getID());
 }
 
-__attribute__((weak)) void CDataDLCLineupBought::operator delete(void* p_addr) {
+void CDataDLCLineupBought::operator delete(void* p_addr) {
     CDataDLCLineupBought::getAllocator()->memFree(p_addr);
 }
 
@@ -27,7 +27,6 @@ inline CDataDLCLineupBought::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t
 CDataDLCLineupBought::MyDTI CDataDLCLineupBought::DTI("CDataDLCLineupBought", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
 
 MtObject* CDataDLCLineupBought::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) CDataDLCLineupBought;
 }
 
@@ -39,7 +38,7 @@ void* CDataDLCLineupHistory::operator new(size_t sz, u32 align) {
     return CDataDLCLineupHistory::getAllocator()->memAlloc(sz, align, CDataDLCLineupHistory::DTI.getID());
 }
 
-__attribute__((weak)) void CDataDLCLineupHistory::operator delete(void* p_addr) {
+void CDataDLCLineupHistory::operator delete(void* p_addr) {
     CDataDLCLineupHistory::getAllocator()->memFree(p_addr);
 }
 
@@ -48,7 +47,6 @@ inline CDataDLCLineupHistory::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_
 CDataDLCLineupHistory::MyDTI CDataDLCLineupHistory::DTI("CDataDLCLineupHistory", &::CPacketDataBase::DTI, 40ul, 0u, 0u);
 
 MtObject* CDataDLCLineupHistory::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) CDataDLCLineupHistory;
 }
 

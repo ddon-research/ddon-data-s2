@@ -18,6 +18,9 @@ class MtDTI;
 class MtObject;
 class MtStream;
 class MtVector3;
+class cHmMagicChantCustomNextChant;
+class cJob06BlizzardArrowBegin;
+class cJob06MeteorFallBegin;
 class rEffect2D;
 class rEffectList;
 
@@ -36,6 +39,9 @@ using u32 = unsigned int;
 
 class rEffectProvider : public cResource
 {
+    friend class cHmMagicChantCustomNextChant;
+    friend class cJob06BlizzardArrowBegin;
+    friend class cJob06MeteorFallBegin;
 public:
     enum EFC_SET_TYPE
     {
@@ -938,6 +944,10 @@ inline rEffectProvider::EffectEventParam::EffectEventParam() {
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../XFramework/rEffect2D.h"
 #include "../../XFramework/sResource.h"
+
+inline rEffectProvider::INFO_EFFECT* rEffectProvider::getEffectInfo() {
+    return &mInfo.mEffectInfo;
+}
 
 inline rEffectProvider::EffectElement::EffectElement() {
     for (u32 i = 0; i < EFC_LIST_MAX; i++) {

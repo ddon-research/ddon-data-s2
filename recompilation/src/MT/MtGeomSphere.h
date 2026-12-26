@@ -157,6 +157,13 @@ inline void* MtGeomSphere::operator new(size_t sz, void* p_addr) {
 #include "MtAllocator.h"
 #include "MtMemoryAllocator.h"
 
+inline MtGeomSphere::MtGeomSphere() : MtGeomConvex(TYPE_SPHERE) {
+}
+
+inline MtGeomSphere::MtGeomSphere(const MtSphere& sphere) : MtGeomConvex(TYPE_SPHERE), mSphere(sphere) {
+    // unproven
+}
+
 inline void MtGeomSphere::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::MtGeomSphere::DTI)->memFree(p_addr);
 }

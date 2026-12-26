@@ -167,6 +167,31 @@ inline rSoundRequest* rSoundPhysicsJoint::cSoundJointRequestData::getSoundReques
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline MtTypedArray<rSoundPhysicsJoint::cSoundJointRequestData>& rSoundPhysicsJoint::getSoundJointDataArray() {
+    // unproven
+    return mSoundJointDataArray;
+}
+
+inline u32 rSoundPhysicsJoint::cSoundJointRequestData::getJointNo() const {
+    // unproven
+    return mData.JointNo;
+}
+
+inline u32 rSoundPhysicsJoint::cSoundJointRequestData::getReqNo() const {
+    // unproven
+    return mData.ReqNo;
+}
+
+inline s32 rSoundPhysicsJoint::cSoundJointRequestData::getSoundJointNo() const {
+    // unproven
+    return mData.SoundJointNo;
+}
+
+inline f32 rSoundPhysicsJoint::cSoundJointRequestData::getSpeed() const {
+    // unproven
+    return mData.Speed;
+}
+
 inline void rSoundPhysicsJoint::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::rSoundPhysicsJoint::DTI)->memFree(p_addr);
 }

@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uEffect2DExt.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtColor.h"
@@ -15,6 +16,9 @@
 #include "cZoneListenerEffect.h"
 #include "cZoneListenerMulti.h"
 #include "cpWorkRate.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/sCamera.h"
 #include "sCameraExt.h"
 #include "../../XFramework/sEffect.h"
@@ -41,8 +45,24 @@ void* uEffect2DExt::operator new(size_t sz, u32 align) {
 }
 
 uEffect2DExt::uEffect2DExt() {
-    DDON_STUB("uEffect2DExt::uEffect2DExt")
-    /* stub */
+    mpNext = nullptr;
+    mUniqueID = 0xffffffffffffffff;
+    mpGroupNext = nullptr;
+    mGroupID = 0xffffffffffffffff;
+    mpHandle = nullptr;
+    mGroupNo = 0;
+    mpParentActor = nullptr;
+    mHitStopMode = false;
+    mWorkRateMode = false;
+    mCustomWorkRateType = 2;
+    mUnitEndType = 1;
+    mDeltaTimeCoefEx = 1.0f;
+    mColorUpdate = false;
+    mColorUpdateTimer = 0.0f;
+    mColorUpdateTime = 30.0f;
+    mZoneUpdateFlag = false;
+    mCameraEventOff = 0;
+    mCreateCost = 0;
 }
 
 uEffect2DExt::~uEffect2DExt() {
@@ -64,7 +84,6 @@ void uEffect2DExt::setup() {
 }
 
 void uEffect2DExt::move() {
-    // Approximate from the ELF
     if (mpParentActor != nullptr) {
         if (!mpParentActor->isEnable()) {
             mpParentActor = nullptr;
@@ -92,11 +111,10 @@ void uEffect2DExt::move() {
     this->uEffect2D::move();
 }
 
-__attribute__((weak)) void uEffect2DExt::sync() {
+void uEffect2DExt::sync() {
 }
 
 void uEffect2DExt::moveAfter() {
-    // Approximate from the ELF
     if (mZoneUpdateFlag) {
         buildCorrectColorFromZone();
         mZoneUpdateFlag = false;
@@ -194,17 +212,53 @@ __attribute__((weak)) void uEffect2DExt::storeColorParamFromZone(u32 no, const M
     /* stub */
 }
 
-__attribute__((weak)) void uEffect2DExt::updateCorrectColorParam(u32 no) {
-    DDON_STUB("uEffect2DExt::updateCorrectColorParam")
-    /* stub */
+void uEffect2DExt::updateCorrectColorParam(u32 no) {
+    CORRECT_COLOR_PARAM::ZONE_PARAM* pZoneParam = &mCorrectColorParam.mpZoneParam[no];
+    if (pZoneParam != nullptr && pZoneParam->mFlag != 0) {
+        u32 type = pZoneParam->mCorrectType;
+        if (pZoneParam->mUseSkyColor != 0) {
+            MtColor zcolor = sWeatherManager::getInstance()->getEffectColor(type);
+            f32 zintensity = sWeatherManager::getInstance()->getEffectIntensity(type);
+            f32 zcolorBlend = sWeatherManager::getInstance()->getEffectColorBlend(type);
+            f32 zintensityBlend = sWeatherManager::getInstance()->getEffectIntensityBlend(type);
+            pZoneParam->mColorBlend = static_cast<u32>(zcolorBlend * 256.0f);
+            pZoneParam->mIntensityBlend = static_cast<u32>(zintensityBlend * 256.0f);
+            pZoneParam->mColorR = zcolor.r * pZoneParam->mColorBlend;
+            pZoneParam->mColorG = zcolor.g * pZoneParam->mColorBlend;
+            pZoneParam->mColorB = zcolor.b * pZoneParam->mColorBlend;
+            pZoneParam->mColorA = static_cast<u32>(zcolor.a * 256.0f) / 255;
+            pZoneParam->mIntensity = static_cast<u32>(zintensity * 256.0f) * pZoneParam->mIntensityBlend;
+        }
+    }
 }
 
 inline uEffect2DExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uEffect2DExt::MyDTI uEffect2DExt::DTI("uEffect2DExt", &::uEffect2D::DTI, 560ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uEffect2DExt::MyDTI::newInstance() const {
-    DDON_STUB("uEffect2DExt::MyDTI::newInstance")
-    return nullptr;
+MtObject* uEffect2DExt::MyDTI::newInstance() const {
+    return new (16u) uEffect2DExt;
+}
+
+const MtDTI& uEffect2DExtNoPause::getDTI() const {
+    return uEffect2DExtNoPause::DTI;
+}
+
+uEffect2DExtNoPause::~uEffect2DExtNoPause() {
+}
+
+void uEffect2DExtNoPause::setup() {
+    this->uEffect2D::setup();
+    if ((mUnitGroup & 0x100008000000000ul) == 0) {
+        sUnit::getInstance()->setUnitGroupBit(static_cast<cUnit*>(this), getUnitGroup() | (sUnitExt::GPT_EFFECT_NOPAUSE));
+    }
+}
+
+inline uEffect2DExtNoPause::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uEffect2DExtNoPause::MyDTI uEffect2DExtNoPause::DTI("uEffect2DExtNoPause", &::uEffect2DExt::DTI, 560ul, 0u, 0u);
+
+MtObject* uEffect2DExtNoPause::MyDTI::newInstance() const {
+    return new (16u) uEffect2DExtNoPause;
 }
 

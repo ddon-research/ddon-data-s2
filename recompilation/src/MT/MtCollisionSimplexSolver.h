@@ -69,3 +69,22 @@ namespace MtCollisionUtil {
         static const u32 MAX_VERTEX = 6;
     };
 }  // namespace MtCollisionUtil
+
+inline MtCollisionUtil::MtSimplexSolver::MtSimplexSolver(f32 AddVertexEpsilon) {
+    mAddVertexEpsilon = AddVertexEpsilon;
+    mValidClosest = false;
+    init();
+}
+
+inline void MtCollisionUtil::MtSimplexSolver::init() {
+    // unproven
+    mSimplexType = TYPE_ID_NONE;
+    mUpdate = true;
+    mVec = MtVector3::Zero;
+    mLastVec = MtVector3::Max;
+    __builtin_prefetch(&mSimplexVec[0]);
+}
+
+inline MtCollisionUtil::MtSimplexSolver::~MtSimplexSolver() {
+    // unproven
+}

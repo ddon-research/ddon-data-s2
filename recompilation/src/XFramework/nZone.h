@@ -14,6 +14,7 @@
 #include <string.h>
 
 // Forward declarations
+class AreaHitShape;
 class MtAABB;
 class MtAllocator;
 class MtArray;
@@ -38,7 +39,9 @@ class cSoundGeneratorListener;
 class cSoundTriggerListener;
 class cZoneContents;
 class cZoneLayout;
+class cZoneListenerEffectEFL;
 namespace nCollisionUtil { struct LoadBuffer; }
+class uSoundGenerator;
 class uSoundTrigger;
 
 // Declarations
@@ -240,6 +243,7 @@ namespace nZone {
 namespace nZone {
     class ShapeInfoCone : public nZone::ShapeInfoBase
     {
+        friend class ::AreaHitShape;
     public:
         class MyDTI;
     public:
@@ -312,6 +316,7 @@ namespace nZone {
 namespace nZone {
     class ShapeInfoCylinder : public nZone::ShapeInfoBase
     {
+        friend class ::AreaHitShape;
     public:
         class MyDTI;
     public:
@@ -493,6 +498,7 @@ namespace nZone {
 namespace nZone {
     class ShapeInfoOBB : public nZone::ShapeInfoBase
     {
+        friend class ::AreaHitShape;
     public:
         class MyDTI;
     public:
@@ -818,6 +824,8 @@ namespace nZone {
     public:
         class cContentsList : public ::MtObject
         {
+            friend class nZone::cContentsPool;
+            friend class nZone::cLayoutElement;
         public:
             class MyDTI;
         public:
@@ -921,7 +929,10 @@ namespace nZone {
     {
         friend class ::cSoundGeneratorListener;
         friend class ::cSoundTriggerListener;
+        friend class ::cZoneLayout;
+        friend class ::cZoneListenerEffectEFL;
         friend nZone::ShapeInfoBase* nSoundZone::getShapeFromZoneLayout(cZoneLayout* pZone, u32 index);
+        friend class ::uSoundGenerator;
         friend class ::uSoundTrigger;
     public:
         class MyDTI;
@@ -1052,6 +1063,7 @@ namespace nZone {
 namespace nZone {
     class ShapeInfoAABB : public nZone::ShapeInfoBase
     {
+        friend class ::AreaHitShape;
     public:
         class MyDTI;
     public:
@@ -1407,6 +1419,103 @@ inline u32 nZone::cLayoutElement::getUniqueID() const {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+#include "cZoneContents.h"
+
+template <typename CONTENTS_TYPE>
+CONTENTS_TYPE* nZone::cLayoutElement::getContentsOf(u32 index) const {
+    if (index >= getContentsNum()) {
+        return nullptr;
+    }
+    nZone::cContentsPool::cContentsList* pContentsList = getContentsList();
+    if (pContentsList == nullptr) {
+        return nullptr;
+    }
+    cZoneContents* t0 = pContentsList->getZoneContents(index);
+    if (t0 == nullptr) {
+        return nullptr;
+    }
+    const MtDTI* pTargetContentsDTI = pContentsList->getZoneContentsDTI(index);
+    if (pTargetContentsDTI->getID() == CONTENTS_TYPE::DTI.getID()) {
+        return static_cast<CONTENTS_TYPE*>(t0);
+    }
+    return nullptr;
+}
+
+inline bool nZone::ShapeInfoArea::isInnerXZ_Private(const MtVector3& pos) const {
+    const auto intersect2D = [](const MtVector2& pos2D, const MtVector2* v) -> bool {
+        const MtVector2 edge0 = v[1] - v[0], edge1 = v[2] - v[1], edge2 = v[0] - v[2];
+        const MtVector2 diff0 = pos2D - v[0], diff1 = pos2D - v[1], diff2 = pos2D - v[2];
+        const f32 cross0 = edge0.y * diff0.x - edge0.x * diff0.y;
+        const f32 cross1 = edge1.y * diff1.x - edge1.x * diff1.y;
+        const f32 cross2 = edge2.y * diff2.x - edge2.x * diff2.y;
+        if (0.0f > cross0 || 0.0f > cross1 || 0.0f > cross2) {
+            return false;
+        }
+        return true;
+    };
+    const MtTriangle tri0 = getBottomTriangle_Private(0);
+    const MtVector2 pos0(pos.x, pos.z);
+    const MtVector2 tri2D0[3] = {MtVector2(tri0.p0.x, tri0.p0.z), MtVector2(tri0.p1.x, tri0.p1.z), MtVector2(tri0.p2.x, tri0.p2.z)};
+    if (intersect2D(pos0, tri2D0)) {
+        return true;
+    }
+    const MtTriangle tri1 = getBottomTriangle_Private(1);
+    const MtVector2 pos1(pos.x, pos.z);
+    const MtVector2 tri2D1[3] = {MtVector2(tri1.p0.x, tri1.p0.z), MtVector2(tri1.p1.x, tri1.p1.z), MtVector2(tri1.p2.x, tri1.p2.z)};
+    return intersect2D(pos1, tri2D1);
+}
+
+inline const MtVector3& nZone::ShapeInfoPanel::getVertex(u32 index) const {
+    return mVertex[index];
+}
+
+inline nZone::cContentsPool::cContentsList* nZone::cContentsPool::getContentsList(u32 GroupIndex) const {
+    // unproven
+    return static_cast<cContentsList*>(mContentsListArray.mpArray[GroupIndex]);
+}
+
+inline u32 nZone::cContentsPool::getContentsListNum() const {
+    return mContentsListArray.mLength;
+}
+
+inline u32 nZone::cContentsPool::cContentsList::getRunCounter(u32 ThreadIndex) const {
+    // unproven
+    return mRunCounter[ThreadIndex];
+}
+
+inline cZoneContents* nZone::cContentsPool::cContentsList::getZoneContents(u32 index) {
+    return static_cast<cZoneContents*>(mZoneContentsArray.at(index));
+}
+
+inline const MtDTI* nZone::cContentsPool::cContentsList::getZoneContentsDTI(u32 index) const {
+    return &mZoneContentsArray.at(index)->getDTI();
+}
+
+inline void nZone::cContentsPool::cContentsList::updateRunCounter(u32 counter, u32 ThreadIndex) {
+    // unproven
+    mRunCounter[ThreadIndex] = counter;
+}
+
+inline u32 nZone::cLayoutElement::getContentsSize() const {
+    return getContentsNum();
+}
+
+inline s32 nZone::cLayoutElement::getGroupID() const {
+    return mGroupID;
+}
+
+inline u32 nZone::cLayoutElement::getLayoutGroupIndex() const {
+    return mLayoutGroupIndex;
+}
+
+inline nZone::cContentsPool::cContentsList* nZone::cLayoutElement::getUseContentsList() const {
+    // unproven
+    return mpContentsPool->getContentsList(mContentsPoolID);
+}
+
+inline bool nZone::cLayoutElement::isDynamic() const {
+    return mIsDynamic;
+}
 
 inline void nZone::ShapeInfoAABB::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nZone::ShapeInfoAABB::DTI)->memFree(p_addr);
@@ -1462,6 +1571,10 @@ inline void nZone::cContentsPool::operator delete(void* p_addr) {
 
 inline void nZone::cContentsPool::cContentsList::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nZone::cContentsPool::cContentsList::DTI)->memFree(p_addr);
+}
+
+inline void* nZone::cLayoutElement::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nZone::cLayoutElement::DTI)->memAlloc(sz, align, ::nZone::cLayoutElement::DTI.::MtDTI::mID);
 }
 
 inline void nZone::cLayoutElement::operator delete(void* p_addr) {

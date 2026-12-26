@@ -19,55 +19,143 @@ __attribute__((weak)) MtCharset::eEncodingType MtCharset::estimateCharEncoding(c
     return {};
 }
 
-__attribute__((weak)) bool MtCharset::isAsciiString(MT_CTSTR pString, s32 nLength) {
-    DDON_STUB("MtCharset::isAsciiString")
-    return {};
+bool MtCharset::isAsciiString(MT_CTSTR pString, s32 nLength) {
+    bool isConsistOfAscii = true;
+    const u8* pCheck = reinterpret_cast<const u8*>(pString);
+    const u8* pTail = pCheck + (nLength < 0 ? strlen(pString) : nLength);
+    while (pCheck != pTail && *pCheck != 0) {
+        if ((*pCheck & 0x80) != 0) {
+            isConsistOfAscii = false;
+            break;
+        }
+        ++pCheck;
+    }
+    return isConsistOfAscii;
 }
 
 u32 MtCharset::getCharLengthUTF8(const u8 c) {
-    // Approximate from the ELF
-    if ((c & 224) != 192) {
-        if ((c & 240) != 224) {
-            if ((c & 248) != 240) {
-                if ((c & 252) != 248) {
-                    return static_cast<u32>(((c & 254) == 252) ? 6ul : ((static_cast<unsigned long>(c) >> 7) ^ 1ul));
-                } else {
-                    return 5;
-                }
-            } else {
-                return 4;
-            }
-        } else {
-            return 3;
-        }
-    } else {
-        return 2;
+    u32 nLegnth = 0;
+    if (c <= 0x7f) {
+        nLegnth = 1;
     }
+    if (0xc0 <= c && c <= 0xdf) {
+        nLegnth = 2;
+    } else if (0xe0 <= c && c <= 0xef) {
+        nLegnth = 3;
+    } else if (0xf0 <= c && c <= 0xf7) {
+        nLegnth = 4;
+    } else if (0xf8 <= c && c <= 0xfb) {
+        nLegnth = 5;
+    } else if (0xfc <= c && c <= 0xfd) {
+        nLegnth = 6;
+    }
+    return nLegnth;
 }
 
-__attribute__((weak)) u32 MtCharset::getCharLengthSJIS(const u8 c, const u8 c2, MtCharset::eElementType* pType) {
-    DDON_STUB("MtCharset::getCharLengthSJIS")
-    return {};
+u32 MtCharset::getCharLengthSJIS(const u8 c, const u8 c2, MtCharset::eElementType* pType) {
+    u32 nLegnth = 0;
+    eElementType type = TYPE_UNKNOWN;
+    if (c <= 0x7f) {
+        nLegnth = 1;
+        type = TYPE_ASCII;
+    } else if (0x81 <= c && c <= 0x9f && ((0x40 <= c2 && c2 <= 0x7e) || (0x80 <= c2 && c2 <= 0xfc))) {
+        nLegnth = 2;
+        type = TYPE_KANJI;
+    } else if (0xa1 <= c && c <= 0xdf) {
+        nLegnth = 1;
+        type = TYPE_KANA;
+    } else if (0xe0 <= c && c <= 0xef && ((0x40 <= c2 && c2 <= 0x7e) || (0x80 <= c2 && c2 <= 0xfc))) {
+        nLegnth = 2;
+        type = TYPE_KANJI;
+    }
+    if (pType != nullptr) {
+        *pType = type;
+    }
+    return nLegnth;
 }
 
-__attribute__((weak)) u32 MtCharset::lengthUTF8(MT_CTSTR pUtf8Str, s32 nUtf8Len) {
-    DDON_STUB("MtCharset::lengthUTF8")
-    return {};
+u32 MtCharset::lengthUTF8(MT_CTSTR pUtf8Str, s32 nUtf8Len) {
+    if (nUtf8Len == -1) {
+        nUtf8Len = strlen(pUtf8Str);
+    }
+    u32 count = 0;
+    s32 pos = 0;
+    const u8* ptr = reinterpret_cast<const u8*>(pUtf8Str);
+    while (pos < nUtf8Len) {
+        if ((ptr[pos] & 0x80) == 0) {
+            pos += 1;
+        } else if ((ptr[pos] & 0xe0) == 0xc0) {
+            pos += 2;
+        } else if ((ptr[pos] & 0xf0) == 0xe0) {
+            pos += 3;
+        } else if ((ptr[pos] & 0xf8) == 0xf0) {
+            pos += 4;
+        } else if ((ptr[pos] & 0xfc) == 0xf8) {
+            pos += 5;
+        } else if ((ptr[pos] & 0xfe) == 0xfc) {
+            pos += 6;
+        } else {
+            return 0;
+        }
+        ++count;
+    }
+    return count;
 }
 
-__attribute__((weak)) u32 MtCharset::getCharUTF8(MT_STR pChar, MT_CTSTR pUtf8Str, u32 index) {
-    DDON_STUB("MtCharset::getCharUTF8")
-    return {};
+u32 MtCharset::getCharUTF8(MT_STR pChar, MT_CTSTR pUtf8Str, u32 index) {
+    u32 count = 0;
+    u32 add = 0;
+    u32 length = strlen(pUtf8Str);
+    const u8* ptr = reinterpret_cast<const u8*>(pUtf8Str);
+    for (u32 pos = 0; pos < length; pos += add) {
+        if ((ptr[pos] & 0x80) == 0) {
+            add = 1;
+        } else if ((ptr[pos] & 0xe0) == 0xc0) {
+            add = 2;
+        } else if ((ptr[pos] & 0xf0) == 0xe0) {
+            add = 3;
+        } else if ((ptr[pos] & 0xf8) == 0xf0) {
+            add = 4;
+        } else if ((ptr[pos] & 0xfc) == 0xf8) {
+            add = 5;
+        } else if ((ptr[pos] & 0xfe) == 0xfc) {
+            add = 6;
+        } else {
+            return 0;
+        }
+        if (count == index) {
+            for (u32 i = 0; i < add; ++i) {
+                pChar[i] = ptr[pos + i];
+            }
+            break;
+        }
+        ++count;
+    }
+    return add;
 }
 
-__attribute__((weak)) u32 MtCharset::getUnicodeUTF8(MT_CTSTR pUtf8Str) {
-    DDON_STUB("MtCharset::getUnicodeUTF8")
-    return {};
+u32 MtCharset::getUnicodeUTF8(MT_CTSTR pUtf8Str) {
+    const u8* ptr = reinterpret_cast<const u8*>(pUtf8Str);
+    if ((ptr[0] & 0x80) == 0) {
+        return ptr[0];
+    }
+    u32 ret = 0;
+    if ((ptr[0] & 0xe0) == 0xc0) {
+        ret = ((ptr[0] & 0x1f) << 6) | (ptr[1] & 0x3f);
+    } else if ((ptr[0] & 0xf0) == 0xe0) {
+        ret = ((ptr[0] & 0x0f) << 12) | ((ptr[1] & 0x3f) << 6) | (ptr[2] & 0x3f);
+    } else if ((ptr[0] & 0xf8) == 0xf0) {
+        ret = ((ptr[0] & 0x07) << 18) | ((ptr[1] & 0x3f) << 12) | ((ptr[2] & 0x3f) << 6) | (ptr[3] & 0x3f);
+    } else if ((ptr[0] & 0xfc) == 0xf8) {
+        ret = ((ptr[0] & 0x03) << 24) | ((ptr[1] & 0x3f) << 18) | ((ptr[2] & 0x3f) << 12) | ((ptr[3] & 0x3f) << 6) | (ptr[4] & 0x3f);
+    } else if ((ptr[0] & 0xfe) == 0xfc) {
+        ret = ((ptr[0] & 0x01) << 30) | ((ptr[1] & 0x3f) << 24) | ((ptr[2] & 0x3f) << 18) | ((ptr[3] & 0x3f) << 12) | ((ptr[4] & 0x3f) << 6) | (ptr[5] & 0x3f);
+    }
+    return ret;
 }
 
-__attribute__((weak)) u32 MtCharset::convertUTF16toUTF8(const void* pUtf16Str, s32 nUtf16Len, void* pUtf8Buffer, s32 nUtf8Len, bool isBEIfNonBOM) {
-    DDON_STUB("MtCharset::convertUTF16toUTF8")
-    return {};
+u32 MtCharset::convertUTF16toUTF8(const void* pUtf16Str, s32 nUtf16Len, void* pUtf8Buffer, s32 nUtf8Len, bool isBEIfNonBOM) {
+    return fromUTF16toUTF8(static_cast<const u16*>(pUtf16Str), nUtf16Len, static_cast<u8*>(pUtf8Buffer), nUtf8Len, isBEIfNonBOM);
 }
 
 __attribute__((weak)) u32 MtCharset::fromUTF8toSJIS(const u8* pUTF8, const s32 nUTF8, char* pSJIS, const s32 nSJIS) {
@@ -80,9 +168,80 @@ __attribute__((weak)) u32 MtCharset::fromSJIStoUTF8(const char* pSJIS, const s32
     return {};
 }
 
-__attribute__((weak)) u32 MtCharset::fromUTF16toUTF8(const u16* pUTF16, const s32 nUTF16, u8* pUTF8, const s32 nUTF8, bool isBEIfNonBOM) {
-    DDON_STUB("MtCharset::fromUTF16toUTF8")
-    return {};
+u32 MtCharset::fromUTF16toUTF8(const u16* pUTF16, const s32 nUTF16, u8* pUTF8, const s32 nUTF8, bool isBEIfNonBOM) {
+    if (pUTF8 != nullptr && nUTF8 <= 0) {
+        return -1;
+    }
+    s32 tmpUTF16 = nUTF16;
+    if (nUTF16 < 0) {
+        tmpUTF16 = 0;
+        for (const u16* p = pUTF16; *p != 0; ++p) {
+            ++tmpUTF16;
+        }
+    }
+    s32 tmpUTF8 = pUTF8 != nullptr ? nUTF8 : 0;
+    if (pUTF8 != nullptr) {
+        --tmpUTF8;
+    }
+    bool isBE = *pUTF16 == 0xfffe;
+    bool isLE = *pUTF16 == 0xfeff;
+    const bool hasBOM = isLE || isBE;
+    if (hasBOM) {
+        ++pUTF16;
+        --tmpUTF16;
+    } else {
+        isBE = isBEIfNonBOM;
+    }
+    for (; *pUTF16 != 0 && tmpUTF16 != 0 && (pUTF8 == nullptr || tmpUTF8 != 0); ++pUTF16, --tmpUTF16) {
+        const u16 c = isBE ? static_cast<u16>((*pUTF16 << 8) | (*pUTF16 >> 8)) : *pUTF16;
+        const u32 byte = getCharLengthUTF16(c, nullptr);
+        switch (byte) {
+        case 1:
+            if (pUTF8 != nullptr) {
+                *pUTF8 = c & 0x7f;
+                ++pUTF8;
+                --tmpUTF8;
+            } else {
+                ++tmpUTF8;
+            }
+            break;
+        case 2:
+            if (pUTF8 != nullptr) {
+                pUTF8[0] = 0xc0 | ((c >> 6) & 0x1f);
+                pUTF8[1] = 0x80 | (c & 0x3f);
+                pUTF8 += 2;
+                tmpUTF8 -= 2;
+            } else {
+                tmpUTF8 += 2;
+            }
+            break;
+        case 3:
+            if (pUTF8 != nullptr) {
+                pUTF8[0] = 0xe0 | (c >> 12);
+                pUTF8[1] = 0x80 | ((c >> 6) & 0x3f);
+                pUTF8[2] = 0x80 | (c & 0x3f);
+                pUTF8 += 3;
+                tmpUTF8 -= 3;
+            } else {
+                tmpUTF8 += 3;
+            }
+            break;
+        default:
+            if (pUTF8 != nullptr) {
+                *pUTF8 = ' ';
+                ++pUTF8;
+                --tmpUTF8;
+            } else {
+                ++tmpUTF8;
+            }
+            break;
+        }
+    }
+    if (pUTF8 != nullptr) {
+        *pUTF8 = 0;
+        return nUTF8 - tmpUTF8;
+    }
+    return tmpUTF8 + 1;
 }
 
 MtCharset::cMultiByteSolver::cMultiByteSolver() {
@@ -99,9 +258,38 @@ void MtCharset::cMultiByteSolver::init(MT_CTSTR str) {
     mEncoding = MtCharset::estimateCharEncoding(static_cast<const void*>(str), static_cast<s32>(static_cast<unsigned int>(strlen(str))));
 }
 
-__attribute__((weak)) void MtCharset::cMultiByteSolver::solve(MT_CTSTR str, u32 at, u32 len) {
-    DDON_STUB("MtCharset::cMultiByteSolver::solve")
-    /* stub */
+void MtCharset::cMultiByteSolver::solve(MT_CTSTR str, u32 at, u32 len) {
+    const u8 c = str[at];
+    switch (mEncoding) {
+    case ET_SJIS:
+        if (mLeadByte == 0) {
+            if ((0x80 <= c && c <= 0x9f) || (0xe0 <= c && c <= 0xfc)) {
+                mLeadByte = c;
+                mByteLength = mEndIndex = 2;
+            }
+        }
+        break;
+    case ET_UTF8:
+    case ET_UTF8N:
+        if (mLeadByte == 0) {
+            const u32 size = (0xc0 <= c && c <= 0xdf) ? 2 : (0xe0 <= c && c <= 0xef) ? 3 : (0xf0 <= c && c <= 0xf7) ? 4 : (0xf8 <= c && c <= 0xfb) ? 5 : (0xfc <= c && c <= 0xfd) ? 6 : 0;
+            if (size != 0) {
+                mLeadByte = c;
+                mByteLength = mEndIndex = size;
+            }
+        }
+        break;
+    default:
+        break;
+    }
+    mCurrentByte = c;
+    if (mEndIndex != 0) {
+        --mEndIndex;
+        if (mEndIndex == 0) {
+            mLeadByte = 0;
+            mByteLength = 0;
+        }
+    }
 }
 
 bool MtCharset::cMultiByteSolver::isDividable() const {
@@ -109,7 +297,6 @@ bool MtCharset::cMultiByteSolver::isDividable() const {
 }
 
 bool MtCharset::cMultiByteSolver::isLeadByte() const {
-    // Approximate from the ELF
     if (mEncoding != MtCharset::ET_ASCII) {
         if (static_cast<unsigned int>(mEncoding - 2) <= 2) {
             if (mByteLength != 0) {
@@ -126,5 +313,20 @@ bool MtCharset::cMultiByteSolver::isLeadByte() const {
 
 u32 MtCharset::cMultiByteSolver::getRemainBytes() const {
     return mEndIndex;
+}
+
+inline u32 MtCharset::getCharLengthUTF16(const u16 c, bool* pSurrogate) {
+    // unproven
+    const u16 t1 = c & 0xfc00;
+    if (t1 == 0xd800 || t1 == 0xdc00) {
+        return 0;
+    }
+    if (c < 0x80) {
+        return 1;
+    }
+    if (c < 0x800) {
+        return 2;
+    }
+    return 3;
 }
 

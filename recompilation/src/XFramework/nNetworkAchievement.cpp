@@ -13,16 +13,16 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) void nNetwork::nAchievement::Listener::onGetInfoListResult(s32 user_index, s32 id, bool is_award, MtNetError* err) {
+void nNetwork::nAchievement::Listener::onGetInfoListResult(s32 user_index, s32 id, bool is_award, MtNetError* err) {
 }
 
-__attribute__((weak)) void nNetwork::nAchievement::Listener::onGetInfoListComplete(s32 user_index) {
+void nNetwork::nAchievement::Listener::onGetInfoListComplete(s32 user_index) {
 }
 
-__attribute__((weak)) void nNetwork::nAchievement::Listener::onAwardListResult(s32 user_index, s32 id, MtNetError* err) {
+void nNetwork::nAchievement::Listener::onAwardListResult(s32 user_index, s32 id, MtNetError* err) {
 }
 
-__attribute__((weak)) void nNetwork::nAchievement::Listener::onAwardListComplete(s32 user_index) {
+void nNetwork::nAchievement::Listener::onAwardListComplete(s32 user_index) {
 }
 
 const MtDTI& nNetwork::nAchievement::Object::getDTI() const {
@@ -34,16 +34,22 @@ void* nNetwork::nAchievement::Object::operator new(size_t sz, u32 align) {
 }
 
 nNetwork::nAchievement::Object::Object() {
-    DDON_STUB("nNetwork::nAchievement::Object::Object")
-    /* stub */
+    mDriverListener.mpParent = this;
+    MtNetAchievement::mpInstance->addListener(&mDriverListener);
+    for (s32 i = 0; i < 16; i++) {
+        mpListener[i] = nullptr;
+        mListenerUse[i] = false;
+    }
+    mListenerNum = 0;
+    MtNetAchievement::mpInstance->reqInit(nullptr);
+    mState = STATE_SYSTEM_WAIT;
 }
 
 nNetwork::nAchievement::Object::~Object() {
-    DDON_STUB("nNetwork::nAchievement::Object::~Object")
-    /* stub */
+    MtNetAchievement::mpInstance->removeListener(&mDriverListener);
 }
 
-__attribute__((weak)) void nNetwork::nAchievement::Object::move() {
+void nNetwork::nAchievement::Object::move() {
 }
 
 void nNetwork::nAchievement::Object::start() {
@@ -99,7 +105,6 @@ void nNetwork::nAchievement::Object::removeListener(nNetwork::nAchievement::List
 }
 
 void nNetwork::nAchievement::Object::onInitComplete(u64 option, MtNetError* err) {
-    // Approximate from the ELF
     for (s32 i = 0; i != 16; i = i + 1) {
         if (mpListener[i] != nullptr) {
             mpListener[i]->onInitComplete(option, err);
@@ -108,7 +113,6 @@ void nNetwork::nAchievement::Object::onInitComplete(u64 option, MtNetError* err)
 }
 
 void nNetwork::nAchievement::Object::onStartComplete(MtNetError* err) {
-    // Approximate from the ELF
     for (s32 i = 0; i != 16; i = i + 1) {
         if (mpListener[i] != nullptr) {
             mpListener[i]->onStartComplete(err);
@@ -117,7 +121,6 @@ void nNetwork::nAchievement::Object::onStartComplete(MtNetError* err) {
 }
 
 void nNetwork::nAchievement::Object::onGetInfoComplete(s32 user_index, s32 id, bool is_award, MtNetError* err) {
-    // Approximate from the ELF
     for (s32 i = 0; i != 16; i = i + 1) {
         if (mpListener[i] != nullptr) {
             mpListener[i]->onGetInfoComplete(user_index, id, is_award, err);
@@ -126,7 +129,6 @@ void nNetwork::nAchievement::Object::onGetInfoComplete(s32 user_index, s32 id, b
 }
 
 void nNetwork::nAchievement::Object::onAwardComplete(s32 user_index, s32 id, MtNetError* err) {
-    // Approximate from the ELF
     for (s32 i = 0; i != 16; i = i + 1) {
         if (mpListener[i] != nullptr) {
             mpListener[i]->onAwardComplete(user_index, id, err);
@@ -135,7 +137,6 @@ void nNetwork::nAchievement::Object::onAwardComplete(s32 user_index, s32 id, MtN
 }
 
 void nNetwork::nAchievement::Object::onGetInfoListResult(s32 user_index, s32 id, bool is_award, MtNetError* err) {
-    // Approximate from the ELF
     for (s32 i = 0; i != 16; i = i + 1) {
         if (mpListener[i] != nullptr) {
             mpListener[i]->onGetInfoListResult(user_index, id, is_award, err);
@@ -144,7 +145,6 @@ void nNetwork::nAchievement::Object::onGetInfoListResult(s32 user_index, s32 id,
 }
 
 void nNetwork::nAchievement::Object::onGetInfoListComplete(s32 user_index) {
-    // Approximate from the ELF
     for (s32 i = 0; i != 16; i = i + 1) {
         if (mpListener[i] != nullptr) {
             mpListener[i]->onGetInfoListComplete(user_index);
@@ -153,7 +153,6 @@ void nNetwork::nAchievement::Object::onGetInfoListComplete(s32 user_index) {
 }
 
 void nNetwork::nAchievement::Object::onAwardListResult(s32 user_index, s32 id, MtNetError* err) {
-    // Approximate from the ELF
     for (s32 i = 0; i != 16; i = i + 1) {
         if (mpListener[i] != nullptr) {
             mpListener[i]->onAwardListResult(user_index, id, err);
@@ -162,7 +161,6 @@ void nNetwork::nAchievement::Object::onAwardListResult(s32 user_index, s32 id, M
 }
 
 void nNetwork::nAchievement::Object::onAwardListComplete(s32 user_index) {
-    // Approximate from the ELF
     for (s32 i = 0; i != 16; i = i + 1) {
         if (mpListener[i] != nullptr) {
             mpListener[i]->onAwardListComplete(user_index);
@@ -174,24 +172,11 @@ inline nNetwork::nAchievement::Object::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* 
 
 nNetwork::nAchievement::Object::MyDTI nNetwork::nAchievement::Object::DTI("nNetwork::nAchievement::Object", &::MtObject::DTI, 184ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nNetwork::nAchievement::Object::MyDTI::newInstance() const {
-    Object* t1 = new (16u) Object();
-    // workaround
-    *reinterpret_cast<Object**>(static_cast<MtNetAchievement::Listener*>(&t1->mDriverListener) + 1) = t1;
-    MtNetAchievement::mpInstance->addListener(&t1->mDriverListener);
-    for (s32 t2 = 0; t2 < Object::MAX_NUM_LISTENER; ++t2) {
-        t1->mpListener[t2] = nullptr;
-    }
-    for (s32 t3 = 0; t3 < Object::MAX_NUM_LISTENER; ++t3) {
-        t1->mListenerUse[t3] = false;
-    }
-    t1->mListenerNum = 0;
-    MtNetAchievement::mpInstance->reqInit(nullptr);
-    t1->mState = Object::STATE_SYSTEM_WAIT;
-    return t1;
+MtObject* nNetwork::nAchievement::Object::MyDTI::newInstance() const {
+    return new (16u) Object;
 }
 
-__attribute__((weak)) void nNetwork::nAchievement::Object::DriverListener::onNtcDestruct() {
+void nNetwork::nAchievement::Object::DriverListener::onNtcDestruct() {
 }
 
 void nNetwork::nAchievement::Object::DriverListener::onAnsInitSucceed(u32 req_seq, u64 option) {

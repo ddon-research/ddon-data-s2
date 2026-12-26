@@ -126,6 +126,55 @@ inline uShlShiftCircleBit::uShlShiftCircleBit() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "uHuman.h"
+
+inline f32 uShlShiftCircleBit::getBitPos(uHuman& hm) {
+    u32 count = 0;
+    for (u32 i = 0; i < 8; i++) {
+        if (hm.isActiveBitEffect(i)) {
+            count++;
+        }
+    }
+    if (count == 0) {
+        return 0.0f;
+    }
+    f32 delta = 360.0f / count;
+    u32 num = 0;
+    nShlBase::SHL_ID id = getShlId();
+    switch (id) {
+    case nShlBase::SHL_ID_JOB04_SHIFT_BIT_SAINT:
+        num = 1;
+        break;
+    case nShlBase::SHL_ID_JOB04_SHIFT_BIT_ATTACK:
+        num = 2;
+        break;
+    case nShlBase::SHL_ID_JOB04_SHIFT_BIT_DEFENCE:
+        num = 3;
+        break;
+    case nShlBase::SHL_ID_JOB04_SHIFT_BIT_IRON:
+        num = 4;
+        break;
+    case nShlBase::SHL_ID_JOB04_SHIFT_BIT_SOLACE:
+        num = 5;
+        break;
+    case nShlBase::SHL_ID_JOB10_SHIFT_BIT_STAMINA:
+        num = 6;
+        break;
+    default:
+        break;
+    }
+    count = num;
+    for (u32 i = 0; i < num; i++) {
+        if (!hm.isActiveBitEffect(i)) {
+            count--;
+        }
+    }
+    return delta * count;
+}
+
+inline const cShlParamShiftCircleBit* uShlShiftCircleBit::getShlParam() const {
+    return static_cast<const cShlParamShiftCircleBit*>(getShlParamBase());
+}
 
 inline void* cShlParamShiftCircleBit::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cShlParamShiftCircleBit::DTI)->memAlloc(sz, align, ::cShlParamShiftCircleBit::DTI.::MtDTI::getID());

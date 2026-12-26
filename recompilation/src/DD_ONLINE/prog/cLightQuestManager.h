@@ -179,6 +179,13 @@ inline cLightQuestManager::cLightQuestInfo::cLightQuestInfo() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline bool cLightQuestManager::hasLightQuestInfo(nQuest::SCHEDULE_ID scheduleId) const {
+    return getLightQuestInfo(scheduleId) != nullptr;
+}
+
+inline cLightQuestManager::cLightQuestInfo::cLightQuestInfo(nQuest::SCHEDULE_ID scheduleId, nQuest::QUEST_ID questId) : mQuestId(questId), mScheduleId(scheduleId), mEnemyGroupId(0), mItemId(0), mEnemyLevel(0), mNum(0) {
+}
+
 inline MtAllocator* cLightQuestManager::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cLightQuestManager::DTI);
 }
@@ -189,4 +196,8 @@ inline void cLightQuestManager::operator delete(void* p_addr) {
 
 inline void* cLightQuestManager::cLightQuestInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cLightQuestManager::cLightQuestInfo::DTI)->memAlloc(sz, align, ::cLightQuestManager::cLightQuestInfo::DTI.::MtDTI::getID());
+}
+
+inline void cLightQuestManager::cLightQuestInfo::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cLightQuestManager::cLightQuestInfo::DTI)->memFree(p_addr);
 }

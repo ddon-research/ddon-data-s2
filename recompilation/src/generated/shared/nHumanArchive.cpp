@@ -313,18 +313,127 @@ extern const MT_CTSTR job_custom_arc_job10_tbl[20] = {
 };
 }
 
-__attribute__((weak)) u32 nHumanArchive::getJobBaseArcBeginIndex(u32 job) {
-    DDON_STUB("nHumanArchive::getJobBaseArcBeginIndex")
-    return {};
+u32 nHumanArchive::getJobBaseArcBeginIndex(u32 job) {
+    switch (job - 1u) {
+        case 0:
+        {
+            return 0;
+        }
+        case 1:
+        {
+            return 1;
+        }
+        case 2:
+        {
+            return 2;
+        }
+        case 3:
+        {
+            return 5;
+        }
+        case 4:
+        {
+            return 9;
+        }
+        case 5:
+        {
+            return 13;
+        }
+        case 6:
+        {
+            return 16;
+        }
+        case 7:
+        {
+            return 17;
+        }
+        case 8:
+        {
+            return 22;
+        }
+        case 9:
+        {
+            return 23;
+        }
+        default:
+        {
+            return 0;
+        }
+    }
 }
 
-__attribute__((weak)) u32 nHumanArchive::getJobBaseArcNum(u32 job) {
-    DDON_STUB("nHumanArchive::getJobBaseArcNum")
-    return {};
+u32 nHumanArchive::getJobBaseArcNum(u32 job) {
+    switch (job - 1u) {
+        case 0:
+        {
+            return 1;
+        }
+        case 1:
+        {
+            return 1;
+        }
+        case 2:
+        {
+            return 3;
+        }
+        case 3:
+        {
+            return 4;
+        }
+        case 4:
+        {
+            return 4;
+        }
+        case 5:
+        {
+            return 3;
+        }
+        case 6:
+        {
+            return 1;
+        }
+        case 7:
+        {
+            return 5;
+        }
+        case 8:
+        {
+            return 1;
+        }
+        case 9:
+        {
+            return 1;
+        }
+        default:
+        {
+            return 0;
+        }
+    }
 }
 
-__attribute__((weak)) MT_CTSTR nHumanArchive::getCustomSkillArcTag(u32 job, u32 index) {
-    DDON_STUB("nHumanArchive::getCustomSkillArcTag")
-    return {};
+MT_CTSTR nHumanArchive::getCustomSkillArcTag(u32 job, u32 index) {
+    switch (job) {
+    case 1:
+        return job_custom_arc_job01_tbl[index];
+    case 2:
+        return job_custom_arc_job02_tbl[index];
+    case 3:
+        return job_custom_arc_job03_tbl[index];
+    case 4:
+        return job_custom_arc_job04_tbl[index];
+    case 5:
+        return job_custom_arc_job05_tbl[index];
+    case 6:
+        return job_custom_arc_job06_tbl[index];
+    case 7:
+        return job_custom_arc_job07_tbl[index];
+    case 8:
+        return job_custom_arc_job08_tbl[index];
+    case 9:
+        return job_custom_arc_job09_tbl[index];
+    case 10:
+        return job_custom_arc_job10_tbl[index];
+    }
+    return nullptr;
 }
 

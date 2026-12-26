@@ -11,6 +11,7 @@
 #include "MtMemoryAllocator.h"
 #include "MtObject.h"
 #include "MtPrimitive3D.h"
+#include "MtProperty.h"
 #include "MtPropertyList.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
@@ -54,43 +55,16 @@ void MtGeomTriangle::save(MtDataWriter& fout) {
     fout.writeF32(mTriangle.p2.pad_);
 }
 
-__attribute__((weak)) void MtGeomTriangle::createProperty(MtPropertyList& s) {
-    DDON_STUB("MtGeomTriangle::createProperty")
-    /* stub */
+void MtGeomTriangle::createProperty(MtPropertyList& s) {
+    this->MtGeomConvex::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mTriangle.p0", &mTriangle.p0, 8192u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mTriangle.p1", &mTriangle.p1, 8192u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mTriangle.p2", &mTriangle.p2, 8192u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mTriangle", &mTriangle, 0u, 0u);
 }
 
 void MtGeomTriangle::getBoundingAABB(MtAABB& aabb) const {
-    // Approximate from the ELF
-    const f32 t0 = mTriangle.p0.x;
-    const f32 t1 = mTriangle.p0.y;
-    const f32 t2 = mTriangle.p1.x;
-    const f32 t3 = mTriangle.p1.y;
-    const f32 t4 = mTriangle.p0.z;
-    const f32 t5 = mTriangle.p1.z;
-    aabb.minpos.x = !(t2 > t0) ? t2 : t0;
-    aabb.minpos.y = !(t3 > t1) ? t3 : t1;
-    aabb.minpos.z = !(t5 > t4) ? t5 : t4;
-    const f32 t6 = mTriangle.p0.x;
-    const f32 t7 = mTriangle.p0.y;
-    const f32 t8 = mTriangle.p1.x;
-    const f32 t9 = mTriangle.p1.y;
-    const f32 t10 = mTriangle.p0.z;
-    const f32 t11 = mTriangle.p1.z;
-    aabb.maxpos.x = !(t6 > t8) ? t8 : t6;
-    aabb.maxpos.y = !(t7 > t9) ? t9 : t7;
-    aabb.maxpos.z = !(t10 > t11) ? t11 : t10;
-    const f32 t12 = mTriangle.p2.y;
-    const f32 t13 = mTriangle.p2.z;
-    aabb.minpos.x = !(mTriangle.p2.x > (!(t2 > t0) ? t2 : t0)) ? mTriangle.p2.x : (!(t2 > t0) ? t2 : t0);
-    aabb.minpos.y = !(t12 > (!(t3 > t1) ? t3 : t1)) ? t12 : (!(t3 > t1) ? t3 : t1);
-    aabb.minpos.z = !(t13 > (!(t5 > t4) ? t5 : t4)) ? t13 : (!(t5 > t4) ? t5 : t4);
-    aabb.minpos.pad_ = 0.0f;
-    const f32 t14 = mTriangle.p2.y;
-    const f32 t15 = mTriangle.p2.z;
-    aabb.maxpos.x = !((!(t6 > t8) ? t8 : t6) > mTriangle.p2.x) ? mTriangle.p2.x : (!(t6 > t8) ? t8 : t6);
-    aabb.maxpos.y = !((!(t7 > t9) ? t9 : t7) > t14) ? t14 : (!(t7 > t9) ? t9 : t7);
-    aabb.maxpos.z = !((!(t10 > t11) ? t11 : t10) > t15) ? t15 : (!(t10 > t11) ? t11 : t10);
-    aabb.maxpos.pad_ = 0.0f;
+    mTriangle.getBoundingAABB(aabb);
 }
 
 void MtGeomTriangle::getBoundingSphere(MtSphere& sphere) const {
@@ -101,12 +75,12 @@ bool MtGeomTriangle::isDegeneracy() const {
     return static_cast<const MtTriangle&>(mTriangle).isDegeneracy();
 }
 
-__attribute__((weak)) void MtGeomTriangle::transform(const MtGeometry& input, const MtMatrix& transform_matrix) {
-    DDON_STUB("MtGeomTriangle::transform")
-    /* stub */
+void MtGeomTriangle::transform(const MtGeometry& input, const MtMatrix& transform_matrix) {
+    const MtGeomTriangle& triG = static_cast<const MtGeomTriangle&>(input);
+    mTriangle = triG.mTriangle.transform(transform_matrix);
 }
 
-__attribute__((weak)) void MtGeomTriangle::copy(const MtGeometry& input) {
+void MtGeomTriangle::copy(const MtGeometry& input) {
     mTriangle = static_cast<const MtGeomTriangle&>(input).mTriangle;
 }
 
@@ -202,9 +176,22 @@ bool MtGeomTriangle::getClosest(const MtTriangle& tri, MtContact* pContact) cons
     return false;
 }
 
-__attribute__((weak)) MtVector3 MtGeomTriangle::getSupportConst(const MtVector3& v) const {
-    DDON_STUB("MtGeomTriangle::getSupportConst")
-    __builtin_unreachable();
+MtVector3 MtGeomTriangle::getSupportConst(const MtVector3& v) const {
+    MtVector3 dir = v.lengthSq() == 0.0f ? MtVector3(1.0f, 1.0f, 1.0f) : v;
+    f32 d0 = mTriangle.p0.innerProduct(dir);
+    f32 d1 = mTriangle.p1.innerProduct(dir);
+    f32 d2 = mTriangle.p2.innerProduct(dir);
+    MtVector3 ret;
+    if (d0 > d1) {
+        ret = mTriangle.p0;
+    } else {
+        ret = mTriangle.p1;
+        d0 = d1;
+    }
+    if (d2 > d0) {
+        ret = mTriangle.p2;
+    }
+    return ret;
 }
 
 MtVector3 MtGeomTriangle::getInternalPos() const {
@@ -239,8 +226,7 @@ inline MtGeomTriangle::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 
 MtGeomTriangle::MyDTI MtGeomTriangle::DTI("MtGeomTriangle", &::MtGeomConvex::DTI, 64ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* MtGeomTriangle::MyDTI::newInstance() const {
-    DDON_STUB("MtGeomTriangle::MyDTI::newInstance")
-    return nullptr;
+MtObject* MtGeomTriangle::MyDTI::newInstance() const {
+    return new (16) MtGeomTriangle;
 }
 

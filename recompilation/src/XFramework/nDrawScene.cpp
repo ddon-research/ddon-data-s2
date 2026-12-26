@@ -62,8 +62,7 @@ MtUI* nDraw::Scene::createUI(MtProperty& prop) {
     return this->::MtObject::createUI(prop);
 }
 
-__attribute__((noinline)) nDraw::Scene::~Scene() {
-    // Approximate from the ELF
+nDraw::Scene::~Scene() {
     if (mpDepthStencil != nullptr) {
         mpDepthStencil->release();
         mpDepthStencil = nullptr;
@@ -186,9 +185,78 @@ __attribute__((noinline)) nDraw::Scene::~Scene() {
     }
 }
 
-__attribute__((weak)) void nDraw::Scene::getLightAccumulationFormat(nDraw::FORMAT_TYPE& format, u32& miscFlags) {
-    DDON_STUB("nDraw::Scene::getLightAccumulationFormat")
-    /* stub */
+void nDraw::Scene::getLightAccumulationFormat(nDraw::FORMAT_TYPE& format, u32& miscFlags) {
+    format = nDraw::FORMAT_B8G8R8A8_UNORM;
+    miscFlags = 0;
+    u32 rtf = sRender::getInstance()->getCaps().rtf;
+    switch (mDeferredLightingHDRType) {
+    case nDraw::DL_HDR_INTEGER:
+    case nDraw::DL_HDR_INTEGER_LOG:
+        switch (mDeferredLightingLightType) {
+        case nDraw::DL_LIGHT_MONOCHROME_SPECULAR:
+        case nDraw::DL_LIGHT_APPROXIMATE_SPECULAR:
+            format = nDraw::FORMAT_B8G8R8A8_UNORM;
+            break;
+        case nDraw::DL_LIGHT_SEPARATE_SPECULAR:
+            if (mHDRType == nDraw::HDR_FLOAT && (rtf & sRender::CAPS::RT_A2B10G10R10) != 0) {
+                format = nDraw::FORMAT_R10G10B10A2_UNORM;
+            } else {
+                format = nDraw::FORMAT_B8G8R8A8_UNORM;
+            }
+            break;
+        }
+        break;
+    case nDraw::DL_HDR_FLOAT:
+        switch (mDeferredLightingLightType) {
+        case nDraw::DL_LIGHT_MONOCHROME_SPECULAR:
+        case nDraw::DL_LIGHT_APPROXIMATE_SPECULAR:
+            if ((rtf & sRender::CAPS::RT_A16B16G16R16F) != 0) {
+                format = nDraw::FORMAT_R16G16B16A16_FLOAT;
+            } else {
+                format = nDraw::FORMAT_B8G8R8A8_UNORM;
+                mDeferredLightingHDRType = nDraw::DL_HDR_INTEGER_LOG;
+            }
+            break;
+        case nDraw::DL_LIGHT_SEPARATE_SPECULAR:
+            if ((rtf & sRender::CAPS::RT_B10G11R11F) != 0) {
+                format = nDraw::FORMAT_R11G11B10_FLOAT;
+            } else if ((rtf & sRender::CAPS::RT_A16B16G16R16F) != 0) {
+                format = nDraw::FORMAT_R16G16B16A16_FLOAT;
+            } else if (mHDRType == nDraw::HDR_FLOAT && (rtf & sRender::CAPS::RT_A2B10G10R10) != 0) {
+                format = nDraw::FORMAT_R10G10B10A2_UNORM;
+            } else {
+                format = nDraw::FORMAT_B8G8R8A8_UNORM;
+                mDeferredLightingHDRType = nDraw::DL_HDR_INTEGER_LOG;
+            }
+            break;
+        }
+        break;
+    case nDraw::DL_HDR_FLOAT_PRECISION:
+        switch (mDeferredLightingLightType) {
+        case nDraw::DL_LIGHT_MONOCHROME_SPECULAR:
+        case nDraw::DL_LIGHT_APPROXIMATE_SPECULAR:
+            if ((rtf & sRender::CAPS::RT_A16B16G16R16F) != 0) {
+                format = nDraw::FORMAT_R16G16B16A16_FLOAT;
+            } else {
+                format = nDraw::FORMAT_B8G8R8A8_UNORM;
+                mDeferredLightingHDRType = nDraw::DL_HDR_INTEGER_LOG;
+            }
+            break;
+        case nDraw::DL_LIGHT_SEPARATE_SPECULAR:
+            if ((rtf & sRender::CAPS::RT_A16B16G16R16F) != 0) {
+                format = nDraw::FORMAT_R16G16B16A16_FLOAT;
+            } else if ((rtf & sRender::CAPS::RT_B10G11R11F) != 0) {
+                format = nDraw::FORMAT_R11G11B10_FLOAT;
+            } else if (mHDRType == nDraw::HDR_FLOAT && (rtf & sRender::CAPS::RT_A2B10G10R10) != 0) {
+                format = nDraw::FORMAT_R10G10B10A2_UNORM;
+            } else {
+                format = nDraw::FORMAT_B8G8R8A8_UNORM;
+                mDeferredLightingHDRType = nDraw::DL_HDR_INTEGER_LOG;
+            }
+            break;
+        }
+        break;
+    }
 }
 
 inline nDraw::Scene::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

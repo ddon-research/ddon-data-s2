@@ -26,11 +26,17 @@ class MtVector3;
 class aLobby;
 class aStage;
 class cArcLoaderBase;
+class cControl;
+class cFSMCamEv;
 class cKeyCustomManager;
+class cMenuBase;
 namespace nMenuKeyConfig { class CategoryListItems; }
+namespace nMenuKeyConfig { class KeyListItems; }
 class rKeyCustomParam;
+class sEventManager;
 class sGUIExt;
 class uGUIBase;
+class uGUICharacterEdit;
 class uGUICredit;
 class uGUIMap;
 
@@ -53,9 +59,15 @@ class sInputManager : public cSystem
 {
     friend class aLobby;
     friend class aStage;
+    friend class cControl;
+    friend class cFSMCamEv;
+    friend class cMenuBase;
     friend class nMenuKeyConfig::CategoryListItems;
+    friend class nMenuKeyConfig::KeyListItems;
+    friend class sEventManager;
     friend class sGUIExt;
     friend class uGUIBase;
+    friend class uGUICharacterEdit;
     friend class uGUICredit;
     friend class uGUIMap;
 public:
@@ -304,6 +316,98 @@ inline void sInputManager::setChangeHoldBowKey(u32 key) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "sGUIExt.h"
+
+#include <string.h>
+inline bool sInputManager::checkDisableInputGame(nKeyCustom::KB_CUSTOM kb) {
+    if (mDisableInputGame) {
+        return true;
+    }
+    if (isDisableInputGameByPauseMenu()) {
+        nKeyCustom::OVERLAP_GROUP grp = getOverlapGroup(kb);
+        if (grp != nKeyCustom::OVERLAP_GRP_1 && grp != nKeyCustom::OVERLAP_GRP_3 && grp != nKeyCustom::OVERLAP_GRP_5 && grp != nKeyCustom::OVERLAP_GRP_6) {
+            return true;
+        }
+    }
+    return false;
+}
+
+inline void sInputManager::clearCustomKeyToggle() {
+    memset(mToggle, 0, sizeof(mToggle));
+}
+
+inline void sInputManager::clearMouseWheelSeesawSwitchIndex() {
+    memset(mMouseWheelSeesawSwitchIndex, -1, sizeof(mMouseWheelSeesawSwitchIndex));
+}
+
+inline u32 sInputManager::getCustomKeyOn(nKeyCustom::KB_CUSTOM kb, u32 padId) {
+    return getKeyCommon(kb, nKeyCustom::GET_ON, nKeyCustom::MODE_CUSTOM, padId);
+}
+
+inline u32 sInputManager::getCustomKeyRelease(nKeyCustom::KB_CUSTOM kb, u32 padId) {
+    return getKeyCommon(kb, nKeyCustom::GET_REL, nKeyCustom::MODE_CUSTOM, padId);
+}
+
+inline u32 sInputManager::getCustomKeyTrigger(nKeyCustom::KB_CUSTOM kb, u32 padId) {
+    return getKeyCommon(kb, nKeyCustom::GET_TRG, nKeyCustom::MODE_CUSTOM, padId);
+}
+
+inline MtVector2 sInputManager::getMouseMove() {
+    return mMouseMove;
+}
+
+inline nKeyCustom::OVERLAP_GROUP sInputManager::getOverlapGroup(nKeyCustom::KB_CUSTOM kb) {
+    return mCommonKeyDefaultManager.getOverlapGroup(kb);
+}
+
+inline u32 sInputManager::getSystemKeyTrigger(nKeyCustom::KB_CUSTOM kb, u32 padId) {
+    return getKeyCommon(kb, nKeyCustom::GET_TRG, nKeyCustom::MODE_SYSTEM, padId);
+}
+
+inline s32 sInputManager::getToggleSeesawKeyIndex(u32 no) {
+    return mMouseWheelSeesawSwitchIndex[no];
+}
+
+inline u32 sInputManager::isAltKeyOn(nKeyCustom::KB_CUSTOM kb) {
+    if (checkDisableInputGame(kb)) {
+        return 0;
+    }
+    return isChatMode() ? 0 : sKeyboard::getInstance()->getOn(sKeyboard::KB_MENU, mKeyboardCurrentType);
+}
+
+inline bool sInputManager::isChatMode() {
+    return static_cast<sGUIExt*>(sGUI::getInstance())->isChatInput();
+}
+
+inline u32 sInputManager::isCtrlKeyOn(nKeyCustom::KB_CUSTOM kb) {
+    if (checkDisableInputGame(kb)) {
+        return 0;
+    }
+    return isChatMode() ? 0 : sKeyboard::getInstance()->getOn(sKeyboard::KB_CONTROL, mKeyboardCurrentType);
+}
+
+inline bool sInputManager::isCustomKeyToggleSetting(nKeyCustom::KB_CUSTOM kb) {
+    return isToggleSetting(kb, nKeyCustom::MODE_CUSTOM);
+}
+
+inline u32 sInputManager::isShiftKeyOn(nKeyCustom::KB_CUSTOM kb) {
+    if (checkDisableInputGame(kb)) {
+        return 0;
+    }
+    return isChatMode() ? 0 : sKeyboard::getInstance()->getOn(sKeyboard::KB_SHIFT, mKeyboardCurrentType);
+}
+
+inline bool sInputManager::isToggleSetting(nKeyCustom::KB_CUSTOM kb, nKeyCustom::MODE_TYPE mode) {
+    if (mode != nKeyCustom::MODE_CUSTOM) {
+        return mCommonKeyDefaultManager.isToggleSetting(kb);
+    }
+    return mCommonKeyCustomManager[mCategoryNo].isToggleSetting(kb);
+}
+
+inline void sInputManager::setSoloExcludeModifierKey(cKeyCustomManager& tmp) {
+    // unproven
+    tmp.setSoloExcludeModifierKey();
+}
 
 inline MtAllocator* sInputManager::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::sInputManager::DTI);

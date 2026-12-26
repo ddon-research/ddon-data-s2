@@ -475,6 +475,42 @@ inline cWeatherScriptIO::~cWeatherScriptIO() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "sGame.h"
+
+inline cWSCParam::cWSCParam() : mpEfcHandle(nullptr), mpOwner(nullptr), mFree(), mFreeF32(0.0f), mEfcEnd(1) {
+}
+
+inline void* cWSCParam::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cWSCParam::DTI)->memAlloc(sz, align, ::cWSCParam::DTI.::MtDTI::getID());
+}
+
+inline bool cWeatherScriptCmd::isEnableStage() const {
+    const u32 stageNo = sGame::getInstance()->getStageNo();
+    bool ret = true;
+    for (u32 i = 0; i < 8; i++) {
+        if (mEnableStageNo[i] != 0) {
+            if (mEnableStageNo[i] == stageNo) {
+                return true;
+            }
+            ret = false;
+        }
+    }
+    return ret;
+}
+
+inline void cWeatherScriptIO::releaseWSCParam(const void* pOwner) {
+    u32 num = mWSCParams.length();
+    for (u32 i = 0; i < num; i++) {
+        cWSCParam* p_param = mWSCParams[i];
+        if (p_param == nullptr) {
+            continue;
+        }
+        if (p_param->mpOwner == pOwner) {
+            mWSCParams.erase(i);
+            break;
+        }
+    }
+}
 
 inline void* cWSCEpv::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cWSCEpv::DTI)->memAlloc(sz, align, ::cWSCEpv::DTI.::MtDTI::getID());

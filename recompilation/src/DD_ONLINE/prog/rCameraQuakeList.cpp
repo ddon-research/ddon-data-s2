@@ -83,10 +83,6 @@ void cQuakeParam::QuakeCancel(uintptr task) const {
     pCam->mQuake.del(task, false);
 }
 
-inline cQuakeParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cQuakeParam::MyDTI cQuakeParam::DTI("cQuakeParam", &::MtObject::DTI, 128ul, 0u, 0u);
-
 MtObject* cQuakeParam::MyDTI::newInstance() const {
     // Approximate from the ELF
     return new (16u) cQuakeParam;
@@ -97,7 +93,6 @@ const MtDTI& rCameraQuakeList::getDTI() const {
 }
 
 rCameraQuakeList::~rCameraQuakeList() {
-    // Approximate from the ELF
     if (mQuakeList.mLength != 0) {
         u32 v0_0 = mQuakeList.mLength;
         unsigned int i0_3 = 0;
@@ -130,7 +125,7 @@ void rCameraQuakeList::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mQuakeList", static_cast<MtObject*>(&mQuakeList), 0u, 0u);
 }
 
-__attribute__((weak)) void rCameraQuakeList::clear() {
+void rCameraQuakeList::clear() {
 }
 
 bool rCameraQuakeList::load(MtStream& in) {
@@ -147,11 +142,15 @@ MT_CTSTR rCameraQuakeList::getExt() const {
     return "cql";
 }
 
+MtObject* rCameraQuakeList::MyDTI::newInstance() const {
+    return new (16u) rCameraQuakeList;
+}
+
 inline rCameraQuakeList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 rCameraQuakeList::MyDTI rCameraQuakeList::DTI("rCameraQuakeList", &::cResource::DTI, 144ul, 0u, 0u);
 
-MtObject* rCameraQuakeList::MyDTI::newInstance() const {
-    return new (16u) rCameraQuakeList;
-}
+inline cQuakeParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cQuakeParam::MyDTI cQuakeParam::DTI("cQuakeParam", &::MtObject::DTI, 128ul, 0u, 0u);
 

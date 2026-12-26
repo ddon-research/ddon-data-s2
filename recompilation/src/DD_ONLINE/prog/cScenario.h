@@ -296,10 +296,6 @@ inline cAreaHit* cScenario::getArea() {
     return this->mpArea;
 }
 
-inline u32 cScenario::getCheckType() {
-    return this->mpParam->mCheckType;
-}
-
 inline void* cScenarioArg::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -329,12 +325,32 @@ inline void cScenarioParam::setDetectAttr(u32 d) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline bool cScenario::getSysStatus(cScenario::SYS_STATUS_FLAG f) {
+    return (mSysStatus & f) != 0;
+}
+
+inline void cScenario::setSysStatus(cScenario::SYS_STATUS_FLAG f, bool b) {
+    if (b) {
+        mSysStatus |= f;
+    } else {
+        mSysStatus &= ~f;
+    }
+}
+
+inline cScenario* cScenarioArg::getScenario() {
+    return mpScenario;
+}
+
 inline MtAllocator* cScenario::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cScenario::DTI);
 }
 
 inline void cScenario::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cScenario::DTI)->memFree(p_addr);
+}
+
+inline u32 cScenario::getCheckType() {
+    return this->mpParam->mCheckType;
 }
 
 inline void cScenarioArg::operator delete(void* p_addr) {

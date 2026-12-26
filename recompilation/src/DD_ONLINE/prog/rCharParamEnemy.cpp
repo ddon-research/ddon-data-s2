@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "rCharParamEnemy.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtDataReader.h"
@@ -12,6 +13,9 @@
 #include "cCharParamEnemyFly.h"
 #include "../../XFramework/cResource.h"
 #include "../../generated/shared/nDDOIO.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
@@ -38,7 +42,7 @@ void rCharParamEnemy::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mpCharParamEnemy", reinterpret_cast<MtObject* *>(&mpCharParamEnemy), 0u, 0u);
 }
 
-__attribute__((weak)) bool rCharParamEnemy::load(MtStream& in) {
+bool rCharParamEnemy::load(MtStream& in) {
     MtDataReader r(in, 4096u);
     if (r.readU32() != 0x657063u) {
         return false;
@@ -124,7 +128,7 @@ __attribute__((weak)) bool rCharParamEnemy::load(MtStream& in) {
     return true;
 }
 
-__attribute__((weak)) bool rCharParamEnemy::save(MtStream& out) {
+bool rCharParamEnemy::save(MtStream& out) {
     MtDataWriter w(out, 4096u, 4096u);
     w.writeU32(0x657063u);
     w.writeU32(DATA_VERSION);

@@ -20,13 +20,10 @@ const MtDTI& uCnsGroup::getDTI() const {
     return uCnsGroup::DTI;
 }
 
-uCnsGroup::uCnsGroup() {
-    DDON_STUB("uCnsGroup::uCnsGroup")
-    /* stub */
+uCnsGroup::uCnsGroup() : mGroupNum(0), mppGroups(nullptr), mpTmpResource(nullptr) {
 }
 
 uCnsGroup::~uCnsGroup() {
-    // Approximate from the ELF
     if (mGroupNum != 0) {
         u32 v0_0 = mGroupNum;
         unsigned int i0_3 = 0;
@@ -82,7 +79,7 @@ void uCnsGroup::move() {
     update();
 }
 
-__attribute__((weak)) void uCnsGroup::draw(cDraw* pDraw) {
+void uCnsGroup::draw(cDraw* pDraw) {
 }
 
 cResource* uCnsGroup::getResource() {
@@ -90,7 +87,6 @@ cResource* uCnsGroup::getResource() {
 }
 
 void uCnsGroup::remove() {
-    // Approximate from the ELF
     if (mGroupNum == 0) {
         removeConstraint();
         return;
@@ -104,7 +100,6 @@ void uCnsGroup::remove() {
 }
 
 void uCnsGroup::update() {
-    // Approximate from the ELF
     remove();
     uModel* pModel = getModel();
     if (pModel != nullptr) {
@@ -173,10 +168,10 @@ uModel::Joint* uCnsGroup::getDependentJoint(u32 idx) {
     return nullptr;
 }
 
-__attribute__((weak)) void uCnsGroup::evSetJoints(uModel::Joint* * pJnts, u32 Num) {
+void uCnsGroup::evSetJoints(uModel::Joint* * pJnts, u32 Num) {
 }
 
-__attribute__((weak)) void uCnsGroup::reset() {
+void uCnsGroup::reset() {
 }
 
 void uCnsGroup::setModelUpdate(uModel* pModel) {
@@ -196,24 +191,86 @@ bool uCnsGroup::preupdate() {
     return true;
 }
 
-__attribute__((weak)) uCnsGroup::cGroup* uCnsGroup::createGroup(u32 idx) {
-    DDON_STUB("uCnsGroup::createGroup")
-    return nullptr;
+uCnsGroup::cGroup* uCnsGroup::createGroup(u32 idx) {
+    return new (16u) cGroup(this, idx);
 }
 
-__attribute__((weak)) void uCnsGroup::setGroupNum(u32 num) {
-    DDON_STUB("uCnsGroup::setGroupNum")
-    /* stub */
+void uCnsGroup::setGroupNum(u32 num) {
+    if (mGroupNum == num) {
+        return;
+    }
+    remove();
+    if (num != 0) {
+        uCnsGroup::cGroup** ppTmp = static_cast<uCnsGroup::cGroup**>(MtMemoryAllocator::getAllocator(uCnsGroup::DTI)->memAlloc(static_cast<size_t>(num) * sizeof(uCnsGroup::cGroup*), 16));
+        const u32 n = mGroupNum < num ? mGroupNum : num;
+        for (u32 i = 0; i < n; i++) {
+            ppTmp[i] = mppGroups[i];
+        }
+        if (num < mGroupNum) {
+            for (u32 i = num; i < mGroupNum; i++) {
+                delete mppGroups[i];
+            }
+        } else {
+            for (u32 i = mGroupNum; i < num; i++) {
+                ppTmp[i] = createGroup(i);
+            }
+        }
+        if (mppGroups != nullptr) {
+            MtMemoryAllocator::getAllocator(uCnsGroup::DTI)->memFree(mppGroups);
+        }
+        mppGroups = ppTmp;
+    } else {
+        for (u32 i = 0; i < mGroupNum; i++) {
+            delete mppGroups[i];
+        }
+        MtMemoryAllocator::getAllocator(uCnsGroup::DTI)->memFree(mppGroups);
+        mppGroups = nullptr;
+    }
+    mGroupNum = num;
+    resetGroupRef();
 }
 
-__attribute__((weak)) bool uCnsGroup::insertGroup(u32 idx) {
-    DDON_STUB("uCnsGroup::insertGroup")
-    return {};
+bool uCnsGroup::insertGroup(u32 idx) {
+    if (idx > mGroupNum || mGroupNum >= GROUP_MAX) {
+        return false;
+    }
+    cGroup** ppTmp = static_cast<cGroup**>(getAllocator()->memAlloc(sizeof(cGroup*) * (mGroupNum + 1), 16));
+    for (u32 i = 0; i < idx; i++) {
+        ppTmp[i] = mppGroups[i];
+    }
+    for (u32 i = idx; i < mGroupNum; i++) {
+        ppTmp[i + 1] = mppGroups[i];
+    }
+    ppTmp[idx] = createGroup(idx);
+    if (mppGroups != nullptr) {
+        getAllocator()->memFree(mppGroups);
+    }
+    mppGroups = ppTmp;
+    mGroupNum++;
+    resetGroupRef();
+    return true;
 }
 
-__attribute__((weak)) bool uCnsGroup::deleteGroup(u32 idx) {
-    DDON_STUB("uCnsGroup::deleteGroup")
-    return {};
+bool uCnsGroup::deleteGroup(u32 idx) {
+    if (mGroupNum <= idx && mGroupNum == 0) {
+        return false;
+    }
+    mGroupNum--;
+    cGroup** ppTmp = static_cast<cGroup**>(MtMemoryAllocator::getAllocator(DTI)->memAlloc(sizeof(cGroup*) * mGroupNum, 16));
+    for (u32 i = 0; i < idx; i++) {
+        ppTmp[i] = mppGroups[i];
+    }
+    for (u32 i = idx; i < mGroupNum; i++) {
+        ppTmp[i] = mppGroups[i + 1];
+    }
+    if (mppGroups != nullptr) {
+        mppGroups[idx]->remove(false);
+        delete mppGroups[idx];
+        MtMemoryAllocator::getAllocator(DTI)->memFree(mppGroups);
+    }
+    mppGroups = ppTmp;
+    resetGroupRef();
+    return true;
 }
 
 void uCnsGroup::setResourceNextMove(cResource* pRes) {
@@ -229,13 +286,9 @@ void uCnsGroup::setResourceNextMove(cResource* pRes) {
     }
 }
 
-inline uCnsGroup::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uCnsGroup::MyDTI uCnsGroup::DTI("uCnsGroup", &::uConstraint::DTI, 176ul, 0u, 1u);
-
-__attribute__((weak)) MtObject* uCnsGroup::MyDTI::newInstance() const {
-    DDON_STUB("uCnsGroup::MyDTI::newInstance")
-    return nullptr;
+MtObject* uCnsGroup::MyDTI::newInstance() const {
+    // workaround
+    return new (MtMemoryAllocator::getAllocator(uCnsGroup::DTI)->memAlloc(sizeof(uCnsGroup), 16u, uCnsGroup::DTI.getID())) uCnsGroup;
 }
 
 const MtDTI& uCnsGroup::cGroup::getDTI() const {
@@ -243,8 +296,11 @@ const MtDTI& uCnsGroup::cGroup::getDTI() const {
 }
 
 uCnsGroup::cGroup::cGroup(uCnsGroup* pCnsGroup, u32 idx) {
-    DDON_STUB("uCnsGroup::cGroup::cGroup")
-    /* stub */
+    mpCnsGroup = pCnsGroup;
+    mNodeNum = 0;
+    mppNodes = nullptr;
+    mpCnsChildlen = nullptr;
+    mIsReady = false;
 }
 
 __attribute__((noinline)) uCnsGroup::cGroup::~cGroup() {
@@ -275,7 +331,6 @@ void uCnsGroup::cGroup::setPri(u32 pri) {
 }
 
 bool uCnsGroup::cGroup::update(bool resetFlg) {
-    // Approximate from the ELF
     mIsReady = false;
     uModel* pModel = mpCnsGroup->getModel();
     if (pModel != nullptr) {
@@ -304,7 +359,6 @@ bool uCnsGroup::cGroup::update(bool resetFlg) {
 }
 
 void uCnsGroup::cGroup::remove(bool resetFlg) {
-    // Approximate from the ELF
     if (mNodeNum == 0) {
         mIsReady = false;
         if (resetFlg) {
@@ -331,38 +385,74 @@ uModel::Joint* uCnsGroup::cGroup::getDependentJoint(u32 cnsIdx, u32 dependIdx) {
     return mpCnsGroup->getDependentJoint(dependIdx);
 }
 
-__attribute__((weak)) uCnsGroup::cNode* uCnsGroup::cGroup::createNode(u32 idx) {
-    DDON_STUB("uCnsGroup::cGroup::createNode")
-    return nullptr;
+uCnsGroup::cNode* uCnsGroup::cGroup::createNode(u32 idx) {
+    return new (16u) uCnsGroup::cNode;
 }
 
 uCnsGroup::cNode* uCnsGroup::cGroup::getNode(u32 idx) {
     return mppNodes[idx];
 }
 
-__attribute__((weak)) void uCnsGroup::cGroup::setNodeNum(u32 num) {
-    DDON_STUB("uCnsGroup::cGroup::setNodeNum")
-    /* stub */
+void uCnsGroup::cGroup::setNodeNum(u32 num) {
+    if (mNodeNum == num) {
+        return;
+    }
+    remove(false);
+    if (num != 0) {
+        cNode** ppTmp = static_cast<cNode**>(getAllocator()->memAlloc(sizeof(cNode*) * num, 16));
+        u32 n = mNodeNum < num ? mNodeNum : num;
+        for (u32 i = 0; i < n; i++) {
+            ppTmp[i] = mppNodes[i];
+        }
+        if (num < mNodeNum) {
+            for (u32 i = num; i < mNodeNum; i++) {
+                delete mppNodes[i];
+            }
+        } else if (mNodeNum < num) {
+            for (u32 i = mNodeNum; i < num; i++) {
+                ppTmp[i] = createNode(i);
+            }
+        }
+        if (mppNodes != nullptr) {
+            getAllocator()->memFree(mppNodes);
+        }
+        mppNodes = ppTmp;
+    } else {
+        for (u32 i = 0; i < mNodeNum; i++) {
+            delete mppNodes[i];
+        }
+        if (mppNodes != nullptr) {
+            getAllocator()->memFree(mppNodes);
+            mppNodes = nullptr;
+        }
+    }
+    mNodeNum = num;
+    resizeCnsChildlen();
+    resetNodeRef();
 }
 
 static auto ddon_emit_0x01bbd5c0 __attribute__((used)) = &uCnsGroup::cGroup::getNodeNum;
 
-__attribute__((weak)) void uCnsGroup::cGroup::resizeCnsChildlen() {
-    DDON_STUB("uCnsGroup::cGroup::resizeCnsChildlen")
-    /* stub */
+void uCnsGroup::cGroup::resizeCnsChildlen() {
+    if (mNodeNum != 0) {
+        delete[] mpCnsChildlen;
+        mpCnsChildlen = new (16u) cCnsChild[mNodeNum];
+        for (u32 i = 0; i < mNodeNum; i++) {
+            mpCnsChildlen[i].mIndex = i;
+            mpCnsChildlen[i].mpGroup = this;
+        }
+    } else {
+        delete[] mpCnsChildlen;
+        mpCnsChildlen = nullptr;
+    }
 }
 
 void uCnsGroup::cGroup::updateForProperty(u32 updateDepend) {
     update(updateDepend != 0);
 }
 
-inline uCnsGroup::cGroup::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uCnsGroup::cGroup::MyDTI uCnsGroup::cGroup::DTI("uCnsGroup::cGroup", &::MtObject::DTI, 48ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uCnsGroup::cGroup::MyDTI::newInstance() const {
-    DDON_STUB("uCnsGroup::cGroup::MyDTI::newInstance")
-    return nullptr;
+MtObject* uCnsGroup::cGroup::MyDTI::newInstance() const {
+    return new (16u) cGroup(nullptr, 0u);
 }
 
 const MtDTI& uCnsGroup::cNode::getDTI() const {
@@ -383,10 +473,6 @@ void uCnsGroup::cNode::createProperty(MtPropertyList& s) {
 MtUI* uCnsGroup::cNode::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
-
-inline uCnsGroup::cNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uCnsGroup::cNode::MyDTI uCnsGroup::cNode::DTI("uCnsGroup::cNode", &::MtObject::DTI, 16ul, 0u, 0u);
 
 MtObject* uCnsGroup::cNode::MyDTI::newInstance() const {
     return new (16u) uCnsGroup::cNode;
@@ -412,12 +498,39 @@ uModel::Joint* uCnsGroup::cCnsChild::getDependentJoint(u32 Idx) {
     return mpGroup->getDependentJoint(mIndex, Idx);
 }
 
+__attribute__((weak)) MtObject* uCnsGroup::cCnsChild::MyDTI::newInstance() const {
+    DDON_STUB("uCnsGroup::cCnsChild::MyDTI::newInstance")
+    return nullptr;
+}
+
+inline uCnsGroup::cNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uCnsGroup::cNode::MyDTI uCnsGroup::cNode::DTI("uCnsGroup::cNode", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline uCnsGroup::cGroup::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uCnsGroup::cGroup::MyDTI uCnsGroup::cGroup::DTI("uCnsGroup::cGroup", &::MtObject::DTI, 48ul, 0u, 0u);
+
 inline uCnsGroup::cCnsChild::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uCnsGroup::cCnsChild::MyDTI uCnsGroup::cCnsChild::DTI("uCnsGroup::cCnsChild", &::uConstraint::DTI, 168ul, 0u, 2u);
 
-__attribute__((weak)) MtObject* uCnsGroup::cCnsChild::MyDTI::newInstance() const {
-    DDON_STUB("uCnsGroup::cCnsChild::MyDTI::newInstance")
-    return nullptr;
+inline uCnsGroup::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uCnsGroup::MyDTI uCnsGroup::DTI("uCnsGroup", &::uConstraint::DTI, 176ul, 0u, 1u);
+
+inline void uCnsGroup::cCnsChild::operator delete[](void* p_addr) {
+    // unproven
+    ::MtMemoryAllocator::getAllocator(::uCnsGroup::cCnsChild::DTI)->memFree(p_addr);
+}
+
+inline void* uCnsGroup::cCnsChild::operator new[](size_t sz, u32 align) {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uCnsGroup::cCnsChild::DTI)->memAlloc(sz, align, ::uCnsGroup::cCnsChild::DTI.getID());
+}
+
+inline void* uCnsGroup::cGroup::operator new(size_t sz, u32 align) {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uCnsGroup::cGroup::DTI)->memAlloc(sz, align, ::uCnsGroup::cGroup::DTI.getID());
 }
 

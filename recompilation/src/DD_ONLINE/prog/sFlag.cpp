@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "sFlag.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -8,6 +9,9 @@
 #include "../../MT/MtObject.h"
 #include "../../XFramework/cSystem.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
@@ -21,13 +25,11 @@ void* sFlag::operator new(size_t sz, u32 align) {
 }
 
 sFlag::sFlag() {
-    DDON_STUB("sFlag::sFlag")
-    /* stub */
+    mpInstance = this;
+    init();
 }
 
 sFlag::~sFlag() {
-    DDON_STUB("sFlag::~sFlag")
-    /* stub */
 }
 
 void sFlag::createProperty(MtPropertyList& s) {
@@ -50,22 +52,27 @@ void sFlag::move() {
     update();
 }
 
-__attribute__((weak)) void sFlag::clear() {
+void sFlag::clear() {
 }
 
-__attribute__((weak)) bool sFlag::update() {
-    DDON_STUB("sFlag::update")
-    return {};
+bool sFlag::update() {
+    mStatusFlag.clear();
+    return true;
 }
 
-__attribute__((weak)) void sFlag::resetSystemFlagStage() {
-    DDON_STUB("sFlag::resetSystemFlagStage")
-    /* stub */
+void sFlag::resetSystemFlagStage() {
+    nDDOUtility::cBitSet<32>& t0 = sFlag::getInstance()->mSystemFixFlag;
+    t0.off(3);
+    t0.off(11);
+    t0.off(14);
+    t0.off(15);
+    t0.off(16);
+    t0.off(17);
+    t0.off(18);
 }
 
-__attribute__((weak)) bool sFlag::isHumanEventBusy() const {
-    DDON_STUB("sFlag::isHumanEventBusy")
-    return {};
+bool sFlag::isHumanEventBusy() const {
+    return sFlag::getInstance()->chkFlag_SystemFix(11) || sFlag::getInstance()->chkFlag_SystemFix(5) || sFlag::getInstance()->chkFlag_SystemFix(6);
 }
 
 __attribute__((weak)) void sFlag::setFlag(u32 Type, u32 FlagNo, bool Set, bool IsHost, bool IsRecv) {
@@ -79,8 +86,7 @@ inline sFlag::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, 
 
 sFlag::MyDTI sFlag::DTI("sFlag", &::cSystem::DTI, 912ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* sFlag::MyDTI::newInstance() const {
-    DDON_STUB("sFlag::MyDTI::newInstance")
-    return nullptr;
+MtObject* sFlag::MyDTI::newInstance() const {
+    return new (16u) sFlag;
 }
 

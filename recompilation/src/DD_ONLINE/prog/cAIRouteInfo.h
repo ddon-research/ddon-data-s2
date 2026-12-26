@@ -123,6 +123,22 @@ inline void* cAIRouteInfoParts::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline cAIRouteInfoParts::cAIRouteInfoParts() {
+    mNodeEdgeBegin.p0 = MtVector3::Zero;
+    mNodeEdgeBegin.p1 = MtVector3::Zero;
+    mNodeRealPosEnd = MtVector3::Zero;
+    mRouteInfoID = 0;
+    mMinZ = 0.0f;
+    mMaxZ = 0.0f;
+    mMinX = 0.0f;
+    mMaxX = 0.0f;
+    mNodeIndexBegin = 0;
+}
+
+inline void* cAIRouteInfoParts::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cAIRouteInfoParts::DTI)->memAlloc(sz, align, ::cAIRouteInfoParts::DTI.::MtDTI::getID());
+}
+
 inline void* cAIRouteInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cAIRouteInfo::DTI)->memAlloc(sz, align, ::cAIRouteInfo::DTI.::MtDTI::getID());
 }

@@ -142,6 +142,49 @@ inline nCaplink::ContentListGetReqCtx::ContentListGetReqCtx() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+#include "cCaplinkDataDef.h"
+
+inline u32 nCaplink::ContentListGetAns::getContentCount() const {
+    return mContentInfoTbl.length();
+}
+
+inline nCaplink::cContentInfo* nCaplink::ContentListGetAns::getContentInfo(s32 index) const {
+    return static_cast<nCaplink::cContentInfo*>(mContentInfoTbl.at(index));
+}
+
+inline u32 nCaplink::ContentListGetAns::getContentTotal() const {
+    // unproven
+    return mTotal;
+}
+
+__attribute__((used)) inline void nCaplink::ContentListGetAns::init() {
+    nCaplink::ContextListener::init();
+    mContentInfoTbl.setAutoDelete(true);
+    mContentInfoTbl.deleteAll(true);
+    mTotal = 0;
+}
+
+inline void nCaplink::ContentListGetAns::setContentInfoTbl(MtArray& entry_list) {
+    for (u32 i = 0; i < entry_list.length(); i++) {
+        nCaplink::cContentInfo* info = new (16u) nCaplink::cContentInfo(*static_cast<nCaplink::cContentInfo*>(entry_list[i]));
+        if (info != nullptr) {
+            mContentInfoTbl.add(info);
+        }
+    }
+}
+
+inline void nCaplink::ContentListGetAns::setTotal(s32 total) {
+    mTotal = total;
+}
+
+inline nCaplink::ContentListGetReqCtx::JsonParser::JsonParser() {
+    // unproven
+}
+
+inline void nCaplink::ContentListGetReqCtx::JsonParser::setParent(nCaplink::ContentListGetReqCtx* parent) {
+    mpParent = parent;
+    mbArray = false;
+}
 
 inline void nCaplink::ContentListGetReqCtx::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCaplink::ContentListGetReqCtx::DTI)->memFree(p_addr);

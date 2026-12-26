@@ -216,6 +216,41 @@ inline void* uGUIDamage::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void uGUIDamage::stInstInfo::init() {
+    mEnable = false;
+    mType = TYPE_DAMAGE;
+    mFlags = FLAG_NONE;
+    mValue = 0;
+    mRate = 0.0f;
+    mDamageScale = 1.0f;
+    mStep = STEP_INVALID;
+    mElapsedTime = 0.0f;
+    mpOBJ_msg_m_txt = nullptr;
+    mpOBJ_msg_ColorAdjust = nullptr;
+    mpINST_msg = nullptr;
+    mpINST_fix_status = nullptr;
+    mpINST_Null_status = nullptr;
+    mpOBJ_msg_system_m_txt = nullptr;
+    mpOBJ_msg_system_ColorAdjust = nullptr;
+    mpINST_msg_system = nullptr;
+    mpOBJ_msg_damage_m_damage = nullptr;
+    mpOBJ_msg_damage_ColorAdjust = nullptr;
+    mpINST_msg_damage = nullptr;
+    mpINST_Null_damege = nullptr;
+    mPos = MtVector3::Zero;
+    mPosOfs = MtVector2::Zero;
+    mPosMoveY = 0.0f;
+}
+
+inline void uGUIDamage::stInstInfo::setColorScale(const MtVector4& colorScale) {
+    if (mpOBJ_msg_ColorAdjust != nullptr) {
+        mpOBJ_msg_ColorAdjust->setColorScale(colorScale);
+    }
+    if (mpINST_Null_status != nullptr) {
+        mpINST_Null_status->setColorScale(colorScale);
+    }
+}
+
 inline MtAllocator* uGUIDamage::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIDamage::DTI);
 }

@@ -395,6 +395,10 @@ inline rZone::cGroupManager::cGroupManager() {
     this->mpGrid = nullptr;
 }
 
+inline bool rZone::cGroupManager::isNoGroupLayoutManager() const {
+    return this->mGroupID == -1;
+}
+
 inline rZone::cMemoryHeader::cGridInfo::cGridInfo() {
     mGridRegisterNum = 0;
     mGridCellNum = 0;
@@ -607,6 +611,34 @@ inline void rZone::cMemoryHeader::cGroupInfo::importGroupInfo(rZone& owner, u32 
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline u32 rZone::getBroadPhaseMode() const {
+    return mBroadPhaseMode;
+}
+
+inline cGridCollision* rZone::getGrid() const {
+    return mpGrid;
+}
+
+inline cGridCollisionRegistInfo* rZone::getGridRegisterInfo(u32 index) {
+    // unproven
+    if (mBroadPhaseMode == 2 && index >= mLayoutElementsNum) {
+        return nullptr;
+    }
+    return &mpGridRegisterInfo[index];
+}
+
+inline u32 rZone::getLayoutElementNum() const {
+    return mLayoutElementsNum;
+}
+
+inline cGridCollisionRegistInfo* rZone::cGroupManager::getGridRegisterInfo(u32 index) {
+    // unproven
+    if (index < getGroupLayoutIndexNum()) {
+        return &mpGridRegisterInfo[index];
+    }
+    return nullptr;
+}
 
 inline void rZone::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::rZone::DTI)->memFree(p_addr);

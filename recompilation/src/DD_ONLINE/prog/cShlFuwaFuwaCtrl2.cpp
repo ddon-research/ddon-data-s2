@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include <ymath.h>
 #include "cShlFuwaFuwaCtrl2.h"
 #include "../../MT/MtDTI.h"
@@ -10,6 +11,9 @@
 #include "cGeneralPoint.h"
 #include "cGeneralPointPtr.h"
 #include "../../generated/shared/nDDOMath.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/uCoord.h"
 #include "uDDOModel.h"
 #include "uShlBase.h"
@@ -22,7 +26,6 @@ const MtDTI& cShlFuwaFuwaCtrl2::getDTI() const {
 }
 
 cShlFuwaFuwaCtrl2::cShlFuwaFuwaCtrl2() {
-    // Approximate from the ELF
     mPos = MtVector3::Zero;
     mDisplace = MtVector3::Zero;
     mPeriodTimer = MtVector3::Zero;
@@ -41,12 +44,27 @@ cShlFuwaFuwaCtrl2::cShlFuwaFuwaCtrl2() {
 cShlFuwaFuwaCtrl2::~cShlFuwaFuwaCtrl2() {
 }
 
-__attribute__((weak)) void cShlFuwaFuwaCtrl2::createProperty(MtPropertyList& s) {
+void cShlFuwaFuwaCtrl2::createProperty(MtPropertyList& s) {
 }
 
-__attribute__((weak)) void cShlFuwaFuwaCtrl2::init(uShlBase* pShl, const cShlFuwaFuwaInfo2& srcInfo) {
-    DDON_STUB("cShlFuwaFuwaCtrl2::init")
-    /* stub */
+void cShlFuwaFuwaCtrl2::init(uShlBase* pShl, const cShlFuwaFuwaInfo2& srcInfo) {
+    if (pShl == nullptr) {
+        return;
+    }
+    mInitPeriod = MtVector3(srcInfo.mPeriod, srcInfo.mPeriod, srcInfo.mPeriod);
+    mInitScale = MtVector3(srcInfo.mScale, srcInfo.mScale, srcInfo.mScale);
+    mInitRandom = MtVector3(srcInfo.mRandom, srcInfo.mRandom, srcInfo.mRandom);
+    mPeriod = mInitPeriod;
+    mPeriodTimer = mInitPeriod;
+    mScale = mInitScale;
+    mSeqTimer = srcInfo.mTime;
+    mInitInterFrame = srcInfo.mInterFrame;
+    mInterFrame = mInitInterFrame;
+    mFuwaFuwaOption = srcInfo.mFuwaFuwaOption;
+    mIsEnd = false;
+    mPos = MtVector3::Zero;
+    mInitShlDir = pShl->getFinalQuat().getDirection();
+    updateFuwa(pShl, 1.0f);
 }
 
 __attribute__((weak)) void cShlFuwaFuwaCtrl2::updateFuwa(uShlBase* pShl, f32 deltaTime) {
@@ -54,12 +72,7 @@ __attribute__((weak)) void cShlFuwaFuwaCtrl2::updateFuwa(uShlBase* pShl, f32 del
     /* stub */
 }
 
-inline cShlFuwaFuwaCtrl2::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cShlFuwaFuwaCtrl2::MyDTI cShlFuwaFuwaCtrl2::DTI("cShlFuwaFuwaCtrl2", &::MtObject::DTI, 192ul, 0u, 0u);
-
 MtObject* cShlFuwaFuwaCtrl2::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cShlFuwaFuwaCtrl2;
 }
 
@@ -89,7 +102,6 @@ void cShlFuwaFuwaInfo2::createProperty(MtPropertyList& s) {
 }
 
 void cShlFuwaFuwaInfo2::copy(const cShlFuwaFuwaInfo2& srcInfo) {
-    // Approximate from the ELF
     mPeriod = srcInfo.mPeriod;
     mScale = srcInfo.mScale;
     mRandom = srcInfo.mRandom;
@@ -98,11 +110,15 @@ void cShlFuwaFuwaInfo2::copy(const cShlFuwaFuwaInfo2& srcInfo) {
     mFuwaFuwaOption = srcInfo.mFuwaFuwaOption;
 }
 
+MtObject* cShlFuwaFuwaInfo2::MyDTI::newInstance() const {
+    return new (16u) cShlFuwaFuwaInfo2;
+}
+
 inline cShlFuwaFuwaInfo2::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cShlFuwaFuwaInfo2::MyDTI cShlFuwaFuwaInfo2::DTI("cShlFuwaFuwaInfo2", &::MtObject::DTI, 32ul, 0u, 0u);
 
-MtObject* cShlFuwaFuwaInfo2::MyDTI::newInstance() const {
-    return new (16u) cShlFuwaFuwaInfo2;
-}
+inline cShlFuwaFuwaCtrl2::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cShlFuwaFuwaCtrl2::MyDTI cShlFuwaFuwaCtrl2::DTI("cShlFuwaFuwaCtrl2", &::MtObject::DTI, 192ul, 0u, 0u);
 

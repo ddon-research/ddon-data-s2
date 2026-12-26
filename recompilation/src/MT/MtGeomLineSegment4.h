@@ -78,6 +78,9 @@ inline void* MtGeomLineSegment4::operator new(size_t sz, void* p_addr) {
 #include "MtAllocator.h"
 #include "MtMemoryAllocator.h"
 
+inline MtGeomLineSegment4::MtGeomLineSegment4() : MtGeometry(MtGeometry::TYPE_LINE_SEGMENT4) {
+}
+
 inline void MtGeomLineSegment4::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::MtGeomLineSegment4::DTI)->memFree(p_addr);
 }

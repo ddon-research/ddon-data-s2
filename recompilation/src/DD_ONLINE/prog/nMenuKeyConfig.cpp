@@ -1,13 +1,17 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "nMenuKeyConfig.h"
 #include "../../MT/MtCollection.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtString.h"
 #include "cKeyCustom.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nGUIKeyConfig.h"
 #include "../../generated/shared/nKeyCustom.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rKeyConfigTextTable.h"
 #include "../../XFramework/sGUI.h"
 #include "sGUIExt.h"
@@ -83,7 +87,7 @@ nMenuKeyConfig::KeyCustomManagers::~KeyCustomManagers() {
     mKeyCustomManagers[2] = nullptr;
 }
 
-__attribute__((weak)) void nMenuKeyConfig::KeyCustomManagers::init() {
+void nMenuKeyConfig::KeyCustomManagers::init() {
     for (u32 i = 0; i < sizeof(mKeyCustomManagers) / sizeof(mKeyCustomManagers[0]); ++i) {
         cKeyCustomManager* const new_key_custom_manager = new (16u) cKeyCustomManager;
         if (new_key_custom_manager != nullptr) {
@@ -94,7 +98,7 @@ __attribute__((weak)) void nMenuKeyConfig::KeyCustomManagers::init() {
     }
 }
 
-__attribute__((weak)) void nMenuKeyConfig::KeyCustomManagers::init(const nMenuKeyConfig::KeyCustomManagers& source) {
+void nMenuKeyConfig::KeyCustomManagers::init(const nMenuKeyConfig::KeyCustomManagers& source) {
     for (u32 i = 0; i < 3; ++i) {
         cKeyCustomManager* const new_key_custom_manager = new (16u) cKeyCustomManager();
         if (new_key_custom_manager != nullptr) {
@@ -124,20 +128,20 @@ void nMenuKeyConfig::KeyCustomManagers::release() {
     mKeyCustomManagers[2] = nullptr;
 }
 
-__attribute__((weak)) void nMenuKeyConfig::KeyCustomManagers::apply(u32 categoryNo, const nMenuKeyConfig::KeyCustomManagers& source, u32 sourceCategoryNo) {
-        cKeyCustomManager* const key_custom_manager = getManager(categoryNo);
-        cKeyCustomManager* const other_key_custom_manager = source.getManager(sourceCategoryNo);
-        if (other_key_custom_manager == nullptr) {
-            return;
-        }
-        if (key_custom_manager == nullptr) {
-            return;
-        }
-        if (key_custom_manager == other_key_custom_manager) {
-            return;
-        }
-        *key_custom_manager = *other_key_custom_manager;
-        key_custom_manager->checkOverlap();
+void nMenuKeyConfig::KeyCustomManagers::apply(u32 categoryNo, const nMenuKeyConfig::KeyCustomManagers& source, u32 sourceCategoryNo) {
+    cKeyCustomManager* const key_custom_manager = getManager(categoryNo);
+    cKeyCustomManager* const other_key_custom_manager = source.getManager(sourceCategoryNo);
+    if (other_key_custom_manager == nullptr) {
+        return;
+    }
+    if (key_custom_manager == nullptr) {
+        return;
+    }
+    if (key_custom_manager == other_key_custom_manager) {
+        return;
+    }
+    *key_custom_manager = *other_key_custom_manager;
+    key_custom_manager->checkOverlap();
 }
 
 void nMenuKeyConfig::KeyCustomManagers::apply(u32 categoryNo, const nMenuKeyConfig::KeyCustomManagers& source) {
@@ -220,9 +224,17 @@ bool nMenuKeyConfig::KeyCustomManagers::isExistOverlap(u32 categoryNo) const {
     return false;
 }
 
-__attribute__((weak)) void nMenuKeyConfig::KeyCustomManagers::setBlank(u32 categoryNo, nKeyCustom::KB_CUSTOM keyCustom) {
-    DDON_STUB("nMenuKeyConfig::KeyCustomManagers::setBlank")
-    /* stub */
+void nMenuKeyConfig::KeyCustomManagers::setBlank(u32 categoryNo, nKeyCustom::KB_CUSTOM keyCustom) {
+    if (categoryNo <= 2u) {
+        cKeyCustomManager* const key_custom_manager = mKeyCustomManagers[categoryNo];
+        if (key_custom_manager != nullptr) {
+            cKeyCustom* const key_custom_data = static_cast<cKeyCustom*>(key_custom_manager->mCustomArray.mpArray[keyCustom]);
+            if (key_custom_data != nullptr) {
+                key_custom_data->setKbmBlank();
+                key_custom_manager->checkOverlap();
+            }
+        }
+    }
 }
 
 void nMenuKeyConfig::KeyCustomManagers::restore(u32 categoryNo, nKeyCustom::KB_CUSTOM keyCustom) {
@@ -262,9 +274,11 @@ MT_CTSTR nMenuKeyConfig::KeyCustomManagers::getName(u32 categoryNo) const {
     return "";
 }
 
-__attribute__((weak)) void nMenuKeyConfig::KeyCustomManagers::setName(u32 categoryNo, MT_CTSTR name) {
-    DDON_STUB("nMenuKeyConfig::KeyCustomManagers::setName")
-    /* stub */
+void nMenuKeyConfig::KeyCustomManagers::setName(u32 categoryNo, MT_CTSTR name) {
+    cKeyCustomManager* key_custom_manager = getManager(categoryNo);
+    if (key_custom_manager != nullptr) {
+        key_custom_manager->setUserName(name);
+    }
 }
 
 MT_CTSTR nMenuKeyConfig::KeyListItems::getGroupName(s32 groupId) const {
@@ -337,19 +351,136 @@ MT_CTSTR nMenuKeyConfig::KeyListItems::getDetail(u32 itemIndex, u32 categoryList
     }
 }
 
-__attribute__((weak)) nGUIKeyConfig::KEY_STATE nMenuKeyConfig::KeyListItems::getState(u32 itemIndex, u32 categoryListIndex) const {
-    DDON_STUB("nMenuKeyConfig::KeyListItems::getState")
-    return {};
+nGUIKeyConfig::KEY_STATE nMenuKeyConfig::KeyListItems::getState(u32 itemIndex, u32 categoryListIndex) const {
+    // Approximate from the ELF
+    if (mResTextTable != nullptr) {
+        const nKeyConfigTextTable::cKeyText* t0 = mResTextTable->getSortedData(itemIndex);
+        if (t0 != nullptr) {
+            if (t0->mKeyCustom != 0) {
+                if (categoryListIndex <= 2u) {
+                    cKeyCustomManager* const key_custom_manager = mKeyCustomManagers.mKeyCustomManagers[categoryListIndex];
+                    if (key_custom_manager != nullptr) {
+                        cKeyCustom* const key_custom_data = static_cast<cKeyCustom*>(key_custom_manager->mCustomArray.mpArray[t0->mKeyCustom]);
+                        if (key_custom_data != nullptr) {
+                            u8 t1 = key_custom_data->mSt.mKbcIndex;
+                            if (static_cast<cKeyCustom*>(::sInputManager::getInstance()->mCommonKeyDefaultManager.mCustomArray.mpArray[t1])->isKbmNoChange()) {
+                                return static_cast<nGUIKeyConfig::KEY_STATE>(static_cast<unsigned long>(key_custom_data->isOverlap()) | 2);
+                            } else {
+                                if (!key_custom_data->isOverlap()) {
+                                    if (::sInputManager::getInstance()->editCompare(*key_custom_manager, categoryListIndex, static_cast<nKeyCustom::KB_CUSTOM>(t1))) {
+                                        return static_cast<nGUIKeyConfig::KEY_STATE>(!::sInputManager::getInstance()->editCompareDefault(*key_custom_manager, static_cast<nKeyCustom::KB_CUSTOM>(t1)) * 5);
+                                    } else {
+                                        return ::nGUIKeyConfig::KEY_STATE_POSSIBLE_OK_DIFFERED_FROM_CURRENT;
+                                    }
+                                } else {
+                                    return ::nGUIKeyConfig::KEY_STATE_POSSIBLE_NG;
+                                }
+                            }
+                        } else {
+                            return ::nGUIKeyConfig::KEY_STATE_POSSIBLE_OK;
+                        }
+                    } else {
+                        return ::nGUIKeyConfig::KEY_STATE_POSSIBLE_OK;
+                    }
+                } else {
+                    return ::nGUIKeyConfig::KEY_STATE_POSSIBLE_OK;
+                }
+            } else {
+                return ::nGUIKeyConfig::KEY_STATE_POSSIBLE_OK;
+            }
+        } else {
+            return ::nGUIKeyConfig::KEY_STATE_POSSIBLE_OK;
+        }
+    } else {
+        return ::nGUIKeyConfig::KEY_STATE_POSSIBLE_OK;
+    }
 }
 
-__attribute__((weak)) s32 nMenuKeyConfig::KeyListItems::getOverlapSerialNumber(u32 itemIndex, u32 categoryListIndex) const {
-    DDON_STUB("nMenuKeyConfig::KeyListItems::getOverlapSerialNumber")
-    return {};
+s32 nMenuKeyConfig::KeyListItems::getOverlapSerialNumber(u32 itemIndex, u32 categoryListIndex) const {
+    u32 v3_9;
+    if (mResTextTable == nullptr) {
+        v3_9 = 0xFFFFFFFF;
+    } else {
+        const nKeyConfigTextTable::cKeyText* t0 = mResTextTable->getSortedData(itemIndex);
+        if (t0 == nullptr) {
+            v3_9 = 0xFFFFFFFF;
+        } else {
+            if (t0->mKeyCustom == 0) {
+                v3_9 = 0xFFFFFFFF;
+            } else {
+                if (categoryListIndex > 2u) {
+                    v3_9 = 0xFFFFFFFF;
+                } else {
+                    if (mKeyCustomManagers.mKeyCustomManagers[categoryListIndex] == nullptr) {
+                        v3_9 = 0xFFFFFFFF;
+                    } else {
+                        if (mKeyCustomManagers.mKeyCustomManagers[categoryListIndex]->mCustomArray.::MtArray::mpArray[t0->mKeyCustom] == nullptr) {
+                            v3_9 = 0xFFFFFFFF;
+                        } else {
+                            nKeyCustom::KB_CUSTOM v0_10 = static_cast<cKeyCustom*>(mKeyCustomManagers.mKeyCustomManagers[categoryListIndex]->mCustomArray.::MtArray::mpArray[t0->mKeyCustom])->mOverlapKeyCustom;
+                            if (v0_10 == ::nKeyCustom::KEY_CUSTOM_NOTHING) {
+                                v3_9 = 0xFFFFFFFF;
+                            } else {
+                                u32 v0_11 = getItemNum(categoryListIndex);
+                                if (v0_11 == 0) {
+                                    v3_9 = 0xFFFFFFFF;
+                                } else {
+                                    for (unsigned int i0_3 = 0;;) {
+                                        if (mResTextTable != nullptr) {
+                                            const nKeyConfigTextTable::cKeyText* t1 = mResTextTable->getSortedData(i0_3);
+                                            if (t1 != nullptr) {
+                                                if (t1->mKeyCustom == static_cast<unsigned int>(v0_10)) {
+                                                    v3_9 = t1->mSerialNumber;
+                                                    return static_cast<s32>(v3_9);
+                                                }
+                                            }
+                                        }
+                                        if ((i0_3 + 1u) < v0_11) {
+                                            i0_3 += 1u;
+                                        } else {
+                                            break;
+                                        }
+                                    }
+                                    v3_9 = 0xFFFFFFFF;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return static_cast<s32>(v3_9);
 }
 
-__attribute__((weak)) u32 nMenuKeyConfig::KeyListItems::getOption(u32 itemIndex, u32 categoryListIndex) const {
-    DDON_STUB("nMenuKeyConfig::KeyListItems::getOption")
-    return {};
+u32 nMenuKeyConfig::KeyListItems::getOption(u32 itemIndex, u32 categoryListIndex) const {
+    if (mResTextTable != nullptr) {
+        const nKeyConfigTextTable::cKeyText* t0 = mResTextTable->getSortedData(itemIndex);
+        if (t0 != nullptr) {
+            if (t0->mKeyCustom != 0) {
+                if (categoryListIndex <= 2u) {
+                    if (mKeyCustomManagers.mKeyCustomManagers[categoryListIndex] != nullptr) {
+                        cKeyCustom* const key_custom_data = static_cast<cKeyCustom*>(mKeyCustomManagers.mKeyCustomManagers[categoryListIndex]->mCustomArray.::MtArray::mpArray[t0->mKeyCustom]);
+                        if (key_custom_data != nullptr) {
+                            return static_cast<u32>(key_custom_data->mStR.mKbmResFlag & 1);
+                        } else {
+                            return 0;
+                        }
+                    } else {
+                        return 0;
+                    }
+                } else {
+                    return 0;
+                }
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    } else {
+        return 0;
+    }
 }
 
 nKeyCustom::KB_CUSTOM nMenuKeyConfig::KeyListItems::getKeyCustom(u32 itemIndex) const {
@@ -366,7 +497,6 @@ nKeyCustom::KB_CUSTOM nMenuKeyConfig::KeyListItems::getKeyCustom(u32 itemIndex) 
 }
 
 cKeyCustom* nMenuKeyConfig::KeyListItems::getKeyCustomData(u32 itemIndex, u32 categoryListIndex) const {
-    // Approximate from the ELF
     if (mResTextTable != nullptr) {
         const nKeyConfigTextTable::cKeyText* t0 = mResTextTable->getSortedData(itemIndex);
         if (t0 != nullptr) {

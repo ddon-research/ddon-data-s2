@@ -18,7 +18,7 @@ void* CDataRaidBossRegionInfo::operator new(size_t sz, u32 align) {
     return CDataRaidBossRegionInfo::getAllocator()->memAlloc(sz, align, CDataRaidBossRegionInfo::DTI.getID());
 }
 
-__attribute__((weak)) void CDataRaidBossRegionInfo::operator delete(void* p_addr) {
+void CDataRaidBossRegionInfo::operator delete(void* p_addr) {
     CDataRaidBossRegionInfo::getAllocator()->memFree(p_addr);
 }
 
@@ -34,7 +34,7 @@ const MtDTI& CDataRaidBossUnitInfo::getDTI() const {
     return CDataRaidBossUnitInfo::DTI;
 }
 
-__attribute__((weak)) void CDataRaidBossUnitInfo::operator delete(void* p_addr) {
+void CDataRaidBossUnitInfo::operator delete(void* p_addr) {
     CDataRaidBossUnitInfo::getAllocator()->memFree(p_addr);
 }
 
@@ -50,7 +50,7 @@ const MtDTI& CDataRaidBossUploadInfo::getDTI() const {
     return CDataRaidBossUploadInfo::DTI;
 }
 
-__attribute__((weak)) void CDataRaidBossUploadInfo::operator delete(void* p_addr) {
+void CDataRaidBossUploadInfo::operator delete(void* p_addr) {
     CDataRaidBossUploadInfo::getAllocator()->memFree(p_addr);
 }
 

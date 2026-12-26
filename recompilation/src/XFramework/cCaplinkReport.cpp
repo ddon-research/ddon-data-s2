@@ -29,19 +29,85 @@ void* nCaplink::ReportReqCtx::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nCaplink::ReportReqCtx::DTI)->memAlloc(sz, align, ::nCaplink::ReportReqCtx::DTI.mID);
 }
 
-nCaplink::ReportReqCtx::ReportReqCtx(MT_CTSTR unique_id, s8 place, MT_CTSTR detail) {
-    DDON_STUB("nCaplink::ReportReqCtx::ReportReqCtx")
-    /* stub */
+nCaplink::ReportReqCtx::ReportReqCtx(MT_CTSTR unique_id, s8 place, MT_CTSTR detail) : nCaplink::HttpRequestContext(78) {
+    mUniqueId = unique_id;
+    mPlace = place;
+    mDetail = detail;
 }
 
-__attribute__((weak)) void nCaplink::ReportReqCtx::update() {
-    DDON_STUB("nCaplink::ReportReqCtx::update")
-    /* stub */
+void nCaplink::ReportReqCtx::update() {
+    nCaplink::HttpRequestContext::update();
+    switch (mHttpClientListener.getStatus()) {
+    case HttpClientListener::STATUS_FIN: {
+        MtString str;
+        s32 ret = nCaplink::Object::decryptString(str, mHttpClientListener.getRecieveStr(), nCaplink::Object::getCommonKey());
+        if (ret != 0) {
+            nCaplink::ReportAns* pListener = static_cast<nCaplink::ReportAns*>(mpListener);
+            if (pListener != nullptr) {
+                pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                pListener->setError(3, ret, "decryptString unknown error.");
+            }
+        } else {
+            MtMemoryStream stream(const_cast<char*>(str.ptr()), str.length(), 1);
+            MtJsonReader json_reader(stream);
+            nCaplink::ReportReqCtx::JsonParser parser;
+            parser.setParent(this);
+            json_reader.parse(parser);
+            nCaplink::ReportAns* pListener = static_cast<nCaplink::ReportAns*>(mpListener);
+            if (pListener != nullptr) {
+                if (mCode == 20000) {
+                    pListener->setStatus(nCaplink::ContextListener::STATUS_FINISH);
+                } else {
+                    pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                    pListener->setError(2, mCode, mDetailMessage.ptr());
+                }
+            }
+        }
+        mIsInProgress = false;
+        break;
+    }
+    case HttpClientListener::STATUS_ERROR: {
+        nCaplink::ReportAns* pListener = static_cast<nCaplink::ReportAns*>(mpListener);
+        if (pListener != nullptr) {
+            pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+            pListener->setError(0, mHttpClientListener.getError(), "cHttpClient Error.");
+        }
+        mIsInProgress = false;
+        break;
+    }
+    case HttpClientListener::STATUS_MAINTENANCE: {
+        nCaplink::ReportAns* pListener = static_cast<nCaplink::ReportAns*>(mpListener);
+        if (pListener != nullptr) {
+            pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+            pListener->setError(2, 9000, "Caplink Maintenance.");
+        }
+        mIsInProgress = false;
+        break;
+    }
+    }
 }
 
-__attribute__((weak)) void nCaplink::ReportReqCtx::request() {
-    DDON_STUB("nCaplink::ReportReqCtx::request")
-    /* stub */
+void nCaplink::ReportReqCtx::request() {
+    mResultCode = 0;
+    if (mpHttpClient != nullptr) {
+        MtString data, tmp;
+        data.format("unique_id=%s", mUniqueId.ptr());
+        if (mPlace >= 0) {
+            data += tmp.format("&place=%d", mPlace);
+        }
+        if (mDetail.length() != 0) {
+            data += tmp.format("&detail=%s", mDetail.ptr());
+        }
+        s32 ret = mpHttpClient->sendRequest(&mHttpClientListener, nCaplink::Object::sCaplinkUrl, makeRequestBody("/report", data), 0, nullptr, nullptr, 0);
+        if (ret != 0) {
+            nCaplink::ReportAns* pListener = static_cast<nCaplink::ReportAns*>(mpListener);
+            if (pListener != nullptr) {
+                pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                pListener->setError(0, ret, "http send error.");
+            }
+            mIsInProgress = false;
+        }
+    }
 }
 
 inline nCaplink::ReportReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -49,7 +115,6 @@ inline nCaplink::ReportReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size
 nCaplink::ReportReqCtx::MyDTI nCaplink::ReportReqCtx::DTI("ReportReqCtx", &::nCaplink::HttpRequestContext::DTI, 128ul, 0u, 0u);
 
 MtObject* nCaplink::ReportReqCtx::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nCaplink::ReportReqCtx;
 }
 
@@ -68,7 +133,7 @@ void nCaplink::ReportReqCtx::JsonParser::fieldName(MT_CTSTR chars, const u32 len
     }
 }
 
-__attribute__((weak)) void nCaplink::ReportReqCtx::JsonParser::string(MT_CTSTR chars, const u32 length) {
+void nCaplink::ReportReqCtx::JsonParser::string(MT_CTSTR chars, const u32 length) {
     if (mbDetailMessage) {
         nCaplink::ReportReqCtx* t2 = mpParent;
         char t1[256];
@@ -77,7 +142,7 @@ __attribute__((weak)) void nCaplink::ReportReqCtx::JsonParser::string(MT_CTSTR c
     }
 }
 
-__attribute__((weak)) void nCaplink::ReportReqCtx::JsonParser::number(u64 value) {
+void nCaplink::ReportReqCtx::JsonParser::number(u64 value) {
 }
 
 void nCaplink::ReportReqCtx::JsonParser::number(s64 value) {
@@ -87,6 +152,6 @@ void nCaplink::ReportReqCtx::JsonParser::number(s64 value) {
     mpParent->mCode = static_cast<s32>(static_cast<unsigned int>(value));
 }
 
-__attribute__((weak)) void nCaplink::ReportReqCtx::JsonParser::number(f64 value) {
+void nCaplink::ReportReqCtx::JsonParser::number(f64 value) {
 }
 

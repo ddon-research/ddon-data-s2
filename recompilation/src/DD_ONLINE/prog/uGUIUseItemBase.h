@@ -15,6 +15,7 @@
 #include "nGUIExt.h"
 #include "nGUIItem.h"
 #include "sGUIExt.h"
+#include "uGUIBase.h"
 #include "uGUIsMenuBase.h"
 
 // Forward declarations
@@ -27,15 +28,19 @@ class MtVector4;
 class cItemParam;
 namespace nGUIItem { class cItem; }
 namespace nGUIItem { class cItemList; }
+class rGUI;
 class uGUIBase;
 class uGUIPopCmd01;
 class uGUIPopDetail01;
 class uGUIPopListDialog;
 class uGUIPopNumber01;
+class uGUIShop;
 class uGUIShopBuy;
+class uGUIStorage;
 class uGUISystemMsg;
 
 // Declarations
+class uGUIItemIcon;
 class uGUIUseItemBase;
 
 // Type aliases from DWARF
@@ -46,8 +51,50 @@ using s32 = int;
 using size_t = _Sizet;
 using u32 = unsigned int;
 
+class uGUIItemIcon : public uGUIsMenuBase
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    uGUIItemIcon();
+    virtual ~uGUIItemIcon();
+    virtual bool loadResource();  // vtable slot 76
+    virtual void setup();  // vtable slot 6
+    virtual void kill();  // vtable slot 16
+    virtual void move();  // vtable slot 9
+    virtual void setItemData(nGUIItem::cItem& item);  // vtable slot 96
+protected:
+    rGUI* mpGUIRes;  // offset: 0x958
+    uGUIBase::cReferenceUIIconItem mIcon;  // offset: 0x960
+    nGUIItem::cItem mItemData;  // offset: 0xae0
+public:
+    static MyDTI DTI;
+};
+
 class uGUIUseItemBase : public uGUIsMenuBase
 {
+    friend class uGUIShop;
+    friend class uGUIStorage;
 public:
     enum POPUP
     {
@@ -282,6 +329,10 @@ public:
     static MyDTI DTI;
 };
 
+inline void* uGUIItemIcon::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
 inline void* uGUIUseItemBase::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -332,6 +383,20 @@ inline uGUIUseItemBase::cGetItemInfo::cGetItemInfo() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+template <typename T>
+void uGUIUseItemBase::clearZero(T& data) {
+    memset(&data, 0, sizeof(T));
+}
+
+inline uGUIUseItemBase::stPopup::stPopup() {
+    mPosEnable = false;
+    mPos = MtVector3::Zero;
+}
+
+inline void uGUIItemIcon::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uGUIItemIcon::DTI)->memFree(p_addr);
+}
 
 inline void uGUIUseItemBase::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIUseItemBase::DTI)->memFree(p_addr);

@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIPopNumber01.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -12,6 +13,9 @@
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -33,8 +37,37 @@ void* uGUIPopNumber01::operator new(size_t sz, u32 align) {
     return uGUIPopNumber01::getAllocator()->memAlloc(sz, align, uGUIPopNumber01::DTI.getID());
 }
 
+uGUIPopNumber01::uGUIPopNumber01() : uGUIPopBase(0u, false), mData() {
+    mpGUIRes = nullptr;
+    mpDialog = nullptr;
+    mpFuncParam = nullptr;
+    mpFuncUnit = nullptr;
+    *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 3744) = 0;
+    *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 3736) = 0;
+    mpCtrlHnumbox = nullptr;
+    mpCtrlH = nullptr;
+    mpCtrlV = nullptr;
+    mTitle = 237;
+    mNum = 1;
+    mMaxNum = 10;
+    mIsDefaultDecide = false;
+    mFlowEndType = END_NONE;
+    mTblGuide[0].mIsIgnoreModifier = false;
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 3801) = 0;
+    *reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(this) + 3805) = 0;
+    *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 3807) = 0;
+    mTblGuide[0].mpKbdMsg = nullptr;
+    mTblGuide[0].mpMsg = nullptr;
+    mTblGuide[0].mWayType = nGUIExt::ICONTAGKB_NONE;
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 3780) = 0;
+    mTblGuide[0].mType = uGUIBase::cReferenceUIBtnGuide::GUIDE_TYPE_BLANK;
+    mTblGuide[0].mKeyCustom = nKeyCustom::KEY_CUSTOM_NOTHING;
+    mBaseF = mBaseF | 80u;
+    mEndType = 1;
+    setArcTag(rArchiveListArray::convTagId("uGUIPopNumber01"), 0u, false);
+}
+
 uGUIPopNumber01::~uGUIPopNumber01() {
-    // Approximate from the ELF
     if (mpGUIRes != nullptr) {
         mpGUIRes->release();
         mpGUIRes = nullptr;
@@ -87,9 +120,14 @@ void uGUIPopNumber01::move() {
     this->uGUIPopBase::move();
 }
 
-__attribute__((weak)) void uGUIPopNumber01::reboot() {
-    DDON_STUB("uGUIPopNumber01::reboot")
-    /* stub */
+void uGUIPopNumber01::reboot() {
+    setVisible(true);
+    setDraw(true);
+    setMove(true);
+    mFlowEndType = END_NONE;
+    if (mpCtrlV != nullptr) {
+        mpCtrlV->setCurrentPos(mIsDefaultDecide, false);
+    }
 }
 
 void uGUIPopNumber01::setFlowId(uGUIPopNumber01::FLOW_ID flowId) {
@@ -145,7 +183,6 @@ __attribute__((weak)) void uGUIPopNumber01::moveEvent() {
 }
 
 void uGUIPopNumber01::updateInit() {
-    // Approximate from the ELF
     if (mRefrenceUIArray.mLength == 0) {
         mRefNumBox.uGUIBase::cReferenceUINumBox::update();
         setKeyControl();
@@ -163,7 +200,6 @@ void uGUIPopNumber01::updateInit() {
 }
 
 void uGUIPopNumber01::updateWait() {
-    // Approximate from the ELF
     if (mRefrenceUIArray.mLength == 0) {
         mRefNumBox.uGUIBase::cReferenceUINumBox::update();
         return;
@@ -177,7 +213,6 @@ void uGUIPopNumber01::updateWait() {
 }
 
 void uGUIPopNumber01::updateNumEdit() {
-    // Approximate from the ELF
     if (mRefrenceUIArray.mLength == 0) {
         mRefNumBox.uGUIBase::cReferenceUINumBox::update();
         if (mRefNumBox.mMode == uGUIBase::cReferenceUINumBox::MODE_DEFAULT) {
@@ -199,7 +234,6 @@ void uGUIPopNumber01::updateNumEdit() {
 }
 
 void uGUIPopNumber01::updatePopListDialog() {
-    // Approximate from the ELF
     if (mRefrenceUIArray.mLength != 0) {
         for (unsigned int i0_3 = 0;;) {
             static_cast<cReferenceUIBase*>(mRefrenceUIArray.getBuffer()[static_cast<int>(i0_3)])->update();
@@ -244,9 +278,10 @@ void uGUIPopNumber01::updateExit() {
     end();
 }
 
-__attribute__((weak)) void uGUIPopNumber01::_setFunc(uGUIBase* pUnit, uGUIPopBase::DATA_FUNC pFunc, MtObject* pParam) {
-    DDON_STUB("uGUIPopNumber01::_setFunc")
-    /* stub */
+void uGUIPopNumber01::_setFunc(uGUIBase* pUnit, uGUIPopBase::DATA_FUNC pFunc, MtObject* pParam) {
+    mpFunc = pFunc;
+    mpFuncUnit = pUnit;
+    mpFuncParam = pParam;
 }
 
 __attribute__((weak)) void uGUIPopNumber01::setKeyControl() {
@@ -254,9 +289,34 @@ __attribute__((weak)) void uGUIPopNumber01::setKeyControl() {
     /* stub */
 }
 
-__attribute__((weak)) u32 uGUIPopNumber01::evCtrlDecide(cControl::Message* msg) {
-    DDON_STUB("uGUIPopNumber01::evCtrlDecide")
-    return {};
+u32 uGUIPopNumber01::evCtrlDecide(cControl::Message* msg) {
+    if (mpCtrlH == nullptr) {
+        return 0;
+    }
+    if (msg->reason == nGUIExt::MOUSE_DECIDE) {
+        if (mpCtrlV != nullptr) {
+            mpCtrlV->setCurrentPos(1, false);
+        }
+        if (msg->click_vol == 0) {
+            setInputEvent(INPUT_EVENT_DECIDE);
+        } else {
+            setInputEvent(INPUT_EVENT_CANCEL);
+        }
+    } else {
+        const s32 ctrl_v_pos = mpCtrlV != nullptr ? mpCtrlV->getCurrentPos() : 0;
+        if (ctrl_v_pos != 0) {
+            setInputEvent(INPUT_EVENT_DECIDE);
+        } else {
+            if (mpCtrlV != nullptr) {
+                mpCtrlV->setCurrentPos(1, false);
+            }
+            if (mpCtrlH != nullptr) {
+                mpCtrlH->setCurrentPos(0, false);
+            }
+            setInputEvent(INPUT_EVENT_MOVE);
+        }
+    }
+    return 0;
 }
 
 u32 uGUIPopNumber01::evCtrlCancel(cControl::Message* msg) {
@@ -323,8 +383,7 @@ inline uGUIPopNumber01::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 
 uGUIPopNumber01::MyDTI uGUIPopNumber01::DTI("uGUIPopNumber01", &::uGUIPopBase::DTI, 3824ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIPopNumber01::MyDTI::newInstance() const {
-    DDON_STUB("uGUIPopNumber01::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIPopNumber01::MyDTI::newInstance() const {
+    return new (16u) uGUIPopNumber01;
 }
 

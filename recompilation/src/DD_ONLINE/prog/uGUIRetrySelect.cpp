@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIRetrySelect.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -10,11 +11,15 @@
 #include "../../MT/MtString.h"
 #include "cControl.h"
 #include "../../XFramework/cGUIInstance.h"
+#include "../../XFramework/cGUIObject.h"
 #include "cGUIUtility.h"
 #include "cNetGameServer.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
 #include "../../XFramework/nGUI.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -30,12 +35,24 @@
 #define DDON_STUB(name)
 #endif
 
+using u32 = unsigned int;
+extern const u32 elf_seq_id_1bf9934[3] __asm__("_ZZN15uGUIRetrySelect8setFocusEvE6seq_id") __attribute__((visibility("hidden")));
+using u32 = unsigned int;
+extern const u32 elf_seq_id_1bf994c[3] __asm__("_ZZN15uGUIRetrySelect8turnLeftEvE6seq_id") __attribute__((visibility("hidden")));
+using u32 = unsigned int;
+extern const u32 elf_seq_id_1bf9958[3] __asm__("_ZZN15uGUIRetrySelect9turnRightEvE6seq_id") __attribute__((visibility("hidden")));
+
 const MtDTI& uGUIRetrySelect::getDTI() const {
     return uGUIRetrySelect::DTI;
 }
 
 void* uGUIRetrySelect::operator new(size_t sz, u32 align) {
     return uGUIRetrySelect::getAllocator()->memAlloc(sz, align, uGUIRetrySelect::DTI.getID());
+}
+
+uGUIRetrySelect::uGUIRetrySelect() : uGUIBase(1u, false), mpGUIRes(nullptr), mpGMDRes(nullptr), mpInstNull(nullptr), mFlowId(0), mIsBegin(false), mIsDecide(false), mIsEnable(), mIsUpdateText(false), mpDecideCtrl(nullptr), mpMouseCtrl(nullptr), mpListCtrl(nullptr) {
+    setEndType(ENDTYPE_KILL);
+    setArcTag(rArchiveListArray::convTagId("uGUIRetrySelect"), 0u, false);
 }
 
 uGUIRetrySelect::~uGUIRetrySelect() {
@@ -82,9 +99,23 @@ __attribute__((weak)) void uGUIRetrySelect::setFlowId(u32 flow_id) {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIRetrySelect::moveInput() {
-    DDON_STUB("uGUIRetrySelect::moveInput")
-    /* stub */
+void uGUIRetrySelect::moveInput() {
+    mIsDecide = false;
+    if ((static_cast<sGUIExt*>(sGUI::getInstance())->mMenuUIF & sGUIExt::MENUIF_SCM) != 0) {
+        return;
+    }
+    if (mFlowId != 2) {
+        return;
+    }
+    if (mpListCtrl != nullptr) {
+        mpListCtrl->execute();
+    }
+    if (mpDecideCtrl != nullptr) {
+        mpDecideCtrl->execute();
+    }
+    if (mpMouseCtrl != nullptr) {
+        mpMouseCtrl->execute();
+    }
 }
 
 void uGUIRetrySelect::moveEvent() {
@@ -100,7 +131,6 @@ void uGUIRetrySelect::moveEvent() {
 }
 
 void uGUIRetrySelect::updateInit() {
-    // Approximate from the ELF
     if (!mIsBegin) {
         return;
     }
@@ -149,7 +179,6 @@ void uGUIRetrySelect::updateInit() {
 }
 
 void uGUIRetrySelect::updateFinish() {
-    // Approximate from the ELF
     nGUI::FLOW* pFlow = getPlayingFlow();
     if (pFlow == nullptr) {
         return;
@@ -183,9 +212,26 @@ void uGUIRetrySelect::updateExit() {
     end();
 }
 
-__attribute__((weak)) void uGUIRetrySelect::setupSelect() {
-    DDON_STUB("uGUIRetrySelect::setupSelect")
-    /* stub */
+void uGUIRetrySelect::setupSelect() {
+    s32 v0_0;
+    if (mpListCtrl != nullptr) {
+        if (static_cast<unsigned int>(mpListCtrl->getCurrentPos()) > 2) {
+            updateText();
+            cGUIObjMessage* t1 = mObj.mpObjMsgAnnounce;
+            setObjectMessage(static_cast<cGUIObject*>(t1), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 1u), 0u, false);
+            return;
+        } else {
+            v0_0 = mpListCtrl->getCurrentPos();
+        }
+    } else {
+        v0_0 = 0;
+    }
+    const unsigned int t0 = elf_seq_id_1bf9934[static_cast<unsigned int>(v0_0)];
+    setSequenceId(mObj.mpInstAnimImage, t0, true);
+    setSequenceId(mObj.mpInstAnimText, t0, true);
+    updateText();
+    cGUIObjMessage* t1 = mObj.mpObjMsgAnnounce;
+    setObjectMessage(static_cast<cGUIObject*>(t1), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 1u), 0u, false);
 }
 
 __attribute__((weak)) void uGUIRetrySelect::updateText() {
@@ -193,9 +239,46 @@ __attribute__((weak)) void uGUIRetrySelect::updateText() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIRetrySelect::eventAdjustCursor() {
-    DDON_STUB("uGUIRetrySelect::eventAdjustCursor")
-    /* stub */
+void uGUIRetrySelect::eventAdjustCursor() {
+    if (mFlowId != 2) {
+        return;
+    }
+    s32 v3_0;
+    if (mpListCtrl == nullptr) {
+        v3_0 = 0;
+        const unsigned int t1 = elf_seq_id_1bf994c[static_cast<unsigned int>(v3_0)];
+        setSequenceId(mObj.mpInstAnimImage, t1, true);
+        setSequenceId(mObj.mpInstAnimText, t1, true);
+        setSequenceId(mObj.mpInstAnimArrow, 0xF424Eu, true);
+        updateText();
+        return;
+    } else {
+        s32 v2_0 = mpListCtrl->getCurrentPos();
+        if (v2_0 != ((mpListCtrl->getOldPos() + (((mpListCtrl->getOldPos() + 1) / 3) * -3)) + 1)) {
+            if (static_cast<unsigned int>(v2_0) > 2) {
+                setSequenceId(mObj.mpInstAnimArrow, 0xF424Eu, true);
+                updateText();
+                return;
+            } else {
+                v3_0 = v2_0;
+            }
+            const unsigned int t1 = elf_seq_id_1bf994c[static_cast<unsigned int>(v3_0)];
+            setSequenceId(mObj.mpInstAnimImage, t1, true);
+            setSequenceId(mObj.mpInstAnimText, t1, true);
+            setSequenceId(mObj.mpInstAnimArrow, 0xF424Eu, true);
+            updateText();
+            return;
+        } else {
+            if (static_cast<unsigned int>(v2_0) <= 2) {
+                const unsigned int t0 = elf_seq_id_1bf9958[static_cast<unsigned int>(v2_0)];
+                setSequenceId(mObj.mpInstAnimImage, t0, true);
+                setSequenceId(mObj.mpInstAnimText, t0, true);
+            }
+            setSequenceId(mObj.mpInstAnimArrow, 0xF424Fu, true);
+            updateText();
+            return;
+        }
+    }
 }
 
 u32 uGUIRetrySelect::evCtrlDecide(cControl::Message* msg) {
@@ -211,17 +294,34 @@ u32 uGUIRetrySelect::evCtrlAdjustCursor(cControl::Message* msg) {
     return 0;
 }
 
-__attribute__((weak)) u32 uGUIRetrySelect::evCtrlMouseClick(cControl::Message* msg) {
-    DDON_STUB("uGUIRetrySelect::evCtrlMouseClick")
-    return {};
+u32 uGUIRetrySelect::evCtrlMouseClick(cControl::Message* msg) {
+    if (msg != nullptr) {
+        if (msg->current != 2) {
+            if (msg->current == 1) {
+                if (mpListCtrl != nullptr) {
+                    mpListCtrl->setCurrentPos((mpListCtrl->getCurrentPos() + (((mpListCtrl->getCurrentPos() + 1) / 3) * -3)) + 1, false);
+                }
+            } else {
+                if (msg->current == 0) {
+                    if (mpListCtrl != nullptr) {
+                        mpListCtrl->setCurrentPos((mpListCtrl->getCurrentPos() + (((mpListCtrl->getCurrentPos() + 2) / 3) * -3)) + 2, false);
+                    }
+                }
+            }
+            msg->changeSE = 2;
+            setInputEvent(67u);
+        } else {
+            setInputEvent(66u);
+        }
+    }
+    return 0;
 }
 
 inline uGUIRetrySelect::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uGUIRetrySelect::MyDTI uGUIRetrySelect::DTI("uGUIRetrySelect", &::uGUIBase::DTI, 2592ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIRetrySelect::MyDTI::newInstance() const {
-    DDON_STUB("uGUIRetrySelect::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIRetrySelect::MyDTI::newInstance() const {
+    return new (16u) uGUIRetrySelect;
 }
 

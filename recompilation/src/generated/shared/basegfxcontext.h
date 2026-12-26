@@ -282,3 +282,78 @@ namespace sce {
 
 inline sce::Gnmx::BaseGfxContext::BaseGfxContext() {
 }
+
+// Included after the classes: the generic bodies below need these complete.
+#include "regs.h"
+
+inline void sce::Gnmx::BaseGfxContext::setAlphaToMaskControl(sce::Gnm::AlphaToMaskControl alphaToMaskControl) {
+    return m_dcb.setAlphaToMaskControl(alphaToMaskControl);
+}
+
+inline void sce::Gnmx::BaseGfxContext::setBlendColor(float red, float green, float blue, float alpha) {
+    return m_dcb.setBlendColor(red, green, blue, alpha);
+}
+
+inline void sce::Gnmx::BaseGfxContext::setBlendControl(uint32_t rtSlot, sce::Gnm::BlendControl blendControl) {
+    return m_dcb.setBlendControl(rtSlot, blendControl);
+}
+
+inline void sce::Gnmx::BaseGfxContext::setDepthStencilControl(sce::Gnm::DepthStencilControl depthControl) {
+    return m_dcb.setDepthStencilControl(depthControl);
+}
+
+inline void sce::Gnmx::BaseGfxContext::setGuardBands(float horzClip, float vertClip, float horzDiscard, float vertDiscard) {
+    m_dcb.setGuardBands(horzClip, vertClip, horzDiscard, vertDiscard);
+}
+
+inline void sce::Gnmx::BaseGfxContext::setHardwareScreenOffset(uint32_t offsetX, uint32_t offsetY) {
+    m_dcb.setHardwareScreenOffset(offsetX, offsetY);
+}
+
+inline void sce::Gnmx::BaseGfxContext::setPolygonOffsetBack(float scale, float offset) {
+    return m_dcb.setPolygonOffsetBack(scale, offset);
+}
+
+inline void sce::Gnmx::BaseGfxContext::setPolygonOffsetClamp(float clamp) {
+    return m_dcb.setPolygonOffsetClamp(clamp);
+}
+
+inline void sce::Gnmx::BaseGfxContext::setPolygonOffsetFront(float scale, float offset) {
+    return m_dcb.setPolygonOffsetFront(scale, offset);
+}
+
+inline void sce::Gnmx::BaseGfxContext::setPolygonOffsetZFormat(sce::Gnm::ZFormat format) {
+    return m_dcb.setPolygonOffsetZFormat(format);
+}
+
+inline void sce::Gnmx::BaseGfxContext::setPrimitiveSetup(sce::Gnm::PrimitiveSetup reg) {
+    return m_dcb.setPrimitiveSetup(reg);
+}
+
+inline void sce::Gnmx::BaseGfxContext::setRenderTargetMask(uint32_t mask) {
+    return m_dcb.setRenderTargetMask(mask);
+}
+
+inline void sce::Gnmx::BaseGfxContext::setScanModeControl(sce::Gnm::ScanModeControlAa msaa, sce::Gnm::ScanModeControlViewportScissor viewportScissor) {
+    return m_dcb.setScanModeControl(msaa, viewportScissor);
+}
+
+inline void sce::Gnmx::BaseGfxContext::setStencil(sce::Gnm::StencilControl stencilControl) {
+    return m_dcb.setStencil(stencilControl);
+}
+
+inline void sce::Gnmx::BaseGfxContext::setStencilOpControl(sce::Gnm::StencilOpControl stencilControl) {
+    return m_dcb.setStencilOpControl(stencilControl);
+}
+
+inline void sce::Gnmx::BaseGfxContext::setViewport(uint32_t viewportId, float dmin, float dmax, const float* scale, const float* offset) {
+    m_dcb.setViewport(viewportId, dmin, dmax, scale, offset);
+}
+
+inline void sce::Gnmx::BaseGfxContext::setViewportTransformControl(sce::Gnm::ViewportTransformControl vportControl) {
+    m_dcb.setViewportTransformControl(vportControl);
+}
+
+inline void sce::Gnmx::BaseGfxContext::writeAtEndOfPipeWithInterrupt(sce::Gnm::EndOfPipeEventType eventType, sce::Gnm::EventWriteDest dstSelector, void* dstGpuAddr, sce::Gnm::EventWriteSource srcSelector, uint64_t immValue, sce::Gnm::CacheAction cacheAction, sce::Gnm::CachePolicy cachePolicy) {
+    m_dcb.writeAtEndOfPipeWithInterrupt(eventType, dstSelector, dstGpuAddr, srcSelector, immValue, cacheAction, cachePolicy);
+}

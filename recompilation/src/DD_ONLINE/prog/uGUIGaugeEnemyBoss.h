@@ -173,6 +173,10 @@ inline void* uGUIGaugeEnemyBoss::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void uGUIGaugeEnemyBoss::setForceUpdate(bool bForceUpdate) {
+    this->mForceUpdate = bForceUpdate;
+}
+
 inline MtAllocator* uGUIGaugeEnemyBoss::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIGaugeEnemyBoss::DTI);
 }

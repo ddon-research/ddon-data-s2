@@ -1,16 +1,18 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cpShlCondition.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
-#include "cContextPlayerInfo.h"
 #include "cpComponent.h"
 #include "cpShlBase.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nHumanMsg.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "uDDOModel.h"
 #include "uHuman.h"
 #include "uShlBase.h"
@@ -28,7 +30,7 @@ const MtDTI& cShlParamCompCondition::getComponentDTI() const {
     return cpShlCondition::DTI;
 }
 
-__attribute__((weak)) void cShlParamCompCondition::createProperty(MtPropertyList& proplist) {
+void cShlParamCompCondition::createProperty(MtPropertyList& proplist) {
     proplist << MtProperty(static_cast<MtObject*>(this), "isCondition", &isCondition, 0u, 0u);
     proplist << MtProperty(static_cast<MtObject*>(this), "isAdd", &isAdd, 0u, 0u);
     proplist << MtProperty(static_cast<MtObject*>(this), "goodStatus", &goodStatus, 0u, 0u);
@@ -51,10 +53,6 @@ void cShlParamCompCondition::copy(const cShlParamComponent* pParamBase) {
     mInfo.mActiveTime = pParam->mInfo.mActiveTime;
     mInfo.mBoostLv = pParam->mInfo.mBoostLv;
 }
-
-inline cShlParamCompCondition::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cShlParamCompCondition::MyDTI cShlParamCompCondition::DTI("cShlParamCompCondition", &::cShlParamComponent::DTI, 56ul, 0u, 0u);
 
 MtObject* cShlParamCompCondition::MyDTI::newInstance() const {
     return new (16u) cShlParamCompCondition;
@@ -83,17 +81,31 @@ void cShlParamCompCustomCondition::createProperty(MtPropertyList& proplist) {
     proplist << MtProperty(static_cast<MtObject*>(this), "mHosei[9]", &mHosei[9], 0u, 0u);
 }
 
-__attribute__((weak)) void cShlParamCompCustomCondition::copy(const cShlParamComponent* pParamBase) {
-    DDON_STUB("cShlParamCompCustomCondition::copy")
-    /* stub */
+void cShlParamCompCustomCondition::copy(const cShlParamComponent* pParamBase) {
+    this->cShlParamComponent::copy(pParamBase);
+    const cShlParamCompCustomCondition* pParam = static_cast<const cShlParamCompCustomCondition*>(pParamBase);
+    isCondition = pParam->isCondition;
+    isAdd = pParam->isAdd;
+    goodStatus = pParam->goodStatus;
+    badStatus = pParam->badStatus;
+    HumanOriginalStatus = pParam->HumanOriginalStatus;
+    mInfo.mIsSetActiveTime = pParam->mInfo.mIsSetActiveTime;
+    mInfo.mActiveTime = pParam->mInfo.mActiveTime;
+    mInfo.mBoostLv = pParam->mInfo.mBoostLv;
+    mHosei[0] = pParam->mHosei[0];
+    mHosei[1] = pParam->mHosei[1];
+    mHosei[2] = pParam->mHosei[2];
+    mHosei[3] = pParam->mHosei[3];
+    mHosei[4] = pParam->mHosei[4];
+    mHosei[5] = pParam->mHosei[5];
+    mHosei[6] = pParam->mHosei[6];
+    mHosei[7] = pParam->mHosei[7];
+    mHosei[8] = pParam->mHosei[8];
+    mHosei[9] = pParam->mHosei[9];
+    mMyCustomSkillId = pParam->mMyCustomSkillId;
 }
 
-inline cShlParamCompCustomCondition::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cShlParamCompCustomCondition::MyDTI cShlParamCompCustomCondition::DTI("cShlParamCompCustomCondition", &::cShlParamCompCondition::DTI, 104ul, 0u, 0u);
-
 MtObject* cShlParamCompCustomCondition::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cShlParamCompCustomCondition;
 }
 
@@ -101,35 +113,112 @@ const MtDTI& cpShlCondition::getDTI() const {
     return cpShlCondition::DTI;
 }
 
-inline cpShlCondition::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpShlCondition::MyDTI cpShlCondition::DTI("cpShlCondition", &::cpShlBase::DTI, 120ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cpShlCondition::MyDTI::newInstance() const {
-    DDON_STUB("cpShlCondition::MyDTI::newInstance")
-    return nullptr;
+MtObject* cpShlCondition::MyDTI::newInstance() const {
+    return new (16u) cpShlCondition;
 }
 
 const MtDTI& cpShlCustomCondition::getDTI() const {
     return cpShlCustomCondition::DTI;
 }
 
-cpShlCustomCondition::cpShlCustomCondition() {
-    DDON_STUB("cpShlCustomCondition::cpShlCustomCondition")
-    /* stub */
+cpShlCustomCondition::cpShlCustomCondition() : mOwnerSkillLv(1) {
 }
 
-__attribute__((weak)) void cpShlCustomCondition::initSub() {
-    DDON_STUB("cpShlCustomCondition::initSub")
-    /* stub */
+void cpShlCustomCondition::initSub() {
+    // Approximate from the ELF
+    this->cpShlBase::initSub();
+    MtObject* v0_3 = mpOwner;
+    const MtDTI& t0 = v0_3->getDTI();
+    MT_CTSTR v0_1 = uShlComponentCtrl::DTI.mName;
+    const MtDTI* v0_0 = &t0;
+    const MtDTI* v2_0;
+    MT_CTSTR v2_1;
+    uDDOModel* v2_3;
+    for (;;) {
+        if (v0_1 == v0_0->mName) {
+            if (v0_3 == nullptr) {
+                return;
+            } else {
+                v2_3 = static_cast<uShlBase*>(v0_3)->getOwner();
+                const MtDTI& t2 = v2_3->getDTI();
+                v2_1 = uHuman::DTI.mName;
+                v2_0 = &t2;
+                break;
+            }
+        } else {
+            if (v0_0->mpParent != nullptr) {
+                v0_0 = v0_0->mpParent;
+            } else {
+                return;
+            }
+        }
+    }
+    const MtDTI* v4_0;
+    MT_CTSTR v4_1;
+    const cShlParamComponent* v4_10;
+    for (;;) {
+        if (v2_1 == v2_0->mName) {
+            if (v2_3 == nullptr) {
+                return;
+            } else {
+                mOwnerSkillLv = 1;
+                v4_10 = getParam();
+                const MtDTI& t3 = v4_10->getDTI();
+                v4_1 = cShlParamCompCustomCondition::DTI.mName;
+                v4_0 = &t3;
+                break;
+            }
+        } else {
+            if (v2_0->mpParent != nullptr) {
+                v2_0 = v2_0->mpParent;
+            } else {
+                return;
+            }
+        }
+    }
+    for (;;) {
+        if (v4_1 == v4_0->mName) {
+            break;
+        } else {
+            v4_0 = v4_0->mpParent;
+        }
+    }
+    unsigned long t4 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(v2_3) + 13376);
+    if (t4 != 0) {
+        const unsigned int t5 = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(v4_10) + 96);
+        if (static_cast<int>(t5) <= 20) {
+            if (static_cast<unsigned char>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t4) + 40)) + 255) <= 9) {
+                u32 t6 = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t4) + 40)));
+                u32 t7 = nHuman::getCustomSkillIdArrayIndex(static_cast<nHuman::CUSTOM_SKILL_ENUM>(t5));
+                mOwnerSkillLv = ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>((t4 + (static_cast<unsigned long>(t6) * 80)) + (static_cast<unsigned long>(t7) * 4)) + 2376)) == 0) ? 1u : (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>((t4 + (static_cast<unsigned long>(t6) * 80)) + (static_cast<unsigned long>(t7) * 4)) + 2376));
+            } else {
+                mOwnerSkillLv = 1;
+            }
+        } else {
+            mOwnerSkillLv = 1;
+        }
+    } else {
+        mOwnerSkillLv = 1;
+    }
 }
+
+MtObject* cpShlCustomCondition::MyDTI::newInstance() const {
+    return new (16u) cpShlCustomCondition;
+}
+
+inline cpShlCondition::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpShlCondition::MyDTI cpShlCondition::DTI("cpShlCondition", &::cpShlBase::DTI, 120ul, 0u, 0u);
 
 inline cpShlCustomCondition::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cpShlCustomCondition::MyDTI cpShlCustomCondition::DTI("cpShlCustomCondition", &::cpShlCondition::DTI, 128ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cpShlCustomCondition::MyDTI::newInstance() const {
-    DDON_STUB("cpShlCustomCondition::MyDTI::newInstance")
-    return nullptr;
-}
+inline cShlParamCompCondition::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cShlParamCompCondition::MyDTI cShlParamCompCondition::DTI("cShlParamCompCondition", &::cShlParamComponent::DTI, 56ul, 0u, 0u);
+
+inline cShlParamCompCustomCondition::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cShlParamCompCustomCondition::MyDTI cShlParamCompCustomCondition::DTI("cShlParamCompCustomCondition", &::cShlParamCompCondition::DTI, 104ul, 0u, 0u);
 

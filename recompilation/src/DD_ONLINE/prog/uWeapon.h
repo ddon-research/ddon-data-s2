@@ -163,6 +163,48 @@ inline uModel* uWeapon::getOwner() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "rDDOModelMontage.h"
+#include "sArchiveManager.h"
+
+inline nWeapon::WEAPON_CATEGORY uWeapon::getWepCategory() {
+    return mWepCategory;
+}
+
+inline void uWeapon::setColor(ARC_TAGID ArcTagId, ARC_SEARCHID SearchId, s8 colorPatern) {
+    if (mpOwner == nullptr) {
+        return;
+    }
+    if (colorPatern >= 0) {
+        bool result = sArchiveManager::getInstance()->isEnableArcRes(ArcTagId, SearchId);
+        if (result) {
+            rDDOModelMontage* pMontage = static_cast<rDDOModelMontage*>(sArchiveManager::getInstance()->createRes(ArcTagId, SearchId, 1u, false));
+            if (pMontage != nullptr) {
+                pMontage->applyColor(this, colorPatern, false);
+                pMontage->release();
+            }
+        }
+    }
+    mColorPatern = colorPatern;
+}
+
+inline void uWeapon::setParts(ARC_TAGID ArcTagId, ARC_SEARCHID SearchId, u8 partsPatern) {
+    if (mpOwner == nullptr) {
+        return;
+    }
+    bool result = sArchiveManager::getInstance()->isEnableArcRes(ArcTagId, SearchId);
+    if (result) {
+        rDDOModelMontage* pMontage = static_cast<rDDOModelMontage*>(sArchiveManager::getInstance()->createRes(ArcTagId, SearchId, 1u, false));
+        if (pMontage != nullptr) {
+            pMontage->applyParts(this, partsPatern);
+            pMontage->release();
+        }
+    }
+    mPartsPatern = partsPatern;
+}
+
+inline void uWeapon::setWeaponMode(uWeapon::WPN_MODE mode) {
+    mMode = mode;
+}
 
 inline void* uWeapon::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uWeapon::DTI)->memAlloc(sz, align, ::uWeapon::DTI.::MtDTI::getID());

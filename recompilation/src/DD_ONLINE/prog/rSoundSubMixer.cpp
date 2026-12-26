@@ -14,6 +14,7 @@
 #include "../../MT/MtStream.h"
 #include "../../MT/MtString.h"
 #include "../../XFramework/cResource.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rSoundSimpleCurve.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
@@ -73,8 +74,7 @@ rSoundSubMixer::rSoundSubMixer() {
     }
 }
 
-__attribute__((noinline)) rSoundSubMixer::~rSoundSubMixer() {
-    // Approximate from the ELF
+rSoundSubMixer::~rSoundSubMixer() {
     if (mpSimpleCurve[0] != nullptr) {
         mpSimpleCurve[0]->cResource::release();
         mpSimpleCurve[0] = nullptr;
@@ -160,7 +160,7 @@ MtUI* rSoundSubMixer::createUI(MtProperty& prop) {
     return this->cResource::createUI(prop);
 }
 
-__attribute__((weak)) bool rSoundSubMixer::load(MtStream& in) {
+bool rSoundSubMixer::load(MtStream& in) {
     MtDataReader r(in, MtDataReader::DEFAULT_BUFFERSIZE);
     NATIVE_FILE_HEADER header;
     r.read(&header, sizeof(header));
@@ -203,7 +203,7 @@ __attribute__((weak)) bool rSoundSubMixer::load(MtStream& in) {
     return true;
 }
 
-__attribute__((weak)) bool rSoundSubMixer::save(MtStream& out) {
+bool rSoundSubMixer::save(MtStream& out) {
     MtDataWriter w(out, MtDataWriter::DEFAULT_BUFFERSIZE, MtDataWriter::DEFAULT_LABELSIZE);
     NATIVE_FILE_HEADER header;
     header.Magic = NativeFileMagic;
@@ -245,18 +245,27 @@ MT_CTSTR rSoundSubMixer::getExt() const {
     return "smxr";
 }
 
-__attribute__((weak)) void rSoundSubMixer::add() {
-    DDON_STUB("rSoundSubMixer::add")
-    /* stub */
+void rSoundSubMixer::add() {
+    if (mFaders.size() >= 256) {
+        return;
+    }
+    Fader* pAdd = new (16u) Fader();
+    if (mFaders.size() != 0) {
+        pAdd->setFaderID(getMaxFaderID() + 1);
+    }
+    mFaders.add(pAdd);
 }
 
-__attribute__((weak)) void rSoundSubMixer::add(rSoundSubMixer::Fader* pFader) {
-    DDON_STUB("rSoundSubMixer::add")
-    /* stub */
+void rSoundSubMixer::add(rSoundSubMixer::Fader* pFader) {
+    if (mFaders.size() >= 256) {
+        return;
+    }
+    Fader* pAdd = new (16u) Fader();
+    pAdd->copyFader(pFader);
+    mFaders.add(pAdd);
 }
 
 void rSoundSubMixer::clear() {
-    // Approximate from the ELF
     if (mFaders.mLength != 0) {
         u32 v0_0 = mFaders.mLength;
         unsigned int i0_3 = 0;
@@ -284,7 +293,7 @@ void rSoundSubMixer::clear() {
     mFaders.mLength = 0;
 }
 
-__attribute__((weak)) bool rSoundSubMixer::createFaderIDToIndexTbl() {
+bool rSoundSubMixer::createFaderIDToIndexTbl() {
     MtMemoryAllocator::getAllocator(rSoundSubMixer::DTI)->memFree(mpIDToIndexTbl);
     mIDToIndexTblNum = getMaxFaderID() + 1;
     mpIDToIndexTbl = static_cast<s16*>(MtMemoryAllocator::getAllocator(rSoundSubMixer::DTI)->memAlloc(sizeof(s16) * mIDToIndexTblNum, 16u));
@@ -301,9 +310,12 @@ __attribute__((weak)) bool rSoundSubMixer::createFaderIDToIndexTbl() {
     return true;
 }
 
-__attribute__((weak)) bool rSoundSubMixer::determineCanBeSetSubMixer(rSoundSubMixer* pPostSubMixer) {
-    DDON_STUB("rSoundSubMixer::determineCanBeSetSubMixer")
-    return {};
+bool rSoundSubMixer::determineCanBeSetSubMixer(rSoundSubMixer* pPostSubMixer) {
+    if (static_cast<unsigned char>(pPostSubMixer->mPriority) <= 253) {
+        return pPostSubMixer->mPriority >= mPriority;
+    } else {
+        return true;
+    }
 }
 
 __attribute__((weak)) bool rSoundSubMixer::initCalc(u32 step) {
@@ -311,9 +323,105 @@ __attribute__((weak)) bool rSoundSubMixer::initCalc(u32 step) {
     return {};
 }
 
-__attribute__((weak)) bool rSoundSubMixer::checkCalculationFader() {
-    DDON_STUB("rSoundSubMixer::checkCalculationFader")
-    return {};
+bool rSoundSubMixer::checkCalculationFader() {
+    // Approximate from the ELF
+    if (mFaders.size() != 0) {
+        u32 v0_0 = mFaders.size();
+        unsigned int i0_3 = 0;
+        u32 v2_0;
+        for (;;) {
+            if (mFaders.getBuffer()[static_cast<int>(i0_3)] != nullptr) {
+                if (static_cast<rSoundSubMixer::Fader*>(mFaders.getBuffer()[static_cast<int>(i0_3)])->getSetFlag()) {
+                    if (!checkCalculationFaderParam(static_cast<unsigned char>(i0_3), static_cast<u8>(0), static_cast<Fader*>(mFaders.getBuffer()[static_cast<int>(i0_3)]))) {
+                        return false;
+                    } else {
+                        mpCalc[i0_3] = true;
+                        v2_0 = mFaders.size();
+                    }
+                } else {
+                    v2_0 = v0_0;
+                }
+            } else {
+                v2_0 = v0_0;
+            }
+            if ((i0_3 + 1u) < v2_0) {
+                v0_0 = v2_0;
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+        if (v2_0 != 0) {
+            u16* v4_0 = mpSendNum;
+            unsigned int i4_8 = 0;
+            u16* v5_0;
+            s32 j;
+            u16* v7_0;
+            u16* v8_0;
+            u32 v9_1;
+            for (;;) {
+                if (v4_0[i4_8] <= 1) {
+                    v8_0 = v4_0;
+                } else {
+                    v5_0 = v4_0;
+                    j = 1;
+                    for (;;) {
+                        if (mFaders.getBuffer()[mpaSendIndex[i4_8][j]] != nullptr) {
+                            if (static_cast<rSoundSubMixer::Fader*>(mFaders.getBuffer()[mpaSendIndex[i4_8][j]])->getSetFlag()) {
+                                if ((*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(mFaders.getBuffer()[mpaSendIndex[i4_8][j]]) + 14)) == 0) {
+                                    if ((*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(mFaders.getBuffer()[mpaSendIndex[i4_8][j]]) + 18)) == 0) {
+                                        if (!checkCalculationFaderParam(static_cast<unsigned char>(i4_8), static_cast<unsigned char>(j), static_cast<Fader*>(mFaders.getBuffer()[mpaSendIndex[i4_8][j]]))) {
+                                            return false;
+                                        } else {
+                                            mpCalc[i4_8] = true;
+                                            v7_0 = mpSendNum;
+                                        }
+                                    } else {
+                                        v7_0 = v5_0;
+                                    }
+                                } else {
+                                    v7_0 = v5_0;
+                                }
+                            } else {
+                                v7_0 = v5_0;
+                            }
+                        } else {
+                            v7_0 = v5_0;
+                        }
+                        if ((j + 1) < static_cast<int>(v7_0[i4_8])) {
+                            v5_0 = v7_0;
+                            j = j + 1;
+                        } else {
+                            v8_0 = v7_0;
+                            break;
+                        }
+                    }
+                }
+                v9_1 = mFaders.size();
+                if ((i4_8 + 1u) < v9_1) {
+                    v4_0 = v8_0;
+                    i4_8 += 1u;
+                } else {
+                    break;
+                }
+            }
+            if (v9_1 != 0) {
+                MtObject* * v10_0 = mFaders.getBuffer();
+                for (unsigned int i10_2 = 0;;) {
+                    Fader* pFader = static_cast<Fader*>(v10_0[static_cast<int>(i10_2)]);
+                    if (pFader != nullptr) {
+                        pFader->mSetFlag = false;
+                    }
+                    if ((i10_2 + 1u) < v9_1) {
+                        i10_2 += 1u;
+                    } else {
+                        break;
+                    }
+                }
+            }
+        }
+    }
+    return true;
 }
 
 __attribute__((weak)) bool rSoundSubMixer::checkCalculationFaderParam(u8 index, u8 sendIndex, rSoundSubMixer::Fader* pFader) {
@@ -326,9 +434,58 @@ __attribute__((weak)) bool rSoundSubMixer::calcTransition(f32 frameMsec) {
     return {};
 }
 
-__attribute__((weak)) bool rSoundSubMixer::calcOutput() {
-    DDON_STUB("rSoundSubMixer::calcOutput")
-    return {};
+bool rSoundSubMixer::calcOutput() {
+    f32 vol;
+    s8 eqNo;
+    s8 effectNo;
+    Fader* pFader;
+    for (u32 i = 0; i < mFaders.size(); ++i) {
+        if (mpCalc[i]) {
+            if (mpSendNum[i] == 1) {
+                pFader = mOutputFaders[i];
+                if (pFader != nullptr) {
+                    if (mpaBypass[i][0] != true) {
+                        pFader->setVol(mpaVol[i][0]);
+                        pFader->setEqNo(mpaEqNo[i][0]);
+                        pFader->setEffectNo(mpaEffectNo[i][0]);
+                    } else {
+                        pFader->setVol(0.0f);
+                        pFader->setEqNo(-2);
+                        pFader->setEffectNo(-2);
+                    }
+                    pFader->setSetFlag(true);
+                }
+            } else {
+                vol = 0.0f;
+                eqNo = -2;
+                effectNo = -2;
+                for (s32 j = 0; j < mpSendNum[i]; ++j) {
+                    if (!mpaBypass[i][j]) {
+                        if (mpaAbs[i][j]) {
+                            vol = mpaVol[i][j];
+                        } else {
+                            vol += mpaVol[i][j];
+                        }
+                        if (mpaEqNo[i][j] != -2) {
+                            eqNo = mpaEqNo[i][j];
+                        }
+                        if (mpaEffectNo[i][j] != -2) {
+                            effectNo = mpaEffectNo[i][j];
+                        }
+                    }
+                }
+                pFader = mOutputFaders[i];
+                if (pFader != nullptr) {
+                    pFader->setVol(vol);
+                    pFader->setEqNo(eqNo);
+                    pFader->setEffectNo(effectNo);
+                    pFader->setSetFlag(true);
+                }
+            }
+            mpCalc[i] = false;
+        }
+    }
+    return true;
 }
 
 void rSoundSubMixer::setResourceSimpleCurve(u8 index, rSoundSimpleCurve* res) {
@@ -344,16 +501,73 @@ void rSoundSubMixer::setResourceSimpleCurve(u8 index, rSoundSimpleCurve* res) {
     }
 }
 
-__attribute__((weak)) bool rSoundSubMixer::checkSendLoop(u32 step) {
-    DDON_STUB("rSoundSubMixer::checkSendLoop")
-    return {};
+bool rSoundSubMixer::checkSendLoop(u32 step) {
+    if (mFaders.size() > 256) {
+        return false;
+    }
+    getAllocator()->memFree(mpSendBuff);
+    mpSendNum = nullptr;
+    mpaSendIndex = nullptr;
+    mSendNumAll = 0;
+    u16 sendNumArray[256];
+    s16 sendIndexArray[256];
+    memset(sendNumArray, 0, sizeof(sendNumArray));
+    memset(sendIndexArray, 0xff, sizeof(sendIndexArray));
+    Fader* pFader;
+    u32 sendNum;
+    s16 sendID;
+    for (u32 i = 0; i < mFaders.size(); ++i) {
+        sendNum = 1;
+        pFader = getFader(i);
+        sendIndexArray[0] = i;
+        if (i % step == 0) {
+            for (u32 j = 1; j < 256; ++j) {
+                if (pFader == nullptr) {
+                    return false;
+                }
+                sendID = pFader->getSendID();
+                if (sendID == -1) {
+                    break;
+                }
+                sendIndexArray[j] = mpIDToIndexTbl[sendID];
+                ++sendNum;
+                for (u32 k = 0; k < j; ++k) {
+                    if (sendIndexArray[k] == sendIndexArray[j]) {
+                        return false;
+                    }
+                }
+                pFader = getFader(sendIndexArray[j]);
+            }
+        }
+        sendNumArray[i] = sendNum;
+        mSendNumAll += sendNum;
+    }
+    const u32 sendNumSize = sizeof(u16) * mFaders.size();
+    const u32 sendIndexPtrSize = sizeof(s16*) * mFaders.size();
+    const u32 sendIndexSize = sizeof(s16) * mSendNumAll;
+    mpSendBuff = static_cast<u8*>(getAllocator()->memAlloc(sendNumSize + sendIndexPtrSize + sendIndexSize, 16));
+    if (mpSendBuff == nullptr) {
+        return false;
+    }
+    mpSendNum = reinterpret_cast<u16*>(mpSendBuff);
+    memcpy(mpSendNum, sendNumArray, sendNumSize);
+    mpaSendIndex = reinterpret_cast<s16**>(mpSendBuff + sendNumSize);
+    s16* pSendIndex = reinterpret_cast<s16*>(mpSendBuff + sendNumSize + sendIndexPtrSize);
+    for (u32 i = 0; i < mFaders.size(); ++i) {
+        mpaSendIndex[i] = pSendIndex;
+        *pSendIndex = i;
+        ++pSendIndex;
+        pFader = getFader(i);
+        for (u32 j = 1; j < mpSendNum[i]; ++j) {
+            *pSendIndex = mpIDToIndexTbl[pFader->getSendID()];
+            pFader = getFader(*pSendIndex);
+            ++pSendIndex;
+        }
+    }
+    return true;
 }
 
-inline rSoundSubMixer::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rSoundSubMixer::MyDTI rSoundSubMixer::DTI("rSoundSubMixer", &::cResource::DTI, 488ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* rSoundSubMixer::MyDTI::newInstance() const {
+MtObject* rSoundSubMixer::MyDTI::newInstance() const {
     // workaround
     void* memory = MtMemoryAllocator::getAllocator(rSoundSubMixer::DTI)->memAlloc(sizeof(rSoundSubMixer), 16u, rSoundSubMixer::DTI.getID());
     return new (memory) rSoundSubMixer;
@@ -430,13 +644,17 @@ void rSoundSubMixer::Fader::copyFader(rSoundSubMixer::Fader* pPostFader) {
     mSendID = pPostFader->getSendID();
 }
 
+MtObject* rSoundSubMixer::Fader::MyDTI::newInstance() const {
+    return new (16u) rSoundSubMixer::Fader;
+}
+
 inline rSoundSubMixer::Fader::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 rSoundSubMixer::Fader::MyDTI rSoundSubMixer::Fader::DTI("rSoundSubMixer::Fader", &::MtObject::DTI, 32ul, 0u, 0u);
 
-MtObject* rSoundSubMixer::Fader::MyDTI::newInstance() const {
-    return new (16u) rSoundSubMixer::Fader;
-}
+inline rSoundSubMixer::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rSoundSubMixer::MyDTI rSoundSubMixer::DTI("rSoundSubMixer", &::cResource::DTI, 488ul, 0u, 0u);
 
 template MtTypedArray<rSoundSubMixer::Fader>::~MtTypedArray();
 

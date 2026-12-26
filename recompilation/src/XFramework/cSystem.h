@@ -21,6 +21,7 @@ namespace nPhysics { class System; }
 class sAI;
 class sAIExt;
 class sAIPawnSys;
+class sAIPawnTalkMgr;
 class sArchiveManager;
 class sAreaHit;
 class sBakingJointOrder;
@@ -38,6 +39,7 @@ class sEffectExt;
 class sGUI;
 class sGUIExt;
 class sGame;
+class sGpuParticle;
 class sGrass;
 class sInputManager;
 class sLightExt;
@@ -45,6 +47,7 @@ class sLockOnManager;
 class sMain;
 class sMyRoom;
 class sNetwork;
+class sNetworkExt;
 class sObjCollision;
 class sOccluder;
 class sOmManager;
@@ -61,12 +64,15 @@ class sShadow;
 class sSound;
 class sSoundExt;
 class sSoundManager;
+class sSyncPoint;
 class sUnit;
 class sUnitManager;
 class sWeatherManager;
 class sZone;
 class sZoneUnitCtrl;
+class uCameraGame;
 class uGUIMenuComm;
+class uHuman;
 
 // Declarations
 class cSystem;
@@ -85,6 +91,7 @@ class cSystem : public MtObject
     friend class sAI;
     friend class sAIExt;
     friend class sAIPawnSys;
+    friend class sAIPawnTalkMgr;
     friend class sArchiveManager;
     friend class sAreaHit;
     friend class sBakingJointOrder;
@@ -102,6 +109,7 @@ class cSystem : public MtObject
     friend class sGUI;
     friend class sGUIExt;
     friend class sGame;
+    friend class sGpuParticle;
     friend class sGrass;
     friend class sInputManager;
     friend class sLightExt;
@@ -109,6 +117,7 @@ class cSystem : public MtObject
     friend class sMain;
     friend class sMyRoom;
     friend class sNetwork;
+    friend class sNetworkExt;
     friend class sObjCollision;
     friend class sOccluder;
     friend class sOmManager;
@@ -125,12 +134,15 @@ class cSystem : public MtObject
     friend class sSound;
     friend class sSoundExt;
     friend class sSoundManager;
+    friend class sSyncPoint;
     friend class sUnit;
     friend class sUnitManager;
     friend class sWeatherManager;
     friend class sZone;
     friend class sZoneUnitCtrl;
+    friend class uCameraGame;
     friend class uGUIMenuComm;
+    friend class uHuman;
 public:
     class MyDTI;
     class cAutoCriticalSection;
@@ -198,13 +210,25 @@ inline void* cSystem::operator new(size_t sz, void* p_addr) {
 }
 
 inline void cSystem::lock() {
-    if (mJobSafe | mThreadSafe) {
+    if (mThreadSafe || mJobSafe) {
         mCS.lock();
     }
 }
 
+inline void cSystem::setThreadSafe(bool f) {
+    this->mThreadSafe = f;
+}
+
 inline void cSystem::unlock() {
-    if (mJobSafe | mThreadSafe) {
+    if (mThreadSafe || mJobSafe) {
         mCS.unlock();
     }
+}
+
+inline cSystem::cAutoCriticalSection::cAutoCriticalSection(cSystem* p) : mpSys(p) {
+    mpSys->lock();
+}
+
+inline cSystem::cAutoCriticalSection::~cAutoCriticalSection() {
+    mpSys->unlock();
 }

@@ -1,12 +1,12 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIMapMini.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtPrimitive2D.h"
 #include "cCharacterData.h"
@@ -18,6 +18,9 @@
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
 #include "../../generated/shared/nDDOMath.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -44,12 +47,24 @@ void* uGUIMapMini::operator new(size_t sz, u32 align) {
 }
 
 uGUIMapMini::uGUIMapMini() {
-    DDON_STUB("uGUIMapMini::uGUIMapMini")
-    /* stub */
+    mpCtrlSize = nullptr;
+    mpCtrlStart = nullptr;
+    mCtrlType = CTRLTYPE_MINI;
+    mpInstBtnGuideBottom = nullptr;
+    for (u32 i = 0; i < 6; i++) {
+        memset(&mTblGuideTop[i], 0, sizeof(mTblGuideTop[i]));
+    }
+    memset(&mTblGuideBottom[0], 0, sizeof(mTblGuideBottom[0]));
+    mGuideType = GUIDE_NONE;
+    mGuideTypeOld = GUIDE_NONE;
+    mScaleLock = static_cast<sGUIExt*>(sGUI::getInstance())->getMapModeMini() == 1;
+    orBaseF(BASEF_HUD);
+    clrBaseF(BASEF_AAM | BASEF_WINDOW);
+    setEndType(ENDTYPE_EXIT);
+    setArcTag(rArchiveListArray::convTagId("uGUIMapMini"), 0u, false);
 }
 
 uGUIMapMini::~uGUIMapMini() {
-    // Approximate from the ELF
 }
 
 bool uGUIMapMini::loadResource() {
@@ -68,9 +83,19 @@ void uGUIMapMini::kill() {
     this->uGUIMap::kill();
 }
 
-__attribute__((weak)) void uGUIMapMini::draw(cDraw* pDraw) {
-    DDON_STUB("uGUIMapMini::draw")
-    /* stub */
+void uGUIMapMini::draw(cDraw* pDraw) {
+    mIsDrawMap = false;
+    if (!static_cast<sGUIExt*>(sGUI::getInstance())->isPhotoMode()) {
+        if (static_cast<sGUIExt*>(sGUI::getInstance())->getSingletonMenu() != nullptr) {
+            if (mCtrlType == CTRLTYPE_MINI) {
+                return;
+            }
+        }
+    }
+    if (static_cast<sGUIExt*>(sGUI::getInstance())->mSpecialUIF & sGUIExt::SPUIF_DOGMAORB) {
+        return;
+    }
+    uGUIMap::draw(pDraw);
 }
 
 void uGUIMapMini::updateInit() {
@@ -92,9 +117,14 @@ void uGUIMapMini::updateInit() {
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIMapMini::updateWait);
 }
 
-__attribute__((weak)) void uGUIMapMini::updateWait() {
-    DDON_STUB("uGUIMapMini::updateWait")
-    /* stub */
+void uGUIMapMini::updateWait() {
+    cStorageData& t0 = static_cast<sSavedataExt*>(sSavedata::getInstance())->getStorageData();
+    if (mpCtrlSize != nullptr) {
+        mpCtrlSize->setFocus(t0.mOptionSys.mActPltType == 0);
+    }
+    moveUpdate();
+    updateDisp();
+    updateBtnGuide();
 }
 
 __attribute__((weak)) void uGUIMapMini::moveInput() {
@@ -164,7 +194,6 @@ u32 uGUIMapMini::evCtrlSizeMove(cControl::Message* msg) {
 }
 
 u32 uGUIMapMini::evCtrlStart(cControl::Message* msg) {
-    // Approximate from the ELF
     u8 t0 = static_cast<sSavedataExt*>(sSavedata::getInstance())->getStorageData().mOptionSys.mActPltType;
     u32 free = evCtrlDirectLink(msg);
     if (t0 != 1) {
@@ -211,8 +240,7 @@ inline uGUIMapMini::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u3
 
 uGUIMapMini::MyDTI uGUIMapMini::DTI("uGUIMapMini", &::uGUIMap::DTI, 15008ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIMapMini::MyDTI::newInstance() const {
-    DDON_STUB("uGUIMapMini::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIMapMini::MyDTI::newInstance() const {
+    return new (16u) uGUIMapMini;
 }
 

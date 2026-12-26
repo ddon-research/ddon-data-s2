@@ -1,11 +1,12 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <algorithm>
+#include <system_error>
 #include <ymath.h>
 #include "uShlHoming.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
@@ -16,6 +17,9 @@
 #include "cpObjCollision.h"
 #include "cpShlShotCtrl.h"
 #include "../../generated/shared/nDDOMath.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "sLockOnManager.h"
 #include "uDDOModel.h"
 #include "uShlBase.h"
@@ -23,10 +27,6 @@
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
-
-cShlParamJob08CS12Npc::~cShlParamJob08CS12Npc() {
-    // Approximate from the ELF
-}
 
 const MtDTI& cShlParamHoming::getDTI() const {
     return cShlParamHoming::DTI;
@@ -40,11 +40,7 @@ MtDTI& cShlParamHoming::getShlDTI() const {
     return uShlHoming::DTI;
 }
 
-cShlParamHoming::~cShlParamHoming() {
-    // Approximate from the ELF
-}
-
-__attribute__((weak)) void cShlParamHoming::createProperty(MtPropertyList& s) {
+void cShlParamHoming::createProperty(MtPropertyList& s) {
     this->cShlParamSpeed::createProperty(s);
     s << MtProperty(static_cast<MtObject*>(this), "isSpecifyTargetPos", &isSpecifyTargetPos, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "hmgRad", &hmgRad, 0u, 0u);
@@ -75,17 +71,39 @@ void cShlParamHoming::createPropertySE(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "homingSeDeg", &homingSeDeg, 0u, 0u);
 }
 
-__attribute__((weak)) void cShlParamHoming::copy(const cShlParamBase* pParamBase) {
-    DDON_STUB("cShlParamHoming::copy")
-    /* stub */
+void cShlParamHoming::copy(const cShlParamBase* pParamBase) {
+    this->cShlParamSpeed::copy(pParamBase);
+    const cShlParamHoming* pParam = static_cast<const cShlParamHoming*>(pParamBase);
+    isSpecifyTargetPos = pParam->isSpecifyTargetPos;
+    hmgRad = pParam->hmgRad;
+    hmgRadFrame = pParam->hmgRadFrame;
+    hmgBgnDist = pParam->hmgBgnDist;
+    hmgEndTargetDist = pParam->hmgEndTargetDist;
+    hmgEndRad = pParam->hmgEndRad;
+    hmgEndFrame = pParam->hmgEndFrame;
+    hmgEndWaitHmgRad = pParam->hmgEndWaitHmgRad;
+    hmgEndWaitSpdMax = pParam->hmgEndWaitSpdMax;
+    hmgEndWaitEndFrame = pParam->hmgEndWaitEndFrame;
+    hmgEndHmgRad = pParam->hmgEndHmgRad;
+    hmgEndSpdMax = pParam->hmgEndSpdMax;
+    hmgType = pParam->hmgType;
+    hmInitSpd = pParam->hmInitSpd;
+    hmAccel = pParam->hmAccel;
+    hmMaxSpped = pParam->hmMaxSpped;
+    hmHmgRad = pParam->hmHmgRad;
+    hmEndTargetDist = pParam->hmEndTargetDist;
+    hmEndRad = pParam->hmEndRad;
+    hmRotate = pParam->hmRotate;
+    hmIsRotateRndFlip = pParam->hmIsRotateRndFlip;
+    seNoHoming = pParam->seNoHoming;
+    homingSeDeg = pParam->homingSeDeg;
+    if (0.0f >= hmgEndFrame) {
+        hmgEndFrame = -1.0f;
+    }
 }
 
-inline cShlParamHoming::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cShlParamHoming::MyDTI cShlParamHoming::DTI("cShlParamHoming", &::cShlParamSpeed::DTI, 592ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cShlParamHoming::MyDTI::newInstance() const {
-    return new (MtMemoryAllocator::getAllocator(cShlParamHoming::DTI)->memAlloc(sizeof(cShlParamHoming), 16u, cShlParamHoming::DTI.getID())) cShlParamHoming;
+MtObject* cShlParamHoming::MyDTI::newInstance() const {
+    return new (16u) cShlParamHoming;
 }
 
 const MtDTI& cShlParamJob08CS12Npc::getDTI() const {
@@ -105,7 +123,7 @@ void cShlParamJob08CS12Npc::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "objHitShlNo", &objHitShlNo, 0u, 0u);
 }
 
-__attribute__((weak)) void cShlParamJob08CS12Npc::copy(const cShlParamBase* pParamBase) {
+void cShlParamJob08CS12Npc::copy(const cShlParamBase* pParamBase) {
     this->cShlParamSpeed::copy(pParamBase);
     const cShlParamJob08CS12Npc* pParam = static_cast<const cShlParamJob08CS12Npc*>(pParamBase);
     isSpecifyTargetPos = pParam->isSpecifyTargetPos;
@@ -137,17 +155,8 @@ __attribute__((weak)) void cShlParamJob08CS12Npc::copy(const cShlParamBase* pPar
     objHitShlNo = pParam->objHitShlNo;
 }
 
-inline cShlParamJob08CS12Npc::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cShlParamJob08CS12Npc::MyDTI cShlParamJob08CS12Npc::DTI("cShlParamJob08CS12Npc", &::cShlParamHoming::DTI, 592ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cShlParamJob08CS12Npc::MyDTI::newInstance() const {
+MtObject* cShlParamJob08CS12Npc::MyDTI::newInstance() const {
     return new (MtMemoryAllocator::getAllocator(cShlParamJob08CS12Npc::DTI)->memAlloc(sizeof(cShlParamJob08CS12Npc), 16u, cShlParamJob08CS12Npc::DTI.getID())) cShlParamJob08CS12Npc;
-}
-
-uShlJob08CS12Npc::~uShlJob08CS12Npc() {
-    DDON_STUB("uShlJob08CS12Npc::~uShlJob08CS12Npc")
-    /* stub */
 }
 
 const MtDTI& uShlHoming::getDTI() const {
@@ -155,7 +164,6 @@ const MtDTI& uShlHoming::getDTI() const {
 }
 
 uShlHoming::uShlHoming() {
-    // Approximate from the ELF
     mHomingPos.z = 0.0f;
     mHomingPos.pad_ = 0.0f;
     mHomingPos.x = 0.0f;
@@ -188,9 +196,60 @@ void uShlHoming::kill() {
     this->uShlSpeed::kill();
 }
 
-__attribute__((weak)) void uShlHoming::homingPosMove(f32 spd) {
-    DDON_STUB("uShlHoming::homingPosMove")
-    /* stub */
+void uShlHoming::homingPosMove(f32 spd) {
+    switch (getShlParam()->hmgType) {
+        case cShlParamHoming::HT_SAME_TARGET:
+            mHomingPos = getTargetPos();
+            break;
+        case cShlParamHoming::HT_HOMING_MOVE:
+        case cShlParamHoming::HT_HOMING_MOVE_ROT:
+            if (mHMHmgPhase == HP_NOW) {
+                MtVector3 hmgTargetVec = getTargetPos() - mHomingPos;
+                f32 dist = hmgTargetVec.length();
+                hmgTargetVec = hmgTargetVec.normalize();
+                homingDir(mHomingMoveVec, hmgTargetVec, getShlParam()->hmHmgRad * getShlSpeedDeltaTime());
+                MtVector3 vec = mHomingMoveVec;
+                if (vec.lengthSq() > 1.1920929e-07f) {
+                    vec.setLength(mHMSpeed);
+                }
+                mHMSpeed += getShlParam()->hmAccel * getShlSpeedDeltaTime();
+                mHomingPos += vec * getShlSpeedDeltaTime();
+                if (getShlParam()->hmgType == cShlParamHoming::HT_HOMING_MOVE_ROT) {
+                    MtVector3 targetVec = getTargetPos() - mPos;
+                    MtMatrix mat;
+                    nDDOMath::calcRotateVectorZY(mat, targetVec, MtVector3::AxisY, MtVector3::AxisX, mPos);
+                    mHomingPos = mHomingPos.transform(mat.inverseFast());
+                    MtMatrix mRot;
+                    f32 rot = getShlParam()->hmRotate;
+                    if (getShlParam()->hmIsRotateRndFlip) {
+                        if (MtRandom::instance.randomU32() & 1) {
+                            rot = -rot;
+                        }
+                    }
+                    mRot.setRotateZ(rot * 0.0174532942f);
+                    mHomingPos = mHomingPos.transform(mRot);
+                    mHomingPos = mHomingPos.transform(mat);
+                }
+                bool isEnd = false;
+                if (getShlParam()->hmEndTargetDist > dist) {
+                    isEnd = true;
+                } else {
+                    f32 ang = nDDOMath::calcAngle(hmgTargetVec, mHomingMoveVec);
+                    if (fabsf(ang) > getShlParam()->hmEndRad) {
+                        isEnd = true;
+                    }
+                }
+                if (isEnd) {
+                    mHMHmgPhase = HP_END;
+                    mHomingPos = getTargetPos();
+                }
+            } else {
+                mHomingPos = getTargetPos();
+            }
+            break;
+        default:
+            break;
+        }
 }
 
 void uShlHoming::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
@@ -200,20 +259,87 @@ void uShlHoming::applyWorldOffset(const MtVector3& offset, const MtVector3& abso
     mHomingPos.z = offset.z + mHomingPos.z;
 }
 
-__attribute__((weak)) void uShlHoming::movePosSub(f32 speed) {
-    DDON_STUB("uShlHoming::movePosSub")
-    /* stub */
+void uShlHoming::movePosSub(f32 speed) {
+    homingPosMove(speed);
+    if (mHmgPhase == HP_NOW) {
+        if (mHomingEndFlag == 0) {
+            mHomingRad = std::min(getShlParam()->hmgRad, mHomingRad + mHomingRadAdd * getShlSpeedDeltaTime());
+        } else {
+            mHomingRad = getShlParam()->hmgEndWaitHmgRad;
+        }
+        mHomingRad += mExHomingRadAdd;
+    } else if (mHmgPhase == HP_END) {
+        mHomingRad = getShlParam()->hmgEndHmgRad;
+        mHomingRad += mExHomingRadAdd;
+        if (!isEffectiveLockOnHoming()) {
+            mHomingRad = 0.0f;
+        }
+    }
+    if (mHomingRad > 0.0f) {
+        f32 rad = homingPos(mShlMoveDir, mHomingPos, mHomingRad * getShlSpeedDeltaTime());
+        mHomingRadSE += rad * 57.2957764f;
+        if (mHomingRadSE >= getShlParam()->homingSeDeg) {
+            mHomingRadSE -= getShlParam()->homingSeDeg;
+            requestSE(getShlParam()->seNoHoming, this);
+        }
+    }
+    if (!isEffectiveLockOnHoming()) {
+        mHomingRadSE += fabsf(getShlParam()->gravityAccel);
+        if (mHomingRadSE >= getShlParam()->homingSeDeg) {
+            requestSE(getShlParam()->seNoHoming, this);
+        }
+    }
+    switch (mHmgPhase) {
+    case HP_BGN:
+        if (getDistance() > getShlParam()->hmgBgnDist) {
+            mHmgPhase = HP_NOW;
+        }
+        break;
+    case HP_NOW:
+        mHomingFrame += getShlSpeedDeltaTime();
+        if (getShlParam()->hmgType == cShlParamHoming::HT_HOMING_MOVE || getShlParam()->hmgType == cShlParamHoming::HT_HOMING_MOVE_ROT) {
+            if (mHMHmgPhase != HP_END) {
+                break;
+            }
+        }
+        if (mHomingEndFlag == 0) {
+            MtVector3 homingVec = mHomingPos - mPos;
+            f32 homingDist = homingVec.length();
+            homingVec = homingVec.normalize();
+            if (getShlParam()->hmgEndTargetDist > homingDist) {
+                mHomingEndFlag = 1;
+                if (getShlParam()->hmgEndWaitSpdMax > 0.0f) {
+                    setSpeedMax(getShlParam()->hmgEndWaitSpdMax);
+                }
+            }
+            f32 ang = nDDOMath::calcAngle(homingVec, mShlMoveDir);
+            if (fabsf(ang) > getShlParam()->hmgEndRad || (getShlParam()->hmgEndFrame > 0.0f && mHomingFrame >= getShlParam()->hmgEndFrame) || !isEffectiveLockOnHoming()) {
+                mHomingEndFlag = 1;
+                if (getShlParam()->hmgEndWaitSpdMax > 0.0f) {
+                    setSpeedMax(getShlParam()->hmgEndWaitSpdMax);
+                }
+            }
+        }
+        if (mHomingEndFlag == 1) {
+            if (mHomingEndFrame >= getShlParam()->hmgEndWaitEndFrame || !isEffectiveLockOnHoming()) {
+                mHmgPhase = HP_END;
+                if (getShlParam()->hmgEndSpdMax > 0.0f) {
+                    setSpeedMax(getShlParam()->hmgEndSpdMax);
+                }
+            } else {
+                mHomingEndFrame += getShlSpeedDeltaTime();
+            }
+        }
+        break;
+    default:
+        break;
+    }
 }
 
-__attribute__((weak)) void uShlHoming::moveSpeedSub() {
+void uShlHoming::moveSpeedSub() {
 }
-
-inline uShlHoming::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uShlHoming::MyDTI uShlHoming::DTI("uShlHoming", &::uShlSpeed::DTI, 11232ul, 0u, 0u);
 
 MtObject* uShlHoming::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) uShlHoming;
 }
 
@@ -226,7 +352,7 @@ void uShlJob08CS12Npc::updateSub() {
     if (mpOwner == nullptr) {
         return;
     }
-    if ((mpOwner->mUnitId & 16u) == 0) {
+    if (!mpOwner->mIsHuman) {
         return;
     }
     if (mpOwner->getActMgrPtr()->getActionNo() != 4107) {
@@ -239,12 +365,23 @@ __attribute__((weak)) void uShlJob08CS12Npc::callbackAttack(cHitInfo* pHitInfo) 
     /* stub */
 }
 
+MtObject* uShlJob08CS12Npc::MyDTI::newInstance() const {
+    return new (16u) uShlJob08CS12Npc;
+}
+
+inline uShlHoming::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uShlHoming::MyDTI uShlHoming::DTI("uShlHoming", &::uShlSpeed::DTI, 11232ul, 0u, 0u);
+
+inline cShlParamHoming::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cShlParamHoming::MyDTI cShlParamHoming::DTI("cShlParamHoming", &::cShlParamSpeed::DTI, 592ul, 0u, 0u);
+
 inline uShlJob08CS12Npc::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uShlJob08CS12Npc::MyDTI uShlJob08CS12Npc::DTI("uShlJob08CS12Npc", &::uShlHoming::DTI, 11232ul, 0u, 0u);
 
-MtObject* uShlJob08CS12Npc::MyDTI::newInstance() const {
-    // Approximate from the ELF
-    return new (16u) uShlJob08CS12Npc;
-}
+inline cShlParamJob08CS12Npc::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cShlParamJob08CS12Npc::MyDTI cShlParamJob08CS12Npc::DTI("cShlParamJob08CS12Npc", &::cShlParamHoming::DTI, 592ul, 0u, 0u);
 

@@ -2,6 +2,7 @@
 #include <new>
 #include "cSoundPhysicsRigidBody.h"
 #include "cResource.h"
+#include "../generated/shared/nSound.constants.h"
 #include "rSoundPhysicsRigidBody.h"
 #include "rSoundRequest.h"
 #include "sSound.h"
@@ -46,8 +47,28 @@ void cSoundPhysicsRigidBody::setRequestCallback(void* function, void* argument) 
     mRequestCallbackArgument = argument;
 }
 
-__attribute__((weak)) void cSoundPhysicsRigidBody::requestSe(rSoundPhysicsRigidBody::SOUND_PHYSICAL_TYPE type, s8 materialNo, f32 physics_param, uCoord* pCoord, s32 jointNo, uintptr id) {
-    DDON_STUB("cSoundPhysicsRigidBody::requestSe")
-    /* stub */
+void cSoundPhysicsRigidBody::requestSe(rSoundPhysicsRigidBody::SOUND_PHYSICAL_TYPE type, s8 materialNo, f32 physics_param, uCoord* pCoord, s32 jointNo, uintptr id) {
+    if (mpRes && pCoord && materialNo <= 63 && materialNo >= -1) {
+        rSoundRequest* pResource = nullptr;
+        u32 reqNo = 0;
+        s8 matNo = -1;
+        if (materialNo != -1) {
+            matNo = mpRes->getMaterialNoConvTbl(materialNo);
+        }
+        getSeRequestParam(type, matNo, physics_param, &pResource, &reqNo);
+        if (pResource) {
+            switch (type) {
+                case rSoundPhysicsRigidBody::SLIDE:
+                case rSoundPhysicsRigidBody::ROLL:
+                    sSound::mpInstance->requestSe(pResource, reqNo, id, pCoord, jointNo, reinterpret_cast<sSound::CALLBACK_FUNC>(mRequestCallbackFunction), mRequestCallbackArgument);
+                    break;
+                case rSoundPhysicsRigidBody::FIRST:
+                case rSoundPhysicsRigidBody::FINISH:
+                case rSoundPhysicsRigidBody::PHYSICS:
+                    sSound::mpInstance->requestSe(pResource, reqNo, id, MtVector3(pCoord->getWorldMatrix(jointNo).m[3]), reinterpret_cast<sSound::CALLBACK_FUNC>(mRequestCallbackFunction), mRequestCallbackArgument);
+                    break;
+            }
+        }
+    }
 }
 

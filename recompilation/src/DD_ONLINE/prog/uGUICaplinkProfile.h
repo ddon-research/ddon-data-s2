@@ -305,6 +305,16 @@ inline void* uGUICaplinkProfile::cListInfo::operator new(size_t sz, void* p_addr
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void cCaplinkProfIconLoader::setVisible(bool isVisible) {
+    if (mpObjTex != nullptr) {
+        mpObjTex->setVisible(isVisible);
+    }
+}
+
+__attribute__((used)) inline cCaplinkProfIconLoader::~cCaplinkProfIconLoader() {
+    clear();
+}
+
 inline MtAllocator* uGUICaplinkProfile::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUICaplinkProfile::DTI);
 }

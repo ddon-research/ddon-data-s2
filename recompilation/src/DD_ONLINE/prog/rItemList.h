@@ -24,12 +24,19 @@ class MtString;
 class MtUI;
 class cEquipData;
 class cGUIUtility;
+class cNetGameServer;
+class cSeedGameSvConnection;
+class cpJob09;
 namespace nGUIItem { class cItem; }
 class sCraftManager;
 class sItemManager;
 class uGUIBase;
 class uGUICraft;
+class uGUIPPShop;
+class uGUIQuestInfo;
+class uGUIQuestList;
 class uGUIServerUITimeEvent;
+class uGUIShopBuy;
 class uHuman;
 class uUIMockUp;
 
@@ -216,9 +223,12 @@ public:
 public:
     class rParam : public MtObject
     {
+        friend class cGUIUtility;
+        friend class cpJob09;
         friend class nGUIItem::cItem;
         friend class rItemList;
         friend class sItemManager;
+        friend class uGUICraft;
     public:
         enum PARAM_KIND
         {
@@ -996,13 +1006,20 @@ public:
     {
         friend class cEquipData;
         friend class cGUIUtility;
+        friend class cNetGameServer;
+        friend class cSeedGameSvConnection;
+        friend class cpJob09;
         friend class nGUIItem::cItem;
         friend class rItemList;
         friend class sCraftManager;
         friend class sItemManager;
         friend class uGUIBase;
         friend class uGUICraft;
+        friend class uGUIPPShop;
+        friend class uGUIQuestInfo;
+        friend class uGUIQuestList;
         friend class uGUIServerUITimeEvent;
+        friend class uGUIShopBuy;
         friend class uHuman;
         friend class uUIMockUp;
     public:
@@ -1326,6 +1343,10 @@ inline u32 rItemList::rItemParam::getAttackStatus() const {
     return this->mAttackStatus;
 }
 
+inline u32 rItemList::rItemParam::getItemParamNum() {
+    return this->mParamNum;
+}
+
 inline void* rItemList::rParam::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -1558,6 +1579,69 @@ inline void* rItemList::rEquipParamS32::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline void* rItemList::rEquipParamS32::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::rItemList::rEquipParamS32::DTI)->memAlloc(sz, align, ::rItemList::rEquipParamS32::DTI.::MtDTI::getID());
+}
+
+inline rItemList::rEquipParamS32::rEquipParamS32() : mKindType(0), mForm(1), mValue() {
+}
+
+inline void* rItemList::rEquipParamS8::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::rItemList::rEquipParamS8::DTI)->memAlloc(sz, align, ::rItemList::rEquipParamS8::DTI.::MtDTI::getID());
+}
+
+inline u8 rItemList::rItemParam::getGrade() const {
+    return this->mGrade;
+}
+
+inline rItemList::ITEM_CATEGORY rItemList::rItemParam::getItemCategory() const {
+    return static_cast<rItemList::ITEM_CATEGORY>(mCategory);
+}
+
+inline u32 rItemList::rItemParam::getItemInstructionNum() {
+    return mParamNum;
+}
+
+inline rItemList::MATERIAL_CATEGORY rItemList::rItemParam::getMaterialCategory() const {
+    return this->mCategory2.mMaterialCategory;
+}
+
+inline u32 rItemList::rItemParam::getNameSortNo() const {
+    return mNameSortNo;
+}
+
+inline u32 rItemList::rItemParam::getPrice() const {
+    return this->mPrice;
+}
+
+inline u16 rItemList::rItemParam::getRank() const {
+    return this->mRank;
+}
+
+inline u32 rItemList::rItemParam::getSortNo() const {
+    return this->mSortNo;
+}
+
+inline bool rItemList::rItemParam::isBazaar() const {
+    return (mFlag & (1 << FLAG_TYPE_BAZAAR)) != 0;
+}
+
+inline void* rItemList::rItemParam::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::rItemList::rItemParam::DTI)->memAlloc(sz, align, ::rItemList::rItemParam::DTI.::MtDTI::getID());
+}
+
+inline MtAllocator* rItemList::rParam::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::rItemList::rParam::DTI);
+}
+
+inline rItemList::rParam::PARAM_KIND rItemList::rParam::getKindType() {
+    return static_cast<rItemList::rParam::PARAM_KIND>(this->mKindType);
+}
+
+inline void* rItemList::rParam::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::rItemList::rParam::DTI.getID());
+}
 
 inline void* rItemList::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rItemList::DTI)->memAlloc(sz, align, ::rItemList::DTI.::MtDTI::getID());

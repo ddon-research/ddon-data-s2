@@ -156,6 +156,41 @@ inline cActiveQuestManager::cActiveQuestData::cActiveQuestData() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline cActiveQuestManager::cActiveQuestData* cActiveQuestManager::getBlankActiveQuestData() const {
+    for (u32 i = 0; i < 8; i++) {
+        if (mpActiveQuestList[i].mCharacterId == 0) {
+            return &mpActiveQuestList[i];
+        }
+    }
+    return nullptr;
+}
+
+inline MtAllocator* cActiveQuestManager::cActiveQuestData::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cActiveQuestManager::cActiveQuestData::DTI);
+}
+
+inline void cActiveQuestManager::cActiveQuestData::init(u32 characterId) {
+    reset();
+    mCharacterId = characterId;
+}
+
+inline void* cActiveQuestManager::cActiveQuestData::operator new[](size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cActiveQuestManager::cActiveQuestData::DTI.getID());
+}
+
+inline void cActiveQuestManager::cActiveQuestData::reset() {
+    mCharacterId = 0;
+    for (u32 i = 0; i < 3; i++) {
+        mScheduleId[i] = 0;
+    }
+}
+
+inline void cActiveQuestManager::cActiveQuestData::setScheduleId(u32 idx, nQuest::SCHEDULE_ID scheduleId) {
+    if (idx < 3) {
+        mScheduleId[idx] = scheduleId;
+    }
+}
+
 inline MtAllocator* cActiveQuestManager::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cActiveQuestManager::DTI);
 }

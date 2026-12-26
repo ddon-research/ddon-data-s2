@@ -16,6 +16,7 @@ class MtDTI;
 class MtObject;
 class cWeatherScriptCmd;
 class cWeatherScriptIO;
+class sWeatherManager;
 
 // Declarations
 class cWeatherScript;
@@ -79,6 +80,7 @@ public:
 
 class cWeatherScript : public cWeatherObjectSys
 {
+    friend class sWeatherManager;
 public:
     class MyDTI;
 public:

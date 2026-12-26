@@ -26,10 +26,6 @@ void cZoneCategoryCheckState::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mStateBit", &mStateBit, 0u, 0u);
 }
 
-inline cZoneCategoryCheckState::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cZoneCategoryCheckState::MyDTI cZoneCategoryCheckState::DTI("cZoneCategoryCheckState", &::cZoneCategoryStatusBase::DTI, 32ul, 0u, 0u);
-
 MtObject* cZoneCategoryCheckState::MyDTI::newInstance() const {
     return new (16u) cZoneCategoryCheckState;
 }
@@ -50,10 +46,6 @@ void cZoneCategoryStatus::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mChangeStatus", &mChangeStatus, 0u, 0u);
 }
 
-inline cZoneCategoryStatus::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cZoneCategoryStatus::MyDTI cZoneCategoryStatus::DTI("cZoneCategoryStatus", &::cZoneCategoryStatusBase::DTI, 32ul, 0u, 0u);
-
 MtObject* cZoneCategoryStatus::MyDTI::newInstance() const {
     return new (16u) cZoneCategoryStatus;
 }
@@ -62,11 +54,19 @@ const MtDTI& cZoneCategoryStatusBase::getDTI() const {
     return cZoneCategoryStatusBase::DTI;
 }
 
+MtObject* cZoneCategoryStatusBase::MyDTI::newInstance() const {
+    return new (16u) cZoneCategoryStatusBase;
+}
+
 inline cZoneCategoryStatusBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cZoneCategoryStatusBase::MyDTI cZoneCategoryStatusBase::DTI("cZoneCategoryStatusBase", &::cZoneContents::DTI, 32ul, 0u, 0u);
 
-MtObject* cZoneCategoryStatusBase::MyDTI::newInstance() const {
-    return new (16u) cZoneCategoryStatusBase;
-}
+inline cZoneCategoryStatus::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cZoneCategoryStatus::MyDTI cZoneCategoryStatus::DTI("cZoneCategoryStatus", &::cZoneCategoryStatusBase::DTI, 32ul, 0u, 0u);
+
+inline cZoneCategoryCheckState::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cZoneCategoryCheckState::MyDTI cZoneCategoryCheckState::DTI("cZoneCategoryCheckState", &::cZoneCategoryStatusBase::DTI, 32ul, 0u, 0u);
 

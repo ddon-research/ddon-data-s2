@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cZoneCategoryEffectExt.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -10,6 +11,9 @@
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
 #include "../../XFramework/cZoneContents.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
@@ -79,7 +83,6 @@ const MtDTI& cZCEFLControl::getDTI() const {
 }
 
 cZCEFLControl::~cZCEFLControl() {
-    // Approximate from the ELF
     if (mSetList.mLength != 0) {
         u32 v0_0 = mSetList.mLength;
         unsigned int i0_3 = 0;
@@ -117,7 +120,6 @@ MtUI* cZCEFLControl::createUI(MtProperty& prop) {
 }
 
 cZCEFLControl::cResourceSet* cZCEFLControl::getResourceSet(u32 Index) {
-    // Approximate from the ELF
     if (Index < mSetList.mLength) {
         return static_cast<cResourceSet*>(mSetList.getBuffer()[static_cast<int>(Index)]);
     } else {
@@ -126,7 +128,6 @@ cZCEFLControl::cResourceSet* cZCEFLControl::getResourceSet(u32 Index) {
 }
 
 void cZCEFLControl::setResourceSet(cZCEFLControl::cResourceSet* pResourceSet, u32 Index) {
-    // Approximate from the ELF
     if (Index < mSetList.mLength) {
         if (pResourceSet != mSetList.getBuffer()[static_cast<int>(Index)]) {
             if (mSetList.getBuffer()[static_cast<int>(Index)] != nullptr) {
@@ -140,7 +141,7 @@ void cZCEFLControl::setResourceSet(cZCEFLControl::cResourceSet* pResourceSet, u3
 
 static auto ddon_emit_0x01a65ca0 __attribute__((used)) = &cZCEFLControl::getResourceSetNum;
 
-__attribute__((weak)) void cZCEFLControl::setResourceSetNum(u32 Num) {
+void cZCEFLControl::setResourceSetNum(u32 Num) {
     u32 old = mSetList.length();
     mSetList.resize(Num);
     for (u32 i = old; i < Num; i++) {
@@ -148,10 +149,6 @@ __attribute__((weak)) void cZCEFLControl::setResourceSetNum(u32 Num) {
         mSetList.mpArray[static_cast<s32>(i)] = pResourceSet;
     }
 }
-
-inline cZCEFLControl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cZCEFLControl::MyDTI cZCEFLControl::DTI("cZCEFLControl", &::cZCEffectControl::DTI, 64ul, 0u, 0u);
 
 MtObject* cZCEFLControl::MyDTI::newInstance() const {
     return new (16u) cZCEFLControl;
@@ -180,10 +177,6 @@ void cZCEFLControl::cResourceSet::createProperty(MtPropertyList& s) {
 MtUI* cZCEFLControl::cResourceSet::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
-
-inline cZCEFLControl::cResourceSet::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cZCEFLControl::cResourceSet::MyDTI cZCEFLControl::cResourceSet::DTI("cZCEFLControl::cResourceSet", &::MtObject::DTI, 24ul, 0u, 0u);
 
 MtObject* cZCEFLControl::cResourceSet::MyDTI::newInstance() const {
     return new (16u) cZCEFLControl::cResourceSet;
@@ -217,7 +210,7 @@ MtUI* cZCEffectColorControl::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-__attribute__((weak)) void cZCEffectColorControl::setDefaultColor() {
+void cZCEffectColorControl::setDefaultColor() {
     MtColorHLS SetCol;
     SetCol.h = 0.0f;
     SetCol.l = 0.5f;
@@ -238,10 +231,6 @@ void cZCEffectColorControl::copyColorToShadowColor() {
     mShadowColor.rgba = mColor.rgba;
 }
 
-inline cZCEffectColorControl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cZCEffectColorControl::MyDTI cZCEffectColorControl::DTI("cZCEffectColorControl", &::cZoneContents::DTI, 72ul, 0u, 0u);
-
 __attribute__((weak)) MtObject* cZCEffectColorControl::MyDTI::newInstance() const {
     DDON_STUB("cZCEffectColorControl::MyDTI::newInstance")
     return nullptr;
@@ -251,11 +240,7 @@ const MtDTI& cZCEffectColorControlBase::getDTI() const {
     return cZCEffectColorControlBase::DTI;
 }
 
-inline cZCEffectColorControlBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cZCEffectColorControlBase::MyDTI cZCEffectColorControlBase::DTI("cZCEffectColorControlBase", &::cZCEffectColorControl::DTI, 72ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cZCEffectColorControlBase::MyDTI::newInstance() const {
+MtObject* cZCEffectColorControlBase::MyDTI::newInstance() const {
     return new (16u) ::cZCEffectColorControlBase;
 }
 
@@ -263,11 +248,7 @@ const MtDTI& cZCEffectColorControlColorOff::getDTI() const {
     return cZCEffectColorControlColorOff::DTI;
 }
 
-inline cZCEffectColorControlColorOff::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cZCEffectColorControlColorOff::MyDTI cZCEffectColorControlColorOff::DTI("cZCEffectColorControlColorOff", &::cZCEffectColorControl::DTI, 72ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cZCEffectColorControlColorOff::MyDTI::newInstance() const {
+MtObject* cZCEffectColorControlColorOff::MyDTI::newInstance() const {
     return new (16u) ::cZCEffectColorControlColorOff;
 }
 
@@ -275,11 +256,7 @@ const MtDTI& cZCEffectColorControlDayOff::getDTI() const {
     return cZCEffectColorControlDayOff::DTI;
 }
 
-inline cZCEffectColorControlDayOff::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cZCEffectColorControlDayOff::MyDTI cZCEffectColorControlDayOff::DTI("cZCEffectColorControlDayOff", &::cZCEffectColorControl::DTI, 72ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cZCEffectColorControlDayOff::MyDTI::newInstance() const {
+MtObject* cZCEffectColorControlDayOff::MyDTI::newInstance() const {
     return new (16u) ::cZCEffectColorControlDayOff;
 }
 
@@ -287,11 +264,7 @@ const MtDTI& cZCEffectColorControlDisregard::getDTI() const {
     return cZCEffectColorControlDisregard::DTI;
 }
 
-inline cZCEffectColorControlDisregard::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cZCEffectColorControlDisregard::MyDTI cZCEffectColorControlDisregard::DTI("cZCEffectColorControlDisregard", &::cZCEffectColorControl::DTI, 72ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cZCEffectColorControlDisregard::MyDTI::newInstance() const {
+MtObject* cZCEffectColorControlDisregard::MyDTI::newInstance() const {
     return new (16u) ::cZCEffectColorControlDisregard;
 }
 
@@ -299,11 +272,7 @@ const MtDTI& cZCEffectColorControlNightOff::getDTI() const {
     return cZCEffectColorControlNightOff::DTI;
 }
 
-inline cZCEffectColorControlNightOff::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cZCEffectColorControlNightOff::MyDTI cZCEffectColorControlNightOff::DTI("cZCEffectColorControlNightOff", &::cZCEffectColorControl::DTI, 72ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cZCEffectColorControlNightOff::MyDTI::newInstance() const {
+MtObject* cZCEffectColorControlNightOff::MyDTI::newInstance() const {
     return new (16u) ::cZCEffectColorControlNightOff;
 }
 
@@ -311,11 +280,7 @@ const MtDTI& cZCEffectColorControlWater::getDTI() const {
     return cZCEffectColorControlWater::DTI;
 }
 
-inline cZCEffectColorControlWater::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cZCEffectColorControlWater::MyDTI cZCEffectColorControlWater::DTI("cZCEffectColorControlWater", &::cZCEffectColorControl::DTI, 72ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cZCEffectColorControlWater::MyDTI::newInstance() const {
+MtObject* cZCEffectColorControlWater::MyDTI::newInstance() const {
     return new (16u) ::cZCEffectColorControlWater;
 }
 
@@ -323,13 +288,49 @@ const MtDTI& cZCEffectControl::getDTI() const {
     return cZCEffectControl::DTI;
 }
 
+MtObject* cZCEffectControl::MyDTI::newInstance() const {
+    return new (16u) cZCEffectControl;
+}
+
+inline cZCEffectColorControl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cZCEffectColorControl::MyDTI cZCEffectColorControl::DTI("cZCEffectColorControl", &::cZoneContents::DTI, 72ul, 0u, 0u);
+
+inline cZCEffectColorControlBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cZCEffectColorControlBase::MyDTI cZCEffectColorControlBase::DTI("cZCEffectColorControlBase", &::cZCEffectColorControl::DTI, 72ul, 0u, 0u);
+
+inline cZCEffectColorControlWater::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cZCEffectColorControlWater::MyDTI cZCEffectColorControlWater::DTI("cZCEffectColorControlWater", &::cZCEffectColorControl::DTI, 72ul, 0u, 0u);
+
+inline cZCEffectColorControlDayOff::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cZCEffectColorControlDayOff::MyDTI cZCEffectColorControlDayOff::DTI("cZCEffectColorControlDayOff", &::cZCEffectColorControl::DTI, 72ul, 0u, 0u);
+
+inline cZCEffectColorControlNightOff::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cZCEffectColorControlNightOff::MyDTI cZCEffectColorControlNightOff::DTI("cZCEffectColorControlNightOff", &::cZCEffectColorControl::DTI, 72ul, 0u, 0u);
+
+inline cZCEffectColorControlDisregard::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cZCEffectColorControlDisregard::MyDTI cZCEffectColorControlDisregard::DTI("cZCEffectColorControlDisregard", &::cZCEffectColorControl::DTI, 72ul, 0u, 0u);
+
+inline cZCEffectColorControlColorOff::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cZCEffectColorControlColorOff::MyDTI cZCEffectColorControlColorOff::DTI("cZCEffectColorControlColorOff", &::cZCEffectColorControl::DTI, 72ul, 0u, 0u);
+
+inline cZCEFLControl::cResourceSet::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cZCEFLControl::cResourceSet::MyDTI cZCEFLControl::cResourceSet::DTI("cZCEFLControl::cResourceSet", &::MtObject::DTI, 24ul, 0u, 0u);
+
 inline cZCEffectControl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cZCEffectControl::MyDTI cZCEffectControl::DTI("cZCEffectControl", &::cZoneContents::DTI, 32ul, 0u, 0u);
 
-MtObject* cZCEffectControl::MyDTI::newInstance() const {
-    return new (16u) cZCEffectControl;
-}
+inline cZCEFLControl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cZCEFLControl::MyDTI cZCEFLControl::DTI("cZCEFLControl", &::cZCEffectControl::DTI, 64ul, 0u, 0u);
 
 template MtTypedArray<cZCEFLControl::cResourceSet>::~MtTypedArray();
 

@@ -582,6 +582,9 @@ inline void* rWeatherStageInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline rWeatherStageInfo::~rWeatherStageInfo() {
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
@@ -609,12 +612,26 @@ inline void* cWeatherFogInfo::operator new[](size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cWeatherFogInfo::DTI)->memAlloc(sz, align, ::cWeatherFogInfo::DTI.::MtDTI::getID());
 }
 
+inline void cWeatherFogInfo::resetParam() {
+    // unproven
+    mTime = 0;
+    mStart = 0.0f;
+    mEnd = 100000.0f;
+    mExponentDensity = 16.0f;
+    mChgMode = 0;
+    mColor = MtVector3(0.266437f, 0.499144f, 0.783563f);
+}
+
 inline void cWeatherInfo::operator delete[](void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cWeatherInfo::DTI)->memFree(p_addr);
 }
 
 inline void* cWeatherInfo::operator new[](size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cWeatherInfo::DTI)->memAlloc(sz, align, ::cWeatherInfo::DTI.::MtDTI::getID());
+}
+
+inline void cWeatherParam::lerp(const cWeatherParam& a, const cWeatherParam& b, f32 rate) {
+    lerp(this, a, b, rate);
 }
 
 inline void cWeatherParam::load(MtDataReader& r) {
@@ -630,6 +647,11 @@ inline void cWeatherParam::load(MtDataReader& r) {
     nDDOIO::readData(r, mEnvMapBaseScale);
     nDDOIO::readData(r, mFogDensity);
     nDDOIO::readData(r, mMoonLRate);
+}
+
+inline void cWeatherParam::setupDefault() {
+    // unproven
+    setupDefault(this);
 }
 
 inline cWeatherParamEfcInfo::cWeatherParamEfcInfo() {
@@ -717,6 +739,10 @@ inline void* cWeatherFogInfo::operator new(size_t sz, u32 align) {
 
 inline void cWeatherFogInfo::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cWeatherFogInfo::DTI)->memFree(p_addr);
+}
+
+inline void* cWeatherInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cWeatherInfo::DTI)->memAlloc(sz, align, ::cWeatherInfo::DTI.::MtDTI::getID());
 }
 
 inline void cWeatherInfo::operator delete(void* p_addr) {

@@ -294,12 +294,32 @@ inline void* uGUIPick01::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline bool uGUIPick01::isGetAllItem() {
+    return this->mIsGetAllItem;
+}
+
+inline bool uGUIPick01::isGetItem() {
+    return this->mIsGetItem;
+}
+
 inline void* uGUIPick01::cGUIUseItem::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline uGUIPick01::cGUIUseItem::cGUIUseItem() {
+    this->mItemNum = 0;
+    this->mItemId = 0;
+    this->mpMouseover = nullptr;
+    this->mpObjMsgNum = nullptr;
+    this->mpObjMsgItem = nullptr;
+    this->mpInstMsg = nullptr;
+}
+
 inline void* uGUIPick01::cGUIItem::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline uGUIPick01::cGUIItem::cGUIItem() {
 }
 
 // Included after the classes: the generic bodies below need these complete.
@@ -318,8 +338,16 @@ inline void uGUIPick01::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIPick01::DTI)->memFree(p_addr);
 }
 
+inline void* uGUIPick01::cGUIUseItem::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIPick01::cGUIUseItem::DTI)->memAlloc(sz, align, ::uGUIPick01::cGUIUseItem::DTI.::MtDTI::getID());
+}
+
 inline void uGUIPick01::cGUIUseItem::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIPick01::cGUIUseItem::DTI)->memFree(p_addr);
+}
+
+inline void* uGUIPick01::cGUIItem::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIPick01::cGUIItem::DTI)->memAlloc(sz, align, ::uGUIPick01::cGUIItem::DTI.::MtDTI::getID());
 }
 
 inline void uGUIPick01::cGUIItem::operator delete(void* p_addr) {

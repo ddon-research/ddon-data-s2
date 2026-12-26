@@ -13,13 +13,9 @@ const MtDTI& CDataGameTimeBaseInfo::getDTI() const {
     return CDataGameTimeBaseInfo::DTI;
 }
 
-__attribute__((weak)) void CDataGameTimeBaseInfo::operator delete(void* p_addr) {
+void CDataGameTimeBaseInfo::operator delete(void* p_addr) {
     CDataGameTimeBaseInfo::getAllocator()->memFree(p_addr);
 }
-
-inline CDataGameTimeBaseInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataGameTimeBaseInfo::MyDTI CDataGameTimeBaseInfo::DTI("CDataGameTimeBaseInfo", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* CDataGameTimeBaseInfo::MyDTI::newInstance() const {
     return new (16u) CDataGameTimeBaseInfo;
@@ -33,16 +29,36 @@ void* CDataMoonSchedule::operator new(size_t sz, u32 align) {
     return CDataMoonSchedule::getAllocator()->memAlloc(sz, align, CDataMoonSchedule::DTI.getID());
 }
 
-__attribute__((weak)) void CDataMoonSchedule::operator delete(void* p_addr) {
+void CDataMoonSchedule::operator delete(void* p_addr) {
     CDataMoonSchedule::getAllocator()->memFree(p_addr);
 }
 
-inline CDataMoonSchedule::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataMoonSchedule::MyDTI CDataMoonSchedule::DTI("CDataMoonSchedule", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
-
 MtObject* CDataMoonSchedule::MyDTI::newInstance() const {
     return new (16u) CDataMoonSchedule;
+}
+
+const MtDTI& CDataSetConditionMoon::getDTI() const {
+    return CDataSetConditionMoon::DTI;
+}
+
+MtObject* CDataSetConditionMoon::MyDTI::newInstance() const {
+    return new (16u) CDataSetConditionMoon;
+}
+
+const MtDTI& CDataSetConditionTime::getDTI() const {
+    return CDataSetConditionTime::DTI;
+}
+
+MtObject* CDataSetConditionTime::MyDTI::newInstance() const {
+    return new (16u) CDataSetConditionTime;
+}
+
+const MtDTI& CDataSetConditionWeather::getDTI() const {
+    return CDataSetConditionWeather::DTI;
+}
+
+MtObject* CDataSetConditionWeather::MyDTI::newInstance() const {
+    return new (16u) CDataSetConditionWeather;
 }
 
 const MtDTI& CDataWeatherLoop::getDTI() const {
@@ -53,13 +69,9 @@ void* CDataWeatherLoop::operator new(size_t sz, u32 align) {
     return CDataWeatherLoop::getAllocator()->memAlloc(sz, align, CDataWeatherLoop::DTI.getID());
 }
 
-__attribute__((weak)) void CDataWeatherLoop::operator delete(void* p_addr) {
+void CDataWeatherLoop::operator delete(void* p_addr) {
     CDataWeatherLoop::getAllocator()->memFree(p_addr);
 }
-
-inline CDataWeatherLoop::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataWeatherLoop::MyDTI CDataWeatherLoop::DTI("CDataWeatherLoop", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
 
 MtObject* CDataWeatherLoop::MyDTI::newInstance() const {
     return new (16u) CDataWeatherLoop;
@@ -73,15 +85,39 @@ void* CDataWeatherSchedule::operator new(size_t sz, u32 align) {
     return CDataWeatherSchedule::getAllocator()->memAlloc(sz, align, CDataWeatherSchedule::DTI.getID());
 }
 
-__attribute__((weak)) void CDataWeatherSchedule::operator delete(void* p_addr) {
+void CDataWeatherSchedule::operator delete(void* p_addr) {
     CDataWeatherSchedule::getAllocator()->memFree(p_addr);
 }
+
+MtObject* CDataWeatherSchedule::MyDTI::newInstance() const {
+    return new (16u) CDataWeatherSchedule;
+}
+
+inline CDataGameTimeBaseInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataGameTimeBaseInfo::MyDTI CDataGameTimeBaseInfo::DTI("CDataGameTimeBaseInfo", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
+
+inline CDataWeatherLoop::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataWeatherLoop::MyDTI CDataWeatherLoop::DTI("CDataWeatherLoop", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
 
 inline CDataWeatherSchedule::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 CDataWeatherSchedule::MyDTI CDataWeatherSchedule::DTI("CDataWeatherSchedule", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
 
-MtObject* CDataWeatherSchedule::MyDTI::newInstance() const {
-    return new (16u) CDataWeatherSchedule;
-}
+inline CDataMoonSchedule::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataMoonSchedule::MyDTI CDataMoonSchedule::DTI("CDataMoonSchedule", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
+
+inline CDataSetConditionTime::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataSetConditionTime::MyDTI CDataSetConditionTime::DTI("CDataSetConditionTime", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
+
+inline CDataSetConditionWeather::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataSetConditionWeather::MyDTI CDataSetConditionWeather::DTI("CDataSetConditionWeather", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
+
+inline CDataSetConditionMoon::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataSetConditionMoon::MyDTI CDataSetConditionMoon::DTI("CDataSetConditionMoon", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
 

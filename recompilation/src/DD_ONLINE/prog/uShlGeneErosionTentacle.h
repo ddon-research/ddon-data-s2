@@ -181,6 +181,10 @@ inline uShlGeneErosionTentacle::uShlGeneErosionTentacle() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline const cShlParamGeneErosionTentacle* uShlGeneErosionTentacle::getShlParam() const {
+    return static_cast<const cShlParamGeneErosionTentacle*>(getShlParamBase());
+}
+
 inline void* cShlParamGeneErosionTentacle::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cShlParamGeneErosionTentacle::DTI)->memAlloc(sz, align, ::cShlParamGeneErosionTentacle::DTI.::MtDTI::getID());
 }

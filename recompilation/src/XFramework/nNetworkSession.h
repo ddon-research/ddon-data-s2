@@ -30,7 +30,9 @@ class cRemoteCall;
 namespace nNetwork { class BlockPool; }
 namespace nNetwork { class Callback; }
 namespace nNetwork { class Connect; }
+namespace nNetwork { class Context; }
 namespace nNetwork { class Match; }
+namespace nNetwork { class Protocol; }
 namespace nNetwork { class ProtocolStandard; }
 namespace nNetwork { class Route; }
 namespace nNetwork { class RpcNetSystem_Leave; }
@@ -40,7 +42,9 @@ namespace nNetwork { class SessionListener; }
 namespace nNetwork { class TagChecker; }
 namespace nNetwork { class Transport; }
 namespace nNetwork { class VoiceChat; }
+namespace nNetwork { namespace nSharedMemory2 { class CProtocol; } }
 class sNetwork;
+class sNetworkExt;
 
 // Declarations
 namespace nNetwork { class Session; }
@@ -58,12 +62,17 @@ namespace nNetwork {
     class Session : public ::MtObject
     {
         friend class nNetwork::Connect;
+        friend class nNetwork::Context;
         friend class nNetwork::Match;
+        friend class nNetwork::Protocol;
         friend class nNetwork::ProtocolStandard;
         friend class nNetwork::SessionDriver;
         friend class nNetwork::TagChecker;
+        friend class nNetwork::Transport;
         friend class nNetwork::VoiceChat;
+        friend class nNetwork::nSharedMemory2::CProtocol;
         friend class ::sNetwork;
+        friend class ::sNetworkExt;
     public:
         enum
         {
@@ -288,6 +297,23 @@ inline void* nNetwork::Session::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+#include "nNetworkDatabase.h"
+
+inline nNetwork::Connect* nNetwork::Session::getConnect() {
+    return mpConnect;
+}
+
+inline nNetwork::Route& nNetwork::Session::getRoute(s32 route_index) {
+    return mpDatabase->mRouteList[route_index];
+}
+
+inline const nNetwork::SessionDatabase* nNetwork::Session::getSessionDatabase() const {
+    return mpDatabase;
+}
+
+inline const MtNetUniqueId& nNetwork::Session::getUniqueId() const {
+    return mUniqueId;
+}
 
 inline void nNetwork::Session::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nNetwork::Session::DTI)->memFree(p_addr);

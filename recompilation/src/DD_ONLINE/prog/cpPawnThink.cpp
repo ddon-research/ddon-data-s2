@@ -2,6 +2,7 @@
 #include <new>
 #include <math.h>
 #include <string.h>
+#include <system_error>
 #include "cpPawnThink.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -50,8 +51,11 @@
 #include "../../generated/shared/nDDOMath.h"
 #include "nDDOUtility.h"
 #include "nEnemyID.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nHumanMsg.h"
 #include "nPawn.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rAIPawnActNoSwitch.h"
 #include "rAIPawnOrder.h"
 #include "rCollNode.h"
@@ -102,6 +106,8 @@
 #define DDON_STUB(name)
 #endif
 
+bool isAIPawnNoFollowOcd(uDDOModel& target);
+
 u32 npcAvoidThinkTblMax[10] = {
     11,
     3,
@@ -133,9 +139,32 @@ __attribute__((weak)) void cpPawnThink::setup() {
     /* stub */
 }
 
-__attribute__((weak)) void cpPawnThink::move() {
-    DDON_STUB("cpPawnThink::move")
-    /* stub */
+void cpPawnThink::move() {
+    if (!mActive) {
+        return;
+    }
+    uCharacter* p_owner = static_cast<uCharacter*>(mpOwner);
+    if (!p_owner || !p_owner->mIsCharacter) {
+        return;
+    }
+    mIsPawnRotateNoEnableFrame = sAIPawnSys::getInstance()->isAIPawnRotateEnable(mAIPawnRotateNo);
+    if (mCtrlFlag.check(3)) {
+        cHitNode* p_hit_node = mpOmBreakHitNode;
+        if (!p_hit_node) {
+            uCharacter* t0 = static_cast<uCharacter*>(mpOwner);
+            if (t0 && t0->mIsCharacter && t0->getObjCollisionPtr()) {
+                p_hit_node = t0->getObjCollisionPtr()->createNodeFromIndex(15, 12, false, 0xffffffff);
+                mpOmBreakHitNode = p_hit_node;
+            }
+        }
+        if (p_hit_node) {
+            p_hit_node->mWmat = p_owner->getWorldMatrix(-1);
+        }
+    } else if (mpOmBreakHitNode) {
+        mpOmBreakHitNode->mKillReq = true;
+        mpOmBreakHitNode = nullptr;
+    }
+    moveActInterfaceResult();
 }
 
 __attribute__((weak)) void cpPawnThink::compMoveAfter() {
@@ -144,7 +173,6 @@ __attribute__((weak)) void cpPawnThink::compMoveAfter() {
 }
 
 void cpPawnThink::updatePtr() {
-    // Approximate from the ELF
     this->cpComponent::updatePtr();
     mPartyList.updatePtr();
     mEnemyList.updatePtr();
@@ -294,14 +322,31 @@ __attribute__((weak)) void cpPawnThink::calcFollowArea(MtVector3* pDstRealPos, f
     /* stub */
 }
 
-__attribute__((weak)) bool cpPawnThink::isEnableEnemyListTarget(cAITargetInfo* pTarget, void* pParam) {
-    DDON_STUB("cpPawnThink::isEnableEnemyListTarget")
-    return {};
+bool cpPawnThink::isEnableEnemyListTarget(cAITargetInfo* pTarget, void* pParam) {
+    extern bool isAttackTargetCharacter(uDDOModel&, uDDOModel&);
+    uDDOModel* p_owner = static_cast<uDDOModel*>(getOwner());
+    if (p_owner == nullptr) {
+        return false;
+    }
+    uDDOModel* p_target = pTarget->mpTargetUnit;
+    if (p_target == nullptr) {
+        return false;
+    }
+    return isAttackTargetCharacter(*p_owner, *p_target);
 }
 
-__attribute__((weak)) f32 cpPawnThink::getNpcEnemyEvaFunc(cAITargetInfo* pTarget, cAITargetInfoArray* pArray, f32 deltaTime, void* pParam) {
-    DDON_STUB("cpPawnThink::getNpcEnemyEvaFunc")
-    return {};
+f32 cpPawnThink::getNpcEnemyEvaFunc(cAITargetInfo* pTarget, cAITargetInfoArray* pArray, f32 deltaTime, void* pParam) {
+    uDDOModel* p_owner = static_cast<uDDOModel*>(getOwner());
+    if (p_owner == nullptr) {
+        return 0.0f;
+    }
+    uDDOModel* p_target = pTarget->mpTargetUnit;
+    if (p_target == nullptr) {
+        return 0.0f;
+    }
+    f32 len = nDDOMath::getLength(p_owner->getWorldPos(), p_target->getWorldPos());
+    f32 eva = pArray->getMaxEvaluation() - len;
+    return eva;
 }
 
 u32 cpPawnThink::getPrioThinkGurdCount() const {
@@ -321,7 +366,6 @@ const cGeneralPoint* cpPawnThink::getTargetGeneralPoint(u32 index) {
 }
 
 void cpPawnThink::addResActInterTable(rPawnAIAction* pRes) {
-    // Approximate from the ELF
     if (pRes == nullptr) {
         return;
     }
@@ -360,14 +404,124 @@ __attribute__((weak)) void cpPawnThink::moveActInterfaceThink() {
     /* stub */
 }
 
-__attribute__((weak)) bool cpPawnThink::moveActInterfaceSubSameActReq() {
-    DDON_STUB("cpPawnThink::moveActInterfaceSubSameActReq")
-    return {};
+bool cpPawnThink::moveActInterfaceSubSameActReq() {
+    // Approximate from the ELF
+    bool b8_3;
+    if (mNowActInterID == mReqActInterID) {
+        for (unsigned int i0_0 = 0; i0_0 <= 3u; i0_0 = i0_0 + 1u) {
+            if (mReqActInterInParam.mFreeParamF32.elems[i0_0] != mActInter.mActInterIO.mInParam.mFreeParamF32.elems[i0_0]) {
+                b8_3 = false;
+                return b8_3;
+            }
+        }
+        if (mActInter.mActInterIO.mInParam.mTargetType == mReqActInterInParam.mTargetType) {
+            u32 now_num = mActInter.mActInterIO.mInParam.mTargetNum;
+            if (now_num == mReqActInterInParam.mTargetNum) {
+                if (mActInter.mActInterIO.mInParam.mTargetType != 1) {
+                    if (mActInter.mActInterIO.mInParam.mTargetType == 2) {
+                        if (now_num != 0) {
+                            for (unsigned int i2_0 = 0;;) {
+                                if (mActInter.mActInterIO.mInParam.mTargetUID.elems[(i2_0 <= 3u) ? i2_0 : 0u] != mReqActInterInParam.mTargetUID.elems[(i2_0 <= 3u) ? i2_0 : 0u]) {
+                                    b8_3 = false;
+                                    return b8_3;
+                                } else {
+                                    if ((i2_0 + 1u) < now_num) {
+                                        i2_0 = i2_0 + 1u;
+                                    } else {
+                                        break;
+                                    }
+                                }
+                            }
+                            b8_3 = true;
+                        } else {
+                            b8_3 = true;
+                        }
+                    } else {
+                        if ((mActInter.mActInterIO.mInParam.mTargetType == 3) && (now_num != 0)) {
+                            for (unsigned int i4_0 = 0;;) {
+                                if (mReqActInterInParam.mTargetGeneralPoint.elems[(i4_0 <= 3u) ? i4_0 : 0u].mpPtr != mActInter.mActInterIO.mInParam.mTargetGeneralPoint.elems[(i4_0 <= 3u) ? i4_0 : 0u].mpPtr) {
+                                    b8_3 = false;
+                                    return b8_3;
+                                } else {
+                                    if ((i4_0 + 1u) < now_num) {
+                                        i4_0 = i4_0 + 1u;
+                                    } else {
+                                        break;
+                                    }
+                                }
+                            }
+                            b8_3 = true;
+                        } else {
+                            b8_3 = true;
+                        }
+                    }
+                } else {
+                    if (now_num != 0) {
+                        for (unsigned int i6_7 = 0;;) {
+                            if (!nDDOMath::isInSide(mActInter.mActInterIO.mInParam.mTargetRealPos.elems[(i6_7 <= 3u) ? i6_7 : 0u], mReqActInterInParam.mTargetRealPos.elems[(i6_7 <= 3u) ? i6_7 : 0u], 10.0f, -1.0f)) {
+                                b8_3 = false;
+                                return b8_3;
+                            } else {
+                                if ((i6_7 + 1u) < now_num) {
+                                    i6_7 = i6_7 + 1u;
+                                } else {
+                                    break;
+                                }
+                            }
+                        }
+                        b8_3 = true;
+                    } else {
+                        b8_3 = true;
+                    }
+                }
+            } else {
+                b8_3 = false;
+            }
+        } else {
+            b8_3 = false;
+        }
+    } else {
+        b8_3 = false;
+    }
+    return b8_3;
 }
 
-__attribute__((weak)) void cpPawnThink::updateEnableActInterface() {
-    DDON_STUB("cpPawnThink::updateEnableActInterface")
-    /* stub */
+void cpPawnThink::updateEnableActInterface() {
+    void updatePawnAIActComCheckFlag(cPawnAIActComCheckFlag&, uDDOModel*);
+    uCharacter* p_owner = getOwnerUnitChr();
+    if (p_owner == nullptr) {
+        return;
+    }
+    updatePawnAIActComCheckFlag(mPrioThinkActCheckFlag, p_owner);
+    mActInterEnableArray.erase();
+    cAIPawnActionGroupFlag disable_group;
+    for (u32 i = 0; i < 3; i++) {
+        u32 order_id = mAIPawnOrderArray[i];
+        if (order_id != 0) {
+            cAIPawnOrderParam* p_order = sAIPawnSys::getInstance()->getPawnOrderFormId(order_id);
+        }
+    }
+    const u32 num = mActInterTable.length();
+    for (u32 i = 0; i < num; i++) {
+        rPawnAIAction* p_ai_act_res = mActInterTable[i];
+        if (p_ai_act_res == nullptr) {
+            continue;
+        }
+        const u32 act_num = p_ai_act_res->getDataNum();
+        for (u32 act_no = 0; act_no < act_num; act_no++) {
+            cPawnAIAction* p_ai_act = p_ai_act_res->getData(act_no);
+            if (p_ai_act == nullptr) {
+                continue;
+            }
+            if (p_ai_act->mGroup.checkOr(disable_group)) {
+                continue;
+            }
+            if (!p_ai_act->isEnableActInterPre(*p_owner, mPrioThinkActCheckFlag)) {
+                continue;
+            }
+            mActInterEnableArray.add(p_ai_act);
+        }
+    }
 }
 
 __attribute__((weak)) void cpPawnThink::copyActInterInFromReqInterParam(cPawnActInterIn& dst, const cpPawnThink::cReqActInterParam& src) {
@@ -390,9 +544,51 @@ __attribute__((weak)) void cpPawnThink::movePrioThinkMedalChange(uCharacter* pOw
     /* stub */
 }
 
-__attribute__((weak)) void cpPawnThink::movePrioThinkSpiritSupCoolDown(uCharacter* pOwner) {
-    DDON_STUB("cpPawnThink::movePrioThinkSpiritSupCoolDown")
-    /* stub */
+void cpPawnThink::movePrioThinkSpiritSupCoolDown(uCharacter* pOwner) {
+    if (mThinkBattleStatus == 1) {
+        u32 mode = cpJob10::BOOST_MODE_NORMAL;
+        if (pOwner->isHuman()) {
+            uHuman* pHu = static_cast<uHuman*>(pOwner);
+            if (pHu->getJob() == nHuman::JOB_ID_10 && pHu->mpJob10 != nullptr) {
+                mode = pHu->mpJob10->getBoostMode();
+            }
+        }
+        if (mCommonActInterBreak.mComFlag.check(9)) {
+            switch (mode) {
+            case cpJob10::BOOST_MODE_NUKE:
+                mSpiritStoneHealIntervalTimer = sAIPawnSys::getInstance()->getPawnPrmF32("JOB10_AT_BOOST_HEAL_COOLDOWN", 4500.0f);
+                break;
+            case cpJob10::BOOST_MODE_SUPPORT:
+                mSpiritStoneHealIntervalTimer = sAIPawnSys::getInstance()->getPawnPrmF32("JOB10_SP_BOOST_HEAL_COOLDOWN", 900.0f);
+                break;
+            default:
+                mSpiritStoneHealIntervalTimer = sAIPawnSys::getInstance()->getPawnPrmF32("JOB10_HEAL_COOLDOWN", 2700.0f);
+                break;
+            }
+        }
+        if (mCommonActInterBreak.mComFlag.check(10)) {
+            switch (mode) {
+            case cpJob10::BOOST_MODE_NUKE:
+                mSpiritStoneSupIntervalTimer = 0.0f;
+                break;
+            case cpJob10::BOOST_MODE_SUPPORT:
+                mSpiritStoneSupIntervalTimer = sAIPawnSys::getInstance()->getPawnPrmF32("JOB10_SP_BOOSR_SUP_COOLDOWN", 900.0f);
+                break;
+            default:
+                mSpiritStoneSupIntervalTimer = sAIPawnSys::getInstance()->getPawnPrmF32("JOB10_SUP_COOLDOWN", 8100.0f);
+                break;
+            }
+        }
+        if (mSpiritStoneHealIntervalTimer > 0.0f) {
+            mSpiritStoneHealIntervalTimer -= pOwner->getDeltaTime();
+        }
+        if (mSpiritStoneSupIntervalTimer > 0.0f) {
+            mSpiritStoneSupIntervalTimer -= pOwner->getDeltaTime();
+        }
+    } else {
+        mSpiritStoneHealIntervalTimer = 0.0f;
+        mSpiritStoneSupIntervalTimer = 0.0f;
+    }
 }
 
 __attribute__((weak)) void cpPawnThink::movePrioThinkErosionRescue(uCharacter* pOwner) {
@@ -447,7 +643,6 @@ bool cpPawnThink::sortFuncCharacterHp(const uCharacter* pA, const uCharacter* pB
 }
 
 void cpPawnThink::addAIPawnActNoSwitchRes(rAIPawnActNoSwitch* pRes) {
-    // Approximate from the ELF
     if (pRes == nullptr) {
         return;
     }
@@ -480,7 +675,7 @@ __attribute__((weak)) void cpPawnThink::movePawnOrder() {
     /* stub */
 }
 
-__attribute__((weak)) void cpPawnThink::reqPawnOrder(const cAIPawnOrderGroupArray& src) {
+void cpPawnThink::reqPawnOrder(const cAIPawnOrderGroupArray& src) {
     mAIPawnOrderArrayReq = src;
 }
 
@@ -503,9 +698,44 @@ __attribute__((weak)) bool cpPawnThink::isPawnOrderResetAction(u32 orderId, uDDO
     return {};
 }
 
-__attribute__((weak)) bool cpPawnThink::isPawnOrderTargetOn(MtTypedArray<cPawnAIAction>& act, cAIPawnOrderParam* pOrder) {
-    DDON_STUB("cpPawnThink::isPawnOrderTargetOn")
-    return {};
+bool cpPawnThink::isPawnOrderTargetOn(MtTypedArray<cPawnAIAction>& act, cAIPawnOrderParam* pOrder) {
+    bool on_target = false;
+    if (pOrder->isOrderFlag(0x2000000)) {
+        on_target = isPawnOrderTargetPowerDnOcd(act, pOrder->mOrderAttrActGroup);
+    } else {
+    if (pOrder->isOrderFlag(0x480)) {
+        if (pOrder->mOrderAttrActGroup.check(38)) {
+            on_target = isPawnOrderTargetHeal();
+        }
+        if (!on_target && pOrder->mOrderAttrActGroup.check(39)) {
+            on_target = isPawnOrderTargetCure(act);
+        }
+        if (!on_target && pOrder->mOrderAttrActGroup.check(43)) {
+            on_target = isPawnOrderTargetEnchant(act);
+        }
+        if (!on_target && pOrder->mOrderAttrActGroup.check(41)) {
+            on_target = isPawnOrderTargetPowerUp(act);
+        }
+        if (!on_target && pOrder->mOrderAttrActGroup.check(53)) {
+            on_target = isPawnOrderTargetPowerUpForSelf(act);
+        }
+        if (!on_target && pOrder->mOrderAttrActGroup.check(42)) {
+            on_target = isPawnOrderTargetPowerDn(act);
+        }
+    }
+    if (pOrder->isOrderFlag(0x100)) {
+        on_target = mEnemyList.length() != 0;
+    }
+    if (pOrder->isOrderFlag(0x200)) {
+        on_target = true;
+    }
+    if (pOrder->isOrderFlag(0x40000)) {
+        if (isPawnOrderTargetIsAnger()) {
+            on_target = true;
+        }
+    }
+    }
+    return on_target;
 }
 
 __attribute__((weak)) bool cpPawnThink::isPawnOrderTargetCure(MtTypedArray<cPawnAIAction>& act) {
@@ -518,14 +748,71 @@ __attribute__((weak)) bool cpPawnThink::isPawnOrderTargetEnchant(MtTypedArray<cP
     return {};
 }
 
-__attribute__((weak)) bool cpPawnThink::isPawnOrderTargetPowerUp(MtTypedArray<cPawnAIAction>& act) {
-    DDON_STUB("cpPawnThink::isPawnOrderTargetPowerUp")
-    return {};
+bool cpPawnThink::isPawnOrderTargetPowerUp(MtTypedArray<cPawnAIAction>& act) {
+    bool isAIPawnStateCheckOcdAnd(uCharacter&, const cAIPawnOcdArray&);
+    cAIPawnOcdArray ocd;
+    uCharacter* p_owner = getOwnerUnitChr();
+    if (p_owner == nullptr) {
+        return false;
+    }
+    const u32 num = act.length();
+    for (u32 i = 0; i < num; i++) {
+        cPawnAIAction* p_act = act[i];
+        if (p_act == nullptr) {
+            continue;
+        }
+        if (!p_act->mGroup.checkOr(cAIPawnActionGroupFlag(41))) {
+            continue;
+        }
+        p_act->getActInterOcd(*p_owner, ocd);
+        const u32 num = mPartyList.length();
+        for (u32 i = 0; i < num; i++) {
+            uCharacter* p_char = mPartyList.getHitUnit<uCharacter>(i);
+            if (p_char == nullptr) {
+                continue;
+            }
+            if (!isAIPawnStateCheckOcdAnd(*p_char, ocd)) {
+                return true;
+            }
+        }
+    }
+    return false;
 }
 
-__attribute__((weak)) bool cpPawnThink::isPawnOrderTargetPowerDn(MtTypedArray<cPawnAIAction>& act) {
-    DDON_STUB("cpPawnThink::isPawnOrderTargetPowerDn")
-    return {};
+bool cpPawnThink::isPawnOrderTargetPowerDn(MtTypedArray<cPawnAIAction>& act) {
+    bool isAIPawnStateCheckOcdAnd(uCharacter&, const cAIPawnOcdArray&);
+    cAIPawnOcdArray ocd;
+    uCharacter* p_owner = getOwnerUnitChr();
+    if (p_owner == nullptr) {
+        return false;
+    }
+    const u32 num = act.length();
+    bool found = false;
+    for (u32 i = 0; i < num; i++) {
+        cPawnAIAction* p_act = act[i];
+        if (p_act == nullptr) {
+            continue;
+        }
+        if (!p_act->mGroup.checkOr(cAIPawnActionGroupFlag(42))) {
+            continue;
+        }
+        p_act->getActInterOcd(*p_owner, ocd);
+        uCharacter* p_ret = nullptr;
+        const u32 num = mEnemyList.length();
+        for (u32 i = 0; i < num; i++) {
+            uCharacter* p_char = mEnemyList.getHitUnit<uCharacter>(i);
+            if (p_char != nullptr) {
+                p_ret = p_char;
+                break;
+            }
+        }
+        if (p_ret != nullptr) {
+            if (!isAIPawnStateCheckOcdAnd(*p_ret, ocd)) {
+                found = true;
+            }
+        }
+    }
+    return found;
 }
 
 __attribute__((weak)) bool cpPawnThink::isPawnOrderTargetPowerDnOcd(MtTypedArray<cPawnAIAction>& act, const cAIPawnActionGroupFlag& targetActGroup) {
@@ -533,9 +820,32 @@ __attribute__((weak)) bool cpPawnThink::isPawnOrderTargetPowerDnOcd(MtTypedArray
     return {};
 }
 
-__attribute__((weak)) bool cpPawnThink::isPawnOrderTargetIsAnger() {
-    DDON_STUB("cpPawnThink::isPawnOrderTargetIsAnger")
-    return {};
+bool cpPawnThink::isPawnOrderTargetIsAnger() {
+    uCharacter* p_ret = nullptr;
+    u32 num = mEnemyList.length();
+    for (u32 i = 0; i < num; i++) {
+        uCharacter* p_char = mEnemyList.getHitUnit<uCharacter>(i);
+        if (p_char != nullptr) {
+            p_ret = p_char;
+            break;
+        }
+    }
+    if (p_ret == nullptr) {
+        return false;
+    }
+    if (!p_ret->isEnemy()) {
+        return false;
+    }
+    uEnemy* p_em = static_cast<uEnemy*>(p_ret);
+    const nEnemy::EM_BASIC_INFO& em_info = nEnemy::emBaseInfoTbl[static_cast<u32>(p_em->mEnemyResID)];
+    if (em_info.hangType != nEnemy::HANG_TYPE_CLIMBED) {
+        return false;
+    }
+    if (!p_em->isRageNow()) {
+        return false;
+    }
+    extern bool isAIPawnTargetCanYusaburi(uEnemy&);
+    return isAIPawnTargetCanYusaburi(*p_em);
 }
 
 __attribute__((weak)) uDDOModel* cpPawnThink::calcPawnOrderSmallTarget(cAITargetInfoArray* emList) {
@@ -568,9 +878,43 @@ __attribute__((weak)) void cpPawnThink::updateWarp() {
     /* stub */
 }
 
-__attribute__((weak)) bool cpPawnThink::isEnableStageFollowWarp() {
-    DDON_STUB("cpPawnThink::isEnableStageFollowWarp")
-    return {};
+bool cpPawnThink::isEnableStageFollowWarp() {
+    uDDOModel* p_master = getMasterUnitChr();
+    if (p_master == nullptr) {
+        return false;
+    }
+    if (!p_master->isObjStatus(0x1)) {
+        return false;
+    }
+    uDDOModel* p_owner = getOwnerUnitChr();
+    if (p_owner == nullptr) {
+        return false;
+    }
+    bool is_sbc = static_cast<aStage*>(sArea::getInstance()->getArea(2))->isSplitSbc(p_owner->getWorldPos());
+    if (is_sbc) {
+        if (!p_owner->isObjStatus(0x1)) {
+            return false;
+        }
+    }
+    f32 now_hp = p_owner->getHpRoot();
+    if (now_hp <= 0.0f) {
+        return false;
+    }
+    cContextInterface& context = p_owner->getContextInterface();
+    u32 live_state = context.getStateLive();
+    bool live_die = live_state >= cState::STATE_INJURED && live_state <= cState::STATE_LOST_END;
+    if (live_die) {
+        return false;
+    }
+    if (::isAIPawnNoFollowOcd(*p_owner)) {
+        MtVector3 mst_pos = p_master->getWorldPos();
+        MtVector3 own_pos = p_owner->getWorldPos();
+        f32 len = nDDOMath::getLengthXZ(own_pos, mst_pos);
+        if (len < 5000.0f) {
+            return false;
+        }
+    }
+    return true;
 }
 
 void cpPawnThink::callbackChangeActionPawnThink(cpActionManager* pAct) {
@@ -580,7 +924,7 @@ void cpPawnThink::callbackChangeActionPawnThink(cpActionManager* pAct) {
     mActChgCount = mActChgCount + 1;
 }
 
-__attribute__((weak)) void cpPawnThink::callbackCheckPawnThink(cHitInfo* pHitInfo) {
+void cpPawnThink::callbackCheckPawnThink(cHitInfo* pHitInfo) {
 }
 
 void cpPawnThink::callbackAttackTestPawnThink(cHitInfo* pHitInfo) {
@@ -613,7 +957,6 @@ void cpPawnThink::callbackGuardPawnThink(cHitInfo* pHitInfo) {
 }
 
 void cpPawnThink::callbackGuardPawnThink_calc(cHitInfo* pHitInfo) {
-    // Approximate from the ELF
     if (!isActive()) {
         return;
     }
@@ -626,47 +969,33 @@ void cpPawnThink::callbackGuardPawnThink_calc(cHitInfo* pHitInfo) {
         if (p_guard_info != nullptr) {
             if (mDoJustGuardTimer > 0.0f) {
                 p_guard_info->mIsJustGuardSuccess = true;
-                if (cContextInterface::getJob(reinterpret_cast<const cContextInstance*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t0) + 8104))) == 1) {
+                uCharacter* p_owner = static_cast<uCharacter*>(t0);
+                if (cContextInterface::getJob(p_owner->mContextInterface.mpContextInstance) == 1) {
                     cpActionManager* p_act_mgr = static_cast<uDDOModel*>(t0)->getActMgrPtr();
                     if (p_act_mgr != nullptr) {
                         u32 old_act_no = p_act_mgr->getActionNoOld();
                         if (old_act_no == 4108) {
                             p_guard_info->mIsJustGuardSuccess = false;
                         }
-                        if (mDoNormalGuardTimer > 0.0f) {
-                            p_guard_info->mIsJustGuardSuccess = false;
-                        }
-                    } else {
-                        if (mDoNormalGuardTimer > 0.0f) {
-                            p_guard_info->mIsJustGuardSuccess = false;
-                        }
                     }
-                } else {
-                    if (mDoNormalGuardTimer > 0.0f) {
-                        p_guard_info->mIsJustGuardSuccess = false;
-                    }
+                }
+                if (mDoNormalGuardTimer > 0.0f) {
+                    p_guard_info->mIsJustGuardSuccess = false;
                 }
             } else {
                 if (p_guard_info->mIsJustGuardSuccess) {
-                    if (cContextInterface::getJob(reinterpret_cast<const cContextInstance*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t0) + 8104))) == 1) {
+                    uCharacter* p_owner = static_cast<uCharacter*>(t0);
+                    if (cContextInterface::getJob(p_owner->mContextInterface.mpContextInstance) == 1) {
                         cpActionManager* p_act_mgr = static_cast<uDDOModel*>(t0)->getActMgrPtr();
                         if (p_act_mgr != nullptr) {
                             u32 old_act_no = p_act_mgr->getActionNoOld();
                             if (old_act_no == 4108) {
                                 p_guard_info->mIsJustGuardSuccess = false;
                             }
-                            if (mDoNormalGuardTimer > 0.0f) {
-                                p_guard_info->mIsJustGuardSuccess = false;
-                            }
-                        } else {
-                            if (mDoNormalGuardTimer > 0.0f) {
-                                p_guard_info->mIsJustGuardSuccess = false;
-                            }
                         }
-                    } else {
-                        if (mDoNormalGuardTimer > 0.0f) {
-                            p_guard_info->mIsJustGuardSuccess = false;
-                        }
+                    }
+                    if (mDoNormalGuardTimer > 0.0f) {
+                        p_guard_info->mIsJustGuardSuccess = false;
                     }
                 }
             }
@@ -674,9 +1003,361 @@ void cpPawnThink::callbackGuardPawnThink_calc(cHitInfo* pHitInfo) {
     }
 }
 
-__attribute__((weak)) void cpPawnThink::requestPawnTalk(u32 situation) {
-    DDON_STUB("cpPawnThink::requestPawnTalk")
-    /* stub */
+void cpPawnThink::requestPawnTalk(u32 situation) {
+    // Approximate from the ELF
+    MtObject* t0 = getOwner();
+    if (t0 == nullptr) {
+        return;
+    }
+    if (static_cast<uDDOModel*>(t0)->isCharacter()) {
+        if (situation == 13) {
+            u32 t1 = MtRandom::instance.nrand();
+            uCharacter* p_owner = static_cast<uCharacter*>(t0);
+            cContextInterface::setPawnTalkSituationFlag(p_owner->mContextInterface.mpContextInstance, 13u, true);
+            u32 msg_no = sAIPawnTalkMgr::getInstance()->lotAIPawnTalkWord(static_cast<uDDOModel*>(t0), ((t1 & 1u) * 2u) + 11u);
+            if (msg_no != 0) {
+                s32 pl_idx = sGame::getInstance()->getPlayerMemberIndex(static_cast<uHuman*>(t0));
+                sAIPawnTalkMgr::getInstance()->reqPawnTalk(pl_idx, msg_no);
+                mMsgCounter = getMsgWaitTime();
+            }
+            if (situation != 10) {
+                if (situation != 6) {
+                    if (situation == 1) {
+                        mPawnTalkSituationFindPartyTimer = 0.0f;
+                        endPawnTalkSituationFindParty();
+                    }
+                } else {
+                    mPawnTalkSituationLvUpTimer = 0.0f;
+                }
+            } else {
+                mPawnTalkSituationRescueTimer = 0.0f;
+            }
+        } else {
+            uCharacter* p_owner = static_cast<uCharacter*>(t0);
+            cContextInterface::setPawnTalkSituationFlag(p_owner->mContextInterface.mpContextInstance, situation, true);
+            if (static_cast<int>(situation) <= 31) {
+                if (situation == 18) {
+                    cContextInterface::setPawnTalkSituationFlag(p_owner->mContextInterface.mpContextInstance, 17u, true);
+                    u32 msg_no = sAIPawnTalkMgr::getInstance()->lotAIPawnTalkWord(static_cast<uDDOModel*>(t0), 18u);
+                    if (msg_no != 0) {
+                        s32 pl_idx = sGame::getInstance()->getPlayerMemberIndex(static_cast<uHuman*>(t0));
+                        sAIPawnTalkMgr::getInstance()->reqPawnTalk(pl_idx, msg_no);
+                        mMsgCounter = getMsgWaitTime();
+                    }
+                    if (situation != 10) {
+                        if (situation != 6) {
+                            if (situation == 1) {
+                                mPawnTalkSituationFindPartyTimer = 0.0f;
+                                endPawnTalkSituationFindParty();
+                            }
+                        } else {
+                            mPawnTalkSituationLvUpTimer = 0.0f;
+                        }
+                    } else {
+                        mPawnTalkSituationRescueTimer = 0.0f;
+                    }
+                } else {
+                    if (situation != 19) {
+                        u32 msg_no = sAIPawnTalkMgr::getInstance()->lotAIPawnTalkWord(static_cast<uDDOModel*>(t0), situation);
+                        if (msg_no != 0) {
+                            s32 pl_idx = sGame::getInstance()->getPlayerMemberIndex(static_cast<uHuman*>(t0));
+                            sAIPawnTalkMgr::getInstance()->reqPawnTalk(pl_idx, msg_no);
+                            mMsgCounter = getMsgWaitTime();
+                        }
+                        if (situation != 10) {
+                            if (situation != 6) {
+                                if (situation == 1) {
+                                    mPawnTalkSituationFindPartyTimer = 0.0f;
+                                    endPawnTalkSituationFindParty();
+                                }
+                            } else {
+                                mPawnTalkSituationLvUpTimer = 0.0f;
+                            }
+                        } else {
+                            mPawnTalkSituationRescueTimer = 0.0f;
+                        }
+                    } else {
+                        cContextInterface::setPawnTalkSituationFlag(p_owner->mContextInterface.mpContextInstance, 18u, true);
+                        cContextInterface::setPawnTalkSituationFlag(p_owner->mContextInterface.mpContextInstance, 17u, true);
+                        u32 msg_no = sAIPawnTalkMgr::getInstance()->lotAIPawnTalkWord(static_cast<uDDOModel*>(t0), 19u);
+                        if (msg_no != 0) {
+                            s32 pl_idx = sGame::getInstance()->getPlayerMemberIndex(static_cast<uHuman*>(t0));
+                            sAIPawnTalkMgr::getInstance()->reqPawnTalk(pl_idx, msg_no);
+                            mMsgCounter = getMsgWaitTime();
+                        }
+                        if (situation != 10) {
+                            if (situation != 6) {
+                                if (situation == 1) {
+                                    mPawnTalkSituationFindPartyTimer = 0.0f;
+                                    endPawnTalkSituationFindParty();
+                                }
+                            } else {
+                                mPawnTalkSituationLvUpTimer = 0.0f;
+                            }
+                        } else {
+                            mPawnTalkSituationRescueTimer = 0.0f;
+                        }
+                    }
+                }
+            } else {
+                switch (situation - 32u) {
+                    case 0:
+                    {
+                        sAIPawnTalkMgr::getInstance()->mIsSituationInBaseArea = true;
+                        u32 msg_no = sAIPawnTalkMgr::getInstance()->lotAIPawnTalkWord(static_cast<uDDOModel*>(t0), situation);
+                        if (msg_no == 0) {
+                            if (situation != 10) {
+                                if (situation != 6) {
+                                    if (situation == 1) {
+                                        mPawnTalkSituationFindPartyTimer = 0.0f;
+                                        endPawnTalkSituationFindParty();
+                                    }
+                                } else {
+                                    mPawnTalkSituationLvUpTimer = 0.0f;
+                                }
+                            } else {
+                                mPawnTalkSituationRescueTimer = 0.0f;
+                            }
+                        } else {
+                            s32 pl_idx = sGame::getInstance()->getPlayerMemberIndex(static_cast<uHuman*>(t0));
+                            sAIPawnTalkMgr::getInstance()->reqPawnTalk(pl_idx, msg_no);
+                            mMsgCounter = getMsgWaitTime();
+                            if (situation != 10) {
+                                if (situation != 6) {
+                                    if (situation == 1) {
+                                        mPawnTalkSituationFindPartyTimer = 0.0f;
+                                        endPawnTalkSituationFindParty();
+                                    }
+                                } else {
+                                    mPawnTalkSituationLvUpTimer = 0.0f;
+                                }
+                            } else {
+                                mPawnTalkSituationRescueTimer = 0.0f;
+                            }
+                        }
+                        break;
+                    }
+                    case 1:
+                    {
+                        sAIPawnTalkMgr::getInstance()->mIsSituationInBaseArea = true;
+                        u32 msg_no = sAIPawnTalkMgr::getInstance()->lotAIPawnTalkWord(static_cast<uDDOModel*>(t0), situation);
+                        if (msg_no == 0) {
+                            if (situation != 10) {
+                                if (situation != 6) {
+                                    if (situation == 1) {
+                                        mPawnTalkSituationFindPartyTimer = 0.0f;
+                                        endPawnTalkSituationFindParty();
+                                    }
+                                } else {
+                                    mPawnTalkSituationLvUpTimer = 0.0f;
+                                }
+                            } else {
+                                mPawnTalkSituationRescueTimer = 0.0f;
+                            }
+                        } else {
+                            s32 pl_idx = sGame::getInstance()->getPlayerMemberIndex(static_cast<uHuman*>(t0));
+                            sAIPawnTalkMgr::getInstance()->reqPawnTalk(pl_idx, msg_no);
+                            mMsgCounter = getMsgWaitTime();
+                            if (situation != 10) {
+                                if (situation != 6) {
+                                    if (situation == 1) {
+                                        mPawnTalkSituationFindPartyTimer = 0.0f;
+                                        endPawnTalkSituationFindParty();
+                                    }
+                                } else {
+                                    mPawnTalkSituationLvUpTimer = 0.0f;
+                                }
+                            } else {
+                                mPawnTalkSituationRescueTimer = 0.0f;
+                            }
+                        }
+                        break;
+                    }
+                    case 4:
+                    {
+                        mPawnTalkSituationEmRage = true;
+                        u32 msg_no = sAIPawnTalkMgr::getInstance()->lotAIPawnTalkWord(static_cast<uDDOModel*>(t0), 36u);
+                        if (msg_no == 0) {
+                            if (situation != 10) {
+                                if (situation != 6) {
+                                    if (situation == 1) {
+                                        mPawnTalkSituationFindPartyTimer = 0.0f;
+                                        endPawnTalkSituationFindParty();
+                                    }
+                                } else {
+                                    mPawnTalkSituationLvUpTimer = 0.0f;
+                                }
+                            } else {
+                                mPawnTalkSituationRescueTimer = 0.0f;
+                            }
+                        } else {
+                            s32 pl_idx = sGame::getInstance()->getPlayerMemberIndex(static_cast<uHuman*>(t0));
+                            sAIPawnTalkMgr::getInstance()->reqPawnTalk(pl_idx, msg_no);
+                            mMsgCounter = getMsgWaitTime();
+                            if (situation != 10) {
+                                if (situation != 6) {
+                                    if (situation == 1) {
+                                        mPawnTalkSituationFindPartyTimer = 0.0f;
+                                        endPawnTalkSituationFindParty();
+                                    }
+                                } else {
+                                    mPawnTalkSituationLvUpTimer = 0.0f;
+                                }
+                            } else {
+                                mPawnTalkSituationRescueTimer = 0.0f;
+                            }
+                        }
+                        break;
+                    }
+                    case 5:
+                    {
+                        mPawnTalkSituationEmSwayd = true;
+                        u32 msg_no = sAIPawnTalkMgr::getInstance()->lotAIPawnTalkWord(static_cast<uDDOModel*>(t0), 37u);
+                        if (msg_no == 0) {
+                            if (situation != 10) {
+                                if (situation != 6) {
+                                    if (situation == 1) {
+                                        mPawnTalkSituationFindPartyTimer = 0.0f;
+                                        endPawnTalkSituationFindParty();
+                                    }
+                                } else {
+                                    mPawnTalkSituationLvUpTimer = 0.0f;
+                                }
+                            } else {
+                                mPawnTalkSituationRescueTimer = 0.0f;
+                            }
+                        } else {
+                            s32 pl_idx = sGame::getInstance()->getPlayerMemberIndex(static_cast<uHuman*>(t0));
+                            sAIPawnTalkMgr::getInstance()->reqPawnTalk(pl_idx, msg_no);
+                            mMsgCounter = getMsgWaitTime();
+                            if (situation != 10) {
+                                if (situation != 6) {
+                                    if (situation == 1) {
+                                        mPawnTalkSituationFindPartyTimer = 0.0f;
+                                        endPawnTalkSituationFindParty();
+                                    }
+                                } else {
+                                    mPawnTalkSituationLvUpTimer = 0.0f;
+                                }
+                            } else {
+                                mPawnTalkSituationRescueTimer = 0.0f;
+                            }
+                        }
+                        break;
+                    }
+                    case 6:
+                    {
+                        mPawnTalkSituationEmDown = true;
+                        u32 msg_no = sAIPawnTalkMgr::getInstance()->lotAIPawnTalkWord(static_cast<uDDOModel*>(t0), 38u);
+                        if (msg_no == 0) {
+                            if (situation != 10) {
+                                if (situation != 6) {
+                                    if (situation == 1) {
+                                        mPawnTalkSituationFindPartyTimer = 0.0f;
+                                        endPawnTalkSituationFindParty();
+                                    }
+                                } else {
+                                    mPawnTalkSituationLvUpTimer = 0.0f;
+                                }
+                            } else {
+                                mPawnTalkSituationRescueTimer = 0.0f;
+                            }
+                        } else {
+                            s32 pl_idx = sGame::getInstance()->getPlayerMemberIndex(static_cast<uHuman*>(t0));
+                            sAIPawnTalkMgr::getInstance()->reqPawnTalk(pl_idx, msg_no);
+                            mMsgCounter = getMsgWaitTime();
+                            if (situation != 10) {
+                                if (situation != 6) {
+                                    if (situation == 1) {
+                                        mPawnTalkSituationFindPartyTimer = 0.0f;
+                                        endPawnTalkSituationFindParty();
+                                    }
+                                } else {
+                                    mPawnTalkSituationLvUpTimer = 0.0f;
+                                }
+                            } else {
+                                mPawnTalkSituationRescueTimer = 0.0f;
+                            }
+                        }
+                        break;
+                    }
+                    case 13:
+                    {
+                        sAIPawnTalkMgr* t2 = sAIPawnTalkMgr::getInstance();
+                        t2->mIsSituationTargetCore = false;
+                        t2->mPawnTalknTargetCoreTimer = sAIPawnSys::getInstance()->getPawnPrmF32("TALK_CORE_INTERVAL", 17.453295f);
+                        u32 msg_no = sAIPawnTalkMgr::getInstance()->lotAIPawnTalkWord(static_cast<uDDOModel*>(t0), 45u);
+                        if (msg_no == 0) {
+                            if (situation != 10) {
+                                if (situation != 6) {
+                                    if (situation == 1) {
+                                        mPawnTalkSituationFindPartyTimer = 0.0f;
+                                        endPawnTalkSituationFindParty();
+                                    }
+                                } else {
+                                    mPawnTalkSituationLvUpTimer = 0.0f;
+                                }
+                            } else {
+                                mPawnTalkSituationRescueTimer = 0.0f;
+                            }
+                        } else {
+                            s32 pl_idx = sGame::getInstance()->getPlayerMemberIndex(static_cast<uHuman*>(t0));
+                            sAIPawnTalkMgr::getInstance()->reqPawnTalk(pl_idx, msg_no);
+                            mMsgCounter = getMsgWaitTime();
+                            if (situation != 10) {
+                                if (situation != 6) {
+                                    if (situation == 1) {
+                                        mPawnTalkSituationFindPartyTimer = 0.0f;
+                                        endPawnTalkSituationFindParty();
+                                    }
+                                } else {
+                                    mPawnTalkSituationLvUpTimer = 0.0f;
+                                }
+                            } else {
+                                mPawnTalkSituationRescueTimer = 0.0f;
+                            }
+                        }
+                        break;
+                    }
+                    default:
+                    {
+                        u32 msg_no = sAIPawnTalkMgr::getInstance()->lotAIPawnTalkWord(static_cast<uDDOModel*>(t0), situation);
+                        if (msg_no == 0) {
+                            if (situation != 10) {
+                                if (situation != 6) {
+                                    if (situation == 1) {
+                                        mPawnTalkSituationFindPartyTimer = 0.0f;
+                                        endPawnTalkSituationFindParty();
+                                    }
+                                } else {
+                                    mPawnTalkSituationLvUpTimer = 0.0f;
+                                }
+                            } else {
+                                mPawnTalkSituationRescueTimer = 0.0f;
+                            }
+                        } else {
+                            s32 pl_idx = sGame::getInstance()->getPlayerMemberIndex(static_cast<uHuman*>(t0));
+                            sAIPawnTalkMgr::getInstance()->reqPawnTalk(pl_idx, msg_no);
+                            mMsgCounter = getMsgWaitTime();
+                            if (situation != 10) {
+                                if (situation != 6) {
+                                    if (situation == 1) {
+                                        mPawnTalkSituationFindPartyTimer = 0.0f;
+                                        endPawnTalkSituationFindParty();
+                                    }
+                                } else {
+                                    mPawnTalkSituationLvUpTimer = 0.0f;
+                                }
+                            } else {
+                                mPawnTalkSituationRescueTimer = 0.0f;
+                            }
+                        }
+                        break;
+                    }
+                }
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void cpPawnThink::updatePawnTalk() {
@@ -712,9 +1393,27 @@ __attribute__((weak)) void cpPawnThink::updatePawnTalkSituationEnemy() {
     /* stub */
 }
 
-__attribute__((weak)) void cpPawnThink::updatePawnTalkSituationWait() {
-    DDON_STUB("cpPawnThink::updatePawnTalkSituationWait")
-    /* stub */
+void cpPawnThink::updatePawnTalkSituationWait() {
+    extern u32 getAIOwnerActionNo(uDDOModel& owner);
+    uCharacter* pOwner = getOwnerUnitChr();
+    if (pOwner == nullptr) {
+        return;
+    }
+    getAIOwnerActionNo(*pOwner);
+    if (!pOwner->isHuman()) {
+        return;
+    }
+    uHuman* pHuman = static_cast<uHuman*>(pOwner);
+    s32 orderNo = mActInter.mActInterIO.mAIRetActNoReq;
+    if (pHuman->isFootWork() && orderNo == -1) {
+        mPawnTalkSituationWaitCounter += pHuman->getDeltaTime();
+        return;
+    }
+    mPawnTalkSituationWaitCounter = 0.0f;
+    aStage* pStage = static_cast<sAreaExt*>(sArea::getInstance())->getCurrentStage();
+    if (pStage != nullptr) {
+        mPawnTalkSituationWaitFrame = sAIPawnTalkMgr::getInstance()->lotAIPawnTalkWaitFrame(pHuman, pStage->mStageType == 1 ? 7 : 8);
+    }
 }
 
 __attribute__((weak)) void cpPawnThink::updatePawnTalkSituationPinch() {
@@ -737,9 +1436,70 @@ __attribute__((weak)) void cpPawnThink::endPawnTalkSituationFindParty() {
     /* stub */
 }
 
-__attribute__((weak)) bool cpPawnThink::checkUpdatePawnTalkSituationPinchL() {
-    DDON_STUB("cpPawnThink::checkUpdatePawnTalkSituationPinchL")
-    return {};
+bool cpPawnThink::checkUpdatePawnTalkSituationPinchL() {
+    extern f32 getAIPawnHpRate(uCharacter&);
+    extern bool isCurrentStageLobby();
+    uCharacter* p_owner = getOwnerUnitChr();
+    if (p_owner == nullptr) {
+        return false;
+    }
+    f32 rate = getAIPawnHpRate(*p_owner);
+    if (rate <= 0.6f && !isCurrentStageLobby()) {
+        return true;
+    }
+    cpOcdCtrl* p_ocd_ctrl = p_owner->getOcdCtrl();
+    if (p_ocd_ctrl == nullptr) {
+        return false;
+    }
+    if (p_ocd_ctrl->isOcdActive(nObjCondition::OCD_BAD_POISON)) {
+        return true;
+    }
+    if (p_ocd_ctrl->isOcdActive(nObjCondition::OCD_BAD_SLOW)) {
+        return true;
+    }
+    if (p_ocd_ctrl->isOcdActive(nObjCondition::OCD_BAD_SOFT_BODY)) {
+        return true;
+    }
+    if (p_ocd_ctrl->isOcdActive(nObjCondition::OCD_BAD_OIL)) {
+        return true;
+    }
+    if (p_ocd_ctrl->isOcdActive(nObjCondition::OCD_BAD_FIRE_DEF)) {
+        return true;
+    }
+    if (p_ocd_ctrl->isOcdActive(nObjCondition::OCD_BAD_ICE_DEF)) {
+        return true;
+    }
+    if (p_ocd_ctrl->isOcdActive(nObjCondition::OCD_BAD_ELECTRIC_DEF)) {
+        return true;
+    }
+    if (p_ocd_ctrl->isOcdActive(nObjCondition::OCD_BAD_HOLY_DEF)) {
+        return true;
+    }
+    if (p_ocd_ctrl->isOcdActive(nObjCondition::OCD_BAD_DARK_DEF)) {
+        return true;
+    }
+    if (p_ocd_ctrl->isOcdActive(nObjCondition::OCD_BAD_PHYS_ATK)) {
+        return true;
+    }
+    if (p_ocd_ctrl->isOcdActive(nObjCondition::OCD_BAD_PHYS_DEF)) {
+        return true;
+    }
+    if (p_ocd_ctrl->isOcdActive(nObjCondition::OCD_BAD_MGC_ATK)) {
+        return true;
+    }
+    if (p_ocd_ctrl->isOcdActive(nObjCondition::OCD_BAD_MGC_DEF)) {
+        return true;
+    }
+    if (p_ocd_ctrl->isOcdActive(nObjCondition::OCD_BAD_WET)) {
+        return true;
+    }
+    if (p_ocd_ctrl->isOcdActive(nObjCondition::OCD_BAD_SEAL)) {
+        return true;
+    }
+    if (p_ocd_ctrl->isOcdActive(nObjCondition::OCD_BAD_BLIND)) {
+        return true;
+    }
+    return false;
 }
 
 __attribute__((weak)) bool cpPawnThink::isPawnTalkSituation(u32 situation) {
@@ -747,9 +1507,25 @@ __attribute__((weak)) bool cpPawnThink::isPawnTalkSituation(u32 situation) {
     return {};
 }
 
-__attribute__((weak)) bool cpPawnThink::isPawnTalkSituationHelp() {
-    DDON_STUB("cpPawnThink::isPawnTalkSituationHelp")
-    return {};
+bool cpPawnThink::isPawnTalkSituationHelp() {
+    uCharacter* p_owner = getOwnerUnitChr();
+    if (p_owner == nullptr) {
+        return false;
+    }
+    bool ret = false;
+    cpOcdCtrl* p_ocd_ctrl = p_owner->getOcdCtrl();
+    if (p_ocd_ctrl != nullptr) {
+        if (p_ocd_ctrl->isOcdActive(4108) || p_ocd_ctrl->isOcdActive(4099) || p_ocd_ctrl->isOcdActive(4100) || p_ocd_ctrl->isOcdActive(4106) || p_ocd_ctrl->isOcdActive(4107)) {
+            ret = true;
+        } else {
+            ret = p_ocd_ctrl->isOcdActive(4125);
+        }
+    }
+    cpStateManager* p_stat = p_owner->getStateActionPtr();
+    if (p_stat != nullptr) {
+        ret = ret || p_stat->getStateNo() == 265;
+    }
+    return ret;
 }
 
 __attribute__((weak)) bool cpPawnThink::isPawnTalkSituationRageEnemy() {
@@ -771,9 +1547,16 @@ f32 cpPawnThink::getGacha() {
     return mGachaRate;
 }
 
-__attribute__((weak)) uCharacter* cpPawnThink::getMasterUnitChr() {
-    DDON_STUB("cpPawnThink::getMasterUnitChr")
-    return nullptr;
+uCharacter* cpPawnThink::getMasterUnitChr() {
+    uDDOModel* p_model = getMasterUnit();
+    if (p_model == nullptr) {
+        return nullptr;
+    }
+    if (!p_model->isCharacter()) {
+        return nullptr;
+    }
+    uCharacter* p_chr = static_cast<uCharacter*>(p_model->cast(uCharacter::DTI));
+    return p_chr;
 }
 
 bool cpPawnThink::isPawnJob10EnableSupCoolDown() {

@@ -1,11 +1,15 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cOpeningMovie.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtObject.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/rGUIMessage.h"
 #include "../../XFramework/rScheduler.h"
 #include "sArchiveManager.h"
@@ -73,7 +77,6 @@ void cOpeningMovie::initMovie(u32 type) {
         "event\\st0101\\ev070\\st0101ev070",
         "event\\st0101\\ev071\\st0101ev071",
     };
-    // Approximate from the ELF
     sFlag::getInstance()->setFlag(4u, 13u, true, true, false);
     mRno0 = 1;
     static_cast<sSoundExt*>(sSound::getInstance())->stopAllStream();

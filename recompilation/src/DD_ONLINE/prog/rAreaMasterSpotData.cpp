@@ -20,10 +20,6 @@ const MtDTI& cAreaMasterRankData::getDTI() const {
     return cAreaMasterRankData::DTI;
 }
 
-inline cAreaMasterRankData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cAreaMasterRankData::MyDTI cAreaMasterRankData::DTI("cAreaMasterRankData", &::cUIResource::DTI, 24ul, 0u, 0u);
-
 MtObject* cAreaMasterRankData::MyDTI::newInstance() const {
     return new (16u) cAreaMasterRankData;
 }
@@ -31,10 +27,6 @@ MtObject* cAreaMasterRankData::MyDTI::newInstance() const {
 const MtDTI& cAreaMasterSpotData::getDTI() const {
     return cAreaMasterSpotData::DTI;
 }
-
-inline cAreaMasterSpotData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cAreaMasterSpotData::MyDTI cAreaMasterSpotData::DTI("cAreaMasterSpotData", &::cUIResource::DTI, 48ul, 0u, 0u);
 
 MtObject* cAreaMasterSpotData::MyDTI::newInstance() const {
     return new (16u) cAreaMasterSpotData;
@@ -44,10 +36,6 @@ const MtDTI& cAreaMasterSpotDetailData::getDTI() const {
     return cAreaMasterSpotDetailData::DTI;
 }
 
-inline cAreaMasterSpotDetailData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cAreaMasterSpotDetailData::MyDTI cAreaMasterSpotDetailData::DTI("cAreaMasterSpotDetailData", &::cUIResource::DTI, 80ul, 0u, 0u);
-
 MtObject* cAreaMasterSpotDetailData::MyDTI::newInstance() const {
     return new (16u) cAreaMasterSpotDetailData;
 }
@@ -56,10 +44,6 @@ const MtDTI& cSpotEnemyData::getDTI() const {
     return cSpotEnemyData::DTI;
 }
 
-inline cSpotEnemyData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cSpotEnemyData::MyDTI cSpotEnemyData::DTI("cSpotEnemyData", &::cUIResource::DTI, 24ul, 0u, 0u);
-
 MtObject* cSpotEnemyData::MyDTI::newInstance() const {
     return new (16u) cSpotEnemyData;
 }
@@ -67,10 +51,6 @@ MtObject* cSpotEnemyData::MyDTI::newInstance() const {
 const MtDTI& cSpotItemData::getDTI() const {
     return cSpotItemData::DTI;
 }
-
-inline cSpotItemData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cSpotItemData::MyDTI cSpotItemData::DTI("cSpotItemData", &::cUIResource::DTI, 16ul, 0u, 0u);
 
 MtObject* cSpotItemData::MyDTI::newInstance() const {
     return new (16u) cSpotItemData;
@@ -95,10 +75,6 @@ u32 rAreaMasterRankData::getDataVersion() const {
     return 4;
 }
 
-inline rAreaMasterRankData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rAreaMasterRankData::MyDTI rAreaMasterRankData::DTI("rAreaMasterRankData", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
 MtObject* rAreaMasterRankData::MyDTI::newInstance() const {
     return new (16u) rAreaMasterRankData;
 }
@@ -107,7 +83,7 @@ const MtDTI& rAreaMasterSpotData::getDTI() const {
     return rAreaMasterSpotData::DTI;
 }
 
-__attribute__((weak)) bool rAreaMasterSpotData::loadData(MtDataReader& r, cAreaMasterSpotData* pData) {
+bool rAreaMasterSpotData::loadData(MtDataReader& r, cAreaMasterSpotData* pData) {
     nDDOIO::readData(r, pData->mSpotId);
     nDDOIO::readData(r, pData->mCategoryNo);
     nDDOIO::readData(r, pData->mMessageId);
@@ -130,10 +106,6 @@ MT_CTSTR rAreaMasterSpotData::getExt() const {
 u32 rAreaMasterSpotData::getDataVersion() const {
     return 7;
 }
-
-inline rAreaMasterSpotData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rAreaMasterSpotData::MyDTI rAreaMasterSpotData::DTI("rAreaMasterSpotData", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
 MtObject* rAreaMasterSpotData::MyDTI::newInstance() const {
     return new (16u) rAreaMasterSpotData;
@@ -158,13 +130,41 @@ u32 rAreaMasterSpotDetailData::getDataVersion() const {
     return 4;
 }
 
-inline rAreaMasterSpotDetailData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rAreaMasterSpotDetailData::MyDTI rAreaMasterSpotDetailData::DTI("rAreaMasterSpotDetailData", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
 MtObject* rAreaMasterSpotDetailData::MyDTI::newInstance() const {
     return new (16u) rAreaMasterSpotDetailData;
 }
+
+inline cAreaMasterSpotData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cAreaMasterSpotData::MyDTI cAreaMasterSpotData::DTI("cAreaMasterSpotData", &::cUIResource::DTI, 48ul, 0u, 0u);
+
+inline cAreaMasterRankData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cAreaMasterRankData::MyDTI cAreaMasterRankData::DTI("cAreaMasterRankData", &::cUIResource::DTI, 24ul, 0u, 0u);
+
+inline cSpotItemData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cSpotItemData::MyDTI cSpotItemData::DTI("cSpotItemData", &::cUIResource::DTI, 16ul, 0u, 0u);
+
+inline cSpotEnemyData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cSpotEnemyData::MyDTI cSpotEnemyData::DTI("cSpotEnemyData", &::cUIResource::DTI, 24ul, 0u, 0u);
+
+inline cAreaMasterSpotDetailData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cAreaMasterSpotDetailData::MyDTI cAreaMasterSpotDetailData::DTI("cAreaMasterSpotDetailData", &::cUIResource::DTI, 80ul, 0u, 0u);
+
+inline rAreaMasterSpotData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rAreaMasterSpotData::MyDTI rAreaMasterSpotData::DTI("rAreaMasterSpotData", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+inline rAreaMasterRankData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rAreaMasterRankData::MyDTI rAreaMasterRankData::DTI("rAreaMasterRankData", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+inline rAreaMasterSpotDetailData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rAreaMasterSpotDetailData::MyDTI rAreaMasterSpotDetailData::DTI("rAreaMasterSpotDetailData", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
 template MtTypedArray<cSpotEnemyData>::~MtTypedArray();
 
@@ -186,10 +186,8 @@ template bool rTbl2<cAreaMasterSpotData>::load(MtStream&);
 
 template bool rTbl2<cAreaMasterSpotDetailData>::load(MtStream&);
 
-// Approximate from the ELF
 template bool rTbl2<cAreaMasterRankData>::loadCore(MtDataReader&);
 
-// Approximate from the ELF
 template bool rTbl2<cAreaMasterSpotData>::loadCore(MtDataReader&);
 
 template bool rTbl2<cAreaMasterSpotDetailData>::loadCore(MtDataReader&);
@@ -206,12 +204,11 @@ template unsigned int rTbl2<cAreaMasterSpotData>::getDataNum() const;
 
 template unsigned int rTbl2<cAreaMasterSpotDetailData>::getDataNum() const;
 
-// Approximate from the ELF
 template rTbl2<cAreaMasterRankData>::~rTbl2();
 
-// Approximate from the ELF
 template rTbl2<cAreaMasterSpotData>::~rTbl2();
 
-// Approximate from the ELF
 template rTbl2<cAreaMasterSpotDetailData>::~rTbl2();
+
+template void rTbl2<cAreaMasterSpotDetailData>::allocData(unsigned int);
 

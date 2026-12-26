@@ -38,14 +38,18 @@ class cHitInfoAfter;
 class cHitNode;
 class cObjHitCache;
 class cOcdDamageInfo;
+class cpCatchCtrl;
 class cpSequenceCtrl;
 class cpShlShotCtrl;
 class cpStatusChange;
 class rAttackParam;
 class rBitTable;
 class rObjCollision;
+class uAimCheck;
+class uCorePointSearch;
 class uDDOModel;
 class uNpc;
+class uPlayer;
 class uShlAlchemy;
 class uShlBase;
 class uShlJob08CS13;
@@ -171,10 +175,14 @@ public:
 
 class cpObjCollisionBase : public cpComponent
 {
+    friend class cpCatchCtrl;
     friend class cpShlShotCtrl;
     friend class cpStatusChange;
+    friend class uAimCheck;
+    friend class uCorePointSearch;
     friend class uDDOModel;
     friend class uNpc;
+    friend class uPlayer;
     friend class uShlAlchemy;
     friend class uShlBase;
     friend class uShlJob08CS13;
@@ -475,6 +483,10 @@ inline void* cpObjCollisionBase::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline u32 cpObjCollisionBase::getHitGroup() {
+    return this->mHitGroup;
+}
+
 inline u32 cpObjCollisionBase::getPushGroup() {
     return this->mPushGroup;
 }
@@ -513,11 +525,92 @@ inline cpObjCollisionBase::cHitFlag::cHitFlag() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "cGuardInfo.h"
+#include "cpWorkRate.h"
 #include "rAttackParam.h"
+#include "../../XFramework/sMain.h"
 
 template <unsigned int chachSize, unsigned int chachTempSize>
 const MtDTI& cpObjCollisionInst<chachSize, chachTempSize>::getDTI() const {
     return cpObjCollisionInst<chachSize, chachTempSize>::DTI;
+}
+
+template <unsigned int chachSize, unsigned int chachTempSize>
+inline MtAllocator* cpObjCollisionInst<chachSize, chachTempSize>::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cpObjCollisionInst<chachSize, chachTempSize>::DTI);
+}
+
+inline void* cModelList::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cModelList::DTI)->memAlloc(sz, align, ::cModelList::DTI.::MtDTI::getID());
+}
+
+inline void cpObjCollisionBase::addFlag(u32 flag) {
+    mFlag |= flag;
+}
+
+inline rObjCollision* cpObjCollisionBase::getResource(u32 bank) const {
+    return mpResource[bank];
+}
+
+inline void cpObjCollisionBase::initLinkCache() {
+    for (u32 i = 0; i < 4; ++i) {
+        mLinkCache[i].clear();
+    }
+}
+
+inline u32 cpObjCollisionBase::makeOpponentHitGroupMask(u32 filter) {
+    u32 op_filter = filter & ~(1 << getHitGroup());
+    op_filter &= 0x00ffffff;
+    return op_filter;
+}
+
+inline u32 cpObjCollisionBase::makeUID() {
+    return (mUID << 16) | mNodeUID++;
+}
+
+inline void cpObjCollisionBase::removeFlag(u32 flag) {
+    mFlag &= ~flag;
+}
+
+inline void cpObjCollisionBase::setHitGroup(u32 id) {
+    mHitGroup = id;
+}
+
+inline void cpObjCollisionBase::setPushGroup(u32 id) {
+    mPushGroup = id;
+}
+
+inline void cpObjCollisionBase::updateCache() {
+    if (mpModel == nullptr) {
+        return;
+    }
+    for (u32 i = 0; i < mHitCacheSize; i++) {
+        cObjHitCache& cache = mpHitCache[i];
+        if (cache.mUID != 0) {
+            f32 delta = sMain::getInstance()->getDeltaTime();
+            if (cache.mpAtkModel != nullptr) {
+                cpWorkRate* pWorkRate = cache.mpAtkModel->getWorkRatePtr();
+                if (pWorkRate != nullptr) {
+                    delta *= pWorkRate->getCollisionCacheRate();
+                }
+            }
+            cache.mTimer -= delta;
+            cache.mAge += delta;
+            if (cache.mTimer <= 0.0f) {
+                cache.clear();
+            }
+        }
+    }
+}
+
+inline void cpObjCollisionBase::updateLinkCache() {
+    f32 delta = sMain::getInstance()->getDeltaTime();
+    for (u32 i = 0; i < 4; i++) {
+        cObjHitCache& cache = mLinkCache[i];
+        cache.mTimer -= delta;
+        if (cache.mTimer <= 0.0f) {
+            cache.clear();
+        }
+    }
 }
 
 inline void* cHitInfo::operator new(size_t sz, u32 align) {

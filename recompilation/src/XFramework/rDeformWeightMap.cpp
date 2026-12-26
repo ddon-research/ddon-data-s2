@@ -17,7 +17,7 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) void rDeformWeightMap::usage() {
+void rDeformWeightMap::usage() {
 }
 
 const MtDTI& rDeformWeightMap::getDTI() const {
@@ -28,7 +28,7 @@ void rDeformWeightMap::createProperty(MtPropertyList& s) {
     this->cResource::createProperty(s);
 }
 
-__attribute__((weak)) bool rDeformWeightMap::save(MtStream& out) {
+bool rDeformWeightMap::save(MtStream& out) {
         MtDataWriter w(out, 4096, 4096);
         w.writeU32(mHeader.magic);
         w.writeU32(mHeader.version);
@@ -149,7 +149,7 @@ __attribute__((weak)) bool rDeformWeightMap::save(MtStream& out) {
         return true;
 }
 
-__attribute__((weak)) bool rDeformWeightMap::load(MtStream& in) {
+bool rDeformWeightMap::load(MtStream& in) {
         clear();
         MtDataReader r(in, 4096);
         mHeader.magic = r.readU32();
@@ -292,7 +292,7 @@ MT_CTSTR rDeformWeightMap::getExt() const {
     return "dwm";
 }
 
-__attribute__((weak)) void rDeformWeightMap::clear() {
+void rDeformWeightMap::clear() {
     if (mpLOD != nullptr) {
         delete[] mpLOD;
         mpLOD = nullptr;
@@ -328,7 +328,6 @@ inline rDeformWeightMap::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 rDeformWeightMap::MyDTI rDeformWeightMap::DTI("rDeformWeightMap", &::cResource::DTI, 304ul, 0u, 0u);
 
 MtObject* rDeformWeightMap::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) rDeformWeightMap;
 }
 

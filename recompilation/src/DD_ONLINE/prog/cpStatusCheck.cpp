@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cpStatusCheck.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -9,6 +10,9 @@
 #include "cpActionManager.h"
 #include "cpComponent.h"
 #include "cpOcdCtrl.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rStatusCheck.h"
 #include "uDDOModel.h"
 #include "uEnemy.h"
@@ -26,7 +30,6 @@ void* cpStatusCheck::operator new(size_t sz, u32 align) {
 }
 
 cpStatusCheck::cpStatusCheck() {
-    // Approximate from the ELF
     mpStatusCheckRes = nullptr;
     mResultCount = 0;
     mResult[6] = -1;
@@ -82,7 +85,6 @@ inline cpStatusCheck::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 cpStatusCheck::MyDTI cpStatusCheck::DTI("cpStatusCheck", &::cpComponent::DTI, 128ul, 0u, 0u);
 
 MtObject* cpStatusCheck::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cpStatusCheck;
 }
 

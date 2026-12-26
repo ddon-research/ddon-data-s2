@@ -437,6 +437,14 @@ inline bool sPadExt::cPadInfo::isVibration() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline sPadExt::cPadInfo* sPadExt::getGamePad(s32 id) {
+    return &this->mPadInfo[id];
+}
+
+inline bool sPadExt::isAutoRunButtonHold() const {
+    return mIsAutoRunButtonHold;
+}
+
 inline MtAllocator* sPadExt::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::sPadExt::DTI);
 }

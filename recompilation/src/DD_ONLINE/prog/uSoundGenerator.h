@@ -343,6 +343,7 @@ public:
     public:
         class cSoundPlayInfomation : public MtObject
         {
+            friend class uSoundGenerator;
         public:
             class MyDTI;
         public:
@@ -588,10 +589,44 @@ inline void* uSoundGenerator::cGeneratorGroupManager::cSoundPlayInfomation::oper
     return p_addr;
 }
 
+inline uSoundSequenceSe* uSoundGenerator::cGeneratorGroupManager::cSoundPlayInfomation::getSequenceSeUnit() const {
+    return this->mpUSequenceSe;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../XFramework/cZoneContents.h"
+#include "uSoundSequenceSe.h"
+
+inline void uSoundGenerator::cGeneratorGroupManager::update() {
+    if (mpPlayInfomation == nullptr) {
+        return;
+    }
+    if (isNoGroupLayoutManager()) {
+        const u32 PlayInfomationNum = getPlayInfomationNum();
+        for (u32 i = 0; i < PlayInfomationNum; i++) {
+            mpPlayInfomation[i].update();
+        }
+    } else {
+        mpPlayInfomation->update();
+    }
+}
+
+inline void uSoundGenerator::cGeneratorGroupManager::cSoundPlayInfomation::operator delete[](void* p_addr) {
+    MtMemoryAllocator::getAllocator(DTI)->memFree(p_addr);
+}
+
+inline void uSoundGenerator::cGeneratorGroupManager::cSoundPlayInfomation::update() {
+    updateSequenceSeUnit();
+}
+
+inline void uSoundGenerator::cGeneratorGroupManager::cSoundPlayInfomation::updateSequenceSeUnit() {
+    if (mpUSequenceSe != nullptr && !mpUSequenceSe->isEnable()) {
+        mpUSequenceSe = nullptr;
+        mLayoutUniqueId = LAYOUT_UNIQUEID_NONE;
+    }
+}
 
 inline void* cSoundGeneratorLayoutInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cSoundGeneratorLayoutInfo::DTI)->memAlloc(sz, align, ::cSoundGeneratorLayoutInfo::DTI.::MtDTI::getID());

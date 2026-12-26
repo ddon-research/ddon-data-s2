@@ -25,6 +25,10 @@ class uLight;
 
 // Declarations
 class Bind;
+class uBlinkPointLight;
+class uBlinkSpotLight;
+class uEventPrioInfiniteLight;
+class uHemiSphereLightExt;
 class uInfiniteLightExt;
 class uLanternLight;
 class uPointLightExt;
@@ -94,6 +98,38 @@ public:
     u16 mLayoutNo1;  // offset: 0xe
     s32 mJointNo;  // offset: 0x10
     MtVector3 mFakeAngle;  // offset: 0x20
+    static MyDTI DTI;
+};
+
+class uHemiSphereLightExt : public uHemiSphereLight
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    uHemiSphereLightExt();
+    virtual ~uHemiSphereLightExt();
+    virtual void moveAfter();  // vtable slot 10
+public:
     static MyDTI DTI;
 };
 
@@ -280,7 +316,174 @@ public:
     static MyDTI DTI;
 };
 
+class uBlinkPointLight : public uPointLightExt
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    uBlinkPointLight();
+    virtual ~uBlinkPointLight();
+    virtual void createProperty(MtPropertyList& s);  // vtable slot 4
+    virtual MtUI* createUI(MtProperty& prop);  // vtable slot 2
+    virtual void move();  // vtable slot 9
+    MtVector3 getLightColor() const;
+    void setLightColor(const MtVector3& v);
+    void setBlinkEnable(bool);
+    void setBlinkIntensityMax(f32);
+    f32 getBlinkIntensityMax();
+    void setBlinkIntensityMin(f32);
+    f32 getBlinkIntensityMin();
+    void setBlinkSpeed(f32);
+    f32 getBlinkSpeed();
+    void setBlinkAmpRandom(f32);
+    f32 getBlinkAmpRandom();
+    void setBlinkSpeedRandom(f32);
+    f32 getBlinkSpeedRandom();
+protected:
+    bool isBlinkEnable();
+private:
+    bool mBlinkEnable;  // offset: 0x500
+    MtVector3 mLightColor;  // offset: 0x510
+    f32 mBlinkIntensityMax;  // offset: 0x520
+    f32 mBlinkIntensityMin;  // offset: 0x524
+    f32 mBlinkSpeed;  // offset: 0x528
+    f32 mBlinkAmpRandom;  // offset: 0x52c
+    f32 mBlinkSpeedRandom;  // offset: 0x530
+    f32 mBlinkTimer;  // offset: 0x534
+    f32 mBlinkAmpScale;  // offset: 0x538
+    f32 mBlinkSpeedScale;  // offset: 0x53c
+public:
+    static MyDTI DTI;
+};
+
+class uBlinkSpotLight : public uSpotLightExt
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    uBlinkSpotLight();
+    virtual ~uBlinkSpotLight();
+    virtual void createProperty(MtPropertyList& s);  // vtable slot 4
+    virtual MtUI* createUI(MtProperty& prop);  // vtable slot 2
+    virtual void move();  // vtable slot 9
+    MtVector3 getLightColor() const;
+    void setLightColor(const MtVector3& v);
+protected:
+    bool isBlinkEnable();
+private:
+    bool mBlinkEnable;  // offset: 0x540
+    MtVector3 mLightColor;  // offset: 0x550
+    f32 mBlinkIntensityMax;  // offset: 0x560
+    f32 mBlinkIntensityMin;  // offset: 0x564
+    f32 mBlinkSpeed;  // offset: 0x568
+    f32 mBlinkAmpRandom;  // offset: 0x56c
+    f32 mBlinkSpeedRandom;  // offset: 0x570
+    f32 mBlinkTimer;  // offset: 0x574
+    f32 mBlinkAmpScale;  // offset: 0x578
+    f32 mBlinkSpeedScale;  // offset: 0x57c
+public:
+    static MyDTI DTI;
+};
+
+class uEventPrioInfiniteLight : public uInfiniteLightExt
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    uEventPrioInfiniteLight();
+public:
+    static MyDTI DTI;
+};
+
 inline void* Bind::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline void* uBlinkPointLight::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline MtVector3 uBlinkPointLight::getLightColor() const {
+    return this->mLightColor;
+}
+
+inline void* uBlinkSpotLight::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline MtVector3 uBlinkSpotLight::getLightColor() const {
+    return this->mLightColor;
+}
+
+inline void* uEventPrioInfiniteLight::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline uEventPrioInfiniteLight::uEventPrioInfiniteLight() {
+    this->::uLight::mPriority = 220;
+}
+
+inline void* uHemiSphereLightExt::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
@@ -304,6 +507,30 @@ inline void* uSpotLightExt::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void* Bind::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::Bind::DTI)->memAlloc(sz, align, ::Bind::DTI.::MtDTI::getID());
+}
+
+inline uCoord* uLanternLight::getParent() {
+    return mpParent;
+}
+
+inline u32 uLanternLight::getParentNo() {
+    return mParentNo;
+}
+
+inline void uPointLightExt::setBaseLightColor(const MtVector3& v) {
+    mBaseLightColor = v;
+}
+
+inline void* uSpotLightExt::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uSpotLightExt::DTI)->memAlloc(sz, align, ::uSpotLightExt::DTI.::MtDTI::getID());
+}
+
+inline void uSpotLightExt::setBaseLightColor(const MtVector3& v) {
+    mBaseLightColor = v;
+}
+
 inline void Bind::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::Bind::DTI)->memFree(p_addr);
 }
@@ -314,6 +541,64 @@ inline Bind::Bind() {
     this->mLayoutNo1 = 0;
     this->mJointNo = -1;
     this->mFakeAngle = ::MtVector3::Zero;
+}
+
+inline void* uBlinkPointLight::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uBlinkPointLight::DTI)->memAlloc(sz, align, ::uBlinkPointLight::DTI.::MtDTI::getID());
+}
+
+inline void uBlinkPointLight::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uBlinkPointLight::DTI)->memFree(p_addr);
+}
+
+inline uBlinkPointLight::uBlinkPointLight() {
+    this->mBlinkEnable = false;
+    this->mLightColor = ::MtVector3::One;
+    this->mBlinkIntensityMax = 1.0f;
+    this->mBlinkIntensityMin = 0.0f;
+    this->mBlinkSpeed = 1.0f;
+    this->mBlinkTimer = 0.0f;
+    this->mBlinkAmpScale = 1.0f;
+    this->mBlinkSpeedScale = 1.0f;
+    this->mBlinkAmpRandom = 0.0f;
+    this->mBlinkSpeedRandom = 0.0f;
+}
+
+inline void* uBlinkSpotLight::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uBlinkSpotLight::DTI)->memAlloc(sz, align, ::uBlinkSpotLight::DTI.::MtDTI::getID());
+}
+
+inline void uBlinkSpotLight::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uBlinkSpotLight::DTI)->memFree(p_addr);
+}
+
+inline uBlinkSpotLight::uBlinkSpotLight() {
+    this->mBlinkEnable = false;
+    this->mLightColor = ::MtVector3::One;
+    this->mBlinkIntensityMax = 1.0f;
+    this->mBlinkIntensityMin = 0.0f;
+    this->mBlinkSpeed = 1.0f;
+    this->mBlinkTimer = 0.0f;
+    this->mBlinkAmpScale = 1.0f;
+    this->mBlinkSpeedScale = 1.0f;
+    this->mBlinkAmpRandom = 0.0f;
+    this->mBlinkSpeedRandom = 0.0f;
+}
+
+inline void* uEventPrioInfiniteLight::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uEventPrioInfiniteLight::DTI)->memAlloc(sz, align, ::uEventPrioInfiniteLight::DTI.::MtDTI::getID());
+}
+
+inline void uEventPrioInfiniteLight::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uEventPrioInfiniteLight::DTI)->memFree(p_addr);
+}
+
+inline void* uHemiSphereLightExt::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uHemiSphereLightExt::DTI)->memAlloc(sz, align, ::uHemiSphereLightExt::DTI.::MtDTI::getID());
+}
+
+inline void uHemiSphereLightExt::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uHemiSphereLightExt::DTI)->memFree(p_addr);
 }
 
 inline MtAllocator* uInfiniteLightExt::getAllocator() {

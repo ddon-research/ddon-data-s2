@@ -27,7 +27,6 @@ const MtDTI& rStageCustom::getDTI() const {
 }
 
 rStageCustom::~rStageCustom() {
-    // Approximate from the ELF
     if (mprParts != nullptr) {
         mprParts->release();
         mprParts = nullptr;
@@ -51,7 +50,7 @@ MT_CTSTR rStageCustom::getExt() const {
     return "sca";
 }
 
-__attribute__((weak)) bool rStageCustom::load(MtStream& in) {
+bool rStageCustom::load(MtStream& in) {
     MtDataReader r(in, MtDataReader::DEFAULT_BUFFERSIZE);
     if (r.readU32() != 0x00616373u) {
         return false;
@@ -84,7 +83,7 @@ __attribute__((weak)) bool rStageCustom::load(MtStream& in) {
     return true;
 }
 
-__attribute__((weak)) bool rStageCustom::save(MtStream& out) {
+bool rStageCustom::save(MtStream& out) {
     MtDataWriter w(out, MtDataWriter::DEFAULT_BUFFERSIZE, MtDataWriter::DEFAULT_LABELSIZE);
     w.writeU32(0x00616373u);
     w.writeU32(DATA_VERSION);
@@ -131,16 +130,12 @@ s32 rStageCustom::getAreaNo(s32 index) const {
     }
 }
 
-__attribute__((weak)) void rStageCustom::getPartsName(MtString& fname) const {
+void rStageCustom::getPartsName(MtString& fname) const {
     if (this->mprParts != nullptr) {
         MtFilePath filePath(this->mprParts->getPath());
         fname = filePath.getFileTitle();
     }
 }
-
-inline rStageCustom::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rStageCustom::MyDTI rStageCustom::DTI("rStageCustom", &::cResource::DTI, 136ul, 0u, 0u);
 
 MtObject* rStageCustom::MyDTI::newInstance() const {
     return new (16u) rStageCustom;
@@ -156,11 +151,15 @@ void rStageCustom::Area::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mGroupNo", &mGroupNo, 0u, 0u);
 }
 
+MtObject* rStageCustom::Area::MyDTI::newInstance() const {
+    return new (16u) rStageCustom::Area;
+}
+
 inline rStageCustom::Area::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 rStageCustom::Area::MyDTI rStageCustom::Area::DTI("rStageCustom::Area", &::MtObject::DTI, 16ul, 0u, 0u);
 
-MtObject* rStageCustom::Area::MyDTI::newInstance() const {
-    return new (16u) rStageCustom::Area;
-}
+inline rStageCustom::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rStageCustom::MyDTI rStageCustom::DTI("rStageCustom", &::cResource::DTI, 136ul, 0u, 0u);
 

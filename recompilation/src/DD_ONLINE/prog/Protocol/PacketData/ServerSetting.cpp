@@ -19,7 +19,7 @@ const MtDTI& CDataGameSetting::getDTI() const {
     return CDataGameSetting::DTI;
 }
 
-__attribute__((weak)) void CDataGameSetting::operator delete(void* p_addr) {
+void CDataGameSetting::operator delete(void* p_addr) {
     CDataGameSetting::getAllocator()->memFree(p_addr);
 }
 
@@ -28,7 +28,6 @@ inline CDataGameSetting::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 CDataGameSetting::MyDTI CDataGameSetting::DTI("CDataGameSetting", &::CPacketDataBase::DTI, 320ul, 0u, 0u);
 
 MtObject* CDataGameSetting::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) CDataGameSetting;
 }
 
@@ -36,7 +35,7 @@ const MtDTI& CDataLoginSetting::getDTI() const {
     return CDataLoginSetting::DTI;
 }
 
-__attribute__((weak)) void CDataLoginSetting::operator delete(void* p_addr) {
+void CDataLoginSetting::operator delete(void* p_addr) {
     CDataLoginSetting::getAllocator()->memFree(p_addr);
 }
 

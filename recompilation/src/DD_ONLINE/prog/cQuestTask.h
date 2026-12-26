@@ -229,6 +229,7 @@ public:
 public:
     class cEnemyGroupInfo : public MtObject
     {
+        friend class cQuestTask;
     public:
         class MyDTI;
     public:
@@ -269,6 +270,7 @@ public:
 public:
     class cLeaderQuestProgress : public MtObject
     {
+        friend class cQuestTask;
     public:
         class MyDTI;
     public:
@@ -346,6 +348,7 @@ public:
     class cQuestProcess : public MtObject
     {
         friend class cQuestPersonalData;
+        friend class cQuestTask;
     public:
         enum
         {
@@ -1130,6 +1133,7 @@ public:
 public:
     class cQuestFlag : public MtObject
     {
+        friend class cQuestPersonalData;
     public:
         class MyDTI;
     public:
@@ -1320,6 +1324,10 @@ inline void* cQuestPersonalData::cQuestPurpose::operator new(size_t sz, void* p_
     return p_addr;
 }
 
+inline u32 cQuestPersonalData::cQuestPurpose::getPurposeNo() const {
+    return this->mPurposeNo;
+}
+
 inline cQuestPersonalData::cQuestPurpose::cQuestPurpose() {
     this->mPurposeNo = 0;
 }
@@ -1421,8 +1429,16 @@ inline void* cQuestTask::cQuestProcess::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline nQuest::cQuestDeliverRequestInfo* cQuestTask::cQuestProcess::getDeliverRequestInfo() const {
+    return this->mpDeliverRequestInfo;
+}
+
 inline u32 cQuestTask::cQuestProcess::getDieEmNum() {
     return this->mDieEmNum;
+}
+
+inline bool cQuestTask::cQuestProcess::isWaitProgress() const {
+    return this->mStatus == 2;
 }
 
 inline cQuestTask* cQuestTask::cQuestProcess::getQuestTask() const {
@@ -1432,6 +1448,153 @@ inline cQuestTask* cQuestTask::cQuestProcess::getQuestTask() const {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cNetGameServer.h"
+#include "cQuestMemoryPool.h"
+
+inline MtAllocator* cQuestPersonalData::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(cQuestPersonalData::DTI);
+}
+
+inline cQuestPersonalData::cQuestFlag* cQuestPersonalData::getFlag(u32 flagNo, const cQuestPersonalData::QuestFlagArray& flags) const {
+    for (u32 i = 0; i < flags.length(); i++) {
+        cQuestFlag* pFlag = flags[i];
+        if (pFlag->mFlagNo == flagNo) {
+            return pFlag;
+        }
+    }
+    return nullptr;
+}
+
+inline cQuestTask::cQuestProcess* cQuestPersonalData::getProcess(u32 processNo) const {
+    const u32 Num = this->mProcessList.length();
+    for (u32 i = 0; i < Num; i++) {
+        cQuestTask::cQuestProcess* pProcess = this->mProcessList[i];
+        if (pProcess->mProcessNo == processNo) {
+            return pProcess;
+        }
+    }
+    return nullptr;
+}
+
+inline s32 cQuestPersonalData::getPurpose() const {
+    const u32 Num = this->mAnnounceLog.length();
+    if (Num == 0) {
+        return -1;
+    }
+    return this->mAnnounceLog[Num - 1]->getPurposeNo();
+}
+
+inline nQuest::cTalkData* cQuestPersonalData::getTalkData(u32 npcId) {
+    const u32 talkNum = mTalkData.length();
+    for (u32 i = 0; i < talkNum; i++) {
+        nQuest::cTalkData* pTalkData = mTalkData[i];
+        if (pTalkData->mNpcId == npcId) {
+            return pTalkData;
+        }
+    }
+    return nullptr;
+}
+
+inline bool cQuestPersonalData::isFlag(u32 flagNo, const cQuestPersonalData::QuestFlagArray& flags) const {
+    return getFlag(flagNo, flags) != nullptr;
+}
+
+inline void cQuestPersonalData::offFlag(u32 flagNo) {
+    offFlag(flagNo, mQuestFlag);
+}
+
+inline void cQuestPersonalData::offFlag(u32 flagNo, cQuestPersonalData::QuestFlagArray& flags) {
+    cQuestFlag* pFlag = getFlag(flagNo, flags);
+    if (pFlag == nullptr) {
+        return;
+    }
+    flags.erase(pFlag);
+    delete pFlag;
+}
+
+inline cQuestPersonalData& cQuestPersonalData::setParent(cQuestTask* pTask) {
+    mpParent = pTask;
+    return *this;
+}
+
+inline void cQuestPersonalData::setPersonalDataType(cQuestTask::PERSONAL_DATA_TYPE type) {
+    mPersonalDataType = type;
+}
+
+inline cQuestPersonalData::cQuestFlag::cQuestFlag(u32 flagNo) {
+    mFlagNo = flagNo;
+}
+
+inline MtAllocator* cQuestPersonalData::cQuestFlag::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(cQuestPersonalData::cQuestFlag::DTI);
+}
+
+inline cQuestPersonalData::cQuestPurpose::cQuestPurpose(u32 purposeNo) {
+    mPurposeNo = purposeNo;
+}
+
+inline MtAllocator* cQuestPersonalData::cQuestPurpose::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(cQuestPersonalData::cQuestPurpose::DTI);
+}
+
+inline cQuestPersonalData* cQuestTask::getPersonalData(cQuestTask::PERSONAL_DATA_TYPE personalData) const {
+    if (personalData == PERSONAL_DATA_TYPE_LEADER) {
+        return mpLeaderData;
+    }
+    if ((personalData == PERSONAL_DATA_TYPE_PARTY) && (mpLeaderData != nullptr)) {
+        return mpLeaderData;
+    }
+    return mpMyData;
+}
+
+inline bool cQuestTask::hasEnemyInfo(u32 enemyGroupId, u32 enemyLv) {
+    const u32 emIdNum = mEnemyGroupIdArray.length();
+    for (u32 i = 0; i < emIdNum; i++) {
+        if (mEnemyGroupIdArray[i]->mEnemyGroupId == enemyGroupId && mEnemyGroupIdArray[i]->mEnemyLevel == enemyLv) {
+            return true;
+        }
+    }
+    return false;
+}
+
+inline void cQuestTask::setErase(bool isErased) {
+    if (isErased) {
+        mTaskParam.onTaskState(cQuestTaskParam::TASK_STATE_ERASE);
+    } else {
+        mTaskParam.offTaskState(cQuestTaskParam::TASK_STATE_ERASE);
+    }
+}
+
+inline cQuestTask::cEnemyGroupInfo::cEnemyGroupInfo(u32 enemyGroupId, u32 enemyLevel, bool isPartyRecommanded) : mEnemyGroupId(enemyGroupId), mEnemyLevel(enemyLevel), mIsPartyRecommanded(isPartyRecommanded) {
+}
+
+inline cQuestTask::cLayoutFlagInfo::cSetInfo::cSetInfo(u32 groupId, u32 stageNo) {
+    mGroupId = groupId;
+    mStageNo = stageNo;
+}
+
+inline cQuestTask::cLeaderQuestProgress::cLeaderQuestProgress(u32 characterId, u32 processNo, u32 blockNo) {
+    mCharacterId = characterId;
+    mProcessNo = processNo;
+    mBlockNo = blockNo;
+}
+
+inline void cQuestTask::cQuestProcess::deleteCommandList(nQuest::QuestCommandList& commandList) {
+    const u32 num = commandList.length();
+    if (num != 0) {
+        for (u32 i = 0; i < num; i++) {
+            sQuestManagerExt::getInstance()->getQuestMemoryPool()->freeQuestCommand(commandList[i]);
+        }
+        commandList.clear(true);
+    }
+}
+
+inline bool cQuestTask::cQuestProcess::isCheckLeaderOnly() const {
+    return !static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isLeader() && !getQuestTask()->isSoloQuest();
+}
 
 inline void* cQuestPersonalData::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cQuestPersonalData::DTI)->memAlloc(sz, align, ::cQuestPersonalData::DTI.::MtDTI::getID());

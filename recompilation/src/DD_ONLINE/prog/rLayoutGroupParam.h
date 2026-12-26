@@ -41,13 +41,18 @@ class cAreaHit;
 class cLayoutSetEnemy;
 class cLayoutSetOm;
 class cOmControl;
+class cpOmMine;
+class cpOmTreasureBox;
 namespace nLayout { struct stLayoutID; }
 namespace nLayout { struct stSplitID; }
+class sSetManager;
+class uControlEnemy;
 
 // Declarations
 class cGroupParam;
 namespace nLayoutGroupParam { struct NativeAllocInfo; }
 namespace nLayoutGroupParam { struct NeedAllocCountInfo; }
+class rLayoutGroupParam;
 class rLayoutGroupParamList;
 
 // Type aliases from DWARF
@@ -69,6 +74,11 @@ class cGroupParam : public MtObject
 {
     friend class cLayoutSetEnemy;
     friend class cLayoutSetOm;
+    friend class cpOmMine;
+    friend class cpOmTreasureBox;
+    friend class rLayoutGroupParam;
+    friend class sSetManager;
+    friend class uControlEnemy;
 public:
     enum KILL_AREA_TYPE
     {
@@ -187,6 +197,7 @@ public:
 public:
     class cLifeArea : public MtObject
     {
+        friend class cGroupParam;
     public:
         class MyDTI;
     public:
@@ -230,6 +241,7 @@ public:
 public:
     class cID : public MtObject
     {
+        friend class cGroupParam;
     public:
         class MyDTI;
     public:
@@ -716,6 +728,48 @@ namespace nLayoutGroupParam {
     };
 }  // namespace nLayoutGroupParam
 
+class rLayoutGroupParam : public cResource
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    rLayoutGroupParam();
+    virtual ~rLayoutGroupParam();
+    virtual void createProperty(MtPropertyList& s);  // vtable slot 4
+    virtual void clear();  // vtable slot 15
+    virtual bool load(MtStream& in);  // vtable slot 11
+    virtual bool save(MtStream& out);  // vtable slot 12
+    virtual MT_CTSTR getExt() const;  // vtable slot 7
+    cGroupParam* getGroupParam();
+    void setGroupParam(const cGroupParam*);
+protected:
+    cGroupParam mGroupParam;  // offset: 0x70
+public:
+    static MyDTI DTI;
+protected:
+    static const u8 DATA_VERSION;
+};
+
 class rLayoutGroupParamList : public cResource
 {
 public:
@@ -800,6 +854,10 @@ inline u32 cGroupParam::getPriority() const {
     return (this->mDataCommon >> 9) & 0x3FFFFu;
 }
 
+inline u32 cGroupParam::getLotFlagNo() const {
+    return this->mLotFlagNo;
+}
+
 inline u32 cGroupParam::getQuestNo() const {
     return this->mGuardData.mQuestNo;
 }
@@ -826,6 +884,18 @@ inline u32 cGroupParam::getDataNum() const {
 
 inline void cGroupParam::setGroup(u32 group) {
     this->mDataCommon = (group & 511u) | (this->mDataCommon & 0xFFFFFE00u);
+}
+
+inline void cGroupParam::setIsDisableSplit(bool b) {
+    this->mDataCommon = static_cast<int>(static_cast<unsigned int>(b) * 0x8000000) | (this->mDataCommon & 0xF7FFFFFFu);
+}
+
+inline void cGroupParam::setSetMax(s32 no) {
+    this->mSetCondition.mSetCondition = (this->mSetCondition.mSetCondition & 0xFFFFFC03u) | (static_cast<s32>(static_cast<unsigned int>(no) * 4) & 0x3FC);
+}
+
+inline void cGroupParam::setHasMarkerPos(bool b) {
+    this->mDataCommon = static_cast<int>(static_cast<unsigned int>(b) * 0x20000000) | (this->mDataCommon & 0xDFFFFFFFu);
 }
 
 inline MtVector3 cGroupParam::getMarkerPos() const {
@@ -860,6 +930,10 @@ inline MtArray& cGroupParam::getResetContextList() {
     return this->mResetContextList;
 }
 
+inline bool cGroupParam::isDestroy() const {
+    return this->mIsDestroy;
+}
+
 inline cGroupParam::stLoadCondition::stLoadCondition() {
     this->mLoadCondition = 0;
 }
@@ -886,6 +960,22 @@ inline void* cGroupParam::cID::operator new(size_t sz, void* p_addr) {
 
 inline const nLayout::stLayoutID& cGroupParam::cID::getLayoutID() const {
     return this->mLayoutID;
+}
+
+inline s32 cGroupParam::cID::getSplitX() const {
+    return static_cast<s32>(this->mSplitID.mSplitX);
+}
+
+inline s32 cGroupParam::cID::getSplitZ() const {
+    return static_cast<s32>(this->mSplitID.mSplitZ);
+}
+
+inline void cGroupParam::cID::setSplitX(u32 x) {
+    this->mSplitID.mSplitX = x;
+}
+
+inline void cGroupParam::cID::setSplitZ(u32 z) {
+    this->mSplitID.mSplitZ = z;
 }
 
 inline void* cGroupParam::EmSetInfo::operator new(size_t sz, void* p_addr) {
@@ -928,6 +1018,10 @@ inline cGroupParam::cUnitData::cUnitData() {
 inline cGroupParam::cUnitData::~cUnitData() {
 }
 
+inline void* rLayoutGroupParam::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
 inline void* rLayoutGroupParamList::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -936,10 +1030,23 @@ inline void* rLayoutGroupParamList::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline MtVector3 cGroupParam::getPartsOffset() const {
+    // unproven
+    return mPartsOffset;
+}
+
+inline bool cGroupParam::isParts() const {
+    return this->mIsParts;
+}
+
 inline cGroupParam::cID::cID() {
     // unproven
     mLayoutID.mLayoutID = 0;
     mSplitID.mSplitID = 0;
+}
+
+inline const AreaHitShape* cGroupParam::cLifeArea::getNode(u32 index) const {
+    return mShapeList[index];
 }
 
 inline MtAllocator* cGroupParam::getAllocator() {
@@ -1005,6 +1112,19 @@ inline cGroupParam::DropItemInfo::DropItemInfo() {
 
 inline void* cGroupParam::cUnitData::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cGroupParam::cUnitData::DTI)->memAlloc(sz, align, ::cGroupParam::cUnitData::DTI.::MtDTI::getID());
+}
+
+inline void cGroupParam::cUnitData::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cGroupParam::cUnitData::DTI)->memFree(p_addr);
+}
+
+inline void rLayoutGroupParam::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::rLayoutGroupParam::DTI)->memFree(p_addr);
+}
+
+inline rLayoutGroupParam::rLayoutGroupParam() {
+    this->::cResource::setAttribute(18u);
+    this->clear();
 }
 
 inline void* rLayoutGroupParamList::operator new(size_t sz, u32 align) {

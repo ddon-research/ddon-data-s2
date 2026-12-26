@@ -63,9 +63,31 @@ __attribute__((weak)) void sPlatformUtil::setEnable(const bool enable, const u32
     /* stub */
 }
 
-__attribute__((noinline)) sPlatformUtil::~sPlatformUtil() {
-    DDON_STUB("sPlatformUtil::~sPlatformUtil")
-    /* stub */
+sPlatformUtil::~sPlatformUtil() {
+    if (mpVideoRecorder != nullptr) {
+        (*reinterpret_cast<void (***)(cVideoRecorder*)>(mpVideoRecorder))[1](mpVideoRecorder);
+        mpVideoRecorder = nullptr;
+    }
+    if (mpScreenshot != nullptr) {
+        (*reinterpret_cast<void (***)(cScreenshot*)>(mpScreenshot))[1](mpScreenshot);
+        mpScreenshot = nullptr;
+    }
+    if (mpGameLiveStream != nullptr) {
+        (*reinterpret_cast<void (***)(cGameLiveStream*)>(mpGameLiveStream))[1](mpGameLiveStream);
+        mpGameLiveStream = nullptr;
+    }
+    if (mpRemotePlay != nullptr) {
+        (*reinterpret_cast<void (***)(cRemotePlay*)>(mpRemotePlay))[1](mpRemotePlay);
+        mpRemotePlay = nullptr;
+    }
+    if (mpSystemService != nullptr) {
+        (*reinterpret_cast<void (***)(cSystemService*)>(mpSystemService))[1](mpSystemService);
+        mpSystemService = nullptr;
+    }
+    if (mpSharePlay != nullptr) {
+        (*reinterpret_cast<void (***)(cSharePlay*)>(mpSharePlay))[1](mpSharePlay);
+        mpSharePlay = nullptr;
+    }
 }
 
 __attribute__((weak)) void sPlatformUtil::onLiveStremingUpdate(const char* pparam, const u32 size, const u8* parg, nPlatformUtil::nSystemService::CALL_TYPE::TYPE call_type) {

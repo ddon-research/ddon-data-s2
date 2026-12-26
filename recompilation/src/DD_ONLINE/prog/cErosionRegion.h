@@ -30,6 +30,7 @@ using u32 = unsigned int;
 
 class cErosionRegion : public MtObject
 {
+    friend class cpErosionEnemy;
 public:
     enum CHANGE_STATE_REQ
     {
@@ -108,6 +109,10 @@ inline void* cErosionRegion::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline void cErosionRegion::setChangeStateReq(cErosionRegion::CHANGE_STATE_REQ stateReq) {
+    mChangeStateReq = stateReq;
+}
 
 inline void* cErosionRegion::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cErosionRegion::DTI)->memAlloc(sz, align, ::cErosionRegion::DTI.::MtDTI::getID());

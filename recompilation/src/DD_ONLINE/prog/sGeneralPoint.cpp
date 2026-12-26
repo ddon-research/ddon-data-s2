@@ -30,14 +30,50 @@ bool cGeneralPointIterator::isEnd() const {
     return mCurIdx >= sGeneralPoint::getInstance()->mPointRefNum;
 }
 
-__attribute__((weak)) cGeneralPoint* cGeneralPointIterator::getGeneralPoint() {
-    DDON_STUB("cGeneralPointIterator::getGeneralPoint")
-    return nullptr;
+cGeneralPoint* cGeneralPointIterator::getGeneralPoint() {
+    if (mCurIdx < sGeneralPoint::getInstance()->mPointRefNum) {
+        return sGeneralPoint::getInstance()->mPointRefArray.elems[static_cast<unsigned int>((static_cast<unsigned int>(mCurIdx) <= 2047) ? mCurIdx : 0)];
+    } else {
+        return nullptr;
+    }
 }
 
-__attribute__((weak)) void cGeneralPointIterator::findCurrent() {
-    DDON_STUB("cGeneralPointIterator::findCurrent")
-    /* stub */
+void cGeneralPointIterator::findCurrent() {
+    s32 ref_num = sGeneralPoint::getInstance()->getGeneralPointNum();
+    s32 idx = mCurIdx;
+    const MtObject* p_ck_owner = mpOwner;
+    const MtDTI* p_ck_owner_dti = mpOwnerDTI;
+    s32 object_id = mObjectID;
+    for (; idx < ref_num; idx++) {
+        cGeneralPoint* p_cur = sGeneralPoint::getInstance()->getGeneralPoint(idx);
+        if (p_cur == nullptr) {
+            continue;
+        }
+        s32 category = p_cur->getCategory();
+        if (!mCategoryFlag.check(category)) {
+            s32 end_idx = sGeneralPoint::getInstance()->getCategoryEndIdx(category);
+            idx = end_idx;
+            continue;
+        }
+        if (!p_cur->isRefEnable()) {
+            continue;
+        }
+        if (object_id != 0 && p_cur->mObjectID != object_id) {
+            continue;
+        }
+        if (p_ck_owner != nullptr) {
+            if (p_ck_owner != p_cur->mpOwner) {
+                continue;
+            }
+        } else if (p_ck_owner_dti != nullptr) {
+            MtObject* p_owner = p_cur->mpOwner;
+            if (p_owner == nullptr || !p_owner->isKindOf(*p_ck_owner_dti)) {
+                continue;
+            }
+        }
+        break;
+    }
+    mCurIdx = idx;
 }
 
 const MtDTI& sGeneralPoint::getDTI() const {
@@ -49,13 +85,93 @@ void* sGeneralPoint::operator new(size_t sz, u32 align) {
 }
 
 sGeneralPoint::sGeneralPoint() {
-    DDON_STUB("sGeneralPoint::sGeneralPoint")
-    /* stub */
+    if (mpInstance == nullptr) {
+        mpInstance = this;
+    }
+    mPointRefNum = 0;
+    mPointRefStackIdx = 0;
+    mPointPtrNum = 0;
+    mPointPtrStackIdx = 0;
+    mPointPtrEraseReq = false;
+    for (u32 i = 0; i < 32; i++) {
+        mPointRefEnd[i] = -1;
+    }
+    for (u32 i = 0; i < 6144; i++) {
+        mPointPtrArray[i] = nullptr;
+    }
+    for (u32 i = 0; i < 2048; i++) {
+        mPointRefArray[i] = nullptr;
+    }
 }
 
 sGeneralPoint::~sGeneralPoint() {
-    DDON_STUB("sGeneralPoint::~sGeneralPoint")
-    /* stub */
+    if (this == (sGeneralPoint::mpInstance)) {
+        sGeneralPoint::mpInstance = nullptr;
+    }
+    if (mPointPtrStackIdx > 0) {
+        unsigned int v0_0 = ~(((~mPointPtrStackIdx) <= -6146) ? 0xFFFFE7FFu : static_cast<unsigned int>(~mPointPtrStackIdx));
+        for (unsigned int i0_1 = 0;;) {
+            if (mPointPtrArray.elems[(i0_1 <= 6143u) ? i0_1 : 0u] != nullptr) {
+                mPointPtrArray.elems[(i0_1 <= 6143u) ? i0_1 : 0u]->mpPtr = nullptr;
+            }
+            if (v0_0 != (i0_1 + 1u)) {
+                i0_1 = i0_1 + 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    mPointPtrNum = 0;
+    mPointPtrStackIdx = 0;
+    mPointPtrEraseReq = false;
+    if (mPointRefStackIdx > 0) {
+        unsigned int i3_3 = 0;
+        for (unsigned int v3_9 = ~(((~mPointRefStackIdx) <= -2050) ? 0xFFFFF7FFu : static_cast<unsigned int>(~mPointRefStackIdx));;) {
+            if (mPointRefArray.elems[(i3_3 <= 2047u) ? i3_3 : 0u] != nullptr) {
+                delete mPointRefArray.elems[(i3_3 <= 2047u) ? i3_3 : 0u];
+                mPointRefArray.elems[(i3_3 <= 2047u) ? i3_3 : 0u] = nullptr;
+            }
+            if (v3_9 != (i3_3 + 1u)) {
+                i3_3 = i3_3 + 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    mPointRefNum = 0;
+    mPointRefStackIdx = 0;
+    mPointRefEnd.elems[30] = -1;
+    mPointRefEnd.elems[31] = -1;
+    mPointRefEnd.elems[28] = -1;
+    mPointRefEnd.elems[29] = -1;
+    mPointRefEnd.elems[26] = -1;
+    mPointRefEnd.elems[27] = -1;
+    mPointRefEnd.elems[24] = -1;
+    mPointRefEnd.elems[25] = -1;
+    mPointRefEnd.elems[22] = -1;
+    mPointRefEnd.elems[23] = -1;
+    mPointRefEnd.elems[20] = -1;
+    mPointRefEnd.elems[21] = -1;
+    mPointRefEnd.elems[18] = -1;
+    mPointRefEnd.elems[19] = -1;
+    mPointRefEnd.elems[16] = -1;
+    mPointRefEnd.elems[17] = -1;
+    mPointRefEnd.elems[14] = -1;
+    mPointRefEnd.elems[15] = -1;
+    mPointRefEnd.elems[12] = -1;
+    mPointRefEnd.elems[13] = -1;
+    mPointRefEnd.elems[10] = -1;
+    mPointRefEnd.elems[11] = -1;
+    mPointRefEnd.elems[8] = -1;
+    mPointRefEnd.elems[9] = -1;
+    mPointRefEnd.elems[6] = -1;
+    mPointRefEnd.elems[7] = -1;
+    mPointRefEnd.elems[4] = -1;
+    mPointRefEnd.elems[5] = -1;
+    mPointRefEnd.elems[2] = -1;
+    mPointRefEnd.elems[3] = -1;
+    mPointRefEnd.elems[0] = -1;
+    mPointRefEnd.elems[1] = -1;
 }
 
 __attribute__((weak)) void sGeneralPoint::move() {
@@ -63,7 +179,7 @@ __attribute__((weak)) void sGeneralPoint::move() {
     /* stub */
 }
 
-__attribute__((weak)) void sGeneralPoint::reset() {
+void sGeneralPoint::reset() {
 }
 
 __attribute__((weak)) void sGeneralPoint::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
@@ -82,10 +198,11 @@ __attribute__((weak)) void sGeneralPoint::updateGeneralPointStack() {
 }
 
 int sGeneralPoint::sortDataFunc(const void* a, const void* b) {
-    // Approximate from the ELF
-    if ((*reinterpret_cast<const unsigned long*>(reinterpret_cast<const char*>(a) + 0)) != 0) {
-        if ((*reinterpret_cast<const unsigned long*>(reinterpret_cast<const char*>(b) + 0)) != 0) {
-            return static_cast<int>((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*reinterpret_cast<const unsigned long*>(reinterpret_cast<const char*>(a) + 0)) + 76)) - (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*reinterpret_cast<const unsigned long*>(reinterpret_cast<const char*>(b) + 0)) + 76)));
+    const cGeneralPoint* p_a = reinterpret_cast<const cGeneralPoint*>(*reinterpret_cast<const unsigned long*>(reinterpret_cast<const char*>(a) + 0));
+    if (p_a != nullptr) {
+        const cGeneralPoint* p_b = reinterpret_cast<const cGeneralPoint*>(*reinterpret_cast<const unsigned long*>(reinterpret_cast<const char*>(b) + 0));
+        if (p_b != nullptr) {
+            return p_a->mCategory - p_b->mCategory;
         } else {
             return -1;
         }
@@ -95,7 +212,6 @@ int sGeneralPoint::sortDataFunc(const void* a, const void* b) {
 }
 
 cGeneralPoint* sGeneralPoint::createPoint(const MtDTI& dti) {
-    // Approximate from the ELF
     int32_t t0 = sceAtomicAdd32Relaxed(&mPointRefStackIdx, 1);
     if (t0 <= 2047) {
         MtObject* t1 = dti.newInstance();
@@ -118,7 +234,6 @@ void sGeneralPoint::releasePoint(cGeneralPoint* pGeneral) {
 }
 
 void sGeneralPoint::addPtr(cGeneralPointPtr* pPtr) {
-    // Approximate from the ELF
     s32 ptr_idx = sceAtomicAdd32Relaxed(&mPointPtrStackIdx, 1);
     if (ptr_idx <= 6143) {
         mPointPtrArray.elems[(static_cast<unsigned int>(ptr_idx) <= 6143) ? static_cast<unsigned int>(ptr_idx) : 0u] = pPtr;
@@ -127,9 +242,8 @@ void sGeneralPoint::addPtr(cGeneralPointPtr* pPtr) {
 }
 
 void sGeneralPoint::erasePtr(cGeneralPointPtr* pPtr) {
-    // Approximate from the ELF
-    if (static_cast<int>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pPtr) + 8)) > -1) {
-        mPointPtrArray.elems[((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pPtr) + 8)) <= 6143u) ? (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pPtr) + 8)) : 0u] = nullptr;
+    if (pPtr->mRefIdx > -1) {
+        mPointPtrArray.elems[static_cast<unsigned int>((static_cast<unsigned int>(pPtr->mRefIdx) <= 6143) ? pPtr->mRefIdx : 0)] = nullptr;
         mPointPtrEraseReq = true;
     }
 }
@@ -140,8 +254,7 @@ sGeneralPoint::MyDTI sGeneralPoint::DTI("sGeneralPoint", &::cSystem::DTI, 0x100B
 
 sGeneralPoint* sGeneralPoint::mpInstance;
 
-__attribute__((weak)) MtObject* sGeneralPoint::MyDTI::newInstance() const {
-    DDON_STUB("sGeneralPoint::MyDTI::newInstance")
-    return nullptr;
+MtObject* sGeneralPoint::MyDTI::newInstance() const {
+    return new (16u) sGeneralPoint;
 }
 

@@ -37,14 +37,13 @@ cGUIFontFilterTextureBlend::~cGUIFontFilterTextureBlend() {
     mpTexture = nullptr;
 }
 
-__attribute__((weak)) void cGUIFontFilter::usage() {
+void cGUIFontFilter::usage() {
 }
 
 cGUIFontFilter::~cGUIFontFilter() {
 }
 
 void cGUIFontFilter::calcBufferSize(nGUI::MTAG::DRAW& dw) {
-    // Approximate from the ELF
     u32 t0 = dw.totalCharNum;
     u32 t1 = getDrawCharCount();
     dw.totalVertexNum = (t0 * t1) * 4u;
@@ -55,21 +54,36 @@ bool cGUIFontFilter::isValid() const {
     return true;
 }
 
-__attribute__((weak)) void cGUIFontFilter::updateDrawMTagDraw(nGUI::MessageDrawState& state, nGUI::MTAG* pMTag) {
-    DDON_STUB("cGUIFontFilter::updateDrawMTagDraw")
-    /* stub */
+void cGUIFontFilter::updateDrawMTagDraw(nGUI::MessageDrawState& state, nGUI::MTAG* pMTag) {
+    nGUI::MTAG::DRAW& dw = pMTag->draw;
+    u16* pIndex = state.pIndex + dw.indexPos;
+    u32 vertexPos = dw.vertexPos;
+    u32 charNum = dw.charNum * getDrawCharCount();
+    for (u32 i = 0; i < charNum; i++, vertexPos += 4) {
+        *pIndex++ = vertexPos;
+        if (i != 0) {
+            *pIndex++ = vertexPos;
+        }
+        *pIndex++ = vertexPos + 1;
+        *pIndex++ = vertexPos + 2;
+        *pIndex++ = vertexPos + 3;
+        if (i + 1 < charNum) {
+            *pIndex++ = vertexPos + 3;
+        }
+    }
+    dw.indexNum = charNum * 6 - 2;
 }
 
-__attribute__((weak)) void cGUIFontFilter::updateDrawMTagLine(nGUI::MessageDrawState& state, nGUI::MTAG* pMTag) {
+void cGUIFontFilter::updateDrawMTagLine(nGUI::MessageDrawState& state, nGUI::MTAG* pMTag) {
 }
 
-__attribute__((weak)) void cGUIFontFilter::beginDraw(nGUI::Draw& drawObj) {
+void cGUIFontFilter::beginDraw(nGUI::Draw& drawObj) {
 }
 
-__attribute__((weak)) void cGUIFontFilter::endDraw(nGUI::Draw& drawObj) {
+void cGUIFontFilter::endDraw(nGUI::Draw& drawObj) {
 }
 
-__attribute__((weak)) void cGUIFontFilter::executeDrawLine(nGUI::Draw& drawObj, nGUI::MTAG* pDrawMTag) {
+void cGUIFontFilter::executeDrawLine(nGUI::Draw& drawObj, nGUI::MTAG* pDrawMTag) {
 }
 
 bool cGUIFontFilter::isDrawFont() const {
@@ -84,15 +98,11 @@ u32 cGUIFontFilter::getDrawCharCount() const {
     return 1;
 }
 
-inline cGUIFontFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cGUIFontFilter::MyDTI cGUIFontFilter::DTI("cGUIFontFilter", &::MtObject::DTI, 16ul, 0u, 1u);
-
 MtObject* cGUIFontFilter::MyDTI::newInstance() const {
     return nullptr;
 }
 
-__attribute__((weak)) void cGUIFontFilterBorder::usage() {
+void cGUIFontFilterBorder::usage() {
 }
 
 const MtDTI& cGUIFontFilterBorder::getDTI() const {
@@ -124,7 +134,6 @@ __attribute__((weak)) void cGUIFontFilterBorder::updateDrawMTagChar(nGUI::Messag
 static auto ddon_emit_0x01bd6d00 __attribute__((used)) = &cGUIFontFilterBorder::getType;
 
 s32 cGUIFontFilterBorder::getDistance() const {
-    // Approximate from the ELF
     return static_cast<int>((*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this) + 16)) * 0x10000u) >> 20;
 }
 
@@ -134,9 +143,29 @@ MtColor cGUIFontFilterBorder::getColor() const {
     return result;
 }
 
-__attribute__((weak)) u32 cGUIFontFilterBorder::getDrawCharCount() const {
-    DDON_STUB("cGUIFontFilterBorder::getDrawCharCount")
-    return {};
+u32 cGUIFontFilterBorder::getDrawCharCount() const {
+    switch (mType) {
+        case 0:
+        {
+            return 4;
+        }
+        case 1:
+        {
+            return 4;
+        }
+        case 2:
+        {
+            return 8;
+        }
+        case 3:
+        {
+            return 8;
+        }
+        default:
+        {
+            return 0;
+        }
+    }
 }
 
 void cGUIFontFilterBorder::setType(cGUIFontFilterBorder::TYPE type) {
@@ -151,16 +180,12 @@ void cGUIFontFilterBorder::setColor(const MtColor& v) {
     mColor.rgba = v.rgba;
 }
 
-inline cGUIFontFilterBorder::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cGUIFontFilterBorder::MyDTI cGUIFontFilterBorder::DTI("cGUIFontFilterBorder", &::cGUIFontFilter::DTI, 24ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cGUIFontFilterBorder::MyDTI::newInstance() const {
+MtObject* cGUIFontFilterBorder::MyDTI::newInstance() const {
     // workaround
     return new (cGUIFontFilterBorder::operator new(sizeof(cGUIFontFilterBorder), 16u)) cGUIFontFilterBorder;
 }
 
-__attribute__((weak)) void cGUIFontFilterGradationOverlay::usage() {
+void cGUIFontFilterGradationOverlay::usage() {
 }
 
 const MtDTI& cGUIFontFilterGradationOverlay::getDTI() const {
@@ -183,29 +208,55 @@ bool cGUIFontFilterGradationOverlay::isValid() const {
     return mpTexture != nullptr;
 }
 
-__attribute__((weak)) void cGUIFontFilterGradationOverlay::updateDrawMTagChar(nGUI::MessageDrawState& state, nGUI::MTAG* pMTag) {
-    DDON_STUB("cGUIFontFilterGradationOverlay::updateDrawMTagChar")
-    /* stub */
+void cGUIFontFilterGradationOverlay::updateDrawMTagChar(nGUI::MessageDrawState& state, nGUI::MTAG* pMTag) {
+    nGUI::MTAG::CHAR& ch = pMTag->ch;
+    if (ch.pt == nullptr) {
+        return;
+    }
+    rGUIFont::CHAR* pChar = static_cast<rGUIFont::CHAR*>(ch.pt);
+    nDraw::Texture* pTexture = state.pFont->getTexture(pChar->textureIndex);
+    nGUI::MTAG* pDrawMTag = state.searchDrawMTag(state.pDrawSearchTopMTag, pTexture);
+    if (pDrawMTag == nullptr) {
+        return;
+    }
+    MtColor col = (pMTag->type == nGUI::MTAG::TYPE_ICON) ? state.iconColor : state.color;
+    f32 axis = state.is3D ? -1.0f : 1.0f;
+    nGUI::MTAG::DRAW& dw = pDrawMTag->draw;
+    nGUI::VERTEX* pVertex = state.pVertex + dw.vertexPos + dw.vertexNum;
+    u32 zbias = state.zbiasOffset;
+    writeCharVertices(pVertex, ch.x, ch.y * axis, ch.x + ch.width, (ch.y + pMTag->height) * axis, zbias, col, *pChar);
+    dw.charNum++;
+    dw.vertexNum = dw.charNum * 4;
 }
 
-__attribute__((weak)) void cGUIFontFilterGradationOverlay::updateDrawMTagLine(nGUI::MessageDrawState& state, nGUI::MTAG* pMTag) {
-    DDON_STUB("cGUIFontFilterGradationOverlay::updateDrawMTagLine")
-    /* stub */
+void cGUIFontFilterGradationOverlay::updateDrawMTagLine(nGUI::MessageDrawState& state, nGUI::MTAG* pMTag) {
+    nGUI::MTAG* pMTagLine = pMTag->ffLine.pLine;
+    nGUI::MTAG::FFLINE& ffLine = pMTag->ffLine;
+    f32 lineHeight = pMTagLine->height < 1.1920929e-07f ? 1.0f : 1.0f / pMTagLine->height;
+    f32 axis = state.is3D ? -1.0f : 1.0f;
+    ffLine.param[0] = 0.0f;
+    ffLine.param[1] = 0.0f;
+    ffLine.param[2] = axis * pMTagLine->line.y;
+    ffLine.param[3] = lineHeight * axis;
 }
 
-__attribute__((weak)) void cGUIFontFilterGradationOverlay::beginDraw(nGUI::Draw& drawObj) {
-    DDON_STUB("cGUIFontFilterGradationOverlay::beginDraw")
-    /* stub */
+void cGUIFontFilterGradationOverlay::beginDraw(nGUI::Draw& drawObj) {
+    cDraw* pDraw = drawObj.getDraw();
+    drawObj.setTechnique(2);
+    pDraw->setTexture(0x996fe3c2u, mpTexture->getHandle());
 }
 
-__attribute__((weak)) void cGUIFontFilterGradationOverlay::endDraw(nGUI::Draw& drawObj) {
-    DDON_STUB("cGUIFontFilterGradationOverlay::endDraw")
-    /* stub */
+void cGUIFontFilterGradationOverlay::endDraw(nGUI::Draw& drawObj) {
+    drawObj.setTechnique(1);
 }
 
-__attribute__((weak)) void cGUIFontFilterGradationOverlay::executeDrawLine(nGUI::Draw& drawObj, nGUI::MTAG* pDrawMTag) {
-    DDON_STUB("cGUIFontFilterGradationOverlay::executeDrawLine")
-    /* stub */
+void cGUIFontFilterGradationOverlay::executeDrawLine(nGUI::Draw& drawObj, nGUI::MTAG* pDrawMTag) {
+    cDraw* pDraw = drawObj.getDraw();
+    nDraw::ConstantTable* pct = pDraw->beginConstantBuffer(0x2d7u, false);
+    if (pct != nullptr) {
+        pct->setVectorF(0xc00u, pDrawMTag->ffLine.param);
+        pDraw->endConstantBuffer(0x2d7u);
+    }
 }
 
 bool cGUIFontFilterGradationOverlay::isDrawFont() const {
@@ -233,15 +284,48 @@ void cGUIFontFilterGradationOverlay::setTexture(rTexture* pTexture) {
     pTexture->addRef();
 }
 
-inline cGUIFontFilterGradationOverlay::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cGUIFontFilterGradationOverlay::MyDTI cGUIFontFilterGradationOverlay::DTI("cGUIFontFilterGradationOverlay", &::cGUIFontFilter::DTI, 24ul, 0u, 0u);
-
 MtObject* cGUIFontFilterGradationOverlay::MyDTI::newInstance() const {
     return new (16u) cGUIFontFilterGradationOverlay;
 }
 
-__attribute__((weak)) void cGUIFontFilterShadow::usage() {
+const MtDTI& cGUIFontFilterShading::getDTI() const {
+    return cGUIFontFilterShading::DTI;
+}
+
+cGUIFontFilterShading::~cGUIFontFilterShading() {
+}
+
+MtUI* cGUIFontFilterShading::createUI(MtProperty& prop) {
+    return nullptr;
+}
+
+void cGUIFontFilterShading::createProperty(MtPropertyList& s) {
+    createParamProperty(s);
+}
+
+void cGUIFontFilterShading::createParamProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_COLOR, "Color", reinterpret_cast<MT_MFUNC>(&::cGUIFontFilterShading::getColor), reinterpret_cast<MT_MFUNC>(&::cGUIFontFilterShading::setColor), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+}
+
+void cGUIFontFilterShading::updateDrawMTagChar(nGUI::MessageDrawState& state, nGUI::MTAG* pMTag) {
+}
+
+MtColor cGUIFontFilterShading::getColor() const {
+    MtColor result;
+    result.rgba = mColor.rgba;
+    return result;
+}
+
+void cGUIFontFilterShading::setColor(const MtColor& v) {
+    mColor.rgba = v.rgba;
+}
+
+__attribute__((weak)) MtObject* cGUIFontFilterShading::MyDTI::newInstance() const {
+    DDON_STUB("cGUIFontFilterShading::MyDTI::newInstance")
+    return nullptr;
+}
+
+void cGUIFontFilterShadow::usage() {
 }
 
 const MtDTI& cGUIFontFilterShadow::getDTI() const {
@@ -265,9 +349,33 @@ void cGUIFontFilterShadow::createParamProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_COLOR, "Color", reinterpret_cast<MT_MFUNC>(&::cGUIFontFilterShadow::getColor), reinterpret_cast<MT_MFUNC>(&::cGUIFontFilterShadow::setColor), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
 }
 
-__attribute__((weak)) void cGUIFontFilterShadow::updateDrawMTagChar(nGUI::MessageDrawState& state, nGUI::MTAG* pMTag) {
-    DDON_STUB("cGUIFontFilterShadow::updateDrawMTagChar")
-    /* stub */
+void cGUIFontFilterShadow::updateDrawMTagChar(nGUI::MessageDrawState& state, nGUI::MTAG* pMTag) {
+    nGUI::MTAG::CHAR& ch = pMTag->ch;
+    if (ch.pt == nullptr) {
+        return;
+    }
+    rGUIFont::CHAR* pChar = static_cast<rGUIFont::CHAR*>(ch.pt);
+    nDraw::Texture* pTexture = state.pFont->getTexture(pChar->textureIndex);
+    nGUI::MTAG* pDrawMTag = state.searchDrawMTag(state.pDrawSearchTopMTag, pTexture);
+    if (pDrawMTag == nullptr) {
+        return;
+    }
+    MtColor baseColor = (pMTag->type == nGUI::MTAG::TYPE_ICON) ? state.iconColor : state.color;
+    MtColor col(mColor.r, mColor.g, mColor.b, mColor.a * baseColor.a / 255);
+    f32 axis = state.is3D ? -1.0f : 1.0f;
+    f32 ratioW = 1.0f;
+    f32 ratioH = 1.0f;
+    if (state.fontWidth > 0.0f) {
+        ratioW = ratioH = state.fontWidth / state.pFont->getFontSize();
+    }
+    f32 x = mPosition.x * ratioW;
+    f32 y = mPosition.y * ratioH;
+    nGUI::MTAG::DRAW& dw = pDrawMTag->draw;
+    nGUI::VERTEX* pVertex = state.pVertex + dw.vertexPos + dw.vertexNum;
+    u32 zbias = state.zbiasOffset;
+    writeCharVertices(pVertex, ch.x + x, (ch.y + y) * axis, ch.x + ch.width + x, (ch.y + pMTag->height + y) * axis, zbias, col, *pChar);
+    dw.charNum++;
+    dw.vertexNum = dw.charNum * 4;
 }
 
 static auto ddon_emit_0x01bd6bd0 __attribute__((used)) = &cGUIFontFilterShadow::getDistance;
@@ -280,14 +388,14 @@ MtColor cGUIFontFilterShadow::getColor() const {
     return result;
 }
 
-__attribute__((weak)) void cGUIFontFilterShadow::setDistance(u32 v) {
+void cGUIFontFilterShadow::setDistance(u32 v) {
     mDistance = v;
     // workaround
     mPosition.x = static_cast<f32>(mDistance) * MtMath::cosI(static_cast<s32>(static_cast<f32>(mRotation) * (4096.0f / 360.0f)));
     mPosition.y = static_cast<f32>(mDistance) * MtMath::sinI(static_cast<s32>(static_cast<f32>(mRotation) * (4096.0f / 360.0f)));
 }
 
-__attribute__((weak)) void cGUIFontFilterShadow::setRotation(u32 v) {
+void cGUIFontFilterShadow::setRotation(u32 v) {
     mRotation = v;
     calcPosition();
 }
@@ -296,16 +404,12 @@ void cGUIFontFilterShadow::setColor(const MtColor& v) {
     mColor.rgba = v.rgba;
 }
 
-inline cGUIFontFilterShadow::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cGUIFontFilterShadow::MyDTI cGUIFontFilterShadow::DTI("cGUIFontFilterShadow", &::cGUIFontFilter::DTI, 32ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cGUIFontFilterShadow::MyDTI::newInstance() const {
+MtObject* cGUIFontFilterShadow::MyDTI::newInstance() const {
     // workaround
     return new (cGUIFontFilterShadow::operator new(sizeof(cGUIFontFilterShadow), 16u)) cGUIFontFilterShadow;
 }
 
-__attribute__((weak)) void cGUIFontFilterTextureBlend::usage() {
+void cGUIFontFilterTextureBlend::usage() {
 }
 
 const MtDTI& cGUIFontFilterTextureBlend::getDTI() const {
@@ -329,29 +433,77 @@ bool cGUIFontFilterTextureBlend::isValid() const {
     return mpTexture != nullptr;
 }
 
-__attribute__((weak)) void cGUIFontFilterTextureBlend::updateDrawMTagChar(nGUI::MessageDrawState& state, nGUI::MTAG* pMTag) {
-    DDON_STUB("cGUIFontFilterTextureBlend::updateDrawMTagChar")
-    /* stub */
+void cGUIFontFilterTextureBlend::updateDrawMTagChar(nGUI::MessageDrawState& state, nGUI::MTAG* pMTag) {
+    nGUI::MTAG::CHAR& ch = pMTag->ch;
+    if (ch.pt == nullptr) {
+        return;
+    }
+    rGUIFont::CHAR* pChar = static_cast<rGUIFont::CHAR*>(ch.pt);
+    nDraw::Texture* pTexture = state.pFont->getTexture(pChar->textureIndex);
+    nGUI::MTAG* pDrawMTag = state.searchDrawMTag(state.pDrawSearchTopMTag, pTexture);
+    if (pDrawMTag == nullptr) {
+        return;
+    }
+    MtColor col = (pMTag->type == nGUI::MTAG::TYPE_ICON) ? state.iconColor : state.color;
+    f32 axis = state.is3D ? -1.0f : 1.0f;
+    nGUI::MTAG::DRAW& dw = pDrawMTag->draw;
+    nGUI::VERTEX* pVertex = state.pVertex + dw.vertexPos + dw.vertexNum;
+    u32 zbias = state.zbiasOffset;
+    writeCharVertices(pVertex, ch.x, ch.y * axis, ch.x + ch.width, (ch.y + pMTag->height) * axis, zbias, col, *pChar);
+    dw.charNum++;
+    dw.vertexNum = dw.charNum * 4;
 }
 
-__attribute__((weak)) void cGUIFontFilterTextureBlend::updateDrawMTagLine(nGUI::MessageDrawState& state, nGUI::MTAG* pMTag) {
-    DDON_STUB("cGUIFontFilterTextureBlend::updateDrawMTagLine")
-    /* stub */
+void cGUIFontFilterTextureBlend::updateDrawMTagLine(nGUI::MessageDrawState& state, nGUI::MTAG* pMTag) {
+    nGUI::MTAG* pMTagLine = pMTag->ffLine.pLine;
+    nGUI::MTAG::FFLINE& ffLine = pMTag->ffLine;
+    f32 axis = state.is3D ? -1.0f : 1.0f;
+    switch (mType) {
+        case TYPE_LINE:
+            ffLine.param[0] = 0.0f;
+            ffLine.param[1] = axis * pMTagLine->height;
+            break;
+        case TYPE_TEXTURE:
+            ffLine.param[0] = 1.0f;
+            ffLine.param[1] = 1.0f;
+            ffLine.param[2] = mpTexture->getInvWidth();
+            ffLine.param[3] = axis * mpTexture->getInvHeight();
+            break;
+    }
 }
 
-__attribute__((weak)) void cGUIFontFilterTextureBlend::beginDraw(nGUI::Draw& drawObj) {
-    DDON_STUB("cGUIFontFilterTextureBlend::beginDraw")
-    /* stub */
+void cGUIFontFilterTextureBlend::beginDraw(nGUI::Draw& drawObj) {
+    cDraw* pDraw = drawObj.getDraw();
+    drawObj.setTechnique(2);
+    pDraw->setTexture(0x996fe3c2u, mpTexture->getHandle());
 }
 
-__attribute__((weak)) void cGUIFontFilterTextureBlend::endDraw(nGUI::Draw& drawObj) {
-    DDON_STUB("cGUIFontFilterTextureBlend::endDraw")
-    /* stub */
+void cGUIFontFilterTextureBlend::endDraw(nGUI::Draw& drawObj) {
+    drawObj.setTechnique(1);
 }
 
-__attribute__((weak)) void cGUIFontFilterTextureBlend::executeDrawLine(nGUI::Draw& drawObj, nGUI::MTAG* pDrawMTag) {
-    DDON_STUB("cGUIFontFilterTextureBlend::executeDrawLine")
-    /* stub */
+void cGUIFontFilterTextureBlend::executeDrawLine(nGUI::Draw& drawObj, nGUI::MTAG* pDrawMTag) {
+    cDraw* pDraw = drawObj.getDraw();
+    nDraw::ConstantTable* pct = pDraw->beginConstantBuffer(0x2d7u, false);
+    if (pct != nullptr) {
+        switch (mType) {
+            case TYPE_LINE: {
+                f32 param[4] = {
+                    2.0f,
+                    2.0f,
+                    mpTexture->getInvWidth(),
+                    drawObj.is3D() ? -mpTexture->getInvHeight() : mpTexture->getInvHeight(),
+                };
+                pct->setVectorF(0xc00u, param);
+                pct->setVectorF(0x4c00u, pDrawMTag->ffLine.param);
+                break;
+            }
+            case TYPE_TEXTURE:
+                pct->setVectorF(0xc00u, pDrawMTag->ffLine.param);
+                break;
+        }
+        pDraw->endConstantBuffer(0x2d7u);
+    }
 }
 
 bool cGUIFontFilterTextureBlend::isDrawFont() const {
@@ -385,13 +537,33 @@ void cGUIFontFilterTextureBlend::setTexture(rTexture* pTexture) {
     pTexture->addRef();
 }
 
-inline cGUIFontFilterTextureBlend::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cGUIFontFilterTextureBlend::MyDTI cGUIFontFilterTextureBlend::DTI("cGUIFontFilterTextureBlend", &::cGUIFontFilter::DTI, 32ul, 0u, 0u);
-
 MtObject* cGUIFontFilterTextureBlend::MyDTI::newInstance() const {
     return new (16u) cGUIFontFilterTextureBlend;
 }
+
+inline cGUIFontFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cGUIFontFilter::MyDTI cGUIFontFilter::DTI("cGUIFontFilter", &::MtObject::DTI, 16ul, 0u, 1u);
+
+inline cGUIFontFilterShadow::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cGUIFontFilterShadow::MyDTI cGUIFontFilterShadow::DTI("cGUIFontFilterShadow", &::cGUIFontFilter::DTI, 32ul, 0u, 0u);
+
+inline cGUIFontFilterBorder::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cGUIFontFilterBorder::MyDTI cGUIFontFilterBorder::DTI("cGUIFontFilterBorder", &::cGUIFontFilter::DTI, 24ul, 0u, 0u);
+
+inline cGUIFontFilterShading::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cGUIFontFilterShading::MyDTI cGUIFontFilterShading::DTI("cGUIFontFilterShading", &::cGUIFontFilter::DTI, 24ul, 0u, 0u);
+
+inline cGUIFontFilterGradationOverlay::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cGUIFontFilterGradationOverlay::MyDTI cGUIFontFilterGradationOverlay::DTI("cGUIFontFilterGradationOverlay", &::cGUIFontFilter::DTI, 24ul, 0u, 0u);
+
+inline cGUIFontFilterTextureBlend::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cGUIFontFilterTextureBlend::MyDTI cGUIFontFilterTextureBlend::DTI("cGUIFontFilterTextureBlend", &::cGUIFontFilter::DTI, 32ul, 0u, 0u);
 
 inline cGUIFontFilterBorder::cGUIFontFilterBorder() {
     mType = TYPE_0;

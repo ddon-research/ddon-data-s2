@@ -26,9 +26,17 @@ void* nNetwork::SessionDatabase::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nNetwork::SessionDatabase::DTI)->memAlloc(sz, align, ::nNetwork::SessionDatabase::DTI.mID);
 }
 
-__attribute__((noinline)) nNetwork::SessionDatabase::~SessionDatabase() {
-    DDON_STUB("nNetwork::SessionDatabase::~SessionDatabase")
-    /* stub */
+nNetwork::SessionDatabase::SessionDatabase() {
+    MtNetSession::clearSearchResultList(&mSearchResultList);
+    mSearchResultListPtr.init(mSearchResultList);
+    memset(&mSessionInfo, 0, sizeof(mSessionInfo));
+    mSessionInfoPtr.init(mSessionInfo);
+    deleteMemberDataAll();
+    memset(&mSendBroadcast, 0, sizeof(mSendBroadcast));
+    memset(&mRecvBroadcast, 0, sizeof(mRecvBroadcast));
+}
+
+nNetwork::SessionDatabase::~SessionDatabase() {
 }
 
 MtUI* nNetwork::SessionDatabase::createUI(MtProperty& prop) {
@@ -54,13 +62,16 @@ bool nNetwork::SessionDatabase::isValid(s32 member_index) const {
     }
 }
 
-__attribute__((weak)) s32 nNetwork::SessionDatabase::findRoute(const MtNetUniqueId& uniq_id) const {
-    DDON_STUB("nNetwork::SessionDatabase::findRoute")
-    return {};
+s32 nNetwork::SessionDatabase::findRoute(const MtNetUniqueId& uniq_id) const {
+    for (s32 route_index = 0; route_index <= 15; route_index += 1) {
+        if (mRouteList[route_index].mUniqueId.::MtNetUniqueId::operator==(uniq_id)) {
+            return route_index;
+        }
+    }
+    return -1;
 }
 
 s32 nNetwork::SessionDatabase::findRoute(u32 key) const {
-    // Approximate from the ELF
     for (s32 route_index = 0; route_index <= 15; route_index += 1) {
         if (mRouteList[route_index].mRouteKey == key) {
             return route_index;
@@ -70,7 +81,6 @@ s32 nNetwork::SessionDatabase::findRoute(u32 key) const {
 }
 
 s32 nNetwork::SessionDatabase::findDirect(s32 peer_id) const {
-    // Approximate from the ELF
     for (s32 route_index = 0; route_index <= 15; route_index += 1) {
         if (mRouteList[route_index].mPeerId == peer_id) {
             return route_index;
@@ -79,14 +89,61 @@ s32 nNetwork::SessionDatabase::findDirect(s32 peer_id) const {
     return -1;
 }
 
-__attribute__((weak)) void nNetwork::SessionDatabase::setSelfData(s32 member_index, MtNetSession::Member* member) {
-    DDON_STUB("nNetwork::SessionDatabase::setSelfData")
-    /* stub */
+void nNetwork::SessionDatabase::setSelfData(s32 member_index, MtNetSession::Member* member) {
+    MtNetSession::copyMember(&mMemberList[member_index].mInfo, member);
+    if (member->mIsHost) {
+        mHostIndex = member_index;
+    }
+    mMemberList[member_index].setSelf(true);
+    mMemberList[member_index].mId = mSelfKey;
+    mMemberList[member_index].mJoinTime = MtNetTime::getInstance()->getTotalTime();
+    mMemberList[member_index].mTag = 1;
+    mMemberList[member_index].setConfig(mConfig);
+    mSelfIndex = member_index;
+    mSessionInfo.mSlotNum.mTotalUse++;
+    if (member->mIsPrivate) {
+        mSessionInfo.mSlotNum.mPrivateUse++;
+    } else {
+        mSessionInfo.mSlotNum.mPublicUse++;
+    }
 }
 
-__attribute__((weak)) void nNetwork::SessionDatabase::setMemberData(s32 member_index, MtNetSession::Member* member) {
-    DDON_STUB("nNetwork::SessionDatabase::setMemberData")
-    /* stub */
+void nNetwork::SessionDatabase::setMemberData(s32 member_index, MtNetSession::Member* member) {
+    s32 route_index = -1;
+    for (s32 temp_index = 0; temp_index < 16; temp_index++) {
+        const nNetwork::Route& route = mRouteList[temp_index];
+        if (route.mUniqueId == member->mUniqueId) {
+            if (route.mMemberIndex < 0) {
+                route_index = temp_index;
+                break;
+            }
+        }
+    }
+    if (route_index < 0) {
+        return;
+    }
+    if (isValid(member_index)) {
+        return;
+    }
+    if (mRouteList[route_index].mMemberIndex >= 0) {
+        return;
+    }
+    mRouteList[route_index].mMemberIndex = member_index;
+    MtNetSession::copyMember(&mMemberList[member_index].mInfo, member);
+    if (member->mIsHost) {
+        mHostIndex = member_index;
+    }
+    mMemberList[member_index].mRouteIndex = route_index;
+    mMemberList[member_index].setSelf(false);
+    mMemberList[member_index].mId = mRouteList[route_index].mRouteKey;
+    mMemberList[member_index].mJoinTime = MtNetTime::getInstance()->getTotalTime();
+    mMemberList[member_index].setConfig(mRouteList[route_index].mInitConfig);
+    mSessionInfo.mSlotNum.mTotalUse++;
+    if (member->mIsPrivate) {
+        mSessionInfo.mSlotNum.mPrivateUse++;
+    } else {
+        mSessionInfo.mSlotNum.mPublicUse++;
+    }
 }
 
 void nNetwork::SessionDatabase::deleteMemberData(s32 member_index, MtNetSession::Member* member) {
@@ -100,7 +157,6 @@ void nNetwork::SessionDatabase::deleteMemberData(s32 member_index, MtNetSession:
 }
 
 void nNetwork::SessionDatabase::deleteMemberDataAll() {
-    // Approximate from the ELF
     mMemberList[0].clear();
     mMemberList[1].clear();
     mMemberList[2].clear();
@@ -199,18 +255,25 @@ void nNetwork::SessionDatabase::changeHostIndex(s32 member_index, MtNetSession::
     mHostIndex = member_index;
 }
 
-__attribute__((weak)) void nNetwork::SessionDatabase::setSearchResult(MtNetSession::SearchResultList* result) {
-    DDON_STUB("nNetwork::SessionDatabase::setSearchResult")
-    /* stub */
+void nNetwork::SessionDatabase::setSearchResult(MtNetSession::SearchResultList* result) {
+    if (result == nullptr) {
+        mSearchResultList.mNum = 0;
+        return;
+    }
+    mSearchResultList.mNum = result->mNum;
+    for (s32 i = 0; i < result->mNum; i++) {
+        mSearchResultList.mResult[i].mSessionInfo = result->mResult[i].mSessionInfo;
+        memcpy(mSearchResultList.mResult[i].mName, result->mResult[i].mName, sizeof(mSearchResultList.mResult[i].mName));
+        mSearchResultList.mResult[i].mUniqueId = result->mResult[i].mUniqueId;
+        setPing(i, nullptr);
+    }
 }
 
 void nNetwork::SessionDatabase::setBinary(s32 session_index, MtNetSessionInfo::Binary* binary) {
-    // Approximate from the ELF
     mSearchResultListPtr.mResult[static_cast<unsigned int>(session_index)].setBinary(binary);
 }
 
 void nNetwork::SessionDatabase::setPing(s32 session_index, MtNetSession::Ping* ping) {
-    // Approximate from the ELF
     if (ping != nullptr) {
         mSearchResultListPtr.mResult[static_cast<unsigned int>(session_index)].mPing.mRtt = ping->mRtt;
     } else {
@@ -218,14 +281,70 @@ void nNetwork::SessionDatabase::setPing(s32 session_index, MtNetSession::Ping* p
     }
 }
 
-__attribute__((weak)) void nNetwork::SessionDatabase::updateSessionInfo(MtNetSession* ps, bool update_binary, bool update_slot) {
-    DDON_STUB("nNetwork::SessionDatabase::updateSessionInfo")
-    /* stub */
+void nNetwork::SessionDatabase::updateSessionInfo(MtNetSession* ps, bool update_binary, bool update_slot) {
+    MtNetSessionInfo info = mSessionInfo;
+    ps->getInfo(&mSessionInfo);
+    if (!update_slot) {
+        mSessionInfo.mSlotNum.mTotalUse = info.mSlotNum.mTotalUse;
+        mSessionInfo.mSlotNum.mPublicUse = info.mSlotNum.mPublicUse;
+        mSessionInfo.mSlotNum.mPrivateUse = info.mSlotNum.mPrivateUse;
+    }
+    if (!update_binary) {
+        mSessionInfo.mBinary = info.mBinary;
+    }
 }
 
-__attribute__((weak)) void nNetwork::SessionDatabase::updateBroadcast(u32 delta) {
-    DDON_STUB("nNetwork::SessionDatabase::updateBroadcast")
-    /* stub */
+void nNetwork::SessionDatabase::updateBroadcast(u32 delta) {
+    mSendBroadcast.mWait = static_cast<s32>(mSendBroadcast.mWait - delta);
+    if (mSendBroadcast.mWait <= -1) {
+        u32 v1_0;
+        for (;;) {
+            u32 v1_3 = mSendBroadcast.mTotalLength;
+            mSendBroadcast.mRate = v1_3 * 4u;
+            u32 v1_1 = mSendBroadcast.mTotalCount;
+            if (v1_1 == 0) {
+                v1_0 = 0;
+            } else {
+                v1_0 = 2000u / v1_1;
+            }
+            mSendBroadcast.mIval = v1_0;
+            u32 t0 = mSendBroadcast.mHead;
+            mSendBroadcast.mHead = (t0 + 1u) & 7u;
+            mSendBroadcast.mTotalLength = v1_3 - mSendBroadcast.mRecord[(t0 + 1u) & 7u].mTotal;
+            mSendBroadcast.mTotalCount = v1_1 - mSendBroadcast.mRecord[(t0 + 1u) & 7u].mCount;
+            mSendBroadcast.mRecord[(t0 + 1u) & 7u].mCount = 0;
+            mSendBroadcast.mRecord[(t0 + 1u) & 7u].mTotal = 0;
+            mSendBroadcast.mWait = mSendBroadcast.mWait + 250;
+            if (mSendBroadcast.mWait > -1) {
+                break;
+            }
+        }
+    }
+    mRecvBroadcast.mWait = static_cast<s32>(mRecvBroadcast.mWait - delta);
+    if (mRecvBroadcast.mWait <= -1) {
+        u32 v4_0;
+        for (;;) {
+            u32 v4_3 = mRecvBroadcast.mTotalLength;
+            mRecvBroadcast.mRate = v4_3 * 4u;
+            u32 v4_1 = mRecvBroadcast.mTotalCount;
+            if (v4_1 == 0) {
+                v4_0 = 0;
+            } else {
+                v4_0 = 2000u / v4_1;
+            }
+            mRecvBroadcast.mIval = v4_0;
+            u32 t1 = mRecvBroadcast.mHead;
+            mRecvBroadcast.mHead = (t1 + 1u) & 7u;
+            mRecvBroadcast.mTotalLength = v4_3 - mRecvBroadcast.mRecord[(t1 + 1u) & 7u].mTotal;
+            mRecvBroadcast.mTotalCount = v4_1 - mRecvBroadcast.mRecord[(t1 + 1u) & 7u].mCount;
+            mRecvBroadcast.mRecord[(t1 + 1u) & 7u].mCount = 0;
+            mRecvBroadcast.mRecord[(t1 + 1u) & 7u].mTotal = 0;
+            mRecvBroadcast.mWait = mRecvBroadcast.mWait + 250;
+            if (mRecvBroadcast.mWait > -1) {
+                break;
+            }
+        }
+    }
 }
 
 inline nNetwork::SessionDatabase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

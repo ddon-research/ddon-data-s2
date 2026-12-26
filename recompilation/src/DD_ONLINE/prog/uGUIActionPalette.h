@@ -28,6 +28,7 @@ class cGUIObject;
 class rGUI;
 
 // Declarations
+struct GuideButtonParam;
 class uGUIActionPalette;
 
 // Type aliases from DWARF
@@ -37,6 +38,21 @@ using _Sizet = long unsigned int;
 using f32 = float;
 using size_t = _Sizet;
 using u32 = unsigned int;
+
+struct GuideButtonParam
+{
+public:
+    enum SEQ_TYPE
+    {
+        SEQ_TYPE_OFF = 0,
+        SEQ_TYPE_ON = 1,
+        SEQ_NUM = 2,
+    };
+public:
+    sPadExt::PAD_BTN_TYPE mPadBtnType;  // offset: 0x0
+    f32 mFixFrame;  // offset: 0x4
+    u32 mSeqIds[2];  // offset: 0x8
+};
 
 class uGUIActionPalette : public uGUIBase
 {
@@ -223,6 +239,56 @@ inline void* uGUIActionPalette::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline void uGUIActionPalette::setBtnVisible(u32 btnId, bool isVisible) {
+    setBtnVisible(mGuideBtn[btnId], isVisible);
+}
+
+inline void uGUIActionPalette::setBtnVisible(uGUIActionPalette::stGuideBtn& guideBtn, bool isVisible) {
+    cGUIUtility::setVisible(guideBtn.mpObjBtn, isVisible);
+    cGUIUtility::setVisible(guideBtn.mpObjMsg, isVisible);
+    cGUIUtility::setVisible(guideBtn.mpObjChild, isVisible);
+    cGUIUtility::setVisible(guideBtn.mpObjTexIconSCM, isVisible);
+}
+
+inline void uGUIActionPalette::setGuideToSCM(u32 uMode) {
+    mFrmGuideToSCM = 1.0f;
+    switch (uMode) {
+    case sGUIExt::cSCM::MODE_NONE:
+        mPosGuideTarget = mPosGuideInit;
+        mPosSCMTarget = mPosSCMInit + MtVector4(350.0f, 0.0f, 0.0f, 0.0f);
+        mPosSCCTarget = mPosSCCInit;
+        mAlphaGuideTarget = 1.0f;
+        mAlphaSCMTarget = 0.0f;
+        mAlphaSCCTarget = 0.0f;
+        break;
+    case sGUIExt::cSCM::MODE_SCM:
+        mPosGuideTarget = mPosGuideInit + MtVector4(-350.0f, 0.0f, 0.0f, 0.0f);
+        mPosSCMTarget = mPosSCMInit;
+        mPosSCCTarget = mPosSCCInit;
+        mAlphaGuideTarget = 0.0f;
+        mAlphaSCMTarget = 1.0f;
+        mAlphaSCCTarget = 0.0f;
+        break;
+    case sGUIExt::cSCM::MODE_SCC:
+        mPosGuideTarget = mPosGuideInit;
+        mPosSCMTarget = mPosSCMInit + MtVector4(350.0f, 0.0f, 0.0f, 0.0f);
+        mPosSCCTarget = mPosSCCInit;
+        mAlphaGuideTarget = 0.0f;
+        mAlphaSCMTarget = 0.0f;
+        mAlphaSCCTarget = 1.0f;
+        break;
+    }
+}
+
+inline void uGUIActionPalette::setPlayFlow(u32 flow_id) {
+    setFlowAndInit(flow_id, false);
+    if (mpInstNullSCCRoot != nullptr) {
+        const u32 align = 9;
+        mpInstNullSCCRoot->setAlignment(align);
+    }
+    mPosSCCInit = cGUIUtility::getPos(mpInstNullSCC);
+}
 
 inline MtAllocator* uGUIActionPalette::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIActionPalette::DTI);

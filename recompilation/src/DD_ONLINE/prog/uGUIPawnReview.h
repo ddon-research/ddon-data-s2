@@ -216,6 +216,9 @@ inline void* uGUIPawnReview::operator new(size_t sz, u32 align) {
     return uGUIPawnReview::getAllocator()->memAlloc(sz, align, uGUIPawnReview::DTI.getID());
 }
 
+inline uGUIPawnReview::FeedbackItem::FeedbackItem() : mpINST_Null_reviewlist(nullptr), mpINST_fix_star(nullptr), mpOBJ_fix_star_f_stars(), mpOBJ_msg_review_m_review(nullptr), mpOBJ_msg_review_m_header(nullptr), mpOBJ_msg_review_m_use(nullptr), mpOBJ_msg_review_m_num(nullptr) {
+}
+
 inline void uGUIPawnReview::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIPawnReview::DTI)->memFree(p_addr);
 }

@@ -88,6 +88,10 @@ inline uPlayer::uPlayer() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void uPlayer::setIsTargetIconOff(bool flg) {
+    mIsTargetIconOff = flg;
+}
+
 inline void* uPlayer::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uPlayer::DTI)->memAlloc(sz, align, ::uPlayer::DTI.::MtDTI::getID());
 }

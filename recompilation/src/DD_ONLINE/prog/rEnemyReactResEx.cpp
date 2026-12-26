@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "rEnemyReactResEx.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -8,6 +9,9 @@
 #include "../../MT/MtObject.h"
 #include "../../XFramework/cResource.h"
 #include "../../generated/shared/nDDOIO.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rTbl2.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
@@ -33,10 +37,6 @@ const MtDTI& rEnemyReactResEx::getDTI() const {
     return rEnemyReactResEx::DTI;
 }
 
-rEnemyReactResEx::~rEnemyReactResEx() {
-    // Approximate from the ELF
-}
-
 bool rEnemyReactResEx::loadData(MtDataReader& r, cEnemyReactRes* pData) {
     nDDOIO::readData(r, pData->mCountStart);
     nDDOIO::readData(r, pData->mCountEnd);
@@ -54,7 +54,7 @@ u32 rEnemyReactResEx::getDataVersion() const {
     return 6;
 }
 
-__attribute__((weak)) bool rEnemyReactResEx::loadCore(MtDataReader& r) {
+bool rEnemyReactResEx::loadCore(MtDataReader& r) {
     nDDOIO::readData(r, this->mOverallConditionsType);
     nDDOIO::readData(r, this->mOverallConditions0);
     nDDOIO::readData(r, this->mOverallConditions1);
@@ -103,7 +103,7 @@ inline rEnemyReactResEx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 
 rEnemyReactResEx::MyDTI rEnemyReactResEx::DTI("rEnemyReactResEx", &::rTbl2Base::DTI, 328ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* rEnemyReactResEx::MyDTI::newInstance() const {
+MtObject* rEnemyReactResEx::MyDTI::newInstance() const {
     return new (16u) rEnemyReactResEx;
 }
 
@@ -117,6 +117,7 @@ template const cEnemyReactRes* rTbl2<cEnemyReactRes>::getData(unsigned int) cons
 
 template unsigned int rTbl2<cEnemyReactRes>::getDataNum() const;
 
-// Approximate from the ELF
 template rTbl2<cEnemyReactRes>::~rTbl2();
+
+template void rTbl2<cEnemyReactRes>::allocData(unsigned int);
 

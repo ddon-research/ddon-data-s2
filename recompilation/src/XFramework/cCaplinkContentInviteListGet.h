@@ -143,6 +143,44 @@ inline nCaplink::ContentInviteListGetReqCtx::ContentInviteListGetReqCtx() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+#include "cCaplinkDataDef.h"
+
+inline u32 nCaplink::ContentInviteListGetAns::getContentInviteUserCount() const {
+    // unproven
+    return mContentInviteUserInfoTbl.length();
+}
+
+inline nCaplink::cContentInviteUserInfo* nCaplink::ContentInviteListGetAns::getContentInviteUserInfo(s32 index) const {
+    return static_cast<nCaplink::cContentInviteUserInfo*>(mContentInviteUserInfoTbl.at(index));
+}
+
+__attribute__((used)) inline void nCaplink::ContentInviteListGetAns::init() {
+    nCaplink::ContextListener::init();
+    mContentInviteUserInfoTbl.setAutoDelete(true);
+    mContentInviteUserInfoTbl.deleteAll(true);
+}
+
+inline void nCaplink::ContentInviteListGetAns::setContentInviteUserInfoTbl(MtArray& entry_list) {
+    for (u32 i = 0; i < entry_list.length(); i++) {
+        nCaplink::cContentInviteUserInfo* info = new (16u) nCaplink::cContentInviteUserInfo(*static_cast<nCaplink::cContentInviteUserInfo*>(entry_list[i]));
+        if (info != nullptr) {
+            mContentInviteUserInfoTbl.add(info);
+        }
+    }
+}
+
+inline void nCaplink::ContentInviteListGetAns::setTotal(s32 total) {
+    mTotal = total;
+}
+
+inline nCaplink::ContentInviteListGetReqCtx::JsonParser::JsonParser() {
+    // unproven
+}
+
+inline void nCaplink::ContentInviteListGetReqCtx::JsonParser::setParent(nCaplink::ContentInviteListGetReqCtx* parent) {
+    mpParent = parent;
+    mbArray = false;
+}
 
 inline void nCaplink::ContentInviteListGetReqCtx::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCaplink::ContentInviteListGetReqCtx::DTI)->memFree(p_addr);

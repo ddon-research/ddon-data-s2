@@ -19,7 +19,6 @@ void* nPhysics::Material::operator new(size_t sz, u32 align) {
 }
 
 nPhysics::Material::Material() {
-    // Approximate from the ELF
     mStaticFriction = 2.0f;
     mKineticFriction = 1.4f;
     mRestitution = 0.0f;
@@ -37,7 +36,6 @@ inline nPhysics::Material::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 nPhysics::Material::MyDTI nPhysics::Material::DTI("nPhysics::Material", &::MtObject::DTI, 48ul, 0u, 0u);
 
 MtObject* nPhysics::Material::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nPhysics::Material;
 }
 

@@ -26,6 +26,8 @@ class MtObject;
 class MtProperty;
 class MtPropertyList;
 class MtUI;
+class aMenu;
+class aTitle;
 class cCharacterData;
 class cSeedGameSvConnection;
 namespace nLoginSession { class CPacket_L2C_GET_CHARACTER_LIST_RES; }
@@ -56,6 +58,8 @@ using u8 = unsigned char;
 
 class cNetLoginServer : public MtObject
 {
+    friend class aMenu;
+    friend class aTitle;
     friend class cSeedGameSvConnection;
     friend class cSeedLoginSvConnection;
 public:
@@ -433,25 +437,6 @@ inline void* cNetLoginServer::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline void cNetLoginServer::allClearFlow() {
-    this->mFlow[0].mFTimer = 0.0f;
-    this->mFlow[0].mError.mCause = 0;
-    this->mFlow[0].mError.mNative = 0;
-    this->mFlow[0].mCommand = 0;
-    this->mFlow[0].mError.mNo = 0;
-    this->mFlow[0].mRno0 = 0;
-    this->mFlow[0].mRno1 = 0;
-    this->mFlow[0].mIsCallback = true;
-    this->mFlow[1].mFTimer = 0.0f;
-    this->mFlow[1].mError.mCause = 0;
-    this->mFlow[1].mError.mNative = 0;
-    this->mFlow[1].mCommand = 0;
-    this->mFlow[1].mError.mNo = 0;
-    this->mFlow[1].mRno0 = 0;
-    this->mFlow[1].mRno1 = 0;
-    this->mFlow[1].mIsCallback = true;
-}
-
 inline void cNetLoginServer::setSvPort(u32 port) {
     this->mGuardData.mSvPort = port;
 }
@@ -478,10 +463,6 @@ inline void cNetLoginServer::setNewCharacterId(u32 id) {
 
 inline u32 cNetLoginServer::getDecideCharacterId() {
     return this->mDecideCharacterId;
-}
-
-inline nLoginSession::CPacket_L2C_GET_CHARACTER_LIST_RES* cNetLoginServer::getGetCharacterListPacket() {
-    return this->mpConnection->mpGetCharacterListPacket;
 }
 
 inline void* cNetLoginServer::cCtrlFlow::operator new(size_t sz, void* p_addr) {
@@ -512,15 +493,169 @@ inline cNetLoginServer* cSeedLoginSvConnection::getManager() {
 }
 
 // Included after the classes: the generic bodies below need these complete.
+#include "Protocol/LoginSession/C2L.h"
+#include "Protocol/LoginSession/L2C.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+#include <string.h>
+inline void cNetLoginServer::allClearFlow() {
+    for (s32 i = 0; i < FLOW_NUM; i++) {
+        clearFlow(i, true);
+    }
+}
+
+inline void cNetLoginServer::clearComTimer(u32 comId) {
+    mComTimer[comId] = -1.0f;
+}
+
+inline void cNetLoginServer::clearComTimerAll() {
+    for (u32 i = 0; i < COM_NUM; i++) {
+        clearComTimer(i);
+    }
+}
+
+inline void cNetLoginServer::clearFlow(s32 flowId, bool isCallback) {
+    mFlow[flowId].clear(isCallback);
+}
+
+inline void cNetLoginServer::getCommonKey(char* output) {
+    mpConnection->getCommonKey(output);
+}
+
+inline sNetworkExt::NET_STAT cNetLoginServer::getStatus(u32 comId) {
+    return mStatus[comId];
+}
 
 inline void cNetLoginServer::reqSpecialFreeMsg(MT_CTSTR pMsg, bool isLogout, bool isReturnLauncher) {
     reqSpecialErrorCore(-1, pMsg, nullptr, isLogout, isReturnLauncher);
 }
 
+inline bool cNetLoginServer::sendEnd(u32 commandId) {
+    mStatus[commandId] = sNetworkExt::NET_STAT_REQ;
+    static_cast<sNetworkExt*>(sNetwork::getInstance())->cancelReserveNetworkErrorDialog(commandId);
+    startComTimer(commandId);
+    return true;
+}
+
+inline bool cNetLoginServer::sendStart(u32 commandId) {
+    mStatus[commandId] = sNetworkExt::NET_STAT_ERROR;
+    static_cast<sNetworkExt*>(sNetwork::getInstance())->reserveNetworkErrorDialog(commandId);
+    mErrorCode[commandId] = nError::ERROR_CODE_CLIENT_REQ_ERROR;
+    return isLogin();
+}
+
+inline bool cNetLoginServer::sendStartBeforeLogin(u32 commandId) {
+    mStatus[commandId] = sNetworkExt::NET_STAT_ERROR;
+    static_cast<sNetworkExt*>(sNetwork::getInstance())->reserveNetworkErrorDialog(commandId);
+    mErrorCode[commandId] = nError::ERROR_CODE_CLIENT_REQ_ERROR;
+    return isConnectServer();
+}
+
+inline void cNetLoginServer::setCommnadStatusReqToError() {
+    for (u32 i = 0; i < 18; i++) {
+        if (mStatus[i] == sNetworkExt::NET_STAT_REQ) {
+            mStatus[i] = sNetworkExt::NET_STAT_ERROR;
+            mErrorCode[i] = nError::ERROR_CODE_CLIENT_REQ_ERROR;
+        }
+    }
+}
+
+inline void cNetLoginServer::setDecideCharacterId(u32 id) {
+    mDecideCharacterId = id;
+}
+
+inline void cNetLoginServer::setIsNgErrorDialog(u32 comId, bool flag) {
+    mIsNgErrorDialog[comId] = flag;
+}
+
 inline void cNetLoginServer::setIsWaitDecideCharacter(bool flag) {
     mIsWaitDecideCharacter = flag;
+}
+
+inline void cNetLoginServer::setLoginOnetimeTokenPrivate(const MT_CHAR* NewValue) {
+    memcpy(mGuardData.mReqLogin_OneTimeToken, NewValue, sizeof(mGuardData.mReqLogin_OneTimeToken));
+}
+
+inline void cNetLoginServer::setLoginWaitNum(u32 num) {
+    mLoginWaitNum = num;
+}
+
+inline void cNetLoginServer::setSvAddrPrivate(const MT_CHAR* NewValue) {
+    memcpy(mGuardData.mSvAddr, NewValue, sizeof(mGuardData.mSvAddr));
+}
+
+inline void cNetLoginServer::startComTimer(u32 comId) {
+    mComTimer[comId] = 0.0f;
+}
+
+inline void cNetLoginServer::cCtrlFlow::clear(bool isCallback) {
+    mRno0 = 0;
+    mRno1 = 0;
+    mCommand = 0;
+    mError.mNo = 0;
+    mError.mCause = 0;
+    mError.mNative = 0;
+    mFTimer = 0.0f;
+    mIsCallback = isCallback;
+}
+
+inline s32 cSeedLoginSvConnection::Send_C2L_CLIENT_CHALLENGE_REQ(u8 in_CommonKeySrcSize, const u8(&in_CommonKeyEnc)[259], u8 in_PasswordSrcSize, u8 in_PasswordEncSize, const u8(&in_PasswordEnc)[62]) {
+    nLoginSession::CPacket_C2L_CLIENT_CHALLENGE_REQ sendStream;
+    CPacket sendPacket;
+    if (sendStream.WritePacket(&sendPacket, in_CommonKeySrcSize, in_CommonKeyEnc, in_PasswordSrcSize, in_PasswordEncSize, in_PasswordEnc) != 0) {
+        Send((char*)sendPacket.Data(), sendPacket.Size());
+        return 1;
+    }
+    return 0;
+}
+
+inline s32 cSeedLoginSvConnection::Send_C2L_DECIDE_CHARACTER_ID_REQ(u32 in_CharacterID, u32 in_ClientVersion, u8 in_Type, u8 in_RotationServerID, u32 in_WaitNum, u8 in_Counter) {
+    nLoginSession::CPacket_C2L_DECIDE_CHARACTER_ID_REQ sendStream;
+    CPacket sendPacket;
+    if (sendStream.WritePacket(&sendPacket, in_CharacterID, in_ClientVersion, in_Type, in_RotationServerID, in_WaitNum, in_Counter) != 0) {
+        Send((char*)sendPacket.Data(), sendPacket.Size());
+        return 1;
+    }
+    return 0;
+}
+
+inline cSeedLoginSvConnection::cSeedLoginSvConnection(cNetLoginServer* psvt) : mpManager(psvt) {
+    MT_CHAR InitKey[64];
+    memset(InitKey, 0, sizeof(InitKey));
+    setSessionKeyPrivate(InitKey);
+    setLoginWithSessionKeyPrivate(false);
+    setLoginSuccessPrivate(false);
+    init();
+}
+
+inline void cSeedLoginSvConnection::clearGetErrorMessageListPacket() {
+    if (mpGetErrorMessageListPacket != nullptr) {
+        delete mpGetErrorMessageListPacket;
+        mpGetErrorMessageListPacket = nullptr;
+    }
+    mpGetErrorMessageListPacket = new (16u) nLoginSession::CPacket_L2C_GET_ERROR_MESSAGE_LIST_NTC;
+}
+
+inline MtAllocator* cSeedLoginSvConnection::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(cSeedLoginSvConnection::DTI);
+}
+
+inline void* cSeedLoginSvConnection::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, DTI.getID());
+}
+
+__attribute__((used)) inline void cSeedLoginSvConnection::setLoginSuccessPrivate(bool NewValue) {
+    // unproven
+    mGuardData.mIsLoginSuccess = NewValue;
+}
+
+__attribute__((used)) inline void cSeedLoginSvConnection::setLoginWithSessionKeyPrivate(bool NewValue) {
+    mGuardData.mIsLoginWithSessionKey = NewValue;
+}
+
+inline void cSeedLoginSvConnection::setSessionKeyPrivate(const MT_CHAR* NewValue) {
+    memcpy(mGuardData.mSessionKey, NewValue, sizeof(mGuardData.mSessionKey));
 }
 
 inline MtAllocator* cNetLoginServer::getAllocator() {
@@ -529,6 +664,10 @@ inline MtAllocator* cNetLoginServer::getAllocator() {
 
 inline void cNetLoginServer::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cNetLoginServer::DTI)->memFree(p_addr);
+}
+
+inline nLoginSession::CPacket_L2C_GET_CHARACTER_LIST_RES* cNetLoginServer::getGetCharacterListPacket() {
+    return this->mpConnection->mpGetCharacterListPacket;
 }
 
 inline void* cNetLoginServer::cCtrlFlow::operator new(size_t sz, u32 align) {

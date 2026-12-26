@@ -13,8 +13,10 @@ class MtDTI;
 class MtObject;
 class MtPropertyList;
 class cDraw;
+class cpEquip;
 class rDeformWeightMap;
 class rSoundPhysicsSoftBody;
+class uDDOActorModelPubPl;
 class uDDOModel;
 class uEnemy;
 class uModel;
@@ -35,6 +37,8 @@ using size_t = _Sizet;
 
 class cpSoftBody : public cpComponent
 {
+    friend class cpEquip;
+    friend class uDDOActorModelPubPl;
     friend class uEnemy;
 public:
     class MyDTI;

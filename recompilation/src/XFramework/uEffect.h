@@ -52,6 +52,7 @@ using u8 = unsigned char;
 
 class uEffect : public uBaseEffect
 {
+    friend class cEffectUnitGenerator;
     friend class cParticleGenerator;
     friend class cParticleManager;
     friend class cParticleNode;
@@ -445,6 +446,70 @@ inline u32 uEffect::getJointMoveNum() const {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline void uEffect::addGeneratorBuffSize(u32 Size) {
+    mGeneratorBuffSize += Size;
+}
+
+inline void uEffect::addStatus(u32 Status) {
+    mStatus |= Status;
+}
+
+inline u32 uEffect::getChildUnitMoveNum() const {
+    return mChildUnitMoveNum;
+}
+
+inline u32 uEffect::getGroupFlag() const {
+    return mGroupFlag;
+}
+
+inline u32 uEffect::getLoopCtr() const {
+    return mLoopCtr;
+}
+
+inline u32 uEffect::getMaterialFlag() const {
+    return mMaterialFlag;
+}
+
+inline u32 uEffect::getParentGeneratorTimer() const {
+    return mpParentGenerator != nullptr ? mpParentGenerator->getTimer() : getTimer();
+}
+
+__attribute__((used)) inline bool uEffect::getParentSymmetryMode() const {
+    // unproven
+    return (mStatus & STATUS_PARENT_SYMMETRY) != 0;
+}
+
+inline f32 uEffect::getRandF() {
+    ++mRandCtr;
+    return MtMath::randomTF(mRandCtr);
+}
+
+inline u32 uEffect::getUnitNo() const {
+    return mUnitNo;
+}
+
+inline bool uEffect::isUnitGenerator() const {
+    return (mStatus & STATUS_UNIT_GENERATOR) != 0;
+}
+
+__attribute__((used)) inline void uEffect::setLifeFrame(u32 LifeFrame) {
+    // unproven
+    if (mLifeFrame == LifeFrame) {
+        return;
+    }
+    mLifeTimer = LifeFrame;
+    mLifeFrame = LifeFrame;
+}
+
+__attribute__((used)) inline void uEffect::setParticle3DScale(const MtVector3& Particle3DScale) {
+    // unproven
+    mParticle3DScale = Particle3DScale;
+}
+
+inline void uEffect::setRandCtr(u32 RandCtr) {
+    mRandCtr = RandCtr;
+}
 
 inline void uEffect::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uEffect::DTI)->memFree(p_addr);

@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "rQuestList.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -12,7 +13,10 @@
 #include "../../MT/MtString.h"
 #include "../../XFramework/cResource.h"
 #include "cSetInfo.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nLayout.h"
+#include "../../generated/shared/nSound.constants.h"
 
 #include "rLayout.h"
 #ifndef DDON_STUB
@@ -23,7 +27,7 @@ const MtDTI& cQuestGroup::getDTI() const {
     return cQuestGroup::DTI;
 }
 
-__attribute__((noinline)) cQuestGroup::~cQuestGroup() {
+cQuestGroup::~cQuestGroup() {
     mQusetSet.deleteAll(true);
 }
 
@@ -42,10 +46,6 @@ s32 cQuestGroup::getCondition() const {
 s32 cQuestGroup::getEraseCondition() const {
     return mEraseCondition;
 }
-
-inline cQuestGroup::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cQuestGroup::MyDTI cQuestGroup::DTI("cQuestGroup", &::MtObject::DTI, 64ul, 0u, 0u);
 
 MtObject* cQuestGroup::MyDTI::newInstance() const {
     return new (16u) cQuestGroup;
@@ -71,10 +71,6 @@ void cQuestSet::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mpSetInfo", reinterpret_cast<MtObject* *>(&mpSetInfo), 0u, 0u);
 }
 
-inline cQuestSet::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cQuestSet::MyDTI cQuestSet::DTI("cQuestSet", &::MtObject::DTI, 64ul, 0u, 0u);
-
 MtObject* cQuestSet::MyDTI::newInstance() const {
     return new (16u) cQuestSet;
 }
@@ -84,7 +80,6 @@ const MtDTI& cQuestStage::getDTI() const {
 }
 
 cQuestStage::~cQuestStage() {
-    // Approximate from the ELF
     if (mQuestGrp.mLength != 0) {
         u32 v0_0 = mQuestGrp.mLength;
         unsigned int i0_3 = 0;
@@ -117,10 +112,6 @@ void cQuestStage::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mQuestGrp", static_cast<MtObject*>(&mQuestGrp), 0u, 0u);
 }
 
-inline cQuestStage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cQuestStage::MyDTI cQuestStage::DTI("cQuestStage", &::MtObject::DTI, 48ul, 0u, 0u);
-
 MtObject* cQuestStage::MyDTI::newInstance() const {
     return new (16u) cQuestStage;
 }
@@ -130,7 +121,6 @@ const MtDTI& rQuestList::getDTI() const {
 }
 
 rQuestList::~rQuestList() {
-    // Approximate from the ELF
     if (!mbNoDelete) {
         if (mQuestStage.mLength != 0) {
             u32 v0_0 = mQuestStage.mLength;
@@ -183,15 +173,27 @@ bool rQuestList::save(MtStream& out) {
     return sz.serializeBinary(out, static_cast<unsigned short>(rQuestList::DATA_VERSION), static_cast<MtObject*>(this), MtSerializer::MODE_STATE, static_cast<const MtDTI*>(nullptr));
 }
 
-inline rQuestList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rQuestList::MyDTI rQuestList::DTI("rQuestList", &::cResource::DTI, 152ul, 0u, 0u);
-
 const u32 rQuestList::DATA_VERSION = rLayout::DATA_VERSION;
 
 MtObject* rQuestList::MyDTI::newInstance() const {
     return new (16u) rQuestList;
 }
+
+inline cQuestSet::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cQuestSet::MyDTI cQuestSet::DTI("cQuestSet", &::MtObject::DTI, 64ul, 0u, 0u);
+
+inline cQuestGroup::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cQuestGroup::MyDTI cQuestGroup::DTI("cQuestGroup", &::MtObject::DTI, 64ul, 0u, 0u);
+
+inline cQuestStage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cQuestStage::MyDTI cQuestStage::DTI("cQuestStage", &::MtObject::DTI, 48ul, 0u, 0u);
+
+inline rQuestList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rQuestList::MyDTI rQuestList::DTI("rQuestList", &::cResource::DTI, 152ul, 0u, 0u);
 
 template MtTypedArray<cQuestGroup>::~MtTypedArray();
 

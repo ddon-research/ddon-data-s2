@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIBazaarDealSheet.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -17,6 +18,9 @@
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -41,8 +45,34 @@ void* uGUIBazaarDealSheet::operator new(size_t sz, u32 align) {
     return uGUIBazaarDealSheet::getAllocator()->memAlloc(sz, align, uGUIBazaarDealSheet::DTI.getID());
 }
 
-__attribute__((noinline)) uGUIBazaarDealSheet::~uGUIBazaarDealSheet() {
-    // Approximate from the ELF
+uGUIBazaarDealSheet::uGUIBazaarDealSheet() : uGUIBase(5u, false) {
+    orBaseF(BASEF_WINDOW);
+    mpSNDRes = nullptr;
+    mpGMDRes = nullptr;
+    mpGUIRes = nullptr;
+    mpObjMsgStatusDealNum = nullptr;
+    mpObjMsgStatusDealTxt = nullptr;
+    mpObjMsgStatusTotalSaleG = nullptr;
+    mpObjMsgStatusTotalSaleNum = nullptr;
+    mpObjMsgStatusTotalSaleTxt = nullptr;
+    mpObjMsgTop01 = nullptr;
+    mpObjMsgTop00 = nullptr;
+    mpPageCtrl = nullptr;
+    mpMenuCtrl = nullptr;
+    setArcTag(rArchiveListArray::convTagId("uGUIBazaar"), 0u, false);
+    mIsBegin = false;
+    mCurrentOld = 0u;
+    mSelCursorH = 0.0f;
+    mPageOld = 0u;
+    mIsShortCut = false;
+    mFlag.onoff(FLAG_TYPE_UPDATE_LIST, false);
+    mBaseTimeColor = MtColor::White;
+    mListDataMax = 0u;
+    mIsCancel = false;
+    mIsDecide = false;
+}
+
+uGUIBazaarDealSheet::~uGUIBazaarDealSheet() {
     if (mpGUIRes != nullptr) {
         mpGUIRes->release();
         mpGUIRes = nullptr;
@@ -99,7 +129,7 @@ void uGUIBazaarDealSheet::kill() {
     mpGMDRes = nullptr;
 }
 
-__attribute__((weak)) void uGUIBazaarDealSheet::updatePtr() {
+void uGUIBazaarDealSheet::updatePtr() {
 }
 
 void uGUIBazaarDealSheet::begin() {
@@ -111,7 +141,6 @@ void uGUIBazaarDealSheet::begin() {
 }
 
 void uGUIBazaarDealSheet::hide() {
-    // Approximate from the ELF
     if (mpMenuCtrl != nullptr) {
         mpMenuCtrl->setFocus(false);
         setWindowActive(false);
@@ -159,7 +188,6 @@ void uGUIBazaarDealSheet::stay() {
 }
 
 u32 uGUIBazaarDealSheet::getSelectNo() {
-    // Approximate from the ELF
     u32 v0_1 = mCurrentOld;
     unsigned int i0_2 = 0;
     for (u32* v0_3 = &mDealData[0].mTag; i0_2 <= 4u; i0_2 += 1u, v0_3 += 140) {
@@ -178,13 +206,71 @@ s32 uGUIBazaarDealSheet::getSelectBazaarListIdx() {
     return static_cast<s32>((mCurrentOld == 10) ? 0xFFFFFFFFu : mCurrentOld);
 }
 
-__attribute__((weak)) void uGUIBazaarDealSheet::createMenuTag() {
-    DDON_STUB("uGUIBazaarDealSheet::createMenuTag")
-    /* stub */
+void uGUIBazaarDealSheet::createMenuTag() {
+    mTagList[0] = MENU_TAG_SALE;
+    u32 listTop = mpPageCtrl != nullptr ? mpPageCtrl->getCurrentPos() * 5 : 0;
+    sBazaarManager::cBazaarCharListCtrl* pListCtrl = sBazaarManager::getInstance()->getBazaarCharListCtrl();
+    MtTypedArray<cListData> list;
+    list.setAutoDelete(true);
+    for (u32 i = 0; i < pListCtrl->mData.length(); i++) {
+        sBazaarManager::cBazaarCharListData* pData = pListCtrl->getBazaarCharListData(i);
+        if (pData != nullptr) {
+            cListData* pList = new (16u) cListData;
+            pList->mId = i;
+            pList->mState = pData->getState();
+            switch (pData->getState()) {
+            case sBazaarManager::cBazaarCharListData::STATE_EXHIBIT:
+                pList->mSortState = cListData::STATE_EXHIBIT;
+                break;
+            case sBazaarManager::cBazaarCharListData::STATE_TIMEOVER:
+                pList->mSortState = cListData::STATE_TIMEOVER;
+                break;
+            case sBazaarManager::cBazaarCharListData::STATE_PROCEEDS:
+                pList->mSortState = cListData::STATE_PROCEEDS;
+                break;
+            case sBazaarManager::cBazaarCharListData::STATE_LOCK:
+                pList->mSortState = cListData::STATE_LOCK;
+                break;
+            default:
+                pList->mSortState = cListData::STATE_NONE;
+                break;
+            }
+            list.add(pList);
+        }
+    }
+    list.sort(this, static_cast<bool (MtObject::*)(const cListData*, const cListData*, const u32)>(&uGUIBazaarDealSheet::sortByCustomSort), 0);
+    mListDataMax = 0;
+    for (u32 i = 0; i < list.length(); i++) {
+        cListData* pData = list.at(i);
+        if (pData != nullptr) {
+            if (pData->mSortState >= cListData::STATE_LOCK) {
+                mListDataMax = i;
+                break;
+            }
+            mListDataMax++;
+        }
+    }
+    if (mListDataMax <= sBazaarManager::getInstance()->getBazaarCharListCtrl()->getPossibleNum()) {
+        mListDataMax = sBazaarManager::getInstance()->getBazaarCharListCtrl()->getPossibleNum();
+    }
+    u32 pageNum = mListDataMax / 5;
+    if (mListDataMax % 5 != 0) {
+        pageNum++;
+    }
+    if (listTop >= pageNum * 5) {
+        listTop = 0;
+    }
+    for (u32 i = listTop, count = 0; count < 5; i++, count++) {
+        if (list.length() > i) {
+            cListData* pData = list.at(i);
+            if (pData != nullptr) {
+                mTagList[count + 1] = pData->mId;
+            }
+        }
+    }
 }
 
 bool uGUIBazaarDealSheet::sortByCustomSort(const uGUIBazaarDealSheet::cListData* src, const uGUIBazaarDealSheet::cListData* dst, u32 param) {
-    // Approximate from the ELF
     if (param != 0) {
         if (dst->mSortState < src->mSortState) {
             return false;
@@ -491,9 +577,15 @@ void uGUIBazaarDealSheet::moveEvent() {
     }
 }
 
-__attribute__((weak)) void uGUIBazaarDealSheet::updateInit() {
-    DDON_STUB("uGUIBazaarDealSheet::updateInit")
-    /* stub */
+void uGUIBazaarDealSheet::updateInit() {
+    if (mIsBegin) {
+        setPlayingFlow(getFlow(8), true);
+        play(0.0f);
+        initialize();
+        setVisible(true);
+        setDraw(true);
+        mpCurrentFunc = static_cast<void (uGUIBase::*)()>(&uGUIBazaarDealSheet::updateMove);
+    }
 }
 
 void uGUIBazaarDealSheet::updateMove() {
@@ -507,12 +599,72 @@ void uGUIBazaarDealSheet::updateMove() {
     mButtonGuide.uGUIBase::cReferenceUIBtnGuide::update();
 }
 
-__attribute__((weak)) void uGUIBazaarDealSheet::updateWait() {
+void uGUIBazaarDealSheet::updateWait() {
 }
 
-__attribute__((weak)) void uGUIBazaarDealSheet::initialize() {
-    DDON_STUB("uGUIBazaarDealSheet::initialize")
-    /* stub */
+void uGUIBazaarDealSheet::initialize() {
+    setObjectMessage(mpObjMsgTop00, getMsg(61), 0u, false);
+    setObjectMessage(mpObjMsgTop01, getMsg(62), 0u, false);
+        u32 totalSale = 0;
+    u32 listNum = 0;
+    u32 viewCount = 0;
+    sBazaarManager::cBazaarCharListCtrl* pCtrl = sBazaarManager::getInstance()->getBazaarCharListCtrl();
+    for (u32 i = 0; i < pCtrl->mData.length(); i++) {
+        sBazaarManager::cBazaarCharListData* pData = pCtrl->mData.at(i);
+                if (pData != nullptr) {
+            if (pData->getState() == sBazaarManager::cBazaarCharListData::STATE_PROCEEDS) {
+                totalSale += pData->getProceeds();
+                listNum++;
+            }
+            if (pData->getState() == sBazaarManager::cBazaarCharListData::STATE_EXHIBIT || pData->getState() == sBazaarManager::cBazaarCharListData::STATE_TIMEOVER) {
+                if (pData->getState() == sBazaarManager::cBazaarCharListData::STATE_EXHIBIT) {
+                    listNum++;
+                }
+                if (viewCount < 5) {
+                    mDealData[viewCount].mpObjNullSale->setVisible(true);
+                    setObjectMessage(mDealData[viewCount].mpObjMsgSaleTxt, getMsg(54), 0u, false);
+                    viewCount++;
+                }
+            } else {
+                if (viewCount < 5) {
+                    mDealData[viewCount].mpObjNullSale->setVisible(false);
+                    viewCount++;
+                }
+            }
+        }
+    }
+    setObjectMessage(mpObjMsgStatusTotalSaleTxt, getMsg(64), 0u, false);
+    MtString strTotal;
+    cGUIUtility::makeNumberString(strTotal, totalSale, false);
+    setObjectMessage(mpObjMsgStatusTotalSaleNum, strTotal.ptr(), 0u, false);
+    setObjectMessage(mpObjMsgStatusTotalSaleG, getCmnMsg(10), 0u, false);
+    setObjectMessage(mpObjMsgStatusDealTxt, getMsg(63), 0u, false);
+    MtString strDeal;
+    strDeal.format("%d", listNum);
+    setObjectMessage(mpObjMsgStatusDealNum, strDeal.ptr(), 0u, false);
+    if (totalSale != 0) {
+        mSaleBtn.setEnable(true);
+    } else {
+        mSaleBtn.setEnable(false);
+    }
+    if (mpMenuCtrl != nullptr) {
+        mpMenuCtrl->setFocus(true);
+        if (mpMenuCtrl->getCurrentTag() == MENU_TAG_SALE) {
+            mSaleBtn.setFocus(true);
+        } else {
+            mSaleBtn.setFocus(false);
+        }
+        mpPageCtrl->setFocus(true);
+        sBazaarManager::cBazaarCharListCtrl* pListCtrl = sBazaarManager::getInstance()->getBazaarCharListCtrl();
+        pListCtrl->setSelectNo(mpMenuCtrl->getCurrentTag());
+    }
+    for (u32 i = 0; i < 5; i++) {
+        setInstanceExecuteTree(mDealData[i].mpInstDealNull, true);
+    }
+    resetMenuCtrl();
+    mCurrentOld = MENU_TAG_NUM;
+    mFlag.onoff(FLAG_TYPE_UPDATE_LIST, true);
+    updateDealList();
 }
 
 u32 uGUIBazaarDealSheet::evCtrlSelectMenu(cControl::Message* msg) {
@@ -559,19 +711,39 @@ __attribute__((weak)) void uGUIBazaarDealSheet::setPointerPos() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIBazaarDealSheet::resetMenuCtrl() {
-    DDON_STUB("uGUIBazaarDealSheet::resetMenuCtrl")
-    /* stub */
+void uGUIBazaarDealSheet::resetMenuCtrl() {
+    createMenuTag();
+    for (u32 count = 0, i = 1; count < 5; count++, i++) {
+        mDealData[count].mTag = mTagList[i];
+    }
+    u32 pageNum = mListDataMax / 5;
+    if (mListDataMax % 5 != 0) {
+        pageNum++;
+    }
+    mpPageCtrl->resetItemNum(pageNum, nullptr, mPageOld);
+    if (sBazaarManager::getInstance()->mCharInfoCtrl.mData.mLength > 4u) {
+        s32 listTop = 0;
+        if (mpPageCtrl != nullptr) {
+            listTop = mpPageCtrl->getCurrentPos();
+        }
+        u32 listNum = 5;
+        if (listTop > 0) {
+            listNum = mListDataMax - listTop * 5;
+        }
+        s32 pos = mpMenuCtrl->getCurrentPos();
+        if (listNum < static_cast<u32>(pos)) {
+            pos = listNum;
+        }
+        mpMenuCtrl->resetItemNum(listNum + 1, mTagList, pos);
+    }
+    sBazaarManager::cBazaarCharListCtrl* pListCtrl = &sBazaarManager::getInstance()->mCharInfoCtrl;
+    pListCtrl->setSelectNo(mpMenuCtrl->getCurrentTag());
 }
 
 __attribute__((weak)) void uGUIBazaarDealSheet::eventDecide() {
     DDON_STUB("uGUIBazaarDealSheet::eventDecide")
     /* stub */
 }
-
-inline uGUIBazaarDealSheet::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIBazaarDealSheet::MyDTI uGUIBazaarDealSheet::DTI("uGUIBazaarDealSheet", &::uGUIBase::DTI, 6032ul, 0u, 0u);
 
 MtObject* uGUIBazaarDealSheet::MyDTI::newInstance() const {
     return new (16u) uGUIBazaarDealSheet;
@@ -581,13 +753,9 @@ const MtDTI& uGUIBazaarDealSheet::cDealData::getDTI() const {
     return uGUIBazaarDealSheet::cDealData::DTI;
 }
 
-uGUIBazaarDealSheet::cDealData::cDealData() : mpInstDealNull(static_cast<cGUIInstance*>(nullptr)) {
+inline uGUIBazaarDealSheet::cDealData::cDealData() : mpInstDealNull(static_cast<cGUIInstance*>(nullptr)) {
     memset(static_cast<void*>(&mpInstAnimDealList), 0, 156ul);
 }
-
-inline uGUIBazaarDealSheet::cDealData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIBazaarDealSheet::cDealData::MyDTI uGUIBazaarDealSheet::cDealData::DTI("uGUIBazaarDealSheet::cDealData", &::MtObject::DTI, 560ul, 0u, 0u);
 
 MtObject* uGUIBazaarDealSheet::cDealData::MyDTI::newInstance() const {
     return new (16u) uGUIBazaarDealSheet::cDealData;
@@ -597,11 +765,21 @@ const MtDTI& uGUIBazaarDealSheet::cListData::getDTI() const {
     return uGUIBazaarDealSheet::cListData::DTI;
 }
 
+MtObject* uGUIBazaarDealSheet::cListData::MyDTI::newInstance() const {
+    return new (16u) uGUIBazaarDealSheet::cListData;
+}
+
+inline uGUIBazaarDealSheet::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIBazaarDealSheet::MyDTI uGUIBazaarDealSheet::DTI("uGUIBazaarDealSheet", &::uGUIBase::DTI, 6032ul, 0u, 0u);
+
 inline uGUIBazaarDealSheet::cListData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uGUIBazaarDealSheet::cListData::MyDTI uGUIBazaarDealSheet::cListData::DTI("uGUIBazaarDealSheet::cListData", &::MtObject::DTI, 16ul, 0u, 0u);
 
-MtObject* uGUIBazaarDealSheet::cListData::MyDTI::newInstance() const {
-    return new (16u) uGUIBazaarDealSheet::cListData;
-}
+inline uGUIBazaarDealSheet::cDealData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIBazaarDealSheet::cDealData::MyDTI uGUIBazaarDealSheet::cDealData::DTI("uGUIBazaarDealSheet::cDealData", &::MtObject::DTI, 560ul, 0u, 0u);
+
+template MtTypedArray<uGUIBazaarDealSheet::cListData>::~MtTypedArray();
 

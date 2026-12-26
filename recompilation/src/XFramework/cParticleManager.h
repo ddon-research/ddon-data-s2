@@ -4,6 +4,7 @@
 #include <cstddef>
 
 // Dependencies
+#include "../MT/MtColor.h"
 #include "../MT/MtDTI.h"
 #include "../MT/MtMath.h"
 #include "../MT/MtObject.h"
@@ -22,9 +23,10 @@ class MtMatrix;
 class MtQuaternion;
 class MtVector3;
 class cDraw;
-class cEffectJointAngle;
-class cEffectJointKeyframe;
 class cParticle;
+class cParticleGenerator;
+class cParticleGeneratorFilter;
+class cParticleGeneratorPoint;
 class cParticleLifeCommon;
 class cParticleLifeCurveframe;
 class cParticleLifeFrame;
@@ -38,7 +40,10 @@ class uEffectExt;
 // Declarations
 class cEffectCulling;
 class cEffectJoint;
+class cEffectJointAngle;
+class cEffectJointKeyframe;
 class cEffectPath;
+class cEffectShadeLight;
 class cParticleManager;
 
 // Type aliases from DWARF
@@ -53,6 +58,8 @@ using u8 = unsigned char;
 
 class cEffectCulling
 {
+    friend class cParticleGeneratorFilter;
+    friend class cParticleGeneratorPoint;
 public:
     void init(rEffectList::EFL_PARAM_CULLING* pCullingParam, const MtMatrix& Wmat);
     void move(u32 DataIndex, const MtMatrix& Wmat);
@@ -65,6 +72,7 @@ private:
 
 class cEffectJoint
 {
+    friend class cParticleGenerator;
     friend class uEffect;
 public:
     enum JNT_STATUS
@@ -202,12 +210,45 @@ private:
     cEffectJointAngle* mpAngle;  // offset: 0x140
 };
 
+class cEffectJointAngle
+{
+public:
+    void initAngle(const MtVector3& Angle, const MtVector3& AngleAdd);
+    void updateAngle(u32 DataIndex, f32 Coef);
+    MtVector3 interpolateAngle(u32 DataIndex, f32 InpRate);
+public:
+    MtVector3 mAngle[2];  // offset: 0x0
+    MtVector3 mAngleAdd;  // offset: 0x20
+};
+
+class cEffectJointKeyframe
+{
+public:
+    MtFloat3 mOfsKeyframeRate;  // offset: 0x0
+    u32 mJointKeyframe320c;  // offset: 0xc
+    MtFloat3 mAngleKeyframeRate;  // offset: 0x10
+    u32 mJointKeyframe321c;  // offset: 0x1c
+};
+
 class cEffectPath
 {
 public:
     MtVector3 mScale;  // offset: 0x0
     MtFloat3 m3DScale;  // offset: 0x10
     f32 mLengthScale;  // offset: 0x1c
+};
+
+class cEffectShadeLight
+{
+public:
+    MtVector3 mOfs;  // offset: 0x0
+    MtColor mColor;  // offset: 0x10
+    f32 mRange;  // offset: 0x14
+    f32 mAttenuation;  // offset: 0x18
+    MtFloat3 mOfsKeyframeRate;  // offset: 0x1c
+    u32 mColorKeyframeRate : 16;  // offset: 0x28
+    u32 mShadeLight162a : 16;  // offset: 0x28
+    f32 mRangeKeyframeRate;  // offset: 0x2c
 };
 
 class cParticleManager : public MtObject
@@ -519,6 +560,343 @@ inline rEffectList::EFL_PARTICLE_COMMON* cParticleManager::getParticleParam() co
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline MtVector3 cEffectCulling::interpolateDir(u32 DataIndex, f32 InpRate) {
+    // unproven
+    const MtVector3& t0 = mCullingDir[DataIndex ^ 1];
+    const MtVector3& t1 = mCullingDir[DataIndex];
+    f32 t2 = 1.0f - InpRate;
+    MtVector3 Dir;
+    Dir.x = t0.x * t2 + t1.x * InpRate;
+    Dir.y = t0.y * t2 + t1.y * InpRate;
+    Dir.z = t0.z * t2 + t1.z * InpRate;
+    return Dir;
+}
+
+inline void cEffectCulling::move(u32 DataIndex, const MtMatrix& Wmat) {
+    mCullingDir[DataIndex] = mLocalDir.transformNormal(Wmat);
+}
+
+inline void cEffectJoint::applyWorldOffset(const MtVector3& Offset) {
+    mWmat.m[3] += MtVector4(Offset, 0.0f);
+    mSubWmat.m[3] += MtVector4(Offset, 0.0f);
+    mPrevWorldPos += Offset;
+}
+
+inline u32 cEffectJoint::getAllocBuffSize() const {
+    return mAllocBuffSize;
+}
+
+inline rEffectList::EFL_JOINT* cEffectJoint::getJointParam() const {
+    // unproven
+    return mpJointParam;
+}
+
+inline f32 cEffectJoint::getLargestScale() const {
+    return mLargestScale;
+}
+
+inline const MtFloat3& cEffectJoint::getOfs() const {
+    return mOfs;
+}
+
+inline u32 cEffectJoint::getOfsScaleFlag() const {
+    return mOfsScaleFlag;
+}
+
+inline u32 cEffectJoint::getOrder() const {
+    return mOrder;
+}
+
+inline s32 cEffectJoint::getParentNo() const {
+    return mParentNo;
+}
+
+inline const MtQuaternion& cEffectJoint::getQuat() const {
+    return mQuat;
+}
+
+inline u32 cEffectJoint::getRand() {
+    ++mRandCtr;
+    return MtMath::randomT(mRandCtr);
+}
+
+inline f32 cEffectJoint::getRandF() {
+    ++mRandCtr;
+    return MtMath::randomTF(mRandCtr);
+}
+
+inline u32 cEffectJoint::getRelationScaleType() const {
+    return mRelationScaleType;
+}
+
+inline u32 cEffectJoint::getRelationType() const {
+    return mRelationType;
+}
+
+inline const MtVector3& cEffectJoint::getScale() const {
+    return mScale;
+}
+
+inline s32 cEffectJoint::getSubParentNo() const {
+    return mSubParentNo;
+}
+
+inline u32 cEffectJoint::getSubRelationScaleType() const {
+    return mSubRelationScaleType;
+}
+
+inline u32 cEffectJoint::getSubRelationType() const {
+    return mSubRelationType;
+}
+
+inline u32 cEffectJoint::getSubWmatFlag() const {
+    return mSubWmatFlag;
+}
+
+inline const MtMatrix& cEffectJoint::getSubWorldMatrix() const {
+    return mSubWmat;
+}
+
+inline u32 cEffectJoint::getTimer() const {
+    // unproven
+    return mTimer;
+}
+
+inline const MtVector3& cEffectJoint::getUpdateConstWorldOfs() const {
+    return mUpdateConstWorldOfs;
+}
+
+inline const MtMatrix& cEffectJoint::getWorldMatrix() const {
+    return mWmat;
+}
+
+inline MtVector3 cEffectJoint::getWorldPos() const {
+    // unproven
+    return MtVector3(mWmat.m[3]);
+}
+
+inline bool cEffectJoint::isBillboard() const {
+    return mBillboardEnable;
+}
+
+inline bool cEffectJoint::isConst() const {
+    // unproven
+    return (mStatus & (JNT_STATUS_CONST | JNT_STATUS_KEYFRAME_CONST)) != 0;
+}
+
+inline bool cEffectJoint::isConstUpdate() const {
+    return mConstUpdateFlag != 0;
+}
+
+inline bool cEffectJoint::isEnable() const {
+    return (mStatus & JNT_STATUS_MOVE) != 0;
+}
+
+inline bool cEffectJoint::isMatrixExtended() const {
+    return mpKeyframe || mpAngle || (mStatus & JNT_STATUS_KEYFRAME);
+}
+
+inline bool cEffectJoint::isParentSymmetry() const {
+    return mParentSymmetry;
+}
+
+inline bool cEffectJoint::isSymmetryEnable() const {
+    return mSymmetryEnable;
+}
+
+inline void cEffectJoint::restart() {
+    mStatus |= JNT_STATUS_MOVE;
+    mRno = JNT_RNO_INIT;
+    mRandCtr = mStartRandCtr;
+}
+
+inline void cEffectJoint::setConstUpdateFlag(u32 Flag) {
+    // unproven
+    mConstUpdateFlag = Flag;
+}
+
+inline void cEffectJoint::setDisable() {
+    mStatus &= ~JNT_STATUS_MOVE;
+}
+
+inline void cEffectJoint::setPrevWorldPos(const MtVector3& Pos) {
+    mPrevWorldPos = Pos;
+}
+
+inline void cEffectJoint::setScale(const MtVector3& Scale) {
+    mScale = Scale;
+    f32 largest = Scale.x > Scale.y ? Scale.x : Scale.y;
+    mLargestScale = Scale.z > largest ? Scale.z : largest;
+}
+
+inline void cEffectJoint::setSubWorldMatrix(const MtMatrix& Mat) {
+    mSubWmat = Mat;
+}
+
+inline void cEffectJoint::setSymmetryEnable(bool Flag) {
+    mSymmetryEnable = Flag;
+}
+
+inline void cEffectJoint::setUpdateConstWorldOfs(const MtVector3& Ofs) {
+    // unproven
+    mUpdateConstWorldOfs = Ofs;
+}
+
+inline void cEffectJoint::setWorldMatrix(const MtMatrix& Mat) {
+    mWmat = Mat;
+}
+
+inline void cEffectJoint::updateDataIndex() {
+    mCurDataIndex ^= 1u;
+    mOldDataIndex ^= 1u;
+}
+
+inline void cEffectJointAngle::initAngle(const MtVector3& Angle, const MtVector3& AngleAdd) {
+    mAngle[0] = mAngle[1] = Angle;
+    mAngleAdd = AngleAdd;
+}
+
+inline MtVector3 cEffectJointAngle::interpolateAngle(u32 DataIndex, f32 InpRate) {
+    MtVector3 angle;
+    angle.x = mAngle[DataIndex ^ 1].x * (1.0f - InpRate) + mAngle[DataIndex].x * InpRate;
+    angle.y = mAngle[DataIndex ^ 1].y * (1.0f - InpRate) + mAngle[DataIndex].y * InpRate;
+    angle.z = mAngle[DataIndex ^ 1].z * (1.0f - InpRate) + mAngle[DataIndex].z * InpRate;
+    return angle;
+}
+
+inline void cEffectJointAngle::updateAngle(u32 DataIndex, f32 Coef) {
+    mAngle[DataIndex] = mAngle[DataIndex ^ 1] + mAngleAdd;
+    mAngleAdd *= Coef;
+}
+
+inline u32 cParticleManager::getAllocBuffSize() const {
+    // unproven
+    return mAllocBuffSize;
+}
+
+inline u32 cParticleManager::getColorCorrectType() const {
+    // unproven
+    return mColorCorrectType;
+}
+
+inline u32 cParticleManager::getDrawMode() const {
+    // unproven
+    return mDrawMode;
+}
+
+inline nDraw::PASS_TYPE cParticleManager::getDrawPass() const {
+    // unproven
+    return static_cast<nDraw::PASS_TYPE>(mDrawPass);
+}
+
+inline cEffectJoint* cParticleManager::getJoint() const {
+    return mpJoint;
+}
+
+inline u32 cParticleManager::getJointIndex() const {
+    return mJointIndex;
+}
+
+inline f32 cParticleManager::getLargestScale() const {
+    return mpJoint->getLargestScale();
+}
+
+inline u32 cParticleManager::getManagerNo() const {
+    // unproven
+    return mManagerNo;
+}
+
+inline cParticleManager* cParticleManager::getNext() const {
+    // unproven
+    return mpNext;
+}
+
+inline u32 cParticleManager::getParticleBuffSize() const {
+    return mParticleBuffSize;
+}
+
+inline u32 cParticleManager::getParticleRand() {
+    ++mParticleRandCtr;
+    return MtMath::randomT(mParticleRandCtr);
+}
+
+inline f32 cParticleManager::getParticleRandF() {
+    ++mParticleRandCtr;
+    return MtMath::randomTF(mParticleRandCtr);
+}
+
+inline u32 cParticleManager::getParticleRandFix8() {
+    u32 r = getParticleRand();
+    return (r & 0xff) != 0 ? r & 0xff : r & 0x100;
+}
+
+inline u32 cParticleManager::getParticleType() const {
+    return mParticleType;
+}
+
+inline u32 cParticleManager::getRand() {
+    ++mRandCtr;
+    return MtMath::randomT(mRandCtr);
+}
+
+inline f32 cParticleManager::getRandF() {
+    ++mRandCtr;
+    return MtMath::randomTF(mRandCtr);
+}
+
+inline const MtVector3& cParticleManager::getScale() const {
+    return mpJoint->getScale();
+}
+
+inline u32 cParticleManager::getStatus() const {
+    return mStatus;
+}
+
+inline f32 cParticleManager::getTextureInvH() const {
+    return mpResourceInfo->getTextureInvH();
+}
+
+inline f32 cParticleManager::getTextureInvW() const {
+    return mpResourceInfo->getTextureInvW();
+}
+
+inline u32 cParticleManager::getTimer() const {
+    return mTimer;
+}
+
+inline const MtVector3& cParticleManager::getUpdateConstWorldOfs() const {
+    return mpJoint->getUpdateConstWorldOfs();
+}
+
+inline const MtMatrix& cParticleManager::getWorldMatrix() const {
+    return mpJoint->getWorldMatrix();
+}
+
+inline MtVector3 cParticleManager::getWorldPos() const {
+    // unproven
+    return mpJoint->getWorldPos();
+}
+
+inline bool cParticleManager::isConstUpdate() const {
+    return mpJoint->isConstUpdate() || mConstUpdateFlag != 0;
+}
+
+inline bool cParticleManager::isFinish() const {
+    return (mStatus & MAN_STATUS_FINISH) != 0;
+}
+
+inline bool cParticleManager::isKeepHold() const {
+    return mKeepHoldFlag;
+}
+
+inline void cParticleManager::setJoint(cEffectJoint* pJoint) {
+    mpJoint = pJoint;
+}
+
+inline void cParticleManager::setJointNo(u32 JointNo) {
+    mJointNo = JointNo;
+}
 
 inline void cParticleManager::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cParticleManager::DTI)->memFree(p_addr);

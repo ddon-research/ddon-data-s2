@@ -54,6 +54,7 @@ public:
 public:
     struct stDamageData
     {
+        friend class cOcdDamageInfo;
         friend class uEnemy;
     public:
         stDamageData();
@@ -125,6 +126,59 @@ inline void cOcdDamageInfo::setElementFinalType(cOcdDamageInfo::ELEMENT_FINAL_TY
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+#include <string.h>
+inline void cOcdDamageInfo::clear() {
+    mWepElmentType = nDDOGame::ELEMENT_TYPE_NONE;
+    mEnchantOcdType = nDDOGame::ELEMENT_TYPE_NONE;
+    mEnchantResultType = nDDOGame::ELEMENT_TYPE_NONE;
+    mElementResultType = nDDOGame::ELEMENT_TYPE_NONE;
+    mIsElementNone = false;
+    mWepItemRank = 1u;
+    mElementFinalType = FINAL_ELEMENT_NONE;
+    for (u32 i = 0; i < 31u; i++) {
+        mOcdBadData[i].clear();
+        mOcdBadData[i].mOcdUID = (0x1000u | i) + 1u;
+    }
+    mOcdIrAdj = 1.0f;
+}
+
+inline void* cOcdDamageInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cOcdDamageInfo::DTI)->memAlloc(sz, align, ::cOcdDamageInfo::DTI.getID());
+}
+
+inline void cOcdDamageInfo::setOcdIrAdj(f32 adj) {
+    mOcdIrAdj = adj;
+}
+
+inline void cOcdDamageInfo::stDamageData::addOcdAttackAdj(nObjCollision::OCD_ATTACK_ADJ_TYPE type, f32 Adj) {
+    this->mOcdAttackAdj[type] += Adj;
+}
+
+inline void cOcdDamageInfo::stDamageData::addOcdDefenceAdj(nObjCollision::OCD_DEFENCE_ADJ_TYPE type, f32 Adj) {
+    mOcdDefenceAdj[type] += Adj;
+}
+
+inline void cOcdDamageInfo::stDamageData::clear() {
+    memset(this, 0, sizeof(*this));
+}
+
+inline f32 cOcdDamageInfo::stDamageData::getOcdAttackAdj(nObjCollision::OCD_ATTACK_ADJ_TYPE type) const {
+    return mOcdAttackAdj[type];
+}
+
+inline f32 cOcdDamageInfo::stDamageData::getOcdDefenceAdj(nObjCollision::OCD_DEFENCE_ADJ_TYPE type) const {
+    return mOcdDefenceAdj[type];
+}
+
+inline u32 cOcdDamageInfo::stDamageData::getOcdUID() const {
+    // unproven
+    return mOcdUID;
+}
+
+inline cOcdDamageInfo::stDamageData::stDamageData() {
+    clear();
+}
 
 inline void cOcdDamageInfo::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cOcdDamageInfo::DTI)->memFree(p_addr);

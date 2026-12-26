@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uArmor.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -18,6 +19,9 @@
 #include "cpRootComponent.h"
 #include "cpSoftBody.h"
 #include "../../XFramework/nDrawMaterial.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "rDDOModelMontage.h"
 #include "../../XFramework/rDeformWeightMap.h"
@@ -103,13 +107,13 @@ void uArmor::move() {
         *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpOwner) + 16)) & 0x3FF0000u) | ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16)) & 0xFC00FFFFu);
         this->uDDOModel::move();
         if (static_cast<unsigned char>(this->cUnit::mRno) == 1) {
-            this->cUnit::mRno = static_cast<u32>(static_cast<unsigned long>(this->cUnit::mRno & 0xFFFFFF00u) | static_cast<unsigned long>(static_cast<unsigned char>(this->cUnit::mRno + 1u)));
+            this->cUnit::mRno = (this->cUnit::mRno & 0xFFFFFF00u) | static_cast<unsigned char>(this->cUnit::mRno + 1u);
             if (mpSoftBody != nullptr) {
                 mpSoftBody->setActive(true);
             }
         } else {
             if (static_cast<unsigned char>(this->cUnit::mRno) == 0) {
-                this->cUnit::mRno = static_cast<u32>(static_cast<unsigned long>(this->cUnit::mRno & 0xFFFFFF00u) | static_cast<unsigned long>(static_cast<unsigned char>(this->cUnit::mRno + 1u)));
+                this->cUnit::mRno = (this->cUnit::mRno & 0xFFFFFF00u) | static_cast<unsigned char>(this->cUnit::mRno + 1u);
             }
         }
         if (mChangeColor) {
@@ -134,7 +138,6 @@ void uArmor::move() {
 }
 
 void uArmor::moveAfter() {
-    // Approximate from the ELF
     this->uDDOModel::moveAfter();
     if (isEnable()) {
         callbackUpdateMatrix();
@@ -193,8 +196,7 @@ void uArmor::createComponent() {
     t0->setOwner(static_cast<MtObject*>(this));
 }
 
-__attribute__((weak)) void uArmor::callbackUpdateMatrix() {
-    // Approximate from the ELF
+void uArmor::callbackUpdateMatrix() {
     updateLocalMatrix();
     updateWorldMatrix();
     uModel* v0_8 = mpOwner;
@@ -250,9 +252,28 @@ __attribute__((weak)) uArmor* uArmor::createArmorModel(cWeaponResTable* pWepResD
     return nullptr;
 }
 
-__attribute__((weak)) uArmor* uArmor::createArmorModel(uModel* pParent, rModel* pModelRes, rDeformWeightMap* pDwm) {
-    DDON_STUB("uArmor::createArmorModel")
-    return nullptr;
+uArmor* uArmor::createArmorModel(uModel* pParent, rModel* pModelRes, rDeformWeightMap* pDwm) {
+    if (pParent == nullptr) {
+        return nullptr;
+    }
+    if (pParent->getMoveLine() == NOT_CHAINED || pModelRes == nullptr) {
+        return nullptr;
+    }
+    // workaround
+    uArmor* pArmor = static_cast<uArmor*>(sUnitManager::newDDOModel(uArmor::DTI, nullptr).mpUnit);
+    if (pArmor == nullptr) {
+        return nullptr;
+    }
+    pArmor->mpModelRes = pModelRes;
+    pModelRes->addRef();
+    if (pDwm != nullptr) {
+        pArmor->mpDwmRes = pDwm;
+        pDwm->addRef();
+    }
+    pArmor->mpOwner = pParent;
+    sUnit* t0 = sUnit::getInstance();
+    t0->addBottom(static_cast<MOVE_LINE>(t0->getNextMoveLineId(pParent->getMoveLine())), pArmor, sUnitExt::GPT_PLAYER_SUB1);
+    return pArmor;
 }
 
 __attribute__((weak)) uArmor* uArmor::createArmorModelHumanEnemy(cWeaponResTable* pWepResData, uModel* pParent) {
@@ -260,27 +281,35 @@ __attribute__((weak)) uArmor* uArmor::createArmorModelHumanEnemy(cWeaponResTable
     return nullptr;
 }
 
-__attribute__((weak)) void uArmor::setParts() {
-    DDON_STUB("uArmor::setParts")
-    /* stub */
+void uArmor::setParts() {
+    if (mpWepResData != nullptr) {
+        ARC_TAGID ArcTagId = rArchiveListArray::convTagId(mpWepResData->getArcTag());
+        ARC_SEARCHID SearchId = rArchiveListArray::convSearchId("RES_ID_MONTAGE");
+        setParts(ArcTagId, SearchId, mPartsPatern);
+    }
 }
 
-__attribute__((weak)) void uArmor::setParts(u8 partsPatern) {
-    DDON_STUB("uArmor::setParts")
-    /* stub */
+void uArmor::setParts(u8 partsPatern) {
+    if (mpWepResData != nullptr) {
+        ARC_TAGID ArcTagId = rArchiveListArray::convTagId(mpWepResData->getArcTag());
+        ARC_SEARCHID SearchId = rArchiveListArray::convSearchId("RES_ID_MONTAGE");
+        setParts(ArcTagId, SearchId, partsPatern);
+    }
 }
 
-__attribute__((weak)) void uArmor::setColor(s8 colorPatern) {
-    DDON_STUB("uArmor::setColor")
-    /* stub */
+void uArmor::setColor(s8 colorPatern) {
+    if (mpWepResData != nullptr) {
+        ARC_TAGID ArcTagId = rArchiveListArray::convTagId(mpWepResData->getArcTag());
+        ARC_SEARCHID SearchId = rArchiveListArray::convSearchId("RES_ID_MONTAGE");
+        setColor(ArcTagId, SearchId, colorPatern);
+    }
 }
 
 inline uArmor::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uArmor::MyDTI uArmor::DTI("uArmor", &::uDDOModel::DTI, 9424ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uArmor::MyDTI::newInstance() const {
-    DDON_STUB("uArmor::MyDTI::newInstance")
-    return nullptr;
+MtObject* uArmor::MyDTI::newInstance() const {
+    return new (16u) uArmor;
 }
 

@@ -20,8 +20,10 @@
 #include "nNetworkDatabase.h"
 #include "nNetworkMatch.h"
 #include "nNetworkProtocol.h"
+#include "nNetworkRemoteCalls.h"
 #include "nNetworkRoute.h"
 #include "nNetworkSessionDriver.h"
+#include "nNetworkSessionListener.h"
 #include "nNetworkTagChecker.h"
 #include "nNetworkTransport.h"
 #include "sNetwork.h"
@@ -71,9 +73,18 @@ MtUI* nNetwork::Session::createUI(MtProperty& prop) {
     return this->::MtObject::createUI(prop);
 }
 
-__attribute__((weak)) void nNetwork::Session::setup() {
-    DDON_STUB("nNetwork::Session::setup")
-    /* stub */
+void nNetwork::Session::setup() {
+    mpPool = &sNetwork::mpInstance->mTransportPool;
+    mpDatabase = new (16) SessionDatabase;
+    mpConnect = new (16) Connect;
+    mpTransport = new (16) Transport;
+    mpMatch = new (16) Match;
+    ProtocolStandard* p_common = new (16) ProtocolStandard("[P00]PROTOCOL_COMMON", false);
+    p_common->mRedundancy = 1;
+    mpTransport->setProtocol(0, p_common);
+    ProtocolStandard* p_system = new (16) ProtocolStandard("[P03]PROTOCOL_SYSTEM", true);
+    p_system->mRedundancy = 0;
+    mpTransport->setProtocol(3, p_system);
 }
 
 void nNetwork::Session::move() {
@@ -96,10 +107,10 @@ void nNetwork::Session::recv() {
     mCallback.move();
 }
 
-__attribute__((weak)) void nNetwork::Session::dbgGetSummary(MtString& sum) {
+void nNetwork::Session::dbgGetSummary(MtString& sum) {
 }
 
-__attribute__((weak)) void nNetwork::Session::dbgPrintLog() {
+void nNetwork::Session::dbgPrintLog() {
 }
 
 bool nNetwork::Session::callback(u32 callback_index, s32 route_index, const void* data_ptr, u32 data_size) {
@@ -149,7 +160,6 @@ bool nNetwork::Session::addListener(nNetwork::SessionListener* p) {
 }
 
 void nNetwork::Session::removeListener(nNetwork::SessionListener* p) {
-    // Approximate from the ELF
     if (p == mpListener[0]) {
         mpListener[0] = nullptr;
     }
@@ -205,16 +215,45 @@ __attribute__((weak)) void nNetwork::Session::put(const void* buf, s32 size, s32
     /* stub */
 }
 
-__attribute__((weak)) bool nNetwork::Session::checkDst(s32 member_index, s32 dst) const {
-    DDON_STUB("nNetwork::Session::checkDst")
-    return {};
+bool nNetwork::Session::checkDst(s32 member_index, s32 dst) const {
+    if (static_cast<u32>(member_index) >= 16) {
+        return false;
+    }
+    if (!mpDatabase->isValid(member_index)) {
+        return false;
+    }
+    if (dst == SEND_LOCAL) {
+        return mpDatabase->isMySelf(member_index);
+    }
+    if (dst & SEND_X_SELF) {
+        if (mpDatabase->isMySelf(member_index)) {
+            return false;
+        }
+    }
+    if (dst & SEND_X_MUTE) {
+        if (mpDatabase->isMute(member_index)) {
+            return false;
+        }
+    }
+    if (dst & SEND_X_REST) {
+        if (mpDatabase->isRestrict(member_index)) {
+            return false;
+        }
+    }
+    if (dst <= SEND_MEMBER_MASK) {
+        return member_index == dst;
+    }
+    if (dst & SEND_ALL) {
+        return true;
+    }
+    u32 group_attr = (dst & SEND_GROUP_MASK) >> SEND_GROUP_SHIFT;
+    return (mpDatabase->getGroup(member_index) & group_attr) != 0;
 }
 
-__attribute__((weak)) void nNetwork::Session::updateMute(s32 member_index) {
+void nNetwork::Session::updateMute(s32 member_index) {
 }
 
 void nNetwork::Session::sendMessage(s32 index, cRemoteCall& call) {
-    // Approximate from the ELF
     u8 buffer[1024];
     MtMemoryStream stream(static_cast<void*>(buffer), 1024u, 2u);
     ::cRemoteCall::writeOut(stream, call);
@@ -223,14 +262,34 @@ void nNetwork::Session::sendMessage(s32 index, cRemoteCall& call) {
     put(static_cast<const void*>(t2), static_cast<s32>(t3), index, 16u, 3u);
 }
 
-__attribute__((weak)) void nNetwork::Session::recvMessage(s32 index, const void* data_ptr, u32 data_size) {
-    DDON_STUB("nNetwork::Session::recvMessage")
-    /* stub */
+void nNetwork::Session::recvMessage(s32 index, const void* data_ptr, u32 data_size) {
+    MtNetError t0;
+    MtMemoryStream stream(const_cast<void*>(data_ptr), data_size, MtMemoryStream::MODE_READ);
+    cRemoteCall* prpc = cRemoteCall::newInstance(stream);
+    if (prpc != nullptr) {
+        if (prpc->getDTI().getID() == RpcNetSystem_Leave::DTI.getID()) {
+            nNetwork::Route& t1 = mpDatabase->mRouteList[mpDatabase->getRouteIndex(index)];
+            t0 = MtNetError{MtNetError::SOCKET_DISCONNECT_PEER, MtNetError::ECAUSE_NONE, MtNetError::GENERAL};
+            t1.setFatal(t0);
+        }
+        mpMatch->process(index, prpc);
+        mTagChecker.process(index, prpc);
+        delete prpc;
+    }
 }
 
-__attribute__((weak)) void nNetwork::Session::removeDriver() {
-    DDON_STUB("nNetwork::Session::removeDriver")
-    /* stub */
+void nNetwork::Session::removeDriver() {
+    if (mDriver.getState() == 0) {
+        return;
+    }
+    mDriver.removeDriver();
+    mpConnect->removeRouteAll();
+    mpConnect->removeDriver();
+    mpDatabase->deleteMemberDataAll();
+    mUserIndex = 0;
+    mService = 0;
+    mTagChecker.final();
+    onFinalize();
 }
 
 void nNetwork::Session::updateUniqueId() {
@@ -241,79 +300,241 @@ void nNetwork::Session::updateUniqueId() {
     pcon->getUniqueId(&mUniqueId);
 }
 
-__attribute__((weak)) void nNetwork::Session::onCreateComplete(bool flag, MtNetError* err) {
-    DDON_STUB("nNetwork::Session::onCreateComplete")
-    /* stub */
+void nNetwork::Session::onCreateComplete(bool flag, MtNetError* err) {
+    if (mDriver.getState() == 6) {
+        return;
+    }
+    if (err != nullptr) {
+        mLastError = *err;
+    } else {
+        memset(&mLastError, 0, sizeof(mLastError));
+    }
+    sNetwork::getInstance()->procError(err);
+    nNetwork::SessionListener* list[16];
+    memcpy(list, mpListener, sizeof(list));
+    for (u32 i = 0; i < 16; i++) {
+        if (list[i] != nullptr) {
+            list[i]->onCreateComplete(flag, err);
+        }
+    }
 }
 
-__attribute__((weak)) void nNetwork::Session::onSearchComplete(bool flag, MtNetError* err) {
-    DDON_STUB("nNetwork::Session::onSearchComplete")
-    /* stub */
+void nNetwork::Session::onSearchComplete(bool flag, MtNetError* err) {
+    if (mDriver.getState() == 6) {
+        return;
+    }
+    if (err != nullptr) {
+        mLastError = *err;
+    } else {
+        memset(&mLastError, 0, sizeof(mLastError));
+    }
+    sNetwork::getInstance()->procError(err);
+    nNetwork::SessionListener* list[16];
+    memcpy(list, mpListener, sizeof(list));
+    for (u32 i = 0; i < 16; i++) {
+        if (list[i] != nullptr) {
+            list[i]->onSearchComplete(flag, err);
+        }
+    }
 }
 
-__attribute__((weak)) void nNetwork::Session::onJoinComplete(bool flag, MtNetError* err) {
-    DDON_STUB("nNetwork::Session::onJoinComplete")
-    /* stub */
+void nNetwork::Session::onJoinComplete(bool flag, MtNetError* err) {
+    if (mDriver.getState() == 6) {
+        return;
+    }
+    if (err != nullptr) {
+        mLastError = *err;
+    } else {
+        memset(&mLastError, 0, sizeof(mLastError));
+    }
+    sNetwork::getInstance()->procError(err);
+    nNetwork::SessionListener* list[16];
+    memcpy(list, mpListener, sizeof(list));
+    for (u32 i = 0; i < 16; i++) {
+        if (list[i] != nullptr) {
+            list[i]->onJoinComplete(flag, err);
+        }
+    }
 }
 
-__attribute__((weak)) void nNetwork::Session::onLockComplete(bool flag, bool lock, MtNetError* err) {
-    DDON_STUB("nNetwork::Session::onLockComplete")
-    /* stub */
+void nNetwork::Session::onLockComplete(bool flag, bool lock, MtNetError* err) {
+    if (mDriver.getState() == 6) {
+        return;
+    }
+    if (err != nullptr) {
+        mLastError = *err;
+    } else {
+        memset(&mLastError, 0, sizeof(mLastError));
+    }
+    sNetwork::getInstance()->procError(err);
+    nNetwork::SessionListener* list[16];
+    memcpy(list, mpListener, sizeof(list));
+    for (u32 i = 0; i < 16; i++) {
+        if (list[i] != nullptr) {
+            list[i]->onLockComplete(flag, lock, err);
+        }
+    }
 }
 
-__attribute__((weak)) void nNetwork::Session::onJoinMember(s32 index, MtNetSession::Member* member) {
-    DDON_STUB("nNetwork::Session::onJoinMember")
-    /* stub */
+void nNetwork::Session::onJoinMember(s32 index, MtNetSession::Member* member) {
+    if (mDriver.getState() == 6) {
+        return;
+    }
+    nNetwork::SessionListener* list[16];
+    memcpy(list, mpListener, sizeof(list));
+    for (u32 i = 0; i < 16; i++) {
+        if (list[i] != nullptr) {
+            list[i]->onJoinMember(index, member);
+        }
+    }
 }
 
-__attribute__((weak)) void nNetwork::Session::onEntryMember(s32 index, bool entry) {
-    DDON_STUB("nNetwork::Session::onEntryMember")
-    /* stub */
+void nNetwork::Session::onEntryMember(s32 index, bool entry) {
+    if (mDriver.getState() == 6) {
+        return;
+    }
+    nNetwork::SessionListener* list[16];
+    memcpy(list, mpListener, sizeof(list));
+    for (u32 i = 0; i < 16; i++) {
+        if (list[i] != nullptr) {
+            list[i]->onEntryMember(index, entry);
+        }
+    }
 }
 
-__attribute__((weak)) void nNetwork::Session::onLeaveMember(s32 index, MtNetSession::Member* member) {
-    DDON_STUB("nNetwork::Session::onLeaveMember")
-    /* stub */
+void nNetwork::Session::onLeaveMember(s32 index, MtNetSession::Member* member) {
+    if (mDriver.getState() == 6) {
+        return;
+    }
+    nNetwork::SessionListener* list[16];
+    memcpy(list, mpListener, sizeof(list));
+    for (u32 i = 0; i < 16; i++) {
+        if (list[i] != nullptr) {
+            list[i]->onLeaveMember(index, member);
+        }
+    }
 }
 
-__attribute__((weak)) void nNetwork::Session::onHostMemberChange(s32 index, MtNetSession::Member* member) {
-    DDON_STUB("nNetwork::Session::onHostMemberChange")
-    /* stub */
+void nNetwork::Session::onHostMemberChange(s32 index, MtNetSession::Member* member) {
+    if (mDriver.getState() == 6) {
+        return;
+    }
+    nNetwork::SessionListener* list[16];
+    memcpy(list, mpListener, sizeof(list));
+    for (u32 i = 0; i < 16; i++) {
+        if (list[i] != nullptr) {
+            list[i]->onHostMemberChange(index, member);
+        }
+    }
 }
 
-__attribute__((weak)) void nNetwork::Session::onSearchResult(MtNetSession::SearchResultList* list) {
-    DDON_STUB("nNetwork::Session::onSearchResult")
-    /* stub */
+void nNetwork::Session::onSearchResult(MtNetSession::SearchResultList* list) {
+    if (mDriver.getState() == 6) {
+        return;
+    }
+    nNetwork::SessionListener* listener[16];
+    memcpy(listener, mpListener, sizeof(listener));
+    for (u32 i = 0; i < 16; i++) {
+        if (listener[i] != nullptr) {
+            listener[i]->onSearchResult(list);
+        }
+    }
 }
 
-__attribute__((weak)) void nNetwork::Session::onInviteComplete() {
-    DDON_STUB("nNetwork::Session::onInviteComplete")
-    /* stub */
+void nNetwork::Session::onInviteComplete() {
+    if (mDriver.getState() == 6) {
+        return;
+    }
+    nNetwork::SessionListener* list[16];
+    memcpy(list, mpListener, sizeof(list));
+    for (u32 i = 0; i < 16; i++) {
+        if (list[i] != nullptr) {
+            list[i]->onInviteComplete();
+        }
+    }
 }
 
-__attribute__((weak)) void nNetwork::Session::onDrop(MtNetError* err) {
-    DDON_STUB("nNetwork::Session::onDrop")
-    /* stub */
+void nNetwork::Session::onDrop(MtNetError* err) {
+    if (mDriver.getState() == 6) {
+        return;
+    }
+    if ((mAttr & ATTR_FAIL_BEFORE_DROP) != 0) {
+        if (mDriver.getState() == 3) {
+            onCreateComplete(false, err);
+        }
+        if (mDriver.getState() == 4) {
+            onSearchComplete(false, err);
+        }
+        if (mDriver.getState() == 5) {
+            onJoinComplete(false, err);
+        }
+        if (mDriver.getState() == 9) {
+            onLockComplete(false, mpDatabase->isLock(), err);
+        }
+    }
+    if (err != nullptr) {
+        mLastError = *err;
+    }
+    sNetwork::getInstance()->procError(err);
+    nNetwork::SessionListener* list[16];
+    memcpy(list, mpListener, sizeof(list));
+    for (u32 i = 0; i < 16; i++) {
+        if (list[i] != nullptr) {
+            list[i]->onDrop(err);
+        }
+    }
 }
 
-__attribute__((weak)) void nNetwork::Session::onMatch() {
-    DDON_STUB("nNetwork::Session::onMatch")
-    /* stub */
+void nNetwork::Session::onMatch() {
+    if (mDriver.getState() == 6) {
+        return;
+    }
+    nNetwork::SessionListener* list[16];
+    memcpy(list, mpListener, sizeof(list));
+    for (u32 i = 0; i < 16; i++) {
+        if (list[i] != nullptr) {
+            list[i]->onMatch();
+        }
+    }
 }
 
-__attribute__((weak)) void nNetwork::Session::onTerminate() {
-    DDON_STUB("nNetwork::Session::onTerminate")
-    /* stub */
+void nNetwork::Session::onTerminate() {
+    if (mDriver.getState() == 6) {
+        return;
+    }
+    nNetwork::SessionListener* list[16];
+    memcpy(list, mpListener, sizeof(list));
+    for (u32 i = 0; i < 16; i++) {
+        if (list[i] != nullptr) {
+            list[i]->onTerminate();
+        }
+    }
 }
 
-__attribute__((weak)) void nNetwork::Session::onGameStart() {
-    DDON_STUB("nNetwork::Session::onGameStart")
-    /* stub */
+void nNetwork::Session::onGameStart() {
+    if (mDriver.getState() == 6) {
+        return;
+    }
+    nNetwork::SessionListener* list[16];
+    memcpy(list, mpListener, sizeof(list));
+    for (u32 i = 0; i < 16; i++) {
+        if (list[i] != nullptr) {
+            list[i]->onGameStart();
+        }
+    }
 }
 
-__attribute__((weak)) void nNetwork::Session::onGameEnd() {
-    DDON_STUB("nNetwork::Session::onGameEnd")
-    /* stub */
+void nNetwork::Session::onGameEnd() {
+    if (mDriver.getState() == 6) {
+        return;
+    }
+    nNetwork::SessionListener* list[16];
+    memcpy(list, mpListener, sizeof(list));
+    for (u32 i = 0; i < 16; i++) {
+        if (list[i] != nullptr) {
+            list[i]->onGameEnd();
+        }
+    }
 }
 
 inline nNetwork::Session::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -324,4 +545,16 @@ __attribute__((weak)) MtObject* nNetwork::Session::MyDTI::newInstance() const {
     DDON_STUB("nNetwork::Session::MyDTI::newInstance")
     return nullptr;
 }
+
+inline void nNetwork::Session::onFinalize() {
+    nNetwork::SessionListener* list[16];
+    memcpy(list, mpListener, sizeof(list));
+    for (u32 i = 0; i < 16; i++) {
+        if (list[i] != nullptr) {
+            list[i]->onFinalize();
+        }
+    }
+}
+
+template void nNetwork::Receiver<nNetwork::Session>::receive(int, const void*, unsigned int);
 

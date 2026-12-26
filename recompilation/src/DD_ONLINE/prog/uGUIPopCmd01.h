@@ -207,6 +207,7 @@ private:
     void evMove();
 public:
     template <typename T> void addItem(uGUIBase* pUnit, MT_CTSTR title, T pFunc, MtObject* pParam, uGUIPopBase::MODE mode, s32 errMsg);
+    template <typename T> void registEventCallBack(uGUIBase* pUnit, T pFunc);
 private:
     rGUI* mpGUIRes;  // offset: 0x988
     MtObject* mpSMenuObj;  // offset: 0x990
@@ -247,6 +248,35 @@ inline uGUIPopCmd01::stEventFunc::stEventFunc() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+template <typename T>
+void uGUIPopCmd01::addItem(uGUIBase* pUnit, MT_CTSTR title, T pFunc, MtObject* pParam, uGUIPopBase::MODE mode, s32 errMsg) {
+    _addItem(pUnit, title, static_cast<uGUIPopBase::DATA_FUNC>(pFunc), pParam, mode, errMsg);
+}
+
+inline void uGUIPopCmd01::setPosReserve(const MtVector3& vPos) {
+    mPosReserve = vPos;
+}
+
+inline uGUIPopCmd01::cItem::cItem() {
+    mpParentUnit = nullptr;
+    mpINST_selected_box00 = nullptr;
+    mpOBJ_msg_cmnd_box_m_cmnd_name = nullptr;
+    mpOBJ_msg_cmd_box_mouseover = nullptr;
+    mpFunc = nullptr;
+    mpFuncUnit = nullptr;
+    mpParam = nullptr;
+    mMode = uGUIPopBase::MODE_DEFAULT;
+    mErrMsgIdx = -1;
+}
+
+inline MtAllocator* uGUIPopCmd01::cItem::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIPopCmd01::cItem::DTI);
+}
+
+inline void* uGUIPopCmd01::cItem::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uGUIPopCmd01::cItem::DTI.getID());
+}
 
 inline MtAllocator* uGUIPopCmd01::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIPopCmd01::DTI);

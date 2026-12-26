@@ -332,15 +332,166 @@ inline void* cpPartnerPawn::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline void cpPartnerPawn::setRno(u32 r0, u32 r1) {
-    this->mRno0Bak = 1;
-    this->mRno0 = 1;
-    this->mRno1 = r1;
-}
-
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../MT/MtRandom.h"
+#include "aStage.h"
+#include "cHumanAction.h"
+#include "cpActionManager.h"
+#include "cpActionRequest.h"
+#include "cpInput.h"
+#include "cpMotionSe.h"
+#include "cpWaypoint.h"
+#include "rMyRoomActParam.h"
+#include "../../XFramework/sArea.h"
+#include "sMyRoom.h"
+#include "sQuestManagerExt.h"
+#include "uNpc.h"
+#include "uStageMyRoom.h"
+
+inline void cpPartnerPawn::changeEquip(s32 index) {
+    MtObject* pOwner = getOwner();
+    if (pOwner != nullptr) {
+        uNpc* pNpc = static_cast<uNpc*>(pOwner->cast(uNpc::DTI));
+        if (pNpc != nullptr) {
+            sMyRoom::getInstance()->setPawnWear(index);
+            s32 wear = sMyRoom::getInstance()->getPawnWear();
+            mIsCostume = wear >= 0;
+            sNpcManager::getInstance()->reqChangeEquipMyRoom(pNpc, wear + 1);
+        }
+    }
+}
+
+inline bool cpPartnerPawn::isClearTutorialQuest() {
+    return sQuestManagerExt::getInstance()->isClearedTutorialQuest(nQuest::QUEST_ID(60200000));
+}
+
+inline bool cpPartnerPawn::isMotionFinish() {
+    MtObject* pOwner = getOwner();
+    if (pOwner == nullptr) {
+        return false;
+    }
+    uNpc* pNpc = static_cast<uNpc*>(pOwner->cast(uNpc::DTI));
+    if (pNpc == nullptr) {
+        return false;
+    }
+    if (pNpc->getActMgrPtr()->getActionNo() == 0) {
+        return true;
+    }
+    if (pNpc->getMotionNo(0) == 2048) {
+        return true;
+    }
+    return false;
+}
+
+inline void cpPartnerPawn::reqGreetingVoice() {
+    uStageMyRoom* pStage = nullptr;
+    if (sArea::getInstance()->getArea(2) != nullptr) {
+        pStage = static_cast<aStage*>(sArea::getInstance()->getArea(2))->getStageMyRoom();
+    }
+    if (pStage == nullptr) {
+        return;
+    }
+    u32 voiceNo;
+    if (pStage->isCraftFurniture()) {
+        voiceNo = MES_COM_GREETING_CRAFT_FURNITURE;
+    } else if (pStage->isPawnInParty()) {
+        voiceNo = MES_COM_GREETING_IN_PARTY + MtRandom::instance.randomU32() % 2;
+    } else if (pStage->isWarpIn()) {
+        voiceNo = MES_COM_GREETING_IN_PARTY2;
+    } else {
+        voiceNo = MES_COM_GREETING_WAIT_MYROOM + MtRandom::instance.randomU32() % 2;
+    }
+    reqPawnVoice(voiceNo, false);
+}
+
+inline void cpPartnerPawn::setMotionSeVoice(bool flag) {
+    MtObject* pOwner = getOwner();
+    if (pOwner != nullptr) {
+        uNpc* pNpc = static_cast<uNpc*>(pOwner->cast(uNpc::DTI));
+        if (pNpc != nullptr) {
+            cpMotionSe* pMotionSe = static_cast<cpMotionSe*>(pNpc->getRootComponent()->find(cpMotionSe::DTI, true, true));
+            if (pMotionSe != nullptr) {
+                pMotionSe->setMotionSeCallFlag(1, flag);
+            }
+        }
+    }
+}
+
+inline void cpPartnerPawn::setMyRoomActParam(u32 act, bool isFirst) {
+    if (mprMyRoomActParam == nullptr) {
+        return;
+    }
+    u32 dataNum = mprMyRoomActParam->getDataNum();
+    if (act >= dataNum) {
+        return;
+    }
+    cMyRoomActParam* pParam = mprMyRoomActParam->getData(act);
+    if (pParam == nullptr) {
+        return;
+    }
+    mTargetPos = pParam->mPos;
+    mTargetWaypoint = pParam->mWaypoint;
+    mTargetDir = pParam->mAngleY;
+    mNpcMotNo = pParam->mNpcMotNo;
+    mStartIdx = 0;
+    mHokan = 0;
+}
+
+inline void cpPartnerPawn::setMyRoomAction(u32 act) {
+    u32 no = act & 0xfff;
+    if (act & 0x1000) {
+        mpActionRequest->requestArgAction(nHuman::ACT_SET_NPC_MOT_MY_ROOM, no, 0, 0, 1, 0.0f, 0.0f, 0.0f, 0.0f);
+    } else {
+        mpActionRequest->requestArgAction(nHuman::ACT_SET_NPC_MOT_MY_ROOM, no, 0, 0, 0, 0.0f, 0.0f, 0.0f, 0.0f);
+    }
+}
+
+inline void cpPartnerPawn::setNextMotion() {
+    MtObject* pOwner = getOwner();
+    if (pOwner != nullptr) {
+        uNpc* pNpc = static_cast<uNpc*>(pOwner->cast(uNpc::DTI));
+        if (pNpc != nullptr) {
+            if (mpActionManager != nullptr) {
+                if (mpActionManager->getActionNo() == nHuman::ACT_SET_NPC_MOT_MY_ROOM) {
+                    cHumanActSetNpcMotMyRoom* pAction = static_cast<cHumanActSetNpcMotMyRoom*>(mpActionManager->getAction());
+                    if (pAction != nullptr) {
+                        pAction->setNextMotion();
+                    }
+                }
+            }
+        }
+    }
+}
+
+inline void cpPartnerPawn::setRno(u32 r0, u32 r1) {
+    mRno0Bak = r0;
+    mRno1Bak = r1;
+    mRno0 = r0;
+    mRno1 = r1;
+}
+
+inline void cpPartnerPawn::setRno0(u32 r0) {
+    setRno(r0, 0);
+}
+
+inline void cpPartnerPawn::stopWaypoint() {
+    MtObject* pOwner = getOwner();
+    if (pOwner != nullptr) {
+        uNpc* pNpc = static_cast<uNpc*>(pOwner->cast(uNpc::DTI));
+        if (pNpc != nullptr) {
+            cpInput* pInput = pNpc->getInputPtr();
+            if (pInput != nullptr) {
+                pInput->mMoveInfo.type = 0;
+                pInput->mMoveInfo.speed = 0.0f;
+                if (mpWaypoint != nullptr) {
+                    mpWaypoint->setActive(false);
+                }
+            }
+        }
+    }
+}
 
 inline MtAllocator* cpPartnerPawn::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpPartnerPawn::DTI);

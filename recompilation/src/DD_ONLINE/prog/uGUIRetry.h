@@ -210,6 +210,28 @@ inline uGUIRetry::stCount::stCount() {
 #include "sGUIExt.h"
 #include "uGUISystemMsg.h"
 
+inline void uGUIRetry::adjustCursor() {
+    const u32 t1 = mpListCtrl != nullptr ? mpListCtrl->getCurrentPos() : 0;
+    if (t1 < SELECT_MAX) {
+        if (mItem[t1].mpInstNull != nullptr) {
+            mCursor.setPosTargetY(mItem[t1].mpInstNull->getPositionY(), false);
+        }
+    }
+}
+
+inline u32 uGUIRetry::getConfirmSelect() {
+    return mDialogResult;
+}
+
+inline u32 uGUIRetry::getListSelect() {
+    return mpListCtrl != nullptr ? mpListCtrl->getCurrentPos() : 0;
+}
+
+inline void uGUIRetry::resetDecideFlag() {
+    mIsDecide = false;
+    mIsCancel = false;
+}
+
 inline MtAllocator* uGUIRetry::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIRetry::DTI);
 }

@@ -2,7 +2,6 @@
 #include <new>
 #include "cGUIVariable.h"
 #include "../MT/MtDTI.h"
-#include "../MT/MtMemoryAllocator.h"
 #include "../MT/MtObject.h"
 #include "../MT/MtProperty.h"
 #include "../MT/MtPropertyList.h"
@@ -19,8 +18,11 @@ void* cGUIVarFloat::operator new(size_t sz, void* p_addr) {
 }
 
 cGUIVarFloat::cGUIVarFloat() {
-    DDON_STUB("cGUIVarFloat::cGUIVarFloat")
-    /* stub */
+    mValue = 0.0f;
+    mOldValue = 0.0f;
+    mInitValue = 0.0f;
+    mMaxValue = 100000.0f;
+    mMinValue = 0.0f;
 }
 
 MtUI* cGUIVarFloat::createUI(MtProperty& prop) {
@@ -41,14 +43,27 @@ s32 cGUIVarFloat::getS32() const {
     return static_cast<int>(mValue);
 }
 
-__attribute__((weak)) void cGUIVarFloat::set(f32 value, bool forceUpdate) {
-    DDON_STUB("cGUIVarFloat::set")
-    /* stub */
+void cGUIVarFloat::set(f32 value, bool forceUpdate) {
+    if (isLoopValue()) {
+        if (value < mMinValue) {
+            value = mMaxValue + value - mMinValue + 1.0f;
+        } else if (value > mMaxValue) {
+            value = mMinValue + value - mMaxValue - 1.0f;
+        }
+    } else {
+        value = (mMinValue > value) ? mMinValue : value;
+        value = (mMaxValue < value) ? mMaxValue : value;
+    }
+    if (mValue != value || forceUpdate) {
+        mOldValue = mValue;
+        mValue = value;
+        setUpdateFlag(true);
+    }
 }
 
 static auto ddon_emit_0x01b73940 __attribute__((used)) = &cGUIVarFloat::get;
 
-__attribute__((weak)) void cGUIVarFloat::setOld(f32 value) {
+void cGUIVarFloat::setOld(f32 value) {
 }
 
 static auto ddon_emit_0x01b73950 __attribute__((used)) = &cGUIVarFloat::getOld;
@@ -65,18 +80,25 @@ static auto ddon_emit_0x01b73910 __attribute__((used)) = &cGUIVarFloat::setMin;
 
 static auto ddon_emit_0x01b73900 __attribute__((used)) = &cGUIVarFloat::getMin;
 
-__attribute__((weak)) void cGUIVarFloat::setValue(f32 value) {
-    DDON_STUB("cGUIVarFloat::setValue")
-    /* stub */
+void cGUIVarFloat::setValue(f32 value) {
+    if ((mAttr & 2u) != 0) {
+        if (mMinValue > value) {
+            value = mMaxValue + value - mMinValue + 1.0f;
+        } else if (value > mMaxValue) {
+            value = mMinValue + value - mMaxValue + -1.0f;
+        }
+    } else {
+        value = mMinValue > value ? mMinValue : value;
+        value = mMaxValue < value ? mMaxValue : value;
+    }
+    if (mValue != value) {
+        mOldValue = mValue;
+        mValue = value;
+    }
 }
 
-inline cGUIVarFloat::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cGUIVarFloat::MyDTI cGUIVarFloat::DTI("cGUIVarFloat", &::cGUIVariable::DTI, 48ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cGUIVarFloat::MyDTI::newInstance() const {
-    DDON_STUB("cGUIVarFloat::MyDTI::newInstance")
-    return nullptr;
+MtObject* cGUIVarFloat::MyDTI::newInstance() const {
+    return new (16u) cGUIVarFloat;
 }
 
 const MtDTI& cGUIVarInt::getDTI() const {
@@ -88,8 +110,11 @@ void* cGUIVarInt::operator new(size_t sz, void* p_addr) {
 }
 
 cGUIVarInt::cGUIVarInt() {
-    DDON_STUB("cGUIVarInt::cGUIVarInt")
-    /* stub */
+    mValue = 0;
+    mOldValue = 0;
+    mInitValue = 0;
+    mMaxValue = 100000;
+    mMinValue = 0;
 }
 
 MtUI* cGUIVarInt::createUI(MtProperty& prop) {
@@ -123,14 +148,27 @@ s32 cGUIVarInt::getS32() const {
     return mValue;
 }
 
-__attribute__((weak)) void cGUIVarInt::set(s32 value, bool forceUpdate) {
-    DDON_STUB("cGUIVarInt::set")
-    /* stub */
+void cGUIVarInt::set(s32 value, bool forceUpdate) {
+    if (isLoopValue()) {
+        if (value < mMinValue) {
+            value = mMaxValue + value - mMinValue + 1;
+        } else if (value > mMaxValue) {
+            value = mMinValue + value - mMaxValue - 1;
+        }
+    } else {
+        value = (mMinValue > value) ? mMinValue : value;
+        value = (mMaxValue < value) ? mMaxValue : value;
+    }
+    if (mValue != value || forceUpdate) {
+        mOldValue = mValue;
+        mValue = value;
+        setUpdateFlag(true);
+    }
 }
 
 static auto ddon_emit_0x01b73800 __attribute__((used)) = &cGUIVarInt::get;
 
-__attribute__((weak)) void cGUIVarInt::setOld(s32 value) {
+void cGUIVarInt::setOld(s32 value) {
 }
 
 static auto ddon_emit_0x01b73810 __attribute__((used)) = &cGUIVarInt::getOld;
@@ -147,34 +185,62 @@ static auto ddon_emit_0x01b737d0 __attribute__((used)) = &cGUIVarInt::setMin;
 
 static auto ddon_emit_0x01b737c0 __attribute__((used)) = &cGUIVarInt::getMin;
 
-__attribute__((weak)) void cGUIVarInt::setValue(s32 value) {
-    DDON_STUB("cGUIVarInt::setValue")
-    /* stub */
+void cGUIVarInt::setValue(s32 value) {
+    if ((mAttr & 2u) != 0) {
+        if (mMinValue > value) {
+            value = mMaxValue + (value + 1 - mMinValue);
+        } else if (mMaxValue < value) {
+            value = value + mMinValue - 1 - mMaxValue;
+        }
+    } else {
+        if (mMinValue >= value) {
+            value = mMinValue;
+        }
+        if (mMaxValue <= value) {
+            value = mMaxValue;
+        }
+    }
+    if (mValue != value) {
+        mOldValue = mValue;
+        mValue = value;
+    }
 }
 
-__attribute__((weak)) void cGUIVarInt::incrementForProperty() {
-    DDON_STUB("cGUIVarInt::incrementForProperty")
-    /* stub */
+void cGUIVarInt::incrementForProperty() {
+    set(mValue + 1, false);
 }
 
-__attribute__((weak)) void cGUIVarInt::decrementForProperty() {
-    DDON_STUB("cGUIVarInt::decrementForProperty")
-    /* stub */
+void cGUIVarInt::decrementForProperty() {
+    s32 t0 = mValue - 1;
+    if ((mAttr & 2u) != 0) {
+        if (mMinValue > t0) {
+            t0 = mMaxValue + (t0 + 1 - mMinValue);
+        } else if (mMaxValue < t0) {
+            t0 = t0 + mMinValue - 1 - mMaxValue;
+        }
+    } else {
+        if (mMinValue >= t0) {
+            t0 = mMinValue;
+        }
+        if (mMaxValue <= t0) {
+            t0 = mMaxValue;
+        }
+    }
+    if (mValue != t0) {
+        mOldValue = mValue;
+        mValue = t0;
+        mUpdate = 1;
+    }
 }
 
-inline cGUIVarInt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cGUIVarInt::MyDTI cGUIVarInt::DTI("cGUIVarInt", &::cGUIVariable::DTI, 48ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cGUIVarInt::MyDTI::newInstance() const {
-    DDON_STUB("cGUIVarInt::MyDTI::newInstance")
-    return nullptr;
+MtObject* cGUIVarInt::MyDTI::newInstance() const {
+    return new (16u) cGUIVarInt;
 }
 
 cGUIVariable::~cGUIVariable() {
 }
 
-__attribute__((weak)) void cGUIVariable::createEventProperty(MtPropertyList& s) {
+void cGUIVariable::createEventProperty(MtPropertyList& s) {
 }
 
 const MT_CTSTR* cGUIVariable::getEventPropertyTooltip() {
@@ -182,15 +248,6 @@ const MT_CTSTR* cGUIVariable::getEventPropertyTooltip() {
 }
 
 static auto ddon_emit_0x01b73790 __attribute__((used)) = &cGUIVariable::setLoopValue;
-
-bool cGUIVariable::isLoopValue() const {
-    // Approximate from the ELF
-    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 12)) & 2) >> 1);
-}
-
-inline cGUIVariable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cGUIVariable::MyDTI cGUIVariable::DTI("cGUIVariable", &::MtObject::DTI, 24ul, 0u, 1u);
 
 MtObject* cGUIVariable::MyDTI::newInstance() const {
     return nullptr;
@@ -200,5 +257,24 @@ cGUIVarFloat::~cGUIVarFloat() {
 }
 
 cGUIVarInt::~cGUIVarInt() {
+}
+
+inline cGUIVariable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cGUIVariable::MyDTI cGUIVariable::DTI("cGUIVariable", &::MtObject::DTI, 24ul, 0u, 1u);
+
+inline cGUIVarInt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cGUIVarInt::MyDTI cGUIVarInt::DTI("cGUIVarInt", &::cGUIVariable::DTI, 48ul, 0u, 0u);
+
+inline cGUIVarFloat::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cGUIVarFloat::MyDTI cGUIVarFloat::DTI("cGUIVarFloat", &::cGUIVariable::DTI, 48ul, 0u, 0u);
+
+inline cGUIVariable::cGUIVariable() {
+    mId = 0xffffffff;
+    mAttr = 0;
+    mUpdate = 0;
+    mpName = nullptr;
 }
 

@@ -22,7 +22,6 @@ const MtDTI& cCnsBoneScaleCtrl::getDTI() const {
 }
 
 cCnsBoneScaleCtrl::cCnsBoneScaleCtrl() {
-    // Approximate from the ELF
     mbEnable = false;
     mpCnsBoneScale = nullptr;
     mStartScale = MtVector3::Zero;
@@ -63,17 +62,25 @@ __attribute__((weak)) bool cCnsBoneScaleCtrl::setScaleCtrl(u32 no, uModel* pMode
     return {};
 }
 
-__attribute__((weak)) void cCnsBoneScaleCtrl::update(f32 deltatime) {
-    DDON_STUB("cCnsBoneScaleCtrl::update")
-    /* stub */
+void cCnsBoneScaleCtrl::update(f32 deltatime) {
+    if (!mbEnable) {
+        return;
+    }
+    if (mpCnsBoneScale == nullptr) {
+        return;
+    }
+    mFrame += deltatime;
+    if (mFrame > mFrameMax) {
+        mFrame = mFrameMax;
+    }
+    f32 per = 1.0f;
+    if (mFrameMax > 1.0f) {
+        per = mFrame / mFrameMax;
+    }
+    mpCnsBoneScale->mScl = MtVector3::lerp(mStartScale, mScale, per);
 }
 
-inline cCnsBoneScaleCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cCnsBoneScaleCtrl::MyDTI cCnsBoneScaleCtrl::DTI("cCnsBoneScaleCtrl", &::MtObject::DTI, 80ul, 0u, 0u);
-
 MtObject* cCnsBoneScaleCtrl::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cCnsBoneScaleCtrl;
 }
 
@@ -84,7 +91,7 @@ const MtDTI& uCnsBoneScale::getDTI() const {
 uCnsBoneScale::~uCnsBoneScale() {
 }
 
-__attribute__((weak)) void uCnsBoneScale::setResource(cResource* pRes) {
+void uCnsBoneScale::setResource(cResource* pRes) {
 }
 
 cResource* uCnsBoneScale::getResource() {
@@ -124,15 +131,18 @@ MtUI* uCnsBoneScale::createUI(MtProperty& prop) {
     return this->uConstraint::createUI(prop);
 }
 
-__attribute__((weak)) void uCnsBoneScale::draw(cDraw* pDraw) {
+void uCnsBoneScale::draw(cDraw* pDraw) {
+}
+
+MtObject* uCnsBoneScale::MyDTI::newInstance() const {
+    return new (16u) uCnsBoneScale;
 }
 
 inline uCnsBoneScale::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uCnsBoneScale::MyDTI uCnsBoneScale::DTI("uCnsBoneScale", &::uConstraint::DTI, 192ul, 0u, 0u);
 
-MtObject* uCnsBoneScale::MyDTI::newInstance() const {
-    // Approximate from the ELF
-    return new (16u) uCnsBoneScale;
-}
+inline cCnsBoneScaleCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cCnsBoneScaleCtrl::MyDTI cCnsBoneScaleCtrl::DTI("cCnsBoneScaleCtrl", &::MtObject::DTI, 80ul, 0u, 0u);
 

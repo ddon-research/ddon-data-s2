@@ -123,6 +123,9 @@ inline void* rCharacterEditVoicePalette::operator new(size_t sz, void* p_addr) {
 inline rCharacterEditVoicePalette::rCharacterEditVoicePalette() {
 }
 
+inline rCharacterEditVoicePalette::~rCharacterEditVoicePalette() {
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"

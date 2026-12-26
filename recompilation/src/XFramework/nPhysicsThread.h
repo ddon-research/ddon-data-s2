@@ -3,6 +3,9 @@
 #include <cstdint>
 #include <cstddef>
 
+// Forward declarations
+namespace nPhysics { class System; }
+
 // Declarations
 namespace nPhysics { class Thread; }
 
@@ -15,6 +18,7 @@ using uintptr = __uintptr_t;
 namespace nPhysics {
     class Thread
     {
+        friend class nPhysics::System;
     private:
         Thread();
         ~Thread();
@@ -29,4 +33,20 @@ namespace nPhysics {
 }  // namespace nPhysics
 
 inline nPhysics::Thread::Thread() {
+}
+
+inline void nPhysics::Thread::addID(const uintptr id) {
+    if (mNumThreadID < MAX_THREAD) {
+        mThreadID[mNumThreadID] = id;
+        mNumThreadID++;
+    }
+}
+
+inline u32 nPhysics::Thread::getIndex(const uintptr id) {
+    for (u32 i = 0; i < mNumThreadID; i++) {
+        if (mThreadID[i] == id) {
+            return i;
+        }
+    }
+    return -1;
 }

@@ -142,6 +142,9 @@ inline cCamExParamPhoto::cCamExParamPhoto() {
     this->::cCamExParam::mType = static_cast<nCameraGame::CAMERA_TYPE>(15);
 }
 
+inline cCamExParamPhoto::~cCamExParamPhoto() {
+}
+
 inline void* cCamImpPhoto::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }

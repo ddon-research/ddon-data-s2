@@ -60,7 +60,7 @@ MT_CTSTR rLayout::getExt() const {
     return "lot";
 }
 
-__attribute__((weak)) bool rLayout::load(MtStream& in) {
+bool rLayout::load(MtStream& in) {
         this->destruct();
         MtDataReader r(in, 0x1000);
         if (r.readU32() != 0x746f6c) {
@@ -399,290 +399,289 @@ __attribute__((weak)) bool rLayout::load(MtStream& in) {
         return true;
 }
 
-__attribute__((weak)) void rLayout::destruct() {
-        if (this->getDTI().getID() == rLayout::DTI.getID() && this->mpSetInfoBuffer != nullptr) {
-            SetInfoBuffer buffer;
-            u32 MemoryPos = 0;
-            buffer.pSetInfoEnemy = nullptr;
-            if (this->mSetInfoNeedNums[0] != 0) {
-                buffer.pSetInfoEnemy = reinterpret_cast<cSetInfoEnemy*>(static_cast<u8*>(this->mpSetInfoBuffer) + MemoryPos);
-                MemoryPos += sizeof(cSetInfoEnemy) * this->mSetInfoNeedNums[0];
-            }
-            buffer.pSetInfoNpc = nullptr;
-            if (this->mSetInfoNeedNums[1] != 0) {
-                buffer.pSetInfoNpc = reinterpret_cast<cSetInfoNpc*>(static_cast<u8*>(this->mpSetInfoBuffer) + MemoryPos);
-                MemoryPos += sizeof(cSetInfoNpc) * this->mSetInfoNeedNums[1];
-            }
-            buffer.pSetInfoGeneralPoint = nullptr;
-            if (this->mSetInfoNeedNums[2] != 0) {
-                buffer.pSetInfoGeneralPoint = reinterpret_cast<cSetInfoGeneralPoint*>(static_cast<u8*>(this->mpSetInfoBuffer) + MemoryPos);
-                MemoryPos += sizeof(cSetInfoGeneralPoint) * this->mSetInfoNeedNums[2];
-            }
-            buffer.pSetInfoOm = nullptr;
-            if (this->mSetInfoNeedNums[3] != 0) {
-                buffer.pSetInfoOm = reinterpret_cast<cSetInfoOm*>(static_cast<u8*>(this->mpSetInfoBuffer) + MemoryPos);
-                MemoryPos += sizeof(cSetInfoOm) * this->mSetInfoNeedNums[3];
-            }
-            buffer.pSetInfoOmBoard = nullptr;
-            if (this->mSetInfoNeedNums[4] != 0) {
-                buffer.pSetInfoOmBoard = reinterpret_cast<cSetInfoOmBoard*>(static_cast<u8*>(this->mpSetInfoBuffer) + MemoryPos);
-                MemoryPos += sizeof(cSetInfoOmBoard) * this->mSetInfoNeedNums[4];
-            }
-            buffer.pSetInfoOmBowlOfLife = nullptr;
-            if (this->mSetInfoNeedNums[5] != 0) {
-                buffer.pSetInfoOmBowlOfLife = reinterpret_cast<cSetInfoOmBowlOfLife*>(static_cast<u8*>(this->mpSetInfoBuffer) + MemoryPos);
-                MemoryPos += sizeof(cSetInfoOmBowlOfLife) * this->mSetInfoNeedNums[5];
-            }
-            buffer.pSetInfoOmCtrl = nullptr;
-            if (this->mSetInfoNeedNums[6] != 0) {
-                buffer.pSetInfoOmCtrl = reinterpret_cast<cSetInfoOmCtrl*>(static_cast<u8*>(this->mpSetInfoBuffer) + MemoryPos);
-                MemoryPos += sizeof(cSetInfoOmCtrl) * this->mSetInfoNeedNums[6];
-            }
-            buffer.pSetInfoOmDoor = nullptr;
-            if (this->mSetInfoNeedNums[7] != 0) {
-                buffer.pSetInfoOmDoor = reinterpret_cast<cSetInfoOmDoor*>(static_cast<u8*>(this->mpSetInfoBuffer) + MemoryPos);
-                MemoryPos += sizeof(cSetInfoOmDoor) * this->mSetInfoNeedNums[7];
-            }
-            buffer.pSetInfoOmElfSW = nullptr;
-            if (this->mSetInfoNeedNums[8] != 0) {
-                buffer.pSetInfoOmElfSW = reinterpret_cast<cSetInfoOmElfSW*>(static_cast<u8*>(this->mpSetInfoBuffer) + MemoryPos);
-                MemoryPos += sizeof(cSetInfoOmElfSW) * this->mSetInfoNeedNums[8];
-            }
-            buffer.pSetInfoOmFall = nullptr;
-            if (this->mSetInfoNeedNums[9] != 0) {
-                buffer.pSetInfoOmFall = reinterpret_cast<cSetInfoOmFall*>(static_cast<u8*>(this->mpSetInfoBuffer) + MemoryPos);
-                MemoryPos += sizeof(cSetInfoOmFall) * this->mSetInfoNeedNums[9];
-            }
-            buffer.pSetInfoOmGather = nullptr;
-            if (this->mSetInfoNeedNums[10] != 0) {
-                buffer.pSetInfoOmGather = reinterpret_cast<cSetInfoOmGather*>(static_cast<u8*>(this->mpSetInfoBuffer) + MemoryPos);
-                MemoryPos += sizeof(cSetInfoOmGather) * this->mSetInfoNeedNums[10];
-            }
-            buffer.pSetInfoOmTreasureBox = nullptr;
-            if (this->mSetInfoNeedNums[11] != 0) {
-                buffer.pSetInfoOmTreasureBox = reinterpret_cast<cSetInfoOmTreasureBox*>(static_cast<u8*>(this->mpSetInfoBuffer) + MemoryPos);
-                MemoryPos += sizeof(cSetInfoOmTreasureBox) * this->mSetInfoNeedNums[11];
-            }
-            buffer.pSetInfoOmHakuryuu = nullptr;
-            if (this->mSetInfoNeedNums[12] != 0) {
-                buffer.pSetInfoOmHakuryuu = reinterpret_cast<cSetInfoOmHakuryuu*>(static_cast<u8*>(this->mpSetInfoBuffer) + MemoryPos);
-                MemoryPos += sizeof(cSetInfoOmHakuryuu) * this->mSetInfoNeedNums[12];
-            }
-            buffer.pSetInfoOmHeal = nullptr;
-            if (this->mSetInfoNeedNums[13] != 0) {
-                buffer.pSetInfoOmHeal = reinterpret_cast<cSetInfoOmHeal*>(static_cast<u8*>(this->mpSetInfoBuffer) + MemoryPos);
-                MemoryPos += sizeof(cSetInfoOmHeal) * this->mSetInfoNeedNums[13];
-            }
-            buffer.pSetInfoOmLadder = nullptr;
-            if (this->mSetInfoNeedNums[14] != 0) {
-                buffer.pSetInfoOmLadder = reinterpret_cast<cSetInfoOmLadder*>(static_cast<u8*>(this->mpSetInfoBuffer) + MemoryPos);
-                MemoryPos += sizeof(cSetInfoOmLadder) * this->mSetInfoNeedNums[14];
-            }
-            buffer.pSetInfoOmLever = nullptr;
-            if (this->mSetInfoNeedNums[15] != 0) {
-                buffer.pSetInfoOmLever = reinterpret_cast<cSetInfoOmLever*>(static_cast<u8*>(this->mpSetInfoBuffer) + MemoryPos);
-                MemoryPos += sizeof(cSetInfoOmLever) * this->mSetInfoNeedNums[15];
-            }
-            buffer.pSetInfoOmNav = nullptr;
-            if (this->mSetInfoNeedNums[16] != 0) {
-                buffer.pSetInfoOmNav = reinterpret_cast<cSetInfoOmNav*>(static_cast<u8*>(this->mpSetInfoBuffer) + MemoryPos);
-                MemoryPos += sizeof(cSetInfoOmNav) * this->mSetInfoNeedNums[16];
-            }
-            buffer.pSetInfoOmRange = nullptr;
-            if (this->mSetInfoNeedNums[17] != 0) {
-                buffer.pSetInfoOmRange = reinterpret_cast<cSetInfoOmRange*>(static_cast<u8*>(this->mpSetInfoBuffer) + MemoryPos);
-                MemoryPos += sizeof(cSetInfoOmRange) * this->mSetInfoNeedNums[17];
-            }
-            buffer.pSetInfoOmText = nullptr;
-            if (this->mSetInfoNeedNums[18] != 0) {
-                buffer.pSetInfoOmText = reinterpret_cast<cSetInfoOmText*>(static_cast<u8*>(this->mpSetInfoBuffer) + MemoryPos);
-                MemoryPos += sizeof(cSetInfoOmText) * this->mSetInfoNeedNums[18];
-            }
-            buffer.pSetInfoOmWall = nullptr;
-            if (this->mSetInfoNeedNums[19] != 0) {
-                buffer.pSetInfoOmWall = reinterpret_cast<cSetInfoOmWall*>(static_cast<u8*>(this->mpSetInfoBuffer) + MemoryPos);
-                MemoryPos += sizeof(cSetInfoOmWall) * this->mSetInfoNeedNums[19];
-            }
-            buffer.pSetInfoOmWarp = nullptr;
-            if (this->mSetInfoNeedNums[20] != 0) {
-                buffer.pSetInfoOmWarp = reinterpret_cast<cSetInfoOmWarp*>(static_cast<u8*>(this->mpSetInfoBuffer) + MemoryPos);
-                MemoryPos += sizeof(cSetInfoOmWarp) * this->mSetInfoNeedNums[20];
-            }
-            {
-                u32 t200 = this->mSetInfoNeedNums[0];
-                cSetInfoEnemy* t300 = buffer.pSetInfoEnemy;
-                for (u32 i = 0; i < t200; i++) {
-                    t300[i].~cSetInfoEnemy();
-                }
-            }
-            {
-                u32 t201 = this->mSetInfoNeedNums[1];
-                cSetInfoNpc* t301 = buffer.pSetInfoNpc;
-                for (u32 i = 0; i < t201; i++) {
-                    t301[i].~cSetInfoNpc();
-                }
-            }
-            {
-                u32 t202 = this->mSetInfoNeedNums[2];
-                cSetInfoGeneralPoint* t302 = buffer.pSetInfoGeneralPoint;
-                for (u32 i = 0; i < t202; i++) {
-                    t302[i].~cSetInfoGeneralPoint();
-                }
-            }
-            {
-                u32 t203 = this->mSetInfoNeedNums[3];
-                cSetInfoOm* t303 = buffer.pSetInfoOm;
-                for (u32 i = 0; i < t203; i++) {
-                    t303[i].~cSetInfoOm();
-                }
-            }
-            {
-                u32 t204 = this->mSetInfoNeedNums[4];
-                cSetInfoOmBoard* t304 = buffer.pSetInfoOmBoard;
-                for (u32 i = 0; i < t204; i++) {
-                    t304[i].~cSetInfoOmBoard();
-                }
-            }
-            {
-                u32 t205 = this->mSetInfoNeedNums[5];
-                cSetInfoOmBowlOfLife* t305 = buffer.pSetInfoOmBowlOfLife;
-                for (u32 i = 0; i < t205; i++) {
-                    t305[i].~cSetInfoOmBowlOfLife();
-                }
-            }
-            {
-                u32 t206 = this->mSetInfoNeedNums[6];
-                cSetInfoOmCtrl* t306 = buffer.pSetInfoOmCtrl;
-                for (u32 i = 0; i < t206; i++) {
-                    t306[i].~cSetInfoOmCtrl();
-                }
-            }
-            {
-                u32 t207 = this->mSetInfoNeedNums[7];
-                cSetInfoOmDoor* t307 = buffer.pSetInfoOmDoor;
-                for (u32 i = 0; i < t207; i++) {
-                    t307[i].~cSetInfoOmDoor();
-                }
-            }
-            {
-                u32 t208 = this->mSetInfoNeedNums[8];
-                cSetInfoOmElfSW* t308 = buffer.pSetInfoOmElfSW;
-                for (u32 i = 0; i < t208; i++) {
-                    t308[i].~cSetInfoOmElfSW();
-                }
-            }
-            {
-                u32 t209 = this->mSetInfoNeedNums[9];
-                cSetInfoOmFall* t309 = buffer.pSetInfoOmFall;
-                for (u32 i = 0; i < t209; i++) {
-                    t309[i].~cSetInfoOmFall();
-                }
-            }
-            {
-                u32 t210 = this->mSetInfoNeedNums[10];
-                cSetInfoOmGather* t310 = buffer.pSetInfoOmGather;
-                for (u32 i = 0; i < t210; i++) {
-                    t310[i].~cSetInfoOmGather();
-                }
-            }
-            {
-                u32 t211 = this->mSetInfoNeedNums[11];
-                cSetInfoOmTreasureBox* t311 = buffer.pSetInfoOmTreasureBox;
-                for (u32 i = 0; i < t211; i++) {
-                    t311[i].~cSetInfoOmTreasureBox();
-                }
-            }
-            {
-                u32 t212 = this->mSetInfoNeedNums[12];
-                cSetInfoOmHakuryuu* t312 = buffer.pSetInfoOmHakuryuu;
-                for (u32 i = 0; i < t212; i++) {
-                    t312[i].~cSetInfoOmHakuryuu();
-                }
-            }
-            {
-                u32 t213 = this->mSetInfoNeedNums[13];
-                cSetInfoOmHeal* t313 = buffer.pSetInfoOmHeal;
-                for (u32 i = 0; i < t213; i++) {
-                    t313[i].~cSetInfoOmHeal();
-                }
-            }
-            {
-                u32 t214 = this->mSetInfoNeedNums[14];
-                cSetInfoOmLadder* t314 = buffer.pSetInfoOmLadder;
-                for (u32 i = 0; i < t214; i++) {
-                    t314[i].~cSetInfoOmLadder();
-                }
-            }
-            {
-                u32 t215 = this->mSetInfoNeedNums[15];
-                cSetInfoOmLever* t315 = buffer.pSetInfoOmLever;
-                for (u32 i = 0; i < t215; i++) {
-                    t315[i].~cSetInfoOmLever();
-                }
-            }
-            {
-                u32 t216 = this->mSetInfoNeedNums[16];
-                cSetInfoOmNav* t316 = buffer.pSetInfoOmNav;
-                for (u32 i = 0; i < t216; i++) {
-                    t316[i].~cSetInfoOmNav();
-                }
-            }
-            {
-                u32 t217 = this->mSetInfoNeedNums[17];
-                cSetInfoOmRange* t317 = buffer.pSetInfoOmRange;
-                for (u32 i = 0; i < t217; i++) {
-                    t317[i].~cSetInfoOmRange();
-                }
-            }
-            {
-                u32 t218 = this->mSetInfoNeedNums[18];
-                cSetInfoOmText* t318 = buffer.pSetInfoOmText;
-                for (u32 i = 0; i < t218; i++) {
-                    t318[i].~cSetInfoOmText();
-                }
-            }
-            {
-                u32 t219 = this->mSetInfoNeedNums[19];
-                cSetInfoOmWall* t319 = buffer.pSetInfoOmWall;
-                for (u32 i = 0; i < t219; i++) {
-                    t319[i].~cSetInfoOmWall();
-                }
-            }
-            {
-                u32 t220 = this->mSetInfoNeedNums[20];
-                cSetInfoOmWarp* t320 = buffer.pSetInfoOmWarp;
-                for (u32 i = 0; i < t220; i++) {
-                    t320[i].~cSetInfoOmWarp();
-                }
-            }
-            MtMemoryAllocator::getAllocator(rLayout::DTI)->memFree(this->mpSetInfoBuffer);
-            this->mpSetInfoBuffer = nullptr;
-            for (u32 i = 0; i < this->mSetInfoSingleNewArray.mLength; i++) {
-                if (this->mSetInfoSingleNewArray.mpArray[i] != nullptr) {
-                    delete this->mSetInfoSingleNewArray.mpArray[i];
-                }
-            }
-            if (this->mSetInfoSingleNewArray.mpArray != nullptr) {
-                MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(this->mSetInfoSingleNewArray.mpArray);
-            }
-            this->mSetInfoSingleNewArray.mpArray = nullptr;
-            this->mSetInfoSingleNewArray.mBufsiz = 0;
-            this->mSetInfoSingleNewArray.mLength = 0;
-            for (u32 i = 0; i < this->mArrayNum; i++) {
-                this->mpArray[i].mpInfo = nullptr;
-                this->mpArray[i].~SetInfo();
-            }
-        } else {
-            for (u32 i = 0; i < this->mArrayNum; i++) {
-                this->mpArray[i].~SetInfo();
+void rLayout::destruct() {
+    if (this->getDTI().getID() == rLayout::DTI.getID() && this->mpSetInfoBuffer != nullptr) {
+        SetInfoBuffer buffer;
+        u32 MemoryPos = 0;
+        buffer.pSetInfoEnemy = nullptr;
+        if (this->mSetInfoNeedNums[0] != 0) {
+            buffer.pSetInfoEnemy = reinterpret_cast<cSetInfoEnemy*>(static_cast<u8*>(this->mpSetInfoBuffer) + MemoryPos);
+            MemoryPos += sizeof(cSetInfoEnemy) * this->mSetInfoNeedNums[0];
+        }
+        buffer.pSetInfoNpc = nullptr;
+        if (this->mSetInfoNeedNums[1] != 0) {
+            buffer.pSetInfoNpc = reinterpret_cast<cSetInfoNpc*>(static_cast<u8*>(this->mpSetInfoBuffer) + MemoryPos);
+            MemoryPos += sizeof(cSetInfoNpc) * this->mSetInfoNeedNums[1];
+        }
+        buffer.pSetInfoGeneralPoint = nullptr;
+        if (this->mSetInfoNeedNums[2] != 0) {
+            buffer.pSetInfoGeneralPoint = reinterpret_cast<cSetInfoGeneralPoint*>(static_cast<u8*>(this->mpSetInfoBuffer) + MemoryPos);
+            MemoryPos += sizeof(cSetInfoGeneralPoint) * this->mSetInfoNeedNums[2];
+        }
+        buffer.pSetInfoOm = nullptr;
+        if (this->mSetInfoNeedNums[3] != 0) {
+            buffer.pSetInfoOm = reinterpret_cast<cSetInfoOm*>(static_cast<u8*>(this->mpSetInfoBuffer) + MemoryPos);
+            MemoryPos += sizeof(cSetInfoOm) * this->mSetInfoNeedNums[3];
+        }
+        buffer.pSetInfoOmBoard = nullptr;
+        if (this->mSetInfoNeedNums[4] != 0) {
+            buffer.pSetInfoOmBoard = reinterpret_cast<cSetInfoOmBoard*>(static_cast<u8*>(this->mpSetInfoBuffer) + MemoryPos);
+            MemoryPos += sizeof(cSetInfoOmBoard) * this->mSetInfoNeedNums[4];
+        }
+        buffer.pSetInfoOmBowlOfLife = nullptr;
+        if (this->mSetInfoNeedNums[5] != 0) {
+            buffer.pSetInfoOmBowlOfLife = reinterpret_cast<cSetInfoOmBowlOfLife*>(static_cast<u8*>(this->mpSetInfoBuffer) + MemoryPos);
+            MemoryPos += sizeof(cSetInfoOmBowlOfLife) * this->mSetInfoNeedNums[5];
+        }
+        buffer.pSetInfoOmCtrl = nullptr;
+        if (this->mSetInfoNeedNums[6] != 0) {
+            buffer.pSetInfoOmCtrl = reinterpret_cast<cSetInfoOmCtrl*>(static_cast<u8*>(this->mpSetInfoBuffer) + MemoryPos);
+            MemoryPos += sizeof(cSetInfoOmCtrl) * this->mSetInfoNeedNums[6];
+        }
+        buffer.pSetInfoOmDoor = nullptr;
+        if (this->mSetInfoNeedNums[7] != 0) {
+            buffer.pSetInfoOmDoor = reinterpret_cast<cSetInfoOmDoor*>(static_cast<u8*>(this->mpSetInfoBuffer) + MemoryPos);
+            MemoryPos += sizeof(cSetInfoOmDoor) * this->mSetInfoNeedNums[7];
+        }
+        buffer.pSetInfoOmElfSW = nullptr;
+        if (this->mSetInfoNeedNums[8] != 0) {
+            buffer.pSetInfoOmElfSW = reinterpret_cast<cSetInfoOmElfSW*>(static_cast<u8*>(this->mpSetInfoBuffer) + MemoryPos);
+            MemoryPos += sizeof(cSetInfoOmElfSW) * this->mSetInfoNeedNums[8];
+        }
+        buffer.pSetInfoOmFall = nullptr;
+        if (this->mSetInfoNeedNums[9] != 0) {
+            buffer.pSetInfoOmFall = reinterpret_cast<cSetInfoOmFall*>(static_cast<u8*>(this->mpSetInfoBuffer) + MemoryPos);
+            MemoryPos += sizeof(cSetInfoOmFall) * this->mSetInfoNeedNums[9];
+        }
+        buffer.pSetInfoOmGather = nullptr;
+        if (this->mSetInfoNeedNums[10] != 0) {
+            buffer.pSetInfoOmGather = reinterpret_cast<cSetInfoOmGather*>(static_cast<u8*>(this->mpSetInfoBuffer) + MemoryPos);
+            MemoryPos += sizeof(cSetInfoOmGather) * this->mSetInfoNeedNums[10];
+        }
+        buffer.pSetInfoOmTreasureBox = nullptr;
+        if (this->mSetInfoNeedNums[11] != 0) {
+            buffer.pSetInfoOmTreasureBox = reinterpret_cast<cSetInfoOmTreasureBox*>(static_cast<u8*>(this->mpSetInfoBuffer) + MemoryPos);
+            MemoryPos += sizeof(cSetInfoOmTreasureBox) * this->mSetInfoNeedNums[11];
+        }
+        buffer.pSetInfoOmHakuryuu = nullptr;
+        if (this->mSetInfoNeedNums[12] != 0) {
+            buffer.pSetInfoOmHakuryuu = reinterpret_cast<cSetInfoOmHakuryuu*>(static_cast<u8*>(this->mpSetInfoBuffer) + MemoryPos);
+            MemoryPos += sizeof(cSetInfoOmHakuryuu) * this->mSetInfoNeedNums[12];
+        }
+        buffer.pSetInfoOmHeal = nullptr;
+        if (this->mSetInfoNeedNums[13] != 0) {
+            buffer.pSetInfoOmHeal = reinterpret_cast<cSetInfoOmHeal*>(static_cast<u8*>(this->mpSetInfoBuffer) + MemoryPos);
+            MemoryPos += sizeof(cSetInfoOmHeal) * this->mSetInfoNeedNums[13];
+        }
+        buffer.pSetInfoOmLadder = nullptr;
+        if (this->mSetInfoNeedNums[14] != 0) {
+            buffer.pSetInfoOmLadder = reinterpret_cast<cSetInfoOmLadder*>(static_cast<u8*>(this->mpSetInfoBuffer) + MemoryPos);
+            MemoryPos += sizeof(cSetInfoOmLadder) * this->mSetInfoNeedNums[14];
+        }
+        buffer.pSetInfoOmLever = nullptr;
+        if (this->mSetInfoNeedNums[15] != 0) {
+            buffer.pSetInfoOmLever = reinterpret_cast<cSetInfoOmLever*>(static_cast<u8*>(this->mpSetInfoBuffer) + MemoryPos);
+            MemoryPos += sizeof(cSetInfoOmLever) * this->mSetInfoNeedNums[15];
+        }
+        buffer.pSetInfoOmNav = nullptr;
+        if (this->mSetInfoNeedNums[16] != 0) {
+            buffer.pSetInfoOmNav = reinterpret_cast<cSetInfoOmNav*>(static_cast<u8*>(this->mpSetInfoBuffer) + MemoryPos);
+            MemoryPos += sizeof(cSetInfoOmNav) * this->mSetInfoNeedNums[16];
+        }
+        buffer.pSetInfoOmRange = nullptr;
+        if (this->mSetInfoNeedNums[17] != 0) {
+            buffer.pSetInfoOmRange = reinterpret_cast<cSetInfoOmRange*>(static_cast<u8*>(this->mpSetInfoBuffer) + MemoryPos);
+            MemoryPos += sizeof(cSetInfoOmRange) * this->mSetInfoNeedNums[17];
+        }
+        buffer.pSetInfoOmText = nullptr;
+        if (this->mSetInfoNeedNums[18] != 0) {
+            buffer.pSetInfoOmText = reinterpret_cast<cSetInfoOmText*>(static_cast<u8*>(this->mpSetInfoBuffer) + MemoryPos);
+            MemoryPos += sizeof(cSetInfoOmText) * this->mSetInfoNeedNums[18];
+        }
+        buffer.pSetInfoOmWall = nullptr;
+        if (this->mSetInfoNeedNums[19] != 0) {
+            buffer.pSetInfoOmWall = reinterpret_cast<cSetInfoOmWall*>(static_cast<u8*>(this->mpSetInfoBuffer) + MemoryPos);
+            MemoryPos += sizeof(cSetInfoOmWall) * this->mSetInfoNeedNums[19];
+        }
+        buffer.pSetInfoOmWarp = nullptr;
+        if (this->mSetInfoNeedNums[20] != 0) {
+            buffer.pSetInfoOmWarp = reinterpret_cast<cSetInfoOmWarp*>(static_cast<u8*>(this->mpSetInfoBuffer) + MemoryPos);
+            MemoryPos += sizeof(cSetInfoOmWarp) * this->mSetInfoNeedNums[20];
+        }
+        {
+            u32 t200 = this->mSetInfoNeedNums[0];
+            cSetInfoEnemy* t300 = buffer.pSetInfoEnemy;
+            for (u32 i = 0; i < t200; i++) {
+                t300[i].~cSetInfoEnemy();
             }
         }
-        MtMemoryAllocator::getAllocator(rLayout::DTI)->memFree(this->mpArray);
-        this->clear();
+        {
+            u32 t201 = this->mSetInfoNeedNums[1];
+            cSetInfoNpc* t301 = buffer.pSetInfoNpc;
+            for (u32 i = 0; i < t201; i++) {
+                t301[i].~cSetInfoNpc();
+            }
+        }
+        {
+            u32 t202 = this->mSetInfoNeedNums[2];
+            cSetInfoGeneralPoint* t302 = buffer.pSetInfoGeneralPoint;
+            for (u32 i = 0; i < t202; i++) {
+                t302[i].~cSetInfoGeneralPoint();
+            }
+        }
+        {
+            u32 t203 = this->mSetInfoNeedNums[3];
+            cSetInfoOm* t303 = buffer.pSetInfoOm;
+            for (u32 i = 0; i < t203; i++) {
+                t303[i].~cSetInfoOm();
+            }
+        }
+        {
+            u32 t204 = this->mSetInfoNeedNums[4];
+            cSetInfoOmBoard* t304 = buffer.pSetInfoOmBoard;
+            for (u32 i = 0; i < t204; i++) {
+                t304[i].~cSetInfoOmBoard();
+            }
+        }
+        {
+            u32 t205 = this->mSetInfoNeedNums[5];
+            cSetInfoOmBowlOfLife* t305 = buffer.pSetInfoOmBowlOfLife;
+            for (u32 i = 0; i < t205; i++) {
+                t305[i].~cSetInfoOmBowlOfLife();
+            }
+        }
+        {
+            u32 t206 = this->mSetInfoNeedNums[6];
+            cSetInfoOmCtrl* t306 = buffer.pSetInfoOmCtrl;
+            for (u32 i = 0; i < t206; i++) {
+                t306[i].~cSetInfoOmCtrl();
+            }
+        }
+        {
+            u32 t207 = this->mSetInfoNeedNums[7];
+            cSetInfoOmDoor* t307 = buffer.pSetInfoOmDoor;
+            for (u32 i = 0; i < t207; i++) {
+                t307[i].~cSetInfoOmDoor();
+            }
+        }
+        {
+            u32 t208 = this->mSetInfoNeedNums[8];
+            cSetInfoOmElfSW* t308 = buffer.pSetInfoOmElfSW;
+            for (u32 i = 0; i < t208; i++) {
+                t308[i].~cSetInfoOmElfSW();
+            }
+        }
+        {
+            u32 t209 = this->mSetInfoNeedNums[9];
+            cSetInfoOmFall* t309 = buffer.pSetInfoOmFall;
+            for (u32 i = 0; i < t209; i++) {
+                t309[i].~cSetInfoOmFall();
+            }
+        }
+        {
+            u32 t210 = this->mSetInfoNeedNums[10];
+            cSetInfoOmGather* t310 = buffer.pSetInfoOmGather;
+            for (u32 i = 0; i < t210; i++) {
+                t310[i].~cSetInfoOmGather();
+            }
+        }
+        {
+            u32 t211 = this->mSetInfoNeedNums[11];
+            cSetInfoOmTreasureBox* t311 = buffer.pSetInfoOmTreasureBox;
+            for (u32 i = 0; i < t211; i++) {
+                t311[i].~cSetInfoOmTreasureBox();
+            }
+        }
+        {
+            u32 t212 = this->mSetInfoNeedNums[12];
+            cSetInfoOmHakuryuu* t312 = buffer.pSetInfoOmHakuryuu;
+            for (u32 i = 0; i < t212; i++) {
+                t312[i].~cSetInfoOmHakuryuu();
+            }
+        }
+        {
+            u32 t213 = this->mSetInfoNeedNums[13];
+            cSetInfoOmHeal* t313 = buffer.pSetInfoOmHeal;
+            for (u32 i = 0; i < t213; i++) {
+                t313[i].~cSetInfoOmHeal();
+            }
+        }
+        {
+            u32 t214 = this->mSetInfoNeedNums[14];
+            cSetInfoOmLadder* t314 = buffer.pSetInfoOmLadder;
+            for (u32 i = 0; i < t214; i++) {
+                t314[i].~cSetInfoOmLadder();
+            }
+        }
+        {
+            u32 t215 = this->mSetInfoNeedNums[15];
+            cSetInfoOmLever* t315 = buffer.pSetInfoOmLever;
+            for (u32 i = 0; i < t215; i++) {
+                t315[i].~cSetInfoOmLever();
+            }
+        }
+        {
+            u32 t216 = this->mSetInfoNeedNums[16];
+            cSetInfoOmNav* t316 = buffer.pSetInfoOmNav;
+            for (u32 i = 0; i < t216; i++) {
+                t316[i].~cSetInfoOmNav();
+            }
+        }
+        {
+            u32 t217 = this->mSetInfoNeedNums[17];
+            cSetInfoOmRange* t317 = buffer.pSetInfoOmRange;
+            for (u32 i = 0; i < t217; i++) {
+                t317[i].~cSetInfoOmRange();
+            }
+        }
+        {
+            u32 t218 = this->mSetInfoNeedNums[18];
+            cSetInfoOmText* t318 = buffer.pSetInfoOmText;
+            for (u32 i = 0; i < t218; i++) {
+                t318[i].~cSetInfoOmText();
+            }
+        }
+        {
+            u32 t219 = this->mSetInfoNeedNums[19];
+            cSetInfoOmWall* t319 = buffer.pSetInfoOmWall;
+            for (u32 i = 0; i < t219; i++) {
+                t319[i].~cSetInfoOmWall();
+            }
+        }
+        {
+            u32 t220 = this->mSetInfoNeedNums[20];
+            cSetInfoOmWarp* t320 = buffer.pSetInfoOmWarp;
+            for (u32 i = 0; i < t220; i++) {
+                t320[i].~cSetInfoOmWarp();
+            }
+        }
+        MtMemoryAllocator::getAllocator(rLayout::DTI)->memFree(this->mpSetInfoBuffer);
+        this->mpSetInfoBuffer = nullptr;
+        for (u32 i = 0; i < this->mSetInfoSingleNewArray.mLength; i++) {
+            if (this->mSetInfoSingleNewArray.mpArray[i] != nullptr) {
+                delete this->mSetInfoSingleNewArray.mpArray[i];
+            }
+        }
+        if (this->mSetInfoSingleNewArray.mpArray != nullptr) {
+            MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(this->mSetInfoSingleNewArray.mpArray);
+        }
+        this->mSetInfoSingleNewArray.mpArray = nullptr;
+        this->mSetInfoSingleNewArray.mBufsiz = 0;
+        this->mSetInfoSingleNewArray.mLength = 0;
+        for (u32 i = 0; i < this->mArrayNum; i++) {
+            this->mpArray[i].mpInfo = nullptr;
+            this->mpArray[i].~SetInfo();
+        }
+    } else {
+        for (u32 i = 0; i < this->mArrayNum; i++) {
+            this->mpArray[i].~SetInfo();
+        }
+    }
+    MtMemoryAllocator::getAllocator(rLayout::DTI)->memFree(this->mpArray);
+    this->clear();
 }
 
 void rLayout::clear() {
-    // Approximate from the ELF
     mpArray = nullptr;
     mArrayNum = 0;
     mLotType = TYPE_SCR;
@@ -731,7 +730,7 @@ s32 rLayout::getID(u32 no) const {
     }
 }
 
-__attribute__((weak)) void rLayout::filePath2LayoutID(rLayout::TYPE& lotType, nLayout::stLayoutID& layoutID, MT_CTSTR filePath) {
+void rLayout::filePath2LayoutID(rLayout::TYPE& lotType, nLayout::stLayoutID& layoutID, MT_CTSTR filePath) {
     MtString fileTitle;
     {
         MtFilePath fp(filePath);
@@ -747,7 +746,7 @@ __attribute__((weak)) void rLayout::filePath2LayoutID(rLayout::TYPE& lotType, nL
     layoutID.mArea = gLot::getS32_Key(fileTitle, "st", false);
 }
 
-__attribute__((weak)) void rLayout::filePath2SplitID(nLayout::stSplitID& splitID, MT_CTSTR filePath) {
+void rLayout::filePath2SplitID(nLayout::stSplitID& splitID, MT_CTSTR filePath) {
     MtString fileTitle;
     {
         MtFilePath fp(filePath);
@@ -772,7 +771,6 @@ MT_CTSTR rLayout::typeKeyWord[5] = {
 };
 
 MtObject* rLayout::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) rLayout;
 }
 
@@ -798,7 +796,7 @@ void rLayout::SetInfo::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_STRING, "Name", reinterpret_cast<MT_MFUNC>(&::rLayout::SetInfo::getName), reinterpret_cast<MT_MFUNC>(&::rLayout::SetInfo::setDummy), 131u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
 }
 
-__attribute__((weak)) bool rLayout::SetInfo::load(MtDataReader& r, rLayout::SetInfoBuffer& buffer) {
+bool rLayout::SetInfo::load(MtDataReader& r, rLayout::SetInfoBuffer& buffer) {
     this->mID = r.readS32();
     s32 id = r.readS32();
     const MtDTI* pDti = nLayout::getSetInfoDtiFromTable(id);
@@ -921,12 +919,32 @@ __attribute__((weak)) bool rLayout::SetInfo::load(MtDataReader& r, rLayout::SetI
     return true;
 }
 
-__attribute__((weak)) MT_CTSTR rLayout::SetInfo::getName() {
-    DDON_STUB("rLayout::SetInfo::getName")
-    return {};
+MT_CTSTR rLayout::SetInfo::getName() {
+    const char* v2_3;
+    if (mpInfo == nullptr) {
+        v2_3 = "";
+    } else {
+        const MtDTI& t0 = mpInfo->getDTI();
+        MT_CTSTR v0_1 = cSetInfoCoord::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 != v0_0->mName) {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            } else {
+                cSetInfoCoord* psic = static_cast<cSetInfoCoord*>(mpInfo);
+                v2_3 = psic->mName.ptr();
+                return v2_3;
+            }
+        }
+        v2_3 = "";
+    }
+    return v2_3;
 }
 
-__attribute__((weak)) void rLayout::SetInfo::setDummy(const MtString&) {
+void rLayout::SetInfo::setDummy(const MtString&) {
 }
 
 s32 rLayout::SetInfo::getID() const {
@@ -953,36 +971,27 @@ void rLayout::SetInfo::setGroup(u32 group) {
     mLayoutID.mLayoutID = (group * 1024u) | (mLayoutID.mLayoutID & 1023u);
 }
 
-s32 rLayout::SetInfo::getSplitX() const {
-    // Approximate from the ELF
-    return *reinterpret_cast<const unsigned short*>(reinterpret_cast<const char*>(this) + 28);
-}
+static auto ddon_emit_0x01a999a0 __attribute__((used)) = &rLayout::SetInfo::getSplitX;
 
-s32 rLayout::SetInfo::getSplitZ() const {
-    // Approximate from the ELF
-    return *reinterpret_cast<const unsigned short*>(reinterpret_cast<const char*>(this) + 30);
-}
+static auto ddon_emit_0x01a999c0 __attribute__((used)) = &rLayout::SetInfo::getSplitZ;
 
-__attribute__((weak)) void rLayout::SetInfo::setSplitX(u32 x) {
-    DDON_STUB("rLayout::SetInfo::setSplitX")
-    /* stub */
-}
+static auto ddon_emit_0x01a999b0 __attribute__((used)) = &rLayout::SetInfo::setSplitX;
 
-__attribute__((weak)) void rLayout::SetInfo::setSplitZ(u32 z) {
-    DDON_STUB("rLayout::SetInfo::setSplitZ")
-    /* stub */
-}
+static auto ddon_emit_0x01a999d0 __attribute__((used)) = &rLayout::SetInfo::setSplitZ;
 
-__attribute__((weak)) MtVector3 rLayout::SetInfo::getSetPos() const {
-    DDON_STUB("rLayout::SetInfo::getSetPos")
-    __builtin_unreachable();
+MtVector3 rLayout::SetInfo::getSetPos() const {
+    if (mpInfo != nullptr && mpInfo->isKindOf(cSetInfoCoord::DTI)) {
+        cSetInfoCoord* pSic = static_cast<cSetInfoCoord*>(mpInfo);
+        return MtVector3(pSic->mPosition);
+    }
+    return MtVector3::Zero;
 }
 
 inline rLayout::SetInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 rLayout::SetInfo::MyDTI rLayout::SetInfo::DTI("rLayout::SetInfo", &::MtObject::DTI, 32ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* rLayout::SetInfo::MyDTI::newInstance() const {
+MtObject* rLayout::SetInfo::MyDTI::newInstance() const {
     return new (MtMemoryAllocator::getAllocator(SetInfo::DTI)->memAlloc(sizeof(SetInfo), 16u, SetInfo::DTI.getID())) SetInfo;
 }
 

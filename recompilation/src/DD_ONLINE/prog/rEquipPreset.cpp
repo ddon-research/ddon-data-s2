@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "rEquipPreset.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -7,6 +8,9 @@
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../generated/shared/nDDOIO.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rTbl2.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
@@ -32,10 +36,6 @@ const MtDTI& rEquipPreset::getDTI() const {
     return rEquipPreset::DTI;
 }
 
-rEquipPreset::~rEquipPreset() {
-    // Approximate from the ELF
-}
-
 bool rEquipPreset::loadData(MtDataReader& r, cEquipPreset* pData) {
     nDDOIO::readData(r, pData->mItemId);
     return true;
@@ -49,7 +49,7 @@ u32 rEquipPreset::getDataVersion() const {
     return 7;
 }
 
-__attribute__((weak)) bool rEquipPreset::loadCore(MtDataReader& r) {
+bool rEquipPreset::loadCore(MtDataReader& r) {
     u32 t1;
     this->::rTbl2Base::readDataValue(r, t1);
     // workaround
@@ -96,6 +96,7 @@ template const cEquipPreset* rTbl2<cEquipPreset>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cEquipPreset>::getDataNum() const;
 
-// Approximate from the ELF
 template rTbl2<cEquipPreset>::~rTbl2();
+
+template void rTbl2<cEquipPreset>::allocData(unsigned int);
 

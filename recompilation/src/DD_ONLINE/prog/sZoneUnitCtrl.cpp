@@ -2,6 +2,7 @@
 #include <new>
 #include <_pthread.h>
 #include <stdlib.h>
+#include <system_error>
 #include "sZoneUnitCtrl.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -16,6 +17,9 @@
 #include "cZoneListenerMulti.h"
 #include "cZoneUnitCtrl.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../generated/shared/nZoneUnitCtrl.h"
 #include "../../XFramework/rZone.h"
 #include "../../XFramework/sArea.h"
@@ -32,12 +36,19 @@ void* sZoneUnitCtrl::operator new(size_t sz, u32 align) {
     return sZoneUnitCtrl::getAllocator()->memAlloc(sz, align, sZoneUnitCtrl::DTI.getID());
 }
 
-__attribute__((noinline)) sZoneUnitCtrl::~sZoneUnitCtrl() {
-    DDON_STUB("sZoneUnitCtrl::~sZoneUnitCtrl")
-    /* stub */
+sZoneUnitCtrl::sZoneUnitCtrl() {
+    if (mpInstance == nullptr) {
+        mpInstance = this;
+    }
 }
 
-__attribute__((weak)) void sZoneUnitCtrl::move() {
+sZoneUnitCtrl::~sZoneUnitCtrl() {
+    if (mpInstance == this) {
+        mpInstance = nullptr;
+    }
+}
+
+void sZoneUnitCtrl::move() {
     MtVector3 pos;
     aStage* p_stage = static_cast<sAreaExt*>(sArea::getInstance())->getCurrentStage();
     if (p_stage == nullptr) {
@@ -60,18 +71,35 @@ void sZoneUnitCtrl::reset() {
     releaseZoneUnitCtrlAll();
 }
 
-__attribute__((weak)) u32 sZoneUnitCtrl::addZoneUnitCtrl(ZONE_UNIT_CTRL_TYPE type, rZone* pZone, const MtVector3& pos) {
-    DDON_STUB("sZoneUnitCtrl::addZoneUnitCtrl")
-    return {};
+u32 sZoneUnitCtrl::addZoneUnitCtrl(ZONE_UNIT_CTRL_TYPE type, rZone* pZone, const MtVector3& pos) {
+    cSystem::cAutoCriticalSection cs(this);
+    cZoneMultiStack* p_stack = getZoneStack(type);
+    if (p_stack == nullptr) {
+        return cZoneLayout::INVALID_HANDLE;
+    }
+    return p_stack->addZone(pZone, pos);
 }
 
-__attribute__((weak)) void sZoneUnitCtrl::eraseZoneUnitCtrl(ZONE_UNIT_CTRL_TYPE type, u32 handle) {
-    DDON_STUB("sZoneUnitCtrl::eraseZoneUnitCtrl")
-    /* stub */
+void sZoneUnitCtrl::eraseZoneUnitCtrl(ZONE_UNIT_CTRL_TYPE type, u32 handle) {
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
+    if (static_cast<int>(type) > -1) {
+        if (static_cast<unsigned int>(type) <= 2) {
+            mZoneStack.elems[type].releaseZone(handle);
+        }
+    }
+    if (!(mThreadSafe || (cSystem::mJobSafe))) {
+        return;
+    }
+    if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+        abort();
+    }
 }
 
-__attribute__((weak)) void sZoneUnitCtrl::releaseZoneUnitCtrlAll() {
-    // Approximate from the ELF
+void sZoneUnitCtrl::releaseZoneUnitCtrlAll() {
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -91,33 +119,58 @@ __attribute__((weak)) void sZoneUnitCtrl::releaseZoneUnitCtrlAll() {
     }
 }
 
-__attribute__((weak)) cZoneMultiStack* sZoneUnitCtrl::getZoneStack(ZONE_UNIT_CTRL_TYPE type) {
-    DDON_STUB("sZoneUnitCtrl::getZoneStack")
+cZoneMultiStack* sZoneUnitCtrl::getZoneStack(ZONE_UNIT_CTRL_TYPE type) {
+    if (static_cast<int>(type) > -1) {
+        if (static_cast<unsigned int>(type) <= 2) {
+            return &mZoneStack.elems[type];
+        }
+    }
     return nullptr;
 }
 
-__attribute__((weak)) cZoneUnitCtrl* sZoneUnitCtrl::getZoneUnitCtrl(ZONE_UNIT_CTRL_TYPE type) {
-    DDON_STUB("sZoneUnitCtrl::getZoneUnitCtrl")
+cZoneUnitCtrl* sZoneUnitCtrl::getZoneUnitCtrl(ZONE_UNIT_CTRL_TYPE type) {
+    if (static_cast<int>(type) > -1) {
+        if (static_cast<unsigned int>(type) <= 2) {
+            return &mUnitCtrl.elems[type];
+        }
+    }
     return nullptr;
 }
 
-__attribute__((weak)) bool sZoneUnitCtrl::checkZone(cZoneMultiListener& dst, ZONE_UNIT_CTRL_TYPE type) {
-    DDON_STUB("sZoneUnitCtrl::checkZone")
-    return {};
+bool sZoneUnitCtrl::checkZone(cZoneMultiListener& dst, ZONE_UNIT_CTRL_TYPE type) {
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
+    if (static_cast<int>(type) > -1) {
+        if (static_cast<unsigned int>(type) <= 2) {
+            dst.moveMultiListener(&mZoneStack.elems[type]);
+            if (mThreadSafe || (cSystem::mJobSafe)) {
+                if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+                    abort();
+                }
+            }
+            return true;
+        }
+    }
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
+    return false;
 }
 
-__attribute__((weak)) bool sZoneUnitCtrl::isDisableZoneCtrlType(ZONE_UNIT_CTRL_TYPE type) const {
-    DDON_STUB("sZoneUnitCtrl::isDisableZoneCtrlType")
-    return {};
+bool sZoneUnitCtrl::isDisableZoneCtrlType(ZONE_UNIT_CTRL_TYPE type) const {
+    return this->mDisableType.check(type);
 }
 
-__attribute__((weak)) void sZoneUnitCtrl::reqZoneCtrlDisable(ZONE_UNIT_CTRL_TYPE type) {
-    DDON_STUB("sZoneUnitCtrl::reqZoneCtrlDisable")
-    /* stub */
+void sZoneUnitCtrl::reqZoneCtrlDisable(ZONE_UNIT_CTRL_TYPE type) {
+    mReqDisableType.set(type);
 }
 
 void sZoneUnitCtrl::updateZoneContactHandle() {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();

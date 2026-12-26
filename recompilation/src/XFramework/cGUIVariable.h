@@ -94,6 +94,7 @@ private:
 
 class cGUIVarFloat : public cGUIVariable
 {
+    friend class uGUI;
 public:
     class MyDTI;
 public:
@@ -146,6 +147,7 @@ public:
 
 class cGUIVarInt : public cGUIVariable
 {
+    friend class uGUI;
 public:
     class MyDTI;
 public:
@@ -287,8 +289,25 @@ inline void cGUIVariable::setLoopValue(bool v) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+__attribute__((used)) inline bool cGUIVariable::isLoopValue() const {
+    // unproven
+    return (mAttr & ATTR_LOOP_VALUE) != 0;
+}
+
+inline void cGUIVariable::setUpdateFlag(bool flag) {
+    mUpdate = flag;
+}
+
+inline void* cGUIVarFloat::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cGUIVarFloat::DTI)->memAlloc(sz, align, ::cGUIVarFloat::DTI.::MtDTI::mID);
+}
+
 inline void cGUIVarFloat::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cGUIVarFloat::DTI)->memFree(p_addr);
+}
+
+inline void* cGUIVarInt::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cGUIVarInt::DTI)->memAlloc(sz, align, ::cGUIVarInt::DTI.::MtDTI::mID);
 }
 
 inline void cGUIVarInt::operator delete(void* p_addr) {

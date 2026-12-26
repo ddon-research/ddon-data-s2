@@ -23,12 +23,15 @@ class cFurniture;
 class cFurnitureMenuFlow;
 class cItemParam;
 class cNetGameServer;
+class cSeedGameSvConnection;
+class cTalkStatePartnerPawn;
 class rAnimalData;
 class rFurnitureData;
 class rFurnitureGroup;
 class rFurnitureItem;
 class rFurnitureLayout;
 class rGUIMessage;
+class sNpcManager;
 class uAnimal;
 class uControlNpc;
 
@@ -48,6 +51,9 @@ using u8 = unsigned char;
 class uStageMyRoom : public cUnit
 {
     friend class cNetGameServer;
+    friend class cSeedGameSvConnection;
+    friend class cTalkStatePartnerPawn;
+    friend class sNpcManager;
 public:
     enum
     {
@@ -233,12 +239,45 @@ inline cFurniture* uStageMyRoom::getFurniture() {
     return this->mpFurniture;
 }
 
+inline rFurnitureData* uStageMyRoom::getFurnitureData() {
+    return this->mpFurnitureData;
+}
+
+inline rFurnitureLayout* uStageMyRoom::getFurnitureLayout() {
+    return this->mpFurnitureLayout;
+}
+
+inline rFurnitureItem* uStageMyRoom::getFurnitureItem() {
+    return this->mpFurnitureItem;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline u8 uStageMyRoom::getPawnEva() {
+    return this->mPawnEva;
+}
+
+inline bool uStageMyRoom::isCraftFurniture() {
+    // unproven
+    return mIsCraftFurniture;
+}
+
+inline bool uStageMyRoom::isPawnInParty() {
+    return mIsPawnInParty;
+}
+
+inline bool uStageMyRoom::isWarpIn() {
+    return mIsWarpIn;
+}
+
 inline void uStageMyRoom::setAlreadyPass(bool isAlreadyPass) {
     mIsAlreadyPass = isAlreadyPass;
+}
+
+inline void uStageMyRoom::setCraftFurniture(bool isCraftFurniture) {
+    mIsCraftFurniture = isCraftFurniture;
 }
 
 inline void uStageMyRoom::setLikabilityMax(bool isLikabilityMax) {

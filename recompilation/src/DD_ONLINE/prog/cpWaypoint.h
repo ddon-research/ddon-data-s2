@@ -16,6 +16,7 @@ class MtDTI;
 class MtObject;
 class MtPropertyList;
 class MtVector3;
+class cFSMUnit;
 class rWaypoint;
 
 // Declarations
@@ -32,6 +33,7 @@ using u32 = unsigned int;
 
 class cpWaypoint : public cpComponent
 {
+    friend class cFSMUnit;
 public:
     enum
     {
@@ -154,6 +156,33 @@ inline cpWaypoint::cWork::cWork() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "aStage.h"
+#include "../../XFramework/sArea.h"
+#include "sAreaExt.h"
+
+inline u32 cpWaypoint::getGoalPointNum() const {
+    for (u32 i = 0; i < 3; i++) {
+        if (mGoalPointNo[i] == -1) {
+            return i;
+        }
+    }
+    return 3;
+}
+
+inline MtVector3 cpWaypoint::getTargetPos() const {
+    return MtVector3(mTargetPos);
+}
+
+inline rWaypoint* cpWaypoint::getWaypoint() const {
+    if (sArea::getInstance()->getArea(2) == nullptr || !static_cast<sAreaExt*>(sArea::getInstance())->isStage()) {
+        return nullptr;
+    }
+    return static_cast<aStage*>(sArea::getInstance()->getArea(2))->getWaypoint();
+}
+
+inline bool cpWaypoint::isGoalGotoPointNo() const {
+    return this->mIsGoal;
+}
 
 inline MtAllocator* cpWaypoint::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpWaypoint::DTI);

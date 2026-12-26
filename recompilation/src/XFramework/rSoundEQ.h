@@ -59,6 +59,7 @@ public:
 public:
     class cEQData : public MtObject
     {
+        friend class rSoundEQ;
         friend class sSound;
     public:
         class MyDTI;
@@ -171,7 +172,7 @@ inline s32 rSoundEQ::getEQDataNum() {
 }
 
 inline rSoundEQ::cEQData* rSoundEQ::getEQData(u32 index) {
-    return mSoundEQ.at(index);
+    return index < mSoundEQ.length() ? mSoundEQ[index] : nullptr;
 }
 
 inline void rSoundEQ::addData(cEQData* p_data) {

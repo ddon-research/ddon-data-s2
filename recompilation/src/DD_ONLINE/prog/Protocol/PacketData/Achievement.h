@@ -19,6 +19,7 @@ class MtString;
 // Declarations
 class CDataAchieveCategoryStatus;
 class CDataAchieveRewardCommon;
+class CDataAchieveRewardStatus;
 class CDataAchievementCategory;
 class CDataAchievementFurnitureReward;
 class CDataAchievementIdentifier;
@@ -27,6 +28,7 @@ class CDataAchievementRewardProgress;
 class CDataEventAchievementData;
 
 // Type aliases from DWARF
+using CAchieveRewardCommon = CDataAchieveRewardCommon;
 using CAchievementIdentifier = CDataAchievementIdentifier;
 using CAchievementProgress = CDataAchievementProgress;
 using CMailAttachmentList = CDataMailAttachmentList;
@@ -282,6 +284,40 @@ public:
     static MyDTI DTI;
 };
 
+class CDataAchieveRewardStatus : public CPacketDataBase
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    explicit CDataAchieveRewardStatus();
+    explicit CDataAchieveRewardStatus(const CAchieveRewardCommon&, u8, const CAchievementIdentifier&);
+public:
+    CAchieveRewardCommon m_Type;  // offset: 0x8
+    u8 m_ucStatus;  // offset: 0x18
+    CAchievementIdentifier m_AchieveIdenfier;  // offset: 0x20
+    static MyDTI DTI;
+};
+
 class CDataAchievementFurnitureReward : public CPacketDataBase
 {
 public:
@@ -335,6 +371,13 @@ inline void* CDataAchieveRewardCommon::operator new(size_t sz, void* p_addr) {
 inline CDataAchieveRewardCommon::CDataAchieveRewardCommon() {
     this->m_ucType = 0;
     this->m_unRewardId = 0;
+}
+
+inline void* CDataAchieveRewardStatus::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline CDataAchieveRewardStatus::CDataAchieveRewardStatus() : m_ucStatus(static_cast<u8>(0)) {
 }
 
 inline void* CDataAchievementCategory::operator new(size_t sz, void* p_addr) {
@@ -406,6 +449,14 @@ inline MtAllocator* CDataAchieveRewardCommon::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataAchieveRewardCommon::DTI);
 }
 
+inline void* CDataAchieveRewardStatus::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataAchieveRewardStatus::DTI)->memAlloc(sz, align, ::CDataAchieveRewardStatus::DTI.::MtDTI::getID());
+}
+
+inline void CDataAchieveRewardStatus::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::CDataAchieveRewardStatus::DTI)->memFree(p_addr);
+}
+
 inline void* CDataAchievementCategory::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::CDataAchievementCategory::DTI)->memAlloc(sz, align, ::CDataAchievementCategory::DTI.::MtDTI::getID());
 }
@@ -452,6 +503,16 @@ template <> inline int nPacket::Write<CDataAchievementIdentifier>(CPacket& packe
     return 0;
 }
 
+template <> inline int nPacket::Read<CDataAchievementIdentifier>(CPacket& packet, CDataAchievementIdentifier& d) {
+    if (::nPacket::Read(packet, d.m_unUid) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unIndex) == 0) {
+        return 0;
+    }
+    return 1;
+}
+
 template <> inline int nPacket::Read<CDataAchievementProgress>(CPacket& packet, CDataAchievementProgress& d) {
     if (::nPacket::Read(packet, d.m_AchieveIdenfier.m_unUid) != 0) {
         if (::nPacket::Read(packet, d.m_AchieveIdenfier.m_unIndex) != 0) {
@@ -474,6 +535,25 @@ template <> inline int nPacket::Read<CDataAchievementRewardProgress>(CPacket& pa
         }
     }
     return 0;
+}
+
+template <> inline int nPacket::Read<CDataAchievementFurnitureReward>(CPacket& packet, CDataAchievementFurnitureReward& d) {
+    if (::nPacket::Read(packet, d.m_unRewardId) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unSortId) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_AchieveIdenfier) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unFurnitureItemId) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_bIsRecieved) == 0) {
+        return 0;
+    }
+    return 1;
 }
 
 template <> inline int nPacket::Write<CDataAchieveRewardCommon>(CPacket& packet, const CDataAchieveRewardCommon& d) {

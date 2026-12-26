@@ -1,6 +1,8 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <math.h>
 #include <string.h>
+#include <system_error>
 #include <ymath.h>
 #include "cAreaHit.h"
 #include "../../MT/MtAllocator.h"
@@ -18,6 +20,9 @@
 #include "../../XFramework/cUnit.h"
 #include "../../generated/shared/nDDOIO.h"
 #include "../../generated/shared/nDDOMath.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/nZone.h"
 #include "sAreaHit.h"
 #include "sPlayerManager.h"
@@ -41,7 +46,7 @@ void* AreaHitShape::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-__attribute__((noinline)) AreaHitShape::AreaHitShape() {
+AreaHitShape::AreaHitShape() {
     mCheckAngle = 0.0f;
     mCheckRange = 0.0f;
     mCheckToward = 0.0f;
@@ -80,7 +85,7 @@ MtUI* AreaHitShape::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-__attribute__((weak)) bool AreaHitShape::load(MtDataReader& r, AreaHitShape::NativeAllocInfo* pBuffer) {
+bool AreaHitShape::load(MtDataReader& r, AreaHitShape::NativeAllocInfo* pBuffer) {
     nDDOIO::readData(r, mName);
     nDDOIO::readData(r, mCheckAngle);
     nDDOIO::readData(r, mCheckRange);
@@ -158,7 +163,7 @@ __attribute__((weak)) bool AreaHitShape::load(MtDataReader& r, AreaHitShape::Nat
     return true;
 }
 
-__attribute__((weak)) bool AreaHitShape::save(MtDataWriter& w) {
+bool AreaHitShape::save(MtDataWriter& w) {
     nDDOIO::writeData(w, mName);
     nDDOIO::writeData(w, mCheckAngle);
     nDDOIO::writeData(w, mCheckRange);
@@ -188,42 +193,89 @@ __attribute__((weak)) AreaHitShape* AreaHitShape::createShape(AREAHIT_SHAPE_TYPE
 }
 
 AREAHIT_SHAPE_TYPE_ENUM AreaHitShape::getShapeType() const {
-    AREAHIT_SHAPE_TYPE_ENUM type = AREAHIT_SHAPE_TYPE_NONE;
     if (mpZone != nullptr) {
-        switch (mpZone->getShapeType()) {
-        case nZone::ShapeInfoBase::SHAPE_TYPE_AREA:
-            type = AREAHIT_SHAPE_TYPE_BOX;
-            break;
-        case nZone::ShapeInfoBase::SHAPE_TYPE_AABB:
-            type = AREAHIT_SHAPE_TYPE_AABB;
-            break;
-        case nZone::ShapeInfoBase::SHAPE_TYPE_OBB:
-            type = AREAHIT_SHAPE_TYPE_OBB;
-            break;
-        case nZone::ShapeInfoBase::SHAPE_TYPE_SPHERE:
-            type = AREAHIT_SHAPE_TYPE_SPHERE;
-            break;
-        case nZone::ShapeInfoBase::SHAPE_TYPE_CYLINDER:
-            type = AREAHIT_SHAPE_TYPE_CYLINDER;
-            break;
-        case nZone::ShapeInfoBase::SHAPE_TYPE_CONE:
-            type = AREAHIT_SHAPE_TYPE_CONE;
-            break;
-        default:
-            break;
+        switch (static_cast<unsigned int>(mpZone->getShapeType() - 1)) {
+            case 0:
+            {
+                return AREAHIT_SHAPE_TYPE_BOX;
+            }
+            case 1:
+            {
+                return AREAHIT_SHAPE_TYPE_AABB;
+            }
+            case 2:
+            {
+                return AREAHIT_SHAPE_TYPE_OBB;
+            }
+            case 3:
+            {
+                return AREAHIT_SHAPE_TYPE_SPHERE;
+            }
+            case 5:
+            {
+                return AREAHIT_SHAPE_TYPE_CYLINDER;
+            }
+            case 9:
+            {
+                return AREAHIT_SHAPE_TYPE_CONE;
+            }
+            default:
+            {
+                return AREAHIT_SHAPE_TYPE_NONE;
+            }
         }
+    } else {
+        return AREAHIT_SHAPE_TYPE_NONE;
     }
-    return type;
 }
 
-__attribute__((weak)) MtVector3 AreaHitShape::getCenter() const {
-    DDON_STUB("AreaHitShape::getCenter")
-    __builtin_unreachable();
+MtVector3 AreaHitShape::getCenter() const {
+    if (mpZone == nullptr) {
+        return MtVector3::Zero;
+    }
+    switch (mpZone->getShapeType()) {
+    case nZone::ShapeInfoBase::SHAPE_TYPE_AREA: {
+        nZone::ShapeInfoArea* pArea = static_cast<nZone::ShapeInfoArea*>(mpZone);
+        MtVector3 pos = pArea->calcCenter();
+        pos.y -= pArea->getHeight() * 0.5f;
+        return pos;
+    }
+    case nZone::ShapeInfoBase::SHAPE_TYPE_AABB: {
+        nZone::ShapeInfoAABB* pAABB = static_cast<nZone::ShapeInfoAABB*>(mpZone);
+        MtVector3 pos = pAABB->getCenterPos();
+        pos.y = pAABB->mAABB.minpos.y;
+        return pos;
+    }
+    case nZone::ShapeInfoBase::SHAPE_TYPE_OBB: {
+        nZone::ShapeInfoOBB* pOBB = static_cast<nZone::ShapeInfoOBB*>(mpZone);
+        MtOBB obb = pOBB->mOBB;
+        MtVector3 pos(obb.coord.m[3]);
+        pos.y -= obb.extent.y;
+        return pos;
+    }
+    case nZone::ShapeInfoBase::SHAPE_TYPE_CONE: {
+        nZone::ShapeInfoCone* pCone = static_cast<nZone::ShapeInfoCone*>(mpZone);
+        return pCone->mPos;
+    }
+    case nZone::ShapeInfoBase::SHAPE_TYPE_CYLINDER: {
+        nZone::ShapeInfoCylinder* pCyl = static_cast<nZone::ShapeInfoCylinder*>(mpZone);
+        return pCyl->mCylinder.p0;
+    }
+    default:
+        return mpZone->getCenterPos();
+    }
 }
 
-__attribute__((weak)) void AreaHitShape::setCenter(const MtVector3& pos) {
-    DDON_STUB("AreaHitShape::setCenter")
-    /* stub */
+void AreaHitShape::setCenter(const MtVector3& pos) {
+    if (mpZone == nullptr) {
+        return;
+    }
+    MtVector3 ctr = getCenter();
+    MtVector3 dif = pos - ctr;
+    if (dif != MtVector3::Zero) {
+        mpZone->applyWorldOffset(dif);
+        mZoneBoundingBox = mpZone->getAABB();
+    }
 }
 
 bool AreaHitShape::hitCheck(const MtVector3& tarPos) const {
@@ -356,7 +408,7 @@ inline AreaHitShape::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u
 
 AreaHitShape::MyDTI AreaHitShape::DTI("AreaHitShape", &::MtObject::DTI, 80ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* AreaHitShape::MyDTI::newInstance() const {
+MtObject* AreaHitShape::MyDTI::newInstance() const {
     return new (16u) AreaHitShape;
 }
 
@@ -372,7 +424,7 @@ cAreaHit::~cAreaHit() {
     mbEnable = false;
 }
 
-__attribute__((weak)) void cAreaHit::createProperty(MtPropertyList& s) {
+void cAreaHit::createProperty(MtPropertyList& s) {
 }
 
 MtUI* cAreaHit::createUI(MtProperty& prop) {
@@ -447,7 +499,7 @@ __attribute__((weak)) void cAreaHit::copyShape(AreaHitShape* pShape) {
     /* stub */
 }
 
-__attribute__((weak)) bool cAreaHit::collide(uDDOModel* pObj) {
+bool cAreaHit::collide(uDDOModel* pObj) {
     f32 ang = 0.0f;
     MtVector3 pos = MtVector3::Zero;
     MtVector3 underPos = MtVector3::Zero;
@@ -476,24 +528,82 @@ __attribute__((weak)) bool cAreaHit::collide(uDDOModel* pObj) {
     return f;
 }
 
-__attribute__((weak)) bool cAreaHit::collide(const MtVector3& pos, f32 ang) {
-    DDON_STUB("cAreaHit::collide")
-    return {};
+bool cAreaHit::collide(const MtVector3& pos, f32 ang) {
+    if (isEnable()) {
+        if (mpShape != nullptr) {
+            if ((mAttr & 0x2000000u) != 0) {
+                if (mpShape->mAngleFlag) {
+                    if (((ang - mpShape->mCheckAngle) + (mpShape->mCheckRange * 0.5f)) >= 0.0f) {
+                        if ((mpShape->mCheckRange > (((ang - mpShape->mCheckAngle) + (mpShape->mCheckRange * 0.5f)) - (6.2831855f * static_cast<float>(static_cast<int>(((ang - mpShape->mCheckAngle) + (mpShape->mCheckRange * 0.5f)) / 6.2831855f))))) && (mpShape->mpZone != nullptr)) {
+                            return mpShape->mpZone->isHit(pos);
+                        }
+                    } else {
+                        if ((mpShape->mCheckRange > (6.2831855f + (((ang - mpShape->mCheckAngle) + (mpShape->mCheckRange * 0.5f)) - (6.2831855f * static_cast<float>(static_cast<int>(((ang - mpShape->mCheckAngle) + (mpShape->mCheckRange * 0.5f)) / 6.2831855f)))))) && (mpShape->mpZone != nullptr)) {
+                            return mpShape->mpZone->isHit(pos);
+                        }
+                    }
+                    return false;
+                } else {
+                    if (mpShape->mpZone == nullptr) {
+                        return false;
+                    } else {
+                        return mpShape->mpZone->isHit(pos);
+                    }
+                }
+            } else {
+                if (mpShape->mpZone != nullptr) {
+                    return mpShape->mpZone->isHit(pos);
+                } else {
+                    return false;
+                }
+            }
+        } else {
+            return false;
+        }
+    } else {
+        return false;
+    }
 }
 
-__attribute__((weak)) bool cAreaHit::checkToward(const uDDOModel* pObj) {
-    DDON_STUB("cAreaHit::checkToward")
-    return {};
+bool cAreaHit::checkToward(const uDDOModel* pObj) {
+    if (mpShape == nullptr || pObj == nullptr) {
+        return false;
+    }
+    MtMatrix mat = pObj->getWorldMatrix(-1);
+    MtVector3 pos(mat.m[3]);
+    f32 ang = mat.eulerAngleZXY().y;
+    f32 y = sAreaHit::yaw(getCenter() - pos);
+    f32 c = nDDOMath::calcAngLimit(y - ang);
+    return fabsf(c) < mpShape->getCkToward() * 0.5f;
 }
 
-__attribute__((weak)) MtVector3 cAreaHit::getCenter() const {
-    DDON_STUB("cAreaHit::getCenter")
-    __builtin_unreachable();
+MtVector3 cAreaHit::getCenter() const {
+    if (mpShape != nullptr) {
+        MtVector3 frame56(mpShape->getCenter());
+        return MtVector3(mWorld.x + frame56.x, mWorld.y + frame56.y, mWorld.z + frame56.z);
+    } else {
+        return mWorld;
+    }
 }
 
-__attribute__((weak)) void cAreaHit::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    DDON_STUB("cAreaHit::applyWorldOffset")
-    /* stub */
+void cAreaHit::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    AreaHitShape* t0 = mpShape;
+    if (t0 == nullptr) {
+        return;
+    }
+    if (t0->mpZone == nullptr) {
+        return;
+    }
+    t0->mpZone->applyWorldOffset(offset);
+    MtAABB frame72(t0->mpZone->getAABB());
+    t0->mZoneBoundingBox.minpos.x = frame72.minpos.x;
+    t0->mZoneBoundingBox.minpos.y = frame72.minpos.y;
+    t0->mZoneBoundingBox.minpos.z = frame72.minpos.z;
+    t0->mZoneBoundingBox.minpos.pad_ = 0.0f;
+    t0->mZoneBoundingBox.maxpos.x = frame72.maxpos.x;
+    t0->mZoneBoundingBox.maxpos.y = frame72.maxpos.y;
+    t0->mZoneBoundingBox.maxpos.z = frame72.maxpos.z;
+    t0->mZoneBoundingBox.maxpos.pad_ = 0.0f;
 }
 
 __attribute__((weak)) void cAreaHit::getTargetPos(uDDOModel* pObj, MtVector3* pTargetPos, MtVector3* pTargetUnderPos) const {
@@ -506,7 +616,6 @@ inline cAreaHit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 i
 cAreaHit::MyDTI cAreaHit::DTI("cAreaHit", &::MtObject::DTI, 160ul, 0u, 0u);
 
 MtObject* cAreaHit::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cAreaHit;
 }
 

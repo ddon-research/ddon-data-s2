@@ -12,6 +12,9 @@ class MtAllocator;
 class MtDTI;
 class MtObject;
 class MtPropertyList;
+class cOcdRageShrinkAfterChance;
+class cpHpDamageCtrl;
+class uEnemy;
 
 // Declarations
 class sWorkRate;
@@ -27,6 +30,9 @@ using u32 = unsigned int;
 
 class sWorkRate : public cSystem
 {
+    friend class cOcdRageShrinkAfterChance;
+    friend class cpHpDamageCtrl;
+    friend class uEnemy;
 public:
     enum
     {
@@ -127,6 +133,18 @@ inline sWorkRate* sWorkRate::getInstance() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline f32 sWorkRate::getGameDeltaTime() {
+    return calc(3);
+}
+
+inline void sWorkRate::initialize() {
+    for (s32 i = 0; i < WR_NUM; i++) {
+        mRate[i] = 1.0f;
+        mMoveTimer[i] = -1.0f;
+        mPrio[i] = WR_PRIO_NONE;
+    }
+}
 
 inline MtAllocator* sWorkRate::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::sWorkRate::DTI);

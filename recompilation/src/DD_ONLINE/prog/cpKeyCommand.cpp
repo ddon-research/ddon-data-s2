@@ -1,12 +1,12 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <math.h>
+#include <system_error>
 #include <ymath.h>
 #include "cpKeyCommand.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "cActList.h"
 #include "cContextPlayerInfo.h"
@@ -35,9 +35,12 @@
 #include "cpjob10.h"
 #include "../../generated/shared/nDDOMath.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "../../generated/shared/nHuman.h"
 #include "nHumanMsg.h"
 #include "nKeyCommand.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/sArea.h"
 #include "sAreaExt.h"
 #include "sFlag.h"
@@ -72,8 +75,24 @@ void* cpKeyCommand::operator new(size_t sz, u32 align) {
 }
 
 cpKeyCommand::cpKeyCommand() {
-    DDON_STUB("cpKeyCommand::cpKeyCommand")
-    /* stub */
+    mMotType = 0u;
+    mSeqPage = 1u;
+    mCtrlFlag = 0u;
+    mKeyCommandFinalQuat = MtQuaternion::Identity;
+    for (s32 i = 0; i < TBL_MAX; i++) {
+        mpCommandTbl[i] = nullptr;
+    }
+    mpFuncCmdTbl.fill(nullptr);
+    mIsCanceled = false;
+    mBeforeCustomSkillID = 255;
+    mBeforeCustumPallet = nHuman::CUSTOM_SKILL_PALLET_NONE;
+    mTempCustumPallet = nHuman::CUSTOM_SKILL_PALLET_NONE;
+    mBeforeCustomIsRight = true;
+    mBeforeCustomPressType = 0u;
+    mActCheckCmdPriority = CHECK_CMD_PRI_NONE;
+    mIsActiveCheckCommand = true;
+    mpModel = nullptr;
+    mpInput = nullptr;
 }
 
 __attribute__((noinline)) cpKeyCommand::~cpKeyCommand() {
@@ -86,9 +105,23 @@ void cpKeyCommand::setOwner(MtObject* pOwner) {
     mpModel = static_cast<uDDOModel*>(pOwner);
 }
 
-__attribute__((weak)) void cpKeyCommand::setup() {
-    DDON_STUB("cpKeyCommand::setup")
-    /* stub */
+void cpKeyCommand::setup() {
+    this->cpComponent::setup();
+    mpModel = static_cast<uDDOModel*>(getOwner());
+    mpInput = static_cast<cpInput*>(find(cpInput::DTI, true, true));
+    if (mpOwner == nullptr) {
+        return;
+    }
+    if (mpOwner->isKindOf(uDDOModel::DTI)) {
+        uDDOModel* pModel = static_cast<uDDOModel*>(mpOwner);
+        if (pModel != nullptr) {
+            if (pModel->getActionSelectPtr() != nullptr) {
+                pModel->getActionSelectPtr()->callbackGetAction.cDelegateCore<unsigned int, unsigned int (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpKeyCommand::callbackGetAction, "");
+                pModel->getActionSelectPtr()->callbackUpdate.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpKeyCommand::callbackUpdate, "");
+                pModel->getActionSelectPtr()->callbackClearReserveAct.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpKeyCommand::callbackClearReserveAct, "");
+            }
+        }
+    }
 }
 
 void cpKeyCommand::updatePtr() {
@@ -106,7 +139,7 @@ void cpKeyCommand::move() {
     mIsCanceled = false;
 }
 
-__attribute__((weak)) u32 cpKeyCommand::callbackGetAction() {
+u32 cpKeyCommand::callbackGetAction() {
         this->mCtrlFlag = 0;
         u32 ActNo = this->checkCommand();
         if (ActNo != 0xffffffffu) {
@@ -122,7 +155,6 @@ __attribute__((weak)) MtQuaternion cpKeyCommand::callbackGetQuat(u32 actNo) {
 }
 
 void cpKeyCommand::callbackUpdate() {
-    // Approximate from the ELF
     if (mpModel == nullptr) {
         return;
     }
@@ -150,23 +182,122 @@ void cpKeyCommand::callbackUpdate() {
     }
 }
 
-__attribute__((weak)) void cpKeyCommand::callbackClearReserveAct() {
-    DDON_STUB("cpKeyCommand::callbackClearReserveAct")
-    /* stub */
+void cpKeyCommand::callbackClearReserveAct() {
+    mReserveActNoSet.init();
 }
 
 void cpKeyCommand::setCommandTbl(s32 bank, nKeyCommand::stKeyCommand* pTbl) {
     mpCommandTbl[bank] = pTbl;
 }
 
-__attribute__((weak)) bool cpKeyCommand::checkCustomHoldOFF(s32 CustomSkillID, bool check_lr) {
-    DDON_STUB("cpKeyCommand::checkCustomHoldOFF")
-    return {};
+bool cpKeyCommand::checkCustomHoldOFF(s32 CustomSkillID, bool check_lr) {
+    if (mpModel == nullptr) {
+        return false;
+    }
+    if (mBeforeCustomSkillID != CustomSkillID) {
+        return false;
+    }
+    if (mpModel->isHuman()) {
+        uHuman* pHm = static_cast<uHuman*>(mpModel);
+        if (!pHm->checkEnableMenuUIAct()) {
+            return true;
+        }
+    }
+    cpInput::unBtnInfo BtnInfo;
+    BtnInfo = mpModel->getInputPtr()->mBtnInfo.on;
+    if (sInputManager::getInstance()->getInputMode() != 0) {
+        cpInput::unBtnInfo BeforeBtnInfo = mCstmBtnInfoTrg;
+        switch (mBeforeCustomPressType) {
+        case 2:
+            BeforeBtnInfo = mCstmBtnInfoOn;
+            break;
+        case 3:
+            BeforeBtnInfo = mCstmBtnInfoRel;
+            break;
+        case 4:
+        case 5:
+        case 6:
+            BeforeBtnInfo = mCstmBtnInfoOff;
+            break;
+        }
+        if (BeforeBtnInfo.csWait0 && BeforeBtnInfo.customSkill0) {
+            if (BtnInfo.csWait0 == BeforeBtnInfo.csWait0 || BtnInfo.csWait3 == BeforeBtnInfo.csWait0) {
+                return false;
+            }
+        }
+        if (BeforeBtnInfo.csWait1 && BeforeBtnInfo.customSkill1) {
+            if (BtnInfo.csWait1 == BeforeBtnInfo.csWait1 || BtnInfo.csWait2 == BeforeBtnInfo.csWait1) {
+                return false;
+            }
+        }
+        if (BeforeBtnInfo.csWait2 && BeforeBtnInfo.customSkill2) {
+            if (BtnInfo.csWait1 == BeforeBtnInfo.csWait2 || BtnInfo.csWait2 == BeforeBtnInfo.csWait2) {
+                return false;
+            }
+        }
+        if (BeforeBtnInfo.csWait3 && BeforeBtnInfo.customSkill3) {
+            if (BtnInfo.csWait0 == BeforeBtnInfo.csWait3 || BtnInfo.csWait3 == BeforeBtnInfo.csWait3) {
+                return false;
+            }
+        }
+        return true;
+    } else {
+        switch (mBeforeCustumPallet) {
+        case nHuman::CUSTOM_SKILL_PALLET_NONE:
+            return false;
+        case nHuman::CUSTOM_SKILL_PALLET_1:
+            if (!BtnInfo.attack1) {
+                if (!check_lr || (!BtnInfo.mainWeapon && !BtnInfo.subWeapon)) {
+                    return true;
+                }
+            }
+            break;
+        case nHuman::CUSTOM_SKILL_PALLET_2:
+            if (!BtnInfo.attack2) {
+                if (!check_lr || (!BtnInfo.mainWeapon && !BtnInfo.subWeapon)) {
+                    return true;
+                }
+            }
+            break;
+        default:
+            break;
+        }
+    }
+    return false;
 }
 
-__attribute__((weak)) bool cpKeyCommand::checkCustomContinueTrg(s32 CustomSkillID) {
-    DDON_STUB("cpKeyCommand::checkCustomContinueTrg")
-    return {};
+bool cpKeyCommand::checkCustomContinueTrg(s32 CustomSkillID) {
+    if (mBeforeCustomSkillID != CustomSkillID) {
+        return false;
+    }
+    cpInput::unBtnInfo BtnInfo;
+    BtnInfo = mpModel->getInputPtr()->mBtnInfo.trg;
+    if (sInputManager::getInstance()->getInputMode() != 0 && mpModel->isMyPlayer()) {
+        if ((mCstmBtnInfoTrg.customSkill0 || mCstmBtnInfoTrg.csDerive0) && BtnInfo.csDerive0) {
+            mCstmBtnInfoTrg.csDerive0 = 1;
+            return true;
+        }
+        if ((mCstmBtnInfoTrg.customSkill1 || mCstmBtnInfoTrg.csDerive1) && BtnInfo.csDerive1) {
+            mCstmBtnInfoTrg.csDerive1 = 1;
+            return true;
+        }
+        if ((mCstmBtnInfoTrg.customSkill2 || mCstmBtnInfoTrg.csDerive2) && BtnInfo.csDerive2) {
+            mCstmBtnInfoTrg.csDerive2 = 1;
+            return true;
+        }
+        if ((mCstmBtnInfoTrg.customSkill3 || mCstmBtnInfoTrg.csDerive3) && BtnInfo.csDerive3) {
+            mCstmBtnInfoTrg.csDerive3 = 1;
+            return true;
+        }
+    } else {
+        if (mCstmBtnInfoTrg.attack1 && BtnInfo.attack1) {
+            return true;
+        }
+        if (mCstmBtnInfoTrg.attack2 && BtnInfo.attack2) {
+            return true;
+        }
+    }
+    return false;
 }
 
 s32 cpKeyCommand::getLeftStickRelativeAngleFB() const {
@@ -184,9 +315,21 @@ void cpKeyCommand::setActiveCheckCommand(bool flag, cpKeyCommand::ACT_CHECK_CMD_
     }
 }
 
-__attribute__((weak)) s32 cpKeyCommand::checkKeyCommandFunction() {
-    DDON_STUB("cpKeyCommand::checkKeyCommandFunction")
-    return {};
+s32 cpKeyCommand::checkKeyCommandFunction() {
+    s32 funcNo = -1;
+    for (u32 i = 0; i < 8; i++) {
+        nKeyCommand::stKeyCommandForFunction* pTbl = mpFuncCmdTbl[i];
+        if (pTbl != nullptr) {
+            while (pTbl->mFunctionNo != -1) {
+                funcNo = checkCommandTbl(pTbl);
+                if (funcNo != -1) {
+                    return funcNo;
+                }
+                pTbl++;
+            }
+        }
+    }
+    return funcNo;
 }
 
 __attribute__((weak)) f32 cpKeyCommand::getAngleY() {
@@ -194,9 +337,16 @@ __attribute__((weak)) f32 cpKeyCommand::getAngleY() {
     return {};
 }
 
-__attribute__((weak)) f32 cpKeyCommand::getAngleYActBegin(u32 actNo) {
-    DDON_STUB("cpKeyCommand::getAngleYActBegin")
-    return {};
+f32 cpKeyCommand::getAngleYActBegin(u32 actNo) {
+    MtQuaternion q = callbackGetQuat(actNo);
+    MtVector3 v;
+    f32 rot;
+    q = q.normalize();
+    q.getRotationAxis(v, rot);
+    if (v.y < 0.0f) {
+        rot = -rot;
+    }
+    return rot;
 }
 
 f32 cpKeyCommand::getMoveSpeed() {
@@ -266,9 +416,258 @@ __attribute__((weak)) bool cpKeyCommand::checkButtonTypeSub(u32 PressType, u32 I
     return {};
 }
 
-__attribute__((weak)) bool cpKeyCommand::getActPltButtonType(u32 inputType, sPadExt::PAD_BTN_TYPE* pBtn) {
-    DDON_STUB("cpKeyCommand::getActPltButtonType")
-    return {};
+bool cpKeyCommand::getActPltButtonType(u32 inputType, sPadExt::PAD_BTN_TYPE* pBtn) {
+    switch (inputType - 1u) {
+        case 0:
+        {
+            *pBtn = sPadExt::STG_ATTACK_0;
+            return true;
+        }
+        case 1:
+        {
+            *pBtn = sPadExt::STG_ATTACK_1;
+            return true;
+        }
+        case 3:
+        {
+            *pBtn = sPadExt::STG_SUB_WEP;
+            return true;
+        }
+        case 4:
+        {
+            *pBtn = sPadExt::STG_MAIN_WEP;
+            return true;
+        }
+        case 5:
+        {
+            *pBtn = sPadExt::STG_SUB_WEP;
+            return true;
+        }
+        case 6:
+        {
+            *pBtn = sPadExt::STG_SUB_WEP;
+            return true;
+        }
+        case 7:
+        {
+            *pBtn = sPadExt::STG_MAIN_WEP;
+            return true;
+        }
+        case 9:
+        {
+            uHuman* pHuman = static_cast<uHuman*>(mpModel);
+            if (pHuman != nullptr) {
+                if (pHuman->mpContextPlayerInfo != nullptr) {
+                    if (pHuman->mpContextPlayerInfo->mCurrentJob_pri == 7) {
+                        if ((pHuman->getInputPtr()->mBtnInfo.on.raw & 12ul) != 0) {
+                            return false;
+                        } else {
+                            *pBtn = sPadExt::STG_JUMP;
+                            return true;
+                        }
+                    } else {
+                        *pBtn = sPadExt::STG_JUMP;
+                        return true;
+                    }
+                } else {
+                    *pBtn = sPadExt::STG_JUMP;
+                    return true;
+                }
+            } else {
+                return false;
+            }
+            break;
+        }
+        case 10:
+        {
+            if (mpModel != nullptr) {
+                if ((mpModel->getInputPtr()->mBtnInfo.on.subWeapon & 1ul) != 0) {
+                    *pBtn = sPadExt::STG_SHOT;
+                    return true;
+                } else {
+                    return false;
+                }
+            } else {
+                return false;
+            }
+            break;
+        }
+        case 11:
+        {
+            if (mpModel != nullptr) {
+                if ((mpModel->getInputPtr()->mBtnInfo.on.subWeapon & 1ul) != 0) {
+                    *pBtn = sPadExt::STG_SHOT;
+                    return true;
+                } else {
+                    return false;
+                }
+            } else {
+                return false;
+            }
+            break;
+        }
+        case 12:
+        {
+            *pBtn = sPadExt::STG_LIFT;
+            return true;
+        }
+        case 13:
+        {
+            if (mpModel != nullptr) {
+                if ((mpModel->getInputPtr()->mBtnInfo.on.raw & 12ul) == 0) {
+                    return false;
+                } else {
+                    *pBtn = sPadExt::STG_JUMP;
+                    return true;
+                }
+            } else {
+                return false;
+            }
+            break;
+        }
+        case 14:
+        {
+            if (mpModel != nullptr) {
+                if ((mpModel->getInputPtr()->mBtnInfo.on.mainWeapon & 1ul) == 0) {
+                    return false;
+                } else {
+                    *pBtn = sPadExt::STG_JUMP;
+                    return true;
+                }
+            } else {
+                return false;
+            }
+            break;
+        }
+        case 15:
+        {
+            if (mpModel != nullptr) {
+                if ((mpModel->getInputPtr()->mBtnInfo.on.raw & 12ul) != 12) {
+                    return false;
+                } else {
+                    *pBtn = sPadExt::STG_JUMP;
+                    return true;
+                }
+            } else {
+                return false;
+            }
+            break;
+        }
+        case 16:
+        {
+            *pBtn = sPadExt::STG_TOUCH;
+            return true;
+        }
+        case 18:
+        {
+            *pBtn = sPadExt::STG_TOUCH;
+            return true;
+        }
+        case 19:
+        {
+            if (mpModel != nullptr) {
+                if ((mpModel->getInputPtr()->mBtnInfo.on.raw & 12ul) == 0) {
+                    return false;
+                } else {
+                    *pBtn = sPadExt::STG_JUMP;
+                    return true;
+                }
+            } else {
+                return false;
+            }
+            break;
+        }
+        case 21:
+        {
+            if (mpModel != nullptr) {
+                if (mpModel->getInputPtr() != nullptr) {
+                    if ((mpModel->getInputPtr()->mBtnInfo.on.raw & 12ul) != 0) {
+                        return false;
+                    } else {
+                        *pBtn = sPadExt::STG_JUMP;
+                        return true;
+                    }
+                } else {
+                    return false;
+                }
+            } else {
+                return false;
+            }
+            break;
+        }
+        case 22:
+        {
+            *pBtn = static_cast<sPadExt::PAD_BTN_TYPE>(static_cast<unsigned int>(mpModel->getInputPtr()->mBtnInfo.on.subWeapon + 33ul));
+            return true;
+        }
+        case 23:
+        {
+            if (mpModel != nullptr) {
+                if ((mpModel->getInputPtr()->mBtnInfo.on.raw & 12ul) != 0) {
+                    *pBtn = sPadExt::STG_LIFT;
+                    return true;
+                } else {
+                    return false;
+                }
+            } else {
+                return false;
+            }
+            break;
+        }
+        case 25:
+        {
+            if (mpModel != nullptr) {
+                if ((mpModel->getInputPtr()->mBtnInfo.on.raw & 12ul) == 0) {
+                    return false;
+                } else {
+                    *pBtn = sPadExt::STG_TOUCH;
+                    return true;
+                }
+            } else {
+                return false;
+            }
+            break;
+        }
+        case 26:
+        {
+            if ((mpModel->getInputPtr()->mBtnInfo.on.mainWeapon & 1ul) == 0) {
+                return false;
+            } else {
+                *pBtn = sPadExt::STG_TOUCH;
+                return true;
+            }
+            break;
+        }
+        case 27:
+        {
+            if ((mpModel->getInputPtr()->mBtnInfo.on.raw & 12ul) == 8) {
+                *pBtn = sPadExt::STG_TOUCH;
+                return true;
+            } else {
+                return false;
+            }
+            break;
+        }
+        case 30:
+        {
+            if ((mpModel->getInputPtr()->mBtnInfo.on.raw & 12ul) == 12) {
+                *pBtn = sPadExt::STG_JUMP;
+                return true;
+            } else {
+                return false;
+            }
+            break;
+        }
+        case 33:
+        {
+            *pBtn = sPadExt::STG_ATTACK_1;
+            return true;
+        }
+        default:
+        {
+            return false;
+        }
+    }
 }
 
 __attribute__((weak)) void cpKeyCommand::turnAndLockOn(u32 ActNo, f32 limitAngle) {
@@ -290,8 +689,7 @@ inline cpKeyCommand::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u
 
 cpKeyCommand::MyDTI cpKeyCommand::DTI("cpKeyCommand", &::cpThinkBase::DTI, 688ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cpKeyCommand::MyDTI::newInstance() const {
-    DDON_STUB("cpKeyCommand::MyDTI::newInstance")
-    return nullptr;
+MtObject* cpKeyCommand::MyDTI::newInstance() const {
+    return new (16u) cpKeyCommand;
 }
 

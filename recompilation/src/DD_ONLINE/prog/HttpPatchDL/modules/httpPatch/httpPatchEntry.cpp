@@ -8,7 +8,7 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) via::module::ModuleError_Type via::HttpPatchModule::initialize() {
+via::module::ModuleError_Type via::HttpPatchModule::initialize() {
     if (::via::module::http_patch::HttpPatchManager::mpInstance == nullptr) {
         ::via::module::http_patch::HttpPatchManager* t0 = new (16u) ::via::module::http_patch::HttpPatchManager;
         ::via::module::http_patch::HttpPatchManager::mpInstance = t0;

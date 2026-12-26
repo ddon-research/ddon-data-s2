@@ -1,11 +1,11 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIInputText.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtPrimitive2D.h"
 #include "../../MT/MtString.h"
@@ -14,7 +14,10 @@
 #include "cGUIUtility.h"
 #include "../../XFramework/cResource.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nInputText.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../generated/shared/nUnicode.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
@@ -33,6 +36,12 @@ void* uGUIInputText::operator new(size_t sz, u32 align) {
     return uGUIInputText::getAllocator()->memAlloc(sz, align, uGUIInputText::DTI.getID());
 }
 
+uGUIInputText::uGUIInputText() : uGUIBase(0u, false), mpGUIRes(nullptr), mpINST_Null_all(nullptr), mpINST_msg_text(nullptr), mpOBJ_msg_text_caret(nullptr), mpOBJ_msg_text_wallpaper(nullptr), mpOBJ_msg_text_mask_center(nullptr), mpOBJ_msg_text_Null_txt(nullptr), mIsCaretDisp(false), mIsVisible(false), mIsVisibleWallpaper(false), mMaskSize(MtFloat2::Zero), mInputModeIconWidth(0.0f), mPos(0.0f, 0.0f), mScale(1.0f) {
+    mpOBJ_msg_texts.fill(nullptr);
+    setEndType(ENDTYPE_EXIT);
+    setArcTag(rArchiveListArray::convTagId("uGUIInputText"), 0u, false);
+}
+
 uGUIInputText::~uGUIInputText() {
     if (mpGUIRes == nullptr) {
         return;
@@ -49,7 +58,6 @@ bool uGUIInputText::loadResource() {
 }
 
 void uGUIInputText::setup() {
-    // Approximate from the ELF
     this->uGUIBase::setup();
     if (!mIsEndLoadResource) {
         return;
@@ -269,7 +277,7 @@ __attribute__((weak)) void uGUIInputText::setProperty(const MtFloat2& pos, const
     /* stub */
 }
 
-__attribute__((weak)) void uGUIInputText::setProperty(const cGUIObjMessage* objMessage, const MtVector3& unitPos, f32 instNullScale, f32 inputModeIconWidth, const cGUIObjPolygon* objMask) {
+void uGUIInputText::setProperty(const cGUIObjMessage* objMessage, const MtVector3& unitPos, f32 instNullScale, f32 inputModeIconWidth, const cGUIObjPolygon* objMask) {
     if (objMessage == nullptr) {
         return;
     }
@@ -297,13 +305,119 @@ __attribute__((weak)) void uGUIInputText::setProperty(const cGUIObjMessage* objM
                 instNullScale, inputModeIconWidth, false, mask_size_ptr);
 }
 
-__attribute__((weak)) const MtRectF& uGUIInputText::applyInputTextContext(const nInputText::Context& inputTextContext) {
-    DDON_STUB("uGUIInputText::applyInputTextContext")
-    __builtin_unreachable();
+const MtRectF& uGUIInputText::applyInputTextContext(const nInputText::Context& inputTextContext) {
+    auto GetCharLinePos = [](u32& lineCharIndex, u32& lineIndex, const cGUIObjMessage* objMessage, u32 charIndex) {
+        u32 line_char_index = charIndex;
+        u32 line_index = 0;
+        const u32 line_num = objMessage->getLineNum(0u);
+        for (; line_index < line_num; line_index++) {
+            const u32 line_char_count = objMessage->getLineCharCount(line_index, 0u, true);
+            if (line_char_index < line_char_count) {
+                break;
+            }
+            line_char_index -= line_char_count;
+        }
+        lineCharIndex = line_char_index;
+        lineIndex = line_index;
+    };
+    MtRectF comp_rect;
+    
+    mInputString.copy(inputTextContext.mInputString);
+    mDispString.copy(inputTextContext.mInputString);
+    mConvertInfo.copy(inputTextContext.mConvertInfo);
+    
+    const u32 comp_char_count = mConvertInfo.mString.getCharacterCount();
+    if (comp_char_count != 0) {
+        mDispString.insert(static_cast<wchar_t*>(mConvertInfo.mString));
+    }
+    
+    mIsCaretDisp = inputTextContext.mCaretDisp;
+    mIsVisible = true;
+    replacePriority(14u);
+    
+    if (mInputModeIconWidth > 0.0f) {
+        MtFloat2 mask_size = mMaskSize;
+        if (inputTextContext.mIsImeOn) {
+            mask_size.x -= mInputModeIconWidth;
+        }
+        cGUIUtility::setSize(mpOBJ_msg_text_mask_center, mask_size);
+    }
+    
+    cGUIObjMessage* const obj_msg_fixed = mpOBJ_msg_texts[0];
+    if (obj_msg_fixed != nullptr) {
+        mText = mDispString.getUtf8();
+        if (mText.length() == 0) {
+            mText += " ";
+        }
+        obj_msg_fixed->setMessage(mText);
+    
+        const u32 input_char_index = mInputString.getCharacterIndex();
+        const u32 disp_char_count = mDispString.getCharacterCount();
+        const u32 comp_caret_pos = comp_char_count != 0 ? mConvertInfo.getCaretPos() : 0;
+        const u32 caret_char_index = input_char_index + comp_caret_pos;
+        updateCaretPosition(caret_char_index, disp_char_count, obj_msg_fixed);
+        const MtPointF text_offset = updateTextPosition();
+    
+        if (comp_char_count != 0) {
+            u32 comp_target_start_char_index = comp_char_count;
+            u32 comp_target_end_char_index = comp_char_count;
+            mConvertInfo.mString.moveTop();
+            for (u32 i = 0; i < comp_char_count; i++) {
+                const nInputText::CHARACTER_ATTRIBUTE char_attr = mConvertInfo.getCharacterAttribute(i);
+                if (char_attr == nInputText::CHARACTER_ATTRIBUTE_CONVERTING) {
+                    comp_target_start_char_index = mConvertInfo.mString.getCharacterIndex();
+                    break;
+                }
+                mConvertInfo.mString.forward();
+            }
+            if (comp_target_start_char_index < comp_char_count) {
+                for (u32 i = comp_target_start_char_index + 1; i < comp_char_count; i++) {
+                    mConvertInfo.mString.forward();
+                    const nInputText::CHARACTER_ATTRIBUTE char_attr = mConvertInfo.getCharacterAttribute(i);
+                    if (char_attr != nInputText::CHARACTER_ATTRIBUTE_CONVERTING) {
+                        comp_target_end_char_index = mConvertInfo.mString.getCharacterIndex();
+                        break;
+                    }
+                }
+            }
+    
+            if (comp_target_start_char_index < comp_target_end_char_index) {
+                const u32 comp_target_char_count = comp_target_end_char_index - comp_target_start_char_index;
+                const u32 comp_start_char_index = input_char_index + comp_target_start_char_index;
+                const u32 comp_end_char_index = comp_start_char_index + comp_target_char_count - 1;
+    
+                u32 comp_start_line_index = 0;
+                u32 comp_start_line_char_index = 0;
+                GetCharLinePos(comp_start_line_char_index, comp_start_line_index, obj_msg_fixed, comp_start_char_index);
+                u32 comp_end_line_index = 0;
+                u32 comp_end_line_char_index = 0;
+                GetCharLinePos(comp_end_line_char_index, comp_end_line_index, obj_msg_fixed, comp_end_char_index);
+    
+                const MtFloat2 comp_start_pos = obj_msg_fixed->getCharPos(comp_start_line_char_index, comp_start_line_index, 0u, true);
+                const MtFloat2 comp_end_pos = obj_msg_fixed->getCharPos(comp_end_line_char_index, comp_end_line_index, 0u, true);
+                const MtSizeF comp_end_size = obj_msg_fixed->getCharSize(comp_end_line_char_index, comp_end_line_index, 0u, true);
+    
+                if (comp_start_line_index == comp_end_line_index) {
+                    comp_rect.l = comp_start_pos.x;
+                    comp_rect.r = comp_end_pos.x + comp_end_size.w;
+                } else {
+                    comp_rect.l = 0.0f;
+                    comp_rect.r = obj_msg_fixed->getMessageWidth();
+                }
+                comp_rect.t = comp_start_pos.y;
+                comp_rect.b = comp_end_pos.y + comp_end_size.h;
+                comp_rect += text_offset;
+                comp_rect *= mScale;
+                comp_rect += mPos;
+            }
+        }
+    }
+    
+    mCompositionRect = comp_rect;
+    return mCompositionRect;
 }
 
 bool uGUIInputText::isTextVisible() const {
-    // Approximate from the ELF
     if (!mIsVisible) {
         if (mpINST_Null_all != nullptr) {
             return static_cast<bool>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mpINST_Null_all) + 88)) & 1);
@@ -324,9 +438,47 @@ __attribute__((weak)) void uGUIInputText::updateIdle() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIInputText::updateCaretPosition(u32 characterIndex, u32 characterCount, const cGUIObjMessage* objMessage) {
-    DDON_STUB("uGUIInputText::updateCaretPosition")
-    /* stub */
+void uGUIInputText::updateCaretPosition(u32 characterIndex, u32 characterCount, const cGUIObjMessage* objMessage) {
+    if (objMessage == nullptr) {
+        return;
+    }
+    MtFloat2 char_pos;
+    if (characterIndex == 0 || characterIndex < characterCount) {
+        u32 line_char_index = characterIndex;
+        u32 line_index = 0;
+        const u32 line_num = objMessage->getLineNum(0);
+        for (; line_index < line_num; ++line_index) {
+            const u32 line_char_count = objMessage->getLineCharCount(line_index, 0, true);
+            if (line_char_index < line_char_count) {
+                break;
+            }
+            line_char_index -= line_char_count;
+        }
+        char_pos = objMessage->getCharPos(line_char_index, line_index, 0, true);
+    } else {
+        u32 line_char_index = characterCount - 1;
+        u32 line_index = 0;
+        const u32 line_num = objMessage->getLineNum(0);
+        for (; line_index < line_num; ++line_index) {
+            const u32 line_char_count = objMessage->getLineCharCount(line_index, 0, true);
+            if (line_char_index < line_char_count) {
+                break;
+            }
+            line_char_index -= line_char_count;
+        }
+        char_pos = objMessage->getCharPos(line_char_index, line_index, 0, true);
+        const MtSizeF char_size = objMessage->getCharSize(line_char_index, line_index, 0, true);
+        char_pos.x += char_size.w;
+    }
+        MtFloat2 q = char_pos;
+    const f32 caret_x = objMessage->getPosition().x + q.x;
+    const f32 caret_y = objMessage->getPosition().y + q.y;
+    const f32 last_caret_x = cGUIUtility::getPosX(mpOBJ_msg_text_caret);
+    const f32 last_caret_y = cGUIUtility::getPosY(mpOBJ_msg_text_caret);
+    if (caret_x != last_caret_x || caret_y != last_caret_y) {
+        cGUIUtility::setPosX(mpOBJ_msg_text_caret, caret_x);
+        cGUIUtility::setPosY(mpOBJ_msg_text_caret, caret_y);
+    }
 }
 
 __attribute__((weak)) MtPointF uGUIInputText::updateTextPosition() {
@@ -338,8 +490,7 @@ inline uGUIInputText::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 
 uGUIInputText::MyDTI uGUIInputText::DTI("uGUIInputText", &::uGUIBase::DTI, 39344ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIInputText::MyDTI::newInstance() const {
-    DDON_STUB("uGUIInputText::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIInputText::MyDTI::newInstance() const {
+    return new (16u) uGUIInputText;
 }
 

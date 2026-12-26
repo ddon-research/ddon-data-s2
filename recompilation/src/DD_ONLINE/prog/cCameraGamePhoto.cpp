@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include <ymath.h>
 #include "cCameraGamePhoto.h"
 #include "../../MT/MtAllocator.h"
@@ -13,6 +14,9 @@
 #include "cpCharacterEdit.h"
 #include "../../generated/shared/nCameraGame.h"
 #include "../../generated/shared/nDDOMath.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/sCamera.h"
 #include "sCameraExt.h"
 #include "../../XFramework/sCollision.h"
@@ -57,15 +61,11 @@ void cCamExParamPhoto::createProperty(MtPropertyList& s) {
     createPropertyEx(s);
 }
 
-cCamExParamPhoto::~cCamExParamPhoto() {
-    // Approximate from the ELF
-}
-
 void cCamExParamPhoto::copy(const cCamExParam* pParam) {
     this->cCamExParam::copy(pParam);
 }
 
-__attribute__((weak)) cCamImpBase* cCamExParamPhoto::createCamImpInstance(uCameraGame* pCamera) const {
+cCamImpBase* cCamExParamPhoto::createCamImpInstance(uCameraGame* pCamera) const {
     cCamImpPhoto* t1 = new (16) cCamImpPhoto();
     constexpr size_t t2 = 0x20;
     constexpr size_t t3 = 0x8;
@@ -75,11 +75,7 @@ __attribute__((weak)) cCamImpBase* cCamExParamPhoto::createCamImpInstance(uCamer
     return t1;
 }
 
-inline cCamExParamPhoto::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cCamExParamPhoto::MyDTI cCamExParamPhoto::DTI("cCamExParamPhoto", &::cCamExParam::DTI, 480ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cCamExParamPhoto::MyDTI::newInstance() const {
+MtObject* cCamExParamPhoto::MyDTI::newInstance() const {
     return new (16u) cCamExParamPhoto;
 }
 
@@ -90,7 +86,7 @@ const MtDTI& cCamImpPhoto::getDTI() const {
 cCamImpPhoto::~cCamImpPhoto() {
 }
 
-__attribute__((weak)) void cCamImpPhoto::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+void cCamImpPhoto::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
 }
 
 __attribute__((weak)) void cCamImpPhoto::ctrlPhoto(MtVector3& camPos) {
@@ -99,7 +95,6 @@ __attribute__((weak)) void cCamImpPhoto::ctrlPhoto(MtVector3& camPos) {
 }
 
 void cCamImpPhoto::initSub(MtVector3& cameraPos, MtVector3& targetPos, f32& angX, f32& angY) {
-    // Approximate from the ELF
     f32 j0;
     f32 j1;
     f32 j2;
@@ -162,12 +157,27 @@ __attribute__((weak)) void cCamImpPhoto::moveSub(MtVector3& idealCam, MtVector3&
     /* stub */
 }
 
-__attribute__((weak)) void cCamImpPhoto::interporateSub(MtVector3& cameraPos, MtVector3& targetPos) {
+void cCamImpPhoto::interporateSub(MtVector3& cameraPos, MtVector3& targetPos) {
 }
 
-__attribute__((weak)) void cCamImpPhoto::adjustSub(MtVector3& cameraPos, MtVector3& targetPos, MtVector3& idealCam, MtVector3& idealTar) {
-    DDON_STUB("cCamImpPhoto::adjustSub")
-    /* stub */
+void cCamImpPhoto::adjustSub(MtVector3& cameraPos, MtVector3& targetPos, MtVector3& idealCam, MtVector3& idealTar) {
+    f32 t0 = cameraPos.x;
+    f32 t1 = cameraPos.y;
+    f32 t2 = cameraPos.z;
+    if (mPhotoDistance > __builtin_sqrtf((((t0 - mPhotoTargetPos.x) * (t0 - mPhotoTargetPos.x)) + ((t1 - mPhotoTargetPos.y) * (t1 - mPhotoTargetPos.y))) + ((t2 - mPhotoTargetPos.z) * (t2 - mPhotoTargetPos.z)))) {
+        mPhotoDistance = __builtin_sqrtf((((t0 - mPhotoTargetPos.x) * (t0 - mPhotoTargetPos.x)) + ((t1 - mPhotoTargetPos.y) * (t1 - mPhotoTargetPos.y))) + ((t2 - mPhotoTargetPos.z) * (t2 - mPhotoTargetPos.z)));
+        if (40.0f > mPhotoDistance) {
+            mPhotoDistance = 40.0f;
+        }
+    }
+    mCamPosOld.x = t0;
+    mCamPosOld.y = t1;
+    mCamPosOld.z = t2;
+    mCamPosOld.pad_ = 0.0f;
+    mTarPosOld.x = targetPos.x;
+    mTarPosOld.y = targetPos.y;
+    mTarPosOld.z = targetPos.z;
+    mTarPosOld.pad_ = 0.0f;
 }
 
 void cCamImpPhoto::finalSub() {
@@ -181,11 +191,15 @@ nCameraGame::CAMERA_TYPE cCamImpPhoto::getType() const {
     return nCameraGame::TYPE_PHOTO;
 }
 
+MtObject* cCamImpPhoto::MyDTI::newInstance() const {
+    return new (16u) cCamImpPhoto;
+}
+
 inline cCamImpPhoto::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cCamImpPhoto::MyDTI cCamImpPhoto::DTI("cCamImpPhoto", &::cCamImpBase::DTI, 320ul, 0u, 0u);
 
-MtObject* cCamImpPhoto::MyDTI::newInstance() const {
-    return new (16u) cCamImpPhoto;
-}
+inline cCamExParamPhoto::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cCamExParamPhoto::MyDTI cCamExParamPhoto::DTI("cCamExParamPhoto", &::cCamExParam::DTI, 480ul, 0u, 0u);
 

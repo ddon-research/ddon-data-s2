@@ -14,6 +14,7 @@ class MtAllocator;
 class MtDTI;
 class MtObject;
 class MtString;
+class sCaplinkManager;
 
 // Declarations
 namespace nCaplink { class FriendEntrySendAns; }
@@ -35,6 +36,7 @@ using u64 = __uint64_t;
 namespace nCaplink {
     class FriendEntrySendAns : public nCaplink::ContextListener
     {
+        friend class ::sCaplinkManager;
     public:
         FriendEntrySendAns();
         virtual void init();  // vtable slot 6
@@ -120,6 +122,22 @@ inline nCaplink::FriendEntrySendReqCtx::FriendEntrySendReqCtx() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline void nCaplink::FriendEntrySendAns::setLimmit(s32 limmit) {
+    mLimmit = limmit;
+}
+
+inline void nCaplink::FriendEntrySendAns::setTotal(s32 total) {
+    mTotal = total;
+}
+
+inline nCaplink::FriendEntrySendReqCtx::JsonParser::JsonParser() {
+    // unproven
+}
+
+inline void nCaplink::FriendEntrySendReqCtx::JsonParser::setParent(nCaplink::FriendEntrySendReqCtx* parent) {
+    mpParent = parent;
+}
 
 inline void nCaplink::FriendEntrySendReqCtx::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCaplink::FriendEntrySendReqCtx::DTI)->memFree(p_addr);

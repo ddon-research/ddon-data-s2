@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cpInvincibleCtrl.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -9,7 +10,10 @@
 #include "../../XFramework/cUnit.h"
 #include "cpComponent.h"
 #include "cpObjCollision.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nObjCollision.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "sObjCollision.h"
 #include "uDDOModel.h"
 #ifndef DDON_STUB
@@ -24,12 +28,35 @@ void* cpInvincibleCtrl::operator new(size_t sz, u32 align) {
     return cpInvincibleCtrl::getAllocator()->memAlloc(sz, align, cpInvincibleCtrl::DTI.getID());
 }
 
+cpInvincibleCtrl::cpInvincibleCtrl() : mpModel(nullptr) {
+    defineInvincible();
+    defineInvincibleThrough();
+    for (u32 i = 0; i < 28; i++) {
+        mDamageAttrPriority[i] = 0;
+        mDamageAttrPriorityOld[i] = 0;
+    }
+    setInvFlag(0);
+    setInvFlagOld(0);
+    setDamageAttr(0);
+    setDamageAttrOld(0);
+}
+
 cpInvincibleCtrl::~cpInvincibleCtrl() {
 }
 
-__attribute__((weak)) void cpInvincibleCtrl::setup() {
-    DDON_STUB("cpInvincibleCtrl::setup")
-    /* stub */
+void cpInvincibleCtrl::setup() {
+    this->cpComponent::setup();
+    if (mpOwner == nullptr) {
+        return;
+    }
+    if (mpOwner->isKindOf(uDDOModel::DTI)) {
+        uDDOModel* pModel = static_cast<uDDOModel*>(mpOwner);
+        if (pModel != nullptr) {
+            pModel->callbackMoveBegin.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpInvincibleCtrl::callbackMoveBegion, "");
+            pModel->before.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpInvincibleCtrl::before, "");
+            pModel->update.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpInvincibleCtrl::update, "");
+        }
+    }
 }
 
 void cpInvincibleCtrl::callbackMoveBegion() {
@@ -37,10 +64,10 @@ void cpInvincibleCtrl::callbackMoveBegion() {
     clear();
 }
 
-__attribute__((weak)) void cpInvincibleCtrl::before() {
+void cpInvincibleCtrl::before() {
 }
 
-__attribute__((weak)) void cpInvincibleCtrl::update() {
+void cpInvincibleCtrl::update() {
 }
 
 void cpInvincibleCtrl::updatePtr() {
@@ -59,29 +86,27 @@ void cpInvincibleCtrl::setOwner(MtObject* pOwner) {
     mpModel = static_cast<uDDOModel*>(pOwner);
 }
 
-__attribute__((weak)) void cpInvincibleCtrl::clear() {
-    DDON_STUB("cpInvincibleCtrl::clear")
-    /* stub */
+void cpInvincibleCtrl::clear() {
+    clearDamageAttr();
+    clearInvFlag();
 }
 
-__attribute__((weak)) void cpInvincibleCtrl::setInvType(nObjCollision::UNIT_INV_TYPE type) {
-    DDON_STUB("cpInvincibleCtrl::setInvType")
-    /* stub */
+void cpInvincibleCtrl::setInvType(nObjCollision::UNIT_INV_TYPE type) {
+    setInvFlag(1 << type);
 }
 
-__attribute__((weak)) void cpInvincibleCtrl::addInvType(nObjCollision::UNIT_INV_TYPE type) {
-    DDON_STUB("cpInvincibleCtrl::addInvType")
-    /* stub */
+void cpInvincibleCtrl::addInvType(nObjCollision::UNIT_INV_TYPE type) {
+    u32 flag = 1 << type;
+    setInvFlag(getInvFlag() | flag);
 }
 
-__attribute__((weak)) void cpInvincibleCtrl::removeInvType(nObjCollision::UNIT_INV_TYPE type) {
-    DDON_STUB("cpInvincibleCtrl::removeInvType")
-    /* stub */
+void cpInvincibleCtrl::removeInvType(nObjCollision::UNIT_INV_TYPE type) {
+    u32 flag = 1 << type;
+    setInvFlag(getInvFlag() & ~flag);
 }
 
 bool cpInvincibleCtrl::isInvTypeActive(nObjCollision::UNIT_INV_TYPE type) const {
-    // Approximate from the ELF
-    return ((static_cast<unsigned long>(getInvTypeFlagPrivate()) >> static_cast<unsigned long>(type & 31)) & 1ul) != 0;
+    return ((getInvTypeFlagPrivate() >> (type & 31)) & 1u) != 0;
 }
 
 bool cpInvincibleCtrl::isDamageAttrActive(u32 attr) const {
@@ -93,22 +118,150 @@ bool cpInvincibleCtrl::isDamageAttrOldActive(u32 attr) const {
 }
 
 bool cpInvincibleCtrl::isDamageAttrActive_Through(nObjCollision::DAMAGE_ATTR_ENUM attrEnum, nObjCollision::UNIT_INV_THROUGH_TYPE type) const {
-        u32 attr = 1 << attrEnum;
-        if (type) {
-            if (this->mDamageAttr & attr) {
-                if (!(this->mInvThroughInfo[type].mAttr & attr) ||
-                    this->mInvThroughInfo[type].mPriority < this->mDamageAttrPriority[attrEnum]) {
-                    return true;
-                }
+    u32 attr = 1 << attrEnum;
+    if (type) {
+        if (this->mDamageAttr & attr) {
+            if (!(this->mInvThroughInfo[type].mAttr & attr) ||
+                this->mInvThroughInfo[type].mPriority < this->mDamageAttrPriority[attrEnum]) {
+                return true;
             }
-            return false;
         }
-        return (this->mDamageAttr & attr) != 0;
+        return false;
+    }
+    return (this->mDamageAttr & attr) != 0;
 }
 
-__attribute__((weak)) void cpInvincibleCtrl::callbackDamageAfter_calcEnd(cHitInfoAfter* pHitInfo) {
-    DDON_STUB("cpInvincibleCtrl::callbackDamageAfter_calcEnd")
-    /* stub */
+void cpInvincibleCtrl::callbackDamageAfter_calcEnd(cHitInfoAfter* pHitInfo) {
+    bool v0_0;
+    u32 v0_1;
+    u32 v2_2;
+    u32 v3_2;
+    if (pHitInfo == nullptr) {
+        return;
+    } else {
+        v0_0 = pHitInfo->checkAttackParamGuard(nObjCollision::GUARD_ANGLE_NO_GUARD);
+        v0_1 = getDamageAttrPrivate();
+        if (v0_0) {
+            if ((mDamageAttr & 4u) != 0) {
+                if ((mInvThroughInfo[1].mAttr & 4u) != 0) {
+                    if (mInvThroughInfo[1].getPriority() >= mDamageAttrPriority[2]) {
+                        goto region_498c82;
+                    }
+                }
+            } else {
+                v2_2 = v0_1 & 32u;
+                goto region_498c92;
+            }
+        } else {
+            if ((mDamageAttr & 4u) == 0) {
+                v3_2 = v0_1 & 32u;
+                goto region_498cc0;
+            }
+        }
+    }
+    pHitInfo->mHpDamageInfo.mDamage = 0.0f;
+    pHitInfo->mHpDamageInfo.mDamageGui = 0.0f;
+    region_498c82:;
+    if (!v0_0) {
+        v3_2 = v0_1 & 32u;
+        goto region_498cc0;
+    } else {
+        v2_2 = v0_1 & 32u;
+    }
+    region_498c92:;
+    u32 v6_2;
+    if (v2_2 != 0) {
+        if ((mInvThroughInfo[v0_0].mAttr & 32u) != 0) {
+            if (mInvThroughInfo[v0_0].getPriority() >= mDamageAttrPriority[5]) {
+                goto region_498cce;
+            }
+        }
+        goto region_498cc4;
+    } else {
+        v6_2 = v0_1 & 64u;
+        goto region_498cea;
+    }
+    region_498cc0:;
+    if (v3_2 == 0) {
+        goto region_498cce;
+    }
+    region_498cc4:;
+    pHitInfo->mBlowShrinkDmInfo.mBlowValue = 0.0f;
+    region_498cce:;
+    u32 v9_2;
+    if (v0_0) {
+        v6_2 = v0_1 & 64u;
+    } else {
+        if ((v0_1 & 64u) != 0) {
+            goto region_498d11;
+        } else {
+            v9_2 = v0_1 & 128u;
+            goto region_498d27;
+        }
+    }
+    region_498cea:;
+    u32 v10_2;
+    if (v6_2 != 0) {
+        if ((mInvThroughInfo[v0_0].mAttr & 64u) != 0) {
+            if (mInvThroughInfo[v0_0].getPriority() >= mDamageAttrPriority[6]) {
+                goto region_498d1b;
+            }
+        }
+    } else {
+        v10_2 = v0_1 & 128u;
+        goto region_498d35;
+    }
+    region_498d11:;
+    pHitInfo->mBlowShrinkDmInfo.mShrinkValue = 0.0f;
+    region_498d1b:;
+    if (v0_0) {
+        v10_2 = v0_1 & 128u;
+        goto region_498d35;
+    } else {
+        v9_2 = v0_1 & 128u;
+    }
+    region_498d27:;
+    if (v9_2 != 0) {
+        goto region_498d5c;
+    } else {
+        goto region_498d66;
+    }
+    region_498d35:;
+    u32 v13_1;
+    if (v10_2 != 0) {
+        if ((mInvThroughInfo[v0_0].mAttr & 128u) != 0) {
+            if (mInvThroughInfo[v0_0].getPriority() >= mDamageAttrPriority[7]) {
+                goto region_498d66;
+            }
+        }
+    } else {
+        v13_1 = v0_1 & 256u;
+        goto region_498d7c;
+    }
+    region_498d5c:;
+    pHitInfo->mBlowShrinkDmInfo.mDownValue = 0.0f;
+    region_498d66:;
+    if (!v0_0) {
+        if ((v0_1 & 256u) == 0) {
+            return;
+        } else {
+            goto region_498da3;
+        }
+    } else {
+        v13_1 = v0_1 & 256u;
+    }
+    region_498d7c:;
+    if (v13_1 != 0) {
+        if ((mInvThroughInfo[v0_0].mAttr & 256u) != 0) {
+            if (mInvThroughInfo[v0_0].getPriority() >= mDamageAttrPriority[8]) {
+                return;
+            }
+        }
+    } else {
+        return;
+    }
+    region_498da3:;
+    pHitInfo->mBlowShrinkDmInfo.mShakeValue = 0.0f;
 }
 
 void cpInvincibleCtrl::defineInvincible() {
@@ -206,9 +359,15 @@ void cpInvincibleCtrl::defineInvincible() {
     mInvInfo[23].mPriorityCheatCheack = 0xFFFFD8F0;
 }
 
-__attribute__((weak)) void cpInvincibleCtrl::checkCheatInvicible() {
-    DDON_STUB("cpInvincibleCtrl::checkCheatInvicible")
-    /* stub */
+void cpInvincibleCtrl::checkCheatInvicible() {
+    if (mpModel == nullptr || !mpModel->isMaster()) {
+        return;
+    }
+    checkCheatInvTypeFlag(getInvFlag(), getInvFlagCheatCheck());
+    checkCheatInvTypeFlag(getInvFlagOld(), getInvFlagOldCheatCheck());
+    checkCheatDamageAttr(getDamageAttr(), getDamageAttrCheatCheck());
+    checkCheatDamageAttr(getDamageAttrOld(), getDamageAttrOldCheatCheck());
+    checkCheatDamageAttrDefine();
 }
 
 inline cpInvincibleCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

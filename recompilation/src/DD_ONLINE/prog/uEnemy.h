@@ -34,13 +34,16 @@ class cCnsBoneScaleCtrl;
 class cCollNode;
 class cDamageSeInfo;
 class cEmStatusAdj;
+namespace cEnemyThinkName { class cEnemyThink; }
 namespace cEvaluationName { class cEvaluation; }
 class cHitInfo;
 class cHitInfoAfter;
 class cHitNode;
 class cOcdInfo;
+class cPawnActInterBase;
 class cResource;
 class cUnitDieInfo;
+class cUseCompEnemy;
 class cpCorePointCtrl;
 class cpEmDmgTimer;
 class cpEmLvUpCtrl;
@@ -60,6 +63,7 @@ class cpErosionEnemyBase;
 class cpErosionEnemySmall;
 class cpErosionSuperEnemy;
 class cpFlightCtrl;
+class cpPawnThink;
 class cpReaction;
 class cpShakeCtrl;
 class cpStatusCheck;
@@ -85,6 +89,11 @@ using u32 = unsigned int;
 
 class uEnemy : public uCharacter
 {
+    friend class cEnemyThinkName::cEnemyThink;
+    friend class cPawnActInterBase;
+    friend class cUseCompEnemy;
+    friend class cpPawnThink;
+    friend class cpReaction;
     friend class uCharacter;
 public:
     enum
@@ -471,12 +480,24 @@ inline void* uEnemy::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline nEnemy::ENEMY_ID uEnemy::getEnemyEnumID() const {
+    return this->mEnemyResID;
+}
+
 inline cpErosionEnemyBase* uEnemy::getErosionEnemyBase() const {
     return this->mpErosionEnemy;
 }
 
 inline rCharParamEnemy* uEnemy::getCharaParamEnemy() const {
     return this->mpCharParamEnemy;
+}
+
+inline bool uEnemy::isShakeSign() const {
+    return this->mIsShakeSign;
+}
+
+inline bool uEnemy::isResetSign() const {
+    return this->mIsResetSign;
 }
 
 inline nEnemy::DOWN_DIR uEnemy::getDownDir() {
@@ -517,7 +538,162 @@ inline void uEnemy::resetShakeChanceTime() {
 #include "../../MT/MtMemoryAllocator.h"
 #include "cCharParamEnemy.h"
 #include "cpDDMrlMgr.h"
+#include "cpErosionEnemyBase.h"
+#include "cpReaction.h"
+#include "cpShakeCtrl.h"
+#include "cpStatusChange.h"
 #include "rCharParamEnemy.h"
+
+inline u32 uEnemy::actSelectBlowActNo(cHitInfoAfter* pHitInfo) {
+    const cAttackParam* pAttackParam = pHitInfo->mCommonInfo.mpAttackParam;
+    if (pAttackParam == nullptr) {
+        return 0xffffffff;
+    }
+    u32 ActNo;
+    if (mpReaction != nullptr) {
+        ActNo = mpReaction->callbackBlow(pHitInfo);
+        if (ActNo != 0xffffffff) {
+            if (mpReaction->isChoiceOptionFlgOr(cpReaction::FLG_TURN_TO_ATTAKER)) {
+                decideDamageReactionOnlyFront(pHitInfo, ActNo, true);
+            }
+            return ActNo;
+        }
+    }
+    return subActSelectBlowActNo(pHitInfo);
+}
+
+inline u32 uEnemy::actSelectDmgShake(cHitInfoAfter* pHitInfo) {
+    u32 ActNo;
+    if (mpReaction != nullptr) {
+        ActNo = mpReaction->callbackShake(pHitInfo);
+        if (ActNo != 0xffffffff) {
+            return ActNo;
+        }
+    }
+    return subActSelectDmgShake(pHitInfo);
+}
+
+inline u32 uEnemy::actSelectExceptiveAirShrinkActNo(cHitInfoAfter* pHitInfo) {
+    const cAttackParam* pAttackParam = pHitInfo->mCommonInfo.mpAttackParam;
+    if (pAttackParam == nullptr) {
+        return 0xffffffff;
+    }
+    u32 shrinkType = pAttackParam->mShrinkType2;
+    u32 ActNo;
+    if (isBigEnemy() || isAnimal()) {
+        return 0xffffffff;
+    }
+    if (shrinkType == 2) {
+        ActNo = nEnemy::emBaseInfoTbl[static_cast<u32>(mEnemyResID)].classType == nEnemy::EM_CLASS_FLOAT ? 0x2066 : 0x204e;
+    } else {
+        ActNo = nEnemy::emBaseInfoTbl[static_cast<u32>(mEnemyResID)].classType == nEnemy::EM_CLASS_FLOAT ? 0x2065 : 0x204d;
+    }
+    return decideDamageReaction(pHitInfo, ActNo, ActNo, ActNo, ActNo, nObjCollision::REACTION_SHRINK, shrinkType);
+}
+
+inline void uEnemy::checkErosionCancel(cHitInfoAfter* pHitInfo, u32 ActNo, nObjCollision::REACTION_TYPE reactionType) {
+    if (ActNo == 0xffffffff) {
+        return;
+    }
+    if (pHitInfo->mBlowShrinkDmInfo.getBlowReason(reactionType) == nObjCollision::BLOW_REASON_ENDURANCE) {
+        cpErosionEnemyBase* pErosionEnemy = getErosionEnemyBase();
+        if (pErosionEnemy != nullptr) {
+            pErosionEnemy->callbackErosionCancel(pHitInfo);
+        }
+    }
+}
+
+inline bool uEnemy::disableRageEffect() const {
+    switch (getEnemyID()) {
+    case 0x22000:
+    case 0x80400:
+        return true;
+    }
+    return false;
+}
+
+inline bool uEnemy::getEnemyWaitting() {
+    return mIsWaitting;
+}
+
+inline cpWallMaria* uEnemy::getWallMaria() const {
+    return mpWallMaria;
+}
+
+inline bool uEnemy::isActiveDamageBounusFlag(nObjCollision::DAMAGE_BONOUS_TYPE_FLAG flag) const {
+    const cCharParamEnemy* pParam = getCharaParamEnemyObj();
+    if (pParam == nullptr) {
+        return false;
+    }
+    return (pParam->mDamageBounisFlag & flag) != 0;
+}
+
+inline void uEnemy::setEmReactNo(u32 no) {
+    mEmReactNo = no;
+}
+
+inline void uEnemy::setEnemyWaitting(bool enable, bool oversync) {
+    if (mContextInterface.getEnemyWaitting() != enable || oversync) {
+        bool old = mContextInterface.getEnemyWaitting();
+        mContextInterface.setEnemyWaitting(enable);
+        if (old != enable) {
+            mContextInterface.setEnemyWaittingChange(true);
+        }
+    }
+    mIsWaitting = enable;
+}
+
+inline void uEnemy::setSequencePartsOff(u32 seqFlag, u32 checkSeqNo) {
+    u32 isOff = seqFlag & (1 << checkSeqNo);
+    u32 partsNo = mMotion[0].getSequenceWork(1, checkSeqNo);
+    if (isOff) {
+        if (partsNo == 512) {
+            setPartsDispAll(false);
+        } else if (partsNo != 0 && partsNo < 512) {
+            setPartsDisp(false, partsNo);
+        }
+    } else {
+        if (partsNo == 512) {
+            setPartsDispAll(true);
+            getStatusChangePtr()->applyMontagePartsDisp();
+        } else if (partsNo != 0 && partsNo < 512) {
+            setPartsDisp(true, partsNo);
+        }
+    }
+}
+
+inline void uEnemy::setStartThinkTbl(u32 no) {
+    mThinkTbl_Select = no;
+}
+
+inline void uEnemy::setStartWait(bool enable, bool oversync) {
+    if (mContextInterface.getEnemyStartWait() != enable || oversync) {
+        bool old = mContextInterface.getEnemyStartWait();
+        mContextInterface.setEnemyStartWait(enable);
+        if (old != enable) {
+            mContextInterface.setEnemyStartWaitChange(true);
+        }
+    }
+    mIsStartWait = enable;
+}
+
+inline void uEnemy::updateShakeCtrl() {
+    if (mpShakeCtrl != nullptr) {
+        mpShakeCtrl->updateShakeCtrl();
+    }
+    if (mpShakeCtrl2 != nullptr) {
+        mpShakeCtrl2->updateShakeCtrl();
+    }
+}
+
+inline void uEnemy::stShakeChanceInfo::clear() {
+    mIsActive = false;
+    mTimer = 0.0f;
+}
+
+inline uEnemy::stShakeChanceInfo::stShakeChanceInfo() {
+    clear();
+}
 
 inline void uEnemy::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uEnemy::DTI)->memFree(p_addr);

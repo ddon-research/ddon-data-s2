@@ -31,6 +31,10 @@ class cGrassOutsourcing;
 namespace nDraw { class IndexBuffer; }
 namespace nDraw { class Texture; }
 namespace nDraw { class VertexBuffer; }
+class uGrass;
+class uGrass2;
+class uGrassMark;
+class uGrassReceiver;
 
 // Declarations
 class sGrass;
@@ -46,6 +50,10 @@ using size_t = _Sizet;
 
 class sGrass : public cSystem
 {
+    friend class uGrass;
+    friend class uGrass2;
+    friend class uGrassMark;
+    friend class uGrassReceiver;
 public:
     enum LOD
     {
@@ -270,6 +278,15 @@ inline sGrass* sGrass::getInstance() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+#include "cDraw.h"
+
+inline void sGrass::set4VertexBuffer(cDraw* pdraw) const {
+    pdraw->setVertexBuffer(0, mp4VertexBuffer, 4, 0);
+}
+
+inline void sGrass::setIndexBuffer(cDraw* pdraw) const {
+    pdraw->setIndexBuffer(mpIndexBuffer, 0);
+}
 
 inline void sGrass::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sGrass::DTI)->memFree(p_addr);

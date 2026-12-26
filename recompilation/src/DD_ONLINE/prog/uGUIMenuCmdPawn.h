@@ -158,6 +158,49 @@ inline void* uGUIMenuCmdPawn::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void uGUIMenuCmdPawn::evCancel() {
+    this->cUnit::mRno0 = FLOWSUB_CTGR;
+    mScrollList.clearCursorFocus();
+    if (mpCtrlVLCtgr != nullptr) {
+        mpCtrlVLCtgr->clrCtrlF(8);
+    }
+    mScrollList.setEnableKey(false);
+    if (mpCtrl != nullptr) {
+        mpCtrl->orCtrlF(8);
+    }
+    updateDisp();
+}
+
+inline void uGUIMenuCmdPawn::evCtgrDecide() {
+    if (mpCtrlVLCtgr != nullptr && mpCtrlVLCtgr->getCurrentPos() != mpCtrlVLCtgr->getOldPos()) {
+        updateScrollList();
+    }
+    this->cUnit::mRno0 = FLOWSUB_MSG;
+    if (mpCtrlVLCtgr != nullptr) {
+        mpCtrlVLCtgr->orCtrlF(8);
+    }
+    mScrollList.setEnableKey(true);
+    if (mpCtrl != nullptr) {
+        mpCtrl->clrCtrlF(8);
+    }
+    updateDisp();
+}
+
+inline void uGUIMenuCmdPawn::evCtgrMove() {
+    updateScrollList();
+    updateDisp();
+}
+
+inline void uGUIMenuCmdPawn::setScrollPos() {
+    for (u32 i = 0; i < MSGLISTVISIBLE_NUM; ++i) {
+        if (mScrollDispList[i].mIsVisible) {
+            if (mScrollDispList[i].getUseIndex() == mScrollList.getCurrentPos()) {
+                mMsgMaskScr.setup(mpObjMsgListMsg00[i], mMsgListMaskW, 60.0f, 60.0f, -2.0f, true);
+            }
+        }
+    }
+}
+
 inline MtAllocator* uGUIMenuCmdPawn::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIMenuCmdPawn::DTI);
 }

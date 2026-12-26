@@ -40,17 +40,24 @@ namespace nClan {
 }  // namespace nClan
 
 // Declarations
+class CDataAreaClanParam;
 class CDataBattleResultInfo;
 class CDataClanConciergeInfo;
 class CDataClanConciergeNpc;
+class CDataClanCreateCondition;
 class CDataClanDungeonInfo;
+class CDataClanEmblemInfo;
 class CDataClanFunctionInfo;
 class CDataClanHistoryElement;
 class CDataClanJoinRequest;
 class CDataClanMemberInfo;
+class CDataClanMissionTask;
 class CDataClanNoticePackage;
 class CDataClanParam;
 class CDataClanPartnerPawnInfo;
+class CDataClanPersonalReward;
+class CDataClanPoint;
+class CDataClanRewardItem;
 class CDataClanScoutEntryInviteInfo;
 class CDataClanScoutEntryParam;
 class CDataClanScoutEntrySearchResult;
@@ -66,6 +73,7 @@ class CDataClanShopInfo;
 class CDataClanShopLineupName;
 class CDataClanUserParam;
 class CDataClanValueInfo;
+class CDataDBClanPoint;
 class CDataPawnExpeditionClanSallySpotInfo;
 class CDataPawnExpeditionInformation;
 
@@ -73,6 +81,7 @@ class CDataPawnExpeditionInformation;
 using CCharacterListElement = CDataCharacterListElement;
 using CCharacterName = CDataCharacterName;
 using CClanMemberInfo = CDataClanMemberInfo;
+using CClanPoint = CDataClanPoint;
 using CClanServerParam = CDataClanServerParam;
 using CClanUserParam = CDataClanUserParam;
 using CCommunityCharacterBaseInfo = CDataCommunityCharacterBaseInfo;
@@ -86,6 +95,40 @@ using size_t = _Sizet;
 using u16 = unsigned short;
 using u32 = unsigned int;
 using u8 = unsigned char;
+
+class CDataAreaClanParam : public CPacketDataBase
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    explicit CDataAreaClanParam();
+    explicit CDataAreaClanParam(u32, u32, u32);
+public:
+    u32 m_unAreaID;  // offset: 0x8
+    u32 m_unLimit;  // offset: 0xc
+    u32 m_unRate;  // offset: 0x10
+    static MyDTI DTI;
+};
 
 class CDataBattleResultInfo : public CPacketDataBase
 {
@@ -156,6 +199,38 @@ public:
     static MyDTI DTI;
 };
 
+class CDataClanCreateCondition : public CPacketDataBase
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    explicit CDataClanCreateCondition();
+    explicit CDataClanCreateCondition(u32);
+public:
+    u32 m_unClanID;  // offset: 0x8
+    static MyDTI DTI;
+};
+
 class CDataClanDungeonInfo : public CPacketDataBase
 {
 public:
@@ -185,6 +260,41 @@ public:
     explicit CDataClanDungeonInfo(const MtTypedArray<CDataCommonU32>&);
 public:
     MtTypedArray<CDataCommonU32> m_ReleaseIdList;  // offset: 0x8
+    static MyDTI DTI;
+};
+
+class CDataClanEmblemInfo : public CPacketDataBase
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    explicit CDataClanEmblemInfo();
+    explicit CDataClanEmblemInfo(u8, u8, u8, u8);
+public:
+    u8 m_ucEmblemMarkType;  // offset: 0x8
+    u8 m_ucEmblemBaseType;  // offset: 0x9
+    u8 m_ucEmblemBaseMainColor;  // offset: 0xa
+    u8 m_ucEmblemBaseSubColor;  // offset: 0xb
     static MyDTI DTI;
 };
 
@@ -330,6 +440,43 @@ public:
     static MyDTI DTI;
 };
 
+class CDataClanMissionTask : public CPacketDataBase
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    explicit CDataClanMissionTask();
+    explicit CDataClanMissionTask(u32, u32, u32, u32, u32, u32);
+public:
+    u32 m_unType;  // offset: 0x8
+    u32 m_unTargetID;  // offset: 0xc
+    u32 m_unTime;  // offset: 0x10
+    u32 m_unNow;  // offset: 0x14
+    u32 m_unMax;  // offset: 0x18
+    u32 m_unExp;  // offset: 0x1c
+    static MyDTI DTI;
+};
+
 class CDataClanNoticePackage : public CPacketDataBase
 {
 public:
@@ -396,6 +543,72 @@ public:
 public:
     MtTypedArray<CDataCommonU32> m_MyPartnerPawnList;  // offset: 0x8
     MtTypedArray<CDataCommonU32> m_MemberPartnerPawnList;  // offset: 0x28
+    static MyDTI DTI;
+};
+
+class CDataClanPoint : public CPacketDataBase
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    explicit CDataClanPoint();
+    explicit CDataClanPoint(u32, u32, u32);
+public:
+    u32 m_unType;  // offset: 0x8
+    u32 m_unAreaID;  // offset: 0xc
+    u32 m_unPoint;  // offset: 0x10
+    static MyDTI DTI;
+};
+
+class CDataClanRewardItem : public CPacketDataBase
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    explicit CDataClanRewardItem();
+    explicit CDataClanRewardItem(u32);
+public:
+    u32 m_unID;  // offset: 0x8
     static MyDTI DTI;
 };
 
@@ -949,6 +1162,39 @@ public:
     static MyDTI DTI;
 };
 
+class CDataDBClanPoint : public CPacketDataBase
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    explicit CDataDBClanPoint();
+    explicit CDataDBClanPoint(const CClanPoint&, u32);
+public:
+    CClanPoint m_ClanPoint;  // offset: 0x8
+    u32 m_unSeq;  // offset: 0x20
+    static MyDTI DTI;
+};
+
 class CDataPawnExpeditionClanSallySpotInfo : public CPacketDataBase
 {
 public:
@@ -1083,6 +1329,48 @@ public:
     static MyDTI DTI;
 };
 
+class CDataClanPersonalReward : public CPacketDataBase
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    explicit CDataClanPersonalReward();
+    explicit CDataClanPersonalReward(const MtTypedArray<CDataClanRewardItem>&);
+public:
+    MtTypedArray<CDataClanRewardItem> m_Emotions;  // offset: 0x8
+    static MyDTI DTI;
+};
+
+inline void* CDataAreaClanParam::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline CDataAreaClanParam::CDataAreaClanParam() {
+    this->m_unAreaID = 0;
+    this->m_unLimit = 0;
+    this->m_unRate = 0;
+}
+
 inline void* CDataBattleResultInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -1111,11 +1399,30 @@ inline CDataClanConciergeNpc::CDataClanConciergeNpc() {
     this->m_unSortId = 0;
 }
 
+inline void* CDataClanCreateCondition::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline CDataClanCreateCondition::CDataClanCreateCondition() {
+    this->m_unClanID = 0;
+}
+
 inline void* CDataClanDungeonInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
 inline CDataClanDungeonInfo::CDataClanDungeonInfo() {
+}
+
+inline void* CDataClanEmblemInfo::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline CDataClanEmblemInfo::CDataClanEmblemInfo() {
+    this->m_ucEmblemMarkType = 0;
+    this->m_ucEmblemBaseType = 0;
+    this->m_ucEmblemBaseMainColor = 0;
+    this->m_ucEmblemBaseSubColor = 0;
 }
 
 inline void* CDataClanFunctionInfo::operator new(size_t sz, void* p_addr) {
@@ -1141,12 +1448,17 @@ inline void* CDataClanMemberInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataClanMemberInfo::CDataClanMemberInfo() {
-    this->m_unRank = 0;
-    this->m_unPermission = 0;
-    this->m_llLeaveTime = 0;
-    this->m_llLastLoginTime = 0;
-    this->m_llCreated = 0;
+inline void* CDataClanMissionTask::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline CDataClanMissionTask::CDataClanMissionTask() {
+    this->m_unMax = 0;
+    this->m_unExp = 0;
+    this->m_unTime = 0;
+    this->m_unNow = 0;
+    this->m_unType = 0;
+    this->m_unTargetID = 0;
 }
 
 inline void* CDataClanNoticePackage::operator new(size_t sz, void* p_addr) {
@@ -1165,6 +1477,28 @@ inline void* CDataClanPartnerPawnInfo::operator new(size_t sz, void* p_addr) {
 }
 
 inline CDataClanPartnerPawnInfo::CDataClanPartnerPawnInfo() {
+}
+
+inline void* CDataClanPersonalReward::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline void* CDataClanPoint::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline CDataClanPoint::CDataClanPoint() {
+    this->m_unType = 0;
+    this->m_unAreaID = 0;
+    this->m_unPoint = 0;
+}
+
+inline void* CDataClanRewardItem::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline CDataClanRewardItem::CDataClanRewardItem() {
+    this->m_unID = 0;
 }
 
 inline void* CDataClanScoutEntryInviteInfo::operator new(size_t sz, void* p_addr) {
@@ -1294,6 +1628,14 @@ inline CDataClanValueInfo::CDataClanValueInfo() {
     this->m_unValue = 0;
 }
 
+inline void* CDataDBClanPoint::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline CDataDBClanPoint::CDataDBClanPoint() {
+    this->m_unSeq = 0;
+}
+
 inline void* CDataPawnExpeditionClanSallySpotInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -1318,16 +1660,58 @@ inline CDataPawnExpeditionInformation::CDataPawnExpeditionInformation() {
 #include "../../../../MT/MtAllocator.h"
 #include "../../../../MT/MtMemoryAllocator.h"
 
-inline CDataClanServerParam::CDataClanServerParam() {
-    m_unID = 0;
-    m_usLv = 0;
-    m_usMemberNum = 0;
+inline CDataClanHistoryElement::CDataClanHistoryElement() : m_llDate(0), m_ucType(0), m_unValue1(0), m_unValue2(0), m_unValue3(0) {
+}
+
+inline CDataClanMemberInfo::CDataClanMemberInfo() : m_unRank(0), m_llCreated(0), m_llLastLoginTime(0), m_llLeaveTime(0), m_unPermission(0) {
+}
+
+__attribute__((used)) inline const MtDTI& CDataClanMemberInfo::getDTI() const {
+    // unproven
+    return CDataClanMemberInfo::DTI;
+}
+
+inline CDataClanNoticePackage::CDataClanNoticePackage() : m_ucType(0), m_unValue1(0), m_unValue2(0), m_unValue3(0) {
+}
+
+inline void* CDataClanNoticePackage::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataClanNoticePackage::DTI)->memAlloc(sz, align, ::CDataClanNoticePackage::DTI.::MtDTI::getID());
+}
+
+__attribute__((used)) inline const MtDTI& CDataClanParam::getDTI() const {
+    // unproven
+    return CDataClanParam::DTI;
+}
+
+inline CDataClanServerParam::CDataClanServerParam() : m_unID(0), m_usLv(0), m_usMemberNum(0) {
     m_bIsSystemRestriction = false;
     m_bIsClanBaseRelease = false;
     m_bCanClanBaseRelease = false;
     m_unTotalClanPoint = 0;
     m_unMoneyClanPoint = 0;
     m_unNextClanPoint = 0;
+}
+
+__attribute__((used)) inline const MtDTI& CDataClanServerParam::getDTI() const {
+    // unproven
+    return CDataClanServerParam::DTI;
+}
+
+inline void* CDataClanServerParam::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataClanServerParam::DTI)->memAlloc(sz, align, ::CDataClanServerParam::DTI.getID());
+}
+
+__attribute__((used)) inline const MtDTI& CDataClanUserParam::getDTI() const {
+    // unproven
+    return CDataClanUserParam::DTI;
+}
+
+inline void* CDataAreaClanParam::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataAreaClanParam::DTI)->memAlloc(sz, align, ::CDataAreaClanParam::DTI.::MtDTI::getID());
+}
+
+inline void CDataAreaClanParam::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::CDataAreaClanParam::DTI)->memFree(p_addr);
 }
 
 inline MtAllocator* CDataBattleResultInfo::getAllocator() {
@@ -1350,12 +1734,28 @@ inline MtAllocator* CDataClanConciergeNpc::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataClanConciergeNpc::DTI);
 }
 
+inline void* CDataClanCreateCondition::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataClanCreateCondition::DTI)->memAlloc(sz, align, ::CDataClanCreateCondition::DTI.::MtDTI::getID());
+}
+
+inline void CDataClanCreateCondition::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::CDataClanCreateCondition::DTI)->memFree(p_addr);
+}
+
 inline MtAllocator* CDataClanDungeonInfo::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataClanDungeonInfo::DTI);
 }
 
 inline void* CDataClanDungeonInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::CDataClanDungeonInfo::DTI)->memAlloc(sz, align, ::CDataClanDungeonInfo::DTI.::MtDTI::getID());
+}
+
+inline void* CDataClanEmblemInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataClanEmblemInfo::DTI)->memAlloc(sz, align, ::CDataClanEmblemInfo::DTI.::MtDTI::getID());
+}
+
+inline void CDataClanEmblemInfo::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::CDataClanEmblemInfo::DTI)->memFree(p_addr);
 }
 
 inline MtAllocator* CDataClanFunctionInfo::getAllocator() {
@@ -1370,22 +1770,20 @@ inline MtAllocator* CDataClanHistoryElement::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataClanHistoryElement::DTI);
 }
 
-inline CDataClanHistoryElement::CDataClanHistoryElement() {
-    this->m_llDate = 0;
-    this->m_ucType = 0;
-    this->m_unValue3 = 0;
-    this->m_unValue1 = 0;
-    this->m_unValue2 = 0;
-    this->m_CharacterName.m_wstrLastName.value = nullptr;
-    this->m_CharacterName.m_wstrFirstName.value = nullptr;
-}
-
 inline MtAllocator* CDataClanJoinRequest::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataClanJoinRequest::DTI);
 }
 
 inline MtAllocator* CDataClanMemberInfo::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataClanMemberInfo::DTI);
+}
+
+inline void* CDataClanMissionTask::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataClanMissionTask::DTI)->memAlloc(sz, align, ::CDataClanMissionTask::DTI.::MtDTI::getID());
+}
+
+inline void CDataClanMissionTask::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::CDataClanMissionTask::DTI)->memFree(p_addr);
 }
 
 inline void CDataClanNoticePackage::operator delete(void* p_addr) {
@@ -1406,6 +1804,26 @@ inline MtAllocator* CDataClanPartnerPawnInfo::getAllocator() {
 
 inline void* CDataClanPartnerPawnInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::CDataClanPartnerPawnInfo::DTI)->memAlloc(sz, align, ::CDataClanPartnerPawnInfo::DTI.::MtDTI::getID());
+}
+
+inline void CDataClanPersonalReward::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::CDataClanPersonalReward::DTI)->memFree(p_addr);
+}
+
+inline void* CDataClanPoint::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataClanPoint::DTI)->memAlloc(sz, align, ::CDataClanPoint::DTI.::MtDTI::getID());
+}
+
+inline void CDataClanPoint::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::CDataClanPoint::DTI)->memFree(p_addr);
+}
+
+inline void* CDataClanRewardItem::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataClanRewardItem::DTI)->memAlloc(sz, align, ::CDataClanRewardItem::DTI.::MtDTI::getID());
+}
+
+inline void CDataClanRewardItem::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::CDataClanRewardItem::DTI)->memFree(p_addr);
 }
 
 inline MtAllocator* CDataClanScoutEntryInviteInfo::getAllocator() {
@@ -1497,6 +1915,14 @@ inline MtAllocator* CDataClanValueInfo::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataClanValueInfo::DTI);
 }
 
+inline void* CDataDBClanPoint::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataDBClanPoint::DTI)->memAlloc(sz, align, ::CDataDBClanPoint::DTI.::MtDTI::getID());
+}
+
+inline void CDataDBClanPoint::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::CDataDBClanPoint::DTI)->memFree(p_addr);
+}
+
 inline MtAllocator* CDataPawnExpeditionClanSallySpotInfo::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataPawnExpeditionClanSallySpotInfo::DTI);
 }
@@ -1522,6 +1948,54 @@ template <> inline int nPacket::Read<CDataClanMemberInfo>(CPacket& packet, CData
         }
     }
     return 0;
+}
+
+template <>
+inline int nPacket::Write<CDataClanUserParam>(CPacket& packet, const CDataClanUserParam& d) {
+    if (::nPacket::Write(packet, d.m_wstrName) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_wstrShortName) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucEmblemMarkType) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucEmblemBaseType) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucEmblemBaseMainColor) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucEmblemBaseSubColor) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unMotto) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unActiveDays) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unActiveTime) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unCharacteristic) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_bIsPublish) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_wstrComment) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_wstrBoardMessage) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_llCreated) == 0) {
+        return 0;
+    }
+    packet.Update();
+    return 1;
 }
 
 template <>
@@ -1554,6 +2028,71 @@ inline int nPacket::Read<CDataClanUserParam>(CPacket& packet, CDataClanUserParam
         }
     }
     return 0;
+}
+
+template <>
+inline int nPacket::Read<CDataClanServerParam>(CPacket& packet, CDataClanServerParam& d) {
+    if (::nPacket::Read(packet, d.m_unID) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usLv) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usMemberNum) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_MasterInfo) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_bIsSystemRestriction) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_bIsClanBaseRelease) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_bCanClanBaseRelease) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unTotalClanPoint) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unMoneyClanPoint) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unNextClanPoint) == 0) {
+        return 0;
+    }
+    return 1;
+}
+
+template <>
+inline int nPacket::Write<CDataClanSearchParam>(CPacket& packet, const CDataClanSearchParam& d) {
+    if (::nPacket::Write(packet, d.m_ucNameSearchType) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_wstrName) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usLv) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usMemberNum) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unMotto) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unActiveDays) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unActiveTime) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unCharacteristic) == 0) {
+        return 0;
+    }
+    packet.Update();
+    return 1;
 }
 
 template <>
@@ -1602,6 +2141,33 @@ inline int nPacket::Read<CDataClanJoinRequest>(CPacket& packet, CDataClanJoinReq
         }
     }
     return 0;
+}
+
+template <>
+inline int nPacket::Write<CDataClanScoutEntryParam>(CPacket& packet, const CDataClanScoutEntryParam& d) {
+    if (::nPacket::Write(packet, d.m_usLv) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usMemberNum) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unMotto) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unActiveDays) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unActiveTime) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unCharacteristic) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_wstrComment) == 0) {
+        return 0;
+    }
+    packet.Update();
+    return 1;
 }
 
 template <> inline int nPacket::Read<CDataClanScoutEntrySearchResult>(CPacket& packet, CDataClanScoutEntrySearchResult& d) {

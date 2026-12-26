@@ -3,6 +3,7 @@
 #include <_pthread.h>
 #include <stdlib.h>
 #include <string.h>
+#include <system_error>
 #include "sContextManager.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -26,11 +27,14 @@
 #include "../../XFramework/cSystem.h"
 #include "nCharacterData.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "../../generated/shared/nGroup.h"
 #include "nHumanMsg.h"
 #include "nJobParam.h"
 #include "nLayout.h"
 #include "nObjCondition.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rCharacterEdit.h"
 #include "../../XFramework/sArea.h"
 #include "sAreaExt.h"
@@ -61,7 +65,7 @@ __attribute__((noinline)) sContextManager::~sContextManager() {
     /* stub */
 }
 
-__attribute__((weak)) void sContextManager::createMenu(MtPropertyList& s) {
+void sContextManager::createMenu(MtPropertyList& s) {
 }
 
 void sContextManager::createProperty(MtPropertyList& s) {
@@ -86,7 +90,7 @@ void sContextManager::move() {
     }
 }
 
-__attribute__((weak)) void sContextManager::reset() {
+void sContextManager::reset() {
 }
 
 void sContextManager::removeAllContext() {
@@ -120,13 +124,90 @@ void sContextManager::removeAllContext() {
     removeAllContextPlayer();
 }
 
-__attribute__((weak)) cContextInstance* sContextManager::requestCreateContextInst(u32 id, u32 uniqueId, s32 encountArea) {
-    DDON_STUB("sContextManager::requestCreateContextInst")
-    return nullptr;
+cContextInstance* sContextManager::requestCreateContextInst(u32 id, u32 uniqueId, s32 encountArea) {
+    // Approximate from the ELF
+    unsigned int i0_8 = 5;
+    cContext* v1_3;
+    const MtDTI* v2_0;
+    for (;;) {
+        v1_3 = mList[i0_8].getTop();
+        for (;;) {
+            if (v1_3 == nullptr) {
+                break;
+            } else {
+                if (uniqueId == cContextInterface::getUniqueId(static_cast<const cContextInstance*>(v1_3), static_cast<const cContextCharacter*>(nullptr))) {
+                    const MtDTI& t1 = v1_3->getDTI();
+                    MT_CTSTR v2_1 = cContextInstance::DTI.mName;
+                    v2_0 = &t1;
+                    for (;;) {
+                        if (v2_1 == v2_0->mName) {
+                            if (v1_3 != nullptr) {
+                                cContextInstance* pInst = static_cast<cContextInstance*>(v1_3);
+                                if ((pInst->mIsValid & 3) != 3) {
+                                    if (mThreadSafe || (cSystem::mJobSafe)) {
+                                        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+                                            abort();
+                                        }
+                                    }
+                                    sSetManager::getInstance()->addRequestCreateContextInfo(id, uniqueId, encountArea);
+                                    sSetManager::getInstance()->sendRequestCreateContext();
+                                    if (mThreadSafe || (cSystem::mJobSafe)) {
+                                        if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+                                            abort();
+                                        }
+                                    }
+                                    return nullptr;
+                                } else {
+                                    return static_cast<cContextInstance*>(v1_3);
+                                }
+                            } else {
+                                if (mThreadSafe || (cSystem::mJobSafe)) {
+                                    if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+                                        abort();
+                                    }
+                                }
+                                sSetManager::getInstance()->addRequestCreateContextInfo(id, uniqueId, encountArea);
+                                sSetManager::getInstance()->sendRequestCreateContext();
+                                if (mThreadSafe || (cSystem::mJobSafe)) {
+                                    if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+                                        abort();
+                                    }
+                                }
+                                return nullptr;
+                            }
+                        } else {
+                            if (v2_0->mpParent != nullptr) {
+                                v2_0 = v2_0->mpParent;
+                            } else {
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+            v1_3 = v1_3->mpNext;
+        }
+        if ((i0_8 + 1u) <= 12u) {
+            i0_8 = i0_8 + 1u;
+        } else {
+            if (mThreadSafe || (cSystem::mJobSafe)) {
+                if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+                    abort();
+                }
+            }
+            sSetManager::getInstance()->addRequestCreateContextInfo(id, uniqueId, encountArea);
+            sSetManager::getInstance()->sendRequestCreateContext();
+            if (mThreadSafe || (cSystem::mJobSafe)) {
+                if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+                    abort();
+                }
+            }
+            return nullptr;
+        }
+    }
 }
 
 cContextInstance* sContextManager::getContextInstFromUniqueId(u32 UniqueId) {
-    // Approximate from the ELF
     unsigned int i0_8 = 5;
     cContext* v1_3;
     const MtDTI* v2_0;
@@ -167,9 +248,82 @@ cContextInstance* sContextManager::getContextInstFromUniqueId(u32 UniqueId) {
     return static_cast<cContextInstance*>(v6_3);
 }
 
-__attribute__((weak)) cContextInstance* sContextManager::createContextInstance(u32 id, u32 uniqueId, s32 stageNo, s32 encountArea) {
-    DDON_STUB("sContextManager::createContextInstance")
-    return nullptr;
+cContextInstance* sContextManager::createContextInstance(u32 id, u32 uniqueId, s32 stageNo, s32 encountArea) {
+    // Approximate from the ELF
+    unsigned int i0_3 = 5;
+    cContext* v1_7;
+    const MtDTI* v2_0;
+    for (;;) {
+        v1_7 = mList[i0_3].getTop();
+        for (;;) {
+            if (v1_7 == nullptr) {
+                break;
+            } else {
+                if (uniqueId == cContextInterface::getUniqueId(static_cast<const cContextInstance*>(v1_7), static_cast<const cContextCharacter*>(nullptr))) {
+                    const MtDTI& t1 = v1_7->getDTI();
+                    MT_CTSTR v2_1 = cContextInstance::DTI.mName;
+                    v2_0 = &t1;
+                    for (;;) {
+                        if (v2_1 == v2_0->mName) {
+                            if (v1_7 != nullptr) {
+                                return static_cast<cContextInstance*>(v1_7);
+                            } else {
+                                goto region_74e103;
+                            }
+                        } else {
+                            if (v2_0->mpParent != nullptr) {
+                                v2_0 = v2_0->mpParent;
+                            } else {
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+            v1_7 = v1_7->mpNext;
+        }
+        if ((i0_3 + 1u) <= 12u) {
+            i0_3 = i0_3 + 1u;
+        } else {
+            break;
+        }
+    }
+    region_74e103:;
+    const MtDTI* t2 = MtDTI::from(((id * 0x10000u) & 0xFF0000u) | 0x50000000u);
+    MtObject* v10_1;
+    cContextInstance* pInst;
+    if (t2 == nullptr) {
+        v10_1 = nullptr;
+    } else {
+        MtObject* v8_10 = t2->newInstance();
+        if (v8_10 == nullptr) {
+            v10_1 = nullptr;
+        } else {
+            const MtDTI& t4 = v8_10->getDTI();
+            MT_CTSTR v8_1 = cContext::DTI.mName;
+            for (const MtDTI* v8_0 = &t4;;) {
+                if (v8_1 == v8_0->mName) {
+                    break;
+                } else {
+                    v8_0 = v8_0->mpParent;
+                }
+            }
+            *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(v8_10) + 8) = static_cast<unsigned char>(id);
+            if (!registContext(static_cast<cContext*>(v8_10))) {
+                pInst = nullptr;
+                goto region_74e176;
+            } else {
+                v10_1 = v8_10;
+            }
+        }
+    }
+    pInst = static_cast<cContextInstance*>(v10_1);
+    region_74e176:;
+    cContextInterface::setUniqueId(pInst, static_cast<cContextCharacter*>(nullptr), uniqueId);
+    cContextInterface::setStageNo(pInst, static_cast<cContextCharacter*>(nullptr), stageNo);
+    cContextInterface::setMainEncountArea(pInst, encountArea);
+    pInst->mIsValid = pInst->mIsValid | 1;
+    return pInst;
 }
 
 void sContextManager::onSyncContextInstance(u32 uniqueId) {
@@ -246,18 +400,59 @@ cContext* sContextManager::createContext(u32 id) {
     return static_cast<cContext*>(v2_2);
 }
 
-__attribute__((weak)) bool sContextManager::registContext(cContext* pContext) {
-    DDON_STUB("sContextManager::registContext")
-    return {};
+bool sContextManager::registContext(cContext* pContext) {
+    if (pContext == nullptr) {
+        return false;
+    }
+    u8 v1_0 = pContext->mId;
+    if (v1_0 > 12) {
+        return false;
+    }
+    u8 v3_0;
+    if (!(mThreadSafe || (cSystem::mJobSafe))) {
+        v3_0 = v1_0;
+    } else {
+        if (scePthreadMutexLock(&mCS.mCSection) == 0) {
+            v3_0 = pContext->getId();
+        } else {
+            abort();
+        }
+    }
+    if (mList[v3_0].mpTop != nullptr) {
+        cContext* t0 = mList[v3_0].mpEnd;
+        pContext->mpNext = t0->mpNext;
+        t0->mpNext = pContext;
+        pContext->mpPrev = t0;
+        mList[v3_0].mpEnd = pContext;
+    } else {
+        mList[v3_0].mpEnd = pContext;
+        mList[v3_0].mpTop = pContext;
+    }
+    long v4_0 = static_cast<long>(v3_0) * 32;
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(reinterpret_cast<char*>(this) + v4_0) + 120) = (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(reinterpret_cast<char*>(this) + v4_0) + 120)) + 1u;
+    if (!(mThreadSafe || (cSystem::mJobSafe))) {
+        return true;
+    }
+    if (scePthreadMutexUnlock(&mCS.mCSection) == 0) {
+        return true;
+    }
+    abort();
 }
 
-__attribute__((weak)) bool sContextManager::removeContext(cContext* pContext) {
-    DDON_STUB("sContextManager::removeContext")
-    return {};
+bool sContextManager::removeContext(cContext* pContext) {
+    if (pContext == nullptr) {
+        return false;
+    }
+    if (pContext->mId > 12) {
+        return false;
+    }
+    lock();
+    mList[pContext->getId()].remove(pContext);
+    unlock();
+    return true;
 }
 
 cContextInstHm* sContextManager::searchContext(u32 unitUniqId) {
-    // Approximate from the ELF
     cContext* v2_8;
     if (mList[2].getTop() == nullptr) {
         v2_8 = nullptr;
@@ -284,9 +479,20 @@ cContextInstHm* sContextManager::searchContext(u32 unitUniqId) {
     return static_cast<cContextInstHm*>(v2_8);
 }
 
-__attribute__((weak)) cContextInstHm* sContextManager::searchContextFromCharId(u32 charId, u32 pawnId, MtArray* pArray) {
-    DDON_STUB("sContextManager::searchContextFromCharId")
-    return nullptr;
+cContextInstHm* sContextManager::searchContextFromCharId(u32 charId, u32 pawnId, MtArray* pArray) {
+    cContextInstHm* pResult = nullptr;
+    for (u32 i = 0; i < 100; i++) {
+        if (mpContextPlayer[i].isValid()) {
+            if (cContextInterface::checkId(&mpContextPlayer[i], charId, pawnId)) {
+                pResult = &mpContextPlayer[i];
+                if (pArray != nullptr) {
+                    pArray->add(pResult);
+                }
+                break;
+            }
+        }
+    }
+    return pResult;
 }
 
 cContextInstHm* sContextManager::getContextMyPlayer() {
@@ -294,68 +500,45 @@ cContextInstHm* sContextManager::getContextMyPlayer() {
 }
 
 cContextInstHm* sContextManager::getMyPawnPartyContextSequential(u32& cur, u32 pawnType) {
-    // Approximate from the ELF
-    cContextInstHm* v5_8;
-    if ((cur) > 7u) {
-        v5_8 = nullptr;
-    } else {
-        cContextInstHm* v3_3;
-        if (pawnType == 0) {
-            for (u32 v2_0 = cur;;) {
-                cContextInstHm* t5 = mpContextPartyPlayerList[v2_0];
-                if (t5 != nullptr) {
-                    if ((t5->mIsValid & 1) != 0) {
-                        if (cContextInterface::isPawn(t5)) {
-                            if (cContextInterface::isPawnOwner(t5)) {
-                                v3_3 = t5;
-                                break;
-                            }
-                        }
-                    }
-                }
-                u32 t8 = cur;
-                cur = t8 + 1u;
-                if ((cur) <= 7u) {
-                    v2_0 = t8 + 1u;
-                } else {
-                    v5_8 = nullptr;
-                    return v5_8;
-                }
-            }
-        } else {
-            for (u32 v0_0 = cur;;) {
-                cContextInstHm* t0 = mpContextPartyPlayerList[v0_0];
-                if (t0 != nullptr) {
-                    if ((t0->mIsValid & 1) != 0) {
-                        if (cContextInterface::isPawn(t0)) {
-                            if (cContextInterface::isPawnOwner(t0)) {
-                                if (cContextInterface::getPawnType(t0) == pawnType) {
-                                    v3_3 = t0;
-                                    break;
-                                }
-                            }
-                        }
-                    }
-                }
-                u32 t4 = cur;
-                cur = t4 + 1u;
-                if ((cur) <= 7u) {
-                    v0_0 = t4 + 1u;
-                } else {
-                    v5_8 = nullptr;
-                    return v5_8;
-                }
-            }
+    for (; cur < 8; cur++) {
+        cContextInstHm* p_context = getContextPartyPlayerIndex(cur, true);
+        if (p_context == nullptr) {
+            continue;
         }
-        u32 t9 = cur;
-        cur = t9 + 1u;
-        v5_8 = v3_3;
+        if (!cContextInterface::isPawn(p_context)) {
+            continue;
+        }
+        if (!cContextInterface::isPawnOwner(p_context)) {
+            continue;
+        }
+        if (pawnType != 0 && cContextInterface::getPawnType(p_context) != pawnType) {
+            continue;
+        }
+        cur++;
+        return p_context;
     }
-    return v5_8;
+    return nullptr;
 }
 
-__attribute__((weak)) cContextInstHm* sContextManager::getMyPawnContext(u32 pawnId, u32 pawnType) {
-    DDON_STUB("sContextManager::getMyPawnContext")
+cContextInstHm* sContextManager::getMyPawnContext(u32 pawnId, u32 pawnType) {
+    for (u32 cur = 0; cur < 8; cur++) {
+        cContextInstHm* p_context = getContextPartyPlayerIndex(cur, true);
+        if (!cContextInterface::isPawn(p_context)) {
+            continue;
+        }
+        if (!cContextInterface::isPawnOwner(p_context)) {
+            continue;
+        }
+        if (pawnType != 0) {
+            if (cContextInterface::getPawnType(p_context) != pawnType) {
+                continue;
+            }
+        }
+        if (cContextInterface::getPawnId(p_context) != pawnId) {
+            continue;
+        }
+        return p_context;
+    }
     return nullptr;
 }
 
@@ -365,7 +548,6 @@ __attribute__((weak)) void sContextManager::updateContextInstanceCore(sContextMa
 }
 
 bool sContextManager::isMemberContext(const cContextInstHm* pContext) {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -397,18 +579,42 @@ __attribute__((weak)) void sContextManager::entryContextPlayer(u32 characterId, 
     /* stub */
 }
 
-__attribute__((weak)) void sContextManager::removeContextPlayer(u32 characterId, u32 pawnId) {
-    DDON_STUB("sContextManager::removeContextPlayer")
-    /* stub */
+void sContextManager::removeContextPlayer(u32 characterId, u32 pawnId) {
+    if (characterId == 0) {
+        return;
+    }
+    lock();
+    cContextInstHm* pInst = getContextPlayer(characterId, pawnId);
+    if (pInst != nullptr && pInst != mpContextPlayer) {
+        uControl* pControl = sControlManager::getInstance()->getUnitFromUniqueId(cContextInterface::getUniqueId(pInst, nullptr));
+        if (pControl != nullptr) {
+            sControlManager::getInstance()->releaseUnit(pControl);
+            pControl->releaseContextInst();
+        }
+        cContextInterface::getPlayerLoadMgr(pInst).returnTicket();
+        pInst->reset();
+    }
+    unlock();
 }
 
-__attribute__((weak)) void sContextManager::removeAllContextPlayer() {
-    DDON_STUB("sContextManager::removeAllContextPlayer")
-    /* stub */
+void sContextManager::removeAllContextPlayer() {
+    lock();
+    for (u32 i = 0; i < 100; i++) {
+        if (mpContextPlayer[i].isValid() && i != 0) {
+            removeContextPlayer(cContextInterface::getRawCharacterId(&mpContextPlayer[i]), cContextInterface::getPawnId(&mpContextPlayer[i]));
+        }
+    }
+    unlock();
 }
 
-__attribute__((weak)) cContextInstHm* sContextManager::getContextPlayer(u32 characterId, u32 pawnId) {
-    DDON_STUB("sContextManager::getContextPlayer")
+cContextInstHm* sContextManager::getContextPlayer(u32 characterId, u32 pawnId) {
+    for (u32 i = 0; i < 100; i++) {
+        if (mpContextPlayer[i].isValid()) {
+            if (cContextInterface::checkId(&mpContextPlayer[i], characterId, pawnId)) {
+                return &mpContextPlayer[i];
+            }
+        }
+    }
     return nullptr;
 }
 
@@ -429,23 +635,56 @@ bool sContextManager::isPlayerRPCID(u32 rpcId) {
     return (rpcId - 2000u) <= 999u;
 }
 
-__attribute__((weak)) cContextInstHm* sContextManager::getContextPlayerRPCID(u32 rpcId) {
-    DDON_STUB("sContextManager::getContextPlayerRPCID")
+cContextInstHm* sContextManager::getContextPlayerRPCID(u32 rpcId) {
+    if (isPlayerRPCID(rpcId)) {
+        for (u32 i = 0; i < 100; i++) {
+            if (mpContextPlayer[i].isValid()) {
+                if (cContextInterface::getRPCID(&mpContextPlayer[i]) == rpcId) {
+                    return &mpContextPlayer[i];
+                }
+            }
+        }
+    }
     return nullptr;
 }
 
-__attribute__((weak)) cContextInstHm* sContextManager::getContextPlayerSender(u32 rpcId, u32 characterId, u32 searchId) {
-    DDON_STUB("sContextManager::getContextPlayerSender")
+cContextInstHm* sContextManager::getContextPlayerSender(u32 rpcId, u32 characterId, u32 searchId) {
+    if (isPlayerRPCID(rpcId)) {
+        return getContextPlayer(characterId, searchId);
+    }
     return nullptr;
 }
 
-__attribute__((weak)) cContextInstHm* sContextManager::entryContextPartyPlayer(s32 memberIndex, u32 characterId, u32 pawnId) {
-    DDON_STUB("sContextManager::entryContextPartyPlayer")
-    return nullptr;
+cContextInstHm* sContextManager::entryContextPartyPlayer(s32 memberIndex, u32 characterId, u32 pawnId) {
+    if (characterId == 0) {
+        return nullptr;
+    }
+    if (memberIndex < 0 || memberIndex >= 8) {
+        return nullptr;
+    }
+    lock();
+    cContextInstHm* pInst = getContextPlayer(characterId, pawnId);
+    if (pInst == nullptr) {
+        unlock();
+        return nullptr;
+    }
+    if (mpContextPartyPlayerList[memberIndex] != nullptr && mpContextPartyPlayerList[memberIndex] == pInst) {
+        unlock();
+        return nullptr;
+    }
+    mpContextPartyPlayerList[memberIndex] = pInst;
+    mpContextPartyPlayerList[memberIndex]->entryParty();
+    if (sGame::getInstance()->isMySelfCharacterId(cContextInterface::getPlCharacterId(mpContextPartyPlayerList[memberIndex]))) {
+        mpContextPartyPlayerList[memberIndex]->onPartySync();
+    } else {
+        static_cast<sGUIExt*>(sGUI::getInstance())->addGauge(memberIndex);
+    }
+    cContextInterface::setMemberIndex(mpContextPartyPlayerList[memberIndex], memberIndex);
+    unlock();
+    return mpContextPartyPlayerList[memberIndex];
 }
 
-__attribute__((weak)) void sContextManager::removeContextPartyPlayer(s32 memberIndex, bool bRemoveUI) {
-    // Approximate from the ELF
+void sContextManager::removeContextPartyPlayer(s32 memberIndex, bool bRemoveUI) {
     if (memberIndex > -1) {
         if (mThreadSafe || (cSystem::mJobSafe)) {
             if (scePthreadMutexLock(&mCS.mCSection) != 0) {
@@ -476,8 +715,7 @@ __attribute__((weak)) void sContextManager::removeContextPartyPlayer(s32 memberI
     }
 }
 
-__attribute__((weak)) void sContextManager::removeAllContextPartyPlayer(bool bRemoveUI) {
-    // Approximate from the ELF
+void sContextManager::removeAllContextPartyPlayer(bool bRemoveUI) {
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -500,7 +738,6 @@ __attribute__((weak)) void sContextManager::removeAllContextPartyPlayer(bool bRe
 }
 
 cContextInstHm* sContextManager::getContextPartyPlayer(u32 characterId, u32 pawnId) {
-    // Approximate from the ELF
     u32 i = 0;
     cContextInstHm* * p8 = &mpContextPartyPlayerList[0];
     do {
@@ -538,34 +775,39 @@ cContextInstHm* sContextManager::getContextPartyPlayerIndex(u32 index, bool vali
 }
 
 cContextInstHm* sContextManager::getContextPartyPlayerFromMemberIndex(s32 memberIndex) {
-    // Approximate from the ELF
     if (memberIndex != -1) {
         u32 i = 0;
         for (cContextInstHm* * p0_8 = &mpContextPartyPlayerList[0]; i <= 7u; i += 1u, p0_8 += 1) {
-            if ((*p0_8) != nullptr) {
-                if ((*p0_8)->cContextInstance::isValid()) {
-                    if (memberIndex == cContextInterface::getMemberIndex(*p0_8)) {
+            cContextInstHm* t0 = *p0_8;
+            if (t0 != nullptr) {
+                if (t0->isValid()) {
+                    if (memberIndex == cContextInterface::getMemberIndex(t0)) {
                         return *p0_8;
                     }
                 }
             }
         }
     }
-    sGame* t0 = sGame::getInstance();
-    if (!t0->mIsParty[t0->getSelfMemberIndex()]) {
+    sGame* t3 = sGame::getInstance();
+    s32 t4 = t3->getSelfMemberIndex();
+    if (!t3->mIsParty[t4]) {
         return mpContextPlayer;
     } else {
         return nullptr;
     }
 }
 
-__attribute__((weak)) const cContextInstHm* sContextManager::getContextPartyLeader() {
-    DDON_STUB("sContextManager::getContextPartyLeader")
+const cContextInstHm* sContextManager::getContextPartyLeader() {
+    for (u32 i = 0; i < 8; i++) {
+        const cContextInstHm* pInst = this->getContextPartyPlayerIndex(i, true);
+        if (cContextInterface::isPartyLeader(pInst)) {
+            return pInst;
+        }
+    }
     return nullptr;
 }
 
 bool sContextManager::isPartyMember(u32 characterId, u32 pawnId) {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -626,9 +868,18 @@ bool sContextManager::isPartyMember(const cContextInstHm* pContext) {
     return false;
 }
 
-__attribute__((weak)) s32 sContextManager::getPartyPawnEntryNum(u8 pawnType, bool isOwner) {
-    DDON_STUB("sContextManager::getPartyPawnEntryNum")
-    return {};
+s32 sContextManager::getPartyPawnEntryNum(u8 pawnType, bool isOwner) {
+    s32 count = 0;
+    for (s32 i = 0; i < 8; i++) {
+        const cContextInstHm* pContext = getContextPartyPlayerIndex(i, true);
+        if (pContext == nullptr) {
+            continue;
+        }
+        if (cContextInterface::isPawn(pContext) && (cContextInterface::getPawnType(pContext) == pawnType || pawnType == 0) && (!isOwner || cContextInterface::isPawnOwner(pContext))) {
+            count++;
+        }
+    }
+    return count;
 }
 
 __attribute__((weak)) cContextInstHm* sContextManager::getContextPartyPawn(u8 pawnType, u32 pawnId, bool isOwner) {
@@ -641,18 +892,35 @@ __attribute__((weak)) bool sContextManager::isExistPartyPawn(u8 pawnType, u32 pa
     return {};
 }
 
-__attribute__((weak)) void sContextManager::setContextPawnReaction(u32 pawnId, u32 reactNo, u32 motNo) {
-    DDON_STUB("sContextManager::setContextPawnReaction")
-    /* stub */
+void sContextManager::setContextPawnReaction(u32 pawnId, u32 reactNo, u32 motNo) {
+    sContextManager* t0 = sContextManager::getInstance();
+    for (u32 i = 0; i < 8; i++) {
+        cContextInstHm* p_hm = t0->mpContextPartyPlayerList[i];
+        if (p_hm != nullptr) {
+            p_hm = (p_hm->mIsValid & 1u) != 0 ? p_hm : nullptr;
+        }
+        if (cContextInterface::getHumanType(p_hm) == 1) {
+            cContextInterface::getPawnType(p_hm);
+            if (pawnId == 0 || cContextInterface::getPawnId(p_hm) == pawnId) {
+                if (p_hm != nullptr) {
+                    cContextInterface::setPawnAutoMotion(p_hm, reactNo, static_cast<u16>(motNo));
+                }
+                return;
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void sContextManager::initChargeInfoAllContext() {
-    DDON_STUB("sContextManager::initChargeInfoAllContext")
-    /* stub */
+void sContextManager::initChargeInfoAllContext() {
+    for (u32 i = 0; i < 100; i++) {
+        cContextPlayerInfo* pInfo = cContextInterface::getContextPlayerInfo(&mpContextPlayer[i]);
+        if (pInfo != nullptr) {
+            pInfo->initRefChargeEffect();
+        }
+    }
 }
 
 cContextInstance* sContextManager::searchContextInstance(nGroup::ID_CONTEXT Type, u32 UniqueId) {
-    // Approximate from the ELF
     cContext* v1_0;
     if (static_cast<int>(Type) > 12) {
         v1_0 = nullptr;
@@ -680,7 +948,6 @@ cContextInstance* sContextManager::searchContextInstance(nGroup::ID_CONTEXT Type
 }
 
 cContextInstNpc* sContextManager::searchContextNpc(u32 UniqueId) {
-    // Approximate from the ELF
     cContext* v0_2 = mList[10].getTop();
     cContext* v1_0;
     for (;;) {
@@ -704,9 +971,9 @@ cContextInstNpc* sContextManager::searchContextNpc(u32 UniqueId) {
     return static_cast<cContextInstNpc*>(v1_0);
 }
 
-__attribute__((weak)) cContextInstOm* sContextManager::searchContextOm(u32 UniqueId) {
-    DDON_STUB("sContextManager::searchContextOm")
-    return nullptr;
+cContextInstOm* sContextManager::searchContextOm(u32 UniqueId) {
+    // workaround
+    return reinterpret_cast<cContextInstOm*>(searchContextInstance(nGroup::ID_CONTEXT_INSTANCE_OM, UniqueId));
 }
 
 __attribute__((weak)) void sContextManager::setContextCharacter(cCharacterData& src, cContextInstHm& dst, u32 characterId, bool resetFlag) {
@@ -719,13 +986,42 @@ __attribute__((weak)) void sContextManager::setReturnPrepareStatus(cContextInstH
     /* stub */
 }
 
-__attribute__((weak)) bool sContextManager::isDeadEnemy(u32 uniqueId) {
-    DDON_STUB("sContextManager::isDeadEnemy")
-    return {};
+bool sContextManager::isDeadEnemy(u32 uniqueId) {
+    cContext* pCtx;
+    cContextInstance* pCtxInst;
+    u32 uid;
+    u32 exist_num = 0;
+    u32 dead_num = 0;
+    for (pCtx = mList[9].getTop(); pCtx != nullptr; pCtx = pCtx->mpNext) {
+        if (pCtx->mId == 9) {
+            pCtxInst = static_cast<cContextInstance*>(pCtx);
+            uid = nLayout::delInnerIDToUniqueID(cContextInterface::getUniqueId(pCtxInst, nullptr));
+            if (uid == uniqueId) {
+                if (cContextInterface::isDead(pCtxInst, nullptr, 0)) {
+                    dead_num++;
+                }
+                exist_num++;
+            }
+        }
+    }
+    if (exist_num == 0) {
+        for (pCtx = mList[12].getTop(); pCtx != nullptr; pCtx = pCtx->mpNext) {
+            if (pCtx->mId == 12) {
+                pCtxInst = static_cast<cContextInstance*>(pCtx);
+                uid = nLayout::delInnerIDToUniqueID(cContextInterface::getUniqueId(pCtxInst, nullptr));
+                if (uid == uniqueId) {
+                    if (cContextInterface::isDead(pCtxInst, nullptr, 0)) {
+                        dead_num++;
+                    }
+                    exist_num++;
+                }
+            }
+        }
+    }
+    return exist_num != 0 && exist_num == dead_num;
 }
 
 void sContextManager::getContextEnemytList(u32 stageNo, u32 groupNo, MtArray& list) {
-    // Approximate from the ELF
     s32 stageId = static_cast<sAreaExt*>(sArea::getInstance())->convertStageId(static_cast<s32>(stageNo));
     cContext* v0_3;
     if (stageId > 0) {
@@ -819,7 +1115,6 @@ __attribute__((weak)) bool sContextManager::removeContextEnemytList(u32 stageNo,
 }
 
 cContextInstance* sContextManager::getContextEnemyAlive(nLayout::stLayoutID layoutID, u32 setNo) {
-    // Approximate from the ELF
     s32 stageId = static_cast<sAreaExt*>(sArea::getInstance())->convertStageId(static_cast<s32>(layoutID.mLayoutID & 1023u));
     cContext* v0_3;
     if (stageId > 0) {
@@ -863,10 +1158,6 @@ cContextInstance* sContextManager::getContextEnemyAlive(nLayout::stLayoutID layo
     return static_cast<cContextInstance*>(v2_11);
 }
 
-inline sContextManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sContextManager::MyDTI sContextManager::DTI("sContextManager", &::cSystem::DTI, 528ul, 0u, 0u);
-
 sContextManager* sContextManager::mpInstance;
 
 MtObject* sContextManager::MyDTI::newInstance() const {
@@ -880,18 +1171,22 @@ const MtDTI& sContextManager::List::getDTI() const {
 sContextManager::List::~List() {
 }
 
-__attribute__((weak)) void sContextManager::List::createProperty(MtPropertyList& s) {
+void sContextManager::List::createProperty(MtPropertyList& s) {
 }
 
 MtUI* sContextManager::List::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
+MtObject* sContextManager::List::MyDTI::newInstance() const {
+    return new (16u) sContextManager::List;
+}
+
 inline sContextManager::List::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 sContextManager::List::MyDTI sContextManager::List::DTI("sContextManager::List", &::MtObject::DTI, 32ul, 0u, 0u);
 
-MtObject* sContextManager::List::MyDTI::newInstance() const {
-    return new (16u) sContextManager::List;
-}
+inline sContextManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sContextManager::MyDTI sContextManager::DTI("sContextManager", &::cSystem::DTI, 528ul, 0u, 0u);
 

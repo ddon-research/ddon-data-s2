@@ -1,13 +1,14 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cNetStorage.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtNetObject.h"
 #include "../../MT/MtObject.h"
 #include "cNetGameServer.h"
 #include "cNetLoginServer.h"
+#include "../../generated/shared/nGUIExt.constants.h"
 #include "sItemManager.h"
 #include "../../XFramework/sNetwork.h"
 #include "sNetworkExt.h"
@@ -24,8 +25,18 @@ void* cNetStorage::operator new(size_t sz, u32 align) {
 }
 
 cNetStorage::cNetStorage() {
-    DDON_STUB("cNetStorage::cNetStorage")
-    /* stub */
+    setStorageType(0);
+    mComId = 0;
+    mState = 0;
+    mpBuf = nullptr;
+    mSize = 0;
+    setErrorDialogFlag(true);
+    mErr.mNo = 0;
+    mErr.mCause = 0;
+    mErr.mNative = 0;
+    mCharId = 0;
+    mResultSize = 0;
+    resetReqCommand();
 }
 
 cNetStorage::~cNetStorage() {
@@ -56,17 +67,22 @@ bool cNetStorage::saveNativeCharStorage(void* pBuf, s32 charId, bool errDialog) 
     }
 }
 
-__attribute__((weak)) sNetworkExt::NET_STAT cNetStorage::getStatus(u32 comId) {
-    DDON_STUB("cNetStorage::getStatus")
-    return {};
+sNetworkExt::NET_STAT cNetStorage::getStatus(u32 comId) {
+    u32 t0 = comId;
+    if (t0 == 0) {
+        t0 = mComId;
+    }
+    if (t0 == 2) {
+        return static_cast<sNetworkExt*>(sNetwork::getInstance())->getLoginServer()->getStatus(t0);
+    }
+    return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getStatus(t0);
 }
 
 inline cNetStorage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cNetStorage::MyDTI cNetStorage::DTI("cNetStorage", &::MtObject::DTI, 104ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cNetStorage::MyDTI::newInstance() const {
-    DDON_STUB("cNetStorage::MyDTI::newInstance")
-    return nullptr;
+MtObject* cNetStorage::MyDTI::newInstance() const {
+    return new (16u) cNetStorage;
 }
 

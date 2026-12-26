@@ -66,6 +66,11 @@ inline void* cJumpParamCtrl::operator new(size_t sz, void* p_addr) {
 
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtMemoryAllocator.h"
+#include "uHuman.h"
+
+inline void cJumpParamCtrl::setupParam(uHuman* pHuman, u32 bank, u32 jpIndex) {
+    pHuman->setJumpParam(bank, jpIndex);
+}
 
 inline MtAllocator* cJumpParamCtrl::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cJumpParamCtrl::DTI);

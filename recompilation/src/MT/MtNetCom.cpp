@@ -9,12 +9,14 @@
 #endif
 
 MtNetCom::IPartyPS4::PartyInfo::PartyInfo() {
-    DDON_STUB("MtNetCom::IPartyPS4::PartyInfo::PartyInfo")
-    /* stub */
+    clear();
 }
 
 __attribute__((weak)) void MtNetCom::IPartyPS4::PartyInfo::clear() {
-    DDON_STUB("MtNetCom::IPartyPS4::PartyInfo::clear")
-    /* stub */
+    for (s32 i = 0; i < MAX_NUM_MEMBER; i++) {
+        mMember[i].clear();
+    }
+    mValidNum = 0;
+    mIsPrivate = false;
 }
 

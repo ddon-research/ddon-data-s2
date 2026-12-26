@@ -237,6 +237,11 @@ inline void* uGUIBaseExtWindow::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline uGUIBaseExt::uGUIBaseExt(u32 initFlags, bool isChatSubMenu) : uGUIBase(initFlags, isChatSubMenu), mpGUIRes(nullptr), mUpdateMode(UPDATE_MODE_NONE) {
+    mFlags.All = 0;
+    mFlags.IsFirstSetup = true;
+}
+
 inline void uGUIBaseExt::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIBaseExt::DTI)->memFree(p_addr);
 }

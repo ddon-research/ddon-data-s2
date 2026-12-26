@@ -35,56 +35,55 @@ const MtDTI& rEffectList::getDTI() const {
     return rEffectList::DTI;
 }
 
-__attribute__((weak)) void rEffectList::usage() {
+void rEffectList::usage() {
 }
 
 MT_CTSTR rEffectList::getExt() const {
     return "efl";
 }
 
-__attribute__((weak)) bool rEffectList::load(MtStream& in) {
-        u32 fileSize = in.getLength();
-        if (fileSize == 0) {
+bool rEffectList::load(MtStream& in) {
+    u32 fileSize = in.getLength();
+    if (fileSize == 0) {
+        return false;
+    }
+    u8* pTempBuff = static_cast<u8*>(MtMemory::mpAllocatorType[7]->memAlloc(fileSize, 16u));
+    if (pTempBuff == nullptr) {
+        return false;
+    }
+    bool result = false;
+    u32 readSize = in.read(pTempBuff, fileSize);
+    if (readSize == fileSize) {
+        EFL_HEADER* pHeader = reinterpret_cast<EFL_HEADER*>(pTempBuff);
+        if (pHeader->Magic != 0x4C4645) {
             return false;
         }
-        u8* pTempBuff = static_cast<u8*>(MtMemory::mpAllocatorType[7]->memAlloc(fileSize, 16u));
-        if (pTempBuff == nullptr) {
+        if (pHeader->Version != 0x20120306) {
             return false;
         }
-        bool result = false;
-        u32 readSize = in.read(pTempBuff, fileSize);
-        if (readSize == fileSize) {
-            EFL_HEADER* pHeader = reinterpret_cast<EFL_HEADER*>(pTempBuff);
-            if (pHeader->Magic != 0x4C4645) {
-                return false;
-            }
-            if (pHeader->Version != 0x20120306) {
-                return false;
-            }
-            mBaseFps = pHeader->BaseFps;
-            u32 listNum = pHeader->ListNum;
-            mListNum = listNum;
-            mJointNum = pHeader->JointNum;
-            mUnitGeneratorType = pHeader->UnitGeneratorType;
-            mUnitMoveType = pHeader->UnitMoveType;
-            mJointShare = pHeader->JointShare;
-            mJointIndexOffset = listNum * 16;
-            mUnitGeneratorParamOffset = pHeader->UnitGeneratorParamOffset;
-            mUnitMoveParamOffset = pHeader->UnitMoveParamOffset;
-            mUnitJointParamOffset = pHeader->UnitJointParamOffset;
-            mUnitParamOffset = pHeader->UnitParamOffset;
-            if (allocMemory(pHeader->ParamBuffSize)) {
-                memcpy(mpParamBuff, pTempBuff + sizeof(EFL_HEADER), mParamBuffSize);
-                setupResourceInfo();
-                result = true;
-            }
+        mBaseFps = pHeader->BaseFps;
+        u32 listNum = pHeader->ListNum;
+        mListNum = listNum;
+        mJointNum = pHeader->JointNum;
+        mUnitGeneratorType = pHeader->UnitGeneratorType;
+        mUnitMoveType = pHeader->UnitMoveType;
+        mJointShare = pHeader->JointShare;
+        mJointIndexOffset = listNum * 16;
+        mUnitGeneratorParamOffset = pHeader->UnitGeneratorParamOffset;
+        mUnitMoveParamOffset = pHeader->UnitMoveParamOffset;
+        mUnitJointParamOffset = pHeader->UnitJointParamOffset;
+        mUnitParamOffset = pHeader->UnitParamOffset;
+        if (allocMemory(pHeader->ParamBuffSize)) {
+            memcpy(mpParamBuff, pTempBuff + sizeof(EFL_HEADER), mParamBuffSize);
+            setupResourceInfo();
+            result = true;
         }
-        MtMemory::mpAllocatorType[7]->memFree(pTempBuff);
-        return result;
+    }
+    MtMemory::mpAllocatorType[7]->memFree(pTempBuff);
+    return result;
 }
 
 bool rEffectList::save(MtStream& out) {
-    // Approximate from the ELF
     MtDataWriter w(out, 4096u, 4096u);
     if (mpParamBuff != nullptr) {
         u32 t0 = mParamBuffSize;
@@ -179,13 +178,13 @@ static auto ddon_emit_0x01b94ee0 __attribute__((used)) = &rEffectList::getUnitGe
 
 static auto ddon_emit_0x01b94ef0 __attribute__((used)) = &rEffectList::getUnitMoveType;
 
-__attribute__((weak)) void rEffectList::setDummyU32(u32) {
+void rEffectList::setDummyU32(u32) {
 }
 
-__attribute__((weak)) void rEffectList::setDummyF32(f32) {
+void rEffectList::setDummyF32(f32) {
 }
 
-__attribute__((weak)) void rEffectList::setDummyBool(bool) {
+void rEffectList::setDummyBool(bool) {
 }
 
 static auto ddon_emit_0x01b94ec0 __attribute__((used)) = &rEffectList::isJointShare;
@@ -193,9 +192,8 @@ static auto ddon_emit_0x01b94ec0 __attribute__((used)) = &rEffectList::isJointSh
 static auto ddon_emit_0x01b94e50 __attribute__((used)) = &rEffectList::getResourceSize;
 
 bool rEffectList::isCullingParticle(u32 ParticleType) {
-    // Approximate from the ELF
     if (ParticleType <= 26u) {
-        return static_cast<bool>((0x6FFF37Ful >> static_cast<unsigned long>(static_cast<unsigned char>(ParticleType) & 31)) & 1ul);
+        return static_cast<bool>((0x6FFF37Fu >> (static_cast<unsigned char>(ParticleType) & 31)) & 1u);
     } else {
         return false;
     }
@@ -206,103 +204,103 @@ rEffectList::~rEffectList() {
     mListNum = 0;
 }
 
-__attribute__((weak)) bool rEffectList::allocMemory(u32 ParamBuffSize) {
-        if (ParamBuffSize == 0) {
-            return false;
-        }
-        freeMemory();
-        mResourceInfoNum = mListNum + (mUnitGeneratorType != 0 ? 1 : 0);
-        size_t t0 = mResourceInfoNum;
-        size_t t5 = t0 * sizeof(ResourceInfo) + sizeof(size_t);
-        size_t* t1 = static_cast<size_t*>(MtMemoryAllocator::getAllocator(rEffectList::DTI)->memAlloc(t5, 16));
-        *t1 = t0;
-        ResourceInfo* t2 = reinterpret_cast<ResourceInfo*>(t1 + 1);
-        if (t0 != 0) {
-            ResourceInfo* t4 = t2;
-            do {
-                u64* t3 = reinterpret_cast<u64*>(t4);
-                t3[13] = 0;
-                t3[12] = 0;
-                t3[11] = 0;
-                t3[10] = 0;
-                t3[9] = 0;
-                t3[8] = 0;
-                t3[7] = 0;
-                t3[6] = 0;
-                t3[5] = 0;
-                t3[4] = 0;
-                t3[3] = 0;
-                t3[2] = 0;
-                t3[1] = 0;
-                t3[0] = 0;
-                *reinterpret_cast<f32*>(&t3[14]) = 5.0f;
-                ++t4;
-            } while (t4 != t2 + t0);
-        }
-        mResourceInfo = t2;
-        mpParamBuff = static_cast<u8*>(MtMemoryAllocator::getAllocator(rEffectList::DTI)->memAlloc(ParamBuffSize, 16));
-        if (mpParamBuff == nullptr) {
-            return false;
-        }
-        memset(mpParamBuff, 0, ParamBuffSize);
-        mParamBuffSize = ParamBuffSize;
-        return true;
+bool rEffectList::allocMemory(u32 ParamBuffSize) {
+    if (ParamBuffSize == 0) {
+        return false;
+    }
+    freeMemory();
+    mResourceInfoNum = mListNum + (mUnitGeneratorType != 0 ? 1 : 0);
+    size_t t0 = mResourceInfoNum;
+    size_t t5 = t0 * sizeof(ResourceInfo) + sizeof(size_t);
+    size_t* t1 = static_cast<size_t*>(MtMemoryAllocator::getAllocator(rEffectList::DTI)->memAlloc(t5, 16));
+    *t1 = t0;
+    ResourceInfo* t2 = reinterpret_cast<ResourceInfo*>(t1 + 1);
+    if (t0 != 0) {
+        ResourceInfo* t4 = t2;
+        do {
+            u64* t3 = reinterpret_cast<u64*>(t4);
+            t3[13] = 0;
+            t3[12] = 0;
+            t3[11] = 0;
+            t3[10] = 0;
+            t3[9] = 0;
+            t3[8] = 0;
+            t3[7] = 0;
+            t3[6] = 0;
+            t3[5] = 0;
+            t3[4] = 0;
+            t3[3] = 0;
+            t3[2] = 0;
+            t3[1] = 0;
+            t3[0] = 0;
+            *reinterpret_cast<f32*>(&t3[14]) = 5.0f;
+            ++t4;
+        } while (t4 != t2 + t0);
+    }
+    mResourceInfo = t2;
+    mpParamBuff = static_cast<u8*>(MtMemoryAllocator::getAllocator(rEffectList::DTI)->memAlloc(ParamBuffSize, 16));
+    if (mpParamBuff == nullptr) {
+        return false;
+    }
+    memset(mpParamBuff, 0, ParamBuffSize);
+    mParamBuffSize = ParamBuffSize;
+    return true;
 }
 
-__attribute__((weak)) void rEffectList::setupResourceInfo() {
-        if (mResourceInfo == nullptr) {
-            return;
-        }
-        for (u32 ctr = 0; ctr < mListNum; ctr++) {
-            ResourceInfo* pResourceInfo = &mResourceInfo[ctr];
-            EFL_INDEX* pIndex = reinterpret_cast<EFL_INDEX*>(mpParamBuff) + ctr;
-            pResourceInfo->releaseResources();
-            pResourceInfo->createGeneratorResources(pIndex->GeneratorParamOffset != 0 ? reinterpret_cast<EFL_GENERATOR*>(mpParamBuff + pIndex->GeneratorParamOffset) : nullptr);
-            pResourceInfo->createMoveResources(pIndex->MoveParamOffset != 0 ? reinterpret_cast<EFL_MOVE_COMMON*>(mpParamBuff + pIndex->MoveParamOffset) : nullptr, pIndex->MoveType);
-            pResourceInfo->createParticleResources(pIndex->ParticleParamOffset != 0 ? reinterpret_cast<EFL_PARTICLE_COMMON*>(mpParamBuff + pIndex->ParticleParamOffset) : nullptr, pIndex->ParticleType);
-        }
-        if (mListNum < mResourceInfoNum) {
-            ResourceInfo* pResourceInfo = &mResourceInfo[mListNum];
-            pResourceInfo->releaseResources();
-            pResourceInfo->createGeneratorResources(mUnitGeneratorParamOffset != 0 ? reinterpret_cast<EFL_GENERATOR*>(mpParamBuff + mUnitGeneratorParamOffset) : nullptr);
-            pResourceInfo->createMoveResources(mUnitMoveParamOffset != 0 ? reinterpret_cast<EFL_MOVE_COMMON*>(mpParamBuff + mUnitMoveParamOffset) : nullptr, mUnitMoveType);
-        }
-        if (mpSerialEffect != nullptr) {
-            mpSerialEffect->release();
-            mpSerialEffect = nullptr;
-        }
-        if (mUnitParamOffset != 0 && (mpParamBuff + mUnitParamOffset) != nullptr) {
-            EFL_UNIT* t0 = reinterpret_cast<EFL_UNIT*>(mpParamBuff + mUnitParamOffset);
-            if (t0->SerialEffectParamOffset != 0) {
-                EFL_PARAM_SUB_EFFECT* t1 = reinterpret_cast<EFL_PARAM_SUB_EFFECT*>(reinterpret_cast<u8*>(t0) + t0->SerialEffectParamOffset);
-                if (t1 != nullptr && t1->EffectPath[0] != 0) {
-                    mpSerialEffect = static_cast<rEffectList*>((sResource::mpInstance)->create(rEffectList::DTI, t1->EffectPath, 1u));
-                }
+void rEffectList::setupResourceInfo() {
+    if (mResourceInfo == nullptr) {
+        return;
+    }
+    for (u32 ctr = 0; ctr < mListNum; ctr++) {
+        ResourceInfo* pResourceInfo = &mResourceInfo[ctr];
+        EFL_INDEX* pIndex = reinterpret_cast<EFL_INDEX*>(mpParamBuff) + ctr;
+        pResourceInfo->releaseResources();
+        pResourceInfo->createGeneratorResources(pIndex->GeneratorParamOffset != 0 ? reinterpret_cast<EFL_GENERATOR*>(mpParamBuff + pIndex->GeneratorParamOffset) : nullptr);
+        pResourceInfo->createMoveResources(pIndex->MoveParamOffset != 0 ? reinterpret_cast<EFL_MOVE_COMMON*>(mpParamBuff + pIndex->MoveParamOffset) : nullptr, pIndex->MoveType);
+        pResourceInfo->createParticleResources(pIndex->ParticleParamOffset != 0 ? reinterpret_cast<EFL_PARTICLE_COMMON*>(mpParamBuff + pIndex->ParticleParamOffset) : nullptr, pIndex->ParticleType);
+    }
+    if (mListNum < mResourceInfoNum) {
+        ResourceInfo* pResourceInfo = &mResourceInfo[mListNum];
+        pResourceInfo->releaseResources();
+        pResourceInfo->createGeneratorResources(mUnitGeneratorParamOffset != 0 ? reinterpret_cast<EFL_GENERATOR*>(mpParamBuff + mUnitGeneratorParamOffset) : nullptr);
+        pResourceInfo->createMoveResources(mUnitMoveParamOffset != 0 ? reinterpret_cast<EFL_MOVE_COMMON*>(mpParamBuff + mUnitMoveParamOffset) : nullptr, mUnitMoveType);
+    }
+    if (mpSerialEffect != nullptr) {
+        mpSerialEffect->release();
+        mpSerialEffect = nullptr;
+    }
+    if (mUnitParamOffset != 0 && (mpParamBuff + mUnitParamOffset) != nullptr) {
+        EFL_UNIT* t0 = reinterpret_cast<EFL_UNIT*>(mpParamBuff + mUnitParamOffset);
+        if (t0->SerialEffectParamOffset != 0) {
+            EFL_PARAM_SUB_EFFECT* t1 = reinterpret_cast<EFL_PARAM_SUB_EFFECT*>(reinterpret_cast<u8*>(t0) + t0->SerialEffectParamOffset);
+            if (t1 != nullptr && t1->EffectPath[0] != 0) {
+                mpSerialEffect = static_cast<rEffectList*>((sResource::mpInstance)->create(rEffectList::DTI, t1->EffectPath, 1u));
             }
         }
+    }
 }
 
-__attribute__((weak)) void rEffectList::freeMemory() {
+void rEffectList::freeMemory() {
+    if (mResourceInfo != nullptr) {
+        for (u32 ctr = 0; ctr < mResourceInfoNum; ctr++) {
+            mResourceInfo[ctr].releaseResources();
+        }
         if (mResourceInfo != nullptr) {
-            for (u32 ctr = 0; ctr < mResourceInfoNum; ctr++) {
-                mResourceInfo[ctr].releaseResources();
-            }
-            if (mResourceInfo != nullptr) {
-                size_t* t0 = reinterpret_cast<size_t*>(mResourceInfo) - 1;
-                MtMemoryAllocator::getAllocator(rEffectList::DTI)->memFree(t0);
-            }
-            mResourceInfo = nullptr;
-            mResourceInfoNum = 0;
+            size_t* t0 = reinterpret_cast<size_t*>(mResourceInfo) - 1;
+            MtMemoryAllocator::getAllocator(rEffectList::DTI)->memFree(t0);
         }
-        if (mpParamBuff != nullptr) {
-            MtMemoryAllocator::getAllocator(rEffectList::DTI)->memFree(mpParamBuff);
-            mpParamBuff = nullptr;
-        }
-        mParamBuffSize = 0;
-        if (mpSerialEffect != nullptr) {
-            mpSerialEffect->release();
-            mpSerialEffect = nullptr;
-        }
+        mResourceInfo = nullptr;
+        mResourceInfoNum = 0;
+    }
+    if (mpParamBuff != nullptr) {
+        MtMemoryAllocator::getAllocator(rEffectList::DTI)->memFree(mpParamBuff);
+        mpParamBuff = nullptr;
+    }
+    mParamBuffSize = 0;
+    if (mpSerialEffect != nullptr) {
+        mpSerialEffect->release();
+        mpSerialEffect = nullptr;
+    }
 }
 
 inline rEffectList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -314,7 +312,6 @@ MtObject* rEffectList::MyDTI::newInstance() const {
 }
 
 void rEffectList::ResourceInfo::releaseResources() {
-    // Approximate from the ELF
     mStatus = 0;
     mTrait = 0;
     if (mpTexture[0] != nullptr) {
@@ -368,7 +365,6 @@ void rEffectList::ResourceInfo::releaseResources() {
 }
 
 void rEffectList::ResourceInfo::createGeneratorResources(rEffectList::EFL_GENERATOR* pGeneratorParam) {
-    // Approximate from the ELF
     if (pGeneratorParam != nullptr) {
         if (pGeneratorParam->RangeStripPathOffset != 0) {
             if ((reinterpret_cast<char*>(pGeneratorParam) + pGeneratorParam->RangeStripPathOffset) != nullptr) {
@@ -400,217 +396,217 @@ void rEffectList::ResourceInfo::createGeneratorResources(rEffectList::EFL_GENERA
     }
 }
 
-__attribute__((weak)) void rEffectList::ResourceInfo::createParticleResources(rEffectList::EFL_PARTICLE_COMMON* pParticleParam, u32 ParticleType) {
-        if (pParticleParam == nullptr) {
-            return;
+void rEffectList::ResourceInfo::createParticleResources(rEffectList::EFL_PARTICLE_COMMON* pParticleParam, u32 ParticleType) {
+    if (pParticleParam == nullptr) {
+        return;
+    }
+    bool animFreeFlag = false;
+    bool primCommonFlag = false;
+    EFL_PARTICLE_PRIM_COMMON* pPrimCommonParam = static_cast<EFL_PARTICLE_PRIM_COMMON*>(pParticleParam);
+    u32 ctr;
+    switch (ParticleType) {
+    case PARTICLE_TYPE_BILLBOARD:
+    case PARTICLE_TYPE_TEXLINE:
+    case PARTICLE_TYPE_CLOTH_TEXLINE:
+    case PARTICLE_TYPE_BILLBOARD_STRIP:
+    case PARTICLE_TYPE_SIZE_BILLBOARD:
+    case PARTICLE_TYPE_LIGHT_SHAFT:
+        primCommonFlag = true;
+        break;
+    case PARTICLE_TYPE_ADHESION:
+        mTrait = mTrait | 2u;
+    case PARTICLE_TYPE_POLYLINE:
+    case PARTICLE_TYPE_POLYGON:
+    case PARTICLE_TYPE_CLOTH_POLYLINE:
+    case PARTICLE_TYPE_POLYGON_STRIP:
+    case PARTICLE_TYPE_CLOTH_POLYGON:
+    case PARTICLE_TYPE_AXIS_POLYGON:
+    case PARTICLE_TYPE_TRAIL:
+        primCommonFlag = true;
+        animFreeFlag = true;
+        break;
+    case PARTICLE_TYPE_MODEL: {
+        EFL_PARTICLE_MODEL* pModelParam = static_cast<EFL_PARTICLE_MODEL*>(pParticleParam);
+        if (pModelParam->ModelPath[0] != 0) {
+            if ((mpModel = static_cast<rModel*>((sResource::mpInstance)->create(rModel::DTI, pModelParam->ModelPath, 1u))) == nullptr) {
+                mStatus = mStatus | STATUS_MOD_CREATE_FAILED;
+            }
+        } else {
+            mStatus = mStatus | STATUS_NO_MOD_CREATE;
         }
-        bool animFreeFlag = false;
-        bool primCommonFlag = false;
-        EFL_PARTICLE_PRIM_COMMON* pPrimCommonParam = static_cast<EFL_PARTICLE_PRIM_COMMON*>(pParticleParam);
-        u32 ctr;
-        switch (ParticleType) {
-        case PARTICLE_TYPE_BILLBOARD:
-        case PARTICLE_TYPE_TEXLINE:
-        case PARTICLE_TYPE_CLOTH_TEXLINE:
-        case PARTICLE_TYPE_BILLBOARD_STRIP:
-        case PARTICLE_TYPE_SIZE_BILLBOARD:
-        case PARTICLE_TYPE_LIGHT_SHAFT:
-            primCommonFlag = true;
-            break;
-        case PARTICLE_TYPE_ADHESION:
-            mTrait = mTrait | 2u;
-        case PARTICLE_TYPE_POLYLINE:
-        case PARTICLE_TYPE_POLYGON:
-        case PARTICLE_TYPE_CLOTH_POLYLINE:
-        case PARTICLE_TYPE_POLYGON_STRIP:
-        case PARTICLE_TYPE_CLOTH_POLYGON:
-        case PARTICLE_TYPE_AXIS_POLYGON:
-        case PARTICLE_TYPE_TRAIL:
+        EFL_PARAM_PAT_ANIM* pPatAnimParam = pModelParam->PatAnimParamOffset != 0 ? reinterpret_cast<EFL_PARAM_PAT_ANIM*>(reinterpret_cast<u8*>(pModelParam) + pModelParam->PatAnimParamOffset) : nullptr;
+        if (pModelParam->PatAnimParamOffset != 0) {
+            if (pPatAnimParam->AnimPath[0] != 0) {
+                if ((mpAnim = static_cast<rEffectAnim*>((sResource::mpInstance)->create(rEffectAnim::DTI, pPatAnimParam->AnimPath, 1u))) == nullptr) {
+                    mStatus = mStatus | STATUS_EAN_CREATE_FAILED;
+                }
+            } else {
+                mStatus = mStatus | STATUS_NO_EAN_CREATE;
+            }
+        }
+        break;
+    }
+    case PARTICLE_TYPE_PRIM_MODEL: {
+        u32 primModelType = static_cast<EFL_PARTICLE_PRIM_MODEL*>(pParticleParam)->PrimModelType;
+        if (primModelType == PRIM_MODEL_TYPE_TEX_RING || primModelType == PRIM_MODEL_TYPE_TEX_SPHERE || primModelType == PRIM_MODEL_TYPE_TEX_GRID) {
             primCommonFlag = true;
             animFreeFlag = true;
-            break;
-        case PARTICLE_TYPE_MODEL: {
-            EFL_PARTICLE_MODEL* pModelParam = static_cast<EFL_PARTICLE_MODEL*>(pParticleParam);
-            if (pModelParam->ModelPath[0] != 0) {
-                if ((mpModel = static_cast<rModel*>((sResource::mpInstance)->create(rModel::DTI, pModelParam->ModelPath, 1u))) == nullptr) {
-                    mStatus = mStatus | STATUS_MOD_CREATE_FAILED;
-                }
-            } else {
-                mStatus = mStatus | STATUS_NO_MOD_CREATE;
-            }
-            EFL_PARAM_PAT_ANIM* pPatAnimParam = pModelParam->PatAnimParamOffset != 0 ? reinterpret_cast<EFL_PARAM_PAT_ANIM*>(reinterpret_cast<u8*>(pModelParam) + pModelParam->PatAnimParamOffset) : nullptr;
-            if (pModelParam->PatAnimParamOffset != 0) {
-                if (pPatAnimParam->AnimPath[0] != 0) {
-                    if ((mpAnim = static_cast<rEffectAnim*>((sResource::mpInstance)->create(rEffectAnim::DTI, pPatAnimParam->AnimPath, 1u))) == nullptr) {
-                        mStatus = mStatus | STATUS_EAN_CREATE_FAILED;
-                    }
-                } else {
-                    mStatus = mStatus | STATUS_NO_EAN_CREATE;
-                }
-            }
-            break;
         }
-        case PARTICLE_TYPE_PRIM_MODEL: {
-            u32 primModelType = static_cast<EFL_PARTICLE_PRIM_MODEL*>(pParticleParam)->PrimModelType;
-            if (primModelType == PRIM_MODEL_TYPE_TEX_RING || primModelType == PRIM_MODEL_TYPE_TEX_SPHERE || primModelType == PRIM_MODEL_TYPE_TEX_GRID) {
-                primCommonFlag = true;
-                animFreeFlag = true;
+        break;
+    }
+    case PARTICLE_TYPE_LENS_FLARE: {
+        EFL_PARTICLE_LENS_FLARE* pLensFlareParam = static_cast<EFL_PARTICLE_LENS_FLARE*>(pParticleParam);
+        if (pLensFlareParam->AnimPath[0] != 0) {
+            if ((mpAnim = static_cast<rEffectAnim*>((sResource::mpInstance)->create(rEffectAnim::DTI, pLensFlareParam->AnimPath, 1u))) == nullptr) {
+                mStatus = mStatus | STATUS_EAN_CREATE_FAILED;
             }
-            break;
+        } else {
+            mStatus = mStatus | STATUS_NO_EAN_CREATE;
         }
-        case PARTICLE_TYPE_LENS_FLARE: {
-            EFL_PARTICLE_LENS_FLARE* pLensFlareParam = static_cast<EFL_PARTICLE_LENS_FLARE*>(pParticleParam);
-            if (pLensFlareParam->AnimPath[0] != 0) {
-                if ((mpAnim = static_cast<rEffectAnim*>((sResource::mpInstance)->create(rEffectAnim::DTI, pLensFlareParam->AnimPath, 1u))) == nullptr) {
+        createTexture(pLensFlareParam->BaseMapPath, 0);
+        break;
+    }
+    case PARTICLE_TYPE_MASS_BILLBOARD: {
+        EFL_PARTICLE_MASS_BILLBOARD* pMassBillboardParam = static_cast<EFL_PARTICLE_MASS_BILLBOARD*>(pParticleParam);
+        if (pMassBillboardParam->AnimPath[0] != 0) {
+            if ((mpAnim = static_cast<rEffectAnim*>((sResource::mpInstance)->create(rEffectAnim::DTI, pMassBillboardParam->AnimPath, 1u))) == nullptr) {
+                mStatus = mStatus | STATUS_EAN_CREATE_FAILED;
+            }
+        } else {
+            mStatus = mStatus | STATUS_NO_EAN_CREATE;
+        }
+        createTexture(pMassBillboardParam->BaseMapPath, 0);
+        break;
+    }
+    case PARTICLE_TYPE_FILTER: {
+        EFL_PARTICLE_RADIAL_BLUR_FILTER* pRadialBlurFilterParam = static_cast<EFL_PARTICLE_RADIAL_BLUR_FILTER*>(pParticleParam);
+        if (pRadialBlurFilterParam->FilterType == 0 && pRadialBlurFilterParam->AlphaMapPath[0] != 0) {
+            createTexture(pRadialBlurFilterParam->AlphaMapPath, 0);
+        }
+        break;
+    }
+    case PARTICLE_TYPE_LIGHT:
+        mTrait = mTrait | 1u;
+        break;
+    case PARTICLE_TYPE_HIT:
+        mTrait = mTrait & ~8u;
+        break;
+    case PARTICLE_TYPE_CUSTOM: {
+        EFL_PARTICLE_CUSTOM* pCustomParam = static_cast<EFL_PARTICLE_CUSTOM*>(pParticleParam);
+        if (pCustomParam->AnimPath[0] != 0) {
+            if ((mpAnim = static_cast<rEffectAnim*>((sResource::mpInstance)->create(rEffectAnim::DTI, pCustomParam->AnimPath, 1u))) == nullptr) {
+                mStatus = mStatus | STATUS_EAN_CREATE_FAILED;
+            }
+        }
+        for (u32 ctr = 0; ctr < 3; ctr++) {
+            if (pCustomParam->TexturePath[ctr][0] != 0) {
+                createTexture(pCustomParam->TexturePath[ctr], ctr);
+            }
+        }
+        mFresnelFactor = static_cast<f32>(pCustomParam->FresnelFactorFix) / 1000.0f;
+        mFresnelBias = static_cast<f32>(pCustomParam->FresnelBiasFix) / 1000.0f;
+        mFresnelExponent = pCustomParam->FresnelExponent;
+        if ((pCustomParam->ParticleOptionFlag & PARTICLE_OPTION_FLAG_PARALLAX) != 0) {
+            mTrait = mTrait | 4u;
+        }
+        break;
+    }
+    case PARTICLE_TYPE_FORCE: {
+        EFL_PARTICLE_FORCE_COMMON* pForceParam = static_cast<EFL_PARTICLE_FORCE_COMMON*>(pParticleParam);
+        if (pForceParam->ForcePath[0] != 0) {
+            if ((mpForce = (sResource::mpInstance)->create(rGrassWind::DTI, pForceParam->ForcePath, 1u)) == nullptr) {
+                mStatus = mStatus | STATUS_FRC_CREATE_FAILED;
+            }
+        } else {
+            mStatus = mStatus | STATUS_NO_FRC_CREATE;
+        }
+        mTrait = mTrait | 16u;
+        break;
+    }
+    case PARTICLE_TYPE_NODE_BILLBOARD: {
+        EFL_PARTICLE_MASS_BILLBOARD* pMassBillboardParam = static_cast<EFL_PARTICLE_MASS_BILLBOARD*>(pParticleParam);
+        if (pMassBillboardParam->AnimPath[0] != 0) {
+            if ((mpAnim = static_cast<rEffectAnim*>((sResource::mpInstance)->create(rEffectAnim::DTI, pMassBillboardParam->AnimPath, 1u))) == nullptr) {
+                mStatus = mStatus | STATUS_EAN_CREATE_FAILED;
+            }
+        }
+        createTexture(pMassBillboardParam->BaseMapPath, 0);
+        break;
+    }
+    default:
+        break;
+    }
+    if (primCommonFlag) {
+        if (animFreeFlag) {
+            if (pPrimCommonParam->AnimPath[0] != 0) {
+                if ((mpAnim = static_cast<rEffectAnim*>((sResource::mpInstance)->create(rEffectAnim::DTI, pPrimCommonParam->AnimPath, 1u))) == nullptr) {
+                    mStatus = mStatus | STATUS_EAN_CREATE_FAILED;
+                }
+            }
+        } else {
+            if (pPrimCommonParam->AnimPath[0] != 0) {
+                if ((mpAnim = static_cast<rEffectAnim*>((sResource::mpInstance)->create(rEffectAnim::DTI, pPrimCommonParam->AnimPath, 1u))) == nullptr) {
                     mStatus = mStatus | STATUS_EAN_CREATE_FAILED;
                 }
             } else {
                 mStatus = mStatus | STATUS_NO_EAN_CREATE;
             }
-            createTexture(pLensFlareParam->BaseMapPath, 0);
-            break;
         }
-        case PARTICLE_TYPE_MASS_BILLBOARD: {
-            EFL_PARTICLE_MASS_BILLBOARD* pMassBillboardParam = static_cast<EFL_PARTICLE_MASS_BILLBOARD*>(pParticleParam);
-            if (pMassBillboardParam->AnimPath[0] != 0) {
-                if ((mpAnim = static_cast<rEffectAnim*>((sResource::mpInstance)->create(rEffectAnim::DTI, pMassBillboardParam->AnimPath, 1u))) == nullptr) {
-                    mStatus = mStatus | STATUS_EAN_CREATE_FAILED;
-                }
-            } else {
-                mStatus = mStatus | STATUS_NO_EAN_CREATE;
-            }
-            createTexture(pMassBillboardParam->BaseMapPath, 0);
-            break;
+        for (ctr = 0; ctr < 3; ctr++) {
+            createTexture(pPrimCommonParam->TexturePath[ctr], ctr);
         }
-        case PARTICLE_TYPE_FILTER: {
-            EFL_PARTICLE_RADIAL_BLUR_FILTER* pRadialBlurFilterParam = static_cast<EFL_PARTICLE_RADIAL_BLUR_FILTER*>(pParticleParam);
-            if (pRadialBlurFilterParam->FilterType == 0 && pRadialBlurFilterParam->AlphaMapPath[0] != 0) {
-                createTexture(pRadialBlurFilterParam->AlphaMapPath, 0);
-            }
-            break;
+        mFresnelFactor = static_cast<f32>(pPrimCommonParam->FresnelFactorFix) / 1000.0f;
+        mFresnelBias = static_cast<f32>(pPrimCommonParam->FresnelBiasFix) / 1000.0f;
+        mFresnelExponent = pPrimCommonParam->FresnelExponent;
+        if ((pPrimCommonParam->ParticleOptionFlag & PARTICLE_OPTION_FLAG_PARALLAX) != 0) {
+            mTrait = mTrait | 4u;
         }
-        case PARTICLE_TYPE_LIGHT:
-            mTrait = mTrait | 1u;
-            break;
-        case PARTICLE_TYPE_HIT:
-            mTrait = mTrait & ~8u;
-            break;
-        case PARTICLE_TYPE_CUSTOM: {
-            EFL_PARTICLE_CUSTOM* pCustomParam = static_cast<EFL_PARTICLE_CUSTOM*>(pParticleParam);
-            if (pCustomParam->AnimPath[0] != 0) {
-                if ((mpAnim = static_cast<rEffectAnim*>((sResource::mpInstance)->create(rEffectAnim::DTI, pCustomParam->AnimPath, 1u))) == nullptr) {
-                    mStatus = mStatus | STATUS_EAN_CREATE_FAILED;
-                }
-            }
-            for (u32 ctr = 0; ctr < 3; ctr++) {
-                if (pCustomParam->TexturePath[ctr][0] != 0) {
-                    createTexture(pCustomParam->TexturePath[ctr], ctr);
-                }
-            }
-            mFresnelFactor = static_cast<f32>(pCustomParam->FresnelFactorFix) / 1000.0f;
-            mFresnelBias = static_cast<f32>(pCustomParam->FresnelBiasFix) / 1000.0f;
-            mFresnelExponent = pCustomParam->FresnelExponent;
-            if ((pCustomParam->ParticleOptionFlag & PARTICLE_OPTION_FLAG_PARALLAX) != 0) {
-                mTrait = mTrait | 4u;
-            }
-            break;
-        }
-        case PARTICLE_TYPE_FORCE: {
-            EFL_PARTICLE_FORCE_COMMON* pForceParam = static_cast<EFL_PARTICLE_FORCE_COMMON*>(pParticleParam);
-            if (pForceParam->ForcePath[0] != 0) {
-                if ((mpForce = (sResource::mpInstance)->create(rGrassWind::DTI, pForceParam->ForcePath, 1u)) == nullptr) {
-                    mStatus = mStatus | STATUS_FRC_CREATE_FAILED;
-                }
-            } else {
-                mStatus = mStatus | STATUS_NO_FRC_CREATE;
-            }
-            mTrait = mTrait | 16u;
-            break;
-        }
-        case PARTICLE_TYPE_NODE_BILLBOARD: {
-            EFL_PARTICLE_MASS_BILLBOARD* pMassBillboardParam = static_cast<EFL_PARTICLE_MASS_BILLBOARD*>(pParticleParam);
-            if (pMassBillboardParam->AnimPath[0] != 0) {
-                if ((mpAnim = static_cast<rEffectAnim*>((sResource::mpInstance)->create(rEffectAnim::DTI, pMassBillboardParam->AnimPath, 1u))) == nullptr) {
-                    mStatus = mStatus | STATUS_EAN_CREATE_FAILED;
-                }
-            }
-            createTexture(pMassBillboardParam->BaseMapPath, 0);
-            break;
-        }
-        default:
-            break;
-        }
-        if (primCommonFlag) {
-            if (animFreeFlag) {
-                if (pPrimCommonParam->AnimPath[0] != 0) {
-                    if ((mpAnim = static_cast<rEffectAnim*>((sResource::mpInstance)->create(rEffectAnim::DTI, pPrimCommonParam->AnimPath, 1u))) == nullptr) {
-                        mStatus = mStatus | STATUS_EAN_CREATE_FAILED;
-                    }
-                }
-            } else {
-                if (pPrimCommonParam->AnimPath[0] != 0) {
-                    if ((mpAnim = static_cast<rEffectAnim*>((sResource::mpInstance)->create(rEffectAnim::DTI, pPrimCommonParam->AnimPath, 1u))) == nullptr) {
-                        mStatus = mStatus | STATUS_EAN_CREATE_FAILED;
-                    }
-                } else {
-                    mStatus = mStatus | STATUS_NO_EAN_CREATE;
-                }
-            }
-            for (ctr = 0; ctr < 3; ctr++) {
-                createTexture(pPrimCommonParam->TexturePath[ctr], ctr);
-            }
-            mFresnelFactor = static_cast<f32>(pPrimCommonParam->FresnelFactorFix) / 1000.0f;
-            mFresnelBias = static_cast<f32>(pPrimCommonParam->FresnelBiasFix) / 1000.0f;
-            mFresnelExponent = pPrimCommonParam->FresnelExponent;
-            if ((pPrimCommonParam->ParticleOptionFlag & PARTICLE_OPTION_FLAG_PARALLAX) != 0) {
-                mTrait = mTrait | 4u;
-            }
-        }
+    }
 }
 
-__attribute__((weak)) void rEffectList::ResourceInfo::createMoveResources(rEffectList::EFL_MOVE_COMMON* pMoveParam, u32 MoveType) {
-        if (pMoveParam == nullptr) {
-            return;
-        }
-        switch (MoveType) {
-        case MOVE_TYPE_PATH_STRIP: {
-            if (static_cast<EFL_MOVE_PATH_STRIP*>(pMoveParam)->PathStripPath[0] != 0) {
-                if ((mpPathStrip = static_cast<rEffectStrip*>((sResource::mpInstance)->create(rEffectStrip::DTI, static_cast<EFL_MOVE_PATH_STRIP*>(pMoveParam)->PathStripPath, 1u))) == nullptr) {
-                    mStatus = mStatus | STATUS_P_EFS_CREATE_FAILED;
-                }
-            } else {
-                mStatus = mStatus | STATUS_NO_P_EFS_CREATE;
+void rEffectList::ResourceInfo::createMoveResources(rEffectList::EFL_MOVE_COMMON* pMoveParam, u32 MoveType) {
+    if (pMoveParam == nullptr) {
+        return;
+    }
+    switch (MoveType) {
+    case MOVE_TYPE_PATH_STRIP: {
+        if (static_cast<EFL_MOVE_PATH_STRIP*>(pMoveParam)->PathStripPath[0] != 0) {
+            if ((mpPathStrip = static_cast<rEffectStrip*>((sResource::mpInstance)->create(rEffectStrip::DTI, static_cast<EFL_MOVE_PATH_STRIP*>(pMoveParam)->PathStripPath, 1u))) == nullptr) {
+                mStatus = mStatus | STATUS_P_EFS_CREATE_FAILED;
             }
+        } else {
+            mStatus = mStatus | STATUS_NO_P_EFS_CREATE;
         }
-        case MOVE_TYPE_NONE:
-        case MOVE_TYPE_ADD:
-        case MOVE_TYPE_MUL:
-        case MOVE_TYPE_PATH_CHAIN:
-        case MOVE_TYPE_PATH_KEYFRAME:
-        case MOVE_TYPE_PATH_LINE:
-        case MOVE_TYPE_CUSTOM:
-        case MOVE_TYPE_SPIN: {
-            EFL_PARAM_COLL* pCollParam = pMoveParam->CollParamOffset != 0 ? reinterpret_cast<EFL_PARAM_COLL*>(reinterpret_cast<u8*>(pMoveParam) + pMoveParam->CollParamOffset) : nullptr;
-            if (pCollParam != nullptr) {
-                EFL_PARAM_SUB_EFFECT* pBounceEffectParam = pCollParam->BounceEffectParamOffset != 0 ? reinterpret_cast<EFL_PARAM_SUB_EFFECT*>(reinterpret_cast<u8*>(pCollParam) + pCollParam->BounceEffectParamOffset) : nullptr;
-                if (pBounceEffectParam != nullptr && pBounceEffectParam->EffectPath[0] != 0) {
-                    if ((mpBounceEffect = static_cast<rEffectList*>((sResource::mpInstance)->create(rEffectList::DTI, pBounceEffectParam->EffectPath, 1u))) == nullptr) {
-                        mStatus = mStatus | STATUS_B_EFL_CREATE_FAILED;
-                    }
+    }
+    case MOVE_TYPE_NONE:
+    case MOVE_TYPE_ADD:
+    case MOVE_TYPE_MUL:
+    case MOVE_TYPE_PATH_CHAIN:
+    case MOVE_TYPE_PATH_KEYFRAME:
+    case MOVE_TYPE_PATH_LINE:
+    case MOVE_TYPE_CUSTOM:
+    case MOVE_TYPE_SPIN: {
+        EFL_PARAM_COLL* pCollParam = pMoveParam->CollParamOffset != 0 ? reinterpret_cast<EFL_PARAM_COLL*>(reinterpret_cast<u8*>(pMoveParam) + pMoveParam->CollParamOffset) : nullptr;
+        if (pCollParam != nullptr) {
+            EFL_PARAM_SUB_EFFECT* pBounceEffectParam = pCollParam->BounceEffectParamOffset != 0 ? reinterpret_cast<EFL_PARAM_SUB_EFFECT*>(reinterpret_cast<u8*>(pCollParam) + pCollParam->BounceEffectParamOffset) : nullptr;
+            if (pBounceEffectParam != nullptr && pBounceEffectParam->EffectPath[0] != 0) {
+                if ((mpBounceEffect = static_cast<rEffectList*>((sResource::mpInstance)->create(rEffectList::DTI, pBounceEffectParam->EffectPath, 1u))) == nullptr) {
+                    mStatus = mStatus | STATUS_B_EFL_CREATE_FAILED;
                 }
-                EFL_PARAM_SUB_EFFECT* pFinishEffectParam = pCollParam->FinishEffectParamOffset != 0 ? reinterpret_cast<EFL_PARAM_SUB_EFFECT*>(reinterpret_cast<u8*>(pCollParam) + pCollParam->FinishEffectParamOffset) : nullptr;
-                if (pFinishEffectParam != nullptr && pFinishEffectParam->EffectPath[0] != 0) {
-                    if ((mpFinishEffect = static_cast<rEffectList*>((sResource::mpInstance)->create(rEffectList::DTI, pFinishEffectParam->EffectPath, 1u))) == nullptr) {
-                        mStatus = mStatus | STATUS_F_EFL_CREATE_FAILED;
-                    }
-                }
-                mTrait = mTrait | 8u;
             }
-            break;
+            EFL_PARAM_SUB_EFFECT* pFinishEffectParam = pCollParam->FinishEffectParamOffset != 0 ? reinterpret_cast<EFL_PARAM_SUB_EFFECT*>(reinterpret_cast<u8*>(pCollParam) + pCollParam->FinishEffectParamOffset) : nullptr;
+            if (pFinishEffectParam != nullptr && pFinishEffectParam->EffectPath[0] != 0) {
+                if ((mpFinishEffect = static_cast<rEffectList*>((sResource::mpInstance)->create(rEffectList::DTI, pFinishEffectParam->EffectPath, 1u))) == nullptr) {
+                    mStatus = mStatus | STATUS_F_EFL_CREATE_FAILED;
+                }
+            }
+            mTrait = mTrait | 8u;
         }
-        default:
-            break;
-        }
+        break;
+    }
+    default:
+        break;
+    }
 }
 
 f32 rEffectList::ResourceInfo::getTextureInvW() const {
@@ -639,30 +635,30 @@ bool rEffectList::ResourceInfo::checkCreate() {
     return (mStatus & 0xFFFFFu) == 0;
 }
 
-__attribute__((weak)) void rEffectList::ResourceInfo::createTexture(MT_CHAR* pPath, u32 No) {
-        if (pPath[0] != 0) {
-            mpTexture[No] = static_cast<rTexture*>((sResource::mpInstance)->create(rTexture::DTI, pPath, 128u));
-            if (mpTexture[No] != nullptr) {
-                return;
-            }
-            mpTexture[No] = static_cast<rTexture*>((sResource::mpInstance)->create(rRenderTargetTexture::DTI, pPath, 128u));
-            if (mpTexture[No] != nullptr) {
-                mStatus |= STATUS_RTX_CREATE << No;
-                return;
-            }
-            mpTexture[No] = static_cast<rTexture*>((sResource::mpInstance)->create(rTexture::DTI, pPath, 1u));
-            if (mpTexture[No] != nullptr) {
-                return;
-            }
-            mpTexture[No] = static_cast<rTexture*>((sResource::mpInstance)->create(rRenderTargetTexture::DTI, pPath, 1u));
-            if (mpTexture[No] != nullptr) {
-                mStatus |= STATUS_RTX_CREATE << No;
-                return;
-            }
-            mStatus |= STATUS_TEX_CREATE_FAILED << No;
+void rEffectList::ResourceInfo::createTexture(MT_CHAR* pPath, u32 No) {
+    if (pPath[0] != 0) {
+        mpTexture[No] = static_cast<rTexture*>((sResource::mpInstance)->create(rTexture::DTI, pPath, 128u));
+        if (mpTexture[No] != nullptr) {
+            return;
         }
-        if (No == 0) {
-            mStatus |= STATUS_NO_TEX_CREATE;
+        mpTexture[No] = static_cast<rTexture*>((sResource::mpInstance)->create(rRenderTargetTexture::DTI, pPath, 128u));
+        if (mpTexture[No] != nullptr) {
+            mStatus |= STATUS_RTX_CREATE << No;
+            return;
         }
+        mpTexture[No] = static_cast<rTexture*>((sResource::mpInstance)->create(rTexture::DTI, pPath, 1u));
+        if (mpTexture[No] != nullptr) {
+            return;
+        }
+        mpTexture[No] = static_cast<rTexture*>((sResource::mpInstance)->create(rRenderTargetTexture::DTI, pPath, 1u));
+        if (mpTexture[No] != nullptr) {
+            mStatus |= STATUS_RTX_CREATE << No;
+            return;
+        }
+        mStatus |= STATUS_TEX_CREATE_FAILED << No;
+    }
+    if (No == 0) {
+        mStatus |= STATUS_NO_TEX_CREATE;
+    }
 }
 

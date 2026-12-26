@@ -25,6 +25,7 @@ class MtStream;
 class MtString;
 class MtUI;
 class cResPathEx;
+class uStagePartsCtrl;
 
 // Declarations
 class rStageCustomParts;
@@ -44,6 +45,7 @@ using u8 = unsigned char;
 
 class rStageCustomParts : public cResource
 {
+    friend class uStagePartsCtrl;
 public:
     class MyDTI;
     class Param;
@@ -361,6 +363,10 @@ inline void rStageCustomParts::Param::operator delete(void* p_addr) {
 
 inline void* rStageCustomParts::Info::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rStageCustomParts::Info::DTI)->memAlloc(sz, align, ::rStageCustomParts::Info::DTI.::MtDTI::getID());
+}
+
+inline void rStageCustomParts::Info::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::rStageCustomParts::Info::DTI)->memFree(p_addr);
 }
 
 inline u64 rStageCustomParts::Info::getEfcColorZone() const {

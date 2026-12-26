@@ -31,7 +31,9 @@ class MtSize;
 class MtUI;
 struct _SceKernelEventFlag;
 struct _SceKernelSema;
+class cBrowserRenderDevicePS4;
 class cDraw;
+class cLightVolumeRectangle;
 class cStorageData;
 class cUnit;
 namespace nDraw { class BlendState; }
@@ -39,6 +41,7 @@ namespace nDraw { class DepthStencilState; }
 namespace nDraw { class DepthStencilView; }
 namespace nDraw { class IndexBuffer; }
 namespace nDraw { struct InputLayouts; }
+namespace nDraw { class Material; }
 namespace nDraw { class MaterialStd; }
 namespace nDraw { class RasterizerState; }
 namespace nDraw { class RenderTargetView; }
@@ -53,16 +56,24 @@ namespace nPS4 { class VertexShaderObject; }
 struct pthread;
 class rModel;
 class sApp;
+class sCamera;
 class sCapture;
 class sGUI;
 class sGUIExt;
+class sScene;
 class sShader2;
 namespace sce { namespace Gnm { class ClipControl; } }
 namespace sce { namespace Gnmx { class LightweightGfxContext; } }
+class uBokehFilter;
+class uColorCorrectFilter;
+class uColorFog;
+class uCrossFadeFilter;
 class uDOFFilter;
 class uFog;
+class uGUIGameMenu;
 class uGUIOption;
 class uGUIPhoto;
+class uLightScatteringFog;
 class uMotionBlurFilter;
 
 // Declarations
@@ -103,9 +114,12 @@ using uintptr = __uintptr_t;
 
 class sRender : public cSystem
 {
+    friend class cBrowserRenderDevicePS4;
     friend class cDraw;
+    friend class cLightVolumeRectangle;
     friend class cStorageData;
     friend class cUnit;
+    friend class nDraw::Material;
     friend class nDraw::MaterialStd;
     friend class nDraw::Resource;
 
@@ -114,14 +128,22 @@ class sRender : public cSystem
     friend class rRenderTargetTexture;
     friend class rModel;
     friend class sApp;
+    friend class sCamera;
     friend class sCapture;
     friend class sGUI;
     friend class sGUIExt;
+    friend class sScene;
     friend class sShader2;
+    friend class uBokehFilter;
+    friend class uColorCorrectFilter;
+    friend class uColorFog;
+    friend class uCrossFadeFilter;
     friend class uDOFFilter;
     friend class uFog;
+    friend class uGUIGameMenu;
     friend class uGUIOption;
     friend class uGUIPhoto;
+    friend class uLightScatteringFog;
     friend class uMotionBlurFilter;
 public:
     enum FRAME_CACHE_STATE
@@ -948,6 +970,54 @@ inline bool sRender::getRenderDetailControl() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline const sRender::CAPS& sRender::getCaps() {
+    return mCaps;
+}
+
+inline u32 sRender::getFrameCount() const {
+    return mFrameCount;
+}
+
+inline f32 sRender::getMipLODBias() const {
+    return mMipLODBias;
+}
+
+inline MtRect sRender::getPresentRect() const {
+    return mPresentRect;
+}
+
+inline nDraw::Scene* sRender::getPrimaryScene() {
+    return mpPrimaryScene;
+}
+
+inline MtSize sRender::getScreenSize() {
+    return mScreenSize;
+}
+
+inline bool sRender::isDeferredLightingHybridLighting() const {
+    return mDeferredLightingHybridLighting;
+}
+
+inline u32 sRender::isDeviceReset() {
+    return mIsDeviceReset;
+}
+
+inline bool sRender::isParallelRendering() {
+    // unproven
+    return mParallelRenderingActive[mWbFlag ^ 1];
+}
+
+inline bool sRender::isSRGBEnable() const {
+    return mSRGBEnable;
+}
+
+inline void sRender::setMipLODBias(f32 v) {
+    mMipLODBias = v;
+}
+
+inline sRender::PhotoExportThread::PhotoExportThread(void* pcontext) : MtThread(0x10000, pcontext, "PhotoExportThread") {
+}
 
 inline void sRender::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sRender::DTI)->memFree(p_addr);

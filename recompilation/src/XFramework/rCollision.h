@@ -411,6 +411,59 @@ __attribute__((always_inline)) inline rCollision::rCollision() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline const MtAABB& rCollision::getBoundingAABBDirect() const {
+    return mHeader.TotalAABB;
+}
+
+inline const rCollision::Leaf* rCollision::getLeafPtrConst(u32 PartsIndex, u32 LeafIndex) const {
+    return &(&mpLeaf[LeafIndex])[mpPartsInfo[PartsIndex].LeafIndex];
+}
+
+inline rCollision::MaterialInfo* rCollision::getMaterialInfoPtr(u32 MaterialIndex) {
+    return &mpMaterialInfo[MaterialIndex];
+}
+
+inline rCollision::PartsInfo* rCollision::getPartsInfoPtr(u32 PartsIndex) {
+    return &mpPartsInfo[PartsIndex];
+}
+
+inline rCollision::Triangle* rCollision::getRootTrianglePtr(u32 PartsIndex) {
+    return &mpTriangle[mpPartsInfo[PartsIndex].TriangleIndex];
+}
+
+inline void rCollision::getTriangle(MtTriangle& TriangleOut, u32 PartsIndex, u32 TriangleIndex) const {
+    getTriangle(TriangleOut, mpPartsInfo[PartsIndex], (&mpTriangle[TriangleIndex])[mpPartsInfo[PartsIndex].TriangleIndex]);
+}
+
+inline void rCollision::getTriangle(MtTriangle& TriangleOut, const rCollision::PartsInfo& RMeshInfo, const rCollision::Triangle& RTriangle) const {
+    const Vertex* pVertex = &mpVertex[RMeshInfo.VertexIndex];
+    TriangleOut.p0 = pVertex[RTriangle.vert_index[0]].castToVector3();
+    TriangleOut.p1 = pVertex[RTriangle.vert_index[1]].castToVector3();
+    TriangleOut.p2 = pVertex[RTriangle.vert_index[2]].castToVector3();
+}
+
+inline const MtVector3& rCollision::getTriangleNormal(u32 PartsIndex, u32 TriangleIndex) const {
+    return (&mpTriangle[TriangleIndex])[mpPartsInfo[PartsIndex].TriangleIndex].getNormalByVector3();
+}
+
+inline rCollision::Vertex* rCollision::getVertexPtr() {
+    return mpVertex;
+}
+
+inline bool rCollision::Leaf::isPairPolygonLeaf() const {
+    return TriangleIndex[1] != 0xffff;
+}
+
+inline const MtVector3& rCollision::Triangle::getNormalByVector3() const {
+    // unproven
+    return reinterpret_cast<const MtVector3&>(normal);
+}
+
+inline const MtVector3& rCollision::Vertex::castToVector3() const {
+    // unproven
+    return reinterpret_cast<const MtVector3&>(*this);
+}
+
 inline void rCollision::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::rCollision::DTI)->memFree(p_addr);
 }

@@ -4,6 +4,7 @@
 #include <cstddef>
 
 // Forward declarations
+class cSoundEffect;
 namespace sce { namespace Vectormath { namespace Simd { namespace Aos { class Matrix3; } } } }
 namespace sce { namespace Vectormath { namespace Simd { namespace Aos { class VecIdx; } } } }
 namespace sce { namespace Vectormath { namespace Simd { class floatInVec; } } }
@@ -330,6 +331,7 @@ namespace sce {
             namespace Aos {
                 class Vector4
                 {
+                    friend class ::cSoundEffect;
                 public:
                     Vector4();
                     Vector4(const sce::Vectormath::Simd::Aos::Vector4& vec);
@@ -416,4 +418,15 @@ inline sce::Vectormath::Simd::Aos::Vector3::Vector3() {
 }
 
 inline sce::Vectormath::Simd::Aos::Vector4::Vector4() {
+}
+
+inline sce::Vectormath::Simd::Aos::Vector4::Vector4(const sce::Vectormath::Simd::Aos::Vector4& vec) {
+    // unproven
+    mVec128 = vec.mVec128;
+}
+
+inline sce::Vectormath::Simd::Aos::Vector4& sce::Vectormath::Simd::Aos::Vector4::operator=(sce::Vectormath::Simd::Aos::Vector4_arg vec) {
+    // unproven
+    mVec128 = vec.mVec128;
+    return *this;
 }

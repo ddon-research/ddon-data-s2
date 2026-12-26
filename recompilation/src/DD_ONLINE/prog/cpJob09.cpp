@@ -2,6 +2,7 @@
 #include <new>
 #include <math.h>
 #include <string.h>
+#include <system_error>
 #include <ymath.h>
 #include "cpJob09.h"
 #include "../../MT/MtAllocator.h"
@@ -11,6 +12,7 @@
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtPrimitive3D.h"
+#include "cActList.h"
 #include "cBlowShrinkDmInfo.h"
 #include "cContextInterface.h"
 #include "cContextPlayerInfo.h"
@@ -44,11 +46,14 @@
 #include "../../generated/shared/nDDOGame.h"
 #include "../../generated/shared/nDDOMath.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "../../generated/shared/nHuman.h"
 #include "nHumanMsg.h"
 #include "nKeyCommand.h"
 #include "nShlBase.h"
 #include "nShlStick.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rAttackParam.h"
 #include "rEffectProvider.h"
 #include "rEvaluationTable.h"
@@ -76,6 +81,9 @@
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
+
+namespace nHuman { extern const cActList HumanJob09BaseActList[27]; }
+namespace nHuman { extern const cActList HumanJob09CustomActList[40]; }
 
 nKeyCommand::stKeyCommand Job09BaseActCommand[30] = {
     {4294967295, 4294967295, 28, 1, 0, 1, 0, 65535, 65535, 4, 0, 0, 255, false},
@@ -149,13 +157,44 @@ void* cpJob09::operator new(size_t sz, u32 align) {
     return cpJob09::getAllocator()->memAlloc(sz, align, cpJob09::DTI.getID());
 }
 
-cpJob09::~cpJob09() {
-    // Approximate from the ELF
+cpJob09::cpJob09() : mGrazeTimer(0.0f), mGrazeEntryTimer(0.0f), mGrazeCount(0), mIsGrazeEntry(false), mIsGraze(false), mIsMoveExplosion(false), mExplosionInterval(0.0f), mSpAlchemyJustCount(0), mSpAlchemyCurrentLevel(0), mSpAlchemyEndLevel(0), mSpAlchemyInputStat(STAT_LAND), mIsSpAlchmy(false), mSpAlchemyInputType(SPAlCHEMY_INPUT_TYPE_ATTACK2), mCurrentMedalIndex(0), mAlchemyReleaseMedalId(0), mEnchantType(nDDOGame::ELEMENT_TYPE_START_ELEMENT), mEnchantTypeOld(nDDOGame::ELEMENT_TYPE_START_ELEMENT), mTmpEnchantType(nDDOGame::ELEMENT_TYPE_INIT), mElemChangeInterval(0.0f), mElemDecide(false), mGUIDispState(GS_NONE), mElementButton(EB_ATTACK1), mFlgMedalSwitchAnime(false), mMedalHudDispTimeForPad(0.0f), mMedalChangeInvalidTimer(0.0f), mFlgCurrentCreateCSShl(false), mCountAirAlchemyRelease(0), mCountSecondJump(0), mCountAirCS06(0) {
+    mShlArray.clear(true);
+    mCS03ShlArray.clear(true);
+    mExplosionShlArray.clear(true);
+    mCS03StoredTarget.clear(true);
+    mJob09ShlInfo.clear(true);
+    mJob09ShlInfo.setAutoDelete(true);
+    mArrAlchemyEvaluationData.clear(true);
+    mArrAlchemyEvaluationData.setAutoDelete(true);
+    mpEfcHandle = nullptr;
+    resetEffectCtrlData();
+    mFinishIndexNoOld = -1;
+    mFinishElementNoOld = -1;
+    mAlchemyCoreOfsetOld = MtVector3::Zero;
+    mConstJointOld = -1;
+    mFinishTimer = -1.0f;
+    mIsGoldBody = false;
+    mGoldBodyStUseRate = 1.0f;
+    mGoldShaderTime = 0.0f;
+    mAlchemyCoreFinishSeOld = -1;
+    mAlchemyCoreStopSeOld = -1;
+    mAlchemyCoreFinishSe = -1;
+    mAlchemyCoreLoopSe = -1;
+    mAlchemyCoreStopSe = -1;
+    resetBurstInfo();
+    mpEfcHandleCS09 = nullptr;
+    mpTutorialTargetEnemy = nullptr;
+    mCountCS10 = 0;
+    mTutorialCheckType = 0;
 }
 
-__attribute__((weak)) void cpJob09::setup() {
-    DDON_STUB("cpJob09::setup")
-    /* stub */
+void cpJob09::setup() {
+    this->cpJobBase::setup();
+    cpRootComponent* pRootComponent = static_cast<cpRootComponent*>(getRootComponent());
+    if (pRootComponent == nullptr) {
+        return;
+    }
+    pRootComponent->compMoveAfter.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpJob09::compMoveAfter, "");
 }
 
 void cpJob09::before() {
@@ -175,7 +214,7 @@ __attribute__((weak)) void cpJob09::update() {
     /* stub */
 }
 
-__attribute__((weak)) void cpJob09::after() {
+void cpJob09::after() {
     cpJobBase::after();
     
     if (mpHuman != nullptr) {
@@ -208,9 +247,69 @@ __attribute__((weak)) void cpJob09::after() {
     }
 }
 
-__attribute__((weak)) void cpJob09::updatePtr() {
-    DDON_STUB("cpJob09::updatePtr")
-    /* stub */
+void cpJob09::updatePtr() {
+    cpJobBase::updatePtr();
+    for (u32 i = 0; i < mShlArray.length(); i++) {
+        uDDOModel* pMod = mShlArray.at(i);
+        nDDOUtility::updateUnitPtr(&pMod);
+        if (pMod == nullptr) {
+            mShlArray.erase(i);
+            i--;
+        }
+    }
+    for (u32 i = 0; i < mCS03ShlArray.length(); i++) {
+        uDDOModel* pMod = mCS03ShlArray.at(i);
+        nDDOUtility::updateUnitPtr(&pMod);
+        if (pMod == nullptr) {
+            mCS03ShlArray.erase(i);
+            i--;
+        }
+    }
+    for (u32 i = 0; i < mExplosionShlArray.length(); i++) {
+        uDDOModel* pMod = mExplosionShlArray.at(i);
+        nDDOUtility::updateUnitPtr(&pMod);
+        if (pMod == nullptr) {
+            mExplosionShlArray.erase(i);
+            i--;
+        }
+    }
+    for (u32 i = 0; i < mCS03StoredTarget.length(); i++) {
+        uDDOModel* pMod = mCS03StoredTarget.at(i);
+        nDDOUtility::updateUnitPtr(&pMod);
+        if (pMod == nullptr) {
+            mCS03StoredTarget.erase(i);
+            i--;
+        }
+    }
+    for (u32 i = 0; i < mJob09ShlInfo.length(); i++) {
+        cJob09ShlInfo* pInfo = mJob09ShlInfo.at(i);
+        if (pInfo == nullptr) {
+            mJob09ShlInfo.erase(i);
+            i--;
+            continue;
+        }
+        uDDOModel* pMod = pInfo->mpJob09Shl;
+        nDDOUtility::updateUnitPtr(&pMod);
+        if (pMod == nullptr) {
+            mJob09ShlInfo.erase(i);
+            i--;
+        }
+    }
+    for (u32 i = 0; i < mArrAlchemyEvaluationData.length(); i++) {
+        cAlchemyEvaluationData* pInfo = mArrAlchemyEvaluationData.at(i);
+        if (pInfo == nullptr) {
+            mArrAlchemyEvaluationData.erase(i);
+            i--;
+            continue;
+        }
+        uCharacter* pMod = pInfo->mpTarget;
+        nDDOUtility::updateUnitPtr(&pMod);
+        if (pMod == nullptr) {
+            mArrAlchemyEvaluationData.erase(i);
+            i--;
+        }
+    }
+    nDDOUtility::updateUnitPtr(&mpTutorialTargetEnemy);
 }
 
 void cpJob09::updateEfcHandle() {
@@ -248,13 +347,36 @@ __attribute__((weak)) void cpJob09::compMoveAfter() {
     /* stub */
 }
 
-__attribute__((weak)) void cpJob09::setupJobData() {
-    DDON_STUB("cpJob09::setupJobData")
-    /* stub */
+void cpJob09::setupJobData() {
+    this->cpJobBase::setupJobData();
+    if (mpHuman == nullptr) {
+        return;
+    }
+    mpHuman->getActMgrPtr()->setActionList(1u, nHuman::HumanJob09CustomActList, static_cast<rActionParam*>(nullptr));
+    mpHuman->getActMgrPtr()->setActionList(2u, nHuman::HumanJob09BaseActList, static_cast<rActionParam*>(nullptr));
+    setJobMotion("job09", "RES_ID_M0009_CO_LMT", 768u);
+    setJobMotion("job09", "RES_ID_M0009_AT_LMT", 1024u);
+    setJobMotionParam("job09", "RES_ID_M0009_CO_MOTPARAM", 768u);
+    setJobMotionParam("job09", "RES_ID_M0009_AT_MOTPARAM", 1024u);
+    setJobParam("job09", "RES_ID_JOB09PARAM_AJP");
+    setJumpParam("job09", "RES_ID_JOB09JMPPARAM_JMP");
+    setCollision("job09", "RES_ID_JOB09_ATK_COL", 1u);
+    setShlParam("job09", "RES_ID_JOB09_SHL");
+    setEpvData("job09", "RES_ID_P_PL0009_EPV");
+    setJobSe("job09", "RES_ID_JOB_09_SRQR");
+    setStaminaParam("job09", "RES_ID_JOB09_SDT");
+    if (mpHuman->mpKeyCommand != nullptr) {
+        mpHuman->mpKeyCommand->setCommandTbl(1, Job09BaseActCommand);
+        mpHuman->mpKeyCommand->setCommandTbl(0, Job09CustomSkillCommand);
+        mpHuman->mpKeyCommand->mpFuncCmdTbl.elems[0] = Job09FuncCommandTbl;
+    }
+    if (!mpHuman->isMaster()) {
+        return;
+    }
+    setCameraParam("job09", "RES_ID_PL09_CPL");
 }
 
 void cpJob09::callbackAttack(cHitInfo* pHitInfo) {
-    // Approximate from the ELF
     addAlchemyValue(pHitInfo);
     storeCS03Target(pHitInfo);
     uHuman* t0 = mpHuman;
@@ -264,7 +386,7 @@ void cpJob09::callbackAttack(cHitInfo* pHitInfo) {
     if (!t0->isMaster()) {
         return;
     }
-    if ((t0->uDDOModel::mUnitId & 8u) == 0) {
+    if (!t0->uDDOModel::mIsPlayer) {
         return;
     }
     if (mpHuman == nullptr) {
@@ -322,12 +444,91 @@ void cpJob09::callbackCreateShl(uShlBase* pShl) {
     }
 }
 
-__attribute__((weak)) void cpJob09::makeOcdAttackInfoShl(cHitInfoAfter* pHitInfo) {
-    DDON_STUB("cpJob09::makeOcdAttackInfoShl")
-    /* stub */
+void cpJob09::makeOcdAttackInfoShl(cHitInfoAfter* pHitInfo) {
+    if (pHitInfo == nullptr) {
+        return;
+    }
+    if ((pHitInfo->mCommonInfo.mpAttackParam->mFreeBit & 2) == 0) {
+        return;
+    }
+    u32 medal_id = 0;
+    const f32 value_obj = pHitInfo->mCommonInfo.mpAttackParam->mWork2;
+    f32 value = 0.0f;
+    nObjCondition::OCD_BAD_TYPE bad_type = nObjCondition::OCD_BAD_TYPE_INIT;
+    medal_id = mAlchemyReleaseMedalId;
+    if (medal_id == 0) {
+        bad_type = nObjCondition::OCD_BAD_SLOW;
+        if (mpHuman != nullptr) {
+            value = mpHuman->getJobAdjustParam(12u);
+        }
+    } else {
+        rItemList::rItemParam* pItemParam = sItemManager::getInstance()->getItemParam(medal_id);
+        if (pItemParam == nullptr || pItemParam->mCategory != rItemList::CATEGORY_JOB_ITEM) {
+            return;
+        }
+        rItemList::rParam::PARAM_KIND param = static_cast<rItemList::rParam::PARAM_KIND>(0);
+        for (u32 i = 0; i < pItemParam->mParamNum; ++i) {
+            rItemList::rParam* pParam = pItemParam->getItemParam(i);
+            if (pParam != nullptr) {
+                param = pParam->getKindType();
+                value = pParam->mParam.mParam1;
+                break;
+            }
+        }
+        switch (param) {
+        case rItemList::rParam::MEDAL_POISON:
+            bad_type = nObjCondition::OCD_BAD_POISON;
+            break;
+        case rItemList::rParam::MEDAL_SLEEP:
+            bad_type = nObjCondition::OCD_BAD_SLEEP;
+            break;
+        case rItemList::rParam::MEDAL_STAN:
+            bad_type = nObjCondition::OCD_BAD_FAINT;
+            break;
+        case rItemList::rParam::MEDAL_FALLFIRE:
+            bad_type = nObjCondition::OCD_BAD_FIRE_DEF;
+            break;
+        case rItemList::rParam::MEDAL_FALLICE:
+            bad_type = nObjCondition::OCD_BAD_ICE_DEF;
+            break;
+        case rItemList::rParam::MEDAL_FALLTHUNDER:
+            bad_type = nObjCondition::OCD_BAD_ELECTRIC_DEF;
+            break;
+        case rItemList::rParam::MEDAL_FALLSAINT:
+            bad_type = nObjCondition::OCD_BAD_HOLY_DEF;
+            break;
+        case rItemList::rParam::MEDAL_FALLBLIND:
+            bad_type = nObjCondition::OCD_BAD_DARK_DEF;
+            break;
+        case rItemList::rParam::MEDAL_SEAL:
+            bad_type = nObjCondition::OCD_BAD_SEAL;
+            break;
+        case rItemList::rParam::MEDAL_STONE:
+            bad_type = nObjCondition::OCD_BAD_STONE;
+            break;
+        case rItemList::rParam::MEDAL_GOLD:
+            bad_type = nObjCondition::OCD_BAD_GOLD;
+            break;
+        default:
+            return;
+        }
+    }
+    cOcdDamageInfo::stDamageData* pOcd = pHitInfo->mOcdDamageInfo.getOcdDataFromUID(bad_type);
+    if (pOcd != nullptr) {
+        value = value_obj * value;
+        if (pHitInfo->mCommonInfo.mpAttackParam->mAttackID != 22) {
+            s32 level;
+            s32 param;
+            if (mpHuman->getContextPlayerInfo() != nullptr && mpHuman->getContextPlayerInfo()->checkAbility(nAbility::ABILITY_0202, level, param, 0u)) {
+                const f32 abilityrate = static_cast<f32>(param) / 100.0f;
+                value *= abilityrate;
+            }
+        }
+        pOcd->mSkillAttack = value;
+    }
 }
 
-__attribute__((weak)) void cpJob09::makeDamageAttackInfo(cHitInfoAfter* pHitInfo) {
+void cpJob09::makeDamageAttackInfo(cHitInfoAfter* pHitInfo) {
 }
 
 void cpJob09::makeShlDamageAttackInfo(cHitInfoAfter* pHitInfo) {
@@ -335,7 +536,6 @@ void cpJob09::makeShlDamageAttackInfo(cHitInfoAfter* pHitInfo) {
 }
 
 void cpJob09::resetSpAlchemyLevel() {
-    // Approximate from the ELF
     mSpAlchemyJustCount = 0;
     nHuman::GROW_NORMAL_SKILL_ENUM skillID = cHumanActId::getNormalSkillId(8201u, nHuman::JOB_ID_09);
     unsigned long t0 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpHuman) + 13376);
@@ -359,9 +559,69 @@ void cpJob09::resetSpAlchemyLevel() {
     }
 }
 
-__attribute__((weak)) void cpJob09::checkJustInput() {
-    DDON_STUB("cpJob09::checkJustInput")
-    /* stub */
+void cpJob09::checkJustInput() {
+    if (!mIsSpAlchmy) {
+        return;
+    }
+    if (mpHuman == nullptr) {
+        return;
+    }
+    if (!mpHuman->isMaster()) {
+        return;
+    }
+    if (mpHuman->getInputPtr() == nullptr) {
+        return;
+    }
+    if (mpHuman->mpJob09 == nullptr) {
+        return;
+    }
+    if (mSpAlchemyInputType != 0) {
+        if ((mpHuman->getInputPtr()->mBtnInfo.trg.raw & 2ul) != 0) {
+            if (!mpHuman->mMotion[0].isMotionNextEnd()) {
+                if (mpHuman->uDDOModel::mIsPawn) {
+                    if (mSpAlchemyInputStat != 1) {
+                        mSpAlchemyJustCount = mSpAlchemyJustCount + 1u;
+                    }
+                    mSpAlchemyInputStat = 1;
+                } else {
+                    if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) == 1) {
+                        if (mSpAlchemyInputStat != 1) {
+                            mSpAlchemyJustCount = mSpAlchemyJustCount + 1u;
+                        }
+                        mSpAlchemyInputStat = 1;
+                    } else {
+                        if (mSpAlchemyInputStat != 2) {
+                            mSpAlchemyEndLevel = ((mSpAlchemyEndLevel - 1u) <= 3u) ? 3u : (mSpAlchemyEndLevel - 1u);
+                        }
+                        mSpAlchemyInputStat = 2;
+                    }
+                }
+            }
+        }
+    } else {
+        if ((mpHuman->getInputPtr()->mBtnInfo.trg.raw & 1ul) != 0) {
+            if (!mpHuman->mMotion[0].isMotionNextEnd()) {
+                if (mpHuman->uDDOModel::mIsPawn) {
+                    if (mSpAlchemyInputStat != 1) {
+                        mSpAlchemyJustCount = mSpAlchemyJustCount + 1u;
+                    }
+                    mSpAlchemyInputStat = 1;
+                } else {
+                    if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) == 1) {
+                        if (mSpAlchemyInputStat != 1) {
+                            mSpAlchemyJustCount = mSpAlchemyJustCount + 1u;
+                        }
+                        mSpAlchemyInputStat = 1;
+                    } else {
+                        if (mSpAlchemyInputStat != 2) {
+                            mSpAlchemyEndLevel = ((mSpAlchemyEndLevel - 1u) <= 3u) ? 3u : (mSpAlchemyEndLevel - 1u);
+                        }
+                        mSpAlchemyInputStat = 2;
+                    }
+                }
+            }
+        }
+    }
 }
 
 bool cpJob09::continueSpAlchemy() {
@@ -373,9 +633,29 @@ bool cpJob09::continueSpAlchemy() {
     return false;
 }
 
-__attribute__((weak)) bool cpJob09::stopSpAlchemy() {
-    DDON_STUB("cpJob09::stopSpAlchemy")
-    return {};
+bool cpJob09::stopSpAlchemy() {
+    if (!mIsSpAlchmy) {
+        return false;
+    }
+    if (mpHuman == nullptr) {
+        return false;
+    }
+    cpActionManager* t0 = mpHuman->getActMgrPtr();
+    bool t1 = t0 != nullptr && t0->getActionNo() - 0x200d <= 3;
+    if (t1) {
+        if (!mpHuman->isMotionNextEnd(MOT_BASE)) {
+            return false;
+        }
+    } else {
+        u32 count = mpHuman->getSequenceCtrlPtr()->getSequenceCount(0);
+        if (count != 3 && !mpHuman->isMotionNextEnd(MOT_BASE)) {
+            return false;
+        }
+    }
+    if (!mpHuman->checkEnableMenuUIAct()) {
+        return true;
+    }
+    return mSpAlchemyInputStat == 0;
 }
 
 bool cpJob09::finishSpAlchemy() {
@@ -427,19 +707,18 @@ __attribute__((weak)) void cpJob09::medalAlchem() {
 }
 
 void cpJob09::requestChangeMedal(s32 index) {
-    // Approximate from the ELF
     changeMedalType(static_cast<const s32>(!sPlayerManager::getInstance()->isItemSeal(mpHuman) ? static_cast<unsigned int>(index) : 0u));
 }
 
-__attribute__((weak)) bool cpJob09::canEndureInClimb() {
-        if (mpHuman->getInputPtr()->mBtnInfo.on.subWeapon) {
-            return false;
-        }
-        return !mpHuman->getInputPtr()->mBtnInfo.trg.subWeapon;
+bool cpJob09::canEndureInClimb() {
+    if ((mpHuman->getInputPtr()->mBtnInfo.on.subWeapon & 1ul) != 0) {
+        return false;
+    } else {
+        return (mpHuman->getInputPtr()->mBtnInfo.trg.subWeapon & 1ul) == 0;
+    }
 }
 
 bool cpJob09::canMedalChange(bool check_anime_end) const {
-    // Approximate from the ELF
     if (mpHuman->checkEnableMenuUIAct()) {
         if (mpHuman->getActMgrPtr() != nullptr) {
             if (mpHuman->getActMgrPtr()->getActionNo() == 391) {
@@ -475,7 +754,6 @@ __attribute__((weak)) void cpJob09::changeMedalType(const s32 index) {
 }
 
 void cpJob09::updateCS03Shl() {
-    // Approximate from the ELF
     if (mpHuman != nullptr) {
         if (mpHuman->isMaster()) {
             if (mpHuman != nullptr) {
@@ -558,9 +836,42 @@ void cpJob09::setContextCS03ValueMax(bool flg) {
     }
 }
 
-__attribute__((weak)) bool cpJob09::isAlchemyShlMaxValue() {
-    DDON_STUB("cpJob09::isAlchemyShlMaxValue")
-    return {};
+bool cpJob09::isAlchemyShlMaxValue() {
+    u32 count1 = mShlArray.mLength;
+    u32 count2 = mCS03ShlArray.mLength;
+    if (count1 != 0) {
+        MtObject* * v0_3 = mShlArray.mpArray;
+        for (unsigned int i0_1 = 0;;) {
+            uShlAlchemy* pAlc = static_cast<uShlAlchemy*>(v0_3[i0_1]);
+            if (pAlc != nullptr) {
+                if (pAlc->mAlchemyValue >= 1001.0f) {
+                    return true;
+                }
+            }
+            if ((i0_1 + 1u) < count1) {
+                i0_1 = i0_1 + 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (count2 != 0) {
+        MtObject* * v3_2 = mCS03ShlArray.mpArray;
+        for (unsigned int i3_1 = 0;;) {
+            uShlAlchemy* pAlc = static_cast<uShlAlchemy*>(v3_2[i3_1]);
+            if (pAlc != nullptr) {
+                if (pAlc->mAlchemyValue >= 1001.0f) {
+                    return true;
+                }
+            }
+            if ((i3_1 + 1u) < count2) {
+                i3_1 = i3_1 + 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    return false;
 }
 
 __attribute__((weak)) void cpJob09::callbackCreateShlCS03(uShlAlchemyCS03* pShl) {
@@ -568,9 +879,18 @@ __attribute__((weak)) void cpJob09::callbackCreateShlCS03(uShlAlchemyCS03* pShl)
     /* stub */
 }
 
-__attribute__((weak)) void cpJob09::initElementChange() {
-    DDON_STUB("cpJob09::initElementChange")
-    /* stub */
+void cpJob09::initElementChange() {
+    mGUIDispState = GS_ELEMENT_CHANGE;
+    mFlgMedalSwitchAnime = false;
+    mTmpEnchantType = nDDOGame::ELEMENT_TYPE_INIT;
+    mElemDecide = false;
+    if ((mpHuman->getInputPtr()->mBtnInfo.trg.raw & 1ul) != 0) {
+        mElementButton = EB_ATTACK1;
+    } else {
+        if ((mpHuman->getInputPtr()->mBtnInfo.trg.raw & 2ul) != 0) {
+            mElementButton = EB_ATTACK2;
+        }
+    }
 }
 
 __attribute__((weak)) bool cpJob09::changeElement() {
@@ -579,7 +899,6 @@ __attribute__((weak)) bool cpJob09::changeElement() {
 }
 
 nHuman::HM_SKILL_LV cpJob09::getElementLv() const {
-    // Approximate from the ELF
     if (mpHuman != nullptr) {
         unsigned long t0 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpHuman) + 13376);
         if (t0 != 0) {
@@ -594,7 +913,7 @@ nHuman::HM_SKILL_LV cpJob09::getElementLv() const {
     }
 }
 
-__attribute__((weak)) nDDOGame::ELEMENT_TYPE cpJob09::getElementType() {
+nDDOGame::ELEMENT_TYPE cpJob09::getElementType() {
     if (mpHuman != nullptr) {
         cContextInterface& Con = mpHuman->mContextInterface;
         if (!mpHuman->isMaster()) {
@@ -626,34 +945,718 @@ __attribute__((weak)) nDDOGame::ELEMENT_TYPE cpJob09::getElementType() {
     return nDDOGame::ELEMENT_TYPE_FIRE;
 }
 
-__attribute__((weak)) void cpJob09::setElementType(f32 angle) {
-    DDON_STUB("cpJob09::setElementType")
-    /* stub */
+void cpJob09::setElementType(f32 angle) {
+    // Approximate from the ELF
+    if (mpHuman != nullptr) {
+        unsigned long t0 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpHuman) + 13376);
+        if (t0 != 0) {
+            if (static_cast<unsigned char>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t0) + 40)) + 255) <= 9) {
+                u32 t2 = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t0) + 40)));
+                u32 t3 = nHuman::getCustomSkillIdArrayIndex(nHuman::CUSTOM_SKILL_ID_05);
+                nDDOGame::ELEMENT_TYPE t4 = mTmpEnchantType;
+                if (static_cast<int>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>((t0 + (static_cast<unsigned long>(t2) * 80)) + (static_cast<unsigned long>(t3) * 4)) + 2376)) > 5) {
+                    if (angle > 0.6283186f) {
+                        if (1.8849558f >= angle) {
+                            mTmpEnchantType = nDDOGame::ELEMENT_TYPE_THUNDER;
+                            if (t4 != nDDOGame::ELEMENT_TYPE_THUNDER) {
+                                sSound* t5 = sSound::getInstance();
+                                static_cast<sSoundExt*>(t5)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 226u, static_cast<MtObject*>(mpHuman));
+                            }
+                        } else {
+                            if (angle > 1.8849558f) {
+                                if (3.141593f >= angle) {
+                                    mTmpEnchantType = nDDOGame::ELEMENT_TYPE_HOLY;
+                                    if (t4 != nDDOGame::ELEMENT_TYPE_HOLY) {
+                                        sSound* t5 = sSound::getInstance();
+                                        static_cast<sSoundExt*>(t5)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 226u, static_cast<MtObject*>(mpHuman));
+                                    }
+                                } else {
+                                    if (angle > -3.141593f) {
+                                        if (-1.8849558f >= angle) {
+                                            mTmpEnchantType = nDDOGame::ELEMENT_TYPE_DARK;
+                                            if (t4 != nDDOGame::ELEMENT_TYPE_DARK) {
+                                                sSound* t5 = sSound::getInstance();
+                                                static_cast<sSoundExt*>(t5)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 226u, static_cast<MtObject*>(mpHuman));
+                                            }
+                                        } else {
+                                            if (angle > -1.8849558f) {
+                                                if (-0.6283186f >= angle) {
+                                                    mTmpEnchantType = nDDOGame::ELEMENT_TYPE_START_ELEMENT;
+                                                    if (t4 != nDDOGame::ELEMENT_TYPE_START_ELEMENT) {
+                                                        sSound* t5 = sSound::getInstance();
+                                                        static_cast<sSoundExt*>(t5)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 226u, static_cast<MtObject*>(mpHuman));
+                                                    }
+                                                } else {
+                                                    mTmpEnchantType = nDDOGame::ELEMENT_TYPE_ICE;
+                                                    if (t4 != nDDOGame::ELEMENT_TYPE_ICE) {
+                                                        sSound* t5 = sSound::getInstance();
+                                                        static_cast<sSoundExt*>(t5)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 226u, static_cast<MtObject*>(mpHuman));
+                                                    }
+                                                }
+                                            } else {
+                                                mTmpEnchantType = nDDOGame::ELEMENT_TYPE_ICE;
+                                                if (t4 != nDDOGame::ELEMENT_TYPE_ICE) {
+                                                    sSound* t5 = sSound::getInstance();
+                                                    static_cast<sSoundExt*>(t5)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 226u, static_cast<MtObject*>(mpHuman));
+                                                }
+                                            }
+                                        }
+                                    } else {
+                                        if (angle > -1.8849558f) {
+                                            if (-0.6283186f >= angle) {
+                                                mTmpEnchantType = nDDOGame::ELEMENT_TYPE_START_ELEMENT;
+                                                if (t4 != nDDOGame::ELEMENT_TYPE_START_ELEMENT) {
+                                                    sSound* t5 = sSound::getInstance();
+                                                    static_cast<sSoundExt*>(t5)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 226u, static_cast<MtObject*>(mpHuman));
+                                                }
+                                            } else {
+                                                mTmpEnchantType = nDDOGame::ELEMENT_TYPE_ICE;
+                                                if (t4 != nDDOGame::ELEMENT_TYPE_ICE) {
+                                                    sSound* t5 = sSound::getInstance();
+                                                    static_cast<sSoundExt*>(t5)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 226u, static_cast<MtObject*>(mpHuman));
+                                                }
+                                            }
+                                        } else {
+                                            mTmpEnchantType = nDDOGame::ELEMENT_TYPE_ICE;
+                                            if (t4 != nDDOGame::ELEMENT_TYPE_ICE) {
+                                                sSound* t5 = sSound::getInstance();
+                                                static_cast<sSoundExt*>(t5)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 226u, static_cast<MtObject*>(mpHuman));
+                                            }
+                                        }
+                                    }
+                                }
+                            } else {
+                                if (angle > -3.141593f) {
+                                    if (-1.8849558f >= angle) {
+                                        mTmpEnchantType = nDDOGame::ELEMENT_TYPE_DARK;
+                                        if (t4 != nDDOGame::ELEMENT_TYPE_DARK) {
+                                            sSound* t5 = sSound::getInstance();
+                                            static_cast<sSoundExt*>(t5)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 226u, static_cast<MtObject*>(mpHuman));
+                                        }
+                                    } else {
+                                        if (angle > -1.8849558f) {
+                                            if (-0.6283186f >= angle) {
+                                                mTmpEnchantType = nDDOGame::ELEMENT_TYPE_START_ELEMENT;
+                                                if (t4 != nDDOGame::ELEMENT_TYPE_START_ELEMENT) {
+                                                    sSound* t5 = sSound::getInstance();
+                                                    static_cast<sSoundExt*>(t5)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 226u, static_cast<MtObject*>(mpHuman));
+                                                }
+                                            } else {
+                                                mTmpEnchantType = nDDOGame::ELEMENT_TYPE_ICE;
+                                                if (t4 != nDDOGame::ELEMENT_TYPE_ICE) {
+                                                    sSound* t5 = sSound::getInstance();
+                                                    static_cast<sSoundExt*>(t5)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 226u, static_cast<MtObject*>(mpHuman));
+                                                }
+                                            }
+                                        } else {
+                                            mTmpEnchantType = nDDOGame::ELEMENT_TYPE_ICE;
+                                            if (t4 != nDDOGame::ELEMENT_TYPE_ICE) {
+                                                sSound* t5 = sSound::getInstance();
+                                                static_cast<sSoundExt*>(t5)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 226u, static_cast<MtObject*>(mpHuman));
+                                            }
+                                        }
+                                    }
+                                } else {
+                                    if (angle > -1.8849558f) {
+                                        if (-0.6283186f >= angle) {
+                                            mTmpEnchantType = nDDOGame::ELEMENT_TYPE_START_ELEMENT;
+                                            if (t4 != nDDOGame::ELEMENT_TYPE_START_ELEMENT) {
+                                                sSound* t5 = sSound::getInstance();
+                                                static_cast<sSoundExt*>(t5)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 226u, static_cast<MtObject*>(mpHuman));
+                                            }
+                                        } else {
+                                            mTmpEnchantType = nDDOGame::ELEMENT_TYPE_ICE;
+                                            if (t4 != nDDOGame::ELEMENT_TYPE_ICE) {
+                                                sSound* t5 = sSound::getInstance();
+                                                static_cast<sSoundExt*>(t5)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 226u, static_cast<MtObject*>(mpHuman));
+                                            }
+                                        }
+                                    } else {
+                                        mTmpEnchantType = nDDOGame::ELEMENT_TYPE_ICE;
+                                        if (t4 != nDDOGame::ELEMENT_TYPE_ICE) {
+                                            sSound* t5 = sSound::getInstance();
+                                            static_cast<sSoundExt*>(t5)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 226u, static_cast<MtObject*>(mpHuman));
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    } else {
+                        if (angle > 1.8849558f) {
+                            if (3.141593f >= angle) {
+                                mTmpEnchantType = nDDOGame::ELEMENT_TYPE_HOLY;
+                                if (t4 != nDDOGame::ELEMENT_TYPE_HOLY) {
+                                    sSound* t5 = sSound::getInstance();
+                                    static_cast<sSoundExt*>(t5)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 226u, static_cast<MtObject*>(mpHuman));
+                                }
+                            } else {
+                                if (angle > -3.141593f) {
+                                    if (-1.8849558f >= angle) {
+                                        mTmpEnchantType = nDDOGame::ELEMENT_TYPE_DARK;
+                                        if (t4 != nDDOGame::ELEMENT_TYPE_DARK) {
+                                            sSound* t5 = sSound::getInstance();
+                                            static_cast<sSoundExt*>(t5)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 226u, static_cast<MtObject*>(mpHuman));
+                                        }
+                                    } else {
+                                        if (angle > -1.8849558f) {
+                                            if (-0.6283186f >= angle) {
+                                                mTmpEnchantType = nDDOGame::ELEMENT_TYPE_START_ELEMENT;
+                                                if (t4 != nDDOGame::ELEMENT_TYPE_START_ELEMENT) {
+                                                    sSound* t5 = sSound::getInstance();
+                                                    static_cast<sSoundExt*>(t5)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 226u, static_cast<MtObject*>(mpHuman));
+                                                }
+                                            } else {
+                                                mTmpEnchantType = nDDOGame::ELEMENT_TYPE_ICE;
+                                                if (t4 != nDDOGame::ELEMENT_TYPE_ICE) {
+                                                    sSound* t5 = sSound::getInstance();
+                                                    static_cast<sSoundExt*>(t5)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 226u, static_cast<MtObject*>(mpHuman));
+                                                }
+                                            }
+                                        } else {
+                                            mTmpEnchantType = nDDOGame::ELEMENT_TYPE_ICE;
+                                            if (t4 != nDDOGame::ELEMENT_TYPE_ICE) {
+                                                sSound* t5 = sSound::getInstance();
+                                                static_cast<sSoundExt*>(t5)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 226u, static_cast<MtObject*>(mpHuman));
+                                            }
+                                        }
+                                    }
+                                } else {
+                                    if (angle > -1.8849558f) {
+                                        if (-0.6283186f >= angle) {
+                                            mTmpEnchantType = nDDOGame::ELEMENT_TYPE_START_ELEMENT;
+                                            if (t4 != nDDOGame::ELEMENT_TYPE_START_ELEMENT) {
+                                                sSound* t5 = sSound::getInstance();
+                                                static_cast<sSoundExt*>(t5)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 226u, static_cast<MtObject*>(mpHuman));
+                                            }
+                                        } else {
+                                            mTmpEnchantType = nDDOGame::ELEMENT_TYPE_ICE;
+                                            if (t4 != nDDOGame::ELEMENT_TYPE_ICE) {
+                                                sSound* t5 = sSound::getInstance();
+                                                static_cast<sSoundExt*>(t5)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 226u, static_cast<MtObject*>(mpHuman));
+                                            }
+                                        }
+                                    } else {
+                                        mTmpEnchantType = nDDOGame::ELEMENT_TYPE_ICE;
+                                        if (t4 != nDDOGame::ELEMENT_TYPE_ICE) {
+                                            sSound* t5 = sSound::getInstance();
+                                            static_cast<sSoundExt*>(t5)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 226u, static_cast<MtObject*>(mpHuman));
+                                        }
+                                    }
+                                }
+                            }
+                        } else {
+                            if (angle > -3.141593f) {
+                                if (-1.8849558f >= angle) {
+                                    mTmpEnchantType = nDDOGame::ELEMENT_TYPE_DARK;
+                                    if (t4 != nDDOGame::ELEMENT_TYPE_DARK) {
+                                        sSound* t5 = sSound::getInstance();
+                                        static_cast<sSoundExt*>(t5)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 226u, static_cast<MtObject*>(mpHuman));
+                                    }
+                                } else {
+                                    if (angle > -1.8849558f) {
+                                        if (-0.6283186f >= angle) {
+                                            mTmpEnchantType = nDDOGame::ELEMENT_TYPE_START_ELEMENT;
+                                            if (t4 != nDDOGame::ELEMENT_TYPE_START_ELEMENT) {
+                                                sSound* t5 = sSound::getInstance();
+                                                static_cast<sSoundExt*>(t5)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 226u, static_cast<MtObject*>(mpHuman));
+                                            }
+                                        } else {
+                                            mTmpEnchantType = nDDOGame::ELEMENT_TYPE_ICE;
+                                            if (t4 != nDDOGame::ELEMENT_TYPE_ICE) {
+                                                sSound* t5 = sSound::getInstance();
+                                                static_cast<sSoundExt*>(t5)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 226u, static_cast<MtObject*>(mpHuman));
+                                            }
+                                        }
+                                    } else {
+                                        mTmpEnchantType = nDDOGame::ELEMENT_TYPE_ICE;
+                                        if (t4 != nDDOGame::ELEMENT_TYPE_ICE) {
+                                            sSound* t5 = sSound::getInstance();
+                                            static_cast<sSoundExt*>(t5)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 226u, static_cast<MtObject*>(mpHuman));
+                                        }
+                                    }
+                                }
+                            } else {
+                                if (angle > -1.8849558f) {
+                                    if (-0.6283186f >= angle) {
+                                        mTmpEnchantType = nDDOGame::ELEMENT_TYPE_START_ELEMENT;
+                                        if (t4 != nDDOGame::ELEMENT_TYPE_START_ELEMENT) {
+                                            sSound* t5 = sSound::getInstance();
+                                            static_cast<sSoundExt*>(t5)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 226u, static_cast<MtObject*>(mpHuman));
+                                        }
+                                    } else {
+                                        mTmpEnchantType = nDDOGame::ELEMENT_TYPE_ICE;
+                                        if (t4 != nDDOGame::ELEMENT_TYPE_ICE) {
+                                            sSound* t5 = sSound::getInstance();
+                                            static_cast<sSoundExt*>(t5)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 226u, static_cast<MtObject*>(mpHuman));
+                                        }
+                                    }
+                                } else {
+                                    mTmpEnchantType = nDDOGame::ELEMENT_TYPE_ICE;
+                                    if (t4 != nDDOGame::ELEMENT_TYPE_ICE) {
+                                        sSound* t5 = sSound::getInstance();
+                                        static_cast<sSoundExt*>(t5)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 226u, static_cast<MtObject*>(mpHuman));
+                                    }
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    if (angle > -1.8849558f) {
+                        if (-0.6283186f >= angle) {
+                            mTmpEnchantType = nDDOGame::ELEMENT_TYPE_START_ELEMENT;
+                            if (t4 != nDDOGame::ELEMENT_TYPE_START_ELEMENT) {
+                                sSound* t5 = sSound::getInstance();
+                                static_cast<sSoundExt*>(t5)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 226u, static_cast<MtObject*>(mpHuman));
+                            }
+                        } else {
+                            if (angle > -0.6283186f) {
+                                if (0.6283186f >= angle) {
+                                    mTmpEnchantType = nDDOGame::ELEMENT_TYPE_ICE;
+                                    if (t4 != nDDOGame::ELEMENT_TYPE_ICE) {
+                                        sSound* t5 = sSound::getInstance();
+                                        static_cast<sSoundExt*>(t5)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 226u, static_cast<MtObject*>(mpHuman));
+                                    }
+                                } else {
+                                    if (angle > 0.6283186f) {
+                                        if (1.8849558f >= angle) {
+                                            mTmpEnchantType = nDDOGame::ELEMENT_TYPE_THUNDER;
+                                            if (t4 != nDDOGame::ELEMENT_TYPE_THUNDER) {
+                                                sSound* t5 = sSound::getInstance();
+                                                static_cast<sSoundExt*>(t5)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 226u, static_cast<MtObject*>(mpHuman));
+                                            }
+                                        }
+                                    }
+                                }
+                            } else {
+                                if (angle > 0.6283186f) {
+                                    if (1.8849558f >= angle) {
+                                        mTmpEnchantType = nDDOGame::ELEMENT_TYPE_THUNDER;
+                                        if (t4 != nDDOGame::ELEMENT_TYPE_THUNDER) {
+                                            sSound* t5 = sSound::getInstance();
+                                            static_cast<sSoundExt*>(t5)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 226u, static_cast<MtObject*>(mpHuman));
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    } else {
+                        if (angle > -0.6283186f) {
+                            if (0.6283186f >= angle) {
+                                mTmpEnchantType = nDDOGame::ELEMENT_TYPE_ICE;
+                                if (t4 != nDDOGame::ELEMENT_TYPE_ICE) {
+                                    sSound* t5 = sSound::getInstance();
+                                    static_cast<sSoundExt*>(t5)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 226u, static_cast<MtObject*>(mpHuman));
+                                }
+                            } else {
+                                if (angle > 0.6283186f) {
+                                    if (1.8849558f >= angle) {
+                                        mTmpEnchantType = nDDOGame::ELEMENT_TYPE_THUNDER;
+                                        if (t4 != nDDOGame::ELEMENT_TYPE_THUNDER) {
+                                            sSound* t5 = sSound::getInstance();
+                                            static_cast<sSoundExt*>(t5)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 226u, static_cast<MtObject*>(mpHuman));
+                                        }
+                                    }
+                                }
+                            }
+                        } else {
+                            if (angle > 0.6283186f) {
+                                if (1.8849558f >= angle) {
+                                    mTmpEnchantType = nDDOGame::ELEMENT_TYPE_THUNDER;
+                                    if (t4 != nDDOGame::ELEMENT_TYPE_THUNDER) {
+                                        sSound* t5 = sSound::getInstance();
+                                        static_cast<sSoundExt*>(t5)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 226u, static_cast<MtObject*>(mpHuman));
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            } else {
+                nDDOGame::ELEMENT_TYPE t1 = mTmpEnchantType;
+                if (angle > -1.8849558f) {
+                    if (-0.6283186f >= angle) {
+                        mTmpEnchantType = nDDOGame::ELEMENT_TYPE_START_ELEMENT;
+                        if (t1 != nDDOGame::ELEMENT_TYPE_START_ELEMENT) {
+                            sSound* t5 = sSound::getInstance();
+                            static_cast<sSoundExt*>(t5)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 226u, static_cast<MtObject*>(mpHuman));
+                        }
+                    } else {
+                        if (angle > -0.6283186f) {
+                            if (0.6283186f >= angle) {
+                                mTmpEnchantType = nDDOGame::ELEMENT_TYPE_ICE;
+                                if (t1 != nDDOGame::ELEMENT_TYPE_ICE) {
+                                    sSound* t5 = sSound::getInstance();
+                                    static_cast<sSoundExt*>(t5)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 226u, static_cast<MtObject*>(mpHuman));
+                                }
+                            } else {
+                                if (angle > 0.6283186f) {
+                                    if (1.8849558f >= angle) {
+                                        mTmpEnchantType = nDDOGame::ELEMENT_TYPE_THUNDER;
+                                        if (t1 != nDDOGame::ELEMENT_TYPE_THUNDER) {
+                                            sSound* t5 = sSound::getInstance();
+                                            static_cast<sSoundExt*>(t5)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 226u, static_cast<MtObject*>(mpHuman));
+                                        }
+                                    }
+                                }
+                            }
+                        } else {
+                            if (angle > 0.6283186f) {
+                                if (1.8849558f >= angle) {
+                                    mTmpEnchantType = nDDOGame::ELEMENT_TYPE_THUNDER;
+                                    if (t1 != nDDOGame::ELEMENT_TYPE_THUNDER) {
+                                        sSound* t5 = sSound::getInstance();
+                                        static_cast<sSoundExt*>(t5)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 226u, static_cast<MtObject*>(mpHuman));
+                                    }
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    if (angle > -0.6283186f) {
+                        if (0.6283186f >= angle) {
+                            mTmpEnchantType = nDDOGame::ELEMENT_TYPE_ICE;
+                            if (t1 != nDDOGame::ELEMENT_TYPE_ICE) {
+                                sSound* t5 = sSound::getInstance();
+                                static_cast<sSoundExt*>(t5)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 226u, static_cast<MtObject*>(mpHuman));
+                            }
+                        } else {
+                            if (angle > 0.6283186f) {
+                                if (1.8849558f >= angle) {
+                                    mTmpEnchantType = nDDOGame::ELEMENT_TYPE_THUNDER;
+                                    if (t1 != nDDOGame::ELEMENT_TYPE_THUNDER) {
+                                        sSound* t5 = sSound::getInstance();
+                                        static_cast<sSoundExt*>(t5)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 226u, static_cast<MtObject*>(mpHuman));
+                                    }
+                                }
+                            }
+                        }
+                    } else {
+                        if (angle > 0.6283186f) {
+                            if (1.8849558f >= angle) {
+                                mTmpEnchantType = nDDOGame::ELEMENT_TYPE_THUNDER;
+                                if (t1 != nDDOGame::ELEMENT_TYPE_THUNDER) {
+                                    sSound* t5 = sSound::getInstance();
+                                    static_cast<sSoundExt*>(t5)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 226u, static_cast<MtObject*>(mpHuman));
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        } else {
+            nDDOGame::ELEMENT_TYPE t1 = mTmpEnchantType;
+            if (angle > -1.8849558f) {
+                if (-0.6283186f >= angle) {
+                    mTmpEnchantType = nDDOGame::ELEMENT_TYPE_START_ELEMENT;
+                    if (t1 != nDDOGame::ELEMENT_TYPE_START_ELEMENT) {
+                        sSound* t5 = sSound::getInstance();
+                        static_cast<sSoundExt*>(t5)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 226u, static_cast<MtObject*>(mpHuman));
+                    }
+                } else {
+                    if (angle > -0.6283186f) {
+                        if (0.6283186f >= angle) {
+                            mTmpEnchantType = nDDOGame::ELEMENT_TYPE_ICE;
+                            if (t1 != nDDOGame::ELEMENT_TYPE_ICE) {
+                                sSound* t5 = sSound::getInstance();
+                                static_cast<sSoundExt*>(t5)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 226u, static_cast<MtObject*>(mpHuman));
+                            }
+                        } else {
+                            if (angle > 0.6283186f) {
+                                if (1.8849558f >= angle) {
+                                    mTmpEnchantType = nDDOGame::ELEMENT_TYPE_THUNDER;
+                                    if (t1 != nDDOGame::ELEMENT_TYPE_THUNDER) {
+                                        sSound* t5 = sSound::getInstance();
+                                        static_cast<sSoundExt*>(t5)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 226u, static_cast<MtObject*>(mpHuman));
+                                    }
+                                }
+                            }
+                        }
+                    } else {
+                        if (angle > 0.6283186f) {
+                            if (1.8849558f >= angle) {
+                                mTmpEnchantType = nDDOGame::ELEMENT_TYPE_THUNDER;
+                                if (t1 != nDDOGame::ELEMENT_TYPE_THUNDER) {
+                                    sSound* t5 = sSound::getInstance();
+                                    static_cast<sSoundExt*>(t5)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 226u, static_cast<MtObject*>(mpHuman));
+                                }
+                            }
+                        }
+                    }
+                }
+            } else {
+                if (angle > -0.6283186f) {
+                    if (0.6283186f >= angle) {
+                        mTmpEnchantType = nDDOGame::ELEMENT_TYPE_ICE;
+                        if (t1 != nDDOGame::ELEMENT_TYPE_ICE) {
+                            sSound* t5 = sSound::getInstance();
+                            static_cast<sSoundExt*>(t5)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 226u, static_cast<MtObject*>(mpHuman));
+                        }
+                    } else {
+                        if (angle > 0.6283186f) {
+                            if (1.8849558f >= angle) {
+                                mTmpEnchantType = nDDOGame::ELEMENT_TYPE_THUNDER;
+                                if (t1 != nDDOGame::ELEMENT_TYPE_THUNDER) {
+                                    sSound* t5 = sSound::getInstance();
+                                    static_cast<sSoundExt*>(t5)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 226u, static_cast<MtObject*>(mpHuman));
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    if (angle > 0.6283186f) {
+                        if (1.8849558f >= angle) {
+                            mTmpEnchantType = nDDOGame::ELEMENT_TYPE_THUNDER;
+                            if (t1 != nDDOGame::ELEMENT_TYPE_THUNDER) {
+                                sSound* t5 = sSound::getInstance();
+                                static_cast<sSoundExt*>(t5)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 226u, static_cast<MtObject*>(mpHuman));
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    } else {
+        nDDOGame::ELEMENT_TYPE t1 = mTmpEnchantType;
+        if (angle > -1.8849558f) {
+            if (-0.6283186f >= angle) {
+                mTmpEnchantType = nDDOGame::ELEMENT_TYPE_START_ELEMENT;
+                if (t1 != nDDOGame::ELEMENT_TYPE_START_ELEMENT) {
+                    sSound* t5 = sSound::getInstance();
+                    static_cast<sSoundExt*>(t5)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 226u, static_cast<MtObject*>(mpHuman));
+                }
+            } else {
+                if (angle > -0.6283186f) {
+                    if (0.6283186f >= angle) {
+                        mTmpEnchantType = nDDOGame::ELEMENT_TYPE_ICE;
+                        if (t1 != nDDOGame::ELEMENT_TYPE_ICE) {
+                            sSound* t5 = sSound::getInstance();
+                            static_cast<sSoundExt*>(t5)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 226u, static_cast<MtObject*>(mpHuman));
+                        }
+                    } else {
+                        if (angle > 0.6283186f) {
+                            if (1.8849558f >= angle) {
+                                mTmpEnchantType = nDDOGame::ELEMENT_TYPE_THUNDER;
+                                if (t1 != nDDOGame::ELEMENT_TYPE_THUNDER) {
+                                    sSound* t5 = sSound::getInstance();
+                                    static_cast<sSoundExt*>(t5)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 226u, static_cast<MtObject*>(mpHuman));
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    if (angle > 0.6283186f) {
+                        if (1.8849558f >= angle) {
+                            mTmpEnchantType = nDDOGame::ELEMENT_TYPE_THUNDER;
+                            if (t1 != nDDOGame::ELEMENT_TYPE_THUNDER) {
+                                sSound* t5 = sSound::getInstance();
+                                static_cast<sSoundExt*>(t5)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 226u, static_cast<MtObject*>(mpHuman));
+                            }
+                        }
+                    }
+                }
+            }
+        } else {
+            if (angle > -0.6283186f) {
+                if (0.6283186f >= angle) {
+                    mTmpEnchantType = nDDOGame::ELEMENT_TYPE_ICE;
+                    if (t1 != nDDOGame::ELEMENT_TYPE_ICE) {
+                        sSound* t5 = sSound::getInstance();
+                        static_cast<sSoundExt*>(t5)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 226u, static_cast<MtObject*>(mpHuman));
+                    }
+                } else {
+                    if (angle > 0.6283186f) {
+                        if (1.8849558f >= angle) {
+                            mTmpEnchantType = nDDOGame::ELEMENT_TYPE_THUNDER;
+                            if (t1 != nDDOGame::ELEMENT_TYPE_THUNDER) {
+                                sSound* t5 = sSound::getInstance();
+                                static_cast<sSoundExt*>(t5)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 226u, static_cast<MtObject*>(mpHuman));
+                            }
+                        }
+                    }
+                }
+            } else {
+                if (angle > 0.6283186f) {
+                    if (1.8849558f >= angle) {
+                        mTmpEnchantType = nDDOGame::ELEMENT_TYPE_THUNDER;
+                        if (t1 != nDDOGame::ELEMENT_TYPE_THUNDER) {
+                            sSound* t5 = sSound::getInstance();
+                            static_cast<sSoundExt*>(t5)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 226u, static_cast<MtObject*>(mpHuman));
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
-__attribute__((weak)) bool cpJob09::dispMedalHud(bool start_check) const {
-    DDON_STUB("cpJob09::dispMedalHud")
-    return {};
+bool cpJob09::dispMedalHud(bool start_check) const {
+    if (start_check) {
+        if ((mpHuman->getInputPtr()->mBtnInfo.trg.touch & 1ul) != 0) {
+            if (mpHuman->checkEnableMenuUIAct()) {
+                if (mpHuman->getActMgrPtr() != nullptr) {
+                    if (mpHuman->getActMgrPtr()->getActionNo() == 391) {
+                        return false;
+                    }
+                }
+                return true;
+            }
+        }
+    } else {
+        if (sInputManager::getInstance()->getInputMode() != 0) {
+            if (0.0f >= mMedalHudDispTimeForPad) {
+            } else {
+                if (mpHuman->checkEnableMenuUIAct()) {
+                    if (mpHuman->getActMgrPtr() != nullptr) {
+                        if (mpHuman->getActMgrPtr()->getActionNo() == 391) {
+                            return false;
+                        }
+                    }
+                    return true;
+                }
+            }
+        } else {
+            if ((mpHuman->getInputPtr()->mBtnInfo.on.subWeapon & 1ul) != 0) {
+                if (mpHuman->checkEnableMenuUIAct()) {
+                    if (mpHuman->getActMgrPtr() != nullptr) {
+                        if (mpHuman->getActMgrPtr()->getActionNo() == 391) {
+                            return false;
+                        }
+                    }
+                    return true;
+                }
+            }
+        }
+    }
+    return false;
 }
 
-__attribute__((weak)) bool cpJob09::getMedalEquipItemInfo(cpJob09::stMedalItemInfo& info, u32 medal_index) const {
-    DDON_STUB("cpJob09::getMedalEquipItemInfo")
-    return {};
+bool cpJob09::getMedalEquipItemInfo(cpJob09::stMedalItemInfo& info, u32 medal_index) const {
+    cGUIUtility::stJobItemEquipInfo job_item_equip_info;
+    if (!cGUIUtility::GetJobItemEquipInfo(job_item_equip_info, mpHuman, static_cast<nCharacterData::ARROW_EQUIP>(medal_index))) {
+        return false;
+    }
+    u32 joutai_icon_frame = 2;
+    for (u32 i = 0; i < job_item_equip_info.param->getItemParamNum(); i++) {
+        rItemList::rParam* pParam = job_item_equip_info.param->getItemParam(i);
+        if (pParam == nullptr) {
+            continue;
+        }
+        switch (static_cast<s32>(pParam->getKindType())) {
+        case 113: joutai_icon_frame = 1; break;
+        case 114: joutai_icon_frame = 3; break;
+        case 115: joutai_icon_frame = 4; break;
+        case 116: joutai_icon_frame = 8; break;
+        case 117: joutai_icon_frame = 9; break;
+        case 118: joutai_icon_frame = 10; break;
+        case 119: joutai_icon_frame = 11; break;
+        case 120: joutai_icon_frame = 12; break;
+        case 121: joutai_icon_frame = 5; break;
+        case 122: joutai_icon_frame = 6; break;
+        case 123: joutai_icon_frame = 7; break;
+        }
+        break;
+    }
+    info.param = job_item_equip_info.param;
+    info.num = job_item_equip_info.num;
+    info.disp_num = job_item_equip_info.dispNum;
+    info.joutai_icon_frame = joutai_icon_frame;
+    return true;
 }
 
-__attribute__((weak)) void cpJob09::requestAlchemyEffect(s32 IndexNo, s32 ElementNo) {
-    DDON_STUB("cpJob09::requestAlchemyEffect")
-    /* stub */
+void cpJob09::requestAlchemyEffect(s32 IndexNo, s32 ElementNo) {
+    if (mpEfcHandle != nullptr) {
+        static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mpEfcHandle, 1u);
+        mpEfcHandle = nullptr;
+    }
+    if (mpHuman != nullptr) {
+        sEffectExt::EfcParam param;
+        param.setParent(mpHuman, mConstJoint);
+        param.setPos(mAlchemyCoreOfset);
+        rEffectProvider* pEpv = mpHuman->mpEffectProvider->getResource(cpEffectProvider::EPV_TYPE_CATEGORY_COMMON);
+        if (pEpv != nullptr) {
+            mpEfcHandle = static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(pEpv, IndexNo, ElementNo, param, mpHuman);
+        }
+        mFinishTimer = -1.0f;
+        mFinishIndexNoOld = mFinishIndexNo;
+        mFinishElementNoOld = mFinishElementNo;
+        mAlchemyCoreOfsetOld = mAlchemyCoreOfset;
+        mConstJointOld = mConstJoint;
+        if (mAlchemyCoreStopSeOld >= 0) {
+            static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(
+                mpHuman->mpMotionSe->getRequest(3u), mAlchemyCoreStopSeOld, mpHuman, mpHuman, 2);
+            mAlchemyCoreStopSeOld = -1;
+        }
+        if (mAlchemyCoreLoopSe >= 0) {
+            static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(
+                mpHuman->mpMotionSe->getRequest(3u), mAlchemyCoreLoopSe, mpHuman, mpHuman, 2);
+        }
+        mAlchemyCoreStopSeOld = mAlchemyCoreStopSe;
+        mAlchemyCoreFinishSeOld = mAlchemyCoreFinishSe;
+    }
 }
 
-__attribute__((weak)) void cpJob09::requestAlchemyFinishEffect(s32 IndexNo, s32 ElementNo) {
-    DDON_STUB("cpJob09::requestAlchemyFinishEffect")
-    /* stub */
+void cpJob09::requestAlchemyFinishEffect(s32 IndexNo, s32 ElementNo) {
+    if (mpHuman != nullptr) {
+        sEffectExt::EfcParam param;
+        param.setParent(mpHuman, mConstJointOld);
+        param.setPos(mAlchemyCoreOfsetOld);
+        rEffectProvider* pEpv = mpHuman->mpEffectProvider->getResource(cpEffectProvider::EPV_TYPE_CATEGORY_COMMON);
+        if (pEpv != nullptr) {
+            static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(pEpv, IndexNo, ElementNo, param, mpHuman);
+        }
+        mFinishIndexNoOld = -1;
+        mFinishElementNoOld = -1;
+        if (mAlchemyCoreFinishSeOld >= 0) {
+            const MtMatrix& mat = mpHuman->mWmat;
+            MtVector3 pos(
+                mAlchemyCoreOfsetOld.x * mat.m[0].x + mAlchemyCoreOfsetOld.y * mat.m[1].x + mAlchemyCoreOfsetOld.z * mat.m[2].x,
+                mAlchemyCoreOfsetOld.x * mat.m[0].y + mAlchemyCoreOfsetOld.y * mat.m[1].y + mAlchemyCoreOfsetOld.z * mat.m[2].y,
+                mAlchemyCoreOfsetOld.x * mat.m[0].z + mAlchemyCoreOfsetOld.y * mat.m[1].z + mAlchemyCoreOfsetOld.z * mat.m[2].z);
+            pos += MtVector3(mpHuman->getWorldMatrix(mConstJointOld).m[3]);
+            static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(
+                mpHuman->mpMotionSe->getRequest(3u), mAlchemyCoreFinishSeOld, mpHuman, pos);
+            mAlchemyCoreFinishSeOld = -1;
+        }
+    }
 }
 
-__attribute__((weak)) void cpJob09::updateAlchemyCoreEfcHandle() {
-    DDON_STUB("cpJob09::updateAlchemyCoreEfcHandle")
-    /* stub */
+void cpJob09::updateAlchemyCoreEfcHandle() {
+    if (mpHuman == nullptr) {
+        return;
+    }
+    if (mpEfcHandle == nullptr) {
+        if (mpHuman->getSequenceCtrlPtr()->checkSequence(10, 2, MOT_BASE)) {
+            requestAlchemyEffect(mAlchemyCoreIndexNo, mAlchemyCoreElementNo);
+        }
+    } else {
+        bool do_finish = false;
+        bool call_finish = false;
+        u32 motion_no = mpHuman->getMotionNo(0);
+        if ((motion_no & 0x400) == 0 && (motion_no & 0x300) != 0x300) {
+            mFinishTimer = -1.0f;
+            do_finish = true;
+            call_finish = true;
+        } else {
+            if (mpHuman->getSequenceCtrlPtr()->checkSequence(11, 2, MOT_BASE)) {
+                u16 work = mpHuman->getSequenceWork(2, 11, MOT_BASE);
+                do_finish = true;
+                call_finish = work == 1;
+            } else if (!mpHuman->getSequenceCtrlPtr()->checkSequence(10, 2, MOT_BASE) && mFinishTimer <= 0.0f) {
+                mFinishTimer = 30.0f;
+            }
+            if (mFinishTimer > 0.0f) {
+                mFinishTimer -= mpHuman->getDeltaTime();
+                if (mFinishTimer <= 0.0f) {
+                    mFinishTimer = -1.0f;
+                    do_finish = true;
+                    call_finish = true;
+                }
+            }
+        }
+        if (do_finish) {
+            finishAlchemyCoreEffec(call_finish);
+        }
+    }
 }
 
 void cpJob09::setAlchemyCoreEffectData(s32 IndexNo, s32 ElementNo, u32 seq_no) {
@@ -700,8 +1703,7 @@ void cpJob09::resetEffectCtrlData() {
     mAlchemyCoreOfset = MtVector3::Zero;
 }
 
-__attribute__((weak)) void cpJob09::finishAlchemyCoreEffec(bool call_finish) {
-    // Approximate from the ELF
+void cpJob09::finishAlchemyCoreEffec(bool call_finish) {
     if (mpEfcHandle != nullptr) {
         static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mpEfcHandle, 1u);
         mpEfcHandle = nullptr;
@@ -728,9 +1730,18 @@ __attribute__((weak)) void cpJob09::finishAlchemyCoreEffec(bool call_finish) {
     }
 }
 
-__attribute__((weak)) void cpJob09::setAlchemyCoreSe(s32 index, s32 finish_index, s32 stop_index, bool old_set) {
-    DDON_STUB("cpJob09::setAlchemyCoreSe")
-    /* stub */
+void cpJob09::setAlchemyCoreSe(s32 index, s32 finish_index, s32 stop_index, bool old_set) {
+    mAlchemyCoreLoopSe = index;
+    mAlchemyCoreStopSe = stop_index;
+    mAlchemyCoreFinishSe = finish_index;
+    if (old_set) {
+        if (mAlchemyCoreStopSeOld >= 0) {
+            static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(mpHuman->mpMotionSe->getRequest(3), mAlchemyCoreStopSeOld, mpHuman, mpHuman, 2);
+            mAlchemyCoreStopSeOld = -1;
+        }
+        mAlchemyCoreStopSeOld = stop_index;
+        mAlchemyCoreFinishSeOld = finish_index;
+    }
 }
 
 void cpJob09::startGoldBody() {
@@ -751,9 +1762,24 @@ void cpJob09::endGoldBody() {
     static_cast<sSoundExt*>(t0)->requestSeEx(t1, 100u, static_cast<MtObject*>(mpHuman), static_cast<const uCoord*>(mpHuman), 2);
 }
 
-__attribute__((weak)) bool cpJob09::checkIsEndGoldBody(bool pad_check) {
-    DDON_STUB("cpJob09::checkIsEndGoldBody")
-    return {};
+bool cpJob09::checkIsEndGoldBody(bool pad_check) {
+    if (mpHuman != nullptr) {
+        if (mpHuman->isMaster()) {
+            if (pad_check) {
+                if (mpHuman->checkEnableMenuUIAct() && ((mpHuman->getInputPtr()->mBtnInfo.trg.jump & 1ul) != 0)) {
+                    return true;
+                }
+            }
+            if (mpHuman->getContextPlayerInfo() != nullptr) {
+                if (0.0f >= mpHuman->getContextPlayerInfo()->mBaseInfo.mStamina_pri) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    } else {
+        return true;
+    }
 }
 
 void cpJob09::callbackDamageAfter_apply(cHitInfoAfter* pHitInfo) {
@@ -769,9 +1795,23 @@ void cpJob09::callbackDamageAfter_apply(cHitInfoAfter* pHitInfo) {
     }
 }
 
-__attribute__((weak)) bool cpJob09::checkCndEnableGoldBody(bool no_check_seq) {
-    DDON_STUB("cpJob09::checkCndEnableGoldBody")
-    return {};
+bool cpJob09::checkCndEnableGoldBody(bool no_check_seq) {
+    if (mpHuman != nullptr && mpHuman->isCanCustomCancelAction()) {
+        if (mpHuman->getActMgrPtr()->getActionNo() != nHuman::ACT_JOB09_CUSTOM08_END && !mpHuman->isObjStatus(0x200)) {
+            nHuman::CUSTOM_SKILL_ENUM customSkillID = cHumanActId::getCustomSkillId(nHuman::ACT_JOB09_CUSTOM08, mpHuman->getJob());
+            nHuman::HM_SKILL_LV skillLv = mpHuman->getCustomSkillLv(customSkillID);
+            if (skillLv >= nHuman::HM_SKILL_LV_06) {
+                return true;
+            }
+            if (no_check_seq) {
+                return false;
+            }
+            if (!mpHuman->isObjStatus(0x1000008)) {
+                return true;
+            }
+        }
+    }
+    return false;
 }
 
 __attribute__((weak)) void cpJob09::callBackDamageGoldBody(cHitInfoAfter* pHitInfo) {
@@ -779,7 +1819,7 @@ __attribute__((weak)) void cpJob09::callBackDamageGoldBody(cHitInfoAfter* pHitIn
     /* stub */
 }
 
-__attribute__((weak)) void cpJob09::addShl(uShlBase* pShl, cpJob09::JOB09_SHL_TYPE type) {
+void cpJob09::addShl(uShlBase* pShl, cpJob09::JOB09_SHL_TYPE type) {
     if (pShl != nullptr && type != J09ST_UNDEFINED) {
         cJob09ShlInfo* pInfo = new(16) cJob09ShlInfo();
         if (pInfo != nullptr) {
@@ -791,7 +1831,6 @@ __attribute__((weak)) void cpJob09::addShl(uShlBase* pShl, cpJob09::JOB09_SHL_TY
 }
 
 void cpJob09::getJob09ShlArray(const cpJob09::JOB09_SHL_TYPE type, MtTypedArray<uShlBase>* pArray) {
-    // Approximate from the ELF
     if (pArray != nullptr) {
         if (mJob09ShlInfo.mLength != 0) {
             JOB09_SHL_TYPE v0_3 = type;
@@ -840,13 +1879,36 @@ __attribute__((weak)) void cpJob09::updateAlchemyEvaluationValue() {
     /* stub */
 }
 
-__attribute__((weak)) void cpJob09::updateAlchemyEvaluationSubWriteData(MtTypedArray<cpJob09::cAlchemyEvaluationData>& list, const uShlAlchemy& shl) {
-    DDON_STUB("cpJob09::updateAlchemyEvaluationSubWriteData")
-    /* stub */
+void cpJob09::updateAlchemyEvaluationSubWriteData(MtTypedArray<cpJob09::cAlchemyEvaluationData>& list, const uShlAlchemy& shl) {
+    uDDOModel* pStickModel = shl.mStickObjCtrl.mpStickModel;
+    if (pStickModel == nullptr || !pStickModel->isCharacter()) {
+        return;
+    }
+    const cShlParamAlchemy* pParam = shl.getShlParam();
+    if (pParam == nullptr) {
+        return;
+    }
+    f32 hate = pParam->mAlchemyEvaRate * shl.mAlchemyValue + pParam->mAlchemyEvaMin;
+    u32 length = list.length();
+    uCharacter* pStickChar = static_cast<uCharacter*>(pStickModel);
+    for (u32 i = 0; i < length; i++) {
+        cpJob09::cAlchemyEvaluationData* pData = static_cast<cpJob09::cAlchemyEvaluationData*>(list.MtArray::operator[](i));
+        if (pData != nullptr && pData->mpTarget == pStickChar) {
+            pData->mEvaluation += hate;
+            pData->mShlCount += 1.0f;
+            return;
+        }
+    }
+    cpJob09::cAlchemyEvaluationData* pNewData = new (16) cpJob09::cAlchemyEvaluationData();
+    if (pNewData != nullptr) {
+        pNewData->mpTarget = pStickChar;
+        pNewData->mEvaluation = hate;
+        pNewData->mShlCount = 1.0f;
+        mArrAlchemyEvaluationData.add(pNewData);
+    }
 }
 
 void cpJob09::requestStateBurst(uShlAlchemy* pShl, const MtVector3& hit_pos) {
-    // Approximate from the ELF
     f32 v0_3 = pShl->getAlchemyValue();
     if (mBurstShlAlchemyValue > v0_3) {
     } else {
@@ -884,13 +1946,13 @@ void cpJob09::requestStateBurst(uShlAlchemy* pShl, const MtVector3& hit_pos) {
 }
 
 bool cpJob09::isExistShlBurst() {
-    // Approximate from the ELF
     u32 v0_4 = mShlArray.mLength;
     if (v0_4 != 0) {
         MtObject* * v0_2 = mShlArray.mpArray;
         for (unsigned int i0_3 = 0;;) {
-            if (v0_2[i0_3] != nullptr) {
-                if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(v0_2[i0_3]) + 10956)) != 0) {
+            uShlAlchemy* pTmp = static_cast<uShlAlchemy*>(v0_2[i0_3]);
+            if (pTmp != nullptr) {
+                if (pTmp->mStateBurst) {
                     return true;
                 }
             }
@@ -905,8 +1967,9 @@ bool cpJob09::isExistShlBurst() {
     if (v3_1 != 0) {
         MtObject* * v3_2 = mCS03ShlArray.mpArray;
         for (unsigned int i3_3 = 0;;) {
-            if (v3_2[i3_3] != nullptr) {
-                if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(v3_2[i3_3]) + 10956)) != 0) {
+            uShlAlchemy* pTmp = static_cast<uShlAlchemy*>(v3_2[i3_3]);
+            if (pTmp != nullptr) {
+                if (pTmp->mStateBurst) {
                     return true;
                 }
             }
@@ -921,40 +1984,101 @@ bool cpJob09::isExistShlBurst() {
 }
 
 void cpJob09::clearBurstShl() {
-    // Approximate from the ELF
-    u32 v0_0 = mShlArray.mLength;
-    if (v0_0 != 0) {
-        MtObject* * v0_1 = mShlArray.mpArray;
-        for (unsigned int i0_2 = 0;;) {
-            if (v0_1[i0_2] != nullptr) {
-                *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(v0_1[i0_2]) + 10956) = 0;
-            }
-            if ((i0_2 + 1u) < v0_0) {
-                i0_2 = i0_2 + 1u;
-            } else {
-                break;
-            }
+    for (u32 i = 0; i < mShlArray.length(); i++) {
+        uShlAlchemy* pTmp = mShlArray.at(i);
+        if (pTmp != nullptr) {
+            pTmp->setStateBurst(false);
         }
     }
-    u32 v3_0 = mCS03ShlArray.mLength;
-    if (v3_0 != 0) {
-        MtObject* * v3_1 = mCS03ShlArray.mpArray;
-        for (unsigned int i3_2 = 0;;) {
-            if (v3_1[i3_2] != nullptr) {
-                *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(v3_1[i3_2]) + 10956) = 0;
-            }
-            if ((i3_2 + 1u) < v3_0) {
-                i3_2 = i3_2 + 1u;
-            } else {
-                break;
-            }
+    for (u32 i = 0; i < mCS03ShlArray.length(); i++) {
+        uShlAlchemy* pTmp = mCS03ShlArray.at(i);
+        if (pTmp != nullptr) {
+            pTmp->setStateBurst(false);
         }
     }
 }
 
-__attribute__((weak)) void cpJob09::requestStickInEffect(bool is_climb) {
-    DDON_STUB("cpJob09::requestStickInEffect")
-    /* stub */
+void cpJob09::requestStickInEffect(bool is_climb) {
+    uShlAlchemy* pShl = nullptr;
+    for (u32 i = 0; i < mShlArray.length(); i++) {
+        uShlAlchemy* pTmp = mShlArray.at(i);
+        if (pTmp != nullptr) {
+            if (pTmp->getStateBurst()) {
+                pShl = pTmp;
+            }
+        }
+    }
+    for (u32 i = 0; i < mCS03ShlArray.length(); i++) {
+        uShlAlchemy* pTmp = mCS03ShlArray.at(i);
+        if (pTmp != nullptr) {
+            if (pTmp->getStateBurst()) {
+                pShl = pTmp;
+            }
+        }
+    }
+    if (pShl == nullptr) {
+        return;
+    }
+    uDDOModel* pModel = pShl->mStickObjCtrl.mpStickModel;
+    if (pModel == nullptr) {
+        return;
+    }
+    if (mpEfcHandleCS09 != nullptr) {
+        static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mpEfcHandleCS09, 1u);
+        mpEfcHandleCS09 = nullptr;
+    }
+    s32 joint = pShl->mStickObjCtrl.mJoint0;
+    if (pModel->isEnemy()) {
+        uEnemy* pEnemy = static_cast<uEnemy*>(pModel);
+        nEnemy::ENEMY_BODY_SIZE size = pEnemy->getBodySize();
+        if (size == nEnemy::SIZE_SMALL) {
+            joint = -1;
+        }
+    }
+    sEffectExt::EfcParam param;
+    u32 index_no = 0;
+    u32 ele_no = 2;
+    u32 ele_no_param = is_climb ? 1 : 0;
+    rEffectProvider* pEpv = mpHuman->mpEffectProvider->getResource(
+        static_cast<cpEffectProvider::EPV_TYPE>(mpHuman->getCustomEffectEpvIndex(nHuman::CUSTOM_SKILL_ID_09)));
+    if (pEpv == nullptr) {
+        return;
+    }
+    rEffectProvider::INFO_EFFECT* pEfcInfo = pEpv->getEffectInfo();
+    rEffectProvider::EffectIndex* pEfcIndex = pEfcInfo->getEffectIndex(index_no);
+    if (pEfcIndex == nullptr) {
+        return;
+    }
+    u32 elementNo = ele_no_param;
+    if (elementNo < pEfcIndex->getEffectElementNum()) {
+        rEffectProvider::EffectElement* pEfcElement = pEfcIndex->getEffectElement(elementNo);
+        if (pEfcElement != nullptr) {
+            rEffectProvider::EffectParam* pEfcParam = pEfcElement->getEffectParam();
+            param.setParent(pModel, joint);
+            s32 jnt = nHuman::JOINT_LEFT_CONST;
+            MtVector3 offset = pEfcParam->getPosition();
+            MtVector3 offang = pEfcParam->getDirection() * 0.0174532942f;
+            MtMatrix mat = mpHuman->getWorldMatrix(jnt);
+            MtVector3 tmp = offset.transformNormal(mat);
+            param.setLocalPos(pModel, joint, mat.pos() + tmp);
+            MtVector3 off_set = param.mPosition;
+            off_set.x *= nDDOMath::Sq(1.0f / pModel->mScale.x);
+            off_set.y *= nDDOMath::Sq(1.0f / pModel->mScale.x);
+            off_set.z *= nDDOMath::Sq(1.0f / pModel->mScale.x);
+            param.setPos(off_set);
+            MtMatrix offset_mat;
+            offset_mat.setRotateZXY(offang);
+            mat = offset_mat * mat;
+            MtMatrix final_mat;
+            final_mat = mat * pModel->getWorldMatrix(joint).inverseFast();
+            MtVector3 vec = final_mat.eulerAngleZXY();
+            vec.x *= 57.2957764f;
+            vec.y *= 57.2957764f;
+            vec.z *= 57.2957764f;
+            param.setAngle(vec);
+            mpEfcHandleCS09 = static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(pEpv, index_no, ele_no, param, mpHuman);
+        }
+    }
 }
 
 __attribute__((weak)) void cpJob09::finishStickInEffect(bool set_finish_effect, bool is_climb) {
@@ -963,15 +2087,15 @@ __attribute__((weak)) void cpJob09::finishStickInEffect(bool set_finish_effect, 
 }
 
 uShlAlchemy* cpJob09::getBurstShl() const {
-    // Approximate from the ELF
     u32 v0_1 = mShlArray.mLength;
     MtObject* v5_0;
     if (v0_1 != 0) {
         MtObject* * v0_2 = mShlArray.mpArray;
         for (unsigned int i0_3 = 0;;) {
-            if (v0_2[i0_3] != nullptr) {
-                if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(v0_2[i0_3]) + 10956)) != 0) {
-                    v5_0 = v0_2[i0_3];
+            uShlAlchemy* pTmp = static_cast<uShlAlchemy*>(v0_2[i0_3]);
+            if (pTmp != nullptr) {
+                if (pTmp->mStateBurst) {
+                    v5_0 = pTmp;
                     return static_cast<uShlAlchemy*>(v5_0);
                 }
             }
@@ -988,9 +2112,10 @@ uShlAlchemy* cpJob09::getBurstShl() const {
     } else {
         MtObject* * v3_1 = mCS03ShlArray.mpArray;
         for (unsigned int i3_2 = 0;;) {
-            if (v3_1[i3_2] != nullptr) {
-                if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(v3_1[i3_2]) + 10956)) != 0) {
-                    v5_0 = v3_1[i3_2];
+            uShlAlchemy* pTmp = static_cast<uShlAlchemy*>(v3_1[i3_2]);
+            if (pTmp != nullptr) {
+                if (pTmp->mStateBurst) {
+                    v5_0 = pTmp;
                     break;
                 }
             }
@@ -1005,19 +2130,77 @@ uShlAlchemy* cpJob09::getBurstShl() const {
     return static_cast<uShlAlchemy*>(v5_0);
 }
 
-__attribute__((weak)) uShlAlchemy* cpJob09::getPawnTargetBurstShl(const cGeneralPoint* pTarget) const {
-    DDON_STUB("cpJob09::getPawnTargetBurstShl")
-    return nullptr;
+uShlAlchemy* cpJob09::getPawnTargetBurstShl(const cGeneralPoint* pTarget) const {
+    if (pTarget == nullptr) {
+        return nullptr;
+    }
+    const uBaseModel* pModel = pTarget->getDDOModelOwner();
+    if (pModel == nullptr) {
+        return nullptr;
+    }
+    return getPawnTargetBurstShl(pModel);
 }
 
-__attribute__((weak)) uShlAlchemy* cpJob09::getPawnTargetBurstShl(const uBaseModel* pTarget) const {
-    DDON_STUB("cpJob09::getPawnTargetBurstShl")
-    return nullptr;
+uShlAlchemy* cpJob09::getPawnTargetBurstShl(const uBaseModel* pTarget) const {
+    MtObject* v5_0;
+    if (pTarget == nullptr) {
+        v5_0 = nullptr;
+    } else {
+        u32 v0_3 = mShlArray.mLength;
+        if (v0_3 != 0) {
+            MtObject* * v0_2 = mShlArray.mpArray;
+            for (unsigned int i0_1 = 0;;) {
+                uShlAlchemy* pTmp = static_cast<uShlAlchemy*>(v0_2[i0_1]);
+                if (pTmp != nullptr) {
+                    if (pTmp->mAlchemyValue >= 1001.0f) {
+                        if (pTarget == pTmp->mStickObjCtrl.mpStickModel) {
+                            v5_0 = pTmp;
+                            return static_cast<uShlAlchemy*>(v5_0);
+                        }
+                    }
+                }
+                if ((i0_1 + 1u) < v0_3) {
+                    i0_1 = i0_1 + 1u;
+                } else {
+                    break;
+                }
+            }
+        }
+        u32 v3_0 = mCS03ShlArray.mLength;
+        if (v3_0 == 0) {
+            v5_0 = nullptr;
+        } else {
+            MtObject* * v3_1 = mCS03ShlArray.mpArray;
+            for (unsigned int i3_2 = 0;;) {
+                uShlAlchemy* pTmp = static_cast<uShlAlchemy*>(v3_1[i3_2]);
+                if (pTmp != nullptr) {
+                    if (pTmp->mAlchemyValue >= 1001.0f) {
+                        if (pTarget == pTmp->mStickObjCtrl.mpStickModel) {
+                            v5_0 = pTmp;
+                            break;
+                        }
+                    }
+                }
+                if ((i3_2 + 1u) < v3_0) {
+                    i3_2 = i3_2 + 1u;
+                } else {
+                    v5_0 = nullptr;
+                    break;
+                }
+            }
+        }
+    }
+    return static_cast<uShlAlchemy*>(v5_0);
 }
 
-__attribute__((weak)) void cpJob09::requestStickInEffectSe(u32 se_no) {
-    DDON_STUB("cpJob09::requestStickInEffectSe")
-    /* stub */
+void cpJob09::requestStickInEffectSe(u32 se_no) {
+    if (mpEfcHandleCS09 != nullptr) {
+        MtTypedArray<uEffectExt> effectArray;
+        static_cast<sEffectExt*>(sEffect::getInstance())->getEffect(mpEfcHandleCS09, &effectArray);
+        if (effectArray.length() != 0u && effectArray[0u] != nullptr) {
+            static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(mpHuman->mpMotionSe->getRequest(2u), se_no, mpHuman, effectArray[0u], -1);
+        }
+    }
 }
 
 __attribute__((weak)) void cpJob09::makeDamageAttackInfoCS13(cHitInfoAfter* pHitInfo) {
@@ -1035,9 +2218,12 @@ bool cpJob09::canGraze(cHitInfoAfter* pHitInfo) const {
     return false;
 }
 
-__attribute__((weak)) void cpJob09::updateGraze() {
-    DDON_STUB("cpJob09::updateGraze")
-    /* stub */
+void cpJob09::updateGraze() {
+    updateGrazeEntry();
+    updateGrazeTimer();
+    if (isGraze()) {
+        mpHuman->requestOutline(31);
+    }
 }
 
 void cpJob09::startGraze() {
@@ -1080,13 +2266,40 @@ void cpJob09::startGraze() {
     mIsGrazeEntry = false;
 }
 
-__attribute__((weak)) void cpJob09::callBackDamageGraze(cHitInfoAfter* pHitInfo) {
-    DDON_STUB("cpJob09::callBackDamageGraze")
-    /* stub */
+void cpJob09::callBackDamageGraze(cHitInfoAfter* pHitInfo) {
+    if (!canGraze(pHitInfo)) {
+        return;
+    }
+    if (isGrazeEntry()) {
+        startGraze();
+        alignas(cpShlShotCtrl::cShlShotReqInfo) unsigned char t1[sizeof(cpShlShotCtrl::cShlShotReqInfo)];
+        // workaround
+        cpShlShotCtrl::cShlShotReqInfo& info = *new (t1) cpShlShotCtrl::cShlShotReqInfo;
+            info.mShotGroup = 17;
+        info.mShotIndex = 0;
+        info.mPos = mpHuman->getWorldPos();
+        mpHuman->getShlShotCtrlPtr()->requestShotShell(info, true);
+    
+        rEffectProvider* pEpv = mpHuman->mpEffectProvider->getResource(cpEffectProvider::EPV_TYPE_CATEGORY_COMMON);
+        sEffectExt::EfcParam param;
+        rEffectProvider::EffectParam* pProParam = pEpv->getEffectInfo()->getEffectParam(5, 7);
+        if (pProParam != nullptr) {
+            param.setParent(mpHuman, pProParam->getJointNo());
+        }
+        static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(pEpv, 5, 7, param, mpHuman);
+        static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 111u, mpHuman, mpHuman, -1);
+        static_cast<sCameraExt*>(sCamera::getInstance())->setQuakePos(77u, 6ul, pHitInfo->mLocalInfo.getHitPos());
+    } else {
+        rEffectProvider* pEpv = mpHuman->mpEffectProvider->getResource(cpEffectProvider::EPV_TYPE_CATEGORY_COMMON);
+        sEffectExt::EfcParam param;
+        param.setPos(pHitInfo->mLocalInfo.getHitPos());
+        static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(pEpv, 5, 8, param, mpHuman);
+        static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(
+            mpHuman->mpMotionSe->getRequest(3u), 112u, mpHuman, pHitInfo->mLocalInfo.getHitPos());
+    }
 }
 
 nHuman::HM_SKILL_LV cpJob09::getFrightBoardLevel() const {
-    // Approximate from the ELF
     if (mpHuman != nullptr) {
         unsigned long t0 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpHuman) + 13376);
         if (t0 != 0) {
@@ -1102,7 +2315,6 @@ nHuman::HM_SKILL_LV cpJob09::getFrightBoardLevel() const {
 }
 
 bool cpJob09::checkCndEnableDelayCombo() const {
-    // Approximate from the ELF
     if (mpHuman != nullptr) {
         nHuman::GROW_NORMAL_SKILL_ENUM skillID = cHumanActId::getNormalSkillId(8215u, nHuman::JOB_ID_09);
         unsigned long t0 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpHuman) + 13376);
@@ -1358,7 +2570,6 @@ bool cpJob09::checkCndEnableSecondJump() const {
 }
 
 bool cpJob09::checkCndEnableAirCS06() const {
-    // Approximate from the ELF
     if (mpHuman != nullptr) {
         if (mCountAirCS06 != 0) {
             return false;
@@ -1390,7 +2601,6 @@ bool cpJob09::checkCndEnableAirCS06() const {
 }
 
 bool cpJob09::checkCndEnableAirCS10() const {
-    // Approximate from the ELF
     if (mpHuman != nullptr) {
         if (mCountCS10 != 0) {
             return false;
@@ -1422,7 +2632,6 @@ bool cpJob09::checkCndEnableAirCS10() const {
 }
 
 void cpJob09::callbackAttackSubShellCommon(cHitInfo* pHitInfo) {
-    // Approximate from the ELF
     addAlchemyValue(pHitInfo);
     storeCS03Target(pHitInfo);
     uHuman* t0 = mpHuman;
@@ -1432,7 +2641,7 @@ void cpJob09::callbackAttackSubShellCommon(cHitInfo* pHitInfo) {
     if (!t0->isMaster()) {
         return;
     }
-    if ((t0->uDDOModel::mUnitId & 8u) == 0) {
+    if (!t0->uDDOModel::mIsPlayer) {
         return;
     }
     if (mpHuman == nullptr) {
@@ -1446,18 +2655,30 @@ void cpJob09::callbackAttackSubShellCommon(cHitInfo* pHitInfo) {
     }
 }
 
-__attribute__((weak)) cEfcHandle* cpJob09::requestAreaEffect(u32 time, uDDOModel* pRequestUnit) {
-    DDON_STUB("cpJob09::requestAreaEffect")
-    return nullptr;
+cEfcHandle* cpJob09::requestAreaEffect(u32 time, uDDOModel* pRequestUnit) {
+    cEfcHandle* pEfcHandle = nullptr;
+    if (mpHuman != nullptr) {
+        sEffectExt::EfcParam param;
+        param.setPos(pRequestUnit->getWorldPos());
+        rEffectProvider* pEpv = mpHuman->mpEffectProvider->getResource(static_cast<cpEffectProvider::EPV_TYPE>(1));
+        if (pEpv != nullptr) {
+            pEfcHandle = static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(pEpv, 8, 0, param, pRequestUnit);
+            static_cast<sEffectExt*>(sEffect::getInstance())->epvSetTimer(pEfcHandle, time);
+        }
+    }
+    return pEfcHandle;
 }
 
-__attribute__((weak)) void cpJob09::callbackCSChange() {
-    DDON_STUB("cpJob09::callbackCSChange")
-    /* stub */
+void cpJob09::callbackCSChange() {
+    for (u32 i = 0; i < mCS03ShlArray.length(); i++) {
+        uShlAlchemyCS03* pTmp = static_cast<uShlAlchemyCS03*>(mCS03ShlArray.getBuffer()[i]);
+        if (pTmp != nullptr) {
+            changeCs03ToNml(*pTmp);
+        }
+    }
 }
 
 void cpJob09::callbackWarpInStage() {
-    // Approximate from the ELF
     u32 count1 = mShlArray.mLength;
     u32 count2 = mCS03ShlArray.mLength;
     if (count1 != 0) {
@@ -1529,9 +2750,22 @@ __attribute__((weak)) uShlAlchemy* cpJob09::searchNearAlchemyShlExCore(u32 uid, 
     return nullptr;
 }
 
-__attribute__((weak)) f32 cpJob09::getSearchDistanceSq(const MtVector3& base_pos, const MtVector3& pos1, const MtVector3& pos2, const bool usePos2) {
-    DDON_STUB("cpJob09::getSearchDistanceSq")
-    return {};
+f32 cpJob09::getSearchDistanceSq(const MtVector3& base_pos, const MtVector3& pos1, const MtVector3& pos2, const bool usePos2) {
+    if (!usePos2) {
+        return (base_pos - pos1).lengthSq();
+    }
+    MtVector3 HitCenterPos;
+    MtVector3 n = (pos1 - pos2).normalizeFast();
+    MtVector3 Dir = base_pos - pos1;
+    f32 ip = n.innerProduct(Dir);
+    if (ip >= 0.0f && (pos2 - pos1).length() > ip) {
+        HitCenterPos = pos1 + n * ip;
+    } else if (ip < 0.0f) {
+        HitCenterPos = pos1;
+    } else {
+        HitCenterPos = pos2;
+    }
+    return (base_pos - HitCenterPos).lengthSq();
 }
 
 __attribute__((weak)) void cpJob09::entryExplosionShl() {
@@ -1557,10 +2791,6 @@ bool cpJob09::checkShlAlchemyValue(u32 value) const {
     return false;
 }
 
-inline cpJob09::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpJob09::MyDTI cpJob09::DTI("cpJob09", &::cpJobBase::DTI, 544ul, 0u, 0u);
-
 MtObject* cpJob09::MyDTI::newInstance() const {
     return new (16u) cpJob09;
 }
@@ -1568,10 +2798,6 @@ MtObject* cpJob09::MyDTI::newInstance() const {
 const MtDTI& cpJob09::cAlchemyEvaluationData::getDTI() const {
     return cpJob09::cAlchemyEvaluationData::DTI;
 }
-
-inline cpJob09::cAlchemyEvaluationData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpJob09::cAlchemyEvaluationData::MyDTI cpJob09::cAlchemyEvaluationData::DTI("cpJob09::cAlchemyEvaluationData", &::MtObject::DTI, 24ul, 0u, 0u);
 
 MtObject* cpJob09::cAlchemyEvaluationData::MyDTI::newInstance() const {
     return new (16u) cpJob09::cAlchemyEvaluationData;
@@ -1581,13 +2807,21 @@ const MtDTI& cpJob09::cJob09ShlInfo::getDTI() const {
     return cpJob09::cJob09ShlInfo::DTI;
 }
 
+MtObject* cpJob09::cJob09ShlInfo::MyDTI::newInstance() const {
+    return new (16u) cpJob09::cJob09ShlInfo;
+}
+
+inline cpJob09::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpJob09::MyDTI cpJob09::DTI("cpJob09", &::cpJobBase::DTI, 544ul, 0u, 0u);
+
 inline cpJob09::cJob09ShlInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cpJob09::cJob09ShlInfo::MyDTI cpJob09::cJob09ShlInfo::DTI("cpJob09::cJob09ShlInfo", &::MtObject::DTI, 24ul, 0u, 0u);
 
-MtObject* cpJob09::cJob09ShlInfo::MyDTI::newInstance() const {
-    return new (16u) cpJob09::cJob09ShlInfo;
-}
+inline cpJob09::cAlchemyEvaluationData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpJob09::cAlchemyEvaluationData::MyDTI cpJob09::cAlchemyEvaluationData::DTI("cpJob09::cAlchemyEvaluationData", &::MtObject::DTI, 24ul, 0u, 0u);
 
 template MtTypedArray<cpJob09::cAlchemyEvaluationData>::~MtTypedArray();
 

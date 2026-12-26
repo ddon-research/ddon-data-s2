@@ -14,6 +14,7 @@
 // Forward declarations
 namespace MtNet { namespace Utility { namespace PS4 { class BlockList; } } }
 namespace MtNet { namespace Utility { namespace PS4 { class ReqCtx; } } }
+class MtNetCore;
 class MtNetFriendList;
 struct MtNetIpAddress;
 struct MtNetPhysicalAddress;
@@ -50,6 +51,7 @@ namespace MtNet {
     namespace PS4Psn {
         class Context : public ::MtNetContext
         {
+            friend class ::MtNetCore;
         public:
             virtual ~Context();
             virtual void createProperty(MtPropertyList& s);  // vtable slot 4

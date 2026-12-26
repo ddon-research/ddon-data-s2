@@ -229,6 +229,20 @@ inline bool sBakingJointOrder::isBakingJoint() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+#include <sce_atomic.h>
+inline bool BakedQueue::isLock() {
+    return this->mLock == LOCK_FLAG::LOCK;
+}
+
+inline bool BakedQueue::lock() {
+    return sceAtomicCompareAndSwap32(&this->mLock, LOCK_FLAG::UNLOCK, LOCK_FLAG::LOCK) == LOCK_FLAG::UNLOCK;
+}
+
+inline sBakingJointOrder::BakeJointThread::BakeJointThread(sBakingJointOrder* p) : MtThread(65536, nullptr, nullptr) {
+    // unproven
+    this->mpBJSystem = p;
+}
+
 inline MtAllocator* sBakingJointOrder::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::sBakingJointOrder::DTI);
 }

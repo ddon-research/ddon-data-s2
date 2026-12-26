@@ -2,6 +2,7 @@
 #include <new>
 #include <sce_atomic.h>
 #include <string.h>
+#include <system_error>
 #include "uGUIBazaarItemSearch.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCharSet.h"
@@ -20,6 +21,9 @@
 #include "cGUIUtility.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -46,8 +50,51 @@ void* uGUIBazaarItemSearch::operator new(size_t sz, u32 align) {
     return uGUIBazaarItemSearch::getAllocator()->memAlloc(sz, align, uGUIBazaarItemSearch::DTI.getID());
 }
 
-__attribute__((noinline)) uGUIBazaarItemSearch::~uGUIBazaarItemSearch() {
-    // Approximate from the ELF
+uGUIBazaarItemSearch::uGUIBazaarItemSearch() : uGUIBase(5u, false) {
+    orBaseF(BASEF_WINDOW | BASEF_USE_ITEM_INFO);
+    mpObjMsgSearchNumTxt = nullptr;
+    mpObjMsgSearchNum = nullptr;
+    mpObjMsgSearchAnnounce = nullptr;
+    mpObjMsgNumTxt = nullptr;
+    mpObjMsgSubHeader01 = nullptr;
+    mpObjMsgSubHeader00 = nullptr;
+    mpObjMsgSearchHeader01 = nullptr;
+    mpObjMsgSearchHeader00 = nullptr;
+    mpObjMsgTitleSub = nullptr;
+    mpObjMsgTitle = nullptr;
+    mpGMDRes = nullptr;
+    mpGUIRes = nullptr;
+    mpItemDetail = nullptr;
+    setArcTag(rArchiveListArray::convTagId("uGUIBazaar"), 0u, false);
+    mpItemListResultMsg = nullptr;
+    mBigPullDownSelOld = 0;
+    mStay = false;
+    mIsBegin = false;
+    mFocus = false;
+    mpHnumboxCtrl = nullptr;
+    mpPageCtrl = nullptr;
+    mpItemListCtrl = nullptr;
+    mpMenuCtrl = nullptr;
+    mpCategoryCtrl = nullptr;
+    mListTopOld = 0;
+    mFreewordNum = 0u;
+    for (u32 i = 0; i < 16; i++) {
+        mKeyword[i].key = nullptr;
+        mKeyword[i].bNot = false;
+        mKeyword[i].bOr = false;
+    }
+    mIsCancel = false;
+    mIsDecide = false;
+    for (u32 i = 0; i < BIS_BIT_MAX; i++) {
+        memset(&mTblGuide[i], 0, sizeof(mTblGuide[i]));
+    }
+    mPointerOfs = MtVector2(0.0f, 0.0f);
+    mIsSearchOver = false;
+    mMainCategoryIdx = 0u;
+    mSubCategoryIdx = 0u;
+}
+
+uGUIBazaarItemSearch::~uGUIBazaarItemSearch() {
     if (mpGUIRes != nullptr) {
         mpGUIRes->release();
         mpGUIRes = nullptr;
@@ -128,7 +175,6 @@ void uGUIBazaarItemSearch::begin() {
 }
 
 void uGUIBazaarItemSearch::hide() {
-    // Approximate from the ELF
     mFocus = false;
     mpItemListCtrl->setFocus(false);
     mpPageCtrl->setFocus(false);
@@ -207,7 +253,6 @@ void uGUIBazaarItemSearch::setDetailPos(MtVector3& pos) {
 }
 
 void uGUIBazaarItemSearch::setKeyword(MtString& keyword) {
-    // Approximate from the ELF
     mFreeword = keyword;
 }
 
@@ -215,9 +260,30 @@ MT_CTSTR uGUIBazaarItemSearch::getKeyword() {
     return mFreeword.ptr();
 }
 
-__attribute__((weak)) void uGUIBazaarItemSearch::setFreeword(MtString& str) {
-    DDON_STUB("uGUIBazaarItemSearch::setFreeword")
-    /* stub */
+void uGUIBazaarItemSearch::setFreeword(MtString& str) {
+    mFreeword = str;
+    strncpy(mFreewordStr, str, 15);
+    mFreewordStr[15] = 0;
+    MT_STR pSrc = mFreewordStr;
+    mFreewordNum = 0;
+    while (*pSrc != 0) {
+        KEYWORD* pFilter = &mKeyword[mFreewordNum];
+        pFilter->bOr = false;
+        pFilter->bNot = false;
+        pFilter->key = pSrc;
+        while (*pSrc != 0) {
+            if (*pSrc == ' ') {
+                *pSrc = 0;
+                pSrc++;
+                break;
+            }
+            pSrc++;
+        }
+        if (*pFilter->key != 0) {
+            MtReplaceFunc::detail::_strupr(const_cast<MT_STR>(pFilter->key));
+            mFreewordNum++;
+        }
+    }
 }
 
 bool uGUIBazaarItemSearch::sortByID(const uGUIBazaarItemSearch::cSearchItemData* src, const uGUIBazaarItemSearch::cSearchItemData* dst, u32 param) {
@@ -237,9 +303,35 @@ bool uGUIBazaarItemSearch::sortByID(const uGUIBazaarItemSearch::cSearchItemData*
     }
 }
 
-__attribute__((weak)) void uGUIBazaarItemSearch::moveInput() {
-    DDON_STUB("uGUIBazaarItemSearch::moveInput")
-    /* stub */
+void uGUIBazaarItemSearch::moveInput() {
+    if (!isDraw() || mStay) {
+        return;
+    }
+    const bool is_busy_numbox = mNumBoxBtn.getMode() == uGUIBase::cReferenceUINumBox::MODE_EDIT;
+    const bool is_busy_textbox = mTextBox.isWakeupKeyboard();
+    mNumBoxBtn.moveInput();
+    mTextBox.execute();
+    if (mpCategoryCtrl != nullptr && mpCategoryCtrl->getFocus()) {
+        mpCategoryCtrl->execute();
+    }
+    if (mpMenuCtrl != nullptr && mpMenuCtrl->getFocus()) {
+        mpMenuCtrl->execute();
+    }
+    if (mpItemListCtrl != nullptr && mpItemListCtrl->getFocus()) {
+        mpItemListCtrl->execute();
+    }
+    if (mpPageCtrl != nullptr && mpPageCtrl->getFocus()) {
+        mNumPageBtn.execute();
+        mpPageCtrl->execute();
+    }
+    if (mpHnumboxCtrl != nullptr && mpHnumboxCtrl->getFocus()) {
+        mpHnumboxCtrl->execute();
+    }
+    mCateBigPullDown.execute();
+    mCateSmallPullDown.execute();
+    if (!is_busy_numbox && !is_busy_textbox) {
+        mCloseButton.execute();
+    }
 }
 
 void uGUIBazaarItemSearch::moveEvent() {
@@ -679,7 +771,7 @@ void uGUIBazaarItemSearch::moveEvent() {
     }
 }
 
-__attribute__((weak)) void uGUIBazaarItemSearch::adjustScale() {
+void uGUIBazaarItemSearch::adjustScale() {
     const f32 fScaleRate = getScaleForDefaultResolution(1.0f);
     cGUIInstNull* t0 = mpInstNullBase;
     if (t0 != nullptr) {
@@ -693,9 +785,15 @@ __attribute__((weak)) void uGUIBazaarItemSearch::adjustScale() {
     mItemSelCursor.setPointerPosOfs(pointerOfs);
 }
 
-__attribute__((weak)) void uGUIBazaarItemSearch::updateInit() {
-    DDON_STUB("uGUIBazaarItemSearch::updateInit")
-    /* stub */
+void uGUIBazaarItemSearch::updateInit() {
+    if (mIsBegin) {
+        setPlayingFlow(getFlow(6), true);
+        play(0.0f);
+        initialize();
+        setVisible(true);
+        setDraw(true);
+        mpCurrentFunc = static_cast<void (uGUIBase::*)()>(&uGUIBazaarItemSearch::updateMove);
+    }
 }
 
 __attribute__((weak)) void uGUIBazaarItemSearch::updateMove() {
@@ -713,9 +811,81 @@ __attribute__((weak)) void uGUIBazaarItemSearch::updateSearch() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIBazaarItemSearch::retSearchToMove() {
-    DDON_STUB("uGUIBazaarItemSearch::retSearchToMove")
-    /* stub */
+void uGUIBazaarItemSearch::retSearchToMove() {
+    referenceFocusAllOff();
+    mpMenuCtrl->setFocus(true);
+    if (mpMenuCtrl != nullptr) {
+        mpMenuCtrl->clrCtrlF(8);
+    }
+    switch (mpMenuCtrl->getCurrentTag()) {
+        case 0:
+            if (mpCategoryCtrl->getCurrentTag() == 0) {
+                mCateBigPullDown.setFocus(true);
+            } else {
+                mCateSmallPullDown.setFocus(true);
+            }
+            mpCategoryCtrl->setFocus(true);
+            if (mpCategoryCtrl != nullptr) {
+                mpCategoryCtrl->clrCtrlF(8);
+            }
+            mpHnumboxCtrl->setFocus(true);
+            if (mpHnumboxCtrl != nullptr) {
+                mpHnumboxCtrl->orCtrlF(8);
+            }
+            break;
+        case 1:
+            mNumBoxBtn.setFocus(true);
+            mpCategoryCtrl->setFocus(true);
+            if (mpCategoryCtrl != nullptr) {
+                mpCategoryCtrl->orCtrlF(8);
+            }
+            mpHnumboxCtrl->setFocus(true);
+            if (mpHnumboxCtrl != nullptr) {
+                mpHnumboxCtrl->clrCtrlF(8);
+            }
+            break;
+        case 2:
+            mCateSearchBtn.setFocus(true);
+            mpCategoryCtrl->setFocus(true);
+            if (mpCategoryCtrl != nullptr) {
+                mpCategoryCtrl->orCtrlF(8);
+            }
+            mpHnumboxCtrl->setFocus(true);
+            if (mpHnumboxCtrl != nullptr) {
+                mpHnumboxCtrl->orCtrlF(8);
+            }
+            break;
+        case 3:
+            mTextBox.setFocus(true);
+            mpCategoryCtrl->setFocus(true);
+            if (mpCategoryCtrl != nullptr) {
+                mpCategoryCtrl->orCtrlF(8);
+            }
+            mpHnumboxCtrl->setFocus(true);
+            if (mpHnumboxCtrl != nullptr) {
+                mpHnumboxCtrl->orCtrlF(8);
+            }
+            break;
+        case 4:
+            mFreeSearchBtn.setFocus(true);
+            mpCategoryCtrl->setFocus(true);
+            if (mpCategoryCtrl != nullptr) {
+                mpCategoryCtrl->orCtrlF(8);
+            }
+            mpHnumboxCtrl->setFocus(true);
+            if (mpHnumboxCtrl != nullptr) {
+                mpHnumboxCtrl->orCtrlF(8);
+            }
+            break;
+    }
+    clearItemList();
+    mpItemListCtrl->setFocus(false);
+    mpPageCtrl->setFocus(false);
+    mItemSelCursor.setVisible(false);
+    mpObjMsgSearchAnnounce->setVisible(true);
+    mNumPageBtn.setVisible(false);
+    setObjectMessage(mpObjMsgSearchNum, "0", 0, false);
+    setNextFunc(&uGUIBazaarItemSearch::updateMove);
 }
 
 void uGUIBazaarItemSearch::updateWait() {
@@ -728,699 +898,215 @@ __attribute__((weak)) void uGUIBazaarItemSearch::initialize() {
 }
 
 u32 uGUIBazaarItemSearch::evCtrlSelectCategory(cControl::Message* msg) {
-    // Approximate from the ELF
     setInputEvent(68u);
-    if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(msg->pSender) + 3120)) != 0) {
-        if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(msg->pSender) + 3120)) + (static_cast<long>(static_cast<int>(msg->pSender->getCurrentTag())) * 4)) + 0)) == 1) {
-            mCateBigPullDown.uGUIBase::cReferenceUIPullDown::setFocus(false);
-            mCateSmallPullDown.uGUIBase::cReferenceUIPullDown::setFocus(true);
-        } else {
-            if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(msg->pSender) + 3120)) + (static_cast<long>(static_cast<int>(msg->pSender->getCurrentTag())) * 4)) + 0)) == 0) {
-                mCateSmallPullDown.uGUIBase::cReferenceUIPullDown::setFocus(false);
-                mCateBigPullDown.uGUIBase::cReferenceUIPullDown::setFocus(true);
-            }
-        }
-    } else {
-        if (msg->pSender->getCurrentTag() == 1) {
-            mCateBigPullDown.uGUIBase::cReferenceUIPullDown::setFocus(false);
-            mCateSmallPullDown.uGUIBase::cReferenceUIPullDown::setFocus(true);
-        } else {
-            if (msg->pSender->getCurrentTag() == 0) {
-                mCateSmallPullDown.uGUIBase::cReferenceUIPullDown::setFocus(false);
-                mCateBigPullDown.uGUIBase::cReferenceUIPullDown::setFocus(true);
-            }
-        }
+    switch (msg->pSender->getCurrentTag()) {
+    case CATEGORY_TAG_BIG:
+        mCateSmallPullDown.setFocus(false);
+        mCateBigPullDown.setFocus(true);
+        break;
+    case CATEGORY_TAG_SMALL:
+        mCateBigPullDown.setFocus(false);
+        mCateSmallPullDown.setFocus(true);
+        break;
     }
     return 0;
 }
 
 u32 uGUIBazaarItemSearch::evCtrlDecideCategory(cControl::Message* msg) {
-    // Approximate from the ELF
     if (msg->reason == nGUIExt::MOUSE_LCLICK) {
-        if (msg->mouse_hit_id > -1) {
-            if (mpItemListCtrl->getFocus()) {
-                static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 5u);
-                cGUIObjMessage* t0 = mpObjMsgSearchAnnounce;
-                setObjectMessage(static_cast<cGUIObject*>(t0), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 80u), 0u, false);
-                retSearchToMove();
-                setInputEvent(68u);
-                if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(msg->pSender) + 3120)) != 0) {
-                    if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(msg->pSender) + 3120)) + (static_cast<long>(static_cast<int>(msg->pSender->getCurrentTag())) * 4)) + 0)) == 1) {
-                        mCateBigPullDown.uGUIBase::cReferenceUIPullDown::setFocus(false);
-                        mCateSmallPullDown.uGUIBase::cReferenceUIPullDown::setFocus(false);
-                        mNumBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(false);
-                        mCateSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                        mFreeSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                        mTextBox.uGUIBase::cReferenceUITextBox::setFocus(false);
-                        mCateSmallPullDown.uGUIBase::cReferenceUIPullDown::setFocus(true);
-                        if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 6573)) == 0) {
-                            if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 6496)) == 0) {
-                                mCateSmallPullDown.mState = uGUIBase::cReferenceUIPullDown::STATE_OPEN_INIT;
-                            }
-                        }
-                        mpCategoryCtrl->setFocus(false);
-                        mpMenuCtrl->setFocus(false);
-                        mpHnumboxCtrl->setFocus(false);
-                    } else {
-                        if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(msg->pSender) + 3120)) + (static_cast<long>(static_cast<int>(msg->pSender->getCurrentTag())) * 4)) + 0)) == 0) {
-                            mCateBigPullDown.uGUIBase::cReferenceUIPullDown::setFocus(false);
-                            mCateSmallPullDown.uGUIBase::cReferenceUIPullDown::setFocus(false);
-                            mNumBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(false);
-                            mCateSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                            mFreeSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                            mTextBox.uGUIBase::cReferenceUITextBox::setFocus(false);
-                            mCateBigPullDown.uGUIBase::cReferenceUIPullDown::setFocus(true);
-                            if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 5021)) == 0) {
-                                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 4944)) == 0) {
-                                    mCateBigPullDown.mState = uGUIBase::cReferenceUIPullDown::STATE_OPEN_INIT;
-                                }
-                            }
-                            mpCategoryCtrl->setFocus(false);
-                            mpMenuCtrl->setFocus(false);
-                            mpHnumboxCtrl->setFocus(false);
-                        }
-                    }
-                } else {
-                    if (msg->pSender->getCurrentTag() == 1) {
-                        mCateBigPullDown.uGUIBase::cReferenceUIPullDown::setFocus(false);
-                        mCateSmallPullDown.uGUIBase::cReferenceUIPullDown::setFocus(false);
-                        mNumBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(false);
-                        mCateSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                        mFreeSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                        mTextBox.uGUIBase::cReferenceUITextBox::setFocus(false);
-                        mCateSmallPullDown.uGUIBase::cReferenceUIPullDown::setFocus(true);
-                        if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 6573)) == 0) {
-                            if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 6496)) == 0) {
-                                mCateSmallPullDown.mState = uGUIBase::cReferenceUIPullDown::STATE_OPEN_INIT;
-                            }
-                        }
-                        mpCategoryCtrl->setFocus(false);
-                        mpMenuCtrl->setFocus(false);
-                        mpHnumboxCtrl->setFocus(false);
-                    } else {
-                        if (msg->pSender->getCurrentTag() == 0) {
-                            mCateBigPullDown.uGUIBase::cReferenceUIPullDown::setFocus(false);
-                            mCateSmallPullDown.uGUIBase::cReferenceUIPullDown::setFocus(false);
-                            mNumBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(false);
-                            mCateSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                            mFreeSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                            mTextBox.uGUIBase::cReferenceUITextBox::setFocus(false);
-                            mCateBigPullDown.uGUIBase::cReferenceUIPullDown::setFocus(true);
-                            if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 5021)) == 0) {
-                                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 4944)) == 0) {
-                                    mCateBigPullDown.mState = uGUIBase::cReferenceUIPullDown::STATE_OPEN_INIT;
-                                }
-                            }
-                            mpCategoryCtrl->setFocus(false);
-                            mpMenuCtrl->setFocus(false);
-                            mpHnumboxCtrl->setFocus(false);
-                        }
-                    }
-                }
-                return 0;
-            }
-            setInputEvent(68u);
-            if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(msg->pSender) + 3120)) != 0) {
-                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(msg->pSender) + 3120)) + (static_cast<long>(static_cast<int>(msg->pSender->getCurrentTag())) * 4)) + 0)) == 1) {
-                    mCateBigPullDown.uGUIBase::cReferenceUIPullDown::setFocus(false);
-                    mCateSmallPullDown.uGUIBase::cReferenceUIPullDown::setFocus(false);
-                    mNumBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(false);
-                    mCateSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                    mFreeSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                    mTextBox.uGUIBase::cReferenceUITextBox::setFocus(false);
-                    mCateSmallPullDown.uGUIBase::cReferenceUIPullDown::setFocus(true);
-                    if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 6573)) == 0) {
-                        if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 6496)) == 0) {
-                            mCateSmallPullDown.mState = uGUIBase::cReferenceUIPullDown::STATE_OPEN_INIT;
-                        }
-                    }
-                    mpCategoryCtrl->setFocus(false);
-                    mpMenuCtrl->setFocus(false);
-                    mpHnumboxCtrl->setFocus(false);
-                } else {
-                    if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(msg->pSender) + 3120)) + (static_cast<long>(static_cast<int>(msg->pSender->getCurrentTag())) * 4)) + 0)) == 0) {
-                        mCateBigPullDown.uGUIBase::cReferenceUIPullDown::setFocus(false);
-                        mCateSmallPullDown.uGUIBase::cReferenceUIPullDown::setFocus(false);
-                        mNumBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(false);
-                        mCateSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                        mFreeSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                        mTextBox.uGUIBase::cReferenceUITextBox::setFocus(false);
-                        mCateBigPullDown.uGUIBase::cReferenceUIPullDown::setFocus(true);
-                        if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 5021)) == 0) {
-                            if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 4944)) == 0) {
-                                mCateBigPullDown.mState = uGUIBase::cReferenceUIPullDown::STATE_OPEN_INIT;
-                            }
-                        }
-                        mpCategoryCtrl->setFocus(false);
-                        mpMenuCtrl->setFocus(false);
-                        mpHnumboxCtrl->setFocus(false);
-                    }
-                }
-            } else {
-                if (msg->pSender->getCurrentTag() == 1) {
-                    mCateBigPullDown.uGUIBase::cReferenceUIPullDown::setFocus(false);
-                    mCateSmallPullDown.uGUIBase::cReferenceUIPullDown::setFocus(false);
-                    mNumBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(false);
-                    mCateSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                    mFreeSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                    mTextBox.uGUIBase::cReferenceUITextBox::setFocus(false);
-                    mCateSmallPullDown.uGUIBase::cReferenceUIPullDown::setFocus(true);
-                    if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 6573)) == 0) {
-                        if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 6496)) == 0) {
-                            mCateSmallPullDown.mState = uGUIBase::cReferenceUIPullDown::STATE_OPEN_INIT;
-                        }
-                    }
-                    mpCategoryCtrl->setFocus(false);
-                    mpMenuCtrl->setFocus(false);
-                    mpHnumboxCtrl->setFocus(false);
-                } else {
-                    if (msg->pSender->getCurrentTag() == 0) {
-                        mCateBigPullDown.uGUIBase::cReferenceUIPullDown::setFocus(false);
-                        mCateSmallPullDown.uGUIBase::cReferenceUIPullDown::setFocus(false);
-                        mNumBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(false);
-                        mCateSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                        mFreeSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                        mTextBox.uGUIBase::cReferenceUITextBox::setFocus(false);
-                        mCateBigPullDown.uGUIBase::cReferenceUIPullDown::setFocus(true);
-                        if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 5021)) == 0) {
-                            if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 4944)) == 0) {
-                                mCateBigPullDown.mState = uGUIBase::cReferenceUIPullDown::STATE_OPEN_INIT;
-                            }
-                        }
-                        mpCategoryCtrl->setFocus(false);
-                        mpMenuCtrl->setFocus(false);
-                        mpHnumboxCtrl->setFocus(false);
-                    }
-                }
-            }
+        if (msg->mouse_hit_id < 0) {
+            return 0;
         }
-    } else {
-        setInputEvent(68u);
-        if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(msg->pSender) + 3120)) != 0) {
-            if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(msg->pSender) + 3120)) + (static_cast<long>(static_cast<int>(msg->pSender->getCurrentTag())) * 4)) + 0)) == 1) {
-                mCateBigPullDown.uGUIBase::cReferenceUIPullDown::setFocus(false);
-                mCateSmallPullDown.uGUIBase::cReferenceUIPullDown::setFocus(false);
-                mNumBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(false);
-                mCateSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                mFreeSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                mTextBox.uGUIBase::cReferenceUITextBox::setFocus(false);
-                mCateSmallPullDown.uGUIBase::cReferenceUIPullDown::setFocus(true);
-                if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 6573)) == 0) {
-                    if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 6496)) == 0) {
-                        mCateSmallPullDown.mState = uGUIBase::cReferenceUIPullDown::STATE_OPEN_INIT;
-                    }
-                }
-                mpCategoryCtrl->setFocus(false);
-                mpMenuCtrl->setFocus(false);
-                mpHnumboxCtrl->setFocus(false);
-            } else {
-                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(msg->pSender) + 3120)) + (static_cast<long>(static_cast<int>(msg->pSender->getCurrentTag())) * 4)) + 0)) == 0) {
-                    mCateBigPullDown.uGUIBase::cReferenceUIPullDown::setFocus(false);
-                    mCateSmallPullDown.uGUIBase::cReferenceUIPullDown::setFocus(false);
-                    mNumBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(false);
-                    mCateSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                    mFreeSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                    mTextBox.uGUIBase::cReferenceUITextBox::setFocus(false);
-                    mCateBigPullDown.uGUIBase::cReferenceUIPullDown::setFocus(true);
-                    if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 5021)) == 0) {
-                        if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 4944)) == 0) {
-                            mCateBigPullDown.mState = uGUIBase::cReferenceUIPullDown::STATE_OPEN_INIT;
-                        }
-                    }
-                    mpCategoryCtrl->setFocus(false);
-                    mpMenuCtrl->setFocus(false);
-                    mpHnumboxCtrl->setFocus(false);
-                }
-            }
-        } else {
-            if (msg->pSender->getCurrentTag() == 1) {
-                mCateBigPullDown.uGUIBase::cReferenceUIPullDown::setFocus(false);
-                mCateSmallPullDown.uGUIBase::cReferenceUIPullDown::setFocus(false);
-                mNumBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(false);
-                mCateSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                mFreeSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                mTextBox.uGUIBase::cReferenceUITextBox::setFocus(false);
-                mCateSmallPullDown.uGUIBase::cReferenceUIPullDown::setFocus(true);
-                if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 6573)) == 0) {
-                    if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 6496)) == 0) {
-                        mCateSmallPullDown.mState = uGUIBase::cReferenceUIPullDown::STATE_OPEN_INIT;
-                    }
-                }
-                mpCategoryCtrl->setFocus(false);
-                mpMenuCtrl->setFocus(false);
-                mpHnumboxCtrl->setFocus(false);
-            } else {
-                if (msg->pSender->getCurrentTag() == 0) {
-                    mCateBigPullDown.uGUIBase::cReferenceUIPullDown::setFocus(false);
-                    mCateSmallPullDown.uGUIBase::cReferenceUIPullDown::setFocus(false);
-                    mNumBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(false);
-                    mCateSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                    mFreeSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                    mTextBox.uGUIBase::cReferenceUITextBox::setFocus(false);
-                    mCateBigPullDown.uGUIBase::cReferenceUIPullDown::setFocus(true);
-                    if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 5021)) == 0) {
-                        if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 4944)) == 0) {
-                            mCateBigPullDown.mState = uGUIBase::cReferenceUIPullDown::STATE_OPEN_INIT;
-                        }
-                    }
-                    mpCategoryCtrl->setFocus(false);
-                    mpMenuCtrl->setFocus(false);
-                    mpHnumboxCtrl->setFocus(false);
-                }
-            }
+        if (mpItemListCtrl->getFocus()) {
+            evCtrlCancelList(msg);
         }
+    }
+    setInputEvent(68u);
+    switch (msg->pSender->getCurrentTag()) {
+    case CATEGORY_TAG_BIG:
+        referenceFocusAllOff();
+        mCateBigPullDown.setFocus(true);
+        mCateBigPullDown.wakeup();
+        mpCategoryCtrl->setFocus(false);
+        mpMenuCtrl->setFocus(false);
+        mpHnumboxCtrl->setFocus(false);
+        break;
+    case CATEGORY_TAG_SMALL:
+        referenceFocusAllOff();
+        mCateSmallPullDown.setFocus(true);
+        mCateSmallPullDown.wakeup();
+        mpCategoryCtrl->setFocus(false);
+        mpMenuCtrl->setFocus(false);
+        mpHnumboxCtrl->setFocus(false);
+        break;
     }
     return 0;
 }
 
-__attribute__((weak)) u32 uGUIBazaarItemSearch::evCtrlSelectMenu(cControl::Message* msg) {
-    DDON_STUB("uGUIBazaarItemSearch::evCtrlSelectMenu")
-    return {};
+u32 uGUIBazaarItemSearch::evCtrlSelectMenu(cControl::Message* msg) {
+    setInputEvent(0x44);
+    switch (msg->pSender->getCurrentTag()) {
+        case 0: {
+            if (mpHnumboxCtrl != nullptr) {
+                mpHnumboxCtrl->orCtrlF(8);
+            }
+            if (mpCategoryCtrl != nullptr) {
+                mpCategoryCtrl->clrCtrlF(8);
+            }
+            bool isBigPull = false;
+            bool isSmallPull = false;
+            if (mpMenuCtrl->getCurrentTag() == 0 && mpCategoryCtrl->getCurrentTag() == 0) {
+                isBigPull = true;
+            } else {
+                isSmallPull = true;
+            }
+            if (isBigPull) {
+                mCateBigPullDown.setFocus(true);
+            } else {
+                mCateBigPullDown.setFocus(false);
+            }
+            if (isSmallPull) {
+                mCateSmallPullDown.setFocus(true);
+            } else {
+                mCateSmallPullDown.setFocus(false);
+            }
+            mNumBoxBtn.setFocus(false);
+            mCateSearchBtn.setFocus(false);
+            mFreeSearchBtn.setFocus(false);
+            mTextBox.setFocus(false);
+            break;
+        }
+        case 1:
+    switch (msg->reason) {
+                case 2:
+                    setInputEvent(0x47);
+                    break;
+                case 3:
+                    setInputEvent(0x48);
+                    break;
+                default:
+                    setInputEvent(0x49);
+                    break;
+            }
+            break;
+        case 2:
+            if (mpHnumboxCtrl != nullptr) {
+                mpHnumboxCtrl->orCtrlF(8);
+            }
+            if (mpCategoryCtrl != nullptr) {
+                mpCategoryCtrl->orCtrlF(8);
+            }
+            mCateSmallPullDown.setFocus(false);
+            mCateBigPullDown.setFocus(false);
+            mNumBoxBtn.setFocus(false);
+            mCateSearchBtn.setFocus(true);
+            mFreeSearchBtn.setFocus(false);
+            mTextBox.setFocus(false);
+            break;
+        case 3:
+            if (mpHnumboxCtrl != nullptr) {
+                mpHnumboxCtrl->orCtrlF(8);
+            }
+            if (mpCategoryCtrl != nullptr) {
+                mpCategoryCtrl->orCtrlF(8);
+            }
+            mCateSmallPullDown.setFocus(false);
+            mCateBigPullDown.setFocus(false);
+            mNumBoxBtn.setFocus(false);
+            mCateSearchBtn.setFocus(false);
+            mFreeSearchBtn.setFocus(false);
+            mTextBox.setFocus(true);
+            break;
+        case 4:
+            if (mpHnumboxCtrl != nullptr) {
+                mpHnumboxCtrl->orCtrlF(8);
+            }
+            if (mpCategoryCtrl != nullptr) {
+                mpCategoryCtrl->orCtrlF(8);
+            }
+            mCateSmallPullDown.setFocus(false);
+            mCateBigPullDown.setFocus(false);
+            mNumBoxBtn.setFocus(false);
+            mCateSearchBtn.setFocus(false);
+            mFreeSearchBtn.setFocus(true);
+            mTextBox.setFocus(false);
+            break;
+    }
+    return 0;
 }
 
-__attribute__((weak)) u32 uGUIBazaarItemSearch::evCtrlLRSelectMenu(cControl::Message* msg) {
-    DDON_STUB("uGUIBazaarItemSearch::evCtrlLRSelectMenu")
-    return {};
+u32 uGUIBazaarItemSearch::evCtrlLRSelectMenu(cControl::Message* msg) {
+    bool isSelect = false;
+    if (msg->reason == nGUIExt::TRG_LEFT) {
+        setInputEvent(INPUT_EVENT_SELECT_RANK_LEFT);
+        isSelect = true;
+    }
+    if (msg->reason == nGUIExt::TRG_RIGHT) {
+        setInputEvent(INPUT_EVENT_SELECT_RANK_RIGHT);
+        isSelect = true;
+    }
+    if (msg->reason == nGUIExt::MOUSE_LCLICK) {
+        mpMenuCtrl->setCurrentPos(1, false);
+        if (msg->click_vol == 0) {
+            setInputEvent(INPUT_EVENT_SELECT_RANK_LEFT);
+        } else if (msg->click_vol == 1) {
+            setInputEvent(INPUT_EVENT_SELECT_RANK_RIGHT);
+        } else {
+            setInputEvent(76);
+        }
+        if (mpItemListCtrl->getFocus()) {
+            evCtrlCancelList(msg);
+        }
+        isSelect = true;
+    }
+    if (isSelect) {
+        referenceFocusAllOff();
+        mNumBoxBtn.setFocus(true);
+    }
+    return 0;
 }
 
 u32 uGUIBazaarItemSearch::evCtrlDecideMenu(cControl::Message* msg) {
-    // Approximate from the ELF
-    if (msg->reason == nGUIExt::MOUSE_LCLICK) {
-        if (msg->mouse_hit_id > -1) {
-            if (mpItemListCtrl->getFocus()) {
-                static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 5u);
-                cGUIObjMessage* t0 = mpObjMsgSearchAnnounce;
-                setObjectMessage(static_cast<cGUIObject*>(t0), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 80u), 0u, false);
-                retSearchToMove();
-                setInputEvent(68u);
-                if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(msg->pSender) + 3120)) != 0) {
-                    switch (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(msg->pSender) + 3120)) + (static_cast<long>(static_cast<int>(msg->pSender->getCurrentTag())) * 4)) + 0)) {
-                        case 0:
-                        {
-                            mNumBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(false);
-                            mCateSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                            mFreeSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                            mTextBox.uGUIBase::cReferenceUITextBox::setFocus(false);
-                            return 0;
-                        }
-                        case 1:
-                        {
-                            mCateBigPullDown.uGUIBase::cReferenceUIPullDown::setFocus(false);
-                            mCateSmallPullDown.uGUIBase::cReferenceUIPullDown::setFocus(false);
-                            mNumBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(false);
-                            mCateSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                            mFreeSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                            mTextBox.uGUIBase::cReferenceUITextBox::setFocus(false);
-                            mNumBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(true);
-                            return 0;
-                        }
-                        case 2:
-                        {
-                            if (msg->reason == nGUIExt::MOUSE_LCLICK) {
-                                evCtrlSelectMenu(msg);
-                                setInputEvent(70u);
-                                return 0;
-                            } else {
-                                setInputEvent(70u);
-                                return 0;
-                            }
-                            break;
-                        }
-                        case 3:
-                        {
-                            mCateBigPullDown.uGUIBase::cReferenceUIPullDown::setFocus(false);
-                            mCateSmallPullDown.uGUIBase::cReferenceUIPullDown::setFocus(false);
-                            mNumBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(false);
-                            mCateSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                            mFreeSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                            mTextBox.uGUIBase::cReferenceUITextBox::setFocus(false);
-                            mTextBox.uGUIBase::cReferenceUITextBox::setFocus(true);
-                            mTextBox.wakeupKeyboard();
-                            mpMenuCtrl->setFocus(false);
-                            mpCategoryCtrl->setFocus(false);
-                            mpHnumboxCtrl->setFocus(false);
-                            mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIBazaarItemSearch::updateFreeWordWait);
-                            return 0;
-                        }
-                        case 4:
-                        {
-                            if (msg->reason == nGUIExt::MOUSE_LCLICK) {
-                                evCtrlSelectMenu(msg);
-                                setInputEvent(70u);
-                                return 0;
-                            } else {
-                                setInputEvent(70u);
-                                return 0;
-                            }
-                            break;
-                        }
-                        default:
-                        {
-                            return 0;
-                        }
-                    }
-                } else {
-                    switch (msg->pSender->getCurrentTag()) {
-                        case 0:
-                        {
-                            mNumBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(false);
-                            mCateSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                            mFreeSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                            mTextBox.uGUIBase::cReferenceUITextBox::setFocus(false);
-                            return 0;
-                        }
-                        case 1:
-                        {
-                            mCateBigPullDown.uGUIBase::cReferenceUIPullDown::setFocus(false);
-                            mCateSmallPullDown.uGUIBase::cReferenceUIPullDown::setFocus(false);
-                            mNumBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(false);
-                            mCateSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                            mFreeSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                            mTextBox.uGUIBase::cReferenceUITextBox::setFocus(false);
-                            mNumBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(true);
-                            return 0;
-                        }
-                        case 2:
-                        {
-                            if (msg->reason == nGUIExt::MOUSE_LCLICK) {
-                                evCtrlSelectMenu(msg);
-                                setInputEvent(70u);
-                                return 0;
-                            } else {
-                                setInputEvent(70u);
-                                return 0;
-                            }
-                            break;
-                        }
-                        case 3:
-                        {
-                            mCateBigPullDown.uGUIBase::cReferenceUIPullDown::setFocus(false);
-                            mCateSmallPullDown.uGUIBase::cReferenceUIPullDown::setFocus(false);
-                            mNumBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(false);
-                            mCateSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                            mFreeSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                            mTextBox.uGUIBase::cReferenceUITextBox::setFocus(false);
-                            mTextBox.uGUIBase::cReferenceUITextBox::setFocus(true);
-                            mTextBox.wakeupKeyboard();
-                            mpMenuCtrl->setFocus(false);
-                            mpCategoryCtrl->setFocus(false);
-                            mpHnumboxCtrl->setFocus(false);
-                            mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIBazaarItemSearch::updateFreeWordWait);
-                            return 0;
-                        }
-                        case 4:
-                        {
-                            if (msg->reason == nGUIExt::MOUSE_LCLICK) {
-                                evCtrlSelectMenu(msg);
-                                setInputEvent(70u);
-                                return 0;
-                            } else {
-                                setInputEvent(70u);
-                                return 0;
-                            }
-                            break;
-                        }
-                        default:
-                        {
-                            return 0;
-                        }
-                    }
-                }
-            } else {
-                setInputEvent(68u);
-                if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(msg->pSender) + 3120)) != 0) {
-                    switch (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(msg->pSender) + 3120)) + (static_cast<long>(static_cast<int>(msg->pSender->getCurrentTag())) * 4)) + 0)) {
-                        case 0:
-                        {
-                            mNumBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(false);
-                            mCateSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                            mFreeSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                            mTextBox.uGUIBase::cReferenceUITextBox::setFocus(false);
-                            return 0;
-                        }
-                        case 1:
-                        {
-                            mCateBigPullDown.uGUIBase::cReferenceUIPullDown::setFocus(false);
-                            mCateSmallPullDown.uGUIBase::cReferenceUIPullDown::setFocus(false);
-                            mNumBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(false);
-                            mCateSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                            mFreeSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                            mTextBox.uGUIBase::cReferenceUITextBox::setFocus(false);
-                            mNumBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(true);
-                            return 0;
-                        }
-                        case 2:
-                        {
-                            if (msg->reason == nGUIExt::MOUSE_LCLICK) {
-                                evCtrlSelectMenu(msg);
-                                setInputEvent(70u);
-                                return 0;
-                            } else {
-                                setInputEvent(70u);
-                                return 0;
-                            }
-                            break;
-                        }
-                        case 3:
-                        {
-                            mCateBigPullDown.uGUIBase::cReferenceUIPullDown::setFocus(false);
-                            mCateSmallPullDown.uGUIBase::cReferenceUIPullDown::setFocus(false);
-                            mNumBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(false);
-                            mCateSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                            mFreeSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                            mTextBox.uGUIBase::cReferenceUITextBox::setFocus(false);
-                            mTextBox.uGUIBase::cReferenceUITextBox::setFocus(true);
-                            mTextBox.wakeupKeyboard();
-                            mpMenuCtrl->setFocus(false);
-                            mpCategoryCtrl->setFocus(false);
-                            mpHnumboxCtrl->setFocus(false);
-                            mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIBazaarItemSearch::updateFreeWordWait);
-                            return 0;
-                        }
-                        case 4:
-                        {
-                            if (msg->reason == nGUIExt::MOUSE_LCLICK) {
-                                evCtrlSelectMenu(msg);
-                                setInputEvent(70u);
-                                return 0;
-                            } else {
-                                setInputEvent(70u);
-                                return 0;
-                            }
-                            break;
-                        }
-                        default:
-                        {
-                            return 0;
-                        }
-                    }
-                } else {
-                    switch (msg->pSender->getCurrentTag()) {
-                        case 0:
-                        {
-                            mNumBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(false);
-                            mCateSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                            mFreeSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                            mTextBox.uGUIBase::cReferenceUITextBox::setFocus(false);
-                            return 0;
-                        }
-                        case 1:
-                        {
-                            mCateBigPullDown.uGUIBase::cReferenceUIPullDown::setFocus(false);
-                            mCateSmallPullDown.uGUIBase::cReferenceUIPullDown::setFocus(false);
-                            mNumBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(false);
-                            mCateSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                            mFreeSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                            mTextBox.uGUIBase::cReferenceUITextBox::setFocus(false);
-                            mNumBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(true);
-                            return 0;
-                        }
-                        case 2:
-                        {
-                            if (msg->reason == nGUIExt::MOUSE_LCLICK) {
-                                evCtrlSelectMenu(msg);
-                                setInputEvent(70u);
-                                return 0;
-                            } else {
-                                setInputEvent(70u);
-                                return 0;
-                            }
-                            break;
-                        }
-                        case 3:
-                        {
-                            mCateBigPullDown.uGUIBase::cReferenceUIPullDown::setFocus(false);
-                            mCateSmallPullDown.uGUIBase::cReferenceUIPullDown::setFocus(false);
-                            mNumBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(false);
-                            mCateSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                            mFreeSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                            mTextBox.uGUIBase::cReferenceUITextBox::setFocus(false);
-                            mTextBox.uGUIBase::cReferenceUITextBox::setFocus(true);
-                            mTextBox.wakeupKeyboard();
-                            mpMenuCtrl->setFocus(false);
-                            mpCategoryCtrl->setFocus(false);
-                            mpHnumboxCtrl->setFocus(false);
-                            mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIBazaarItemSearch::updateFreeWordWait);
-                            return 0;
-                        }
-                        case 4:
-                        {
-                            if (msg->reason == nGUIExt::MOUSE_LCLICK) {
-                                evCtrlSelectMenu(msg);
-                                setInputEvent(70u);
-                                return 0;
-                            } else {
-                                setInputEvent(70u);
-                                return 0;
-                            }
-                            break;
-                        }
-                        default:
-                        {
-                            return 0;
-                        }
-                    }
-                }
-            }
-        } else {
+    if (msg->reason == nGUIExt::MOUSE_DECIDE) {
+        if (msg->mouse_hit_id < 0) {
             return 0;
         }
-    } else {
-        setInputEvent(68u);
-        if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(msg->pSender) + 3120)) != 0) {
-            switch (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(msg->pSender) + 3120)) + (static_cast<long>(static_cast<int>(msg->pSender->getCurrentTag())) * 4)) + 0)) {
-                case 0:
-                {
-                    mNumBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(false);
-                    mCateSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                    mFreeSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                    mTextBox.uGUIBase::cReferenceUITextBox::setFocus(false);
-                    return 0;
-                }
-                case 1:
-                {
-                    mCateBigPullDown.uGUIBase::cReferenceUIPullDown::setFocus(false);
-                    mCateSmallPullDown.uGUIBase::cReferenceUIPullDown::setFocus(false);
-                    mNumBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(false);
-                    mCateSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                    mFreeSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                    mTextBox.uGUIBase::cReferenceUITextBox::setFocus(false);
-                    mNumBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(true);
-                    return 0;
-                }
-                case 2:
-                {
-                    if (msg->reason == nGUIExt::MOUSE_LCLICK) {
-                        evCtrlSelectMenu(msg);
-                        setInputEvent(70u);
-                        return 0;
-                    } else {
-                        setInputEvent(70u);
-                        return 0;
-                    }
-                    break;
-                }
-                case 3:
-                {
-                    mCateBigPullDown.uGUIBase::cReferenceUIPullDown::setFocus(false);
-                    mCateSmallPullDown.uGUIBase::cReferenceUIPullDown::setFocus(false);
-                    mNumBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(false);
-                    mCateSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                    mFreeSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                    mTextBox.uGUIBase::cReferenceUITextBox::setFocus(false);
-                    mTextBox.uGUIBase::cReferenceUITextBox::setFocus(true);
-                    mTextBox.wakeupKeyboard();
-                    mpMenuCtrl->setFocus(false);
-                    mpCategoryCtrl->setFocus(false);
-                    mpHnumboxCtrl->setFocus(false);
-                    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIBazaarItemSearch::updateFreeWordWait);
-                    return 0;
-                }
-                case 4:
-                {
-                    if (msg->reason == nGUIExt::MOUSE_LCLICK) {
-                        evCtrlSelectMenu(msg);
-                        setInputEvent(70u);
-                        return 0;
-                    } else {
-                        setInputEvent(70u);
-                        return 0;
-                    }
-                    break;
-                }
-                default:
-                {
-                    return 0;
-                }
-            }
-        } else {
-            switch (msg->pSender->getCurrentTag()) {
-                case 0:
-                {
-                    mNumBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(false);
-                    mCateSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                    mFreeSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                    mTextBox.uGUIBase::cReferenceUITextBox::setFocus(false);
-                    return 0;
-                }
-                case 1:
-                {
-                    mCateBigPullDown.uGUIBase::cReferenceUIPullDown::setFocus(false);
-                    mCateSmallPullDown.uGUIBase::cReferenceUIPullDown::setFocus(false);
-                    mNumBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(false);
-                    mCateSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                    mFreeSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                    mTextBox.uGUIBase::cReferenceUITextBox::setFocus(false);
-                    mNumBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(true);
-                    return 0;
-                }
-                case 2:
-                {
-                    if (msg->reason == nGUIExt::MOUSE_LCLICK) {
-                        evCtrlSelectMenu(msg);
-                        setInputEvent(70u);
-                        return 0;
-                    } else {
-                        setInputEvent(70u);
-                        return 0;
-                    }
-                    break;
-                }
-                case 3:
-                {
-                    mCateBigPullDown.uGUIBase::cReferenceUIPullDown::setFocus(false);
-                    mCateSmallPullDown.uGUIBase::cReferenceUIPullDown::setFocus(false);
-                    mNumBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(false);
-                    mCateSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                    mFreeSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                    mTextBox.uGUIBase::cReferenceUITextBox::setFocus(false);
-                    mTextBox.uGUIBase::cReferenceUITextBox::setFocus(true);
-                    mTextBox.wakeupKeyboard();
-                    mpMenuCtrl->setFocus(false);
-                    mpCategoryCtrl->setFocus(false);
-                    mpHnumboxCtrl->setFocus(false);
-                    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIBazaarItemSearch::updateFreeWordWait);
-                    return 0;
-                }
-                case 4:
-                {
-                    if (msg->reason == nGUIExt::MOUSE_LCLICK) {
-                        evCtrlSelectMenu(msg);
-                        setInputEvent(70u);
-                        return 0;
-                    } else {
-                        setInputEvent(70u);
-                        return 0;
-                    }
-                    break;
-                }
-                default:
-                {
-                    return 0;
-                }
-            }
+        if (mpItemListCtrl->getFocus()) {
+            evCtrlCancelList(msg);
         }
     }
+    setInputEvent(68u);
+    switch (msg->pSender->getCurrentTag()) {
+        case MENU_TAG_CATEGORY:
+            mNumBoxBtn.setFocus(false);
+            mCateSearchBtn.setFocus(false);
+            mFreeSearchBtn.setFocus(false);
+            mTextBox.setFocus(false);
+            break;
+        case MENU_TAG_RANK:
+            referenceFocusAllOff();
+            mNumBoxBtn.setFocus(true);
+            break;
+        case MENU_TAG_FREEWORD:
+            referenceFocusAllOff();
+            mTextBox.setFocus(true);
+            mTextBox.wakeupKeyboard();
+            mpMenuCtrl->setFocus(false);
+            mpCategoryCtrl->setFocus(false);
+            mpHnumboxCtrl->setFocus(false);
+            setNextFunc(&uGUIBazaarItemSearch::updateFreeWordWait);
+            break;
+        case MENU_TAG_CATEGORY_SEARCH:
+        case MENU_TAG_FREEWORD_SEARCH:
+            if (msg->reason == nGUIExt::MOUSE_DECIDE) {
+                evCtrlSelectMenu(msg);
+            }
+            setInputEvent(70u);
+            break;
+        default:
+            break;
+    }
+    return 0;
 }
 
 u32 uGUIBazaarItemSearch::evCtrlCancelMenu(cControl::Message* msg) {
@@ -1452,20 +1138,13 @@ u32 uGUIBazaarItemSearch::evCtrlSelectPage(cControl::Message* msg) {
 }
 
 u32 uGUIBazaarItemSearch::evCtrlStartMenu(cControl::Message* msg) {
-    // Approximate from the ELF
-    if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpMenuCtrl) + 3120)) != 0) {
-        if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpMenuCtrl) + 3120)) + (static_cast<long>(static_cast<int>(mpMenuCtrl->getCurrentTag())) * 4)) + 0)) == 1) {
-            setInputEvent(75u);
-        }
-    } else {
-        if (mpMenuCtrl->getCurrentTag() == 1) {
-            setInputEvent(75u);
-        }
+    if (mpMenuCtrl->getCurrentTag() == MENU_TAG_RANK) {
+        setInputEvent(75u);
     }
     return 0;
 }
 
-__attribute__((weak)) void uGUIBazaarItemSearch::evSelectPage() {
+void uGUIBazaarItemSearch::evSelectPage() {
     // Approximate from the ELF
     s32 listNum = sBazaarManager::getInstance()->mItemListCtrl.mItemList.mLength;
     unsigned int v0_0;
@@ -1529,7 +1208,7 @@ __attribute__((weak)) void uGUIBazaarItemSearch::clearItemList() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIBazaarItemSearch::setItem(u32 index, sBazaarManager::cBazaarItemListData* pListData) {
+void uGUIBazaarItemSearch::setItem(u32 index, sBazaarManager::cBazaarItemListData* pListData) {
     // workaround
     rItemList::rItemParam* prItemParam = *reinterpret_cast<rItemList::rItemParam**>(reinterpret_cast<u8*>(pListData) + 0x10);
     if (prItemParam) {
@@ -1557,7 +1236,7 @@ __attribute__((weak)) void uGUIBazaarItemSearch::setItem(u32 index, sBazaarManag
     }
 }
 
-__attribute__((weak)) void uGUIBazaarItemSearch::createItemDetail() {
+void uGUIBazaarItemSearch::createItemDetail() {
     if (mpItemDetail != nullptr) {
         mpItemDetail->kill();
         mpItemDetail = nullptr;
@@ -1585,7 +1264,7 @@ __attribute__((weak)) void uGUIBazaarItemSearch::createItemDetail() {
     if (t2->mItemListCtrl.getListNum() <= t3) {
         return;
     }
-    auto* t4 = t2->mItemListCtrl.mItemList[t3];
+    auto* t4 = static_cast<const MtTypedArray<sBazaarManager::cBazaarItemListData>&>(t2->mItemListCtrl.mItemList)[t3];
     // workaround
     mpItemDetail->setItemParam(nullptr, *reinterpret_cast<rItemList::rItemParam**>(reinterpret_cast<u8*>(t4) + 0x10),
                                nCharacterData::EQUIP_SLOT_TYPE());
@@ -1601,7 +1280,7 @@ __attribute__((weak)) void uGUIBazaarItemSearch::updateItemIcon() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIBazaarItemSearch::eventSelectRank() {
+void uGUIBazaarItemSearch::eventSelectRank() {
     if (mpHnumboxCtrl != nullptr) {
         mpHnumboxCtrl->mCtrlF = mpHnumboxCtrl->mCtrlF & 0xFFFFFFF7u;
     }
@@ -1621,10 +1300,6 @@ __attribute__((weak)) void uGUIBazaarItemSearch::eventSelectRank() {
     mFreeSearchBtn.uGUIBase::cReferenceUIButton::setFocus(false);
     mTextBox.uGUIBase::cReferenceUITextBox::setFocus(false);
 }
-
-inline uGUIBazaarItemSearch::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIBazaarItemSearch::MyDTI uGUIBazaarItemSearch::DTI("uGUIBazaarItemSearch", &::uGUIBase::DTI, 12880ul, 0u, 0u);
 
 alignas(4) unsigned char uGUIBazaarItemSearch_mCategoryTag_bytes[8] __asm__("_ZN20uGUIBazaarItemSearch12mCategoryTagE") = {0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00};
 
@@ -1704,10 +1379,6 @@ const MtDTI& uGUIBazaarItemSearch::cItemData::getDTI() const {
     return uGUIBazaarItemSearch::cItemData::DTI;
 }
 
-inline uGUIBazaarItemSearch::cItemData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIBazaarItemSearch::cItemData::MyDTI uGUIBazaarItemSearch::cItemData::DTI("uGUIBazaarItemSearch::cItemData", &::MtObject::DTI, 448ul, 0u, 0u);
-
 MtObject* uGUIBazaarItemSearch::cItemData::MyDTI::newInstance() const {
     return new (16u) uGUIBazaarItemSearch::cItemData;
 }
@@ -1716,14 +1387,9 @@ const MtDTI& uGUIBazaarItemSearch::cCategoryBigData::getDTI() const {
     return uGUIBazaarItemSearch::cCategoryBigData::DTI;
 }
 
-__attribute__((noinline)) uGUIBazaarItemSearch::cCategoryBigData::~cCategoryBigData() {
-    DDON_STUB("uGUIBazaarItemSearch::cCategoryBigData::~cCategoryBigData")
-    /* stub */
+uGUIBazaarItemSearch::cCategoryBigData::~cCategoryBigData() {
+    mData.deleteAll(true);
 }
-
-inline uGUIBazaarItemSearch::cCategoryBigData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIBazaarItemSearch::cCategoryBigData::MyDTI uGUIBazaarItemSearch::cCategoryBigData::DTI("uGUIBazaarItemSearch::cCategoryBigData", &::MtObject::DTI, 56ul, 0u, 0u);
 
 MtObject* uGUIBazaarItemSearch::cCategoryBigData::MyDTI::newInstance() const {
     return new (16u) uGUIBazaarItemSearch::cCategoryBigData;
@@ -1733,11 +1399,7 @@ const MtDTI& uGUIBazaarItemSearch::cCategoryData::getDTI() const {
     return uGUIBazaarItemSearch::cCategoryData::DTI;
 }
 
-inline uGUIBazaarItemSearch::cCategoryData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIBazaarItemSearch::cCategoryData::MyDTI uGUIBazaarItemSearch::cCategoryData::DTI("uGUIBazaarItemSearch::cCategoryData", &::MtObject::DTI, 16ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uGUIBazaarItemSearch::cCategoryData::MyDTI::newInstance() const {
+MtObject* uGUIBazaarItemSearch::cCategoryData::MyDTI::newInstance() const {
     return new (MtMemoryAllocator::getAllocator(uGUIBazaarItemSearch::cCategoryData::DTI)->memAlloc(sizeof(uGUIBazaarItemSearch::cCategoryData), 16u, uGUIBazaarItemSearch::cCategoryData::DTI.getID())) uGUIBazaarItemSearch::cCategoryData;
 }
 
@@ -1745,13 +1407,31 @@ const MtDTI& uGUIBazaarItemSearch::cSearchItemData::getDTI() const {
     return uGUIBazaarItemSearch::cSearchItemData::DTI;
 }
 
-inline uGUIBazaarItemSearch::cSearchItemData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIBazaarItemSearch::cSearchItemData::MyDTI uGUIBazaarItemSearch::cSearchItemData::DTI("uGUIBazaarItemSearch::cSearchItemData", &::MtObject::DTI, 16ul, 0u, 0u);
-
 MtObject* uGUIBazaarItemSearch::cSearchItemData::MyDTI::newInstance() const {
     return new (16u) uGUIBazaarItemSearch::cSearchItemData;
 }
 
+inline uGUIBazaarItemSearch::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIBazaarItemSearch::MyDTI uGUIBazaarItemSearch::DTI("uGUIBazaarItemSearch", &::uGUIBase::DTI, 12880ul, 0u, 0u);
+
+inline uGUIBazaarItemSearch::cCategoryData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIBazaarItemSearch::cCategoryData::MyDTI uGUIBazaarItemSearch::cCategoryData::DTI("uGUIBazaarItemSearch::cCategoryData", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline uGUIBazaarItemSearch::cCategoryBigData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIBazaarItemSearch::cCategoryBigData::MyDTI uGUIBazaarItemSearch::cCategoryBigData::DTI("uGUIBazaarItemSearch::cCategoryBigData", &::MtObject::DTI, 56ul, 0u, 0u);
+
+inline uGUIBazaarItemSearch::cItemData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIBazaarItemSearch::cItemData::MyDTI uGUIBazaarItemSearch::cItemData::DTI("uGUIBazaarItemSearch::cItemData", &::MtObject::DTI, 448ul, 0u, 0u);
+
+inline uGUIBazaarItemSearch::cSearchItemData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIBazaarItemSearch::cSearchItemData::MyDTI uGUIBazaarItemSearch::cSearchItemData::DTI("uGUIBazaarItemSearch::cSearchItemData", &::MtObject::DTI, 16ul, 0u, 0u);
+
 template MtTypedArray<uGUIBazaarItemSearch::cCategoryData>::~MtTypedArray();
+
+template MtTypedArray<uGUIBazaarItemSearch::cSearchItemData>::~MtTypedArray();
 

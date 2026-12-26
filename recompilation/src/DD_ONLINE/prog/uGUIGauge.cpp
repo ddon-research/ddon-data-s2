@@ -2,6 +2,7 @@
 #include <new>
 #include <stdio.h>
 #include <string.h>
+#include <system_error>
 #include "uGUIGauge.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -34,7 +35,10 @@
 #include "nCharacterData.h"
 #include "nDDOUtility.h"
 #include "nGUIExt.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nJobParam.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -122,12 +126,99 @@ static const f32 RoleIndex2Frame[3] = {
     0x1p+0f,
 };
 
+static __attribute__((used)) bool IsUseAuraNormalHeal(cpJob04& job04) {
+    if (!job04.checkFeildBitFlg(4u)) {
+        return job04.checkShiftBitFlg(4u);
+    } else {
+        return true;
+    }
+}
+
+static __attribute__((used)) bool IsUseAuraNormalSaint(cpJob04& job04) {
+    if (!job04.checkFeildBitFlg(32u)) {
+        return job04.checkShiftBitFlg(32u);
+    } else {
+        return true;
+    }
+}
+
+static __attribute__((used)) bool IsUseAuraCustomAttack(cpJob04& job04) {
+    if (!job04.checkFeildBitFlg(1u)) {
+        return job04.checkShiftBitFlg(1u);
+    } else {
+        return true;
+    }
+}
+
+static __attribute__((used)) bool IsUseAuraCustomDefence(cpJob04& job04) {
+    if (!job04.checkFeildBitFlg(2u)) {
+        return job04.checkShiftBitFlg(2u);
+    } else {
+        return true;
+    }
+}
+
+static __attribute__((used)) bool IsUseAuraCustomIron(cpJob04& job04) {
+    if (!job04.checkFeildBitFlg(16u)) {
+        return job04.checkShiftBitFlg(16u);
+    } else {
+        return true;
+    }
+}
+
+static __attribute__((used)) bool IsUseAuraCustomSolace(cpJob04& job04) {
+    if (!job04.checkFeildBitFlg(64u)) {
+        return job04.checkShiftBitFlg(64u);
+    } else {
+        return true;
+    }
+}
+
 const MtDTI& uGUIGauge::getDTI() const {
     return uGUIGauge::DTI;
 }
 
 void* uGUIGauge::operator new(size_t sz, u32 align) {
     return uGUIGauge::getAllocator()->memAlloc(sz, align, uGUIGauge::DTI.getID());
+}
+
+uGUIGauge::uGUIGauge() : uGUIBase(0u, false) {
+    mpGUIRes = nullptr;
+    mVisibleState = true;
+    mPartyMengerGaugeInstX = 0.0f;
+    memset(&mStockGauges, 0, sizeof(mStockGauges));
+    memset(&mStockGaugeOffsets, 0, sizeof(mStockGaugeOffsets));
+    memset(&mAuras, 0, sizeof(mAuras));
+    memset(&mActiveAuras, 0, sizeof(mActiveAuras));
+    memset(&mGaugePtrs, 0, sizeof(mGaugePtrs));
+    mpINST_Null = nullptr;
+    mpINST_Null_all = nullptr;
+    mpINST_move = nullptr;
+    mpOBJ_move_Null = nullptr;
+    mpINST_PT_gauge00 = nullptr;
+    mpOBJ_msg_fix_gauge_Null_element = nullptr;
+    mINST_fix_elelment_gauge_x = 0.0f;
+    mpOBJ_msg_fix_gauge_Null_hunter = nullptr;
+    mpOBJ_msg_fix_gauge_m_num03 = nullptr;
+    mpOBJ_msg_fix_gauge_m_num04 = nullptr;
+    mpOBJ_msg_fix_gauge_m_ctgry = nullptr;
+    mpINST_msg_job04 = nullptr;
+    mAuraBaseX = 0.0f;
+    mAuraOffsetX = 0.0f;
+    mpOBJ_msg_fix_gauge_Null_alche = nullptr;
+    mpOBJ_msg_fix_gauge_m_num05 = nullptr;
+    mpOBJ_msg_fix_gauge_m_ctgry00 = nullptr;
+    mpOBJ_msg_fix_gauge_f_joutai_icon = nullptr;
+    mpOBJ_msg_fix_gauge_m_num06 = nullptr;
+    mpOBJ_msg_fix_gauge_m_skill = nullptr;
+    mpINST_revival_flash = nullptr;
+    mpOBJ_msg_fix_gauge_f_ability_line00 = nullptr;
+    mpOBJ_msg_fix_gauge_f_ability_line01 = nullptr;
+    mCurseHpRate = 1.0f;
+    mTireStamina = 0.0f;
+    orBaseF(BASEF_HUD);
+    setEndType(ENDTYPE_EXIT);
+    setArcTag(rArchiveListArray::convTagId("uGUIGauge"), 0u, false);
 }
 
 uGUIGauge::~uGUIGauge() {
@@ -176,7 +267,6 @@ __attribute__((weak)) void uGUIGauge::addGauge(s32 memberIndex) {
 }
 
 void uGUIGauge::removeGauge(s32 memberIndex) {
-    // Approximate from the ELF
     for (u32 gauge_id = 1; gauge_id <= 7u; gauge_id += 1u) {
         if (mTblGaugeInfo[gauge_id].mEnable) {
             if (mTblGaugeInfo[gauge_id].mMemberIndex == memberIndex) {
@@ -198,9 +288,18 @@ __attribute__((weak)) void uGUIGauge::updateWait() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIGauge::SetCurrentFrameRecursively(cGUIObject* object, f32 frame, bool changeFixFrame) {
-    DDON_STUB("uGUIGauge::SetCurrentFrameRecursively")
-    /* stub */
+void uGUIGauge::SetCurrentFrameRecursively(cGUIObject* object, f32 frame, bool changeFixFrame) {
+    if (object != nullptr) {
+        object->setCurrentFrame(frame, changeFixFrame);
+        for (cGUIObject* v0_3 = object->mpChild;;) {
+            if (v0_3 == nullptr) {
+                break;
+            } else {
+                uGUIGauge::SetCurrentFrameRecursively(v0_3, frame, changeFixFrame);
+                v0_3 = v0_3->mpNext;
+            }
+        }
+    }
 }
 
 __attribute__((weak)) bool uGUIGauge::IsEndObjectAnimation(cGUIObject* object) {
@@ -214,7 +313,6 @@ __attribute__((weak)) void uGUIGauge::updateHunterArrow(uHuman* human) {
 }
 
 void uGUIGauge::setupAura() {
-    // Approximate from the ELF
     cGUIInstAnimation* inst_msg_job04 = static_cast<cGUIInstAnimation*>(getInstance(206u, false));
     if (inst_msg_job04 == nullptr) {
         return;
@@ -296,9 +394,596 @@ __attribute__((weak)) bool uGUIGauge::updateAlchemyMedal(uHuman* human) {
     return {};
 }
 
-__attribute__((weak)) void uGUIGauge::initStockGauge(uGUIGauge::StockGauge& stockGauge, cGUIInstAnimation* instAnimation) {
-    DDON_STUB("uGUIGauge::initStockGauge")
-    /* stub */
+void uGUIGauge::initStockGauge(uGUIGauge::StockGauge& stockGauge, cGUIInstAnimation* instAnimation) {
+    // Approximate from the ELF
+    if (instAnimation != nullptr) {
+        stockGauge.mpINST_fix_elelment_gauge = instAnimation;
+        if (instAnimation->mpObjRoot != nullptr) {
+            cGUIObject* t0 = instAnimation->mpObjRoot->getObjectFromId(42u);
+            if ((stockGauge.mpOBJ_fix_elelment_gauge_Null_flash = static_cast<cGUIObjNull*>(t0)) == nullptr) {
+                if (instAnimation->mpObjRoot != nullptr) {
+                    cGUIObject* t1 = instAnimation->mpObjRoot->getObjectFromId(82u);
+                    if ((stockGauge.mpOBJ_fix_elelment_gauge_mask_full = static_cast<cGUIObjPolygon*>(t1)) == nullptr) {
+                        if (instAnimation->mpObjRoot != nullptr) {
+                            cGUIObjChildAnimationRoot* const pl_gauge_base = static_cast<cGUIObjChildAnimationRoot*>(instAnimation->mpObjRoot->getObjectFromId(28u));
+                            if (pl_gauge_base != nullptr) {
+                                stockGauge.mpOBJ_fix_elelment_gauge_pl_gauge_base = pl_gauge_base;
+                                if (pl_gauge_base->mpChildRoot != nullptr) {
+                                    cGUIObject* t2 = pl_gauge_base->mpChildRoot->getObjectFromId(2u);
+                                    cGUIObjRoot* t3 = pl_gauge_base->mpChildRoot;
+                                    stockGauge.mpOBJ_pl_gauge_base_Null_gauge = static_cast<cGUIObjNull*>(t2);
+                                    if (t3 != nullptr) {
+                                        cGUIObject* t4 = t3->getObjectFromId(28u);
+                                        if ((stockGauge.mpOBJ_pl_gauge_base_Null_gather_light = static_cast<cGUIObjNull*>(t4)) != nullptr) {
+                                            t4->setVisible(false);
+                                        }
+                                        if (pl_gauge_base->mpChildRoot != nullptr) {
+                                            cGUIObject* t5 = pl_gauge_base->mpChildRoot->getObjectFromId(31u);
+                                            cGUIObjRoot* t6 = pl_gauge_base->mpChildRoot;
+                                            stockGauge.mpOBJ_pl_gauge_base_ColorAdjust = static_cast<cGUIObjColorAdjust*>(t5);
+                                            if (t6 == nullptr) {
+                                                stockGauge.mpOBJ_pl_gauge_base_gather_light = nullptr;
+                                            } else {
+                                                stockGauge.mpOBJ_pl_gauge_base_gather_light = static_cast<cGUIObjTexture*>(t6->getObjectFromId(30u));
+                                            }
+                                        } else {
+                                            stockGauge.mpOBJ_pl_gauge_base_ColorAdjust = nullptr;
+                                            stockGauge.mpOBJ_pl_gauge_base_gather_light = nullptr;
+                                        }
+                                    } else {
+                                        stockGauge.mpOBJ_pl_gauge_base_Null_gather_light = nullptr;
+                                        if (pl_gauge_base->mpChildRoot != nullptr) {
+                                            cGUIObject* t5 = pl_gauge_base->mpChildRoot->getObjectFromId(31u);
+                                            cGUIObjRoot* t6 = pl_gauge_base->mpChildRoot;
+                                            stockGauge.mpOBJ_pl_gauge_base_ColorAdjust = static_cast<cGUIObjColorAdjust*>(t5);
+                                            if (t6 == nullptr) {
+                                                stockGauge.mpOBJ_pl_gauge_base_gather_light = nullptr;
+                                            } else {
+                                                stockGauge.mpOBJ_pl_gauge_base_gather_light = static_cast<cGUIObjTexture*>(t6->getObjectFromId(30u));
+                                            }
+                                        } else {
+                                            stockGauge.mpOBJ_pl_gauge_base_ColorAdjust = nullptr;
+                                            stockGauge.mpOBJ_pl_gauge_base_gather_light = nullptr;
+                                        }
+                                    }
+                                } else {
+                                    stockGauge.mpOBJ_pl_gauge_base_Null_gauge = nullptr;
+                                    stockGauge.mpOBJ_pl_gauge_base_Null_gather_light = nullptr;
+                                    if (pl_gauge_base->mpChildRoot != nullptr) {
+                                        cGUIObject* t5 = pl_gauge_base->mpChildRoot->getObjectFromId(31u);
+                                        cGUIObjRoot* t6 = pl_gauge_base->mpChildRoot;
+                                        stockGauge.mpOBJ_pl_gauge_base_ColorAdjust = static_cast<cGUIObjColorAdjust*>(t5);
+                                        if (t6 == nullptr) {
+                                            stockGauge.mpOBJ_pl_gauge_base_gather_light = nullptr;
+                                        } else {
+                                            stockGauge.mpOBJ_pl_gauge_base_gather_light = static_cast<cGUIObjTexture*>(t6->getObjectFromId(30u));
+                                        }
+                                    } else {
+                                        stockGauge.mpOBJ_pl_gauge_base_ColorAdjust = nullptr;
+                                        stockGauge.mpOBJ_pl_gauge_base_gather_light = nullptr;
+                                    }
+                                }
+                            }
+                        }
+                    } else {
+                        t1->setVisible(false);
+                        if (instAnimation->mpObjRoot != nullptr) {
+                            cGUIObjChildAnimationRoot* const pl_gauge_base = static_cast<cGUIObjChildAnimationRoot*>(instAnimation->mpObjRoot->getObjectFromId(28u));
+                            if (pl_gauge_base != nullptr) {
+                                stockGauge.mpOBJ_fix_elelment_gauge_pl_gauge_base = pl_gauge_base;
+                                if (pl_gauge_base->mpChildRoot != nullptr) {
+                                    cGUIObject* t2 = pl_gauge_base->mpChildRoot->getObjectFromId(2u);
+                                    cGUIObjRoot* t3 = pl_gauge_base->mpChildRoot;
+                                    stockGauge.mpOBJ_pl_gauge_base_Null_gauge = static_cast<cGUIObjNull*>(t2);
+                                    if (t3 == nullptr) {
+                                        stockGauge.mpOBJ_pl_gauge_base_Null_gather_light = nullptr;
+                                        if (pl_gauge_base->mpChildRoot != nullptr) {
+                                            cGUIObject* t5 = pl_gauge_base->mpChildRoot->getObjectFromId(31u);
+                                            cGUIObjRoot* t6 = pl_gauge_base->mpChildRoot;
+                                            stockGauge.mpOBJ_pl_gauge_base_ColorAdjust = static_cast<cGUIObjColorAdjust*>(t5);
+                                            if (t6 == nullptr) {
+                                                stockGauge.mpOBJ_pl_gauge_base_gather_light = nullptr;
+                                            } else {
+                                                stockGauge.mpOBJ_pl_gauge_base_gather_light = static_cast<cGUIObjTexture*>(t6->getObjectFromId(30u));
+                                            }
+                                        } else {
+                                            stockGauge.mpOBJ_pl_gauge_base_ColorAdjust = nullptr;
+                                            stockGauge.mpOBJ_pl_gauge_base_gather_light = nullptr;
+                                        }
+                                    } else {
+                                        cGUIObject* t4 = t3->getObjectFromId(28u);
+                                        if ((stockGauge.mpOBJ_pl_gauge_base_Null_gather_light = static_cast<cGUIObjNull*>(t4)) != nullptr) {
+                                            t4->setVisible(false);
+                                        }
+                                        if (pl_gauge_base->mpChildRoot != nullptr) {
+                                            cGUIObject* t5 = pl_gauge_base->mpChildRoot->getObjectFromId(31u);
+                                            cGUIObjRoot* t6 = pl_gauge_base->mpChildRoot;
+                                            stockGauge.mpOBJ_pl_gauge_base_ColorAdjust = static_cast<cGUIObjColorAdjust*>(t5);
+                                            if (t6 == nullptr) {
+                                                stockGauge.mpOBJ_pl_gauge_base_gather_light = nullptr;
+                                            } else {
+                                                stockGauge.mpOBJ_pl_gauge_base_gather_light = static_cast<cGUIObjTexture*>(t6->getObjectFromId(30u));
+                                            }
+                                        } else {
+                                            stockGauge.mpOBJ_pl_gauge_base_ColorAdjust = nullptr;
+                                            stockGauge.mpOBJ_pl_gauge_base_gather_light = nullptr;
+                                        }
+                                    }
+                                } else {
+                                    stockGauge.mpOBJ_pl_gauge_base_Null_gauge = nullptr;
+                                    stockGauge.mpOBJ_pl_gauge_base_Null_gather_light = nullptr;
+                                    if (pl_gauge_base->mpChildRoot != nullptr) {
+                                        cGUIObject* t5 = pl_gauge_base->mpChildRoot->getObjectFromId(31u);
+                                        cGUIObjRoot* t6 = pl_gauge_base->mpChildRoot;
+                                        stockGauge.mpOBJ_pl_gauge_base_ColorAdjust = static_cast<cGUIObjColorAdjust*>(t5);
+                                        if (t6 == nullptr) {
+                                            stockGauge.mpOBJ_pl_gauge_base_gather_light = nullptr;
+                                        } else {
+                                            stockGauge.mpOBJ_pl_gauge_base_gather_light = static_cast<cGUIObjTexture*>(t6->getObjectFromId(30u));
+                                        }
+                                    } else {
+                                        stockGauge.mpOBJ_pl_gauge_base_ColorAdjust = nullptr;
+                                        stockGauge.mpOBJ_pl_gauge_base_gather_light = nullptr;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    stockGauge.mpOBJ_fix_elelment_gauge_mask_full = nullptr;
+                    if (instAnimation->mpObjRoot != nullptr) {
+                        cGUIObjChildAnimationRoot* const pl_gauge_base = static_cast<cGUIObjChildAnimationRoot*>(instAnimation->mpObjRoot->getObjectFromId(28u));
+                        if (pl_gauge_base != nullptr) {
+                            stockGauge.mpOBJ_fix_elelment_gauge_pl_gauge_base = pl_gauge_base;
+                            if (pl_gauge_base->mpChildRoot != nullptr) {
+                                cGUIObject* t2 = pl_gauge_base->mpChildRoot->getObjectFromId(2u);
+                                cGUIObjRoot* t3 = pl_gauge_base->mpChildRoot;
+                                stockGauge.mpOBJ_pl_gauge_base_Null_gauge = static_cast<cGUIObjNull*>(t2);
+                                if (t3 != nullptr) {
+                                    cGUIObject* t4 = t3->getObjectFromId(28u);
+                                    if ((stockGauge.mpOBJ_pl_gauge_base_Null_gather_light = static_cast<cGUIObjNull*>(t4)) != nullptr) {
+                                        t4->setVisible(false);
+                                    }
+                                    if (pl_gauge_base->mpChildRoot != nullptr) {
+                                        cGUIObject* t5 = pl_gauge_base->mpChildRoot->getObjectFromId(31u);
+                                        cGUIObjRoot* t6 = pl_gauge_base->mpChildRoot;
+                                        stockGauge.mpOBJ_pl_gauge_base_ColorAdjust = static_cast<cGUIObjColorAdjust*>(t5);
+                                        if (t6 == nullptr) {
+                                            stockGauge.mpOBJ_pl_gauge_base_gather_light = nullptr;
+                                        } else {
+                                            stockGauge.mpOBJ_pl_gauge_base_gather_light = static_cast<cGUIObjTexture*>(t6->getObjectFromId(30u));
+                                        }
+                                    } else {
+                                        stockGauge.mpOBJ_pl_gauge_base_ColorAdjust = nullptr;
+                                        stockGauge.mpOBJ_pl_gauge_base_gather_light = nullptr;
+                                    }
+                                } else {
+                                    stockGauge.mpOBJ_pl_gauge_base_Null_gather_light = nullptr;
+                                    if (pl_gauge_base->mpChildRoot != nullptr) {
+                                        cGUIObject* t5 = pl_gauge_base->mpChildRoot->getObjectFromId(31u);
+                                        cGUIObjRoot* t6 = pl_gauge_base->mpChildRoot;
+                                        stockGauge.mpOBJ_pl_gauge_base_ColorAdjust = static_cast<cGUIObjColorAdjust*>(t5);
+                                        if (t6 == nullptr) {
+                                            stockGauge.mpOBJ_pl_gauge_base_gather_light = nullptr;
+                                        } else {
+                                            stockGauge.mpOBJ_pl_gauge_base_gather_light = static_cast<cGUIObjTexture*>(t6->getObjectFromId(30u));
+                                        }
+                                    } else {
+                                        stockGauge.mpOBJ_pl_gauge_base_ColorAdjust = nullptr;
+                                        stockGauge.mpOBJ_pl_gauge_base_gather_light = nullptr;
+                                    }
+                                }
+                            } else {
+                                stockGauge.mpOBJ_pl_gauge_base_Null_gauge = nullptr;
+                                stockGauge.mpOBJ_pl_gauge_base_Null_gather_light = nullptr;
+                                if (pl_gauge_base->mpChildRoot != nullptr) {
+                                    cGUIObject* t5 = pl_gauge_base->mpChildRoot->getObjectFromId(31u);
+                                    cGUIObjRoot* t6 = pl_gauge_base->mpChildRoot;
+                                    stockGauge.mpOBJ_pl_gauge_base_ColorAdjust = static_cast<cGUIObjColorAdjust*>(t5);
+                                    if (t6 == nullptr) {
+                                        stockGauge.mpOBJ_pl_gauge_base_gather_light = nullptr;
+                                    } else {
+                                        stockGauge.mpOBJ_pl_gauge_base_gather_light = static_cast<cGUIObjTexture*>(t6->getObjectFromId(30u));
+                                    }
+                                } else {
+                                    stockGauge.mpOBJ_pl_gauge_base_ColorAdjust = nullptr;
+                                    stockGauge.mpOBJ_pl_gauge_base_gather_light = nullptr;
+                                }
+                            }
+                        }
+                    }
+                }
+            } else {
+                t0->setVisible(false);
+                if (instAnimation->mpObjRoot != nullptr) {
+                    cGUIObject* t1 = instAnimation->mpObjRoot->getObjectFromId(82u);
+                    if ((stockGauge.mpOBJ_fix_elelment_gauge_mask_full = static_cast<cGUIObjPolygon*>(t1)) == nullptr) {
+                        if (instAnimation->mpObjRoot != nullptr) {
+                            cGUIObjChildAnimationRoot* const pl_gauge_base = static_cast<cGUIObjChildAnimationRoot*>(instAnimation->mpObjRoot->getObjectFromId(28u));
+                            if (pl_gauge_base != nullptr) {
+                                stockGauge.mpOBJ_fix_elelment_gauge_pl_gauge_base = pl_gauge_base;
+                                if (pl_gauge_base->mpChildRoot != nullptr) {
+                                    cGUIObject* t2 = pl_gauge_base->mpChildRoot->getObjectFromId(2u);
+                                    cGUIObjRoot* t3 = pl_gauge_base->mpChildRoot;
+                                    stockGauge.mpOBJ_pl_gauge_base_Null_gauge = static_cast<cGUIObjNull*>(t2);
+                                    if (t3 == nullptr) {
+                                        stockGauge.mpOBJ_pl_gauge_base_Null_gather_light = nullptr;
+                                        if (pl_gauge_base->mpChildRoot != nullptr) {
+                                            cGUIObject* t5 = pl_gauge_base->mpChildRoot->getObjectFromId(31u);
+                                            cGUIObjRoot* t6 = pl_gauge_base->mpChildRoot;
+                                            stockGauge.mpOBJ_pl_gauge_base_ColorAdjust = static_cast<cGUIObjColorAdjust*>(t5);
+                                            if (t6 == nullptr) {
+                                                stockGauge.mpOBJ_pl_gauge_base_gather_light = nullptr;
+                                            } else {
+                                                stockGauge.mpOBJ_pl_gauge_base_gather_light = static_cast<cGUIObjTexture*>(t6->getObjectFromId(30u));
+                                            }
+                                        } else {
+                                            stockGauge.mpOBJ_pl_gauge_base_ColorAdjust = nullptr;
+                                            stockGauge.mpOBJ_pl_gauge_base_gather_light = nullptr;
+                                        }
+                                    } else {
+                                        cGUIObject* t4 = t3->getObjectFromId(28u);
+                                        if ((stockGauge.mpOBJ_pl_gauge_base_Null_gather_light = static_cast<cGUIObjNull*>(t4)) != nullptr) {
+                                            t4->setVisible(false);
+                                        }
+                                        if (pl_gauge_base->mpChildRoot != nullptr) {
+                                            cGUIObject* t5 = pl_gauge_base->mpChildRoot->getObjectFromId(31u);
+                                            cGUIObjRoot* t6 = pl_gauge_base->mpChildRoot;
+                                            stockGauge.mpOBJ_pl_gauge_base_ColorAdjust = static_cast<cGUIObjColorAdjust*>(t5);
+                                            if (t6 == nullptr) {
+                                                stockGauge.mpOBJ_pl_gauge_base_gather_light = nullptr;
+                                            } else {
+                                                stockGauge.mpOBJ_pl_gauge_base_gather_light = static_cast<cGUIObjTexture*>(t6->getObjectFromId(30u));
+                                            }
+                                        } else {
+                                            stockGauge.mpOBJ_pl_gauge_base_ColorAdjust = nullptr;
+                                            stockGauge.mpOBJ_pl_gauge_base_gather_light = nullptr;
+                                        }
+                                    }
+                                } else {
+                                    stockGauge.mpOBJ_pl_gauge_base_Null_gauge = nullptr;
+                                    stockGauge.mpOBJ_pl_gauge_base_Null_gather_light = nullptr;
+                                    if (pl_gauge_base->mpChildRoot != nullptr) {
+                                        cGUIObject* t5 = pl_gauge_base->mpChildRoot->getObjectFromId(31u);
+                                        cGUIObjRoot* t6 = pl_gauge_base->mpChildRoot;
+                                        stockGauge.mpOBJ_pl_gauge_base_ColorAdjust = static_cast<cGUIObjColorAdjust*>(t5);
+                                        if (t6 == nullptr) {
+                                            stockGauge.mpOBJ_pl_gauge_base_gather_light = nullptr;
+                                        } else {
+                                            stockGauge.mpOBJ_pl_gauge_base_gather_light = static_cast<cGUIObjTexture*>(t6->getObjectFromId(30u));
+                                        }
+                                    } else {
+                                        stockGauge.mpOBJ_pl_gauge_base_ColorAdjust = nullptr;
+                                        stockGauge.mpOBJ_pl_gauge_base_gather_light = nullptr;
+                                    }
+                                }
+                            }
+                        }
+                    } else {
+                        t1->setVisible(false);
+                        if (instAnimation->mpObjRoot != nullptr) {
+                            cGUIObjChildAnimationRoot* const pl_gauge_base = static_cast<cGUIObjChildAnimationRoot*>(instAnimation->mpObjRoot->getObjectFromId(28u));
+                            if (pl_gauge_base != nullptr) {
+                                stockGauge.mpOBJ_fix_elelment_gauge_pl_gauge_base = pl_gauge_base;
+                                if (pl_gauge_base->mpChildRoot == nullptr) {
+                                    stockGauge.mpOBJ_pl_gauge_base_Null_gauge = nullptr;
+                                    stockGauge.mpOBJ_pl_gauge_base_Null_gather_light = nullptr;
+                                    if (pl_gauge_base->mpChildRoot != nullptr) {
+                                        cGUIObject* t5 = pl_gauge_base->mpChildRoot->getObjectFromId(31u);
+                                        cGUIObjRoot* t6 = pl_gauge_base->mpChildRoot;
+                                        stockGauge.mpOBJ_pl_gauge_base_ColorAdjust = static_cast<cGUIObjColorAdjust*>(t5);
+                                        if (t6 == nullptr) {
+                                            stockGauge.mpOBJ_pl_gauge_base_gather_light = nullptr;
+                                        } else {
+                                            stockGauge.mpOBJ_pl_gauge_base_gather_light = static_cast<cGUIObjTexture*>(t6->getObjectFromId(30u));
+                                        }
+                                    } else {
+                                        stockGauge.mpOBJ_pl_gauge_base_ColorAdjust = nullptr;
+                                        stockGauge.mpOBJ_pl_gauge_base_gather_light = nullptr;
+                                    }
+                                } else {
+                                    cGUIObject* t2 = pl_gauge_base->mpChildRoot->getObjectFromId(2u);
+                                    cGUIObjRoot* t3 = pl_gauge_base->mpChildRoot;
+                                    stockGauge.mpOBJ_pl_gauge_base_Null_gauge = static_cast<cGUIObjNull*>(t2);
+                                    if (t3 == nullptr) {
+                                        stockGauge.mpOBJ_pl_gauge_base_Null_gather_light = nullptr;
+                                        if (pl_gauge_base->mpChildRoot != nullptr) {
+                                            cGUIObject* t5 = pl_gauge_base->mpChildRoot->getObjectFromId(31u);
+                                            cGUIObjRoot* t6 = pl_gauge_base->mpChildRoot;
+                                            stockGauge.mpOBJ_pl_gauge_base_ColorAdjust = static_cast<cGUIObjColorAdjust*>(t5);
+                                            if (t6 == nullptr) {
+                                                stockGauge.mpOBJ_pl_gauge_base_gather_light = nullptr;
+                                            } else {
+                                                stockGauge.mpOBJ_pl_gauge_base_gather_light = static_cast<cGUIObjTexture*>(t6->getObjectFromId(30u));
+                                            }
+                                        } else {
+                                            stockGauge.mpOBJ_pl_gauge_base_ColorAdjust = nullptr;
+                                            stockGauge.mpOBJ_pl_gauge_base_gather_light = nullptr;
+                                        }
+                                    } else {
+                                        cGUIObject* t4 = t3->getObjectFromId(28u);
+                                        if ((stockGauge.mpOBJ_pl_gauge_base_Null_gather_light = static_cast<cGUIObjNull*>(t4)) != nullptr) {
+                                            t4->setVisible(false);
+                                        }
+                                        if (pl_gauge_base->mpChildRoot != nullptr) {
+                                            cGUIObject* t5 = pl_gauge_base->mpChildRoot->getObjectFromId(31u);
+                                            cGUIObjRoot* t6 = pl_gauge_base->mpChildRoot;
+                                            stockGauge.mpOBJ_pl_gauge_base_ColorAdjust = static_cast<cGUIObjColorAdjust*>(t5);
+                                            if (t6 == nullptr) {
+                                                stockGauge.mpOBJ_pl_gauge_base_gather_light = nullptr;
+                                            } else {
+                                                stockGauge.mpOBJ_pl_gauge_base_gather_light = static_cast<cGUIObjTexture*>(t6->getObjectFromId(30u));
+                                            }
+                                        } else {
+                                            stockGauge.mpOBJ_pl_gauge_base_ColorAdjust = nullptr;
+                                            stockGauge.mpOBJ_pl_gauge_base_gather_light = nullptr;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    stockGauge.mpOBJ_fix_elelment_gauge_mask_full = nullptr;
+                    if (instAnimation->mpObjRoot != nullptr) {
+                        cGUIObjChildAnimationRoot* const pl_gauge_base = static_cast<cGUIObjChildAnimationRoot*>(instAnimation->mpObjRoot->getObjectFromId(28u));
+                        if (pl_gauge_base != nullptr) {
+                            stockGauge.mpOBJ_fix_elelment_gauge_pl_gauge_base = pl_gauge_base;
+                            if (pl_gauge_base->mpChildRoot != nullptr) {
+                                cGUIObject* t2 = pl_gauge_base->mpChildRoot->getObjectFromId(2u);
+                                cGUIObjRoot* t3 = pl_gauge_base->mpChildRoot;
+                                stockGauge.mpOBJ_pl_gauge_base_Null_gauge = static_cast<cGUIObjNull*>(t2);
+                                if (t3 != nullptr) {
+                                    cGUIObject* t4 = t3->getObjectFromId(28u);
+                                    if ((stockGauge.mpOBJ_pl_gauge_base_Null_gather_light = static_cast<cGUIObjNull*>(t4)) != nullptr) {
+                                        t4->setVisible(false);
+                                    }
+                                    if (pl_gauge_base->mpChildRoot != nullptr) {
+                                        cGUIObject* t5 = pl_gauge_base->mpChildRoot->getObjectFromId(31u);
+                                        cGUIObjRoot* t6 = pl_gauge_base->mpChildRoot;
+                                        stockGauge.mpOBJ_pl_gauge_base_ColorAdjust = static_cast<cGUIObjColorAdjust*>(t5);
+                                        if (t6 == nullptr) {
+                                            stockGauge.mpOBJ_pl_gauge_base_gather_light = nullptr;
+                                        } else {
+                                            stockGauge.mpOBJ_pl_gauge_base_gather_light = static_cast<cGUIObjTexture*>(t6->getObjectFromId(30u));
+                                        }
+                                    } else {
+                                        stockGauge.mpOBJ_pl_gauge_base_ColorAdjust = nullptr;
+                                        stockGauge.mpOBJ_pl_gauge_base_gather_light = nullptr;
+                                    }
+                                } else {
+                                    stockGauge.mpOBJ_pl_gauge_base_Null_gather_light = nullptr;
+                                    if (pl_gauge_base->mpChildRoot != nullptr) {
+                                        cGUIObject* t5 = pl_gauge_base->mpChildRoot->getObjectFromId(31u);
+                                        cGUIObjRoot* t6 = pl_gauge_base->mpChildRoot;
+                                        stockGauge.mpOBJ_pl_gauge_base_ColorAdjust = static_cast<cGUIObjColorAdjust*>(t5);
+                                        if (t6 == nullptr) {
+                                            stockGauge.mpOBJ_pl_gauge_base_gather_light = nullptr;
+                                        } else {
+                                            stockGauge.mpOBJ_pl_gauge_base_gather_light = static_cast<cGUIObjTexture*>(t6->getObjectFromId(30u));
+                                        }
+                                    } else {
+                                        stockGauge.mpOBJ_pl_gauge_base_ColorAdjust = nullptr;
+                                        stockGauge.mpOBJ_pl_gauge_base_gather_light = nullptr;
+                                    }
+                                }
+                            } else {
+                                stockGauge.mpOBJ_pl_gauge_base_Null_gauge = nullptr;
+                                stockGauge.mpOBJ_pl_gauge_base_Null_gather_light = nullptr;
+                                if (pl_gauge_base->mpChildRoot != nullptr) {
+                                    cGUIObject* t5 = pl_gauge_base->mpChildRoot->getObjectFromId(31u);
+                                    cGUIObjRoot* t6 = pl_gauge_base->mpChildRoot;
+                                    stockGauge.mpOBJ_pl_gauge_base_ColorAdjust = static_cast<cGUIObjColorAdjust*>(t5);
+                                    if (t6 == nullptr) {
+                                        stockGauge.mpOBJ_pl_gauge_base_gather_light = nullptr;
+                                    } else {
+                                        stockGauge.mpOBJ_pl_gauge_base_gather_light = static_cast<cGUIObjTexture*>(t6->getObjectFromId(30u));
+                                    }
+                                } else {
+                                    stockGauge.mpOBJ_pl_gauge_base_ColorAdjust = nullptr;
+                                    stockGauge.mpOBJ_pl_gauge_base_gather_light = nullptr;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        } else {
+            stockGauge.mpOBJ_fix_elelment_gauge_Null_flash = nullptr;
+            if (instAnimation->mpObjRoot != nullptr) {
+                cGUIObject* t1 = instAnimation->mpObjRoot->getObjectFromId(82u);
+                if ((stockGauge.mpOBJ_fix_elelment_gauge_mask_full = static_cast<cGUIObjPolygon*>(t1)) == nullptr) {
+                    if (instAnimation->mpObjRoot != nullptr) {
+                        cGUIObjChildAnimationRoot* const pl_gauge_base = static_cast<cGUIObjChildAnimationRoot*>(instAnimation->mpObjRoot->getObjectFromId(28u));
+                        if (pl_gauge_base != nullptr) {
+                            stockGauge.mpOBJ_fix_elelment_gauge_pl_gauge_base = pl_gauge_base;
+                            if (pl_gauge_base->mpChildRoot != nullptr) {
+                                cGUIObject* t2 = pl_gauge_base->mpChildRoot->getObjectFromId(2u);
+                                cGUIObjRoot* t3 = pl_gauge_base->mpChildRoot;
+                                stockGauge.mpOBJ_pl_gauge_base_Null_gauge = static_cast<cGUIObjNull*>(t2);
+                                if (t3 != nullptr) {
+                                    cGUIObject* t4 = t3->getObjectFromId(28u);
+                                    if ((stockGauge.mpOBJ_pl_gauge_base_Null_gather_light = static_cast<cGUIObjNull*>(t4)) != nullptr) {
+                                        t4->setVisible(false);
+                                    }
+                                    if (pl_gauge_base->mpChildRoot != nullptr) {
+                                        cGUIObject* t5 = pl_gauge_base->mpChildRoot->getObjectFromId(31u);
+                                        cGUIObjRoot* t6 = pl_gauge_base->mpChildRoot;
+                                        stockGauge.mpOBJ_pl_gauge_base_ColorAdjust = static_cast<cGUIObjColorAdjust*>(t5);
+                                        if (t6 == nullptr) {
+                                            stockGauge.mpOBJ_pl_gauge_base_gather_light = nullptr;
+                                        } else {
+                                            stockGauge.mpOBJ_pl_gauge_base_gather_light = static_cast<cGUIObjTexture*>(t6->getObjectFromId(30u));
+                                        }
+                                    } else {
+                                        stockGauge.mpOBJ_pl_gauge_base_ColorAdjust = nullptr;
+                                        stockGauge.mpOBJ_pl_gauge_base_gather_light = nullptr;
+                                    }
+                                } else {
+                                    stockGauge.mpOBJ_pl_gauge_base_Null_gather_light = nullptr;
+                                    if (pl_gauge_base->mpChildRoot != nullptr) {
+                                        cGUIObject* t5 = pl_gauge_base->mpChildRoot->getObjectFromId(31u);
+                                        cGUIObjRoot* t6 = pl_gauge_base->mpChildRoot;
+                                        stockGauge.mpOBJ_pl_gauge_base_ColorAdjust = static_cast<cGUIObjColorAdjust*>(t5);
+                                        if (t6 == nullptr) {
+                                            stockGauge.mpOBJ_pl_gauge_base_gather_light = nullptr;
+                                        } else {
+                                            stockGauge.mpOBJ_pl_gauge_base_gather_light = static_cast<cGUIObjTexture*>(t6->getObjectFromId(30u));
+                                        }
+                                    } else {
+                                        stockGauge.mpOBJ_pl_gauge_base_ColorAdjust = nullptr;
+                                        stockGauge.mpOBJ_pl_gauge_base_gather_light = nullptr;
+                                    }
+                                }
+                            } else {
+                                stockGauge.mpOBJ_pl_gauge_base_Null_gauge = nullptr;
+                                stockGauge.mpOBJ_pl_gauge_base_Null_gather_light = nullptr;
+                                if (pl_gauge_base->mpChildRoot != nullptr) {
+                                    cGUIObject* t5 = pl_gauge_base->mpChildRoot->getObjectFromId(31u);
+                                    cGUIObjRoot* t6 = pl_gauge_base->mpChildRoot;
+                                    stockGauge.mpOBJ_pl_gauge_base_ColorAdjust = static_cast<cGUIObjColorAdjust*>(t5);
+                                    if (t6 == nullptr) {
+                                        stockGauge.mpOBJ_pl_gauge_base_gather_light = nullptr;
+                                    } else {
+                                        stockGauge.mpOBJ_pl_gauge_base_gather_light = static_cast<cGUIObjTexture*>(t6->getObjectFromId(30u));
+                                    }
+                                } else {
+                                    stockGauge.mpOBJ_pl_gauge_base_ColorAdjust = nullptr;
+                                    stockGauge.mpOBJ_pl_gauge_base_gather_light = nullptr;
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    t1->setVisible(false);
+                    if (instAnimation->mpObjRoot != nullptr) {
+                        cGUIObjChildAnimationRoot* const pl_gauge_base = static_cast<cGUIObjChildAnimationRoot*>(instAnimation->mpObjRoot->getObjectFromId(28u));
+                        if (pl_gauge_base != nullptr) {
+                            stockGauge.mpOBJ_fix_elelment_gauge_pl_gauge_base = pl_gauge_base;
+                            if (pl_gauge_base->mpChildRoot != nullptr) {
+                                cGUIObject* t2 = pl_gauge_base->mpChildRoot->getObjectFromId(2u);
+                                cGUIObjRoot* t3 = pl_gauge_base->mpChildRoot;
+                                stockGauge.mpOBJ_pl_gauge_base_Null_gauge = static_cast<cGUIObjNull*>(t2);
+                                if (t3 != nullptr) {
+                                    cGUIObject* t4 = t3->getObjectFromId(28u);
+                                    if ((stockGauge.mpOBJ_pl_gauge_base_Null_gather_light = static_cast<cGUIObjNull*>(t4)) != nullptr) {
+                                        t4->setVisible(false);
+                                    }
+                                    if (pl_gauge_base->mpChildRoot != nullptr) {
+                                        cGUIObject* t5 = pl_gauge_base->mpChildRoot->getObjectFromId(31u);
+                                        cGUIObjRoot* t6 = pl_gauge_base->mpChildRoot;
+                                        stockGauge.mpOBJ_pl_gauge_base_ColorAdjust = static_cast<cGUIObjColorAdjust*>(t5);
+                                        if (t6 == nullptr) {
+                                            stockGauge.mpOBJ_pl_gauge_base_gather_light = nullptr;
+                                        } else {
+                                            stockGauge.mpOBJ_pl_gauge_base_gather_light = static_cast<cGUIObjTexture*>(t6->getObjectFromId(30u));
+                                        }
+                                    } else {
+                                        stockGauge.mpOBJ_pl_gauge_base_ColorAdjust = nullptr;
+                                        stockGauge.mpOBJ_pl_gauge_base_gather_light = nullptr;
+                                    }
+                                } else {
+                                    stockGauge.mpOBJ_pl_gauge_base_Null_gather_light = nullptr;
+                                    if (pl_gauge_base->mpChildRoot != nullptr) {
+                                        cGUIObject* t5 = pl_gauge_base->mpChildRoot->getObjectFromId(31u);
+                                        cGUIObjRoot* t6 = pl_gauge_base->mpChildRoot;
+                                        stockGauge.mpOBJ_pl_gauge_base_ColorAdjust = static_cast<cGUIObjColorAdjust*>(t5);
+                                        if (t6 == nullptr) {
+                                            stockGauge.mpOBJ_pl_gauge_base_gather_light = nullptr;
+                                        } else {
+                                            stockGauge.mpOBJ_pl_gauge_base_gather_light = static_cast<cGUIObjTexture*>(t6->getObjectFromId(30u));
+                                        }
+                                    } else {
+                                        stockGauge.mpOBJ_pl_gauge_base_ColorAdjust = nullptr;
+                                        stockGauge.mpOBJ_pl_gauge_base_gather_light = nullptr;
+                                    }
+                                }
+                            } else {
+                                stockGauge.mpOBJ_pl_gauge_base_Null_gauge = nullptr;
+                                stockGauge.mpOBJ_pl_gauge_base_Null_gather_light = nullptr;
+                                if (pl_gauge_base->mpChildRoot != nullptr) {
+                                    cGUIObject* t5 = pl_gauge_base->mpChildRoot->getObjectFromId(31u);
+                                    cGUIObjRoot* t6 = pl_gauge_base->mpChildRoot;
+                                    stockGauge.mpOBJ_pl_gauge_base_ColorAdjust = static_cast<cGUIObjColorAdjust*>(t5);
+                                    if (t6 == nullptr) {
+                                        stockGauge.mpOBJ_pl_gauge_base_gather_light = nullptr;
+                                    } else {
+                                        stockGauge.mpOBJ_pl_gauge_base_gather_light = static_cast<cGUIObjTexture*>(t6->getObjectFromId(30u));
+                                    }
+                                } else {
+                                    stockGauge.mpOBJ_pl_gauge_base_ColorAdjust = nullptr;
+                                    stockGauge.mpOBJ_pl_gauge_base_gather_light = nullptr;
+                                }
+                            }
+                        }
+                    }
+                }
+            } else {
+                stockGauge.mpOBJ_fix_elelment_gauge_mask_full = nullptr;
+                if (instAnimation->mpObjRoot != nullptr) {
+                    cGUIObjChildAnimationRoot* const pl_gauge_base = static_cast<cGUIObjChildAnimationRoot*>(instAnimation->mpObjRoot->getObjectFromId(28u));
+                    if (pl_gauge_base != nullptr) {
+                        stockGauge.mpOBJ_fix_elelment_gauge_pl_gauge_base = pl_gauge_base;
+                        if (pl_gauge_base->mpChildRoot != nullptr) {
+                            cGUIObject* t2 = pl_gauge_base->mpChildRoot->getObjectFromId(2u);
+                            cGUIObjRoot* t3 = pl_gauge_base->mpChildRoot;
+                            stockGauge.mpOBJ_pl_gauge_base_Null_gauge = static_cast<cGUIObjNull*>(t2);
+                            if (t3 != nullptr) {
+                                cGUIObject* t4 = t3->getObjectFromId(28u);
+                                if ((stockGauge.mpOBJ_pl_gauge_base_Null_gather_light = static_cast<cGUIObjNull*>(t4)) != nullptr) {
+                                    t4->setVisible(false);
+                                }
+                                if (pl_gauge_base->mpChildRoot != nullptr) {
+                                    cGUIObject* t5 = pl_gauge_base->mpChildRoot->getObjectFromId(31u);
+                                    cGUIObjRoot* t6 = pl_gauge_base->mpChildRoot;
+                                    stockGauge.mpOBJ_pl_gauge_base_ColorAdjust = static_cast<cGUIObjColorAdjust*>(t5);
+                                    if (t6 == nullptr) {
+                                        stockGauge.mpOBJ_pl_gauge_base_gather_light = nullptr;
+                                    } else {
+                                        stockGauge.mpOBJ_pl_gauge_base_gather_light = static_cast<cGUIObjTexture*>(t6->getObjectFromId(30u));
+                                    }
+                                } else {
+                                    stockGauge.mpOBJ_pl_gauge_base_ColorAdjust = nullptr;
+                                    stockGauge.mpOBJ_pl_gauge_base_gather_light = nullptr;
+                                }
+                            } else {
+                                stockGauge.mpOBJ_pl_gauge_base_Null_gather_light = nullptr;
+                                if (pl_gauge_base->mpChildRoot != nullptr) {
+                                    cGUIObject* t5 = pl_gauge_base->mpChildRoot->getObjectFromId(31u);
+                                    cGUIObjRoot* t6 = pl_gauge_base->mpChildRoot;
+                                    stockGauge.mpOBJ_pl_gauge_base_ColorAdjust = static_cast<cGUIObjColorAdjust*>(t5);
+                                    if (t6 == nullptr) {
+                                        stockGauge.mpOBJ_pl_gauge_base_gather_light = nullptr;
+                                    } else {
+                                        stockGauge.mpOBJ_pl_gauge_base_gather_light = static_cast<cGUIObjTexture*>(t6->getObjectFromId(30u));
+                                    }
+                                } else {
+                                    stockGauge.mpOBJ_pl_gauge_base_ColorAdjust = nullptr;
+                                    stockGauge.mpOBJ_pl_gauge_base_gather_light = nullptr;
+                                }
+                            }
+                        } else {
+                            stockGauge.mpOBJ_pl_gauge_base_Null_gauge = nullptr;
+                            stockGauge.mpOBJ_pl_gauge_base_Null_gather_light = nullptr;
+                            if (pl_gauge_base->mpChildRoot != nullptr) {
+                                cGUIObject* t5 = pl_gauge_base->mpChildRoot->getObjectFromId(31u);
+                                cGUIObjRoot* t6 = pl_gauge_base->mpChildRoot;
+                                stockGauge.mpOBJ_pl_gauge_base_ColorAdjust = static_cast<cGUIObjColorAdjust*>(t5);
+                                if (t6 == nullptr) {
+                                    stockGauge.mpOBJ_pl_gauge_base_gather_light = nullptr;
+                                } else {
+                                    stockGauge.mpOBJ_pl_gauge_base_gather_light = static_cast<cGUIObjTexture*>(t6->getObjectFromId(30u));
+                                }
+                            } else {
+                                stockGauge.mpOBJ_pl_gauge_base_ColorAdjust = nullptr;
+                                stockGauge.mpOBJ_pl_gauge_base_gather_light = nullptr;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void uGUIGauge::updateStockGauge(uHuman* human) {
@@ -306,9 +991,26 @@ __attribute__((weak)) void uGUIGauge::updateStockGauge(uHuman* human) {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIGauge::updateSorcerer(uHuman* human) {
-    DDON_STUB("uGUIGauge::updateSorcerer")
-    /* stub */
+void uGUIGauge::updateSorcerer(uHuman* human) {
+    if (human == nullptr) {
+        return;
+    }
+    const nHuman::JOB_ENUM job_enum = human->getJob();
+    if (job_enum == nHuman::JOB_ID_06) {
+        cpJob06* const job = human->mpJob06;
+        if (job != nullptr && job->isExistIceBarrett()) {
+            MtStringEx<32> tmp;
+            tmp.format("%u", job->getIceRemainingBullets());
+            cGUIUtility::setMessage(mpOBJ_msg_fix_gauge_m_num06, tmp);
+            if (mpOBJ_msg_fix_gauge_m_skill != nullptr && mpOBJ_msg_fix_gauge_m_skill->getMessageWidth() <= 0.0f) {
+                cAcquirement::cCustomSkillData* custom_skill_data = static_cast<sGUIExt*>(sGUI::getInstance())->getCustomSkillData(6);
+                if (custom_skill_data != nullptr) {
+                    const MT_CTSTR job06_cs13_name = static_cast<sGUIExt*>(sGUI::getInstance())->getCustomSkillName(6, 13);
+                    cGUIUtility::setMessage(mpOBJ_msg_fix_gauge_m_skill, job06_cs13_name);
+                }
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void uGUIGauge::updateName(uGUIGauge::GaugePtr& gaugePtr, uGUIGauge::cGaugeInfo& gaugeInfo, const cContextInstHm& contextInstHm, bool isMyPlayer, bool isPawn) {
@@ -316,9 +1018,43 @@ __attribute__((weak)) void uGUIGauge::updateName(uGUIGauge::GaugePtr& gaugePtr, 
     /* stub */
 }
 
-__attribute__((weak)) void uGUIGauge::updateHp(uGUIGauge::GaugePtr& gaugePtr, uGUIGauge::cGaugeInfo& gaugeInfo, const cContextInstHm& contextInstHm, f32 hpMaxRate, u8 jobId, bool isFlowChange) {
-    DDON_STUB("uGUIGauge::updateHp")
-    /* stub */
+void uGUIGauge::updateHp(uGUIGauge::GaugePtr& gaugePtr, uGUIGauge::cGaugeInfo& gaugeInfo, const cContextInstHm& contextInstHm, f32 hpMaxRate, u8 jobId, bool isFlowChange) {
+    cGUIUtility::setVisible(gaugePtr.mpHpWhiteObj, true);
+    cGUIUtility::setVisible(gaugePtr.mpHpValueObj, true);
+    const HP_DATATYPE hp = cContextInterface::getHp(&contextInstHm, nullptr, 0);
+    const HP_DATATYPE hp_latest = gaugeInfo.mHpLatest;
+    const HP_DATATYPE hp_max = static_cast<HP_DATATYPE>(cContextInterface::getHpMax(&contextInstHm, nullptr, 0) / hpMaxRate);
+    const HP_DATATYPE hp_max_latest = gaugeInfo.mHpMaxLatest;
+    const HP_DATATYPE hp_white = cContextInterface::getHpWhite(&contextInstHm, nullptr);
+    const HP_DATATYPE hp_white_latest = gaugeInfo.mHpWhiteLatest;
+    if (hp_max > 0.0f && (jobId != gaugeInfo.mJobLatest || hp != hp_latest || hp_max != hp_max_latest || hp_white != hp_white_latest || isFlowChange)) {
+        cGUIObjMessage* const obj_msg_hp_value = gaugePtr.mpHpValueObj;
+        if (obj_msg_hp_value != nullptr) {
+            MtStringEx<128> value_str;
+            value_str.format("%llu", hp);
+            obj_msg_hp_value->setMessage(value_str.ptr(), value_str.length());
+        }
+        const f32 hp_rate = static_cast<f32>(static_cast<f64>(hp) / static_cast<f64>(hp_max));
+        if (hp_rate * 100.0f > 30.0f) {
+            cGUIUtility::setVisible(gaugePtr.mpHpObj, true);
+            cGUIUtility::setVisible(gaugePtr.mpHpDyingObj, false);
+            setStatusGauge(gaugePtr.mpHpObj, nullptr, hp_rate, 1.0f, true);
+        } else {
+            cGUIUtility::setVisible(gaugePtr.mpHpObj, false);
+            cGUIUtility::setVisible(gaugePtr.mpHpDyingObj, true);
+            setStatusGauge(gaugePtr.mpHpDyingObj, nullptr, hp_rate, 1.0f, true);
+        }
+        const f32 hp_white_rate = static_cast<f32>(static_cast<f64>(hp_white) / static_cast<f64>(hp_max));
+        setStatusGauge(gaugePtr.mpHpWhiteObj, nullptr, hp_white_rate, 1.0f, true);
+        if (jobId != gaugeInfo.mJobLatest) {
+            gaugeInfo.mHpLatest = gaugeInfo.mHpWhiteLatest = gaugeInfo.mHpMaxLatest = 0xffffffffffffffff;
+        } else {
+            gaugeInfo.mHpLatest = hp;
+            gaugeInfo.mHpMaxLatest = hp_max;
+            gaugeInfo.mHpWhiteLatest = hp_white;
+        }
+    }
+    cGUIUtility::SetCurseGaugeObj(gaugePtr.mpHpCurseObj, hpMaxRate);
 }
 
 __attribute__((weak)) void uGUIGauge::updateReviveNum(uGUIGauge::GaugePtr& gaugePtr, uGUIGauge::cGaugeInfo& gaugeInfo, const cContextInstHm& contextInstHm, bool isMyPlayer, bool isPawn) {
@@ -331,7 +1067,7 @@ __attribute__((weak)) void uGUIGauge::updateAbilityLine(const cContextInstHm& co
     /* stub */
 }
 
-__attribute__((weak)) bool uGUIGauge::updateLostTimer(uGUIGauge::GaugePtr& gaugePtr, uGUIGauge::cGaugeInfo& gaugeInfo, const cContextInstHm& contextInstHm) {
+bool uGUIGauge::updateLostTimer(uGUIGauge::GaugePtr& gaugePtr, uGUIGauge::cGaugeInfo& gaugeInfo, const cContextInstHm& contextInstHm) {
     bool is_down = false;
     const u32 state_live = cContextInterface::getStateLive(&contextInstHm, nullptr);
     if (state_live == cState::STATE_INJURED) {
@@ -368,39 +1104,48 @@ __attribute__((weak)) bool uGUIGauge::updateLostTimer(uGUIGauge::GaugePtr& gauge
     return is_down;
 }
 
-__attribute__((weak)) void uGUIGauge::updateRescueGauge(uGUIGauge::GaugePtr& gaugePtr, const cContextInstHm& contextInstHm) {
+void uGUIGauge::updateRescueGauge(uGUIGauge::GaugePtr& gaugePtr, const cContextInstHm& contextInstHm) {
     cGUIObjChildAnimationRoot* const gauge_rescue_obj = gaugePtr.mpRescueObj;
     if (gauge_rescue_obj == nullptr) {
         return;
     }
-    f32 rescue_rate = 0.0f;
     uHuman* const human = sPlayerManager::getInstance()->getPlayer(&contextInstHm);
-    // workaround
-    if (human != nullptr && ((*reinterpret_cast<const u32*>(reinterpret_cast<const u8*>(human) + 0x10) & 7u) - 1u) <= 1u) {
-        cpStateManager* const state_live = human->getStateLivePtr();
-        if (state_live != nullptr && state_live->getStateNo() == cState::STATE_INJURED) {
-            cStateLiveInjured* const state_injured = static_cast<cStateLiveInjured*>(state_live->mpCurrentState);
-            if (state_injured != nullptr) {
-                // workaround
-                const f32 max_time = *reinterpret_cast<const f32*>(reinterpret_cast<const u8*>(state_injured) + 0x1c);
-                if (max_time > 0.0f) {
-                    // workaround
-                    const f32 now_time = *reinterpret_cast<const f32*>(reinterpret_cast<const u8*>(state_injured) + 0x18);
-                    rescue_rate = (max_time - now_time) / max_time;
+    if (human != nullptr) {
+        if (human->isEnable()) {
+            cpStateManager* const state_live = human->getStateLivePtr();
+            if (state_live != nullptr) {
+                if (state_live->getStateNo() == 513) {
+                    cStateLiveInjured* const state_injured = static_cast<cStateLiveInjured*>(state_live->mpCurrentState);
+                    if (state_injured != nullptr) {
+                        const f32 max_time = state_injured->getMaxResPawnTime();
+                        if (max_time > 0.0f) {
+                            if (((max_time - state_injured->getNowResPawnTime()) / max_time) > 0.0f) {
+                                gauge_rescue_obj->setCurrentFrame(((max_time - state_injured->getNowResPawnTime()) / max_time) * static_cast<float>(gauge_rescue_obj->mFrameCount), true);
+                                gauge_rescue_obj->setVisible(true);
+                            } else {
+                                gauge_rescue_obj->setVisible(false);
+                            }
+                        } else {
+                            gauge_rescue_obj->setVisible(false);
+                        }
+                    } else {
+                        gauge_rescue_obj->setVisible(false);
+                    }
+                } else {
+                    gauge_rescue_obj->setVisible(false);
                 }
+            } else {
+                gauge_rescue_obj->setVisible(false);
             }
+        } else {
+            gauge_rescue_obj->setVisible(false);
         }
+    } else {
+        gauge_rescue_obj->setVisible(false);
     }
-    const bool is_visible = rescue_rate > 0.0f;
-    if (is_visible) {
-        // workaround
-        const f32 frame = static_cast<f32>(*reinterpret_cast<const u16*>(reinterpret_cast<const u8*>(gauge_rescue_obj) + 0x5c));
-        gauge_rescue_obj->setCurrentFrame(rescue_rate * frame, true);
-    }
-    gauge_rescue_obj->setVisible(is_visible);
 }
 
-__attribute__((weak)) void uGUIGauge::updateState(uGUIGauge::GaugePtr& gaugePtr, const cContextInstHm& contextInstHm, bool isDead) {
+void uGUIGauge::updateState(uGUIGauge::GaugePtr& gaugePtr, const cContextInstHm& contextInstHm, bool isDead) {
     MT_CTSTR state_str = nullptr;
     if (cContextInterface::isSessionLost(&contextInstHm)) {
         state_str = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(
@@ -477,9 +1222,8 @@ inline uGUIGauge::cGaugeInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_
 
 uGUIGauge::cGaugeInfo::MyDTI uGUIGauge::cGaugeInfo::DTI("uGUIGauge::cGaugeInfo", &::MtObject::DTI, 200ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIGauge::cGaugeInfo::MyDTI::newInstance() const {
-    DDON_STUB("uGUIGauge::cGaugeInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIGauge::cGaugeInfo::MyDTI::newInstance() const {
+    return new (16u) cGaugeInfo;
 }
 
 u32 uGUIGauge::IOcdIcon::getOcdIconParamNum() const {
@@ -503,9 +1247,8 @@ nGUIExt::OcdIconParam& uGUIGauge::IOcdIcon::refOcdIconParam(u32 paramIndex) {
     return mGaugeInfo.mStatusInfos[paramIndex].mParam;
 }
 
-__attribute__((weak)) bool uGUIGauge::IOcdIcon::isOcdActive(u32 ocdId) const {
-    DDON_STUB("uGUIGauge::IOcdIcon::isOcdActive")
-    return {};
+bool uGUIGauge::IOcdIcon::isOcdActive(u32 ocdId) const {
+    return cContextInterface::isOcdActive(&mContextInstHm, nullptr, ocdId);
 }
 
 bool uGUIGauge::IOcdIcon::isOcdAccumulating(u32 ocdId) const {

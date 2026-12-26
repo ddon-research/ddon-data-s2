@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "rkThinkData.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -12,6 +13,9 @@
 #include "../../MT/MtStream.h"
 #include "../../XFramework/cResource.h"
 #include "../../generated/shared/nDDOIO.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
@@ -20,7 +24,7 @@ const MtDTI& kTHINKDATA::getDTI() const {
     return kTHINKDATA::DTI;
 }
 
-__attribute__((weak)) void kTHINKDATA::operator delete(void* p_addr) {
+void kTHINKDATA::operator delete(void* p_addr) {
     kTHINKDATA::getAllocator()->memFree(p_addr);
 }
 
@@ -103,12 +107,7 @@ void kTHINKDATA::save(MtDataWriter& w) {
     w.writeF32(fusr_param[4]);
 }
 
-inline kTHINKDATA::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-kTHINKDATA::MyDTI kTHINKDATA::DTI("kTHINKDATA", &::MtObject::DTI, 168ul, 0u, 0u);
-
 MtObject* kTHINKDATA::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) kTHINKDATA;
 }
 
@@ -120,7 +119,7 @@ rkThinkData::~rkThinkData() {
     destruct();
 }
 
-__attribute__((weak)) bool rkThinkData::load(MtStream& in) {
+bool rkThinkData::load(MtStream& in) {
     MtDataReader r(in, 4096);
     if (r.readU32() != 0x6e6570) {
         return false;
@@ -149,7 +148,7 @@ __attribute__((weak)) bool rkThinkData::load(MtStream& in) {
     return true;
 }
 
-__attribute__((weak)) bool rkThinkData::save(MtStream& out) {
+bool rkThinkData::save(MtStream& out) {
     MtDataWriter w(out, 4096, 4096);
     w.writeU32(0x6e6570);
     w.writeU32(DATA_VERSION);
@@ -190,11 +189,15 @@ kTHINKDATA* rkThinkData::getInfo(s32 type, u32 index) const {
     return nullptr;
 }
 
+MtObject* rkThinkData::MyDTI::newInstance() const {
+    return new (16u) rkThinkData;
+}
+
 inline rkThinkData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 rkThinkData::MyDTI rkThinkData::DTI("rkThinkData", &::cResource::DTI, 1656ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* rkThinkData::MyDTI::newInstance() const {
-    return new (16u) rkThinkData;
-}
+inline kTHINKDATA::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+kTHINKDATA::MyDTI kTHINKDATA::DTI("kTHINKDATA", &::MtObject::DTI, 168ul, 0u, 0u);
 

@@ -352,6 +352,10 @@ inline nJobParam::cHumanBaseInfo::cHumanBaseInfo() {
     this->mMaxLostNum_pri = 0;
 }
 
+inline nJobParam::cHumanBaseInfo::~cHumanBaseInfo() {
+    return;
+}
+
 inline f32 nJobParam::cHumanBaseInfo::getHP() const {
     return this->mHP_pri;
 }
@@ -364,10 +368,6 @@ inline f32 nJobParam::cHumanBaseInfo::getMaxHP() const {
     return this->mMaxHP_pri;
 }
 
-inline void nJobParam::cHumanBaseInfo::setMaxHP(f32 NewValue) {
-    this->mMaxHP_pri = NewValue;
-}
-
 inline f32 nJobParam::cHumanBaseInfo::getFinalMaxHPPrivate() const {
     return this->mFinalMaxHP_pri;
 }
@@ -378,10 +378,6 @@ inline void nJobParam::cHumanBaseInfo::setFinalMaxHPPrivate(f32 NewValue) {
 
 inline u32 nJobParam::cHumanBaseInfo::getFinalMaxHPCheatCheckPrivate() const {
     return this->mFinalMaxHPCheatCheck_pri;
-}
-
-inline void nJobParam::cHumanBaseInfo::setFinalMaxHPCheatCheckPrivate(u32 NewValue) {
-    this->mFinalMaxHPCheatCheck_pri = NewValue;
 }
 
 inline f32 nJobParam::cHumanBaseInfo::getStamina() const {
@@ -470,6 +466,10 @@ inline u32 nJobParam::cHumanBaseInfo::getGainMDef() const {
 
 inline void nJobParam::cHumanBaseInfo::setGainMDef(u32 NewValue) {
     this->mGainMDef_pri = NewValue;
+}
+
+inline void nJobParam::cHumanBaseInfo::setFinalMaxHPCheatCheck(f32 hp) {
+    this->mFinalMaxHPCheatCheck_pri = static_cast<unsigned int>(~static_cast<long>(hp));
 }
 
 inline void* nJobParam::cJobInfo::operator new(size_t sz, void* p_addr) {
@@ -716,12 +716,197 @@ inline u8 nJobParam::cJobInfo::getItemSealResist() const {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* nJobParam::cHumanBaseInfo::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::nJobParam::cHumanBaseInfo::DTI);
+}
+
+inline void* nJobParam::cHumanBaseInfo::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::nJobParam::cHumanBaseInfo::DTI.getID());
+}
+
 inline void nJobParam::cJobInfo::operator delete[](void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nJobParam::cJobInfo::DTI)->memFree(p_addr);
 }
 
 inline void* nJobParam::cJobInfo::operator new[](size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nJobParam::cJobInfo::DTI)->memAlloc(sz, align, ::nJobParam::cJobInfo::DTI.::MtDTI::getID());
+}
+
+inline void nJobParam::cJobInfo::setAbsorbResist(u8 NewValue) {
+    mAbsorbResist_pri = NewValue;
+}
+
+inline void nJobParam::cJobInfo::setAtk(u32 NewValue) {
+    mAtk_pri = NewValue;
+}
+
+inline void nJobParam::cJobInfo::setAtkDownResist(u8 NewValue) {
+    mAtkDownResist_pri = NewValue;
+}
+
+inline void nJobParam::cJobInfo::setConstitution(u32 NewValue) {
+    mConstitution_pri = NewValue;
+}
+
+inline void nJobParam::cJobInfo::setCurseResist(u8 NewValue) {
+    mCurseResist_pri = NewValue;
+}
+
+inline void nJobParam::cJobInfo::setDarkElmResist(u8 NewValue) {
+    mDarkElmResist_pri = NewValue;
+}
+
+inline void nJobParam::cJobInfo::setDarkReduceResist(u8 NewValue) {
+    mDarkReduceResist_pri = NewValue;
+}
+
+inline void nJobParam::cJobInfo::setDarkResist(s16 NewValue) {
+    mDarkResist_pri = NewValue;
+}
+
+inline void nJobParam::cJobInfo::setDef(u32 NewValue) {
+    // unproven
+    mDef_pri = NewValue;
+}
+
+inline void nJobParam::cJobInfo::setDefDownResist(u8 NewValue) {
+    mDefDownResist_pri = NewValue;
+}
+
+inline void nJobParam::cJobInfo::setDownPower(u32 NewValue) {
+    // unproven
+    mDownPower_pri = NewValue;
+}
+
+inline void nJobParam::cJobInfo::setErosionResist(u8 NewValue) {
+    mErosionResist_pri = NewValue;
+}
+
+inline void nJobParam::cJobInfo::setExp(u64 NewValue) {
+    mExp_pri = NewValue;
+}
+
+inline void nJobParam::cJobInfo::setFireReduceResist(u8 NewValue) {
+    mFireReduceResist_pri = NewValue;
+}
+
+inline void nJobParam::cJobInfo::setFireResist(s16 NewValue) {
+    mFireResist_pri = NewValue;
+}
+
+inline void nJobParam::cJobInfo::setFreezeResist(u8 NewValue) {
+    mFreezeResist_pri = NewValue;
+}
+
+inline void nJobParam::cJobInfo::setGoldResist(u8 NewValue) {
+    mGoldResist_pri = NewValue;
+}
+
+inline void nJobParam::cJobInfo::setGuts(u32 NewValue) {
+    mGuts_pri = NewValue;
+}
+
+inline void nJobParam::cJobInfo::setHolyReduceResist(u8 NewValue) {
+    mHolyReduceResist_pri = NewValue;
+}
+
+inline void nJobParam::cJobInfo::setHolyResist(s16 NewValue) {
+    mHolyResist_pri = NewValue;
+}
+
+inline void nJobParam::cJobInfo::setIceReduceResist(u8 NewValue) {
+    mIceReduceResist_pri = NewValue;
+}
+
+inline void nJobParam::cJobInfo::setIceResist(s16 NewValue) {
+    mIceResist_pri = NewValue;
+}
+
+inline void nJobParam::cJobInfo::setItemSealResist(u8 NewValue) {
+    mItemSealResist_pri = NewValue;
+}
+
+inline void nJobParam::cJobInfo::setJobPoint(u64 NewValue) {
+    mJobPoint_pri = NewValue;
+}
+
+inline void nJobParam::cJobInfo::setLv(u16 NewValue) {
+    mLv_pri = NewValue;
+}
+
+inline void nJobParam::cJobInfo::setMAtk(u32 NewValue) {
+    // unproven
+    mMAtk_pri = NewValue;
+}
+
+inline void nJobParam::cJobInfo::setMAtkDownResist(u8 NewValue) {
+    mMAtkDownResist_pri = NewValue;
+}
+
+inline void nJobParam::cJobInfo::setMDef(u32 NewValue) {
+    // unproven
+    mMDef_pri = NewValue;
+}
+
+inline void nJobParam::cJobInfo::setMDefDownResist(u8 NewValue) {
+    mMDefDownResist_pri = NewValue;
+}
+
+inline void nJobParam::cJobInfo::setOilResist(u8 NewValue) {
+    mOilResist_pri = NewValue;
+}
+
+inline void nJobParam::cJobInfo::setPoisonResist(u8 NewValue) {
+    mPoisonResist_pri = NewValue;
+}
+
+inline void nJobParam::cJobInfo::setSealResist(u8 NewValue) {
+    mSealResist_pri = NewValue;
+}
+
+inline void nJobParam::cJobInfo::setShockResist(u8 NewValue) {
+    mShockResist_pri = NewValue;
+}
+
+inline void nJobParam::cJobInfo::setSleepResist(u8 NewValue) {
+    mSleepResist_pri = NewValue;
+}
+
+inline void nJobParam::cJobInfo::setSlowResist(u8 NewValue) {
+    mSlowResist_pri = NewValue;
+}
+
+inline void nJobParam::cJobInfo::setSoftResist(u8 NewValue) {
+    mSoftResist_pri = NewValue;
+}
+
+inline void nJobParam::cJobInfo::setSpreadResist(u8 NewValue) {
+    mSpreadResist_pri = NewValue;
+}
+
+inline void nJobParam::cJobInfo::setStanPower(u32 NewValue) {
+    // unproven
+    mStanPower_pri = NewValue;
+}
+
+inline void nJobParam::cJobInfo::setStoneResist(u8 NewValue) {
+    mStoneResist_pri = NewValue;
+}
+
+inline void nJobParam::cJobInfo::setStunResist(u8 NewValue) {
+    mStunResist_pri = NewValue;
+}
+
+inline void nJobParam::cJobInfo::setThunderReduceResist(u8 NewValue) {
+    mThunderReduceResist_pri = NewValue;
+}
+
+inline void nJobParam::cJobInfo::setThunderResist(s16 NewValue) {
+    mThunderResist_pri = NewValue;
+}
+
+inline void nJobParam::cJobInfo::setWetResist(u8 NewValue) {
+    mWetResist_pri = NewValue;
 }
 
 inline void nJobParam::cHumanBaseInfo::operator delete(void* p_addr) {

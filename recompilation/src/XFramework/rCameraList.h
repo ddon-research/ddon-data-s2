@@ -17,6 +17,7 @@ class MtStream;
 class MtVector3;
 namespace nMotion { struct CURVE_PARAM; }
 namespace nMotion { struct MOTION_PARAM; }
+class uMotionCamera;
 
 // Declarations
 class rCameraList;
@@ -33,6 +34,7 @@ using u32 = unsigned int;
 
 class rCameraList : public cResource
 {
+    friend class uMotionCamera;
 public:
     class MyDTI;
     struct CAMERA_LIST_HDR;
@@ -124,6 +126,15 @@ inline rCameraList::rCameraList() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline const rCameraList::CAMERA_INFO* rCameraList::getCameraInfo(u32 index) const {
+    if (mpHdr != nullptr) {
+        if (index < mpHdr->camera_num) {
+            return mpHdr->pcamera[index];
+        }
+    }
+    return nullptr;
+}
 
 inline void* rCameraList::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rCameraList::DTI)->memAlloc(sz, align, ::rCameraList::DTI.::MtDTI::mID);

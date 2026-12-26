@@ -7,8 +7,15 @@
 struct SceNgs2BufferAllocator;
 struct SceNgs2ContextBufferInfo;
 struct SceNgs2RackOption;
+struct SceNgs2RenderBufferInfo;
 struct SceNgs2SystemOption;
 struct SceNgs2UserFxProcessContext;
+struct SceNgs2VoiceEventParam;
+struct SceNgs2VoiceMatrixLevelsParam;
+struct SceNgs2VoiceParamHeader;
+struct SceNgs2VoicePatchParam;
+struct SceNgs2VoicePortMatrixParam;
+struct SceNgs2VoicePortVolumeParam;
 struct SceNgs2VoiceState;
 struct SceNgs2WaveformBlock;
 struct SceNgs2WaveformFormat;
@@ -19,13 +26,18 @@ using __int32_t = int;
 using int32_t = __int32_t;
 using SceNgs2BufferAllocHandler = int32_t(*)(SceNgs2ContextBufferInfo*);
 using SceNgs2BufferFreeHandler = int32_t(*)(SceNgs2ContextBufferInfo*);
-using _Sizet = long unsigned int;
-using __uint32_t = unsigned int;
 using __uint64_t = long unsigned int;
 using __uintptr_t = __uint64_t;
-using size_t = _Sizet;
-using uint32_t = __uint32_t;
 using uintptr_t = __uintptr_t;
+using SceNgs2Handle = uintptr_t;
+using _Sizet = long unsigned int;
+using __int16_t = short;
+using __uint16_t = unsigned short;
+using __uint32_t = unsigned int;
+using int16_t = __int16_t;
+using size_t = _Sizet;
+using uint16_t = __uint16_t;
+using uint32_t = __uint32_t;
 
 struct SceNgs2BufferAllocator
 {
@@ -58,6 +70,15 @@ public:
     uint32_t aReserved[20];  // offset: 0x30
 };
 
+struct SceNgs2RenderBufferInfo
+{
+public:
+    void* buffer;  // offset: 0x0
+    size_t bufferSize;  // offset: 0x8
+    uint32_t waveformType;  // offset: 0x10
+    uint32_t numChannels;  // offset: 0x14
+};
+
 struct SceNgs2SystemOption
 {
 public:
@@ -81,6 +102,39 @@ public:
     uint32_t numChannels;  // offset: 0x24
     uint32_t numGrainSamples;  // offset: 0x28
     uint32_t sampleRate;  // offset: 0x2c
+};
+
+struct SceNgs2VoiceParamHeader
+{
+public:
+    uint16_t size;  // offset: 0x0
+    int16_t next;  // offset: 0x2
+    uint32_t id;  // offset: 0x4
+};
+
+struct SceNgs2VoicePatchParam
+{
+public:
+    SceNgs2VoiceParamHeader header;  // offset: 0x0
+    uint32_t port;  // offset: 0x8
+    uint32_t destInputId;  // offset: 0xc
+    SceNgs2Handle destHandle;  // offset: 0x10
+};
+
+struct SceNgs2VoicePortMatrixParam
+{
+public:
+    SceNgs2VoiceParamHeader header;  // offset: 0x0
+    uint32_t port;  // offset: 0x8
+    int32_t matrixId;  // offset: 0xc
+};
+
+struct SceNgs2VoicePortVolumeParam
+{
+public:
+    SceNgs2VoiceParamHeader header;  // offset: 0x0
+    uint32_t port;  // offset: 0x8
+    float level;  // offset: 0xc
 };
 
 struct SceNgs2VoiceState
@@ -129,4 +183,20 @@ public:
     uint32_t numDelaySamples;  // offset: 0x40
     uint32_t numBlocks;  // offset: 0x44
     SceNgs2WaveformBlock aBlock[4];  // offset: 0x48
+};
+
+struct SceNgs2VoiceEventParam
+{
+public:
+    SceNgs2VoiceParamHeader header;  // offset: 0x0
+    uint32_t eventId;  // offset: 0x8
+};
+
+struct SceNgs2VoiceMatrixLevelsParam
+{
+public:
+    SceNgs2VoiceParamHeader header;  // offset: 0x0
+    uint32_t matrixId;  // offset: 0x8
+    uint32_t numLevels;  // offset: 0xc
+    const float* aLevel;  // offset: 0x10
 };

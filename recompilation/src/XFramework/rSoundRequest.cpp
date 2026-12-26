@@ -11,6 +11,7 @@
 #include "../MT/MtObject.h"
 #include "../MT/MtStream.h"
 #include "cResource.h"
+#include "../generated/shared/nSound.constants.h"
 #include "rSoundBank.h"
 #include "rSoundSpeakerSet.h"
 #include "sResource.h"
@@ -22,7 +23,7 @@ inline void* rSoundRequest::operator new(size_t sz, u32 align) {
     return MtMemoryAllocator::getAllocator(rSoundRequest::DTI)->memAlloc(sz, align, rSoundRequest::DTI.mID);
 }
 
-__attribute__((weak)) void rSoundRequest::usage() {
+void rSoundRequest::usage() {
 }
 
 const MtDTI& rSoundRequest::getDTI() const {
@@ -35,7 +36,7 @@ rSoundRequest::~rSoundRequest() {
     freeMemory();
 }
 
-__attribute__((weak)) bool rSoundRequest::load(MtStream& in) {
+bool rSoundRequest::load(MtStream& in) {
     freeMemory();
     MtDataReader r(in, MtDataReader::DEFAULT_BUFFERSIZE);
     u32 size = r.getLength();
@@ -57,7 +58,7 @@ __attribute__((weak)) bool rSoundRequest::load(MtStream& in) {
     return createReqNoToIndexTbl();
 }
 
-__attribute__((weak)) bool rSoundRequest::save(MtStream& out) {
+bool rSoundRequest::save(MtStream& out) {
     if (mElementNum != 0) {
         MtDataWriter w(out, MtDataWriter::DEFAULT_BUFFERSIZE, MtDataWriter::DEFAULT_LABELSIZE);
         WriteHeader header;
@@ -167,7 +168,6 @@ MT_CTSTR rSoundRequest::getExt() const {
 }
 
 rSoundRequest::Element* rSoundRequest::getElement(u32 reqNo) const {
-    // Approximate from the ELF
     if (mpReqNoToIndexTbl != nullptr) {
         if (reqNo < mReqNoToIndexTblNum) {
             if (mpReqNoToIndexTbl[reqNo] != 0xFFFF) {
@@ -191,54 +191,139 @@ rSoundRequest::Element* rSoundRequest::getElement(u32 reqNo) const {
     return nullptr;
 }
 
-__attribute__((weak)) void rSoundRequest::freeMemory() {
+void rSoundRequest::freeMemory() {
+    // Approximate from the ELF
+    void* v10_3;
     if (mpRawData != nullptr) {
-        for (u32 i = 0; i < mElementNum; i++) {
-            if (mpElement[i].mpBank != nullptr) {
-                mpElement[i].mpBank->release();
-                mpElement[i].mpBank = nullptr;
+        u8* v3_3;
+        if (mElementNum == 0) {
+            v3_3 = mpRawData;
+        } else {
+            u32 v0_0 = mElementNum;
+            Element* v0_1 = mpElement;
+            unsigned int i0_3 = 0;
+            u32 v1_0;
+            Element* v1_1;
+            for (;;) {
+                rSoundBank* t0 = v0_1[i0_3].mpBank;
+                if (t0 == nullptr) {
+                    v1_0 = v0_0;
+                    v1_1 = v0_1;
+                } else {
+                    t0->release();
+                    Element* t1 = mpElement;
+                    t1[i0_3].mpBank = nullptr;
+                    v1_0 = mElementNum;
+                    v1_1 = t1;
+                }
+                if ((i0_3 + 1u) < v1_0) {
+                    v0_0 = v1_0;
+                    v0_1 = v1_1;
+                    i0_3 += 1u;
+                } else {
+                    break;
+                }
             }
+            v3_3 = mpRawData;
         }
-        MtMemoryAllocator::getAllocator(rSoundRequest::DTI)->memFree(mpRawData);
+        v10_3 = v3_3;
     } else {
-        for (u32 i = 0; i < mBankList.mLength; i++) {
-            rSoundBank* pBnk = static_cast<rSoundBank*>(mBankList.mpArray[i]);
-            if (pBnk != nullptr) {
-                pBnk->release();
+        if (mBankList.mLength != 0) {
+            u32 v4_0 = mBankList.mLength;
+            unsigned int i4_3 = 0;
+            u32 v5_0;
+            for (;;) {
+                MtObject* * t2 = mBankList.mpArray;
+                MtObject* t3 = t2[static_cast<int>(i4_3)];
+                if (t3 == nullptr) {
+                    v5_0 = v4_0;
+                } else {
+                    static_cast<cResource*>(t3)->release();
+                    v5_0 = mBankList.mLength;
+                }
+                if ((i4_3 + 1u) < v5_0) {
+                    v4_0 = v5_0;
+                    i4_3 += 1u;
+                } else {
+                    break;
+                }
             }
         }
-        if (mBankList.mpArray != nullptr) {
-            MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(mBankList.mpArray);
+        MtObject* * t4 = mBankList.mpArray;
+        if (t4 != nullptr) {
+            MtAllocator* t5 = MtMemoryAllocator::getAllocator(MtArray::DTI);
+            unsigned long t7 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t5) + 0);
+            MtObject* * t8 = mBankList.mpArray;
+            t5->memFree(static_cast<void*>(t8));
         }
         mBankList.mpArray = nullptr;
         mBankList.mBufsiz = 0;
         mBankList.mLength = 0;
-        for (u32 i = 0; i < mElementNum; i++) {
-            if (mpElement[i].mpBank != nullptr) {
-                mpElement[i].mpBank->release();
-                mpElement[i].mpBank = nullptr;
+        Element* v9_8;
+        if (mElementNum == 0) {
+            v9_8 = mpElement;
+        } else {
+            u32 v7_0 = mElementNum;
+            unsigned int i7_3 = 0;
+            Element* v7_8 = mpElement;
+            u32 v8_0;
+            Element* v8_7;
+            for (;;) {
+                rSoundBank* t9 = v7_8[i7_3].mpBank;
+                if (t9 == nullptr) {
+                    v8_0 = v7_0;
+                    v8_7 = v7_8;
+                } else {
+                    t9->release();
+                    Element* t10 = mpElement;
+                    t10[i7_3].mpBank = nullptr;
+                    v8_0 = mElementNum;
+                    v8_7 = t10;
+                }
+                if ((i7_3 + 1u) < v8_0) {
+                    v7_0 = v8_0;
+                    i7_3 += 1u;
+                    v7_8 = v8_7;
+                } else {
+                    v9_8 = v8_7;
+                    break;
+                }
             }
         }
-        MtMemoryAllocator::getAllocator(rSoundRequest::DTI)->memFree(mpElement);
-        MtMemoryAllocator::getAllocator(rSoundRequest::DTI)->memFree(mpSpeakerSets);
-        MtMemoryAllocator::getAllocator(rSoundRequest::DTI)->memFree(mpSpeakers);
-        MtMemoryAllocator::getAllocator(rSoundRequest::DTI)->memFree(mpDirectionalCurves);
-        MtMemoryAllocator::getAllocator(rSoundRequest::DTI)->memFree(mpDirectionalCurveElements);
+        MtAllocator* t11 = MtMemoryAllocator::getAllocator(rSoundRequest::DTI);
+        unsigned long t13 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t11) + 0);
+        t11->memFree(static_cast<void*>(v9_8));
+        void* t15 = mpSpeakerSets;
+        MtAllocator* t16 = MtMemoryAllocator::getAllocator(rSoundRequest::DTI);
+        unsigned long t18 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t16) + 0);
+        t16->memFree(t15);
+        void* t20 = mpSpeakers;
+        MtAllocator* t21 = MtMemoryAllocator::getAllocator(rSoundRequest::DTI);
+        unsigned long t23 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t21) + 0);
+        t21->memFree(t20);
+        void* t25 = mpDirectionalCurves;
+        MtAllocator* t26 = MtMemoryAllocator::getAllocator(rSoundRequest::DTI);
+        unsigned long t28 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t26) + 0);
+        t26->memFree(t25);
+        v10_3 = mpDirectionalCurveElements;
     }
+    MtAllocator* t29 = MtMemoryAllocator::getAllocator(rSoundRequest::DTI);
+    unsigned long t31 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t29) + 0);
+    t29->memFree(v10_3);
     mpRawData = nullptr;
     mpElement = nullptr;
     mElementNum = 0;
-    mpSpeakerSets = nullptr;
-    mpSpeakers = nullptr;
     mpDirectionalCurves = nullptr;
     mpDirectionalCurveElements = nullptr;
+    mpSpeakerSets = nullptr;
+    mpSpeakers = nullptr;
     mDirectionalCurveNum = 0;
     mDirectionalCurveElementNum = 0;
     mSpeakerSetNum = 0;
     mSpeakerNum = 0;
 }
 
-__attribute__((weak)) void rSoundRequest::setup() {
+void rSoundRequest::setup() {
     ReadHeader* header = reinterpret_cast<ReadHeader*>(mpRawData);
     mElementNum = header->numElement;
     mpElement = reinterpret_cast<Element*>(header + 1);
@@ -290,7 +375,7 @@ __attribute__((weak)) void rSoundRequest::setup() {
     }
 }
 
-__attribute__((weak)) bool rSoundRequest::createReqNoToIndexTbl() {
+bool rSoundRequest::createReqNoToIndexTbl() {
     u32 maxReqNo = 0;
     for (u32 i = 0; i < mElementNum; i++) {
         if (maxReqNo < mpElement[i].mReqNo) {
@@ -316,7 +401,7 @@ inline rSoundRequest::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 
 rSoundRequest::MyDTI rSoundRequest::DTI("rSoundRequest", &::cResource::DTI, 232ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* rSoundRequest::MyDTI::newInstance() const {
+MtObject* rSoundRequest::MyDTI::newInstance() const {
     return new (16u) rSoundRequest;
 }
 

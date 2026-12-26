@@ -264,6 +264,85 @@ inline void uGUIBazaar::updateTime() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "uGUIBazaarDealSheet.h"
+#include "uGUIPopTopSel.h"
+
+inline u32 uGUIBazaar::getDealSheetCommandSelNo() {
+    return mCommandResult;
+}
+
+inline f32 uGUIBazaar::getDealSheetHSize() {
+    if (mpDealSheet != nullptr) {
+        return mpDealSheet->getSelHSize();
+    }
+    return 0.0f;
+}
+
+inline u32 uGUIBazaar::getDealSheetSelectNo() {
+    if (mpDealSheet != nullptr) {
+        return mpDealSheet->getSelectNo();
+    }
+    return 0;
+}
+
+inline u32 uGUIBazaar::getDealSheetSelectTag() {
+    if (mpDealSheet != nullptr) {
+        return mpDealSheet->getSelectTag();
+    }
+    return 11;
+}
+
+inline u32 uGUIBazaar::getTopMenuPos() {
+    if (mpTopSel != nullptr) {
+        return mpTopSel->getSelectPos();
+    }
+    return 0;
+}
+
+inline void* uGUIBazaar::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIBazaar::DTI)->memAlloc(sz, align, ::uGUIBazaar::DTI.::MtDTI::getID());
+}
+
+inline uGUIBazaar::uGUIBazaar() : uGUIBase(0, false) {
+    mpGUIRes = nullptr;
+    mpGMDRes = nullptr;
+    mpInstDealSheet = nullptr;
+    mpInstItemSearch = nullptr;
+    mpInstHistory = nullptr;
+    mpInstItemList = nullptr;
+    mpInstPriceSetting = nullptr;
+    mpInstItemDetail = nullptr;
+    mpInstItemBox = nullptr;
+    mpInstSystemMsg = nullptr;
+    mpInstAnnounce = nullptr;
+    mpInstBuy = nullptr;
+    mpTopSel = nullptr;
+    mpItemSearch = nullptr;
+    mpDealSheet = nullptr;
+    mpInfo = nullptr;
+    mpPopItemList = nullptr;
+    mpPopPriceSetting = nullptr;
+    mpPopItemBox = nullptr;
+    mpGUISystemMsg = nullptr;
+    mpPopBuy = nullptr;
+    mpPopCmd = nullptr;
+    mpAnnounce = nullptr;
+    mpHistory = nullptr;
+    mpSeRes = nullptr;
+    uGUIBase::setArcTag(rArchiveListArray::convTagId("uGUIBazaar"), 0, false);
+    mIsShortCut = false;
+    mCommandResult = 0;
+    mCommandEndType = 0;
+    mFlowNow = 0;
+    mSelectItemNo = 0;
+    mInvocationTimer = 0.0f;
+    mDetectionCountLimit = 0;
+    mDetectionCount = 0;
+    mInvocationMasterTimer = 0.0f;
+    mDetectionTimer = 0.0f;
+    mTimer = 0.0f;
+    mDetectionMasterTimer = 0.0f;
+}
 
 inline void uGUIBazaar::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIBazaar::DTI)->memFree(p_addr);

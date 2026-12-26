@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cpEnemyReact.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -16,6 +17,9 @@
 #include "cpHpDamageCtrl.h"
 #include "cpObjCollision.h"
 #include "cpSequenceCtrl.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rAttackParam.h"
 #include "rEnemyReactResEx.h"
 #include "uCharacter.h"
@@ -37,9 +41,20 @@ void* cpEnemyReact::operator new(size_t sz, u32 align) {
     return cpEnemyReact::getAllocator()->memAlloc(sz, align, cpEnemyReact::DTI.getID());
 }
 
-__attribute__((noinline)) cpEnemyReact::~cpEnemyReact() {
-    DDON_STUB("cpEnemyReact::~cpEnemyReact")
-    /* stub */
+cpEnemyReact::cpEnemyReact() {
+    for (u32 i = 0; i < 8; i++) {
+        mpEnemyReactRes[i] = nullptr;
+        mEnemyReactManager[i].init();
+    }
+}
+
+cpEnemyReact::~cpEnemyReact() {
+    for (u32 i = 0; i < 8; i++) {
+        if (mpEnemyReactRes[i] != nullptr) {
+            mpEnemyReactRes[i]->release();
+            mpEnemyReactRes[i] = nullptr;
+        }
+    }
 }
 
 void cpEnemyReact::setup() {
@@ -242,7 +257,6 @@ __attribute__((weak)) void cpEnemyReact::addTimer(f32 ftimer) {
 }
 
 bool cpEnemyReact::checkCountConditions(u32 reactCheckType, rEnemyReactResEx* pRes, uDDOModel* pDdoModel, cHitInfoAfter* pHitInfoAfter, cHitInfo* pHitInfo) {
-    // Approximate from the ELF
     bool b14_0;
     if (pDdoModel != nullptr) {
         if (pRes != nullptr) {

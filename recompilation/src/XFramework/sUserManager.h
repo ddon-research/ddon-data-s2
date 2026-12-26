@@ -16,6 +16,8 @@ class MtDTI;
 class MtObject;
 struct SceUserServiceLoginUserIdList;
 class cUserManagerListener;
+class sGuideBase;
+class sPad;
 class sSavedata;
 
 // Declarations
@@ -34,6 +36,8 @@ using u32 = unsigned int;
 
 class sUserManager : public cSystem
 {
+    friend class sGuideBase;
+    friend class sPad;
     friend class sSavedata;
 public:
     class MyDTI;
@@ -156,6 +160,10 @@ private:
 
 inline void* sUserManager::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline sUserManager* sUserManager::getInstance() {
+    return ::sUserManager::mpInstance;
 }
 
 // Included after the classes: the generic bodies below need these complete.

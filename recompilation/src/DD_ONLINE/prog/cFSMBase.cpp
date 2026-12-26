@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cFSMBase.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtObject.h"
@@ -15,7 +16,10 @@
 #include "cQuestTask.h"
 #include "cTalkMsgData.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nQuest.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/sArea.h"
 #include "../../XFramework/sCamera.h"
 #include "sCameraExt.h"
@@ -78,9 +82,26 @@ u32 cFSMBase::stateCallMessageFortDef_Common(MtObject* pParam, MtObject* pCaller
     return 0;
 }
 
-__attribute__((weak)) u32 cFSMBase::stateUpdateCallMessageFortDef_Common(MtObject* pParam, MtObject* pCaller) {
-    DDON_STUB("cFSMBase::stateUpdateCallMessageFortDef_Common")
-    return {};
+u32 cFSMBase::stateUpdateCallMessageFortDef_Common(MtObject* pParam, MtObject* pCaller) {
+    cFSMBase::cParamCallMessageFortDef_Common* pMsgParam = static_cast<cFSMBase::cParamCallMessageFortDef_Common*>(pParam);
+    u32 useNum = 0;
+    u32 useNo;
+    u32 randSerial[cFSMBase::cParamCallMessageFortDef_Common::MSG_RAND_NUM];
+    randSerial[0] = pMsgParam->mMsgNo;
+    randSerial[1] = pMsgParam->mMsgNo1;
+    randSerial[2] = pMsgParam->mMsgNo2;
+    for (u32 i = 0; i < cFSMBase::cParamCallMessageFortDef_Common::MSG_RAND_NUM; i++) {
+        if (randSerial[i] != 0) {
+            useNum++;
+        }
+    }
+    useNo = randSerial[MtRandom::instance.randomU32() % useNum];
+    sTalkManager::getInstance()->callFSMEventMsg(pMsgParam->mMsgType, pMsgParam->mQstNo, useNo, pMsgParam->mMsgDispTime, pMsgParam->mMsgWaitTime, pMsgParam->mIsUseSerial, false);
+    sTalkManager::getInstance()->setSendEventMsg(true);
+    mIsDispMsg = false;
+    mFsmMesWaitTime = pMsgParam->mMsgDispTime + pMsgParam->mMsgWaitTime + 5.0f / 30.0f;
+    mChangeCountState = mFsmMesWaitTime;
+    return 0;
 }
 
 u32 cFSMBase::stateCallMessageFortDef_BattleStart(MtObject* pParam, MtObject* pCaller) {
@@ -97,32 +118,44 @@ u32 cFSMBase::stateCallMessageFortDef_BattleStart(MtObject* pParam, MtObject* pC
     return 0;
 }
 
-__attribute__((weak)) u32 cFSMBase::stateUpdateCallMessageFortDef_BattleStart(MtObject* pParam, MtObject* pCaller) {
-    DDON_STUB("cFSMBase::stateUpdateCallMessageFortDef_BattleStart")
-    return {};
+u32 cFSMBase::stateUpdateCallMessageFortDef_BattleStart(MtObject* pParam, MtObject* pCaller) {
+    cFSMBase::cParamCallMessageFortDef_Common* pMsgParam = static_cast<cFSMBase::cParamCallMessageFortDef_Common*>(pParam);
+    u32 useNum = 0;
+    u32 useNo;
+    u32 randSerial[cFSMBase::cParamCallMessageFortDef_Common::MSG_RAND_NUM];
+    randSerial[0] = pMsgParam->mMsgNo;
+    randSerial[1] = pMsgParam->mMsgNo1;
+    randSerial[2] = pMsgParam->mMsgNo2;
+    for (u32 i = 0; i < cFSMBase::cParamCallMessageFortDef_Common::MSG_RAND_NUM; i++) {
+        if (randSerial[i] != 0) {
+            useNum++;
+        }
+    }
+    useNo = randSerial[MtRandom::instance.randomU32() % useNum];
+    sTalkManager::getInstance()->callFSMEventMsg(pMsgParam->mMsgType, pMsgParam->mQstNo, useNo, pMsgParam->mMsgDispTime, pMsgParam->mMsgWaitTime, pMsgParam->mIsUseSerial, false);
+    sTalkManager::getInstance()->setSendEventMsg(true);
+    mFsmMesWaitTime = pMsgParam->mMsgDispTime + pMsgParam->mMsgWaitTime + 5.0f / 30.0f;
+    mChangeCountState = mFsmMesWaitTime;
+    return 0;
 }
 
 u32 cFSMBase::stateUpdateGameGlobalFlagOn(MtObject* pParam, MtObject* pCaller) {
     if (pParam != nullptr) {
         cFSMOrderParamFlagCommon* pParamFlag = static_cast<cFSMOrderParamFlagCommon*>(pParam);
         sFlag::getInstance()->setFlag(3u, static_cast<u32>(pParamFlag->mFlagNo), true, true, false);
-        return 0;
-    } else {
-        return 0;
     }
+    return 0;
 }
 
 u32 cFSMBase::stateUpdateGameGlobalFlagOff(MtObject* pParam, MtObject* pCaller) {
     if (pParam != nullptr) {
         cFSMOrderParamFlagCommon* pParamFlag = static_cast<cFSMOrderParamFlagCommon*>(pParam);
         sFlag::getInstance()->setFlag(3u, static_cast<u32>(pParamFlag->mFlagNo), false, true, false);
-        return 0;
-    } else {
-        return 0;
     }
+    return 0;
 }
 
-__attribute__((weak)) u32 cFSMBase::stateUpdateMainQuestFlagOn(MtObject* pParam, MtObject* pCaller) {
+u32 cFSMBase::stateUpdateMainQuestFlagOn(MtObject* pParam, MtObject* pCaller) {
     if (pParam != nullptr) {
         cFSMOrderParamFlagQuest* pParamFlag = static_cast<cFSMOrderParamFlagQuest*>(pParam);
         sFlag::getInstance()->setFlag(1u, pParamFlag->mQuestNo * 64u + static_cast<u32>(pParamFlag->mFlagNo), true, true, false);
@@ -140,44 +173,35 @@ u32 cFSMBase::stateUpdateSceFlagOn(MtObject* pParam, MtObject* pCaller) {
     if (pParam != nullptr) {
         cFSMOrderParamFlagCommon* pParamFlag = static_cast<cFSMOrderParamFlagCommon*>(pParam);
         sFlag::getInstance()->setFlag(8u, static_cast<u32>(pParamFlag->mFlagNo), true, true, false);
-        return 0;
-    } else {
-        return 0;
     }
+    return 0;
 }
 
 u32 cFSMBase::stateUpdateSceFlagOff(MtObject* pParam, MtObject* pCaller) {
     if (pParam != nullptr) {
         cFSMOrderParamFlagCommon* pParamFlag = static_cast<cFSMOrderParamFlagCommon*>(pParam);
         sFlag::getInstance()->setFlag(8u, static_cast<u32>(pParamFlag->mFlagNo), false, true, false);
-        return 0;
-    } else {
-        return 0;
     }
+    return 0;
 }
 
 u32 cFSMBase::stateUpdateEvtFlagOn(MtObject* pParam, MtObject* pCaller) {
     if (pParam != nullptr) {
         cFSMOrderParamFlagCommon* pParamFlag = static_cast<cFSMOrderParamFlagCommon*>(pParam);
         sFlag::getInstance()->setFlag(9u, static_cast<u32>(pParamFlag->mFlagNo), true, true, false);
-        return 0;
-    } else {
-        return 0;
     }
+    return 0;
 }
 
 u32 cFSMBase::stateUpdateEvtFlagOff(MtObject* pParam, MtObject* pCaller) {
     if (pParam != nullptr) {
         cFSMOrderParamFlagCommon* pParamFlag = static_cast<cFSMOrderParamFlagCommon*>(pParam);
         sFlag::getInstance()->setFlag(9u, static_cast<u32>(pParamFlag->mFlagNo), false, true, false);
-        return 0;
-    } else {
-        return 0;
     }
+    return 0;
 }
 
 u32 cFSMBase::stateUpdateQuestInfo(MtObject* pParam, MtObject* pCaller) {
-    // Approximate from the ELF
     const MtDTI& t0 = pParam->getDTI();
     MT_CTSTR v0_1 = cFSMOrderParamQuestInfo::DTI.mName;
     if (v0_1 != t0.mName) {
@@ -202,18 +226,53 @@ u32 cFSMBase::stateUpdateQuestInfo(MtObject* pParam, MtObject* pCaller) {
     return 0;
 }
 
-__attribute__((weak)) u32 cFSMBase::stateIsMyQuestFlag(MtObject* pParam, MtObject* pCaller) {
-    DDON_STUB("cFSMBase::stateIsMyQuestFlag")
-    return {};
+u32 cFSMBase::stateIsMyQuestFlag(MtObject* pParam, MtObject* pCaller) {
+    cFSMOrderParamIsMyQuestFlag* pIsQstFlg = static_cast<cFSMOrderParamIsMyQuestFlag*>(pParam->cast(cFSMOrderParamIsMyQuestFlag::DTI));
+    if (pIsQstFlg == nullptr) {
+        return 0;
+    }
+    cQuestTask* pTask = sQuestManagerExt::getInstance()->getQuestTask(nQuest::QUEST_ID(pIsQstFlg->mQuestId));
+    if (pTask == nullptr) {
+        return 0;
+    }
+    if (!pTask->canProgress()) {
+        return 0;
+    }
+    sQuestManagerExt::getInstance()->csLock();
+    const bool flag = sQuestManagerExt::getInstance()->isQuestFlag(pIsQstFlg->mFlagNo);
+    sQuestManagerExt::getInstance()->csUnlock();
+    mIsMyQuestFlag = flag;
+    mIsMyQuestFlagArray[pIsQstFlg->mArrayIdx] = flag;
+    return 0;
 }
 
-__attribute__((weak)) u32 cFSMBase::stateUpdateCallAnnounce(MtObject* pParam, MtObject* pCaller) {
-    DDON_STUB("cFSMBase::stateUpdateCallAnnounce")
-    return {};
+u32 cFSMBase::stateUpdateCallAnnounce(MtObject* pParam, MtObject* pCaller) {
+    cFSMOrderParamCallAnnounce* pCallAnnounce = static_cast<cFSMOrderParamCallAnnounce*>(pParam->cast(cFSMOrderParamCallAnnounce::DTI));
+    if (pCallAnnounce == nullptr) {
+        return 0;
+    }
+    cTalkMsgData* pMsgData = nullptr;
+    switch (pCallAnnounce->mType) {
+    case 0:
+        pMsgData = sGame::getInstance()->getExmineMsgData();
+        break;
+    case 1:
+        pMsgData = sQuestManagerExt::getInstance()->getQuestExmineData(nQuest::QUEST_ID(pCallAnnounce->mQuestId));
+        break;
+    }
+    if (pMsgData == nullptr) {
+        return 1;
+    }
+    pMsgData->setDispGrpSerialNo(pCallAnnounce->mMsgNo);
+    if (pMsgData->getDispMsgType() == 3) {
+        sChat::getInstance()->addMessage(pMsgData->getMessage(), 20, nullptr, true, nullptr, nullptr, 0, 0, 0, 0, nullptr, nullptr, nullptr, 0);
+    } else {
+        static_cast<sGUIExt*>(sGUI::getInstance())->requestAnnounce(pMsgData->getMessage(), 0, nullptr, nullptr, 0, 0, true);
+    }
+    return 1;
 }
 
 bool cFSMBase::isEndCameraCut(u32 cutNo) const {
-    // Approximate from the ELF
     uCameraGame* pCam = static_cast<sCameraExt*>(sCamera::getInstance())->getGameCamera();
     if (pCam != nullptr) {
         if (pCam->isInitial()) {
@@ -248,16 +307,15 @@ uCameraGame* cFSMBase::getTargetCamera() const {
     return nullptr;
 }
 
-__attribute__((weak)) bool cFSMBase::getGGFlag(u32 flagNo) const {
-    DDON_STUB("cFSMBase::getGGFlag")
-    return {};
+bool cFSMBase::getGGFlag(u32 flagNo) const {
+    return sFlag::getInstance()->chkFlag_GameGlobal(flagNo);
 }
 
 u32 cFSMBase::getGGFlagNum() const {
     return 512;
 }
 
-__attribute__((weak)) bool cFSMBase::getMyQuestFlag(u32 flagNo) const {
+bool cFSMBase::getMyQuestFlag(u32 flagNo) const {
     cQuestTask* pTask = sQuestManagerExt::getInstance()->getQuestTask(nQuest::QUEST_ID(mQuestId));
     if (pTask == nullptr) {
         return false;
@@ -277,18 +335,16 @@ u32 cFSMBase::getMyQuestFlagNum() {
     }
 }
 
-__attribute__((weak)) bool cFSMBase::getSceFlag(u32 flagNo) const {
-    DDON_STUB("cFSMBase::getSceFlag")
-    return {};
+bool cFSMBase::getSceFlag(u32 flagNo) const {
+    return sFlag::getInstance()->chkFlag_SceCtrl(flagNo);
 }
 
 u32 cFSMBase::getSceFlagNum() const {
     return 256;
 }
 
-__attribute__((weak)) bool cFSMBase::getEvtFlag(u32 flagNo) const {
-    DDON_STUB("cFSMBase::getEvtFlag")
-    return {};
+bool cFSMBase::getEvtFlag(u32 flagNo) const {
+    return sFlag::getInstance()->chkFlag_DemoCtrl(flagNo);
 }
 
 u32 cFSMBase::getEvtFlagNum() const {
@@ -398,7 +454,7 @@ const MtDTI& cFSMBase::cParamCallMessage::getDTI() const {
     return cFSMBase::cParamCallMessage::DTI;
 }
 
-__attribute__((weak)) void cFSMBase::cParamCallMessage::createProperty(MtPropertyList& s) {
+void cFSMBase::cParamCallMessage::createProperty(MtPropertyList& s) {
     this->cAIResource::createProperty(s);
     s << MtProperty(static_cast<MtObject*>(this), "mMsgType", &mMsgType, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mQstNo", &mQstNo, 0u, 0u);

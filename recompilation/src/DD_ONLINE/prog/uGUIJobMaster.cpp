@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIJobMaster.h"
 #include "Protocol/PacketData/JobMaster.h"
 #include "../../MT/MtAllocator.h"
@@ -23,7 +24,10 @@
 #include "../../XFramework/cResource.h"
 #include "cUIObject.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nHumanMsg.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -47,8 +51,21 @@ void* uGUIJobMaster::operator new(size_t sz, u32 align) {
     return uGUIJobMaster::getAllocator()->memAlloc(sz, align, uGUIJobMaster::DTI.getID());
 }
 
-__attribute__((noinline)) uGUIJobMaster::~uGUIJobMaster() {
-    // Approximate from the ELF
+uGUIJobMaster::uGUIJobMaster(u32 JobId, bool isHandbook) : uGUIBase(1u, false), mpGUIRes(nullptr), mFlowId(FLOW_NONE), mIsInit(false), mJobId(JobId), mEnableJobBit(0u), mIsHandbook(isHandbook), mRequestFlag(0u), mpDecideCtrl(nullptr), mpCancelCtrl(nullptr), mpTabCtrl(nullptr), mpPulldownCtrl(nullptr) {
+    setEndType(ENDTYPE_EXIT);
+    for (u32 i = 0; i < 10; i++) {
+        mOrderList[i].setAutoDelete(true);
+    }
+    mSkillReleaseList.setAutoDelete(true);
+    mAbilityReleaseList.setAutoDelete(true);
+    setOpenSE(34u);
+    orBaseF(BASEF_AAM | BASEF_WINDOW);
+    setArcTag(rArchiveListArray::convTagId("uGUIJobMaster"), 0u, false);
+    setArcTag(rArchiveListArray::convTagId("skill_icon_all"), 1u, true);
+    setArcTag(rArchiveListArray::convTagId("ability_icon_all"), 2u, true);
+}
+
+uGUIJobMaster::~uGUIJobMaster() {
     if (mpGUIRes == nullptr) {
         return;
     }
@@ -89,9 +106,78 @@ void uGUIJobMaster::kill() {
     static_cast<sGUIExt*>(sGUI::getInstance())->mpGUIJobMaster = nullptr;
 }
 
-__attribute__((weak)) void uGUIJobMaster::setFlowId(u32 flow_id, bool isInit) {
-    DDON_STUB("uGUIJobMaster::setFlowId")
-    /* stub */
+void uGUIJobMaster::setFlowId(u32 flow_id, bool isInit) {
+    mFlowId = flow_id;
+    if (mpDecideCtrl != nullptr) {
+        mpDecideCtrl->orCtrlF(cControl::CTRLF_DISABLEKEY);
+    }
+    if (mpCancelCtrl != nullptr) {
+        mpCancelCtrl->orCtrlF(cControl::CTRLF_DISABLEKEY);
+    }
+    if (mpTabCtrl != nullptr) {
+        mpTabCtrl->orCtrlF(cControl::CTRLF_DISABLEKEY);
+    }
+    if (mpPulldownCtrl != nullptr) {
+        mpPulldownCtrl->orCtrlF(cControl::CTRLF_DISABLEKEY);
+    }
+    mList.mListCtrl.setEnableKey(false);
+    switch (mFlowId) {
+        case FLOW_JOB:
+            if (mpDecideCtrl != nullptr) {
+                mpDecideCtrl->clrCtrlF(cControl::CTRLF_DISABLEKEY);
+            }
+            if (mpCancelCtrl != nullptr) {
+                mpCancelCtrl->clrCtrlF(cControl::CTRLF_DISABLEKEY);
+            }
+            if (mpTabCtrl != nullptr) {
+                mpTabCtrl->clrCtrlF(cControl::CTRLF_DISABLEKEY);
+            }
+            mList.mListCtrl.setEnableKey(true);
+            if (isInit) {
+                setupJob();
+            }
+            adjustCursor();
+            break;
+        case FLOW_SKILL:
+            if (mpDecideCtrl != nullptr) {
+                mpDecideCtrl->clrCtrlF(cControl::CTRLF_DISABLEKEY);
+            }
+            if (mpCancelCtrl != nullptr) {
+                mpCancelCtrl->clrCtrlF(cControl::CTRLF_DISABLEKEY);
+            }
+            if (mpTabCtrl != nullptr) {
+                mpTabCtrl->clrCtrlF(cControl::CTRLF_DISABLEKEY);
+            }
+            mList.mListCtrl.setEnableKey(true);
+            if (isInit) {
+                setupSkill();
+            }
+            adjustCursor();
+            break;
+        case FLOW_ABILITY:
+            if (mpDecideCtrl != nullptr) {
+                mpDecideCtrl->clrCtrlF(cControl::CTRLF_DISABLEKEY);
+            }
+            if (mpCancelCtrl != nullptr) {
+                mpCancelCtrl->clrCtrlF(cControl::CTRLF_DISABLEKEY);
+            }
+            if (mpTabCtrl != nullptr) {
+                mpTabCtrl->clrCtrlF(cControl::CTRLF_DISABLEKEY);
+            }
+            mList.mListCtrl.setEnableKey(true);
+            if (isInit) {
+                setupAbility();
+            }
+            adjustCursor();
+            break;
+        case FLOW_PULLDOWN:
+            setupPulldown();
+            break;
+        case FLOW_END:
+            setDraw(false);
+            setNextFunc(&::uGUIJobMaster::updateExit);
+            break;
+    }
 }
 
 __attribute__((weak)) void uGUIJobMaster::setProcess(u32 process_id) {
@@ -123,7 +209,6 @@ void uGUIJobMaster::moveInput() {
 }
 
 void uGUIJobMaster::moveEvent() {
-    // Approximate from the ELF
     if (static_cast<int>(getInputEvent()) <= 43) {
         if ((getInputEvent() - 9u) <= 3u) {
             adjustCursor();
@@ -233,7 +318,6 @@ void uGUIJobMaster::moveEvent() {
 }
 
 void uGUIJobMaster::updateMove() {
-    // Approximate from the ELF
     if (mFlowId == 6) {
         updatePulldown();
     } else {
@@ -278,24 +362,69 @@ __attribute__((weak)) void uGUIJobMaster::setupJob() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIJobMaster::setupSkill() {
-    DDON_STUB("uGUIJobMaster::setupSkill")
-    /* stub */
+void uGUIJobMaster::setupSkill() {
+    setProcess(9);
+    mList.mListCtrl.clear();
+    mList.mListCtrl.clearInfo();
+    MtTypedArray<cListInfo> list;
+    list.setAutoDelete(false);
+    addOrderInfo(list, 1);
+    addReleaseInfo(list, true);
+    setupList(list);
 }
 
-__attribute__((weak)) void uGUIJobMaster::setupAbility() {
-    DDON_STUB("uGUIJobMaster::setupAbility")
-    /* stub */
+void uGUIJobMaster::setupAbility() {
+    setProcess(9);
+    mList.mListCtrl.clear();
+    mList.mListCtrl.clearInfo();
+    MtTypedArray<cListInfo> list;
+    list.setAutoDelete(false);
+    addOrderInfo(list, 2);
+    addReleaseInfo(list, false);
+    setupList(list);
 }
 
-__attribute__((weak)) void uGUIJobMaster::addOrderInfo(MtTypedArray<uGUIJobMaster::cListInfo>& list, u32 type) {
-    DDON_STUB("uGUIJobMaster::addOrderInfo")
-    /* stub */
+void uGUIJobMaster::addOrderInfo(MtTypedArray<uGUIJobMaster::cListInfo>& list, u32 type) {
+    const u32 job_index = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(mJobId));
+    if (job_index < 10) {
+        MtTypedArray<cOrder>& order = mOrderList[job_index];
+        for (u32 i = 0; i < order.length(); i++) {
+            cOrder* pOrder = order[i];
+            if (pOrder != nullptr && pOrder->mReleaseType == type) {
+                cListInfo* pInfo = new (16u) cListInfo;
+                pInfo->mpOrder = pOrder;
+                pInfo->mId = pOrder->mReleaseID;
+                pInfo->mLv = pOrder->mReleaseLv;
+                pInfo->mIsUpdate = true;
+                for (u32 j = 0; j < 3; j++) {
+                    stProgress& progress = pOrder->mProgress[j];
+                    if (progress.mCurrentNum < progress.mTargetNum) {
+                        pInfo->mIsUpdate = false;
+                        break;
+                    }
+                }
+                list.add(pInfo);
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void uGUIJobMaster::addReleaseInfo(MtTypedArray<uGUIJobMaster::cListInfo>& list, bool isSkill) {
-    DDON_STUB("uGUIJobMaster::addReleaseInfo")
-    /* stub */
+void uGUIJobMaster::addReleaseInfo(MtTypedArray<uGUIJobMaster::cListInfo>& list, bool isSkill) {
+    const u32 border_lv = isSkill ? 5 : 4;
+    MtTypedArray<cRelease>& release = isSkill ? mSkillReleaseList : mAbilityReleaseList;
+    for (u32 i = 0; i < release.length(); i++) {
+        cRelease* pRelease = release[i];
+        if (pRelease == nullptr) {
+            continue;
+        }
+        if (pRelease->mJob == mJobId && pRelease->mAcquirementLv >= border_lv) {
+            cListInfo* pInfo = new (16u) cListInfo;
+            pInfo->mId = pRelease->mAcquirementNo;
+            pInfo->mLv = pRelease->mAcquirementLv;
+            pInfo->mIsComplete = true;
+            list.add(pInfo);
+        }
+    }
 }
 
 __attribute__((weak)) void uGUIJobMaster::setupList(MtTypedArray<uGUIJobMaster::cListInfo>& list) {
@@ -303,9 +432,71 @@ __attribute__((weak)) void uGUIJobMaster::setupList(MtTypedArray<uGUIJobMaster::
     /* stub */
 }
 
-__attribute__((weak)) void uGUIJobMaster::adjustCursor() {
-    DDON_STUB("uGUIJobMaster::adjustCursor")
-    /* stub */
+void uGUIJobMaster::adjustCursor() {
+    if (mList.mListItem[0].mpInstFocus != nullptr) {
+        mList.mListItem[0].mpInstFocus->setSequenceId(1u);
+    }
+    if (mList.mListItem[1].mpInstFocus != nullptr) {
+        mList.mListItem[1].mpInstFocus->setSequenceId(1u);
+    }
+    if (mList.mListItem[2].mpInstFocus != nullptr) {
+        mList.mListItem[2].mpInstFocus->setSequenceId(1u);
+    }
+    if (mList.mListItem[3].mpInstFocus != nullptr) {
+        mList.mListItem[3].mpInstFocus->setSequenceId(1u);
+    }
+    if (mList.mListItem[4].mpInstFocus != nullptr) {
+        mList.mListItem[4].mpInstFocus->setSequenceId(1u);
+    }
+    if (mList.mListItem[5].mpInstFocus != nullptr) {
+        mList.mListItem[5].mpInstFocus->setSequenceId(1u);
+    }
+    if (mList.mListItem[6].mpInstFocus != nullptr) {
+        mList.mListItem[6].mpInstFocus->setSequenceId(1u);
+    }
+    if (mList.mListItem[7].mpInstFocus != nullptr) {
+        mList.mListItem[7].mpInstFocus->setSequenceId(1u);
+    }
+    if (mList.mListItem[8].mpInstFocus != nullptr) {
+        mList.mListItem[8].mpInstFocus->setSequenceId(1u);
+    }
+    (&mList.mPulldown)->setFocus(false);
+    mList.mListCtrl.setEnableKey(false);
+    if (!mIsHandbook) {
+        goto region_ae9cbc;
+    } else {
+        if (mpPulldownCtrl != nullptr) {
+            if (mpPulldownCtrl->mCurrentPos != 0) {
+                goto region_ae9cbc;
+            }
+        }
+    }
+    (&mList.mPulldown)->setFocus(true);
+    goto region_ae9d10;
+    region_ae9cbc:;
+    mList.mListCtrl.setEnableKey(true);
+    s32 v11_9;
+    if (mList.mListCtrl.getCtrl() == nullptr) {
+        v11_9 = 0;
+    } else {
+        v11_9 = mList.mListCtrl.getCtrl()->getCurrentPos();
+    }
+    mList.mListCtrl.setListPos(static_cast<u32>(v11_9), false);
+    setupInfo();
+    region_ae9d10:;
+    cVerticalList* v13_0 = mpPulldownCtrl;
+    if (v13_0 == nullptr) {
+        return;
+    } else {
+        u32 v13_1;
+        if (mList.mListCtrl.mInfoArray.mLength != 0) {
+            v13_1 = v13_0->mCtrlF & 0xFFFFFFF7u;
+        } else {
+            v13_1 = v13_0->mCtrlF | 8u;
+        }
+        v13_0->mCtrlF = v13_1;
+        return;
+    }
 }
 
 __attribute__((weak)) void uGUIJobMaster::setupInfo() {
@@ -313,8 +504,7 @@ __attribute__((weak)) void uGUIJobMaster::setupInfo() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIJobMaster::updatePulldown() {
-    // Approximate from the ELF
+void uGUIJobMaster::updatePulldown() {
     if (mList.mPulldown.mState != uGUIBase::cReferenceUIPullDown::STATE_NONE) {
         return;
     }
@@ -379,19 +569,149 @@ __attribute__((weak)) void uGUIJobMaster::updateLoadWait() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIJobMaster::setupListItem(uGUIBase::cScrollListItemBase* pItemBase, uGUIBase::cScrollListInfoBase* pInfoBase, u32 index) {
-    DDON_STUB("uGUIJobMaster::setupListItem")
-    /* stub */
+void uGUIJobMaster::setupListItem(uGUIBase::cScrollListItemBase* pItemBase, uGUIBase::cScrollListInfoBase* pInfoBase, u32 index) {
+    if (pInfoBase == nullptr || pItemBase == nullptr) {
+        return;
+    }
+    if (pItemBase->mItemType == 2) {
+        cListItem* pItem = static_cast<cListItem*>(pItemBase);
+        cListInfo* pInfo = static_cast<cListInfo*>(pInfoBase);
+        cGUIUtility::setPosY(pItem->mpInstBase, pInfo->mTopPos);
+        cGUIUtility::setVisible(pItem->mpInstBase, true);
+        setInstanceExecuteTree(pItem->mpInstBase, true);
+        switch (mFlowId) {
+        case FLOW_JOB:
+            pItem->mJobIcon.set(pInfo->mId);
+            pItem->mJobIcon.setVisible(true);
+            setObjectMessage(pItem->mpObjMsgName, static_cast<sGUIExt*>(sGUI::getInstance())->getJobName(pInfo->mId), 0, false);
+            cGUIUtility::setVisible(pItem->mpInstAnimStamp, pInfo->mIsComplete);
+            break;
+        case FLOW_SKILL: {
+            const cAcquirement::cCustomSkillData* pData = static_cast<sGUIExt*>(sGUI::getInstance())->getCustomSkillData(mJobId);
+            if (pData != nullptr) {
+                pItem->mSkillIcon.setType(cReferenceUIIconSkill::TYPE_SKILL);
+                pItem->mSkillIcon.setImage(pData->getIconId(pInfo->mId));
+                pItem->mSkillIcon.setLevel(pInfo->mLv);
+                pItem->mSkillIcon.setVisible(true);
+                setObjectMessage(pItem->mpObjMsgName, static_cast<sGUIExt*>(sGUI::getInstance())->getCustomSkillName(mJobId, pInfo->mId), 0, false);
+                mTempStr.format("%d", pInfo->mLv);
+                setObjectMessage(pItem->mpObjMsgLvVal, mTempStr.ptr(), 0, false);
+                setObjectMessage(pItem->mpObjMsgLvUnit, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 21), 0, false);
+                cGUIUtility::setVisible(pItem->mpInstAnimStamp, pInfo->mIsComplete);
+                cGUIUtility::setVisible(pItem->mpInstAnimUpdateIcon, pInfo->mIsUpdate);
+            }
+            break;
+        }
+        case FLOW_ABILITY: {
+            const cGUIExtNetMgr::BasicAbilityInfo& info = static_cast<sGUIExt*>(sGUI::getInstance())->getAbilityParam(pInfo->mId);
+            pItem->mSkillIcon.setType(cReferenceUIIconSkill::TYPE_ABILITY);
+            pItem->mSkillIcon.setImage(info.mIconId);
+            pItem->mSkillIcon.setLevel(pInfo->mLv);
+            pItem->mSkillIcon.setVisible(true);
+            setObjectMessage(pItem->mpObjMsgName, static_cast<sGUIExt*>(sGUI::getInstance())->getAbilityName(pInfo->mId), 0, false);
+            mTempStr.format("%d", pInfo->mLv);
+            setObjectMessage(pItem->mpObjMsgLvVal, mTempStr.ptr(), 0, false);
+            setObjectMessage(pItem->mpObjMsgLvUnit, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 21), 0, false);
+            cGUIUtility::setVisible(pItem->mpInstAnimStamp, pInfo->mIsComplete);
+            cGUIUtility::setVisible(pItem->mpInstAnimUpdateIcon, pInfo->mIsUpdate);
+            break;
+        }
+        }
+    }
 }
 
-__attribute__((weak)) void uGUIJobMaster::hideListItem(uGUIBase::cScrollListItemBase* pItemBase) {
-    DDON_STUB("uGUIJobMaster::hideListItem")
-    /* stub */
+void uGUIJobMaster::hideListItem(uGUIBase::cScrollListItemBase* pItemBase) {
+    if (pItemBase == nullptr) {
+        return;
+    }
+    if (pItemBase->mItemType == 2) {
+        setInstanceExecuteTree(static_cast<cGUIInstance*>(pItemBase->mpInstBase), false);
+        if (pItemBase->mpInstBase != nullptr) {
+            pItemBase->mpInstBase->setVisible(false);
+        }
+        cListItem* pItem = static_cast<cListItem*>(pItemBase);
+        setObjectMessage(static_cast<cGUIObject*>(pItem->mpObjMsgName), "", 0u, false);
+        setObjectMessage(static_cast<cGUIObject*>(pItem->mpObjMsgLvVal), "", 0u, false);
+        setObjectMessage(static_cast<cGUIObject*>(pItem->mpObjMsgLvUnit), "", 0u, false);
+        setObjectMessage(static_cast<cGUIObject*>(pItem->mpObjMsgMax), "", 0u, false);
+        if (pItem->mpInstAnimStamp != nullptr) {
+            pItem->mpInstAnimStamp->cGUIInstance::setVisible(false);
+        }
+        if (pItem->mpInstAnimUpdateIcon != nullptr) {
+            pItem->mpInstAnimUpdateIcon->cGUIInstance::setVisible(false);
+        }
+        if (pItem->mJobIcon.::uGUIBase::cSupportInstAnim::mpInstance != nullptr) {
+            pItem->mJobIcon.::uGUIBase::cSupportInstAnim::mpInstance->cGUIInstance::setVisible(false);
+        }
+        pItem->mSkillIcon.uGUIBase::cReferenceUIIconSkill::setVisible(false);
+    } else {
+        if (pItemBase->mItemType == 1) {
+            cListHeader* pItem = static_cast<cListHeader*>(pItemBase);
+            setObjectMessage(static_cast<cGUIObject*>(pItem->mpObjMsg), "", 0u, false);
+        }
+    }
 }
 
-__attribute__((weak)) void uGUIJobMaster::requestServerNext() {
-    DDON_STUB("uGUIJobMaster::requestServerNext")
-    /* stub */
+void uGUIJobMaster::requestServerNext() {
+    if (isRequest(REQ_FLAG_GET_JOB_LIST)) {
+        if (mpServerRequestFunc != static_cast<uGUIBase::ServerRequestFunc>(0)) {
+            mpServerRequestFuncRsv = static_cast<ServerRequestFunc>(&::uGUIJobMaster::requestGetJobList);
+            mServerCommandStatusRsv = 0x187;
+            mpServerSuccessFuncRsv = static_cast<ServerSuccessCallBack>(&::uGUIJobMaster::callbackGetJobList);
+            mpServerFailedFuncRsv = static_cast<uGUIBase::ServerFailedCallBack>(0);
+        } else {
+            mpServerRequestFunc = static_cast<ServerRequestFunc>(&::uGUIJobMaster::requestGetJobList);
+            mServerCommandStatus = 0x187;
+            mpServerSuccessFunc = static_cast<ServerSuccessCallBack>(&::uGUIJobMaster::callbackGetJobList);
+            mpServerFailedFunc = static_cast<uGUIBase::ServerFailedCallBack>(0);
+            mServerRno = 0;
+            mServerResult = 0;
+        }
+    } else if (isRequest(REQ_FLAG_GET_ORDER_PROGRESS)) {
+        if (mpServerRequestFunc != static_cast<uGUIBase::ServerRequestFunc>(0)) {
+            mpServerRequestFuncRsv = static_cast<ServerRequestFunc>(&::uGUIJobMaster::requestGetJobMasterOrderProg);
+            mServerCommandStatusRsv = 0x177;
+            mpServerSuccessFuncRsv = static_cast<ServerSuccessCallBack>(&::uGUIJobMaster::callbackGetJobMasterOrderProg);
+            mpServerFailedFuncRsv = static_cast<uGUIBase::ServerFailedCallBack>(0);
+        } else {
+            mpServerRequestFunc = static_cast<ServerRequestFunc>(&::uGUIJobMaster::requestGetJobMasterOrderProg);
+            mServerCommandStatus = 0x177;
+            mpServerSuccessFunc = static_cast<ServerSuccessCallBack>(&::uGUIJobMaster::callbackGetJobMasterOrderProg);
+            mpServerFailedFunc = static_cast<uGUIBase::ServerFailedCallBack>(0);
+            mServerRno = 0;
+            mServerResult = 0;
+        }
+    } else if (isRequest(REQ_FLAG_GET_RELEASE_SKILL)) {
+        if (mpServerRequestFunc != static_cast<uGUIBase::ServerRequestFunc>(0)) {
+            mpServerRequestFuncRsv = static_cast<ServerRequestFunc>(&::uGUIJobMaster::requestReleaseSkillList);
+            mServerCommandStatusRsv = 0x15a;
+            mpServerSuccessFuncRsv = static_cast<ServerSuccessCallBack>(&::uGUIJobMaster::callbackReleaseSkillList);
+            mpServerFailedFuncRsv = static_cast<uGUIBase::ServerFailedCallBack>(0);
+        } else {
+            mpServerRequestFunc = static_cast<ServerRequestFunc>(&::uGUIJobMaster::requestReleaseSkillList);
+            mServerCommandStatus = 0x15a;
+            mpServerSuccessFunc = static_cast<ServerSuccessCallBack>(&::uGUIJobMaster::callbackReleaseSkillList);
+            mpServerFailedFunc = static_cast<uGUIBase::ServerFailedCallBack>(0);
+            mServerRno = 0;
+            mServerResult = 0;
+        }
+    } else if (isRequest(REQ_FLAG_GET_RELEASE_ABILITY)) {
+        if (mpServerRequestFunc != static_cast<uGUIBase::ServerRequestFunc>(0)) {
+            mpServerRequestFuncRsv = static_cast<ServerRequestFunc>(&::uGUIJobMaster::requestReleaseAbilityList);
+            mServerCommandStatusRsv = 0x15b;
+            mpServerSuccessFuncRsv = static_cast<ServerSuccessCallBack>(&::uGUIJobMaster::callbackReleaseAbilityList);
+            mpServerFailedFuncRsv = static_cast<uGUIBase::ServerFailedCallBack>(0);
+        } else {
+            mpServerRequestFunc = static_cast<ServerRequestFunc>(&::uGUIJobMaster::requestReleaseAbilityList);
+            mServerCommandStatus = 0x15b;
+            mpServerSuccessFunc = static_cast<ServerSuccessCallBack>(&::uGUIJobMaster::callbackReleaseAbilityList);
+            mpServerFailedFunc = static_cast<uGUIBase::ServerFailedCallBack>(0);
+            mServerRno = 0;
+            mServerResult = 0;
+        }
+    } else {
+        setFlowId(2, true);
+    }
 }
 
 bool uGUIJobMaster::requestGetJobList() {
@@ -405,7 +725,6 @@ void uGUIJobMaster::callbackGetJobList() {
 }
 
 bool uGUIJobMaster::requestGetJobMasterOrderProg() {
-    // Approximate from the ELF
     return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getJobMasterOrderProgress(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 2264));
 }
 
@@ -437,14 +756,42 @@ __attribute__((weak)) void uGUIJobMaster::getPacketData(nUserSession::CPacket_S2
     /* stub */
 }
 
-__attribute__((weak)) void uGUIJobMaster::getPacketData(nUserSession::CPacket_S2C_GET_RELEASE_SKILL_LIST_RES* pPacket) {
-    DDON_STUB("uGUIJobMaster::getPacketData")
-    /* stub */
+void uGUIJobMaster::getPacketData(nUserSession::CPacket_S2C_GET_RELEASE_SKILL_LIST_RES* pPacket) {
+    if (isRequest(REQ_FLAG_GET_RELEASE_SKILL)) {
+        mSkillReleaseList.deleteAll(true);
+        const MtTypedArray<CDataReleaseAcquirementParam>& list = pPacket->m_ReleaseAcquirementParamList;
+        for (u32 i = 0; i < list.length(); i++) {
+            const CDataReleaseAcquirementParam* pParam = list[i];
+            if (pParam != nullptr) {
+                cRelease* pAdd = new (16) cRelease;
+                pAdd->mAcquirementNo = pParam->m_unAcquirementNo;
+                pAdd->mAcquirementParamID = pParam->m_unAcquirementParamID;
+                pAdd->mJob = pParam->m_ucJob;
+                pAdd->mType = pParam->m_ucType;
+                pAdd->mAcquirementLv = pParam->m_ucAcquirementLv;
+                mSkillReleaseList.add(pAdd);
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void uGUIJobMaster::getPacketData(nUserSession::CPacket_S2C_GET_RELEASE_ABILITY_LIST_RES* pPacket) {
-    DDON_STUB("uGUIJobMaster::getPacketData")
-    /* stub */
+void uGUIJobMaster::getPacketData(nUserSession::CPacket_S2C_GET_RELEASE_ABILITY_LIST_RES* pPacket) {
+    if ((mRequestFlag & (1u << REQ_FLAG_GET_RELEASE_ABILITY)) != 0) {
+        const MtTypedArray<CDataReleaseAcquirementParam>& list = const_cast<const nUserSession::CPacket_S2C_GET_RELEASE_ABILITY_LIST_RES*>(pPacket)->ReleaseAcquirementParamList();
+        mAbilityReleaseList.deleteAll(true);
+        for (u32 i = 0; i < list.length(); i++) {
+            const CDataReleaseAcquirementParam* pParam = static_cast<const CDataReleaseAcquirementParam*>(list[i]);
+            if (pParam != nullptr) {
+                cRelease* pAdd = new (16u) cRelease;
+                pAdd->mAcquirementNo = pParam->m_unAcquirementNo;
+                pAdd->mAcquirementParamID = pParam->m_unAcquirementParamID;
+                pAdd->mJob = pParam->m_ucJob;
+                pAdd->mType = pParam->m_ucType;
+                pAdd->mAcquirementLv = pParam->m_ucAcquirementLv;
+                mAbilityReleaseList.add(pAdd);
+            }
+        }
+    }
 }
 
 u32 uGUIJobMaster::evCtrlDecide(cControl::Message* msg) {
@@ -494,9 +841,55 @@ u32 uGUIJobMaster::evCtrlAdjustTab(cControl::Message* msg) {
     return 1;
 }
 
-__attribute__((weak)) u32 uGUIJobMaster::evCtrlAdjustCursor(cControl::Message* msg) {
-    DDON_STUB("uGUIJobMaster::evCtrlAdjustCursor")
-    return {};
+u32 uGUIJobMaster::evCtrlAdjustCursor(cControl::Message* msg) {
+    if (msg != nullptr) {
+        msg->changeSE = 0;
+        if (msg->pSender != nullptr && msg->pSender == mpPulldownCtrl) {
+            if (mList.mListCtrl.length() == 0) {
+                return 0;
+            }
+            if (msg->current == 0) {
+                switch (msg->reason) {
+                case nGUIExt::TRG_UP:
+                    if (mList.mListCtrl.getListPos() != 0) {
+                        if (mpPulldownCtrl != nullptr) {
+                            mpPulldownCtrl->setCurrentPos(1, false);
+                        }
+                        return 0;
+                    }
+                    break;
+                case nGUIExt::TRG_DOWN:
+                    if (mList.mListCtrl.getListPos() + 1 != mList.mListCtrl.length()) {
+                        if (mpPulldownCtrl != nullptr) {
+                            mpPulldownCtrl->setCurrentPos(1, false);
+                        }
+                        return 0;
+                    }
+                    break;
+                default:
+                    break;
+                }
+            } else {
+                switch (msg->reason) {
+                case nGUIExt::TRG_UP:
+                    if (mList.mListCtrl.getCtrl() != nullptr) {
+                        mList.mListCtrl.getCtrl()->setCurrentPos(mList.mListCtrl.getCtrl()->getItemNum() - 1, false);
+                    }
+                    break;
+                case nGUIExt::TRG_DOWN:
+                    if (mList.mListCtrl.getCtrl() != nullptr) {
+                        mList.mListCtrl.getCtrl()->setCurrentPos(0, false);
+                    }
+                    break;
+                default:
+                    break;
+                }
+            }
+        }
+        msg->changeSE = 2;
+    }
+    setInputEvent(INPUTEVENT_ADJUST_CURSOR);
+    return 0;
 }
 
 u32 uGUIJobMaster::evCtrlMouseClick(cControl::Message* msg) {
@@ -542,10 +935,6 @@ const MtDTI& uGUIJobMaster::cListHeader::getDTI() const {
     return uGUIJobMaster::cListHeader::DTI;
 }
 
-inline uGUIJobMaster::cListHeader::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIJobMaster::cListHeader::MyDTI uGUIJobMaster::cListHeader::DTI("uGUIJobMaster::cListHeader", &::uGUIBase::cScrollListItemBase::DTI, 96ul, 0u, 0u);
-
 MtObject* uGUIJobMaster::cListHeader::MyDTI::newInstance() const {
     return new (16u) uGUIJobMaster::cListHeader;
 }
@@ -554,10 +943,6 @@ const MtDTI& uGUIJobMaster::cListItem::getDTI() const {
     return uGUIJobMaster::cListItem::DTI;
 }
 
-inline uGUIJobMaster::cListItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIJobMaster::cListItem::MyDTI uGUIJobMaster::cListItem::DTI("uGUIJobMaster::cListItem", &::uGUIBase::cScrollListItemBase::DTI, 424ul, 0u, 0u);
-
 MtObject* uGUIJobMaster::cListItem::MyDTI::newInstance() const {
     return new (16u) uGUIJobMaster::cListItem;
 }
@@ -565,10 +950,6 @@ MtObject* uGUIJobMaster::cListItem::MyDTI::newInstance() const {
 const MtDTI& uGUIJobMaster::cOrder::getDTI() const {
     return uGUIJobMaster::cOrder::DTI;
 }
-
-inline uGUIJobMaster::cOrder::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIJobMaster::cOrder::MyDTI uGUIJobMaster::cOrder::DTI("uGUIJobMaster::cOrder", &::cUIObject::DTI, 80ul, 0u, 0u);
 
 MtObject* uGUIJobMaster::cOrder::MyDTI::newInstance() const {
     // Approximate from the ELF
@@ -579,10 +960,6 @@ const MtDTI& uGUIJobMaster::cRelease::getDTI() const {
     return uGUIJobMaster::cRelease::DTI;
 }
 
-inline uGUIJobMaster::cRelease::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIJobMaster::cRelease::MyDTI uGUIJobMaster::cRelease::DTI("uGUIJobMaster::cRelease", &::cUIObject::DTI, 24ul, 0u, 0u);
-
 MtObject* uGUIJobMaster::cRelease::MyDTI::newInstance() const {
     return new (16u) uGUIJobMaster::cRelease;
 }
@@ -590,10 +967,6 @@ MtObject* uGUIJobMaster::cRelease::MyDTI::newInstance() const {
 const MtDTI& uGUIJobMaster::cListInfo::getDTI() const {
     return uGUIJobMaster::cListInfo::DTI;
 }
-
-inline uGUIJobMaster::cListInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIJobMaster::cListInfo::MyDTI uGUIJobMaster::cListInfo::DTI("uGUIJobMaster::cListInfo", &::uGUIBase::cScrollListInfoBase::DTI, 64ul, 0u, 0u);
 
 MtObject* uGUIJobMaster::cListInfo::MyDTI::newInstance() const {
     return new (16u) uGUIJobMaster::cListInfo;
@@ -603,13 +976,37 @@ const MtDTI& uGUIJobMaster::cListHeaderInfo::getDTI() const {
     return uGUIJobMaster::cListHeaderInfo::DTI;
 }
 
+MtObject* uGUIJobMaster::cListHeaderInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIJobMaster::cListHeaderInfo;
+}
+
+inline uGUIJobMaster::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIJobMaster::MyDTI uGUIJobMaster::DTI("uGUIJobMaster", &::uGUIBase::DTI, 10608ul, 0u, 0u);
+
+inline uGUIJobMaster::cOrder::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIJobMaster::cOrder::MyDTI uGUIJobMaster::cOrder::DTI("uGUIJobMaster::cOrder", &::cUIObject::DTI, 80ul, 0u, 0u);
+
+inline uGUIJobMaster::cRelease::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIJobMaster::cRelease::MyDTI uGUIJobMaster::cRelease::DTI("uGUIJobMaster::cRelease", &::cUIObject::DTI, 24ul, 0u, 0u);
+
+inline uGUIJobMaster::cListHeader::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIJobMaster::cListHeader::MyDTI uGUIJobMaster::cListHeader::DTI("uGUIJobMaster::cListHeader", &::uGUIBase::cScrollListItemBase::DTI, 96ul, 0u, 0u);
+
+inline uGUIJobMaster::cListItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIJobMaster::cListItem::MyDTI uGUIJobMaster::cListItem::DTI("uGUIJobMaster::cListItem", &::uGUIBase::cScrollListItemBase::DTI, 424ul, 0u, 0u);
+
 inline uGUIJobMaster::cListHeaderInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uGUIJobMaster::cListHeaderInfo::MyDTI uGUIJobMaster::cListHeaderInfo::DTI("uGUIJobMaster::cListHeaderInfo", &::uGUIBase::cScrollListInfoBase::DTI, 48ul, 0u, 0u);
 
-MtObject* uGUIJobMaster::cListHeaderInfo::MyDTI::newInstance() const {
-    return new (16u) uGUIJobMaster::cListHeaderInfo;
-}
+inline uGUIJobMaster::cListInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIJobMaster::cListInfo::MyDTI uGUIJobMaster::cListInfo::DTI("uGUIJobMaster::cListInfo", &::uGUIBase::cScrollListInfoBase::DTI, 64ul, 0u, 0u);
 
 template MtTypedArray<uGUIJobMaster::cListInfo>::~MtTypedArray();
 

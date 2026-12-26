@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cEmWorkRateCtrl.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtObject.h"
@@ -7,6 +8,9 @@
 #include "../../MT/MtPropertyList.h"
 #include "../../XFramework/cResource.h"
 #include "cpWorkRate.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../generated/shared/nStatusEnemy.h"
 #include "rEmWorkRateTable.h"
 #include "uDDOModel.h"
@@ -45,7 +49,6 @@ void cEmWorkRateCtrl::setOwner(uEnemy* pEnemy) {
 }
 
 void cEmWorkRateCtrl::changeWorkRateNo(u32 statusNo, nStatusEnemy::WORKRATE_CHANGE_TYPE changeType) {
-    // Approximate from the ELF
     if (mStatusNo == statusNo) {
         return;
     }

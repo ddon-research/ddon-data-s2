@@ -6,8 +6,7 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) sce::Gnm::BorderColor sce::Gnm::Sampler::getBorderColor() const {
-    DDON_STUB("sce::Gnm::Sampler::getBorderColor")
-    return {};
+sce::Gnm::BorderColor sce::Gnm::Sampler::getBorderColor() const {
+    return static_cast<BorderColor>((m_regs[3] & static_cast<long>(0xC0000000)) >> 30);
 }
 

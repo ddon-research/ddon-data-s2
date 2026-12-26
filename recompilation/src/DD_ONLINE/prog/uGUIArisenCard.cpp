@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIArisenCard.h"
 #include "Protocol/PacketData/CharacterCommon.h"
 #include "../../MT/MtAllocator.h"
@@ -21,6 +22,7 @@
 #include "cGUIControlMgr.h"
 #include "cGUIExtNetMgr.h"
 #include "../../XFramework/cGUIInstance.h"
+#include "cGUIObjFreePolygonDDO.h"
 #include "../../XFramework/cGUIObject.h"
 #include "cGUIUtility.h"
 #include "cItemParam.h"
@@ -31,8 +33,11 @@
 #include "nDDOUtility.h"
 #include "../../XFramework/nGUI.h"
 #include "nGUIExt.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nHumanMsg.h"
 #include "nJobParam.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rAchievement.h"
 #include "rAcquirement.h"
 #include "rArchiveListArray.h"
@@ -91,9 +96,51 @@ void uGUIArisenCard::setMotion(u32 MotNo, u32 FrameNo, f32 Hokan) {
     t0->setMotion(MotNo, rCharacterEdit::toF32(static_cast<unsigned short>(FrameNo), 0.01f), Hokan);
 }
 
-__attribute__((noinline)) uGUIArisenCard::~uGUIArisenCard() {
-    DDON_STUB("uGUIArisenCard::~uGUIArisenCard")
-    /* stub */
+uGUIArisenCard::~uGUIArisenCard() {
+    if (mpGUIRes != nullptr) {
+        mpGUIRes->release();
+        mpGUIRes = nullptr;
+    }
+    if (mpGMDRes != nullptr) {
+        mpGMDRes->release();
+        mpGMDRes = nullptr;
+    }
+    if (mpAchieveRes != nullptr) {
+        mpAchieveRes->release();
+        mpAchieveRes = nullptr;
+    }
+    if (mpMenuCmnGMDRes != nullptr) {
+        mpMenuCmnGMDRes->release();
+        mpMenuCmnGMDRes = nullptr;
+    }
+    if (mpParamGMDRes != nullptr) {
+        mpParamGMDRes->release();
+        mpParamGMDRes = nullptr;
+    }
+    if (mpMockup != nullptr) {
+        mpMockup->kill();
+        mpMockup = nullptr;
+    }
+    if (mpSubMenu != nullptr) {
+        mpSubMenu->exitGUI();
+    }
+    mpSubMenu = nullptr;
+    if (mpCardPop != nullptr) {
+        mpCardPop->exitGUI();
+    }
+    mpCardPop = nullptr;
+    if (mpPawnProfile != nullptr) {
+        mpPawnProfile->exitGUI();
+    }
+    mpPawnProfile = nullptr;
+    if (mpItemDetail != nullptr) {
+        mpItemDetail->exitGUI();
+    }
+    mpItemDetail = nullptr;
+    if (mpSkillDetail != nullptr) {
+        mpSkillDetail->exitGUI();
+    }
+    mpSkillDetail = nullptr;
 }
 
 bool uGUIArisenCard::loadResource() {
@@ -144,7 +191,6 @@ void uGUIArisenCard::updatePtr() {
 }
 
 void uGUIArisenCard::setup() {
-    // Approximate from the ELF
     this->uGUIBase::setup();
     if (!mIsEndLoadResource) {
         return;
@@ -200,7 +246,6 @@ void uGUIArisenCard::setup() {
 }
 
 void uGUIArisenCard::kill() {
-    // Approximate from the ELF
     this->uGUIBase::kill();
     if (mpGUIRes != nullptr) {
         mpGUIRes->release();
@@ -361,9 +406,18 @@ void uGUIArisenCard::updateServerWait() {
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIArisenCard::updateWait1st);
 }
 
-__attribute__((weak)) void uGUIArisenCard::updateWait1st() {
-    DDON_STUB("uGUIArisenCard::updateWait1st")
-    /* stub */
+void uGUIArisenCard::updateWait1st() {
+    // Approximate from the ELF
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIArisenCard::updateWait);
+    bool* v0_0;
+    if (mIsPlayer) {
+        v0_0 = &mIsMyData;
+    } else {
+        v0_0 = &(sMenu::mpInstance)->mMenuDispStatus.mIsMyPawn;
+    }
+    mIsEditEnable = *v0_0;
+    mIsMoveInitFunc = false;
+    updateWait();
 }
 
 __attribute__((weak)) void uGUIArisenCard::updateWait() {
@@ -372,7 +426,6 @@ __attribute__((weak)) void uGUIArisenCard::updateWait() {
 }
 
 void uGUIArisenCard::updateMatching() {
-    // Approximate from the ELF
     nMenu::MENU_RET t0 = sMenu::getInstance()->mMatchingProfile.moveMatchingProfile();
     if (t0 != nMenu::MENU_RET_SUCCESS) {
         if (t0 != nMenu::MENU_RET_CANCEL) {
@@ -526,7 +579,7 @@ u32 uGUIArisenCard::evCtrlOrbPage(cControl::Message* pMsg) {
     return 1;
 }
 
-__attribute__((weak)) void uGUIArisenCard::initMockup() {
+void uGUIArisenCard::initMockup() {
     uUIMockUp* t0 = new (16u) uUIMockUp;
     if ((mpMockup = t0) == nullptr) {
         return;
@@ -548,8 +601,7 @@ __attribute__((weak)) void uGUIArisenCard::initMockup() {
     }
 }
 
-__attribute__((weak)) void uGUIArisenCard::initItemDetail() {
-    // Approximate from the ELF
+void uGUIArisenCard::initItemDetail() {
     cGUIInstance* t0 = getInstance(264u, false);
     mpItemDetailNull = static_cast<cGUIInstNull*>(t0);
     uGUIPopDetail01* t2 = mpItemDetail;
@@ -611,9 +663,35 @@ __attribute__((weak)) void uGUIArisenCard::initProfile(const cContextInstHm* pCo
     /* stub */
 }
 
-__attribute__((weak)) void uGUIArisenCard::initMatchingProfile(const cContextPlayerInfo* pPlInfo, const cCharacterData* pData) {
-    DDON_STUB("uGUIArisenCard::initMatchingProfile")
-    /* stub */
+void uGUIArisenCard::initMatchingProfile(const cContextPlayerInfo* pPlInfo, const cCharacterData* pData) {
+    cGUIInstAnimation* pinst = static_cast<cGUIInstAnimation*>(getInstance(0x360, false));
+    cGUIObjMessage* pmsg = static_cast<cGUIObjMessage*>(getObjectFromId(pinst, 0x78));
+    if (pmsg != nullptr) {
+        setObjectMessage(pmsg, cGUIUtility::getPlayPurposeMainStr(this, pData->mCharData.mMatchProfile.mPlayPurposeMain), 0, false);
+    }
+    pmsg = static_cast<cGUIObjMessage*>(getObjectFromId(pinst, 0x7a));
+    if (pmsg != nullptr) {
+        setObjectMessage(pmsg, static_cast<sGUIExt*>(sGUI::getInstance())->getJobName(pData->getEntryJob()), 0, false);
+    }
+    pmsg = static_cast<cGUIObjMessage*>(getObjectFromId(pinst, 0x7c));
+    if (pmsg != nullptr) {
+        setObjectMessage(pmsg, cGUIUtility::getPlayStyleStr(this, pData->mCharData.mMatchProfile.mPlayStyle), 0, false);
+    }
+    pmsg = static_cast<cGUIObjMessage*>(getObjectFromId(pinst, 0x82));
+    if (pmsg != nullptr) {
+        if (pData->getInviteWait()) {
+            setObjectMessage(pmsg, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 0x58), 0, false);
+        } else {
+            setObjectMessage(pmsg, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 0x59), 0, false);
+        }
+    }
+    pmsg = static_cast<cGUIObjMessage*>(getObjectFromId(pinst, 0x7d));
+    if (pmsg != nullptr) {
+        pmsg->setAnalyzeTag(false);
+        MtString str;
+        cGUIUtility::replaceNGWord(str, pData->mCharData.mMatchProfile.mComment, 0);
+        setObjectMessage(pmsg, str.ptr(), 0, false);
+    }
 }
 
 __attribute__((weak)) void uGUIArisenCard::initPawnInfo(const cCharacterData::stPawnData* pPawn, u32 PawnType) {
@@ -671,12 +749,47 @@ __attribute__((weak)) void uGUIArisenCard::updatePageDisp() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIArisenCard::updateSkillAbility() {
-    DDON_STUB("uGUIArisenCard::updateSkillAbility")
-    /* stub */
+void uGUIArisenCard::updateSkillAbility() {
+    for (u32 idx = 0; idx < 10; idx++) {
+        mSkillDispList[idx].mIcon.setFocus(false);
+    }
+    for (u32 idx = 0; idx < 2; idx++) {
+        for (u32 num = 0; num < 7; num++) {
+            mAbilityDispList[idx][num].mIcon.setFocus(false);
+        }
+    }
+    uGUIBase::cReferenceUIIconSkill* picon = nullptr;
+    switch (mSKABControls.getCurrentPos(0)) {
+    case 0: {
+        cScrollDispSkillList* pdisp = static_cast<cScrollDispSkillList*>(mSkillScrollbar.getCurrentItem());
+        if (pdisp != nullptr) {
+            picon = &pdisp->mIcon;
+        }
+        break;
+    }
+    case 1: {
+        cScrollDispAbilityList* pdisp = static_cast<cScrollDispAbilityList*>(mAbilityScrollbar[0].getCurrentItem());
+        if (pdisp != nullptr) {
+            picon = &pdisp->mIcon;
+        }
+        break;
+    }
+    case 2: {
+        cScrollDispAbilityList* pdisp = static_cast<cScrollDispAbilityList*>(mAbilityScrollbar[1].getCurrentItem());
+        if (pdisp != nullptr) {
+            picon = &pdisp->mIcon;
+        }
+        break;
+    }
+    default:
+        break;
+    }
+    if (picon != nullptr) {
+        picon->setFocus(true);
+    }
 }
 
-__attribute__((weak)) void uGUIArisenCard::setElementIcon(cGUIInstAnimation* pIcon, f32 PosX, const cContextPlayerInfo* pPlInfo, s32 Id) {
+void uGUIArisenCard::setElementIcon(cGUIInstAnimation* pIcon, f32 PosX, const cContextPlayerInfo* pPlInfo, s32 Id) {
     setInstanceVisibleTree(pIcon, true);
     setInstanceExecuteTree(pIcon, true);
     pIcon->setPositionX(PosX);
@@ -924,13 +1037,56 @@ void uGUIArisenCard::setupCustomSkillIcon(u32 Index, cGUIInstance* pInst) {
     }
 }
 
-__attribute__((weak)) void uGUIArisenCard::updateCustomSkillIcon(u32 Index, uGUIArisenCard::cScrollDispSkillList* pDispInfo, uGUIArisenCard::cScrollSkillList* pItemInfo) {
-    DDON_STUB("uGUIArisenCard::updateCustomSkillIcon")
-    /* stub */
+void uGUIArisenCard::updateCustomSkillIcon(u32 Index, uGUIArisenCard::cScrollDispSkillList* pDispInfo, uGUIArisenCard::cScrollSkillList* pItemInfo) {
+    cGUIInstAnimation* pplate = pDispInfo->mpPlate;
+    if (pplate != nullptr) {
+        const nGUIExt::CUSTOM_SKILL_PALLET pallet_index = static_cast<nGUIExt::CUSTOM_SKILL_PALLET>(Index % 4);
+        cGUIObjMessage* pmsg = static_cast<cGUIObjMessage*>(getObjectFromId(pplate, 0x5e));
+        if (pmsg != nullptr) {
+            if (mIsPlayer) {
+                nGUIExt::StringKeyCustomIconTag icon_tag;
+                cGUIUtility::getCustomSkillIconTagForTrgBtn(icon_tag, pallet_index);
+                setObjectMessage(pmsg, icon_tag, 0, false);
+            }
+        }
+        pmsg = static_cast<cGUIObjMessage*>(getObjectFromId(pplate, 0x8b));
+        if (pmsg != nullptr) {
+            if (mIsPlayer) {
+                nGUIExt::StringKeyCustomIconTag icon_tag;
+                cGUIUtility::getCustomSkillIconTagForBtn(icon_tag, pallet_index);
+                setObjectMessage(pmsg, icon_tag, 0, false);
+            }
+        }
+        pmsg = static_cast<cGUIObjMessage*>(getObjectFromId(pplate, 0x83));
+        if (pmsg != nullptr) {
+            if (pItemInfo->mSkillNo != 0xff) {
+                setObjectMessage(pmsg, static_cast<sGUIExt*>(sGUI::getInstance())->getCustomSkillName(pItemInfo->mJobId, pItemInfo->mSkillNo), 0, false);
+            } else {
+                setObjectMessage(pmsg, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 0x4b), 0, false);
+            }
+        }
+        pmsg = static_cast<cGUIObjMessage*>(getObjectFromId(pplate, 0x98));
+        if (pmsg != nullptr) {
+            if (pItemInfo->mSkillNo != 0xff) {
+                setObjectMessage(pmsg, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 0xa), 0, false);
+            }
+        }
+        pmsg = static_cast<cGUIObjMessage*>(getObjectFromId(pplate, 0x99));
+        if (pmsg != nullptr) {
+            if (pItemInfo->mSkillNo != 0xff) {
+                MtString str;
+                str.format("%d", pItemInfo->mLv);
+                setObjectMessage(pmsg, str, 0, false);
+            }
+        }
+    }
+    if (pItemInfo->mSkillNo != 0xff) {
+        pDispInfo->mIcon.setImage(pItemInfo->mIconNo);
+        pDispInfo->mIcon.setLevel(pItemInfo->mLv);
+    }
 }
 
 void uGUIArisenCard::setupAbilityIcon(uGUIArisenCard::cScrollDispAbilityList& List, cGUIInstNull* pInst, f32 PosX, bool IsOrg) {
-    // Approximate from the ELF
     List.mpInstPointerTarget = static_cast<cGUIInstance*>(pInst);
     if (pInst != nullptr) {
         pInst->setPositionX(PosX);
@@ -984,7 +1140,6 @@ void uGUIArisenCard::setupAbilityIcon(uGUIArisenCard::cScrollDispAbilityList& Li
 }
 
 void uGUIArisenCard::updateSkillDisp(uGUIBase::cScrollListItemBase* pDispItem, uGUIBase::cScrollListInfoBase* pListItem, u32 Index) {
-    // Approximate from the ELF
     if (pDispItem == nullptr) {
         return;
     }
@@ -998,29 +1153,19 @@ void uGUIArisenCard::updateSkillDisp(uGUIBase::cScrollListItemBase* pDispItem, u
             pDispItem->mpInstBase->setPositionY(pListItem->mMouseTopPos);
         }
     }
-    if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(pListItem) + 37)) != 0) {
-        updateCustomSkillIcon(Index, static_cast<cScrollDispSkillList*>(pDispItem), static_cast<cScrollSkillList*>(pListItem));
+    cScrollSkillList* pInfo = static_cast<cScrollSkillList*>(pListItem);
+    if (pInfo->mIsCustomSkill) {
+        updateCustomSkillIcon(Index, static_cast<cScrollDispSkillList*>(pDispItem), pInfo);
     } else {
         cScrollDispSkillList* pItem = static_cast<cScrollDispSkillList*>(pDispItem);
         if (pItem->mpPlate != nullptr) {
             cGUIObject* t0 = getObjectFromId(static_cast<cGUIInstance*>(pItem->mpPlate), 131u);
             if (t0 != nullptr) {
-                cScrollSkillList* pInfo = static_cast<cScrollSkillList*>(pListItem);
                 setObjectMessage(t0, static_cast<sGUIExt*>(sGUI::getInstance())->getNormalSkillName(pInfo->mJobId, pInfo->mSkillNo), 0u, false);
-                if (pInfo->mSkillNo != 0) {
-                    pItem->mIcon.setImage(pInfo->mIconNo);
-                }
-            } else {
-                cScrollSkillList* pInfo = static_cast<cScrollSkillList*>(pListItem);
-                if (pInfo->mSkillNo != 0) {
-                    pItem->mIcon.setImage(pInfo->mIconNo);
-                }
             }
-        } else {
-            cScrollSkillList* pInfo = static_cast<cScrollSkillList*>(pListItem);
-            if (pInfo->mSkillNo != 0) {
-                pItem->mIcon.setImage(pInfo->mIconNo);
-            }
+        }
+        if (pInfo->mSkillNo != 0) {
+            pItem->mIcon.setImage(pInfo->mIconNo);
         }
     }
 }
@@ -1059,9 +1204,15 @@ __attribute__((weak)) void uGUIArisenCard::updateHistoryDisp(uGUIBase::cScrollLi
     /* stub */
 }
 
-__attribute__((weak)) void uGUIArisenCard::updateHistoryHide(uGUIBase::cScrollListItemBase* pDispItem) {
-    DDON_STUB("uGUIArisenCard::updateHistoryHide")
-    /* stub */
+void uGUIArisenCard::updateHistoryHide(uGUIBase::cScrollListItemBase* pDispItem) {
+    if (pDispItem == nullptr) {
+        return;
+    }
+    if (static_cast<cGUIInstAnimation*>(pDispItem->mpInstPointerTarget) == nullptr) {
+        return;
+    }
+    static_cast<cGUIInstAnimation*>(pDispItem->mpInstPointerTarget)->setExecute(false);
+    static_cast<cGUIInstAnimation*>(pDispItem->mpInstPointerTarget)->setVisible(false);
 }
 
 __attribute__((weak)) void uGUIArisenCard::updateHistoryPawnDisp(uGUIBase::cScrollListItemBase* pDispItem, uGUIBase::cScrollListInfoBase* pListItem, u32 Index) {
@@ -1069,9 +1220,19 @@ __attribute__((weak)) void uGUIArisenCard::updateHistoryPawnDisp(uGUIBase::cScro
     /* stub */
 }
 
-__attribute__((weak)) void uGUIArisenCard::updateHistoryPawnHide(uGUIBase::cScrollListItemBase* pDispItem) {
-    DDON_STUB("uGUIArisenCard::updateHistoryPawnHide")
-    /* stub */
+void uGUIArisenCard::updateHistoryPawnHide(uGUIBase::cScrollListItemBase* pDispItem) {
+    if (pDispItem == nullptr) {
+        return;
+    }
+    if (static_cast<cGUIInstAnimation*>(pDispItem->mpInstPointerTarget) != nullptr) {
+        static_cast<cGUIInstAnimation*>(pDispItem->mpInstPointerTarget)->setExecute(false);
+        static_cast<cGUIInstAnimation*>(pDispItem->mpInstPointerTarget)->setVisible(false);
+    }
+    cScrollHistoryDispList* pdisp = static_cast<cScrollHistoryDispList*>(pDispItem);
+    if (pdisp->mpIcon == nullptr) {
+        return;
+    }
+    pdisp->mpIcon->setVisible(false);
 }
 
 u32 uGUIArisenCard::startEditProfile(MtObject* pDummy, MtObject* pUnit) {
@@ -1084,7 +1245,7 @@ u32 uGUIArisenCard::startEditProfile(MtObject* pDummy, MtObject* pUnit) {
     return 0;
 }
 
-__attribute__((weak)) u32 uGUIArisenCard::startEditPawnProfile(MtObject* pDummy, MtObject* pUnit) {
+u32 uGUIArisenCard::startEditPawnProfile(MtObject* pDummy, MtObject* pUnit) {
     if (mpPawnProfile != nullptr) {
         constexpr u32 t1 = 0x530;
         // workaround
@@ -1113,7 +1274,7 @@ __attribute__((weak)) u32 uGUIArisenCard::startEditPawnProfile(MtObject* pDummy,
     return 0;
 }
 
-__attribute__((weak)) u32 uGUIArisenCard::startEditBG(MtObject* pDummy, MtObject* pUnit) {
+u32 uGUIArisenCard::startEditBG(MtObject* pDummy, MtObject* pUnit) {
     if (mpCardPop != nullptr) {
         mpCardPop->mEndType = ENDTYPE_KILL;
         mpCardPop->end();
@@ -1144,7 +1305,7 @@ __attribute__((weak)) u32 uGUIArisenCard::startEditBG(MtObject* pDummy, MtObject
     return 0;
 }
 
-__attribute__((weak)) u32 uGUIArisenCard::startEditPose(MtObject* pDummy, MtObject* pUnit) {
+u32 uGUIArisenCard::startEditPose(MtObject* pDummy, MtObject* pUnit) {
     if (mpMockup == nullptr) {
         return 0;
     }
@@ -1191,7 +1352,7 @@ __attribute__((weak)) u32 uGUIArisenCard::startEditPose(MtObject* pDummy, MtObje
     return 0;
 }
 
-__attribute__((weak)) u32 uGUIArisenCard::startEditTitle(MtObject* pDummy, MtObject* pUnit) {
+u32 uGUIArisenCard::startEditTitle(MtObject* pDummy, MtObject* pUnit) {
     if (mpCardPop != nullptr) {
         mpCardPop->mEndType = ENDTYPE_KILL;
         mpCardPop->end();
@@ -1219,14 +1380,336 @@ __attribute__((weak)) u32 uGUIArisenCard::startEditTitle(MtObject* pDummy, MtObj
     return 0;
 }
 
-__attribute__((weak)) void uGUIArisenCard::initOrb(cGUIInstAnimation* pInst, f32 PosY, const u16* pOrbRelease) {
-    DDON_STUB("uGUIArisenCard::initOrb")
-    /* stub */
+void uGUIArisenCard::initOrb(cGUIInstAnimation* pInst, f32 PosY, const u16* pOrbRelease) {
+    if (pInst != nullptr) {
+        pInst->setExecute(true);
+        pInst->setVisible(true);
+        pInst->setPositionY(PosY);
+        cGUIObject* t0 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 102u);
+        if (t0 != nullptr) {
+            t0->setCurrentFrame(static_cast<float>(static_cast<unsigned int>(pOrbRelease[1] * 9) >> 3), true);
+            cGUIObject* t1 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 115u);
+            if (t1 != nullptr) {
+                t1->setCurrentFrame(static_cast<float>(static_cast<unsigned int>(pOrbRelease[2] * 9) >> 3), true);
+                cGUIObject* t2 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 140u);
+                if (t2 != nullptr) {
+                    t2->setCurrentFrame(static_cast<float>(static_cast<unsigned int>(pOrbRelease[3] * 9) >> 3), true);
+                    cGUIObject* t3 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 150u);
+                    if (t3 != nullptr) {
+                        t3->setCurrentFrame(static_cast<float>(static_cast<unsigned int>(pOrbRelease[4] * 9) >> 3), true);
+                        cGUIObject* t4 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 126u);
+                        if (t4 != nullptr) {
+                            t4->setCurrentFrame(static_cast<float>(static_cast<unsigned int>((*pOrbRelease) * 9) / 5), true);
+                        }
+                    } else {
+                        cGUIObject* t4 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 126u);
+                        if (t4 != nullptr) {
+                            t4->setCurrentFrame(static_cast<float>(static_cast<unsigned int>((*pOrbRelease) * 9) / 5), true);
+                        }
+                    }
+                } else {
+                    cGUIObject* t3 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 150u);
+                    if (t3 != nullptr) {
+                        t3->setCurrentFrame(static_cast<float>(static_cast<unsigned int>(pOrbRelease[4] * 9) >> 3), true);
+                        cGUIObject* t4 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 126u);
+                        if (t4 != nullptr) {
+                            t4->setCurrentFrame(static_cast<float>(static_cast<unsigned int>((*pOrbRelease) * 9) / 5), true);
+                        }
+                    } else {
+                        cGUIObject* t4 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 126u);
+                        if (t4 != nullptr) {
+                            t4->setCurrentFrame(static_cast<float>(static_cast<unsigned int>((*pOrbRelease) * 9) / 5), true);
+                        }
+                    }
+                }
+            } else {
+                cGUIObject* t2 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 140u);
+                if (t2 != nullptr) {
+                    t2->setCurrentFrame(static_cast<float>(static_cast<unsigned int>(pOrbRelease[3] * 9) >> 3), true);
+                    cGUIObject* t3 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 150u);
+                    if (t3 != nullptr) {
+                        t3->setCurrentFrame(static_cast<float>(static_cast<unsigned int>(pOrbRelease[4] * 9) >> 3), true);
+                        cGUIObject* t4 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 126u);
+                        if (t4 != nullptr) {
+                            t4->setCurrentFrame(static_cast<float>(static_cast<unsigned int>((*pOrbRelease) * 9) / 5), true);
+                        }
+                    } else {
+                        cGUIObject* t4 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 126u);
+                        if (t4 != nullptr) {
+                            t4->setCurrentFrame(static_cast<float>(static_cast<unsigned int>((*pOrbRelease) * 9) / 5), true);
+                        }
+                    }
+                } else {
+                    cGUIObject* t3 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 150u);
+                    if (t3 != nullptr) {
+                        t3->setCurrentFrame(static_cast<float>(static_cast<unsigned int>(pOrbRelease[4] * 9) >> 3), true);
+                        cGUIObject* t4 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 126u);
+                        if (t4 != nullptr) {
+                            t4->setCurrentFrame(static_cast<float>(static_cast<unsigned int>((*pOrbRelease) * 9) / 5), true);
+                        }
+                    } else {
+                        cGUIObject* t4 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 126u);
+                        if (t4 != nullptr) {
+                            t4->setCurrentFrame(static_cast<float>(static_cast<unsigned int>((*pOrbRelease) * 9) / 5), true);
+                        }
+                    }
+                }
+            }
+        } else {
+            cGUIObject* t1 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 115u);
+            if (t1 != nullptr) {
+                t1->setCurrentFrame(static_cast<float>(static_cast<unsigned int>(pOrbRelease[2] * 9) >> 3), true);
+                cGUIObject* t2 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 140u);
+                if (t2 != nullptr) {
+                    t2->setCurrentFrame(static_cast<float>(static_cast<unsigned int>(pOrbRelease[3] * 9) >> 3), true);
+                    cGUIObject* t3 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 150u);
+                    if (t3 != nullptr) {
+                        t3->setCurrentFrame(static_cast<float>(static_cast<unsigned int>(pOrbRelease[4] * 9) >> 3), true);
+                        cGUIObject* t4 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 126u);
+                        if (t4 != nullptr) {
+                            t4->setCurrentFrame(static_cast<float>(static_cast<unsigned int>((*pOrbRelease) * 9) / 5), true);
+                        }
+                    } else {
+                        cGUIObject* t4 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 126u);
+                        if (t4 != nullptr) {
+                            t4->setCurrentFrame(static_cast<float>(static_cast<unsigned int>((*pOrbRelease) * 9) / 5), true);
+                        }
+                    }
+                } else {
+                    cGUIObject* t3 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 150u);
+                    if (t3 != nullptr) {
+                        t3->setCurrentFrame(static_cast<float>(static_cast<unsigned int>(pOrbRelease[4] * 9) >> 3), true);
+                        cGUIObject* t4 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 126u);
+                        if (t4 != nullptr) {
+                            t4->setCurrentFrame(static_cast<float>(static_cast<unsigned int>((*pOrbRelease) * 9) / 5), true);
+                        }
+                    } else {
+                        cGUIObject* t4 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 126u);
+                        if (t4 != nullptr) {
+                            t4->setCurrentFrame(static_cast<float>(static_cast<unsigned int>((*pOrbRelease) * 9) / 5), true);
+                        }
+                    }
+                }
+            } else {
+                cGUIObject* t2 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 140u);
+                if (t2 != nullptr) {
+                    t2->setCurrentFrame(static_cast<float>(static_cast<unsigned int>(pOrbRelease[3] * 9) >> 3), true);
+                    cGUIObject* t3 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 150u);
+                    if (t3 != nullptr) {
+                        t3->setCurrentFrame(static_cast<float>(static_cast<unsigned int>(pOrbRelease[4] * 9) >> 3), true);
+                        cGUIObject* t4 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 126u);
+                        if (t4 != nullptr) {
+                            t4->setCurrentFrame(static_cast<float>(static_cast<unsigned int>((*pOrbRelease) * 9) / 5), true);
+                        }
+                    } else {
+                        cGUIObject* t4 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 126u);
+                        if (t4 != nullptr) {
+                            t4->setCurrentFrame(static_cast<float>(static_cast<unsigned int>((*pOrbRelease) * 9) / 5), true);
+                        }
+                    }
+                } else {
+                    cGUIObject* t3 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 150u);
+                    if (t3 != nullptr) {
+                        t3->setCurrentFrame(static_cast<float>(static_cast<unsigned int>(pOrbRelease[4] * 9) >> 3), true);
+                        cGUIObject* t4 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 126u);
+                        if (t4 != nullptr) {
+                            t4->setCurrentFrame(static_cast<float>(static_cast<unsigned int>((*pOrbRelease) * 9) / 5), true);
+                        }
+                    } else {
+                        cGUIObject* t4 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 126u);
+                        if (t4 != nullptr) {
+                            t4->setCurrentFrame(static_cast<float>(static_cast<unsigned int>((*pOrbRelease) * 9) / 5), true);
+                        }
+                    }
+                }
+            }
+        }
+    } else {
+        cGUIObject* t0 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 102u);
+        if (t0 != nullptr) {
+            t0->setCurrentFrame(static_cast<float>(static_cast<unsigned int>(pOrbRelease[1] * 9) >> 3), true);
+            cGUIObject* t1 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 115u);
+            if (t1 != nullptr) {
+                t1->setCurrentFrame(static_cast<float>(static_cast<unsigned int>(pOrbRelease[2] * 9) >> 3), true);
+                cGUIObject* t2 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 140u);
+                if (t2 != nullptr) {
+                    t2->setCurrentFrame(static_cast<float>(static_cast<unsigned int>(pOrbRelease[3] * 9) >> 3), true);
+                    cGUIObject* t3 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 150u);
+                    if (t3 != nullptr) {
+                        t3->setCurrentFrame(static_cast<float>(static_cast<unsigned int>(pOrbRelease[4] * 9) >> 3), true);
+                        cGUIObject* t4 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 126u);
+                        if (t4 != nullptr) {
+                            t4->setCurrentFrame(static_cast<float>(static_cast<unsigned int>((*pOrbRelease) * 9) / 5), true);
+                        }
+                    } else {
+                        cGUIObject* t4 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 126u);
+                        if (t4 != nullptr) {
+                            t4->setCurrentFrame(static_cast<float>(static_cast<unsigned int>((*pOrbRelease) * 9) / 5), true);
+                        }
+                    }
+                } else {
+                    cGUIObject* t3 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 150u);
+                    if (t3 != nullptr) {
+                        t3->setCurrentFrame(static_cast<float>(static_cast<unsigned int>(pOrbRelease[4] * 9) >> 3), true);
+                        cGUIObject* t4 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 126u);
+                        if (t4 != nullptr) {
+                            t4->setCurrentFrame(static_cast<float>(static_cast<unsigned int>((*pOrbRelease) * 9) / 5), true);
+                        }
+                    } else {
+                        cGUIObject* t4 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 126u);
+                        if (t4 != nullptr) {
+                            t4->setCurrentFrame(static_cast<float>(static_cast<unsigned int>((*pOrbRelease) * 9) / 5), true);
+                        }
+                    }
+                }
+            } else {
+                cGUIObject* t2 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 140u);
+                if (t2 != nullptr) {
+                    t2->setCurrentFrame(static_cast<float>(static_cast<unsigned int>(pOrbRelease[3] * 9) >> 3), true);
+                    cGUIObject* t3 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 150u);
+                    if (t3 != nullptr) {
+                        t3->setCurrentFrame(static_cast<float>(static_cast<unsigned int>(pOrbRelease[4] * 9) >> 3), true);
+                        cGUIObject* t4 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 126u);
+                        if (t4 != nullptr) {
+                            t4->setCurrentFrame(static_cast<float>(static_cast<unsigned int>((*pOrbRelease) * 9) / 5), true);
+                        }
+                    } else {
+                        cGUIObject* t4 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 126u);
+                        if (t4 != nullptr) {
+                            t4->setCurrentFrame(static_cast<float>(static_cast<unsigned int>((*pOrbRelease) * 9) / 5), true);
+                        }
+                    }
+                } else {
+                    cGUIObject* t3 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 150u);
+                    if (t3 != nullptr) {
+                        t3->setCurrentFrame(static_cast<float>(static_cast<unsigned int>(pOrbRelease[4] * 9) >> 3), true);
+                        cGUIObject* t4 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 126u);
+                        if (t4 != nullptr) {
+                            t4->setCurrentFrame(static_cast<float>(static_cast<unsigned int>((*pOrbRelease) * 9) / 5), true);
+                        }
+                    } else {
+                        cGUIObject* t4 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 126u);
+                        if (t4 != nullptr) {
+                            t4->setCurrentFrame(static_cast<float>(static_cast<unsigned int>((*pOrbRelease) * 9) / 5), true);
+                        }
+                    }
+                }
+            }
+        } else {
+            cGUIObject* t1 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 115u);
+            if (t1 != nullptr) {
+                t1->setCurrentFrame(static_cast<float>(static_cast<unsigned int>(pOrbRelease[2] * 9) >> 3), true);
+                cGUIObject* t2 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 140u);
+                if (t2 != nullptr) {
+                    t2->setCurrentFrame(static_cast<float>(static_cast<unsigned int>(pOrbRelease[3] * 9) >> 3), true);
+                    cGUIObject* t3 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 150u);
+                    if (t3 != nullptr) {
+                        t3->setCurrentFrame(static_cast<float>(static_cast<unsigned int>(pOrbRelease[4] * 9) >> 3), true);
+                        cGUIObject* t4 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 126u);
+                        if (t4 != nullptr) {
+                            t4->setCurrentFrame(static_cast<float>(static_cast<unsigned int>((*pOrbRelease) * 9) / 5), true);
+                        }
+                    } else {
+                        cGUIObject* t4 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 126u);
+                        if (t4 != nullptr) {
+                            t4->setCurrentFrame(static_cast<float>(static_cast<unsigned int>((*pOrbRelease) * 9) / 5), true);
+                        }
+                    }
+                } else {
+                    cGUIObject* t3 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 150u);
+                    if (t3 != nullptr) {
+                        t3->setCurrentFrame(static_cast<float>(static_cast<unsigned int>(pOrbRelease[4] * 9) >> 3), true);
+                        cGUIObject* t4 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 126u);
+                        if (t4 != nullptr) {
+                            t4->setCurrentFrame(static_cast<float>(static_cast<unsigned int>((*pOrbRelease) * 9) / 5), true);
+                        }
+                    } else {
+                        cGUIObject* t4 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 126u);
+                        if (t4 != nullptr) {
+                            t4->setCurrentFrame(static_cast<float>(static_cast<unsigned int>((*pOrbRelease) * 9) / 5), true);
+                        }
+                    }
+                }
+            } else {
+                cGUIObject* t2 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 140u);
+                if (t2 != nullptr) {
+                    t2->setCurrentFrame(static_cast<float>(static_cast<unsigned int>(pOrbRelease[3] * 9) >> 3), true);
+                    cGUIObject* t3 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 150u);
+                    if (t3 != nullptr) {
+                        t3->setCurrentFrame(static_cast<float>(static_cast<unsigned int>(pOrbRelease[4] * 9) >> 3), true);
+                        cGUIObject* t4 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 126u);
+                        if (t4 != nullptr) {
+                            t4->setCurrentFrame(static_cast<float>(static_cast<unsigned int>((*pOrbRelease) * 9) / 5), true);
+                        }
+                    } else {
+                        cGUIObject* t4 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 126u);
+                        if (t4 != nullptr) {
+                            t4->setCurrentFrame(static_cast<float>(static_cast<unsigned int>((*pOrbRelease) * 9) / 5), true);
+                        }
+                    }
+                } else {
+                    cGUIObject* t3 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 150u);
+                    if (t3 != nullptr) {
+                        t3->setCurrentFrame(static_cast<float>(static_cast<unsigned int>(pOrbRelease[4] * 9) >> 3), true);
+                        cGUIObject* t4 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 126u);
+                        if (t4 != nullptr) {
+                            t4->setCurrentFrame(static_cast<float>(static_cast<unsigned int>((*pOrbRelease) * 9) / 5), true);
+                        }
+                    } else {
+                        cGUIObject* t4 = getObjectFromId(static_cast<cGUIInstance*>(pInst), 126u);
+                        if (t4 != nullptr) {
+                            t4->setCurrentFrame(static_cast<float>(static_cast<unsigned int>((*pOrbRelease) * 9) / 5), true);
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void uGUIArisenCard::updateOrbPage() {
-    DDON_STUB("uGUIArisenCard::updateOrbPage")
-    /* stub */
+void uGUIArisenCard::updateOrbPage() {
+    if (mpPageCtrl != nullptr) {
+        const u32 pos = mpPageCtrl->getCurrentPos();
+        mPager.mNum = static_cast<s32>(pos);
+        mPager.changeString();
+        cGUIInstance* t0 = getInstance(1006u, false);
+        if (t0 != nullptr) {
+            t0->setVisible(pos == 0);
+            cGUIUtility::setExecuteTree(getInstance(1006u, false), pos == 0);
+            cGUIInstance* t1 = getInstance(1007u, false);
+            if (t1 != nullptr) {
+                t1->setVisible(pos != 0);
+            }
+            cGUIUtility::setExecuteTree(getInstance(1007u, false), pos != 0);
+        } else {
+            cGUIUtility::setExecuteTree(getInstance(1006u, false), pos == 0);
+            cGUIInstance* t1 = getInstance(1007u, false);
+            if (t1 != nullptr) {
+                t1->setVisible(pos != 0);
+            }
+            cGUIUtility::setExecuteTree(getInstance(1007u, false), pos != 0);
+        }
+    } else {
+        mPager.mNum = 0;
+        mPager.changeString();
+        cGUIInstance* t0 = getInstance(1006u, false);
+        if (t0 != nullptr) {
+            t0->setVisible(true);
+            cGUIUtility::setExecuteTree(getInstance(1006u, false), true);
+            cGUIInstance* t1 = getInstance(1007u, false);
+            if (t1 != nullptr) {
+                t1->setVisible(false);
+            }
+            cGUIUtility::setExecuteTree(getInstance(1007u, false), false);
+        } else {
+            cGUIUtility::setExecuteTree(getInstance(1006u, false), true);
+            cGUIInstance* t1 = getInstance(1007u, false);
+            if (t1 != nullptr) {
+                t1->setVisible(false);
+            }
+            cGUIUtility::setExecuteTree(getInstance(1007u, false), false);
+        }
+    }
 }
 
 __attribute__((weak)) void uGUIArisenCard::updateEquipCursor() {
@@ -1252,13 +1735,22 @@ void uGUIArisenCard::initHistoryPawnList(cGUIInstAnimation* pInst, cGUIInstAnima
     mHistoryList[Index].mpStar[4] = static_cast<cGUIObjTexture*>(getObjectFromId(static_cast<cGUIInstance*>(pInst), 7u));
 }
 
-__attribute__((weak)) void uGUIArisenCard::updateBGDisp(u16 BgNo, bool IsSave, bool IsInit) {
-    DDON_STUB("uGUIArisenCard::updateBGDisp")
-    /* stub */
+void uGUIArisenCard::updateBGDisp(u16 BgNo, bool IsSave, bool IsInit) {
+    if (mEditData.m_ucBackgroundID == BgNo && !IsInit) {
+        return;
+    }
+    if (IsSave) {
+        mIsUpdateEditData = true;
+        mEditData.m_ucBackgroundID = BgNo;
+    } else if (IsInit) {
+        mEditData.m_ucBackgroundID = BgNo;
+    }
+    MtString str;
+    str.format("%s%02d", "cardback_", BgNo);
+    mEquipBG.request(str.ptr(), "RES_ID_TEX", 0.0f);
 }
 
 void uGUIArisenCard::updateAchievementDisp(u32 Uid, u32 Index, bool IsSave, bool IsInit) {
-    // Approximate from the ELF
     if (!mIsPlayer) {
         return;
     }
@@ -1333,8 +1825,7 @@ __attribute__((weak)) void uGUIArisenCard::initCardEdit(const cCharacterData::st
     /* stub */
 }
 
-__attribute__((weak)) void uGUIArisenCard::initSkillDetail() {
-    // Approximate from the ELF
+void uGUIArisenCard::initSkillDetail() {
     uGUIPopSkillInfo* t0 = mpSkillDetail;
     if (t0 != nullptr) {
         t0->mEndType = 0;
@@ -1464,10 +1955,6 @@ void uGUIArisenCard::reactiveWindowCallBack() {
     }
 }
 
-inline uGUIArisenCard::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIArisenCard::MyDTI uGUIArisenCard::DTI("uGUIArisenCard", &::uGUIBase::DTI, 26752ul, 0u, 0u);
-
 MtObject* uGUIArisenCard::MyDTI::newInstance() const {
     return new (16u) uGUIArisenCard(false);
 }
@@ -1475,10 +1962,6 @@ MtObject* uGUIArisenCard::MyDTI::newInstance() const {
 const MtDTI& uGUIArisenCard::cScrollHistoryDispList::getDTI() const {
     return uGUIArisenCard::cScrollHistoryDispList::DTI;
 }
-
-inline uGUIArisenCard::cScrollHistoryDispList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIArisenCard::cScrollHistoryDispList::MyDTI uGUIArisenCard::cScrollHistoryDispList::DTI("uGUIArisenCard::cScrollHistoryDispList", &::uGUIBase::cScrollListItemBase::DTI, 168ul, 0u, 0u);
 
 MtObject* uGUIArisenCard::cScrollHistoryDispList::MyDTI::newInstance() const {
     return new (16u) uGUIArisenCard::cScrollHistoryDispList;
@@ -1488,10 +1971,6 @@ const MtDTI& uGUIArisenCard::cScrollDispSkillList::getDTI() const {
     return uGUIArisenCard::cScrollDispSkillList::DTI;
 }
 
-inline uGUIArisenCard::cScrollDispSkillList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIArisenCard::cScrollDispSkillList::MyDTI uGUIArisenCard::cScrollDispSkillList::DTI("uGUIArisenCard::cScrollDispSkillList", &::uGUIBase::cScrollListItemBase::DTI, 288ul, 0u, 0u);
-
 MtObject* uGUIArisenCard::cScrollDispSkillList::MyDTI::newInstance() const {
     return new (16u) uGUIArisenCard::cScrollDispSkillList;
 }
@@ -1499,10 +1978,6 @@ MtObject* uGUIArisenCard::cScrollDispSkillList::MyDTI::newInstance() const {
 const MtDTI& uGUIArisenCard::cScrollDispAbilityList::getDTI() const {
     return uGUIArisenCard::cScrollDispAbilityList::DTI;
 }
-
-inline uGUIArisenCard::cScrollDispAbilityList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIArisenCard::cScrollDispAbilityList::MyDTI uGUIArisenCard::cScrollDispAbilityList::DTI("uGUIArisenCard::cScrollDispAbilityList", &::uGUIBase::cScrollListItemBase::DTI, 288ul, 0u, 0u);
 
 MtObject* uGUIArisenCard::cScrollDispAbilityList::MyDTI::newInstance() const {
     return new (16u) uGUIArisenCard::cScrollDispAbilityList;
@@ -1512,10 +1987,6 @@ const MtDTI& uGUIArisenCard::cScrollSkillList::getDTI() const {
     return uGUIArisenCard::cScrollSkillList::DTI;
 }
 
-inline uGUIArisenCard::cScrollSkillList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIArisenCard::cScrollSkillList::MyDTI uGUIArisenCard::cScrollSkillList::DTI("uGUIArisenCard::cScrollSkillList", &::uGUIBase::cScrollListInfoBase::DTI, 56ul, 0u, 0u);
-
 MtObject* uGUIArisenCard::cScrollSkillList::MyDTI::newInstance() const {
     return new (16u) uGUIArisenCard::cScrollSkillList;
 }
@@ -1523,10 +1994,6 @@ MtObject* uGUIArisenCard::cScrollSkillList::MyDTI::newInstance() const {
 const MtDTI& uGUIArisenCard::cScrollAbilityList::getDTI() const {
     return uGUIArisenCard::cScrollAbilityList::DTI;
 }
-
-inline uGUIArisenCard::cScrollAbilityList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIArisenCard::cScrollAbilityList::MyDTI uGUIArisenCard::cScrollAbilityList::DTI("uGUIArisenCard::cScrollAbilityList", &::uGUIBase::cScrollListInfoBase::DTI, 56ul, 0u, 0u);
 
 MtObject* uGUIArisenCard::cScrollAbilityList::MyDTI::newInstance() const {
     return new (16u) uGUIArisenCard::cScrollAbilityList;
@@ -1536,12 +2003,35 @@ const MtDTI& uGUIArisenCard::cScrollHistoryInfoList::getDTI() const {
     return uGUIArisenCard::cScrollHistoryInfoList::DTI;
 }
 
+MtObject* uGUIArisenCard::cScrollHistoryInfoList::MyDTI::newInstance() const {
+    return new (16u) uGUIArisenCard::cScrollHistoryInfoList;
+}
+
+inline uGUIArisenCard::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIArisenCard::MyDTI uGUIArisenCard::DTI("uGUIArisenCard", &::uGUIBase::DTI, 26752ul, 0u, 0u);
+
+inline uGUIArisenCard::cScrollDispSkillList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIArisenCard::cScrollDispSkillList::MyDTI uGUIArisenCard::cScrollDispSkillList::DTI("uGUIArisenCard::cScrollDispSkillList", &::uGUIBase::cScrollListItemBase::DTI, 288ul, 0u, 0u);
+
+inline uGUIArisenCard::cScrollSkillList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIArisenCard::cScrollSkillList::MyDTI uGUIArisenCard::cScrollSkillList::DTI("uGUIArisenCard::cScrollSkillList", &::uGUIBase::cScrollListInfoBase::DTI, 56ul, 0u, 0u);
+
+inline uGUIArisenCard::cScrollDispAbilityList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIArisenCard::cScrollDispAbilityList::MyDTI uGUIArisenCard::cScrollDispAbilityList::DTI("uGUIArisenCard::cScrollDispAbilityList", &::uGUIBase::cScrollListItemBase::DTI, 288ul, 0u, 0u);
+
+inline uGUIArisenCard::cScrollAbilityList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIArisenCard::cScrollAbilityList::MyDTI uGUIArisenCard::cScrollAbilityList::DTI("uGUIArisenCard::cScrollAbilityList", &::uGUIBase::cScrollListInfoBase::DTI, 56ul, 0u, 0u);
+
+inline uGUIArisenCard::cScrollHistoryDispList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIArisenCard::cScrollHistoryDispList::MyDTI uGUIArisenCard::cScrollHistoryDispList::DTI("uGUIArisenCard::cScrollHistoryDispList", &::uGUIBase::cScrollListItemBase::DTI, 168ul, 0u, 0u);
+
 inline uGUIArisenCard::cScrollHistoryInfoList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uGUIArisenCard::cScrollHistoryInfoList::MyDTI uGUIArisenCard::cScrollHistoryInfoList::DTI("uGUIArisenCard::cScrollHistoryInfoList", &::uGUIBase::cScrollListInfoBase::DTI, 56ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uGUIArisenCard::cScrollHistoryInfoList::MyDTI::newInstance() const {
-    DDON_STUB("uGUIArisenCard::cScrollHistoryInfoList::MyDTI::newInstance")
-    return nullptr;
-}
 

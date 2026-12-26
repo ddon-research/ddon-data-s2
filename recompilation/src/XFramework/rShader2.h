@@ -110,6 +110,18 @@ inline rShader2::rShader2() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline u16 rShader2::getMajorVersion() {
+    return 0x4035;
+}
+
+inline void* rShader2::memAlloc(u32 size) {
+    return MtMemoryAllocator::getAllocator(DTI)->memAlloc(size, 16);
+}
+
+inline void rShader2::memFree(void* p_addr) {
+    MtMemoryAllocator::getAllocator(DTI)->memFree(p_addr);
+}
+
 inline void* rShader2::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rShader2::DTI)->memAlloc(sz, align, ::rShader2::DTI.::MtDTI::mID);
 }

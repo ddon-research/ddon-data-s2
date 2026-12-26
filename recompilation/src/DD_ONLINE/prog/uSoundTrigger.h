@@ -908,6 +908,83 @@ inline uSoundTrigger::cTriggerGroupManager::cTriggerGroupManager() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../XFramework/cZoneContents.h"
+
+inline u32 nSoundTrigger::cBaseContents::getOption() const {
+    return mOption;
+}
+
+inline nSoundTrigger::cCurveSetContents::cCurveSetContents() {
+    cZoneContents::setContentsName("CurveSet");
+    mpCurveSetB = nullptr;
+    mpCurveSetA = nullptr;
+}
+
+inline void* nSoundTrigger::cCurveSetContents::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nSoundTrigger::cCurveSetContents::DTI)->memAlloc(sz, align, ::nSoundTrigger::cCurveSetContents::DTI.::MtDTI::getID());
+}
+
+inline nSoundTrigger::cDirectionalSetContents::cDirectionalSetContents() {
+    cZoneContents::setContentsName("DirectionalSet");
+    mpDirectionalSetB = nullptr;
+    mpDirectionalSetA = nullptr;
+}
+
+inline void* nSoundTrigger::cDirectionalSetContents::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nSoundTrigger::cDirectionalSetContents::DTI)->memAlloc(sz, align, ::nSoundTrigger::cDirectionalSetContents::DTI.::MtDTI::getID());
+}
+
+inline nSoundTrigger::cEQContents::cEQContents() {
+    cZoneContents::setContentsName("EQ");
+    mFadeTimeA = 0;
+    mFadeTimeB = 0;
+    mEQIdA = 0;
+    mEQIdB = 0;
+    mpEQB = nullptr;
+    mpEQA = nullptr;
+}
+
+inline void* nSoundTrigger::cEQContents::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nSoundTrigger::cEQContents::DTI)->memAlloc(sz, align, ::nSoundTrigger::cEQContents::DTI.::MtDTI::getID());
+}
+
+inline nSoundTrigger::cPlaySeqSeContents::cPlaySeqSeContents() {
+    cZoneContents::setContentsName("Play SeqSe");
+    mpSequenceSeB = nullptr;
+    mpSequenceSeA = nullptr;
+}
+
+inline void* nSoundTrigger::cPlaySeqSeContents::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nSoundTrigger::cPlaySeqSeContents::DTI)->memAlloc(sz, align, ::nSoundTrigger::cPlaySeqSeContents::DTI.::MtDTI::getID());
+}
+
+inline nSoundTrigger::cStopSeqSeContents::cStopSeqSeContents() {
+    cZoneContents::setContentsName("Stop SeqSe");
+    mStopGroupId[1][0] = -1;
+    mStopGroupId[1][1] = -1;
+    mStopGroupId[1][2] = -1;
+    mStopGroupId[1][3] = -1;
+    mStopGroupId[0][0] = -1;
+    mStopGroupId[0][1] = -1;
+    mStopGroupId[0][2] = -1;
+    mStopGroupId[0][3] = -1;
+}
+
+inline void* nSoundTrigger::cStopSeqSeContents::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nSoundTrigger::cStopSeqSeContents::DTI)->memAlloc(sz, align, ::nSoundTrigger::cStopSeqSeContents::DTI.::MtDTI::getID());
+}
+
+inline nSoundTrigger::cSubMixerContents::cSubMixerContents() {
+    cZoneContents::setContentsName("SubMixer");
+    mSubMixerIdA = 0;
+    mSubMixerIdB = 0;
+    mpSubMixerB = nullptr;
+    mpSubMixerA = nullptr;
+}
+
+inline void* nSoundTrigger::cSubMixerContents::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nSoundTrigger::cSubMixerContents::DTI)->memAlloc(sz, align, ::nSoundTrigger::cSubMixerContents::DTI.::MtDTI::getID());
+}
 
 inline void* cSoundTriggerLayoutInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cSoundTriggerLayoutInfo::DTI)->memAlloc(sz, align, ::cSoundTriggerLayoutInfo::DTI.::MtDTI::getID());

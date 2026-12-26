@@ -263,6 +263,33 @@ inline void* uGUIPopPawnPoint::operator new(size_t sz, u32 align) {
     return uGUIPopPawnPoint::getAllocator()->memAlloc(sz, align, uGUIPopPawnPoint::DTI.getID());
 }
 
+inline uGUIPopPawnPoint::stPointSet::stPointSet() : mNow(0u), mOld(0u) {
+}
+
 inline void uGUIPopPawnPoint::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIPopPawnPoint::DTI)->memFree(p_addr);
+}
+
+inline void uGUIPopPawnPoint::updatePulldown() {
+    if (this->mReference.mPulldown.::uGUIBase::cReferenceUIPullDown::mState != static_cast<uGUIBase::cReferenceUIPullDown::STATE>(0)) {
+        if (this->mReference.mPulldown.::uGUIBase::cReferenceUIPullDown::mDecide) {
+            if (static_cast<unsigned int>(this->mReference.mPulldown.::uGUIBase::cReferenceUIPullDown::mCursorIdx) <= 9) {
+                if (this->mJobArray.elems[static_cast<unsigned int>(this->mReference.mPulldown.::uGUIBase::cReferenceUIPullDown::mCursorIdx)] != 0) {
+                    this->mReference.mJobIcon.::uGUIBase::cReferenceUIIconJob::set(this->mJobArray.elems[static_cast<unsigned int>(this->mReference.mPulldown.::uGUIBase::cReferenceUIPullDown::mCursorIdx)]);
+                }
+            }
+        }
+    } else {
+        this->mProc = static_cast<uGUIPopPawnPoint::PR>(2);
+        if (this->mpVCtrl != nullptr) {
+            this->mpVCtrl->::cControl::mCtrlF = this->mpVCtrl->::cControl::mCtrlF & 0xFFFFFFEFu;
+        }
+    }
+}
+
+inline void uGUIPopPawnPoint::updatePoint() {
+    this->mPossessionPoint.mNow = this->mPawnPointMax;
+    this->mUsePoint.mNow = this->mReference.mNumBox[1].mCurrentNum * this->mCalcSetPoint[1].mRate.mNow;
+    this->mRemainPoint.mNow = this->mPawnPointMax + (-(this->mReference.mNumBox[1].mCurrentNum * this->mCalcSetPoint[1].mRate.mNow));
+    this->mReference.mNumBox[1].::uGUIBase::cReferenceUINumBox::setMax(static_cast<s32>(this->mReference.mNumBox[1].mCurrentNum + ((this->mPawnPointMax + (-(this->mReference.mNumBox[1].mCurrentNum * this->mCalcSetPoint[1].mRate.mNow))) / ((this->mCalcSetPoint[1].mRate.mNow == 0) ? 1u : this->mCalcSetPoint[1].mRate.mNow))));
 }

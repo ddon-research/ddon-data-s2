@@ -1,8 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <math.h>
-#include <string.h>
-#include <ymath.h>
 #include "rSky.h"
 #include "../MT/MtAllocator.h"
 #include "../MT/MtDTI.h"
@@ -19,56 +17,11 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) void rSky::usage() {
+void rSky::usage() {
 }
 
 const MtDTI& rSky::getDTI() const {
     return rSky::DTI;
-}
-
-__attribute__((noinline)) rSky::rSky() {
-    mAttr = 0x10;
-    MtVector3 t0;
-    t0.x = MtVector3::One.x * 14.0f;
-    t0.y = MtVector3::One.y * 14.0f;
-    t0.z = MtVector3::One.z * 14.0f;
-    mSunColor = t0;
-    mObliquity = 23.4f;
-    mEclipticLongitude = 0;
-    mLatitude = 34.6f;
-    mSpinDirection = 0;
-    mEarthRadius = 6367.0f;
-    mAtmosphereHeight = 100.0f;
-    mAtmosphereAverageDensityHeight = 25.0f;
-    mAerosolHeight = 10.0f;
-    mAerosolAverageDensityHeight = 2.5f;
-    mSecondaryScattering = 2.5f;
-    f32 r_a = expf(-0.04f);
-    mRayleighScatteringBase = logf(0.75f) / ((powf(r_a, mAtmosphereHeight) - 1.0f) / logf(r_a) * -12.566371f);
-    MtVector3 t2;
-    t2.x = 700.0f;
-    t2.y = 546.1f;
-    t2.z = 435.8f;
-    mRamda = t2;
-    mpSunTexture = nullptr;
-    mSunBodySize = 0.1f;
-    mSunRadius = 1392000.0f;
-    mSunDistance = 149597872.0f;
-    mSunMultiplier = 1.0f;
-    mStarryAmbientColor = MtVector3::Zero;
-    memset(mStarrySkyColor, 0, sizeof(mStarrySkyColor));
-    mStarrySkyColorT1 = 0.8660254f;
-    mStarrySkyColorT2 = 0.49999997f;
-    mpMoonTexture = nullptr;
-    mMoonBodySize = 0.1f;
-    mMoonRadius = 1737.15f;
-    mMoonDistance = 384400.0f;
-    mMoonColor = MtVector3::One;
-    mMoonMultiplier = 1.0f;
-    mMoonAge = 0.0f;
-    mMoonFluctuationAmplitude = 5.1454f;
-    mMoonFluctuationPhase = 0.0f;
-    mEarthShine = 0.01f;
 }
 
 rSky::~rSky() {
@@ -83,7 +36,7 @@ rSky::~rSky() {
     mpMoonTexture = nullptr;
 }
 
-__attribute__((weak)) bool rSky::load(MtStream& in) {
+bool rSky::load(MtStream& in) {
     if (this->mpSunTexture != nullptr) {
         this->mpSunTexture->release();
         this->mpSunTexture = nullptr;
@@ -209,26 +162,25 @@ MT_CTSTR rStarCatalog::getExt() const {
     return "stc";
 }
 
-__attribute__((weak)) bool rStarCatalog::load(MtStream& in) {
-        this->mStarNum = 0;
-        delete this->mpStarCatalog;
-        MtDataReader r(in, 4096u);
-        Header h;
-        r.read(&h, sizeof(Header));
-        if (h.mMagic != 0x52415453) {
-            return false;
-        }
-        if (h.mVersion != 0) {
-            return false;
-        }
-        this->mStarNum = h.mStarNum;
-        this->mpStarCatalog = static_cast<StarData*>(MtMemoryAllocator::getAllocator(rStarCatalog::DTI)->memAlloc(this->mStarNum * sizeof(StarData), 16));
-        r.read(this->mpStarCatalog, h.mStarNum * sizeof(StarData));
-        return true;
+bool rStarCatalog::load(MtStream& in) {
+    this->mStarNum = 0;
+    delete this->mpStarCatalog;
+    MtDataReader r(in, 4096u);
+    Header h;
+    r.read(&h, sizeof(Header));
+    if (h.mMagic != 0x52415453) {
+        return false;
+    }
+    if (h.mVersion != 0) {
+        return false;
+    }
+    this->mStarNum = h.mStarNum;
+    this->mpStarCatalog = static_cast<StarData*>(MtMemoryAllocator::getAllocator(rStarCatalog::DTI)->memAlloc(this->mStarNum * sizeof(StarData), 16));
+    r.read(this->mpStarCatalog, h.mStarNum * sizeof(StarData));
+    return true;
 }
 
 bool rStarCatalog::save(MtStream& in) {
-    // Approximate from the ELF
     MtDataWriter w(in, 4096u, 4096u);
     Header h;
     h.mMagic = 1380013139;

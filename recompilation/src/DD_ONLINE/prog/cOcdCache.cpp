@@ -22,7 +22,7 @@ cOcdCache::cOcdCache() {
 cOcdCache::~cOcdCache() {
 }
 
-__attribute__((weak)) void cOcdCache::createProperty(MtPropertyList& s) {
+void cOcdCache::createProperty(MtPropertyList& s) {
 }
 
 void cOcdCache::clear() {

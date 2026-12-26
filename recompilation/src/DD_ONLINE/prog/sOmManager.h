@@ -29,9 +29,17 @@ class MtObject;
 class MtQuaternion;
 class MtSphere;
 class MtVector3;
+class aStage;
+class cFSMUnit;
+class cFurniture;
+class cGroupParam;
 class cOmControl;
 class cOmParam;
 class cOmTreeControl;
+class cQuestUnitGroup;
+class cpEnemySbc;
+class cpOmBadStatus;
+class cpOmWall;
 namespace nQuest { class QUEST_ID; }
 class rArchive;
 class rCollision;
@@ -47,6 +55,7 @@ class sGame;
 class uBaseModel;
 class uCharacter;
 class uDDOModel;
+class uOmModel;
 class uOmShell;
 class uOmSwingInstancing;
 class uScreenSpace;
@@ -74,7 +83,16 @@ using uintptr = __uintptr_t;
 
 class sOmManager : public sUnitManager
 {
+    friend class aStage;
+    friend class cFSMUnit;
+    friend class cFurniture;
+    friend class cGroupParam;
+    friend class cQuestUnitGroup;
+    friend class cpEnemySbc;
+    friend class cpOmBadStatus;
+    friend class cpOmWall;
     friend class sGame;
+    friend class uOmModel;
 public:
     enum
     {
@@ -602,8 +620,208 @@ inline sOmManager::cClanEmblemTextureCtrl::cClanEmblemTextureCtrl() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../MT/MtRandom.h"
+#include "rOmKey.h"
+#include "rShlParamList.h"
 #include "../../XFramework/sMain.h"
 #include "sPlayerManager.h"
+
+#include <string.h>
+inline s32 sOmManager::findLoader(s32 omID) {
+    for (u32 i = 0; i < mArcLoader.length(); i++) {
+        cOmArcLoader* pload = mArcLoader[i];
+        if (pload != nullptr && pload->mOmID == omID) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+inline cOmControl* sOmManager::get603000() {
+    cOmControl* pctrl = nullptr;
+    for (u32 cnt = 0; cnt < 4; cnt++) {
+        if (mpCtrl603000[cnt] != nullptr) {
+            pctrl = mpCtrl603000[cnt];
+            if (MtRandom::getInstance().randomF32() < 0.5f) {
+                continue;
+            }
+            break;
+        }
+    }
+    return pctrl;
+}
+
+inline u32 sOmManager::getInsSyncUID(u32 index) const {
+    return mInstanceAreaData.mInsSyncUID[index];
+}
+
+inline void sOmManager::getOmCtrlGrp(cOmControl* * pout, u32& out_num, u32 group) {
+    u32 num = getOmCtrlNum();
+    for (u32 cnt = 0; cnt < num; cnt++) {
+        cOmControl* pctrl = getOmCtrlFromIndex(cnt);
+        if (pctrl == nullptr) {
+            continue;
+        }
+        u32 uid = pctrl->mLot.mUniqueId;
+        u32 grp = nLayout::getUniqueIDLayoutGroup(uid);
+        if (grp == group) {
+            pout[out_num] = pctrl;
+            out_num++;
+        }
+    }
+}
+
+inline u32 sOmManager::getOmCtrlNum() {
+    return mRefOmCtrlArray.length();
+}
+
+inline void sOmManager::initShell() {
+    mAxisY = MtHermiteCurve::Linear;
+    mRoll = MtHermiteCurve::Linear;
+    mAxisZ = MtHermiteCurve::Linear;
+    
+    mAxisY.x[0] = 0.0f;
+    mAxisY.y[0] = 0.0f;
+    mAxisY.x[1] = 0.249437f;
+    mAxisY.y[1] = 0.155738f;
+    mAxisY.x[2] = 0.742394f;
+    mAxisY.y[2] = 0.5f;
+    mAxisY.x[3] = 1.0f;
+    mAxisY.y[3] = 0.155738f;
+    mAxisY.x[4] = 1.0f;
+    mAxisY.y[4] = 1.0f;
+    mAxisY.x[5] = 1.0f;
+    mAxisY.y[5] = 1.0f;
+    mAxisY.x[6] = 1.0f;
+    mAxisY.y[6] = 1.0f;
+    mAxisY.x[7] = 1.0f;
+    mAxisY.y[7] = 1.0f;
+    
+    mAxisZ.x[0] = 0.0f;
+    mAxisZ.y[0] = 0.0f;
+    mAxisZ.x[1] = 0.323944f;
+    mAxisZ.y[1] = 0.155738f;
+    mAxisZ.x[2] = 0.802817f;
+    mAxisZ.y[2] = 0.868852f;
+    mAxisZ.x[3] = 1.0f;
+    mAxisZ.y[3] = 1.0f;
+    mAxisZ.x[4] = 1.0f;
+    mAxisZ.y[4] = 1.0f;
+    mAxisZ.x[5] = 1.0f;
+    mAxisZ.y[5] = 1.0f;
+    mAxisZ.x[6] = 1.0f;
+    mAxisZ.y[6] = 1.0f;
+    mAxisZ.x[7] = 1.0f;
+    mAxisZ.y[7] = 1.0f;
+    
+    mRoll.x[0] = 0.0f;
+    mRoll.y[0] = 0.0f;
+    mRoll.x[1] = 0.217172f;
+    mRoll.y[1] = 0.204918f;
+    mRoll.x[2] = 0.701919f;
+    mRoll.y[2] = 0.819672f;
+    mRoll.x[3] = 1.0f;
+    mRoll.y[3] = 1.0f;
+    mRoll.x[4] = 1.0f;
+    mRoll.y[4] = 1.0f;
+    mRoll.x[5] = 1.0f;
+    mRoll.y[5] = 1.0f;
+    mRoll.x[6] = 1.0f;
+    mRoll.y[6] = 1.0f;
+    mRoll.x[7] = 1.0f;
+    mRoll.y[7] = 1.0f;
+    
+    mAxisYScale = 100.0f;
+    mRollScale = 2.0f;
+    mAxisZScale = 20.0f;
+    mAxisZRndScale = 0.02f;
+    mDelayTimeScale = 3.0f;
+    mHitShellNum = 1u;
+    for (u32 i = 0; i < 4; i++) {
+        mpCtrl603000[i] = nullptr;
+    }
+    memset(mpuShell, 0, sizeof(mpuShell));
+    m60300Num = 0u;
+}
+
+inline void sOmManager::releaseOmArcLoader(s32 omID, u32 thisID) {
+    s32 index = findLoader(omID);
+    if (index < 0) {
+        return;
+    }
+    cOmArcLoader* pload = mArcLoader[index];
+    pload->decRefCnt();
+    if (pload->mRefCnt <= 0) {
+        mArcLoader.erase(index);
+    }
+}
+
+inline void sOmManager::setInsSyncNum(u32 NewValue) {
+    mInstanceAreaData.mInsSyncNum = NewValue;
+}
+
+inline void sOmManager::setInsSyncUID(u32 NewValue, u32 index) {
+    mInstanceAreaData.mInsSyncUID[index] = NewValue;
+}
+
+inline void sOmManager::setOMKResource(rOmKey* pr) {
+    if (mprOmKey != pr) {
+        if (mprOmKey != nullptr) {
+            mprOmKey->release();
+            mprOmKey = nullptr;
+        }
+        mprOmKey = pr;
+        if (mprOmKey != nullptr) {
+            mprOmKey->addRef();
+        }
+    }
+}
+
+inline void sOmManager::setSHLResource(rShlParamList* pr) {
+    if (mprShlParamList != pr) {
+        if (mprShlParamList != nullptr) {
+            mprShlParamList->release();
+            mprShlParamList = nullptr;
+        }
+        mprShlParamList = pr;
+        if (mprShlParamList != nullptr) {
+            mprShlParamList->addRef();
+        }
+    }
+}
+
+inline void sOmManager::cClanEmblemTextureCtrl::init() {
+    // unproven
+    mpScreenSpace = nullptr;
+    mpRenderTargetTexture = nullptr;
+}
+
+inline void sOmManager::cOmArcLoader::addRefCnt() {
+    mRefCnt++;
+}
+
+inline sOmManager::cOmArcLoader::cOmArcLoader() {
+    mOmID = 0;
+    mRnoArc = RNO_NONE;
+    mRefCnt = 0;
+    mLoadPrio = LOAD_PRIO_SYS;
+    mLoadLength = 10000.0f;
+}
+
+inline void sOmManager::cOmArcLoader::decRefCnt() {
+    mRefCnt--;
+}
+
+inline void* sOmManager::cOmArcLoader::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::sOmManager::cOmArcLoader::DTI)->memAlloc(sz, align, ::sOmManager::cOmArcLoader::DTI.getID());
+}
+
+inline void sOmManager::cOmArcLoader::reqLoad(s32 omID, f32 len, u32 prio) {
+    mOmID = omID;
+    mRnoArc = RNO_INIT;
+    mLoadLength = len;
+    mLoadPrio = prio;
+}
 
 inline MtAllocator* sOmManager::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::sOmManager::DTI);

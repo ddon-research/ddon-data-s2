@@ -11,6 +11,7 @@
 class MtAllocator;
 class MtDTI;
 class MtObject;
+class sScreenShot;
 
 // Declarations
 class rTextureJpeg;
@@ -28,6 +29,7 @@ using u32 = unsigned int;
 
 class rTextureJpeg : public rTexture
 {
+    friend class sScreenShot;
 public:
     class MyDTI;
 public:

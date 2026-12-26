@@ -412,6 +412,15 @@ inline void* uGUIQueueAnnounceQuestAllClear::operator new(size_t sz, void* p_add
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline bool uGUIQueueAnnounceQuestAllClear::isAnsetQueueAnnoucneData() {
+    for (u32 i = 0; i < 16; i++) {
+        if (mQueueAnnounceData[i].mEnable) {
+            return true;
+        }
+    }
+    return false;
+}
+
 inline void* uGUIQueueAnnounce::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uGUIQueueAnnounce::DTI)->memAlloc(sz, align, ::uGUIQueueAnnounce::DTI.::MtDTI::getID());
 }

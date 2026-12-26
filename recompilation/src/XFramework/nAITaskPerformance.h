@@ -147,6 +147,10 @@ inline nAI::TaskPerformanceInfo::TaskPerformanceInfo() {
     this->mLODList = nullptr;
 }
 
+inline nAI::TaskPerformanceInfo::~TaskPerformanceInfo() {
+    destroyLODList();
+}
+
 inline u32 nAI::TaskPerformanceInfo::getLODNum() {
     return this->mLODNum;
 }
@@ -158,6 +162,12 @@ inline void* nAI::TaskPerformanceInfo::LOD::operator new(size_t sz, void* p_addr
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline nAI::TaskPerformanceInfo::LOD::LOD(bool pm, f32 pi, u32 olmt) {
+    mEnablePerformanceManage = pm;
+    mPerformanceIndicator = pi;
+    mOverloadManageType = olmt;
+}
 
 inline void* nAI::TaskPerformanceInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nAI::TaskPerformanceInfo::DTI)->memAlloc(sz, align, ::nAI::TaskPerformanceInfo::DTI.::MtDTI::mID);

@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "sRenderExt.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -11,6 +12,9 @@
 #include "../../MT/MtRegistry.h"
 #include "../../XFramework/cDraw.h"
 #include "../../XFramework/nDrawScene.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/sApp.h"
 #include "../../XFramework/sRender.h"
 #ifndef DDON_STUB
@@ -37,7 +41,7 @@ void sRenderExt::move() {
     this->sRender::move();
 }
 
-__attribute__((weak)) void sRenderExt::rsxSyncBackEnd(cDraw* pDraw) {
+void sRenderExt::rsxSyncBackEnd(cDraw* pDraw) {
 }
 
 bool sRenderExt::isEnablePrioAttrExpand() {

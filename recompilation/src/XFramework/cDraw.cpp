@@ -7,7 +7,6 @@
 #include "../MT/MtColor.h"
 #include "../MT/MtDTI.h"
 #include "../MT/MtMath.h"
-#include "../MT/MtMemoryAllocator.h"
 #include "../MT/MtObject.h"
 #include "../MT/MtPrimitive2D.h"
 #include "../MT/MtPrimitive3D.h"
@@ -63,8 +62,6 @@ const MtDTI& cDraw::getDTI() const {
 }
 
 cDraw::cDraw() {
-    DDON_STUB("cDraw::cDraw")
-    /* stub */
 }
 
 void cDraw::createProperty(MtPropertyList& s) {
@@ -134,19 +131,52 @@ void cDraw::endScene() {
     endBranch();
 }
 
-__attribute__((weak)) void cDraw::beginBranch(nDraw::DRAW_MODE drawmode, MT_CTSTR name) {
-    DDON_STUB("cDraw::beginBranch")
-    /* stub */
+void cDraw::beginBranch(nDraw::DRAW_MODE drawmode, MT_CTSTR name) {
+    BRANCH_STATE* pbs = &mBranchStack[mStackPt];
+    pbs->name = name;
+    pbs->tag_pt = mTagNum;
+    memcpy(&mContextStack[mStackPt], &mContext, offsetof(CONTEXT, states) + mObjectNum * sizeof(nDraw::SHADER_STATE));
+    mStackPt++;
+    mContext.drawmode = drawmode;
+    mContext.pzdepthstencil = nullptr;
+    mContext.pztarget = nullptr;
+    mContext.pscene = nullptr;
 }
 
-__attribute__((weak)) void cDraw::endBranch() {
-    DDON_STUB("cDraw::endBranch")
-    /* stub */
+void cDraw::endBranch() {
+    mStackPt--;
+    memcpy(&mContext, &mContextStack[mStackPt], offsetof(CONTEXT, states) + mObjectNum * sizeof(nDraw::SHADER_STATE));
+    
+    BRANCH_STATE* pbs = &mBranchStack[mStackPt];
+    u32 tag_num = mTagNum - pbs->tag_pt;
+    mMaxTag -= tag_num;
+    TAG* pbtags = &mTags[mMaxTag];
+    memcpy(pbtags, &mTags[pbs->tag_pt], tag_num * sizeof(TAG));
+    mTagNum = pbs->tag_pt;
+    
+    u8* t1 = mpBuffer;
+    if (t1 + sizeof(CMD_BRANCH) > mpBufferEnd) {
+        mpBuffer = t1 = static_cast<u8*>(sRender::mpInstance->sRender::allocDrawBuffer(4096u));
+        mpBufferEnd = t1 ? t1 + 4096u : t1;
+    }
+    mpBuffer = t1 + sizeof(CMD_BRANCH);
+    CMD_BRANCH* pcmd = reinterpret_cast<CMD_BRANCH*>(t1);
+    pcmd->type = CMD::T_BRANCH;
+    pcmd->name = pbs->name;
+    pcmd->tags = pbtags;
+    pcmd->tag_num = tag_num;
+    pcmd->statept = mStateCuePt;
+    pcmd->cache_no = mCachePt++;
+    
+    TAG* t2 = &mTags[mTagNum++];
+    t2->pass = mContext.pass;
+    t2->pri = mContext.priority + mContext.pri_ofs;
+    t2->pcmd = pcmd;
+    mpBranches[mBranchNum++] = pcmd;
 }
 
 void cDraw::beginMaterial(nDraw::Material* pm) {
-    // Approximate from the ELF
-    u32 count = pm->setDrawState(this, static_cast<nDraw::PASS_TYPE>((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 580)) & 31u));
+    u32 count = pm->setDrawState(this, static_cast<nDraw::PASS_TYPE>(mContext.override_pass));
     if (count != 0) {
         if (count > 1u) {
             mES = mES | 128u;
@@ -204,14 +234,26 @@ __attribute__((weak)) void cDraw::setViewport(const MtRect& viewport) {
     /* stub */
 }
 
-__attribute__((weak)) void cDraw::setViewports(u32 count, const MtRect* viewports) {
-    DDON_STUB("cDraw::setViewports")
-    /* stub */
+void cDraw::setViewports(u32 count, const MtRect* viewports) {
+    if (count == 0) {
+        return;
+    }
+    if (viewports[0].operator!=(mContext.tstate.viewport.r[0]) || viewports[1].operator!=(mContext.tstate.viewport.r[1])
+        || viewports[2].operator!=(mContext.tstate.viewport.r[2]) || viewports[3].operator!=(mContext.tstate.viewport.r[3])) {
+        for (u32 i = 0; i < count; i++) {
+            mContext.tstate.viewport.r[i] = viewports[i];
+        }
+        mContext.tstate.viewport.count = count;
+        mContext.tstate.modified = 1;
+    }
 }
 
-__attribute__((weak)) void cDraw::setTransparency(f32 v) {
-    DDON_STUB("cDraw::setTransparency")
-    /* stub */
+void cDraw::setTransparency(f32 v) {
+    if (mContext.transparency != v) {
+        mContext.transparency = v;
+        nDraw::ConstantTable* pct = duplicateConstantBuffer(0xf90c0178u);
+        reinterpret_cast<f32*>(pct->mBuffer)[4] = v;
+    }
 }
 
 __attribute__((weak)) void cDraw::clear(u32 clear_flags, const MtColorF& color, f32 depth, u32 stencil) {
@@ -224,7 +266,7 @@ __attribute__((weak)) void cDraw::clearOutside(u32 clear_flags, const MtColorF& 
     /* stub */
 }
 
-__attribute__((weak)) void cDraw::resolve(nDraw::Texture* ptarget, u32 resolve_flags, u32 subresource) {
+void cDraw::resolve(nDraw::Texture* ptarget, u32 resolve_flags, u32 subresource) {
     u32 t1;
     const u8* t2 = reinterpret_cast<const u8*>(ptarget);
     // workaround
@@ -238,7 +280,7 @@ __attribute__((weak)) void cDraw::resolve(const MtRect& src, const MtPoint& dest
     /* stub */
 }
 
-__attribute__((weak)) void cDraw::beginQuery(nDraw::Query* pquery) {
+void cDraw::beginQuery(nDraw::Query* pquery) {
     reinterpret_cast<nDraw::Resource*>(pquery)->mRefFrame =
         nDraw::Resource::mRenderFrame + nDraw::Resource::mProtectFrame;
     
@@ -259,12 +301,28 @@ __attribute__((weak)) void cDraw::beginQuery(nDraw::Query* pquery) {
     t2->pcmd = pq;
 }
 
-__attribute__((weak)) void cDraw::endQuery(nDraw::Query* pquery) {
-    DDON_STUB("cDraw::endQuery")
-    /* stub */
+void cDraw::endQuery(nDraw::Query* pquery) {
+    reinterpret_cast<nDraw::Resource*>(pquery)->mRefFrame =
+        nDraw::Resource::mRenderFrame + nDraw::Resource::mProtectFrame;
+    
+    u8* t1 = mpBuffer;
+    if (t1 + sizeof(CMD_QUERY) > mpBufferEnd) {
+        mpBuffer = t1 = static_cast<u8*>(sRender::mpInstance->sRender::allocDrawBuffer(4096u));
+        mpBufferEnd = t1 ? t1 + 4096u : t1;
+    }
+    mpBuffer = t1 + sizeof(CMD_QUERY);
+    CMD_QUERY* pq = reinterpret_cast<CMD_QUERY*>(t1);
+    pq->type = CMD::T_QUERY;
+    pq->mode = CMD_QUERY::MODE_END;
+    pq->pquery = pquery;
+    
+    TAG* t2 = &mTags[mTagNum++];
+    t2->pass = mContext.pass;
+    t2->pri = mContext.priority + mContext.pri_ofs;
+    t2->pcmd = pq;
 }
 
-__attribute__((weak)) u32 cDraw::beginDraw() {
+u32 cDraw::beginDraw() {
     if ((mES & ES_MATERIAL_CANCEL) == 0) {
         const nDraw::TECHNIQUE* ptech = static_cast<const nDraw::TECHNIQUE*>(mDefaultStates[mContext.technique & 0xfff].pvalue);
         if (setupDraw(ptech, (mContext.techpass == 0xff) ? 0u : mContext.techpass)) {
@@ -312,54 +370,140 @@ __attribute__((weak)) void* cDraw::drawIndexedUP(u32 index_base, u32 vertex_coun
     return nullptr;
 }
 
-__attribute__((weak)) s32 cDraw::intersectAABB(const MtAABB& a) {
-    DDON_STUB("cDraw::intersectAABB")
-    return {};
+s32 cDraw::intersectAABB(const MtAABB& a) {
+    const MtVector3 c = a.getCenter();
+    const MtVector3 d = a.getExtent();
+    const MtVector4 m(c, 1.0f);
+    const MtVector4* frustum = getViewFrustum();
+    s32 ret = 0;
+    for (u32 i = 0; i < 6; i++) {
+        const f32 NP = frustum[i].abs().innerProduct(d);
+        const f32 MP = frustum[i].innerProduct(m);
+        if (MP + NP < 0.0f) {
+            return -1;
+        }
+        if (MP - NP > 0.0f) {
+            ret |= 1 << i;
+        }
+    }
+    return ret;
 }
 
-__attribute__((weak)) s32 cDraw::intersectAABB(const MtAABB& a, s32 cullmask) {
-    DDON_STUB("cDraw::intersectAABB")
-    return {};
+s32 cDraw::intersectAABB(const MtAABB& a, s32 cullmask) {
+    const MtVector3 c = a.getCenter();
+    const MtVector3 d = a.getExtent();
+    const MtVector4 m(c, 1.0f);
+    const MtVector4* frustum = getViewFrustum();
+    s32 ret = cullmask;
+    for (u32 i = 0; i < 6; i++) {
+        if (cullmask & (1 << i)) {
+            continue;
+        }
+        const f32 NP = frustum[i].abs().innerProduct(d);
+        const f32 MP = frustum[i].innerProduct(m);
+        if (MP + NP < 0.0f) {
+            return -1;
+        }
+        if (MP - NP > 0.0f) {
+            ret |= 1 << i;
+        }
+    }
+    return ret;
 }
 
-__attribute__((weak)) s32 cDraw::intersectOBB(const MtOBB& obb) {
-    DDON_STUB("cDraw::intersectOBB")
-    return {};
+s32 cDraw::intersectOBB(const MtOBB& obb) {
+    const MtMatrix inv_mat = obb.coord.transpose();
+    const MtVector3 d = obb.extent;
+    const MtVector4* frustum = getViewFrustum();
+    u32 ret = 0;
+    for (u32 i = 0; i < 6; i++) {
+        const MtVector4 plane = frustum[i].transform(inv_mat) * MtVector3(frustum[i]).length();
+        const f32 NP = plane.abs().innerProduct(d);
+        const f32 MP = plane.innerProduct(MtVector4::Identity);
+        if (MP + NP < 0.0f) {
+            return -1;
+        }
+        if (MP - NP > 0.0f) {
+            ret |= 1 << i;
+        }
+    }
+    return ret;
 }
 
-__attribute__((weak)) s32 cDraw::intersectOBB(const MtOBB& obb, s32 cullmask) {
-    DDON_STUB("cDraw::intersectOBB")
-    return {};
+s32 cDraw::intersectOBB(const MtOBB& obb, s32 cullmask) {
+    const MtMatrix inv_mat = obb.coord.transpose();
+    const MtVector3 d = obb.extent;
+    const MtVector4* frustum = getViewFrustum();
+    s32 ret = cullmask;
+    for (u32 i = 0; i < 6; i++) {
+        if (cullmask & (1 << i)) {
+            continue;
+        }
+        const MtVector4 plane = frustum[i].transform(inv_mat) * MtVector3(frustum[i]).length();
+        const f32 NP = plane.abs().innerProduct(d);
+        const f32 MP = plane.innerProduct(MtVector4::Identity);
+        if (MP + NP < 0.0f) {
+            return -1;
+        }
+        if (MP - NP > 0.0f) {
+            ret |= 1 << i;
+        }
+    }
+    return ret;
 }
 
-__attribute__((weak)) s32 cDraw::intersectSphere(const MtSphere& a) {
-    DDON_STUB("cDraw::intersectSphere")
-    return {};
+s32 cDraw::intersectSphere(const MtSphere& a) {
+    s32 ret = 0;
+    const MtVector4* frustum = getViewFrustum();
+    MtVector4 v(a.pos, 1.0f);
+    for (u32 i = 0; i < 6; i++) {
+        f32 dist = v.x * frustum[i].x + v.y * frustum[i].y + v.z * frustum[i].z + v.w * frustum[i].w;
+        if (dist < -a.r) {
+            return -1;
+        }
+        if (dist >= a.r) {
+            ret |= 1 << i;
+        }
+    }
+    return ret;
 }
 
-__attribute__((weak)) s32 cDraw::intersectSphere(const MtSphere& a, s32 cullmask) {
-    DDON_STUB("cDraw::intersectSphere")
-    return {};
+s32 cDraw::intersectSphere(const MtSphere& a, s32 cullmask) {
+    s32 ret = cullmask;
+    const MtVector4* frustum = getViewFrustum();
+    MtVector4 v(a.pos, 1.0f);
+    for (u32 i = 0; i < 6; i++) {
+        if ((cullmask & (1 << i)) == 0) {
+            f32 dist = v.x * frustum[i].x + v.y * frustum[i].y + v.z * frustum[i].z + v.w * frustum[i].w;
+            if (dist < -a.r) {
+                return -1;
+            }
+            if (dist >= a.r) {
+                ret |= 1 << i;
+            }
+        }
+    }
+    return ret;
 }
 
-__attribute__((weak)) bool cDraw::cullingAABB(const MtAABB& a) {
-    DDON_STUB("cDraw::cullingAABB")
-    return {};
+bool cDraw::cullingAABB(const MtAABB& a) {
+    return sOccluder::getInstance()->isUseOccluder() && sOccluder::getInstance()->isInvisible(a, mContext.mstate.occ_no);
 }
 
-__attribute__((weak)) bool cDraw::cullingOBB(const MtOBB& obb) {
-    DDON_STUB("cDraw::cullingOBB")
-    return {};
+bool cDraw::cullingOBB(const MtOBB& obb) {
+    return sOccluder::getInstance()->isUseOccluder() && sOccluder::getInstance()->isInvisible(obb, mContext.mstate.occ_no);
 }
 
-__attribute__((weak)) bool cDraw::cullingSphere(const MtSphere& a) {
-    DDON_STUB("cDraw::cullingSphere")
-    return {};
+bool cDraw::cullingSphere(const MtSphere& a) {
+    return sOccluder::mpInstance->isUseOccluder() && sOccluder::mpInstance->isInvisible(a, mContext.mstate.occ_no);
 }
 
-__attribute__((weak)) void cDraw::setupOcclusion(const MtMatrix& view_projection, const MtMatrix& view_projection_inverse) {
-    DDON_STUB("cDraw::setupOcclusion")
-    /* stub */
+void cDraw::setupOcclusion(const MtMatrix& view_projection, const MtMatrix& view_projection_inverse) {
+    if ((mContext.drawmode & (sOccluder::mpInstance)->mDrawMode) != 0) {
+        mContext.mstate.occ_no = (sOccluder::mpInstance)->sOccluder::update(view_projection, view_projection_inverse);
+    } else {
+        mContext.mstate.occ_no = 0;
+    }
 }
 
 __attribute__((weak)) void cDraw::setupScene(const MtMatrix& view, const MtMatrix& projection, const MtRect& viewport, f32 target_dist) {
@@ -367,64 +511,75 @@ __attribute__((weak)) void cDraw::setupScene(const MtMatrix& view, const MtMatri
     /* stub */
 }
 
-__attribute__((weak)) const MtMatrix& cDraw::getViewProjMat() {
-    DDON_STUB("cDraw::getViewProjMat")
-    __builtin_unreachable();
+const MtMatrix& cDraw::getViewProjMat() {
+    const nDraw::ConstantTable* pct = reinterpret_cast<const nDraw::ConstantTable*>(mContext.states[367].ivalue & ~static_cast<uintptr>(15));
+    return *reinterpret_cast<const MtMatrix*>(pct);
 }
 
-__attribute__((weak)) const MtMatrix& cDraw::getViewProjInveseMat() {
-    DDON_STUB("cDraw::getViewProjInveseMat")
-    __builtin_unreachable();
+const MtMatrix& cDraw::getViewProjInveseMat() {
+    const nDraw::ConstantTable* pct = reinterpret_cast<const nDraw::ConstantTable*>(mContext.states[367].ivalue & ~static_cast<uintptr>(15));
+    return *reinterpret_cast<const MtMatrix*>(&pct->mBuffer[92]);
 }
 
-__attribute__((weak)) const MtMatrix& cDraw::getViewMat() {
-    DDON_STUB("cDraw::getViewMat")
-    __builtin_unreachable();
+const MtMatrix& cDraw::getViewMat() {
+    const nDraw::ConstantTable* pct = reinterpret_cast<const nDraw::ConstantTable*>(mContext.states[367].ivalue & ~static_cast<uintptr>(15));
+    return *reinterpret_cast<const MtMatrix*>(&pct->mBuffer[28]);
 }
 
-__attribute__((weak)) const MtMatrix& cDraw::getProjMat() {
-    DDON_STUB("cDraw::getProjMat")
-    __builtin_unreachable();
+const MtMatrix& cDraw::getProjMat() {
+    const nDraw::ConstantTable* pct = reinterpret_cast<const nDraw::ConstantTable*>(mContext.states[367].ivalue & ~static_cast<uintptr>(15));
+    return *reinterpret_cast<const MtMatrix*>(&pct->mBuffer[60]);
 }
 
-__attribute__((weak)) const MtMatrix& cDraw::getViewInverseMat() {
-    DDON_STUB("cDraw::getViewInverseMat")
-    __builtin_unreachable();
+const MtMatrix& cDraw::getViewInverseMat() {
+    const nDraw::ConstantTable* pct = reinterpret_cast<const nDraw::ConstantTable*>(mContext.states[367].ivalue & ~static_cast<uintptr>(15));
+    return *reinterpret_cast<const MtMatrix*>(&pct->mBuffer[44]);
 }
 
-__attribute__((weak)) const MtMatrix& cDraw::getProjInverseMat() {
-    DDON_STUB("cDraw::getProjInverseMat")
-    __builtin_unreachable();
+const MtMatrix& cDraw::getProjInverseMat() {
+    const nDraw::ConstantTable* pct = reinterpret_cast<const nDraw::ConstantTable*>(mContext.states[367].ivalue & ~static_cast<uintptr>(15));
+    return *reinterpret_cast<const MtMatrix*>(&pct->mBuffer[76]);
 }
 
-__attribute__((weak)) const MtFloat3& cDraw::getCameraPos() {
-    DDON_STUB("cDraw::getCameraPos")
-    __builtin_unreachable();
+const MtFloat3& cDraw::getCameraPos() {
+    const nDraw::ConstantTable* pct = reinterpret_cast<const nDraw::ConstantTable*>(mContext.states[367].ivalue & ~static_cast<uintptr>(15));
+    return *reinterpret_cast<const MtFloat3*>(&pct->mBuffer[16]);
 }
 
-__attribute__((weak)) const MtFloat3& cDraw::getCameraDir() {
-    DDON_STUB("cDraw::getCameraDir")
-    __builtin_unreachable();
+const MtFloat3& cDraw::getCameraDir() {
+    const nDraw::ConstantTable* pct = reinterpret_cast<const nDraw::ConstantTable*>(mContext.states[367].ivalue & ~static_cast<uintptr>(15));
+    return *reinterpret_cast<const MtFloat3*>(&pct->mBuffer[20]);
 }
 
-__attribute__((weak)) f32 cDraw::getCameraNearClip() {
-    DDON_STUB("cDraw::getCameraNearClip")
-    return {};
+f32 cDraw::getCameraNearClip() {
+    const nDraw::ConstantTable* pct = reinterpret_cast<const nDraw::ConstantTable*>(mContext.states[367].ivalue & ~static_cast<uintptr>(15));
+    return *reinterpret_cast<const f32*>(&pct->mBuffer[19]);
 }
 
-__attribute__((weak)) f32 cDraw::getCameraTargetDist() {
-    DDON_STUB("cDraw::getCameraTargetDist")
-    return {};
+f32 cDraw::getCameraTargetDist() {
+    const nDraw::ConstantTable* pct = reinterpret_cast<const nDraw::ConstantTable*>(mContext.states[367].ivalue & ~static_cast<uintptr>(15));
+    return *reinterpret_cast<const f32*>(&pct->mBuffer[23]);
 }
 
-__attribute__((weak)) const MtVector4* cDraw::getViewFrustum() {
-    DDON_STUB("cDraw::getViewFrustum")
-    return nullptr;
+const MtVector4* cDraw::getViewFrustum() {
+    const nDraw::ConstantTable* pct = reinterpret_cast<const nDraw::ConstantTable*>(mContext.states[370].ivalue & ~static_cast<uintptr>(15));
+    return reinterpret_cast<const MtVector4*>(pct);
 }
 
-__attribute__((weak)) MtVector4 cDraw::getSVPosition(const MtVector3& world_pos) {
-    DDON_STUB("cDraw::getSVPosition")
-    __builtin_unreachable();
+MtVector4 cDraw::getSVPosition(const MtVector3& world_pos) {
+    MtVector4 v = world_pos.transform(getViewProjMat());
+    if (v.w < 1.1920929e-07f) {
+        v.w = 1.1920929e-07f;
+    }
+    f32 iw = 1.0f / v.w;
+    MtVector4 d;
+    d.x = v.x * iw;
+    d.y = v.y * iw;
+    d.z = v.z * iw;
+    d.w = v.w;
+        d.x = (d.x + 1.0f) * getViewport().w() * 0.5f;
+    d.y = (1.0f - d.y) * getViewport().h() * 0.5f;
+    return d;
 }
 
 __attribute__((weak)) void cDraw::duplicateCommandForBackFace() {
@@ -453,10 +608,10 @@ __attribute__((weak)) cDraw::TAG* cDraw::sortCommand(cDraw::TAG* tag, s32 n, cDr
 }
 
 void cDraw::nextBuffer(size_t size) {
-    // Approximate from the ELF
-    void* t0 = (sRender::mpInstance)->sRender::allocDrawBuffer(static_cast<u32>((size + 4095ul) & 0xFFFFF000ul));
-    if ((mpBuffer = static_cast<u8*>(t0)) != nullptr) {
-        mpBufferEnd = &mpBuffer[(size + 4095ul) & 0xFFFFFFFFFFFFF000ul];
+    size = (size + 4095) & ~static_cast<size_t>(4095);
+    mpBuffer = static_cast<u8*>(sRender::mpInstance->allocDrawBuffer(size));
+    if (mpBuffer != nullptr) {
+        mpBufferEnd = mpBuffer + size;
     } else {
         mpBufferEnd = nullptr;
     }
@@ -470,17 +625,40 @@ void cDraw::sortJob(cDraw::SORT_WORK* pwk) {
     memcpy(static_cast<void*>(pwk->dtags), static_cast<const void*>(pres), static_cast<size_t>(pwk->tag_num) * 16);
 }
 
-__attribute__((weak)) void cDraw::margeJob(cDraw::MARGE_WORK* pwk) {
-    DDON_STUB("cDraw::margeJob")
-    /* stub */
+void cDraw::margeJob(cDraw::MARGE_WORK* pwk) {
+    TAG* ptag[8];
+    u32 tagnum[8];
+    u32 tagpt[8];
+    const u32 snum = pwk->sort_num;
+    u32 num = 0;
+    for (u32 i = 0; i < snum; i++) {
+        ptag[i] = pwk->sorts[i].dtags;
+        tagnum[i] = pwk->sorts[i].tag_num;
+        tagpt[i] = 0;
+        num += tagnum[i];
+    }
+    TAG* pdst = pwk->dtags;
+    for (u32 i = 0; i < num; i++) {
+        u32 k = 0;
+        u32 cmdmin = 0xffffffff;
+        for (u32 j = 0; j < snum; j++) {
+            if (tagpt[j] < tagnum[j]) {
+                const u32 cmdpri = ptag[j][tagpt[j]].cmdpri;
+                if (cmdmin > cmdpri) {
+                    cmdmin = cmdpri;
+                    k = j;
+                }
+            }
+        }
+        *pdst++ = ptag[k][tagpt[k]++];
+    }
 }
 
 inline cDraw::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cDraw::MyDTI cDraw::DTI("cDraw", &::MtObject::DTI, 0x92E30ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cDraw::MyDTI::newInstance() const {
-    DDON_STUB("cDraw::MyDTI::newInstance")
-    return nullptr;
+MtObject* cDraw::MyDTI::newInstance() const {
+    return new (16u) cDraw;
 }
 

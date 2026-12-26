@@ -30,10 +30,6 @@ u32 cAIPawnAutoMotionNode::getEMotActionNo() {
     return mEMotActionNo;
 }
 
-inline cAIPawnAutoMotionNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cAIPawnAutoMotionNode::MyDTI cAIPawnAutoMotionNode::DTI("cAIPawnAutoMotionNode", &::cAIResource::DTI, 40ul, 0u, 0u);
-
 MtObject* cAIPawnAutoMotionNode::MyDTI::newInstance() const {
     return new (16u) cAIPawnAutoMotionNode;
 }
@@ -45,12 +41,7 @@ const MtDTI& cAIPawnAutoWordNode::getDTI() const {
 cAIPawnAutoWordNode::~cAIPawnAutoWordNode() {
 }
 
-inline cAIPawnAutoWordNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cAIPawnAutoWordNode::MyDTI cAIPawnAutoWordNode::DTI("cAIPawnAutoWordNode", &::cAIResource::DTI, 96ul, 0u, 0u);
-
 MtObject* cAIPawnAutoWordNode::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cAIPawnAutoWordNode;
 }
 
@@ -62,13 +53,13 @@ rAIPawnAutoMotionTbl::~rAIPawnAutoMotionTbl() {
 }
 
 bool rAIPawnAutoMotionTbl::isMatchMotType(u32 motGroup, u32 motType) {
-    // Approximate from the ELF
     if (mArray.mLength != 0) {
         u32 i = 0;
         do {
-            if (mArray.getBuffer()[static_cast<int>(i)] != nullptr) {
-                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mArray.getBuffer()[static_cast<int>(i)]) + 12)) == motGroup) {
-                    if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mArray.getBuffer()[static_cast<int>(i)]) + 8)) == motType) {
+            cAIPawnAutoMotionNode* p_node = static_cast<cAIPawnAutoMotionNode*>(mArray.getBuffer()[static_cast<int>(i)]);
+            if (p_node != nullptr) {
+                if (p_node->mGroupNo == motGroup) {
+                    if (p_node->mMotType == motType) {
                         return true;
                     }
                 }
@@ -80,7 +71,6 @@ bool rAIPawnAutoMotionTbl::isMatchMotType(u32 motGroup, u32 motType) {
 }
 
 cAIPawnAutoMotionNode* rAIPawnAutoMotionTbl::getData(u32 idx) {
-    // Approximate from the ELF
     if (idx < mArray.mLength) {
         return static_cast<cAIPawnAutoMotionNode*>(mArray.getBuffer()[static_cast<int>(idx)]);
     } else {
@@ -103,10 +93,6 @@ bool rAIPawnAutoMotionTbl::load(MtStream& in) {
     nDDOIO::readMtArray(r, mArray);
     return true;
 }
-
-inline rAIPawnAutoMotionTbl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rAIPawnAutoMotionTbl::MyDTI rAIPawnAutoMotionTbl::DTI("rAIPawnAutoMotionTbl", &::cResource::DTI, 144ul, 0u, 0u);
 
 MtObject* rAIPawnAutoMotionTbl::MyDTI::newInstance() const {
     return new (16u) rAIPawnAutoMotionTbl;
@@ -149,13 +135,25 @@ u32 rAIPawnAutoWordTbl::getDataVersion() const {
     return 4;
 }
 
-inline rAIPawnAutoWordTbl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rAIPawnAutoWordTbl::MyDTI rAIPawnAutoWordTbl::DTI("rAIPawnAutoWordTbl", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
 MtObject* rAIPawnAutoWordTbl::MyDTI::newInstance() const {
     return new (16u) rAIPawnAutoWordTbl;
 }
+
+inline cAIPawnAutoMotionNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cAIPawnAutoMotionNode::MyDTI cAIPawnAutoMotionNode::DTI("cAIPawnAutoMotionNode", &::cAIResource::DTI, 40ul, 0u, 0u);
+
+inline rAIPawnAutoMotionTbl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rAIPawnAutoMotionTbl::MyDTI rAIPawnAutoMotionTbl::DTI("rAIPawnAutoMotionTbl", &::cResource::DTI, 144ul, 0u, 0u);
+
+inline cAIPawnAutoWordNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cAIPawnAutoWordNode::MyDTI cAIPawnAutoWordNode::DTI("cAIPawnAutoWordNode", &::cAIResource::DTI, 96ul, 0u, 0u);
+
+inline rAIPawnAutoWordTbl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rAIPawnAutoWordTbl::MyDTI rAIPawnAutoWordTbl::DTI("rAIPawnAutoWordTbl", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
 template MtTypedArray<cAIPawnAutoMotionNode>::~MtTypedArray();
 
@@ -171,6 +169,7 @@ template const cAIPawnAutoWordNode* rTbl2<cAIPawnAutoWordNode>::getData(unsigned
 
 template unsigned int rTbl2<cAIPawnAutoWordNode>::getDataNum() const;
 
-// Approximate from the ELF
 template rTbl2<cAIPawnAutoWordNode>::~rTbl2();
+
+template void rTbl2<cAIPawnAutoWordNode>::allocData(unsigned int);
 

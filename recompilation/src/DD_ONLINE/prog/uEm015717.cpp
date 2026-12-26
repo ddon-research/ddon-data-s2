@@ -1,0 +1,132 @@
+// Reconstructed from the game's DWARF debug information.
+#include <new>
+#include <system_error>
+#include "uEm015717.h"
+#include "../../MT/MtDTI.h"
+#include "../../MT/MtObject.h"
+#include "cActList.h"
+#include "cAction.h"
+#include "cEnemyAction.h"
+#include "cpActionManager.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
+#include "uDDOModel.h"
+#include "uEm4LegL.h"
+#ifndef DDON_STUB
+#define DDON_STUB(name)
+#endif
+
+const MtDTI& cEm015717ActAtkDashFinish::getDTI() const {
+    return cEm015717ActAtkDashFinish::DTI;
+}
+
+void cEm015717ActAtkDashFinish::init() {
+    this->cEmActAttackBase::init();
+    if (mpParam == nullptr) {
+        return;
+    }
+    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+}
+
+void cEm015717ActAtkDashFinish::move() {
+    this->cEmActAttackBase::move();
+    if (!isActionMotionEnd(MOT_BASE)) {
+        return;
+    }
+    endAction();
+}
+
+void cEm015717ActAtkDashFinish::final() {
+    this->cEmActAttackBase::final();
+}
+
+MtObject* cEm015717ActAtkDashFinish::MyDTI::newInstance() const {
+    return new (16u) cEm015717ActAtkDashFinish;
+}
+
+const MtDTI& cEm015717ActAtkDashLoop::getDTI() const {
+    return cEm015717ActAtkDashLoop::DTI;
+}
+
+void cEm015717ActAtkDashLoop::init() {
+    this->cEmActAttackBase::init();
+    if (mpParam == nullptr) {
+        return;
+    }
+    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+}
+
+void cEm015717ActAtkDashLoop::move() {
+    this->cEmActAttackBase::move();
+    if (!isActionMotionEnd(MOT_BASE)) {
+        return;
+    }
+    endAction();
+}
+
+void cEm015717ActAtkDashLoop::final() {
+    this->cEmActAttackBase::final();
+}
+
+MtObject* cEm015717ActAtkDashLoop::MyDTI::newInstance() const {
+    return new (16u) cEm015717ActAtkDashLoop;
+}
+
+const MtDTI& cEm015717ActAtkDashStart::getDTI() const {
+    return cEm015717ActAtkDashStart::DTI;
+}
+
+void cEm015717ActAtkDashStart::init() {
+    this->cEmActAttackBase::init();
+    if (mpParam == nullptr) {
+        return;
+    }
+    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+}
+
+void cEm015717ActAtkDashStart::move() {
+    this->cEmActAttackBase::move();
+    if (!isActionMotionEnd(MOT_BASE)) {
+        return;
+    }
+    endAction();
+}
+
+void cEm015717ActAtkDashStart::final() {
+    this->cEmActAttackBase::final();
+}
+
+MtObject* cEm015717ActAtkDashStart::MyDTI::newInstance() const {
+    return new (16u) cEm015717ActAtkDashStart;
+}
+
+const MtDTI& uEm015717::getDTI() const {
+    return uEm015717::DTI;
+}
+
+__attribute__((weak)) void uEm015717::setupActionList() {
+    DDON_STUB("uEm015717::setupActionList")
+    /* stub */
+}
+
+MtObject* uEm015717::MyDTI::newInstance() const {
+    return new (16u) uEm015717;
+}
+
+inline uEm015717::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uEm015717::MyDTI uEm015717::DTI("uEm015717", &::uEm4LegL::DTI, 23744ul, 0u, 0u);
+
+inline cEm015717ActAtkDashStart::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cEm015717ActAtkDashStart::MyDTI cEm015717ActAtkDashStart::DTI("cEm015717ActAtkDashStart", &::cEmActAttackBase::DTI, 80ul, 0u, 0u);
+
+inline cEm015717ActAtkDashLoop::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cEm015717ActAtkDashLoop::MyDTI cEm015717ActAtkDashLoop::DTI("cEm015717ActAtkDashLoop", &::cEmActAttackBase::DTI, 80ul, 0u, 0u);
+
+inline cEm015717ActAtkDashFinish::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cEm015717ActAtkDashFinish::MyDTI cEm015717ActAtkDashFinish::DTI("cEm015717ActAtkDashFinish", &::cEmActAttackBase::DTI, 80ul, 0u, 0u);
+

@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <stdio.h>
+#include <system_error>
 #include "cpTalkPartnerPawn.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -11,6 +12,9 @@
 #include "cTalkMsgData.h"
 #include "cpComponent.h"
 #include "cpTalkPawn.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUIMessage.h"
 #include "rMsgSet.h"
@@ -35,13 +39,32 @@ void* cpTalkPartnerPawn::operator new(size_t sz, u32 align) {
     return cpTalkPartnerPawn::getAllocator()->memAlloc(sz, align, cpTalkPartnerPawn::DTI.getID());
 }
 
-__attribute__((weak)) void cpTalkPartnerPawn::loadMsgData() {
-    DDON_STUB("cpTalkPartnerPawn::loadMsgData")
-    /* stub */
+void cpTalkPartnerPawn::loadMsgData() {
+    cpTalkPawn::loadMsgData();
+    uHuman* pHuman = static_cast<uHuman*>(getOwner());
+    if (pHuman == nullptr) {
+        return;
+    }
+    cContextInstHm* pInstHm = static_cast<cContextInstHm*>(pHuman->getContextInst());
+    s32 personality = cContextInterface::getPawnPersonality(pInstHm);
+    MT_CHAR search[256];
+    snprintf(search, 256, "RES_ID_TALK%02d_GMD", personality);
+    u32 search_id_gmd = rArchiveListArray::convSearchId(search);
+    snprintf(search, 256, "RES_ID_TALK%02d_MSS", personality);
+    u32 search_id_mss = rArchiveListArray::convSearchId(search);
+    rGUIMessage* p_gmd = static_cast<rGUIMessage*>(sArchiveManager::getInstance()->createRes(rArchiveListArray::convTagId("pawn_sys"), search_id_gmd, 1, false));
+    mTalkMsgData.setMsgData(p_gmd);
+    rMsgSet* p_mss = static_cast<rMsgSet*>(sArchiveManager::getInstance()->createRes(rArchiveListArray::convTagId("pawn_sys"), search_id_mss, 1, false));
+    mTalkMsgData.setMsgSetData(p_mss);
+    if (p_gmd != nullptr) {
+        p_gmd->release();
+    }
+    if (p_mss != nullptr) {
+        p_mss->release();
+    }
 }
 
 void cpTalkPartnerPawn::loadSoundData() {
-    // Approximate from the ELF
     if (mprPawnTalkSoundStreamResource != nullptr) {
         mprPawnTalkSoundStreamResource->release();
         mprPawnTalkSoundStreamResource = nullptr;
@@ -78,16 +101,19 @@ void cpTalkPartnerPawn::loadSoundData() {
     }
 }
 
-__attribute__((weak)) void cpTalkPartnerPawn::requestPawnTalkVoice(u32 talk) {
-    DDON_STUB("cpTalkPartnerPawn::requestPawnTalkVoice")
-    /* stub */
+void cpTalkPartnerPawn::requestPawnTalkVoice(u32 talk) {
+    if (mprPawnTalkSoundStreamResource != nullptr) {
+        u32 reqNo = talk <= 49 ? talk : talk + 101;
+        s32 pitch = mVoicePitch / 2;
+        mVoiceHandle = static_cast<sSoundExt*>(sSound::getInstance())->requestVoice(2, mprPawnTalkSoundStreamResource, reqNo, reinterpret_cast<uintptr>(this), pitch);
+    }
 }
 
 bool cpTalkPartnerPawn::isPlayVoice() {
     return mVoiceHandle != 0;
 }
 
-__attribute__((weak)) void cpTalkPartnerPawn::callGreetingVoice() {
+void cpTalkPartnerPawn::callGreetingVoice() {
 }
 
 cpTalkPartnerPawn::cpTalkPartnerPawn() {
@@ -109,7 +135,6 @@ void cpTalkPartnerPawn::move() {
 }
 
 void cpTalkPartnerPawn::setTouch(uDDOModel* pUnit) {
-    // Approximate from the ELF
     if (sTalkManager::getInstance()->getStatus() != 0) {
         return;
     }

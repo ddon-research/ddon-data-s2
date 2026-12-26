@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "cFSMOrder.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -30,7 +31,10 @@
 #include "nDDOUtility.h"
 #include "nEnemyID.h"
 #include "nFsm.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nLayout.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rEffectProvider.h"
 #include "rStageInfo.h"
 #include "rStartPos.h"
@@ -64,6 +68,7 @@
 #include "uHuman.h"
 #include "uNpc.h"
 #include "uPlayer.h"
+#include "uWeapon.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
@@ -83,7 +88,6 @@ void cFSMOrder::callbackUpdate() {
 }
 
 u32 cFSMOrder::stateUpdateJumpArea(MtObject* pParam, MtObject* pCaller) {
-    // Approximate from the ELF
     const MtDTI& t0 = pParam->getDTI();
     MT_CTSTR v0_1 = cFSMOrderParamJumpArea::DTI.mName;
     if (v0_1 != t0.mName) {
@@ -122,7 +126,6 @@ __attribute__((weak)) u32 cFSMOrder::stateJumpPosition(MtObject* pParam, MtObjec
 }
 
 u32 cFSMOrder::stateUpdatePlayBGM(MtObject* pParam, MtObject* pCaller) {
-    // Approximate from the ELF
     const MtDTI& t0 = pParam->getDTI();
     MT_CTSTR v0_1 = cFSMOrderParamBGMRequest::DTI.mName;
     if (v0_1 != t0.mName) {
@@ -160,7 +163,6 @@ u32 cFSMOrder::stateUpdatePlayBGM(MtObject* pParam, MtObject* pCaller) {
 }
 
 u32 cFSMOrder::stateUpdateStopBGM(MtObject* pParam, MtObject* pCaller) {
-    // Approximate from the ELF
     const MtDTI& t0 = pParam->getDTI();
     MT_CTSTR v0_1 = cFSMOrderParamBGMStop::DTI.mName;
     if (v0_1 != t0.mName) {
@@ -190,7 +192,6 @@ u32 cFSMOrder::stateUpdatePlayStageBGM(MtObject* pParam, MtObject* pCaller) {
 }
 
 u32 cFSMOrder::stateUpdateCamera(MtObject* pParam, MtObject* pCaller) {
-    // Approximate from the ELF
     const MtDTI& t0 = pParam->getDTI();
     MT_CTSTR v0_1 = cFSMOrderParamCamera::DTI.mName;
     if (v0_1 != t0.mName) {
@@ -231,23 +232,111 @@ u32 cFSMOrder::stateUpdateCamera(MtObject* pParam, MtObject* pCaller) {
     return 0;
 }
 
-__attribute__((weak)) u32 cFSMOrder::stateCamera(MtObject* pParam, MtObject* pCaller) {
-    DDON_STUB("cFSMOrder::stateCamera")
-    return {};
+u32 cFSMOrder::stateCamera(MtObject* pParam, MtObject* pCaller) {
+    const MtDTI& t0 = pParam->getDTI();
+    MT_CTSTR v0_1 = cFSMOrderParamCamera::DTI.mName;
+    if (v0_1 != t0.mName) {
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_0->mpParent == nullptr) {
+                return 0;
+            } else {
+                if (v0_1 != v0_0->mpParent->mName) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            }
+        }
+        if (pParam == nullptr) {
+            return 0;
+        }
+    }
+    if (mRno == 0) {
+        cFSMOrderParamCamera* pParamCamera = static_cast<cFSMOrderParamCamera*>(pParam);
+        if (pParamCamera->mActType == 0) {
+            if (sArea::getInstance()->mpArea[2] != nullptr) {
+                if (static_cast<aStage*>(sArea::getInstance()->mpArea[2])->isPlayEvent()) {
+                    if (mpCamCtrl != nullptr) {
+                        mpCamCtrl->end();
+                        if (mpCamCtrl != nullptr) {
+                            delete mpCamCtrl;
+                            mpCamCtrl = nullptr;
+                        }
+                    }
+                    nFsm::cCameraCtrl* t2 = new (16u) nFsm::cCameraCtrl;
+                    if ((mpCamCtrl = t2) != nullptr) {
+                        t2->start(pParamCamera);
+                        mRno = mRno + 1u;
+                    }
+                }
+            } else {
+                if (mpCamCtrl != nullptr) {
+                    mpCamCtrl->end();
+                    if (mpCamCtrl != nullptr) {
+                        delete mpCamCtrl;
+                        mpCamCtrl = nullptr;
+                    }
+                }
+                nFsm::cCameraCtrl* t2 = new (16u) nFsm::cCameraCtrl;
+                if ((mpCamCtrl = t2) != nullptr) {
+                    t2->start(pParamCamera);
+                    mRno = mRno + 1u;
+                }
+            }
+        }
+    }
+    return 0;
 }
 
-__attribute__((weak)) u32 cFSMOrder::stateUpdateSetLayout(MtObject* pParam, MtObject* pCaller) {
-    DDON_STUB("cFSMOrder::stateUpdateSetLayout")
-    return {};
+u32 cFSMOrder::stateUpdateSetLayout(MtObject* pParam, MtObject* pCaller) {
+    cFSMOrderParamSetLayout* pParamSetLayout = static_cast<cFSMOrderParamSetLayout*>(pParam->cast(cFSMOrderParamSetLayout::DTI));
+    if (pParamSetLayout == nullptr) {
+        return 0;
+    }
+    switch (pParamSetLayout->mActType) {
+    case 0:
+        sFlag::getInstance()->setFlagOn_DemoLayout(pParamSetLayout->mFlagNo);
+        break;
+    case 1:
+        sFlag::getInstance()->setFlagOff_DemoLayout(pParamSetLayout->mFlagNo);
+        break;
+    }
+    if (sEventManager::getInstance()->isEventPlay()) {
+        cLotLog* pLotData = new cLotLog(pParamSetLayout->mStageNo, pParamSetLayout->mFlagNo);
+        if (pLotData != nullptr) {
+            mLotOnLog.add(pLotData);
+        }
+    }
+    return 0;
 }
 
-__attribute__((weak)) u32 cFSMOrder::stateCheckLayout(MtObject* pParam, MtObject* pCaller) {
-    DDON_STUB("cFSMOrder::stateCheckLayout")
-    return {};
+u32 cFSMOrder::stateCheckLayout(MtObject* pParam, MtObject* pCaller) {
+    cFSMOrderParamCheckLayout* pParamChkLot = static_cast<cFSMOrderParamCheckLayout*>(pParam->cast(cFSMOrderParamCheckLayout::DTI));
+    if (pParamChkLot == nullptr) {
+        return 0;
+    }
+    switch (pParamChkLot->mActType) {
+        case 0:
+            if (sFlag::getInstance()->chkFlag_DemoLayout(pParamChkLot->mLotNo)) {
+                mIsChkLot = true;
+            } else {
+                mIsChkLot = false;
+            }
+            break;
+        case 1:
+            if (!sFlag::getInstance()->chkFlag_DemoLayout(pParamChkLot->mLotNo)) {
+                mIsChkLot = true;
+            } else {
+                mIsChkLot = false;
+            }
+            break;
+        default:
+            break;
+    }
+    return 0;
 }
 
 u32 cFSMOrder::stateUpdateCallSchdlEv(MtObject* pParam, MtObject* pCaller) {
-    // Approximate from the ELF
     mRno = 0;
     const MtDTI& t0 = pParam->getDTI();
     MT_CTSTR v0_1 = cFSMOrderParamCallEvent::DTI.mName;
@@ -286,7 +375,6 @@ u32 cFSMOrder::stateUpdateCallSchdlEv(MtObject* pParam, MtObject* pCaller) {
 }
 
 u32 cFSMOrder::stateCallSchdlEv(MtObject* pParam, MtObject* pCaller) {
-    // Approximate from the ELF
     const MtDTI& t0 = pParam->getDTI();
     MT_CTSTR v0_1 = cFSMOrderParamCallEvent::DTI.mName;
     if (v0_1 != t0.mName) {
@@ -330,18 +418,108 @@ u32 cFSMOrder::stateUpdateCallFsmEv(MtObject* pParam, MtObject* pCaller) {
     return 0;
 }
 
-__attribute__((weak)) u32 cFSMOrder::stateCallFsmEv(MtObject* pParam, MtObject* pCaller) {
-    DDON_STUB("cFSMOrder::stateCallFsmEv")
-    return {};
+u32 cFSMOrder::stateCallFsmEv(MtObject* pParam, MtObject* pCaller) {
+    // Approximate from the ELF
+    const MtDTI& t0 = pParam->getDTI();
+    MT_CTSTR v0_1 = cFSMOrderParamCallEvent::DTI.mName;
+    if (v0_1 != t0.mName) {
+        for (const MtDTI* v0_0 = &t0;;) {
+            MtDTI* v1_0 = v0_0->mpParent;
+            if (v1_0 == nullptr) {
+                return 0;
+            }
+            if (v0_1 != v1_0->mName) {
+                v0_0 = v1_0;
+            } else {
+                break;
+            }
+        }
+        if (pParam == nullptr) {
+            return 0;
+        }
+    }
+    sEventManager* v4_9;
+    if (mRno == 1) {
+        if (static_cast<aStage*>(sArea::getInstance()->mpArea[2])->isEventBusy()) {
+            mRno = 2;
+        }
+        return 0;
+    } else {
+        if (mRno != 0) {
+            return 0;
+        } else {
+            if (static_cast<aStage*>(sArea::getInstance()->mpArea[2])->mEventBusy) {
+                return 0;
+            } else {
+                cFSMOrderParamCallEvent* pParamCallEvent = static_cast<cFSMOrderParamCallEvent*>(pParam);
+                s32 stNo = pParamCallEvent->mStageNo;
+                s32 evNo = pParamCallEvent->mEventNo;
+                v4_9 = sEventManager::getInstance();
+                if (v4_9->mFsmNpcList.mLength != 0) {
+                    u32 v4_0 = v4_9->mFsmNpcList.mLength;
+                    unsigned int i4_10 = 0;
+                    u32 v5_0;
+                    for (;;) {
+                        if (v4_9->mFsmNpcList.mpArray[i4_10] == nullptr) {
+                            v5_0 = v4_0;
+                        } else {
+                            delete v4_9->mFsmNpcList.mpArray[i4_10];
+                            v5_0 = v4_9->mFsmNpcList.mLength;
+                        }
+                        if ((i4_10 + 1u) < v5_0) {
+                            v4_0 = v5_0;
+                            i4_10 += 1u;
+                        } else {
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if (v4_9->mFsmNpcList.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(v4_9->mFsmNpcList.mpArray));
+    }
+    v4_9->mFsmNpcList.mpArray = nullptr;
+    v4_9->mFsmNpcList.mBufsiz = 0;
+    v4_9->mFsmNpcList.mLength = 0;
+    cFSMOrderParamCallEvent* pParamCallEvent = static_cast<cFSMOrderParamCallEvent*>(pParam);
+    sEventManager* v9_5;
+    if (pParamCallEvent->mNpcArray.mLength == 0) {
+        v9_5 = sEventManager::getInstance();
+    } else {
+        unsigned int i8_3 = 0;
+        for (sEventManager* v8_5 = sEventManager::getInstance();;) {
+            v8_5->addFsmNpcId(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pParamCallEvent->mNpcArray.mpArray[static_cast<int>(i8_3)]) + 8));
+            if ((i8_3 + 1u) < pParamCallEvent->mNpcArray.mLength) {
+                i8_3 += 1u;
+                v8_5 = sEventManager::getInstance();
+            } else {
+                v9_5 = sEventManager::getInstance();
+                break;
+            }
+        }
+    }
+    if (v9_5->requestEvent(pParamCallEvent->mStageNo, pParamCallEvent->mEventNo, -1, -1)) {
+        if (static_cast<aStage*>(sArea::getInstance()->mpArea[2])->isEventBusy()) {
+            mRno = mRno + 1u;
+        }
+    }
+    return 0;
 }
 
-__attribute__((weak)) u32 cFSMOrder::stateUpdateSetAreaHit(MtObject* pParam, MtObject* pCaller) {
-    DDON_STUB("cFSMOrder::stateUpdateSetAreaHit")
-    return {};
+u32 cFSMOrder::stateUpdateSetAreaHit(MtObject* pParam, MtObject* pCaller) {
+    cFSMOrderParamAreaHit* pParamAreaHit = static_cast<cFSMOrderParamAreaHit*>(pParam->cast(cFSMOrderParamAreaHit::DTI));
+    if (pParamAreaHit == nullptr) {
+        return 0;
+    }
+    mIsSceAreaHit = false;
+    mIsSceAreaHitOld = false;
+    stateSetAreaHit(pParam, pCaller);
+    return 0;
 }
 
 u32 cFSMOrder::stateSetAreaHit(MtObject* pParam, MtObject* pCaller) {
-    // Approximate from the ELF
     const MtDTI& t0 = pParam->getDTI();
     MT_CTSTR v0_1 = cFSMOrderParamAreaHit::DTI.mName;
     if (v0_1 != t0.mName) {
@@ -403,19 +581,150 @@ __attribute__((weak)) u32 cFSMOrder::stateUpdateStopQuake(MtObject* pParam, MtOb
     return {};
 }
 
-__attribute__((weak)) u32 cFSMOrder::stateUpdateChangeBattleThink(MtObject* pParam, MtObject* pCaller) {
-    DDON_STUB("cFSMOrder::stateUpdateChangeBattleThink")
-    return {};
+u32 cFSMOrder::stateUpdateChangeBattleThink(MtObject* pParam, MtObject* pCaller) {
+    cFSMOrderParamChangeBattleThink* pFSMOrderParamChangeBattleThink;
+    pFSMOrderParamChangeBattleThink = static_cast<cFSMOrderParamChangeBattleThink*>(pParam->cast(cFSMOrderParamChangeBattleThink::DTI));
+    if (pFSMOrderParamChangeBattleThink == nullptr) {
+        return 0;
+    }
+    nLayout::stLayoutID layoutID(sGame::getInstance()->getStageNo(), pFSMOrderParamChangeBattleThink->mGroup);
+    uNpc* pNpc = static_cast<uNpc*>(sNpcManager::getInstance()->getLayoutUnit(layoutID, pFSMOrderParamChangeBattleThink->mId));
+    if (pNpc == nullptr) {
+        return 0;
+    }
+    if (!pNpc->isInvolveOCDAction()) {
+        pNpc->getActMgrPtr()->endActionNoSend();
+    }
+    switch (pFSMOrderParamChangeBattleThink->mBattleThink) {
+    case 0:
+        pNpc->changeThinkToDefault();
+        break;
+    case 1:
+        pNpc->changeThinkToPlayer();
+        break;
+    case 2:
+        pNpc->changeThinkToEnemy();
+        break;
+    }
+    return 0;
 }
 
-__attribute__((weak)) u32 cFSMOrder::stateUpdateSetEffect(MtObject* pParam, MtObject* pCaller) {
-    DDON_STUB("cFSMOrder::stateUpdateSetEffect")
-    return {};
+u32 cFSMOrder::stateUpdateSetEffect(MtObject* pParam, MtObject* pCaller) {
+    cFSMOrderParamSetEffect* pFSMOrderParamSetEffect = static_cast<cFSMOrderParamSetEffect*>(pParam->cast(cFSMOrderParamSetEffect::DTI));
+    if (pFSMOrderParamSetEffect == nullptr) {
+        return 0;
+    }
+    if (pFSMOrderParamSetEffect->mAct == cFSMOrderParamSetEffect::ACT_PLAY) {
+        uDDOModel* pModel = nullptr;
+        switch (pFSMOrderParamSetEffect->mTarget) {
+        case 0: {
+            u32 uniqueId = nLayout::createUniqueID(nLayout::U_OM, pFSMOrderParamSetEffect->mGroup, pFSMOrderParamSetEffect->mId, sGame::getInstance()->getStageNo());
+            pModel = static_cast<uDDOModel*>(sOmManager::getInstance()->getLayoutUnit(uniqueId));
+            break;
+        }
+        case 1: {
+            nLayout::stLayoutID layoutID(sGame::getInstance()->getStageNo(), pFSMOrderParamSetEffect->mGroup);
+            pModel = static_cast<uDDOModel*>(sNpcManager::getInstance()->getLayoutUnit(layoutID, pFSMOrderParamSetEffect->mId));
+            break;
+        }
+        case 2: {
+            nLayout::stLayoutID layoutID(sGame::getInstance()->getStageNo(), pFSMOrderParamSetEffect->mGroup);
+            pModel = static_cast<uDDOModel*>(sEnemyManager::getInstance()->getLayoutUnit(layoutID, pFSMOrderParamSetEffect->mId));
+            break;
+        }
+        }
+        rEffectProvider* pEpv = nullptr;
+        switch (pFSMOrderParamSetEffect->mType) {
+        case 0: {
+            if (pModel == nullptr) {
+                return 0;
+            }
+            cpEffectProvider* pEpvCp = static_cast<cpEffectProvider*>(pModel->getRootComponent()->find(cpEffectProvider::DTI, true, true));
+            if (pEpvCp == nullptr) {
+                return 0;
+            }
+            pEpv = pEpvCp->getResource(cpEffectProvider::EPV_TYPE_COMMON);
+            break;
+        }
+        case 1:
+        case 3:
+            pEpv = sEventManager::getInstance()->getEfcPvdEx(sEventManager::getInstance()->getEfcPvdIndex(pFSMOrderParamSetEffect->mType));
+            break;
+        case 2:
+            pEpv = sEventManager::getInstance()->getEfcOm(pFSMOrderParamSetEffect->mOmId);
+            break;
+        }
+        if (pEpv == nullptr) {
+            return 0;
+        }
+        s32 joint = -1;
+        if (pFSMOrderParamSetEffect->mHaveItem) {
+            if (pModel == nullptr) {
+                return 0;
+            }
+            cpFsmItem* pComp = static_cast<cpFsmItem*>(pModel->getRootComponent()->find(cpFsmItem::DTI, true, true));
+            if (pComp == nullptr) {
+                return 0;
+            }
+            pModel = pComp->getFsmItem();
+            if (pModel == nullptr) {
+                return 0;
+            }
+            joint = 0;
+        }
+        cEfcHandle* pHandle;
+        sEffectExt::EfcParam efcParam;
+        if (pModel != nullptr) {
+            efcParam.setParent(pModel, joint);
+        } else {
+            efcParam.setOptionFlag(sEffectExt::EfcParam::EFC_OPTION_WORLD_ABSOLUTE_POS);
+            efcParam.setPos(sWorldOffset::getInstance()->getOffsetPos(pFSMOrderParamSetEffect->mPos));
+            efcParam.setAngle(pFSMOrderParamSetEffect->mAng);
+            efcParam.setScale(pFSMOrderParamSetEffect->mScl);
+        }
+        pHandle = static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(pEpv, pFSMOrderParamSetEffect->mIndex, pFSMOrderParamSetEffect->mElement, efcParam, pModel);
+        sEventManager::getInstance()->setEfcHandle(pFSMOrderParamSetEffect->mEfcId, pHandle, pModel);
+    } else if (pFSMOrderParamSetEffect->mEfcId != 0) {
+        s32 index;
+        while ((index = sEventManager::getInstance()->getEfcHandleIndex(pFSMOrderParamSetEffect->mEfcId)) >= 0) {
+            cEfcHandle* pHandle = sEventManager::getInstance()->getEfcHandle(index);
+            if (pFSMOrderParamSetEffect->mAct == cFSMOrderParamSetEffect::ACT_FINISH) {
+                if (pHandle != nullptr) {
+                    static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(pHandle, 1);
+                }
+            } else {
+                if (pHandle != nullptr) {
+                    static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(pHandle, 2);
+                }
+            }
+            sEventManager::getInstance()->resetEfcHandle(index);
+        }
+    }
+    return 0;
 }
 
-__attribute__((weak)) u32 cFSMOrder::stateUpdateSetFade(MtObject* pParam, MtObject* pCaller) {
-    DDON_STUB("cFSMOrder::stateUpdateSetFade")
-    return {};
+u32 cFSMOrder::stateUpdateSetFade(MtObject* pParam, MtObject* pCaller) {
+    cFSMOrderParamSetFade* pParamSetFade;
+    pParamSetFade = static_cast<cFSMOrderParamSetFade*>(pParam->cast(cFSMOrderParamSetFade::DTI));
+    if (pParamSetFade == nullptr) {
+        return 0;
+    }
+    f32 fadeTime = pParamSetFade->mFadeTime * sMain::getInstance()->getFps();
+    switch (pParamSetFade->mFadeType) {
+    case 0:
+        sGame::getInstance()->fadeIn(fadeTime, 0);
+        break;
+    case 1:
+        sGame::getInstance()->fadeIn(fadeTime, 1);
+        break;
+    case 2:
+        sGame::getInstance()->fadeOut(fadeTime, 0);
+        break;
+    case 3:
+        sGame::getInstance()->fadeOut(fadeTime, 1);
+        break;
+    }
+    return 0;
 }
 
 __attribute__((weak)) u32 cFSMOrder::stateUpdateSetEnemy(MtObject* pParam, MtObject* pCaller) {
@@ -483,7 +792,6 @@ bool cFSMOrder::isCheckLayout() const {
 }
 
 bool cFSMOrder::isNpcUnit(u32 npcId) const {
-    // Approximate from the ELF
     uNpc* pNpc = sNpcManager::getInstance()->getNpcUnit(npcId);
     if (pNpc != nullptr) {
         return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(pNpc) + 16)) & 2) >> 1);
@@ -535,7 +843,7 @@ cFSMOrder::cFSMOrder() : mpCamCtrl(static_cast<nFsm::cCameraCtrl*>(nullptr)) {
     mIsChkLot = false;
 }
 
-__attribute__((noinline)) cFSMOrder::~cFSMOrder() {
+cFSMOrder::~cFSMOrder() {
     // Approximate from the ELF
     if (mLotOnLog.mLength == 0) {
         if (mLotOnLog.mpArray != nullptr) {

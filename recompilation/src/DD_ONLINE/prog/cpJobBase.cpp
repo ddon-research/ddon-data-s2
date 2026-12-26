@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cpJobBase.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -23,6 +24,9 @@
 #include "cpRootComponent.h"
 #include "cpShlShotCtrl.h"
 #include "nCharacterData.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rAdjustParam.h"
 #include "rCameraParamList.h"
 #include "rEffectProvider.h"
@@ -53,22 +57,17 @@ const MtDTI& cpJobBase::getDTI() const {
     return cpJobBase::DTI;
 }
 
-cpJobBase::~cpJobBase() {
-    // Approximate from the ELF
-    return;
-}
-
 void cpJobBase::setup() {
     this->cpComponent::setup();
 }
 
-__attribute__((weak)) void cpJobBase::before() {
+void cpJobBase::before() {
 }
 
-__attribute__((weak)) void cpJobBase::update() {
+void cpJobBase::update() {
 }
 
-__attribute__((weak)) void cpJobBase::after() {
+void cpJobBase::after() {
 }
 
 void cpJobBase::updatePtr() {
@@ -80,14 +79,39 @@ __attribute__((weak)) void cpJobBase::reset() {
     /* stub */
 }
 
-__attribute__((weak)) void cpJobBase::setupJobData() {
-    DDON_STUB("cpJobBase::setupJobData")
-    /* stub */
+void cpJobBase::setupJobData() {
+    if (!mActive) {
+        return;
+    }
+    mpHuman->uDDOModel::before.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpJobBase::before, "");
+    mpHuman->uDDOModel::update.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpJobBase::update, "");
+    mpHuman->uDDOModel::after.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpJobBase::after, "");
 }
 
-__attribute__((weak)) void cpJobBase::callbackGuardEffect(cHitInfo* pHitInfo) {
-    DDON_STUB("cpJobBase::callbackGuardEffect")
-    /* stub */
+void cpJobBase::callbackGuardEffect(cHitInfo* pHitInfo) {
+    if (pHitInfo == nullptr || pHitInfo->mpAtkModel == nullptr || pHitInfo->mpDfdModel == nullptr) {
+        return;
+    }
+    if (pHitInfo->mpGuardInfo->mGuardDefenceResultType != 1u) {
+        return;
+    }
+    
+    sEffectExt::EfcParam param;
+    MtVector3 guardPos = pHitInfo->mHitPos;
+    const uModel::Joint* pJnt = pHitInfo->mpDfdModel->mJointTable[12] != 255 ? &pHitInfo->mpDfdModel->mJoint[pHitInfo->mpDfdModel->mJointTable[12]] : nullptr;
+    if (pJnt != nullptr) {
+        guardPos.y = pJnt->mWmat.m[3].y;
+    }
+    param.setPos(guardPos);
+    typedef float t0 __attribute__((vector_size(16)));
+    const MtVector4& row = pHitInfo->mpDfdModel->getWorldMatrix(-1).m[2];
+    f32 rate = 1.0f / __builtin_sqrtf(row.x * row.x + row.y * row.y + row.z * row.z + row.w * row.w);
+    t0 dir = *reinterpret_cast<const t0*>(&row) * (t0){rate, rate, rate, rate};
+    param.setDir(MtVector3(dir[0], dir[1], dir[2]), 6u);
+    if (!pHitInfo->mpGuardInfo->mIsJustGuardSuccess) {
+        param.setAngle(pHitInfo->mpDfdModel->getAngle());
+        static_cast<sEffectExt*>(sEffect::getInstance())->setCommonEffect(4, 0, param, pHitInfo->mpDfdModel, 0u);
+    }
 }
 
 u32 cpJobBase::replaceCollisionAttr(u32 attr, const cCollNode* pCollNode) {
@@ -95,25 +119,8 @@ u32 cpJobBase::replaceCollisionAttr(u32 attr, const cCollNode* pCollNode) {
 }
 
 void cpJobBase::setOwner(MtObject* pOwner) {
-    // Approximate from the ELF
-    mpOwner = pOwner;
-    const MtDTI& t0 = pOwner->getDTI();
-    MT_CTSTR v0_1 = uHuman::DTI.mName;
-    if (v0_1 != t0.mName) {
-        for (const MtDTI* v0_0 = &t0;;) {
-            if (v0_0->mpParent == nullptr) {
-                mpHuman = nullptr;
-                return;
-            } else {
-                if (v0_1 != v0_0->mpParent->mName) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    break;
-                }
-            }
-        }
-    }
-    mpHuman = static_cast<uHuman*>(pOwner);
+    cpComponent::setOwner(pOwner);
+    mpHuman = static_cast<uHuman*>(pOwner->cast(uHuman::DTI));
 }
 
 void cpJobBase::setJobMotion(MT_CTSTR tag, MT_CTSTR id, u32 bank) {
@@ -238,12 +245,11 @@ void cpJobBase::setStaminaParam(MT_CTSTR tag, MT_CTSTR id) {
 }
 
 void cpJobBase::setCameraParam(MT_CTSTR tag, MT_CTSTR id) {
-    // Approximate from the ELF
     uHuman* t0 = mpHuman;
     if (!t0->isMaster()) {
         return;
     }
-    if ((t0->uDDOModel::mUnitId & 8u) == 0) {
+    if (!t0->uDDOModel::mIsPlayer) {
         return;
     }
     cResource* pRes = sArchiveManager::getInstance()->createRes(tag, id, 1u, false);
@@ -255,7 +261,7 @@ void cpJobBase::setCameraParam(MT_CTSTR tag, MT_CTSTR id) {
 }
 
 void cpJobBase::setMagicChantParam(MT_CTSTR tag, MT_CTSTR id) {
-    if ((mpHuman->uDDOModel::mUnitId & 1024u) != 0) {
+    if (mpHuman->uDDOModel::mIsHumanEnemy) {
         return;
     }
     cResource* pRes = sArchiveManager::getInstance()->createRes(tag, id, 1u, false);

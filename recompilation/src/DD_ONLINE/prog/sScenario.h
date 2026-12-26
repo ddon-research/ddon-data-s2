@@ -182,6 +182,10 @@ inline void* SCE_AH_LIST::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::SCE_AH_LIST::DTI)->memAlloc(sz, align, ::SCE_AH_LIST::DTI.::MtDTI::getID());
 }
 
+inline void SCE_AH_LIST::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::SCE_AH_LIST::DTI)->memFree(p_addr);
+}
+
 inline MtAllocator* sScenario::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::sScenario::DTI);
 }

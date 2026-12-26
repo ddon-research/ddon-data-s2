@@ -3,6 +3,7 @@
 #include <_pthread.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <system_error>
 #include "uUIMockUp.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtColor.h"
@@ -24,7 +25,10 @@
 #include "../../XFramework/cUnit.h"
 #include "cpCharacterEdit.h"
 #include "nCharacterData.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "../../XFramework/nPrim.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rCharacterEdit.h"
 #include "rItemList.h"
 #include "../../XFramework/rMotionList.h"
@@ -81,12 +85,24 @@ void uUIMockUp::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mJointNo", &mJointNo, 0u, 0u);
 }
 
-__attribute__((weak)) void uUIMockUp::move() {
-    DDON_STUB("uUIMockUp::move")
-    /* stub */
+void uUIMockUp::move() {
+    if (!mIsActive) {
+        return;
+    }
+    if (mpModel != nullptr && mIsEnableRotate && sGUI::getInstance() != nullptr && !static_cast<sGUIExt*>(sGUI::getInstance())->isMenuUIF(0x10) &&
+        (mIsChatSubMenu || !static_cast<sGUIExt*>(sGUI::getInstance())->isChatMenuUI())) {
+        const bool isOnLT = sInputManager::getInstance()->getCustomKeyOn(nKeyCustom::KEY_CUSTOM_UI_LT, 0) != 0;
+        const bool isOnRT = sInputManager::getInstance()->getCustomKeyOn(nKeyCustom::KEY_CUSTOM_UI_RT, 0) != 0;
+        if ((isOnLT && !isOnRT) || (!isOnLT && isOnRT)) {
+            const f32 rot = mpModel->getDeltaTime() * (isOnLT ? -0.08f : 0.08f);
+            const f32 angle = rot + mpModel->getAngle().y;
+            mpModel->setAngle(angle);
+        }
+    }
+    updateVertices();
 }
 
-__attribute__((weak)) void uUIMockUp::kill() {
+void uUIMockUp::kill() {
     mCS.lock();
     delList();
     if (mIsCreatedModel && mRefCount != 0 && --mRefCount == 0) {
@@ -107,7 +123,7 @@ __attribute__((weak)) void uUIMockUp::kill() {
     }
 }
 
-__attribute__((weak)) void uUIMockUp::updatePtr() {
+void uUIMockUp::updatePtr() {
     // workaround
     mCS.lock();
     if (mpLight != nullptr && !reinterpret_cast<cUnit*>(mpLight)->isEnable()) {
@@ -123,7 +139,7 @@ void uUIMockUp::setup() {
     setupActive();
 }
 
-__attribute__((weak)) void uUIMockUp::setupMyPlayerModel() {
+void uUIMockUp::setupMyPlayerModel() {
     mCS.lock();
     mLocalInfo.mMode = MODE_PLAYER;
     createModel(false);
@@ -149,7 +165,7 @@ __attribute__((weak)) void uUIMockUp::setupMyPlayerModel() {
     mCS.unlock();
 }
 
-__attribute__((weak)) void uUIMockUp::setupPawnModel() {
+void uUIMockUp::setupPawnModel() {
     // workaround
     mCS.lock();
     mLocalInfo.mMode = MODE_PAWN;
@@ -179,7 +195,7 @@ __attribute__((weak)) void uUIMockUp::setupPawnModel() {
     mCS.unlock();
 }
 
-__attribute__((weak)) void uUIMockUp::setupFromSaveData(cCharacterData* pEdit, rMotionList* pmot) {
+void uUIMockUp::setupFromSaveData(cCharacterData* pEdit, rMotionList* pmot) {
     if (pEdit == nullptr) {
         return;
     }
@@ -248,7 +264,7 @@ void uUIMockUp::changeEquip(const cItemParam* pItemParam) {
     changeEquip(pItemParam->getItemNo(), pItemParam->mColorNo, pItemParam);
 }
 
-__attribute__((weak)) void uUIMockUp::changeEquip(u32 itemId, s32 color, const cItemParam* pItemParam) {
+void uUIMockUp::changeEquip(u32 itemId, s32 color, const cItemParam* pItemParam) {
     rItemList::rItemParam* pParam = sItemManager::getInstance()->getItemParam(itemId);
     if (pParam == nullptr || pParam->mCategory != rItemList::CATEGORY_ARMS) {
         return;
@@ -296,7 +312,7 @@ __attribute__((weak)) void uUIMockUp::removeEquip(u8 category) {
     /* stub */
 }
 
-__attribute__((weak)) bool uUIMockUp::isComplete() {
+bool uUIMockUp::isComplete() {
     // workaround
     mCS.lock();
     bool ret = false;
@@ -325,7 +341,7 @@ void uUIMockUp::setDisp(bool isDisp) {
         mCS.unlock();
 }
 
-__attribute__((weak)) void uUIMockUp::setMannequinEquip(u32 itemId, s32 color, cItemParam* pParam) {
+void uUIMockUp::setMannequinEquip(u32 itemId, s32 color, cItemParam* pParam) {
     // workaround
     mCS.lock();
     setupActive();
@@ -338,7 +354,6 @@ __attribute__((weak)) void uUIMockUp::setMannequinEquip(u32 itemId, s32 color, c
 }
 
 void uUIMockUp::setMannequinEquip(const cContextInstHm* pContext, u32 itemId, s32 color, cItemParam* pParam) {
-    // Approximate from the ELF
     if (pContext == nullptr) {
         u32 t0 = cContextInterface::getSex(sContextManager::getInstance()->getContextMyPlayer());
         const rItemList::rItemParam* pParamRes = sItemManager::getInstance()->getItemParam(itemId);
@@ -379,7 +394,6 @@ __attribute__((weak)) void uUIMockUp::endMannequinMode() {
 }
 
 bool uUIMockUp::isEquipEnable(const cContextInstHm* pContext, u32 itemId) {
-    // Approximate from the ELF
     if (pContext == nullptr) {
         cContextInstHm* t0 = sContextManager::getInstance()->getContextMyPlayer();
         const rItemList::rItemParam* pParam = sItemManager::getInstance()->getItemParam(itemId);
@@ -452,7 +466,7 @@ __attribute__((weak)) void uUIMockUp::createModel(bool isForceCreate) {
     /* stub */
 }
 
-__attribute__((weak)) void uUIMockUp::setupModelContext(const cContextInstHm* pContextHm, u32 Mode) {
+void uUIMockUp::setupModelContext(const cContextInstHm* pContextHm, u32 Mode) {
     if (pContextHm == nullptr) {
         return;
     }
@@ -486,7 +500,7 @@ __attribute__((weak)) void uUIMockUp::setupModelContext(const cContextInstHm* pC
     mCS.unlock();
 }
 
-__attribute__((weak)) void uUIMockUp::setupCostume(u32 item_id) {
+void uUIMockUp::setupCostume(u32 item_id) {
     rItemList::rItemParam* pParam = sItemManager::getInstance()->getItemParam(item_id);
     if (pParam == nullptr) {
         return;
@@ -524,12 +538,25 @@ __attribute__((weak)) void uUIMockUp::setupCostume(u32 item_id) {
     }
 }
 
-__attribute__((weak)) void uUIMockUp::updateVertices() {
-    DDON_STUB("uUIMockUp::updateVertices")
-    /* stub */
+void uUIMockUp::updateVertices() {
+    if (mIsActive) {
+        mVtx[0] = nPrim::Vertex(MtFloat3(mPosDisp.x, mPosDisp.y, 0.0f), mColor);
+        mVtx[1] = nPrim::Vertex(MtFloat3(mPosDisp.x, mPosDisp.y + mWHDisp.y, 0.0f), mColor);
+        mVtx[2] = nPrim::Vertex(MtFloat3(mPosDisp.x + mWHDisp.x, mPosDisp.y, 0.0f), mColor);
+        mVtx[3] = nPrim::Vertex(MtFloat3(mPosDisp.x + mWHDisp.x, mPosDisp.y + mWHDisp.y, 0.0f), mColor);
+        mVtx[0].tex_u = 0.0f, mVtx[0].tex_v = 0.0f;
+        mVtx[1].tex_u = 0.0f, mVtx[1].tex_v = 1.0f;
+        mVtx[2].tex_u = 1.0f, mVtx[2].tex_v = 0.0f;
+        mVtx[3].tex_u = 1.0f, mVtx[3].tex_v = 1.0f;
+        setVertices(0, mVtx[0]);
+        setVertices(1, mVtx[1]);
+        setVertices(2, mVtx[2]);
+        setVertices(3, mVtx[3]);
+        updateCameraPos();
+    }
 }
 
-__attribute__((weak)) void uUIMockUp::setActive(bool isActive) {
+void uUIMockUp::setActive(bool isActive) {
     // workaround
     mCS.lock();
     if (mIsActive != isActive) {
@@ -553,14 +580,42 @@ __attribute__((weak)) void uUIMockUp::setActive(bool isActive) {
     mCS.unlock();
 }
 
-__attribute__((weak)) void uUIMockUp::setupActive() {
-    DDON_STUB("uUIMockUp::setupActive")
-    /* stub */
+void uUIMockUp::setupActive() {
+    cAutoCriticalSection cs;
+    if (!mIsActive) {
+        delList();
+        for (u32 i = 0; i < 5; i++) {
+            if (mMockUpList[i] != nullptr) {
+                mMockUpList[i]->setActive(false);
+            } else {
+                mMockUpList[i] = this;
+                break;
+            }
+        }
+        mIsActive = true;
+        setMove(true);
+        setDraw(true);
+        resetModel();
+    }
 }
 
-__attribute__((weak)) void uUIMockUp::delList() {
-    DDON_STUB("uUIMockUp::delList")
-    /* stub */
+void uUIMockUp::delList() {
+    cAutoCriticalSection cs;
+    for (u32 i = 0; i < 5; i++) {
+        if (mMockUpList[i] == this) {
+            mMockUpList[i] = nullptr;
+            for (u32 j = i + 1; j < 5; j++) {
+                mMockUpList[j - 1] = mMockUpList[j];
+            }
+            break;
+        }
+    }
+    for (s32 i = 4; i >= 0; i--) {
+        if (mMockUpList[i] != nullptr) {
+            mMockUpList[i]->setActive(true);
+            break;
+        }
+    }
 }
 
 inline uUIMockUp::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -580,7 +635,6 @@ MtObject* uUIMockUp::MyDTI::newInstance() const {
 }
 
 void uUIMockUp::DispInfo::setMannequineItem(u32 item_id, s32 color, const cItemParam* pItemParam) {
-    // Approximate from the ELF
     mItemData[0].mId = 0;
     mItemData[0].mCraftElementItemNo[2] = 0;
     mItemData[0].mCraftElementItemNo[3] = 0;
@@ -1728,7 +1782,6 @@ void uUIMockUp::DispInfo::setMannequineItem(u32 item_id, s32 color, const cItemP
 }
 
 void uUIMockUp::DispInfo::setItem(u32 item_id, s32 color, const cItemParam* pItemParam) {
-    // Approximate from the ELF
     sItemManager* t0 = sItemManager::getInstance();
     rItemList::rItemParam* pParam = t0->getItemParam(item_id);
     if (pParam == nullptr) {

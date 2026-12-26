@@ -9,6 +9,7 @@
 #include "../MT/MtObject.h"
 #include "../MT/MtStream.h"
 #include "cResource.h"
+#include "../generated/shared/nSound.constants.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
@@ -22,7 +23,7 @@ rSoundCurveSet::~rSoundCurveSet() {
     MtMemoryAllocator::getAllocator(rSoundCurveSet::DTI)->memFree(t0);
 }
 
-__attribute__((weak)) bool rSoundCurveSet::load(MtStream& in) {
+bool rSoundCurveSet::load(MtStream& in) {
     MtDataReader r(in, 4096);
     u32 size = r.getLength();
     void* pData = MtMemoryAllocator::getAllocator(rSoundCurveSet::DTI)->memAlloc(size, 16, rSoundCurveSet::DTI.getID());
@@ -52,7 +53,7 @@ __attribute__((weak)) bool rSoundCurveSet::load(MtStream& in) {
     return true;
 }
 
-__attribute__((weak)) bool rSoundCurveSet::save(MtStream& out) {
+bool rSoundCurveSet::save(MtStream& out) {
     MtDataWriter w(out, 4096, 4096);
     NATIVE_FILE_HEADER header;
     header.Magic = NativeFileMagic;
@@ -81,19 +82,37 @@ MT_CTSTR rSoundCurveSet::getExt() const {
     return "scsr";
 }
 
-__attribute__((weak)) f32 rSoundCurveSet::getVolume(u32 index, f32 dist) const {
-    DDON_STUB("rSoundCurveSet::getVolume")
-    return {};
+f32 rSoundCurveSet::getVolume(u32 index, f32 dist) const {
+    if (mpRawData != nullptr && index < mListNum) {
+        List* pList = mpLists + index;
+        if (pList->mVolumeCurve >= 0) {
+            Curve* pCurve = mpCurveRefs[pList->mVolumeCurve];
+            return getIntensity(pCurve, dist);
+        }
+    }
+    return 1.0f;
 }
 
-__attribute__((weak)) f32 rSoundCurveSet::getEffectSend(u32 index, f32 dist) const {
-    DDON_STUB("rSoundCurveSet::getEffectSend")
-    return {};
+f32 rSoundCurveSet::getEffectSend(u32 index, f32 dist) const {
+    if (mpRawData != nullptr && index < mListNum) {
+        List* pList = mpLists + index;
+        if (pList->mEffectSendCurve >= 0) {
+            Curve* pCurve = mpCurveRefs[pList->mEffectSendCurve];
+            return getIntensity(pCurve, dist);
+        }
+    }
+    return 1.0f;
 }
 
-__attribute__((weak)) f32 rSoundCurveSet::getLFE(u32 index, f32 dist) const {
-    DDON_STUB("rSoundCurveSet::getLFE")
-    return {};
+f32 rSoundCurveSet::getLFE(u32 index, f32 dist) const {
+    if (mpRawData != nullptr && index < mListNum) {
+        List* pList = mpLists + index;
+        if (pList->mLFECurve >= 0) {
+            Curve* pCurve = mpCurveRefs[pList->mLFECurve];
+            return getIntensity(pCurve, dist);
+        }
+    }
+    return 1.0f;
 }
 
 inline rSoundCurveSet::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -102,5 +121,31 @@ rSoundCurveSet::MyDTI rSoundCurveSet::DTI("rSoundCurveSet", &::cResource::DTI, 1
 
 MtObject* rSoundCurveSet::MyDTI::newInstance() const {
     return new (16u) rSoundCurveSet;
+}
+
+inline f32 rSoundCurveSet::getIntensity(const rSoundCurveSet::Curve* pCurve, f32 dist) const {
+    if (dist >= pCurve->mMaxDistance) {
+        return pCurve->mMaxDistValue;
+    }
+    const Element* pElem = reinterpret_cast<const Element*>(pCurve + 1);
+    u32 num = pCurve->mElementNum;
+    f32 d0 = 0.0f;
+    f32 d1 = 1.0f;
+    f32 v0 = pCurve->mZeroDistValue;
+    f32 v1 = pCurve->mMaxDistValue;
+    f32 d = dist / pCurve->mMaxDistance;
+    for (u32 i = 0; i < num; i++) {
+        f32 a = pElem[i].mDistance;
+        f32 v = pElem[i].mValue;
+        if (a > d) {
+            d1 = a;
+            v1 = v;
+            break;
+        }
+        d0 = a;
+        v0 = v;
+    }
+    f32 t = (d - d0) / (d1 - d0);
+    return v0 + (v1 - v0) * t;
 }
 

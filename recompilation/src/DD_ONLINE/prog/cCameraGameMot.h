@@ -76,7 +76,7 @@ public:
     static void operator delete[](void* p_addr, u32 align);
     virtual void createProperty(MtPropertyList& s);  // vtable slot 4
     cCamExParamMot();
-    virtual ~cCamExParamMot();
+    inline virtual ~cCamExParamMot();
     virtual cCamImpBase* createCamImpInstance(uCameraGame* pCamera) const;  // vtable slot 6
     virtual void copy(const cCamExParam* pParam);  // vtable slot 8
 public:
@@ -183,6 +183,9 @@ public:
 
 inline void* cCamExParamMot::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline cCamExParamMot::~cCamExParamMot() {
 }
 
 inline void* cCamImpMot::operator new(size_t sz, void* p_addr) {

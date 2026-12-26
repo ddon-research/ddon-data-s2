@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIPSStore.h"
 #include "Protocol/PacketData/DLCLineup.h"
 #include "../../MT/MtAllocator.h"
@@ -19,6 +20,9 @@
 #include "cNetGameServer.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -43,8 +47,7 @@ void* uGUIPSStore::operator new(size_t sz, u32 align) {
     return uGUIPSStore::getAllocator()->memAlloc(sz, align, uGUIPSStore::DTI.getID());
 }
 
-__attribute__((noinline)) uGUIPSStore::~uGUIPSStore() {
-    // Approximate from the ELF
+uGUIPSStore::~uGUIPSStore() {
     if (mpGUIRes != nullptr) {
         mpGUIRes->release();
         mpGUIRes = nullptr;
@@ -79,9 +82,126 @@ void uGUIPSStore::updatePtr() {
     mpGUIDialog = nullptr;
 }
 
-__attribute__((weak)) void uGUIPSStore::setup() {
-    DDON_STUB("uGUIPSStore::setup")
-    /* stub */
+void uGUIPSStore::setup() {
+    // Approximate from the ELF
+    this->uGUIBase::setup();
+    if (mIsEndLoadResource) {
+        setPriority(static_cast<sGUIExt*>(sGUI::getInstance())->issuePriority(11u), true);
+        setPlay(true);
+        mCategoryCtrlMgr.setup(static_cast<uGUIBase*>(this));
+        setupWindow();
+        cControl* v0_10 = mpCtrlCancel;
+        if (v0_10 != nullptr) {
+            u32 v0_0 = mControls.mLength;
+            if (v0_0 != 0) {
+                MtObject* * v0_1 = mControls.mpArray;
+                unsigned int i0_3 = 0;
+                u32 v3_0;
+                unsigned int v3_10;
+                unsigned int v4_1;
+                u32 v4_2;
+                unsigned int v4_3;
+                for (;;) {
+                    if (v0_10 == v0_1[i0_3]) {
+                        if (!mControls.mAutoDelete) {
+                            v3_0 = v0_0;
+                        } else {
+                            delete v0_10;
+                            v3_0 = mControls.mLength;
+                        }
+                        v3_10 = i0_3 + 1u;
+                        if (v3_10 < v3_0) {
+                            v4_1 = v3_10;
+                            v4_2 = v3_0;
+                            v4_3 = i0_3;
+                            for (;;) {
+                                mControls.mpArray[v4_3] = mControls.mpArray[v4_1];
+                                if (v4_2 != (v4_1 + 1u)) {
+                                    v4_3 = v4_1;
+                                    v4_1 = v4_1 + 1u;
+                                } else {
+                                    break;
+                                }
+                            }
+                        }
+                        mControls.mLength = v3_0 - 1u;
+                        break;
+                    } else {
+                        if ((i0_3 + 1u) < v0_0) {
+                            i0_3 = i0_3 + 1u;
+                        } else {
+                            break;
+                        }
+                    }
+                }
+            }
+            delete v0_10;
+        }
+        cControl* t0 = this->uGUIBase::createControl<cControl>(1, static_cast<const u32*>(nullptr), 1);
+        if ((mpCtrlCancel = t0) != nullptr) {
+            t0->messageEvent[5] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIPSStore::evCtrlCancel);
+            t0->mpMessageEventData[5] = nullptr;
+            t0->mAutoDispatch = true;
+            mpCtrlCancel->setFocus(true);
+            mpCtrlCancel->setUsePresetSE(true);
+        }
+        cControl* v9_11 = mpCtrlDecide;
+        if (v9_11 != nullptr) {
+            u32 v9_0 = mControls.mLength;
+            if (v9_0 != 0) {
+                MtObject* * v9_1 = mControls.mpArray;
+                unsigned int i9_3 = 0;
+                u32 v12_0;
+                unsigned int v12_10;
+                unsigned int v13_1;
+                u32 v13_2;
+                unsigned int v13_3;
+                for (;;) {
+                    if (v9_11 == v9_1[i9_3]) {
+                        if (!mControls.mAutoDelete) {
+                            v12_0 = v9_0;
+                        } else {
+                            delete v9_11;
+                            v12_0 = mControls.mLength;
+                        }
+                        v12_10 = i9_3 + 1u;
+                        if (v12_10 < v12_0) {
+                            v13_1 = v12_10;
+                            v13_2 = v12_0;
+                            v13_3 = i9_3;
+                            for (;;) {
+                                mControls.mpArray[v13_3] = mControls.mpArray[v13_1];
+                                if (v13_2 != (v13_1 + 1u)) {
+                                    v13_3 = v13_1;
+                                    v13_1 = v13_1 + 1u;
+                                } else {
+                                    break;
+                                }
+                            }
+                        }
+                        mControls.mLength = v12_0 - 1u;
+                        break;
+                    } else {
+                        if ((i9_3 + 1u) < v9_0) {
+                            i9_3 = i9_3 + 1u;
+                        } else {
+                            break;
+                        }
+                    }
+                }
+            }
+            delete v9_11;
+        }
+        cControl* t1 = this->uGUIBase::createControl<cControl>(1, static_cast<const u32*>(nullptr), 1);
+        if ((mpCtrlDecide = t1) != nullptr) {
+            t1->messageEvent[4] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIPSStore::evCtrlDecide);
+            t1->mpMessageEventData[4] = nullptr;
+            t1->mAutoDispatch = true;
+            mpCtrlDecide->setFocus(true);
+        }
+        mIsSetup = true;
+        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIPSStore::updateWait);
+    }
 }
 
 void uGUIPSStore::kill() {
@@ -101,7 +221,6 @@ void uGUIPSStore::kill() {
 }
 
 void uGUIPSStore::moveInput() {
-    // Approximate from the ELF
     mClose.execute();
     if (!mIsSetup) {
         return;
@@ -229,7 +348,6 @@ __attribute__((weak)) void uGUIPSStore::setupStationWindow() {
 }
 
 void uGUIPSStore::setupHistoryCommon() {
-    // Approximate from the ELF
     cGUIInstance* t0 = getInstance(56u, false);
     if (t0 != nullptr) {
         cGUIObject* t1 = getObjectFromId(t0, 2u);
@@ -369,7 +487,6 @@ __attribute__((weak)) void uGUIPSStore::setupStationScrollInfo() {
 }
 
 void uGUIPSStore::updateStationItemDisp(uGUIBase::cScrollListItemBase* pDispItem, uGUIBase::cScrollListInfoBase* pListItem, u32 Index) {
-    // Approximate from the ELF
     if (pListItem == nullptr) {
         return;
     }
@@ -390,34 +507,16 @@ void uGUIPSStore::updateStationItemDisp(uGUIBase::cScrollListItemBase* pDispItem
             setMsgAnalyzerWork(0u, static_cast<s32>(pinfo->mStack));
             cGUIObjMessage* t0 = pdisp->mpObjStack;
             setObjectMessage(static_cast<cGUIObject*>(t0), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 6u), 0u, false);
-            if (pdisp->mpInstButton != nullptr) {
-                cGUIObject* t1 = getObjectFromId(static_cast<cGUIInstance*>(pdisp->mpInstButton), 24u);
-                if (t1 != nullptr) {
-                    setObjectMessage(t1, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 7u), 0u, false);
-                }
-                pinfo->mpInstButton = pdisp->mpInstButton;
-                pdisp->mItemIndex = static_cast<s32>(Index);
-                pinfo->mItemBaseIndex = pdisp->mItemIndex;
-            } else {
-                pinfo->mpInstButton = pdisp->mpInstButton;
-                pdisp->mItemIndex = static_cast<s32>(Index);
-                pinfo->mItemBaseIndex = pdisp->mItemIndex;
-            }
-        } else {
-            if (pdisp->mpInstButton != nullptr) {
-                cGUIObject* t1 = getObjectFromId(static_cast<cGUIInstance*>(pdisp->mpInstButton), 24u);
-                if (t1 != nullptr) {
-                    setObjectMessage(t1, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 7u), 0u, false);
-                }
-                pinfo->mpInstButton = pdisp->mpInstButton;
-                pdisp->mItemIndex = static_cast<s32>(Index);
-                pinfo->mItemBaseIndex = pdisp->mItemIndex;
-            } else {
-                pinfo->mpInstButton = pdisp->mpInstButton;
-                pdisp->mItemIndex = static_cast<s32>(Index);
-                pinfo->mItemBaseIndex = pdisp->mItemIndex;
+        }
+        if (pdisp->mpInstButton != nullptr) {
+            cGUIObject* t1 = getObjectFromId(static_cast<cGUIInstance*>(pdisp->mpInstButton), 24u);
+            if (t1 != nullptr) {
+                setObjectMessage(t1, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 7u), 0u, false);
             }
         }
+        pinfo->mpInstButton = pdisp->mpInstButton;
+        pdisp->mItemIndex = static_cast<s32>(Index);
+        pinfo->mItemBaseIndex = pdisp->mItemIndex;
     } else {
         if (pdisp->mpObjStack != nullptr) {
             cStationListInfo* pinfo = static_cast<cStationListInfo*>(pListItem);
@@ -429,35 +528,21 @@ void uGUIPSStore::updateStationItemDisp(uGUIBase::cScrollListItemBase* pDispItem
                 if (t1 != nullptr) {
                     setObjectMessage(t1, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 7u), 0u, false);
                 }
-                pinfo->mpInstButton = pdisp->mpInstButton;
-                pdisp->mItemIndex = static_cast<s32>(Index);
-                pinfo->mItemBaseIndex = pdisp->mItemIndex;
-            } else {
-                pinfo->mpInstButton = pdisp->mpInstButton;
-                pdisp->mItemIndex = static_cast<s32>(Index);
-                pinfo->mItemBaseIndex = pdisp->mItemIndex;
             }
+            pinfo->mpInstButton = pdisp->mpInstButton;
+            pdisp->mItemIndex = static_cast<s32>(Index);
+            pinfo->mItemBaseIndex = pdisp->mItemIndex;
         } else {
             if (pdisp->mpInstButton != nullptr) {
                 cGUIObject* t1 = getObjectFromId(static_cast<cGUIInstance*>(pdisp->mpInstButton), 24u);
                 if (t1 != nullptr) {
                     setObjectMessage(t1, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 7u), 0u, false);
-                    cStationListInfo* pinfo = static_cast<cStationListInfo*>(pListItem);
-                    pinfo->mpInstButton = pdisp->mpInstButton;
-                    pdisp->mItemIndex = static_cast<s32>(Index);
-                    pinfo->mItemBaseIndex = pdisp->mItemIndex;
-                } else {
-                    cStationListInfo* pinfo = static_cast<cStationListInfo*>(pListItem);
-                    pinfo->mpInstButton = pdisp->mpInstButton;
-                    pdisp->mItemIndex = static_cast<s32>(Index);
-                    pinfo->mItemBaseIndex = pdisp->mItemIndex;
                 }
-            } else {
-                cStationListInfo* pinfo = static_cast<cStationListInfo*>(pListItem);
-                pinfo->mpInstButton = pdisp->mpInstButton;
-                pdisp->mItemIndex = static_cast<s32>(Index);
-                pinfo->mItemBaseIndex = pdisp->mItemIndex;
             }
+            cStationListInfo* pinfo = static_cast<cStationListInfo*>(pListItem);
+            pinfo->mpInstButton = pdisp->mpInstButton;
+            pdisp->mItemIndex = static_cast<s32>(Index);
+            pinfo->mItemBaseIndex = pdisp->mItemIndex;
         }
     }
 }
@@ -485,9 +570,28 @@ __attribute__((weak)) void uGUIPSStore::setupHistoryScrollInfo() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIPSStore::updateHistoryItemDisp(uGUIBase::cScrollListItemBase* pDispItem, uGUIBase::cScrollListInfoBase* pListItem, u32 Index) {
-    DDON_STUB("uGUIPSStore::updateHistoryItemDisp")
-    /* stub */
+void uGUIPSStore::updateHistoryItemDisp(uGUIBase::cScrollListItemBase* pDispItem, uGUIBase::cScrollListInfoBase* pListItem, u32 Index) {
+    cHistoryListItem* pdisp = static_cast<cHistoryListItem*>(pDispItem);
+    cHistoryListInfo* pinfo = static_cast<cHistoryListInfo*>(pListItem);
+    if (pinfo == nullptr || pdisp == nullptr) {
+        return;
+    }
+    pdisp->mpInstBase->setVisible(true);
+    pdisp->mpInstBase->setExecute(true);
+    pdisp->mpInstBase->setPositionY(mHistoryListBaseY + Index * mHistoryListOffsetY);
+    if (pinfo->mpItem == nullptr) {
+        return;
+    }
+    if (pdisp->mpObjDate != nullptr) {
+        cGUIUtility::makeDateString(pinfo->mDate, pinfo->mTmpDate);
+        setObjectMessage(pdisp->mpObjDate, pinfo->mTmpDate.ptr(), 0, false);
+    }
+    if (pdisp->mpObjItemName != nullptr) {
+        setObjectMessage(pdisp->mpObjItemName, pinfo->mTmpItemName.ptr(), 0, false);
+    }
+    if (pdisp->mpObjCharacterName != nullptr) {
+        setObjectMessage(pdisp->mpObjCharacterName, pinfo->mTmpCharaName.ptr(), 0, false);
+    }
 }
 
 void uGUIPSStore::updateHistoryItemHide(uGUIBase::cScrollListItemBase* pDispItem) {
@@ -501,13 +605,44 @@ void uGUIPSStore::updateHistoryItemHide(uGUIBase::cScrollListItemBase* pDispItem
     pDispItem->mpInstBase->setExecute(false);
 }
 
-__attribute__((weak)) void uGUIPSStore::setupItemUseDialog() {
-    DDON_STUB("uGUIPSStore::setupItemUseDialog")
-    /* stub */
+void uGUIPSStore::setupItemUseDialog() {
+    s32 v0_0;
+    if (mStationScrlList.mpVCtrl == nullptr) {
+        v0_0 = 0;
+    } else {
+        v0_0 = mStationScrlList.mpVCtrl->getCurrentPos();
+    }
+    if (static_cast<unsigned int>(v0_0) < mStationScrlList.mInfoArray.mLength) {
+        MtObject* v1_7 = mStationScrlList.mInfoArray.getBuffer()[v0_0];
+        if (v1_7 != nullptr) {
+            if (mpGUIDialog != nullptr) {
+                mpGUIDialog->kill();
+                mpGUIDialog = nullptr;
+            }
+            uGUISystemMsg* t0 = new (16u) uGUISystemMsg(0u, 0u, false);
+            if ((mpGUIDialog = t0) != nullptr) {
+                t0->mMode = 2;
+                t0->mMsgAnalyzeAutoClear = false;
+                cStationListInfo* pInfo = static_cast<cStationListInfo*>(v1_7);
+                t0->setMsgAnalyzerWork(0u, pInfo->mpItemName);
+                uGUISystemMsg* t1 = mpGUIDialog;
+                t1->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 17u), -1);
+                uGUISystemMsg* t2 = mpGUIDialog;
+                t2->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 13u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                uGUISystemMsg* t3 = mpGUIDialog;
+                t3->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 14u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                mpGUIDialog->setDefaultChoicePos(1, -1);
+                mpGUIDialog->setCancelChoicePos(1, -1);
+                mpGUIDialog->mPointerPosPrio = 8;
+                sUnit* t4 = sUnit::getInstance();
+                t4->addBottom(static_cast<MOVE_LINE>(t4->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUIDialog), getUnitGroup());
+                mpGUIDialog->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+            }
+        }
+    }
 }
 
 void uGUIPSStore::psstoreEventShiftStation() {
-    // Approximate from the ELF
     if (mStationItemNum != 0) {
         s32 posIndex = mCategoryCtrlMgr.getCurrentPos(0u);
         if (static_cast<unsigned int>(posIndex) <= 1) {
@@ -528,7 +663,6 @@ void uGUIPSStore::psstoreEventShiftStation() {
 }
 
 void uGUIPSStore::psstoreEventShiftHistory() {
-    // Approximate from the ELF
     if (mHistoryItemNum != 0) {
         s32 posIndex = mCategoryCtrlMgr.getCurrentPos(0u);
         if (static_cast<unsigned int>(posIndex) <= 1) {
@@ -590,9 +724,9 @@ void uGUIPSStore::checkRequestList() {
 }
 
 void uGUIPSStore::initStationCallback() {
-    DLCLineupBoughtVec* pStationItems = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getDLCLineupBoughts();
+    MtTypedArray<CDataDLCLineupBought>* pStationItems = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getDLCLineupBoughts();
     if (pStationItems != nullptr) {
-        static_cast<sGUIExt*>(sGUI::getInstance())->mIsNoUseDLC = pStationItems->mLength != 0;
+        static_cast<sGUIExt*>(sGUI::getInstance())->mIsNoUseDLC = pStationItems->::MtArray::mLength != 0;
         mIsGetStationItems = true;
         cGUIInstAnimation* t0 = mpStationScrollBar;
         cGUIInstance* t1 = getInstance(27u, false);
@@ -625,7 +759,7 @@ void uGUIPSStore::initStationCallback() {
 }
 
 void uGUIPSStore::initHisotryCallback() {
-    DLCLineupHistoryVec* pHisotryItems = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getDLCLineupHistorys();
+    MtTypedArray<CDataDLCLineupHistory>* pHisotryItems = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getDLCLineupHistorys();
     if (pHisotryItems != nullptr) {
         mIsGetHistoryItems = true;
         cGUIInstAnimation* t0 = mpHistoryScrollBar;
@@ -659,7 +793,6 @@ void uGUIPSStore::initHisotryCallback() {
 }
 
 void uGUIPSStore::initRequestCallback() {
-    // Approximate from the ELF
     cGUIInstAnimation* t0 = mpStationScrollBar;
     cGUIInstance* t1 = getInstance(27u, false);
     cGUIObject* t2 = getObjectFromId(25u, 3u);
@@ -722,10 +855,6 @@ bool uGUIPSStore::requestServerUseItem() {
     return true;
 }
 
-inline uGUIPSStore::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIPSStore::MyDTI uGUIPSStore::DTI("uGUIPSStore", &::uGUIBase::DTI, 18304ul, 0u, 0u);
-
 MtObject* uGUIPSStore::MyDTI::newInstance() const {
     return new (16u) uGUIPSStore;
 }
@@ -733,10 +862,6 @@ MtObject* uGUIPSStore::MyDTI::newInstance() const {
 const MtDTI& uGUIPSStore::cStationListItem::getDTI() const {
     return uGUIPSStore::cStationListItem::DTI;
 }
-
-inline uGUIPSStore::cStationListItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIPSStore::cStationListItem::MyDTI uGUIPSStore::cStationListItem::DTI("uGUIPSStore::cStationListItem", &::uGUIBase::cScrollListItemBase::DTI, 136ul, 0u, 0u);
 
 MtObject* uGUIPSStore::cStationListItem::MyDTI::newInstance() const {
     return new (16u) uGUIPSStore::cStationListItem;
@@ -746,10 +871,6 @@ const MtDTI& uGUIPSStore::cHistoryListItem::getDTI() const {
     return uGUIPSStore::cHistoryListItem::DTI;
 }
 
-inline uGUIPSStore::cHistoryListItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIPSStore::cHistoryListItem::MyDTI uGUIPSStore::cHistoryListItem::DTI("uGUIPSStore::cHistoryListItem", &::uGUIBase::cScrollListItemBase::DTI, 120ul, 0u, 0u);
-
 MtObject* uGUIPSStore::cHistoryListItem::MyDTI::newInstance() const {
     return new (16u) uGUIPSStore::cHistoryListItem;
 }
@@ -757,10 +878,6 @@ MtObject* uGUIPSStore::cHistoryListItem::MyDTI::newInstance() const {
 const MtDTI& uGUIPSStore::cStationListInfo::getDTI() const {
     return uGUIPSStore::cStationListInfo::DTI;
 }
-
-inline uGUIPSStore::cStationListInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIPSStore::cStationListInfo::MyDTI uGUIPSStore::cStationListInfo::DTI("uGUIPSStore::cStationListInfo", &::uGUIBase::cScrollListInfoBase::DTI, 80ul, 0u, 0u);
 
 MtObject* uGUIPSStore::cStationListInfo::MyDTI::newInstance() const {
     return new (16u) uGUIPSStore::cStationListInfo;
@@ -770,12 +887,27 @@ const MtDTI& uGUIPSStore::cHistoryListInfo::getDTI() const {
     return uGUIPSStore::cHistoryListInfo::DTI;
 }
 
+MtObject* uGUIPSStore::cHistoryListInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIPSStore::cHistoryListInfo;
+}
+
+inline uGUIPSStore::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIPSStore::MyDTI uGUIPSStore::DTI("uGUIPSStore", &::uGUIBase::DTI, 18304ul, 0u, 0u);
+
+inline uGUIPSStore::cStationListItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIPSStore::cStationListItem::MyDTI uGUIPSStore::cStationListItem::DTI("uGUIPSStore::cStationListItem", &::uGUIBase::cScrollListItemBase::DTI, 136ul, 0u, 0u);
+
+inline uGUIPSStore::cStationListInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIPSStore::cStationListInfo::MyDTI uGUIPSStore::cStationListInfo::DTI("uGUIPSStore::cStationListInfo", &::uGUIBase::cScrollListInfoBase::DTI, 80ul, 0u, 0u);
+
+inline uGUIPSStore::cHistoryListItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIPSStore::cHistoryListItem::MyDTI uGUIPSStore::cHistoryListItem::DTI("uGUIPSStore::cHistoryListItem", &::uGUIBase::cScrollListItemBase::DTI, 120ul, 0u, 0u);
+
 inline uGUIPSStore::cHistoryListInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uGUIPSStore::cHistoryListInfo::MyDTI uGUIPSStore::cHistoryListInfo::DTI("uGUIPSStore::cHistoryListInfo", &::uGUIBase::cScrollListInfoBase::DTI, 88ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uGUIPSStore::cHistoryListInfo::MyDTI::newInstance() const {
-    DDON_STUB("uGUIPSStore::cHistoryListInfo::MyDTI::newInstance")
-    return nullptr;
-}
 

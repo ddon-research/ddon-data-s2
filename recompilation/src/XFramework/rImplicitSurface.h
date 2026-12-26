@@ -114,6 +114,22 @@ inline rImplicitSurface::rImplicitSurface() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline nDraw::IndexBuffer* rImplicitSurface::getIB() const {
+    return mpIB;
+}
+
+inline const rImplicitSurface::PRIMITIVE_INFO* rImplicitSurface::getPrimitiveInfo() const {
+    return mpPrimitiveInfo;
+}
+
+inline u32 rImplicitSurface::getPrimitiveInfoNum() const {
+    return mPrimitiveInfoNum;
+}
+
+inline nDraw::VertexBuffer* rImplicitSurface::getVB() const {
+    return mpVB;
+}
+
 inline void* rImplicitSurface::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rImplicitSurface::DTI)->memAlloc(sz, align, ::rImplicitSurface::DTI.::MtDTI::mID);
 }

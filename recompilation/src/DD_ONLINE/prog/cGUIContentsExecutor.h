@@ -14,6 +14,8 @@ class MtDTI;
 class MtObject;
 class MtPropertyList;
 class cArcLoaderBase;
+class cTalkStateEndQuest;
+class cTalkStateGrandMission;
 namespace nNet { struct stEntryBoardItemInfo; }
 class uGUIContentsBoard;
 class uGUIEntryBoardInfo;
@@ -38,6 +40,8 @@ using u32 = unsigned int;
 
 class cGUIContentsExecutor : public cUIObject
 {
+    friend class cTalkStateEndQuest;
+    friend class cTalkStateGrandMission;
 public:
     enum PR
     {
@@ -170,6 +174,10 @@ inline void* cGUIContentsExecutor::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline bool cGUIContentsExecutor::isEntry() {
+    return this->mIsEntry;
+}
+
 inline void cGUIContentsExecutor::setNpcId(u32 npc) {
     this->mNpcId = npc;
 }
@@ -181,6 +189,45 @@ inline void cGUIContentsExecutor::offStatus(u32 Status) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "sArchiveManager.h"
+#include "../../XFramework/sGUI.h"
+#include "sGUIExt.h"
+
+inline cGUIContentsExecutor::cGUIContentsExecutor() {
+    init(false);
+}
+
+inline cGUIContentsExecutor::PR cGUIContentsExecutor::getProc() {
+    return mProc;
+}
+
+inline void cGUIContentsExecutor::init(bool isLeader) {
+    mArc = sArchiveManager::INVALID_TICKET;
+    mIsEnd = true;
+    mIsInit = true;
+    mIsEntry = false;
+    static_cast<sGUIExt*>(sGUI::getInstance())->setEntryDepart(false);
+    mIsLeader = isLeader;
+    mIsMemberInfoSetup = false;
+    mProc = PR_NONE;
+    mOldProc = PR_NONE;
+    mMemberInfoProc = MEMBER_INFO_INIT;
+    mpUnitTopSel = nullptr;
+    mpUnitPopEventTop = nullptr;
+    mpUnitEntryBoardInfo = nullptr;
+    mpUnitMissionResult = nullptr;
+    mpUnitContentsBoard = nullptr;
+    mpUnitMissionInfo = nullptr;
+    mpUnitNewspaper = nullptr;
+    mpUnitPopFilter = nullptr;
+    mStatus = STATUS_NONE;
+    mNpcId = 0u;
+    mOpenFlag = FLG_NONE;
+    mDetailIndex = -1;
+    mPawnNum = 0u;
+    mIsSolo = false;
+    nNet::resetEntryBoardInfo(mBoardInfo);
+}
 
 inline MtAllocator* cGUIContentsExecutor::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cGUIContentsExecutor::DTI);

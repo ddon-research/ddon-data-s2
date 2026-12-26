@@ -23,8 +23,10 @@ class MtPropertyList;
 class MtSphere;
 class MtUI;
 class MtVector3;
+class cDraw;
 class cUnit;
 class rOccluder;
+class uOccluderMover;
 
 // Declarations
 class sOccluder;
@@ -40,6 +42,8 @@ using u32 = unsigned int;
 
 class sOccluder : public cSystem
 {
+    friend class cDraw;
+    friend class uOccluderMover;
 public:
     class MyDTI;
     struct OcclusionInfo;
@@ -163,6 +167,91 @@ inline void* sOccluder::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+#include <math.h>
+inline bool sOccluder::cullingAABB(const MtVector3& c, const MtVector3& w, const MtPlane* p_plane) {
+    // unproven
+    for (u32 j = 0; j < 5; j++) {
+        MtVector3 n = p_plane[j].normal;
+        f32 r = fabsf(w.x * n.x) + fabsf(w.y * n.y) + fabsf(w.z * n.z);
+        if (c.innerProduct(n) + r > p_plane[j].dist) {
+            return false;
+        }
+    }
+    return true;
+}
+
+inline bool sOccluder::cullingOBB(const MtVector3& c, const MtVector3& x, const MtVector3& y, const MtVector3& z, const MtPlane* p_plane) {
+    // unproven
+    for (u32 j = 0; j < 5; j++) {
+        MtVector3 n = p_plane[j].normal;
+        f32 r = fabsf(x.innerProduct(n)) + fabsf(y.innerProduct(n)) + fabsf(z.innerProduct(n));
+        if (c.innerProduct(n) + r > p_plane[j].dist) {
+            return false;
+        }
+    }
+    return true;
+}
+
+inline sOccluder* sOccluder::getInstance() {
+    // unproven
+    return mpInstance;
+}
+
+inline bool sOccluder::isInvisible(const MtSphere& sphere, u32 id) {
+    OcclusionInfo info = mInfo[id];
+    for (u32 i = info.begin; i < info.end; i += 5) {
+        const MtPlane* p_plane = &mPlane[i];
+        bool is_culling = true;
+        for (u32 j = 0; j < 5; j++) {
+            if (sphere.r + (sphere.pos.x * p_plane[j].normal.x + sphere.pos.y * p_plane[j].normal.y + sphere.pos.z * p_plane[j].normal.z) > p_plane[j].dist) {
+                is_culling = false;
+                break;
+            }
+        }
+        if (is_culling) {
+            return true;
+        }
+    }
+    return false;
+}
+
+inline bool sOccluder::isInvisible(const MtOBB& obb, u32 id) {
+    OcclusionInfo info = mInfo[id];
+    MtVector3 x = obb.coord.m[0];
+    MtVector3 y = obb.coord.m[1];
+    MtVector3 z = obb.coord.m[2];
+    MtVector3 c = obb.coord.m[3];
+    x *= obb.extent.x;
+    y *= obb.extent.y;
+    z *= obb.extent.z;
+    for (u32 i = info.begin; i < info.end; i += 5) {
+        if (cullingOBB(c, x, y, z, &mPlane[i])) {
+            return true;
+        }
+    }
+    return false;
+}
+
+inline bool sOccluder::isInvisible(const MtAABB& aabb, u32 id) {
+    OcclusionInfo info = mInfo[id];
+    MtVector3 c = (aabb.maxpos + aabb.minpos) * 0.5f;
+    MtVector3 w = aabb.maxpos - c;
+    for (u32 i = info.begin; i < info.end; i += 5) {
+        if (cullingAABB(c, w, &mPlane[i])) {
+            return true;
+        }
+    }
+    return false;
+}
+
+inline bool sOccluder::isUseOccluder() const {
+    return mUseOccluder;
+}
+
+inline void* sOccluder::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::sOccluder::DTI)->memAlloc(sz, align, ::sOccluder::DTI.::MtDTI::mID);
+}
 
 inline void sOccluder::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sOccluder::DTI)->memFree(p_addr);

@@ -143,6 +143,9 @@ inline cShlParamJob06CS12::cShlParamJob06CS12() {
     this->attackEffectElementNo = -1;
 }
 
+inline cShlParamJob06CS12::~cShlParamJob06CS12() {
+}
+
 inline void* uShlJob06CS12::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -150,6 +153,18 @@ inline void* uShlJob06CS12::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline const cShlParamJob06CS12* uShlJob06CS12::getShlParam() const {
+    return static_cast<const cShlParamJob06CS12*>(getShlParamBase());
+}
+
+inline void* uShlJob06CS12::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uShlJob06CS12::DTI)->memAlloc(sz, align, ::uShlJob06CS12::DTI.::MtDTI::getID());
+}
+
+inline uShlJob06CS12::uShlJob06CS12() : mIsAttacked(false), mIsEnded(false), mEffectTimer(0.0f), mShotEfcHnd(nullptr), mAttackEfcHnd(nullptr), mEndEfcHnd(nullptr), mScrEfcHnd(nullptr) {
+    mGroundPos = MtVector3::Zero;
+}
 
 inline void* cShlParamJob06CS12::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cShlParamJob06CS12::DTI)->memAlloc(sz, align, ::cShlParamJob06CS12::DTI.::MtDTI::getID());

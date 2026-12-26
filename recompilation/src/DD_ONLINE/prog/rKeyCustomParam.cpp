@@ -60,13 +60,11 @@ template cKeyCustomParam* rTbl2<cKeyCustomParam>::getData(unsigned int);
 
 template bool rTbl2<cKeyCustomParam>::load(MtStream&);
 
-// Approximate from the ELF
 template bool rTbl2<cKeyCustomParam>::loadCore(MtDataReader&);
 
 template const cKeyCustomParam* rTbl2<cKeyCustomParam>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cKeyCustomParam>::getDataNum() const;
 
-// Approximate from the ELF
 template rTbl2<cKeyCustomParam>::~rTbl2();
 

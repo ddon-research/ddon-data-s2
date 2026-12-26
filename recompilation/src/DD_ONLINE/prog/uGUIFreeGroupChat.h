@@ -25,6 +25,7 @@ class cGUIInstNull;
 class cGUIObjMessage;
 class cGUIObjPolygon;
 class cGUIObjTexture;
+class cMenuGroupChatMemberList;
 class rGUI;
 class uGUICommunityList;
 
@@ -41,6 +42,7 @@ using u32 = unsigned int;
 
 class uGUIFreeGroupChat : public uGUIsMenuBase
 {
+    friend class cMenuGroupChatMemberList;
 public:
     enum FG_DM
     {
@@ -264,6 +266,21 @@ inline void* uGUIFreeGroupChat::cPlInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline uGUIFreeGroupChat::cPlInfo::cPlInfo() {
+    this->mAttr = 0;
+    this->mpObj_msg_list_mouseover = nullptr;
+    this->mpObj_msg_list_m_party_icon = nullptr;
+    this->mpObj_msg_list_m_party = nullptr;
+    this->mpOBJ_msg_list_m_comment = nullptr;
+    this->mpOBJ_msg_list_m_union = nullptr;
+    this->mpOBJ_msg_list_m_location = nullptr;
+    this->mpOBJ_msg_list_m_loby = nullptr;
+    this->mpOBJ_msg_list_m_lv = nullptr;
+    this->mpOBJ_msg_list_m_name = nullptr;
+    this->mpINST_fix_job = nullptr;
+    this->mpINST_msg_list = nullptr;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
@@ -278,6 +295,10 @@ inline void* uGUIFreeGroupChat::operator new(size_t sz, u32 align) {
 
 inline void uGUIFreeGroupChat::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIFreeGroupChat::DTI)->memFree(p_addr);
+}
+
+inline void* uGUIFreeGroupChat::cPlInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIFreeGroupChat::cPlInfo::DTI)->memAlloc(sz, align, ::uGUIFreeGroupChat::cPlInfo::DTI.::MtDTI::getID());
 }
 
 inline void uGUIFreeGroupChat::cPlInfo::operator delete(void* p_addr) {

@@ -134,6 +134,12 @@ inline nCaplink::ContentInviteAvailableListGetReqCtx::ContentInviteAvailableList
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+__attribute__((used)) inline void nCaplink::ContentInviteAvailableListGetAns::init() {
+    nCaplink::ContextListener::init();
+    mContentInviteInfoTbl.setAutoDelete(true);
+    mContentInviteInfoTbl.deleteAll(true);
+}
+
 inline void nCaplink::ContentInviteAvailableListGetReqCtx::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCaplink::ContentInviteAvailableListGetReqCtx::DTI)->memFree(p_addr);
 }

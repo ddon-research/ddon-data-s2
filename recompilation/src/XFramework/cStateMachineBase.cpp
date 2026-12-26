@@ -2,38 +2,81 @@
 #include <new>
 #include <string.h>
 #include "cStateMachineBase.h"
+#include "../MT/MtAllocator.h"
 #include "../MT/MtCollection.h"
 #include "../MT/MtDTI.h"
 #include "../MT/MtMemoryAllocator.h"
 #include "../MT/MtObject.h"
-#include "cRemoteCall.h"
 #include "cRemoteProcedure.h"
 #include "sMain.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
 
-cStateMachineBase::cStateMachineBase() {
-    DDON_STUB("cStateMachineBase::cStateMachineBase")
-    /* stub */
+cStateMachineBase::cStateMachineBase() : mpContext(nullptr), mStateTime(0.0f) {
+    mStateStackNum = 0;
+    mIsStateInterrupt = false;
 }
 
-cStateMachineBase::~cStateMachineBase() {
-    DDON_STUB("cStateMachineBase::~cStateMachineBase")
-    /* stub */
-}
-
-__attribute__((weak)) void cStateMachineBase::registerStateFactory(cStateMachineBase::StateKey key, cStateMachineBase::StateBase* state) {
+void cStateMachineBase::registerStateFactory(cStateMachineBase::StateKey key, cStateMachineBase::StateBase* state) {
     mStateFactoryMap.add<StateKey>(&key, state);
 }
 
-__attribute__((weak)) void cStateMachineBase::updateParallel() {
-    DDON_STUB("cStateMachineBase::updateParallel")
-    /* stub */
+void cStateMachineBase::updateParallel() {
+    if (mStateTrash.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mStateTrash.mpArray));
+    }
+    mStateTrash.mpArray = nullptr;
+    mStateTrash.mLength = 0;
+    mStateTrash.mBufsiz = 0;
+    mStateTime = (sMain::mpInstance)->mDeltaTime + mStateTime;
+    if (mStateStackArray.mLength != 0) {
+        unsigned int i0_3 = 0;
+        const MtDTI* v1_0;
+        for (;;) {
+            MtObject* v1_9 = mStateStackArray.mpArray[i0_3];
+            const MtDTI& t0 = v1_9->getDTI();
+            MT_CTSTR v1_1 = cStateMachineBase::StateBase::DTI.mName;
+            v1_0 = &t0;
+            for (;;) {
+                if (v1_1 != v1_0->mName) {
+                    if (v1_0->mpParent != nullptr) {
+                        v1_0 = v1_0->mpParent;
+                    } else {
+                        break;
+                    }
+                } else {
+                    if (v1_9 != nullptr) {
+                        StateBase* pState = static_cast<StateBase*>(v1_9);
+                        if (!pState->mIsEnd) {
+                            sMain* t2 = sMain::mpInstance;
+                            u32 t3 = t2->mFrameTimer;
+                            if (t3 != pState->mFrameIndex) {
+                                f32 t4 = t2->mDeltaTime;
+                                f32 t5 = pState->mTime;
+                                pState->mTime = t4 + t5;
+                                pState->mFrameIndex = t3;
+                            }
+                            pState->move();
+                        }
+                    }
+                    break;
+                }
+            }
+            if ((i0_3 + 1u) < mStateStackArray.mLength) {
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
 }
 
-__attribute__((weak)) cStateMachineBase::StateBase* cStateMachineBase::changeState(cStateMachineBase::StateKey key, f32 easeTime) {
-    DDON_STUB("cStateMachineBase::changeState")
+cStateMachineBase::StateBase* cStateMachineBase::changeState(cStateMachineBase::StateKey key, f32 easeTime) {
+    StateBase* pState = makeStateFromKey(key);
+    if (pState != nullptr) {
+        return changeState(pState, easeTime);
+    }
     return nullptr;
 }
 
@@ -42,18 +85,67 @@ __attribute__((weak)) cStateMachineBase::StateBase* cStateMachineBase::changeSta
     return nullptr;
 }
 
-__attribute__((weak)) bool cStateMachineBase::processRemoteCallInStateMachine(cRemoteCall& message, bool isParallel) {
-    DDON_STUB("cStateMachineBase::processRemoteCallInStateMachine")
-    return {};
+bool cStateMachineBase::processRemoteCallInStateMachine(cRemoteCall& message, bool isParallel) {
+    mIsStateInterrupt = false;
+    bool b5_0;
+    if (mStateStackArray.mLength == 0) {
+        b5_0 = false;
+    } else {
+        unsigned int i0_3 = 0;
+        const MtDTI* v1_0;
+        for (;;) {
+            MtObject* v1_9 = mStateStackArray.mpArray[i0_3];
+            const MtDTI& t0 = v1_9->getDTI();
+            MT_CTSTR v1_1 = cStateMachineBase::StateBase::DTI.mName;
+            v1_0 = &t0;
+            for (;;) {
+                if (v1_1 == v1_0->mName) {
+                    if (v1_9 == nullptr) {
+                        break;
+                    } else {
+                        StateBase* pState = static_cast<StateBase*>(v1_9);
+                        if (pState->processRemoteCall(message, isParallel, 0)) {
+                            b5_0 = true;
+                            return b5_0;
+                        } else {
+                            if (mIsStateInterrupt) {
+                                goto loop_1379de0_end;
+                            } else {
+                                break;
+                            }
+                        }
+                    }
+                    break;
+                } else {
+                    if (v1_0->mpParent != nullptr) {
+                        v1_0 = v1_0->mpParent;
+                    } else {
+                        break;
+                    }
+                }
+            }
+            if ((i0_3 + 1u) < mStateStackArray.mLength) {
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+        loop_1379de0_end:;
+        b5_0 = false;
+    }
+    return b5_0;
 }
 
 void cStateMachineBase::initializeStateMachineBase(void* context) {
     mpContext = context;
 }
 
-__attribute__((weak)) void cStateMachineBase::clearStateFactory() {
-    DDON_STUB("cStateMachineBase::clearStateFactory")
-    /* stub */
+void cStateMachineBase::clearStateFactory() {
+    for (u32 i = 0; i < mStateFactoryMap.size(); i++) {
+        StateBase* pState = static_cast<StateBase*>(mStateFactoryMap.at(i)->cast(StateBase::DTI));
+        delete pState;
+    }
+    mStateFactoryMap.clear();
 }
 
 bool cStateMachineBase::StateBase::processRemoteCallBoth(cRemoteCall& call, s32 member_id) {
@@ -82,28 +174,27 @@ cStateMachineBase::StateBase::StateBase() {
 cStateMachineBase::StateBase::~StateBase() {
 }
 
-__attribute__((weak)) void cStateMachineBase::StateBase::move() {
+void cStateMachineBase::StateBase::move() {
 }
 
-__attribute__((weak)) void cStateMachineBase::StateBase::sync() {
+void cStateMachineBase::StateBase::sync() {
 }
 
 bool cStateMachineBase::StateBase::onEnter() {
     return false;
 }
 
-__attribute__((weak)) void cStateMachineBase::StateBase::onLeave() {
+void cStateMachineBase::StateBase::onLeave() {
 }
 
-__attribute__((weak)) void cStateMachineBase::StateBase::onSuspend() {
+void cStateMachineBase::StateBase::onSuspend() {
 }
 
-__attribute__((weak)) void cStateMachineBase::StateBase::onResume() {
+void cStateMachineBase::StateBase::onResume() {
 }
 
-__attribute__((weak)) cStateMachineBase::StateBase* cStateMachineBase::StateBase::change(cStateMachineBase::StateKey key, f32 easeTime) {
-    DDON_STUB("cStateMachineBase::StateBase::change")
-    return nullptr;
+cStateMachineBase::StateBase* cStateMachineBase::StateBase::change(cStateMachineBase::StateKey key, f32 easeTime) {
+    return mpStateMachine->changeState(key, easeTime);
 }
 
 s32 cStateMachineBase::StateBase::getId() const {
@@ -120,5 +211,19 @@ cStateMachineBase::StateBase::MyDTI cStateMachineBase::StateBase::DTI("cStateMac
 
 MtObject* cStateMachineBase::StateBase::MyDTI::newInstance() const {
     return new (16u) cStateMachineBase::StateBase;
+}
+
+inline cStateMachineBase::StateBase* cStateMachineBase::makeStateFromKey(cStateMachineBase::StateKey key) {
+    StateBase* pState = static_cast<StateBase*>(mStateFactoryMap.pop(&key)->cast(StateBase::DTI));
+    if (pState != nullptr) {
+        pState->setId(key);
+        return pState;
+    }
+    return nullptr;
+}
+
+inline void cStateMachineBase::StateBase::setId(s32 id) {
+    // unproven
+    mId = id;
 }
 

@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "cAITargetInfo.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -12,6 +13,9 @@
 #include "cGeneralPointPtr.h"
 #include "../../XFramework/cUnit.h"
 #include "cpAIPawnEmChecker.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/uCoord.h"
 #include "uDDOModel.h"
 #ifndef DDON_STUB
@@ -68,13 +72,16 @@ __attribute__((weak)) void cAITargetInfoArray::addInfoPoint(cGeneralPoint* pGp, 
 }
 
 cGeneralPoint* cAITargetInfoArray::getHitPoint(u32 idx) {
-    // Approximate from the ELF
     if (idx < mLength) {
-        if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 24)) + (static_cast<unsigned long>(idx) * 8)) + 0)) != 0) {
-            return reinterpret_cast<cGeneralPoint*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 24)) + (static_cast<unsigned long>(idx) * 8)) + 0)) + 16));
+        cAITargetInfo* p_info = static_cast<cAITargetInfo*>(mpArray[idx]);
+        if (p_info != nullptr) {
+            return p_info->mpTargetPoint.cGeneralPointPtr::operator cGeneralPoint *();
+        } else {
+            return nullptr;
         }
+    } else {
+        return nullptr;
     }
-    return nullptr;
 }
 
 bool cAITargetInfoArray::checkFuncDef(cAITargetInfo* pTarget, void* pParam) {
@@ -85,9 +92,17 @@ f32 cAITargetInfoArray::evaFuncDef(cAITargetInfo* pTarget, cAITargetInfoArray* p
     return pTarget->mEvaluation - (pArray->mSubEvaluation * deltaTime);
 }
 
-__attribute__((weak)) uDDOModel* cAITargetInfoArray::getHitUnitCore(u32 idx) {
-    DDON_STUB("cAITargetInfoArray::getHitUnitCore")
-    return nullptr;
+uDDOModel* cAITargetInfoArray::getHitUnitCore(u32 idx) {
+    if (idx < mLength) {
+        cAITargetInfo* p_info = static_cast<cAITargetInfo*>(mpArray[idx]);
+        if (p_info != nullptr) {
+            return p_info->mpTargetUnit;
+        } else {
+            return nullptr;
+        }
+    } else {
+        return nullptr;
+    }
 }
 
 bool cAITargetInfoArray::sortFunc(const cAITargetInfo* pA, const cAITargetInfo* pB, u32) {

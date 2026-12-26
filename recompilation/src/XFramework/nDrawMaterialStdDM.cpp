@@ -9,7 +9,7 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) void nDraw::MaterialStdDM::usage() {
+void nDraw::MaterialStdDM::usage() {
 }
 
 const MtDTI& nDraw::MaterialStdDM::getDTI() const {

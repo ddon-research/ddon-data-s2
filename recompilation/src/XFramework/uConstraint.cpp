@@ -73,9 +73,35 @@ __attribute__((weak)) MtMatrix uConstraint::getBaseWorldMatrix(uModel* pModel, u
     __builtin_unreachable();
 }
 
-__attribute__((weak)) bool uConstraint::setConstraint(uModel::Joint* pJnt) {
-    DDON_STUB("uConstraint::setConstraint")
-    return {};
+bool uConstraint::setConstraint(uModel::Joint* pJnt) {
+    removeConstraint();
+    if (pJnt == nullptr) {
+        return false;
+    }
+    uModel::Constraint* pCns = pJnt->getConstraint();
+    if (pCns != nullptr && pCns->isKindOf(cConstraint::DTI)) {
+        cConstraint* pcCns = static_cast<cConstraint*>(pCns);
+        uConstraint* puCns = pcCns->mpParent;
+        u32 Order = 0;
+        puCns->mOrder = Order++;
+        while (puCns->mpNextCns != nullptr) {
+            puCns = puCns->mpNextCns;
+            puCns->mOrder = Order++;
+            if (puCns == this) {
+                return false;
+            }
+        }
+        puCns->mpNextCns = this;
+        mpPrevCns = puCns;
+        mOrder = Order;
+        mpParentJnt = pJnt;
+        setPri(mPri);
+    } else {
+        pJnt->setConstraint(&mConstraint);
+        mpParentJnt = pJnt;
+        mOrder = 0;
+    }
+    return true;
 }
 
 bool uConstraint::setConstraint(uModel* pModel, s32 JntNo) {
@@ -164,9 +190,58 @@ bool uConstraint::removeConstraint(uModel* pModel, s32 JntNo) {
     }
 }
 
-__attribute__((weak)) void uConstraint::sortByPri() {
-    DDON_STUB("uConstraint::sortByPri")
-    /* stub */
+void uConstraint::sortByPri() {
+    const s32 ListMax = 32;
+    uConstraint* pCns;
+    uConstraint* pTmp;
+    uConstraint* CnsList[ListMax];
+    s32 Num = 1;
+    s32 i = 0;
+    s32 j;
+    uModel::Joint* pParentJnt = mpParentJnt;
+    if (pParentJnt == nullptr) {
+        return;
+    }
+    pCns = this;
+    while (pCns->mpPrevCns != nullptr) {
+        pCns = pCns->mpPrevCns;
+    }
+    CnsList[0] = pCns;
+    while ((pCns = pCns->mpNextCns) != nullptr) {
+        CnsList[Num] = pCns;
+        if (++Num >= ListMax) {
+            break;
+        }
+    }
+    if (Num < 2) {
+        return;
+    }
+    for (i = 0; i < Num; i++) {
+        pCns = CnsList[i];
+        pCns->mpNextCns = nullptr;
+        pCns->mpPrevCns = nullptr;
+        pCns->mOrder = -1;
+    }
+    for (i = 0; i < Num - 1; i++) {
+        for (j = i + 1; j < Num; j++) {
+            if (CnsList[i]->mPri > CnsList[j]->mPri) {
+                pTmp = CnsList[i];
+                CnsList[i] = CnsList[j];
+                CnsList[j] = pTmp;
+            }
+        }
+    }
+    CnsList[0]->mpNextCns = CnsList[1];
+    for (i = 0; i < Num; i++) {
+        if (i > 0) {
+            CnsList[i]->mpPrevCns = CnsList[i - 1];
+        }
+        if (!(i > Num - 2)) {
+            CnsList[i]->mpNextCns = CnsList[i + 1];
+        }
+        CnsList[i]->mOrder = i;
+    }
+    pParentJnt->setConstraint(&CnsList[0]->mConstraint);
 }
 
 void uConstraint::setPri(u32 Pri) {
@@ -192,13 +267,35 @@ void uConstraint::setup() {
     mDrawMode = 1;
 }
 
-__attribute__((weak)) void uConstraint::move() {
-    DDON_STUB("uConstraint::move")
-    /* stub */
+void uConstraint::move() {
+    if (mpModel != nullptr && !mpModel->isEnable()) {
+        remove();
+        mpModel = nullptr;
+    }
+    if (mIgnoreRate) {
+        mBlendWeight = mBlend;
+    } else {
+        f32 Rate;
+        if (mpModel != nullptr) {
+            Rate = mpModel->getDeltaTime();
+        } else {
+            Rate = sMain::getInstance()->getDeltaTime();
+        }
+        if (mBlendWeight < mBlend) {
+            mBlendWeight += mBlendSpeed * Rate;
+            if (mBlendWeight >= mBlend) {
+                mBlendWeight = mBlend;
+            }
+        } else if (mBlendWeight > mBlend) {
+            mBlendWeight -= mBlendSpeed * Rate;
+            if (mBlendWeight <= mBlend) {
+                mBlendWeight = mBlend;
+            }
+        }
+    }
 }
 
 void uConstraint::kill() {
-    // Approximate from the ELF
     if ((((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16)) >> 8) & 32u) == 0) {
         if ((mBeFlag - 1u) <= 1u) {
             *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16)) & 0xFFFFFFF8u) | 3u;
@@ -208,7 +305,6 @@ void uConstraint::kill() {
 }
 
 void uConstraint::setResource(cResource* pRes) {
-    // Approximate from the ELF
     if (pRes != nullptr) {
         const MtDTI& t0 = pRes->getDTI();
         MT_CTSTR v0_1 = rConstraint::DTI.mName;
@@ -244,44 +340,131 @@ void uConstraint::setModelUpdate(uModel* pModel) {
     update();
 }
 
-__attribute__((weak)) void uConstraint::setRotateVectorXY(MtMatrix& mtx, const MtVector3& DirX, const MtVector3& UpY, const MtVector4& Pos) {
-    DDON_STUB("uConstraint::setRotateVectorXY")
-    /* stub */
+void uConstraint::setRotateVectorXY(MtMatrix& mtx, const MtVector3& DirX, const MtVector3& UpY, const MtVector4& Pos) {
+    MtVector3 Tx;
+    MtVector3 Ty;
+    MtVector3 Tz;
+    Tz = DirX.outerProduct(UpY);
+    if (Tz.lengthSq() < 1.1920929e-07f) {
+        mtx.m[3] = Pos;
+        return;
+    }
+    Tz = Tz.normalize();
+    Tx = DirX.normalize();
+    Ty = Tz.outerProduct(Tx);
+    mtx.m[0] = MtVector4(Tx, 0.0f);
+    mtx.m[1] = MtVector4(Ty, 0.0f);
+    mtx.m[2] = MtVector4(Tz, 0.0f);
+    mtx.m[3] = Pos;
 }
 
-__attribute__((weak)) void uConstraint::setRotateVectorXZ(MtMatrix& mtx, const MtVector3& DirX, const MtVector3& UpZ, const MtVector4& Pos) {
-    DDON_STUB("uConstraint::setRotateVectorXZ")
-    /* stub */
+void uConstraint::setRotateVectorXZ(MtMatrix& mtx, const MtVector3& DirX, const MtVector3& UpZ, const MtVector4& Pos) {
+    MtVector3 Tx;
+    MtVector3 Ty;
+    MtVector3 Tz;
+    Ty = UpZ.outerProduct(DirX);
+    if (Ty.lengthSq() < 1.1920929e-07f) {
+        mtx.m[3] = Pos;
+        return;
+    }
+    Ty = Ty.normalize();
+    Tx = DirX.normalize();
+    Tz = Tx.outerProduct(Ty);
+    mtx.m[0] = MtVector4(Tx, 0.0f);
+    mtx.m[1] = MtVector4(Ty, 0.0f);
+    mtx.m[2] = MtVector4(Tz, 0.0f);
+    mtx.m[3] = Pos;
 }
 
-__attribute__((weak)) void uConstraint::setRotateVectorYX(MtMatrix& mtx, const MtVector3& DirY, const MtVector3& UpX, const MtVector4& Pos) {
-    DDON_STUB("uConstraint::setRotateVectorYX")
-    /* stub */
+void uConstraint::setRotateVectorYX(MtMatrix& mtx, const MtVector3& DirY, const MtVector3& UpX, const MtVector4& Pos) {
+    MtVector3 Tx;
+    MtVector3 Ty;
+    MtVector3 Tz;
+    Tz = UpX.outerProduct(DirY);
+    if (Tz.lengthSq() < 1.1920929e-07f) {
+        mtx.m[3] = Pos;
+        return;
+    }
+    Tz.setLength(1.0f);
+    Ty = DirY;
+    Ty.setLength(1.0f);
+    Tx = Ty.outerProduct(Tz);
+    mtx.m[0] = MtVector4(Tx, 0.0f);
+    mtx.m[1] = MtVector4(Ty, 0.0f);
+    mtx.m[2] = MtVector4(Tz, 0.0f);
+    mtx.m[3] = Pos;
 }
 
-__attribute__((weak)) void uConstraint::setRotateVectorYZ(MtMatrix& mtx, const MtVector3& DirY, const MtVector3& UpZ, const MtVector4& Pos) {
-    DDON_STUB("uConstraint::setRotateVectorYZ")
-    /* stub */
+void uConstraint::setRotateVectorYZ(MtMatrix& mtx, const MtVector3& DirY, const MtVector3& UpZ, const MtVector4& Pos) {
+    MtVector3 Tx;
+    MtVector3 Ty;
+    MtVector3 Tz;
+    Tx = DirY.outerProduct(UpZ);
+    if (Tx.lengthSq() < 1.1920929e-07f) {
+        mtx.m[3] = Pos;
+        return;
+    }
+    Tx.setLength(1.0f);
+    Ty = DirY;
+    Ty.setLength(1.0f);
+    Tz = Tx.outerProduct(Ty);
+    mtx.m[0] = MtVector4(Tx, 0.0f);
+    mtx.m[1] = MtVector4(Ty, 0.0f);
+    mtx.m[2] = MtVector4(Tz, 0.0f);
+    mtx.m[3] = Pos;
 }
 
-__attribute__((weak)) void uConstraint::setRotateVectorZX(MtMatrix& mtx, const MtVector3& DirZ, const MtVector3& UpX, const MtVector4& Pos) {
-    DDON_STUB("uConstraint::setRotateVectorZX")
-    /* stub */
+void uConstraint::setRotateVectorZX(MtMatrix& mtx, const MtVector3& DirZ, const MtVector3& UpX, const MtVector4& Pos) {
+    MtVector3 Tx;
+    MtVector3 Ty;
+    MtVector3 Tz;
+    Ty = DirZ.outerProduct(UpX);
+    if (Ty.lengthSq() < 1.1920929e-07f) {
+        mtx.m[3] = Pos;
+        return;
+    }
+    Ty = Ty.normalize();
+    Tz = DirZ.normalize();
+    Tx = Ty.outerProduct(Tz);
+    mtx.m[0] = MtVector4(Tx, 0.0f);
+    mtx.m[1] = MtVector4(Ty, 0.0f);
+    mtx.m[2] = MtVector4(Tz, 0.0f);
+    mtx.m[3] = Pos;
 }
 
-__attribute__((weak)) void uConstraint::setRotateVectorZY(MtMatrix& mtx, const MtVector3& DirZ, const MtVector3& UpY, const MtVector4& Pos) {
-    DDON_STUB("uConstraint::setRotateVectorZY")
-    /* stub */
+void uConstraint::setRotateVectorZY(MtMatrix& mtx, const MtVector3& DirZ, const MtVector3& UpY, const MtVector4& Pos) {
+    MtVector3 Tx;
+    MtVector3 Ty;
+    MtVector3 Tz;
+    Tx = UpY.outerProduct(DirZ);
+    if (Tx.lengthSq() < 1.1920929e-07f) {
+        mtx.m[3] = Pos;
+        return;
+    }
+    Tx.setLength(1.0f);
+    Tz = DirZ;
+    Tz.setLength(1.0f);
+    Ty = Tz.outerProduct(Tx);
+    mtx.m[0] = MtVector4(Tx, 0.0f);
+    mtx.m[1] = MtVector4(Ty, 0.0f);
+    mtx.m[2] = MtVector4(Tz, 0.0f);
+    mtx.m[3] = Pos;
 }
 
-__attribute__((weak)) void uConstraint::setRotateVector(MtMatrix& mtx, const u32 dir, const u32 up, const MtVector3& dirVec, const MtVector3& upVec, const MtVector4& Pos) {
-    DDON_STUB("uConstraint::setRotateVector")
-    /* stub */
+void uConstraint::setRotateVector(MtMatrix& mtx, const u32 dir, const u32 up, const MtVector3& dirVec, const MtVector3& upVec, const MtVector4& Pos) {
+    const bool nd = (dir & ADIR_NEGATIVE) != 0;
+    const bool nu = (up & ADIR_NEGATIVE) != 0;
+    typedef void (*SetRotVecFunc)(MtMatrix&, const MtVector3&, const MtVector3&, const MtVector4&);
+    static const SetRotVecFunc setRotVecFunc[9] = {
+        nullptr,           setRotateVectorXY, setRotateVectorXZ,
+        setRotateVectorYX, nullptr,           setRotateVectorYZ,
+        setRotateVectorZX, setRotateVectorZY, nullptr,
+    };
+    const u32 idx = ((up & ADIR_AXIS_MASK) - 1) + ((dir & ADIR_AXIS_MASK) - 1) * 3;
+    if (idx < 9 && setRotVecFunc[idx] != nullptr) {
+        setRotVecFunc[idx](mtx, nd ? -dirVec : dirVec, nu ? -upVec : upVec, Pos);
+    }
 }
-
-inline uConstraint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uConstraint::MyDTI uConstraint::DTI("uConstraint", &::cUnit::DTI, 152ul, 0u, 1u);
 
 MtObject* uConstraint::MyDTI::newInstance() const {
     return nullptr;
@@ -292,7 +475,6 @@ const MtDTI& uConstraint::cConstraint::getDTI() const {
 }
 
 void uConstraint::cConstraint::adjust(uModel::Joint* pjnt, uModel* pmod) {
-    // Approximate from the ELF
     for (uConstraint* v0_3 = mpParent;;) {
         if (v0_3 == nullptr) {
             break;
@@ -343,11 +525,15 @@ uModel::Constraint* uConstraint::cConstraint::getPrevConstraint() {
     }
 }
 
+MtObject* uConstraint::cConstraint::MyDTI::newInstance() const {
+    return new (MtMemoryAllocator::getAllocator(cConstraint::DTI)->memAlloc(sizeof(cConstraint), 16u, cConstraint::DTI.getID())) cConstraint;
+}
+
 inline uConstraint::cConstraint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uConstraint::cConstraint::MyDTI uConstraint::cConstraint::DTI("uConstraint::cConstraint", &::uModel::Constraint::DTI, 16ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uConstraint::cConstraint::MyDTI::newInstance() const {
-    return new (MtMemoryAllocator::getAllocator(cConstraint::DTI)->memAlloc(sizeof(cConstraint), 16u, cConstraint::DTI.getID())) cConstraint;
-}
+inline uConstraint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uConstraint::MyDTI uConstraint::DTI("uConstraint", &::cUnit::DTI, 152ul, 0u, 1u);
 

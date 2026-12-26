@@ -3,6 +3,7 @@
 #include <_pthread.h>
 #include <stdlib.h>
 #include <string.h>
+#include <system_error>
 #include <ymath.h>
 #include "cpShlShotCtrl.h"
 #include "../../MT/MtAllocator.h"
@@ -13,6 +14,7 @@
 #include "../../MT/MtObject.h"
 #include "../../MT/MtPropertyList.h"
 #include "../../MT/MtSynchronize.h"
+#include "aStage.h"
 #include "../../XFramework/cArea.h"
 #include "cContextInterface.h"
 #include "cContextPlayerInfo.h"
@@ -24,7 +26,10 @@
 #include "cpLockOn.h"
 #include "cpObjCollision.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nHumanMsg.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rShlParamList.h"
 #include "rShotReqInfo.h"
 #include "rShotReqInfo2.h"
@@ -54,14 +59,46 @@ void* cpShlShotCtrl::operator new(size_t sz, u32 align) {
     return cpShlShotCtrl::getAllocator()->memAlloc(sz, align, cpShlShotCtrl::DTI.getID());
 }
 
-__attribute__((noinline)) cpShlShotCtrl::~cpShlShotCtrl() {
-    DDON_STUB("cpShlShotCtrl::~cpShlShotCtrl")
-    /* stub */
+cpShlShotCtrl::~cpShlShotCtrl() {
+    mShlShotReqArray.deleteAll(true);
+    if (mprShlParamList != nullptr) {
+        mprShlParamList->release();
+        mprShlParamList = nullptr;
+    }
+    if (mpCommonShlParamList != nullptr) {
+        mpCommonShlParamList->release();
+        mpCommonShlParamList = nullptr;
+    }
+    if (mprShotReqInfo != nullptr) {
+        mprShotReqInfo->release();
+        mprShotReqInfo = nullptr;
+    }
+    if (mprShotReqInfo2 != nullptr) {
+        mprShotReqInfo2->release();
+        mprShotReqInfo2 = nullptr;
+    }
 }
 
-__attribute__((weak)) void cpShlShotCtrl::setup() {
-    DDON_STUB("cpShlShotCtrl::setup")
-    /* stub */
+void cpShlShotCtrl::setup() {
+    this->cpComponent::setup();
+    mpModel = static_cast<uDDOModel*>(mpOwner);
+    mpShlOwner = mpModel;
+    if (mpShlOwner == nullptr) {
+        return;
+    }
+    if (mpOwner->isKindOf(uDDOModel::DTI)) {
+        uDDOModel* pModel = static_cast<uDDOModel*>(mpOwner);
+        if (pModel != nullptr) {
+            pModel->after.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpShlShotCtrl::after, "");
+        }
+    }
+    if (mpShlOwner == nullptr) {
+        return;
+    }
+    if (!mpShlOwner->mIsShlBase) {
+        return;
+    }
+    mpShlOwner = static_cast<uShlBase*>(mpShlOwner)->getOwner();
 }
 
 __attribute__((weak)) void cpShlShotCtrl::move() {
@@ -80,12 +117,35 @@ void cpShlShotCtrl::updatePtr() {
     mpShlOwner = nullptr;
 }
 
-__attribute__((weak)) void cpShlShotCtrl::after() {
-    DDON_STUB("cpShlShotCtrl::after")
-    /* stub */
+void cpShlShotCtrl::after() {
+    mShotCnt = mFastShotCnt;
+    mFastShotCnt = 0;
+    bool isEventSkip = false;
+    aStage* t0 = static_cast<aStage*>(sArea::getInstance()->getArea(2));
+    if (t0 != nullptr && t0->mEventBusy) {
+        isEventSkip = true;
+    }
+    if (isEventSkip) {
+        return;
+    }
+    u32 shlReqNum = mShlShotReqArray.length();
+    for (u32 i = 0; i < shlReqNum; i++) {
+        cShlShotReqInfo* pInfo = mShlShotReqArray.at(i);
+        if (pInfo != nullptr) {
+            if (pInfo->mShotTimer <= 0.0f && mShotCnt < 8) {
+                shotShell(pInfo);
+                mShlShotReqArray.erase(i);
+                i--;
+                shlReqNum--;
+                mShotCnt++;
+            } else if (mpModel != nullptr) {
+                pInfo->mShotTimer -= mpModel->getDeltaTime();
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void cpShlShotCtrl::createProperty(MtPropertyList& s) {
+void cpShlShotCtrl::createProperty(MtPropertyList& s) {
 }
 
 __attribute__((weak)) uShlBase* cpShlShotCtrl::shotShell(cpShlShotCtrl::cShlShotReqInfo* pInfo) {
@@ -93,9 +153,94 @@ __attribute__((weak)) uShlBase* cpShlShotCtrl::shotShell(cpShlShotCtrl::cShlShot
     return nullptr;
 }
 
-__attribute__((weak)) void cpShlShotCtrl::requestShotShellFromResource(u32 index) {
-    DDON_STUB("cpShlShotCtrl::requestShotShellFromResource")
-    /* stub */
+void cpShlShotCtrl::requestShotShellFromResource(u32 index) {
+    bool isEventSkip = true;
+    if (isEventSkip) {
+        if (sArea::getInstance()->getArea(2) && static_cast<aStage*>(sArea::getInstance()->getArea(2))->isEventBusy()) {
+            return;
+        }
+    }
+    if (mprShotReqInfo2) {
+        bool isShot = requestShotShellFromResource2(index);
+        if (isShot) {
+            return;
+        }
+    }
+    if (mprShotReqInfo == nullptr) {
+        return;
+    }
+    if (mprShotReqInfo->getDataNum() <= index) {
+        return;
+    }
+    cShotReqInfo* pSri = mprShotReqInfo->getData(index);
+    if (pSri == nullptr) {
+        return;
+    }
+    cShlShotReqInfo info;
+    info.mShotGroup = pSri->mShotGroup;
+    info.mShotIndex = pSri->mShotIndex;
+    if (mpModel == nullptr) {
+        return;
+    }
+    uDDOModel* pMod = pSri->mSetTarget ? mpModel->getTarget() : mpModel;
+    if (pMod && pMod->isEnable()) {
+        MtMatrix mat;
+        MtVector3 vec;
+        vec.x = pSri->mOffsetDir.x * 0.0174532942f;
+        vec.y = pSri->mOffsetDir.y * 0.0174532942f;
+        vec.z = pSri->mOffsetDir.z * 0.0174532942f;
+        mat.setRotateZXY(vec);
+        MtQuaternion quat;
+        quat.setRotationMatrix(mat);
+        if (quat.w < 0.0f) {
+            quat *= -1.0f;
+        }
+        if (pSri->mJointNo != 255 && pMod->getJointFromNo(pSri->mJointNo)) {
+            if (pSri->mIsConst) {
+                info.mIsConst = pSri->mIsConst;
+                info.mConstUId = pMod->getUnitParam();
+                info.mConstJoint = pSri->mJointNo;
+                info.mPos = pSri->mOffsetPos;
+                info.mDirection = quat.getDirection().normalizeFast();
+            } else {
+                MtMatrix mat2 = pMod->getWorldMatrix(-1);
+                mat2.m[3] = MtVector4::Zero;
+                MtVector4 offset = pSri->mOffsetPos.transform(mat2);
+                info.mPos = pMod->getJointFromNo(pSri->mJointNo)->getWorldPos() + offset;
+                quat *= pMod->mQuat;
+                info.mDirection = quat.getDirection().normalizeFast();
+            }
+        } else {
+            MtMatrix mat2 = pMod->getWorldMatrix(-1);
+            mat2.m[3] = MtVector4::Zero;
+            MtVector4 offset = pSri->mOffsetPos.transform(mat2);
+            info.mPos = pMod->getWorldPos() + offset;
+            quat *= pMod->mQuat;
+            info.mDirection = quat.getDirection().normalizeFast();
+        }
+        info.mpTarget = mpModel->getTarget();
+        info.mTargetPos = mpModel->getTargetPos();
+        if (pSri->mIsLockOnTarget) {
+            cpLockOn::cLockOnTarget* pLockOn = sLockOnManager::getInstance()->getLockOnTarget(info.mpTarget);
+            if (pLockOn) {
+                info.mLockOnIndex = pLockOn->mObjectID;
+            }
+        }
+        info.addShotSts(SHL_NET_FILTER_DIR);
+    } else {
+        MtQuaternion quat;
+        info.mPos = mpModel->getTargetPos();
+        quat = mpModel->mQuat;
+        info.mDirection = quat.getDirection().normalizeFast();
+        info.mpTarget = mpModel->getTarget();
+        info.mTargetPos = mpModel->getTargetPos();
+        info.addShotSts(SHL_NET_FILTER_DIR);
+    }
+    if (mpModel->getObjCollisionPtr()) {
+        mpModel->getObjCollisionPtr()->makeSharedUID();
+        info.copySharedUID(mpModel->getObjCollisionPtr());
+    }
+    requestShotShell(info, false);
 }
 
 __attribute__((weak)) bool cpShlShotCtrl::requestShotShellFromResource2(u32 index) {
@@ -174,19 +319,12 @@ void cpShlShotCtrl::setShotReqInfo(rShotReqInfo* pParam) {
 }
 
 void cpShlShotCtrl::registShellRequestMsg(const nHuman::stShellRequestMsg& srcMsg) {
-    // Approximate from the ELF
-    bool* v0_0 = &mShlReqArray.elems[0].mIsSeted;
-    for (unsigned int i0_1 = 0; i0_1 <= 7u; v0_0 += 20, i0_1 = i0_1 + 1u) {
-        if (!(*v0_0)) {
-            mShlReqArray.elems[i0_1].mReqMsg.mShlOwnerUID = srcMsg.mShlOwnerUID;
-            mShlReqArray.elems[i0_1].mReqMsg.mTargetUID = srcMsg.mTargetUID;
-            mShlReqArray.elems[i0_1].mReqMsg.mShotSys = srcMsg.mShotSys;
-            mShlReqArray.elems[i0_1].mReqMsg.mShotGroup = srcMsg.mShotGroup;
-            mShlReqArray.elems[i0_1].mReqMsg.mShotIndex = srcMsg.mShotIndex;
-            mShlReqArray.elems[i0_1].mReqMsg.mLockOnIndex = srcMsg.mLockOnIndex;
-            *v0_0 = true;
-            return;
+    for (u32 i = 0; i < mShlReqArray.size(); i++) {
+        if (mShlReqArray[i].isSeted()) {
+            continue;
         }
+        mShlReqArray[i].setReqMsg(srcMsg);
+        break;
     }
 }
 
@@ -207,15 +345,10 @@ const MtDTI& cpShlShotCtrl::cShlShotReqInfo::getDTI() const {
     return cpShlShotCtrl::cShlShotReqInfo::DTI;
 }
 
-cpShlShotCtrl::cShlShotReqInfo::~cShlShotReqInfo() {
-    return;
-}
-
-__attribute__((weak)) void cpShlShotCtrl::cShlShotReqInfo::createProperty(MtPropertyList& s) {
+void cpShlShotCtrl::cShlShotReqInfo::createProperty(MtPropertyList& s) {
 }
 
 void cpShlShotCtrl::cShlShotReqInfo::copyParam(const cpShlShotCtrl::cShlShotReqInfo& info) {
-    // Approximate from the ELF
     mPos.x = info.mPos.x;
     mPos.y = info.mPos.y;
     mPos.z = info.mPos.z;
@@ -282,7 +415,6 @@ inline cpShlShotCtrl::cShlShotReqInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* 
 cpShlShotCtrl::cShlShotReqInfo::MyDTI cpShlShotCtrl::cShlShotReqInfo::DTI("cpShlShotCtrl::cShlShotReqInfo", &::MtObject::DTI, 208ul, 0u, 0u);
 
 MtObject* cpShlShotCtrl::cShlShotReqInfo::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cpShlShotCtrl::cShlShotReqInfo;
 }
 

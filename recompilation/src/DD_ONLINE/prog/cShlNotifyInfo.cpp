@@ -1,10 +1,14 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cShlNotifyInfo.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
 #include "../../MT/MtObject.h"
 #include "cpObjCollision.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rAttackParam.h"
 #include "uDDOModel.h"
 #include "uShlBase.h"
@@ -17,7 +21,6 @@ const MtDTI& cShlNotifyInfo::getDTI() const {
 }
 
 cShlNotifyInfo::cShlNotifyInfo() {
-    // Approximate from the ELF
     mpDfdGeom = nullptr;
     mpAtkGeom = nullptr;
     mpDfdModel = nullptr;
@@ -29,9 +32,17 @@ cShlNotifyInfo::cShlNotifyInfo() {
     mHitPos.pad_ = 0.0f;
 }
 
-__attribute__((weak)) void cShlNotifyInfo::createParam(cHitInfo* pHitInfo) {
-    DDON_STUB("cShlNotifyInfo::createParam")
-    /* stub */
+void cShlNotifyInfo::createParam(cHitInfo* pHitInfo) {
+    if (pHitInfo->mpAtkModel == nullptr || !pHitInfo->mpAtkModel->isShlBase()) {
+        return;
+    }
+    uShlBase* pShl = static_cast<uShlBase*>(pHitInfo->mpAtkModel);
+    this->mpAtkModel = pShl->getOwner();
+    this->mpAttackParam = pHitInfo->mpAttackParam;
+    this->mpDfdModel = pHitInfo->mpDfdModel;
+    this->mpAtkGeom = pHitInfo->mpAtkGeom;
+    this->mpDfdGeom = pHitInfo->mpDfdGeom;
+    this->mHitPos = pHitInfo->mHitPos;
 }
 
 inline cShlNotifyInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -39,7 +50,6 @@ inline cShlNotifyInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 cShlNotifyInfo::MyDTI cShlNotifyInfo::DTI("cShlNotifyInfo", &::MtObject::DTI, 64ul, 0u, 0u);
 
 MtObject* cShlNotifyInfo::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cShlNotifyInfo;
 }
 

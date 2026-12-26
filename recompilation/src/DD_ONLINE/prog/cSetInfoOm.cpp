@@ -1,12 +1,12 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cSetInfoOm.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtDataReader.h"
 #include "../../MT/MtDataWriter.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtPrimitive3D.h"
 #include "../../MT/MtProperty.h"
@@ -17,7 +17,10 @@
 #include "cSetInfoCoord.h"
 #include "../../XFramework/cUnit.h"
 #include "../../generated/shared/nDDOIO.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nLayout.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/rAIFSM.h"
 #include "rLayoutGroupParam.h"
 #include "sGame.h"
@@ -63,7 +66,7 @@ cSetInfoOm::cSetInfoOm() {
 cSetInfoOm::~cSetInfoOm() {
 }
 
-__attribute__((weak)) void cSetInfoOm::createProperty(MtPropertyList& s) {
+void cSetInfoOm::createProperty(MtPropertyList& s) {
     this->cSetInfoCoord::createProperty(s);
     s << MtProperty(static_cast<MtObject*>(this), "mDisableEffect", &mDisableEffect, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mDisableOnlyEffect", &mDisableOnlyEffect, 0u, 0u);
@@ -87,15 +90,14 @@ __attribute__((weak)) void cSetInfoOm::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mIsMyQuest", &mIsMyQuest, 0u, 0u);
 }
 
-__attribute__((weak)) void cSetInfoOm::createToolProperty(MtPropertyList& s) {
+void cSetInfoOm::createToolProperty(MtPropertyList& s) {
 }
 
 MtUI* cSetInfoOm::createUI(MtProperty& prop) {
     return this->cSetInfoCoord::createUI(prop);
 }
 
-__attribute__((weak)) bool cSetInfoOm::load(MtDataReader& r) {
-    // Approximate from the ELF
+bool cSetInfoOm::load(MtDataReader& r) {
     u32 v0_1;
     bool v1_0;
     u32 v1_1;
@@ -343,7 +345,7 @@ __attribute__((weak)) bool cSetInfoOm::load(MtDataReader& r) {
     return this->cSetInfoCoord::load(r);
 }
 
-__attribute__((weak)) bool cSetInfoOm::save(MtDataWriter& w) {
+bool cSetInfoOm::save(MtDataWriter& w) {
     nDDOIO::writeData(w, mDisableEffect);
     nDDOIO::writeData(w, mDisableOnlyEffect);
     nDDOIO::writeData(w, mOpenFlag);
@@ -368,7 +370,6 @@ __attribute__((weak)) bool cSetInfoOm::save(MtDataWriter& w) {
 }
 
 bool cSetInfoOm::applyInfo(cUnit* pu) const {
-    // Approximate from the ELF
     if (this->cSetInfoCoord::applyInfo(pu)) {
         const MtDTI& t0 = pu->getDTI();
         MT_CTSTR v0_1 = uOmModel::DTI.mName;
@@ -387,7 +388,7 @@ bool cSetInfoOm::applyInfo(cUnit* pu) const {
     return false;
 }
 
-__attribute__((weak)) bool cSetInfoOm::applyParam(cOmControl::InputLot& param) const {
+bool cSetInfoOm::applyParam(cOmControl::InputLot& param) const {
     param.mbOffAutoEFF = mDisableEffect;
     param.mbOffOnlyAutoEFF = mDisableOnlyEffect;
     param.mbOpenFlag = mOpenFlag;
@@ -425,8 +426,7 @@ __attribute__((weak)) bool cSetInfoOm::applyParam(cOmControl::InputLot& param) c
     return true;
 }
 
-__attribute__((weak)) void cSetInfoOm::copy(cSetInfo* p) {
-    // Approximate from the ELF
+void cSetInfoOm::copy(cSetInfo* p) {
     this->cSetInfoCoord::copy(p);
     const MtDTI& t0 = p->getDTI();
     MT_CTSTR v0_1 = cSetInfoOm::DTI.mName;
@@ -464,10 +464,6 @@ __attribute__((weak)) void cSetInfoOm::copy(cSetInfo* p) {
     }
 }
 
-inline cSetInfoOm::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cSetInfoOm::MyDTI cSetInfoOm::DTI("cSetInfoOm", &::cSetInfoCoord::DTI, 112ul, 0u, 0u);
-
 MtObject* cSetInfoOm::MyDTI::newInstance() const {
     return new (16u) cSetInfoOm;
 }
@@ -476,7 +472,7 @@ const MtDTI& cSetInfoOmBadStatus::getDTI() const {
     return cSetInfoOmBadStatus::DTI;
 }
 
-__attribute__((noinline)) cSetInfoOmBadStatus::~cSetInfoOmBadStatus() {
+cSetInfoOmBadStatus::~cSetInfoOmBadStatus() {
 }
 
 void cSetInfoOmBadStatus::createProperty(MtPropertyList& s) {
@@ -487,7 +483,7 @@ void cSetInfoOmBadStatus::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mBreakHitNum", &mBreakHitNum, 0u, 0u);
 }
 
-__attribute__((weak)) void cSetInfoOmBadStatus::createToolProperty(MtPropertyList& s) {
+void cSetInfoOmBadStatus::createToolProperty(MtPropertyList& s) {
 }
 
 bool cSetInfoOmBadStatus::load(MtDataReader& r) {
@@ -499,7 +495,6 @@ bool cSetInfoOmBadStatus::load(MtDataReader& r) {
 }
 
 bool cSetInfoOmBadStatus::save(MtDataWriter& w) {
-    // Approximate from the ELF
     w.writeF32(mBadRadius);
     w.writeF32(mBadHeight);
     MtFloat3 frame56;
@@ -512,42 +507,13 @@ bool cSetInfoOmBadStatus::save(MtDataWriter& w) {
 }
 
 bool cSetInfoOmBadStatus::applyInfo(cUnit* pu) const {
-    // Approximate from the ELF
-    if (this->cSetInfoCoord::applyInfo(pu)) {
-        const MtDTI& t0 = pu->getDTI();
-        MT_CTSTR v0_1 = uOmModel::DTI.mName;
-        const MtDTI* v0_0 = &t0;
-        bool b1_0;
-        const MtDTI* v1_1;
-        MT_CTSTR v1_2;
-        for (;;) {
-            if (v0_1 != v0_0->mName) {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    return false;
-                }
-            } else {
-                const MtDTI& t1 = pu->getDTI();
-                v1_2 = uOmModel::DTI.mName;
-                b1_0 = true;
-                v1_1 = &t1;
-                break;
-            }
-        }
-        for (;;) {
-            if (v1_2 == v1_1->mName) {
-                return b1_0;
-            } else {
-                if (v1_1->mpParent != nullptr) {
-                    v1_1 = v1_1->mpParent;
-                } else {
-                    break;
-                }
-            }
-        }
+    if (!cSetInfoOm::applyInfo(pu)) {
+        return false;
     }
-    return false;
+    if (!pu->isKindOf(uOmModel::DTI)) {
+        return false;
+    }
+    return true;
 }
 
 bool cSetInfoOmBadStatus::applyParam(cOmControl::InputLot& param) const {
@@ -560,7 +526,6 @@ bool cSetInfoOmBadStatus::applyParam(cOmControl::InputLot& param) const {
 }
 
 void cSetInfoOmBadStatus::copy(cSetInfo* p) {
-    // Approximate from the ELF
     this->cSetInfoOm::copy(p);
     const MtDTI& t0 = p->getDTI();
     MT_CTSTR v0_1 = cSetInfoOmBadStatus::DTI.mName;
@@ -585,11 +550,7 @@ void cSetInfoOmBadStatus::copy(cSetInfo* p) {
     }
 }
 
-inline cSetInfoOmBadStatus::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cSetInfoOmBadStatus::MyDTI cSetInfoOmBadStatus::DTI("cSetInfoOmBadStatus", &::cSetInfoOm::DTI, 160ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cSetInfoOmBadStatus::MyDTI::newInstance() const {
+MtObject* cSetInfoOmBadStatus::MyDTI::newInstance() const {
     return new (16u) cSetInfoOmBadStatus;
 }
 
@@ -597,7 +558,7 @@ const MtDTI& cSetInfoOmBlock::getDTI() const {
     return cSetInfoOmBlock::DTI;
 }
 
-__attribute__((noinline)) cSetInfoOmBlock::~cSetInfoOmBlock() {
+cSetInfoOmBlock::~cSetInfoOmBlock() {
 }
 
 void cSetInfoOmBlock::createProperty(MtPropertyList& s) {
@@ -605,7 +566,7 @@ void cSetInfoOmBlock::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mQuestID", &mQuestID, 0u, 0u);
 }
 
-__attribute__((weak)) void cSetInfoOmBlock::createToolProperty(MtPropertyList& s) {
+void cSetInfoOmBlock::createToolProperty(MtPropertyList& s) {
 }
 
 bool cSetInfoOmBlock::load(MtDataReader& r) {
@@ -619,42 +580,13 @@ bool cSetInfoOmBlock::save(MtDataWriter& w) {
 }
 
 bool cSetInfoOmBlock::applyInfo(cUnit* pu) const {
-    // Approximate from the ELF
-    if (this->cSetInfoCoord::applyInfo(pu)) {
-        const MtDTI& t0 = pu->getDTI();
-        MT_CTSTR v0_1 = uOmModel::DTI.mName;
-        const MtDTI* v0_0 = &t0;
-        bool b1_0;
-        const MtDTI* v1_1;
-        MT_CTSTR v1_2;
-        for (;;) {
-            if (v0_1 != v0_0->mName) {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    return false;
-                }
-            } else {
-                const MtDTI& t1 = pu->getDTI();
-                v1_2 = uOmModel::DTI.mName;
-                b1_0 = true;
-                v1_1 = &t1;
-                break;
-            }
-        }
-        for (;;) {
-            if (v1_2 == v1_1->mName) {
-                return b1_0;
-            } else {
-                if (v1_1->mpParent != nullptr) {
-                    v1_1 = v1_1->mpParent;
-                } else {
-                    break;
-                }
-            }
-        }
+    if (!cSetInfoOm::applyInfo(pu)) {
+        return false;
     }
-    return false;
+    if (!pu->isKindOf(uOmModel::DTI)) {
+        return false;
+    }
+    return true;
 }
 
 bool cSetInfoOmBlock::applyParam(cOmControl::InputLot& param) const {
@@ -664,7 +596,6 @@ bool cSetInfoOmBlock::applyParam(cOmControl::InputLot& param) const {
 }
 
 void cSetInfoOmBlock::copy(cSetInfo* p) {
-    // Approximate from the ELF
     this->cSetInfoOm::copy(p);
     const MtDTI& t0 = p->getDTI();
     MT_CTSTR v0_1 = cSetInfoOmBlock::DTI.mName;
@@ -683,10 +614,6 @@ void cSetInfoOmBlock::copy(cSetInfo* p) {
     }
 }
 
-inline cSetInfoOmBlock::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cSetInfoOmBlock::MyDTI cSetInfoOmBlock::DTI("cSetInfoOmBlock", &::cSetInfoOm::DTI, 120ul, 0u, 0u);
-
 MtObject* cSetInfoOmBlock::MyDTI::newInstance() const {
     return new (16u) cSetInfoOmBlock;
 }
@@ -703,7 +630,7 @@ cSetInfoOmBoard::cSetInfoOmBoard() {
     mBoardID = 0;
 }
 
-__attribute__((noinline)) cSetInfoOmBoard::~cSetInfoOmBoard() {
+cSetInfoOmBoard::~cSetInfoOmBoard() {
 }
 
 void cSetInfoOmBoard::createProperty(MtPropertyList& s) {
@@ -711,7 +638,7 @@ void cSetInfoOmBoard::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mBoardID", &mBoardID, 0u, 0u);
 }
 
-__attribute__((weak)) void cSetInfoOmBoard::createToolProperty(MtPropertyList& s) {
+void cSetInfoOmBoard::createToolProperty(MtPropertyList& s) {
 }
 
 MtUI* cSetInfoOmBoard::createUI(MtProperty& prop) {
@@ -729,42 +656,13 @@ bool cSetInfoOmBoard::save(MtDataWriter& w) {
 }
 
 bool cSetInfoOmBoard::applyInfo(cUnit* pu) const {
-    // Approximate from the ELF
-    if (this->cSetInfoCoord::applyInfo(pu)) {
-        const MtDTI& t0 = pu->getDTI();
-        MT_CTSTR v0_1 = uOmModel::DTI.mName;
-        const MtDTI* v0_0 = &t0;
-        bool b1_0;
-        const MtDTI* v1_1;
-        MT_CTSTR v1_2;
-        for (;;) {
-            if (v0_1 != v0_0->mName) {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    return false;
-                }
-            } else {
-                const MtDTI& t1 = pu->getDTI();
-                v1_2 = uOmModel::DTI.mName;
-                b1_0 = true;
-                v1_1 = &t1;
-                break;
-            }
-        }
-        for (;;) {
-            if (v1_2 == v1_1->mName) {
-                return b1_0;
-            } else {
-                if (v1_1->mpParent != nullptr) {
-                    v1_1 = v1_1->mpParent;
-                } else {
-                    break;
-                }
-            }
-        }
+    if (!cSetInfoOm::applyInfo(pu)) {
+        return false;
     }
-    return false;
+    if (!pu->isKindOf(uOmModel::DTI)) {
+        return false;
+    }
+    return true;
 }
 
 bool cSetInfoOmBoard::applyParam(cOmControl::InputLot& param) const {
@@ -774,7 +672,6 @@ bool cSetInfoOmBoard::applyParam(cOmControl::InputLot& param) const {
 }
 
 void cSetInfoOmBoard::copy(cSetInfo* p) {
-    // Approximate from the ELF
     this->cSetInfoOm::copy(p);
     const MtDTI& t0 = p->getDTI();
     MT_CTSTR v0_1 = cSetInfoOmBoard::DTI.mName;
@@ -792,10 +689,6 @@ void cSetInfoOmBoard::copy(cSetInfo* p) {
         }
     }
 }
-
-inline cSetInfoOmBoard::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cSetInfoOmBoard::MyDTI cSetInfoOmBoard::DTI("cSetInfoOmBoard", &::cSetInfoOm::DTI, 120ul, 0u, 0u);
 
 MtObject* cSetInfoOmBoard::MyDTI::newInstance() const {
     return new (16u) cSetInfoOmBoard;
@@ -821,7 +714,7 @@ cSetInfoOmBowlOfLife::cSetInfoOmBowlOfLife() {
     mGroup = 0;
 }
 
-__attribute__((noinline)) cSetInfoOmBowlOfLife::~cSetInfoOmBowlOfLife() {
+cSetInfoOmBowlOfLife::~cSetInfoOmBowlOfLife() {
 }
 
 void cSetInfoOmBowlOfLife::createProperty(MtPropertyList& s) {
@@ -837,64 +730,63 @@ void cSetInfoOmBowlOfLife::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mID", &mID, 0u, 0u);
 }
 
-__attribute__((weak)) void cSetInfoOmBowlOfLife::createToolProperty(MtPropertyList& s) {
+void cSetInfoOmBowlOfLife::createToolProperty(MtPropertyList& s) {
 }
 
-__attribute__((weak)) bool cSetInfoOmBowlOfLife::load(MtDataReader& r) {
-        {
-            bool t0 = false;
-            if (r.mSeekPt < r.mBufsiz || r.refill()) {
-                u8 t2 = r.mBuffer[r.mSeekPt];
-                r.mSeekPt = r.mSeekPt + 1;
-                t0 = t2 != 0;
-            }
-            mbWaitBowlOfLife = t0;
+bool cSetInfoOmBowlOfLife::load(MtDataReader& r) {
+    {
+        bool t0 = false;
+        if (r.mSeekPt < r.mBufsiz || r.refill()) {
+            u8 t2 = r.mBuffer[r.mSeekPt];
+            r.mSeekPt = r.mSeekPt + 1;
+            t0 = t2 != 0;
         }
-        {
-            bool t0 = false;
-            if (r.mSeekPt < r.mBufsiz || r.refill()) {
-                u8 t2 = r.mBuffer[r.mSeekPt];
-                r.mSeekPt = r.mSeekPt + 1;
-                t0 = t2 != 0;
-            }
-            mbFullBowlOfLife = t0;
+        mbWaitBowlOfLife = t0;
+    }
+    {
+        bool t0 = false;
+        if (r.mSeekPt < r.mBufsiz || r.refill()) {
+            u8 t2 = r.mBuffer[r.mSeekPt];
+            r.mSeekPt = r.mSeekPt + 1;
+            t0 = t2 != 0;
         }
-        {
-            bool t0 = false;
-            if (r.mSeekPt < r.mBufsiz || r.refill()) {
-                u8 t2 = r.mBuffer[r.mSeekPt];
-                r.mSeekPt = r.mSeekPt + 1;
-                t0 = t2 != 0;
-            }
-            mbSetEM = t0;
+        mbFullBowlOfLife = t0;
+    }
+    {
+        bool t0 = false;
+        if (r.mSeekPt < r.mBufsiz || r.refill()) {
+            u8 t2 = r.mBuffer[r.mSeekPt];
+            r.mSeekPt = r.mSeekPt + 1;
+            t0 = t2 != 0;
         }
-        {
-            bool t0 = false;
-            if (r.mSeekPt < r.mBufsiz || r.refill()) {
-                u8 t2 = r.mBuffer[r.mSeekPt];
-                r.mSeekPt = r.mSeekPt + 1;
-                t0 = t2 != 0;
-            }
-            mbInvisible = t0;
+        mbSetEM = t0;
+    }
+    {
+        bool t0 = false;
+        if (r.mSeekPt < r.mBufsiz || r.refill()) {
+            u8 t2 = r.mBuffer[r.mSeekPt];
+            r.mSeekPt = r.mSeekPt + 1;
+            t0 = t2 != 0;
         }
-        {
-            bool t0 = false;
-            if (r.mSeekPt < r.mBufsiz || r.refill()) {
-                u8 t2 = r.mBuffer[r.mSeekPt];
-                r.mSeekPt = r.mSeekPt + 1;
-                t0 = t2 != 0;
-            }
-            mIsQuest = t0;
+        mbInvisible = t0;
+    }
+    {
+        bool t0 = false;
+        if (r.mSeekPt < r.mBufsiz || r.refill()) {
+            u8 t2 = r.mBuffer[r.mSeekPt];
+            r.mSeekPt = r.mSeekPt + 1;
+            t0 = t2 != 0;
         }
-        mQuestId = r.readU32();
-        mKind = r.readU16();
-        mGroup = r.readU16();
-        mID = r.readU16();
-        return this->cSetInfoOm::load(r);
+        mIsQuest = t0;
+    }
+    mQuestId = r.readU32();
+    mKind = r.readU16();
+    mGroup = r.readU16();
+    mID = r.readU16();
+    return this->cSetInfoOm::load(r);
 }
 
 bool cSetInfoOmBowlOfLife::save(MtDataWriter& w) {
-    // Approximate from the ELF
     bool t0 = mbWaitBowlOfLife;
     if (w.mSeekPt >= w.mBufsiz) {
         w.flush();
@@ -1271,51 +1163,34 @@ bool cSetInfoOmBowlOfLife::save(MtDataWriter& w) {
 }
 
 bool cSetInfoOmBowlOfLife::applyInfo(cUnit* pu) const {
-    // Approximate from the ELF
-    if (this->cSetInfoCoord::applyInfo(pu)) {
-        const MtDTI& t0 = pu->getDTI();
-        MT_CTSTR v0_1 = uOmModel::DTI.mName;
-        const MtDTI* v0_0 = &t0;
-        bool b1_0;
-        const MtDTI* v1_1;
-        MT_CTSTR v1_2;
-        for (;;) {
-            if (v0_1 != v0_0->mName) {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    return false;
-                }
-            } else {
-                const MtDTI& t1 = pu->getDTI();
-                v1_2 = uOmModel::DTI.mName;
-                b1_0 = true;
-                v1_1 = &t1;
-                break;
-            }
-        }
-        for (;;) {
-            if (v1_2 == v1_1->mName) {
-                return b1_0;
-            } else {
-                if (v1_1->mpParent != nullptr) {
-                    v1_1 = v1_1->mpParent;
-                } else {
-                    break;
-                }
-            }
-        }
+    if (!cSetInfoOm::applyInfo(pu)) {
+        return false;
     }
-    return false;
+    if (!pu->isKindOf(uOmModel::DTI)) {
+        return false;
+    }
+    return true;
 }
 
-__attribute__((weak)) bool cSetInfoOmBowlOfLife::applyParam(cOmControl::InputLot& param) const {
-    DDON_STUB("cSetInfoOmBowlOfLife::applyParam")
-    return {};
+bool cSetInfoOmBowlOfLife::applyParam(cOmControl::InputLot& param) const {
+    this->cSetInfoOm::applyParam(param);
+    param.mbWaitBowlOfLife = this->mbWaitBowlOfLife;
+    param.mbFullBowlOfLife = this->mbFullBowlOfLife;
+    param.mbSetEM = this->mbSetEM;
+    param.mbInvisible = this->mbInvisible;
+    u16 group = this->mGroup;
+    if (param.mpGroupParam != nullptr && param.mpGroupParam->isParts()) {
+        group = static_cast<u16>(param.mLayoutId.mGroup / 10u * 10u + group % 10u);
+    }
+    if (this->mIsQuest) {
+        param.mUID[0] = nLayout::createUniqueIDQuestSet(this->mQuestId, static_cast<sGame*>(sGame::getInstance())->getStageNo(), group, this->mID);
+    } else {
+        param.mUID[0] = nLayout::createUniqueID(static_cast<nLayout::U_KIND>(this->mKind), group, this->mID, this->mID >> 5 & 0x1fu, static_cast<sGame*>(sGame::getInstance())->getStageNo());
+    }
+    return true;
 }
 
 void cSetInfoOmBowlOfLife::copy(cSetInfo* p) {
-    // Approximate from the ELF
     this->cSetInfoOm::copy(p);
     const MtDTI& t0 = p->getDTI();
     MT_CTSTR v0_1 = cSetInfoOmBowlOfLife::DTI.mName;
@@ -1342,10 +1217,6 @@ void cSetInfoOmBowlOfLife::copy(cSetInfo* p) {
     }
 }
 
-inline cSetInfoOmBowlOfLife::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cSetInfoOmBowlOfLife::MyDTI cSetInfoOmBowlOfLife::DTI("cSetInfoOmBowlOfLife", &::cSetInfoOm::DTI, 128ul, 0u, 0u);
-
 MtObject* cSetInfoOmBowlOfLife::MyDTI::newInstance() const {
     return new (16u) cSetInfoOmBowlOfLife;
 }
@@ -1354,7 +1225,7 @@ const MtDTI& cSetInfoOmBreakTarget::getDTI() const {
     return cSetInfoOmBreakTarget::DTI;
 }
 
-__attribute__((noinline)) cSetInfoOmBreakTarget::~cSetInfoOmBreakTarget() {
+cSetInfoOmBreakTarget::~cSetInfoOmBreakTarget() {
 }
 
 void cSetInfoOmBreakTarget::createProperty(MtPropertyList& s) {
@@ -1362,7 +1233,7 @@ void cSetInfoOmBreakTarget::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mBreakHitNum", &mBreakHitNum, 0u, 0u);
 }
 
-__attribute__((weak)) void cSetInfoOmBreakTarget::createToolProperty(MtPropertyList& s) {
+void cSetInfoOmBreakTarget::createToolProperty(MtPropertyList& s) {
 }
 
 bool cSetInfoOmBreakTarget::load(MtDataReader& r) {
@@ -1376,42 +1247,13 @@ bool cSetInfoOmBreakTarget::save(MtDataWriter& w) {
 }
 
 bool cSetInfoOmBreakTarget::applyInfo(cUnit* pu) const {
-    // Approximate from the ELF
-    if (this->cSetInfoCoord::applyInfo(pu)) {
-        const MtDTI& t0 = pu->getDTI();
-        MT_CTSTR v0_1 = uOmModel::DTI.mName;
-        const MtDTI* v0_0 = &t0;
-        bool b1_0;
-        const MtDTI* v1_1;
-        MT_CTSTR v1_2;
-        for (;;) {
-            if (v0_1 != v0_0->mName) {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    return false;
-                }
-            } else {
-                const MtDTI& t1 = pu->getDTI();
-                v1_2 = uOmModel::DTI.mName;
-                b1_0 = true;
-                v1_1 = &t1;
-                break;
-            }
-        }
-        for (;;) {
-            if (v1_2 == v1_1->mName) {
-                return b1_0;
-            } else {
-                if (v1_1->mpParent != nullptr) {
-                    v1_1 = v1_1->mpParent;
-                } else {
-                    break;
-                }
-            }
-        }
+    if (!cSetInfoOm::applyInfo(pu)) {
+        return false;
     }
-    return false;
+    if (!pu->isKindOf(uOmModel::DTI)) {
+        return false;
+    }
+    return true;
 }
 
 bool cSetInfoOmBreakTarget::applyParam(cOmControl::InputLot& param) const {
@@ -1421,7 +1263,6 @@ bool cSetInfoOmBreakTarget::applyParam(cOmControl::InputLot& param) const {
 }
 
 void cSetInfoOmBreakTarget::copy(cSetInfo* p) {
-    // Approximate from the ELF
     this->cSetInfoOm::copy(p);
     const MtDTI& t0 = p->getDTI();
     MT_CTSTR v0_1 = cSetInfoOmBreakTarget::DTI.mName;
@@ -1439,10 +1280,6 @@ void cSetInfoOmBreakTarget::copy(cSetInfo* p) {
         }
     }
 }
-
-inline cSetInfoOmBreakTarget::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cSetInfoOmBreakTarget::MyDTI cSetInfoOmBreakTarget::DTI("cSetInfoOmBreakTarget", &::cSetInfoOm::DTI, 120ul, 0u, 0u);
 
 MtObject* cSetInfoOmBreakTarget::MyDTI::newInstance() const {
     return new (16u) cSetInfoOmBreakTarget;
@@ -1474,36 +1311,36 @@ void cSetInfoOmCtrl::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mAddSubGroupNo", &mAddSubGroupNo, 0u, 0u);
 }
 
-__attribute__((weak)) void cSetInfoOmCtrl::createToolProperty(MtPropertyList& s) {
+void cSetInfoOmCtrl::createToolProperty(MtPropertyList& s) {
 }
 
-__attribute__((weak)) bool cSetInfoOmCtrl::load(MtDataReader& r) {
-        mKeyItemNo = r.readU32();
-        {
-            bool t0 = false;
-            if (r.mSeekPt < r.mBufsiz || r.refill()) {
-                u8 t2 = r.mBuffer[r.mSeekPt];
-                r.mSeekPt = r.mSeekPt + 1;
-                t0 = t2 != 0;
-            }
-            mIsQuest = t0;
+bool cSetInfoOmCtrl::load(MtDataReader& r) {
+    mKeyItemNo = r.readU32();
+    {
+        bool t0 = false;
+        if (r.mSeekPt < r.mBufsiz || r.refill()) {
+            u8 t2 = r.mBuffer[r.mSeekPt];
+            r.mSeekPt = r.mSeekPt + 1;
+            t0 = t2 != 0;
         }
-        mQuestId = r.readU32();
-        for (u32 i = 0; i < 4; i++) {
-            mLinkParam[i].mKind = r.readU16();
-            mLinkParam[i].mGroup = r.readU16();
-            mLinkParam[i].mID = r.readU16();
-            mLinkParam[i].mTransition = r.readU32();
-            mLinkParam[i].mState = r.readU32();
-            mLinkParam[i].mCamEvNo = r.readS32();
-            nDDOIO::readData(r, mLinkParam[i].mrFSMCam);
-        }
-        mAddGroupNo = r.readS32();
-        mAddSubGroupNo = r.readS32();
-        return this->cSetInfoOm::load(r);
+        mIsQuest = t0;
+    }
+    mQuestId = r.readU32();
+    for (u32 i = 0; i < 4; i++) {
+        mLinkParam[i].mKind = r.readU16();
+        mLinkParam[i].mGroup = r.readU16();
+        mLinkParam[i].mID = r.readU16();
+        mLinkParam[i].mTransition = r.readU32();
+        mLinkParam[i].mState = r.readU32();
+        mLinkParam[i].mCamEvNo = r.readS32();
+        nDDOIO::readData(r, mLinkParam[i].mrFSMCam);
+    }
+    mAddGroupNo = r.readS32();
+    mAddSubGroupNo = r.readS32();
+    return this->cSetInfoOm::load(r);
 }
 
-__attribute__((weak)) bool cSetInfoOmCtrl::save(MtDataWriter& w) {
+bool cSetInfoOmCtrl::save(MtDataWriter& w) {
     nDDOIO::writeData(w, mKeyItemNo);
     nDDOIO::writeData(w, mIsQuest);
     nDDOIO::writeData(w, mQuestId);
@@ -1522,51 +1359,45 @@ __attribute__((weak)) bool cSetInfoOmCtrl::save(MtDataWriter& w) {
 }
 
 bool cSetInfoOmCtrl::applyInfo(cUnit* pu) const {
-    // Approximate from the ELF
-    if (this->cSetInfoCoord::applyInfo(pu)) {
-        const MtDTI& t0 = pu->getDTI();
-        MT_CTSTR v0_1 = uOmModel::DTI.mName;
-        const MtDTI* v0_0 = &t0;
-        bool b1_0;
-        const MtDTI* v1_1;
-        MT_CTSTR v1_2;
-        for (;;) {
-            if (v0_1 != v0_0->mName) {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    return false;
-                }
-            } else {
-                const MtDTI& t1 = pu->getDTI();
-                v1_2 = uOmModel::DTI.mName;
-                b1_0 = true;
-                v1_1 = &t1;
-                break;
-            }
-        }
-        for (;;) {
-            if (v1_2 == v1_1->mName) {
-                return b1_0;
-            } else {
-                if (v1_1->mpParent != nullptr) {
-                    v1_1 = v1_1->mpParent;
-                } else {
-                    break;
-                }
-            }
-        }
+    if (!cSetInfoOm::applyInfo(pu)) {
+        return false;
     }
-    return false;
+    if (!pu->isKindOf(uOmModel::DTI)) {
+        return false;
+    }
+    return true;
 }
 
-__attribute__((weak)) bool cSetInfoOmCtrl::applyParam(cOmControl::InputLot& param) const {
-    DDON_STUB("cSetInfoOmCtrl::applyParam")
-    return {};
+bool cSetInfoOmCtrl::applyParam(cOmControl::InputLot& param) const {
+    cSetInfoOm::applyParam(param);
+    param.mKeyItemNo = mKeyItemNo;
+    param.mIsQuest = mIsQuest;
+    param.mQuestId = mQuestId;
+    for (u32 i = 0; i < 4; i++) {
+        u32 group_id = mLinkParam[i].mGroup;
+        if (param.mpGroupParam != nullptr && param.mpGroupParam->isParts()) {
+            group_id = param.mLayoutId.mGroup / 10 * 10 + group_id % 10;
+        }
+        u32 inner_id = (mLinkParam[i].mID >> 5) & 0x1f;
+        u32 uniqueId;
+        if (mIsQuest) {
+            uniqueId = nLayout::createUniqueIDQuestSet(mQuestId, sGame::getInstance()->getStageNo(), static_cast<u16>(group_id), mLinkParam[i].mID);
+        } else {
+            uniqueId = nLayout::createUniqueID(static_cast<nLayout::U_KIND>(mLinkParam[i].mKind), static_cast<u16>(group_id), mLinkParam[i].mID, inner_id, sGame::getInstance()->getStageNo());
+        }
+        param.mUID[i] = uniqueId;
+        param.mTransition[i] = mLinkParam[i].mTransition;
+        param.mState[i] = mLinkParam[i].mState;
+        param.mCamEvNo[i] = mLinkParam[i].mCamEvNo;
+        param.mrFSMCam[i] = mLinkParam[i].mrFSMCam;
+    }
+    param.mAddGroupNo = mAddGroupNo;
+    param.mAddSubGroupNo = mAddSubGroupNo;
+    param.mbEnableZone = false;
+    return true;
 }
 
 void cSetInfoOmCtrl::copy(cSetInfo* p) {
-    // Approximate from the ELF
     this->cSetInfoOm::copy(p);
     const MtDTI& t0 = p->getDTI();
     MT_CTSTR v0_1 = cSetInfoOmCtrl::DTI.mName;
@@ -1617,10 +1448,6 @@ void cSetInfoOmCtrl::copy(cSetInfo* p) {
     }
 }
 
-inline cSetInfoOmCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cSetInfoOmCtrl::MyDTI cSetInfoOmCtrl::DTI("cSetInfoOmCtrl", &::cSetInfoOm::DTI, 296ul, 0u, 0u);
-
 MtObject* cSetInfoOmCtrl::MyDTI::newInstance() const {
     return new (16u) cSetInfoOmCtrl;
 }
@@ -1638,10 +1465,6 @@ void cSetInfoOmCtrl::cLinkParam::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mCamEvNo", &mCamEvNo, 0u, 0u);
 }
 
-inline cSetInfoOmCtrl::cLinkParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cSetInfoOmCtrl::cLinkParam::MyDTI cSetInfoOmCtrl::cLinkParam::DTI("cSetInfoOmCtrl::cLinkParam", &::MtObject::DTI, 40ul, 0u, 0u);
-
 MtObject* cSetInfoOmCtrl::cLinkParam::MyDTI::newInstance() const {
     return new (16u) cSetInfoOmCtrl::cLinkParam;
 }
@@ -1654,17 +1477,17 @@ void* cSetInfoOmDoor::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-__attribute__((noinline)) cSetInfoOmDoor::cSetInfoOmDoor() {
-        mbPRT = false;
-        mPRTPos = MtVector3::Zero;
-        mPRTScale = 1.0f;
-        mTextType = 0;
-        mTextQuestNo = 0;
-        mTextNo = 0;
-        mQuestID = 0;
+cSetInfoOmDoor::cSetInfoOmDoor() {
+    mbPRT = false;
+    mPRTPos = MtVector3::Zero;
+    mPRTScale = 1.0f;
+    mTextType = 0;
+    mTextQuestNo = 0;
+    mTextNo = 0;
+    mQuestID = 0;
 }
 
-__attribute__((noinline)) cSetInfoOmDoor::~cSetInfoOmDoor() {
+cSetInfoOmDoor::~cSetInfoOmDoor() {
 }
 
 void cSetInfoOmDoor::createProperty(MtPropertyList& s) {
@@ -1679,7 +1502,7 @@ void cSetInfoOmDoor::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mQuestFlag", &mQuestFlag, 0u, 0u);
 }
 
-__attribute__((weak)) void cSetInfoOmDoor::createToolProperty(MtPropertyList& s) {
+void cSetInfoOmDoor::createToolProperty(MtPropertyList& s) {
 }
 
 MtUI* cSetInfoOmDoor::createUI(MtProperty& prop) {
@@ -1698,7 +1521,7 @@ bool cSetInfoOmDoor::load(MtDataReader& r) {
     return this->cSetInfoOm::load(r);
 }
 
-__attribute__((weak)) bool cSetInfoOmDoor::save(MtDataWriter& w) {
+bool cSetInfoOmDoor::save(MtDataWriter& w) {
     nDDOIO::writeData(w, mbPRT);
     nDDOIO::writeData(w, mPRTPos);
     nDDOIO::writeData(w, mPRTScale);
@@ -1711,42 +1534,13 @@ __attribute__((weak)) bool cSetInfoOmDoor::save(MtDataWriter& w) {
 }
 
 bool cSetInfoOmDoor::applyInfo(cUnit* pu) const {
-    // Approximate from the ELF
-    if (this->cSetInfoCoord::applyInfo(pu)) {
-        const MtDTI& t0 = pu->getDTI();
-        MT_CTSTR v0_1 = uOmModel::DTI.mName;
-        const MtDTI* v0_0 = &t0;
-        bool b1_0;
-        const MtDTI* v1_1;
-        MT_CTSTR v1_2;
-        for (;;) {
-            if (v0_1 != v0_0->mName) {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    return false;
-                }
-            } else {
-                const MtDTI& t1 = pu->getDTI();
-                v1_2 = uOmModel::DTI.mName;
-                b1_0 = true;
-                v1_1 = &t1;
-                break;
-            }
-        }
-        for (;;) {
-            if (v1_2 == v1_1->mName) {
-                return b1_0;
-            } else {
-                if (v1_1->mpParent != nullptr) {
-                    v1_1 = v1_1->mpParent;
-                } else {
-                    break;
-                }
-            }
-        }
+    if (!cSetInfoOm::applyInfo(pu)) {
+        return false;
     }
-    return false;
+    if (!pu->isKindOf(uOmModel::DTI)) {
+        return false;
+    }
+    return true;
 }
 
 bool cSetInfoOmDoor::applyParam(cOmControl::InputLot& param) const {
@@ -1763,7 +1557,6 @@ bool cSetInfoOmDoor::applyParam(cOmControl::InputLot& param) const {
 }
 
 void cSetInfoOmDoor::copy(cSetInfo* p) {
-    // Approximate from the ELF
     this->cSetInfoOm::copy(p);
     const MtDTI& t0 = p->getDTI();
     MT_CTSTR v0_1 = cSetInfoOmDoor::DTI.mName;
@@ -1777,9 +1570,9 @@ void cSetInfoOmDoor::copy(cSetInfo* p) {
             mPRTPos.pad_ = 0.0f;
             mPRTScale = pSic->mPRTScale;
             mTextType = pSic->mTextType;
-            mTextQuestNo = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(p) + 136);
-            mTextNo = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(p) + 140);
-            mQuestID = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(p) + 144);
+            mTextQuestNo = pSic->mTextQuestNo;
+            mTextNo = pSic->mTextNo;
+            mQuestID = pSic->mQuestID;
             mQuestFlag = pSic->mQuestFlag;
             return;
         } else {
@@ -1792,12 +1585,7 @@ void cSetInfoOmDoor::copy(cSetInfo* p) {
     }
 }
 
-inline cSetInfoOmDoor::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cSetInfoOmDoor::MyDTI cSetInfoOmDoor::DTI("cSetInfoOmDoor", &::cSetInfoOm::DTI, 160ul, 0u, 0u);
-
 MtObject* cSetInfoOmDoor::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cSetInfoOmDoor;
 }
 
@@ -1813,7 +1601,7 @@ cSetInfoOmElfSW::cSetInfoOmElfSW() {
     mPLCount = 1;
 }
 
-__attribute__((noinline)) cSetInfoOmElfSW::~cSetInfoOmElfSW() {
+cSetInfoOmElfSW::~cSetInfoOmElfSW() {
 }
 
 void cSetInfoOmElfSW::createProperty(MtPropertyList& s) {
@@ -1821,7 +1609,7 @@ void cSetInfoOmElfSW::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mPLCount", &mPLCount, 0u, 0u);
 }
 
-__attribute__((weak)) void cSetInfoOmElfSW::createToolProperty(MtPropertyList& s) {
+void cSetInfoOmElfSW::createToolProperty(MtPropertyList& s) {
 }
 
 bool cSetInfoOmElfSW::load(MtDataReader& r) {
@@ -1835,42 +1623,13 @@ bool cSetInfoOmElfSW::save(MtDataWriter& w) {
 }
 
 bool cSetInfoOmElfSW::applyInfo(cUnit* pu) const {
-    // Approximate from the ELF
-    if (this->cSetInfoCoord::applyInfo(pu)) {
-        const MtDTI& t0 = pu->getDTI();
-        MT_CTSTR v0_1 = uOmModel::DTI.mName;
-        const MtDTI* v0_0 = &t0;
-        bool b1_0;
-        const MtDTI* v1_1;
-        MT_CTSTR v1_2;
-        for (;;) {
-            if (v0_1 != v0_0->mName) {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    return false;
-                }
-            } else {
-                const MtDTI& t1 = pu->getDTI();
-                v1_2 = uOmModel::DTI.mName;
-                b1_0 = true;
-                v1_1 = &t1;
-                break;
-            }
-        }
-        for (;;) {
-            if (v1_2 == v1_1->mName) {
-                return b1_0;
-            } else {
-                if (v1_1->mpParent != nullptr) {
-                    v1_1 = v1_1->mpParent;
-                } else {
-                    break;
-                }
-            }
-        }
+    if (!cSetInfoOm::applyInfo(pu)) {
+        return false;
     }
-    return false;
+    if (!pu->isKindOf(uOmModel::DTI)) {
+        return false;
+    }
+    return true;
 }
 
 bool cSetInfoOmElfSW::applyParam(cOmControl::InputLot& param) const {
@@ -1880,7 +1639,6 @@ bool cSetInfoOmElfSW::applyParam(cOmControl::InputLot& param) const {
 }
 
 void cSetInfoOmElfSW::copy(cSetInfo* p) {
-    // Approximate from the ELF
     this->cSetInfoOm::copy(p);
     const MtDTI& t0 = p->getDTI();
     MT_CTSTR v0_1 = cSetInfoOmElfSW::DTI.mName;
@@ -1899,10 +1657,6 @@ void cSetInfoOmElfSW::copy(cSetInfo* p) {
     }
 }
 
-inline cSetInfoOmElfSW::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cSetInfoOmElfSW::MyDTI cSetInfoOmElfSW::DTI("cSetInfoOmElfSW", &::cSetInfoOm::DTI, 120ul, 0u, 0u);
-
 MtObject* cSetInfoOmElfSW::MyDTI::newInstance() const {
     return new (16u) cSetInfoOmElfSW;
 }
@@ -1911,7 +1665,7 @@ const MtDTI& cSetInfoOmEx::getDTI() const {
     return cSetInfoOmEx::DTI;
 }
 
-__attribute__((noinline)) cSetInfoOmEx::~cSetInfoOmEx() {
+cSetInfoOmEx::~cSetInfoOmEx() {
 }
 
 void cSetInfoOmEx::createProperty(MtPropertyList& s) {
@@ -1919,7 +1673,7 @@ void cSetInfoOmEx::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mQuestID", &mQuestID, 0u, 0u);
 }
 
-__attribute__((weak)) void cSetInfoOmEx::createToolProperty(MtPropertyList& s) {
+void cSetInfoOmEx::createToolProperty(MtPropertyList& s) {
 }
 
 MtUI* cSetInfoOmEx::createUI(MtProperty& prop) {
@@ -1937,42 +1691,13 @@ bool cSetInfoOmEx::save(MtDataWriter& w) {
 }
 
 bool cSetInfoOmEx::applyInfo(cUnit* pu) const {
-    // Approximate from the ELF
-    if (this->cSetInfoCoord::applyInfo(pu)) {
-        const MtDTI& t0 = pu->getDTI();
-        MT_CTSTR v0_1 = uOmModel::DTI.mName;
-        const MtDTI* v0_0 = &t0;
-        bool b1_0;
-        const MtDTI* v1_1;
-        MT_CTSTR v1_2;
-        for (;;) {
-            if (v0_1 != v0_0->mName) {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    return false;
-                }
-            } else {
-                const MtDTI& t1 = pu->getDTI();
-                v1_2 = uOmModel::DTI.mName;
-                b1_0 = true;
-                v1_1 = &t1;
-                break;
-            }
-        }
-        for (;;) {
-            if (v1_2 == v1_1->mName) {
-                return b1_0;
-            } else {
-                if (v1_1->mpParent != nullptr) {
-                    v1_1 = v1_1->mpParent;
-                } else {
-                    break;
-                }
-            }
-        }
+    if (!cSetInfoOm::applyInfo(pu)) {
+        return false;
     }
-    return false;
+    if (!pu->isKindOf(uOmModel::DTI)) {
+        return false;
+    }
+    return true;
 }
 
 bool cSetInfoOmEx::applyParam(cOmControl::InputLot& param) const {
@@ -1982,7 +1707,6 @@ bool cSetInfoOmEx::applyParam(cOmControl::InputLot& param) const {
 }
 
 void cSetInfoOmEx::copy(cSetInfo* p) {
-    // Approximate from the ELF
     this->cSetInfoOm::copy(p);
     const MtDTI& t0 = p->getDTI();
     MT_CTSTR v0_1 = cSetInfoOmEx::DTI.mName;
@@ -2001,10 +1725,6 @@ void cSetInfoOmEx::copy(cSetInfo* p) {
     }
 }
 
-inline cSetInfoOmEx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cSetInfoOmEx::MyDTI cSetInfoOmEx::DTI("cSetInfoOmEx", &::cSetInfoOm::DTI, 120ul, 0u, 0u);
-
 MtObject* cSetInfoOmEx::MyDTI::newInstance() const {
     return new (16u) cSetInfoOmEx;
 }
@@ -2021,7 +1741,7 @@ cSetInfoOmFall::cSetInfoOmFall() {
     mFallHeight = 800.0f;
 }
 
-__attribute__((noinline)) cSetInfoOmFall::~cSetInfoOmFall() {
+cSetInfoOmFall::~cSetInfoOmFall() {
 }
 
 void cSetInfoOmFall::createProperty(MtPropertyList& s) {
@@ -2029,7 +1749,7 @@ void cSetInfoOmFall::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mFallHeight", &mFallHeight, 0u, 0u);
 }
 
-__attribute__((weak)) void cSetInfoOmFall::createToolProperty(MtPropertyList& s) {
+void cSetInfoOmFall::createToolProperty(MtPropertyList& s) {
 }
 
 bool cSetInfoOmFall::load(MtDataReader& r) {
@@ -2043,42 +1763,13 @@ bool cSetInfoOmFall::save(MtDataWriter& w) {
 }
 
 bool cSetInfoOmFall::applyInfo(cUnit* pu) const {
-    // Approximate from the ELF
-    if (this->cSetInfoCoord::applyInfo(pu)) {
-        const MtDTI& t0 = pu->getDTI();
-        MT_CTSTR v0_1 = uOmModel::DTI.mName;
-        const MtDTI* v0_0 = &t0;
-        bool b1_0;
-        const MtDTI* v1_1;
-        MT_CTSTR v1_2;
-        for (;;) {
-            if (v0_1 != v0_0->mName) {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    return false;
-                }
-            } else {
-                const MtDTI& t1 = pu->getDTI();
-                v1_2 = uOmModel::DTI.mName;
-                b1_0 = true;
-                v1_1 = &t1;
-                break;
-            }
-        }
-        for (;;) {
-            if (v1_2 == v1_1->mName) {
-                return b1_0;
-            } else {
-                if (v1_1->mpParent != nullptr) {
-                    v1_1 = v1_1->mpParent;
-                } else {
-                    break;
-                }
-            }
-        }
+    if (!cSetInfoOm::applyInfo(pu)) {
+        return false;
     }
-    return false;
+    if (!pu->isKindOf(uOmModel::DTI)) {
+        return false;
+    }
+    return true;
 }
 
 bool cSetInfoOmFall::applyParam(cOmControl::InputLot& param) const {
@@ -2088,7 +1779,6 @@ bool cSetInfoOmFall::applyParam(cOmControl::InputLot& param) const {
 }
 
 void cSetInfoOmFall::copy(cSetInfo* p) {
-    // Approximate from the ELF
     this->cSetInfoOm::copy(p);
     const MtDTI& t0 = p->getDTI();
     MT_CTSTR v0_1 = cSetInfoOmFall::DTI.mName;
@@ -2106,10 +1796,6 @@ void cSetInfoOmFall::copy(cSetInfo* p) {
         }
     }
 }
-
-inline cSetInfoOmFall::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cSetInfoOmFall::MyDTI cSetInfoOmFall::DTI("cSetInfoOmFall", &::cSetInfoOm::DTI, 120ul, 0u, 0u);
 
 MtObject* cSetInfoOmFall::MyDTI::newInstance() const {
     return new (16u) cSetInfoOmFall;
@@ -2130,10 +1816,10 @@ cSetInfoOmGather::cSetInfoOmGather() {
     mEnemyGroupNo = -1;
 }
 
-__attribute__((noinline)) cSetInfoOmGather::~cSetInfoOmGather() {
+cSetInfoOmGather::~cSetInfoOmGather() {
 }
 
-__attribute__((weak)) void cSetInfoOmGather::createProperty(MtPropertyList& s) {
+void cSetInfoOmGather::createProperty(MtPropertyList& s) {
     this->cSetInfoOm::createProperty(s);
     s << MtProperty(static_cast<MtObject*>(this), "mItemListID", &mItemListID, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mGatheringType", &mGatheringType, 0u, 0u);
@@ -2141,7 +1827,7 @@ __attribute__((weak)) void cSetInfoOmGather::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mEnemyGroupNo", &mEnemyGroupNo, 0u, 0u);
 }
 
-__attribute__((weak)) void cSetInfoOmGather::createToolProperty(MtPropertyList& s) {
+void cSetInfoOmGather::createToolProperty(MtPropertyList& s) {
 }
 
 MtUI* cSetInfoOmGather::createUI(MtProperty& prop) {
@@ -2149,7 +1835,6 @@ MtUI* cSetInfoOmGather::createUI(MtProperty& prop) {
 }
 
 bool cSetInfoOmGather::load(MtDataReader& r) {
-    // Approximate from the ELF
     u32 t0 = r.readU32();
     mItemListID = t0;
     u32 t2 = r.readU32();
@@ -2178,7 +1863,6 @@ bool cSetInfoOmGather::load(MtDataReader& r) {
 }
 
 bool cSetInfoOmGather::save(MtDataWriter& w) {
-    // Approximate from the ELF
     w.writeU32(mItemListID);
     w.writeU32(mGatheringType);
     bool t0 = mIsGatherEnemy;
@@ -2191,42 +1875,13 @@ bool cSetInfoOmGather::save(MtDataWriter& w) {
 }
 
 bool cSetInfoOmGather::applyInfo(cUnit* pu) const {
-    // Approximate from the ELF
-    if (this->cSetInfoCoord::applyInfo(pu)) {
-        const MtDTI& t0 = pu->getDTI();
-        MT_CTSTR v0_1 = uOmModel::DTI.mName;
-        const MtDTI* v0_0 = &t0;
-        bool b1_0;
-        const MtDTI* v1_1;
-        MT_CTSTR v1_2;
-        for (;;) {
-            if (v0_1 != v0_0->mName) {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    return false;
-                }
-            } else {
-                const MtDTI& t1 = pu->getDTI();
-                v1_2 = uOmModel::DTI.mName;
-                b1_0 = true;
-                v1_1 = &t1;
-                break;
-            }
-        }
-        for (;;) {
-            if (v1_2 == v1_1->mName) {
-                return b1_0;
-            } else {
-                if (v1_1->mpParent != nullptr) {
-                    v1_1 = v1_1->mpParent;
-                } else {
-                    break;
-                }
-            }
-        }
+    if (!cSetInfoOm::applyInfo(pu)) {
+        return false;
     }
-    return false;
+    if (!pu->isKindOf(uOmModel::DTI)) {
+        return false;
+    }
+    return true;
 }
 
 bool cSetInfoOmGather::applyParam(cOmControl::InputLot& param) const {
@@ -2237,7 +1892,6 @@ bool cSetInfoOmGather::applyParam(cOmControl::InputLot& param) const {
 }
 
 void cSetInfoOmGather::copy(cSetInfo* p) {
-    // Approximate from the ELF
     this->cSetInfoOm::copy(p);
     const MtDTI& t0 = p->getDTI();
     MT_CTSTR v0_1 = cSetInfoOmGather::DTI.mName;
@@ -2259,10 +1913,6 @@ void cSetInfoOmGather::copy(cSetInfo* p) {
     }
 }
 
-inline cSetInfoOmGather::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cSetInfoOmGather::MyDTI cSetInfoOmGather::DTI("cSetInfoOmGather", &::cSetInfoOm::DTI, 128ul, 0u, 0u);
-
 MtObject* cSetInfoOmGather::MyDTI::newInstance() const {
     return new (16u) cSetInfoOmGather;
 }
@@ -2279,7 +1929,7 @@ cSetInfoOmHakuryuu::cSetInfoOmHakuryuu() {
     mStoneLevel = 0;
 }
 
-__attribute__((noinline)) cSetInfoOmHakuryuu::~cSetInfoOmHakuryuu() {
+cSetInfoOmHakuryuu::~cSetInfoOmHakuryuu() {
 }
 
 void cSetInfoOmHakuryuu::createProperty(MtPropertyList& s) {
@@ -2287,7 +1937,7 @@ void cSetInfoOmHakuryuu::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mStoneLevel", &mStoneLevel, 0u, 0u);
 }
 
-__attribute__((weak)) void cSetInfoOmHakuryuu::createToolProperty(MtPropertyList& s) {
+void cSetInfoOmHakuryuu::createToolProperty(MtPropertyList& s) {
 }
 
 bool cSetInfoOmHakuryuu::load(MtDataReader& r) {
@@ -2301,42 +1951,13 @@ bool cSetInfoOmHakuryuu::save(MtDataWriter& w) {
 }
 
 bool cSetInfoOmHakuryuu::applyInfo(cUnit* pu) const {
-    // Approximate from the ELF
-    if (this->cSetInfoCoord::applyInfo(pu)) {
-        const MtDTI& t0 = pu->getDTI();
-        MT_CTSTR v0_1 = uOmModel::DTI.mName;
-        const MtDTI* v0_0 = &t0;
-        bool b1_0;
-        const MtDTI* v1_1;
-        MT_CTSTR v1_2;
-        for (;;) {
-            if (v0_1 != v0_0->mName) {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    return false;
-                }
-            } else {
-                const MtDTI& t1 = pu->getDTI();
-                v1_2 = uOmModel::DTI.mName;
-                b1_0 = true;
-                v1_1 = &t1;
-                break;
-            }
-        }
-        for (;;) {
-            if (v1_2 == v1_1->mName) {
-                return b1_0;
-            } else {
-                if (v1_1->mpParent != nullptr) {
-                    v1_1 = v1_1->mpParent;
-                } else {
-                    break;
-                }
-            }
-        }
+    if (!cSetInfoOm::applyInfo(pu)) {
+        return false;
     }
-    return false;
+    if (!pu->isKindOf(uOmModel::DTI)) {
+        return false;
+    }
+    return true;
 }
 
 bool cSetInfoOmHakuryuu::applyParam(cOmControl::InputLot& param) const {
@@ -2346,7 +1967,6 @@ bool cSetInfoOmHakuryuu::applyParam(cOmControl::InputLot& param) const {
 }
 
 void cSetInfoOmHakuryuu::copy(cSetInfo* p) {
-    // Approximate from the ELF
     this->cSetInfoOm::copy(p);
     const MtDTI& t0 = p->getDTI();
     MT_CTSTR v0_1 = cSetInfoOmHakuryuu::DTI.mName;
@@ -2365,10 +1985,6 @@ void cSetInfoOmHakuryuu::copy(cSetInfo* p) {
     }
 }
 
-inline cSetInfoOmHakuryuu::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cSetInfoOmHakuryuu::MyDTI cSetInfoOmHakuryuu::DTI("cSetInfoOmHakuryuu", &::cSetInfoOm::DTI, 120ul, 0u, 0u);
-
 MtObject* cSetInfoOmHakuryuu::MyDTI::newInstance() const {
     return new (16u) cSetInfoOmHakuryuu;
 }
@@ -2385,7 +2001,7 @@ cSetInfoOmHeal::cSetInfoOmHeal() {
     mHealType = 0;
 }
 
-__attribute__((noinline)) cSetInfoOmHeal::~cSetInfoOmHeal() {
+cSetInfoOmHeal::~cSetInfoOmHeal() {
 }
 
 void cSetInfoOmHeal::createProperty(MtPropertyList& s) {
@@ -2393,7 +2009,7 @@ void cSetInfoOmHeal::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mHealType", &mHealType, 0u, 0u);
 }
 
-__attribute__((weak)) void cSetInfoOmHeal::createToolProperty(MtPropertyList& s) {
+void cSetInfoOmHeal::createToolProperty(MtPropertyList& s) {
 }
 
 MtUI* cSetInfoOmHeal::createUI(MtProperty& prop) {
@@ -2411,42 +2027,13 @@ bool cSetInfoOmHeal::save(MtDataWriter& w) {
 }
 
 bool cSetInfoOmHeal::applyInfo(cUnit* pu) const {
-    // Approximate from the ELF
-    if (this->cSetInfoCoord::applyInfo(pu)) {
-        const MtDTI& t0 = pu->getDTI();
-        MT_CTSTR v0_1 = uOmModel::DTI.mName;
-        const MtDTI* v0_0 = &t0;
-        bool b1_0;
-        const MtDTI* v1_1;
-        MT_CTSTR v1_2;
-        for (;;) {
-            if (v0_1 != v0_0->mName) {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    return false;
-                }
-            } else {
-                const MtDTI& t1 = pu->getDTI();
-                v1_2 = uOmModel::DTI.mName;
-                b1_0 = true;
-                v1_1 = &t1;
-                break;
-            }
-        }
-        for (;;) {
-            if (v1_2 == v1_1->mName) {
-                return b1_0;
-            } else {
-                if (v1_1->mpParent != nullptr) {
-                    v1_1 = v1_1->mpParent;
-                } else {
-                    break;
-                }
-            }
-        }
+    if (!cSetInfoOm::applyInfo(pu)) {
+        return false;
     }
-    return false;
+    if (!pu->isKindOf(uOmModel::DTI)) {
+        return false;
+    }
+    return true;
 }
 
 bool cSetInfoOmHeal::applyParam(cOmControl::InputLot& param) const {
@@ -2456,7 +2043,6 @@ bool cSetInfoOmHeal::applyParam(cOmControl::InputLot& param) const {
 }
 
 void cSetInfoOmHeal::copy(cSetInfo* p) {
-    // Approximate from the ELF
     this->cSetInfoOm::copy(p);
     const MtDTI& t0 = p->getDTI();
     MT_CTSTR v0_1 = cSetInfoOmHeal::DTI.mName;
@@ -2475,10 +2061,6 @@ void cSetInfoOmHeal::copy(cSetInfo* p) {
     }
 }
 
-inline cSetInfoOmHeal::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cSetInfoOmHeal::MyDTI cSetInfoOmHeal::DTI("cSetInfoOmHeal", &::cSetInfoOm::DTI, 120ul, 0u, 0u);
-
 MtObject* cSetInfoOmHeal::MyDTI::newInstance() const {
     return new (16u) cSetInfoOmHeal;
 }
@@ -2495,7 +2077,7 @@ cSetInfoOmLadder::cSetInfoOmLadder() {
     mHeight = 5;
 }
 
-__attribute__((noinline)) cSetInfoOmLadder::~cSetInfoOmLadder() {
+cSetInfoOmLadder::~cSetInfoOmLadder() {
 }
 
 void cSetInfoOmLadder::createProperty(MtPropertyList& s) {
@@ -2503,7 +2085,7 @@ void cSetInfoOmLadder::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mHeight", &mHeight, 0u, 0u);
 }
 
-__attribute__((weak)) void cSetInfoOmLadder::createToolProperty(MtPropertyList& s) {
+void cSetInfoOmLadder::createToolProperty(MtPropertyList& s) {
 }
 
 MtUI* cSetInfoOmLadder::createUI(MtProperty& prop) {
@@ -2521,42 +2103,13 @@ bool cSetInfoOmLadder::save(MtDataWriter& w) {
 }
 
 bool cSetInfoOmLadder::applyInfo(cUnit* pu) const {
-    // Approximate from the ELF
-    if (this->cSetInfoCoord::applyInfo(pu)) {
-        const MtDTI& t0 = pu->getDTI();
-        MT_CTSTR v0_1 = uOmModel::DTI.mName;
-        const MtDTI* v0_0 = &t0;
-        bool b1_0;
-        const MtDTI* v1_1;
-        MT_CTSTR v1_2;
-        for (;;) {
-            if (v0_1 != v0_0->mName) {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    return false;
-                }
-            } else {
-                const MtDTI& t1 = pu->getDTI();
-                v1_2 = uOmModel::DTI.mName;
-                b1_0 = true;
-                v1_1 = &t1;
-                break;
-            }
-        }
-        for (;;) {
-            if (v1_2 == v1_1->mName) {
-                return b1_0;
-            } else {
-                if (v1_1->mpParent != nullptr) {
-                    v1_1 = v1_1->mpParent;
-                } else {
-                    break;
-                }
-            }
-        }
+    if (!cSetInfoOm::applyInfo(pu)) {
+        return false;
     }
-    return false;
+    if (!pu->isKindOf(uOmModel::DTI)) {
+        return false;
+    }
+    return true;
 }
 
 bool cSetInfoOmLadder::applyParam(cOmControl::InputLot& param) const {
@@ -2566,7 +2119,6 @@ bool cSetInfoOmLadder::applyParam(cOmControl::InputLot& param) const {
 }
 
 void cSetInfoOmLadder::copy(cSetInfo* p) {
-    // Approximate from the ELF
     this->cSetInfoOm::copy(p);
     const MtDTI& t0 = p->getDTI();
     MT_CTSTR v0_1 = cSetInfoOmLadder::DTI.mName;
@@ -2585,10 +2137,6 @@ void cSetInfoOmLadder::copy(cSetInfo* p) {
     }
 }
 
-inline cSetInfoOmLadder::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cSetInfoOmLadder::MyDTI cSetInfoOmLadder::DTI("cSetInfoOmLadder", &::cSetInfoOm::DTI, 120ul, 0u, 0u);
-
 MtObject* cSetInfoOmLadder::MyDTI::newInstance() const {
     return new (16u) cSetInfoOmLadder;
 }
@@ -2606,7 +2154,7 @@ cSetInfoOmLever::cSetInfoOmLever() {
     mCamEvNo = -1;
 }
 
-__attribute__((noinline)) cSetInfoOmLever::~cSetInfoOmLever() {
+cSetInfoOmLever::~cSetInfoOmLever() {
 }
 
 void cSetInfoOmLever::createProperty(MtPropertyList& s) {
@@ -2615,7 +2163,7 @@ void cSetInfoOmLever::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mCamEvNo", &mCamEvNo, 0u, 0u);
 }
 
-__attribute__((weak)) void cSetInfoOmLever::createToolProperty(MtPropertyList& s) {
+void cSetInfoOmLever::createToolProperty(MtPropertyList& s) {
 }
 
 bool cSetInfoOmLever::load(MtDataReader& r) {
@@ -2626,7 +2174,6 @@ bool cSetInfoOmLever::load(MtDataReader& r) {
 }
 
 bool cSetInfoOmLever::save(MtDataWriter& w) {
-    // Approximate from the ELF
     bool t0 = mbReqLever;
     if (w.mSeekPt >= w.mBufsiz) {
         w.flush();
@@ -2639,42 +2186,13 @@ bool cSetInfoOmLever::save(MtDataWriter& w) {
 }
 
 bool cSetInfoOmLever::applyInfo(cUnit* pu) const {
-    // Approximate from the ELF
-    if (this->cSetInfoCoord::applyInfo(pu)) {
-        const MtDTI& t0 = pu->getDTI();
-        MT_CTSTR v0_1 = uOmModel::DTI.mName;
-        const MtDTI* v0_0 = &t0;
-        bool b1_0;
-        const MtDTI* v1_1;
-        MT_CTSTR v1_2;
-        for (;;) {
-            if (v0_1 != v0_0->mName) {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    return false;
-                }
-            } else {
-                const MtDTI& t1 = pu->getDTI();
-                v1_2 = uOmModel::DTI.mName;
-                b1_0 = true;
-                v1_1 = &t1;
-                break;
-            }
-        }
-        for (;;) {
-            if (v1_2 == v1_1->mName) {
-                return b1_0;
-            } else {
-                if (v1_1->mpParent != nullptr) {
-                    v1_1 = v1_1->mpParent;
-                } else {
-                    break;
-                }
-            }
-        }
+    if (!cSetInfoOm::applyInfo(pu)) {
+        return false;
     }
-    return false;
+    if (!pu->isKindOf(uOmModel::DTI)) {
+        return false;
+    }
+    return true;
 }
 
 bool cSetInfoOmLever::applyParam(cOmControl::InputLot& param) const {
@@ -2686,7 +2204,6 @@ bool cSetInfoOmLever::applyParam(cOmControl::InputLot& param) const {
 }
 
 void cSetInfoOmLever::copy(cSetInfo* p) {
-    // Approximate from the ELF
     this->cSetInfoOm::copy(p);
     const MtDTI& t0 = p->getDTI();
     MT_CTSTR v0_1 = cSetInfoOmLever::DTI.mName;
@@ -2707,10 +2224,6 @@ void cSetInfoOmLever::copy(cSetInfo* p) {
     }
 }
 
-inline cSetInfoOmLever::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cSetInfoOmLever::MyDTI cSetInfoOmLever::DTI("cSetInfoOmLever", &::cSetInfoOm::DTI, 128ul, 0u, 0u);
-
 MtObject* cSetInfoOmLever::MyDTI::newInstance() const {
     return new (16u) cSetInfoOmLever;
 }
@@ -2723,13 +2236,13 @@ void* cSetInfoOmNav::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-__attribute__((noinline)) cSetInfoOmNav::cSetInfoOmNav() {
-        mNavOBBExtent.x = 50.0f;
-        mNavOBBExtent.y = 50.0f;
-        mNavOBBExtent.z = 50.0f;
+cSetInfoOmNav::cSetInfoOmNav() {
+    mNavOBBExtent.x = 50.0f;
+    mNavOBBExtent.y = 50.0f;
+    mNavOBBExtent.z = 50.0f;
 }
 
-__attribute__((noinline)) cSetInfoOmNav::~cSetInfoOmNav() {
+cSetInfoOmNav::~cSetInfoOmNav() {
 }
 
 void cSetInfoOmNav::createProperty(MtPropertyList& s) {
@@ -2737,7 +2250,7 @@ void cSetInfoOmNav::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mNavOBBExtent", &mNavOBBExtent, 0u, 0u);
 }
 
-__attribute__((weak)) void cSetInfoOmNav::createToolProperty(MtPropertyList& s) {
+void cSetInfoOmNav::createToolProperty(MtPropertyList& s) {
 }
 
 MtUI* cSetInfoOmNav::createUI(MtProperty& prop) {
@@ -2750,7 +2263,6 @@ bool cSetInfoOmNav::load(MtDataReader& r) {
 }
 
 bool cSetInfoOmNav::save(MtDataWriter& w) {
-    // Approximate from the ELF
     MtFloat3 frame56;
     frame56.x = mNavOBBExtent.x;
     frame56.y = mNavOBBExtent.y;
@@ -2760,42 +2272,13 @@ bool cSetInfoOmNav::save(MtDataWriter& w) {
 }
 
 bool cSetInfoOmNav::applyInfo(cUnit* pu) const {
-    // Approximate from the ELF
-    if (this->cSetInfoCoord::applyInfo(pu)) {
-        const MtDTI& t0 = pu->getDTI();
-        MT_CTSTR v0_1 = uOmModel::DTI.mName;
-        const MtDTI* v0_0 = &t0;
-        bool b1_0;
-        const MtDTI* v1_1;
-        MT_CTSTR v1_2;
-        for (;;) {
-            if (v0_1 != v0_0->mName) {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    return false;
-                }
-            } else {
-                const MtDTI& t1 = pu->getDTI();
-                v1_2 = uOmModel::DTI.mName;
-                b1_0 = true;
-                v1_1 = &t1;
-                break;
-            }
-        }
-        for (;;) {
-            if (v1_2 == v1_1->mName) {
-                return b1_0;
-            } else {
-                if (v1_1->mpParent != nullptr) {
-                    v1_1 = v1_1->mpParent;
-                } else {
-                    break;
-                }
-            }
-        }
+    if (!cSetInfoOm::applyInfo(pu)) {
+        return false;
     }
-    return false;
+    if (!pu->isKindOf(uOmModel::DTI)) {
+        return false;
+    }
+    return true;
 }
 
 bool cSetInfoOmNav::applyParam(cOmControl::InputLot& param) const {
@@ -2805,7 +2288,6 @@ bool cSetInfoOmNav::applyParam(cOmControl::InputLot& param) const {
 }
 
 void cSetInfoOmNav::copy(cSetInfo* p) {
-    // Approximate from the ELF
     this->cSetInfoOm::copy(p);
     const MtDTI& t0 = p->getDTI();
     MT_CTSTR v0_1 = cSetInfoOmNav::DTI.mName;
@@ -2827,12 +2309,7 @@ void cSetInfoOmNav::copy(cSetInfo* p) {
     }
 }
 
-inline cSetInfoOmNav::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cSetInfoOmNav::MyDTI cSetInfoOmNav::DTI("cSetInfoOmNav", &::cSetInfoOm::DTI, 128ul, 0u, 0u);
-
 MtObject* cSetInfoOmNav::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cSetInfoOmNav;
 }
 
@@ -2840,7 +2317,7 @@ const MtDTI& cSetInfoOmOldDoor::getDTI() const {
     return cSetInfoOmOldDoor::DTI;
 }
 
-__attribute__((noinline)) cSetInfoOmOldDoor::~cSetInfoOmOldDoor() {
+cSetInfoOmOldDoor::~cSetInfoOmOldDoor() {
 }
 
 void cSetInfoOmOldDoor::createProperty(MtPropertyList& s) {
@@ -2858,7 +2335,7 @@ void cSetInfoOmOldDoor::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mID[2]", &mID[2], 0u, 0u);
 }
 
-__attribute__((weak)) void cSetInfoOmOldDoor::createToolProperty(MtPropertyList& s) {
+void cSetInfoOmOldDoor::createToolProperty(MtPropertyList& s) {
 }
 
 MtUI* cSetInfoOmOldDoor::createUI(MtProperty& prop) {
@@ -2881,7 +2358,6 @@ bool cSetInfoOmOldDoor::load(MtDataReader& r) {
 }
 
 bool cSetInfoOmOldDoor::save(MtDataWriter& w) {
-    // Approximate from the ELF
     bool t0 = mIsQuest;
     if (w.mSeekPt >= w.mBufsiz) {
         w.flush();
@@ -2902,51 +2378,41 @@ bool cSetInfoOmOldDoor::save(MtDataWriter& w) {
 }
 
 bool cSetInfoOmOldDoor::applyInfo(cUnit* pu) const {
-    // Approximate from the ELF
-    if (this->cSetInfoCoord::applyInfo(pu)) {
-        const MtDTI& t0 = pu->getDTI();
-        MT_CTSTR v0_1 = uOmModel::DTI.mName;
-        const MtDTI* v0_0 = &t0;
-        bool b1_0;
-        const MtDTI* v1_1;
-        MT_CTSTR v1_2;
-        for (;;) {
-            if (v0_1 != v0_0->mName) {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    return false;
-                }
-            } else {
-                const MtDTI& t1 = pu->getDTI();
-                v1_2 = uOmModel::DTI.mName;
-                b1_0 = true;
-                v1_1 = &t1;
-                break;
-            }
-        }
-        for (;;) {
-            if (v1_2 == v1_1->mName) {
-                return b1_0;
-            } else {
-                if (v1_1->mpParent != nullptr) {
-                    v1_1 = v1_1->mpParent;
-                } else {
-                    break;
-                }
-            }
-        }
+    if (!cSetInfoOm::applyInfo(pu)) {
+        return false;
     }
-    return false;
+    if (!pu->isKindOf(uOmModel::DTI)) {
+        return false;
+    }
+    return true;
 }
 
-__attribute__((weak)) bool cSetInfoOmOldDoor::applyParam(cOmControl::InputLot& param) const {
-    DDON_STUB("cSetInfoOmOldDoor::applyParam")
-    return {};
+bool cSetInfoOmOldDoor::applyParam(cOmControl::InputLot& param) const {
+    cSetInfoOm::applyParam(param);
+    for (u32 i = 0; i < 3; i++) {
+        u32 group_id = mGroup[i];
+        if (param.mpGroupParam != nullptr && param.mpGroupParam->isParts()) {
+            group_id = param.mLayoutId.mLayoutID / 10240 * 10 + group_id % 10;
+        }
+        u32 inner_id = (mID[i] >> 5) & 31;
+        u32 uniqueId;
+        if (mIsQuest) {
+            uniqueId = nLayout::createUniqueIDQuestSet(mQuestId, sGame::getInstance()->getStageNo(), static_cast<u16>(group_id), mID[i]);
+            if (mQuestId == 0) {
+                uniqueId = 0;
+            }
+        } else {
+            uniqueId = nLayout::createUniqueID(static_cast<nLayout::U_KIND>(mKind[i]), static_cast<u16>(group_id), mID[i], inner_id, sGame::getInstance()->getStageNo());
+            if (mKind[i] == nLayout::U_NONE) {
+                uniqueId = 0;
+            }
+        }
+        param.mUID[i] = uniqueId;
+    }
+    return true;
 }
 
 void cSetInfoOmOldDoor::copy(cSetInfo* p) {
-    // Approximate from the ELF
     this->cSetInfoOm::copy(p);
     const MtDTI& t0 = p->getDTI();
     MT_CTSTR v0_1 = cSetInfoOmOldDoor::DTI.mName;
@@ -2975,12 +2441,7 @@ void cSetInfoOmOldDoor::copy(cSetInfo* p) {
     }
 }
 
-inline cSetInfoOmOldDoor::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cSetInfoOmOldDoor::MyDTI cSetInfoOmOldDoor::DTI("cSetInfoOmOldDoor", &::cSetInfoOm::DTI, 136ul, 0u, 0u);
-
 MtObject* cSetInfoOmOldDoor::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cSetInfoOmOldDoor;
 }
 
@@ -2988,15 +2449,18 @@ const MtDTI& cSetInfoOmOneWay::getDTI() const {
     return cSetInfoOmOneWay::DTI;
 }
 
-__attribute__((noinline)) cSetInfoOmOneWay::~cSetInfoOmOneWay() {
+cSetInfoOmOneWay::~cSetInfoOmOneWay() {
 }
 
-__attribute__((weak)) void cSetInfoOmOneWay::createProperty(MtPropertyList& s) {
-    DDON_STUB("cSetInfoOmOneWay::createProperty")
-    /* stub */
+void cSetInfoOmOneWay::createProperty(MtPropertyList& s) {
+    cSetInfoOmEx::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mWarpPos[0]", &mWarpPos[0], 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mWarpPos[1]", &mWarpPos[1], 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mWarpPos[2]", &mWarpPos[2], 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mWarpPos[3]", &mWarpPos[3], 0u, 0u);
 }
 
-__attribute__((weak)) void cSetInfoOmOneWay::createToolProperty(MtPropertyList& s) {
+void cSetInfoOmOneWay::createToolProperty(MtPropertyList& s) {
 }
 
 bool cSetInfoOmOneWay::load(MtDataReader& r) {
@@ -3008,7 +2472,7 @@ bool cSetInfoOmOneWay::load(MtDataReader& r) {
     return this->cSetInfoOm::load(r);
 }
 
-__attribute__((weak)) bool cSetInfoOmOneWay::save(MtDataWriter& w) {
+bool cSetInfoOmOneWay::save(MtDataWriter& w) {
     nDDOIO::writeData(w, mWarpPos[0]);
     nDDOIO::writeData(w, mWarpPos[1]);
     nDDOIO::writeData(w, mWarpPos[2]);
@@ -3018,58 +2482,13 @@ __attribute__((weak)) bool cSetInfoOmOneWay::save(MtDataWriter& w) {
 }
 
 bool cSetInfoOmOneWay::applyInfo(cUnit* pu) const {
-    // Approximate from the ELF
-    if (this->cSetInfoCoord::applyInfo(pu)) {
-        const MtDTI& t0 = pu->getDTI();
-        MT_CTSTR v0_1 = uOmModel::DTI.mName;
-        const MtDTI* v0_0 = &t0;
-        const MtDTI* v1_0;
-        MT_CTSTR v1_1;
-        for (;;) {
-            if (v0_1 != v0_0->mName) {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    return false;
-                }
-            } else {
-                const MtDTI& t1 = pu->getDTI();
-                v1_1 = uOmModel::DTI.mName;
-                v1_0 = &t1;
-                break;
-            }
-        }
-        bool b2_0;
-        const MtDTI* v2_1;
-        MT_CTSTR v2_2;
-        for (;;) {
-            if (v1_1 != v1_0->mName) {
-                if (v1_0->mpParent != nullptr) {
-                    v1_0 = v1_0->mpParent;
-                } else {
-                    return false;
-                }
-            } else {
-                const MtDTI& t2 = pu->getDTI();
-                v2_2 = uOmModel::DTI.mName;
-                b2_0 = true;
-                v2_1 = &t2;
-                break;
-            }
-        }
-        for (;;) {
-            if (v2_2 == v2_1->mName) {
-                return b2_0;
-            } else {
-                if (v2_1->mpParent != nullptr) {
-                    v2_1 = v2_1->mpParent;
-                } else {
-                    break;
-                }
-            }
-        }
+    if (!cSetInfoOmEx::applyInfo(pu)) {
+        return false;
     }
-    return false;
+    if (!pu->isKindOf(uOmModel::DTI)) {
+        return false;
+    }
+    return true;
 }
 
 bool cSetInfoOmOneWay::applyParam(cOmControl::InputLot& param) const {
@@ -3083,7 +2502,6 @@ bool cSetInfoOmOneWay::applyParam(cOmControl::InputLot& param) const {
 }
 
 void cSetInfoOmOneWay::copy(cSetInfo* p) {
-    // Approximate from the ELF
     this->cSetInfoOm::copy(p);
     const MtDTI& t0 = p->getDTI();
     MT_CTSTR v0_1 = cSetInfoOmEx::DTI.mName;
@@ -3131,11 +2549,7 @@ void cSetInfoOmOneWay::copy(cSetInfo* p) {
     }
 }
 
-inline cSetInfoOmOneWay::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cSetInfoOmOneWay::MyDTI cSetInfoOmOneWay::DTI("cSetInfoOmOneWay", &::cSetInfoOmEx::DTI, 192ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cSetInfoOmOneWay::MyDTI::newInstance() const {
+MtObject* cSetInfoOmOneWay::MyDTI::newInstance() const {
     return new (16u) cSetInfoOmOneWay;
 }
 
@@ -3154,7 +2568,7 @@ cSetInfoOmRange::cSetInfoOmRange() {
     mIsOneTime = true;
 }
 
-__attribute__((noinline)) cSetInfoOmRange::~cSetInfoOmRange() {
+cSetInfoOmRange::~cSetInfoOmRange() {
 }
 
 void cSetInfoOmRange::createProperty(MtPropertyList& s) {
@@ -3165,16 +2579,18 @@ void cSetInfoOmRange::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mIsOneTime", &mIsOneTime, 0u, 0u);
 }
 
-__attribute__((weak)) void cSetInfoOmRange::createToolProperty(MtPropertyList& s) {
+void cSetInfoOmRange::createToolProperty(MtPropertyList& s) {
 }
 
-__attribute__((weak)) bool cSetInfoOmRange::load(MtDataReader& r) {
-    DDON_STUB("cSetInfoOmRange::load")
-    return {};
+bool cSetInfoOmRange::load(MtDataReader& r) {
+    nDDOIO::readData(r, mRange);
+    nDDOIO::readData(r, mGrp);
+    nDDOIO::readData(r, mIsAll);
+    nDDOIO::readData(r, mIsOneTime);
+    return cSetInfoOm::load(r);
 }
 
 bool cSetInfoOmRange::save(MtDataWriter& w) {
-    // Approximate from the ELF
     w.writeF32(mRange);
     w.writeU32(mGrp);
     bool t0 = mIsAll;
@@ -3209,42 +2625,13 @@ bool cSetInfoOmRange::save(MtDataWriter& w) {
 }
 
 bool cSetInfoOmRange::applyInfo(cUnit* pu) const {
-    // Approximate from the ELF
-    if (this->cSetInfoCoord::applyInfo(pu)) {
-        const MtDTI& t0 = pu->getDTI();
-        MT_CTSTR v0_1 = uOmModel::DTI.mName;
-        const MtDTI* v0_0 = &t0;
-        bool b1_0;
-        const MtDTI* v1_1;
-        MT_CTSTR v1_2;
-        for (;;) {
-            if (v0_1 != v0_0->mName) {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    return false;
-                }
-            } else {
-                const MtDTI& t1 = pu->getDTI();
-                v1_2 = uOmModel::DTI.mName;
-                b1_0 = true;
-                v1_1 = &t1;
-                break;
-            }
-        }
-        for (;;) {
-            if (v1_2 == v1_1->mName) {
-                return b1_0;
-            } else {
-                if (v1_1->mpParent != nullptr) {
-                    v1_1 = v1_1->mpParent;
-                } else {
-                    break;
-                }
-            }
-        }
+    if (!cSetInfoOm::applyInfo(pu)) {
+        return false;
     }
-    return false;
+    if (!pu->isKindOf(uOmModel::DTI)) {
+        return false;
+    }
+    return true;
 }
 
 bool cSetInfoOmRange::applyParam(cOmControl::InputLot& param) const {
@@ -3257,7 +2644,6 @@ bool cSetInfoOmRange::applyParam(cOmControl::InputLot& param) const {
 }
 
 void cSetInfoOmRange::copy(cSetInfo* p) {
-    // Approximate from the ELF
     this->cSetInfoOm::copy(p);
     const MtDTI& t0 = p->getDTI();
     MT_CTSTR v0_1 = cSetInfoOmRange::DTI.mName;
@@ -3279,10 +2665,6 @@ void cSetInfoOmRange::copy(cSetInfo* p) {
     }
 }
 
-inline cSetInfoOmRange::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cSetInfoOmRange::MyDTI cSetInfoOmRange::DTI("cSetInfoOmRange", &::cSetInfoOm::DTI, 128ul, 0u, 0u);
-
 MtObject* cSetInfoOmRange::MyDTI::newInstance() const {
     return new (16u) cSetInfoOmRange;
 }
@@ -3301,7 +2683,7 @@ cSetInfoOmText::cSetInfoOmText() {
     mTextType = 0;
 }
 
-__attribute__((noinline)) cSetInfoOmText::~cSetInfoOmText() {
+cSetInfoOmText::~cSetInfoOmText() {
 }
 
 void cSetInfoOmText::createProperty(MtPropertyList& s) {
@@ -3311,7 +2693,7 @@ void cSetInfoOmText::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mTextType", &mTextType, 0u, 0u);
 }
 
-__attribute__((weak)) void cSetInfoOmText::createToolProperty(MtPropertyList& s) {
+void cSetInfoOmText::createToolProperty(MtPropertyList& s) {
 }
 
 MtUI* cSetInfoOmText::createUI(MtProperty& prop) {
@@ -3333,42 +2715,13 @@ bool cSetInfoOmText::save(MtDataWriter& w) {
 }
 
 bool cSetInfoOmText::applyInfo(cUnit* pu) const {
-    // Approximate from the ELF
-    if (this->cSetInfoCoord::applyInfo(pu)) {
-        const MtDTI& t0 = pu->getDTI();
-        MT_CTSTR v0_1 = uOmModel::DTI.mName;
-        const MtDTI* v0_0 = &t0;
-        bool b1_0;
-        const MtDTI* v1_1;
-        MT_CTSTR v1_2;
-        for (;;) {
-            if (v0_1 != v0_0->mName) {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    return false;
-                }
-            } else {
-                const MtDTI& t1 = pu->getDTI();
-                v1_2 = uOmModel::DTI.mName;
-                b1_0 = true;
-                v1_1 = &t1;
-                break;
-            }
-        }
-        for (;;) {
-            if (v1_2 == v1_1->mName) {
-                return b1_0;
-            } else {
-                if (v1_1->mpParent != nullptr) {
-                    v1_1 = v1_1->mpParent;
-                } else {
-                    break;
-                }
-            }
-        }
+    if (!cSetInfoOm::applyInfo(pu)) {
+        return false;
     }
-    return false;
+    if (!pu->isKindOf(uOmModel::DTI)) {
+        return false;
+    }
+    return true;
 }
 
 bool cSetInfoOmText::applyParam(cOmControl::InputLot& param) const {
@@ -3380,7 +2733,6 @@ bool cSetInfoOmText::applyParam(cOmControl::InputLot& param) const {
 }
 
 void cSetInfoOmText::copy(cSetInfo* p) {
-    // Approximate from the ELF
     this->cSetInfoOm::copy(p);
     const MtDTI& t0 = p->getDTI();
     MT_CTSTR v0_1 = cSetInfoOmText::DTI.mName;
@@ -3401,10 +2753,6 @@ void cSetInfoOmText::copy(cSetInfo* p) {
     }
 }
 
-inline cSetInfoOmText::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cSetInfoOmText::MyDTI cSetInfoOmText::DTI("cSetInfoOmText", &::cSetInfoOm::DTI, 128ul, 0u, 0u);
-
 MtObject* cSetInfoOmText::MyDTI::newInstance() const {
     return new (16u) cSetInfoOmText;
 }
@@ -3420,18 +2768,17 @@ void* cSetInfoOmTreasureBox::operator new(size_t sz, void* p_addr) {
 cSetInfoOmTreasureBox::cSetInfoOmTreasureBox() {
 }
 
-__attribute__((noinline)) cSetInfoOmTreasureBox::~cSetInfoOmTreasureBox() {
+cSetInfoOmTreasureBox::~cSetInfoOmTreasureBox() {
 }
 
 void cSetInfoOmTreasureBox::createProperty(MtPropertyList& s) {
     this->cSetInfoOmGather::createProperty(s);
 }
 
-__attribute__((weak)) void cSetInfoOmTreasureBox::createToolProperty(MtPropertyList& s) {
+void cSetInfoOmTreasureBox::createToolProperty(MtPropertyList& s) {
 }
 
 bool cSetInfoOmTreasureBox::load(MtDataReader& r) {
-    // Approximate from the ELF
     u32 t0 = r.readU32();
     mItemListID = t0;
     u32 t2 = r.readU32();
@@ -3460,7 +2807,6 @@ bool cSetInfoOmTreasureBox::load(MtDataReader& r) {
 }
 
 bool cSetInfoOmTreasureBox::save(MtDataWriter& w) {
-    // Approximate from the ELF
     w.writeU32(mItemListID);
     w.writeU32(mGatheringType);
     bool t0 = mIsGatherEnemy;
@@ -3473,58 +2819,13 @@ bool cSetInfoOmTreasureBox::save(MtDataWriter& w) {
 }
 
 bool cSetInfoOmTreasureBox::applyInfo(cUnit* pu) const {
-    // Approximate from the ELF
-    if (this->cSetInfoCoord::applyInfo(pu)) {
-        const MtDTI& t0 = pu->getDTI();
-        MT_CTSTR v0_1 = uOmModel::DTI.mName;
-        const MtDTI* v0_0 = &t0;
-        const MtDTI* v1_0;
-        MT_CTSTR v1_1;
-        for (;;) {
-            if (v0_1 != v0_0->mName) {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    return false;
-                }
-            } else {
-                const MtDTI& t1 = pu->getDTI();
-                v1_1 = uOmModel::DTI.mName;
-                v1_0 = &t1;
-                break;
-            }
-        }
-        bool b2_0;
-        const MtDTI* v2_1;
-        MT_CTSTR v2_2;
-        for (;;) {
-            if (v1_1 != v1_0->mName) {
-                if (v1_0->mpParent != nullptr) {
-                    v1_0 = v1_0->mpParent;
-                } else {
-                    return false;
-                }
-            } else {
-                const MtDTI& t2 = pu->getDTI();
-                v2_2 = uOmModel::DTI.mName;
-                b2_0 = true;
-                v2_1 = &t2;
-                break;
-            }
-        }
-        for (;;) {
-            if (v2_2 == v2_1->mName) {
-                return b2_0;
-            } else {
-                if (v2_1->mpParent != nullptr) {
-                    v2_1 = v2_1->mpParent;
-                } else {
-                    break;
-                }
-            }
-        }
+    if (!cSetInfoOmGather::applyInfo(pu)) {
+        return false;
     }
-    return false;
+    if (!pu->isKindOf(uOmModel::DTI)) {
+        return false;
+    }
+    return true;
 }
 
 bool cSetInfoOmTreasureBox::applyParam(cOmControl::InputLot& param) const {
@@ -3535,7 +2836,6 @@ bool cSetInfoOmTreasureBox::applyParam(cOmControl::InputLot& param) const {
 }
 
 void cSetInfoOmTreasureBox::copy(cSetInfo* p) {
-    // Approximate from the ELF
     this->cSetInfoOm::copy(p);
     const MtDTI& t0 = p->getDTI();
     MT_CTSTR v0_1 = cSetInfoOmGather::DTI.mName;
@@ -3556,10 +2856,6 @@ void cSetInfoOmTreasureBox::copy(cSetInfo* p) {
     }
 }
 
-inline cSetInfoOmTreasureBox::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cSetInfoOmTreasureBox::MyDTI cSetInfoOmTreasureBox::DTI("cSetInfoOmTreasureBox", &::cSetInfoOmGather::DTI, 128ul, 0u, 0u);
-
 MtObject* cSetInfoOmTreasureBox::MyDTI::newInstance() const {
     return new (16u) cSetInfoOmTreasureBox;
 }
@@ -3572,7 +2868,7 @@ void* cSetInfoOmWall::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-__attribute__((noinline)) cSetInfoOmWall::cSetInfoOmWall() {
+cSetInfoOmWall::cSetInfoOmWall() {
     mWallType = 0;
     MtVector3 extent;
     extent.x = 50.0f;
@@ -3586,7 +2882,7 @@ __attribute__((noinline)) cSetInfoOmWall::cSetInfoOmWall() {
     *reinterpret_cast<t0*>(&mNavOBB.coord.m[3]) = *reinterpret_cast<const t0*>(&MtMatrix::Identity.m[3]);
 }
 
-__attribute__((noinline)) cSetInfoOmWall::~cSetInfoOmWall() {
+cSetInfoOmWall::~cSetInfoOmWall() {
 }
 
 void cSetInfoOmWall::createProperty(MtPropertyList& s) {
@@ -3595,10 +2891,10 @@ void cSetInfoOmWall::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mNavOBB", &mNavOBB, 0u, 0u);
 }
 
-__attribute__((weak)) void cSetInfoOmWall::createToolProperty(MtPropertyList& s) {
+void cSetInfoOmWall::createToolProperty(MtPropertyList& s) {
 }
 
-__attribute__((weak)) bool cSetInfoOmWall::load(MtDataReader& r) {
+bool cSetInfoOmWall::load(MtDataReader& r) {
     nDDOIO::readData(r, mWallType);
     typedef float t0 __attribute__((vector_size(16), aligned(1)));
     MtFloat4 t1 = r.readV4();
@@ -3613,7 +2909,7 @@ __attribute__((weak)) bool cSetInfoOmWall::load(MtDataReader& r) {
     return this->cSetInfoOm::load(r);
 }
 
-__attribute__((weak)) bool cSetInfoOmWall::save(MtDataWriter& w) {
+bool cSetInfoOmWall::save(MtDataWriter& w) {
     nDDOIO::writeData(w, mWallType);
     nDDOIO::writeData(w, mNavOBB.coord);
     nDDOIO::writeData(w, mNavOBB.extent);
@@ -3621,46 +2917,16 @@ __attribute__((weak)) bool cSetInfoOmWall::save(MtDataWriter& w) {
 }
 
 bool cSetInfoOmWall::applyInfo(cUnit* pu) const {
-    // Approximate from the ELF
-    if (this->cSetInfoCoord::applyInfo(pu)) {
-        const MtDTI& t0 = pu->getDTI();
-        MT_CTSTR v0_1 = uOmModel::DTI.mName;
-        const MtDTI* v0_0 = &t0;
-        bool b1_0;
-        const MtDTI* v1_1;
-        MT_CTSTR v1_2;
-        for (;;) {
-            if (v0_1 != v0_0->mName) {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    return false;
-                }
-            } else {
-                const MtDTI& t1 = pu->getDTI();
-                v1_2 = uOmModel::DTI.mName;
-                b1_0 = true;
-                v1_1 = &t1;
-                break;
-            }
-        }
-        for (;;) {
-            if (v1_2 == v1_1->mName) {
-                return b1_0;
-            } else {
-                if (v1_1->mpParent != nullptr) {
-                    v1_1 = v1_1->mpParent;
-                } else {
-                    break;
-                }
-            }
-        }
+    if (!cSetInfoOm::applyInfo(pu)) {
+        return false;
     }
-    return false;
+    if (!pu->isKindOf(uOmModel::DTI)) {
+        return false;
+    }
+    return true;
 }
 
 bool cSetInfoOmWall::applyParam(cOmControl::InputLot& param) const {
-    // Approximate from the ELF
     this->cSetInfoOm::applyParam(param);
     param.mWallType = mWallType;
     param.mNavOBB.extent.x = mNavOBB.extent.x;
@@ -3677,16 +2943,37 @@ bool cSetInfoOmWall::applyParam(cOmControl::InputLot& param) const {
     return true;
 }
 
-__attribute__((weak)) void cSetInfoOmWall::copy(cSetInfo* p) {
-    DDON_STUB("cSetInfoOmWall::copy")
-    /* stub */
+void cSetInfoOmWall::copy(cSetInfo* p) {
+    this->cSetInfoOm::copy(p);
+    const MtDTI& t0 = p->getDTI();
+    MT_CTSTR v0_1 = cSetInfoOmWall::DTI.mName;
+    for (const MtDTI* v0_0 = &t0;;) {
+        if (v0_1 == v0_0->mName) {
+            cSetInfoOmWall* pSic = static_cast<cSetInfoOmWall*>(p);
+            mWallType = pSic->mWallType;
+            mNavOBB.extent.x = pSic->mNavOBB.extent.x;
+            mNavOBB.extent.y = pSic->mNavOBB.extent.y;
+            mNavOBB.extent.z = pSic->mNavOBB.extent.z;
+            mNavOBB.extent.pad_ = 0.0f;
+            mNavOBB.coord.m[0].x = pSic->mNavOBB.coord.m[0].x;
+            mNavOBB.coord.m[0].y = pSic->mNavOBB.coord.m[0].y;
+            mNavOBB.coord.m[0].z = pSic->mNavOBB.coord.m[0].z;
+            mNavOBB.coord.m[0].w = pSic->mNavOBB.coord.m[0].w;
+            mNavOBB.coord.m[1] = pSic->mNavOBB.coord.m[1];
+            mNavOBB.coord.m[2] = pSic->mNavOBB.coord.m[2];
+            mNavOBB.coord.m[3] = pSic->mNavOBB.coord.m[3];
+            return;
+        } else {
+            if (v0_0->mpParent != nullptr) {
+                v0_0 = v0_0->mpParent;
+            } else {
+                break;
+            }
+        }
+    }
 }
 
-inline cSetInfoOmWall::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cSetInfoOmWall::MyDTI cSetInfoOmWall::DTI("cSetInfoOmWall", &::cSetInfoOm::DTI, 208ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cSetInfoOmWall::MyDTI::newInstance() const {
+MtObject* cSetInfoOmWall::MyDTI::newInstance() const {
     return new (16u) cSetInfoOmWall;
 }
 
@@ -3698,20 +2985,20 @@ void* cSetInfoOmWarp::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-__attribute__((noinline)) cSetInfoOmWarp::cSetInfoOmWarp() {
-        for (u32 i = 0; i < 3; i++) {
-            mStageNo[i] = 0;
-            mStartPosNo[i] = 0;
-            mQuestNo[i] = 0;
-            mFlagNo[i] = 0;
-            mSpotId[i] = 0;
-        }
-        mTextType = 0;
-        mTextQuestNo = 0;
-        mTextNo = 0;
+cSetInfoOmWarp::cSetInfoOmWarp() {
+    for (u32 i = 0; i < 3; i++) {
+        mStageNo[i] = 0;
+        mStartPosNo[i] = 0;
+        mQuestNo[i] = 0;
+        mFlagNo[i] = 0;
+        mSpotId[i] = 0;
+    }
+    mTextType = 0;
+    mTextQuestNo = 0;
+    mTextNo = 0;
 }
 
-__attribute__((noinline)) cSetInfoOmWarp::~cSetInfoOmWarp() {
+cSetInfoOmWarp::~cSetInfoOmWarp() {
 }
 
 void cSetInfoOmWarp::createProperty(MtPropertyList& s) {
@@ -3726,7 +3013,7 @@ void cSetInfoOmWarp::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mTextNo", &mTextNo, 0u, 0u);
 }
 
-__attribute__((weak)) void cSetInfoOmWarp::createToolProperty(MtPropertyList& s) {
+void cSetInfoOmWarp::createToolProperty(MtPropertyList& s) {
 }
 
 MtUI* cSetInfoOmWarp::createUI(MtProperty& prop) {
@@ -3778,42 +3065,13 @@ bool cSetInfoOmWarp::save(MtDataWriter& w) {
 }
 
 bool cSetInfoOmWarp::applyInfo(cUnit* pu) const {
-    // Approximate from the ELF
-    if (this->cSetInfoCoord::applyInfo(pu)) {
-        const MtDTI& t0 = pu->getDTI();
-        MT_CTSTR v0_1 = uOmModel::DTI.mName;
-        const MtDTI* v0_0 = &t0;
-        bool b1_0;
-        const MtDTI* v1_1;
-        MT_CTSTR v1_2;
-        for (;;) {
-            if (v0_1 != v0_0->mName) {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    return false;
-                }
-            } else {
-                const MtDTI& t1 = pu->getDTI();
-                v1_2 = uOmModel::DTI.mName;
-                b1_0 = true;
-                v1_1 = &t1;
-                break;
-            }
-        }
-        for (;;) {
-            if (v1_2 == v1_1->mName) {
-                return b1_0;
-            } else {
-                if (v1_1->mpParent != nullptr) {
-                    v1_1 = v1_1->mpParent;
-                } else {
-                    break;
-                }
-            }
-        }
+    if (!cSetInfoOm::applyInfo(pu)) {
+        return false;
     }
-    return false;
+    if (!pu->isKindOf(uOmModel::DTI)) {
+        return false;
+    }
+    return true;
 }
 
 bool cSetInfoOmWarp::applyParam(cOmControl::InputLot& param) const {
@@ -3840,7 +3098,6 @@ bool cSetInfoOmWarp::applyParam(cOmControl::InputLot& param) const {
 }
 
 void cSetInfoOmWarp::copy(cSetInfo* p) {
-    // Approximate from the ELF
     this->cSetInfoOm::copy(p);
     const MtDTI& t0 = p->getDTI();
     MT_CTSTR v0_1 = cSetInfoOmWarp::DTI.mName;
@@ -3898,15 +3155,110 @@ static auto ddon_emit_0x01a60ee0 __attribute__((used)) = &cSetInfoOmWarp::setSpo
 
 static auto ddon_emit_0x01a60e50 __attribute__((used)) = &cSetInfoOmWarp::getDataNum;
 
-__attribute__((weak)) void cSetInfoOmWarp::setDataNum(u32) {
+void cSetInfoOmWarp::setDataNum(u32) {
 }
+
+MtObject* cSetInfoOmWarp::MyDTI::newInstance() const {
+    return new (16u) cSetInfoOmWarp;
+}
+
+inline cSetInfoOm::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cSetInfoOm::MyDTI cSetInfoOm::DTI("cSetInfoOm", &::cSetInfoCoord::DTI, 112ul, 0u, 0u);
+
+inline cSetInfoOmEx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cSetInfoOmEx::MyDTI cSetInfoOmEx::DTI("cSetInfoOmEx", &::cSetInfoOm::DTI, 120ul, 0u, 0u);
+
+inline cSetInfoOmGather::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cSetInfoOmGather::MyDTI cSetInfoOmGather::DTI("cSetInfoOmGather", &::cSetInfoOm::DTI, 128ul, 0u, 0u);
+
+inline cSetInfoOmNav::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cSetInfoOmNav::MyDTI cSetInfoOmNav::DTI("cSetInfoOmNav", &::cSetInfoOm::DTI, 128ul, 0u, 0u);
+
+inline cSetInfoOmHeal::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cSetInfoOmHeal::MyDTI cSetInfoOmHeal::DTI("cSetInfoOmHeal", &::cSetInfoOm::DTI, 120ul, 0u, 0u);
+
+inline cSetInfoOmLadder::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cSetInfoOmLadder::MyDTI cSetInfoOmLadder::DTI("cSetInfoOmLadder", &::cSetInfoOm::DTI, 120ul, 0u, 0u);
+
+inline cSetInfoOmDoor::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cSetInfoOmDoor::MyDTI cSetInfoOmDoor::DTI("cSetInfoOmDoor", &::cSetInfoOm::DTI, 160ul, 0u, 0u);
+
+inline cSetInfoOmOldDoor::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cSetInfoOmOldDoor::MyDTI cSetInfoOmOldDoor::DTI("cSetInfoOmOldDoor", &::cSetInfoOm::DTI, 136ul, 0u, 0u);
 
 inline cSetInfoOmWarp::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cSetInfoOmWarp::MyDTI cSetInfoOmWarp::DTI("cSetInfoOmWarp", &::cSetInfoOm::DTI, 184ul, 0u, 0u);
 
-MtObject* cSetInfoOmWarp::MyDTI::newInstance() const {
-    // Approximate from the ELF
-    return new (16u) cSetInfoOmWarp;
-}
+inline cSetInfoOmBoard::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cSetInfoOmBoard::MyDTI cSetInfoOmBoard::DTI("cSetInfoOmBoard", &::cSetInfoOm::DTI, 120ul, 0u, 0u);
+
+inline cSetInfoOmTreasureBox::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cSetInfoOmTreasureBox::MyDTI cSetInfoOmTreasureBox::DTI("cSetInfoOmTreasureBox", &::cSetInfoOmGather::DTI, 128ul, 0u, 0u);
+
+inline cSetInfoOmElfSW::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cSetInfoOmElfSW::MyDTI cSetInfoOmElfSW::DTI("cSetInfoOmElfSW", &::cSetInfoOm::DTI, 120ul, 0u, 0u);
+
+inline cSetInfoOmFall::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cSetInfoOmFall::MyDTI cSetInfoOmFall::DTI("cSetInfoOmFall", &::cSetInfoOm::DTI, 120ul, 0u, 0u);
+
+inline cSetInfoOmRange::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cSetInfoOmRange::MyDTI cSetInfoOmRange::DTI("cSetInfoOmRange", &::cSetInfoOm::DTI, 128ul, 0u, 0u);
+
+inline cSetInfoOmText::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cSetInfoOmText::MyDTI cSetInfoOmText::DTI("cSetInfoOmText", &::cSetInfoOm::DTI, 128ul, 0u, 0u);
+
+inline cSetInfoOmWall::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cSetInfoOmWall::MyDTI cSetInfoOmWall::DTI("cSetInfoOmWall", &::cSetInfoOm::DTI, 208ul, 0u, 0u);
+
+inline cSetInfoOmLever::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cSetInfoOmLever::MyDTI cSetInfoOmLever::DTI("cSetInfoOmLever", &::cSetInfoOm::DTI, 128ul, 0u, 0u);
+
+inline cSetInfoOmHakuryuu::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cSetInfoOmHakuryuu::MyDTI cSetInfoOmHakuryuu::DTI("cSetInfoOmHakuryuu", &::cSetInfoOm::DTI, 120ul, 0u, 0u);
+
+inline cSetInfoOmBowlOfLife::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cSetInfoOmBowlOfLife::MyDTI cSetInfoOmBowlOfLife::DTI("cSetInfoOmBowlOfLife", &::cSetInfoOm::DTI, 128ul, 0u, 0u);
+
+inline cSetInfoOmCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cSetInfoOmCtrl::MyDTI cSetInfoOmCtrl::DTI("cSetInfoOmCtrl", &::cSetInfoOm::DTI, 296ul, 0u, 0u);
+
+inline cSetInfoOmCtrl::cLinkParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cSetInfoOmCtrl::cLinkParam::MyDTI cSetInfoOmCtrl::cLinkParam::DTI("cSetInfoOmCtrl::cLinkParam", &::MtObject::DTI, 40ul, 0u, 0u);
+
+inline cSetInfoOmBadStatus::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cSetInfoOmBadStatus::MyDTI cSetInfoOmBadStatus::DTI("cSetInfoOmBadStatus", &::cSetInfoOm::DTI, 160ul, 0u, 0u);
+
+inline cSetInfoOmBreakTarget::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cSetInfoOmBreakTarget::MyDTI cSetInfoOmBreakTarget::DTI("cSetInfoOmBreakTarget", &::cSetInfoOm::DTI, 120ul, 0u, 0u);
+
+inline cSetInfoOmBlock::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cSetInfoOmBlock::MyDTI cSetInfoOmBlock::DTI("cSetInfoOmBlock", &::cSetInfoOm::DTI, 120ul, 0u, 0u);
+
+inline cSetInfoOmOneWay::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cSetInfoOmOneWay::MyDTI cSetInfoOmOneWay::DTI("cSetInfoOmOneWay", &::cSetInfoOmEx::DTI, 192ul, 0u, 0u);
 

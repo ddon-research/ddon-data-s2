@@ -23,6 +23,7 @@ class MtProperty;
 class MtPropertyList;
 class MtUI;
 namespace nNetwork { class Connect; }
+namespace nNetwork { class Context; }
 namespace nNetwork { class SearchFilterListPtr; }
 namespace nNetwork { class SearchKeyListPtr; }
 namespace nNetwork { class Session; }
@@ -46,6 +47,7 @@ namespace nNetwork {
     class SessionDriver : public ::MtObject, public MtNetSession::Listener
     {
         friend class nNetwork::Connect;
+        friend class nNetwork::Context;
     public:
         class MyDTI;
     public:
@@ -163,6 +165,10 @@ inline void* nNetwork::SessionDriver::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline s32 nNetwork::SessionDriver::getState() const {
+    return mState;
+}
 
 inline void* nNetwork::SessionDriver::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nNetwork::SessionDriver::DTI)->memAlloc(sz, align, ::nNetwork::SessionDriver::DTI.::MtDTI::mID);

@@ -110,6 +110,9 @@ inline void* cShlParamReflectWall::operator new(size_t sz, void* p_addr) {
 inline cShlParamReflectWall::cShlParamReflectWall() : isReflectWall(false), reflectCheckRadius(0.0f), reflectCnt(0u), shlNoReflectWall(-1), epvNoReflectWall(0) {
 }
 
+inline cShlParamReflectWall::~cShlParamReflectWall() {
+}
+
 inline void* uShlReflectWall::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -126,6 +129,10 @@ inline void uShlReflectWall::setWallReflectCnt(u32 cnt) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "uShlBase.h"
+
+inline void* cShlParamReflectWall::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cShlParamReflectWall::DTI)->memAlloc(sz, align, ::cShlParamReflectWall::DTI.::MtDTI::getID());
+}
 
 inline void* uShlReflectWall::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uShlReflectWall::DTI)->memAlloc(sz, align, ::uShlReflectWall::DTI.::MtDTI::getID());

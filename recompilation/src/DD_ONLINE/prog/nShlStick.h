@@ -87,9 +87,30 @@ inline void* nShlStick::cStickObjectCtrl::operator new(size_t sz, void* p_addr) 
     return p_addr;
 }
 
+inline nShlStick::cStickObjectCtrl::~cStickObjectCtrl() {
+    return;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+__attribute__((used)) inline void nShlStick::cStickObjectCtrl::copy(const nShlStick::cStickObjectCtrl& ctrl) {
+    mTargetUID = ctrl.mTargetUID;
+    mShape = ctrl.mShape;
+    mJoint0 = ctrl.mJoint0;
+    mJoint1 = ctrl.mJoint1;
+    mOffset0 = ctrl.mOffset0;
+    mOffset1 = ctrl.mOffset1;
+    mStickPos = ctrl.mStickPos;
+    mTgtQuat = ctrl.mTgtQuat;
+    mpStickModel = ctrl.mpStickModel;
+    mCapsule = ctrl.mCapsule;
+}
+
+inline void* nShlStick::cStickObjectCtrl::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nShlStick::cStickObjectCtrl::DTI)->memAlloc(sz, align, ::nShlStick::cStickObjectCtrl::DTI.::MtDTI::getID());
+}
 
 inline void nShlStick::cStickObjectCtrl::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nShlStick::cStickObjectCtrl::DTI)->memFree(p_addr);

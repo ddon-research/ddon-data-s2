@@ -13,7 +13,7 @@ const MtDTI& CDataQuickPartyMatching::getDTI() const {
     return CDataQuickPartyMatching::DTI;
 }
 
-__attribute__((weak)) void CDataQuickPartyMatching::operator delete(void* p_addr) {
+void CDataQuickPartyMatching::operator delete(void* p_addr) {
     CDataQuickPartyMatching::getAllocator()->memFree(p_addr);
 }
 

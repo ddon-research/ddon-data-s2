@@ -536,7 +536,6 @@ u8 isbox[256] = {
 };
 
 MtCipher::MtCipher() {
-    // Approximate from the ELF
     mTransKey_Guard[8] = 32;
     mTransKey_Guard[9] = 99;
     mTransKey_Guard[10] = 97;
@@ -614,14 +613,44 @@ MtCipher::~MtCipher() {
     mpSBox = nullptr;
 }
 
-__attribute__((weak)) void MtCipher::setKeyString(MT_CTSTR key_str) {
+void MtCipher::setKeyString(MT_CTSTR key_str) {
     setTransKey_Private(key_str);
     setKeyLength_Private(static_cast<u32>(__builtin_strlen(key_str)));
 }
 
-__attribute__((weak)) void MtCipher::getSHA1(u8* in, size_t size, u32* hash_out) const {
-    DDON_STUB("MtCipher::getSHA1")
-    /* stub */
+void MtCipher::getSHA1(u8* in, size_t size, u32* hash_out) const {
+    u32 message_init_tbl[5] = {0x67452301, 0xefcdab89, 0x98badcfe, 0x10325476, 0xc3d2e1f0};
+    u8 block_message[64];
+    u32 message_digest[5];
+    message_digest[0] = message_init_tbl[0];
+    message_digest[1] = message_init_tbl[1];
+    message_digest[2] = message_init_tbl[2];
+    message_digest[3] = message_init_tbl[3];
+    message_digest[4] = message_init_tbl[4];
+    u64 bit_len = size * 8;
+    u32 odd_len = size & 63;
+    u8* pstring = in;
+    for (s32 i = static_cast<s32>(size); i >= 64; i -= 64) {
+        calcBlock(pstring, message_digest);
+        pstring += 64;
+    }
+    memset(block_message, 0, sizeof(block_message));
+    memcpy(block_message, pstring, odd_len);
+    block_message[odd_len] |= 0x80;
+    if (odd_len >= 56) {
+        calcBlock(block_message, message_digest);
+        memset(block_message, 0, 56);
+    }
+    u32 bit_len_hi = static_cast<u32>(bit_len >> 32);
+    u32 bit_len_lo = static_cast<u32>(bit_len);
+    *reinterpret_cast<u32*>(&block_message[56]) = __builtin_bswap32(bit_len_hi);
+    *reinterpret_cast<u32*>(&block_message[60]) = __builtin_bswap32(bit_len_lo);
+    calcBlock(block_message, message_digest);
+    hash_out[0] = message_digest[0];
+    hash_out[1] = message_digest[1];
+    hash_out[2] = message_digest[2];
+    hash_out[3] = message_digest[3];
+    hash_out[4] = message_digest[4];
 }
 
 u32 MtCipher::getPlainBufferSizePKCS1v15() const {
@@ -633,12 +662,18 @@ __attribute__((weak)) u32 MtCipher::encryptRSA_PKCS1v15(const u8* in, u8* out, u
     return {};
 }
 
-__attribute__((weak)) void MtCipher::setKeys(const MtBigInt& modulo, const MtBigInt& expo) {
-    DDON_STUB("MtCipher::setKeys")
-    /* stub */
+void MtCipher::setKeys(const MtBigInt& modulo, const MtBigInt& expo) {
+    setModuloP_Private(0);
+    setModuloQ_Private(0);
+    setOpenExpo_Private(MtBigInt(expo));
+    setPrivExpo_Private(0);
+    setModulo_Private(modulo);
+    setBlockSize_Private(modulo.getUsedByteSize());
+    setModuloPQ_1_Private(0);
+    setModuloQP_1_Private(0);
 }
 
-__attribute__((weak)) void MtCipher::initializeBF() {
+void MtCipher::initializeBF() {
     if (mpPArray != nullptr) {
         MtMemory::getAllocator(1u)->memFree(static_cast<void*>(mpPArray));
         mpPArray = nullptr;
@@ -702,7 +737,7 @@ __attribute__((weak)) void MtCipher::initializeBF() {
     }
 }
 
-__attribute__((weak)) u32 MtCipher::encryptBF(u8* in, u8* out, u32 size) const {
+u32 MtCipher::encryptBF(u8* in, u8* out, u32 size) const {
     u32 remain_size = size;
     while (remain_size != 0) {
         u32 encode_size;
@@ -726,7 +761,7 @@ __attribute__((weak)) u32 MtCipher::encryptBF(u8* in, u8* out, u32 size) const {
     return out_size;
 }
 
-__attribute__((weak)) void MtCipher::decryptBF(u8* in, u8* out, u32 size) const {
+void MtCipher::decryptBF(u8* in, u8* out, u32 size) const {
     u32 remain_size = size;
     while (remain_size != 0) {
         u32 decode_size;
@@ -751,9 +786,8 @@ __attribute__((weak)) void MtCipher::decryptBF(u8* in, u8* out, u32 size) const 
     }
 }
 
-__attribute__((weak)) void MtCipher::setAESKEY(const u8* key) {
-    DDON_STUB("MtCipher::setAESKEY")
-    /* stub */
+void MtCipher::setAESKEY(const u8* key) {
+    memcpy(aeskey_Guard, key, 16);
 }
 
 __attribute__((weak)) void MtCipher::encryptAES(const u8* in, u8* out) const {
@@ -766,9 +800,35 @@ __attribute__((weak)) void MtCipher::decryptAES(const u8* in, u8* out) const {
     /* stub */
 }
 
-__attribute__((weak)) void MtCipher::calcBlock(u8* block, u32* hash) const {
-    DDON_STUB("MtCipher::calcBlock")
-    /* stub */
+void MtCipher::calcBlock(u8* block, u32* hash) const {
+    u32 work[80];
+    u32* block_ptr = reinterpret_cast<u32*>(block);
+    for (s32 i = 0; i < 16; i++) {
+        work[i] = __builtin_bswap32(block_ptr[i]);
+    }
+    for (s32 i = 16; i < 80; i++) {
+        u32 word = work[i - 3] ^ work[i - 8] ^ work[i - 14] ^ work[i - 16];
+        work[i] = (word << 1) | (word >> 31);
+    }
+    u32 a = hash[0];
+    u32 b = hash[1];
+    u32 c = hash[2];
+    u32 d = hash[3];
+    u32 e = hash[4];
+    u32 tmp;
+    for (s32 i = 0; i < 80; i++) {
+        tmp = ((a << 5) | (a >> 27)) + getf(i, b, c, d) + e + work[i] + getK(i);
+        e = d;
+        d = c;
+        c = (b << 30) | (b >> 2);
+        b = a;
+        a = tmp;
+    }
+    hash[0] += a;
+    hash[1] += b;
+    hash[2] += c;
+    hash[3] += d;
+    hash[4] += e;
 }
 
 __attribute__((weak)) MtBigInt MtCipher::getPoweredModEx(const MtBigInt& code, const MtBigInt& expo, const MtBigInt& modulo) const {
@@ -776,9 +836,40 @@ __attribute__((weak)) MtBigInt MtCipher::getPoweredModEx(const MtBigInt& code, c
     __builtin_unreachable();
 }
 
-__attribute__((weak)) MtBigInt MtCipher::getGcdEx(const MtBigInt& a, const MtBigInt& b) const {
-    DDON_STUB("MtCipher::getGcdEx")
-    __builtin_unreachable();
+MtBigInt MtCipher::getGcdEx(const MtBigInt& a, const MtBigInt& b) const {
+    // workaround
+    const auto subAssign = [](MtBigInt& self, const MtBigInt& num) { self.subBigInt(MtBigInt(num)); };
+    const auto div = [](const MtBigInt& self, MtBigInt num) -> MtBigInt { MtBigInt ret(self); ret.divBigInt(MtBigInt(num)); return ret; };
+    const auto mul = [](const MtBigInt& self, MtBigInt num) -> MtBigInt { MtBigInt ret(self); ret.mulBigInt(MtBigInt(num)); return ret; };
+    const auto add = [](const MtBigInt& self, MtBigInt num) -> MtBigInt { MtBigInt ret(self); ret.addBigInt(MtBigInt(num)); return ret; };
+    MtBigInt x1, y1, z1;
+    MtBigInt x2, y2, z2;
+    MtBigInt q, t;
+    x1 = MtBigInt(1);
+    y1 = MtBigInt(static_cast<s64>(0));
+    z1 = a;
+    x2 = MtBigInt(static_cast<s64>(0));
+    y2 = MtBigInt(1);
+    z2 = b;
+    while (!z2.isZero()) {
+        q = div(z1, z2);
+        subAssign(x1, mul(q, x2));
+        subAssign(y1, mul(q, y2));
+        subAssign(z1, mul(q, z2));
+        t = x1;
+        x1 = x2;
+        x2 = t;
+        t = y1;
+        y1 = y2;
+        y2 = t;
+        t = z1;
+        z1 = z2;
+        z2 = t;
+    }
+    if (y1.isMinus()) {
+        y1 = add(a, y1);
+    }
+    return y1;
 }
 
 __attribute__((weak)) void MtCipher::mont_init(const MtBigInt& modulo, MtBigInt& n, MtBigInt& r2) const {
@@ -786,12 +877,29 @@ __attribute__((weak)) void MtCipher::mont_init(const MtBigInt& modulo, MtBigInt&
     /* stub */
 }
 
-__attribute__((weak)) MtBigInt MtCipher::mont_rdct(const MtBigInt& modulo, const MtBigInt& n, const MtBigInt& am) const {
-    DDON_STUB("MtCipher::mont_rdct")
-    __builtin_unreachable();
+MtBigInt MtCipher::mont_rdct(const MtBigInt& modulo, const MtBigInt& n, const MtBigInt& am) const {
+    // workaround
+    const auto subNum = [](MtBigInt& self, s64 num) { self.subBigInt(MtBigInt(num)); };
+    const auto subAssign = [](MtBigInt& self, const MtBigInt& num) { self.subBigInt(MtBigInt(num)); };
+    const auto mulAssign = [](MtBigInt& self, const MtBigInt& num) { self.mulBigInt(MtBigInt(num)); };
+    const auto addAssign = [](MtBigInt& self, const MtBigInt& num) { self.addBigInt(MtBigInt(num)); };
+    MtBigInt mask(1);
+    u32 size = modulo.getUsedBitSize();
+    mask <<= size;
+    subNum(mask, 1);
+    MtBigInt t = am & mask;
+    mulAssign(t, n);
+    t &= mask;
+    mulAssign(t, modulo);
+    addAssign(t, am);
+    t >>= size;
+    if (modulo <= t) {
+        subAssign(t, modulo);
+    }
+    return t;
 }
 
-__attribute__((weak)) void MtCipher::encodeBF(u32* lx, u32* rx) const {
+void MtCipher::encodeBF(u32* lx, u32* rx) const {
     MtCipher::half_block Xl;
     MtCipher::half_block Xr;
     Xl.word = *lx;
@@ -818,7 +926,7 @@ __attribute__((weak)) void MtCipher::encodeBF(u32* lx, u32* rx) const {
     *lx = Xr.word;
 }
 
-__attribute__((weak)) void MtCipher::decodeBF(u32* lx, u32* rx) const {
+void MtCipher::decodeBF(u32* lx, u32* rx) const {
     MtCipher::half_block Xl;
     MtCipher::half_block Xr;
     Xl.word = *lx;
@@ -845,7 +953,7 @@ __attribute__((weak)) void MtCipher::decodeBF(u32* lx, u32* rx) const {
     *lx = Xr.word;
 }
 
-__attribute__((weak)) void MtCipher::encodeBF_ForInitialize(u32* lx, u32* rx) const {
+void MtCipher::encodeBF_ForInitialize(u32* lx, u32* rx) const {
     MtCipher::half_block Xl;
     MtCipher::half_block Xr;
     Xl.word = *lx;

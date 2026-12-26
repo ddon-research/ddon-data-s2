@@ -20,7 +20,6 @@ const MtDTI& rTexDetailEdit::getDTI() const {
 }
 
 rTexDetailEdit::~rTexDetailEdit() {
-    // Approximate from the ELF
     if (mEditList.mLength != 0) {
         u32 v0_0 = mEditList.mLength;
         unsigned int i0_3 = 0;
@@ -63,7 +62,6 @@ bool rTexDetailEdit::create() {
 }
 
 void rTexDetailEdit::clear() {
-    // Approximate from the ELF
     if (mEditList.mLength != 0) {
         u32 v0_0 = mEditList.mLength;
         unsigned int i0_3 = 0;
@@ -113,10 +111,6 @@ rTexDetailEdit::DetailParam* rTexDetailEdit::getEditWork(u32 idx) {
     }
 }
 
-inline rTexDetailEdit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rTexDetailEdit::MyDTI rTexDetailEdit::DTI("rTexDetailEdit", &::cResource::DTI, 144ul, 0u, 0u);
-
 MtObject* rTexDetailEdit::MyDTI::newInstance() const {
     return new (16u) rTexDetailEdit;
 }
@@ -139,7 +133,7 @@ MT_CTSTR rTexDetailEdit::DetailParam::getPath() {
     return mPath.ptr();
 }
 
-__attribute__((weak)) void rTexDetailEdit::DetailParam::setPath(const MtString& n) {
+void rTexDetailEdit::DetailParam::setPath(const MtString& n) {
     mPath = n;
 }
 
@@ -151,11 +145,15 @@ static auto ddon_emit_0x01ab6140 __attribute__((used)) = &rTexDetailEdit::Detail
 
 static auto ddon_emit_0x01ab6150 __attribute__((used)) = &rTexDetailEdit::DetailParam::setType;
 
+MtObject* rTexDetailEdit::DetailParam::MyDTI::newInstance() const {
+    return new (16u) rTexDetailEdit::DetailParam;
+}
+
 inline rTexDetailEdit::DetailParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 rTexDetailEdit::DetailParam::MyDTI rTexDetailEdit::DetailParam::DTI("rTexDetailEdit::DetailParam", &::MtObject::DTI, 32ul, 0u, 0u);
 
-MtObject* rTexDetailEdit::DetailParam::MyDTI::newInstance() const {
-    return new (16u) rTexDetailEdit::DetailParam;
-}
+inline rTexDetailEdit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rTexDetailEdit::MyDTI rTexDetailEdit::DTI("rTexDetailEdit", &::cResource::DTI, 144ul, 0u, 0u);
 

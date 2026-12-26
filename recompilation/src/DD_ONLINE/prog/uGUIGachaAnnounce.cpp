@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uGUIGachaAnnounce.h"
 #include "Protocol/PacketData/BoxGacha.h"
 #include "Protocol/PacketData/Gacha.h"
@@ -8,9 +9,9 @@
 #include "../../MT/MtColor.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtString.h"
+#include "Protocol/UserSession/S2C.h"
 #include "cControl.h"
 #include "cEfcHandle.h"
 #include "../../XFramework/cGUIInstance.h"
@@ -20,6 +21,9 @@
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
 #include "../../XFramework/nGUI.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "rEffectProvider.h"
 #include "../../XFramework/rGUI.h"
@@ -43,6 +47,46 @@
 #define DDON_STUB(name)
 #endif
 
+namespace {
+static const u32 rank_seq_tbl[5] = {
+    1000000,
+    1000001,
+    1000002,
+    1000003,
+    1000004,
+};
+}
+
+namespace {
+static const s32 req_se_id[5] = {
+    1,
+    11,
+    21,
+    31,
+    31,
+};
+}
+
+namespace {
+static const u32 rank_effect[5] = {
+    3,
+    2,
+    1,
+    0,
+    0,
+};
+}
+
+namespace {
+static const f32 rank_frame_tbl[5] = {
+    0x0p+0f,
+    0x1p+0f,
+    0x1p+1f,
+    0x1.8p+1f,
+    0x1p+2f,
+};
+}
+
 const MtDTI& uGUIGachaAnnounce::getDTI() const {
     return uGUIGachaAnnounce::DTI;
 }
@@ -51,8 +95,26 @@ void* uGUIGachaAnnounce::operator new(size_t sz, u32 align) {
     return uGUIGachaAnnounce::getAllocator()->memAlloc(sz, align, uGUIGachaAnnounce::DTI.getID());
 }
 
-__attribute__((noinline)) uGUIGachaAnnounce::~uGUIGachaAnnounce() {
-    // Approximate from the ELF
+uGUIGachaAnnounce::uGUIGachaAnnounce() : uGUIBase(0u, false) {
+    mpButtonCtrl = nullptr;
+    mpEffectRes = nullptr;
+    mpSeRes = nullptr;
+    mpInstNull = nullptr;
+    mpGUIRes = nullptr;
+    mpScreenSpace = nullptr;
+    mpGUISkip = nullptr;
+    mIsCallingEffect = false;
+    mBox = false;
+    mGetItemNum = 0;
+    mAnnounceItemNum = 0;
+    mSelectResult = 0;
+    mOldFlowId = 0;
+    mBaseF |= 80u;
+    mEndType = 1u;
+    uGUIBase::setArcTag(rArchiveListArray::convTagId("uGUIGachaAnnounce"), 0u, false);
+}
+
+uGUIGachaAnnounce::~uGUIGachaAnnounce() {
     if (mpGUISkip != nullptr) {
         mpGUISkip->kill();
         mpGUISkip = nullptr;
@@ -130,9 +192,44 @@ void uGUIGachaAnnounce::updatePtr() {
     mpScreenSpace = nullptr;
 }
 
-__attribute__((weak)) void uGUIGachaAnnounce::moveAfter() {
-    DDON_STUB("uGUIGachaAnnounce::moveAfter")
-    /* stub */
+void uGUIGachaAnnounce::moveAfter() {
+    uGUIBase::moveAfter();
+    nGUI::FLOW* pFlow = getPlayingFlow();
+    if (pFlow == nullptr) {
+        return;
+    }
+    switch (pFlow->id) {
+    case 8: {
+        f32 end_frame = mMain.mpInstAnmAnnounce->getFrameCount();
+        f32 now_frame = mMain.mpInstAnmAnnounce->getCurrentFrame();
+        if (end_frame - now_frame <= -mMain.mEffectCallFrameOffset[mMain.mRank] && !mIsCallingEffect) {
+            mIsCallingEffect = true;
+            callEffect(rank_effect[mMain.mRank]);
+        } else if (mMain.mpInstAnmAnnounce->isAnimationEnd() && !mIsCallingEffect) {
+            mIsCallingEffect = true;
+            callEffect(rank_effect[mMain.mRank]);
+        }
+        mMain.mpInstNullIcon->setColorScale(mMain.mpObjColorAdjust->getColorScale());
+        mOldFlowId = pFlow->id;
+        break;
+    }
+    case 11:
+        mIsCallingEffect = false;
+        if (mOldFlowId != 11 && mMain.mpInstAnmAnnounce->getSequenceId() == 1) {
+            mMain.mpObjTexRank->setCurrentFrame(rank_frame_tbl[mMain.mRank], true);
+            mMain.mpObjTexSetItem[0]->setVisible(false);
+            mMain.mpObjTexSetRank[0]->setVisible(false);
+            mMain.mpObjTexSetItem[mMain.mRank]->setVisible(true);
+            mMain.mpObjTexSetRank[mMain.mRank]->setVisible(true);
+            mMain.mpObjTexCntrl->setVisible(true);
+            mMain.mpObjMouseover->setVisible(true);
+            mOldFlowId = pFlow->id;
+        }
+        break;
+    default:
+        mOldFlowId = pFlow->id;
+        break;
+    }
 }
 
 __attribute__((weak)) void uGUIGachaAnnounce::setupItem() {
@@ -140,12 +237,32 @@ __attribute__((weak)) void uGUIGachaAnnounce::setupItem() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIGachaAnnounce::updateInit() {
-    DDON_STUB("uGUIGachaAnnounce::updateInit")
-    /* stub */
+void uGUIGachaAnnounce::updateInit() {
+    MtStringEx<128> tmp;
+    tmp.format("");
+    setObjectMessage(static_cast<cGUIObject*>(mMain.mpObjMsgItem), &tmp.mStr[0], 0u, false);
+    nUserSession::CPacket_S2C_BOX_GACHA_BUY_RES* v0_0;
+    if (mBox) {
+        v0_0 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getBoxGachaBuyPacket();
+    } else {
+        v0_0 = reinterpret_cast<nUserSession::CPacket_S2C_BOX_GACHA_BUY_RES*>(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGachaBuyPacket());
+    }
+    mGetItemNum = v0_0->m_BoxGachaItemList.mLength;
+    if (mpGUISkip != nullptr) {
+        setupItem();
+        setPlay(true);
+        setPlayingFlow(getFlow(8u), true);
+        setSequenceId(mMain.mpInstAnmAnnounce, rank_seq_tbl[mMain.mRank], false);
+        mIsCallingEffect = false;
+        mMain.mpObjTexCntrl->setVisible(false);
+        mMain.mpObjMouseover->setVisible(false);
+        static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(2u, static_cast<u32>(req_se_id[mMain.mRank]));
+        mpGUISkip->mIsDisp = true;
+        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIGachaAnnounce::updateWait);
+    }
 }
 
-__attribute__((weak)) void uGUIGachaAnnounce::updateWait() {
+void uGUIGachaAnnounce::updateWait() {
 }
 
 void uGUIGachaAnnounce::updateExit() {
@@ -172,9 +289,26 @@ void uGUIGachaAnnounce::moveEvent() {
     }
 }
 
-__attribute__((weak)) void uGUIGachaAnnounce::evDecide() {
-    DDON_STUB("uGUIGachaAnnounce::evDecide")
-    /* stub */
+void uGUIGachaAnnounce::evDecide() {
+    nGUI::FLOW* pFlow = getPlayingFlow();
+    if (pFlow == nullptr) {
+        return;
+    }
+    if (pFlow->id != 11) {
+        return;
+    }
+    if (mAnnounceItemNum < mGetItemNum) {
+        setupItem();
+        setPlay(true);
+        setPlayingFlow(getFlow(8u), true);
+        setSequenceId(mMain.mpInstAnmAnnounce, rank_seq_tbl[mMain.mRank], false);
+        mIsCallingEffect = false;
+        mMain.mpObjTexCntrl->setVisible(false);
+        mMain.mpObjMouseover->setVisible(false);
+        static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(2u, static_cast<u32>(req_se_id[mMain.mRank]));
+    } else {
+        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIGachaAnnounce::updateExit);
+    }
 }
 
 u32 uGUIGachaAnnounce::evCtrlDecide(cControl::Message* msg) {
@@ -196,17 +330,39 @@ u32 uGUIGachaAnnounce::evCtrlStart(cControl::Message* msg) {
     return 0;
 }
 
-__attribute__((weak)) void uGUIGachaAnnounce::callEffect(u32 element_no) {
-    DDON_STUB("uGUIGachaAnnounce::callEffect")
-    /* stub */
+void uGUIGachaAnnounce::callEffect(u32 element_no) {
+    if (mpEffectRes != nullptr) {
+        sEffectExt::EfcParam dummy_param;
+        cEfcHandle* pEffectHandle = static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(mpEffectRes, 0, element_no, dummy_param, nullptr);
+        if (pEffectHandle != nullptr) {
+            for (u32 i = 0u; i < 8u; ++i) {
+                uEffect2DExt* pEffect = static_cast<sEffectExt*>(sEffect::getInstance())->getEffect2DUnit(pEffectHandle, i);
+                if (pEffect != nullptr) {
+                    pEffect->setDrawView(64u);
+                }
+            }
+        }
+    }
+    if (mpScreenSpace != nullptr) {
+        uScreenSpace* pUnit = mpScreenSpace;
+        typedef u32 t0 __attribute__((may_alias));
+        t0& flags = *reinterpret_cast<t0*>(reinterpret_cast<u8*>(static_cast<cUnit*>(pUnit)) + 0x10);
+        const u32 mask = ((cUnit::UATTR_DRAW | cUnit::UATTR_VISIBLE) << 10) | 7u;
+        const u32 drawn = ((cUnit::UATTR_DRAW | cUnit::UATTR_VISIBLE) << 10) | cUnit::BEFLAG_MOVE;
+        const u32 old = flags & mask;
+        flags |= cUnit::UATTR_DRAW << 10;
+        if (old == drawn && (flags & mask) != drawn) {
+            pUnit->callbackChangeVisibleTrueToFalse();
+        }
+        mpScreenSpace->setMove(true);
+    }
 }
 
 inline uGUIGachaAnnounce::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uGUIGachaAnnounce::MyDTI uGUIGachaAnnounce::DTI("uGUIGachaAnnounce", &::uGUIBase::DTI, 3040ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIGachaAnnounce::MyDTI::newInstance() const {
-    DDON_STUB("uGUIGachaAnnounce::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIGachaAnnounce::MyDTI::newInstance() const {
+    return new (16u) uGUIGachaAnnounce;
 }
 

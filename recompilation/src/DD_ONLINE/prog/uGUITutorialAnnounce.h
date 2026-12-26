@@ -16,6 +16,7 @@ class MtPropertyList;
 class cGUIInstAnimation;
 class cGUIObject;
 class rGUI;
+class sGUIExt;
 
 // Declarations
 class uGUITutorialAnnounce;
@@ -30,6 +31,7 @@ using u32 = unsigned int;
 
 class uGUITutorialAnnounce : public uGUIBase
 {
+    friend class sGUIExt;
 public:
     class MyDTI;
 public:

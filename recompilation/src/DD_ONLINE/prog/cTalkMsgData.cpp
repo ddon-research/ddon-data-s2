@@ -14,13 +14,12 @@
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/rGUIMessage.h"
 #include "rMsgSet.h"
+#include "rSituationMsgCtrl.h"
 #include "../../XFramework/rSoundStreamRequest.h"
 #include "sArchiveManager.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
-
-void elf_v_ZdlPv(void*) __asm__("_ZdlPv");
 
 const MtDTI& cTalkMsgData::getDTI() const {
     return cTalkMsgData::DTI;
@@ -44,16 +43,36 @@ cTalkMsgData::~cTalkMsgData() {
     reset();
 }
 
-__attribute__((weak)) void cTalkMsgData::createProperty(MtPropertyList& s) {
+void cTalkMsgData::createProperty(MtPropertyList& s) {
 }
 
 MtUI* cTalkMsgData::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-__attribute__((weak)) void cTalkMsgData::reset() {
-    DDON_STUB("cTalkMsgData::reset")
-    /* stub */
+void cTalkMsgData::reset() {
+    if (mpMsgData != nullptr) {
+        mpMsgData->release();
+        mpMsgData = nullptr;
+    }
+    if (mpMsgSetData != nullptr) {
+        mpMsgSetData->release();
+        mpMsgSetData = nullptr;
+    }
+    if (mpSituation != nullptr) {
+        mpSituation->release();
+        mpSituation = nullptr;
+    }
+    for (u32 i = 0; i < mVoiceReqData.length(); i++) {
+        if (mVoiceReqData[i]->mpRequest != nullptr) {
+            mVoiceReqData[i]->mpRequest->release();
+            mVoiceReqData[i]->mpRequest = nullptr;
+        }
+    }
+    mVoiceReqData.deleteAll(true);
+    mVoiceReqData.erase();
+    getAllocator()->memFree(mpDispedMsgNo);
+    mpDispedMsgNo = nullptr;
 }
 
 void cTalkMsgData::setMsgData(rGUIMessage* pMsgData) {
@@ -65,38 +84,96 @@ void cTalkMsgData::setMsgData(rGUIMessage* pMsgData) {
 }
 
 void cTalkMsgData::setMsgSetData(rMsgSet* pMsgSetData) {
-    // Approximate from the ELF
     if (pMsgSetData == nullptr) {
         return;
     }
     mpMsgSetData = pMsgSetData;
     pMsgSetData->addRef();
     if (mpDispedMsgNo != nullptr) {
-        elf_v_ZdlPv(static_cast<void*>(mpDispedMsgNo));
+        ::operator delete(static_cast<void*>(mpDispedMsgNo));
         mpDispedMsgNo = nullptr;
-        void* t1 = MtMemoryAllocator::getAllocator(cTalkMsgData::DTI)->memAlloc(static_cast<size_t>(pMsgSetData->mArray.mLength) * 4, 16u);
-        mpDispedMsgNo = static_cast<s32*>(t1);
-        memset(t1, 255, static_cast<size_t>(pMsgSetData->mArray.mLength) * 4);
+        void* t0 = MtMemoryAllocator::getAllocator(cTalkMsgData::DTI)->memAlloc(static_cast<size_t>(pMsgSetData->mArray.mLength) * 4, 16u);
+        mpDispedMsgNo = static_cast<s32*>(t0);
+        memset(t0, 255, static_cast<size_t>(pMsgSetData->mArray.mLength) * 4);
     } else {
-        void* t1 = MtMemoryAllocator::getAllocator(cTalkMsgData::DTI)->memAlloc(static_cast<size_t>(pMsgSetData->mArray.mLength) * 4, 16u);
-        mpDispedMsgNo = static_cast<s32*>(t1);
-        memset(t1, 255, static_cast<size_t>(pMsgSetData->mArray.mLength) * 4);
+        void* t0 = MtMemoryAllocator::getAllocator(cTalkMsgData::DTI)->memAlloc(static_cast<size_t>(pMsgSetData->mArray.mLength) * 4, 16u);
+        mpDispedMsgNo = static_cast<s32*>(t0);
+        memset(t0, 255, static_cast<size_t>(pMsgSetData->mArray.mLength) * 4);
     }
 }
 
-__attribute__((weak)) void cTalkMsgData::setVoiceReqTblFromQuest(u32 QuestNo) {
-    DDON_STUB("cTalkMsgData::setVoiceReqTblFromQuest")
-    /* stub */
+void cTalkMsgData::setVoiceReqTblFromQuest(u32 QuestNo) {
+    u32 npcIdList[32];
+    u32 setNum = 0;
+    memset(npcIdList, 0xff, sizeof(npcIdList));
+    for (u32 i = 0; i < getGrpDataNum(); i++) {
+        bool isSame = false;
+        u32 chkNpcId = getTalkNpcId(i);
+        for (u32 j = 0; j < setNum + 1; j++) {
+            if (npcIdList[j] == chkNpcId) {
+                isSame = true;
+                break;
+            }
+        }
+        if (!isSame) {
+            npcIdList[setNum] = chkNpcId;
+            setNum++;
+        }
+    }
+    MtString arcName;
+    arcName.format("q%08d", QuestNo);
+    MtString resId;
+    for (u32 i = 0; i < setNum; i++) {
+        resId.format("RES_ID_STQ_N%04d", npcIdList[i]);
+        rSoundStreamRequest* pRes = static_cast<rSoundStreamRequest*>(sArchiveManager::getInstance()->createRes(arcName.ptr(), resId.ptr(), 0x80, false));
+        if (pRes != nullptr) {
+            cVoiceReqTbl* pData = new cVoiceReqTbl();
+            if (pData != nullptr) {
+                pData->mpRequest = pRes;
+                pData->mNpcId = npcIdList[i];
+                mVoiceReqData.add(pData);
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void cTalkMsgData::setVoiceReqTblFromEvent(u32 StageNo, u32 EventNo) {
-    DDON_STUB("cTalkMsgData::setVoiceReqTblFromEvent")
-    /* stub */
+void cTalkMsgData::setVoiceReqTblFromEvent(u32 StageNo, u32 EventNo) {
+    MT_CHAR LoadPath[1024];
+    snprintf(LoadPath, sizeof(LoadPath), "%s\\st%04d\\ev%03d\\st%04d_ev%03d", "sound\\stream\\ev\\jp", StageNo, EventNo, StageNo, EventNo);
+    setVoiceReqTblCore(MtString(LoadPath));
 }
 
-__attribute__((weak)) void cTalkMsgData::setVoiceReqTblCore(MtString Path) {
-    DDON_STUB("cTalkMsgData::setVoiceReqTblCore")
-    /* stub */
+void cTalkMsgData::setVoiceReqTblCore(MtString Path) {
+    u32 npcIdList[32];
+    u32 setNum = 0;
+    memset(npcIdList, 0xff, sizeof(npcIdList));
+    MT_CHAR LoadPath[1024];
+    for (u32 i = 0; i < getGrpDataNum(); i++) {
+        bool isSame = false;
+        u32 chkNpcId = getTalkNpcId(i);
+        for (u32 j = 0; j < setNum + 1; j++) {
+            if (npcIdList[j] == chkNpcId) {
+                isSame = true;
+                break;
+            }
+        }
+        if (!isSame) {
+            npcIdList[setNum] = chkNpcId;
+            setNum++;
+        }
+    }
+    for (u32 i = 0; i < setNum; i++) {
+        snprintf(LoadPath, sizeof(LoadPath), "%s_n%04d", Path.ptr(), npcIdList[i]);
+        rSoundStreamRequest* pRes = static_cast<rSoundStreamRequest*>(sArchiveManager::getInstance()->createRes(rSoundStreamRequest::DTI, LoadPath, 1, false));
+        if (pRes != nullptr) {
+            cVoiceReqTbl* pData = new cVoiceReqTbl();
+            if (pData != nullptr) {
+                pData->mpRequest = pRes;
+                pData->mNpcId = npcIdList[i];
+                mVoiceReqData.add(pData);
+            }
+        }
+    }
 }
 
 void cTalkMsgData::setDispGrpNo(u32 GrpNo) {
@@ -105,7 +182,6 @@ void cTalkMsgData::setDispGrpNo(u32 GrpNo) {
 }
 
 void cTalkMsgData::setDispGrpSerialNo(u32 SerialNo) {
-    // Approximate from the ELF
     mDispPageNo = 0;
     if (mpMsgSetData != nullptr) {
         if (mpMsgSetData->mArray.mLength != 0) {
@@ -159,13 +235,39 @@ u32 cTalkMsgData::getDispPageNum() {
     }
 }
 
-__attribute__((weak)) u32 cTalkMsgData::getDispTime() {
-    DDON_STUB("cTalkMsgData::getDispTime")
-    return {};
+u32 cTalkMsgData::getDispTime() {
+    u32 b0_12;
+    if (mpMsgSetData == nullptr) {
+        b0_12 = 0;
+    } else {
+        rMsgSet::cMsgGroup* pGroup = mpMsgSetData->getGroupData(mDispGrpNo);
+        if (pGroup == nullptr) {
+            b0_12 = 0;
+        } else {
+            const u32 msgNum = pGroup->getMsgDataNum();
+            if (msgNum == 0) {
+                b0_12 = 0;
+            } else {
+                unsigned int i0_3 = 0;
+                b0_12 = 0;
+                for (;;) {
+                    rMsgSet::cMsgData* pData = pGroup->getMsgData(i0_3);
+                    if (pData != nullptr) {
+                        b0_12 = b0_12 + pData->mDispTime;
+                    }
+                    if (msgNum != (i0_3 + 1u)) {
+                        i0_3 += 1u;
+                    } else {
+                        break;
+                    }
+                }
+            }
+        }
+    }
+    return b0_12;
 }
 
 MT_CTSTR cTalkMsgData::getMessage(u32 GrpNo, u32 PageNo) {
-    // Approximate from the ELF
     mDispGrpNo = GrpNo;
     mDispPageNo = PageNo;
     if (mpMsgSetData != nullptr) {
@@ -219,13 +321,67 @@ u32 cTalkMsgData::getGrpDataNum() {
     }
 }
 
-__attribute__((weak)) void cTalkMsgData::setDispGrpNoFromGrpType(u32 GrpType, bool IsChkHistory, bool IsForceUseGrp) {
-    DDON_STUB("cTalkMsgData::setDispGrpNoFromGrpType")
-    /* stub */
+void cTalkMsgData::setDispGrpNoFromGrpType(u32 GrpType, bool IsChkHistory, bool IsForceUseGrp) {
+    if (mpMsgSetData == nullptr) {
+        setDispGrpNo(0);
+        return;
+    }
+    s32 groupNum = mpMsgSetData->getMsgGroupNum();
+    u32 grpNo = 0;
+    u32 msgNum = 0;
+    u32* pGroupArray = new u32[groupNum];
+    memset(pGroupArray, 0, sizeof(u32) * groupNum);
+    for (s32 i = 0; i < groupNum; i++) {
+        rMsgSet::cMsgGroup* pGrpData = mpMsgSetData->getGroupData(i);
+        if (pGrpData != nullptr) {
+            if (pGrpData->mGroupType == GrpType) {
+                bool isRegister = true;
+                if (IsChkHistory) {
+                    for (s32 j = 0; j < groupNum; j++) {
+                        if (mpDispedMsgNo[j] == i) {
+                            isRegister = false;
+                            break;
+                        }
+                    }
+                }
+                if (isRegister) {
+                    pGroupArray[msgNum] = i;
+                    msgNum++;
+                }
+            }
+        }
+    }
+    if (msgNum != 0) {
+        grpNo = pGroupArray[MtRandom::getInstance().randomU32() % msgNum];
+    }
+    delete[] pGroupArray;
+    setDispGrpNo(grpNo);
+    for (s32 i = 0; i < groupNum; i++) {
+        if (mpDispedMsgNo[i] == -1) {
+            if (groupNum - 1 == i) {
+                memset(mpDispedMsgNo, 0xff, sizeof(s32) * groupNum);
+            } else {
+                mpDispedMsgNo[i] = grpNo;
+            }
+            break;
+        }
+    }
+    if (msgNum == 0 && IsChkHistory && IsForceUseGrp) {
+        for (s32 i = 0; i < groupNum; i++) {
+            if (mpDispedMsgNo[i] != -1) {
+                rMsgSet::cMsgGroup* pGrpData = mpMsgSetData->getGroupData(mpDispedMsgNo[i]);
+                if (pGrpData != nullptr) {
+                    if (pGrpData->mGroupType == GrpType) {
+                        mpDispedMsgNo[i] = -1;
+                    }
+                }
+            }
+        }
+        setDispGrpNoFromGrpType(GrpType, true, false);
+    }
 }
 
 bool cTalkMsgData::isExistGrpType(u32 GrpType, bool IsChkHistory) {
-    // Approximate from the ELF
     bool b1_0;
     if (mpMsgSetData == nullptr) {
         b1_0 = false;
@@ -380,8 +536,12 @@ s32 cTalkMsgData::getVoiceReqNo() {
     }
 }
 
-__attribute__((weak)) rSoundStreamRequest* cTalkMsgData::getVoiceReqResource(u32 NpcId) {
-    DDON_STUB("cTalkMsgData::getVoiceReqResource")
+rSoundStreamRequest* cTalkMsgData::getVoiceReqResource(u32 NpcId) {
+    for (u32 i = 0; i < mVoiceReqData.length(); i++) {
+        if (mVoiceReqData[i]->mNpcId == NpcId) {
+            return mVoiceReqData[i]->mpRequest;
+        }
+    }
     return nullptr;
 }
 
@@ -407,7 +567,7 @@ inline cTalkMsgData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u
 
 cTalkMsgData::MyDTI cTalkMsgData::DTI("cTalkMsgData", &::MtObject::DTI, 80ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cTalkMsgData::MyDTI::newInstance() const {
+MtObject* cTalkMsgData::MyDTI::newInstance() const {
     return new (16u) cTalkMsgData;
 }
 

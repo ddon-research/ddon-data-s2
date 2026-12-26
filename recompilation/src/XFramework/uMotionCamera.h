@@ -134,6 +134,14 @@ inline rCameraList* uMotionCamera::getCameraList() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline f32 uMotionCamera::getFrame() {
+    return mFrame;
+}
+
+inline f32 uMotionCamera::getRoll() {
+    return mRoll;
+}
+
 inline void* uMotionCamera::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uMotionCamera::DTI)->memAlloc(sz, align, ::uMotionCamera::DTI.::MtDTI::mID);
 }

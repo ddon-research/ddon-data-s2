@@ -62,6 +62,10 @@ inline void* uJobEquip::operator new(size_t sz, void* p_addr) {
 inline uJobEquip::uJobEquip() {
 }
 
+inline uJobEquip::~uJobEquip() {
+    return;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"

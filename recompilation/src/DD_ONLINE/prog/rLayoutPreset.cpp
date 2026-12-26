@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "rLayoutPreset.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtDataReader.h"
@@ -9,6 +10,9 @@
 #include "../../MT/MtPropertyList.h"
 #include "../../MT/MtString.h"
 #include "../../generated/shared/nDDOIO.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rTbl2.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
@@ -40,7 +44,7 @@ const MtDTI& rLayoutPreset::getDTI() const {
     return rLayoutPreset::DTI;
 }
 
-__attribute__((weak)) bool rLayoutPreset::loadData(MtDataReader& in, cLayoutPreset* pData) {
+bool rLayoutPreset::loadData(MtDataReader& in, cLayoutPreset* pData) {
     nDDOIO::readData(in, pData->mKeyword);
     nDDOIO::readData(in, pData->mCtrlType);
     nDDOIO::readData(in, pData->mID);
@@ -67,13 +71,11 @@ template cLayoutPreset* rTbl2<cLayoutPreset>::getData(unsigned int);
 
 template bool rTbl2<cLayoutPreset>::load(MtStream&);
 
-// Approximate from the ELF
 template bool rTbl2<cLayoutPreset>::loadCore(MtDataReader&);
 
 template const cLayoutPreset* rTbl2<cLayoutPreset>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cLayoutPreset>::getDataNum() const;
 
-// Approximate from the ELF
 template rTbl2<cLayoutPreset>::~rTbl2();
 

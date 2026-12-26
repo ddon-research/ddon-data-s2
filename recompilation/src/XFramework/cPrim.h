@@ -31,6 +31,7 @@ class MtUI;
 class MtVector3;
 class MtVector4;
 class cDraw;
+class cParticleGenerator;
 class cPrimBuffer;
 class cPrimTagList;
 class cPrimTexHandle;
@@ -46,6 +47,7 @@ namespace nPrim { struct VertexFormat; }
 class rModel;
 class rTexture;
 class sPrimitive;
+class uScreenSpace;
 
 // Declarations
 class cPrim;
@@ -65,7 +67,9 @@ using uintptr = __uintptr_t;
 
 class cPrim : public cPrimObj
 {
+    friend class cParticleGenerator;
     friend class sPrimitive;
+    friend class uScreenSpace;
 public:
     enum SpriteStatus
     {
@@ -373,6 +377,232 @@ inline void* cPrim::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+#include "cDraw.h"
+
+#include <string.h>
+inline void cPrim::applyTexCoordAttr(MtVector4* tc1, MtVector4* tc2, const nPrim::Material& mat, const nPrim::Rect& rect) const {
+    nPrim::Rect trect = rect;
+    s32 u1, u2, v1, v2;
+    if (mat.transform & nPrim::Material::XFORM_HFLIP) {
+        u1 = trect.x + trect.w - 1;
+        u2 = trect.x - 1;
+    } else {
+        u1 = trect.x;
+        u2 = trect.x + trect.w;
+    }
+    if (mat.transform & nPrim::Material::XFORM_VFLIP) {
+        v1 = trect.y + trect.h - 1;
+        v2 = trect.y - 1;
+    } else {
+        v1 = trect.y;
+        v2 = trect.y + trect.h;
+    }
+    if (mat.transform & nPrim::Material::XFORM_LROTATE90) {
+        tc1->x = u2 - 1;
+        tc1->y = v1;
+        tc1->z = u2;
+        tc1->w = v2;
+        tc2->x = u1;
+        tc2->y = v1;
+        tc2->z = u1 + 1;
+        tc2->w = v2;
+    } else {
+        tc1->x = u1;
+        tc1->y = v1;
+        tc1->z = u2;
+        tc1->w = v1;
+        tc2->x = u1;
+        tc2->y = v2;
+        tc2->z = u2;
+        tc2->w = v2;
+    }
+}
+
+inline s32 cPrim::calcDepthOrder(const MtVector3& pos) const {
+    cDraw* p_draw = getCDraw();
+    if (mDispLevel == nDraw::PASS_TRANSPARENT || mDispLevel == nDraw::PASS_DISTORTION) {
+        const MtMatrix& view = p_draw->getViewMat();
+        s32 order = static_cast<s32>(-(pos.x * view.m[0].z + pos.y * view.m[1].z + pos.z * view.m[2].z + view.m[3].z));
+        order = order > 0x7fff ? 0x7fff : order;
+        return 0x7fff - ((0x7fff - (order > 0 ? order : 0)) & 0xfffff);
+    }
+    return nPrim::calcDepthOrder(pos, mViewVec, 1.0f);
+}
+
+inline bool cPrim::clipParticle(const MtVector3& z_pos) {
+    cDraw* p_draw = getCDraw();
+    const MtMatrix& vp = p_draw->getViewProjMat();
+    f32 zp = z_pos.x * vp.m[0].z + z_pos.y * vp.m[1].z + z_pos.z * vp.m[2].z + vp.m[3].z;
+    f32 wp = z_pos.x * vp.m[0].w + z_pos.y * vp.m[1].w + z_pos.z * vp.m[2].w + vp.m[3].w;
+    f32 hh = zp / (wp + 5e-07f);
+    return hh < 0.0f || hh > 1.0f;
+}
+
+inline u32 cPrim::convertToChar(f32 fv) const {
+    // unproven
+    return static_cast<s32>(fv);
+}
+
+inline u32 cPrim::convertToNtSpr(s32 iv) const {
+    return iv;
+}
+
+inline u32 cPrim::convertToPolyLineTangent(f32 fv) const {
+    return static_cast<u32>(fv * 127.5f);
+}
+
+inline u32 cPrim::convertToPolyLineW(f32 fv) const {
+    return static_cast<u32>(fv * 16.0f);
+}
+
+inline u32 cPrim::convertToRotation(u32 rot) const {
+    u32 rot_n = rot & 0xfff;
+    return convertToUShort(rot_n);
+}
+
+inline u32 cPrim::convertToSprRatio(f32 ratio) const {
+    return convertToChar(static_cast<s32>(ratio * 16.0f));
+}
+
+inline u32 cPrim::convertToSprSize(s32 sz) const {
+    return convertToChar(sz);
+}
+
+inline u32 cPrim::convertToUShort(f32 fv) const {
+    return static_cast<s32>(fv);
+}
+
+inline u32 cPrim::convertToVolumeBlend(u32 vol) const {
+    s32 val = vol - 128;
+    return convertToChar(val);
+}
+
+inline u32 cPrim::convertToVolumeBlendNT(u32 vol) const {
+    s32 val = vol - 128;
+    return val;
+}
+
+inline u32 cPrim::convertToZOffset(s32 zofs) const {
+    return convertToUShort(zofs + 0x8000);
+}
+
+inline s32 cPrim::draw2DPolyFT4(const nPrim::Vertex& p1, const nPrim::Vertex& p2, const nPrim::Vertex& p3, const nPrim::Vertex& p4, const nPrim::Material& material, s32 depth) {
+    if (p4.col.a == 0) {
+        return nPrim::PRIM_MD_NO_TRANS;
+    }
+    nPrim::Vertex tmp[4];
+    memcpy(&tmp[0], &p1, sizeof(nPrim::Vertex));
+    memcpy(&tmp[1], &p2, sizeof(nPrim::Vertex));
+    memcpy(&tmp[2], &p3, sizeof(nPrim::Vertex));
+    memcpy(&tmp[3], &p4, sizeof(nPrim::Vertex));
+    return draw2DPolyStripFT(tmp, 4, material, depth);
+}
+
+inline s32 cPrim::drawPolyFT4(const nPrim::Vertex& p1, const nPrim::Vertex& p2, const nPrim::Vertex& p3, const nPrim::Vertex& p4, const nPrim::Material& material, s32 zofs, s32 depth, u32 volume, bool norm_tg) {
+    if (p4.col.a == 0) {
+        return nPrim::PRIM_MD_NO_TRANS;
+    }
+    nPrim::Vertex tmp[4];
+    memcpy(&tmp[0], &p1, sizeof(nPrim::Vertex));
+    memcpy(&tmp[1], &p2, sizeof(nPrim::Vertex));
+    memcpy(&tmp[2], &p3, sizeof(nPrim::Vertex));
+    memcpy(&tmp[3], &p4, sizeof(nPrim::Vertex));
+    return drawPolyStripFT(tmp, 4, material, zofs, depth, volume, norm_tg);
+}
+
+inline cDraw* cPrim::getCDraw() const {
+    // unproven
+    return mCurrentStack != 0 ? mStack[mCurrentStack - 1].p_draw : nullptr;
+}
+
+inline u32 cPrim::getCurrentTexHandle() const {
+    return mCurrentTexHandle;
+}
+
+inline u32 cPrim::getDispLevel() const {
+    return mDispLevel;
+}
+
+inline void* cPrim::getMetaData(const nPrim::Material& mat) {
+    cDraw* p_draw = getCDraw();
+    if (mat.attribute & nPrim::Material::ATTR_METADATA) {
+        if (mMetaDataChanged) {
+            nPrim::MetaDataHeader* p_header = static_cast<nPrim::MetaDataHeader*>(p_draw->allocBuf(sizeof(nPrim::MetaDataHeader)));
+            *p_header = mMetaData;
+            mpMetaData = p_header;
+            mMetaDataChanged = false;
+        }
+        return mpMetaData;
+    }
+    return nullptr;
+}
+
+inline s32 cPrim::setLensFlare(const MtVector3& wpos, f32 radius, f32 scl_limit, f32 radial_dist, f32 min_int, f32 max_int) {
+    nPrim::MetaDataLensFlare* pdata = static_cast<nPrim::MetaDataLensFlare*>(getCDraw()->allocBuf(sizeof(nPrim::MetaDataLensFlare)));
+    if (pdata != nullptr) {
+        pdata->wpos = wpos;
+        pdata->radius = radius;
+        pdata->scl_limit = scl_limit;
+        pdata->radial_dist = radial_dist;
+        pdata->min_int = min_int;
+        pdata->max_int = max_int;
+        mMetaData.p_data[nPrim::METADATA_LENS_FLARE] = pdata;
+        mMetaDataChanged = true;
+    }
+    return 0;
+}
+
+inline s32 cPrim::setLight(const MtVector3& wpos, u32 group) {
+    nPrim::MetaDataLight* pdata = static_cast<nPrim::MetaDataLight*>(getCDraw()->allocBuf(sizeof(nPrim::MetaDataLight)));
+    if (pdata != nullptr) {
+        pdata->wpos.x = wpos.x;
+        pdata->wpos.y = wpos.y;
+        pdata->wpos.z = wpos.z;
+        pdata->group = group;
+        mMetaData.p_data[nPrim::METADATA_LIGHT] = pdata;
+        mMetaDataChanged = true;
+    }
+    return 0;
+}
+
+inline s32 cPrim::setLvCorrection(f32 lv_min, f32 lv_max, s32 atten, MtFloat3 col_const) {
+    nPrim::MetaDataLvCorrection* pdata = static_cast<nPrim::MetaDataLvCorrection*>(getCDraw()->allocBuf(sizeof(nPrim::MetaDataLvCorrection)));
+    if (pdata != nullptr) {
+        pdata->lv_min = lv_min;
+        pdata->lv_max = lv_max;
+        pdata->atten = atten;
+        pdata->color_const = col_const;
+        mMetaData.p_data[nPrim::METADATA_LV_CORRECTION] = pdata;
+        mMetaDataChanged = true;
+    }
+    return 0;
+}
+
+inline void cPrim::setTagMemory(u32 n_tags, cPrimTagList::PrimTag* p_tag, cPrimTagList::IndexTag* p_itag) {
+    mpPrimTagList->assignTags(n_tags, p_tag, p_itag);
+}
+
+inline u32 cPrim::setTexture(nDraw::Texture* p_tb, rTexture* p_nm, rTexture* p_mm, rTexture* p_am) {
+    mTexture.flags = nPrim::Texture::RESOURCE_TEXTURE;
+    mTexture.p_texbase = p_tb;
+    mTexture.p_normal = p_nm;
+    mTexture.p_mask = p_mm;
+    mTexture.p_alpha = p_am;
+    mCurrentTexHandle = mTexHandle.registerTexHandle(mTexture);
+    return mCurrentTexHandle;
+}
+
+inline cPrim::SmoothEdge::SmoothEdge() {
+    type = NONE;
+}
+
+inline cPrim::Sprite::Sprite() {
+    // unproven
+    stat = NONE;
+    last_tex = nullptr;
+    last_attr = 0;
+    use_vscr = false;
+}
 
 inline void cPrim::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cPrim::DTI)->memFree(p_addr);

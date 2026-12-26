@@ -15,6 +15,38 @@
 #define DDON_STUB(name)
 #endif
 
+const MtDTI& uLightSpaceShadowExt::getDTI() const {
+    return uLightSpaceShadowExt::DTI;
+}
+
+uLightSpaceShadowExt::~uLightSpaceShadowExt() {
+}
+
+void uLightSpaceShadowExt::setup() {
+    this->uShadow::setup();
+}
+
+void uLightSpaceShadowExt::move() {
+}
+
+void uLightSpaceShadowExt::moveAfter() {
+    this->uLightSpaceShadow::moveAfter();
+}
+
+void uLightSpaceShadowExt::sync() {
+}
+
+void uLightSpaceShadowExt::draw(cDraw* pDraw) {
+    if (!isPossibleDrawFromDrawBuffer()) {
+        return;
+    }
+    this->uShadow::draw(pDraw);
+}
+
+MtObject* uLightSpaceShadowExt::MyDTI::newInstance() const {
+    return new (16u) uLightSpaceShadowExt;
+}
+
 const MtDTI& uPointShadowExt::getDTI() const {
     return uPointShadowExt::DTI;
 }
@@ -24,7 +56,6 @@ void* uPointShadowExt::operator new(size_t sz, u32 align) {
 }
 
 uPointShadowExt::uPointShadowExt() {
-    // Approximate from the ELF
     mDisableZone = false;
     mLightOffset = MtVector3::Zero;
 }
@@ -33,7 +64,6 @@ uPointShadowExt::~uPointShadowExt() {
 }
 
 void uPointShadowExt::move() {
-    // Approximate from the ELF
     if (mDisableZone) {
         return;
     }
@@ -82,7 +112,7 @@ void uPointShadowExt::moveAfter() {
     this->uPointShadow::moveAfter();
 }
 
-__attribute__((weak)) void uPointShadowExt::sync() {
+void uPointShadowExt::sync() {
 }
 
 void uPointShadowExt::draw(cDraw* pDraw) {
@@ -98,17 +128,100 @@ void uPointShadowExt::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mLightOffset", &mLightOffset, 0u, 0u);
 }
 
-__attribute__((weak)) MtVector3 uPointShadowExt::getLightPos(uPointLight* pLight) {
-    DDON_STUB("uPointShadowExt::getLightPos")
-    __builtin_unreachable();
+MtVector3 uPointShadowExt::getLightPos(uPointLight* pLight) {
+    MtVector3 lightPos = pLight->mWPos + mLightOffset;
+    uLanternLight* pLL = static_cast<uLanternLight*>(pLight->cast(uLanternLight::DTI));
+    if (pLL != nullptr) {
+        uCoord* pParent = pLL->getParent();
+        if (pParent != nullptr) {
+            lightPos = pLight->mPos + mLightOffset;
+            lightPos = lightPos.transform(pParent->getWorldMatrix(pLL->getParentNo()));
+        }
+    }
+    return lightPos;
 }
+
+MtObject* uPointShadowExt::MyDTI::newInstance() const {
+    return new (16u) uPointShadowExt;
+}
+
+const MtDTI& uSpotShadowExt::getDTI() const {
+    return uSpotShadowExt::DTI;
+}
+
+uSpotShadowExt::~uSpotShadowExt() {
+}
+
+void uSpotShadowExt::setup() {
+    this->uShadow::setup();
+}
+
+void uSpotShadowExt::move() {
+}
+
+void uSpotShadowExt::moveAfter() {
+    this->uSpotShadow::moveAfter();
+}
+
+void uSpotShadowExt::sync() {
+}
+
+void uSpotShadowExt::draw(cDraw* pDraw) {
+    if (!isPossibleDrawFromDrawBuffer()) {
+        return;
+    }
+    this->uShadow::draw(pDraw);
+}
+
+MtObject* uSpotShadowExt::MyDTI::newInstance() const {
+    return new (16u) uSpotShadowExt;
+}
+
+const MtDTI& uStableShadowExt::getDTI() const {
+    return uStableShadowExt::DTI;
+}
+
+uStableShadowExt::~uStableShadowExt() {
+}
+
+void uStableShadowExt::setup() {
+    this->uShadow::setup();
+}
+
+void uStableShadowExt::move() {
+}
+
+void uStableShadowExt::moveAfter() {
+    this->uStableShadow::moveAfter();
+}
+
+void uStableShadowExt::sync() {
+}
+
+void uStableShadowExt::draw(cDraw* pDraw) {
+    if (!isPossibleDrawFromDrawBuffer()) {
+        return;
+    }
+    this->uShadow::draw(pDraw);
+}
+
+MtObject* uStableShadowExt::MyDTI::newInstance() const {
+    return new (16u) uStableShadowExt;
+}
+
+inline uLightSpaceShadowExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uLightSpaceShadowExt::MyDTI uLightSpaceShadowExt::DTI("uLightSpaceShadowExt", &::uLightSpaceShadow::DTI, 480ul, 0u, 0u);
+
+inline uStableShadowExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uStableShadowExt::MyDTI uStableShadowExt::DTI("uStableShadowExt", &::uStableShadow::DTI, 480ul, 0u, 0u);
+
+inline uSpotShadowExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uSpotShadowExt::MyDTI uSpotShadowExt::DTI("uSpotShadowExt", &::uSpotShadow::DTI, 896ul, 0u, 0u);
 
 inline uPointShadowExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uPointShadowExt::MyDTI uPointShadowExt::DTI("uPointShadowExt", &::uPointShadow::DTI, 784ul, 0u, 0u);
-
-MtObject* uPointShadowExt::MyDTI::newInstance() const {
-    // Approximate from the ELF
-    return new (16u) uPointShadowExt;
-}
 

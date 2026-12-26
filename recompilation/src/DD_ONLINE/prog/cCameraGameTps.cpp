@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include <ymath.h>
 #include "cCameraGameTps.h"
 #include "../../MT/MtAllocator.h"
@@ -19,6 +20,9 @@
 #include "cpCharacterEdit.h"
 #include "../../generated/shared/nCameraGame.h"
 #include "../../generated/shared/nDDOMath.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/sArea.h"
 #include "../../XFramework/sCamera.h"
 #include "sCameraExt.h"
@@ -26,7 +30,6 @@
 #include "../../XFramework/sMain.h"
 #include "sPlayerManager.h"
 #include "sWorkRate.h"
-#include "../../XFramework/uCamera.h"
 #include "uCameraBase.h"
 #include "uCameraGame.h"
 #include "../../XFramework/uCoord.h"
@@ -36,10 +39,6 @@
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
-
-cCamExParamTps2::~cCamExParamTps2() {
-    // Approximate from the ELF
-}
 
 const MtDTI& cCamExParamTps::getDTI() const {
     return cCamExParamTps::DTI;
@@ -70,11 +69,7 @@ void cCamExParamTps::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "isNoHeightCorrect", &isNoHeightCorrect, 0u, 0u);
 }
 
-cCamExParamTps::~cCamExParamTps() {
-    // Approximate from the ELF
-}
-
-__attribute__((weak)) cCamImpBase* cCamExParamTps::createCamImpInstance(uCameraGame* pCamera) const {
+cCamImpBase* cCamExParamTps::createCamImpInstance(uCameraGame* pCamera) const {
     cCamImpBase* pImp = new (16) cCamImpTps();
     constexpr size_t t1 = 0x20;
     constexpr size_t t2 = 0x8;
@@ -84,16 +79,26 @@ __attribute__((weak)) cCamImpBase* cCamExParamTps::createCamImpInstance(uCameraG
     return pImp;
 }
 
-__attribute__((weak)) void cCamExParamTps::copy(const cCamExParam* pParam) {
-    DDON_STUB("cCamExParamTps::copy")
-    /* stub */
+void cCamExParamTps::copy(const cCamExParam* pParam) {
+    this->cCamExParam::copy(pParam);
+    const cCamExParamTps* pParamTps = static_cast<const cCamExParamTps*>(pParam);
+    mIsResetAngle = pParamTps->mIsResetAngle;
+    mIsResetAngleDetail = pParamTps->mIsResetAngleDetail;
+    mResetDetailAngX = pParamTps->mResetDetailAngX;
+    mResetDetailAngY = pParamTps->mResetDetailAngY;
+    ctrlSpeed = pParamTps->ctrlSpeed;
+    isUseLimit = pParamTps->isUseLimit;
+    limitDeg = pParamTps->limitDeg;
+    isFollowAngle = pParamTps->isFollowAngle;
+    isNoHeightCorrect = pParamTps->isNoHeightCorrect;
+    mEnableLargeCorrect = pParamTps->mEnableLargeCorrect;
 }
 
 inline cCamExParamTps::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cCamExParamTps::MyDTI cCamExParamTps::DTI("cCamExParamTps", &::cCamExParam::DTI, 496ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cCamExParamTps::MyDTI::newInstance() const {
+MtObject* cCamExParamTps::MyDTI::newInstance() const {
     return new (16u) cCamExParamTps;
 }
 
@@ -130,7 +135,7 @@ void cCamExParamTps2::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mEnableLargeCorrect", &mEnableLargeCorrect, 0u, 0u);
 }
 
-__attribute__((weak)) cCamImpBase* cCamExParamTps2::createCamImpInstance(uCameraGame* pCamera) const {
+cCamImpBase* cCamExParamTps2::createCamImpInstance(uCameraGame* pCamera) const {
     cCamImpTps* t1 = new (16) cCamImpTps();
     constexpr size_t t2 = 0x20;
     constexpr size_t t3 = 0x8;
@@ -140,16 +145,15 @@ __attribute__((weak)) cCamImpBase* cCamExParamTps2::createCamImpInstance(uCamera
     return t1;
 }
 
-__attribute__((weak)) void cCamExParamTps2::copy(const cCamExParam* pParam) {
-    DDON_STUB("cCamExParamTps2::copy")
-    /* stub */
+void cCamExParamTps2::copy(const cCamExParam* pParam) {
+    cCamExParamTps::copy(pParam);
 }
 
 inline cCamExParamTps2::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cCamExParamTps2::MyDTI cCamExParamTps2::DTI("cCamExParamTps2", &::cCamExParamTps::DTI, 496ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cCamExParamTps2::MyDTI::newInstance() const {
+MtObject* cCamExParamTps2::MyDTI::newInstance() const {
     return new (16u) cCamExParamTps2;
 }
 
@@ -160,7 +164,7 @@ const MtDTI& cCamImpTps::getDTI() const {
 cCamImpTps::~cCamImpTps() {
 }
 
-__attribute__((weak)) void cCamImpTps::createProperty(MtPropertyList& s) {
+void cCamImpTps::createProperty(MtPropertyList& s) {
 }
 
 __attribute__((weak)) void cCamImpTps::recoilMove(f32& ang, f32& value, bool& isMove, f32& scale, f32& frame, f32 frameMax) {
@@ -173,9 +177,87 @@ __attribute__((weak)) void cCamImpTps::initSub(MtVector3& cameraPos, MtVector3& 
     /* stub */
 }
 
-__attribute__((weak)) void cCamImpTps::ctrlSub(MtVector3& idealCam, MtVector3& idealTar, f32& angX, f32& angY) {
-    DDON_STUB("cCamImpTps::ctrlSub")
-    /* stub */
+void cCamImpTps::ctrlSub(MtVector3& idealCam, MtVector3& idealTar, f32& angX, f32& angY) {
+    if ((mpParamTps->mIsResetAngle || mpParamTps->mIsResetAngleDetail) && !mFirstInter) {
+        if (mpC->isInter()) {
+            return;
+        }
+        mFirstInter = true;
+    }
+    if (fabs(mpC->getCtrlXValue()) > 0.7f) {
+        f32 rate = mMaxSpeedFrameX / 18.0f;
+        rate = rate < 1.0f ? rate : 1.0f;
+        f32 scl = maxSpeedCurveX.getValue(rate) * 1.2f + 1.0f;
+        mpC->setRotSpeedSclX(scl * 0.42f * mpParamTps->ctrlSpeed);
+        mMaxSpeedFrameX += sWorkRate::getInstance()->calc(1);
+    } else {
+        mpC->setRotSpeedSclX(mpParamTps->ctrlSpeed * 0.42f);
+        mMaxSpeedFrameX = 0.0f;
+    }
+    if (fabs(mpC->getCtrlYValue()) > 0.7f) {
+        f32 rate = mMaxSpeedFrameY / 28.0f;
+        rate = rate < 1.0f ? rate : 1.0f;
+        f32 scl = maxSpeedCurveY.getValue(rate) * 1.2f + 1.0f;
+        mpC->setRotSpeedSclY(scl * 0.42f * mpParamTps->ctrlSpeed);
+        mMaxSpeedFrameY += sWorkRate::getInstance()->calc(1);
+    } else {
+        mpC->setRotSpeedSclY(mpParamTps->ctrlSpeed * 0.42f);
+        mMaxSpeedFrameY = 0.0f;
+    }
+    if (static_cast<sCameraExt*>(sCamera::getInstance())->getRecoilFrameX() > 0.0f) {
+        mRecoilFrameX = 0.0f;
+        mRecoilFrameMaxX = static_cast<sCameraExt*>(sCamera::getInstance())->getRecoilFrameX();
+        mRecoilScaleX = static_cast<sCameraExt*>(sCamera::getInstance())->getRecoilScaleX();
+        mIsRecoilMoveX = true;
+    }
+    if (static_cast<sCameraExt*>(sCamera::getInstance())->getRecoilFrameY() > 0.0f) {
+        mRecoilFrameY = 0.0f;
+        mRecoilFrameMaxY = static_cast<sCameraExt*>(sCamera::getInstance())->getRecoilFrameY();
+        mRecoilScaleY = static_cast<sCameraExt*>(sCamera::getInstance())->getRecoilScaleY();
+        mIsRecoilMoveY = true;
+    }
+    if (!(mpParamTps->mCtrlOption & 1)) {
+        if (!sPlayerManager::getInstance()->getMyPlayer()->isBowAim() && !sPlayerManager::getInstance()->getMyPlayer()->isObjStatus(256)) {
+            if (checkCameraReset()) {
+                mpC->behindPlayer(mResetAngX, mResetAngY);
+            }
+        }
+        cameraCtrl(!static_cast<sCameraExt*>(sCamera::getInstance())->isCtrlLStick());
+    }
+    cCamImpTps* t0;
+    t0->recoilMove(angX, mRecoilValueX, mIsRecoilMoveX, mRecoilScaleX, mRecoilFrameX, mRecoilFrameMaxX);
+    t0->recoilMove(angY, mRecoilValueY, mIsRecoilMoveY, mRecoilScaleY, mRecoilFrameY, mRecoilFrameMaxY);
+    if (angX > mpParamTps->mAngLimitXMax * 0.01745329424f) {
+        angX = mpParamTps->mAngLimitXMax * 0.01745329424f;
+    }
+    if (angX < mpParamTps->mAngLimitXMin * 0.01745329424f) {
+        angX = mpParamTps->mAngLimitXMin * 0.01745329424f;
+    }
+    if (mpParamTps->isFollowAngle) {
+        const uCoord* pTarget = getCameraTarget();
+        f32 initY = 0.0f;
+        if (pTarget != nullptr) {
+            initY = pTarget->getAngle().y;
+        }
+        mInitAngY = nDDOMath::clampRadian(initY + 3.14159265f);
+    }
+    if (mpParamTps->isUseLimit) {
+        MtVector3 nowVec;
+        MtMatrix mat;
+        mat.setRotateY(angY);
+        f32 limit = mpParamTps->limitDeg * 0.01745329424f;
+        f32 nowAngY = angY - mInitAngY;
+        if (nowAngY > 3.14159265f) {
+            nowAngY -= 6.2831853f;
+        } else if (nowAngY < -3.14159265f) {
+            nowAngY += 6.2831853f;
+        }
+        if (nowAngY < -limit) {
+            angY = nDDOMath::clampRadian(mInitAngY - limit);
+        } else if (nowAngY > limit) {
+            angY = nDDOMath::clampRadian(mInitAngY + limit);
+        }
+    }
 }
 
 __attribute__((weak)) void cCamImpTps::moveSub(MtVector3& idealCam, MtVector3& idealTar, f32& angX, f32& angY) {
@@ -183,16 +265,27 @@ __attribute__((weak)) void cCamImpTps::moveSub(MtVector3& idealCam, MtVector3& i
     /* stub */
 }
 
-__attribute__((weak)) void cCamImpTps::interporateSub(MtVector3& cameraPos, MtVector3& targetPos) {
+void cCamImpTps::interporateSub(MtVector3& cameraPos, MtVector3& targetPos) {
 }
 
 void cCamImpTps::adjustSub(MtVector3& cameraPos, MtVector3& targetPos, MtVector3& idealCam, MtVector3& idealTar) {
     mpC->dodgeScroll();
 }
 
-__attribute__((weak)) void cCamImpTps::finalSub() {
-    DDON_STUB("cCamImpTps::finalSub")
-    /* stub */
+void cCamImpTps::finalSub() {
+    f32 angX;
+    f32 angY;
+    if (!mIsResetAngle) {
+        if (mIsResetAngleDetail) {
+            uCameraBase::calcAngle(angX, angY, mpC->mCameraPos, mpC->mTargetPos);
+            mpC->mAngX = angX;
+            mpC->mAngY = angY;
+        }
+    } else {
+        uCameraBase::calcAngle(angX, angY, mpC->mCameraPos, mpC->mTargetPos);
+        mpC->mAngX = angX;
+        mpC->mAngY = angY;
+    }
 }
 
 nCameraGame::CAMERA_TYPE cCamImpTps::getType() const {
@@ -204,6 +297,8 @@ inline cCamImpTps::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32
 cCamImpTps::MyDTI cCamImpTps::DTI("cCamImpTps", &::cCamImpBase::DTI, 264ul, 0u, 0u);
 
 alignas(4) unsigned char cCamImpTps_maxSpeedCurveX_bytes[64] __asm__("_ZN10cCamImpTps14maxSpeedCurveXE") = {0x00, 0x00, 0x00, 0x00, 0x44, 0x6f, 0x89, 0x3e, 0xa6, 0x64, 0x25, 0x3f, 0x89, 0x0b, 0x5c, 0x3f, 0x00, 0x00, 0x80, 0x3f, 0x00, 0x00, 0x80, 0x3f, 0x00, 0x00, 0x80, 0x3f, 0x00, 0x00, 0x80, 0x3f, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xd2, 0x3a, 0x5a, 0x3e, 0x55, 0x32, 0x04, 0x3f, 0x2a, 0x8d, 0x54, 0x3f, 0x00, 0x00, 0x80, 0x3f, 0x00, 0x00, 0x80, 0x3f, 0x00, 0x00, 0x80, 0x3f};
+
+alignas(4) unsigned char cCamImpTps_maxSpeedCurveY_bytes[64] __asm__("_ZN10cCamImpTps14maxSpeedCurveYE") = {0x00, 0x00, 0x00, 0x00, 0x6a, 0x50, 0x04, 0x3e, 0xa3, 0x1f, 0xfd, 0x3e, 0xa1, 0xda, 0x54, 0x3f, 0x00, 0x00, 0x80, 0x3f, 0x00, 0x00, 0x80, 0x3f, 0x00, 0x00, 0x80, 0x3f, 0x00, 0x00, 0x80, 0x3f, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xbc, 0xcd, 0xfb, 0x3d, 0xd2, 0x3a, 0xda, 0x3e, 0xb1, 0xa3, 0x4d, 0x3f, 0x00, 0x00, 0x80, 0x3f, 0x00, 0x00, 0x80, 0x3f, 0x00, 0x00, 0x80, 0x3f};
 
 MtObject* cCamImpTps::MyDTI::newInstance() const {
     return new (16u) cCamImpTps;

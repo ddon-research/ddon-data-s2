@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cpEfcWeaponAfterimage.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -13,6 +14,9 @@
 #include "cpComponent.h"
 #include "cpEquip.h"
 #include "cpSequenceCtrl.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/sEffect.h"
 #include "sEffectExt.h"
 #include "../../XFramework/sSound.h"
@@ -32,8 +36,10 @@ void* cpEfcWeaponAfterimage::operator new(size_t sz, u32 align) {
 }
 
 cpEfcWeaponAfterimage::cpEfcWeaponAfterimage() {
-    DDON_STUB("cpEfcWeaponAfterimage::cpEfcWeaponAfterimage")
-    /* stub */
+    mpWeaponRight = nullptr;
+    mpWeaponLeft = nullptr;
+    mEfcHandleRight.deleteAll(true);
+    mEfcHandleLeft.deleteAll(true);
 }
 
 cpEfcWeaponAfterimage::~cpEfcWeaponAfterimage() {
@@ -64,14 +70,53 @@ void cpEfcWeaponAfterimage::updatePtr() {
     mpWeaponLeft = nullptr;
 }
 
-__attribute__((weak)) void cpEfcWeaponAfterimage::updateEfcHandle() {
-    DDON_STUB("cpEfcWeaponAfterimage::updateEfcHandle")
-    /* stub */
+void cpEfcWeaponAfterimage::updateEfcHandle() {
+    static_cast<sEffectExt*>(sEffect::getInstance())->updateEffectHandlePtrArray(&mEfcHandleRight);
+    static_cast<sEffectExt*>(sEffect::getInstance())->updateEffectHandlePtrArray(&mEfcHandleLeft);
 }
 
-__attribute__((weak)) void cpEfcWeaponAfterimage::callbackSequenceTrigger(cpSequenceCtrl* pSeqCtrl, u32 page, u32 bit, u16 work) {
-    DDON_STUB("cpEfcWeaponAfterimage::callbackSequenceTrigger")
-    /* stub */
+void cpEfcWeaponAfterimage::callbackSequenceTrigger(cpSequenceCtrl* pSeqCtrl, u32 page, u32 bit, u16 work) {
+    if (page == 2) {
+        uDDOModel* pParent = static_cast<uDDOModel*>(getOwner());
+        cpEquip* pCpEquip = static_cast<cpEquip*>(pParent->getRootComponent()->find(cpEquip::DTI, true, true));
+        if (pCpEquip != nullptr) {
+            switch (bit) {
+            case 0: {
+                mpWeaponRight = pCpEquip->getWeapon(0);
+                const u32 EnchantElemType = static_cast<sEffectExt*>(sEffect::getInstance())->getEnchantAttributeBit(pParent);
+                static_cast<sEffectExt*>(sEffect::getInstance())->setWeaponAfterImageEffect(pParent, mpWeaponRight, 0, EnchantElemType, &mEfcHandleRight);
+                const cpEquip::cEquipInfo* pEquipInfo = pCpEquip->getWeaponInfo(cEquipData::convEquipCateToIndex(nCharacterData::EQUIP_SLOT_WEP_MAIN));
+                const u32 ElemType = static_cast<sEffectExt*>(sEffect::getInstance())->convertEpvMaterialGroupToElementType(EnchantElemType);
+                static_cast<sSoundExt*>(sSound::getInstance())->requestEnchantSe(ElemType, pEquipInfo->mWepCategory, pParent, false, 0);
+                for (u32 i = 0; i < mEfcHandleRight.length(); i++) {
+                    mEfcHandleRight[i]->setOwner(mpWeaponRight);
+                }
+                break;
+            }
+            case 1:
+                mpWeaponLeft = pCpEquip->getWeapon(2);
+                if (mpWeaponLeft != nullptr && mpWeaponLeft->mWepCategory == nWeapon::DAGGER) {
+                    const u32 EnchantElemType = static_cast<sEffectExt*>(sEffect::getInstance())->getEnchantAttributeBit(pParent);
+                    static_cast<sEffectExt*>(sEffect::getInstance())->setWeaponAfterImageEffect(pParent, mpWeaponLeft, 0, EnchantElemType, &mEfcHandleLeft);
+                    bool isDagger = false;
+                    const cpEquip::cEquipInfo* pEquipInfo = pCpEquip->getWeaponInfo(cEquipData::convEquipCateToIndex(nCharacterData::EQUIP_SLOT_WEP_MAIN));
+                    if (pEquipInfo->mWepCategory == nWeapon::DAGGER) {
+                        isDagger = true;
+                    }
+                    u32 index = cEquipData::convEquipCateToIndex(nCharacterData::EQUIP_SLOT_WEP_SUB);
+                    if (isDagger) {
+                        index++;
+                    }
+                    const u32 ElemType = static_cast<sEffectExt*>(sEffect::getInstance())->convertEpvMaterialGroupToElementType(EnchantElemType);
+                    static_cast<sSoundExt*>(sSound::getInstance())->requestEnchantSe(ElemType, pCpEquip->getWeaponInfo(index)->mWepCategory, pParent, false, 1);
+                    for (u32 i = 0; i < mEfcHandleLeft.length(); i++) {
+                        mEfcHandleLeft[i]->setOwner(mpWeaponLeft);
+                    }
+                }
+                break;
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void cpEfcWeaponAfterimage::callbackSequenceRelease(cpSequenceCtrl* pSeqCtrl, u32 page, u32 bit, u16 work) {
@@ -88,8 +133,7 @@ inline cpEfcWeaponAfterimage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_
 
 cpEfcWeaponAfterimage::MyDTI cpEfcWeaponAfterimage::DTI("cpEfcWeaponAfterimage", &::cpComponent::DTI, 160ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cpEfcWeaponAfterimage::MyDTI::newInstance() const {
-    DDON_STUB("cpEfcWeaponAfterimage::MyDTI::newInstance")
-    return nullptr;
+MtObject* cpEfcWeaponAfterimage::MyDTI::newInstance() const {
+    return new (16u) cpEfcWeaponAfterimage;
 }
 

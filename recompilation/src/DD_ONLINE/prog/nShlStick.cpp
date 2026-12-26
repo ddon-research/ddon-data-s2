@@ -4,7 +4,6 @@
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtPrimitive3D.h"
 #include "cHitGeom.h"
@@ -21,13 +20,19 @@ const MtDTI& nShlStick::cStickObjectCtrl::getDTI() const {
 }
 
 nShlStick::cStickObjectCtrl::cStickObjectCtrl() {
-    DDON_STUB("nShlStick::cStickObjectCtrl::cStickObjectCtrl")
-    /* stub */
-}
-
-nShlStick::cStickObjectCtrl::~cStickObjectCtrl() {
-    DDON_STUB("nShlStick::cStickObjectCtrl::~cStickObjectCtrl")
-    /* stub */
+    mShape = 0;
+    mJoint0 = 0;
+    mJoint1 = 0;
+    mOffset0 = MtVector3::Zero;
+    mOffset1 = MtVector3::Zero;
+    mStickPos = MtVector3::Zero;
+    mTgtQuat = MtQuaternion::Identity;
+    mpStickModel = nullptr;
+    mCapsule.p0 = MtVector3::Zero;
+    mCapsule.p1 = MtVector3::Zero;
+    mCapsule.r = 0.0f;
+    mTargetUID = 0;
+    mIsCalcOnce = false;
 }
 
 void nShlStick::cStickObjectCtrl::updatePtr() {
@@ -40,9 +45,48 @@ void nShlStick::cStickObjectCtrl::updatePtr() {
     mpStickModel = nullptr;
 }
 
-__attribute__((weak)) bool nShlStick::cStickObjectCtrl::findStickCapsule(uDDOModel* pMod, const MtVector3& pos) {
-    DDON_STUB("nShlStick::cStickObjectCtrl::findStickCapsule")
-    return {};
+bool nShlStick::cStickObjectCtrl::findStickCapsule(uDDOModel* pMod, const MtVector3& pos) {
+    if (pMod != nullptr) {
+        mTargetUID = pMod->getUnitParam();
+        MtVector3 resultHitPos;
+        MtVector3 resultHitNormal;
+        const cHitGeom* pGeom = pMod->getObjCollisionPtr()->findClosest(pos, 4u, resultHitPos, resultHitNormal);
+        if (pGeom != nullptr) {
+            storeStickInfo(pGeom, pMod);
+            if (mShape == 1) {
+                f32 t0 = mCapsule.p0.x;
+                f32 t1 = mCapsule.p0.y;
+                f32 t2 = mCapsule.p0.z;
+                if (::__builtin_sqrtf((((mCapsule.p1.x - t0) * (mCapsule.p1.x - t0)) + ((mCapsule.p1.y - t1) * (mCapsule.p1.y - t1))) + ((mCapsule.p1.z - t2) * (mCapsule.p1.z - t2))) > 0.01f) {
+                    if (((((pos.x - t0) * ((mCapsule.p1.x - t0) * (1.0f / ::__builtin_sqrtf((((mCapsule.p1.x - t0) * (mCapsule.p1.x - t0)) + ((mCapsule.p1.y - t1) * (mCapsule.p1.y - t1))) + ((mCapsule.p1.z - t2) * (mCapsule.p1.z - t2)))))) + ((pos.y - t1) * ((mCapsule.p1.y - t1) * (1.0f / ::__builtin_sqrtf((((mCapsule.p1.x - t0) * (mCapsule.p1.x - t0)) + ((mCapsule.p1.y - t1) * (mCapsule.p1.y - t1))) + ((mCapsule.p1.z - t2) * (mCapsule.p1.z - t2))))))) + ((pos.z - t2) * ((mCapsule.p1.z - t2) * (1.0f / ::__builtin_sqrtf((((mCapsule.p1.x - t0) * (mCapsule.p1.x - t0)) + ((mCapsule.p1.y - t1) * (mCapsule.p1.y - t1))) + ((mCapsule.p1.z - t2) * (mCapsule.p1.z - t2))))))) > (0.5f * ::__builtin_sqrtf((((mCapsule.p1.x - t0) * (mCapsule.p1.x - t0)) + ((mCapsule.p1.y - t1) * (mCapsule.p1.y - t1))) + ((mCapsule.p1.z - t2) * (mCapsule.p1.z - t2))))) {
+                        mCapsule.p0.x = mCapsule.p1.x;
+                        mCapsule.p0.y = mCapsule.p1.y;
+                        mCapsule.p0.z = mCapsule.p1.z;
+                        mCapsule.p0.pad_ = 0.0f;
+                        mCapsule.p1.x = t0;
+                        mCapsule.p1.y = t1;
+                        mCapsule.p1.z = t2;
+                        mCapsule.p1.pad_ = 0.0f;
+                        s32 tmp_jnt = mJoint0;
+                        mJoint0 = mJoint1;
+                        mJoint1 = tmp_jnt;
+                        f32 t3 = mOffset0.x;
+                        f32 t4 = mOffset0.y;
+                        f32 t5 = mOffset0.z;
+                        mOffset0.x = mOffset1.x;
+                        mOffset0.y = mOffset1.y;
+                        mOffset0.z = mOffset1.z;
+                        mOffset0.pad_ = 0.0f;
+                        mOffset1.x = t3;
+                        mOffset1.y = t4;
+                        mOffset1.z = t5;
+                        mOffset1.pad_ = 0.0f;
+                    }
+                }
+            }
+        }
+    }
+    return true;
 }
 
 void nShlStick::cStickObjectCtrl::storeStickInfo(const cHitGeom* pGeom, uDDOModel* pDDOModel) {
@@ -103,39 +147,52 @@ void nShlStick::cStickObjectCtrl::storeStickInfo(const cHitGeom* pGeom, uDDOMode
     }
 }
 
-__attribute__((weak)) bool nShlStick::cStickObjectCtrl::calcHitPos(const MtCapsule& cap, const MtVector3& pos, MtVector3* pPos, MtVector3* pNormal, f32 offset) {
-    DDON_STUB("nShlStick::cStickObjectCtrl::calcHitPos")
-    return {};
-}
-
-void nShlStick::cStickObjectCtrl::copy(const nShlStick::cStickObjectCtrl& ctrl) {
-    // Approximate from the ELF
-    mTargetUID = ctrl.mTargetUID;
-    mShape = ctrl.mShape;
-    mJoint0 = ctrl.mJoint0;
-    mJoint1 = ctrl.mJoint1;
-    mOffset0 = ctrl.mOffset0;
-    mOffset1 = ctrl.mOffset1;
-    mStickPos = ctrl.mStickPos;
-    mTgtQuat = ctrl.mTgtQuat;
-    mpStickModel = ctrl.mpStickModel;
-    mCapsule.p0.x = ctrl.mCapsule.p0.x;
-    mCapsule.p0.y = ctrl.mCapsule.p0.y;
-    mCapsule.p0.z = ctrl.mCapsule.p0.z;
-    mCapsule.p0.pad_ = 0.0f;
-    mCapsule.p1.x = ctrl.mCapsule.p1.x;
-    mCapsule.p1.y = ctrl.mCapsule.p1.y;
-    mCapsule.p1.z = ctrl.mCapsule.p1.z;
-    mCapsule.p1.pad_ = 0.0f;
-    mCapsule.r = ctrl.mCapsule.r;
+bool nShlStick::cStickObjectCtrl::calcHitPos(const MtCapsule& cap, const MtVector3& pos, MtVector3* pPos, MtVector3* pNormal, f32 offset) {
+    bool ret = true;
+    if (cap.r < 0.01f) {
+        return false;
+    }
+    MtVector3 HitCenterPos;
+    MtVector3 normal;
+    MtVector3 hit_pos;
+    if ((cap.p1 - cap.p0).length() > 0.01f) {
+        const MtVector3 n = (cap.p1 - cap.p0).normalizeFast();
+        const MtVector3 Dir = pos - cap.p0;
+        const f32 ip = n.innerProduct(Dir);
+        if (ip >= 0.0f && ip < (cap.p1 - cap.p0).length()) {
+            HitCenterPos = cap.p0 + n * ip;
+        } else if (ip < 0.0f) {
+            HitCenterPos = cap.p0;
+        } else {
+            HitCenterPos = cap.p1;
+        }
+    } else {
+        HitCenterPos = cap.p0;
+    }
+    f32 r = cap.r + offset;
+    if (r < 1.0f) {
+        r = 1.0f;
+    }
+    if ((pos - HitCenterPos).lengthSq() > 0.01f) {
+        normal = (pos - HitCenterPos).normalizeFast();
+    } else {
+        normal = MtVector3::AxisZ;
+    }
+    hit_pos = HitCenterPos + normal * r;
+    if (pNormal != nullptr) {
+        *pNormal = normal;
+    }
+    if (pPos != nullptr) {
+        *pPos = hit_pos;
+    }
+    return ret;
 }
 
 inline nShlStick::cStickObjectCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nShlStick::cStickObjectCtrl::MyDTI nShlStick::cStickObjectCtrl::DTI("nShlStick::cStickObjectCtrl", &::MtObject::DTI, 176ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nShlStick::cStickObjectCtrl::MyDTI::newInstance() const {
-    DDON_STUB("nShlStick::cStickObjectCtrl::MyDTI::newInstance")
-    return nullptr;
+MtObject* nShlStick::cStickObjectCtrl::MyDTI::newInstance() const {
+    return new (16u) nShlStick::cStickObjectCtrl;
 }
 

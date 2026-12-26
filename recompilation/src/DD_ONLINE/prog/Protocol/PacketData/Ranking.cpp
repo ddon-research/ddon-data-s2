@@ -4,7 +4,6 @@
 #include "Community.h"
 #include "../../../../MT/MtAllocator.h"
 #include "../../../../MT/MtDTI.h"
-#include "../../../../MT/MtMemoryAllocator.h"
 #include "../../../../MT/MtObject.h"
 #include "../../cPacket.h"
 #ifndef DDON_STUB
@@ -19,7 +18,7 @@ void* CDataRankingBoard::operator new(size_t sz, u32 align) {
     return CDataRankingBoard::getAllocator()->memAlloc(sz, align, CDataRankingBoard::DTI.getID());
 }
 
-__attribute__((weak)) void CDataRankingBoard::operator delete(void* p_addr) {
+void CDataRankingBoard::operator delete(void* p_addr) {
     CDataRankingBoard::getAllocator()->memFree(p_addr);
 }
 
@@ -27,9 +26,8 @@ inline CDataRankingBoard::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 
 CDataRankingBoard::MyDTI CDataRankingBoard::DTI("CDataRankingBoard", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* CDataRankingBoard::MyDTI::newInstance() const {
-    DDON_STUB("CDataRankingBoard::MyDTI::newInstance")
-    return nullptr;
+MtObject* CDataRankingBoard::MyDTI::newInstance() const {
+    return new (16u) CDataRankingBoard;
 }
 
 const MtDTI& CDataRankingData::getDTI() const {
@@ -40,7 +38,7 @@ void* CDataRankingData::operator new(size_t sz, u32 align) {
     return CDataRankingData::getAllocator()->memAlloc(sz, align, CDataRankingData::DTI.getID());
 }
 
-__attribute__((weak)) void CDataRankingData::operator delete(void* p_addr) {
+void CDataRankingData::operator delete(void* p_addr) {
     CDataRankingData::getAllocator()->memFree(p_addr);
 }
 
@@ -49,7 +47,6 @@ inline CDataRankingData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 CDataRankingData::MyDTI CDataRankingData::DTI("CDataRankingData", &::CPacketDataBase::DTI, 72ul, 0u, 0u);
 
 MtObject* CDataRankingData::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) CDataRankingData;
 }
 

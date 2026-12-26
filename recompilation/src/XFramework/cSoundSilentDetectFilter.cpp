@@ -2,11 +2,12 @@
 #include <new>
 #include "cSoundSilentDetectFilter.h"
 #include "cSoundMeterRms.h"
+#include "../generated/shared/nSound.constants.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
 
-__attribute__((noinline)) cSoundSilentDetectFilter::cSoundSilentDetectFilter() {
+cSoundSilentDetectFilter::cSoundSilentDetectFilter() {
     mEnable = false;
     mIsInitialize = false;
     mChannelNum = 0;

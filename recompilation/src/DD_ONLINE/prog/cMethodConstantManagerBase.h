@@ -156,6 +156,25 @@ inline void* cMethodConstantTimeName::cMethodConstantManagerBase::operator new(s
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void cMethodConstantTimeName::cMethodConstantBase::init() {
+    mpCallbackRepeatParamStatus = nullptr;
+    mpCallbackRepeatParam = nullptr;
+    mpCallbackRepeat = nullptr;
+    mpCallbackCheck = static_cast<CHECK_CALLBACK>(&cMethodConstantTimeName::cMethodConstantBase::checkTimer);
+    mpCallbackCheckParam = nullptr;
+    mpCallbackUnUse = nullptr;
+    mParamVec = MtVector3::Zero;
+    mRepCount = 0;
+    mRepCountMax = 0;
+    mIndex = 0;
+    mTimer = 0.0f;
+    mTimerMax = 0.0f;
+    mFirstMethoRun = false;
+    mUse = false;
+    mSyncCheck = 0;
+    mKeepSync = 0;
+}
+
 inline void cMethodConstantTimeName::cMethodConstantBase::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cMethodConstantTimeName::cMethodConstantBase::DTI)->memFree(p_addr);
 }

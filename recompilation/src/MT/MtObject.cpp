@@ -17,7 +17,7 @@ void* MtObject::operator new(size_t s) {
     return MtMemory::mpAllocatorType[1]->memAlloc(s, 16u);
 }
 
-__attribute__((weak)) void MtObject::operator delete(void* padr) {
+void MtObject::operator delete(void* padr) {
     MtMemory::mpAllocatorType[1]->memFree(padr);
 }
 
@@ -41,8 +41,7 @@ inline MtObject::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps) : MtDTI(class_name
 
 MtObject::MyDTI MtObject::DTI("MtObject", static_cast<MtDTI*>(nullptr));
 
-__attribute__((weak)) MtObject* MtObject::MyDTI::newInstance() const {
-    DDON_STUB("MtObject::MyDTI::newInstance")
-    return nullptr;
+MtObject* MtObject::MyDTI::newInstance() const {
+    return new MtObject;
 }
 

@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "rOutlineParamList.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -14,6 +15,9 @@
 #include "../../XFramework/cResource.h"
 #include "cpDDMrlMgr.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/sEffect.h"
 #include "sEffectExt.h"
 #include "sWeatherManager.h"
@@ -70,11 +74,7 @@ void cOutlineParam::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mShaderBasePower", &mShaderBasePower, 0u, 0u);
 }
 
-inline cOutlineParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cOutlineParam::MyDTI cOutlineParam::DTI("cOutlineParam", &::MtObject::DTI, 928ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cOutlineParam::MyDTI::newInstance() const {
+MtObject* cOutlineParam::MyDTI::newInstance() const {
     return new (MtMemoryAllocator::getAllocator(cOutlineParam::DTI)->memAlloc(sizeof(cOutlineParam), 16u, cOutlineParam::DTI.getID())) cOutlineParam;
 }
 
@@ -83,7 +83,6 @@ const MtDTI& rOutlineParamList::getDTI() const {
 }
 
 rOutlineParamList::~rOutlineParamList() {
-    // Approximate from the ELF
     if (mParamList.mLength != 0) {
         u32 v0_0 = mParamList.mLength;
         unsigned int i0_3 = 0;
@@ -116,7 +115,7 @@ void rOutlineParamList::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mParamList", static_cast<MtObject*>(&mParamList), 0u, 0u);
 }
 
-__attribute__((weak)) void rOutlineParamList::clear() {
+void rOutlineParamList::clear() {
 }
 
 bool rOutlineParamList::load(MtStream& in) {
@@ -133,16 +132,23 @@ MT_CTSTR rOutlineParamList::getExt() const {
     return "olp";
 }
 
-__attribute__((weak)) const cOutlineParam* const rOutlineParamList::getParam(sEffectExt::OUTLINE index) {
-    DDON_STUB("rOutlineParamList::getParam")
-    return nullptr;
+const cOutlineParam* const rOutlineParamList::getParam(sEffectExt::OUTLINE index) {
+    if (static_cast<unsigned int>(index) < mParamList.mLength) {
+        return static_cast<const cOutlineParam* const>(mParamList.mpArray[index]);
+    } else {
+        return nullptr;
+    }
+}
+
+MtObject* rOutlineParamList::MyDTI::newInstance() const {
+    return new (16u) rOutlineParamList;
 }
 
 inline rOutlineParamList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 rOutlineParamList::MyDTI rOutlineParamList::DTI("rOutlineParamList", &::cResource::DTI, 144ul, 0u, 0u);
 
-MtObject* rOutlineParamList::MyDTI::newInstance() const {
-    return new (16u) rOutlineParamList;
-}
+inline cOutlineParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cOutlineParam::MyDTI cOutlineParam::DTI("cOutlineParam", &::MtObject::DTI, 928ul, 0u, 0u);
 

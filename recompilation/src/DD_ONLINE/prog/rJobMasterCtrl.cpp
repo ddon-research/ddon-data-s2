@@ -27,10 +27,6 @@ void cJobMasterCtrl::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mAreaRank", &mAreaRank, 0u, 0u);
 }
 
-inline cJobMasterCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cJobMasterCtrl::MyDTI cJobMasterCtrl::DTI("cJobMasterCtrl", &::MtObject::DTI, 48ul, 0u, 0u);
-
 MtObject* cJobMasterCtrl::MyDTI::newInstance() const {
     return new (16u) cJobMasterCtrl;
 }
@@ -40,7 +36,6 @@ const MtDTI& rJobMasterCtrl::getDTI() const {
 }
 
 rJobMasterCtrl::~rJobMasterCtrl() {
-    // Approximate from the ELF
 }
 
 bool rJobMasterCtrl::loadData(MtDataReader& r, cJobMasterCtrl* pData) {
@@ -77,25 +72,27 @@ u32 rJobMasterCtrl::getDataVersion() const {
     return 256;
 }
 
+MtObject* rJobMasterCtrl::MyDTI::newInstance() const {
+    return new (16u) rJobMasterCtrl;
+}
+
 inline rJobMasterCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 rJobMasterCtrl::MyDTI rJobMasterCtrl::DTI("rJobMasterCtrl", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
-MtObject* rJobMasterCtrl::MyDTI::newInstance() const {
-    return new (16u) rJobMasterCtrl;
-}
+inline cJobMasterCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cJobMasterCtrl::MyDTI cJobMasterCtrl::DTI("cJobMasterCtrl", &::MtObject::DTI, 48ul, 0u, 0u);
 
 template cJobMasterCtrl* rTbl2<cJobMasterCtrl>::getData(unsigned int);
 
 template bool rTbl2<cJobMasterCtrl>::load(MtStream&);
 
-// Approximate from the ELF
 template bool rTbl2<cJobMasterCtrl>::loadCore(MtDataReader&);
 
 template const cJobMasterCtrl* rTbl2<cJobMasterCtrl>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cJobMasterCtrl>::getDataNum() const;
 
-// Approximate from the ELF
 template rTbl2<cJobMasterCtrl>::~rTbl2();
 

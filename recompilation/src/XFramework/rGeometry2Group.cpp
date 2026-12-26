@@ -21,7 +21,6 @@ const MtDTI& rGeometry2Group::getDTI() const {
 }
 
 rGeometry2Group::~rGeometry2Group() {
-    // Approximate from the ELF
     if (mGeometryResourceArray.mLength != 0) {
         u32 v0_0 = mGeometryResourceArray.mLength;
         unsigned int i0_3 = 0;
@@ -61,7 +60,6 @@ void rGeometry2Group::createProperty(MtPropertyList& s) {
 }
 
 void rGeometry2Group::clear() {
-    // Approximate from the ELF
     if (mGeometryResourceArray.mLength != 0) {
         u32 v0_0 = mGeometryResourceArray.mLength;
         unsigned int i0_3 = 0;
@@ -89,9 +87,25 @@ void rGeometry2Group::clear() {
     mGeometryResourceArray.mLength = 0;
 }
 
-__attribute__((weak)) bool rGeometry2Group::load(MtStream& in) {
-    DDON_STUB("rGeometry2Group::load")
-    return {};
+bool rGeometry2Group::load(MtStream& in) {
+    clear();
+    in.read(&mMagic, 4);
+    in.read(&mVersion, 4);
+    if (mMagic != 0x676f6567 || mVersion != 0xbfb7b00) {
+        return false;
+    }
+    MtSerializer sz(0x10000);
+    if (sz.deserializeBinary(in, 0, this, MtSerializer::MODE_STATE) == nullptr) {
+        return false;
+    }
+    const u32 ResourceNum = mGeometryResourceArray.length();
+    for (u32 i = 0; i < ResourceNum; i++) {
+        rGeometry2* pGeometry2 = static_cast<rGeometry2*>(mGeometryResourceArray.mpArray[i]);
+        if (pGeometry2 != nullptr) {
+            pGeometry2->setParentResource(this);
+        }
+    }
+    return true;
 }
 
 bool rGeometry2Group::save(MtStream& out) {
@@ -117,8 +131,13 @@ inline rGeometry2Group::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 
 rGeometry2Group::MyDTI rGeometry2Group::DTI("rGeometry2Group", &::cResource::DTI, 152ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* rGeometry2Group::MyDTI::newInstance() const {
-    DDON_STUB("rGeometry2Group::MyDTI::newInstance")
-    return nullptr;
+MtObject* rGeometry2Group::MyDTI::newInstance() const {
+    // workaround
+    return new (MtMemoryAllocator::getAllocator(rGeometry2Group::DTI)->memAlloc(sizeof(rGeometry2Group), 16u, rGeometry2Group::DTI.getID())) rGeometry2Group;
+}
+
+inline rGeometry2Group::rGeometry2Group() {
+    mAttr = ATTR_SAVEABLE | ATTR_CREATABLE | ATTR_NATIVE;
+    mGeometryResourceArray.setAutoDelete(true);
 }
 

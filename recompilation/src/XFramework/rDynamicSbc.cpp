@@ -44,9 +44,43 @@ MT_CTSTR rDynamicSbc::getExt() const {
     return "dsc";
 }
 
-__attribute__((weak)) bool rDynamicSbc::load(MtStream& in) {
-    DDON_STUB("rDynamicSbc::load")
-    return {};
+bool rDynamicSbc::load(MtStream& in) {
+    clear();
+    MtDataReader fin(in, 0x1000);
+    const u32 Magic = fin.readU32();
+    if (Magic != 0x63627364) {
+        return false;
+    }
+    const u32 Version = fin.readU32();
+    if (Version != 0x77cf9370) {
+        return false;
+    }
+    mVertexNum = fin.readU32();
+    mTriangleNum = fin.readU32();
+    mJointNum = fin.readU32();
+    mMaterialNum = fin.readU32();
+    mPartsNum = fin.readU32();
+    mpVertexJointInfo = new VertexJointInfo[mVertexNum];
+    mpTriList = new Triangle[mTriangleNum];
+    mpVertexPos = static_cast<MtVector4*>(operator new[](sizeof(MtVector4) * mVertexNum, 16u));
+    mpVertexWeight = static_cast<MtVector4*>(operator new[](sizeof(MtVector4) * mVertexNum, 16u));
+    mpJointInfo = new JointInfo[mJointNum];
+    mpMaterialInfo = new nCollision::ScrMaterialInfo[mMaterialNum];
+    mpPartsList = new PartsInfo[mPartsNum];
+    fin.read(mpVertexJointInfo, sizeof(VertexJointInfo) * mVertexNum);
+    fin.read(mpVertexPos, sizeof(MtVector4) * mVertexNum);
+    fin.read(mpVertexWeight, sizeof(MtVector4) * mVertexNum);
+    fin.read(mpTriList, sizeof(Triangle) * mTriangleNum);
+    fin.read(mpJointInfo, sizeof(JointInfo) * mJointNum);
+    fin.read(mpMaterialInfo, sizeof(nCollision::ScrMaterialInfo) * mMaterialNum);
+    fin.read(mJointTable, sizeof(mJointTable));
+    for (u32 i = 0; i < mPartsNum; i++) {
+        fin.read(&mpPartsList[i].PartsID, sizeof(u32));
+        fin.read(&mpPartsList[i].TriangleNum, sizeof(u32));
+        mpPartsList[i].pTriangleIndex = static_cast<u32*>(operator new[](sizeof(u32) * mpPartsList[i].TriangleNum, 16u));
+        fin.read(mpPartsList[i].pTriangleIndex, sizeof(u32) * mpPartsList[i].TriangleNum);
+    }
+    return true;
 }
 
 bool rDynamicSbc::save(MtStream& out) {
@@ -77,8 +111,7 @@ bool rDynamicSbc::save(MtStream& out) {
     return true;
 }
 
-__attribute__((weak)) void rDynamicSbc::clear() {
-    // Approximate from the ELF
+void rDynamicSbc::clear() {
     mVertexNum = 0;
     mTriangleNum = 0;
     mJointNum = 0;
@@ -153,5 +186,10 @@ rDynamicSbc::MyDTI rDynamicSbc::DTI("rDynamicSbc", &::cResource::DTI, 456ul, 0u,
 
 MtObject* rDynamicSbc::MyDTI::newInstance() const {
     return new (16u) rDynamicSbc;
+}
+
+inline void* rDynamicSbc::operator new[](size_t sz, u32 align) {
+    // unproven
+    return getAllocator()->memAlloc(sz, align);
 }
 

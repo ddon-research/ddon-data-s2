@@ -19,6 +19,8 @@ class MtDTI;
 class MtObject;
 class MtPropertyList;
 class MtString;
+class cGroupParam;
+class sSetManager;
 class uBaseModel;
 class uDDOModel;
 class uGUIPick01;
@@ -47,6 +49,7 @@ using u8 = unsigned char;
 class ItemGetInfo : public MtObject
 {
     friend class cGatherItemList;
+    friend class cpOmGather;
     friend class cpOmPawnDrop;
 public:
     class MyDTI;
@@ -88,6 +91,8 @@ public:
 
 class cGatherItemList : public MtObject
 {
+    friend class cGroupParam;
+    friend class cpOmGather;
     friend class cpOmPawnDrop;
 public:
     enum GATHER_TYPE
@@ -167,6 +172,8 @@ public:
 
 class cpOmGather : public cpOmBase
 {
+    friend class cGroupParam;
+    friend class sSetManager;
 public:
     enum
     {
@@ -568,6 +575,45 @@ inline void* cpOmTreasureBox::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cNetGameServer.h"
+#include "uOmModel.h"
+
+inline void ItemGetInfo::setID(s32 NewValue) {
+    mID = NewValue;
+}
+
+inline void ItemGetInfo::setItemID(s32 NewValue) {
+    mItemID = NewValue;
+}
+
+inline void ItemGetInfo::setNum(u32 NewValue) {
+    mNum = NewValue;
+}
+
+inline void cGatherItemList::clearItemGetInfo() {
+    for (u32 i = 0; i < 10; i++) {
+        mItemGetInfo[i].setID(0);
+        mItemGetInfo[i].setItemID(0);
+        mItemGetInfo[i].setNum(0);
+    }
+}
+
+inline sNetworkExt::NET_STAT cGatherItemList::getStatus() {
+    switch (mGatherType) {
+    case GATHER_SET:
+        return static_cast<sNetworkExt*>(sNetwork::getInstance())->mpGameServer->getStatus(179);
+    case GATHER_DROP:
+        return static_cast<sNetworkExt*>(sNetwork::getInstance())->mpGameServer->getStatus(191);
+    case GATHER_PAWN_EXPEDITION:
+        return static_cast<sNetworkExt*>(sNetwork::getInstance())->mpGameServer->getStatus(551);
+    default:
+        return sNetworkExt::NET_STAT_ERROR;
+    }
+}
+
+inline u32 cpOmPawnDrop::getDropStatus() {
+    return mpModel->mOmComp.mpOmControl->mLot.mListStat;
+}
 
 inline void* ItemGetInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::ItemGetInfo::DTI)->memAlloc(sz, align, ::ItemGetInfo::DTI.::MtDTI::getID());
@@ -597,6 +643,10 @@ inline MtAllocator* cpOmGather::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpOmGather::DTI);
 }
 
+inline void cpOmGather::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cpOmGather::DTI)->memFree(p_addr);
+}
+
 inline MtAllocator* cpOmMine::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpOmMine::DTI);
 }
@@ -615,6 +665,10 @@ inline void cpOmOnDesk::operator delete(void* p_addr) {
 
 inline MtAllocator* cpOmPawnDrop::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpOmPawnDrop::DTI);
+}
+
+inline void cpOmPawnDrop::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cpOmPawnDrop::DTI)->memFree(p_addr);
 }
 
 inline MtAllocator* cpOmTreasureBox::getAllocator() {

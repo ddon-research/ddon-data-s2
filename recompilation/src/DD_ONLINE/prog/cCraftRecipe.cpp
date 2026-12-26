@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "cCraftRecipe.h"
 #include "Protocol/PacketData/Common.h"
 #include "Protocol/PacketData/Craft.h"
@@ -13,6 +14,9 @@
 #include "../../MT/MtString.h"
 #include "cItemParam.h"
 #include "nCharacterData.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rCraftCapPass.h"
 #include "rCraftRecipe.h"
 #include "rItemList.h"
@@ -26,12 +30,13 @@ const MtDTI& cCraftRecipe::getDTI() const {
     return cCraftRecipe::DTI;
 }
 
-__attribute__((noinline)) cCraftRecipe::~cCraftRecipe() {
-    DDON_STUB("cCraftRecipe::~cCraftRecipe")
-    /* stub */
+cCraftRecipe::~cCraftRecipe() {
+    for (u32 i = 0; i < CREATE_CRAFT_ITEM_CATEGORY_NUM; i++) {
+        mRecipeList[i].deleteAll(true);
+    }
 }
 
-__attribute__((weak)) void cCraftRecipe::createProperty(MtPropertyList& s) {
+void cCraftRecipe::createProperty(MtPropertyList& s) {
 }
 
 MtUI* cCraftRecipe::createUI(MtProperty& prop) {
@@ -39,16 +44,11 @@ MtUI* cCraftRecipe::createUI(MtProperty& prop) {
 }
 
 u32 cCraftRecipe::convCategoryToIndex(rItemList::ITEM_CATEGORY category) {
-    // Approximate from the ELF
-    u32 index = 0;
-    const rItemList::ITEM_CATEGORY* p2 = cCraftRecipe::mCategoryTbl;
-    do {
-        if ((*p2) == category) {
+    for (u32 index = 0; index < 9; index++) {
+        if (mCategoryTbl[index] == category) {
             return index;
         }
-        index += 1u;
-        p2 += static_cast<int>(1);
-    } while (index <= 8u);
+    }
     return 0;
 }
 
@@ -61,16 +61,11 @@ rItemList::ITEM_CATEGORY cCraftRecipe::convIndexToCategory(u32 index) {
 }
 
 u32 cCraftRecipe::convEquipCategoryToIndex(nCharacterData::EQUIP_CATEGORY category) {
-    // Approximate from the ELF
-    u32 index = 0;
-    const nCharacterData::EQUIP_CATEGORY* p2 = cCraftRecipe::mEquipCategoryTbl;
-    do {
-        if ((*p2) == category) {
+    for (u32 index = 0; index < 9; index++) {
+        if (mEquipCategoryTbl[index] == category) {
             return index;
         }
-        index += 1u;
-        p2 += static_cast<int>(1);
-    } while (index <= 8u);
+    }
     return 0;
 }
 
@@ -82,18 +77,58 @@ nCharacterData::EQUIP_CATEGORY cCraftRecipe::convIndexToEquipCategory(u32 index)
     }
 }
 
-__attribute__((weak)) rCraftRecipe::cCraftRecipe* cCraftRecipe::getCapRecipeFromLimit(rCraftCapPass* pRes, u32 rankLimit) {
-    DDON_STUB("cCraftRecipe::getCapRecipeFromLimit")
+rCraftRecipe::cCraftRecipe* cCraftRecipe::getCapRecipeFromLimit(rCraftCapPass* pRes, u32 rankLimit) {
+    if (pRes == nullptr) {
+        return nullptr;
+    }
+    for (u32 i = 0; i < pRes->getDataNum(); i++) {
+        cCraftCapPassData* pData = pRes->getData(i);
+        if (pData == nullptr || pData->mStartLv != rankLimit) {
+            continue;
+        }
+        u32 category = 0;
+        while (category < 0x1b) {
+            category++;
+            sCraftManager::cCraftRecipeControl* pControl =
+                sCraftManager::getInstance()->getCraftRecipeCtrl(
+                    sCraftManager::RECIPE_TYPE_CREATE,
+                    static_cast<nCraft::E_CRAFT_RECIPE_CATEGORY_TYPE>(category));
+            if (pControl != nullptr) {
+                rCraftRecipe::cCraftRecipe* pRecipe =
+                    pControl->getRecipeDataToRecipeId(pData->getRecipeId());
+                if (pRecipe != nullptr) {
+                    return pRecipe;
+                }
+            }
+        }
+    }
     return nullptr;
 }
 
-__attribute__((weak)) rCraftRecipe::cCraftRecipe* cCraftRecipe::getCapRecipeFromCapLv(rCraftCapPass* pRes, u32 capLv) {
-    DDON_STUB("cCraftRecipe::getCapRecipeFromCapLv")
+rCraftRecipe::cCraftRecipe* cCraftRecipe::getCapRecipeFromCapLv(rCraftCapPass* pRes, u32 capLv) {
+    if (pRes == nullptr) {
+        return nullptr;
+    }
+    for (u32 i = 0; i < pRes->getDataNum(); i++) {
+        cCraftCapPassData* pData = pRes->getData(i);
+        if (pData != nullptr && pData->mLvCap == capLv) {
+            for (u32 category = 0; category < 0x1b; category++) {
+                sCraftManager::cCraftRecipeControl* pControl = sCraftManager::getInstance()->getCraftRecipeCtrl(
+                    sCraftManager::RECIPE_TYPE_CREATE,
+                    static_cast<nCraft::E_CRAFT_RECIPE_CATEGORY_TYPE>(category + 1));
+                if (pControl != nullptr) {
+                    rCraftRecipe::cCraftRecipe* pRecipe = pControl->getRecipeDataToRecipeId(pData->getRecipeId());
+                    if (pRecipe != nullptr) {
+                        return pRecipe;
+                    }
+                }
+            }
+        }
+    }
     return nullptr;
 }
 
 void cCraftRecipe::clearRecipeList() {
-    // Approximate from the ELF
     u32 i = 0;
     u32 v1_0;
     unsigned int i1_7;
@@ -132,7 +167,6 @@ void cCraftRecipe::clearRecipeList() {
 }
 
 void cCraftRecipe::createRecipeList(u32 rankCap, nCraft::E_CRAFT_RECIPE_CATEGORY_TYPE category) {
-    // Approximate from the ELF
     unsigned int i0_10 = 0;
     u32 v1_0;
     unsigned int i1_7;
@@ -206,7 +240,6 @@ void cCraftRecipe::createRecipeList(u32 rankCap, nCraft::E_CRAFT_RECIPE_CATEGORY
 }
 
 void cCraftRecipe::clearUpGradeList() {
-    // Approximate from the ELF
     u32 i = 0;
     u32 v1_0;
     unsigned int i1_7;
@@ -260,29 +293,11 @@ __attribute__((weak)) u32 cCraftRecipe::getCategoryNum() {
 }
 
 u32 cCraftRecipe::getItemCategoyNum(rItemList::ITEM_CATEGORY category) {
-    // Approximate from the ELF
-    const rItemList::ITEM_CATEGORY* p0_0 = cCraftRecipe::mCategoryTbl;
-    unsigned int i0_1 = 0;
-    u32 index;
-    for (;;) {
-        if ((*p0_0) == category) {
-            if (i0_1 > 4u) {
-                return 0;
-            } else {
-                index = i0_1;
-                break;
-            }
-        } else {
-            if ((i0_1 + 1u) <= 8u) {
-                p0_0 += 1;
-                i0_1 += 1u;
-            } else {
-                index = 0;
-                break;
-            }
-        }
+    u32 index = convCategoryToIndex(category);
+    if (index < 5) {
+        return mRecipeList[index].length();
     }
-    return mRecipeList[index].mLength;
+    return 0;
 }
 
 u32 cCraftRecipe::getEquipCategoryNum() {
@@ -290,29 +305,11 @@ u32 cCraftRecipe::getEquipCategoryNum() {
 }
 
 u32 cCraftRecipe::getEquipItemCategoyNum(nCharacterData::EQUIP_CATEGORY category) {
-    // Approximate from the ELF
-    const nCharacterData::EQUIP_CATEGORY* p0_0 = cCraftRecipe::mEquipCategoryTbl;
-    unsigned int i0_1 = 0;
-    u32 index;
-    for (;;) {
-        if ((*p0_0) == category) {
-            if (i0_1 > 8u) {
-                return 0;
-            } else {
-                index = i0_1;
-                break;
-            }
-        } else {
-            if ((i0_1 + 1u) <= 8u) {
-                p0_0 += 1;
-                i0_1 += 1u;
-            } else {
-                index = 0;
-                break;
-            }
-        }
+    u32 index = convEquipCategoryToIndex(category);
+    if (index < CREATE_CRAFT_ITEM_CATEGORY_NUM) {
+        return mRecipeList[index].length();
     }
-    return mRecipeList[index].mLength;
+    return 0;
 }
 
 rCraftRecipe::cCraftRecipe* cCraftRecipe::getRecipeList(u32 itemCate, u32 index) {
@@ -372,7 +369,6 @@ __attribute__((weak)) rCraftRecipe::cCraftRecipe* cCraftRecipe::getRecipeList(u3
 }
 
 u32 cCraftRecipe::getRecipeIndex(u32 itemCate, u32 recipeId) {
-    // Approximate from the ELF
     if (itemCate <= 8u) {
         if (mRecipeList[itemCate].mLength == 0) {
             return 0;
@@ -382,8 +378,9 @@ u32 cCraftRecipe::getRecipeIndex(u32 itemCate, u32 recipeId) {
     }
     u32 i = 0;
     do {
-        if (mRecipeList[itemCate].mpArray[i] != nullptr) {
-            if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mRecipeList[itemCate].mpArray[i]) + 8)) == recipeId) {
+        cCraftRecipeList* pList = static_cast<cCraftRecipeList*>(mRecipeList[itemCate].mpArray[i]);
+        if (pList != nullptr) {
+            if (pList->mRecipeId == recipeId) {
                 return i;
             }
         }
@@ -392,9 +389,13 @@ u32 cCraftRecipe::getRecipeIndex(u32 itemCate, u32 recipeId) {
     return 0;
 }
 
-__attribute__((weak)) MT_CTSTR cCraftRecipe::getSelectUID(u32 category, u32 index) {
-    DDON_STUB("cCraftRecipe::getSelectUID")
-    return {};
+MT_CTSTR cCraftRecipe::getSelectUID(u32 category, u32 index) {
+    if (index < mRecipeList[category].mLength) {
+        cCraftRecipeList* pList = static_cast<cCraftRecipeList*>(mRecipeList[category].mpArray[index]);
+        return pList->mUID.ptr();
+    } else {
+        return "";
+    }
 }
 
 u32 cCraftRecipe::getSelectItemBagType(u32 category, u32 index) {
@@ -410,9 +411,73 @@ __attribute__((weak)) bool cCraftRecipe::isCreate(u32 recipeId, bool isEffect) {
     return {};
 }
 
-__attribute__((weak)) rCraftRecipe::cCraftRecipe* cCraftRecipe::getCreateRecipeList(u32 itemCate, u32 index) {
-    DDON_STUB("cCraftRecipe::getCreateRecipeList")
-    return nullptr;
+rCraftRecipe::cCraftRecipe* cCraftRecipe::getCreateRecipeList(u32 itemCate, u32 index) {
+    static const nCraft::E_CRAFT_RECIPE_CATEGORY_TYPE weapon_tbl[22] = {
+        nCraft::CRAFT_RECIPE_CATEGORY_TYPE_WEP_SWORD,
+        nCraft::CRAFT_RECIPE_CATEGORY_TYPE_WEP_SHIELD,
+        nCraft::CRAFT_RECIPE_CATEGORY_TYPE_WEP_BOW,
+        nCraft::CRAFT_RECIPE_CATEGORY_TYPE_WEP_WAND,
+        nCraft::CRAFT_RECIPE_CATEGORY_TYPE_WEP_SHIELD_L,
+        nCraft::CRAFT_RECIPE_CATEGORY_TYPE_WEP_MACE,
+        nCraft::CRAFT_RECIPE_CATEGORY_TYPE_WEP_DAGGER,
+        nCraft::CRAFT_RECIPE_CATEGORY_TYPE_WEP_WAND_DX,
+        nCraft::CRAFT_RECIPE_CATEGORY_TYPE_WEP_BOW_MG,
+        nCraft::CRAFT_RECIPE_CATEGORY_TYPE_WEP_GSWORD,
+        nCraft::CRAFT_RECIPE_CATEGORY_TYPE_WEP_GUN,
+        nCraft::CRAFT_RECIPE_CATEGORY_TYPE_WEP_LANCE,
+        nCraft::CRAFT_RECIPE_CATEGORY_TYPE_ARMOR_HELM,
+        nCraft::CRAFT_RECIPE_CATEGORY_TYPE_ARMOR_BODY,
+        nCraft::CRAFT_RECIPE_CATEGORY_TYPE_ARMOR_ARM,
+        nCraft::CRAFT_RECIPE_CATEGORY_TYPE_ARMOR_LEG,
+        nCraft::CRAFT_RECIPE_CATEGORY_TYPE_WEAR_BODY,
+        nCraft::CRAFT_RECIPE_CATEGORY_TYPE_WEAR_LEG,
+        nCraft::CRAFT_RECIPE_CATEGORY_TYPE_OVER_WEAR,
+        nCraft::CRAFT_RECIPE_CATEGORY_TYPE_JEWELRY,
+        nCraft::CRAFT_RECIPE_CATEGORY_TYPE_LANTERN,
+        nCraft::CRAFT_RECIPE_CATEGORY_TYPE_COSTUME,
+    };
+    if (index >= mRecipeList[itemCate].length()) {
+        return nullptr;
+    }
+    rCraftRecipe::cCraftRecipe* pRecipe = nullptr;
+    cCraftRecipeList* pList = mRecipeList[itemCate].at(index);
+    rItemList::ITEM_CATEGORY itemCategory = convIndexToCategory(itemCate);
+    switch (itemCategory) {
+    case rItemList::CATEGORY_USE_ITEM: {
+        sCraftManager::cCraftRecipeControl* pControl = sCraftManager::getInstance()->getCraftRecipeCtrl(sCraftManager::RECIPE_TYPE_CREATE, nCraft::CRAFT_RECIPE_CATEGORY_TYPE_USE);
+        pRecipe = pControl->getRecipeDataToRecipeId(pList->getRecipeId());
+        break;
+    }
+    case rItemList::CATEGORY_MATERIAL_ITEM: {
+        sCraftManager::cCraftRecipeControl* pControl = sCraftManager::getInstance()->getCraftRecipeCtrl(sCraftManager::RECIPE_TYPE_CREATE, nCraft::CRAFT_RECIPE_CATEGORY_TYPE_MATERIAL);
+        pRecipe = pControl->getRecipeDataToRecipeId(pList->getRecipeId());
+        break;
+    }
+    case rItemList::CATEGORY_JOB_ITEM: {
+        sCraftManager::cCraftRecipeControl* pControl = sCraftManager::getInstance()->getCraftRecipeCtrl(sCraftManager::RECIPE_TYPE_CREATE, nCraft::CRAFT_RECIPE_CATEGORY_TYPE_JOB);
+        pRecipe = pControl->getRecipeDataToRecipeId(pList->getRecipeId());
+        break;
+    }
+    case rItemList::CATEGORY_FURNITURE: {
+        sCraftManager::cCraftRecipeControl* pControl = sCraftManager::getInstance()->getCraftRecipeCtrl(sCraftManager::RECIPE_TYPE_CREATE, nCraft::CRAFT_RECIPE_CATEGORY_TYPE_FURNITURE);
+        pRecipe = pControl->getRecipeDataToRecipeId(pList->getRecipeId());
+        break;
+    }
+    default:
+        for (u32 idx = 0; idx < 22; idx++) {
+            sCraftManager::cCraftRecipeControl* pControl = sCraftManager::getInstance()->getCraftRecipeCtrl(sCraftManager::RECIPE_TYPE_CREATE, weapon_tbl[idx]);
+            pRecipe = pControl->getRecipeDataToRecipeId(pList->getRecipeId());
+            if (pRecipe != nullptr) {
+                break;
+            }
+        }
+        break;
+    }
+    if (pRecipe == nullptr) {
+        sCraftManager::cCraftRecipeControl* pControl = sCraftManager::getInstance()->getCraftRecipeCtrl(sCraftManager::RECIPE_TYPE_CREATE, nCraft::CRAFT_RECIPE_CATEGORY_TYPE_LIMIT_BREAK);
+        pRecipe = pControl->getRecipeDataToRecipeId(pList->getRecipeId());
+    }
+    return pRecipe;
 }
 
 __attribute__((weak)) void cCraftRecipe::createRecipeListCategory(u32 rankCap, nCraft::E_CRAFT_RECIPE_CATEGORY_TYPE category) {
@@ -424,10 +489,6 @@ __attribute__((weak)) void cCraftRecipe::createUpGradeListCategory(nCraft::E_CRA
     DDON_STUB("cCraftRecipe::createUpGradeListCategory")
     /* stub */
 }
-
-inline cCraftRecipe::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cCraftRecipe::MyDTI cCraftRecipe::DTI("cCraftRecipe", &::MtObject::DTI, 304ul, 0u, 0u);
 
 alignas(4) unsigned char cCraftRecipe_mCategoryTbl_bytes[36] __asm__("_ZN12cCraftRecipe12mCategoryTblE") = {0x01, 0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x05, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
 
@@ -441,19 +502,17 @@ const MtDTI& cCraftRecipe::cCraftRecipeList::getDTI() const {
     return cCraftRecipe::cCraftRecipeList::DTI;
 }
 
-cCraftRecipe::cCraftRecipeList::~cCraftRecipeList() {
-    DDON_STUB("cCraftRecipe::cCraftRecipeList::~cCraftRecipeList")
-    /* stub */
+MtObject* cCraftRecipe::cCraftRecipeList::MyDTI::newInstance() const {
+    return new (16u) cCraftRecipe::cCraftRecipeList;
 }
 
 inline cCraftRecipe::cCraftRecipeList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cCraftRecipe::cCraftRecipeList::MyDTI cCraftRecipe::cCraftRecipeList::DTI("cCraftRecipe::cCraftRecipeList", &::MtObject::DTI, 56ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cCraftRecipe::cCraftRecipeList::MyDTI::newInstance() const {
-    DDON_STUB("cCraftRecipe::cCraftRecipeList::MyDTI::newInstance")
-    return nullptr;
-}
+inline cCraftRecipe::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cCraftRecipe::MyDTI cCraftRecipe::DTI("cCraftRecipe", &::MtObject::DTI, 304ul, 0u, 0u);
 
 template MtTypedArray<cCraftRecipe::cCraftRecipeList>::~MtTypedArray();
 

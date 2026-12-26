@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uLargeEnemyCamera.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -11,6 +12,9 @@
 #include "../../XFramework/cUnit.h"
 #include "cpLayout.h"
 #include "nCastUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rLayoutGroupParam.h"
 #include "../../XFramework/sCamera.h"
 #include "sCameraExt.h"
@@ -53,9 +57,85 @@ void uLargeEnemyCamera::setup() {
     this->cUnit::setup();
 }
 
-__attribute__((weak)) void uLargeEnemyCamera::move() {
-    DDON_STUB("uLargeEnemyCamera::move")
-    /* stub */
+void uLargeEnemyCamera::move() {
+    if (sFlag::getInstance()->chkFlag_SystemFix(5) | sFlag::getInstance()->chkFlag_SystemFix(6)) {
+        return;
+    }
+    if (sPlayerManager::getInstance()->getMyPlayer() == nullptr) {
+        return;
+    }
+    if ((sPlayerManager::getInstance()->getMyPlayer()->getObjStatus() & 0x8010u) != 0) {
+        return;
+    }
+    
+    mIsLargeCamera = false;
+    uEnemy* pTarget = nullptr;
+    for (u32 i = 0; i < sEnemyManager::getInstance()->getUnitNum(); i++) {
+        uDDOModel* pObjModel = static_cast<uDDOModel*>(sEnemyManager::getInstance()->mRefArray[static_cast<s32>(i)]);
+        if (pObjModel == nullptr) {
+            continue;
+        }
+        if (!pObjModel->isEnemy()) {
+            continue;
+        }
+        uEnemy* pEnemy = static_cast<uEnemy*>(pObjModel);
+        if (!pEnemy->isEnable()) {
+            continue;
+        }
+        f32 range1;
+        f32 range2;
+        bool isGroup;
+        u32 camera = static_cast<sCameraExt*>(sCamera::getInstance())->getLargeCameraRange(pEnemy->getEnemyID(), range1, range2, isGroup);
+        if (camera == 0xFFFFFFFFu) {
+            continue;
+        }
+        if (mCamera == 0xFFFFFFFFu || mCamera < camera) {
+            MtVector3 vec = pEnemy->mPos - sPlayerManager::getInstance()->getMyPlayer()->mPos;
+            if (vec.lengthSq() < range1 * range1) {
+                if (!isGroup || isSameGroupEnemy(pEnemy)) {
+                    mEnemyID = pEnemy->getEnemyID();
+                    mCamera = camera;
+                    mRange2 = range2;
+                    pTarget = pEnemy;
+                    if (camera == 9) {
+                        break;
+                    }
+                }
+            }
+        } else {
+            if (pEnemy->getEnemyID() == mEnemyID) {
+                pTarget = pEnemy;
+            }
+        }
+    }
+    
+    if (mCamera != 0xFFFFFFFFu) {
+        mIsLargeCamera = true;
+        u32 camId = mCamera + EM_LARGE_CAMERA_OFFSET;
+        static_cast<sCameraExt*>(sCamera::getInstance())->requestExGameCameraCmnActResource(camId, sPlayerManager::getInstance()->getMyPlayer(), false);
+        if (pTarget == nullptr) {
+            mCamera = 0xFFFFFFFFu;
+            mEnemyID = 0;
+        } else {
+            MtVector3 vec = pTarget->mPos - sPlayerManager::getInstance()->getMyPlayer()->mPos;
+            if (vec.lengthSq() > mRange2 * mRange2) {
+                mCamera = 0xFFFFFFFFu;
+                mEnemyID = 0;
+            }
+        }
+    }
+    
+    if (mIsLargeCamera && sPlayerManager::getInstance()->getMyPlayer()->isObjStatus(32u)) {
+        if (!mIsDissolveEmLarge) {
+            sCamera::getInstance()->setInstancingDissolveEmLargeParam();
+            mIsDissolveEmLarge = true;
+        }
+    } else {
+        if (mIsDissolveEmLarge) {
+            sCamera::getInstance()->setInstancingDissolveDefaultParam();
+            mIsDissolveEmLarge = false;
+        }
+    }
 }
 
 void uLargeEnemyCamera::createProperty(MtPropertyList& s) {

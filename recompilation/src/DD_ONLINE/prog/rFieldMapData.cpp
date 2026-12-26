@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "rFieldMapData.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -13,6 +14,9 @@
 #include "../../MT/MtString.h"
 #include "../../XFramework/cResource.h"
 #include "../../generated/shared/nDDOIO.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/rGUIMessage.h"
 #include "../../XFramework/sGUI.h"
 #include "sGUIExt.h"
@@ -41,7 +45,7 @@ MT_CTSTR rFieldMapData::getExt() const {
     return "fmd";
 }
 
-__attribute__((weak)) bool rFieldMapData::load(MtStream& in) {
+bool rFieldMapData::load(MtStream& in) {
     MtDataReader r(in, 0x1000u);
     if (r.readU32() != 0x646d66u) {
         return false;
@@ -76,14 +80,24 @@ u32 rFieldMapData::getDataNum() const {
     return mArrayDataNum;
 }
 
-__attribute__((weak)) void rFieldMapData::setupSpotMsgId() {
-    DDON_STUB("rFieldMapData::setupSpotMsgId")
-    /* stub */
+void rFieldMapData::setupSpotMsgId() {
+    for (u32 i = 0; i < mArrayDataNum; i++) {
+        Data* pData = &mpArrayData[i];
+        if (pData != nullptr) {
+            if (pData->mMessId >= 0) {
+                rGUIMessage* const r_msg = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgSpotName();
+                if (r_msg != nullptr) {
+                    MtStringEx<64> spot_msg_name;
+                    spot_msg_name.format("SPOT_NAME_%d", pData->mMessId);
+                    const rGUIMessage::INDEX* const r_msg_index = r_msg->getIndex(spot_msg_name);
+                    if (r_msg_index != nullptr) {
+                        pData->mSpotMessId = r_msg_index->index;
+                    }
+                }
+            }
+        }
+    }
 }
-
-inline rFieldMapData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rFieldMapData::MyDTI rFieldMapData::DTI("rFieldMapData", &::cResource::DTI, 128ul, 0u, 0u);
 
 MtObject* rFieldMapData::MyDTI::newInstance() const {
     return new (16u) rFieldMapData;
@@ -119,12 +133,15 @@ bool rFieldMapData::Data::load(MtDataReader& r) {
     return true;
 }
 
+MtObject* rFieldMapData::Data::MyDTI::newInstance() const {
+    return new (16u) rFieldMapData::Data;
+}
+
 inline rFieldMapData::Data::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 rFieldMapData::Data::MyDTI rFieldMapData::Data::DTI("rFieldMapData::Data", &::MtObject::DTI, 80ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* rFieldMapData::Data::MyDTI::newInstance() const {
-    DDON_STUB("rFieldMapData::Data::MyDTI::newInstance")
-    return nullptr;
-}
+inline rFieldMapData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rFieldMapData::MyDTI rFieldMapData::DTI("rFieldMapData", &::cResource::DTI, 128ul, 0u, 0u);
 

@@ -191,3 +191,26 @@ namespace nDraw {
 inline void* nDraw::InputLayout::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
+
+// Included after the classes: the generic bodies below need these complete.
+#include "../MT/MtAllocator.h"
+#include "../MT/MtMemoryAllocator.h"
+
+inline u32 nDraw::InputLayout::getElementNum() const {
+    // unproven
+    return mElementNum;
+}
+
+inline const nDraw::INPUT_ELEMENT* nDraw::InputLayout::getElements() const {
+    // unproven
+    return mElements;
+}
+
+inline u32 nDraw::InputLayout::getStride() const {
+    // unproven
+    return mStride;
+}
+
+inline void nDraw::InputLayout::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nDraw::InputLayout::DTI)->memFree(p_addr);
+}

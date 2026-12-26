@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "sOccluderExt.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -14,6 +15,9 @@
 #include "../../XFramework/cArea.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/nZone.h"
 #include "../../XFramework/rOccluder.h"
 #include "rOccluderExt.h"
@@ -56,7 +60,6 @@ MtUI* sOccluderEx::createUI(MtProperty& prop) {
 }
 
 void sOccluderEx::move() {
-    // Approximate from the ELF
     updateCameraArea();
     rOccluderEx* t0 = mprOCC;
     if (t0 == nullptr) {
@@ -75,9 +78,82 @@ void sOccluderEx::move() {
     }
 }
 
-__attribute__((weak)) void sOccluderEx::updateCameraArea() {
-    DDON_STUB("sOccluderEx::updateCameraArea")
-    /* stub */
+void sOccluderEx::updateCameraArea() {
+    mCameraAreaNum = 0;
+    mCameraAreaNo = 0xFFFFFFFF;
+    if (getOCC() == nullptr) {
+        return;
+    }
+    u32 anum = getOCC()->getAreaNum();
+    if (anum == 0 || anum >= 128) {
+        return;
+    }
+    sCamera::Viewport* pv = sCamera::getInstance()->getViewport(sCamera::VIEWPORT_0);
+    mpFilterTarget = pv->getCamera();
+    nDDOUtility::updateUnitPtr<uCamera>(&mpFilterTarget);
+    uCamera* puc = mpFilterTarget;
+    MtVector3 pos;
+    if (puc != nullptr) {
+        pos = puc->getWorldPos();
+    }
+    u32 ano[128];
+    for (u32 i = 0; i < anum; i++) {
+        ano[i] = i;
+    }
+    for (u32 i = 0; i < anum - 1; i++) {
+        for (u32 j = i + 1; j < anum; j++) {
+            Area* pa[2];
+            pa[0] = getOCC()->getArea(i);
+            pa[1] = getOCC()->getArea(j);
+            if (pa[0] != nullptr && pa[1] != nullptr) {
+                if (pa[0]->mPrio < pa[1]->mPrio) {
+                    u32 no = ano[i];
+                    ano[i] = ano[j];
+                    ano[j] = no;
+                }
+            }
+        }
+    }
+    for (u32 acnt = 0; acnt < anum; acnt++) {
+        Area* pa = getOCC()->getArea(ano[acnt]);
+        if (pa == nullptr) {
+            continue;
+        }
+        if (!pa->mbOCC) {
+            continue;
+        }
+        u32 snum = getOCC()->getAreaShapeNum(ano[acnt]);
+        f32 weight = 0.0f;
+        for (u32 scnt = 0; scnt < snum; scnt++) {
+            Shape* ps = getOCC()->getAreaShape(ano[acnt], scnt);
+            if (ps == nullptr) {
+                continue;
+            }
+            nZone::ShapeInfoBase* pInfo = ps->getZone();
+            if (pInfo == nullptr) {
+                continue;
+            }
+            f32 tmp_weight = pInfo->calcWeight(pos);
+            if (tmp_weight < 0.001f) {
+                continue;
+            }
+            if (weight > tmp_weight) {
+                continue;
+            }
+            weight = tmp_weight;
+        }
+        if (weight >= 0.001f) {
+            mCameraAreaNo = ano[acnt];
+            mCameraAreaNum++;
+        }
+        if (mCameraAreaNum == 1) {
+            break;
+        }
+    }
+    if (mCameraAreaNum == 0) {
+        mCameraAreaNum = 1;
+        mCameraAreaNo = 0;
+    }
 }
 
 void sOccluderEx::stageInit() {
@@ -137,10 +213,6 @@ void sOccluderEx::partsFinal() {
     mprOCC = nullptr;
 }
 
-inline sOccluderEx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sOccluderEx::MyDTI sOccluderEx::DTI("sOccluderEx", &::sOccluder::DTI, 33712ul, 0u, 0u);
-
 MtObject* sOccluderEx::MyDTI::newInstance() const {
     return new (16u) sOccluderEx;
 }
@@ -149,7 +221,7 @@ const MtDTI& sOccluderEx::Area::getDTI() const {
     return sOccluderEx::Area::DTI;
 }
 
-__attribute__((noinline)) sOccluderEx::Area::~Area() {
+sOccluderEx::Area::~Area() {
     if (mprOCC != nullptr) {
         mprOCC->release();
         mprOCC = nullptr;
@@ -181,10 +253,6 @@ u32 sOccluderEx::Area::getShapeNum() {
     return mShapeList.mLength;
 }
 
-inline sOccluderEx::Area::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sOccluderEx::Area::MyDTI sOccluderEx::Area::DTI("sOccluderEx::Area", &::MtObject::DTI, 72ul, 0u, 0u);
-
 MtObject* sOccluderEx::Area::MyDTI::newInstance() const {
     return new (16u) sOccluderEx::Area;
 }
@@ -215,7 +283,7 @@ nZone::ShapeInfoBase::SHAPE_TYPE sOccluderEx::Shape::getShapeType() {
     return mType;
 }
 
-__attribute__((weak)) void sOccluderEx::Shape::setShapeType(nZone::ShapeInfoBase::SHAPE_TYPE type) {
+void sOccluderEx::Shape::setShapeType(nZone::ShapeInfoBase::SHAPE_TYPE type) {
     if (mType == type) {
         return;
     }
@@ -270,11 +338,19 @@ void sOccluderEx::Shape::setZone(nZone::ShapeInfoBase* pInfo) {
     mpZShape = pInfo;
 }
 
+MtObject* sOccluderEx::Shape::MyDTI::newInstance() const {
+    return new (16u) sOccluderEx::Shape;
+}
+
+inline sOccluderEx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sOccluderEx::MyDTI sOccluderEx::DTI("sOccluderEx", &::sOccluder::DTI, 33712ul, 0u, 0u);
+
 inline sOccluderEx::Shape::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 sOccluderEx::Shape::MyDTI sOccluderEx::Shape::DTI("sOccluderEx::Shape", &::MtObject::DTI, 24ul, 0u, 0u);
 
-MtObject* sOccluderEx::Shape::MyDTI::newInstance() const {
-    return new (16u) sOccluderEx::Shape;
-}
+inline sOccluderEx::Area::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sOccluderEx::Area::MyDTI sOccluderEx::Area::DTI("sOccluderEx::Area", &::MtObject::DTI, 72ul, 0u, 0u);
 

@@ -201,6 +201,12 @@ inline CDataWarpPoint::CDataWarpPoint() {
 #include "../../../../MT/MtAllocator.h"
 #include "../../../../MT/MtMemoryAllocator.h"
 
+inline CDataFavoriteWarpPoint::CDataFavoriteWarpPoint(u32 in_SlotNo, u32 in_WarpPointID, u32 in_Price) {
+    this->m_ulSlotNo = in_SlotNo;
+    this->m_ulWarpPointID = in_WarpPointID;
+    this->m_unPrice = in_Price;
+}
+
 inline MtAllocator* CDataAreaWarpPoint::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataAreaWarpPoint::DTI);
 }

@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uShlEnergyCharge.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
@@ -11,6 +12,9 @@
 #include "../../XFramework/cResource.h"
 #include "cpObjCollision.h"
 #include "cpShlShotCtrl.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/sEffect.h"
 #include "sEffectExt.h"
 #include "uControl.h"
@@ -38,19 +42,11 @@ void cShlParamEnergyCharge::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mMaxPowerVal", &mMaxPowerVal, 0u, 0u);
 }
 
-cShlParamEnergyCharge::~cShlParamEnergyCharge() {
-    // Approximate from the ELF
-}
-
 void cShlParamEnergyCharge::copy(const cShlParamBase* pParamBase) {
     this->cShlParamBase::copy(pParamBase);
     const cShlParamEnergyCharge* pParam = static_cast<const cShlParamEnergyCharge*>(pParamBase);
     mMaxPowerVal = pParam->mMaxPowerVal;
 }
-
-inline cShlParamEnergyCharge::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cShlParamEnergyCharge::MyDTI cShlParamEnergyCharge::DTI("cShlParamEnergyCharge", &::cShlParamBase::DTI, 368ul, 0u, 0u);
 
 MtObject* cShlParamEnergyCharge::MyDTI::newInstance() const {
     return new (16u) cShlParamEnergyCharge;
@@ -63,12 +59,12 @@ const MtDTI& uShlEnergyCharge::getDTI() const {
 uShlEnergyCharge::~uShlEnergyCharge() {
 }
 
-__attribute__((weak)) void uShlEnergyCharge::setup() {
-    DDON_STUB("uShlEnergyCharge::setup")
-    /* stub */
+void uShlEnergyCharge::setup() {
+    uShlBase::setup();
+    mDamageLimit = getShlParam()->mMaxPowerVal;
 }
 
-__attribute__((weak)) void uShlEnergyCharge::updateSub() {
+void uShlEnergyCharge::updateSub() {
 }
 
 __attribute__((weak)) void uShlEnergyCharge::kill() {
@@ -88,16 +84,23 @@ void uShlEnergyCharge::callbackDamage(cHitInfo* pHitInfo) {
     this->uShlBase::callbackDamage(pHitInfo);
 }
 
-__attribute__((weak)) void uShlEnergyCharge::executeAddDamage() {
-    DDON_STUB("uShlEnergyCharge::executeAddDamage")
-    /* stub */
+void uShlEnergyCharge::executeAddDamage() {
+    if (mDamageShlIntervalTime > 0.0f) {
+        mDamage = 0.0f + mDamage;
+    } else {
+        mDamage = mDamage + 1.0f;
+    }
+}
+
+MtObject* uShlEnergyCharge::MyDTI::newInstance() const {
+    return new (16u) uShlEnergyCharge;
 }
 
 inline uShlEnergyCharge::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uShlEnergyCharge::MyDTI uShlEnergyCharge::DTI("uShlEnergyCharge", &::uShlBase::DTI, 10928ul, 0u, 0u);
 
-MtObject* uShlEnergyCharge::MyDTI::newInstance() const {
-    return new (16u) uShlEnergyCharge;
-}
+inline cShlParamEnergyCharge::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cShlParamEnergyCharge::MyDTI cShlParamEnergyCharge::DTI("cShlParamEnergyCharge", &::cShlParamBase::DTI, 368ul, 0u, 0u);
 

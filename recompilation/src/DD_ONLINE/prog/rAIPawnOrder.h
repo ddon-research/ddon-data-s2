@@ -135,6 +135,10 @@ inline cAIPawnOrderParam::cAIPawnOrderParam() {
     mActionCancelFlag = 2u;
 }
 
+inline bool cAIPawnOrderParam::isOrderFlag(u32 bit) const {
+    return (mOrderAttrFlag & bit) != 0;
+}
+
 inline void cAIPawnOrderParam::operator delete[](void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cAIPawnOrderParam::DTI)->memFree(p_addr);
 }

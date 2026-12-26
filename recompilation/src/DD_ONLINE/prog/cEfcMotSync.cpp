@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cEfcMotSync.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -8,6 +9,9 @@
 #include "../../MT/MtObject.h"
 #include "../../MT/MtPropertyList.h"
 #include "cpMotionHistory.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rEffectProvider.h"
 #include "../../XFramework/sEffect.h"
 #include "sEffectExt.h"
@@ -48,10 +52,6 @@ __attribute__((weak)) void cEfcMotSync::moveSync(uDDOModel* pChar) {
     /* stub */
 }
 
-inline cEfcMotSync::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cEfcMotSync::MyDTI cEfcMotSync::DTI("cEfcMotSync", &::MtObject::DTI, 24ul, 0u, 0u);
-
 MtObject* cEfcMotSync::MyDTI::newInstance() const {
     return new (16u) cEfcMotSync;
 }
@@ -60,15 +60,19 @@ const MtDTI& cEfcMotSync::SyncManageFactor::getDTI() const {
     return cEfcMotSync::SyncManageFactor::DTI;
 }
 
-__attribute__((weak)) void cEfcMotSync::SyncManageFactor::createProperty(MtPropertyList& s) {
+void cEfcMotSync::SyncManageFactor::createProperty(MtPropertyList& s) {
+}
+
+MtObject* cEfcMotSync::SyncManageFactor::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) cEfcMotSync::SyncManageFactor;
 }
 
 inline cEfcMotSync::SyncManageFactor::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cEfcMotSync::SyncManageFactor::MyDTI cEfcMotSync::SyncManageFactor::DTI("cEfcMotSync::SyncManageFactor", &::MtObject::DTI, 128ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cEfcMotSync::SyncManageFactor::MyDTI::newInstance() const {
-    DDON_STUB("cEfcMotSync::SyncManageFactor::MyDTI::newInstance")
-    return nullptr;
-}
+inline cEfcMotSync::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cEfcMotSync::MyDTI cEfcMotSync::DTI("cEfcMotSync", &::MtObject::DTI, 24ul, 0u, 0u);
 

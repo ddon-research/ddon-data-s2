@@ -18,6 +18,7 @@ class MtUI;
 // Declarations
 class MtNetBuffer;
 class MtNetFriendList;
+class MtNetQueue;
 class MtNetUniqueId;
 
 // Type aliases from DWARF
@@ -25,10 +26,18 @@ using MT_CHAR = char;
 using MT_CTSTR = const MT_CHAR*;
 using MT_STR = MT_CHAR*;
 using _Sizet = long unsigned int;
+using __int64_t = long int;
+using __uint64_t = long unsigned int;
+using f32 = float;
+using f64 = double;
+using s16 = short;
 using s32 = int;
+using s64 = __int64_t;
+using s8 = signed char;
 using size_t = _Sizet;
 using u16 = unsigned short;
 using u32 = unsigned int;
+using u64 = __uint64_t;
 using u8 = unsigned char;
 
 class MtNetBuffer : public MtNetObject
@@ -53,6 +62,53 @@ protected:
     u8* mpBuffer;  // offset: 0x28
     u32 mBufferSize;  // offset: 0x30
     u32 mDataLength;  // offset: 0x34
+};
+
+class MtNetQueue : public MtNetBuffer
+{
+public:
+    struct Buffer;
+public:
+    struct Buffer
+    {
+    public:
+        u8* mpBuffer;  // offset: 0x0
+        u16 mSize;  // offset: 0x8
+    };
+public:
+    MtNetQueue();
+    virtual ~MtNetQueue() {}
+    virtual void createProperty(MtPropertyList& s);  // vtable slot 4
+    u8* getBuffer();
+    u32 getDataLength();
+    u32 getBufferSize();
+    void operator<<(const MtNetUniqueId& val);
+    void operator<<(const Buffer& val);
+    void operator<<(bool val);
+    void operator<<(f32 val);
+    void operator<<(f64 val);
+    void operator<<(u64 val);
+    void operator<<(u32 val);
+    void operator<<(u16 val);
+    void operator<<(u8 val);
+    void operator<<(s64 val);
+    void operator<<(s32 val);
+    void operator<<(s16 val);
+    void operator<<(s8 val);
+    void operator>>(MtNetUniqueId& val);
+    void operator>>(Buffer& val);
+    void operator>>(bool& val);
+    void operator>>(f32& val);
+    void operator>>(f64& val);
+    void operator>>(u64& val);
+    void operator>>(u32& val);
+    void operator>>(u16& val);
+    void operator>>(u8& val);
+    void operator>>(s64& val);
+    void operator>>(s32& val);
+    void operator>>(s16& val);
+    void operator>>(s8& val);
+    void purge(u16 purge_len);
 };
 
 class MtNetUniqueId : public MtNetBuffer
@@ -167,6 +223,10 @@ inline void* MtNetUniqueId::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "MtAllocator.h"
 #include "MtMemoryAllocator.h"
+
+inline MtNetQueue::MtNetQueue() {
+    // unproven
+}
 
 inline void MtNetUniqueId::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::MtNetUniqueId::DTI)->memFree(p_addr);

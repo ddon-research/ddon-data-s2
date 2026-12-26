@@ -186,6 +186,9 @@ inline void* uGUIAim::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline uGUIAim::cTargetMarker::cTargetMarker() : mpINST_maker(nullptr), mpINST_seaker_maker(nullptr), mpINST_earcher_maker(nullptr), mpINST_current(nullptr), mState(static_cast<uGUIAim::cTargetMarker::STATE>(3)), mTargetMarkerType(static_cast<nGUIAim::TARGET_MARKER_TYPE>(0)), mLockOnTargetType(static_cast<nDDOModel::LOCKON_TARGET_TYPE>(0)) {
+}
+
 inline MtAllocator* uGUIAim::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIAim::DTI);
 }

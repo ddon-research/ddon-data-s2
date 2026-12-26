@@ -3,6 +3,9 @@
 #include <cstdint>
 #include <cstddef>
 
+// Forward declarations
+class MtFile;
+
 // Declarations
 class MtFilePath;
 
@@ -14,6 +17,7 @@ using u32 = unsigned int;
 
 class MtFilePath
 {
+    friend class MtFile;
 public:
     MtFilePath(MT_CTSTR path);
     MtFilePath(MT_CTSTR current, MT_CTSTR path);
@@ -42,6 +46,15 @@ public:
     static const u32 MAX_FNAME = 256;
     static const u32 MAX_DRIVE = 32;
 };
+
+inline MT_CTSTR MtFilePath::getDir() {
+    // unproven
+    return mDir;
+}
+
+inline MT_CTSTR MtFilePath::getFileName() {
+    return mFileName;
+}
 
 inline MT_CTSTR MtFilePath::getFileTitle() {
     return mFileTitle;

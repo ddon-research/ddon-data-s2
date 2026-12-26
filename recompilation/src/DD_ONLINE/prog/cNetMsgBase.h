@@ -5,6 +5,8 @@
 
 // Dependencies
 #include "../../MT/MtDTI.h"
+#include "../../MT/MtMath.h"
+#include "../../MT/MtNetObject.h"
 #include "../../MT/MtObject.h"
 #include "../../XFramework/cRemoteCall.h"
 
@@ -13,8 +15,16 @@ class MtAllocator;
 class MtDTI;
 class MtMemoryStream;
 class MtObject;
+class MtPropertyList;
+class MtQuaternion;
 class MtStream;
+class MtVector3;
 namespace nNetBase { class cNetBase; }
+namespace nNetBase { class cNetCtrl; }
+namespace nNetMsg { class cNetMsgCtrlAction; }
+namespace nNetMsg { class cNetMsgGameNormal; }
+namespace nNetMsg { class cNetMsgSetNormal; }
+namespace nNetMsg { class cNetMsgToolEasy; }
 namespace nNetMsgData { namespace Base { struct stMsgBaseData; } }
 namespace nNetMsgData { namespace Head { struct stMsgHead; } }
 namespace nNetwork { class Coder; }
@@ -58,6 +68,7 @@ namespace nNetMsg {
 namespace nNetMsg { class cCoder; }
 namespace nNetMsg { class cDecoder; }
 namespace nNetMsg { class cNetMsgBase; }
+namespace nNetMsg { class cNetMsgReceiveInfo; }
 
 // Type aliases from DWARF
 using MT_CHAR = char;
@@ -81,6 +92,8 @@ namespace nNetMsg {
     class cCoder : public ::MtObject
     {
         friend class nNetMsg::cNetMsgBase;
+        friend class nNetMsg::cNetMsgCtrlAction;
+        friend class nNetMsg::cNetMsgGameNormal;
     public:
         class MyDTI;
     public:
@@ -131,6 +144,7 @@ namespace nNetMsg {
 namespace nNetMsg {
     class cDecoder : public ::MtObject
     {
+        friend class nNetMsg::cNetMsgBase;
     public:
         class MyDTI;
     public:
@@ -181,6 +195,10 @@ namespace nNetMsg {
 namespace nNetMsg {
     class cNetMsgBase : public ::RpcTypeSet
     {
+        friend class nNetBase::cNetCtrl;
+        friend class nNetMsg::cNetMsgCtrlAction;
+        friend class nNetMsg::cNetMsgSetNormal;
+        friend class nNetMsg::cNetMsgToolEasy;
     public:
         class MyDTI;
     public:
@@ -271,6 +289,55 @@ namespace nNetMsg {
     };
 }  // namespace nNetMsg
 
+namespace nNetMsg {
+    class cNetMsgReceiveInfo : public ::MtNetObject
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        cNetMsgReceiveInfo();
+        virtual ~cNetMsgReceiveInfo() {}
+        virtual void createProperty(MtPropertyList& s);  // vtable slot 4
+        MtVector3 getPos();
+        void setPos(const MtVector3&);
+        MtQuaternion getQuat();
+        void setQuat(const MtQuaternion&);
+        f32 getAngleY();
+        void setAngleY(f32 AngleY);
+    public:
+        MtVector3 mPos;  // offset: 0x30
+        MtQuaternion mQuat;  // offset: 0x40
+        f32 mMoveRad;  // offset: 0x50
+        f32 mMoveSpd;  // offset: 0x54
+        s32 mMoveInfo;  // offset: 0x58
+        u32 mRequestNo;  // offset: 0x5c
+        u32 mCatchModelUID;  // offset: 0x60
+        u32 mCaughtModelUID;  // offset: 0x64
+        u32 mCatchType;  // offset: 0x68
+        static MyDTI DTI;
+    };
+}  // namespace nNetMsg
+
 inline void* nNetMsg::cCoder::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -287,8 +354,27 @@ inline nNetMsg::cDecoder::cDecoder() {
     this->mpDec = nullptr;
 }
 
+inline nNetMsg::cDecoder::~cDecoder() {
+    if (mpDec != nullptr) {
+        delete mpDec;
+        mpDec = nullptr;
+    }
+}
+
 inline void* nNetMsg::cNetMsgBase::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline u8 nNetMsg::cNetMsgBase::getMsgId() {
+    return this->mMsgId;
+}
+
+inline void nNetMsg::cNetMsgBase::setIncludePacket(u32 bit) {
+    this->mIncludePacket = bit | this->mIncludePacket;
+}
+
+inline u32 nNetMsg::cNetMsgBase::getIncludePacket() {
+    return this->mIncludePacket;
 }
 
 inline nNetMsg::cDecoder& nNetMsg::cNetMsgBase::getDecoder() {
@@ -299,9 +385,68 @@ inline void nNetMsg::cNetMsgBase::setAdr(nNetMsg::MSG_ADR adr) {
     this->mAdr = adr;
 }
 
+inline void* nNetMsg::cNetMsgReceiveInfo::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../XFramework/nNetworkCoder.h"
+
+template <typename T>
+void nNetMsg::cNetMsgBase::push(T& val) {
+    mCod << val;
+}
+
+inline void nNetMsg::cCoder::operator<<(const s32 val) {
+    mpCod->writeS32(val);
+}
+
+inline void nNetMsg::cCoder::operator<<(const u8 val) {
+    mpCod->writeU8(val);
+}
+
+inline void nNetMsg::cCoder::operator<<(const u16 val) {
+    mpCod->writeU16(val);
+}
+
+inline void nNetMsg::cCoder::operator<<(const u32 val) {
+    mpCod->writeU32(val);
+}
+
+inline void nNetMsg::cCoder::operator<<(const u64 val) {
+    mpCod->writeU64(val);
+}
+
+inline void nNetMsg::cCoder::operator<<(const f32 val) {
+    mpCod->writeF32(val);
+}
+
+inline bool nNetMsg::cDecoder::isDrain() {
+    return mpDec == nullptr || mpDec->isDrain();
+}
+
+inline void nNetMsg::cDecoder::operator>>(f32& val) {
+    val = mpDec->readF32();
+}
+
+inline void nNetMsg::cDecoder::operator>>(f64& val) {
+    val = mpDec->readF64();
+}
+
+inline u32 nNetMsg::cNetMsgBase::getSessionInstanceIndex() {
+    return mSessionInstanceIndex;
+}
+
+inline bool nNetMsg::cNetMsgBase::setCharacterId(u32 characterId) {
+    mCharacterId = characterId;
+    return true;
+}
+
+inline void nNetMsg::cNetMsgBase::setStream(MtMemoryStream& stream) {
+    mpStream = &stream;
+}
 
 inline void* nNetMsg::cCoder::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nNetMsg::cCoder::DTI)->memAlloc(sz, align, ::nNetMsg::cCoder::DTI.::MtDTI::getID());
@@ -321,4 +466,8 @@ inline void nNetMsg::cDecoder::operator delete(void* p_addr) {
 
 inline void nNetMsg::cNetMsgBase::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nNetMsg::cNetMsgBase::DTI)->memFree(p_addr);
+}
+
+inline void nNetMsg::cNetMsgReceiveInfo::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nNetMsg::cNetMsgReceiveInfo::DTI)->memFree(p_addr);
 }

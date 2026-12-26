@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cDamageMsg.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -11,6 +12,9 @@
 #include "cHitNode.h"
 #include "../../XFramework/cUnit.h"
 #include "cpObjCollision.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rAttackParam.h"
 #include "rCollGeom.h"
 #include "rCollNode.h"
@@ -29,7 +33,7 @@ void* cDamageMsg::operator new(size_t sz, u32 align) {
     return cDamageMsg::getAllocator()->memAlloc(sz, align, cDamageMsg::DTI.getID());
 }
 
-__attribute__((weak)) void cDamageMsg::operator delete(void* p_addr) {
+void cDamageMsg::operator delete(void* p_addr) {
     cDamageMsg::getAllocator()->memFree(p_addr);
 }
 
@@ -57,7 +61,7 @@ void cDamageMsg::makeInfoFromHitNode(const cHitInfo* pHitInfo) {
                         if (pHitInfo->mpDfdNode->getCollNodeRes() == nullptr) {
                             mData.mDfdNodeUID = sObjCollision::getInstance()->makeParamUID(0u, 0u);
                         } else {
-                            mData.mDfdNodeUID = sObjCollision::getInstance()->makeParamUID(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pHitInfo->mpDfdNode->getCollNodeRes()) + 144), static_cast<unsigned int>(static_cast<unsigned long>(pHitInfo->mpDfdGeom->mpSrcGeom->mIndex) | static_cast<unsigned long>(static_cast<long>(pHitInfo->mpDfdNode->getCollNode()->mIndex) * 65536)));
+                            mData.mDfdNodeUID = sObjCollision::getInstance()->makeParamUID(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pHitInfo->mpDfdNode->getCollNodeRes()) + 144), static_cast<u32>(pHitInfo->mpDfdGeom->mpSrcGeom->mIndex | static_cast<int>(static_cast<unsigned int>(pHitInfo->mpDfdNode->getCollNode()->mIndex) * 0x10000)));
                         }
                     } else {
                         mData.mDfdNodeUID = sObjCollision::getInstance()->makeParamUID(0u, 0u);
@@ -78,7 +82,7 @@ void cDamageMsg::makeInfoFromHitNode(const cHitInfo* pHitInfo) {
                 } else {
                     mData.mAttackAttr = 0;
                 }
-                if ((pHitInfo->mpAtkModel->mUnitId & 32u) != 0) {
+                if (pHitInfo->mpAtkModel->mIsShlBase) {
                     mData.mIsAttackerShl = true;
                     if (static_cast<uShlBase*>(pHitInfo->mpAtkModel)->getOwner() != nullptr) {
                         mData.mShlOwnerID = static_cast<uShlBase*>(pHitInfo->mpAtkModel)->getOwner()->getUnitParam();
@@ -99,8 +103,7 @@ inline cDamageMsg::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32
 
 cDamageMsg::MyDTI cDamageMsg::DTI("cDamageMsg", &::MtObject::DTI, 128ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cDamageMsg::MyDTI::newInstance() const {
-    DDON_STUB("cDamageMsg::MyDTI::newInstance")
-    return nullptr;
+MtObject* cDamageMsg::MyDTI::newInstance() const {
+    return new (16u) cDamageMsg;
 }
 

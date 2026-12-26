@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUICaplinkTag.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -18,6 +19,9 @@
 #include "cGUIUtility.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "sCaplinkManager.h"
@@ -39,8 +43,13 @@ void* uGUICaplinkTag::operator new(size_t sz, u32 align) {
     return uGUICaplinkTag::getAllocator()->memAlloc(sz, align, uGUICaplinkTag::DTI.getID());
 }
 
-__attribute__((noinline)) uGUICaplinkTag::~uGUICaplinkTag() {
-    // Approximate from the ELF
+uGUICaplinkTag::uGUICaplinkTag() : uGUIBase(1u, false), mpGUIRes(nullptr), mFlowId(0), mpDecideCtrl(nullptr), mpCancelCtrl(nullptr), mpGUITextBox(nullptr) {
+    setEndType(ENDTYPE_EXIT);
+    orBaseF(BASEF_AAM | BASEF_WINDOW);
+    setArcTag(rArchiveListArray::convTagId("uGUICaplinkTag"), 0u, false);
+}
+
+uGUICaplinkTag::~uGUICaplinkTag() {
     if (mpGUIRes == nullptr) {
         return;
     }
@@ -65,7 +74,6 @@ __attribute__((weak)) void uGUICaplinkTag::setup() {
 }
 
 void uGUICaplinkTag::kill() {
-    // Approximate from the ELF
     if (mpGUITextBox != nullptr) {
         mpGUITextBox->mEndType = 0;
         mpGUITextBox->mpCheckExitGUIFunc = &::uGUIBase::forceExitFunc;
@@ -100,9 +108,49 @@ void uGUICaplinkTag::draw(cDraw* pDraw) {
     this->uGUIBase::draw(pDraw);
 }
 
-__attribute__((weak)) void uGUICaplinkTag::setFlowId(u32 flow_id, bool isInit) {
-    DDON_STUB("uGUICaplinkTag::setFlowId")
-    /* stub */
+void uGUICaplinkTag::setFlowId(u32 flow_id, bool isInit) {
+    mFlowId = flow_id;
+    if (mpDecideCtrl != nullptr) {
+        mpDecideCtrl->orCtrlF(cControl::CTRLF_DISABLEKEY);
+    }
+    if (mpCancelCtrl != nullptr) {
+        mpCancelCtrl->orCtrlF(cControl::CTRLF_DISABLEKEY);
+    }
+    mMain.mListCtrl.setEnableKey(false);
+    switch (mFlowId) {
+    case FLOW_LIST:
+        if (mpDecideCtrl != nullptr) {
+            mpDecideCtrl->setFocus(true);
+        }
+        if (mpCancelCtrl != nullptr) {
+            mpCancelCtrl->setFocus(true);
+        }
+        if (mpDecideCtrl != nullptr) {
+            mpDecideCtrl->clrCtrlF(cControl::CTRLF_DISABLEKEY);
+        }
+        if (mpCancelCtrl != nullptr) {
+            mpCancelCtrl->clrCtrlF(cControl::CTRLF_DISABLEKEY);
+        }
+        mMain.mListCtrl.setEnableKey(true);
+        if (isInit) {
+            setupList();
+        }
+        mMain.mListCtrl.setDecide(false);
+        break;
+    case FLOW_INPUT:
+        setupInput();
+        break;
+    case FLOW_REQ:
+        setupRenameReq();
+        break;
+    case FLOW_UPDATE:
+        setupFreeTagUpdate();
+        break;
+    case FLOW_END:
+        setDraw(false);
+        setNextFunc(&uGUICaplinkTag::updateExit);
+        break;
+    }
 }
 
 void uGUICaplinkTag::moveInput() {
@@ -150,55 +198,28 @@ void uGUICaplinkTag::moveEvent() {
 }
 
 void uGUICaplinkTag::updateMove() {
-    switch (mFlowId - 1u) {
-        case 0:
-        {
-            mMain.mListCtrl.uGUIBase::cScrollList::update(getDeltaTime());
-            mMain.mClose.uGUIBase::cReferenceUICloseBtn::update();
-            mMain.mGuide.uGUIBase::cReferenceUIBtnGuide::update();
-            break;
+    switch (mFlowId) {
+    case 1:
+        mMain.mListCtrl.uGUIBase::cScrollList::update(getDeltaTime());
+        mMain.mClose.uGUIBase::cReferenceUICloseBtn::update();
+        mMain.mGuide.uGUIBase::cReferenceUIBtnGuide::update();
+        break;
+    case 2:
+        updateInput();
+        break;
+    case 3:
+        if (sCaplinkManager::getInstance()->mTagModifyAns.getStatus() == 0 || sCaplinkManager::getInstance()->mTagModifyAns.getStatus() == 3) {
+            setFlowId(1, false);
+        } else if (sCaplinkManager::getInstance()->mTagModifyAns.getStatus() == 2) {
+            setFlowId(4, false);
         }
-        case 1:
-        {
-            updateInput();
-            break;
+        break;
+    case 4:
+        if (sCaplinkManager::getInstance()->isCompleteRequest()) {
+            mMain.mListCtrl.resetListItem();
+            setFlowId(1, false);
         }
-        case 2:
-        {
-            if (sCaplinkManager::getInstance()->mTagModifyAns.getStatus() != 0) {
-                if (sCaplinkManager::getInstance()->mTagModifyAns.getStatus() != 3) {
-                    if (sCaplinkManager::getInstance()->mTagModifyAns.getStatus() == 2) {
-                        setFlowId(4u, false);
-                    }
-                } else {
-                    setFlowId(1u, false);
-                }
-            } else {
-                setFlowId(1u, false);
-            }
-            break;
-        }
-        case 3:
-        {
-            if (sCaplinkManager::getInstance()->isCompleteRequest()) {
-                if (sCaplinkManager::getInstance()->mListener.mLength == 0) {
-                    if (sCaplinkManager::getInstance()->mUpdateFlag == 0) {
-                        if (sCaplinkManager::getInstance()->mRnoMain == 16) {
-                            mMain.mListCtrl.resetListItem();
-                            setFlowId(1u, false);
-                        }
-                    }
-                }
-            } else {
-                mMain.mListCtrl.resetListItem();
-                setFlowId(1u, false);
-            }
-            break;
-        }
-        default:
-        {
-            break;
-        }
+        break;
     }
 }
 
@@ -206,9 +227,16 @@ void uGUICaplinkTag::updateExit() {
     end();
 }
 
-__attribute__((weak)) void uGUICaplinkTag::setupList() {
-    DDON_STUB("uGUICaplinkTag::setupList")
-    /* stub */
+void uGUICaplinkTag::setupList() {
+    uGUIBase::cScrollList& list_ctrl = mMain.mListCtrl;
+    list_ctrl.clearInfo();
+    for (u32 i = 0; i < sCaplinkManager::getInstance()->getFreeTagNum(); i++) {
+        cListInfo* pInfo = new (16) cListInfo;
+        pInfo->mTopPos = i * mVar.mParam_list_y;
+        pInfo->mBottomPos = pInfo->mTopPos + mVar.mParam_list_y;
+        list_ctrl.addInfo(pInfo);
+    }
+    list_ctrl.setupList(mMain.mpInstAnimMask, 4, 2, 3, 0, 0.0f, true);
 }
 
 void uGUICaplinkTag::setupListItem(uGUIBase::cScrollListItemBase* pItemBase, uGUIBase::cScrollListInfoBase* pInfoBase, u32 index) {
@@ -264,9 +292,8 @@ inline uGUICaplinkTag::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 
 uGUICaplinkTag::MyDTI uGUICaplinkTag::DTI("uGUICaplinkTag", &::uGUIBase::DTI, 4240ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUICaplinkTag::MyDTI::newInstance() const {
-    DDON_STUB("uGUICaplinkTag::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUICaplinkTag::MyDTI::newInstance() const {
+    return new (16u) uGUICaplinkTag;
 }
 
 uGUICaplinkTag::stMain::stMain() : mpObjMsgTitleSub(static_cast<cGUIObjMessage*>(nullptr)), mpObjMsgTitle(static_cast<cGUIObjMessage*>(nullptr)), mpInstAnimMask(static_cast<cGUIInstAnimation*>(nullptr)) {

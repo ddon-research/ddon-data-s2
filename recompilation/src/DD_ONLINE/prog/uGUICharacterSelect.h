@@ -512,6 +512,15 @@ inline void* uGUICharacterSelect::cGUINameList::operator new(size_t sz, void* p_
     return p_addr;
 }
 
+inline uGUICharacterSelect::cGUINameList::cGUINameList() {
+    this->mIsNew = false;
+    this->mIsEnable = false;
+    this->mpMouseover = nullptr;
+    this->mpPointerNull = nullptr;
+    this->mpJob = nullptr;
+    this->mpAnim = nullptr;
+}
+
 inline void* uGUICharacterSelect::cHorizonInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -525,13 +534,78 @@ inline void* uGUICharacterSelect::cGUIGPList::operator new(size_t sz, void* p_ad
     return p_addr;
 }
 
+inline uGUICharacterSelect::cGUIGPList::cGUIGPList() {
+    this->mpMsgLimit = nullptr;
+    this->mpMsgSub = nullptr;
+    this->mpMsgTitle = nullptr;
+    this->mpInstAnm = nullptr;
+}
+
 inline void* uGUICharacterSelect::cGUIUnderHelpMsg::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline uGUICharacterSelect::cGUIUnderHelpMsg::cGUIUnderHelpMsg() {
+    this->mpMsg = nullptr;
+    this->mpMsgKey = nullptr;
 }
 
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline cControl* uGUICharacterSelect::getCurrentVControl(uGUICharacterSelect::PR proc, bool force) {
+    switch (proc) {
+    case PR_CHARACTER_SELECT:
+        if (force || mpSubVCtrl->getCurrentPos() == 0) {
+            return mpVCtrls[1];
+        }
+        return mpSubVCtrl;
+    case PR_DELETE_SELECT_CHARACTER:
+        if (force || mpSubVCtrl->getCurrentPos() == 0) {
+            return mpVCtrls[2];
+        }
+        return mpSubVCtrl;
+    case PR_DELETE_INPUT_CODE:
+        return mpVCtrls[3];
+    case PR_DELETE_COMPLETE:
+        return mpVCtrls[6];
+    default:
+        break;
+    }
+    return nullptr;
+}
+
+inline cControl* uGUICharacterSelect::getPastVControl(uGUICharacterSelect::PR proc, bool force) {
+    switch (proc) {
+    case PR_CHARACTER_SELECT:
+        if (mpSubVCtrl->getCurrentPos() == 0) {
+            return mpSubVCtrl;
+        }
+        return mpVCtrls[1];
+    case PR_DELETE_SELECT_CHARACTER:
+        if (mpSubVCtrl->getCurrentPos() == 0) {
+            return mpSubVCtrl;
+        }
+        return mpVCtrls[2];
+    default:
+        break;
+    }
+    return nullptr;
+}
+
+inline void uGUICharacterSelect::updateBonusData() {
+    for (u32 i = 0; i < mRefChargesInfo.length(); i++) {
+        if (mRefChargesInfo[i] != nullptr) {
+            mRefChargesInfo[i]->update();
+        }
+    }
+    if (mUpdateCourceFlag.check(2)) {
+        setObjectMessage(mData.mpOBJ_msg_fix_status_m_ptxt04, getGMDMsg(17, 0), 0, false);
+    } else {
+        setObjectMessage(mData.mpOBJ_msg_fix_status_m_ptxt04, "", 0, false);
+    }
+}
 
 inline MtAllocator* uGUICharacterSelect::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUICharacterSelect::DTI);
@@ -539,6 +613,10 @@ inline MtAllocator* uGUICharacterSelect::getAllocator() {
 
 inline void uGUICharacterSelect::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUICharacterSelect::DTI)->memFree(p_addr);
+}
+
+inline void* uGUICharacterSelect::cGUINameList::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUICharacterSelect::cGUINameList::DTI)->memAlloc(sz, align, ::uGUICharacterSelect::cGUINameList::DTI.::MtDTI::getID());
 }
 
 inline void uGUICharacterSelect::cGUINameList::operator delete(void* p_addr) {
@@ -553,8 +631,16 @@ inline void uGUICharacterSelect::cHorizonInfo::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUICharacterSelect::cHorizonInfo::DTI)->memFree(p_addr);
 }
 
+inline void* uGUICharacterSelect::cGUIGPList::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUICharacterSelect::cGUIGPList::DTI)->memAlloc(sz, align, ::uGUICharacterSelect::cGUIGPList::DTI.::MtDTI::getID());
+}
+
 inline void uGUICharacterSelect::cGUIGPList::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUICharacterSelect::cGUIGPList::DTI)->memFree(p_addr);
+}
+
+inline void* uGUICharacterSelect::cGUIUnderHelpMsg::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUICharacterSelect::cGUIUnderHelpMsg::DTI)->memAlloc(sz, align, ::uGUICharacterSelect::cGUIUnderHelpMsg::DTI.::MtDTI::getID());
 }
 
 inline void uGUICharacterSelect::cGUIUnderHelpMsg::operator delete(void* p_addr) {

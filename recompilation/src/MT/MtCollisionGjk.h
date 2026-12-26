@@ -101,3 +101,13 @@ public:
 inline void* MtCollisionGjk::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
+
+inline MtCollisionGjk::MtCollisionGjk(f32 GjkEpsilon, u32 GjkLoopMax, f32 EpaEpsilon, f32 SimplexSolverEpsilon) : mSolver(SimplexSolverEpsilon) {
+    mpConvexA = nullptr;
+    mpConvexB = nullptr;
+    mCachedSeparateAxis = MtVector3::AxisZ;
+    mEpsilon = GjkEpsilon;
+    mEpaEpsilon = EpaEpsilon;
+    mIteration = GjkLoopMax;
+    mSimplexSolverEpsilon = SimplexSolverEpsilon;
+}

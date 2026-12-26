@@ -22,6 +22,7 @@ class MtDTI;
 class MtPropertyList;
 class cEfcHandle;
 class cHitInfoAfter;
+class cOcdBadErosionLv3;
 class cOcdCache;
 class cOcdCustomReqInfo;
 class cOcdImmuneParamRes;
@@ -231,6 +232,8 @@ public:
 
 class cOcdBase : public MtObject
 {
+    friend class cOcdBadErosionLv3;
+    friend class cpOcdCtrl;
 public:
     enum OCD_CURE_MODE
     {
@@ -453,6 +456,14 @@ inline bool cOcdStatusParam::isEffective() const {
     return this->mIsEffective;
 }
 
+inline f32 cOcdStatusParam::getAccumulationValue() const {
+    return this->mFreeParam1CheatCheck;
+}
+
+inline bool cOcdStatusParam::isTimeRecover() const {
+    return this->mIsTimeRecover;
+}
+
 inline bool cOcdStatusParam::isMultiApply() const {
     return this->mIsMultiApply;
 }
@@ -472,6 +483,22 @@ inline void cOcdStatusParam::setFreeParam0Private(f32 NewValue) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline void cOcdBase::clearOcdReqParam() {
+    mOcdReqParam.clear();
+}
+
+inline void cOcdImmuneParam::setImmuneLv(u32 lv) {
+    mImmuneLv = lv;
+}
+
+inline void cOcdStatusParam::setAccumulationValue(f32 value) {
+    mAccumulationValue = value;
+}
+
+inline void* cOcdBase::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cOcdBase::DTI)->memAlloc(sz, align, ::cOcdBase::DTI.::MtDTI::getID());
+}
 
 inline void cOcdBase::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cOcdBase::DTI)->memFree(p_addr);

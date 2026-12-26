@@ -1,5 +1,8 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <math.h>
+#include <system_error>
+#include <xtgmath.h>
 #include <ymath.h>
 #include "rCharacterEdit.h"
 #include "../../MT/MtAllocator.h"
@@ -12,6 +15,7 @@
 #include "../../MT/MtSerializer.h"
 #include "cEditParam.h"
 #include "../../XFramework/cResource.h"
+#include "../../generated/shared/nGUIExt.constants.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
@@ -87,9 +91,8 @@ u16 rCharacterEdit::toU16(f32 x, f32 place) {
     return static_cast<unsigned short>(static_cast<int>(30000.0f + ((x + (0.5f * place)) / place)));
 }
 
-__attribute__((weak)) f32 rCharacterEdit::toF32(u16 x, f32 place) {
-    DDON_STUB("rCharacterEdit::toF32")
-    return {};
+f32 rCharacterEdit::toF32(u16 x, f32 place) {
+    return place * (-30000.0f + static_cast<float>(x));
 }
 
 u32 rCharacterEdit::toSlider(f32 x, f32 min, f32 max, u32 div) {
@@ -100,9 +103,16 @@ f32 rCharacterEdit::fromSlider(u32 x, f32 min, f32 max, u32 div) {
     return min + (((max - min) / static_cast<float>(div)) * static_cast<float>(x));
 }
 
-__attribute__((weak)) f32 rCharacterEdit::fromSliderEx(u32 x, f32 min, f32 max, u32 div) {
-    DDON_STUB("rCharacterEdit::fromSliderEx")
-    return {};
+f32 rCharacterEdit::fromSliderEx(u32 x, f32 min, f32 max, u32 div) {
+    f32 ret;
+    f32 range = max - min;
+    f32 delta = range / div;
+    f32 val1 = x * delta + min;
+    s32 placeNo = getPlaceNo(min, max, div);
+    f32 place = pow(10.0f, placeNo);
+    u16 val16 = toU16(val1, place);
+    ret = toF32(val16, place);
+    return ret;
 }
 
 inline rCharacterEdit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

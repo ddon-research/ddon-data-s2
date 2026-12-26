@@ -16,6 +16,19 @@ class MtArray;
 class MtDTI;
 class MtObject;
 class cEfcHandle;
+class cJob04Floating;
+class cJob05ClimbEnemyAttackLoop;
+class cJob06Floating;
+class cJob07AttackL_Release;
+class cOcdBadErosionBase;
+class cOcdBlindHuman;
+class cOcdPoisonHuman;
+class cOcdStone;
+class cStateActJob01AttackL;
+class cStateActJob04CircleShift;
+class cStateJob04ChantCircle;
+class cStateMagicChant;
+class cpEnemyEffect;
 class cpErosionEnemyBase;
 class cpHugeble;
 class rEffectProvider;
@@ -41,6 +54,7 @@ namespace nHumanActUtility { void reqOnSyncFlag(uHuman* pHuman, u64 syncFlag); }
 
 class cEffectStatus : public MtObject
 {
+    friend class cpEffectStatusManager;
 public:
     class MyDTI;
 public:
@@ -88,6 +102,19 @@ public:
 
 class cpEffectStatusManager : public cpComponent
 {
+    friend class cJob04Floating;
+    friend class cJob05ClimbEnemyAttackLoop;
+    friend class cJob06Floating;
+    friend class cJob07AttackL_Release;
+    friend class cOcdBadErosionBase;
+    friend class cOcdBlindHuman;
+    friend class cOcdPoisonHuman;
+    friend class cOcdStone;
+    friend class cStateActJob01AttackL;
+    friend class cStateActJob04CircleShift;
+    friend class cStateJob04ChantCircle;
+    friend class cStateMagicChant;
+    friend class cpEnemyEffect;
     friend class cpErosionEnemyBase;
     friend class cpHugeble;
     friend void nHumanActUtility::reqOnSyncFlag(uHuman* pHuman, u64 syncFlag);
@@ -151,12 +178,12 @@ inline cEffectStatus::cEffectStatus() {
     this->mpEfcHandle = nullptr;
 }
 
-inline void* cpEffectStatusManager::operator new(size_t sz, void* p_addr) {
-    return p_addr;
+inline cEfcHandle* cEffectStatus::getEfcHandle() const {
+    return this->mpEfcHandle;
 }
 
-inline cpEffectStatusManager::cpEffectStatusManager() {
-    this->mEffectArray.mAutoDelete = true;
+inline void* cpEffectStatusManager::operator new(size_t sz, void* p_addr) {
+    return p_addr;
 }
 
 inline cpEffectStatusManager::~cpEffectStatusManager() {
@@ -166,6 +193,25 @@ inline cpEffectStatusManager::~cpEffectStatusManager() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline void cEffectStatus::deleteHandle(u32 endType) {
+    if (mpEfcHandle != nullptr) {
+        if (!static_cast<sEffectExt*>(sEffect::getInstance())->isInvalidHandle(mpEfcHandle)) {
+            static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mpEfcHandle, endType);
+        }
+        mpEfcHandle = nullptr;
+    }
+}
+
+inline cpEffectStatusManager::cpEffectStatusManager() {
+    this->mSyncFlag = 0;
+    this->mSyncFlagOld = 0;
+    this->mEffectArray.mAutoDelete = true;
+}
+
+inline void cpEffectStatusManager::onSyncFlag(u64 flag) {
+    mSyncFlag |= flag;
+}
 
 inline void* cEffectStatus::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cEffectStatus::DTI)->memAlloc(sz, align, ::cEffectStatus::DTI.::MtDTI::getID());

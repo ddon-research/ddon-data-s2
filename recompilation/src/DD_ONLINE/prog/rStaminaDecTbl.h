@@ -20,6 +20,7 @@ class MtProperty;
 class MtPropertyList;
 class MtStream;
 class MtUI;
+class uHuman;
 
 // Declarations
 class cStaminaDecList;
@@ -77,6 +78,7 @@ public:
 
 class cStaminaDecList : public MtObject
 {
+    friend class uHuman;
 public:
     class MyDTI;
 public:
@@ -188,6 +190,10 @@ inline nStamina::VALUE_TYPE cStaminaDecList::getValueType() const {
     return this->mValueType;
 }
 
+inline nStamina::CONTINUATION_TYPE cStaminaDecList::getContinuationType() const {
+    return this->mCType;
+}
+
 inline nStamina::UPDATE_TYPE cStaminaDecList::getExecuteType() const {
     return this->mExecuteType;
 }
@@ -198,6 +204,10 @@ inline void* cStaminaDecParam::operator new(size_t sz, void* p_addr) {
 
 inline cStaminaDecParam::cStaminaDecParam() {
     this->mStamina = 0.0f;
+}
+
+inline f32 cStaminaDecParam::getStamina() const {
+    return this->mStamina;
 }
 
 inline void* rStaminaDecTbl::operator new(size_t sz, void* p_addr) {

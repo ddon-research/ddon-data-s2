@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cpCheckWallCliff.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -17,6 +18,9 @@
 #include "cpRootComponent.h"
 #include "cpStateManager.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/rCollisionHeightField.h"
 #include "../../XFramework/sCollision.h"
 #include "sCollisionExt.h"
@@ -39,6 +43,14 @@ void* cpCheckWallCliff::operator new(size_t sz, u32 align) {
     return cpCheckWallCliff::getAllocator()->memAlloc(sz, align, cpCheckWallCliff::DTI.getID());
 }
 
+cpCheckWallCliff::cpCheckWallCliff() : mIsWallCheckEnable(false), mWallCheckCnsJnt(-1), mWallCheckRange(1e+01f), mWallCheckFilter(0), mWallCheckOffset(MtVector3::Zero), mIsCliffCheckEnable(false), mIsHumitodomariHeight(false), mIsWallStop(false), mCliffCheckCnsJnt(-1), mCliffCheckRangeForward(1e+01f), mCliffCheckRangeHeight(1e+01f), mCliffCheckFilter(0), mCliffCheckOffset(MtVector3::Zero), mFallPreventionCorrectPos(MtVector3::Zero), mHumitodomariTimer(0.0f), mIsCliffCheckTarget(false), mCliffCheckTarget(MtVector3::Zero) {
+    mpModel = nullptr;
+    mFallPreventionPosList.elems[0] = MtVector3::Zero;
+    mFallPreventionPosList.elems[1] = MtVector3::Zero;
+    mFallPreventionPosList.elems[2] = MtVector3::Zero;
+    mFallPreventionPosList.elems[3] = MtVector3::Zero;
+}
+
 __attribute__((noinline)) cpCheckWallCliff::~cpCheckWallCliff() {
     DDON_STUB("cpCheckWallCliff::~cpCheckWallCliff")
     /* stub */
@@ -54,7 +66,7 @@ void cpCheckWallCliff::update() {
     moveCheckWall();
 }
 
-__attribute__((weak)) void cpCheckWallCliff::compMoveAfter() {
+void cpCheckWallCliff::compMoveAfter() {
     moveCheckCliff2();
     
     const MtVector4 t1 = mpModel->mWmat.m[3];

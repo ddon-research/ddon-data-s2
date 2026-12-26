@@ -209,12 +209,88 @@ inline MtColor::MtColor(u32 _r, u32 _g, u32 _b, u32 _a) {
     this->a = _a;
 }
 
+inline MtColor::MtColor(u32 _r, u32 _g, u32 _b) {
+    r = _r;
+    g = _g;
+    b = _b;
+    a = 255;
+}
+
 inline MtColor::MtColor(u32 _rgba) {
     rgba = _rgba;
+}
+
+inline MtColor::MtColor(const MtColorF& c) {
+    r = c.r > 1.0f ? 255 : static_cast<u8>(c.r * 255.0f);
+    g = c.g > 1.0f ? 255 : static_cast<u8>(c.g * 255.0f);
+    b = c.b > 1.0f ? 255 : static_cast<u8>(c.b * 255.0f);
+    a = c.a > 1.0f ? 255 : static_cast<u8>(c.a * 255.0f);
+}
+
+inline const MtColor MtColor::lerp(const MtColor a, const MtColor b, f32 t) {
+    // unproven
+    return lerp(a, b, static_cast<s32>(t * 256.0f));
+}
+
+inline const MtColor MtColor::lerp(const MtColor a, const MtColor b, s32 t) {
+    MtColor c;
+    c.r = ((static_cast<s32>(b.r - a.r) * t) >> 8) + a.r;
+    c.g = ((static_cast<s32>(b.g - a.g) * t) >> 8) + a.g;
+    c.b = ((static_cast<s32>(b.b - a.b) * t) >> 8) + a.b;
+    c.a = ((static_cast<s32>(b.a - a.a) * t) >> 8) + a.a;
+    return c;
+}
+
+inline const MtColor MtColor::lerp(const MtColor a, const MtColor b, const f32* t) {
+    MtColor c;
+    c.r = ((static_cast<s32>(b.r - a.r) * static_cast<s32>(t[0] * 256.0f)) >> 8) + a.r;
+    c.g = ((static_cast<s32>(b.g - a.g) * static_cast<s32>(t[1] * 256.0f)) >> 8) + a.g;
+    c.b = ((static_cast<s32>(b.b - a.b) * static_cast<s32>(t[2] * 256.0f)) >> 8) + a.b;
+    c.a = ((static_cast<s32>(b.a - a.a) * static_cast<s32>(t[3] * 256.0f)) >> 8) + a.a;
+    return c;
+}
+
+inline MtColor::operator unsigned int() const {
+    // unproven
+    return rgba;
+}
+
+inline bool MtColor::operator!=(const MtColor& c) const {
+    // unproven
+    return rgba != c.rgba;
 }
 
 inline MtColor::MtColor(const MtColor& c) { rgba = c.rgba; }
 
 inline bool MtColor::operator==(const MtColor& c) const {
     return rgba == c.rgba;
+}
+
+inline MtColorF::MtColorF(f32 _r, f32 _g, f32 _b, f32 _a) {
+    r = _r;
+    g = _g;
+    b = _b;
+    a = _a;
+}
+
+inline MtColorF::MtColorF(const MtColor& c) {
+    r = c.r * (1.0f / 255.0f);
+    g = c.g * (1.0f / 255.0f);
+    b = c.b * (1.0f / 255.0f);
+    a = c.a * (1.0f / 255.0f);
+}
+
+inline MtColorF::operator MtColor() const {
+    return MtColor(*this);
+}
+
+inline MtColorHLS::MtColorHLS(f32 _h, f32 _l, f32 _s) {
+    h = _h;
+    l = _l;
+    s = _s;
+    a = 1.0f;
+}
+
+inline MtColorHLS::MtColorHLS(const MtColorF& c) {
+    *this = fromRGB(c);
 }

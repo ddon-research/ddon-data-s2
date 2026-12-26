@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uControlEnemy.h"
 #include "Protocol/PacketData/Enemy.h"
 #include "../../MT/MtDTI.h"
@@ -9,6 +10,9 @@
 #include "cContextInstance.h"
 #include "cContextInterface.h"
 #include "cpLayout.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rLayoutGroupParam.h"
 #include "sContextManager.h"
 #include "sControlManager.h"
@@ -30,7 +34,6 @@ void uControlEnemy::createProperty(MtPropertyList& s) {
 }
 
 void uControlEnemy::move() {
-    // Approximate from the ELF
     this->uControl::move();
     if (mpModel != nullptr) {
         return;
@@ -70,9 +73,16 @@ bool uControlEnemy::isHumanEnemy() {
     return (mUnitId - 149u) <= 56u;
 }
 
-__attribute__((weak)) MT_CTSTR uControlEnemy::getName() {
-    DDON_STUB("uControlEnemy::getName")
-    return {};
+MT_CTSTR uControlEnemy::getName() {
+    mUnitName = "ControlEnemy";
+    if (mpModel != nullptr) {
+        uEnemy* pEm = static_cast<uEnemy*>(mpModel->cast(uEnemy::DTI));
+        if (pEm != nullptr) {
+            mUnitName = "";
+            mUnitName.format("CtrlEm[0x%x]", pEm->getEnemyID());
+        }
+    }
+    return mUnitName;
 }
 
 inline uControlEnemy::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

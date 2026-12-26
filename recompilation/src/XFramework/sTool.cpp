@@ -14,7 +14,7 @@ const MtDTI& sTool::getDTI() const {
     return sTool::DTI;
 }
 
-__attribute__((weak)) void sTool::load(MT_CTSTR path, MtPoint spt) {
+void sTool::load(MT_CTSTR path, MtPoint spt) {
 }
 
 MT_CTSTR sTool::getPageGroupName(u32 page) {
@@ -29,8 +29,12 @@ inline sTool::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, 
 
 sTool::MyDTI sTool::DTI("sTool", &::sToolBase::DTI, 24ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* sTool::MyDTI::newInstance() const {
-    DDON_STUB("sTool::MyDTI::newInstance")
-    return nullptr;
+MtObject* sTool::MyDTI::newInstance() const {
+    return new (16u) sTool(0x10000u);
+}
+
+inline void* sTool::operator new(size_t sz, u32 align) {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::sTool::DTI)->memAlloc(sz, align, ::sTool::DTI.getID());
 }
 

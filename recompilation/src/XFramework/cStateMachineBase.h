@@ -38,6 +38,7 @@ public:
 public:
     class StateBase : public MtObject, public IRemoteProcess
     {
+        friend class cStateMachineBase;
     public:
         class MyDTI;
     public:
@@ -159,6 +160,9 @@ private:
     MtArray mStateTrash;  // offset: 0x4878
     bool mIsStateInterrupt;  // offset: 0x4898
 };
+
+inline cStateMachineBase::~cStateMachineBase() {
+}
 
 inline void* cStateMachineBase::StateBase::operator new(size_t sz, void* p_addr) {
     return p_addr;

@@ -365,3 +365,26 @@ inline MtCollisionUtil::MtVectorU4::MtVectorU4() {
 
 inline MtCollisionUtil::MtVectorU43::MtVectorU43() {
 }
+
+inline f32 MtCollisionUtil::MtSoaVector1::getMaxElement() const {
+    // unproven
+    f32 xy = v.y > v.x ? v.y : v.x;
+    f32 zw = v.w > v.z ? v.w : v.z;
+    return zw > xy ? zw : xy;
+}
+
+inline f32 MtCollisionUtil::MtSoaVector1::getMinElement() const {
+    // unproven
+    f32 xy = v.y < v.x ? v.y : v.x;
+    f32 zw = v.w < v.z ? v.w : v.z;
+    return zw < xy ? zw : xy;
+}
+
+inline MtCollisionUtil::MtSoaVector1::operator float *() {
+    // unproven
+    return &v.x;
+}
+
+inline u32 MtCollisionUtil::MtVectorU4::getElem(u32 index) const {
+    return u4[index];
+}

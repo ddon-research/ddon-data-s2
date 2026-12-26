@@ -8,9 +8,45 @@
 #include "cEffect.h"
 #include "cUnit.h"
 #include "uLight.h"
+#include "uLightShaft.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
+
+const MtDTI& uSynchroLightShaft::getDTI() const {
+    return uSynchroLightShaft::DTI;
+}
+
+void* uSynchroLightShaft::operator new(size_t sz, u32 align) {
+    return MtMemoryAllocator::getAllocator(uSynchroLightShaft::DTI)->memAlloc(sz, align, uSynchroLightShaft::DTI.mID);
+}
+
+uSynchroLightShaft::uSynchroLightShaft(cUnit* pParent) {
+    mSynchronization.init(pParent);
+}
+
+void uSynchroLightShaft::move() {
+}
+
+void uSynchroLightShaft::sync() {
+}
+
+void uSynchroLightShaft::moveAfter() {
+    if (mSynchronization.isRelation()) {
+        mSynchronization.updateDraw(static_cast<cUnit*>(this));
+    } else {
+        kill();
+    }
+}
+
+void uSynchroLightShaft::update(u32 DrawMode, u32 DrawView) {
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 232) = (DrawView * 0x10000u) | static_cast<unsigned short>(DrawMode);
+}
+
+__attribute__((weak)) MtObject* uSynchroLightShaft::MyDTI::newInstance() const {
+    DDON_STUB("uSynchroLightShaft::MyDTI::newInstance")
+    return nullptr;
+}
 
 const MtDTI& uSynchroPointLight::getDTI() const {
     return uSynchroPointLight::DTI;
@@ -21,11 +57,11 @@ void* uSynchroPointLight::operator new(size_t sz, u32 align) {
 }
 
 uSynchroPointLight::uSynchroPointLight(cUnit* pParent) {
-    DDON_STUB("uSynchroPointLight::uSynchroPointLight")
-    /* stub */
+    mSynchronization.init(pParent);
+    mIsRevisionEffectColor = false;
 }
 
-__attribute__((weak)) void uSynchroPointLight::move() {
+void uSynchroPointLight::move() {
 }
 
 void uSynchroPointLight::moveAfter() {
@@ -39,17 +75,11 @@ void uSynchroPointLight::moveAfter() {
 }
 
 void uSynchroPointLight::update(u32 DrawMode, u32 DrawView) {
-    // Approximate from the ELF
-    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 1160) = static_cast<unsigned int>(static_cast<unsigned long>(DrawView * 0x10000u) | static_cast<unsigned long>(static_cast<unsigned short>(DrawMode)));
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 1160) = (DrawView * 0x10000u) | static_cast<unsigned short>(DrawMode);
 }
 
-inline uSynchroPointLight::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uSynchroPointLight::MyDTI uSynchroPointLight::DTI("uSynchroPointLight", &::uPointLight::DTI, 1280ul, 0u, 2u);
-
-__attribute__((weak)) MtObject* uSynchroPointLight::MyDTI::newInstance() const {
-    DDON_STUB("uSynchroPointLight::MyDTI::newInstance")
-    return nullptr;
+MtObject* uSynchroPointLight::MyDTI::newInstance() const {
+    return new (16u) uSynchroPointLight;
 }
 
 const MtDTI& uSynchroSpotLight::getDTI() const {
@@ -61,11 +91,10 @@ void* uSynchroSpotLight::operator new(size_t sz, u32 align) {
 }
 
 uSynchroSpotLight::uSynchroSpotLight(cUnit* pParent) {
-    DDON_STUB("uSynchroSpotLight::uSynchroSpotLight")
-    /* stub */
+    mSynchronization.init(pParent);
 }
 
-__attribute__((weak)) void uSynchroSpotLight::move() {
+void uSynchroSpotLight::move() {
 }
 
 void uSynchroSpotLight::moveAfter() {
@@ -79,16 +108,30 @@ void uSynchroSpotLight::moveAfter() {
 }
 
 void uSynchroSpotLight::update(u32 DrawMode, u32 DrawView) {
-    // Approximate from the ELF
-    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 1224) = static_cast<unsigned int>(static_cast<unsigned long>(DrawView * 0x10000u) | static_cast<unsigned long>(static_cast<unsigned short>(DrawMode)));
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 1224) = (DrawView * 0x10000u) | static_cast<unsigned short>(DrawMode);
 }
+
+MtObject* uSynchroSpotLight::MyDTI::newInstance() const {
+    return new (16u) uSynchroSpotLight;
+}
+
+inline uSynchroPointLight::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uSynchroPointLight::MyDTI uSynchroPointLight::DTI("uSynchroPointLight", &::uPointLight::DTI, 1280ul, 0u, 2u);
 
 inline uSynchroSpotLight::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uSynchroSpotLight::MyDTI uSynchroSpotLight::DTI("uSynchroSpotLight", &::uSpotLight::DTI, 1328ul, 0u, 2u);
 
-__attribute__((weak)) MtObject* uSynchroSpotLight::MyDTI::newInstance() const {
-    DDON_STUB("uSynchroSpotLight::MyDTI::newInstance")
-    return nullptr;
+inline uSynchroLightShaft::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uSynchroLightShaft::MyDTI uSynchroLightShaft::DTI("uSynchroLightShaft", &::uLightShaft::DTI, 336ul, 0u, 2u);
+
+inline uSynchroPointLight::uSynchroPointLight() {
+    mIsRevisionEffectColor = false;
+}
+
+inline uSynchroSpotLight::uSynchroSpotLight() {
+    // unproven
 }
 

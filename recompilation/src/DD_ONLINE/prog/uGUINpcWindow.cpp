@@ -2,6 +2,7 @@
 #include <new>
 #include <stdio.h>
 #include <string.h>
+#include <system_error>
 #include "uGUINpcWindow.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -17,7 +18,10 @@
 #include "cGUIUtility.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nQuest.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -36,6 +40,47 @@ const MtDTI& uGUINpcWindow::getDTI() const {
 
 void* uGUINpcWindow::operator new(size_t sz, u32 align) {
     return uGUINpcWindow::getAllocator()->memAlloc(sz, align, uGUINpcWindow::DTI.getID());
+}
+
+uGUINpcWindow::uGUINpcWindow() : uGUISystemMsg(0u, 0u, false) {
+    mpGUIRes = nullptr;
+    mpGUIMsg = nullptr;
+    mpInstNull = nullptr;
+    mpInstWindowFrm = nullptr;
+    mpInstNameNpc = nullptr;
+    mpInstNullChoice = nullptr;
+    mpInstMask = nullptr;
+    mpInstChoiceTitle = nullptr;
+    mpInstChoiceNpcEnj = nullptr;
+    mpInstScrBar = nullptr;
+    mpInstScroll = nullptr;
+    mpObjName = nullptr;
+    mpObjTitle = nullptr;
+    mpObjMsgNpcEnj = nullptr;
+    mpObjNpcEnj = nullptr;
+    mpObjLineNpcEnj = nullptr;
+    mpObjMaskB = nullptr;
+    mpObjMaskC = nullptr;
+    mpObjMaskT = nullptr;
+    mNpcGender = 0u;
+    mNpcEnjDisp = false;
+    mIsMessageWaitTemp = false;
+    mRequestRestart = false;
+    mIsMessageWait = false;
+    mNpcEnj = 0u;
+    mIsFinish = true;
+    mIsDraw = false;
+    mListOfs = 0.0f;
+    mDistTitle = 0.0f;
+    mDistNpcEnj = 0.0f;
+    mCntSkipRevChk = -1.0f;
+    mReqUpdateDisp = false;
+    memset(mTextOld, 0, sizeof(mTextOld));
+    mArrayPageInfo.deleteAll(true);
+    mMTLIdxWindow = 0u;
+    clrBaseF(BASEF_WINDOW);
+    setEndType(ENDTYPE_EXIT);
+    setArcTag(rArchiveListArray::convTagId("uGUINpcWindow"), 0u, false);
 }
 
 uGUINpcWindow::~uGUINpcWindow() {
@@ -82,7 +127,6 @@ void uGUINpcWindow::draw(cDraw* pDraw) {
 }
 
 void uGUINpcWindow::restart() {
-    // Approximate from the ELF
     mRequestRestart = true;
     mIsMessageWait = true;
     mMode = 0;
@@ -142,56 +186,120 @@ void uGUINpcWindow::move() {
     mIsMessageWait = mIsMessageWaitTemp;
 }
 
-__attribute__((weak)) void uGUINpcWindow::setNpcName(MT_CTSTR name) {
-    DDON_STUB("uGUINpcWindow::setNpcName")
-    /* stub */
+void uGUINpcWindow::setNpcName(MT_CTSTR name) {
+    // Approximate from the ELF
+    const MtDTI* v0_0;
+    MT_CTSTR v0_1;
+    u32 v0_10;
+    if (name != nullptr) {
+        if (name != (&mNpcName.mStr[0])) {
+            size_t t0 = strlen(name);
+            mNpcName.mLength = (static_cast<int>(t0) <= 63) ? static_cast<unsigned int>(t0) : 63u;
+            if (((static_cast<int>(t0) <= 63) ? static_cast<unsigned int>(t0) : 63u) != 0) {
+                memcpy(static_cast<void*>(&mNpcName.mStr[0]), static_cast<const void*>(name), (static_cast<int>(t0) <= 63) ? static_cast<unsigned int>(t0) : 63u);
+                mNpcName.mStr[(static_cast<int>(t0) <= 63) ? static_cast<unsigned int>(t0) : 63u] = 0;
+                u32 t3 = mNpcName.mLength;
+                cGUIInstance* t4 = mpInstNameNpc;
+                if (t4 != nullptr) {
+                    t4->setVisible(t3 != 0);
+                }
+                cGUIInstance* t6 = mpInstWindowFrm;
+                if (t6 == nullptr) {
+                    cGUIObject* t12 = mpObjName;
+                    setObjectMessage(t12, &mNpcName.mStr[0], 0u, false);
+                    return;
+                }
+                const MtDTI& t0_ = t6->getDTI();
+                v0_1 = cGUIInstAnimation::DTI.mName;
+                v0_0 = &t0_;
+                v0_10 = t3;
+            } else {
+                mNpcName.mStr[0] = 0;
+                cGUIInstance* t4 = mpInstNameNpc;
+                if (t4 != nullptr) {
+                    t4->setVisible(((static_cast<int>(t0) <= 63) ? static_cast<unsigned int>(t0) : 63u) != 0);
+                }
+                cGUIInstance* t6 = mpInstWindowFrm;
+                if (t6 == nullptr) {
+                    cGUIObject* t12 = mpObjName;
+                    setObjectMessage(t12, &mNpcName.mStr[0], 0u, false);
+                    return;
+                }
+                const MtDTI& t0_ = t6->getDTI();
+                v0_1 = cGUIInstAnimation::DTI.mName;
+                v0_0 = &t0_;
+                v0_10 = (static_cast<int>(t0) <= 63) ? static_cast<unsigned int>(t0) : 63u;
+            }
+        } else {
+            u32 t3 = mNpcName.mLength;
+            cGUIInstance* t4 = mpInstNameNpc;
+            if (t4 != nullptr) {
+                t4->setVisible(t3 != 0);
+            }
+            cGUIInstance* t6 = mpInstWindowFrm;
+            if (t6 == nullptr) {
+                cGUIObject* t12 = mpObjName;
+                setObjectMessage(t12, &mNpcName.mStr[0], 0u, false);
+                return;
+            }
+            const MtDTI& t0_ = t6->getDTI();
+            v0_1 = cGUIInstAnimation::DTI.mName;
+            v0_0 = &t0_;
+            v0_10 = t3;
+        }
+    } else {
+        mNpcName.mStr[0] = 0;
+        mNpcName.mLength = 0;
+        cGUIInstance* t4 = mpInstNameNpc;
+        if (t4 != nullptr) {
+            t4->setVisible(false);
+        }
+        cGUIInstance* t6 = mpInstWindowFrm;
+        if (t6 == nullptr) {
+            cGUIObject* t12 = mpObjName;
+            setObjectMessage(t12, &mNpcName.mStr[0], 0u, false);
+            return;
+        }
+        const MtDTI& t0_ = t6->getDTI();
+        v0_1 = cGUIInstAnimation::DTI.mName;
+        v0_0 = &t0_;
+        v0_10 = 0;
+    }
+    for (;;) {
+        const MT_CTSTR t7 = v0_0->mName;
+        if (v0_1 != t7) {
+            MtDTI* t8 = v0_0->mpParent;
+            if (t8 != nullptr) {
+                v0_0 = t8;
+            } else {
+                break;
+            }
+        } else {
+            cGUIInstance* t9 = mpInstWindowFrm;
+            if (v0_10 == 0) {
+                float t10 = 1.0f;
+                static_cast<cGUIInstAnimation*>(t9)->setCurrentFrame(t10, true);
+            } else {
+                static_cast<cGUIInstAnimation*>(t9)->setCurrentFrame(0.0f, true);
+            }
+            cGUIObject* t12 = mpObjName;
+            setObjectMessage(t12, &mNpcName.mStr[0], 0u, false);
+            return;
+        }
+    }
+    cGUIObject* t12 = mpObjName;
+    setObjectMessage(t12, &mNpcName.mStr[0], 0u, false);
 }
 
 MtVector2 uGUINpcWindow::getChoiceWindowPos() {
-    // Approximate from the ELF
-    MtVector2 vRet;
-    vRet.x = 0.0f;
-    vRet.y = 0.0f;
-    if (mpInstNullChoice != nullptr) {
-        const MtDTI& t0 = mpInstNullChoice->getDTI();
-        MT_CTSTR v0_1 = cGUIInstNull::DTI.mName;
-        const MtDTI* v0_0 = &t0;
-        const MtDTI* v2_0;
-        for (;;) {
-            if (v0_1 != v0_0->mName) {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    break;
-                }
-            } else {
-                f32 v2_9 = static_cast<cGUIInstNull*>(mpInstNullChoice)->mPosition.x;
-                f32 v2_10 = static_cast<cGUIInstNull*>(mpInstNullChoice)->mPosition.y;
-                vRet.x = v2_9;
-                vRet.y = v2_10;
-                if (mpInstNull != nullptr) {
-                    const MtDTI& t1 = mpInstNull->getDTI();
-                    MT_CTSTR v2_1 = cGUIInstNull::DTI.mName;
-                    v2_0 = &t1;
-                    for (;;) {
-                        if (v2_1 != v2_0->mName) {
-                            if (v2_0->mpParent != nullptr) {
-                                v2_0 = v2_0->mpParent;
-                            } else {
-                                break;
-                            }
-                        } else {
-                            f32 t2 = static_cast<cGUIInstNull*>(mpInstNull)->mPosition.y;
-                            vRet.x = mAlignmentPosition[((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpInstNull) + 144)) >> 8) & 15u].x + (static_cast<cGUIInstNull*>(mpInstNull)->mPosition.x + v2_9);
-                            vRet.y = mAlignmentPosition[((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpInstNull) + 144)) >> 8) & 15u].y + (t2 + v2_10);
-                            goto loop_ca9618_end;
-                        }
-                    }
-                }
-                break;
-            }
+    MtVector2 vRet(0.0f, 0.0f);
+    if (mpInstNullChoice != nullptr && mpInstNullChoice->getDTI() == cGUIInstNull::DTI) {
+        vRet = MtVector2(static_cast<cGUIInstNull*>(mpInstNullChoice)->getPositionX(), static_cast<cGUIInstNull*>(mpInstNullChoice)->getPositionY());
+        if (mpInstNull != nullptr && mpInstNull->getDTI() == cGUIInstNull::DTI) {
+            vRet += MtVector2(static_cast<cGUIInstNull*>(mpInstNull)->getPositionX(), static_cast<cGUIInstNull*>(mpInstNull)->getPositionY());
+            const MtVector2& alignmentPos = mAlignmentPosition[static_cast<cGUIInstNull*>(mpInstNull)->getAlignment()];
+            vRet += alignmentPos;
         }
-        loop_ca9618_end:;
     }
     return vRet;
 }
@@ -218,9 +326,32 @@ void uGUINpcWindow::moveEvent() {
     }
 }
 
-__attribute__((weak)) void uGUINpcWindow::updateWait() {
-    DDON_STUB("uGUINpcWindow::updateWait")
-    /* stub */
+void uGUINpcWindow::updateWait() {
+    mIsMessageWaitTemp = true;
+    switch (mMode) {
+    case 1:
+        if (mpCtrl != nullptr) {
+            mpCtrl->setPresetSE(4, 4);
+        }
+        mScrollList.update(getDeltaTime());
+        break;
+    case 0:
+        if (mpInstSkip != nullptr && mpInstSkip->getDTI() == cGUIInstAnimation::DTI) {
+            mpInstSkip->setVisible(true);
+            if (mpInstSkip->getSequenceId() == 1000000 && mpInstSkip->isAnimationEnd()) {
+                mpInstSkip->setSequenceId(1);
+            }
+        }
+        if (mpCtrl != nullptr) {
+            mpCtrl->setPresetSE(4, 8);
+        }
+        break;
+    }
+    mToolTip.update();
+    if (mToolTip.isVisible()) {
+        mToolTip.setPositionY(getGuideMsgPosY());
+    }
+    uGUISystemMsg::updateWait();
 }
 
 __attribute__((weak)) void uGUINpcWindow::updateDisp(bool bInit) {
@@ -229,7 +360,6 @@ __attribute__((weak)) void uGUINpcWindow::updateDisp(bool bInit) {
 }
 
 void uGUINpcWindow::updateInit() {
-    // Approximate from the ELF
     mIsMessageWaitTemp = true;
     mIsFinish = false;
     mIsDraw = true;
@@ -307,12 +437,34 @@ void uGUINpcWindow::updateOut() {
     mIsDraw = false;
 }
 
-__attribute__((weak)) void uGUINpcWindow::updateEnd() {
+void uGUINpcWindow::updateEnd() {
 }
 
-__attribute__((weak)) void uGUINpcWindow::initScrollList() {
-    DDON_STUB("uGUINpcWindow::initScrollList")
-    /* stub */
+void uGUINpcWindow::initScrollList() {
+        mScrollList.clearInfo();
+    cGUIInstance* pInstScrollBar = mpInstScrBar;
+    cGUIInstance* pInstNullScroll = mpInstScroll;
+    cGUIObject* pObjWheelArea = getObjectFromId(27, 3);
+    mScrollList.mpOwner = this;
+    mScrollList.mpSetupFunc = static_cast<cScrollList::SetupFunc>(&uGUINpcWindow::updateScrollListDisp);
+    mScrollList.mpHideFunc = static_cast<cScrollList::HideFunc>(&uGUINpcWindow::updateScrollListHide);
+    mScrollList.cScrollCtrl::setup(this, pInstScrollBar, pInstNullScroll, pObjWheelArea);
+    if (pInstScrollBar != nullptr) {
+        pInstScrollBar->setVisible(false);
+    }
+    for (u32 idx = 0; idx < 12; idx++) {
+        uGUIBase::cScrollListItemBase& item = mScrollDispList[idx];
+        item.mpInstBase = mpInstAnimChoice[idx];
+        item.setFocusInstance(mpInstAnimChoice[idx], 1, 4, 5, 7);
+        item.mpInstMouseCollision = mpInstAnimChoice[idx];
+        item.mpObjMouseCollision = mpObjPolyChoiceInfoMO[idx];
+        mScrollList.addItem(&item);
+    }
+    mScrollList.setAutoDispPointer(true);
+    f32 fCursorW = getVariableInitParamS32FromId(4);
+    f32 fCursorH = getVariableInitParamS32FromId(5);
+    const MtFloat2 Rect(fCursorW, fCursorH);
+    mScrollList.setupCursor(getInstance(31, false), Rect, 0.0f);
 }
 
 __attribute__((weak)) void uGUINpcWindow::updateScrollList() {
@@ -325,7 +477,7 @@ __attribute__((weak)) void uGUINpcWindow::updateQuestGuide() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUINpcWindow::updateScrollListDisp(uGUIBase::cScrollListItemBase* pDispItem, uGUIBase::cScrollListInfoBase* pListItem, u32 Index) {
+void uGUINpcWindow::updateScrollListDisp(uGUIBase::cScrollListItemBase* pDispItem, uGUIBase::cScrollListInfoBase* pListItem, u32 Index) {
     if (pDispItem == nullptr || pListItem == nullptr) {
         return;
     }
@@ -335,12 +487,12 @@ __attribute__((weak)) void uGUINpcWindow::updateScrollListDisp(uGUIBase::cScroll
         return;
     }
     
-    cPageInfo* pPage = mArrayPageInfo[mCurrentPage];
+    cPageInfo* pPage = static_cast<const MtTypedArray<cPageInfo>&>(mArrayPageInfo)[mCurrentPage];
     if (pPage == nullptr) {
         return;
     }
     
-    cChoiceInfo* pChoiceInfo = pPage->mArrayChoiceInfo[Index];
+    cChoiceInfo* pChoiceInfo = static_cast<const MtTypedArray<cChoiceInfo>&>(pPage->mArrayChoiceInfo)[Index];
     if (pChoiceInfo == nullptr) {
         return;
     }
@@ -367,7 +519,7 @@ __attribute__((weak)) void uGUINpcWindow::updateScrollListDisp(uGUIBase::cScroll
     }
 }
 
-__attribute__((weak)) void uGUINpcWindow::updateScrollListHide(uGUIBase::cScrollListItemBase* pDispItem) {
+void uGUINpcWindow::updateScrollListHide(uGUIBase::cScrollListItemBase* pDispItem) {
 }
 
 inline uGUINpcWindow::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

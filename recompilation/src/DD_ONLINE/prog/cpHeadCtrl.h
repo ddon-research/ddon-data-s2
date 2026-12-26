@@ -134,6 +134,31 @@ inline void cpHeadCtrl::setPitchSpeedRate(f32 rate) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline f32 cpHeadCtrl::getAngleY() {
+    return mAngleY;
+}
+
+inline f32 cpHeadCtrl::getPitch() {
+    return mPitch;
+}
+
+inline MtVector3 cpHeadCtrl::getTargetPos() {
+    return mTargetPos;
+}
+
+inline bool cpHeadCtrl::isSleep() {
+    return mIsSleep;
+}
+
+inline void cpHeadCtrl::offFlag(u32 flag) {
+    mFlag &= ~flag;
+}
+
+inline void cpHeadCtrl::onFlag(u32 flag) {
+    mFlag |= flag;
+    mActive = true;
+}
+
 inline MtAllocator* cpHeadCtrl::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpHeadCtrl::DTI);
 }

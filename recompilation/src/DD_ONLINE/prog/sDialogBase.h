@@ -19,6 +19,7 @@ class MtUI;
 class cNetGameServer;
 class cNetLoginServer;
 namespace nDialog { struct stInfo; }
+class uCharacterEdit;
 
 // Declarations
 class sDialogBase;
@@ -36,6 +37,7 @@ class sDialogBase : public cSystem
 {
     friend class cNetGameServer;
     friend class cNetLoginServer;
+    friend class uCharacterEdit;
 public:
     class MyDTI;
     struct stDialogTbl;
@@ -166,6 +168,57 @@ inline sDialogBase* sDialogBase::getInstance() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline void sDialogBase::clearStInfo(nDialog::stInfo& info) {
+    info.handle = 0xffffffff;
+    info.type = nDialog::DLOG_TYPE_DISPONLY;
+    info.state = nDialog::STATE_NONE;
+    info.timer = 0.0f;
+    info.msgNo = nDialog::MSG_NO_FREE;
+    info.attr = nDialog::DLOG_ATTR_NONE;
+    info.prio = nDialog::DLOG_PRIO_NORMAL;
+    info.netError.mNo = 0;
+    info.netError.mCause = 0;
+    info.netError.mNative = 0;
+    info.result = nDialog::RLT_NONE;
+    info.function = nDialog::FUNC_NONE;
+    info.str[0] = '\0';
+    deleteOrder(info.id);
+}
+
+inline void sDialogBase::deleteOrder(s32 info_id) {
+    s32 order_id = 8;
+    for (s32 i = 0; i < 8; i++) {
+        if (mInfoOrderTbl[i] == info_id) {
+            order_id = i;
+            break;
+        }
+    }
+    if (order_id < 8) {
+        for (s32 i = order_id; i < 7; i++) {
+            mInfoOrderTbl[i] = mInfoOrderTbl[i + 1];
+        }
+        mInfoOrderTbl[7] = -1;
+    }
+}
+
+__attribute__((used)) inline void sDialogBase::reset() {
+    for (u32 i = 0; i < 8; i++) {
+        mInfo[i].id = i;
+        clearStInfo(mInfo[i]);
+        mInfoOrderTbl[i] = -1;
+    }
+    mHandleNo = 0;
+    mAutoCloseTimer = 0.0f;
+}
+
+inline void sDialogBase::setReqReturnLauncher(bool bFlg) {
+    mIsReqReturnLauncher = bFlg;
+}
+
+inline void sDialogBase::setReqReturnTitle(bool bFlg) {
+    mIsReqReturnTitle = bFlg;
+}
 
 inline MtAllocator* sDialogBase::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::sDialogBase::DTI);

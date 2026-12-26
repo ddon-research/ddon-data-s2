@@ -3,6 +3,7 @@
 #include <_pthread.h>
 #include <stdlib.h>
 #include <string.h>
+#include <system_error>
 #include "sScenario.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -23,6 +24,9 @@
 #include "../../XFramework/cSystem.h"
 #include "cTalkMsgData.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rScenario.h"
 #include "../../XFramework/sArea.h"
 #include "sFlag.h"
@@ -61,12 +65,7 @@ cScenario* SCE_AH_LIST::getScenario(u32 no) {
     }
 }
 
-inline SCE_AH_LIST::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-SCE_AH_LIST::MyDTI SCE_AH_LIST::DTI("SCE_AH_LIST", &::MtObject::DTI, 48ul, 0u, 0u);
-
 MtObject* SCE_AH_LIST::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) SCE_AH_LIST;
 }
 
@@ -78,13 +77,23 @@ void* sScenario::operator new(size_t sz, u32 align) {
     return sScenario::getAllocator()->memAlloc(sz, align, sScenario::DTI.getID());
 }
 
+sScenario::sScenario() {
+    sScenario::mpInstance = this;
+    for (u32 i = 0; i < 9; i++) {
+        mArray[i].clear(true);
+    }
+    mpGUISystemMsg = nullptr;
+    for (u32 i = 0; i < 4; i++) {
+        mAccessList[i] = nullptr;
+    }
+}
+
 sScenario::~sScenario() {
     final();
     sScenario::mpInstance = nullptr;
 }
 
 void sScenario::init() {
-    // Approximate from the ELF
     for (u32 i = 0;;) {
         if (mArray[i].mpArray != nullptr) {
             MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mArray[i].mpArray));
@@ -106,7 +115,6 @@ void sScenario::init() {
 }
 
 void sScenario::reset() {
-    // Approximate from the ELF
     final();
     for (unsigned int i0_3 = 0;;) {
         if (mArray[i0_3].mpArray != nullptr) {
@@ -133,8 +141,7 @@ __attribute__((weak)) void sScenario::move() {
     /* stub */
 }
 
-__attribute__((weak)) void sScenario::final() {
-    // Approximate from the ELF
+void sScenario::final() {
     unsigned int i0_8 = 0;
     u32 v1_0;
     unsigned int i1_7;
@@ -196,9 +203,12 @@ __attribute__((weak)) void sScenario::final() {
     }
 }
 
-__attribute__((weak)) cScenario* sScenario::create(SCENARIO_PRIO_ENUM prio) {
-    DDON_STUB("sScenario::create")
-    return nullptr;
+cScenario* sScenario::create(SCENARIO_PRIO_ENUM prio) {
+    cScenario* pSce = new (16u) cScenario(prio);
+    lock();
+    mArray[prio].add(pSce);
+    unlock();
+    return pSce;
 }
 
 __attribute__((weak)) SCE_AH_LIST* sScenario::addResource(rScenario* pr) {
@@ -221,7 +231,6 @@ SCE_AH_LIST* sScenario::getAreaHitList(SCENARIO_TASK_ENUM tasktype) {
 }
 
 void sScenario::evEventStart() {
-    // Approximate from the ELF
     unsigned int i0_11 = 0;
     unsigned int i1_9;
     for (;;) {
@@ -251,7 +260,6 @@ void sScenario::evEventStart() {
 }
 
 void sScenario::evEventFinish() {
-    // Approximate from the ELF
     unsigned int i0_11 = 0;
     unsigned int i1_9;
     for (;;) {
@@ -290,7 +298,6 @@ cScenario* sScenario::getScenario(u32 type, u32 no) {
 }
 
 void sScenario::createSystemMsg(u32 textNo) {
-    // Approximate from the ELF
     if (mpGUISystemMsg != nullptr) {
         if (mpGUISystemMsg != static_cast<sGUIExt*>(sGUI::getInstance())->mpSingletonMenu) {
             mpGUISystemMsg->kill();
@@ -343,11 +350,15 @@ void sScenario::deleteSystemMsg() {
 
 sScenario* sScenario::mpInstance;
 
+MtObject* sScenario::MyDTI::newInstance() const {
+    return new (16u) sScenario;
+}
+
 inline sScenario::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 sScenario::MyDTI sScenario::DTI("sScenario", &::cSystem::DTI, 352ul, 0u, 0u);
 
-MtObject* sScenario::MyDTI::newInstance() const {
-    return new (16u) sScenario;
-}
+inline SCE_AH_LIST::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+SCE_AH_LIST::MyDTI SCE_AH_LIST::DTI("SCE_AH_LIST", &::MtObject::DTI, 48ul, 0u, 0u);
 

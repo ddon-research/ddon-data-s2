@@ -1,9 +1,9 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cpEnemyLocalShel.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "cComponentManager.h"
 #include "cDelegate.h"
@@ -13,6 +13,9 @@
 #include "cpRootComponent.h"
 #include "cpShlShotCtrl.h"
 #include "cpStatusCheck.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rEnemyLocalShelTable.h"
 #include "uDDOModel.h"
 #ifndef DDON_STUB
@@ -28,8 +31,9 @@ void* cpEnemyLocalShel::operator new(size_t sz, u32 align) {
 }
 
 cpEnemyLocalShel::cpEnemyLocalShel() {
-    DDON_STUB("cpEnemyLocalShel::cpEnemyLocalShel")
-    /* stub */
+    mpEnemyLocalShelTableRes = nullptr;
+    mcSyncFlag.mSyncFlag = 0;
+    mcSyncFlag.mSyncFlagOld = 0;
 }
 
 cpEnemyLocalShel::~cpEnemyLocalShel() {
@@ -37,9 +41,13 @@ cpEnemyLocalShel::~cpEnemyLocalShel() {
     /* stub */
 }
 
-__attribute__((weak)) void cpEnemyLocalShel::setup() {
-    DDON_STUB("cpEnemyLocalShel::setup")
-    /* stub */
+void cpEnemyLocalShel::setup() {
+    this->cpComponent::setup();
+    cpRootComponent* pRootComponent = static_cast<cpRootComponent*>(getRootComponent());
+    if (pRootComponent == nullptr) {
+        return;
+    }
+    pRootComponent->compMoveAfter.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpEnemyLocalShel::compMoveAfter, "");
 }
 
 void cpEnemyLocalShel::updatePtr() {
@@ -67,7 +75,6 @@ void cpEnemyLocalShel::setResource(rEnemyLocalShelTable* pRes) {
 }
 
 void cpEnemyLocalShel::playResTableIdx(u32 idx) {
-    // Approximate from the ELF
     if (mpEnemyLocalShelTableRes != nullptr) {
         if (mpEnemyLocalShelTableRes->getDataNum() != 0) {
             for (unsigned int i0_3 = 0;;) {
@@ -96,8 +103,7 @@ inline cpEnemyLocalShel::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 
 cpEnemyLocalShel::MyDTI cpEnemyLocalShel::DTI("cpEnemyLocalShel", &::cpComponent::DTI, 96ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cpEnemyLocalShel::MyDTI::newInstance() const {
-    DDON_STUB("cpEnemyLocalShel::MyDTI::newInstance")
-    return nullptr;
+MtObject* cpEnemyLocalShel::MyDTI::newInstance() const {
+    return new (16u) cpEnemyLocalShel;
 }
 

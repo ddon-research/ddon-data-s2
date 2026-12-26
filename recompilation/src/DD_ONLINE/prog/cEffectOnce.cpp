@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "cEffectOnce.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -8,6 +9,9 @@
 #include "../../MT/MtMath.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "uEffectExt.h"
 #include "uEnemy.h"
 #ifndef DDON_STUB
@@ -19,7 +23,6 @@ const MtDTI& cOnceRequestEffectType::getDTI() const {
 }
 
 cOnceRequestEffectType::~cOnceRequestEffectType() {
-    // Approximate from the ELF
     if (mORETD.mLength != 0) {
         u32 v0_0 = mORETD.mLength;
         unsigned int i0_3 = 0;
@@ -48,7 +51,6 @@ cOnceRequestEffectType::~cOnceRequestEffectType() {
 }
 
 void cOnceRequestEffectType::init() {
-    // Approximate from the ELF
     if (mORETD.mLength != 0) {
         u32 v0_0 = mORETD.mLength;
         unsigned int i0_3 = 0;
@@ -77,7 +79,6 @@ void cOnceRequestEffectType::init() {
 }
 
 void cOnceRequestEffectType::release() {
-    // Approximate from the ELF
     if (mORETD.mLength != 0) {
         u32 v0_0 = mORETD.mLength;
         unsigned int i0_3 = 0;
@@ -105,9 +106,8 @@ void cOnceRequestEffectType::release() {
     mORETD.mLength = 0;
 }
 
-__attribute__((weak)) void cOnceRequestEffectType::release(u32 Idx) {
-    DDON_STUB("cOnceRequestEffectType::release")
-    /* stub */
+void cOnceRequestEffectType::release(u32 Idx) {
+    mORETD.erase(Idx);
 }
 
 __attribute__((weak)) void cOnceRequestEffectType::update() {
@@ -115,12 +115,7 @@ __attribute__((weak)) void cOnceRequestEffectType::update() {
     /* stub */
 }
 
-inline cOnceRequestEffectType::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cOnceRequestEffectType::MyDTI cOnceRequestEffectType::DTI("cOnceRequestEffectType", &::MtObject::DTI, 40ul, 0u, 0u);
-
 MtObject* cOnceRequestEffectType::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cOnceRequestEffectType;
 }
 
@@ -134,11 +129,7 @@ void cOnceRequestEffectTypeData::init() {
     mIsDraw = true;
 }
 
-inline cOnceRequestEffectTypeData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cOnceRequestEffectTypeData::MyDTI cOnceRequestEffectTypeData::DTI("cOnceRequestEffectTypeData", &::MtObject::DTI, 24ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cOnceRequestEffectTypeData::MyDTI::newInstance() const {
+MtObject* cOnceRequestEffectTypeData::MyDTI::newInstance() const {
     return new (MtMemoryAllocator::getAllocator(cOnceRequestEffectTypeData::DTI)->memAlloc(sizeof(cOnceRequestEffectTypeData), 16u, cOnceRequestEffectTypeData::DTI.getID())) cOnceRequestEffectTypeData;
 }
 
@@ -151,28 +142,40 @@ __attribute__((weak)) void cOnceRequestEffectTypeSuperErosionCam::update() {
     /* stub */
 }
 
-__attribute__((weak)) void cOnceRequestEffectTypeSuperErosionCam::addData(uEffectExt* pEffect, uEnemy* pEnemy) {
-    DDON_STUB("cOnceRequestEffectTypeSuperErosionCam::addData")
-    /* stub */
+void cOnceRequestEffectTypeSuperErosionCam::addData(uEffectExt* pEffect, uEnemy* pEnemy) {
+    cOnceRequestEffectTypeSuperErosionCamData* pAddData = new (16u) cOnceRequestEffectTypeSuperErosionCamData();
+    if (pAddData != nullptr) {
+        pAddData->setEffect(pEffect);
+        pAddData->setEnemy(pEnemy);
+        addData(pAddData);
+    }
 }
 
-__attribute__((weak)) void cOnceRequestEffectTypeSuperErosionCam::relData(uEffectExt* pEffect, uEnemy* pEnemy) {
-    DDON_STUB("cOnceRequestEffectTypeSuperErosionCam::relData")
-    /* stub */
+void cOnceRequestEffectTypeSuperErosionCam::relData(uEffectExt* pEffect, uEnemy* pEnemy) {
+    for (u32 DataIdx = 0; DataIdx < getDataNum(); DataIdx++) {
+        if (getData(DataIdx)->mpEffect == pEffect && getData(DataIdx)->mpEnemy == pEnemy) {
+            release(DataIdx);
+            DataIdx--;
+        }
+    }
 }
 
-__attribute__((weak)) bool cOnceRequestEffectTypeSuperErosionCam::isDraw(uEffectExt* pEffect) {
-    DDON_STUB("cOnceRequestEffectTypeSuperErosionCam::isDraw")
-    return {};
+bool cOnceRequestEffectTypeSuperErosionCam::isDraw(uEffectExt* pEffect) {
+    if (getDataNum() != 0) {
+        u32 DataIdx = 0;
+        do {
+            cOnceRequestEffectTypeSuperErosionCamData* pData = static_cast<cOnceRequestEffectTypeSuperErosionCamData*>(mORETD.mpArray[DataIdx]);
+            if (pEffect == pData->mpEffect) {
+                return pData->getIsDraw();
+            }
+            DataIdx += 1u;
+        } while (DataIdx < getDataNum());
+    }
+    return false;
 }
 
-inline cOnceRequestEffectTypeSuperErosionCam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cOnceRequestEffectTypeSuperErosionCam::MyDTI cOnceRequestEffectTypeSuperErosionCam::DTI("cOnceRequestEffectTypeSuperErosionCam", &::cOnceRequestEffectType::DTI, 40ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cOnceRequestEffectTypeSuperErosionCam::MyDTI::newInstance() const {
-    DDON_STUB("cOnceRequestEffectTypeSuperErosionCam::MyDTI::newInstance")
-    return nullptr;
+MtObject* cOnceRequestEffectTypeSuperErosionCam::MyDTI::newInstance() const {
+    return new (16u) cOnceRequestEffectTypeSuperErosionCam;
 }
 
 const MtDTI& cOnceRequestEffectTypeSuperErosionCamData::getDTI() const {
@@ -186,13 +189,25 @@ void cOnceRequestEffectTypeSuperErosionCamData::init() {
     mpEnemy = nullptr;
 }
 
+MtObject* cOnceRequestEffectTypeSuperErosionCamData::MyDTI::newInstance() const {
+    return new (MtMemoryAllocator::getAllocator(cOnceRequestEffectTypeSuperErosionCamData::DTI)->memAlloc(sizeof(cOnceRequestEffectTypeSuperErosionCamData), 16u, cOnceRequestEffectTypeSuperErosionCamData::DTI.getID())) cOnceRequestEffectTypeSuperErosionCamData;
+}
+
+inline cOnceRequestEffectTypeData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cOnceRequestEffectTypeData::MyDTI cOnceRequestEffectTypeData::DTI("cOnceRequestEffectTypeData", &::MtObject::DTI, 24ul, 0u, 0u);
+
 inline cOnceRequestEffectTypeSuperErosionCamData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cOnceRequestEffectTypeSuperErosionCamData::MyDTI cOnceRequestEffectTypeSuperErosionCamData::DTI("cOnceRequestEffectTypeSuperErosionCamData", &::cOnceRequestEffectTypeData::DTI, 32ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cOnceRequestEffectTypeSuperErosionCamData::MyDTI::newInstance() const {
-    return new (MtMemoryAllocator::getAllocator(cOnceRequestEffectTypeSuperErosionCamData::DTI)->memAlloc(sizeof(cOnceRequestEffectTypeSuperErosionCamData), 16u, cOnceRequestEffectTypeSuperErosionCamData::DTI.getID())) cOnceRequestEffectTypeSuperErosionCamData;
-}
+inline cOnceRequestEffectType::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cOnceRequestEffectType::MyDTI cOnceRequestEffectType::DTI("cOnceRequestEffectType", &::MtObject::DTI, 40ul, 0u, 0u);
+
+inline cOnceRequestEffectTypeSuperErosionCam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cOnceRequestEffectTypeSuperErosionCam::MyDTI cOnceRequestEffectTypeSuperErosionCam::DTI("cOnceRequestEffectTypeSuperErosionCam", &::cOnceRequestEffectType::DTI, 40ul, 0u, 0u);
 
 template MtTypedArray<cOnceRequestEffectTypeData>::~MtTypedArray();
 

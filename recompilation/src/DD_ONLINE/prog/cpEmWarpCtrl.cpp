@@ -5,7 +5,6 @@
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtPrimitive3D.h"
 #include "../../XFramework/cResource.h"
@@ -31,8 +30,13 @@ void* cpEmWarpCtrl::operator new(size_t sz, u32 align) {
 }
 
 cpEmWarpCtrl::cpEmWarpCtrl() {
-    DDON_STUB("cpEmWarpCtrl::cpEmWarpCtrl")
-    /* stub */
+    mpModel = nullptr;
+    mprEmWarpParam = nullptr;
+    mWarpTargetPos = MtVector3::Zero;
+    for (u32 i = 0; i < EM_ACT_WARP_POINT_MAX; i++) {
+        mCandidatePos[i] = MtVector3::Zero;
+        mCandidatePosCond[i] = POS_COND_UNKNOWN;
+    }
 }
 
 cpEmWarpCtrl::~cpEmWarpCtrl() {
@@ -104,8 +108,7 @@ inline cpEmWarpCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u
 
 cpEmWarpCtrl::MyDTI cpEmWarpCtrl::DTI("cpEmWarpCtrl", &::cpComponent::DTI, 272ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cpEmWarpCtrl::MyDTI::newInstance() const {
-    DDON_STUB("cpEmWarpCtrl::MyDTI::newInstance")
-    return nullptr;
+MtObject* cpEmWarpCtrl::MyDTI::newInstance() const {
+    return new (16u) cpEmWarpCtrl;
 }
 

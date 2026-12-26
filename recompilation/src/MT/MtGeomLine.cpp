@@ -11,6 +11,7 @@
 #include "MtMemoryAllocator.h"
 #include "MtObject.h"
 #include "MtPrimitive3D.h"
+#include "MtProperty.h"
 #include "MtPropertyList.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
@@ -46,12 +47,14 @@ void MtGeomLine::save(MtDataWriter& fout) {
     fout.writeF32(mLine.dir.pad_);
 }
 
-__attribute__((weak)) void MtGeomLine::createProperty(MtPropertyList& s) {
-    DDON_STUB("MtGeomLine::createProperty")
-    /* stub */
+void MtGeomLine::createProperty(MtPropertyList& s) {
+    this->MtGeometry::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mLine.from", &mLine.from, 8192u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mLine.dir", &mLine.dir, 8192u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mLine", &mLine, 0u, 0u);
 }
 
-__attribute__((weak)) void MtGeomLine::copy(const MtGeometry& input) {
+void MtGeomLine::copy(const MtGeometry& input) {
     mLine = static_cast<const MtGeomLine&>(input).mLine;
 }
 
@@ -104,7 +107,6 @@ bool MtGeomLine::isIntersect(const MtCylinder& cylinder) const {
 }
 
 bool MtGeomLine::getClosest(const MtVector3& pos, MtContact* pContact) const {
-    // Approximate from the ELF
     f32 t;
     f32 t1 = MtCollision::sqrDistance(mLine, pos, &t);
     if (pContact != nullptr) {
@@ -134,7 +136,6 @@ bool MtGeomLine::getClosest(const MtVector3& pos, MtContact* pContact) const {
 }
 
 bool MtGeomLine::getClosest(const MtLine& line, MtContact* pContact) const {
-    // Approximate from the ELF
     float t0 = 0.001f;
     f32 t;
     f32 t2 = MtCollision::sqrDistance(mLine, line, &t, static_cast<f32*>(nullptr), t0);
@@ -164,7 +165,7 @@ bool MtGeomLine::getClosest(const MtLine& line, MtContact* pContact) const {
     }
 }
 
-__attribute__((weak)) bool MtGeomLine::getClosest(const MtRay& ray, MtContact* pContact) const {
+bool MtGeomLine::getClosest(const MtRay& ray, MtContact* pContact) const {
     f32 t;
     const f32 t1 = MtCollision::sqrDistance(ray, mLine, nullptr, &t, 0.001f);
     if (pContact != nullptr) {
@@ -185,7 +186,7 @@ __attribute__((weak)) bool MtGeomLine::getClosest(const MtRay& ray, MtContact* p
     return 1.1920929e-7f > t1;
 }
 
-__attribute__((weak)) bool MtGeomLine::getClosest(const MtLineSegment& ls, MtContact* pContact) const {
+bool MtGeomLine::getClosest(const MtLineSegment& ls, MtContact* pContact) const {
     f32 t;
     const f32 t1 = MtCollision::sqrDistance(ls, mLine, nullptr, &t, 0.001f);
     if (pContact != nullptr) {
@@ -206,7 +207,7 @@ __attribute__((weak)) bool MtGeomLine::getClosest(const MtLineSegment& ls, MtCon
     return 1.1920929e-7f > t1;
 }
 
-__attribute__((weak)) bool MtGeomLine::getClosest(const MtSphere& sphere, MtContact* pContact) const {
+bool MtGeomLine::getClosest(const MtSphere& sphere, MtContact* pContact) const {
     f32 t;
     bool ret = MtCollision::closest(sphere, mLine, nullptr, &t);
     if (pContact) {
@@ -226,7 +227,7 @@ __attribute__((weak)) bool MtGeomLine::getClosest(const MtSphere& sphere, MtCont
     return ret;
 }
 
-__attribute__((weak)) bool MtGeomLine::getClosest(const MtCapsule& capsule, MtContact* pContact) const {
+bool MtGeomLine::getClosest(const MtCapsule& capsule, MtContact* pContact) const {
     f32 t;
     bool ret = MtCollision::closest(capsule, mLine, static_cast<MtContact*>(nullptr), &t);
     if (pContact != nullptr) {
@@ -246,7 +247,7 @@ __attribute__((weak)) bool MtGeomLine::getClosest(const MtCapsule& capsule, MtCo
     return ret;
 }
 
-__attribute__((weak)) bool MtGeomLine::getClosest(const MtAABB& aabb, MtContact* pContact) const {
+bool MtGeomLine::getClosest(const MtAABB& aabb, MtContact* pContact) const {
     f32 t;
     bool ret = MtCollision::closest(aabb, mLine, static_cast<MtContact*>(nullptr), &t);
     if (pContact != nullptr) {
@@ -266,7 +267,7 @@ __attribute__((weak)) bool MtGeomLine::getClosest(const MtAABB& aabb, MtContact*
     return ret;
 }
 
-__attribute__((weak)) bool MtGeomLine::getClosest(const MtOBB& obb, MtContact* pContact) const {
+bool MtGeomLine::getClosest(const MtOBB& obb, MtContact* pContact) const {
     f32 t;
     bool ret = MtCollision::closest(obb, mLine, static_cast<MtContact*>(nullptr), &t);
     if (pContact != nullptr) {
@@ -293,7 +294,6 @@ __attribute__((weak)) bool MtGeomLine::getClosest(const MtOBB& obb, MtContact* p
 }
 
 bool MtGeomLine::getClosest(const MtPlane& plane, MtContact* pContact) const {
-    // Approximate from the ELF
     f32 t;
     bool t0 = MtCollision::closest(mLine, plane, &t, static_cast<MtContact*>(nullptr));
     if (pContact != nullptr) {
@@ -325,7 +325,7 @@ bool MtGeomLine::getClosest(const MtPlaneXZ& planeXZ, MtContact* pContact) const
     return false;
 }
 
-__attribute__((weak)) bool MtGeomLine::getClosest(const MtTriangle& tri, MtContact* pContact) const {
+bool MtGeomLine::getClosest(const MtTriangle& tri, MtContact* pContact) const {
     f32 t;
     bool ret = MtCollision::closest(tri, mLine, static_cast<MtContact*>(nullptr), &t);
     if (pContact != nullptr) {
@@ -383,8 +383,7 @@ inline MtGeomLine::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32
 
 MtGeomLine::MyDTI MtGeomLine::DTI("MtGeomLine", &::MtGeometry::DTI, 48ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* MtGeomLine::MyDTI::newInstance() const {
-    DDON_STUB("MtGeomLine::MyDTI::newInstance")
-    return nullptr;
+MtObject* MtGeomLine::MyDTI::newInstance() const {
+    return new (16) MtGeomLine;
 }
 

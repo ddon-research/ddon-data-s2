@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "cQuestPartyManager.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -21,7 +22,10 @@
 #include "cQuestSyncDataManager.h"
 #include "cQuestTask.h"
 #include "cSetQuestManager.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nQuest.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/rGUIMessage.h"
 #include "../../XFramework/sGUI.h"
 #include "sGUIExt.h"
@@ -57,9 +61,13 @@ void cQuestPartyManager::move() {
     mIsReqGetPartyQuestInfo = false;
 }
 
-__attribute__((weak)) void cQuestPartyManager::callbackEntryParty() {
-    DDON_STUB("cQuestPartyManager::callbackEntryParty")
-    /* stub */
+void cQuestPartyManager::callbackEntryParty() {
+    static_cast<cSetQuestManager*>(sQuestManagerExt::getInstance()->getQuestManager(static_cast<nQuest::QUEST_TYPE>(1)))->resetPartyMemberInfo();
+    if (!static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isLeader()) {
+        this->setHelperState();
+        this->requestGetLeaderQuestInfo();
+        this->mHasLeaderQuestInfo = false;
+    }
 }
 
 __attribute__((weak)) void cQuestPartyManager::callbackLeaveParty() {
@@ -68,7 +76,6 @@ __attribute__((weak)) void cQuestPartyManager::callbackLeaveParty() {
 }
 
 void cQuestPartyManager::requestGetLeaderQuestInfo() {
-    // Approximate from the ELF
     sQuestManagerExt* t0 = sQuestManagerExt::getInstance();
     cQuestManagerBase* t1 = t0->getQuestManager(nQuest::QUEST_TYPE_SET);
     unsigned long t3 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t1) + 0);
@@ -102,7 +109,6 @@ void cQuestPartyManager::requestGetLeaderQuestInfo() {
 }
 
 void cQuestPartyManager::setHelperState() {
-    // Approximate from the ELF
     unsigned int i0_10 = 0;
     unsigned int i1_3;
     for (;;) {
@@ -141,9 +147,29 @@ void cQuestPartyManager::setHelperState() {
     }
 }
 
-__attribute__((weak)) void cQuestPartyManager::cancelWaitOrderQuest() {
-    DDON_STUB("cQuestPartyManager::cancelWaitOrderQuest")
-    /* stub */
+void cQuestPartyManager::cancelWaitOrderQuest() {
+    cQuestManagerBase* pMgr = sQuestManagerExt::getInstance()->getQuestManager(static_cast<nQuest::QUEST_TYPE>(1));
+    if (pMgr == nullptr) {
+        return;
+    }
+    bool isReqCancel = false;
+    const u32 questNum = pMgr->getQuestNum();
+    for (u32 j = 0; j < questNum; j++) {
+        isReqCancel = false;
+        cQuestTask* pTask = pMgr->getQuestTask(j);
+        if (pTask != nullptr) {
+            if (pTask->isWaitOrder()) {
+                pMgr->cancelWaitOrder(pTask, isReqCancel);
+                if (!pTask->isMyOrder()) {
+                    if (isReqCancel) {
+                        pTask->requestCancel();
+                    } else {
+                        pTask->forceDelete();
+                    }
+                }
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void cQuestPartyManager::callbackGetPartyQuestProgressInfo(u32 errorCode) {
@@ -151,9 +177,34 @@ __attribute__((weak)) void cQuestPartyManager::callbackGetPartyQuestProgressInfo
     /* stub */
 }
 
-__attribute__((weak)) void cQuestPartyManager::callbackPartyQuestProgress(void* pPacket) {
-    DDON_STUB("cQuestPartyManager::callbackPartyQuestProgress")
-    /* stub */
+void cQuestPartyManager::callbackPartyQuestProgress(void* pPacket) {
+    if (pPacket == nullptr || static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isLeader()) {
+        return;
+    }
+    nUserSession::CPacket_S2C_PARTY_QUEST_PROGRESS_NOTICE* pNoticePacket = static_cast<nUserSession::CPacket_S2C_PARTY_QUEST_PROGRESS_NOTICE*>(pPacket);
+    const u32 questNum = pNoticePacket->m_PartyQuestProgressInfo.m_QuestOrderList.length();
+    for (u32 i = 0; i < questNum; i++) {
+        CQuestOrderList* pOrder = pNoticePacket->m_PartyQuestProgressInfo.m_QuestOrderList[i];
+        cQuestTask* pTask = sQuestManagerExt::getInstance()->getQuestTask(nQuest::SCHEDULE_ID(pOrder->m_unQuestScheduleId));
+        if (pTask != nullptr && pTask->isSoloQuest()) {
+            continue;
+        }
+        if (pTask == nullptr) {
+            pTask = sQuestManagerExt::getInstance()->addHelperTask(pOrder);
+            if (pTask != nullptr) {
+                pTask->setLeaderQuest(true);
+            }
+            continue;
+        }
+        if (!pTask->isHelper()) {
+            pTask->setHelperCopyMyData(true);
+        }
+        const u32 processNum = pOrder->m_QuestProcessStateList.length();
+        for (u32 i = 0; i < processNum; i++) {
+            CQuestProcessState* pProcState = pOrder->m_QuestProcessStateList[i];
+            pTask->addProcessStateForParty(pProcState);
+        }
+    }
 }
 
 __attribute__((weak)) void cQuestPartyManager::callbackPartyQuestComplete(void* pPacket) {
@@ -166,9 +217,27 @@ __attribute__((weak)) void cQuestPartyManager::callbackPartyChangeLeader(void* p
     /* stub */
 }
 
-__attribute__((weak)) u32 cQuestPartyManager::getLeaderQuestNum() const {
-    DDON_STUB("cQuestPartyManager::getLeaderQuestNum")
-    return {};
+u32 cQuestPartyManager::getLeaderQuestNum() const {
+    u32 b0_0;
+    if (mLeaderQuestArray.mLength == 0) {
+        b0_0 = 0;
+    } else {
+        b0_0 = 0;
+        u32 v0_1 = mLeaderQuestArray.mLength;
+        for (MtObject* * p0_2 = mLeaderQuestArray.mpArray;;) {
+            cLeaderScheduleInfo* pQuest = static_cast<cLeaderScheduleInfo*>(*p0_2);
+            if (pQuest != nullptr) {
+                b0_0 = b0_0 + pQuest->mHasOrdered;
+            }
+            if ((v0_1 - 1u) != 0) {
+                v0_1 += 0xFFFFFFFFu;
+                p0_2 += 1;
+            } else {
+                break;
+            }
+        }
+    }
+    return b0_0;
 }
 
 bool cQuestPartyManager::hasLeaderQuestInfo() const {
@@ -189,14 +258,23 @@ __attribute__((weak)) void cQuestPartyManager::addLeaderOrderedQuest(nQuest::QUE
     /* stub */
 }
 
-__attribute__((weak)) nQuest::QUEST_ID cQuestPartyManager::getQuestId(nQuest::SCHEDULE_ID scheduleId) {
-    DDON_STUB("cQuestPartyManager::getQuestId")
-    __builtin_unreachable();
+nQuest::QUEST_ID cQuestPartyManager::getQuestId(nQuest::SCHEDULE_ID scheduleId) {
+    nQuest::cScheduleInfo* pQuest = getLeadersQuestSchedule(scheduleId);
+    if (pQuest == nullptr) {
+        return nQuest::INVALID_QUEST_ID;
+    }
+    return pQuest->getQuestId();
 }
 
-__attribute__((weak)) nQuest::SCHEDULE_ID cQuestPartyManager::getLeaderQuestScheduleId(u32 Idx) {
-    DDON_STUB("cQuestPartyManager::getLeaderQuestScheduleId")
-    __builtin_unreachable();
+nQuest::SCHEDULE_ID cQuestPartyManager::getLeaderQuestScheduleId(u32 Idx) {
+    if (Idx < mLeaderQuestArray.mLength) {
+        if (mLeaderQuestArray.getBuffer()[static_cast<int>(Idx)] != nullptr) {
+            if (static_cast<cLeaderScheduleInfo*>(mLeaderQuestArray.getBuffer()[static_cast<int>(Idx)])->mHasOrdered) {
+                return static_cast<nQuest::cScheduleInfo*>(mLeaderQuestArray.getBuffer()[static_cast<int>(Idx)])->getScheduleId();
+            }
+        }
+    }
+    return nQuest::SCHEDULE_ID(0u);
 }
 
 cQuestPartyManager::cQuestPartyManager() {
@@ -208,7 +286,6 @@ cQuestPartyManager::cQuestPartyManager() {
 }
 
 cQuestPartyManager::~cQuestPartyManager() {
-    // Approximate from the ELF
     if (mLeaderQuestArray.mLength != 0) {
         u32 v0_0 = mLeaderQuestArray.mLength;
         unsigned int i0_3 = 0;
@@ -236,7 +313,7 @@ cQuestPartyManager::~cQuestPartyManager() {
     mLeaderQuestArray.mLength = 0;
 }
 
-__attribute__((weak)) void cQuestPartyManager::createProperty(MtPropertyList& s) {
+void cQuestPartyManager::createProperty(MtPropertyList& s) {
 }
 
 inline cQuestPartyManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

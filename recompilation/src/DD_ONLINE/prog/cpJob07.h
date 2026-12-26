@@ -14,6 +14,28 @@ class MtObject;
 class cBlowShrinkDmInfo;
 class cHitInfo;
 class cHitInfoAfter;
+class cJob07Custom01UpthrustChop;
+class cJob07Custom02ShaftImpetus;
+class cJob07Custom03MajinStab;
+class cJob07Custom03MajinStabEnd;
+class cJob07Custom05ColossalHelix;
+class cJob07Custom06MajinBreakCharge;
+class cJob07Custom06MajinBreakRelease;
+class cJob07Custom07DivineCounter00;
+class cJob07Custom07DivineCounter01;
+class cJob07Custom08AirStrike;
+class cJob07Custom10WindmillSwordFinish;
+class cJob07Custom11PurificationBringerFinish;
+class cJob07Custom11PurificationBringerLoop;
+class cJob07Custom12CaelumMitte;
+class cJob07Custom12CaelumMitteJump;
+class cJob07Custom12CaelumMitteLand;
+class cJob07Custom14;
+class cJob07Custom14Air;
+class cJob07Custom14End;
+class cJob07CustomBase;
+class cJob07Endure;
+class cJob07NormalBase;
 class uDDOModel;
 
 // Declarations
@@ -32,6 +54,28 @@ using u8 = unsigned char;
 
 class cpJob07 : public cpJobBase
 {
+    friend class cJob07Custom01UpthrustChop;
+    friend class cJob07Custom02ShaftImpetus;
+    friend class cJob07Custom03MajinStab;
+    friend class cJob07Custom03MajinStabEnd;
+    friend class cJob07Custom05ColossalHelix;
+    friend class cJob07Custom06MajinBreakCharge;
+    friend class cJob07Custom06MajinBreakRelease;
+    friend class cJob07Custom07DivineCounter00;
+    friend class cJob07Custom07DivineCounter01;
+    friend class cJob07Custom08AirStrike;
+    friend class cJob07Custom10WindmillSwordFinish;
+    friend class cJob07Custom11PurificationBringerFinish;
+    friend class cJob07Custom11PurificationBringerLoop;
+    friend class cJob07Custom12CaelumMitte;
+    friend class cJob07Custom12CaelumMitteJump;
+    friend class cJob07Custom12CaelumMitteLand;
+    friend class cJob07Custom14;
+    friend class cJob07Custom14Air;
+    friend class cJob07Custom14End;
+    friend class cJob07CustomBase;
+    friend class cJob07Endure;
+    friend class cJob07NormalBase;
 public:
     enum
     {
@@ -173,6 +217,10 @@ inline void cpJob07::initCanDivineCounter() {
     this->mIsCanDivineCounter = false;
 }
 
+inline bool cpJob07::checkCanDivineCounter() const {
+    return this->mIsCanDivineCounter;
+}
+
 inline void cpJob07::resetIsEndureSuccess() {
     this->mIsEndureSuccess = false;
 }
@@ -185,9 +233,17 @@ inline void cpJob07::setIsAttackHitDownEnemy(bool flg) {
     this->mIsAttackHitDownEnemy = false;
 }
 
+inline bool cpJob07::isAttackHitDownEnemy() {
+    return this->mIsAttackHitDownEnemy;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline bool cpJob07::IsCanAttitudeOfFury() {
+    return this->mIsCanAttitudeOfFury;
+}
 
 inline MtAllocator* cpJob07::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpJob07::DTI);

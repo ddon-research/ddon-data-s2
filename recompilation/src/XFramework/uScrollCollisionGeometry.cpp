@@ -23,6 +23,7 @@
 #include "nCollision.h"
 #include "nCollisionNode.h"
 #include "rCollision.h"
+#include "rCollisionObj.h"
 #include "rGeometry2.h"
 #include "rGeometry3.h"
 #include "sCollision.h"
@@ -32,7 +33,7 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) void uScrollCollisionGeometry::usage() {
+void uScrollCollisionGeometry::usage() {
 }
 
 const MtDTI& uScrollCollisionGeometry::getDTI() const {
@@ -43,8 +44,7 @@ void* uScrollCollisionGeometry::operator new(size_t sz, u32 align) {
     return MtMemoryAllocator::getAllocator(uScrollCollisionGeometry::DTI)->memAlloc(sz, align, uScrollCollisionGeometry::DTI.mID);
 }
 
-__attribute__((noinline)) uScrollCollisionGeometry::~uScrollCollisionGeometry() {
-    // Approximate from the ELF
+uScrollCollisionGeometry::~uScrollCollisionGeometry() {
     if (mColliderGeometryArray.mLength != 0) {
         u32 v0_0 = mColliderGeometryArray.mLength;
         unsigned int i0_3 = 0;
@@ -113,12 +113,27 @@ void uScrollCollisionGeometry::setup() {
     updateBoundingAABB();
 }
 
-__attribute__((weak)) void uScrollCollisionGeometry::draw(cDraw* pdraw) {
+void uScrollCollisionGeometry::draw(cDraw* pdraw) {
 }
 
-__attribute__((weak)) void uScrollCollisionGeometry::kill() {
-    DDON_STUB("uScrollCollisionGeometry::kill")
-    /* stub */
+void uScrollCollisionGeometry::kill() {
+    if ((mBeFlag - 1u) <= 1u) {
+        if ((((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16)) >> 8) & 32u) == 0) {
+            if (mpScrollRegisterInfo != nullptr) {
+                if (mpScrollRegisterInfo->isEnable()) {
+                    if ((sCollision::mpInstance) != nullptr) {
+                        (sCollision::mpInstance)->sCollision::unregisterScrollCollisionNode(*mpScrollRegisterInfo);
+                        mpScrollRegisterInfo = nullptr;
+                    }
+                }
+            }
+        }
+        if ((((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16)) >> 8) & 32u) == 0) {
+            if ((mBeFlag - 1u) <= 1u) {
+                *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16)) & 0xFFFFFFF8u) | 3u;
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void uScrollCollisionGeometry::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
@@ -126,17 +141,24 @@ __attribute__((weak)) void uScrollCollisionGeometry::applyWorldOffset(const MtVe
     /* stub */
 }
 
-__attribute__((weak)) MtGeomConvex* uScrollCollisionGeometry::getGeometry(u32 GeometryIndex) {
-    DDON_STUB("uScrollCollisionGeometry::getGeometry")
-    return nullptr;
+MtGeomConvex* uScrollCollisionGeometry::getGeometry(u32 GeometryIndex) {
+    if (GeometryIndex >= mColliderGeometryArray.length()) {
+        return nullptr;
+    }
+    mFlgUpdateOnce = true;
+    return mColliderGeometryArray[GeometryIndex]->mpGeomConvex;
 }
 
-__attribute__((weak)) const MtGeomConvex* uScrollCollisionGeometry::getGeometryConst(u32 GeometryIndex) const {
-    DDON_STUB("uScrollCollisionGeometry::getGeometryConst")
-    return nullptr;
+const MtGeomConvex* uScrollCollisionGeometry::getGeometryConst(u32 GeometryIndex) const {
+    if (GeometryIndex < mColliderGeometryArray.mLength) {
+        const cGeometryInfo& GeomInfo = static_cast<const cGeometryInfo&>(*mColliderGeometryArray.mpArray[GeometryIndex]);
+        return GeomInfo.mpGeomConvex;
+    } else {
+        return nullptr;
+    }
 }
 
-__attribute__((weak)) const MtAABB* uScrollCollisionGeometry::getGeometryBoundingAABBConst(u32 GeometryIndex) const {
+const MtAABB* uScrollCollisionGeometry::getGeometryBoundingAABBConst(u32 GeometryIndex) const {
     if (GeometryIndex < mColliderGeometryArray.length()) {
         const cGeometryInfo& GeomInfo = *mColliderGeometryArray[GeometryIndex];
         return reinterpret_cast<const MtAABB*>(reinterpret_cast<const char*>(&GeomInfo) + 0x20);
@@ -144,20 +166,19 @@ __attribute__((weak)) const MtAABB* uScrollCollisionGeometry::getGeometryBoundin
     return nullptr;
 }
 
-__attribute__((weak)) uScrollCollisionGeometry::cGeometryInfo& uScrollCollisionGeometry::getGeometryInfo(u32 GeometryIndex) {
-    DDON_STUB("uScrollCollisionGeometry::getGeometryInfo")
-    __builtin_unreachable();
+uScrollCollisionGeometry::cGeometryInfo& uScrollCollisionGeometry::getGeometryInfo(u32 GeometryIndex) {
+    mFlgUpdateOnce = true;
+    return *static_cast<uScrollCollisionGeometry::cGeometryInfo*>(mColliderGeometryArray[GeometryIndex]);
 }
 
-__attribute__((weak)) const uScrollCollisionGeometry::cGeometryInfo& uScrollCollisionGeometry::getGeometryInfoConst(u32 GeometryIndex) const {
-    DDON_STUB("uScrollCollisionGeometry::getGeometryInfoConst")
-    __builtin_unreachable();
+const uScrollCollisionGeometry::cGeometryInfo& uScrollCollisionGeometry::getGeometryInfoConst(u32 GeometryIndex) const {
+    return *static_cast<const uScrollCollisionGeometry::cGeometryInfo*>(mColliderGeometryArray[GeometryIndex]);
 }
 
 bool uScrollCollisionGeometry::isGeometryActive(u32 GeometryIndex) const {
-    // Approximate from the ELF
     if (GeometryIndex < mColliderGeometryArray.mLength) {
-        return (*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mColliderGeometryArray.mpArray[GeometryIndex]) + 96)) != 0;
+        const cGeometryInfo& GeomInfo = static_cast<const cGeometryInfo&>(*mColliderGeometryArray.mpArray[GeometryIndex]);
+        return GeomInfo.mFlgActive;
     } else {
         return false;
     }
@@ -172,7 +193,7 @@ __attribute__((weak)) void uScrollCollisionGeometry::setGeometryInfoNum(u32 NewG
     /* stub */
 }
 
-__attribute__((weak)) rCollision::MaterialInfo* uScrollCollisionGeometry::getGeometryMaterial(u32 GeometryIndex) {
+rCollision::MaterialInfo* uScrollCollisionGeometry::getGeometryMaterial(u32 GeometryIndex) {
     if (GeometryIndex < mColliderGeometryArray.mLength) {
         cGeometryInfo& GeomInfo = *static_cast<cGeometryInfo*>(mColliderGeometryArray.mpArray[static_cast<s32>(GeometryIndex)]);
         return &GeomInfo.getGeomConvexMaterial();
@@ -193,7 +214,6 @@ void uScrollCollisionGeometry::setEnableStopSetControl(bool FlgStopSetControl) {
 }
 
 void uScrollCollisionGeometry::setScrMoveMatrix(const MtMatrix& MoveMatrix, bool FlgStopSet) {
-    // Approximate from the ELF
     mFlgReserveMatrixSet = true;
     mFlgUpdateOnce = true;
     mReserveMatrix.m[0].x = MoveMatrix.m[0].x;
@@ -206,14 +226,16 @@ void uScrollCollisionGeometry::setScrMoveMatrix(const MtMatrix& MoveMatrix, bool
     mFlgReserveResetSet = FlgStopSet;
 }
 
-__attribute__((weak)) void uScrollCollisionGeometry::setScrMoveMatrixForUI(const MtMatrix& MoveMatrix) {
-    DDON_STUB("uScrollCollisionGeometry::setScrMoveMatrixForUI")
-    /* stub */
+void uScrollCollisionGeometry::setScrMoveMatrixForUI(const MtMatrix& MoveMatrix) {
+    if (MtCollisionUtil::isMatrixNearEQ(MoveMatrix, MtMatrix::Identity, 1.1920929e-07f)) {
+        mReserveMatrix = MoveMatrix;
+    } else {
+        setScrMoveMatrix(MoveMatrix, mFlgStopSet);
+    }
 }
 
-__attribute__((weak)) MtMatrix uScrollCollisionGeometry::getMatrixForUI() {
-    DDON_STUB("uScrollCollisionGeometry::getMatrixForUI")
-    __builtin_unreachable();
+MtMatrix uScrollCollisionGeometry::getMatrixForUI() {
+    return mScrMatrix.getMatrix();
 }
 
 void uScrollCollisionGeometry::resetScrMoveMatrix() {
@@ -244,9 +266,15 @@ bool uScrollCollisionGeometry::isScrTarget(u32 TargetType, u32 TargetGroup) {
     }
 }
 
-__attribute__((weak)) void uScrollCollisionGeometry::registOwner(MtObject* pOwner) {
-    DDON_STUB("uScrollCollisionGeometry::registOwner")
-    /* stub */
+void uScrollCollisionGeometry::registOwner(MtObject* pOwner) {
+    if (pOwner == nullptr) {
+        mFlgOwnerUCoord = false;
+        return;
+    }
+    mFlgEnableOwner = true;
+    mpOwner = pOwner;
+    mFlgOwnerUCoord = pOwner->isKindOf(uCoord::DTI);
+    mFlgOwnerUnit = mpOwner->isKindOf(cUnit::DTI);
 }
 
 void uScrollCollisionGeometry::unregistOwner() {
@@ -270,9 +298,19 @@ bool uScrollCollisionGeometry::isEnableAutoSync() {
     return mFlgAutoSync;
 }
 
-__attribute__((weak)) void uScrollCollisionGeometry::setEnableAutoSync(bool FlgEnableSet) {
-    DDON_STUB("uScrollCollisionGeometry::setEnableAutoSync")
-    /* stub */
+void uScrollCollisionGeometry::setEnableAutoSync(bool FlgEnableSet) {
+    mFlgAutoSync = FlgEnableSet;
+    if (!FlgEnableSet) {
+        return;
+    }
+    if (mpAutoSyncBeforeParentPos == nullptr) {
+        mpAutoSyncBeforeParentPos = static_cast<MtVector3*>(memAlloc(sizeof(MtVector3)));
+        *mpAutoSyncBeforeParentPos = MtVector3::Zero;
+    }
+    if (mpAutoSyncBeforeParentQt == nullptr) {
+        mpAutoSyncBeforeParentQt = static_cast<MtQuaternion*>(memAlloc(sizeof(MtQuaternion)));
+        *mpAutoSyncBeforeParentQt = MtQuaternion::Identity;
+    }
 }
 
 void uScrollCollisionGeometry::setEnableAutoSyncMove(bool FlgEnableSet) {
@@ -280,12 +318,12 @@ void uScrollCollisionGeometry::setEnableAutoSyncMove(bool FlgEnableSet) {
 }
 
 void uScrollCollisionGeometry::moveForSystem() {
-    // Approximate from the ELF
     if ((mBeFlag - 1u) <= 1u) {
         if (mFlgEnableOwner) {
-            if (mpOwner != nullptr) {
+            cUnit* pOwnerUnit = static_cast<cUnit*>(mpOwner);
+            if (pOwnerUnit != nullptr) {
                 if (mFlgOwnerUnit) {
-                    if ((((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpOwner) + 16)) & 7u) - 3u) <= 1u) {
+                    if ((pOwnerUnit->mBeFlag - 3u) <= 1u) {
                         kill();
                     } else {
                         syncOwner();
@@ -388,19 +426,66 @@ __attribute__((weak)) void uScrollCollisionGeometry::syncOwner() {
     /* stub */
 }
 
-__attribute__((weak)) void uScrollCollisionGeometry::applyWorldOffsetByAbsoluteWithGeometry2(const MtVector3& absolute_offset) {
-    DDON_STUB("uScrollCollisionGeometry::applyWorldOffsetByAbsoluteWithGeometry2")
-    /* stub */
+void uScrollCollisionGeometry::applyWorldOffsetByAbsoluteWithGeometry2(const MtVector3& absolute_offset) {
+    cResource* t0 = mpImportResource;
+    u32 t1 = mColliderGeometryArray.mLength;
+    u32 t2 = static_cast<rGeometry2*>(t0)->getGeometryNum();
+    const rGeometry2::cGeometryArray* pRGeometryArray = static_cast<rGeometry2*>(t0)->getGeometryArray();
+    if (pRGeometryArray != nullptr) {
+        if (((t2 < t1) ? t2 : t1) != 0) {
+            unsigned int i0_3 = 0;
+            for (u32 v0_12 = ~(((~t1) < (~t2)) ? (~t2) : (~t1));;) {
+                cGeometryInfo& NowGeometryInfo = static_cast<cGeometryInfo&>(*mColliderGeometryArray.mpArray[static_cast<int>(i0_3)]);
+                MtGeomConvex* t3 = NowGeometryInfo.mpGeomConvex;
+                if (t3 != nullptr) {
+                    MtGeomConvex* t4 = pRGeometryArray->getGeometryConst(i0_3);
+                    if (t4 != nullptr) {
+                        if (t3->mType == t4->mType) {
+                            t3->copy(*t4);
+                            t3->addPos(absolute_offset);
+                        }
+                    }
+                }
+                if (v0_12 != (i0_3 + 1u)) {
+                    i0_3 += 1u;
+                } else {
+                    break;
+                }
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void uScrollCollisionGeometry::applyWorldOffsetByAbsoluteWithGeometry3(const MtVector3& absolute_offset) {
-    DDON_STUB("uScrollCollisionGeometry::applyWorldOffsetByAbsoluteWithGeometry3")
-    /* stub */
+void uScrollCollisionGeometry::applyWorldOffsetByAbsoluteWithGeometry3(const MtVector3& absolute_offset) {
+    rGeometry3& src = *static_cast<rGeometry3*>(mpImportResource);
+    const u32 ResourceGroupNum = src.getGeometryGroupNum();
+    if (ResourceGroupNum <= mGeometry3UseGroupIndex) {
+        return;
+    }
+    nCollision::cGeometryJointGroup* pResourceGroup = src.getGeometryGroupFromIndex(mGeometry3UseGroupIndex);
+    if (pResourceGroup == nullptr) {
+        return;
+    }
+    const u32 MyGeometryInfoNum = mColliderGeometryArray.length();
+    const u32 ResourceGeometryInfoNum = pResourceGroup->mGeometryArray.length();
+    const u32 LoopNum = (ResourceGeometryInfoNum < MyGeometryInfoNum) ? ResourceGeometryInfoNum : MyGeometryInfoNum;
+    for (u32 i = 0; i < LoopNum; i++) {
+        cGeometryInfo& NowGeometryInfo = *mColliderGeometryArray[i];
+        MtGeomConvex* pMyConvex = NowGeometryInfo.mpGeomConvex;
+        if (pMyConvex == nullptr) {
+            continue;
+        }
+        const MtGeomConvex* pSrcConvex = pResourceGroup->getGeometryConst(i);
+        if (pSrcConvex == nullptr) {
+            continue;
+        }
+        if (pMyConvex->mType != pSrcConvex->mType) {
+            continue;
+        }
+        pMyConvex->copy(*pSrcConvex);
+        pMyConvex->addPos(absolute_offset);
+    }
 }
-
-inline uScrollCollisionGeometry::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uScrollCollisionGeometry::MyDTI uScrollCollisionGeometry::DTI("uScrollCollisionGeometry", &::uScrollCollision::DTI, 368ul, 0u, 0u);
 
 MtObject* uScrollCollisionGeometry::MyDTI::newInstance() const {
     return new (16u) uScrollCollisionGeometry;
@@ -437,9 +522,50 @@ void uScrollCollisionGeometry::cGeometryInfo::createProperty(MtPropertyList& s) 
     s << MtProperty(static_cast<MtObject*>(this), "mpOwner", reinterpret_cast<MtObject* *>(&mpOwner), 0u, 0u);
 }
 
-__attribute__((weak)) void uScrollCollisionGeometry::cGeometryInfo::setGeomConvexType(u32 GeometryType) {
-    DDON_STUB("uScrollCollisionGeometry::cGeometryInfo::setGeomConvexType")
-    /* stub */
+void uScrollCollisionGeometry::cGeometryInfo::setGeomConvexType(u32 GeometryType) {
+    const u32 OldType = mpGeomConvex->getType();
+    const bool FlgEqualType = OldType == GeometryType;
+    if (FlgEqualType) {
+        return;
+    }
+    MtSphere s;
+    mpGeomConvex->getBoundingSphere(s);
+    if (mpGeomConvex != nullptr) {
+        delete mpGeomConvex;
+        mpGeomConvex = nullptr;
+    }
+    switch (GeometryType) {
+    case MtGeometry::TYPE_AABB: {
+        const MtVector3 minpos = s.getPosFast() - s.r;
+        const MtVector3 maxpos = s.getPosFast() + s.r;
+        mpGeomConvex = new (16) MtGeomAABB(minpos, maxpos);
+        break;
+    }
+    case MtGeometry::TYPE_OBB: {
+        const MtVector3 r4(s.r);
+        MtMatrix mat;
+        mat.setTranslate(s.getPosFast());
+        MtOBB obb(r4, mat);
+        mpGeomConvex = new (16) MtGeomOBB(obb);
+        break;
+    }
+    case MtGeometry::TYPE_SPHERE:
+        mpGeomConvex = new (16) MtGeomSphere(s);
+        break;
+    case MtGeometry::TYPE_CAPSULE: {
+        const MtVector3 p0 = s.getPosFast() - MtVector3(0.0f, s.r * 0.5f, 0.0f);
+        const MtVector3 p1 = s.getPosFast() + MtVector3(0.0f, s.r * 0.5f, 0.0f);
+        mpGeomConvex = new (16) MtGeomCapsule(p0, p1, s.r);
+        break;
+    }
+    case MtGeometry::TYPE_TRIANGLE: {
+        const MtVector3 p0 = s.getPosFast() + MtVector3(s.r, 0.0f, 0.0f);
+        const MtVector3 p1 = s.getPosFast() + MtVector3(0.0f, s.r, 0.0f);
+        const MtVector3 p2 = s.getPosFast() + MtVector3(0.0f, 0.0f, s.r);
+        mpGeomConvex = new (16) MtGeomTriangle(p0, p1, p2);
+        break;
+    }
+    }
 }
 
 u32 uScrollCollisionGeometry::cGeometryInfo::getGeomConvexType() const {
@@ -474,7 +600,7 @@ const rCollision::MaterialInfo& uScrollCollisionGeometry::cGeometryInfo::getGeom
     return mGeomMaterialInfo;
 }
 
-__attribute__((weak)) void uScrollCollisionGeometry::cGeometryInfo::setGeomConvexMaterial(const rCollision::MaterialInfo& Material) {
+void uScrollCollisionGeometry::cGeometryInfo::setGeomConvexMaterial(const rCollision::MaterialInfo& Material) {
     mGeomMaterialInfo = Material;
 }
 
@@ -486,13 +612,34 @@ void uScrollCollisionGeometry::cGeometryInfo::setActive(bool FlgActive) {
     mFlgActive = FlgActive;
 }
 
+MtObject* uScrollCollisionGeometry::cGeometryInfo::MyDTI::newInstance() const {
+    return new (16u) uScrollCollisionGeometry::cGeometryInfo(nullptr, 0);
+}
+
 inline uScrollCollisionGeometry::cGeometryInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uScrollCollisionGeometry::cGeometryInfo::MyDTI uScrollCollisionGeometry::cGeometryInfo::DTI("uScrollCollisionGeometry::cGeometryInfo", &::MtObject::DTI, 112ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uScrollCollisionGeometry::cGeometryInfo::MyDTI::newInstance() const {
-    DDON_STUB("uScrollCollisionGeometry::cGeometryInfo::MyDTI::newInstance")
-    return nullptr;
+inline uScrollCollisionGeometry::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uScrollCollisionGeometry::MyDTI uScrollCollisionGeometry::DTI("uScrollCollisionGeometry", &::uScrollCollision::DTI, 368ul, 0u, 0u);
+
+inline uScrollCollisionGeometry::cGeometryInfo::cGeometryInfo(uScrollCollisionGeometry* pOwner, u32 ElementID) {
+    const MtSphere t0(MtVector3::Zero, 100.0f);
+    mpGeomConvex = new (16u) MtGeomSphere(t0);
+    mFlgActive = true;
+    mGeomMaterialInfo.attribute = sCollision::getInstance() != nullptr ? sCollision::getInstance()->getDefaultMaterial() : 0x3FFFFFFFu;
+    mGeomMaterialInfo.attr[0] = 0;
+    mGeomMaterialInfo.attr[1] = 0;
+    mGeomMaterialInfo.attr[2] = 0;
+    mGeomMaterialInfo.attr[3] = 0;
+    mElementIndex = ElementID;
+    mpOwner = pOwner;
+}
+
+inline void* uScrollCollisionGeometry::cGeometryInfo::operator new(size_t sz, u32 align) {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(DTI)->memAlloc(sz, align, DTI.getID());
 }
 
 template MtTypedArray<uScrollCollisionGeometry::cGeometryInfo>::~MtTypedArray();

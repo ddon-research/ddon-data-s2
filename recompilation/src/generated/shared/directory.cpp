@@ -9,18 +9,32 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) bool io::directory::exist(MT_CTSTR src) {
-    DDON_STUB("io::directory::exist")
-    return {};
+bool io::directory::exist(MT_CTSTR src) {
+    s32 len = strlen(src);
+    MT_STR path = new MT_CHAR[len + 1];
+    strcpy(path, src);
+    if (path[len - 1] == '/' || path[len - 1] == '\\') {
+        path[len - 1] = '\0';
+    }
+    bool ret = MtFile::isExist(path);
+    delete[] path;
+    return ret;
 }
 
-__attribute__((weak)) bool io::directory::create(MT_CTSTR src) {
+bool io::directory::create(MT_CTSTR src) {
     MtFile::createDirectoryEx(via::path::getMtFitDirectory(src).ptr());
     return MtFile::createDirectory(src);
 }
 
-__attribute__((weak)) bool io::directory::remove(MT_CTSTR src) {
-    DDON_STUB("io::directory::remove")
-    return {};
+bool io::directory::remove(MT_CTSTR src) {
+    s32 len = strlen(src);
+    MT_STR path = new MT_CHAR[len + 1];
+    strcpy(path, src);
+    if (path[len - 1] == '/' || path[len - 1] == '\\') {
+        path[len - 1] = '\0';
+    }
+    bool ret = MtFile::removeDirectoryEx(via::path::getMtFitDirectory(src));
+    delete[] path;
+    return ret;
 }
 

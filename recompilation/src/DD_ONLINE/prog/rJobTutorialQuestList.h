@@ -121,6 +121,10 @@ inline void* rJobTutorialQuestList::cQuestId::operator new(size_t sz, void* p_ad
     return p_addr;
 }
 
+inline u32 rJobTutorialQuestList::cQuestId::getQuestId() const {
+    return this->mQuestId;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDataReader.h"

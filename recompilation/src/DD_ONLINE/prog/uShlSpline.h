@@ -248,6 +248,10 @@ inline void* cShlParamSpline::cSplineShlNodeParam::operator new(size_t sz, void*
     return p_addr;
 }
 
+inline cShlParamSpline::cSplineShlNodeParam::~cSplineShlNodeParam() {
+    return;
+}
+
 inline void* uShlSpline::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -255,6 +259,14 @@ inline void* uShlSpline::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline const cShlParamSpline* uShlSpline::getShlParam() const {
+    return static_cast<const cShlParamSpline*>(getShlParamBase());
+}
+
+inline void* uShlSpline::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uShlSpline::DTI)->memAlloc(sz, align, ::uShlSpline::DTI.getID());
+}
 
 inline void* cShlParamSpline::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cShlParamSpline::DTI)->memAlloc(sz, align, ::cShlParamSpline::DTI.::MtDTI::getID());

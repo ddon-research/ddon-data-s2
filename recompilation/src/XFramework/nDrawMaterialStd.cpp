@@ -17,7 +17,7 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) void nDraw::MaterialStd::usage() {
+void nDraw::MaterialStd::usage() {
 }
 
 const MtDTI& nDraw::MaterialStd::getDTI() const {
@@ -74,9 +74,30 @@ __attribute__((weak)) bool nDraw::MaterialStd::beginDraw(cDraw* pdraw, u32 pass)
     return {};
 }
 
-__attribute__((weak)) void nDraw::MaterialStd::endDraw(cDraw* pdraw, u32 pass) {
-    DDON_STUB("nDraw::MaterialStd::endDraw")
-    /* stub */
+void nDraw::MaterialStd::endDraw(cDraw* pdraw, u32 pass) {
+    if ((pdraw->mContext.pass ^ 11u) != 0) {
+        return;
+    }
+    if ((*reinterpret_cast<const unsigned long*>(reinterpret_cast<const char*>(pdraw->mDefaultStates) + 24080)) == (*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(pdraw) + 24888))) {
+        return;
+    }
+    if ((pdraw->mES & 128u) != 0) {
+        u32 t0 = pdraw->mStateCuePt;
+        pdraw->mStateCue[t0].index = 1505;
+        pdraw->mStateCue[t0].layout = 0;
+        unsigned long t1 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(pdraw) + 24888);
+        pdraw->mStateCue[t0].state = pdraw->mContext.states[1505];
+        pdraw->mStateCuePt = pdraw->mStateCuePt + 1u;
+        *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(pdraw) + 24888) = *reinterpret_cast<const unsigned long*>(reinterpret_cast<const char*>(pdraw->mDefaultStates) + 24080);
+        pdraw->mContext.states[1505].crc = 1505;
+        pdraw->mContext.sstate.modified = 1;
+        pdraw->mContext.sstate.modifiedcrc = 1;
+    } else {
+        *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(pdraw) + 24888) = *reinterpret_cast<const unsigned long*>(reinterpret_cast<const char*>(pdraw->mDefaultStates) + 24080);
+        pdraw->mContext.states[1505].crc = 1505;
+        pdraw->mContext.sstate.modified = 1;
+        pdraw->mContext.sstate.modifiedcrc = 1;
+    }
 }
 
 nDraw::MaterialStd::~MaterialStd() {

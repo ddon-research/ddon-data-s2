@@ -266,6 +266,44 @@ inline void* nNetwork::Transport::ForwardQueue::operator new(size_t sz, void* p_
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline u32 nNetwork::Transport::FrameHeader::getDst() const {
+    return mDstKey;
+}
+
+inline u32 nNetwork::Transport::FrameHeader::getSequence() const {
+    return mSequence;
+}
+
+inline u32 nNetwork::Transport::FrameHeader::getSrc() const {
+    return mSrcKey;
+}
+
+inline bool nNetwork::Transport::FrameHeader::isAck() const {
+    return (mFlag & FLAG_ACK) != 0;
+}
+
+inline bool nNetwork::Transport::FrameHeader::isDstUnique() const {
+    // unproven
+    return (mFlag & DST_TYPE_UNIQUE) != 0;
+}
+
+inline bool nNetwork::Transport::FrameHeader::isSrcUnique() const {
+    // unproven
+    return (mFlag & SRC_TYPE_UNIQUE) != 0;
+}
+
+inline void nNetwork::Transport::FrameHeader::setDst(s32 key) {
+    mDstKey = key;
+}
+
+inline void nNetwork::Transport::FrameHeader::setSequence(u32 seq) {
+    mSequence = seq;
+}
+
+inline void nNetwork::Transport::FrameHeader::setSrc(s32 key) {
+    mSrcKey = key;
+}
+
 inline void nNetwork::Transport::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nNetwork::Transport::DTI)->memFree(p_addr);
 }

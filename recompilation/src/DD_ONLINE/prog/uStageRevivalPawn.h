@@ -13,6 +13,7 @@ class MtDTI;
 class MtObject;
 class MtPropertyList;
 class cEfcHandle;
+class cTalkStatePawnRevive;
 class uControlNpc;
 class uGUISystemMsg;
 
@@ -31,6 +32,7 @@ using u8 = unsigned char;
 
 class uStageRevivalPawn : public cUnit
 {
+    friend class cTalkStatePawnRevive;
 public:
     enum
     {

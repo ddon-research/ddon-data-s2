@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cpSoftBody.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -9,6 +10,9 @@
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
 #include "cpComponent.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/rDeformWeightMap.h"
 #include "../../XFramework/rSoundPhysicsSoftBody.h"
 #include "sBakingJointOrder.h"
@@ -154,76 +158,36 @@ void cpSoftBody::release() {
 }
 
 bool cpSoftBody::setSoftBody(uModel* pOwner, rDeformWeightMap* pDWM, u32 Mode) {
-    // Approximate from the ELF
-    unsigned long v4_0;
-    if (pOwner == nullptr) {
-        v4_0 = 0;
-    } else {
-        if (pDWM == nullptr) {
-            v4_0 = 0;
-        } else {
-            if (mpSimSoftBody != nullptr) {
-                mpSimSoftBody->kill();
-                mpSimSoftBody = nullptr;
-            }
-            if (mprDeformWeightMap != nullptr) {
-                mprDeformWeightMap->release();
-                mprDeformWeightMap = nullptr;
-            }
-            mprDeformWeightMap = pDWM;
-            mpOwnerModel = pOwner;
-            const MtDTI& t0 = pOwner->getDTI();
-            unsigned long v0_1 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(&uDDOModel::DTI) + 8);
-            const MtDTI* v0_0 = &t0;
-            uModel* v1_2;
-            for (;;) {
-                if (v0_1 == (*reinterpret_cast<const unsigned long*>(reinterpret_cast<const char*>(v0_0) + 8))) {
-                    v1_2 = pOwner;
-                    break;
-                } else {
-                    if ((*reinterpret_cast<const unsigned long*>(reinterpret_cast<const char*>(v0_0) + 32)) != 0) {
-                        v0_0 = reinterpret_cast<const MtDTI*>(*reinterpret_cast<const unsigned long*>(reinterpret_cast<const char*>(v0_0) + 32));
-                    } else {
-                        v1_2 = nullptr;
-                        break;
-                    }
-                }
-            }
-            mpOwnerDDOModel = static_cast<uDDOModel*>(v1_2);
-            if (mprDeformWeightMap != nullptr) {
-                mNCGlobalWeight = mprDeformWeightMap->mNCGlobalWeight;
-                mIsGrassWind = mprDeformWeightMap->mGrassWind;
-                mMaxIterate = mprDeformWeightMap->mMaxIterate;
-                mIsScrCollision = mprDeformWeightMap->mScrCollision;
-                mIsNCollision = mprDeformWeightMap->mNCollision;
-                mIsObjCollision = mprDeformWeightMap->mColliderCollision;
-                mWorldCoeffTrans = mprDeformWeightMap->mWorldCoeffTrans;
-                mWorldCoeffRot = mprDeformWeightMap->mWorldCoeffRot;
-                mBaseJointNo = mprDeformWeightMap->mBaseJointNo;
-                mIsSimCulling = mprDeformWeightMap->mSimCulling;
-                mprDeformWeightMap->addRef();
-            }
-            const MtDTI& t1 = pOwner->getDTI();
-            unsigned long v2_1 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(&uDDOModel::DTI) + 8);
-            const MtDTI* v2_0 = &t1;
-            unsigned long v3_0;
-            for (;;) {
-                if (v2_1 == (*reinterpret_cast<const unsigned long*>(reinterpret_cast<const char*>(v2_0) + 8))) {
-                    v3_0 = reinterpret_cast<unsigned long>(v2_0);
-                    break;
-                } else {
-                    if ((*reinterpret_cast<const unsigned long*>(reinterpret_cast<const char*>(v2_0) + 32)) != 0) {
-                        v2_0 = reinterpret_cast<const MtDTI*>(*reinterpret_cast<const unsigned long*>(reinterpret_cast<const char*>(v2_0) + 32));
-                    } else {
-                        v3_0 = *reinterpret_cast<const unsigned long*>(reinterpret_cast<const char*>(v2_0) + 32);
-                        break;
-                    }
-                }
-            }
-            v4_0 = (v3_0 & 0xFFFFFFFFFFFFFF00ul) | static_cast<unsigned long>(mprDeformWeightMap != nullptr);
-        }
+    if (pOwner == nullptr || pDWM == nullptr) {
+        return false;
     }
-    return static_cast<bool>(static_cast<unsigned char>(v4_0));
+    if (mpSimSoftBody != nullptr) {
+        mpSimSoftBody->kill();
+        mpSimSoftBody = nullptr;
+    }
+    if (mprDeformWeightMap != nullptr) {
+        mprDeformWeightMap->release();
+        mprDeformWeightMap = nullptr;
+    }
+    mprDeformWeightMap = pDWM;
+    mpOwnerModel = pOwner;
+    mpOwnerDDOModel = static_cast<uDDOModel*>(pOwner->cast(uDDOModel::DTI));
+    rDeformWeightMap* t0 = mprDeformWeightMap;
+    if (t0 != nullptr) {
+        mNCGlobalWeight = t0->mNCGlobalWeight;
+        mIsGrassWind = t0->mGrassWind;
+        mMaxIterate = t0->mMaxIterate;
+        mIsScrCollision = t0->mScrCollision;
+        mIsNCollision = t0->mNCollision;
+        mIsObjCollision = t0->mColliderCollision;
+        mWorldCoeffTrans = t0->mWorldCoeffTrans;
+        mWorldCoeffRot = t0->mWorldCoeffRot;
+        mBaseJointNo = t0->mBaseJointNo;
+        mIsSimCulling = t0->mSimCulling;
+        t0->addRef();
+    }
+    uDDOModel* pObj = static_cast<uDDOModel*>(pOwner->cast(uDDOModel::DTI));
+    return mprDeformWeightMap != nullptr;
 }
 
 bool cpSoftBody::isSoftBodyDraw() {
@@ -268,7 +232,6 @@ bool cpSoftBody::isSoftBodyDraw() {
 }
 
 void cpSoftBody::draw(cDraw* pDraw) {
-    // Approximate from the ELF
     if (mpSimSoftBody == nullptr) {
         return;
     }
@@ -296,7 +259,6 @@ rDeformWeightMap* cpSoftBody::getSoftBodyResource() {
 }
 
 void cpSoftBody::setSimSoftBody(uSimSoftBody* pUnit) {
-    // Approximate from the ELF
     if (pUnit != nullptr) {
         if (mpSimSoftBody == nullptr) {
             if (pUnit != mpSimSoftBody) {

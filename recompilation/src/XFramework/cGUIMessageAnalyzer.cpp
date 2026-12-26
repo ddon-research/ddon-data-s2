@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <ctype.h>
 #include <stdlib.h>
 #include "cGUIMessageAnalyzer.h"
 #include "../MT/MtAllocator.h"
@@ -22,14 +23,18 @@ const MtDTI& cGUIMessageAnalyzer::getDTI() const {
     return cGUIMessageAnalyzer::DTI;
 }
 
-cGUIMessageAnalyzer::cGUIMessageAnalyzer(cGUIInstMessage* pInstance, s32 pageIndex) {
-    DDON_STUB("cGUIMessageAnalyzer::cGUIMessageAnalyzer")
-    /* stub */
+cGUIMessageAnalyzer::cGUIMessageAnalyzer(cGUIInstMessage* pInstance, s32 pageIndex) : mError(0), mpInstance(pInstance), mMsgWidth(0.0f), mMsgHeight(0.0f), mMode(MODE_INSTANCE), mAttr(0), mPageIndex(pageIndex), mLineCharCount(0), mState(STATE_NORMAL), mRubyHeight(0.0f), mpMTagTemp(nullptr), mpMTagRubyRB(nullptr), mpMTagRubyRT(nullptr), mpFontStack(nullptr), mpSizeStack(nullptr), mpColorStack(nullptr), mpRGBStack(nullptr), mpSpeedStack(nullptr), mSpeakerGender(static_cast<nGUI::GENDER>(0)), mListenerGender(static_cast<nGUI::GENDER>(0)), mIsIgnoreMessage(false) {
+    if (pInstance->isKindOf(cGUIInstText::DTI)) {
+        setText(true);
+    }
+    init();
 }
 
-cGUIMessageAnalyzer::cGUIMessageAnalyzer(cGUIObjMessage* pObject, s32 pageIndex) {
-    DDON_STUB("cGUIMessageAnalyzer::cGUIMessageAnalyzer")
-    /* stub */
+cGUIMessageAnalyzer::cGUIMessageAnalyzer(cGUIObjMessage* pObject, s32 pageIndex) : mError(0), mpObject(pObject), mMsgWidth(0.0f), mMsgHeight(0.0f), mMode(MODE_OBJECT), mAttr(0), mPageIndex(pageIndex), mLineCharCount(0), mState(STATE_NORMAL), mRubyHeight(0.0f), mpMTagTemp(nullptr), mpMTagRubyRB(nullptr), mpMTagRubyRT(nullptr), mpFontStack(nullptr), mpSizeStack(nullptr), mpColorStack(nullptr), mpRGBStack(nullptr), mpSpeedStack(nullptr), mSpeakerGender(static_cast<nGUI::GENDER>(0)), mListenerGender(static_cast<nGUI::GENDER>(0)), mIsIgnoreMessage(false) {
+    if (pObject->isKindOf(cGUIObjText::DTI)) {
+        setText(true);
+    }
+    init();
 }
 
 cGUIMessageAnalyzer::~cGUIMessageAnalyzer() {
@@ -41,8 +46,16 @@ cGUIMessageAnalyzer::~cGUIMessageAnalyzer() {
     (sGUI::mpInstance)->sGUI::freeMTAGList(mpMTagTemp);
 }
 
-__attribute__((weak)) nGUI::MTAG* cGUIMessageAnalyzer::analyze(MT_CTSTR pMessage, u32 length) {
-    DDON_STUB("cGUIMessageAnalyzer::analyze")
+nGUI::MTAG* cGUIMessageAnalyzer::analyze(MT_CTSTR pMessage, u32 length) {
+    if ((mError & 16u) == 0) {
+        mIsIgnoreMessage = false;
+        analyzeMessage(pMessage, length);
+        if ((mError & 16u) == 0) {
+            calculate();
+            return mpMTagTop;
+        }
+    }
+    (sGUI::mpInstance)->sGUI::freeMTAGList(mpMTagTop);
     return nullptr;
 }
 
@@ -57,63 +70,191 @@ __attribute__((weak)) void cGUIMessageAnalyzer::analyzeMessage(MT_CTSTR pMessage
     /* stub */
 }
 
-__attribute__((weak)) void cGUIMessageAnalyzer::pushTagFont(rGUIFont* pFont) {
-    DDON_STUB("cGUIMessageAnalyzer::pushTagFont")
-    /* stub */
+void cGUIMessageAnalyzer::pushTagFont(rGUIFont* pFont) {
+    addTagFont(pFont);
+    if (mError & ERROR_MTAG_ALLOC) {
+        return;
+    }
+    nGUI::MTAG* tag = allocMTag(mpMTag->type);
+    if (tag == nullptr) {
+        return;
+    }
+    tag->font = mpMTag->font;
+    if (mpFontStack != nullptr) {
+        tag->pNext = mpFontStack;
+    }
+    mpFontStack = tag;
 }
 
-__attribute__((weak)) void cGUIMessageAnalyzer::pushTagSize(f32 w, f32 h, bool resize) {
-    DDON_STUB("cGUIMessageAnalyzer::pushTagSize")
-    /* stub */
+void cGUIMessageAnalyzer::pushTagSize(f32 w, f32 h, bool resize) {
+    addTagSize(w, h, resize);
+    if (mError & ERROR_MTAG_ALLOC) {
+        return;
+    }
+    nGUI::MTAG* tag = allocMTag(mpMTag->type);
+    if (tag == nullptr) {
+        return;
+    }
+    tag->size = mpMTag->size;
+    if (mpSizeStack != nullptr) {
+        tag->pNext = mpSizeStack;
+    }
+    mpSizeStack = tag;
 }
 
-__attribute__((weak)) void cGUIMessageAnalyzer::popTagSize() {
-    DDON_STUB("cGUIMessageAnalyzer::popTagSize")
-    /* stub */
+void cGUIMessageAnalyzer::popTagSize() {
+    if (mpSizeStack != nullptr) {
+        nGUI::MTAG* pTemp = mpSizeStack->pNext;
+        if (pTemp != nullptr) {
+            sGUI::getInstance()->freeTempMTag(mpSizeStack);
+            mpSizeStack = pTemp;
+        }
+        addTagSize(mpSizeStack->size.fw, mpSizeStack->size.fh, mpSizeStack->size.resize);
+        if (mpMTag->type == nGUI::MTAG::TYPE_SIZE) {
+            mpMTag->attr |= nGUI::MTAG::ATTR_POP_END;
+        }
+    }
 }
 
-__attribute__((weak)) void cGUIMessageAnalyzer::pushTagColor(u32 color) {
-    DDON_STUB("cGUIMessageAnalyzer::pushTagColor")
-    /* stub */
+void cGUIMessageAnalyzer::pushTagColor(u32 color) {
+    addTagColor(color);
+    if (mError & ERROR_MTAG_ALLOC) {
+        return;
+    }
+    nGUI::MTAG* tag = allocMTag(mpMTag->type);
+    if (tag == nullptr) {
+        return;
+    }
+    tag->color = mpMTag->color;
+    if (mpColorStack != nullptr) {
+        tag->pNext = mpColorStack;
+    }
+    mpColorStack = tag;
 }
 
-__attribute__((weak)) void cGUIMessageAnalyzer::popTagColor() {
-    DDON_STUB("cGUIMessageAnalyzer::popTagColor")
-    /* stub */
+void cGUIMessageAnalyzer::popTagColor() {
+    if (mpColorStack != nullptr) {
+        nGUI::MTAG* pTemp = mpColorStack->pNext;
+        sGUI::getInstance()->freeTempMTag(mpColorStack);
+        mpColorStack = pTemp;
+    }
+    if (mpColorStack != nullptr) {
+        addTagColor(mpColorStack->color.color);
+    } else {
+        addTagColor(0);
+        if (mpMTag != nullptr) {
+            mpMTag->attr |= nGUI::MTAG::ATTR_POP_END;
+        }
+    }
 }
 
-__attribute__((weak)) void cGUIMessageAnalyzer::pushTagRGB(u32 color) {
-    DDON_STUB("cGUIMessageAnalyzer::pushTagRGB")
-    /* stub */
+void cGUIMessageAnalyzer::pushTagRGB(u32 color) {
+    addTagRGB(color);
+    if (mError & ERROR_MTAG_ALLOC) {
+        return;
+    }
+    nGUI::MTAG* tag = allocMTag(mpMTag->type);
+    if (tag == nullptr) {
+        return;
+    }
+    tag->rgb = mpMTag->rgb;
+    if (mpRGBStack != nullptr) {
+        tag->pNext = mpRGBStack;
+    }
+    mpRGBStack = tag;
 }
 
-__attribute__((weak)) void cGUIMessageAnalyzer::popTagRGB() {
-    DDON_STUB("cGUIMessageAnalyzer::popTagRGB")
-    /* stub */
+void cGUIMessageAnalyzer::popTagRGB() {
+    if (mpRGBStack != nullptr) {
+        nGUI::MTAG* pTemp = mpRGBStack->pNext;
+        sGUI::getInstance()->freeTempMTag(mpRGBStack);
+        mpRGBStack = pTemp;
+    }
+    if (mpRGBStack != nullptr) {
+        addTagRGB(mpRGBStack->rgb.color);
+    } else {
+        addTagRGB(0);
+        if (mpMTag != nullptr) {
+            mpMTag->attr |= nGUI::MTAG::ATTR_POP_END;
+        }
+    }
 }
 
-__attribute__((weak)) void cGUIMessageAnalyzer::pushTagSpeed(f32 speed) {
-    DDON_STUB("cGUIMessageAnalyzer::pushTagSpeed")
-    /* stub */
+void cGUIMessageAnalyzer::pushTagSpeed(f32 speed) {
+    addTagSpeed(speed);
+    if (mError & ERROR_MTAG_ALLOC) {
+        return;
+    }
+    nGUI::MTAG* tag = allocMTag(mpMTag->type);
+    if (tag == nullptr) {
+        return;
+    }
+    tag->speed = mpMTag->speed;
+    if (mpSpeedStack != nullptr) {
+        tag->pNext = mpSpeedStack;
+    }
+    mpSpeedStack = tag;
 }
 
-__attribute__((weak)) void cGUIMessageAnalyzer::addTagIcon(u32 code) {
-    DDON_STUB("cGUIMessageAnalyzer::addTagIcon")
-    /* stub */
+void cGUIMessageAnalyzer::addTagIcon(u32 code) {
+    rGUIFont* pFont;
+    pFont = sGUI::getInstance()->getIconFont();
+    if (pFont == nullptr) {
+        mError |= ERROR_INVALIDFONT;
+        return;
+    }
+    pushTagFont(pFont);
+    if (mError & ERROR_MTAG_ALLOC) {
+        return;
+    }
+    addTagChar(code, nGUI::MTAG::TYPE_ICON);
+    if (mError & ERROR_MTAG_ALLOC) {
+        return;
+    }
+    popTagFont();
 }
 
-__attribute__((weak)) void cGUIMessageAnalyzer::addTagChar(u32 code, nGUI::MTAG::TYPE type) {
-    DDON_STUB("cGUIMessageAnalyzer::addTagChar")
-    /* stub */
+void cGUIMessageAnalyzer::addTagChar(u32 code, nGUI::MTAG::TYPE type) {
+    if (mIsIgnoreMessage) {
+        return;
+    }
+    nGUI::MTAG* pMTagFont = mpFontStack;
+    if (pMTagFont != nullptr && pMTagFont->font.pFont != nullptr) {
+        rGUIFont* pFont = pMTagFont->font.pFont;
+        const rGUIFont::CHAR* pChar = pFont->getChar(code);
+        if (pChar == nullptr || pFont->getTexture(pChar->textureIndex) == nullptr) {
+            if (sGUI::getInstance()->callbackInvalidCharacter(this, pFont, code)) {
+                return;
+            }
+            mError |= ERROR_INVALIDCHAR;
+            pChar = nullptr;
+        }
+        if (connectNewMTAG(mpMTag, type, 0) != nullptr) {
+            mpMTag->ch.pt = const_cast<rGUIFont::CHAR*>(pChar);
+            if (pChar != nullptr && !pChar->invisible) {
+                mpMTag->attr |= nGUI::MTAG::ATTR_DRAW;
+            }
+        }
+    } else {
+        mError |= ERROR_INVALIDFONT;
+    }
 }
 
-__attribute__((weak)) void cGUIMessageAnalyzer::addTagLineAlignment(nGUI::MTAG::TYPE type) {
-    DDON_STUB("cGUIMessageAnalyzer::addTagLineAlignment")
-    /* stub */
+void cGUIMessageAnalyzer::addTagLineAlignment(nGUI::MTAG::TYPE type) {
+    if (mpMTag->type == nGUI::MTAG::TYPE_LINE) {
+        connectNewMTAG(mpMTag, type, 0);
+        return;
+    }
+    nGUI::MTAG* pNewTag = mpMTagLine;
+    nGUI::MTAG* pNext = pNewTag->pNext;
+    if (connectNewMTAG(pNewTag, type, 0) != nullptr) {
+        pNewTag->pNext = pNext;
+        return;
+    }
+    sGUI::getInstance()->freeMTAGList(pNext);
 }
 
 nGUI::MTAG* cGUIMessageAnalyzer::getPage(nGUI::MTAG* pMTag, u32 pageIndex) {
-    // Approximate from the ELF
     if (pMTag != nullptr) {
         unsigned int i0_0 = 0;
         nGUI::MTAG* v0_2 = pMTag;
@@ -140,61 +281,30 @@ nGUI::MTAG* cGUIMessageAnalyzer::getPage(nGUI::MTAG* pMTag, u32 pageIndex) {
 }
 
 nGUI::MTAG* cGUIMessageAnalyzer::getCharMTAG(nGUI::MTAG* pMTag, u32 index, bool countIcon) {
-    // Approximate from the ELF
-    if (countIcon) {
-        nGUI::MTAG* v0_1 = pMTag;
-        for (unsigned int i0_2 = 0;;) {
-            if (v0_1 != nullptr) {
-                if ((v0_1->type - 4u) <= 1u) {
-                    if (index == i0_2) {
-                        return v0_1;
-                    } else {
-                        v0_1 = v0_1->pNext;
-                        i0_2 += 1u;
-                    }
-                } else {
-                    if (v0_1->type == 11) {
-                        if (pMTag != v0_1) {
-                            v0_1 = nullptr;
-                        } else {
-                            v0_1 = v0_1->pNext;
-                        }
-                    } else {
-                        v0_1 = v0_1->pNext;
-                    }
+    nGUI::MTAG* pMTagTop = pMTag;
+    u32 count = 0;
+    while (pMTag != nullptr) {
+        switch (pMTag->type) {
+            case nGUI::MTAG::TYPE_ICON:
+                if (!countIcon) {
+                    break;
                 }
-            } else {
-                break;
-            }
-        }
-    } else {
-        nGUI::MTAG* v2_0 = pMTag;
-        for (unsigned int i2_2 = 0;;) {
-            if (v2_0 != nullptr) {
-                if (v2_0->type != 11) {
-                    if (v2_0->type == 4) {
-                        if (index == i2_2) {
-                            return v2_0;
-                        } else {
-                            v2_0 = v2_0->pNext;
-                            i2_2 += 1u;
-                        }
-                    } else {
-                        v2_0 = v2_0->pNext;
-                    }
-                } else {
-                    if (pMTag != v2_0) {
-                        v2_0 = nullptr;
-                    } else {
-                        v2_0 = v2_0->pNext;
-                    }
+            case nGUI::MTAG::TYPE_CHAR:
+                if (count == index) {
+                    return pMTag;
                 }
-            } else {
+                count++;
                 break;
-            }
+            case nGUI::MTAG::TYPE_PAGE:
+                if (pMTag != pMTagTop) {
+                    pMTag = nullptr;
+                    continue;
+                }
+                break;
         }
+        pMTag = pMTag->pNext;
     }
-    return nullptr;
+    return pMTag;
 }
 
 u32 cGUIMessageAnalyzer::getLineCharCount(nGUI::MTAG* pMTag, u32 lineIndex, u32 pageIndex, bool countIcon) {
@@ -328,9 +438,19 @@ bool cGUIMessageAnalyzer::analyzeTagAdditional(u32 tag, MT_CTSTR pParam, bool en
     return false;
 }
 
-__attribute__((weak)) void cGUIMessageAnalyzer::calculate() {
-    DDON_STUB("cGUIMessageAnalyzer::calculate")
-    /* stub */
+void cGUIMessageAnalyzer::calculate() {
+    calcSize();
+    if (isAutoWrap() && (mError & ERROR_RANGEOVER_W)) {
+        executeAutoWrap();
+        if (mError & ERROR_MTAG_ALLOC) {
+            sGUI::getInstance()->freeMTAGList(mpMTagTop);
+            return;
+        }
+    }
+    if (isAutoScale() && (mError & ERROR_RANGEOVER_W)) {
+        executeAutoScaling();
+    }
+    calcPosition();
 }
 
 __attribute__((weak)) void cGUIMessageAnalyzer::executeAutoWrap(nGUI::MTAG* pMTagStart) {
@@ -338,14 +458,107 @@ __attribute__((weak)) void cGUIMessageAnalyzer::executeAutoWrap(nGUI::MTAG* pMTa
     /* stub */
 }
 
-__attribute__((weak)) void cGUIMessageAnalyzer::executeAutoScaling() {
-    DDON_STUB("cGUIMessageAnalyzer::executeAutoScaling")
-    /* stub */
+void cGUIMessageAnalyzer::executeAutoScaling() {
+    mError &= ~ERROR_RANGEOVER_W;
+    f32 noneScaleWidth = 0.0f;
+    f32 minScale = 1.0f;
+    mpMTagLine = nullptr;
+    nGUI::MTAG* pMTag = mpMTagTop;
+    nGUI::MTAG* pMTagScaleStart = pMTag;
+    while (pMTag != nullptr) {
+        switch (pMTag->type) {
+            case nGUI::MTAG::TYPE_ICON:
+            case nGUI::MTAG::TYPE_ANIM:
+            case nGUI::MTAG::TYPE_EXTEND:
+                noneScaleWidth += pMTag->width;
+                break;
+            case nGUI::MTAG::TYPE_PAGE:
+                if (mpMTagLine != nullptr && mpMTagLine->width > 0.0f && mpMTagLine->width != noneScaleWidth) {
+                    f32 scale = (mWidth - noneScaleWidth) / (mpMTagLine->width - noneScaleWidth);
+                    minScale = scale < minScale ? scale : minScale;
+                    minScale = 1.0f < minScale ? 1.0f : minScale;
+                    if (minScale < 1.0f) {
+                        executeAutoScaling(pMTagScaleStart, pMTag, minScale);
+                    }
+                }
+                noneScaleWidth = 0.0f;
+                minScale = 1.0f;
+                mpMTagLine = nullptr;
+                pMTagScaleStart = pMTag;
+                break;
+            case nGUI::MTAG::TYPE_LINE:
+                if (mpMTagLine != nullptr && mpMTagLine->width > 0.0f && mpMTagLine->width != noneScaleWidth) {
+                    f32 scale = (mWidth - noneScaleWidth) / (mpMTagLine->width - noneScaleWidth);
+                    minScale = scale < minScale ? scale : minScale;
+                    minScale = 1.0f < minScale ? 1.0f : minScale;
+                }
+                mpMTagLine = pMTag;
+                noneScaleWidth = 0.0f;
+                break;
+        }
+        pMTag = pMTag->pNext;
+    }
+    if (mpMTagLine != nullptr && mpMTagLine->width > 0.0f && mpMTagLine->width != noneScaleWidth) {
+        f32 scale = (mWidth - noneScaleWidth) / (mpMTagLine->width - noneScaleWidth);
+        minScale = scale < minScale ? scale : minScale;
+        minScale = 1.0f < minScale ? 1.0f : minScale;
+    }
+    if (minScale < 1.0f) {
+        mLetterSpace *= minScale;
+        executeAutoScaling(pMTagScaleStart, nullptr, minScale);
+    }
+    pMTag = mpMTagTop;
+    while (pMTag != nullptr) {
+        if (pMTag->type == nGUI::MTAG::TYPE_LINE) {
+            if (pMTag->width - 0.5f > mWidth) {
+                mError |= ERROR_RANGEOVER_W;
+            }
+        }
+        pMTag = pMTag->pNext;
+    }
 }
 
-__attribute__((weak)) void cGUIMessageAnalyzer::executeAutoScaling(nGUI::MTAG* pMTagStart, nGUI::MTAG* pMTagEnd, f32 scale) {
-    DDON_STUB("cGUIMessageAnalyzer::executeAutoScaling")
-    /* stub */
+void cGUIMessageAnalyzer::executeAutoScaling(nGUI::MTAG* pMTagStart, nGUI::MTAG* pMTagEnd, f32 scale) {
+    nGUI::MTAG* pMTag = pMTagStart;
+    mpMTagLine = nullptr;
+    mLineCharCount = 0;
+    while (pMTag != pMTagEnd && pMTag != nullptr) {
+        switch (pMTag->type) {
+        case nGUI::MTAG::TYPE_CHAR:
+        case nGUI::MTAG::TYPE_SPACE:
+            pMTag->width *= scale;
+            pMTag->ch.x = mpMTagLine->width - pMTag->ch.offset * scale;
+            pMTag->ch.width *= scale;
+            addRect(pMTag);
+            break;
+        case nGUI::MTAG::TYPE_ICON:
+        case nGUI::MTAG::TYPE_ANIM:
+            pMTag->ch.x = mpMTagLine->width;
+            addRect(pMTag);
+            break;
+        case nGUI::MTAG::TYPE_EXTEND:
+            pMTag->extend.x = mpMTagLine->width;
+            addRect(pMTag);
+            break;
+        case nGUI::MTAG::TYPE_LINE:
+            adjustLetterSpace();
+            mLineCharCount = 0;
+            mpMTagLine = pMTag;
+            pMTag->width = 0.0f;
+            break;
+        case nGUI::MTAG::TYPE_RUBY:
+            setRuby(pMTag);
+            break;
+        case nGUI::MTAG::TYPE_RUBY_RB:
+            setRubyRB(pMTag);
+            break;
+        case nGUI::MTAG::TYPE_RUBY_RT:
+            setRubyRT(pMTag);
+            break;
+        }
+        pMTag = pMTag->pNext;
+    }
+    adjustLetterSpace();
 }
 
 __attribute__((weak)) void cGUIMessageAnalyzer::calcSize() {
@@ -358,9 +571,24 @@ __attribute__((weak)) void cGUIMessageAnalyzer::calcPosition() {
     /* stub */
 }
 
-__attribute__((weak)) void cGUIMessageAnalyzer::init() {
-    DDON_STUB("cGUIMessageAnalyzer::init")
-    /* stub */
+void cGUIMessageAnalyzer::init() {
+    mpMTag = mpMTagTop = allocMTag(nGUI::MTAG::TYPE_PAGE);
+    mpMTagLine = connectNewMTAG(mpMTag, nGUI::MTAG::TYPE_LINE, 0);
+    pushTagFont(getFont(getFontSlot()));
+    MtSize fontSize = getFontSize();
+    pushTagSize(static_cast<f32>(fontSize.w), static_cast<f32>(fontSize.h), true);
+    if (isText()) {
+        pushTagSpeed(getSpeed());
+    }
+    mLetterSpace = static_cast<f32>(getLetterSpace());
+    MtFloat2 size = getSize();
+    mWidth = size.x;
+    mHeight = size.y;
+    if (mPageIndex != -1) {
+        setSpecifiedPage(true);
+    } else {
+        mPageIndex = 0;
+    }
 }
 
 __attribute__((weak)) void cGUIMessageAnalyzer::analyzeTag(u32 tag, MT_CTSTR pParam, bool end) {
@@ -368,24 +596,88 @@ __attribute__((weak)) void cGUIMessageAnalyzer::analyzeTag(u32 tag, MT_CTSTR pPa
     /* stub */
 }
 
-__attribute__((weak)) void cGUIMessageAnalyzer::analyzeTagFont(MT_CTSTR pParam, bool end) {
-    DDON_STUB("cGUIMessageAnalyzer::analyzeTagFont")
-    /* stub */
+void cGUIMessageAnalyzer::analyzeTagFont(MT_CTSTR pParam, bool end) {
+    if (!end) {
+        s32 v = atoi(pParam);
+        if (v >= 0) {
+            rGUIFont* pFont = getFont(v);
+            if (pFont != nullptr) {
+                pushTagFont(pFont);
+            }
+        }
+    } else {
+        popTagFont();
+    }
 }
 
-__attribute__((weak)) void cGUIMessageAnalyzer::analyzeTagColor(MT_CTSTR pParam, bool end) {
-    DDON_STUB("cGUIMessageAnalyzer::analyzeTagColor")
-    /* stub */
+void cGUIMessageAnalyzer::analyzeTagColor(MT_CTSTR pParam, bool end) {
+    if (!end) {
+        MtColor color;
+        s32 upper;
+        s32 lower;
+        upper = tolower(pParam[0]);
+        upper = upper >= 'a' ? upper - 'a' + 10 : upper - '0';
+        lower = tolower(pParam[1]);
+        lower = lower >= 'a' ? lower - 'a' + 10 : lower - '0';
+        color.r = (upper << 4) | lower;
+        upper = tolower(pParam[2]);
+        upper = upper >= 'a' ? upper - 'a' + 10 : upper - '0';
+        lower = tolower(pParam[3]);
+        lower = lower >= 'a' ? lower - 'a' + 10 : lower - '0';
+        color.g = (upper << 4) | lower;
+        upper = tolower(pParam[4]);
+        upper = upper >= 'a' ? upper - 'a' + 10 : upper - '0';
+        lower = tolower(pParam[5]);
+        lower = lower >= 'a' ? lower - 'a' + 10 : lower - '0';
+        color.b = (upper << 4) | lower;
+        upper = tolower(pParam[6]);
+        upper = upper >= 'a' ? upper - 'a' + 10 : upper - '0';
+        lower = tolower(pParam[7]);
+        lower = lower >= 'a' ? lower - 'a' + 10 : lower - '0';
+        color.a = (upper << 4) | lower;
+        pushTagColor(color.rgba);
+    } else {
+        popTagColor();
+    }
 }
 
-__attribute__((weak)) void cGUIMessageAnalyzer::analyzeTagRGB(MT_CTSTR pParam, bool end) {
-    DDON_STUB("cGUIMessageAnalyzer::analyzeTagRGB")
-    /* stub */
+void cGUIMessageAnalyzer::analyzeTagRGB(MT_CTSTR pParam, bool end) {
+    if (!end) {
+        MtColor color;
+        s32 upper;
+        s32 lower;
+        upper = tolower(pParam[0]);
+        upper = upper >= 'a' ? upper - 'a' + 10 : upper - '0';
+        lower = tolower(pParam[1]);
+        lower = lower >= 'a' ? lower - 'a' + 10 : lower - '0';
+        color.r = (upper << 4) | lower;
+        upper = tolower(pParam[2]);
+        upper = upper >= 'a' ? upper - 'a' + 10 : upper - '0';
+        lower = tolower(pParam[3]);
+        lower = lower >= 'a' ? lower - 'a' + 10 : lower - '0';
+        color.g = (upper << 4) | lower;
+        upper = tolower(pParam[4]);
+        upper = upper >= 'a' ? upper - 'a' + 10 : upper - '0';
+        lower = tolower(pParam[5]);
+        lower = lower >= 'a' ? lower - 'a' + 10 : lower - '0';
+        color.b = (upper << 4) | lower;
+        pushTagRGB(color.rgba);
+    } else {
+        popTagRGB();
+    }
 }
 
-__attribute__((weak)) void cGUIMessageAnalyzer::analyzeTagSpeed(MT_CTSTR pParam, bool end) {
-    DDON_STUB("cGUIMessageAnalyzer::analyzeTagSpeed")
-    /* stub */
+void cGUIMessageAnalyzer::analyzeTagSpeed(MT_CTSTR pParam, bool end) {
+    if (isText()) {
+        if (!end) {
+            f32 speed = static_cast<f32>(atof(pParam));
+            pushTagSpeed(speed);
+        } else {
+            popTagSpeed();
+        }
+    } else if (!isSpecifiedPage()) {
+        mError |= ERROR_USING_INVALID_TAG;
+    }
 }
 
 __attribute__((weak)) void cGUIMessageAnalyzer::analyzeTagPage(MT_CTSTR pParam) {
@@ -393,24 +685,115 @@ __attribute__((weak)) void cGUIMessageAnalyzer::analyzeTagPage(MT_CTSTR pParam) 
     /* stub */
 }
 
-__attribute__((weak)) void cGUIMessageAnalyzer::analyzeTagRuby(MT_CTSTR pParam, bool end) {
-    DDON_STUB("cGUIMessageAnalyzer::analyzeTagRuby")
-    /* stub */
+void cGUIMessageAnalyzer::analyzeTagRuby(MT_CTSTR pParam, bool end) {
+    if (!end) {
+        if (connectNewMTAG(mpMTag, nGUI::MTAG::TYPE_RUBY, 0) != nullptr) {
+            mState = STATE_RUBY;
+            if (*pParam != 0) {
+                mpMTag->ruby.fontSize = static_cast<f32>(atoi(pParam));
+            } else {
+                mpMTag->ruby.fontSize = 0.0f;
+            }
+        }
+    } else {
+        if (mState == STATE_RUBY) {
+            connectNewMTAG(mpMTag, nGUI::MTAG::TYPE_RUBY, nGUI::MTAG::ATTR_POP_END);
+            mState = STATE_NORMAL;
+        }
+    }
 }
 
-__attribute__((weak)) void cGUIMessageAnalyzer::analyzeTagRubyRB(MT_CTSTR pParam, bool end) {
-    DDON_STUB("cGUIMessageAnalyzer::analyzeTagRubyRB")
-    /* stub */
+void cGUIMessageAnalyzer::analyzeTagRubyRB(MT_CTSTR pParam, bool end) {
+    if (!end) {
+        if (mState == STATE_RUBY) {
+            connectNewMTAG(mpMTag, nGUI::MTAG::TYPE_RUBY_RB, 0);
+            mState = STATE_RUBY_RB;
+        }
+    } else {
+        if (mState == STATE_RUBY_RB) {
+            connectNewMTAG(mpMTag, nGUI::MTAG::TYPE_RUBY_RB, nGUI::MTAG::ATTR_POP_END);
+            mState = STATE_RUBY;
+        }
+    }
 }
 
-__attribute__((weak)) void cGUIMessageAnalyzer::analyzeTagRubyRT(MT_CTSTR pParam, bool end) {
-    DDON_STUB("cGUIMessageAnalyzer::analyzeTagRubyRT")
-    /* stub */
+void cGUIMessageAnalyzer::analyzeTagRubyRT(MT_CTSTR pParam, bool end) {
+    if (!end) {
+        if (mState == STATE_RUBY) {
+            connectNewMTAG(mpMTag, nGUI::MTAG::TYPE_RUBY_RT, 0);
+            mState = STATE_RUBY_RT;
+            rGUIFont* pFont = sGUI::getInstance()->getRubyFont();
+            if (pFont != nullptr) {
+                pushTagFont(pFont);
+            }
+            pushTagSize(0.0f, 0.0f, false);
+        }
+    } else {
+        if (mState == STATE_RUBY_RT) {
+            rGUIFont* pFont = sGUI::getInstance()->getRubyFont();
+            if (pFont != nullptr) {
+                popTagFont();
+            }
+            popTagSize();
+            connectNewMTAG(mpMTag, nGUI::MTAG::TYPE_RUBY_RT, nGUI::MTAG::ATTR_POP_END);
+        }
+        mState = STATE_RUBY;
+    }
 }
 
-__attribute__((weak)) void cGUIMessageAnalyzer::analyzeTagGender(MT_CTSTR pParam, nGUI::GENDER gender) {
-    DDON_STUB("cGUIMessageAnalyzer::analyzeTagGender")
-    /* stub */
+void cGUIMessageAnalyzer::analyzeTagGender(MT_CTSTR pParam, nGUI::GENDER gender) {
+    switch (gender) {
+        case nGUI::GENDER_UNSPECIFIED:
+        case nGUI::GENDER_MALE:
+        {
+            MT_CTSTR p = pParam;
+            {
+                u32 code = 0;
+                do {
+                    nGUI::popToUnicode(code, p);
+                    if (code == 0) {
+                        return;
+                    }
+                } while (code != '{');
+            }
+            {
+                u32 code = 0;
+                while (nGUI::popToUnicode(code, p), code != 0 && code != '}') {
+                    addTagChar(code, nGUI::MTAG::TYPE_CHAR);
+                }
+            }
+            break;
+        }
+        case nGUI::GENDER_FEMALE:
+        {
+            MT_CTSTR p = pParam;
+            {
+                u32 code = 0;
+                do {
+                    nGUI::popToUnicode(code, p);
+                    if (code == 0) {
+                        return;
+                    }
+                } while (code != '{');
+            }
+            {
+                u32 code = 0;
+                do {
+                    nGUI::popToUnicode(code, p);
+                    if (code == 0) {
+                        return;
+                    }
+                } while (code != '{');
+            }
+            {
+                u32 code = 0;
+                while (nGUI::popToUnicode(code, p), code != 0 && code != '}') {
+                    addTagChar(code, nGUI::MTAG::TYPE_CHAR);
+                }
+            }
+            break;
+        }
+    }
 }
 
 inline cGUIMessageAnalyzer::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -419,5 +802,145 @@ cGUIMessageAnalyzer::MyDTI cGUIMessageAnalyzer::DTI("cGUIMessageAnalyzer", &::Mt
 
 MtObject* cGUIMessageAnalyzer::MyDTI::newInstance() const {
     return new (16u) cGUIMessageAnalyzer;
+}
+
+inline void cGUIMessageAnalyzer::addRect(nGUI::MTAG* pMTag) {
+    // unproven
+    if (mState == STATE_RUBY_RT) {
+        const f32 height = sGUI::getInstance()->getRubyLineSpace() + pMTag->height;
+        mpMTagLine->line.rubyHeight = (height > mpMTagLine->line.rubyHeight) ? height : mpMTagLine->line.rubyHeight;
+        mRubyHeight = (height > mRubyHeight) ? height : mRubyHeight;
+    } else {
+        mpMTagLine->width += pMTag->width + mLetterSpace;
+        mLineCharCount++;
+    }
+}
+
+inline void cGUIMessageAnalyzer::addTagColor(u32 color) {
+    nGUI::MTAG* pTag = connectNewMTAG(mpMTag, nGUI::MTAG::TYPE_COLOR, 0);
+    if (pTag != nullptr) {
+        pTag->color.color = color;
+    }
+}
+
+inline void cGUIMessageAnalyzer::addTagFont(rGUIFont* pFont) {
+    nGUI::MTAG* pTag = connectNewMTAG(mpMTag, nGUI::MTAG::TYPE_FONT, 0);
+    if (pTag != nullptr) {
+        pTag->font.pFont = pFont;
+    }
+}
+
+inline void cGUIMessageAnalyzer::addTagRGB(u32 color) {
+    nGUI::MTAG* pTag = connectNewMTAG(mpMTag, nGUI::MTAG::TYPE_RGB, 0);
+    if (pTag != nullptr) {
+        pTag->rgb.color = color;
+    }
+}
+
+inline void cGUIMessageAnalyzer::addTagSize(f32 w, f32 h, bool resize) {
+    nGUI::MTAG* pTag = connectNewMTAG(mpMTag, nGUI::MTAG::TYPE_SIZE, 0);
+    if (pTag != nullptr) {
+        pTag->size.fw = w;
+        pTag->size.fh = h;
+        pTag->size.resize = resize;
+    }
+}
+
+inline void cGUIMessageAnalyzer::addTagSpeed(f32 speed) {
+    nGUI::MTAG* pTag = connectNewMTAG(mpMTag, nGUI::MTAG::TYPE_SPEED, 0);
+    if (pTag != nullptr) {
+        pTag->speed.speed = speed;
+    }
+}
+
+inline nGUI::MTAG* cGUIMessageAnalyzer::allocMTag(u32 type) {
+    if (mpMTagTemp == nullptr) {
+        mpMTagTemp = sGUI::getInstance()->allocTempMTagArray(16);
+        if (mpMTagTemp == nullptr) {
+            mError |= ERROR_MTAG_ALLOC;
+            return nullptr;
+        }
+    }
+    nGUI::MTAG* pTag = mpMTagTemp;
+    mpMTagTemp = pTag->pNext;
+    pTag->type = type;
+    pTag->pNext = nullptr;
+    return pTag;
+}
+
+inline nGUI::MTAG* cGUIMessageAnalyzer::connectNewMTAG(nGUI::MTAG* & pMTag, nGUI::MTAG::TYPE type, u32 attr) {
+    if (pMTag == nullptr) {
+        return nullptr;
+    }
+    pMTag->pNext = allocMTag(type);
+    pMTag = pMTag->pNext;
+    if (pMTag != nullptr) {
+        pMTag->attr |= attr;
+    }
+    return pMTag;
+}
+
+inline void cGUIMessageAnalyzer::executeAutoWrap() {
+    // unproven
+    for (nGUI::MTAG* pTag = mpMTagTop; pTag != nullptr; pTag = pTag->pNext) {
+        if (pTag->type == nGUI::MTAG::TYPE_LINE && pTag->width > mWidth) {
+            executeAutoWrap(pTag);
+            if (mError & ERROR_MTAG_ALLOC) {
+                return;
+            }
+            mError &= ~ERROR_RANGEOVER_W;
+            calcSize();
+        }
+    }
+}
+
+inline void cGUIMessageAnalyzer::popTagFont() {
+    if (mpFontStack != nullptr) {
+        nGUI::MTAG* pNext = mpFontStack->pNext;
+        if (pNext != nullptr) {
+            sGUI::getInstance()->freeTempMTag(mpFontStack);
+            mpFontStack = pNext;
+        }
+        addTagFont(mpFontStack->font.pFont);
+    }
+}
+
+inline void cGUIMessageAnalyzer::popTagSpeed() {
+    if (mpSpeedStack != nullptr) {
+        nGUI::MTAG* pNext = mpSpeedStack->pNext;
+        if (pNext != nullptr) {
+            sGUI::getInstance()->freeTempMTag(mpSpeedStack);
+            mpSpeedStack = pNext;
+        }
+        addTagSpeed(mpSpeedStack->speed.speed);
+    }
+}
+
+inline void cGUIMessageAnalyzer::setRuby(nGUI::MTAG* pMTag) {
+    if (!(pMTag->attr & nGUI::MTAG::ATTR_POP_END)) {
+        mState = STATE_RUBY;
+        mpMTagRuby = pMTag;
+    } else {
+        mState = STATE_NORMAL;
+        mpMTagRuby = mpMTagRubyRB = mpMTagRubyRT = nullptr;
+    }
+}
+
+inline void cGUIMessageAnalyzer::setRubyRB(nGUI::MTAG* pMTag) {
+    if (!(pMTag->attr & nGUI::MTAG::ATTR_POP_END)) {
+        mState = STATE_RUBY_RB;
+        mpMTagRubyRB = pMTag;
+    } else {
+        mState = STATE_RUBY;
+    }
+}
+
+inline void cGUIMessageAnalyzer::setRubyRT(nGUI::MTAG* pMTag) {
+    if (!(pMTag->attr & nGUI::MTAG::ATTR_POP_END)) {
+        mState = STATE_RUBY_RT;
+        mpMTagRubyRT = pMTag;
+    } else {
+        mState = STATE_RUBY;
+    }
 }
 

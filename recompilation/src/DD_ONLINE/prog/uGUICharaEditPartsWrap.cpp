@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUICharaEditPartsWrap.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -19,6 +20,9 @@
 #include "nCharacterEdit.h"
 #include "nDDOUtility.h"
 #include "nGUIExt.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rCharacterEdit.h"
 #include "rSndPitchLimit.h"
 #include "../../XFramework/sGUI.h"
@@ -49,13 +53,8 @@ void uGUICharaEditPartsWrap::kill() {
     this->uGUIBase::kill();
 }
 
-inline uGUICharaEditPartsWrap::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUICharaEditPartsWrap::MyDTI uGUICharaEditPartsWrap::DTI("uGUICharaEditPartsWrap", &::uGUIBase::DTI, 2256ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uGUICharaEditPartsWrap::MyDTI::newInstance() const {
-    DDON_STUB("uGUICharaEditPartsWrap::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUICharaEditPartsWrap::MyDTI::newInstance() const {
+    return new (16u) uGUICharaEditPartsWrap;
 }
 
 const MtDTI& uGUICharaEditPartsWrap::cDupliObjectBase::getDTI() const {
@@ -63,10 +62,7 @@ const MtDTI& uGUICharaEditPartsWrap::cDupliObjectBase::getDTI() const {
 }
 
 MtVector2 uGUICharaEditPartsWrap::cDupliObjectBase::getPointerPos(uGUIBase* pBase) {
-    MtVector2 result;
-    result.x = MtVector2::Zero.x;
-    result.y = MtVector2::Zero.y;
-    return result;
+    return MtVector2::Zero;
 }
 
 void uGUICharaEditPartsWrap::cDupliObjectBase::setFocus(bool b) {
@@ -81,10 +77,6 @@ s32 uGUICharaEditPartsWrap::cDupliObjectBase::getSelect() {
     return 0;
 }
 
-inline uGUICharaEditPartsWrap::cDupliObjectBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUICharaEditPartsWrap::cDupliObjectBase::MyDTI uGUICharaEditPartsWrap::cDupliObjectBase::DTI("uGUICharaEditPartsWrap::cDupliObjectBase", &::MtObject::DTI, 16ul, 0u, 0u);
-
 MtObject* uGUICharaEditPartsWrap::cDupliObjectBase::MyDTI::newInstance() const {
     return new (16u) uGUICharaEditPartsWrap::cDupliObjectBase;
 }
@@ -97,14 +89,27 @@ void* uGUICharaEditPartsWrap::cPartsBase::operator new(size_t sz, u32 align) {
     return uGUICharaEditPartsWrap::cPartsBase::getAllocator()->memAlloc(sz, align, uGUICharaEditPartsWrap::cPartsBase::DTI.getID());
 }
 
-uGUICharaEditPartsWrap::cPartsBase::cPartsBase() {
-    DDON_STUB("uGUICharaEditPartsWrap::cPartsBase::cPartsBase")
-    /* stub */
+uGUICharaEditPartsWrap::cPartsBase::cPartsBase() : mPos(MtVector2::Zero), mNowPos(MtVector2::Zero) {
+    mEditType.fill(0);
+    mpOrgNull = nullptr;
+    mFocus = false;
+    mOldFocus = false;
+    mIsClose = false;
+    mChildArray.setAutoDelete(true);
+    mVisibleSizeY = 4;
+    mAddRetIdx = 0.0f;
+    mpGuiCharacterEdit = nullptr;
+    mpCharacterEdit = nullptr;
+    mExitTyep = 0;
+    mpBottunCtrl_PrSub = nullptr;
 }
 
 uGUICharaEditPartsWrap::cPartsBase::~cPartsBase() {
-    DDON_STUB("uGUICharaEditPartsWrap::cPartsBase::~cPartsBase")
-    /* stub */
+    if (mpGuiCharacterEdit != nullptr) {
+        if (mpBottunCtrl_PrSub != nullptr) {
+            mpGuiCharacterEdit->deleteControl(mpBottunCtrl_PrSub);
+        }
+    }
 }
 
 __attribute__((weak)) void uGUICharaEditPartsWrap::cPartsBase::update() {
@@ -121,7 +126,6 @@ void uGUICharaEditPartsWrap::cPartsBase::setOrgInst(cGUIInstNull* pNull) {
 }
 
 void uGUICharaEditPartsWrap::cPartsBase::deleteInstance(uGUICharacterEdit* pUnit) {
-    // Approximate from the ELF
     if (mInst.mpUnit == nullptr) {
         return;
     }
@@ -142,10 +146,7 @@ cControl* uGUICharaEditPartsWrap::cPartsBase::getCtrl() {
 }
 
 MtVector2 uGUICharaEditPartsWrap::cPartsBase::getPointerPos(uGUIBase* pBase) {
-    MtVector2 result;
-    result.x = MtVector2::Zero.x;
-    result.y = MtVector2::Zero.y;
-    return result;
+    return MtVector2::Zero;
 }
 
 void uGUICharaEditPartsWrap::cPartsBase::setFocus(bool b) {
@@ -160,14 +161,18 @@ bool uGUICharaEditPartsWrap::cPartsBase::isOldFocus() {
     return mOldFocus;
 }
 
-__attribute__((weak)) cGUIInstance* uGUICharaEditPartsWrap::cPartsBase::getParentInstance() {
-    DDON_STUB("uGUICharaEditPartsWrap::cPartsBase::getParentInstance")
-    return nullptr;
+cGUIInstance* uGUICharaEditPartsWrap::cPartsBase::getParentInstance() {
+    return mInst.getInsDupli();
 }
 
-__attribute__((weak)) void uGUICharaEditPartsWrap::cPartsBase::setPos(const MtVector2& pos, bool instantly) {
-    DDON_STUB("uGUICharaEditPartsWrap::cPartsBase::setPos")
-    /* stub */
+void uGUICharaEditPartsWrap::cPartsBase::setPos(const MtVector2& pos, bool instantly) {
+    if (!(mPos == pos)) {
+        mPos = pos;
+        if (instantly) {
+            mMovePos.setPos(pos);
+        }
+        mMovePos.start(pos, 4.0f);
+    }
 }
 
 bool uGUICharaEditPartsWrap::cPartsBase::isCanFocus() {
@@ -179,12 +184,10 @@ f32 uGUICharaEditPartsWrap::cPartsBase::getSelectIdx(u32 idx, nCharacterEdit::PA
 }
 
 void uGUICharaEditPartsWrap::cPartsBase::setEditType(s32 idx, s32 n) {
-    // Approximate from the ELF
     mEditType.elems[(static_cast<unsigned int>(idx) <= 5) ? static_cast<unsigned int>(idx) : 0u] = n;
 }
 
 s32 uGUICharaEditPartsWrap::cPartsBase::getEditType(s32 idx) const {
-    // Approximate from the ELF
     return mEditType.elems[(static_cast<unsigned int>(idx) <= 5) ? static_cast<unsigned int>(idx) : 0u];
 }
 
@@ -192,9 +195,15 @@ u32 uGUICharaEditPartsWrap::cPartsBase::getEditTypeNum() const {
     return 6;
 }
 
-__attribute__((weak)) u32 uGUICharaEditPartsWrap::cPartsBase::getEditActiveTypeNum() const {
-    DDON_STUB("uGUICharaEditPartsWrap::cPartsBase::getEditActiveTypeNum")
-    return {};
+u32 uGUICharaEditPartsWrap::cPartsBase::getEditActiveTypeNum() const {
+    u32 count = 0;
+    const u32 typeNum = getEditTypeNum();
+    for (u32 i = 0; i < typeNum; i++) {
+        if (static_cast<s32>(getEditType(i)) != 0) {
+            count++;
+        }
+    }
+    return count;
 }
 
 void uGUICharaEditPartsWrap::cPartsBase::evClose(bool isClose) {
@@ -225,7 +234,6 @@ uGUICharaEditPartsWrap::cPartsBase* uGUICharaEditPartsWrap::cPartsBase::getChild
 }
 
 void uGUICharaEditPartsWrap::cPartsBase::callbackApplyUndoRedo(cUndoData& undoData) {
-    // Approximate from the ELF
     u32 length = mChildArray.mLength;
     if (length != 0) {
         for (unsigned int i0_3 = 0;;) {
@@ -242,7 +250,6 @@ void uGUICharaEditPartsWrap::cPartsBase::callbackApplyUndoRedo(cUndoData& undoDa
 }
 
 void uGUICharaEditPartsWrap::cPartsBase::callbackEditDefault() {
-    // Approximate from the ELF
     u32 length = mChildArray.mLength;
     if (length != 0) {
         for (unsigned int i0_3 = 0;;) {
@@ -265,8 +272,7 @@ void uGUICharaEditPartsWrap::cPartsBase::moveInputPartsAlways() {
     mpBottunCtrl_PrSub->execute();
 }
 
-__attribute__((weak)) void uGUICharaEditPartsWrap::cPartsBase::moveEventParts(u32 inputEvent) {
-    // Approximate from the ELF
+void uGUICharaEditPartsWrap::cPartsBase::moveEventParts(u32 inputEvent) {
     switch (inputEvent - 89u) {
         case 0:
         {
@@ -409,13 +415,8 @@ void uGUICharaEditPartsWrap::cPartsBase::evInputPartsClose() {
     mpGuiCharacterEdit->evCloseSubChild();
 }
 
-inline uGUICharaEditPartsWrap::cPartsBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUICharaEditPartsWrap::cPartsBase::MyDTI uGUICharaEditPartsWrap::cPartsBase::DTI("uGUICharaEditPartsWrap::cPartsBase", &::uGUIBase::cSupportBase::DTI, 224ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uGUICharaEditPartsWrap::cPartsBase::MyDTI::newInstance() const {
-    DDON_STUB("uGUICharaEditPartsWrap::cPartsBase::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUICharaEditPartsWrap::cPartsBase::MyDTI::newInstance() const {
+    return new (16u) uGUICharaEditPartsWrap::cPartsBase;
 }
 
 const MtDTI& uGUICharaEditPartsWrap::cPartsSlider::getDTI() const {
@@ -427,8 +428,7 @@ void* uGUICharaEditPartsWrap::cPartsSlider::operator new(size_t sz, u32 align) {
 }
 
 uGUICharaEditPartsWrap::cPartsSlider::cPartsSlider() {
-    DDON_STUB("uGUICharaEditPartsWrap::cPartsSlider::cPartsSlider")
-    /* stub */
+    mSavePointerPos = 0;
 }
 
 __attribute__((noinline)) uGUICharaEditPartsWrap::cPartsSlider::~cPartsSlider() {
@@ -436,13 +436,46 @@ __attribute__((noinline)) uGUICharaEditPartsWrap::cPartsSlider::~cPartsSlider() 
     /* stub */
 }
 
-__attribute__((weak)) void uGUICharaEditPartsWrap::cPartsSlider::update() {
-    DDON_STUB("uGUICharaEditPartsWrap::cPartsSlider::update")
-    /* stub */
+void uGUICharaEditPartsWrap::cPartsSlider::update() {
+    // Approximate from the ELF
+    if (mFocus) {
+        if (mOldFocus) {
+            (&mRefSlider)->setFocus(true);
+            uGUIBase* t1 = mpUnit;
+            MtVector2 frame64((&mRefSlider)->getPointerPos());
+            u32 t2 = t1->getBasePointerPriority();
+            sGUI* t3 = sGUI::getInstance();
+            static_cast<sGUIExt*>(t3)->setPointerPosReq(t1, frame64, t2, static_cast<sGUIExt*>(t3)->getPrioGrpFromIssueIdx(t1->mPrioIssueIdx), static_cast<const MtVector2*>(nullptr));
+            if (mFocus) {
+                if (!mOldFocus) {
+                    mSavePointerPos = static_cast<u32>(mRefSlider.getSliderPos());
+                }
+            }
+            mRefSlider.setDecidePos(mRefSlider.getSliderPos());
+            this->uGUICharaEditPartsWrap::cPartsBase::update();
+        } else {
+            (&mRefSlider)->setFocus(false);
+            if (mFocus) {
+                if (!mOldFocus) {
+                    mSavePointerPos = static_cast<u32>(mRefSlider.getSliderPos());
+                }
+            }
+            mRefSlider.setDecidePos(mRefSlider.getSliderPos());
+            this->uGUICharaEditPartsWrap::cPartsBase::update();
+        }
+    } else {
+        (&mRefSlider)->setFocus(false);
+        if (mFocus) {
+            if (!mOldFocus) {
+                mSavePointerPos = static_cast<u32>(mRefSlider.getSliderPos());
+            }
+        }
+        mRefSlider.setDecidePos(mRefSlider.getSliderPos());
+        this->uGUICharaEditPartsWrap::cPartsBase::update();
+    }
 }
 
 MtVector2 uGUICharaEditPartsWrap::cPartsSlider::getPointerPos(uGUIBase* pBase) {
-    // Approximate from the ELF
     return (&mRefSlider)->getPointerPos();
 }
 
@@ -537,7 +570,6 @@ void uGUICharaEditPartsWrap::cPartsSlider::evChangeFocus(nCharacterEdit::DIR dir
 }
 
 void uGUICharaEditPartsWrap::cPartsSlider::callbackApplyUndoRedo(cUndoData& undoData) {
-    // Approximate from the ELF
     u32 v0_8 = mChildArray.mLength;
     if (v0_8 != 0) {
         for (unsigned int i0_3 = 0;;) {
@@ -558,7 +590,6 @@ void uGUICharaEditPartsWrap::cPartsSlider::callbackApplyUndoRedo(cUndoData& undo
 }
 
 void uGUICharaEditPartsWrap::cPartsSlider::callbackEditDefault() {
-    // Approximate from the ELF
     u32 v0_8 = mChildArray.mLength;
     if (v0_8 != 0) {
         for (unsigned int i0_3 = 0;;) {
@@ -578,13 +609,8 @@ void uGUICharaEditPartsWrap::cPartsSlider::callbackEditDefault() {
     }
 }
 
-inline uGUICharaEditPartsWrap::cPartsSlider::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUICharaEditPartsWrap::cPartsSlider::MyDTI uGUICharaEditPartsWrap::cPartsSlider::DTI("uGUICharaEditPartsWrap::cPartsSlider", &::uGUICharaEditPartsWrap::cPartsBase::DTI, 576ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uGUICharaEditPartsWrap::cPartsSlider::MyDTI::newInstance() const {
-    DDON_STUB("uGUICharaEditPartsWrap::cPartsSlider::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUICharaEditPartsWrap::cPartsSlider::MyDTI::newInstance() const {
+    return new (16u) uGUICharaEditPartsWrap::cPartsSlider;
 }
 
 const MtDTI& uGUICharaEditPartsWrap::cReferenceUIEditSliderExt::getDTI() const {
@@ -607,10 +633,6 @@ void uGUICharaEditPartsWrap::cReferenceUIEditSliderExt::setValRange(f32 minVal, 
     mMaxVal = maxVal;
 }
 
-inline uGUICharaEditPartsWrap::cReferenceUIEditSliderExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUICharaEditPartsWrap::cReferenceUIEditSliderExt::MyDTI uGUICharaEditPartsWrap::cReferenceUIEditSliderExt::DTI("uGUICharaEditPartsWrap::cReferenceUIEditSliderExt", &::uGUIBase::cReferenceUIEditSlider::DTI, 344ul, 0u, 0u);
-
 MtObject* uGUICharaEditPartsWrap::cReferenceUIEditSliderExt::MyDTI::newInstance() const {
     return new (16u) uGUICharaEditPartsWrap::cReferenceUIEditSliderExt;
 }
@@ -624,8 +646,10 @@ void* uGUICharaEditPartsWrap::cPartsImage::operator new(size_t sz, u32 align) {
 }
 
 uGUICharaEditPartsWrap::cPartsImage::cPartsImage() {
-    DDON_STUB("uGUICharaEditPartsWrap::cPartsImage::cPartsImage")
-    /* stub */
+    mSelect = 0;
+    mSelectOld = 0;
+    mpCtrlMat = nullptr;
+    mIsFirstFrame = true;
 }
 
 __attribute__((noinline)) uGUICharaEditPartsWrap::cPartsImage::~cPartsImage() {
@@ -642,14 +666,50 @@ cControl* uGUICharaEditPartsWrap::cPartsImage::getCtrl() {
     return mpCtrlMat;
 }
 
-__attribute__((weak)) void uGUICharaEditPartsWrap::cPartsImage::setSelect(s32 idx) {
-    DDON_STUB("uGUICharaEditPartsWrap::cPartsImage::setSelect")
-    /* stub */
+void uGUICharaEditPartsWrap::cPartsImage::setSelect(s32 idx) {
+    mSelectOld = mSelect;
+    mSelect = idx;
+    if (static_cast<int>(mArray.size()) > 0) {
+        u32 v0_0 = mArray.size();
+        s32 i = 0;
+        u32 v1_0;
+        for (;;) {
+            cObject* pObj = static_cast<cObject*>(mArray.getBuffer()[i]);
+            if (pObj == nullptr) {
+                v1_0 = v0_0;
+            } else {
+                pObj->setSelect(idx == i);
+                v1_0 = mArray.size();
+            }
+            if ((i + 1) < static_cast<int>(v1_0)) {
+                v0_0 = v1_0;
+                i = i + 1;
+            } else {
+                break;
+            }
+        }
+    }
 }
 
-__attribute__((weak)) f32 uGUICharaEditPartsWrap::cPartsImage::getSelectIdx(u32 idx, nCharacterEdit::PARTS_EVENT ev) {
-    DDON_STUB("uGUICharaEditPartsWrap::cPartsImage::getSelectIdx")
-    return {};
+f32 uGUICharaEditPartsWrap::cPartsImage::getSelectIdx(u32 idx, nCharacterEdit::PARTS_EVENT ev) {
+    switch (ev) {
+    case nCharacterEdit::PARTS_EVENT_SELECTING: {
+        const s32 localIdx = (mpCtrlMat != nullptr) ? mpCtrlMat->getCurrentPos() : 0;
+        if (localIdx < static_cast<s32>(mArray.size()) && !mArray[localIdx]->isEnableUID()) {
+            return static_cast<f32>(mArray[localIdx]->mUID);
+        }
+        return static_cast<f32>(localIdx);
+    }
+    case nCharacterEdit::PARTS_EVENT_DECIDE:
+    case nCharacterEdit::PARTS_EVENT_CANCEL:
+        if (mSelect < static_cast<s32>(mArray.size()) && !mArray[mSelect]->isEnableUID()) {
+            return static_cast<f32>(mArray[mSelect]->mUID);
+        }
+        return static_cast<f32>(mSelect);
+    default:
+        break;
+    }
+    return 0.0f;
 }
 
 __attribute__((weak)) void uGUICharaEditPartsWrap::cPartsImage::setToDecidedPoint() {
@@ -658,12 +718,12 @@ __attribute__((weak)) void uGUICharaEditPartsWrap::cPartsImage::setToDecidedPoin
 }
 
 s32 uGUICharaEditPartsWrap::cPartsImage::findDecidedIndex(s32 editParam) {
-    // Approximate from the ELF
     if (mArray.mLength != 0) {
         u32 i = 0;
         do {
-            if (mArray.getBuffer()[static_cast<int>(i)] != nullptr) {
-                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mArray.getBuffer()[static_cast<int>(i)]) + 56)) == static_cast<unsigned int>(editParam)) {
+            cObject* pObj = static_cast<cObject*>(mArray.getBuffer()[static_cast<int>(i)]);
+            if (pObj != nullptr) {
+                if (pObj->mImageIdx == editParam) {
                     return static_cast<s32>(i);
                 }
             }
@@ -722,7 +782,6 @@ void uGUICharaEditPartsWrap::cPartsImage::moveEventParts(u32 inputEvent) {
 }
 
 void uGUICharaEditPartsWrap::cPartsImage::callbackApplyUndoRedo(cUndoData& undoData) {
-    // Approximate from the ELF
     u32 v0_8 = mChildArray.mLength;
     if (v0_8 != 0) {
         for (unsigned int i0_3 = 0;;) {
@@ -740,7 +799,6 @@ void uGUICharaEditPartsWrap::cPartsImage::callbackApplyUndoRedo(cUndoData& undoD
 }
 
 void uGUICharaEditPartsWrap::cPartsImage::callbackEditDefault() {
-    // Approximate from the ELF
     u32 v0_8 = mChildArray.mLength;
     if (v0_8 != 0) {
         for (unsigned int i0_3 = 0;;) {
@@ -784,9 +842,21 @@ void uGUICharaEditPartsWrap::cPartsImage::evInputPartsOpen() {
     setToDecidedPoint();
 }
 
-__attribute__((weak)) void uGUICharaEditPartsWrap::cPartsImage::evInputPartsDecide() {
-    DDON_STUB("uGUICharaEditPartsWrap::cPartsImage::evInputPartsDecide")
-    /* stub */
+void uGUICharaEditPartsWrap::cPartsImage::evInputPartsDecide() {
+    if (mpCtrlMat == nullptr) {
+        return;
+    }
+    if (mpGuiCharacterEdit == nullptr) {
+        return;
+    }
+    u32 matPos = mpCtrlMat->getCurrentPos();
+    setSelect(matPos);
+    mpGuiCharacterEdit->evParts(this, nCharacterEdit::PARTS_EVENT_DECIDE, false);
+    if (mSelect != mSelectOld) {
+        if (mpGuiCharacterEdit != nullptr) {
+            mpGuiCharacterEdit->reqestUndoRedo(static_cast<nCharacterEdit::EDIT_TYPE>(getEditType(0)));
+        }
+    }
 }
 
 void uGUICharaEditPartsWrap::cPartsImage::evInputPartsClose() {
@@ -803,7 +873,7 @@ void uGUICharaEditPartsWrap::cPartsImage::evInputPartsClose() {
     mpGuiCharacterEdit->releaseOpenParts();
 }
 
-__attribute__((weak)) void uGUICharaEditPartsWrap::cPartsImage::evInputPartsMoveH() {
+void uGUICharaEditPartsWrap::cPartsImage::evInputPartsMoveH() {
 }
 
 void uGUICharaEditPartsWrap::cPartsImage::evInputPartsMoveV() {
@@ -811,16 +881,11 @@ void uGUICharaEditPartsWrap::cPartsImage::evInputPartsMoveV() {
     mRefScrBar.setSliderPos(mOffset.y * static_cast<float>(t0));
 }
 
-__attribute__((weak)) void uGUICharaEditPartsWrap::cPartsImage::evInputPartsMouseOver() {
+void uGUICharaEditPartsWrap::cPartsImage::evInputPartsMouseOver() {
 }
 
-inline uGUICharaEditPartsWrap::cPartsImage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUICharaEditPartsWrap::cPartsImage::MyDTI uGUICharaEditPartsWrap::cPartsImage::DTI("uGUICharaEditPartsWrap::cPartsImage", &::uGUICharaEditPartsWrap::cPartsDupliBase::DTI, 472ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uGUICharaEditPartsWrap::cPartsImage::MyDTI::newInstance() const {
-    DDON_STUB("uGUICharaEditPartsWrap::cPartsImage::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUICharaEditPartsWrap::cPartsImage::MyDTI::newInstance() const {
+    return new (16u) uGUICharaEditPartsWrap::cPartsImage;
 }
 
 const MtDTI& uGUICharaEditPartsWrap::cPartsImage::cObject::getDTI() const {
@@ -832,12 +897,15 @@ void* uGUICharaEditPartsWrap::cPartsImage::cObject::operator new(size_t sz, u32 
 }
 
 uGUICharaEditPartsWrap::cPartsImage::cObject::cObject() {
-    DDON_STUB("uGUICharaEditPartsWrap::cPartsImage::cObject::cObject")
-    /* stub */
+    mImageIdx = 0;
+    mObjectFlag = 0;
+    mpObjMouseOver = nullptr;
+    mpObjMsg = nullptr;
+    mpInstCheck = nullptr;
+    mpInstImage = nullptr;
 }
 
 void uGUICharaEditPartsWrap::cPartsImage::cObject::deleteInstance() {
-    // Approximate from the ELF
     if (mInst.mpUnit == nullptr) {
         return;
     }
@@ -850,7 +918,6 @@ void uGUICharaEditPartsWrap::cPartsImage::cObject::deleteInstance() {
 }
 
 void uGUICharaEditPartsWrap::cPartsImage::cObject::setFocus(bool b) {
-    // Approximate from the ELF
     mFocus = b;
     if ((mObjectFlag & 1u) != 0) {
         if (mpInstImage != nullptr) {
@@ -869,9 +936,12 @@ void uGUICharaEditPartsWrap::cPartsImage::cObject::setFocus(bool b) {
     }
 }
 
-__attribute__((weak)) MtVector2 uGUICharaEditPartsWrap::cPartsImage::cObject::getPointerPos(uGUIBase* pBase) {
-    DDON_STUB("uGUICharaEditPartsWrap::cPartsImage::cObject::getPointerPos")
-    __builtin_unreachable();
+MtVector2 uGUICharaEditPartsWrap::cPartsImage::cObject::getPointerPos(uGUIBase* pBase) {
+    if (mInst.mpUnit != nullptr) {
+        return uGUIBase::getInstanceScreenPos(static_cast<cGUIInstance*>(mpInstImage), MtVector3::Zero);
+    } else {
+        return MtVector2::Zero;
+    }
 }
 
 void uGUICharaEditPartsWrap::cPartsImage::cObject::setImage(s32 idx) {
@@ -889,38 +959,30 @@ void uGUICharaEditPartsWrap::cPartsImage::cObject::setSelect(bool b) {
     mpInstCheck->setVisible(b);
 }
 
-__attribute__((weak)) void uGUICharaEditPartsWrap::cPartsImage::cObject::update() {
+void uGUICharaEditPartsWrap::cPartsImage::cObject::update() {
 }
 
-inline uGUICharaEditPartsWrap::cPartsImage::cObject::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUICharaEditPartsWrap::cPartsImage::cObject::MyDTI uGUICharaEditPartsWrap::cPartsImage::cObject::DTI("uGUICharaEditPartsWrap::cPartsImage::cObject", &::uGUICharaEditPartsWrap::cDupliObjectBase::DTI, 104ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uGUICharaEditPartsWrap::cPartsImage::cObject::MyDTI::newInstance() const {
-    DDON_STUB("uGUICharaEditPartsWrap::cPartsImage::cObject::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUICharaEditPartsWrap::cPartsImage::cObject::MyDTI::newInstance() const {
+    return new (16u) uGUICharaEditPartsWrap::cPartsImage::cObject;
 }
 
 const MtDTI& uGUICharaEditPartsWrap::cPartsDupliBase::getDTI() const {
     return uGUICharaEditPartsWrap::cPartsDupliBase::DTI;
 }
 
-__attribute__((weak)) void uGUICharaEditPartsWrap::cPartsDupliBase::deleteInstance(uGUICharacterEdit* pUnit) {
-    DDON_STUB("uGUICharaEditPartsWrap::cPartsDupliBase::deleteInstance")
-    /* stub */
+void uGUICharaEditPartsWrap::cPartsDupliBase::deleteInstance(uGUICharacterEdit* pUnit) {
+    if (pUnit != nullptr) {
+        pUnit->_deleteDuplicateInstance(&mArray);
+    }
+    cPartsBase::deleteInstance(pUnit);
 }
 
 s32 uGUICharaEditPartsWrap::cPartsDupliBase::getNextY() {
     return static_cast<int>(mOffset.y * static_cast<float>(mVisibleSizeY));
 }
 
-inline uGUICharaEditPartsWrap::cPartsDupliBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUICharaEditPartsWrap::cPartsDupliBase::MyDTI uGUICharaEditPartsWrap::cPartsDupliBase::DTI("uGUICharaEditPartsWrap::cPartsDupliBase", &::uGUICharaEditPartsWrap::cPartsBase::DTI, 280ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uGUICharaEditPartsWrap::cPartsDupliBase::MyDTI::newInstance() const {
-    DDON_STUB("uGUICharaEditPartsWrap::cPartsDupliBase::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUICharaEditPartsWrap::cPartsDupliBase::MyDTI::newInstance() const {
+    return new (16u) uGUICharaEditPartsWrap::cPartsDupliBase;
 }
 
 const MtDTI& uGUICharaEditPartsWrap::cPartsColor::getDTI() const {
@@ -932,8 +994,10 @@ void* uGUICharaEditPartsWrap::cPartsColor::operator new(size_t sz, u32 align) {
 }
 
 uGUICharaEditPartsWrap::cPartsColor::cPartsColor() {
-    DDON_STUB("uGUICharaEditPartsWrap::cPartsColor::cPartsColor")
-    /* stub */
+    mSelect = 0;
+    mSelectOld = 0;
+    mpCtrlMat = nullptr;
+    mVisibleSizeY = 5;
 }
 
 __attribute__((noinline)) uGUICharaEditPartsWrap::cPartsColor::~cPartsColor() {
@@ -950,9 +1014,53 @@ cControl* uGUICharaEditPartsWrap::cPartsColor::getCtrl() {
     return mpCtrlMat;
 }
 
-__attribute__((weak)) void uGUICharaEditPartsWrap::cPartsColor::setSelect(s32 idx) {
-    DDON_STUB("uGUICharaEditPartsWrap::cPartsColor::setSelect")
-    /* stub */
+void uGUICharaEditPartsWrap::cPartsColor::setSelect(s32 idx) {
+    mSelectOld = mSelect;
+    mSelect = idx;
+    if (static_cast<int>(mArray.size()) > 0) {
+        u32 v0_0 = mArray.size();
+        int i0_3 = 0;
+        u32 v1_0;
+        for (;;) {
+            cObject* pObj = static_cast<cObject*>(mArray.getBuffer()[i0_3]);
+            if (pObj == nullptr) {
+                v1_0 = v0_0;
+            } else {
+                pObj->setSelect(idx == i0_3);
+                v1_0 = mArray.size();
+            }
+            if ((i0_3 + 1) < static_cast<int>(v1_0)) {
+                v0_0 = v1_0;
+                i0_3 = i0_3 + 1;
+            } else {
+                break;
+            }
+        }
+        if (static_cast<int>(v1_0) > 0) {
+            u32 v3_0 = v1_0;
+            int i3_3 = 0;
+            u32 v4_0;
+            for (;;) {
+                cObject* pObj = static_cast<cObject*>(mArray.getBuffer()[i3_3]);
+                if (pObj == nullptr) {
+                    v4_0 = v3_0;
+                } else {
+                    if (pObj->mpInstImage == nullptr) {
+                        v4_0 = v3_0;
+                    } else {
+                        pObj->mpInstImage->setCurrentFrame(static_cast<float>(i3_3), true);
+                        v4_0 = mArray.size();
+                    }
+                }
+                if ((i3_3 + 1) < static_cast<int>(v4_0)) {
+                    v3_0 = v4_0;
+                    i3_3 = i3_3 + 1;
+                } else {
+                    break;
+                }
+            }
+        }
+    }
 }
 
 __attribute__((weak)) f32 uGUICharaEditPartsWrap::cPartsColor::getSelectIdx(u32 idx, nCharacterEdit::PARTS_EVENT ev) {
@@ -1018,7 +1126,6 @@ void uGUICharaEditPartsWrap::cPartsColor::moveEventParts(u32 inputEvent) {
 }
 
 void uGUICharaEditPartsWrap::cPartsColor::callbackApplyUndoRedo(cUndoData& undoData) {
-    // Approximate from the ELF
     u32 v0_8 = mChildArray.mLength;
     if (v0_8 != 0) {
         for (unsigned int i0_3 = 0;;) {
@@ -1036,7 +1143,6 @@ void uGUICharaEditPartsWrap::cPartsColor::callbackApplyUndoRedo(cUndoData& undoD
 }
 
 void uGUICharaEditPartsWrap::cPartsColor::callbackEditDefault() {
-    // Approximate from the ELF
     u32 v0_8 = mChildArray.mLength;
     if (v0_8 != 0) {
         for (unsigned int i0_3 = 0;;) {
@@ -1080,9 +1186,21 @@ void uGUICharaEditPartsWrap::cPartsColor::evInputPartsOpen() {
     setToDecidedPoint();
 }
 
-__attribute__((weak)) void uGUICharaEditPartsWrap::cPartsColor::evInputPartsDecide() {
-    DDON_STUB("uGUICharaEditPartsWrap::cPartsColor::evInputPartsDecide")
-    /* stub */
+void uGUICharaEditPartsWrap::cPartsColor::evInputPartsDecide() {
+    if (mpCtrlMat == nullptr) {
+        return;
+    }
+    if (mpGuiCharacterEdit == nullptr) {
+        return;
+    }
+    u32 matPos = mpCtrlMat->getCurrentPos();
+    setSelect(matPos);
+    mpGuiCharacterEdit->evParts(this, nCharacterEdit::PARTS_EVENT_DECIDE, false);
+    if (mSelect != mSelectOld) {
+        if (mpGuiCharacterEdit != nullptr) {
+            mpGuiCharacterEdit->reqestUndoRedo(static_cast<nCharacterEdit::EDIT_TYPE>(getEditType(0)));
+        }
+    }
 }
 
 void uGUICharaEditPartsWrap::cPartsColor::evInputPartsClose() {
@@ -1104,13 +1222,8 @@ void uGUICharaEditPartsWrap::cPartsColor::evInputPartsMoveV() {
     mRefScrBar.setSliderPos(mOffset.y * static_cast<float>(t0));
 }
 
-inline uGUICharaEditPartsWrap::cPartsColor::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUICharaEditPartsWrap::cPartsColor::MyDTI uGUICharaEditPartsWrap::cPartsColor::DTI("uGUICharaEditPartsWrap::cPartsColor", &::uGUICharaEditPartsWrap::cPartsDupliBase::DTI, 464ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uGUICharaEditPartsWrap::cPartsColor::MyDTI::newInstance() const {
-    DDON_STUB("uGUICharaEditPartsWrap::cPartsColor::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUICharaEditPartsWrap::cPartsColor::MyDTI::newInstance() const {
+    return new (16u) uGUICharaEditPartsWrap::cPartsColor;
 }
 
 const MtDTI& uGUICharaEditPartsWrap::cPartsColor::cObject::getDTI() const {
@@ -1122,12 +1235,13 @@ void* uGUICharaEditPartsWrap::cPartsColor::cObject::operator new(size_t sz, u32 
 }
 
 uGUICharaEditPartsWrap::cPartsColor::cObject::cObject() {
-    DDON_STUB("uGUICharaEditPartsWrap::cPartsColor::cObject::cObject")
-    /* stub */
+    mpObjMouseOver = nullptr;
+    mpInstCheck = nullptr;
+    mpInstImage = nullptr;
+    mpTex = nullptr;
 }
 
 void uGUICharaEditPartsWrap::cPartsColor::cObject::deleteInstance() {
-    // Approximate from the ELF
     if (mInst.mpUnit == nullptr) {
         return;
     }
@@ -1153,9 +1267,12 @@ void uGUICharaEditPartsWrap::cPartsColor::cObject::setFocus(bool b) {
     mpTex->setColor(mColor, 3u);
 }
 
-__attribute__((weak)) MtVector2 uGUICharaEditPartsWrap::cPartsColor::cObject::getPointerPos(uGUIBase* pBase) {
-    DDON_STUB("uGUICharaEditPartsWrap::cPartsColor::cObject::getPointerPos")
-    __builtin_unreachable();
+MtVector2 uGUICharaEditPartsWrap::cPartsColor::cObject::getPointerPos(uGUIBase* pBase) {
+    if (mInst.mpUnit != nullptr) {
+        return uGUIBase::getInstanceScreenPos(static_cast<cGUIInstance*>(mpInstImage), MtVector3::Zero);
+    } else {
+        return MtVector2::Zero;
+    }
 }
 
 void uGUICharaEditPartsWrap::cPartsColor::cObject::setSelect(bool b) {
@@ -1165,16 +1282,11 @@ void uGUICharaEditPartsWrap::cPartsColor::cObject::setSelect(bool b) {
     mpInstCheck->setVisible(b);
 }
 
-__attribute__((weak)) void uGUICharaEditPartsWrap::cPartsColor::cObject::update() {
+void uGUICharaEditPartsWrap::cPartsColor::cObject::update() {
 }
 
-inline uGUICharaEditPartsWrap::cPartsColor::cObject::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUICharaEditPartsWrap::cPartsColor::cObject::MyDTI uGUICharaEditPartsWrap::cPartsColor::cObject::DTI("uGUICharaEditPartsWrap::cPartsColor::cObject", &::uGUICharaEditPartsWrap::cDupliObjectBase::DTI, 96ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uGUICharaEditPartsWrap::cPartsColor::cObject::MyDTI::newInstance() const {
-    DDON_STUB("uGUICharaEditPartsWrap::cPartsColor::cObject::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUICharaEditPartsWrap::cPartsColor::cObject::MyDTI::newInstance() const {
+    return new (16u) uGUICharaEditPartsWrap::cPartsColor::cObject;
 }
 
 const MtDTI& uGUICharaEditPartsWrap::cPartsColorEye::getDTI() const {
@@ -1186,8 +1298,10 @@ void* uGUICharaEditPartsWrap::cPartsColorEye::operator new(size_t sz, u32 align)
 }
 
 uGUICharaEditPartsWrap::cPartsColorEye::cPartsColorEye() {
-    DDON_STUB("uGUICharaEditPartsWrap::cPartsColorEye::cPartsColorEye")
-    /* stub */
+    mLeftEyeDef = 0;
+    mRightEyeDef = 0;
+    mIsLeftEdit = false;
+    mIsRightEdit = false;
 }
 
 void uGUICharaEditPartsWrap::cPartsColorEye::evInputPartsOpen() {
@@ -1220,7 +1334,6 @@ void uGUICharaEditPartsWrap::cPartsColorEye::evInputPartsDecide() {
 }
 
 void uGUICharaEditPartsWrap::cPartsColorEye::callbackApplyUndoRedo(cUndoData& undoData) {
-    // Approximate from the ELF
     u32 v0_8 = mChildArray.mLength;
     if (v0_8 != 0) {
         for (unsigned int i0_3 = 0;;) {
@@ -1244,7 +1357,6 @@ void uGUICharaEditPartsWrap::cPartsColorEye::callbackApplyUndoRedo(cUndoData& un
 }
 
 void uGUICharaEditPartsWrap::cPartsColorEye::callbackEditDefault() {
-    // Approximate from the ELF
     u32 v0_8 = mChildArray.mLength;
     if (v0_8 != 0) {
         for (unsigned int i0_3 = 0;;) {
@@ -1267,9 +1379,34 @@ void uGUICharaEditPartsWrap::cPartsColorEye::callbackEditDefault() {
     }
 }
 
-__attribute__((weak)) f32 uGUICharaEditPartsWrap::cPartsColorEye::getSelectIdx(u32 idx, nCharacterEdit::PARTS_EVENT ev) {
-    DDON_STUB("uGUICharaEditPartsWrap::cPartsColorEye::getSelectIdx")
-    return {};
+f32 uGUICharaEditPartsWrap::cPartsColorEye::getSelectIdx(u32 idx, nCharacterEdit::PARTS_EVENT ev) {
+    switch (ev) {
+    case nCharacterEdit::PARTS_EVENT_SELECTING: {
+        const s32 localIdx = (mpCtrlMat != nullptr) ? mpCtrlMat->getCurrentPos() : 0;
+        if (localIdx < static_cast<s32>(mArray.size()) && !mArray[localIdx]->isEnableUID()) {
+            return static_cast<f32>(mArray[localIdx]->mUID);
+        }
+        return static_cast<f32>(localIdx);
+    }
+    case nCharacterEdit::PARTS_EVENT_DECIDE:
+        if (mSelect < static_cast<s32>(mArray.size()) && !mArray[mSelect]->isEnableUID()) {
+            return static_cast<f32>(mArray[mSelect]->mUID);
+        }
+        return static_cast<f32>(mSelect);
+    case nCharacterEdit::PARTS_EVENT_CANCEL:
+        switch (idx) {
+        case 0:
+            return static_cast<f32>(mLeftEyeDef);
+        case 1:
+            return static_cast<f32>(mRightEyeDef);
+        default:
+            break;
+        }
+        break;
+    default:
+        break;
+    }
+    return 0.0f;
 }
 
 nCharacterEdit::EDIT_TYPE uGUICharaEditPartsWrap::cPartsColorEye::getDecidePointType() const {
@@ -1281,13 +1418,8 @@ nCharacterEdit::EDIT_TYPE uGUICharaEditPartsWrap::cPartsColorEye::getDecidePoint
     return static_cast<nCharacterEdit::EDIT_TYPE>(mEditType.elems[0]);
 }
 
-inline uGUICharaEditPartsWrap::cPartsColorEye::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUICharaEditPartsWrap::cPartsColorEye::MyDTI uGUICharaEditPartsWrap::cPartsColorEye::DTI("uGUICharaEditPartsWrap::cPartsColorEye", &::uGUICharaEditPartsWrap::cPartsColor::DTI, 480ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uGUICharaEditPartsWrap::cPartsColorEye::MyDTI::newInstance() const {
-    DDON_STUB("uGUICharaEditPartsWrap::cPartsColorEye::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUICharaEditPartsWrap::cPartsColorEye::MyDTI::newInstance() const {
+    return new (16u) uGUICharaEditPartsWrap::cPartsColorEye;
 }
 
 const MtDTI& uGUICharaEditPartsWrap::cPartsColorHairAll::getDTI() const {
@@ -1299,18 +1431,68 @@ void* uGUICharaEditPartsWrap::cPartsColorHairAll::operator new(size_t sz, u32 al
 }
 
 uGUICharaEditPartsWrap::cPartsColorHairAll::cPartsColorHairAll() {
-    DDON_STUB("uGUICharaEditPartsWrap::cPartsColorHairAll::cPartsColorHairAll")
-    /* stub */
+    for (u32 i = 0; i < nCharacterEdit::EDIT_HAIR_COLOR_NUM; i++) {
+        mEditValueDefault[i] = 0.0f;
+    }
 }
 
-__attribute__((weak)) f32 uGUICharaEditPartsWrap::cPartsColorHairAll::getSelectIdx(u32 idx, nCharacterEdit::PARTS_EVENT ev) {
-    DDON_STUB("uGUICharaEditPartsWrap::cPartsColorHairAll::getSelectIdx")
-    return {};
+f32 uGUICharaEditPartsWrap::cPartsColorHairAll::getSelectIdx(u32 idx, nCharacterEdit::PARTS_EVENT ev) {
+    s32 v3_0;
+    s32 v4_1;
+    float v5_3;
+    if (ev != nCharacterEdit::PARTS_EVENT_DECIDE) {
+        if (ev != nCharacterEdit::PARTS_EVENT_SELECTING) {
+            if (ev == nCharacterEdit::PARTS_EVENT_CANCEL) {
+                return mEditValueDefault[idx];
+            } else {
+                v5_3 = 0.0f;
+                return v5_3;
+            }
+        } else {
+            s32 v1_0;
+            if (mpCtrlMat == nullptr) {
+                v1_0 = 0;
+            } else {
+                v1_0 = mpCtrlMat->getCurrentPos();
+            }
+            if (v1_0 >= static_cast<int>(mArray.mLength)) {
+                return static_cast<float>(v1_0);
+            }
+            if (static_cast<cDupliObjectBase*>(mArray.getBuffer()[v1_0])->isEnableUID()) {
+                return static_cast<float>(v1_0);
+            } else {
+                v4_1 = static_cast<cDupliObjectBase*>(mArray.getBuffer()[v1_0])->mUID;
+                goto region_a1bc26;
+            }
+        }
+    } else {
+        v3_0 = mSelect;
+        if (v3_0 < static_cast<int>(mArray.mLength)) {
+            if (!static_cast<cDupliObjectBase*>(mArray.getBuffer()[v3_0])->isEnableUID()) {
+                v4_1 = static_cast<cDupliObjectBase*>(mArray.getBuffer()[v3_0])->mUID;
+                goto region_a1bc26;
+            }
+        }
+    }
+    v4_1 = v3_0;
+    region_a1bc26:;
+    v5_3 = static_cast<float>(v4_1);
+    return v5_3;
 }
 
-__attribute__((weak)) void uGUICharaEditPartsWrap::cPartsColorHairAll::evInputPartsDecide() {
-    DDON_STUB("uGUICharaEditPartsWrap::cPartsColorHairAll::evInputPartsDecide")
-    /* stub */
+void uGUICharaEditPartsWrap::cPartsColorHairAll::evInputPartsDecide() {
+    this->uGUICharaEditPartsWrap::cPartsColor::evInputPartsDecide();
+    if (mSelect < static_cast<int>(mArray.mLength)) {
+        if (static_cast<cDupliObjectBase*>(mArray.getBuffer()[mSelect])->isEnableUID()) {
+            mEditValueDefault[0] = static_cast<float>(static_cast<int>(static_cast<float>(mSelect)));
+        } else {
+            mEditValueDefault[0] = static_cast<float>(static_cast<int>(static_cast<float>(static_cast<cDupliObjectBase*>(mArray.getBuffer()[mSelect])->mUID)));
+        }
+    } else {
+        mEditValueDefault[0] = static_cast<float>(static_cast<int>(static_cast<float>(mSelect)));
+    }
+    mEditValueDefault[1] = mEditValueDefault[0];
+    mEditValueDefault[2] = mEditValueDefault[1];
 }
 
 void uGUICharaEditPartsWrap::cPartsColorHairAll::evInputPartsOpen() {
@@ -1324,7 +1506,6 @@ void uGUICharaEditPartsWrap::cPartsColorHairAll::evInputPartsOpen() {
 }
 
 void uGUICharaEditPartsWrap::cPartsColorHairAll::callbackApplyUndoRedo(cUndoData& undoData) {
-    // Approximate from the ELF
     u32 v0_8 = mChildArray.mLength;
     if (v0_8 != 0) {
         for (unsigned int i0_3 = 0;;) {
@@ -1347,7 +1528,6 @@ void uGUICharaEditPartsWrap::cPartsColorHairAll::callbackApplyUndoRedo(cUndoData
 }
 
 void uGUICharaEditPartsWrap::cPartsColorHairAll::callbackEditDefault() {
-    // Approximate from the ELF
     u32 v0_8 = mChildArray.mLength;
     if (v0_8 != 0) {
         for (unsigned int i0_3 = 0;;) {
@@ -1372,13 +1552,8 @@ void uGUICharaEditPartsWrap::cPartsColorHairAll::callbackEditDefault() {
     }
 }
 
-inline uGUICharaEditPartsWrap::cPartsColorHairAll::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUICharaEditPartsWrap::cPartsColorHairAll::MyDTI uGUICharaEditPartsWrap::cPartsColorHairAll::DTI("uGUICharaEditPartsWrap::cPartsColorHairAll", &::uGUICharaEditPartsWrap::cPartsColor::DTI, 480ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uGUICharaEditPartsWrap::cPartsColorHairAll::MyDTI::newInstance() const {
-    DDON_STUB("uGUICharaEditPartsWrap::cPartsColorHairAll::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUICharaEditPartsWrap::cPartsColorHairAll::MyDTI::newInstance() const {
+    return new (16u) uGUICharaEditPartsWrap::cPartsColorHairAll;
 }
 
 const MtDTI& uGUICharaEditPartsWrap::cPartsPulldown::getDTI() const {
@@ -1402,7 +1577,6 @@ void uGUICharaEditPartsWrap::cPartsPulldown::setFocus(bool b) {
 }
 
 MtVector2 uGUICharaEditPartsWrap::cPartsPulldown::getPointerPos(uGUIBase* pBase) {
-    // Approximate from the ELF
     return (&mRefPulldown)->getPointerPos();
 }
 
@@ -1482,7 +1656,6 @@ u32 uGUICharaEditPartsWrap::cPartsPulldown::evCtrlPartsMouseClick(cControl::Mess
 }
 
 void uGUICharaEditPartsWrap::cPartsPulldown::callbackApplyUndoRedo(cUndoData& undoData) {
-    // Approximate from the ELF
     u32 v0_8 = mChildArray.mLength;
     if (v0_8 != 0) {
         for (unsigned int i0_3 = 0;;) {
@@ -1499,7 +1672,6 @@ void uGUICharaEditPartsWrap::cPartsPulldown::callbackApplyUndoRedo(cUndoData& un
 }
 
 void uGUICharaEditPartsWrap::cPartsPulldown::callbackEditDefault() {
-    // Approximate from the ELF
     u32 v0_8 = mChildArray.mLength;
     if (v0_8 != 0) {
         for (unsigned int i0_3 = 0;;) {
@@ -1515,13 +1687,8 @@ void uGUICharaEditPartsWrap::cPartsPulldown::callbackEditDefault() {
     }
 }
 
-inline uGUICharaEditPartsWrap::cPartsPulldown::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUICharaEditPartsWrap::cPartsPulldown::MyDTI uGUICharaEditPartsWrap::cPartsPulldown::DTI("uGUICharaEditPartsWrap::cPartsPulldown", &::uGUICharaEditPartsWrap::cPartsBase::DTI, 1792ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uGUICharaEditPartsWrap::cPartsPulldown::MyDTI::newInstance() const {
-    DDON_STUB("uGUICharaEditPartsWrap::cPartsPulldown::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUICharaEditPartsWrap::cPartsPulldown::MyDTI::newInstance() const {
+    return new (16u) cPartsPulldown;
 }
 
 const MtDTI& uGUICharaEditPartsWrap::cPartsMask::getDTI() const {
@@ -1542,9 +1709,12 @@ __attribute__((weak)) void uGUICharaEditPartsWrap::cPartsMask::update() {
     /* stub */
 }
 
-__attribute__((weak)) MtVector2 uGUICharaEditPartsWrap::cPartsMask::getPointerPos(uGUIBase* pBase) {
-    DDON_STUB("uGUICharaEditPartsWrap::cPartsMask::getPointerPos")
-    __builtin_unreachable();
+MtVector2 uGUICharaEditPartsWrap::cPartsMask::getPointerPos(uGUIBase* pBase) {
+    if (pBase != nullptr) {
+        return uGUIBase::getInstanceScreenPos(static_cast<cGUIInstance*>(mpInstMask), MtVector3::Zero);
+    } else {
+        return MtVector2::Zero;
+    }
 }
 
 cGUIInstance* uGUICharaEditPartsWrap::cPartsMask::getParentInstance() {
@@ -1560,23 +1730,27 @@ bool uGUICharaEditPartsWrap::cPartsMask::isCanFocus() {
     return false;
 }
 
-__attribute__((weak)) void uGUICharaEditPartsWrap::cPartsMask::evClose(bool isClose) {
-    DDON_STUB("uGUICharaEditPartsWrap::cPartsMask::evClose")
-    /* stub */
+void uGUICharaEditPartsWrap::cPartsMask::evClose(bool isClose) {
+    cPartsBase::evClose(isClose);
+    mMoveSize.setPos(0.0f);
 }
 
-__attribute__((weak)) void uGUICharaEditPartsWrap::cPartsMask::moveInputParts() {
-    DDON_STUB("uGUICharaEditPartsWrap::cPartsMask::moveInputParts")
-    /* stub */
+void uGUICharaEditPartsWrap::cPartsMask::moveInputParts() {
+    if (mpGuiCharacterEdit && mpGuiCharacterEdit->mpOpenParts && mChildArray.length()) {
+        callChildInputParts(0, false);
+    }
 }
 
-__attribute__((weak)) void uGUICharaEditPartsWrap::cPartsMask::moveEventParts(u32 inputEvent) {
-    DDON_STUB("uGUICharaEditPartsWrap::cPartsMask::moveEventParts")
-    /* stub */
+void uGUICharaEditPartsWrap::cPartsMask::moveEventParts(u32 inputEvent) {
+    if (mpGuiCharacterEdit && mChildArray.length()) {
+        cPartsBase* t0 = mChildArray[0];
+        if (t0) {
+            t0->moveEventParts(inputEvent);
+        }
+    }
 }
 
 void uGUICharaEditPartsWrap::cPartsMask::callbackApplyUndoRedo(cUndoData& undoData) {
-    // Approximate from the ELF
     u32 v0_8 = mChildArray.mLength;
     if (v0_8 != 0) {
         for (unsigned int i0_3 = 0;;) {
@@ -1593,7 +1767,6 @@ void uGUICharaEditPartsWrap::cPartsMask::callbackApplyUndoRedo(cUndoData& undoDa
 }
 
 void uGUICharaEditPartsWrap::cPartsMask::callbackEditDefault() {
-    // Approximate from the ELF
     u32 v0_8 = mChildArray.mLength;
     if (v0_8 != 0) {
         for (unsigned int i0_3 = 0;;) {
@@ -1609,13 +1782,8 @@ void uGUICharaEditPartsWrap::cPartsMask::callbackEditDefault() {
     }
 }
 
-inline uGUICharaEditPartsWrap::cPartsMask::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUICharaEditPartsWrap::cPartsMask::MyDTI uGUICharaEditPartsWrap::cPartsMask::DTI("uGUICharaEditPartsWrap::cPartsMask", &::uGUICharaEditPartsWrap::cPartsBase::DTI, 296ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uGUICharaEditPartsWrap::cPartsMask::MyDTI::newInstance() const {
-    DDON_STUB("uGUICharaEditPartsWrap::cPartsMask::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUICharaEditPartsWrap::cPartsMask::MyDTI::newInstance() const {
+    return new (16u) cPartsMask;
 }
 
 const MtDTI& uGUICharaEditPartsWrap::cPartsRadioButton::getDTI() const {
@@ -1632,7 +1800,6 @@ __attribute__((noinline)) uGUICharaEditPartsWrap::cPartsRadioButton::~cPartsRadi
 }
 
 void uGUICharaEditPartsWrap::cPartsRadioButton::deleteInstance(uGUICharacterEdit* pUnit) {
-    // Approximate from the ELF
     mRefRadioButton.deleteInstance();
     if (mInst.mpUnit == nullptr) {
         return;
@@ -1646,7 +1813,6 @@ void uGUICharaEditPartsWrap::cPartsRadioButton::deleteInstance(uGUICharacterEdit
 }
 
 void uGUICharaEditPartsWrap::cPartsRadioButton::update() {
-    // Approximate from the ELF
     mRefRadioButton.uGUIBase::cReferenceUIRadioButton::setFocus(mFocus);
     if (mFocus) {
         if (mOldFocus) {
@@ -1680,9 +1846,8 @@ s32 uGUICharaEditPartsWrap::cPartsRadioButton::getNextY() {
     return 0;
 }
 
-__attribute__((weak)) f32 uGUICharaEditPartsWrap::cPartsRadioButton::getSelectIdx(u32 idx, nCharacterEdit::PARTS_EVENT ev) {
-    DDON_STUB("uGUICharaEditPartsWrap::cPartsRadioButton::getSelectIdx")
-    return {};
+f32 uGUICharaEditPartsWrap::cPartsRadioButton::getSelectIdx(u32 idx, nCharacterEdit::PARTS_EVENT ev) {
+    return static_cast<f32>(mRefRadioButton.getSelectIndex()) + mAddRetIdx;
 }
 
 void uGUICharaEditPartsWrap::cPartsRadioButton::moveInputParts() {
@@ -1706,7 +1871,6 @@ void uGUICharaEditPartsWrap::cPartsRadioButton::evInputPartsDecide() {
 }
 
 void uGUICharaEditPartsWrap::cPartsRadioButton::callbackApplyUndoRedo(cUndoData& undoData) {
-    // Approximate from the ELF
     u32 v0_8 = mChildArray.mLength;
     if (v0_8 != 0) {
         for (unsigned int i0_3 = 0;;) {
@@ -1731,7 +1895,6 @@ void uGUICharaEditPartsWrap::cPartsRadioButton::callbackApplyUndoRedo(cUndoData&
 }
 
 void uGUICharaEditPartsWrap::cPartsRadioButton::callbackEditDefault() {
-    // Approximate from the ELF
     u32 v0_8 = mChildArray.mLength;
     if (v0_8 != 0) {
         for (unsigned int i0_3 = 0;;) {
@@ -1755,13 +1918,8 @@ void uGUICharaEditPartsWrap::cPartsRadioButton::callbackEditDefault() {
     }
 }
 
-inline uGUICharaEditPartsWrap::cPartsRadioButton::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUICharaEditPartsWrap::cPartsRadioButton::MyDTI uGUICharaEditPartsWrap::cPartsRadioButton::DTI("uGUICharaEditPartsWrap::cPartsRadioButton", &::uGUICharaEditPartsWrap::cPartsBase::DTI, 472ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uGUICharaEditPartsWrap::cPartsRadioButton::MyDTI::newInstance() const {
-    DDON_STUB("uGUICharaEditPartsWrap::cPartsRadioButton::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUICharaEditPartsWrap::cPartsRadioButton::MyDTI::newInstance() const {
+    return new (16u) cPartsRadioButton;
 }
 
 const MtDTI& uGUICharaEditPartsWrap::cPartsRadioSlider::getDTI() const {
@@ -1772,24 +1930,319 @@ void* uGUICharaEditPartsWrap::cPartsRadioSlider::operator new(size_t sz, u32 ali
     return uGUICharaEditPartsWrap::cPartsRadioSlider::getAllocator()->memAlloc(sz, align, uGUICharaEditPartsWrap::cPartsRadioSlider::DTI.getID());
 }
 
+uGUICharaEditPartsWrap::cPartsRadioSlider::cPartsRadioSlider() {
+    mpInstLock = nullptr;
+    mIdx = 0;
+    mChargeType = nCharacterEdit::EDIT_CHARGE_NONE;
+    mUID = 0;
+    mSavePointerPos = 0;
+}
+
 __attribute__((noinline)) uGUICharaEditPartsWrap::cPartsRadioSlider::~cPartsRadioSlider() {
     DDON_STUB("uGUICharaEditPartsWrap::cPartsRadioSlider::~cPartsRadioSlider")
     /* stub */
 }
 
-__attribute__((weak)) void uGUICharaEditPartsWrap::cPartsRadioSlider::update() {
-    DDON_STUB("uGUICharaEditPartsWrap::cPartsRadioSlider::update")
-    /* stub */
+void uGUICharaEditPartsWrap::cPartsRadioSlider::update() {
+    uGUICharacterEdit* pEdit = mpGuiCharacterEdit;
+    if (pEdit == nullptr) {
+        return;
+    }
+    if (pEdit->mpCharacterEdit != nullptr) {
+        mRefRadioButton.setSelect(0, pEdit->mVoiceIndex == mIdx);
+        pEdit->mVoicePitches.elems[static_cast<unsigned int>((static_cast<unsigned int>(mIdx) <= 31) ? mIdx : 0)] = mRefSlider.getSliderPos();
+    }
+    if (mFocus) {
+        if (mOldFocus) {
+            (&mRefSlider)->setFocus(true);
+            (&mRefRadioButton)->setFocus(true);
+            (&mRefRadioButton)->update();
+        } else {
+            (&mRefRadioButton)->setFocus(false);
+            (&mRefSlider)->setFocus(false);
+        }
+    } else {
+        (&mRefRadioButton)->setFocus(false);
+        (&mRefSlider)->setFocus(false);
+    }
+    if (mFocus) {
+        if (!mOldFocus) {
+            mSavePointerPos = static_cast<u32>(mRefSlider.getSliderPos());
+        }
+    }
+    mRefSlider.setVisibleTexPointAll(false);
+    mChargeIcon.uGUIBase::cReferenceUIChargesInfo::update();
+    this->uGUICharaEditPartsWrap::cPartsBase::update();
 }
 
 MtVector2 uGUICharaEditPartsWrap::cPartsRadioSlider::getPointerPos(uGUIBase* pBase) {
-    // Approximate from the ELF
     return (&mRefRadioButton)->getPointerPos();
 }
 
-__attribute__((weak)) f32 uGUICharaEditPartsWrap::cPartsRadioSlider::getSelectIdx(u32 idx, nCharacterEdit::PARTS_EVENT ev) {
-    DDON_STUB("uGUICharaEditPartsWrap::cPartsRadioSlider::getSelectIdx")
-    return {};
+f32 uGUICharaEditPartsWrap::cPartsRadioSlider::getSelectIdx(u32 idx, nCharacterEdit::PARTS_EVENT ev) {
+    uGUICharacterEdit* pEdit = mpGuiCharacterEdit;
+    if (pEdit != nullptr) {
+        if (pEdit->mpCharacterEdit != nullptr) {
+            switch (ev) {
+                case nCharacterEdit::PARTS_EVENT_DECIDE:
+                {
+                    if (idx == 1) {
+                        pEdit->mVoicePitches.elems[static_cast<unsigned int>((static_cast<unsigned int>(mIdx) <= 31) ? mIdx : 0)] = mRefSlider.getSliderPos();
+                        if (mRefSlider.isSliderLock()) {
+                            pEdit->mVoicePitches.elems[static_cast<unsigned int>((static_cast<unsigned int>(mIdx) <= 31) ? mIdx : 0)] = 1;
+                            rSndPitchLimit* t0 = pEdit->getSndPitchLimit();
+                            if (t0 != nullptr) {
+                                sSound* t1 = sSound::getInstance();
+                                u32 t2 = mUID;
+                                cSndPitchLimitData* t3 = static_cast<sSoundExt*>(t1)->getSndPitchLimit(t0, t2, pEdit->mpCharacterEdit->getEditParam()->mBodyType);
+                                if (t3 != nullptr) {
+                                    s32 t4 = t3->getLimitUpper();
+                                    s32 t5 = t3->getLimitDowner();
+                                    f32 t13 = mRefSlider.mDiv;
+                                    mpGuiCharacterEdit->mVoiceSavePitch = ((1.0f / t13) * static_cast<float>(t4 - t5)) + static_cast<float>(t5);
+                                    return ((1.0f / t13) * static_cast<float>(t4 - t5)) + static_cast<float>(t5);
+                                } else {
+                                    mpGuiCharacterEdit->mVoiceSavePitch = 0.0f;
+                                    return 0.0f;
+                                }
+                            } else {
+                                mpGuiCharacterEdit->mVoiceSavePitch = 0.0f;
+                                return 0.0f;
+                            }
+                        } else {
+                            s32 t6 = mRefSlider.getSliderPos();
+                            rSndPitchLimit* t7 = pEdit->getSndPitchLimit();
+                            if (t7 != nullptr) {
+                                sSound* t8 = sSound::getInstance();
+                                u32 t9 = mUID;
+                                cSndPitchLimitData* t10 = static_cast<sSoundExt*>(t8)->getSndPitchLimit(t7, t9, pEdit->mpCharacterEdit->getEditParam()->mBodyType);
+                                if (t10 != nullptr) {
+                                    s32 t11 = t10->getLimitUpper();
+                                    s32 t12 = t10->getLimitDowner();
+                                    f32 t13 = mRefSlider.mDiv;
+                                    mpGuiCharacterEdit->mVoiceSavePitch = ((static_cast<float>(t6) / t13) * static_cast<float>(t11 - t12)) + static_cast<float>(t12);
+                                    return ((static_cast<float>(t6) / t13) * static_cast<float>(t11 - t12)) + static_cast<float>(t12);
+                                } else {
+                                    mpGuiCharacterEdit->mVoiceSavePitch = 0.0f;
+                                    return 0.0f;
+                                }
+                            } else {
+                                mpGuiCharacterEdit->mVoiceSavePitch = 0.0f;
+                                return 0.0f;
+                            }
+                        }
+                    } else {
+                        if (idx == 0) {
+                            if (ev != nCharacterEdit::PARTS_EVENT_SELECTING) {
+                                if (ev == nCharacterEdit::PARTS_EVENT_TOP) {
+                                    return static_cast<float>(mUID);
+                                } else {
+                                    if (mRefRadioButton.isSelectForbit()) {
+                                        return static_cast<float>(mUID);
+                                    } else {
+                                        pEdit->mVoiceIndex = mIdx;
+                                        u32 t14 = mUID;
+                                        pEdit->mVoiceSaveIdx = static_cast<s32>(t14);
+                                        return static_cast<float>(t14);
+                                    }
+                                }
+                            } else {
+                                return static_cast<float>(mUID);
+                            }
+                        } else {
+                            return 0.0f;
+                        }
+                    }
+                    break;
+                }
+                case nCharacterEdit::PARTS_EVENT_CANCEL:
+                {
+                    if (idx == 1) {
+                        return pEdit->mVoiceSavePitch;
+                    } else {
+                        if (idx == 0) {
+                            return static_cast<float>(pEdit->mVoiceSaveIdx);
+                        } else {
+                            return 0.0f;
+                        }
+                    }
+                    break;
+                }
+                case nCharacterEdit::PARTS_EVENT_SELECTING:
+                {
+                    if (idx == 1) {
+                        pEdit->mVoicePitches.elems[static_cast<unsigned int>((static_cast<unsigned int>(mIdx) <= 31) ? mIdx : 0)] = mRefSlider.getSliderPos();
+                        if (mRefSlider.isSliderLock()) {
+                            pEdit->mVoicePitches.elems[static_cast<unsigned int>((static_cast<unsigned int>(mIdx) <= 31) ? mIdx : 0)] = 1;
+                            rSndPitchLimit* t0 = pEdit->getSndPitchLimit();
+                            if (t0 != nullptr) {
+                                sSound* t1 = sSound::getInstance();
+                                u32 t2 = mUID;
+                                cSndPitchLimitData* t3 = static_cast<sSoundExt*>(t1)->getSndPitchLimit(t0, t2, pEdit->mpCharacterEdit->getEditParam()->mBodyType);
+                                if (t3 != nullptr) {
+                                    s32 t4 = t3->getLimitUpper();
+                                    s32 t5 = t3->getLimitDowner();
+                                    f32 t13 = mRefSlider.mDiv;
+                                    if (ev == nCharacterEdit::PARTS_EVENT_DECIDE) {
+                                        mpGuiCharacterEdit->mVoiceSavePitch = ((1.0f / t13) * static_cast<float>(t4 - t5)) + static_cast<float>(t5);
+                                        return ((1.0f / t13) * static_cast<float>(t4 - t5)) + static_cast<float>(t5);
+                                    } else {
+                                        return ((1.0f / t13) * static_cast<float>(t4 - t5)) + static_cast<float>(t5);
+                                    }
+                                } else {
+                                    if (ev == nCharacterEdit::PARTS_EVENT_DECIDE) {
+                                        mpGuiCharacterEdit->mVoiceSavePitch = 0.0f;
+                                        return 0.0f;
+                                    } else {
+                                        return 0.0f;
+                                    }
+                                }
+                            } else {
+                                if (ev == nCharacterEdit::PARTS_EVENT_DECIDE) {
+                                    mpGuiCharacterEdit->mVoiceSavePitch = 0.0f;
+                                    return 0.0f;
+                                } else {
+                                    return 0.0f;
+                                }
+                            }
+                        } else {
+                            s32 t6 = mRefSlider.getSliderPos();
+                            rSndPitchLimit* t7 = pEdit->getSndPitchLimit();
+                            if (t7 != nullptr) {
+                                sSound* t8 = sSound::getInstance();
+                                u32 t9 = mUID;
+                                cSndPitchLimitData* t10 = static_cast<sSoundExt*>(t8)->getSndPitchLimit(t7, t9, pEdit->mpCharacterEdit->getEditParam()->mBodyType);
+                                if (t10 != nullptr) {
+                                    s32 t11 = t10->getLimitUpper();
+                                    s32 t12 = t10->getLimitDowner();
+                                    f32 t13 = mRefSlider.mDiv;
+                                    if (ev == nCharacterEdit::PARTS_EVENT_DECIDE) {
+                                        mpGuiCharacterEdit->mVoiceSavePitch = ((static_cast<float>(t6) / t13) * static_cast<float>(t11 - t12)) + static_cast<float>(t12);
+                                        return ((static_cast<float>(t6) / t13) * static_cast<float>(t11 - t12)) + static_cast<float>(t12);
+                                    } else {
+                                        return ((static_cast<float>(t6) / t13) * static_cast<float>(t11 - t12)) + static_cast<float>(t12);
+                                    }
+                                } else {
+                                    if (ev == nCharacterEdit::PARTS_EVENT_DECIDE) {
+                                        mpGuiCharacterEdit->mVoiceSavePitch = 0.0f;
+                                        return 0.0f;
+                                    } else {
+                                        return 0.0f;
+                                    }
+                                }
+                            } else {
+                                if (ev == nCharacterEdit::PARTS_EVENT_DECIDE) {
+                                    mpGuiCharacterEdit->mVoiceSavePitch = 0.0f;
+                                    return 0.0f;
+                                } else {
+                                    return 0.0f;
+                                }
+                            }
+                        }
+                    } else {
+                        if (idx == 0) {
+                            return static_cast<float>(mUID);
+                        } else {
+                            return 0.0f;
+                        }
+                    }
+                    break;
+                }
+                case nCharacterEdit::PARTS_EVENT_TOP:
+                {
+                    if (idx == 1) {
+                        pEdit->mVoicePitches.elems[static_cast<unsigned int>((static_cast<unsigned int>(mIdx) <= 31) ? mIdx : 0)] = mRefSlider.getSliderPos();
+                        if (mRefSlider.isSliderLock()) {
+                            pEdit->mVoicePitches.elems[static_cast<unsigned int>((static_cast<unsigned int>(mIdx) <= 31) ? mIdx : 0)] = 1;
+                            rSndPitchLimit* t0 = pEdit->getSndPitchLimit();
+                            if (t0 != nullptr) {
+                                sSound* t1 = sSound::getInstance();
+                                u32 t2 = mUID;
+                                cSndPitchLimitData* t3 = static_cast<sSoundExt*>(t1)->getSndPitchLimit(t0, t2, pEdit->mpCharacterEdit->getEditParam()->mBodyType);
+                                if (t3 != nullptr) {
+                                    s32 t4 = t3->getLimitUpper();
+                                    s32 t5 = t3->getLimitDowner();
+                                    f32 t13 = mRefSlider.mDiv;
+                                    if (ev == nCharacterEdit::PARTS_EVENT_DECIDE) {
+                                        mpGuiCharacterEdit->mVoiceSavePitch = ((1.0f / t13) * static_cast<float>(t4 - t5)) + static_cast<float>(t5);
+                                        return ((1.0f / t13) * static_cast<float>(t4 - t5)) + static_cast<float>(t5);
+                                    } else {
+                                        return ((1.0f / t13) * static_cast<float>(t4 - t5)) + static_cast<float>(t5);
+                                    }
+                                } else {
+                                    if (ev == nCharacterEdit::PARTS_EVENT_DECIDE) {
+                                        mpGuiCharacterEdit->mVoiceSavePitch = 0.0f;
+                                        return 0.0f;
+                                    } else {
+                                        return 0.0f;
+                                    }
+                                }
+                            } else {
+                                if (ev == nCharacterEdit::PARTS_EVENT_DECIDE) {
+                                    mpGuiCharacterEdit->mVoiceSavePitch = 0.0f;
+                                    return 0.0f;
+                                } else {
+                                    return 0.0f;
+                                }
+                            }
+                        } else {
+                            s32 t6 = mRefSlider.getSliderPos();
+                            rSndPitchLimit* t7 = pEdit->getSndPitchLimit();
+                            if (t7 != nullptr) {
+                                sSound* t8 = sSound::getInstance();
+                                u32 t9 = mUID;
+                                cSndPitchLimitData* t10 = static_cast<sSoundExt*>(t8)->getSndPitchLimit(t7, t9, pEdit->mpCharacterEdit->getEditParam()->mBodyType);
+                                if (t10 != nullptr) {
+                                    s32 t11 = t10->getLimitUpper();
+                                    s32 t12 = t10->getLimitDowner();
+                                    f32 t13 = mRefSlider.mDiv;
+                                    if (ev == nCharacterEdit::PARTS_EVENT_DECIDE) {
+                                        mpGuiCharacterEdit->mVoiceSavePitch = ((static_cast<float>(t6) / t13) * static_cast<float>(t11 - t12)) + static_cast<float>(t12);
+                                        return ((static_cast<float>(t6) / t13) * static_cast<float>(t11 - t12)) + static_cast<float>(t12);
+                                    } else {
+                                        return ((static_cast<float>(t6) / t13) * static_cast<float>(t11 - t12)) + static_cast<float>(t12);
+                                    }
+                                } else {
+                                    if (ev == nCharacterEdit::PARTS_EVENT_DECIDE) {
+                                        mpGuiCharacterEdit->mVoiceSavePitch = 0.0f;
+                                        return 0.0f;
+                                    } else {
+                                        return 0.0f;
+                                    }
+                                }
+                            } else {
+                                if (ev == nCharacterEdit::PARTS_EVENT_DECIDE) {
+                                    mpGuiCharacterEdit->mVoiceSavePitch = 0.0f;
+                                    return 0.0f;
+                                } else {
+                                    return 0.0f;
+                                }
+                            }
+                        }
+                    } else {
+                        if (idx == 0) {
+                            if (ev != nCharacterEdit::PARTS_EVENT_SELECTING) {
+                                return static_cast<float>(mUID);
+                            } else {
+                                return static_cast<float>(mUID);
+                            }
+                        } else {
+                            return 0.0f;
+                        }
+                    }
+                    break;
+                }
+                default:
+                {
+                    return 0.0f;
+                }
+            }
+        } else {
+            return 0.0f;
+        }
+    } else {
+        return 0.0f;
+    }
 }
 
 void uGUICharaEditPartsWrap::cPartsRadioSlider::moveInputParts() {
@@ -1838,7 +2291,6 @@ void uGUICharaEditPartsWrap::cPartsRadioSlider::evInputPartsClose() {
 }
 
 void uGUICharaEditPartsWrap::cPartsRadioSlider::evChangeFocus(nCharacterEdit::DIR dir, bool in) {
-    // Approximate from the ELF
     if (in) {
         return;
     }
@@ -1857,14 +2309,151 @@ void uGUICharaEditPartsWrap::cPartsRadioSlider::evChangeFocus(nCharacterEdit::DI
     t0->reqestUndoRedo(static_cast<nCharacterEdit::EDIT_TYPE>(getEditType(0)));
 }
 
-__attribute__((weak)) void uGUICharaEditPartsWrap::cPartsRadioSlider::callbackApplyUndoRedo(cUndoData& undoData) {
-    DDON_STUB("uGUICharaEditPartsWrap::cPartsRadioSlider::callbackApplyUndoRedo")
-    /* stub */
+void uGUICharaEditPartsWrap::cPartsRadioSlider::callbackApplyUndoRedo(cUndoData& undoData) {
+    // Approximate from the ELF
+    u32 v0_8 = mChildArray.mLength;
+    if (v0_8 != 0) {
+        for (unsigned int i0_3 = 0;;) {
+            if (mChildArray.getBuffer()[static_cast<int>(i0_3)] != nullptr) {
+                static_cast<cPartsBase*>(mChildArray.getBuffer()[static_cast<int>(i0_3)])->callbackApplyUndoRedo(undoData);
+            }
+            if (v0_8 != (i0_3 + 1u)) {
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mpGuiCharacterEdit != nullptr) {
+        mRefSlider.setSliderPos(mpGuiCharacterEdit->mVoicePitches.elems[static_cast<unsigned int>((static_cast<unsigned int>(mIdx) <= 31) ? mIdx : 0)], false);
+        if (undoData.mpEditParam != nullptr) {
+            s32 t0 = undoData.mpEditParam->mVoice;
+            if (t0 == static_cast<int>(mUID)) {
+                s32 t1 = mIdx;
+                mpGuiCharacterEdit->mVoiceIndex = t1;
+                mpGuiCharacterEdit->mVoiceSaveIdx = t0;
+                mRefRadioButton.setSelect(t1, true);
+                if (mpGuiCharacterEdit->mVCtrlPtrArray.elems[1] != nullptr) {
+                    mpGuiCharacterEdit->mVCtrlPtrArray.elems[1]->setCurrentPos(mIdx, false);
+                }
+                if (mRefSlider.isSliderLock()) {
+                    uGUICharacterEdit* t2 = mpGuiCharacterEdit;
+                    if (t2 != nullptr) {
+                        rSndPitchLimit* t3 = t2->getSndPitchLimit();
+                        if (t3 != nullptr) {
+                            sSound* t4 = sSound::getInstance();
+                            u32 t5 = mUID;
+                            cSndPitchLimitData* t6 = static_cast<sSoundExt*>(t4)->getSndPitchLimit(t3, t5, t2->mpCharacterEdit->getEditParam()->mBodyType);
+                            if (t6 != nullptr) {
+                                mpGuiCharacterEdit->mVoiceSavePitch = ((1.0f / mRefSlider.mDiv) * static_cast<float>(t6->getLimitUpper() - t6->getLimitDowner())) + static_cast<float>(t6->getLimitDowner());
+                            } else {
+                                mpGuiCharacterEdit->mVoiceSavePitch = 0.0f;
+                            }
+                        } else {
+                            mpGuiCharacterEdit->mVoiceSavePitch = 0.0f;
+                        }
+                    } else {
+                        mpGuiCharacterEdit->mVoiceSavePitch = 0.0f;
+                    }
+                } else {
+                    uGUICharacterEdit* t7 = mpGuiCharacterEdit;
+                    if (t7 != nullptr) {
+                        s32 t8 = mRefSlider.getSliderPos();
+                        rSndPitchLimit* t9 = t7->getSndPitchLimit();
+                        if (t9 != nullptr) {
+                            sSound* t10 = sSound::getInstance();
+                            u32 t11 = mUID;
+                            cSndPitchLimitData* t12 = static_cast<sSoundExt*>(t10)->getSndPitchLimit(t9, t11, t7->mpCharacterEdit->getEditParam()->mBodyType);
+                            if (t12 != nullptr) {
+                                mpGuiCharacterEdit->mVoiceSavePitch = ((static_cast<float>(t8) / mRefSlider.mDiv) * static_cast<float>(t12->getLimitUpper() - t12->getLimitDowner())) + static_cast<float>(t12->getLimitDowner());
+                            } else {
+                                mpGuiCharacterEdit->mVoiceSavePitch = 0.0f;
+                            }
+                        } else {
+                            mpGuiCharacterEdit->mVoiceSavePitch = 0.0f;
+                        }
+                    } else {
+                        mpGuiCharacterEdit->mVoiceSavePitch = 0.0f;
+                    }
+                }
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void uGUICharaEditPartsWrap::cPartsRadioSlider::callbackEditDefault() {
-    DDON_STUB("uGUICharaEditPartsWrap::cPartsRadioSlider::callbackEditDefault")
-    /* stub */
+void uGUICharaEditPartsWrap::cPartsRadioSlider::callbackEditDefault() {
+    // Approximate from the ELF
+    u32 v0_8 = mChildArray.mLength;
+    if (v0_8 != 0) {
+        for (unsigned int i0_3 = 0;;) {
+            if (mChildArray.getBuffer()[static_cast<int>(i0_3)] != nullptr) {
+                static_cast<cPartsBase*>(mChildArray.getBuffer()[static_cast<int>(i0_3)])->callbackEditDefault();
+            }
+            if (v0_8 != (i0_3 + 1u)) {
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mpGuiCharacterEdit != nullptr) {
+        if (mpCharacterEdit != nullptr) {
+            mRefSlider.setSliderPos(mpGuiCharacterEdit->mVoicePitches.elems[static_cast<unsigned int>((static_cast<unsigned int>(mIdx) <= 31) ? mIdx : 0)], false);
+            cEditParam* t0 = mpCharacterEdit->getEditParam();
+            if (t0 != nullptr) {
+                s32 t1 = t0->mVoice;
+                if (t1 == static_cast<int>(mUID)) {
+                    s32 t2 = mIdx;
+                    mpGuiCharacterEdit->mVoiceIndex = t2;
+                    mpGuiCharacterEdit->mVoiceSaveIdx = t1;
+                    mRefRadioButton.setSelect(t2, true);
+                    if (mpGuiCharacterEdit->mVCtrlPtrArray.elems[1] != nullptr) {
+                        mpGuiCharacterEdit->mVCtrlPtrArray.elems[1]->setCurrentPos(mIdx, false);
+                    }
+                    if (mRefSlider.isSliderLock()) {
+                        uGUICharacterEdit* t3 = mpGuiCharacterEdit;
+                        if (t3 != nullptr) {
+                            rSndPitchLimit* t4 = t3->getSndPitchLimit();
+                            if (t4 != nullptr) {
+                                sSound* t5 = sSound::getInstance();
+                                u32 t6 = mUID;
+                                cSndPitchLimitData* t7 = static_cast<sSoundExt*>(t5)->getSndPitchLimit(t4, t6, t3->mpCharacterEdit->getEditParam()->mBodyType);
+                                if (t7 != nullptr) {
+                                    mpGuiCharacterEdit->mVoiceSavePitch = ((1.0f / mRefSlider.mDiv) * static_cast<float>(t7->getLimitUpper() - t7->getLimitDowner())) + static_cast<float>(t7->getLimitDowner());
+                                } else {
+                                    mpGuiCharacterEdit->mVoiceSavePitch = 0.0f;
+                                }
+                            } else {
+                                mpGuiCharacterEdit->mVoiceSavePitch = 0.0f;
+                            }
+                        } else {
+                            mpGuiCharacterEdit->mVoiceSavePitch = 0.0f;
+                        }
+                    } else {
+                        uGUICharacterEdit* t8 = mpGuiCharacterEdit;
+                        if (t8 != nullptr) {
+                            s32 t9 = mRefSlider.getSliderPos();
+                            rSndPitchLimit* t10 = t8->getSndPitchLimit();
+                            if (t10 != nullptr) {
+                                sSound* t11 = sSound::getInstance();
+                                u32 t12 = mUID;
+                                cSndPitchLimitData* t13 = static_cast<sSoundExt*>(t11)->getSndPitchLimit(t10, t12, t8->mpCharacterEdit->getEditParam()->mBodyType);
+                                if (t13 != nullptr) {
+                                    mpGuiCharacterEdit->mVoiceSavePitch = ((static_cast<float>(t9) / mRefSlider.mDiv) * static_cast<float>(t13->getLimitUpper() - t13->getLimitDowner())) + static_cast<float>(t13->getLimitDowner());
+                                } else {
+                                    mpGuiCharacterEdit->mVoiceSavePitch = 0.0f;
+                                }
+                            } else {
+                                mpGuiCharacterEdit->mVoiceSavePitch = 0.0f;
+                            }
+                        } else {
+                            mpGuiCharacterEdit->mVoiceSavePitch = 0.0f;
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
 u32 uGUICharaEditPartsWrap::cPartsRadioSlider::evCtrlPartsDecide(cControl::Message* msg) {
@@ -1890,10 +2479,6 @@ u32 uGUICharaEditPartsWrap::cPartsRadioSlider::evCtrlPartsDecide(cControl::Messa
     return 0;
 }
 
-inline uGUICharaEditPartsWrap::cPartsRadioSlider::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUICharaEditPartsWrap::cPartsRadioSlider::MyDTI uGUICharaEditPartsWrap::cPartsRadioSlider::DTI("uGUICharaEditPartsWrap::cPartsRadioSlider", &::uGUICharaEditPartsWrap::cPartsBase::DTI, 1184ul, 0u, 0u);
-
 MtObject* uGUICharaEditPartsWrap::cPartsRadioSlider::MyDTI::newInstance() const {
     return new (16u) uGUICharaEditPartsWrap::cPartsRadioSlider;
 }
@@ -1902,13 +2487,8 @@ const MtDTI& uGUICharaEditPartsWrap::cReferenceUIRadioButtonExt::getDTI() const 
     return uGUICharaEditPartsWrap::cReferenceUIRadioButtonExt::DTI;
 }
 
-inline uGUICharaEditPartsWrap::cReferenceUIRadioButtonExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUICharaEditPartsWrap::cReferenceUIRadioButtonExt::MyDTI uGUICharaEditPartsWrap::cReferenceUIRadioButtonExt::DTI("uGUICharaEditPartsWrap::cReferenceUIRadioButtonExt", &::uGUIBase::cReferenceUIRadioButton::DTI, 248ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uGUICharaEditPartsWrap::cReferenceUIRadioButtonExt::MyDTI::newInstance() const {
-    DDON_STUB("uGUICharaEditPartsWrap::cReferenceUIRadioButtonExt::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUICharaEditPartsWrap::cReferenceUIRadioButtonExt::MyDTI::newInstance() const {
+    return new (16u) cReferenceUIRadioButtonExt;
 }
 
 const MtDTI& uGUICharaEditPartsWrap::cPartsMyName::getDTI() const {
@@ -1920,8 +2500,14 @@ void* uGUICharaEditPartsWrap::cPartsMyName::operator new(size_t sz, u32 align) {
 }
 
 uGUICharaEditPartsWrap::cPartsMyName::cPartsMyName() {
-    DDON_STUB("uGUICharaEditPartsWrap::cPartsMyName::cPartsMyName")
-    /* stub */
+    mNameInputRno = NAME_INPUT_SELECT;
+    mEdit = nGUIExt::CHARA_EDIT_NONE;
+    mpBottonCtrl = nullptr;
+    mpCtrlV = nullptr;
+    mpAnim = nullptr;
+    mpCheckMarks.elems[1] = nullptr;
+    mpCheckMarks.elems[0] = nullptr;
+    mpMsgNameCheck = nullptr;
 }
 
 __attribute__((noinline)) uGUICharaEditPartsWrap::cPartsMyName::~cPartsMyName() {
@@ -1951,14 +2537,42 @@ f32 uGUICharaEditPartsWrap::cPartsMyName::getSelectIdx(u32 idx, nCharacterEdit::
     }
 }
 
-__attribute__((weak)) MtVector2 uGUICharaEditPartsWrap::cPartsMyName::getPointerPos(uGUIBase* pBase) {
-    DDON_STUB("uGUICharaEditPartsWrap::cPartsMyName::getPointerPos")
-    __builtin_unreachable();
+MtVector2 uGUICharaEditPartsWrap::cPartsMyName::getPointerPos(uGUIBase* pBase) {
+    switch (mpCtrlV->getCurrentPos()) {
+    case 0:
+        return mTextFirst.getPointerPos();
+    case 1:
+        return mTextLast.getPointerPos();
+    default:
+        break;
+    }
+    return MtVector2::Zero;
 }
 
-__attribute__((weak)) void uGUICharaEditPartsWrap::cPartsMyName::moveInputParts() {
-    DDON_STUB("uGUICharaEditPartsWrap::cPartsMyName::moveInputParts")
-    /* stub */
+void uGUICharaEditPartsWrap::cPartsMyName::moveInputParts() {
+    mTextFirst.execute();
+    mTextLast.execute();
+    cVerticalList* v1_4 = mpCtrlV;
+    cControl* v2_4;
+    if (mNameInputRno != NAME_INPUT_NAME) {
+        if (v1_4 == nullptr) {
+            return;
+        } else {
+            v1_4->mCtrlF = v1_4->mCtrlF & 0xFFFFFFF7u;
+            v2_4 = v1_4;
+        }
+    } else {
+        if (v1_4 != nullptr) {
+            v1_4->mCtrlF = v1_4->mCtrlF | 8u;
+            v1_4->execute();
+        }
+        if (mpBottonCtrl == nullptr) {
+            return;
+        } else {
+            v2_4 = mpBottonCtrl;
+        }
+    }
+    v2_4->execute();
 }
 
 void uGUICharaEditPartsWrap::cPartsMyName::moveEventParts(u32 inputEvent) {
@@ -2035,7 +2649,6 @@ u32 uGUICharaEditPartsWrap::cPartsMyName::evCtrlPartsMouseClick(cControl::Messag
 }
 
 void uGUICharaEditPartsWrap::cPartsMyName::evInputPartsOpen() {
-    // Approximate from the ELF
     mTextFirst.uGUIBase::cReferenceUITextBox::setFocus(false);
     if (static_cast<unsigned int>(strlen(mTextFirst.mMsg.ptr())) != 0) {
         mpGuiCharacterEdit->mNameInputed[0] = true;
@@ -2070,7 +2683,7 @@ void uGUICharaEditPartsWrap::cPartsMyName::evInputPartsDecide() {
     }
 }
 
-__attribute__((weak)) void uGUICharaEditPartsWrap::cPartsMyName::evInputPartsClose() {
+void uGUICharaEditPartsWrap::cPartsMyName::evInputPartsClose() {
     if (mpCharacterEdit == nullptr) {
         return;
     }
@@ -2090,7 +2703,7 @@ __attribute__((weak)) void uGUICharaEditPartsWrap::cPartsMyName::evInputPartsClo
     checkNameInvalid();
 }
 
-__attribute__((weak)) void uGUICharaEditPartsWrap::cPartsMyName::evInputNameInputCancel() {
+void uGUICharaEditPartsWrap::cPartsMyName::evInputNameInputCancel() {
     mTextFirst.closeKeyboard(true);
     mTextLast.closeKeyboard(true);
     MtString str;
@@ -2106,27 +2719,18 @@ __attribute__((weak)) void uGUICharaEditPartsWrap::cPartsMyName::evInputNameInpu
     checkNameInvalid();
 }
 
-__attribute__((weak)) void uGUICharaEditPartsWrap::cPartsMyName::callbackApplyUndoRedo(cUndoData& undoData) {
+void uGUICharaEditPartsWrap::cPartsMyName::callbackApplyUndoRedo(cUndoData& undoData) {
 }
 
-__attribute__((weak)) void uGUICharaEditPartsWrap::cPartsMyName::callbackEditDefault() {
+void uGUICharaEditPartsWrap::cPartsMyName::callbackEditDefault() {
 }
 
-inline uGUICharaEditPartsWrap::cPartsMyName::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUICharaEditPartsWrap::cPartsMyName::MyDTI uGUICharaEditPartsWrap::cPartsMyName::DTI("uGUICharaEditPartsWrap::cPartsMyName", &::uGUICharaEditPartsWrap::cPartsBase::DTI, 1000ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uGUICharaEditPartsWrap::cPartsMyName::MyDTI::newInstance() const {
-    DDON_STUB("uGUICharaEditPartsWrap::cPartsMyName::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUICharaEditPartsWrap::cPartsMyName::MyDTI::newInstance() const {
+    return new (16u) uGUICharaEditPartsWrap::cPartsMyName;
 }
 
 const MtDTI& uGUICharaEditPartsWrap::cPartsHList::getDTI() const {
     return uGUICharaEditPartsWrap::cPartsHList::DTI;
-}
-
-uGUICharaEditPartsWrap::cPartsHList::~cPartsHList() {
-    // Approximate from the ELF
 }
 
 void uGUICharaEditPartsWrap::cPartsHList::setFocus(bool b) {
@@ -2139,19 +2743,93 @@ void uGUICharaEditPartsWrap::cPartsHList::setFocus(bool b) {
     mpUnit->setSequenceId(t0, static_cast<u32>(!b ? 6 : 4), false);
 }
 
-__attribute__((weak)) MtVector2 uGUICharaEditPartsWrap::cPartsHList::getPointerPos(uGUIBase* pBase) {
-    DDON_STUB("uGUICharaEditPartsWrap::cPartsHList::getPointerPos")
-    __builtin_unreachable();
+MtVector2 uGUICharaEditPartsWrap::cPartsHList::getPointerPos(uGUIBase* pBase) {
+    if (pBase != nullptr) {
+        return uGUIBase::getInstanceScreenPos(static_cast<cGUIInstance*>(mpInstance), MtVector3::Zero);
+    } else {
+        return MtVector2::Zero;
+    }
 }
+
+MtObject* uGUICharaEditPartsWrap::cPartsHList::MyDTI::newInstance() const {
+    return new (16u) uGUICharaEditPartsWrap::cPartsHList;
+}
+
+inline uGUICharaEditPartsWrap::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUICharaEditPartsWrap::MyDTI uGUICharaEditPartsWrap::DTI("uGUICharaEditPartsWrap", &::uGUIBase::DTI, 2256ul, 0u, 0u);
+
+inline uGUICharaEditPartsWrap::cDupliObjectBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUICharaEditPartsWrap::cDupliObjectBase::MyDTI uGUICharaEditPartsWrap::cDupliObjectBase::DTI("uGUICharaEditPartsWrap::cDupliObjectBase", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline uGUICharaEditPartsWrap::cPartsBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUICharaEditPartsWrap::cPartsBase::MyDTI uGUICharaEditPartsWrap::cPartsBase::DTI("uGUICharaEditPartsWrap::cPartsBase", &::uGUIBase::cSupportBase::DTI, 224ul, 0u, 0u);
+
+inline uGUICharaEditPartsWrap::cPartsDupliBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUICharaEditPartsWrap::cPartsDupliBase::MyDTI uGUICharaEditPartsWrap::cPartsDupliBase::DTI("uGUICharaEditPartsWrap::cPartsDupliBase", &::uGUICharaEditPartsWrap::cPartsBase::DTI, 280ul, 0u, 0u);
+
+inline uGUICharaEditPartsWrap::cPartsSlider::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUICharaEditPartsWrap::cPartsSlider::MyDTI uGUICharaEditPartsWrap::cPartsSlider::DTI("uGUICharaEditPartsWrap::cPartsSlider", &::uGUICharaEditPartsWrap::cPartsBase::DTI, 576ul, 0u, 0u);
+
+inline uGUICharaEditPartsWrap::cPartsPulldown::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUICharaEditPartsWrap::cPartsPulldown::MyDTI uGUICharaEditPartsWrap::cPartsPulldown::DTI("uGUICharaEditPartsWrap::cPartsPulldown", &::uGUICharaEditPartsWrap::cPartsBase::DTI, 1792ul, 0u, 0u);
+
+inline uGUICharaEditPartsWrap::cPartsImage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUICharaEditPartsWrap::cPartsImage::MyDTI uGUICharaEditPartsWrap::cPartsImage::DTI("uGUICharaEditPartsWrap::cPartsImage", &::uGUICharaEditPartsWrap::cPartsDupliBase::DTI, 472ul, 0u, 0u);
+
+inline uGUICharaEditPartsWrap::cPartsImage::cObject::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUICharaEditPartsWrap::cPartsImage::cObject::MyDTI uGUICharaEditPartsWrap::cPartsImage::cObject::DTI("uGUICharaEditPartsWrap::cPartsImage::cObject", &::uGUICharaEditPartsWrap::cDupliObjectBase::DTI, 104ul, 0u, 0u);
+
+inline uGUICharaEditPartsWrap::cPartsColor::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUICharaEditPartsWrap::cPartsColor::MyDTI uGUICharaEditPartsWrap::cPartsColor::DTI("uGUICharaEditPartsWrap::cPartsColor", &::uGUICharaEditPartsWrap::cPartsDupliBase::DTI, 464ul, 0u, 0u);
+
+inline uGUICharaEditPartsWrap::cPartsColor::cObject::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUICharaEditPartsWrap::cPartsColor::cObject::MyDTI uGUICharaEditPartsWrap::cPartsColor::cObject::DTI("uGUICharaEditPartsWrap::cPartsColor::cObject", &::uGUICharaEditPartsWrap::cDupliObjectBase::DTI, 96ul, 0u, 0u);
+
+inline uGUICharaEditPartsWrap::cPartsColorEye::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUICharaEditPartsWrap::cPartsColorEye::MyDTI uGUICharaEditPartsWrap::cPartsColorEye::DTI("uGUICharaEditPartsWrap::cPartsColorEye", &::uGUICharaEditPartsWrap::cPartsColor::DTI, 480ul, 0u, 0u);
+
+inline uGUICharaEditPartsWrap::cPartsColorHairAll::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUICharaEditPartsWrap::cPartsColorHairAll::MyDTI uGUICharaEditPartsWrap::cPartsColorHairAll::DTI("uGUICharaEditPartsWrap::cPartsColorHairAll", &::uGUICharaEditPartsWrap::cPartsColor::DTI, 480ul, 0u, 0u);
 
 inline uGUICharaEditPartsWrap::cPartsHList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uGUICharaEditPartsWrap::cPartsHList::MyDTI uGUICharaEditPartsWrap::cPartsHList::DTI("uGUICharaEditPartsWrap::cPartsHList", &::uGUICharaEditPartsWrap::cPartsBase::DTI, 232ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUICharaEditPartsWrap::cPartsHList::MyDTI::newInstance() const {
-    DDON_STUB("uGUICharaEditPartsWrap::cPartsHList::MyDTI::newInstance")
-    return nullptr;
-}
+inline uGUICharaEditPartsWrap::cPartsMask::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUICharaEditPartsWrap::cPartsMask::MyDTI uGUICharaEditPartsWrap::cPartsMask::DTI("uGUICharaEditPartsWrap::cPartsMask", &::uGUICharaEditPartsWrap::cPartsBase::DTI, 296ul, 0u, 0u);
+
+inline uGUICharaEditPartsWrap::cPartsRadioButton::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUICharaEditPartsWrap::cPartsRadioButton::MyDTI uGUICharaEditPartsWrap::cPartsRadioButton::DTI("uGUICharaEditPartsWrap::cPartsRadioButton", &::uGUICharaEditPartsWrap::cPartsBase::DTI, 472ul, 0u, 0u);
+
+inline uGUICharaEditPartsWrap::cPartsRadioSlider::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUICharaEditPartsWrap::cPartsRadioSlider::MyDTI uGUICharaEditPartsWrap::cPartsRadioSlider::DTI("uGUICharaEditPartsWrap::cPartsRadioSlider", &::uGUICharaEditPartsWrap::cPartsBase::DTI, 1184ul, 0u, 0u);
+
+inline uGUICharaEditPartsWrap::cPartsMyName::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUICharaEditPartsWrap::cPartsMyName::MyDTI uGUICharaEditPartsWrap::cPartsMyName::DTI("uGUICharaEditPartsWrap::cPartsMyName", &::uGUICharaEditPartsWrap::cPartsBase::DTI, 1000ul, 0u, 0u);
+
+inline uGUICharaEditPartsWrap::cReferenceUIEditSliderExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUICharaEditPartsWrap::cReferenceUIEditSliderExt::MyDTI uGUICharaEditPartsWrap::cReferenceUIEditSliderExt::DTI("uGUICharaEditPartsWrap::cReferenceUIEditSliderExt", &::uGUIBase::cReferenceUIEditSlider::DTI, 344ul, 0u, 0u);
+
+inline uGUICharaEditPartsWrap::cReferenceUIRadioButtonExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUICharaEditPartsWrap::cReferenceUIRadioButtonExt::MyDTI uGUICharaEditPartsWrap::cReferenceUIRadioButtonExt::DTI("uGUICharaEditPartsWrap::cReferenceUIRadioButtonExt", &::uGUIBase::cReferenceUIRadioButton::DTI, 248ul, 0u, 0u);
 
 template MtTypedArray<uGUICharaEditPartsWrap::cDupliObjectBase>::~MtTypedArray();
 

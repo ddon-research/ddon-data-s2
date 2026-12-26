@@ -18,6 +18,7 @@ class cControl;
 class cGUIInstAnimation;
 class cGUIInstNull;
 class cGUIObjMessage;
+class cMenuEntryBoardRecruit;
 class rGUI;
 
 // Declarations
@@ -34,6 +35,7 @@ using u32 = unsigned int;
 
 class uGUIEntryBoardPopRecruit : public uGUIsMenuBase
 {
+    friend class cMenuEntryBoardRecruit;
 public:
     enum PR
     {

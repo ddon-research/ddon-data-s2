@@ -249,6 +249,11 @@ inline uGUIBazaarPopItemList::cItemPrice::cItemPrice() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "sGUIExt.h"
+
+inline MT_CTSTR uGUIBazaarPopItemList::getCmnMsg(u32 index) {
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), index);
+}
 
 inline MtAllocator* uGUIBazaarPopItemList::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIBazaarPopItemList::DTI);

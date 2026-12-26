@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uSkyCloud.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtColor.h"
@@ -12,6 +13,9 @@
 #include "../../XFramework/cUnit.h"
 #include "../../XFramework/nDrawConstantTable.h"
 #include "../../XFramework/nDrawMaterial.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/sUnit.h"
 #include "sUnitExt.h"
 #include "sWeatherManager.h"
@@ -29,7 +33,6 @@ void* uSkyCloudModel::operator new(size_t sz, u32 align) {
 }
 
 uSkyCloudModel::uSkyCloudModel() {
-    // Approximate from the ELF
     mWeatherID = -1;
     mDayOnly = false;
     mViewType = 0;
@@ -72,9 +75,44 @@ void uSkyCloudModel::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mFogAddRate", &mFogAddRate, 0u, 0u);
 }
 
-__attribute__((weak)) void uSkyCloudModel::move() {
-    DDON_STUB("uSkyCloudModel::move")
-    /* stub */
+void uSkyCloudModel::move() {
+    if (sWeatherManager::getInstance() == nullptr) {
+        return;
+    }
+    const s32 weather_id = sWeatherManager::getInstance()->getWeatherID();
+    const s32 weather_id_old = sWeatherManager::getInstance()->getWeatherIDOld();
+    f32 transparency = 0.0f;
+    if (mWeatherID == weather_id) {
+        transparency = sWeatherManager::getInstance()->getWeatherBlend();
+    } else if (mWeatherID == weather_id_old) {
+        transparency = 1.0f - sWeatherManager::getInstance()->getWeatherBlend();
+    }
+    switch (mViewType) {
+    case 1:
+        transparency *= 1.0f - sWeatherManager::getInstance()->getDayNightBlendRate();
+        break;
+    case 2:
+        transparency *= sWeatherManager::getInstance()->getDayNightBlendRate();
+        break;
+    }
+    setTransparency(transparency);
+    if (transparency == 0.0f) {
+        return;
+    }
+    uBaseModel::move();
+    mSunDir = sWeatherManager::getInstance()->getSunDirection();
+    mSunColor = sWeatherManager::getInstance()->getSunScatteredColorCloud();
+    mSunColor *= mSunColorScale;
+    MtColorF rgb(mSunColor.x, mSunColor.y, mSunColor.z);
+    MtColorHLS hls(rgb);
+    hls.s *= mSaturationScale;
+    rgb = hls.toRGB();
+    mSunColor.x = rgb.r;
+    mSunColor.y = rgb.g;
+    mSunColor.z = rgb.b;
+    mSunColor *= mIntensityScale;
+    mAmbColor = sWeatherManager::getInstance()->getSkyAmbientColor(mAmbColorHeight, mAmbColorScale);
+    mPos.y = sWeatherManager::getInstance()->getCloudHeightOffset();
 }
 
 __attribute__((weak)) void uSkyCloudModel::draw(cDraw* pdraw) {
@@ -82,9 +120,10 @@ __attribute__((weak)) void uSkyCloudModel::draw(cDraw* pdraw) {
     /* stub */
 }
 
-__attribute__((weak)) void uSkyCloudModel::setup() {
-    DDON_STUB("uSkyCloudModel::setup")
-    /* stub */
+void uSkyCloudModel::setup() {
+    this->cUnit::setup();
+    mMaxLightNum = getHitLightToModel();
+    sUnit::getInstance()->setUnitGroupBit(static_cast<cUnit*>(this), sUnitExt::GPT_SCR);
 }
 
 __attribute__((weak)) void uSkyCloudModel::setCommonState(cDraw* pdraw) {
@@ -101,7 +140,6 @@ inline uSkyCloudModel::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 uSkyCloudModel::MyDTI uSkyCloudModel::DTI("uSkyCloudModel", &::uBaseModel::DTI, 4640ul, 0u, 0u);
 
 MtObject* uSkyCloudModel::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) uSkyCloudModel;
 }
 

@@ -281,10 +281,6 @@ inline void* rDDOModelMontage::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline u32 rDDOModelMontage::getModelType() {
-    return this->mpHeader->modelType;
-}
-
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
@@ -304,4 +300,8 @@ inline void rDDOModelMontage::operator delete(void* p_addr) {
 inline rDDOModelMontage::rDDOModelMontage() {
     this->::cResource::setAttribute(16u);
     this->mpHeader = nullptr;
+}
+
+inline u32 rDDOModelMontage::getModelType() {
+    return this->mpHeader->modelType;
 }

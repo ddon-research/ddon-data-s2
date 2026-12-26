@@ -65,6 +65,7 @@ public:
 public:
     class cQuestResource : public MtObject
     {
+        friend class cQuestResourceManager;
     public:
         class MyDTI;
     public:
@@ -138,6 +139,7 @@ public:
 public:
     class cQuestContentResource : public MtObject
     {
+        friend class cQuestResourceManager;
     public:
         class MyDTI;
     public:
@@ -314,6 +316,65 @@ inline u32 cQuestResourceManager::cQuestContentResource::getContentSubCategory()
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "sArchiveManager.h"
+
+inline void cQuestResourceManager::deleteInstanceQuestResource(cQuestResourceManager::cQuestResource* * pResource) {
+    if (*pResource != nullptr) {
+        mQuestResourceNum--;
+        delete *pResource;
+        *pResource = nullptr;
+    }
+}
+
+inline cQuestResourceManager::cQuestContentResource* cQuestResourceManager::getQuestContentResource(u32 ContentCategory, u32 ContentSubCategory) const {
+    for (u32 i = 0; i < mContentResource.length(); i++) {
+        cQuestContentResource* pRes = static_cast<cQuestContentResource*>(mContentResource.MtArray::operator[](i));
+        if (pRes != nullptr && pRes->mContentCategory == ContentCategory && pRes->mContentSubCategory == ContentSubCategory) {
+            return pRes;
+        }
+    }
+    return nullptr;
+}
+
+inline cQuestResourceManager::cQuestResource* cQuestResourceManager::getQuestResource(nQuest::QUEST_ID questId) const {
+    for (u32 i = 0; i < 200; i++) {
+        if (mpQuestResource[i] == nullptr || mpQuestResource[i]->getQuestId() != questId) {
+            continue;
+        }
+        return mpQuestResource[i];
+    }
+    return nullptr;
+}
+
+inline void cQuestResourceManager::cQuestContentResource::setIsContentRelease(bool isContentRelease) {
+    mIsContentRelease = isContentRelease;
+}
+
+inline cQuestResourceManager::cQuestResource::cQuestResource() : mArcTicket(sArchiveManager::INVALID_TICKET), mCreateTime(0), mpQuestText(nullptr), mpQuestTextDetail(nullptr), mpQuestMessageData(nullptr), mpQuestExmineData(nullptr), mpPawnQuestTalk(nullptr), mQuestId(0u), mIsFinishedLoading(false) {
+}
+
+inline cTalkMsgData* cQuestResourceManager::cQuestResource::getExmineData() const {
+    return mpQuestExmineData;
+}
+
+inline cTalkMsgData* cQuestResourceManager::cQuestResource::getMessageData() const {
+    return mpQuestMessageData;
+}
+
+inline rPawnQuestTalk* cQuestResourceManager::cQuestResource::getPawnQuestTalk() const {
+    return mpPawnQuestTalk;
+}
+
+inline nQuest::QUEST_ID cQuestResourceManager::cQuestResource::getQuestId() const {
+    return mQuestId;
+}
+
+inline bool cQuestResourceManager::cQuestResource::isFinishedLoading() const {
+    return mIsFinishedLoading;
+}
+
+inline void* cQuestResourceManager::cQuestResource::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cQuestResourceManager::cQuestResource::DTI)->memAlloc(sz, align, ::cQuestResourceManager::cQuestResource::DTI.::MtDTI::getID());
+}
 
 inline MtAllocator* cQuestResourceManager::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cQuestResourceManager::DTI);

@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uCorePointSearch.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -14,6 +15,9 @@
 #include "cpComponent.h"
 #include "cpObjCollision.h"
 #include "../../generated/shared/nDDOMath.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/sCamera.h"
 #include "sCameraExt.h"
 #include "uCameraGame.h"
@@ -62,9 +66,10 @@ void uCorePointSearch::callbackAttackTest(cHitInfo* pHitInfo) {
     mpOwnerHm->searchCorepoint(pHitInfo);
 }
 
-__attribute__((weak)) void uCorePointSearch::setup() {
-    DDON_STUB("uCorePointSearch::setup")
-    /* stub */
+void uCorePointSearch::setup() {
+    this->uDDOModel::setup();
+    getObjCollisionPtr()->mHitGroup = 0;
+    this->uDDOModel::update.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::uCorePointSearch::update, "");
 }
 
 __attribute__((weak)) void uCorePointSearch::update() {
@@ -114,13 +119,8 @@ const MtDTI& uCorePointSearch::cCoreSearchInfo::getDTI() const {
     return uCorePointSearch::cCoreSearchInfo::DTI;
 }
 
-__attribute__((weak)) void uCorePointSearch::cCoreSearchInfo::operator delete(void* p_addr) {
+void uCorePointSearch::cCoreSearchInfo::operator delete(void* p_addr) {
     uCorePointSearch::cCoreSearchInfo::getAllocator()->memFree(p_addr);
-}
-
-uCorePointSearch::cCoreSearchInfo::~cCoreSearchInfo() {
-    DDON_STUB("uCorePointSearch::cCoreSearchInfo::~cCoreSearchInfo")
-    /* stub */
 }
 
 inline uCorePointSearch::cCoreSearchInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -128,7 +128,6 @@ inline uCorePointSearch::cCoreSearchInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDT
 uCorePointSearch::cCoreSearchInfo::MyDTI uCorePointSearch::cCoreSearchInfo::DTI("uCorePointSearch::cCoreSearchInfo", &::MtObject::DTI, 64ul, 0u, 0u);
 
 MtObject* uCorePointSearch::cCoreSearchInfo::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) uCorePointSearch::cCoreSearchInfo;
 }
 

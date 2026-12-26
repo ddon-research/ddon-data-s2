@@ -220,6 +220,54 @@ inline s32 rSoundHitInfo::cSoundHitInfo::getEtc01() const {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline s32 rSoundHitInfo::cSoundHitInfo::getAalche() const {
+    return mAalche;
+}
+
+inline s32 rSoundHitInfo::cSoundHitInfo::getBody() const {
+    return mBody;
+}
+
+inline s32 rSoundHitInfo::cSoundHitInfo::getBone() const {
+    return mBone;
+}
+
+inline s32 rSoundHitInfo::cSoundHitInfo::getEtc03() const {
+    return mEtc03;
+}
+
+inline s32 rSoundHitInfo::cSoundHitInfo::getIce() const {
+    return mIce;
+}
+
+inline s32 rSoundHitInfo::cSoundHitInfo::getIron() const {
+    return mIron;
+}
+
+inline s32 rSoundHitInfo::cSoundHitInfo::getSmoke() const {
+    return mSmoke;
+}
+
+inline s32 rSoundHitInfo::cSoundHitInfo::getStone() const {
+    return mStone;
+}
+
+inline s32 rSoundHitInfo::cSoundHitInfo::getWater() const {
+    return mWater;
+}
+
+inline s32 rSoundHitInfo::cSoundHitInfo::getWeek1() const {
+    return mWeek1;
+}
+
+inline s32 rSoundHitInfo::cSoundHitInfo::getWeek2() const {
+    return mWeek2;
+}
+
+inline s32 rSoundHitInfo::cSoundHitInfo::getWood() const {
+    return mWood;
+}
+
 inline void* rSoundHitInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rSoundHitInfo::DTI)->memAlloc(sz, align, ::rSoundHitInfo::DTI.::MtDTI::getID());
 }

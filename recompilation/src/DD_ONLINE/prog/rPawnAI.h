@@ -221,8 +221,54 @@ inline void* rPawnAIAction::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../XFramework/cResource.h"
 
+inline cPawnAIAction::cPawnAIAction() {
+    mPawnActID = 0u;
+    mLifeFrame = 600.0f;
+    mStandOffFrame = 120.0f;
+    mPawnAIActComCtrlOrderID = 0u;
+    mEnableJobFlag = 0u;
+    mUseRate = 100;
+    mUseRangeMin = 0.0f;
+    mUseRangeMax = 0.0f;
+    mEnableJobCharge = 0u;
+    mpActInters.setAutoDelete(true);
+    mJustRangeActNo = -1;
+    mJustRangeJob = 255;
+    mPawnAIActCancelFlag.clear(1u);
+    mProperTargetType = 0u;
+    mStaminaRateMin = 0.0f;
+    mStaminaRateMax = 1.0f;
+    mUseRateFromStaminaVeryLow = 100.0f;
+    mUseRateFromStaminaLow = 100.0f;
+    mUseRateFromStaminaMiddleLow = 100.0f;
+    mUseRateFromStaminaMiddleHigh = 100.0f;
+    mUseRateFromStaminaHigh = 100.0f;
+    mUseRateFromStaminaVeryHigh = 100.0f;
+    mSupportHpRateMin = 0.0f;
+    mSupportHpRateMax = 1.0f;
+    mAIPawnGroupThinkID = 0u;
+}
+
+inline cPawnAIAction* cPawnAIAction::findActInterfaceFromID(rPawnAIAction* pRes, u32 id) {
+    u32 num = pRes->getDataNum();
+    for (u32 i = 0; i < num; i++) {
+        cPawnAIAction* p_act = pRes->getData(i);
+        if (p_act == nullptr) {
+            continue;
+        }
+        if (p_act->mPawnActID == id) {
+            return p_act;
+        }
+    }
+    return nullptr;
+}
+
 inline void cPawnAIAction::operator delete[](void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cPawnAIAction::DTI)->memFree(p_addr);
+}
+
+inline void* cPawnAIAction::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cPawnAIAction::DTI)->memAlloc(sz, align, ::cPawnAIAction::DTI.getID());
 }
 
 inline void* cPawnAIAction::operator new[](size_t sz, u32 align) {

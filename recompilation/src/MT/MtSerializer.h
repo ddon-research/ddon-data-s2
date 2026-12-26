@@ -327,3 +327,14 @@ inline bool MtSerializer::isClassInst(u32 id) {
 inline void MtSerializer::setClassInst(u32 id) {
     mClassID[id].binst = 1;
 }
+
+inline MtObject* MtSerializer::XmlHandler::getObject() {
+    return mpObject;
+}
+
+inline MtSerializer::XmlHandler::Context::Context() {
+    // unproven
+    mpArray = nullptr;
+    mCount = 0;
+    mEnable = true;
+}

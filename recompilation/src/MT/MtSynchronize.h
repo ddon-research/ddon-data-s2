@@ -26,18 +26,23 @@ class aStage;
 class cAIService;
 class cAISvDynamicPathFinding;
 namespace cAcquirement { class cSkillDataBase; }
+class cBrowserPS4;
 namespace cEvaluationName { class cEvaluation; }
 class cNetGameServer;
 class cSoundLimitter;
+class cSoundMeterRms;
 class cUnitPtrHolder;
 class cZoneMultiStack;
+namespace nNetwork { class BlockPool; }
 namespace nNetwork { class VoiceChat; }
 namespace nPhysics { class System; }
 struct pthread_mutex;
+class rSoundSource;
 class rSoundSourceStreamAT9;
 class sAI;
 class sAIExt;
 class sAIPawnSys;
+class sAIPawnTalkMgr;
 class sArchiveManager;
 class sAreaHit;
 class sBakingJointOrder;
@@ -55,6 +60,7 @@ class sEffectExt;
 class sGUI;
 class sGUIExt;
 class sGame;
+class sGpuParticle;
 class sGrass;
 class sInputManager;
 class sItemManager;
@@ -62,6 +68,7 @@ class sLightExt;
 class sLockOnManager;
 class sMain;
 class sNetwork;
+class sNetworkExt;
 class sObjCollision;
 class sOccluder;
 class sOmManager;
@@ -83,7 +90,10 @@ class sUnitManager;
 class sWeatherManager;
 class sZone;
 class sZoneUnitCtrl;
+class uCameraGame;
+class uGUIDamage;
 class uGUIMenuComm;
+class uHuman;
 class uOmSwingInstancing;
 class uSoundSubMixer;
 namespace via { class Request; }
@@ -170,17 +180,22 @@ class MtCriticalSection
     friend class cAIService;
     friend class cAISvDynamicPathFinding;
     friend class cAcquirement::cSkillDataBase;
+    friend class cBrowserPS4;
     friend class cEvaluationName::cEvaluation;
     friend class cNetGameServer;
     friend class cSoundLimitter;
+    friend class cSoundMeterRms;
     friend class cUnitPtrHolder;
     friend class cZoneMultiStack;
+    friend class nNetwork::BlockPool;
     friend class nNetwork::VoiceChat;
     friend class nPhysics::System;
+    friend class rSoundSource;
     friend class rSoundSourceStreamAT9;
     friend class sAI;
     friend class sAIExt;
     friend class sAIPawnSys;
+    friend class sAIPawnTalkMgr;
     friend class sArchiveManager;
     friend class sAreaHit;
     friend class sBakingJointOrder;
@@ -198,6 +213,7 @@ class MtCriticalSection
     friend class sGUI;
     friend class sGUIExt;
     friend class sGame;
+    friend class sGpuParticle;
     friend class sGrass;
     friend class sInputManager;
     friend class sItemManager;
@@ -205,6 +221,7 @@ class MtCriticalSection
     friend class sLockOnManager;
     friend class sMain;
     friend class sNetwork;
+    friend class sNetworkExt;
     friend class sObjCollision;
     friend class sOccluder;
     friend class sOmManager;
@@ -226,7 +243,10 @@ class MtCriticalSection
     friend class sWeatherManager;
     friend class sZone;
     friend class sZoneUnitCtrl;
+    friend class uCameraGame;
+    friend class uGUIDamage;
     friend class uGUIMenuComm;
+    friend class uHuman;
     friend class uOmSwingInstancing;
     friend class uSoundSubMixer;
     friend class via::module::http_patch::FileController;
@@ -267,4 +287,39 @@ inline void MtCriticalSection::unlock() {
     if (scePthreadMutexUnlock(&mCSection) != 0) {
         abort();
     }
+}
+
+#include <_pthread.h>
+#include <stdlib.h>
+inline MtCriticalSection::~MtCriticalSection() {
+    if (scePthreadMutexDestroy(&mCSection) != 0) {
+        abort();
+    }
+}
+
+#include <kernel.h>
+inline MtAutoCriticalSection::MtAutoCriticalSection(MtCriticalSection* pcs) {
+    mpCSection = pcs;
+    mpCSection->lock();
+}
+
+inline MtAutoCriticalSection::~MtAutoCriticalSection() {
+    mpCSection->unlock();
+}
+
+inline MtSemaphore::MtSemaphore(const u32 initial_count, const u32 maximum_count, MT_CTSTR name) {
+    u32 attr = 1;
+    if (name != nullptr) {
+        sceKernelCreateSema(&mHandle, name, attr, initial_count, maximum_count, nullptr);
+    } else {
+        sceKernelCreateSema(&mHandle, "", attr, initial_count, maximum_count, nullptr);
+    }
+}
+
+inline void MtSemaphore::release(const u32 count) {
+    sceKernelSignalSema(mHandle, count);
+}
+
+inline MtSemaphore::~MtSemaphore() {
+    sceKernelDeleteSema(mHandle);
 }

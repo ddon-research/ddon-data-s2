@@ -37,6 +37,7 @@ class cModelList;
 class cObjHitCache;
 class cResource;
 class cShrinkBlowValue;
+class cpHpDamageCtrl;
 class rAdjLimitParam;
 class rAdjustParam;
 class rAttackParam;
@@ -78,6 +79,7 @@ using u64 = __uint64_t;
 
 class sObjCollision : public cSystem
 {
+    friend class cpHpDamageCtrl;
 public:
     enum SYS_PARAM_TYPE
     {
@@ -445,13 +447,166 @@ inline sObjCollision* sObjCollision::getInstance() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../MT/MtProperty.h"
+#include "../../MT/MtPropertyList.h"
 #include "../../XFramework/cResource.h"
 #include "rAdjustParam.h"
 #include "rCalcDamage.h"
 #include "rCaughtDamageRateRefTbl.h"
 #include "rCaughtDamageRateTbl.h"
+#include "rCollNode.h"
 #include "rDmVecWeightParam.h"
 #include "rEmDamageDirInfo.h"
+
+template <typename T>
+const MtDTI& sObjCollision::cParamInfo<T>::getDTI() const {
+    return sObjCollision::cParamInfo<T>::DTI;
+}
+
+template <typename T>
+inline sObjCollision::cParamInfo<T>::cParamInfo() {
+    this->mpParam = nullptr;
+    this->registNum = 0;
+    this->mUID = 0;
+}
+
+template <typename T>
+inline void* sObjCollision::cParamInfo<T>::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::sObjCollision::cParamInfo<T>::DTI)->memAlloc(sz, align, ::sObjCollision::cParamInfo<T>::DTI.MtDTI::getID());
+}
+
+template <typename rParamType>
+const MtDTI& sObjCollision::cParamInfoManager<rParamType>::getDTI() const {
+    return sObjCollision::cParamInfoManager<rParamType>::DTI;
+}
+
+template <typename rParamType>
+inline sObjCollision::cParamInfoManager<rParamType>::cParamInfoManager() {
+    mTableInfoArray.clear(true);
+    mTableInfoArray.setAutoDelete(true);
+    mTableInfoArray.reserve(DEFAULT_RESERVE_SIZE);
+}
+
+template <typename rParamType>
+inline MtAllocator* sObjCollision::cParamInfoManager<rParamType>::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(DTI);
+}
+
+template <typename rParamType>
+inline void* sObjCollision::cParamInfoManager<rParamType>::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, DTI.getID());
+}
+
+inline u32 sObjCollision::getCntCheatInvFlagGold_PL() const {
+    // unproven
+    return mCntCheatInvFlagGold_PL;
+}
+
+inline u32 sObjCollision::getCntCheatInvFlag_EM() const {
+    // unproven
+    return mCntCheatInvFlag_EM;
+}
+
+inline u32 sObjCollision::getCntCheatInvFlag_Other() const {
+    // unproven
+    return mCntCheatInvFlag_Other;
+}
+
+inline u32 sObjCollision::getCntCheatInvFlag_PL() const {
+    // unproven
+    return mCntCheatInvFlag_PL;
+}
+
+inline rCalcDamageLvAdj* sObjCollision::getDmLvAdjRes() const {
+    return this->mpDmLvAdjRes;
+}
+
+inline const cEmDamageDirInfo* sObjCollision::getEmDamageDirInfo(nEnemy::EM_CLASS_TYPE emType, nObjCollision::SHRINK_BLOW_TYPE reaction) {
+    if (mpEmDamageDirInfo == nullptr) {
+        return nullptr;
+    }
+    u32 dataNum = mpEmDamageDirInfo->getDataNum();
+    for (u32 i = 0; i < dataNum; ++i) {
+        const cEmDamageDirInfo* pData = mpEmDamageDirInfo->getData(i);
+        if (pData == nullptr) {
+            continue;
+        }
+        if (pData->mEmCategory == emType && pData->mDmReactionType == reaction) {
+            return pData;
+        }
+    }
+    return nullptr;
+}
+
+inline u32 sObjCollision::getPathID(const cResource* pRes) const {
+    return static_cast<u32>(pRes->getID() & 0xFFFFFFFF);
+}
+
+inline void sObjCollision::registCollNodeTable(rCollNode* pTable, bool isUseResID) {
+    if (mpCollNodeManager == nullptr || pTable == nullptr) {
+        return;
+    }
+    if (pTable->getDataNum() == 0) {
+        return;
+    }
+    u64 uID;
+    if (isUseResID) {
+        uID = getPathID(pTable);
+        pTable->mUParam64[0] = uID;
+    } else {
+        uID = pTable->mUParam64[0];
+    }
+    mpCollNodeManager->registParam(pTable, uID);
+}
+
+inline void sObjCollision::setCntCheatDamageBig(u32 NewValue) {
+    // unproven
+    mCntCheatDamageBig = NewValue;
+}
+
+inline void sObjCollision::setCntCheatDead_EM(u32 NewValue) {
+    // unproven
+    mCntCheatDead_EM = NewValue;
+}
+
+inline void sObjCollision::setCntCheatHpAlter_EM(u32 NewValue) {
+    mCntCheatHpAlter_EM = NewValue;
+}
+
+inline void sObjCollision::setCntCheatHpAlter_Other(u32 NewValue) {
+    // unproven
+    mCntCheatHpAlter_Other = NewValue;
+}
+
+inline void sObjCollision::setCntCheatHpAlter_PL(u32 NewValue) {
+    // unproven
+    mCntCheatHpAlter_PL = NewValue;
+}
+
+inline void sObjCollision::setCntCheatHpZero_EM(u32 NewValue) {
+    // unproven
+    mCntCheatHpZero_EM = NewValue;
+}
+
+inline void sObjCollision::setCntCheatInvFlagGold_PL(u32 NewValue) {
+    // unproven
+    mCntCheatInvFlagGold_PL = NewValue;
+}
+
+inline void sObjCollision::setCntCheatInvFlag_EM(u32 NewValue) {
+    // unproven
+    mCntCheatInvFlag_EM = NewValue;
+}
+
+inline void sObjCollision::setCntCheatInvFlag_Other(u32 NewValue) {
+    // unproven
+    mCntCheatInvFlag_Other = NewValue;
+}
+
+inline void sObjCollision::setCntCheatInvFlag_PL(u32 NewValue) {
+    // unproven
+    mCntCheatInvFlag_PL = NewValue;
+}
 
 inline MtAllocator* sObjCollision::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::sObjCollision::DTI);

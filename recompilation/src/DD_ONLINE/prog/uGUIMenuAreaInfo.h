@@ -403,6 +403,46 @@ inline uGUIMenuAreaInfo::cHeaderInfo::cHeaderInfo() : uGUIBase::cScrollListInfoB
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void uGUIMenuAreaInfo::clearRequest(u32 flag) {
+    mRequestFlag &= ~(1u << flag);
+}
+
+inline uGUIMenuAreaInfo::cListInfo* uGUIMenuAreaInfo::getListInfo(u32 index) {
+    return static_cast<cListInfo*>(mScrollList.getInfo(index));
+}
+
+inline uGUIMenuAreaInfo::cListInfo* uGUIMenuAreaInfo::getListInfo() {
+    return getListInfo(mScrollList.getCurrentPos());
+}
+
+inline bool uGUIMenuAreaInfo::isRequest(u32 flag) {
+    return (mRequestFlag & (1u << flag)) != 0;
+}
+
+inline void uGUIMenuAreaInfo::requestServer(u32 next_flow_id) {
+    mFlowIdNext = next_flow_id;
+    if (mFlowId != 1) {
+        setFlowId(1u);
+    }
+    if (isRequest(0u)) {
+        if (isRequestServerMove()) {
+            mpServerRequestFuncRsv = static_cast<ServerRequestFunc>(&uGUIMenuAreaInfo::requestAreaBaseInfoList);
+            mServerCommandStatusRsv = 373;
+            mpServerSuccessFuncRsv = static_cast<ServerSuccessCallBack>(&uGUIMenuAreaInfo::callbackAreaBaseInfoList);
+            mpServerFailedFuncRsv = static_cast<ServerFailedCallBack>(0);
+        } else {
+            mpServerRequestFunc = static_cast<ServerRequestFunc>(&uGUIMenuAreaInfo::requestAreaBaseInfoList);
+            mServerCommandStatus = 373;
+            mpServerSuccessFunc = static_cast<ServerSuccessCallBack>(&uGUIMenuAreaInfo::callbackAreaBaseInfoList);
+            mpServerFailedFunc = static_cast<ServerFailedCallBack>(0);
+            mServerRno = 0;
+            mServerResult = 0;
+        }
+    } else {
+        setFlowId(mFlowIdNext);
+    }
+}
+
 inline MtAllocator* uGUIMenuAreaInfo::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIMenuAreaInfo::DTI);
 }

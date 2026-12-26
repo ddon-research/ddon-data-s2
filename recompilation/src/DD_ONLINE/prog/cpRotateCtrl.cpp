@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <math.h>
+#include <system_error>
 #include <ymath.h>
 #include "cpRotateCtrl.h"
 #include "../../MT/MtAllocator.h"
@@ -12,6 +13,9 @@
 #include "../../XFramework/cUnit.h"
 #include "cpComponent.h"
 #include "../../generated/shared/nDDOMath.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "sWorkRate.h"
 #include "../../XFramework/uCoord.h"
 #include "uDDOModel.h"
@@ -58,9 +62,10 @@ void cpRotateCtrl::updatePtr() {
     mpModel = nullptr;
 }
 
-__attribute__((weak)) void cpRotateCtrl::setOwner(MtObject* pOwner) {
-    DDON_STUB("cpRotateCtrl::setOwner")
-    /* stub */
+void cpRotateCtrl::setOwner(MtObject* pOwner) {
+    mpOwner = pOwner;
+    mpModel = static_cast<uDDOModel*>(pOwner);
+    mFinalQuat = static_cast<uDDOModel*>(pOwner)->mQuat;
 }
 
 __attribute__((weak)) void cpRotateCtrl::update() {
@@ -109,7 +114,6 @@ void cpRotateCtrl::setFinalQuatByFrame(const MtQuaternion& FinalQuat, f32 frame)
 }
 
 void cpRotateCtrl::setFinalAngleY(f32 AngleY, f32 speed) {
-    // Approximate from the ELF
     MtQuaternion frame56(nDDOMath::calcQuaternionFromRotationY(AngleY));
     if (mpModel == nullptr) {
         return;
@@ -125,7 +129,6 @@ void cpRotateCtrl::setFinalAngleY(f32 AngleY, f32 speed) {
 }
 
 void cpRotateCtrl::setFinalAngleYByFrame(f32 AngleY, f32 frame) {
-    // Approximate from the ELF
     MtQuaternion frame56(nDDOMath::calcQuaternionFromRotationY(AngleY));
     f32 speed = convertFrameToSpeed(frame56, frame);
     if (mpModel == nullptr) {
@@ -170,9 +173,23 @@ __attribute__((weak)) f32 cpRotateCtrl::getFinalAngleY() {
     return {};
 }
 
-__attribute__((weak)) f32 cpRotateCtrl::convertFrameToSpeed(const MtQuaternion& FinalQuat, f32 frame) {
-    DDON_STUB("cpRotateCtrl::convertFrameToSpeed")
-    return {};
+f32 cpRotateCtrl::convertFrameToSpeed(const MtQuaternion& FinalQuat, f32 frame) {
+    if (mpModel == nullptr) {
+        return 3.141593f;
+    }
+    f32 frm = frame;
+    if (frm < 0.0f) {
+        frm = mDefaultInterFrame;
+    }
+    if (frm <= 0.0f) {
+        return 180.0f;
+    }
+    const MtQuaternion qd = FinalQuat * mpModel->mQuat.inverse();
+    MtVector3 axis;
+    f32 rot;
+    qd.getRotationAxis(axis, rot);
+    const f32 speed = rot / frm;
+    return speed;
 }
 
 inline cpRotateCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

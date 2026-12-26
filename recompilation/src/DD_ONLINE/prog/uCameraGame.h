@@ -29,17 +29,25 @@ class MtVector3;
 class cCamExParamNml;
 class cCamImpAnim;
 class cCamImpAnimTar;
+class cCamImpLock;
 class cCamImpMot;
 class cCamImpMotTar;
 class cCamImpNml;
 class cCamImpPhoto;
 class cCamImpTemplate;
+class cCamImpTps;
 class cCamInterAll;
 class cCamInterporateAng3Time;
 class cCamInterporateRange;
 class cCamInterporateRangeAng;
 class cCamInterporateRangeF32;
 class cCamInterporateVec3;
+class cJob06IceSpearChargeShotSpear;
+class cJob06IceSpearShotSpearPre;
+class cJob10Custom05Fire;
+class cJob10Custom05FireAir;
+class cJob10Custom05FireAirPre;
+class cJob10Custom05FirePre;
 class rCameraParamList;
 class sCameraExt;
 class uBaseModel;
@@ -199,11 +207,20 @@ class uCameraGame : public uCameraBase
 {
     friend class cCamImpAnim;
     friend class cCamImpAnimTar;
+    friend class cCamImpBase;
+    friend class cCamImpLock;
     friend class cCamImpMot;
     friend class cCamImpMotTar;
     friend class cCamImpNml;
     friend class cCamImpPhoto;
     friend class cCamImpTemplate;
+    friend class cCamImpTps;
+    friend class cJob06IceSpearChargeShotSpear;
+    friend class cJob06IceSpearShotSpearPre;
+    friend class cJob10Custom05Fire;
+    friend class cJob10Custom05FireAir;
+    friend class cJob10Custom05FireAirPre;
+    friend class cJob10Custom05FirePre;
     friend class sCameraExt;
 public:
     enum FOV_TYPE
@@ -965,6 +982,9 @@ inline cCamExParamSdr::cCamExParamSdr() {
     mScrAdjustFlag = 248u;
 }
 
+inline cCamExParamSdr::~cCamExParamSdr() {
+}
+
 inline void* cCamExParamSdr::cSdrParam::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -981,6 +1001,9 @@ inline void* cCamExParamTarget::operator new(size_t sz, void* p_addr) {
 
 inline cCamExParamTarget::cCamExParamTarget() : mCameraOffset(0.0f, 0.0f, 0.0f), mTargetType(static_cast<nCameraGame::TARGET_TYPE>(2)), mTargetGroup(0u), mTargetId(0u), mTargetJoint(0), mTargetOffset(0.0f, 0.0f, 0.0f), mTargetMargin(0.0f, 0.0f, 0.0f), mMoveDirLookScale(0.0f), mMoveDirLookRate(0.0f), mOptionFlag(0u) {
     this->::cCamExParam::mType = static_cast<nCameraGame::CAMERA_TYPE>(12);
+}
+
+inline cCamExParamTarget::~cCamExParamTarget() {
 }
 
 inline void* cCamImpBase::operator new(size_t sz, void* p_addr) {
@@ -1044,10 +1067,6 @@ inline void* uCameraGame::operator new(size_t sz, void* p_addr) {
 
 inline const cCamImpBase* uCameraGame::getCamImp() const {
     return this->mpImple;
-}
-
-inline void uCameraGame::endInterporate() {
-    this->mInterPreset.mTimer = this->mInterPreset.mTimeMax;
 }
 
 inline void uCameraGame::requestReset() {
@@ -1127,7 +1146,149 @@ inline void uCameraGame::setInvalidPresetInter() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../MT/MtProperty.h"
+#include "../../MT/MtPropertyList.h"
+#include "cpWorkRate.h"
+#include "rCameraParamList.h"
+#include "sWorkRate.h"
 #include "uDDOModel.h"
+#include "../../XFramework/uFilter.h"
+
+inline const cCamExParamSdr::cSdrParam* cCamExParamSdr::getSdrParam(u32 index) const {
+    return static_cast<const cSdrParam*>(mSdrParamArray.at(index));
+}
+
+inline u32 cCamExParamSdr::getSdrParamNum() const {
+    return mSdrParamArray.mLength;
+}
+
+inline f32 cCamImpBase::getCameraWorkRate() const {
+    if ((getParam()->mSysFlag & cCamExParam::SYS_OWNER_WORK_RATE) != 0) {
+        const uCoord* pCoord = getCameraTarget();
+        if (pCoord != nullptr) {
+            return pCoord->getDeltaTime();
+        }
+    }
+    return sWorkRate::getInstance()->calc(1);
+}
+
+inline void cCamImpBase::initInterParam(f32 camSpring, f32 tarSpring) {
+    mIsInterporate = true;
+    mpC->initInterParam(camSpring, tarSpring);
+}
+
+inline void cCamImpBase::initInterSpring(f32 camSpring, f32 tarSpring) {
+    mIsInterporate = true;
+    mpC->initInterSpring(camSpring, tarSpring);
+}
+
+inline void cCamImpBase::setParam(const cCamExParam* pParam) {
+    mpParam = const_cast<cCamExParam*>(pParam);
+}
+
+inline void cCamImpBase::setUp(uCameraGame* pCam) {
+    mpC = pCam;
+}
+
+inline const cCamExParam* cCamImpSdr::getExParam(u32 index) {
+    const rCameraParamList* pList = mpParamSdr->mprCameraParamList;
+    if (pList == nullptr) {
+        return nullptr;
+    }
+    return pList->getParam(mpParamSdr->getSdrParam(index)->mIndex);
+}
+
+inline cCamImpTarget::cCamImpTarget() : mpParamTar(nullptr), mCtrlX(0.0f), mCtrlY(0.0f), mMoveDirLookVec(0.0f) {
+}
+
+inline MtAllocator* cCamImpTarget::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cCamImpTarget::DTI);
+}
+
+inline void* cCamImpTarget::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cCamImpTarget::DTI.getID());
+}
+
+inline void cCamInterPreset::end() {
+    mTimer = mTimeMax;
+}
+
+inline bool cCamInterPreset::isEnd() const {
+    return mTimer >= mTimeMax;
+}
+
+inline cCamInterPreset::~cCamInterPreset() {
+    // unproven
+}
+
+inline void uCameraGame::endInterporate() {
+    mInterPreset.end();
+}
+
+inline void uCameraGame::forceAdjust() {
+    mCameraPosOld = mCameraPos = mIdealPosCamOld = mIdealPosCam;
+    mTargetPosOld = mTargetPos = mIdealPosTarOld = mIdealPosTar;
+    mInterRange.setNow(mTargetPos);
+    mInterRange.setVelocity(MtVector3::Zero);
+    MtVector3 ang3;
+    calcAngle(ang3.x, ang3.y, mCameraPos, mTargetPos);
+    mInterCamAng.setNow(MtVector3(ang3.x, ang3.y, 0.0f));
+    mInterCamAng.setVelocity(MtVector3::Zero);
+    mInterCamDist.setNow((mCameraPos - mTargetPos).length());
+    mInterCamDist.setVelocity(0.0f);
+}
+
+inline const MtVector3& uCameraGame::getIdealPosTar() const {
+    return mIdealPosTar;
+}
+
+inline const nCameraGame::cTemplateParam* uCameraGame::getTemplateParam() {
+    return mpTemplateParam;
+}
+
+inline bool uCameraGame::isAngInterEnd() {
+    return mInterAng.isEnd();
+}
+
+inline bool uCameraGame::isInter() const {
+    return !mInterPreset.isEnd();
+}
+
+inline bool uCameraGame::isPresetInterEnd() {
+    return mInterPreset.isEnd();
+}
+
+inline void uCameraGame::setDOFFilterGradateColor(const MtVector3& col) {
+    if (mpDOFFilter != nullptr && mpDOFFilter->isEnable()) {
+        MtPropertyList s;
+        mpDOFFilter->createProperty(s);
+        MtProperty* prop = s.find("mGradateColor");
+        if (prop != nullptr) {
+            prop->setVector3(col);
+        }
+    }
+}
+
+inline void uCameraGame::setInterporate(const MtHermiteCurve& curve, f32 frame, cCamInterPreset::INTER_TYPE type, cCamInterPreset::FRAME_TYPE fType) {
+    mInterPreset.initialize(mCameraPosOld, mTargetPosOld, mRoll, mFov, mLastPlPos, curve, frame, type, fType);
+}
+
+inline void uCameraGame::setRotSpeedSclY(f32 y) {
+    mRotSpeedSclY = y;
+}
+
+inline void uCameraGame::setTemplateParam(const nCameraGame::cTemplateParam* pParam) {
+    mpTemplateParam = pParam;
+}
+
+inline uCameraGame::stReqHistory::stReqHistory() {
+    thisid = 0;
+    frame = 0.0f;
+}
+
+inline void cCamExParam::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cCamExParam::DTI)->memFree(p_addr);
+}
 
 inline void* cCamExParamSdr::cSdrParam::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cCamExParamSdr::cSdrParam::DTI)->memAlloc(sz, align, ::cCamExParamSdr::cSdrParam::DTI.::MtDTI::getID());

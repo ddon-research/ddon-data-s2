@@ -19,37 +19,6 @@
 #define DDON_STUB(name)
 #endif
 
-void nCaplink::ResourcePresetListGetAns::init() {
-    // Approximate from the ELF
-    this->::nCaplink::ContextListener::init();
-    mResourceInfoTbl.mAutoDelete = true;
-    if (mResourceInfoTbl.mLength != 0) {
-        u32 v0_0 = mResourceInfoTbl.mLength;
-        unsigned int i0_3 = 0;
-        u32 v1_0;
-        for (;;) {
-            if (mResourceInfoTbl.mpArray[i0_3] == nullptr) {
-                v1_0 = v0_0;
-            } else {
-                delete mResourceInfoTbl.mpArray[i0_3];
-                v1_0 = mResourceInfoTbl.mLength;
-            }
-            if ((i0_3 + 1u) < v1_0) {
-                v0_0 = v1_0;
-                i0_3 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    if (mResourceInfoTbl.mpArray != nullptr) {
-        ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(mResourceInfoTbl.mpArray));
-    }
-    mResourceInfoTbl.mpArray = nullptr;
-    mResourceInfoTbl.mBufsiz = 0;
-    mResourceInfoTbl.mLength = 0;
-}
-
 const MtDTI& nCaplink::ResourcePresetListGetReqCtx::getDTI() const {
     return nCaplink::ResourcePresetListGetReqCtx::DTI;
 }
@@ -59,21 +28,98 @@ void* nCaplink::ResourcePresetListGetReqCtx::operator new(size_t sz, u32 align) 
 }
 
 nCaplink::ResourcePresetListGetReqCtx::ResourcePresetListGetReqCtx(s8 resource_type, s32 offset, s32 count) : nCaplink::HttpRequestContext(66) {
-    // Approximate from the ELF
     mResourceType = resource_type;
     mOffset = offset;
     mCount = count;
     mResourceInfoTbl.mAutoDelete = true;
 }
 
-__attribute__((weak)) void nCaplink::ResourcePresetListGetReqCtx::update() {
-    DDON_STUB("nCaplink::ResourcePresetListGetReqCtx::update")
-    /* stub */
+void nCaplink::ResourcePresetListGetReqCtx::update() {
+    nCaplink::HttpRequestContext::update();
+    switch (mHttpClientListener.getStatus()) {
+    case HttpClientListener::STATUS_FIN: {
+        MtString str;
+        s32 ret = nCaplink::Object::decryptString(str, mHttpClientListener.getRecieveStr(), nCaplink::Object::getCommonKey());
+        if (ret != 0) {
+            nCaplink::ResourcePresetListGetAns* pListener = static_cast<nCaplink::ResourcePresetListGetAns*>(mpListener);
+            if (pListener != nullptr) {
+                pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                pListener->setError(3, ret, "decryptString unknown error.");
+            }
+        } else {
+            MtMemoryStream stream(const_cast<char*>(str.ptr()), str.length(), 1);
+            MtJsonReader json_reader(stream);
+            JsonParser parser;
+            parser.setParent(this);
+            json_reader.parse(parser);
+            nCaplink::ResourcePresetListGetAns* pListener = static_cast<nCaplink::ResourcePresetListGetAns*>(mpListener);
+            if (pListener != nullptr) {
+                if (mCode == 20000) {
+                    pListener->setStatus(nCaplink::ContextListener::STATUS_FINISH);
+                    pListener->setTotal(mTotal);
+                    pListener->setResourceInfoTbl(mResourceInfoTbl);
+                } else {
+                    pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                    pListener->setError(2, mCode, mDetailMessage.ptr());
+                }
+            }
+        }
+        mIsInProgress = false;
+        break;
+    }
+    case HttpClientListener::STATUS_ERROR: {
+        nCaplink::ResourcePresetListGetAns* pListener = static_cast<nCaplink::ResourcePresetListGetAns*>(mpListener);
+        if (pListener != nullptr) {
+            pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+            pListener->setError(0, mHttpClientListener.getError(), "cHttpClient Error.");
+        }
+        mIsInProgress = false;
+        break;
+    }
+    case HttpClientListener::STATUS_MAINTENANCE: {
+        nCaplink::ResourcePresetListGetAns* pListener = static_cast<nCaplink::ResourcePresetListGetAns*>(mpListener);
+        if (pListener != nullptr) {
+            pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+            pListener->setError(2, 9000, "Caplink Maintenance.");
+        }
+        mIsInProgress = false;
+        break;
+    }
+    }
 }
 
-__attribute__((weak)) void nCaplink::ResourcePresetListGetReqCtx::request() {
-    DDON_STUB("nCaplink::ResourcePresetListGetReqCtx::request")
-    /* stub */
+void nCaplink::ResourcePresetListGetReqCtx::request() {
+    u32 index_num = 0;
+    mResultCode = 0;
+    if (mpHttpClient != nullptr) {
+        MtString data, tmp;
+        if (mResourceType >= 0) {
+            data += tmp.format("resource_type=%d", mResourceType);
+            index_num++;
+        }
+        if (mOffset >= 0) {
+            if (index_num != 0) {
+                data += "&";
+            }
+            data += tmp.format("offset=%d", mOffset);
+            index_num++;
+        }
+        if (mCount >= 0) {
+            if (index_num != 0) {
+                data += "&";
+            }
+            data += tmp.format("count=%d", mCount);
+        }
+        s32 ret = mpHttpClient->sendRequest(&mHttpClientListener, nCaplink::Object::sCaplinkUrl, makeRequestBody("/resource/preset/list", data), cHttpClient::METHOD_GET, nullptr, nullptr, 0);
+        if (ret != 0) {
+            nCaplink::ResourcePresetListGetAns* pListener = static_cast<nCaplink::ResourcePresetListGetAns*>(mpListener);
+            if (pListener != nullptr) {
+                pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                pListener->setError(0, ret, "http send error.");
+            }
+            mIsInProgress = false;
+        }
+    }
 }
 
 inline nCaplink::ResourcePresetListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -81,7 +127,6 @@ inline nCaplink::ResourcePresetListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, 
 nCaplink::ResourcePresetListGetReqCtx::MyDTI nCaplink::ResourcePresetListGetReqCtx::DTI("ResourcePresetListGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 152ul, 0u, 0u);
 
 MtObject* nCaplink::ResourcePresetListGetReqCtx::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nCaplink::ResourcePresetListGetReqCtx;
 }
 
@@ -93,12 +138,16 @@ void nCaplink::ResourcePresetListGetReqCtx::JsonParser::endArray() {
     mbArray = false;
 }
 
-__attribute__((weak)) void nCaplink::ResourcePresetListGetReqCtx::JsonParser::beginObject() {
+void nCaplink::ResourcePresetListGetReqCtx::JsonParser::beginObject() {
 }
 
-__attribute__((weak)) void nCaplink::ResourcePresetListGetReqCtx::JsonParser::endObject() {
-    DDON_STUB("nCaplink::ResourcePresetListGetReqCtx::JsonParser::endObject")
-    /* stub */
+void nCaplink::ResourcePresetListGetReqCtx::JsonParser::endObject() {
+    if (mbArray) {
+        cResourceInfo* info = new (16u) cResourceInfo(mResourceId, mResourceCategoryId, mResourceType, mResourceTag, mResourceUrl, mAlive);
+        if (info != nullptr) {
+            mpParent->mResourceInfoTbl.add(info);
+        }
+    }
 }
 
 void nCaplink::ResourcePresetListGetReqCtx::JsonParser::fieldName(MT_CTSTR chars, const u32 length) {
@@ -214,16 +263,20 @@ void nCaplink::ResourcePresetListGetReqCtx::JsonParser::fieldName(MT_CTSTR chars
     }
 }
 
-__attribute__((weak)) void nCaplink::ResourcePresetListGetReqCtx::JsonParser::string(MT_CTSTR chars, const u32 length) {
-    DDON_STUB("nCaplink::ResourcePresetListGetReqCtx::JsonParser::string")
-    /* stub */
+void nCaplink::ResourcePresetListGetReqCtx::JsonParser::string(MT_CTSTR chars, const u32 length) {
+    if (mbResourceTag) {
+        mResourceTag = chars;
+    } else if (mbResourceUrl) {
+        mResourceUrl = chars;
+    } else if (mbDetailMessage) {
+        mpParent->setDetailMessage(chars);
+    }
 }
 
-__attribute__((weak)) void nCaplink::ResourcePresetListGetReqCtx::JsonParser::number(u64 value) {
+void nCaplink::ResourcePresetListGetReqCtx::JsonParser::number(u64 value) {
 }
 
 void nCaplink::ResourcePresetListGetReqCtx::JsonParser::number(s64 value) {
-    // Approximate from the ELF
     if (mbTotal) {
         mpParent->mTotal = static_cast<s32>(static_cast<unsigned int>(value));
     } else {
@@ -249,6 +302,6 @@ void nCaplink::ResourcePresetListGetReqCtx::JsonParser::number(s64 value) {
     }
 }
 
-__attribute__((weak)) void nCaplink::ResourcePresetListGetReqCtx::JsonParser::number(f64 value) {
+void nCaplink::ResourcePresetListGetReqCtx::JsonParser::number(f64 value) {
 }
 

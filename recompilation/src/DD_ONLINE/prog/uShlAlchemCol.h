@@ -203,15 +203,6 @@ public:
     static MyDTI DTI;
 };
 
-inline cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::cShlParamAlchemCol() : mFlgUseAreaEffect(false), mAreaEffectTime(0u), mAlchemyShlOption(0u), mAttackShlNo(-1) {
-}
-
-inline cShlParamAlchemCol<uShlAlchemCol<uShlEnchant>, cShlParamEnchant>::cShlParamAlchemCol() : mFlgUseAreaEffect(false), mAreaEffectTime(0u), mAlchemyShlOption(0u), mAttackShlNo(-1) {
-}
-
-inline cShlParamAlchemCol<uShlAlchemCol<uShlAlchemyTrapAttack>, cShlParamAlchemyTrapAttack>::cShlParamAlchemCol() : mFlgUseAreaEffect(false), mAreaEffectTime(0u), mAlchemyShlOption(0u), mAttackShlNo(-1) {
-}
-
 template <>
 class uShlAlchemCol<uShlBase> : public uShlBase
 {
@@ -287,3 +278,73 @@ public:
     cEfcHandle* mpEfcAreaHandle;  // offset: 0x2ab8
     static MyDTI DTI;
 };
+
+inline cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::cShlParamAlchemCol() {
+    this->mFlgUseAreaEffect = false;
+    this->mAreaEffectTime = 0;
+    this->mAlchemyShlOption = 0;
+    this->mAttackShlNo = -1;
+}
+
+inline cShlParamAlchemCol<uShlAlchemCol<uShlEnchant>, cShlParamEnchant>::cShlParamAlchemCol() {
+    this->mFlgUseAreaEffect = false;
+    this->mAreaEffectTime = 0;
+    this->mAlchemyShlOption = 0;
+    this->mAttackShlNo = -1;
+}
+
+inline cShlParamAlchemCol<uShlAlchemCol<uShlAlchemyTrapAttack>, cShlParamAlchemyTrapAttack>::cShlParamAlchemCol() {
+    this->mFlgUseAreaEffect = false;
+    this->mAreaEffectTime = 0;
+    this->mAlchemyShlOption = 0;
+    this->mAttackShlNo = -1;
+}
+
+inline uShlAlchemCol<uShlAlchemyTrapAttack>::uShlAlchemCol() {
+    this->mpEfcAreaHandle = nullptr;
+}
+
+inline uShlAlchemCol<uShlAlchemyTrapAttack>::~uShlAlchemCol() {
+}
+
+inline uShlAlchemCol<uShlBase>::uShlAlchemCol() {
+    this->mpEfcAreaHandle = nullptr;
+}
+
+inline uShlAlchemCol<uShlBase>::~uShlAlchemCol() {
+}
+
+inline uShlAlchemCol<uShlEnchant>::uShlAlchemCol() {
+    this->mpEfcAreaHandle = nullptr;
+}
+
+inline uShlAlchemCol<uShlEnchant>::~uShlAlchemCol() {
+}
+
+// Included after the classes: the generic bodies below need these complete.
+#include "../../MT/MtAllocator.h"
+#include "../../MT/MtMemoryAllocator.h"
+
+inline void* cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::DTI)->memAlloc(sz, align, ::cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::DTI.::MtDTI::getID());
+}
+
+inline void* cShlParamAlchemCol<uShlAlchemCol<uShlEnchant>, cShlParamEnchant>::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cShlParamAlchemCol<uShlAlchemCol<uShlEnchant>, cShlParamEnchant>::DTI)->memAlloc(sz, align, ::cShlParamAlchemCol<uShlAlchemCol<uShlEnchant>, cShlParamEnchant>::DTI.::MtDTI::getID());
+}
+
+inline void* cShlParamAlchemCol<uShlAlchemCol<uShlAlchemyTrapAttack>, cShlParamAlchemyTrapAttack>::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cShlParamAlchemCol<uShlAlchemCol<uShlAlchemyTrapAttack>, cShlParamAlchemyTrapAttack>::DTI)->memAlloc(sz, align, ::cShlParamAlchemCol<uShlAlchemCol<uShlAlchemyTrapAttack>, cShlParamAlchemyTrapAttack>::DTI.::MtDTI::getID());
+}
+
+inline void* uShlAlchemCol<uShlAlchemyTrapAttack>::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uShlAlchemCol<uShlAlchemyTrapAttack>::DTI)->memAlloc(sz, align, ::uShlAlchemCol<uShlAlchemyTrapAttack>::DTI.::MtDTI::getID());
+}
+
+inline void* uShlAlchemCol<uShlBase>::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uShlAlchemCol<uShlBase>::DTI)->memAlloc(sz, align, ::uShlAlchemCol<uShlBase>::DTI.::MtDTI::getID());
+}
+
+inline void* uShlAlchemCol<uShlEnchant>::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uShlAlchemCol<uShlEnchant>::DTI)->memAlloc(sz, align, ::uShlAlchemCol<uShlEnchant>::DTI.::MtDTI::getID());
+}

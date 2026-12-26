@@ -40,7 +40,7 @@ MT_CTSTR rMapSpotStageList::getName() const {
     return "rMapSpotStageList";
 }
 
-__attribute__((weak)) bool rMapSpotStageList::load(MtStream& in) {
+bool rMapSpotStageList::load(MtStream& in) {
     MtDataReader r(in, MtDataReader::DEFAULT_BUFFERSIZE);
     if (r.readU32() != 0x6c736d) {
         return false;
@@ -68,10 +68,6 @@ u32 rMapSpotStageList::getDataNum() const {
     return mArrayNum;
 }
 
-inline rMapSpotStageList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rMapSpotStageList::MyDTI rMapSpotStageList::DTI("rMapSpotStageList", &::cResource::DTI, 128ul, 0u, 0u);
-
 MtObject* rMapSpotStageList::MyDTI::newInstance() const {
     return new (16u) rMapSpotStageList;
 }
@@ -88,11 +84,15 @@ MtUI* rMapSpotStageList::Data::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
+MtObject* rMapSpotStageList::Data::MyDTI::newInstance() const {
+    return new (16u) rMapSpotStageList::Data;
+}
+
 inline rMapSpotStageList::Data::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 rMapSpotStageList::Data::MyDTI rMapSpotStageList::Data::DTI("rMapSpotStageList::Data", &::MtObject::DTI, 16ul, 0u, 0u);
 
-MtObject* rMapSpotStageList::Data::MyDTI::newInstance() const {
-    return new (16u) rMapSpotStageList::Data;
-}
+inline rMapSpotStageList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rMapSpotStageList::MyDTI rMapSpotStageList::DTI("rMapSpotStageList", &::cResource::DTI, 128ul, 0u, 0u);
 

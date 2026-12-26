@@ -5,6 +5,7 @@
 
 // Forward declarations
 class MtFile;
+namespace MtNet { namespace PS4Psn { class Context; } }
 class MtNetStorageInfo;
 class MtString;
 class cGUIUtility;
@@ -31,6 +32,7 @@ using t64 = time_t;
 class MtTime
 {
     friend class MtFile;
+    friend class MtNet::PS4Psn::Context;
     friend class MtNetStorageInfo;
     friend class cGUIUtility;
     friend class cQuestTaskParam;
@@ -81,6 +83,26 @@ inline t64 MtTime::getTime() const {
     return this->mTime;
 }
 
+#include <time.h>
+inline MtTime::MtTime() {
+    // unproven
+    mTime = 0;
+}
+
 inline MtTime::MtTime(t64 utc_time) {
     mTime = utc_time;
+}
+
+inline s32 MtTime::getDay() {
+    if (mTmTime != mTime) {
+        updateDate(mTime);
+    }
+    return mTm.tm_mday;
+}
+
+inline s32 MtTime::getMonth() {
+    if (mTmTime != mTime) {
+        updateDate(mTime);
+    }
+    return mTm.tm_mon + 1;
 }

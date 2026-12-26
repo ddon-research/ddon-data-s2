@@ -145,6 +145,7 @@ public:
 public:
     class Score : public MtNetObject
     {
+        friend class MtNetRanking;
     public:
         class MyDTI;
     public:

@@ -25,13 +25,23 @@ class MtRect;
 class MtSphere;
 class MtUI;
 class MtVector4;
+class aLogo;
+class aMenu;
 class cDraw;
+class cFSMCamEv;
+class cHmFreeMagic;
+class cOpeningMovie;
 namespace nDraw { class Scene; }
 class rSceneTexture;
 class sCameraExt;
+class sCapture;
+class sGrass;
+class sShadow;
 class uCamera;
+class uCameraGame;
 class uCharacterEdit;
 class uDOFFilter;
+class uShlAlchemyObj;
 
 // Declarations
 class sCamera;
@@ -47,9 +57,20 @@ using u8 = unsigned char;
 
 class sCamera : public cSystem
 {
+    friend class aLogo;
+    friend class aMenu;
+    friend class cFSMCamEv;
+    friend class cHmFreeMagic;
+    friend class cOpeningMovie;
     friend class sCameraExt;
+    friend class sCapture;
+    friend class sGrass;
+    friend class sShadow;
+    friend class uCamera;
+    friend class uCameraGame;
     friend class uCharacterEdit;
     friend class uDOFFilter;
+    friend class uShlAlchemyObj;
 public:
     enum VIEWPORT_NO
     {
@@ -99,6 +120,9 @@ public:
     {
         friend class sCamera;
         friend class sCameraExt;
+        friend class sGrass;
+        friend class sShadow;
+        friend class uCameraGame;
         friend class uDOFFilter;
     public:
         class MyDTI;
@@ -283,6 +307,82 @@ inline uCamera* sCamera::Viewport::getCamera() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline MtColor sCamera::getBGColor() {
+    return mBGColor;
+}
+
+inline uCamera* sCamera::getCamera(sCamera::VIEWPORT_NO vp) {
+    // unproven
+    return mViewport[vp].mpCamera;
+}
+
+inline const MtRect& sCamera::getRegion(sCamera::VIEWPORT_NO vp) const {
+    return mViewport[vp].getRegion();
+}
+
+inline sCamera::Viewport* sCamera::getViewport(sCamera::VIEWPORT_NO vp) {
+    return &this->mViewport[vp];
+}
+
+inline f32 sCamera::getWorldSubFrame() {
+    return mWorldSubFrame;
+}
+
+inline bool sCamera::isPause() {
+    return mPause;
+}
+
+inline void sCamera::setBGColor(MtColor color) {
+    this->mBGColor = color;
+}
+
+inline void sCamera::setCamera(sCamera::VIEWPORT_NO vp, uCamera* pcam) {
+    // unproven
+    lock();
+    mViewport[vp].attachCamera(pcam);
+    unlock();
+}
+
+inline void sCamera::setScreenRect(const MtRect& r) {
+    mScreenRect = r;
+}
+
+inline void sCamera::setSubPixelOffset(f32 x, f32 y) {
+    mSubPixelOfsX = x;
+    mSubPixelOfsY = y;
+}
+
+inline void sCamera::setViewSubFrame(f32 ofs) {
+    mViewSubFrame = ofs;
+}
+
+inline void sCamera::setWorldSubFrame(f32 ofs) {
+    mWorldSubFrame = ofs;
+}
+
+inline void sCamera::Viewport::attachCamera(uCamera* pcam) {
+    // unproven
+    mpCamera = pcam;
+}
+
+inline const MtMatrix& sCamera::Viewport::getProjMat() {
+    return mProjMat;
+}
+
+inline const MtRect& sCamera::Viewport::getRegion() const {
+    // unproven
+    return mRegion;
+}
+
+inline const MtMatrix& sCamera::Viewport::getViewMat() {
+    return mViewMat;
+}
+
+inline bool sCamera::Viewport::isVisible() {
+    // unproven
+    return this->mVisible;
+}
 
 inline void sCamera::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sCamera::DTI)->memFree(p_addr);

@@ -1,5 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
+#include <system_error>
 #include "nDDOUtility.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -11,6 +13,9 @@
 #include "../../MT/MtPropertyList.h"
 #include "../../MT/MtRandom.h"
 #include "../../XFramework/cArea.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/sArea.h"
 #include "sFlag.h"
 #include "uGUIBase.h"
@@ -34,10 +39,6 @@ inline void* nDDOUtility::cKeyFrameValue<float, MtObject>::operator new(size_t s
     return ::MtMemoryAllocator::getAllocator(nDDOUtility::cKeyFrameValue<float, MtObject>::DTI)->memAlloc(sz, align, nDDOUtility::cKeyFrameValue<float, MtObject>::DTI.getID());
 }
 
-void nDDOUtility::cKeyFrameValue<float, MtObject>::operator delete(void* p_addr) {
-    ::MtMemoryAllocator::getAllocator(nDDOUtility::cKeyFrameValue<float, MtObject>::DTI)->memFree(p_addr);
-}
-
 inline nDDOUtility::cKeyFrameValue<float, MtObject>::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nDDOUtility::cKeyFrameValue<float, MtObject>::MyDTI nDDOUtility::cKeyFrameValue<float, MtObject>::DTI("cKeyFrameValueF32", &::MtObject::DTI, 80ul, 0u, 0u);
@@ -51,16 +52,42 @@ MtObject* nDDOUtility::cKeyFrameValue<float, MtObject>::MyDTI::newInstance() con
 #endif
 
 void nDDOUtility::requestOnTutorialFlg(s32 questTarget) {
-    // Approximate from the ELF
     if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(sArea::getInstance()->mpArea[2]) + 176)) != 550) {
         return;
     }
     sFlag::getInstance()->setFlag(10u, static_cast<u32>(questTarget), true, true, false);
 }
 
-__attribute__((weak)) void nDDOUtility::arraySuffle(MtArray& dst, s32 begin, s32 end) {
-    DDON_STUB("nDDOUtility::arraySuffle")
-    /* stub */
+void nDDOUtility::arraySuffle(MtArray& dst, s32 begin, s32 end) {
+    // Approximate from the ELF
+    unsigned int i0_3;
+    u32 v0_8;
+    if (end <= 0) {
+        if (begin >= static_cast<int>(dst.mLength)) {
+            return;
+        } else {
+            i0_3 = 0;
+            v0_8 = dst.mLength - begin;
+        }
+    } else {
+        if (begin >= end) {
+            return;
+        } else {
+            i0_3 = 0;
+            v0_8 = end - begin;
+        }
+    }
+    for (;;) {
+        u32 t0 = MtRandom::instance.nrand();
+        MtObject* t1 = dst.mpArray[begin + i0_3];
+        dst.mpArray[begin + i0_3] = dst.mpArray[begin + (t0 % (i0_3 + 1u))];
+        dst.mpArray[begin + (t0 % (i0_3 + 1u))] = t1;
+        if (v0_8 != (i0_3 + 1u)) {
+            i0_3 += 1u;
+        } else {
+            break;
+        }
+    }
 }
 
 nDDOUtility::cRNSplineBase::cRNSplineBase() {
@@ -77,9 +104,34 @@ void nDDOUtility::cRNSplineBase::init() {
     mNodeCount = 0;
 }
 
-__attribute__((weak)) void nDDOUtility::cRNSplineBase::addNode(const MtVector3& pos) {
-    DDON_STUB("nDDOUtility::cRNSplineBase::addNode")
-    /* stub */
+void nDDOUtility::cRNSplineBase::addNode(const MtVector3& pos) {
+    s32 j0;
+    s32 t0 = mNodeCount;
+    if (t0 != 0) {
+        nDDOUtility::cRNSplineBase::stSplineData* t1 = getNodePtr();
+        f32 t2 = t1[t0 - 1].position.x;
+        f32 t3 = t1[t0 - 1].position.y;
+        const f32 t4 = pos.x;
+        const f32 t5 = pos.y;
+        f32 t6 = t1[t0 - 1].position.z;
+        const f32 t7 = pos.z;
+        s32 t8 = mNodeCount;
+        getNodePtr()[t8 - 1].distance = ::__builtin_sqrtf((((t2 - t4) * (t2 - t4)) + ((t3 - t5) * (t3 - t5))) + ((t6 - t7) * (t6 - t7)));
+        s32 t9 = mNodeCount;
+        nDDOUtility::cRNSplineBase::stSplineData* t10 = getNodePtr();
+        mMaxDistance = t10[t9 - 1].distance + mMaxDistance;
+        s32 t11 = mNodeCount;
+        j0 = t11;
+    } else {
+        mMaxDistance = 0.0f;
+        j0 = 0;
+    }
+    mNodeCount = j0 + 1;
+    nDDOUtility::cRNSplineBase::stSplineData* t12 = getNodePtr();
+    t12[j0].position.x = pos.x;
+    t12[j0].position.y = pos.y;
+    t12[j0].position.z = pos.z;
+    t12[j0].position.pad_ = 0.0f;
 }
 
 __attribute__((weak)) void nDDOUtility::cRNSplineBase::buildSpline() {
@@ -118,6 +170,10 @@ void nDDOUtility::cKeyFrameValue<MtVector4, MtObject>::createProperty(MtProperty
 
 const MtDTI& nDDOUtility::cKeyFrameValue<float, MtObject>::getDTI() const {
     return nDDOUtility::cKeyFrameValue<float, MtObject>::DTI;
+}
+
+void nDDOUtility::cKeyFrameValue<float, MtObject>::operator delete(void* p_addr) {
+    ::nDDOUtility::cKeyFrameValue<float, MtObject>::getAllocator()->memFree(p_addr);
 }
 
 void nDDOUtility::cKeyFrameValue<float, MtObject>::createProperty(MtPropertyList& s) {

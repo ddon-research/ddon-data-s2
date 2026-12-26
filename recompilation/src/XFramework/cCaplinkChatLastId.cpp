@@ -31,7 +31,6 @@ void* nCaplink::ChatLastIdReqCtx::operator new(size_t sz, u32 align) {
 }
 
 nCaplink::ChatLastIdReqCtx::ChatLastIdReqCtx(s8 id_type, MT_CTSTR id) : nCaplink::HttpRequestContext(42) {
-    // Approximate from the ELF
     mId.value = nullptr;
     mIdType = static_cast<s32>(static_cast<unsigned int>(id_type));
     if (id == "") {
@@ -53,9 +52,57 @@ nCaplink::ChatLastIdReqCtx::ChatLastIdReqCtx(s8 id_type, MT_CTSTR id) : nCaplink
     }
 }
 
-__attribute__((weak)) void nCaplink::ChatLastIdReqCtx::update() {
-    DDON_STUB("nCaplink::ChatLastIdReqCtx::update")
-    /* stub */
+void nCaplink::ChatLastIdReqCtx::update() {
+    nCaplink::HttpRequestContext::update();
+    switch (mHttpClientListener.getStatus()) {
+    case HttpClientListener::STATUS_FIN: {
+        MtString str;
+        s32 ret = nCaplink::Object::decryptString(str, mHttpClientListener.getRecieveStr(), nCaplink::Object::getCommonKey());
+        if (ret != 0) {
+            nCaplink::ChatLastIdAns* pListener = static_cast<nCaplink::ChatLastIdAns*>(mpListener);
+            if (pListener != nullptr) {
+                pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                pListener->setError(3, ret, "decryptString unknown error.");
+            }
+        } else {
+            MtMemoryStream stream(const_cast<char*>(str.ptr()), str.length(), 1);
+            MtJsonReader json_reader(stream);
+            JsonParser parser;
+            parser.setParent(this);
+            json_reader.parse(parser);
+            nCaplink::ChatLastIdAns* pListener = static_cast<nCaplink::ChatLastIdAns*>(mpListener);
+            if (pListener != nullptr) {
+                if (mCode == 20000) {
+                    pListener->setLastChatId(mLastChatId);
+                    pListener->setStatus(nCaplink::ContextListener::STATUS_FINISH);
+                } else {
+                    pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                    pListener->setError(2, mCode, mDetailMessage.ptr());
+                }
+            }
+        }
+        mIsInProgress = false;
+        break;
+    }
+    case HttpClientListener::STATUS_ERROR: {
+        nCaplink::ChatLastIdAns* pListener = static_cast<nCaplink::ChatLastIdAns*>(mpListener);
+        if (pListener != nullptr) {
+            pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+            pListener->setError(0, mHttpClientListener.getError(), "cHttpClient Error.");
+        }
+        mIsInProgress = false;
+        break;
+    }
+    case HttpClientListener::STATUS_MAINTENANCE: {
+        nCaplink::ChatLastIdAns* pListener = static_cast<nCaplink::ChatLastIdAns*>(mpListener);
+        if (pListener != nullptr) {
+            pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+            pListener->setError(2, 9000, "Caplink Maintenance.");
+        }
+        mIsInProgress = false;
+        break;
+    }
+    }
 }
 
 __attribute__((weak)) void nCaplink::ChatLastIdReqCtx::request() {
@@ -68,7 +115,6 @@ inline nCaplink::ChatLastIdReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, 
 nCaplink::ChatLastIdReqCtx::MyDTI nCaplink::ChatLastIdReqCtx::DTI("ChatLastIdReqCtx", &::nCaplink::HttpRequestContext::DTI, 128ul, 0u, 0u);
 
 MtObject* nCaplink::ChatLastIdReqCtx::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nCaplink::ChatLastIdReqCtx;
 }
 
@@ -95,7 +141,7 @@ void nCaplink::ChatLastIdReqCtx::JsonParser::fieldName(MT_CTSTR chars, const u32
     }
 }
 
-__attribute__((weak)) void nCaplink::ChatLastIdReqCtx::JsonParser::string(MT_CTSTR chars, const u32 length) {
+void nCaplink::ChatLastIdReqCtx::JsonParser::string(MT_CTSTR chars, const u32 length) {
     if (mbDetailMessage) {
         nCaplink::ChatLastIdReqCtx* t1 = mpParent;
         char t0[256];
@@ -104,7 +150,7 @@ __attribute__((weak)) void nCaplink::ChatLastIdReqCtx::JsonParser::string(MT_CTS
     }
 }
 
-__attribute__((weak)) void nCaplink::ChatLastIdReqCtx::JsonParser::number(u64 value) {
+void nCaplink::ChatLastIdReqCtx::JsonParser::number(u64 value) {
 }
 
 void nCaplink::ChatLastIdReqCtx::JsonParser::number(s64 value) {
@@ -117,6 +163,6 @@ void nCaplink::ChatLastIdReqCtx::JsonParser::number(s64 value) {
     }
 }
 
-__attribute__((weak)) void nCaplink::ChatLastIdReqCtx::JsonParser::number(f64 value) {
+void nCaplink::ChatLastIdReqCtx::JsonParser::number(f64 value) {
 }
 

@@ -23,6 +23,10 @@ class MtSphere;
 class MtStream;
 class MtVector3;
 class cGeomConvexHull;
+class cpRigidBody;
+class uRagdollExt;
+class uRigidBody;
+class uRigidBodyExt;
 
 // Declarations
 class rRigidBody;
@@ -39,6 +43,10 @@ using u32 = unsigned int;
 
 class rRigidBody : public cResource
 {
+    friend class cpRigidBody;
+    friend class uRagdollExt;
+    friend class uRigidBody;
+    friend class uRigidBodyExt;
 public:
     class MyDTI;
     struct HEADER;
@@ -160,6 +168,18 @@ inline void* rRigidBody::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline u32 rRigidBody::getNumRigidBody() const {
+    return this->mHeader.NumRigidBody;
+}
+
+inline const rRigidBody::RIGID_BODY& rRigidBody::getRigidBody(const u32 index) const {
+    return mRigidBody[index];
+}
+
+inline void* rRigidBody::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::rRigidBody::DTI)->memAlloc(sz, align, ::rRigidBody::DTI.::MtDTI::mID);
+}
 
 inline void rRigidBody::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::rRigidBody::DTI)->memFree(p_addr);

@@ -1,9 +1,11 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cEditChargeInfoUpdator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtObject.h"
 #include "cNetGameServer.h"
+#include "../../generated/shared/nGUIExt.constants.h"
 #include "sItemManager.h"
 #include "../../XFramework/sNetwork.h"
 #include "sNetworkExt.h"
@@ -26,7 +28,6 @@ void cEditChargeInfoUpdator::init() {
 }
 
 void cEditChargeInfoUpdator::move() {
-    // Approximate from the ELF
     switch (mRno) {
         case ROUTINE_BUY_INIT:
         {
@@ -120,7 +121,7 @@ void cEditChargeInfoUpdator::move() {
     }
 }
 
-__attribute__((weak)) void cEditChargeInfoUpdator::final() {
+void cEditChargeInfoUpdator::final() {
 }
 
 bool cEditChargeInfoUpdator::isEnd() const {

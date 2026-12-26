@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "rPawnAI.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCRC.h"
@@ -24,8 +25,11 @@
 #include "../../generated/shared/nDDOIO.h"
 #include "../../generated/shared/nDDOMath.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nJobParam.h"
 #include "nPawn.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rAIPawnSkillParam.h"
 #include "rItemList.h"
 #include "rTbl2.h"
@@ -44,13 +48,19 @@
 extern template __attribute__((noinline)) void rTbl2<cPawnAIAction>::allocData(unsigned int);
 #endif
 
+bool isAIPawnOnActiveSoul(uCharacter& target);
+bool isAIPawnOnActiveFieldIron(uCharacter& target);
+bool isAIPawnStateCheckElmGuard(uCharacter& target);
+bool isAIPawnOnActiveCircleSaint(uCharacter& target);
+bool isAIPawnOnActiveFieldAttack(uCharacter& target);
+bool isAIPawnOnActiveFieldDefence(uCharacter& target);
+bool isAIPawnOnActiveCircleHealing(uCharacter& target);
+
 const MtDTI& cPawnAIActInter::getDTI() const {
     return cPawnAIActInter::DTI;
 }
 
 cPawnAIActInter::~cPawnAIActInter() {
-    DDON_STUB("cPawnAIActInter::~cPawnAIActInter")
-    /* stub */
 }
 
 inline cPawnAIActInter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -77,7 +87,6 @@ u32 cPawnAIAction::getPawnAIActInterNum() const {
 }
 
 cPawnAIActInter* cPawnAIAction::getPawnAIActInter(u32 idx) {
-    // Approximate from the ELF
     if (idx < mpActInters.mLength) {
         return static_cast<cPawnAIActInter*>(mpActInters.getBuffer()[static_cast<int>(idx)]);
     } else {
@@ -99,9 +108,105 @@ __attribute__((weak)) s32 cPawnAIAction::getEnableActInterRate(uCharacter& owner
     return {};
 }
 
-__attribute__((weak)) bool cPawnAIAction::isEffectiveActInter(uCharacter& owner) const {
-    DDON_STUB("cPawnAIAction::isEffectiveActInter")
-    return {};
+bool cPawnAIAction::isEffectiveActInter(uCharacter& owner) const {
+    // Approximate from the ELF
+    if (owner.uDDOModel::mIsHuman) {
+        u8 t0 = cContextInterface::getJob(owner.mContextInterface.mpContextInstance);
+        if (mJustRangeJob != 255) {
+            if (mJustRangeJob == static_cast<int>(t0)) {
+                u32 act_no = mJustRangeActNo;
+                if (act_no != 0xFFFFFFFFu) {
+                    u8 t1 = cContextInterface::getJob(owner.mContextInterface.mpContextInstance);
+                    if (t1 != 5) {
+                        if (t1 == 4) {
+                            if (static_cast<int>(act_no) <= 8199) {
+                                if (static_cast<int>(act_no) <= 4122) {
+                                    if (act_no == 4096) {
+                                        if (isAIPawnOnActiveFieldAttack(owner)) {
+                                            return false;
+                                        }
+                                    } else {
+                                        if (act_no == 4101) {
+                                            if (isAIPawnOnActiveFieldDefence(owner)) {
+                                                return false;
+                                            }
+                                        }
+                                    }
+                                } else {
+                                    if (act_no == 4123) {
+                                        if (isAIPawnOnActiveSoul(owner)) {
+                                            return false;
+                                        }
+                                    } else {
+                                        if (act_no == 4128) {
+                                            if (isAIPawnOnActiveFieldIron(owner)) {
+                                                return false;
+                                            }
+                                        }
+                                    }
+                                }
+                            } else {
+                                if (act_no == 8208) {
+                                    if (isAIPawnOnActiveCircleSaint(owner)) {
+                                        return false;
+                                    }
+                                } else {
+                                    if (act_no == 8200) {
+                                        if (isAIPawnOnActiveCircleHealing(owner)) {
+                                            return false;
+                                        }
+                                    }
+                                }
+                            }
+                            return true;
+                        } else {
+                            if (t1 == 3) {
+                                if (act_no == 4102) {
+                                    cpOcdCtrl* p_ocd_ctrl = owner.getOcdCtrlPtr();
+                                    if (p_ocd_ctrl != nullptr) {
+                                        if (p_ocd_ctrl->isOcdActive(12292u)) {
+                                            return false;
+                                        } else {
+                                            return true;
+                                        }
+                                    } else {
+                                        return false;
+                                    }
+                                } else {
+                                    return true;
+                                }
+                            } else {
+                                return true;
+                            }
+                        }
+                    } else {
+                        if (act_no == 4116) {
+                            uHuman* p_hm = static_cast<uHuman*>(&owner);
+                            cpJob05* p_job05 = p_hm->mpJob05;
+                            if (p_job05->mSaintWallInfo.mIsActive) {
+                                return false;
+                            }
+                        } else {
+                            if (act_no == 4096) {
+                                if (isAIPawnStateCheckElmGuard(owner)) {
+                                    return false;
+                                }
+                            }
+                        }
+                        return true;
+                    }
+                } else {
+                    return true;
+                }
+            } else {
+                return false;
+            }
+        } else {
+            return true;
+        }
+    } else {
+        return true;
+    }
 }
 
 __attribute__((weak)) bool cPawnAIAction::isActInterGroup(uCharacter* pOwner, const cAIPawnActionGroupFlag& flag) {
@@ -124,7 +229,6 @@ __attribute__((weak)) void cPawnAIAction::findActInterfaceFromGroup(MtTypedArray
 }
 
 void cPawnAIAction::findActInterfaceFromGroup(MtTypedArray<cPawnAIAction>* pDst, uCharacter* pOwner, MtTypedArray<cPawnAIAction>& src, const cAIPawnActionGroupFlag& group) {
-    // Approximate from the ELF
     u32 num = src.mLength;
     MtRandom::instance.nrand();
     if (num != 0) {
@@ -159,19 +263,25 @@ void cPawnAIAction::findActInterfaceFromGroup(MtTypedArray<cPawnAIAction>* pDst,
     }
 }
 
-__attribute__((weak)) cPawnAIAction* cPawnAIAction::findActInterfaceFromID(MtTypedArray<rPawnAIAction>& res, u32 id) {
-    DDON_STUB("cPawnAIAction::findActInterfaceFromID")
+cPawnAIAction* cPawnAIAction::findActInterfaceFromID(MtTypedArray<rPawnAIAction>& res, u32 id) {
+    u32 res_num = res.length();
+    for (u32 i = 0; i < res_num; i++) {
+        cPawnAIAction* p_act = cPawnAIAction::findActInterfaceFromID(res[i], id);
+        if (p_act != nullptr) {
+            return p_act;
+        }
+    }
     return nullptr;
 }
 
 cPawnAIAction* cPawnAIAction::findActInterfaceFromID(MtTypedArray<cPawnAIAction>& src, u32 id) {
-    // Approximate from the ELF
     if (src.mLength != 0) {
         u32 i = 0;
         do {
-            if (src.getBuffer()[static_cast<int>(i)] != nullptr) {
-                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(src.getBuffer()[static_cast<int>(i)]) + 8)) == id) {
-                    return static_cast<cPawnAIAction*>(src.getBuffer()[static_cast<int>(i)]);
+            cPawnAIAction* p_ai_act = static_cast<cPawnAIAction*>(src.getBuffer()[static_cast<int>(i)]);
+            if (p_ai_act != nullptr) {
+                if (p_ai_act->mPawnActID == id) {
+                    return p_ai_act;
                 }
             }
             i += 1u;
@@ -180,7 +290,7 @@ cPawnAIAction* cPawnAIAction::findActInterfaceFromID(MtTypedArray<cPawnAIAction>
     return nullptr;
 }
 
-__attribute__((weak)) void cPawnAIAction::load(MtDataReader& r) {
+void cPawnAIAction::load(MtDataReader& r) {
     mPawnActID = r.readU32();
     cAIPawnActionGroupFlag* held0 = &mGroup;
     u32 t0 = r.readU32();
@@ -229,9 +339,8 @@ inline cPawnAIAction::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 
 cPawnAIAction::MyDTI cPawnAIAction::DTI("cPawnAIAction", &::cAIResource::DTI, 176ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cPawnAIAction::MyDTI::newInstance() const {
-    DDON_STUB("cPawnAIAction::MyDTI::newInstance")
-    return nullptr;
+MtObject* cPawnAIAction::MyDTI::newInstance() const {
+    return new (16u) cPawnAIAction;
 }
 
 const MtDTI& rPawnAIAction::getDTI() const {
@@ -239,7 +348,6 @@ const MtDTI& rPawnAIAction::getDTI() const {
 }
 
 rPawnAIAction::~rPawnAIAction() {
-    // Approximate from the ELF
 }
 
 bool rPawnAIAction::loadData(MtDataReader& r, cPawnAIAction* pData) {
@@ -255,19 +363,19 @@ u32 rPawnAIAction::getDataVersion() const {
     return 68;
 }
 
-__attribute__((weak)) bool rPawnAIAction::loadCore(MtDataReader& r) {
-        u32 dat_num;
-        r.readU32();
-        r.readU32();
-        readDataValue(r, dat_num);
-        allocData(dat_num);
-        cPawnAIAction* p_dat = mpData;
-        for (u32 i = 0; i < dat_num; i++) {
-            if (!loadData(r, &p_dat[i])) {
-                return false;
-            }
+bool rPawnAIAction::loadCore(MtDataReader& r) {
+    u32 dat_num;
+    r.readU32();
+    r.readU32();
+    readDataValue(r, dat_num);
+    allocData(dat_num);
+    cPawnAIAction* p_dat = mpData;
+    for (u32 i = 0; i < dat_num; i++) {
+        if (!loadData(r, &p_dat[i])) {
+            return false;
         }
-        return true;
+    }
+    return true;
 }
 
 inline rPawnAIAction::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -292,6 +400,7 @@ template const cPawnAIAction* rTbl2<cPawnAIAction>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cPawnAIAction>::getDataNum() const;
 
-// Approximate from the ELF
 template rTbl2<cPawnAIAction>::~rTbl2();
+
+template void rTbl2<cPawnAIAction>::allocData(unsigned int);
 

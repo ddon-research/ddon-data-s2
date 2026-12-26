@@ -1,11 +1,14 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uSkyGrassWind.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "sWeatherManager.h"
 #include "../../XFramework/uGrassWind.h"
 #ifndef DDON_STUB
@@ -20,12 +23,19 @@ void* uSkyGrassWind::operator new(size_t sz, u32 align) {
     return uSkyGrassWind::getAllocator()->memAlloc(sz, align, uSkyGrassWind::DTI.getID());
 }
 
+uSkyGrassWind::uSkyGrassWind() : uGrassWindDirection(MtFloat3(0.0f, 0.0f, 1.0f)) {
+    mPowerRate = 1.0f;
+    mBaseAmp = 170.0f;
+    setDirection(MtVector3(-0.7071f, 0.0f, -0.7071f));
+    setFrequency(3.5f);
+    setPhase(0.1f);
+    setGroup(GROUP_0);
+}
+
 uSkyGrassWind::~uSkyGrassWind() {
-    // Approximate from the ELF
 }
 
 void uSkyGrassWind::move() {
-    // Approximate from the ELF
     this->uGrassWindDirection::move();
     if (sWeatherManager::getInstance() != nullptr) {
         mBaseAmp = sWeatherManager::getInstance()->getGrassWindAmp();
@@ -45,8 +55,7 @@ inline uSkyGrassWind::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 
 uSkyGrassWind::MyDTI uSkyGrassWind::DTI("uSkyGrassWind", &::uGrassWindDirection::DTI, 4192ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uSkyGrassWind::MyDTI::newInstance() const {
-    DDON_STUB("uSkyGrassWind::MyDTI::newInstance")
-    return nullptr;
+MtObject* uSkyGrassWind::MyDTI::newInstance() const {
+    return new (16u) uSkyGrassWind;
 }
 

@@ -34,9 +34,12 @@ uResidingCallDraw::~uResidingCallDraw() {
     mpCallObject = nullptr;
 }
 
-__attribute__((weak)) void uResidingCallDraw::draw(cDraw* pdraw) {
-    DDON_STUB("uResidingCallDraw::draw")
-    /* stub */
+void uResidingCallDraw::draw(cDraw* pdraw) {
+    if (mpCallObject != nullptr && mfCallDraw != nullptr) {
+        mfCallDraw(mpCallObject, pdraw);
+        return;
+    }
+    MtDebug::mInstance.abort("residing call draw failure.");
 }
 
 inline uResidingCallDraw::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

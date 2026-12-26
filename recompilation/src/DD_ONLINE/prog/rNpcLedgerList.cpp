@@ -31,7 +31,6 @@ const rNpcLedgerList::cItem* rNpcLedgerList::getNpcInfo(u32 index) const {
 }
 
 const rNpcLedgerList::cItem* rNpcLedgerList::searchNpcInfo(u32 npcId) const {
-    // Approximate from the ELF
     if (mArray.mLength != 0) {
         u32 i = 0;
         do {
@@ -48,7 +47,7 @@ MT_CTSTR rNpcLedgerList::getExt() const {
     return "nll";
 }
 
-__attribute__((noinline)) rNpcLedgerList::~rNpcLedgerList() {
+rNpcLedgerList::~rNpcLedgerList() {
     if (mArray.isAutoDelete()) {
         mArray.deleteAll(true);
     } else {
@@ -67,7 +66,6 @@ void rNpcLedgerList::createProperty(MtPropertyList& s) {
 }
 
 bool rNpcLedgerList::save(MtStream& out) {
-    // Approximate from the ELF
     MtDataWriter w(out, 4096u, 4096u);
     (&w)->writeU32(0x6C6C6Eu);
     (&w)->writeU32(6u);
@@ -83,7 +81,7 @@ bool rNpcLedgerList::save(MtStream& out) {
     return true;
 }
 
-__attribute__((weak)) bool rNpcLedgerList::load(MtStream& in) {
+bool rNpcLedgerList::load(MtStream& in) {
     MtDataReader r(in, 4096u);
     u32 header = r.readU32();
     if (header != 0x6c6c6eu) {
@@ -116,10 +114,6 @@ __attribute__((weak)) bool rNpcLedgerList::load(MtStream& in) {
     }
     return true;
 }
-
-inline rNpcLedgerList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rNpcLedgerList::MyDTI rNpcLedgerList::DTI("rNpcLedgerList", &::cResource::DTI, 144ul, 0u, 0u);
 
 MtObject* rNpcLedgerList::MyDTI::newInstance() const {
     return new (16u) rNpcLedgerList;
@@ -170,7 +164,6 @@ const MtTypedArray<rNpcLedgerList::cItem::cInstitution>& rNpcLedgerList::cItem::
 }
 
 rNpcLedgerList::cItem::~cItem() {
-    // Approximate from the ELF
     if (mInstitutionList.mLength != 0) {
         u32 v0_0 = mInstitutionList.mLength;
         unsigned int i0_3 = 0;
@@ -211,7 +204,7 @@ void rNpcLedgerList::cItem::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mInstitutionList", static_cast<MtObject*>(&mInstitutionList), 0u, 0u);
 }
 
-__attribute__((weak)) bool rNpcLedgerList::cItem::load(MtDataReader& r) {
+bool rNpcLedgerList::cItem::load(MtDataReader& r) {
     nDDOIO::readData(r, mNpcId);
     nDDOIO::readData(r, mSex);
     nDDOIO::readData(r, mNameId);
@@ -225,7 +218,7 @@ __attribute__((weak)) bool rNpcLedgerList::cItem::load(MtDataReader& r) {
     return true;
 }
 
-__attribute__((weak)) bool rNpcLedgerList::cItem::save(MtDataWriter& w) {
+bool rNpcLedgerList::cItem::save(MtDataWriter& w) {
     nDDOIO::writeData(w, mNpcId);
     nDDOIO::writeData(w, mSex);
     nDDOIO::writeData(w, mNameId);
@@ -239,10 +232,6 @@ __attribute__((weak)) bool rNpcLedgerList::cItem::save(MtDataWriter& w) {
     return true;
 }
 
-inline rNpcLedgerList::cItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rNpcLedgerList::cItem::MyDTI rNpcLedgerList::cItem::DTI("rNpcLedgerList::cItem", &::MtObject::DTI, 64ul, 0u, 0u);
-
 MtObject* rNpcLedgerList::cItem::MyDTI::newInstance() const {
     return new (16u) rNpcLedgerList::cItem;
 }
@@ -252,7 +241,6 @@ const MtDTI& rNpcLedgerList::cItem::cInstitution::getDTI() const {
 }
 
 rNpcLedgerList::cItem::cInstitution::~cInstitution() {
-    // Approximate from the ELF
     if (mInstitutionOpenList.mLength != 0) {
         u32 v0_0 = mInstitutionOpenList.mLength;
         unsigned int i0_3 = 0;
@@ -286,10 +274,6 @@ void rNpcLedgerList::cItem::cInstitution::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mInstitutionOpenList", static_cast<MtObject*>(&mInstitutionOpenList), 0u, 0u);
 }
 
-inline rNpcLedgerList::cItem::cInstitution::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rNpcLedgerList::cItem::cInstitution::MyDTI rNpcLedgerList::cItem::cInstitution::DTI("rNpcLedgerList::cItem::cInstitution", &::MtObject::DTI, 48ul, 0u, 0u);
-
 MtObject* rNpcLedgerList::cItem::cInstitution::MyDTI::newInstance() const {
     return new (16u) rNpcLedgerList::cItem::cInstitution;
 }
@@ -303,13 +287,25 @@ void rNpcLedgerList::cItem::cInstitutionOpenData::createProperty(MtPropertyList&
     s << MtProperty(static_cast<MtObject*>(this), "mFlagNo", &mFlagNo, 0u, 0u);
 }
 
+MtObject* rNpcLedgerList::cItem::cInstitutionOpenData::MyDTI::newInstance() const {
+    return new (16u) rNpcLedgerList::cItem::cInstitutionOpenData;
+}
+
+inline rNpcLedgerList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rNpcLedgerList::MyDTI rNpcLedgerList::DTI("rNpcLedgerList", &::cResource::DTI, 144ul, 0u, 0u);
+
+inline rNpcLedgerList::cItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rNpcLedgerList::cItem::MyDTI rNpcLedgerList::cItem::DTI("rNpcLedgerList::cItem", &::MtObject::DTI, 64ul, 0u, 0u);
+
 inline rNpcLedgerList::cItem::cInstitutionOpenData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 rNpcLedgerList::cItem::cInstitutionOpenData::MyDTI rNpcLedgerList::cItem::cInstitutionOpenData::DTI("rNpcLedgerList::cItem::cInstitutionOpenData", &::MtObject::DTI, 16ul, 0u, 0u);
 
-MtObject* rNpcLedgerList::cItem::cInstitutionOpenData::MyDTI::newInstance() const {
-    return new (16u) rNpcLedgerList::cItem::cInstitutionOpenData;
-}
+inline rNpcLedgerList::cItem::cInstitution::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rNpcLedgerList::cItem::cInstitution::MyDTI rNpcLedgerList::cItem::cInstitution::DTI("rNpcLedgerList::cItem::cInstitution", &::MtObject::DTI, 48ul, 0u, 0u);
 
 template MtTypedArray<rNpcLedgerList::cItem::cInstitution>::~MtTypedArray();
 

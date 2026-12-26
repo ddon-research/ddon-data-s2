@@ -45,6 +45,7 @@ using u64 = __uint64_t;
 
 class uEffect2D : public uCoord
 {
+    friend class cParticle2DGenerator;
 public:
     enum STATUS
     {
@@ -374,6 +375,26 @@ inline u32 uEffect2D::getGeneratorMoveNum() const {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline const MtFloat2& uEffect2D::getScreenPos() const {
+    return mScreenPos;
+}
+
+inline u32 uEffect2D::getStatus() const {
+    return mStatus;
+}
+
+inline f32 uEffect2D::getTimeInterpolationRate() const {
+    return mTimeInterpolationRate;
+}
+
+inline void uEffect2D::setEffectScale(f32 EffectScale) {
+    mEffectScale = EffectScale;
+}
+
+inline void uEffect2D::setScreenPos(const MtFloat2& ScreenPos) {
+    mScreenPos = ScreenPos;
+}
 
 inline void uEffect2D::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uEffect2D::DTI)->memFree(p_addr);

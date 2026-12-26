@@ -20,6 +20,11 @@ class cAttackParam;
 class cCatchInfoParam;
 class cCaughtInfoParam;
 class cHitInfo;
+class cHmActBringOMLoop;
+class cHmActBringOMSuccess;
+class cHumanActGraspedLoop;
+class cStateActCaught;
+class cStateActClutch;
 class rCatchInfoParam;
 class rCaughtInfoParam;
 class uDDOModel;
@@ -29,6 +34,8 @@ class uOmModel;
 class cCatchInfo;
 class cCaughtInfo;
 class cpCatchCtrl;
+struct stCatchParam;
+struct stCaughtParam;
 
 // Type aliases from DWARF
 using MT_CHAR = char;
@@ -141,6 +148,11 @@ public:
 
 class cpCatchCtrl : public cpComponent
 {
+    friend class cHmActBringOMLoop;
+    friend class cHmActBringOMSuccess;
+    friend class cHumanActGraspedLoop;
+    friend class cStateActCaught;
+    friend class cStateActClutch;
     friend class uDDOModel;
     friend class uOmModel;
 public:
@@ -242,12 +254,48 @@ public:
     static MyDTI DTI;
 };
 
+struct stCatchParam
+{
+public:
+    u32 getActNoSuccess() const;
+    u32 getActNoAttack() const;
+    u32 getActNoRelease() const;
+    u32 getActNoCancel() const;
+    u32 getActNoTgtDead() const;
+public:
+    u32 mActNoSuccess;  // offset: 0x0
+    u32 mActNoAttack;  // offset: 0x4
+    u32 mActNoRelease;  // offset: 0x8
+    u32 mActNoCancel;  // offset: 0xc
+    u32 mActNoTgtDead;  // offset: 0x10
+};
+
+struct stCaughtParam
+{
+public:
+    u32 getActNoStart() const;
+    u32 getActNoStartAir() const;
+    u32 getActNoSuccess() const;
+    u32 getActNoEscape() const;
+    u32 getActNoCancel() const;
+public:
+    u32 mActNoStart;  // offset: 0x0
+    u32 mActNoStartAir;  // offset: 0x4
+    u32 mActNoSuccess;  // offset: 0x8
+    u32 mActNoEscape;  // offset: 0xc
+    u32 mActNoCancel;  // offset: 0x10
+};
+
 inline void* cCatchInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
 inline u32 cCatchInfo::getCatchUid() {
     return this->mCatchUid;
+}
+
+inline u8 cCatchInfo::getReleaseType() {
+    return this->mReleaseType;
 }
 
 inline void* cCaughtInfo::operator new(size_t sz, void* p_addr) {
@@ -278,9 +326,47 @@ inline u32 cpCatchCtrl::getCaughtUid() {
     return this->mCaughtInfo.mCatchUid;
 }
 
+inline u32 stCatchParam::getActNoRelease() const {
+    return this->mActNoRelease;
+}
+
+inline u32 stCatchParam::getActNoCancel() const {
+    return this->mActNoCancel;
+}
+
+inline u32 stCatchParam::getActNoTgtDead() const {
+    return this->mActNoTgtDead;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "rCatchInfoParam.h"
+
+inline void cCatchInfo::reset() {
+    mCatchType = 0;
+    mReleaseType = 0;
+    mCatchUid = 0;
+    mJointNo = 0xff;
+    mHitPos = MtVector3::Zero;
+}
+
+inline void cCatchInfo::setReleaseType(nCatch::RELEASE_TYPE type) {
+    mReleaseType = type;
+}
+
+inline cCatchInfoParam* cpCatchCtrl::getCatchInfoParam(u8 catchType) {
+    if (this->mpCatchInfoParam != nullptr) {
+        u32 num = this->mpCatchInfoParam->getDataNum();
+        for (u32 i = 0u; i < num; ++i) {
+            cCatchInfoParam* pParam = this->mpCatchInfoParam->getData(i);
+            if (pParam != nullptr && pParam->mCatchType == catchType) {
+                return pParam;
+            }
+        }
+    }
+    return nullptr;
+}
 
 inline void* cCatchInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cCatchInfo::DTI)->memAlloc(sz, align, ::cCatchInfo::DTI.::MtDTI::getID());

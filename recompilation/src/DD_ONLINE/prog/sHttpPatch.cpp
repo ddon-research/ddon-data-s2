@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "sHttpPatch.h"
 #include "HttpPatchDL/modules/httpPatch/HttpPatchManager.h"
 #include "../../MT/MtAllocator.h"
@@ -14,6 +15,9 @@
 #include "HttpPatchDL/modules/httpPatch/httpPatchClient.h"
 #include "HttpPatchDL/modules/httpPatch/httpPatchEntry.h"
 #include "HttpPatchDL/modules/httpPatch/httpPatchResultCtrl.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "sDDOMain.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
@@ -28,13 +32,54 @@ void* sHttpPatch::operator new(size_t sz, u32 align) {
 }
 
 sHttpPatch::sHttpPatch() {
-    DDON_STUB("sHttpPatch::sHttpPatch")
-    /* stub */
+    sHttpPatch::mpInstance = this;
+    mModuleLoaded = false;
+    mRnoCSE = 0;
+    mSetuped = false;
+    mpHPModule = nullptr;
+    mpHPManager = nullptr;
+    abort = false;
+    abortLock = false;
+    detailedMode = false;
+    forceMatchedMode = false;
+    selectServer = 0;
+    phase = static_cast<sHttpPatch::Phase>(0);
+    phaseNext = static_cast<sHttpPatch::Phase>(0);
+    threadNum = 1;
+    _UpdateResultCtrl = nullptr;
+    _VersionResultCtrl = nullptr;
+    _ExeVersionResultCtrl = nullptr;
+    _ResultCtrl = nullptr;
+    _Param = nullptr;
+    forceMatchedVersionNo = 0;
+    _SelectServer = static_cast<sHttpPatch::ServerType>(0);
+    mExeVerCheckRno = 99;
+    mNormalVerCheckRno = 99;
+    mErrorCode = 0;
+    mIsError = false;
+    mIsAbort = false;
+    mDLParam.lsrValid = 0;
+    mDLParam.lsrTimeLimit = 600;
+    mDLParam.lsrAveMbps = 2.4f;
+    mDLParam.maxRtCount = 0u;
 }
 
-__attribute__((noinline)) sHttpPatch::~sHttpPatch() {
-    DDON_STUB("sHttpPatch::~sHttpPatch")
-    /* stub */
+sHttpPatch::~sHttpPatch() {
+    if (mpHPManager != nullptr) {
+        mpHPManager->deleteResult(_ExeVersionResultCtrl);
+        mpHPManager->deleteResult(_VersionResultCtrl);
+        mpHPManager->deleteResult(_UpdateResultCtrl);
+        mpHPManager->deleteRequestParam(_Param);
+    }
+    _ExeVersionResultCtrl = nullptr;
+    _VersionResultCtrl = nullptr;
+    _UpdateResultCtrl = nullptr;
+    _Param = nullptr;
+    mSetuped = false;
+    mpInstance = nullptr;
+    if (mpHPModule != nullptr) {
+        delete mpHPModule;
+    }
 }
 
 void sHttpPatch::createProperty(MtPropertyList& s) {
@@ -100,8 +145,7 @@ void sHttpPatch::reqExeVerCheck() {
     mExeVerCheckRno = 0;
 }
 
-__attribute__((weak)) void sHttpPatch::moveExeVerCheck() {
-    // Approximate from the ELF
+void sHttpPatch::moveExeVerCheck() {
     switch (mExeVerCheckRno) {
         case 0:
         {
@@ -237,8 +281,7 @@ void sHttpPatch::reqNormalVerCheck() {
     mNormalVerCheckRno = 0;
 }
 
-__attribute__((weak)) void sHttpPatch::moveNormalVerCheck() {
-    // Approximate from the ELF
+void sHttpPatch::moveNormalVerCheck() {
     switch (mNormalVerCheckRno) {
         case 0:
         {
@@ -362,8 +405,7 @@ sHttpPatch::MyDTI sHttpPatch::DTI("sHttpPatch", &::cSystem::DTI, 168ul, 0u, 0u);
 
 sHttpPatch* sHttpPatch::mpInstance;
 
-__attribute__((weak)) MtObject* sHttpPatch::MyDTI::newInstance() const {
-    DDON_STUB("sHttpPatch::MyDTI::newInstance")
-    return nullptr;
+MtObject* sHttpPatch::MyDTI::newInstance() const {
+    return new (16u) sHttpPatch;
 }
 

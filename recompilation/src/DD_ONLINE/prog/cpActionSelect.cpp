@@ -4,7 +4,6 @@
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "cDelegate.h"
 #include "../../XFramework/cUnit.h"
@@ -28,8 +27,11 @@ void* cpActionSelect::operator new(size_t sz, u32 align) {
 }
 
 cpActionSelect::cpActionSelect() {
-    DDON_STUB("cpActionSelect::cpActionSelect")
-    /* stub */
+    mId = 0;
+    mpModel = nullptr;
+    mpSlave = nullptr;
+    mpEnemy = nullptr;
+    mpKeyCommand = nullptr;
 }
 
 __attribute__((noinline)) cpActionSelect::~cpActionSelect() {
@@ -46,10 +48,10 @@ void cpActionSelect::setup() {
     this->cpComponent::setup();
 }
 
-__attribute__((weak)) void cpActionSelect::move() {
+void cpActionSelect::move() {
 }
 
-__attribute__((weak)) void cpActionSelect::kill() {
+void cpActionSelect::kill() {
 }
 
 void cpActionSelect::updatePtr() {
@@ -69,34 +71,93 @@ void cpActionSelect::setupComponentPtr() {
     mpSlave = static_cast<cpSlave*>(find(cpSlave::DTI, true, true));
 }
 
-__attribute__((weak)) u32 cpActionSelect::getDamageAction() {
-    DDON_STUB("cpActionSelect::getDamageAction")
-    return {};
+u32 cpActionSelect::getDamageAction() {
+    u32 ActNo = -1;
+    for (u32 i = 0; i < callbackGetDamageAction.mArrayLength; i++) {
+        MtObject* pObj = callbackGetDamageAction.getObjectAt(i);
+        if (pObj != nullptr && pObj->isKindOf(cpComponent::DTI)) {
+            cpComponent* pComp = static_cast<cpComponent*>(pObj);
+            if (pComp->isActive()) {
+                ActNo = callbackGetDamageAction.executeAt(i);
+                break;
+            }
+        }
+    }
+    return ActNo;
 }
 
-__attribute__((weak)) u32 cpActionSelect::getCatchAction() {
-    DDON_STUB("cpActionSelect::getCatchAction")
-    return {};
+u32 cpActionSelect::getCatchAction() {
+    u32 ActNo = 0xffffffff;
+    for (u32 i = 0; i < callbackGetCatchAction.mArrayLength; ++i) {
+        MtObject* pObj = callbackGetCatchAction.getObjectAt(i);
+        if (pObj != nullptr && pObj->isKindOf(cpComponent::DTI)) {
+            cpComponent* pComp = static_cast<cpComponent*>(pObj);
+            if (pComp->isActive()) {
+                return callbackGetCatchAction.executeAt(i);
+            }
+        }
+    }
+    return ActNo;
 }
 
-__attribute__((weak)) u32 cpActionSelect::getTouchAction() {
-    DDON_STUB("cpActionSelect::getTouchAction")
-    return {};
+u32 cpActionSelect::getTouchAction() {
+    u32 ActNo = -1;
+    for (u32 i = 0; i < callbackGetTouchAction.mArrayLength; i++) {
+        MtObject* pObj = callbackGetTouchAction.getObjectAt(i);
+        if (pObj != nullptr && pObj->isKindOf(cpComponent::DTI)) {
+            cpComponent* pComp = static_cast<cpComponent*>(pObj);
+            if (pComp->isActive()) {
+                ActNo = callbackGetTouchAction.executeAt(i);
+                break;
+            }
+        }
+    }
+    return ActNo;
 }
 
-__attribute__((weak)) u32 cpActionSelect::getAutoAction() {
-    DDON_STUB("cpActionSelect::getAutoAction")
-    return {};
+u32 cpActionSelect::getAutoAction() {
+    u32 ActNo = -1;
+    for (u32 i = 0; i < callbackGetAutoAction.mArrayLength; i++) {
+        MtObject* pObj = callbackGetAutoAction.getObjectAt(i);
+        if (pObj != nullptr && pObj->isKindOf(cpComponent::DTI)) {
+            cpComponent* pComp = static_cast<cpComponent*>(pObj);
+            if (pComp->isActive()) {
+                ActNo = callbackGetAutoAction.executeAt(i);
+                break;
+            }
+        }
+    }
+    return ActNo;
 }
 
-__attribute__((weak)) u32 cpActionSelect::getEndAction() {
-    DDON_STUB("cpActionSelect::getEndAction")
-    return {};
+u32 cpActionSelect::getEndAction() {
+    u32 ActNo = -1;
+    for (u32 i = 0; i < callbackGetEndAction.mArrayLength; i++) {
+        MtObject* pObj = callbackGetEndAction.getObjectAt(i);
+        if (pObj != nullptr && pObj->isKindOf(cpComponent::DTI)) {
+            cpComponent* pComp = static_cast<cpComponent*>(pObj);
+            if (pComp->isActive()) {
+                ActNo = callbackGetEndAction.executeAt(i);
+                break;
+            }
+        }
+    }
+    return ActNo;
 }
 
-__attribute__((weak)) u32 cpActionSelect::getRequestAction() {
-    DDON_STUB("cpActionSelect::getRequestAction")
-    return {};
+u32 cpActionSelect::getRequestAction() {
+    u32 ActNo = -1;
+    for (u32 i = 0; i < callbackGetRequestAction.mArrayLength; i++) {
+        MtObject* pObj = callbackGetRequestAction.getObjectAt(i);
+        if (pObj != nullptr && pObj->isKindOf(cpComponent::DTI)) {
+            cpComponent* pComp = static_cast<cpComponent*>(pObj);
+            if (pComp->isActive()) {
+                ActNo = callbackGetRequestAction.executeAt(i);
+                break;
+            }
+        }
+    }
+    return ActNo;
 }
 
 __attribute__((weak)) u32 cpActionSelect::getAction() {
@@ -140,7 +201,6 @@ f32 cpActionSelect::getAngleY() {
 }
 
 f32 cpActionSelect::getAngleYActBegin(u32 actNo) {
-    // Approximate from the ELF
     if (mpKeyCommand != nullptr) {
         if (mpKeyCommand->isActive()) {
             return mpKeyCommand->getAngleYActBegin(actNo);
@@ -183,8 +243,7 @@ inline cpActionSelect::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 
 cpActionSelect::MyDTI cpActionSelect::DTI("cpActionSelect", &::cpComponent::DTI, 360ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cpActionSelect::MyDTI::newInstance() const {
-    DDON_STUB("cpActionSelect::MyDTI::newInstance")
-    return nullptr;
+MtObject* cpActionSelect::MyDTI::newInstance() const {
+    return new (16u) cpActionSelect;
 }
 

@@ -15,6 +15,7 @@ class MtDataReader;
 class MtObject;
 class MtPropertyList;
 class cCycle04QuestManager;
+class sSetManager;
 
 // Declarations
 class cNamedParam;
@@ -32,6 +33,7 @@ class cNamedParam : public MtObject
 {
     friend class cCycle04QuestManager;
     friend class rNamedParam;
+    friend class sSetManager;
 public:
     enum NAMED_TYPE
     {

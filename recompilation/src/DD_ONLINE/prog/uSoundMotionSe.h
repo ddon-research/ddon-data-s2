@@ -19,6 +19,7 @@ class MtPropertyList;
 class MtQuaternion;
 class MtUI;
 class MtVector3;
+class cHumanActEmotion;
 class cResource;
 class cpMotionSe;
 class rSoundAttributeSe;
@@ -45,6 +46,7 @@ using u8 = unsigned char;
 
 class uSoundMotionSe : public cUnit
 {
+    friend class cHumanActEmotion;
     friend class cpMotionSe;
 public:
     enum
@@ -244,6 +246,10 @@ inline u32 uSoundMotionSe::getAttributeRequestNum() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline void* uSoundMotionSe::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uSoundMotionSe::DTI.getID());
+}
 
 inline MtAllocator* uSoundMotionSe::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uSoundMotionSe::DTI);

@@ -338,10 +338,6 @@ inline void* uGUIQuestDelivery::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline void uGUIQuestDelivery::setMode(u32 mode) {
-    this->mMode = 2;
-}
-
 inline void uGUIQuestDelivery::setIndexData(nQuest::cGUIDeliveryData* pIndexData) {
     this->mpIndexData = pIndexData;
 }
@@ -386,12 +382,40 @@ inline uGUIQuestDelivery::cListInfo::cListInfo() : uGUIBase::cScrollListInfoBase
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void uGUIQuestDelivery::decideList() {
+    setFlowId(FLOW_DELIVERY);
+}
+
 inline MtAllocator* uGUIQuestDelivery::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIQuestDelivery::DTI);
 }
 
 inline void* uGUIQuestDelivery::operator new(size_t sz, u32 align) {
     return uGUIQuestDelivery::getAllocator()->memAlloc(sz, align, uGUIQuestDelivery::DTI.getID());
+}
+
+inline void uGUIQuestDelivery::setMode(u32 mode) {
+    mMode = mode;
+}
+
+inline void uGUIQuestDelivery::setupWindowActive() {
+    switch (mFlowId) {
+    case FLOW_NONE:
+    case FLOW_DELIVERY_WAIT:
+    case FLOW_DELIVERY_COMPLETE:
+    case FLOW_END:
+        break;
+    case FLOW_DELIVERY:
+        if (mpGUIGiveAndTake != nullptr && !mpGUIGiveAndTake->isWindowActive()) {
+            mpGUIGiveAndTake->setWindowActive(true);
+        }
+        break;
+    default:
+        if (!isWindowActive()) {
+            setWindowActive(true);
+        }
+        break;
+    }
 }
 
 inline void uGUIQuestDelivery::operator delete(void* p_addr) {
@@ -408,6 +432,10 @@ inline void uGUIQuestDelivery::cListItem::operator delete(void* p_addr) {
 
 inline void* uGUIQuestDelivery::cDeliveryItem::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uGUIQuestDelivery::cDeliveryItem::DTI)->memAlloc(sz, align, ::uGUIQuestDelivery::cDeliveryItem::DTI.::MtDTI::getID());
+}
+
+inline void uGUIQuestDelivery::cDeliveryItem::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uGUIQuestDelivery::cDeliveryItem::DTI)->memFree(p_addr);
 }
 
 inline void* uGUIQuestDelivery::cListInfo::operator new(size_t sz, u32 align) {

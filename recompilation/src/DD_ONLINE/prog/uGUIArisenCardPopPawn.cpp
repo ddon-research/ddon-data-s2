@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIArisenCardPopPawn.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -12,6 +13,9 @@
 #include "cControl.h"
 #include "../../XFramework/cGUIObject.h"
 #include "../../XFramework/cResource.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -68,7 +72,7 @@ bool uGUIArisenCardPopPawn::loadResource() {
     return true;
 }
 
-__attribute__((weak)) void uGUIArisenCardPopPawn::updatePtr() {
+void uGUIArisenCardPopPawn::updatePtr() {
 }
 
 void uGUIArisenCardPopPawn::setup() {
@@ -154,7 +158,6 @@ void uGUIArisenCardPopPawn::moveEvent() {
 }
 
 void uGUIArisenCardPopPawn::updateWait() {
-    // Approximate from the ELF
     (&mButtonOK)->update();
     (&mButtonNG)->update();
     mTextBox.uGUIBase::cReferenceUITextBox::update();
@@ -190,7 +193,6 @@ u32 uGUIArisenCardPopPawn::evCtrlCursorUD(cControl::Message* pMsg) {
 }
 
 u32 uGUIArisenCardPopPawn::evCtrlCursorLR(cControl::Message* pMsg) {
-    // Approximate from the ELF
     if (mpCtrl != nullptr) {
         if (mpCtrl->mCurrentPos == 1) {
             mSelectButton = static_cast<u32>(mSelectButton == 0);
@@ -202,7 +204,6 @@ u32 uGUIArisenCardPopPawn::evCtrlCursorLR(cControl::Message* pMsg) {
 }
 
 u32 uGUIArisenCardPopPawn::evCtrlMouseClick(cControl::Message* pMsg) {
-    // Approximate from the ELF
     if (pMsg != nullptr) {
         if (pMsg->mouse_hit_id == 1) {
             mSelectButton = static_cast<u32>(pMsg->click_vol != 0);
@@ -221,7 +222,7 @@ __attribute__((weak)) void uGUIArisenCardPopPawn::initCommon() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIArisenCardPopPawn::updateLineDisp() {
+void uGUIArisenCardPopPawn::updateLineDisp() {
     if (mpCtrl == nullptr) {
         return;
     }

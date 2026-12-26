@@ -17,6 +17,7 @@ class MtPropertyList;
 class MtVector3;
 class rMotionFilter;
 class uCnsMotFilter;
+class uDDOActorModelPl;
 class uDDOModel;
 class uMockUpModel;
 class uModel;
@@ -34,6 +35,7 @@ using u32 = unsigned int;
 
 class cpMotionFilter : public cpComponent
 {
+    friend class uDDOActorModelPl;
     friend class uMockUpModel;
 public:
     enum DATA_ENUM
@@ -138,6 +140,19 @@ inline rMotionFilter* cpMotionFilter::getResource() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline f32 cpMotionFilter::cond(bool flag, f32 true_val, f32 false_val) {
+    return flag ? true_val : false_val;
+}
+
+inline MtVector3 cpMotionFilter::getLocalRot(uModel::Joint* pJnt) {
+    MtMatrix lMat = pJnt->getLocalMat();
+    MtVector3 rot = lMat.eulerAngleXYZ();
+    rot.x *= 57.2957764f;
+    rot.y *= 57.2957764f;
+    rot.z *= 57.2957764f;
+    return rot;
+}
 
 inline MtAllocator* cpMotionFilter::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpMotionFilter::DTI);

@@ -1,9 +1,9 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uGUIShakeEnemy.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtString.h"
 #include "../../XFramework/cGUIInstance.h"
@@ -11,6 +11,9 @@
 #include "cGUIUtility.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/sGUI.h"
@@ -32,6 +35,17 @@ void* uGUIShakeEnemy::operator new(size_t sz, u32 align) {
     return uGUIShakeEnemy::getAllocator()->memAlloc(sz, align, uGUIShakeEnemy::DTI.getID());
 }
 
+uGUIShakeEnemy::uGUIShakeEnemy() : uGUIBase(0u, false) {
+    mExecute = false;
+    mpOBJ_btn_m_btn_txt = nullptr;
+    mpInstButton = nullptr;
+    mpInstNullD = nullptr;
+    mpGUIRes = nullptr;
+    mBaseF |= 32u;
+    mEndType = 1u;
+    uGUIBase::setArcTag(rArchiveListArray::convTagId("uGUIShakeEnemy"), 0u, false);
+}
+
 uGUIShakeEnemy::~uGUIShakeEnemy() {
     if (mpGUIRes == nullptr) {
         return;
@@ -48,7 +62,6 @@ bool uGUIShakeEnemy::loadResource() {
 }
 
 void uGUIShakeEnemy::setup() {
-    // Approximate from the ELF
     this->uGUIBase::setup();
     if (!mIsEndLoadResource) {
         return;
@@ -99,7 +112,7 @@ void uGUIShakeEnemy::updateWait() {
     updateDisp();
 }
 
-__attribute__((weak)) void uGUIShakeEnemy::updateDisp() {
+void uGUIShakeEnemy::updateDisp() {
     if (mpInstNullD == nullptr || mpInstButton == nullptr) {
         return;
     }
@@ -144,8 +157,7 @@ inline uGUIShakeEnemy::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 
 uGUIShakeEnemy::MyDTI uGUIShakeEnemy::DTI("uGUIShakeEnemy", &::uGUIBase::DTI, 2304ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIShakeEnemy::MyDTI::newInstance() const {
-    DDON_STUB("uGUIShakeEnemy::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIShakeEnemy::MyDTI::newInstance() const {
+    return new (16u) uGUIShakeEnemy;
 }
 

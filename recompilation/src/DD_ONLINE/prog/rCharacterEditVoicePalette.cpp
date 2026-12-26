@@ -33,10 +33,6 @@ const MtDTI& rCharacterEditVoicePalette::getDTI() const {
     return rCharacterEditVoicePalette::DTI;
 }
 
-rCharacterEditVoicePalette::~rCharacterEditVoicePalette() {
-    // Approximate from the ELF
-}
-
 bool rCharacterEditVoicePalette::loadData(MtDataReader& r, cCharacterEditVoicePalette* pData) {
     pData->loadData(r);
     nDDOIO::readData(r, pData->mUID);
@@ -53,7 +49,7 @@ u32 rCharacterEditVoicePalette::getDataVersion() const {
     return 34;
 }
 
-__attribute__((weak)) bool rCharacterEditVoicePalette::loadCore(MtDataReader& r) {
+bool rCharacterEditVoicePalette::loadCore(MtDataReader& r) {
     u32 t1;
     this->readDataValue(r, t1);
     u32 t2 = t1;
@@ -97,6 +93,7 @@ template const cCharacterEditVoicePalette* rTbl2<cCharacterEditVoicePalette>::ge
 
 template unsigned int rTbl2<cCharacterEditVoicePalette>::getDataNum() const;
 
-// Approximate from the ELF
 template rTbl2<cCharacterEditVoicePalette>::~rTbl2();
+
+template void rTbl2<cCharacterEditVoicePalette>::allocData(unsigned int);
 

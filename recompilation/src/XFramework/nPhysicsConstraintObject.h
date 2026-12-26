@@ -14,6 +14,8 @@ class MtAllocator;
 class MtDTI;
 class MtObject;
 namespace nPhysics { struct CONSTRAINT; }
+namespace nPhysics { namespace Constraint { class BallJoint; } }
+namespace nPhysics { namespace Constraint { class ConeTwist; } }
 namespace nPhysics { class RigidBody; }
 
 // Declarations
@@ -30,6 +32,8 @@ namespace nPhysics {
     namespace Constraint {
         class Object : public nPhysics::Base
         {
+            friend class nPhysics::Constraint::BallJoint;
+            friend class nPhysics::Constraint::ConeTwist;
         public:
             class MyDTI;
         public:
@@ -89,6 +93,10 @@ inline void* nPhysics::Constraint::Object::operator new(size_t sz, void* p_addr)
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline const nPhysics::RigidBody* nPhysics::Constraint::Object::getRigidBody(const u32 index) {
+    return mRigidBody[index];
+}
 
 inline void nPhysics::Constraint::Object::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nPhysics::Constraint::Object::DTI)->memFree(p_addr);

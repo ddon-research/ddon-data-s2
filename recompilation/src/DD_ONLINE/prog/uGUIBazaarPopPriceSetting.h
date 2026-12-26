@@ -238,6 +238,21 @@ inline uGUIBazaarPopPriceSetting::cItemData::~cItemData() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void uGUIBazaarPopPriceSetting::eventDirectSetting(u32 tag) {
+    switch (tag) {
+    case MENU_TAG_GOLD_SELECT:
+        mGoldBoxBtn.setMode(uGUIBase::cReferenceUINumBox::MODE_EDIT);
+        break;
+    case MENU_TAG_NUM_SELECT:
+        mNumBoxBtn.setMode(uGUIBase::cReferenceUINumBox::MODE_EDIT);
+        break;
+    default:
+        return;
+    }
+    mpMenuCtrl->setFocus(false);
+    mpDecToCanCtrl->setFocus(false);
+}
+
 inline MtAllocator* uGUIBazaarPopPriceSetting::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIBazaarPopPriceSetting::DTI);
 }

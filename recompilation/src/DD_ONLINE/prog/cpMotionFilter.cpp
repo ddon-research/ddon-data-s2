@@ -51,7 +51,6 @@ cpMotionFilter::cpMotionFilter() {
 }
 
 cpMotionFilter::~cpMotionFilter() {
-    // Approximate from the ELF
     for (unsigned int i0_3 = 0; i0_3 != 10; i0_3 = i0_3 + 1u) {
         if (mpMotFilter[i0_3] != nullptr) {
             mpMotFilter[i0_3]->remove();
@@ -72,7 +71,6 @@ void cpMotionFilter::setup() {
 }
 
 void cpMotionFilter::move() {
-    // Approximate from the ELF
     if (mActive) {
         if (mpModel != nullptr) {
             if (!mSleep) {
@@ -112,7 +110,7 @@ void cpMotionFilter::move() {
     }
 }
 
-__attribute__((weak)) void cpMotionFilter::kill() {
+void cpMotionFilter::kill() {
 }
 
 void cpMotionFilter::updatePtr() {
@@ -144,13 +142,22 @@ void cpMotionFilter::init() {
     createConstraint();
 }
 
-__attribute__((weak)) void cpMotionFilter::createConstraint() {
-    DDON_STUB("cpMotionFilter::createConstraint")
-    /* stub */
+void cpMotionFilter::createConstraint() {
+    static const u32 jnt_data[10] = {1, 2, 5, 9, 6, 10, 14, 18, 16, 20};
+    removeConstraint();
+    for (s32 i = 0; i < 10; i++) {
+        if (mpMotFilter[i] != nullptr) {
+            mpMotFilter[i]->kill();
+            mpMotFilter[i] = nullptr;
+        }
+        mpMotFilter[i] = new (16u) uCnsMotFilter;
+        if (mpMotFilter[i] != nullptr) {
+            mpMotFilter[i]->set(mpModel, jnt_data[i], this, 900u);
+        }
+    }
 }
 
 void cpMotionFilter::removeConstraint() {
-    // Approximate from the ELF
     for (u32 i = 0; i != 10; i = i + 1u) {
         if (mpMotFilter[i] != nullptr) {
             mpMotFilter[i]->remove();
@@ -171,24 +178,76 @@ void cpMotionFilter::setManWoman(f32 rate) {
     mManWomanRate = rate;
 }
 
-__attribute__((weak)) MtMatrix cpMotionFilter::calc_hara(uModel::Joint* pJnt, uModel* pModel) {
-    DDON_STUB("cpMotionFilter::calc_hara")
-    __builtin_unreachable();
+MtMatrix cpMotionFilter::calc_hara(uModel::Joint* pJnt, uModel* pModel) {
+    MtMatrix CMat = MtMatrix::Identity;
+    
+    if (mManWoman != 0.0f) {
+        MtVector3 local = getLocalRot(pJnt);
+        MtVector3 rot;
+        rot.x = 0.0f;
+        rot.y = mManWoman * local.y * cond(mManWoman > 0.0f, -0.5f, -0.3f);
+        rot.z = mManWoman * local.z * -0.5f;
+        rot.x *= 0.0174532942f;
+        rot.y *= 0.0174532942f;
+        rot.z *= 0.0174532942f;
+        CMat.setRotateXYZ(rot);
+    }
+    
+    return CMat;
 }
 
-__attribute__((weak)) MtMatrix cpMotionFilter::calc_mune(uModel::Joint* pJnt, uModel* pModel) {
-    DDON_STUB("cpMotionFilter::calc_mune")
-    __builtin_unreachable();
+MtMatrix cpMotionFilter::calc_mune(uModel::Joint* pJnt, uModel* pModel) {
+    MtMatrix CMat = MtMatrix::Identity;
+    
+    if (mManWoman != 0.0f) {
+        MtVector3 local = getLocalRot(pJnt);
+        MtVector3 rot;
+        rot.x = 0.0f;
+        rot.y = mManWoman * local.y * cond(mManWoman > 0.0f, -0.5f, -0.3f);
+        rot.z = mManWoman * local.z * -0.5f;
+        rot.x *= 0.0174532942f;
+        rot.y *= 0.0174532942f;
+        rot.z *= 0.0174532942f;
+        CMat.setRotateXYZ(rot);
+    }
+    
+    return CMat;
 }
 
-__attribute__((weak)) MtMatrix cpMotionFilter::calc_sakotsu_R(uModel::Joint* pJnt, uModel* pModel) {
-    DDON_STUB("cpMotionFilter::calc_sakotsu_R")
-    __builtin_unreachable();
+MtMatrix cpMotionFilter::calc_sakotsu_R(uModel::Joint* pJnt, uModel* pModel) {
+    MtMatrix CMat = MtMatrix::Identity;
+    
+    if (mManWoman != 0.0f) {
+        MtVector3 local = getLocalRot(pJnt);
+        MtVector3 rot;
+        rot.x = mManWoman * local.x * -0.3f;
+        rot.y = mManWoman * local.y * -0.3f;
+        rot.z = mManWoman * local.z * -0.3f;
+        rot.x *= 0.0174532942f;
+        rot.y *= 0.0174532942f;
+        rot.z *= 0.0174532942f;
+        CMat.setRotateXYZ(rot);
+    }
+    
+    return CMat;
 }
 
-__attribute__((weak)) MtMatrix cpMotionFilter::calc_sakotsu_L(uModel::Joint* pJnt, uModel* pModel) {
-    DDON_STUB("cpMotionFilter::calc_sakotsu_L")
-    __builtin_unreachable();
+MtMatrix cpMotionFilter::calc_sakotsu_L(uModel::Joint* pJnt, uModel* pModel) {
+    MtMatrix CMat = MtMatrix::Identity;
+    
+    if (mManWoman != 0.0f) {
+        MtVector3 local = getLocalRot(pJnt);
+        MtVector3 rot;
+        rot.x = mManWoman * local.x * -0.3f;
+        rot.y = mManWoman * local.y * -0.3f;
+        rot.z = mManWoman * local.z * -0.3f;
+        rot.x *= 0.0174532942f;
+        rot.y *= 0.0174532942f;
+        rot.z *= 0.0174532942f;
+        CMat.setRotateXYZ(rot);
+    }
+    
+    return CMat;
 }
 
 __attribute__((weak)) MtMatrix cpMotionFilter::calc_ashikubi_R(uModel::Joint* pJnt, uModel* pModel) {
@@ -201,9 +260,50 @@ __attribute__((weak)) MtMatrix cpMotionFilter::calc_ashikubi_L(uModel::Joint* pJ
     __builtin_unreachable();
 }
 
-__attribute__((weak)) MtMatrix cpMotionFilter::calc_rotate(uModel::Joint* pJnt, uModel* pModel) {
-    DDON_STUB("cpMotionFilter::calc_rotate")
-    __builtin_unreachable();
+MtMatrix cpMotionFilter::calc_rotate(uModel::Joint* pJnt, uModel* pModel) {
+    MtMatrix CMat = MtMatrix::Identity;
+    MtMatrix mtx;
+    MtVector3 rot;
+    u32 jntNo = pJnt->getNo();
+    f32 rate = 1.0f;
+    switch (jntNo) {
+    case 6:
+        rot = mRotData[0];
+        break;
+    case 10:
+        rot = mRotData[1];
+        break;
+    case 14:
+        rate = mNormalR;
+        rot = mRotData[2];
+        break;
+    case 18:
+        rate = mNormalL;
+        rot = mRotData[3];
+        break;
+    default:
+        return CMat;
+    }
+    rot *= rate * (mManWoman * 0.017453292f);
+    if (rot.x > 1.1920929e-07f) {
+        uModel::Joint* pJnt2 = pModel->getJointFromNo(jntNo + 2);
+        if (pJnt2 != nullptr) {
+            MtVector3 Axis = pJnt2->mWmat.m[3] - pJnt->mWmat.m[3];
+            Axis = Axis.normalize();
+            Axis = Axis.transformNormal(pJnt->mWmat.inverse());
+            Axis = Axis.normalize();
+            CMat.setRotateAxis(Axis, rot.x);
+        }
+    }
+    if (rot.y > 1.1920929e-07f) {
+        mtx.setRotateY(rot.y);
+        CMat = mtx * CMat;
+    }
+    if (rot.z > 1.1920929e-07f) {
+        mtx.setRotateZ(rot.z);
+        CMat = mtx * CMat;
+    }
+    return CMat;
 }
 
 void cpMotionFilter::setResource(rMotionFilter* pRes) {

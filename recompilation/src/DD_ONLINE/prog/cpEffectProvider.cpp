@@ -30,17 +30,25 @@ cpEffectProvider::cpEffectProvider() {
 }
 
 cpEffectProvider::~cpEffectProvider() {
-    DDON_STUB("cpEffectProvider::~cpEffectProvider")
-    /* stub */
+    for (u32 i = 0; i < EPV_TYPE_MAX; i++) {
+        releaseResource(static_cast<EPV_TYPE>(i));
+    }
 }
 
-__attribute__((weak)) void cpEffectProvider::setup() {
-    DDON_STUB("cpEffectProvider::setup")
-    /* stub */
+void cpEffectProvider::setup() {
+    this->cpComponent::setup();
+    if (mpOwner == nullptr) {
+        return;
+    }
+    if (mpOwner->isKindOf(uDDOModel::DTI)) {
+        uDDOModel* pModel = static_cast<uDDOModel*>(mpOwner);
+        if (pModel != nullptr) {
+            pModel->after.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpEffectProvider::after, "");
+        }
+    }
 }
 
 void cpEffectProvider::after() {
-    // Approximate from the ELF
     if (mpOwner != nullptr) {
         for (u32 i = 0; i != 16; i = i + 1u) {
             if (mpMotSync[i] != nullptr) {
@@ -60,7 +68,6 @@ void cpEffectProvider::createProperty(MtPropertyList& s) {
 }
 
 void cpEffectProvider::setResource(rEffectProvider* pRes, cpEffectProvider::EPV_TYPE Type) {
-    // Approximate from the ELF
     u32 i;
     if (pRes != mprResource[Type]) {
         if (mprResource[Type] != nullptr) {

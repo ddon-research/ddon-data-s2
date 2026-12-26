@@ -35,18 +35,51 @@ MtSerializer::MtSerializer(s32 MaxClassID) {
 MtSerializer::~MtSerializer() {
 }
 
-__attribute__((weak)) bool MtSerializer::serializeXML(MtStream& out, MT_CTSTR name, MtObject* pobj, MtSerializer::MODE mode, MtSerializer::ENCODING encoding) {
-    DDON_STUB("MtSerializer::serializeXML")
-    return {};
+bool MtSerializer::serializeXML(MtStream& out, MT_CTSTR name, MtObject* pobj, MtSerializer::MODE mode, MtSerializer::ENCODING encoding) {
+    if (!out.isWritable()) {
+        return false;
+    }
+    mClassIDNum = 0;
+    mClassID = static_cast<CLASS_ID*>(MtMemory::getAllocator(MtMemoryAllocator::TEMPORARY)->memAlloc(sizeof(CLASS_ID) * mClassIDMax, 16u));
+    memset(mClassID, 0, sizeof(CLASS_ID) * mClassIDMax);
+    addClass(pobj, true, mode);
+    for (s32 i = 0; i < mClassIDNum; i++) {
+        mClassID[i].binst = 0;
+    }
+    MtXmlWriter::ENCODE_TYPE dst_encoding = MtXmlWriter::ENCODE_UNKNOWN;
+    if (encoding == ENCODING_AUTO) {
+        dst_encoding = MtXmlWriter::ENCODE_UTF8;
+    }
+    MtXmlWriter w(out, dst_encoding);
+    w.writeStartDocument();
+    w.writeStartElement("class");
+    w.writeAttribute("name", name);
+    writeClass(w, pobj, true, mode);
+    w.writeEndElement();
+    w.writeEndDocument();
+    MtMemory::getAllocator(MtMemoryAllocator::TEMPORARY)->memFree(mClassID);
+    return true;
 }
 
-__attribute__((weak)) MtObject* MtSerializer::deserializeXML(MtStream& in, MT_CTSTR, MtObject* pobj, MtSerializer::MODE mode, MtSerializer::ENCODING encoding) {
-    DDON_STUB("MtSerializer::deserializeXML")
-    return nullptr;
+MtObject* MtSerializer::deserializeXML(MtStream& in, MT_CTSTR, MtObject* pobj, MtSerializer::MODE mode, MtSerializer::ENCODING encoding) {
+    MtXmlReader::ENCODE_TYPE dst_encoding = MtXmlReader::ENCODE_UNKNOWN;
+    if (encoding == ENCODING_AUTO) {
+        dst_encoding = MtXmlReader::ENCODE_UTF8;
+    }
+    MtXmlReader r(in, dst_encoding);
+    mClassIDNum = 0;
+    mClassID = static_cast<CLASS_ID*>(MtMemory::getAllocator(MtMemoryAllocator::TEMPORARY)->memAlloc(sizeof(CLASS_ID) * mClassIDMax, 16u));
+    memset(mClassID, 0, sizeof(CLASS_ID) * mClassIDMax);
+    XmlHandler handler(this, pobj, mode);
+    MtObject* pdst = nullptr;
+    if (r.parse(handler)) {
+        pdst = handler.getObject();
+    }
+    MtMemory::getAllocator(MtMemoryAllocator::TEMPORARY)->memFree(mClassID);
+    return pdst;
 }
 
 bool MtSerializer::serializeBinary(MtStream& out, u16 version, MtObject* proot, MtSerializer::MODE mode, const MtDTI* prootdti) {
-    // Approximate from the ELF
     if (out.isWritable()) {
         MtDataWriter w(out, 4096u, 4096u);
         return serializeBinary(w, version, proot, mode, prootdti);
@@ -55,7 +88,7 @@ bool MtSerializer::serializeBinary(MtStream& out, u16 version, MtObject* proot, 
     }
 }
 
-__attribute__((weak)) bool MtSerializer::serializeBinary(MtDataWriter& w, u16 version, MtObject* proot, MtSerializer::MODE mode, const MtDTI* prootdti) {
+bool MtSerializer::serializeBinary(MtDataWriter& w, u16 version, MtObject* proot, MtSerializer::MODE mode, const MtDTI* prootdti) {
     if (!w.isWritable()) {
         return false;
     }
@@ -126,7 +159,7 @@ __attribute__((weak)) bool MtSerializer::serializeBinary(MtDataWriter& w, u16 ve
     return true;
 }
 
-__attribute__((weak)) MtObject* MtSerializer::deserializeBinary(MtStream& in, u16 version, MtObject* pobj, MtSerializer::MODE mode) {
+MtObject* MtSerializer::deserializeBinary(MtStream& in, u16 version, MtObject* pobj, MtSerializer::MODE mode) {
     if (in.isReadable()) {
         MtDataReader r(in, 0x1000);
         return deserializeBinary(r, version, pobj, mode);
@@ -134,7 +167,7 @@ __attribute__((weak)) MtObject* MtSerializer::deserializeBinary(MtStream& in, u1
     return nullptr;
 }
 
-__attribute__((weak)) MtObject* MtSerializer::deserializeBinary(MtDataReader& r, u16 version, MtObject* pobj, MtSerializer::MODE mode) {
+MtObject* MtSerializer::deserializeBinary(MtDataReader& r, u16 version, MtObject* pobj, MtSerializer::MODE mode) {
     u8* pdatabase;
     MtObject* pdst = nullptr;
     MtSerializer::HEADER hdr;
@@ -188,7 +221,7 @@ __attribute__((weak)) void MtSerializer::writeClass(MtXmlWriter& w, MtObject* po
     /* stub */
 }
 
-__attribute__((weak)) void MtSerializer::writeClass(MtDataWriter& w, MtObject* pobj, bool inst, MtSerializer::MODE mode, const MtDTI* prootdti) {
+void MtSerializer::writeClass(MtDataWriter& w, MtObject* pobj, bool inst, MtSerializer::MODE mode, const MtDTI* prootdti) {
     if (pobj == nullptr) {
         w.writeU32(OBJECTDATA_NULL << 1);
         return;
@@ -510,7 +543,7 @@ __attribute__((weak)) void MtSerializer::writeClass(MtDataWriter& w, MtObject* p
     }
 }
 
-__attribute__((weak)) void MtSerializer::addObject(MtObject* pobj, MtSerializer::MODE mode, const MtDTI* pdti) {
+void MtSerializer::addObject(MtObject* pobj, MtSerializer::MODE mode, const MtDTI* pdti) {
     if (pobj == nullptr) {
         return;
     }
@@ -583,7 +616,7 @@ __attribute__((weak)) void MtSerializer::addObject(MtObject* pobj, MtSerializer:
     }
 }
 
-__attribute__((weak)) MtObject* MtSerializer::readClass(MtDataReader& r, MtObject* pobj) {
+MtObject* MtSerializer::readClass(MtDataReader& r, MtObject* pobj) {
     MtObject* pdst = nullptr;
     MtSerializer::OBJECTDATA* pdat;
     MtSerializer::CLASSDATA cd;
@@ -642,7 +675,7 @@ __attribute__((weak)) MtObject* MtSerializer::readClass(MtDataReader& r, MtObjec
     return pdst;
 }
 
-__attribute__((weak)) void MtSerializer::readDynamicProperty(MtDataReader& r, MtObject* pdst, MtSerializer::PROPERTYDATA* ppd) {
+void MtSerializer::readDynamicProperty(MtDataReader& r, MtObject* pdst, MtSerializer::PROPERTYDATA* ppd) {
     u32 count = r.readU32();
     MtProperty prop;
     u32 j;
@@ -882,7 +915,7 @@ __attribute__((weak)) void MtSerializer::readDynamicProperty(MtDataReader& r, Mt
         }
 }
 
-__attribute__((weak)) void MtSerializer::readStaticProperty(MtDataReader& r, MtObject* pdst, MtSerializer::PROPERTYDATA* ppd) {
+void MtSerializer::readStaticProperty(MtDataReader& r, MtObject* pdst, MtSerializer::PROPERTYDATA* ppd) {
     u32 count = r.readU32();
     void* padr = reinterpret_cast<u8*>(pdst) + ppd->offset;
     switch (ppd->type) {
@@ -996,7 +1029,7 @@ __attribute__((weak)) void MtSerializer::readStaticProperty(MtDataReader& r, MtO
     }
 }
 
-__attribute__((weak)) void MtSerializer::skipProperty(MtDataReader& r, MtSerializer::PROPERTYDATA* ppd) {
+void MtSerializer::skipProperty(MtDataReader& r, MtSerializer::PROPERTYDATA* ppd) {
     u32 count = r.readU32();
     switch (ppd->type) {
     case MtProperty::TYPE_CLASS:
@@ -1046,7 +1079,7 @@ __attribute__((weak)) void MtSerializer::skipProperty(MtDataReader& r, MtSeriali
     }
 }
 
-__attribute__((weak)) void MtSerializer::mappingObject(MtSerializer::OBJECTDATA* pdat, MtObject* pobj) {
+void MtSerializer::mappingObject(MtSerializer::OBJECTDATA* pdat, MtObject* pobj) {
     MtPropertyList s;
     pobj->createProperty(s);
     for (u32 i = 0; i < pdat->prop_num; ++i) {
@@ -1077,8 +1110,22 @@ __attribute__((weak)) void MtSerializer::XmlHandler::startElement(MT_CTSTR local
     /* stub */
 }
 
-__attribute__((weak)) void MtSerializer::XmlHandler::endElement(MT_CTSTR localname) {
-    DDON_STUB("MtSerializer::XmlHandler::endElement")
-    /* stub */
+void MtSerializer::XmlHandler::endElement(MT_CTSTR localname) {
+    MtProperty::TYPE type = MtProperty::getType(localname);
+    if (static_cast<unsigned int>(type) <= 29) {
+        if (((0x20000006u >> (type & 31)) & 1u) != 0) {
+            s32 t0 = mStackPt;
+            mStackPt = t0 - 1;
+            mContext[t0].mPropList.clear();
+            mContext[t0].mpArray = nullptr;
+        }
+    }
+}
+
+inline MtSerializer::XmlHandler::XmlHandler(MtSerializer* psz, MtObject* pobj, MtSerializer::MODE mode) {
+    mpObject = pobj;
+    mStackPt = -1;
+    mpSerializer = psz;
+    mMode = mode;
 }
 

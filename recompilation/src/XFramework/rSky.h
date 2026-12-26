@@ -209,6 +209,42 @@ inline rStarCatalog::rStarCatalog() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline f32 rSky::getEarthRadius() const {
+    return mEarthRadius;
+}
+
+inline f32 rSky::getEarthShine() const {
+    return mEarthShine;
+}
+
+inline f32 rSky::getMoonBodySize() const {
+    return mMoonBodySize;
+}
+
+inline MtVector3 rSky::getMoonColor() const {
+    return mMoonColor;
+}
+
+inline f32 rSky::getMoonDistance() const {
+    return mMoonDistance;
+}
+
+inline f32 rSky::getMoonMultiplier() const {
+    return mMoonMultiplier;
+}
+
+inline f32 rSky::getMoonRadius() const {
+    return mMoonRadius;
+}
+
+inline rTexture* rSky::getMoonTexture() const {
+    return mpMoonTexture;
+}
+
+inline MtVector3 rSky::getSunColor() const {
+    return mSunColor;
+}
+
 inline void* rSky::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rSky::DTI)->memAlloc(sz, align, ::rSky::DTI.::MtDTI::mID);
 }

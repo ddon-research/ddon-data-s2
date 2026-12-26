@@ -1233,9 +1233,6 @@ inline uGUICharacter::cSkillInfo::cSkillInfo() : uGUIBase::cScrollListInfoBase(0
 inline uGUICharacter::stVariable::stVariable() {
 }
 
-inline uGUICharacter::stGauge::stGauge() {
-}
-
 inline uGUICharacter::stStatus::stStatus() {
     this->mpObjMsgMAtkBaseVal = nullptr;
     this->mpObjMsgMAtkBase = nullptr;
@@ -1356,6 +1353,66 @@ inline uGUICharacter::cJobInfo::cJobInfo() : uGUIBase::cScrollListInfoBase(0.0f,
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cMenuBase.h"
+#include "sMenu.h"
+
+inline const cContextInstHm* uGUICharacter::getContext() {
+    if (sMenu::getInstance()->mMenuDispStatus.mMenuRno[cMenuDispStatus::DISP_STATUS_RNO_BASE] != cMenuDispStatus::RNO_DISP) {
+        return nullptr;
+    }
+    return sMenu::getInstance()->mMenuDispStatus.getContext();
+}
+
+inline u32 uGUICharacter::getJobId() {
+    const cContextInstHm* pContext = getContext();
+    if (pContext == nullptr) {
+        return nHuman::JOB_ID_NONE;
+    }
+    u8 job = cContextInterface::getJob(pContext);
+    return job < nHuman::JOB_ID_NUM ? job : nHuman::JOB_ID_NUM;
+}
+
+inline const nJobParam::cJobInfo* uGUICharacter::getJobInfo(u32 jobId) {
+    if (jobId == nHuman::JOB_ID_NONE) {
+        return nullptr;
+    }
+    const cContextInstHm* pContext = getContext();
+    if (pContext != nullptr) {
+        const cContextPlayerInfo* pPlInfo = cContextInterface::getContextPlayerInfo(pContext);
+        if (pPlInfo != nullptr) {
+            return &pPlInfo->getJobInfo(jobId);
+        }
+    }
+    return nullptr;
+}
+
+inline u32 uGUICharacter::getJobLv() {
+    return getJobLv(getJobId());
+}
+
+inline uGUICharacter::stAbilityItem::stAbilityItem() : mpInstNull(nullptr), mpInstAnim(nullptr), mpObjMsgName(nullptr), mpObjMsgCostVal(nullptr), mpObjMsgLv(nullptr), mpObjMsgLvVal(nullptr) {
+    mJobId = 0;
+    mNeedLv = 0;
+    mNeedJp = 0;
+    mId = 0;
+    mLv = 0;
+}
+
+inline uGUICharacter::stEquipItem::stEquipItem() : mpInstNull(nullptr), mpInstAnimMirage(nullptr), mIsEnable(false), mIsMirageSlot(false) {
+}
+
+inline uGUICharacter::stGauge::stGauge() : mpObjMsgHp(nullptr), mpObjMsgHpVal(nullptr), mpObjMsgHpMax(nullptr), mpObjMsgStamina(nullptr), mpObjMsgStaminaVal(nullptr), mpObjMsgStaminaMax(nullptr), mpObjPolyHp(nullptr), mpObjPolyHpWhite(nullptr), mpObjPolyHpPain(nullptr), mpObjPolyStamina(nullptr) {
+    // unproven
+}
+
+inline uGUICharacter::stJobOrbItem::stJobOrbItem() : mpInstNull(nullptr), mpInstAnimOrb(nullptr), mpInstAnimPercent(nullptr), mpObjMsgPercent(nullptr) {
+}
+
+inline uGUICharacter::stOrbItem::stOrbItem() : mpInstNull(nullptr), mpInstAnim(nullptr), mpObjNullGaugeTree(nullptr), mpObjNullGaugeBranch00(nullptr), mpObjNullGaugeBranch01(nullptr), mpObjNullGaugeBranch02(nullptr), mpObjNullGaugeBranch03(nullptr), mpObjMsgClass(nullptr), mpObjMsgPer(nullptr) {
+}
+
+inline uGUICharacter::stParam::stParam() : mpObjMsgName(nullptr), mpObjMsgVal(nullptr), mVal(0) {
+}
 
 inline void* uGUICharacter::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uGUICharacter::DTI)->memAlloc(sz, align, ::uGUICharacter::DTI.::MtDTI::getID());

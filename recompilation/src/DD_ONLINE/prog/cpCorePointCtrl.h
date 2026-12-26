@@ -133,6 +133,7 @@ public:
 
 class cpCorePointCtrl : public cpComponent
 {
+    friend class cCorePointInfo;
 public:
     enum SLAVE_MSG_MODE
     {
@@ -279,53 +280,88 @@ inline void cpCorePointCtrl::corePpointActiveReqOff() {
     this->mIsEnableCorePointReq = false;
 }
 
-inline void cpCorePointCtrl::clearReqestInfo() {
-    this->mCorePointReqestNum = 0;
-    this->mReqCashArray.elems[0].mRegionNo = -1;
-    this->mReqCashArray.elems[0].mActiveTime = 0.0f;
-    this->mReqCashArray.elems[0].mCorePointID = -1;
-    this->mReqCashArray.elems[0].mIsReceive = false;
-    this->mReqCashArray.elems[0].mCreatedTime = 0;
-    this->mReqCashArray.elems[1].mRegionNo = -1;
-    this->mReqCashArray.elems[1].mActiveTime = 0.0f;
-    this->mReqCashArray.elems[1].mCorePointID = -1;
-    this->mReqCashArray.elems[1].mIsReceive = false;
-    this->mReqCashArray.elems[1].mCreatedTime = 0;
-    this->mReqCashArray.elems[2].mRegionNo = -1;
-    this->mReqCashArray.elems[2].mActiveTime = 0.0f;
-    this->mReqCashArray.elems[2].mCorePointID = -1;
-    this->mReqCashArray.elems[2].mIsReceive = false;
-    this->mReqCashArray.elems[2].mCreatedTime = 0;
-    this->mReqCashArray.elems[3].mRegionNo = -1;
-    this->mReqCashArray.elems[3].mActiveTime = 0.0f;
-    this->mReqCashArray.elems[3].mCorePointID = -1;
-    this->mReqCashArray.elems[3].mIsReceive = false;
-    this->mReqCashArray.elems[3].mCreatedTime = 0;
-    this->mReqCashArray.elems[4].mRegionNo = -1;
-    this->mReqCashArray.elems[4].mActiveTime = 0.0f;
-    this->mReqCashArray.elems[4].mCorePointID = -1;
-    this->mReqCashArray.elems[4].mIsReceive = false;
-    this->mReqCashArray.elems[4].mCreatedTime = 0;
-    this->mReqCashArray.elems[5].mRegionNo = -1;
-    this->mReqCashArray.elems[5].mActiveTime = 0.0f;
-    this->mReqCashArray.elems[5].mCorePointID = -1;
-    this->mReqCashArray.elems[5].mIsReceive = false;
-    this->mReqCashArray.elems[5].mCreatedTime = 0;
-    this->mReqCashArray.elems[6].mRegionNo = -1;
-    this->mReqCashArray.elems[6].mActiveTime = 0.0f;
-    this->mReqCashArray.elems[6].mCorePointID = -1;
-    this->mReqCashArray.elems[6].mIsReceive = false;
-    this->mReqCashArray.elems[6].mCreatedTime = 0;
-    this->mReqCashArray.elems[7].mRegionNo = -1;
-    this->mReqCashArray.elems[7].mActiveTime = 0.0f;
-    this->mReqCashArray.elems[7].mCorePointID = -1;
-    this->mReqCashArray.elems[7].mIsReceive = false;
-    this->mReqCashArray.elems[7].mCreatedTime = 0;
-}
-
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cChildRegionStatus.h"
+#include "cContextInterface.h"
+#include "cCorePointMsg.h"
+#include "../../XFramework/sEffect.h"
+#include "sEffectExt.h"
+#include "uEnemy.h"
+
+inline void cCorePointInfo::executeErase() {
+    eraseMyMsgFromContext();
+}
+
+inline void cCorePointInfo::final() {
+    if (mpEfcHandle != nullptr) {
+        static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mpEfcHandle, 1);
+        mpEfcHandle = nullptr;
+    }
+}
+
+inline s32 cCorePointInfo::findMyIndexFromContext() {
+    cContextInterface& context = mpEnemy->mContextInterface;
+    const u32 num = cContextInterface::getCorePointMsgNum(context.mpContextInstance, context.mpContextCharacter);
+    for (u32 i = 0; i < num; i++) {
+        const cCorePointMsg* pMsg = cContextInterface::getCorePointMsg(context.mpContextInstance, context.mpContextCharacter, i);
+        if (pMsg != nullptr) {
+            const u32 id = static_cast<u16>(pMsg->mRegionCorePointID);
+            if (static_cast<s32>(id & 0xff) == mCorePointID && static_cast<s32>(id >> 8) == mRegionNo && pMsg->getCreatedTime() == mCreatedTime) {
+                return i;
+            }
+        }
+    }
+    return -1;
+}
+
+inline void cCorePointReqestInfo::clear() {
+    mRegionNo = -1;
+    mActiveTime = 0.0f;
+    mCorePointID = -1;
+    mIsReceive = false;
+    mCreatedTime = 0;
+}
+
+inline void cpCorePointCtrl::clearReqestInfo() {
+    mCorePointReqestNum = 0;
+    u32 num = 8;
+    for (u32 i = 0; i < num; i++) {
+        mReqCashArray.elems[i].clear();
+    }
+}
+
+inline cpHpDamageCtrl* cpCorePointCtrl::findHpDamageCtrl() const {
+    if (mpEnemy == nullptr) {
+        return nullptr;
+    }
+    return mpEnemy->getHpDamageCtrlPtr();
+}
+
+inline bool cpCorePointCtrl::isCorePoint(const cChildRegionStatus* pRegion, nRegionStatus::CORE_POINT_TYPE coreType) const {
+    if (pRegion->mCorePointType == nRegionStatus::CORE_POINT_NONE) {
+        return false;
+    }
+    if (pRegion->mCorePointID < 0) {
+        return false;
+    }
+    switch (coreType) {
+    case nRegionStatus::CORE_POINT_TYPE_ALL:
+        return true;
+    case nRegionStatus::CORE_POINT_TYPE_EROSION_ALL:
+        if (nRegionStatus::isCorePointErosion(pRegion->mCorePointType)) {
+            return true;
+        }
+        break;
+    case nRegionStatus::CORE_POINT_TYPE_EROSION_TENTACLE_ALL:
+        if (nRegionStatus::isCorePointErosionTentacle(pRegion->mCorePointType)) {
+            return true;
+        }
+        break;
+    }
+    return pRegion->mCorePointType == coreType;
+}
 
 inline void* cCorePointInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cCorePointInfo::DTI)->memAlloc(sz, align, ::cCorePointInfo::DTI.::MtDTI::getID());

@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIServerUIBase.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -12,6 +13,9 @@
 #include "Protocol/PacketData/ServerUI.h"
 #include "cNetGameServer.h"
 #include "cServerUIClientControl.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/sNetwork.h"
 #include "sNetworkExt.h"
 #include "uGUIBase.h"
@@ -21,6 +25,11 @@
 
 const MtDTI& uGUIServerUIBase::getDTI() const {
     return uGUIServerUIBase::DTI;
+}
+
+uGUIServerUIBase::uGUIServerUIBase(u32 initFlags, bool isChatSubMenu) : uGUIBase(initFlags, isChatSubMenu), mServerUIId(0), mServerUIType(0), mArgNum1(0), mIsEnableServerUI(false), mpServerUIControl(nullptr), mIsRequestCommand(false) {
+    orBaseF(BASEF_AAM | BASEF_WINDOW);
+    setEndType(ENDTYPE_EXIT);
 }
 
 __attribute__((noinline)) uGUIServerUIBase::~uGUIServerUIBase() {
@@ -60,7 +69,6 @@ __attribute__((weak)) void uGUIServerUIBase::initServerUI(cServerUIClientControl
 }
 
 CDataUIListCommand* uGUIServerUIBase::getCommnadInfo(u32 commnadId) {
-    // Approximate from the ELF
     if (mCommandList.mLength != 0) {
         u32 i = 0;
         do {

@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIEntryBoard.h"
 #include "Protocol/PacketData/EntryBoard.h"
 #include "../../MT/MtAllocator.h"
@@ -23,6 +24,9 @@
 #include "cNetGameServer.h"
 #include "../../XFramework/cResource.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "sContextManager.h"
@@ -43,8 +47,29 @@ const MtDTI& uGUIEntryBoard::getDTI() const {
     return uGUIEntryBoard::DTI;
 }
 
+uGUIEntryBoard::uGUIEntryBoard() : uGUIsMenuBase(0u, false) {
+    for (u32 i = 0; i < PTS_BIT_MAX; i++) {
+        memset(&mTblGuide[i], 0, sizeof(mTblGuide[i]));
+    }
+    mpInfoUnit = nullptr;
+    memset(&mDataInst, 0, sizeof(mDataInst));
+    memset(&mDataObj, 0, sizeof(mDataObj));
+    mpGUIRes = nullptr;
+    mProc = PR_TEST;
+    mDataArray.setAutoDelete(true);
+    mpButtonCtrl = nullptr;
+    mpButtonOtherCtrl = nullptr;
+    mpWindowCtrl = nullptr;
+    mpVCtrl = nullptr;
+    mpHCtrl = nullptr;
+    mpPageCtrl = nullptr;
+    mIsTopBtn = false;
+    mIsFirst = true;
+    setEndType(ENDTYPE_KILL);
+    setArcTag(rArchiveListArray::convTagId("uGUIEntryBoard"), 0, false);
+}
+
 uGUIEntryBoard::~uGUIEntryBoard() {
-    // Approximate from the ELF
     if (mpGUIRes != nullptr) {
         mpGUIRes->release();
         mpGUIRes = nullptr;
@@ -78,7 +103,6 @@ void uGUIEntryBoard::kill() {
 }
 
 bool uGUIEntryBoard::isItemEnable(u32 index) {
-    // Approximate from the ELF
     if (index < mDataArray.mLength) {
         return static_cast<cData*>(mDataArray.getBuffer()[static_cast<int>(index)])->mIsEnable;
     } else {
@@ -96,9 +120,8 @@ __attribute__((weak)) void uGUIEntryBoard::updateWait() {
     /* stub */
 }
 
-__attribute__((weak)) s32 uGUIEntryBoard::getSMenuCursorX() {
-    DDON_STUB("uGUIEntryBoard::getSMenuCursorX")
-    return {};
+s32 uGUIEntryBoard::getSMenuCursorX() {
+    return mpPageCtrl != nullptr ? mpPageCtrl->getCurrentPos() : DISABLE_IDX;
 }
 
 s32 uGUIEntryBoard::getSMenuCursorY() {
@@ -158,7 +181,6 @@ u32 uGUIEntryBoard::evCtrlTopBtn(cControl::Message* msg) {
 }
 
 u32 uGUIEntryBoard::evCtrlClick(cControl::Message* msg) {
-    // Approximate from the ELF
     if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(sMenu::getInstance()) + 31208)) == 0) {
         if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(sMenu::getInstance()) + 31216)) != 0) {
             if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(sMenu::getInstance()) + 31216)) + 2776)) != 2) {
@@ -184,7 +206,6 @@ u32 uGUIEntryBoard::evCtrlClick(cControl::Message* msg) {
 }
 
 u32 uGUIEntryBoard::evCtrlClickSelect(cControl::Message* msg) {
-    // Approximate from the ELF
     if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(sMenu::getInstance()) + 31208)) == 0) {
         if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(sMenu::getInstance()) + 31216)) != 0) {
             if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(sMenu::getInstance()) + 31216)) + 2776)) != 2) {
@@ -214,13 +235,38 @@ u32 uGUIEntryBoard::evCtrlPageMove(cControl::Message* msg) {
     return 0;
 }
 
-__attribute__((weak)) u32 uGUIEntryBoard::evCtrlBtnClick(cControl::Message* msg) {
-    DDON_STUB("uGUIEntryBoard::evCtrlBtnClick")
-    return {};
+u32 uGUIEntryBoard::evCtrlBtnClick(cControl::Message* msg) {
+    if (mpVCtrl != nullptr) {
+        mpVCtrl->setCurrentPos(mpVCtrl->getItemNum() - 1, false);
+    }
+    uGUIBase* v1_0;
+    if (sMenu::getInstance()->mMenuEntryBoardItem.mpGUIMenu != nullptr) {
+        v1_0 = sMenu::getInstance()->mMenuEntryBoardItem.mpGUIMenu;
+    } else {
+        if (sMenu::getInstance()->mMenuEntryBoardItem.mpRefGUI != nullptr) {
+            v1_0 = sMenu::getInstance()->mMenuEntryBoardItem.mpRefGUI;
+        } else {
+            goto region_a77c35;
+        }
+    }
+    uGUIEntryBoardInfo::PR v2_0;
+    v2_0 = static_cast<uGUIEntryBoardInfo*>(v1_0)->getProc();
+    if (v2_0 == uGUIEntryBoardInfo::PR_POPUP) {
+        return 0;
+    }
+    if (v2_0 == uGUIEntryBoardInfo::PR_SELECT) {
+        setInputEvent(69u);
+        return 0;
+    }
+    region_a77c35:;
+    if (msg->click_vol == 0) {
+        return 0;
+    }
+    setInputEvent(4u);
+    return 0;
 }
 
 u32 uGUIEntryBoard::evCtrlWindowClick(cControl::Message* msg) {
-    // Approximate from the ELF
     if (sMenu::getInstance()->mMenuEntryBoardItem.mpGUIMenu == nullptr) {
         if (sMenu::getInstance()->mMenuEntryBoardItem.mpRefGUI != nullptr) {
             if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(sMenu::getInstance()->mMenuEntryBoardItem.mpRefGUI) + 2776)) == 1) {
@@ -239,7 +285,7 @@ inline uGUIEntryBoard::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 
 uGUIEntryBoard::MyDTI uGUIEntryBoard::DTI("uGUIEntryBoard", &::uGUIsMenuBase::DTI, 4160ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIEntryBoard::MyDTI::newInstance() const {
+MtObject* uGUIEntryBoard::MyDTI::newInstance() const {
     return new (16u) uGUIEntryBoard;
 }
 
@@ -251,9 +297,8 @@ inline uGUIEntryBoard::cData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_
 
 uGUIEntryBoard::cData::MyDTI uGUIEntryBoard::cData::DTI("uGUIEntryBoard::cData", &::MtObject::DTI, 192ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIEntryBoard::cData::MyDTI::newInstance() const {
-    DDON_STUB("uGUIEntryBoard::cData::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIEntryBoard::cData::MyDTI::newInstance() const {
+    return new (16u) uGUIEntryBoard::cData;
 }
 
 template MtTypedArray<uGUIEntryBoard::cData>::~MtTypedArray();

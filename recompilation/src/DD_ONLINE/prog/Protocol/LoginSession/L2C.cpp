@@ -22,7 +22,7 @@ const MtDTI& nLoginSession::CPacket_L2C_CLIENT_CHALLENGE_RES::getDTI() const {
     return nLoginSession::CPacket_L2C_CLIENT_CHALLENGE_RES::DTI;
 }
 
-__attribute__((weak)) void nLoginSession::CPacket_L2C_CLIENT_CHALLENGE_RES::operator delete(void* p_addr) {
+void nLoginSession::CPacket_L2C_CLIENT_CHALLENGE_RES::operator delete(void* p_addr) {
     ::nLoginSession::CPacket_L2C_CLIENT_CHALLENGE_RES::getAllocator()->memFree(p_addr);
 }
 
@@ -50,12 +50,7 @@ s32 nLoginSession::CPacket_L2C_CLIENT_CHALLENGE_RES::ReadPacket(CPacket* pPacket
     return 1;
 }
 
-inline nLoginSession::CPacket_L2C_CLIENT_CHALLENGE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nLoginSession::CPacket_L2C_CLIENT_CHALLENGE_RES::MyDTI nLoginSession::CPacket_L2C_CLIENT_CHALLENGE_RES::DTI("CPacket_L2C_CLIENT_CHALLENGE_RES", &::CPacketDataBase::DTI, 88ul, 0u, 0u);
-
 MtObject* nLoginSession::CPacket_L2C_CLIENT_CHALLENGE_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nLoginSession::CPacket_L2C_CLIENT_CHALLENGE_RES;
 }
 
@@ -63,7 +58,7 @@ const MtDTI& nLoginSession::CPacket_L2C_CREATE_CHARACTER_DATA_NTC::getDTI() cons
     return nLoginSession::CPacket_L2C_CREATE_CHARACTER_DATA_NTC::DTI;
 }
 
-__attribute__((weak)) void nLoginSession::CPacket_L2C_CREATE_CHARACTER_DATA_NTC::operator delete(void* p_addr) {
+void nLoginSession::CPacket_L2C_CREATE_CHARACTER_DATA_NTC::operator delete(void* p_addr) {
     ::nLoginSession::CPacket_L2C_CREATE_CHARACTER_DATA_NTC::getAllocator()->memFree(p_addr);
 }
 
@@ -71,10 +66,6 @@ __attribute__((weak)) s32 nLoginSession::CPacket_L2C_CREATE_CHARACTER_DATA_NTC::
     DDON_STUB("nLoginSession::CPacket_L2C_CREATE_CHARACTER_DATA_NTC::WritePacket")
     return {};
 }
-
-inline nLoginSession::CPacket_L2C_CREATE_CHARACTER_DATA_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nLoginSession::CPacket_L2C_CREATE_CHARACTER_DATA_NTC::MyDTI nLoginSession::CPacket_L2C_CREATE_CHARACTER_DATA_NTC::DTI("CPacket_L2C_CREATE_CHARACTER_DATA_NTC", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
 
 MtObject* nLoginSession::CPacket_L2C_CREATE_CHARACTER_DATA_NTC::MyDTI::newInstance() const {
     return new (16u) ::nLoginSession::CPacket_L2C_CREATE_CHARACTER_DATA_NTC;
@@ -84,7 +75,7 @@ const MtDTI& nLoginSession::CPacket_L2C_CREATE_CHARACTER_DATA_RES::getDTI() cons
     return nLoginSession::CPacket_L2C_CREATE_CHARACTER_DATA_RES::DTI;
 }
 
-__attribute__((weak)) void nLoginSession::CPacket_L2C_CREATE_CHARACTER_DATA_RES::operator delete(void* p_addr) {
+void nLoginSession::CPacket_L2C_CREATE_CHARACTER_DATA_RES::operator delete(void* p_addr) {
     ::nLoginSession::CPacket_L2C_CREATE_CHARACTER_DATA_RES::getAllocator()->memFree(p_addr);
 }
 
@@ -92,10 +83,6 @@ __attribute__((weak)) s32 nLoginSession::CPacket_L2C_CREATE_CHARACTER_DATA_RES::
     DDON_STUB("nLoginSession::CPacket_L2C_CREATE_CHARACTER_DATA_RES::WritePacket")
     return {};
 }
-
-inline nLoginSession::CPacket_L2C_CREATE_CHARACTER_DATA_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nLoginSession::CPacket_L2C_CREATE_CHARACTER_DATA_RES::MyDTI nLoginSession::CPacket_L2C_CREATE_CHARACTER_DATA_RES::DTI("CPacket_L2C_CREATE_CHARACTER_DATA_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
 
 MtObject* nLoginSession::CPacket_L2C_CREATE_CHARACTER_DATA_RES::MyDTI::newInstance() const {
     return new (16u) ::nLoginSession::CPacket_L2C_CREATE_CHARACTER_DATA_RES;
@@ -105,7 +92,7 @@ const MtDTI& nLoginSession::CPacket_L2C_DECIDE_CANCEL_CHARACTER_RES::getDTI() co
     return nLoginSession::CPacket_L2C_DECIDE_CANCEL_CHARACTER_RES::DTI;
 }
 
-__attribute__((weak)) void nLoginSession::CPacket_L2C_DECIDE_CANCEL_CHARACTER_RES::operator delete(void* p_addr) {
+void nLoginSession::CPacket_L2C_DECIDE_CANCEL_CHARACTER_RES::operator delete(void* p_addr) {
     ::nLoginSession::CPacket_L2C_DECIDE_CANCEL_CHARACTER_RES::getAllocator()->memFree(p_addr);
 }
 
@@ -113,10 +100,6 @@ __attribute__((weak)) s32 nLoginSession::CPacket_L2C_DECIDE_CANCEL_CHARACTER_RES
     DDON_STUB("nLoginSession::CPacket_L2C_DECIDE_CANCEL_CHARACTER_RES::WritePacket")
     return {};
 }
-
-inline nLoginSession::CPacket_L2C_DECIDE_CANCEL_CHARACTER_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nLoginSession::CPacket_L2C_DECIDE_CANCEL_CHARACTER_RES::MyDTI nLoginSession::CPacket_L2C_DECIDE_CANCEL_CHARACTER_RES::DTI("CPacket_L2C_DECIDE_CANCEL_CHARACTER_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
 
 MtObject* nLoginSession::CPacket_L2C_DECIDE_CANCEL_CHARACTER_RES::MyDTI::newInstance() const {
     return new (16u) ::nLoginSession::CPacket_L2C_DECIDE_CANCEL_CHARACTER_RES;
@@ -126,7 +109,7 @@ const MtDTI& nLoginSession::CPacket_L2C_DECIDE_CHARACTER_ID_RES::getDTI() const 
     return nLoginSession::CPacket_L2C_DECIDE_CHARACTER_ID_RES::DTI;
 }
 
-__attribute__((weak)) void nLoginSession::CPacket_L2C_DECIDE_CHARACTER_ID_RES::operator delete(void* p_addr) {
+void nLoginSession::CPacket_L2C_DECIDE_CHARACTER_ID_RES::operator delete(void* p_addr) {
     ::nLoginSession::CPacket_L2C_DECIDE_CHARACTER_ID_RES::getAllocator()->memFree(p_addr);
 }
 
@@ -134,10 +117,6 @@ __attribute__((weak)) s32 nLoginSession::CPacket_L2C_DECIDE_CHARACTER_ID_RES::Wr
     DDON_STUB("nLoginSession::CPacket_L2C_DECIDE_CHARACTER_ID_RES::WritePacket")
     return {};
 }
-
-inline nLoginSession::CPacket_L2C_DECIDE_CHARACTER_ID_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nLoginSession::CPacket_L2C_DECIDE_CHARACTER_ID_RES::MyDTI nLoginSession::CPacket_L2C_DECIDE_CHARACTER_ID_RES::DTI("CPacket_L2C_DECIDE_CHARACTER_ID_RES", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
 
 MtObject* nLoginSession::CPacket_L2C_DECIDE_CHARACTER_ID_RES::MyDTI::newInstance() const {
     return new (16u) ::nLoginSession::CPacket_L2C_DECIDE_CHARACTER_ID_RES;
@@ -147,7 +126,7 @@ const MtDTI& nLoginSession::CPacket_L2C_DELETE_CHARACTER_INFO_RES::getDTI() cons
     return nLoginSession::CPacket_L2C_DELETE_CHARACTER_INFO_RES::DTI;
 }
 
-__attribute__((weak)) void nLoginSession::CPacket_L2C_DELETE_CHARACTER_INFO_RES::operator delete(void* p_addr) {
+void nLoginSession::CPacket_L2C_DELETE_CHARACTER_INFO_RES::operator delete(void* p_addr) {
     ::nLoginSession::CPacket_L2C_DELETE_CHARACTER_INFO_RES::getAllocator()->memFree(p_addr);
 }
 
@@ -155,10 +134,6 @@ __attribute__((weak)) s32 nLoginSession::CPacket_L2C_DELETE_CHARACTER_INFO_RES::
     DDON_STUB("nLoginSession::CPacket_L2C_DELETE_CHARACTER_INFO_RES::WritePacket")
     return {};
 }
-
-inline nLoginSession::CPacket_L2C_DELETE_CHARACTER_INFO_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nLoginSession::CPacket_L2C_DELETE_CHARACTER_INFO_RES::MyDTI nLoginSession::CPacket_L2C_DELETE_CHARACTER_INFO_RES::DTI("CPacket_L2C_DELETE_CHARACTER_INFO_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
 
 MtObject* nLoginSession::CPacket_L2C_DELETE_CHARACTER_INFO_RES::MyDTI::newInstance() const {
     return new (16u) ::nLoginSession::CPacket_L2C_DELETE_CHARACTER_INFO_RES;
@@ -168,7 +143,7 @@ const MtDTI& nLoginSession::CPacket_L2C_EJECTION_NTC::getDTI() const {
     return nLoginSession::CPacket_L2C_EJECTION_NTC::DTI;
 }
 
-__attribute__((weak)) void nLoginSession::CPacket_L2C_EJECTION_NTC::operator delete(void* p_addr) {
+void nLoginSession::CPacket_L2C_EJECTION_NTC::operator delete(void* p_addr) {
     ::nLoginSession::CPacket_L2C_EJECTION_NTC::getAllocator()->memFree(p_addr);
 }
 
@@ -176,10 +151,6 @@ __attribute__((weak)) s32 nLoginSession::CPacket_L2C_EJECTION_NTC::WritePacket(C
     DDON_STUB("nLoginSession::CPacket_L2C_EJECTION_NTC::WritePacket")
     return {};
 }
-
-inline nLoginSession::CPacket_L2C_EJECTION_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nLoginSession::CPacket_L2C_EJECTION_NTC::MyDTI nLoginSession::CPacket_L2C_EJECTION_NTC::DTI("CPacket_L2C_EJECTION_NTC", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
 
 MtObject* nLoginSession::CPacket_L2C_EJECTION_NTC::MyDTI::newInstance() const {
     return new (16u) ::nLoginSession::CPacket_L2C_EJECTION_NTC;
@@ -193,7 +164,7 @@ void* nLoginSession::CPacket_L2C_GET_CHARACTER_LIST_RES::operator new(size_t sz,
     return ::nLoginSession::CPacket_L2C_GET_CHARACTER_LIST_RES::getAllocator()->memAlloc(sz, align, ::nLoginSession::CPacket_L2C_GET_CHARACTER_LIST_RES::DTI.getID());
 }
 
-__attribute__((weak)) void nLoginSession::CPacket_L2C_GET_CHARACTER_LIST_RES::operator delete(void* p_addr) {
+void nLoginSession::CPacket_L2C_GET_CHARACTER_LIST_RES::operator delete(void* p_addr) {
     ::nLoginSession::CPacket_L2C_GET_CHARACTER_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
@@ -201,10 +172,6 @@ __attribute__((weak)) s32 nLoginSession::CPacket_L2C_GET_CHARACTER_LIST_RES::Wri
     DDON_STUB("nLoginSession::CPacket_L2C_GET_CHARACTER_LIST_RES::WritePacket")
     return {};
 }
-
-inline nLoginSession::CPacket_L2C_GET_CHARACTER_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nLoginSession::CPacket_L2C_GET_CHARACTER_LIST_RES::MyDTI nLoginSession::CPacket_L2C_GET_CHARACTER_LIST_RES::DTI("CPacket_L2C_GET_CHARACTER_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nLoginSession::CPacket_L2C_GET_CHARACTER_LIST_RES::MyDTI::newInstance() const {
     return new (16u) ::nLoginSession::CPacket_L2C_GET_CHARACTER_LIST_RES;
@@ -218,7 +185,7 @@ void* nLoginSession::CPacket_L2C_GET_ERROR_MESSAGE_LIST_NTC::operator new(size_t
     return ::nLoginSession::CPacket_L2C_GET_ERROR_MESSAGE_LIST_NTC::getAllocator()->memAlloc(sz, align, ::nLoginSession::CPacket_L2C_GET_ERROR_MESSAGE_LIST_NTC::DTI.getID());
 }
 
-__attribute__((weak)) void nLoginSession::CPacket_L2C_GET_ERROR_MESSAGE_LIST_NTC::operator delete(void* p_addr) {
+void nLoginSession::CPacket_L2C_GET_ERROR_MESSAGE_LIST_NTC::operator delete(void* p_addr) {
     ::nLoginSession::CPacket_L2C_GET_ERROR_MESSAGE_LIST_NTC::getAllocator()->memFree(p_addr);
 }
 
@@ -226,10 +193,6 @@ __attribute__((weak)) s32 nLoginSession::CPacket_L2C_GET_ERROR_MESSAGE_LIST_NTC:
     DDON_STUB("nLoginSession::CPacket_L2C_GET_ERROR_MESSAGE_LIST_NTC::WritePacket")
     return {};
 }
-
-inline nLoginSession::CPacket_L2C_GET_ERROR_MESSAGE_LIST_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nLoginSession::CPacket_L2C_GET_ERROR_MESSAGE_LIST_NTC::MyDTI nLoginSession::CPacket_L2C_GET_ERROR_MESSAGE_LIST_NTC::DTI("CPacket_L2C_GET_ERROR_MESSAGE_LIST_NTC", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nLoginSession::CPacket_L2C_GET_ERROR_MESSAGE_LIST_NTC::MyDTI::newInstance() const {
     return new (16u) ::nLoginSession::CPacket_L2C_GET_ERROR_MESSAGE_LIST_NTC;
@@ -239,7 +202,7 @@ const MtDTI& nLoginSession::CPacket_L2C_GET_ERROR_MESSAGE_LIST_RES::getDTI() con
     return nLoginSession::CPacket_L2C_GET_ERROR_MESSAGE_LIST_RES::DTI;
 }
 
-__attribute__((weak)) void nLoginSession::CPacket_L2C_GET_ERROR_MESSAGE_LIST_RES::operator delete(void* p_addr) {
+void nLoginSession::CPacket_L2C_GET_ERROR_MESSAGE_LIST_RES::operator delete(void* p_addr) {
     ::nLoginSession::CPacket_L2C_GET_ERROR_MESSAGE_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
@@ -247,10 +210,6 @@ __attribute__((weak)) s32 nLoginSession::CPacket_L2C_GET_ERROR_MESSAGE_LIST_RES:
     DDON_STUB("nLoginSession::CPacket_L2C_GET_ERROR_MESSAGE_LIST_RES::WritePacket")
     return {};
 }
-
-inline nLoginSession::CPacket_L2C_GET_ERROR_MESSAGE_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nLoginSession::CPacket_L2C_GET_ERROR_MESSAGE_LIST_RES::MyDTI nLoginSession::CPacket_L2C_GET_ERROR_MESSAGE_LIST_RES::DTI("CPacket_L2C_GET_ERROR_MESSAGE_LIST_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
 
 MtObject* nLoginSession::CPacket_L2C_GET_ERROR_MESSAGE_LIST_RES::MyDTI::newInstance() const {
     return new (16u) ::nLoginSession::CPacket_L2C_GET_ERROR_MESSAGE_LIST_RES;
@@ -264,7 +223,7 @@ void* nLoginSession::CPacket_L2C_GET_GAME_SERVER_LIST_RES::operator new(size_t s
     return ::nLoginSession::CPacket_L2C_GET_GAME_SERVER_LIST_RES::getAllocator()->memAlloc(sz, align, ::nLoginSession::CPacket_L2C_GET_GAME_SERVER_LIST_RES::DTI.getID());
 }
 
-__attribute__((weak)) void nLoginSession::CPacket_L2C_GET_GAME_SERVER_LIST_RES::operator delete(void* p_addr) {
+void nLoginSession::CPacket_L2C_GET_GAME_SERVER_LIST_RES::operator delete(void* p_addr) {
     ::nLoginSession::CPacket_L2C_GET_GAME_SERVER_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
@@ -272,10 +231,6 @@ __attribute__((weak)) s32 nLoginSession::CPacket_L2C_GET_GAME_SERVER_LIST_RES::W
     DDON_STUB("nLoginSession::CPacket_L2C_GET_GAME_SERVER_LIST_RES::WritePacket")
     return {};
 }
-
-inline nLoginSession::CPacket_L2C_GET_GAME_SERVER_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nLoginSession::CPacket_L2C_GET_GAME_SERVER_LIST_RES::MyDTI nLoginSession::CPacket_L2C_GET_GAME_SERVER_LIST_RES::DTI("CPacket_L2C_GET_GAME_SERVER_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nLoginSession::CPacket_L2C_GET_GAME_SERVER_LIST_RES::MyDTI::newInstance() const {
     return new (16u) ::nLoginSession::CPacket_L2C_GET_GAME_SERVER_LIST_RES;
@@ -285,7 +240,7 @@ const MtDTI& nLoginSession::CPacket_L2C_GET_GAME_SESSION_KEY_RES::getDTI() const
     return nLoginSession::CPacket_L2C_GET_GAME_SESSION_KEY_RES::DTI;
 }
 
-__attribute__((weak)) void nLoginSession::CPacket_L2C_GET_GAME_SESSION_KEY_RES::operator delete(void* p_addr) {
+void nLoginSession::CPacket_L2C_GET_GAME_SESSION_KEY_RES::operator delete(void* p_addr) {
     ::nLoginSession::CPacket_L2C_GET_GAME_SESSION_KEY_RES::getAllocator()->memFree(p_addr);
 }
 
@@ -294,13 +249,8 @@ __attribute__((weak)) s32 nLoginSession::CPacket_L2C_GET_GAME_SESSION_KEY_RES::W
     return {};
 }
 
-inline nLoginSession::CPacket_L2C_GET_GAME_SESSION_KEY_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nLoginSession::CPacket_L2C_GET_GAME_SESSION_KEY_RES::MyDTI nLoginSession::CPacket_L2C_GET_GAME_SESSION_KEY_RES::DTI("CPacket_L2C_GET_GAME_SESSION_KEY_RES", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* nLoginSession::CPacket_L2C_GET_GAME_SESSION_KEY_RES::MyDTI::newInstance() const {
-    DDON_STUB("nLoginSession::CPacket_L2C_GET_GAME_SESSION_KEY_RES::MyDTI::newInstance")
-    return nullptr;
+MtObject* nLoginSession::CPacket_L2C_GET_GAME_SESSION_KEY_RES::MyDTI::newInstance() const {
+    return new (16u) CPacket_L2C_GET_GAME_SESSION_KEY_RES;
 }
 
 const MtDTI& nLoginSession::CPacket_L2C_GET_LOGIN_SETTING_RES::getDTI() const {
@@ -311,7 +261,7 @@ void* nLoginSession::CPacket_L2C_GET_LOGIN_SETTING_RES::operator new(size_t sz, 
     return ::nLoginSession::CPacket_L2C_GET_LOGIN_SETTING_RES::getAllocator()->memAlloc(sz, align, ::nLoginSession::CPacket_L2C_GET_LOGIN_SETTING_RES::DTI.getID());
 }
 
-__attribute__((weak)) void nLoginSession::CPacket_L2C_GET_LOGIN_SETTING_RES::operator delete(void* p_addr) {
+void nLoginSession::CPacket_L2C_GET_LOGIN_SETTING_RES::operator delete(void* p_addr) {
     ::nLoginSession::CPacket_L2C_GET_LOGIN_SETTING_RES::getAllocator()->memFree(p_addr);
 }
 
@@ -319,10 +269,6 @@ __attribute__((weak)) s32 nLoginSession::CPacket_L2C_GET_LOGIN_SETTING_RES::Writ
     DDON_STUB("nLoginSession::CPacket_L2C_GET_LOGIN_SETTING_RES::WritePacket")
     return {};
 }
-
-inline nLoginSession::CPacket_L2C_GET_LOGIN_SETTING_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nLoginSession::CPacket_L2C_GET_LOGIN_SETTING_RES::MyDTI nLoginSession::CPacket_L2C_GET_LOGIN_SETTING_RES::DTI("CPacket_L2C_GET_LOGIN_SETTING_RES", &::CPacketDataBase::DTI, 88ul, 0u, 0u);
 
 MtObject* nLoginSession::CPacket_L2C_GET_LOGIN_SETTING_RES::MyDTI::newInstance() const {
     return new (16u) ::nLoginSession::CPacket_L2C_GET_LOGIN_SETTING_RES;
@@ -350,10 +296,6 @@ s32 nLoginSession::CPacket_L2C_GP_COURSE_GET_INFO_RES::ReadPacket(CPacket* pPack
     }
 }
 
-inline nLoginSession::CPacket_L2C_GP_COURSE_GET_INFO_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nLoginSession::CPacket_L2C_GP_COURSE_GET_INFO_RES::MyDTI nLoginSession::CPacket_L2C_GP_COURSE_GET_INFO_RES::DTI("CPacket_L2C_GP_COURSE_GET_INFO_RES", &::CPacketDataBase::DTI, 88ul, 0u, 0u);
-
 MtObject* nLoginSession::CPacket_L2C_GP_COURSE_GET_INFO_RES::MyDTI::newInstance() const {
     return new (16u) ::nLoginSession::CPacket_L2C_GP_COURSE_GET_INFO_RES;
 }
@@ -362,13 +304,9 @@ const MtDTI& nLoginSession::CPacket_L2C_LOGIN_RES::getDTI() const {
     return nLoginSession::CPacket_L2C_LOGIN_RES::DTI;
 }
 
-__attribute__((weak)) void nLoginSession::CPacket_L2C_LOGIN_RES::operator delete(void* p_addr) {
+void nLoginSession::CPacket_L2C_LOGIN_RES::operator delete(void* p_addr) {
     ::nLoginSession::CPacket_L2C_LOGIN_RES::getAllocator()->memFree(p_addr);
 }
-
-inline nLoginSession::CPacket_L2C_LOGIN_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nLoginSession::CPacket_L2C_LOGIN_RES::MyDTI nLoginSession::CPacket_L2C_LOGIN_RES::DTI("CPacket_L2C_LOGIN_RES", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
 
 MtObject* nLoginSession::CPacket_L2C_LOGIN_RES::MyDTI::newInstance() const {
     return new (16u) ::nLoginSession::CPacket_L2C_LOGIN_RES;
@@ -378,7 +316,7 @@ const MtDTI& nLoginSession::CPacket_L2C_LOGIN_SERVER_CERT_NOTICE::getDTI() const
     return nLoginSession::CPacket_L2C_LOGIN_SERVER_CERT_NOTICE::DTI;
 }
 
-__attribute__((weak)) void nLoginSession::CPacket_L2C_LOGIN_SERVER_CERT_NOTICE::operator delete(void* p_addr) {
+void nLoginSession::CPacket_L2C_LOGIN_SERVER_CERT_NOTICE::operator delete(void* p_addr) {
     ::nLoginSession::CPacket_L2C_LOGIN_SERVER_CERT_NOTICE::getAllocator()->memFree(p_addr);
 }
 
@@ -392,7 +330,7 @@ nLoginSession::CPacket_L2C_LOGIN_SERVER_CERT_NOTICE::CPacket_L2C_LOGIN_SERVER_CE
     m_unOpenHash[1] = 0;
 }
 
-__attribute__((weak)) s32 nLoginSession::CPacket_L2C_LOGIN_SERVER_CERT_NOTICE::ReadPacket(CPacket* pPacket) {
+s32 nLoginSession::CPacket_L2C_LOGIN_SERVER_CERT_NOTICE::ReadPacket(CPacket* pPacket) {
     if (::nPacket::Read(*pPacket, m_usError) != 0) {
         for (u32 t0 = 0; t0 < 256u; ++t0) {
             if (::nPacket::Read(*pPacket, m_ucOpenModulo[t0]) == 0) {
@@ -416,12 +354,7 @@ __attribute__((weak)) s32 nLoginSession::CPacket_L2C_LOGIN_SERVER_CERT_NOTICE::R
     }
 }
 
-inline nLoginSession::CPacket_L2C_LOGIN_SERVER_CERT_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nLoginSession::CPacket_L2C_LOGIN_SERVER_CERT_NOTICE::MyDTI nLoginSession::CPacket_L2C_LOGIN_SERVER_CERT_NOTICE::DTI("CPacket_L2C_LOGIN_SERVER_CERT_NOTICE", &::CPacketDataBase::DTI, 312ul, 0u, 0u);
-
 MtObject* nLoginSession::CPacket_L2C_LOGIN_SERVER_CERT_NOTICE::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nLoginSession::CPacket_L2C_LOGIN_SERVER_CERT_NOTICE;
 }
 
@@ -429,7 +362,7 @@ const MtDTI& nLoginSession::CPacket_L2C_LOGIN_WAIT_NUM_NTC::getDTI() const {
     return nLoginSession::CPacket_L2C_LOGIN_WAIT_NUM_NTC::DTI;
 }
 
-__attribute__((weak)) void nLoginSession::CPacket_L2C_LOGIN_WAIT_NUM_NTC::operator delete(void* p_addr) {
+void nLoginSession::CPacket_L2C_LOGIN_WAIT_NUM_NTC::operator delete(void* p_addr) {
     ::nLoginSession::CPacket_L2C_LOGIN_WAIT_NUM_NTC::getAllocator()->memFree(p_addr);
 }
 
@@ -437,10 +370,6 @@ __attribute__((weak)) s32 nLoginSession::CPacket_L2C_LOGIN_WAIT_NUM_NTC::WritePa
     DDON_STUB("nLoginSession::CPacket_L2C_LOGIN_WAIT_NUM_NTC::WritePacket")
     return {};
 }
-
-inline nLoginSession::CPacket_L2C_LOGIN_WAIT_NUM_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nLoginSession::CPacket_L2C_LOGIN_WAIT_NUM_NTC::MyDTI nLoginSession::CPacket_L2C_LOGIN_WAIT_NUM_NTC::DTI("CPacket_L2C_LOGIN_WAIT_NUM_NTC", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
 
 MtObject* nLoginSession::CPacket_L2C_LOGIN_WAIT_NUM_NTC::MyDTI::newInstance() const {
     return new (16u) ::nLoginSession::CPacket_L2C_LOGIN_WAIT_NUM_NTC;
@@ -450,7 +379,7 @@ const MtDTI& nLoginSession::CPacket_L2C_LOGOUT_RES::getDTI() const {
     return nLoginSession::CPacket_L2C_LOGOUT_RES::DTI;
 }
 
-__attribute__((weak)) void nLoginSession::CPacket_L2C_LOGOUT_RES::operator delete(void* p_addr) {
+void nLoginSession::CPacket_L2C_LOGOUT_RES::operator delete(void* p_addr) {
     ::nLoginSession::CPacket_L2C_LOGOUT_RES::getAllocator()->memFree(p_addr);
 }
 
@@ -458,10 +387,6 @@ __attribute__((weak)) s32 nLoginSession::CPacket_L2C_LOGOUT_RES::WritePacket(CPa
     DDON_STUB("nLoginSession::CPacket_L2C_LOGOUT_RES::WritePacket")
     return {};
 }
-
-inline nLoginSession::CPacket_L2C_LOGOUT_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nLoginSession::CPacket_L2C_LOGOUT_RES::MyDTI nLoginSession::CPacket_L2C_LOGOUT_RES::DTI("CPacket_L2C_LOGOUT_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
 
 MtObject* nLoginSession::CPacket_L2C_LOGOUT_RES::MyDTI::newInstance() const {
     return new (16u) ::nLoginSession::CPacket_L2C_LOGOUT_RES;
@@ -475,7 +400,7 @@ void* nLoginSession::CPacket_L2C_NEXT_CONNECT_SERVER_NTC::operator new(size_t sz
     return ::nLoginSession::CPacket_L2C_NEXT_CONNECT_SERVER_NTC::getAllocator()->memAlloc(sz, align, ::nLoginSession::CPacket_L2C_NEXT_CONNECT_SERVER_NTC::DTI.getID());
 }
 
-__attribute__((weak)) void nLoginSession::CPacket_L2C_NEXT_CONNECT_SERVER_NTC::operator delete(void* p_addr) {
+void nLoginSession::CPacket_L2C_NEXT_CONNECT_SERVER_NTC::operator delete(void* p_addr) {
     ::nLoginSession::CPacket_L2C_NEXT_CONNECT_SERVER_NTC::getAllocator()->memFree(p_addr);
 }
 
@@ -484,12 +409,7 @@ __attribute__((weak)) s32 nLoginSession::CPacket_L2C_NEXT_CONNECT_SERVER_NTC::Wr
     return {};
 }
 
-inline nLoginSession::CPacket_L2C_NEXT_CONNECT_SERVER_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nLoginSession::CPacket_L2C_NEXT_CONNECT_SERVER_NTC::MyDTI nLoginSession::CPacket_L2C_NEXT_CONNECT_SERVER_NTC::DTI("CPacket_L2C_NEXT_CONNECT_SERVER_NTC", &::CPacketDataBase::DTI, 96ul, 0u, 0u);
-
 MtObject* nLoginSession::CPacket_L2C_NEXT_CONNECT_SERVER_NTC::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nLoginSession::CPacket_L2C_NEXT_CONNECT_SERVER_NTC;
 }
 
@@ -502,10 +422,6 @@ __attribute__((weak)) s32 nLoginSession::CPacket_L2C_NONE::WritePacket(CPacket*)
     return {};
 }
 
-inline nLoginSession::CPacket_L2C_NONE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nLoginSession::CPacket_L2C_NONE::MyDTI nLoginSession::CPacket_L2C_NONE::DTI("CPacket_L2C_NONE", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
-
 MtObject* nLoginSession::CPacket_L2C_NONE::MyDTI::newInstance() const {
     return new (16u) ::nLoginSession::CPacket_L2C_NONE;
 }
@@ -514,7 +430,7 @@ const MtDTI& nLoginSession::CPacket_L2C_PING_RES::getDTI() const {
     return nLoginSession::CPacket_L2C_PING_RES::DTI;
 }
 
-__attribute__((weak)) void nLoginSession::CPacket_L2C_PING_RES::operator delete(void* p_addr) {
+void nLoginSession::CPacket_L2C_PING_RES::operator delete(void* p_addr) {
     ::nLoginSession::CPacket_L2C_PING_RES::getAllocator()->memFree(p_addr);
 }
 
@@ -523,11 +439,91 @@ __attribute__((weak)) s32 nLoginSession::CPacket_L2C_PING_RES::WritePacket(CPack
     return {};
 }
 
+MtObject* nLoginSession::CPacket_L2C_PING_RES::MyDTI::newInstance() const {
+    return new (16u) ::nLoginSession::CPacket_L2C_PING_RES;
+}
+
+inline nLoginSession::CPacket_L2C_NONE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nLoginSession::CPacket_L2C_NONE::MyDTI nLoginSession::CPacket_L2C_NONE::DTI("CPacket_L2C_NONE", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
+
 inline nLoginSession::CPacket_L2C_PING_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nLoginSession::CPacket_L2C_PING_RES::MyDTI nLoginSession::CPacket_L2C_PING_RES::DTI("CPacket_L2C_PING_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
 
-MtObject* nLoginSession::CPacket_L2C_PING_RES::MyDTI::newInstance() const {
-    return new (16u) ::nLoginSession::CPacket_L2C_PING_RES;
-}
+inline nLoginSession::CPacket_L2C_LOGIN_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nLoginSession::CPacket_L2C_LOGIN_RES::MyDTI nLoginSession::CPacket_L2C_LOGIN_RES::DTI("CPacket_L2C_LOGIN_RES", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
+
+inline nLoginSession::CPacket_L2C_LOGOUT_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nLoginSession::CPacket_L2C_LOGOUT_RES::MyDTI nLoginSession::CPacket_L2C_LOGOUT_RES::DTI("CPacket_L2C_LOGOUT_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
+
+inline nLoginSession::CPacket_L2C_GET_GAME_SERVER_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nLoginSession::CPacket_L2C_GET_GAME_SERVER_LIST_RES::MyDTI nLoginSession::CPacket_L2C_GET_GAME_SERVER_LIST_RES::DTI("CPacket_L2C_GET_GAME_SERVER_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
+
+inline nLoginSession::CPacket_L2C_GET_GAME_SESSION_KEY_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nLoginSession::CPacket_L2C_GET_GAME_SESSION_KEY_RES::MyDTI nLoginSession::CPacket_L2C_GET_GAME_SESSION_KEY_RES::DTI("CPacket_L2C_GET_GAME_SESSION_KEY_RES", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
+
+inline nLoginSession::CPacket_L2C_LOGIN_SERVER_CERT_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nLoginSession::CPacket_L2C_LOGIN_SERVER_CERT_NOTICE::MyDTI nLoginSession::CPacket_L2C_LOGIN_SERVER_CERT_NOTICE::DTI("CPacket_L2C_LOGIN_SERVER_CERT_NOTICE", &::CPacketDataBase::DTI, 312ul, 0u, 0u);
+
+inline nLoginSession::CPacket_L2C_CLIENT_CHALLENGE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nLoginSession::CPacket_L2C_CLIENT_CHALLENGE_RES::MyDTI nLoginSession::CPacket_L2C_CLIENT_CHALLENGE_RES::DTI("CPacket_L2C_CLIENT_CHALLENGE_RES", &::CPacketDataBase::DTI, 88ul, 0u, 0u);
+
+inline nLoginSession::CPacket_L2C_GET_ERROR_MESSAGE_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nLoginSession::CPacket_L2C_GET_ERROR_MESSAGE_LIST_RES::MyDTI nLoginSession::CPacket_L2C_GET_ERROR_MESSAGE_LIST_RES::DTI("CPacket_L2C_GET_ERROR_MESSAGE_LIST_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
+
+inline nLoginSession::CPacket_L2C_GET_ERROR_MESSAGE_LIST_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nLoginSession::CPacket_L2C_GET_ERROR_MESSAGE_LIST_NTC::MyDTI nLoginSession::CPacket_L2C_GET_ERROR_MESSAGE_LIST_NTC::DTI("CPacket_L2C_GET_ERROR_MESSAGE_LIST_NTC", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
+
+inline nLoginSession::CPacket_L2C_GET_LOGIN_SETTING_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nLoginSession::CPacket_L2C_GET_LOGIN_SETTING_RES::MyDTI nLoginSession::CPacket_L2C_GET_LOGIN_SETTING_RES::DTI("CPacket_L2C_GET_LOGIN_SETTING_RES", &::CPacketDataBase::DTI, 88ul, 0u, 0u);
+
+inline nLoginSession::CPacket_L2C_GP_COURSE_GET_INFO_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nLoginSession::CPacket_L2C_GP_COURSE_GET_INFO_RES::MyDTI nLoginSession::CPacket_L2C_GP_COURSE_GET_INFO_RES::DTI("CPacket_L2C_GP_COURSE_GET_INFO_RES", &::CPacketDataBase::DTI, 88ul, 0u, 0u);
+
+inline nLoginSession::CPacket_L2C_GET_CHARACTER_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nLoginSession::CPacket_L2C_GET_CHARACTER_LIST_RES::MyDTI nLoginSession::CPacket_L2C_GET_CHARACTER_LIST_RES::DTI("CPacket_L2C_GET_CHARACTER_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
+
+inline nLoginSession::CPacket_L2C_DECIDE_CHARACTER_ID_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nLoginSession::CPacket_L2C_DECIDE_CHARACTER_ID_RES::MyDTI nLoginSession::CPacket_L2C_DECIDE_CHARACTER_ID_RES::DTI("CPacket_L2C_DECIDE_CHARACTER_ID_RES", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
+
+inline nLoginSession::CPacket_L2C_DECIDE_CANCEL_CHARACTER_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nLoginSession::CPacket_L2C_DECIDE_CANCEL_CHARACTER_RES::MyDTI nLoginSession::CPacket_L2C_DECIDE_CANCEL_CHARACTER_RES::DTI("CPacket_L2C_DECIDE_CANCEL_CHARACTER_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
+
+inline nLoginSession::CPacket_L2C_LOGIN_WAIT_NUM_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nLoginSession::CPacket_L2C_LOGIN_WAIT_NUM_NTC::MyDTI nLoginSession::CPacket_L2C_LOGIN_WAIT_NUM_NTC::DTI("CPacket_L2C_LOGIN_WAIT_NUM_NTC", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
+
+inline nLoginSession::CPacket_L2C_CREATE_CHARACTER_DATA_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nLoginSession::CPacket_L2C_CREATE_CHARACTER_DATA_RES::MyDTI nLoginSession::CPacket_L2C_CREATE_CHARACTER_DATA_RES::DTI("CPacket_L2C_CREATE_CHARACTER_DATA_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
+
+inline nLoginSession::CPacket_L2C_CREATE_CHARACTER_DATA_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nLoginSession::CPacket_L2C_CREATE_CHARACTER_DATA_NTC::MyDTI nLoginSession::CPacket_L2C_CREATE_CHARACTER_DATA_NTC::DTI("CPacket_L2C_CREATE_CHARACTER_DATA_NTC", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
+
+inline nLoginSession::CPacket_L2C_DELETE_CHARACTER_INFO_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nLoginSession::CPacket_L2C_DELETE_CHARACTER_INFO_RES::MyDTI nLoginSession::CPacket_L2C_DELETE_CHARACTER_INFO_RES::DTI("CPacket_L2C_DELETE_CHARACTER_INFO_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
+
+inline nLoginSession::CPacket_L2C_NEXT_CONNECT_SERVER_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nLoginSession::CPacket_L2C_NEXT_CONNECT_SERVER_NTC::MyDTI nLoginSession::CPacket_L2C_NEXT_CONNECT_SERVER_NTC::DTI("CPacket_L2C_NEXT_CONNECT_SERVER_NTC", &::CPacketDataBase::DTI, 96ul, 0u, 0u);
+
+inline nLoginSession::CPacket_L2C_EJECTION_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nLoginSession::CPacket_L2C_EJECTION_NTC::MyDTI nLoginSession::CPacket_L2C_EJECTION_NTC::DTI("CPacket_L2C_EJECTION_NTC", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
 

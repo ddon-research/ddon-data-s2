@@ -62,3 +62,12 @@ namespace via {
         static const via::HashType hash_type_value = static_cast<via::HashType>(0);
     };
 }  // namespace via
+
+template <via::HashType Hash>
+inline via::hash<Hash>::hash() {
+}
+
+template <via::HashType Hash>
+inline s32 via::hash<Hash>::update(const void* buffer_ptr, const size_t buffer_size) {
+    return this->mHash.update(buffer_ptr, buffer_size);
+}

@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <stdio.h>
+#include <string.h>
 #include "cArcLoader.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -22,7 +23,7 @@ void* cArcLoaderBase::operator new(size_t sz, u32 align) {
     return cArcLoaderBase::getAllocator()->memAlloc(sz, align, cArcLoaderBase::DTI.getID());
 }
 
-__attribute__((weak)) void cArcLoaderBase::operator delete(void* p_addr) {
+void cArcLoaderBase::operator delete(void* p_addr) {
     cArcLoaderBase::getAllocator()->memFree(p_addr);
 }
 
@@ -41,8 +42,25 @@ cArcLoaderBase::cArcLoaderBase() {
 }
 
 cArcLoaderBase::~cArcLoaderBase() {
-    DDON_STUB("cArcLoaderBase::~cArcLoaderBase")
-    /* stub */
+    if ((sArchiveManager::mpInstance) != nullptr) {
+        (sArchiveManager::mpInstance)->sArchiveManager::eraseArcLoader(this);
+    }
+    u8 v0_8 = mNum;
+    if (v0_8 != 0) {
+        for (unsigned int i0_3 = 0;;) {
+            if (mppArc[i0_3] != nullptr) {
+                mppArc[i0_3]->cResource::release();
+                mppArc[i0_3] = nullptr;
+            }
+            if (v0_8 != (i0_3 + 1u)) {
+                i0_3 = i0_3 + 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    mNum = 0;
+    mTicketEnable = 0;
 }
 
 __attribute__((weak)) bool cArcLoaderBase::loadReqTag(ARC_TAGID t, s16 pri) {
@@ -50,19 +68,79 @@ __attribute__((weak)) bool cArcLoaderBase::loadReqTag(ARC_TAGID t, s16 pri) {
     return {};
 }
 
-__attribute__((weak)) bool cArcLoaderBase::loadReqTag() {
-    DDON_STUB("cArcLoaderBase::loadReqTag")
-    return {};
+bool cArcLoaderBase::loadReqTag() {
+    struct Local {
+        static inline s32 loadReqTagCore(cArcLoaderBase* self) {
+            if (!self->isArcLoad()) {
+                if (!sArchiveManager::getInstance()->addArcLoader(self)) {
+                    return 1;
+                }
+            }
+            if (!self->isLoadFinish()) {
+                return 1;
+            }
+            if (self->isResultFailed()) {
+                return 0;
+            }
+            if (self->isResultCancel()) {
+                return 4;
+            }
+            return 0;
+        }
+    };
+    s32 ret = Local::loadReqTagCore(this);
+    switch (ret) {
+    case 0:
+        return true;
+    case 4:
+        if (sArchiveManager::getInstance() != nullptr) {
+            sArchiveManager::getInstance()->eraseArcLoader(this);
+        }
+        break;
+    }
+    return false;
 }
 
-__attribute__((weak)) void cArcLoaderBase::clear() {
-    DDON_STUB("cArcLoaderBase::clear")
-    /* stub */
+void cArcLoaderBase::clear() {
+    if ((sArchiveManager::mpInstance) != nullptr) {
+        (sArchiveManager::mpInstance)->sArchiveManager::eraseArcLoader(this);
+    }
+    u8 v0_8 = mNum;
+    if (v0_8 != 0) {
+        for (unsigned int i0_3 = 0;;) {
+            if (mppArc[i0_3] != nullptr) {
+                mppArc[i0_3]->cResource::release();
+                mppArc[i0_3] = nullptr;
+            }
+            if (v0_8 != (i0_3 + 1u)) {
+                i0_3 = i0_3 + 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    mNum = 0;
+    mTicketEnable = 0;
 }
 
-__attribute__((weak)) void cArcLoaderBase::releaseArc() {
-    DDON_STUB("cArcLoaderBase::releaseArc")
-    /* stub */
+void cArcLoaderBase::releaseArc() {
+    if ((sArchiveManager::mpInstance) != nullptr) {
+        (sArchiveManager::mpInstance)->sArchiveManager::eraseArcLoader(this);
+    }
+    u8 v0_8 = mNum;
+    if (v0_8 != 0) {
+        for (u32 i = 0;;) {
+            if (mppArc[i] != nullptr) {
+                mppArc[i]->cResource::release();
+                mppArc[i] = nullptr;
+            }
+            if (v0_8 != (i + 1u)) {
+                i = i + 1u;
+            } else {
+                break;
+            }
+        }
+    }
 }
 
 bool cArcLoaderBase::isArcLoad() const {
@@ -89,28 +167,92 @@ ARC_TAGID cArcLoaderBase::getArcTag(u32 index) {
     }
 }
 
-__attribute__((weak)) void cArcLoaderBase::addTag(ARC_TAGID t) {
-    DDON_STUB("cArcLoaderBase::addTag")
-    /* stub */
+void cArcLoaderBase::addTag(ARC_TAGID t) {
+    if (mState != 0 || mHandle != -1) {
+        if (sArchiveManager::getInstance() != nullptr) {
+            sArchiveManager::getInstance()->eraseArcLoader(this);
+        }
+        const u32 t0 = mNum;
+        for (u32 i = 0; i < t0; i++) {
+            if (mppArc[i] != nullptr) {
+                mppArc[i]->release();
+                mppArc[i] = nullptr;
+            }
+        }
+        mNum = 0;
+        mTicketEnable = 0;
+    }
+    if (mNum < mMaxNum) {
+        mpTag[mNum] = t;
+        mNum = static_cast<u8>(mNum + 1);
+    }
 }
 
 bool cArcLoaderBase::isLoadFinish() const {
     return mState == 3;
 }
 
-__attribute__((weak)) void cArcLoaderBase::setArcPtr(rArchive* pArc, ARC_TAGID t, u32 index) {
-    DDON_STUB("cArcLoaderBase::setArcPtr")
-    /* stub */
+void cArcLoaderBase::setArcPtr(rArchive* pArc, ARC_TAGID t, u32 index) {
+    if (index >= mMaxNum) {
+        return;
+    }
+    rArchive* p_arc = mppArc[index];
+    if (p_arc == pArc) {
+        return;
+    }
+    if (p_arc != nullptr) {
+        p_arc->release();
+    }
+    mppArc[index] = pArc;
+    mpTag[index] = t;
+    pArc->addRef();
+    mNum = index + 1 > mNum ? index + 1 : mNum;
 }
 
-__attribute__((weak)) void cArcLoaderBase::updateLoadFilish() {
-    DDON_STUB("cArcLoaderBase::updateLoadFilish")
-    /* stub */
+void cArcLoaderBase::updateLoadFilish() {
+    u8 v0_9 = mNum;
+    if (v0_9 != 0) {
+        for (u32 i = 0;;) {
+            if (mppArc[i] == nullptr) {
+                MT_CTSTR t0 = sArchiveManager::getInstance()->getArchivePath(mpTag[i]);
+                if (t0 != nullptr) {
+                    MT_CHAR path[64];
+                    snprintf(path, 64ul, "%s%s", "ps4_rom\\", t0);
+                    cResource* t2 = static_cast<sResourceExt*>(sResource::getInstance())->findResourceTbl(rArchive::DTI, path);
+                    if (t2 != nullptr) {
+                        mppArc[i] = static_cast<rArchive*>(t2);
+                        t2->addRef();
+                    }
+                }
+            }
+            if (v0_9 != (i + 1u)) {
+                i = i + 1u;
+            } else {
+                break;
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void cArcLoaderBase::updateLoadFilishRes(ARC_TAGID tag, rArchive* pRes) {
-    DDON_STUB("cArcLoaderBase::updateLoadFilishRes")
-    /* stub */
+void cArcLoaderBase::updateLoadFilishRes(ARC_TAGID tag, rArchive* pRes) {
+    if (pRes != nullptr) {
+        u8 v0_8 = mNum;
+        if (v0_8 != 0) {
+            for (u32 i = 0;;) {
+                if (mppArc[i] == nullptr) {
+                    if (mpTag[i] == tag) {
+                        mppArc[i] = pRes;
+                        pRes->addRef();
+                    }
+                }
+                if (v0_8 != (i + 1u)) {
+                    i = i + 1u;
+                } else {
+                    break;
+                }
+            }
+        }
+    }
 }
 
 void cArcLoaderBase::setArcPtrIndex(rArchive* pArc, u32 index) {
@@ -166,9 +308,24 @@ MtObject* cArcLoaderBase::MyDTI::newInstance() const {
     return new (16u) cArcLoaderBase;
 }
 
-__attribute__((weak)) void cAsyncArc::releaseArc() {
-    DDON_STUB("cAsyncArc::releaseArc")
-    /* stub */
+void cAsyncArc::releaseArc() {
+    if ((sArchiveManager::mpInstance) != nullptr) {
+        (sArchiveManager::mpInstance)->sArchiveManager::eraseArcLoader(static_cast<cArcLoaderBase*>(this));
+    }
+    u8 v0_8 = mNum;
+    if (v0_8 != 0) {
+        for (unsigned int i0_3 = 0;;) {
+            if (mppArc[i0_3] != nullptr) {
+                mppArc[i0_3]->cResource::release();
+                mppArc[i0_3] = nullptr;
+            }
+            if (v0_8 != (i0_3 + 1u)) {
+                i0_3 = i0_3 + 1u;
+            } else {
+                break;
+            }
+        }
+    }
 }
 
 void cAsyncArc::cancelArc() {
@@ -178,17 +335,33 @@ void cAsyncArc::cancelArc() {
     (sArchiveManager::mpInstance)->sArchiveManager::eraseArcLoader(static_cast<cArcLoaderBase*>(this));
 }
 
-__attribute__((weak)) void cTagArcLoad::setupArcLoad() {
-    DDON_STUB("cTagArcLoad::setupArcLoad")
-    /* stub */
+void cTagArcLoad::setupArcLoad() {
+    if ((sArchiveManager::mpInstance) != nullptr) {
+        (sArchiveManager::mpInstance)->sArchiveManager::eraseArcLoader(static_cast<cArcLoaderBase*>(this));
+    }
+    u8 v0_8 = mNum;
+    if (v0_8 != 0) {
+        for (unsigned int i0_3 = 0;;) {
+            if (mppArc[i0_3] != nullptr) {
+                mppArc[i0_3]->cResource::release();
+                mppArc[i0_3] = nullptr;
+            }
+            if (v0_8 != (i0_3 + 1u)) {
+                i0_3 = i0_3 + 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    mNum = 0;
+    mTicketEnable = 0;
 }
 
-__attribute__((weak)) void cTagArcLoad::setArcTagEx(ARC_TAGID tag) {
-    DDON_STUB("cTagArcLoad::setArcTagEx")
-    /* stub */
+void cTagArcLoad::setArcTagEx(ARC_TAGID tag) {
+    addTag(tag);
 }
 
-__attribute__((weak)) void cTagArcLoad::startArcLoad() {
+void cTagArcLoad::startArcLoad() {
 }
 
 __attribute__((weak)) bool cTagArcLoad::moveArcTag() {

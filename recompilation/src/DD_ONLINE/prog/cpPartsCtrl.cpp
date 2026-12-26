@@ -42,15 +42,26 @@ cpPartsCtrl::~cpPartsCtrl() {
     mpPartsCrtlTableRes = nullptr;
 }
 
-__attribute__((weak)) void cpPartsCtrl::setup() {
-    DDON_STUB("cpPartsCtrl::setup")
-    /* stub */
+void cpPartsCtrl::setup() {
+    this->cpComponent::setup();
+    mpModel = static_cast<uDDOModel*>(getOwner());
+    mpBitCtrl = new (16u) cBitCtrl;
+    if (mpOwner == nullptr) {
+        return;
+    }
+    if (mpOwner->isKindOf(uDDOModel::DTI)) {
+        uDDOModel* pModel = static_cast<uDDOModel*>(mpOwner);
+        if (pModel != nullptr) {
+            pModel->before.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpPartsCtrl::before, "");
+            pModel->update.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpPartsCtrl::update, "");
+        }
+    }
 }
 
-__attribute__((weak)) void cpPartsCtrl::before() {
+void cpPartsCtrl::before() {
 }
 
-__attribute__((weak)) void cpPartsCtrl::update() {
+void cpPartsCtrl::update() {
 }
 
 void cpPartsCtrl::updatePtr() {

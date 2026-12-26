@@ -197,3 +197,31 @@ inline void via::module::http_patch::RequestParam::setParamAllowInsecure(const b
 inline const via::module::http_patch::RequestParamCore& via::module::http_patch::RequestParam::getRequestParam() const {
     return this->mParam;
 }
+
+inline void via::module::http_patch::RequestParam::setParamDownloadFileListNameStr(const MtString& str) {
+    mParam.mFileListName = str;
+}
+
+inline void via::module::http_patch::RequestParam::setParamDownloadVersionListNameStr(const MtString& str) {
+    mParam.mVersionListName = str;
+}
+
+inline void via::module::http_patch::RequestParam::setParamExeVersionFileNameStr(const MtString& str) {
+    mParam.mExeVersionFileName = str;
+}
+
+inline void via::module::http_patch::RequestParam::setParamRedirectPolicy(const via::module::http_patch::RedirectPolicy rpolicy) {
+    mParam.mRedirectPolicy = rpolicy;
+}
+
+inline void via::module::http_patch::RequestParam::setParamRetryCount(const u32 count) {
+    mParam.mRetryCount = count;
+}
+
+inline void via::module::http_patch::RequestParam::setParamSaveDirectoryNameStr(const MtString& str) {
+    mParam.mSaveDirectoryName = str;
+}
+
+inline via::module::http_patch::RequestParamCore::RequestParamCore() {
+    // unproven
+}

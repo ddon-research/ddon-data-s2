@@ -61,6 +61,7 @@ class uHuman;
 class uPlayer;
 
 // Declarations
+struct CrestElementParam;
 struct PawnFeedbackComment;
 class cGUIUtility;
 
@@ -82,6 +83,21 @@ using s32 = int;
 using u32 = unsigned int;
 using u64 = __uint64_t;
 using u8 = unsigned char;
+
+struct CrestElementParam
+{
+public:
+    enum TYPE
+    {
+        TYPE_HIDE = 0,
+        TYPE_PLUS_NUMBER = 1,
+        TYPE_MINUS_PERCENT = 2,
+        TYPE_ABILITY = 3,
+    };
+public:
+    TYPE mType;  // offset: 0x0
+    u32 mMsgId;  // offset: 0x4
+};
 
 struct PawnFeedbackComment
 {
@@ -395,7 +411,275 @@ public:
 };
 
 // Included after the classes: the generic bodies below need these complete.
+#include "Protocol/PacketData/JobMaster.h"
+#include "cContextInterface.h"
+#include "cContextPlayerInfo.h"
+#include "../../XFramework/cGUIInstance.h"
 #include "../../XFramework/cGUIObject.h"
+#include "../../XFramework/rGUIMessage.h"
+#include "../../XFramework/sGUI.h"
+#include "sGUIExt.h"
+
+template <typename T>
+void cGUIUtility::setSizeX(T p, f32 val) {
+    if (p != nullptr) {
+        MtFloat2 size(val, p->getSize().y);
+        p->setSize(size);
+    }
+}
+
+template <int T>
+MT_CTSTR cGUIUtility::getNumberString(MtStringEx<T>& tmp, s32 n) {
+    tmp.format("%d", n);
+    return tmp;
+}
+
+template <typename T>
+MtFloat2 cGUIUtility::getSize(const T* p) {
+    return p != nullptr ? p->getSize() : MtFloat2::Zero;
+}
+
+template <typename T>
+void cGUIUtility::setSize(T p, MtFloat2 val) {
+    if (p != nullptr) {
+        p->setSize(val);
+    }
+}
+
+template <typename T>
+void cGUIUtility::setSizeY(T p, f32 val) {
+    if (p != nullptr) {
+        MtFloat2 size(p->getSize().x, val);
+        p->setSize(size);
+    }
+}
+
+template <typename T>
+MtColor cGUIUtility::getColor(T* p) {
+    return p != nullptr ? p->getColor() : sGUIExt::FONT_COLOR_DEFAULT;
+}
+
+template <int size>
+MT_CTSTR cGUIUtility::makeCharName(MtStringEx<size>& rStr, MT_CTSTR firstName, MT_CTSTR lastName) {
+    if (firstName[0] != 0) {
+        if (lastName[0] != 0) {
+            rStr.format("%s %s", firstName, lastName);
+        } else {
+            rStr = firstName;
+        }
+    } else {
+        rStr = static_cast<MT_CTSTR>(nullptr);
+    }
+    return rStr.ptr();
+}
+
+template <int _size>
+MT_CTSTR cGUIUtility::getServerLobbyStr(MtStringEx<_size>& tmp, u32 server, u32 lobby, u8 onlineStatus) {
+    if (onlineStatus == 12) {
+        tmp = "";
+    } else {
+        tmp.format("%03d", server);
+    }
+    return tmp;
+}
+
+template <int SIZE>
+void cGUIUtility::makeTotalClanPoint(MtStringEx<SIZE>& out, u32 totalClanPoint, u32 nextClanPoint) {
+    if (nextClanPoint != 0) {
+        out.format("%u/%u", totalClanPoint, nextClanPoint);
+    } else {
+        out.format("%u/-", totalClanPoint);
+    }
+}
+
+inline MT_CTSTR cGUIUtility::GetFuncClassName(u32 funcClassId) {
+    MT_CTSTR func_class_name = nullptr;
+    if (funcClassId != 0) {
+        rGUIMessage* const r_msg = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFuncClassName();
+        if (r_msg != nullptr) {
+            MtStringEx<32> func_class_msg_name;
+            func_class_msg_name.format("FUNC_CLASS_NAME_%d", funcClassId);
+            const rGUIMessage::INDEX* const r_msg_index = r_msg->getIndex(func_class_msg_name);
+            if (r_msg_index != nullptr) {
+                func_class_name = r_msg->getMessage(r_msg_index->index);
+            }
+        }
+    }
+    return func_class_name;
+}
+
+inline void cGUIUtility::clearMessage(cGUIObjMessage* p) {
+    setMessage(p, nullptr);
+}
+
+inline u32 cGUIUtility::getMsgLineNum(const cGUIObjMessage* p) {
+    return p != nullptr ? p->getLineNum(0u) : 0u;
+}
+
+inline f32 cGUIUtility::getMsgWidth(const cGUIObjMessage* p) {
+    if (p != nullptr) {
+        return p->getMessageWidth();
+    }
+    return 0.0f;
+}
+
+inline MtVector4 cGUIUtility::getPos(const cGUIInstNull* p) {
+    return p != nullptr ? p->getPosition() : MtVector4::Zero;
+}
+
+inline f32 cGUIUtility::getPosX(const cGUIInstNull* p) {
+    return p != nullptr ? p->getPositionX() : 0.0f;
+}
+
+inline f32 cGUIUtility::getPosX(const cGUIObj2D* p) {
+    return p != nullptr ? p->getPositionX() : 0.0f;
+}
+
+inline f32 cGUIUtility::getPosY(const cGUIInstNull* p) {
+    return p != nullptr ? p->getPositionY() : 0.0f;
+}
+
+inline f32 cGUIUtility::getPosY(const cGUIObj2D* p) {
+    return p != nullptr ? p->getPositionY() : 0.0f;
+}
+
+inline MtVector2 cGUIUtility::getScreenPos(const cGUIInstance* p) {
+    if (p != nullptr) {
+        MtVector2 pos;
+        pos.x = p->mMat.m[3].x;
+        pos.y = p->mMat.m[3].y;
+        return pos;
+    }
+    return MtVector2::Zero;
+}
+
+inline MtVector2 cGUIUtility::getScreenPos(const cGUIObject* p) {
+    // unproven
+    if (p != nullptr) {
+        MtVector2 pos;
+        pos.x = p->mMat.m[3].x;
+        pos.y = p->mMat.m[3].y;
+        return pos;
+    }
+    return MtVector2::Zero;
+}
+
+inline u32 cGUIUtility::getSequenceId(const cGUIInstAnimation* pInst) {
+    return pInst != nullptr ? pInst->getSequenceId() : 0;
+}
+
+inline u32 cGUIUtility::getTotalJobLevel(const cContextInstHm* pContext) {
+    u32 total = 0;
+    if (pContext != nullptr) {
+        const cContextPlayerInfo* pInfo = cContextInterface::getContextPlayerInfo(pContext);
+        if (pInfo != nullptr) {
+            const JobChangeInfoVec& list = static_cast<sGUIExt*>(sGUI::getInstance())->getJobChangeList(cContextInterface::getPawnId(pContext));
+            for (u32 i = 0; i < list.length(); i++) {
+                total += pInfo->getLevelJob(list[i]->m_ucJobID);
+            }
+        }
+    }
+    return total;
+}
+
+inline bool cGUIUtility::isVisible(const cGUIInstance* p) {
+    return p != nullptr && p->isVisible();
+}
+
+inline void cGUIUtility::setColor(cGUIObjMessage* pObj, const MtColor& color) {
+    if (pObj != nullptr) {
+        pObj->setColor(color);
+    }
+}
+
+inline void cGUIUtility::setColorScale(cGUIInstNull* pInst, const MtVector4& colorScale) {
+    // unproven
+    if (pInst != nullptr) {
+        pInst->setColorScale(colorScale);
+    }
+}
+
+inline void cGUIUtility::setCurrentFrame(cGUIInstAnimation* pInst, f32 frame, bool fix) {
+    if (pInst != nullptr) {
+        pInst->setCurrentFrame(frame, fix);
+    }
+}
+
+inline void cGUIUtility::setCurrentFrame(cGUIObject* pObj, f32 frame, bool fix) {
+    if (pObj != nullptr) {
+        pObj->setCurrentFrame(frame, fix);
+    }
+}
+
+inline void cGUIUtility::setCurrentFrame(cGUIObjChildAnimationRoot* pObj, f32 frame) {
+    // unproven
+    if (pObj != nullptr) {
+        pObj->setChildAnimationCurrentFrame(frame);
+    }
+}
+
+inline void cGUIUtility::setExecute(cGUIInstance* p, bool b) {
+    if (p != nullptr) {
+        p->setExecute(b);
+    }
+}
+
+inline void cGUIUtility::setMessage(cGUIObjMessage* p, MT_CTSTR msg) {
+    if (p != nullptr) {
+        p->setMessage(msg);
+    }
+}
+
+inline void cGUIUtility::setPos(cGUIInstNull* p, const MtVector4& pos) {
+    if (p != nullptr) {
+        p->setPosition(pos);
+    }
+}
+
+inline void cGUIUtility::setPosX(cGUIInstNull* p, f32 v) {
+    if (p != nullptr) {
+        p->setPositionX(v);
+    }
+}
+
+inline void cGUIUtility::setPosX(cGUIObj2D* p, f32 v) {
+    if (p != nullptr) {
+        p->setPositionX(v);
+    }
+}
+
+inline void cGUIUtility::setPosY(cGUIInstNull* p, f32 v) {
+    if (p != nullptr) {
+        p->setPositionY(v);
+    }
+}
+
+inline void cGUIUtility::setPosY(cGUIObj2D* p, f32 v) {
+    if (p != nullptr) {
+        p->setPositionY(v);
+    }
+}
+
+inline void cGUIUtility::setSequenceId(cGUIInstAnimation* pInst, u32 id, bool reset) {
+    if (pInst != nullptr) {
+        if (reset) {
+            pInst->setSequenceId(1);
+        }
+        pInst->setSequenceId(id);
+    }
+}
+
+inline void cGUIUtility::setVisible(cGUIInstance* p, bool b) {
+    if (p != nullptr) {
+        p->setVisible(b);
+    }
+}
+
+inline void cGUIUtility::setVisible(cGUIObject* p, bool b) {
+    if (p != nullptr) {
+        p->setVisible(b);
+    }
+}
 
 inline void cGUIUtility::setColor(cGUIObjPolygon* pObj, const MtColor& color) {
     if (pObj == nullptr) {

@@ -4,10 +4,12 @@
 #include <cstddef>
 
 // Dependencies
+#include "ime_dialog_types.h"
 #include "ime_types.h"
 
 // Declarations
 struct SceImeDialogParam;
+struct SceImeDialogResult;
 
 // Type aliases from DWARF
 using __int32_t = int;
@@ -40,4 +42,11 @@ public:
     const wchar_t* placeholder;  // offset: 0x40
     const wchar_t* title;  // offset: 0x48
     int8_t reserved[16];  // offset: 0x50
+};
+
+struct SceImeDialogResult
+{
+public:
+    SceImeDialogEndStatus endstatus;  // offset: 0x0
+    int8_t reserved[12];  // offset: 0x4
 };

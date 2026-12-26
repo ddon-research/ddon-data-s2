@@ -74,6 +74,10 @@ inline void* cGUIObjTextureRef::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline rTexture* cGUIObjTextureRef::getReferenceTexture() {
+    return mTexReplace.pTexture;
+}
+
 inline void cGUIObjTextureRef::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cGUIObjTextureRef::DTI)->memFree(p_addr);
 }

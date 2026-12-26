@@ -1,11 +1,15 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "rEnemyMaterialTable.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
 #include "../../generated/shared/nDDOIO.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rTbl2.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
@@ -66,13 +70,11 @@ template cEnemyMaterialTable* rTbl2<cEnemyMaterialTable>::getData(unsigned int);
 
 template bool rTbl2<cEnemyMaterialTable>::load(MtStream&);
 
-// Approximate from the ELF
 template bool rTbl2<cEnemyMaterialTable>::loadCore(MtDataReader&);
 
 template const cEnemyMaterialTable* rTbl2<cEnemyMaterialTable>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cEnemyMaterialTable>::getDataNum() const;
 
-// Approximate from the ELF
 template rTbl2<cEnemyMaterialTable>::~rTbl2();
 

@@ -24,6 +24,7 @@ class CDataLearnedAcquirementParam;
 class CDataNormalSkillParam;
 class CDataPresetAbilityParam;
 class CDataReleaseAcquirementParam;
+class CDataSetAbilityParam;
 class CDataSetAcquirementParam;
 class CDataSkillLevelBaseParam;
 class CDataSkillLevelParam;
@@ -284,6 +285,39 @@ public:
     static MyDTI DTI;
 };
 
+class CDataSetAbilityParam : public CPacketDataBase
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    explicit CDataSetAbilityParam();
+    explicit CDataSetAbilityParam(u8, u32);
+public:
+    u8 m_ucSlotNo;  // offset: 0x8
+    u32 m_unAcquirementID;  // offset: 0xc
+    static MyDTI DTI;
+};
+
 class CDataSetAcquirementParam : public CPacketDataBase
 {
 public:
@@ -535,6 +569,15 @@ inline CDataReleaseAcquirementParam::CDataReleaseAcquirementParam() {
     this->m_unAcquirementParamID = 0;
 }
 
+inline void* CDataSetAbilityParam::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline CDataSetAbilityParam::CDataSetAbilityParam() {
+    this->m_ucSlotNo = 0;
+    this->m_unAcquirementID = 0;
+}
+
 inline void* CDataSetAcquirementParam::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -576,6 +619,7 @@ inline CDataSkillParam::CDataSkillParam() : m_unSkillNo(0u), m_ucJob(static_cast
 }
 
 // Included after the classes: the generic bodies below need these complete.
+#include "../../../../MT/MtAllocator.h"
 #include "../../../../MT/MtMemoryAllocator.h"
 
 inline MtAllocator* CDataAbilityLevelBaseParam::getAllocator() {
@@ -608,6 +652,14 @@ inline MtAllocator* CDataPresetAbilityParam::getAllocator() {
 
 inline MtAllocator* CDataReleaseAcquirementParam::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataReleaseAcquirementParam::DTI);
+}
+
+inline void* CDataSetAbilityParam::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataSetAbilityParam::DTI)->memAlloc(sz, align, ::CDataSetAbilityParam::DTI.::MtDTI::getID());
+}
+
+inline void CDataSetAbilityParam::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::CDataSetAbilityParam::DTI)->memFree(p_addr);
 }
 
 inline MtAllocator* CDataSetAcquirementParam::getAllocator() {

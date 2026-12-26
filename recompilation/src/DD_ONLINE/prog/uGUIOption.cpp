@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIOption.h"
 #include "Protocol/PacketData/Character.h"
 #include "../../MT/MtAllocator.h"
@@ -21,8 +22,11 @@
 #include "../../generated/shared/cPCGraphicOption.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nMenuKeyConfig.h"
 #include "nNet.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -63,8 +67,7 @@ void* uGUIOption::operator new(size_t sz, u32 align) {
     return uGUIOption::getAllocator()->memAlloc(sz, align, uGUIOption::DTI.getID());
 }
 
-__attribute__((noinline)) uGUIOption::~uGUIOption() {
-    // Approximate from the ELF
+uGUIOption::~uGUIOption() {
     cNetGameServer* v0_3 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer();
     if (v0_3 != nullptr) {
         if (sGame::getInstance() != nullptr) {
@@ -201,7 +204,6 @@ __attribute__((weak)) void uGUIOption::moveInput() {
 }
 
 void uGUIOption::moveEvent() {
-    // Approximate from the ELF
     for (u32 i = 0; i <= 15u; i += 1u) {
         if (mPulldown[i].mpInstNull != nullptr) {
             if ((mPulldown[i].mpInstNull->mAttr & 1u) != 0) {
@@ -443,9 +445,46 @@ __attribute__((weak)) void uGUIOption::evDataDecide() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIOption::evAOIDecide() {
-    DDON_STUB("uGUIOption::evAOIDecide")
-    /* stub */
+void uGUIOption::evAOIDecide() {
+    if (mpHLAOI != nullptr) {
+        if (mpHLAOI->mCurrentPos != 0) {
+            createInitializeDialog();
+        } else {
+            if (mOptionType <= 1u) {
+                if (memcmp(static_cast<const void*>(&static_cast<sSavedataExt*>(sSavedata::getInstance())->getStorageData().mOptionSys.mGamma), static_cast<const void*>(&mOptionSysTmp.mGamma), 60ul) == 0) {
+                    if (mKeyCustomManagers.isExistChange(true)) {
+                        mIsEndSave = true;
+                    }
+                } else {
+                    mIsEndSave = true;
+                }
+            } else {
+                if (memcmp(static_cast<const void*>(&(sGame::mpInstance)->mCharData.mCharData.mOption.mOnlineStatus), static_cast<const void*>(&mOptionChrTmp.mOnlineStatus), 96ul) != 0) {
+                    mIsEndSave = true;
+                }
+            }
+            saveOptionData();
+        }
+    } else {
+        if (mOptionType <= 1u) {
+            if (memcmp(static_cast<const void*>(&static_cast<sSavedataExt*>(sSavedata::getInstance())->getStorageData().mOptionSys.mGamma), static_cast<const void*>(&mOptionSysTmp.mGamma), 60ul) == 0) {
+                if (mKeyCustomManagers.isExistChange(true)) {
+                    mIsEndSave = true;
+                }
+            } else {
+                mIsEndSave = true;
+            }
+        } else {
+            if (memcmp(static_cast<const void*>(&(sGame::mpInstance)->mCharData.mCharData.mOption.mOnlineStatus), static_cast<const void*>(&mOptionChrTmp.mOnlineStatus), 96ul) != 0) {
+                mIsEndSave = true;
+            }
+        }
+        saveOptionData();
+    }
+    if (!(mpCurrentFunc == static_cast<void(uGUIBase::*)()>(&::uGUIOption::updateWaitData))) {
+        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIOption::updateWaitData);
+    }
+    updateDisp();
 }
 
 u32 uGUIOption::evCtrlCtgrEnd(cControl::Message* msg) {
@@ -1162,9 +1201,62 @@ void* uGUIOption::getOptionParamHandle(u32 uIdx, u32 uType) {
     return static_cast<void*>(v24_0);
 }
 
-__attribute__((weak)) void uGUIOption::updateTab() {
-    DDON_STUB("uGUIOption::updateTab")
-    /* stub */
+void uGUIOption::updateTab() {
+    rTblMenuOption* t0 = mpTblMORes;
+    if (t0 != nullptr) {
+        cVerticalList* t1 = mpVLCtgr;
+        if (t1 != nullptr) {
+            cHorizontalList* t2 = mpHLTab;
+            if (t2 != nullptr) {
+                s32 t3 = t1->mCurrentPos;
+                u32 t4 = t0->mCtgr.mLength;
+                if (static_cast<unsigned int>(t3) < t4) {
+                    MtObject* * t5 = t0->mCtgr.getBuffer();
+                    MtObject* t6 = t5[t3];
+                    u32 uTabNum = static_cast<rTblMenuOption::cCtgr*>(t6)->mTab.mLength;
+                    if (uTabNum <= 4u) {
+                        t2->resetItemNum(static_cast<s32>(uTabNum), static_cast<const u32*>(nullptr), 0);
+                        cHorizontalList* t8 = mpHLTab;
+                        t8->setCurrentPos(0, false);
+                        if (uTabNum == 1) {
+                            mTab.setVisible(false);
+                        } else {
+                            mTab.setVisible(true);
+                            mTab.setVisibleTabMax(uTabNum);
+                            if (uTabNum != 0) {
+                                unsigned int i0_3 = 0;
+                                for (s32 v0_10 = t3;;) {
+                                    sGUI* t13 = sGUI::getInstance();
+                                    rTblMenuOption* t14 = mpTblMORes;
+                                    rGUIMessage* t15 = mpGUIMsg;
+                                    MtObject* * t16 = t14->mCtgr.getBuffer();
+                                    MtObject* t17 = t16[v0_10];
+                                    MtObject* * t18 = static_cast<rTblMenuOption::cCtgr*>(t17)->mTab.mpArray;
+                                    MtObject* t19 = t18[static_cast<int>(i0_3)];
+                                    unsigned int t20 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t19) + 12);
+                                    MT_CTSTR t21 = static_cast<sGUIExt*>(t13)->getMsgFromIdxInfo(t15, t20);
+                                    mTab.setTabMessage(i0_3, t21);
+                                    if (uTabNum != (i0_3 + 1u)) {
+                                        i0_3 += 1u;
+                                    } else {
+                                        break;
+                                    }
+                                }
+                            }
+                            mTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                            mTab.resizeForVisible();
+                        }
+                        updatePage(false, true);
+                        cGUIInstNull* t28 = mpInstNullPage;
+                        if (t28 != nullptr) {
+                            t28->setPositionY(0.0f);
+                            return;
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void uGUIOption::updatePage(bool bInit, bool bResetCtrl) {
@@ -1178,7 +1270,6 @@ __attribute__((weak)) void uGUIOption::saveOptionData() {
 }
 
 void uGUIOption::createInitializeDialog() {
-    // Approximate from the ELF
     if (mpGUISystemMsg != nullptr) {
         mpGUISystemMsg->mEndType = 0;
         mpGUISystemMsg->end();
@@ -1220,8 +1311,7 @@ void uGUIOption::createInitializeDialog() {
     }
 }
 
-__attribute__((weak)) void uGUIOption::createExitDialog() {
-    // Approximate from the ELF
+void uGUIOption::createExitDialog() {
     if (mpGUISystemMsg != nullptr) {
         mpGUISystemMsg->mEndType = 0;
         mpGUISystemMsg->end();
@@ -1305,9 +1395,79 @@ bool uGUIOption::execDialog() {
     }
 }
 
-__attribute__((weak)) u32 uGUIOption::getDataType(u32 uCtgr, u32 uTab, u32 uCaption, u32 uData) {
-    DDON_STUB("uGUIOption::getDataType")
-    return {};
+u32 uGUIOption::getDataType(u32 uCtgr, u32 uTab, u32 uCaption, u32 uData) {
+    unsigned int v6_0;
+    if ((uCtgr | uTab) == 0) {
+        if (uCaption == 216) {
+            if (uData == 208) {
+                v6_0 = 1;
+                return v6_0;
+            }
+        }
+    }
+    if (((uCtgr == 30) && (uTab == 27)) && (uCaption == 61)) {
+        if (uData == 182) {
+            v6_0 = 2;
+            return v6_0;
+        }
+    }
+    if ((((uCtgr == 30) && (uTab == 27)) && (uCaption == 61)) && (uData == 183)) {
+        v6_0 = 3;
+        return v6_0;
+    } else {
+        if (((uCtgr == 30) && (uTab == 62)) && (uCaption == 62)) {
+            if (uData == 184) {
+                v6_0 = 4;
+                return v6_0;
+            }
+        }
+    }
+    if ((((uCtgr == 30) && (uTab == 62)) && (uCaption == 62)) && (uData == 185)) {
+        v6_0 = 5;
+        return v6_0;
+    } else {
+        if (((uCtgr == 27) && (uTab == 32)) && (uCaption == 50)) {
+            if (uData == 84) {
+                v6_0 = 6;
+                return v6_0;
+            }
+        }
+    }
+    if ((((uCtgr == 27) && (uTab == 32)) && (uCaption == 50)) && (uData == 186)) {
+        v6_0 = 7;
+        return v6_0;
+    } else {
+        if (uCtgr == 27) {
+            if (uTab == 27) {
+                if (uCaption == 41) {
+                    if (uData == 67) {
+                        v6_0 = 8;
+                        return v6_0;
+                    }
+                }
+            }
+        }
+    }
+    if (((uCtgr == 206) && (uTab == 206)) && (uCaption == 201)) {
+        if (uData == 201) {
+            v6_0 = 9;
+            return v6_0;
+        }
+    }
+    if ((((uCtgr == 206) && (uTab == 206)) && (uCaption == 201)) && (uData == 77)) {
+        v6_0 = 10;
+    } else {
+        if (!(((uCtgr == 206) && (uTab == 206)) && (uCaption == 210))) {
+            v6_0 = 0;
+        } else {
+            if ((uData - 339u) > 5u) {
+                v6_0 = 0;
+            } else {
+                v6_0 = [](unsigned int x) -> unsigned int { switch (x) { case 0u: return 11; case 1u: return 0; case 2u: return 0; case 3u: return 12; case 4u: return 0; case 5u: return 13; default: return 11; } }(uData - 339u);
+            }
+        }
+    }
+    return v6_0;
 }
 
 __attribute__((weak)) void uGUIOption::updateReflectionData(const cStorageData::stOptionDataSystem* pOptionSys, const cCharacterData::stOptionData* pOptionChr) {
@@ -1386,6 +1546,10 @@ __attribute__((weak)) void uGUIOption::updateDisp() {
     DDON_STUB("uGUIOption::updateDisp")
     /* stub */
 }
+
+inline uGUIOption::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIOption::MyDTI uGUIOption::DTI("uGUIOption", &::uGUIBase::DTI, 44256ul, 0u, 0u);
 
 alignas(4) unsigned char uGUIOption_onlineStatusTblId_bytes[16] __asm__("_ZN10uGUIOption17onlineStatusTblIdE") = {0x01, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00};
 

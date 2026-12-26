@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cpTalk.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -19,7 +20,10 @@
 #include "../../XFramework/cUnit.h"
 #include "cpActionRequest.h"
 #include "cpComponent.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nQuest.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/rGUIMessage.h"
 #include "rMsgSet.h"
 #include "rSituationMsgCtrl.h"
@@ -63,7 +67,6 @@ __attribute__((weak)) bool cpTalk::isEnableTalkMotion() {
 }
 
 bool cpTalk::isDisableCancel() {
-    // Approximate from the ELF
     if (getOwner() != nullptr) {
         if (static_cast<uDDOModel*>(getOwner())->isNpc() && static_cast<uNpc*>(getOwner())->isDisableTalkMotCancel()) {
             return true;
@@ -77,18 +80,102 @@ __attribute__((weak)) void cpTalk::loadMsgData() {
     /* stub */
 }
 
-__attribute__((weak)) void cpTalk::setVoiceData(u8 voiceType) {
-    DDON_STUB("cpTalk::setVoiceData")
-    /* stub */
+void cpTalk::setVoiceData(u8 voiceType) {
+    rSoundStreamRequest* pVoice;
+    MtString archiveId;
+    archiveId.format("npc_common");
+    MtString resId;
+    resId.format("RES_ID_VOICE");
+    mVoicePitch = 0;
+    switch (voiceType) {
+        case 1: case 2: case 3: case 4: case 5: case 6:
+        case 35: case 36: case 37: case 38: case 39: case 40: case 41: case 42: case 43: case 44: case 45: case 46:
+        case 67: case 68: case 69: case 70: case 71: case 72:
+        case 87: case 88: case 89: case 90: case 91: case 92: case 93: case 94: case 95: case 96: case 97: case 98: {
+            u32 category = sNpcManager::getInstance()->getCommonVoiceCategory(voiceType);
+            archiveId.format("%s", sNpcManager::getInstance()->getCommonVoiceArcName(category));
+            resId.format("RES_ID_VO");
+            break;
+        }
+        case 7: case 8: case 9: case 10: case 11: case 12: case 13: case 14: case 15: case 16: case 17: case 18:
+        case 19: case 20: case 21: case 22: case 23: case 24: case 25: case 26: case 27: case 28: case 29:
+        case 73: case 74: case 75: case 76: case 77: case 78: case 79: case 80: case 81: case 82: case 83: case 84: case 85: case 86:
+            archiveId.format("n%04d", mNpcId);
+            mPrivateVoice = true;
+            break;
+        case 30:
+            resId.format("RES_ID_VO_EM010100");
+            break;
+        case 31:
+            resId.format("RES_ID_VO_EM010300");
+            break;
+        case 32:
+            resId.format("RES_ID_VO_EM010600");
+            break;
+        case 33:
+            resId.format("RES_ID_VO_EM015800");
+            break;
+        case 34: {
+            MT_CTSTR fmt;
+            if (getOwner()->isKindOf(uNpc::DTI)) {
+                uNpc* pNpc = static_cast<uNpc*>(getOwner());
+                cContextInstHm* pInstHm = static_cast<cContextInstHm*>(pNpc->getContextInst());
+                s32 pwSex = cContextInterface::getSex(pInstHm);
+                s32 pwVoice = cContextInterface::getVoice(pInstHm);
+                s32 pwPersonality = cContextInterface::getPawnPersonality(pInstHm);
+                mVoicePitch = cContextInterface::getVoicePitch(pInstHm);
+                if (pwSex == 0) {
+                    fmt = "pw_m%02d_%02d";
+                } else {
+                    fmt = "pw_f%02d_%02d";
+                }
+                archiveId.format(fmt, pwVoice, pwPersonality);
+                resId.format("RES_ID_PWVO");
+            }
+            break;
+        }
+        default:
+            resId.format("RES_ID_VO_M_01");
+            break;
+    }
+    mReqNoBase = 1;
+    switch (voiceType) {
+        case 35: case 37: case 39: case 41: case 43: case 45:
+        case 87: case 89: case 91: case 93: case 95: case 97:
+            mReqNoBase = 11;
+            break;
+        case 36: case 38: case 40: case 42: case 44: case 46:
+        case 88: case 90: case 92: case 94: case 96: case 98:
+            mReqNoBase = 21;
+            break;
+        case 34:
+            mReqNoBase = 100;
+            break;
+    }
+    pVoice = static_cast<rSoundStreamRequest*>(sArchiveManager::getInstance()->createRes(archiveId, resId, 1, false));
+    if (mpVoice != nullptr) {
+        mpVoice->release();
+        mpVoice = nullptr;
+    }
+    if (pVoice != nullptr) {
+        mpVoice = pVoice;
+        pVoice->addRef();
+        pVoice->release();
+    }
 }
 
-__attribute__((weak)) void cpTalk::callGreetingVoice() {
-    DDON_STUB("cpTalk::callGreetingVoice")
-    /* stub */
+void cpTalk::callGreetingVoice() {
+    if (mpVoice == nullptr || mpTalkUnit == nullptr) {
+        return;
+    }
+    u32 reqNo = mReqNoBase;
+    if (mPrivateVoice) {
+        reqNo = MtRandom::getInstance().randomU32() % 3 + 1;
+    }
+    static_cast<sSoundExt*>(sSoundExt::getInstance())->requestVoice(sSoundExt::cVoiceRequest::VOICE_TYPE_NPC, mpVoice, reqNo, reinterpret_cast<uintptr>(mpTalkUnit), mpTalkUnit->getPos(), mVoicePitch / 2);
 }
 
 void cpTalk::callVoice(u32 reqNo) {
-    // Approximate from the ELF
     if (mpVoice == nullptr) {
         return;
     }
@@ -102,15 +189,21 @@ void cpTalk::startFaceMot(u32 MotType, f32 SetFrame, u32 handle) {
     }
     if (static_cast<uDDOModel*>(t0)->isNpc()) {
         if (static_cast<uDDOModel*>(t0)->getCtrlNpc() != nullptr) {
-            if (!static_cast<uDDOModel*>(t0)->getCtrlNpc()->mIsEyeClose) {
-                static_cast<uDDOModel*>(t0)->setDDOMotion(MOT_BLEND2, (MotType + 10u) | 2816u, false, 1u, -1.0f, 0.0f, 1.0f);
+            uControlNpc* t3 = static_cast<uDDOModel*>(t0)->getCtrlNpc();
+            bool t5 = t3->mIsEyeClose;
+            if (!t5) {
+                float t6 = -1.0f;
+                float t7 = 1.0f;
+                static_cast<uDDOModel*>(t0)->setDDOMotion(MOT_BLEND2, (MotType + 10u) | 2816u, false, 1u, t6, 0.0f, t7);
                 mFaceMotFrame = SetFrame;
                 mVoiceHandle = handle;
                 mRno0 = 1;
                 mRno1 = 0;
             }
         } else {
-            static_cast<uDDOModel*>(t0)->setDDOMotion(MOT_BLEND2, (MotType + 10u) | 2816u, false, 1u, -1.0f, 0.0f, 1.0f);
+            float t6 = -1.0f;
+            float t7 = 1.0f;
+            static_cast<uDDOModel*>(t0)->setDDOMotion(MOT_BLEND2, (MotType + 10u) | 2816u, false, 1u, t6, 0.0f, t7);
             mFaceMotFrame = SetFrame;
             mVoiceHandle = handle;
             mRno0 = 1;
@@ -120,12 +213,11 @@ void cpTalk::startFaceMot(u32 MotType, f32 SetFrame, u32 handle) {
 }
 
 s16 cpTalk::getTalkMotNo() {
-    // Approximate from the ELF
     uDDOModel* pModel = static_cast<uDDOModel*>(getOwner());
     if (pModel != nullptr) {
         uControlNpc* pCtrlNpc = pModel->getCtrlNpc();
         if (pCtrlNpc != nullptr) {
-            return sNpcManager::getInstance()->getTalkMot(static_cast<unsigned char>(static_cast<unsigned long>(pCtrlNpc->getDefNPCMotCategory()) + 255), static_cast<u8>(pCtrlNpc->mDefNPCMotNo));
+            return sNpcManager::getInstance()->getTalkMot(static_cast<unsigned char>(pCtrlNpc->getDefNPCMotCategory() + 255), static_cast<u8>(pCtrlNpc->mDefNPCMotNo));
         } else {
             return -1;
         }
@@ -134,28 +226,88 @@ s16 cpTalk::getTalkMotNo() {
     }
 }
 
-__attribute__((weak)) void cpTalk::moveFace_eventWait() {
-    DDON_STUB("cpTalk::moveFace_eventWait")
-    /* stub */
+void cpTalk::moveFace_eventWait() {
+    if (!static_cast<aStage*>(sArea::getInstance()->getArea(2))->mbFsmEventPlay) {
+        mRno0 = 0;
+        mRno1 = 0;
+    }
+    switch (mRno1) {
+    case 0: {
+        mFaceMotFrame = static_cast<f32>(MtRandom::instance.randomU32() % 10 + 15) * sMain::getInstance()->mFps / 10.0f;
+        mRno1 = 1;
+        uDDOModel* pOwner = static_cast<uDDOModel*>(getOwner());
+        if (pOwner->isNpc()) {
+            pOwner->setDDOMotion(MOT_BLEND2, 0xB00, true, 5, -1.0f, 0.0f, 1.0f);
+        }
+        break;
+    }
+    case 1:
+        mFaceMotFrame -= sMain::getInstance()->mDeltaTime;
+        if (mFaceMotFrame < 0.0f) {
+            mRno1 = 0;
+        }
+        break;
+    }
+    uDDOModel* pOwner = static_cast<uDDOModel*>(getOwner());
+    if (pOwner->getCtrlNpc() != nullptr && pOwner->getCtrlNpc()->isEyeClose()) {
+        mRno0 = 3;
+        mRno1 = 0;
+    }
 }
 
-__attribute__((weak)) void cpTalk::setTalkMot(s16 setMotNo) {
-    DDON_STUB("cpTalk::setTalkMot")
-    /* stub */
+void cpTalk::setTalkMot(s16 setMotNo) {
+    if (mSetTalkMotNo == setMotNo) {
+        return;
+    }
+    uDDOModel* pModel = static_cast<uDDOModel*>(getOwner());
+    if (pModel == nullptr) {
+        return;
+    }
+    uControl* pCtrl = pModel->getCtrl();
+    if (pCtrl == nullptr || pCtrl->mCtrlType != 16) {
+        return;
+    }
+    if (pModel->isNpc()) {
+        static_cast<uNpc*>(pModel)->setTalkMotAct(setMotNo);
+    } else if (pModel->isEnemy()) {
+        static_cast<uEnemy*>(pModel)->setTalkMotAct(setMotNo);
+    }
+    mSetTalkMotNo = setMotNo;
 }
 
-__attribute__((weak)) void cpTalk::setDefMot() {
-    DDON_STUB("cpTalk::setDefMot")
-    /* stub */
+void cpTalk::setDefMot() {
+    if (mSetTalkMotNo >= 0) {
+        uDDOModel* pModel = static_cast<uDDOModel*>(mpOwner);
+        if (pModel && pModel->getCtrl() && pModel->getCtrl()->mCtrlType == 16) {
+            if (pModel->isNpc()) {
+                static_cast<uNpc*>(pModel)->setDefNPCMotAct(0);
+            } else if (pModel->mIsEnemy) {
+                static_cast<uEnemy*>(pModel)->setDefNPCMotAct(0);
+            }
+            mSetTalkMotNo = -1;
+        }
+    }
 }
 
-__attribute__((weak)) void cpTalk::finishTalk() {
-    DDON_STUB("cpTalk::finishTalk")
-    /* stub */
+void cpTalk::finishTalk() {
+    uDDOModel* pOwner = static_cast<uDDOModel*>(getOwner());
+    if (!pOwner) {
+        return;
+    }
+    if (pOwner->isNpc()) {
+        uNpc* pNpc = static_cast<uNpc*>(pOwner);
+        pNpc->setHeadCtrlEnable(false, false);
+        uControlNpc* pCtrlNpc = pOwner->getCtrlNpc();
+        if (pCtrlNpc) {
+            if (pCtrlNpc->mDefTurnType != 0) {
+                setDefMotForce();
+            }
+        }
+    }
+    mFaceMotFrame = -1.0f;
 }
 
 cpTalk::cpTalk() : mMessageNo(0u), mNpcId(-1), mFunction(0u), mStatus(0u), mFaceMotFrame(0.0f), mpTalkUnit(static_cast<uDDOModel*>(nullptr)), mShopId(-1), mShopListId(0u) {
-    // Approximate from the ELF
     mPrivateVoice = false;
     mReqNoBase = 0;
     mRno1 = 0;
@@ -194,7 +346,6 @@ __attribute__((weak)) s32 cpTalk::getSituationTalkIdx() {
 }
 
 u32 cpTalk::getOwnerUnitQuestId() {
-    // Approximate from the ELF
     if (mpOwner != nullptr) {
         if (!mpOwner->isKindOf(uDDOModel::DTI)) {
             return 0;
@@ -213,7 +364,6 @@ u32 cpTalk::getOwnerUnitQuestId() {
 }
 
 bool cpTalk::isForceListTalk() {
-    // Approximate from the ELF
     if (mpOwner != nullptr) {
         if (!mpOwner->isKindOf(uDDOModel::DTI)) {
             return false;
@@ -241,7 +391,6 @@ inline cpTalk::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id,
 cpTalk::MyDTI cpTalk::DTI("cpTalk", &::cpComponent::DTI, 264ul, 0u, 0u);
 
 __attribute__((flatten)) MtObject* cpTalk::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cpTalk;
 }
 

@@ -16,13 +16,9 @@ const MtDTI& CDataArisenProfile::getDTI() const {
     return CDataArisenProfile::DTI;
 }
 
-__attribute__((weak)) void CDataArisenProfile::operator delete(void* p_addr) {
+void CDataArisenProfile::operator delete(void* p_addr) {
     CDataArisenProfile::getAllocator()->memFree(p_addr);
 }
-
-inline CDataArisenProfile::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataArisenProfile::MyDTI CDataArisenProfile::DTI("CDataArisenProfile", &::CPacketDataBase::DTI, 40ul, 0u, 0u);
 
 MtObject* CDataArisenProfile::MyDTI::newInstance() const {
     return new (16u) CDataArisenProfile;
@@ -36,13 +32,9 @@ void* CDataCharacterEquipData::operator new(size_t sz, u32 align) {
     return CDataCharacterEquipData::getAllocator()->memAlloc(sz, align, CDataCharacterEquipData::DTI.getID());
 }
 
-__attribute__((weak)) void CDataCharacterEquipData::operator delete(void* p_addr) {
+void CDataCharacterEquipData::operator delete(void* p_addr) {
     CDataCharacterEquipData::getAllocator()->memFree(p_addr);
 }
-
-inline CDataCharacterEquipData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataCharacterEquipData::MyDTI CDataCharacterEquipData::DTI("CDataCharacterEquipData", &::CPacketDataBase::DTI, 40ul, 0u, 0u);
 
 MtObject* CDataCharacterEquipData::MyDTI::newInstance() const {
     return new (16u) CDataCharacterEquipData;
@@ -56,13 +48,9 @@ void* CDataCharacterJobData::operator new(size_t sz, u32 align) {
     return CDataCharacterJobData::getAllocator()->memAlloc(sz, align, CDataCharacterJobData::DTI.getID());
 }
 
-__attribute__((weak)) void CDataCharacterJobData::operator delete(void* p_addr) {
+void CDataCharacterJobData::operator delete(void* p_addr) {
     CDataCharacterJobData::getAllocator()->memFree(p_addr);
 }
-
-inline CDataCharacterJobData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataCharacterJobData::MyDTI CDataCharacterJobData::DTI("CDataCharacterJobData", &::CPacketDataBase::DTI, 80ul, 0u, 0u);
 
 MtObject* CDataCharacterJobData::MyDTI::newInstance() const {
     return new (16u) CDataCharacterJobData;
@@ -76,13 +64,9 @@ void* CDataContextAcquirementData::operator new(size_t sz, u32 align) {
     return CDataContextAcquirementData::getAllocator()->memAlloc(sz, align, CDataContextAcquirementData::DTI.getID());
 }
 
-__attribute__((weak)) void CDataContextAcquirementData::operator delete(void* p_addr) {
+void CDataContextAcquirementData::operator delete(void* p_addr) {
     CDataContextAcquirementData::getAllocator()->memFree(p_addr);
 }
-
-inline CDataContextAcquirementData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataContextAcquirementData::MyDTI CDataContextAcquirementData::DTI("CDataContextAcquirementData", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
 
 MtObject* CDataContextAcquirementData::MyDTI::newInstance() const {
     return new (16u) CDataContextAcquirementData;
@@ -96,13 +80,9 @@ void* CDataContextNormalSkillData::operator new(size_t sz, u32 align) {
     return CDataContextNormalSkillData::getAllocator()->memAlloc(sz, align, CDataContextNormalSkillData::DTI.getID());
 }
 
-__attribute__((weak)) void CDataContextNormalSkillData::operator delete(void* p_addr) {
+void CDataContextNormalSkillData::operator delete(void* p_addr) {
     CDataContextNormalSkillData::getAllocator()->memFree(p_addr);
 }
-
-inline CDataContextNormalSkillData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataContextNormalSkillData::MyDTI CDataContextNormalSkillData::DTI("CDataContextNormalSkillData", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
 
 MtObject* CDataContextNormalSkillData::MyDTI::newInstance() const {
     return new (16u) CDataContextNormalSkillData;
@@ -116,13 +96,9 @@ void* CDataOrbCategoryStatus::operator new(size_t sz, u32 align) {
     return CDataOrbCategoryStatus::getAllocator()->memAlloc(sz, align, CDataOrbCategoryStatus::DTI.getID());
 }
 
-__attribute__((weak)) void CDataOrbCategoryStatus::operator delete(void* p_addr) {
+void CDataOrbCategoryStatus::operator delete(void* p_addr) {
     CDataOrbCategoryStatus::getAllocator()->memFree(p_addr);
 }
-
-inline CDataOrbCategoryStatus::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataOrbCategoryStatus::MyDTI CDataOrbCategoryStatus::DTI("CDataOrbCategoryStatus", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
 
 MtObject* CDataOrbCategoryStatus::MyDTI::newInstance() const {
     return new (16u) CDataOrbCategoryStatus;
@@ -136,13 +112,9 @@ void* CDataOrbElement::operator new(size_t sz, u32 align) {
     return CDataOrbElement::getAllocator()->memAlloc(sz, align, CDataOrbElement::DTI.getID());
 }
 
-__attribute__((weak)) void CDataOrbElement::operator delete(void* p_addr) {
+void CDataOrbElement::operator delete(void* p_addr) {
     CDataOrbElement::getAllocator()->memFree(p_addr);
 }
-
-inline CDataOrbElement::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataOrbElement::MyDTI CDataOrbElement::DTI("CDataOrbElement", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
 
 MtObject* CDataOrbElement::MyDTI::newInstance() const {
     return new (16u) CDataOrbElement;
@@ -156,13 +128,9 @@ void* CDataOrbElementGroup::operator new(size_t sz, u32 align) {
     return CDataOrbElementGroup::getAllocator()->memAlloc(sz, align, CDataOrbElementGroup::DTI.getID());
 }
 
-__attribute__((weak)) void CDataOrbElementGroup::operator delete(void* p_addr) {
+void CDataOrbElementGroup::operator delete(void* p_addr) {
     CDataOrbElementGroup::getAllocator()->memFree(p_addr);
 }
-
-inline CDataOrbElementGroup::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataOrbElementGroup::MyDTI CDataOrbElementGroup::DTI("CDataOrbElementGroup", &::CPacketDataBase::DTI, 48ul, 0u, 0u);
 
 MtObject* CDataOrbElementGroup::MyDTI::newInstance() const {
     return new (16u) CDataOrbElementGroup;
@@ -172,13 +140,9 @@ const MtDTI& CDataOrbGainExtendParam::getDTI() const {
     return CDataOrbGainExtendParam::DTI;
 }
 
-__attribute__((weak)) void CDataOrbGainExtendParam::operator delete(void* p_addr) {
+void CDataOrbGainExtendParam::operator delete(void* p_addr) {
     CDataOrbGainExtendParam::getAllocator()->memFree(p_addr);
 }
-
-inline CDataOrbGainExtendParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataOrbGainExtendParam::MyDTI CDataOrbGainExtendParam::DTI("CDataOrbGainExtendParam", &::CPacketDataBase::DTI, 40ul, 0u, 0u);
 
 MtObject* CDataOrbGainExtendParam::MyDTI::newInstance() const {
     return new (16u) CDataOrbGainExtendParam;
@@ -192,13 +156,9 @@ void* CDataOrbPageStatus::operator new(size_t sz, u32 align) {
     return CDataOrbPageStatus::getAllocator()->memAlloc(sz, align, CDataOrbPageStatus::DTI.getID());
 }
 
-__attribute__((weak)) void CDataOrbPageStatus::operator delete(void* p_addr) {
+void CDataOrbPageStatus::operator delete(void* p_addr) {
     CDataOrbPageStatus::getAllocator()->memFree(p_addr);
 }
-
-inline CDataOrbPageStatus::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataOrbPageStatus::MyDTI CDataOrbPageStatus::DTI("CDataOrbPageStatus", &::CPacketDataBase::DTI, 48ul, 0u, 0u);
 
 MtObject* CDataOrbPageStatus::MyDTI::newInstance() const {
     return new (16u) CDataOrbPageStatus;
@@ -212,13 +172,9 @@ void* CDataReleaseOrbElement::operator new(size_t sz, u32 align) {
     return CDataReleaseOrbElement::getAllocator()->memAlloc(sz, align, CDataReleaseOrbElement::DTI.getID());
 }
 
-__attribute__((weak)) void CDataReleaseOrbElement::operator delete(void* p_addr) {
+void CDataReleaseOrbElement::operator delete(void* p_addr) {
     CDataReleaseOrbElement::getAllocator()->memFree(p_addr);
 }
-
-inline CDataReleaseOrbElement::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataReleaseOrbElement::MyDTI CDataReleaseOrbElement::DTI("CDataReleaseOrbElement", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
 
 MtObject* CDataReleaseOrbElement::MyDTI::newInstance() const {
     return new (16u) CDataReleaseOrbElement;
@@ -228,15 +184,59 @@ const MtDTI& CDataStatusInfo::getDTI() const {
     return CDataStatusInfo::DTI;
 }
 
-__attribute__((weak)) void CDataStatusInfo::operator delete(void* p_addr) {
+void CDataStatusInfo::operator delete(void* p_addr) {
     CDataStatusInfo::getAllocator()->memFree(p_addr);
+}
+
+MtObject* CDataStatusInfo::MyDTI::newInstance() const {
+    return new (16u) CDataStatusInfo;
 }
 
 inline CDataStatusInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 CDataStatusInfo::MyDTI CDataStatusInfo::DTI("CDataStatusInfo", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
-MtObject* CDataStatusInfo::MyDTI::newInstance() const {
-    return new (16u) CDataStatusInfo;
-}
+inline CDataCharacterJobData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataCharacterJobData::MyDTI CDataCharacterJobData::DTI("CDataCharacterJobData", &::CPacketDataBase::DTI, 80ul, 0u, 0u);
+
+inline CDataCharacterEquipData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataCharacterEquipData::MyDTI CDataCharacterEquipData::DTI("CDataCharacterEquipData", &::CPacketDataBase::DTI, 40ul, 0u, 0u);
+
+inline CDataOrbGainExtendParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataOrbGainExtendParam::MyDTI CDataOrbGainExtendParam::DTI("CDataOrbGainExtendParam", &::CPacketDataBase::DTI, 40ul, 0u, 0u);
+
+inline CDataOrbCategoryStatus::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataOrbCategoryStatus::MyDTI CDataOrbCategoryStatus::DTI("CDataOrbCategoryStatus", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
+
+inline CDataOrbPageStatus::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataOrbPageStatus::MyDTI CDataOrbPageStatus::DTI("CDataOrbPageStatus", &::CPacketDataBase::DTI, 48ul, 0u, 0u);
+
+inline CDataArisenProfile::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataArisenProfile::MyDTI CDataArisenProfile::DTI("CDataArisenProfile", &::CPacketDataBase::DTI, 40ul, 0u, 0u);
+
+inline CDataContextNormalSkillData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataContextNormalSkillData::MyDTI CDataContextNormalSkillData::DTI("CDataContextNormalSkillData", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
+
+inline CDataContextAcquirementData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataContextAcquirementData::MyDTI CDataContextAcquirementData::DTI("CDataContextAcquirementData", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
+
+inline CDataReleaseOrbElement::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataReleaseOrbElement::MyDTI CDataReleaseOrbElement::DTI("CDataReleaseOrbElement", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
+
+inline CDataOrbElement::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataOrbElement::MyDTI CDataOrbElement::DTI("CDataOrbElement", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
+
+inline CDataOrbElementGroup::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataOrbElementGroup::MyDTI CDataOrbElementGroup::DTI("CDataOrbElementGroup", &::CPacketDataBase::DTI, 48ul, 0u, 0u);
 

@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uShlKeepOwnerLog.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -11,6 +12,9 @@
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "uDDOModel.h"
 #include "uShlBase.h"
 #ifndef DDON_STUB
@@ -22,14 +26,16 @@ const MtDTI& cShlLogNode::getDTI() const {
 }
 
 cShlLogNode::cShlLogNode() {
-    DDON_STUB("cShlLogNode::cShlLogNode")
-    /* stub */
+    mPos = MtVector3::Zero;
+    mDir = MtVector3::Zero;
+    mpOwnerShl = nullptr;
+    mpModel = nullptr;
 }
 
 cShlLogNode::~cShlLogNode() {
 }
 
-__attribute__((weak)) void cShlLogNode::createProperty(MtPropertyList& s) {
+void cShlLogNode::createProperty(MtPropertyList& s) {
 }
 
 void cShlLogNode::updatePtr() {
@@ -57,7 +63,7 @@ void cShlLogNode::init() {
     keepLog();
 }
 
-__attribute__((weak)) void cShlLogNode::final() {
+void cShlLogNode::final() {
 }
 
 void cShlLogNode::keepLog() {
@@ -75,13 +81,8 @@ void cShlLogNode::keepLog() {
     mDir.pad_ = 0.0f;
 }
 
-inline cShlLogNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cShlLogNode::MyDTI cShlLogNode::DTI("cShlLogNode", &::MtObject::DTI, 64ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cShlLogNode::MyDTI::newInstance() const {
-    DDON_STUB("cShlLogNode::MyDTI::newInstance")
-    return nullptr;
+MtObject* cShlLogNode::MyDTI::newInstance() const {
+    return new (16u) cShlLogNode;
 }
 
 const MtDTI& cShlParamKeepLog::getDTI() const {
@@ -125,10 +126,6 @@ void cShlParamKeepLog::copy(const cShlParamBase* pParamBase) {
     mWaitObjStatus = pParam->mWaitObjStatus;
 }
 
-inline cShlParamKeepLog::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cShlParamKeepLog::MyDTI cShlParamKeepLog::DTI("cShlParamKeepLog", &::cShlParamBase::DTI, 384ul, 0u, 0u);
-
 MtObject* cShlParamKeepLog::MyDTI::newInstance() const {
     return new (16u) cShlParamKeepLog;
 }
@@ -138,8 +135,12 @@ const MtDTI& uShlKeepOwnerLog::getDTI() const {
 }
 
 uShlKeepOwnerLog::uShlKeepOwnerLog() {
-    DDON_STUB("uShlKeepOwnerLog::uShlKeepOwnerLog")
-    /* stub */
+    mLogPhase = nShlKeepLog::MODE_INVALID;
+    mLogNodeArray.clear(true);
+    mLogNodeArray.setAutoDelete(true);
+    mKeepLogTimer = 0.0f;
+    mKeepLogPosLast = MtVector3::Zero;
+    mIsKeepLogReqest = false;
 }
 
 uShlKeepOwnerLog::~uShlKeepOwnerLog() {
@@ -150,7 +151,6 @@ void uShlKeepOwnerLog::setup() {
 }
 
 void uShlKeepOwnerLog::kill() {
-    // Approximate from the ELF
     this->uShlBase::kill();
     u32 num = mLogNodeArray.mLength;
     if (num != 0) {
@@ -168,7 +168,6 @@ void uShlKeepOwnerLog::kill() {
 }
 
 void uShlKeepOwnerLog::updatePtr() {
-    // Approximate from the ELF
     this->uShlBase::updatePtr();
     u32 length = mLogNodeArray.mLength;
     if (length != 0) {
@@ -186,7 +185,6 @@ void uShlKeepOwnerLog::updatePtr() {
 }
 
 void uShlKeepOwnerLog::updateEfcHandle() {
-    // Approximate from the ELF
     this->uShlBase::updateEfcHandle();
     u32 length = mLogNodeArray.mLength;
     if (length != 0) {
@@ -213,14 +211,21 @@ void uShlKeepOwnerLog::draw(cDraw* pDraw) {
     this->uDDOModel::draw(pDraw);
 }
 
-__attribute__((weak)) void uShlKeepOwnerLog::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    DDON_STUB("uShlKeepOwnerLog::applyWorldOffset")
-    /* stub */
+void uShlKeepOwnerLog::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    uShlBase::applyWorldOffset(offset, absolute_offset);
+    mKeepLogPosLast += offset;
+    const u32 length = mLogNodeArray.length();
+    for (u32 i = 0; i < length; ++i) {
+        if (mLogNodeArray[i] != nullptr) {
+            mLogNodeArray[i]->applyWorldOffset(offset, absolute_offset);
+        }
+    }
 }
 
-__attribute__((weak)) void uShlKeepOwnerLog::initSub() {
-    DDON_STUB("uShlKeepOwnerLog::initSub")
-    /* stub */
+void uShlKeepOwnerLog::initSub() {
+    uShlBase::initSub();
+    resetLogParam();
+    mLogPhase = nShlKeepLog::MODE_KEEP_LOG;
 }
 
 __attribute__((weak)) void uShlKeepOwnerLog::updateSub() {
@@ -234,7 +239,6 @@ __attribute__((weak)) void uShlKeepOwnerLog::addLogNode() {
 }
 
 cShlLogNode* uShlKeepOwnerLog::findLastNode() {
-    // Approximate from the ELF
     if (static_cast<int>(mLogNodeArray.mLength - 1u) > -1) {
         return static_cast<cShlLogNode*>(mLogNodeArray.getBuffer()[static_cast<int>(mLogNodeArray.mLength - 1u)]);
     } else {
@@ -295,13 +299,21 @@ void uShlKeepOwnerLog::eraseLastNode() {
     }
 }
 
+MtObject* uShlKeepOwnerLog::MyDTI::newInstance() const {
+    return nullptr;
+}
+
+inline cShlLogNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cShlLogNode::MyDTI cShlLogNode::DTI("cShlLogNode", &::MtObject::DTI, 64ul, 0u, 0u);
+
 inline uShlKeepOwnerLog::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uShlKeepOwnerLog::MyDTI uShlKeepOwnerLog::DTI("uShlKeepOwnerLog", &::uShlBase::DTI, 11008ul, 0u, 1u);
 
-MtObject* uShlKeepOwnerLog::MyDTI::newInstance() const {
-    return nullptr;
-}
+inline cShlParamKeepLog::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cShlParamKeepLog::MyDTI cShlParamKeepLog::DTI("cShlParamKeepLog", &::cShlParamBase::DTI, 384ul, 0u, 0u);
 
 template MtTypedArray<cShlLogNode>::~MtTypedArray();
 

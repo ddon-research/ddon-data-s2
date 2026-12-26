@@ -14,14 +14,22 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) MtVector3 cStartPos::getPos(u32 no) const {
-    DDON_STUB("cStartPos::getPos")
-    __builtin_unreachable();
+MtVector3 cStartPos::getPos(u32 no) const {
+    if (no < 1 || no > 7) {
+        return pos;
+    }
+    MtMatrix mat;
+    mat.setRotateY(ang.y);
+    MtVector3 tmp = ofspos[no - 1].transformCoord(mat);
+    return pos + tmp;
 }
 
-__attribute__((weak)) MtVector3 cStartPos::getAng(u32 no) const {
-    DDON_STUB("cStartPos::getAng")
-    __builtin_unreachable();
+MtVector3 cStartPos::getAng(u32 no) const {
+    if ((no - 1u) > 6u) {
+        return ang;
+    } else {
+        return MtVector3(ang.x + ofsang[no - 1u].x, ang.y + ofsang[no - 1u].y, ang.z + ofsang[no - 1u].z);
+    }
 }
 
 const MtDTI& rStartPos::getDTI() const {
@@ -29,7 +37,6 @@ const MtDTI& rStartPos::getDTI() const {
 }
 
 rStartPos::~rStartPos() {
-    // Approximate from the ELF
     if (mInfoList.mLength != 0) {
         u32 v0_0 = mInfoList.mLength;
         unsigned int i0_3 = 0;
@@ -117,7 +124,7 @@ void rStartPos::Info::setOfsPos(MtVector3& ofs, u32 idx) {
 
 static auto ddon_emit_0x01ab3de0 __attribute__((used)) = &rStartPos::Info::getOfsPosNum;
 
-__attribute__((weak)) void rStartPos::Info::setOfsPosNum(u32 num) {
+void rStartPos::Info::setOfsPosNum(u32 num) {
 }
 
 static auto ddon_emit_0x01ab3e00 __attribute__((used)) = &rStartPos::Info::getOfsAng;
@@ -126,7 +133,7 @@ static auto ddon_emit_0x01ab3e10 __attribute__((used)) = &rStartPos::Info::setOf
 
 static auto ddon_emit_0x01ab3e20 __attribute__((used)) = &rStartPos::Info::getOfsAngNum;
 
-__attribute__((weak)) void rStartPos::Info::setOfsAngNum(u32 num) {
+void rStartPos::Info::setOfsAngNum(u32 num) {
 }
 
 inline rStartPos::Info::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -134,7 +141,6 @@ inline rStartPos::Info::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 rStartPos::Info::MyDTI rStartPos::Info::DTI("rStartPos::Info", &::MtObject::DTI, 192ul, 0u, 0u);
 
 MtObject* rStartPos::Info::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) rStartPos::Info;
 }
 

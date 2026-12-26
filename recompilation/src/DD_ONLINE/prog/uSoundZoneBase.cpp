@@ -4,7 +4,6 @@
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
@@ -41,7 +40,7 @@ void cSoundLayoutInfo::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mZoneHit", &mZoneHit, 3u, 0u);
 }
 
-__attribute__((weak)) void cSoundLayoutInfo::evChangeEnable(bool flag) {
+void cSoundLayoutInfo::evChangeEnable(bool flag) {
 }
 
 s32 cSoundLayoutInfo::getContentsIndex(u32 index) {
@@ -56,10 +55,6 @@ const nZone::ShapeInfoBase* cSoundLayoutInfo::getOriginalShape() {
     }
 }
 
-inline cSoundLayoutInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cSoundLayoutInfo::MyDTI cSoundLayoutInfo::DTI("cSoundLayoutInfo", &::cZoneExtendObject::DTI, 24ul, 0u, 0u);
-
 MtObject* cSoundLayoutInfo::MyDTI::newInstance() const {
     return new (16u) cSoundLayoutInfo;
 }
@@ -69,7 +64,6 @@ const MtDTI& cSoundZoneListener::getDTI() const {
 }
 
 cSoundZoneListener::cSoundZoneListener() {
-    // Approximate from the ELF
     mMyPos = MtVector3::Zero;
 }
 
@@ -93,12 +87,7 @@ void cSoundZoneListener::setMyPos(const MtVector3& pos) {
     mMyPos = pos;
 }
 
-inline cSoundZoneListener::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cSoundZoneListener::MyDTI cSoundZoneListener::DTI("cSoundZoneListener", &::cZoneListener::DTI, 64ul, 0u, 0u);
-
 MtObject* cSoundZoneListener::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cSoundZoneListener;
 }
 
@@ -112,10 +101,6 @@ nSoundZoneBase::cSoundZoneContents::cSoundZoneContents() {
 nSoundZoneBase::cSoundZoneContents::~cSoundZoneContents() {
 }
 
-inline nSoundZoneBase::cSoundZoneContents::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nSoundZoneBase::cSoundZoneContents::MyDTI nSoundZoneBase::cSoundZoneContents::DTI("nSoundZoneBase::cSoundZoneContents", &::cZoneContents::DTI, 32ul, 0u, 0u);
-
 MtObject* nSoundZoneBase::cSoundZoneContents::MyDTI::newInstance() const {
     return new (16u) ::nSoundZoneBase::cSoundZoneContents;
 }
@@ -125,8 +110,12 @@ const MtDTI& uSoundZoneBase::getDTI() const {
 }
 
 uSoundZoneBase::uSoundZoneBase() {
-    DDON_STUB("uSoundZoneBase::uSoundZoneBase")
-    /* stub */
+    mZoneHandle = cZoneLayout::INVALID_HANDLE;
+    mpParentModel = nullptr;
+    mParentJntNo = 255;
+    mFollowMatrix = MtMatrix::Identity;
+    mFollowMatrixOld = MtMatrix::Identity;
+    mQuat = MtQuaternion::Identity;
 }
 
 uSoundZoneBase::~uSoundZoneBase() {
@@ -143,7 +132,7 @@ void uSoundZoneBase::createProperty(MtPropertyList& s) {
     this->cUnit::createProperty(s);
 }
 
-__attribute__((weak)) void uSoundZoneBase::setup() {
+void uSoundZoneBase::setup() {
 }
 
 void uSoundZoneBase::sync() {
@@ -177,7 +166,6 @@ void uSoundZoneBase::setupFromResource(rZone* pRes) {
 }
 
 void uSoundZoneBase::setupFromResource(rZone* pRes, const MtVector3& pos) {
-    // Approximate from the ELF
     if (pRes == nullptr) {
         return;
     }
@@ -298,7 +286,6 @@ uSoundZoneBase::cGroupManager* uSoundZoneBase::getGroupManagerFromGroupId(s32 gr
 }
 
 void uSoundZoneBase::updateZoneHit() {
-    // Approximate from the ELF
     cSoundZoneListener* t0 = getZoneListener();
     if (t0 != nullptr) {
         cZoneLayout* pZone = t0->getZoneLayout();
@@ -322,7 +309,6 @@ void uSoundZoneBase::updateZoneHit() {
 }
 
 void uSoundZoneBase::clearZoneHit() {
-    // Approximate from the ELF
     cSoundZoneListener* t0 = getZoneListener();
     if (t0 != nullptr) {
         cZoneLayout* pZone = t0->getZoneLayout();
@@ -355,13 +341,8 @@ __attribute__((weak)) void uSoundZoneBase::followQuatMatrix() {
     /* stub */
 }
 
-inline uSoundZoneBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uSoundZoneBase::MyDTI uSoundZoneBase::DTI("uSoundZoneBase", &::cUnit::DTI, 256ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uSoundZoneBase::MyDTI::newInstance() const {
-    DDON_STUB("uSoundZoneBase::MyDTI::newInstance")
-    return nullptr;
+MtObject* uSoundZoneBase::MyDTI::newInstance() const {
+    return new (16u) uSoundZoneBase;
 }
 
 const MtDTI& uSoundZoneBase::cGroupManager::getDTI() const {
@@ -382,11 +363,27 @@ void uSoundZoneBase::cGroupManager::createProperty(MtPropertyList& s) {
     this->cZoneLayout::cInGameGroupManager::createProperty(s);
 }
 
+MtObject* uSoundZoneBase::cGroupManager::MyDTI::newInstance() const {
+    return new (16u) uSoundZoneBase::cGroupManager;
+}
+
+inline nSoundZoneBase::cSoundZoneContents::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nSoundZoneBase::cSoundZoneContents::MyDTI nSoundZoneBase::cSoundZoneContents::DTI("nSoundZoneBase::cSoundZoneContents", &::cZoneContents::DTI, 32ul, 0u, 0u);
+
+inline cSoundZoneListener::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cSoundZoneListener::MyDTI cSoundZoneListener::DTI("cSoundZoneListener", &::cZoneListener::DTI, 64ul, 0u, 0u);
+
+inline cSoundLayoutInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cSoundLayoutInfo::MyDTI cSoundLayoutInfo::DTI("cSoundLayoutInfo", &::cZoneExtendObject::DTI, 24ul, 0u, 0u);
+
 inline uSoundZoneBase::cGroupManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uSoundZoneBase::cGroupManager::MyDTI uSoundZoneBase::cGroupManager::DTI("uSoundZoneBase::cGroupManager", &::cZoneLayout::cInGameGroupManager::DTI, 56ul, 0u, 0u);
 
-MtObject* uSoundZoneBase::cGroupManager::MyDTI::newInstance() const {
-    return new (16u) uSoundZoneBase::cGroupManager;
-}
+inline uSoundZoneBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uSoundZoneBase::MyDTI uSoundZoneBase::DTI("uSoundZoneBase", &::cUnit::DTI, 256ul, 0u, 0u);
 

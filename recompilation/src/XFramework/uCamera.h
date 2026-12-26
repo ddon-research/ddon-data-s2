@@ -18,8 +18,21 @@ class MtPropertyList;
 class MtUI;
 class MtVector3;
 class MtVector4;
+class cCamImpBase;
+class cCamImpNml;
+class cCamImpTps;
+class cJob02WireReady;
+class cJob02WireWait;
+class cJob04CircleShift;
+class cSynchronization;
+class cpJob10;
+class sGrass;
+class sVibration;
 class uDOFFilter;
+class uEffectEmitter;
 class uHuman;
+class uOfsMotionCamera;
+class uSkySpotLight;
 
 // Declarations
 class uCamera;
@@ -34,8 +47,21 @@ using u32 = unsigned int;
 
 class uCamera : public cUnit
 {
+    friend class cCamImpBase;
+    friend class cCamImpNml;
+    friend class cCamImpTps;
+    friend class cJob02WireReady;
+    friend class cJob02WireWait;
+    friend class cJob04CircleShift;
+    friend class cSynchronization;
+    friend class cpJob10;
+    friend class sGrass;
+    friend class sVibration;
     friend class uDOFFilter;
+    friend class uEffectEmitter;
     friend class uHuman;
+    friend class uOfsMotionCamera;
+    friend class uSkySpotLight;
 public:
     class MyDTI;
 public:
@@ -108,6 +134,53 @@ inline void* uCamera::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline const MtVector3& uCamera::getCameraPos() const {
+    // unproven
+    return this->mCameraPos;
+}
+
+inline f32 uCamera::getFov() const {
+    return mFov;
+}
+
+inline f32 uCamera::getNearPlane() const {
+    return mNearPlane;
+}
+
+inline const MtVector3& uCamera::getTargetPos() const {
+    // unproven
+    return mTargetPos;
+}
+
+inline MtVector3 uCamera::getWorldPos() {
+    return getViewMat().inverseFast().m[3];
+}
+
+inline MtVector3 uCamera::getWorldPosFast() const {
+    // unproven
+    return mWorldCameraPos;
+}
+
+inline void uCamera::setAspect(f32 a) {
+    mAspect = a;
+}
+
+inline void uCamera::setCameraPos(const MtVector3& pos) {
+    mCameraPos = pos;
+}
+
+inline void uCamera::setCameraUp(const MtVector3& up) {
+    mCameraUp = up;
+}
+
+inline void uCamera::setFov(f32 fov) {
+    mFov = fov;
+}
+
+inline void uCamera::setTargetPos(const MtVector3& target) {
+    mTargetPos = target;
+}
 
 inline void uCamera::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uCamera::DTI)->memFree(p_addr);

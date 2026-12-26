@@ -14,6 +14,7 @@ class MtDataReader;
 class MtDataWriter;
 class MtObject;
 class MtStream;
+class rChildRegionStatusParamList;
 
 // Declarations
 class rTbl2Base;
@@ -28,6 +29,7 @@ using u32 = unsigned int;
 
 class rTbl2Base : public cResource
 {
+    friend class rChildRegionStatusParamList;
 public:
     class MyDTI;
 public:
@@ -62,6 +64,7 @@ public:
 template <typename T>
 class rTbl2 : public rTbl2Base
 {
+    friend class rChildRegionStatusParamList;
 public:
     rTbl2();
     inline virtual ~rTbl2();
@@ -109,17 +112,13 @@ bool rTbl2<T>::load(MtStream& in) {
 template <typename T>
 bool rTbl2<T>::loadCore(MtDataReader& r) {
     u32 dat_num;
-    this->::rTbl2Base::readDataValue(r, dat_num);
-    this->::rTbl2<T>::allocData(dat_num);
-    if (dat_num != 0) {
-        u32 i = 0;
-        T* p_dat = this->mpData;
-        do {
-            if (!this->loadData(r, &p_dat[i])) {
-                return false;
-            }
-            i += 1u;
-        } while (i < dat_num);
+    readDataValue(r, dat_num);
+    allocData(dat_num);
+    T* p_dat = mpData;
+    for (u32 i = 0; i < dat_num; i++) {
+        if (!loadData(r, &p_dat[i])) {
+            return false;
+        }
     }
     return true;
 }
@@ -144,6 +143,24 @@ rTbl2<T>::~rTbl2() {
 }
 
 template <typename T>
+void rTbl2<T>::allocData(u32 num) {
+    deleteData();
+    if (num != 0) {
+        mpData = new (16u) T[num];
+        mDataNum = num;
+    }
+}
+
+template <typename T>
+void rTbl2<T>::deleteData() {
+    if (mpData != nullptr) {
+        delete[] mpData;
+        mpData = nullptr;
+    }
+    mDataNum = 0;
+}
+
+template <typename T>
 inline bool rTbl2<T>::loadRoot(MtDataReader& r) {
     u32 ver;
     this->::rTbl2Base::readDataValue(r, ver);
@@ -159,29 +176,6 @@ template <typename T>
 inline rTbl2<T>::rTbl2() {
     this->::cResource::setAttribute(16u);
     this->mpData = nullptr;
-    this->mDataNum = 0;
-}
-
-template <typename T>
-void rTbl2<T>::allocData(u32 num) {
-    if (this->mpData != nullptr) {
-        delete[] this->mpData;
-        this->mpData = nullptr;
-    }
-    this->mDataNum = 0;
-    if (num == 0) {
-        return;
-    }
-    this->mpData = new (16u) T[num];
-    this->mDataNum = num;
-}
-
-template <typename T>
-void rTbl2<T>::deleteData() {
-    if (this->mpData != nullptr) {
-        delete[] this->mpData;
-        this->mpData = nullptr;
-    }
     this->mDataNum = 0;
 }
 

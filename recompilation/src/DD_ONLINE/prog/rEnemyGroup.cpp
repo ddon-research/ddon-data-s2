@@ -25,7 +25,6 @@ const MtDTI& cEnemyGroup::getDTI() const {
 }
 
 cEnemyGroup::~cEnemyGroup() {
-    // Approximate from the ELF
     if (mEmList.mLength != 0) {
         u32 v0_0 = mEmList.mLength;
         unsigned int i0_3 = 0;
@@ -63,7 +62,7 @@ inline cEnemyGroup::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u3
 
 cEnemyGroup::MyDTI cEnemyGroup::DTI("cEnemyGroup", &::MtObject::DTI, 48ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cEnemyGroup::MyDTI::newInstance() const {
+MtObject* cEnemyGroup::MyDTI::newInstance() const {
     return new (16u) cEnemyGroup;
 }
 
@@ -87,7 +86,7 @@ const MtDTI& rEnemyGroup::getDTI() const {
     return rEnemyGroup::DTI;
 }
 
-__attribute__((weak)) bool rEnemyGroup::loadData(MtDataReader& in, cEnemyGroup* pData) {
+bool rEnemyGroup::loadData(MtDataReader& in, cEnemyGroup* pData) {
     if (pData == nullptr) {
         return false;
     }
@@ -126,7 +125,6 @@ template cEnemyGroup* rTbl2<cEnemyGroup>::getData(unsigned int);
 
 template bool rTbl2<cEnemyGroup>::load(MtStream&);
 
-// Approximate from the ELF
 template bool rTbl2<cEnemyGroup>::loadCore(MtDataReader&);
 
 template const cEnemyGroup* rTbl2<cEnemyGroup>::getData(unsigned int) const;
@@ -134,4 +132,6 @@ template const cEnemyGroup* rTbl2<cEnemyGroup>::getData(unsigned int) const;
 template unsigned int rTbl2<cEnemyGroup>::getDataNum() const;
 
 template rTbl2<cEnemyGroup>::~rTbl2();
+
+template void rTbl2<cEnemyGroup>::deleteData();
 

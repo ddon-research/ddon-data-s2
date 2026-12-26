@@ -242,6 +242,10 @@ inline rSoundSequenceSe::SequenceSe::Command::Command() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline u32 rSoundSequenceSe::getDataNum() {
+    return mSeqSe.length();
+}
+
 inline void* rSoundSequenceSe::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rSoundSequenceSe::DTI)->memAlloc(sz, align, ::rSoundSequenceSe::DTI.::MtDTI::getID());
 }

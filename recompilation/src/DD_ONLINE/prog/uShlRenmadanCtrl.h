@@ -280,6 +280,9 @@ inline void* cShlParamRenmadanMain::operator new(size_t sz, void* p_addr) {
 inline cShlParamRenmadanMain::cShlParamRenmadanMain() {
 }
 
+inline cShlParamRenmadanMain::~cShlParamRenmadanMain() {
+}
+
 inline void* uShlRenmadanCtrl::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -292,6 +295,10 @@ inline uShlRenmadanMain::uShlRenmadanMain() {
     this->mpRenmaCtrl = nullptr;
 }
 
+inline uShlRenmadanMain::~uShlRenmadanMain() {
+    return;
+}
+
 inline void uShlRenmadanMain::setRenmaCtrl(uShlRenmadanCtrl* pRenma) {
     this->mpRenmaCtrl = pRenma;
 }
@@ -299,6 +306,10 @@ inline void uShlRenmadanMain::setRenmaCtrl(uShlRenmadanCtrl* pRenma) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline void* uShlRenmadanCtrl::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uShlRenmadanCtrl::DTI)->memAlloc(sz, align, ::uShlRenmadanCtrl::DTI.::MtDTI::getID());
+}
 
 inline void* cShlParamRenmadanCtrl::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cShlParamRenmadanCtrl::DTI)->memAlloc(sz, align, ::cShlParamRenmadanCtrl::DTI.::MtDTI::getID());
@@ -314,6 +325,10 @@ inline void* cShlParamRenmadanCtrl::cRenmaSubCtrlParam::operator new(size_t sz, 
 
 inline void cShlParamRenmadanCtrl::cRenmaSubCtrlParam::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cShlParamRenmadanCtrl::cRenmaSubCtrlParam::DTI)->memFree(p_addr);
+}
+
+inline void* cShlParamRenmadanMain::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cShlParamRenmadanMain::DTI)->memAlloc(sz, align, ::cShlParamRenmadanMain::DTI.::MtDTI::getID());
 }
 
 inline void uShlRenmadanCtrl::operator delete(void* p_addr) {

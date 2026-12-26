@@ -46,7 +46,7 @@ rGrass::rGrass() {
     mSettingList[0].setRatio(1.0f);
 }
 
-__attribute__((noinline)) rGrass::~rGrass() {
+rGrass::~rGrass() {
     clear();
 }
 
@@ -57,7 +57,7 @@ void rGrass::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mMaxLength", &mMaxLength, 1u, 0u);
 }
 
-__attribute__((weak)) bool rGrass::load(MtStream& stream) {
+bool rGrass::load(MtStream& stream) {
     bool ret = false;
     u32 t1 = sResource::getInstance()->getRGrassDataReaderBufferSizeByte();
     u32 t2 = stream.getLength();
@@ -111,7 +111,7 @@ __attribute__((weak)) bool rGrass::load(MtStream& stream) {
     return ret;
 }
 
-__attribute__((weak)) bool rGrass::save(MtStream& out) {
+bool rGrass::save(MtStream& out) {
     out.write(&mHeader, sizeof(HEADER));
     u32 cluster_num = 0;
     for (u32 i = 0; i < mClusters.length(); i++) {
@@ -139,7 +139,7 @@ __attribute__((weak)) bool rGrass::save(MtStream& out) {
     return true;
 }
 
-__attribute__((weak)) void rGrass::clear() {
+void rGrass::clear() {
     mParams.deleteAll(true);
     if (mClusters.isAutoDelete()) {
         mClusters.deleteAll(true);
@@ -165,11 +165,7 @@ MtArray* rGrass::getParams() {
     return &mParams;
 }
 
-inline rGrass::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rGrass::MyDTI rGrass::DTI("rGrass", &::cResource::DTI, 10784ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* rGrass::MyDTI::newInstance() const {
+MtObject* rGrass::MyDTI::newInstance() const {
     return new (16) rGrass;
 }
 
@@ -206,16 +202,21 @@ bool rGrass::cCluster::save(MtStream& out) {
     return true;
 }
 
-__attribute__((weak)) void rGrass::cCluster::draw(cDraw* pdraw, u32 index, const u32 max_index, const u32 verte_offset, const u32 max_vertex) {
-    DDON_STUB("rGrass::cCluster::draw")
-    /* stub */
+void rGrass::cCluster::draw(cDraw* pdraw, u32 index, const u32 max_index, const u32 verte_offset, const u32 max_vertex) {
+    u32 idx = 0;
+    u32 vert = verte_offset + mVertexBase;
+    u32 loop = index / max_index;
+    for (u32 i = 0; i < loop; i++) {
+        pdraw->drawIndexed(max_index, 0, vert);
+        vert += max_vertex;
+        idx += max_index;
+    }
+    if (idx < index) {
+        pdraw->drawIndexed(index - idx, 0, vert);
+    }
 }
 
-inline rGrass::cCluster::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rGrass::cCluster::MyDTI rGrass::cCluster::DTI("rGrass::cCluster", &::MtObject::DTI, 336ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* rGrass::cCluster::MyDTI::newInstance() const {
+MtObject* rGrass::cCluster::MyDTI::newInstance() const {
     return new (16) rGrass::cCluster;
 }
 
@@ -307,7 +308,7 @@ MtUI* rGrass::cSetting::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-__attribute__((weak)) bool rGrass::cSetting::load(MtDataReader& in) {
+bool rGrass::cSetting::load(MtDataReader& in) {
     in.read(&mCurveBeginValue, sizeof(f32));
     in.read(&mCurveEndValue, sizeof(f32));
     in.read(&mRatio, sizeof(f32));
@@ -362,7 +363,7 @@ __attribute__((weak)) bool rGrass::cSetting::load(MtDataReader& in) {
     return true;
 }
 
-__attribute__((weak)) bool rGrass::cSetting::load(MtStream& in) {
+bool rGrass::cSetting::load(MtStream& in) {
     in.read(&mCurveBeginValue, sizeof(f32));
     in.read(&mCurveEndValue, sizeof(f32));
     in.read(&mRatio, sizeof(f32));
@@ -417,7 +418,7 @@ __attribute__((weak)) bool rGrass::cSetting::load(MtStream& in) {
     return true;
 }
 
-__attribute__((weak)) bool rGrass::cSetting::save(MtStream& out) {
+bool rGrass::cSetting::save(MtStream& out) {
     out.write(&mCurveBeginValue, sizeof(f32));
     out.write(&mCurveEndValue, sizeof(f32));
     out.write(&mRatio, sizeof(f32));
@@ -465,9 +466,82 @@ __attribute__((weak)) bool rGrass::cSetting::save(MtStream& out) {
     return true;
 }
 
-__attribute__((weak)) void rGrass::cSetting::update() {
-    DDON_STUB("rGrass::cSetting::update")
-    /* stub */
+void rGrass::cSetting::update() {
+    f32 WIDTH = mScale;
+    f32 HEIGHT = mScale * mAspect * 2.0f / 3.0f;
+    WIDTH = WIDTH < 0.01f ? 0.01f : WIDTH;
+    HEIGHT = HEIGHT < 0.01f ? 0.01f : HEIGHT;
+    mCurveBeginValue = mWeightCurve.getValue(0.0f);
+    mCurveEndValue = mWeightCurve.getValue(1.0f);
+    for (u32 j = 0; j < 2; j++) {
+        MtVector4* pgrass = &mChainGrass[j * 8];
+        MtVector3* pnormal = &mChainGrassNormal[j * 8];
+        MtVector3* ptangnet = &mChainGrassTangent[j * 8];
+        MtVector4 move(0.0f, 0.0f, 0.0f, 0.0f);
+        MtVector4 move2(0.0f, 0.0f, 0.0f, 0.0f);
+        MtVector4 left(-WIDTH, 0.0f, 0.0f, 0.0f);
+        MtVector4 right(WIDTH, 0.0f, 0.0f, 0.0f);
+        f32 dt = mChainGrassParams[j].getTheta();
+        f32 t = 0.5f;
+        MtMatrix rot;
+        rot.setRotateY(dt);
+        MtVector4 vel = MtVector4(mChainGrassParams[j].getVelocity(), 1.0f);
+        MtVector4 vel2 = vel.transformNormal(rot);
+        for (u32 k = 0, i = 0; k < 4; k++) {
+            pgrass[i] = move + right;
+            pnormal[i] = MtVector3::Zero;
+            pgrass[i + 1] = move2 + left;
+            pnormal[i + 1] = MtVector3::Zero;
+            for (u32 loop = 0; loop < 4; loop++) {
+                if (k > 0) {
+                    pgrass[i + 1] = pgrass[i - 1] + (pgrass[i + 1] - pgrass[i - 1]).normalizeFast() * HEIGHT;
+                    pgrass[i] = pgrass[i - 2] + (pgrass[i] - pgrass[i - 2]).normalizeFast() * HEIGHT;
+                }
+                MtVector4 center = (pgrass[i + 1] + pgrass[i]) * 0.5f;
+                pgrass[i + 1] += (pgrass[i + 1] - center).normalize() * (WIDTH - (pgrass[i + 1] - center).length());
+                pgrass[i] += (pgrass[i] - center).normalize() * (WIDTH - (pgrass[i] - center).length());
+            }
+            i += 2;
+            vel2.y -= 9.8f * t;
+            vel.y -= 9.8f * t;
+            move += vel.normalizeFast() * HEIGHT;
+            move2 += vel2.normalizeFast() * HEIGHT;
+            MtMatrix rot;
+            rot.setRotateAxis(MtVector3(vel.normalizeFast()), dt);
+            left = left.transformNormal(rot);
+            right = right.transformNormal(rot);
+            pgrass[i - 2].w = 0.0f;
+            pgrass[i - 1].w = 0.0f;
+            ptangnet[i - 1] = ptangnet[i - 2] = MtVector3((pgrass[i - 1] - pgrass[i - 2]).normalizeFast());
+        }
+        for (u32 i = 0; i < 4; i++) {
+            pgrass[i * 2].w = pgrass[i * 2 + 1].w = mWeightCurve.getValue(i / 3.0f);
+        }
+        static const u32 VERT_INDICES[18] = { 1, 0, 3, 0, 2, 3, 4, 3, 2, 3, 4, 5, 5, 4, 7, 4, 6, 7 };
+        for (u32 i = 0; i < 18; i += 3) {
+            u32 idx0 = VERT_INDICES[i];
+            u32 idx1 = VERT_INDICES[i + 1];
+            u32 idx2 = VERT_INDICES[i + 2];
+            MtVector3 normal = MtVector3(pgrass[idx1] - pgrass[idx0]).outerProduct(MtVector3(pgrass[idx2] - pgrass[idx0])).normalizeFast();
+            pnormal[idx0] += normal;
+            pnormal[idx1] += normal;
+            pnormal[idx2] += normal;
+        }
+        for (u32 i = 0; i < 8; i++) {
+            pnormal[i] = pnormal[i].normalizeFast();
+        }
+    }
+    MtColorF c1f;
+    MtColorF c2f;
+    mColorOffset.x = c1f.r = mColorOne.r * (1.0f / 255.0f);
+    mColorOffset.y = c1f.g = mColorOne.g * (1.0f / 255.0f);
+    mColorOffset.z = c1f.b = mColorOne.b * (1.0f / 255.0f);
+    c2f.r = mColorTwo.r * (1.0f / 255.0f);
+    c2f.g = mColorTwo.g * (1.0f / 255.0f);
+    c2f.b = mColorTwo.b * (1.0f / 255.0f);
+    mColorScale.x = c2f.r - c1f.r;
+    mColorScale.y = c2f.g - c1f.g;
+    mColorScale.z = c2f.b - c1f.b;
 }
 
 static auto ddon_emit_0x01b91a90 __attribute__((used)) = &rGrass::cSetting::getAlbedoTexture;
@@ -535,11 +609,7 @@ static auto ddon_emit_0x01b91af0 __attribute__((used)) = &rGrass::cSetting::setA
 
 static auto ddon_emit_0x01b91ae0 __attribute__((used)) = &rGrass::cSetting::getAspect;
 
-inline rGrass::cSetting::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rGrass::cSetting::MyDTI rGrass::cSetting::DTI("rGrass::cSetting", &::MtObject::DTI, 1312ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* rGrass::cSetting::MyDTI::newInstance() const {
+MtObject* rGrass::cSetting::MyDTI::newInstance() const {
     return new (16) rGrass::cSetting;
 }
 
@@ -557,13 +627,25 @@ MtUI* rGrass::cChainGrass::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
+MtObject* rGrass::cChainGrass::MyDTI::newInstance() const {
+    return new (16) rGrass::cChainGrass;
+}
+
+inline rGrass::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rGrass::MyDTI rGrass::DTI("rGrass", &::cResource::DTI, 10784ul, 0u, 0u);
+
+inline rGrass::cCluster::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rGrass::cCluster::MyDTI rGrass::cCluster::DTI("rGrass::cCluster", &::MtObject::DTI, 336ul, 0u, 0u);
+
 inline rGrass::cChainGrass::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 rGrass::cChainGrass::MyDTI rGrass::cChainGrass::DTI("rGrass::cChainGrass", &::MtObject::DTI, 32ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* rGrass::cChainGrass::MyDTI::newInstance() const {
-    return new (16) rGrass::cChainGrass;
-}
+inline rGrass::cSetting::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rGrass::cSetting::MyDTI rGrass::cSetting::DTI("rGrass::cSetting", &::MtObject::DTI, 1312ul, 0u, 0u);
 
 template void cNodeParam<rGrass::cCluster>::createProperty(MtPropertyList&);
 

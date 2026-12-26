@@ -143,6 +143,35 @@ inline nCaplink::ResourcePresetListGetReqCtx::ResourcePresetListGetReqCtx() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+#include "cCaplinkDataDef.h"
+
+__attribute__((used)) inline void nCaplink::ResourcePresetListGetAns::init() {
+    nCaplink::ContextListener::init();
+    mResourceInfoTbl.setAutoDelete(true);
+    mResourceInfoTbl.deleteAll(true);
+}
+
+inline void nCaplink::ResourcePresetListGetAns::setResourceInfoTbl(MtArray& entry_list) {
+    for (u32 i = 0; i < entry_list.length(); i++) {
+        nCaplink::cResourceInfo* info = new (16u) nCaplink::cResourceInfo(*static_cast<nCaplink::cResourceInfo*>(entry_list[i]));
+        if (info != nullptr) {
+            mResourceInfoTbl.add(info);
+        }
+    }
+}
+
+inline void nCaplink::ResourcePresetListGetAns::setTotal(s32 total) {
+    mTotal = total;
+}
+
+inline nCaplink::ResourcePresetListGetReqCtx::JsonParser::JsonParser() {
+    // unproven
+}
+
+inline void nCaplink::ResourcePresetListGetReqCtx::JsonParser::setParent(nCaplink::ResourcePresetListGetReqCtx* parent) {
+    mpParent = parent;
+    mbArray = false;
+}
 
 inline void nCaplink::ResourcePresetListGetReqCtx::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCaplink::ResourcePresetListGetReqCtx::DTI)->memFree(p_addr);

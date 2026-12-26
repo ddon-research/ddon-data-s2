@@ -59,6 +59,7 @@ public:
 public:
     class cSoundReverbData : public MtObject
     {
+        friend class rSoundReverb;
     public:
         class MyDTI;
     public:
@@ -178,12 +179,25 @@ inline rSoundReverb::cSoundReverbData::cSoundReverbData() : mId(0xFFFFFFFF), mRe
     mReverbData.mRoomLF = sSound::I3DL2_REVERB_DEFAULT_ROOM_LF;
 }
 
+inline u32 rSoundReverb::cSoundReverbData::getReverbId() {
+    return this->mId;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+#include <math.h>
 inline void rSoundReverb::memFree(void* p_addr) {
     MtMemoryAllocator::getAllocator(rSoundReverb::DTI)->memFree(p_addr);
+}
+
+inline f32 rSoundReverb::cSoundReverbData::getOutputLevelRatio() {
+    return mOutputLevel <= -96.0f ? 0.0f : powf(10.0f, mOutputLevel / 20.0f);
+}
+
+inline sSound::ReverbParameter* rSoundReverb::cSoundReverbData::getReverbData() {
+    return &mReverbData;
 }
 
 inline void rSoundReverb::operator delete(void* p_addr) {

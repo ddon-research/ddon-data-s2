@@ -181,6 +181,22 @@ inline sBenchmark::BenchmarkInfo::BenchmarkInfo() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline MT_CTSTR sBenchmark::BenchmarkInfo::getName() const {
+    return mName;
+}
+
+inline void sBenchmark::BenchmarkInfo::setAreaType(const MtDTI& type) {
+    mpArea = &type;
+}
+
+inline void sBenchmark::BenchmarkInfo::setMeasureFrame(u32 frame) {
+    mMeasureFrame = frame;
+}
+
+inline void sBenchmark::BenchmarkInfo::setName(MT_CTSTR name) {
+    mName = name;
+}
+
 inline void sBenchmark::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sBenchmark::DTI)->memFree(p_addr);
 }

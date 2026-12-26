@@ -9,8 +9,8 @@
 #             objects, the library, the link options)
 #   CXXFILT   llvm-cxxfilt or c++filt, to read the names
 #   OBJDUMP   llvm-objdump or objdump, to read the inputs' relocations
-#   SYMBOL_KINDS  the game's `function <name>` and `data <name>` lines
-#             (cmake/symbol-kinds.txt, which `export` writes)
+#   GAME_FUNCTIONS  data/functions.tsv: the game's functions by name
+#   GAME_SYMBOLS    data/symbols.tsv: its other names, `function` or `data`
 #   TRAPS_FILE  the file to write
 #   WORK      a directory for the trial link's files
 #   PROGRAM_NAME  the program, for the messages
@@ -24,8 +24,12 @@
 # itself, since MinGW reaches undefined data through a `.refptr` pointer).
 # A symbol the inputs only take the address of (a vtable slot, a function
 # pointer, an object) takes its kind from the game's symbol table, where the
-# game defines or imports it (STT_FUNC or STT_OBJECT; SYMBOL_KINDS). One in
+# game defines or imports it (the two tables under data/). One in
 # neither is a function that traps, and the build's output names it.
+
+# A script has no policies of its project: without this line CMake 3 reads a
+# quoted word as the variable of that name.
+cmake_minimum_required(VERSION 3.25)
 
 file(STRINGS "${ARGS}" link_args)
 execute_process(
@@ -36,12 +40,13 @@ execute_process(
 set(log "${out}${err}")
 file(WRITE "${WORK}/trial-link.log" "${log}")
 
-# lld: `undefined symbol: NAME`; GNU ld: "undefined reference to `NAME'".
-string(REGEX MATCHALL "undefined symbol: [^ \t\r\n]+" lld_lines "${log}")
+# lld: `undefined symbol: NAME`, with its visibility in between when a header
+# hides it; GNU ld: "undefined reference to `NAME'".
+string(REGEX MATCHALL "undefined (hidden |protected |internal )?symbol: [^ \t\r\n]+" lld_lines "${log}")
 string(REGEX MATCHALL "undefined reference to `[^']+'" bfd_lines "${log}")
 set(symbols)
 foreach(line IN LISTS lld_lines bfd_lines)
-  string(REGEX REPLACE "^undefined (symbol: |reference to `)" "" name "${line}")
+  string(REGEX REPLACE "^undefined ((hidden |protected |internal )?symbol: |reference to `)" "" name "${line}")
   string(REGEX REPLACE "'$" "" name "${name}")
   list(APPEND symbols "${name}")
 endforeach()
@@ -113,9 +118,10 @@ if(count GREATER 0)
   list(REMOVE_DUPLICATES calls)
   list(JOIN calls "\n" called)
   set(called "\n${called}\n")
-  # The game's own kinds (`export` wrote them from its symbol table).
-  file(READ "${SYMBOL_KINDS}" game_kinds)
-  set(game_kinds "\n${game_kinds}")
+  # The game's own kinds. Each table begins with a heading, so every name
+  # follows a line's end.
+  file(READ "${GAME_FUNCTIONS}" game_functions_table)
+  file(READ "${GAME_SYMBOLS}" game_symbols_table)
   set(functions 0)
   set(called_functions 0)
   set(game_functions 0)
@@ -132,8 +138,11 @@ if(count GREATER 0)
     if(call_at GREATER -1)
       math(EXPR called_functions "${called_functions} + 1")
     else()
-      string(FIND "${game_kinds}" "\nfunction ${symbol}\n" game_function_at)
-      string(FIND "${game_kinds}" "\ndata ${symbol}\n" game_data_at)
+      string(FIND "${game_functions_table}" "\n${symbol}\t" game_function_at)
+      if(game_function_at EQUAL -1)
+        string(FIND "${game_symbols_table}" "\n${symbol}\tfunction\t" game_function_at)
+      endif()
+      string(FIND "${game_symbols_table}" "\n${symbol}\tdata\t" game_data_at)
       if(game_data_at GREATER -1)
         # The game's object; a class's vtable (which the demangler names)
         # gets a trap in every slot.

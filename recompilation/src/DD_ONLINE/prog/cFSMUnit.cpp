@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include <ymath.h>
 #include "cFSMUnit.h"
 #include "../../MT/MtAllocator.h"
@@ -36,12 +37,16 @@
 #include "cpIKCtrl.h"
 #include "cpInput.h"
 #include "cpMotionSe.h"
+#include "cpRootComponent.h"
 #include "cpScrCollision.h"
 #include "cpTransparencyCtrl.h"
 #include "cpWaypoint.h"
 #include "nCastUtility.h"
 #include "../../generated/shared/nDDOMath.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nLayout.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rDDOModelMontageEm.h"
 #include "rEffectProvider.h"
 #include "../../XFramework/sArea.h"
@@ -87,9 +92,43 @@ void* cFSMUnit::operator new(size_t sz, u32 align) {
     return cFSMUnit::getAllocator()->memAlloc(sz, align, cFSMUnit::DTI.getID());
 }
 
-__attribute__((weak)) void cFSMUnit::callbackUpdate() {
-    DDON_STUB("cFSMUnit::callbackUpdate")
-    /* stub */
+void cFSMUnit::callbackUpdate() {
+    this->cFSMBase::callbackUpdate();
+    mIsGotoPlayer = false;
+    mIsSetDir = false;
+    mIsPosHokan = true;
+    if (getOwner() != nullptr) {
+        MtObject* v0_3 = static_cast<cpComponent*>(getOwner())->getOwner();
+        const MtDTI& t0 = v0_3->getDTI();
+        MT_CTSTR v0_1 = uHuman::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 != v0_0->mName) {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            } else {
+                if (v0_3 != nullptr) {
+                    if (!static_cast<uDDOModel*>(v0_3)->isDead()) {
+                        if (!static_cast<uHuman*>(v0_3)->isInvolveOCDAction()) {
+                            uHuman* pHuman = static_cast<uHuman*>(v0_3);
+                            if ((pHuman->mObjStatus & 2ul) == 0) {
+                                if (pHuman->mComponentMgr.mpRootComponent != nullptr) {
+                                    cpComponent* t1 = pHuman->mComponentMgr.mpRootComponent->find(cpActionRequest::DTI, true, true);
+                                    if (t1 != nullptr) {
+                                        cpActionRequest* pActReq = static_cast<cpActionRequest*>(t1);
+                                        pActReq->mRequestActionReq = 0;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                return;
+            }
+        }
+    }
 }
 
 u32 cFSMUnit::stateUpdateSetWait(MtObject* pParam, MtObject* pCaller) {
@@ -98,8 +137,7 @@ u32 cFSMUnit::stateUpdateSetWait(MtObject* pParam, MtObject* pCaller) {
     return 0;
 }
 
-__attribute__((weak)) u32 cFSMUnit::stateSetWait(MtObject* pParam, MtObject* pCaller) {
-    // Approximate from the ELF
+u32 cFSMUnit::stateSetWait(MtObject* pParam, MtObject* pCaller) {
     if (getOwner() == nullptr) {
         return 0;
     }
@@ -203,7 +241,6 @@ __attribute__((weak)) u32 cFSMUnit::stateSetGoto(MtObject* pParam, MtObject* pCa
 }
 
 u32 cFSMUnit::stateExitSetGoto(MtObject* pParam, MtObject* pCaller) {
-    // Approximate from the ELF
     if (getOwner() != nullptr) {
         MtObject* v0_3 = static_cast<cpComponent*>(getOwner())->getOwner();
         const MtDTI& t0 = v0_3->getDTI();
@@ -217,6 +254,7 @@ u32 cFSMUnit::stateExitSetGoto(MtObject* pParam, MtObject* pCaller) {
                 }
             } else {
                 if (v0_3 != nullptr) {
+                    uNpc* pNpc = static_cast<uNpc*>(v0_3);
                     if (static_cast<cUnit*>(v0_3)->isEnable()) {
                         if (mIsForceWarp) {
                             static_cast<uHuman*>(v0_3)->startChangeTrp(0.0f, 1.0f, 30.0f);
@@ -230,24 +268,109 @@ u32 cFSMUnit::stateExitSetGoto(MtObject* pParam, MtObject* pCaller) {
     return 0;
 }
 
-__attribute__((weak)) u32 cFSMUnit::stateUpdateSetGotoTarget(MtObject* pParam, MtObject* pCaller) {
-    DDON_STUB("cFSMUnit::stateUpdateSetGotoTarget")
-    return {};
+u32 cFSMUnit::stateUpdateSetGotoTarget(MtObject* pParam, MtObject* pCaller) {
+    uNpc* pNpc = getOwnerUnit<uNpc>();
+    if (pNpc == nullptr || !pNpc->isEnable() || pNpc->isDead()) {
+        return 0;
+    }
+    cParamSetGotoTarget* pParamSetGotoTarget = static_cast<cParamSetGotoTarget*>(pParam);
+    if (pParamSetGotoTarget == nullptr) {
+        return 0;
+    }
+    setStatus(1);
+    if (pParamSetGotoTarget->mIsSetBorder) {
+        setStopBorder(pParamSetGotoTarget->mStopBorder);
+    } else {
+        setStopBorder(100.0f);
+    }
+    cpFsmCtrl* pFsmCtrl = pNpc->getFsmCtrl();
+    if (pFsmCtrl != nullptr) {
+        pFsmCtrl->setEnableNoFall(pParamSetGotoTarget->mEnableNoFall);
+    }
+    mTargetUID = 0;
+    stateSetGotoTarget(pParam, pCaller);
+    return 0;
 }
 
-__attribute__((weak)) u32 cFSMUnit::stateSetGotoTarget(MtObject* pParam, MtObject* pCaller) {
-    DDON_STUB("cFSMUnit::stateSetGotoTarget")
-    return {};
+u32 cFSMUnit::stateSetGotoTarget(MtObject* pParam, MtObject* pCaller) {
+        cParamSetGotoTarget* pParamSetGotoTarget = static_cast<cParamSetGotoTarget*>(pParam);
+        if (pParamSetGotoTarget == nullptr) {
+            return 0;
+        }
+        switch (pParamSetGotoTarget->mTargetType) {
+        case TARGET_TYPE_PLAYER: {
+            mIsGotoPlayer = true;
+            uHuman* pPlayer = sPlayerManager::getInstance()->getPlayerParty(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getLeaderMemberIndex());
+            if (pPlayer != nullptr) {
+                mTargetPos = pPlayer->getWorldPos();
+            } else {
+                setWaitInput();
+                return 0;
+            }
+            break;
+        }
+        case TARGET_TYPE_NPC: {
+            uNpc* pNpc = sNpcManager::getInstance()->getNpcUnit(pParamSetGotoTarget->mTargetId);
+            if (pNpc != nullptr) {
+                mTargetPos = pNpc->getWorldPos();
+            } else {
+                setWaitInput();
+                return 0;
+            }
+            break;
+        }
+        }
+        uNpc* pNpc = getOwnerUnit<uNpc>();
+        if (pNpc == nullptr || !pNpc->isEnable() || pNpc->isDead()) {
+            return 0;
+        }
+        if (mTargetUID != 0u) {
+            if (!sOmManager::getInstance()->isOpenEndDoorHalf(mTargetUID)) {
+                return 0;
+            }
+            mTargetUID = 0u;
+        }
+        if (pParamSetGotoTarget->mIsUseWarp && pParamSetGotoTarget->mTargetType == TARGET_TYPE_PLAYER) {
+            followNpcWarp(pParamSetGotoTarget->mWarpDist, pNpc);
+        }
+        MtVector3 setPos(mTargetPos);
+        f32 setDir = mDir.y;
+        if (pParamSetGotoTarget->mIsPathFinding) {
+            pNpc->trace(mTargetPos, setPos, setDir);
+        }
+        if (isStop(mTargetPos) || !setMoveInput(setPos, pParamSetGotoTarget->mRunType)) {
+            setWaitInput();
+        }
+        openDoor();
+        return 0;
 }
 
-__attribute__((weak)) u32 cFSMUnit::stateUpdateSetMotion(MtObject* pParam, MtObject* pCaller) {
-    DDON_STUB("cFSMUnit::stateUpdateSetMotion")
-    return {};
+u32 cFSMUnit::stateUpdateSetMotion(MtObject* pParam, MtObject* pCaller) {
+    uDDOModel* pModel = getOwnerUnit<uDDOModel>();
+    if (pModel == nullptr) {
+        return 0;
+    }
+    if (pModel->isHuman()) {
+        implStateUpdateSetMotionHuman(static_cast<uHuman*>(pModel->cast(uHuman::DTI)), static_cast<cFSMUnit::cParamSetMotion*>(pParam->cast(cFSMUnit::cParamSetMotion::DTI)));
+    } else if (pModel->isEnemy()) {
+        implStateUpdateSetMotionEnemy(static_cast<uEnemy*>(pModel->cast(uEnemy::DTI)), static_cast<cFSMUnit::cParamSetMotion*>(pParam->cast(cFSMUnit::cParamSetMotion::DTI)));
+    }
+    return 0;
 }
 
-__attribute__((weak)) u32 cFSMUnit::stateSetMotion(MtObject* pParam, MtObject* pCaller) {
-    DDON_STUB("cFSMUnit::stateSetMotion")
-    return {};
+u32 cFSMUnit::stateSetMotion(MtObject* pParam, MtObject* pCaller) {
+    if (pParam != nullptr) {
+        cParamSetMotion* pParamSetMot = static_cast<cParamSetMotion*>(pParam);
+        mIsSetDir = pParamSetMot->mIsSetDir;
+        mDir = pParamSetMot->mDir;
+        if (mIsSetDir) {
+            uDDOModel* pModel = getOwnerUnit<uDDOModel>();
+            if (pModel != nullptr) {
+                pModel->setFinalDir(pParamSetMot->mDir, pParamSetMot->mSpeed);
+            }
+        }
+    }
+    return 0;
 }
 
 __attribute__((weak)) u32 cFSMUnit::stateUpdateSetMotionGoto(MtObject* pParam, MtObject* pCaller) {
@@ -260,9 +383,17 @@ __attribute__((weak)) u32 cFSMUnit::stateSetMotionGoto(MtObject* pParam, MtObjec
     return {};
 }
 
-__attribute__((weak)) u32 cFSMUnit::stateUpdateSetAction(MtObject* pParam, MtObject* pCaller) {
-    DDON_STUB("cFSMUnit::stateUpdateSetAction")
-    return {};
+u32 cFSMUnit::stateUpdateSetAction(MtObject* pParam, MtObject* pCaller) {
+    uDDOModel* pModel = getOwnerUnit<uDDOModel>();
+    if (pModel == nullptr) {
+        return 0;
+    }
+    if (pModel->isHuman()) {
+        implStateUpdateSetActionHuman(static_cast<uHuman*>(pModel->cast(uHuman::DTI)), static_cast<cParamSetAction*>(pParam->cast(cParamSetAction::DTI)));
+    } else if (pModel->isEnemy()) {
+        implStateUpdateSetActionEnemy(static_cast<uEnemy*>(pModel->cast(uEnemy::DTI)), static_cast<cParamSetAction*>(pParam->cast(cParamSetAction::DTI)));
+    }
+    return 0;
 }
 
 __attribute__((weak)) u32 cFSMUnit::stateUpdateSetEffect(MtObject* pParam, MtObject* pCaller) {
@@ -275,13 +406,20 @@ __attribute__((weak)) u32 cFSMUnit::stateUpdateSetNeck(MtObject* pParam, MtObjec
     return {};
 }
 
-__attribute__((weak)) u32 cFSMUnit::stateSetNeck(MtObject* pParam, MtObject* pCaller) {
-    DDON_STUB("cFSMUnit::stateSetNeck")
-    return {};
+u32 cFSMUnit::stateSetNeck(MtObject* pParam, MtObject* pCaller) {
+    uDDOModel* pModel = getOwnerUnit<uDDOModel>();
+    if (pModel == nullptr) {
+        return 0;
+    }
+    if (pModel->isNpc()) {
+        implStateSetNeckNpc(static_cast<uNpc*>(pModel->cast(uHuman::DTI)), static_cast<cFSMUnit::cParamSetNeck*>(pParam->cast(cFSMUnit::cParamSetNeck::DTI)));
+    } else if (pModel->isEnemy()) {
+        implStateSetNeckEnemy(static_cast<uEnemy*>(pModel->cast(uEnemy::DTI)), static_cast<cFSMUnit::cParamSetNeck*>(pParam->cast(cFSMUnit::cParamSetNeck::DTI)));
+    }
+    return 0;
 }
 
 u32 cFSMUnit::stateExitSetNeck(MtObject* pParam, MtObject* pCaller) {
-    // Approximate from the ELF
     const MtDTI& t0 = pParam->getDTI();
     MT_CTSTR v0_1 = cFSMUnit::cParamSetNeck::DTI.mName;
     if (v0_1 != t0.mName) {
@@ -351,9 +489,25 @@ u32 cFSMUnit::stateExitSetNeck(MtObject* pParam, MtObject* pCaller) {
     return 0;
 }
 
-__attribute__((weak)) u32 cFSMUnit::stateUpdateSetEyeBall(MtObject* pParam, MtObject* pCaller) {
-    DDON_STUB("cFSMUnit::stateUpdateSetEyeBall")
-    return {};
+u32 cFSMUnit::stateUpdateSetEyeBall(MtObject* pParam, MtObject* pCaller) {
+    uDDOModel* pModel = getOwnerUnit<uDDOModel>();
+    if (pModel == nullptr) {
+        return 0;
+    }
+    cParamSetEyeBall* pParamSetEyeBall = static_cast<cParamSetEyeBall*>(pParam->cast(cParamSetEyeBall::DTI));
+    if (pParamSetEyeBall == nullptr || !pModel->isHuman()) {
+        return 0;
+    }
+    cpFsmCtrl* pFsmCtrlCp = getComponent<cpFsmCtrl>(pModel);
+    if (pFsmCtrlCp != nullptr) {
+        pFsmCtrlCp->createConstraint(94, 87, 1150);
+        pFsmCtrlCp->notifySetEyeBall();
+        mStartEyeBallFrame = sMain::getInstance()->getFrameTimer();
+        mRnoEye = 0;
+    } else {
+        mRnoEye = 2;
+    }
+    return 0;
 }
 
 __attribute__((weak)) u32 cFSMUnit::stateSetEyeBall(MtObject* pParam, MtObject* pCaller) {
@@ -372,18 +526,95 @@ __attribute__((weak)) u32 cFSMUnit::stateSetEmDie(MtObject* pParam, MtObject* pC
     return {};
 }
 
-__attribute__((weak)) u32 cFSMUnit::stateUpdateSetWaypoint(MtObject* pParam, MtObject* pCaller) {
-    DDON_STUB("cFSMUnit::stateUpdateSetWaypoint")
-    return {};
+u32 cFSMUnit::stateUpdateSetWaypoint(MtObject* pParam, MtObject* pCaller) {
+    uNpc* pNpc = getOwnerUnit<uNpc>();
+    if (pNpc == nullptr || !pNpc->isEnable() || pNpc->isDead()) {
+        return 0;
+    }
+    mWaitTimer = 0.0f;
+    mIsForceWarp = false;
+    mOldPosPast = pNpc->getPos();
+    stateSetWaypoint(pParam, pCaller);
+    return 0;
 }
 
-__attribute__((weak)) u32 cFSMUnit::stateSetWaypoint(MtObject* pParam, MtObject* pCaller) {
-    DDON_STUB("cFSMUnit::stateSetWaypoint")
-    return {};
+u32 cFSMUnit::stateSetWaypoint(MtObject* pParam, MtObject* pCaller) {
+        uNpc* pNpc = getOwnerUnit<uNpc>();
+        if (pNpc == nullptr) {
+            return 0;
+        }
+        if (sQuestManagerExt::getInstance()->isCycleContentsPlayNowResult()) {
+            if (cpScrCollision* pScrCollision = pNpc->getScrCollisionPtr()) {
+                pScrCollision->setEnableFall(true);
+                setWaitInput();
+                return 0;
+            }
+        }
+        cParamSetWaypoint* pParamSetWaypoint = static_cast<cParamSetWaypoint*>(pParam->cast(cParamSetWaypoint::DTI));
+        if (pParamSetWaypoint == nullptr) {
+            return 0;
+        }
+        pNpc->changeThinkToDefault();
+        cpWaypoint* pWaypointCp = getComponent<cpWaypoint>(pNpc);
+        if (pWaypointCp == nullptr) {
+            return 0;
+        }
+        if (!pNpc->isMaster()) {
+            pWaypointCp->setGoalPointNo(-1, -1, -1);
+        }
+        switch (pParamSetWaypoint->mType) {
+        case cParamSetWaypoint::TYPE_DIRECT:
+            pWaypointCp->setGoalPointNo(pParamSetWaypoint->mGotoPointNo, -1, -1);
+            break;
+        case cParamSetWaypoint::TYPE_QUEST: {
+            s32 waypoint0;
+            s32 waypoint1;
+            s32 waypoint2;
+            sQuestManagerExt::getInstance()->getWaypointGoto(pNpc->getNpcId(), waypoint0, waypoint1, waypoint2);
+            pWaypointCp->setGoalPointNo(waypoint0, waypoint1, waypoint2);
+            break;
+        }
+        }
+        bool checkWarp = false;
+        if (!pWaypointCp->mIsGoal) {
+            switch (pNpc->getActMgrPtr()->getActionNo()) {
+            case 3:
+            case 4:
+                checkWarp = true;
+                break;
+            }
+        }
+        if (checkWarp) {
+            mWaitTimer += sMain::getInstance()->getDeltaTime();
+            if (mWaitTimer > sMain::getInstance()->getFps() * 5.0f) {
+                mIsForceWarp = false;
+                if ((pNpc->mPos - mOldPosPast).length() < 20.0f) {
+                    mIsForceWarp = true;
+                    pNpc->startChangeTrp(0.0f, 30.0f);
+                }
+                mOldPosPast = pNpc->mPos;
+                mWaitTimer = 0.0f;
+            }
+        } else {
+            mOldPosPast = pNpc->mPos;
+            mWaitTimer = 0.0f;
+        }
+        bool forceWarp = false;
+        if (mIsForceWarp) {
+            if (!pNpc->isActiveTrp()) {
+                mIsForceWarp = false;
+                forceWarp = true;
+            }
+        }
+        if (forceWarp) {
+            pNpc->resetPos(pWaypointCp->getTargetPos());
+            pNpc->startChangeTrp(0.0f, 1.0f, 30.0f);
+            mNoMoveTimer = sMain::getInstance()->getFps() * 5.0f;
+        }
+        return 0;
 }
 
 u32 cFSMUnit::stateExitSetWaypoint(MtObject* pParam, MtObject* pCaller) {
-    // Approximate from the ELF
     if (getOwner() != nullptr) {
         MtObject* v0_3 = static_cast<cpComponent*>(getOwner())->getOwner();
         const MtDTI& t0 = v0_3->getDTI();
@@ -397,6 +628,7 @@ u32 cFSMUnit::stateExitSetWaypoint(MtObject* pParam, MtObject* pCaller) {
                 }
             } else {
                 if (v0_3 != nullptr) {
+                    uNpc* pNpc = static_cast<uNpc*>(v0_3);
                     if (static_cast<cUnit*>(v0_3)->isEnable()) {
                         if (mIsForceWarp) {
                             static_cast<uHuman*>(v0_3)->startChangeTrp(0.0f, 1.0f, 30.0f);
@@ -410,9 +642,36 @@ u32 cFSMUnit::stateExitSetWaypoint(MtObject* pParam, MtObject* pCaller) {
     return 0;
 }
 
-__attribute__((weak)) u32 cFSMUnit::stateUpdateChangeThink(MtObject* pParam, MtObject* pCaller) {
-    DDON_STUB("cFSMUnit::stateUpdateChangeThink")
-    return {};
+u32 cFSMUnit::stateUpdateChangeThink(MtObject* pParam, MtObject* pCaller) {
+    uNpc* pNpc = getOwnerUnit<uNpc>();
+    if (pNpc == nullptr || pNpc->isDead()) {
+        return 0;
+    }
+    cFSMUnit::cParamSetChangeThink* pParamSetChangeThink = static_cast<cFSMUnit::cParamSetChangeThink*>(pParam->cast(cFSMUnit::cParamSetChangeThink::DTI));
+    if (pParamSetChangeThink != nullptr) {
+        if (!pNpc->isInvolveOCDAction()) {
+            uModel::Motion* pMot = pNpc->getMotion(MOT_BASE);
+            u32 seq = pMot->mSequence[1];
+            if (seq & 1) {
+                if (pNpc->getActMgrPtr() != nullptr) {
+                    pNpc->getActMgrPtr()->endActionNoSend();
+                }
+            }
+        }
+        switch (pParamSetChangeThink->mThink) {
+        case cFSMUnit::cParamSetChangeThink::THINK_NONE:
+            pNpc->changeThinkToDefault();
+            break;
+        case cFSMUnit::cParamSetChangeThink::THINK_PLAYER:
+            pNpc->changeThinkToPlayer();
+            break;
+        case cFSMUnit::cParamSetChangeThink::THINK_ENEMY:
+            pNpc->changeThinkToEnemy();
+            break;
+        }
+        pNpc->setInvincible(pParamSetChangeThink->mIsInvincible);
+    }
+    return 0;
 }
 
 __attribute__((weak)) u32 cFSMUnit::stateUpdateSetAdjScr(MtObject* pParam, MtObject* pCaller) {
@@ -420,18 +679,33 @@ __attribute__((weak)) u32 cFSMUnit::stateUpdateSetAdjScr(MtObject* pParam, MtObj
     return {};
 }
 
-__attribute__((weak)) u32 cFSMUnit::stateUpdateSetAttendNpc(MtObject* pParam, MtObject* pCaller) {
-    DDON_STUB("cFSMUnit::stateUpdateSetAttendNpc")
-    return {};
+u32 cFSMUnit::stateUpdateSetAttendNpc(MtObject* pParam, MtObject* pCaller) {
+    cParamSetAttendNpc* pParamAttend = static_cast<cParamSetAttendNpc*>(pParam->cast(cParamSetAttendNpc::DTI));
+    uDDOModel* pModel = getOwnerUnit<uDDOModel>();
+    if (pModel == nullptr) {
+        return 0;
+    }
+    if (pModel->isNpc()) {
+        uControlNpc* pCtrl = static_cast<uControlNpc*>(pModel->getCtrl());
+        pCtrl->setAttend(pParamAttend->mIsAttend);
+    }
+    return 0;
 }
 
-__attribute__((weak)) u32 cFSMUnit::stateUpdateSetDisableTouchAction(MtObject* pParam, MtObject* pCaller) {
-    DDON_STUB("cFSMUnit::stateUpdateSetDisableTouchAction")
-    return {};
+u32 cFSMUnit::stateUpdateSetDisableTouchAction(MtObject* pParam, MtObject* pCaller) {
+    cParamSetDisableTouchAction* pParamDisableTouch = static_cast<cParamSetDisableTouchAction*>(pParam->cast(cParamSetDisableTouchAction::DTI));
+    uDDOModel* pModel = getOwnerUnit<uDDOModel>();
+    if (pModel == nullptr) {
+        return 0;
+    }
+    if (pModel->isNpc()) {
+        uControlNpc* pCtrl = static_cast<uControlNpc*>(pModel->getCtrl());
+        pCtrl->setDisableTouchAction(pParamDisableTouch->mIsDisableTouch);
+    }
+    return 0;
 }
 
 u32 cFSMUnit::stateUpdateSetOpenDoor(MtObject* pParam, MtObject* pCaller) {
-    // Approximate from the ELF
     const MtDTI& t0 = pParam->getDTI();
     MT_CTSTR v0_1 = cFSMOrderParamSetOpenDoor::DTI.mName;
     if (v0_1 != t0.mName) {
@@ -464,7 +738,6 @@ u32 cFSMUnit::stateUpdateSetOpenDoor(MtObject* pParam, MtObject* pCaller) {
 }
 
 u32 cFSMUnit::stateUpdateSetDispWeapon(MtObject* pParam, MtObject* pCaller) {
-    // Approximate from the ELF
     if (pParam != nullptr) {
         if (getOwner() != nullptr) {
             MtObject* v0_3 = static_cast<cpComponent*>(getOwner())->getOwner();
@@ -481,6 +754,7 @@ u32 cFSMUnit::stateUpdateSetDispWeapon(MtObject* pParam, MtObject* pCaller) {
                     }
                 } else {
                     if (v0_3 != nullptr) {
+                        uNpc* pNpc = static_cast<uNpc*>(v0_3);
                         uControl* pCtrl = static_cast<uDDOModel*>(v0_3)->getCtrl();
                         if (pCtrl != nullptr) {
                             const MtDTI& t2 = pCtrl->getDTI();
@@ -513,7 +787,6 @@ u32 cFSMUnit::stateUpdateSetDispWeapon(MtObject* pParam, MtObject* pCaller) {
 }
 
 u32 cFSMUnit::stateUpdateSetShadowCast(MtObject* pParam, MtObject* pCaller) {
-    // Approximate from the ELF
     if (pParam != nullptr) {
         if (getOwner() != nullptr) {
             MtObject* v0_9 = static_cast<cpComponent*>(getOwner())->getOwner();
@@ -528,11 +801,12 @@ u32 cFSMUnit::stateUpdateSetShadowCast(MtObject* pParam, MtObject* pCaller) {
                     }
                 } else {
                     if (v0_9 != nullptr) {
+                        uDDOModel* pModel = static_cast<uDDOModel*>(v0_9);
                         cParamSetShadowCast* pParamSetShadowCast = static_cast<cParamSetShadowCast*>(pParam);
                         if (pParamSetShadowCast->mIsShadowCast) {
-                            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_9) + 20) = (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_9) + 20)) | 520u;
+                            pModel->mDrawMode = pModel->mDrawMode | 520u;
                         } else {
-                            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_9) + 20) = (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_9) + 20)) & 0xFFFFFDF7u;
+                            pModel->mDrawMode = pModel->mDrawMode & 0xFFFFFDF7u;
                         }
                     }
                     return 0;
@@ -543,9 +817,18 @@ u32 cFSMUnit::stateUpdateSetShadowCast(MtObject* pParam, MtObject* pCaller) {
     return 0;
 }
 
-__attribute__((weak)) u32 cFSMUnit::stateUpdateSetHaveThing(MtObject* pParam, MtObject* pCaller) {
-    DDON_STUB("cFSMUnit::stateUpdateSetHaveThing")
-    return {};
+u32 cFSMUnit::stateUpdateSetHaveThing(MtObject* pParam, MtObject* pCaller) {
+    cParamSetHaveThing* pParamSetHaveThing = static_cast<cParamSetHaveThing*>(pParam);
+    if (pParamSetHaveThing != nullptr) {
+        uDDOModel* pModel = getOwnerUnit<uDDOModel>();
+        if (pModel != nullptr) {
+            cpFsmItem* pItem = static_cast<cpFsmItem*>(pModel->getRootComponent()->find(cpFsmItem::DTI, true, true));
+            if (pItem != nullptr) {
+                pItem->setFsmItem(static_cast<u16>(pParamSetHaveThing->mHaveThing));
+            }
+        }
+    }
+    return 0;
 }
 
 u32 cFSMUnit::stateUpdateSetCallSeUnit(MtObject* pParam, MtObject* pCaller) {
@@ -557,7 +840,6 @@ u32 cFSMUnit::stateUpdateSetCallSeUnit(MtObject* pParam, MtObject* pCaller) {
 }
 
 u32 cFSMUnit::stateSetCallSeUnit(MtObject* pParam, MtObject* pCaller) {
-    // Approximate from the ELF
     if (pParam != nullptr) {
         if (mRnoSE == 0) {
             cParamSetCallSe* pParamSetCallSe = static_cast<cParamSetCallSe*>(pParam);
@@ -589,33 +871,71 @@ u32 cFSMUnit::stateSetCallSeUnit(MtObject* pParam, MtObject* pCaller) {
     return 0;
 }
 
-__attribute__((weak)) u32 cFSMUnit::stateUpdateSetHakuryuStoneLevel(MtObject* pParam, MtObject* pCaller) {
-    DDON_STUB("cFSMUnit::stateUpdateSetHakuryuStoneLevel")
-    return {};
+u32 cFSMUnit::stateUpdateSetHakuryuStoneLevel(MtObject* pParam, MtObject* pCaller) {
+    cParamSetHakuryuStoneLevel* pParamStoneLevel = static_cast<cParamSetHakuryuStoneLevel*>(pParam);
+    if (pParamStoneLevel != nullptr) {
+        uDDOModel* pModel = getOwnerUnit<uDDOModel>();
+        if (pModel != nullptr) {
+            cpComponent* pComp = pModel->getRootComponent();
+            cpDDMrlMgr* pMrl = static_cast<cpDDMrlMgr*>(pComp->find(cpDDMrlMgr::DTI, true, true));
+            if (pMrl != nullptr) {
+                pMrl->requestHakuryuStonePhase(pParamStoneLevel->mStoneLevel);
+            }
+        }
+    }
+    return 0;
 }
 
-__attribute__((weak)) u32 cFSMUnit::stateUpdateSetParts(MtObject* pParam, MtObject* pCaller) {
-    DDON_STUB("cFSMUnit::stateUpdateSetParts")
-    return {};
+u32 cFSMUnit::stateUpdateSetParts(MtObject* pParam, MtObject* pCaller) {
+    if (pParam != nullptr) {
+        uDDOModel* pModel = getOwnerUnit<uDDOModel>();
+        if (pModel != nullptr) {
+            cParamSetParts* pParamSetParts = static_cast<cParamSetParts*>(pParam);
+            const u32 no = pParamSetParts->mParts;
+            const u32 disp = pParamSetParts->mType == cParamSetParts::PARTS_ON;
+            pModel->mPartsDisp[no >> 5] = (pModel->mPartsDisp[no >> 5] & ~(1u << (no & 31))) | (disp << (no & 31));
+        }
+    }
+    return 0;
 }
 
 u32 cFSMUnit::stateUpdateSetVibUnit(MtObject* pParam, MtObject* pCaller) {
     if (pParam != nullptr) {
         cParamSetVibUnit* pParamSetVibUnit = static_cast<cParamSetVibUnit*>(pParam);
         sEventManager::getInstance()->reqEventVib(pParamSetVibUnit->mVib);
-        return 0;
-    } else {
-        return 0;
     }
+    return 0;
 }
 
-__attribute__((weak)) u32 cFSMUnit::stateUpdateSetEmMontage(MtObject* pParam, MtObject* pCaller) {
-    DDON_STUB("cFSMUnit::stateUpdateSetEmMontage")
-    return {};
+u32 cFSMUnit::stateUpdateSetEmMontage(MtObject* pParam, MtObject* pCaller) {
+    cParamSetEmMontage* pParamSetEmMontage = static_cast<cParamSetEmMontage*>(pParam);
+    if (pParamSetEmMontage == nullptr) {
+        return 0;
+    }
+    uDDOModel* pModel = getOwnerUnit<uDDOModel>();
+    if (pModel != nullptr && pModel->isEnemy()) {
+        rDDOModelMontageEm::PARTS_DISP flag = rDDOModelMontageEm::PARTS_SET;
+        switch (pParamSetEmMontage->mType) {
+        case cParamSetEmMontage::MONTAGE_OFF:
+            flag = rDDOModelMontageEm::PARTS_OFF;
+            break;
+        case cParamSetEmMontage::MONTAGE_ON:
+            flag = rDDOModelMontageEm::PARTS_ON;
+            break;
+        case cParamSetEmMontage::MONTAGE_SET:
+            flag = rDDOModelMontageEm::PARTS_SET;
+            break;
+        }
+        cpEmMontageCtrl* pMonCtrl = static_cast<uEnemy*>(pModel)->mpMontageCtrl;
+        if (pMonCtrl != nullptr && pMonCtrl->getEmMontage() != nullptr) {
+            pMonCtrl->setDisableMotSeq(pParamSetEmMontage->mDisableMotSeq);
+            pMonCtrl->getEmMontage()->applyMontage(pModel, pParamSetEmMontage->mMontage, flag, false);
+        }
+    }
+    return 0;
 }
 
 u32 cFSMUnit::stateUpdateSetHeadCtrl(MtObject* pParam, MtObject* pCaller) {
-    // Approximate from the ELF
     if (pParam != nullptr) {
         if (getOwner() != nullptr) {
             MtObject* v0_9 = static_cast<cpComponent*>(getOwner())->getOwner();
@@ -644,7 +964,6 @@ u32 cFSMUnit::stateUpdateSetHeadCtrl(MtObject* pParam, MtObject* pCaller) {
 }
 
 u32 cFSMUnit::stateUpdateSetEyeClose(MtObject* pParam, MtObject* pCaller) {
-    // Approximate from the ELF
     if (pParam != nullptr) {
         if (getOwner() != nullptr) {
             MtObject* v0_9 = static_cast<cpComponent*>(getOwner())->getOwner();
@@ -674,7 +993,6 @@ u32 cFSMUnit::stateUpdateSetEyeClose(MtObject* pParam, MtObject* pCaller) {
 }
 
 u32 cFSMUnit::stateUpdateSetDispMiniMap(MtObject* pParam, MtObject* pCaller) {
-    // Approximate from the ELF
     if (pParam != nullptr) {
         if (getOwner() != nullptr) {
             MtObject* v0_9 = static_cast<cpComponent*>(getOwner())->getOwner();
@@ -704,7 +1022,6 @@ u32 cFSMUnit::stateUpdateSetDispMiniMap(MtObject* pParam, MtObject* pCaller) {
 }
 
 u32 cFSMUnit::stateUpdateSetIK(MtObject* pParam, MtObject* pCaller) {
-    // Approximate from the ELF
     if (pParam != nullptr) {
         if (getOwner() != nullptr) {
             MtObject* v0_9 = static_cast<cpComponent*>(getOwner())->getOwner();
@@ -733,19 +1050,109 @@ u32 cFSMUnit::stateUpdateSetIK(MtObject* pParam, MtObject* pCaller) {
     return 0;
 }
 
-__attribute__((weak)) u32 cFSMUnit::stateUpdateSetGotoInitPos(MtObject* pParam, MtObject* pCaller) {
-    DDON_STUB("cFSMUnit::stateUpdateSetGotoInitPos")
-    return {};
+u32 cFSMUnit::stateUpdateSetGotoInitPos(MtObject* pParam, MtObject* pCaller) {
+    uNpc* pNpc = getOwnerUnit<uNpc>();
+    if (pNpc == nullptr || !pNpc->isEnable() || pNpc->isDead()) {
+        return 0;
+    }
+    cParamSetGoto* pParamSetGoto = static_cast<cParamSetGoto*>(pParam);
+    if (pParamSetGoto == nullptr) {
+        return 0;
+    }
+    setStatus(1);
+    setStopBorder(pParamSetGoto->mStopBorder);
+    mWaitTimer = 0.0f;
+    mIsForceWarp = false;
+    mOldPosPast = pNpc->getPos();
+    stateSetGotoInitPos(pParam, pCaller);
+    return 0;
 }
 
-__attribute__((weak)) u32 cFSMUnit::stateSetGotoInitPos(MtObject* pParam, MtObject* pCaller) {
-    DDON_STUB("cFSMUnit::stateSetGotoInitPos")
-    return {};
+u32 cFSMUnit::stateSetGotoInitPos(MtObject* pParam, MtObject* pCaller) {
+        uNpc* pNpc = getOwnerUnit<uNpc>();
+        if (pNpc == nullptr || !pNpc->isEnable() || pNpc->isDead()) {
+            return 0;
+        }
+        uControlNpc* pCtrlNpc = pNpc->getCtrlNpc();
+        if (pCtrlNpc == nullptr) {
+            return 0;
+        }
+        cParamSetGoto* pParamSetGoto = static_cast<cParamSetGoto*>(pParam);
+        if (pParamSetGoto == nullptr) {
+            return 0;
+        }
+        mIsSetDir = pParamSetGoto->mIsSetDir;
+        mDir = pParamSetGoto->mDir;
+        mTargetPos = pCtrlNpc->getSetPos();
+        MtVector3 setPos(mTargetPos);
+        f32 setDir = mDir.y;
+        if (pParamSetGoto->mIsPathFinding) {
+            pNpc->trace(mTargetPos, setPos, setDir);
+        }
+        mWaitTimer += sMain::getInstance()->getDeltaTime();
+        if (mWaitTimer > sMain::getInstance()->getFps() * 2.0f) {
+            mIsForceWarp = false;
+            if ((pNpc->mPos - mOldPosPast).length() < 20.0f) {
+                mIsForceWarp = true;
+                pNpc->startChangeTrp(0.0f, 30.0f);
+            }
+            mOldPosPast = pNpc->mPos;
+            mWaitTimer = 0.0f;
+        }
+        bool forceWarp = false;
+        if (mIsForceWarp && !pNpc->isActiveTrp()) {
+            forceWarp = true;
+            mIsForceWarp = false;
+        }
+        if (isStop(mTargetPos) || forceWarp || !setMoveInput(setPos, pParamSetGoto->mRunType)) {
+            setWaitInput();
+            MtVector3 newPos;
+            if (forceWarp) {
+                newPos = setPos;
+            } else {
+                newPos = mTargetPos;
+            }
+            MtVector3 checkVec(newPos);
+            checkVec.y += 50.0f;
+            const MtRayY ray(checkVec, -1.0f);
+            sCollision::TriangleInfo info;
+            sCollision::Param param(0x7FFFFFFFu, 0x3FFFFFFFu, nullptr, 0u, 10u, nullptr, true, 1u, 0u, true);
+            param.setCollisionTarget(1u, 0x20070101u, 1u, true);
+            if (sCollision::getInstance()->findIntersection(ray, info, param)) {
+                newPos.y = info.hit_pos.y;
+            }
+            if (!forceWarp) {
+                mTargetPos = newPos;
+            }
+            pNpc->resetPos(newPos);
+            if (pParamSetGoto->mIsSetDir) {
+                pNpc->setFinalDir(pParamSetGoto->mDir, pParamSetGoto->mSpeed);
+            }
+            if (forceWarp) {
+                pNpc->startChangeTrp(0.0f, 1.0f, 30.0f);
+                mNoMoveTimer = sMain::getInstance()->getFps() * 5.0f;
+            }
+        }
+        return 0;
 }
 
-__attribute__((weak)) u32 cFSMUnit::stateUpdateSetEnemyHP(MtObject* pParam, MtObject* pCaller) {
-    DDON_STUB("cFSMUnit::stateUpdateSetEnemyHP")
-    return {};
+u32 cFSMUnit::stateUpdateSetEnemyHP(MtObject* pParam, MtObject* pCaller) {
+    uDDOModel* pModel = getOwnerUnit<uDDOModel>();
+    if (pModel == nullptr || pParam == nullptr) {
+        return 0;
+    }
+    cParamSetEnemyHP* pParamSetEnemyHP = static_cast<cParamSetEnemyHP*>(pParam);
+    cContextInstance* pInst = pModel->getContextInst();
+    if (pInst != nullptr) {
+        f32 hp = cContextInterface::getHpMax(pInst, nullptr, 0);
+        if (pParamSetEnemyHP->mHPParcentage == 0.0f) {
+            hp *= 0.01f;
+        } else {
+            hp *= pParamSetEnemyHP->mHPParcentage;
+        }
+        cContextInterface::setHp(pInst, nullptr, static_cast<HP_DATATYPE>(hp), 0);
+    }
+    return 0;
 }
 
 __attribute__((weak)) bool cFSMUnit::isStop() {
@@ -753,28 +1160,82 @@ __attribute__((weak)) bool cFSMUnit::isStop() {
     return {};
 }
 
-__attribute__((weak)) bool cFSMUnit::isStop(const MtVector3& targetPos) {
-    DDON_STUB("cFSMUnit::isStop")
-    return {};
+bool cFSMUnit::isStop(const MtVector3& targetPos) {
+    uDDOModel* pModel = getOwnerUnit<uDDOModel>();
+    if (pModel == nullptr || !pModel->isEnable()) {
+        return true;
+    }
+    MtVector3 targetDistance = targetPos - pModel->getWorldPos();
+    targetDistance.y = 0.0f;
+    f32 lengthSq = targetDistance.lengthSq();
+    if (lengthSq < nDDOMath::Sq(getStopBorder())) {
+        mNoMoveTimer = sMain::getInstance()->getFps() * 5.0f;
+        return true;
+    }
+    const u32 NO_MOVE_DIST = 50;
+    MtVector3 diff = pModel->getWorldPos() - mNoMovePos;
+    if (diff.lengthSq() > static_cast<f32>(NO_MOVE_DIST * NO_MOVE_DIST)) {
+        mNoMoveTimer = sMain::getInstance()->getFps() * 5.0f;
+        mNoMovePos = pModel->getWorldPos();
+    }
+    if (mNoMoveTimer <= 0.0f) {
+        return true;
+    }
+    mNoMoveTimer -= sMain::getInstance()->getDeltaTime();
+    return false;
 }
 
-__attribute__((weak)) bool cFSMUnit::isEndSetMotion() const {
-    DDON_STUB("cFSMUnit::isEndSetMotion")
-    return {};
+bool cFSMUnit::isEndSetMotion() const {
+    uDDOModel* pModel = getOwnerUnit<uDDOModel>();
+    if (pModel == nullptr || !pModel->isEnable()) {
+        return true;
+    }
+    cpFsmCtrl* pFsmCtrl = getComponent<cpFsmCtrl>(pModel);
+    if (pFsmCtrl == nullptr) {
+        return false;
+    }
+    return pFsmCtrl->isEndSetMotion();
 }
 
-__attribute__((weak)) bool cFSMUnit::isLand() const {
-    DDON_STUB("cFSMUnit::isLand")
-    return {};
+bool cFSMUnit::isLand() const {
+    if (getOwner() != nullptr) {
+        MtObject* v0_3 = static_cast<cpComponent*>(getOwner())->getOwner();
+        const MtDTI& t0 = v0_3->getDTI();
+        MT_CTSTR v0_1 = uDDOModel::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 == v0_0->mName) {
+                if (v0_3 != nullptr) {
+                    uDDOModel* pModel = static_cast<uDDOModel*>(v0_3);
+                    if (mOldPos.y == pModel->mPos.y) {
+                        return true;
+                    }
+                }
+                break;
+            } else {
+                if (v0_0->mpParent == nullptr) {
+                    break;
+                } else {
+                    v0_0 = v0_0->mpParent;
+                }
+            }
+        }
+    }
+    return false;
 }
 
-__attribute__((weak)) bool cFSMUnit::isGoalWaypoint() const {
-    DDON_STUB("cFSMUnit::isGoalWaypoint")
-    return {};
+bool cFSMUnit::isGoalWaypoint() const {
+    uDDOModel* pModel = getOwnerUnit<uDDOModel>();
+    if (pModel == nullptr) {
+        return false;
+    }
+    cpWaypoint* pWaypointCp = getComponent<cpWaypoint>(pModel);
+    if (pWaypointCp == nullptr) {
+        return false;
+    }
+    return pWaypointCp->isGoalGotoPointNo();
 }
 
 u32 cFSMUnit::getHp() const {
-    // Approximate from the ELF
     HP_DATATYPE v2_8;
     if (getOwner() == nullptr) {
         v2_8 = 0;
@@ -803,19 +1264,51 @@ u32 cFSMUnit::getHp() const {
     return static_cast<unsigned int>(v2_8);
 }
 
-__attribute__((weak)) f32 cFSMUnit::getHpPercent() const {
-    DDON_STUB("cFSMUnit::getHpPercent")
-    return {};
+f32 cFSMUnit::getHpPercent() const {
+    uCharacter* pChar = getOwnerUnit<uCharacter>();
+    if (pChar == nullptr) {
+        return 0.0f;
+    }
+    const f32 maxHp = static_cast<f32>(pChar->getHpMax(0));
+    if (maxHp == 0.0f) {
+        return 0.0f;
+    }
+    return static_cast<f32>(pChar->getHp(0)) / maxHp;
 }
 
-__attribute__((weak)) f32 cFSMUnit::getDistanceToPlayer() const {
-    DDON_STUB("cFSMUnit::getDistanceToPlayer")
-    return {};
+f32 cFSMUnit::getDistanceToPlayer() const {
+    if (getOwner() != nullptr) {
+        MtObject* v0_3 = static_cast<cpComponent*>(getOwner())->getOwner();
+        const MtDTI& t0 = v0_3->getDTI();
+        MT_CTSTR v0_1 = uCharacter::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 == v0_0->mName) {
+                if (v0_3 != nullptr) {
+                    if (sPlayerManager::getInstance()->getMyPlayer() != nullptr) {
+                        uCharacter* pChar = static_cast<uCharacter*>(v0_3);
+                        return __builtin_sqrtf((((sPlayerManager::getInstance()->getMyPlayer()->getWorldPos().x - static_cast<uCoord*>(v0_3)->getWorldPos().x) * (sPlayerManager::getInstance()->getMyPlayer()->getWorldPos().x - static_cast<uCoord*>(v0_3)->getWorldPos().x)) + ((sPlayerManager::getInstance()->getMyPlayer()->getWorldPos().y - static_cast<uCoord*>(v0_3)->getWorldPos().y) * (sPlayerManager::getInstance()->getMyPlayer()->getWorldPos().y - static_cast<uCoord*>(v0_3)->getWorldPos().y))) + ((sPlayerManager::getInstance()->getMyPlayer()->getWorldPos().z - static_cast<uCoord*>(v0_3)->getWorldPos().z) * (sPlayerManager::getInstance()->getMyPlayer()->getWorldPos().z - static_cast<uCoord*>(v0_3)->getWorldPos().z)));
+                    }
+                }
+                break;
+            } else {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            }
+        }
+    }
+    return 0.0f;
 }
 
-__attribute__((weak)) f32 cFSMUnit::getDistanceToLeader() const {
-    DDON_STUB("cFSMUnit::getDistanceToLeader")
-    return {};
+f32 cFSMUnit::getDistanceToLeader() const {
+    uCharacter* pChar = getOwnerUnit<uCharacter>();
+    uHuman* pHuman = sPlayerManager::getInstance()->getPlayerParty(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getLeaderMemberIndex());
+    if (pChar != nullptr && pHuman != nullptr) {
+        return (pHuman->getWorldPos() - pChar->getWorldPos()).length();
+    }
+    return 0.0f;
 }
 
 bool cFSMUnit::isUpdateWaypoint() const {
@@ -832,9 +1325,14 @@ __attribute__((weak)) bool cFSMUnit::isBattleStartMogock() {
     return {};
 }
 
-__attribute__((weak)) bool cFSMUnit::isDiedMogock() {
-    DDON_STUB("cFSMUnit::isDiedMogock")
-    return {};
+bool cFSMUnit::isDiedMogock() {
+    for (u32 i = 0u; i < static_cast<sControlManager*>(sControlManager::getInstance())->getUnitNum(); ++i) {
+        uControl* pCtrl = static_cast<sControlManager*>(sControlManager::getInstance())->getUnitDirect(i);
+        if (pCtrl != nullptr && pCtrl->getUnitId() == 0x142u && cContextInterface::isDead(pCtrl->getContextInst(), nullptr, 0u)) {
+            return true;
+        }
+    }
+    return false;
 }
 
 bool cFSMUnit::isChangeMaster() const {
@@ -846,7 +1344,6 @@ bool cFSMUnit::isExistEnemyUnit() const {
 }
 
 bool cFSMUnit::isTouchActionFromPlayer() const {
-    // Approximate from the ELF
     if (getOwner() != nullptr) {
         MtObject* v0_3 = static_cast<cpComponent*>(getOwner())->getOwner();
         const MtDTI& t0 = v0_3->getDTI();
@@ -901,9 +1398,22 @@ __attribute__((weak)) void cFSMUnit::implStateUpdateSetMotionHuman(uHuman* pHuma
     /* stub */
 }
 
-__attribute__((weak)) void cFSMUnit::implStateSetNeckNpc(uNpc* pNpc, cFSMUnit::cParamSetNeck* pParam) {
-    DDON_STUB("cFSMUnit::implStateSetNeckNpc")
-    /* stub */
+void cFSMUnit::implStateSetNeckNpc(uNpc* pNpc, cFSMUnit::cParamSetNeck* pParam) {
+    if (pNpc == nullptr || pParam == nullptr) {
+        return;
+    }
+    if (!pParam->mIsSetNeck) {
+        pNpc->setHeadCtrlEnable(false, false);
+        return;
+    }
+    if (pParam->mTargetType == 0) {
+        pNpc->setHeadCtrlParam(pParam->mDisableSequence, pParam->mTargetType, sWorldOffset::getInstance()->getOffsetPos(pParam->mTargetPos), pParam->mTargetGroup, pParam->mTargetSetId, pParam->mTargetJointId);
+        return;
+    }
+    if (mpEvHeadTarget == nullptr) {
+        return;
+    }
+    pNpc->setHeadCtrlParam(pParam->mDisableSequence, mpEvHeadTarget->getTargetPos());
 }
 
 __attribute__((weak)) void cFSMUnit::implStateUpdateSetMotionEnemy(uEnemy* pEnemy, cFSMUnit::cParamSetMotion* pParam) {
@@ -911,19 +1421,19 @@ __attribute__((weak)) void cFSMUnit::implStateUpdateSetMotionEnemy(uEnemy* pEnem
     /* stub */
 }
 
-__attribute__((weak)) void cFSMUnit::move() {
-    DDON_STUB("cFSMUnit::move")
-    /* stub */
+void cFSMUnit::move() {
+    cFSMBase::move();
+    uDDOModel* pModel = getOwnerUnit<uDDOModel>();
+    if (pModel != nullptr) {
+        mOldPos = pModel->getWorldPos();
+    }
+    mIsChangeMaster = false;
 }
 
 __attribute__((weak)) void cFSMUnit::createPropertyFSM(MtPropertyList& s) {
     DDON_STUB("cFSMUnit::createPropertyFSM")
     /* stub */
 }
-
-inline cFSMUnit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cFSMUnit::MyDTI cFSMUnit::DTI("cFSMUnit", &::cFSMBase::DTI, 336ul, 0u, 0u);
 
 MtObject* cFSMUnit::MyDTI::newInstance() const {
     return new (16u) cFSMUnit;
@@ -942,14 +1452,14 @@ void cFSMUnit::uEvHeadTarget::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mTargetJointId", &mTargetJointId, 0u, 0u);
 }
 
-__attribute__((weak)) void cFSMUnit::uEvHeadTarget::setup() {
+void cFSMUnit::uEvHeadTarget::setup() {
 }
 
 void cFSMUnit::uEvHeadTarget::move() {
     updateParam();
 }
 
-__attribute__((weak)) void cFSMUnit::uEvHeadTarget::kill() {
+void cFSMUnit::uEvHeadTarget::kill() {
 }
 
 __attribute__((weak)) void cFSMUnit::uEvHeadTarget::updateParam() {
@@ -957,12 +1467,7 @@ __attribute__((weak)) void cFSMUnit::uEvHeadTarget::updateParam() {
     /* stub */
 }
 
-inline cFSMUnit::uEvHeadTarget::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cFSMUnit::uEvHeadTarget::MyDTI cFSMUnit::uEvHeadTarget::DTI("cFSMUnit::uEvHeadTarget", &::uCoord::DTI, 336ul, 0u, 0u);
-
 MtObject* cFSMUnit::uEvHeadTarget::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cFSMUnit::uEvHeadTarget;
 }
 
@@ -970,7 +1475,7 @@ const MtDTI& cFSMUnit::cParamSetMotion::getDTI() const {
     return cFSMUnit::cParamSetMotion::DTI;
 }
 
-__attribute__((weak)) void cFSMUnit::cParamSetMotion::createProperty(MtPropertyList& s) {
+void cFSMUnit::cParamSetMotion::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mBankNo", &mBankNo, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mMotNo", &mMotNo, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mHokan", &mHokan, 0u, 0u);
@@ -999,12 +1504,7 @@ MtUI* cFSMUnit::cParamSetMotion::createUI(MtProperty& prop) {
     return this->cAIResource::createUI(prop);
 }
 
-inline cFSMUnit::cParamSetMotion::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cFSMUnit::cParamSetMotion::MyDTI cFSMUnit::cParamSetMotion::DTI("cFSMUnit::cParamSetMotion", &::cAICopiableParameter::DTI, 96ul, 0u, 0u);
-
 MtObject* cFSMUnit::cParamSetMotion::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cFSMUnit::cParamSetMotion;
 }
 
@@ -1019,10 +1519,6 @@ void cFSMUnit::cParamSetAction::createProperty(MtPropertyList& s) {
 MtUI* cFSMUnit::cParamSetAction::createUI(MtProperty& prop) {
     return this->cAIResource::createUI(prop);
 }
-
-inline cFSMUnit::cParamSetAction::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cFSMUnit::cParamSetAction::MyDTI cFSMUnit::cParamSetAction::DTI("cFSMUnit::cParamSetAction", &::cAICopiableParameter::DTI, 16ul, 0u, 0u);
 
 MtObject* cFSMUnit::cParamSetAction::MyDTI::newInstance() const {
     return new (16u) cFSMUnit::cParamSetAction;
@@ -1048,12 +1544,7 @@ MtUI* cFSMUnit::cParamSetNeck::createUI(MtProperty& prop) {
     return this->cAIResource::createUI(prop);
 }
 
-inline cFSMUnit::cParamSetNeck::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cFSMUnit::cParamSetNeck::MyDTI cFSMUnit::cParamSetNeck::DTI("cFSMUnit::cParamSetNeck", &::cAICopiableParameter::DTI, 64ul, 0u, 0u);
-
 MtObject* cFSMUnit::cParamSetNeck::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cFSMUnit::cParamSetNeck;
 }
 
@@ -1072,12 +1563,7 @@ MtUI* cFSMUnit::cParamSetWait::createUI(MtProperty& prop) {
     return this->cAIResource::createUI(prop);
 }
 
-inline cFSMUnit::cParamSetWait::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cFSMUnit::cParamSetWait::MyDTI cFSMUnit::cParamSetWait::DTI("cFSMUnit::cParamSetWait", &::cAICopiableParameter::DTI, 48ul, 0u, 0u);
-
 MtObject* cFSMUnit::cParamSetWait::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cFSMUnit::cParamSetWait;
 }
 
@@ -1100,12 +1586,7 @@ MtUI* cFSMUnit::cParamSetGoto::createUI(MtProperty& prop) {
     return this->cAIResource::createUI(prop);
 }
 
-inline cFSMUnit::cParamSetGoto::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cFSMUnit::cParamSetGoto::MyDTI cFSMUnit::cParamSetGoto::DTI("cFSMUnit::cParamSetGoto", &::cAICopiableParameter::DTI, 80ul, 0u, 0u);
-
 MtObject* cFSMUnit::cParamSetGoto::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cFSMUnit::cParamSetGoto;
 }
 
@@ -1130,10 +1611,6 @@ MtUI* cFSMUnit::cParamSetGotoTarget::createUI(MtProperty& prop) {
     return this->cAIResource::createUI(prop);
 }
 
-inline cFSMUnit::cParamSetGotoTarget::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cFSMUnit::cParamSetGotoTarget::MyDTI cFSMUnit::cParamSetGotoTarget::DTI("cFSMUnit::cParamSetGotoTarget", &::cAICopiableParameter::DTI, 40ul, 0u, 0u);
-
 MtObject* cFSMUnit::cParamSetGotoTarget::MyDTI::newInstance() const {
     return new (16u) cFSMUnit::cParamSetGotoTarget;
 }
@@ -1156,10 +1633,6 @@ void cFSMUnit::cParamSetMotionGoto::createProperty(MtPropertyList& s) {
 MtUI* cFSMUnit::cParamSetMotionGoto::createUI(MtProperty& prop) {
     return this->cAIResource::createUI(prop);
 }
-
-inline cFSMUnit::cParamSetMotionGoto::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cFSMUnit::cParamSetMotionGoto::MyDTI cFSMUnit::cParamSetMotionGoto::DTI("cFSMUnit::cParamSetMotionGoto", &::cFSMUnit::cParamSetMotion::DTI, 176ul, 0u, 0u);
 
 MtObject* cFSMUnit::cParamSetMotionGoto::MyDTI::newInstance() const {
     // Approximate from the ELF
@@ -1184,10 +1657,6 @@ MtUI* cFSMUnit::cParamSetEffect::createUI(MtProperty& prop) {
     return this->cAIResource::createUI(prop);
 }
 
-inline cFSMUnit::cParamSetEffect::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cFSMUnit::cParamSetEffect::MyDTI cFSMUnit::cParamSetEffect::DTI("cFSMUnit::cParamSetEffect", &::cAICopiableParameter::DTI, 32ul, 0u, 0u);
-
 MtObject* cFSMUnit::cParamSetEffect::MyDTI::newInstance() const {
     return new (16u) cFSMUnit::cParamSetEffect;
 }
@@ -1206,12 +1675,7 @@ MtUI* cFSMUnit::cParamSetEyeBall::createUI(MtProperty& prop) {
     return this->cAIResource::createUI(prop);
 }
 
-inline cFSMUnit::cParamSetEyeBall::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cFSMUnit::cParamSetEyeBall::MyDTI cFSMUnit::cParamSetEyeBall::DTI("cFSMUnit::cParamSetEyeBall", &::cAICopiableParameter::DTI, 48ul, 0u, 0u);
-
 MtObject* cFSMUnit::cParamSetEyeBall::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cFSMUnit::cParamSetEyeBall;
 }
 
@@ -1226,10 +1690,6 @@ void cFSMUnit::cParamSetEmDie::createProperty(MtPropertyList& s) {
 MtUI* cFSMUnit::cParamSetEmDie::createUI(MtProperty& prop) {
     return this->cAIResource::createUI(prop);
 }
-
-inline cFSMUnit::cParamSetEmDie::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cFSMUnit::cParamSetEmDie::MyDTI cFSMUnit::cParamSetEmDie::DTI("cFSMUnit::cParamSetEmDie", &::cAICopiableParameter::DTI, 16ul, 0u, 0u);
 
 MtObject* cFSMUnit::cParamSetEmDie::MyDTI::newInstance() const {
     return new (16u) cFSMUnit::cParamSetEmDie;
@@ -1251,10 +1711,6 @@ MtUI* cFSMUnit::cParamSetWaypoint::createUI(MtProperty& prop) {
     return this->cAIResource::createUI(prop);
 }
 
-inline cFSMUnit::cParamSetWaypoint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cFSMUnit::cParamSetWaypoint::MyDTI cFSMUnit::cParamSetWaypoint::DTI("cFSMUnit::cParamSetWaypoint", &::cAICopiableParameter::DTI, 16ul, 0u, 0u);
-
 MtObject* cFSMUnit::cParamSetWaypoint::MyDTI::newInstance() const {
     return new (16u) cFSMUnit::cParamSetWaypoint;
 }
@@ -1275,10 +1731,6 @@ MtUI* cFSMUnit::cParamSetChangeThink::createUI(MtProperty& prop) {
     return this->cAIResource::createUI(prop);
 }
 
-inline cFSMUnit::cParamSetChangeThink::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cFSMUnit::cParamSetChangeThink::MyDTI cFSMUnit::cParamSetChangeThink::DTI("cFSMUnit::cParamSetChangeThink", &::cAICopiableParameter::DTI, 16ul, 0u, 0u);
-
 MtObject* cFSMUnit::cParamSetChangeThink::MyDTI::newInstance() const {
     return new (16u) cFSMUnit::cParamSetChangeThink;
 }
@@ -1297,10 +1749,6 @@ void cFSMUnit::cParamSetAdjustScrHit::createProperty(MtPropertyList& s) {
 MtUI* cFSMUnit::cParamSetAdjustScrHit::createUI(MtProperty& prop) {
     return this->cAIResource::createUI(prop);
 }
-
-inline cFSMUnit::cParamSetAdjustScrHit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cFSMUnit::cParamSetAdjustScrHit::MyDTI cFSMUnit::cParamSetAdjustScrHit::DTI("cFSMUnit::cParamSetAdjustScrHit", &::cAICopiableParameter::DTI, 16ul, 0u, 0u);
 
 MtObject* cFSMUnit::cParamSetAdjustScrHit::MyDTI::newInstance() const {
     return new (16u) cFSMUnit::cParamSetAdjustScrHit;
@@ -1321,10 +1769,6 @@ MtUI* cFSMUnit::cParamSetAttendNpc::createUI(MtProperty& prop) {
     return this->cAIResource::createUI(prop);
 }
 
-inline cFSMUnit::cParamSetAttendNpc::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cFSMUnit::cParamSetAttendNpc::MyDTI cFSMUnit::cParamSetAttendNpc::DTI("cFSMUnit::cParamSetAttendNpc", &::cAICopiableParameter::DTI, 16ul, 0u, 0u);
-
 MtObject* cFSMUnit::cParamSetAttendNpc::MyDTI::newInstance() const {
     return new (16u) cFSMUnit::cParamSetAttendNpc;
 }
@@ -1344,10 +1788,6 @@ MtUI* cFSMUnit::cParamSetDisableTouchAction::createUI(MtProperty& prop) {
     return this->cAIResource::createUI(prop);
 }
 
-inline cFSMUnit::cParamSetDisableTouchAction::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cFSMUnit::cParamSetDisableTouchAction::MyDTI cFSMUnit::cParamSetDisableTouchAction::DTI("cFSMUnit::cParamSetDisableTouchAction", &::cAICopiableParameter::DTI, 16ul, 0u, 0u);
-
 MtObject* cFSMUnit::cParamSetDisableTouchAction::MyDTI::newInstance() const {
     return new (16u) cFSMUnit::cParamSetDisableTouchAction;
 }
@@ -1361,10 +1801,6 @@ void cFSMUnit::cParamSetDispWeapon::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mIsDispWepSub", &mIsDispWepSub, 0u, 0u);
 }
 
-inline cFSMUnit::cParamSetDispWeapon::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cFSMUnit::cParamSetDispWeapon::MyDTI cFSMUnit::cParamSetDispWeapon::DTI("cFSMUnit::cParamSetDispWeapon", &::cAICopiableParameter::DTI, 16ul, 0u, 0u);
-
 MtObject* cFSMUnit::cParamSetDispWeapon::MyDTI::newInstance() const {
     return new (16u) cFSMUnit::cParamSetDispWeapon;
 }
@@ -1376,10 +1812,6 @@ const MtDTI& cFSMUnit::cParamSetShadowCast::getDTI() const {
 void cFSMUnit::cParamSetShadowCast::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mIsShadowCast", &mIsShadowCast, 0u, 0u);
 }
-
-inline cFSMUnit::cParamSetShadowCast::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cFSMUnit::cParamSetShadowCast::MyDTI cFSMUnit::cParamSetShadowCast::DTI("cFSMUnit::cParamSetShadowCast", &::cAICopiableParameter::DTI, 16ul, 0u, 0u);
 
 MtObject* cFSMUnit::cParamSetShadowCast::MyDTI::newInstance() const {
     return new (16u) cFSMUnit::cParamSetShadowCast;
@@ -1400,10 +1832,6 @@ MtUI* cFSMUnit::cParamSetHaveThing::createUI(MtProperty& prop) {
     return this->cAIResource::createUI(prop);
 }
 
-inline cFSMUnit::cParamSetHaveThing::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cFSMUnit::cParamSetHaveThing::MyDTI cFSMUnit::cParamSetHaveThing::DTI("cFSMUnit::cParamSetHaveThing", &::cAICopiableParameter::DTI, 16ul, 0u, 0u);
-
 MtObject* cFSMUnit::cParamSetHaveThing::MyDTI::newInstance() const {
     return new (16u) cFSMUnit::cParamSetHaveThing;
 }
@@ -1417,10 +1845,6 @@ void cFSMUnit::cParamSetCallSe::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mJointNo", &mJointNo, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mDelayFrame", &mDelayFrame, 0u, 0u);
 }
-
-inline cFSMUnit::cParamSetCallSe::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cFSMUnit::cParamSetCallSe::MyDTI cFSMUnit::cParamSetCallSe::DTI("cFSMUnit::cParamSetCallSe", &::cAICopiableParameter::DTI, 24ul, 0u, 0u);
 
 MtObject* cFSMUnit::cParamSetCallSe::MyDTI::newInstance() const {
     return new (16u) cFSMUnit::cParamSetCallSe;
@@ -1437,10 +1861,6 @@ void cFSMUnit::cParamSetHakuryuStoneLevel::createProperty(MtPropertyList& s) {
 MtUI* cFSMUnit::cParamSetHakuryuStoneLevel::createUI(MtProperty& prop) {
     return this->cAIResource::createUI(prop);
 }
-
-inline cFSMUnit::cParamSetHakuryuStoneLevel::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cFSMUnit::cParamSetHakuryuStoneLevel::MyDTI cFSMUnit::cParamSetHakuryuStoneLevel::DTI("cFSMUnit::cParamSetHakuryuStoneLevel", &::cAICopiableParameter::DTI, 16ul, 0u, 0u);
 
 MtObject* cFSMUnit::cParamSetHakuryuStoneLevel::MyDTI::newInstance() const {
     return new (16u) cFSMUnit::cParamSetHakuryuStoneLevel;
@@ -1459,10 +1879,6 @@ MtUI* cFSMUnit::cParamSetParts::createUI(MtProperty& prop) {
     return this->cAIResource::createUI(prop);
 }
 
-inline cFSMUnit::cParamSetParts::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cFSMUnit::cParamSetParts::MyDTI cFSMUnit::cParamSetParts::DTI("cFSMUnit::cParamSetParts", &::cAICopiableParameter::DTI, 16ul, 0u, 0u);
-
 MtObject* cFSMUnit::cParamSetParts::MyDTI::newInstance() const {
     return new (16u) cFSMUnit::cParamSetParts;
 }
@@ -1474,10 +1890,6 @@ const MtDTI& cFSMUnit::cParamSetVibUnit::getDTI() const {
 void cFSMUnit::cParamSetVibUnit::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mVib", &mVib, 0u, 0u);
 }
-
-inline cFSMUnit::cParamSetVibUnit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cFSMUnit::cParamSetVibUnit::MyDTI cFSMUnit::cParamSetVibUnit::DTI("cFSMUnit::cParamSetVibUnit", &::cAICopiableParameter::DTI, 16ul, 0u, 0u);
 
 MtObject* cFSMUnit::cParamSetVibUnit::MyDTI::newInstance() const {
     return new (16u) cFSMUnit::cParamSetVibUnit;
@@ -1497,10 +1909,6 @@ MtUI* cFSMUnit::cParamSetEmMontage::createUI(MtProperty& prop) {
     return this->cAIResource::createUI(prop);
 }
 
-inline cFSMUnit::cParamSetEmMontage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cFSMUnit::cParamSetEmMontage::MyDTI cFSMUnit::cParamSetEmMontage::DTI("cFSMUnit::cParamSetEmMontage", &::cAICopiableParameter::DTI, 24ul, 0u, 0u);
-
 MtObject* cFSMUnit::cParamSetEmMontage::MyDTI::newInstance() const {
     return new (16u) cFSMUnit::cParamSetEmMontage;
 }
@@ -1512,10 +1920,6 @@ const MtDTI& cFSMUnit::cParamSetHeadCtrl::getDTI() const {
 void cFSMUnit::cParamSetHeadCtrl::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mHeadCtrl", &mHeadCtrl, 0u, 0u);
 }
-
-inline cFSMUnit::cParamSetHeadCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cFSMUnit::cParamSetHeadCtrl::MyDTI cFSMUnit::cParamSetHeadCtrl::DTI("cFSMUnit::cParamSetHeadCtrl", &::cAICopiableParameter::DTI, 16ul, 0u, 0u);
 
 MtObject* cFSMUnit::cParamSetHeadCtrl::MyDTI::newInstance() const {
     return new (16u) cFSMUnit::cParamSetHeadCtrl;
@@ -1529,10 +1933,6 @@ void cFSMUnit::cParamSetEyeClose::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mEyeClose", &mEyeClose, 0u, 0u);
 }
 
-inline cFSMUnit::cParamSetEyeClose::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cFSMUnit::cParamSetEyeClose::MyDTI cFSMUnit::cParamSetEyeClose::DTI("cFSMUnit::cParamSetEyeClose", &::cAICopiableParameter::DTI, 16ul, 0u, 0u);
-
 MtObject* cFSMUnit::cParamSetEyeClose::MyDTI::newInstance() const {
     return new (16u) cFSMUnit::cParamSetEyeClose;
 }
@@ -1544,10 +1944,6 @@ const MtDTI& cFSMUnit::cParamSetDispMiniMap::getDTI() const {
 void cFSMUnit::cParamSetDispMiniMap::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mIsDispMiniMap", &mIsDispMiniMap, 0u, 0u);
 }
-
-inline cFSMUnit::cParamSetDispMiniMap::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cFSMUnit::cParamSetDispMiniMap::MyDTI cFSMUnit::cParamSetDispMiniMap::DTI("cFSMUnit::cParamSetDispMiniMap", &::cAICopiableParameter::DTI, 16ul, 0u, 0u);
 
 MtObject* cFSMUnit::cParamSetDispMiniMap::MyDTI::newInstance() const {
     return new (16u) cFSMUnit::cParamSetDispMiniMap;
@@ -1561,10 +1957,6 @@ void cFSMUnit::cParamSetIK::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mActive", &mActive, 0u, 0u);
 }
 
-inline cFSMUnit::cParamSetIK::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cFSMUnit::cParamSetIK::MyDTI cFSMUnit::cParamSetIK::DTI("cFSMUnit::cParamSetIK", &::cAICopiableParameter::DTI, 16ul, 0u, 0u);
-
 MtObject* cFSMUnit::cParamSetIK::MyDTI::newInstance() const {
     return new (16u) cFSMUnit::cParamSetIK;
 }
@@ -1577,11 +1969,127 @@ void cFSMUnit::cParamSetEnemyHP::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mHPParcentage", &mHPParcentage, 0u, 0u);
 }
 
-inline cFSMUnit::cParamSetEnemyHP::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cFSMUnit::cParamSetEnemyHP::MyDTI cFSMUnit::cParamSetEnemyHP::DTI("cFSMUnit::cParamSetEnemyHP", &::cAICopiableParameter::DTI, 16ul, 0u, 0u);
-
 MtObject* cFSMUnit::cParamSetEnemyHP::MyDTI::newInstance() const {
     return new (16u) cFSMUnit::cParamSetEnemyHP;
 }
+
+inline cFSMUnit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cFSMUnit::MyDTI cFSMUnit::DTI("cFSMUnit", &::cFSMBase::DTI, 336ul, 0u, 0u);
+
+inline cFSMUnit::cParamSetWait::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cFSMUnit::cParamSetWait::MyDTI cFSMUnit::cParamSetWait::DTI("cFSMUnit::cParamSetWait", &::cAICopiableParameter::DTI, 48ul, 0u, 0u);
+
+inline cFSMUnit::cParamSetGoto::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cFSMUnit::cParamSetGoto::MyDTI cFSMUnit::cParamSetGoto::DTI("cFSMUnit::cParamSetGoto", &::cAICopiableParameter::DTI, 80ul, 0u, 0u);
+
+inline cFSMUnit::cParamSetGotoTarget::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cFSMUnit::cParamSetGotoTarget::MyDTI cFSMUnit::cParamSetGotoTarget::DTI("cFSMUnit::cParamSetGotoTarget", &::cAICopiableParameter::DTI, 40ul, 0u, 0u);
+
+inline cFSMUnit::cParamSetMotion::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cFSMUnit::cParamSetMotion::MyDTI cFSMUnit::cParamSetMotion::DTI("cFSMUnit::cParamSetMotion", &::cAICopiableParameter::DTI, 96ul, 0u, 0u);
+
+inline cFSMUnit::cParamSetMotionGoto::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cFSMUnit::cParamSetMotionGoto::MyDTI cFSMUnit::cParamSetMotionGoto::DTI("cFSMUnit::cParamSetMotionGoto", &::cFSMUnit::cParamSetMotion::DTI, 176ul, 0u, 0u);
+
+inline cFSMUnit::cParamSetAction::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cFSMUnit::cParamSetAction::MyDTI cFSMUnit::cParamSetAction::DTI("cFSMUnit::cParamSetAction", &::cAICopiableParameter::DTI, 16ul, 0u, 0u);
+
+inline cFSMUnit::cParamSetEffect::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cFSMUnit::cParamSetEffect::MyDTI cFSMUnit::cParamSetEffect::DTI("cFSMUnit::cParamSetEffect", &::cAICopiableParameter::DTI, 32ul, 0u, 0u);
+
+inline cFSMUnit::cParamSetNeck::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cFSMUnit::cParamSetNeck::MyDTI cFSMUnit::cParamSetNeck::DTI("cFSMUnit::cParamSetNeck", &::cAICopiableParameter::DTI, 64ul, 0u, 0u);
+
+inline cFSMUnit::cParamSetEyeBall::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cFSMUnit::cParamSetEyeBall::MyDTI cFSMUnit::cParamSetEyeBall::DTI("cFSMUnit::cParamSetEyeBall", &::cAICopiableParameter::DTI, 48ul, 0u, 0u);
+
+inline cFSMUnit::cParamSetEmDie::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cFSMUnit::cParamSetEmDie::MyDTI cFSMUnit::cParamSetEmDie::DTI("cFSMUnit::cParamSetEmDie", &::cAICopiableParameter::DTI, 16ul, 0u, 0u);
+
+inline cFSMUnit::cParamSetWaypoint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cFSMUnit::cParamSetWaypoint::MyDTI cFSMUnit::cParamSetWaypoint::DTI("cFSMUnit::cParamSetWaypoint", &::cAICopiableParameter::DTI, 16ul, 0u, 0u);
+
+inline cFSMUnit::cParamSetChangeThink::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cFSMUnit::cParamSetChangeThink::MyDTI cFSMUnit::cParamSetChangeThink::DTI("cFSMUnit::cParamSetChangeThink", &::cAICopiableParameter::DTI, 16ul, 0u, 0u);
+
+inline cFSMUnit::cParamSetAdjustScrHit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cFSMUnit::cParamSetAdjustScrHit::MyDTI cFSMUnit::cParamSetAdjustScrHit::DTI("cFSMUnit::cParamSetAdjustScrHit", &::cAICopiableParameter::DTI, 16ul, 0u, 0u);
+
+inline cFSMUnit::cParamSetAttendNpc::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cFSMUnit::cParamSetAttendNpc::MyDTI cFSMUnit::cParamSetAttendNpc::DTI("cFSMUnit::cParamSetAttendNpc", &::cAICopiableParameter::DTI, 16ul, 0u, 0u);
+
+inline cFSMUnit::cParamSetDisableTouchAction::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cFSMUnit::cParamSetDisableTouchAction::MyDTI cFSMUnit::cParamSetDisableTouchAction::DTI("cFSMUnit::cParamSetDisableTouchAction", &::cAICopiableParameter::DTI, 16ul, 0u, 0u);
+
+inline cFSMUnit::cParamSetDispWeapon::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cFSMUnit::cParamSetDispWeapon::MyDTI cFSMUnit::cParamSetDispWeapon::DTI("cFSMUnit::cParamSetDispWeapon", &::cAICopiableParameter::DTI, 16ul, 0u, 0u);
+
+inline cFSMUnit::cParamSetShadowCast::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cFSMUnit::cParamSetShadowCast::MyDTI cFSMUnit::cParamSetShadowCast::DTI("cFSMUnit::cParamSetShadowCast", &::cAICopiableParameter::DTI, 16ul, 0u, 0u);
+
+inline cFSMUnit::cParamSetHaveThing::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cFSMUnit::cParamSetHaveThing::MyDTI cFSMUnit::cParamSetHaveThing::DTI("cFSMUnit::cParamSetHaveThing", &::cAICopiableParameter::DTI, 16ul, 0u, 0u);
+
+inline cFSMUnit::cParamSetCallSe::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cFSMUnit::cParamSetCallSe::MyDTI cFSMUnit::cParamSetCallSe::DTI("cFSMUnit::cParamSetCallSe", &::cAICopiableParameter::DTI, 24ul, 0u, 0u);
+
+inline cFSMUnit::cParamSetHakuryuStoneLevel::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cFSMUnit::cParamSetHakuryuStoneLevel::MyDTI cFSMUnit::cParamSetHakuryuStoneLevel::DTI("cFSMUnit::cParamSetHakuryuStoneLevel", &::cAICopiableParameter::DTI, 16ul, 0u, 0u);
+
+inline cFSMUnit::cParamSetParts::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cFSMUnit::cParamSetParts::MyDTI cFSMUnit::cParamSetParts::DTI("cFSMUnit::cParamSetParts", &::cAICopiableParameter::DTI, 16ul, 0u, 0u);
+
+inline cFSMUnit::cParamSetVibUnit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cFSMUnit::cParamSetVibUnit::MyDTI cFSMUnit::cParamSetVibUnit::DTI("cFSMUnit::cParamSetVibUnit", &::cAICopiableParameter::DTI, 16ul, 0u, 0u);
+
+inline cFSMUnit::cParamSetEmMontage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cFSMUnit::cParamSetEmMontage::MyDTI cFSMUnit::cParamSetEmMontage::DTI("cFSMUnit::cParamSetEmMontage", &::cAICopiableParameter::DTI, 24ul, 0u, 0u);
+
+inline cFSMUnit::cParamSetHeadCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cFSMUnit::cParamSetHeadCtrl::MyDTI cFSMUnit::cParamSetHeadCtrl::DTI("cFSMUnit::cParamSetHeadCtrl", &::cAICopiableParameter::DTI, 16ul, 0u, 0u);
+
+inline cFSMUnit::cParamSetEyeClose::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cFSMUnit::cParamSetEyeClose::MyDTI cFSMUnit::cParamSetEyeClose::DTI("cFSMUnit::cParamSetEyeClose", &::cAICopiableParameter::DTI, 16ul, 0u, 0u);
+
+inline cFSMUnit::cParamSetDispMiniMap::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cFSMUnit::cParamSetDispMiniMap::MyDTI cFSMUnit::cParamSetDispMiniMap::DTI("cFSMUnit::cParamSetDispMiniMap", &::cAICopiableParameter::DTI, 16ul, 0u, 0u);
+
+inline cFSMUnit::cParamSetIK::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cFSMUnit::cParamSetIK::MyDTI cFSMUnit::cParamSetIK::DTI("cFSMUnit::cParamSetIK", &::cAICopiableParameter::DTI, 16ul, 0u, 0u);
+
+inline cFSMUnit::uEvHeadTarget::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cFSMUnit::uEvHeadTarget::MyDTI cFSMUnit::uEvHeadTarget::DTI("cFSMUnit::uEvHeadTarget", &::uCoord::DTI, 336ul, 0u, 0u);
+
+inline cFSMUnit::cParamSetEnemyHP::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cFSMUnit::cParamSetEnemyHP::MyDTI cFSMUnit::cParamSetEnemyHP::DTI("cFSMUnit::cParamSetEnemyHP", &::cAICopiableParameter::DTI, 16ul, 0u, 0u);
 

@@ -24,6 +24,14 @@
 #define DDON_STUB(name)
 #endif
 
+using f32 = float;
+using u32 = unsigned int;
+namespace nEffect { f32 calcKeyframeF32(nEffect::KEYFRAME_INDEX* pIndex, u32 Frame, f32 Rate); }
+using u32 = unsigned int;
+namespace nEffect { MtColor calcKeyframeColor(nEffect::KEYFRAME_INDEX* pIndex, u32 Frame, u32 Rate); }
+using u32 = unsigned int;
+namespace nEffect { MtVector3 calcKeyframeVector3(nEffect::KEYFRAME_INDEX* pIndex, u32 Frame, const MtFloat3& Rate, u32* pStatus); }
+
 const MtDTI& cParticleGeneratorPrimModel::getDTI() const {
     return cParticleGeneratorPrimModel::DTI;
 }
@@ -39,9 +47,9 @@ cParticleGeneratorPrimModel::~cParticleGeneratorPrimModel() {
 }
 
 bool cParticleGeneratorPrimModel::constructParam(uEffect* pOwner, u32 ListNo, u32 ManagerNo) {
-    // Approximate from the ELF
     if (this->cParticleGenerator::constructParam(pOwner, ListNo, ManagerNo)) {
-        if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpParticleParam) + 576)) != 0) {
+        rEffectList::EFL_PARTICLE_PRIM_MODEL* pPrimModelParam = static_cast<rEffectList::EFL_PARTICLE_PRIM_MODEL*>(mpParticleParam);
+        if (pPrimModelParam->TexScrollParamOffset != 0) {
             return constructParticleMapping(368u, 32u);
         } else {
             return constructParticleMapping(368u, 0u);
@@ -51,14 +59,42 @@ bool cParticleGeneratorPrimModel::constructParam(uEffect* pOwner, u32 ListNo, u3
     }
 }
 
-__attribute__((weak)) void cParticleGeneratorPrimModel::initParam() {
-    DDON_STUB("cParticleGeneratorPrimModel::initParam")
-    /* stub */
+void cParticleGeneratorPrimModel::initParam() {
+    cParticleGenerator::initParam();
+    rEffectList::EFL_PARTICLE_PRIM_MODEL* pPrimModelParam = static_cast<rEffectList::EFL_PARTICLE_PRIM_MODEL*>(mpParticleParam);
+    mParticleRotOrder = pPrimModelParam->RotOrder;
+    mParticleDirAxisType = pPrimModelParam->DirAxisType;
+    if (mParticleDirAxisType != 6) {
+        mParticleFlagBase |= cParticle::PTCL_FLAG_DEPEND_DIR;
+    }
+    mDrawType = initCullingParam() ? DRAW_TYPE_CULLING_PRIM_MODEL : DRAW_TYPE_PRIM_MODEL;
+    mSubPosDistCoef = pPrimModelParam->SubPosDistCoef;
+    mPrimModelType = pPrimModelParam->PrimModelType;
+    mProjectionType = pPrimModelParam->ProjectionType;
+    u32 t0 = pPrimModelParam->ColorPlaceType;
+    initColor(static_cast<rEffectList::EFL_PARTICLE_DRAW_COMMON*>(mpParticleParam)->ColorFlag, static_cast<rEffectList::EFL_PARTICLE_DRAW_COMMON*>(mpParticleParam)->Color);
+    if (t0 != 0) {
+        mPlaceColor[0] = pPrimModelParam->PlaceColor[0];
+        mPlaceColor[1] = pPrimModelParam->PlaceColor[1];
+        mpOrgPlaceColor = pPrimModelParam->PlaceColor;
+    }
 }
 
-__attribute__((weak)) bool cParticleGeneratorPrimModel::allocMemory() {
-    DDON_STUB("cParticleGeneratorPrimModel::allocMemory")
-    return {};
+bool cParticleGeneratorPrimModel::allocMemory() {
+    rEffectList::EFL_PARTICLE_PRIM_MODEL* pPrimModelParam = static_cast<rEffectList::EFL_PARTICLE_PRIM_MODEL*>(mpParticleParam);
+    u32 primModelDrawVertexNum = (pPrimModelParam->RotDrawEnd - pPrimModelParam->RotDrawStart) * 2 + 4;
+    // workaround
+    u32 drawBuffSize = primModelDrawVertexNum * sizeof(MtVector3);
+    if (pPrimModelParam->PrimModelType == rEffectList::PRIM_MODEL_TYPE_TEX_SPHERE && pPrimModelParam->ProjectionType == rEffectList::SPHERE_PROJ_TYPE_XZ_PLANE) {
+        drawBuffSize = primModelDrawVertexNum * (sizeof(MtVector3) + sizeof(nPrim::TexCoord));
+    }
+    if (pPrimModelParam->NormAttenuateFlag) {
+        drawBuffSize += (primModelDrawVertexNum * sizeof(s32) + 15) & ~15;
+    }
+    if (mpOwner->updateDrawBuffSize(drawBuffSize)) {
+        return initParticleMoveParam(0);
+    }
+    return false;
 }
 
 void cParticleGeneratorPrimModel::applyWorldOffset(const MtVector3& Offset) {
@@ -165,19 +201,116 @@ __attribute__((weak)) bool cParticleGeneratorPrimModel::initParticle(cParticle* 
     return {};
 }
 
-__attribute__((weak)) bool cParticleGeneratorPrimModel::moveParticleLoop() {
-    DDON_STUB("cParticleGeneratorPrimModel::moveParticleLoop")
-    return {};
+bool cParticleGeneratorPrimModel::moveParticleLoop() {
+    if (!cParticleGenerator::moveParticleLoop()) {
+        return false;
+    }
+    cParticle* pParticle = mpMoveTopParticle;
+    while (pParticle != nullptr) {
+        pParticle->prefetch4();
+        if (moveParticlePrimModel(pParticle)) {
+            pParticle = pParticle->getNext();
+        } else {
+            pParticle = closeParticle(pParticle);
+        }
+        mParticleMoveNum++;
+    }
+    if (getColorCorrectType() != 0) {
+        for (cPrimModel* pPrimModel = static_cast<cPrimModel*>(mpMoveTopParticle); pPrimModel != nullptr; pPrimModel = static_cast<cPrimModel*>(pPrimModel->getNext())) {
+            mpOwner->correctColorIntensity(this, pPrimModel->getCurColorPtr(), 2, pPrimModel->getCurIntIntensityPtr());
+        }
+    }
+    if (mParticleCullingOffset != 0 && mpMoveTopParticle != nullptr) {
+        moveParticlePrimModelCullingLoop();
+    }
+    return true;
 }
 
-__attribute__((weak)) bool cParticleGeneratorPrimModel::moveParticlePrimModel(cParticle* pParticle) {
-    DDON_STUB("cParticleGeneratorPrimModel::moveParticlePrimModel")
-    return {};
+bool cParticleGeneratorPrimModel::moveParticlePrimModel(cParticle* pParticle) {
+    cPrimModel* pPrimModel = static_cast<cPrimModel*>(pParticle);
+    u32 particleFlag = pParticle->getFlag();
+    if (pParticle->isAnimEnable()) {
+        if (!moveParticleAnim(pParticle, pPrimModel->getAnim(), pPrimModel->getPatNoKeyframeRate())) {
+            return false;
+        }
+        pPrimModel->updatePatNoRate();
+    } else if (pPrimModel->isTexScroll()) {
+        moveParticleTexScroll(pParticle, static_cast<rEffectList::EFL_PARTICLE_PRIM_MODEL*>(mpParticleParam)->getTexScrollParam(), pPrimModel->getTexScrollWorkOffset());
+    }
+    moveParticleIntensity(pParticle);
+    if ((pParticle->getStatus() & cParticle::PTCL_STATUS_KEYFRAME_COLOR) != 0) {
+        nEffect::KEYFRAME_INDEX* pIndex = static_cast<rEffectList::EFL_PARTICLE_DRAW_COMMON*>(mpParticleParam)->getKeyframeColorParam();
+        pPrimModel->setSrcHeadColor(::nEffect::calcKeyframeColor(pIndex, getKeyframeTimer(pIndex, pParticle), pPrimModel->getSrcHeadColorKeyframeRate()));
+    }
+    if ((pParticle->getStatus() & cParticle::PTCL_STATUS_KEYFRAME_PLACE_COLOR) != 0) {
+        nEffect::KEYFRAME_INDEX* pIndex = static_cast<rEffectList::EFL_PARTICLE_PRIM_MODEL*>(mpParticleParam)->getKeyframePlaceColorParam();
+        pPrimModel->setSrcPlaceColor(::nEffect::calcKeyframeColor(pIndex, getKeyframeTimer(pIndex, pParticle), pPrimModel->getSrcPlaceColorKeyframeRate()));
+    }
+    if ((particleFlag & cParticle::PTCL_FLAG_UPDATE_LIFE) != 0) {
+        f32 lifeRate = getParticleLifeCommon(pParticle)->mLifeRate;
+        pPrimModel->setCurHeadColor(calcLifeColor(pPrimModel->getSrcHeadColor(), lifeRate));
+        if (pPrimModel->isColorPlace()) {
+            pPrimModel->setCurPlaceColor(calcLifeColor(pPrimModel->getSrcPlaceColor(), lifeRate));
+        } else {
+            pPrimModel->setCurPlaceColor(pPrimModel->getCurHeadColor());
+        }
+    } else {
+        pPrimModel->updateCurHeadColor();
+        pPrimModel->updateCurPlaceColor();
+    }
+    if ((pParticle->getStatus() & cParticle::PTCL_STATUS_UPDATE_SCALE) != 0) {
+        if (!moveParticleScale(pParticle, 0.0f)) {
+            return false;
+        }
+    }
+    if ((pParticle->getStatus() & cParticle::PTCL_STATUS_KEYFRAME_MODEL_SCALE) != 0) {
+        nEffect::KEYFRAME_INDEX* pIndex = static_cast<rEffectList::EFL_PARTICLE_PRIM_MODEL*>(mpParticleParam)->getKeyframeModelScaleParam();
+        pPrimModel->setCurModelScale(::nEffect::calcKeyframeVector3(pIndex, getKeyframeTimer(pIndex, pParticle), pPrimModel->getModelScaleKeyframeRate(), nullptr));
+    } else {
+        pPrimModel->updateModelScale();
+    }
+    if ((pParticle->getStatus() & cParticle::PTCL_STATUS_UPDATE_ROT) != 0) {
+        moveParticleRot(pPrimModel, static_cast<rEffectList::EFL_PARTICLE_PRIM_MODEL*>(mpParticleParam)->KeyframeRotParamOffset, static_cast<rEffectList::EFL_PARTICLE_PRIM_MODEL*>(mpParticleParam)->RotAddCoef);
+    }
+    if ((pParticle->getStatus() & cParticle::PTCL_STATUS_KEYFRAME_UPPER_RADIUS) != 0) {
+        nEffect::KEYFRAME_INDEX* pIndex = static_cast<rEffectList::EFL_PARTICLE_PRIM_MODEL*>(mpParticleParam)->getKeyframeUpperRadiusParam();
+        pPrimModel->setCurUpperRadius(::nEffect::calcKeyframeF32(pIndex, getKeyframeTimer(pIndex, pParticle), pPrimModel->getUpperRadiusKeyframeRate()));
+    } else {
+        pPrimModel->updateUpperRadius();
+    }
+    if ((pParticle->getStatus() & cParticle::PTCL_STATUS_KEYFRAME_LOWER_RADIUS) != 0) {
+        nEffect::KEYFRAME_INDEX* pIndex = static_cast<rEffectList::EFL_PARTICLE_PRIM_MODEL*>(mpParticleParam)->getKeyframeLowerRadiusParam();
+        pPrimModel->setCurLowerRadius(::nEffect::calcKeyframeF32(pIndex, getKeyframeTimer(pIndex, pParticle), pPrimModel->getLowerRadiusKeyframeRate()));
+    } else {
+        pPrimModel->updateLowerRadius();
+    }
+    if ((pParticle->getStatus() & cParticle::PTCL_STATUS_KEYFRAME_UPPER_HEIGHT) != 0) {
+        nEffect::KEYFRAME_INDEX* pIndex = static_cast<rEffectList::EFL_PARTICLE_PRIM_MODEL*>(mpParticleParam)->getKeyframeUpperHeightParam();
+        pPrimModel->setCurUpperHeight(::nEffect::calcKeyframeF32(pIndex, getKeyframeTimer(pIndex, pParticle), pPrimModel->getUpperHeightKeyframeRate()));
+    } else {
+        pPrimModel->updateUpperHeight();
+    }
+    if ((pParticle->getStatus() & cParticle::PTCL_STATUS_KEYFRAME_LOWER_HEIGHT) != 0) {
+        nEffect::KEYFRAME_INDEX* pIndex = static_cast<rEffectList::EFL_PARTICLE_PRIM_MODEL*>(mpParticleParam)->getKeyframeLowerHeightParam();
+        pPrimModel->setCurLowerHeight(::nEffect::calcKeyframeF32(pIndex, getKeyframeTimer(pIndex, pParticle), pPrimModel->getLowerHeightKeyframeRate()));
+    } else {
+        pPrimModel->updateLowerHeight();
+    }
+    pPrimModel->setCurDir(getParticleMoveCommon(pParticle)->mCurDir.normalize());
+    if (isConstUpdate()) {
+        pPrimModel->setOldDir(pPrimModel->getCurDir());
+    }
+    return true;
 }
 
-__attribute__((weak)) void cParticleGeneratorPrimModel::moveParticlePrimModelCullingLoop() {
-    DDON_STUB("cParticleGeneratorPrimModel::moveParticlePrimModelCullingLoop")
-    /* stub */
+void cParticleGeneratorPrimModel::moveParticlePrimModelCullingLoop() {
+    cPrimModel* pPrimModel = static_cast<cPrimModel*>(mpMoveTopParticle);
+    while (pPrimModel != nullptr) {
+        pPrimModel->prefetch3();
+        MtMatrix wmat = calcParticleMatrix(pPrimModel->getFlag(), pPrimModel->getCurRot(), pPrimModel->getCurDir(), pPrimModel->getCurModelScale());
+        getParticleCulling(pPrimModel)->move(pPrimModel->getCurDataIndex(), wmat);
+        pPrimModel = static_cast<cPrimModel*>(pPrimModel->getNext());
+    }
 }
 
 __attribute__((weak)) void cParticleGeneratorPrimModel::drawParticlePrimModelRingLoop(cDraw* pDraw, s32 Transparency, u8* pDrawBuff) {

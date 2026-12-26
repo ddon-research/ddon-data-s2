@@ -241,6 +241,7 @@ public:
 
 class uShlMgcArrowErosionCtrl : public uShlBase
 {
+    friend class uShlMgcArrowErosion;
 public:
     enum
     {
@@ -556,6 +557,10 @@ inline bool uShlMgcArrowErosionCtrl::searchFuncAttack(cpLockOn::cLockOnTarget* p
 
 inline void* cShlParamConstErosion::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cShlParamConstErosion::DTI)->memAlloc(sz, align, ::cShlParamConstErosion::DTI.::MtDTI::getID());
+}
+
+inline void* cShlParamMgcArrowErosion::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cShlParamMgcArrowErosion::DTI)->memAlloc(sz, align, ::cShlParamMgcArrowErosion::DTI.::MtDTI::getID());
 }
 
 inline void* cShlParamMgcArrowErosionCtrl::operator new(size_t sz, u32 align) {

@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uDDOModel.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -86,9 +87,12 @@
 #include "../../generated/shared/nCatch.h"
 #include "../../generated/shared/nDDOModel.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nLayout.h"
 #include "nObjCollision.h"
 #include "nObjCondition.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/rArchive.h"
 #include "rAttackParam.h"
 #include "rCalcDamage.h"
@@ -130,6 +134,89 @@ const MtDTI& uDDOModel::getDTI() const {
     return uDDOModel::DTI;
 }
 
+uDDOModel::uDDOModel() {
+    mDDOModelFlag = 1u;
+    mIsCreatedFromNewDDOModel = false;
+    mIsSetupPassed = false;
+    setFootAdjust(false);
+    setAnkleAdjust(false);
+    mIsMaster = false;
+    mpCtrl = nullptr;
+    setMayaScale(true);
+    mInitPos = mPos;
+    mOldPos = MtVector3::Zero;
+    mVelocity = MtVector3::Zero;
+    mAcceleration = MtVector3::Zero;
+    mMoveVelocity = MtVector3::Zero;
+    mpTarget = nullptr;
+    mTargetPos = MtVector3::Zero;
+    mTargetUIJointNo = 0;
+    mTargetUIOffset = MtVector3(0.0f, 120.0f, 0.0f);
+    mObjStatus = 0u;
+    mObjStatusOld = 0u;
+    mObjStatusExt = 0u;
+    mObjStatusExtOld = 0u;
+    mIsSelfDead = false;
+    setSequenceCtrlPtr(nullptr);
+    setHpDamageCtrlPtr(nullptr);
+    setStateActionPtr(nullptr);
+    setStateLivePtr(nullptr);
+    mpPivotCtrl = nullptr;
+    mpMotionHistory = nullptr;
+    mpEquip = nullptr;
+    mpRotateCtrl = nullptr;
+    mpDDMrlMgr = nullptr;
+    mpPartsCtrl = nullptr;
+    mpEffectProvider = nullptr;
+    mpSafePos = nullptr;
+    mpHugeble = nullptr;
+    mpCheckWallCliff = nullptr;
+    mpMotionSe = nullptr;
+    mpEffectStatusManager = nullptr;
+    mpSoftBody = nullptr;
+    mpModelConst = nullptr;
+    mpTalk = nullptr;
+    mpNpc = nullptr;
+    mpWallExitCtrl = nullptr;
+    setWorkRatePtr(nullptr);
+    setObjCollisionPtr(nullptr);
+    setScrCollisionPtr(nullptr);
+    setActMgrPtr(nullptr);
+    setInputPtr(nullptr);
+    setActionSelectPtr(nullptr);
+    mprCommonShlParamList = nullptr;
+    mprShlParamList = nullptr;
+    setLockOnPtr(nullptr);
+    setChargeCtrlPtr(nullptr);
+    setShlShotCtrlPtr(nullptr);
+    setRegionStatusCtrlPtr(nullptr);
+    setLayoutPtr(nullptr);
+    setSlavePtr(nullptr);
+    setLockOnTargetMgrPtr(nullptr);
+    setKeepAtkAdjustPtr(nullptr);
+    setPathFindingPtr(nullptr);
+    setStatusChangePtr(nullptr);
+    setPawnThinkPtr(nullptr);
+    setAISensorPtr(nullptr);
+    setOcdCtrlPtr(nullptr);
+    mShlDeleteBit = 0u;
+    mGpCategoy = 0u;
+    mUnitId = 0u;
+    mIsDDOModel = true;
+    mTouchType = nDDOModel::TOUCH_NONE;
+    mIsNoTouch = false;
+    mpTouchTarget = nullptr;
+    mTouchedArray.clear(true);
+    for (u32 i = 0; i < 8; i++) {
+        mTouchRelReqArray.elems[i].mpRelease = nullptr;
+        mTouchRelReqArray.elems[i].mTouchReleaseType = nDDOModel::TOUCH_RELEASE_NONE;
+    }
+    mAsyncArc.deleteAll(true);
+    mIsResetDDMrlCtrl = false;
+    mIsLightNpc = false;
+    mIsInitSet = true;
+}
+
 __attribute__((noinline)) uDDOModel::~uDDOModel() {
     DDON_STUB("uDDOModel::~uDDOModel")
     /* stub */
@@ -146,7 +233,6 @@ __attribute__((weak)) void uDDOModel::move() {
 }
 
 void uDDOModel::sync() {
-    // Approximate from the ELF
     if (mIsMaster) {
         cContextInterface::setShlDelte(mContextInterface.mpContextInstance, mContextInterface.mpContextCharacter, mShlDeleteBit);
     }
@@ -197,18 +283,78 @@ void uDDOModel::sync() {
     }
 }
 
-__attribute__((weak)) void uDDOModel::moveAfter() {
-    DDON_STUB("uDDOModel::moveAfter")
-    /* stub */
+void uDDOModel::moveAfter() {
+    if (mIsResetDDMrlCtrl) {
+        mIsResetDDMrlCtrl = false;
+        mpDDMrlMgr->getDDMrlCtrl(0)->resetDataMaterialDefaultColors();
+    }
+    mComponentMgr.moveAfter();
+    if (invalidGroupKill()) {
+        return;
+    }
+    uBaseModel::moveAfter();
+    updateHitStop();
+    if (mpDDMrlMgr != nullptr) {
+        mpDDMrlMgr->setCommonStateMrlCtrl();
+    }
+    if (isDDOModelFlag(2)) {
+        if (getParent() != nullptr && getParent()->isKindOf(uDDOModel::DTI)) {
+            uDDOModel* pDDOModel = static_cast<uDDOModel*>(getParent());
+            if (pDDOModel != nullptr) {
+                if (pDDOModel->isDDOModelFlag(1)) {
+                    onDDOModelFlag(1);
+                } else {
+                    offDDOModelFlag(1);
+                }
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void uDDOModel::draw(cDraw* pDraw) {
-    DDON_STUB("uDDOModel::draw")
-    /* stub */
+void uDDOModel::draw(cDraw* pDraw) {
+    if (!isPossibleDrawFromDrawBuffer()) {
+        if (mIsMaster) {
+            if (!this->mIsPlayer) {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+    if ((mDDOModelFlag & 1u) != 0) {
+        if (1.0f > mTransparency) {
+            mDissolveEnable = 1;
+            if ((pDraw->mContext.drawmode & 520u) != 0) {
+                if ((this->mUnitId & 1026u) != 0) {
+                    if (sPlayerManager::getInstance()->getMyPlayer() != nullptr) {
+                        if ((sPlayerManager::getInstance()->getMyPlayer()->mObjStatus & 32ul) != 0) {
+                            if (this != sPlayerManager::getInstance()->getMyPlayer()->getClimbEnemy()) {
+                                return;
+                            }
+                        } else {
+                            return;
+                        }
+                    }
+                } else {
+                    return;
+                }
+            }
+        } else {
+            mDissolveEnable = 0;
+        }
+    } else {
+        return;
+    }
+    if (mpSoftBody != nullptr) {
+        if (mpSoftBody->isSoftBodyDraw()) {
+            mpSoftBody->draw(pDraw);
+            return;
+        }
+    }
+    this->uModel::draw(pDraw);
 }
 
 void uDDOModel::kill() {
-    // Approximate from the ELF
     if (mpCtrl != nullptr) {
         if (mpCtrl->isEnable()) {
             mpCtrl->sendMasterParam();
@@ -243,9 +389,38 @@ void uDDOModel::setModel(rModel* pmod) {
     mIsResetDDMrlCtrl = true;
 }
 
-__attribute__((weak)) void uDDOModel::createComponent() {
-    DDON_STUB("uDDOModel::createComponent")
-    /* stub */
+void uDDOModel::createComponent() {
+    cpComponent* pComp = new (16) cpWorkRate();
+    if (pComp != nullptr) {
+        pComp->setParent(getRootComponent());
+        pComp->setOwner(this);
+    }
+    pComp = new (16) cpDDMrlMgr();
+    if (pComp != nullptr) {
+        pComp->setParent(getRootComponent());
+        pComp->setOwner(this);
+        mpDDMrlMgr = static_cast<cpDDMrlMgr*>(pComp);
+    }
+    pComp = new (16) cpMrlChangeRequest();
+    if (pComp != nullptr) {
+        pComp->setParent(getRootComponent());
+        pComp->setOwner(this);
+    }
+    pComp = new (16) cpEffectProvider();
+    if (pComp != nullptr) {
+        pComp->setParent(getRootComponent());
+        pComp->setOwner(this);
+    }
+    pComp = new (16) cpShlShotCtrl();
+    if (pComp != nullptr) {
+        pComp->setParent(getRootComponent());
+        pComp->setOwner(this);
+    }
+    pComp = new (16) cpEffectStatusManager();
+    if (pComp != nullptr) {
+        pComp->setParent(getRootComponent());
+        pComp->setOwner(this);
+    }
 }
 
 void uDDOModel::setupComponentPtr() {
@@ -294,9 +469,23 @@ void uDDOModel::setupComponentPtr() {
     mpWallExitCtrl = static_cast<cpWallExitCtrl*>(mComponentMgr.getRootComponent()->find(cpWallExitCtrl::DTI, true, true));
 }
 
-__attribute__((weak)) void uDDOModel::registDelegate() {
-    DDON_STUB("uDDOModel::registDelegate")
-    /* stub */
+void uDDOModel::registDelegate() {
+    cpScrCollision* pScrCollision = getScrCollisionPtr();
+    if (pScrCollision == nullptr) {
+        return;
+    }
+    if (mpWallExitCtrl == nullptr) {
+        return;
+    }
+    pScrCollision->callbackHitWall_Init.cDelegateCore<void, void (MtObject::*)(cWallHitInfo &)>::add(static_cast<MtObject*>(mpWallExitCtrl), &::cpWallExitCtrl::callbackHitWall_Init, "");
+    if (mpWallExitCtrl == nullptr) {
+        return;
+    }
+    pScrCollision->callbackHitWall_Move.cDelegateCore<void, void (MtObject::*)(cWallHitInfo &)>::add(static_cast<MtObject*>(mpWallExitCtrl), &::cpWallExitCtrl::callbackHitWall_Move, "");
+    if (mpWallExitCtrl == nullptr) {
+        return;
+    }
+    pScrCollision->callbackHitWall_Final.cDelegateCore<void, void (MtObject::*)(cWallHitInfo &)>::add(static_cast<MtObject*>(mpWallExitCtrl), &::cpWallExitCtrl::callbackHitWall_Final, "");
 }
 
 void uDDOModel::createProperty(MtPropertyList& s) {
@@ -460,9 +649,12 @@ void uDDOModel::setupContextCatchCtrl(bool recvFlag) {
     getCatchCtrlPtr()->setupContextCatchCtrl(recvFlag);
 }
 
-__attribute__((weak)) void uDDOModel::changeDrawModelFlag(u32 flag, bool isOn) {
-    DDON_STUB("uDDOModel::changeDrawModelFlag")
-    /* stub */
+void uDDOModel::changeDrawModelFlag(u32 flag, bool isOn) {
+    if (isOn) {
+        mDDOModelFlag = flag | mDDOModelFlag;
+    } else {
+        mDDOModelFlag = mDDOModelFlag & (~flag);
+    }
 }
 
 void uDDOModel::updatePtr() {
@@ -603,9 +795,16 @@ nMotion::MOTION_INFO* uDDOModel::getMotionInfo(u32 motNo) const {
     return nullptr;
 }
 
-__attribute__((weak)) bool uDDOModel::setMotionEx(u32 src, u32 mot_no, f32 hokan, f32 frame, f32 speed, u32 attr) {
-    DDON_STUB("uDDOModel::setMotionEx")
-    return {};
+bool uDDOModel::setMotionEx(u32 src, u32 mot_no, f32 hokan, f32 frame, f32 speed, u32 attr) {
+    bool result = false;
+    if (hokan < 0.0f) {
+        hokan = getMotionInterFrame(mot_no);
+    }
+    if (hokan < 0.0f) {
+        hokan = 5.0f;
+    }
+    result = uModel::setMotionEx(src, mot_no, hokan, frame, speed, attr);
+    return result;
 }
 
 __attribute__((weak)) void uDDOModel::setDDOMotion(MOT_TYPE type, u32 motNo, bool forcible, u32 attr, f32 hokan, f32 frame, f32 speed) {
@@ -617,24 +816,27 @@ f32 uDDOModel::getMotionInterFrame(u32 mot_no) {
     return -1.0f;
 }
 
-__attribute__((weak)) void uDDOModel::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    DDON_STUB("uDDOModel::applyWorldOffset")
-    /* stub */
+void uDDOModel::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    uModel::applyWorldOffset(offset, absolute_offset);
+    mComponentMgr.applyWorldOffset(offset, absolute_offset);
+    mTargetPos += offset;
+    if (mpParent == nullptr) {
+        mWmat.m[3] = MtVector4(mPos, 1.0f);
+    }
 }
 
 bool uDDOModel::invalidGroupKill() {
-    // Approximate from the ELF
     cpLayout* pCpLayout = getLayoutPtr();
     if (pCpLayout != nullptr) {
         if (pCpLayout->invalidGroupKill()) {
-            if ((this->mUnitId & 1154u) != 0) {
+            if ((this->mIsEnemy || this->mIsNpc) || this->mIsHumanEnemy) {
                 if (mpCtrl != nullptr) {
                     sControlManager::getInstance()->releaseUnit(mpCtrl);
                 } else {
                     sControlManager::getInstance()->killUnit(this);
                 }
             } else {
-                if (((static_cast<unsigned long>(*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(this) + 8040)) >> 8) & 1ul) != 0) {
+                if (this->mIsOmModel) {
                     cOmControl* pCtrl = sOmManager::getInstance()->getOmCtrl(getUnitParam());
                     if (pCtrl != nullptr) {
                         sOmManager::getInstance()->releaseOmCtrl(pCtrl);
@@ -680,7 +882,6 @@ void uDDOModel::setMaster(bool is_master) {
 }
 
 void uDDOModel::throwMaster(s32 index) {
-    // Approximate from the ELF
     if (!mIsMaster) {
         return;
     }
@@ -743,9 +944,51 @@ __attribute__((weak)) void uDDOModel::setCommonShlParamList(rShlParamList* pr) {
     /* stub */
 }
 
-__attribute__((weak)) void uDDOModel::registShlParamList(const rShlParamList* pShlRes) {
-    DDON_STUB("uDDOModel::registShlParamList")
-    /* stub */
+void uDDOModel::registShlParamList(const rShlParamList* pShlRes) {
+    // Approximate from the ELF
+    if (pShlRes != nullptr) {
+        if (!this->mIsShlBase) {
+            u32 groupNum = pShlRes->getGroupNum();
+            if (groupNum != 0) {
+                u32 groupN = 0;
+                unsigned int i1_3;
+                for (;;) {
+                    const cShlGroupParam* pGroupParam = static_cast<const cShlGroupParam*>(pShlRes->mParamList.mpArray[groupN]);
+                    if (pGroupParam != nullptr) {
+                        unsigned int v1_10 = pGroupParam->mShlList.mLength;
+                        if (v1_10 != 0) {
+                            i1_3 = 0;
+                            for (;;) {
+                                const cShlParamBase* t0 = pGroupParam->getParam(i1_3);
+                                if (t0 != nullptr) {
+                                    if (t0->colCustomId <= 0) {
+                                        cResource* t1 = sArchiveManager::getInstance()->createRes(rObjCollision::DTI, pGroupParam->colPath.ptr(), 128u, false);
+                                        if (t1 != nullptr) {
+                                            rObjCollision* pObjRes = static_cast<rObjCollision*>(t1);
+                                            if (pObjRes->mpAttackParam != nullptr) {
+                                                sObjCollision::getInstance()->registResFromObjCol(pObjRes);
+                                                t1->release();
+                                            }
+                                        }
+                                    }
+                                }
+                                if (v1_10 != (i1_3 + 1u)) {
+                                    i1_3 += 1u;
+                                } else {
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                    if (pShlRes->getGroupNum() != (groupN + 1u)) {
+                        groupN = groupN + 1u;
+                    } else {
+                        break;
+                    }
+                }
+            }
+        }
+    }
 }
 
 void uDDOModel::checkReplaceInfo(cHitInfoAfter& HitInfo) {
@@ -787,18 +1030,17 @@ __attribute__((weak)) void uDDOModel::enableScale(uModel* pModel, bool MayaScale
     /* stub */
 }
 
-__attribute__((weak)) void uDDOModel::updateMatrix() {
+void uDDOModel::updateMatrix() {
 }
 
 void uDDOModel::callbackCreateNode(cHitNode* pHitNode) {
     sAIPawnNotice::getInstance()->reqAddHitNodeNotice(pHitNode);
 }
 
-__attribute__((weak)) void uDDOModel::callbackKillNode(cHitNode* pHitNode) {
+void uDDOModel::callbackKillNode(cHitNode* pHitNode) {
 }
 
 void uDDOModel::callbackGuard(cHitInfo* pHitInfo) {
-    // Approximate from the ELF
     if (pHitInfo == nullptr) {
         return;
     }
@@ -864,7 +1106,7 @@ void uDDOModel::callbackGuardedTest(cHitInfo* pHitInfo) {
     pObjCollision->mHitTestFlag.mGuardedHit = pObjCollision->mHitTestFlag.mGuardedHit | t0;
 }
 
-__attribute__((weak)) void uDDOModel::callbackAttack(cHitInfo* pHitInfo) {
+void uDDOModel::callbackAttack(cHitInfo* pHitInfo) {
 }
 
 MtVector3 uDDOModel::callbackReplaceHitNormal(const MtVector3& HitNormal) {
@@ -914,7 +1156,6 @@ void uDDOModel::callbackDamageAfter(cHitInfoAfter* pHitInfo) {
 }
 
 void uDDOModel::callbackHealAfter(cHitInfoAfter* pHitInfo) {
-    // Approximate from the ELF
     if (pHitInfo == nullptr) {
         return;
     }
@@ -1002,7 +1243,6 @@ void uDDOModel::callbackGuard_make(cHitInfo* pHitInfo) {
 }
 
 void uDDOModel::callbackGuard_calc(cHitInfo* pHitInfo) {
-    // Approximate from the ELF
     if (pHitInfo != nullptr) {
         if (pHitInfo->mpAtkModel != nullptr) {
             if (pHitInfo->mpDfdModel != nullptr) {
@@ -1032,7 +1272,7 @@ void uDDOModel::callbackGuard_calc(cHitInfo* pHitInfo) {
     }
 }
 
-__attribute__((weak)) void uDDOModel::callbackGuard_apply(cHitInfo* pHitInfo) {
+void uDDOModel::callbackGuard_apply(cHitInfo* pHitInfo) {
 }
 
 void uDDOModel::callbackShrink(cHitInfoAfter* pHitInfo) {
@@ -1103,7 +1343,7 @@ void uDDOModel::callbackHitStopSlow(cHitInfoAfter* pHitInfo) {
     }
 }
 
-__attribute__((weak)) void uDDOModel::callbackHitStopSlowRecv(cHitInfoAfter* pHitInfo) {
+void uDDOModel::callbackHitStopSlowRecv(cHitInfoAfter* pHitInfo) {
 }
 
 void uDDOModel::callbackAttackEnd(cHitInfoAfter* pHitInfo) {
@@ -1125,7 +1365,6 @@ void uDDOModel::callbackCatch(cHitInfo* pHitInfo) {
 }
 
 void uDDOModel::callbackCaught(cHitInfo* pHitInfo) {
-    // Approximate from the ELF
     if (getCatchCtrlPtr() != nullptr) {
         getCatchCtrlPtr()->callbackCatchHit(pHitInfo);
         cpObjCollisionBase* pObjCollision = getObjCollisionPtr();
@@ -1196,10 +1435,10 @@ void uDDOModel::callbackCheckedTest(cHitInfo* pHitInfo) {
     pObjCollision->mHitTestFlag.mCheckedHit = pObjCollision->mHitTestFlag.mCheckedHit | t0;
 }
 
-__attribute__((weak)) void uDDOModel::callbackHeal(cHitInfo* pHitInfo) {
+void uDDOModel::callbackHeal(cHitInfo* pHitInfo) {
 }
 
-__attribute__((weak)) void uDDOModel::callbackHealed(cHitInfo* pHitInfo) {
+void uDDOModel::callbackHealed(cHitInfo* pHitInfo) {
 }
 
 void uDDOModel::callbackHealedAfter(cHitInfoAfter* pHitInfo) {
@@ -1234,7 +1473,6 @@ void uDDOModel::callbackHealedTest(cHitInfo* pHitInfo) {
 }
 
 void uDDOModel::callbackPush(uDDOModel* pModel, const MtVector3& push) {
-    // Approximate from the ELF
     if (pModel == nullptr) {
         return;
     }
@@ -1247,10 +1485,10 @@ void uDDOModel::callbackPush(uDDOModel* pModel, const MtVector3& push) {
     getObjCollisionPtr()->mHitFlag.mPushHit = static_cast<unsigned int>(static_cast<unsigned long>(getObjCollisionPtr()->mHitFlag.mPushHit) | (1ul << static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(pModel->getObjCollisionPtr()) + 704)) & 31)));
 }
 
-__attribute__((weak)) void uDDOModel::callbackChangePartsBit(BitData bitData) {
+void uDDOModel::callbackChangePartsBit(BitData bitData) {
 }
 
-__attribute__((weak)) void uDDOModel::callbackGuard_Local(cHitInfo* pHitInfo) {
+void uDDOModel::callbackGuard_Local(cHitInfo* pHitInfo) {
 }
 
 u32 uDDOModel::replaceCollisionAttr(u32 attr, const cCollNode* pCollNode) {
@@ -1289,9 +1527,12 @@ bool uDDOModel::isDead() const {
     }
 }
 
-__attribute__((weak)) bool uDDOModel::isDead(u32 index) const {
-    DDON_STUB("uDDOModel::isDead")
-    return {};
+bool uDDOModel::isDead(u32 index) const {
+    if (getHpDamageCtrlPtr() != nullptr) {
+        return getHpDamageCtrlPtr()->isDead(index);
+    } else {
+        return false;
+    }
 }
 
 bool uDDOModel::isDeadDying() {
@@ -1397,14 +1638,106 @@ u32 uDDOModel::getLv() {
     return static_cast<u32>(cContextInterface::getLv(mContextInterface.mpContextInstance, mContextInterface.mpContextCharacter));
 }
 
-__attribute__((weak)) void uDDOModel::callDamageFuncs(cHitInfo* pHitInfo) {
-    DDON_STUB("uDDOModel::callDamageFuncs")
-    /* stub */
+void uDDOModel::callDamageFuncs(cHitInfo* pHitInfo) {
+    if (pHitInfo == nullptr) {
+        return;
+    }
+    if (pHitInfo->mpAtkModel == nullptr || !pHitInfo->mpAtkModel->isEnable()) {
+        return;
+    }
+    if (pHitInfo->getAttackParam() != nullptr) {
+        const cAttackParam* pAttackPara = pHitInfo->getAttackParam();
+        if (checkCalc(pAttackPara)) {
+            return;
+        }
+    }
+    if (checkCalcDamageCancel(pHitInfo)) {
+        return;
+    }
+    u32 AtkAttr = pHitInfo->mpAtkModel->replaceCollisionAttr(pHitInfo->mpAtkNode->getCollNode()->getAttr(), pHitInfo->mpAtkNode->getCollNode());
+    if (AtkAttr & 3) {
+        callbackDamage(pHitInfo);
+    } else if (AtkAttr & 0x400) {
+        callbackHeal(pHitInfo);
+    }
+    cDamageMsg dmMsg;
+    callbackDamage_Register(pHitInfo, &dmMsg);
+    nObjCollision::CALC_DAMADE_MODE calcMode[nObjCollision::KIND_NUM];
+    uDDOModel* pAttacker = pHitInfo->mpAtkModel;
+    if (pAttacker != nullptr && pAttacker->isShlBase()) {
+        uShlBase* pShl = static_cast<uShlBase*>(pAttacker);
+        pAttacker = pShl->getOwner();
+    }
+    for (u32 i = 0; i < nObjCollision::KIND_NUM; i++) {
+        calcMode[i] = sObjCollision::getInstance()->getCalcMode(pAttacker, pHitInfo->mpDfdModel, static_cast<nObjCollision::CALC_DAMADE_KIND>(i));
+    }
+    if (AtkAttr & 3) {
+        switch (calcMode[nObjCollision::KIND_CALC_DMAGE]) {
+        case nObjCollision::MODE_LOCAL_ACT: {
+            addDamageMsg(dmMsg);
+            cContextInterface& constext = mContextInterface;
+            constext.addServerDamageMsg(&dmMsg);
+            constext.setIsServerDamage();
+            return;
+        }
+        case nObjCollision::MODE_SEND:
+            setDmInfoToContext(&dmMsg);
+            mContextInterface.setIsSlaveDamage();
+            break;
+        }
+    } else if (AtkAttr & 0x400) {
+        if (calcMode[nObjCollision::KIND_CALC_HEAL] == nObjCollision::MODE_LOCAL_ACT) {
+            addDamageMsg(dmMsg);
+            return;
+        }
+    }
+    bool isEnd = true;
+    for (u32 i = nObjCollision::KIND_CALL_SE_EFF; i < nObjCollision::KIND_NUM; i++) {
+        if (calcMode[i] != nObjCollision::MODE_NON) {
+            isEnd = false;
+            break;
+        }
+    }
+    if (isEnd) {
+        return;
+    }
+    cHitInfoAfter hitInfo;
+    hitInfo.makeInfoFromDmMsg(&dmMsg, this);
+    if (AtkAttr & 0x400) {
+        callHealedAfterFuncs(&hitInfo, true);
+    } else {
+        callDamageAfterFuncs(&hitInfo, true);
+    }
 }
 
-__attribute__((weak)) void uDDOModel::callDamageAfterFuncs(cHitInfoAfter* pHitInfo, bool isApply) {
-    DDON_STUB("uDDOModel::callDamageAfterFuncs")
-    /* stub */
+void uDDOModel::callDamageAfterFuncs(cHitInfoAfter* pHitInfo, bool isApply) {
+    if (pHitInfo == nullptr) {
+        return;
+    }
+    checkReplaceInfo(*pHitInfo);
+    uDDOModel* pAttacker = pHitInfo->mCommonInfo.getAttckerPtr();
+    if (pAttacker != nullptr) {
+        pAttacker->callbackAttackBefore(pHitInfo);
+    }
+    callbackDamageAfter_make(pHitInfo);
+    callbackDamageAfter_makeEnd(pHitInfo);
+    callbackDamageAfter_calc(pHitInfo);
+    callbackDamageAfter_calcEnd(pHitInfo);
+    if (isApply) {
+        callbackDamageAfter_apply(pHitInfo);
+    }
+    if (pAttacker != nullptr) {
+        pAttacker->callbackAttackEnd(pHitInfo);
+        nObjCollision::CALC_DAMADE_MODE calcMode[nObjCollision::KIND_NUM];
+        for (u32 i = 0; i < nObjCollision::KIND_NUM; i++) {
+            calcMode[i] = sObjCollision::getInstance()->getCalcMode(pAttacker, pHitInfo->mCommonInfo.mpDfdModel, static_cast<nObjCollision::CALC_DAMADE_KIND>(i));
+        }
+        applyDamageVisual(pHitInfo, calcMode);
+    }
+    cpObjCollisionBase* pObjCollision = getObjCollisionPtr();
+    if (pObjCollision != nullptr) {
+        pObjCollision->mHitFlag.mDamageHit |= pObjCollision->getHitGroupAtk(pHitInfo);
+    }
 }
 
 __attribute__((weak)) void uDDOModel::callHealedAfterFuncs(cHitInfoAfter* pHitInfo, bool isApply) {
@@ -1459,7 +1792,7 @@ void uDDOModel::makeBlowShrinkAttackInfoShl(cBlowShrinkDmInfo* pInfo, uDDOModel*
     makeBlowShrinkAttackInfoCom(pInfo, pAttacker, pDefender, atkAdjustUniqueId);
 }
 
-__attribute__((weak)) void uDDOModel::makeBlowShrinkAttackInfoCom(cBlowShrinkDmInfo* pInfo, uDDOModel* pAttacker, uDDOModel* pDefender, u32 atkAdjustUniqueId) {
+void uDDOModel::makeBlowShrinkAttackInfoCom(cBlowShrinkDmInfo* pInfo, uDDOModel* pAttacker, uDDOModel* pDefender, u32 atkAdjustUniqueId) {
     if (pInfo == nullptr) {
         return;
     }
@@ -1492,7 +1825,7 @@ void uDDOModel::makeOcdAttackInfo(cHitInfoAfter* pHitInfo) {
     makeOcdAttackInfoCom(pHitInfo);
 }
 
-__attribute__((weak)) void uDDOModel::makeOcdAttackInfoCom(cHitInfoAfter* pHitInfo) {
+void uDDOModel::makeOcdAttackInfoCom(cHitInfoAfter* pHitInfo) {
     if (pHitInfo == nullptr) {
         return;
     }
@@ -1529,7 +1862,7 @@ __attribute__((weak)) void uDDOModel::addDamageMsg(const cDamageMsg& msg) {
     /* stub */
 }
 
-__attribute__((weak)) void uDDOModel::clearDamageMsg() {
+void uDDOModel::clearDamageMsg() {
     mDamageMsgArray.deleteAll(false);
 }
 
@@ -1553,7 +1886,6 @@ void uDDOModel::makeGuardAttackInfo(cHitInfo* pHitInfo) {
 }
 
 void uDDOModel::makeGuardDefenceInfo(cHitInfo* pHitInfo) {
-    // Approximate from the ELF
     if (pHitInfo == nullptr) {
         return;
     }
@@ -1566,24 +1898,172 @@ void uDDOModel::makeGuardDefenceInfo(cHitInfo* pHitInfo) {
     pHitInfo->mpGuardInfo->mGuardDefenceWep = t1;
 }
 
-__attribute__((weak)) void uDDOModel::calcGuard(cHitInfo* pHitInfo) {
-    DDON_STUB("uDDOModel::calcGuard")
-    /* stub */
+void uDDOModel::calcGuard(cHitInfo* pHitInfo) {
+    if (pHitInfo == nullptr || pHitInfo->mpGuardInfo == nullptr || pHitInfo->mpGuardInfo->mpBlowShrinkInfo == nullptr) {
+        return;
+    }
+    const cAttackParam* pAttackParam = pHitInfo->getAttackParam();
+    const cAttackParam* pDefendParam = pHitInfo->getDefendParam();
+    if (pAttackParam == nullptr || pDefendParam == nullptr) {
+        return;
+    }
+    const f32 baseShrink = pHitInfo->mpGuardInfo->mpBlowShrinkInfo->calcBaseShrinkAttack(pAttackParam);
+    const f32 baseBlow = pHitInfo->mpGuardInfo->mpBlowShrinkInfo->calcBaseBlowAttack(pAttackParam);
+    f32 baseAttackSave = 0.0f;
+    uDDOModel* pAttacker = pHitInfo->mpAtkModel;
+    uDDOModel* pDefender = pHitInfo->mpDfdModel;
+    if (pAttacker != nullptr && pAttacker->isHuman()) {
+        uHuman* pHuman = static_cast<uHuman*>(pAttacker);
+        const cDmJobAdjParam* pAtkDmJobAdjParam = sObjCollision::getInstance()->getDmJobAdjParam(pHuman->getJob());
+        baseAttackSave = pHitInfo->mpGuardInfo->mpBlowShrinkInfo->calcSaveShrinkBlowAttack(pAtkDmJobAdjParam, pDefender);
+    }
+    f32 baseAttack = baseShrink > baseBlow ? baseShrink : baseBlow;
+    baseAttack -= baseAttackSave;
+    if (baseAttack < 1.1920929e-07f) {
+        baseAttack = 0.0f;
+    }
+    f32 attackAdj = 0.0f;
+    for (u32 i = 0; i < nObjCollision::GUARD_ATTACK_ADJ_TYPE_NUM; i++) {
+        const nObjCollision::GUARD_ATTACK_ADJ_TYPE type = static_cast<nObjCollision::GUARD_ATTACK_ADJ_TYPE>(i);
+        f32 adj = pHitInfo->mpGuardInfo->getGuardAttackAdj(type);
+        const f32 max = sObjCollision::getInstance()->getGuardAtkAdjMax(type);
+        const f32 min = sObjCollision::getInstance()->getGuardAtkAdjMin(type);
+        if (adj > max) {
+            adj = max;
+        }
+        if (adj < min) {
+            adj = min;
+        }
+        attackAdj += adj;
+    }
+    const f32 atkMax = sObjCollision::getInstance()->getGuardAtkAdjMax(nObjCollision::GUARD_ATTACK_ADJ_SUM);
+    const f32 atkMin = sObjCollision::getInstance()->getGuardAtkAdjMin(nObjCollision::GUARD_ATTACK_ADJ_SUM);
+    if (attackAdj > atkMax) {
+        attackAdj = atkMax;
+    }
+    if (attackAdj < atkMin) {
+        attackAdj = atkMin;
+    }
+    attackAdj += 1.0f;
+    if (attackAdj < 1.1920929e-07f) {
+        attackAdj = 0.0f;
+    }
+    const f32 guardAttack = baseAttack * attackAdj;
+    f32 baseDefence = pHitInfo->mpGuardInfo->mGuardDefenceBase + pHitInfo->mpGuardInfo->mGuardDefenceWep;
+    baseDefence *= pDefendParam->mGuardActionRate;
+    baseDefence += pDefendParam->mGuardDefence2;
+    if (baseDefence > 1.1920929e-07f) {
+        baseDefence += pHitInfo->mpGuardInfo->mPawnAdjGuardDefenceBase;
+    }
+    f32 defenceAdj = 0.0f;
+    for (u32 i = 0; i < nObjCollision::GUARD_DEFENCE_ADJ_TYPE_NUM; i++) {
+        const nObjCollision::GUARD_DEFENCE_ADJ_TYPE type = static_cast<nObjCollision::GUARD_DEFENCE_ADJ_TYPE>(i);
+        f32 adj = pHitInfo->mpGuardInfo->getGuardDefenceAdj(type);
+        const f32 max = sObjCollision::getInstance()->getGuardDefAdjMax(type);
+        const f32 min = sObjCollision::getInstance()->getGuardDefAdjMin(type);
+        if (adj > max) {
+            adj = max;
+        }
+        if (adj < min) {
+            adj = min;
+        }
+        defenceAdj += adj;
+    }
+    const f32 defMax = sObjCollision::getInstance()->getGuardDefAdjMax(nObjCollision::GUARD_DEFENCE_ADJ_SUM);
+    const f32 defMin = sObjCollision::getInstance()->getGuardDefAdjMin(nObjCollision::GUARD_DEFENCE_ADJ_SUM);
+    if (attackAdj > defMax) {
+        defenceAdj = defMax;
+    }
+    if (attackAdj < defMin) {
+        defenceAdj = defMin;
+    }
+    defenceAdj += 1.0f;
+    if (defenceAdj < 1.1920929e-07f) {
+        defenceAdj = 0.0f;
+    }
+    const f32 guardDefence = baseDefence * defenceAdj;
+    if (guardDefence >= guardAttack) {
+        pHitInfo->mpGuardInfo->mGuardDefenceResultType = 1;
+    } else {
+        pHitInfo->mpGuardInfo->mGuardDefenceResultType = 2;
+    }
+    pHitInfo->mpGuardInfo->mGuardAttack = guardAttack;
+    pHitInfo->mpGuardInfo->mGuardDefence = guardDefence;
 }
 
-__attribute__((weak)) void uDDOModel::applyDamageVisual(cHitInfoAfter* pHitInfo, nObjCollision::CALC_DAMADE_MODE* mode) {
-    DDON_STUB("uDDOModel::applyDamageVisual")
-    /* stub */
+void uDDOModel::applyDamageVisual(cHitInfoAfter* pHitInfo, nObjCollision::CALC_DAMADE_MODE* mode) {
+    if (pHitInfo->mIsReceiveInfo) {
+        return;
+    }
+    if (!pHitInfo->isUseVisualEffect()) {
+        return;
+    }
+    cpHpDamageCtrl* pHpDamageCtrl = getHpDamageCtrlPtr();
+    if (mode[2] == nObjCollision::MODE_LOCAL_ACT) {
+        if (pHpDamageCtrl != nullptr) {
+            pHpDamageCtrl->playDamageEff(pHitInfo);
+            pHpDamageCtrl->playDamageSe(pHitInfo);
+        }
+        cpOcdCtrl* pOcdCtrl = getOcdCtrlPtr();
+        if (pOcdCtrl != nullptr) {
+            pOcdCtrl->callbackApplyDamageVisual(pHitInfo);
+        }
+    }
+    if (mode[3] == nObjCollision::MODE_LOCAL_ACT && pHpDamageCtrl != nullptr) {
+        pHpDamageCtrl->dispDamageGUI(pHitInfo);
+    }
+    if (mode[4] == nObjCollision::MODE_LOCAL_ACT) {
+        checkHitStopSlow(pHitInfo);
+    }
 }
 
-__attribute__((weak)) void uDDOModel::applyHealVisual(cHitInfoAfter* pHitInfo, nObjCollision::CALC_DAMADE_MODE* mode) {
-    DDON_STUB("uDDOModel::applyHealVisual")
-    /* stub */
+void uDDOModel::applyHealVisual(cHitInfoAfter* pHitInfo, nObjCollision::CALC_DAMADE_MODE* mode) {
+    if (!pHitInfo->mIsReceiveInfo && pHitInfo->mCommonInfo.mpAttackParam != nullptr) {
+        sEffectExt::EfcParam param;
+        param.setParent(this, 0);
+        if (!mOutLineCtrl.isExecute()) {
+            static_cast<sEffectExt*>(sEffect::getInstance())->setCommonEffect(1, 0, param, nullptr, 0u);
+        }
+        mOutLineCtrl.setup(this, 1u, 120.0f);
+    }
 }
 
-__attribute__((weak)) void uDDOModel::checkHitStopSlow(cHitInfoAfter* pHitInfo) {
-    DDON_STUB("uDDOModel::checkHitStopSlow")
-    /* stub */
+void uDDOModel::checkHitStopSlow(cHitInfoAfter* pHitInfo) {
+    if (pHitInfo == nullptr) {
+        return;
+    }
+    if (pHitInfo->mCommonInfo.mpDfdModel == nullptr) {
+        return;
+    }
+    uDDOModel* pAttacker = pHitInfo->mCommonInfo.getAttckerPtr();
+    if (pAttacker == nullptr) {
+        return;
+    }
+    if (pHitInfo->mCommonInfo.mpAttackParam == nullptr) {
+        return;
+    }
+    if (pHitInfo->mCommonInfo.mpAttackParam->mHitStopTime > 0.0f) {
+        if (pHitInfo->mCommonInfo.mIsAttackerShl) {
+            pAttacker->callbackShlHitStop(pHitInfo);
+        } else {
+            pAttacker->callbackHitStopSlow(pHitInfo);
+        }
+        if (!pHitInfo->mCommonInfo.mpDfdModel->mIsOmModel) {
+            pHitInfo->mCommonInfo.mpDfdModel->callbackHitStopSlowRecv(pHitInfo);
+        }
+    }
+    if (pHitInfo->mHpDamageInfo.mDamage <= 0.0f && pHitInfo->mLocalInfo.isForceHitStop()) {
+        pHitInfo->mCommonInfo.mHitStopSlowResultType = 3;
+    }
+    if (pHitInfo->mCommonInfo.mHitStopSlowResultType == 0) {
+        return;
+    }
+    if (!pHitInfo->mCommonInfo.mIsAttackerShl || (pHitInfo->mCommonInfo.mpAttackParam->mHitStopFlag2 & 1)) {
+        pAttacker->playHitStopSlow(pHitInfo);
+    }
+    if (!pHitInfo->mCommonInfo.mpDfdModel->mIsOmModel) {
+        pHitInfo->mCommonInfo.mpDfdModel->playHitStopSlow(pHitInfo);
+    }
 }
 
 void uDDOModel::attackParamReplace(cHitInfo* pHitInfo, s32 offset) const {
@@ -1616,13 +2096,58 @@ void uDDOModel::buildComponent() {
     mIsCreatedFromNewDDOModel = true;
 }
 
-__attribute__((weak)) void uDDOModel::releaseTouchTarget(uDDOModel* pRelease, nDDOModel::TOUCH_RELEASE_TYPE type) {
-    DDON_STUB("uDDOModel::releaseTouchTarget")
-    /* stub */
+void uDDOModel::releaseTouchTarget(uDDOModel* pRelease, nDDOModel::TOUCH_RELEASE_TYPE type) {
+    // Approximate from the ELF
+    size_t v0_0 = mTouchedArray.mBufferPt;
+    if (static_cast<unsigned int>(v0_0) == 0) {
+        return;
+    } else {
+        u32 i = 0;
+        size_t v2_0;
+        for (;;) {
+            if (pRelease != mTouchedArray.mBuffer[i]) {
+                if ((i + 1u) < static_cast<unsigned int>(v0_0)) {
+                    i = i + 1u;
+                } else {
+                    break;
+                }
+            } else {
+                if (!mTouchedArray.mAutoDelete) {
+                    v2_0 = v0_0;
+                } else {
+                    if (pRelease == nullptr) {
+                        v2_0 = v0_0;
+                    } else {
+                        delete pRelease;
+                        v2_0 = mTouchedArray.mBufferPt;
+                    }
+                }
+                goto region_8de0b2;
+            }
+        }
+        return;
+        region_8de0b2:;
+        size_t v3_0 = v2_0;
+        u32 v3_1 = i + 1u;
+        for (u32 v3_3 = i;;) {
+            if (v3_1 >= static_cast<unsigned int>(v3_0)) {
+                break;
+            } else {
+                mTouchedArray.mBuffer[v3_3] = mTouchedArray.mBuffer[v3_1];
+                v3_0 = mTouchedArray.mBufferPt;
+                v3_3 = v3_1;
+                v3_1 += 1u;
+            }
+        }
+        mTouchedArray.mBufferPt = v3_0 - 1ul;
+        if (this == pRelease->mpTouchTarget) {
+            pRelease->mpTouchTarget = nullptr;
+        }
+        return;
+    }
 }
 
 void uDDOModel::setTouch(uDDOModel* pReqOwner, bool isTouchSave) {
-    // Approximate from the ELF
     if (pReqOwner == nullptr) {
         return;
     }
@@ -1637,9 +2162,16 @@ void uDDOModel::setTouch(uDDOModel* pReqOwner, bool isTouchSave) {
     }
 }
 
-__attribute__((weak)) void uDDOModel::requestReleaseTouch(uDDOModel* pRelease, nDDOModel::TOUCH_RELEASE_TYPE type) {
-    DDON_STUB("uDDOModel::requestReleaseTouch")
-    /* stub */
+void uDDOModel::requestReleaseTouch(uDDOModel* pRelease, nDDOModel::TOUCH_RELEASE_TYPE type) {
+    if (pRelease != nullptr) {
+        for (unsigned int i0_0 = 0; i0_0 <= 7u; i0_0 = i0_0 + 1u) {
+            if (mTouchRelReqArray.elems[i0_0].mpRelease == nullptr) {
+                mTouchRelReqArray.elems[i0_0].mpRelease = pRelease;
+                mTouchRelReqArray.elems[i0_0].mTouchReleaseType = type;
+                return;
+            }
+        }
+    }
 }
 
 void uDDOModel::clearTouchType(nDDOModel::TOUCH_TYPE type) {
@@ -1656,17 +2188,15 @@ u32 uDDOModel::getScrFilter() {
     if (getScrCollisionPtr() != nullptr) {
         return getScrCollisionPtr()->getFilter();
     } else {
-        if ((this->mUnitId & 32u) != 0) {
+        if (this->mIsShlBase) {
             uShlBase* pShl = static_cast<uShlBase*>(this);
             if (pShl->getOwner() != nullptr) {
                 if (pShl->getOwner()->getScrCollisionPtr() != nullptr) {
                     return pShl->getOwner()->getScrCollisionPtr()->getFilter();
                 }
             }
-            return 0x20000000;
-        } else {
-            return 0x20000000;
         }
+        return 0x20000000;
     }
 }
 
@@ -1810,7 +2340,6 @@ const MtQuaternion& uDDOModel::getFinalQuat() {
 }
 
 f32 uDDOModel::getFinalAngleY() {
-    // Approximate from the ELF
     if (mpRotateCtrl != nullptr) {
         return mpRotateCtrl->getFinalAngleY();
     } else {
@@ -1826,9 +2355,12 @@ void uDDOModel::setLayoutId(const nLayout::stLayoutID& layoutID) {
     getLayoutPtr()->mLayoutId.mLayoutID = layoutID.mLayoutID;
 }
 
-__attribute__((weak)) const nLayout::stLayoutID uDDOModel::getLayoutId() const {
-    DDON_STUB("uDDOModel::getLayoutId")
-    __builtin_unreachable();
+const nLayout::stLayoutID uDDOModel::getLayoutId() const {
+    nLayout::stLayoutID layout;
+    if (getLayoutPtr() != nullptr) {
+        return getLayoutPtr()->mLayoutId;
+    }
+    return layout;
 }
 
 void uDDOModel::setSetNo(s32 no) {
@@ -1883,7 +2415,7 @@ u32 uDDOModel::getQuestId() {
     }
 }
 
-__attribute__((weak)) void uDDOModel::callbackCreateShl(uShlBase* pShl) {
+void uDDOModel::callbackCreateShl(uShlBase* pShl) {
 }
 
 bool uDDOModel::chkJointForEditDelete(u32 jntNo) {
@@ -1898,7 +2430,6 @@ void uDDOModel::requestOutline(u32 outlineType) {
 }
 
 void uDDOModel::requestCommandCacheReset() {
-    // Approximate from the ELF
     mCommandCacheOffNow = true;
     if (mpEquip != nullptr) {
         uArmor* t0 = mpEquip->getArmor(0u);
@@ -2111,7 +2642,6 @@ void uDDOModel::setNowAtkAdjustUniqueId(u16 uniqueId) {
 }
 
 nCatch::CATCH_TYPE uDDOModel::getCatchType() {
-    // Approximate from the ELF
     if (getCatchCtrlPtr() != nullptr) {
         return static_cast<nCatch::CATCH_TYPE>(getCatchCtrlPtr()->mCatchType);
     } else {
@@ -2221,7 +2751,7 @@ cState* uDDOModel::getActionState() const {
     }
 }
 
-__attribute__((weak)) void uDDOModel::catchAbnormalCondition(u32 condition, f32 activeTime, nObjCondition::OCD_REASON reason, f32 cacheTime, bool isItem, nObjCondition::IMMUNE_BOOST_LV boostLv) {
+void uDDOModel::catchAbnormalCondition(u32 condition, f32 activeTime, nObjCondition::OCD_REASON reason, f32 cacheTime, bool isItem, nObjCondition::IMMUNE_BOOST_LV boostLv) {
     cpOcdCtrl* pOcdCtrl = getOcdCtrlPtr();
     if (!pOcdCtrl) {
         return;
@@ -2263,9 +2793,26 @@ __attribute__((weak)) void uDDOModel::catchAbnormalCondition(u32 condition, f32 
     pOcdCtrl->reqOcdApplyCustom(condition, reqInfo, reason, cacheTime, 0);
 }
 
-__attribute__((weak)) void uDDOModel::catchAbnormalCondition(u32 condition, nObjCondition::OCD_REASON reason, f32 cacheTime, bool isForce) {
-    DDON_STUB("uDDOModel::catchAbnormalCondition")
-    /* stub */
+void uDDOModel::catchAbnormalCondition(u32 condition, nObjCondition::OCD_REASON reason, f32 cacheTime, bool isForce) {
+    cpOcdCtrl* pOcdCtrl = getOcdCtrlPtr();
+    if (pOcdCtrl == nullptr) {
+        return;
+    }
+    if (this->mIsHuman) {
+        if (static_cast<uHuman*>(this)->cheackCanReqOcd(condition)) {
+            if (isForce) {
+                pOcdCtrl->reqOcdApply(condition, reason, cacheTime, 0u, nObjCollision::INV_THROUGH_TYPE_NONE);
+            } else {
+                pOcdCtrl->reqOcdApplyForce(condition, reason, cacheTime);
+            }
+        }
+    } else {
+        if (isForce) {
+            pOcdCtrl->reqOcdApply(condition, reason, cacheTime, 0u, nObjCollision::INV_THROUGH_TYPE_NONE);
+        } else {
+            pOcdCtrl->reqOcdApplyForce(condition, reason, cacheTime);
+        }
+    }
 }
 
 void uDDOModel::recoverAbnormalCondition(u32 condition) {
@@ -2344,69 +2891,20 @@ __attribute__((weak)) cGeneralPoint* uDDOModel::getGeneralPointFast() {
 }
 
 void uDDOModel::releaseAsyncArc() {
-    // Approximate from the ELF
-    if (mAsyncArc.mLength == 0) {
-        if (mAsyncArc.mpArray != nullptr) {
-            MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mAsyncArc.mpArray));
-        }
-        mAsyncArc.mpArray = nullptr;
-        mAsyncArc.mBufsiz = 0;
-        mAsyncArc.mLength = 0;
-        return;
-    } else {
-        unsigned int i0_3 = 0;
-        u32 v1_0;
-        for (;;) {
-            MtObject* t0 = mAsyncArc.getBuffer()[static_cast<int>(i0_3)];
-            static_cast<cAsyncArc*>(t0)->releaseArc();
-            static_cast<cAsyncArc*>(t0)->cancelArc();
-            v1_0 = mAsyncArc.mLength;
-            if ((i0_3 + 1u) < v1_0) {
-                i0_3 += 1u;
-            } else {
-                break;
-            }
-        }
-        if (v1_0 == 0) {
-            if (mAsyncArc.mpArray != nullptr) {
-                MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mAsyncArc.mpArray));
-            }
-            mAsyncArc.mpArray = nullptr;
-            mAsyncArc.mBufsiz = 0;
-            mAsyncArc.mLength = 0;
-            return;
-        } else {
-            u32 v2_0 = v1_0;
-            unsigned int i2_3 = 0;
-            u32 v3_0;
-            for (;;) {
-                if (mAsyncArc.mpArray[i2_3] == nullptr) {
-                    v3_0 = v2_0;
-                } else {
-                    delete mAsyncArc.mpArray[i2_3];
-                    v3_0 = mAsyncArc.mLength;
-                }
-                if ((i2_3 + 1u) < v3_0) {
-                    v2_0 = v3_0;
-                    i2_3 += 1u;
-                } else {
-                    break;
-                }
-            }
-            if (mAsyncArc.mpArray != nullptr) {
-                MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mAsyncArc.mpArray));
-            }
-            mAsyncArc.mpArray = nullptr;
-            mAsyncArc.mBufsiz = 0;
-            mAsyncArc.mLength = 0;
-            return;
-        }
+    for (u32 i = 0; i < mAsyncArc.length(); i++) {
+        cAsyncArc* pAR = mAsyncArc[i];
+        pAR->releaseArc();
+        pAR->cancelArc();
     }
+    mAsyncArc.deleteAll(true);
 }
 
-__attribute__((weak)) void uDDOModel::setArcPtr(rArchive* ptr, ARC_TAGID tag) {
-    DDON_STUB("uDDOModel::setArcPtr")
-    /* stub */
+void uDDOModel::setArcPtr(rArchive* ptr, ARC_TAGID tag) {
+    if (ptr != nullptr) {
+        cAsyncArc* pAA = new (16u) cAsyncArc;
+        pAA->setArcPtr(ptr, tag, 0u);
+        mAsyncArc.add(pAA);
+    }
 }
 
 bool uDDOModel::checkCalc(const cAttackParam* pAtkParam) {
@@ -2417,7 +2915,7 @@ inline uDDOModel::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 
 
 uDDOModel::MyDTI uDDOModel::DTI("uDDOModel", &::uModel::DTI, 9328ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uDDOModel::MyDTI::newInstance() const {
+MtObject* uDDOModel::MyDTI::newInstance() const {
     return new (16u) uDDOModel;
 }
 

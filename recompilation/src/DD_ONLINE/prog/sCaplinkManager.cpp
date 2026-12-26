@@ -1,9 +1,11 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <_pthread.h>
+#include <sce_atomic.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <system_error>
 #include "sCaplinkManager.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCharSet.h"
@@ -95,6 +97,9 @@
 #include "../../XFramework/nAutomation.h"
 #include "nCharacterData.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/rGUIMessage.h"
 #include "sDialogBase.h"
 #include "../../XFramework/sGUI.h"
@@ -129,7 +134,7 @@ void sCaplinkManager::createProperty(MtPropertyList& s) {
     this->cSystem::createProperty(s);
 }
 
-__attribute__((weak)) void sCaplinkManager::reset() {
+void sCaplinkManager::reset() {
 }
 
 __attribute__((weak)) void sCaplinkManager::move() {
@@ -217,14 +222,20 @@ MT_CTSTR sCaplinkManager::getContentId() {
     return "DDO";
 }
 
-__attribute__((weak)) MT_CTSTR sCaplinkManager::getHpUrl() {
-    DDON_STUB("sCaplinkManager::getHpUrl")
-    return {};
+MT_CTSTR sCaplinkManager::getHpUrl() {
+    const nLoginSession::CPacket_L2C_GET_LOGIN_SETTING_RES* t0 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getLoginServer()->getGetGameSettingPacket();
+    for (u32 i = 0; i < t0->m_LoginSetting.m_UrlInfoList.length(); i++) {
+        const CDataURLInfo* t1 = t0->m_LoginSetting.m_UrlInfoList[i];
+        if (t1 != nullptr && t1->m_unType == 16) {
+            return t1->m_wstrUrl.value != nullptr ? reinterpret_cast<const char*>(t1->m_wstrUrl.value->str) : "";
+        }
+    }
+    return "";
 }
 
-__attribute__((weak)) void sCaplinkManager::addListener(nCaplink::ContextListener* pListener, sCaplinkManager::CALLBACK_FUNC pCallback) {
-    DDON_STUB("sCaplinkManager::addListener")
-    /* stub */
+void sCaplinkManager::addListener(nCaplink::ContextListener* pListener, sCaplinkManager::CALLBACK_FUNC pCallback) {
+    mListener.add(new (16u) cCaplinkListenerQueue(pListener, pCallback, mIsNoDispError));
+    mIsNoDispError = false;
 }
 
 void sCaplinkManager::updateListener() {
@@ -252,7 +263,7 @@ void sCaplinkManager::updateListener() {
             u32 v4_0;
             u32 v5_0;
             for (;;) {
-                if (!static_cast<sCaplinkManager::cCaplinkListenerQueue*>(mListener.getBuffer()[v2_10])->isEnd()) {
+                if (!static_cast<cCaplinkListenerQueue*>(mListener.getBuffer()[v2_10])->isEnd()) {
                     v5_0 = v2_0;
                 } else {
                     if (mListener.mAutoDelete) {
@@ -316,7 +327,6 @@ void sCaplinkManager::updateListener() {
 }
 
 bool sCaplinkManager::isDispErrorDialog() {
-    // Approximate from the ELF
     if (mListener.mLength != 0) {
         u32 i = 0;
         do {
@@ -334,7 +344,7 @@ __attribute__((weak)) void sCaplinkManager::loginCogKey(MT_CTSTR session_key, MT
     /* stub */
 }
 
-__attribute__((weak)) void sCaplinkManager::loginCogKeyCallback() {
+void sCaplinkManager::loginCogKeyCallback() {
     const nCaplink::cUserBaseInfo* pInfo = reinterpret_cast<const nCaplink::cUserBaseInfo*>(reinterpret_cast<const char*>(&mLoginCogKeyAns) + 0x28);
     const char* t1 = reinterpret_cast<const char*>(pInfo) + 0x8;
     char* t2 = reinterpret_cast<char*>(&mMyProfile.mUniqueId) + 0x4;
@@ -373,19 +383,31 @@ __attribute__((weak)) void sCaplinkManager::userSearch(s32 searchType, MT_CTSTR 
     /* stub */
 }
 
-__attribute__((weak)) void sCaplinkManager::userSearchCallback() {
+void sCaplinkManager::userSearchCallback() {
 }
 
-__attribute__((weak)) void sCaplinkManager::userProfileContentListGet(MT_CTSTR unique_id, s32 offset, s32 count) {
-    DDON_STUB("sCaplinkManager::userProfileContentListGet")
-    /* stub */
+void sCaplinkManager::userProfileContentListGet(MT_CTSTR unique_id, s32 offset, s32 count) {
+    cAutoCriticalSection(this);
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isConnectServer() && mIsConnection) {
+        init();
+        mUserProfileContentListGetAns.init();
+    } else {
+        mUserProfileContentListGetAns.init();
+        mUserProfileContentListGetAns.setStatus(nCaplink::ContextListener::STATUS_ERROR);
+        return;
+    }
+    if (mpCaplink == nullptr || unique_id == nullptr) {
+        return;
+    }
+    if (mpCaplink->reqUserProfileContentListGet(&mUserProfileContentListGetAns, unique_id, offset, count)) {
+        addListener(&mUserProfileContentListGetAns, &sCaplinkManager::userProfileContentListGetCallback);
+    }
 }
 
-__attribute__((weak)) void sCaplinkManager::userProfileContentListGetCallback() {
+void sCaplinkManager::userProfileContentListGetCallback() {
 }
 
 void sCaplinkManager::userProfileContentModify(MT_CTSTR content_id, MT_CTSTR character_name, MT_CTSTR comment, s8 online_privacy, s8 visible) {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -421,11 +443,10 @@ void sCaplinkManager::userProfileContentModify(MT_CTSTR content_id, MT_CTSTR cha
     }
 }
 
-__attribute__((weak)) void sCaplinkManager::userProfileContentModifyCallback() {
+void sCaplinkManager::userProfileContentModifyCallback() {
 }
 
 void sCaplinkManager::userProfileGet(MT_CTSTR unique_id) {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -470,24 +491,57 @@ __attribute__((weak)) void sCaplinkManager::userProfileGetCallback() {
     /* stub */
 }
 
-__attribute__((weak)) void sCaplinkManager::userProfileModify(MT_CTSTR nickname, s32 icon_id, MT_CTSTR comment, s32 timeline_skin_id, s32 profile_skin_id, s8 timeline_privacy, s8 profile_privacy, s8 captalk_privacy, s8 find_search) {
-    DDON_STUB("sCaplinkManager::userProfileModify")
-    /* stub */
+void sCaplinkManager::userProfileModify(MT_CTSTR nickname, s32 icon_id, MT_CTSTR comment, s32 timeline_skin_id, s32 profile_skin_id, s8 timeline_privacy, s8 profile_privacy, s8 captalk_privacy, s8 find_search) {
+    cAutoCriticalSection(this);
+    if (!static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isConnectServer() || !mIsConnection) {
+        mUserProfileModifyAns.::nCaplink::ContextListener::init();
+        mUserProfileModifyAns.setStatus(nCaplink::ContextListener::STATUS_ERROR);
+        return;
+    }
+    init();
+    mUserProfileModifyAns.::nCaplink::ContextListener::init();
+    if (mpCaplink == nullptr) {
+        return;
+    }
+    if (nickname == nullptr || comment == nullptr) {
+        return;
+    }
+    MT_CHAR conv_nickname[81];
+    MtMemory::clear(conv_nickname, sizeof(conv_nickname));
+    nAutomation::encodeURL(conv_nickname, nickname);
+    MT_CHAR conv_comment[513];
+    MtMemory::clear(conv_comment, sizeof(conv_comment));
+    nAutomation::encodeURL(conv_comment, comment);
+    if (mpCaplink->reqUserProfileModify(&mUserProfileModifyAns, conv_nickname, icon_id, conv_comment, timeline_skin_id, profile_skin_id, timeline_privacy, profile_privacy, captalk_privacy, find_search)) {
+        addListener(&mUserProfileModifyAns, &sCaplinkManager::userProfileModifyCallback);
+    }
 }
 
-__attribute__((weak)) void sCaplinkManager::userProfileModifyCallback() {
+void sCaplinkManager::userProfileModifyCallback() {
 }
 
-__attribute__((weak)) void sCaplinkManager::userIgnoreListGet(s32 offset, s32 count) {
-    DDON_STUB("sCaplinkManager::userIgnoreListGet")
-    /* stub */
+void sCaplinkManager::userIgnoreListGet(s32 offset, s32 count) {
+    cAutoCriticalSection(this);
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isConnectServer() && mIsConnection) {
+        init();
+        mUserIgnoreListGetAns.init();
+    } else {
+        mUserIgnoreListGetAns.init();
+        mUserIgnoreListGetAns.setStatus(nCaplink::ContextListener::STATUS_ERROR);
+        return;
+    }
+    if (mpCaplink == nullptr) {
+        return;
+    }
+    if (mpCaplink->reqUserIgnoreListGet(&mUserIgnoreListGetAns, offset, count)) {
+        addListener(&mUserIgnoreListGetAns, &sCaplinkManager::userIgnoreListGetCallback);
+    }
 }
 
-__attribute__((weak)) void sCaplinkManager::userIgnoreListGetCallback() {
+void sCaplinkManager::userIgnoreListGetCallback() {
 }
 
 void sCaplinkManager::userIgnoreRemove(MT_CTSTR unique_id) {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -517,19 +571,40 @@ void sCaplinkManager::userIgnoreRemove(MT_CTSTR unique_id) {
     }
 }
 
-__attribute__((weak)) void sCaplinkManager::userIgnoreRemoveCallback() {
+void sCaplinkManager::userIgnoreRemoveCallback() {
 }
 
-__attribute__((weak)) void sCaplinkManager::friendEntrySend(MT_CTSTR unique_id, MT_CTSTR message, s32 cause) {
-    DDON_STUB("sCaplinkManager::friendEntrySend")
-    /* stub */
+void sCaplinkManager::friendEntrySend(MT_CTSTR unique_id, MT_CTSTR message, s32 cause) {
+    cAutoCriticalSection(this);
+    if (!static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isConnectServer() || !mIsConnection) {
+        mFriendEntrySendAns.mTotal = 0;
+        mFriendEntrySendAns.mLimmit = 0;
+        mFriendEntrySendAns.::nCaplink::ContextListener::init();
+        mFriendEntrySendAns.setStatus(nCaplink::ContextListener::STATUS_ERROR);
+        return;
+    }
+    init();
+    mFriendEntrySendAns.mTotal = 0;
+    mFriendEntrySendAns.mLimmit = 0;
+    mFriendEntrySendAns.::nCaplink::ContextListener::init();
+    if (mpCaplink == nullptr) {
+        return;
+    }
+    if (unique_id == nullptr || message == nullptr) {
+        return;
+    }
+    MT_CHAR conv_message[513];
+    MtMemory::clear(conv_message, sizeof(conv_message));
+    nAutomation::encodeURL(conv_message, message);
+    if (mpCaplink->reqFriendEntrySend(&mFriendEntrySendAns, unique_id, conv_message, cause)) {
+        addListener(&mFriendEntrySendAns, &sCaplinkManager::friendEntrySendCallback);
+    }
 }
 
-__attribute__((weak)) void sCaplinkManager::friendEntrySendCallback() {
+void sCaplinkManager::friendEntrySendCallback() {
 }
 
 void sCaplinkManager::friendEntryCancel(MT_CTSTR unique_id) {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -561,27 +636,53 @@ void sCaplinkManager::friendEntryCancel(MT_CTSTR unique_id) {
     }
 }
 
-__attribute__((weak)) void sCaplinkManager::friendEntryCancelCallback() {
+void sCaplinkManager::friendEntryCancelCallback() {
 }
 
-__attribute__((weak)) void sCaplinkManager::friendEntryRecvListGet(s32 offset, s32 count) {
-    DDON_STUB("sCaplinkManager::friendEntryRecvListGet")
-    /* stub */
+void sCaplinkManager::friendEntryRecvListGet(s32 offset, s32 count) {
+    cAutoCriticalSection(this);
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isConnectServer() && mIsConnection) {
+        init();
+        mFriendEntryRecvListGetAns.init();
+    } else {
+        mFriendEntryRecvListGetAns.init();
+        mFriendEntryRecvListGetAns.setStatus(nCaplink::ContextListener::STATUS_ERROR);
+        return;
+    }
+    if (mpCaplink == nullptr) {
+        return;
+    }
+    MT_CTSTR datetime = "1970-01-01 00:00:00";
+    if (mpCaplink->reqFriendEntryRecvListGet(&mFriendEntryRecvListGetAns, datetime, offset, count)) {
+        addListener(&mFriendEntryRecvListGetAns, &sCaplinkManager::friendEntryRecvListGetCallback);
+    }
 }
 
-__attribute__((weak)) void sCaplinkManager::friendEntryRecvListGetCallback() {
+void sCaplinkManager::friendEntryRecvListGetCallback() {
 }
 
-__attribute__((weak)) void sCaplinkManager::friendEntrySendListGet(s32 offset, s32 count) {
-    DDON_STUB("sCaplinkManager::friendEntrySendListGet")
-    /* stub */
+void sCaplinkManager::friendEntrySendListGet(s32 offset, s32 count) {
+    cAutoCriticalSection(this);
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isConnectServer() && mIsConnection) {
+        init();
+        mFriendEntrySendListGetAns.init();
+    } else {
+        mFriendEntrySendListGetAns.init();
+        mFriendEntrySendListGetAns.setStatus(nCaplink::ContextListener::STATUS_ERROR);
+        return;
+    }
+    if (mpCaplink == nullptr) {
+        return;
+    }
+    if (mpCaplink->reqFriendEntrySendListGet(&mFriendEntrySendListGetAns, offset, count)) {
+        addListener(&mFriendEntrySendListGetAns, &sCaplinkManager::friendEntrySendListGetCallback);
+    }
 }
 
-__attribute__((weak)) void sCaplinkManager::friendEntrySendListGetCallback() {
+void sCaplinkManager::friendEntrySendListGetCallback() {
 }
 
 void sCaplinkManager::friendEntryReply(MT_CTSTR unique_id, s32 reply) {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -613,19 +714,32 @@ void sCaplinkManager::friendEntryReply(MT_CTSTR unique_id, s32 reply) {
     }
 }
 
-__attribute__((weak)) void sCaplinkManager::friendEntryReplyCallback() {
+void sCaplinkManager::friendEntryReplyCallback() {
 }
 
-__attribute__((weak)) void sCaplinkManager::friendListGet(s32 offset, s32 count) {
-    DDON_STUB("sCaplinkManager::friendListGet")
-    /* stub */
+void sCaplinkManager::friendListGet(s32 offset, s32 count) {
+    cAutoCriticalSection(this);
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isConnectServer() && mIsConnection) {
+        init();
+        mFriendListGetAns.init();
+    } else {
+        mFriendListGetAns.init();
+        mFriendListGetAns.setStatus(nCaplink::ContextListener::STATUS_ERROR);
+        return;
+    }
+    if (mpCaplink == nullptr) {
+        return;
+    }
+    MT_CTSTR from_datetime = mDateFriendList.ptr();
+    if (mpCaplink->reqFriendListGet(&mFriendListGetAns, from_datetime, offset, count)) {
+        addListener(&mFriendListGetAns, &sCaplinkManager::friendListGetCallback);
+    }
 }
 
-__attribute__((weak)) void sCaplinkManager::friendListGetCallback() {
+void sCaplinkManager::friendListGetCallback() {
 }
 
 void sCaplinkManager::friendAttribute(MT_CTSTR unique_id, s8 attribute) {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -663,23 +777,51 @@ void sCaplinkManager::friendAttribute(MT_CTSTR unique_id, s8 attribute) {
     }
 }
 
-__attribute__((weak)) void sCaplinkManager::friendAttributeCallback() {
+void sCaplinkManager::friendAttributeCallback() {
 }
 
-__attribute__((weak)) void sCaplinkManager::friendTagContentListGet(s32 offset, s32 count) {
-    DDON_STUB("sCaplinkManager::friendTagContentListGet")
-    /* stub */
+void sCaplinkManager::friendTagContentListGet(s32 offset, s32 count) {
+    cAutoCriticalSection(this);
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isConnectServer() && mIsConnection) {
+        init();
+        mFriendTagContentListGetAns.init();
+    } else {
+        mFriendTagContentListGetAns.init();
+        mFriendTagContentListGetAns.setStatus(nCaplink::ContextListener::STATUS_ERROR);
+        return;
+    }
+    if (mpCaplink == nullptr) {
+        return;
+    }
+    MT_CTSTR from_datetime = mDateFriendContentTagList.ptr();
+    if (mpCaplink->reqFriendTagContentListGet(&mFriendTagContentListGetAns, from_datetime, offset, count)) {
+        addListener(&mFriendTagContentListGetAns, &sCaplinkManager::friendTagContentListGetCallback);
+    }
 }
 
-__attribute__((weak)) void sCaplinkManager::friendTagContentListGetCallback() {
+void sCaplinkManager::friendTagContentListGetCallback() {
 }
 
-__attribute__((weak)) void sCaplinkManager::friendTagFreeListGet(s32 offset, s32 count) {
-    DDON_STUB("sCaplinkManager::friendTagFreeListGet")
-    /* stub */
+void sCaplinkManager::friendTagFreeListGet(s32 offset, s32 count) {
+    cAutoCriticalSection(this);
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isConnectServer() && mIsConnection) {
+        init();
+        mFriendTagFreeListGetAns.init();
+    } else {
+        mFriendTagFreeListGetAns.init();
+        mFriendTagFreeListGetAns.setStatus(nCaplink::ContextListener::STATUS_ERROR);
+        return;
+    }
+    if (mpCaplink == nullptr) {
+        return;
+    }
+    MT_CTSTR from_datetime = mDateFriendFreeTag.ptr();
+    if (mpCaplink->reqFriendTagFreeListGet(&mFriendTagFreeListGetAns, from_datetime, offset, count)) {
+        addListener(&mFriendTagFreeListGetAns, &sCaplinkManager::friendTagFreeListGetCallback);
+    }
 }
 
-__attribute__((weak)) void sCaplinkManager::friendTagFreeListGetCallback() {
+void sCaplinkManager::friendTagFreeListGetCallback() {
 }
 
 __attribute__((weak)) void sCaplinkManager::friendTagFree(MT_CTSTR unique_id, MtArray* free_tag_alive_info_list) {
@@ -687,11 +829,10 @@ __attribute__((weak)) void sCaplinkManager::friendTagFree(MT_CTSTR unique_id, Mt
     /* stub */
 }
 
-__attribute__((weak)) void sCaplinkManager::friendTagFreeCallback() {
+void sCaplinkManager::friendTagFreeCallback() {
 }
 
 void sCaplinkManager::friendRelease(MT_CTSTR unique_id) {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -729,15 +870,28 @@ void sCaplinkManager::friendRelease(MT_CTSTR unique_id) {
     }
 }
 
-__attribute__((weak)) void sCaplinkManager::friendReleaseCallback() {
+void sCaplinkManager::friendReleaseCallback() {
 }
 
-__attribute__((weak)) void sCaplinkManager::tagListGet() {
-    DDON_STUB("sCaplinkManager::tagListGet")
-    /* stub */
+void sCaplinkManager::tagListGet() {
+    cAutoCriticalSection(this);
+    if (!static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isConnectServer() || !mIsConnection) {
+        mTagListGetAns.init();
+        mTagListGetAns.setStatus(nCaplink::ContextListener::STATUS_ERROR);
+        return;
+    }
+    init();
+    mTagListGetAns.init();
+    if (mpCaplink == nullptr) {
+        return;
+    }
+    MT_CTSTR from_datetime = mDateTag.ptr();
+    if (mpCaplink->reqTagListGet(&mTagListGetAns, from_datetime)) {
+        addListener(&mTagListGetAns, &sCaplinkManager::tagListGetCallback);
+    }
 }
 
-__attribute__((weak)) void sCaplinkManager::tagListGetCallback() {
+void sCaplinkManager::tagListGetCallback() {
 }
 
 __attribute__((weak)) void sCaplinkManager::tagModify(MtArray* tag_info_list) {
@@ -745,35 +899,78 @@ __attribute__((weak)) void sCaplinkManager::tagModify(MtArray* tag_info_list) {
     /* stub */
 }
 
-__attribute__((weak)) void sCaplinkManager::tagModifyCallback() {
+void sCaplinkManager::tagModifyCallback() {
 }
 
-__attribute__((weak)) void sCaplinkManager::contentListGet(s32 offset, s32 count) {
-    DDON_STUB("sCaplinkManager::contentListGet")
-    /* stub */
+void sCaplinkManager::contentListGet(s32 offset, s32 count) {
+    cAutoCriticalSection(this);
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isConnectServer() && mIsConnection) {
+        init();
+        mContentListGetAns.init();
+    } else {
+        mContentListGetAns.init();
+        mContentListGetAns.setStatus(nCaplink::ContextListener::STATUS_ERROR);
+        return;
+    }
+    if (mpCaplink == nullptr) {
+        return;
+    }
+    if (mpCaplink->reqContentListGet(&mContentListGetAns, offset, count)) {
+        addListener(&mContentListGetAns, &sCaplinkManager::contentListGetCallback);
+    }
 }
 
-__attribute__((weak)) void sCaplinkManager::contentListGetCallback() {
+void sCaplinkManager::contentListGetCallback() {
 }
 
-__attribute__((weak)) void sCaplinkManager::contentInviteAvailableListGet(s32 offset, s32 count) {
-    DDON_STUB("sCaplinkManager::contentInviteAvailableListGet")
-    /* stub */
+void sCaplinkManager::contentInviteAvailableListGet(s32 offset, s32 count) {
+    cAutoCriticalSection(this);
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isConnectServer() && mIsConnection) {
+        init();
+        mContentInviteAvailableListGetAns.init();
+    } else {
+        mContentInviteAvailableListGetAns.init();
+        mContentInviteAvailableListGetAns.setStatus(nCaplink::ContextListener::STATUS_ERROR);
+        return;
+    }
+    if (mpCaplink == nullptr) {
+        return;
+    }
+    if (mpCaplink->reqContentInviteAvailableListGet(&mContentInviteAvailableListGetAns, offset, count)) {
+        addListener(&mContentInviteAvailableListGetAns, &sCaplinkManager::contentInviteAvailableListGetCallback);
+    }
 }
 
-__attribute__((weak)) void sCaplinkManager::contentInviteAvailableListGetCallback() {
+void sCaplinkManager::contentInviteAvailableListGetCallback() {
 }
 
-__attribute__((weak)) void sCaplinkManager::contentInvite(MT_CTSTR unique_id, MT_CTSTR message) {
-    DDON_STUB("sCaplinkManager::contentInvite")
-    /* stub */
+void sCaplinkManager::contentInvite(MT_CTSTR unique_id, MT_CTSTR message) {
+    cAutoCriticalSection(this);
+    if (!static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isConnectServer() || !mIsConnection) {
+        mContentInviteAns.::nCaplink::ContextListener::init();
+        mContentInviteAns.setStatus(nCaplink::ContextListener::STATUS_ERROR);
+        return;
+    }
+    init();
+    mContentInviteAns.::nCaplink::ContextListener::init();
+    if (mpCaplink == nullptr) {
+        return;
+    }
+    if (unique_id == nullptr || message == nullptr) {
+        return;
+    }
+    MT_CHAR conv_message[513];
+    MtMemory::clear(conv_message, sizeof(conv_message));
+    nAutomation::encodeURL(conv_message, message);
+    if (mpCaplink->reqContentInvite(&mContentInviteAns, unique_id, "DDO", conv_message)) {
+        addListener(&mContentInviteAns, &sCaplinkManager::contentInviteCallback);
+    }
 }
 
-__attribute__((weak)) void sCaplinkManager::contentInviteCallback() {
+void sCaplinkManager::contentInviteCallback() {
 }
 
 void sCaplinkManager::contentInviteTotalGet() {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -803,19 +1000,32 @@ void sCaplinkManager::contentInviteTotalGet() {
     }
 }
 
-__attribute__((weak)) void sCaplinkManager::contentInviteTotalGetCallback() {
+void sCaplinkManager::contentInviteTotalGetCallback() {
 }
 
-__attribute__((weak)) void sCaplinkManager::contentInviteListGet(s32 offset, s32 count) {
-    DDON_STUB("sCaplinkManager::contentInviteListGet")
-    /* stub */
+void sCaplinkManager::contentInviteListGet(s32 offset, s32 count) {
+    cAutoCriticalSection(this);
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isConnectServer() && mIsConnection) {
+        init();
+        mContentInviteListGetAns.init();
+    } else {
+        mContentInviteListGetAns.init();
+        mContentInviteListGetAns.setStatus(nCaplink::ContextListener::STATUS_ERROR);
+        return;
+    }
+    if (mpCaplink == nullptr) {
+        return;
+    }
+    MT_CTSTR datetime = mDateContentInvite.ptr();
+    if (mpCaplink->reqContentInviteListGet(&mContentInviteListGetAns, datetime, offset, count)) {
+        addListener(&mContentInviteListGetAns, &sCaplinkManager::contentInviteListGetCallback);
+    }
 }
 
-__attribute__((weak)) void sCaplinkManager::contentInviteListGetCallback() {
+void sCaplinkManager::contentInviteListGetCallback() {
 }
 
 void sCaplinkManager::contentInviteRemove(MT_CTSTR unique_id, MT_CTSTR content_id) {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -849,43 +1059,118 @@ void sCaplinkManager::contentInviteRemove(MT_CTSTR unique_id, MT_CTSTR content_i
     }
 }
 
-__attribute__((weak)) void sCaplinkManager::contentInviteRemoveCallback() {
+void sCaplinkManager::contentInviteRemoveCallback() {
 }
 
-__attribute__((weak)) void sCaplinkManager::contentAchievementGet(MT_CTSTR content_id) {
-    DDON_STUB("sCaplinkManager::contentAchievementGet")
-    /* stub */
+void sCaplinkManager::contentAchievementGet(MT_CTSTR content_id) {
+    cAutoCriticalSection(this);
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isConnectServer() && mIsConnection) {
+        init();
+        mContentAchievementGetAns.init();
+    } else {
+        mContentAchievementGetAns.init();
+        mContentAchievementGetAns.setStatus(nCaplink::ContextListener::STATUS_ERROR);
+        return;
+    }
+    if (mpCaplink == nullptr || content_id == nullptr) {
+        return;
+    }
+    if (mpCaplink->reqContentAchievementGet(&mContentAchievementGetAns, content_id)) {
+        addListener(&mContentAchievementGetAns, &sCaplinkManager::contentAchievementGetCallback);
+    }
 }
 
-__attribute__((weak)) void sCaplinkManager::contentAchievementGetCallback() {
+void sCaplinkManager::contentAchievementGetCallback() {
 }
 
-__attribute__((weak)) void sCaplinkManager::contentAchievementListGet(MT_CTSTR content_id, s32 category, s32 alive, s32 orderby, s32 offset, s32 count) {
-    DDON_STUB("sCaplinkManager::contentAchievementListGet")
-    /* stub */
+void sCaplinkManager::contentAchievementListGet(MT_CTSTR content_id, s32 category, s32 alive, s32 orderby, s32 offset, s32 count) {
+    cAutoCriticalSection(this);
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isConnectServer() && mIsConnection) {
+        init();
+        mContentAchievementListGetAns.init();
+    } else {
+        mContentAchievementListGetAns.init();
+        mContentAchievementListGetAns.setStatus(nCaplink::ContextListener::STATUS_ERROR);
+        return;
+    }
+    if (mpCaplink == nullptr || content_id == nullptr) {
+        return;
+    }
+    if (mpCaplink->reqContentAchievementListGet(&mContentAchievementListGetAns, content_id, category, alive, orderby, offset, count)) {
+        addListener(&mContentAchievementListGetAns, &sCaplinkManager::contentAchievementListGetCallback);
+    }
 }
 
-__attribute__((weak)) void sCaplinkManager::contentAchievementListGetCallback() {
+void sCaplinkManager::contentAchievementListGetCallback() {
 }
 
-__attribute__((weak)) void sCaplinkManager::contentAchievementRelationGet(MT_CTSTR filtering_content_id, s32 category, s32 alive, s32 orderby, s32 offset, s32 count) {
-    DDON_STUB("sCaplinkManager::contentAchievementRelationGet")
-    /* stub */
+void sCaplinkManager::contentAchievementRelationGet(MT_CTSTR filtering_content_id, s32 category, s32 alive, s32 orderby, s32 offset, s32 count) {
+    cAutoCriticalSection(this);
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isConnectServer() && mIsConnection) {
+        init();
+        mContentAchievementRelationGetAns.init();
+    } else {
+        mContentAchievementRelationGetAns.init();
+        mContentAchievementRelationGetAns.setStatus(nCaplink::ContextListener::STATUS_ERROR);
+        return;
+    }
+    if (mpCaplink == nullptr || filtering_content_id == nullptr) {
+        return;
+    }
+    if (mpCaplink->reqContentAchievementRelationGet(&mContentAchievementRelationGetAns, filtering_content_id, category, alive, orderby, offset, count)) {
+        addListener(&mContentAchievementRelationGetAns, &sCaplinkManager::contentAchievementRelationGetCallback);
+    }
 }
 
-__attribute__((weak)) void sCaplinkManager::contentAchievementRelationGetCallback() {
+void sCaplinkManager::contentAchievementRelationGetCallback() {
 }
 
-__attribute__((weak)) void sCaplinkManager::chatListGet(s32 id_type, MT_CTSTR unique_id, s32 offset_id, s32 count) {
-    DDON_STUB("sCaplinkManager::chatListGet")
-    /* stub */
+void sCaplinkManager::chatListGet(s32 id_type, MT_CTSTR unique_id, s32 offset_id, s32 count) {
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+            abort();
+        }
+        if (mThreadSafe || (cSystem::mJobSafe)) {
+            if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+                abort();
+            }
+        }
+    }
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isConnectServer()) {
+        if (mIsConnection) {
+            init();
+            mChatListGetAns.nCaplink::ChatListGetAns::init();
+            if (mpCaplink != nullptr) {
+                if (unique_id != nullptr) {
+                    if (offset_id != 0) {
+                        if (count != 0) {
+                            if (count <= -1) {
+                                if (mpCaplink->reqChatListGet(static_cast<nCaplink::ContextListener*>(&mChatListGetAns), id_type, unique_id, static_cast<s32>(((offset_id + count) <= -1) ? 1u : static_cast<unsigned int>((offset_id + count) + 1)), static_cast<s32>(((offset_id + count) <= -1) ? static_cast<unsigned int>(offset_id) : static_cast<unsigned int>(-count)))) {
+                                    addListener(static_cast<nCaplink::ContextListener*>(&mChatListGetAns), &::sCaplinkManager::chatListGetCallback);
+                                }
+                            } else {
+                                if (mpCaplink->reqChatListGet(static_cast<nCaplink::ContextListener*>(&mChatListGetAns), id_type, unique_id, offset_id, count)) {
+                                    addListener(static_cast<nCaplink::ContextListener*>(&mChatListGetAns), &::sCaplinkManager::chatListGetCallback);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        } else {
+            mChatListGetAns.nCaplink::ChatListGetAns::init();
+            mChatListGetAns.mStatus = 3;
+        }
+    } else {
+        mChatListGetAns.nCaplink::ChatListGetAns::init();
+        mChatListGetAns.mStatus = 3;
+    }
 }
 
-__attribute__((weak)) void sCaplinkManager::chatListGetCallback() {
+void sCaplinkManager::chatListGetCallback() {
 }
 
 void sCaplinkManager::chatLastId(s8 id_type, MT_CTSTR unique_id) {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -920,7 +1205,7 @@ void sCaplinkManager::chatLastId(s8 id_type, MT_CTSTR unique_id) {
     }
 }
 
-__attribute__((weak)) void sCaplinkManager::chatLastIdCallback() {
+void sCaplinkManager::chatLastIdCallback() {
 }
 
 __attribute__((weak)) void sCaplinkManager::chatSend(s32 chat_type, MT_CTSTR unique_id, MT_CTSTR message, s32 stamp_id, MT_CTSTR image, MT_CTSTR position) {
@@ -928,11 +1213,10 @@ __attribute__((weak)) void sCaplinkManager::chatSend(s32 chat_type, MT_CTSTR uni
     /* stub */
 }
 
-__attribute__((weak)) void sCaplinkManager::chatSendCallback() {
+void sCaplinkManager::chatSendCallback() {
 }
 
 void sCaplinkManager::chatRead(s32 chat_type, MT_CTSTR unique_id, s32 chat_id) {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -964,19 +1248,40 @@ void sCaplinkManager::chatRead(s32 chat_type, MT_CTSTR unique_id, s32 chat_id) {
     }
 }
 
-__attribute__((weak)) void sCaplinkManager::chatReadCallback() {
+void sCaplinkManager::chatReadCallback() {
 }
 
-__attribute__((weak)) void sCaplinkManager::chatGroupCreate(MT_CTSTR group_name, s32 group_skin_id, MT_CTSTR group_message) {
-    DDON_STUB("sCaplinkManager::chatGroupCreate")
-    /* stub */
+void sCaplinkManager::chatGroupCreate(MT_CTSTR group_name, s32 group_skin_id, MT_CTSTR group_message) {
+    cAutoCriticalSection(this);
+    if (!static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isConnectServer() || !mIsConnection) {
+        mChatGroupCreateAns.init();
+        mChatGroupCreateAns.setStatus(nCaplink::ContextListener::STATUS_ERROR);
+        return;
+    }
+    init();
+    mChatGroupCreateAns.init();
+    if (mpCaplink == nullptr) {
+        return;
+    }
+    if (group_name == nullptr || group_message == nullptr) {
+        return;
+    }
+    MT_CHAR conv_group_name[257];
+    MtMemory::clear(conv_group_name, sizeof(conv_group_name));
+    nAutomation::encodeURL(conv_group_name, group_name);
+    MT_CHAR conv_group_message[513];
+    MtMemory::clear(conv_group_message, sizeof(conv_group_message));
+    nAutomation::encodeURL(conv_group_message, group_message);
+    MtArray* user_info_list = &mChatMember;
+    if (mpCaplink->reqChatGroupCreate(&mChatGroupCreateAns, conv_group_name, group_skin_id, conv_group_message, user_info_list)) {
+        addListener(&mChatGroupCreateAns, &sCaplinkManager::chatGroupCreateCallback);
+    }
 }
 
-__attribute__((weak)) void sCaplinkManager::chatGroupCreateCallback() {
+void sCaplinkManager::chatGroupCreateCallback() {
 }
 
 void sCaplinkManager::chatGroupResign(MT_CTSTR group_id) {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1008,11 +1313,10 @@ void sCaplinkManager::chatGroupResign(MT_CTSTR group_id) {
     }
 }
 
-__attribute__((weak)) void sCaplinkManager::chatGroupResignCallback() {
+void sCaplinkManager::chatGroupResignCallback() {
 }
 
 void sCaplinkManager::chatGroupRemove(s32 chat_type, MT_CTSTR group_id) {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1044,11 +1348,10 @@ void sCaplinkManager::chatGroupRemove(s32 chat_type, MT_CTSTR group_id) {
     }
 }
 
-__attribute__((weak)) void sCaplinkManager::chatGroupRemoveCallback() {
+void sCaplinkManager::chatGroupRemoveCallback() {
 }
 
 void sCaplinkManager::chatGroupMemberAdd(MT_CTSTR group_id) {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1080,11 +1383,10 @@ void sCaplinkManager::chatGroupMemberAdd(MT_CTSTR group_id) {
     }
 }
 
-__attribute__((weak)) void sCaplinkManager::chatGroupMemberAddCallback() {
+void sCaplinkManager::chatGroupMemberAddCallback() {
 }
 
 void sCaplinkManager::chatGroupMemberListGet(MT_CTSTR group_id, s32 offset, s32 count) {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1116,11 +1418,10 @@ void sCaplinkManager::chatGroupMemberListGet(MT_CTSTR group_id, s32 offset, s32 
     }
 }
 
-__attribute__((weak)) void sCaplinkManager::chatGroupMemberListGetCallback() {
+void sCaplinkManager::chatGroupMemberListGetCallback() {
 }
 
 void sCaplinkManager::chatGroupMemberReject(MT_CTSTR group_id, MT_CTSTR unique_id) {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1154,11 +1455,10 @@ void sCaplinkManager::chatGroupMemberReject(MT_CTSTR group_id, MT_CTSTR unique_i
     }
 }
 
-__attribute__((weak)) void sCaplinkManager::chatGroupMemberRejectCallback() {
+void sCaplinkManager::chatGroupMemberRejectCallback() {
 }
 
 void sCaplinkManager::chatGroupMemberLeave(MT_CTSTR group_id) {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1190,19 +1490,32 @@ void sCaplinkManager::chatGroupMemberLeave(MT_CTSTR group_id) {
     }
 }
 
-__attribute__((weak)) void sCaplinkManager::chatGroupMemberLeaveCallback() {
+void sCaplinkManager::chatGroupMemberLeaveCallback() {
 }
 
-__attribute__((weak)) void sCaplinkManager::chatGroupListGet(s32 offset, s32 count) {
-    DDON_STUB("sCaplinkManager::chatGroupListGet")
-    /* stub */
+void sCaplinkManager::chatGroupListGet(s32 offset, s32 count) {
+    cAutoCriticalSection(this);
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isConnectServer() && mIsConnection) {
+        init();
+        mChatGroupListGetAns.init();
+    } else {
+        mChatGroupListGetAns.init();
+        mChatGroupListGetAns.setStatus(nCaplink::ContextListener::STATUS_ERROR);
+        return;
+    }
+    if (mpCaplink == nullptr) {
+        return;
+    }
+    MT_CTSTR datetime = mDateChatGroupList.ptr();
+    if (mpCaplink->reqChatGroupListGet(&mChatGroupListGetAns, datetime, offset, count)) {
+        addListener(&mChatGroupListGetAns, &sCaplinkManager::chatGroupListGetCallback);
+    }
 }
 
-__attribute__((weak)) void sCaplinkManager::chatGroupListGetCallback() {
+void sCaplinkManager::chatGroupListGetCallback() {
 }
 
 void sCaplinkManager::chatGroupModify(MT_CTSTR group_id, MT_CTSTR group_name, s32 group_skin_id) {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1236,19 +1549,32 @@ void sCaplinkManager::chatGroupModify(MT_CTSTR group_id, MT_CTSTR group_name, s3
     }
 }
 
-__attribute__((weak)) void sCaplinkManager::chatGroupModifyCallback() {
+void sCaplinkManager::chatGroupModifyCallback() {
 }
 
-__attribute__((weak)) void sCaplinkManager::resourcePresetListGet(s8 resource_type, s32 offset, s32 count) {
-    DDON_STUB("sCaplinkManager::resourcePresetListGet")
-    /* stub */
+void sCaplinkManager::resourcePresetListGet(s8 resource_type, s32 offset, s32 count) {
+    cAutoCriticalSection(this);
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isConnectServer() && mIsConnection) {
+        init();
+        mResourcePresetListGetAns.init();
+    } else {
+        mResourcePresetListGetAns.init();
+        mResourcePresetListGetAns.setStatus(nCaplink::ContextListener::STATUS_ERROR);
+        return;
+    }
+    if (mpCaplink == nullptr) {
+        return;
+    }
+    count = (count < 100) ? count : 100;
+    if (mpCaplink->reqResourcePresetListGet(&mResourcePresetListGetAns, resource_type, offset, count)) {
+        addListener(&mResourcePresetListGetAns, &sCaplinkManager::resourcePresetListGetCallback);
+    }
 }
 
-__attribute__((weak)) void sCaplinkManager::resourcePresetListGetCallback() {
+void sCaplinkManager::resourcePresetListGetCallback() {
 }
 
 void sCaplinkManager::notify() {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1325,21 +1651,77 @@ void sCaplinkManager::notify() {
     }
 }
 
-__attribute__((weak)) void sCaplinkManager::notifyCallback() {
-    DDON_STUB("sCaplinkManager::notifyCallback")
-    /* stub */
+void sCaplinkManager::notifyCallback() {
+    mNextNotifyTime.mTime = static_cast<sNetworkExt*>(sNetwork::getInstance())->mWorldServerTime.mTime + mNotifyAns.mInterval;
+    if (mNotifyAns.mProfileUpdate != 0) {
+        setReqFlag(0u, false);
+    }
+    if (mNotifyAns.getContentTotal() == static_cast<int>(mContentData.mLength)) {
+        if (mNotifyAns.mContentUpdate == 0) {
+            if (mNotifyAns.mTagTotal != 0) {
+                setReqFlag(2u, false);
+                goto region_745ce0;
+            } else {
+                goto region_745ce0;
+            }
+        }
+    }
+    setReqFlag(1u, false);
+    if (mNotifyAns.mTagTotal != 0) {
+        setReqFlag(2u, false);
+    }
+    region_745ce0:;
+    if (mNotifyAns.mFriendTotal != 0) {
+        setReqFlag(3u, false);
+    }
+    if (mNotifyAns.mFriendTagContentTotal != 0) {
+        setReqFlag(4u, false);
+    }
+    if (mNotifyAns.mFriendTagFreeTotal != 0) {
+        setReqFlag(5u, false);
+    }
+    if (mNotifyAns.mFriendRequestReceiveTotal != 0) {
+        setReqFlag(6u, false);
+    }
+    if (mNotifyAns.mAppNotifyTotal != 0) {
+        setReqFlag(9u, false);
+    }
+    if (mUpdateFlag == 0) {
+        mRnoMain = 16;
+    }
+    mMaintenanceDate.set(mNotifyAns.mMantenanceFromDatetime.ptr());
+    if (!mIsMaintenance) {
+        mIsMaintenance = mMaintenanceDate.mYear > 2000;
+        if (mMaintenanceDate.mYear > 2000) {
+            MtStringEx<21> date;
+            date.format("%d/%d %d:%02d", mMaintenanceDate.mMonth, mMaintenanceDate.mDay, mMaintenanceDate.mHour, mMaintenanceDate.mMin);
+            static_cast<sGUIExt*>(sGUI::getInstance())->requestInfomation(sGUIExt::INFO_FLAG_CAPLINK_MAINTENANCE, &date.mStr[0], static_cast<MT_CTSTR>(nullptr));
+        }
+    }
 }
 
-__attribute__((weak)) void sCaplinkManager::notifyAppListGet(s32 offset, s32 count) {
-    DDON_STUB("sCaplinkManager::notifyAppListGet")
-    /* stub */
+void sCaplinkManager::notifyAppListGet(s32 offset, s32 count) {
+    cAutoCriticalSection(this);
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isConnectServer() && mIsConnection) {
+        init();
+        mNotifyAppListGetAns.init();
+    } else {
+        mNotifyAppListGetAns.init();
+        mNotifyAppListGetAns.setStatus(nCaplink::ContextListener::STATUS_ERROR);
+        return;
+    }
+    if (mpCaplink == nullptr) {
+        return;
+    }
+    if (mpCaplink->reqNotifyAppListGet(&mNotifyAppListGetAns, offset, count)) {
+        addListener(&mNotifyAppListGetAns, &sCaplinkManager::notifyAppListGetCallback);
+    }
 }
 
-__attribute__((weak)) void sCaplinkManager::notifyAppListGetCallback() {
+void sCaplinkManager::notifyAppListGetCallback() {
 }
 
 void sCaplinkManager::notifyAppRead(s32 notify_id) {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1369,11 +1751,10 @@ void sCaplinkManager::notifyAppRead(s32 notify_id) {
     }
 }
 
-__attribute__((weak)) void sCaplinkManager::notifyAppReadCallback() {
+void sCaplinkManager::notifyAppReadCallback() {
 }
 
 void sCaplinkManager::notifyDeviceSetting() {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1403,11 +1784,10 @@ void sCaplinkManager::notifyDeviceSetting() {
     }
 }
 
-__attribute__((weak)) void sCaplinkManager::notifyDeviceSettingCallback() {
+void sCaplinkManager::notifyDeviceSettingCallback() {
 }
 
 void sCaplinkManager::notifyDeviceSettingModify(s8 all, s8 profile, s8 fri, s8 timeline, s8 chat, s8 game) {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1437,11 +1817,10 @@ void sCaplinkManager::notifyDeviceSettingModify(s8 all, s8 profile, s8 fri, s8 t
     }
 }
 
-__attribute__((weak)) void sCaplinkManager::notifyDeviceSettingModifyCallback() {
+void sCaplinkManager::notifyDeviceSettingModifyCallback() {
 }
 
 void sCaplinkManager::notifyTimeGet() {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1471,11 +1850,10 @@ void sCaplinkManager::notifyTimeGet() {
     }
 }
 
-__attribute__((weak)) void sCaplinkManager::notifyTimeGetCallback() {
+void sCaplinkManager::notifyTimeGetCallback() {
 }
 
 void sCaplinkManager::notifyTimeModify(s8 morning, s8 afternoon, s8 evening, s8 midnight) {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1505,23 +1883,55 @@ void sCaplinkManager::notifyTimeModify(s8 morning, s8 afternoon, s8 evening, s8 
     }
 }
 
-__attribute__((weak)) void sCaplinkManager::notifyTimeModifyCallback() {
+void sCaplinkManager::notifyTimeModifyCallback() {
 }
 
-__attribute__((weak)) void sCaplinkManager::report(MT_CTSTR unique_id, s8 place, MT_CTSTR detail) {
-    DDON_STUB("sCaplinkManager::report")
-    /* stub */
+void sCaplinkManager::report(MT_CTSTR unique_id, s8 place, MT_CTSTR detail) {
+    cAutoCriticalSection(this);
+    if (!static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isConnectServer() || !mIsConnection) {
+        mReportAns.::nCaplink::ContextListener::init();
+        mReportAns.setStatus(nCaplink::ContextListener::STATUS_ERROR);
+        return;
+    }
+    init();
+    mReportAns.::nCaplink::ContextListener::init();
+    if (mpCaplink == nullptr) {
+        return;
+    }
+    if (unique_id == nullptr || detail == nullptr) {
+        return;
+    }
+    MT_CHAR conv_detail[2049];
+    MtMemory::clear(conv_detail, sizeof(conv_detail));
+    nAutomation::encodeURL(conv_detail, detail);
+    if (mpCaplink->reqReport(&mReportAns, unique_id, place, conv_detail)) {
+        addListener(&mReportAns, &sCaplinkManager::reportCallback);
+    }
 }
 
-__attribute__((weak)) void sCaplinkManager::reportCallback() {
+void sCaplinkManager::reportCallback() {
 }
 
-__attribute__((weak)) void sCaplinkManager::websocketServerListGet() {
-    DDON_STUB("sCaplinkManager::websocketServerListGet")
-    /* stub */
+void sCaplinkManager::websocketServerListGet() {
+    cAutoCriticalSection(this);
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isConnectServer() && mIsConnection) {
+        init();
+        mWebsocketServerListGetAns.init();
+    } else {
+        mWebsocketServerListGetAns.init();
+        mWebsocketServerListGetAns.setStatus(nCaplink::ContextListener::STATUS_ERROR);
+        return;
+    }
+    if (mpCaplink == nullptr) {
+        return;
+    }
+    if (mpCaplink->reqWebsocketServerListGet(&mWebsocketServerListGetAns)) {
+        mIsNoDispError = true;
+        addListener(&mWebsocketServerListGetAns, &sCaplinkManager::websocketServerListGetCallback);
+    }
 }
 
-__attribute__((weak)) void sCaplinkManager::websocketServerListGetCallback() {
+void sCaplinkManager::websocketServerListGetCallback() {
 }
 
 bool sCaplinkManager::isMyUniqueId(MT_CTSTR unique_id) {
@@ -1547,7 +1957,6 @@ __attribute__((weak)) bool sCaplinkManager::setupWebsocket() {
 }
 
 const sCaplinkManager::cIconUrl* sCaplinkManager::getIconUrlFromIndex(u32 index) {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1570,9 +1979,22 @@ __attribute__((weak)) void sCaplinkManager::addIconUrl(s32 id, s16 category, s16
     /* stub */
 }
 
-__attribute__((weak)) u32 sCaplinkManager::getIconIndex(MT_CTSTR url) {
-    DDON_STUB("sCaplinkManager::getIconIndex")
-    return {};
+u32 sCaplinkManager::getIconIndex(MT_CTSTR url) {
+    cSystem::cAutoCriticalSection(this);
+    u32 unknown_icon_index = 0xffffffff;
+    for (u32 i = 0; i < mIconUrl.length(); i++) {
+        cIconUrl* pUrl = mIconUrl[i];
+        if (pUrl->isSame(url)) {
+            return i;
+        }
+        if (pUrl->mId == 11000609) {
+            unknown_icon_index = i;
+        }
+    }
+    if (unknown_icon_index == 0xffffffff) {
+        return 0xff;
+    }
+    return unknown_icon_index;
 }
 
 __attribute__((weak)) void sCaplinkManager::loadProfIcon(s32 id, MT_CTSTR url) {
@@ -1581,7 +2003,6 @@ __attribute__((weak)) void sCaplinkManager::loadProfIcon(s32 id, MT_CTSTR url) {
 }
 
 bool sCaplinkManager::isLoadingProfIcon(s32 id) {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1672,20 +2093,21 @@ bool sCaplinkManager::setupProfIcon() {
                         for (u32 i = 0;;) {
                             MtObject* t0 = mResourcePresetListGetAns.mResourceInfoTbl.mpArray[i];
                             if (t0 != nullptr) {
-                                if (static_cast<nCaplink::cResourceInfo*>(t0)->mAlive != 0) {
-                                    s32 t1 = static_cast<nCaplink::cResourceInfo*>(t0)->getResourceId();
-                                    if (static_cast<nCaplink::cResourceInfo*>(t0)->getResourceCategoryId() == 6) {
-                                        if (static_cast<nCaplink::cResourceInfo*>(t0)->getResourceType() == 11) {
+                                nCaplink::cResourceInfo* pInfo = static_cast<nCaplink::cResourceInfo*>(t0);
+                                if (pInfo->mAlive != 0) {
+                                    s32 t1 = pInfo->getResourceId();
+                                    if (pInfo->getResourceCategoryId() == 6) {
+                                        if (pInfo->getResourceType() == 11) {
                                             mProfIconNum = mProfIconNum + 1u;
-                                            addIconUrl(t1, static_cast<s16>(6), static_cast<s16>(11), &static_cast<nCaplink::cResourceInfo*>(t0)->mResourceUrl[0]);
+                                            addIconUrl(t1, static_cast<s16>(6), static_cast<s16>(11), &pInfo->mResourceUrl[0]);
                                         } else {
-                                            if (static_cast<nCaplink::cResourceInfo*>(t0)->getResourceType() == 81) {
-                                                addIconUrl(t1, static_cast<short>(static_cast<nCaplink::cResourceInfo*>(t0)->getResourceCategoryId()), static_cast<s16>(81), &static_cast<nCaplink::cResourceInfo*>(t0)->mResourceUrl[0]);
+                                            if (pInfo->getResourceType() == 81) {
+                                                addIconUrl(t1, static_cast<short>(pInfo->getResourceCategoryId()), static_cast<s16>(81), &pInfo->mResourceUrl[0]);
                                             }
                                         }
                                     } else {
-                                        if (static_cast<nCaplink::cResourceInfo*>(t0)->getResourceType() == 81) {
-                                            addIconUrl(t1, static_cast<short>(static_cast<nCaplink::cResourceInfo*>(t0)->getResourceCategoryId()), static_cast<s16>(81), &static_cast<nCaplink::cResourceInfo*>(t0)->mResourceUrl[0]);
+                                        if (pInfo->getResourceType() == 81) {
+                                            addIconUrl(t1, static_cast<short>(pInfo->getResourceCategoryId()), static_cast<s16>(81), &pInfo->mResourceUrl[0]);
                                         }
                                     }
                                 }
@@ -1713,9 +2135,17 @@ bool sCaplinkManager::setupProfIcon() {
     }
 }
 
-__attribute__((weak)) u32 sCaplinkManager::getFriendIndex(MT_CTSTR unique_id) {
-    DDON_STUB("sCaplinkManager::getFriendIndex")
-    return {};
+u32 sCaplinkManager::getFriendIndex(MT_CTSTR unique_id) {
+    if (unique_id != nullptr) {
+        cAutoCriticalSection(this);
+        for (u32 i = 0; i < 1000 && i < mFriendNum; i++) {
+            const cFriendData& data = mFriendData[i];
+            if (strcmp(data.mUniqueId, unique_id) == 0) {
+                return i;
+            }
+        }
+    }
+    return 1000;
 }
 
 void sCaplinkManager::setFriendData(const sCaplinkManager::cFriendData& in_data) {
@@ -1783,13 +2213,23 @@ void sCaplinkManager::setFriendData(const sCaplinkManager::cFriendData& in_data)
     }
 }
 
-__attribute__((weak)) void sCaplinkManager::deleteFriendData(MT_CTSTR unique_id) {
-    DDON_STUB("sCaplinkManager::deleteFriendData")
-    /* stub */
+void sCaplinkManager::deleteFriendData(MT_CTSTR unique_id) {
+    if (unique_id == nullptr) {
+        return;
+    }
+    cAutoCriticalSection(this);
+    for (u32 i = 0; i < 1000 && i < mFriendNum; i++) {
+        if (strcmp(mFriendData[i].mUniqueId, unique_id) == 0) {
+            for (u32 j = i; j + 1 < 1000; j++) {
+                memcpy(&mFriendData[j], &mFriendData[j + 1], sizeof(mFriendData[j]));
+            }
+            mFriendNum--;
+            return;
+        }
+    }
 }
 
 u32 sCaplinkManager::getContentIndex(MT_CTSTR content_id) {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1807,8 +2247,9 @@ u32 sCaplinkManager::getContentIndex(MT_CTSTR content_id) {
         } else {
             MtObject* * v0_9 = mContentData.getBuffer();
             for (unsigned int i0_3 = 0;;) {
-                if (v0_9[static_cast<int>(i0_3)] != nullptr) {
-                    if (strcmp(reinterpret_cast<const char*>(&(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(v0_9[static_cast<int>(i0_3)]) + 8))), content_id) == 0) {
+                const cContentData* pData = static_cast<const cContentData*>(v0_9[static_cast<int>(i0_3)]);
+                if (pData != nullptr) {
+                    if (strcmp(&pData->mContentId[0], content_id) == 0) {
                         return i0_3;
                     }
                 }
@@ -1823,19 +2264,43 @@ u32 sCaplinkManager::getContentIndex(MT_CTSTR content_id) {
     return v0_8;
 }
 
-__attribute__((weak)) bool sCaplinkManager::isContentDisp(const sCaplinkManager::ContentBit& bit) {
-    DDON_STUB("sCaplinkManager::isContentDisp")
-    return {};
+bool sCaplinkManager::isContentDisp(const sCaplinkManager::ContentBit& bit) {
+    cSystem::cAutoCriticalSection(this);
+    for (u32 i = 0; i < mContentData.length(); ++i) {
+        const sCaplinkManager::cContentData* pData = mContentData[i];
+        if (pData != nullptr && pData->mIsDisp && bit.check(pData->mTagId)) {
+            return true;
+        }
+    }
+    return false;
 }
 
-__attribute__((weak)) u32 sCaplinkManager::getFriendRecvIndex(MT_CTSTR unique_id) {
-    DDON_STUB("sCaplinkManager::getFriendRecvIndex")
-    return {};
+u32 sCaplinkManager::getFriendRecvIndex(MT_CTSTR unique_id) {
+    if (unique_id != nullptr) {
+        cAutoCriticalSection(this);
+        for (u32 i = 0; i < 1000 && i < mFriendRecvNum; i++) {
+            if (strcmp(mFriendRecv[i].mUniqueId, unique_id) == 0) {
+                return i;
+            }
+        }
+    }
+    return 1000;
 }
 
-__attribute__((weak)) void sCaplinkManager::deleteFriendRecvData(MT_CTSTR unique_id) {
-    DDON_STUB("sCaplinkManager::deleteFriendRecvData")
-    /* stub */
+void sCaplinkManager::deleteFriendRecvData(MT_CTSTR unique_id) {
+    if (unique_id == nullptr) {
+        return;
+    }
+    cAutoCriticalSection(this);
+    for (u32 i = 0; i < 1000 && i < mFriendRecvNum; i++) {
+        if (strcmp(mFriendRecv[i].mUniqueId, unique_id) == 0) {
+            for (u32 j = i; j + 1 < 1000; j++) {
+                memcpy(&mFriendRecv[j], &mFriendRecv[j + 1], sizeof(mFriendRecv[j]));
+            }
+            mFriendRecvNum--;
+            return;
+        }
+    }
 }
 
 __attribute__((weak)) void sCaplinkManager::setGroupChatData(const sCaplinkManager::cGroupChatData& in_data) {
@@ -1880,9 +2345,16 @@ u32 sCaplinkManager::getGroupChatIndex(s8 id_type, MT_CTSTR unique_id) {
     return v0_9;
 }
 
-__attribute__((weak)) void sCaplinkManager::addChatMember(MT_CTSTR unique_id, MT_CTSTR nickname, MT_CTSTR icon) {
-    DDON_STUB("sCaplinkManager::addChatMember")
-    /* stub */
+void sCaplinkManager::addChatMember(MT_CTSTR unique_id, MT_CTSTR nickname, MT_CTSTR icon) {
+    if (unique_id == nullptr || nickname == nullptr || icon == nullptr) {
+        return;
+    }
+    for (u32 i = 0; i < mChatMember.length(); i++) {
+        if (strcmp(unique_id, mChatMember[i]->getUniqueId()) == 0) {
+            return;
+        }
+    }
+    mChatMember.add(new (16u) nCaplink::cUserBaseInfo(unique_id, nickname, icon, ""));
 }
 
 __attribute__((weak)) void sCaplinkManager::deleteChatMember(MT_CTSTR unique_id) {
@@ -1891,7 +2363,6 @@ __attribute__((weak)) void sCaplinkManager::deleteChatMember(MT_CTSTR unique_id)
 }
 
 bool sCaplinkManager::isChatMember(MT_CTSTR unique_id) {
-    // Approximate from the ELF
     if (unique_id != nullptr) {
         u32 v0_9 = mChatMember.mLength;
         if (v0_9 == 0) {
@@ -1899,8 +2370,9 @@ bool sCaplinkManager::isChatMember(MT_CTSTR unique_id) {
         } else {
             MtObject* * v0_8 = mChatMember.getBuffer();
             for (unsigned int i0_3 = 0;;) {
-                if (v0_8[static_cast<int>(i0_3)] != nullptr) {
-                    if (strcmp(reinterpret_cast<const char*>(&(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(v0_8[static_cast<int>(i0_3)]) + 8))), unique_id) == 0) {
+                nCaplink::cUserBaseInfo* pInfo = static_cast<nCaplink::cUserBaseInfo*>(v0_8[static_cast<int>(i0_3)]);
+                if (pInfo != nullptr) {
+                    if (strcmp(&pInfo->mUniqueId[0], unique_id) == 0) {
                         return true;
                     }
                 }
@@ -1915,13 +2387,16 @@ bool sCaplinkManager::isChatMember(MT_CTSTR unique_id) {
     return false;
 }
 
-__attribute__((weak)) void sCaplinkManager::sortChatList() {
-    DDON_STUB("sCaplinkManager::sortChatList")
-    /* stub */
+void sCaplinkManager::sortChatList() {
+    struct stSort {
+        static bool sort(const cChatInfo* pLeft, const cChatInfo* pRight, u32 param) {
+            return pLeft->mChatId > pRight->mChatId;
+        }
+    };
+    mChatList.mChat.sort(stSort::sort, 0);
 }
 
-__attribute__((weak)) void sCaplinkManager::clearChatList() {
-    // Approximate from the ELF
+void sCaplinkManager::clearChatList() {
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -2022,8 +2497,7 @@ __attribute__((weak)) void sCaplinkManager::clearChatList() {
     mChatList.mJoin.mLength = 0;
 }
 
-__attribute__((weak)) void sCaplinkManager::addChatList(const nCaplink::WebsocketNotifyChat* notify) {
-    // Approximate from the ELF
+void sCaplinkManager::addChatList(const nCaplink::WebsocketNotifyChat* notify) {
     if (notify == nullptr) {
         return;
     }
@@ -2069,8 +2543,7 @@ __attribute__((weak)) void sCaplinkManager::addChatList(const nCaplink::Websocke
     }
 }
 
-__attribute__((weak)) void sCaplinkManager::addChatList(s32 chat_id, MT_CTSTR unique_id, MT_CTSTR nickname, MT_CTSTR icon, MT_CTSTR message, MT_CTSTR date) {
-    // Approximate from the ELF
+void sCaplinkManager::addChatList(s32 chat_id, MT_CTSTR unique_id, MT_CTSTR nickname, MT_CTSTR icon, MT_CTSTR message, MT_CTSTR date) {
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -2087,7 +2560,8 @@ __attribute__((weak)) void sCaplinkManager::addChatList(s32 chat_id, MT_CTSTR un
     if (v0_0 != 0) {
         MtObject* * v0_1 = mChatList.mChat.getBuffer();
         for (unsigned int i0_2 = 0;;) {
-            if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_1[static_cast<int>(i0_2)]) + 8)) == static_cast<unsigned int>(chat_id)) {
+            MtTypedArray<sCaplinkManager::cChatInfo>& chat = static_cast<MtTypedArray<sCaplinkManager::cChatInfo>&>(*v0_1[static_cast<int>(i0_2)]);
+            if (chat.mLength == static_cast<unsigned int>(chat_id)) {
                 return;
             } else {
                 if ((i0_2 + 1u) < v0_0) {
@@ -2131,7 +2605,6 @@ __attribute__((weak)) sCaplinkManager::cChatInfo* sCaplinkManager::createChatInf
 }
 
 nCaplink::cUserBaseInfo* sCaplinkManager::getChatListUser(u32 index) {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -2154,9 +2627,20 @@ __attribute__((weak)) void sCaplinkManager::compactionChatList() {
     /* stub */
 }
 
-__attribute__((weak)) void sCaplinkManager::addChatJoin(s32 chat_id, bool is_join) {
-    DDON_STUB("sCaplinkManager::addChatJoin")
-    /* stub */
+void sCaplinkManager::addChatJoin(s32 chat_id, bool is_join) {
+    MtTypedArray<cChatJoin>& join = mChatList.mJoin;
+    for (u32 i = 0; i < join.length(); i++) {
+        if (join[i]->mChatId == chat_id) {
+            return;
+        }
+    }
+    join.add(new (16u) cChatJoin(chat_id, is_join));
+    struct stJoinSort {
+        static bool sort(const cChatJoin* a, const cChatJoin* b, u32 param) {
+            return a->mChatId < b->mChatId;
+        }
+    };
+    join.sort(stJoinSort::sort, 0);
 }
 
 __attribute__((weak)) void sCaplinkManager::resetDate() {
@@ -3204,7 +3688,7 @@ __attribute__((weak)) void sCaplinkManager::resetFriendList() {
     /* stub */
 }
 
-__attribute__((weak)) void sCaplinkManager::setReqFlag(u32 flag, bool isDispError) {
+void sCaplinkManager::setReqFlag(u32 flag, bool isDispError) {
     // Approximate from the ELF
     if (flag <= 10u) {
         if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isConnectServer()) {
@@ -3308,7 +3792,7 @@ void sCaplinkManager::reqChatListUpdate(s32 id_type, MT_CTSTR id, bool is_forwar
                     size_t t0 = strlen(id);
                     mChatList.mId.mLength = (static_cast<int>(t0) <= 32) ? static_cast<unsigned int>(t0) : 32u;
                     if (((static_cast<int>(t0) <= 32) ? static_cast<unsigned int>(t0) : 32u) != 0) {
-                        memcpy(static_cast<void*>(&mChatList.mId.mStr[0]), static_cast<const void*>(id), static_cast<size_t>((static_cast<int>(t0) <= 32) ? static_cast<unsigned int>(t0) : 32u));
+                        memcpy(static_cast<void*>(&mChatList.mId.mStr[0]), static_cast<const void*>(id), (static_cast<int>(t0) <= 32) ? static_cast<unsigned int>(t0) : 32u);
                         mChatList.mId.mStr[(static_cast<int>(t0) <= 32) ? static_cast<unsigned int>(t0) : 32u] = '\0';
                     } else {
                         mChatList.mId.mStr[0] = '\0';
@@ -3333,7 +3817,7 @@ void sCaplinkManager::reqChatListUpdate(s32 id_type, MT_CTSTR id, bool is_forwar
                 size_t t0 = strlen(id);
                 mChatList.mId.mLength = (static_cast<int>(t0) <= 32) ? static_cast<unsigned int>(t0) : 32u;
                 if (((static_cast<int>(t0) <= 32) ? static_cast<unsigned int>(t0) : 32u) != 0) {
-                    memcpy(static_cast<void*>(&mChatList.mId.mStr[0]), static_cast<const void*>(id), static_cast<size_t>((static_cast<int>(t0) <= 32) ? static_cast<unsigned int>(t0) : 32u));
+                    memcpy(static_cast<void*>(&mChatList.mId.mStr[0]), static_cast<const void*>(id), (static_cast<int>(t0) <= 32) ? static_cast<unsigned int>(t0) : 32u);
                     mChatList.mId.mStr[(static_cast<int>(t0) <= 32) ? static_cast<unsigned int>(t0) : 32u] = '\0';
                 } else {
                     mChatList.mId.mStr[0] = '\0';
@@ -3355,9 +3839,72 @@ __attribute__((weak)) void sCaplinkManager::updateMyProf() {
     /* stub */
 }
 
-__attribute__((weak)) void sCaplinkManager::updateContentList() {
-    DDON_STUB("sCaplinkManager::updateContentList")
-    /* stub */
+void sCaplinkManager::updateContentList() {
+    enum
+    {
+        RNO_REQ = 0,
+        RNO_REQ_WAIT = 1,
+        RNO_END = 2,
+    };
+    cAutoCriticalSection(this);
+    switch (mRnoUpdate) {
+    case RNO_REQ:
+        setReqDispError(REQ_FLAG_GET_CONTENT);
+        contentListGet(mUpdateOffset, 100);
+        mRnoUpdate = RNO_REQ_WAIT;
+        break;
+    case RNO_REQ_WAIT:
+        switch (mContentListGetAns.getStatus()) {
+        case nCaplink::ContextListener::STATUS_FINISH: {
+            const u32 receive_num = mContentListGetAns.getContentCount();
+            for (u32 i = 0; i < receive_num; i++) {
+                const nCaplink::cContentInfo* pInfo = mContentListGetAns.getContentInfo(i);
+                if (pInfo != nullptr) {
+                    const u32 index = getContentIndex(pInfo->getCotentId());
+                    if (pInfo->getAlive() != 0) {
+                        cContentData* pData = nullptr;
+                        if (index < mContentData.length()) {
+                            pData = mContentData[index];
+                        } else {
+                            pData = new (16u) cContentData;
+                            mContentData.add(pData);
+                        }
+                        if (pData != nullptr) {
+                            snprintf(pData->mContentId, sizeof(pData->mContentId), "%s", pInfo->getCotentId());
+                            snprintf(pData->mContentName, sizeof(pData->mContentName), "%s", pInfo->getContentName());
+                            snprintf(pData->mTagName, sizeof(pData->mTagName), "%s", pInfo->getTagName());
+                            pData->mTagId = pInfo->getTagId();
+                        }
+                    } else {
+                        if (index < mContentData.length()) {
+                            mContentData.erase(index);
+                        }
+                    }
+                }
+                mUpdateOffset++;
+            }
+            if (receive_num != 0 && mUpdateOffset < mContentListGetAns.getContentTotal()) {
+                mRnoUpdate = RNO_REQ;
+                break;
+            }
+            struct stContentSort {
+                static bool sort(const cContentData* pA, const cContentData* pB, u32 param) {
+                    return pA->mTagId > pB->mTagId;
+                }
+            };
+            mContentData.sort(stContentSort::sort, 0);
+        }
+        case nCaplink::ContextListener::STATUS_NONE:
+        case nCaplink::ContextListener::STATUS_ERROR:
+            mRnoUpdate = RNO_END;
+            break;
+        }
+        break;
+    case RNO_END:
+        mContentListGetAns.init();
+        endReqFlag(REQ_FLAG_GET_CONTENT);
+        break;
+    }
 }
 
 __attribute__((weak)) void sCaplinkManager::updateFreeTagList() {
@@ -3365,9 +3912,75 @@ __attribute__((weak)) void sCaplinkManager::updateFreeTagList() {
     /* stub */
 }
 
-__attribute__((weak)) void sCaplinkManager::updateFriendList() {
-    DDON_STUB("sCaplinkManager::updateFriendList")
-    /* stub */
+void sCaplinkManager::updateFriendList() {
+    enum
+    {
+        RNO_REQ = 0,
+        RNO_REQ_WAIT = 1,
+        RNO_END = 2,
+    };
+    cAutoCriticalSection(this);
+    switch (mRnoUpdate) {
+    case RNO_REQ:
+        setReqDispError(REQ_FLAG_GET_FRIEND);
+        friendListGet(mUpdateOffset, 10);
+        mRnoUpdate = RNO_REQ_WAIT;
+        break;
+    case RNO_REQ_WAIT:
+        switch (mFriendListGetAns.getStatus()) {
+        case nCaplink::ContextListener::STATUS_FINISH: {
+            const u32 receive_num = mFriendListGetAns.getFriendCount();
+            for (u32 i = 0; i < receive_num; i++) {
+                const nCaplink::cFriendInfo* pInfo = mFriendListGetAns.getFriendInfo(i);
+                if (pInfo != nullptr) {
+                    const u32 index = getFriendIndex(pInfo->getUniqueId());
+                    if (pInfo->getAlive() != 0) {
+                        cFriendData* pData = nullptr;
+                        if (index < CAPLINK_FRIEND_MAX) {
+                            pData = &mFriendData[index];
+                        } else if (mFriendNum < CAPLINK_FRIEND_MAX) {
+                            pData = &mFriendData[mFriendNum++];
+                            pData->reset();
+                            reqFriendContentUpdate(isReqDispError(REQ_FLAG_GET_FRIEND));
+                            reqFriendFreeTagListUpdate(isReqDispError(REQ_FLAG_GET_FRIEND));
+                            reqFriendInviteEnableUpdate(isReqDispError(REQ_FLAG_GET_FRIEND));
+                        }
+                        if (pData != nullptr) {
+                            snprintf(pData->mUniqueId, sizeof(pData->mUniqueId), "%s", pInfo->getUniqueId());
+                            snprintf(pData->mName, sizeof(pData->mName), "%s", pInfo->getNickname());
+                            pData->mAccordAt = pInfo->getAccordAt();
+                            pData->mPrivacy = pInfo->getPrivacy();
+                            pData->mAttribute = pInfo->getAttribute();
+                            MT_CTSTR icon_url = pInfo->getIconNormalUrl();
+                            pData->mIconIndex = getIconIndex(icon_url);
+                        }
+                    } else {
+                        if (index < CAPLINK_FRIEND_MAX) {
+                            for (u32 i = index + 1; i < CAPLINK_FRIEND_MAX; i++) {
+                                memcpy(&mFriendData[i - 1], &mFriendData[i], sizeof(cFriendData));
+                            }
+                            mFriendNum--;
+                        }
+                    }
+                }
+                mUpdateOffset++;
+            }
+            if (receive_num != 0 && mUpdateOffset < mFriendListGetAns.getFriendTotal()) {
+                mRnoUpdate = RNO_REQ;
+                break;
+            }
+        }
+        case nCaplink::ContextListener::STATUS_NONE:
+        case nCaplink::ContextListener::STATUS_ERROR:
+            mRnoUpdate = RNO_END;
+            break;
+        }
+        break;
+    case RNO_END:
+        mFriendListGetAns.init();
+        endReqFlag(REQ_FLAG_GET_FRIEND);
+        break;
+    }
 }
 
 __attribute__((weak)) void sCaplinkManager::updateFriendContent() {
@@ -3390,9 +4003,84 @@ __attribute__((weak)) void sCaplinkManager::updateFriendInviteEnable() {
     /* stub */
 }
 
-__attribute__((weak)) void sCaplinkManager::updateGroupChatList() {
-    DDON_STUB("sCaplinkManager::updateGroupChatList")
-    /* stub */
+void sCaplinkManager::updateGroupChatList() {
+    enum
+    {
+        RNO_REQ = 0,
+        RNO_REQ_WAIT = 1,
+        RNO_END = 2,
+    };
+    cAutoCriticalSection(this);
+    switch (mRnoUpdate) {
+    case RNO_REQ:
+        setReqDispError(REQ_FLAG_GET_CHAT_GROUP);
+        chatGroupListGet(mUpdateOffset, 30);
+        mRnoUpdate = RNO_REQ_WAIT;
+        break;
+    case RNO_REQ_WAIT:
+        switch (mChatGroupListGetAns.getStatus()) {
+        case nCaplink::ContextListener::STATUS_FINISH: {
+            const u32 receive_num = mChatGroupListGetAns.getChatGroupCount();
+            for (u32 i = 0; i < receive_num; i++) {
+                const nCaplink::cChatGroupInfo* pInfo = mChatGroupListGetAns.getChatGroupInfo(i);
+                if (pInfo != nullptr) {
+                    const u32 index = getGroupChatIndex(pInfo->getIdType(), pInfo->getId());
+                    if (pInfo->getVisible() != 0) {
+                        cGroupChatData* pData = nullptr;
+                        if (index < mGroupChatData.length()) {
+                            pData = mGroupChatData[index];
+                        } else {
+                            pData = new (16u) cGroupChatData;
+                            mGroupChatData.add(pData);
+                        }
+                        if (pData != nullptr) {
+                            snprintf(pData->mId, sizeof(pData->mId), "%s", pInfo->getId());
+                            snprintf(pData->mGroupName, sizeof(pData->mGroupName), "%s", pInfo->getGroupName());
+                            snprintf(pData->mOwnerUniqueId, sizeof(pData->mOwnerUniqueId), "%s", pInfo->getOwnerUniqueId());
+                            snprintf(pData->mOwnerNickname, sizeof(pData->mOwnerNickname), "%s", pInfo->getOwnerNickname());
+                            pData->mOwnerIconIndex = getIconIndex(pInfo->getOwnerIcon());
+                            pData->mUpdatedAt = pInfo->getUpdatedAt();
+                            pData->mGroupSkinId = pInfo->getGroupSkinId();
+                            pData->mLastChatId = pInfo->getLastChatId();
+                            pData->mReadChatId = pInfo->getReadChatId();
+                            pData->mMemberTotal = pInfo->getMemberTotal();
+                            pData->mIdType = pInfo->getIdType();
+                            pData->mStatus = pInfo->getStatus();
+                            if (mIsFirstUpdate && !mIsInfoNewChat && pData->mStatus == 1 && pData->mReadChatId < pData->mLastChatId) {
+                                static_cast<sGUIExt*>(sGUI::getInstance())->requestInfomation(sGUIExt::INFO_FLAG_CAPLINK_NEW_CHAT, nullptr, nullptr);
+                                mIsInfoNewChat = true;
+                            }
+                        }
+                    } else {
+                        if (index < mGroupChatData.length()) {
+                            mGroupChatData.erase(index);
+                        }
+                    }
+                }
+                mUpdateOffset++;
+            }
+            if (receive_num != 0 && mUpdateOffset < mChatGroupListGetAns.getChatGroupTotal()) {
+                mRnoUpdate = RNO_REQ;
+                break;
+            }
+            struct stGroupSort {
+                static bool sort(const cGroupChatData* pA, const cGroupChatData* pB, u32 param) {
+                    return pA->mUpdatedAt.getSortVal() < pB->mUpdatedAt.getSortVal();
+                }
+            };
+            mGroupChatData.sort(stGroupSort::sort, 0);
+        }
+        case nCaplink::ContextListener::STATUS_NONE:
+        case nCaplink::ContextListener::STATUS_ERROR:
+            mRnoUpdate = RNO_END;
+            break;
+        }
+        break;
+    case RNO_END:
+        mChatGroupListGetAns.init();
+        endReqFlag(REQ_FLAG_GET_CHAT_GROUP);
+        break;
+    }
 }
 
 __attribute__((weak)) void sCaplinkManager::updateNotifyDetail() {
@@ -3405,14 +4093,29 @@ __attribute__((weak)) void sCaplinkManager::updateChatList() {
     /* stub */
 }
 
-__attribute__((weak)) bool sCaplinkManager::isEnableMessage(MT_CTSTR pMsg) {
-    DDON_STUB("sCaplinkManager::isEnableMessage")
-    return {};
+bool sCaplinkManager::isEnableMessage(MT_CTSTR pMsg) {
+    if (pMsg == nullptr || *pMsg == '\0') {
+        return false;
+    }
+    MT_CHAR jp_space[8];
+    convSJIStoUTF8("\xE3\x80\x80", jp_space, sizeof(jp_space));
+    const u32 jp_space_len = strlen(jp_space);
+    const MT_CHAR* p = pMsg;
+    u32 count;
+    while (*p != '\0') {
+        if (*p == ' ') {
+            p++;
+            continue;
+        }
+        for (count = 0; count < jp_space_len; count++) {
+            if (*p != jp_space[count]) {
+                return true;
+            }
+            p++;
+        }
+    }
+    return false;
 }
-
-inline sCaplinkManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sCaplinkManager::MyDTI sCaplinkManager::DTI("sCaplinkManager", &::cSystem::DTI, 12472ul, 0u, 0u);
 
 sCaplinkManager* sCaplinkManager::mpInstance;
 
@@ -3425,8 +4128,12 @@ const MtDTI& sCaplinkManager::cCaplinkListenerQueue::getDTI() const {
 }
 
 sCaplinkManager::cCaplinkListenerQueue::~cCaplinkListenerQueue() {
-    DDON_STUB("sCaplinkManager::cCaplinkListenerQueue::~cCaplinkListenerQueue")
-    /* stub */
+    if (mRno == RNO_MAIN) {
+        if (mpListener->getStatus() == nCaplink::ContextListener::STATUS_POOL) {
+            mpListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+            mpListener->setError(3, 0, "");
+        }
+    }
 }
 
 __attribute__((weak)) void sCaplinkManager::cCaplinkListenerQueue::update() {
@@ -3439,22 +4146,13 @@ __attribute__((weak)) void sCaplinkManager::cCaplinkListenerQueue::setErrorMsg()
     /* stub */
 }
 
-inline sCaplinkManager::cCaplinkListenerQueue::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sCaplinkManager::cCaplinkListenerQueue::MyDTI sCaplinkManager::cCaplinkListenerQueue::DTI("sCaplinkManager::cCaplinkListenerQueue", &::cCaplinkObject::DTI, 40ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* sCaplinkManager::cCaplinkListenerQueue::MyDTI::newInstance() const {
-    DDON_STUB("sCaplinkManager::cCaplinkListenerQueue::MyDTI::newInstance")
-    return nullptr;
+MtObject* sCaplinkManager::cCaplinkListenerQueue::MyDTI::newInstance() const {
+    return new (16u) sCaplinkManager::cCaplinkListenerQueue(nullptr, nullptr, false);
 }
 
 const MtDTI& sCaplinkManager::cProfile::getDTI() const {
     return sCaplinkManager::cProfile::DTI;
 }
-
-inline sCaplinkManager::cProfile::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sCaplinkManager::cProfile::MyDTI sCaplinkManager::cProfile::DTI("sCaplinkManager::cProfile", &::cCaplinkObject::DTI, 936ul, 0u, 0u);
 
 MtObject* sCaplinkManager::cProfile::MyDTI::newInstance() const {
     return new (16u) sCaplinkManager::cProfile;
@@ -3468,13 +4166,8 @@ MT_CTSTR sCaplinkManager::cIconUrl::getUrl() const {
     return &mUrl.mStr[0];
 }
 
-inline sCaplinkManager::cIconUrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sCaplinkManager::cIconUrl::MyDTI sCaplinkManager::cIconUrl::DTI("sCaplinkManager::cIconUrl", &::cCaplinkObject::DTI, 280ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* sCaplinkManager::cIconUrl::MyDTI::newInstance() const {
-    DDON_STUB("sCaplinkManager::cIconUrl::MyDTI::newInstance")
-    return nullptr;
+MtObject* sCaplinkManager::cIconUrl::MyDTI::newInstance() const {
+    return new (16u) sCaplinkManager::cIconUrl(0, 0, 0, nullptr);
 }
 
 const MtDTI& sCaplinkManager::cProfIconLoader::getDTI() const {
@@ -3542,17 +4235,11 @@ bool sCaplinkManager::cProfIconLoader::update() {
     }
 }
 
-inline sCaplinkManager::cProfIconLoader::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sCaplinkManager::cProfIconLoader::MyDTI sCaplinkManager::cProfIconLoader::DTI("sCaplinkManager::cProfIconLoader", &::cCaplinkObject::DTI, 296ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* sCaplinkManager::cProfIconLoader::MyDTI::newInstance() const {
-    DDON_STUB("sCaplinkManager::cProfIconLoader::MyDTI::newInstance")
-    return nullptr;
+MtObject* sCaplinkManager::cProfIconLoader::MyDTI::newInstance() const {
+    return new (16u) sCaplinkManager::cProfIconLoader(0, nullptr);
 }
 
 void sCaplinkManager::cDate::copy(MtTime& t) {
-    // Approximate from the ELF
     if (t.mTime == (MtTime::mTmTime)) {
         mYear = static_cast<unsigned short>((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(&MtTime::mTm) + 20)) + 1900u);
         mMonth = static_cast<unsigned char>((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(&MtTime::mTm) + 16)) + 1u);
@@ -3614,11 +4301,6 @@ void sCaplinkManager::cDate::copy(MtTime& t) {
     }
 }
 
-__attribute__((weak)) void sCaplinkManager::cDate::set(MT_CTSTR date) {
-    DDON_STUB("sCaplinkManager::cDate::set")
-    /* stub */
-}
-
 const MtDTI& sCaplinkManager::cContentData::getDTI() const {
     return sCaplinkManager::cContentData::DTI;
 }
@@ -3629,10 +4311,6 @@ inline sCaplinkManager::cContentData::cContentData() {
     memset(static_cast<void*>(&mContentId[0]), 0, 195ul);
 }
 
-inline sCaplinkManager::cContentData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sCaplinkManager::cContentData::MyDTI sCaplinkManager::cContentData::DTI("sCaplinkManager::cContentData", &::cCaplinkObject::DTI, 216ul, 0u, 0u);
-
 MtObject* sCaplinkManager::cContentData::MyDTI::newInstance() const {
     return new (16u) sCaplinkManager::cContentData;
 }
@@ -3641,24 +4319,7 @@ const MtDTI& sCaplinkManager::cGroupChatData::getDTI() const {
     return sCaplinkManager::cGroupChatData::DTI;
 }
 
-sCaplinkManager::cGroupChatData::cGroupChatData() {
-    mMemberLimit = 0;
-    mReadChatId = 0;
-    mMemberTotal = 0;
-    mGroupSkinId = 0;
-    mLastChatId = 0;
-    mOwnerIconIndex = 0xFF;
-    mIdType = 0;
-    mStatus = 0;
-    memset(static_cast<void*>(&mId[0]), 0, 228ul);
-}
-
-inline sCaplinkManager::cGroupChatData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sCaplinkManager::cGroupChatData::MyDTI sCaplinkManager::cGroupChatData::DTI("sCaplinkManager::cGroupChatData", &::cCaplinkObject::DTI, 272ul, 0u, 0u);
-
 MtObject* sCaplinkManager::cGroupChatData::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) sCaplinkManager::cGroupChatData;
 }
 
@@ -3666,30 +4327,22 @@ const MtDTI& sCaplinkManager::cChatInfo::getDTI() const {
     return sCaplinkManager::cChatInfo::DTI;
 }
 
-inline sCaplinkManager::cChatInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sCaplinkManager::cChatInfo::MyDTI sCaplinkManager::cChatInfo::DTI("sCaplinkManager::cChatInfo", &::cCaplinkObject::DTI, 40ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* sCaplinkManager::cChatInfo::MyDTI::newInstance() const {
-    DDON_STUB("sCaplinkManager::cChatInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* sCaplinkManager::cChatInfo::MyDTI::newInstance() const {
+    return new (16u) cChatInfo;
 }
 
 const MtDTI& sCaplinkManager::cChatJoin::getDTI() const {
     return sCaplinkManager::cChatJoin::DTI;
 }
 
-inline sCaplinkManager::cChatJoin::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sCaplinkManager::cChatJoin::MyDTI sCaplinkManager::cChatJoin::DTI("sCaplinkManager::cChatJoin", &::cCaplinkObject::DTI, 16ul, 0u, 0u);
-
 MtObject* sCaplinkManager::cChatJoin::MyDTI::newInstance() const {
     return new (16u) sCaplinkManager::cChatJoin;
 }
 
-__attribute__((weak)) void sCaplinkManager::cCaplinkWebsocketListener::onOpen() {
-    DDON_STUB("sCaplinkManager::cCaplinkWebsocketListener::onOpen")
-    /* stub */
+void sCaplinkManager::cCaplinkWebsocketListener::onOpen() {
+    mIsConnected = true;
+    mIsError = false;
+    mIsRegistDevice = false;
 }
 
 void sCaplinkManager::cCaplinkWebsocketListener::onNotifyChat(nCaplink::WebsocketNotifyChat* notify) {
@@ -3699,9 +4352,10 @@ void sCaplinkManager::cCaplinkWebsocketListener::onNotifyChat(nCaplink::Websocke
     sCaplinkManager::getInstance()->addChatList(notify);
 }
 
-__attribute__((weak)) void sCaplinkManager::cCaplinkWebsocketListener::onError(s32 error_code) {
-    DDON_STUB("sCaplinkManager::cCaplinkWebsocketListener::onError")
-    /* stub */
+void sCaplinkManager::cCaplinkWebsocketListener::onError(s32 error_code) {
+    mIsConnected = false;
+    mIsError = true;
+    mIsRegistDevice = false;
 }
 
 void sCaplinkManager::cCaplinkWebsocketListener::onClose() {
@@ -3717,9 +4371,25 @@ void sCaplinkManager::cCaplinkWebsocketListener::onClose() {
     mIsRegistDevice = true;
 }
 
-__attribute__((weak)) void sCaplinkManager::cChatMessageParser::fieldName(MT_CTSTR chars, const u32 length) {
-    DDON_STUB("sCaplinkManager::cChatMessageParser::fieldName")
-    /* stub */
+void sCaplinkManager::cChatMessageParser::fieldName(MT_CTSTR chars, const u32 length) {
+    MT_CTSTR name[] = {
+        "group_name",
+        "group_skin_id",
+        "owner_unique_id",
+        "add",
+        "kick",
+        "leave",
+        "resign",
+        "message",
+    };
+    mFlag = FLAG_NUM;
+    for (u32 i = 0; i < FLAG_NUM; i++) {
+        if (MtString::compare(chars, name[i]) == 0) {
+            mFlag = i;
+            mIsReceive[i] = true;
+            break;
+        }
+    }
 }
 
 __attribute__((weak)) void sCaplinkManager::cChatMessageParser::string(MT_CTSTR chars, const u32 length) {
@@ -3751,16 +4421,57 @@ void sCaplinkManager::cChatMessageParser::booleanFalse() {
     mIsResign = 0;
 }
 
-__attribute__((weak)) void sCaplinkManager::cChatMessageParser::parse(MT_CTSTR pMessage) {
-    DDON_STUB("sCaplinkManager::cChatMessageParser::parse")
-    /* stub */
+void sCaplinkManager::cChatMessageParser::parse(MT_CTSTR pMessage) {
+    memset(mIsReceive, 0, sizeof(mIsReceive));
+    MtString msg(pMessage);
+    MtMemoryStream stream(const_cast<char*>(static_cast<MT_CTSTR>(msg)), msg.length(), 1);
+    MtJsonReader json_reader(stream);
+    json_reader.parse(*this);
 }
+
+inline sCaplinkManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sCaplinkManager::MyDTI sCaplinkManager::DTI("sCaplinkManager", &::cSystem::DTI, 12472ul, 0u, 0u);
+
+inline sCaplinkManager::cIconUrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sCaplinkManager::cIconUrl::MyDTI sCaplinkManager::cIconUrl::DTI("sCaplinkManager::cIconUrl", &::cCaplinkObject::DTI, 280ul, 0u, 0u);
+
+inline sCaplinkManager::cChatInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sCaplinkManager::cChatInfo::MyDTI sCaplinkManager::cChatInfo::DTI("sCaplinkManager::cChatInfo", &::cCaplinkObject::DTI, 40ul, 0u, 0u);
+
+inline sCaplinkManager::cChatJoin::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sCaplinkManager::cChatJoin::MyDTI sCaplinkManager::cChatJoin::DTI("sCaplinkManager::cChatJoin", &::cCaplinkObject::DTI, 16ul, 0u, 0u);
+
+inline sCaplinkManager::cCaplinkListenerQueue::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sCaplinkManager::cCaplinkListenerQueue::MyDTI sCaplinkManager::cCaplinkListenerQueue::DTI("sCaplinkManager::cCaplinkListenerQueue", &::cCaplinkObject::DTI, 40ul, 0u, 0u);
+
+inline sCaplinkManager::cProfIconLoader::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sCaplinkManager::cProfIconLoader::MyDTI sCaplinkManager::cProfIconLoader::DTI("sCaplinkManager::cProfIconLoader", &::cCaplinkObject::DTI, 296ul, 0u, 0u);
+
+inline sCaplinkManager::cProfile::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sCaplinkManager::cProfile::MyDTI sCaplinkManager::cProfile::DTI("sCaplinkManager::cProfile", &::cCaplinkObject::DTI, 936ul, 0u, 0u);
+
+inline sCaplinkManager::cContentData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sCaplinkManager::cContentData::MyDTI sCaplinkManager::cContentData::DTI("sCaplinkManager::cContentData", &::cCaplinkObject::DTI, 216ul, 0u, 0u);
+
+inline sCaplinkManager::cGroupChatData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sCaplinkManager::cGroupChatData::MyDTI sCaplinkManager::cGroupChatData::DTI("sCaplinkManager::cGroupChatData", &::cCaplinkObject::DTI, 272ul, 0u, 0u);
 
 template MtTypedArray<nCaplink::cAchievementExtendedInfo>::~MtTypedArray();
 
 template MtTypedArray<nCaplink::cAchievementListInfo>::~MtTypedArray();
 
 template MtTypedArray<nCaplink::cAchievementRelationInfo>::~MtTypedArray();
+
+template MtTypedArray<nCaplink::cTagInfo>::~MtTypedArray();
 
 template MtTypedArray<nCaplink::cUserBaseInfo>::~MtTypedArray();
 
@@ -3779,4 +4490,6 @@ template MtTypedArray<sCaplinkManager::cGroupChatData>::~MtTypedArray();
 template MtTypedArray<sCaplinkManager::cIconUrl>::~MtTypedArray();
 
 template MtTypedArray<sCaplinkManager::cProfIconLoader>::~MtTypedArray();
+
+template const char* MtStringEx<21>::format(const char*, ...);
 

@@ -106,9 +106,28 @@ inline void* sAIExt::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline sAIExt::~sAIExt() {
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline bool sAIExt::isNavMeshIntersect(const MtAABB& aabb, const MtVector3& pos) const {
+    if (aabb.minpos.x > pos.x || pos.x > aabb.maxpos.x || aabb.minpos.z > pos.z || pos.z > aabb.maxpos.z) {
+        return false;
+    }
+    return true;
+}
+
+inline sAIExt::cSvNav::cSvNav() {
+    mpOwnerHandle = nullptr;
+    mpSvNav = nullptr;
+    mReqOfsPos = MtVector3::Zero;
+    mUseOfsPos = MtVector3::Zero;
+    mSvName = nullptr;
+    mUpdateUID = 0u;
+}
 
 inline MtAllocator* sAIExt::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::sAIExt::DTI);

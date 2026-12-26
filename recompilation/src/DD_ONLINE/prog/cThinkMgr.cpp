@@ -25,12 +25,8 @@ const MtDTI& cThinkMgrName::cTargetLink::getDTI() const {
     return cThinkMgrName::cTargetLink::DTI;
 }
 
-__attribute__((weak)) void cThinkMgrName::cTargetLink::createProperty(MtPropertyList& s) {
+void cThinkMgrName::cTargetLink::createProperty(MtPropertyList& s) {
 }
-
-inline cThinkMgrName::cTargetLink::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cThinkMgrName::cTargetLink::MyDTI cThinkMgrName::cTargetLink::DTI("cTargetLink", &::MtObject::DTI, 32ul, 0u, 0u);
 
 MtObject* cThinkMgrName::cTargetLink::MyDTI::newInstance() const {
     return new (16u) ::cThinkMgrName::cTargetLink;
@@ -41,27 +37,66 @@ const MtDTI& cThinkMgrName::cThinkMgr::getDTI() const {
 }
 
 cThinkMgrName::cThinkMgr::cThinkMgr() {
-    DDON_STUB("cThinkMgrName::cThinkMgr::cThinkMgr")
-    /* stub */
+    Init();
 }
 
-cThinkMgrName::cThinkMgr::~cThinkMgr() {
-    // Approximate from the ELF
+void cThinkMgrName::cThinkMgr::NextThinkTimer(f32 rate) {
+    for (s32 ii = 0; ii < 32; ii++) {
+        if (mkTimer[ii].no != -1 || mkTimer[ii].group != -1) {
+            if (mkTimer[ii].mEnable) {
+                if (!mkTimer[ii].mIsCountUp) {
+                    mkTimer[ii].timer -= rate;
+                } else {
+                    if (rate > 3.40282347e+38f) {
+                        rate = 3000000.0f;
+                    }
+                    if (mkTimer[ii].timer < 3000000.0f) {
+                        mkTimer[ii].timer += rate;
+                    }
+                }
+            }
+            if (mkTimer[ii].timer < 0.0f) {
+                mkTimer[ii].no = -1;
+                mkTimer[ii].group = -1;
+                mkTimer[ii].timer = -1.0f;
+                mkTimer[ii].mEnable = true;
+                mkTimer[ii].mIsCountUp = false;
+                mkTimer[ii].mIsCountDown = false;
+                mkTimer[ii].mIsProgramReset = false;
+            }
+        } else {
+            mkTimer[ii].timer = -1.0f;
+        }
+    }
+    if (mfWaitTime > 0.0f) {
+        mfWaitTime -= rate;
+    } else {
+        mfWaitTime = 0.0f;
+    }
 }
 
-__attribute__((weak)) void cThinkMgrName::cThinkMgr::NextThinkTimer(f32 rate) {
-    DDON_STUB("cThinkMgrName::cThinkMgr::NextThinkTimer")
-    /* stub */
+bool cThinkMgrName::cThinkMgr::setThinkTbl(s32 thinktblIdx, bool chk) {
+    kTHINKDATA* thinktbl = mcThinkTblList.getThinkTbl(thinktblIdx);
+    if (thinktbl == nullptr) {
+        return false;
+    }
+    if (mpThinkTbl == reinterpret_cast<u8*>(thinktbl)) {
+        return false;
+    }
+    mpThinkTbl = reinterpret_cast<u8*>(thinktbl);
+    if (chk) {
+        mpTopSelectThinkTbl = reinterpret_cast<u8*>(thinktbl);
+    }
+    return true;
 }
 
-__attribute__((weak)) bool cThinkMgrName::cThinkMgr::setThinkTbl(s32 thinktblIdx, bool chk) {
-    DDON_STUB("cThinkMgrName::cThinkMgr::setThinkTbl")
-    return {};
-}
-
-__attribute__((weak)) bool cThinkMgrName::cThinkMgr::setResetThinkTbl(s32 thinktblIdx) {
-    DDON_STUB("cThinkMgrName::cThinkMgr::setResetThinkTbl")
-    return {};
+bool cThinkMgrName::cThinkMgr::setResetThinkTbl(s32 thinktblIdx) {
+    kTHINKDATA* thinktbl = mcThinkTblList.getThinkTbl(thinktblIdx);
+    if (thinktbl == nullptr) {
+        return false;
+    }
+    mpThinkTblReset = reinterpret_cast<u8*>(thinktbl);
+    return true;
 }
 
 __attribute__((weak)) bool cThinkMgrName::cThinkMgr::startMainThinkTbl() {
@@ -69,9 +104,13 @@ __attribute__((weak)) bool cThinkMgrName::cThinkMgr::startMainThinkTbl() {
     return {};
 }
 
-__attribute__((weak)) bool cThinkMgrName::cThinkMgr::setMainThinkTbl(s32 thinktblIdx) {
-    DDON_STUB("cThinkMgrName::cThinkMgr::setMainThinkTbl")
-    return {};
+bool cThinkMgrName::cThinkMgr::setMainThinkTbl(s32 thinktblIdx) {
+    kTHINKDATA* thinktbl = mcThinkTblList.getThinkTbl(thinktblIdx);
+    if (thinktbl == nullptr) {
+        return false;
+    }
+    mpThinkTblMain = reinterpret_cast<u8*>(thinktbl);
+    return true;
 }
 
 void cThinkMgrName::cThinkMgr::checkStartTbl() {
@@ -108,9 +147,46 @@ u32 cThinkMgrName::cThinkMgr::getBit() {
     return mTblBitCtrl;
 }
 
-__attribute__((weak)) s32 cThinkMgrName::cThinkMgr::SetThinkTimer(s32 num, f32 timer, s32 group, bool enable, bool progReset, bool countUp, bool countDown, bool overwrite) {
-    DDON_STUB("cThinkMgrName::cThinkMgr::SetThinkTimer")
-    return {};
+s32 cThinkMgrName::cThinkMgr::SetThinkTimer(s32 num, f32 timer, s32 group, bool enable, bool progReset, bool countUp, bool countDown, bool overwrite) {
+    if ((num == -1 && group == -1) || group == 0) {
+        return -1;
+    }
+    bool idxenable = false;
+    bool freespace = true;
+    u32 akiidx = 0;
+    for (u32 ii = 0; ii < 32; ii++) {
+        if (mkTimer[ii].no == -1 && mkTimer[ii].group == -1) {
+            idxenable = true;
+            akiidx = ii;
+        } else if (mkTimer[ii].group == group && group != -1) {
+            idxenable = true;
+            freespace = false;
+            akiidx = ii;
+            break;
+        } else if (mkTimer[ii].no == num && group == -1) {
+            idxenable = true;
+            freespace = false;
+            akiidx = ii;
+            break;
+        }
+    }
+    if (idxenable && akiidx < 32) {
+        if (!overwrite && freespace == false) {
+            mkTimer[akiidx].mIsCountUp = countUp;
+            mkTimer[akiidx].mIsCountDown = countDown;
+            mkTimer[akiidx].mIsProgramReset = progReset;
+        } else {
+            mkTimer[akiidx].no = num;
+            mkTimer[akiidx].timer = timer;
+            mkTimer[akiidx].group = group;
+            mkTimer[akiidx].mEnable = enable;
+            mkTimer[akiidx].mIsCountUp = countUp;
+            mkTimer[akiidx].mIsCountDown = countDown;
+            mkTimer[akiidx].mIsProgramReset = progReset;
+        }
+        return akiidx;
+    }
+    return -1;
 }
 
 void cThinkMgrName::cThinkMgr::firsttimeOrderCount(bool& loopscript) {
@@ -151,9 +227,75 @@ bool cThinkMgrName::cThinkMgr::setOrder(u32 targetDataIdx, bool setSelectNewTarg
     return true;
 }
 
-__attribute__((weak)) void cThinkMgrName::cThinkMgr::Init() {
-    DDON_STUB("cThinkMgrName::cThinkMgr::Init")
-    /* stub */
+void cThinkMgrName::cThinkMgr::Init() {
+    mpThinkTbl = mpThinkTblReset = mpThinkTblMain = nullptr;
+    mbStartTableMode = 1;
+    mbTargetModeEnable = true;
+    mTargetMgr.initAllTargetData();
+    mTargetMgr.initTargetHandlingData(23u);
+    mfLeng = 0.0f;
+    mfDegAng = 0.0f;
+    mfHeight = 0.0f;
+    InitTimer();
+    InitPassCount();
+    mbComboFlg = false;
+    mbOwFlg = false;
+    clrWaitFlg();
+    for (s32 ii = 0; ii < 32; ii++) {
+        mbCheck[ii] = false;
+    }
+    mfUserParam[0] = 0.0f;
+    mfUserParam[1] = 0.0f;
+    mfUserParam[2] = 0.0f;
+    mfUserParam[3] = 0.0f;
+    mfUserParam[4] = 0.0f;
+    mfSystemParam[0] = 0.0f;
+    mfSystemParam[1] = 0.0f;
+    mfSystemParam[2] = 0.0f;
+    mbRetEndEnable = false;
+    mbRevTopEnable = false;
+    mbRevRetEnable = false;
+    InitRetSet();
+    InitRev();
+    mpTempThinkTbl = nullptr;
+    mbNextFlg = false;
+    mbUseNext = false;
+    mbActTrueFlg = false;
+    mbActEndFlg = true;
+    mpOldSelectThinkTbl = nullptr;
+    mpOldTopSelectThinkTbl = nullptr;
+    mpTopSelectThinkTbl = nullptr;
+    mOldSelectIdxNo = 0;
+    mOldSelectTraceIdxNo = 0;
+    mpTempOldSelectThinkTbl = nullptr;
+    mpTempOldTopSelectThinkTbl = nullptr;
+    mTempOldSelectIdxNo = 0;
+    mTempOldSelectTraceIdxNo = 0;
+    mbTempNextFlg = false;
+    setMtObj(nullptr);
+    mActPassNo = -1;
+    mbActPassNoFlg = false;
+    mIsChangeStatus = 0;
+    mIsChangLength = 0;
+    mIsChangDegAng = 0;
+    mIsChangHeight = 0;
+    mIsChangLv = 0;
+    mIsMotStatus = 0;
+    mbOlgFlag = false;
+    clrBit();
+    mTblBitOnceCtrl = 0;
+    m_pUserChkFunc = nullptr;
+    m_pUserFunc = nullptr;
+    m_pSetFunc = nullptr;
+    m_pTargetType = nullptr;
+    m_pTargetFunc = nullptr;
+    mFreeWork.work_a = 0;
+    mFreeWork.work_b = 0;
+    mFreeWork.work_c = 0;
+    mFreeWork.work_d = 0;
+    mTraceIdx = 0;
+    m_pUserFuncRet = nullptr;
+    initTableScale();
 }
 
 __attribute__((weak)) s32 cThinkMgrName::cThinkMgr::thinkCheck(const kTHINKDATA& tbl) {
@@ -161,14 +303,365 @@ __attribute__((weak)) s32 cThinkMgrName::cThinkMgr::thinkCheck(const kTHINKDATA&
     return {};
 }
 
-__attribute__((weak)) s32 cThinkMgrName::cThinkMgr::usrFlgCheck(u64 flg) {
-    DDON_STUB("cThinkMgrName::cThinkMgr::usrFlgCheck")
-    return {};
+s32 cThinkMgrName::cThinkMgr::usrFlgCheck(u64 flg) {
+    if (flg == 0) {
+        return 1;
+    }
+    if ((flg & 0x1ull) != 0) {
+        if (!mbCheck[0]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x100000000ull) != 0) {
+        if (mbCheck[0]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x2ull) != 0) {
+        if (!mbCheck[1]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x200000000ull) != 0) {
+        if (mbCheck[1]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x4ull) != 0) {
+        if (!mbCheck[2]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x400000000ull) != 0) {
+        if (mbCheck[2]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x8ull) != 0) {
+        if (!mbCheck[3]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x800000000ull) != 0) {
+        if (mbCheck[3]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x10ull) != 0) {
+        if (!mbCheck[4]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x1000000000ull) != 0) {
+        if (mbCheck[4]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x20ull) != 0) {
+        if (!mbCheck[5]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x2000000000ull) != 0) {
+        if (mbCheck[5]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x40ull) != 0) {
+        if (!mbCheck[6]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x4000000000ull) != 0) {
+        if (mbCheck[6]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x80ull) != 0) {
+        if (!mbCheck[7]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x8000000000ull) != 0) {
+        if (mbCheck[7]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x100ull) != 0) {
+        if (!mbCheck[8]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x10000000000ull) != 0) {
+        if (mbCheck[8]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x200ull) != 0) {
+        if (!mbCheck[9]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x20000000000ull) != 0) {
+        if (mbCheck[9]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x400ull) != 0) {
+        if (!mbCheck[10]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x40000000000ull) != 0) {
+        if (mbCheck[10]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x800ull) != 0) {
+        if (!mbCheck[11]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x80000000000ull) != 0) {
+        if (mbCheck[11]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x1000ull) != 0) {
+        if (!mbCheck[12]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x100000000000ull) != 0) {
+        if (mbCheck[12]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x2000ull) != 0) {
+        if (!mbCheck[13]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x200000000000ull) != 0) {
+        if (mbCheck[13]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x4000ull) != 0) {
+        if (!mbCheck[14]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x400000000000ull) != 0) {
+        if (mbCheck[14]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x8000ull) != 0) {
+        if (!mbCheck[15]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x800000000000ull) != 0) {
+        if (mbCheck[15]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x10000ull) != 0) {
+        if (!mbCheck[16]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x1000000000000ull) != 0) {
+        if (mbCheck[16]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x20000ull) != 0) {
+        if (!mbCheck[17]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x2000000000000ull) != 0) {
+        if (mbCheck[17]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x40000ull) != 0) {
+        if (!mbCheck[18]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x4000000000000ull) != 0) {
+        if (mbCheck[18]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x80000ull) != 0) {
+        if (!mbCheck[19]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x8000000000000ull) != 0) {
+        if (mbCheck[19]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x100000ull) != 0) {
+        if (!mbCheck[20]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x10000000000000ull) != 0) {
+        if (mbCheck[20]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x200000ull) != 0) {
+        if (!mbCheck[21]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x20000000000000ull) != 0) {
+        if (mbCheck[21]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x400000ull) != 0) {
+        if (!mbCheck[22]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x40000000000000ull) != 0) {
+        if (mbCheck[22]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x800000ull) != 0) {
+        if (!mbCheck[23]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x80000000000000ull) != 0) {
+        if (mbCheck[23]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x1000000ull) != 0) {
+        if (!mbCheck[24]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x100000000000000ull) != 0) {
+        if (mbCheck[24]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x2000000ull) != 0) {
+        if (!mbCheck[25]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x200000000000000ull) != 0) {
+        if (mbCheck[25]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x4000000ull) != 0) {
+        if (!mbCheck[26]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x400000000000000ull) != 0) {
+        if (mbCheck[26]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x8000000ull) != 0) {
+        if (!mbCheck[27]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x800000000000000ull) != 0) {
+        if (mbCheck[27]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x10000000ull) != 0) {
+        if (!mbCheck[28]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x1000000000000000ull) != 0) {
+        if (mbCheck[28]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x20000000ull) != 0) {
+        if (!mbCheck[29]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x2000000000000000ull) != 0) {
+        if (mbCheck[29]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x40000000ull) != 0) {
+        if (!mbCheck[30]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x4000000000000000ull) != 0) {
+        if (mbCheck[30]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x80000000ull) != 0) {
+        if (!mbCheck[31]) {
+            return -1;
+        }
+    }
+    if ((flg & 0x8000000000000000ull) != 0) {
+        if (mbCheck[31]) {
+            return -1;
+        }
+    }
+    return 0;
 }
 
-__attribute__((weak)) cThinkMgrName::kTHINKRETSET cThinkMgrName::cThinkMgr::rndIdxCnt(u8* pThinkTbl, u32 address, u32 idx, bool rndstart) {
-    DDON_STUB("cThinkMgrName::cThinkMgr::rndIdxCnt")
-    __builtin_unreachable();
+cThinkMgrName::kTHINKRETSET cThinkMgrName::cThinkMgr::rndIdxCnt(u8* pThinkTbl, u32 address, u32 idx, bool rndstart) {
+    kTHINKRETSET ret_data;
+    ret_data.pThinkTblRet = reinterpret_cast<kTHINKDATA*>(pThinkTbl);
+    ret_data.uRetTbl.offset_address = address;
+    ret_data.uRetTbl.idx = idx;
+    kTHINKDATA* pTbl = reinterpret_cast<kTHINKDATA*>(pThinkTbl + address);
+    ret_data.uRetTbl.offset_address += getNexOffsetAdd(pTbl->tbltype);
+    ret_data.uRetTbl.idx++;
+    if ((mbRndStart || rndstart) && (pTbl->flg & 0x40000000) == 0) {
+        while (true) {
+            pTbl = reinterpret_cast<kTHINKDATA*>(pThinkTbl + ret_data.uRetTbl.offset_address);
+            if (pTbl->tbltype == 0) {
+                if (mbNextFlg && (pTbl->flg & 0x80000000)) {
+                    break;
+                }
+                if (pTbl->flg & 0x1) {
+                    break;
+                }
+                if (pTbl->flg & 0x40000000) {
+                    mbRndStart = false;
+                    ret_data.uRetTbl.offset_address += sizeof(kTHINKDATA);
+                    ret_data.uRetTbl.idx++;
+                    break;
+                }
+            }
+            ret_data.uRetTbl.offset_address += getNexOffsetAdd(pTbl->tbltype);
+            ret_data.uRetTbl.idx++;
+        }
+    } else {
+        mbRndStart = false;
+    }
+    return ret_data;
 }
 
 __attribute__((weak)) bool cThinkMgrName::cThinkMgr::thinkScriptSet(const kTHINKDATA& tbl, u64 flg, u32 functype, u32 value, bool& loopscript, bool bOnceBit) {
@@ -181,20 +674,26 @@ __attribute__((weak)) bool cThinkMgrName::cThinkMgr::thinkScriptFlgCheck_Sub(con
     return {};
 }
 
-inline cThinkMgrName::cThinkMgr::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+MtObject* cThinkMgrName::cThinkMgr::MyDTI::newInstance() const {
+    return new (16u) cThinkMgr;
+}
 
-cThinkMgrName::cThinkMgr::MyDTI cThinkMgrName::cThinkMgr::DTI("cThinkMgr", &::MtObject::DTI, 4880ul, 0u, 0u);
+const MtDTI& cThinkMgrName::cThinkMgrAct::getDTI() const {
+    return cThinkMgrName::cThinkMgrAct::DTI;
+}
 
-__attribute__((weak)) MtObject* cThinkMgrName::cThinkMgr::MyDTI::newInstance() const {
-    DDON_STUB("cThinkMgrName::cThinkMgr::MyDTI::newInstance")
-    return nullptr;
+void cThinkMgrName::cThinkMgrAct::createProperty(MtPropertyList& s) {
+}
+
+MtObject* cThinkMgrName::cThinkMgrAct::MyDTI::newInstance() const {
+    return new (16u) ::cThinkMgrName::cThinkMgrAct;
 }
 
 const MtDTI& cThinkMgrName::cThinkMgrTargetData::getDTI() const {
     return cThinkMgrName::cThinkMgrTargetData::DTI;
 }
 
-__attribute__((weak)) void cThinkMgrName::cThinkMgrTargetData::createProperty(MtPropertyList& s) {
+void cThinkMgrName::cThinkMgrTargetData::createProperty(MtPropertyList& s) {
 }
 
 void cThinkMgrName::cThinkMgrTargetData::init() {
@@ -223,14 +722,104 @@ void cThinkMgrName::cThinkMgrTargetData::init() {
     mLinkIdx = 0;
 }
 
-__attribute__((weak)) void cThinkMgrName::cThinkMgrTargetData::setTargetVectorData(MtObject* pTarget, MtVector3& myPos, MtVector3& targetPos, f32 myAngleYRad, f32 targetYAngleRad) {
-    DDON_STUB("cThinkMgrName::cThinkMgrTargetData::setTargetVectorData")
-    /* stub */
+void cThinkMgrName::cThinkMgrTargetData::setTargetVectorData(MtObject* pTarget, MtVector3& myPos, MtVector3& targetPos, f32 myAngleYRad, f32 targetYAngleRad) {
+    mTargetPos.x = targetPos.x;
+    mTargetPos.y = targetPos.y;
+    mTargetPos.z = targetPos.z;
+    mTargetPos.pad_ = 0.0f;
+    mTargetAngleY = targetYAngleRad;
+    mpTargetChar = pTarget;
+    mMyPos.x = myPos.x;
+    mMyPos.y = myPos.y;
+    mMyPos.z = myPos.z;
+    mMyPos.pad_ = 0.0f;
+    f32 t0 = targetPos.x;
+    f32 t1 = targetPos.y;
+    f32 t2 = myPos.x;
+    f32 t3 = myPos.y;
+    f32 t4 = targetPos.z;
+    f32 t5 = myPos.z;
+    mXyzLength = ::__builtin_sqrtf((((t0 - t2) * (t0 - t2)) + ((t1 - t3) * (t1 - t3))) + ((t4 - t5) * (t4 - t5)));
+    mXzLength = ::__builtin_sqrtf((0.0f + ((t0 - t2) * (t0 - t2))) + ((t4 - t5) * (t4 - t5)));
+    mYLength = t1 - t3;
+    f32 target_angle = ::atan2f(t0 - t2, t4 - t5);
+    if ((target_angle - myAngleYRad) >= 0.0f) {
+        if (((target_angle - myAngleYRad) - (6.2831855f * static_cast<float>(static_cast<int>((target_angle - myAngleYRad) / 6.2831855f)))) >= 3.1415927f) {
+            mAngle = 57.295776f * (-6.2831855f + ((target_angle - myAngleYRad) - (6.2831855f * static_cast<float>(static_cast<int>((target_angle - myAngleYRad) / 6.2831855f)))));
+        } else {
+            mAngle = 57.295776f * ((target_angle - myAngleYRad) - (6.2831855f * static_cast<float>(static_cast<int>((target_angle - myAngleYRad) / 6.2831855f))));
+        }
+    } else {
+        if ((6.2831855f + ((target_angle - myAngleYRad) - (6.2831855f * static_cast<float>(static_cast<int>((target_angle - myAngleYRad) / 6.2831855f))))) >= 3.1415927f) {
+            mAngle = 57.295776f * (-6.2831855f + (6.2831855f + ((target_angle - myAngleYRad) - (6.2831855f * static_cast<float>(static_cast<int>((target_angle - myAngleYRad) / 6.2831855f))))));
+        } else {
+            mAngle = 57.295776f * (6.2831855f + ((target_angle - myAngleYRad) - (6.2831855f * static_cast<float>(static_cast<int>((target_angle - myAngleYRad) / 6.2831855f)))));
+        }
+    }
+    this->mIsTargetDataAll = this->mIsTargetDataAll | 1u;
+    mLinkID = 0;
+    mLinkIdx = 0;
 }
 
-__attribute__((weak)) void cThinkMgrName::cThinkMgrTargetData::recalculationTargetVectorData(MtVector3& myPos, f32 myAngleYRad) {
-    DDON_STUB("cThinkMgrName::cThinkMgrTargetData::recalculationTargetVectorData")
-    /* stub */
+void cThinkMgrName::cThinkMgrTargetData::recalculationTargetVectorData(MtVector3& myPos, f32 myAngleYRad) {
+    if ((this->mIsTargetData & 1u) == 0) {
+        return;
+    }
+    uDDOModel* pObjModel = static_cast<uDDOModel*>(mpTargetChar);
+    if (pObjModel != nullptr) {
+        mTargetPos = pObjModel->getWorldPos();
+        MtVector3 frame56(pObjModel->getAngle());
+        mTargetAngleY = frame56.y;
+        mMyPos.x = myPos.x;
+        mMyPos.y = myPos.y;
+        mMyPos.z = myPos.z;
+        mMyPos.pad_ = 0.0f;
+        f32 t1 = myPos.x;
+        f32 t2 = myPos.y;
+        f32 t3 = myPos.z;
+        mXyzLength = ::__builtin_sqrtf((((mTargetPos.x - t1) * (mTargetPos.x - t1)) + ((mTargetPos.y - t2) * (mTargetPos.y - t2))) + ((mTargetPos.z - t3) * (mTargetPos.z - t3)));
+        mXzLength = ::__builtin_sqrtf((0.0f + ((mTargetPos.x - t1) * (mTargetPos.x - t1))) + ((mTargetPos.z - t3) * (mTargetPos.z - t3)));
+        mYLength = mTargetPos.y - t2;
+        f32 target_angle = ::atan2f(mTargetPos.x - t1, mTargetPos.z - t3);
+        if ((target_angle - myAngleYRad) >= 0.0f) {
+            if (((target_angle - myAngleYRad) - (6.2831855f * static_cast<float>(static_cast<int>((target_angle - myAngleYRad) / 6.2831855f)))) >= 3.1415927f) {
+                mAngle = 57.295776f * (-6.2831855f + ((target_angle - myAngleYRad) - (6.2831855f * static_cast<float>(static_cast<int>((target_angle - myAngleYRad) / 6.2831855f)))));
+            } else {
+                mAngle = 57.295776f * ((target_angle - myAngleYRad) - (6.2831855f * static_cast<float>(static_cast<int>((target_angle - myAngleYRad) / 6.2831855f))));
+            }
+        } else {
+            if ((6.2831855f + ((target_angle - myAngleYRad) - (6.2831855f * static_cast<float>(static_cast<int>((target_angle - myAngleYRad) / 6.2831855f))))) >= 3.1415927f) {
+                mAngle = 57.295776f * (-6.2831855f + (6.2831855f + ((target_angle - myAngleYRad) - (6.2831855f * static_cast<float>(static_cast<int>((target_angle - myAngleYRad) / 6.2831855f))))));
+            } else {
+                mAngle = 57.295776f * (6.2831855f + ((target_angle - myAngleYRad) - (6.2831855f * static_cast<float>(static_cast<int>((target_angle - myAngleYRad) / 6.2831855f)))));
+            }
+        }
+    } else {
+        mMyPos.x = myPos.x;
+        mMyPos.y = myPos.y;
+        mMyPos.z = myPos.z;
+        mMyPos.pad_ = 0.0f;
+        f32 t1 = myPos.x;
+        f32 t2 = myPos.y;
+        f32 t3 = myPos.z;
+        mXyzLength = ::__builtin_sqrtf((((mTargetPos.x - t1) * (mTargetPos.x - t1)) + ((mTargetPos.y - t2) * (mTargetPos.y - t2))) + ((mTargetPos.z - t3) * (mTargetPos.z - t3)));
+        mXzLength = ::__builtin_sqrtf((0.0f + ((mTargetPos.x - t1) * (mTargetPos.x - t1))) + ((mTargetPos.z - t3) * (mTargetPos.z - t3)));
+        mYLength = mTargetPos.y - t2;
+        f32 target_angle = ::atan2f(mTargetPos.x - t1, mTargetPos.z - t3);
+        if ((target_angle - myAngleYRad) >= 0.0f) {
+            if (((target_angle - myAngleYRad) - (6.2831855f * static_cast<float>(static_cast<int>((target_angle - myAngleYRad) / 6.2831855f)))) >= 3.1415927f) {
+                mAngle = 57.295776f * (-6.2831855f + ((target_angle - myAngleYRad) - (6.2831855f * static_cast<float>(static_cast<int>((target_angle - myAngleYRad) / 6.2831855f)))));
+            } else {
+                mAngle = 57.295776f * ((target_angle - myAngleYRad) - (6.2831855f * static_cast<float>(static_cast<int>((target_angle - myAngleYRad) / 6.2831855f))));
+            }
+        } else {
+            if ((6.2831855f + ((target_angle - myAngleYRad) - (6.2831855f * static_cast<float>(static_cast<int>((target_angle - myAngleYRad) / 6.2831855f))))) >= 3.1415927f) {
+                mAngle = 57.295776f * (-6.2831855f + (6.2831855f + ((target_angle - myAngleYRad) - (6.2831855f * static_cast<float>(static_cast<int>((target_angle - myAngleYRad) / 6.2831855f))))));
+            } else {
+                mAngle = 57.295776f * (6.2831855f + ((target_angle - myAngleYRad) - (6.2831855f * static_cast<float>(static_cast<int>((target_angle - myAngleYRad) / 6.2831855f)))));
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void cThinkMgrName::cThinkMgrTargetData::updatePtr() {
@@ -244,12 +833,7 @@ __attribute__((weak)) void cThinkMgrName::cThinkMgrTargetData::updatePtr() {
     this->mIsTargetDataAll = this->mIsTargetDataAll & 0xFFFFFFFEu;
 }
 
-inline cThinkMgrName::cThinkMgrTargetData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cThinkMgrName::cThinkMgrTargetData::MyDTI cThinkMgrName::cThinkMgrTargetData::DTI("cThinkMgrTargetData", &::MtObject::DTI, 144ul, 0u, 0u);
-
 MtObject* cThinkMgrName::cThinkMgrTargetData::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::cThinkMgrName::cThinkMgrTargetData;
 }
 
@@ -257,7 +841,7 @@ const MtDTI& cThinkMgrName::cThinkMgrTargetMgr::getDTI() const {
     return cThinkMgrName::cThinkMgrTargetMgr::DTI;
 }
 
-__attribute__((weak)) void cThinkMgrName::cThinkMgrTargetMgr::createProperty(MtPropertyList& s) {
+void cThinkMgrName::cThinkMgrTargetMgr::createProperty(MtPropertyList& s) {
 }
 
 void cThinkMgrName::cThinkMgrTargetMgr::updatePtr() {
@@ -286,9 +870,55 @@ void cThinkMgrName::cThinkMgrTargetMgr::updatePtr() {
     mTargetData[22].updatePtr();
 }
 
-__attribute__((weak)) void cThinkMgrName::cThinkMgrTargetMgr::setTargetHandlingDataIdx(u32 typeIdxBit, u8 idx) {
-    DDON_STUB("cThinkMgrName::cThinkMgrTargetMgr::setTargetHandlingDataIdx")
-    /* stub */
+void cThinkMgrName::cThinkMgrTargetMgr::setTargetHandlingDataIdx(u32 typeIdxBit, u8 idx) {
+    if (typeIdxBit & (1 << 0)) {
+        return;
+    }
+    if (typeIdxBit & (1 << 1)) {
+        for (u32 i = 0; i < 16; i++) {
+            mTargetHandlingDataIdx[i] = idx;
+        }
+        return;
+    }
+    if (typeIdxBit & (1 << 2)) {
+        mTargetHandlingDataIdx[2] = idx;
+    }
+    if (typeIdxBit & (1 << 4)) {
+        mTargetHandlingDataIdx[4] = idx;
+    }
+    if (typeIdxBit & (1 << 5)) {
+        mTargetHandlingDataIdx[5] = idx;
+    }
+    if (typeIdxBit & (1 << 6)) {
+        mTargetHandlingDataIdx[6] = idx;
+    }
+    if (typeIdxBit & (1 << 7)) {
+        mTargetHandlingDataIdx[7] = idx;
+    }
+    if (typeIdxBit & (1 << 8)) {
+        mTargetHandlingDataIdx[8] = idx;
+    }
+    if (typeIdxBit & (1 << 9)) {
+        mTargetHandlingDataIdx[9] = idx;
+    }
+    if (typeIdxBit & (1 << 10)) {
+        mTargetHandlingDataIdx[10] = idx;
+    }
+    if (typeIdxBit & (1 << 11)) {
+        mTargetHandlingDataIdx[11] = idx;
+    }
+    if (typeIdxBit & (1 << 12)) {
+        mTargetHandlingDataIdx[12] = idx;
+    }
+    if (typeIdxBit & (1 << 13)) {
+        mTargetHandlingDataIdx[13] = idx;
+    }
+    if (typeIdxBit & (1 << 14)) {
+        mTargetHandlingDataIdx[14] = idx;
+    }
+    if (typeIdxBit & (1 << 15)) {
+        mTargetHandlingDataIdx[15] = idx;
+    }
 }
 
 __attribute__((weak)) void cThinkMgrName::cThinkMgrTargetMgr::initAllTargetData() {
@@ -318,13 +948,8 @@ __attribute__((weak)) void cThinkMgrName::cThinkMgrTargetMgr::calcTargetData() {
     /* stub */
 }
 
-inline cThinkMgrName::cThinkMgrTargetMgr::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cThinkMgrName::cThinkMgrTargetMgr::MyDTI cThinkMgrName::cThinkMgrTargetMgr::DTI("cThinkMgrTargetMgr", &::MtObject::DTI, 3584ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cThinkMgrName::cThinkMgrTargetMgr::MyDTI::newInstance() const {
-    DDON_STUB("cThinkMgrName::cThinkMgrTargetMgr::MyDTI::newInstance")
-    return nullptr;
+MtObject* cThinkMgrName::cThinkMgrTargetMgr::MyDTI::newInstance() const {
+    return new (16u) cThinkMgrTargetMgr;
 }
 
 const MtDTI& cThinkMgrName::cThinkTblList::getDTI() const {
@@ -339,7 +964,7 @@ cThinkMgrName::cThinkTblList::~cThinkTblList() {
     mpThinkTblRes = nullptr;
 }
 
-__attribute__((weak)) void cThinkMgrName::cThinkTblList::createProperty(MtPropertyList& s) {
+void cThinkMgrName::cThinkTblList::createProperty(MtPropertyList& s) {
 }
 
 void cThinkMgrName::cThinkTblList::setThinkTblList(rkThinkData* tblList) {
@@ -358,11 +983,31 @@ void cThinkMgrName::cThinkTblList::setThinkTblList(rkThinkData* tblList) {
     }
 }
 
+MtObject* cThinkMgrName::cThinkTblList::MyDTI::newInstance() const {
+    return new (16u) ::cThinkMgrName::cThinkTblList;
+}
+
+inline cThinkMgrName::cThinkMgrTargetData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cThinkMgrName::cThinkMgrTargetData::MyDTI cThinkMgrName::cThinkMgrTargetData::DTI("cThinkMgrTargetData", &::MtObject::DTI, 144ul, 0u, 0u);
+
+inline cThinkMgrName::cThinkMgrTargetMgr::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cThinkMgrName::cThinkMgrTargetMgr::MyDTI cThinkMgrName::cThinkMgrTargetMgr::DTI("cThinkMgrTargetMgr", &::MtObject::DTI, 3584ul, 0u, 0u);
+
+inline cThinkMgrName::cThinkMgrAct::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cThinkMgrName::cThinkMgrAct::MyDTI cThinkMgrName::cThinkMgrAct::DTI("cThinkMgrAct", &::MtObject::DTI, 176ul, 0u, 0u);
+
+inline cThinkMgrName::cTargetLink::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cThinkMgrName::cTargetLink::MyDTI cThinkMgrName::cTargetLink::DTI("cTargetLink", &::MtObject::DTI, 32ul, 0u, 0u);
+
 inline cThinkMgrName::cThinkTblList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cThinkMgrName::cThinkTblList::MyDTI cThinkMgrName::cThinkTblList::DTI("cThinkTblList", &::MtObject::DTI, 32ul, 0u, 0u);
 
-MtObject* cThinkMgrName::cThinkTblList::MyDTI::newInstance() const {
-    return new (16u) ::cThinkMgrName::cThinkTblList;
-}
+inline cThinkMgrName::cThinkMgr::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cThinkMgrName::cThinkMgr::MyDTI cThinkMgrName::cThinkMgr::DTI("cThinkMgr", &::MtObject::DTI, 4880ul, 0u, 0u);
 

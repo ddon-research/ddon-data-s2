@@ -658,17 +658,11 @@ inline nDDOUtility::cKeyFrameValue<MtVector4, MtObject>::cKeyFrameValue() {
     keyNum = 1u;
 }
 
-inline nDDOUtility::cKeyFrameValue<MtVector4, MtObject>::~cKeyFrameValue() {
-}
-
 inline nDDOUtility::cKeyFrameValue<float, MtObject>::stKeyValue::stKeyValue() : key(0.0f), value(0.0f) {
 }
 
 inline nDDOUtility::cKeyFrameValue<float, MtObject>::cKeyFrameValue() {
     keyNum = 1u;
-}
-
-inline nDDOUtility::cKeyFrameValue<float, MtObject>::~cKeyFrameValue() {
 }
 
 namespace nDDOUtility {
@@ -742,6 +736,11 @@ namespace nDDOUtility {
     };
 }  // namespace nDDOUtility
 
+#include <string.h>
+inline nDDOUtility::cBitSet<11>::cBitSet() {
+    memset(mBit, 0, sizeof(mBit));
+}
+
 inline nDDOUtility::cBitSet<11>::~cBitSet() {
 }
 
@@ -753,7 +752,145 @@ inline nDDOUtility::cBitSet<14>::~cBitSet() {
     ;
 }
 
+inline bool nDDOUtility::cBitSet<11>::check(u32 bit) const {
+    if (bit < 11u) {
+        return (this->mBit[bit / 32u] & (1u << (bit % 32u))) != 0u;
+    }
+    return false;
+}
+
+inline u32 nDDOUtility::cBitSet<11>::getArrayData(u32 index) const {
+    return mBit[index];
+}
+
+inline nDDOUtility::cBitSet<12>::~cBitSet() {
+    // unproven
+    ;
+}
+
+inline bool nDDOUtility::cBitSet<12>::check(u32 bit) const {
+    if (bit < 12u) {
+        return (this->mBit[bit / 32u] & (1u << (bit % 32u))) != 0u;
+    }
+    return false;
+}
+
+inline bool nDDOUtility::cBitSet<14>::check(u32 bit) const {
+    return (this->mBit[bit / 32u] & (1u << (bit % 32u))) != 0u;
+}
+
+inline bool nDDOUtility::cBitSet<14>::checkOr(u32 no0, u32 no1) const {
+    return (mBit[0] & ((1u << (no0 % 32u)) | (1u << (no1 % 32u)))) != 0u;
+}
+
+inline void nDDOUtility::cBitSet<14>::set(u32 bit) {
+    u32 index = bit / 32u;
+    u32 b = bit % 32u;
+    mBit[index] |= 1u << b;
+}
+
+inline void nDDOUtility::cBitSet<14>::clear() {
+    for (u32 i = 0; i < AR_NUM; i++) {
+        mBit[i] = 0;
+    }
+}
+
+inline u32 nDDOUtility::cBitSet<14>::getArrayData(u32 index) const {
+    return mBit[index];
+}
+
+inline nDDOUtility::cBitSet<1664>::cBitSet() {
+    // unproven
+    memset(mBit, 0, sizeof(mBit));
+}
+
+inline nDDOUtility::cBitSet<1664>::~cBitSet() {
+    // unproven
+    ;
+}
+
+inline bool nDDOUtility::cBitSet<16>::check(u32 bit) const {
+    if (bit < 16u) {
+        return (this->mBit[bit / 32u] & (1u << (bit % 32u))) != 0u;
+    }
+    return false;
+}
+
+inline void nDDOUtility::cBitSet<16>::clear() {
+    for (u32 i = 0; i < AR_NUM; i++) {
+        mBit[i] = 0;
+    }
+}
+
+inline void nDDOUtility::cBitSet<17>::onoff(u32 bit, bool on) {
+    if (on) {
+        set(bit);
+    } else {
+        off(bit);
+    }
+}
+
+inline nDDOUtility::cBitSet<1>::cBitSet() {
+    mBit[0] = 0u;
+}
+
+inline nDDOUtility::cBitSet<1>::~cBitSet() {
+}
+
+inline bool nDDOUtility::cBitSet<1>::check(u32 bit) const {
+    // unproven
+    if (bit < 1u) {
+        return (mBit[bit / 32u] & (1u << (bit % 32u))) != 0;
+    }
+    return false;
+}
+
+inline void nDDOUtility::cBitSet<1>::set(u32 bit) {
+    u32 index = bit / 32u;
+    u32 b = bit % 32u;
+    mBit[index] |= 1u << b;
+}
+
+inline void nDDOUtility::cBitSet<1>::off(u32 bit) {
+    if (bit < 1u) {
+        const u32 index = bit / 32u;
+        const u32 b = bit % 32u;
+        mBit[index] &= ~(1u << b);
+    }
+}
+
+inline void nDDOUtility::cBitSet<1>::onoff(u32 bit, bool on) {
+    if (on) {
+        set(bit);
+    } else {
+        off(bit);
+    }
+}
+
+inline nDDOUtility::cBitSet<22>::cBitSet() {
+    mBit[0] = 0u;
+}
+
 inline nDDOUtility::cBitSet<22>::~cBitSet() {
+}
+
+inline bool nDDOUtility::cBitSet<22>::check(u32 bit) const {
+    if (bit < 22u) {
+        return (this->mBit[bit / 32u] & (1u << (bit % 32u))) != 0u;
+    }
+    return false;
+}
+
+inline void nDDOUtility::cBitSet<22>::clear(u8 val) {
+    mBit[0] = val ? 0xFFFFFFFFu : 0u;
+}
+
+inline u32 nDDOUtility::cBitSet<22>::getArrayData(u32 index) const {
+    return mBit[index];
+}
+
+inline nDDOUtility::cBitSet<252>::cBitSet() {
+    memset(mBit, 0, sizeof(mBit));
 }
 
 inline nDDOUtility::cBitSet<252>::~cBitSet() {
@@ -765,23 +902,293 @@ inline nDDOUtility::cBitSet<2>::cBitSet() {
 
 inline nDDOUtility::cBitSet<2>::~cBitSet() {
 }
+inline bool nDDOUtility::cBitSet<2>::check(u32 bit) const {
+    if (bit < 2u) {
+        return (mBit[bit / 32u] & (1u << (bit % 32u))) != 0u;
+    }
+    return false;
+}
+
+inline void nDDOUtility::cBitSet<2>::set(u32 bit) {
+    if (bit < 2u) {
+        const u32 index = bit / 32u;
+        const u32 b = bit % 32u;
+        mBit[index] |= 1u << b;
+    }
+}
+
+inline void nDDOUtility::cBitSet<2>::clear() {
+    for (u32 i = 0; i < AR_NUM; i++) {
+        mBit[i] = 0;
+    }
+}
+
+inline u32 nDDOUtility::cBitSet<2>::getArrayData(u32 index) const {
+    return mBit[index];
+}
+
+inline nDDOUtility::cBitSet<33>::cBitSet() {
+    memset(mBit, 0, sizeof(mBit));
+}
+
 inline nDDOUtility::cBitSet<33>::~cBitSet() {
+}
+
+inline nDDOUtility::cBitSet<3>::cBitSet() {
+    // unproven
+    mBit[0] = 0u;
+}
+
+inline nDDOUtility::cBitSet<3>::cBitSet(u32 val0) {
+    // unproven
+    mBit[0] = val0;
 }
 
 inline nDDOUtility::cBitSet<3>::~cBitSet() {
 }
 
+inline nDDOUtility::cBitSet<3>& nDDOUtility::cBitSet<3>::operator=(const nDDOUtility::cBitSet<3>& r) {
+    mBit[0] = r.mBit[0];
+    return *this;
+}
+
+inline bool nDDOUtility::cBitSet<3>::check(u32 bit) const {
+    if (bit < 3u) {
+        return (this->mBit[bit / 32u] & (1u << (bit % 32u))) != 0u;
+    }
+    return false;
+}
+
+inline void nDDOUtility::cBitSet<3>::set(u32 bit) {
+    if (bit < 3u) {
+        const u32 index = bit / 32u;
+        this->mBit[index] |= 1u << (bit % 32u);
+    }
+}
+
+inline void nDDOUtility::cBitSet<3>::off(u32 bit) {
+    if (bit < 3u) {
+        this->mBit[bit / 32u] &= ~(1u << (bit % 32u));
+    }
+}
+
+inline void nDDOUtility::cBitSet<3>::onoff(u32 bit, bool on) {
+    if (on) {
+        set(bit);
+    } else {
+        off(bit);
+    }
+}
+
+inline void nDDOUtility::cBitSet<3>::clear() {
+    for (u32 i = 0; i < AR_NUM; i++) {
+        mBit[i] = 0;
+    }
+}
+
+inline u32 nDDOUtility::cBitSet<3>::getArrayData(u32 index) const {
+    return mBit[index];
+}
+
+inline nDDOUtility::cBitSet<4096>::cBitSet() {
+    // unproven
+    memset(mBit, 0, sizeof(mBit));
+}
+
+inline nDDOUtility::cBitSet<4096>::~cBitSet() {
+    // unproven
+    ;
+}
+
+inline nDDOUtility::cBitSet<46>::cBitSet() {
+    memset(mBit, 0, sizeof(mBit));
+}
+
+inline nDDOUtility::cBitSet<46>::~cBitSet() {
+    // unproven
+    ;
+}
+
+inline bool nDDOUtility::cBitSet<46>::check(u32 bit) const {
+    if (bit < 46u) {
+        return (mBit[bit / 32u] & (1u << (bit % 32u))) != 0u;
+    }
+    return false;
+}
+
+inline nDDOUtility::cBitSet<512>::cBitSet() {
+    // unproven
+    memset(mBit, 0, sizeof(mBit));
+}
+
+inline nDDOUtility::cBitSet<512>::~cBitSet() {
+    // unproven
+    ;
+}
+
+inline bool nDDOUtility::cBitSet<512>::check(u32 bit) const {
+    if (bit >= 512u) {
+        return false;
+    }
+    u32 index = bit / 32;
+    return (mBit[index] & (1u << (bit % 32))) != 0;
+}
+
+inline bool nDDOUtility::cBitSet<59>::check(u32 bit) const {
+    if (bit < 59u) {
+        return (this->mBit[bit / 32u] & (1u << (bit % 32u))) != 0u;
+    }
+    return false;
+}
+
+inline void nDDOUtility::cBitSet<59>::clear() {
+    for (u32 i = 0; i < AR_NUM; i++) {
+        mBit[i] = 0;
+    }
+}
+
+inline nDDOUtility::cBitSet<5>::cBitSet() {
+    mBit[0] = 0u;
+}
+
 inline nDDOUtility::cBitSet<5>::~cBitSet() {
+}
+
+inline bool nDDOUtility::cBitSet<5>::check(u32 bit) const {
+    // unproven
+    if (bit < 5u) {
+        return (this->mBit[bit / 32u] & (1u << (bit % 32u))) != 0u;
+    }
+    return false;
+}
+
+inline void nDDOUtility::cBitSet<5>::set(u32 bit) {
+    if (bit < 5u) {
+        const u32 index = bit / 32u;
+        const u32 b = bit % 32u;
+        mBit[index] |= 1u << b;
+    }
+}
+
+inline void nDDOUtility::cBitSet<5>::off(u32 bit) {
+    if (bit < 5u) {
+        const u32 index = bit / 32u;
+        const u32 b = bit % 32u;
+        mBit[index] &= ~(1u << b);
+    }
+}
+
+inline void nDDOUtility::cBitSet<5>::clear() {
+    for (u32 i = 0; i < AR_NUM; i++) {
+        mBit[i] = 0;
+    }
+}
+
+inline u32 nDDOUtility::cBitSet<5>::calcBitNum32(u32 Flag) const {
+    Flag = (Flag & 0x55555555) + ((Flag >> 1) & 0x55555555);
+    Flag = (Flag & 0x33333333) + ((Flag >> 2) & 0x33333333);
+    Flag = (Flag & 0x0f0f0f0f) + ((Flag >> 4) & 0x0f0f0f0f);
+    Flag = (Flag & 0x00ff00ff) + ((Flag >> 8) & 0x00ff00ff);
+    return (Flag & 0x0000ffff) + ((Flag >> 16) & 0x0000ffff);
+}
+
+inline u32 nDDOUtility::cBitSet<5>::calcBitNum() const {
+    u32 num = 0;
+    for (u32 idx = 0; idx < AR_NUM; idx++) {
+        num += calcBitNum32(mBit[idx]);
+    }
+    return num;
+}
+
+inline nDDOUtility::cBitSet<7>::cBitSet() {
+    mBit[0] = 0u;
 }
 
 inline nDDOUtility::cBitSet<7>::~cBitSet() {
 }
 
+inline void nDDOUtility::cBitSet<7>::set(u32 bit) {
+    if (bit < 7u) {
+        this->mBit[bit / 32u] |= 1u << (bit % 32u);
+    }
+}
+
+inline nDDOUtility::cBitSet<8>::cBitSet() {
+    mBit[0] = 0u;
+}
+
 inline nDDOUtility::cBitSet<8>::~cBitSet() {
+}
+
+inline bool nDDOUtility::cBitSet<8>::check(u32 bit) const {
+    // unproven
+    if (bit < 8u) {
+        const u32 index = bit / 32u;
+        const u32 b = bit % 32u;
+        return (mBit[index] & (1u << b)) != 0;
+    }
+    return false;
+}
+
+inline void nDDOUtility::cBitSet<8>::set(u32 bit) {
+    // unproven
+    if (bit < 8u) {
+        const u32 index = bit / 32u;
+        const u32 b = bit % 32u;
+        mBit[index] |= 1u << b;
+    }
+}
+
+inline void nDDOUtility::cBitSet<8>::off(u32 bit) {
+    if (bit < 8u) {
+        const u32 index = bit / 32u;
+        const u32 b = bit % 32u;
+        mBit[index] &= ~(1u << b);
+    }
+}
+
+inline void nDDOUtility::cBitSet<8>::onoff(u32 bit, bool on) {
+    if (on) {
+        set(bit);
+    } else {
+        off(bit);
+    }
+}
+
+inline u32 nDDOUtility::cBitSet<8>::getArrayData(u32 index) const {
+    return mBit[index];
+}
+
+inline u32 nDDOUtility::cBitSet<8>::calcBitNum32(u32 Flag) const {
+    Flag = (Flag & 0x55555555) + ((Flag >> 1) & 0x55555555);
+    Flag = (Flag & 0x33333333) + ((Flag >> 2) & 0x33333333);
+    Flag = (Flag & 0x0f0f0f0f) + ((Flag >> 4) & 0x0f0f0f0f);
+    Flag = (Flag & 0x00ff00ff) + ((Flag >> 8) & 0x00ff00ff);
+    return (Flag & 0x0000ffff) + ((Flag >> 16) & 0x0000ffff);
+}
+
+inline u32 nDDOUtility::cBitSet<8>::calcBitNum() const {
+    u32 num = 0;
+    for (u32 idx = 0; idx < AR_NUM; idx++) {
+        num += calcBitNum32(mBit[idx]);
+    }
+    return num;
+}
+
+inline nDDOUtility::cKeyFrameValue<MtVector4, MtObject>::~cKeyFrameValue() {
+}
+
+inline nDDOUtility::cKeyFrameValue<float, MtObject>::~cKeyFrameValue() {
 }
 
 template <> inline nDDOUtility::cBitSet<10>::cBitSet() {
     mBit[0] = 0u;
+}
+
+template <> inline void nDDOUtility::cBitSet<10>::clear() {
+    for (u32 i = 0; i < AR_NUM; i++) {
+        mBit[i] = 0;
+    }
 }
 
 template <> inline nDDOUtility::cBitSet<128>::cBitSet() {
@@ -789,6 +1196,67 @@ template <> inline nDDOUtility::cBitSet<128>::cBitSet() {
     mBit[1] = 0u;
     mBit[2] = 0u;
     mBit[3] = 0u;
+}
+
+template <> inline nDDOUtility::cBitSet<128>::cBitSet(u32 val0) {
+    for (u32 i = 0; i < AR_NUM; i++) {
+        mBit[i] = 0;
+    }
+    if (val0 < 128u) {
+        u32 index = val0 / 32u;
+        u32 b = val0 % 32u;
+        mBit[index] |= 1u << b;
+    }
+}
+
+template <> inline nDDOUtility::cBitSet<128>& nDDOUtility::cBitSet<128>::operator=(const nDDOUtility::cBitSet<128>& r) {
+    for (u32 i = 0; i < AR_NUM; i++) {
+        mBit[i] = r.mBit[i];
+    }
+    return *this;
+}
+
+template <> inline bool nDDOUtility::cBitSet<128>::check(u32 bit) const {
+    if (bit < 128u) {
+        const u32 index = bit / 32u;
+        return (mBit[index] & (1u << (bit % 32u))) != 0u;
+    }
+    return false;
+}
+
+template <> inline bool nDDOUtility::cBitSet<128>::checkOr(const nDDOUtility::cBitSet<128>& src) const {
+    for (u32 i = 0; i < AR_NUM; i++) {
+        if ((mBit[i] & src.mBit[i]) != 0) {
+            return true;
+        }
+    }
+    return false;
+}
+
+template <> inline void nDDOUtility::cBitSet<128>::set(u32 bit) {
+    if (bit < 128u) {
+        u32 index = bit / 32u;
+        u32 b = bit % 32u;
+        mBit[index] |= 1u << b;
+    }
+}
+
+template <> inline void nDDOUtility::cBitSet<128>::onoff(u32 bit, bool on) {
+    if (on) {
+        set(bit);
+    } else {
+        off(bit);
+    }
+}
+
+template <> inline void nDDOUtility::cBitSet<128>::clear() {
+    for (u32 i = 0; i < AR_NUM; i++) {
+        mBit[i] = 0;
+    }
+}
+
+template <> inline u32 nDDOUtility::cBitSet<128>::getArrayData(u32 index) const {
+    return mBit[index];
 }
 
 template <> inline nDDOUtility::cBitSet<256>::cBitSet() {
@@ -802,16 +1270,99 @@ template <> inline nDDOUtility::cBitSet<256>::cBitSet() {
     mBit[7] = 0u;
 }
 
+template <> inline bool nDDOUtility::cBitSet<256>::check(u32 bit) const {
+    if (bit < 256u) {
+        u32 index = bit / 32;
+        return (mBit[index] & (1u << (bit % 32))) != 0;
+    }
+    return false;
+}
+
 template <> inline nDDOUtility::cBitSet<32>::cBitSet() {
     mBit[0] = 0u;
+}
+
+template <> inline nDDOUtility::cBitSet<32>& nDDOUtility::cBitSet<32>::operator=(const nDDOUtility::cBitSet<32>& r) {
+    for (u32 i = 0; i < AR_NUM; i++) {
+        mBit[i] = r.mBit[i];
+    }
+    return *this;
+}
+
+template <> inline bool nDDOUtility::cBitSet<32>::check(u32 bit) const {
+    if (bit < 32u) {
+        return (this->mBit[bit / 32u] & (1u << (bit % 32u))) != 0u;
+    }
+    return false;
+}
+
+template <> inline void nDDOUtility::cBitSet<32>::set(u32 bit) {
+    if (bit < 32u) {
+        this->mBit[bit / 32u] |= 1u << (bit % 32u);
+    }
+}
+
+template <> inline void nDDOUtility::cBitSet<32>::off(u32 bit) {
+    if (bit < 32u) {
+        this->mBit[bit / 32u] &= ~(1u << (bit % 32u));
+    }
+}
+
+template <> inline void nDDOUtility::cBitSet<32>::onoff(u32 bit, bool on) {
+    if (on) {
+        set(bit);
+    } else {
+        off(bit);
+    }
+}
+
+template <> inline void nDDOUtility::cBitSet<32>::clear() {
+    for (u32 i = 0; i < AR_NUM; i++) {
+        mBit[i] = 0;
+    }
 }
 
 template <> inline void nDDOUtility::cBitSet<32>::clear(u8 val) {
     mBit[0] = val ? 0xFFFFFFFFu : 0u;
 }
 
+template <> inline u32 nDDOUtility::cBitSet<32>::getArrayData(u32 index) const {
+    return mBit[index];
+}
+
 template <> inline nDDOUtility::cBitSet<4>::cBitSet() {
     mBit[0] = 0u;
+}
+
+template <> inline bool nDDOUtility::cBitSet<4>::check(u32 bit) const {
+    if (bit < 4u) {
+        return (this->mBit[bit / 32u] & (1u << (bit % 32u))) != 0u;
+    }
+    return false;
+}
+
+template <> inline void nDDOUtility::cBitSet<4>::set(u32 bit) {
+    if (bit < 4u) {
+        this->mBit[bit / 32u] |= 1u << (bit % 32u);
+    }
+}
+
+template <> inline void nDDOUtility::cBitSet<4>::onoff(u32 bit, bool on) {
+    if (on) {
+        set(bit);
+    } else {
+        off(bit);
+    }
+}
+
+template <> inline void nDDOUtility::cBitSet<4>::clear() {
+    for (u32 i = 0; i < AR_NUM; i++) {
+        mBit[i] = 0;
+    }
+}
+
+template <> inline u32 nDDOUtility::cBitSet<4>::getArrayData(u32 index) const {
+    return mBit[index];
 }
 
 template <> inline nDDOUtility::cBitSet<64>::cBitSet() {
@@ -819,55 +1370,177 @@ template <> inline nDDOUtility::cBitSet<64>::cBitSet() {
     mBit[1] = 0u;
 }
 
+template <> inline bool nDDOUtility::cBitSet<64>::check(u32 bit) const {
+    if (bit < 64u) {
+        return (this->mBit[bit / 32u] & (1u << (bit % 32u))) != 0u;
+    }
+    return false;
+}
+
+template <> inline void nDDOUtility::cBitSet<64>::set(u32 bit) {
+    const u32 index = bit / 32u;
+    const u32 b = bit % 32u;
+    mBit[index] |= 1u << b;
+}
+
+template <> inline void nDDOUtility::cBitSet<64>::onoff(u32 bit, bool on) {
+    if (on) {
+        set(bit);
+    } else {
+        off(bit);
+    }
+}
+
 template <> inline void nDDOUtility::cBitSet<64>::clear() {
-    mBit[0] = 0u;
-    mBit[1] = 0u;
+    for (u32 i = 0; i < AR_NUM; i++) {
+        mBit[i] = 0;
+    }
+}
+
+template <> inline u32 nDDOUtility::cBitSet<64>::getArrayData(u32 index) const {
+    return mBit[index];
 }
 
 template <> inline nDDOUtility::cBitSet<6>::cBitSet() {
     mBit[0] = 0u;
 }
 
+template <> inline bool nDDOUtility::cBitSet<6>::check(u32 bit) const {
+    if (bit < 6u) {
+        return (mBit[bit / 32u] & (1u << (bit % 32u))) != 0u;
+    }
+    return false;
+}
+
+template <> inline void nDDOUtility::cBitSet<6>::set(u32 bit) {
+    if (bit < 6u) {
+        this->mBit[bit / 32u] |= 1u << (bit % 32u);
+    }
+}
+
+template <> inline void nDDOUtility::cBitSet<6>::off(u32 bit) {
+    if (bit < 6u) {
+        this->mBit[bit / 32u] &= ~(1u << (bit % 32u));
+    }
+}
+
+template <> inline void nDDOUtility::cBitSet<6>::onoff(u32 bit, bool on) {
+    if (on) {
+        set(bit);
+    } else {
+        off(bit);
+    }
+}
+
 // Included after the classes: the generic bodies below need these complete.
-#include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+template <typename T, unsigned int N>
+inline auto nDDOUtility::cArray<T, N>::operator[](size_type i) const -> const_reference {
+    if (i > N - 1) {
+        i = 0;
+    }
+    return this->elems[i];
+}
+
+template <typename T, unsigned int N>
+inline auto nDDOUtility::cArray<T, N>::operator[](size_type i) -> reference {
+    if (i > N - 1) {
+        i = 0;
+    }
+    return this->elems[i];
+}
+
+template <typename T, unsigned int N>
+inline size_type nDDOUtility::cArray<T, N>::size() {
+    return N;
+}
+
+template <typename T, unsigned int N>
+inline void nDDOUtility::cArray<T, N>::copy(const nDDOUtility::cArray<T, N>& other) {
+    for (u32 i = 0; i < N; i++) {
+        elems[i] = other.elems[i];
+    }
+}
+
+template <typename T, unsigned int N>
+inline void nDDOUtility::cArray<T, N>::fill(const T& value) {
+    for (u32 i = 0; i < N; i++) {
+        this->elems[i] = value;
+    }
+}
 
 template <typename T>
 nDDOUtility::cNoObjectArray<T>::~cNoObjectArray() {
     if (this->mAutoDelete) {
-        if (this->mLength != 0) {
-            u32 v0_0 = this->mLength;
-            unsigned int i0_3 = 0;
-            u32 v1_0;
-            for (;;) {
-                if (this->mpArray[i0_3] == nullptr) {
-                    v1_0 = v0_0;
-                } else {
-                    delete this->mpArray[i0_3];
-                    v1_0 = this->mLength;
-                }
-                if ((i0_3 + 1u) < v1_0) {
-                    v0_0 = v1_0;
-                    i0_3 += 1u;
-                } else {
-                    break;
-                }
-            }
-        }
-        if (this->mpArray != nullptr) {
-            ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(this->mpArray));
-        }
-        this->mpArray = nullptr;
-        this->mLength = 0;
-        this->mBufsiz = 0;
-    } else {
-        if (this->mpArray != nullptr) {
-            ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(this->mpArray));
-        }
+        deleteAll(true);
     }
+    clear(true);
+}
+
+template <typename T>
+inline nDDOUtility::cNoObjectArray<T>::cNoObjectArray() {
     this->mpArray = nullptr;
     this->mLength = 0;
     this->mBufsiz = 0;
+    this->mAutoDelete = false;
+}
+
+template <typename T>
+inline MtAllocator* nDDOUtility::cNoObjectArray<T>::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::MtArray::DTI);
+}
+
+template <typename T>
+inline void nDDOUtility::cNoObjectArray<T>::operator delete(void* padr) {
+    getAllocator()->memFree(padr);
+}
+
+template <typename T>
+inline void nDDOUtility::cNoObjectArray<T>::add(T* pobj) {
+    if (this->mLength < this->mBufsiz) {
+        this->mpArray[this->mLength++] = pobj;
+    } else {
+        extendBuffer(this->mBufsiz + 32);
+        this->mpArray[this->mLength++] = pobj;
+    }
+}
+
+template <typename T>
+inline void nDDOUtility::cNoObjectArray<T>::clear(bool buffree) {
+    if (buffree) {
+        if (this->mpArray != nullptr) {
+            getAllocator()->memFree(this->mpArray);
+        }
+        this->mpArray = nullptr;
+        this->mBufsiz = 0;
+    }
+    this->mLength = 0;
+}
+
+template <typename T>
+inline void nDDOUtility::cNoObjectArray<T>::deleteAll(bool buffree) {
+    for (u32 i = 0; i < this->mLength; i++) {
+        delete this->mpArray[i];
+    }
+    clear(buffree);
+}
+
+template <typename T>
+inline void nDDOUtility::cNoObjectArray<T>::extendBuffer(u32 siz) {
+    const size_t size = 8;
+    T** t0 = static_cast<T**>(getAllocator()->memAlloc(size * siz, 16));
+    memset(t0, 0, size * siz);
+    memcpy(t0, this->mpArray, size * this->mLength);
+    getAllocator()->memFree(this->mpArray);
+    this->mpArray = t0;
+    this->mBufsiz = siz;
+}
+
+template <typename T>
+inline nDDOUtility::cObjectFunc<T>::cObjectFunc() {
+    mpThis = nullptr;
+    mFunc = nullptr;
 }
 
 template <unsigned int NODE>
@@ -876,10 +1549,56 @@ nDDOUtility::cRNSplineBase::stSplineData* nDDOUtility::cRNSpline<NODE>::getNodeP
 }
 
 template <unsigned int NODE>
+void nDDOUtility::cRNSpline<NODE>::addNode(const MtVector3& pos) {
+    if (getNodeCount() >= NODE) {
+        return;
+    }
+    cRNSplineBase::addNode(pos);
+}
+
+template <unsigned int NODE>
 nDDOUtility::cRNSpline<NODE>::~cRNSpline() {
+}
+
+template <unsigned int NODE>
+inline nDDOUtility::cRNSpline<NODE>::cRNSpline() {
 }
 
 template <typename T>
 inline nDDOUtility::cScopedPtr<T>::cScopedPtr() {
     this->mpInst = nullptr;
+}
+
+template <typename T>
+inline void nDDOUtility::cScopedPtr<T>::clear() {
+    if (mpInst != nullptr) {
+        delete mpInst;
+        mpInst = nullptr;
+    }
+}
+
+template <typename T>
+inline nDDOUtility::cScopedPtr<T>::~cScopedPtr() {
+    clear();
+}
+
+template <typename T>
+void nDDOUtility::updateUnitPtr(T* * ppUnit) {
+    if (*ppUnit != nullptr) {
+        if (!(*ppUnit)->cUnit::isEnable()) {
+            *ppUnit = nullptr;
+        }
+    }
+}
+
+inline f32 nDDOUtility::cRNSplineBase::getMaxDistance() const {
+    return mMaxDistance;
+}
+
+inline f32 nDDOUtility::cRNSplineBase::getNodeCount() const {
+    return mNodeCount;
+}
+
+inline MtAllocator* nDDOUtility::cKeyFrameValue<float, MtObject>::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::nDDOUtility::cKeyFrameValue<float, MtObject>::DTI);
 }

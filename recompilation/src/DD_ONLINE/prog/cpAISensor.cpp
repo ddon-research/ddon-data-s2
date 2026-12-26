@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "cpAISensor.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -16,6 +17,9 @@
 #include "cpComponent.h"
 #include "../../generated/shared/nDDOMath.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rAISensor.h"
 #include "res_ptr.h"
 #include "../../XFramework/sCollision.h"
@@ -51,9 +55,8 @@ inline cAISensorNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 
 cAISensorNode::MyDTI cAISensorNode::DTI("cAISensorNode", &::cAIObject::DTI, 128ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cAISensorNode::MyDTI::newInstance() const {
-    DDON_STUB("cAISensorNode::MyDTI::newInstance")
-    return nullptr;
+MtObject* cAISensorNode::MyDTI::newInstance() const {
+    return new (16u) cAISensorNode;
 }
 
 const MtDTI& cpAISensor::getDTI() const {
@@ -65,13 +68,11 @@ void* cpAISensor::operator new(size_t sz, u32 align) {
 }
 
 cpAISensor::cpAISensor() {
-    DDON_STUB("cpAISensor::cpAISensor")
-    /* stub */
+    clear();
+    mpNodes.setAutoDelete(true);
 }
 
 cpAISensor::~cpAISensor() {
-    DDON_STUB("cpAISensor::~cpAISensor")
-    /* stub */
 }
 
 __attribute__((weak)) void cpAISensor::setSensorRes(rAISensor* pRes) {
@@ -80,7 +81,6 @@ __attribute__((weak)) void cpAISensor::setSensorRes(rAISensor* pRes) {
 }
 
 void cpAISensor::move() {
-    // Approximate from the ELF
     if (isActive()) {
         u32 node_num = mpNodes.mLength;
         if (node_num != 0) {
@@ -105,7 +105,6 @@ __attribute__((weak)) void cpAISensor::searchSensor(MtTypedArray<uDDOModel>& dst
 }
 
 void cpAISensor::searchSensor(MtTypedArray<cGeneralPoint>& dst, const cAISensorGetParam& param) {
-    // Approximate from the ELF
     u32 node_num = mpNodes.mLength;
     if (node_num != 0) {
         for (unsigned int i0_8 = 0;;) {
@@ -133,14 +132,20 @@ void cpAISensor::updatePtr() {
     this->cpComponent::updatePtr();
 }
 
-__attribute__((weak)) void cpAISensor::setActiveGroupAll(bool active) {
-    DDON_STUB("cpAISensor::setActiveGroupAll")
-    /* stub */
+void cpAISensor::setActiveGroupAll(bool active) {
+    if (active) {
+        mEnableGroupFlag = 0xFFFFFFFF;
+    } else {
+        mEnableGroupFlag = 0;
+    }
 }
 
-__attribute__((weak)) void cpAISensor::setActiveGroup(bool active, u32 flag) {
-    DDON_STUB("cpAISensor::setActiveGroup")
-    /* stub */
+void cpAISensor::setActiveGroup(bool active, u32 flag) {
+    if (active) {
+        mEnableGroupFlag = static_cast<s32>(flag | mEnableGroupFlag);
+    } else {
+        mEnableGroupFlag = static_cast<s32>(mEnableGroupFlag & (~flag));
+    }
 }
 
 inline cpAISensor::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

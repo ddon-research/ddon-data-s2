@@ -134,6 +134,10 @@ inline uShlJob04CS14::uShlJob04CS14() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline const cShlParamJob04CS14* uShlJob04CS14::getShlParam() const {
+    return static_cast<const cShlParamJob04CS14*>(getShlParamBase());
+}
+
 inline void* cShlParamJob04CS14::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cShlParamJob04CS14::DTI)->memAlloc(sz, align, ::cShlParamJob04CS14::DTI.::MtDTI::getID());
 }

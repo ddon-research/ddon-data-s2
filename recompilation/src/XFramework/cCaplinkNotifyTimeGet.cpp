@@ -32,14 +32,73 @@ void* nCaplink::NotifyTimeGetReqCtx::operator new(size_t sz, u32 align) {
 nCaplink::NotifyTimeGetReqCtx::NotifyTimeGetReqCtx() : nCaplink::HttpRequestContext(76) {
 }
 
-__attribute__((weak)) void nCaplink::NotifyTimeGetReqCtx::update() {
-    DDON_STUB("nCaplink::NotifyTimeGetReqCtx::update")
-    /* stub */
+void nCaplink::NotifyTimeGetReqCtx::update() {
+    nCaplink::HttpRequestContext::update();
+    switch (mHttpClientListener.getStatus()) {
+    case HttpClientListener::STATUS_FIN: {
+        MtString str;
+        s32 ret = nCaplink::Object::decryptString(str, mHttpClientListener.getRecieveStr(), nCaplink::Object::getCommonKey());
+        if (ret != 0) {
+            nCaplink::NotifyTimeGetAns* pListener = static_cast<nCaplink::NotifyTimeGetAns*>(mpListener);
+            if (pListener != nullptr) {
+                pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                pListener->setError(3, ret, "decryptString unknown error.");
+            }
+        } else {
+            MtMemoryStream stream(const_cast<char*>(str.ptr()), str.length(), 1);
+            MtJsonReader json_reader(stream);
+            JsonParser parser;
+            parser.setParent(this);
+            json_reader.parse(parser);
+            nCaplink::NotifyTimeGetAns* pListener = static_cast<nCaplink::NotifyTimeGetAns*>(mpListener);
+            if (pListener != nullptr) {
+                if (mCode == 20000) {
+                    pListener->setParam(mMorning, mAfternoon, mMidnight, mEvening);
+                    pListener->setStatus(nCaplink::ContextListener::STATUS_FINISH);
+                } else {
+                    pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                    pListener->setError(2, mCode, mDetailMessage.ptr());
+                }
+            }
+        }
+        mIsInProgress = false;
+        break;
+    }
+    case HttpClientListener::STATUS_ERROR: {
+        nCaplink::NotifyTimeGetAns* pListener = static_cast<nCaplink::NotifyTimeGetAns*>(mpListener);
+        if (pListener != nullptr) {
+            pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+            pListener->setError(0, mHttpClientListener.getError(), "cHttpClient Error.");
+        }
+        mIsInProgress = false;
+        break;
+    }
+    case HttpClientListener::STATUS_MAINTENANCE: {
+        nCaplink::NotifyTimeGetAns* pListener = static_cast<nCaplink::NotifyTimeGetAns*>(mpListener);
+        if (pListener != nullptr) {
+            pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+            pListener->setError(2, 9000, "Caplink Maintenance.");
+        }
+        mIsInProgress = false;
+        break;
+    }
+    }
 }
 
-__attribute__((weak)) void nCaplink::NotifyTimeGetReqCtx::request() {
-    DDON_STUB("nCaplink::NotifyTimeGetReqCtx::request")
-    /* stub */
+void nCaplink::NotifyTimeGetReqCtx::request() {
+    mResultCode = 0;
+    if (mpHttpClient != nullptr) {
+        MtString data;
+        s32 ret = mpHttpClient->sendRequest(&mHttpClientListener, nCaplink::Object::sCaplinkUrl, makeRequestBody("/notify/time/get", data), cHttpClient::METHOD_GET, nullptr, nullptr, 0);
+        if (ret != 0) {
+            nCaplink::NotifyTimeGetAns* pListener = static_cast<nCaplink::NotifyTimeGetAns*>(mpListener);
+            if (pListener != nullptr) {
+                pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                pListener->setError(0, ret, "http send error.");
+            }
+            mIsInProgress = false;
+        }
+    }
 }
 
 inline nCaplink::NotifyTimeGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -109,7 +168,7 @@ void nCaplink::NotifyTimeGetReqCtx::JsonParser::fieldName(MT_CTSTR chars, const 
     }
 }
 
-__attribute__((weak)) void nCaplink::NotifyTimeGetReqCtx::JsonParser::string(MT_CTSTR chars, const u32 length) {
+void nCaplink::NotifyTimeGetReqCtx::JsonParser::string(MT_CTSTR chars, const u32 length) {
     if (mbDetailMessage) {
         nCaplink::NotifyTimeGetReqCtx* t1 = mpParent;
         char t0[256];
@@ -118,11 +177,10 @@ __attribute__((weak)) void nCaplink::NotifyTimeGetReqCtx::JsonParser::string(MT_
     }
 }
 
-__attribute__((weak)) void nCaplink::NotifyTimeGetReqCtx::JsonParser::number(u64 value) {
+void nCaplink::NotifyTimeGetReqCtx::JsonParser::number(u64 value) {
 }
 
 void nCaplink::NotifyTimeGetReqCtx::JsonParser::number(s64 value) {
-    // Approximate from the ELF
     if (mbMorning) {
         mpParent->mMorning = static_cast<s8>(static_cast<unsigned char>(value));
     } else {
@@ -144,6 +202,6 @@ void nCaplink::NotifyTimeGetReqCtx::JsonParser::number(s64 value) {
     }
 }
 
-__attribute__((weak)) void nCaplink::NotifyTimeGetReqCtx::JsonParser::number(f64 value) {
+void nCaplink::NotifyTimeGetReqCtx::JsonParser::number(f64 value) {
 }
 

@@ -744,6 +744,50 @@ inline void* CDataStatusInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::CDataStatusInfo::DTI)->memAlloc(sz, align, ::CDataStatusInfo::DTI.::MtDTI::getID());
 }
 
+template <> inline int nPacket::Write<CDataOrbCategoryStatus>(CPacket& packet, const MtTypedArray<CDataOrbCategoryStatus>& mtar);
+
+template <>
+inline int nPacket::Write<CDataStatusInfo>(CPacket& packet, const CDataStatusInfo& d) {
+    if (::nPacket::Write(packet, d.m_unHp) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unStamina) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucRevivePoint) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unMaxHp) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unMaxStamina) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unWhiteHp) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unGainHp) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unGainStamina) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unGainAttack) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unGainDefense) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unGainMagicAttack) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unGainMagicDefense) == 0) {
+        return 0;
+    }
+    packet.Update();
+    return 1;
+}
+
 template <>
 inline int nPacket::Read<CDataStatusInfo>(CPacket& packet, CDataStatusInfo& d) {
     if (::nPacket::Read(packet, d.m_unHp) != 0) {
@@ -772,8 +816,336 @@ inline int nPacket::Read<CDataStatusInfo>(CPacket& packet, CDataStatusInfo& d) {
     return 0;
 }
 
+template <>
+inline int nPacket::Write<CDataCharacterJobData>(CPacket& packet, const CDataCharacterJobData& d) {
+    if (::nPacket::Write(packet, d.m_ucJob) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unExp) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unJobPoint) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unLv) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usAtk) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usDef) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usMAtk) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usMDef) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usStrength) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usDownPower) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usShakePower) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usStunPower) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usConstitution) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usGuts) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucFireResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucIceResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucThunderResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucHolyResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucDarkResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucSpreadResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucFreezeResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucShockResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucAbsorbResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucDarkElmResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucPoisonResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucSlowResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucSleepResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucStunResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucWetResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucOilResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucSealResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucCurseResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucSoftResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucStoneResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucGoldResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucFireReduceResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucIceReduceResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucThunderReduceResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucHolyReduceResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucDarkReduceResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucAtkDownResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucDefDownResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucMAtkDownResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucMDefDownResist) == 0) {
+        return 0;
+    }
+    packet.Update();
+    return 1;
+}
+
+template <>
+inline int nPacket::Read<CDataCharacterJobData>(CPacket& packet, CDataCharacterJobData& d) {
+    if (::nPacket::Read(packet, d.m_ucJob) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unExp) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unJobPoint) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unLv) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usAtk) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usDef) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usMAtk) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usMDef) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usStrength) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usDownPower) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usShakePower) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usStunPower) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usConstitution) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usGuts) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucFireResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucIceResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucThunderResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucHolyResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucDarkResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucSpreadResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucFreezeResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucShockResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucAbsorbResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucDarkElmResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucPoisonResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucSlowResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucSleepResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucStunResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucWetResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucOilResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucSealResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucCurseResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucSoftResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucStoneResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucGoldResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucFireReduceResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucIceReduceResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucThunderReduceResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucHolyReduceResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucDarkReduceResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucAtkDownResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucDefDownResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucMAtkDownResist) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_ucMDefDownResist) == 0) {
+        return 0;
+    }
+    return 1;
+}
+
+template <> inline int nPacket::Write<CDataCharacterEquipData>(CPacket& packet, const CDataCharacterEquipData& d) {
+    if (::nPacket::Write(packet, d.m_EquipList) == 0) {
+        return 0;
+    }
+    packet.Update();
+    return 1;
+}
+
 template <> inline int nPacket::Read<CDataCharacterEquipData>(CPacket& packet, CDataCharacterEquipData& d) {
     return ::nPacket::Read(packet, d.m_EquipList) != 0;
+}
+
+template <>
+inline int nPacket::Write<CDataOrbGainExtendParam>(CPacket& packet, const CDataOrbGainExtendParam& d) {
+    if (::nPacket::Write(packet, d.m_usHpMax) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usStaminaMax) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usAttack) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usDefence) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usMagicAttack) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usMagicDefence) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usAbilityCost) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usJewerlySlot) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usUseItemSlot) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usMaterialItemSlot) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usEquipItemSlot) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usMainPawnSlot) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_usSupportPawnSlot) == 0) {
+        return 0;
+    }
+    packet.Update();
+    return 1;
 }
 
 template <>
@@ -806,11 +1178,33 @@ inline int nPacket::Read<CDataOrbGainExtendParam>(CPacket& packet, CDataOrbGainE
     return 0;
 }
 
+template <> inline int nPacket::Write<CDataOrbCategoryStatus>(CPacket& packet, const CDataOrbCategoryStatus& d) {
+    if (::nPacket::Write(packet, d.m_ucCategoryID) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucReleaseNum) == 0) {
+        return 0;
+    }
+    packet.Update();
+    return 1;
+}
+
 template <> inline int nPacket::Read<CDataOrbCategoryStatus>(CPacket& packet, CDataOrbCategoryStatus& d) {
     if (::nPacket::Read(packet, d.m_ucCategoryID) != 0) {
         return ::nPacket::Read(packet, d.m_ucReleaseNum) != 0;
     }
     return 0;
+}
+
+template <> inline int nPacket::Write<CDataOrbPageStatus>(CPacket& packet, const CDataOrbPageStatus& d) {
+    if (::nPacket::Write(packet, d.m_ucPageNo) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_CategoryStatusList) == 0) {
+        return 0;
+    }
+    packet.Update();
+    return 1;
 }
 
 template <> inline int nPacket::Read<CDataOrbPageStatus>(CPacket& packet, CDataOrbPageStatus& d) {
@@ -834,8 +1228,46 @@ template <> inline int nPacket::Write<CDataArisenProfile>(CPacket& packet, const
     return 0;
 }
 
+template <> inline int nPacket::Read<CDataArisenProfile>(CPacket& packet, CDataArisenProfile& d) {
+    if (::nPacket::Read(packet, d.m_ucBackgroundID) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_Title) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_usMotionID) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(packet, d.m_unMotionFrameNo) == 0) {
+        return 0;
+    }
+    return 1;
+}
+
+template <> inline int nPacket::Write<CDataContextNormalSkillData>(CPacket& packet, const CDataContextNormalSkillData& d) {
+    if (::nPacket::Write(packet, d.m_ucSkillNo) == 0) {
+        return 0;
+    }
+    packet.Update();
+    return 1;
+}
+
 template <> inline int nPacket::Read<CDataContextNormalSkillData>(CPacket& packet, CDataContextNormalSkillData& d) {
     return ::nPacket::Read(packet, d.m_ucSkillNo) != 0;
+}
+
+template <> inline int nPacket::Write<CDataContextAcquirementData>(CPacket& packet, const CDataContextAcquirementData& d) {
+    if (::nPacket::Write(packet, d.m_ucSlotNo) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_unAcquirementNo) == 0) {
+        return 0;
+    }
+    if (::nPacket::Write(packet, d.m_ucAcquirementLv) == 0) {
+        return 0;
+    }
+    packet.Update();
+    return 1;
 }
 
 template <> inline int nPacket::Read<CDataContextAcquirementData>(CPacket& packet, CDataContextAcquirementData& d) {
@@ -879,3 +1311,54 @@ template <> inline int nPacket::Read<CDataOrbElementGroup>(CPacket& packet, CDat
     }
     return 0;
 }
+
+template <> inline int nPacket::Write<CDataCharacterJobData>(CPacket& packet, const MtTypedArray<CDataCharacterJobData>& mtar) {
+    u32 dwSize = mtar.mLength;
+    if (dwSize > mtar.mBufsiz) {
+        return 0;
+    }
+    int nRet = ::nPacket::Write(packet, dwSize);
+    if (nRet > 0) {
+        for (u32 i = 0; i < dwSize; i++) {
+            const CDataCharacterJobData& t = *mtar.at(i);
+            ::nPacket::Write(packet, t);
+        }
+    }
+    return nRet;
+}
+
+template <> inline int nPacket::Write<CDataContextNormalSkillData>(CPacket& packet, const MtTypedArray<CDataContextNormalSkillData>& mtar) {
+    u32 dwSize = mtar.mLength;
+    if (dwSize > mtar.mBufsiz) {
+        return 0;
+    }
+    int nRet = ::nPacket::Write(packet, dwSize);
+    if (nRet > 0) {
+        for (u32 i = 0; i < dwSize; i++) {
+            const CDataContextNormalSkillData& t = *mtar.at(i);
+            ::nPacket::Write(packet, t);
+        }
+    }
+    return nRet;
+}
+
+template <> inline int nPacket::Write<CDataOrbCategoryStatus>(CPacket& packet, const MtTypedArray<CDataOrbCategoryStatus>& mtar) {
+    u32 dwSize = mtar.mLength;
+    if (dwSize > mtar.mBufsiz) {
+        return 0;
+    }
+    int nRet = ::nPacket::Write(packet, dwSize);
+    if (nRet > 0) {
+        for (u32 i = 0; i < dwSize; i++) {
+            const CDataOrbCategoryStatus& t = *mtar.at(i);
+            ::nPacket::Write(packet, t);
+        }
+    }
+    return nRet;
+}
+
+template <> int nPacket::Write<CDataCharacterEquipData>(CPacket& packet, const MtTypedArray<CDataCharacterEquipData>& mtar);
+
+template <> int nPacket::Write<CDataContextAcquirementData>(CPacket& packet, const MtTypedArray<CDataContextAcquirementData>& mtar);
+
+template <> int nPacket::Write<CDataOrbPageStatus>(CPacket& packet, const MtTypedArray<CDataOrbPageStatus>& mtar);

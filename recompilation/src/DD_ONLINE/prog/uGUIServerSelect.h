@@ -29,6 +29,7 @@ class rSoundRequest;
 class uGUIBase;
 
 // Declarations
+class uGUIServerSelect;
 class uGUIServerSelectBase;
 class uGUIServerSelectSMENU;
 class uGUIServerSelectSMENUserver;
@@ -393,6 +394,40 @@ public:
     static MyDTI DTI;
 };
 
+class uGUIServerSelect : public uGUIServerSelectBase
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    virtual void updateWait();  // vtable slot 96
+public:
+    static MyDTI DTI;
+};
+
+inline void* uGUIServerSelect::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
 inline void* uGUIServerSelectBase::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -413,6 +448,12 @@ inline void* uGUIServerSelectBase::cGUIMember::operator new(size_t sz, void* p_a
     return p_addr;
 }
 
+inline uGUIServerSelectBase::cGUIMember::cGUIMember() {
+    this->mPatern = static_cast<uGUIServerSelectBase::PTN>(0);
+    this->mpMesTitle = nullptr;
+    this->mpInstAnim = nullptr;
+}
+
 inline void* uGUIServerSelectBase::cName::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -423,6 +464,9 @@ inline uGUIServerSelectBase::cName::cName() {
 
 inline void* uGUIServerSelectBase::cScrollInfoList::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline uGUIServerSelectBase::cScrollInfoList::cScrollInfoList() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
 }
 
 inline uGUIServerSelectBase::cScrollInfoList::~cScrollInfoList() {
@@ -448,6 +492,23 @@ inline void* uGUIServerSelectBase::operator new(size_t sz, u32 align) {
     return uGUIServerSelectBase::getAllocator()->memAlloc(sz, align, uGUIServerSelectBase::DTI.getID());
 }
 
+inline void* uGUIServerSelectSMENUserver::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIServerSelectSMENUserver::DTI)->memAlloc(sz, align, ::uGUIServerSelectSMENUserver::DTI.::MtDTI::getID());
+}
+
+inline uGUIServerSelectSMENUserver::uGUIServerSelectSMENUserver() {
+    mSwitch = 0u;
+    mOpenSeNo = 38u;
+}
+
+inline void* uGUIServerSelect::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIServerSelect::DTI)->memAlloc(sz, align, ::uGUIServerSelect::DTI.::MtDTI::getID());
+}
+
+inline void uGUIServerSelect::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uGUIServerSelect::DTI)->memFree(p_addr);
+}
+
 inline void uGUIServerSelectBase::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIServerSelectBase::DTI)->memFree(p_addr);
 }
@@ -468,6 +529,10 @@ inline void uGUIServerSelectBase::cScrollDistList::operator delete(void* p_addr)
     ::MtMemoryAllocator::getAllocator(::uGUIServerSelectBase::cScrollDistList::DTI)->memFree(p_addr);
 }
 
+inline void* uGUIServerSelectBase::cGUIMember::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIServerSelectBase::cGUIMember::DTI)->memAlloc(sz, align, ::uGUIServerSelectBase::cGUIMember::DTI.::MtDTI::getID());
+}
+
 inline void uGUIServerSelectBase::cGUIMember::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIServerSelectBase::cGUIMember::DTI)->memFree(p_addr);
 }
@@ -478,6 +543,14 @@ inline void* uGUIServerSelectBase::cName::operator new(size_t sz, u32 align) {
 
 inline void uGUIServerSelectBase::cName::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIServerSelectBase::cName::DTI)->memFree(p_addr);
+}
+
+inline void* uGUIServerSelectBase::cScrollInfoList::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIServerSelectBase::cScrollInfoList::DTI)->memAlloc(sz, align, ::uGUIServerSelectBase::cScrollInfoList::DTI.::MtDTI::getID());
+}
+
+inline void uGUIServerSelectBase::cScrollInfoList::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uGUIServerSelectBase::cScrollInfoList::DTI)->memFree(p_addr);
 }
 
 inline void* uGUIServerSelectSMENU::operator new(size_t sz, u32 align) {

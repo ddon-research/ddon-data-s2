@@ -30,18 +30,88 @@ class cAbilityParam;
 class cChargeEffectUID;
 class cContextInstHm;
 class cContextInterface;
+class cHmActCatchSuccess;
+class cHmMagicChantCustomBegin;
+class cHmMagicChantCustomPreShot;
+class cHmMagicChantNormalBegin;
+class cHmMagicChantNormalShot;
+class cHmMagicChantWalk;
+class cHumanActCallWaitting;
+class cHumanActEnemyClimbEnd;
+class cHumanActFootwork;
+class cHumanActStaminaOutLand;
+class cHumanActStaminaOutWalk;
+class cHumanActStaminaRefresh;
+class cHumanActUkemi;
+class cHumanActVerticalJump;
+class cJob04Custom03Shot;
+class cJob04Custom04Shot;
+class cJob04Custom10Shot;
+class cJob04NormalCircleShot;
+class cJob04ShortChargeEnd;
+class cJob04SoulImpact;
+class cJob06AnchorDischarge;
+class cJob06AnchorDischargeEnd;
+class cJob06IceSpearBegin;
+class cJob06IceSpearChargeShotSpear;
+class cJob06IceSpearMode;
+class cJob06IceSpearShot;
+class cJob06IceSpearShotEnd;
+class cJob06IceSpearShotSpearPre;
+class cJob06LightningAnchorShot;
+class cJob06ProminentSphereControlSphere;
+class cJob06ProminentSpherePreShot;
+class cJob06ProminentSphereShot;
+class cJob07AttackL_Release;
+class cJob07Custom01UpthrustChop;
+class cJob07Custom02ShaftImpetus;
+class cJob07Custom03MajinStab;
+class cJob07Custom03MajinStabEnd;
+class cJob07Custom05ColossalHelix;
+class cJob07Custom06MajinBreakCharge;
+class cJob07Custom06MajinBreakRelease;
+class cJob07Custom07DivineCounter00;
+class cJob07Custom07DivineCounter01;
+class cJob07Custom08AirStrike;
+class cJob07Custom09AttitudeOfFury;
+class cJob07Custom10WindmillSwordFinish;
+class cJob07Custom11PurificationBringerFinish;
+class cJob07Custom11PurificationBringerLoop;
+class cJob07Custom12CaelumMitte;
+class cJob07Custom12CaelumMitteJump;
+class cJob07Custom12CaelumMitteLand;
+class cJob07Custom14;
+class cJob07Custom14Air;
+class cJob07Custom14End;
+class cJob07CustomBase;
+class cJob07Endure;
+class cJob07NormalBase;
+class cJob10Custom05Fire;
+class cJob10Custom06Fire;
+class cJob10Custom06FireClimb;
 class cJob10ExecuteBoost;
 class cNetGameServer;
+class cOcdEnchant;
 class cOcdStatusParamRes;
 class cPlActWpnBow;
+class cQuestTask;
 class cSeedGameSvConnection;
+class cStateMagicChant;
+class cStateMagicShot;
+class cpChargeCtrl;
+class cpHpDamageCtrl;
+class cpKeyCommand;
+class cpShlSelectorJob10Cs08;
 namespace nJobParam { class cHumanBaseInfo; }
 namespace nJobParam { class cJobInfo; }
+class sControlManager;
 class sPlayerManager;
 class uGUIArisenCard;
+class uGUIGaugeSkill;
 class uHuman;
 class uHumanEnemy;
 class uNpc;
+class uShlBase;
 
 // Declarations
 class cContextPlayerInfo;
@@ -64,15 +134,85 @@ using u8 = unsigned char;
 class cContextPlayerInfo : public cContext
 {
     friend class cContextInterface;
+    friend class cHmActCatchSuccess;
+    friend class cHmMagicChantCustomBegin;
+    friend class cHmMagicChantCustomPreShot;
+    friend class cHmMagicChantNormalBegin;
+    friend class cHmMagicChantNormalShot;
+    friend class cHmMagicChantWalk;
+    friend class cHumanActCallWaitting;
+    friend class cHumanActEnemyClimbEnd;
+    friend class cHumanActFootwork;
+    friend class cHumanActStaminaOutLand;
+    friend class cHumanActStaminaOutWalk;
+    friend class cHumanActStaminaRefresh;
+    friend class cHumanActUkemi;
+    friend class cHumanActVerticalJump;
+    friend class cJob04Custom03Shot;
+    friend class cJob04Custom04Shot;
+    friend class cJob04Custom10Shot;
+    friend class cJob04NormalCircleShot;
+    friend class cJob04ShortChargeEnd;
+    friend class cJob04SoulImpact;
+    friend class cJob06AnchorDischarge;
+    friend class cJob06AnchorDischargeEnd;
+    friend class cJob06IceSpearBegin;
+    friend class cJob06IceSpearChargeShotSpear;
+    friend class cJob06IceSpearMode;
+    friend class cJob06IceSpearShot;
+    friend class cJob06IceSpearShotEnd;
+    friend class cJob06IceSpearShotSpearPre;
+    friend class cJob06LightningAnchorShot;
+    friend class cJob06ProminentSphereControlSphere;
+    friend class cJob06ProminentSpherePreShot;
+    friend class cJob06ProminentSphereShot;
+    friend class cJob07AttackL_Release;
+    friend class cJob07Custom01UpthrustChop;
+    friend class cJob07Custom02ShaftImpetus;
+    friend class cJob07Custom03MajinStab;
+    friend class cJob07Custom03MajinStabEnd;
+    friend class cJob07Custom05ColossalHelix;
+    friend class cJob07Custom06MajinBreakCharge;
+    friend class cJob07Custom06MajinBreakRelease;
+    friend class cJob07Custom07DivineCounter00;
+    friend class cJob07Custom07DivineCounter01;
+    friend class cJob07Custom08AirStrike;
+    friend class cJob07Custom09AttitudeOfFury;
+    friend class cJob07Custom10WindmillSwordFinish;
+    friend class cJob07Custom11PurificationBringerFinish;
+    friend class cJob07Custom11PurificationBringerLoop;
+    friend class cJob07Custom12CaelumMitte;
+    friend class cJob07Custom12CaelumMitteJump;
+    friend class cJob07Custom12CaelumMitteLand;
+    friend class cJob07Custom14;
+    friend class cJob07Custom14Air;
+    friend class cJob07Custom14End;
+    friend class cJob07CustomBase;
+    friend class cJob07Endure;
+    friend class cJob07NormalBase;
+    friend class cJob10Custom05Fire;
+    friend class cJob10Custom06Fire;
+    friend class cJob10Custom06FireClimb;
     friend class cJob10ExecuteBoost;
     friend class cNetGameServer;
+    friend class cOcdEnchant;
     friend class cPlActWpnBow;
+    friend class cQuestTask;
     friend class cSeedGameSvConnection;
+    friend class cStateMagicChant;
+    friend class cStateMagicShot;
+    friend class cpChargeCtrl;
+    friend class cpHpDamageCtrl;
+    friend class cpKeyCommand;
+    friend class cpShlSelectorJob10Cs08;
+    friend class sControlManager;
     friend class sPlayerManager;
     friend class uGUIArisenCard;
+    friend class uGUIGaugeSkill;
     friend class uHuman;
     friend class uHumanEnemy;
     friend class uNpc;
+    friend class uShlBase;
 public:
     class MyDTI;
     class cAbility;
@@ -463,8 +603,151 @@ inline MtAllocator* cContextPlayerInfo::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cContextPlayerInfo::DTI);
 }
 
+inline u8 cContextPlayerInfo::getCurrentJob() const {
+    return static_cast<nHuman::JOB_ENUM>(mCurrentJob_pri);
+}
+
+inline nHuman::HM_SKILL_LV cContextPlayerInfo::getCustomSkillLv(u32 index0, u32 index1) const {
+    return this->mCustomSkillLv_pri[index0][index1];
+}
+
+inline nHuman::HM_SKILL_LV cContextPlayerInfo::getCustomSkillLv(const nHuman::CUSTOM_SKILL_ENUM id) const {
+    if (id > nHuman::CUSTOM_SKILL_ID_20 || static_cast<u8>(mCurrentJob_pri - 1) > 9u) {
+        return nHuman::HM_SKILL_LV_NONE;
+    }
+    u32 jobIndex = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(mCurrentJob_pri));
+    u32 customIndex = nHuman::getCustomSkillIdArrayIndex(id);
+    return getCustomSkillLv(jobIndex, customIndex);
+}
+
+inline nHuman::HM_SKILL_LV cContextPlayerInfo::getCustomSkillLvJob(const nHuman::JOB_ENUM job, const nHuman::CUSTOM_SKILL_ENUM id) const {
+    u32 customIndex = nHuman::getCustomSkillIdArrayIndex(id);
+    u32 jobIndex = nHuman::getJobArrayIndex(job);
+    return getCustomSkillLv(jobIndex, customIndex);
+}
+
+inline nHuman::CUSTOM_SKILL_ENUM cContextPlayerInfo::getCustomSkillPalletL(nHuman::CUSTOM_SKILL_PALLET index, nHuman::CUSTOM_SKILL_GROUP group) const {
+    if (index == nHuman::CUSTOM_SKILL_PALLET_NONE || index >= nHuman::CUSTOM_SKILL_PALLET_NUM) {
+        return nHuman::CUSTOM_SKILL_ID_NONE;
+    }
+    if (group == nHuman::CSUTOM_SKILL_GROUP_CURRENT) {
+        group = mCurrentSkillPallet;
+    }
+    if (group == nHuman::CUSTOM_SKILL_GROUP_NONE || group >= nHuman::CUSTOM_SKILL_GROUP_NUM) {
+        return nHuman::CUSTOM_SKILL_ID_NONE;
+    }
+    return mCustomSkillPalletL[index][group];
+}
+
+inline nHuman::CUSTOM_SKILL_ENUM cContextPlayerInfo::getCustomSkillPalletR(nHuman::CUSTOM_SKILL_PALLET index, nHuman::CUSTOM_SKILL_GROUP group) const {
+    if (index == nHuman::CUSTOM_SKILL_PALLET_NONE || index >= nHuman::CUSTOM_SKILL_PALLET_NUM) {
+        return nHuman::CUSTOM_SKILL_ID_NONE;
+    }
+    if (group == nHuman::CSUTOM_SKILL_GROUP_CURRENT) {
+        group = mCurrentSkillPallet;
+    }
+    if (group == nHuman::CUSTOM_SKILL_GROUP_NONE || group >= nHuman::CUSTOM_SKILL_GROUP_NUM) {
+        return nHuman::CUSTOM_SKILL_ID_NONE;
+    }
+    return mCustomSkillPalletR[index][group];
+}
+
+inline f32 cContextPlayerInfo::getFinalMaxHP() const {
+    return mBaseInfo.getFinalMaxHP();
+}
+
+inline const nJobParam::cJobInfo& cContextPlayerInfo::getJobInfo(u32 JobNo) const {
+    return mJobInfoList[nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(JobNo))];
+}
+
+inline nHuman::HM_SKILL_LV cContextPlayerInfo::getNormalSkillLv(u32 index0, u32 index1) const {
+    return this->mNormalSkillLv_pri[index0][index1];
+}
+
+inline nHuman::HM_SKILL_LV cContextPlayerInfo::getNormalSkillLv(const nHuman::GROW_NORMAL_SKILL_ENUM id) const {
+    if (static_cast<u8>(this->mCurrentJob_pri - 1) <= 9u) {
+        return this->getNormalSkillLv(nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(this->mCurrentJob_pri)), nHuman::getNormalSkillIdArrayIndex(id));
+    }
+    return nHuman::HM_SKILL_LV_NONE;
+}
+
+inline f32 cContextPlayerInfo::getStamina() const {
+    return mBaseInfo.getStamina();
+}
+
+inline bool cContextPlayerInfo::isSafeJobCheck(u8 checkJob) const {
+    switch (checkJob) {
+    case nHuman::JOB_ID_ERROR:
+    case nHuman::JOB_ID_NONE:
+        return false;
+    default:
+        return checkJob < nHuman::JOB_ID_END;
+    }
+}
+
+inline bool cContextPlayerInfo::isStaminaEmpty() const {
+    return mBaseInfo.mStamina_pri <= 0.0f;
+}
+
 inline void* cContextPlayerInfo::operator new(size_t sz, u32 align) {
     return cContextPlayerInfo::getAllocator()->memAlloc(sz, align, cContextPlayerInfo::DTI.getID());
+}
+
+inline void cContextPlayerInfo::recoverAll() {
+    recoverBadStatus();
+    recoverHP();
+    recoverStamina();
+    recoverLostNum();
+}
+
+inline void cContextPlayerInfo::recoverLostNum() {
+    mBaseInfo.setLostNum(getMaxLostNum());
+}
+
+inline void cContextPlayerInfo::recoverStamina() {
+    mBaseInfo.setStamina(getFinalMaxStamina());
+}
+
+inline void cContextPlayerInfo::setCurrentJob(u8 NewValue) {
+    mCurrentJob_pri = NewValue;
+}
+
+inline void cContextPlayerInfo::setCustomSkillLv(nHuman::HM_SKILL_LV NewValue, u32 index0, u32 index1) {
+    mCustomSkillLv_pri[index0][index1] = NewValue;
+}
+
+inline void cContextPlayerInfo::setJob(u8 job) {
+    setCurrentJob(job);
+}
+
+inline void cContextPlayerInfo::setJobInfo(u32 JobNo, const nJobParam::cJobInfo& Info) {
+    mJobInfoList[nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(JobNo))] = Info;
+    calcStatus(JobNo);
+}
+
+inline void cContextPlayerInfo::setNoBadHpMax(f32 NewValue) {
+    // unproven
+    mNoBadHpMax_pri = NewValue;
+}
+
+inline void cContextPlayerInfo::setNormalSkillLv(nHuman::HM_SKILL_LV NewValue, u32 index0, u32 index1) {
+    mNormalSkillLv_pri[index0][index1] = NewValue;
+}
+
+inline void cContextPlayerInfo::setOwnerContext(cContextInstHm* pInst) {
+    mpOwnerContext = pInst;
+}
+
+inline void cContextPlayerInfo::setWeakHpMax(f32 NewValue) {
+    mWeakHpMax_pri = NewValue;
+}
+
+inline void cContextPlayerInfo::cAbility::clear() {
+    // unproven
+    mAbilityId = nAbility::ABILITY_ID_NONE;
+    mLevel = 1;
+    mIsEnable = true;
+    mIsUsed = false;
 }
 
 inline void cContextPlayerInfo::operator delete(void* p_addr) {

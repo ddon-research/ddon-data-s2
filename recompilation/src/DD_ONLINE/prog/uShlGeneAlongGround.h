@@ -131,6 +131,10 @@ inline void* uShlGeneAlongGround::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtMemoryAllocator.h"
 #include "uShlBase.h"
 
+inline f32 cShlParamGeneAlongGround::getCliffSafeOffSet() const {
+    return mCliffSafeOffset;
+}
+
 inline void* cShlParamGeneAlongGround::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cShlParamGeneAlongGround::DTI)->memAlloc(sz, align, ::cShlParamGeneAlongGround::DTI.::MtDTI::getID());
 }

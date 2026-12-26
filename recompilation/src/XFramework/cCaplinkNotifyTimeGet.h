@@ -126,6 +126,21 @@ inline void* nCaplink::NotifyTimeGetReqCtx::operator new(size_t sz, void* p_addr
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline void nCaplink::NotifyTimeGetAns::setParam(s8 morning, s8 afternoon, s8 midnight, s8 evening) {
+    mMorning = morning;
+    mAfternoon = afternoon;
+    mMidnight = midnight;
+    mEvening = evening;
+}
+
+inline nCaplink::NotifyTimeGetReqCtx::JsonParser::JsonParser() {
+    // unproven
+}
+
+inline void nCaplink::NotifyTimeGetReqCtx::JsonParser::setParent(nCaplink::NotifyTimeGetReqCtx* parent) {
+    mpParent = parent;
+}
+
 inline void nCaplink::NotifyTimeGetReqCtx::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCaplink::NotifyTimeGetReqCtx::DTI)->memFree(p_addr);
 }

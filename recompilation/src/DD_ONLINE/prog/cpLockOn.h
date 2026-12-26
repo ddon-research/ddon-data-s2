@@ -72,6 +72,7 @@ public:
 public:
     class cLockOnTarget : public cGeneralPoint
     {
+        friend class cpLockOn;
     public:
         class MyDTI;
     public:

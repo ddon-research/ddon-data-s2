@@ -6,6 +6,7 @@
 // Dependencies
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtSynchronize.h"
+#include "cAction.h"
 #include "cCharacterData.h"
 #include "cEquipData.h"
 #include "uDDOModel.h"
@@ -32,6 +33,8 @@ class rCharacterEdit;
 class rMotionParam;
 
 // Declarations
+class cMockActPauseStop;
+class cMockActWait;
 class uMockUpModel;
 
 // Type aliases from DWARF
@@ -45,6 +48,75 @@ using s8 = signed char;
 using size_t = _Sizet;
 using u32 = unsigned int;
 using u8 = unsigned char;
+
+class cMockActPauseStop : public cAction
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    cMockActPauseStop();
+    virtual ~cMockActPauseStop() {}
+    virtual void init();  // vtable slot 7
+    virtual void move();  // vtable slot 8
+    virtual void final();  // vtable slot 9
+public:
+    static MyDTI DTI;
+};
+
+class cMockActWait : public cAction
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    cMockActWait();
+    virtual ~cMockActWait();
+    virtual void init();  // vtable slot 7
+    virtual void move();  // vtable slot 8
+    virtual void final();  // vtable slot 9
+public:
+    bool mWaitMotionEnd;  // offset: 0x24
+    static MyDTI DTI;
+};
 
 class uMockUpModel : public uDDOModel
 {
@@ -182,6 +254,21 @@ public:
     static MyDTI DTI;
 };
 
+inline void* cMockActPauseStop::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline cMockActPauseStop::cMockActPauseStop() {
+}
+
+inline void* cMockActWait::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline cMockActWait::cMockActWait() {
+    this->mWaitMotionEnd = false;
+}
+
 inline void* uMockUpModel::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -194,12 +281,88 @@ inline void uMockUpModel::updateBodyReq() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+#include <stdio.h>
+#include <string.h>
 inline MtAllocator* uMockUpModel::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uMockUpModel::DTI);
 }
 
 inline void* uMockUpModel::operator new(size_t sz, u32 align) {
     return uMockUpModel::getAllocator()->memAlloc(sz, align, uMockUpModel::DTI.getID());
+}
+
+inline void uMockUpModel::stItemData::copy(const uMockUpModel::stItemData& data) {
+    init();
+    mId = data.mId;
+    mColor = data.mColor;
+    mSex = data.mSex;
+    memcpy(mUID, data.mUID, sizeof(mUID));
+    for (u32 i = 0; i < 4; ++i) {
+        mCraftElementItemNo[i] = data.mCraftElementItemNo[i];
+    }
+}
+
+inline void uMockUpModel::stItemData::init() {
+    memset(this->mUID, 0, sizeof(this->mUID));
+    memset(this->mCraftElementItemNo, 0, sizeof(this->mCraftElementItemNo));
+    this->mId = 0;
+    this->mColor = -1;
+    this->mSex = 255;
+}
+
+inline bool uMockUpModel::stItemData::isDifference(const uMockUpModel::stItemData& comp) const {
+    if (mId != comp.mId || mColor != comp.mColor || mSex != comp.mSex) {
+        return true;
+    }
+    if (isInvalidUID() != comp.isInvalidUID()) {
+        return true;
+    }
+    for (u32 i = 0; i < 4; ++i) {
+        if (mCraftElementItemNo[i] != comp.mCraftElementItemNo[i]) {
+            return true;
+        }
+    }
+    return false;
+}
+
+inline bool uMockUpModel::stItemData::isInvalidUID() const {
+    return mUID[0] == '\0';
+}
+
+inline void uMockUpModel::stItemData::setData(u32 id, s32 color, const cItemParam* pParam) {
+    this->init();
+    this->mId = id;
+    this->mColor = color;
+    if (pParam != nullptr) {
+        snprintf(this->mUID, 64, "%s", pParam->getUID());
+        for (u32 i = 0; i < 4u; i++) {
+            this->mCraftElementItemNo[i] = pParam->getCraftParam()->getElementItemNo(i);
+        }
+    }
+}
+
+inline uMockUpModel::stItemData::stItemData() {
+    init();
+}
+
+inline uMockUpModel::stItemData::stItemData(u32 id, s32 color, const cItemParam* pParam) {
+    this->setData(id, color, pParam);
+}
+
+inline void* cMockActPauseStop::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cMockActPauseStop::DTI)->memAlloc(sz, align, ::cMockActPauseStop::DTI.::MtDTI::getID());
+}
+
+inline void cMockActPauseStop::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cMockActPauseStop::DTI)->memFree(p_addr);
+}
+
+inline void* cMockActWait::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cMockActWait::DTI)->memAlloc(sz, align, ::cMockActWait::DTI.::MtDTI::getID());
+}
+
+inline void cMockActWait::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cMockActWait::DTI)->memFree(p_addr);
 }
 
 inline void uMockUpModel::operator delete(void* p_addr) {

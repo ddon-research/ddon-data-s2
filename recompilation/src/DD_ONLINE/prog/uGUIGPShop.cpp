@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIGPShop.h"
 #include "Protocol/PacketData/Common.h"
 #include "../../generated/shared/Error.h"
@@ -22,6 +23,9 @@
 #include "cNetGameServer.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -90,9 +94,34 @@ __attribute__((weak)) void uGUIGPShop::setSystemMessageForBuy() {
     /* stub */
 }
 
-__attribute__((noinline)) uGUIGPShop::~uGUIGPShop() {
-    DDON_STUB("uGUIGPShop::~uGUIGPShop")
-    /* stub */
+uGUIGPShop::~uGUIGPShop() {
+    if (mpGUIRes != nullptr) {
+        mpGUIRes->release();
+        mpGUIRes = nullptr;
+    }
+    if (mpGMDRes != nullptr) {
+        mpGMDRes->release();
+        mpGMDRes = nullptr;
+    }
+    if (mpGPDialog != nullptr) {
+        mpGPDialog->exitGUI();
+    }
+    mpGPDialog = nullptr;
+    if (mpGPConfirm != nullptr) {
+        mpGPConfirm->exitGUI();
+    }
+    mpGPConfirm = nullptr;
+    if (mpDialog != nullptr) {
+        mpDialog->exitGUI();
+    }
+    mpDialog = nullptr;
+    if (mpDialog2 != nullptr) {
+        mpDialog2->exitGUI();
+    }
+    mpDialog2 = nullptr;
+    for (u32 idx = 0; idx < MENU_LIST_MAX; idx++) {
+        mLineup[idx].deleteAll(true);
+    }
 }
 
 bool uGUIGPShop::loadResource() {
@@ -211,9 +240,709 @@ void uGUIGPShop::adjustScale() {
     static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserPos(mBrowserPos.x * scale, mBrowserPos.y * scale);
 }
 
-__attribute__((weak)) void uGUIGPShop::moveInput() {
-    DDON_STUB("uGUIGPShop::moveInput")
-    /* stub */
+void uGUIGPShop::moveInput() {
+    if (mpServerRequestFunc != static_cast<uGUIBase::ServerRequestFunc>(0)) {
+        return;
+    }
+    if (manageGPDialog()) {
+        return;
+    }
+    if (mIsPageChange) {
+        return;
+    }
+    if (mpGPConfirm == nullptr) {
+        if (!mIsCAPChargeBrowserExec) {
+            mClose.execute();
+            bool t0 = mIsBrowserExec;
+            bool t1 = static_cast<sGUIExt*>(sGUI::getInstance())->isEnableBrowser();
+            if (!t0) {
+                if (t1) {
+                    mIsBrowserExec = true;
+                    mGuide.setVisible(false);
+                } else {
+                    switch (mType) {
+                        case 0:
+                        {
+                            mShopScrollbar.mIsAutoUpdateMouseOperation = false;
+                            if (moveDialogShop()) {
+                                if (mIsBrowserExec) {
+                                    if (mInputEventId != 0) {
+                                        static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                                        mIsBrowserExec = false;
+                                        mGuide.setVisible(true);
+                                    }
+                                }
+                            } else {
+                                mShopScrollbar.mIsAutoUpdateMouseOperation = true;
+                                if (mpServerRequestFunc != static_cast<uGUIBase::ServerRequestFunc>(0)) {
+                                    if (mIsBrowserExec) {
+                                        if (mInputEventId != 0) {
+                                            static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                                            mIsBrowserExec = false;
+                                            mGuide.setVisible(true);
+                                        }
+                                    }
+                                } else {
+                                    mShopControl.moveInput();
+                                    if (mIsBrowserExec) {
+                                        if (mInputEventId != 0) {
+                                            static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                                            mIsBrowserExec = false;
+                                            mGuide.setVisible(true);
+                                        }
+                                    }
+                                }
+                            }
+                            break;
+                        }
+                        case 1:
+                        {
+                            mChargeScrollbar.mIsAutoUpdateMouseOperation = false;
+                            if (moveDialogGS()) {
+                                if (mIsBrowserExec) {
+                                    if (mInputEventId != 0) {
+                                        static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                                        mIsBrowserExec = false;
+                                        mGuide.setVisible(true);
+                                    }
+                                }
+                            } else {
+                                if (mIsCAPChargeBrowserExec) {
+                                    if (mIsBrowserExec) {
+                                        if (mInputEventId != 0) {
+                                            static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                                            mIsBrowserExec = false;
+                                            mGuide.setVisible(true);
+                                        }
+                                    }
+                                } else {
+                                    mChargeScrollbar.mIsAutoUpdateMouseOperation = true;
+                                    if (mpServerRequestFunc != static_cast<uGUIBase::ServerRequestFunc>(0)) {
+                                        if (mIsBrowserExec) {
+                                            if (mInputEventId != 0) {
+                                                static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                                                mIsBrowserExec = false;
+                                                mGuide.setVisible(true);
+                                            }
+                                        }
+                                    } else {
+                                        mShopControl.moveInput();
+                                        if (mIsBrowserExec) {
+                                            if (mInputEventId != 0) {
+                                                static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                                                mIsBrowserExec = false;
+                                                mGuide.setVisible(true);
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                            break;
+                        }
+                        case 2:
+                        {
+                            if (mpServerRequestFunc != static_cast<uGUIBase::ServerRequestFunc>(0)) {
+                                if (mIsBrowserExec) {
+                                    if (mInputEventId != 0) {
+                                        static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                                        mIsBrowserExec = false;
+                                        mGuide.setVisible(true);
+                                    }
+                                }
+                            } else {
+                                mStatusControl.moveInput();
+                                if (mIsBrowserExec) {
+                                    if (mInputEventId != 0) {
+                                        static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                                        mIsBrowserExec = false;
+                                        mGuide.setVisible(true);
+                                    }
+                                }
+                            }
+                            break;
+                        }
+                        case 3:
+                        {
+                            if (moveDialogUse()) {
+                                if (mIsBrowserExec) {
+                                    if (mInputEventId != 0) {
+                                        static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                                        mIsBrowserExec = false;
+                                        mGuide.setVisible(true);
+                                    }
+                                }
+                            } else {
+                                if (mpServerRequestFunc != static_cast<uGUIBase::ServerRequestFunc>(0)) {
+                                    if (mIsBrowserExec) {
+                                        if (mInputEventId != 0) {
+                                            static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                                            mIsBrowserExec = false;
+                                            mGuide.setVisible(true);
+                                        }
+                                    }
+                                } else {
+                                    mStatusControl.moveInput();
+                                    if (mIsBrowserExec) {
+                                        if (mInputEventId != 0) {
+                                            static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                                            mIsBrowserExec = false;
+                                            mGuide.setVisible(true);
+                                        }
+                                    }
+                                }
+                            }
+                            break;
+                        }
+                        case 4:
+                        {
+                            if (mpServerRequestFunc != static_cast<uGUIBase::ServerRequestFunc>(0)) {
+                                if (mIsBrowserExec) {
+                                    if (mInputEventId != 0) {
+                                        static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                                        mIsBrowserExec = false;
+                                        mGuide.setVisible(true);
+                                    }
+                                }
+                            } else {
+                                mStatusControl.moveInput();
+                                if (mIsBrowserExec) {
+                                    if (mInputEventId != 0) {
+                                        static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                                        mIsBrowserExec = false;
+                                        mGuide.setVisible(true);
+                                    }
+                                }
+                            }
+                            break;
+                        }
+                        default:
+                        {
+                            if (mIsBrowserExec) {
+                                if (mInputEventId != 0) {
+                                    static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                                    mIsBrowserExec = false;
+                                    mGuide.setVisible(true);
+                                }
+                            }
+                            break;
+                        }
+                    }
+                }
+            } else {
+                if (!t1) {
+                    if (mIsBrowserExec) {
+                        static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                    }
+                    mIsBrowserExec = false;
+                    mGuide.setVisible(true);
+                } else {
+                    switch (mType) {
+                        case 0:
+                        {
+                            mShopScrollbar.mIsAutoUpdateMouseOperation = false;
+                            if (moveDialogShop()) {
+                                if (mIsBrowserExec) {
+                                    if (mInputEventId != 0) {
+                                        static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                                        mIsBrowserExec = false;
+                                        mGuide.setVisible(true);
+                                    }
+                                }
+                            } else {
+                                mShopScrollbar.mIsAutoUpdateMouseOperation = true;
+                                if (mpServerRequestFunc != static_cast<uGUIBase::ServerRequestFunc>(0)) {
+                                    if (mIsBrowserExec) {
+                                        if (mInputEventId != 0) {
+                                            static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                                            mIsBrowserExec = false;
+                                            mGuide.setVisible(true);
+                                        }
+                                    }
+                                } else {
+                                    mShopControl.moveInput();
+                                    if (mIsBrowserExec) {
+                                        if (mInputEventId != 0) {
+                                            static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                                            mIsBrowserExec = false;
+                                            mGuide.setVisible(true);
+                                        }
+                                    }
+                                }
+                            }
+                            break;
+                        }
+                        case 1:
+                        {
+                            mChargeScrollbar.mIsAutoUpdateMouseOperation = false;
+                            if (moveDialogGS()) {
+                                if (mIsBrowserExec) {
+                                    if (mInputEventId != 0) {
+                                        static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                                        mIsBrowserExec = false;
+                                        mGuide.setVisible(true);
+                                    }
+                                }
+                            } else {
+                                if (mIsCAPChargeBrowserExec) {
+                                    if (mIsBrowserExec) {
+                                        if (mInputEventId != 0) {
+                                            static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                                            mIsBrowserExec = false;
+                                            mGuide.setVisible(true);
+                                        }
+                                    }
+                                } else {
+                                    mChargeScrollbar.mIsAutoUpdateMouseOperation = true;
+                                    if (mpServerRequestFunc != static_cast<uGUIBase::ServerRequestFunc>(0)) {
+                                        if (mIsBrowserExec) {
+                                            if (mInputEventId != 0) {
+                                                static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                                                mIsBrowserExec = false;
+                                                mGuide.setVisible(true);
+                                            }
+                                        }
+                                    } else {
+                                        mShopControl.moveInput();
+                                        if (mIsBrowserExec) {
+                                            if (mInputEventId != 0) {
+                                                static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                                                mIsBrowserExec = false;
+                                                mGuide.setVisible(true);
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                            break;
+                        }
+                        case 2:
+                        {
+                            if (mpServerRequestFunc != static_cast<uGUIBase::ServerRequestFunc>(0)) {
+                                if (mIsBrowserExec) {
+                                    if (mInputEventId != 0) {
+                                        static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                                        mIsBrowserExec = false;
+                                        mGuide.setVisible(true);
+                                    }
+                                }
+                            } else {
+                                mStatusControl.moveInput();
+                                if (mIsBrowserExec) {
+                                    if (mInputEventId != 0) {
+                                        static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                                        mIsBrowserExec = false;
+                                        mGuide.setVisible(true);
+                                    }
+                                }
+                            }
+                            break;
+                        }
+                        case 3:
+                        {
+                            if (moveDialogUse()) {
+                                if (mIsBrowserExec) {
+                                    if (mInputEventId != 0) {
+                                        static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                                        mIsBrowserExec = false;
+                                        mGuide.setVisible(true);
+                                    }
+                                }
+                            } else {
+                                if (mpServerRequestFunc != static_cast<uGUIBase::ServerRequestFunc>(0)) {
+                                    if (mIsBrowserExec) {
+                                        if (mInputEventId != 0) {
+                                            static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                                            mIsBrowserExec = false;
+                                            mGuide.setVisible(true);
+                                        }
+                                    }
+                                } else {
+                                    mStatusControl.moveInput();
+                                    if (mIsBrowserExec) {
+                                        if (mInputEventId != 0) {
+                                            static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                                            mIsBrowserExec = false;
+                                            mGuide.setVisible(true);
+                                        }
+                                    }
+                                }
+                            }
+                            break;
+                        }
+                        case 4:
+                        {
+                            if (mpServerRequestFunc != static_cast<uGUIBase::ServerRequestFunc>(0)) {
+                                if (mIsBrowserExec) {
+                                    if (mInputEventId != 0) {
+                                        static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                                        mIsBrowserExec = false;
+                                        mGuide.setVisible(true);
+                                    }
+                                }
+                            } else {
+                                mStatusControl.moveInput();
+                                if (mIsBrowserExec) {
+                                    if (mInputEventId != 0) {
+                                        static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                                        mIsBrowserExec = false;
+                                        mGuide.setVisible(true);
+                                    }
+                                }
+                            }
+                            break;
+                        }
+                        default:
+                        {
+                            if (mIsBrowserExec) {
+                                if (mInputEventId != 0) {
+                                    static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                                    mIsBrowserExec = false;
+                                    mGuide.setVisible(true);
+                                }
+                            }
+                            break;
+                        }
+                    }
+                }
+            }
+        } else {
+            switch (mType) {
+                case 0:
+                {
+                    mShopScrollbar.mIsAutoUpdateMouseOperation = false;
+                    if (moveDialogShop()) {
+                        if (mIsBrowserExec) {
+                            if (mInputEventId != 0) {
+                                static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                                mIsBrowserExec = false;
+                                mGuide.setVisible(true);
+                            }
+                        }
+                    } else {
+                        mShopScrollbar.mIsAutoUpdateMouseOperation = true;
+                        if (mpServerRequestFunc != static_cast<uGUIBase::ServerRequestFunc>(0)) {
+                            if (mIsBrowserExec) {
+                                if (mInputEventId != 0) {
+                                    static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                                    mIsBrowserExec = false;
+                                    mGuide.setVisible(true);
+                                }
+                            }
+                        } else {
+                            mShopControl.moveInput();
+                            if (mIsBrowserExec) {
+                                if (mInputEventId != 0) {
+                                    static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                                    mIsBrowserExec = false;
+                                    mGuide.setVisible(true);
+                                }
+                            }
+                        }
+                    }
+                    break;
+                }
+                case 1:
+                {
+                    mChargeScrollbar.mIsAutoUpdateMouseOperation = false;
+                    if (moveDialogGS()) {
+                        if (mIsBrowserExec) {
+                            if (mInputEventId != 0) {
+                                static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                                mIsBrowserExec = false;
+                                mGuide.setVisible(true);
+                            }
+                        }
+                    } else {
+                        if (mIsCAPChargeBrowserExec) {
+                            if (mIsBrowserExec) {
+                                if (mInputEventId != 0) {
+                                    static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                                    mIsBrowserExec = false;
+                                    mGuide.setVisible(true);
+                                }
+                            }
+                        } else {
+                            mChargeScrollbar.mIsAutoUpdateMouseOperation = true;
+                            if (mpServerRequestFunc != static_cast<uGUIBase::ServerRequestFunc>(0)) {
+                                if (mIsBrowserExec) {
+                                    if (mInputEventId != 0) {
+                                        static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                                        mIsBrowserExec = false;
+                                        mGuide.setVisible(true);
+                                    }
+                                }
+                            } else {
+                                mShopControl.moveInput();
+                                if (mIsBrowserExec) {
+                                    if (mInputEventId != 0) {
+                                        static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                                        mIsBrowserExec = false;
+                                        mGuide.setVisible(true);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    break;
+                }
+                case 2:
+                {
+                    if (mpServerRequestFunc != static_cast<uGUIBase::ServerRequestFunc>(0)) {
+                        if (mIsBrowserExec) {
+                            if (mInputEventId != 0) {
+                                static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                                mIsBrowserExec = false;
+                                mGuide.setVisible(true);
+                            }
+                        }
+                    } else {
+                        mStatusControl.moveInput();
+                        if (mIsBrowserExec) {
+                            if (mInputEventId != 0) {
+                                static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                                mIsBrowserExec = false;
+                                mGuide.setVisible(true);
+                            }
+                        }
+                    }
+                    break;
+                }
+                case 3:
+                {
+                    if (moveDialogUse()) {
+                        if (mIsBrowserExec) {
+                            if (mInputEventId != 0) {
+                                static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                                mIsBrowserExec = false;
+                                mGuide.setVisible(true);
+                            }
+                        }
+                    } else {
+                        if (mpServerRequestFunc != static_cast<uGUIBase::ServerRequestFunc>(0)) {
+                            if (mIsBrowserExec) {
+                                if (mInputEventId != 0) {
+                                    static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                                    mIsBrowserExec = false;
+                                    mGuide.setVisible(true);
+                                }
+                            }
+                        } else {
+                            mStatusControl.moveInput();
+                            if (mIsBrowserExec) {
+                                if (mInputEventId != 0) {
+                                    static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                                    mIsBrowserExec = false;
+                                    mGuide.setVisible(true);
+                                }
+                            }
+                        }
+                    }
+                    break;
+                }
+                case 4:
+                {
+                    if (mpServerRequestFunc != static_cast<uGUIBase::ServerRequestFunc>(0)) {
+                        if (mIsBrowserExec) {
+                            if (mInputEventId != 0) {
+                                static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                                mIsBrowserExec = false;
+                                mGuide.setVisible(true);
+                            }
+                        }
+                    } else {
+                        mStatusControl.moveInput();
+                        if (mIsBrowserExec) {
+                            if (mInputEventId != 0) {
+                                static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                                mIsBrowserExec = false;
+                                mGuide.setVisible(true);
+                            }
+                        }
+                    }
+                    break;
+                }
+                default:
+                {
+                    if (mIsBrowserExec) {
+                        if (mInputEventId != 0) {
+                            static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                            mIsBrowserExec = false;
+                            mGuide.setVisible(true);
+                        }
+                    }
+                    break;
+                }
+            }
+        }
+    } else {
+        switch (mType) {
+            case 0:
+            {
+                mShopScrollbar.mIsAutoUpdateMouseOperation = false;
+                if (moveDialogShop()) {
+                    if (mIsBrowserExec) {
+                        if (mInputEventId != 0) {
+                            static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                            mIsBrowserExec = false;
+                            mGuide.setVisible(true);
+                        }
+                    }
+                } else {
+                    mShopScrollbar.mIsAutoUpdateMouseOperation = true;
+                    if (mpServerRequestFunc != static_cast<uGUIBase::ServerRequestFunc>(0)) {
+                        if (mIsBrowserExec) {
+                            if (mInputEventId != 0) {
+                                static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                                mIsBrowserExec = false;
+                                mGuide.setVisible(true);
+                            }
+                        }
+                    } else {
+                        mShopControl.moveInput();
+                        if (mIsBrowserExec) {
+                            if (mInputEventId != 0) {
+                                static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                                mIsBrowserExec = false;
+                                mGuide.setVisible(true);
+                            }
+                        }
+                    }
+                }
+                break;
+            }
+            case 1:
+            {
+                mChargeScrollbar.mIsAutoUpdateMouseOperation = false;
+                if (moveDialogGS()) {
+                    if (mIsBrowserExec) {
+                        if (mInputEventId != 0) {
+                            static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                            mIsBrowserExec = false;
+                            mGuide.setVisible(true);
+                        }
+                    }
+                } else {
+                    if (mIsCAPChargeBrowserExec) {
+                        if (mIsBrowserExec) {
+                            if (mInputEventId != 0) {
+                                static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                                mIsBrowserExec = false;
+                                mGuide.setVisible(true);
+                            }
+                        }
+                    } else {
+                        mChargeScrollbar.mIsAutoUpdateMouseOperation = true;
+                        if (mpServerRequestFunc != static_cast<uGUIBase::ServerRequestFunc>(0)) {
+                            if (mIsBrowserExec) {
+                                if (mInputEventId != 0) {
+                                    static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                                    mIsBrowserExec = false;
+                                    mGuide.setVisible(true);
+                                }
+                            }
+                        } else {
+                            mShopControl.moveInput();
+                            if (mIsBrowserExec) {
+                                if (mInputEventId != 0) {
+                                    static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                                    mIsBrowserExec = false;
+                                    mGuide.setVisible(true);
+                                }
+                            }
+                        }
+                    }
+                }
+                break;
+            }
+            case 2:
+            {
+                if (mpServerRequestFunc != static_cast<uGUIBase::ServerRequestFunc>(0)) {
+                    if (mIsBrowserExec) {
+                        if (mInputEventId != 0) {
+                            static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                            mIsBrowserExec = false;
+                            mGuide.setVisible(true);
+                        }
+                    }
+                } else {
+                    mStatusControl.moveInput();
+                    if (mIsBrowserExec) {
+                        if (mInputEventId != 0) {
+                            static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                            mIsBrowserExec = false;
+                            mGuide.setVisible(true);
+                        }
+                    }
+                }
+                break;
+            }
+            case 3:
+            {
+                if (moveDialogUse()) {
+                    if (mIsBrowserExec) {
+                        if (mInputEventId != 0) {
+                            static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                            mIsBrowserExec = false;
+                            mGuide.setVisible(true);
+                        }
+                    }
+                } else {
+                    if (mpServerRequestFunc != static_cast<uGUIBase::ServerRequestFunc>(0)) {
+                        if (mIsBrowserExec) {
+                            if (mInputEventId != 0) {
+                                static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                                mIsBrowserExec = false;
+                                mGuide.setVisible(true);
+                            }
+                        }
+                    } else {
+                        mStatusControl.moveInput();
+                        if (mIsBrowserExec) {
+                            if (mInputEventId != 0) {
+                                static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                                mIsBrowserExec = false;
+                                mGuide.setVisible(true);
+                            }
+                        }
+                    }
+                }
+                break;
+            }
+            case 4:
+            {
+                if (mpServerRequestFunc != static_cast<uGUIBase::ServerRequestFunc>(0)) {
+                    if (mIsBrowserExec) {
+                        if (mInputEventId != 0) {
+                            static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                            mIsBrowserExec = false;
+                            mGuide.setVisible(true);
+                        }
+                    }
+                } else {
+                    mStatusControl.moveInput();
+                    if (mIsBrowserExec) {
+                        if (mInputEventId != 0) {
+                            static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                            mIsBrowserExec = false;
+                            mGuide.setVisible(true);
+                        }
+                    }
+                }
+                break;
+            }
+            default:
+            {
+                if (mIsBrowserExec) {
+                    if (mInputEventId != 0) {
+                        static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+                        mIsBrowserExec = false;
+                        mGuide.setVisible(true);
+                    }
+                }
+                break;
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void uGUIGPShop::moveEvent() {
@@ -227,7 +956,6 @@ void uGUIGPShop::updateWait() {
 }
 
 void uGUIGPShop::updateShop() {
-    // Approximate from the ELF
     mClose.uGUIBase::cReferenceUICloseBtn::update();
     updateGP();
     manageExecBrowser();
@@ -271,7 +999,6 @@ void uGUIGPShop::updateShop() {
 }
 
 void uGUIGPShop::updateCharge() {
-    // Approximate from the ELF
     mClose.uGUIBase::cReferenceUICloseBtn::update();
     updateGP();
     manageExecBrowser();
@@ -315,9 +1042,31 @@ __attribute__((weak)) void uGUIGPShop::updateUsed() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIGPShop::updateNoUse() {
-    DDON_STUB("uGUIGPShop::updateNoUse")
-    /* stub */
+void uGUIGPShop::updateNoUse() {
+    updateCommon();
+    manageBrowser();
+    mStatusMenuCursor.update();
+    mNoUseScrollbar.update(getDeltaTime());
+    updateIndicator();
+    switch (mMode) {
+    case 0:
+        updateStatusMenuPointer();
+        break;
+    case 1: {
+        s32 instno = getNoUseListInstNo();
+        if (instno >= 0) {
+            switch (mNoUseCursorX) {
+            case 0:
+                setPointerPos(mNoUseList[instno].mInst.pBuyPointerPos, MtVector2::Zero);
+                break;
+            case 1:
+                setPointerPos(mNoUseList[instno].mInst.pDetailPointerPos, MtVector2::Zero);
+                break;
+            }
+        }
+        break;
+    }
+    }
 }
 
 void uGUIGPShop::updateHistory() {
@@ -339,7 +1088,6 @@ void uGUIGPShop::updateHistory() {
 }
 
 void uGUIGPShop::updateChangePage() {
-    // Approximate from the ELF
     if (mRoutine != 2) {
         if (mRoutine == 1) {
             mCount = mCount - mDeltaTime;
@@ -375,8 +1123,7 @@ void uGUIGPShop::updateChangePage() {
     }
 }
 
-__attribute__((weak)) void uGUIGPShop::initCommon() {
-    // Approximate from the ELF
+void uGUIGPShop::initCommon() {
     cGUIInstance* t0 = getInstance(311u, false);
     mpTitleEng = static_cast<cGUIObjMessage*>(getObjectFromId(t0, 2u));
     mpTitleJp = static_cast<cGUIObjMessage*>(getObjectFromId(t0, 3u));
@@ -488,9 +1235,62 @@ __attribute__((weak)) void uGUIGPShop::initNoUse() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIGPShop::initHistory() {
-    DDON_STUB("uGUIGPShop::initHistory")
-    /* stub */
+void uGUIGPShop::initHistory() {
+    cGUIObjMessage* pmsg;
+    getCastObject(pmsg, 505, 3);
+    if (pmsg != nullptr) {
+        setObjectMessage(pmsg, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 18), 0, false);
+    }
+    getCastObject(pmsg, 610, 2);
+    if (pmsg != nullptr) {
+        setObjectMessage(pmsg, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 49), 0, false);
+    }
+    _HistoryList& item = mHistoryList[0].mInst;
+    getCastInstance(item.pInst, 459);
+    if (item.pInst != nullptr) {
+        item.pInst->setVisible(false);
+        mHistoryBaseY = item.pInst->getPositionY();
+    } else {
+        mHistoryBaseY = 0.0f;
+    }
+    getCastObject(item.pTime, item.pInst, 3);
+    getCastObject(item.pItemName, item.pInst, 14);
+    getCastObject(item.pNum, item.pInst, 5);
+    applyCast(mHistoryList[0].mpInstMouseCollision, item.pInst);
+    cGUIInstNull* pnull;
+    getCastInstance(pnull, 457);
+    for (u32 idx = 1; idx < HISTORY_LIST_MAX; idx++) {
+        _HistoryList& list = mHistoryList[idx].mInst;
+        applyCast(list.pInst, ManageDuplicate(item.pInst, pnull));
+        if (list.pInst != nullptr) {
+            getCastObject(list.pTime, list.pInst, 3);
+            getCastObject(list.pItemName, list.pInst, 14);
+            getCastObject(list.pNum, list.pInst, 5);
+            applyCast(mHistoryList[idx].mpInstMouseCollision, list.pInst);
+            list.pInst->setExecute(true);
+        } else {
+            list.pTime = list.pItemName = list.pNum = nullptr;
+        }
+    }
+    cGUIInstance* pInstScrollBar = getInstance(576, false);
+    cGUIObject* pObjWheelArea = getObjectFromId(519, 11);
+    mHistoryScrollbar.mpOwner = this;
+    mHistoryScrollbar.mpSetupFunc = static_cast<cScrollList::SetupFunc>(&uGUIGPShop::updateScrollHistoryListDisp);
+    mHistoryScrollbar.mpHideFunc = static_cast<cScrollList::HideFunc>(&uGUIGPShop::updateScrollHistoryListHide);
+    mHistoryScrollbar.cScrollCtrl::setup(this, pInstScrollBar, pnull, pObjWheelArea);
+    if (pInstScrollBar != nullptr) {
+        pInstScrollBar->setVisible(false);
+    }
+    for (s32 idx = 0; idx < HISTORY_LIST_MAX; idx++) {
+        mHistoryScrollbar.addItem(&mHistoryList[idx]);
+    }
+    mStatusControl.addControl(&mHistoryScrollbar, MGR_ID_HISTORY, CONTROL_CATEGORY_STATUS);
+    f32 ofsh = static_cast<f32>(getVariableInitParamU32FromId(10));
+    mHistoryOfsH = ofsh;
+    f32 curh = static_cast<f32>(getVariableInitParamS32FromId(10));
+    MtFloat2 size(450.0f, curh);
+    mHistoryScrollbar.setupCursor(getInstance(458, false), size, ofsh);
+    mHistoryScrollbar.setFocusCursor(false);
 }
 
 void uGUIGPShop::initCallBack() {
@@ -611,9 +1411,10 @@ __attribute__((weak)) void uGUIGPShop::lineupCallBack() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIGPShop::urlCallBack() {
-    DDON_STUB("uGUIGPShop::urlCallBack")
-    /* stub */
+void uGUIGPShop::urlCallBack() {
+    mBrowserPos = MtFloat2(1015.0f, 120.0f);
+    static_cast<sGUIExt*>(sGUI::getInstance())->startBrowser(nullptr, 1015.0f, 120.0f, 750.0f, 500.0f, false, true, 0);
+    setMyWindowStatusForBrowserExec(true);
 }
 
 void uGUIGPShop::chargeCallBack() {
@@ -762,7 +1563,6 @@ u32 uGUIGPShop::evCtrlShopMenuCancel(cControl::Message* pMsg) {
 }
 
 u32 uGUIGPShop::evCtrlShopMenuDecide(cControl::Message* pMsg) {
-    // Approximate from the ELF
     if (mpServerRequestFunc == static_cast<uGUIBase::ServerRequestFunc>(0)) {
         s32 t0 = mShopControl.getCurrentPos(0u);
         if (t0 != 2) {
@@ -796,7 +1596,6 @@ u32 uGUIGPShop::evCtrlShopMenuCursorUD(cControl::Message* pMsg) {
 }
 
 u32 uGUIGPShop::evCtrlShopMenuMouseClick(cControl::Message* pMsg) {
-    // Approximate from the ELF
     if (pMsg != nullptr) {
         if (pMsg->click_vol != 2) {
             if (pMsg->click_vol == 1) {
@@ -927,7 +1726,6 @@ u32 uGUIGPShop::evCtrlShopCancel(cControl::Message* pMsg) {
 }
 
 u32 uGUIGPShop::evCtrlShopDecide(cControl::Message* pMsg) {
-    // Approximate from the ELF
     u32 b2_3;
     if (mShopCursorX == 1) {
         setInputEvent(80u);
@@ -961,7 +1759,6 @@ u32 uGUIGPShop::evCtrlShopCursorUD(cControl::Message* pMsg) {
 }
 
 u32 uGUIGPShop::evCtrlShopCursorLR(cControl::Message* pMsg) {
-    // Approximate from the ELF
     if (pMsg != nullptr) {
         if (pMsg->reason == nGUIExt::TRG_RIGHT) {
             mShopCursorX = static_cast<s32>((mShopCursorX - (((mShopCursorX + (static_cast<unsigned int>(mShopCursorX + 3) >> 31)) + 3u) & 0xFFFFFFFEu)) + 3u);
@@ -1073,8 +1870,7 @@ u32 uGUIGPShop::evCtrlStatusMenuCancel(cControl::Message* pMsg) {
     return 1;
 }
 
-__attribute__((weak)) u32 uGUIGPShop::evCtrlStatusMenuDecide(cControl::Message* pMsg) {
-    // Approximate from the ELF
+u32 uGUIGPShop::evCtrlStatusMenuDecide(cControl::Message* pMsg) {
     if (mStatusControl.getCurrentPos(0u) == 1) {
         if (mIsGPDialogOpen) {
             setInputEvent(66u);
@@ -1169,7 +1965,6 @@ u32 uGUIGPShop::evCtrlNoUseDecide(cControl::Message* pMsg) {
 }
 
 u32 uGUIGPShop::evCtrlNoUseCursorLR(cControl::Message* pMsg) {
-    // Approximate from the ELF
     if (pMsg != nullptr) {
         if (pMsg->reason == nGUIExt::TRG_RIGHT) {
             mNoUseCursorX = static_cast<s32>((mNoUseCursorX - (((mNoUseCursorX + (static_cast<unsigned int>(mNoUseCursorX + 3) >> 31)) + 3u) & 0xFFFFFFFEu)) + 3u);
@@ -1210,8 +2005,7 @@ __attribute__((weak)) void uGUIGPShop::updateShopCursor(bool IsOperate) {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIGPShop::updateShopButton(bool IsOperate) {
-    // Approximate from the ELF
+void uGUIGPShop::updateShopButton(bool IsOperate) {
     s32 v0_0 = mShopControl.getCurrentPos(4u);
     int i0_1 = 0;
     for (s32* v0_2 = &mShopItem[0].mIndex; i0_1 <= 8; i0_1 = i0_1 + 1, v0_2 += 54) {
@@ -1340,7 +2134,7 @@ void uGUIGPShop::updateNoUseButton(bool IsOperate) {
     }
 }
 
-__attribute__((weak)) void uGUIGPShop::updateGP() {
+void uGUIGPShop::updateGP() {
     if (sItemManager::getInstance()->getGp() != mGPNum) {
         mGPNum = static_cast<u32>(sItemManager::getInstance()->getGp());
         if (mCharge.pMessage != nullptr) {
@@ -1351,7 +2145,7 @@ __attribute__((weak)) void uGUIGPShop::updateGP() {
     }
 }
 
-__attribute__((weak)) void uGUIGPShop::updateCAP() {
+void uGUIGPShop::updateCAP() {
     if (mpCapNum != nullptr) {
         MtString str;
         if (mIsGetCAPSuccess) {
@@ -1457,8 +2251,7 @@ void uGUIGPShop::updateScrollShopListHide(uGUIBase::cScrollListItemBase* pDispIt
     pdisp->mIndex = -1;
 }
 
-__attribute__((weak)) void uGUIGPShop::setType(u32 Type) {
-    // Approximate from the ELF
+void uGUIGPShop::setType(u32 Type) {
     mType = Type;
     switch (Type) {
         case 0:
@@ -1525,7 +2318,7 @@ __attribute__((weak)) void uGUIGPShop::startType() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIGPShop::setKeyStatus(u32 Mode) {
+void uGUIGPShop::setKeyStatus(u32 Mode) {
     mMode = Mode;
     switch (mType) {
         case 0:
@@ -1608,9 +2401,14 @@ __attribute__((weak)) void uGUIGPShop::setKeyStatus(u32 Mode) {
     }
 }
 
-__attribute__((weak)) void uGUIGPShop::setDetail(bool IsDisp) {
-    DDON_STUB("uGUIGPShop::setDetail")
-    /* stub */
+void uGUIGPShop::setDetail(bool IsDisp) {
+    if (!IsDisp || !isEnableDetailDisp()) {
+        setInstanceVisibleTree(mShopDetail.pNull, false);
+        return;
+    }
+    if (updateDetail()) {
+        setInstanceVisibleTree(mShopDetail.pNull, true);
+    }
 }
 
 __attribute__((weak)) bool uGUIGPShop::updateDetail() {
@@ -1618,7 +2416,7 @@ __attribute__((weak)) bool uGUIGPShop::updateDetail() {
     return {};
 }
 
-__attribute__((weak)) void uGUIGPShop::setButtonSequenceCore(cGUIInstAnimation* pButton, bool IsOperate, bool IsFocus, bool Enable) {
+void uGUIGPShop::setButtonSequenceCore(cGUIInstAnimation* pButton, bool IsOperate, bool IsFocus, bool Enable) {
     if (pButton == nullptr) {
         return;
     }
@@ -1665,13 +2463,59 @@ __attribute__((weak)) void uGUIGPShop::setButtonSequenceCore(cGUIInstAnimation* 
     }
 }
 
-__attribute__((weak)) void uGUIGPShop::setBuyItemDialog() {
-    DDON_STUB("uGUIGPShop::setBuyItemDialog")
-    /* stub */
+void uGUIGPShop::setBuyItemDialog() {
+    if (mpGPConfirm != nullptr) {
+        mpGPConfirm->exitGUI();
+    }
+    mpGPConfirm = nullptr;
+    static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(this);
+    const CDataGPShopDisplayLineup* pitem = getItemInfo();
+    if (pitem == nullptr) {
+        return;
+    }
+    switch (pitem->m_unCategory) {
+    case 1:
+    case 2:
+        checkBuyCallBack();
+        break;
+    case 8:
+    case 9:
+        checkBuyCallBack();
+        break;
+    case 3:
+        if (isRequestServerMove()) {
+            mpServerRequestFuncRsv = static_cast<ServerRequestFunc>(&uGUIGPShop::checkBuyPawnRequestServer);
+            mServerCommandStatusRsv = 232;
+            mpServerSuccessFuncRsv = static_cast<ServerSuccessCallBack>(&uGUIGPShop::checkBuyCallBackPawn);
+            mpServerFailedFuncRsv = nullptr;
+        } else {
+            mpServerRequestFunc = static_cast<ServerRequestFunc>(&uGUIGPShop::checkBuyPawnRequestServer);
+            mServerCommandStatus = 232;
+            mpServerSuccessFunc = static_cast<ServerSuccessCallBack>(&uGUIGPShop::checkBuyCallBackPawn);
+            mpServerFailedFunc = nullptr;
+            mServerRno = 0;
+            mServerResult = 0;
+        }
+        break;
+    case 7:
+        if (isRequestServerMove()) {
+            mpServerRequestFuncRsv = static_cast<ServerRequestFunc>(&uGUIGPShop::checkBuyVoiceRequestServer);
+            mServerCommandStatusRsv = 233;
+            mpServerSuccessFuncRsv = static_cast<ServerSuccessCallBack>(&uGUIGPShop::checkBuyCallBackPawnVoice);
+            mpServerFailedFuncRsv = nullptr;
+        } else {
+            mpServerRequestFunc = static_cast<ServerRequestFunc>(&uGUIGPShop::checkBuyVoiceRequestServer);
+            mServerCommandStatus = 233;
+            mpServerSuccessFunc = static_cast<ServerSuccessCallBack>(&uGUIGPShop::checkBuyCallBackPawnVoice);
+            mpServerFailedFunc = nullptr;
+            mServerRno = 0;
+            mServerResult = 0;
+        }
+        break;
+    }
 }
 
 void uGUIGPShop::setBuyGSDialog() {
-    // Approximate from the ELF
     if (mpGPConfirm != nullptr) {
         mpGPConfirm->mEndType = 0;
         mpGPConfirm->end();
@@ -1707,9 +2551,62 @@ void uGUIGPShop::setBuyGSDialog() {
     }
 }
 
-__attribute__((weak)) void uGUIGPShop::setUseItemDialog() {
-    DDON_STUB("uGUIGPShop::setUseItemDialog")
-    /* stub */
+void uGUIGPShop::setUseItemDialog() {
+    if (mpDialog != nullptr) {
+        mpDialog->mEndType = 0;
+        mpDialog->end();
+        mpDialog = nullptr;
+        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
+        nUserSession::CPacket_S2C_GP_COURSE_GET_AVAILABLE_LIST_RES* ppacket = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGPShopCourseAvailableListPacket();
+        if (ppacket != nullptr) {
+            uGUISystemMsg* t0 = new (16u) uGUISystemMsg(0u, 0u, false);
+            if ((mpDialog = t0) != nullptr) {
+                t0->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+                t0->mPointerPrioRange = 1;
+                s32 t1 = mStatusControl.getCurrentPos(4u);
+                t0->setMsgAnalyzeWorkText(0u, static_cast<CDataGPCourseAvailable*>(ppacket->m_Items.mpArray[static_cast<unsigned int>(t1)])->m_wstrName.ptr(), -1);
+                uGUISystemMsg* t2 = mpDialog;
+                t2->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 33u), -1);
+                mpDialog->setSE(nGUIExt::TRG_DECIDE, 182u, static_cast<rSoundRequest*>(nullptr));
+                mpDialog->setSE(nGUIExt::TRG_CANCEL, 5u, static_cast<rSoundRequest*>(nullptr));
+                uGUISystemMsg* t3 = mpDialog;
+                t3->mMode = 2;
+                t3->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 31u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                uGUISystemMsg* t4 = mpDialog;
+                t4->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 23u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                mpDialog->setDefaultChoicePos(1, -1);
+                mpDialog->setCancelChoicePos(1, -1);
+                sUnit* t5 = sUnit::getInstance();
+                t5->addBottom(static_cast<MOVE_LINE>(t5->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpDialog), getUnitGroup());
+            }
+        }
+    } else {
+        mpDialog = nullptr;
+        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
+        nUserSession::CPacket_S2C_GP_COURSE_GET_AVAILABLE_LIST_RES* ppacket = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGPShopCourseAvailableListPacket();
+        if (ppacket != nullptr) {
+            uGUISystemMsg* t0 = new (16u) uGUISystemMsg(0u, 0u, false);
+            if ((mpDialog = t0) != nullptr) {
+                t0->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+                t0->mPointerPrioRange = 1;
+                s32 t1 = mStatusControl.getCurrentPos(4u);
+                t0->setMsgAnalyzeWorkText(0u, static_cast<CDataGPCourseAvailable*>(ppacket->m_Items.mpArray[static_cast<unsigned int>(t1)])->m_wstrName.ptr(), -1);
+                uGUISystemMsg* t2 = mpDialog;
+                t2->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 33u), -1);
+                mpDialog->setSE(nGUIExt::TRG_DECIDE, 182u, static_cast<rSoundRequest*>(nullptr));
+                mpDialog->setSE(nGUIExt::TRG_CANCEL, 5u, static_cast<rSoundRequest*>(nullptr));
+                uGUISystemMsg* t3 = mpDialog;
+                t3->mMode = 2;
+                t3->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 31u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                uGUISystemMsg* t4 = mpDialog;
+                t4->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 23u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                mpDialog->setDefaultChoicePos(1, -1);
+                mpDialog->setCancelChoicePos(1, -1);
+                sUnit* t5 = sUnit::getInstance();
+                t5->addBottom(static_cast<MOVE_LINE>(t5->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpDialog), getUnitGroup());
+            }
+        }
+    }
 }
 
 __attribute__((weak)) bool uGUIGPShop::moveDialogShop() {
@@ -1717,9 +2614,21 @@ __attribute__((weak)) bool uGUIGPShop::moveDialogShop() {
     return {};
 }
 
-__attribute__((weak)) void uGUIGPShop::buyCallBack() {
-    DDON_STUB("uGUIGPShop::buyCallBack")
-    /* stub */
+void uGUIGPShop::buyCallBack() {
+    clearAllShopMenuRequest();
+    if (isRequestServerMove()) {
+        mpServerRequestFuncRsv = static_cast<ServerRequestFunc>(&uGUIGPShop::lineupRequestServer);
+        mServerCommandStatusRsv = 223;
+        mpServerSuccessFuncRsv = static_cast<ServerSuccessCallBack>(&uGUIGPShop::lineupCallBackForBuy);
+        mpServerFailedFuncRsv = static_cast<ServerFailedCallBack>(0);
+    } else {
+        mpServerRequestFunc = static_cast<ServerRequestFunc>(&uGUIGPShop::lineupRequestServer);
+        mServerCommandStatus = 223;
+        mpServerSuccessFunc = static_cast<ServerSuccessCallBack>(&uGUIGPShop::lineupCallBackForBuy);
+        mpServerFailedFunc = static_cast<ServerFailedCallBack>(0);
+        mServerRno = 0;
+        mServerResult = 0;
+    }
 }
 
 __attribute__((weak)) void uGUIGPShop::lineupCallBackForBuy() {
@@ -1761,9 +2670,21 @@ bool uGUIGPShop::moveDialogGS() {
     }
 }
 
-__attribute__((weak)) void uGUIGPShop::buyGSCallBack() {
-    DDON_STUB("uGUIGPShop::buyGSCallBack")
-    /* stub */
+void uGUIGPShop::buyGSCallBack() {
+    nUserSession::CPacket_S2C_CHANGE_CAP_TO_GP_RES* ppacket = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getChangeCAPToGPPacket();
+    if (ppacket != nullptr) {
+        mCAPNum = ppacket->CAP();
+        updateCAP();
+    }
+    mChargeScrollbar.setupAllItem();
+    nUserSession::CPacket_S2C_GET_CAP_TO_GP_CHANGE_LIST_RES* plist = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGetCAPToGPChangeListPacket();
+    if (plist != nullptr) {
+        MtString str;
+        str.format("%d", plist->m_List[mShopControl.getCurrentPos(7)]->m_unGP);
+        static_cast<sGUIExt*>(sGUI::getInstance())->requestAnnounce(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 416), 0, str, nullptr, 0, 0, true);
+        sChat::getInstance()->addMessage(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 416), 20, nullptr, true, str.ptr(), nullptr, 0, 0, 0, 0, nullptr, nullptr, nullptr, 0);
+        static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 240);
+    }
 }
 
 bool uGUIGPShop::moveDialogUse() {
@@ -1802,9 +2723,18 @@ bool uGUIGPShop::moveDialogUse() {
     }
 }
 
-__attribute__((weak)) void uGUIGPShop::useCallBack() {
-    DDON_STUB("uGUIGPShop::useCallBack")
-    /* stub */
+void uGUIGPShop::useCallBack() {
+    nUserSession::CPacket_S2C_GP_COURSE_GET_AVAILABLE_LIST_RES* ppacket = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGPShopCourseAvailableListPacket();
+    if (ppacket == nullptr) {
+        return;
+    }
+    sGUI* t0 = sGUI::getInstance();
+    MT_CTSTR t1 = static_cast<sGUIExt*>(t0)->getMsgFromIdxInfo(mpGMDRes, 41u);
+    s32 t2 = mStatusControl.getCurrentPos(4u);
+    static_cast<sGUIExt*>(t0)->requestAnnounce(t1, 0u, static_cast<CDataGPCourseAvailable*>(ppacket->m_Items.mpArray[static_cast<unsigned int>(t2)])->m_wstrName.ptr(), static_cast<MT_CTSTR>(nullptr), 0u, 0u, true);
+    mIsUsedRequest = false;
+    mIsNoUseRequest = false;
+    startType();
 }
 
 __attribute__((weak)) void uGUIGPShop::useCallBack2() {
@@ -1878,13 +2808,15 @@ bool uGUIGPShop::buyGoldStoneRequestServer() {
     }
 }
 
-__attribute__((weak)) bool uGUIGPShop::buyRequestServer() {
-    DDON_STUB("uGUIGPShop::buyRequestServer")
-    return {};
+bool uGUIGPShop::buyRequestServer() {
+    const CDataGPShopDisplayLineup* pitem = getItemInfo();
+    if (pitem == nullptr) {
+        return false;
+    }
+    return static_cast<sNetworkExt*>(sNetwork::getInstance())->mpGameServer->reqGPShopBuyItem(pitem->m_unID);
 }
 
 bool uGUIGPShop::useRequestServer() {
-    // Approximate from the ELF
     nUserSession::CPacket_S2C_GP_COURSE_GET_AVAILABLE_LIST_RES* ppacket = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGPShopCourseAvailableListPacket();
     if (ppacket != nullptr) {
         cNetGameServer* t0 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer();
@@ -1898,12 +2830,36 @@ bool uGUIGPShop::use2RequestServer() {
     return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGPUseAvailableItem(mBuyId);
 }
 
-__attribute__((weak)) bool uGUIGPShop::manageGPDialog() {
-    DDON_STUB("uGUIGPShop::manageGPDialog")
-    return {};
+bool uGUIGPShop::manageGPDialog() {
+    uGUIGPShopDialog* v0_1 = mpGPDialog;
+    if (v0_1 != nullptr) {
+        if (v0_1->mResult != RESULT_EXIT) {
+            return true;
+        } else {
+            uGUIGPShopDialog* v1_4;
+            if (!v0_1->isSelectedGSBuy()) {
+                v1_4 = v0_1;
+            } else {
+                setInputEvent(69u);
+                v1_4 = mpGPDialog;
+            }
+            if (v1_4 != nullptr) {
+                v1_4->mEndType = 0;
+                v1_4->end();
+            }
+            mpGPDialog = nullptr;
+            static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
+            if (mIsBrowserExec) {
+                static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+            }
+            mIsBrowserExec = false;
+            mGuide.setVisible(true);
+        }
+    }
+    return false;
 }
 
-__attribute__((weak)) void uGUIGPShop::updateShopMenuPointer() {
+void uGUIGPShop::updateShopMenuPointer() {
     if (mIsWindowActive) {
         cGUIInstAnimation* t0 = mShopMenuCursor.mpInstance;
         if (t0 == nullptr || (*reinterpret_cast<u32*>(reinterpret_cast<char*>(t0) + 0x58) & 1u) == 0u) {
@@ -1931,7 +2887,7 @@ __attribute__((weak)) void uGUIGPShop::updateShopMenuPointer() {
     }
 }
 
-__attribute__((weak)) void uGUIGPShop::updateStatusMenuPointer() {
+void uGUIGPShop::updateStatusMenuPointer() {
     if (mIsWindowActive) {
         cGUIInstAnimation* t0 = mStatusMenuCursor.mpInstance;
         if (t0 == nullptr || (*reinterpret_cast<u32*>(reinterpret_cast<char*>(t0) + 0x58) & 1u) == 0u) {
@@ -2029,7 +2985,6 @@ __attribute__((weak)) void uGUIGPShop::manageExecBrowser() {
 }
 
 void uGUIGPShop::changeShopMenu() {
-    // Approximate from the ELF
     s32 t0 = mShopControl.getCurrentPos(0u);
     if (t0 == 1) {
         mType = 0;
@@ -2062,7 +3017,6 @@ void uGUIGPShop::changeShopMenu() {
 }
 
 void uGUIGPShop::changeStatusList() {
-    // Approximate from the ELF
     if (mStatusControl.getCurrentPos(0u) == 0) {
         s32 t0 = mStatusControl.getCurrentPos(1u);
         if (t0 != 2) {
@@ -2121,7 +3075,6 @@ void uGUIGPShop::changeStatusList() {
 }
 
 void uGUIGPShop::shiftShopList() {
-    // Approximate from the ELF
     setKeyStatus(1u);
     updateShopCursor(true);
     updateShopButton(true);
@@ -2168,14 +3121,20 @@ __attribute__((weak)) void uGUIGPShop::setItemURL(MtString& Str) {
     /* stub */
 }
 
-__attribute__((weak)) bool uGUIGPShop::checkBuyPawnRequestServer() {
-    DDON_STUB("uGUIGPShop::checkBuyPawnRequestServer")
-    return {};
+bool uGUIGPShop::checkBuyPawnRequestServer() {
+    const CDataGPShopDisplayLineup* pitem = getItemInfo();
+    if (pitem == nullptr) {
+        return false;
+    }
+    return static_cast<sNetworkExt*>(sNetwork::getInstance())->mpGameServer->getGPShopCanBuyPawn(pitem->m_unLineupID);
 }
 
-__attribute__((weak)) bool uGUIGPShop::checkBuyVoiceRequestServer() {
-    DDON_STUB("uGUIGPShop::checkBuyVoiceRequestServer")
-    return {};
+bool uGUIGPShop::checkBuyVoiceRequestServer() {
+    const CDataGPShopDisplayLineup* pitem = getItemInfo();
+    if (pitem == nullptr) {
+        return false;
+    }
+    return static_cast<sNetworkExt*>(sNetwork::getInstance())->mpGameServer->getGPShopCanBuyPawnVoice(pitem->m_unLineupID);
 }
 
 __attribute__((weak)) void uGUIGPShop::checkBuyCallBack() {
@@ -2237,43 +3196,25 @@ const MtDTI& uGUIGPShop::cScrollShopDispList::getDTI() const {
     return uGUIGPShop::cScrollShopDispList::DTI;
 }
 
-inline uGUIGPShop::cScrollShopDispList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIGPShop::cScrollShopDispList::MyDTI uGUIGPShop::cScrollShopDispList::DTI("uGUIGPShop::cScrollShopDispList", &::uGUIBase::cScrollListItemBase::DTI, 216ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uGUIGPShop::cScrollShopDispList::MyDTI::newInstance() const {
-    DDON_STUB("uGUIGPShop::cScrollShopDispList::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIGPShop::cScrollShopDispList::MyDTI::newInstance() const {
+    return new (16u) cScrollShopDispList;
 }
 
 const MtDTI& uGUIGPShop::cScrollChargeDispList::getDTI() const {
     return uGUIGPShop::cScrollChargeDispList::DTI;
 }
 
-inline uGUIGPShop::cScrollChargeDispList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIGPShop::cScrollChargeDispList::MyDTI uGUIGPShop::cScrollChargeDispList::DTI("uGUIGPShop::cScrollChargeDispList", &::uGUIBase::cScrollListItemBase::DTI, 216ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uGUIGPShop::cScrollChargeDispList::MyDTI::newInstance() const {
-    DDON_STUB("uGUIGPShop::cScrollChargeDispList::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIGPShop::cScrollChargeDispList::MyDTI::newInstance() const {
+    return new (16u) cScrollChargeDispList;
 }
 
 const MtDTI& uGUIGPShop::cScrollTicketDispList::getDTI() const {
     return uGUIGPShop::cScrollTicketDispList::DTI;
 }
 
-inline uGUIGPShop::cScrollTicketDispList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIGPShop::cScrollTicketDispList::MyDTI uGUIGPShop::cScrollTicketDispList::DTI("uGUIGPShop::cScrollTicketDispList", &::uGUIGPShop::cScrollStatusDispBase::DTI, 120ul, 0u, 0u);
-
 MtObject* uGUIGPShop::cScrollTicketDispList::MyDTI::newInstance() const {
     return new (16u) uGUIGPShop::cScrollTicketDispList;
 }
-
-inline uGUIGPShop::cScrollStatusDispBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIGPShop::cScrollStatusDispBase::MyDTI uGUIGPShop::cScrollStatusDispBase::DTI("uGUIGPShop::cScrollStatusDispBase", &::uGUIBase::cScrollListItemBase::DTI, 96ul, 0u, 1u);
 
 MtObject* uGUIGPShop::cScrollStatusDispBase::MyDTI::newInstance() const {
     return nullptr;
@@ -2283,35 +3224,21 @@ const MtDTI& uGUIGPShop::cScrollStatusDispList::getDTI() const {
     return uGUIGPShop::cScrollStatusDispList::DTI;
 }
 
-inline uGUIGPShop::cScrollStatusDispList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIGPShop::cScrollStatusDispList::MyDTI uGUIGPShop::cScrollStatusDispList::DTI("uGUIGPShop::cScrollStatusDispList", &::uGUIGPShop::cScrollStatusDispBase::DTI, 232ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uGUIGPShop::cScrollStatusDispList::MyDTI::newInstance() const {
-    DDON_STUB("uGUIGPShop::cScrollStatusDispList::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIGPShop::cScrollStatusDispList::MyDTI::newInstance() const {
+    return new (16u) cScrollStatusDispList;
 }
 
 const MtDTI& uGUIGPShop::cScrollHistoryDispList::getDTI() const {
     return uGUIGPShop::cScrollHistoryDispList::DTI;
 }
 
-inline uGUIGPShop::cScrollHistoryDispList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIGPShop::cScrollHistoryDispList::MyDTI uGUIGPShop::cScrollHistoryDispList::DTI("uGUIGPShop::cScrollHistoryDispList", &::uGUIBase::cScrollListItemBase::DTI, 128ul, 0u, 0u);
-
 MtObject* uGUIGPShop::cScrollHistoryDispList::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) uGUIGPShop::cScrollHistoryDispList;
 }
 
 const MtDTI& uGUIGPShop::cScrollCOGDispList::getDTI() const {
     return uGUIGPShop::cScrollCOGDispList::DTI;
 }
-
-inline uGUIGPShop::cScrollCOGDispList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIGPShop::cScrollCOGDispList::MyDTI uGUIGPShop::cScrollCOGDispList::DTI("uGUIGPShop::cScrollCOGDispList", &::uGUIBase::cScrollListItemBase::DTI, 520ul, 0u, 0u);
 
 MtObject* uGUIGPShop::cScrollCOGDispList::MyDTI::newInstance() const {
     return new (16u) uGUIGPShop::cScrollCOGDispList;
@@ -2321,10 +3248,6 @@ const MtDTI& uGUIGPShop::cScrollShopItemList::getDTI() const {
     return uGUIGPShop::cScrollShopItemList::DTI;
 }
 
-inline uGUIGPShop::cScrollShopItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIGPShop::cScrollShopItemList::MyDTI uGUIGPShop::cScrollShopItemList::DTI("uGUIGPShop::cScrollShopItemList", &::uGUIBase::cScrollListInfoBase::DTI, 40ul, 0u, 0u);
-
 MtObject* uGUIGPShop::cScrollShopItemList::MyDTI::newInstance() const {
     return new (16u) uGUIGPShop::cScrollShopItemList;
 }
@@ -2333,10 +3256,6 @@ const MtDTI& uGUIGPShop::cScrollChargeItemList::getDTI() const {
     return uGUIGPShop::cScrollChargeItemList::DTI;
 }
 
-inline uGUIGPShop::cScrollChargeItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIGPShop::cScrollChargeItemList::MyDTI uGUIGPShop::cScrollChargeItemList::DTI("uGUIGPShop::cScrollChargeItemList", &::uGUIBase::cScrollListInfoBase::DTI, 40ul, 0u, 0u);
-
 MtObject* uGUIGPShop::cScrollChargeItemList::MyDTI::newInstance() const {
     return new (16u) uGUIGPShop::cScrollChargeItemList;
 }
@@ -2344,10 +3263,6 @@ MtObject* uGUIGPShop::cScrollChargeItemList::MyDTI::newInstance() const {
 const MtDTI& uGUIGPShop::cScrollTicketItemList::getDTI() const {
     return uGUIGPShop::cScrollTicketItemList::DTI;
 }
-
-inline uGUIGPShop::cScrollTicketItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIGPShop::cScrollTicketItemList::MyDTI uGUIGPShop::cScrollTicketItemList::DTI("uGUIGPShop::cScrollTicketItemList", &::uGUIBase::cScrollListInfoBase::DTI, 40ul, 0u, 0u);
 
 MtObject* uGUIGPShop::cScrollTicketItemList::MyDTI::newInstance() const {
     return new (16u) uGUIGPShop::cScrollTicketItemList;
@@ -2358,7 +3273,6 @@ const MtDTI& uGUIGPShop::cScrollStatusItemList::getDTI() const {
 }
 
 void uGUIGPShop::cScrollStatusItemList::addMouseTouchList(cControl* pCtrl, s32 Pos) {
-    // Approximate from the ELF
     if (pCtrl == nullptr) {
         return;
     }
@@ -2369,10 +3283,6 @@ void uGUIGPShop::cScrollStatusItemList::addMouseTouchList(cControl* pCtrl, s32 P
     pCtrl->addMouseTouchListLight(reinterpret_cast<cGUIInstance*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpItem) + 216)), reinterpret_cast<cGUIObject*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpItem) + 224)), Pos, 1);
 }
 
-inline uGUIGPShop::cScrollStatusItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIGPShop::cScrollStatusItemList::MyDTI uGUIGPShop::cScrollStatusItemList::DTI("uGUIGPShop::cScrollStatusItemList", &::uGUIBase::cScrollListInfoBase::DTI, 48ul, 0u, 0u);
-
 MtObject* uGUIGPShop::cScrollStatusItemList::MyDTI::newInstance() const {
     return new (16u) uGUIGPShop::cScrollStatusItemList;
 }
@@ -2380,10 +3290,6 @@ MtObject* uGUIGPShop::cScrollStatusItemList::MyDTI::newInstance() const {
 const MtDTI& uGUIGPShop::cScrollHistoryItemList::getDTI() const {
     return uGUIGPShop::cScrollHistoryItemList::DTI;
 }
-
-inline uGUIGPShop::cScrollHistoryItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIGPShop::cScrollHistoryItemList::MyDTI uGUIGPShop::cScrollHistoryItemList::DTI("uGUIGPShop::cScrollHistoryItemList", &::uGUIBase::cScrollListInfoBase::DTI, 40ul, 0u, 0u);
 
 MtObject* uGUIGPShop::cScrollHistoryItemList::MyDTI::newInstance() const {
     return new (16u) uGUIGPShop::cScrollHistoryItemList;
@@ -2393,11 +3299,63 @@ const MtDTI& uGUIGPShop::cScrollCOGItemList::getDTI() const {
     return uGUIGPShop::cScrollCOGItemList::DTI;
 }
 
+MtObject* uGUIGPShop::cScrollCOGItemList::MyDTI::newInstance() const {
+    return new (16u) uGUIGPShop::cScrollCOGItemList;
+}
+
+inline uGUIGPShop::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIGPShop::MyDTI uGUIGPShop::DTI("uGUIGPShop", &::uGUIBase::DTI, 26368ul, 0u, 0u);
+
+inline uGUIGPShop::cScrollShopItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIGPShop::cScrollShopItemList::MyDTI uGUIGPShop::cScrollShopItemList::DTI("uGUIGPShop::cScrollShopItemList", &::uGUIBase::cScrollListInfoBase::DTI, 40ul, 0u, 0u);
+
+inline uGUIGPShop::cScrollShopDispList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIGPShop::cScrollShopDispList::MyDTI uGUIGPShop::cScrollShopDispList::DTI("uGUIGPShop::cScrollShopDispList", &::uGUIBase::cScrollListItemBase::DTI, 216ul, 0u, 0u);
+
+inline uGUIGPShop::cScrollChargeItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIGPShop::cScrollChargeItemList::MyDTI uGUIGPShop::cScrollChargeItemList::DTI("uGUIGPShop::cScrollChargeItemList", &::uGUIBase::cScrollListInfoBase::DTI, 40ul, 0u, 0u);
+
+inline uGUIGPShop::cScrollChargeDispList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIGPShop::cScrollChargeDispList::MyDTI uGUIGPShop::cScrollChargeDispList::DTI("uGUIGPShop::cScrollChargeDispList", &::uGUIBase::cScrollListItemBase::DTI, 216ul, 0u, 0u);
+
+inline uGUIGPShop::cScrollStatusDispBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIGPShop::cScrollStatusDispBase::MyDTI uGUIGPShop::cScrollStatusDispBase::DTI("uGUIGPShop::cScrollStatusDispBase", &::uGUIBase::cScrollListItemBase::DTI, 96ul, 0u, 1u);
+
+inline uGUIGPShop::cScrollTicketItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIGPShop::cScrollTicketItemList::MyDTI uGUIGPShop::cScrollTicketItemList::DTI("uGUIGPShop::cScrollTicketItemList", &::uGUIBase::cScrollListInfoBase::DTI, 40ul, 0u, 0u);
+
+inline uGUIGPShop::cScrollTicketDispList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIGPShop::cScrollTicketDispList::MyDTI uGUIGPShop::cScrollTicketDispList::DTI("uGUIGPShop::cScrollTicketDispList", &::uGUIGPShop::cScrollStatusDispBase::DTI, 120ul, 0u, 0u);
+
+inline uGUIGPShop::cScrollStatusItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIGPShop::cScrollStatusItemList::MyDTI uGUIGPShop::cScrollStatusItemList::DTI("uGUIGPShop::cScrollStatusItemList", &::uGUIBase::cScrollListInfoBase::DTI, 48ul, 0u, 0u);
+
+inline uGUIGPShop::cScrollStatusDispList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIGPShop::cScrollStatusDispList::MyDTI uGUIGPShop::cScrollStatusDispList::DTI("uGUIGPShop::cScrollStatusDispList", &::uGUIGPShop::cScrollStatusDispBase::DTI, 232ul, 0u, 0u);
+
+inline uGUIGPShop::cScrollHistoryItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIGPShop::cScrollHistoryItemList::MyDTI uGUIGPShop::cScrollHistoryItemList::DTI("uGUIGPShop::cScrollHistoryItemList", &::uGUIBase::cScrollListInfoBase::DTI, 40ul, 0u, 0u);
+
+inline uGUIGPShop::cScrollHistoryDispList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIGPShop::cScrollHistoryDispList::MyDTI uGUIGPShop::cScrollHistoryDispList::DTI("uGUIGPShop::cScrollHistoryDispList", &::uGUIBase::cScrollListItemBase::DTI, 128ul, 0u, 0u);
+
 inline uGUIGPShop::cScrollCOGItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uGUIGPShop::cScrollCOGItemList::MyDTI uGUIGPShop::cScrollCOGItemList::DTI("uGUIGPShop::cScrollCOGItemList", &::uGUIBase::cScrollListInfoBase::DTI, 40ul, 0u, 0u);
 
-MtObject* uGUIGPShop::cScrollCOGItemList::MyDTI::newInstance() const {
-    return new (16u) uGUIGPShop::cScrollCOGItemList;
-}
+inline uGUIGPShop::cScrollCOGDispList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIGPShop::cScrollCOGDispList::MyDTI uGUIGPShop::cScrollCOGDispList::DTI("uGUIGPShop::cScrollCOGDispList", &::uGUIBase::cScrollListItemBase::DTI, 520ul, 0u, 0u);
 

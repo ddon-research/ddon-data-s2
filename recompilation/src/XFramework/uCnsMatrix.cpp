@@ -10,13 +10,14 @@
 #include "cDraw.h"
 #include "cResource.h"
 #include "cUnit.h"
+#include "rCnsMatrix.h"
 #include "uConstraint.h"
 #include "uModel.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) void uCnsMatrix::usage() {
+void uCnsMatrix::usage() {
 }
 
 const MtDTI& uCnsMatrix::getDTI() const {
@@ -24,13 +25,19 @@ const MtDTI& uCnsMatrix::getDTI() const {
 }
 
 uCnsMatrix::uCnsMatrix() {
-    DDON_STUB("uCnsMatrix::uCnsMatrix")
-    /* stub */
+    mpCnsMatrixRes = nullptr;
+    mMat = MtMatrix::Identity;
+    mJoint = 0;
+    mPos = true;
+    mRot = true;
 }
 
 uCnsMatrix::~uCnsMatrix() {
-    DDON_STUB("uCnsMatrix::~uCnsMatrix")
-    /* stub */
+    if (mpCnsMatrixRes == nullptr) {
+        return;
+    }
+    mpCnsMatrixRes->release();
+    mpCnsMatrixRes = nullptr;
 }
 
 void uCnsMatrix::createProperty(MtPropertyList& s) {
@@ -44,22 +51,55 @@ MtUI* uCnsMatrix::createUI(MtProperty& prop) {
     return this->uConstraint::createUI(prop);
 }
 
-__attribute__((weak)) void uCnsMatrix::draw(cDraw* pDraw) {
+void uCnsMatrix::draw(cDraw* pDraw) {
 }
 
-__attribute__((weak)) void uCnsMatrix::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    DDON_STUB("uCnsMatrix::applyWorldOffset")
-    /* stub */
+void uCnsMatrix::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    mMat.m[3] += MtVector4(offset, 0.0f);
 }
 
-__attribute__((weak)) void uCnsMatrix::setResource(cResource* pRes) {
-    DDON_STUB("uCnsMatrix::setResource")
-    /* stub */
+void uCnsMatrix::setResource(cResource* pRes) {
+    if (pRes != nullptr) {
+        const MtDTI& t0 = pRes->getDTI();
+        MT_CTSTR v0_1 = rCnsMatrix::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 != v0_0->mName) {
+                if (v0_0->mpParent == nullptr) {
+                    return;
+                } else {
+                    v0_0 = v0_0->mpParent;
+                }
+            } else {
+                break;
+            }
+        }
+    }
+    if (pRes != mpCnsMatrixRes) {
+        if (mpCnsMatrixRes != nullptr) {
+            mpCnsMatrixRes->release();
+            mpCnsMatrixRes = nullptr;
+        }
+        if (pRes != nullptr) {
+            pRes->addRef();
+            mpCnsMatrixRes = static_cast<rCnsMatrix*>(pRes);
+            this->uConstraint::setResource(pRes);
+            mMat.m[0].x = mpCnsMatrixRes->mMat.m[0].x;
+            mMat.m[0].y = mpCnsMatrixRes->mMat.m[0].y;
+            mMat.m[0].z = mpCnsMatrixRes->mMat.m[0].z;
+            mMat.m[0].w = mpCnsMatrixRes->mMat.m[0].w;
+            mMat.m[1] = mpCnsMatrixRes->mMat.m[1];
+            mMat.m[2] = mpCnsMatrixRes->mMat.m[2];
+            mMat.m[3] = mpCnsMatrixRes->mMat.m[3];
+            mJoint = static_cast<s32>(mpCnsMatrixRes->mJoint);
+            if (getModel() != nullptr) {
+                setConstraint(getModel(), mJoint);
+            }
+        }
+    }
 }
 
-__attribute__((weak)) cResource* uCnsMatrix::getResource() {
-    DDON_STUB("uCnsMatrix::getResource")
-    return nullptr;
+cResource* uCnsMatrix::getResource() {
+    return mpCnsMatrixRes;
 }
 
 __attribute__((weak)) void uCnsMatrix::adjust(uModel::Joint* pJnt, uModel* pModel) {
@@ -110,14 +150,8 @@ inline uCnsMatrix::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32
 
 uCnsMatrix::MyDTI uCnsMatrix::DTI("uCnsMatrix", &::uConstraint::DTI, 240ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uCnsMatrix::MyDTI::newInstance() const {
-    uCnsMatrix* t1 = new (MtMemoryAllocator::getAllocator(uCnsMatrix::DTI)->memAlloc(
-        sizeof(uCnsMatrix), alignof(uCnsMatrix), uCnsMatrix::DTI.getID())) uCnsMatrix;
-    t1->mpCnsMatrixRes = nullptr;
-    t1->mMat = MtMatrix::Identity;
-    t1->mJoint = 0;
-    t1->mPos = true;
-    t1->mRot = true;
-    return t1;
+MtObject* uCnsMatrix::MyDTI::newInstance() const {
+    // workaround
+    return new (MtMemoryAllocator::getAllocator(uCnsMatrix::DTI)->memAlloc(sizeof(uCnsMatrix), 16u, uCnsMatrix::DTI.getID())) uCnsMatrix;
 }
 

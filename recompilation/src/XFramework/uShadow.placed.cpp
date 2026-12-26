@@ -2,6 +2,7 @@
 #include <new>
 #include "uShadow.h"
 #include "../MT/MtDTI.h"
+#include "../MT/MtEaseCurve.h"
 #include "../MT/MtMath.h"
 #include "../MT/MtPrimitive2D.h"
 #include "../MT/MtPrimitive3D.h"

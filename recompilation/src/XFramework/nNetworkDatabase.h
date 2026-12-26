@@ -23,11 +23,13 @@ class MtUI;
 namespace nNetwork { class Connect; }
 namespace nNetwork { class Match; }
 namespace nNetwork { class Member; }
+namespace nNetwork { class Protocol; }
 namespace nNetwork { class Route; }
 namespace nNetwork { class SearchResultListPtr; }
 namespace nNetwork { class Session; }
 namespace nNetwork { class SessionDriver; }
 namespace nNetwork { class SessionInfoPtr; }
+namespace nNetwork { class Transport; }
 namespace nNetwork { class VoiceChat; }
 
 // Declarations
@@ -48,8 +50,10 @@ namespace nNetwork {
     {
         friend class nNetwork::Connect;
         friend class nNetwork::Match;
+        friend class nNetwork::Protocol;
         friend class nNetwork::Session;
         friend class nNetwork::SessionDriver;
+        friend class nNetwork::Transport;
         friend class nNetwork::VoiceChat;
     public:
         enum
@@ -211,6 +215,128 @@ inline void* nNetwork::SessionDatabase::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline void nNetwork::SessionDatabase::addKeyHistory(u32 key) {
+    mKeyHistory.add(key);
+}
+
+inline u32 nNetwork::SessionDatabase::getGroup(s32 member_index) const {
+    return mMemberList[member_index].mGroup;
+}
+
+inline u32 nNetwork::SessionDatabase::getId(s32 member_index) const {
+    return mMemberList[member_index].mId;
+}
+
+inline s32 nNetwork::SessionDatabase::getMemberIndex(s32 route_index) const {
+    return mRouteList[route_index].mMemberIndex;
+}
+
+inline const nNetwork::Route& nNetwork::SessionDatabase::getRoute(s32 route_index) const {
+    return mRouteList[route_index];
+}
+
+inline s32 nNetwork::SessionDatabase::getRouteIndex(s32 member_index) const {
+    return mMemberList[member_index].getRouteIndex();
+}
+
+inline s32 nNetwork::SessionDatabase::getSelfIndex() const {
+    return mSelfIndex;
+}
+
+inline u32 nNetwork::SessionDatabase::getSelfKey() const {
+    return mSelfKey;
+}
+
+inline bool nNetwork::SessionDatabase::isEntry(s32 member_index) const {
+    return (mMemberList[member_index].mAttribute & Member::ATTR_ENTRY) != 0;
+}
+
+inline bool nNetwork::SessionDatabase::isLock() const {
+    return (mAttribute & SESSION_LOCK) != 0;
+}
+
+inline bool nNetwork::SessionDatabase::isMatch(s32 member_index) const {
+    return (mMemberList[member_index].mAttribute & Member::ATTR_MATCH) != 0;
+}
+
+inline bool nNetwork::SessionDatabase::isMute(s32 member_index) const {
+    return (mMemberList[member_index].mAttribute & Member::ATTR_MUTE) != 0;
+}
+
+inline bool nNetwork::SessionDatabase::isMySelf(s32 member_index) const {
+    return mSelfIndex == member_index;
+}
+
+inline bool nNetwork::SessionDatabase::isOnline() const {
+    return (mAttribute & SESSION_ONLINE) != 0;
+}
+
+inline bool nNetwork::SessionDatabase::isRestrict(s32 member_index) const {
+    return (mMemberList[member_index].mAttribute & Member::ATTR_RESTRICT) != 0;
+}
+
+inline bool nNetwork::SessionDatabase::isSessionMatch() const {
+    return (mAttribute & SESSION_MATCH) != 0;
+}
+
+inline bool nNetwork::SessionDatabase::isSessionTerminate() const {
+    return (mAttribute & SESSION_TERMINATE) != 0;
+}
+
+inline bool nNetwork::SessionDatabase::isTerminate(s32 member_index) const {
+    return (mMemberList[member_index].mAttribute & Member::ATTR_TERMINATE) != 0;
+}
+
+inline void nNetwork::SessionDatabase::recSendBroadcast(u32 length) {
+    mSendBroadcast.record(length);
+}
+
+inline void nNetwork::SessionDatabase::setEntry(s32 member_index, bool f) {
+    // unproven
+    if (f) {
+        mMemberList[member_index].mAttribute |= Member::ATTR_ENTRY;
+    } else {
+        mMemberList[member_index].mAttribute &= ~Member::ATTR_ENTRY;
+    }
+}
+
+inline void nNetwork::SessionDatabase::setTag(s32 member_index, u32 tag) {
+    // unproven
+    if (member_index >= 0 && member_index < 16) {
+        mMemberList[member_index].setTag(tag);
+    }
+}
+
+inline void nNetwork::SessionDatabase::setTalking(s32 member_index, bool f) {
+    // unproven
+    if (f) {
+        mMemberList[member_index].mAttribute |= Member::ATTR_TALKING;
+        mMemberList[member_index].mTalkTime = MtNetTime::getInstance()->getTotalTime() + 250;
+    } else {
+        mMemberList[member_index].mAttribute &= ~Member::ATTR_TALKING;
+    }
+}
+
+inline bool nNetwork::SessionDatabase::testKeyHistory(u32 key) const {
+    return mKeyHistory.test(key);
+}
+
+inline void nNetwork::SessionDatabase::KeyHistory::add(u32 key) {
+    // unproven
+    mKey[mHead++] = key;
+    mHead &= 127;
+}
+
+inline bool nNetwork::SessionDatabase::KeyHistory::test(u32 key) const {
+    // unproven
+    for (u32 i = 0; i < 128; i++) {
+        if (mKey[i] == key) {
+            return true;
+        }
+    }
+    return false;
+}
 
 inline void nNetwork::SessionDatabase::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nNetwork::SessionDatabase::DTI)->memFree(p_addr);

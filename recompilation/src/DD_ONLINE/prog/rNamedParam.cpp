@@ -4,7 +4,6 @@
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtDataReader.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
@@ -175,9 +174,8 @@ inline cNamedParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u3
 
 cNamedParam::MyDTI cNamedParam::DTI("cNamedParam", &::MtObject::DTI, 64ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cNamedParam::MyDTI::newInstance() const {
-    DDON_STUB("cNamedParam::MyDTI::newInstance")
-    return nullptr;
+MtObject* cNamedParam::MyDTI::newInstance() const {
+    return new (16u) cNamedParam;
 }
 
 const MtDTI& rNamedParam::getDTI() const {
@@ -239,13 +237,11 @@ template cNamedParam* rTbl2<cNamedParam>::getData(unsigned int);
 
 template bool rTbl2<cNamedParam>::load(MtStream&);
 
-// Approximate from the ELF
 template bool rTbl2<cNamedParam>::loadCore(MtDataReader&);
 
 template const cNamedParam* rTbl2<cNamedParam>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cNamedParam>::getDataNum() const;
 
-// Approximate from the ELF
 template rTbl2<cNamedParam>::~rTbl2();
 

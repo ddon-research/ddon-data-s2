@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <math.h>
+#include <new>
 #include <ymath.h>
 #include "sSyncPoint.h"
 #include "../MT/MtAllocator.h"
@@ -24,13 +25,12 @@ void* sSyncPoint::operator new(size_t sz, u32 align) {
 }
 
 sSyncPoint::sSyncPoint() {
-    DDON_STUB("sSyncPoint::sSyncPoint")
-    /* stub */
+    mThreadSafe = true;
 }
 
 sSyncPoint::~sSyncPoint() {
-    DDON_STUB("sSyncPoint::~sSyncPoint")
-    /* stub */
+    callbackInfo* t1 = mCallbackInfo[0].mpCallbackPool;
+    MtMemoryAllocator::getAllocator(sSyncPoint::DTI)->memFree(t1);
 }
 
 MtUI* sSyncPoint::createUI(MtProperty& prop) {
@@ -43,14 +43,37 @@ void sSyncPoint::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mCallbackInfo", static_cast<MtObject*>(&mCallbackInfo[0]), 35u, 6u);
 }
 
-__attribute__((weak)) bool sSyncPoint::init(u32 sizeBuffer) {
-    DDON_STUB("sSyncPoint::init")
-    return {};
+bool sSyncPoint::init(u32 sizeBuffer) {
+    if (sizeBuffer == 0) {
+        return false;
+    }
+    void* pBuffer = MtMemoryAllocator::getAllocator(sSyncPoint::DTI)->memAlloc(sizeBuffer, 16);
+    if (pBuffer == nullptr) {
+        return false;
+    }
+    MAX_CALLBACK_POOL = calcLowerPOT(sizeBuffer / sizeof(callbackInfo));
+    const u32 numSyncPoint = 6;
+    const u32 perSyncPoint = MAX_CALLBACK_POOL / numSyncPoint;
+    u32 i = 0;
+    void* pBufferCursor = pBuffer;
+    for (; i < numSyncPoint; i++) {
+        mCallbackInfo[i].mpCallbackPool = static_cast<callbackInfo*>(pBufferCursor);
+        for (u32 e = 0; e < perSyncPoint; e++) {
+            new (pBufferCursor) callbackInfo();
+            pBufferCursor = static_cast<callbackInfo*>(pBufferCursor) + 1;
+        }
+    }
+    mStatus = static_cast<nSyncPoint::eSyncPoint>(-1);
+    for (u32 i = 0; i < numSyncPoint; i++) {
+        mCallbackInfo[i].mCallbackWPtr = perSyncPoint - 1;
+        mCallbackInfo[i].mCallbackRPtr = 0;
+    }
+    return true;
 }
 
-__attribute__((weak)) void sSyncPoint::updateStatus(nSyncPoint::eSyncPoint sp) {
-    DDON_STUB("sSyncPoint::updateStatus")
-    /* stub */
+void sSyncPoint::updateStatus(nSyncPoint::eSyncPoint sp) {
+    mStatus = sp;
+    flushBuffer(sp);
 }
 
 inline sSyncPoint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -61,9 +84,8 @@ u32 sSyncPoint::MAX_CALLBACK_POOL;
 
 sSyncPoint* sSyncPoint::mpInstance;
 
-__attribute__((weak)) MtObject* sSyncPoint::MyDTI::newInstance() const {
-    DDON_STUB("sSyncPoint::MyDTI::newInstance")
-    return nullptr;
+MtObject* sSyncPoint::MyDTI::newInstance() const {
+    return new (16u) sSyncPoint;
 }
 
 const MtDTI& sSyncPoint::syncPointElement::getDTI() const {
@@ -84,5 +106,19 @@ sSyncPoint::syncPointElement::MyDTI sSyncPoint::syncPointElement::DTI("sSyncPoin
 
 MtObject* sSyncPoint::syncPointElement::MyDTI::newInstance() const {
     return new (16u) sSyncPoint::syncPointElement;
+}
+
+inline void sSyncPoint::flushBuffer(nSyncPoint::eSyncPoint sp) {
+    u32 poolNum = MAX_CALLBACK_POOL / 6;
+    syncPointElement& element = mCallbackInfo[sp];
+    u32 ptr = element.mCallbackRPtr;
+    callbackInfo* pInfo = &element.mpCallbackPool[ptr];
+    while (!pInfo->isNaked()) {
+        pInfo->callFunction();
+        pInfo->clear();
+        ptr = (ptr + 1) % poolNum;
+        pInfo = &element.mpCallbackPool[ptr];
+    }
+    element.mCallbackRPtr = ptr;
 }
 

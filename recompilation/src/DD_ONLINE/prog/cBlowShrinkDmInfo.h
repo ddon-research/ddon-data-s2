@@ -18,6 +18,7 @@ class cDmLvPawnAdjParam;
 class cpHpDamageCtrl;
 class cpJob07;
 class uDDOModel;
+class uEm015010;
 class uEnemy;
 
 // Declarations
@@ -35,6 +36,7 @@ class cBlowShrinkDmInfo : public MtObject
 {
     friend class cpHpDamageCtrl;
     friend class cpJob07;
+    friend class uEm015010;
     friend class uEnemy;
 public:
     class MyDTI;
@@ -142,6 +144,10 @@ inline cBlowShrinkDmInfo::cBlowShrinkDmInfo() {
     this->::cBlowShrinkDmInfo::clear();
 }
 
+inline nObjCollision::FORCE_REACTION_TYPE cBlowShrinkDmInfo::getForceShakeType() const {
+    return this->mForceShakeType;
+}
+
 inline nObjCollision::FORCE_REACTION_TYPE cBlowShrinkDmInfo::getForceDownType() const {
     return this->mForceDownType;
 }
@@ -149,6 +155,59 @@ inline nObjCollision::FORCE_REACTION_TYPE cBlowShrinkDmInfo::getForceDownType() 
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline void cBlowShrinkDmInfo::addBlowDefenceAdj(nObjCollision::BLOW_DEFENCE_ADJ_TYPE type, f32 Adj) {
+    mBlowDefenceAdj[type] += Adj;
+}
+
+inline void cBlowShrinkDmInfo::addShrinkDefenceAdj(nObjCollision::SHRINK_DEFENCE_ADJ_TYPE type, f32 Adj) {
+    mShrinkDefenceAdj[type] += Adj;
+}
+
+inline f32 cBlowShrinkDmInfo::getBlowAttackAdj(nObjCollision::BLOW_ATTACK_ADJ_TYPE type) const {
+    return mBlowAttackAdj[type];
+}
+
+inline f32 cBlowShrinkDmInfo::getBlowDefenceAdj(nObjCollision::BLOW_DEFENCE_ADJ_TYPE type) const {
+    return mBlowDefenceAdj[type];
+}
+
+inline nObjCollision::BLOW_REASON cBlowShrinkDmInfo::getBlowReason(nObjCollision::REACTION_TYPE type) const {
+    // unproven
+    return mBlowReason[type];
+}
+
+inline f32 cBlowShrinkDmInfo::getDownAttackAdj(nObjCollision::DOWN_ATTACK_ADJ_TYPE type) const {
+    return mDownAttackAdj[type];
+}
+
+inline f32 cBlowShrinkDmInfo::getDownDefenceAdj(nObjCollision::DOWN_DEFENCE_ADJ_TYPE type) const {
+    return mDownDefenceAdj[type];
+}
+
+inline f32 cBlowShrinkDmInfo::getShakeAttackAdj(nObjCollision::SHAKE_ATTACK_ADJ_TYPE type) const {
+    return mShakeAttackAdj[type];
+}
+
+inline f32 cBlowShrinkDmInfo::getShakeDefenceAdj(nObjCollision::SHAKE_DEFENCE_ADJ_TYPE type) const {
+    return mShakeDefenceAdj[type];
+}
+
+inline f32 cBlowShrinkDmInfo::getShrinkAttackAdj(nObjCollision::SHRINK_ATTACK_ADJ_TYPE type) const {
+    return mShrinkAttackAdj[type];
+}
+
+inline f32 cBlowShrinkDmInfo::getShrinkDefenceAdj(nObjCollision::SHRINK_DEFENCE_ADJ_TYPE type) const {
+    return mShrinkDefenceAdj[type];
+}
+
+inline void cBlowShrinkDmInfo::setBlowReason(nObjCollision::BLOW_REASON reason, nObjCollision::REACTION_TYPE type) {
+    mBlowReason[type] = reason;
+}
+
+inline void cBlowShrinkDmInfo::setForceDownType(nObjCollision::FORCE_REACTION_TYPE type) {
+    mForceDownType = type;
+}
 
 inline MtAllocator* cBlowShrinkDmInfo::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cBlowShrinkDmInfo::DTI);

@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIServerUITimeEvent.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -17,6 +18,9 @@
 #include "cGUIUtility.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -149,9 +153,47 @@ void uGUIServerUITimeEvent::updateGuide() {
     }
 }
 
-__attribute__((weak)) void uGUIServerUITimeEvent::updateScrollMenuListDisp(uGUIBase::cScrollListItemBase* pDispItem, uGUIBase::cScrollListInfoBase* pListItem, u32 Index) {
-    DDON_STUB("uGUIServerUITimeEvent::updateScrollMenuListDisp")
-    /* stub */
+void uGUIServerUITimeEvent::updateScrollMenuListDisp(uGUIBase::cScrollListItemBase* pDispItem, uGUIBase::cScrollListInfoBase* pListItem, u32 Index) {
+    if (pDispItem == nullptr) {
+        return;
+    }
+    if (pListItem == nullptr) {
+        return;
+    }
+    cScrollMenuDispList* pdisp = static_cast<cScrollMenuDispList*>(pDispItem);
+    pdisp->mIndex = static_cast<s32>(Index);
+    if (Index < mMenuListNum) {
+        MtObject* t0 = mElementList.getBuffer()[static_cast<int>(Index)];
+        if (t0 != nullptr) {
+            if (pdisp->mInst.pNull != nullptr) {
+                setInstanceVisibleTree(static_cast<cGUIInstance*>(pdisp->mInst.pNull), true);
+                pdisp->mInst.pNull->setPositionY(mMenuBaseY + (mVAR_MenuOfsY * static_cast<float>(Index)));
+            }
+            if (pdisp->mInst.pName != nullptr) {
+                setObjectMessage(static_cast<cGUIObject*>(pdisp->mInst.pName), static_cast<CDataUIListElement*>(t0)->m_wstrText1.ptr(), 0u, false);
+            }
+            if (pdisp->mInst.pStamp != nullptr) {
+                if ((static_cast<CDataUIListElement*>(t0)->m_unArgNum1 / static_cast<CDataUIListElement*>(t0)->m_unArgNum2) != 0) {
+                    pdisp->mInst.pStamp->setVisible(true);
+                } else {
+                    pdisp->mInst.pStamp->setVisible(false);
+                }
+            }
+            if (Index == static_cast<unsigned int>(mTimeEventControl.getCurrentPos(0u))) {
+                if (pdisp->mInst.pInst != nullptr) {
+                    if (mState == 0) {
+                        pdisp->mInst.pInst->setSequenceId(4u);
+                    } else {
+                        if (mState == 1) {
+                            pdisp->mInst.pInst->setSequenceId(5u);
+                        }
+                    }
+                }
+            } else {
+                pdisp->mInst.pInst->setSequenceId(1u);
+            }
+        }
+    }
 }
 
 void uGUIServerUITimeEvent::updateScrollMenuListHide(uGUIBase::cScrollListItemBase* pDispItem) {
@@ -166,10 +208,10 @@ void uGUIServerUITimeEvent::updateScrollMenuListHide(uGUIBase::cScrollListItemBa
     pdisp->mIndex = -1;
 }
 
-__attribute__((weak)) void uGUIServerUITimeEvent::updateScrollInfoListDisp(uGUIBase::cScrollListItemBase* pDispItem, uGUIBase::cScrollListInfoBase* pListItem, u32 Index) {
+void uGUIServerUITimeEvent::updateScrollInfoListDisp(uGUIBase::cScrollListItemBase* pDispItem, uGUIBase::cScrollListInfoBase* pListItem, u32 Index) {
 }
 
-__attribute__((weak)) void uGUIServerUITimeEvent::updateScrollInfoListHide(uGUIBase::cScrollListItemBase* pDispItem) {
+void uGUIServerUITimeEvent::updateScrollInfoListHide(uGUIBase::cScrollListItemBase* pDispItem) {
 }
 
 u32 uGUIServerUITimeEvent::evCtrlClose(cControl::Message* pMsg) {
@@ -202,10 +244,6 @@ u32 uGUIServerUITimeEvent::evCtrlInfoCursorUD(cControl::Message* pMsg) {
     return 1;
 }
 
-inline uGUIServerUITimeEvent::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIServerUITimeEvent::MyDTI uGUIServerUITimeEvent::DTI("uGUIServerUITimeEvent", &::uGUIServerUIBase::DTI, 16688ul, 0u, 0u);
-
 MtObject* uGUIServerUITimeEvent::MyDTI::newInstance() const {
     return new (16u) uGUIServerUITimeEvent;
 }
@@ -214,22 +252,13 @@ const MtDTI& uGUIServerUITimeEvent::cScrollMenuDispList::getDTI() const {
     return uGUIServerUITimeEvent::cScrollMenuDispList::DTI;
 }
 
-inline uGUIServerUITimeEvent::cScrollMenuDispList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIServerUITimeEvent::cScrollMenuDispList::MyDTI uGUIServerUITimeEvent::cScrollMenuDispList::DTI("uGUIServerUITimeEvent::cScrollMenuDispList", &::uGUIBase::cScrollListItemBase::DTI, 136ul, 0u, 0u);
-
 MtObject* uGUIServerUITimeEvent::cScrollMenuDispList::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) uGUIServerUITimeEvent::cScrollMenuDispList;
 }
 
 const MtDTI& uGUIServerUITimeEvent::cScrollMenuItemList::getDTI() const {
     return uGUIServerUITimeEvent::cScrollMenuItemList::DTI;
 }
-
-inline uGUIServerUITimeEvent::cScrollMenuItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIServerUITimeEvent::cScrollMenuItemList::MyDTI uGUIServerUITimeEvent::cScrollMenuItemList::DTI("uGUIServerUITimeEvent::cScrollMenuItemList", &::uGUIBase::cScrollListInfoBase::DTI, 40ul, 0u, 0u);
 
 MtObject* uGUIServerUITimeEvent::cScrollMenuItemList::MyDTI::newInstance() const {
     return new (16u) uGUIServerUITimeEvent::cScrollMenuItemList;
@@ -239,10 +268,6 @@ const MtDTI& uGUIServerUITimeEvent::cScrollInfoItemList::getDTI() const {
     return uGUIServerUITimeEvent::cScrollInfoItemList::DTI;
 }
 
-inline uGUIServerUITimeEvent::cScrollInfoItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIServerUITimeEvent::cScrollInfoItemList::MyDTI uGUIServerUITimeEvent::cScrollInfoItemList::DTI("uGUIServerUITimeEvent::cScrollInfoItemList", &::uGUIBase::cScrollListInfoBase::DTI, 40ul, 0u, 0u);
-
 MtObject* uGUIServerUITimeEvent::cScrollInfoItemList::MyDTI::newInstance() const {
     return new (16u) uGUIServerUITimeEvent::cScrollInfoItemList;
 }
@@ -251,11 +276,27 @@ const MtDTI& uGUIServerUITimeEvent::cScrollInfoDispList::getDTI() const {
     return uGUIServerUITimeEvent::cScrollInfoDispList::DTI;
 }
 
-inline uGUIServerUITimeEvent::cScrollInfoDispList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIServerUITimeEvent::cScrollInfoDispList::MyDTI uGUIServerUITimeEvent::cScrollInfoDispList::DTI("uGUIServerUITimeEvent::cScrollInfoDispList", &::uGUIBase::cScrollListItemBase::DTI, 96ul, 0u, 0u);
-
 MtObject* uGUIServerUITimeEvent::cScrollInfoDispList::MyDTI::newInstance() const {
     return new (16u) uGUIServerUITimeEvent::cScrollInfoDispList;
 }
+
+inline uGUIServerUITimeEvent::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIServerUITimeEvent::MyDTI uGUIServerUITimeEvent::DTI("uGUIServerUITimeEvent", &::uGUIServerUIBase::DTI, 16688ul, 0u, 0u);
+
+inline uGUIServerUITimeEvent::cScrollMenuItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIServerUITimeEvent::cScrollMenuItemList::MyDTI uGUIServerUITimeEvent::cScrollMenuItemList::DTI("uGUIServerUITimeEvent::cScrollMenuItemList", &::uGUIBase::cScrollListInfoBase::DTI, 40ul, 0u, 0u);
+
+inline uGUIServerUITimeEvent::cScrollMenuDispList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIServerUITimeEvent::cScrollMenuDispList::MyDTI uGUIServerUITimeEvent::cScrollMenuDispList::DTI("uGUIServerUITimeEvent::cScrollMenuDispList", &::uGUIBase::cScrollListItemBase::DTI, 136ul, 0u, 0u);
+
+inline uGUIServerUITimeEvent::cScrollInfoItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIServerUITimeEvent::cScrollInfoItemList::MyDTI uGUIServerUITimeEvent::cScrollInfoItemList::DTI("uGUIServerUITimeEvent::cScrollInfoItemList", &::uGUIBase::cScrollListInfoBase::DTI, 40ul, 0u, 0u);
+
+inline uGUIServerUITimeEvent::cScrollInfoDispList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIServerUITimeEvent::cScrollInfoDispList::MyDTI uGUIServerUITimeEvent::cScrollInfoDispList::DTI("uGUIServerUITimeEvent::cScrollInfoDispList", &::uGUIBase::cScrollListItemBase::DTI, 96ul, 0u, 0u);
 

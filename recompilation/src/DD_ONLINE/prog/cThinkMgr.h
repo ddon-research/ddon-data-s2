@@ -14,12 +14,15 @@ class MtDTI;
 class MtPropertyList;
 class MtVector3;
 class cpEnemyLocalShel;
+class cpEnemyThink;
 class kTHINKDATA;
 class rkThinkData;
+class uHumanEnemy;
 
 // Declarations
 namespace cThinkMgrName { class cTargetLink; }
 namespace cThinkMgrName { class cThinkMgr; }
+namespace cThinkMgrName { class cThinkMgrAct; }
 namespace cThinkMgrName { class cThinkMgrTargetData; }
 namespace cThinkMgrName { class cThinkMgrTargetMgr; }
 namespace cThinkMgrName { class cThinkTblList; }
@@ -102,6 +105,69 @@ namespace cThinkMgrName {
         bool mIsDown;  // offset: 0x14
         TARGETLINK_MODE mMoveMode;  // offset: 0x18
     public:
+        static MyDTI DTI;
+    };
+}  // namespace cThinkMgrName
+
+namespace cThinkMgrName {
+    class cThinkMgrAct : public ::MtObject
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        cThinkMgrAct();
+        virtual ~cThinkMgrAct() {}
+        virtual void createProperty(MtPropertyList& s);  // vtable slot 4
+        void copy(kTHINKDATA*);
+    public:
+        u32 tbltype;  // offset: 0x8
+        u64 flg;  // offset: 0x10
+        u64 userflg;  // offset: 0x18
+        f32 lengA;  // offset: 0x20
+        f32 lengB;  // offset: 0x24
+        f32 angleA;  // offset: 0x28
+        f32 angleB;  // offset: 0x2c
+        f32 heightA;  // offset: 0x30
+        f32 heightB;  // offset: 0x34
+        s32 actionNo;  // offset: 0x38
+        cThinkMgrName::cThinkMgrAct* pThinkData;  // offset: 0x40
+        u32 functype;  // offset: 0x48
+        u32 funcno;  // offset: 0x4c
+        u32 value;  // offset: 0x50
+        u32 exectype;  // offset: 0x54
+        u32 execfuncno;  // offset: 0x58
+        u32 exevalue;  // offset: 0x5c
+        u32 functype2;  // offset: 0x60
+        u32 funcno2;  // offset: 0x64
+        u32 value2;  // offset: 0x68
+        u32 functype3;  // offset: 0x6c
+        u32 funcno3;  // offset: 0x70
+        u32 value3;  // offset: 0x74
+        u64 bitOnce;  // offset: 0x78
+        u64 bit;  // offset: 0x80
+        u64 freework;  // offset: 0x88
+        f32 fsys_param[3];  // offset: 0x90
+        f32 fusr_param[5];  // offset: 0x9c
         static MyDTI DTI;
     };
 }  // namespace cThinkMgrName
@@ -195,6 +261,8 @@ namespace cThinkMgrName {
 namespace cThinkMgrName {
     class cThinkMgrTargetMgr : public ::MtObject
     {
+        friend class cThinkMgrName::cThinkMgr;
+        friend class ::cpEnemyThink;
     public:
         class MyDTI;
     public:
@@ -412,6 +480,7 @@ namespace cThinkMgrName {
 namespace cThinkMgrName {
     class cThinkMgr : public ::MtObject
     {
+        friend class ::uHumanEnemy;
     public:
         class MyDTI;
     public:
@@ -660,6 +729,9 @@ inline void* cThinkMgrName::cThinkMgr::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline cThinkMgrName::cThinkMgr::~cThinkMgr() {
+}
+
 inline void cThinkMgrName::cThinkMgr::setResetThinkTbl(u8* thinktbl) {
     this->mpThinkTblReset = thinktbl;
 }
@@ -771,6 +843,13 @@ inline void cThinkMgrName::cThinkMgr::getbackNextFlgTbl() {
     this->mbNextFlg = this->mbTempNextFlg;
 }
 
+inline void* cThinkMgrName::cThinkMgrAct::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline cThinkMgrName::cThinkMgrAct::cThinkMgrAct() {
+}
+
 inline void* cThinkMgrName::cThinkMgrTargetData::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -796,6 +875,108 @@ inline cThinkMgrName::cThinkTblList::cThinkTblList() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "rkThinkData.h"
+
+template <typename T>
+inline cThinkMgrName::cSyncFlagCtrlName::cSyncFlagCtrl<T>::cSyncFlagCtrl() {
+}
+
+inline void cThinkMgrName::cThinkMgr::InitRetSet() {
+    for (u32 i = 0; i < 16; i++) {
+        this->mRetSetStack[i].pThinkTblRet = nullptr;
+        this->mRetSetStack[i].uRetTbl.offset_address = 0;
+        this->mRetSetStack[i].uRetTbl.idx = 0;
+    }
+    this->mRetSetStackPush = 0;
+}
+
+inline void cThinkMgrName::cThinkMgr::InitTimer() {
+    for (s32 ii = 0; ii < 32; ii++) {
+        this->mkTimer[ii].no = -1;
+        this->mkTimer[ii].group = -1;
+        this->mkTimer[ii].timer = 0.0f;
+        this->mkTimer[ii].mEnable = 1;
+        this->mkTimer[ii].mIsCountUp = 0;
+        this->mkTimer[ii].mIsCountDown = 0;
+        this->mkTimer[ii].mIsProgramReset = 0;
+    }
+}
+
+inline void cThinkMgrName::cThinkMgr::clrWaitFlg() {
+    this->mbWaitEnable = false;
+    this->mfWaitTime = 0.0f;
+}
+
+inline MtAllocator* cThinkMgrName::cThinkMgr::getAllocator() {
+    return MtMemoryAllocator::getAllocator(cThinkMgrName::cThinkMgr::DTI);
+}
+
+inline u32 cThinkMgrName::cThinkMgr::getNexOffsetAdd(u32 tbltype) {
+    u32 size = 0;
+    if (tbltype < 2) {
+        size = sizeof(kTHINKDATA);
+    }
+    return size;
+}
+
+inline void* cThinkMgrName::cThinkMgr::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, cThinkMgrName::cThinkMgr::DTI.getID());
+}
+
+inline void cThinkMgrName::cThinkMgr::setMtObj(MtObject* pMtObj) {
+    this->m_pMtObj = pMtObj;
+}
+
+inline void cThinkMgrName::cThinkMgr::setUserFlg(u32 idx, bool flg) {
+    mbCheck[idx] = flg;
+}
+
+inline bool cThinkMgrName::cThinkMgrTargetData::isTargetData() {
+    // unproven
+    return mIsTargetData;
+}
+
+inline cThinkMgrName::cThinkMgrTargetMgr::cThinkMgrTargetMgr() {
+    initAllTargetData();
+    initTargetHandlingData(23);
+}
+
+inline MtAllocator* cThinkMgrName::cThinkMgrTargetMgr::getAllocator() {
+    return MtMemoryAllocator::getAllocator(cThinkMgrName::cThinkMgrTargetMgr::DTI);
+}
+
+inline cThinkMgrName::cThinkMgrTargetData* cThinkMgrName::cThinkMgrTargetMgr::getpNewTarget() {
+    if (mSelectNewTargetIdx > 22) {
+        return nullptr;
+    }
+    return &mTargetData[mSelectNewTargetIdx];
+}
+
+inline void cThinkMgrName::cThinkMgrTargetMgr::initTargetHandlingData(u32 clridx) {
+    for (u32 i = 0; i < 16; i++) {
+        this->mTargetHandlingDataIdx[i] = clridx;
+    }
+}
+
+inline void* cThinkMgrName::cThinkMgrTargetMgr::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, cThinkMgrName::cThinkMgrTargetMgr::DTI.getID());
+}
+
+inline kTHINKDATA* cThinkMgrName::cThinkTblList::getThinkTbl(s32 tblIdx) {
+    if (tblIdx == -1) {
+        return nullptr;
+    }
+    if (static_cast<u32>(tblIdx) >= mtblListNum) {
+        return nullptr;
+    }
+    if (mpThinkTblRes != nullptr) {
+        return mpThinkTblRes->mpArray[static_cast<u32>(tblIdx)];
+    }
+    if (mpThinkTblList == nullptr) {
+        return nullptr;
+    }
+    return mpThinkTblList[static_cast<u32>(tblIdx)];
+}
 
 inline void* cThinkMgrName::cTargetLink::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cThinkMgrName::cTargetLink::DTI)->memAlloc(sz, align, ::cThinkMgrName::cTargetLink::DTI.::MtDTI::getID());
@@ -807,6 +988,14 @@ inline void cThinkMgrName::cTargetLink::operator delete(void* p_addr) {
 
 inline void cThinkMgrName::cThinkMgr::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cThinkMgrName::cThinkMgr::DTI)->memFree(p_addr);
+}
+
+inline void* cThinkMgrName::cThinkMgrAct::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cThinkMgrName::cThinkMgrAct::DTI)->memAlloc(sz, align, ::cThinkMgrName::cThinkMgrAct::DTI.::MtDTI::getID());
+}
+
+inline void cThinkMgrName::cThinkMgrAct::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cThinkMgrName::cThinkMgrAct::DTI)->memFree(p_addr);
 }
 
 inline void* cThinkMgrName::cThinkMgrTargetData::operator new(size_t sz, u32 align) {

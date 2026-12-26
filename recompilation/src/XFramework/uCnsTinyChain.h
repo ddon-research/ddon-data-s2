@@ -247,6 +247,7 @@ public:
 public:
     class cChainNode : public uCnsGroup::cNode
     {
+        friend class uCnsTinyChain;
     public:
         enum LIMIT_MODE
         {
@@ -555,6 +556,9 @@ inline void* uCnsTinyChain::cChainGroup::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline uCnsTinyChain::cChainGroup::~cChainGroup() {
+}
+
 inline u32 uCnsTinyChain::cChainGroup::getAttrForce() {
     return this->mAttr & 0xFFFF00u;
 }
@@ -577,6 +581,10 @@ inline u32 uCnsTinyChain::cChainNode::getAttr() const {
 
 inline void uCnsTinyChain::cChainNode::setAttach(u32 attach) {
     this->mAttach = attach;
+}
+
+inline u32 uCnsTinyChain::cChainNode::getAttach() const {
+    return this->mAttach;
 }
 
 inline void uCnsTinyChain::cChainNode::setRotMode(u32 mode) {
@@ -622,6 +630,52 @@ inline u32 uCnsTinyChain::cChainNode::getShapeScroll() const {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+#include "rChain.h"
+
+inline u32 uCnsTinyChain::getAttr() const {
+    // unproven
+    return mAttr;
+}
+
+inline const nChain::ColInfo* uCnsTinyChain::getModelColData(u32 idx) {
+    return mpModelColRes->getColInfo(idx);
+}
+
+inline u32 uCnsTinyChain::getModelColNum() const {
+    return mpModelColRes != nullptr ? mpModelColRes->getColInfoNum() : 0;
+}
+
+inline bool uCnsTinyChain::isNScale() const {
+    return mIsNScale;
+}
+
+inline bool uCnsTinyChain::isScale() const {
+    return mIsScale;
+}
+
+inline void uCnsTinyChain::setStabilizeNum(s32 num) {
+    this->mStabilizeNum = num;
+}
+
+inline bool uCnsTinyChain::cChainGroup::isJointScale() {
+    return (mpCnsChain->getAttr() & uCnsTinyChain::ATTR_JOINT_SCALE) != 0;
+}
+
+inline bool uCnsTinyChain::cChainGroup::isNScale() {
+    return mpCnsChain->isNScale();
+}
+
+inline bool uCnsTinyChain::cChainGroup::isScale() {
+    return mpCnsChain->isScale();
+}
+
+inline bool uCnsTinyChain::cChainGroup::isScaleEx() {
+    return mpCnsChain->isNScale() && (mpCnsChain->getAttr() & uCnsTinyChain::ATTR_SCALE_EX) != 0;
+}
+
+inline void uCnsTinyChain::cChainNode::addHitFlg(u32 flg) {
+    mHit |= flg;
+}
 
 inline void uCnsTinyChain::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uCnsTinyChain::DTI)->memFree(p_addr);
@@ -629,6 +683,10 @@ inline void uCnsTinyChain::operator delete(void* p_addr) {
 
 inline void uCnsTinyChain::cChainGroup::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uCnsTinyChain::cChainGroup::DTI)->memFree(p_addr);
+}
+
+inline void* uCnsTinyChain::cChainNode::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uCnsTinyChain::cChainNode::DTI)->memAlloc(sz, align, ::uCnsTinyChain::cChainNode::DTI.::MtDTI::mID);
 }
 
 inline void uCnsTinyChain::cChainNode::operator delete(void* p_addr) {

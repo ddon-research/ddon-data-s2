@@ -112,6 +112,14 @@ inline nCaplink::NotifyTimeModifyReqCtx::NotifyTimeModifyReqCtx() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline nCaplink::NotifyTimeModifyReqCtx::JsonParser::JsonParser() {
+    // unproven
+}
+
+inline void nCaplink::NotifyTimeModifyReqCtx::JsonParser::setParent(nCaplink::NotifyTimeModifyReqCtx* parent) {
+    mpParent = parent;
+}
+
 inline void nCaplink::NotifyTimeModifyReqCtx::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCaplink::NotifyTimeModifyReqCtx::DTI)->memFree(p_addr);
 }

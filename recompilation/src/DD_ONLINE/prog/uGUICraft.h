@@ -44,6 +44,7 @@ class cGUIObjPolygon;
 class cGUIObjTexture;
 class cGUIObjTextureSet;
 class cItemParam;
+class cMenuPawnReqMenu;
 class cPawnListParam;
 class rEffectProvider;
 class rGUI;
@@ -78,6 +79,7 @@ using u8 = unsigned char;
 
 class uGUICraft : public uGUIBase
 {
+    friend class cMenuPawnReqMenu;
 public:
     enum
     {
@@ -1276,9 +1278,6 @@ inline void* uGUICraft::operator new(size_t sz, void* p_addr) {
 inline uGUICraft::stMain::stMain() : mpObjMsgHeader03(static_cast<cGUIObjMessage*>(nullptr)), mpObjMsgHeader02(static_cast<cGUIObjMessage*>(nullptr)), mpObjMsgHeader01(static_cast<cGUIObjMessage*>(nullptr)), mpObjMsgHeader00(static_cast<cGUIObjMessage*>(nullptr)), mpObjMsgGuide(static_cast<cGUIObjMessage*>(nullptr)), mpObjNullHeader(static_cast<cGUIObjNull*>(nullptr)), mpInstAnimHeader(static_cast<cGUIInstAnimation*>(nullptr)), mpInstAnimWindowFrame(static_cast<cGUIInstAnimation*>(nullptr)), mpInstNull(static_cast<cGUIInstNull*>(nullptr)) {
 }
 
-inline uGUICraft::stOrderCreateNum::stOrderCreateNum() {
-}
-
 inline uGUICraft::stCategoryListItem::stCategoryListItem() {
 }
 
@@ -1365,14 +1364,106 @@ inline uGUICraft::cAddListInfo::~cAddListInfo() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cCraftRecipe.h"
+#include "rCraftRecipe.h"
+#include "sCraftManager.h"
+#include "sItemManager.h"
 #include "uGUIPopDetail01.h"
+
+inline void uGUICraft::adjustUpGradeCategoryTab() {
+    const u32 t1 = getTabPos();
+    if (t1 <= 1) {
+        mMakeItem.mUpGradeTab.setFocus(t1, true, true);
+    }
+    mTempTabPos = t1;
+}
 
 inline MtAllocator* uGUICraft::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUICraft::DTI);
 }
 
+inline u32 uGUICraft::getCategoryPos() {
+    return mpCategoryCtrl != nullptr ? mpCategoryCtrl->getCurrentPos() : 0;
+}
+
+inline MT_CTSTR uGUICraft::getCmnMsg(u32 index) {
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), index);
+}
+
+inline MT_CTSTR uGUICraft::getMenuMsg(u32 index) {
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDMenuRes, index);
+}
+
+inline MT_CTSTR uGUICraft::getMsg(u32 index) {
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, index);
+}
+
+inline u32 uGUICraft::getTabPos() {
+    return mpTabCtrl != nullptr ? mpTabCtrl->mCurrentPos : 0;
+}
+
 inline void* uGUICraft::operator new(size_t sz, u32 align) {
     return uGUICraft::getAllocator()->memAlloc(sz, align, uGUICraft::DTI.getID());
+}
+
+inline void uGUICraft::updateRequest() {
+    mIsUpdateReq = true;
+}
+
+inline uGUICraft::cAddListItem::cAddListItem() : mpObjMsgName(nullptr), mpObjMsgNum(nullptr) {
+}
+
+inline void* uGUICraft::cAddListItem::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUICraft::cAddListItem::DTI)->memAlloc(sz, align, ::uGUICraft::cAddListItem::DTI.::MtDTI::getID());
+}
+
+inline uGUICraft::cCreateRecipeSort::cCreateRecipeSort(u32 cate, u32 idx, u32 pawnId, u32 pawnIndex) : mCategory(cate), mIndex(idx), mItemId(0u), mSortNo(0u), mRank(0u), mPawnId(pawnId), mPawnIndex(pawnIndex), mGold(0u) {
+    cCraftRecipe* pManager = sCraftManager::getInstance()->getCraftRecipe(0u);
+    rCraftRecipe::cCraftRecipe* pRecipe = pManager->getRecipeList(mCategory, mIndex);
+    if (pRecipe != nullptr) {
+        mItemId = pRecipe->getItemId();
+        mGold = pRecipe->getGold();
+    }
+    rItemList::rItemParam* pParam = sItemManager::getInstance()->getItemParam(mItemId);
+    if (pParam != nullptr) {
+        mSortNo = pParam->getSortNo();
+        mRank = pParam->mRank;
+    }
+}
+
+inline MtAllocator* uGUICraft::cCreateRecipeSort::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUICraft::cCreateRecipeSort::DTI);
+}
+
+inline void* uGUICraft::cCreateRecipeSort::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uGUICraft::cCreateRecipeSort::DTI.getID());
+}
+
+inline uGUICraft::cListItem::cListItem() : mpInstAnim(nullptr), mpObjMsgName(nullptr), mpObjMsgNum(nullptr), mpObjTexIconExp(nullptr) {
+    for (u32 i = 0; i < 4; i++) {
+        mpInstAnimGradeIcon[i] = nullptr;
+    }
+}
+
+inline MtAllocator* uGUICraft::cListItem::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUICraft::cListItem::DTI);
+}
+
+inline void* uGUICraft::cListItem::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uGUICraft::cListItem::DTI.getID());
+}
+
+inline uGUICraft::stAnalyzeButton::stAnalyzeButton() : mpInstAnim(nullptr), mpObjNullPointer(nullptr), mpObjMsg(nullptr) {
+}
+
+inline uGUICraft::stListHeader::stListHeader() : mpInstAnim(nullptr), mpObjMsgCraft(nullptr), mpObjMsgLvVal(nullptr), mpObjMsgExam(nullptr) {
+}
+
+inline uGUICraft::stOrderCreateNum::stOrderCreateNum() : mpObjMsgLimit(nullptr), mpObjMsgNum(nullptr), mpObjMsgTitle(nullptr), mpObjTexMouseCollision(nullptr), mpObjPolyMouseCollision(nullptr), mpObjNullPointer(nullptr), mpInstAnim(nullptr) {
+    // unproven
+}
+
+inline uGUICraft::stOrderListItem::stOrderListItem() : mpInstNull(nullptr), mpInstAnim(nullptr), mpInstAnimTextBox(nullptr), mpObjRootCrestIcon(nullptr), mpObjNullPointerPos(nullptr), mpObjNullBtn(nullptr), mpObjNullCraftNum(nullptr), mpObjMsgTitle(nullptr), mpObjMsgLv(nullptr), mpObjMsgTextBox(nullptr), mpObjMsgCraftNum(nullptr), mpObjPolyIconCollision(nullptr), mpObjTexTextCollision(nullptr), mpObjTexCrestLockIcon(nullptr), mMenuNo(0u), mIsSelectable(true), mIsEnable(true), mIsCrestDisable(false) {
 }
 
 inline void uGUICraft::operator delete(void* p_addr) {
@@ -1408,4 +1499,8 @@ inline void uGUICraft::cCreateRecipeSort::operator delete(void* p_addr) {
 
 inline void* uGUICraft::cAddListInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uGUICraft::cAddListInfo::DTI)->memAlloc(sz, align, ::uGUICraft::cAddListInfo::DTI.::MtDTI::getID());
+}
+
+inline void uGUICraft::cAddListInfo::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uGUICraft::cAddListInfo::DTI)->memFree(p_addr);
 }

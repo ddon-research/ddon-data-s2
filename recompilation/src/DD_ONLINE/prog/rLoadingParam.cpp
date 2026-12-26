@@ -20,7 +20,6 @@ const MtDTI& rLoadingParam::getDTI() const {
 }
 
 rLoadingParam::~rLoadingParam() {
-    // Approximate from the ELF
     if (mArray.mLength != 0) {
         u32 v0_0 = mArray.mLength;
         unsigned int i0_3 = 0;
@@ -72,7 +71,6 @@ bool rLoadingParam::save(MtStream& out) {
 }
 
 void rLoadingParam::clear() {
-    // Approximate from the ELF
     if (mArray.mLength != 0) {
         u32 v0_0 = mArray.mLength;
         unsigned int i0_3 = 0;
@@ -100,10 +98,6 @@ void rLoadingParam::clear() {
     mArray.mLength = 0;
 }
 
-inline rLoadingParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rLoadingParam::MyDTI rLoadingParam::DTI("rLoadingParam", &::cResource::DTI, 144ul, 0u, 0u);
-
 MtObject* rLoadingParam::MyDTI::newInstance() const {
     return new (16u) rLoadingParam;
 }
@@ -113,7 +107,6 @@ const MtDTI& rLoadingParam::cDataList::getDTI() const {
 }
 
 rLoadingParam::cDataList::~cDataList() {
-    // Approximate from the ELF
     if (mList.mLength != 0) {
         u32 v0_0 = mList.mLength;
         unsigned int i0_3 = 0;
@@ -154,11 +147,7 @@ bool rLoadingParam::cDataList::save(MtDataWriter& w) {
     return true;
 }
 
-inline rLoadingParam::cDataList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rLoadingParam::cDataList::MyDTI rLoadingParam::cDataList::DTI("rLoadingParam::cDataList", &::MtObject::DTI, 48ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* rLoadingParam::cDataList::MyDTI::newInstance() const {
+MtObject* rLoadingParam::cDataList::MyDTI::newInstance() const {
     return new (16u) cDataList;
 }
 
@@ -190,13 +179,21 @@ void rLoadingParam::cData::copy(rLoadingParam::cData* pSrc, bool isXml) {
     mImgId = pSrc->mImgId;
 }
 
+MtObject* rLoadingParam::cData::MyDTI::newInstance() const {
+    return new (16u) rLoadingParam::cData;
+}
+
+inline rLoadingParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rLoadingParam::MyDTI rLoadingParam::DTI("rLoadingParam", &::cResource::DTI, 144ul, 0u, 0u);
+
 inline rLoadingParam::cData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 rLoadingParam::cData::MyDTI rLoadingParam::cData::DTI("rLoadingParam::cData", &::MtObject::DTI, 16ul, 0u, 0u);
 
-MtObject* rLoadingParam::cData::MyDTI::newInstance() const {
-    return new (16u) rLoadingParam::cData;
-}
+inline rLoadingParam::cDataList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rLoadingParam::cDataList::MyDTI rLoadingParam::cDataList::DTI("rLoadingParam::cDataList", &::MtObject::DTI, 48ul, 0u, 0u);
 
 template MtTypedArray<rLoadingParam::cData>::~MtTypedArray();
 

@@ -142,10 +142,28 @@ inline void* uShlElementCover::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline uShlElementCover::uShlElementCover() {
+    this->mElementTypeCover = static_cast<nDDOGame::ELEMENT_TYPE>(2);
+    this->mpCoverEffHandle = nullptr;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "sSoundExt.h"
 #include "uShlBase.h"
+
+inline void uShlElementCover::setCoverSe() {
+    if (getSeResource() == nullptr || mIsSkipShotEffect) {
+        return;
+    }
+    s32 reqNo = getShlParam()->mEffectInfo[mElementTypeCover].mSeReqNo;
+    static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(getSeResource(), reqNo, this, mpOwner, 2);
+}
+
+inline void* uShlElementCover::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uShlElementCover::DTI)->memAlloc(sz, align, ::uShlElementCover::DTI.::MtDTI::getID());
+}
 
 inline void uShlElementCover::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uShlElementCover::DTI)->memFree(p_addr);

@@ -1,5 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
+#include <system_error>
 #include "cpSequenceCtrl.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -9,7 +11,10 @@
 #include "cDelegate.h"
 #include "../../XFramework/cUnit.h"
 #include "cpComponent.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "../../generated/rPawnAIAction/nSequence.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "uDDOModel.h"
 #include "uHuman.h"
 #include "../../XFramework/uModel.h"
@@ -23,6 +28,34 @@ const MtDTI& cpSequenceCtrl::getDTI() const {
 
 void* cpSequenceCtrl::operator new(size_t sz, u32 align) {
     return cpSequenceCtrl::getAllocator()->memAlloc(sz, align, cpSequenceCtrl::DTI.getID());
+}
+
+cpSequenceCtrl::cpSequenceCtrl() {
+    for (s32 blend = 0; blend < 8; blend++) {
+        for (s32 page = 0; page < 4; page++) {
+            mMotSeqOld[blend][page] = 0;
+            mMotSeqNew[blend][page] = 0;
+            mMotSeqTrg[blend][page] = 0;
+            mMotSeqRel[blend][page] = 0;
+            mMotSeqStatus[blend][page] = 0;
+        }
+    }
+    for (s32 i = 0; i < 10; i++) {
+        mTrgRange[i].mCheckType = CHECK_NONE;
+        mTrgRange[i].mBlend = 0;
+        mTrgRange[i].mPage = 0;
+        mTrgRange[i].mTop = 0;
+        mTrgRange[i].mBottom = 0;
+    }
+    for (s32 i = 0; i < 10; i++) {
+        mSeqCnt[i].mActive = false;
+        mSeqCnt[i].mBlend = 0;
+        mSeqCnt[i].mPage = 0;
+        mSeqCnt[i].mBit = 0;
+        mSeqCnt[i].mFrame = 0;
+        mSeqCnt[i].mCount = 0;
+    }
+    mpModel = nullptr;
 }
 
 cpSequenceCtrl::~cpSequenceCtrl() {
@@ -41,7 +74,6 @@ __attribute__((weak)) void cpSequenceCtrl::setup() {
 }
 
 void cpSequenceCtrl::move() {
-    // Approximate from the ELF
     if (mActive) {
         if (mpModel != nullptr) {
             unsigned int i0_1 = 0;
@@ -58,7 +90,7 @@ void cpSequenceCtrl::move() {
                         v1_7 = static_cast<int>(mpModel->mMotion[mSeqCnt[i0_1].mBlend].mFrame);
                         for (;;) {
                             u32 t0 = v1_0->mMotion[v1_1].calcSequence(mSeqCnt[i0_1].mPage, v1_2, v1_2);
-                            if (((static_cast<unsigned long>(t0) >> static_cast<unsigned long>(mSeqCnt[i0_1].mBit & 31u)) & 1ul) != 0) {
+                            if (((t0 >> (mSeqCnt[i0_1].mBit & 31u)) & 1u) != 0) {
                                 mSeqCnt[i0_1].mCount = mSeqCnt[i0_1].mCount + 1;
                             }
                             s32 t1 = mSeqCnt[i0_1].mFrame;
@@ -109,26 +141,32 @@ void cpSequenceCtrl::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "callbackSequenceRelease", &callbackSequenceRelease, 0u, 0u);
 }
 
-__attribute__((weak)) u32 cpSequenceCtrl::getSequence(u32 page, MOT_TYPE s) {
-    DDON_STUB("cpSequenceCtrl::getSequence")
-    return {};
+u32 cpSequenceCtrl::getSequence(u32 page, MOT_TYPE s) {
+    if (page <= 3 && static_cast<u32>(s) <= 7) {
+        return mMotSeqNew[static_cast<u32>(s)][page];
+    }
+    return 0;
 }
 
-__attribute__((weak)) u32 cpSequenceCtrl::getSequenceTrg(u32 page, MOT_TYPE s) {
-    DDON_STUB("cpSequenceCtrl::getSequenceTrg")
-    return {};
+u32 cpSequenceCtrl::getSequenceTrg(u32 page, MOT_TYPE s) {
+    if (page <= 3 && static_cast<u32>(s) <= 7) {
+        return mMotSeqTrg[static_cast<u32>(s)][page];
+    }
+    return 0;
 }
 
-__attribute__((weak)) u32 cpSequenceCtrl::getSequenceRel(u32 page, MOT_TYPE s) {
-    DDON_STUB("cpSequenceCtrl::getSequenceRel")
-    return {};
+u32 cpSequenceCtrl::getSequenceRel(u32 page, MOT_TYPE s) {
+    if (page <= 3 && static_cast<u32>(s) <= 7) {
+        return mMotSeqRel[static_cast<u32>(s)][page];
+    }
+    return 0;
 }
 
-__attribute__((weak)) bool cpSequenceCtrl::checkSequence(u32 bit, u32 page, MOT_TYPE s) {
-        if (page <= 3 && static_cast<u32>(s) <= 7) {
-            return (mMotSeqNew[static_cast<u32>(s)][page] & (1 << bit)) != 0;
-        }
-        return false;
+bool cpSequenceCtrl::checkSequence(u32 bit, u32 page, MOT_TYPE s) {
+    if (page <= 3 && static_cast<u32>(s) <= 7) {
+        return (mMotSeqNew[static_cast<u32>(s)][page] & (1 << bit)) != 0;
+    }
+    return false;
 }
 
 void cpSequenceCtrl::setupSequenceCallback(nSequence::SEQ_CALLBACK_NO no, cpSequenceCtrl::CHECK_TYPE check_type, MOT_TYPE blend, u32 page, u32 top, u32 bottom) {

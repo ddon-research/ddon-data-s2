@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "cQuestPhaseManager.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -18,6 +19,7 @@
 #include "cQuestPhaseState002.h"
 #include "cQuestSvNotice.h"
 #include "cQuestSvNoticeManager.h"
+#include "../../generated/shared/nGUIExt.constants.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
@@ -34,9 +36,22 @@ cQuestPhaseState* cQuestPhaseManager::getQuestPhaseState() const {
     return mpState;
 }
 
-__attribute__((weak)) void cQuestPhaseManager::move() {
-    DDON_STUB("cQuestPhaseManager::move")
-    /* stub */
+void cQuestPhaseManager::move() {
+    if (mpState == nullptr) {
+        return;
+    }
+    u32 eventNum = mEventList.length();
+    for (u32 i = 0; i < eventNum;) {
+        cQuestPhaseEvent* pEvent = mEventList[i];
+        const bool isComplete = cQuestPhaseEvent::callPhaseEvent(mpState, pEvent, pEvent->getParamList());
+        if (!isComplete) {
+            i++;
+            continue;
+        }
+        mEventList.erase(pEvent);
+        delete pEvent;
+        eventNum--;
+    }
 }
 
 __attribute__((weak)) void cQuestPhaseManager::callbackQuestPhaseNotice(void* pPacket) {
@@ -45,7 +60,6 @@ __attribute__((weak)) void cQuestPhaseManager::callbackQuestPhaseNotice(void* pP
 }
 
 void cQuestPhaseManager::release() {
-    // Approximate from the ELF
     if (mpState != nullptr) {
         delete mpState;
         mpState = nullptr;
@@ -84,8 +98,7 @@ cQuestPhaseManager::cQuestPhaseManager() {
     cQuestSvNoticeManager::addCallbackFunc(cQuestSvNoticeCallback::DTI, cQuestSvNotQuestPhase::DTI)->cQuestSvNoticeCallback::setFromClass(static_cast<MtObject*>(this)).setCallbackFunc(static_cast<cQuestSvNoticeCallback::PCallbackFunc>(&::cQuestPhaseManager::callbackQuestPhaseNotice));
 }
 
-__attribute__((noinline)) cQuestPhaseManager::~cQuestPhaseManager() {
-    // Approximate from the ELF
+cQuestPhaseManager::~cQuestPhaseManager() {
     if (mpState != nullptr) {
         delete mpState;
         mpState = nullptr;

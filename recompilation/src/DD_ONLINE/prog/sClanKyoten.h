@@ -14,6 +14,7 @@ class MtDTI;
 class MtObject;
 class MtPropertyList;
 class cTalkMsgData;
+class cTalkStatePawnExpeditionSally;
 
 // Declarations
 class sClanKyoten;
@@ -27,6 +28,7 @@ using u32 = unsigned int;
 
 class sClanKyoten : public cSystem
 {
+    friend class cTalkStatePawnExpeditionSally;
 public:
     class MyDTI;
 public:

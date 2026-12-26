@@ -93,3 +93,8 @@ private:
     VolumeSurround51 mRmsSurround51;  // offset: 0x344
     MtCriticalSection mMutex;  // offset: 0x360
 };
+
+#include <math.h>
+inline f32 cSoundMeterRms::calcFloat2Decibel(f32 v) {
+    return v == 0.0f ? -96.0f : 20.0f * log10f(v);
+}

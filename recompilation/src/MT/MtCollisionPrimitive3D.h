@@ -67,3 +67,47 @@ namespace MtCollisionUtil {
         MtVector3 DirTB_Normalize;  // offset: 0x90
     };
 }  // namespace MtCollisionUtil
+
+inline f32 MtCollisionUtil::MtRect3DC::getEdgeLengthLR() const {
+    // unproven
+    return DirLRLen;
+}
+
+inline f32 MtCollisionUtil::MtRect3DC::getEdgeLengthTB() const {
+    // unproven
+    return DirTBLen;
+}
+
+inline const MtVector3& MtCollisionUtil::MtRect3DC::getEdgeNormalizedDirectionLR() const {
+    // unproven
+    return DirLR_Normalize;
+}
+
+inline const MtVector3& MtCollisionUtil::MtRect3DC::getEdgeNormalizedDirectionTB() const {
+    // unproven
+    return DirTB_Normalize;
+}
+
+inline const MtVector3& MtCollisionUtil::MtRect3DC::getNormal() const {
+    return plane.getNormalFast();
+}
+
+inline MtPlane MtCollisionUtil::MtRect3DC::getPlane() const {
+    return plane;
+}
+
+inline const MtVector3& MtCollisionUtil::MtRect3DC::getVertexLB() const {
+    return lb;
+}
+
+inline const MtVector3& MtCollisionUtil::MtRect3DC::getVertexLT() const {
+    return lt;
+}
+
+inline const MtVector3& MtCollisionUtil::MtRect3DC::getVertexRB() const {
+    return rb;
+}
+
+inline const MtVector3& MtCollisionUtil::MtRect3DC::getVertexRT() const {
+    return rt;
+}

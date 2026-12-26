@@ -114,6 +114,14 @@ inline nCaplink::NotifyDeviceSettingModifyReqCtx::NotifyDeviceSettingModifyReqCt
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline nCaplink::NotifyDeviceSettingModifyReqCtx::JsonParser::JsonParser() {
+    // unproven
+}
+
+inline void nCaplink::NotifyDeviceSettingModifyReqCtx::JsonParser::setParent(nCaplink::NotifyDeviceSettingModifyReqCtx* parent) {
+    mpParent = parent;
+}
+
 inline void nCaplink::NotifyDeviceSettingModifyReqCtx::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCaplink::NotifyDeviceSettingModifyReqCtx::DTI)->memFree(p_addr);
 }

@@ -1,6 +1,6 @@
 // The host stand-in for the PS4 SDK's `<content_export.h>`: only what the
 // units call (sRender's teardown), spelled as the SDK does (C linkage). The
-// definition is the runtime's.
+// definition is the host's.
 #pragma once
 
 #include <cstdint>

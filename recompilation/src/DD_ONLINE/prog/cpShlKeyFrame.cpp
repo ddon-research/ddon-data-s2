@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cpShlKeyFrame.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -11,6 +12,9 @@
 #include "cpComponent.h"
 #include "cpShlBase.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/uCoord.h"
 #include "uShlBase.h"
 #include "uShlComponentCtrl.h"
@@ -55,11 +59,7 @@ void cShlParamCompKeyFrame::copy(const cShlParamComponent* pParamBase) {
     effectTimer = pParam->effectTimer;
 }
 
-inline cShlParamCompKeyFrame::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cShlParamCompKeyFrame::MyDTI cShlParamCompKeyFrame::DTI("cShlParamCompKeyFrame", &::cShlParamComponent::DTI, 104ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cShlParamCompKeyFrame::MyDTI::newInstance() const {
+MtObject* cShlParamCompKeyFrame::MyDTI::newInstance() const {
     return new (MtMemoryAllocator::getAllocator(cShlParamCompKeyFrame::DTI)->memAlloc(sizeof(cShlParamCompKeyFrame), 16u, cShlParamCompKeyFrame::DTI.getID())) cShlParamCompKeyFrame;
 }
 
@@ -67,9 +67,17 @@ const MtDTI& cpShlKeyFrame::getDTI() const {
     return cpShlKeyFrame::DTI;
 }
 
-__attribute__((weak)) void cpShlKeyFrame::initSub() {
-    DDON_STUB("cpShlKeyFrame::initSub")
-    /* stub */
+void cpShlKeyFrame::initSub() {
+    cpShlBase::initSub();
+    cShlParamCompKeyFrame* pParam = static_cast<cShlParamCompKeyFrame*>(mpParam);
+    if (pParam->curve == cShlParamCompKeyFrame::CURVE_SPLINE) {
+        u32 max = pParam->keyFrame.keyNum;
+        mTimeMax = pParam->keyFrame.value[max - 1].key;
+        for (u32 i = 0; i < max && i < MtHermiteCurve::MAX_COUNT; i++) {
+            mCurve.x[i] = pParam->keyFrame.value[i].key / mTimeMax;
+            mCurve.y[i] = pParam->keyFrame.value[i].value;
+        }
+    }
 }
 
 __attribute__((weak)) void cpShlKeyFrame::updateSub() {
@@ -77,11 +85,15 @@ __attribute__((weak)) void cpShlKeyFrame::updateSub() {
     /* stub */
 }
 
+MtObject* cpShlKeyFrame::MyDTI::newInstance() const {
+    return new (16u) cpShlKeyFrame;
+}
+
 inline cpShlKeyFrame::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cpShlKeyFrame::MyDTI cpShlKeyFrame::DTI("cpShlKeyFrame", &::cpShlBase::DTI, 160ul, 0u, 0u);
 
-MtObject* cpShlKeyFrame::MyDTI::newInstance() const {
-    return new (16u) cpShlKeyFrame;
-}
+inline cShlParamCompKeyFrame::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cShlParamCompKeyFrame::MyDTI cShlParamCompKeyFrame::DTI("cShlParamCompKeyFrame", &::cShlParamComponent::DTI, 104ul, 0u, 0u);
 

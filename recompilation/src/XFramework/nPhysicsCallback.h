@@ -43,3 +43,21 @@ namespace nPhysics {
         u32 Size;  // offset: 0x14
     };
 }  // namespace nPhysics
+
+// Included after the classes: the generic bodies below need these complete.
+#include "../MT/MtObject.h"
+
+inline void nPhysics::Callback::execute(const u32 index) {
+    (Info[index].Object->*Info[index].Function)();
+}
+
+inline u32 nPhysics::Callback::get_num() const {
+    return Num;
+}
+
+inline const nPhysics::Callback::INFO& nPhysics::Callback::INFO::operator=(const nPhysics::Callback::INFO& source) {
+    // unproven
+    Object = source.Object;
+    Function = source.Function;
+    return *this;
+}

@@ -25,7 +25,6 @@ MT_CTSTR rAreaInfoStage::getExt() const {
 }
 
 rAreaInfoStage::~rAreaInfoStage() {
-    // Approximate from the ELF
     if (mAreaInfoStage.mLength != 0) {
         u32 v0_0 = mAreaInfoStage.mLength;
         unsigned int i0_3 = 0;
@@ -58,7 +57,6 @@ void rAreaInfoStage::createProperty(MtPropertyList& s) {
 }
 
 bool rAreaInfoStage::save(MtStream& out) {
-    // Approximate from the ELF
     MtDataWriter w(out, 4096u, 4096u);
     (&w)->writeU32(0x535241u);
     (&w)->writeU32(2u);

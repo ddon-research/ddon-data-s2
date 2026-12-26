@@ -14,12 +14,17 @@ class MtDTI;
 class MtObject;
 class MtPropertyList;
 class MtString;
+class cEmActNpcTalk;
 class cFSMUnit;
+class cHumanActNpcTalk;
 class cpHpDamageCtrl;
 class cpTalk;
+class sControlManager;
+class sNpcManager;
 class uDDOModel;
 class uNpc;
 class uStageCraftPawnCtrl;
+class uStageRevivalPawn;
 
 // Declarations
 class uControlNpc;
@@ -38,11 +43,16 @@ using u8 = unsigned char;
 
 class uControlNpc : public uControl
 {
+    friend class cEmActNpcTalk;
     friend class cFSMUnit;
+    friend class cHumanActNpcTalk;
     friend class cpHpDamageCtrl;
     friend class cpTalk;
+    friend class sControlManager;
+    friend class sNpcManager;
     friend class uNpc;
     friend class uStageCraftPawnCtrl;
+    friend class uStageRevivalPawn;
 public:
     enum
     {
@@ -278,6 +288,10 @@ inline bool uControlNpc::isInvincible() {
     return this->mIsInvincible;
 }
 
+inline bool uControlNpc::isAdjScrOff() {
+    return this->mIsScrAdjOff;
+}
+
 inline bool uControlNpc::isAttend() {
     return this->mIsAttend;
 }
@@ -298,14 +312,47 @@ inline void uControlNpc::setBaseRot(f32 Rot) {
     this->mBaseRot = Rot;
 }
 
+inline bool uControlNpc::isDispElseQuestTalk() {
+    return this->mIsDispElseQuestTalk;
+}
+
 inline void uControlNpc::resetRnoGetPawnData() {
     this->mRnoGetPawnData = 0;
+}
+
+inline bool uControlNpc::isEyeClose() {
+    return this->mIsEyeClose;
 }
 
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../XFramework/sMain.h"
+
+inline MT_CTSTR uControlNpc::getFSMFilePath() {
+    return mFSMFilePath;
+}
+
+inline u8 uControlNpc::getUnitType() const {
+    // unproven
+    return mUnitType;
+}
+
+inline bool uControlNpc::hasFsmRes() {
+    return *getFSMFilePath() != '\0';
+}
+
+inline void uControlNpc::setDisableTouchAction(bool IsDisable) {
+    mIsDisableTouchAction = IsDisable;
+}
+
+inline void uControlNpc::setForceDispOff(bool IsSet) {
+    mIsForceDispOff = IsSet;
+}
+
+inline void uControlNpc::setSex(u8 sex) {
+    this->mSex = sex;
+}
 
 inline void* uControlNpc::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uControlNpc::DTI)->memAlloc(sz, align, ::uControlNpc::DTI.::MtDTI::getID());

@@ -172,6 +172,30 @@ inline void cpComponent::addChild(cpComponent* pNewComp) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+__attribute__((used)) inline void cpComponent::setName(const MtString& name) {
+    mName = name;
+}
+
+__attribute__((used)) inline void cpComponent::setOwner(MtObject* pOwner) {
+    mpOwner = pOwner;
+}
+
+inline cpComponent::Iterator::Iterator(cpComponent* pBegin) {
+    begin(pBegin);
+}
+
+inline cpComponent* cpComponent::Iterator::getComponent() {
+    return mpCurrent;
+}
+
+inline s32 cpComponent::Iterator::getIndex() {
+    return mIndex;
+}
+
 inline void* cpComponent::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cpComponent::DTI)->memAlloc(sz, align, ::cpComponent::DTI.::MtDTI::getID());
+}
+
+inline void cpComponent::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cpComponent::DTI)->memFree(p_addr);
 }

@@ -18,7 +18,7 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) void rImplicitSurface::usage() {
+void rImplicitSurface::usage() {
 }
 
 const MtDTI& rImplicitSurface::getDTI() const {

@@ -21,6 +21,7 @@ class cGUIInstAnimation;
 class cGUIInstNull;
 class cGUIObjMessage;
 class rGUI;
+class uGUICaplinkMenuBase;
 
 // Declarations
 class uGUICaplinkFilter;
@@ -37,6 +38,7 @@ using u8 = unsigned char;
 
 class uGUICaplinkFilter : public uGUIBase
 {
+    friend class uGUICaplinkMenuBase;
 public:
     enum
     {
@@ -292,6 +294,19 @@ inline uGUICaplinkFilter::cListInfo::cListInfo() : uGUIBase::cScrollListInfoBase
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline uGUICaplinkFilter::cListInfo* uGUICaplinkFilter::getListInfo(u32 index) {
+    return static_cast<cListInfo*>(mMain.mListCtrl.getInfo(index));
+}
+
+inline u32 uGUICaplinkFilter::getReqRet() {
+    return mReqRet;
+}
+
+inline void uGUICaplinkFilter::setFriendMode(MT_CTSTR unique_id) {
+    mUniqueId = unique_id;
+    mMode = MODE_SET;
+}
 
 inline MtAllocator* uGUICaplinkFilter::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUICaplinkFilter::DTI);

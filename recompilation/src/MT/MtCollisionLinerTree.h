@@ -296,7 +296,53 @@ inline MtCollisionUtil::MtLinerTree::cRegistReserveInfo::cRegistReserveInfo() {
 
 // Included after the classes: the generic bodies below need these complete.
 #include "MtAllocator.h"
+#include "MtMemory.h"
 #include "MtMemoryAllocator.h"
+
+inline u32 MtCollisionUtil::MtLinerTree::convertMortonChild2Parent(u32 BaseMortonID) const {
+    return mTreeMode == eMODE_QUADTREE ? convertMortonChild2Parent2D(BaseMortonID) : convertMortonChild2Parent3D(BaseMortonID);
+}
+
+inline u32 MtCollisionUtil::MtLinerTree::convertMortonChild2Parent2D(u32 BaseMortonID) const {
+    // unproven
+    return BaseMortonID == 0 ? 0 : (BaseMortonID - 1) >> 2;
+}
+
+inline u32 MtCollisionUtil::MtLinerTree::convertMortonChild2Parent3D(u32 BaseMortonID) const {
+    // unproven
+    return BaseMortonID == 0 ? 0 : (BaseMortonID - 1) >> 3;
+}
+
+inline u32 MtCollisionUtil::MtLinerTree::convertMortonParent2Child(u32 BaseMortonID) const {
+    return mTreeMode == eMODE_QUADTREE ? convertMortonParent2Child2D(BaseMortonID) : convertMortonParent2Child3D(BaseMortonID);
+}
+
+inline u32 MtCollisionUtil::MtLinerTree::convertMortonParent2Child2D(u32 BaseMortonID) const {
+    // unproven
+    return (BaseMortonID << 2) + 1;
+}
+
+inline u32 MtCollisionUtil::MtLinerTree::convertMortonParent2Child3D(u32 BaseMortonID) const {
+    // unproven
+    return (BaseMortonID << 3) + 1;
+}
+
+inline void MtCollisionUtil::MtLinerTree::memFree(void* padr) {
+    MtMemoryAllocator::getAllocator(DTI)->memFree(padr);
+}
+
+inline u32 MtCollisionUtil::MtLinerTree::cGridInfo::getElemNum() {
+    return mLength;
+}
+
+inline void MtCollisionUtil::MtLinerTree::cGridInfo::memFree(void* padr) {
+    MtMemory::getAllocator(4)->memFree(padr);
+}
+
+inline void MtCollisionUtil::MtLinerTree::cGridInfo::operator delete[](void* padr) {
+    // unproven
+    MtMemory::getAllocator(4)->memFree(padr);
+}
 
 inline void* MtCollisionUtil::MtLinerTree::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::MtCollisionUtil::MtLinerTree::DTI)->memAlloc(sz, align, ::MtCollisionUtil::MtLinerTree::DTI.::MtDTI::mID);

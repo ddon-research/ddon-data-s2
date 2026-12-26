@@ -22,6 +22,7 @@ class MtString;
 class MtVector4;
 class cDDMaterialCtrl;
 class cOutlineCtrl;
+class cpBakeJoint;
 class cpEquip;
 class uDDOModel;
 
@@ -39,6 +40,7 @@ using u32 = unsigned int;
 
 class cpDDMrlMgr : public cpComponent
 {
+    friend class cpBakeJoint;
 public:
     enum MATERIAL_OWNER_KIND
     {
@@ -283,6 +285,14 @@ inline cpDDMrlMgr::cMaterialAnimationRequestData::~cMaterialAnimationRequestData
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void cpDDMrlMgr::requestDefaultShader(u32 prio) {
+    requestAilmentShader(0, prio);
+}
+
+inline void cpDDMrlMgr::requestMaterialAnimationAngry() {
+    requestMaterialAnimation(ANIM_NAME_TBL[ANIM_NUM_ANGRY], 0, nullptr);
+}
+
 inline MtAllocator* cpDDMrlMgr::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpDDMrlMgr::DTI);
 }
@@ -307,6 +317,10 @@ inline void cpDDMrlMgr::setDDShadingState() {
 
 inline void* cpDDMrlMgr::cMaterialAnimationRequestData::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cpDDMrlMgr::cMaterialAnimationRequestData::DTI)->memAlloc(sz, align, ::cpDDMrlMgr::cMaterialAnimationRequestData::DTI.::MtDTI::getID());
+}
+
+inline void cpDDMrlMgr::cMaterialAnimationRequestData::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cpDDMrlMgr::cMaterialAnimationRequestData::DTI)->memFree(p_addr);
 }
 
 inline cpDDMrlMgr::cMaterialAnimationRequestData::cMaterialAnimationRequestData() {

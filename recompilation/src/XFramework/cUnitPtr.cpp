@@ -8,18 +8,16 @@
 #define DDON_STUB(name)
 #endif
 
+extern cUnitPtrHolder elf_mInstance_260cd48 __asm__("_ZL9mInstance") __attribute__((visibility("hidden")));
+
 cUnitPtrHolder::~cUnitPtrHolder() {
-    DDON_STUB("cUnitPtrHolder::~cUnitPtrHolder")
-    /* stub */
 }
 
-__attribute__((weak)) cUnitPtrHolder& cUnitPtrHolder::getInstance() {
-    DDON_STUB("cUnitPtrHolder::getInstance")
-    __builtin_unreachable();
+cUnitPtrHolder& cUnitPtrHolder::getInstance() {
+    return elf_mInstance_260cd48;
 }
 
 void cUnitPtrHolder::update() {
-    // Approximate from the ELF
     if (scePthreadMutexLock(&mBufferCS.mCSection) == 0) {
         for (cUnitPtrBase* p = mpHead;;) {
             if (p == nullptr) {

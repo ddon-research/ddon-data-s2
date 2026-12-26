@@ -1,14 +1,15 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <stdio.h>
+#include <system_error>
 #include "aTitle.h"
+#include "Protocol/LoginSession/L2C.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtFile.h"
 #include "../../MT/MtMath.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtRandom.h"
 #include "../../MT/MtString.h"
-#include "Protocol/PacketData/ServerSetting.h"
 #include "aBase.h"
 #include "aMenu.h"
 #include "../../XFramework/cArea.h"
@@ -19,10 +20,15 @@
 #include "cNetSessionManager.h"
 #include "../../XFramework/cResource.h"
 #include "cStageEpvCtrl.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nNet.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "rEffectProvider.h"
+#include "../../XFramework/rGUIMessage.h"
 #include "../../XFramework/rScheduler.h"
+#include "../../XFramework/rSoundStreamRequest.h"
 #include "rWeatherInfo.h"
 #include "res_ptr.h"
 #include "sArchiveManager.h"
@@ -49,6 +55,7 @@
 #include "../../XFramework/sUnit.h"
 #include "sUnitExt.h"
 #include "sWeatherManager.h"
+#include "uGUIServerSelect.h"
 #include "uGUITitle.h"
 #include "../../XFramework/uScheduler.h"
 #ifndef DDON_STUB
@@ -59,14 +66,63 @@ const MtDTI& aTitle::getDTI() const {
     return aTitle::DTI;
 }
 
-__attribute__((noinline)) aTitle::~aTitle() {
-    DDON_STUB("aTitle::~aTitle")
-    /* stub */
+aTitle::aTitle() : mpGUITitle(nullptr), mprTitleBGM(nullptr), mpGUIServerSelect(nullptr) {
+    mArcTicket = sArchiveManager::INVALID_TICKET;
+    mDebugDraw = false;
+    mIsEffectOffOld = false;
+    mpBackScheduler = nullptr;
+    mBackSchedulerNum = 0;
+    mpSysGMDRes = nullptr;
+    mDialogHandle = 0;
+    mFTimer = 0.0f;
+    mInputCursor = 0;
+    memset(mUserID, 0, sizeof(mUserID));
+    mIsFirstOption = false;
+    if (sGUI::getInstance() != nullptr) {
+        static_cast<sGUIExt*>(sGUI::getInstance())->clearQueueAnnounce();
+        static_cast<sGUIExt*>(sGUI::getInstance())->clearAnnounce();
+        static_cast<sGUIExt*>(sGUI::getInstance())->clearInfomation(true);
+        static_cast<sGUIExt*>(sGUI::getInstance())->clearGainInfoQueue();
+    }
 }
 
-__attribute__((weak)) bool aTitle::load() {
-    DDON_STUB("aTitle::load")
-    return {};
+aTitle::~aTitle() {
+}
+
+bool aTitle::load() {
+    bool t0 = this->cArea::load();
+    if (this->cArea::mRno0 == 1) {
+        if (t0) {
+            if (sArchiveManager::getInstance()->isTicketLoadFinish(mArcTicket)) {
+                if (static_cast<sSoundExt*>(sSound::getInstance())->isNoStopStreamArcLoadFinish()) {
+                    this->cArea::mRno0 = 0;
+                    return true;
+                }
+            }
+        }
+    } else {
+        if (this->cArea::mRno0 == 0) {
+            TICKET t1 = sArchiveManager::getInstance()->IssueTicket();
+            mArcTicket = t1;
+            sArchiveManager* t2 = sArchiveManager::getInstance();
+            t2->addTagEx(t1, rArchiveListArray::convTagId("uGUITitle"));
+            sArchiveManager* t3 = sArchiveManager::getInstance();
+            TICKET t4 = mArcTicket;
+            t3->addTagEx(t4, rArchiveListArray::convTagId("systemFlow"));
+            sArchiveManager* t5 = sArchiveManager::getInstance();
+            TICKET t6 = mArcTicket;
+            t5->addTagEx(t6, rArchiveListArray::convTagId("title"));
+            sArchiveManager* t7 = sArchiveManager::getInstance();
+            TICKET t8 = mArcTicket;
+            t7->addTagEx(t8, rArchiveListArray::convTagId("uGUICalibration"));
+            sArchiveManager::getInstance()->attestationTicket(mArcTicket);
+            sSound* t9 = sSound::getInstance();
+            static_cast<sSoundExt*>(t9)->addNoStopStreamArcTicket(rArchiveListArray::convTagId("bgm_system"));
+            this->cArea::mRno0 = 1;
+            return false;
+        }
+    }
+    return false;
 }
 
 __attribute__((weak)) void aTitle::init() {
@@ -79,9 +135,58 @@ __attribute__((weak)) void aTitle::move() {
     /* stub */
 }
 
-__attribute__((weak)) void aTitle::final() {
-    DDON_STUB("aTitle::final")
-    /* stub */
+void aTitle::final() {
+    static_cast<sSoundExt*>(sSound::getInstance())->stopAllStreamEx();
+    static_cast<sSoundExt*>(sSound::getInstance())->stopAllSe();
+    if (mpBackScheduler != nullptr) {
+        mpBackScheduler->kill();
+        mpBackScheduler = nullptr;
+    }
+    mBackSchedulerRes[0].releasePtr();
+    mBackSchedulerRes[1].releasePtr();
+    mBackSchedulerRes[2].releasePtr();
+    mBackSchedulerRes[3].releasePtr();
+    mBackSchedulerRes[4].releasePtr();
+    mBackSchedulerRes[5].releasePtr();
+    mBackSchedulerRes[6].releasePtr();
+    mBackSchedulerRes[7].releasePtr();
+    mBackSchedulerRes[8].releasePtr();
+    mBackSchedulerRes[9].releasePtr();
+    mStageEpvCtrl.releaseEpvCtrl();
+    releaseTitleWeather();
+    if (mprTitleBGM != nullptr) {
+        mprTitleBGM->release();
+        mprTitleBGM = nullptr;
+    }
+    sBrowser::getInstance()->close();
+    this->cAreaExt::final();
+    if (mpGUITitle != nullptr) {
+        mpGUITitle->kill();
+        mpGUITitle = nullptr;
+    }
+    if (mpGUIServerSelect != nullptr) {
+        mpGUIServerSelect->kill();
+        mpGUIServerSelect = nullptr;
+    }
+    if (mpSysGMDRes != nullptr) {
+        mpSysGMDRes->release();
+        mpSysGMDRes = nullptr;
+        cArcLoaderBase* const t0 = sArchiveManager::INVALID_TICKET;
+        if (mArcTicket != t0) {
+            sArchiveManager::getInstance()->returnTicket(mArcTicket);
+            mArcTicket = t0;
+        }
+        static_cast<sUnitExt*>(sUnit::getInstance())->mIsUseCommandCache = true;
+        sUnit::getInstance()->mbDrawCommandCacheEnableUpdate = true;
+    } else {
+        cArcLoaderBase* const t0 = sArchiveManager::INVALID_TICKET;
+        if (mArcTicket != t0) {
+            sArchiveManager::getInstance()->returnTicket(mArcTicket);
+            mArcTicket = t0;
+        }
+        static_cast<sUnitExt*>(sUnit::getInstance())->mIsUseCommandCache = true;
+        sUnit::getInstance()->mbDrawCommandCacheEnableUpdate = true;
+    }
 }
 
 const MtDTI& aTitle::getParentType() {
@@ -92,19 +197,226 @@ MT_CTSTR aTitle::getShaderSegment() {
     return "root";
 }
 
-__attribute__((weak)) s32 aTitle::moveVerCheck() {
-    DDON_STUB("aTitle::moveVerCheck")
-    return {};
+s32 aTitle::moveVerCheck() {
+    static_cast<sGUIExt*>(sGUI::getInstance())->reqDispCommIndicator();
+    s32 v0_3;
+    cNetLoginServer* v0_4;
+    sHttpPatch* v1_4;
+    sHttpPatch* v2_4;
+    switch ((this->cArea::mRno >> 8) & 255u) {
+        case 0:
+        {
+            sHttpPatch::getInstance()->mIsAbort = false;
+            mFTimer = sMain::getInstance()->getFps() * 55.0f;
+            this->cArea::mRno1 = 3;
+            return 0;
+        }
+        case 1:
+        {
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->reqTitleUpdateCheck();
+            this->cArea::mRno1 = 2;
+            return 0;
+        }
+        case 2:
+        {
+            if (static_cast<sNetworkExt*>(sNetwork::getInstance())->moveTitleUpdateCheck()) {
+                this->cArea::mRno1 = 3;
+                return 0;
+            } else {
+                return 0;
+            }
+            break;
+        }
+        case 3:
+        {
+            sHttpPatch::getInstance()->reqExeVerCheck();
+            this->cArea::mRno1 = 4;
+            return 0;
+        }
+        case 4:
+        {
+            if (sHttpPatch::getInstance()->mIsAbort) {
+                v2_4 = sHttpPatch::getInstance();
+                goto region_16e8c;
+            } else {
+                if (0.0f >= mFTimer) {
+                    sHttpPatch::getInstance()->abortUpdate();
+                    v2_4 = sHttpPatch::getInstance();
+                    goto region_16e8c;
+                } else {
+                    mFTimer = mFTimer - sMain::getInstance()->mDeltaTime;
+                    v2_4 = sHttpPatch::getInstance();
+                    goto region_16e8c;
+                }
+            }
+            break;
+        }
+        case 5:
+        {
+            sHttpPatch::getInstance()->reqNormalVerCheck();
+            this->cArea::mRno1 = 6;
+            return 0;
+        }
+        case 6:
+        {
+            if (sHttpPatch::getInstance()->mIsAbort) {
+                v1_4 = sHttpPatch::getInstance();
+                goto region_16eca;
+            } else {
+                if (0.0f >= mFTimer) {
+                    sHttpPatch::getInstance()->abortUpdate();
+                    v1_4 = sHttpPatch::getInstance();
+                    goto region_16eca;
+                } else {
+                    mFTimer = mFTimer - sMain::getInstance()->mDeltaTime;
+                    v1_4 = sHttpPatch::getInstance();
+                    goto region_16eca;
+                }
+            }
+            break;
+        }
+        case 7:
+        {
+            static_cast<sGUIExt*>(sGUI::getInstance())->deleteSystemMsg();
+            v0_4 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getLoginServer();
+            if (sHttpPatch::getInstance()->getErrorCode() != -1) {
+                v0_3 = sHttpPatch::getInstance()->getErrorCode() | 268435456;
+            } else {
+                v0_3 = 1073741829;
+            }
+            break;
+        }
+        case 8:
+        {
+            MtFile::setCurrentPath(sResource::getInstance()->mResourcePath.ptr());
+            return 2;
+        }
+        default:
+        {
+            if (!static_cast<sNetworkExt*>(sNetwork::getInstance())->isDispErrorDialog()) {
+                MtFile::setCurrentPath(sResource::getInstance()->mResourcePath.ptr());
+                return 4;
+            } else {
+                return 0;
+            }
+            break;
+        }
+    }
+    v0_4->reqSpecialError(v0_3, 7, false, false);
+    this->cArea::mRno1 = 9;
+    return 0;
+    region_16eca:;
+    if (v1_4->mNormalVerCheckRno == 99) {
+        if (v1_4->isError()) {
+            this->cArea::mRno = (this->cArea::mRno & 0xFFFF00FFu) | 1792u;
+        } else {
+            this->cArea::mRno = (this->cArea::mRno & 0xFFFF00FFu) | 2048u;
+        }
+    }
+    return 0;
+    region_16e8c:;
+    if (v2_4->mExeVerCheckRno == 99) {
+        if (v2_4->isError()) {
+            this->cArea::mRno1 = 7;
+        } else {
+            if (v2_4->isUpdateExeGameApp()) {
+                this->cArea::mRno = (this->cArea::mRno & 0xFFFF00FFu) | 2048u;
+            } else {
+                this->cArea::mRno = (this->cArea::mRno & 0xFFFF00FFu) | 1280u;
+            }
+        }
+    }
+    return 0;
 }
 
-__attribute__((weak)) s32 aTitle::moveConnectLoginServer() {
-    DDON_STUB("aTitle::moveConnectLoginServer")
-    return {};
+s32 aTitle::moveConnectLoginServer() {
+    s32 ans = 0;
+    if (mRno1 != CONNECT_LOGIN_R1_EXIT_FAILED) {
+        if (static_cast<sNetworkExt*>(sNetwork::getInstance())->isDispErrorDialog()) {
+            mRno1 = CONNECT_LOGIN_R1_EXIT_FAILED;
+        }
+    }
+    switch (mRno1) {
+        case CONNECT_LOGIN_R1_INIT:
+            if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getLoginServer()->isConnectServer()) {
+                mRno1 = CONNECT_LOGIN_R1_EXIT_SUCCESS;
+            } else {
+                mDialogHandle = 0xFFFFFFFF;
+                mRno1 = CONNECT_LOGIN_R1_CONNECT_REQ;
+            }
+            break;
+        case CONNECT_LOGIN_R1_CONNECT_REQ:
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->getLoginServer()->reqConnectServer();
+            mRno1 = CONNECT_LOGIN_R1_CONNECT_WAIT;
+            break;
+        case CONNECT_LOGIN_R1_CONNECT_WAIT:
+            switch (static_cast<sNetworkExt*>(sNetwork::getInstance())->getLoginServer()->connectServerFlow()) {
+                case 2:
+                    mRno1 = CONNECT_LOGIN_R1_EXIT_SUCCESS;
+                    break;
+                case 4:
+                    mRno1 = CONNECT_LOGIN_R1_EXIT_FAILED;
+                    break;
+            }
+            break;
+        case CONNECT_LOGIN_R1_EXIT_SUCCESS:
+            ans = 2;
+            break;
+        default:
+            if (!static_cast<sNetworkExt*>(sNetwork::getInstance())->isDispErrorDialog()) {
+                ans = 4;
+            }
+            break;
+    }
+    return ans;
 }
 
-__attribute__((weak)) s32 aTitle::moveGetGameSetting() {
-    DDON_STUB("aTitle::moveGetGameSetting")
-    return {};
+s32 aTitle::moveGetGameSetting() {
+    // Approximate from the ELF
+    switch ((this->cArea::mRno >> 8) & 255u) {
+        case 0:
+        {
+            mDialogHandle = 0xFFFFFFFF;
+            this->cArea::mRno = (this->cArea::mRno & 0xFFFF00FFu) | 256u;
+            return 0;
+        }
+        case 1:
+        {
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->getLoginServer()->getGameSetting();
+            this->cArea::mRno1 = 2;
+            return 0;
+        }
+        case 2:
+        {
+            if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getLoginServer()->mStatus[10] != sNetworkExt::NET_STAT_REQ) {
+                if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getLoginServer()->mStatus[10] == sNetworkExt::NET_STAT_ERROR) {
+                    this->cArea::mRno = (this->cArea::mRno & 0xFFFF00FFu) | 25344u;
+                    static_cast<sGUIExt*>(sGUI::getInstance())->deleteSystemMsg();
+                    return 0;
+                } else {
+                    this->cArea::mRno = (this->cArea::mRno & 0xFFFF00FFu) | 768u;
+                    nLoginSession::CPacket_L2C_GET_LOGIN_SETTING_RES* t0 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getLoginServer()->getGetGameSettingPacket();
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->mLobbyMemberMaxNum = 100;
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->mCharacterMaxNum = t0->m_LoginSetting.m_ucCharacterNumMax;
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->setClanMemberMax(t0->m_LoginSetting.m_unClanMemberMax);
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->setFriendListMax(t0->m_LoginSetting.m_unFriendListMax);
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->mAFKLogoutTime = t0->m_LoginSetting.m_unNoOperationTimeOutTime;
+                    return 0;
+                }
+            } else {
+                return 0;
+            }
+            break;
+        }
+        case 3:
+        {
+            return 2;
+        }
+        default:
+        {
+            return !static_cast<sNetworkExt*>(sNetwork::getInstance())->isDispErrorDialog() * 4;
+        }
+    }
 }
 
 void aTitle::loadResTitleWeather() {
@@ -164,7 +476,7 @@ void aTitle::loadResTitleWeather() {
     }
 }
 
-__attribute__((weak)) void aTitle::releaseTitleWeather() {
+void aTitle::releaseTitleWeather() {
     if (sWeatherManager::getInstance() == nullptr) {
         return;
     }

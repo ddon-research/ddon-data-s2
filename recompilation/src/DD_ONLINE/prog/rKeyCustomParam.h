@@ -14,6 +14,7 @@ class MtAllocator;
 class MtDTI;
 class MtDataReader;
 class MtObject;
+class cKeyCustom;
 
 // Declarations
 class cKeyCustomParam;
@@ -29,6 +30,7 @@ using u32 = unsigned int;
 
 class cKeyCustomParam : public MtObject
 {
+    friend class cKeyCustom;
 public:
     enum KBM_FLAG_BIT
     {
@@ -203,6 +205,10 @@ inline void* rKeyCustomParam::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline nKeyCustom::OVERLAP_GROUP cKeyCustomParam::getOverlapGroup() const {
+    return static_cast<nKeyCustom::OVERLAP_GROUP>(mOverlapGroup);
+}
 
 inline void cKeyCustomParam::operator delete[](void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cKeyCustomParam::DTI)->memFree(p_addr);

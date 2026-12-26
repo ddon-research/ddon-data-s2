@@ -199,6 +199,12 @@ inline void* MtGeomAABB::operator new(size_t sz, void* p_addr) {
 #include "MtAllocator.h"
 #include "MtMemoryAllocator.h"
 
+inline MtGeomAABB::MtGeomAABB() : MtGeomConvex(TYPE_AABB) {
+}
+
+inline MtGeomAABB::MtGeomAABB(const MtVector3& _minpos, const MtVector3& _maxpos) : MtGeomConvex(TYPE_AABB), mAABB(_minpos, _maxpos) {
+}
+
 inline void MtGeomAABB::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::MtGeomAABB::DTI)->memFree(p_addr);
 }

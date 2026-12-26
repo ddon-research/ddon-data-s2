@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "rEventParam.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -26,7 +27,7 @@ const MtDTI& cEventParam::getDTI() const {
     return cEventParam::DTI;
 }
 
-__attribute__((noinline)) cEventParam::~cEventParam() {
+cEventParam::~cEventParam() {
     this->mOmList.deleteAll(true);
 }
 
@@ -47,7 +48,7 @@ void cEventParam::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mOmList", static_cast<MtObject*>(&mOmList), 0u, 0u);
 }
 
-__attribute__((weak)) void cEventParam::setFileName(const MtString& name) {
+void cEventParam::setFileName(const MtString& name) {
     this->mFname = name;
 }
 
@@ -55,11 +56,7 @@ MT_CTSTR cEventParam::getFileName() const {
     return mFname.ptr();
 }
 
-inline cEventParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cEventParam::MyDTI cEventParam::DTI("cEventParam", &::MtObject::DTI, 80ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cEventParam::MyDTI::newInstance() const {
+MtObject* cEventParam::MyDTI::newInstance() const {
     return new (16u) cEventParam;
 }
 
@@ -75,10 +72,6 @@ void cEventParam::cOmList::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mSetId", &mSetId, 0u, 0u);
 }
 
-inline cEventParam::cOmList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cEventParam::cOmList::MyDTI cEventParam::cOmList::DTI("cEventParam::cOmList", &::MtObject::DTI, 24ul, 0u, 0u);
-
 MtObject* cEventParam::cOmList::MyDTI::newInstance() const {
     return new (16u) cEventParam::cOmList;
 }
@@ -87,7 +80,7 @@ const MtDTI& rEventParam::getDTI() const {
     return rEventParam::DTI;
 }
 
-__attribute__((weak)) bool rEventParam::loadData(MtDataReader& in, cEventParam* pData) {
+bool rEventParam::loadData(MtDataReader& in, cEventParam* pData) {
     if (pData == nullptr) {
         return false;
     }
@@ -122,37 +115,45 @@ u32 rEventParam::getDataVersion() const {
     return 18;
 }
 
-__attribute__((weak)) bool rEventParam::load(MtStream& in) {
-        MtDataReader r(in, 4096);
-        u32 ver;
-        this->readDataValue(r, ver);
-        if (ver != this->getDataVersion()) {
-            return false;
-        }
-        u32 dat_num;
-        this->readDataValue(r, dat_num);
-        this->allocData(dat_num);
-        u32 num = this->mDataNum;
-        if (num != 0) {
-            u32 i = 0;
-            cEventParam* p_dat = this->mpData;
-            do {
-                if (!this->loadData(r, &p_dat[i])) {
-                    return false;
-                }
-                i += 1u;
-            } while (i < num);
-        }
-        return true;
+bool rEventParam::load(MtStream& in) {
+    MtDataReader r(in, 4096);
+    u32 ver;
+    this->readDataValue(r, ver);
+    if (ver != this->getDataVersion()) {
+        return false;
+    }
+    u32 dat_num;
+    this->readDataValue(r, dat_num);
+    this->allocData(dat_num);
+    u32 num = this->mDataNum;
+    if (num != 0) {
+        u32 i = 0;
+        cEventParam* p_dat = this->mpData;
+        do {
+            if (!this->loadData(r, &p_dat[i])) {
+                return false;
+            }
+            i += 1u;
+        } while (i < num);
+    }
+    return true;
 }
+
+MtObject* rEventParam::MyDTI::newInstance() const {
+    return new (16u) rEventParam;
+}
+
+inline cEventParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cEventParam::MyDTI cEventParam::DTI("cEventParam", &::MtObject::DTI, 80ul, 0u, 0u);
 
 inline rEventParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 rEventParam::MyDTI rEventParam::DTI("rEventParam", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
-MtObject* rEventParam::MyDTI::newInstance() const {
-    return new (16u) rEventParam;
-}
+inline cEventParam::cOmList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cEventParam::cOmList::MyDTI cEventParam::cOmList::DTI("cEventParam::cOmList", &::MtObject::DTI, 24ul, 0u, 0u);
 
 template MtTypedArray<cEventParam::cOmList>::~MtTypedArray();
 
@@ -166,6 +167,7 @@ template const cEventParam* rTbl2<cEventParam>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cEventParam>::getDataNum() const;
 
-// Approximate from the ELF
 template rTbl2<cEventParam>::~rTbl2();
+
+template void rTbl2<cEventParam>::allocData(unsigned int);
 

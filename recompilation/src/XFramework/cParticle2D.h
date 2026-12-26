@@ -47,6 +47,7 @@ class cParticle2DMoveCommon;
 class cParticle2DMoveCustom;
 class cParticle2DMoveMul;
 class cPolyline2D;
+class cSprite2D;
 class cTexline2D;
 
 // Type aliases from DWARF
@@ -77,6 +78,8 @@ public:
 
 class cParticle2D
 {
+    friend class cParticle2DGenerator;
+    friend class uEffect2D;
 public:
     enum PTCL_FLAG
     {
@@ -220,6 +223,7 @@ protected:
 
 class cParticle2DGenerator
 {
+    friend class uEffect2D;
 public:
     enum GEN_STATUS
     {
@@ -509,6 +513,7 @@ protected:
 
 class cParticle2DMoveCustom : public cParticle2DMoveCommon
 {
+    friend class uEffect2D;
 public:
     const MtFloat2& getOfs() const;
     void setOfs(const MtFloat2& Ofs);
@@ -590,6 +595,7 @@ protected:
 
 class cModel2D : public cParticle2D
 {
+    friend class cParticle2DGenerator;
 public:
     void initModel(rEffect2D::E2D_PARTICLE_MODEL* pModelParam);
     void initPartsNo(f32 PartsNo, f32 PartsSpeed, u32 PrimitiveNo);
@@ -724,6 +730,48 @@ protected:
     u32 mPolyline04bf : 8;  // offset: 0xc4
 };
 
+class cSprite2D : public cAnimParticle2D
+{
+public:
+    void initColor(const MtColor& Color);
+    void initScaleXY();
+    void initAngle(f32 Angle);
+    void initAngleAdd(f32 AngleAdd);
+    const MtColor& getBaseColor() const;
+    u32 getBaseColorKeyframeRate() const;
+    const MtFloat2& getBaseScaleXY() const;
+    const MtFloat2& getBaseScaleXYAdd() const;
+    const MtColor& getCurColor() const;
+    f32 getAngleAdd();
+    MtColor* getCurColorPtr();
+    void setBaseColor(const MtColor& Color);
+    void setBaseColorKeyframeRate(u32 KeyframeRate);
+    void setBaseScaleXY(const MtFloat2& ScaleXY);
+    void setBaseScaleXYAdd(const MtFloat2& ScaleXYAdd);
+    void setCurColor(const MtColor& Color);
+    void setCurAngle(f32 Angle);
+    void updateColor();
+    bool updateBaseScaleXY();
+    void updateKeyframeBaseScaleXY(const MtFloat2& BaseScaleXY);
+    void updateScaleXY();
+    void updateAngle(f32 AngleAddCoef);
+    MtColor interpolateColor(s32 IntInpRate) const;
+    MtVector4 interpolateParam(f32 InpRate);
+    f32 interpolateAngle(f32 InpRate);
+protected:
+    f32 mScaleX[2];  // offset: 0x88
+    f32 mScaleY[2];  // offset: 0x90
+    f32 mAngle[2];  // offset: 0x98
+    MtColor mColor[2];  // offset: 0xa0
+    MtFloat2 mBaseScaleXY;  // offset: 0xa8
+    MtFloat2 mBaseScaleXYAdd;  // offset: 0xb0
+    MtColor mBaseColor;  // offset: 0xb8
+    f32 mAngleAdd;  // offset: 0xbc
+    u32 mBaseColorKeyframeRate : 16;  // offset: 0xc0
+    u32 mSprite16ba : 16;  // offset: 0xc0
+    u32 mSprite32bc;  // offset: 0xc4
+};
+
 class cTexline2D : public cAnimParticle2D
 {
 public:
@@ -766,4 +814,651 @@ protected:
 
 inline u32 cParticle2DGenerator::getGeneratorNo() const {
     return this->mGeneratorNo;
+}
+
+inline const MtColor& cLine2D::getBaseHeadColor() const {
+    return mBaseHeadColor;
+}
+
+inline u32 cLine2D::getBaseHeadColorKeyframeRate() const {
+    return mBaseHeadColorKeyframeRate;
+}
+
+inline const MtColor& cLine2D::getBasePlaceColor() const {
+    return mBasePlaceColor;
+}
+
+inline u32 cLine2D::getBasePlaceColorKeyframeRate() const {
+    return mBasePlaceColorKeyframeRate;
+}
+
+inline MtColor* cLine2D::getCurColorPtr() {
+    return mColor[mCurDataIndex];
+}
+
+inline const MtColor& cLine2D::getCurHeadColor() const {
+    return mColor[mCurDataIndex][0];
+}
+
+inline const MtColor& cLine2D::getCurPlaceColor() const {
+    return mColor[mCurDataIndex][1];
+}
+
+inline void cLine2D::initHeadColor(const MtColor& Color) {
+    mColor[0][0] = mColor[1][0] = Color;
+}
+
+inline void cLine2D::initLine(rEffect2D::E2D_PARTICLE_LINE* pLineParam) {
+    mLineType = pLineParam->LineType;
+    mLineOfsNum = pLineParam->LineOfsNum;
+    mColorPlaceNo = pLineParam->ColorPlaceNo;
+    mColorPlaceType = pLineParam->ColorPlaceType;
+}
+
+inline void cLine2D::initPlaceColor(const MtColor& Color) {
+    mColor[0][1] = mColor[1][1] = Color;
+}
+
+inline bool cLine2D::isColorPlace() const {
+    return mColorPlaceType != 0;
+}
+
+inline void cLine2D::setBaseHeadColor(const MtColor& Color) {
+    mBaseHeadColor = Color;
+}
+
+inline void cLine2D::setBaseHeadColorKeyframeRate(u32 KeyframeRate) {
+    mBaseHeadColorKeyframeRate = KeyframeRate;
+}
+
+inline void cLine2D::setBasePlaceColor(const MtColor& Color) {
+    mBasePlaceColor = Color;
+}
+
+inline void cLine2D::setBasePlaceColorKeyframeRate(u32 KeyframeRate) {
+    mBasePlaceColorKeyframeRate = KeyframeRate;
+}
+
+inline void cLine2D::setCurHeadColor(const MtColor& Color) {
+    mColor[mCurDataIndex][0] = Color;
+}
+
+inline void cLine2D::setCurPlaceColor(const MtColor& Color) {
+    mColor[mCurDataIndex][1] = Color;
+}
+
+inline void cLine2D::updateHeadColor() {
+    mColor[mCurDataIndex][0] = mBaseHeadColor;
+}
+
+inline void cLine2D::updatePlaceColor() {
+    mColor[mCurDataIndex][1] = mBasePlaceColor;
+}
+
+inline void cParticle2D::addFlag(u32 Flag) {
+    mFlag |= Flag;
+}
+
+inline void* cParticle2D::calcOffset(u32 Offset) {
+    return reinterpret_cast<u8*>(this) + Offset;
+}
+
+inline void cParticle2D::constructParam(cParticle2D* pPrev, cParticle2D* pNext, u32 No) {
+    mpPrev = pPrev;
+    mpNext = pNext;
+    mParticleNo = No;
+    mEnableFlag = 0;
+}
+
+inline void cParticle2D::enableStatus(u32 Status) {
+    mStatus |= Status;
+}
+
+inline f32 cParticle2D::getBaseScale() const {
+    return mBaseScale;
+}
+
+inline f32 cParticle2D::getBaseScaleAdd() const {
+    // unproven
+    return mBaseScaleAdd;
+}
+
+inline u32 cParticle2D::getCurDataIndex() const {
+    return mCurDataIndex;
+}
+
+inline u32* cParticle2D::getCurIntIntensityPtr() {
+    return &mIntensity[mCurDataIndex];
+}
+
+inline u32 cParticle2D::getCurIntensity() {
+    return mIntensity[mCurDataIndex];
+}
+
+inline const MtFloat2& cParticle2D::getCurPos() const {
+    return mPos[mCurDataIndex];
+}
+
+inline u32 cParticle2D::getFlag() const {
+    return mFlag;
+}
+
+inline f32 cParticle2D::getIntensityKeyframeRate() const {
+    // unproven
+    return mIntensityKeyframeRate;
+}
+
+inline f32 cParticle2D::getLifeRate() {
+    return mLifeRate;
+}
+
+inline u32 cParticle2D::getLineOfsNum() const {
+    return mLineOfsNum;
+}
+
+inline u32 cParticle2D::getLineType() const {
+    return mLineType;
+}
+
+inline cParticle2D* cParticle2D::getNext() const {
+    // unproven
+    return mpNext;
+}
+
+inline u32 cParticle2D::getOldDataIndex() const {
+    return mOldDataIndex;
+}
+
+inline cParticle2D* cParticle2D::getPrev() const {
+    // unproven
+    return mpPrev;
+}
+
+inline u32 cParticle2D::getStatus() const {
+    return mStatus;
+}
+
+inline u32 cParticle2D::getTimer() const {
+    // unproven
+    return mTimer;
+}
+
+inline void cParticle2D::initIntIntensity(u32 Intensity) {
+    mIntensity[0] = mIntensity[1] = Intensity;
+}
+
+inline void cParticle2D::initIntensity(u32 Intensity) {
+    mBaseIntensity = mIntensity[0] = mIntensity[1] = Intensity;
+}
+
+inline void cParticle2D::initIntensityKeyframeRate(f32 Rate) {
+    mIntensityKeyframeRate = Rate;
+}
+
+inline void cParticle2D::initMaterial(u32 No, u32 BlendState, u32 AnimFlag, u32 PrimAttribute) {
+    // unproven
+    u64 data;
+    [](nPrim::Material& material, u32 bs, u32 attr, u32 trans) {
+        material.data = 0;
+        material.bs_idx = bs;
+        material.transform = trans;
+        material.attribute = attr;
+    }(reinterpret_cast<nPrim::Material&>(data), BlendState, PrimAttribute, ((AnimFlag >> 8) & 3) | ((AnimFlag >> 10) & 4));
+    mMaterial[No].data = data;
+    mMaterial[No].tex_handle = 0;
+}
+
+inline void cParticle2D::initPos(const MtFloat2& Pos) {
+    mPos[0] = mPos[1] = Pos;
+}
+
+inline void cParticle2D::kill() {
+    // unproven
+    mEnableFlag = 0;
+}
+
+inline void cParticle2D::prefetch3() {
+    if (mpNext != nullptr) {
+        __builtin_prefetch(mpNext, 0, 3);
+        __builtin_prefetch(mpNext, 0, 3);
+        __builtin_prefetch(mpNext, 0, 3);
+    }
+}
+
+inline void cParticle2D::prefetch4() {
+    if (mpNext != nullptr) {
+        __builtin_prefetch(mpNext, 0, 3);
+        __builtin_prefetch(mpNext, 0, 3);
+        __builtin_prefetch(mpNext, 0, 3);
+        __builtin_prefetch(mpNext, 0, 3);
+    }
+}
+
+inline void cParticle2D::setBaseIntensity(u32 Intensity) {
+    // unproven
+    mBaseIntensity = Intensity;
+}
+
+inline void cParticle2D::setBaseScale(f32 Scale) {
+    mBaseScale = Scale;
+}
+
+inline void cParticle2D::setBaseScaleAdd(f32 ScaleAdd) {
+    mBaseScaleAdd = ScaleAdd;
+}
+
+inline void cParticle2D::setCurPos(const MtFloat2& Pos) {
+    mPos[mCurDataIndex] = Pos;
+}
+
+inline void cParticle2D::setLifeRate(f32 LifeRate) {
+    mLifeRate = LifeRate;
+}
+
+inline void cParticle2D::setNext(cParticle2D* pNext) {
+    // unproven
+    mpNext = pNext;
+}
+
+inline void cParticle2D::setPrev(cParticle2D* pPrev) {
+    // unproven
+    mpPrev = pPrev;
+}
+
+inline void cParticle2D::start(u32 SetNo) {
+    // unproven
+    mSetNo = SetNo;
+    mEnableFlag = 1;
+    mCurDataIndex = 0;
+    mOldDataIndex = 1;
+    mStatus = 0;
+    mTimer = 0;
+    mLifeRate = 1.0f;
+}
+
+inline void cParticle2D::update(u32 Flag) {
+    mCurDataIndex ^= 1u;
+    mOldDataIndex ^= 1u;
+    mPos[mCurDataIndex] = mPos[mOldDataIndex];
+    mFlag = Flag;
+    mTimer++;
+}
+
+inline bool cParticle2D::updateBaseScale(f32 BaseScaleAddCoef) {
+    // unproven
+    mBaseScale += mBaseScaleAdd;
+    if (mBaseScale <= 0.0f) {
+        return false;
+    }
+    mBaseScaleAdd *= BaseScaleAddCoef;
+    return true;
+}
+
+inline void cParticle2D::updateIntensity() {
+    // unproven
+    mIntensity[mCurDataIndex] = mBaseIntensity;
+}
+
+inline void cParticle2DGenerator::applyWorldOffset(const MtVector3& Offset) {
+    mWorldPos += Offset;
+}
+
+inline MtColor cParticle2DGenerator::calcLifeColor(MtColor Color, f32 LifeRate) {
+    if (mLifeType != rEffect2D::LIFE_TYPE_NONE) {
+        s32 rate = static_cast<s32>(LifeRate * 256.0f);
+        switch (mLifeType) {
+        case rEffect2D::LIFE_TYPE_FRAME_ALPHA:
+        case rEffect2D::LIFE_TYPE_KEYFRAME_ALPHA:
+        case rEffect2D::LIFE_TYPE_HIDEFRAME_ALPHA:
+        case rEffect2D::LIFE_TYPE_CURVEFRAME_ALPHA:
+            Color.a = (Color.a * rate) >> 8;
+            break;
+        case rEffect2D::LIFE_TYPE_FRAME_COLOR:
+        case rEffect2D::LIFE_TYPE_KEYFRAME_COLOR:
+        case rEffect2D::LIFE_TYPE_HIDEFRAME_COLOR:
+        case rEffect2D::LIFE_TYPE_CURVEFRAME_COLOR:
+            Color.r = (Color.r * rate) >> 8;
+            Color.g = (Color.g * rate) >> 8;
+            Color.b = (Color.b * rate) >> 8;
+            break;
+        }
+    }
+    return Color;
+}
+
+inline u32 cParticle2DGenerator::getLifeType() const {
+    return mLifeType;
+}
+
+inline u32 cParticle2DGenerator::getMoveType() const {
+    return mMoveType;
+}
+
+inline cParticle2D* cParticle2DGenerator::getParticle(u32 No) {
+    return reinterpret_cast<cParticle2D*>(mpParticleBuff + mParticleTotalSize * No);
+}
+
+inline u32 cParticle2DGenerator::getParticleType() const {
+    return mParticleType;
+}
+
+inline u32 cParticle2DGenerator::getRand() {
+    return MtMath::randomT(++mRandCtr);
+}
+
+inline f32 cParticle2DGenerator::getRandF() {
+    return MtMath::randomTF(++mRandCtr);
+}
+
+inline u32 cParticle2DGenerator::getRandFix8() {
+    u32 rand = getRand();
+    return (rand & 0xff) != 0 ? rand & 0xff : rand & 0x100;
+}
+
+inline const MtFloat2& cParticle2DGenerator::getScreenPos() const {
+    return mScreenPos;
+}
+
+inline u32 cParticle2DGenerator::getTimer() const {
+    // unproven
+    return mTimer;
+}
+
+inline void cParticle2DGenerator::setKeepHoldFlag(u32 Flag) {
+    mKeepHoldFlag = Flag;
+}
+
+inline void cParticle2DGenerator::updateDataIndex() {
+    mCurDataIndex ^= 1;
+    mOldDataIndex ^= 1;
+}
+
+inline cParticle2DGenerator::ParticleParam::ParticleParam() {
+    mOfs = mDir = MtFloat2::Zero;
+}
+
+inline void cParticle2DMoveCommon::setDir(const MtFloat2& Dir) {
+    mDir = Dir;
+}
+
+inline const MtFloat2& cParticle2DMoveCustom::getOfs() const {
+    // unproven
+    return mOfs;
+}
+
+inline void cParticle2DMoveCustom::setOfs(const MtFloat2& Ofs) {
+    // unproven
+    mOfs = Ofs;
+}
+
+inline const MtColor& cPolyline2D::getBaseHeadColor() const {
+    return mBaseHeadColor;
+}
+
+inline u32 cPolyline2D::getBaseHeadColorKeyframeRate() const {
+    return mBaseHeadColorKeyframeRate;
+}
+
+inline f32 cPolyline2D::getBaseHeadSize() const {
+    return mBaseHeadSize;
+}
+
+inline f32 cPolyline2D::getBaseHeadSizeAdd() const {
+    return mBaseHeadSizeAdd;
+}
+
+inline const MtColor& cPolyline2D::getBasePlaceColor() const {
+    return mBasePlaceColor;
+}
+
+inline u32 cPolyline2D::getBasePlaceColorKeyframeRate() const {
+    return mBasePlaceColorKeyframeRate;
+}
+
+inline f32 cPolyline2D::getBasePlaceSize() const {
+    return mBasePlaceSize;
+}
+
+inline f32 cPolyline2D::getBasePlaceSizeAdd() const {
+    return mBasePlaceSizeAdd;
+}
+
+inline MtColor* cPolyline2D::getCurColorPtr() {
+    return mColor[mCurDataIndex];
+}
+
+inline const MtColor& cPolyline2D::getCurHeadColor() const {
+    return mColor[mCurDataIndex][0];
+}
+
+inline f32 cPolyline2D::getCurHeadSize() const {
+    return mHeadSize[mCurDataIndex];
+}
+
+inline bool cPolyline2D::isColorPlace() const {
+    return mColorPlaceType != 0;
+}
+
+inline bool cPolyline2D::isSizePlace() const {
+    return mSizePlaceType != 0;
+}
+
+inline void cPolyline2D::setBaseHeadColor(const MtColor& Color) {
+    mBaseHeadColor = Color;
+}
+
+inline void cPolyline2D::setBaseHeadSize(f32 Size) {
+    mBaseHeadSize = Size;
+}
+
+inline void cPolyline2D::setBasePlaceColor(const MtColor& Color) {
+    mBasePlaceColor = Color;
+}
+
+inline void cPolyline2D::setBasePlaceSize(f32 Size) {
+    mBasePlaceSize = Size;
+}
+
+inline void cPolyline2D::setCurHeadColor(const MtColor& Color) {
+    mColor[mCurDataIndex][0] = Color;
+}
+
+inline void cPolyline2D::setCurHeadSize(f32 Size) {
+    mHeadSize[mCurDataIndex] = Size;
+}
+
+inline void cPolyline2D::setCurPlaceColor(const MtColor& Color) {
+    mColor[mCurDataIndex][1] = Color;
+}
+
+inline void cPolyline2D::setCurPlaceSize(f32 Size) {
+    mPlaceSize[mCurDataIndex] = Size;
+}
+
+inline void cPolyline2D::updateHeadColor() {
+    mColor[mCurDataIndex][0] = mBaseHeadColor;
+}
+
+inline void cPolyline2D::updatePlaceColor() {
+    mColor[mCurDataIndex][1] = mBasePlaceColor;
+}
+
+inline f32 cSprite2D::getAngleAdd() {
+    return mAngleAdd;
+}
+
+inline const MtColor& cSprite2D::getBaseColor() const {
+    return mBaseColor;
+}
+
+inline u32 cSprite2D::getBaseColorKeyframeRate() const {
+    return mBaseColorKeyframeRate;
+}
+
+inline const MtFloat2& cSprite2D::getBaseScaleXYAdd() const {
+    return mBaseScaleXYAdd;
+}
+
+inline const MtColor& cSprite2D::getCurColor() const {
+    return mColor[mCurDataIndex];
+}
+
+inline MtColor* cSprite2D::getCurColorPtr() {
+    return &mColor[mCurDataIndex];
+}
+
+inline void cSprite2D::initAngle(f32 Angle) {
+    mAngle[0] = mAngle[1] = Angle;
+}
+
+inline void cSprite2D::initAngleAdd(f32 AngleAdd) {
+    mAngleAdd = AngleAdd;
+}
+
+inline void cSprite2D::initColor(const MtColor& Color) {
+    mColor[0] = mColor[1] = Color;
+}
+
+inline void cSprite2D::initScaleXY() {
+    mScaleX[0] = mScaleX[1] = mBaseScaleXY.x * mBaseScale;
+    mScaleY[0] = mScaleY[1] = mBaseScaleXY.y * mBaseScale;
+}
+
+inline void cSprite2D::setBaseColor(const MtColor& Color) {
+    mBaseColor = Color;
+}
+
+inline void cSprite2D::setBaseColorKeyframeRate(u32 KeyframeRate) {
+    mBaseColorKeyframeRate = KeyframeRate;
+}
+
+inline void cSprite2D::setBaseScaleXY(const MtFloat2& ScaleXY) {
+    mBaseScaleXY = ScaleXY;
+}
+
+inline void cSprite2D::setBaseScaleXYAdd(const MtFloat2& ScaleXYAdd) {
+    mBaseScaleXYAdd = ScaleXYAdd;
+}
+
+inline void cSprite2D::setCurAngle(f32 Angle) {
+    mAngle[mCurDataIndex] = Angle;
+}
+
+inline void cSprite2D::setCurColor(const MtColor& Color) {
+    mColor[mCurDataIndex] = Color;
+}
+
+inline void cSprite2D::updateAngle(f32 AngleAddCoef) {
+    mAngle[mCurDataIndex] = mAngle[mOldDataIndex] + mAngleAdd;
+    mAngleAdd *= AngleAddCoef;
+}
+
+inline bool cSprite2D::updateBaseScaleXY() {
+    mBaseScaleXY.x += mBaseScaleXYAdd.x;
+    if (mBaseScaleXY.x <= 0.0f) {
+        return false;
+    }
+    mBaseScaleXY.y += mBaseScaleXYAdd.y;
+    if (mBaseScaleXY.y <= 0.0f) {
+        return false;
+    }
+    return true;
+}
+
+inline void cSprite2D::updateColor() {
+    mColor[mCurDataIndex] = mBaseColor;
+}
+
+inline void cSprite2D::updateKeyframeBaseScaleXY(const MtFloat2& BaseScaleXY) {
+    mBaseScaleXY = BaseScaleXY;
+    if (mBaseScaleXY.x < 0.0f) {
+        mBaseScaleXY.x = 0.0f;
+    }
+    if (mBaseScaleXY.y < 0.0f) {
+        mBaseScaleXY.y = 0.0f;
+    }
+}
+
+inline void cSprite2D::updateScaleXY() {
+    mScaleX[mCurDataIndex] = mBaseScaleXY.x * mBaseScale;
+    mScaleY[mCurDataIndex] = mBaseScaleXY.y * mBaseScale;
+}
+
+inline const MtColor& cTexline2D::getBaseHeadColor() const {
+    return mBaseHeadColor;
+}
+
+inline u32 cTexline2D::getBaseHeadColorKeyframeRate() const {
+    return mBaseHeadColorKeyframeRate;
+}
+
+inline const MtColor& cTexline2D::getBasePlaceColor() const {
+    return mBasePlaceColor;
+}
+
+inline u32 cTexline2D::getBasePlaceColorKeyframeRate() const {
+    return mBasePlaceColorKeyframeRate;
+}
+
+inline MtColor* cTexline2D::getCurColorPtr() {
+    return mColor[mCurDataIndex];
+}
+
+inline const MtColor& cTexline2D::getCurHeadColor() const {
+    return mColor[mCurDataIndex][0];
+}
+
+inline const MtColor& cTexline2D::getCurPlaceColor() const {
+    return mColor[mCurDataIndex][1];
+}
+
+inline void cTexline2D::initHeadColor(const MtColor& Color) {
+    mColor[0][0] = mColor[1][0] = Color;
+}
+
+inline void cTexline2D::initPlaceColor(const MtColor& Color) {
+    mColor[0][1] = mColor[1][1] = Color;
+}
+
+inline void cTexline2D::initTexline(rEffect2D::E2D_PARTICLE_TEXLINE* pTexlineParam) {
+    mLineType = pTexlineParam->LineType;
+    mLineOfsNum = pTexlineParam->LineOfsNum;
+    mColorPlaceNo = pTexlineParam->ColorPlaceNo;
+    mColorPlaceType = pTexlineParam->ColorPlaceType;
+}
+
+inline bool cTexline2D::isColorPlace() const {
+    return mColorPlaceType != 0;
+}
+
+inline void cTexline2D::setBaseHeadColor(const MtColor& Color) {
+    mBaseHeadColor = Color;
+}
+
+inline void cTexline2D::setBaseHeadColorKeyframeRate(u32 KeyframeRate) {
+    mBaseHeadColorKeyframeRate = KeyframeRate;
+}
+
+inline void cTexline2D::setBasePlaceColor(const MtColor& Color) {
+    mBasePlaceColor = Color;
+}
+
+inline void cTexline2D::setBasePlaceColorKeyframeRate(u32 KeyframeRate) {
+    mBasePlaceColorKeyframeRate = KeyframeRate;
+}
+
+inline void cTexline2D::setCurHeadColor(const MtColor& Color) {
+    mColor[mCurDataIndex][0] = Color;
+}
+
+inline void cTexline2D::setCurPlaceColor(const MtColor& Color) {
+    mColor[mCurDataIndex][1] = Color;
+}
+
+inline void cTexline2D::updateHeadColor() {
+    mColor[mCurDataIndex][0] = mBaseHeadColor;
+}
+
+inline void cTexline2D::updatePlaceColor() {
+    mColor[mCurDataIndex][1] = mBasePlaceColor;
 }

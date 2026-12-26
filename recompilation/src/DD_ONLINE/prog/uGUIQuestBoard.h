@@ -222,13 +222,45 @@ inline uGUIQuestBoard::cListInfo::cListInfo() : uGUIBase::cScrollListInfoBase(0.
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "sMenu.h"
+#include "sQuestManagerExt.h"
 
 inline MtAllocator* uGUIQuestBoard::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIQuestBoard::DTI);
 }
 
+inline nQuest::cGUIBoardData* uGUIQuestBoard::getIndexData() {
+    cListInfo* pInfo = static_cast<cListInfo*>(mList.mListCtrl.getInfo(mList.mListCtrl.getListPos()));
+    if (pInfo != nullptr) {
+        return pInfo->mpData;
+    }
+    return nullptr;
+}
+
 inline void* uGUIQuestBoard::operator new(size_t sz, u32 align) {
     return uGUIQuestBoard::getAllocator()->memAlloc(sz, align, uGUIQuestBoard::DTI.getID());
+}
+
+inline void uGUIQuestBoard::setListSequence(uGUIQuestBoardBase::cListItem* pItem, nQuest::cGUIBoardData* pData, u32 index) {
+    if (pItem != nullptr && pData != nullptr) {
+        const bool isFocus = index == mList.mListCtrl.getListPos();
+        const bool isEnable = pData->isEnableOrder();
+        const u32 seq_id = isEnable ? (isFocus ? 4u : 1u) : 7u;
+        setSequenceId(pItem->mpInstAnimLv, seq_id, true);
+        setSequenceId(pItem->mpInstAnimTitle, seq_id, true);
+    }
+}
+
+inline void uGUIQuestBoard::updateOnlineShop() {
+    if (sMenu::getInstance()->getMenuOnlineShop()->moveMenuOnlineShop() != 0) {
+        setFlowId(FLOW_LIST);
+    }
+}
+
+inline void uGUIQuestBoard::updateOrderWait() {
+    if (sQuestManagerExt::getInstance()->isFinishedOrderLightQuest()) {
+        setFlowId(FLOW_LIST_INIT);
+    }
 }
 
 inline void uGUIQuestBoard::operator delete(void* p_addr) {

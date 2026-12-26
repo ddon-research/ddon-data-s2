@@ -131,6 +131,9 @@ inline cShlParamFollowMove::cShlParamFollowMove() {
     this->followLimitId = static_cast<nShlBase::LIMIT_FOLLOW>(-1);
 }
 
+inline cShlParamFollowMove::~cShlParamFollowMove() {
+}
+
 inline void* uShlFollowMove::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -138,6 +141,10 @@ inline void* uShlFollowMove::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline void uShlFollowMove::setConstOwner(uDDOModel* pConst) {
+    mpConstOwner = pConst;
+}
 
 inline void* cShlParamFollowMove::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cShlParamFollowMove::DTI)->memAlloc(sz, align, ::cShlParamFollowMove::DTI.::MtDTI::getID());

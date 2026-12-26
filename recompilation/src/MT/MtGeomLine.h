@@ -125,6 +125,9 @@ inline void* MtGeomLine::operator new(size_t sz, void* p_addr) {
 #include "MtAllocator.h"
 #include "MtMemoryAllocator.h"
 
+inline MtGeomLine::MtGeomLine() : MtGeometry(MtGeometry::TYPE_NULL) {
+}
+
 inline void MtGeomLine::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::MtGeomLine::DTI)->memFree(p_addr);
 }

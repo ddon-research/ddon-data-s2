@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIQuestDelivery.h"
 #include "Protocol/PacketData/Item.h"
 #include "../../MT/MtAllocator.h"
@@ -21,7 +22,10 @@
 #include "../../XFramework/cResource.h"
 #include "cUIObject.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nQuest.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -45,8 +49,7 @@ const MtDTI& uGUIQuestDelivery::getDTI() const {
     return uGUIQuestDelivery::DTI;
 }
 
-__attribute__((noinline)) uGUIQuestDelivery::~uGUIQuestDelivery() {
-    // Approximate from the ELF
+uGUIQuestDelivery::~uGUIQuestDelivery() {
     if (mpGMDDeliveryRes != nullptr) {
         mpGMDDeliveryRes->release();
         mpGMDDeliveryRes = nullptr;
@@ -260,9 +263,51 @@ void uGUIQuestDelivery::updateExit() {
     end();
 }
 
-__attribute__((weak)) void uGUIQuestDelivery::setFlowId(u32 flow_id) {
-    DDON_STUB("uGUIQuestDelivery::setFlowId")
-    /* stub */
+void uGUIQuestDelivery::setFlowId(u32 flow_id) {
+    const u32 flow_old = mFlowId;
+    mFlowId = flow_id;
+    if (mpCtrlDecide != nullptr) {
+        mpCtrlDecide->orCtrlF(cControl::CTRLF_DISABLEKEY);
+    }
+    if (mpCtrlCancel != nullptr) {
+        mpCtrlCancel->orCtrlF(cControl::CTRLF_DISABLEKEY);
+    }
+    mQuest.mListCtrl.setEnableKey(false);
+    mQuest.mListCtrl.setAutoDispCursorPointer(false);
+    switch (mFlowId) {
+    case FLOW_LIST_INIT:
+        if (mpCtrlCancel != nullptr) {
+            mpCtrlCancel->clrCtrlF(cControl::CTRLF_DISABLEKEY);
+        }
+        initList();
+        break;
+    case FLOW_LIST:
+        setDraw(true);
+        if (mpCtrlDecide != nullptr) {
+            mpCtrlDecide->clrCtrlF(cControl::CTRLF_DISABLEKEY);
+        }
+        if (mpCtrlCancel != nullptr) {
+            mpCtrlCancel->clrCtrlF(cControl::CTRLF_DISABLEKEY);
+        }
+        if (flow_old != FLOW_LIST_INIT) {
+            initList();
+        }
+        adjustListCursor();
+        break;
+    case FLOW_DELIVERY:
+        setDraw(true);
+        initDelivery();
+        setupDelivery();
+        break;
+    case FLOW_DELIVERY_COMPLETE:
+        setupDeliveryComplete();
+        break;
+    case FLOW_END:
+        setDraw(false);
+        setNextFunc(&uGUIQuestDelivery::updateExit);
+        break;
+    }
+    setupWindowActive();
 }
 
 void uGUIQuestDelivery::initList() {
@@ -278,7 +323,7 @@ void uGUIQuestDelivery::initList() {
     mQuest.mGuide.setVisible(true);
 }
 
-__attribute__((weak)) void uGUIQuestDelivery::updateListInit() {
+void uGUIQuestDelivery::updateListInit() {
     if (!sQuestManagerExt::getInstance()->isUpdateIndexListForOrder()) {
         createList();
         if (sQuestManagerExt::getInstance()->isEnableDeliveryLightQuest()) {
@@ -308,7 +353,6 @@ __attribute__((weak)) void uGUIQuestDelivery::createList() {
 }
 
 void uGUIQuestDelivery::setupListItem(uGUIBase::cScrollListItemBase* pItemBase, uGUIBase::cScrollListInfoBase* pInfoBase, u32 index) {
-    // Approximate from the ELF
     if (pItemBase == nullptr) {
         return;
     }
@@ -362,9 +406,33 @@ __attribute__((weak)) void uGUIQuestDelivery::setupDelivery() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIQuestDelivery::updateDelivery() {
-    DDON_STUB("uGUIQuestDelivery::updateDelivery")
-    /* stub */
+void uGUIQuestDelivery::updateDelivery() {
+    if (mpGUIGiveAndTake == nullptr) {
+        return;
+    }
+    bool isChange = false;
+    const MtTypedArray<uGUIGiveAndTake::cItemGiveList>& give_list = mpGUIGiveAndTake->mItemGiveList;
+    if (mTempGiveList.length() == give_list.length()) {
+        for (u32 i = 0; i < mTempGiveList.length(); i++) {
+            if (mTempGiveList[i]->mItemNum != give_list[i]->mItemNum || mTempGiveList[i]->mItemUID != give_list[i]->mItemUID) {
+                isChange = true;
+                break;
+            }
+        }
+    } else {
+        isChange = true;
+    }
+    if (isChange) {
+        setupDelivery();
+        uGUIGiveAndTake::cItemGiveList* pGive;
+        mTempGiveList.deleteAll(true);
+        for (u32 i = 0; i < give_list.length(); i++) {
+            pGive = new (16u) uGUIGiveAndTake::cItemGiveList();
+            pGive->mItemNum = give_list[i]->mItemNum;
+            pGive->mItemUID = give_list[i]->mItemUID;
+            mTempGiveList.add(pGive);
+        }
+    }
 }
 
 __attribute__((weak)) void uGUIQuestDelivery::decideDelivery() {
@@ -372,12 +440,290 @@ __attribute__((weak)) void uGUIQuestDelivery::decideDelivery() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIQuestDelivery::updateDeliveryWait() {
-    DDON_STUB("uGUIQuestDelivery::updateDeliveryWait")
-    /* stub */
+void uGUIQuestDelivery::updateDeliveryWait() {
+    // Approximate from the ELF
+    u32 v2_0;
+    if (!sQuestManagerExt::getInstance()->isReqDeliverItem()) {
+        if (static_cast<sNetworkExt*>(sNetwork::getInstance())->isDispErrorDialog()) {
+            return;
+        } else {
+            if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mStatus[158] != sNetworkExt::NET_STAT_SUCCESS) {
+                v2_0 = mDeliveryList.mLength;
+            } else {
+                if (mDeliveryList.mLength != 0) {
+                    u32 v0_0 = mDeliveryList.mLength;
+                    unsigned int i0_3 = 0;
+                    u32 v1_0;
+                    for (;;) {
+                        MtObject* t0 = mDeliveryList.getBuffer()[static_cast<int>(i0_3)];
+                        if (t0 == nullptr) {
+                            v1_0 = v0_0;
+                        } else {
+                            sGUI* t1 = sGUI::getInstance();
+                            MT_CTSTR t2 = static_cast<sGUIExt*>(t1)->getMsgFromIdxInfo(mpGMDDeliveryRes, 6u);
+                            cDeliveryItem* pItem = static_cast<cDeliveryItem*>(t0);
+                            u32 t3 = pItem->mItemNum;
+                            static_cast<sGUIExt*>(t1)->requestAnnounce(t2, 0u, static_cast<cDeliveryItem*>(t0)->mItemName.ptr(), static_cast<MT_CTSTR>(nullptr), 0u, t3, true);
+                            v1_0 = mDeliveryList.mLength;
+                        }
+                        if ((i0_3 + 1u) < v1_0) {
+                            v0_0 = v1_0;
+                            i0_3 += 1u;
+                        } else {
+                            v2_0 = v1_0;
+                            break;
+                        }
+                    }
+                } else {
+                    if (mDeliveryList.mpArray != nullptr) {
+                        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mDeliveryList.mpArray));
+                    }
+                    mDeliveryList.mpArray = nullptr;
+                    mDeliveryList.mBufsiz = 0;
+                    mDeliveryList.mLength = 0;
+                    if (mMode != 1) {
+                        sGame* t4 = sGame::getInstance();
+                        if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(reinterpret_cast<char*>(t4) + t4->getSelfMemberIndex()) + 216)) != 0) {
+                            if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mLeaderCharacterId == static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mLobbyCharacterId) {
+                                if (mpIndexData != nullptr) {
+                                    if (mpIndexData->checkComplete()) {
+                                        setFlowId(5u);
+                                    } else {
+                                        if (mMode == 1) {
+                                            setFlowId(1u);
+                                        } else {
+                                            setFlowId(6u);
+                                        }
+                                    }
+                                } else {
+                                    if (mMode == 1) {
+                                        setFlowId(1u);
+                                    } else {
+                                        setFlowId(6u);
+                                    }
+                                }
+                            } else {
+                                if (mMode == 1) {
+                                    setFlowId(1u);
+                                } else {
+                                    setFlowId(6u);
+                                }
+                            }
+                        } else {
+                            if (mpIndexData != nullptr) {
+                                if (mpIndexData->checkComplete()) {
+                                    setFlowId(5u);
+                                } else {
+                                    if (mMode == 1) {
+                                        setFlowId(1u);
+                                    } else {
+                                        setFlowId(6u);
+                                    }
+                                }
+                            } else {
+                                if (mMode == 1) {
+                                    setFlowId(1u);
+                                } else {
+                                    setFlowId(6u);
+                                }
+                            }
+                        }
+                    } else {
+                        if (mpIndexData != nullptr) {
+                            if (mpIndexData->checkComplete()) {
+                                setFlowId(5u);
+                            } else {
+                                if (mMode == 1) {
+                                    setFlowId(1u);
+                                } else {
+                                    setFlowId(6u);
+                                }
+                            }
+                        } else {
+                            if (mMode == 1) {
+                                setFlowId(1u);
+                            } else {
+                                setFlowId(6u);
+                            }
+                        }
+                    }
+                    return;
+                }
+            }
+        }
+    } else {
+        return;
+    }
+    u32 v3_0;
+    unsigned int i3_3;
+    if (v2_0 != 0) {
+        v3_0 = v2_0;
+        i3_3 = 0;
+    } else {
+        if (mDeliveryList.mpArray != nullptr) {
+            MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mDeliveryList.mpArray));
+        }
+        mDeliveryList.mpArray = nullptr;
+        mDeliveryList.mBufsiz = 0;
+        mDeliveryList.mLength = 0;
+        if (mMode != 1) {
+            sGame* t4 = sGame::getInstance();
+            if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(reinterpret_cast<char*>(t4) + t4->getSelfMemberIndex()) + 216)) != 0) {
+                if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mLeaderCharacterId == static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mLobbyCharacterId) {
+                    if (mpIndexData != nullptr) {
+                        if (mpIndexData->checkComplete()) {
+                            setFlowId(5u);
+                        } else {
+                            if (mMode == 1) {
+                                setFlowId(1u);
+                            } else {
+                                setFlowId(6u);
+                            }
+                        }
+                    } else {
+                        if (mMode == 1) {
+                            setFlowId(1u);
+                        } else {
+                            setFlowId(6u);
+                        }
+                    }
+                } else {
+                    if (mMode == 1) {
+                        setFlowId(1u);
+                    } else {
+                        setFlowId(6u);
+                    }
+                }
+            } else {
+                if (mpIndexData != nullptr) {
+                    if (mpIndexData->checkComplete()) {
+                        setFlowId(5u);
+                    } else {
+                        if (mMode == 1) {
+                            setFlowId(1u);
+                        } else {
+                            setFlowId(6u);
+                        }
+                    }
+                } else {
+                    if (mMode == 1) {
+                        setFlowId(1u);
+                    } else {
+                        setFlowId(6u);
+                    }
+                }
+            }
+        } else {
+            if (mpIndexData != nullptr) {
+                if (mpIndexData->checkComplete()) {
+                    setFlowId(5u);
+                } else {
+                    if (mMode == 1) {
+                        setFlowId(1u);
+                    } else {
+                        setFlowId(6u);
+                    }
+                }
+            } else {
+                if (mMode == 1) {
+                    setFlowId(1u);
+                } else {
+                    setFlowId(6u);
+                }
+            }
+        }
+        return;
+    }
+    u32 v4_0;
+    for (;;) {
+        if (mDeliveryList.mpArray[i3_3] == nullptr) {
+            v4_0 = v3_0;
+        } else {
+            delete mDeliveryList.mpArray[i3_3];
+            v4_0 = mDeliveryList.mLength;
+        }
+        if ((i3_3 + 1u) < v4_0) {
+            v3_0 = v4_0;
+            i3_3 += 1u;
+        } else {
+            break;
+        }
+    }
+    if (mDeliveryList.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mDeliveryList.mpArray));
+    }
+    mDeliveryList.mpArray = nullptr;
+    mDeliveryList.mBufsiz = 0;
+    mDeliveryList.mLength = 0;
+    if (mMode != 1) {
+        sGame* t4 = sGame::getInstance();
+        if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(reinterpret_cast<char*>(t4) + t4->getSelfMemberIndex()) + 216)) != 0) {
+            if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mLeaderCharacterId == static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mLobbyCharacterId) {
+                if (mpIndexData != nullptr) {
+                    if (mpIndexData->checkComplete()) {
+                        setFlowId(5u);
+                    } else {
+                        if (mMode == 1) {
+                            setFlowId(1u);
+                        } else {
+                            setFlowId(6u);
+                        }
+                    }
+                } else {
+                    if (mMode == 1) {
+                        setFlowId(1u);
+                    } else {
+                        setFlowId(6u);
+                    }
+                }
+            } else {
+                if (mMode == 1) {
+                    setFlowId(1u);
+                } else {
+                    setFlowId(6u);
+                }
+            }
+        } else {
+            if (mpIndexData != nullptr) {
+                if (mpIndexData->checkComplete()) {
+                    setFlowId(5u);
+                } else {
+                    if (mMode == 1) {
+                        setFlowId(1u);
+                    } else {
+                        setFlowId(6u);
+                    }
+                }
+            } else {
+                if (mMode == 1) {
+                    setFlowId(1u);
+                } else {
+                    setFlowId(6u);
+                }
+            }
+        }
+    } else {
+        if (mpIndexData != nullptr) {
+            if (mpIndexData->checkComplete()) {
+                setFlowId(5u);
+            } else {
+                if (mMode == 1) {
+                    setFlowId(1u);
+                } else {
+                    setFlowId(6u);
+                }
+            }
+        } else {
+            if (mMode == 1) {
+                setFlowId(1u);
+            } else {
+                setFlowId(6u);
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void uGUIQuestDelivery::setupDeliveryComplete() {
+void uGUIQuestDelivery::setupDeliveryComplete() {
     if (mpIndexData != nullptr) {
         if (mpGUISystemMsg != nullptr) {
             mpGUISystemMsg->kill();
@@ -403,9 +749,21 @@ __attribute__((weak)) u32 uGUIQuestDelivery::getDeliveryNum(u32 itemId) {
     return {};
 }
 
-__attribute__((weak)) void uGUIQuestDelivery::eventDecide() {
-    DDON_STUB("uGUIQuestDelivery::eventDecide")
-    /* stub */
+void uGUIQuestDelivery::eventDecide() {
+    switch (mFlowId) {
+    case FLOW_LIST:
+        decideList();
+        break;
+    case FLOW_DELIVERY:
+        decideDelivery();
+        if (mpGUIGiveAndTake != nullptr) {
+            mpGUIGiveAndTake->resetItemInfo();
+            mpGUIGiveAndTake->setSleep(true);
+        }
+        mTempGiveList.deleteAll(true);
+        setFlowId(FLOW_DELIVERY_WAIT);
+        break;
+    }
 }
 
 __attribute__((weak)) void uGUIQuestDelivery::eventCancel() {
@@ -456,21 +814,13 @@ bool uGUIQuestDelivery::evCtrlScrl(cControl::Message* msg) {
     return true;
 }
 
-inline uGUIQuestDelivery::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIQuestDelivery::MyDTI uGUIQuestDelivery::DTI("uGUIQuestDelivery", &::uGUIBase::DTI, 7456ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uGUIQuestDelivery::MyDTI::newInstance() const {
+MtObject* uGUIQuestDelivery::MyDTI::newInstance() const {
     return new (16u) uGUIQuestDelivery;
 }
 
 const MtDTI& uGUIQuestDelivery::cListItem::getDTI() const {
     return uGUIQuestDelivery::cListItem::DTI;
 }
-
-inline uGUIQuestDelivery::cListItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIQuestDelivery::cListItem::MyDTI uGUIQuestDelivery::cListItem::DTI("uGUIQuestDelivery::cListItem", &::uGUIBase::cScrollListItemBase::DTI, 104ul, 0u, 0u);
 
 MtObject* uGUIQuestDelivery::cListItem::MyDTI::newInstance() const {
     return new (16u) uGUIQuestDelivery::cListItem;
@@ -479,10 +829,6 @@ MtObject* uGUIQuestDelivery::cListItem::MyDTI::newInstance() const {
 const MtDTI& uGUIQuestDelivery::cDeliveryItem::getDTI() const {
     return uGUIQuestDelivery::cDeliveryItem::DTI;
 }
-
-inline uGUIQuestDelivery::cDeliveryItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIQuestDelivery::cDeliveryItem::MyDTI uGUIQuestDelivery::cDeliveryItem::DTI("uGUIQuestDelivery::cDeliveryItem", &::cUIObject::DTI, 24ul, 0u, 0u);
 
 MtObject* uGUIQuestDelivery::cDeliveryItem::MyDTI::newInstance() const {
     return new (16u) uGUIQuestDelivery::cDeliveryItem;
@@ -500,13 +846,25 @@ uGUIQuestDelivery::cListInfo::~cListInfo() {
     mpData = nullptr;
 }
 
+MtObject* uGUIQuestDelivery::cListInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIQuestDelivery::cListInfo;
+}
+
+inline uGUIQuestDelivery::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIQuestDelivery::MyDTI uGUIQuestDelivery::DTI("uGUIQuestDelivery", &::uGUIBase::DTI, 7456ul, 0u, 0u);
+
+inline uGUIQuestDelivery::cListItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIQuestDelivery::cListItem::MyDTI uGUIQuestDelivery::cListItem::DTI("uGUIQuestDelivery::cListItem", &::uGUIBase::cScrollListItemBase::DTI, 104ul, 0u, 0u);
+
 inline uGUIQuestDelivery::cListInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uGUIQuestDelivery::cListInfo::MyDTI uGUIQuestDelivery::cListInfo::DTI("uGUIQuestDelivery::cListInfo", &::uGUIBase::cScrollListInfoBase::DTI, 48ul, 0u, 0u);
 
-MtObject* uGUIQuestDelivery::cListInfo::MyDTI::newInstance() const {
-    return new (16u) uGUIQuestDelivery::cListInfo;
-}
+inline uGUIQuestDelivery::cDeliveryItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIQuestDelivery::cDeliveryItem::MyDTI uGUIQuestDelivery::cDeliveryItem::DTI("uGUIQuestDelivery::cDeliveryItem", &::cUIObject::DTI, 24ul, 0u, 0u);
 
 template MtTypedArray<uGUIQuestDelivery::cDeliveryItem>::~MtTypedArray();
 

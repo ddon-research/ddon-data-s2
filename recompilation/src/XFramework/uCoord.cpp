@@ -17,8 +17,13 @@ const MtDTI& uCoord::getDTI() const {
 }
 
 uCoord::uCoord() {
-    DDON_STUB("uCoord::uCoord")
-    /* stub */
+    mPos = MtVector3::Zero;
+    mQuat = MtQuaternion::Identity;
+    mScale = MtVector3(1.0f, 1.0f, 1.0f);
+    mpParent = nullptr;
+    mParentNo = -1;
+    mOrder = ORDER_ZXY;
+    mParentFlags = PARENT_ANGLE | PARENT_SCALE;
 }
 
 uCoord::~uCoord() {
@@ -44,9 +49,11 @@ MtUI* uCoord::createUI(MtProperty& prop) {
     return this->cUnit::createUI(prop);
 }
 
-__attribute__((weak)) void uCoord::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    DDON_STUB("uCoord::applyWorldOffset")
-    /* stub */
+void uCoord::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    mWmat.m[3] += MtVector4(offset, 0.0f);
+    if (mpParent == nullptr) {
+        mPos += offset;
+    }
 }
 
 void uCoord::setParent(uCoord* pparent, s32 parent_no) {
@@ -61,33 +68,76 @@ __attribute__((weak)) void uCoord::setAngle(const MtVector3& agl) {
     /* stub */
 }
 
-__attribute__((weak)) void uCoord::setAngleZXY(const MtVector4& v) {
-    DDON_STUB("uCoord::setAngleZXY")
-    /* stub */
+void uCoord::setAngleZXY(const MtVector4& v) {
+    setAngle(MtVector3(v));
 }
 
-__attribute__((weak)) void uCoord::setAngle(f32 a) {
-    DDON_STUB("uCoord::setAngle")
-    /* stub */
+void uCoord::setAngle(f32 a) {
+    MtVector3 agl = getAngle();
+    agl.y = a;
+    setAngle(agl);
 }
 
-__attribute__((weak)) MtVector3 uCoord::getAngle() const {
-    DDON_STUB("uCoord::getAngle")
-    __builtin_unreachable();
+MtVector3 uCoord::getAngle() const {
+    MtMatrix mat;
+    mat.setRotateQuaternion(mQuat);
+    switch (mOrder) {
+        case 0:
+            return mat.eulerAngleXYZ();
+        case 1:
+            return mat.eulerAngleXZY();
+        case 2:
+            return mat.eulerAngleYXZ();
+        case 3:
+            return mat.eulerAngleYZX();
+        case 4:
+            return mat.eulerAngleZXY();
+        case 5:
+            return mat.eulerAngleZYX();
+    }
+    return MtVector3::Zero;
 }
 
-__attribute__((weak)) void uCoord::updateLocalMatrix() {
-    DDON_STUB("uCoord::updateLocalMatrix")
-    /* stub */
+void uCoord::updateLocalMatrix() {
+    mLmat.setRotateQuaternion(mQuat);
+    mLmat.setPos(mPos);
 }
 
-__attribute__((weak)) void uCoord::updateWorldMatrix() {
-    DDON_STUB("uCoord::updateWorldMatrix")
-    /* stub */
-}
-
-const MtMatrix& uCoord::getWorldMatrix(s32 parent_no) const {
-    return mWmat;
+void uCoord::updateWorldMatrix() {
+    if (mpParent != nullptr && (mpParent->getBeFlag() == cUnit::BEFLAG_PRE_MOVE || mpParent->getBeFlag() == cUnit::BEFLAG_MOVE)) {
+        if (mParentNo < 0) {
+            mWmat = mLmat * mpParent->mWmat;
+        } else {
+            mWmat = mLmat * mpParent->getWorldMatrix(mParentNo);
+        }
+        switch (mParentFlags) {
+        case 0:
+            mWmat.m[0] = MtVector4::AxisX;
+            mWmat.m[1] = MtVector4::AxisY;
+            mWmat.m[2] = MtVector4::AxisZ;
+            break;
+        case 1:
+            mWmat.m[0] = mWmat.m[0].normalize();
+            mWmat.m[1] = mWmat.m[1].normalize();
+            mWmat.m[2] = mWmat.m[2].normalize();
+            break;
+        case 2: {
+            f32 sx = mWmat.m[0].length();
+            f32 sy = mWmat.m[1].length();
+            f32 sz = mWmat.m[2].length();
+            mWmat.m[0] = MtVector4(sx, 0.0f, 0.0f, 0.0f);
+            mWmat.m[1] = MtVector4(0.0f, sy, 0.0f, 0.0f);
+            mWmat.m[2] = MtVector4(0.0f, 0.0f, sz, 0.0f);
+            break;
+        }
+        }
+    } else {
+        mpParent = nullptr;
+        mWmat = mLmat;
+    }
+    mWmat.m[0] *= mScale.x;
+    mWmat.m[1] *= mScale.y;
+    mWmat.m[2] *= mScale.z;
 }
 
 static auto ddon_emit_0x01b5e630 __attribute__((used)) = &uCoord::setOrder;

@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "rEmEffectTable.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -14,6 +15,9 @@
 #include "../../MT/MtPropertyList.h"
 #include "../../MT/MtStream.h"
 #include "../../generated/shared/nDDOIO.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rTable.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
@@ -40,7 +44,6 @@ inline cEmEffectTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 cEmEffectTable::MyDTI cEmEffectTable::DTI("cEmEffectTable", &::MtObject::DTI, 64ul, 0u, 0u);
 
 MtObject* cEmEffectTable::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cEmEffectTable;
 }
 
@@ -65,7 +68,7 @@ bool rEmEffectTable::load(MtStream& in) {
     return loadData(r);
 }
 
-__attribute__((weak)) bool rEmEffectTable::loadData(MtDataReader& in) {
+bool rEmEffectTable::loadData(MtDataReader& in) {
     bool ret = false;
     u32 magic = in.readU32();
     u32 version = in.readU16();
@@ -85,7 +88,7 @@ __attribute__((weak)) bool rEmEffectTable::loadData(MtDataReader& in) {
     return ret;
 }
 
-__attribute__((weak)) bool rEmEffectTable::save(MtStream& out) {
+bool rEmEffectTable::save(MtStream& out) {
     MtDataWriter w(out, MtDataWriter::DEFAULT_BUFFERSIZE, MtDataWriter::DEFAULT_LABELSIZE);
     return saveData(w);
 }
@@ -104,7 +107,6 @@ bool rEmEffectTable::loadData(MtDataReader& in, cEmEffectTable* pData) {
 }
 
 bool rEmEffectTable::saveData(MtDataWriter& out, cEmEffectTable* pData) {
-    // Approximate from the ELF
     out.writeU32(pData->mIdx);
     out.writeU32(pData->mEffectSyncBitNo);
     out.writeU32(pData->mEffectResNo);

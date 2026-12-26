@@ -228,6 +228,9 @@ inline void* cShlParamJob08CS13::operator new(size_t sz, void* p_addr) {
 inline cShlParamJob08CS13::cShlParamJob08CS13() : checkColForLockOnTarget(1065353216) {
 }
 
+inline cShlParamJob08CS13::~cShlParamJob08CS13() {
+}
+
 inline void* cShlParamMgcArrow::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -235,11 +238,18 @@ inline void* cShlParamMgcArrow::operator new(size_t sz, void* p_addr) {
 inline cShlParamMgcArrow::cShlParamMgcArrow() : isHitCheckNextShl(false), isHitScrSameShl(false), hitcheckShl_charge0(-1), hitcheckShl_charge1(-1), hitcheckShl_charge2(-1), hitcheckShl_just(-1), mgcArrowhitAttr(0u), isHitScrNextShl(false), hitScrShl_charge0(-1), hitScrShl_charge1(-1), hitScrShl_charge2(-1), hitScrShl_just(-1), isUndeadShl(false), undeadShl_charge0(-1), undeadShl_charge1(-1), undeadShl_charge2(-1), undeadShl_just(-1), isCoreShl(false), coreShl_charge0(-1), coreShl_charge1(-1), coreShl_charge2(-1), coreShl_just(-1), isLevelScale(false), scale1(1.0f), scale2(1.0f), scale3(1.0f), scale4(1.0f), scale5(1.0f), scale6(1.0f), scale7(1.0f), scale8(1.0f), scale9(1.0f), scale10(1.0f), isCs11(false), epvNoCs11Miss(-1), seNoCs11Success(-1), seNoCs11Miss(-1) {
 }
 
+inline cShlParamMgcArrow::~cShlParamMgcArrow() {
+}
+
 inline void* uShlJob08CS13::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
 inline uShlJob08CS13::uShlJob08CS13() {
+}
+
+inline uShlJob08CS13::~uShlJob08CS13() {
+    return;
 }
 
 inline void* uShlMgcArrow::operator new(size_t sz, void* p_addr) {
@@ -255,6 +265,70 @@ inline uShlMgcArrow::uShlMgcArrow() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "uShlBase.h"
+
+inline s32 uShlMgcArrow::getCheckHitCoreShlIndex() {
+    switch (mMgcChargeLv) {
+    case nHumanBow::MGC_BOW_CHARGE_0:
+        return getShlParam()->coreShl_charge0;
+    case nHumanBow::MGC_BOW_CHARGE_1:
+        return getShlParam()->coreShl_charge1;
+    case nHumanBow::MGC_BOW_CHARGE_2:
+        return getShlParam()->coreShl_charge2;
+    case nHumanBow::MGC_BOW_CHARGE_JUST:
+        return getShlParam()->coreShl_just;
+    default:
+        return -1;
+    }
+}
+
+inline s32 uShlMgcArrow::getCheckHitShlIndex() {
+    switch (mMgcChargeLv) {
+    case nHumanBow::MGC_BOW_CHARGE_0:
+        return getShlParam()->hitcheckShl_charge0;
+    case nHumanBow::MGC_BOW_CHARGE_1:
+        return getShlParam()->hitcheckShl_charge1;
+    case nHumanBow::MGC_BOW_CHARGE_2:
+        return getShlParam()->hitcheckShl_charge2;
+    case nHumanBow::MGC_BOW_CHARGE_JUST:
+        return getShlParam()->hitcheckShl_just;
+    default:
+        return -1;
+    }
+}
+
+inline s32 uShlMgcArrow::getCheckHitUndeadShlIndex() {
+    switch (mMgcChargeLv) {
+    case nHumanBow::MGC_BOW_CHARGE_0:
+        return getShlParam()->undeadShl_charge0;
+    case nHumanBow::MGC_BOW_CHARGE_1:
+        return getShlParam()->undeadShl_charge1;
+    case nHumanBow::MGC_BOW_CHARGE_2:
+        return getShlParam()->undeadShl_charge2;
+    case nHumanBow::MGC_BOW_CHARGE_JUST:
+        return getShlParam()->undeadShl_just;
+    default:
+        return -1;
+    }
+}
+
+inline s32 uShlMgcArrow::getScrHitShlIndex() {
+    switch (mMgcChargeLv) {
+    case nHumanBow::MGC_BOW_CHARGE_0:
+        return getShlParam()->hitScrShl_charge0;
+    case nHumanBow::MGC_BOW_CHARGE_1:
+        return getShlParam()->hitScrShl_charge1;
+    case nHumanBow::MGC_BOW_CHARGE_2:
+        return getShlParam()->hitScrShl_charge2;
+    case nHumanBow::MGC_BOW_CHARGE_JUST:
+        return getShlParam()->hitScrShl_just;
+    default:
+        return -1;
+    }
+}
+
+inline void* cShlParamMgcArrow::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cShlParamMgcArrow::DTI)->memAlloc(sz, align, ::cShlParamMgcArrow::DTI.::MtDTI::getID());
+}
 
 inline void* uShlJob08CS13::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uShlJob08CS13::DTI)->memAlloc(sz, align, ::uShlJob08CS13::DTI.::MtDTI::getID());

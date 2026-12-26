@@ -25,7 +25,7 @@ const MtDTI& rNavigationMesh::getDTI() const {
     return rNavigationMesh::DTI;
 }
 
-__attribute__((noinline)) rNavigationMesh::~rNavigationMesh() {
+rNavigationMesh::~rNavigationMesh() {
     if (mpPolygonVertex != nullptr) {
         MtMemoryAllocator::getAllocator(rNavigationMesh::DTI)->memFree(mpPolygonVertex);
     }
@@ -60,7 +60,7 @@ MT_CTSTR rNavigationMesh::getExt() const {
     return "nav";
 }
 
-__attribute__((weak)) bool rNavigationMesh::save(MtStream& out) {
+bool rNavigationMesh::save(MtStream& out) {
     MtDataWriter w(out, 0x1000, 0x1000);
     u32 Buffer;
     u32 i;
@@ -105,7 +105,7 @@ void rNavigationMesh::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_CLASSREF, "mpNodeInfo", reinterpret_cast<MT_MFUNC>(&::rNavigationMesh::getNodeInfo), reinterpret_cast<MT_MFUNC>(&::rNavigationMesh::setNodeInfo), 160u, reinterpret_cast<MT_MFUNC>(&::rNavigationMesh::getNumberOfNodeInfo), reinterpret_cast<MT_MFUNC>(&::rNavigationMesh::setNumberOfNodeInfo));
 }
 
-__attribute__((weak)) void rNavigationMesh::saveNavigation(MtDataWriter& w) {
+void rNavigationMesh::saveNavigation(MtDataWriter& w) {
     u8 write;
     u32 MaxLink;
     u32 MaxAttr;
@@ -202,7 +202,7 @@ __attribute__((weak)) void rNavigationMesh::saveNavigation(MtDataWriter& w) {
     }
 }
 
-__attribute__((weak)) void rNavigationMesh::loadNavigation(MtDataReader& r) {
+void rNavigationMesh::loadNavigation(MtDataReader& r) {
     MT_CHAR str[256];
     u32 len = r.readU32();
     r.readString(str, len + 1);
@@ -322,23 +322,37 @@ static auto ddon_emit_0x01b92f70 __attribute__((used)) = &rNavigationMesh::getNo
 
 static auto ddon_emit_0x01b92f80 __attribute__((used)) = &rNavigationMesh::getNumberOfNode;
 
-__attribute__((weak)) MtVector3 rNavigationMesh::getNodePos(u32 index) {
-    DDON_STUB("rNavigationMesh::getNodePos")
-    __builtin_unreachable();
+MtVector3 rNavigationMesh::getNodePos(u32 index) {
+    MtVector3 pos = MtVector3::Zero;
+    u32 n = mpNode[index].mPolygonArea.mNumberOfIndex;
+    for (u32 i = 0; i < n; i++) {
+        pos += mpPolygonVertex[mpNode[index].mPolygonArea.mpVertexIndex[i]];
+    }
+    pos *= 1.0f / static_cast<f32>(n);
+    return pos;
 }
 
 static auto ddon_emit_0x01b92f90 __attribute__((used)) = &rNavigationMesh::getNodeInfo;
 
 static auto ddon_emit_0x01b92fb0 __attribute__((used)) = &rNavigationMesh::getNumberOfNodeInfo;
 
-__attribute__((weak)) void rNavigationMesh::setNode(rNavigationMesh::nodeData& node, u32 i) {
-    DDON_STUB("rNavigationMesh::setNode")
-    /* stub */
+void rNavigationMesh::setNode(rNavigationMesh::nodeData& node, u32 i) {
+    if (i >= mNumberOfNode) {
+        return;
+    }
+    if (mCoreHeader.type == 0) {
+        mpNode[i] = node;
+    }
 }
 
-__attribute__((weak)) void rNavigationMesh::setNumberOfNode(u32 size) {
-    DDON_STUB("rNavigationMesh::setNumberOfNode")
-    /* stub */
+void rNavigationMesh::setNumberOfNode(u32 size) {
+    if (size != 0) {
+        if (mpNode != nullptr) {
+            delete[] mpNode;
+        }
+        mpNode = new (16u) nodeData[size];
+    }
+    mNumberOfNode = size;
 }
 
 void rNavigationMesh::setNodeInfo(rNavigationMesh::nodeInfo& info, u32 i) {
@@ -355,52 +369,47 @@ void rNavigationMesh::setNodeInfo(rNavigationMesh::nodeInfo& info, u32 i) {
     }
 }
 
-__attribute__((weak)) void rNavigationMesh::setNumberOfNodeInfo(u32 size) {
-        if (size != 0) {
-            if (mpNodeInfo != nullptr) {
-                nodeInfo* info = new (16u) nodeInfo[mNumberOfNodeInfo];
-                for (u32 i = 0; i < mNumberOfNodeInfo; i++) {
-                    info[i].mNodeOffset = mpNodeInfo[i].mNodeOffset;
-                    info[i].mAABB.minpos.x = mpNodeInfo[i].mAABB.minpos.x;
-                    info[i].mAABB.minpos.y = mpNodeInfo[i].mAABB.minpos.y;
-                    info[i].mAABB.minpos.z = mpNodeInfo[i].mAABB.minpos.z;
-                    info[i].mAABB.minpos.pad_ = 0.0f;
-                    info[i].mAABB.maxpos.x = mpNodeInfo[i].mAABB.maxpos.x;
-                    info[i].mAABB.maxpos.y = mpNodeInfo[i].mAABB.maxpos.y;
-                    info[i].mAABB.maxpos.z = mpNodeInfo[i].mAABB.maxpos.z;
-                    info[i].mAABB.maxpos.pad_ = 0.0f;
-                }
-                if (mpNodeInfo != nullptr) {
-                    delete[] mpNodeInfo;
-                    mpNodeInfo = nullptr;
-                }
-                mpNodeInfo = new (16u) nodeInfo[size];
-                u32 n = mNumberOfNodeInfo < size ? mNumberOfNodeInfo : size;
-                for (u32 i = 0; i < n; i++) {
-                    mpNodeInfo[i].mNodeOffset = info[i].mNodeOffset;
-                    mpNodeInfo[i].mAABB.minpos.x = info[i].mAABB.minpos.x;
-                    mpNodeInfo[i].mAABB.minpos.y = info[i].mAABB.minpos.y;
-                    mpNodeInfo[i].mAABB.minpos.z = info[i].mAABB.minpos.z;
-                    mpNodeInfo[i].mAABB.minpos.pad_ = 0.0f;
-                    mpNodeInfo[i].mAABB.maxpos.x = info[i].mAABB.maxpos.x;
-                    mpNodeInfo[i].mAABB.maxpos.y = info[i].mAABB.maxpos.y;
-                    mpNodeInfo[i].mAABB.maxpos.z = info[i].mAABB.maxpos.z;
-                    mpNodeInfo[i].mAABB.maxpos.pad_ = 0.0f;
-                }
-                delete[] info;
-            } else {
-                mpNodeInfo = new (16u) nodeInfo[size];
+void rNavigationMesh::setNumberOfNodeInfo(u32 size) {
+    if (size != 0) {
+        if (mpNodeInfo != nullptr) {
+            nodeInfo* info = new (16u) nodeInfo[mNumberOfNodeInfo];
+            for (u32 i = 0; i < mNumberOfNodeInfo; i++) {
+                info[i].mNodeOffset = mpNodeInfo[i].mNodeOffset;
+                info[i].mAABB.minpos.x = mpNodeInfo[i].mAABB.minpos.x;
+                info[i].mAABB.minpos.y = mpNodeInfo[i].mAABB.minpos.y;
+                info[i].mAABB.minpos.z = mpNodeInfo[i].mAABB.minpos.z;
+                info[i].mAABB.minpos.pad_ = 0.0f;
+                info[i].mAABB.maxpos.x = mpNodeInfo[i].mAABB.maxpos.x;
+                info[i].mAABB.maxpos.y = mpNodeInfo[i].mAABB.maxpos.y;
+                info[i].mAABB.maxpos.z = mpNodeInfo[i].mAABB.maxpos.z;
+                info[i].mAABB.maxpos.pad_ = 0.0f;
             }
+            if (mpNodeInfo != nullptr) {
+                delete[] mpNodeInfo;
+                mpNodeInfo = nullptr;
+            }
+            mpNodeInfo = new (16u) nodeInfo[size];
+            u32 n = mNumberOfNodeInfo < size ? mNumberOfNodeInfo : size;
+            for (u32 i = 0; i < n; i++) {
+                mpNodeInfo[i].mNodeOffset = info[i].mNodeOffset;
+                mpNodeInfo[i].mAABB.minpos.x = info[i].mAABB.minpos.x;
+                mpNodeInfo[i].mAABB.minpos.y = info[i].mAABB.minpos.y;
+                mpNodeInfo[i].mAABB.minpos.z = info[i].mAABB.minpos.z;
+                mpNodeInfo[i].mAABB.minpos.pad_ = 0.0f;
+                mpNodeInfo[i].mAABB.maxpos.x = info[i].mAABB.maxpos.x;
+                mpNodeInfo[i].mAABB.maxpos.y = info[i].mAABB.maxpos.y;
+                mpNodeInfo[i].mAABB.maxpos.z = info[i].mAABB.maxpos.z;
+                mpNodeInfo[i].mAABB.maxpos.pad_ = 0.0f;
+            }
+            delete[] info;
+        } else {
+            mpNodeInfo = new (16u) nodeInfo[size];
         }
-        mNumberOfNodeInfo = size;
+    }
+    mNumberOfNodeInfo = size;
 }
 
-inline rNavigationMesh::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rNavigationMesh::MyDTI rNavigationMesh::DTI("rNavigationMesh", &::rAIPathBase::DTI, 240ul, 0u, 0u);
-
 MtObject* rNavigationMesh::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) rNavigationMesh;
 }
 
@@ -460,13 +469,8 @@ __attribute__((weak)) void rNavigationMesh::nodeData::setNumberOfAttribute(u32 n
     /* stub */
 }
 
-inline rNavigationMesh::nodeData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rNavigationMesh::nodeData::MyDTI rNavigationMesh::nodeData::DTI("rNavigationMesh::nodeData", &::MtObject::DTI, 112ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* rNavigationMesh::nodeData::MyDTI::newInstance() const {
-    DDON_STUB("rNavigationMesh::nodeData::MyDTI::newInstance")
-    return nullptr;
+MtObject* rNavigationMesh::nodeData::MyDTI::newInstance() const {
+    return new (16u) rNavigationMesh::nodeData;
 }
 
 const MtDTI& rNavigationMesh::nodeInfo::getDTI() const {
@@ -482,13 +486,51 @@ MtUI* rNavigationMesh::nodeInfo::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
+MtObject* rNavigationMesh::nodeInfo::MyDTI::newInstance() const {
+    return new (16u) rNavigationMesh::nodeInfo;
+}
+
+inline rNavigationMesh::nodeData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rNavigationMesh::nodeData::MyDTI rNavigationMesh::nodeData::DTI("rNavigationMesh::nodeData", &::MtObject::DTI, 112ul, 0u, 0u);
+
 inline rNavigationMesh::nodeInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 rNavigationMesh::nodeInfo::MyDTI rNavigationMesh::nodeInfo::DTI("rNavigationMesh::nodeInfo", &::MtObject::DTI, 48ul, 0u, 0u);
 
-MtObject* rNavigationMesh::nodeInfo::MyDTI::newInstance() const {
-    // Approximate from the ELF
-    return new (16u) rNavigationMesh::nodeInfo;
+inline rNavigationMesh::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rNavigationMesh::MyDTI rNavigationMesh::DTI("rNavigationMesh", &::rAIPathBase::DTI, 240ul, 0u, 0u);
+
+inline rNavigationMesh::nodeData::nodeData() {
+    mIndex = -1;
+    mpAttribute = nullptr;
+    mNumberOfAttribute = 0;
+    mConnect = false;
+    mDir = MtVector3::Zero;
+    mLength = 0.0f;
+    mpCAttribute = nullptr;
+    mNumberOfCAttribute = 0;
+    mPolygonArea.mpVertexIndex = nullptr;
+    mPolygonArea.mNumberOfIndex = 0;
+    mpLinkInformation = nullptr;
+    mNumberOfLink = 0;
+    mNoMemFree = false;
+}
+
+inline void rNavigationMesh::nodeData::operator delete[](void* p_addr) {
+    // unproven
+    ::MtMemoryAllocator::getAllocator(::rNavigationMesh::nodeData::DTI)->memFree(p_addr);
+}
+
+inline void* rNavigationMesh::nodeData::operator new(size_t sz, u32 align) {
+    // unproven
+    return getAllocator()->memAlloc(sz, align, ::rNavigationMesh::nodeData::DTI.::MtDTI::getID());
+}
+
+inline void* rNavigationMesh::nodeData::operator new[](size_t sz, u32 align) {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::rNavigationMesh::nodeData::DTI)->memAlloc(sz, align, ::rNavigationMesh::nodeData::DTI.::MtDTI::getID());
 }
 
 inline void rNavigationMesh::nodeInfo::operator delete[](void* p_addr) {

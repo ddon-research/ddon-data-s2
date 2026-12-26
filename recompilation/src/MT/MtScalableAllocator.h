@@ -9,6 +9,7 @@
 #include "MtSynchronize.h"
 
 // Forward declarations
+class MtAllocator;
 class MtCriticalSection;
 class MtDTI;
 class MtObject;
@@ -19,6 +20,7 @@ class MtUI;
 
 // Declarations
 class MtScalableAllocator;
+class MtVirtualExtendAllocator;
 
 // Type aliases from DWARF
 using MT_CHAR = char;
@@ -26,6 +28,7 @@ using MT_CTSTR = const MT_CHAR*;
 using _Sizet = long unsigned int;
 using __int64_t = long int;
 using __uint64_t = long unsigned int;
+using s32 = int;
 using s64 = __int64_t;
 using size_t = _Sizet;
 using u16 = unsigned short;
@@ -257,6 +260,51 @@ protected:
     static const u32 mBlockSize;
 };
 
+class MtVirtualExtendAllocator : public MtScalableAllocator
+{
+public:
+    class MyDTI;
+    struct MEMORY_OPERATION;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    struct MEMORY_OPERATION
+    {
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    void lockMemory(void* adr, size_t size);
+    void unlockMemory(void* adr, size_t size);
+    void memoryOperation(MEMORY_OPERATION, void*, size_t);
+    void memorySync(void*, size_t);
+    virtual void* memAlloc(size_t size, u32 align);  // vtable slot 8
+    virtual void* memAllocLocked(size_t size, u32 align, size_t lock_size);  // vtable slot 19
+    virtual void* memAlloc(size_t size, u32 align, u32 user_tag);  // vtable slot 9
+    virtual void* memAlloc(size_t size, u32 align, u32 user_tag, u32 user_data);  // vtable slot 10
+    virtual void* memAlloc(size_t size, MtScalableAllocator::ManagerIndex mgr_idx, u32 align, u32 user_tag, u32 user_data);  // vtable slot 18
+    virtual void memFree(void* addr);  // vtable slot 14
+public:
+    s32 mLockSize;  // offset: 0x514
+    static MyDTI DTI;
+};
+
 inline void* MtScalableAllocator::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -264,9 +312,141 @@ inline void* MtScalableAllocator::operator new(size_t sz, void* p_addr) {
 inline MtScalableAllocator::CTRL::CTRL() {
 }
 
+inline void* MtVirtualExtendAllocator::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "MtMemoryAllocator.h"
 
+#include <sce_atomic.h>
+inline MtScalableAllocator* MtScalableAllocator::createAllocator(MT_CTSTR name, MtAllocator::TYPE type, size_t size, u16 attr, u32 sa_type, u32 n_mgr) {
+    MtScalableAllocator* p_sa = new (16u) MtScalableAllocator;
+    p_sa->initializeAllocator(name, type, size, attr, sa_type, n_mgr);
+    return p_sa;
+}
+
+inline MtScalableAllocator* MtScalableAllocator::createAllocator(MT_CTSTR name, void* p_mem, size_t size, u16 attr, u32 sa_type, u32 n_mgr) {
+    MtScalableAllocator* pallocator = new (16u) MtScalableAllocator;
+    pallocator->initializeAllocator(name, p_mem, size, attr, sa_type, n_mgr);
+    return pallocator;
+}
+
+inline void MtScalableAllocator::detachUsedNode(MtScalableAllocator::MGR* p_mgr, MtScalableAllocator::CTRL* p_ctrl) {
+    p_mgr->used.remove(p_ctrl);
+}
+
+inline MtScalableAllocator::CTRL* MtScalableAllocator::getCtrl(void* addr) {
+    return reinterpret_cast<CTRL*>(static_cast<u8*>(addr) - static_cast<size_t*>(addr)[-1]);
+}
+
+inline void MtScalableAllocator::setPoolType(u32 type) {
+    static const u32 pool_type[9] = {1, 256, 512, 1024, 2048, 3072, 4096, 6144, 8192};
+    mPoolType = type;
+    mPoolSize = pool_type[type];
+}
+
+inline void MtScalableAllocator::updateMemoryUsage(s64 adder) {
+    size_t t1 = sceAtomicAdd64(reinterpret_cast<volatile int64_t*>(&mUsedSize), adder) + adder;
+    size_t t2;
+    do {
+        t2 = *const_cast<volatile size_t*>(&mMaxUsedSize);
+        if (t2 >= t1) {
+            break;
+        }
+    } while (static_cast<size_t>(sceAtomicCompareAndSwap64(reinterpret_cast<volatile int64_t*>(&mMaxUsedSize), t2, t1)) != t2);
+}
+
+inline MtScalableAllocator::CTRL* MtScalableAllocator::CTRL::getWNext() const {
+    return p_wnext;
+}
+
+inline MtScalableAllocator::CTRL* MtScalableAllocator::CTRL::getWPrev() const {
+    return p_wprev;
+}
+
+inline void MtScalableAllocator::CTRL::setWNext(MtScalableAllocator::CTRL* p_ctrl) {
+    p_wnext = p_ctrl;
+}
+
+inline void MtScalableAllocator::CTRL::setWPrev(MtScalableAllocator::CTRL* p_ctrl) {
+    p_wprev = p_ctrl;
+}
+
+inline MtScalableAllocator::CTRLLIST::CTRLLIST() : p_head(nullptr), p_tail(nullptr), el_num(0), block_available(0) {
+}
+
+inline void MtScalableAllocator::CTRLLIST::addHead(MtScalableAllocator::CTRL* p_ctrl) {
+    if (p_head == nullptr) {
+        p_head = p_ctrl;
+        p_tail = p_ctrl;
+        p_ctrl->setWNext(nullptr);
+        p_ctrl->setWPrev(nullptr);
+    } else {
+        MtScalableAllocator::CTRL* p_next = p_head;
+        p_head = p_ctrl;
+        p_ctrl->setWPrev(nullptr);
+        p_ctrl->setWNext(p_next);
+        p_next->setWPrev(p_ctrl);
+    }
+    block_available += p_ctrl->used_block;
+    el_num++;
+}
+
+inline void MtScalableAllocator::CTRLLIST::addTail(MtScalableAllocator::CTRL* p_ctrl) {
+    if (p_tail == nullptr) {
+        p_head = p_ctrl;
+        p_tail = p_ctrl;
+        p_ctrl->setWNext(nullptr);
+        p_ctrl->setWPrev(nullptr);
+    } else {
+        MtScalableAllocator::CTRL* p_prev = p_tail;
+        p_tail = p_ctrl;
+        p_ctrl->setWPrev(p_prev);
+        p_ctrl->setWNext(nullptr);
+        p_prev->setWNext(p_ctrl);
+    }
+    block_available += p_ctrl->used_block;
+    el_num++;
+}
+
+inline u32 MtScalableAllocator::CTRLLIST::remove(MtScalableAllocator::CTRL* p_ctrl) {
+    // unproven
+    if (el_num == 0) {
+        return 0;
+    }
+    CTRL* t1 = p_ctrl->p_wprev;
+    CTRL* t2 = p_ctrl->p_wnext;
+    if (p_head == p_ctrl) {
+        p_head = t2;
+    }
+    if (p_tail == p_ctrl) {
+        p_tail = t1;
+    }
+    if (t1 != nullptr) {
+        t1->p_wnext = t2;
+    }
+    if (t2 != nullptr) {
+        t2->p_wprev = t1;
+    }
+    block_available -= p_ctrl->used_block;
+    return --el_num;
+}
+
+inline MtScalableAllocator::MGR::MGR() {
+    used_size = 0;
+    id = 0;
+    curr_call_no = 0;
+}
+
 inline void MtScalableAllocator::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::MtScalableAllocator::DTI)->memFree(p_addr);
+}
+
+inline void* MtVirtualExtendAllocator::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::MtVirtualExtendAllocator::DTI)->memAlloc(sz, align, ::MtVirtualExtendAllocator::DTI.::MtDTI::mID);
+}
+
+inline void MtVirtualExtendAllocator::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::MtVirtualExtendAllocator::DTI)->memFree(p_addr);
 }

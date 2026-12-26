@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cParentRegionStatus.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -11,8 +12,11 @@
 #include "../../XFramework/cUnit.h"
 #include "cpHpDamageCtrl.h"
 #include "cpLockOn.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nObjCollision.h"
 #include "nRegionStatus.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rRegionBreakInfo.h"
 #include "rRegionStatusParam.h"
 #include "uDDOModel.h"
@@ -61,9 +65,30 @@ void cParentRegionStatus::update(f32 deltaTime) {
     mpOwnerModel = nullptr;
 }
 
-__attribute__((weak)) void cParentRegionStatus::callbackDamageAfter(cHitInfoAfter* pHitInfo) {
-    DDON_STUB("cParentRegionStatus::callbackDamageAfter")
-    /* stub */
+void cParentRegionStatus::callbackDamageAfter(cHitInfoAfter* pHitInfo) {
+    if (pHitInfo == nullptr || mpOwnerModel == nullptr) {
+        return;
+    }
+    
+    if (isDead()) {
+        return;
+    }
+    
+    bool isNoDeath = pHitInfo->checkAttackParamFlag(0x40);
+    HP_DATATYPE damage = static_cast<HP_DATATYPE>(pHitInfo->mHpDamageInfo.mDamage);
+    
+    nObjCollision::UNIT_INV_THROUGH_TYPE invThroughType =
+        static_cast<nObjCollision::UNIT_INV_THROUGH_TYPE>(
+            pHitInfo->checkAttackParamGuard(
+                static_cast<nObjCollision::GUARD_ANGLE_TYPE>(2)));
+    
+    addDamage(damage, isNoDeath, invThroughType);
+    
+    if (!isMainRegion() && isDead()) {
+        if (mpOwnerModel != nullptr) {
+            mpOwnerModel->callbackRegionBreak(pHitInfo);
+        }
+    }
 }
 
 __attribute__((weak)) void cParentRegionStatus::addDamage(HP_DATATYPE damage, bool isNoDeath, nObjCollision::UNIT_INV_THROUGH_TYPE invThroughType) {
@@ -234,7 +259,6 @@ bool cParentRegionStatus::isMainRegion() const {
 }
 
 bool cParentRegionStatus::healHp(HP_DATATYPE addHp, bool isForce) {
-    // Approximate from the ELF
     if (!isForce) {
         if (mpOwnerHpDmageCtrl != nullptr) {
             if (mpOwnerHpDmageCtrl->isDeadDying()) {
@@ -337,7 +361,7 @@ void cParentRegionStatus::regenerateMasterSlave() {
     if (mpOwnerModel == nullptr) {
         return;
     }
-    if ((mpOwnerModel->mUnitId & 2u) == 0) {
+    if (!mpOwnerModel->mIsEnemy) {
         return;
     }
     static_cast<uEnemy*>(mpOwnerModel)->callbackRegionRegenerateMasterSlave(mNo, mRegionCategory);
@@ -380,7 +404,6 @@ void cParentRegionStatus::updatePtr() {
 }
 
 void cParentRegionStatus::applyRegionBreakInfo() {
-    // Approximate from the ELF
     if (mpRegionBreakInfo != nullptr) {
         cpLockOn* pOcLockOn = mpOwnerModel->getLockOnPtr();
         u32 dataNum = mpRegionBreakInfo->getDataNum();

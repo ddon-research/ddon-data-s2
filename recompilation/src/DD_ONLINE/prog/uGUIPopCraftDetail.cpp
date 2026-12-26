@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIPopCraftDetail.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -16,6 +17,9 @@
 #include "cItemParam.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "rCraftElementExp.h"
 #include "rCraftRecipe.h"
@@ -41,8 +45,12 @@ void* uGUIPopCraftDetail::operator new(size_t sz, u32 align) {
     return uGUIPopCraftDetail::getAllocator()->memAlloc(sz, align, uGUIPopCraftDetail::DTI.getID());
 }
 
-__attribute__((noinline)) uGUIPopCraftDetail::~uGUIPopCraftDetail() {
-    // Approximate from the ELF
+uGUIPopCraftDetail::uGUIPopCraftDetail() : uGUIBase(1u, false), mpGUIRes(nullptr), mpGMDRes(nullptr), mpGMDParamRes(nullptr), mpGMDJewelryCtgr(nullptr), mpInstNull(nullptr), mIsEnoughGold(false), mIsEnoughMaterial(false) {
+    setEndType(ENDTYPE_EXIT);
+    setArcTag(rArchiveListArray::convTagId("uGUIPopCraftDetail"), 0u, false);
+}
+
+uGUIPopCraftDetail::~uGUIPopCraftDetail() {
     if (mpGUIRes != nullptr) {
         mpGUIRes->release();
         mpGUIRes = nullptr;

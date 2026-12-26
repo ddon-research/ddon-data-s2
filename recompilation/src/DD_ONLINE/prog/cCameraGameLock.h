@@ -158,6 +158,9 @@ inline cCamExParamLock::cCamExParamLock() : mTargetType(static_cast<nCameraGame:
     this->::cCamExParam::mType = static_cast<nCameraGame::CAMERA_TYPE>(4);
 }
 
+inline cCamExParamLock::~cCamExParamLock() {
+}
+
 inline void* cCamImpLock::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }

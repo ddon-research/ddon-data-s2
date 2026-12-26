@@ -42,10 +42,6 @@ inline u32 nDraw::Animation::getAnimationNum() const {
     return this->mpList->animation_num;
 }
 
-inline const nDraw::Animation::ANIMATION* nDraw::Animation::getAnimation(u32 no) const {
-    return this->mpList->animations[no];
-}
-
 inline void* nDraw::Animation::allocBuf(BUFSTATE& bs, u32 size) {
     if (size == 0) {
         return nullptr;
@@ -76,13 +72,27 @@ nDraw::Animation::Animation(const nDraw::Animation::ANIMATION_LIST* list) {
     mBufferSize = bufsize;
 }
 
-__attribute__((noinline)) nDraw::Animation::~Animation() {
-    DDON_STUB("nDraw::Animation::~Animation")
-    /* stub */
+nDraw::Animation::~Animation() {
+    if (mpList != nullptr) {
+        for (u32 i = 0; i < mpList->animation_num; i++) {
+            for (u32 j = 0; j < mpList->animations[i]->param_num; j++) {
+                PARAM* pparam = mpList->animations[i]->params[j];
+                if (pparam->type == TYPE_TEX) {
+                    PARAM_TEX* pparam_tex = static_cast<PARAM_TEX*>(pparam);
+                    for (u32 k = 0; k < pparam_tex->key_num; k++) {
+                        if (pparam_tex->keys[k].value != nullptr) {
+                            pparam_tex->keys[k].value->release();
+                            pparam_tex->keys[k].value = nullptr;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    MtMemoryAllocator::getAllocator(nDraw::Animation::DTI)->memFree(mpList);
 }
 
 s32 nDraw::Animation::getNo(MT_CTSTR name) const {
-    // Approximate from the ELF
     u32 crc = ::MtCRC::getCRC(name, 0xFFFFFFFFu);
     nDraw::Animation::ANIMATION_LIST* v0_1 = mpList;
     u32 v0_2 = v0_1->animation_num;
@@ -107,7 +117,7 @@ s32 nDraw::Animation::getNo(MT_CTSTR name) const {
     return static_cast<s32>(v2_9);
 }
 
-__attribute__((weak)) nDraw::Animation::ANIMATION_LIST* nDraw::Animation::copyAnimationList(void* pdst, u32 dst_size, const nDraw::Animation::ANIMATION_LIST* psrc) {
+nDraw::Animation::ANIMATION_LIST* nDraw::Animation::copyAnimationList(void* pdst, u32 dst_size, const nDraw::Animation::ANIMATION_LIST* psrc) {
     BUFSTATE bs;
     bs.pbuf = static_cast<u8*>(pdst);
     bs.bufsize = dst_size;
@@ -171,51 +181,51 @@ __attribute__((weak)) nDraw::Animation::ANIMATION_LIST* nDraw::Animation::copyAn
 }
 
 u32 nDraw::Animation::calcBufSize(const nDraw::Animation::ANIMATION_LIST* list) {
-        u32 bufsize = 0;
-        if (list != nullptr) {
-            bufsize = list->animation_num * sizeof(ANIMATION*) + 8;
-            for (u32 i = 0; i < list->animation_num; i++) {
-                const ANIMATION* panim = list->animations[i];
-                bufsize += panim->param_num * sizeof(PARAM*) + panim->cbuffer_num * sizeof(SO_HANDLE) + 24;
-                for (u32 j = 0; j < panim->param_num; j++) {
-                    const PARAM* pparam = panim->params[j];
-                    switch (pparam->type) {
-                    case 0:
-                        bufsize += pparam->key_num * sizeof(KEY_INT) + 12;
-                        break;
-                    case 1:
-                        bufsize += pparam->key_num * sizeof(KEY_VECTOR) + 12;
-                        break;
-                    case 2:
-                        bufsize += pparam->key_num * sizeof(KEY_FLOAT) + 12;
-                        break;
-                    case 3:
-                        bufsize += pparam->key_num * sizeof(KEY_TEX) + 8;
-                        break;
-                    case 4:
-                        bufsize += pparam->key_num * 80 + 12;
-                        break;
-                    case 5:
-                        bufsize += pparam->key_num * sizeof(KEY_SAMPLER) + 8;
-                        break;
-                    case 6:
-                        bufsize += pparam->key_num * sizeof(KEY_TEXCOORD) + 12;
-                        break;
-                    case 7:
-                        bufsize += pparam->key_num * 24 + 12;
-                        break;
-                    }
+    u32 bufsize = 0;
+    if (list != nullptr) {
+        bufsize = list->animation_num * sizeof(ANIMATION*) + 8;
+        for (u32 i = 0; i < list->animation_num; i++) {
+            const ANIMATION* panim = list->animations[i];
+            bufsize += panim->param_num * sizeof(PARAM*) + panim->cbuffer_num * sizeof(SO_HANDLE) + 24;
+            for (u32 j = 0; j < panim->param_num; j++) {
+                const PARAM* pparam = panim->params[j];
+                switch (pparam->type) {
+                case 0:
+                    bufsize += pparam->key_num * sizeof(KEY_INT) + 12;
+                    break;
+                case 1:
+                    bufsize += pparam->key_num * sizeof(KEY_VECTOR) + 12;
+                    break;
+                case 2:
+                    bufsize += pparam->key_num * sizeof(KEY_FLOAT) + 12;
+                    break;
+                case 3:
+                    bufsize += pparam->key_num * sizeof(KEY_TEX) + 8;
+                    break;
+                case 4:
+                    bufsize += pparam->key_num * 80 + 12;
+                    break;
+                case 5:
+                    bufsize += pparam->key_num * sizeof(KEY_SAMPLER) + 8;
+                    break;
+                case 6:
+                    bufsize += pparam->key_num * sizeof(KEY_TEXCOORD) + 12;
+                    break;
+                case 7:
+                    bufsize += pparam->key_num * 24 + 12;
+                    break;
                 }
             }
         }
-        return bufsize;
+    }
+    return bufsize;
 }
 
 inline nDraw::Animation::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nDraw::Animation::MyDTI nDraw::Animation::DTI("nDraw::Animation", &::nDraw::Resource::DTI, 40ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nDraw::Animation::MyDTI::newInstance() const {
+MtObject* nDraw::Animation::MyDTI::newInstance() const {
     return new (16u) nDraw::Animation(nullptr);
 }
 
@@ -249,9 +259,8 @@ inline nDraw::CBuffer::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 
 nDraw::CBuffer::MyDTI nDraw::CBuffer::DTI("nDraw::CBuffer", &::nDraw::Resource::DTI, 56ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nDraw::CBuffer::MyDTI::newInstance() const {
-    DDON_STUB("nDraw::CBuffer::MyDTI::newInstance")
-    return nullptr;
+MtObject* nDraw::CBuffer::MyDTI::newInstance() const {
+    return new (16u) CBuffer(256u);
 }
 
 const MtDTI& nDraw::CBufferSystem::getDTI() const {
@@ -368,7 +377,6 @@ __attribute__((weak)) void nDraw::Material::setTechniqueState(cDraw* pdraw, u32 
 static auto ddon_emit_0x01b83080 __attribute__((used)) = &nDraw::Material::setStencilRef;
 
 u8 nDraw::Material::getStencilRef() const {
-    // Approximate from the ELF
     return static_cast<u8>(mStencilRef);
 }
 
@@ -384,17 +392,17 @@ inline nDraw::DepthStencilState* sShader2::getDepthStencilState(SO_HANDLE handle
     return static_cast<nDraw::DepthStencilState*>(this->mShaderStates[handle & 0xfffu].pvalue);
 }
 
-__attribute__((weak)) void nDraw::Material::setBlendState(SO_HANDLE state, const MtColorF& blendfactor) {
+void nDraw::Material::setBlendState(SO_HANDLE state, const MtColorF& blendfactor) {
     mBlendFactor = blendfactor;
     mpBlendState = sShader2::getInstance()->getBlendState(state);
     mBlendStateHandle = state;
 }
 
-__attribute__((weak)) void nDraw::Material::setRasterizerState(SO_HANDLE state) {
+void nDraw::Material::setRasterizerState(SO_HANDLE state) {
     mpRasterizerState = sShader2::getInstance()->getRasterizerState(state);
 }
 
-__attribute__((weak)) void nDraw::Material::setDepthStencilState(SO_HANDLE state, u8 ref) {
+void nDraw::Material::setDepthStencilState(SO_HANDLE state, u8 ref) {
     mStencilRef = ref;
     mpDepthStencilState = sShader2::getInstance()->getDepthStencilState(state);
 }
@@ -404,7 +412,7 @@ __attribute__((weak)) void nDraw::Material::setStateBuffer(const nDraw::Material
     /* stub */
 }
 
-__attribute__((weak)) void nDraw::Material::resetAllAnimation() {
+void nDraw::Material::resetAllAnimation() {
     nDraw::Animation* panm = mpAnimation;
     memset(mAnimationState, 0, sizeof(mAnimationState));
     for (u32 i = 0; i < 4; ++i) {
@@ -427,7 +435,7 @@ __attribute__((weak)) void nDraw::Material::resetAllAnimation() {
     }
 }
 
-__attribute__((weak)) void nDraw::Material::setAnimationData(nDraw::Animation* panm) {
+void nDraw::Material::setAnimationData(nDraw::Animation* panm) {
     if (mpAnimation != panm) {
         if (mpAnimation != nullptr) {
             mpAnimation->release();
@@ -472,14 +480,12 @@ __attribute__((weak)) void nDraw::Material::setAnimationData(nDraw::Animation* p
 }
 
 void nDraw::Material::setAnimation(nDraw::Material::SLOT_TYPE slot, s32 no) {
-    // Approximate from the ELF
     mAnimationState[slot].frame = 0.0f;
     *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(&mAnimationState[slot]) + 0) = static_cast<unsigned short>(no);
 }
 
-__attribute__((weak)) s32 nDraw::Material::getAnimation(nDraw::Material::SLOT_TYPE slot) {
-    DDON_STUB("nDraw::Material::getAnimation")
-    return {};
+s32 nDraw::Material::getAnimation(nDraw::Material::SLOT_TYPE slot) {
+    return mAnimationState[slot].no;
 }
 
 bool nDraw::Material::isCBuffer() const {
@@ -494,44 +500,109 @@ bool nDraw::Material::isCBuffer() const {
     }
 }
 
-__attribute__((weak)) nDraw::ConstantTable* nDraw::Material::getConstantBuffer(SO_HANDLE cbuffer) const {
-    DDON_STUB("nDraw::Material::getConstantBuffer")
+nDraw::ConstantTable* nDraw::Material::getConstantBuffer(SO_HANDLE cbuffer) const {
+    STATE* pstate = searchState(STATE_CBUFFER, cbuffer);
+    if (pstate != nullptr) {
+        return reinterpret_cast<nDraw::ConstantTable*>(pstate->state.ivalue & ~static_cast<uintptr>(15));
+    }
     return nullptr;
 }
 
-__attribute__((weak)) SO_HANDLE nDraw::Material::getFunction(SO_HANDLE handle) const {
-    DDON_STUB("nDraw::Material::getFunction")
-    return {};
+SO_HANDLE nDraw::Material::getFunction(SO_HANDLE handle) const {
+    STATE* pstate = searchState(STATE_FUNCTION, handle);
+    if (pstate != nullptr) {
+        u32 function_index = pstate->state.crc & 0xFFFu;
+        return sShader2::getInstance()->getObjectHandle(function_index);
+    }
+    return 0;
 }
 
-__attribute__((weak)) nDraw::Texture* nDraw::Material::getTexture(SO_HANDLE handle) const {
-    DDON_STUB("nDraw::Material::getTexture")
+nDraw::Texture* nDraw::Material::getTexture(SO_HANDLE handle) const {
+    STATE* pstate = searchState(STATE_TEXTURE, handle);
+    if (pstate != nullptr) {
+        return static_cast<nDraw::Texture*>(pstate->state.pvalue);
+    }
     return nullptr;
 }
 
-__attribute__((weak)) bool nDraw::Material::setFunction(SO_HANDLE handle, SO_HANDLE function) {
-    DDON_STUB("nDraw::Material::setFunction")
-    return {};
+bool nDraw::Material::setFunction(SO_HANDLE handle, SO_HANDLE function) {
+    STATE* pstate = searchState(STATE_FUNCTION, handle);
+    if (pstate != nullptr) {
+        const nDraw::SHADER_STATE* defaultstates = sShader2::getInstance()->getDefaultStates();
+        pstate->state.pvalue = defaultstates[function & 0xFFFu].pvalue;
+        pstate->state.crc = ((handle ^ function) & 0xFFFFF000u) | (function & 0xFFFu);
+        return true;
+    }
+    return false;
 }
 
-__attribute__((weak)) bool nDraw::Material::setTexture(SO_HANDLE handle, nDraw::Texture* ptex) {
-    DDON_STUB("nDraw::Material::setTexture")
-    return {};
+bool nDraw::Material::setTexture(SO_HANDLE handle, nDraw::Texture* ptex) {
+    STATE* pstate = searchState(STATE_TEXTURE, handle);
+    if (pstate != nullptr) {
+        nDraw::Texture* pstex = static_cast<nDraw::Texture*>(pstate->state.pvalue);
+        if (pstex != ptex) {
+            if (isProtect() && pstex != nullptr) {
+                pstex->protect();
+            }
+            if (pstex != nullptr) {
+                pstex->release();
+            }
+            if (ptex != nullptr) {
+                ptex->addRef();
+                pstate->state.pvalue = ptex;
+                pstate->state.crc = (handle & 0xFFFFF000u) | ptex->getCRC();
+            } else {
+                pstate->state.pvalue = nullptr;
+                pstate->state.crc = 0;
+            }
+        }
+        return true;
+    }
+    return false;
 }
 
-__attribute__((weak)) bool nDraw::Material::setSamplerState(SO_HANDLE handle, SO_HANDLE sampler_handle) {
-    DDON_STUB("nDraw::Material::setSamplerState")
-    return {};
+bool nDraw::Material::setSamplerState(SO_HANDLE handle, SO_HANDLE sampler_handle) {
+    STATE* pstate = searchState(STATE_SAMPLER, handle);
+    if (pstate != nullptr) {
+        nDraw::SamplerState* psampler = static_cast<nDraw::SamplerState*>(sShader2::getInstance()->getDefaultStates()[sampler_handle & 0xFFFu].pvalue);
+        nDraw::SamplerState* psrc = static_cast<nDraw::SamplerState*>(pstate->state.pvalue);
+        if (psrc != psampler) {
+            if (isProtect() && psrc != nullptr) {
+                psrc->protect();
+            }
+            if (psrc != nullptr) {
+                psrc->release();
+            }
+            if (psampler != nullptr) {
+                psampler->addRef();
+                pstate->state.pvalue = psampler;
+            } else {
+                pstate->state.pvalue = nullptr;
+            }
+        }
+        return true;
+    }
+    return false;
 }
 
-__attribute__((weak)) void nDraw::Material::setBaseColor(const MtVector4& color) {
-    DDON_STUB("nDraw::Material::setBaseColor")
-    /* stub */
+void nDraw::Material::setBaseColor(const MtVector4& color) {
+    nDraw::ConstantTable* pct = getConstantBuffer(0x6c80120eu);
+    if (pct != nullptr) {
+        f32* t0 = reinterpret_cast<f32*>(pct->mBuffer);
+        t0[0] = color.x;
+        t0[1] = color.y;
+        t0[2] = color.z;
+        t0[3] = color.w;
+    }
 }
 
-__attribute__((weak)) MtVector4 nDraw::Material::getBaseColor() const {
-    DDON_STUB("nDraw::Material::getBaseColor")
-    __builtin_unreachable();
+MtVector4 nDraw::Material::getBaseColor() const {
+    MtVector4 color = MtVector4::One;
+    nDraw::ConstantTable* pct = getConstantBuffer(0x6c80120e);
+    if (pct != nullptr) {
+        color = *reinterpret_cast<const MtVector4*>(pct->mBuffer);
+    }
+    return color;
 }
 
 void nDraw::Material::setBaseMap(nDraw::Texture* ptex) {
@@ -542,24 +613,47 @@ nDraw::Texture* nDraw::Material::getBaseMap() const {
     return static_cast<const ::nDraw::Material*>(this)->getTexture(0xCD06F36Du);
 }
 
-__attribute__((weak)) void nDraw::Material::setBaseUVOffset(const MtVector2& v) {
-    DDON_STUB("nDraw::Material::setBaseUVOffset")
-    /* stub */
+void nDraw::Material::setBaseUVOffset(const MtVector2& v) {
+    f32* pcbuf = reinterpret_cast<f32*>(getConstantBuffer(0x6c80120e));
+    if (pcbuf != nullptr) {
+        pcbuf[11] = v.x;
+        pcbuf[15] = v.y;
+    }
 }
 
-__attribute__((weak)) MtVector2 nDraw::Material::getBaseUVOffset() const {
-    DDON_STUB("nDraw::Material::getBaseUVOffset")
-    __builtin_unreachable();
+MtVector2 nDraw::Material::getBaseUVOffset() const {
+    f32* pcbuf = reinterpret_cast<f32*>(getConstantBuffer(0x6c80120e));
+    if (pcbuf != nullptr) {
+        MtVector2 t0;
+        const f32 t1 = pcbuf[11];
+        const f32 t2 = pcbuf[15];
+        t0.x = t1;
+        t0.y = t2;
+        return t0;
+    }
+    return MtVector2::Zero;
 }
 
-__attribute__((weak)) void nDraw::Material::setBaseUVScale(const MtVector2& v) {
-    DDON_STUB("nDraw::Material::setBaseUVScale")
-    /* stub */
+void nDraw::Material::setBaseUVScale(const MtVector2& v) {
+    // workaround
+    f32* pcbuf = reinterpret_cast<f32*>(getConstantBuffer(0x6c80120eu));
+    if (pcbuf != nullptr) {
+        pcbuf[8] = v.x;
+        pcbuf[13] = v.y;
+    }
 }
 
-__attribute__((weak)) MtVector2 nDraw::Material::getBaseUVScale() const {
-    DDON_STUB("nDraw::Material::getBaseUVScale")
-    __builtin_unreachable();
+MtVector2 nDraw::Material::getBaseUVScale() const {
+    f32* pcbuf = reinterpret_cast<f32*>(getConstantBuffer(0x6c80120e));
+    if (pcbuf != nullptr) {
+        MtVector2 t0;
+        const f32 t1 = pcbuf[8];
+        const f32 t2 = pcbuf[13];
+        t0.x = t1;
+        t0.y = t2;
+        return t0;
+    }
+    return MtVector2::Zero;
 }
 
 __attribute__((weak)) u32 nDraw::Material::setDrawState(cDraw* pdraw, nDraw::PASS_TYPE overrideDrawPass) {
@@ -571,42 +665,112 @@ bool nDraw::Material::beginDraw(cDraw* pdraw, u32 pass) {
     return false;
 }
 
-__attribute__((weak)) void nDraw::Material::endDraw(cDraw* pdraw, u32 pass) {
+void nDraw::Material::endDraw(cDraw* pdraw, u32 pass) {
 }
 
-__attribute__((weak)) void nDraw::Material::setScalarF(SV_HANDLE handle, f32 v) {
-    DDON_STUB("nDraw::Material::setScalarF")
-    /* stub */
+void nDraw::Material::setScalarF(SV_HANDLE handle, f32 v) {
+    nDraw::ConstantTable* pct = getConstantBuffer(0x7b2c216eu);
+    if (pct != nullptr) {
+        pct->setScalarF(handle, v);
+    }
 }
 
-__attribute__((weak)) void nDraw::Material::setVectorF(SV_HANDLE handle, const f32* v) {
-    DDON_STUB("nDraw::Material::setVectorF")
-    /* stub */
+void nDraw::Material::setVectorF(SV_HANDLE handle, const f32* v) {
+    nDraw::ConstantTable* pct = getConstantBuffer(0x7b2c216eu);
+    if (pct != nullptr) {
+        pct->setVectorF(handle, v);
+    }
 }
 
-__attribute__((weak)) f32 nDraw::Material::getScalarF(SV_HANDLE handle) const {
-    DDON_STUB("nDraw::Material::getScalarF")
-    return {};
+f32 nDraw::Material::getScalarF(SV_HANDLE handle) const {
+    nDraw::ConstantTable* pct = getConstantBuffer(0x7b2c216eu);
+    if (pct == nullptr) {
+        return 0.0f;
+    }
+    return pct->getScalarF(handle);
 }
 
-__attribute__((weak)) const MtFloat3& nDraw::Material::getVector3F(SV_HANDLE handle) const {
-    DDON_STUB("nDraw::Material::getVector3F")
-    __builtin_unreachable();
+const MtFloat3& nDraw::Material::getVector3F(SV_HANDLE handle) const {
+    nDraw::ConstantTable* pct = getConstantBuffer(0x7b2c216eu);
+    if (pct == nullptr) {
+        return MtFloat3::Zero;
+    }
+    return pct->getVector3F(handle);
 }
 
-__attribute__((weak)) const MtVector4& nDraw::Material::getVector4F(SV_HANDLE handle) const {
-    DDON_STUB("nDraw::Material::getVector4F")
-    __builtin_unreachable();
+const MtVector4& nDraw::Material::getVector4F(SV_HANDLE handle) const {
+    nDraw::ConstantTable* pct = getConstantBuffer(0x7b2c216eu);
+    if (pct == nullptr) {
+        return MtVector4::Zero;
+    }
+    return pct->getVector4F(handle);
 }
 
-__attribute__((weak)) void nDraw::Material::duplicateAnimationCBuffer() {
-    DDON_STUB("nDraw::Material::duplicateAnimationCBuffer")
-    /* stub */
+void nDraw::Material::duplicateAnimationCBuffer() {
+    unsigned int i0_0 = 0;
+    unsigned int i1_9;
+    unsigned int i2_2;
+    for (;;) {
+        if (static_cast<int>((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(&mAnimationState[i0_0]) + 0)) * 0x10000u) > -1) {
+            nDraw::Animation::ANIMATION* v1_8 = mpAnimation->mpList->animations[static_cast<unsigned int>(static_cast<int>((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(&mAnimationState[i0_0]) + 0)) * 0x10000u) >> 16)];
+            if (v1_8->cbuffer_num > 0u) {
+                i1_9 = 0;
+                for (;;) {
+                    nDraw::CBufferSystem* t0 = mpCBuffer;
+                    SO_HANDLE v2_3 = v1_8->cbuffers[i1_9];
+                    nDraw::ConstantTable* v2_0 = getConstantBuffer(v2_3);
+                    nDraw::CBuffer* v2_6 = t0->mAnimation;
+                    if (v2_6 != nullptr) {
+                        t0->mRefFrame = (::nDraw::Resource::mProtectFrame) + (::nDraw::Resource::mRenderFrame);
+                        v2_6->mRefFrame = (::nDraw::Resource::mProtectFrame) + (::nDraw::Resource::mRenderFrame);
+                        u32 v2_4 = v2_6->mHandleCount;
+                        if (v2_4 != 0) {
+                            SO_HANDLE* v2_5 = v2_6->mHandles;
+                            i2_2 = 0;
+                            for (;;) {
+                                if (((v2_3 ^ v2_5[i2_2]) & 4095u) != 0) {
+                                    if ((i2_2 + 1u) < v2_4) {
+                                        i2_2 = i2_2 + 1u;
+                                    } else {
+                                        break;
+                                    }
+                                } else {
+                                    ::memcpy(v2_6->mppCBuffers[(::sRender::mpInstance)->mFrameCount % 3u][i2_2], static_cast<const void*>(v2_0), static_cast<size_t>(static_cast<long>(*reinterpret_cast<const unsigned short*>(reinterpret_cast<const char*>((::sShader2::mpInstance)->mpObjects[v2_3 & 4095u]) + 40)) * 4));
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                    if ((i1_9 + 1u) < v1_8->cbuffer_num) {
+                        i1_9 += 1u;
+                    } else {
+                        break;
+                    }
+                }
+            }
+        }
+        if ((i0_0 + 1u) != 4) {
+            i0_0 = i0_0 + 1u;
+        } else {
+            break;
+        }
+    }
 }
 
-__attribute__((weak)) void nDraw::Material::duplicateAnimationConstant(cDraw* pdraw) {
-    DDON_STUB("nDraw::Material::duplicateAnimationConstant")
-    /* stub */
+void nDraw::Material::duplicateAnimationConstant(cDraw* pdraw) {
+    if (mpAnimation == nullptr) {
+        return;
+    }
+    for (u32 i = 0; i < 4; i++) {
+        ANIMATION_STATE* pstate = &mAnimationState[i];
+        if (pstate->no < 0) {
+            continue;
+        }
+        const nDraw::Animation::ANIMATION* pa = mpAnimation->getAnimation(pstate->no);
+        for (u32 j = 0; j < pa->cbuffer_num; j++) {
+            pdraw->duplicateConstantBuffer(pa->cbuffers[j]);
+        }
+    }
 }
 
 __attribute__((weak)) void nDraw::Material::applyAnimation(f32 dt) {
@@ -614,14 +778,97 @@ __attribute__((weak)) void nDraw::Material::applyAnimation(f32 dt) {
     /* stub */
 }
 
-__attribute__((weak)) bool nDraw::Material::setOutlineState(cDraw* pdraw, nDraw::PASS_TYPE drawpass) {
-    DDON_STUB("nDraw::Material::setOutlineState")
-    return {};
+bool nDraw::Material::setOutlineState(cDraw* pdraw, nDraw::PASS_TYPE drawpass) {
+    mRefFrame = nDraw::Resource::mRenderFrame + nDraw::Resource::mProtectFrame;
+    if (drawpass != nDraw::PASS_SOLID && drawpass != nDraw::PASS_ALPHA_MASK) {
+        return false;
+    }
+    const nDraw::ConstantTable* pct0 = pdraw->getConstantBuffer(0x255u);
+    const nDraw::ConstantTable* pct1 = pdraw->getConstantBuffer(0x256u);
+    if (pct0->getScalarB(0x29000u) != 0) {
+        pdraw->setTechnique(0x90AF1B21u, 1, 0x53E9BB1Bu);
+    } else {
+        pdraw->setTechnique(0x90AF1B21u, 0, 0x53E9BB1Bu);
+    }
+    const MtVector4& gmask = pct1->getVector4F(0x4000u);
+    if (gmask == MtVector4::Zero) {
+        return false;
+    }
+    struct OUTLINE_DETECTOR {
+        f32 idstart;
+        f32 idend;
+        f32 zstart;
+        f32 zinvrange;
+    };
+    const OUTLINE_DETECTOR* ps0 = reinterpret_cast<const OUTLINE_DETECTOR*>(pct0);
+    const OUTLINE_DETECTOR* ps1 = ps0 + 1;
+    const OUTLINE_DETECTOR* ps2 = ps0 + 2;
+    const OUTLINE_DETECTOR* ps3 = ps0 + 3;
+    f32 id = mStencilRef * (1.0f / 255.0f);
+    MtVector4 cmask = MtVector4::Zero;
+    if (gmask.x > 0.0f && id >= ps0->idstart && id <= ps0->idend) {
+        cmask.x = 1.0f;
+    }
+    if (gmask.y > 0.0f && id >= ps1->idstart && id <= ps1->idend) {
+        cmask.y = 1.0f;
+    }
+    if (gmask.z > 0.0f && id >= ps2->idstart && id <= ps2->idend) {
+        cmask.z = 1.0f;
+    }
+    if (gmask.w > 0.0f && id >= ps3->idstart && id <= ps3->idend) {
+        cmask.w = 1.0f;
+    }
+    if (cmask == MtVector4::Zero) {
+        return false;
+    }
+    nDraw::ConstantTable* pct = pdraw->beginConstantBuffer(0x256u, false);
+    if (pct != nullptr) {
+        pct->setVectorF(0x4C00u, &gmask.x);
+        pct->setVectorF(0xC00u, &cmask.x);
+    }
+    pdraw->endConstantBuffer(0x256u);
+    if (pct0->getScalarB(0x29000u) != 0) {
+        if (pct0->getScalarB(0x28000u) != 0) {
+            pdraw->setDepthStencilState(0x258u, mStencilRef);
+        } else {
+            pdraw->setDepthStencilState(0x1B9u, mStencilRef);
+        }
+    } else {
+        pdraw->setBlendState(0x192u, MtColor::White);
+        if (pct0->getScalarB(0x28000u) != 0) {
+            pdraw->setDepthStencilState(0x257u, mStencilRef);
+        } else {
+            pdraw->setDepthStencilState(0x1BBu, mStencilRef);
+        }
+    }
+    pdraw->mContext.dstate.prstate = mpRasterizerState;
+    pdraw->mContext.dstate.modified = 1;
+    pdraw->mContext.sstate.atest_enable = mAlphaTestEnable;
+    pdraw->mContext.sstate.atest_func = mAlphaTestCmpFunc;
+    pdraw->mContext.sstate.atest_ref = mAlphaTestRef;
+    pdraw->mContext.sstate.atest_rop = mAlphaTestRopTest;
+    pdraw->mContext.sstate.modified = 1;
+    return true;
 }
 
-__attribute__((weak)) bool nDraw::Material::setVelocityState(cDraw* pdraw, nDraw::PASS_TYPE drawpass) {
-    DDON_STUB("nDraw::Material::setVelocityState")
-    return {};
+bool nDraw::Material::setVelocityState(cDraw* pdraw, nDraw::PASS_TYPE drawpass) {
+    protect();
+    if (drawpass != nDraw::PASS_SOLID && drawpass != nDraw::PASS_ALPHA_MASK) {
+        return false;
+    }
+    s32 pass = pdraw->isStretch();
+    pdraw->setTechnique(0x76b01b1fu, pass, 0x53e9bb1bu);
+    pdraw->setBlendState(0x4d2c8185u, MtColor::White);
+    pdraw->setDepthStencilState(0x1b9u, 0);
+    pdraw->mContext.dstate.prstate = mpRasterizerState;
+    pdraw->mContext.dstate.modified = 1;
+    pdraw->mContext.sstate.atest_enable = 0;
+    pdraw->mContext.sstate.atest_func = nDraw::CMP_ALWAYS;
+    pdraw->mContext.sstate.atest_ref = mAlphaTestRef;
+    pdraw->mContext.sstate.atest_rop = mAlphaTestRopTest;
+    pdraw->mContext.sstate.modified = 1;
+    setState(pdraw);
+    return true;
 }
 
 __attribute__((weak)) bool nDraw::Material::setShadowCastState(cDraw* pdraw, u32 group, nDraw::PASS_TYPE drawpass) {
@@ -634,7 +881,7 @@ __attribute__((weak)) bool nDraw::Material::setShadowRecvState(cDraw* pdraw, u32
     return {};
 }
 
-__attribute__((weak)) void nDraw::Material::releaseStateBuffer() {
+void nDraw::Material::releaseStateBuffer() {
     for (u32 i = 0; i < mStateNum; ++i) {
         STATE* pstate = &mStates[i];
         switch (pstate->type) {
@@ -690,41 +937,64 @@ void nDraw::Material::setSamplerAnimation(SO_HANDLE handle, SO_HANDLE sampler_ha
     setSamplerState(handle, sampler_handle);
 }
 
-__attribute__((weak)) void nDraw::Material::setIntAnimation(SO_HANDLE handle, SV_HANDLE svhandle, s32 value) {
-    DDON_STUB("nDraw::Material::setIntAnimation")
-    /* stub */
+void nDraw::Material::setIntAnimation(SO_HANDLE handle, SV_HANDLE svhandle, s32 value) {
+    nDraw::ConstantTable* pct = getConstantBuffer(handle);
+    if (pct != nullptr) {
+        pct->setScalarI(svhandle, value);
+    }
 }
 
-__attribute__((weak)) void nDraw::Material::setFloatAnimation(SO_HANDLE handle, SV_HANDLE svhandle, f32 value) {
-    DDON_STUB("nDraw::Material::setFloatAnimation")
-    /* stub */
+void nDraw::Material::setFloatAnimation(SO_HANDLE handle, SV_HANDLE svhandle, f32 value) {
+    nDraw::ConstantTable* pct = getConstantBuffer(handle);
+    if (pct != nullptr) {
+        pct->setScalarF(svhandle, value);
+    }
 }
 
-__attribute__((weak)) void nDraw::Material::setVectorAnimation(SO_HANDLE handle, SV_HANDLE svhandle, const MtVector4& value) {
-    DDON_STUB("nDraw::Material::setVectorAnimation")
-    /* stub */
+void nDraw::Material::setVectorAnimation(SO_HANDLE handle, SV_HANDLE svhandle, const MtVector4& value) {
+    nDraw::ConstantTable* pct = getConstantBuffer(handle);
+    if (pct != nullptr) {
+        pct->setVectorF(svhandle, &value.x);
+    }
 }
 
-__attribute__((weak)) void nDraw::Material::setTexcoordAnimation(SO_HANDLE handle, SV_HANDLE svhandle, const f32* value) {
-    DDON_STUB("nDraw::Material::setTexcoordAnimation")
-    /* stub */
+void nDraw::Material::setTexcoordAnimation(SO_HANDLE handle, SV_HANDLE svhandle, const f32* value) {
+    nDraw::ConstantTable* pct = getConstantBuffer(handle);
+    if (pct != nullptr) {
+        pct->setMatrixF(svhandle, value);
+    }
 }
 
 void nDraw::Material::setTextureAnimation(SO_HANDLE handle, nDraw::Texture* ptex) {
     setTexture(handle, ptex);
 }
 
-__attribute__((weak)) void nDraw::Material::setState(cDraw* pdraw) {
-    DDON_STUB("nDraw::Material::setState")
-    /* stub */
+void nDraw::Material::setState(cDraw* pdraw) {
+    STATE* states = mStates;
+    for (u32 i = 0; i < mStateNum; i++) {
+        pdraw->mContext.states[states[i].index] = states[i].state;
+    }
+    pdraw->mContext.sstate.modified = 1;
+    pdraw->mContext.sstate.modifiedcrc = 1;
 }
 
 inline nDraw::Material::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nDraw::Material::MyDTI nDraw::Material::DTI("nDraw::Material", &::nDraw::Resource::DTI, 208ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nDraw::Material::MyDTI::newInstance() const {
+MtObject* nDraw::Material::MyDTI::newInstance() const {
     // workaround
     return new (::MtMemoryAllocator::getAllocator(::nDraw::Material::DTI)->memAlloc(sizeof(::nDraw::Material), 16u, ::nDraw::Material::DTI.getID())) ::nDraw::Material(0);
+}
+
+inline nDraw::CBuffer::CBuffer(u32 tempSize) {
+    mHandleCount = 0;
+    mTempCount = tempSize;
+    mHandles = nullptr;
+}
+
+inline void* nDraw::CBuffer::operator new(size_t sz, u32 align) {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::nDraw::CBuffer::DTI)->memAlloc(sz, align, ::nDraw::CBuffer::DTI.getID());
 }
 

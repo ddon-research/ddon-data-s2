@@ -6,10 +6,12 @@
 // Dependencies
 #include "../MT/MtCollection.h"
 #include "../MT/MtDTI.h"
+#include "../MT/MtGeometry3D.h"
 #include "../MT/MtMath.h"
 #include "../MT/MtObject.h"
 #include "cAI.h"
 #include "cAISvPathFinding.h"
+#include "cAISvPathManager.h"
 
 // Forward declarations
 class MtAABB;
@@ -17,18 +19,26 @@ class MtAllocator;
 class MtArray;
 class MtDTI;
 class MtLineSegment;
+class MtOBB;
 class MtObject;
 class MtProperty;
 class MtPropertyList;
+class MtSphere;
 class MtUI;
 class MtVector3;
+class cAISvOpenField;
 class cAISvPathFinding;
+class cAISvPathManager;
 class cAITaskJobPrimList;
 class cpPathFinding;
 
 // Declarations
+class cAIFieldPathTrace;
+class cAINavMultiPathTrace;
 class cAINavPathTrace;
 class cAIPathTrace;
+class cAIWayGraphTrace;
+class cAIWayPathTrace;
 
 // Type aliases from DWARF
 using MT_CHAR = char;
@@ -241,6 +251,208 @@ public:
     static MyDTI DTI;
 };
 
+class cAIWayGraphTrace : public cAIPathTrace
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    cAIWayGraphTrace();
+    virtual ~cAIWayGraphTrace();
+    virtual void createJobList(cAITaskJobPrimList& list);  // vtable slot 6
+    virtual u32 trace(MtVector3& dest, const MtVector3& pos, f32 r, bool f);  // vtable slot 8
+    void setEnableGeometry(bool);
+    u32 getCurrentLinkAttribute();
+    bool isCurrentGeometry();
+    MtGeometry::Type getGeometryType();
+    MtSphere getGeomSphere();
+    MtOBB getGeomOBB();
+    virtual bool setNode(const MtVector3& sPos, const MtVector3& ePos, bool f);  // vtable slot 7
+    void setNodeNum(const MtVector3& sPos, const MtVector3& ePos, u32 start, u32 end);
+    void setNodeLow(const MtVector3& sPos, const MtVector3& ePos);
+    u32 getNumberOfResultNode();
+    virtual cAISvPathFinding::Node* getResultNode(u32 index);  // vtable slot 9
+    void setStartPointRevision(bool);
+    void setEndPointRevision(bool);
+    void searchNodeJob_H();
+    void searchNodeJob_LS();
+    void searchNodeJob_LE();
+    void searchNodeJob_L();
+protected:
+    void createPath();
+    MtVector3 calClosestPoint(u32 index0, u32 index1, const MtVector3& pos);
+    virtual bool getProjectionPos(const MtVector3& pos, MtVector3& tPos);  // vtable slot 14
+    cAIGraph::Node* compareNode(cAIGraph::Node* pNode0, cAIGraph::Node* pNode1, const MtVector3& pos);
+    bool updatePoint(cAIPathTrace::TracePoint* pPoint, const MtVector3& pos, f32 r);
+    virtual void reset(bool f);  // vtable slot 11
+protected:
+    bool mEnableSPointRevision;  // offset: 0x2ec
+    bool mEnableEPointRevision;  // offset: 0x2ed
+    bool mGeometry;  // offset: 0x2ee
+    MtArray mCompResult;  // offset: 0x2f0
+    MtArray mLowResult;  // offset: 0x310
+    u32 mSearchCount;  // offset: 0x330
+    cAIGraph::Node* mpStart[3];  // offset: 0x338
+    cAIGraph::Node* mpEnd[3];  // offset: 0x350
+public:
+    static MyDTI DTI;
+};
+
+class cAIWayPathTrace : public cAIPathTrace
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    cAIWayPathTrace();
+    virtual ~cAIWayPathTrace() {}
+    virtual void createJobList(cAITaskJobPrimList& list);  // vtable slot 6
+    virtual u32 trace(MtVector3& dest, const MtVector3& pos, f32 r, bool f);  // vtable slot 8
+    void setEnableGeometry(bool);
+    u32 getCurrentLinkAttribute();
+    bool isCurrentGeometry();
+    MtGeometry::Type getGeometryType();
+    MtSphere getGeomSphere();
+    MtOBB getGeomOBB();
+    virtual cAISvPathFinding::Node* getResultNode(u32 index);  // vtable slot 9
+    void setStartPointRevision(bool);
+    void setEndPointRevision(bool);
+    void searchNodeJob();
+protected:
+    void createPath();
+    MtVector3 calClosestPoint(u32 index0, u32 index1, const MtVector3& pos);
+    virtual bool getProjectionPos(const MtVector3& pos, MtVector3& tPos);  // vtable slot 14
+    virtual void setCurveNode(u32 index0, u32 index1, u32 num, MtArray* pA) {}  // vtable slot 12
+    bool updatePoint(cAIPathTrace::TracePoint* pPoint, const MtVector3& pos, f32 r);
+protected:
+    bool mEnableSPointRevision;  // offset: 0x2ec
+    bool mEnableEPointRevision;  // offset: 0x2ed
+    bool mGeometry;  // offset: 0x2ee
+public:
+    static MyDTI DTI;
+};
+
+class cAIFieldPathTrace : public cAIWayPathTrace
+{
+public:
+    class MyDTI;
+    class FieldTracePoint;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    class FieldTracePoint : public cAIPathTrace::TracePoint
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        FieldTracePoint();
+        virtual ~FieldTracePoint() {}
+    public:
+        u8 mParent;  // offset: 0x30
+        u16 mPlace;  // offset: 0x32
+        static MyDTI DTI;
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    cAIFieldPathTrace();
+    virtual ~cAIFieldPathTrace() {}
+    virtual void createJobList(cAITaskJobPrimList& list);  // vtable slot 6
+    void searchNodeJob();
+    void createPath();
+    virtual bool setNode(const MtVector3& sPos, const MtVector3& ePos, bool f);  // vtable slot 7
+    bool setNode(cAIGraph::Node* startNode, cAIGraph::Node* endNode);
+    void setPathFinding(cAISvOpenField*);
+    cAISvOpenField* getPathFinding();
+    virtual u32 trace(MtVector3& dest, const MtVector3& pos, f32 r, bool f);  // vtable slot 8
+    virtual MtVector3 getTracePos(u32 index);  // vtable slot 10
+    void enableWorldOffset(bool);
+    void applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset);
+    void resetWorldOffset();
+    bool isOutSideField(const MtVector3& pos);
+protected:
+    bool mEnableWorldOffset;  // offset: 0x2ef
+    cAISvOpenField* mpField;  // offset: 0x2f0
+    MtVector3 mWorldOffset;  // offset: 0x300
+    u32 mReload;  // offset: 0x310
+public:
+    static MyDTI DTI;
+};
+
 class cAINavPathTrace : public cAIPathTrace
 {
 public:
@@ -326,6 +538,107 @@ public:
     static MyDTI DTI;
 };
 
+class cAINavMultiPathTrace : public cAINavPathTrace
+{
+public:
+    class MyDTI;
+    class MultiTracePoint;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    class MultiTracePoint : public cAIPathTrace::TracePoint
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        MultiTracePoint();
+        virtual ~MultiTracePoint() {}
+    public:
+        u8 mPartsIndex;  // offset: 0x30
+        u8 mAttribute;  // offset: 0x31
+        static MyDTI DTI;
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    cAINavMultiPathTrace();
+    virtual ~cAINavMultiPathTrace();
+    virtual void createJobList(cAITaskJobPrimList& list);  // vtable slot 6
+    void searchNodeJob();
+    void straightJob();
+    virtual bool setNode(const MtVector3& sPos, const MtVector3& ePos, bool f);  // vtable slot 7
+    bool setNode(cAIGraph::Node* pStart, cAIGraph::Node* pEnd);
+    virtual u32 trace(MtVector3& dest, const MtVector3& pos, f32 r, bool f);  // vtable slot 8
+    void setPathManager(cAISvPathManager*);
+    cAISvPathManager* getPathManager();
+    virtual MtVector3 getTracePos(u32 index);  // vtable slot 10
+    u32 getResultAttribute(u32 current, u32 index);
+protected:
+    virtual void EvaluateFunc(MtObject* adr1, f32& cost);  // vtable slot 16
+    virtual bool LinkEvaluateFunc(MtObject* adr1, MtObject* adr2);  // vtable slot 17
+    void copyNode(cAISvPathFinding::Node* pMaster, cAISvPathManager::PartsInfo::Node* pData, cAISvPathFinding::Node& Node);
+    u32 search();
+    void createStraightPath(const MtVector3& pos);
+    void createPartsStraight(u32 start, u32 end);
+protected:
+    cAISvPathManager* mpPathManager;  // offset: 0x330
+    cAISvPathFinding::Node mTempNode[2];  // offset: 0x340
+public:
+    static MyDTI DTI;
+};
+
+inline void* cAIFieldPathTrace::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline void* cAIFieldPathTrace::FieldTracePoint::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline void* cAINavMultiPathTrace::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline void* cAINavMultiPathTrace::MultiTracePoint::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
 inline void* cAINavPathTrace::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -335,11 +648,7 @@ inline void* cAIPathTrace::operator new(size_t sz, void* p_addr) {
 }
 
 inline u32 cAIPathTrace::getCurrentNode() {
-    if (this->mSearchState == 2) {
-        return (this->mIndex == 0) ? this->mIndex : (this->mIndex - 1u);
-    } else {
-        return 0;
-    }
+    return (((this->mIndex == 0) ? this->mIndex : (this->mIndex - 1u)) <= 1u) ? 0u : (((this->mIndex == 0) ? this->mIndex : (this->mIndex - 1u)) - 2u);
 }
 
 inline u32 cAIPathTrace::getNumberOfTracePoint() {
@@ -354,9 +663,55 @@ inline void* cAIPathTrace::TracePoint::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline void* cAIWayGraphTrace::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline cAIWayGraphTrace::cAIWayGraphTrace() {
+    this->mGeometry = false;
+    this->::cAIPathTrace::mWeight = 0.125f;
+    this->::cAIPathTrace::mNumberOfCurvePoint = 4;
+    this->mSearchCount = 0;
+    this->mEnableSPointRevision = true;
+    this->mEnableEPointRevision = true;
+    this->mpStart[0] = nullptr;
+    this->mpEnd[0] = nullptr;
+}
+
+inline cAIWayGraphTrace::~cAIWayGraphTrace() {
+}
+
+inline void* cAIWayPathTrace::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline cAIWayPathTrace::cAIWayPathTrace() {
+    this->::cAIPathTrace::mWeight = 0.125f;
+    this->::cAIPathTrace::mNumberOfCurvePoint = 4;
+    this->mGeometry = false;
+    this->mEnableSPointRevision = true;
+    this->mEnableEPointRevision = true;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline void cAIFieldPathTrace::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cAIFieldPathTrace::DTI)->memFree(p_addr);
+}
+
+inline void cAIFieldPathTrace::FieldTracePoint::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cAIFieldPathTrace::FieldTracePoint::DTI)->memFree(p_addr);
+}
+
+inline void cAINavMultiPathTrace::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cAINavMultiPathTrace::DTI)->memFree(p_addr);
+}
+
+inline void cAINavMultiPathTrace::MultiTracePoint::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cAINavMultiPathTrace::MultiTracePoint::DTI)->memFree(p_addr);
+}
 
 inline void cAINavPathTrace::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cAINavPathTrace::DTI)->memFree(p_addr);
@@ -381,4 +736,20 @@ inline cAIPathTrace::TracePoint::TracePoint() {
     this->mPos.pad_ = 0.0f;
     this->mLinkAttribute = 0;
     this->mpData = nullptr;
+}
+
+inline void* cAIWayGraphTrace::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cAIWayGraphTrace::DTI)->memAlloc(sz, align, ::cAIWayGraphTrace::DTI.::MtDTI::mID);
+}
+
+inline void cAIWayGraphTrace::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cAIWayGraphTrace::DTI)->memFree(p_addr);
+}
+
+inline void* cAIWayPathTrace::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cAIWayPathTrace::DTI)->memAlloc(sz, align, ::cAIWayPathTrace::DTI.::MtDTI::mID);
+}
+
+inline void cAIWayPathTrace::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cAIWayPathTrace::DTI)->memFree(p_addr);
 }

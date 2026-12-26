@@ -458,6 +458,110 @@ inline void* cParticleGenerator::operator new(size_t sz, void* p_addr) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline MtColor cParticleGenerator::calcLifeColor(MtColor Color, f32 LifeRate) {
+    if (mLifeType != rEffectList::LIFE_TYPE_NONE) {
+        s32 rate = static_cast<s32>(LifeRate * 256.0f);
+        switch (mLifeType) {
+        case rEffectList::LIFE_TYPE_FRAME_ALPHA:
+        case rEffectList::LIFE_TYPE_KEYFRAME_ALPHA:
+        case rEffectList::LIFE_TYPE_HIDEFRAME_ALPHA:
+        case rEffectList::LIFE_TYPE_CURVEFRAME_ALPHA:
+            Color.a = (Color.a * rate) >> 8;
+            break;
+        case rEffectList::LIFE_TYPE_FRAME_COLOR:
+        case rEffectList::LIFE_TYPE_KEYFRAME_COLOR:
+        case rEffectList::LIFE_TYPE_HIDEFRAME_COLOR:
+        case rEffectList::LIFE_TYPE_CURVEFRAME_COLOR:
+            Color.r = (Color.r * rate) >> 8;
+            Color.g = (Color.g * rate) >> 8;
+            Color.b = (Color.b * rate) >> 8;
+            break;
+        }
+    }
+    return Color;
+}
+
+inline cParticle* cParticleGenerator::getMoveTopParticle() {
+    // unproven
+    return mpMoveTopParticle;
+}
+
+inline cParticle* cParticleGenerator::getParticle(u32 No) {
+    return reinterpret_cast<cParticle*>(mpParticleBuff + mParticlePosSize * No);
+}
+
+inline cEffectCulling* cParticleGenerator::getParticleCulling(cParticle* pParticle) {
+    return reinterpret_cast<cEffectCulling*>(mpParticleBuff + (mParticleCullingSize * pParticle->getParticleNo() + mParticleCullingOffset));
+}
+
+inline cParticleLifeCommon* cParticleGenerator::getParticleLifeCommon(cParticle* pParticle) {
+    return reinterpret_cast<cParticleLifeCommon*>(mpParticleBuff + (mParticleLifeOffset + mParticleLifeSize * pParticle->getParticleNo()));
+}
+
+inline cParticleMoveCommon* cParticleGenerator::getParticleMoveCommon(cParticle* pParticle) {
+    return reinterpret_cast<cParticleMoveCommon*>(mpParticleBuff + (mParticleMoveSize * pParticle->getParticleNo() + mParticleMoveOffset));
+}
+
+inline u8* cParticleGenerator::getParticlePosBuff(cParticle* pParticle) {
+    return reinterpret_cast<u8*>(pParticle) + mParticleSize;
+}
+
+inline void cParticleGenerator::initColor(u32 ColorPlaceType, MtColor* pOrgPlaceColor) {
+    mColorFlag = ColorPlaceType;
+    mColor[0] = pOrgPlaceColor[0];
+    mColor[1] = pOrgPlaceColor[1];
+    mpOrgColor = pOrgPlaceColor;
+}
+
+inline MtVector3 cParticleGenerator::interpolateCullingDir(f32 InpRate) {
+    // unproven
+    if (mpCulling != nullptr) {
+        return mpCulling->interpolateDir(mCurDataIndex, InpRate);
+    }
+    return MtVector3::AxisZ;
+}
+
+inline bool cParticleGenerator::isLighting() const {
+    return (mPrimAttribute & nPrim::Material::ATTR_LIGHTING) != 0;
+}
+
+inline void cParticleGenerator::resetGeneratorParam() {
+    switch (mLifeType) {
+    case rEffectList::LIFE_TYPE_FRAME_ALPHA:
+    case rEffectList::LIFE_TYPE_FRAME_COLOR:
+    case rEffectList::LIFE_TYPE_HIDEFRAME_ALPHA:
+    case rEffectList::LIFE_TYPE_HIDEFRAME_COLOR:
+        mKeepHoldFlag = mpLifeParam->KeepHoldFlag;
+        break;
+    default:
+        mKeepHoldFlag = 1;
+        break;
+    }
+    mPathInitFlag = 0;
+    if (mpGeneratorParam->SetFrameDist < 0.0f) {
+        mSetFrameOfs = static_cast<f32>(mpGeneratorParam->SetFrame.r);
+    } else {
+        mSetFrameOfs = 0.0f;
+    }
+    if (mpGeneratorParam->IntervalFrameDist < 0.0f) {
+        mIntervalFrameOfs = static_cast<f32>(mpGeneratorParam->IntervalFrame.r);
+    } else {
+        mIntervalFrameOfs = 0.0f;
+    }
+}
+
+inline void cParticleGenerator::updateDataIndex() {
+    mCurDataIndex ^= 1;
+    mOldDataIndex ^= 1;
+}
+
+inline cParticleGenerator::ParticleParam::ParticleParam(f32 SetRate, uEffect* pChild) {
+    mStrip.init(MtVector3::Zero);
+    mLifeRate = 1.0f;
+    mSetRate = SetRate;
+    mpChild = pChild;
+}
+
 inline void cParticleGenerator::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cParticleGenerator::DTI)->memFree(p_addr);
 }

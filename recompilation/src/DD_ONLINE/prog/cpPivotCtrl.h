@@ -88,6 +88,11 @@ inline void* cpPivotCtrl::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline MtVector3 cpPivotCtrl::getPivotPos() {
+    // unproven
+    return mPivotPos;
+}
+
 inline MtAllocator* cpPivotCtrl::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpPivotCtrl::DTI);
 }

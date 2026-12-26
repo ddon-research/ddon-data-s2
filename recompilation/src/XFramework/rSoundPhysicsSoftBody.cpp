@@ -10,12 +10,13 @@
 #include "../MT/MtSerializer.h"
 #include "../MT/MtStream.h"
 #include "cResource.h"
+#include "../generated/shared/nSound.constants.h"
 #include "rSoundRequest.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) void rSoundPhysicsSoftBody::usage() {
+void rSoundPhysicsSoftBody::usage() {
 }
 
 const MtDTI& rSoundPhysicsSoftBody::getDTI() const {
@@ -35,14 +36,22 @@ MtUI* rSoundPhysicsSoftBody::createUI(MtProperty& prop) {
     return this->cResource::createUI(prop);
 }
 
-__attribute__((weak)) void rSoundPhysicsSoftBody::clear() {
-    DDON_STUB("rSoundPhysicsSoftBody::clear")
-    /* stub */
+void rSoundPhysicsSoftBody::clear() {
+    mSoundPhysicsDataArray.deleteAll(true);
+    for (s32 i = 0; i < 64; i++) {
+        mIndexTable[i] = -1;
+        mIdConvTbl[i] = i;
+    }
 }
 
-__attribute__((weak)) bool rSoundPhysicsSoftBody::load(MtStream& in) {
-    DDON_STUB("rSoundPhysicsSoftBody::load")
-    return {};
+bool rSoundPhysicsSoftBody::load(MtStream& in) {
+    MtSerializer sz(0x10000);
+    if (!sz.deserializeBinary(in, NativeFileVersion, this, MtSerializer::MODE_STATE)) {
+        return false;
+    }
+    searchMinDistance();
+    createIndexTable();
+    return true;
 }
 
 bool rSoundPhysicsSoftBody::save(MtStream& out) {
@@ -86,13 +95,8 @@ bool rSoundPhysicsSoftBody::sortDistanceFunction(const rSoundPhysicsSoftBody::cS
     return a->mData.Distance >= b->mData.Distance;
 }
 
-inline rSoundPhysicsSoftBody::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rSoundPhysicsSoftBody::MyDTI rSoundPhysicsSoftBody::DTI("rSoundPhysicsSoftBody", &::cResource::DTI, 664ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* rSoundPhysicsSoftBody::MyDTI::newInstance() const {
-    DDON_STUB("rSoundPhysicsSoftBody::MyDTI::newInstance")
-    return nullptr;
+MtObject* rSoundPhysicsSoftBody::MyDTI::newInstance() const {
+    return new (16u) rSoundPhysicsSoftBody;
 }
 
 const MtDTI& rSoundPhysicsSoftBody::cSoundPhysicsRequestData::getDTI() const {
@@ -132,12 +136,51 @@ void rSoundPhysicsSoftBody::cSoundPhysicsRequestData::setSoundRequest(rSoundRequ
     mpSoundRequest = pRes;
 }
 
+MtObject* rSoundPhysicsSoftBody::cSoundPhysicsRequestData::MyDTI::newInstance() const {
+    return new (16u) rSoundPhysicsSoftBody::cSoundPhysicsRequestData;
+}
+
 inline rSoundPhysicsSoftBody::cSoundPhysicsRequestData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 rSoundPhysicsSoftBody::cSoundPhysicsRequestData::MyDTI rSoundPhysicsSoftBody::cSoundPhysicsRequestData::DTI("rSoundPhysicsSoftBody::cSoundPhysicsRequestData", &::MtObject::DTI, 32ul, 0u, 0u);
 
-MtObject* rSoundPhysicsSoftBody::cSoundPhysicsRequestData::MyDTI::newInstance() const {
-    return new (16u) rSoundPhysicsSoftBody::cSoundPhysicsRequestData;
+inline rSoundPhysicsSoftBody::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rSoundPhysicsSoftBody::MyDTI rSoundPhysicsSoftBody::DTI("rSoundPhysicsSoftBody", &::cResource::DTI, 664ul, 0u, 0u);
+
+inline void rSoundPhysicsSoftBody::createIndexTable() {
+    mSoundPhysicsDataArray.sort(sortPhysicsRequestIdSpeedFunction, 0);
+    u32 prev = MAX_ID_NUM + 1;
+    for (u32 i = 0; i < mSoundPhysicsDataArray.length(); i++) {
+        u32 id = mSoundPhysicsDataArray[i]->getId();
+        if (id != prev) {
+            mIndexTable[id] = i;
+            prev = id;
+        }
+    }
+}
+
+inline void* rSoundPhysicsSoftBody::operator new(size_t sz, u32 align) {
+    // unproven
+    return MtMemoryAllocator::getAllocator(rSoundPhysicsSoftBody::DTI)->memAlloc(sz, align, rSoundPhysicsSoftBody::DTI.getID());
+}
+
+inline rSoundPhysicsSoftBody::rSoundPhysicsSoftBody() {
+    mAttr = 0x16;
+    clear();
+    mSoundPhysicsDataArray.setAutoDelete(true);
+    mMinDistance = 100.0f;
+}
+
+inline void rSoundPhysicsSoftBody::searchMinDistance() {
+    if (mSoundPhysicsDataArray.length() == 0) {
+        return;
+    }
+    mSoundPhysicsDataArray.sort(sortDistanceFunction, 0);
+    cSoundPhysicsRequestData* pData = mSoundPhysicsDataArray[0];
+    if (pData) {
+        mMinDistance = pData->getDistance();
+    }
 }
 
 template MtTypedArray<rSoundPhysicsSoftBody::cSoundPhysicsRequestData>::~MtTypedArray();

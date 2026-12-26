@@ -19,7 +19,12 @@ class cCollNode;
 class cContextInterface;
 class cHitInfo;
 class cHitInfoAfter;
+class cJob05ClimbEnemyAttackStart;
+class cJob05Custom10;
+class cJob05LightBase;
+class cPawnAIAction;
 class cShlNotifyInfo;
+class cStateJob05Provoke;
 class uHuman;
 class uShlBase;
 
@@ -39,6 +44,11 @@ using u64 = __uint64_t;
 
 class cpJob05 : public cpJobBase
 {
+    friend class cJob05ClimbEnemyAttackStart;
+    friend class cJob05Custom10;
+    friend class cJob05LightBase;
+    friend class cPawnAIAction;
+    friend class cStateJob05Provoke;
     friend class uHuman;
 public:
     enum CHANGE_ELEMENT_MODE
@@ -71,6 +81,8 @@ public:
 public:
     class ForceGaugeInfo : public MtObject
     {
+        friend class cJob05ClimbEnemyAttackStart;
+        friend class cJob05LightBase;
         friend class cpJob05;
     public:
         class MyDTI;
@@ -291,6 +303,36 @@ inline void* cpJob05::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline cpJob05::cpJob05() : mEnchantType(static_cast<nDDOGame::ELEMENT_TYPE>(2)), mEnchantTypeOld(static_cast<nDDOGame::ELEMENT_TYPE>(2)), mTmpEnchantType(static_cast<nDDOGame::ELEMENT_TYPE>(1)), mIsElementGuardEff(false), mIsElementChangeAction(false) {
+    this->mHateAttackMinimumMoveTimer = 0.0f;
+    this->mIsGuardMode = false;
+    this->mIsElementalGuard = false;
+    this->mRightUpButtonTimer = 0.0f;
+    this->mRBButtonTimer = 0.0f;
+    this->mTransActTime = 0.0f;
+    this->mElemChangeInterval = 0.0f;
+    this->mSlowRate = 0.0f;
+    this->mSlowTime = 0.0f;
+    this->mIsCanStunShieldCounter = false;
+    this->mIsForceAnchorSuccess = false;
+    this->mTransActTimer = 0.0f;
+    this->mOutlineTimer = 0.0f;
+    this->mJustGuardTimer = 0.0f;
+    this->mGuardModeNoCancelTimer = 0.0f;
+    this->mTargetUID_CS08_12 = 0xFFFFFFFF;
+    this->mIsCallSeInit = false;
+    this->mIsCallSeLoop = false;
+    this->mCallSeCustomId = static_cast<nHuman::CUSTOM_SKILL_ENUM>(255);
+    this->mFlgCanAttackCS13 = false;
+    this->mFlgCS13AdvAttack = false;
+    this->mIsGuardImpactMode = false;
+    this->mIsUseSpCamera = false;
+    this->mpShlLight = nullptr;
+}
+
+inline cpJob05::~cpJob05() {
+}
+
 inline void cpJob05::setTmpElementType(nDDOGame::ELEMENT_TYPE type) {
     this->mTmpEnchantType = type;
 }
@@ -328,8 +370,20 @@ inline void cpJob05::setGuardModeNoCancelTimer(f32 time) {
     this->mGuardModeNoCancelTimer = time;
 }
 
+inline f32 cpJob05::getTransActTimer() const {
+    return this->mTransActTimer;
+}
+
+inline bool cpJob05::isCanStunShieldCounter() const {
+    return this->mIsCanStunShieldCounter;
+}
+
 inline void cpJob05::clearCanStunShieldCounter() {
     this->mIsCanStunShieldCounter = false;
+}
+
+inline bool cpJob05::isForceAnchorSuccess() const {
+    return this->mIsForceAnchorSuccess;
 }
 
 inline void cpJob05::storeLightShl(uShlBase* pShl) {
@@ -367,7 +421,83 @@ inline cpJob05::cSaintWallInfo::cSaintWallInfo() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "cpInput.h"
+#include "../../generated/shared/nDDOMath.h"
 #include "uHuman.h"
+
+inline void cpJob05::readContext(cContextInterface& Con) {
+    u16 work = Con.getCustomWork();
+    const u16 maskBit = 0x700;
+    work = (work & maskBit) >> 8;
+    switch (work) {
+        case 0:
+            mEnchantType = nDDOGame::ELEMENT_TYPE_FIRE;
+            break;
+        case 1:
+            mEnchantType = nDDOGame::ELEMENT_TYPE_ICE;
+            break;
+        case 2:
+            mEnchantType = nDDOGame::ELEMENT_TYPE_THUNDER;
+            break;
+        case 3:
+            mEnchantType = nDDOGame::ELEMENT_TYPE_HOLY;
+            break;
+        case 4:
+            mEnchantType = nDDOGame::ELEMENT_TYPE_DARK;
+            break;
+        default:
+            mEnchantType = nDDOGame::ELEMENT_TYPE_FIRE;
+            break;
+    }
+    resetGuardCharge();
+    addGuardCharge(Con.getFJobWork0(), true);
+}
+
+inline void cpJob05::writeContext(cContextInterface& Con) {
+    u16 work = Con.getCustomWork();
+    u16 element = 0;
+    switch (mEnchantType) {
+    case nDDOGame::ELEMENT_TYPE_FIRE:
+        element = 0x000;
+        break;
+    case nDDOGame::ELEMENT_TYPE_ICE:
+        element = 0x100;
+        break;
+    case nDDOGame::ELEMENT_TYPE_THUNDER:
+        element = 0x200;
+        break;
+    case nDDOGame::ELEMENT_TYPE_HOLY:
+        element = 0x300;
+        break;
+    case nDDOGame::ELEMENT_TYPE_DARK:
+        element = 0x400;
+        break;
+    }
+    const u16 maskBit = 0x700;
+    work &= ~maskBit;
+    work |= element;
+    Con.setCustomWork(work);
+    Con.setFJobWork0(getGuardCharge());
+}
+
+inline void cpJob05::ForceGaugeInfo::addNowGauge(f32 addValue) {
+    setNowGauge_Gi(nDDOMath::clampValue(getNowGauge_Gi() + addValue, 0.0f, getGaugeMax_Gi()));
+}
+
+inline f32 cpJob05::ForceGaugeInfo::getGaugeMax_Gi() const {
+    return mGaugeMax_Gi;
+}
+
+inline f32 cpJob05::ForceGaugeInfo::getNowGauge_Gi() const {
+    return mNowGauge_Gi;
+}
+
+inline void cpJob05::ForceGaugeInfo::setGaugeMax_Gi(f32 NewValue) {
+    mGaugeMax_Gi = NewValue;
+}
+
+inline void cpJob05::ForceGaugeInfo::setNowGauge_Gi(f32 NewValue) {
+    mNowGauge_Gi = NewValue;
+}
 
 inline MtAllocator* cpJob05::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpJob05::DTI);

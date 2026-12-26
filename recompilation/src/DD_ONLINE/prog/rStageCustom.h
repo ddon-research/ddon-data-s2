@@ -176,6 +176,10 @@ inline void rStageCustom::setPartsResNumber() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline rStageCustomParts* rStageCustom::getParts() const {
+    return mprParts;
+}
+
 inline void* rStageCustom::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rStageCustom::DTI)->memAlloc(sz, align, ::rStageCustom::DTI.::MtDTI::getID());
 }

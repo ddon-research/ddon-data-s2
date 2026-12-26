@@ -21,7 +21,7 @@ namespace nPhysics { namespace Math { class Matrix3; } }
 namespace nPhysics { namespace Math { class Quaternion; } }
 namespace nPhysics { namespace Math { class Vector3; } }
 namespace nPhysics { namespace Math { class Vector4; } }
-namespace nPhysics { class QUANTIZATION_AABB; }
+namespace nPhysics { class System; }
 
 namespace nPhysics {
     enum CUBE_MAP_ID
@@ -53,9 +53,11 @@ namespace nPhysics { struct CURRENT_RIGID_BODY_DATA; }
 namespace nPhysics { struct DELTA_VELOCITY; }
 namespace nPhysics { struct INITIALIZE_PARAMETER; }
 namespace nPhysics { struct ORDERED_ID; }
+namespace nPhysics { class QUANTIZATION_AABB; }
 namespace nPhysics { struct RIGID_BODY_DATA; }
 namespace nPhysics { struct RIGID_BODY_ID; }
 namespace nPhysics { struct RIGID_BODY_INFORMATION; }
+namespace nPhysics { struct RIGID_BODY_LINK; }
 namespace nPhysics { struct RIGID_BODY_STATUS; }
 namespace nPhysics { struct SOLVER_CONFIG; }
 namespace nPhysics { class SORTED_PAIR; }
@@ -173,7 +175,7 @@ namespace nPhysics {
 }  // namespace nPhysics
 
 namespace nPhysics {
-    struct CONTACT_INFO
+    struct alignas(16) CONTACT_INFO
     {
     public:
         void operator=(const nPhysics::CONTACT_INFO& source);
@@ -214,6 +216,7 @@ namespace nPhysics {
 namespace nPhysics {
     struct alignas(16) CONTACT_UPDATE_PARAMETER
     {
+        friend class nPhysics::System;
     public:
         CONTACT_UPDATE_PARAMETER();
     public:
@@ -328,6 +331,17 @@ namespace nPhysics {
         MtFloat3A SleepPosition;  // offset: 0x50
         u32 AggressiveSleepCount;  // offset: 0x5c
         MtFloat4A SleepRotation;  // offset: 0x60
+    };
+}  // namespace nPhysics
+
+namespace nPhysics {
+    struct RIGID_BODY_LINK
+    {
+    public:
+        void operator=(const nPhysics::RIGID_BODY_LINK&);
+    public:
+        u32 ID[16];  // offset: 0x0
+        u16 RigidBodyID[16];  // offset: 0x40
     };
 }  // namespace nPhysics
 
@@ -638,6 +652,23 @@ namespace nPhysics {
 }  // namespace nPhysics
 
 namespace nPhysics {
+    class QUANTIZATION_AABB : public nPhysics::SORT_DATA
+    {
+    public:
+        u32 get_rigid_body_id() const;
+        void set_rigid_body_id(const u32 id);
+        void set_status(const u32 status);
+        u32 get_status() const;
+        uintptr get_address() const;
+        void set_address(const uintptr address);
+        void setAABB(const nPhysics::Math::Vector3& max_value, const nPhysics::Math::Vector3& min_value);
+        nPhysics::Math::Vector4 getAABB() const;
+        template <unsigned int INDEX> s16 getMaxAABB() const;
+        template <unsigned int INDEX> s16 getMinAABB() const;
+    };
+}  // namespace nPhysics
+
+namespace nPhysics {
     class SORTED_PAIR : public nPhysics::SORT_DATA
     {
     public:
@@ -683,4 +714,254 @@ inline void nPhysics::RIGID_BODY_STATUS::add_current_state(const u32 state) {
     this->AddState = this->AddState | 32768u;
     this->RemoveState = this->RemoveState & 0xFFFF7FFFu;
     this->CurrentStatus = this->CurrentStatus | 32768u;
+}
+
+#include <string.h>
+inline nPhysics::Math::Vector3 nPhysics::AABB::get_center() const {
+    return (Minimum + Maximum) * 0.5f;
+}
+
+inline const nPhysics::AABB& nPhysics::AABB::operator=(const nPhysics::AABB& aabb) {
+    // unproven
+    memcpy(this, &aabb, sizeof(nPhysics::AABB));
+    return *this;
+}
+
+inline void nPhysics::AABB::set_address(const uintptr address) {
+    mpAddress = address;
+}
+
+inline void nPhysics::AABB::set_id(const u32 id) {
+    Maximum.setWu(id);
+}
+
+inline nPhysics::AABB::~AABB() {
+    // unproven
+}
+
+inline void nPhysics::COLLISION_INFORMATION::operator=(const nPhysics::COLLISION_INFORMATION& source) {
+    // unproven
+    memcpy(this, &source, sizeof(nPhysics::COLLISION_INFORMATION));
+}
+
+inline const nPhysics::Math::Matrix3& nPhysics::CONSTRAINT::get_inverse_inertia_tensor1() const {
+    return InverseInertiaTensor1;
+}
+
+inline const nPhysics::Math::Matrix3& nPhysics::CONSTRAINT::get_inverse_inertia_tensor2() const {
+    return InverseInertiaTensor2;
+}
+
+inline u32 nPhysics::CONSTRAINT::get_num_constraint() const {
+    return Header.NumConstraint;
+}
+
+inline void nPhysics::CONSTRAINT::setAdditionalRelativeVelocity(const nPhysics::Math::Vector3& velocity) {
+    Parameter[7] = velocity;
+}
+
+inline void nPhysics::CONSTRAINT::setDesireRotation(const nPhysics::Math::Quaternion& rotation) {
+    Parameter[2] = nPhysics::Math::Vector4(rotation.getX(), rotation.getY(), rotation.getZ(), rotation.getW());
+}
+
+inline void nPhysics::CONSTRAINT::setDesireVelocity(const nPhysics::Math::Vector3& velocity) {
+    Parameter[7] = velocity;
+}
+
+inline void nPhysics::CONSTRAINT::setLocalPosition1(const nPhysics::Math::Vector3& position) {
+    Parameter[0] = position;
+}
+
+inline f32 nPhysics::CONTACT::get_contact_force() const {
+    return ConstraintCache[0].Axis.getW();
+}
+
+inline void nPhysics::CONTACT::operator=(const nPhysics::CONTACT& source) {
+    // unproven
+    for (u32 i = 0; i < 3; i++) {
+        memcpy(&ConstraintCache[i].Axis, &source.ConstraintCache[i].Axis, sizeof(nPhysics::Math::Vector3));
+    }
+}
+
+inline void nPhysics::CONTACT_INFO::operator=(const nPhysics::CONTACT_INFO& source) {
+    // unproven
+    memcpy(this, &source, sizeof(nPhysics::CONTACT_INFO));
+}
+
+inline void nPhysics::CONTACT_PAIR::clear() {
+    Header.ClearValue = 0;
+    Parameter.clear();
+}
+
+inline u32 nPhysics::CONTACT_PAIR::get_contact_keep_count() const {
+    return Header.ContactKeepCount;
+}
+
+inline u32 nPhysics::CONTACT_PAIR::get_function_id() const {
+    return Header.FunctionID;
+}
+
+inline s32 nPhysics::CONTACT_PAIR::get_material_no1() const {
+    return Header.MaterialNo1;
+}
+
+inline s32 nPhysics::CONTACT_PAIR::get_material_no2() const {
+    return Header.MaterialNo2;
+}
+
+inline u32 nPhysics::CONTACT_PAIR::get_num_contact() const {
+    return Header.NumContact;
+}
+
+inline u32 nPhysics::CONTACT_PAIR::get_rigid_body_id1() const {
+    return Header.RigidBodyID1;
+}
+
+inline u32 nPhysics::CONTACT_PAIR::get_rigid_body_id2() const {
+    return Header.RigidBodyID2;
+}
+
+inline void nPhysics::CONTACT_PAIR::increment_contact_keep_count() {
+    Header.ClearValue++;
+}
+
+inline void nPhysics::CONTACT_PAIR::set_function_id(const u32 id) {
+    Header.FunctionID = id;
+}
+
+inline void nPhysics::CONTACT_PAIR::set_material_no1(const s32 no) {
+    Header.MaterialNo1 = no;
+}
+
+inline void nPhysics::CONTACT_PAIR::set_material_no2(const s32 no) {
+    Header.MaterialNo2 = no;
+}
+
+inline void nPhysics::CONTACT_PAIR::set_num_contact(const u32 num) {
+    Header.NumContact = num;
+}
+
+inline void nPhysics::CONTACT_PAIR::set_rigid_body_id1(const u32 id) {
+    Header.RigidBodyID1 = id;
+}
+
+inline void nPhysics::CONTACT_PAIR::set_rigid_body_id2(const u32 id) {
+    Header.RigidBodyID2 = id;
+}
+
+inline uintptr nPhysics::QUANTIZATION_AABB::get_address() const {
+    return (static_cast<uintptr>(mU32[6]) << 32) | static_cast<uintptr>(mU32[5]);
+}
+
+inline u32 nPhysics::QUANTIZATION_AABB::get_rigid_body_id() const {
+    return mU32[4];
+}
+
+inline s32 nPhysics::RIGID_BODY_DATA::get_layer() const {
+    return LinearVelocity.getWs();
+}
+
+inline u32 nPhysics::RIGID_BODY_DATA::get_status() const {
+    return AngularVelocity.getWu();
+}
+
+inline u32 nPhysics::RIGID_BODY_DATA::is_static() const {
+    return get_status() & 1;
+}
+
+inline void nPhysics::RIGID_BODY_DATA::operator=(const nPhysics::RIGID_BODY_DATA& source) {
+    // unproven
+    Position = source.Position;
+    Rotation = source.Rotation;
+    LinearVelocity = source.LinearVelocity;
+    AngularVelocity = source.AngularVelocity;
+}
+
+inline void nPhysics::RIGID_BODY_DATA::update() {
+    Position += LinearVelocity;
+    Rotation = Rotation.multiply(AngularVelocity * 0.5f).normalize();
+}
+
+inline void nPhysics::RIGID_BODY_INFORMATION::clear_aggressive_sleep_count() {
+    AggressiveSleepCount = 0;
+}
+
+inline void nPhysics::RIGID_BODY_STATUS::add_state(const u32 state) {
+    Status |= state;
+}
+
+inline bool nPhysics::RIGID_BODY_STATUS::check_state(const u32 state) const {
+    return (Status & state) != 0;
+}
+
+inline void nPhysics::RIGID_BODY_STATUS::clear() {
+    Status = 0;
+    CurrentStatus = 0;
+    AddState = 0;
+    RemoveState = 0;
+}
+
+inline void nPhysics::RIGID_BODY_STATUS::remove_state(const u32 state) {
+    Status &= ~state;
+}
+
+inline void nPhysics::SORTED_PAIR::clear_keep_count() {
+    mU32[4] = 0;
+}
+
+inline u32 nPhysics::SORTED_PAIR::get_contact_pair() const {
+    return mU32[5];
+}
+
+inline u32 nPhysics::SORTED_PAIR::get_num_contact() const {
+    return mU32[6];
+}
+
+inline u32 nPhysics::SORTED_PAIR::get_rigid_body_id1() const {
+    return mU32[0];
+}
+
+inline u32 nPhysics::SORTED_PAIR::get_rigid_body_id2() const {
+    return mU32[1];
+}
+
+inline u32 nPhysics::SORTED_PAIR::get_rigid_body_status1() const {
+    return mU32[2];
+}
+
+inline u32 nPhysics::SORTED_PAIR::get_rigid_body_status2() const {
+    return mU32[3];
+}
+
+inline void nPhysics::SORTED_PAIR::increment_keep_count() {
+    mU32[4]++;
+}
+
+inline bool nPhysics::SORTED_PAIR::is_new_pair() const {
+    return mU32[4] == 0;
+}
+
+inline void nPhysics::SORTED_PAIR::merge_old_pair(const nPhysics::SORTED_PAIR& old_pair) {
+    memcpy(&mU32[4], &old_pair.mU32[4], sizeof(u32) * 4);
+}
+
+inline void nPhysics::SORTED_PAIR::set_contact_pair(const u32 index) {
+    mU32[5] = index;
+}
+
+inline void nPhysics::SORTED_PAIR::set_num_contact(const u32 num) {
+    mU32[6] = num;
+}
+
+inline u32 nPhysics::SORT_DATA::getSearchKey() const {
+    return mU32[7];
+}
+
+inline void nPhysics::SORT_DATA::operator=(const nPhysics::SORT_DATA& input) {
+    // unproven
+    memcpy(mU32, input.mU32, sizeof(mU32));
+}
+
+inline void nPhysics::SORT_DATA::setSearchKey(const u32 key) {
+    mU32[7] = key;
 }

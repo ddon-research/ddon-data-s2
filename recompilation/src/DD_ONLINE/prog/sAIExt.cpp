@@ -6,7 +6,6 @@
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtPrimitive3D.h"
 #include "../../MT/MtSynchronize.h"
@@ -31,13 +30,12 @@ void* sAIExt::operator new(size_t sz, u32 align) {
 }
 
 sAIExt::sAIExt() {
-    DDON_STUB("sAIExt::sAIExt")
-    /* stub */
-}
-
-sAIExt::~sAIExt() {
-    DDON_STUB("sAIExt::~sAIExt")
-    /* stub */
+    mIsNaviMeshUpdate = false;
+    mAbsoluteWorldOffset = MtVector3::Zero;
+    mUpdateUID = 1u;
+    mSvNavStack[0].mSvName = "NavigationMesh0";
+    mSvNavStack[1].mSvName = "NavigationMesh1";
+    mSvNavStack[2].mSvName = "NavigationMesh2";
 }
 
 __attribute__((weak)) void sAIExt::move() {
@@ -64,28 +62,151 @@ void sAIExt::createSvNav() {
     mUpdateUID = 1;
 }
 
-__attribute__((weak)) void sAIExt::deleteSvNav() {
-    DDON_STUB("sAIExt::deleteSvNav")
-    /* stub */
+void sAIExt::deleteSvNav() {
+    deleteService(mSvNavStack.elems[0].mSvName);
+    mSvNavStack.elems[0].mpSvNav = nullptr;
+    mSvNavStack.elems[0].mpOwnerHandle = nullptr;
+    mSvNavStack.elems[0].mReqOfsPos.x = MtVector3::Zero.x;
+    mSvNavStack.elems[0].mReqOfsPos.y = MtVector3::Zero.y;
+    mSvNavStack.elems[0].mReqOfsPos.z = MtVector3::Zero.z;
+    mSvNavStack.elems[0].mReqOfsPos.pad_ = 0.0f;
+    mSvNavStack.elems[0].mUseOfsPos.x = MtVector3::Zero.x;
+    mSvNavStack.elems[0].mUseOfsPos.y = MtVector3::Zero.y;
+    mSvNavStack.elems[0].mUseOfsPos.z = MtVector3::Zero.z;
+    mSvNavStack.elems[0].mUseOfsPos.pad_ = 0.0f;
+    mSvNavStack.elems[0].mUpdateUID = 0;
+    mSvNavStack.elems[0].mpReqNavMesh.setPtr(static_cast<rNavigationMesh*>(nullptr));
+    mSvNavStack.elems[0].mpUseNavMesh.setPtr(static_cast<rNavigationMesh*>(nullptr));
+    deleteService(mSvNavStack.elems[1].mSvName);
+    mSvNavStack.elems[1].mpSvNav = nullptr;
+    mSvNavStack.elems[1].mpOwnerHandle = nullptr;
+    mSvNavStack.elems[1].mReqOfsPos.x = MtVector3::Zero.x;
+    mSvNavStack.elems[1].mReqOfsPos.y = MtVector3::Zero.y;
+    mSvNavStack.elems[1].mReqOfsPos.z = MtVector3::Zero.z;
+    mSvNavStack.elems[1].mReqOfsPos.pad_ = 0.0f;
+    mSvNavStack.elems[1].mUseOfsPos.x = MtVector3::Zero.x;
+    mSvNavStack.elems[1].mUseOfsPos.y = MtVector3::Zero.y;
+    mSvNavStack.elems[1].mUseOfsPos.z = MtVector3::Zero.z;
+    mSvNavStack.elems[1].mUseOfsPos.pad_ = 0.0f;
+    mSvNavStack.elems[1].mUpdateUID = 0;
+    mSvNavStack.elems[1].mpReqNavMesh.setPtr(static_cast<rNavigationMesh*>(nullptr));
+    mSvNavStack.elems[1].mpUseNavMesh.setPtr(static_cast<rNavigationMesh*>(nullptr));
+    deleteService(mSvNavStack.elems[2].mSvName);
+    mSvNavStack.elems[2].mpSvNav = nullptr;
+    mSvNavStack.elems[2].mpOwnerHandle = nullptr;
+    mSvNavStack.elems[2].mReqOfsPos.x = MtVector3::Zero.x;
+    mSvNavStack.elems[2].mReqOfsPos.y = MtVector3::Zero.y;
+    mSvNavStack.elems[2].mReqOfsPos.z = MtVector3::Zero.z;
+    mSvNavStack.elems[2].mReqOfsPos.pad_ = 0.0f;
+    mSvNavStack.elems[2].mUseOfsPos.x = MtVector3::Zero.x;
+    mSvNavStack.elems[2].mUseOfsPos.y = MtVector3::Zero.y;
+    mSvNavStack.elems[2].mUseOfsPos.z = MtVector3::Zero.z;
+    mSvNavStack.elems[2].mUseOfsPos.pad_ = 0.0f;
+    mSvNavStack.elems[2].mUpdateUID = 0;
+    mSvNavStack.elems[2].mpReqNavMesh.setPtr(static_cast<rNavigationMesh*>(nullptr));
+    mSvNavStack.elems[2].mpUseNavMesh.setPtr(static_cast<rNavigationMesh*>(nullptr));
 }
 
-__attribute__((weak)) s32 sAIExt::setNavigationMesh(void* pOwner, rNavigationMesh* pNaviMesh, const MtVector3& ofsPos) {
-    DDON_STUB("sAIExt::setNavigationMesh")
-    return {};
+s32 sAIExt::setNavigationMesh(void* pOwner, rNavigationMesh* pNaviMesh, const MtVector3& ofsPos) {
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
+    u32 v2_3;
+    if (pNaviMesh == nullptr) {
+        v2_3 = 0;
+    } else {
+        for (u32 i = 0;;) {
+            if (mSvNavStack.elems[i].mpOwnerHandle == nullptr) {
+                if (mSvNavStack.elems[i].mpSvNav != nullptr) {
+                    mSvNavStack.elems[i].mpOwnerHandle = pOwner;
+                    mSvNavStack.elems[i].mpReqNavMesh.setPtr(pNaviMesh);
+                    mSvNavStack.elems[i].mReqOfsPos.x = ofsPos.x;
+                    mSvNavStack.elems[i].mReqOfsPos.y = ofsPos.y;
+                    mSvNavStack.elems[i].mReqOfsPos.z = ofsPos.z;
+                    mSvNavStack.elems[i].mReqOfsPos.pad_ = 0.0f;
+                    v2_3 = i;
+                    break;
+                }
+            }
+            if ((i + 1u) <= 2u) {
+                i = i + 1u;
+            } else {
+                v2_3 = 0xFFFFFFFF;
+                break;
+            }
+        }
+    }
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
+    return static_cast<s32>(v2_3);
 }
 
-__attribute__((weak)) void sAIExt::resetNavigationMesh(void* pOwner, s32 handle) {
-    DDON_STUB("sAIExt::resetNavigationMesh")
-    /* stub */
+void sAIExt::resetNavigationMesh(void* pOwner, s32 handle) {
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+            abort();
+            return;
+        }
+    }
+    for (unsigned int i0_1 = 0; i0_1 <= 2u; i0_1 = i0_1 + 1u) {
+        if (pOwner == mSvNavStack.elems[i0_1].mpOwnerHandle) {
+            if (handle == static_cast<int>(i0_1)) {
+                mSvNavStack.elems[i0_1].mpOwnerHandle = nullptr;
+                mSvNavStack.elems[i0_1].mpReqNavMesh.setPtr(static_cast<rNavigationMesh*>(nullptr));
+                mSvNavStack.elems[i0_1].mReqOfsPos.x = MtVector3::Zero.x;
+                mSvNavStack.elems[i0_1].mReqOfsPos.y = MtVector3::Zero.y;
+                mSvNavStack.elems[i0_1].mReqOfsPos.z = MtVector3::Zero.z;
+                mSvNavStack.elems[i0_1].mReqOfsPos.pad_ = 0.0f;
+                break;
+            }
+        }
+    }
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+            abort();
+            return;
+        }
+    }
 }
 
-__attribute__((weak)) void sAIExt::resetNavigationMeshAll() {
-    DDON_STUB("sAIExt::resetNavigationMeshAll")
-    /* stub */
+void sAIExt::resetNavigationMeshAll() {
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
+    mSvNavStack.elems[0].mpOwnerHandle = nullptr;
+    mSvNavStack.elems[0].mpReqNavMesh.setPtr(static_cast<rNavigationMesh*>(nullptr));
+    mSvNavStack.elems[0].mReqOfsPos.x = MtVector3::Zero.x;
+    mSvNavStack.elems[0].mReqOfsPos.y = MtVector3::Zero.y;
+    mSvNavStack.elems[0].mReqOfsPos.z = MtVector3::Zero.z;
+    mSvNavStack.elems[0].mReqOfsPos.pad_ = 0.0f;
+    mSvNavStack.elems[1].mpOwnerHandle = nullptr;
+    mSvNavStack.elems[1].mpReqNavMesh.setPtr(static_cast<rNavigationMesh*>(nullptr));
+    mSvNavStack.elems[1].mReqOfsPos.x = MtVector3::Zero.x;
+    mSvNavStack.elems[1].mReqOfsPos.y = MtVector3::Zero.y;
+    mSvNavStack.elems[1].mReqOfsPos.z = MtVector3::Zero.z;
+    mSvNavStack.elems[1].mReqOfsPos.pad_ = 0.0f;
+    mSvNavStack.elems[2].mpOwnerHandle = nullptr;
+    mSvNavStack.elems[2].mpReqNavMesh.setPtr(static_cast<rNavigationMesh*>(nullptr));
+    mSvNavStack.elems[2].mReqOfsPos.x = MtVector3::Zero.x;
+    mSvNavStack.elems[2].mReqOfsPos.y = MtVector3::Zero.y;
+    mSvNavStack.elems[2].mReqOfsPos.z = MtVector3::Zero.z;
+    mSvNavStack.elems[2].mReqOfsPos.pad_ = 0.0f;
+    if (!(mThreadSafe || (cSystem::mJobSafe))) {
+        return;
+    }
+    if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+        abort();
+    }
 }
 
 cAISvNavPathFinding* sAIExt::getNavigationMeshService() {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -104,7 +225,6 @@ cAISvNavPathFinding* sAIExt::getNavigationMeshService() {
 }
 
 cAISvNavPathFinding* sAIExt::getNavigationMeshService(u32 idx) {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -141,18 +261,121 @@ __attribute__((weak)) cAISvNavPathFinding* sAIExt::getNavigationMeshService(cons
     return nullptr;
 }
 
-__attribute__((weak)) cAISvNavPathFinding* sAIExt::getNavigationMeshService(const MtVector3& nowPos, const MtVector3& targetPos) {
-    DDON_STUB("sAIExt::getNavigationMeshService")
-    return nullptr;
+cAISvNavPathFinding* sAIExt::getNavigationMeshService(const MtVector3& nowPos, const MtVector3& targetPos) {
+    cSystem::cAutoCriticalSection cs(this);
+    f32 candidate_prio = 3.40282347e+38f;
+    cAISvNavPathFinding* p_candidate_sv = nullptr;
+    for (u32 i = 0; i < mSvNavStack.size(); i++) {
+        cSvNav& sv_nav = mSvNavStack[i];
+        cAISvNavPathFinding* p_sv_nav = sv_nav.mpSvNav;
+        if (p_sv_nav == nullptr) {
+            continue;
+        }
+        if (!p_sv_nav->isNavigationMesh()) {
+            continue;
+        }
+        MtAABB aabb = p_sv_nav->getRegion();
+        aabb += p_sv_nav->getMatrix().pos();
+        const bool now_on = isNavMeshIntersect(aabb, nowPos);
+        if (!now_on) {
+            continue;
+        }
+        const bool tgt_on = isNavMeshIntersect(aabb, targetPos);
+        if (tgt_on) {
+            return p_sv_nav;
+        }
+        f32 prio;
+        if (targetPos.z > nowPos.z) {
+            prio = targetPos.z - aabb.maxpos.z;
+        } else {
+            prio = aabb.minpos.z - targetPos.z;
+        }
+        if (prio > candidate_prio) {
+            continue;
+        }
+        p_candidate_sv = p_sv_nav;
+        candidate_prio = prio;
+    }
+    if (p_candidate_sv != nullptr) {
+        return p_candidate_sv;
+    }
+    cAISvNavPathFinding* p_ret = nullptr;
+    f32 sub_z = 10000.0f;
+    if (targetPos.z > nowPos.z) {
+        for (u32 i = 0; i < mSvNavStack.size(); i++) {
+            cSvNav& sv_nav = mSvNavStack[i];
+            cAISvNavPathFinding* p_sv_nav = sv_nav.mpSvNav;
+            if (p_sv_nav == nullptr) {
+                continue;
+            }
+            if (!p_sv_nav->isNavigationMesh()) {
+                continue;
+            }
+            MtAABB aabb = p_sv_nav->getRegion();
+            aabb += p_sv_nav->getMatrix().pos();
+            if (nowPos.z <= aabb.minpos.z && aabb.minpos.z < targetPos.z) {
+                f32 tmp_z = aabb.minpos.z - nowPos.z;
+                if (tmp_z < sub_z) {
+                    p_ret = p_sv_nav;
+                    sub_z = tmp_z;
+                }
+            }
+        }
+    } else {
+        for (u32 i = 0; i < mSvNavStack.size(); i++) {
+            cSvNav& sv_nav = mSvNavStack[i];
+            cAISvNavPathFinding* p_sv_nav = sv_nav.mpSvNav;
+            if (p_sv_nav == nullptr) {
+                continue;
+            }
+            if (!p_sv_nav->isNavigationMesh()) {
+                continue;
+            }
+            MtAABB aabb = p_sv_nav->getRegion();
+            aabb += p_sv_nav->getMatrix().pos();
+            if (nowPos.z >= aabb.maxpos.z && aabb.maxpos.z > targetPos.z) {
+                f32 tmp_z = nowPos.z - aabb.maxpos.z;
+                if (tmp_z < sub_z) {
+                    p_ret = p_sv_nav;
+                    sub_z = tmp_z;
+                }
+            }
+        }
+    }
+    return p_ret;
 }
 
-__attribute__((weak)) cAISvNavPathFinding* sAIExt::getNavigationMeshService(void* pOwner, s32 handle) {
-    DDON_STUB("sAIExt::getNavigationMeshService")
-    return nullptr;
+cAISvNavPathFinding* sAIExt::getNavigationMeshService(void* pOwner, s32 handle) {
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
+    unsigned int i0_1 = 0;
+    cAISvNavPathFinding* v2_7;
+    for (;;) {
+        if (pOwner == mSvNavStack.elems[i0_1].mpOwnerHandle) {
+            if (handle == static_cast<int>(i0_1)) {
+                v2_7 = mSvNavStack.elems[i0_1].mpSvNav;
+                break;
+            }
+        }
+        if ((i0_1 + 1u) <= 2u) {
+            i0_1 = i0_1 + 1u;
+        } else {
+            v2_7 = nullptr;
+            break;
+        }
+    }
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
+    return v2_7;
 }
 
 bool sAIExt::isNavigationMesh() {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         int t0 = scePthreadMutexLock(&mCS.mCSection);
         if (t0 != 0) {
@@ -238,8 +461,7 @@ inline sAIExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id,
 
 sAIExt::MyDTI sAIExt::DTI("sAIExt", &::sAI::DTI, 368ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* sAIExt::MyDTI::newInstance() const {
-    DDON_STUB("sAIExt::MyDTI::newInstance")
-    return nullptr;
+MtObject* sAIExt::MyDTI::newInstance() const {
+    return new (16u) sAIExt;
 }
 

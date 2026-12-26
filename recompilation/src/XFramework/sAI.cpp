@@ -24,13 +24,30 @@ const MtDTI& sAI::getDTI() const {
     return sAI::DTI;
 }
 
-__attribute__((noinline)) sAI::~sAI() {
-    DDON_STUB("sAI::~sAI")
-    /* stub */
+sAI::sAI() {
+    sAI::mpInstance = this;
+    mFrameId = 0;
+    mpBackgroundTaskBottom = nullptr;
+    mpBackgroundTaskTop = nullptr;
+    mpServiceBottom = nullptr;
+    mpServiceTop = nullptr;
+    mTaskPerformanceIndicator = 1.0f;
+    mTaskPerformanceInfoNum = 0;
+    mTaskPerformanceInfoList = nullptr;
+    mSettingFileName = "newfile";
+    createTaskPerformanceInfoList();
+    mPerformanceFrequency = 0;
+    addService("cAISvDynamicEnum", "DynamicEnum");
+    addService("cAISvUserProcess", "UserProcess");
+}
+
+sAI::~sAI() {
+    deleteAllService();
+    destroyTaskPerformanceInfoList();
+    mpInstance = nullptr;
 }
 
 void sAI::reset() {
-    // Approximate from the ELF
     for (cAIService* v0_3 = mpServiceTop;;) {
         if (v0_3 == nullptr) {
             break;
@@ -42,13 +59,18 @@ void sAI::reset() {
     mFrameId = 0;
 }
 
-__attribute__((weak)) void sAI::move() {
-    DDON_STUB("sAI::move")
-    /* stub */
+void sAI::move() {
+    moveService(false);
+    cAITask* pTask = mpBackgroundTaskTop;
+    while (pTask != nullptr) {
+        cAITask* pCurrentTask = pTask;
+        pTask = pTask->mpBackgroundNextTask;
+        sMain::getInstance()->addJob(pCurrentTask, static_cast<MT_MFUNC>(&cAITask::moveTaskBackground));
+    }
+    sMain::getInstance()->executeJob(sMain::JOB_DYNAMIC);
 }
 
 void sAI::moveAfter() {
-    // Approximate from the ELF
     if (mpServiceTop != nullptr) {
         for (cAIService* v0_3 = mpServiceTop;;) {
             if ((v0_3->mAttribute & 1u) != 0) {
@@ -74,7 +96,6 @@ void sAI::moveAfter() {
 }
 
 void sAI::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    // Approximate from the ELF
     for (cAIService* pSrv = mpServiceTop;;) {
         if (pSrv == nullptr) {
             break;
@@ -102,7 +123,6 @@ __attribute__((weak)) void sAI::addService(cAIService* pService, MT_CTSTR entryN
 }
 
 void sAI::addService(MT_CTSTR dtiName, MT_CTSTR entryName) {
-    // Approximate from the ELF
     const MtDTI* t0 = MtDTI::from(dtiName, MtDTI::mDTI);
     const MtDTI* v0_0;
     MT_CTSTR v0_1;
@@ -135,7 +155,6 @@ void sAI::addService(MT_CTSTR dtiName, MT_CTSTR entryName) {
 }
 
 u32 sAI::getServiceNum() {
-    // Approximate from the ELF
     unsigned int i0_0 = 0;
     for (cAIService* pSrv = mpServiceTop;;) {
         if (pSrv == nullptr) {
@@ -148,19 +167,78 @@ u32 sAI::getServiceNum() {
     return i0_0;
 }
 
-__attribute__((weak)) cAIService* sAI::getService(const MtDTI& dti, MT_CTSTR n) {
-    for (cAIService* pSrv = mpServiceTop; pSrv != nullptr; pSrv = pSrv->mpNextService) {
-        if (pSrv->getDTI() == dti) {
-            if (n == nullptr || strcmp(n, pSrv->mName.ptr()) == 0) {
-                return pSrv;
+cAIService* sAI::getService(const MtDTI& dti, MT_CTSTR n) {
+    cAIService* v8_8;
+    if (mpServiceTop == nullptr) {
+        v8_8 = nullptr;
+    } else {
+        if (n == nullptr) {
+            cAIService* v4_3 = mpServiceTop;
+            const MtDTI* v5_0;
+            for (;;) {
+                const MtDTI& t1 = v4_3->getDTI();
+                MT_CTSTR v5_1 = dti.mName;
+                v5_0 = &t1;
+                for (;;) {
+                    if (v5_1 != v5_0->mName) {
+                        if (v5_0->mpParent != nullptr) {
+                            v5_0 = v5_0->mpParent;
+                        } else {
+                            break;
+                        }
+                    } else {
+                        v8_8 = v4_3;
+                        return v8_8;
+                    }
+                }
+                if (v4_3->mpNextService != nullptr) {
+                    v4_3 = v4_3->mpNextService;
+                } else {
+                    break;
+                }
             }
+            v8_8 = nullptr;
+        } else {
+            cAIService* v0_3 = mpServiceTop;
+            const MtDTI* v1_0;
+            for (;;) {
+                const MtDTI& t0 = v0_3->getDTI();
+                MT_CTSTR v1_1 = dti.mName;
+                v1_0 = &t0;
+                for (;;) {
+                    if (v1_1 != v1_0->mName) {
+                        if (v1_0->mpParent != nullptr) {
+                            v1_0 = v1_0->mpParent;
+                        } else {
+                            break;
+                        }
+                    } else {
+                        if (v0_3->mName.value != nullptr) {
+                            if (strcmp(n, reinterpret_cast<const char*>(v0_3->mName.value->str)) != 0) {
+                                break;
+                            }
+                        } else {
+                            if ((*n) != '\0') {
+                                break;
+                            }
+                        }
+                        v8_8 = v0_3;
+                        return v8_8;
+                    }
+                }
+                if (v0_3->mpNextService != nullptr) {
+                    v0_3 = v0_3->mpNextService;
+                } else {
+                    break;
+                }
+            }
+            v8_8 = nullptr;
         }
     }
-    return nullptr;
+    return v8_8;
 }
 
 cAIService* sAI::getService(MT_CTSTR n) {
-    // Approximate from the ELF
     cAIService* v2_8;
     if (mpServiceTop == nullptr) {
         v2_8 = nullptr;
@@ -196,21 +274,14 @@ cAIService* sAI::getService(MT_CTSTR n) {
 }
 
 cAIService* sAI::getServiceByIndex(u32 index) {
-    // Approximate from the ELF
-    if (mpServiceTop != nullptr) {
-        cAIService* pSrv = mpServiceTop;
-        for (u32 v0_1 = index + 1u;;) {
-            if ((v0_1 - 1u) == 0) {
-                return pSrv;
-            } else {
-                if (pSrv->mpNextService != nullptr) {
-                    pSrv = pSrv->mpNextService;
-                    v0_1 += 0xFFFFFFFFu;
-                } else {
-                    break;
-                }
-            }
+    cAIService* pSrv = mpServiceTop;
+    u32 no = 0;
+    while (pSrv != nullptr) {
+        if (no == index) {
+            return pSrv;
         }
+        no++;
+        pSrv = pSrv->mpNextService;
     }
     return nullptr;
 }
@@ -276,38 +347,18 @@ void sAI::deleteService(MT_CTSTR n) {
 }
 
 nAI::TaskPerformanceInfo* sAI::searchTaskPerformanceInfo(const MtDTI* pDTI) {
-    // Approximate from the ELF
-    nAI::TaskPerformanceInfo* v0_3 = mTaskPerformanceInfoList;
-    nAI::TaskPerformanceInfo* v2_0;
-    if (v0_3 == nullptr) {
-        v2_0 = nullptr;
-    } else {
-        u32 v0_1 = mTaskPerformanceInfoNum;
-        if (v0_1 == 0) {
-            v2_0 = nullptr;
-        } else {
-            unsigned int i0_0 = 0;
-            for (nAI::TaskPerformanceInfo* p0_2 = v0_3;;) {
-                if (pDTI != p0_2->mpDTI) {
-                    if ((i0_0 + 1u) < v0_1) {
-                        i0_0 = i0_0 + 1u;
-                        p0_2 += 1;
-                    } else {
-                        break;
-                    }
-                } else {
-                    v2_0 = &v0_3[i0_0];
-                    return v2_0;
-                }
-            }
-            v2_0 = nullptr;
+    if (mTaskPerformanceInfoList == nullptr) {
+        return nullptr;
+    }
+    for (u32 i = 0; i < mTaskPerformanceInfoNum; i++) {
+        if (mTaskPerformanceInfoList[i].mpDTI == pDTI) {
+            return &mTaskPerformanceInfoList[i];
         }
     }
-    return v2_0;
+    return nullptr;
 }
 
 void sAI::entryBackgroundTask(cAITask* pTask) {
-    // Approximate from the ELF
     if (pTask->mIsBackgroundTask) {
         return;
     }
@@ -343,7 +394,6 @@ void sAI::entryBackgroundTask(cAITask* pTask) {
 }
 
 void sAI::removeBackgroundTask(cAITask* pTask) {
-    // Approximate from the ELF
     if (!pTask->mIsBackgroundTask) {
         return;
     }
@@ -380,19 +430,24 @@ void sAI::removeBackgroundTask(cAITask* pTask) {
     }
 }
 
-__attribute__((weak)) void sAI::setServiceNum(u32 num) {
+void sAI::setServiceNum(u32 num) {
 }
 
-__attribute__((weak)) void sAI::setServiceByIndex(cAIService* ps, u32 index) {
+void sAI::setServiceByIndex(cAIService* ps, u32 index) {
 }
 
-__attribute__((weak)) bool sAI::createTaskPerformanceInfoList() {
-    DDON_STUB("sAI::createTaskPerformanceInfoList")
-    return {};
+bool sAI::createTaskPerformanceInfoList() {
+    u32 infoNum = 0;
+    countTaskClassChild(infoNum, &cAITask::DTI);
+    if (!createTaskPerformanceInfoList(infoNum)) {
+        return false;
+    }
+    u32 index = 0;
+    setDTIToTaskPerformanceInfo(index, &cAITask::DTI);
+    return true;
 }
 
 void sAI::countTaskClassChild(u32& num, const MtDTI* pDTI) {
-    // Approximate from the ELF
     for (const MtDTI* pChild = pDTI->mpChild;;) {
         if (pChild == nullptr) {
             break;
@@ -407,7 +462,6 @@ void sAI::countTaskClassChild(u32& num, const MtDTI* pDTI) {
 }
 
 void sAI::setDTIToTaskPerformanceInfo(u32& index, const MtDTI* pDTI) {
-    // Approximate from the ELF
     for (const MtDTI* pChild = pDTI->mpChild;;) {
         if (pChild == nullptr) {
             break;
@@ -431,14 +485,14 @@ nAI::TaskPerformanceInfo* sAI::getTaskPerformanceInfo(u32 index) {
     return nullptr;
 }
 
-__attribute__((weak)) void sAI::setTaskPerformanceInfo(nAI::TaskPerformanceInfo* pi, u32 index) {
+void sAI::setTaskPerformanceInfo(nAI::TaskPerformanceInfo* pi, u32 index) {
 }
 
 u32 sAI::getTaskPerformanceInfoNum() {
     return mTaskPerformanceInfoNum;
 }
 
-__attribute__((weak)) void sAI::setTaskPerformanceInfoNum(u32 num) {
+void sAI::setTaskPerformanceInfoNum(u32 num) {
 }
 
 inline sAI::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -449,5 +503,48 @@ sAI* sAI::mpInstance;
 
 MtObject* sAI::MyDTI::newInstance() const {
     return new (16u) sAI;
+}
+
+inline bool sAI::createTaskPerformanceInfoList(u32 num) {
+    destroyTaskPerformanceInfoList();
+    mTaskPerformanceInfoList = new (16u) nAI::TaskPerformanceInfo[num];
+    mTaskPerformanceInfoNum = num;
+    return true;
+}
+
+inline void sAI::deleteAllService() {
+    cAIService* t1 = mpServiceTop;
+    while (t1 != nullptr) {
+        cAIService* t2 = t1->mpNextService;
+        delete t1;
+        t1 = t2;
+    }
+    mpServiceTop = nullptr;
+    mpServiceBottom = nullptr;
+}
+
+inline void sAI::destroyTaskPerformanceInfoList() {
+    // unproven
+    delete[] mTaskPerformanceInfoList;
+    mTaskPerformanceInfoNum = 0;
+    mTaskPerformanceInfoList = nullptr;
+}
+
+inline void sAI::moveService(bool isAfter) {
+    for (cAIService* pSrv = mpServiceTop; pSrv != nullptr; pSrv = pSrv->mpNextService) {
+        if (isAfter) {
+            if ((pSrv->mAttribute & cAIService::ATTR_MOVE_AFTER) == 0) {
+                continue;
+            }
+        } else {
+            if ((pSrv->mAttribute & cAIService::ATTR_MOVE_AFTER) != 0) {
+                continue;
+            }
+        }
+        if (sMain::getInstance()->isPause() && (pSrv->mAttribute & cAIService::ATTR_PAUSE_MAIN) != 0) {
+            continue;
+        }
+        pSrv->move();
+    }
 }
 

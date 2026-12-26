@@ -194,6 +194,15 @@ inline void* MtGeomRayY::operator new(size_t sz, void* p_addr) {
 #include "MtAllocator.h"
 #include "MtMemoryAllocator.h"
 
+inline MtGeomRay::MtGeomRay() : MtGeometry(MtGeometry::TYPE_RAY) {
+}
+
+inline MtGeomRayY::MtGeomRayY() : MtGeometry(MtGeometry::TYPE_RAY_Y) {
+}
+
+inline MtGeomRayY::MtGeomRayY(const MtRayY& _rayY) : MtGeometry(MtGeometry::TYPE_RAY_Y), mRayY(_rayY) {
+}
+
 inline void MtGeomRay::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::MtGeomRay::DTI)->memFree(p_addr);
 }

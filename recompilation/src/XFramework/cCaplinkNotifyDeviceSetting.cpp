@@ -32,14 +32,73 @@ void* nCaplink::NotifyDeviceSettingReqCtx::operator new(size_t sz, u32 align) {
 nCaplink::NotifyDeviceSettingReqCtx::NotifyDeviceSettingReqCtx() : nCaplink::HttpRequestContext(74) {
 }
 
-__attribute__((weak)) void nCaplink::NotifyDeviceSettingReqCtx::update() {
-    DDON_STUB("nCaplink::NotifyDeviceSettingReqCtx::update")
-    /* stub */
+void nCaplink::NotifyDeviceSettingReqCtx::update() {
+    nCaplink::HttpRequestContext::update();
+    switch (mHttpClientListener.getStatus()) {
+    case HttpClientListener::STATUS_FIN: {
+        MtString str;
+        s32 ret = nCaplink::Object::decryptString(str, mHttpClientListener.getRecieveStr(), nCaplink::Object::getCommonKey());
+        if (ret != 0) {
+            nCaplink::NotifyDeviceSettingAns* pListener = static_cast<nCaplink::NotifyDeviceSettingAns*>(mpListener);
+            if (pListener != nullptr) {
+                pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                pListener->setError(3, ret, "decryptString unknown error.");
+            }
+        } else {
+            MtMemoryStream stream(const_cast<char*>(str.ptr()), str.length(), 1);
+            MtJsonReader json_reader(stream);
+            JsonParser parser;
+            parser.setParent(this);
+            json_reader.parse(parser);
+            nCaplink::NotifyDeviceSettingAns* pListener = static_cast<nCaplink::NotifyDeviceSettingAns*>(mpListener);
+            if (pListener != nullptr) {
+                if (mCode == 20000) {
+                    pListener->setParam(mAll, mProfile, mFriend, mTimeline, mChat, mGame);
+                    pListener->setStatus(nCaplink::ContextListener::STATUS_FINISH);
+                } else {
+                    pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                    pListener->setError(2, mCode, mDetailMessage.ptr());
+                }
+            }
+        }
+        mIsInProgress = false;
+        break;
+    }
+    case HttpClientListener::STATUS_ERROR: {
+        nCaplink::NotifyDeviceSettingAns* pListener = static_cast<nCaplink::NotifyDeviceSettingAns*>(mpListener);
+        if (pListener != nullptr) {
+            pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+            pListener->setError(0, mHttpClientListener.getError(), "cHttpClient Error.");
+        }
+        mIsInProgress = false;
+        break;
+    }
+    case HttpClientListener::STATUS_MAINTENANCE: {
+        nCaplink::NotifyDeviceSettingAns* pListener = static_cast<nCaplink::NotifyDeviceSettingAns*>(mpListener);
+        if (pListener != nullptr) {
+            pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+            pListener->setError(2, 9000, "Caplink Maintenance.");
+        }
+        mIsInProgress = false;
+        break;
+    }
+    }
 }
 
-__attribute__((weak)) void nCaplink::NotifyDeviceSettingReqCtx::request() {
-    DDON_STUB("nCaplink::NotifyDeviceSettingReqCtx::request")
-    /* stub */
+void nCaplink::NotifyDeviceSettingReqCtx::request() {
+    mResultCode = 0;
+    if (mpHttpClient != nullptr) {
+        MtString data;
+        s32 ret = mpHttpClient->sendRequest(&mHttpClientListener, nCaplink::Object::sCaplinkUrl, makeRequestBody("/notify/device/setting", data), cHttpClient::METHOD_GET, nullptr, nullptr, 0);
+        if (ret != 0) {
+            nCaplink::NotifyDeviceSettingAns* pListener = static_cast<nCaplink::NotifyDeviceSettingAns*>(mpListener);
+            if (pListener != nullptr) {
+                pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                pListener->setError(0, ret, "http send error.");
+            }
+            mIsInProgress = false;
+        }
+    }
 }
 
 inline nCaplink::NotifyDeviceSettingReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -143,7 +202,7 @@ void nCaplink::NotifyDeviceSettingReqCtx::JsonParser::fieldName(MT_CTSTR chars, 
     }
 }
 
-__attribute__((weak)) void nCaplink::NotifyDeviceSettingReqCtx::JsonParser::string(MT_CTSTR chars, const u32 length) {
+void nCaplink::NotifyDeviceSettingReqCtx::JsonParser::string(MT_CTSTR chars, const u32 length) {
     if (mbDetailMessage) {
         nCaplink::NotifyDeviceSettingReqCtx* t1 = mpParent;
         char t2[256];
@@ -152,11 +211,10 @@ __attribute__((weak)) void nCaplink::NotifyDeviceSettingReqCtx::JsonParser::stri
     }
 }
 
-__attribute__((weak)) void nCaplink::NotifyDeviceSettingReqCtx::JsonParser::number(u64 value) {
+void nCaplink::NotifyDeviceSettingReqCtx::JsonParser::number(u64 value) {
 }
 
 void nCaplink::NotifyDeviceSettingReqCtx::JsonParser::number(s64 value) {
-    // Approximate from the ELF
     if (mbAll) {
         mpParent->mAll = static_cast<s8>(static_cast<unsigned char>(value));
     } else {
@@ -186,6 +244,6 @@ void nCaplink::NotifyDeviceSettingReqCtx::JsonParser::number(s64 value) {
     }
 }
 
-__attribute__((weak)) void nCaplink::NotifyDeviceSettingReqCtx::JsonParser::number(f64 value) {
+void nCaplink::NotifyDeviceSettingReqCtx::JsonParser::number(f64 value) {
 }
 

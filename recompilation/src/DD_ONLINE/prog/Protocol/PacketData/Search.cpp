@@ -16,7 +16,7 @@ const MtDTI& CDataCharacterSearchParameter::getDTI() const {
     return CDataCharacterSearchParameter::DTI;
 }
 
-__attribute__((weak)) void CDataCharacterSearchParameter::operator delete(void* p_addr) {
+void CDataCharacterSearchParameter::operator delete(void* p_addr) {
     CDataCharacterSearchParameter::getAllocator()->memFree(p_addr);
 }
 
@@ -32,7 +32,7 @@ const MtDTI& CDataPartySearchParameter::getDTI() const {
     return CDataPartySearchParameter::DTI;
 }
 
-__attribute__((weak)) void CDataPartySearchParameter::operator delete(void* p_addr) {
+void CDataPartySearchParameter::operator delete(void* p_addr) {
     CDataPartySearchParameter::getAllocator()->memFree(p_addr);
 }
 
@@ -48,7 +48,7 @@ const MtDTI& CDataPawnSearchParameter::getDTI() const {
     return CDataPawnSearchParameter::DTI;
 }
 
-__attribute__((weak)) void CDataPawnSearchParameter::operator delete(void* p_addr) {
+void CDataPawnSearchParameter::operator delete(void* p_addr) {
     CDataPawnSearchParameter::getAllocator()->memFree(p_addr);
 }
 
@@ -64,7 +64,7 @@ const MtDTI& CDataQuickMatchSearchParameter::getDTI() const {
     return CDataQuickMatchSearchParameter::DTI;
 }
 
-__attribute__((weak)) void CDataQuickMatchSearchParameter::operator delete(void* p_addr) {
+void CDataQuickMatchSearchParameter::operator delete(void* p_addr) {
     CDataQuickMatchSearchParameter::getAllocator()->memFree(p_addr);
 }
 

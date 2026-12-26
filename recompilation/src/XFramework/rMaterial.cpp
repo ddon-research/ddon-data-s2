@@ -2,6 +2,7 @@
 #include <new>
 #include <math.h>
 #include <string.h>
+#include <xtgmath.h>
 #include "rMaterial.h"
 #include "../MT/MtAllocator.h"
 #include "../MT/MtCRC.h"
@@ -35,7 +36,7 @@ MT_CTSTR rMaterial::getExt() const {
     return "mrl";
 }
 
-__attribute__((weak)) void rMaterial::clear() {
+void rMaterial::clear() {
     if (this->mpMaterials != nullptr) {
         for (u32 i = 0; i < this->mpHeader->texture_num; ++i) {
             if (this->mpHeader->textures[i].ptex != nullptr) {
@@ -60,47 +61,47 @@ __attribute__((weak)) void rMaterial::clear() {
     this->mpMaterials = nullptr;
 }
 
-__attribute__((weak)) bool rMaterial::load(MtStream& in) {
-        u32 size = in.getLength();
-        mpHeader = static_cast<HEADER*>(MtMemoryAllocator::getAllocator(rMaterial::DTI)->memAlloc(size, 16));
-        in.read(mpHeader, size);
-        if (mpHeader->magic != 0x4C524D) {
-            return false;
-        }
-        if (mpHeader->version != 34) {
-            return false;
-        }
-        if (mpHeader->shader_version != sShader2::mpInstance->mShaderVersion) {
-            return false;
-        }
-        if (mpHeader->materials != nullptr) {
-            mpHeader->materials = reinterpret_cast<MATERIAL_INFO*>(reinterpret_cast<u8*>(mpHeader) + reinterpret_cast<size_t>(mpHeader->materials));
-        } else {
-            mpHeader->materials = nullptr;
-        }
-        if (mpHeader->textures != nullptr) {
-            mpHeader->textures = reinterpret_cast<TEXTURE_INFO*>(reinterpret_cast<u8*>(mpHeader) + reinterpret_cast<size_t>(mpHeader->textures));
-        } else {
-            mpHeader->textures = nullptr;
-        }
-        for (u32 i = 0; i < mpHeader->texture_num; i++) {
-            TEXTURE_INFO* pinfo = &mpHeader->textures[i];
-            if (pinfo->dti != 0) {
-                const MtDTI* pdti = MtDTI::from(pinfo->dti);
-                if (pdti == nullptr) {
-                    return false;
-                }
-                pinfo->ptex = static_cast<rTexture*>(sResource::mpInstance->create(*pdti, pinfo->rpath, 1));
-            } else {
-                LUT_INFO* pli = &pinfo->lutinfo;
-                f32 lut[512];
-                createLUT(lut, *pli);
-                pinfo->plut = new (16u) nDraw::Texture(pli->width, pli->height, 1, static_cast<nDraw::FORMAT_TYPE>(pli->format), nDraw::USAGE_DEFAULT, 0, nullptr, 0, lut, nDraw::TEXMEMORY_VRAM);
+bool rMaterial::load(MtStream& in) {
+    u32 size = in.getLength();
+    mpHeader = static_cast<HEADER*>(MtMemoryAllocator::getAllocator(rMaterial::DTI)->memAlloc(size, 16));
+    in.read(mpHeader, size);
+    if (mpHeader->magic != 0x4C524D) {
+        return false;
+    }
+    if (mpHeader->version != 34) {
+        return false;
+    }
+    if (mpHeader->shader_version != sShader2::mpInstance->mShaderVersion) {
+        return false;
+    }
+    if (mpHeader->materials != nullptr) {
+        mpHeader->materials = reinterpret_cast<MATERIAL_INFO*>(reinterpret_cast<u8*>(mpHeader) + reinterpret_cast<size_t>(mpHeader->materials));
+    } else {
+        mpHeader->materials = nullptr;
+    }
+    if (mpHeader->textures != nullptr) {
+        mpHeader->textures = reinterpret_cast<TEXTURE_INFO*>(reinterpret_cast<u8*>(mpHeader) + reinterpret_cast<size_t>(mpHeader->textures));
+    } else {
+        mpHeader->textures = nullptr;
+    }
+    for (u32 i = 0; i < mpHeader->texture_num; i++) {
+        TEXTURE_INFO* pinfo = &mpHeader->textures[i];
+        if (pinfo->dti != 0) {
+            const MtDTI* pdti = MtDTI::from(pinfo->dti);
+            if (pdti == nullptr) {
+                return false;
             }
+            pinfo->ptex = static_cast<rTexture*>(sResource::mpInstance->create(*pdti, pinfo->rpath, 1));
+        } else {
+            LUT_INFO* pli = &pinfo->lutinfo;
+            f32 lut[512];
+            createLUT(lut, *pli);
+            pinfo->plut = new (16u) nDraw::Texture(pli->width, pli->height, 1, static_cast<nDraw::FORMAT_TYPE>(pli->format), nDraw::USAGE_DEFAULT, 0, nullptr, 0, lut, nDraw::TEXMEMORY_VRAM);
         }
-        mpMaterials = static_cast<nDraw::Material**>(MtMemoryAllocator::getAllocator(rMaterial::DTI)->memAlloc(sizeof(nDraw::Material*) * mpHeader->material_num, 16));
-        memset(mpMaterials, 0, sizeof(nDraw::Material*) * mpHeader->material_num);
-        return true;
+    }
+    mpMaterials = static_cast<nDraw::Material**>(MtMemoryAllocator::getAllocator(rMaterial::DTI)->memAlloc(sizeof(nDraw::Material*) * mpHeader->material_num, 16));
+    memset(mpMaterials, 0, sizeof(nDraw::Material*) * mpHeader->material_num);
+    return true;
 }
 
 inline void nDraw::Material::setAlphaTest(bool enable, nDraw::COMPARISON_FUNC func, u8 ref) {
@@ -133,11 +134,7 @@ inline void nDraw::Material::setHalfLambertEnable(bool v) {
     this->mHalfLambert = v;
 }
 
-inline u32 nDraw::Resource::getCRC() const {
-    return this->mCRC;
-}
-
-__attribute__((weak)) bool rMaterial::loadEnd() {
+bool rMaterial::loadEnd() {
     const nDraw::SHADER_STATE* defaultstates = sShader2::mpInstance->mShaderStates;
     for (u32 i = 0; i < mpHeader->material_num; ++i) {
         HEADER* phdr = mpHeader;
@@ -286,7 +283,7 @@ __attribute__((weak)) bool rMaterial::loadEnd() {
     return true;
 }
 
-__attribute__((weak)) nDraw::Material* rMaterial::getMaterial(MT_CTSTR name) {
+nDraw::Material* rMaterial::getMaterial(MT_CTSTR name) {
     if (mpHeader != nullptr) {
         const u32 crc = MtCRC::getCRC(name, 0xFFFFFFFFu);
         const u32 n = getMaterialNum();
@@ -342,9 +339,78 @@ u32 rMaterial::getMaterialIndexFromName(MT_CTSTR name) {
     return v2_8;
 }
 
-__attribute__((weak)) void rMaterial::createLUT(void* pdst, const rMaterial::LUT_INFO& info) {
-    DDON_STUB("rMaterial::createLUT")
-    /* stub */
+void rMaterial::createLUT(void* pdst, const rMaterial::LUT_INFO& info) {
+    if (info.format == 14) {
+        s32 w = static_cast<s32>(info.width) / 2;
+        f32 dt = 1.0f / w;
+        f32 t = 0.0f;
+        f32* vv = static_cast<f32*>(pdst);
+        switch (info.type) {
+        case 0:
+            for (s32 i = -1; i < w; i++) {
+                vv[i + 1] = info.param1;
+                vv[i + 1] = vv[i + 1] > 1.0f ? 1.0f : vv[i + 1];
+                vv[i + 1] = vv[i + 1] < 0.0f ? 0.0f : vv[i + 1];
+                vv[i + 1] = info.min_value + (info.max_value - info.min_value) * vv[i + 1];
+            }
+            break;
+        case 1:
+            for (s32 i = -1; i < w; i++, t += dt) {
+                vv[i + 1] = t;
+                vv[i + 1] = vv[i + 1] > 1.0f ? 1.0f : vv[i + 1];
+                vv[i + 1] = vv[i + 1] < 0.0f ? 0.0f : vv[i + 1];
+                vv[i + 1] = info.min_value + (info.max_value - info.min_value) * vv[i + 1];
+            }
+            break;
+        case 5: {
+            MtHermiteCurve v;
+            for (u32 i = 0; i < 8; i++) {
+                if (info.hermite_x[i] == 0xffff) {
+                    v.x[i] = 1.0f;
+                } else {
+                    v.x[i] = static_cast<f32>(info.hermite_x[i]) / 0xffff;
+                }
+                if (info.hermite_y[i] == 0xffff) {
+                    v.y[i] = 1.0f;
+                } else {
+                    v.y[i] = static_cast<f32>(info.hermite_y[i]) / 0xffff;
+                }
+            }
+            for (s32 i = -1; i < w; i++, t += dt) {
+                vv[i + 1] = v.getValue(t);
+                vv[i + 1] = info.min_value + (info.max_value - info.min_value) * vv[i + 1];
+            }
+            break;
+        }
+        case 3:
+            for (s32 i = -1; i < w; i++, t += dt) {
+                vv[i + 1] = powf(t, info.param1);
+                vv[i + 1] = vv[i + 1] > 1.0f ? 1.0f : vv[i + 1];
+                vv[i + 1] = vv[i + 1] < 0.0f ? 0.0f : vv[i + 1];
+                vv[i + 1] = info.min_value + (info.max_value - info.min_value) * vv[i + 1];
+            }
+            break;
+        case 2:
+            for (s32 i = -1; i < w; i++, t += dt) {
+                vv[i + 1] = powf(t, info.param1);
+                vv[i + 1] = vv[i + 1] > 1.0f ? 1.0f : vv[i + 1];
+                vv[i + 1] = vv[i + 1] < 0.0f ? 0.0f : vv[i + 1];
+                vv[i + 1] = info.min_value + (info.max_value - info.min_value) * vv[i + 1];
+            }
+            break;
+        case 4:
+            for (s32 i = -1; i < w; i++, t += dt) {
+                vv[i + 1] = static_cast<f32>(info.param1 + (1.0f - info.param1) * pow(1.0f - t, 5.0));
+                vv[i + 1] = vv[i + 1] > 1.0f ? 1.0f : vv[i + 1];
+                vv[i + 1] = vv[i + 1] < 0.0f ? 0.0f : vv[i + 1];
+                vv[i + 1] = info.min_value + (info.max_value - info.min_value) * vv[i + 1];
+            }
+            break;
+        }
+        for (s32 i = w; i > 0; i--) {
+            *(vv + w + i - 1) = vv[i] - vv[i - 1];
+        }
+    }
 }
 
 inline rMaterial::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

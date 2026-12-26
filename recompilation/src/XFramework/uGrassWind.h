@@ -27,10 +27,13 @@ class MtUI;
 class MtVector3;
 class MtVector4;
 class uCoord;
+class uWind;
 
 // Declarations
 class uGrassWind;
 class uGrassWindDirection;
+class uGrassWindGlobal;
+class uGrassWindLine;
 class uGrassWindPoint;
 
 // Type aliases from DWARF
@@ -231,6 +234,116 @@ public:
     static MyDTI DTI;
 };
 
+class uGrassWindGlobal : public uGrassWind
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    uGrassWindGlobal();
+    virtual void createProperty(MtPropertyList& s);  // vtable slot 4
+    virtual MtUI* createUI(MtProperty& prop);  // vtable slot 2
+    virtual void move();  // vtable slot 9
+    virtual MtVector3 getForce(const MtVector3& pos);  // vtable slot 29
+    virtual MtVector3 getDirection(const MtVector3& pos);  // vtable slot 27
+    f32 getStiffness() const;
+    f32 getDamper() const;
+    f32 getPhaseCoefficient() const;
+    f32 getPhaseAttenuation() const;
+    virtual MtVector4 getAngle(const MtVector3& pos, const f32& phase);  // vtable slot 28
+protected:
+    uWind* mpWind;  // offset: 0xf98
+    f32 mStiffness;  // offset: 0xfa0
+    f32 mDamper;  // offset: 0xfa4
+    f32 mPhaseCoefficient;  // offset: 0xfa8
+    f32 mPhaseAttenuation;  // offset: 0xfac
+public:
+    static MyDTI DTI;
+};
+
+class uGrassWindLine : public uGrassWind
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    uGrassWindLine(MtFloat3 Tail, MtFloat3 Head, f32 Attenuation);
+    virtual ~uGrassWindLine();
+    virtual void createProperty(MtPropertyList& s);  // vtable slot 4
+    virtual MtUI* createUI(MtProperty& prop);  // vtable slot 2
+    virtual void move();  // vtable slot 9
+    virtual void moveAfter();  // vtable slot 10
+    virtual void applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset);  // vtable slot 15
+    virtual bool getBoundary(MtSphere* sphere);  // vtable slot 13
+    virtual void getAABB(MtAABB& aabb);  // vtable slot 24
+    virtual MtVector3 getForce(const MtVector3& pos);  // vtable slot 29
+    virtual MtVector4 getInfo();  // vtable slot 25
+    virtual MtVector4 getInfo2();  // vtable slot 26
+    void setParent(uCoord*, s32, s32);
+    void setHeadPoint(const MtVector3& point);
+    void setTailPoint(const MtVector3& point);
+    MtVector3 getHeadPoint();
+    MtVector3 getTailPoint();
+    void setHeadAttenuation(f32);
+    void setTailAttenuation(f32);
+    f32 getHeadAttenuation(f32) const;
+    f32 getTailAttenuation(f32) const;
+    virtual sScene::Node* getSceneNode();  // vtable slot 30
+protected:
+    MtAABB mAABB;  // offset: 0xfa0
+    MtVector3 mOrigin;  // offset: 0xfc0
+    MtVector3 mAxis;  // offset: 0xfd0
+    MtVector3 mHeadPoint;  // offset: 0xfe0
+    MtVector3 mTailPoint;  // offset: 0xff0
+    f32 mHeadAttenuation;  // offset: 0x1000
+    f32 mTailAttenuation;  // offset: 0x1004
+    uCoord* mpParent;  // offset: 0x1008
+    s32 mHeadParentNo;  // offset: 0x1010
+    s32 mTailParentNo;  // offset: 0x1014
+private:
+    sScene::Node mNode;  // offset: 0x1018
+public:
+    static MyDTI DTI;
+};
+
 class uGrassWindPoint : public uGrassWind
 {
 public:
@@ -307,6 +420,17 @@ inline void* uGrassWindDirection::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline uGrassWindDirection::~uGrassWindDirection() {
+}
+
+inline void* uGrassWindGlobal::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline void* uGrassWindLine::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
 inline void* uGrassWindPoint::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -314,6 +438,26 @@ inline void* uGrassWindPoint::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline void uGrassWind::setGroup(u32 value) {
+    mWindGroup = value;
+}
+
+inline void uGrassWindDirection::setDirection(const MtVector3& direction) {
+    mDirection = direction;
+}
+
+inline void uGrassWindLine::setHeadPoint(const MtVector3& point) {
+    mHeadPoint = point;
+}
+
+inline void uGrassWindLine::setTailPoint(const MtVector3& point) {
+    mTailPoint = point;
+}
+
+inline void uGrassWindPoint::setPoint(const MtVector3& point) {
+    mPoint = point;
+}
 
 inline void uGrassWind::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGrassWind::DTI)->memFree(p_addr);
@@ -325,6 +469,14 @@ inline void uGrassWind::cSwingParameters::operator delete(void* p_addr) {
 
 inline void uGrassWindDirection::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGrassWindDirection::DTI)->memFree(p_addr);
+}
+
+inline void uGrassWindGlobal::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uGrassWindGlobal::DTI)->memFree(p_addr);
+}
+
+inline void uGrassWindLine::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uGrassWindLine::DTI)->memFree(p_addr);
 }
 
 inline void uGrassWindPoint::operator delete(void* p_addr) {

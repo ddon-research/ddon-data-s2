@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <math.h>
 #include <ymath.h>
 #include "uCnsShakeCtrl.h"
 #include "../../MT/MtAllocator.h"
@@ -28,7 +29,6 @@ void* uCnsShakeCtrl::operator new(size_t sz, u32 align) {
 }
 
 uCnsShakeCtrl::uCnsShakeCtrl() {
-    // Approximate from the ELF
     mCycle = 0.0f;
     mAmpTrans = 0.0f;
     mFrame = 0.0f;
@@ -58,16 +58,68 @@ __attribute__((weak)) void uCnsShakeCtrl::move() {
     /* stub */
 }
 
-__attribute__((weak)) void uCnsShakeCtrl::setResource(cResource* pRes) {
+void uCnsShakeCtrl::setResource(cResource* pRes) {
 }
 
 cResource* uCnsShakeCtrl::getResource() {
     return nullptr;
 }
 
-__attribute__((weak)) void uCnsShakeCtrl::adjust(uModel::Joint* pJnt, uModel* pModel) {
-    DDON_STUB("uCnsShakeCtrl::adjust")
-    /* stub */
+void uCnsShakeCtrl::adjust(uModel::Joint* pJnt, uModel* pModel) {
+    if (!mEnable) {
+        return;
+    }
+    if (!mpShakeCtrl) {
+        return;
+    }
+    if (mTimer > 0.0f) {
+        f32 cs;
+        if (mpShakeCtrlData->mFlag & cShakeCtrl::IMPACT) {
+            cs = cos(mPhase * 6.28318548f);
+        } else {
+            cs = sin(mPhase * 6.28318548f);
+        }
+        f32 amp_rot = mARot * cs;
+        f32 amp_axis = mAAxis * cs;
+        f32 amp_trans = mATrans * cs;
+        MtVector3 ofs, rot;
+        MtMatrix rot_mat;
+        MtMatrix axis_mat;
+        MtVector3 axis = mLocalRotAxis.transformNormal(pJnt->mWmat);
+        rot_mat.setRotateAxis(axis, amp_rot);
+        switch (mpShakeCtrlData->mAxis) {
+        case 0:
+            axis_mat.setRotateX(amp_axis);
+            break;
+        case 1:
+            axis_mat.setRotateY(amp_axis);
+            break;
+        case 2:
+            axis_mat.setRotateZ(amp_axis);
+            break;
+        case 3:
+            axis_mat.setRotateX(-amp_axis);
+            break;
+        case 4:
+            axis_mat.setRotateY(-amp_axis);
+            break;
+        case 5:
+            axis_mat.setRotateZ(-amp_axis);
+            break;
+        default:
+            axis_mat.setRotateY(amp_axis);
+            break;
+        }
+        MtVector3 scl(pJnt->mWmat.m[0].length(), pJnt->mWmat.m[1].length(), pJnt->mWmat.m[2].length());
+        MtVector3 pos = MtVector3(pJnt->mWmat.m[3]) + mDir * amp_trans;
+        MtMatrix WMat;
+        WMat = axis_mat * pJnt->mWmat * rot_mat;
+        WMat.m[0].setLength(scl.x);
+        WMat.m[1].setLength(scl.y);
+        WMat.m[2].setLength(scl.z);
+        WMat.m[3] = MtVector4(pos, 1.0f);
+        pJnt->mWmat = WMat;
+    }
 }
 
 void uCnsShakeCtrl::remove() {
@@ -97,7 +149,7 @@ MtUI* uCnsShakeCtrl::createUI(MtProperty& prop) {
     return this->uConstraint::createUI(prop);
 }
 
-__attribute__((weak)) void uCnsShakeCtrl::draw(cDraw* pDraw) {
+void uCnsShakeCtrl::draw(cDraw* pDraw) {
 }
 
 void uCnsShakeCtrl::shake(const MtVector3& dir) {
@@ -118,9 +170,67 @@ void uCnsShakeCtrl::shake(const MtVector3& dir) {
     mpChild->shake(mpShakeCtrlData->mChildRate * mpChild->mpShakeCtrlData->mShakeRot, mpShakeCtrlData->mChildRate * mpChild->mpShakeCtrlData->mShakeAxis, mpShakeCtrlData->mChildRate * mpChild->mpShakeCtrlData->mShakeTrans, dir);
 }
 
-__attribute__((weak)) void uCnsShakeCtrl::shake(f32 shake_rot, f32 shake_axis, f32 shake_trans, const MtVector3& dir) {
-    DDON_STUB("uCnsShakeCtrl::shake")
-    /* stub */
+void uCnsShakeCtrl::shake(f32 shake_rot, f32 shake_axis, f32 shake_trans, const MtVector3& dir) {
+    if (mpShakeCtrl == nullptr) {
+        return;
+    }
+    rShakeCtrl* pShakeCtrl = mpShakeCtrl->getCurrentResource();
+    if (pShakeCtrl == nullptr || mpShakeCtrlData == nullptr || !mpShakeCtrl->isActive() || mpModel == nullptr) {
+        return;
+    }
+    mEnable = true;
+    mDir = dir;
+    if (mDir.length() <= 0.01f) {
+        return;
+    }
+    mDir.setLength(1.0f);
+    f32 rate = pShakeCtrl->mRate;
+    mAmpRot = shake_rot * 0.0174532942f * rate;
+    mAmpAxis = shake_axis * 0.0174532942f * rate;
+    mAmpTrans = shake_trans * rate;
+    mFrame = pShakeCtrl->mFrame;
+    mCycle = pShakeCtrl->mCycle;
+    MtMatrix wmat = mpModel->getJointFromNo(static_cast<u8>(mJoint))->mWmat;
+    MtVector3 axis;
+    switch (mpShakeCtrlData->mAxis) {
+    case 0:
+        axis = wmat.m[0];
+        break;
+    case 1:
+        axis = wmat.m[1];
+        break;
+    case 2:
+        axis = wmat.m[2];
+        break;
+    case 3:
+        axis = -wmat.m[0];
+        break;
+    case 4:
+        axis = -wmat.m[1];
+        break;
+    case 5:
+        axis = -wmat.m[2];
+        break;
+    default:
+        axis = MtVector3::AxisX;
+        break;
+    }
+    MtVector3 RotAxis;
+    RotAxis = axis.outerProduct(mDir);
+    if (RotAxis.length() < 0.01f) {
+        return;
+    }
+    mLocalRotAxis = MtVector3(RotAxis.x * wmat.m[0].x + RotAxis.y * wmat.m[0].y + RotAxis.z * wmat.m[0].z,
+                              RotAxis.x * wmat.m[1].x + RotAxis.y * wmat.m[1].y + RotAxis.z * wmat.m[1].z,
+                              RotAxis.x * wmat.m[2].x + RotAxis.y * wmat.m[2].y + RotAxis.z * wmat.m[2].z);
+    mLocalRotAxis.setLength(1.0f);
+    mARot = mAmpRot;
+    mAAxis = mAmpAxis;
+    mATrans = mAmpTrans;
+    if ((mpShakeCtrlData->mFlag & cShakeCtrl::IMPACT) || mTimer <= mFrame * 0.25f) {
+        mPhase = 0.0f;
+        mTimer = mFrame;
+    }
 }
 
 void uCnsShakeCtrl::set(uModel* pModel, u32 JntNo, u32 Pri) {
@@ -138,7 +248,6 @@ inline uCnsShakeCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 uCnsShakeCtrl::MyDTI uCnsShakeCtrl::DTI("uCnsShakeCtrl", &::uConstraint::DTI, 288ul, 0u, 0u);
 
 MtObject* uCnsShakeCtrl::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) uCnsShakeCtrl;
 }
 

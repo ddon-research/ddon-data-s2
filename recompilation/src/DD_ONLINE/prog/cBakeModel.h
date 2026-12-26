@@ -234,6 +234,50 @@ inline u32 cBakeModel::getPrimitiveNum() const {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+#include <string.h>
+inline cBakeModel::cBakeModel() {
+    initialize();
+}
+
+inline const MtAABB cBakeModel::getBoundingBox() const {
+    return mAABB;
+}
+
+inline u32 cBakeModel::getMaterialNum() {
+    return mMaterialNum;
+}
+
+inline nDraw::Material* * cBakeModel::getMaterials() {
+    return mpaMaterials;
+}
+
+inline u32 cBakeModel::getState() const {
+    return mStat;
+}
+
+__attribute__((used)) inline void cBakeModel::initialize() {
+    mpModel = nullptr;
+    mpVertexBuffer = nullptr;
+    mStat = 0;
+    mpaMaterials = nullptr;
+    mpaNukiMaterials = nullptr;
+    mMaterialNum = 0;
+    mpPrimitiveInfo = nullptr;
+    mPrimitiveInfoNum = 0;
+    mIsHair = false;
+    mpIndexBuffer = nullptr;
+    mpTempVertexBuffer = nullptr;
+    mTempVertexBufferSize = 0;
+    memset(mConvertJointForCE, 0, sizeof(mConvertJointForCE));
+    memset(mpCommandCache, 0, sizeof(mpCommandCache));
+    memset(mCacheLOD, 0, sizeof(mCacheLOD));
+    memset(mCacheThread, 0xFF, sizeof(mCacheThread));
+    mQuantPosScale = 1.0f;
+}
+
+inline cBakeModelEx::cBakeModelEx() : mpCallBack(nullptr), mpCallerUnit(nullptr), mDisableSoftBody(false), mpCustomSoftBody(nullptr), mpDeformWeightMap(nullptr) {
+}
+
 inline void* cBakeModel::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cBakeModel::DTI)->memAlloc(sz, align, ::cBakeModel::DTI.::MtDTI::getID());
 }

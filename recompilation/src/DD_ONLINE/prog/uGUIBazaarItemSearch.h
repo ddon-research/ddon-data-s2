@@ -550,6 +550,15 @@ inline uGUIBazaarItemSearch::cSearchItemData::cSearchItemData() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void uGUIBazaarItemSearch::referenceFocusAllOff() {
+    mCateBigPullDown.setFocus(false);
+    mCateSmallPullDown.setFocus(false);
+    mNumBoxBtn.setFocus(false);
+    mCateSearchBtn.setFocus(false);
+    mFreeSearchBtn.setFocus(false);
+    mTextBox.setFocus(false);
+}
+
 inline MtAllocator* uGUIBazaarItemSearch::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIBazaarItemSearch::DTI);
 }

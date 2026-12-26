@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cErosionRegion.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
@@ -10,7 +11,10 @@
 #include "cpShlShotCtrl.h"
 #include "cpStatusChange.h"
 #include "../../generated/shared/nErosionEnemy.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nRegionStatus.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rErosionRegion.h"
 #include "rErosionRegionScaleChange.h"
 #include "../../XFramework/rSoundRequest.h"
@@ -60,7 +64,7 @@ void cErosionRegion::beforeErosionRegion() {
     mChangeStateReq = CHANGE_STATE_REQ_NONE;
 }
 
-__attribute__((weak)) void cErosionRegion::updateErosionRegion() {
+void cErosionRegion::updateErosionRegion() {
 }
 
 void cErosionRegion::setErosionRes(const cErosionRegionRes& data) {
@@ -102,14 +106,128 @@ bool cErosionRegion::isEnableBreak() const {
     return mErosionMode == nErosionEnemy::EROSION_MODE_ACTIVE;
 }
 
-__attribute__((weak)) void cErosionRegion::regenerateErosion() {
-    DDON_STUB("cErosionRegion::regenerateErosion")
-    /* stub */
+void cErosionRegion::regenerateErosion() {
+    setChangeStateReq(CHANGE_STATE_REQ_GENERATE);
+    s32 shlMinIndexJoint = 1;
+    if (mErosionRegionRes.getBreakShlIndex() != 0) {
+        cpShlShotCtrl::cShlShotReqInfo info;
+        info.mShotGroup = 2;
+        info.mShotIndex = mErosionRegionRes.getGenerateShlIndex();
+        info.mIsConst = true;
+        info.mConstJoint = mErosionRegionRes.getJointNo();
+        info.mConstUId = mpEnemy->getUnitParam();
+        mpEnemy->getShlShotCtrlPtr()->requestShotShell(info, false);
+        shlMinIndexJoint = mErosionRegionRes.getJointNo();
+    }
+    if (mErosionRegionRes.getBreakShlIndex2() != 0) {
+        cpShlShotCtrl::cShlShotReqInfo info;
+        info.mShotGroup = 2;
+        info.mShotIndex = mErosionRegionRes.getGenerateShlIndex2();
+        info.mIsConst = true;
+        info.mConstJoint = mErosionRegionRes.getJointNo2();
+        info.mConstUId = mpEnemy->getUnitParam();
+        mpEnemy->getShlShotCtrlPtr()->requestShotShell(info, false);
+        shlMinIndexJoint = mErosionRegionRes.getJointNo2();
+    }
+    if (mErosionRegionRes.getBreakShlIndex3() != 0) {
+        cpShlShotCtrl::cShlShotReqInfo info;
+        info.mShotGroup = 2;
+        info.mShotIndex = mErosionRegionRes.getGenerateShlIndex3();
+        info.mIsConst = true;
+        info.mConstJoint = mErosionRegionRes.getJointNo3();
+        info.mConstUId = mpEnemy->getUnitParam();
+        mpEnemy->getShlShotCtrlPtr()->requestShotShell(info, false);
+        shlMinIndexJoint = mErosionRegionRes.getJointNo3();
+    }
+    static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(mpErosionEnemy->getErosionSoundRes(), 361u, mpEnemy, mpEnemy, shlMinIndexJoint);
+    u32 effectTypeOffset = 0;
+    switch (getRegionCategory()) {
+    case nRegionStatus::P_REGION_CATEGORY_EROSION_1:
+        effectTypeOffset = 0;
+        break;
+    case nRegionStatus::P_REGION_CATEGORY_EROSION_2:
+        effectTypeOffset = 1;
+        break;
+    case nRegionStatus::P_REGION_CATEGORY_EROSION_3:
+        effectTypeOffset = 2;
+        break;
+    case nRegionStatus::P_REGION_CATEGORY_EROSION_4:
+        effectTypeOffset = 3;
+        break;
+    default:
+        break;
+    }
+    static_cast<sEffectExt*>(sEffect::getInstance())->setErosionPartsRegenerateEffect(mpEnemy, effectTypeOffset, nullptr);
+    rErosionRegionScaleChange* pScaleRes = mpErosionEnemy->getErosionScaleChangeRes();
+    if (pScaleRes != nullptr && mErosionRegionRes.getScaleChangeType() != 0) {
+        const cErosionRegionScaleChange* pData = pScaleRes->getData(mErosionRegionRes.getScaleChangeType());
+        if (pData != nullptr) {
+            if (mErosionRegionRes.getScaleJointNo() != -1) {
+                const MtVector3& initScale = pData->getInitScale();
+                MtVector3 endScale(1.0f, 1.0f, 1.0f);
+                mpEnemy->setStatusChangeCnsBoneScale(0, mErosionRegionRes.getScaleJointNo(), initScale, endScale, pData->getChangeFrame());
+            }
+            if (mErosionRegionRes.getScaleJointNo2() != -1) {
+                const MtVector3& initScale = pData->getInitScale();
+                MtVector3 endScale(1.0f, 1.0f, 1.0f);
+                mpEnemy->setStatusChangeCnsBoneScale(0, mErosionRegionRes.getScaleJointNo2(), initScale, endScale, pData->getChangeFrame());
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void cErosionRegion::breakErosion() {
-    DDON_STUB("cErosionRegion::breakErosion")
-    /* stub */
+void cErosionRegion::breakErosion() {
+    setChangeStateReq(CHANGE_STATE_REQ_BREAK);
+    s32 shlMinIndexJoint = 1;
+    if (mErosionRegionRes.getBreakShlIndex() != 0) {
+        cpShlShotCtrl::cShlShotReqInfo info;
+        info.mShotGroup = 2;
+        info.mShotIndex = mErosionRegionRes.getBreakShlIndex();
+        info.mIsConst = true;
+        info.mConstJoint = mErosionRegionRes.getJointNo();
+        info.mConstUId = mpEnemy->getUnitParam();
+        mpEnemy->getShlShotCtrlPtr()->requestShotShell(info, false);
+        shlMinIndexJoint = mErosionRegionRes.getJointNo();
+    }
+    if (mErosionRegionRes.getBreakShlIndex2() != 0) {
+        cpShlShotCtrl::cShlShotReqInfo info;
+        info.mShotGroup = 2;
+        info.mShotIndex = mErosionRegionRes.getBreakShlIndex2();
+        info.mIsConst = true;
+        info.mConstJoint = mErosionRegionRes.getJointNo2();
+        info.mConstUId = mpEnemy->getUnitParam();
+        mpEnemy->getShlShotCtrlPtr()->requestShotShell(info, false);
+        shlMinIndexJoint = mErosionRegionRes.getJointNo();
+    }
+    if (mErosionRegionRes.getBreakShlIndex3() != 0) {
+        cpShlShotCtrl::cShlShotReqInfo info;
+        info.mShotGroup = 2;
+        info.mShotIndex = mErosionRegionRes.getBreakShlIndex3();
+        info.mIsConst = true;
+        info.mConstJoint = mErosionRegionRes.getJointNo3();
+        info.mConstUId = mpEnemy->getUnitParam();
+        mpEnemy->getShlShotCtrlPtr()->requestShotShell(info, false);
+        shlMinIndexJoint = mErosionRegionRes.getJointNo();
+    }
+    u32 effectTypeOffset = 0;
+    switch (getRegionCategory()) {
+    case nRegionStatus::P_REGION_CATEGORY_EROSION_1:
+        effectTypeOffset = 0;
+        break;
+    case nRegionStatus::P_REGION_CATEGORY_EROSION_2:
+        effectTypeOffset = 1;
+        break;
+    case nRegionStatus::P_REGION_CATEGORY_EROSION_3:
+        effectTypeOffset = 2;
+        break;
+    case nRegionStatus::P_REGION_CATEGORY_EROSION_4:
+        effectTypeOffset = 3;
+        break;
+    default:
+        break;
+    }
+    static_cast<sEffectExt*>(sEffect::getInstance())->setErosionPartsBreakEffect(mpEnemy, effectTypeOffset, nullptr);
+    static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(mpErosionEnemy->getErosionSoundRes(), 506u, mpEnemy, mpEnemy, shlMinIndexJoint);
 }
 
 void cErosionRegion::setupContextErosion(bool recvFlag, bool initSet) {
@@ -132,8 +250,7 @@ void cErosionRegion::setupContextErosion(bool recvFlag, bool initSet) {
     }
 }
 
-__attribute__((weak)) void cErosionRegion::changeStateGenerate(bool isSetup) {
-    // Approximate from the ELF
+void cErosionRegion::changeStateGenerate(bool isSetup) {
     mErosionMode = nErosionEnemy::EROSION_MODE_ACTIVE;
     cpStatusChange* pCpStatusChange = mpEnemy->getStatusChangePtr();
     if (pCpStatusChange == nullptr) {
@@ -178,8 +295,7 @@ __attribute__((weak)) void cErosionRegion::changeStateGenerate(bool isSetup) {
     }
 }
 
-__attribute__((weak)) void cErosionRegion::changeStateBreak(bool isSetup) {
-    // Approximate from the ELF
+void cErosionRegion::changeStateBreak(bool isSetup) {
     mErosionMode = nErosionEnemy::EROSION_MODE_WAIT;
     cpStatusChange* pCpStatusChange = mpEnemy->getStatusChangePtr();
     if (pCpStatusChange == nullptr) {

@@ -20,13 +20,9 @@ void* CDataGachaDrawGroupInfo::operator new(size_t sz, u32 align) {
     return CDataGachaDrawGroupInfo::getAllocator()->memAlloc(sz, align, CDataGachaDrawGroupInfo::DTI.getID());
 }
 
-__attribute__((weak)) void CDataGachaDrawGroupInfo::operator delete(void* p_addr) {
+void CDataGachaDrawGroupInfo::operator delete(void* p_addr) {
     CDataGachaDrawGroupInfo::getAllocator()->memFree(p_addr);
 }
-
-inline CDataGachaDrawGroupInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataGachaDrawGroupInfo::MyDTI CDataGachaDrawGroupInfo::DTI("CDataGachaDrawGroupInfo", &::CPacketDataBase::DTI, 72ul, 0u, 0u);
 
 MtObject* CDataGachaDrawGroupInfo::MyDTI::newInstance() const {
     return new (16u) CDataGachaDrawGroupInfo;
@@ -40,13 +36,9 @@ void* CDataGachaDrawInfo::operator new(size_t sz, u32 align) {
     return CDataGachaDrawInfo::getAllocator()->memAlloc(sz, align, CDataGachaDrawInfo::DTI.getID());
 }
 
-__attribute__((weak)) void CDataGachaDrawInfo::operator delete(void* p_addr) {
+void CDataGachaDrawInfo::operator delete(void* p_addr) {
     CDataGachaDrawInfo::getAllocator()->memFree(p_addr);
 }
-
-inline CDataGachaDrawInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataGachaDrawInfo::MyDTI CDataGachaDrawInfo::DTI("CDataGachaDrawInfo", &::CPacketDataBase::DTI, 48ul, 0u, 0u);
 
 MtObject* CDataGachaDrawInfo::MyDTI::newInstance() const {
     return new (16u) CDataGachaDrawInfo;
@@ -60,17 +52,12 @@ void* CDataGachaInfo::operator new(size_t sz, u32 align) {
     return CDataGachaInfo::getAllocator()->memAlloc(sz, align, CDataGachaInfo::DTI.getID());
 }
 
-__attribute__((weak)) void CDataGachaInfo::operator delete(void* p_addr) {
+void CDataGachaInfo::operator delete(void* p_addr) {
     CDataGachaInfo::getAllocator()->memFree(p_addr);
 }
 
-inline CDataGachaInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataGachaInfo::MyDTI CDataGachaInfo::DTI("CDataGachaInfo", &::CPacketDataBase::DTI, 128ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* CDataGachaInfo::MyDTI::newInstance() const {
-    DDON_STUB("CDataGachaInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* CDataGachaInfo::MyDTI::newInstance() const {
+    return new (16u) CDataGachaInfo;
 }
 
 const MtDTI& CDataGachaItemInfo::getDTI() const {
@@ -81,13 +68,9 @@ void* CDataGachaItemInfo::operator new(size_t sz, u32 align) {
     return CDataGachaItemInfo::getAllocator()->memAlloc(sz, align, CDataGachaItemInfo::DTI.getID());
 }
 
-__attribute__((weak)) void CDataGachaItemInfo::operator delete(void* p_addr) {
+void CDataGachaItemInfo::operator delete(void* p_addr) {
     CDataGachaItemInfo::getAllocator()->memFree(p_addr);
 }
-
-inline CDataGachaItemInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataGachaItemInfo::MyDTI CDataGachaItemInfo::DTI("CDataGachaItemInfo", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
 
 MtObject* CDataGachaItemInfo::MyDTI::newInstance() const {
     return new (16u) CDataGachaItemInfo;
@@ -101,15 +84,31 @@ void* CDataGachaSettlementInfo::operator new(size_t sz, u32 align) {
     return CDataGachaSettlementInfo::getAllocator()->memAlloc(sz, align, CDataGachaSettlementInfo::DTI.getID());
 }
 
-__attribute__((weak)) void CDataGachaSettlementInfo::operator delete(void* p_addr) {
+void CDataGachaSettlementInfo::operator delete(void* p_addr) {
     CDataGachaSettlementInfo::getAllocator()->memFree(p_addr);
+}
+
+MtObject* CDataGachaSettlementInfo::MyDTI::newInstance() const {
+    return new (16u) CDataGachaSettlementInfo;
 }
 
 inline CDataGachaSettlementInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 CDataGachaSettlementInfo::MyDTI CDataGachaSettlementInfo::DTI("CDataGachaSettlementInfo", &::CPacketDataBase::DTI, 40ul, 0u, 0u);
 
-MtObject* CDataGachaSettlementInfo::MyDTI::newInstance() const {
-    return new (16u) CDataGachaSettlementInfo;
-}
+inline CDataGachaItemInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataGachaItemInfo::MyDTI CDataGachaItemInfo::DTI("CDataGachaItemInfo", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
+
+inline CDataGachaDrawInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataGachaDrawInfo::MyDTI CDataGachaDrawInfo::DTI("CDataGachaDrawInfo", &::CPacketDataBase::DTI, 48ul, 0u, 0u);
+
+inline CDataGachaDrawGroupInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataGachaDrawGroupInfo::MyDTI CDataGachaDrawGroupInfo::DTI("CDataGachaDrawGroupInfo", &::CPacketDataBase::DTI, 72ul, 0u, 0u);
+
+inline CDataGachaInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataGachaInfo::MyDTI CDataGachaInfo::DTI("CDataGachaInfo", &::CPacketDataBase::DTI, 128ul, 0u, 0u);
 

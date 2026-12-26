@@ -23,7 +23,9 @@ namespace nDraw { class DepthStencilView; }
 namespace nDraw { class MaterialStd; }
 namespace nDraw { class RenderTargetView; }
 namespace nDraw { class Texture; }
+class sCamera;
 class sRender;
+class uColorCorrectFilter;
 
 namespace nDraw {
     enum ANTIALIAS_ALT_TYPE
@@ -133,7 +135,9 @@ namespace nDraw {
     class Scene : public nDraw::Resource
     {
         friend class nDraw::MaterialStd;
+        friend class ::sCamera;
         friend class ::sRender;
+        friend class ::uColorCorrectFilter;
     public:
         class MyDTI;
     public:
@@ -250,6 +254,48 @@ inline void* nDraw::Scene::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline nDraw::SCENE_DESC::SCENE_DESC() {
+    width = 0;
+    height = 0;
+    hdr_type = HDR_DEFAULT;
+    aa_type = ANTIALIAS_NONE;
+    scene_attr = 0;
+    hdr_emphasis = 0.0f;
+    clear_color = 0;
+    dl_light = DL_LIGHT_APPROXIMATE_SPECULAR;
+    dl_hdr = DL_HDR_INTEGER_LOG;
+    dl_transparent = DL_TRANSPARENT_SIZE_QUARTER_LAYER_4;
+}
+
+inline u32 nDraw::Scene::getAttributes() const {
+    return mAttributes;
+}
+
+inline nDraw::DepthStencilView* nDraw::Scene::getDepthStencilView(nDraw::PASS_TYPE pass) const {
+    return mpDSView[pass] != nullptr ? mpDSView[pass]->mpDSView[0] : nullptr;
+}
+
+inline nDraw::Texture* nDraw::Scene::getDepthTexture() const {
+    // unproven
+    return this->mpDepth;
+}
+
+inline nDraw::HDR_TYPE nDraw::Scene::getHDRType() const {
+    return mHDRType;
+}
+
+inline nDraw::RenderTargetView* nDraw::Scene::getRenderTargetView(nDraw::PASS_TYPE pass, u32 target) const {
+    return mpRTView[pass][target] != nullptr ? mpRTView[pass][target]->mpRTView[0] : nullptr;
+}
+
+inline nDraw::Texture* nDraw::Scene::getTexture(nDraw::PASS_TYPE pass) const {
+    return mpTexture[pass];
+}
+
+inline void nDraw::Scene::setClearColor(MtColor c) {
+    mClearColor = c;
+}
 
 inline void nDraw::Scene::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nDraw::Scene::DTI)->memFree(p_addr);

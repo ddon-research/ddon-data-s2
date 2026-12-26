@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uFade.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -7,6 +8,9 @@
 #include "../../MT/MtObject.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/rScheduler.h"
 #include "sArchiveManager.h"
 #include "../../XFramework/sUnit.h"
@@ -57,7 +61,6 @@ __attribute__((weak)) void uFade::move() {
 }
 
 void uFade::kill() {
-    // Approximate from the ELF
     if (mpScheduler != nullptr) {
         if (mpScheduler->isEnable()) {
             mpScheduler->kill();
@@ -73,7 +76,7 @@ void uFade::kill() {
     }
 }
 
-__attribute__((weak)) bool uFade::createScheduler(s32 type) {
+bool uFade::createScheduler(s32 type) {
     if (type >= TYPE_NUM) {
         return false;
     }
@@ -101,7 +104,7 @@ inline uFade::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, 
 
 uFade::MyDTI uFade::DTI("uFade", &::cUnit::DTI, 96ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uFade::MyDTI::newInstance() const {
+MtObject* uFade::MyDTI::newInstance() const {
     return new (16u) uFade(0, 30.0f);
 }
 

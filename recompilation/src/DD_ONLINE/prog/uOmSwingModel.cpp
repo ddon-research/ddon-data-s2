@@ -1,10 +1,10 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uOmSwingModel.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "cOmComponent.h"
 #include "cOmControl.h"
@@ -13,6 +13,9 @@
 #include "../../XFramework/cSwing.h"
 #include "../../XFramework/cUnit.h"
 #include "cpEffectProvider.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/rModel.h"
 #include "rOmParam.h"
 #include "../../XFramework/rSwingModel.h"
@@ -38,13 +41,16 @@ void* uOmSwingModel::operator new(size_t sz, u32 align) {
     return uOmSwingModel::getAllocator()->memAlloc(sz, align, uOmSwingModel::DTI.getID());
 }
 
-__attribute__((weak)) void uOmSwingModel::operator delete(void* p_addr) {
+void uOmSwingModel::operator delete(void* p_addr) {
     uOmSwingModel::getAllocator()->memFree(p_addr);
 }
 
 uOmSwingModel::uOmSwingModel() {
-    DDON_STUB("uOmSwingModel::uOmSwingModel")
-    /* stub */
+    mOmID = 0;
+    mpControl = nullptr;
+    mOmComp.mOmType = 2u;
+    mpcPrv = nullptr;
+    mpTree = nullptr;
 }
 
 uOmSwingModel::~uOmSwingModel() {
@@ -55,9 +61,182 @@ uOmSwingModel::~uOmSwingModel() {
     mpcPrv = nullptr;
 }
 
-__attribute__((weak)) void uOmSwingModel::setup() {
-    DDON_STUB("uOmSwingModel::setup")
-    /* stub */
+void uOmSwingModel::setup() {
+    this->cUnit::setup();
+    u32 t0 = getHitLightToModel();
+    mMaxLightNum = t0;
+    mLightGroup = 1;
+    mDrawMode = 813;
+    mOmComp.setup(static_cast<uBaseModel*>(this));
+    if (mpControl == nullptr) {
+        if (mpTree != nullptr) {
+            const cOmParam* t4 = mpTree->mpOmParam;
+            if (t4 != nullptr) {
+                rModel* prm = static_cast<rModel*>(sArchiveManager::getInstance()->createRes(t4->mrModel.getResId(), 1u, false));
+                setModel(prm);
+                if (prm == nullptr) {
+                    cResource* t5 = sArchiveManager::getInstance()->createRes(t4->mrSwingModel.getResId(), 1u, false);
+                    if (t5 != nullptr) {
+                        mSwing.setSwing(static_cast<rSwingModel*>(t5));
+                        t5->release();
+                    }
+                    if (t4->isOmStatus(4u)) {
+                        setDepthBias(0.004f);
+                        cResource* t6 = sArchiveManager::getInstance()->createRes(rTexture::DTI, "system\\texture\\XfPCFNoise", 1u, false);
+                        setDepthBiasTexture(static_cast<rTexture*>(t6));
+                        if (t6 != nullptr) {
+                            t6->release();
+                        }
+                    }
+                } else {
+                    prm->release();
+                    cResource* t5 = sArchiveManager::getInstance()->createRes(t4->mrSwingModel.getResId(), 1u, false);
+                    if (t5 != nullptr) {
+                        mSwing.setSwing(static_cast<rSwingModel*>(t5));
+                        t5->release();
+                    }
+                    if (t4->isOmStatus(4u)) {
+                        setDepthBias(0.004f);
+                        cResource* t6 = sArchiveManager::getInstance()->createRes(rTexture::DTI, "system\\texture\\XfPCFNoise", 1u, false);
+                        setDepthBiasTexture(static_cast<rTexture*>(t6));
+                        if (t6 != nullptr) {
+                            t6->release();
+                        }
+                    }
+                }
+            }
+        }
+    } else {
+        const cOmParam* t1 = mpControl->mpOmParam;
+        if (t1 == nullptr) {
+            if (mpTree != nullptr) {
+                const cOmParam* t4 = mpTree->mpOmParam;
+                if (t4 != nullptr) {
+                    rModel* prm = static_cast<rModel*>(sArchiveManager::getInstance()->createRes(t4->mrModel.getResId(), 1u, false));
+                    setModel(prm);
+                    if (prm == nullptr) {
+                        cResource* t5 = sArchiveManager::getInstance()->createRes(t4->mrSwingModel.getResId(), 1u, false);
+                        if (t5 != nullptr) {
+                            mSwing.setSwing(static_cast<rSwingModel*>(t5));
+                            t5->release();
+                        }
+                        if (t4->isOmStatus(4u)) {
+                            setDepthBias(0.004f);
+                            cResource* t6 = sArchiveManager::getInstance()->createRes(rTexture::DTI, "system\\texture\\XfPCFNoise", 1u, false);
+                            setDepthBiasTexture(static_cast<rTexture*>(t6));
+                            if (t6 != nullptr) {
+                                t6->release();
+                            }
+                        }
+                    } else {
+                        prm->release();
+                        cResource* t5 = sArchiveManager::getInstance()->createRes(t4->mrSwingModel.getResId(), 1u, false);
+                        if (t5 != nullptr) {
+                            mSwing.setSwing(static_cast<rSwingModel*>(t5));
+                            t5->release();
+                        }
+                        if (t4->isOmStatus(4u)) {
+                            setDepthBias(0.004f);
+                            cResource* t6 = sArchiveManager::getInstance()->createRes(rTexture::DTI, "system\\texture\\XfPCFNoise", 1u, false);
+                            setDepthBiasTexture(static_cast<rTexture*>(t6));
+                            if (t6 != nullptr) {
+                                t6->release();
+                            }
+                        }
+                    }
+                }
+            }
+        } else {
+            cResource* t2 = sArchiveManager::getInstance()->createRes(t1->mrSwingModel.getResId(), 1u, false);
+            if (t2 != nullptr) {
+                mSwing.setSwing(static_cast<rSwingModel*>(t2));
+                t2->release();
+            }
+            if (!t1->isOmStatus(4u)) {
+                if (mpTree != nullptr) {
+                    const cOmParam* t4 = mpTree->mpOmParam;
+                    if (t4 != nullptr) {
+                        rModel* prm = static_cast<rModel*>(sArchiveManager::getInstance()->createRes(t4->mrModel.getResId(), 1u, false));
+                        setModel(prm);
+                        if (prm == nullptr) {
+                            cResource* t5 = sArchiveManager::getInstance()->createRes(t4->mrSwingModel.getResId(), 1u, false);
+                            if (t5 != nullptr) {
+                                mSwing.setSwing(static_cast<rSwingModel*>(t5));
+                                t5->release();
+                            }
+                            if (t4->isOmStatus(4u)) {
+                                setDepthBias(0.004f);
+                                cResource* t6 = sArchiveManager::getInstance()->createRes(rTexture::DTI, "system\\texture\\XfPCFNoise", 1u, false);
+                                setDepthBiasTexture(static_cast<rTexture*>(t6));
+                                if (t6 != nullptr) {
+                                    t6->release();
+                                }
+                            }
+                        } else {
+                            prm->release();
+                            cResource* t5 = sArchiveManager::getInstance()->createRes(t4->mrSwingModel.getResId(), 1u, false);
+                            if (t5 != nullptr) {
+                                mSwing.setSwing(static_cast<rSwingModel*>(t5));
+                                t5->release();
+                            }
+                            if (t4->isOmStatus(4u)) {
+                                setDepthBias(0.004f);
+                                cResource* t6 = sArchiveManager::getInstance()->createRes(rTexture::DTI, "system\\texture\\XfPCFNoise", 1u, false);
+                                setDepthBiasTexture(static_cast<rTexture*>(t6));
+                                if (t6 != nullptr) {
+                                    t6->release();
+                                }
+                            }
+                        }
+                    }
+                }
+            } else {
+                setDepthBias(0.004f);
+                cResource* t3 = sArchiveManager::getInstance()->createRes(rTexture::DTI, "system\\texture\\XfPCFNoise", 1u, false);
+                setDepthBiasTexture(static_cast<rTexture*>(t3));
+                if (t3 != nullptr) {
+                    t3->release();
+                }
+                if (mpTree != nullptr) {
+                    const cOmParam* t4 = mpTree->mpOmParam;
+                    if (t4 != nullptr) {
+                        rModel* prm = static_cast<rModel*>(sArchiveManager::getInstance()->createRes(t4->mrModel.getResId(), 1u, false));
+                        setModel(prm);
+                        if (prm == nullptr) {
+                            cResource* t5 = sArchiveManager::getInstance()->createRes(t4->mrSwingModel.getResId(), 1u, false);
+                            if (t5 != nullptr) {
+                                mSwing.setSwing(static_cast<rSwingModel*>(t5));
+                                t5->release();
+                            }
+                            if (t4->isOmStatus(4u)) {
+                                setDepthBias(0.004f);
+                                cResource* t6 = sArchiveManager::getInstance()->createRes(rTexture::DTI, "system\\texture\\XfPCFNoise", 1u, false);
+                                setDepthBiasTexture(static_cast<rTexture*>(t6));
+                                if (t6 != nullptr) {
+                                    t6->release();
+                                }
+                            }
+                        } else {
+                            prm->release();
+                            cResource* t5 = sArchiveManager::getInstance()->createRes(t4->mrSwingModel.getResId(), 1u, false);
+                            if (t5 != nullptr) {
+                                mSwing.setSwing(static_cast<rSwingModel*>(t5));
+                                t5->release();
+                            }
+                            if (t4->isOmStatus(4u)) {
+                                setDepthBias(0.004f);
+                                cResource* t6 = sArchiveManager::getInstance()->createRes(rTexture::DTI, "system\\texture\\XfPCFNoise", 1u, false);
+                                setDepthBiasTexture(static_cast<rTexture*>(t6));
+                                if (t6 != nullptr) {
+                                    t6->release();
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
 void uOmSwingModel::move() {
@@ -67,7 +246,6 @@ void uOmSwingModel::move() {
 }
 
 void uOmSwingModel::kill() {
-    // Approximate from the ELF
     if (mOmComp.mphEfc[1] != nullptr) {
         static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mOmComp.mphEfc[1], 1u);
         mOmComp.mphEfc[1] = nullptr;
@@ -114,8 +292,7 @@ inline uOmSwingModel::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 
 uOmSwingModel::MyDTI uOmSwingModel::DTI("uOmSwingModel", &::uSwingModel::DTI, 4832ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uOmSwingModel::MyDTI::newInstance() const {
-    DDON_STUB("uOmSwingModel::MyDTI::newInstance")
-    return nullptr;
+MtObject* uOmSwingModel::MyDTI::newInstance() const {
+    return new (16u) uOmSwingModel;
 }
 

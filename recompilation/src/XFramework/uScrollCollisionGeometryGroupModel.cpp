@@ -22,15 +22,14 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) void uScrollCollisionGeometryGroupModel::usage() {
+void uScrollCollisionGeometryGroupModel::usage() {
 }
 
 const MtDTI& uScrollCollisionGeometryGroupModel::getDTI() const {
     return uScrollCollisionGeometryGroupModel::DTI;
 }
 
-__attribute__((noinline)) uScrollCollisionGeometryGroupModel::~uScrollCollisionGeometryGroupModel() {
-    // Approximate from the ELF
+uScrollCollisionGeometryGroupModel::~uScrollCollisionGeometryGroupModel() {
     if (mpRGeometryGroup != nullptr) {
         mpRGeometryGroup->release();
         mpRGeometryGroup = nullptr;
@@ -85,19 +84,76 @@ void uScrollCollisionGeometryGroupModel::setup() {
     this->cUnit::setup();
 }
 
-__attribute__((weak)) void uScrollCollisionGeometryGroupModel::move() {
-    DDON_STUB("uScrollCollisionGeometryGroupModel::move")
-    /* stub */
+void uScrollCollisionGeometryGroupModel::move() {
+    if (mpOwnerModel != nullptr) {
+        if ((mpOwnerModel->mBeFlag - 3u) <= 1u) {
+            kill();
+            return;
+        } else {
+            if (mpGeometryGroupUnit_Inside != nullptr) {
+                if (mpGeometryGroupUnit_Inside->getGeometryGroupNum() != 0) {
+                    mpGeometryGroupUnit_Inside->move();
+                    u32 v0_10 = mGeometryUnitArray.mLength;
+                    if (v0_10 != 0) {
+                        for (u32 i = 0;;) {
+                            uScrollCollisionGeometryModel* pNowScrGeometry = static_cast<uScrollCollisionGeometryModel*>(mGeometryUnitArray.mpArray[i]);
+                            pNowScrGeometry->move();
+                            if (v0_10 != (i + 1u)) {
+                                i = i + 1u;
+                            } else {
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    } else {
+        if (mFlgOwnerRegist) {
+            kill();
+            return;
+        }
+    }
 }
 
-__attribute__((weak)) void uScrollCollisionGeometryGroupModel::sync() {
-    DDON_STUB("uScrollCollisionGeometryGroupModel::sync")
-    /* stub */
+void uScrollCollisionGeometryGroupModel::sync() {
+    if (mpGeometryGroupUnit_Inside != nullptr) {
+        if (mpGeometryGroupUnit_Inside->getGeometryGroupNum() != 0) {
+            mpGeometryGroupUnit_Inside->sync();
+            u32 v0_10 = mGeometryUnitArray.mLength;
+            if (v0_10 != 0) {
+                for (u32 i = 0;;) {
+                    uScrollCollisionGeometryModel* pNowScrGeometry = static_cast<uScrollCollisionGeometryModel*>(mGeometryUnitArray.mpArray[i]);
+                    pNowScrGeometry->sync();
+                    if (v0_10 != (i + 1u)) {
+                        i = i + 1u;
+                    } else {
+                        break;
+                    }
+                }
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void uScrollCollisionGeometryGroupModel::moveAfter() {
-    DDON_STUB("uScrollCollisionGeometryGroupModel::moveAfter")
-    /* stub */
+void uScrollCollisionGeometryGroupModel::moveAfter() {
+    if (mpGeometryGroupUnit_Inside != nullptr) {
+        if (mpGeometryGroupUnit_Inside->getGeometryGroupNum() != 0) {
+            mpGeometryGroupUnit_Inside->moveAfter();
+            u32 v0_10 = mGeometryUnitArray.mLength;
+            if (v0_10 != 0) {
+                for (u32 i = 0;;) {
+                    uScrollCollisionGeometryModel* pNowScrGeometry = static_cast<uScrollCollisionGeometryModel*>(mGeometryUnitArray.mpArray[i]);
+                    pNowScrGeometry->moveAfter();
+                    if (v0_10 != (i + 1u)) {
+                        i = i + 1u;
+                    } else {
+                        break;
+                    }
+                }
+            }
+        }
+    }
 }
 
 bool uScrollCollisionGeometryGroupModel::registResource(rGeometry2Group* pRGeometry2) {
@@ -118,13 +174,12 @@ rGeometry2Group* uScrollCollisionGeometryGroupModel::getRegistResource() {
 }
 
 void uScrollCollisionGeometryGroupModel::registOwner(uModel* pOwner) {
-    // Approximate from the ELF
     if (pOwner == nullptr) {
         return;
     }
-    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pOwner) + 16);
-    u32 t1 = (sUnit::mpInstance)->getMoveLineOrder(mMoveLine);
-    if ((sUnit::mpInstance)->getMoveLineOrder(pOwner->mMoveLine) < t1) {
+    const s32 NewOwnerMoveLine = pOwner->getMoveLine();
+    const s32 MyMoveLine = getMoveLine();
+    if (sUnit::getInstance()->getMoveLineOrder(MyMoveLine) > sUnit::getInstance()->getMoveLineOrder(NewOwnerMoveLine)) {
         mFlgOwnerRegist = true;
         mpOwnerModel = pOwner;
         registMemberToUnit();
@@ -135,7 +190,7 @@ uModel* uScrollCollisionGeometryGroupModel::getOwner() {
     return mpOwnerModel;
 }
 
-__attribute__((weak)) void uScrollCollisionGeometryGroupModel::registMemberToUnit() {
+void uScrollCollisionGeometryGroupModel::registMemberToUnit() {
     // Approximate from the ELF
     u32 i;
     u32 t1;
@@ -222,8 +277,22 @@ inline uScrollCollisionGeometryGroupModel::MyDTI::MyDTI(MT_CTSTR class_name, MtD
 
 uScrollCollisionGeometryGroupModel::MyDTI uScrollCollisionGeometryGroupModel::DTI("uScrollCollisionGeometryGroupModel", &::uScrollCollision::DTI, 160ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uScrollCollisionGeometryGroupModel::MyDTI::newInstance() const {
-    DDON_STUB("uScrollCollisionGeometryGroupModel::MyDTI::newInstance")
-    return nullptr;
+MtObject* uScrollCollisionGeometryGroupModel::MyDTI::newInstance() const {
+    return new (16u) uScrollCollisionGeometryGroupModel;
+}
+
+inline void* uScrollCollisionGeometryGroupModel::operator new(size_t sz, u32 align) {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(DTI)->memAlloc(sz, align, DTI.getID());
+}
+
+inline uScrollCollisionGeometryGroupModel::uScrollCollisionGeometryGroupModel() {
+    this->::cUnit::mDrawMode = 1;
+    mpGeometryGroupUnit_Inside = nullptr;
+    mpRGeometryGroup = nullptr;
+    mGeometryUnitArray.setAutoCreate(&uScrollCollisionGeometryModel::DTI, true);
+    mGeometryUnitArray.setAutoDelete(true);
+    mFlgOwnerRegist = false;
+    mpOwnerModel = nullptr;
 }
 

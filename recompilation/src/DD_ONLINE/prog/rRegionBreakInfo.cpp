@@ -57,13 +57,11 @@ template cRegionBreakInfo* rTbl2<cRegionBreakInfo>::getData(unsigned int);
 
 template bool rTbl2<cRegionBreakInfo>::load(MtStream&);
 
-// Approximate from the ELF
 template bool rTbl2<cRegionBreakInfo>::loadCore(MtDataReader&);
 
 template const cRegionBreakInfo* rTbl2<cRegionBreakInfo>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cRegionBreakInfo>::getDataNum() const;
 
-// Approximate from the ELF
 template rTbl2<cRegionBreakInfo>::~rTbl2();
 

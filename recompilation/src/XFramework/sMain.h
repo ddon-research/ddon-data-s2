@@ -22,29 +22,59 @@ class MtSemaphore;
 class MtStream;
 class MtUI;
 struct _SceKernelEventFlag;
+class aStage;
+class aTitle;
 class cAISvDynamicPathFinding;
 class cAITask;
+class cCycleQuestManagerBase;
 class cDDMaterialCtrl;
+class cEmActCatchLoop;
+class cEmActCatchWait;
+class cEmActCatchWaitStretch;
+class cFSMEvent;
+class cFSMUnit;
+class cGroupParam;
+class cHumanPickUp;
 class cNetGameServer;
+class cQuestSvRequestManager;
 class cQuestTask;
+class cSTFInfLEnemyActionSpritDragon;
+class cSTFSpotLEnemyActionSpritDragon;
 class cSeedServerConnection;
 class cSplitLot;
+class cStaminaCtrl;
+class cStateMachineBase;
 class cStateTransitionFromGameInfo;
+class cTalkStateOrbPlPowerUp;
+class cTalkStateOrbPlPowerUp2;
+class cTentacleInfo;
+class cWSCSoundRnd;
 class cpCatchCtrl;
 class cpChantCommand;
 class cpEmDmgTimer;
+class cpHpDamageCtrl;
 class cpJob01;
 class cpJob06;
+class cpJob07;
+class cpJob10;
 class cpOmBaseEx;
+class cpOmMelgoda;
+class cpPartnerPawn;
 class cpReturnTerritory;
 class cpSlave;
+class cpTalk;
 class cpWorkRate;
+namespace nCaplink { class Object; }
 namespace nFsm { class cCameraCtrl; }
+namespace nNetwork { class Transport; }
 namespace nPhysics { class System; }
+namespace nSessionManager { class cNetSessionManager; }
 struct pthread;
 class sAI;
+class sAIPawnSys;
 class sApp;
 class sBenchmark;
+class sCapture;
 class sChat;
 class sCollision;
 class sContextManager;
@@ -52,6 +82,7 @@ class sCraftManager;
 class sDDOMain;
 class sEffect;
 class sEffectExt;
+class sEventManager;
 class sGUIExt;
 class sItemManager;
 class sMenu;
@@ -59,28 +90,42 @@ class sNetwork;
 class sNetworkExt;
 class sObjCollision;
 class sOmManager;
+class sPad;
 class sPadExt;
 class sPrimitive;
+class sQuestManagerExt;
+class sSoundExt;
+class sTalkManager;
 class sUnit;
 class sVibration;
+class sWeatherManager;
 class uAnimal;
 class uCameraBase;
 class uCharacterSelect;
 class uControl;
 class uEffect2DExt;
 class uEffectExt;
+class uEm011400;
+class uEm015720;
 class uGUI;
 class uGUIChat;
+class uGUIPawnExpeditionResult;
+class uGUIPopBuffBonus;
 class uGUIQueueAnnounceCaution;
 class uGUIQueueAnnounceLvUp;
 class uGUIQueueAnnouncePawn;
 class uGUIQueueAnnounceQuest;
 class uGUIQueueAnnounceQuestAllClear;
+class uGUISystemMsg;
 class uGUITelop;
+class uGraphPatch;
 class uGrassEffect;
 class uGrassWindDirection;
+class uGrassWindLine;
 class uGrassWindPoint;
 class uHuman;
+class uStageRevivalPawn;
+class uWind;
 
 // Declarations
 class sMain;
@@ -116,29 +161,59 @@ namespace nFsm { f32 getDeltaSec(); }
 
 class sMain : public cSystem
 {
+    friend class aStage;
+    friend class aTitle;
     friend class cAISvDynamicPathFinding;
     friend class cAITask;
+    friend class cCycleQuestManagerBase;
     friend class cDDMaterialCtrl;
+    friend class cEmActCatchLoop;
+    friend class cEmActCatchWait;
+    friend class cEmActCatchWaitStretch;
+    friend class cFSMEvent;
+    friend class cFSMUnit;
+    friend class cGroupParam;
+    friend class cHumanPickUp;
     friend class cNetGameServer;
+    friend class cQuestSvRequestManager;
     friend class cQuestTask;
+    friend class cSTFInfLEnemyActionSpritDragon;
+    friend class cSTFSpotLEnemyActionSpritDragon;
     friend class cSeedServerConnection;
     friend class cSplitLot;
+    friend class cStaminaCtrl;
+    friend class cStateMachineBase;
     friend class cStateTransitionFromGameInfo;
+    friend class cTalkStateOrbPlPowerUp;
+    friend class cTalkStateOrbPlPowerUp2;
+    friend class cTentacleInfo;
+    friend class cWSCSoundRnd;
     friend class cpCatchCtrl;
     friend class cpChantCommand;
     friend class cpEmDmgTimer;
+    friend class cpHpDamageCtrl;
     friend class cpJob01;
     friend class cpJob06;
+    friend class cpJob07;
+    friend class cpJob10;
     friend class cpOmBaseEx;
+    friend class cpOmMelgoda;
+    friend class cpPartnerPawn;
     friend class cpReturnTerritory;
     friend class cpSlave;
+    friend class cpTalk;
     friend class cpWorkRate;
+    friend class nCaplink::Object;
     friend class nFsm::cCameraCtrl;
     friend f32 nFsm::getDeltaSec();
+    friend class nNetwork::Transport;
     friend class nPhysics::System;
+    friend class nSessionManager::cNetSessionManager;
     friend class sAI;
+    friend class sAIPawnSys;
     friend class sApp;
     friend class sBenchmark;
+    friend class sCapture;
     friend class sChat;
     friend class sCollision;
     friend class sContextManager;
@@ -146,6 +221,7 @@ class sMain : public cSystem
     friend class sDDOMain;
     friend class sEffect;
     friend class sEffectExt;
+    friend class sEventManager;
     friend class sGUIExt;
     friend class sItemManager;
     friend class sMenu;
@@ -153,28 +229,42 @@ class sMain : public cSystem
     friend class sNetworkExt;
     friend class sObjCollision;
     friend class sOmManager;
+    friend class sPad;
     friend class sPadExt;
     friend class sPrimitive;
+    friend class sQuestManagerExt;
+    friend class sSoundExt;
+    friend class sTalkManager;
     friend class sUnit;
     friend class sVibration;
+    friend class sWeatherManager;
     friend class uAnimal;
     friend class uCameraBase;
     friend class uCharacterSelect;
     friend class uControl;
     friend class uEffect2DExt;
     friend class uEffectExt;
+    friend class uEm011400;
+    friend class uEm015720;
     friend class uGUI;
     friend class uGUIChat;
+    friend class uGUIPawnExpeditionResult;
+    friend class uGUIPopBuffBonus;
     friend class uGUIQueueAnnounceCaution;
     friend class uGUIQueueAnnounceLvUp;
     friend class uGUIQueueAnnouncePawn;
     friend class uGUIQueueAnnounceQuest;
     friend class uGUIQueueAnnounceQuestAllClear;
+    friend class uGUISystemMsg;
     friend class uGUITelop;
+    friend class uGraphPatch;
     friend class uGrassEffect;
     friend class uGrassWindDirection;
+    friend class uGrassWindLine;
     friend class uGrassWindPoint;
     friend class uHuman;
+    friend class uStageRevivalPawn;
+    friend class uWind;
 public:
     enum JOB_MODE
     {
@@ -469,6 +559,75 @@ inline void sMain::setDeltaTime(f32 NewValue) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+#include <kernel.h>
+inline void sMain::addJob(MtObject* pthis, MT_MFUNC pfunc) {
+    // unproven
+    JOB_WORK& t0 = mJob[mJobNum++];
+    t0.pobject = pthis;
+    t0.pfunc = pfunc;
+}
+
+inline void sMain::addJob(MtObject* pthis, MT_MFUNC64 pfunc, u64 param) {
+    // unproven
+    JOB_WORK_PARAM* pjob = &reinterpret_cast<JOB_WORK_PARAM*>(mJob)[mJobNum++];
+    pjob->pobject = pthis;
+    pjob->pfunc64 = pfunc;
+    pjob->param64 = param;
+    pjob->functype = 2;
+}
+
+inline void sMain::blockJob(JOBHANDLE jobhandle) {
+    if (mDelayJobWritePt - jobhandle > 0xfff) {
+        return;
+    }
+    const JOB_WORK_PARAM* t0 = &mDelayJob[jobhandle & 0xfff];
+    while (t0->pobject != nullptr) {
+        sceKernelUsleep(1000);
+    }
+}
+
+inline void sMain::breakJob(JOBHANDLE jobhandle) {
+    if (mDelayJobWritePt - jobhandle >= MAX_DELAY_JOB) {
+        return;
+    }
+    JOB_WORK_PARAM* pjob = &mDelayJob[jobhandle % MAX_DELAY_JOB];
+    if (pjob->pfunc32 == nullptr) {
+        while (pjob->pobject != nullptr) {
+            sceKernelUsleep(1000);
+        }
+    } else {
+        pjob->pfunc32 = nullptr;
+        pjob->pobject = nullptr;
+    }
+}
+
+inline bool sMain::checkJob(JOBHANDLE jobhandle) {
+    if (mDelayJobWritePt - jobhandle >= 4096) {
+        return false;
+    }
+    return mDelayJob[jobhandle % 4096].pobject != nullptr;
+}
+
+inline f32 sMain::getActualFps() const {
+    return mActualFps;
+}
+
+inline u64 sMain::getTimer() const {
+    return this->mTimer;
+}
+
+inline bool sMain::isPause() const {
+    return mSkip == 0 && mPause;
+}
+
+inline void sMain::setPause(bool pause) {
+    mPause = pause;
+}
+
+inline sMain::JOB_THREAD::JOB_THREAD() : thread_id(nullptr), job_wait(0), active(false), exit(false), job_index(0), job_id(0) {
+    // unproven
+}
 
 inline void* sMain::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::sMain::DTI)->memAlloc(sz, align, ::sMain::DTI.::MtDTI::mID);

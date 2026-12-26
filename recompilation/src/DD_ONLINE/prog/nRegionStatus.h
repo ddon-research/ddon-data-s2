@@ -197,3 +197,13 @@ namespace nRegionStatus {
     bool isCorePointErosionTentacle(CORE_POINT_TYPE type);
 
 }  // namespace nRegionStatus
+
+inline void nRegionStatus::stCorePointSlaveMsg::clear() {
+    mRegionCorePointID = CORE_POINT_NONE;
+    mActiveTimer = 0u;
+    mIsStandby = false;
+}
+
+inline nRegionStatus::stCorePointSlaveMsg::stCorePointSlaveMsg() {
+    clear();
+}

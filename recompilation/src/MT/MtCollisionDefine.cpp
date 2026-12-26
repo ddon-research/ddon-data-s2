@@ -89,16 +89,14 @@ const MtDTI& MtCollisionUtil::MtFunc::getDTI() const {
 }
 
 MtCollisionUtil::MtFunc::~MtFunc() {
-    // Approximate from the ELF
 }
 
 inline MtCollisionUtil::MtFunc::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 MtCollisionUtil::MtFunc::MyDTI MtCollisionUtil::MtFunc::DTI("MtCollisionUtil::MtFunc", &::MtObject::DTI, 40ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* MtCollisionUtil::MtFunc::MyDTI::newInstance() const {
-    DDON_STUB("MtCollisionUtil::MtFunc::MyDTI::newInstance")
-    return nullptr;
+MtObject* MtCollisionUtil::MtFunc::MyDTI::newInstance() const {
+    return new (16) MtCollisionUtil::MtFunc;
 }
 
 const MtDTI& MtCollisionUtil::MtFunc32::getDTI() const {
@@ -106,16 +104,14 @@ const MtDTI& MtCollisionUtil::MtFunc32::getDTI() const {
 }
 
 MtCollisionUtil::MtFunc32::~MtFunc32() {
-    // Approximate from the ELF
 }
 
 inline MtCollisionUtil::MtFunc32::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 MtCollisionUtil::MtFunc32::MyDTI MtCollisionUtil::MtFunc32::DTI("MtCollisionUtil::MtFunc32", &::MtObject::DTI, 48ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* MtCollisionUtil::MtFunc32::MyDTI::newInstance() const {
-    DDON_STUB("MtCollisionUtil::MtFunc32::MyDTI::newInstance")
-    return nullptr;
+MtObject* MtCollisionUtil::MtFunc32::MyDTI::newInstance() const {
+    return new (16) MtCollisionUtil::MtFunc32;
 }
 
 const MtDTI& MtCollisionUtil::MtFunc32X2::getDTI() const {
@@ -123,16 +119,14 @@ const MtDTI& MtCollisionUtil::MtFunc32X2::getDTI() const {
 }
 
 MtCollisionUtil::MtFunc32X2::~MtFunc32X2() {
-    // Approximate from the ELF
 }
 
 inline MtCollisionUtil::MtFunc32X2::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 MtCollisionUtil::MtFunc32X2::MyDTI MtCollisionUtil::MtFunc32X2::DTI("MtCollisionUtil::MtFunc32X2", &::MtObject::DTI, 48ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* MtCollisionUtil::MtFunc32X2::MyDTI::newInstance() const {
-    DDON_STUB("MtCollisionUtil::MtFunc32X2::MyDTI::newInstance")
-    return nullptr;
+MtObject* MtCollisionUtil::MtFunc32X2::MyDTI::newInstance() const {
+    return new (16) MtCollisionUtil::MtFunc32X2;
 }
 
 const MtDTI& MtCollisionUtil::MtFuncPtr::getDTI() const {
@@ -140,16 +134,14 @@ const MtDTI& MtCollisionUtil::MtFuncPtr::getDTI() const {
 }
 
 MtCollisionUtil::MtFuncPtr::~MtFuncPtr() {
-    // Approximate from the ELF
 }
 
 inline MtCollisionUtil::MtFuncPtr::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 MtCollisionUtil::MtFuncPtr::MyDTI MtCollisionUtil::MtFuncPtr::DTI("MtCollisionUtil::MtFuncPtr", &::MtObject::DTI, 40ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* MtCollisionUtil::MtFuncPtr::MyDTI::newInstance() const {
-    DDON_STUB("MtCollisionUtil::MtFuncPtr::MyDTI::newInstance")
-    return nullptr;
+MtObject* MtCollisionUtil::MtFuncPtr::MyDTI::newInstance() const {
+    return new (16) MtCollisionUtil::MtFuncPtr;
 }
 
 const MtDTI& MtCollisionUtil::MtFuncPtr32::getDTI() const {
@@ -157,16 +149,14 @@ const MtDTI& MtCollisionUtil::MtFuncPtr32::getDTI() const {
 }
 
 MtCollisionUtil::MtFuncPtr32::~MtFuncPtr32() {
-    // Approximate from the ELF
 }
 
 inline MtCollisionUtil::MtFuncPtr32::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 MtCollisionUtil::MtFuncPtr32::MyDTI MtCollisionUtil::MtFuncPtr32::DTI("MtCollisionUtil::MtFuncPtr32", &::MtObject::DTI, 40ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* MtCollisionUtil::MtFuncPtr32::MyDTI::newInstance() const {
-    DDON_STUB("MtCollisionUtil::MtFuncPtr32::MyDTI::newInstance")
-    return nullptr;
+MtObject* MtCollisionUtil::MtFuncPtr32::MyDTI::newInstance() const {
+    return new (16) MtCollisionUtil::MtFuncPtr32;
 }
 
 const MtDTI& MtCollisionUtil::MtListElement::getDTI() const {
@@ -174,8 +164,18 @@ const MtDTI& MtCollisionUtil::MtListElement::getDTI() const {
 }
 
 MtCollisionUtil::MtListElement::~MtListElement() {
-    DDON_STUB("MtCollisionUtil::MtListElement::~MtListElement")
-    /* stub */
+    if (!mFlgAutoDelete) {
+        return;
+    }
+    if (mpObject != nullptr) {
+        delete mpObject;
+        mpObject = nullptr;
+    }
+    if (mpNext == nullptr) {
+        return;
+    }
+    delete mpNext;
+    mpNext = nullptr;
 }
 
 MtUI* MtCollisionUtil::MtListElement::createUI(MtProperty& prop) {
@@ -194,7 +194,6 @@ inline MtCollisionUtil::MtListElement::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* 
 MtCollisionUtil::MtListElement::MyDTI MtCollisionUtil::MtListElement::DTI("MtCollisionUtil::MtListElement", &::MtObject::DTI, 48ul, 0u, 0u);
 
 MtObject* MtCollisionUtil::MtListElement::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::MtCollisionUtil::MtListElement;
 }
 
@@ -244,5 +243,73 @@ MtCollisionUtil::MtTreeDTI::MyDTI MtCollisionUtil::MtTreeDTI::DTI("MtCollisionUt
 
 MtObject* MtCollisionUtil::MtTreeDTI::MyDTI::newInstance() const {
     return new (16u) ::MtCollisionUtil::MtTreeDTI;
+}
+
+inline MtCollisionUtil::MtFunc::MtFunc() {
+    mRegistParam = nullptr;
+}
+
+inline void MtCollisionUtil::MtFunc::operator delete(void* p_addr) {
+    // unproven
+    ::MtMemoryAllocator::getAllocator(::MtCollisionUtil::MtFunc::DTI)->memFree(p_addr);
+}
+
+inline void* MtCollisionUtil::MtFunc::operator new(size_t sz, u32 align) {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::MtCollisionUtil::MtFunc::DTI)->memAlloc(sz, align, ::MtCollisionUtil::MtFunc::DTI.::MtDTI::getID());
+}
+
+inline MtCollisionUtil::MtFunc32::MtFunc32() {
+    mRegistParam = nullptr;
+    mSendParamDefault = 0;
+}
+
+inline void MtCollisionUtil::MtFunc32::operator delete(void* p_addr) {
+    // unproven
+    ::MtMemoryAllocator::getAllocator(::MtCollisionUtil::MtFunc32::DTI)->memFree(p_addr);
+}
+
+inline void* MtCollisionUtil::MtFunc32::operator new(size_t sz, u32 align) {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::MtCollisionUtil::MtFunc32::DTI)->memAlloc(sz, align, ::MtCollisionUtil::MtFunc32::DTI.::MtDTI::getID());
+}
+
+inline MtCollisionUtil::MtFunc32X2::MtFunc32X2() {
+    mRegistParam = nullptr;
+    mSendParamDefault0 = 0;
+    mSendParamDefault1 = 0;
+}
+
+inline void* MtCollisionUtil::MtFunc32X2::operator new(size_t sz, u32 align) {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::MtCollisionUtil::MtFunc32X2::DTI)->memAlloc(sz, align, ::MtCollisionUtil::MtFunc32X2::DTI.::MtDTI::getID());
+}
+
+inline MtCollisionUtil::MtFuncPtr::MtFuncPtr() {
+    mRegistParam = nullptr;
+}
+
+inline void MtCollisionUtil::MtFuncPtr::operator delete(void* p_addr) {
+    // unproven
+    ::MtMemoryAllocator::getAllocator(::MtCollisionUtil::MtFuncPtr::DTI)->memFree(p_addr);
+}
+
+inline void* MtCollisionUtil::MtFuncPtr::operator new(size_t sz, u32 align) {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::MtCollisionUtil::MtFuncPtr::DTI)->memAlloc(sz, align, ::MtCollisionUtil::MtFuncPtr::DTI.::MtDTI::getID());
+}
+
+inline MtCollisionUtil::MtFuncPtr32::MtFuncPtr32() {
+    // unproven
+}
+
+inline void MtCollisionUtil::MtFuncPtr32::operator delete(void* p_addr) {
+    // unproven
+    ::MtMemoryAllocator::getAllocator(::MtCollisionUtil::MtFuncPtr32::DTI)->memFree(p_addr);
+}
+
+inline void* MtCollisionUtil::MtFuncPtr32::operator new(size_t sz, u32 align) {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::MtCollisionUtil::MtFuncPtr32::DTI)->memAlloc(sz, align, ::MtCollisionUtil::MtFuncPtr32::DTI.::MtDTI::getID());
 }
 

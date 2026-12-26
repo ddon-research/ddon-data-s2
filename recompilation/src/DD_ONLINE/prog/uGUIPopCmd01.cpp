@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIPopCmd01.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -17,6 +18,9 @@
 #include "cMenuBase.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -82,7 +86,6 @@ void uGUIPopCmd01::move() {
 }
 
 void uGUIPopCmd01::deleteDuplicateAll() {
-    // Approximate from the ELF
     this->uGUIBase::deleteDuplicateInstanceAll();
     if (mItems.mLength != 0) {
         u32 v0_0 = mItems.mLength;
@@ -111,9 +114,27 @@ void uGUIPopCmd01::deleteDuplicateAll() {
     mItems.mLength = 0;
 }
 
-__attribute__((weak)) void uGUIPopCmd01::moveInput() {
-    DDON_STUB("uGUIPopCmd01::moveInput")
-    /* stub */
+void uGUIPopCmd01::moveInput() {
+    if (((mBeFlag & 7u) == 2) && ((mUnitAttr & 18u) == 18)) {
+        if (mpCurrentFunc == static_cast<void(uGUIBase::*)()>(&::uGUIPopCmd01::updateWait)) {
+            if (mExecMode == EXEC_MODE_SYSTEM_MENU) {
+                cMenuBase* pMenu = static_cast<cMenuBase*>(mpSMenuObj);
+                if (pMenu != nullptr) {
+                    if (pMenu->isKindOf(cMenuBase::DTI)) {
+                        if (pMenu->isUpdateCursor()) {
+                            if (mpCtrl != nullptr) {
+                                mpCtrl->execute();
+                            }
+                        }
+                    }
+                }
+            } else {
+                if (mpCtrl != nullptr) {
+                    mpCtrl->execute();
+                }
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void uGUIPopCmd01::moveEvent() {
@@ -138,40 +159,17 @@ s32 uGUIPopCmd01::getSMenuCursorY() {
 }
 
 void uGUIPopCmd01::updateInit() {
-    // Approximate from the ELF
     executeWindow(false);
-    if (mPosInit) {
-        if (mPosReserve.x == MtVector3::Zero.x) {
-            if (mPosReserve.y == MtVector3::Zero.y) {
-                if (mPosReserve.z == MtVector3::Zero.z) {
-                    if (!static_cast<sGUIExt*>(sGUI::getInstance())->isEnablePosPopCmd()) {
-                        if (mPosSetWaitTimer > 0) {
-                            mPosSetWaitTimer = mPosSetWaitTimer - 1;
-                        } else {
-                            MtVector3 frame56(static_cast<sGUIExt*>(sGUI::getInstance())->getPointerPosPopCmd());
-                            mPosPointer.x = frame56.x;
-                            mPosPointer.y = frame56.y;
-                            mPosPointer.z = frame56.z;
-                            mPosPointer.pad_ = 0.0f;
-                            mPosInit = false;
-                            mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIPopCmd01::updateWait);
-                        }
-                    } else {
-                        MtVector3 frame56(static_cast<sGUIExt*>(sGUI::getInstance())->getPointerPosPopCmd());
-                        mPosPointer.x = frame56.x;
-                        mPosPointer.y = frame56.y;
-                        mPosPointer.z = frame56.z;
-                        mPosPointer.pad_ = 0.0f;
-                        mPosInit = false;
-                        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIPopCmd01::updateWait);
-                    }
-                } else {
-                    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIPopCmd01::updateWait);
-                }
-            } else {
-                mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIPopCmd01::updateWait);
-            }
+    if (mPosInit && ((mPosReserve.x == MtVector3::Zero.x) && ((mPosReserve.y == MtVector3::Zero.y) && (mPosReserve.z == MtVector3::Zero.z)))) {
+        if (!static_cast<sGUIExt*>(sGUI::getInstance())->isEnablePosPopCmd() && (mPosSetWaitTimer > 0)) {
+            mPosSetWaitTimer = mPosSetWaitTimer - 1;
         } else {
+            MtVector3 frame56(static_cast<sGUIExt*>(sGUI::getInstance())->getPointerPosPopCmd());
+            mPosPointer.x = frame56.x;
+            mPosPointer.y = frame56.y;
+            mPosPointer.z = frame56.z;
+            mPosPointer.pad_ = 0.0f;
+            mPosInit = false;
             mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIPopCmd01::updateWait);
         }
     } else {
@@ -180,7 +178,6 @@ void uGUIPopCmd01::updateInit() {
 }
 
 void uGUIPopCmd01::updateWait() {
-    // Approximate from the ELF
     executeWindow(true);
     u32 i = 0;
     if (mItems.mLength != 0) {
@@ -220,7 +217,6 @@ __attribute__((weak)) void uGUIPopCmd01::_addItem2(MT_CTSTR title, uGUIPopBase::
 }
 
 u32 uGUIPopCmd01::evCtrlDecide(cControl::Message* msg) {
-    // Approximate from the ELF
     if (mExecMode == EXEC_MODE_SYSTEM_MENU) {
         setInputEvent(4u);
     } else {
@@ -256,7 +252,6 @@ u32 uGUIPopCmd01::evCtrlMove(cControl::Message* msg) {
 }
 
 u32 uGUIPopCmd01::evCtrlClick(cControl::Message* msg) {
-    // Approximate from the ELF
     if (mExecMode == EXEC_MODE_SYSTEM_MENU) {
         setInputEvent(4u);
     } else {
@@ -298,9 +293,8 @@ inline uGUIPopCmd01::cItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 
 uGUIPopCmd01::cItem::MyDTI uGUIPopCmd01::cItem::DTI("uGUIPopCmd01::cItem", &::uGUIBase::cSupportBase::DTI, 144ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIPopCmd01::cItem::MyDTI::newInstance() const {
-    DDON_STUB("uGUIPopCmd01::cItem::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIPopCmd01::cItem::MyDTI::newInstance() const {
+    return new (16u) cItem;
 }
 
 template MtTypedArray<uGUIPopCmd01::cItem>::~MtTypedArray();

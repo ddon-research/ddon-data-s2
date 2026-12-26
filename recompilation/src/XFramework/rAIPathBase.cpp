@@ -14,11 +14,17 @@
 #include "../MT/MtObject.h"
 #include "../MT/MtProperty.h"
 #include "../MT/MtPropertyList.h"
+#include "../MT/MtSerializer.h"
 #include "../MT/MtString.h"
 #include "cResource.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
+
+rAIPathBaseXml::~rAIPathBaseXml() {
+    DDON_STUB("rAIPathBaseXml::~rAIPathBaseXml")
+    /* stub */
+}
 
 const MtDTI& rAIPathBase::getDTI() const {
     return rAIPathBase::DTI;
@@ -32,13 +38,13 @@ rAIPathBase::rAIPathBase() {
     mpHierarchyArea = nullptr;
 }
 
-__attribute__((noinline)) rAIPathBase::~rAIPathBase() {
-        if (mpHierarchyArea != nullptr) {
-            for (u32 i = 0; i < mNumberOfArea; i++) {
-                delete mpHierarchyArea[i];
-            }
-            MtMemoryAllocator::getAllocator(rAIPathBase::DTI)->memFree(mpHierarchyArea);
+rAIPathBase::~rAIPathBase() {
+    if (mpHierarchyArea != nullptr) {
+        for (u32 i = 0; i < mNumberOfArea; i++) {
+            delete mpHierarchyArea[i];
         }
+        MtMemoryAllocator::getAllocator(rAIPathBase::DTI)->memFree(mpHierarchyArea);
+    }
 }
 
 MT_CTSTR rAIPathBase::getExt() const {
@@ -63,7 +69,7 @@ MtUI* rAIPathBase::createUI(MtProperty& prop) {
     return this->cResource::createUI(prop);
 }
 
-__attribute__((weak)) void rAIPathBase::save(MtDataWriter* w) {
+void rAIPathBase::save(MtDataWriter* w) {
     u16 TotalLink;
     u16 TotalChild;
     TotalLink = 0;
@@ -112,7 +118,7 @@ __attribute__((weak)) void rAIPathBase::save(MtDataWriter* w) {
     w->writeU16(TotalLink);
 }
 
-__attribute__((weak)) void rAIPathBase::load(MtDataReader* r) {
+void rAIPathBase::load(MtDataReader* r) {
     setNumberOfArea(r->readU16());
     for (u32 i = 0; i < mNumberOfArea; ++i) {
         HierarchyArea* pArea = new (16) HierarchyArea();
@@ -162,18 +168,18 @@ __attribute__((weak)) void rAIPathBase::load(MtDataReader* r) {
     mNumberOfTotalAreaLink = r->readU16();
 }
 
-__attribute__((weak)) void rAIPathBase::setNumberOfArea(u32 size) {
-        if (mpHierarchyArea) {
-            for (u32 i = 0; i < mNumberOfArea; ++i) {
-                delete mpHierarchyArea[i];
-            }
-            MtMemoryAllocator::getAllocator(DTI)->memFree(mpHierarchyArea);
+void rAIPathBase::setNumberOfArea(u32 size) {
+    if (mpHierarchyArea) {
+        for (u32 i = 0; i < mNumberOfArea; ++i) {
+            delete mpHierarchyArea[i];
         }
-        if (size) {
-            mpHierarchyArea = static_cast<HierarchyArea**>(MtMemoryAllocator::getAllocator(DTI)->memAlloc(sizeof(HierarchyArea*) * size, 16));
-            for (u32 i = 0; i < size; ++i) mpHierarchyArea[i] = nullptr;
-            mNumberOfArea = static_cast<u16>(size);
-        }
+        MtMemoryAllocator::getAllocator(DTI)->memFree(mpHierarchyArea);
+    }
+    if (size) {
+        mpHierarchyArea = static_cast<HierarchyArea**>(MtMemoryAllocator::getAllocator(DTI)->memAlloc(sizeof(HierarchyArea*) * size, 16));
+        for (u32 i = 0; i < size; ++i) mpHierarchyArea[i] = nullptr;
+        mNumberOfArea = static_cast<u16>(size);
+    }
 }
 
 static auto ddon_emit_0x01b94260 __attribute__((used)) = &rAIPathBase::getNumberOfArea;
@@ -195,10 +201,6 @@ rAIPathBase::HierarchyArea* rAIPathBase::getArea(u32 index) {
     }
 }
 
-inline rAIPathBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rAIPathBase::MyDTI rAIPathBase::DTI("rAIPathBase", &::cResource::DTI, 128ul, 0u, 0u);
-
 MtObject* rAIPathBase::MyDTI::newInstance() const {
     return new (16u) rAIPathBase;
 }
@@ -207,13 +209,13 @@ const MtDTI& rAIPathBase::HierarchyArea::getDTI() const {
     return rAIPathBase::HierarchyArea::DTI;
 }
 
-__attribute__((noinline)) rAIPathBase::HierarchyArea::~HierarchyArea() {
-        if (mpChild) MtMemoryAllocator::getAllocator(DTI)->memFree(mpChild);
-        if (mpLink) MtMemoryAllocator::getAllocator(DTI)->memFree(mpLink);
-        if (mpGeometryList) {
-            for (u32 i = 0; i < mNumberOfGeometry; ++i) delete mpGeometryList[i];
-            MtMemoryAllocator::getAllocator(DTI)->memFree(mpGeometryList);
-        }
+rAIPathBase::HierarchyArea::~HierarchyArea() {
+    if (mpChild) MtMemoryAllocator::getAllocator(DTI)->memFree(mpChild);
+    if (mpLink) MtMemoryAllocator::getAllocator(DTI)->memFree(mpLink);
+    if (mpGeometryList) {
+        for (u32 i = 0; i < mNumberOfGeometry; ++i) delete mpGeometryList[i];
+        MtMemoryAllocator::getAllocator(DTI)->memFree(mpGeometryList);
+    }
 }
 
 void rAIPathBase::HierarchyArea::createProperty(MtPropertyList& s) {
@@ -235,15 +237,15 @@ MtUI* rAIPathBase::HierarchyArea::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-__attribute__((weak)) void rAIPathBase::HierarchyArea::setNumberOfGeometry(u32 n) {
-        if (mpGeometryList) {
-            for (u32 i = 0; i < mNumberOfGeometry; ++i) delete mpGeometryList[i];
-            MtMemoryAllocator::getAllocator(DTI)->memFree(mpGeometryList);
-            mpGeometryList = nullptr;
-        }
-        mpGeometryList = static_cast<MtGeometry**>(MtMemoryAllocator::getAllocator(DTI)->memAlloc(sizeof(MtGeometry*) * n, 16));
-        for (u32 i = 0; i < n; ++i) mpGeometryList[i] = nullptr;
-        mNumberOfGeometry = static_cast<u8>(n);
+void rAIPathBase::HierarchyArea::setNumberOfGeometry(u32 n) {
+    if (mpGeometryList) {
+        for (u32 i = 0; i < mNumberOfGeometry; ++i) delete mpGeometryList[i];
+        MtMemoryAllocator::getAllocator(DTI)->memFree(mpGeometryList);
+        mpGeometryList = nullptr;
+    }
+    mpGeometryList = static_cast<MtGeometry**>(MtMemoryAllocator::getAllocator(DTI)->memAlloc(sizeof(MtGeometry*) * n, 16));
+    for (u32 i = 0; i < n; ++i) mpGeometryList[i] = nullptr;
+    mNumberOfGeometry = static_cast<u8>(n);
 }
 
 static auto ddon_emit_0x01b94140 __attribute__((used)) = &rAIPathBase::HierarchyArea::getNumberOfGeometry;
@@ -310,12 +312,63 @@ void rAIPathBase::HierarchyArea::setNumberOfLink(u32 size) {
 
 static auto ddon_emit_0x01b94240 __attribute__((used)) = &rAIPathBase::HierarchyArea::getNumberOfLink;
 
+MtObject* rAIPathBase::HierarchyArea::MyDTI::newInstance() const {
+    return new (16u) HierarchyArea;
+}
+
+const MtDTI& rAIPathBaseXml::getDTI() const {
+    return rAIPathBaseXml::DTI;
+}
+
+MT_CTSTR rAIPathBaseXml::getExt() const {
+    return "are.xml";
+}
+
+bool rAIPathBaseXml::save(MtStream& out) {
+    MtSerializer sz(65536);
+    sz.serializeXML(out, getDTI().mName, static_cast<MtObject*>(this), MtSerializer::MODE_STATE, MtSerializer::ENCODING_AUTO);
+    return true;
+}
+
+bool rAIPathBaseXml::load(MtStream& in) {
+    MtSerializer sz(65536);
+    sz.deserializeXML(in, getDTI().mName, static_cast<MtObject*>(this), MtSerializer::MODE_STATE, MtSerializer::ENCODING_AUTO);
+    return true;
+}
+
+__attribute__((weak)) MtObject* rAIPathBaseXml::MyDTI::newInstance() const {
+    DDON_STUB("rAIPathBaseXml::MyDTI::newInstance")
+    return nullptr;
+}
+
 inline rAIPathBase::HierarchyArea::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 rAIPathBase::HierarchyArea::MyDTI rAIPathBase::HierarchyArea::DTI("rAIPathBase::HierarchyArea", &::MtObject::DTI, 80ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* rAIPathBase::HierarchyArea::MyDTI::newInstance() const {
-    DDON_STUB("rAIPathBase::HierarchyArea::MyDTI::newInstance")
-    return nullptr;
+inline rAIPathBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rAIPathBase::MyDTI rAIPathBase::DTI("rAIPathBase", &::cResource::DTI, 128ul, 0u, 0u);
+
+inline rAIPathBaseXml::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rAIPathBaseXml::MyDTI rAIPathBaseXml::DTI("rAIPathBaseXml", &::rAIPathBase::DTI, 128ul, 0u, 0u);
+
+inline rAIPathBase::HierarchyArea::HierarchyArea() {
+    mpGeometryList = nullptr;
+    mID = 0;
+    mFirstIndex = 0;
+    mLastIndex = 0;
+    mAttribute = 0;
+    mParentID = -1;
+    mpChild = nullptr;
+    mpLink = nullptr;
+    mNumberOfChild = 0;
+    mNumberOfLink = 0;
+    mNumberOfGeometry = 0;
+}
+
+inline void* rAIPathBase::HierarchyArea::operator new(size_t sz, u32 align) {
+    // unproven
+    return ::rAIPathBase::HierarchyArea::getAllocator()->memAlloc(sz, align, ::rAIPathBase::HierarchyArea::DTI.getID());
 }
 

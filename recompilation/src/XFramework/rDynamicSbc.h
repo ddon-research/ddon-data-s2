@@ -16,6 +16,7 @@ class MtObject;
 class MtStream;
 class MtVector4;
 namespace nCollision { struct ScrMaterialInfo; }
+class uDynamicSbc;
 
 // Declarations
 class rDynamicSbc;
@@ -32,6 +33,7 @@ using u8 = unsigned char;
 
 class rDynamicSbc : public cResource
 {
+    friend class uDynamicSbc;
 public:
     class MyDTI;
     struct Triangle;
@@ -192,7 +194,67 @@ inline void* rDynamicSbc::operator new(size_t sz, void* p_addr) {
 
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
+#include "../MT/MtMemory.h"
 #include "../MT/MtMemoryAllocator.h"
+#include "nCollision.h"
+
+inline MtAllocator* rDynamicSbc::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(rDynamicSbc::DTI);
+}
+
+inline nCollision::ScrMaterialInfo& rDynamicSbc::getMaterialInfo(u32 triNo) {
+    return mpMaterialInfo[getTriangle(triNo).MaterialIndex];
+}
+
+inline rDynamicSbc::Triangle& rDynamicSbc::getTriangle(u32 triNo) {
+    // unproven
+    return mpTriList[triNo];
+}
+
+inline rDynamicSbc::Triangle& rDynamicSbc::getTriangle(u32 PartsNo, u32 triNo) {
+    return mpTriList[mpPartsList[PartsNo].pTriangleIndex[triNo]];
+}
+
+inline MtAllocator* rDynamicSbc::JointInfo::getAllocator() {
+    // unproven
+    return MtMemory::mpAllocatorType[12];
+}
+
+inline void* rDynamicSbc::JointInfo::operator new[](size_t sz) {
+    // unproven
+    return getAllocator()->memAlloc(sz, 16u);
+}
+
+inline MtAllocator* rDynamicSbc::PartsInfo::getAllocator() {
+    // unproven
+    return MtMemory::mpAllocatorType[12];
+}
+
+inline void* rDynamicSbc::PartsInfo::operator new[](size_t sz) {
+    // unproven
+    return getAllocator()->memAlloc(sz, 16u);
+}
+
+inline MtAllocator* rDynamicSbc::Triangle::getAllocator() {
+    // unproven
+    return MtMemory::mpAllocatorType[12];
+}
+
+inline void* rDynamicSbc::Triangle::operator new[](size_t sz) {
+    // unproven
+    return getAllocator()->memAlloc(sz, 16u);
+}
+
+inline MtAllocator* rDynamicSbc::VertexJointInfo::getAllocator() {
+    // unproven
+    return MtMemory::mpAllocatorType[12];
+}
+
+inline void* rDynamicSbc::VertexJointInfo::operator new[](size_t sz) {
+    // unproven
+    return getAllocator()->memAlloc(sz, 16u);
+}
 
 inline void* rDynamicSbc::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rDynamicSbc::DTI)->memAlloc(sz, align, ::rDynamicSbc::DTI.::MtDTI::mID);

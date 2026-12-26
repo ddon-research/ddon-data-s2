@@ -13,6 +13,7 @@ class MtStream;
 // Declarations
 namespace nNetwork { class PacketBase; }
 namespace nNetwork { class PacketReader; }
+namespace nNetwork { class PacketWriter; }
 
 // Type aliases from DWARF
 using s32 = int;
@@ -67,3 +68,38 @@ namespace nNetwork {
         MtMemoryStream mVoiceStream;  // offset: 0x58
     };
 }  // namespace nNetwork
+
+namespace nNetwork {
+    class PacketWriter : public nNetwork::PacketBase
+    {
+    public:
+        PacketWriter(u32 length);
+        virtual ~PacketWriter();
+        const u8* getBuffer();
+        MtMemoryStream& getGameStream();
+        MtMemoryStream& getVoiceStream();
+        void updatePosition();
+        u32 getGameDiff();
+        u32 getVoiceDiff();
+        u32 usage();
+        s32 space();
+        void finalize(const u8* pass);
+        void setNonce(u32 nonce);
+        u32 getNonce() const;
+    private:
+        u32 mLength;  // offset: 0x28
+        u32 mNonce;  // offset: 0x2c
+        u32 mGamePosition;  // offset: 0x30
+        u32 mVoicePosition;  // offset: 0x34
+        MtMemoryStream mGameStream;  // offset: 0x38
+        MtMemoryStream mVoiceStream;  // offset: 0x60
+        u8 mGameBuffer[768];  // offset: 0x88
+        u8 mVoiceBuffer[768];  // offset: 0x388
+    public:
+        static const u32 MAX_BUFFER_SIZE = 768;
+    };
+}  // namespace nNetwork
+
+inline void nNetwork::PacketWriter::setNonce(u32 nonce) {
+    mNonce = nonce;
+}

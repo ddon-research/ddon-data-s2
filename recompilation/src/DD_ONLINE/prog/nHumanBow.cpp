@@ -14,10 +14,6 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& nHumanBow::cShootCtrlParam::getDTI() const {
-    return nHumanBow::cShootCtrlParam::DTI;
-}
-
 inline void* nHumanBow::cShootCtrlParam::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nHumanBow::cShootCtrlParam::DTI)->memAlloc(sz, align, ::nHumanBow::cShootCtrlParam::DTI.getID());
 }
@@ -26,40 +22,11 @@ inline void nHumanBow::cShootCtrlParam::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nHumanBow::cShootCtrlParam::DTI)->memFree(p_addr);
 }
 
-void nHumanBow::cShootCtrlParam::createProperty(MtPropertyList& s) {
-    s << ::MtProperty(static_cast<MtObject*>(this), "waitFrame", &waitFrame, 0u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "chargeLv", &chargeLv, 0u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "shlGroup", &shlGroup, 0u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "shlNo", &shlNo, 0u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "just", &just, 0u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "isFinish", &isFinish, 0u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "degX", &degX, 0u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "degY", &degY, 0u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "degRndX", &degRndX, 0u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "degRndY", &degRndY, 0u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "shlWait", &shlWait, 0u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "recoilPowX", &recoilPowX, 0u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "recoilPowY", &recoilPowY, 0u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "recoilPowRndX", &recoilPowRndX, 0u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "recoilPowRndY", &recoilPowRndY, 0u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "recoilFrameX", &recoilFrameX, 0u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "recoilFrameY", &recoilFrameY, 0u, 0u);
-}
-
-inline nHumanBow::cShootCtrlParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nHumanBow::cShootCtrlParam::MyDTI nHumanBow::cShootCtrlParam::DTI("cShootCtrlParam", &::MtObject::DTI, 72ul, 0u, 0u);
-
-MtObject* nHumanBow::cShootCtrlParam::MyDTI::newInstance() const {
-    return new (16u) ::nHumanBow::cShootCtrlParam;
-}
-
 const MtDTI& nHumanBow::cBowActParam::getDTI() const {
     return nHumanBow::cBowActParam::DTI;
 }
 
 nHumanBow::cBowActParam::cBowActParam() {
-    // Approximate from the ELF
     cameraNoCharge = -1;
     cameraShotA = -1;
     cameraShotB = -1;
@@ -242,7 +209,6 @@ nHumanBow::cBowActParam::cBowActParam() {
 }
 
 nHumanBow::cBowActParam::~cBowActParam() {
-    // Approximate from the ELF
     if (shootCtrlList.mLength != 0) {
         u32 v0_0 = shootCtrlList.mLength;
         unsigned int i0_3 = 0;
@@ -419,11 +385,43 @@ void nHumanBow::cBowActParam::createPropertyEffect(MtPropertyList& s) {
     s << ::MtProperty(static_cast<MtObject*>(this), "seOption", &seOption, 0u, 0u);
 }
 
-inline nHumanBow::cBowActParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nHumanBow::cBowActParam::MyDTI nHumanBow::cBowActParam::DTI("cBowActParam", &::MtObject::DTI, 424ul, 0u, 0u);
-
 MtObject* nHumanBow::cBowActParam::MyDTI::newInstance() const {
     return new (16u) ::nHumanBow::cBowActParam;
 }
+
+const MtDTI& nHumanBow::cShootCtrlParam::getDTI() const {
+    return nHumanBow::cShootCtrlParam::DTI;
+}
+
+void nHumanBow::cShootCtrlParam::createProperty(MtPropertyList& s) {
+    s << ::MtProperty(static_cast<MtObject*>(this), "waitFrame", &waitFrame, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "chargeLv", &chargeLv, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "shlGroup", &shlGroup, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "shlNo", &shlNo, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "just", &just, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "isFinish", &isFinish, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "degX", &degX, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "degY", &degY, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "degRndX", &degRndX, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "degRndY", &degRndY, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "shlWait", &shlWait, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "recoilPowX", &recoilPowX, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "recoilPowY", &recoilPowY, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "recoilPowRndX", &recoilPowRndX, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "recoilPowRndY", &recoilPowRndY, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "recoilFrameX", &recoilFrameX, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "recoilFrameY", &recoilFrameY, 0u, 0u);
+}
+
+MtObject* nHumanBow::cShootCtrlParam::MyDTI::newInstance() const {
+    return new (16u) ::nHumanBow::cShootCtrlParam;
+}
+
+inline nHumanBow::cShootCtrlParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nHumanBow::cShootCtrlParam::MyDTI nHumanBow::cShootCtrlParam::DTI("cShootCtrlParam", &::MtObject::DTI, 72ul, 0u, 0u);
+
+inline nHumanBow::cBowActParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nHumanBow::cBowActParam::MyDTI nHumanBow::cBowActParam::DTI("cBowActParam", &::MtObject::DTI, 424ul, 0u, 0u);
 

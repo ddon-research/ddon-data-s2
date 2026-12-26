@@ -5,6 +5,13 @@
 
 // Forward declarations
 class cGeneralPoint;
+class cHumanCustomDodgeBeforeBase;
+class cJob06ProminentSphereControlSphere;
+class cJob06ProminentSpherePreShot;
+class cJob06ProminentSphereShot;
+class cJob07Custom07DivineCounter01;
+class cJob07Custom12CaelumMitte;
+class cPlActWpnMagicBow;
 class cStateActDodgeAction;
 class cpJob06;
 class cpKeyCommand;
@@ -12,6 +19,7 @@ class cpLockOnTargetManager;
 class cpOmBath;
 class cpOmElfSW;
 class cpOmHeal;
+class cpPawnThink;
 class sGeneralPoint;
 
 // Declarations
@@ -25,6 +33,13 @@ using size_t = _Sizet;
 
 class cGeneralPointPtr
 {
+    friend class cHumanCustomDodgeBeforeBase;
+    friend class cJob06ProminentSphereControlSphere;
+    friend class cJob06ProminentSpherePreShot;
+    friend class cJob06ProminentSphereShot;
+    friend class cJob07Custom07DivineCounter01;
+    friend class cJob07Custom12CaelumMitte;
+    friend class cPlActWpnMagicBow;
     friend class cStateActDodgeAction;
     friend class cpJob06;
     friend class cpKeyCommand;
@@ -32,6 +47,7 @@ class cGeneralPointPtr
     friend class cpOmBath;
     friend class cpOmElfSW;
     friend class cpOmHeal;
+    friend class cpPawnThink;
     friend class sGeneralPoint;
 public:
     cGeneralPointPtr();
@@ -60,6 +76,7 @@ protected:
 template <typename T>
 class cGpPtr : protected cGeneralPointPtr
 {
+    friend class cPlActWpnMagicBow;
     friend class cpLockOnTargetManager;
 public:
     T* operator=(T* p);
@@ -71,10 +88,48 @@ private:
     void setPtr(T* ptr);
 };
 
+inline cGeneralPointPtr::operator cGeneralPoint *() {
+    return this->mpPtr;
+}
+
 inline cGeneralPointPtr::operator const cGeneralPoint *() const {
     return this->mpPtr;
 }
 
 inline cGeneralPoint* cGeneralPointPtr::get() {
     return this->mpPtr;
+}
+
+template <typename T>
+inline T* cGpPtr<T>::get() const {
+    return getPtr();
+}
+
+template <typename T>
+inline T* cGpPtr<T>::getPtr() const {
+    return static_cast<T*>(mpPtr);
+}
+
+inline const cGeneralPoint* cGeneralPointPtr::get() const {
+    return mpPtr;
+}
+
+inline bool cGeneralPointPtr::operator!=(const cGeneralPoint* p) const {
+    // unproven
+    return mpPtr != p;
+}
+
+inline cGeneralPoint* cGeneralPointPtr::operator=(cGeneralPoint* p) {
+    if (this->mRefIdx >= 0) {
+        this->mpPtr = p;
+    }
+    return p;
+}
+
+inline cGeneralPoint* cGeneralPointPtr::operator=(const cGeneralPointPtr& ptr) {
+    // unproven
+    if (mRefIdx >= 0) {
+        mpPtr = ptr.mpPtr;
+    }
+    return mpPtr;
 }

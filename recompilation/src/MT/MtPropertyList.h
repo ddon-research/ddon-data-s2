@@ -17,6 +17,7 @@ class MtAllocator;
 class MtCriticalSection;
 class MtDTI;
 class MtProperty;
+namespace nPrim { class PrimVertex; }
 
 // Declarations
 class MtPropertyList;
@@ -32,6 +33,7 @@ using u32 = unsigned int;
 
 class MtPropertyList : public MtObject
 {
+    friend class nPrim::PrimVertex;
 public:
     class MyDTI;
     struct poolChain;
@@ -153,6 +155,34 @@ inline void MtPropertyList::operator<<(const MtProperty& prop) {
 #include "MtAllocator.h"
 #include "MtMemoryAllocator.h"
 
+inline MtAllocator* MtPropertyList::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::MtPropertyList::DTI);
+}
+
+inline MtPropertyList::Iterator::Iterator(MtProperty* pe) : mpElement(pe) {
+}
+
+inline MtPropertyList::Iterator::operator MtProperty *() {
+    // unproven
+    return mpElement;
+}
+
+inline MtProperty* MtPropertyList::Iterator::operator++(int) {
+    // unproven
+    MtProperty* t1 = mpElement;
+    mpElement = mpElement->getNext();
+    return t1;
+}
+
+inline MtProperty* MtPropertyList::Iterator::operator++() {
+    // unproven
+    return mpElement = mpElement->getNext();
+}
+
 inline void* MtPropertyList::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::MtPropertyList::DTI)->memAlloc(sz, align, ::MtPropertyList::DTI.::MtDTI::mID);
+}
+
+inline void MtPropertyList::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::MtPropertyList::DTI)->memFree(p_addr);
 }

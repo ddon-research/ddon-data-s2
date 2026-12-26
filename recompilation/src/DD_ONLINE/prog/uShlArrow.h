@@ -235,11 +235,17 @@ inline cShlParamArrow::cShlParamArrow() {
     this->useModel = true;
 }
 
+inline cShlParamArrow::~cShlParamArrow() {
+}
+
 inline void* cShlParamArrowInc::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
 inline cShlParamArrowInc::cShlParamArrowInc() {
+}
+
+inline cShlParamArrowInc::~cShlParamArrowInc() {
 }
 
 inline void* uShlArrow::operator new(size_t sz, void* p_addr) {
@@ -278,6 +284,10 @@ inline void* cShlParamArrow::operator new(size_t sz, u32 align) {
 
 inline void* cShlParamArrowInc::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cShlParamArrowInc::DTI)->memAlloc(sz, align, ::cShlParamArrowInc::DTI.::MtDTI::getID());
+}
+
+inline void cShlParamArrowInc::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cShlParamArrowInc::DTI)->memFree(p_addr);
 }
 
 inline void* uShlArrow::operator new(size_t sz, u32 align) {

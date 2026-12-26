@@ -21,7 +21,7 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) void uGeometry2::usage() {
+void uGeometry2::usage() {
 }
 
 const MtDTI& uGeometry2::getDTI() const {
@@ -30,6 +30,11 @@ const MtDTI& uGeometry2::getDTI() const {
 
 void* uGeometry2::operator new(size_t sz, u32 align) {
     return MtMemoryAllocator::getAllocator(uGeometry2::DTI)->memAlloc(sz, align, uGeometry2::DTI.mID);
+}
+
+uGeometry2::uGeometry2() : mGeometryArray(&rGeometry2::cGeometry::DTI) {
+    mpRGeometry2 = nullptr;
+    mpGeometryGroupUnit = nullptr;
 }
 
 uGeometry2::~uGeometry2() {
@@ -61,9 +66,45 @@ void uGeometry2::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "Num", reinterpret_cast<MT_MFUNC>(&::uGeometry2::getGeometryNum), reinterpret_cast<MT_MFUNC>(&::uGeometry2::setDummyU32), 130u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
 }
 
-__attribute__((weak)) void uGeometry2::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    DDON_STUB("uGeometry2::applyWorldOffset")
-    /* stub */
+void uGeometry2::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    if (mOwnerSystem.getRegistOwner() != nullptr) {
+        return;
+    }
+    rGeometry2* pResourceGeometry = mpRGeometry2;
+    if (pResourceGeometry != nullptr && absolute_offset.x == MtVector3::Zero.x && absolute_offset.y == MtVector3::Zero.y &&
+        absolute_offset.z == MtVector3::Zero.z && absolute_offset.pad_ == MtVector3::Zero.pad_) {
+        const u32 MyGeometryNum = getGeometryNum();
+        const u32 SrcGeometryNum = pResourceGeometry->getGeometryNum();
+        const u32 LoopNum = (SrcGeometryNum < MyGeometryNum) ? SrcGeometryNum : MyGeometryNum;
+        const rGeometry2::cGeometryArray* pRGeometryArray = pResourceGeometry->getGeometryArray();
+        if (pRGeometryArray == nullptr) {
+            return;
+        }
+        for (u32 i = 0; i < LoopNum; i++) {
+            MtGeomConvex* pMyConvex = mGeometryArray.getGeometry(i);
+            if (pMyConvex == nullptr) {
+                continue;
+            }
+            const MtGeomConvex* pSrcConvex = pRGeometryArray->getGeometryConst(i);
+            if (pSrcConvex == nullptr) {
+                continue;
+            }
+            if (pMyConvex->getType() != pSrcConvex->getType()) {
+                continue;
+            }
+            pMyConvex->copy(*pSrcConvex);
+            pMyConvex->addPos(absolute_offset);
+        }
+    } else {
+        const u32 GeometryInfoNum = getGeometryNum();
+        for (u32 i = 0; i < GeometryInfoNum; i++) {
+            MtGeomConvex* pNowConvex = mGeometryArray.getLocalGeometry(i);
+            if (pNowConvex == nullptr) {
+                continue;
+            }
+            pNowConvex->addPos(offset);
+        }
+    }
 }
 
 MT_CTSTR uGeometry2::getName() {
@@ -82,13 +123,13 @@ void uGeometry2::move() {
     }
 }
 
-__attribute__((weak)) void uGeometry2::sync() {
+void uGeometry2::sync() {
 }
 
-__attribute__((weak)) void uGeometry2::moveAfter() {
+void uGeometry2::moveAfter() {
 }
 
-__attribute__((weak)) void uGeometry2::draw(cDraw* pdraw) {
+void uGeometry2::draw(cDraw* pdraw) {
 }
 
 bool uGeometry2::isGeometryDraw() const {
@@ -139,7 +180,7 @@ bool uGeometry2::loadResource(rGeometry2* pRGeometry2) {
     return true;
 }
 
-__attribute__((weak)) void uGeometry2::restoreGeometryFromResource() {
+void uGeometry2::restoreGeometryFromResource() {
     if (mpRGeometry2 == nullptr) {
         return;
     }
@@ -203,15 +244,14 @@ cResource* uGeometry2::getResourceForUI() {
     return mpRGeometry2;
 }
 
-__attribute__((weak)) void uGeometry2::setDummyU32(u32) {
+void uGeometry2::setDummyU32(u32) {
 }
 
 inline uGeometry2::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uGeometry2::MyDTI uGeometry2::DTI("uGeometry2", &::uGeometry2Base::DTI, 272ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGeometry2::MyDTI::newInstance() const {
-    DDON_STUB("uGeometry2::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGeometry2::MyDTI::newInstance() const {
+    return new (16u) uGeometry2;
 }
 

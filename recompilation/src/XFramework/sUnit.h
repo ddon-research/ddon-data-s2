@@ -20,23 +20,52 @@ class MtPropertyList;
 class MtSphere;
 class MtUI;
 class MtVector3;
+class aTitle;
 class cDraw;
+class cFSMTaskCtrl;
+class cFSMUnit;
 class cGUIClanExecutor;
 class cGUIContentsExecutor;
+class cMenuGetCharacterName;
+class cOpeningMovie;
 class cParticleGenerator;
 class cParticleGeneratorFilter;
+class cServerUIClientControl;
+class cSynchronization;
 class cUnit;
 class cpWorkRate;
+class rMetaSetXml;
+class sControlManager;
 class sEffectExt;
+class sGUIExt;
+class sGame;
+class sGrass;
+class sOmManager;
 class sRender;
 class sScene;
+class sShadow;
 class sUnitExt;
+class uCameraGame;
 class uCharacterEdit;
 class uCharacterEditBase;
-class uEffectEmitter;
+class uFade;
 class uFullbodyIKHuman2;
+class uGUIAreaMaster;
+class uGUIBazaar;
+class uGUIBoxGachaInfo;
+class uGUICharacterSelect;
+class uGUIJobOrbTree;
+class uGUIMenuAreaInfo;
+class uGUIPSStore;
+class uGUIPawnExpedition;
+class uMovieExt;
+class uScreenSpace;
 class uScrollCollisionGeometryGroupModel;
 class uScrollCollisionGeometryModel;
+class uShadow;
+class uStageJointCtrl;
+class uStagePartsCtrl;
+class uWeather;
 
 enum MOVE_LINE
 {
@@ -126,21 +155,50 @@ using u64 = __uint64_t;
 
 class sUnit : public cSystem
 {
+    friend class aTitle;
+    friend class cFSMTaskCtrl;
+    friend class cFSMUnit;
     friend class cGUIClanExecutor;
     friend class cGUIContentsExecutor;
+    friend class cMenuGetCharacterName;
+    friend class cOpeningMovie;
     friend class cParticleGenerator;
     friend class cParticleGeneratorFilter;
+    friend class cServerUIClientControl;
+    friend class cSynchronization;
     friend class cpWorkRate;
+    friend class rMetaSetXml;
+    friend class sControlManager;
     friend class sEffectExt;
+    friend class sGUIExt;
+    friend class sGame;
+    friend class sGrass;
+    friend class sOmManager;
     friend class sRender;
     friend class sScene;
+    friend class sShadow;
     friend class sUnitExt;
+    friend class uCameraGame;
     friend class uCharacterEdit;
     friend class uCharacterEditBase;
-    friend class uEffectEmitter;
+    friend class uFade;
     friend class uFullbodyIKHuman2;
+    friend class uGUIAreaMaster;
+    friend class uGUIBazaar;
+    friend class uGUIBoxGachaInfo;
+    friend class uGUICharacterSelect;
+    friend class uGUIJobOrbTree;
+    friend class uGUIMenuAreaInfo;
+    friend class uGUIPSStore;
+    friend class uGUIPawnExpedition;
+    friend class uMovieExt;
+    friend class uScreenSpace;
     friend class uScrollCollisionGeometryGroupModel;
     friend class uScrollCollisionGeometryModel;
+    friend class uShadow;
+    friend class uStageJointCtrl;
+    friend class uStagePartsCtrl;
+    friend class uWeather;
 public:
     class MyDTI;
     class MoveLine;
@@ -405,18 +463,6 @@ inline void* sUnit::MoveLine::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline sUnit::MoveLine::MoveLine() {
-    this->mpBottom = nullptr;
-    this->mpTop = nullptr;
-    this->mDeltaTime = 1.0f;
-    this->mParallel = 1;
-    this->mPause = 0;
-    this->mDraw = 1;
-    this->mLineType = 127;
-    this->mPhase = 0;
-    this->mIsInParallel = 0;
-}
-
 inline bool sUnit::MoveLine::isParallel() {
     return this->mParallel;
 }
@@ -475,6 +521,24 @@ inline sUnit::UnitGroup::UnitGroup() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline u32 sUnit::getLineNum() {
+    // unproven
+    return mLineNum;
+}
+
+inline sUnit::MoveLine* sUnit::getMoveLine(MOVE_LINE n) {
+    return &mMoveLine[n];
+}
+
+inline cUnit* sUnit::getTopUnit(MOVE_LINE n) {
+    // unproven
+    return mMoveLine[n].mpTop;
+}
+
+inline void* sUnit::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::sUnit::DTI)->memAlloc(sz, align, ::sUnit::DTI.::MtDTI::mID);
+}
 
 inline void sUnit::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sUnit::DTI)->memFree(p_addr);

@@ -30,10 +30,10 @@ rEmoteGroup::~rEmoteGroup() {
     mArrayNum = 0;
 }
 
-__attribute__((weak)) void rEmoteGroup::clear() {
+void rEmoteGroup::clear() {
 }
 
-__attribute__((weak)) bool rEmoteGroup::load(MtStream& in) {
+bool rEmoteGroup::load(MtStream& in) {
     MtDataReader r(in, 4096);
     if (r.readU32() != 0x676570) {
         return false;
@@ -64,7 +64,7 @@ __attribute__((weak)) bool rEmoteGroup::load(MtStream& in) {
     return true;
 }
 
-__attribute__((weak)) bool rEmoteGroup::save(MtStream& out) {
+bool rEmoteGroup::save(MtStream& out) {
     MtDataWriter w(out, 4096, 4096);
     w.writeU32(0x676570);
     w.writeU32(DATA_VERSION);
@@ -106,10 +106,6 @@ rEmoteGroup::InfoBinary* rEmoteGroup::getInfo(u32 index) const {
     }
 }
 
-inline rEmoteGroup::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rEmoteGroup::MyDTI rEmoteGroup::DTI("rEmoteGroup", &::cResource::DTI, 128ul, 0u, 0u);
-
 MtObject* rEmoteGroup::MyDTI::newInstance() const {
     return new (16u) rEmoteGroup;
 }
@@ -147,10 +143,6 @@ u32 rEmoteGroup::InfoBinary::getMotListNum() {
     return mMotListNum;
 }
 
-inline rEmoteGroup::InfoBinary::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rEmoteGroup::InfoBinary::MyDTI rEmoteGroup::InfoBinary::DTI("rEmoteGroup::InfoBinary", &::MtObject::DTI, 24ul, 0u, 0u);
-
 MtObject* rEmoteGroup::InfoBinary::MyDTI::newInstance() const {
     return new (16u) rEmoteGroup::InfoBinary;
 }
@@ -159,11 +151,19 @@ const MtDTI& rEmoteGroup::InfoBinary::MotDataBinary::getDTI() const {
     return rEmoteGroup::InfoBinary::MotDataBinary::DTI;
 }
 
+MtObject* rEmoteGroup::InfoBinary::MotDataBinary::MyDTI::newInstance() const {
+    return new (16u) rEmoteGroup::InfoBinary::MotDataBinary;
+}
+
 inline rEmoteGroup::InfoBinary::MotDataBinary::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 rEmoteGroup::InfoBinary::MotDataBinary::MyDTI rEmoteGroup::InfoBinary::MotDataBinary::DTI("rEmoteGroup::InfoBinary::MotDataBinary", &::MtObject::DTI, 16ul, 0u, 0u);
 
-MtObject* rEmoteGroup::InfoBinary::MotDataBinary::MyDTI::newInstance() const {
-    return new (16u) rEmoteGroup::InfoBinary::MotDataBinary;
-}
+inline rEmoteGroup::InfoBinary::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rEmoteGroup::InfoBinary::MyDTI rEmoteGroup::InfoBinary::DTI("rEmoteGroup::InfoBinary", &::MtObject::DTI, 24ul, 0u, 0u);
+
+inline rEmoteGroup::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rEmoteGroup::MyDTI rEmoteGroup::DTI("rEmoteGroup", &::cResource::DTI, 128ul, 0u, 0u);
 

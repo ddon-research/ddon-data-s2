@@ -14,7 +14,7 @@ const MtDTI& cBitTable::getDTI() const {
     return cBitTable::DTI;
 }
 
-__attribute__((weak)) void cBitTable::createProperty(MtPropertyList& s) {
+void cBitTable::createProperty(MtPropertyList& s) {
 }
 
 inline cBitTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -55,13 +55,11 @@ template cBitTable* rTbl2<cBitTable>::getData(unsigned int);
 
 template bool rTbl2<cBitTable>::load(MtStream&);
 
-// Approximate from the ELF
 template bool rTbl2<cBitTable>::loadCore(MtDataReader&);
 
 template const cBitTable* rTbl2<cBitTable>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cBitTable>::getDataNum() const;
 
-// Approximate from the ELF
 template rTbl2<cBitTable>::~rTbl2();
 

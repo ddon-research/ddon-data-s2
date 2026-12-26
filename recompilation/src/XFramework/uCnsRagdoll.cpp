@@ -22,8 +22,12 @@ const MtDTI& uCnsRagdoll::getDTI() const {
 }
 
 uCnsRagdoll::uCnsRagdoll() {
-    DDON_STUB("uCnsRagdoll::uCnsRagdoll")
-    /* stub */
+    mpCnsRagdollRes = nullptr;
+    mMat = MtMatrix::Identity;
+    mJoint = 0;
+    mReset = false;
+    mpRagdoll = nullptr;
+    mRigidBodyNo = 0;
 }
 
 uCnsRagdoll::~uCnsRagdoll() {
@@ -34,10 +38,10 @@ uCnsRagdoll::~uCnsRagdoll() {
     mpCnsRagdollRes = nullptr;
 }
 
-__attribute__((weak)) void uCnsRagdoll::draw(cDraw* pDraw) {
+void uCnsRagdoll::draw(cDraw* pDraw) {
 }
 
-__attribute__((weak)) void uCnsRagdoll::setResource(cResource* pRes) {
+void uCnsRagdoll::setResource(cResource* pRes) {
 }
 
 cResource* uCnsRagdoll::getResource() {
@@ -72,9 +76,47 @@ void uCnsRagdoll::move() {
     this->uConstraint::move();
 }
 
-__attribute__((weak)) void uCnsRagdoll::adjust(uModel::Joint* joint, uModel* model) {
-    DDON_STUB("uCnsRagdoll::adjust")
-    /* stub */
+void uCnsRagdoll::adjust(uModel::Joint* joint, uModel* model) {
+    if (!mEnable) {
+        return;
+    }
+    MtMatrix LMatC, LMatJ, LMat;
+    if (mpRagdoll == nullptr) {
+        return;
+    }
+    if (!(mpRagdoll->mStatus & 0xa0)) {
+        return;
+    }
+    mMat = mpRagdoll->getJointMatrix(mRigidBodyNo);
+    MtMatrix parent_matrix;
+    MtMatrix inverse_parent_matrix;
+    MtMatrix Mat;
+    MtVector3 Scale;
+    const u32 parent_index = joint->getParentIndex();
+    if (parent_index != 0xff) {
+        const uModel::Joint* parent_joint = &model->mJoint[parent_index];
+        parent_matrix = parent_joint->mWmat;
+    } else {
+        parent_matrix = model->getWorldMatrix(-1);
+    }
+    parent_matrix.m[0] = parent_matrix.m[0].normalizeFast();
+    parent_matrix.m[1] = parent_matrix.m[1].normalizeFast();
+    parent_matrix.m[2] = parent_matrix.m[2].normalizeFast();
+    Scale.x = joint->mWmat.m[0].length();
+    Scale.y = joint->mWmat.m[1].length();
+    Scale.z = joint->mWmat.m[2].length();
+    Mat.m[0] = joint->mWmat.m[0] * (1.0f / Scale.x);
+    Mat.m[1] = joint->mWmat.m[1] * (1.0f / Scale.y);
+    Mat.m[2] = joint->mWmat.m[2] * (1.0f / Scale.z);
+    Mat.m[3] = joint->mWmat.m[3];
+    inverse_parent_matrix = parent_matrix.inverseFast();
+    LMatC = mMat * inverse_parent_matrix;
+    LMatJ = Mat * inverse_parent_matrix;
+    LMat.setInterpolationXY(LMatC, LMatJ, mBlendWeight);
+    joint->mWmat = LMat * parent_matrix;
+    joint->mWmat.m[0] *= Scale.x;
+    joint->mWmat.m[1] *= Scale.y;
+    joint->mWmat.m[2] *= Scale.z;
 }
 
 void uCnsRagdoll::remove() {
@@ -107,8 +149,12 @@ inline uCnsRagdoll::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u3
 
 uCnsRagdoll::MyDTI uCnsRagdoll::DTI("uCnsRagdoll", &::uConstraint::DTI, 288ul, 0u, 2u);
 
-__attribute__((weak)) MtObject* uCnsRagdoll::MyDTI::newInstance() const {
-    DDON_STUB("uCnsRagdoll::MyDTI::newInstance")
-    return nullptr;
+MtObject* uCnsRagdoll::MyDTI::newInstance() const {
+    return new (16u) uCnsRagdoll;
+}
+
+inline void* uCnsRagdoll::operator new(size_t sz, u32 align) {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uCnsRagdoll::DTI)->memAlloc(sz, align, ::uCnsRagdoll::DTI.getID());
 }
 

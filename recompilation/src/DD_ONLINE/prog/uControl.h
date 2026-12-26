@@ -17,30 +17,48 @@ class MtDTI;
 class MtObject;
 class MtPropertyList;
 class MtVector3;
+class aStage;
 class cAction;
 class cContextCharacter;
 class cContextInstance;
 class cContextInterface;
+class cCycle01QuestManager;
+class cEmActNmlTraceMove;
+class cFSMUnit;
 class cGroupParam;
+class cLayoutSetEnemy;
+class cLayoutSetNpc;
+class cOcdSleepChanceTime;
+class cOcdSlow;
 class cPlayerLoadManager;
 class cQuestPersonalData;
 class cSeedGameSvConnection;
+class cStateActSittingChair;
 class cTagArcLoad;
+class cTalkStatePawnExpeditionSally;
+class cpErosionEnemySmall;
+class cpFsmCtrl;
 class cpLayout;
+class cpTalk;
 namespace nLayout { struct stLayoutID; }
 namespace nLayout { struct stSplitID; }
 namespace nNetBase { class cNetBase; }
+namespace nNetMsg { class cNetMsgCtrlAction; }
 namespace nNetMsgData { struct stNetPos; }
 class rArchive;
 class sControlManager;
 class sNpcManager;
 class sSetManager;
+class sTalkManager;
 class uCharacter;
 class uControlEnemy;
 class uControlNpc;
 class uDDOModel;
+class uEnemy;
+class uGUIGaugeNpcBase;
 class uNpc;
 class uPlayer;
+class uStageRevivalPawn;
 
 // Declarations
 class uControl;
@@ -59,19 +77,37 @@ using u8 = unsigned char;
 
 class uControl : public cUnit
 {
+    friend class aStage;
     friend class cAction;
+    friend class cCycle01QuestManager;
+    friend class cEmActNmlTraceMove;
+    friend class cFSMUnit;
+    friend class cLayoutSetEnemy;
+    friend class cLayoutSetNpc;
+    friend class cOcdSleepChanceTime;
+    friend class cOcdSlow;
     friend class cPlayerLoadManager;
     friend class cQuestPersonalData;
     friend class cSeedGameSvConnection;
+    friend class cStateActSittingChair;
+    friend class cTalkStatePawnExpeditionSally;
+    friend class cpErosionEnemySmall;
+    friend class cpFsmCtrl;
     friend class cpLayout;
+    friend class cpTalk;
+    friend class nNetMsg::cNetMsgCtrlAction;
     friend class sControlManager;
     friend class sNpcManager;
     friend class sSetManager;
+    friend class sTalkManager;
     friend class uCharacter;
     friend class uControlEnemy;
     friend class uControlNpc;
+    friend class uEnemy;
+    friend class uGUIGaugeNpcBase;
     friend class uNpc;
     friend class uPlayer;
+    friend class uStageRevivalPawn;
 public:
     class MyDTI;
 public:
@@ -328,12 +364,24 @@ inline u32 uControl::getUnitId() {
     return this->mUnitId;
 }
 
+inline bool uControl::isDispEnable() {
+    return this->mIsDisp;
+}
+
 inline u32 uControl::getLoadPriority() const {
     return this->mLoadPriority;
 }
 
 inline u32 uControl::getBtlBgmReqNo() const {
     return this->mBattleBgmReqNo;
+}
+
+inline bool uControl::isAdvantageBgm() const {
+    return this->mIsAdvantageBgm;
+}
+
+inline bool uControl::isBloodEnemy() const {
+    return this->mIsBloodEnemy;
 }
 
 inline u32 uControl::getNamedParamsId() const {
@@ -356,6 +404,10 @@ inline u32 uControl::getQuestId() {
     return this->mLayout.mQuestId;
 }
 
+inline f32 uControl::getSetDir() const {
+    return this->mSetDir;
+}
+
 inline void uControl::setUnitDraw(bool flag) {
     this->mUnitDraw = false;
 }
@@ -376,6 +428,53 @@ inline void uControl::setForceDispTimer(f32 Timer) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "cNetBase.h"
+
+inline rArchive* uControl::getArcPtr(u32 idx) {
+    return mArcLoadMgr.getArcPtr(idx);
+}
+
+inline u32 uControl::getArcTagId(u32 idx) {
+    return mArcLoadMgr.getArcTag(idx);
+}
+
+inline cContextInterface& uControl::getContextInterface() {
+    // unproven
+    return mContextInterface;
+}
+
+inline s32 uControl::getCtrlType() {
+    // unproven
+    return mCtrlType;
+}
+
+inline const nLayout::stLayoutID uControl::getLayoutId() const {
+    return mLayout.mLayoutId;
+}
+
+inline const nLayout::stSplitID uControl::getSplitId() const {
+    return mLayout.mSplitId;
+}
+
+inline bool uControl::isInForceDispTime() {
+    return mForceDispTimer > 0.0f;
+}
+
+inline void* uControl::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uControl::DTI)->memAlloc(sz, align, ::uControl::DTI.getID());
+}
+
+inline void uControl::setContextInst(cContextInstance* pContextInst) {
+    mpContextInst = pContextInst;
+    mContextInterface.setContextInstance(pContextInst);
+}
+
+inline void uControl::setForcePeriodic(nNetMsgData::nCtrl::NET_MSG_ID msgId) {
+    mForcePeriodic = msgId;
+}
+
+inline void uControl::setSetDir(f32 dir) {
+    mSetDir = dir;
+}
 
 inline void uControl::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uControl::DTI)->memFree(p_addr);

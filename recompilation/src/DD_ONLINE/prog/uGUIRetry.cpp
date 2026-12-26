@@ -2,6 +2,7 @@
 #include <new>
 #include <stdio.h>
 #include <string.h>
+#include <system_error>
 #include "uGUIRetry.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -18,6 +19,9 @@
 #include "cNetGameServer.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -90,7 +94,6 @@ __attribute__((weak)) void uGUIRetry::setup() {
 }
 
 void uGUIRetry::kill() {
-    // Approximate from the ELF
     if (mpGUIAnnounce != nullptr) {
         mpGUIAnnounce->kill();
         mpGUIAnnounce = nullptr;
@@ -148,7 +151,6 @@ __attribute__((weak)) void uGUIRetry::initDown() {
 }
 
 void uGUIRetry::initDownDialog() {
-    // Approximate from the ELF
     initDialog("救援要請せずに復活方法を選択します\nよろしいですか？\n<COL FF0000FF>戦闘不能状態になり、救助ができなくなります</COL>", static_cast<MT_CTSTR>(nullptr));
     mIsDecide = false;
     mIsCancel = false;
@@ -164,7 +166,6 @@ void uGUIRetry::initDownDialog() {
 }
 
 void uGUIRetry::restartDown() {
-    // Approximate from the ELF
     mIsDecide = false;
     mIsCancel = false;
     setInstanceVisible(static_cast<cGUIInstance*>(mpInstNullList), true);
@@ -178,8 +179,7 @@ void uGUIRetry::restartDown() {
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIRetry::updateCountDown);
 }
 
-__attribute__((weak)) void uGUIRetry::initDialog(MT_CTSTR text, MT_CTSTR analyze) {
-    // Approximate from the ELF
+void uGUIRetry::initDialog(MT_CTSTR text, MT_CTSTR analyze) {
     if (mpGUISystemMsg != nullptr) {
         mpGUISystemMsg->mEndType = 0;
         mpGUISystemMsg->end();
@@ -279,13 +279,20 @@ __attribute__((weak)) void uGUIRetry::initReviveDialog() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIRetry::restartRevive() {
-    DDON_STUB("uGUIRetry::restartRevive")
-    /* stub */
+void uGUIRetry::restartRevive() {
+    resetDecideFlag();
+    if (mpGUISelect != nullptr) {
+        mpGUISelect->restart();
+    } else {
+        adjustCursor();
+        setInstanceVisible(mpInstNullList, true);
+        setDraw(true);
+        setWindowActive(true);
+    }
+    setNextFunc(&uGUIRetry::updateList);
 }
 
 void uGUIRetry::hideRevive() {
-    // Approximate from the ELF
     uGUIRetrySelect* t0 = mpGUISelect;
     if (t0 != nullptr) {
         t0->setFlowId(1u);
@@ -317,14 +324,47 @@ void uGUIRetry::hideRevive() {
     }
 }
 
-__attribute__((weak)) void uGUIRetry::setTimer(s32 timer) {
-    DDON_STUB("uGUIRetry::setTimer")
-    /* stub */
+void uGUIRetry::setTimer(s32 timer) {
+    // Approximate from the ELF
+    if (mpInstNullCount != nullptr) {
+        if ((mpInstNullCount->mAttr & 1u) != 0) {
+            if (mTimer != timer) {
+                u32 t0 = mTimerIndex;
+                mTimerIndex = (~t0) & 1u;
+                u32 v0_0;
+                if (mCount[t0].mpInstAnim == nullptr) {
+                    v0_0 = (~t0) & 1u;
+                } else {
+                    mCount[t0].mpInstAnim->setPriority(0u);
+                    v0_0 = mTimerIndex;
+                }
+                MtStringEx<16> str;
+                str.format("%d", timer);
+                setObjectMessage(static_cast<cGUIObject*>(mCount[v0_0].mpObjMsg), &str.mStr[0], 0u, false);
+                setInstanceVisible(static_cast<cGUIInstance*>(mCount[v0_0].mpInstAnim), true);
+                cGUIInstAnimation* v1_11;
+                if (mCount[v0_0].mpInstAnim == nullptr) {
+                    v1_11 = nullptr;
+                } else {
+                    mCount[v0_0].mpInstAnim->setPriority(1u);
+                    v1_11 = mCount[v0_0].mpInstAnim;
+                }
+                setSequenceId(v1_11, 1u, true);
+                mTimer = timer;
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void uGUIRetry::setNum(u32 index, u64 num) {
-    DDON_STUB("uGUIRetry::setNum")
-    /* stub */
+void uGUIRetry::setNum(u32 index, u64 num) {
+    if (index < SELECT_MAX) {
+        stItem& item = mItem[index];
+        MT_CHAR temp_text[32];
+        snprintf(temp_text, sizeof(temp_text), "%llu", num);
+        setObjectMessage(item.mpObjMsgNum, temp_text, 0u, false);
+        const f32 num_length = item.mpObjMsgNum != nullptr ? item.mpObjMsgNum->getMessageWidth() : 0.0f;
+        cGUIUtility::setPosX(item.mpInstAnimIcon, cGUIUtility::getPosX(item.mpInstAnimNum) - num_length);
+    }
 }
 
 void uGUIRetry::setEnable(u32 index, bool isEnable) {
@@ -361,7 +401,7 @@ void uGUIRetry::reqDecideAnim() {
     mpGUISelect = nullptr;
 }
 
-__attribute__((weak)) void uGUIRetry::updateInit() {
+void uGUIRetry::updateInit() {
 }
 
 void uGUIRetry::updateList() {
@@ -545,9 +585,18 @@ void uGUIRetry::updateList() {
     }
 }
 
-__attribute__((weak)) void uGUIRetry::updateConfirm() {
-    DDON_STUB("uGUIRetry::updateConfirm")
-    /* stub */
+void uGUIRetry::updateConfirm() {
+    updateDialog();
+    switch (mDialogResult) {
+    case DIALOG_DECIDE:
+        mIsDecide = true;
+        setDraw(false);
+        break;
+    case DIALOG_CANCEL:
+        mIsCancel = true;
+        break;
+    }
+    mCursor.update();
 }
 
 void uGUIRetry::updateCountDown() {
@@ -570,14 +619,17 @@ u32 uGUIRetry::evCtrlListCancel(cControl::Message* msg) {
     return 1;
 }
 
-__attribute__((weak)) u32 uGUIRetry::evCtrlListMove(cControl::Message* msg) {
-    DDON_STUB("uGUIRetry::evCtrlListMove")
-    return {};
+u32 uGUIRetry::evCtrlListMove(cControl::Message* msg) {
+    adjustCursor();
+    static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 2u);
+    return 0;
 }
 
-__attribute__((weak)) u32 uGUIRetry::evCtrlMouseClick(cControl::Message* msg) {
-    DDON_STUB("uGUIRetry::evCtrlMouseClick")
-    return {};
+u32 uGUIRetry::evCtrlMouseClick(cControl::Message* msg) {
+    if (msg != nullptr && msg->pSender != nullptr && msg->pSender->getCurrentPos() != msg->pSender->getOldPos()) {
+        adjustCursor();
+    }
+    return evCtrlListDecide(msg);
 }
 
 void uGUIRetry::clearItem() {

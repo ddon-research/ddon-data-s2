@@ -136,6 +136,23 @@ inline void* nCaplink::NotifyDeviceSettingReqCtx::operator new(size_t sz, void* 
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline void nCaplink::NotifyDeviceSettingAns::setParam(s8 all, s8 profile, s8 fri, s8 timeline, s8 chat, s8 game) {
+    mAll = all;
+    mProfile = profile;
+    mFriend = fri;
+    mTimeline = timeline;
+    mChat = chat;
+    mGame = game;
+}
+
+inline nCaplink::NotifyDeviceSettingReqCtx::JsonParser::JsonParser() {
+    // unproven
+}
+
+inline void nCaplink::NotifyDeviceSettingReqCtx::JsonParser::setParent(nCaplink::NotifyDeviceSettingReqCtx* parent) {
+    mpParent = parent;
+}
+
 inline void nCaplink::NotifyDeviceSettingReqCtx::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCaplink::NotifyDeviceSettingReqCtx::DTI)->memFree(p_addr);
 }

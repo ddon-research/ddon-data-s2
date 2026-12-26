@@ -1281,11 +1281,25 @@ inline void* uGUINewspaper::cScrollAreaItemList::operator new(size_t sz, void* p
     return p_addr;
 }
 
+inline uGUINewspaper::cScrollAreaItemList::cScrollAreaItemList() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
+    this->mListType = 0;
+    this->mAreaId = -1;
+}
+
 inline uGUINewspaper::cScrollAreaItemList::~cScrollAreaItemList() {
 }
 
 inline void* uGUINewspaper::cScrollQuestItemList::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline uGUINewspaper::cScrollQuestItemList::cScrollQuestItemList() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
+    this->mLevel = 0;
+    this->mIsRecommand = false;
+    this->mIsLimit = false;
+    this->mIsParty = false;
+    this->mIsBonus = false;
+    this->mIsClear = false;
 }
 
 inline uGUINewspaper::cScrollQuestItemList::~cScrollQuestItemList() {
@@ -1320,6 +1334,123 @@ inline uGUINewspaper::cScrollRewardSummaryInfoList::cScrollRewardSummaryInfoList
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "uGUIPopDetail01.h"
+
+inline void uGUINewspaper::clearRewardDetailDisp() {
+    mRewardDetailScrollbar.clearInfo();
+    mRewardDetailListNum = 0;
+    for (u32 idx = 0; idx < REWARD_DETAIL_MAX; idx++) {
+        if (mRewardDetailList[idx].mpNull != nullptr) {
+            mRewardDetailList[idx].mpNull->setVisible(false);
+        }
+    }
+}
+
+inline MT_CTSTR uGUINewspaper::getQuestName(u32 ArrayIndex, u32 AreaNo) {
+    if (mSelectAreaQuestNum == 0) {
+        return nullptr;
+    }
+    const nQuest::cGUINewspaperSetQuestInfo* t1;
+    if (AreaNo == 0) {
+        t1 = sQuestManagerExt::getInstance()->getRecommededQuestInfoListRef()[ArrayIndex];
+    } else {
+        t1 = sQuestManagerExt::getInstance()->getSetQuestInfoListRef()[ArrayIndex];
+    }
+    return t1->getQuestName();
+}
+
+inline u32 uGUINewspaper::getQuestSId(u32 ArrayIndex, u32 AreaNo) {
+    if (mSelectAreaQuestNum == 0) {
+        return 0;
+    }
+    const nQuest::cGUINewspaperSetQuestInfo* t1;
+    if (AreaNo == 0) {
+        t1 = sQuestManagerExt::getInstance()->getRecommededQuestInfoListRef()[ArrayIndex];
+    } else {
+        t1 = sQuestManagerExt::getInstance()->getSetQuestInfoListRef()[ArrayIndex];
+    }
+    return t1->getScheduleId();
+}
+
+inline u32 uGUINewspaper::getRewardCategoryNum() {
+    u32 num = 0;
+    if (mHasBorderReward) {
+        num++;
+    }
+    if (mIsCreateRanking && mHasRankingReward) {
+        num++;
+    }
+    return num;
+}
+
+inline void uGUINewspaper::hideDetail() {
+    if (mpGUIPopDetail != nullptr) {
+        mpGUIPopDetail->setDraw(false);
+        mpGUIPopDetail->setVisible(false);
+    }
+}
+
+inline void uGUINewspaper::hideQuestInfoPopup() {
+    if (mQuestInfoList.mpListNull != nullptr) {
+        mQuestInfoList.mpListNull->setVisible(false);
+    }
+}
+
+inline bool uGUINewspaper::isEnableRewardCmdButton() {
+    return getRewardCategoryNum() >= 2;
+}
+
+inline bool uGUINewspaper::isVisibleDetail() {
+    return mpGUIPopDetail != nullptr && mpGUIPopDetail->isVisible();
+}
+
+inline bool uGUINewspaper::isVisibleQuestInfoPopup() {
+    return mQuestInfoList.mpListNull != nullptr && mQuestInfoList.mpListNull->isVisible();
+}
+
+inline void uGUINewspaper::setVisibleNoQuestMessage(bool visible) {
+    if (mpQuestNoList != nullptr) {
+        mpQuestNoList->setVisible(visible);
+    }
+}
+
+inline void uGUINewspaper::showQuestInfoPopup() {
+    if (mQuestInfoList.mIsShow) {
+        if (mQuestInfoList.mpListNull != nullptr) {
+            mQuestInfoList.mpListNull->setVisible(true);
+        }
+    } else if (isVisibleQuestInfoPopup()) {
+        mQuestInfoList.mpListNull->setVisible(false);
+    }
+}
+
+inline void uGUINewspaper::updateRewardTabList() {
+    for (u32 i = 0; i < mRewardSummaryScrollbar.getInfoNum(); i++) {
+        cScrollRewardSummaryInfoList* t1 = static_cast<cScrollRewardSummaryInfoList*>(mRewardSummaryScrollbar.getInfo(i));
+        if (t1 == nullptr) {
+            continue;
+        }
+        cScrollRewardSummaryItemList* t2 = static_cast<cScrollRewardSummaryItemList*>(t1->mpItem);
+        if (t2 != nullptr) {
+            u32 rankIconFrame = 0;
+            bool isVisibleMyMark = false;
+            switch (mRewardType) {
+            case EVENTRWD_CATE_BORDER:
+                isVisibleMyMark = t1->mIsMyMark;
+                break;
+            case EVENTRWD_CATE_RANKING:
+                rankIconFrame = i < 3 ? 3 - i : 0;
+                break;
+            }
+            if (t2->mpMyMark != nullptr) {
+                t2->mpMyMark->setVisible(isVisibleMyMark);
+            }
+            if (t2->mpListIcon != nullptr) {
+                t2->mpListIcon->setCurrentFrame(static_cast<f32>(rankIconFrame), true);
+            }
+        }
+    }
+}
 
 inline MtAllocator* uGUINewspaper::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUINewspaper::DTI);
@@ -1331,6 +1462,10 @@ inline void uGUINewspaper::operator delete(void* p_addr) {
 
 inline void* uGUINewspaper::cCycleContentsNewsInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uGUINewspaper::cCycleContentsNewsInfo::DTI)->memAlloc(sz, align, ::uGUINewspaper::cCycleContentsNewsInfo::DTI.::MtDTI::getID());
+}
+
+inline void uGUINewspaper::cCycleContentsNewsInfo::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uGUINewspaper::cCycleContentsNewsInfo::DTI)->memFree(p_addr);
 }
 
 inline void* uGUINewspaper::cScrollAreaDispList::operator new(size_t sz, u32 align) {
@@ -1371,6 +1506,22 @@ inline void* uGUINewspaper::cScrollRewardDetailItemList::operator new(size_t sz,
 
 inline void uGUINewspaper::cScrollRewardDetailItemList::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUINewspaper::cScrollRewardDetailItemList::DTI)->memFree(p_addr);
+}
+
+inline void* uGUINewspaper::cScrollAreaItemList::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUINewspaper::cScrollAreaItemList::DTI)->memAlloc(sz, align, ::uGUINewspaper::cScrollAreaItemList::DTI.::MtDTI::getID());
+}
+
+inline void uGUINewspaper::cScrollAreaItemList::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uGUINewspaper::cScrollAreaItemList::DTI)->memFree(p_addr);
+}
+
+inline void* uGUINewspaper::cScrollQuestItemList::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUINewspaper::cScrollQuestItemList::DTI)->memAlloc(sz, align, ::uGUINewspaper::cScrollQuestItemList::DTI.::MtDTI::getID());
+}
+
+inline void uGUINewspaper::cScrollQuestItemList::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uGUINewspaper::cScrollQuestItemList::DTI)->memFree(p_addr);
 }
 
 inline void* uGUINewspaper::cScrollRankingItemList::operator new(size_t sz, u32 align) {

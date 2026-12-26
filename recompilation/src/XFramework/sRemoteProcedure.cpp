@@ -24,6 +24,10 @@
 #define DDON_STUB(name)
 #endif
 
+namespace {
+u32 sFrameIndex;
+}
+
 const MtDTI& sRemoteProcedure::getDTI() const {
     return sRemoteProcedure::DTI;
 }
@@ -33,9 +37,13 @@ __attribute__((noinline)) sRemoteProcedure::~sRemoteProcedure() {
     /* stub */
 }
 
-__attribute__((weak)) void sRemoteProcedure::move() {
-    DDON_STUB("sRemoteProcedure::move")
-    /* stub */
+void sRemoteProcedure::move() {
+    const u32 frameIndex = ++sFrameIndex;
+    DGroupMap::iterator itr = mGroupMap.begin();
+    DGroupMap::iterator itr_end = mGroupMap.end();
+    for (; itr != itr_end; ++itr) {
+        TCallForAnyInGroup(itr->second, sFuncUpdateParallel, true, frameIndex);
+    }
 }
 
 __attribute__((weak)) void sRemoteProcedure::sync() {
@@ -66,10 +74,10 @@ void sRemoteProcedure::createPropertyProcedures(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_CLASSREF, "cRemoteProcedure", reinterpret_cast<MT_MFUNC>(&::sRemoteProcedure::getElement), reinterpret_cast<MT_MFUNC>(&::sRemoteProcedure::setElement), 160u, reinterpret_cast<MT_MFUNC>(&::sRemoteProcedure::getElementNum), reinterpret_cast<MT_MFUNC>(&::sRemoteProcedure::setElementNum));
 }
 
-__attribute__((weak)) void sRemoteProcedure::createPropertyTrace(MtPropertyList& s) {
+void sRemoteProcedure::createPropertyTrace(MtPropertyList& s) {
 }
 
-__attribute__((weak)) void sRemoteProcedure::createProperty(MtPropertyList& s) {
+void sRemoteProcedure::createProperty(MtPropertyList& s) {
 }
 
 MtUI* sRemoteProcedure::createUI(MtProperty& prop) {
@@ -96,8 +104,11 @@ __attribute__((weak)) void sRemoteProcedure::removeObject(cRemoteProcedure* obje
     /* stub */
 }
 
-__attribute__((weak)) cRemoteProcedure* sRemoteProcedure::getObject(RPC_ID rpc_id) {
-    DDON_STUB("sRemoteProcedure::getObject")
+cRemoteProcedure* sRemoteProcedure::getObject(RPC_ID rpc_id) {
+    DObjIDList::const_iterator itr = mIdMap.find(rpc_id);
+    if (itr != mIdMap.end()) {
+        return itr->second;
+    }
     return nullptr;
 }
 
@@ -106,9 +117,23 @@ void sRemoteProcedure::setUserLocation(u32 range) {
     mAutoAllocator = sRemoteProcedure::sAutoAllocatorTop;
 }
 
-__attribute__((weak)) void sRemoteProcedure::receiveNetwork(s32 member_id, u8* data_ptr, u32 data_size) {
-    DDON_STUB("sRemoteProcedure::receiveNetwork")
-    /* stub */
+void sRemoteProcedure::receiveNetwork(s32 member_id, u8* data_ptr, u32 data_size) {
+    MtMemoryStream stream(data_ptr, data_size, 1);
+    u32 rpc_id;
+    {
+        nNetwork::Decoder dec(stream);
+        rpc_id = dec.readU32();
+    }
+    cRemoteCall* pRpc = cRemoteCall::newInstance(stream);
+    if (pRpc != nullptr) {
+        cRemoteProcedure* pUnit = getObject(rpc_id);
+        if (pUnit != nullptr) {
+            pUnit->processRemoteCallBoth(*pRpc, member_id);
+        } else if (sRemoteProcedure::getInstance()->mUseTemporary) {
+            sRemoteProcedure::getInstance()->addTemporary(rpc_id, *pRpc, member_id);
+        }
+        delete pRpc;
+    }
 }
 
 __attribute__((weak)) void sRemoteProcedure::addObjectToParallelNode(sRemoteProcedure::SParallelNode& parallelNode, cRemoteProcedure* object) {
@@ -116,20 +141,25 @@ __attribute__((weak)) void sRemoteProcedure::addObjectToParallelNode(sRemoteProc
     /* stub */
 }
 
-__attribute__((weak)) cRemoteProcedure* sRemoteProcedure::getElement(u32 index) {
-    DDON_STUB("sRemoteProcedure::getElement")
+cRemoteProcedure* sRemoteProcedure::getElement(u32 index) {
+    if (index < mIdMap.size()) {
+        DObjIDList::iterator itr = mIdMap.begin();
+        for (; index != 0; index--) {
+            ++itr;
+        }
+        return itr->second;
+    }
     return nullptr;
 }
 
 u32 sRemoteProcedure::getElementNum() {
-    // Approximate from the ELF
     return *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 48);
 }
 
-__attribute__((weak)) void sRemoteProcedure::setElement(cRemoteProcedure* proc, u32) {
+void sRemoteProcedure::setElement(cRemoteProcedure* proc, u32) {
 }
 
-__attribute__((weak)) void sRemoteProcedure::setElementNum(u32 num) {
+void sRemoteProcedure::setElementNum(u32 num) {
 }
 
 void sRemoteProcedure::sFuncUpdateParallel(cRemoteProcedure* object) {
@@ -147,9 +177,18 @@ __attribute__((weak)) void sRemoteProcedure::addTemporary(RPC_ID id, cRemoteCall
     /* stub */
 }
 
-__attribute__((weak)) void sRemoteProcedure::clearTemporaryAll() {
-    DDON_STUB("sRemoteProcedure::clearTemporaryAll")
-    /* stub */
+void sRemoteProcedure::clearTemporaryAll() {
+    for (u32 i = 0; i < mDataTemporary.size(); i++) {
+        MtObject* t0 = mDataTemporary.at(i);
+        if (!t0->isKindOf(MtArray::DTI)) {
+            t0 = nullptr;
+        }
+        MtArray* pArray = static_cast<MtArray*>(t0);
+        pArray->deleteAll(true);
+        mDataTemporary.del(i);
+        delete pArray;
+    }
+    mDataTemporary.clear();
 }
 
 inline sRemoteProcedure::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -169,8 +208,10 @@ const MtDTI& sRemoteProcedure::cTemporaryRemoteCall::getDTI() const {
 }
 
 sRemoteProcedure::cTemporaryRemoteCall::~cTemporaryRemoteCall() {
-    DDON_STUB("sRemoteProcedure::cTemporaryRemoteCall::~cTemporaryRemoteCall")
-    /* stub */
+    if (mpObject != nullptr) {
+        delete mpObject;
+        mpObject = nullptr;
+    }
 }
 
 inline sRemoteProcedure::cTemporaryRemoteCall::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

@@ -48,6 +48,7 @@ namespace nHumanBow {
 namespace nHumanBow { class cBowActParam; }
 
 namespace nHumanBow { class cShootCtrlParam; }
+namespace nHumanBow { class cShootCtrlParam; }
 namespace nHumanBow { struct stBowActParamIndex; }
 namespace nHumanBow { struct stNetData; }
 
@@ -309,16 +310,6 @@ namespace nHumanBow {
 }  // namespace nHumanBow
 
 namespace nHumanBow {
-    struct stBowActParamIndex
-    {
-    public:
-        u32 paramIndex;  // offset: 0x0
-        s32 actId;  // offset: 0x4
-        nHumanBow::SKILL_USE_LV useLv;  // offset: 0x8
-    };
-}  // namespace nHumanBow
-
-namespace nHumanBow {
     class cShootCtrlParam : public ::MtObject
     {
     public:
@@ -367,6 +358,16 @@ namespace nHumanBow {
         f32 recoilFrameX;  // offset: 0x40
         f32 recoilFrameY;  // offset: 0x44
         static MyDTI DTI;
+    };
+}  // namespace nHumanBow
+
+namespace nHumanBow {
+    struct stBowActParamIndex
+    {
+    public:
+        u32 paramIndex;  // offset: 0x0
+        s32 actId;  // offset: 0x4
+        nHumanBow::SKILL_USE_LV useLv;  // offset: 0x8
     };
 }  // namespace nHumanBow
 
@@ -437,10 +438,6 @@ inline void* nHumanBow::cBowActParam::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline void* nHumanBow::cShootCtrlParam::operator new(size_t sz, void* p_addr) {
-    return p_addr;
-}
-
 inline nHumanBow::cShootCtrlParam::cShootCtrlParam() {
     this->waitFrame = 0.0f;
     this->chargeLv = 0;
@@ -461,9 +458,24 @@ inline nHumanBow::cShootCtrlParam::cShootCtrlParam() {
     this->degY = 0.0f;
 }
 
+inline void* nHumanBow::cShootCtrlParam::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline nHumanBow::stNetData::stNetData() : mType(TYPE_LOW), mActNo(0u), mSkillType(0u), mBowNetBit(0u), mShlShotNum(0u), mArrowNum(0u) {
+    mIsAimPos = false;
+    mIsArrowNum = false;
+    mIsShlShotNum = false;
+    mIsFirstFrame = false;
+    for (u32 i = 0; i < 4; i++) {
+        mLockOnID[i] = 0u;
+        mTargetUId[i] = 0u;
+    }
+}
 
 inline void* nHumanBow::cBowActParam::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nHumanBow::cBowActParam::DTI)->memAlloc(sz, align, ::nHumanBow::cBowActParam::DTI.::MtDTI::getID());

@@ -22,6 +22,7 @@
 #include "nDrawResource.h"
 #include "nDrawTexture.h"
 #include "nGUI.h"
+#include "../generated/shared/nSound.constants.h"
 #include "rMovie.h"
 #include "rRenderTargetTexture.h"
 #include "sRender.h"
@@ -33,7 +34,20 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) void uMovie::usage() {
+using SceAvPlayerHandle = void*;
+using __int32_t = int;
+using int32_t = __int32_t;
+extern "C" int32_t sceAvPlayerClose(SceAvPlayerHandle);
+using SceAvPlayerHandle = void*;
+using __int32_t = int;
+using int32_t = __int32_t;
+extern "C" int32_t sceAvPlayerPause(SceAvPlayerHandle);
+using SceAvPlayerHandle = void*;
+using __int32_t = int;
+using int32_t = __int32_t;
+extern "C" int32_t sceAvPlayerResume(SceAvPlayerHandle);
+
+void uMovie::usage() {
 }
 
 const MtDTI& uMovie::getDTI() const {
@@ -41,7 +55,6 @@ const MtDTI& uMovie::getDTI() const {
 }
 
 uMovie::uMovie() {
-    // Approximate from the ELF
     mDrawMode = 1;
     mStatus = EMPTY;
     mSoundThread = nullptr;
@@ -67,9 +80,19 @@ uMovie::uMovie() {
     memset(static_cast<void*>(&mMoviePlayTime), 0, 193ul);
 }
 
-__attribute__((noinline)) uMovie::~uMovie() {
-    DDON_STUB("uMovie::~uMovie")
-    /* stub */
+uMovie::~uMovie() {
+    terminating();
+    mStatus = EMPTY;
+    releaseDecodeTexture();
+    freeDecodeTextureMemory();
+    if (mpNextMovie != nullptr) {
+        mpNextMovie->release();
+        mpNextMovie = nullptr;
+    }
+    if (mpMovieTexture != nullptr) {
+        mpMovieTexture->release();
+        mpMovieTexture = nullptr;
+    }
 }
 
 __attribute__((weak)) void uMovie::move() {
@@ -114,14 +137,34 @@ MtUI* uMovie::createUI(MtProperty& prop) {
     return this->cUnit::createUI(prop);
 }
 
-__attribute__((weak)) void uMovie::play() {
-    DDON_STUB("uMovie::play")
-    /* stub */
+void uMovie::play() {
+    switch (mStatus) {
+    case IDLE: {
+        int ret = ::sceAvPlayerResume(mPlayer);
+        mStatus = PLAYING;
+        mMovieStartTime = getCurrentMsTime();
+        if (mSoundThread != nullptr) {
+            sSound::getInstance()->playExternalVoice(reinterpret_cast<uintptr>(this));
+            mSoundThread->setState(soundDecode::PLAYING);
+        }
+        break;
+    }
+    case PAUSED:
+        mStatus = RESUME;
+        break;
+    }
 }
 
-__attribute__((weak)) void uMovie::pause() {
-    DDON_STUB("uMovie::pause")
-    /* stub */
+void uMovie::pause() {
+    if (mStatus == PLAYING) {
+        int ret = ::sceAvPlayerPause(mPlayer);
+        if (mSoundThread != nullptr) {
+            mSoundThread->setState(soundDecode::PLAYABLE);
+            sSound::getInstance()->pauseExternalVoice(reinterpret_cast<uintptr>(this));
+        }
+        mMoviePausedTime = getCurrentMsTime();
+        mStatus = PAUSED;
+    }
 }
 
 void uMovie::stop() {
@@ -180,29 +223,89 @@ __attribute__((weak)) void uMovie::initialize() {
     /* stub */
 }
 
-__attribute__((weak)) void uMovie::videoBuffering() {
-    DDON_STUB("uMovie::videoBuffering")
-    /* stub */
+void uMovie::videoBuffering() {
+    extern bool avPlayerIsActive(void*) __asm__("sceAvPlayerIsActive");
+    extern bool avPlayerGetVideoDataEx(void*, SceAvPlayerFrameInfoEx*) __asm__("sceAvPlayerGetVideoDataEx");
+        if (!avPlayerIsActive(mPlayer)) {
+            setStatus(TERMINATING);
+            return;
+        }
+        SceAvPlayerFrameInfoEx videoFrame = {};
+        if (isCanDecode()) {
+            if (avPlayerGetVideoDataEx(mPlayer, &videoFrame)) {
+                setDecodeTexture(mDecodeIndex, videoFrame);
+                mDecodeIndex = getNextIndex(mDecodeIndex);
+                if (mSoundThread != nullptr) {
+                    mSoundThread->setVideoFrameTime(videoFrame.timeStamp);
+                }
+                if (!isCanDecode()) {
+                    mIsVideoBufferingOver = true;
+                    int ret = ::sceAvPlayerPause(mPlayer);
+                    if (mSoundThread != nullptr) {
+                        mSoundThread->setState(soundDecode::PLAYABLE);
+                    }
+                }
+            }
+        }
 }
 
-__attribute__((weak)) void uMovie::playing() {
-    DDON_STUB("uMovie::playing")
-    /* stub */
+void uMovie::playing() {
+    extern bool avPlayerIsActive(void*) __asm__("sceAvPlayerIsActive");
+        if (mAudioEnable) {
+            sSound::getInstance()->setExternalVoiceVolume(reinterpret_cast<uintptr>(this), mVolume / 127.0f, 0);
+        }
+        if (avPlayerIsActive(mPlayer)) {
+            getAvPlayerVideoData();
+        } else {
+            bool isDrawOver = getNextIndex(mDrawIndex) == mDecodeIndex;
+            if (isDrawOver) {
+                setStatus(TERMINATING);
+            }
+        }
 }
 
-__attribute__((weak)) void uMovie::terminating() {
-    DDON_STUB("uMovie::terminating")
-    /* stub */
+void uMovie::terminating() {
+    if (mSoundThread != nullptr) {
+        mSoundThread->setState(soundDecode::END);
+        mSoundThread->joinThread();
+        sSound::getInstance()->stopExternalVoice(reinterpret_cast<uintptr>(this));
+        sSound::getInstance()->destroyExternalVoice(reinterpret_cast<uintptr>(this));
+        mIsHaveAudioStream = false;
+        mSoundThread = nullptr;
+    }
+    if (mPlayer != nullptr) {
+        int ret = ::sceAvPlayerClose(mPlayer);
+        mPlayer = nullptr;
+        mpMovie = nullptr;
+    }
+    releaseDecodeTexture();
+    mStatus = TERMINATED;
 }
 
-__attribute__((weak)) void uMovie::createDecodeTexture() {
-    DDON_STUB("uMovie::createDecodeTexture")
-    /* stub */
+void uMovie::createDecodeTexture() {
+    mDrawIndex = 0;
+    mDecodeIndex = 0;
+    for (u32 i = 0; i < MAXNUM_BUFFER_TEXTURE; i++) {
+        mDecodeTextureLuma[i] = new (16u) nDraw::Texture;
+        mDecodeTextureChroma[i] = new (16u) nDraw::Texture;
+        const sce::Gnm::DataFormat t0 = {{{sce::Gnm::kSurfaceFormat8, sce::Gnm::kTextureChannelTypeUNorm, sce::Gnm::kTextureChannelX, sce::Gnm::kTextureChannelConstant0, sce::Gnm::kTextureChannelConstant0, sce::Gnm::kTextureChannelConstant1}}};
+        const sce::Gnm::DataFormat t1 = {{{sce::Gnm::kSurfaceFormat8_8, sce::Gnm::kTextureChannelTypeUNorm, sce::Gnm::kTextureChannelX, sce::Gnm::kTextureChannelY, sce::Gnm::kTextureChannelConstant0, sce::Gnm::kTextureChannelConstant1}}};
+        mDecodeTextureLuma[i]->setTextureData(0, 0, t0, nullptr);
+        mDecodeTextureChroma[i]->setTextureData(0, 0, t1, nullptr);
+    }
 }
 
-__attribute__((weak)) void uMovie::setDecodeTexture(const int index, SceAvPlayerFrameInfoEx& sceAvplayerData) {
-    DDON_STUB("uMovie::setDecodeTexture")
-    /* stub */
+void uMovie::setDecodeTexture(const int index, SceAvPlayerFrameInfoEx& sceAvplayerData) {
+    const u32 movieFrameSize = mMovieSize.w * mMovieSize.h;
+    uint8_t* dataAddr = mDecodeVideoMemoryPtr + index * movieFrameSize * 2;
+    memcpy(dataAddr, sceAvplayerData.pData, movieFrameSize * 2);
+    void* lumaAddress = dataAddr;
+    void* chromaAddress = dataAddr + movieFrameSize;
+    const sce::Gnm::DataFormat t0 = {{{sce::Gnm::kSurfaceFormat8, sce::Gnm::kTextureChannelTypeUNorm, sce::Gnm::kTextureChannelX, sce::Gnm::kTextureChannelConstant0, sce::Gnm::kTextureChannelConstant0, sce::Gnm::kTextureChannelConstant1}}};
+    const sce::Gnm::DataFormat t1 = {{{sce::Gnm::kSurfaceFormat8_8, sce::Gnm::kTextureChannelTypeUNorm, sce::Gnm::kTextureChannelX, sce::Gnm::kTextureChannelY, sce::Gnm::kTextureChannelConstant0, sce::Gnm::kTextureChannelConstant1}}};
+    mDecodeTextureLuma[index]->setTextureData(mMovieSize.w, (mMovieSize.h == 1088) ? 1080 : mMovieSize.h, t0, lumaAddress);
+    mDecodeTextureChroma[index]->setTextureData(mMovieSize.w / 2, (mMovieSize.h == 1088) ? 540 : mMovieSize.h / 2, t1, chromaAddress);
+    mMovieTimeStamp[mDecodeIndex] = sceAvplayerData.timeStamp;
 }
 
 void* uMovie::allocate(void* parg, u32 alignment, u32 size) {
@@ -234,14 +337,23 @@ int uMovie::closeFile(void* parg) {
     return 1;
 }
 
-__attribute__((weak)) int uMovie::readOffsetFile(void* parg, u8* argBuffer, u64 argPosition, u32 argLength) {
-    DDON_STUB("uMovie::readOffsetFile")
-    return {};
+int uMovie::readOffsetFile(void* parg, u8* argBuffer, u64 argPosition, u32 argLength) {
+    uMovie* pthis = static_cast<uMovie*>(parg);
+    if (pthis->mpMovie != nullptr) {
+        memcpy(static_cast<void*>(argBuffer), static_cast<char*>(pthis->mpMovie->getBuffer()) + argPosition, argLength);
+        return static_cast<int>(argLength);
+    } else {
+        return 0;
+    }
 }
 
-__attribute__((weak)) u64 uMovie::sizeFile(void* parg) {
-    DDON_STUB("uMovie::sizeFile")
-    return {};
+u64 uMovie::sizeFile(void* parg) {
+    uMovie* pthis = static_cast<uMovie*>(parg);
+    if (pthis->mpMovie != nullptr) {
+        return pthis->mpMovie->getBufferSize();
+    } else {
+        return 0;
+    }
 }
 
 inline uMovie::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -249,25 +361,36 @@ inline uMovie::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id,
 uMovie::MyDTI uMovie::DTI("uMovie", &::cUnit::DTI, 712ul, 0u, 0u);
 
 MtObject* uMovie::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) uMovie;
 }
 
 uMovie::soundDecode::~soundDecode() {
 }
 
-__attribute__((weak)) void uMovie::soundDecode::createTread() {
-    DDON_STUB("uMovie::soundDecode::createTread")
-    /* stub */
+void uMovie::soundDecode::createTread() {
+    if (mThread == nullptr) {
+        ScePthreadAttr attr;
+        scePthreadAttrInit(&attr);
+        scePthreadAttrSetdetachstate(&attr, SCE_PTHREAD_CREATE_JOINABLE);
+        scePthreadAttrSetinheritsched(&attr, SCE_PTHREAD_EXPLICIT_SCHED);
+        SceKernelCpumask set_mask = 16;
+        scePthreadAttrSetaffinity(&attr, set_mask);
+        scePthreadAttrSetstacksize(&attr, 0x10000);
+        SceKernelSchedParam param;
+        param.sched_priority = 600;
+        scePthreadAttrSetschedparam(&attr, &param);
+        s32 ret = scePthreadCreate(&mThread, &attr, threadEntry, this, "uMovie soundDecodeThread");
+        scePthreadAttrDestroy(&attr);
+    }
 }
 
-__attribute__((weak)) void* uMovie::soundDecode::threadEntry(void* pArg) {
-    DDON_STUB("uMovie::soundDecode::threadEntry")
-    return nullptr;
+void* uMovie::soundDecode::threadEntry(void* pArg) {
+    uMovie::soundDecode* pThread = static_cast<uMovie::soundDecode*>(pArg);
+    pThread->threadExecute();
+    scePthreadExit(nullptr);
 }
 
 void uMovie::soundDecode::threadExecute() {
-    // Approximate from the ELF
     mSoundLatestFrameTimeStamp = 0;
     mVideoLatestFrameTimeStamp = 0;
     STATE v1_0;
@@ -318,5 +441,64 @@ void uMovie::soundDecode::threadExecute() {
 __attribute__((weak)) void uMovie::soundDecode::getAvPlayerSoundData() {
     DDON_STUB("uMovie::soundDecode::getAvPlayerSoundData")
     /* stub */
+}
+
+inline void uMovie::freeDecodeTextureMemory() {
+    if (mDecodeVideoMemoryPtr != nullptr) {
+        MtMemory::mpAllocatorType[5]->memFree(mDecodeVideoMemoryPtr);
+        mDecodeVideoMemoryPtr = nullptr;
+    }
+}
+
+inline void uMovie::getAvPlayerVideoData() {
+    extern bool avPlayerGetVideoDataEx(void*, SceAvPlayerFrameInfoEx*) __asm__("sceAvPlayerGetVideoDataEx");
+    SceAvPlayerFrameInfoEx videoFrame = {};
+    if (isCanDecode()) {
+        if (avPlayerGetVideoDataEx(mPlayer, &videoFrame)) {
+            setDecodeTexture(mDecodeIndex, videoFrame);
+            mDecodeIndex = getNextIndex(mDecodeIndex);
+            if (mSoundThread != nullptr) {
+                mSoundThread->setVideoFrameTime(videoFrame.timeStamp);
+            }
+            mKeepPreviousFrameTime = videoFrame.timeStamp;
+        } else if (mIsLoop) {
+            if (mSoundThread != nullptr) {
+                mSoundThread->resetSoundFrameTime();
+            }
+        }
+    }
+}
+
+inline t64 uMovie::getCurrentMsTime() {
+    SceKernelTimespec tp;
+    ::sceKernelClockGettime(4, &tp);
+    return tp.tv_sec * 1000 + tp.tv_nsec / u64(1000000);
+}
+
+inline u32 uMovie::getNextIndex(const int nowIndex) {
+    return (nowIndex + 1) % MAXNUM_BUFFER_TEXTURE;
+}
+
+inline bool uMovie::isCanDecode() {
+    return (mDecodeIndex + 3) % MAXNUM_BUFFER_TEXTURE != mDrawIndex;
+}
+
+inline void uMovie::releaseDecodeTexture() {
+    mDrawIndex = 0;
+    mDecodeIndex = 0;
+    for (u32 i = 0; i < 20; i++) {
+        if (mDecodeTextureLuma[i] != nullptr) {
+            mDecodeTextureLuma[i]->release();
+            mDecodeTextureLuma[i] = nullptr;
+        }
+        if (mDecodeTextureChroma[i] != nullptr) {
+            mDecodeTextureChroma[i]->release();
+            mDecodeTextureChroma[i] = nullptr;
+        }
+    }
+}
+
+inline bool uMovie::soundDecode::joinThread() {
+    return ::scePthreadJoin(mThread, nullptr) == 0;
 }
 

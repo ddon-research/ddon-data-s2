@@ -17,6 +17,7 @@ class MtPropertyList;
 class MtSize;
 class MtStream;
 class MtUI;
+class cGUIMessageAnalyzer;
 namespace nDraw { class Texture; }
 class rTexture;
 class sGUI;
@@ -35,6 +36,7 @@ using u32 = unsigned int;
 
 class rGUIFont : public cResource
 {
+    friend class cGUIMessageAnalyzer;
     friend class sGUI;
     friend class sGUIExt;
 public:
@@ -284,7 +286,7 @@ inline MT_CTSTR rGUIFont::getSuffixString(u32 type) {
         "_IDL",
         "_IDL_HQ",
         "_AM_NOMIP",
-        "_DUMMY3",
+        "",
     };
     if (type >= SUFFIX_NUM) {
         return "";
@@ -342,6 +344,20 @@ inline u32 rGUIFont::getDynamicTextureSize() const {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline const rGUIFont::CHAR* rGUIFont::getChar(u32 code) const {
+    // unproven
+    const CHAR* pChar = searchChar(code);
+    if (isDynamic() && pChar != nullptr && !pChar->isValid) {
+        return nullptr;
+    }
+    return pChar;
+}
+
+__attribute__((used)) inline bool rGUIFont::isDynamic() const {
+    // unproven
+    return (mAttr & ATTR_DYNAMIC) != 0;
+}
 
 inline void rGUIFont::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::rGUIFont::DTI)->memFree(p_addr);

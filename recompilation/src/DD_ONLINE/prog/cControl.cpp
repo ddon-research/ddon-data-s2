@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "cControl.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -15,7 +16,10 @@
 #include "cInputTextKeyboardHook.h"
 #include "../../XFramework/cUnit.h"
 #include "nGUIExt.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "../../generated/shared/nKeyCustom.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/sGUI.h"
 #include "sGUIExt.h"
 #include "sInputManager.h"
@@ -34,24 +38,79 @@ void* cControl::operator new(size_t sz, u32 align) {
     return cControl::getAllocator()->memAlloc(sz, align, cControl::DTI.getID());
 }
 
-__attribute__((weak)) bool cControl::IsSameKeycode(const nInputTextKeyboardHook::Keycode& keycode, nKeyCustom::KB_CUSTOM kbCustom) {
-    DDON_STUB("cControl::IsSameKeycode")
-    return {};
+bool cControl::IsSameKeycode(const nInputTextKeyboardHook::Keycode& keycode, nKeyCustom::KB_CUSTOM kbCustom) {
+    u32 key = 0;
+    u32 modifier = 0;
+    if (sInputManager::getInstance()->getCustomKeySetting(kbCustom, key, modifier)) {
+        return false;
+    }
+    if (keycode.keyType != key) {
+        return false;
+    }
+    u16 modifier_flags = 0;
+    if (modifier != 0) {
+        if (modifier == 16) {
+            modifier_flags = 1;
+        }
+        if (modifier == 17) {
+            modifier_flags |= 2;
+        }
+        if (modifier == 18) {
+            modifier_flags |= 4;
+        }
+    }
+    return keycode.modifierFlags == modifier_flags;
 }
 
-__attribute__((weak)) bool cControl::IsTrigger(nGUIExt::MSG_REASON msgReason) {
-    DDON_STUB("cControl::IsTrigger")
-    return {};
+bool cControl::IsTrigger(nGUIExt::MSG_REASON msgReason) {
+    if (static_cast<int>(msgReason) > -1) {
+        if (static_cast<unsigned int>(msgReason) <= 20) {
+            u32 t0 = sInputManager::getInstance()->getKeyCommon(cControl::tblBtn[msgReason], nKeyCustom::GET_TRG, nKeyCustom::MODE_CUSTOM, 0u);
+            if (msgReason == nGUIExt::TRG_CANCEL) {
+                if (t0 == 0) {
+                    u32 t1 = sInputManager::getInstance()->getKeyCommon(nKeyCustom::KEY_CUSTOM_UI_MOUSE_CANCEL, nKeyCustom::GET_TRG, nKeyCustom::MODE_CUSTOM, 0u);
+                    return t1 != 0;
+                }
+            }
+            return t0 != 0;
+        }
+        if (static_cast<int>(msgReason) > 21) {
+            if (static_cast<unsigned int>(msgReason - 22) <= 11) {
+                u32 t1 = sInputManager::getInstance()->getKeyCommon(cControl::tblKey[static_cast<unsigned int>(msgReason - 22)], nKeyCustom::GET_TRG, nKeyCustom::MODE_CUSTOM, 0u);
+                return t1 != 0;
+            }
+        }
+    }
+    return false;
 }
 
-__attribute__((weak)) bool cControl::IsRepeat(nGUIExt::MSG_REASON msgReason) {
-    DDON_STUB("cControl::IsRepeat")
-    return {};
+bool cControl::IsRepeat(nGUIExt::MSG_REASON msgReason) {
+    if (static_cast<int>(msgReason) > -1) {
+        if (static_cast<unsigned int>(msgReason) <= 20) {
+            u32 t0 = sInputManager::getInstance()->getKeyCommon(cControl::tblBtn[msgReason], nKeyCustom::GET_REP, nKeyCustom::MODE_CUSTOM, 0u);
+            if (msgReason == nGUIExt::TRG_CANCEL) {
+                if (t0 == 0) {
+                    u32 t1 = sInputManager::getInstance()->getKeyCommon(nKeyCustom::KEY_CUSTOM_UI_MOUSE_CANCEL, nKeyCustom::GET_REP, nKeyCustom::MODE_CUSTOM, 0u);
+                    return t1 != 0;
+                }
+            }
+            return t0 != 0;
+        }
+        if (static_cast<int>(msgReason) > 21) {
+            if (static_cast<unsigned int>(msgReason - 22) <= 11) {
+                u32 t1 = sInputManager::getInstance()->getKeyCommon(cControl::tblKey[static_cast<unsigned int>(msgReason - 22)], nKeyCustom::GET_REP, nKeyCustom::MODE_CUSTOM, 0u);
+                return t1 != 0;
+            }
+        }
+    }
+    return false;
 }
 
-__attribute__((weak)) void cControl::resetMessageEvent() {
-    DDON_STUB("cControl::resetMessageEvent")
-    /* stub */
+void cControl::resetMessageEvent() {
+    for (s32 i = 0; i < 46; i++) {
+        messageEvent[i] = nullptr;
+        messageEventOOMT[i] = nullptr;
+    }
 }
 
 __attribute__((weak)) void cControl::updateButton(nGUIExt::MSG_REASON Reason, cControl::BUTTON_INFO bt) {
@@ -59,34 +118,34 @@ __attribute__((weak)) void cControl::updateButton(nGUIExt::MSG_REASON Reason, cC
     /* stub */
 }
 
-__attribute__((weak)) void cControl::checkLoop(u32 uKeyOnF, s32 sMoveDir, nGUIExt::MSG_REASON Reason, s32& sAddPos) {
-        if (mIsSetNoMoveEvent) {
-            if (!mEnableLoop && !mEnableTrgLoop) {
-                return;
-            }
-            if (getItemNum() < 2) {
-                return;
-            }
+void cControl::checkLoop(u32 uKeyOnF, s32 sMoveDir, nGUIExt::MSG_REASON Reason, s32& sAddPos) {
+    if (mIsSetNoMoveEvent) {
+        if (!mEnableLoop && !mEnableTrgLoop) {
+            return;
         }
-        if (getItemNum() < 2 || sMoveDir == 0) {
+        if (getItemNum() < 2) {
+            return;
+        }
+    }
+    if (getItemNum() < 2 || sMoveDir == 0) {
+        sAddPos = 0;
+        return;
+    }
+    if (mEnableLoop && (uKeyOnF & (KONF_TRG | KONF_REP))) {
+        return;
+    }
+    if (mEnableTrgLoop && (uKeyOnF & KONF_TRG)) {
+        return;
+    }
+    if (sMoveDir < 0) {
+        if (getCurrentPos() <= 0) {
             sAddPos = 0;
-            return;
         }
-        if (mEnableLoop && (uKeyOnF & (KONF_TRG | KONF_REP))) {
-            return;
+    } else {
+        if (getCurrentPos() >= getItemNum() - 1) {
+            sAddPos = 0;
         }
-        if (mEnableTrgLoop && (uKeyOnF & KONF_TRG)) {
-            return;
-        }
-        if (sMoveDir < 0) {
-            if (getCurrentPos() <= 0) {
-                sAddPos = 0;
-            }
-        } else {
-            if (getCurrentPos() >= getItemNum() - 1) {
-                sAddPos = 0;
-            }
-        }
+    }
 }
 
 bool cControl::isTabType() const {
@@ -97,9 +156,65 @@ s32 cControl::getInputDirection(nGUIExt::MSG_REASON Reason) const {
     return 0;
 }
 
-__attribute__((weak)) bool cControl::moveKey(nGUIExt::MSG_REASON reason) {
-    DDON_STUB("cControl::moveKey")
-    return {};
+bool cControl::moveKey(nGUIExt::MSG_REASON reason) {
+    struct Local {
+        static inline u32 checkKeyOn(cControl& self, nGUIExt::MSG_REASON msg) {
+            u32 ret = 0;
+            bool is_trigger = self.IsTrigger(msg);
+            bool is_repeat = self.IsRepeat(msg);
+            bool bMoveKey = false;
+            if (msg >= nGUIExt::BTN_START && msg < nGUIExt::BTN_END_EXT) {
+                switch (msg) {
+                case nGUIExt::TRG_UP:
+                case nGUIExt::TRG_DOWN:
+                case nGUIExt::TRG_LEFT:
+                case nGUIExt::TRG_RIGHT:
+                    bMoveKey = true;
+                    break;
+                case nGUIExt::TRG_LB:
+                case nGUIExt::TRG_RB:
+                    if (self.isTabType()) {
+                        bMoveKey = true;
+                    }
+                    break;
+                default:
+                    break;
+                }
+                if (!bMoveKey) {
+                    is_trigger |= self.mpParentGUI != nullptr && self.mpParentGUI->isBtnGuideInput(msg);
+                }
+            }
+            if (is_trigger || is_repeat) {
+                if (is_trigger) {
+                    ret |= KONF_ON | KONF_TRG;
+                }
+                if (is_repeat) {
+                    ret |= KONF_REP;
+                }
+                if (bMoveKey) {
+                    ret |= KONF_MOVEKEY;
+                    if (is_repeat && (self.mCtrlF & CTRLF_REPMOVE)) {
+                        ret |= KONF_ON;
+                    }
+                }
+            }
+            return ret;
+        }
+    };
+    bool is_move_end = false;
+    if (reason < sizeof(mKeyInfoBuff)) {
+        const u32 input_flags = Local::checkKeyOn(*this, reason);
+        mKeyInfoBuff[reason] = input_flags;
+        if (input_flags & KONF_ON) {
+            if (setkeyinfo(reason, input_flags)) {
+                sendMessage(reason, input_flags, getCurrentTag(), getCurrentTag(), -1, -1);
+            }
+            if (mSingleInputMode) {
+                is_move_end = !(mCtrlF & CTRLF_PRLLMOVE) || !(input_flags & KONF_MOVEKEY);
+            }
+        }
+    }
+    return is_move_end;
 }
 
 __attribute__((weak)) void cControl::moveKey() {
@@ -116,9 +231,52 @@ u32 cControl::addMouseTouchList(cGUIInstance* pInst, s32 sPos, u32 uMOType, u32 
     return addMouseTouchList(pInst, static_cast<cGUIObject*>(nullptr), sPos, static_cast<cGUIObject*>(nullptr), uMOType, uAnmType, -1);
 }
 
-__attribute__((weak)) u32 cControl::addMouseTouchList(cGUIInstance* pInst, cGUIObject* pObj, s32 sPos, cGUIObject* pObjMO, u32 uMOType, u32 uAnmType, s32 sClickVol) {
-    DDON_STUB("cControl::addMouseTouchList")
-    return {};
+u32 cControl::addMouseTouchList(cGUIInstance* pInst, cGUIObject* pObj, s32 sPos, cGUIObject* pObjMO, u32 uMOType, u32 uAnmType, s32 sClickVol) {
+    if (pInst != nullptr) {
+        cControl::cMouseExecution::cMouseTouchInfo* t0 = new (16u) cControl::cMouseExecution::cMouseTouchInfo;
+        if (t0 != nullptr) {
+            u32 t1 = mMouseExec.mMTI.mLength;
+            u32 t2 = mMouseExec.mMTI.mBufsiz;
+            if (t1 < t2) {
+                mMouseExec.mMTI.mLength = t1 + 1u;
+                mMouseExec.mMTI.mpArray[t1] = static_cast<MtObject*>(t0);
+                t0->mFlg = 0;
+                t0->mpInstMT = pInst;
+                t0->mpObjMT = pObj;
+                t0->mpObjMO = pObjMO;
+                t0->mPos = sPos;
+                t0->mMOType = uMOType;
+                t0->mAnmType = uAnmType;
+                t0->msgMT = nGUIExt::MOUSE_START;
+                t0->mClickVol = sClickVol;
+                return t1;
+            } else {
+                void* t3 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(t2 + 32u) * 8, 16u);
+                memset(t3, 0, static_cast<size_t>(t2 + 32u) * 8);
+                memcpy(t3, static_cast<const void*>(mMouseExec.mMTI.mpArray), static_cast<size_t>(mMouseExec.mMTI.mLength) * 8);
+                MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mMouseExec.mMTI.mpArray));
+                mMouseExec.mMTI.mpArray = static_cast<MtObject* *>(t3);
+                mMouseExec.mMTI.mBufsiz = t2 + 32u;
+                u32 t4 = mMouseExec.mMTI.mLength;
+                mMouseExec.mMTI.mLength = t4 + 1u;
+                mMouseExec.mMTI.mpArray[t4] = static_cast<MtObject*>(t0);
+                t0->mFlg = 0;
+                t0->mpInstMT = pInst;
+                t0->mpObjMT = pObj;
+                t0->mpObjMO = pObjMO;
+                t0->mPos = sPos;
+                t0->mMOType = uMOType;
+                t0->mAnmType = uAnmType;
+                t0->msgMT = nGUIExt::MOUSE_START;
+                t0->mClickVol = sClickVol;
+                return t4;
+            }
+        } else {
+            return 0xFFFFFFFF;
+        }
+    } else {
+        return 0xFFFFFFFF;
+    }
 }
 
 u32 cControl::addMouseTouchListLight(cGUIInstance* pInstHit, cGUIObject* pObjHit, s32 sPos, s32 sClickVol) {
@@ -126,7 +284,6 @@ u32 cControl::addMouseTouchListLight(cGUIInstance* pInstHit, cGUIObject* pObjHit
 }
 
 void cControl::clearMouseTouchList() {
-    // Approximate from the ELF
     if (mMouseExec.mMTI.mLength != 0) {
         u32 v0_0 = mMouseExec.mMTI.mLength;
         unsigned int i0_3 = 0;
@@ -157,67 +314,94 @@ void cControl::clearMouseTouchList() {
     mMouseExec.mMTI.mpArray = nullptr;
 }
 
-__attribute__((weak)) void cControl::eraseMouseTouchList(s32 sPos) {
-    DDON_STUB("cControl::eraseMouseTouchList")
-    /* stub */
+void cControl::eraseMouseTouchList(s32 sPos) {
+    for (u32 i = 0; i < this->mMouseExec.mMTI.length(); i++) {
+        if (this->mMouseExec.mMTI[i]->mPos == sPos) {
+            this->mMouseExec.mMTI.erase(i);
+            break;
+        }
+    }
 }
 
-__attribute__((weak)) void cControl::eraseMouseTouchListVol(s32 sClickVol) {
-    DDON_STUB("cControl::eraseMouseTouchListVol")
-    /* stub */
+void cControl::eraseMouseTouchListVol(s32 sClickVol) {
+    for (u32 i = 0; i < this->mMouseExec.mMTI.length(); i++) {
+        if (this->mMouseExec.mMTI[i]->mClickVol == sClickVol) {
+            this->mMouseExec.mMTI.erase(i);
+            break;
+        }
+    }
 }
 
-__attribute__((weak)) void cControl::eraseMouseTouchListPosVol(s32 sPos, s32 sClickVol) {
-    DDON_STUB("cControl::eraseMouseTouchListPosVol")
-    /* stub */
+void cControl::eraseMouseTouchListPosVol(s32 sPos, s32 sClickVol) {
+    for (u32 i = 0; i < this->mMouseExec.mMTI.length(); i++) {
+        if (this->mMouseExec.mMTI[i]->mClickVol == sClickVol && this->mMouseExec.mMTI[i]->mPos == sPos) {
+            this->mMouseExec.mMTI.erase(i);
+            break;
+        }
+    }
 }
 
 void cControl::setMouseTouchListPos(u32 uIdx, s32 sPos) {
-    // Approximate from the ELF
     if (uIdx < mMouseExec.mMTI.mLength) {
         *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mMouseExec.mMTI.getBuffer()[static_cast<int>(uIdx)]) + 56) = static_cast<unsigned int>(sPos);
     }
 }
 
-__attribute__((weak)) void cControl::setMouseTouchListMask(u32 uIdx, cGUIObject* pObjMask) {
-    DDON_STUB("cControl::setMouseTouchListMask")
-    /* stub */
+void cControl::setMouseTouchListMask(u32 uIdx, cGUIObject* pObjMask) {
+    if (uIdx < mMouseExec.mMTI.length()) {
+        mMouseExec.mMTI[uIdx]->mpObjMask = pObjMask;
+        if (pObjMask != nullptr) {
+            orMouseTouchListFlg(uIdx, 4);
+        } else {
+            clrMouseTouchListFlg(uIdx, 4);
+        }
+    }
 }
 
 s32 cControl::getMouseOverPos() const {
-    // Approximate from the ELF
     if (mMouseExec.mIsMouseOver) {
         if (mMouseExec.mMouseOverIndex < mMouseExec.mMTI.mLength) {
-            if (mMouseExec.mMTI.mpArray[mMouseExec.mMouseOverIndex] != nullptr) {
-                return static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mMouseExec.mMTI.mpArray[mMouseExec.mMouseOverIndex]) + 56));
+            const cMouseExecution::cMouseTouchInfo* pInfo = static_cast<const cMouseExecution::cMouseTouchInfo*>(mMouseExec.mMTI.mpArray[mMouseExec.mMouseOverIndex]);
+            if (pInfo != nullptr) {
+                return pInfo->mPos;
+            } else {
+                return -1;
             }
+        } else {
+            return -1;
         }
+    } else {
+        return -1;
     }
-    return -1;
 }
 
 s32 cControl::getMouseOverClickVol() const {
-    // Approximate from the ELF
     if (mMouseExec.mIsMouseOver) {
         if (mMouseExec.mMouseOverIndex < mMouseExec.mMTI.mLength) {
-            if (mMouseExec.mMTI.mpArray[mMouseExec.mMouseOverIndex] != nullptr) {
-                return static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mMouseExec.mMTI.mpArray[mMouseExec.mMouseOverIndex]) + 72));
+            const cMouseExecution::cMouseTouchInfo* pInfo = static_cast<const cMouseExecution::cMouseTouchInfo*>(mMouseExec.mMTI.mpArray[mMouseExec.mMouseOverIndex]);
+            if (pInfo != nullptr) {
+                return pInfo->mClickVol;
+            } else {
+                return -1;
             }
+        } else {
+            return -1;
         }
+    } else {
+        return -1;
     }
-    return -1;
 }
 
 void cControl::setMouseTouchListLimitedReason(u32 uIdx, u32 limitedReasonFlags) {
-    // Approximate from the ELF
     if (uIdx < mMouseExec.mMTI.mLength) {
         *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mMouseExec.mMTI.getBuffer()[static_cast<int>(uIdx)]) + 88) = limitedReasonFlags;
     }
 }
 
-__attribute__((weak)) void cControl::setMouseTouchListData(u32 uIdx, MtObject* pData) {
-    DDON_STUB("cControl::setMouseTouchListData")
-    /* stub */
+void cControl::setMouseTouchListData(u32 uIdx, MtObject* pData) {
+    if (uIdx < mMouseExec.mMTI.length()) {
+        mMouseExec.mMTI[uIdx]->mpData = pData;
+    }
 }
 
 void cControl::setUsePresetSE(bool bUse) {
@@ -286,7 +470,6 @@ bool cControl::isMouseMove() {
 }
 
 void cControl::setFocus(bool flag) {
-    // Approximate from the ELF
     mFocus = flag;
     cControl* t0 = mpChild;
     if (t0 != nullptr) {
@@ -328,12 +511,34 @@ void cControl::setTrgLoop(bool flag) {
     mEnableTrgLoop = flag;
 }
 
-__attribute__((weak)) void cControl::setCurrentPos(s32 sPos, bool bDisableLoop) {
-    DDON_STUB("cControl::setCurrentPos")
-    /* stub */
+void cControl::setCurrentPos(s32 sPos, bool bDisableLoop) {
+    if (mItemNum <= 0) {
+        return;
+    }
+    s32 sPosInit = sPos;
+    if (mItemNum < 2) {
+        sPos = 0;
+    }
+    if ((mEnableLoop || mEnableTrgLoop) && !bDisableLoop) {
+        sPos = sPos % mItemNum;
+        if (sPos < 0) {
+            sPos += mItemNum;
+        }
+    } else {
+        if (sPos < 0) {
+            sPos = 0;
+        }
+        if (sPos >= mItemNum) {
+            sPos = mItemNum - 1;
+        }
+    }
+    if (sPos != sPosInit || mCurrentPos != sPosInit) {
+        mOldPos = mCurrentPos;
+        mCurrentPos = sPos;
+    }
 }
 
-__attribute__((weak)) u32 cControl::resetItemNum(s32 num, const u32* tags, s32 pos) {
+u32 cControl::resetItemNum(s32 num, const u32* tags, s32 pos) {
     u32* t1 = mTags;
     u32 oldTag = mCurrentPos;
     if (t1 != nullptr) {
@@ -356,7 +561,6 @@ __attribute__((weak)) u32 cControl::resetItemNum(s32 num, const u32* tags, s32 p
 }
 
 void cControl::setParent(cControl* parent, s32 bind_pos) {
-    // Approximate from the ELF
     if (parent->mpChild != nullptr) {
         cControl* v0_0 = parent->mpChild;
         for (;;) {
@@ -374,9 +578,20 @@ void cControl::setParent(cControl* parent, s32 bind_pos) {
     mBindPos = bind_pos;
 }
 
-__attribute__((weak)) f32 cControl::getRatioMultiLine(s32 DispRange) const {
-    DDON_STUB("cControl::getRatioMultiLine")
-    return {};
+f32 cControl::getRatioMultiLine(s32 DispRange) const {
+    s32 scrollMaxNum;
+    if (mItemNum > DispRange) {
+        scrollMaxNum = mItemNum - DispRange + 1;
+    } else {
+        scrollMaxNum = 1;
+    }
+    if (mCurrentPos >= scrollMaxNum) {
+        return 1.0f;
+    }
+    if (scrollMaxNum < 2) {
+        return 0.0f;
+    }
+    return static_cast<f32>(mCurrentPos) / static_cast<f32>(scrollMaxNum - 1);
 }
 
 f32 cControl::getRatio() const {
@@ -388,7 +603,6 @@ f32 cControl::getRatio() const {
 }
 
 s32 cControl::getDetailPos() const {
-    // Approximate from the ELF
     if (mMouseExec.mIsMouseOver) {
         if (mMouseExec.mMouseOverIndex < mMouseExec.mMTI.mLength) {
             if (mMouseExec.mMTI.mpArray[mMouseExec.mMouseOverIndex] != nullptr) {
@@ -409,12 +623,71 @@ s32 cControl::getDetailPos() const {
 }
 
 cControl::cControl(s32 num, const u32* tags, s32 visible) {
-    DDON_STUB("cControl::cControl")
-    /* stub */
+    mCheckKeyNum = 17;
+    mTags = nullptr;
+    mItemNum = num;
+    mDebugMode = false;
+    if (tags != nullptr) {
+        mTags = static_cast<u32*>(cUnit::getAllocator()->memAlloc(sizeof(u32) * mItemNum, 16));
+        memcpy(mTags, tags, sizeof(u32) * mItemNum);
+    }
+    mFocus = false;
+    mSingleInputMode = true;
+    mEnableLoop = false;
+    mEnableTrgLoop = true;
+    mMovePosAuto = true;
+    mMovePosMW = false;
+    mpParentGUI = nullptr;
+    mCurrentPos = 0;
+    mOldPos = 0;
+    mpChild = nullptr;
+    mpNext = nullptr;
+    for (u32 i = 0; i < 8; i++) {
+        mMessageQueue[i].reason = nGUIExt::BTN_START;
+        mMessageQueue[i].flags = 0;
+        mMessageQueue[i].current = 0;
+        mMessageQueue[i].old = 0;
+        mMessageQueue[i].pSender = nullptr;
+        mMessageQueue[i].pData = nullptr;
+        mMessageQueue[i].changeSE = 0xffffffffu;
+    }
+    mQueueReadIndex = 0;
+    mQueueWriteIndex = 0;
+    mBindPos = -1;
+    mAutoDispatch = false;
+    mpParent = nullptr;
+    mIsEnableLimitLeft = false;
+    mDebugMode = false;
+    for (u32 i = 0; i < 46; i++) {
+        mIsEnableMsgEv[i] = true;
+    }
+    mCtrlF = 0;
+    memset(mpMessageEventData, 0, sizeof(mpMessageEventData));
+    memset(mpMessageEventDataOOMT, 0, sizeof(mpMessageEventDataOOMT));
+    memset(mKeyInfoBuff, 0, sizeof(mKeyInfoBuff));
+    mUsePresetSE = false;
+    for (u32 i = 0; i < 50; i++) {
+        mTblPresetSE[i] = 0;
+    }
+    mSpdUpChkCnt = 0;
+    mSpdUpChk = 0;
+    mSpdUpAdd = 0;
+    mSpdUpAddAdd = 0;
+    mSpdUpAddMax = 0;
+    setPresetSE(4, 4);
+    setPresetSE(5, 5);
+    setPresetSE(0x2f, 0x14);
+    setPresetSE(0x30, 0x14);
+    mName = "";
+    mMouseExec.setParentCtrl(this);
+    resetMessageEvent();
+    setCtrlF(3);
+    mIsExecuteMsgEvent = false;
+    mIsSetNoMoveEvent = true;
+    mReserveAddKey = 0;
 }
 
 cControl::~cControl() {
-    // Approximate from the ELF
     if (mTags == nullptr) {
         return;
     }

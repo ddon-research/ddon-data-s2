@@ -158,6 +158,9 @@ inline cShlParamFireWallCtrl::cShlParamFireWallCtrl() {
     this->epvNoLight = -1;
 }
 
+inline cShlParamFireWallCtrl::~cShlParamFireWallCtrl() {
+}
+
 inline void* uShlFireWallCtrl::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -165,6 +168,25 @@ inline void* uShlFireWallCtrl::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline void* uShlFireWallCtrl::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uShlFireWallCtrl::DTI)->memAlloc(sz, align, ::uShlFireWallCtrl::DTI.::MtDTI::getID());
+}
+
+inline uShlFireWallCtrl::uShlFireWallCtrl() {
+    mFrame = 0.0f;
+    mRNoFireWall = 0;
+    mWallNum = 0;
+    mWaitFrame = 0.0f;
+    for (u32 i = 0; i < 10; i++) {
+        mWallPos[i].x = 0.0f;
+        mWallPos[i].y = 0.0f;
+        mWallPos[i].z = 0.0f;
+    }
+    for (u32 i = 0; i < 10; i++) {
+        mWallWait[i] = -1.0f;
+    }
+}
 
 inline void* cShlParamFireWallCtrl::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cShlParamFireWallCtrl::DTI)->memAlloc(sz, align, ::cShlParamFireWallCtrl::DTI.::MtDTI::getID());

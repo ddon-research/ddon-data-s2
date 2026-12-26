@@ -41,6 +41,7 @@ class rScheduler;
 class rSoundAreaInfo;
 class rStageJoint;
 class rZone;
+class sWorldOffset;
 struct stStageSplitData;
 class uGrassReceiver;
 class uScheduler;
@@ -69,6 +70,7 @@ using u8 = unsigned char;
 
 class uStageJointMdl : public uCoord
 {
+    friend class uStageJointCtrl;
 public:
     enum
     {
@@ -192,6 +194,7 @@ public:
 
 class uStageJointCtrl : public cUnit
 {
+    friend class sWorldOffset;
 public:
     enum
     {
@@ -317,6 +320,9 @@ inline void* uStageJointCtrl::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline uStageJointCtrl::~uStageJointCtrl() {
+}
+
 inline s32 uStageJointCtrl::getPlayerCurrentAreaNo() const {
     return this->mPlayerCurrentAreaNo;
 }
@@ -336,10 +342,6 @@ inline void* uStageJointMdl::operator new(size_t sz, void* p_addr) {
 inline uStageJointMdl::~uStageJointMdl() {
 }
 
-inline bool uStageJointMdl::isSetResource() {
-    return this->mIsSetResource;
-}
-
 inline uScheduler* uStageJointMdl::getLightSdl() const {
     return this->mpLightSchdl;
 }
@@ -347,6 +349,92 @@ inline uScheduler* uStageJointMdl::getLightSdl() const {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cContextInterface.h"
+#include "../../XFramework/cZoneLayout.h"
+#include "sArchiveManager.h"
+#include "sContextManager.h"
+#include "sPlayerManager.h"
+#include "uPlayer.h"
+
+inline MtVector3 uStageJointCtrl::getMyPlayerPos() {
+    MtVector3 pos = MtVector3::Zero;
+    uPlayer* pPlayer = sPlayerManager::getInstance()->getMyPlayer();
+    if (pPlayer != nullptr) {
+        pos = pPlayer->getWorldPos();
+    } else {
+        cContextInstHm* pContext = sContextManager::getInstance()->getContextMyPlayer();
+        if (pContext != nullptr) {
+            pos = cContextInterface::getNetPos(pContext, nullptr);
+        }
+    }
+    return pos;
+}
+
+inline MtAllocator* uStageJointMdl::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uStageJointMdl::DTI);
+}
+
+inline uSoundOcclusion* uStageJointMdl::getSoundOcclusion() {
+    return mpSoundOcclusion;
+}
+
+inline void uStageJointMdl::initializeVariables() {
+    mAreaNo = -1;
+    mpMdlRsrc = nullptr;
+    mpMdlSchdl = nullptr;
+    mpLightSdlRsrc = nullptr;
+    mpLightSchdl = nullptr;
+    mpPlantTree = nullptr;
+    mpSoundAreaInfo = nullptr;
+    mpSoundTrigger = nullptr;
+    mpSoundGenerator = nullptr;
+    mpSoundOcclusion = nullptr;
+    mIsSetResource = false;
+    mIsSetTree = false;
+    mpParent = nullptr;
+    mArcTicket = sArchiveManager::INVALID_TICKET;
+    for (u32 i = 0; i < 3; i++) {
+        mScrSbcHandle[i] = 0xffffffffu;
+        mEffSbcHandle[i] = 0xffffffffu;
+    }
+    mSbcStatus = 0;
+    mTreeRno = 0;
+    mpEfcColorZone = nullptr;
+    mpEfcCtrlZone = nullptr;
+    mEfcColorHandle = cZoneLayout::INVALID_HANDLE;
+    mEfcCtrlHandle = cZoneLayout::INVALID_HANDLE;
+    mLightAndFogZoneHandle = cZoneLayout::INVALID_HANDLE;
+    for (u32 i = 0; i < 3; i++) {
+        mZoneUnitCtrlHandle[i] = cZoneLayout::INVALID_HANDLE;
+    }
+    mZoneStatusHandle = cZoneLayout::INVALID_HANDLE;
+    mGrassReceiverTime = 0;
+    mpGrassReceiver = nullptr;
+    mSceArray.setAutoDelete(false);
+    mSceArray.clear(true);
+    mpSbcGeometry = nullptr;
+    mpInfo = nullptr;
+}
+
+inline bool uStageJointMdl::isPersistentArea() const {
+    return mAreaNo == rStageJoint::PERSISTENT_MDL_AREA_NO;
+}
+
+inline bool uStageJointMdl::isSetResource() {
+    return mIsSetResource && mSbcStatus == 2;
+}
+
+inline void* uStageJointMdl::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uStageJointMdl::DTI.getID());
+}
+
+inline void uStageJointMdl::setSbcStatus(u32 st) {
+    mSbcStatus = st;
+}
+
+inline uStageJointMdl::uStageJointMdl() {
+    initializeVariables();
+}
 
 inline MtAllocator* uStageJointCtrl::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uStageJointCtrl::DTI);

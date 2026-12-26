@@ -224,6 +224,48 @@ inline void* cParticleNodeInfinite::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+#include "cParticle.h"
+
+inline cParticle* cParticleNode::getCoreParticle() {
+    return reinterpret_cast<cParticle*>(mpParticleBuff);
+}
+
+inline cParticleLifeCommon* cParticleNode::getCoreParticleLifeCommon() {
+    return reinterpret_cast<cParticleLifeCommon*>(mpParticleBuff + sizeof(cParticle));
+}
+
+inline u32 cParticleNode::getNodeDrawType() const {
+    return (mNodeLoopFlag != 0 || (mNodeLoopCtr != 0 && mNodeLoopCtr < mNodeLoopNum)) ? mNodeDrawType + NODE_DRAW_TYPE_LOOP_OFS : mNodeDrawType;
+}
+
+inline void cParticleNode::initNodeLoop() {
+    if (mNodeLoopNum) {
+        mNodeLoopCtr = mNodeLoopNum - 1;
+        mNodeLoopFlag = 0;
+    } else {
+        mNodeLoopCtr = 0;
+        mNodeLoopFlag = 1;
+    }
+    mTime = mLoopStartFlag ? 0.0f : -1.0f;
+    for (s32 ctr = 0; ctr < 8; ctr++) {
+        mDrawVolume[ctr] = 1.0f;
+    }
+}
+
+inline void cParticleNode::setDrawVolume(f32 Volume) {
+    // unproven
+    for (u32 i = 0; i < 8; i++) {
+        mDrawVolume[i] = Volume;
+    }
+}
+
+inline void cParticleNodeInfinite::initInfNodeLoop() {
+    mNodeLoopCtr = 0;
+    mNodeLoopFlag = 1;
+    for (s32 ctr = 0; ctr < 8; ctr++) {
+        mDrawVolume[ctr] = 1.0f;
+    }
+}
 
 inline void cParticleNode::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cParticleNode::DTI)->memFree(p_addr);

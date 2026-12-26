@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "cQuestSvRequestManager.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -13,7 +14,10 @@
 #include "cQuestFunctionManagerBAse.h"
 #include "cQuestResourceLoadManager.h"
 #include "cQuestSvRequest.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nQuest.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "sContextManager.h"
 #include "../../XFramework/sGUI.h"
 #include "sGUIExt.h"
@@ -49,13 +53,30 @@ void cQuestSvRequestManager::popRequest(const MtObject* pFromClass) {
     sQuestManagerExt::getInstance()->csUnlock();
 }
 
-__attribute__((weak)) bool cQuestSvRequestManager::hasRequest(const MtObject* pFromClass) {
-    DDON_STUB("cQuestSvRequestManager::hasRequest")
-    return {};
+bool cQuestSvRequestManager::hasRequest(const MtObject* pFromClass) {
+    sQuestManagerExt::getInstance()->csLock();
+    cQuestSvRequestManager* v0_12 = sQuestManagerExt::getInstance()->getQuestSvRequestMgr();
+    u32 v0_11 = v0_12->mQuestSvRequestQueue.mLength;
+    if (v0_11 != 0) {
+        for (unsigned int i0_10 = 0;;) {
+            if (v0_12->mQuestSvRequestQueue.mpArray[i0_10] != nullptr) {
+                if (pFromClass == static_cast<cQuestSvRequest*>(v0_12->mQuestSvRequestQueue.mpArray[i0_10])->getFromClass()) {
+                    sQuestManagerExt::getInstance()->csUnlock();
+                    return true;
+                }
+            }
+            if ((i0_10 + 1u) < v0_11) {
+                i0_10 = i0_10 + 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    sQuestManagerExt::getInstance()->csUnlock();
+    return false;
 }
 
 bool cQuestSvRequestManager::canRequest(bool isDispAnnounce) {
-    // Approximate from the ELF
     sNetwork* t0 = sNetwork::getInstance();
     cNetGameServer* t1 = static_cast<sNetworkExt*>(t0)->getGameServer();
     sNetworkExt::NET_STAT t2 = t1->mStatus[43];
@@ -82,6 +103,7 @@ bool cQuestSvRequestManager::canRequest(bool isDispAnnounce) {
         sContextManager* t7 = sContextManager::getInstance();
         cContextInstHm* t8 = t7->getContextPartyPlayerIndex(i, true);
         if (t8 != nullptr) {
+            u8 t10 = t8->mIsValid;
             if ((t8->mIsValid & 1) != 0) {
                 if ((t8->mIsValid & 11) != 11) {
                     if (isDispAnnounce) {
@@ -110,8 +132,7 @@ bool cQuestSvRequestManager::canReqQuestProgres() const {
     return (mpQuestProgressReq == nullptr) && (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mStatus[43] != sNetworkExt::NET_STAT_REQ);
 }
 
-__attribute__((weak)) cQuestSvRequestManager& cQuestSvRequestManager::pushRequest(cQuestSvRequest* pSvReq) {
-    // Approximate from the ELF
+cQuestSvRequestManager& cQuestSvRequestManager::pushRequest(cQuestSvRequest* pSvReq) {
     if (pSvReq != nullptr) {
         const MtDTI& t0 = pSvReq->getDTI();
         MT_CTSTR v0_1 = cQuestSvReqQuestProgress::DTI.mName;
@@ -166,23 +187,71 @@ __attribute__((weak)) cQuestSvRequestManager& cQuestSvRequestManager::pushReques
     return *this;
 }
 
-__attribute__((weak)) cQuestSvRequestManager& cQuestSvRequestManager::removeRequest(const MtObject* pFromClass) {
-    DDON_STUB("cQuestSvRequestManager::removeRequest")
-    __builtin_unreachable();
+cQuestSvRequestManager& cQuestSvRequestManager::removeRequest(const MtObject* pFromClass) {
+    u32 num = mQuestSvRequestQueue.length();
+    for (u32 i = 0; i < num; i++) {
+        cQuestSvRequest* pReq = mQuestSvRequestQueue[i];
+        if (pReq == nullptr) {
+            continue;
+        }
+        if (pReq->getFromClass() != pFromClass) {
+            continue;
+        }
+        if (i == 0) {
+            pReq->setFromClass(nullptr);
+        } else {
+            pReq->setFromClass(nullptr);
+            if (pReq == mpQuestProgressReq) {
+                mpQuestProgressReq = nullptr;
+            }
+            pReq->resetParam();
+            mQuestSvRequestQueue.erase(pReq);
+            num--;
+            i--;
+        }
+    }
+    return *this;
 }
 
-__attribute__((weak)) void cQuestSvRequestManager::updateRequest() {
-    DDON_STUB("cQuestSvRequestManager::updateRequest")
-    /* stub */
+void cQuestSvRequestManager::updateRequest() {
+    if (mQuestSvRequestQueue.length() == 0) {
+        return;
+    }
+    const u32 ELAPSED_TIME_LIMIT = 60;
+    cQuestSvRequest* pSvReq = mQuestSvRequestQueue[0];
+    if (pSvReq->isDelete()) {
+        mQuesetRequestElapsedTime = sMain::getInstance()->getFps() * ELAPSED_TIME_LIMIT;
+        if (pSvReq == mpQuestProgressReq) {
+            mpQuestProgressReq = nullptr;
+        }
+        mQuestSvRequestQueue.erase(pSvReq);
+    } else {
+        pSvReq->move();
+        mQuesetRequestElapsedTime -= sMain::getInstance()->getDeltaTime();
+    }
 }
 
-__attribute__((weak)) void cQuestSvRequestManager::deleteRequestQueue(nQuest::SCHEDULE_ID scheduleId) {
-    DDON_STUB("cQuestSvRequestManager::deleteRequestQueue")
-    /* stub */
+void cQuestSvRequestManager::deleteRequestQueue(nQuest::SCHEDULE_ID scheduleId) {
+    if (scheduleId == nQuest::INVALID_SCHEDULE_ID) {
+        return;
+    }
+    u32 queueNum = mQuestSvRequestQueue.length();
+    for (u32 i = 0; i < queueNum;) {
+        cQuestSvRequest* pSvReq = mQuestSvRequestQueue[i];
+        if (pSvReq->isScheduleIdSame(scheduleId)) {
+            if (pSvReq == mpQuestProgressReq) {
+                mpQuestProgressReq = nullptr;
+            }
+            pSvReq->resetParam();
+            mQuestSvRequestQueue.erase(pSvReq);
+            queueNum--;
+        } else {
+            i++;
+        }
+    }
 }
 
 void cQuestSvRequestManager::release() {
-    // Approximate from the ELF
     mpQuestProgressReq = nullptr;
     if (mQuestSvRequestQueue.mLength != 0) {
         u32 v0_0 = mQuestSvRequestQueue.mLength;
@@ -273,7 +342,6 @@ cQuestSvRequestManager::cQuestSvRequestManager() : mQuesetRequestElapsedTime(0.0
 }
 
 cQuestSvRequestManager::~cQuestSvRequestManager() {
-    // Approximate from the ELF
     mpQuestProgressReq = nullptr;
     if (mQuestSvRequestQueue.mLength != 0) {
         u32 v0_0 = mQuestSvRequestQueue.mLength;
@@ -302,7 +370,7 @@ cQuestSvRequestManager::~cQuestSvRequestManager() {
     mQuestSvRequestQueue.mLength = 0;
 }
 
-__attribute__((weak)) void cQuestSvRequestManager::createProperty(MtPropertyList& s) {
+void cQuestSvRequestManager::createProperty(MtPropertyList& s) {
 }
 
 MtUI* cQuestSvRequestManager::createUI(MtProperty& prop) {

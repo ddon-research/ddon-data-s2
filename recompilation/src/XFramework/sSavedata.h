@@ -27,6 +27,7 @@ struct SceSaveDataIcon;
 struct SceSaveDataTitleId;
 struct _SceKernelSema;
 class cSystemCheck;
+class sGame;
 class sSavedataExt;
 class uGUIOption;
 
@@ -64,6 +65,7 @@ using u8 = unsigned char;
 class sSavedata : public cSystem
 {
     friend class cSystemCheck;
+    friend class sGame;
     friend class sSavedataExt;
     friend class uGUIOption;
 public:
@@ -379,6 +381,18 @@ inline sSavedata::RESULT sSavedata::getResult() const {
     return this->mResult;
 }
 
+inline void sSavedata::resetFingerprint() {
+    if (this->mFingerprint != nullptr) {
+        ::operator delete(static_cast<void*>(this->mFingerprint));
+        this->mFingerprint = nullptr;
+    }
+    if (this->mTitleId == nullptr) {
+        return;
+    }
+    ::operator delete(static_cast<void*>(this->mTitleId));
+    this->mTitleId = nullptr;
+}
+
 inline SceUserServiceUserId sSavedata::getUserId() const {
     return this->mUserId;
 }
@@ -398,6 +412,28 @@ inline void sSavedata::setListSaveCanCreateNum(u32 Num) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+#include <algorithm>
+inline void sSavedata::setNewItemTitle(const MT_CTSTR newItemTitle) {
+    mNewItemTitle = newItemTitle;
+}
+
+inline void sSavedata::setSaveDataDir(const MT_CTSTR saveDataName) {
+    mSaveDataDirName = saveDataName;
+}
+
+inline void sSavedata::setTitle(const MT_CTSTR title) {
+    mParamTitle = title;
+}
+
+inline void sSavedata::setUseSearchCond(const bool flag) {
+    mUseSearchCond = flag;
+}
+
+inline bool sSavedata::LessKey::operator()(const sSavedata::KEYTABLE& pkey0, const sSavedata::KEYTABLE& pkey1) {
+    // unproven
+    return pkey0.hash < pkey1.hash;
+}
 
 inline void sSavedata::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sSavedata::DTI)->memFree(p_addr);

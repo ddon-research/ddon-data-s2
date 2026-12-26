@@ -18,8 +18,7 @@ const MtDTI& rSoundSimpleCurve::getDTI() const {
     return rSoundSimpleCurve::DTI;
 }
 
-__attribute__((noinline)) rSoundSimpleCurve::~rSoundSimpleCurve() {
-    // Approximate from the ELF
+rSoundSimpleCurve::~rSoundSimpleCurve() {
     if (mElementArray.mLength != 0) {
         u32 v0_0 = mElementArray.mLength;
         unsigned int i0_3 = 0;
@@ -88,23 +87,100 @@ __attribute__((weak)) f32 rSoundSimpleCurve::getValue(f32 xPos, bool reverse, u3
     return {};
 }
 
-__attribute__((weak)) f32 rSoundSimpleCurve::getValueHermite(f32 xPos, bool reverse) {
-    DDON_STUB("rSoundSimpleCurve::getValueHermite")
-    return {};
+f32 rSoundSimpleCurve::getValueHermite(f32 xPos, bool reverse) {
+    if (reverse) {
+        xPos = 1.0f - xPos;
+    }
+    if (xPos < 0.0f || xPos > 1.0f) {
+        return -1.0f;
+    }
+    if (mpX == nullptr || mpY == nullptr) {
+        return -1.0f;
+    }
+    u32 len = getElementNumAll();
+    s32 n = 0;
+    for (u32 i = 0; i < len; i++) {
+        if (mpX[i] >= xPos) {
+            n = i - 1;
+            break;
+        }
+    }
+    f32 y0 = mpY[n];
+    f32 y1 = mpY[n + 1];
+    f32 dt = mpX[n + 1] - mpX[n];
+    f32 d0, d1;
+    if (n != 0) {
+        f32 ym = mpY[n - 1];
+        d0 = (y1 - (ym + (y0 - ym) * (1.0f - dt / (mpX[n] - mpX[n - 1])))) * 0.5f;
+    } else {
+        d0 = y1 - y0;
+    }
+    if (mpX[n + 1] != 1.0f) {
+        f32 y2 = mpY[n + 2];
+        d1 = (y1 + (y2 - y1) * (dt / (mpX[n + 2] - mpX[n + 1])) - y0) * 0.5f;
+    } else {
+        d1 = y1 - y0;
+    }
+    f32 t1 = (xPos - mpX[n]) / dt;
+    f32 t2 = t1 * t1;
+    f32 t3 = t1 * t2;
+    f32 v = (2.0f * y0 + -2.0f * y1 + d0 + d1) * t3 + (-3.0f * y0 + 3.0f * y1 + -2.0f * d0 - d1) * t2 + d0 * t1 + y0;
+    v = v < 1.0f ? v : 1.0f;
+    return v > 0.0f ? v : 0.0f;
 }
 
-__attribute__((weak)) void rSoundSimpleCurve::updateData() {
-    DDON_STUB("rSoundSimpleCurve::updateData")
-    /* stub */
+void rSoundSimpleCurve::updateData() {
+    f32* t0 = mpX;
+    if (t0 != nullptr) {
+        if (mpY != nullptr) {
+            u32 elNum = getElementNum();
+            if ((static_cast<unsigned int>(MtMemoryAllocator::getAllocator(rSoundSimpleCurve::DTI)->memSize(static_cast<void*>(t0))) >> 2) < (elNum + 2u)) {
+                f32* t1 = mpX;
+                MtMemoryAllocator::getAllocator(rSoundSimpleCurve::DTI)->memFree(static_cast<void*>(t1));
+                void* t2 = MtMemoryAllocator::getAllocator(rSoundSimpleCurve::DTI)->memAlloc((elNum * 4u) + 8u, 16u);
+                mpX = static_cast<f32*>(t2);
+                *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t2) + 0) = 0;
+            }
+            f32* t3 = mpY;
+            if ((static_cast<unsigned int>(MtMemoryAllocator::getAllocator(rSoundSimpleCurve::DTI)->memSize(static_cast<void*>(t3))) >> 2) < (elNum + 2u)) {
+                f32* t4 = mpY;
+                MtMemoryAllocator::getAllocator(rSoundSimpleCurve::DTI)->memFree(static_cast<void*>(t4));
+                void* t5 = MtMemoryAllocator::getAllocator(rSoundSimpleCurve::DTI)->memAlloc((elNum * 4u) + 8u, 16u);
+                mpY = static_cast<f32*>(t5);
+                *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t5) + 0) = 0;
+            }
+            u32 v3_0;
+            if (elNum == 0) {
+                v3_0 = 1;
+            } else {
+                MtObject* * v0_0 = mElementArray.getBuffer();
+                for (unsigned int i0_1 = 0;;) {
+                    MtObject* t6 = v0_0[static_cast<int>(i0_1)];
+                    if (t6 != nullptr) {
+                        Element* pElement = static_cast<Element*>(t6);
+                        mpX[i0_1 + 1u] = pElement->mX;
+                        mpY[i0_1 + 1u] = pElement->mY;
+                    }
+                    if (elNum != (i0_1 + 1u)) {
+                        i0_1 += 1u;
+                    } else {
+                        break;
+                    }
+                }
+                v3_0 = elNum + 1u;
+            }
+            mpX[v3_0] = 1.0f;
+            mpY[v3_0] = 1.0f;
+        }
+    }
 }
 
 inline rSoundSimpleCurve::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 rSoundSimpleCurve::MyDTI rSoundSimpleCurve::DTI("rSoundSimpleCurve", &::cResource::DTI, 160ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* rSoundSimpleCurve::MyDTI::newInstance() const {
-    DDON_STUB("rSoundSimpleCurve::MyDTI::newInstance")
-    return nullptr;
+MtObject* rSoundSimpleCurve::MyDTI::newInstance() const {
+    return new (16u) rSoundSimpleCurve;
 }
 
 const MtDTI& rSoundSimpleCurve::Element::getDTI() const {

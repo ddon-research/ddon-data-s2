@@ -120,3 +120,7 @@ inline s32 cSetInfoCoord::getAreaHitNo() const {
 inline void* cSetInfoCoord::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cSetInfoCoord::DTI)->memAlloc(sz, align, ::cSetInfoCoord::DTI.::MtDTI::getID());
 }
+
+inline void cSetInfoCoord::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cSetInfoCoord::DTI)->memFree(p_addr);
+}

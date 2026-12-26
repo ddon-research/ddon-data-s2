@@ -39,9 +39,7 @@ bool cQuestEventArgEntryParty::isPawn() const {
     return mIsPawn;
 }
 
-cQuestEventArgEntryParty::cQuestEventArgEntryParty(u32 characterId, bool isPawn) {
-    DDON_STUB("cQuestEventArgEntryParty::cQuestEventArgEntryParty")
-    /* stub */
+cQuestEventArgEntryParty::cQuestEventArgEntryParty(u32 characterId, bool isPawn) : mCharacterId(characterId), mIsPawn(isPawn) {
 }
 
 cQuestEventArgEntryParty::~cQuestEventArgEntryParty() {
@@ -51,9 +49,8 @@ inline cQuestEventArgEntryParty::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, si
 
 cQuestEventArgEntryParty::MyDTI cQuestEventArgEntryParty::DTI("cQuestEventArgEntryParty", &::cQuestEventArg::DTI, 16ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cQuestEventArgEntryParty::MyDTI::newInstance() const {
-    DDON_STUB("cQuestEventArgEntryParty::MyDTI::newInstance")
-    return nullptr;
+MtObject* cQuestEventArgEntryParty::MyDTI::newInstance() const {
+    return new (16u) cQuestEventArgEntryParty;
 }
 
 const MtDTI& cQuestEventArgLeaveParty::getDTI() const {
@@ -68,9 +65,7 @@ bool cQuestEventArgLeaveParty::isPawn() const {
     return mIsPawn;
 }
 
-cQuestEventArgLeaveParty::cQuestEventArgLeaveParty(u32 characterId, bool isPawn) {
-    DDON_STUB("cQuestEventArgLeaveParty::cQuestEventArgLeaveParty")
-    /* stub */
+cQuestEventArgLeaveParty::cQuestEventArgLeaveParty(u32 characterId, bool isPawn) : mCharacterId(characterId), mIsPawn(isPawn) {
 }
 
 cQuestEventArgLeaveParty::~cQuestEventArgLeaveParty() {
@@ -80,8 +75,7 @@ inline cQuestEventArgLeaveParty::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, si
 
 cQuestEventArgLeaveParty::MyDTI cQuestEventArgLeaveParty::DTI("cQuestEventArgLeaveParty", &::cQuestEventArg::DTI, 16ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cQuestEventArgLeaveParty::MyDTI::newInstance() const {
-    DDON_STUB("cQuestEventArgLeaveParty::MyDTI::newInstance")
-    return nullptr;
+MtObject* cQuestEventArgLeaveParty::MyDTI::newInstance() const {
+    return new (16u) cQuestEventArgLeaveParty;
 }
 

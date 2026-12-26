@@ -1,12 +1,13 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <stdio.h>
+#include <system_error>
 #include "cpJob08.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
+#include "cActList.h"
 #include "cBlowShrinkDmInfo.h"
 #include "cContextInterface.h"
 #include "cContextPlayerInfo.h"
@@ -15,16 +16,18 @@
 #include "cOcdDamageInfo.h"
 #include "../../XFramework/cResource.h"
 #include "cpActionManager.h"
-#include "cpComponent.h"
 #include "cpEffectProvider.h"
 #include "cpJobBase.h"
 #include "cpKeepAtkAdjust.h"
 #include "cpKeyCommand.h"
 #include "cpObjCollision.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nHumanBow.h"
 #include "nHumanMsg.h"
 #include "nKeyCommand.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rAttackParam.h"
 #include "rEffectProvider.h"
 #include "../../XFramework/rSoundRequest.h"
@@ -37,6 +40,9 @@
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
+
+namespace nHuman { extern const cActList HumanJob08BaseActList[9]; }
+namespace nHuman { extern const cActList HumanJob08CustomActList[16]; }
 
 nKeyCommand::stKeyCommand Job08BaseActCommand[10] = {
     {8192, 4294967295, 4, 2, 0, 1, 0, 1, 2, 2, 0, 0, 255, false},
@@ -67,13 +73,23 @@ void* cpJob08::operator new(size_t sz, u32 align) {
     return cpJob08::getAllocator()->memAlloc(sz, align, cpJob08::DTI.getID());
 }
 
-cpJob08::cpJob08() {
-    DDON_STUB("cpJob08::cpJob08")
-    /* stub */
+cpJob08::cpJob08() : mpCstmSkillShlSeList() {
+    mIsCs12End = false;
+    mCs12Stamina = 0.0f;
+    mAirHealCnt = 0;
+    mIsLockChargeFinish = false;
+    mSlaveLockOnStep = nHumanBow::MGC_BOW_CHARGE_0;
+    mpEfcElement = nullptr;
+    mpShlCommonSe = nullptr;
+    mIsJustLockOn = false;
+    mLockOnRange = 0;
+    mLockOnCharge2Max = 0.0f;
+    mLockOnChargeTime = 0.0f;
+    mLockOnStep = nHumanBow::MGC_BOW_CHARGE_0;
+    mLockOnCharge1Max = 0.0f;
 }
 
-__attribute__((noinline)) cpJob08::~cpJob08() {
-    // Approximate from the ELF
+cpJob08::~cpJob08() {
     if (mpCstmSkillShlSeList.elems[0] != nullptr) {
         mpCstmSkillShlSeList.elems[0]->cResource::release();
         mpCstmSkillShlSeList.elems[0] = nullptr;
@@ -146,9 +162,41 @@ void cpJob08::updateEfcHandle() {
     mpEfcElement = nullptr;
 }
 
-__attribute__((weak)) void cpJob08::setupJobData() {
-    DDON_STUB("cpJob08::setupJobData")
-    /* stub */
+void cpJob08::setupJobData() {
+    this->cpJobBase::setupJobData();
+    if (mpHuman == nullptr) {
+        return;
+    }
+    mpHuman->getActMgrPtr()->setActionList(1u, nHuman::HumanJob08CustomActList, static_cast<rActionParam*>(nullptr));
+    mpHuman->getActMgrPtr()->setActionList(2u, nHuman::HumanJob08BaseActList, static_cast<rActionParam*>(nullptr));
+    setJobMotion("job08", "RES_ID_M0008_CO_LMT", 768u);
+    setJobMotion("job08", "RES_ID_M0008_AT_LMT", 1024u);
+    setJobMotionParam("job08", "RES_ID_M0008_CO_MOTPARAM", 768u);
+    setJobMotionParam("job08", "RES_ID_M0008_AT_MOTPARAM", 1024u);
+    setJobParam("job08", "RES_ID_JOB08PARAM_AJP");
+    setJumpParam("job08", "RES_ID_JOB08JMPPARAM_JMP");
+    setCollision("job08", "RES_ID_JOB08_ATK_COL", 1u);
+    setShlParam("job08", "RES_ID_JOB08_SHL");
+    setEpvData("job08", "RES_ID_P_PL0008_EPV");
+    setJobSe("job08", "RES_ID_JOB_08_SRQR");
+    setStaminaParam("job08", "RES_ID_JOB08_SDT");
+    if (mpHuman->mpKeyCommand != nullptr) {
+        mpHuman->mpKeyCommand->setCommandTbl(1, Job08BaseActCommand);
+        mpHuman->mpKeyCommand->setCommandTbl(0, Job08CustomSkillCommand);
+        mpHuman->mpKeyCommand->mpFuncCmdTbl.elems[0] = Job08FuncCommandTbl;
+    }
+    if (mpHuman->isMaster()) {
+        setCameraParam("job08", "RES_ID_PL08_CPL");
+    }
+    sPlayerManager::getInstance()->createBowActParamList(nHumanBow::BOW_ACT_MAGIC);
+    if (mpShlCommonSe != nullptr) {
+        return;
+    }
+    cResource* pRes = sArchiveManager::getInstance()->createRes("job08", "RES_ID_SHL_JOB_08_NORM_SRQR", 1u, false);
+    if (pRes == nullptr) {
+        return;
+    }
+    mpShlCommonSe = static_cast<rSoundRequest*>(pRes);
 }
 
 void cpJob08::setupCustomData(u32 csId, u32 index) {
@@ -197,7 +245,6 @@ void cpJob08::makeHealedAttackInfo(cHitInfoAfter* pHitInfo) {
 }
 
 void cpJob08::callbackAttack(cHitInfo* pHitInfo) {
-    // Approximate from the ELF
     uDDOModel* t0 = pHitInfo->mpAtkModel;
     if (t0 == nullptr) {
         return;
@@ -205,7 +252,7 @@ void cpJob08::callbackAttack(cHitInfo* pHitInfo) {
     if (!t0->isMaster()) {
         return;
     }
-    if ((t0->mUnitId & 8u) == 0) {
+    if (!t0->mIsPlayer) {
         return;
     }
     if (pHitInfo->getAttackParam() == nullptr) {
@@ -221,8 +268,7 @@ inline cpJob08::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id
 
 cpJob08::MyDTI cpJob08::DTI("cpJob08", &::cpJobBase::DTI, 184ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cpJob08::MyDTI::newInstance() const {
-    DDON_STUB("cpJob08::MyDTI::newInstance")
-    return nullptr;
+MtObject* cpJob08::MyDTI::newInstance() const {
+    return new (16u) cpJob08;
 }
 

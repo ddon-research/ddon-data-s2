@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include <ymath.h>
 #include "uShlBase.h"
 #include "../../MT/MtAllocator.h"
@@ -38,8 +39,11 @@
 #include "cpjob10.h"
 #include "../../generated/shared/nDDOMath.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nShlBase.h"
 #include "nShlStick.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rAttackParam.h"
 #include "rCollNode.h"
 #include "../../XFramework/rCollisionHeightField.h"
@@ -271,17 +275,89 @@ void cShlParamBase::createPropertyModel(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "modelDrawMode", &modelDrawMode, 0u, 0u);
 }
 
-__attribute__((weak)) void cShlParamBase::copy(const cShlParamBase* pParam) {
-    DDON_STUB("cShlParamBase::copy")
-    /* stub */
+void cShlParamBase::copy(const cShlParamBase* pParam) {
+    axis = pParam->axis;
+    shlSetType = pParam->shlSetType;
+    groundCkHeight = pParam->groundCkHeight;
+    groundOfs = pParam->groundOfs;
+    isTimeDie = pParam->isTimeDie;
+    dieFrame = pParam->dieFrame;
+    dieFramePutTypeEx = pParam->dieFramePutTypeEx;
+    rotSpd = pParam->rotSpd;
+    isNoUseScale = pParam->isNoUseScale;
+    scale = pParam->scale;
+    initWaitFrame = pParam->initWaitFrame;
+    camResType = pParam->camResType;
+    cameraNo = pParam->cameraNo;
+    limitID = pParam->limitID;
+    shlID = pParam->shlID;
+    shlOption = pParam->shlOption;
+    shlAbilityOption = pParam->shlAbilityOption;
+    shlDeleteBit = pParam->shlDeleteBit;
+    shlNoDie = pParam->shlNoDie;
+    findGroundHeight = pParam->findGroundHeight;
+    noDamageShlID = pParam->noDamageShlID;
+    noHitShlID = pParam->noHitShlID;
+    isBreak = pParam->isBreak;
+    shlNoBreak = pParam->shlNoBreak;
+    isShotWallCheck = pParam->isShotWallCheck;
+    shotWallJnt = pParam->shotWallJnt;
+    dmgShlInterval = pParam->dmgShlInterval;
+    dmgShlNo = pParam->dmgShlNo;
+    damageAttr = pParam->damageAttr;
+    isUseHitGroup = pParam->isUseHitGroup;
+    hitGroup = pParam->hitGroup;
+    isAtkFlgKibakuNoHit = pParam->isAtkFlgKibakuNoHit;
+    seq_0 = pParam->seq_0;
+    at_0 = pParam->at_0;
+    shared_uid_0 = pParam->shared_uid_0;
+    colTimer_0 = pParam->colTimer_0;
+    seq_1 = pParam->seq_1;
+    at_1 = pParam->at_1;
+    shared_uid_1 = pParam->shared_uid_1;
+    colTimer_1 = pParam->colTimer_1;
+    seq_2 = pParam->seq_2;
+    at_2 = pParam->at_2;
+    shared_uid_2 = pParam->shared_uid_2;
+    noticeType = pParam->noticeType;
+    noticeTime = pParam->noticeTime;
+    maxHitCount = pParam->maxHitCount;
+    isMaxHitDie = pParam->isMaxHitDie;
+    colCustomId = pParam->colCustomId;
+    criticalBit = pParam->criticalBit;
+    epvResType = pParam->epvResType;
+    epvIndex = pParam->epvIndex;
+    epvNoShot = pParam->epvNoShot;
+    epvNoShl = pParam->epvNoShl;
+    epvNoHit = pParam->epvNoHit;
+    epvNoFinish = pParam->epvNoFinish;
+    hitMarkType = pParam->hitMarkType;
+    epvNoCheckIn = pParam->epvNoCheckIn;
+    epvCheckInterval = pParam->epvCheckInterval;
+    efOption = pParam->efOption;
+    padVib = pParam->padVib;
+    padVibHit = pParam->padVibHit;
+    padVibEnd = pParam->padVibEnd;
+    padVibOption = pParam->padVibOption;
+    seResType = pParam->seResType;
+    seHitResType = pParam->seHitResType;
+    seNoShot = pParam->seNoShot;
+    seNoHit = pParam->seNoHit;
+    seNoLoop = pParam->seNoLoop;
+    seNoLoopStop = pParam->seNoLoopStop;
+    seLoopJoint = pParam->seLoopJoint;
+    seNoFinish = pParam->seNoFinish;
+    seNoCheckIn = pParam->seNoCheckIn;
+    seCheckInterval = pParam->seCheckInterval;
+    seOption = pParam->seOption;
+    isUseModel = pParam->isUseModel;
+    modelResPath = pParam->modelResPath;
+    modelDrawMode = pParam->modelDrawMode;
+    changeActToDieFrame = pParam->changeActToDieFrame;
+    groundCkUnderHeight = pParam->groundCkUnderHeight;
 }
 
-inline cShlParamBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cShlParamBase::MyDTI cShlParamBase::DTI("cShlParamBase", &::MtObject::DTI, 352ul, 0u, 0u);
-
 MtObject* cShlParamBase::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cShlParamBase;
 }
 
@@ -293,8 +369,24 @@ const cShlParamBase* uShlBase::getShlParam() const {
     return mpShlParam2;
 }
 
+uShlBase::uShlBase() : mRoutine(0), mInitWait(0.0f), mAtkAdjustUniqueId(0), mpParent(nullptr), mpOwner(nullptr), mShlId(nShlBase::SHL_ID_NONE), mOwnerSignal(0), mOwnerSignalWait(0.0f), mInitParamScale(1.0f), mprEpv(nullptr), mprSE(nullptr), mpEnchantOwner(nullptr), mElement(1), mTimer(0.0f), dieFrameRate(1.0f), mDamage(0.0f), mDamageCameraReqFrame(-1.0f), mDamageLimit(0.0f), mIsBreakSlaveSync(false), mInitPos(0.0f), mInterPos(MtVector3::Zero), mRotSpeed(0.0f), mLRotation(0.0f), mMoveMat(MtMatrix::Identity), mTargetUId(0), mLockOnIndex(-1), mTargetPos(0.0f), mpParentTarget(nullptr), mIsTargetParent(false), mParentJoint(-1), mParentLocalMat(MtMatrix::Identity), mMaterialFlag(0), mLandMaterialFlag(0), mWallEffAttr(0), mpEfcHandle(nullptr), mHitResultFlag(0), mHitEfctFlag(0), mHitPos(0.0f), mHitNormal(0.0f), mHitJoint(-1), mHitJointMat(MtMatrix::Identity), mHitRegionId(0), mpHitTarget(nullptr), mpHitTargetObjMdl(nullptr), mpAtkNode(nullptr), mpNoticeNode(nullptr), mIsCreateColOnce(false), mIsNoticeOnce(false), mNoticeTime(0.0f), mpOnlyTarget(nullptr), mpNoHitTarget(nullptr), mHitOption(0), mFriendCategory(1), mIsPlEmFlip(false), mIsEffectFinish(false), mIsRequestLoopStopSE(false), mIsCameraOff(false), mIsCameraOffNever(false), mIsInherit(false), mIsKillReq(false), mIsKillWait(false), mIsCreateDamageShl(false), mDamageShlIntervalTime(0.0f), mExCollisionFlag(0), mExCollisionPos(0.0f), mLookPos(0.0f), mAngleOffset(0.0f), mWorldOffset(0.0f), mParentPosOld(0.0f), mFree00(0), mCreateSeqNo(-1), mExtendDieDist(0.0f), mExtendCriDist(0.0f), mExtendDieTime(0.0f), mOwnerInitAct(0), mIsSkipShotEffect(false), mParamGroup(-1), mParamIndex(-1), mpShlParam2(nullptr), mpEfctParamTbl(nullptr), mpSEParamTbl(nullptr) {
+    mIsShlBase = true;
+    for (u32 i = 0; i < MAX_HIT_UNIT; i++) {
+        mpHitUnits[i] = nullptr;
+        mHitUnitTimer[i] = -1.0f;
+        mHitCount[i] = 0;
+    }
+    for (u32 i = 0; i < 8u; i++) {
+        mCheckInEfcCtrl[i].uId = 0xFFFFu;
+        mCheckInEfcCtrl[i].clearTimer = 0.0f;
+    }
+    for (u32 i = 0; i < 8u; i++) {
+        mCheckInSeCtrl[i].uId = 0xFFFFu;
+        mCheckInSeCtrl[i].clearTimer = 0.0f;
+    }
+}
+
 uShlBase::~uShlBase() {
-    // Approximate from the ELF
 }
 
 __attribute__((weak)) void uShlBase::setup() {
@@ -308,7 +400,6 @@ __attribute__((weak)) void uShlBase::kill() {
 }
 
 void uShlBase::updatePtr() {
-    // Approximate from the ELF
     this->uDDOModel::updatePtr();
     if (mpParent != nullptr) {
         if (!mpParent->isEnable()) {
@@ -418,7 +509,7 @@ __attribute__((weak)) void uShlBase::update() {
     /* stub */
 }
 
-__attribute__((weak)) void uShlBase::updateSub() {
+void uShlBase::updateSub() {
 }
 
 void uShlBase::after() {
@@ -449,9 +540,10 @@ void uShlBase::moveAfter() {
     kill();
 }
 
-__attribute__((weak)) void uShlBase::updateEfcHandle() {
-    DDON_STUB("uShlBase::updateEfcHandle")
-    /* stub */
+void uShlBase::updateEfcHandle() {
+    uDDOModel::updateEfcHandle();
+    static_cast<sEffectExt*>(sEffect::getInstance())->updateEffectHandlePtr(&mpEfcHandle);
+    static_cast<sEffectExt*>(sEffect::getInstance())->updateEffectHandlePtrArray(&mEnchantEfcHandle);
 }
 
 void uShlBase::updateMatrix() {
@@ -495,19 +587,208 @@ void uShlBase::applyWorldOffset(const MtVector3& offset, const MtVector3& absolu
     mWorldOffset.z = offset.z + mWorldOffset.z;
 }
 
-__attribute__((weak)) void uShlBase::callbackAttack(cHitInfo* pHitInfo) {
-    DDON_STUB("uShlBase::callbackAttack")
-    /* stub */
+void uShlBase::callbackAttack(cHitInfo* pHitInfo) {
+    if (pHitInfo == nullptr) {
+        return;
+    }
+    if (pHitInfo->mpDfdModel == nullptr) {
+        return;
+    }
+    if (pHitInfo->mpAtkModel == nullptr) {
+        return;
+    }
+    if (pHitInfo->mpAtkNode == nullptr) {
+        return;
+    }
+    if (getShlParam()->shlOption & 0x800u) {
+        if (pHitInfo->mpDfdModel->isShlBase()) {
+            uShlBase* pShl = static_cast<uShlBase*>(pHitInfo->mpDfdModel);
+            if (getShlParam()->noHitShlID == pShl->mShlId) {
+                return;
+            }
+        }
+    }
+    if (getShlParam()->shlOption & 0x100u) {
+        if (pHitInfo->mpDfdModel->isShlBase() || pHitInfo->mpDfdModel->isOmModel()) {
+            return;
+        }
+    }
+    if (mpOwner != nullptr && mpOwner->isHuman()) {
+        uHuman* pHm = static_cast<uHuman*>(mpOwner);
+        pHm->searchCorepoint(pHitInfo);
+    }
+    if (pHitInfo->getAttackParam()->mAttackID == 5) {
+        if (!pHitInfo->mpDfdModel->isEnemy()) {
+            return;
+        }
+        uEnemy* pEm = static_cast<uEnemy*>(pHitInfo->mpDfdModel);
+        if (!pEm->isCategoryActive(nEnemy::EM_CATEGORY_ZOMBIE)) {
+            return;
+        }
+    }
+    if (mpOwner != nullptr && mpOwner->isMyPlayer()) {
+        const cAttackParam* pAtkRes = pHitInfo->mpAtkNode != nullptr ? pHitInfo->mpAtkNode->getAttackParam() : nullptr;
+        if (pAtkRes != nullptr && pAtkRes->mAttackID == 4) {
+            static_cast<sCameraExt*>(sCamera::getInstance())->setQuakePos(10u, 6u, mpOwner->getPos());
+            uHuman* pHm = static_cast<uHuman*>(mpOwner);
+            if (pHm->mpVibration != nullptr) {
+                pHm->mpVibration->reqVibration(0u, 1u, 255u);
+            }
+        }
+    }
+    if (!canHitObj(pHitInfo->mpDfdModel)) {
+        return;
+    }
+    pHitInfo->mAtkAdjustUniqueId = getAtkAdjustUniqueId();
+    s32 empty = -1;
+    for (s32 i = 0; i < MAX_HIT_UNIT; i++) {
+        if (mpHitUnits[i] == pHitInfo->mpDfdModel) {
+            return;
+        }
+        if (empty < 0 && mpHitUnits[i] == nullptr) {
+            empty = i;
+        }
+    }
+    if (pHitInfo->mpDfdModel->isShlBase()) {
+        uShlBase* pshl = static_cast<uShlBase*>(pHitInfo->mpDfdModel);
+        if (!pshl->getShlParam()->isBreak || pshl->mDamage < 1.0f) {
+            mHitPos = pHitInfo->mHitPos;
+            mHitEfctFlag = 1u;
+        }
+    } else {
+        mHitResultFlag |= 1u;
+        mHitPos = pHitInfo->mHitPos;
+        mHitEfctFlag = 1u;
+    }
+    if ((getShlParam()->shlOption & 0x100u) && mpOwner->isMaster() && !mStickObjCtrl.mIsCalcOnce) {
+        mStickObjCtrl.mIsCalcOnce = true;
+        mStickObjCtrl.findStickCapsule(pHitInfo->mpDfdModel, pHitInfo->mHitPos);
+        MtVector3 Normal;
+        MtMatrix m;
+        if (mStickObjCtrl.calcHitPos(mStickObjCtrl.mCapsule, mPos, &mStickObjCtrl.mStickPos, &Normal, 0.0f)) {
+            mStickObjCtrl.mCapsule.p0 = mStickObjCtrl.mOffset0;
+            mStickObjCtrl.mCapsule.p1 = mStickObjCtrl.mOffset1;
+            nDDOMath::calcRotateVectorZY(m, -Normal, MtVector3::AxisY);
+            mStickObjCtrl.mTgtQuat.setRotationMatrix(m);
+            setPos(mStickObjCtrl.mStickPos);
+            setFinalQuat(mStickObjCtrl.mTgtQuat, -1.0f);
+            MtVector3 worldPos(mStickObjCtrl.mStickPos);
+            MtMatrix mat = pHitInfo->mpDfdModel->getWorldMatrix(mStickObjCtrl.mJoint0);
+            mat = mat.inverse();
+            MtVector3 offset = worldPos.transformCoord(mat);
+            mStickObjCtrl.mOffset0 = offset;
+        }
+    }
+    if (mpOwner != nullptr && mpOwner->isHuman()) {
+        uHuman* pHu = static_cast<uHuman*>(mpOwner);
+        if (pHu->getJob() == nHuman::JOB_ID_10) {
+            u16 nodeID = pHitInfo->mpAtkNode->getCollNode()->mNodeID;
+            if (nodeID == 28) {
+                pHu->mpJob10->reqAttackChargeSpirit(pHitInfo);
+            }
+        }
+    }
+    sAIPawnSys::getInstance()->setPawnOwnerTarget(mpOwner, pHitInfo->mpDfdModel);
+    if (mpOwner != nullptr && mpOwner->isMyPlayer() && pHitInfo->mpDfdModel->isEnemy()) {
+        uHuman* pHu = static_cast<uHuman*>(mpOwner);
+        nHuman::JOB_ENUM id = pHu->getJob();
+        switch (id) {
+        case nHuman::JOB_ID_03:
+            if (getShlParam()->shlID == nShlBase::SHL_ID_JOB03_NML_01) {
+                nDDOUtility::requestOnTutorialFlg(11);
+            }
+            if (getShlParam()->shlID == nShlBase::SHL_ID_JOB03_NML_02) {
+                nDDOUtility::requestOnTutorialFlg(12);
+            }
+            break;
+        case nHuman::JOB_ID_04:
+            if (pHu->mpJob04 != nullptr) {
+                pHu->mpJob04->shlHitCountTutorialFlg(getShlParam()->shlID);
+            }
+            break;
+        case nHuman::JOB_ID_06:
+            if (pHu->mpJob06 != nullptr) {
+                pHu->mpJob06->shlHitCountTutorialFlg(getShlParam()->shlID);
+            }
+            break;
+        default:
+            break;
+        }
+        if (getShlParam()->shlID == nShlBase::SHL_ID_JOB05_NML_01) {
+            nDDOUtility::requestOnTutorialFlg(25);
+        }
+        if (getShlParam()->shlID == nShlBase::SHL_ID_JOB08_NML_01) {
+            nDDOUtility::requestOnTutorialFlg(35);
+        }
+    }
 }
 
-__attribute__((weak)) void uShlBase::callbackAttackTest(cHitInfo* pHitInfo) {
-    DDON_STUB("uShlBase::callbackAttackTest")
-    /* stub */
+void uShlBase::callbackAttackTest(cHitInfo* pHitInfo) {
+    this->uDDOModel::callbackAttackTest(pHitInfo);
+    uHuman* pHm = static_cast<uHuman*>(mpOwner);
+    if (pHm != nullptr) {
+        if (pHm->uDDOModel::mIsHuman) {
+            pHm->searchCorepoint(pHitInfo);
+            if ((getShlParamBase()->shlOption & 4096u) != 0) {
+                pHm->callbackAttackTest_ShlNotify(pHitInfo);
+            }
+        }
+    }
+    if ((getShlParamBase()->seOption & 32u) != 0) {
+        if (!mIsKillReq) {
+            mHitPos.x = pHitInfo->mHitPos.x;
+            mHitPos.y = pHitInfo->mHitPos.y;
+            mHitPos.z = pHitInfo->mHitPos.z;
+            mHitPos.pad_ = 0.0f;
+            requestHitSE();
+        }
+    }
+    mHitResultFlag = mHitResultFlag | 16u;
 }
 
-__attribute__((weak)) void uShlBase::callbackDamage(cHitInfo* pHitInfo) {
-    DDON_STUB("uShlBase::callbackDamage")
-    /* stub */
+void uShlBase::callbackDamage(cHitInfo* pHitInfo) {
+    if (pHitInfo == nullptr) {
+        return;
+    }
+    if (pHitInfo->mpAtkModel != nullptr) {
+        const cAttackParam* pAtkPar = pHitInfo->mpAtkNode->getAttackParam();
+        bool isSkip = false;
+        if (getShlParam()->isAtkFlgKibakuNoHit && pAtkPar != nullptr) {
+            if (pAtkPar->mFlag3 & (1ul << 23)) {
+                isSkip = true;
+            }
+        }
+        if (!isSkip && pAtkPar != nullptr) {
+            if (pAtkPar->mAttackID != 5) {
+                if ((getShlParam()->damageAttr & cShlParamBase::SHL_DAMAGE_ATTR_PHYSICAL) && pAtkPar->mPhysAttackRate > 0.0f) {
+                    addShlDamage(pHitInfo);
+                }
+                if ((getShlParam()->damageAttr & cShlParamBase::SHL_DAMAGE_ATTR_MAGIC) && pAtkPar->mMgcAttackRate > 0.0f) {
+                    addShlDamage(pHitInfo);
+                }
+            }
+        }
+    }
+    if (mDamage > 0.0f && mpOwner != nullptr && mpOwner->isMyPlayer()) {
+        if (pHitInfo->mpDfdNode->getCollNode()->mNodeID == 10) {
+            if (pHitInfo->mpAtkModel != nullptr) {
+                if (pHitInfo->mpAtkModel->isMyPlayer()) {
+                    nDDOUtility::requestOnTutorialFlg(13);
+                }
+                if (pHitInfo->mpAtkModel->isShlBase()) {
+                    uShlBase* pShl = static_cast<uShlBase*>(pHitInfo->mpAtkModel);
+                    if (pShl->getOwner() != nullptr && pShl->getOwner()->isMyPlayer()) {
+                        nDDOUtility::requestOnTutorialFlg(13);
+                    }
+                }
+            }
+        }
+    }
+    if (getShlParam()->shlID == nShlBase::SHL_ID_JOB09_AVOID_ALCHEMY) {
+        if (mpOwner != nullptr && mpOwner->isMyPlayer() && pHitInfo->mpAtkModel != nullptr && pHitInfo->mpAtkModel->isEnemy()) {
+            nDDOUtility::requestOnTutorialFlg(95);
+        }
+    }
 }
 
 __attribute__((weak)) void uShlBase::callbackCheck(cHitInfo* pHitInfo) {
@@ -515,9 +796,89 @@ __attribute__((weak)) void uShlBase::callbackCheck(cHitInfo* pHitInfo) {
     /* stub */
 }
 
-__attribute__((weak)) void uShlBase::callbackHeal(cHitInfo* pHitInfo) {
-    DDON_STUB("uShlBase::callbackHeal")
-    /* stub */
+void uShlBase::callbackHeal(cHitInfo* pHitInfo) {
+    this->uDDOModel::callbackHeal(pHitInfo);
+    pHitInfo->mAtkAdjustUniqueId = getAtkAdjustUniqueId();
+    mHitResultFlag = mHitResultFlag | 1u;
+    mHitPos.x = pHitInfo->mHitPos.x;
+    mHitPos.y = pHitInfo->mHitPos.y;
+    mHitPos.z = pHitInfo->mHitPos.z;
+    mHitPos.pad_ = 0.0f;
+    mHitEfctFlag = 1;
+    uDDOModel* t0 = mpOwner;
+    if (t0 == nullptr) {
+        return;
+    }
+    if (t0->isMaster()) {
+        if (t0->mIsPlayer) {
+            if (getShlParamBase()->shlID == nShlBase::SHL_ID_JOB08_NML_02) {
+                nDDOUtility::requestOnTutorialFlg(37);
+                uDDOModel* t1 = mpOwner;
+                if (t1->isMaster()) {
+                    if (t1->mIsPlayer) {
+                        if (pHitInfo->mpDfdModel->mIsNpc) {
+                            uHuman* pHu = static_cast<uHuman*>(mpOwner);
+                            if (pHu->mpContextPlayerInfo != nullptr) {
+                                if (pHu->mpContextPlayerInfo->mCurrentJob_pri == 4) {
+                                    if (pHu->mpJob04 != nullptr) {
+                                        pHu->mpJob04->shlHitCountTutorialFlg(static_cast<s32>(getShlParamBase()->shlID));
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            } else {
+                uDDOModel* t1 = mpOwner;
+                if (t1->isMaster()) {
+                    if (t1->mIsPlayer) {
+                        if (pHitInfo->mpDfdModel->mIsNpc) {
+                            uHuman* pHu = static_cast<uHuman*>(mpOwner);
+                            if (pHu->mpContextPlayerInfo != nullptr) {
+                                if (pHu->mpContextPlayerInfo->mCurrentJob_pri == 4) {
+                                    if (pHu->mpJob04 != nullptr) {
+                                        pHu->mpJob04->shlHitCountTutorialFlg(static_cast<s32>(getShlParamBase()->shlID));
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        } else {
+            uDDOModel* t1 = mpOwner;
+            if (t1->isMaster()) {
+                if (t1->mIsPlayer) {
+                    if (pHitInfo->mpDfdModel->mIsNpc) {
+                        uHuman* pHu = static_cast<uHuman*>(mpOwner);
+                        if (pHu->mpContextPlayerInfo != nullptr) {
+                            if (pHu->mpContextPlayerInfo->mCurrentJob_pri == 4) {
+                                if (pHu->mpJob04 != nullptr) {
+                                    pHu->mpJob04->shlHitCountTutorialFlg(static_cast<s32>(getShlParamBase()->shlID));
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    } else {
+        uDDOModel* t1 = mpOwner;
+        if (t1->isMaster()) {
+            if (t1->mIsPlayer) {
+                if (pHitInfo->mpDfdModel->mIsNpc) {
+                    uHuman* pHu = static_cast<uHuman*>(mpOwner);
+                    if (pHu->mpContextPlayerInfo != nullptr) {
+                        if (pHu->mpContextPlayerInfo->mCurrentJob_pri == 4) {
+                            if (pHu->mpJob04 != nullptr) {
+                                pHu->mpJob04->shlHitCountTutorialFlg(static_cast<s32>(getShlParamBase()->shlID));
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
 void uShlBase::callbackGuarded(cHitInfo* pHitInfo) {
@@ -617,9 +978,12 @@ void uShlBase::inheritParent(uShlBase* pParent) {
     getObjCollisionPtr()->copySharedUID(pParent->getObjCollisionPtr());
 }
 
-__attribute__((weak)) MtVector3 uShlBase::getMatMainDir() const {
-    DDON_STUB("uShlBase::getMatMainDir")
-    __builtin_unreachable();
+MtVector3 uShlBase::getMatMainDir() const {
+    MtVector3 vec(mWmat.m[getMatIndexMain(getShlParam()->getShlAxis())]);
+    if ((getShlParam()->getShlAxis() & 0x1000) != 0) {
+        vec = -vec;
+    }
+    return vec;
 }
 
 bool uShlBase::isShlOption(u32 flag) const {
@@ -630,22 +994,75 @@ bool uShlBase::isShlOption(u32 flag) const {
     }
 }
 
-__attribute__((weak)) void uShlBase::requestKill() {
-    DDON_STUB("uShlBase::requestKill")
-    /* stub */
+void uShlBase::requestKill() {
+    if (!isEnable()) {
+        return;
+    } else {
+        if ((getShlParamBase()->shlOption & 16u) != 0) {
+            if (!isMaster()) {
+                if (mpCtrl == nullptr) {
+                    mIsKillReq = true;
+                }
+                if (cContextInterface::isShlKillSync(mContextInterface.mpContextInstance, mContextInterface.mpContextCharacter)) {
+                    mIsKillReq = true;
+                }
+                if (mpParent != nullptr) {
+                    if (mpOwner != nullptr) {
+                        return;
+                    }
+                }
+            }
+        }
+    }
+    mIsKillReq = true;
 }
 
-__attribute__((weak)) void uShlBase::initSub() {
+void uShlBase::initSub() {
 }
 
-__attribute__((weak)) void uShlBase::setShlEfct() {
-    DDON_STUB("uShlBase::setShlEfct")
-    /* stub */
+void uShlBase::setShlEfct() {
+    if (mprEpv != nullptr && getShlParamBase()->epvNoShl >= 0) {
+        uDDOModel* pOrigin = mpOwner;
+        if (pOrigin == nullptr || pOrigin->mIsPlayer ||
+            (getShlParamBase()->efOption & cShlParamBase::EO_PL_ONLY) == 0) {
+            sEffectExt::EfcParam param;
+            if ((getShlParamBase()->efOption & cShlParamBase::EO_SHL_CONST) != 0) {
+                param.setParent((getShlParamBase()->efOption & cShlParamBase::EO_PARENT_OWNER) != 0 ? pOrigin : this, -1);
+            } else {
+                param.setPos(mPos);
+            }
+            if ((getShlParamBase()->efOption & cShlParamBase::EO_ORIGIN_ONER) == 0) {
+                pOrigin = this;
+            }
+            param.setMaterialFlag(mMaterialFlag);
+            mpEfcHandle = static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(
+                mprEpv, getShlParamBase()->epvIndex, getShlParamBase()->epvNoShl, param, pOrigin);
+        }
+    }
 }
 
-__attribute__((weak)) void uShlBase::setMuzzle(const MtVector3& dir, const MtVector3& pos, f32 scale) {
-    DDON_STUB("uShlBase::setMuzzle")
-    /* stub */
+void uShlBase::setMuzzle(const MtVector3& dir, const MtVector3& pos, f32 scale) {
+    if (mprEpv != nullptr && getShlParamBase()->epvNoShot >= 0) {
+        uDDOModel* pOrigin = mpOwner;
+        if ((pOrigin == nullptr || pOrigin->mIsPlayer ||
+             (getShlParamBase()->efOption & cShlParamBase::EO_PL_ONLY) == 0) &&
+            !mIsSkipShotEffect) {
+            sEffectExt::EfcParam param;
+            if ((getShlParamBase()->efOption & cShlParamBase::EO_SHOT_CONST) != 0) {
+                param.setParent((getShlParamBase()->efOption & cShlParamBase::EO_PARENT_OWNER) != 0 ? pOrigin : this, -1);
+            } else {
+                param.setPos(pos);
+            }
+            param.setDir(dir, 6u);
+            param.setScale(scale);
+            if ((getShlParamBase()->efOption & cShlParamBase::EO_ORIGIN_ONER) == 0) {
+                pOrigin = this;
+            }
+            param.setMaterialFlag(mMaterialFlag);
+            static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(
+                mprEpv, getShlParamBase()->epvIndex, getShlParamBase()->epvNoShot, param, pOrigin);
+        }
+    }
 }
 
 __attribute__((weak)) void uShlBase::setHitMark(const MtVector3& pos, f32 scale) {
@@ -653,41 +1070,296 @@ __attribute__((weak)) void uShlBase::setHitMark(const MtVector3& pos, f32 scale)
     /* stub */
 }
 
-__attribute__((weak)) void uShlBase::setFinishEfct() {
-    DDON_STUB("uShlBase::setFinishEfct")
-    /* stub */
+void uShlBase::setFinishEfct() {
+    if (mprEpv != nullptr && getShlParamBase()->epvNoFinish >= 0) {
+        if ((mpOwner == nullptr || mpOwner->mIsPlayer ||
+             (getShlParamBase()->efOption & cShlParamBase::EO_PL_ONLY) == 0) &&
+            !mIsEffectFinish) {
+            sEffectExt::EfcParam param;
+            if ((getShlParamBase()->efOption & cShlParamBase::EO_FINISH_CONST) != 0) {
+                param.setParent((getShlParamBase()->efOption & cShlParamBase::EO_PARENT_OWNER) != 0 ? mpOwner : this, -1);
+            } else {
+                param.setPos(mPos);
+                MtVector3 angle = getAngle();
+                angle.x *= 57.2957763671875f;
+                angle.y *= 57.2957763671875f;
+                angle.z *= 57.2957763671875f;
+                param.setAngle(angle);
+            }
+            uDDOModel* pOrigin = this;
+            if ((getShlParamBase()->efOption & cShlParamBase::EO_ORIGIN_ONER) != 0) {
+                pOrigin = mpOwner;
+            }
+            param.setMaterialFlag(mMaterialFlag);
+            param.setScale(mScale);
+            static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(
+                mprEpv, getShlParamBase()->epvIndex, getShlParamBase()->epvNoFinish, param, pOrigin);
+            mIsEffectFinish = true;
+        }
+    }
 }
 
-__attribute__((weak)) void uShlBase::requestShotSE() {
-    DDON_STUB("uShlBase::requestShotSE")
-    /* stub */
+void uShlBase::requestShotSE() {
+    if (getSeResource() == nullptr) {
+        return;
+    }
+    if (mIsSkipShotEffect) {
+        return;
+    }
+    if (getShlParam()->seOption & cShlParamBase::SEO_SHOT_OWNER) {
+        requestSE(getShlParam()->seNoShot, mpOwner);
+    } else {
+        requestSE(getShlParam()->seNoShot, this, getShlParam()->seLoopJoint);
+    }
+    if (getShlParam()->seOption & cShlParamBase::SEO_ADD_ELEMENT_SHOT_LV1) {
+        s32 elementSe = -1;
+        switch (mElement) {
+        case 2:
+            elementSe = 101;
+            break;
+        case 3:
+            elementSe = 102;
+            break;
+        case 4:
+            elementSe = 103;
+            break;
+        case 5:
+            elementSe = 104;
+            break;
+        case 6:
+            elementSe = 105;
+            break;
+        default:
+            elementSe = 100;
+            break;
+        }
+        static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(static_cast<sSoundExt*>(sSound::getInstance())->getEnchantResource(), elementSe, this, mPos);
+    } else if (getShlParam()->seOption & cShlParamBase::SEO_ADD_ELEMENT_SHOT_LV2) {
+        s32 elementSe = -1;
+        switch (mElement) {
+        case 2:
+            elementSe = 201;
+            break;
+        case 3:
+            elementSe = 202;
+            break;
+        case 4:
+            elementSe = 203;
+            break;
+        case 5:
+            elementSe = 204;
+            break;
+        case 6:
+            elementSe = 205;
+            break;
+        default:
+            elementSe = 200;
+            break;
+        }
+        static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(static_cast<sSoundExt*>(sSound::getInstance())->getEnchantResource(), elementSe, this, mPos);
+    }
 }
 
-__attribute__((weak)) void uShlBase::requestHitSE() {
-    DDON_STUB("uShlBase::requestHitSE")
-    /* stub */
+void uShlBase::requestHitSE() {
+    s32 v0_1;
+    rSoundRequest* pRes;
+    sSound* v0_3;
+    s32 v1_1;
+    sSound* v1_3;
+    s32 v2_1;
+    rSoundRequest* v2_2;
+    if (getShlParamBase()->seHitResType == cShlParamBase::RESOURCE_TYPE_JOB_SHARE) {
+        if (static_cast<sSoundExt*>(sSound::getInstance())->getShlJobShareResource() != nullptr) {
+            if (getShlParamBase()->seNoHit > -1) {
+                if (mpOwner == nullptr) {
+                    static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(mprSE, static_cast<u32>(getShlParamBase()->seNoHit), static_cast<MtObject*>(this), mHitPos);
+                    return;
+                } else {
+                    if ((getShlParamBase()->getGroupParam()->seOption & 1u) != 0) {
+                        if (mpOwner->mIsEnemy) {
+                            v0_1 = getShlParamBase()->seNoHit;
+                            pRes = static_cast<sSoundExt*>(sSound::getInstance())->getShlJobShareResource();
+                            v0_3 = sSound::getInstance();
+                            goto region_cc6534;
+                        }
+                    }
+                    v1_1 = getShlParamBase()->seNoHit;
+                    pRes = static_cast<sSoundExt*>(sSound::getInstance())->getShlJobShareResource();
+                    v1_3 = sSound::getInstance();
+                    goto region_cc6537;
+                }
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    } else {
+        v2_2 = getSeResource();
+        if (v2_2 != nullptr) {
+            v2_1 = getShlParamBase()->seNoHit;
+            if (v2_1 <= -1) {
+                return;
+            } else {
+                if (mpOwner == nullptr) {
+                    goto region_cc6540;
+                } else {
+                    if ((getShlParamBase()->getGroupParam()->seOption & 1u) == 0) {
+                        goto region_cc6540;
+                    } else {
+                        if (!mpOwner->mIsEnemy) {
+                            goto region_cc6540;
+                        } else {
+                            v0_1 = v2_1;
+                            pRes = v2_2;
+                            v0_3 = sSound::getInstance();
+                        }
+                    }
+                }
+            }
+        } else {
+            return;
+        }
+    }
+    region_cc6534:;
+    v1_1 = v0_1 + 100;
+    v1_3 = v0_3;
+    region_cc6537:;
+    static_cast<sSoundExt*>(v1_3)->requestSeEx(pRes, static_cast<u32>(v1_1), static_cast<MtObject*>(this), mHitPos);
+    return;
+    region_cc6540:;
+    static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(v2_2, static_cast<u32>(v2_1), static_cast<MtObject*>(this), mHitPos);
 }
 
-__attribute__((weak)) void uShlBase::requestLoopSE() {
-    DDON_STUB("uShlBase::requestLoopSE")
-    /* stub */
+void uShlBase::requestLoopSE() {
+    if (getSeResource() == nullptr) {
+        return;
+    }
+    if (getShlParam()->seOption & cShlParamBase::SEO_SHOT_LOOP_OWNER) {
+        requestSE(getShlParam()->seNoLoop, mpOwner);
+    } else {
+        requestSE(getShlParam()->seNoLoop, this, getShlParam()->seLoopJoint);
+    }
+    if (getShlParam()->seOption & cShlParamBase::SEO_ADD_ELEMENT_LOOP_LV1) {
+        s32 elementSe = -1;
+        switch (mElement) {
+        case 2:
+            elementSe = 111;
+            break;
+        case 3:
+            elementSe = 121;
+            break;
+        case 4:
+            elementSe = 131;
+            break;
+        case 5:
+            elementSe = 141;
+            break;
+        case 6:
+            elementSe = 151;
+            break;
+        default:
+            elementSe = 101;
+            break;
+        }
+        static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(static_cast<sSoundExt*>(sSound::getInstance())->getMagicResource(), elementSe, this, this, -1);
+    }
+    if (getShlParam()->seOption & cShlParamBase::SEO_ADD_ELEMENT_LOOP_LV2) {
+        s32 elementSe = -1;
+        switch (mElement) {
+        case 2:
+            elementSe = 211;
+            break;
+        case 3:
+            elementSe = 221;
+            break;
+        case 4:
+            elementSe = 231;
+            break;
+        case 5:
+            elementSe = 241;
+            break;
+        case 6:
+            elementSe = 251;
+            break;
+        default:
+            elementSe = 201;
+            break;
+        }
+        static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(static_cast<sSoundExt*>(sSound::getInstance())->getMagicResource(), elementSe, this, this, -1);
+    }
 }
 
-__attribute__((weak)) void uShlBase::requestLoopStopSE() {
-    DDON_STUB("uShlBase::requestLoopStopSE")
-    /* stub */
+void uShlBase::requestLoopStopSE() {
+    rSoundRequest* v0_3 = getSeResource();
+    s32 v0_0;
+    s32 v0_4;
+    unsigned int v1_0;
+    sSound* v1_3;
+    if (v0_3 != nullptr) {
+        if (mIsRequestLoopStopSE) {
+            return;
+        } else {
+            v0_0 = getShlParamBase()->seNoLoopStop;
+            if ((getShlParamBase()->seOption & 64u) != 0) {
+                requestSE(v0_0, static_cast<uCoord*>(mpOwner));
+                goto region_cc4a72;
+            } else {
+                if (v0_0 <= -1) {
+                    goto region_cc4a72;
+                } else {
+                    v0_4 = getShlParamBase()->seLoopJoint;
+                    if (mpOwner != nullptr) {
+                        if ((getShlParamBase()->getGroupParam()->seOption & 1u) != 0) {
+                            if (mpOwner->mIsEnemy) {
+                                v1_0 = v0_0 + 100;
+                                v1_3 = sSound::getInstance();
+                                goto region_cc4a65;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    } else {
+        return;
+    }
+    v1_0 = v0_0;
+    v1_3 = sSound::getInstance();
+    region_cc4a65:;
+    static_cast<sSoundExt*>(v1_3)->requestSeEx(v0_3, v1_0, static_cast<MtObject*>(this), static_cast<const uCoord*>(this), v0_4);
+    region_cc4a72:;
+    mIsRequestLoopStopSE = true;
+    if ((getShlParamBase()->seOption & 5u) != 0) {
+        static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(static_cast<sSoundExt*>(sSound::getInstance())->getMagicResource(), 100u, static_cast<MtObject*>(this), static_cast<const uCoord*>(this), -1);
+    }
 }
 
-__attribute__((weak)) void uShlBase::requestCmnCastSE(s32 no) {
+void uShlBase::requestCmnCastSE(s32 no) {
 }
 
-__attribute__((weak)) bool uShlBase::isCollisionWall(sCollision::TriangleInfo& info, const MtVector3& pos, const MtVector3& posOld, u32* intercect) {
-    DDON_STUB("uShlBase::isCollisionWall")
-    return {};
+bool uShlBase::isCollisionWall(sCollision::TriangleInfo& info, const MtVector3& pos, const MtVector3& posOld, u32* intercect) {
+    if ((pos - posOld).lengthSq() > 1.1920929e-07f) {
+        MtLineSegment ls;
+        sCollision::Param param(sCollision::TYPE_ALL, sCollision::FILTER_ALL, nullptr, 0, 10, nullptr, true, 1, 0, true);
+        ls.p0 = posOld;
+        ls.p1 = pos;
+        param.setCollisionTarget(2, 0x20000101, 1, true);
+        u32 inter = static_cast<sCollisionExt*>(sCollision::getInstance())->findIntersectionEx(ls, false, &info, param);
+        if (inter != 0) {
+            mLandMaterialFlag = static_cast<sEffectExt*>(sEffect::getInstance())->getEffectAttributeBit(&info);
+            mWallEffAttr = info.getUserAttribute(0);
+            mHitPos = info.hit_pos;
+            if (intercect != nullptr) {
+                *intercect = inter;
+            }
+            return true;
+        }
+    }
+    return false;
 }
 
-__attribute__((weak)) void uShlBase::setCollision() {
-    // Approximate from the ELF
+void uShlBase::setCollision() {
     if (mpParent != nullptr) {
         if (mpOwner != nullptr) {
             goto region_cc43fe;
@@ -742,7 +1414,6 @@ __attribute__((weak)) void uShlBase::setCollision() {
 }
 
 void uShlBase::setCollisionSub(s32 seqNo, s32 groupNo, s32 attackNo, s32 shared_uid) {
-    // Approximate from the ELF
     if (mCreateSeqNo == seqNo) {
         return;
     }
@@ -779,14 +1450,36 @@ u32 uShlBase::getCollisionIndex() const {
     }
 }
 
-__attribute__((weak)) f32 uShlBase::homingPos(MtVector3& moveVec, const MtVector3& targetPos, f32 rad) {
-    DDON_STUB("uShlBase::homingPos")
-    return {};
+f32 uShlBase::homingPos(MtVector3& moveVec, const MtVector3& targetPos, f32 rad) {
+    MtVector3 targetVec = targetPos - mPos;
+    targetVec = targetVec.normalize();
+    return homingDir(moveVec, targetVec, rad);
 }
 
-__attribute__((weak)) f32 uShlBase::homingDir(MtVector3& moveVec, const MtVector3& targetVec, f32 rad) {
-    DDON_STUB("uShlBase::homingDir")
-    return {};
+f32 uShlBase::homingDir(MtVector3& moveVec, const MtVector3& targetVec, f32 rad) {
+    if (targetVec.lengthSq() <= 0.001f) {
+        return 0.0f;
+    }
+    MtVector3 nowVec = moveVec.normalize();
+    f32 targetRad = nDDOMath::calcAngle(nowVec, targetVec);
+    if (targetRad < 0.01f) {
+        return 0.0f;
+    }
+    if (targetRad > rad) {
+        targetRad = rad;
+    }
+    MtVector3 Ty = nowVec.outerProduct(targetVec);
+    if (Ty.lengthSq() < 1.1920929e-07f) {
+        Ty = MtVector3::AxisY;
+    }
+    MtMatrix mat;
+    mat.setRotateAxis(Ty, targetRad);
+    MtVector3 moveVecHoge = moveVec.transformNormal(mat);
+    if (moveVecHoge.normalize().lengthSq() >= 0.001f) {
+        moveVec = moveVecHoge.normalizeFast();
+        return targetRad;
+    }
+    return 0.0f;
 }
 
 void uShlBase::calcMoveVector(MtVector3& vec, s32 joint) {
@@ -818,12 +1511,11 @@ __attribute__((weak)) uShlBase* uShlBase::createNextShl(u32 index, u32 shotSts, 
 }
 
 void uShlBase::addShlDamage(cHitInfo* pHitInfo) {
-    // Approximate from the ELF
     const cShlParamBase* v0_1 = getShlParamBase();
     u32 v0_0 = v0_1->shlOption;
     if (((v0_0 >> 8) & 4u) != 0) {
         if (pHitInfo->mpAtkModel != nullptr) {
-            if ((pHitInfo->mpAtkModel->mUnitId & 32u) != 0) {
+            if (pHitInfo->mpAtkModel->mIsShlBase) {
                 if (static_cast<unsigned int>(v0_1->noDamageShlID) == (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pHitInfo->mpAtkModel) + 9352))) {
                     return;
                 }
@@ -841,7 +1533,7 @@ void uShlBase::addShlDamage(cHitInfo* pHitInfo) {
     }
     uDDOModel* v3_3;
     if (pHitInfo->mpAtkModel != nullptr) {
-        if ((pHitInfo->mpAtkModel->mUnitId & 32u) == 0) {
+        if (!pHitInfo->mpAtkModel->mIsShlBase) {
             v3_3 = pHitInfo->mpAtkModel;
         } else {
             if (static_cast<uShlBase*>(pHitInfo->mpAtkModel)->getOwner() != nullptr) {
@@ -863,27 +1555,55 @@ void uShlBase::executeAddDamage() {
     mDamage = mDamage + 1.0f;
 }
 
-__attribute__((weak)) void uShlBase::requestSE(s32 reqNo, const MtVector3& pos) {
-    DDON_STUB("uShlBase::requestSE")
-    /* stub */
+void uShlBase::requestSE(s32 reqNo, const MtVector3& pos) {
+    if (this->mprSE == nullptr || reqNo < 0) {
+        return;
+    }
+    if (this->mpOwner != nullptr && (this->getShlParam()->getGroupParam()->seOption & 1) != 0 && this->mpOwner->isEnemy()) {
+        static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(this->mprSE, static_cast<u32>(reqNo + 100), this, pos);
+        return;
+    }
+    static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(this->mprSE, static_cast<u32>(reqNo), this, pos);
 }
 
 __attribute__((weak)) void uShlBase::requestSE(s32 reqNo, uCoord* pCoord) {
-    DDON_STUB("uShlBase::requestSE")
-    /* stub */
+    if (this->mprSE == nullptr || reqNo < 0) {
+        return;
+    }
+    if (this->mpOwner != nullptr && (this->getShlParam()->getGroupParam()->seOption & 1) != 0 && this->mpOwner->isEnemy()) {
+        static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(this->mprSE, static_cast<u32>(reqNo + 100), this, pCoord, -1);
+        return;
+    }
+    static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(this->mprSE, static_cast<u32>(reqNo), this, pCoord, -1);
 }
 
-__attribute__((weak)) void uShlBase::requestSE(s32 reqNo, uCoord* pCoord, s32 joint) {
-    DDON_STUB("uShlBase::requestSE")
-    /* stub */
+void uShlBase::requestSE(s32 reqNo, uCoord* pCoord, s32 joint) {
+    if (this->mprSE == nullptr || reqNo < 0) {
+        return;
+    }
+    if (this->mpOwner != nullptr && (this->getShlParam()->getGroupParam()->seOption & 1) != 0 && this->mpOwner->isEnemy()) {
+        static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(this->mprSE, static_cast<u32>(reqNo + 100), this, pCoord, joint);
+        return;
+    }
+    static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(this->mprSE, static_cast<u32>(reqNo), this, pCoord, joint);
 }
 
-__attribute__((weak)) void uShlBase::requestSE(rSoundRequest* pRes, s32 reqNo, const MtVector3& pos) {
-    DDON_STUB("uShlBase::requestSE")
-    /* stub */
+void uShlBase::requestSE(rSoundRequest* pRes, s32 reqNo, const MtVector3& pos) {
+    if (pRes == nullptr || reqNo < 0) {
+        return;
+    }
+    if (this->mpOwner != nullptr) {
+        if ((this->getShlParam()->getGroupParam()->seOption & 1) != 0 && this->mpOwner->isEnemy()) {
+            static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(pRes, static_cast<u32>(reqNo + 100), this, pos);
+        } else {
+            static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(pRes, static_cast<u32>(reqNo), this, pos);
+        }
+    } else {
+        static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(this->mprSE, static_cast<u32>(reqNo), this, pos);
+    }
 }
 
-__attribute__((weak)) cEfcHandle* uShlBase::setEffect(s32 epvNo) {
+cEfcHandle* uShlBase::setEffect(s32 epvNo) {
     if (epvNo < 0) {
         return nullptr;
     }
@@ -894,42 +1614,33 @@ __attribute__((weak)) cEfcHandle* uShlBase::setEffect(s32 epvNo) {
         return nullptr;
     }
     
-    alignas(sEffectExt::EfcParam) u8 t1[sizeof(sEffectExt::EfcParam)];
-    // workaround
-    sEffectExt::EfcParam& param = *reinterpret_cast<sEffectExt::EfcParam*>(t1);
-    param.mPosition = MtVector3::Zero;
-    param.mDirection = MtVector3::Zero;
-    *static_cast<volatile u32*>(&param.mMaterialFlag) = 0;
-    param.mScale = MtVector3::One;
-    *static_cast<volatile u32*>(&param.mOptionFlag) = 0;
-    param.mMoveLine = static_cast<MOVE_LINE>(21);
-    *reinterpret_cast<u32*>(&param.mCorrectColor) = 0;
-    param.mLoopFrame = -1;
-    param.mAxisType = 6;
-    param.mOrder = 4;
-    param.mExclusionTraits = 0;
-    param.mMotSync = 0;
-    param.mMotSyncLeave = 0;
-    param.mMotSyncFreeSpeed = 0;
-    param.__Reserve__ = 0;
-    param.mMotSyncStartFrame = 0.0f;
-    param.mMotSyncEndFrame = 0.0f;
-    param.mMotSyncMotionNo = 0xffff;
-    param.mMotSyncBlendIndex = 0xff;
-    param.mDispCtrlFlag = 0;
-    
-    param.mpParent = this;
-    param.mJointNo = -1;
+    sEffectExt::EfcParam param;
+    param.setParent(this, -1);
     pOrigin = (mpShlParam2->efOption & cShlParamBase::EO_ORIGIN_ONER) != 0 ? pOrigin : this;
-    param.mMaterialFlag = mMaterialFlag;
-    param.mOptionFlag = sEffectExt::EfcParam::EFC_OPTION_EVENT_OFF;
+    param.setMaterialFlag(mMaterialFlag);
+    param.setOptionFlag(sEffectExt::EfcParam::EFC_OPTION_EVENT_OFF);
     return static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(
         mprEpv, mpShlParam2->epvIndex, epvNo, param, pOrigin);
 }
 
-__attribute__((weak)) cEfcHandle* uShlBase::setEffect(s32 epvNo, const MtVector3& pos) {
-    DDON_STUB("uShlBase::setEffect")
-    return nullptr;
+cEfcHandle* uShlBase::setEffect(s32 epvNo, const MtVector3& pos) {
+    if (epvNo < 0) {
+        return nullptr;
+    }
+    
+    uDDOModel* pOrigin = mpOwner;
+    if (pOrigin != nullptr && !pOrigin->mIsPlayer &&
+        (getShlParamBase()->efOption & cShlParamBase::EO_PL_ONLY) != 0) {
+        return nullptr;
+    }
+    
+    sEffectExt::EfcParam param;
+    param.setPos(pos);
+    pOrigin = (getShlParamBase()->efOption & cShlParamBase::EO_ORIGIN_ONER) != 0 ? pOrigin : this;
+    param.setMaterialFlag(mMaterialFlag);
+    param.setOptionFlag(sEffectExt::EfcParam::EFC_OPTION_EVENT_OFF);
+    return static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(
+        mprEpv, getShlParamBase()->epvIndex, epvNo, param, pOrigin);
 }
 
 __attribute__((weak)) cEfcHandle* uShlBase::setEffect(s32 epvNo, sEffectExt::EfcParam& param) {
@@ -945,9 +1656,84 @@ uDDOModel* uShlBase::getEfctParent() {
     }
 }
 
-__attribute__((weak)) void uShlBase::requestShlVibration(u32 type) {
-    DDON_STUB("uShlBase::requestShlVibration")
-    /* stub */
+void uShlBase::requestShlVibration(u32 type) {
+    s32 reqNo = -1;
+    bool isDistance = false;
+    switch (type) {
+    case VIB_TYPE_SHOT:
+        if (getShlParam()->padVibOption & cShlParamBase::SVO_MYPLAYER_ONLY_SHOT) {
+            if (mpOwner == nullptr || !mpOwner->isMyPlayer()) {
+                return;
+            }
+            if (mpOwner == nullptr) {
+                return;
+            }
+        }
+        reqNo = getShlParam()->padVib;
+        if (getShlParam()->padVibOption & cShlParamBase::SVO_SHOT_VIB_DISTANCE) {
+            isDistance = true;
+        }
+        break;
+    case VIB_TYPE_HIT:
+        if (getShlParam()->padVibOption & cShlParamBase::SVO_MYPLAYER_ONLY_HIT) {
+            if (mpOwner == nullptr || !mpOwner->isMyPlayer()) {
+                return;
+            }
+            if (mpOwner == nullptr) {
+                return;
+            }
+        }
+        reqNo = getShlParam()->padVibHit;
+        if (getShlParam()->padVibOption & cShlParamBase::SVO_HIT_VIB_DISTANCE) {
+            isDistance = true;
+        }
+        break;
+    case VIB_TYPE_END:
+        if (getShlParam()->padVibOption & cShlParamBase::SVO_MYPLAYER_ONLY_END) {
+            if (mpOwner == nullptr || !mpOwner->isMyPlayer()) {
+                return;
+            }
+            if (mpOwner == nullptr) {
+                return;
+            }
+        }
+        reqNo = getShlParam()->padVibEnd;
+        if (getShlParam()->padVibOption & cShlParamBase::SVO_END_VIB_DISTANCE) {
+            isDistance = true;
+        }
+        break;
+    }
+    if (reqNo >= 0) {
+        if (mpOwner != nullptr && mpOwner->isCharacter()) {
+            uCharacter* pChar = static_cast<uCharacter*>(mpOwner);
+            if (pChar->mpVibration != nullptr) {
+                if (pChar->isHuman()) {
+                    if (isDistance) {
+                        pChar->mpVibration->reqVibrationPos(0, reqNo, getWorldPos(), 255);
+                    } else {
+                        pChar->mpVibration->reqVibration(0, reqNo, 255);
+                    }
+                } else if (pChar->isEnemy()) {
+                    if (getShlParam()->padVibOption & cShlParamBase::SVO_USE_PLAYER_RES) {
+                        uPlayer* pPl = sPlayerManager::getInstance()->getMyPlayer();
+                        if (pPl != nullptr && pPl->mpVibration != nullptr) {
+                            if (isDistance) {
+                                pPl->mpVibration->reqVibrationPos(0, reqNo, getWorldPos(), 255);
+                            } else {
+                                pPl->mpVibration->reqVibration(0, reqNo, 255);
+                            }
+                        }
+                    } else {
+                        if (isDistance) {
+                            pChar->mpVibration->reqVibrationPos(0, reqNo, getWorldPos(), 255);
+                        } else {
+                            pChar->mpVibration->reqVibration(0, reqNo, 255);
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
 u32 uShlBase::getHitLightToModel() {
@@ -958,12 +1744,28 @@ bool uShlBase::isOwnerCatch() const {
     return false;
 }
 
-__attribute__((weak)) void uShlBase::adjustDirToTarget(const cGeneralPoint* pTarget, const MtVector3& initVec, f32 rate) {
-    DDON_STUB("uShlBase::adjustDirToTarget")
-    /* stub */
+void uShlBase::adjustDirToTarget(const cGeneralPoint* pTarget, const MtVector3& initVec, f32 rate) {
+    if (pTarget == nullptr) {
+        return;
+    }
+    if (rate < 0.0f) {
+        rate = 0.0f;
+    } else if (rate > 1.0f) {
+        rate = 1.0f;
+    }
+    MtVector3 targetVec = pTarget->mPos - mPos;
+    if (targetVec.length() < 1.1920929e-07f) {
+        return;
+    }
+    targetVec = targetVec.normalizeFast();
+    targetVec = MtVector3::lerp(initVec, targetVec, rate);
+    if (targetVec.length() > 1.1920929e-07f) {
+        u32 indexUp = getMatIndexUp(getShlParam()->getShlAxis());
+        setAngle(targetVec, MtVector3(mMoveMat.m[indexUp]), MtVector3(mMoveMat.m[indexUp]), getShlParam()->getShlAxis());
+    }
 }
 
-__attribute__((weak)) void uShlBase::adjustDirToMove() {
+void uShlBase::adjustDirToMove() {
     MtVector3 vec = mPos - mOldPos;
     const u32 indexUp = (getShlParamBase()->getShlAxis() & 0xfu) <= 2u
         ? (getShlParamBase()->getShlAxis() & 0xfu) : 2u;
@@ -981,11 +1783,15 @@ __attribute__((weak)) void uShlBase::adjustDirToMove() {
     setAngle(vec, t1, t2, getShlParamBase()->getShlAxis());
 }
 
+MtObject* uShlBase::MyDTI::newInstance() const {
+    return new (16u) uShlBase;
+}
+
 inline uShlBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uShlBase::MyDTI uShlBase::DTI("uShlBase", &::uDDOModel::DTI, 10928ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uShlBase::MyDTI::newInstance() const {
-    return new (16u) uShlBase;
-}
+inline cShlParamBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cShlParamBase::MyDTI cShlParamBase::DTI("cShlParamBase", &::MtObject::DTI, 352ul, 0u, 0u);
 

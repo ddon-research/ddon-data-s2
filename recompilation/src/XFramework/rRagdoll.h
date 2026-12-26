@@ -17,6 +17,7 @@ struct MtFloat3A;
 class MtObject;
 class MtQuaternion;
 class MtStream;
+class uRagdoll;
 
 // Declarations
 class rRagdoll;
@@ -33,6 +34,7 @@ using u32 = unsigned int;
 
 class rRagdoll : public rRigidBody
 {
+    friend class uRagdoll;
 public:
     class MyDTI;
     struct HEADER;
@@ -194,6 +196,23 @@ inline void* rRagdoll::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline MtAllocator* rRagdoll::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::rRagdoll::DTI);
+}
+
+inline u32 rRagdoll::getNumJoint() const {
+    return mHeader.NumJoint;
+}
+
+inline const rRagdoll::RIGID_BODY* rRagdoll::getRigidBody(const u32 index) const {
+    return &mRigidBody[index];
+}
+
+inline bool rRagdoll::RIGID_BODY::isRoot() const {
+    return (Attribute & (1 << ATTRIBUTE_ROOT)) != 0;
+}
 
 inline void rRagdoll::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::rRagdoll::DTI)->memFree(p_addr);

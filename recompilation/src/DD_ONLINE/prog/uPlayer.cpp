@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uPlayer.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
@@ -12,12 +13,18 @@
 #include "cEfcHandle.h"
 #include "cPlayerLoadManager.h"
 #include "cpComponent.h"
+#include "cpContentsPlayer.h"
 #include "cpInput.h"
+#include "cpKeyCommand.h"
 #include "cpLockOnTargetManager.h"
 #include "cpObjCollision.h"
 #include "cpOcdCtrl.h"
+#include "cpRotateCtrl.h"
 #include "cpScrCollision.h"
 #include "cpVibration.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "rEffectProvider.h"
 #include "../../XFramework/rSoundRequest.h"
@@ -42,14 +49,63 @@ const MtDTI& uPlayer::getDTI() const {
 uPlayer::~uPlayer() {
 }
 
-__attribute__((weak)) void uPlayer::setup() {
-    DDON_STUB("uPlayer::setup")
-    /* stub */
+void uPlayer::setup() {
+    this->uHuman::setup();
+    this->uDDOModel::update.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::uPlayer::update, "");
+    this->uDDOModel::before.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::uPlayer::before, "");
+    if (isMaster()) {
+        mpKeyCommand->setActive(true);
+        getInputPtr()->setActive(true);
+    }
+    if (!isMaster()) {
+        if (getInputPtr() != nullptr) {
+            getInputPtr()->setActive(false);
+        }
+    }
+    if (getScrCollisionPtr() != nullptr) {
+        getScrCollisionPtr()->mFilter = 0x20070101;
+    }
+    if (getLockOnTargetMgrPtr() != nullptr) {
+        getLockOnTargetMgrPtr()->setActive(true);
+    }
+    if (mpRotateCtrl != nullptr) {
+        mpRotateCtrl->mDisableReset = true;
+    }
+    if (getObjCollisionPtr() != nullptr) {
+        getObjCollisionPtr()->mHitGroup = 0;
+        getObjCollisionPtr()->mPushGroup = 4;
+    }
+    cpVibration* t0 = mpVibration;
+    if (t0 != nullptr) {
+        ARC_TAGID t1 = rArchiveListArray::convTagId("game_common");
+        t0->setVibrationByArc(t1, static_cast<s32>(rArchiveListArray::convSearchId("RES_ID_PL_COMMON_VIB")), 0u);
+        if (isMaster()) {
+            if (this->uDDOModel::mIsPlayer) {
+                mpVibration->mIsSeqCtrl = true;
+                mpVibration->mpSeqCtrlModel = static_cast<uModel*>(this);
+            }
+        }
+    }
+    getScrCollisionPtr()->mIsLandCastConvex = true;
+    getScrCollisionPtr()->mCastConvexSphereRadius = 17.0f;
+    setupActPreInit();
 }
 
-__attribute__((weak)) void uPlayer::createComponent() {
-    DDON_STUB("uPlayer::createComponent")
-    /* stub */
+void uPlayer::createComponent() {
+    uHuman::createComponent();
+    cpVibration* pVib = new (16u) cpVibration;
+    if (pVib != nullptr) {
+        pVib->setParent(getRootComponent());
+        pVib->setOwner(this);
+        pVib->setOwnerModel(this);
+    }
+    if (::sQuestManagerExt::getInstance()->isCycleContentsPlayNow() || ::sQuestManagerExt::getInstance()->isEndContentsPlayNow()) {
+        cpComponent* pComp = new (16u) cpContentsPlayer;
+        if (pComp != nullptr) {
+            pComp->setParent(getRootComponent());
+            pComp->setOwner(this);
+        }
+    }
 }
 
 void uPlayer::setupComponentPtr() {
@@ -80,9 +136,12 @@ void uPlayer::kill() {
     }
 }
 
-__attribute__((weak)) const MtVector3 uPlayer::getDefaultTargetPos() {
-    DDON_STUB("uPlayer::getDefaultTargetPos")
-    __builtin_unreachable();
+const MtVector3 uPlayer::getDefaultTargetPos() {
+    uModel::Joint* t0 = getJointFromNo(3u);
+    if (t0 != nullptr) {
+        return t0->getWorldPos();
+    }
+    return getTargetPos();
 }
 
 void uPlayer::updateEfcHandle() {

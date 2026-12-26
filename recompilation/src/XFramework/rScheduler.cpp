@@ -12,7 +12,7 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) void rScheduler::usage() {
+void rScheduler::usage() {
 }
 
 const MtDTI& rScheduler::getDTI() const {
@@ -61,7 +61,6 @@ rScheduler::TRACK* rScheduler::getBaseTrack() const {
 }
 
 bool rScheduler::isFloorFrame() const {
-    // Approximate from the ELF
     if (mpHeader != nullptr) {
         return static_cast<bool>(mpHeader->floor_frame);
     } else {
@@ -69,7 +68,7 @@ bool rScheduler::isFloorFrame() const {
     }
 }
 
-__attribute__((weak)) bool rScheduler::load(MtStream& in) {
+bool rScheduler::load(MtStream& in) {
     u32 size = in.getLength();
     memFree(mpHeader);
     mpHeader = static_cast<HEADER*>(memAlloc(size));
@@ -145,26 +144,26 @@ __attribute__((weak)) bool rScheduler::load(MtStream& in) {
     return true;
 }
 
-__attribute__((noinline)) rScheduler::~rScheduler() {
-        HEADER* pHeader = mpHeader;
-        if (pHeader != nullptr) {
-            u32 track_num = pHeader->track_num;
-            for (u32 i = 0; i < track_num; i++) {
-                TRACK* ptrack = &pHeader->track[i];
-                if (ptrack->track_type == 13) {
-                    cResource** pv = reinterpret_cast<cResource**>(ptrack->key_value);
-                    for (u32 j = 0; j < ptrack->key_num; j++) {
-                        if (pv[j] != nullptr) {
-                            pv[j]->cResource::release();
-                            pv[j] = nullptr;
-                        }
+rScheduler::~rScheduler() {
+    HEADER* pHeader = mpHeader;
+    if (pHeader != nullptr) {
+        u32 track_num = pHeader->track_num;
+        for (u32 i = 0; i < track_num; i++) {
+            TRACK* ptrack = &pHeader->track[i];
+            if (ptrack->track_type == 13) {
+                cResource** pv = reinterpret_cast<cResource**>(ptrack->key_value);
+                for (u32 j = 0; j < ptrack->key_num; j++) {
+                    if (pv[j] != nullptr) {
+                        pv[j]->cResource::release();
+                        pv[j] = nullptr;
                     }
                 }
-                pHeader = mpHeader;
             }
-            MtMemoryAllocator::getAllocator(rScheduler::DTI)->memFree(pHeader);
-            mpHeader = nullptr;
+            pHeader = mpHeader;
         }
+        MtMemoryAllocator::getAllocator(rScheduler::DTI)->memFree(pHeader);
+        mpHeader = nullptr;
+    }
 }
 
 inline rScheduler::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

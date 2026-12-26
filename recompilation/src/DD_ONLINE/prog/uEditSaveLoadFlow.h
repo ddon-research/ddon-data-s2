@@ -162,6 +162,15 @@ inline void* uEditSaveLoadFlow::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void uEditSaveLoadFlow::changeProcess(uEditSaveLoadFlow::SAVE_LOAD_PROCESS process) {
+    mSaveLoadProcess = process;
+    mProcessRno = 0;
+}
+
+inline void uEditSaveLoadFlow::setUseHeader(const cStorageDataBase::UserHeader& useHeader) {
+    static_cast<sSavedataExt*>(sSavedata::getInstance())->copySaveHeader(mUserHeader, useHeader);
+}
+
 inline MtAllocator* uEditSaveLoadFlow::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uEditSaveLoadFlow::DTI);
 }

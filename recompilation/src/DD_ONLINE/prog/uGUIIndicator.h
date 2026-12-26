@@ -95,8 +95,13 @@ inline void uGUIIndicator::setType(u32 uType) {
 }
 
 // Included after the classes: the generic bodies below need these complete.
+#include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
 inline MtAllocator* uGUIIndicator::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIIndicator::DTI);
+}
+
+inline void uGUIIndicator::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uGUIIndicator::DTI)->memFree(p_addr);
 }

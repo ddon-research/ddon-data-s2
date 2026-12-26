@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIUseItemBase.h"
 #include "Protocol/PacketData/Item.h"
 #include "../../MT/MtAllocator.h"
@@ -15,11 +16,17 @@
 #include "cControl.h"
 #include "cGUIUtility.h"
 #include "cItemParam.h"
+#include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
 #include "nCharacterData.h"
 #include "nDDOUtility.h"
 #include "nGUIExt.h"
+#include "../../generated/shared/nGUIExt.constants.h"
 #include "nGUIItem.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
+#include "rArchiveListArray.h"
+#include "../../XFramework/rGUI.h"
 #include "../../XFramework/sGUI.h"
 #include "sGUIExt.h"
 #include "sItemManager.h"
@@ -41,12 +48,94 @@
 #define DDON_STUB(name)
 #endif
 
+extern const MtVector3 elf_DefaultPopNumberPos_25b5710 __asm__("_ZL19DefaultPopNumberPos") __attribute__((visibility("hidden")));
+
+const MtDTI& uGUIItemIcon::getDTI() const {
+    return uGUIItemIcon::DTI;
+}
+
+uGUIItemIcon::~uGUIItemIcon() {
+    if (mpGUIRes == nullptr) {
+        return;
+    }
+    mpGUIRes->release();
+    mpGUIRes = nullptr;
+}
+
+bool uGUIItemIcon::loadResource() {
+    if ((mpGUIRes == nullptr) && ((mpGUIRes = static_cast<rGUI*>(uiCreateResource(getArcTag(0u), rArchiveListArray::convSearchId("RES_ID_POINTER_GUI"), 129u, 1417529718l))) == nullptr)) {
+        return false;
+    }
+    return true;
+}
+
+void uGUIItemIcon::setup() {
+    this->uGUIBase::setup();
+    if (!mIsEndLoadResource) {
+        return;
+    }
+    setPriority(static_cast<sGUIExt*>(sGUI::getInstance())->issuePriority(18u), true);
+    setPlay(true);
+    cGUIInstance* t0 = getInstance(6u, false);
+    cGUIInstance* t1 = getInstance(7u, false);
+    mIcon.uGUIBase::cReferenceUIIconItem::setup(static_cast<uGUIBase*>(this), t0, t1, getInstance(9u, false));
+    setInstanceVisible(3u, false);
+    setInstanceVisible(14u, false);
+}
+
+void uGUIItemIcon::kill() {
+    this->uGUIBase::kill();
+}
+
+void uGUIItemIcon::move() {
+    this->uGUIsMenuBase::move();
+}
+
+void uGUIItemIcon::setItemData(nGUIItem::cItem& item) {
+    mIcon.setItem(&item);
+}
+
+__attribute__((weak)) MtObject* uGUIItemIcon::MyDTI::newInstance() const {
+    DDON_STUB("uGUIItemIcon::MyDTI::newInstance")
+    return nullptr;
+}
+
 const MtDTI& uGUIUseItemBase::getDTI() const {
     return uGUIUseItemBase::DTI;
 }
 
-__attribute__((noinline)) uGUIUseItemBase::~uGUIUseItemBase() {
-    // Approximate from the ELF
+uGUIUseItemBase::uGUIUseItemBase(u32 initFlags) : uGUIsMenuBase(initFlags, false) {
+    mpDetail = nullptr;
+    mpUnitPopNumber = nullptr;
+    mpUnitPopCmd = nullptr;
+    mpUnitPopCmd2 = nullptr;
+    mpShareUnit = nullptr;
+    mIsEndShareUnitUse = true;
+    mpUnitPopBuy = nullptr;
+    mpWaitPopBase = nullptr;
+    mpUnitSystemMsg = nullptr;
+    mpUnitPopList = nullptr;
+    mEndMode = false;
+    mPickType = 0u;
+    mIsShopExecute = false;
+    mIsForceUpdate = false;
+    mDetailVisible = static_cast<sGUIExt*>(sGUI::getInstance())->isItemDetailVisibleDetail();
+    mpGatheringData = nullptr;
+    mFocus = true;
+    mFromBagGroup = nItem::STORAGE_TYPE_INVALID;
+    mToBagGroup = nItem::STORAGE_TYPE_INVALID;
+    mFromBag = nItem::STORAGE_TYPE_INVALID;
+    mToBag = nItem::STORAGE_TYPE_INVALID;
+    mSendCount = 0;
+    mIsExeCtrl = false;
+    mOutsidePriorty = 11u;
+    mFlowId = FLOW_NONE;
+    mIsCatchTrg = false;
+    mListDialog.setAutoDelete(false);
+    orBaseF(BASEF_USE_ITEM_INFO);
+}
+
+uGUIUseItemBase::~uGUIUseItemBase() {
     if (mIsEndShareUnitUse) {
         if (mpShareUnit != nullptr) {
             mpShareUnit->setFlowId(10u);
@@ -97,7 +186,6 @@ void uGUIUseItemBase::kill() {
 }
 
 void uGUIUseItemBase::move() {
-    // Approximate from the ELF
     if (mEndMode) {
         setStopAllContol(true);
         unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
@@ -113,7 +201,6 @@ void uGUIUseItemBase::move() {
 }
 
 void uGUIUseItemBase::updatePtr() {
-    // Approximate from the ELF
     if (mpDetail != nullptr) {
         if (!mpDetail->isEnable()) {
             mpDetail = nullptr;
@@ -161,9 +248,27 @@ void uGUIUseItemBase::updatePtr() {
     }
 }
 
-__attribute__((weak)) void uGUIUseItemBase::adjustScale() {
-    DDON_STUB("uGUIUseItemBase::adjustScale")
-    /* stub */
+void uGUIUseItemBase::adjustScale() {
+    this->uGUIBase::adjustScale();
+    if (mpUnitPopNumber == nullptr) {
+        return;
+    }
+    if (mPopupInfos.elems[3].mPosEnable) {
+        f32 t0 = mPopupInfos.elems[3].mPos.y;
+        f32 t1 = mPopupInfos.elems[3].mPos.z;
+        mpUnitPopNumber->mPos.x = mPopupInfos.elems[3].mPos.x;
+        mpUnitPopNumber->mPos.y = t0;
+        mpUnitPopNumber->mPos.z = t1;
+        mpUnitPopNumber->mPos.pad_ = 0.0f;
+    } else {
+        f32 t2 = getScaleForDefaultResolution(1.0f);
+        const f32 t3 = elf_DefaultPopNumberPos_25b5710.y;
+        const f32 t4 = elf_DefaultPopNumberPos_25b5710.z;
+        mpUnitPopNumber->mPos.x = elf_DefaultPopNumberPos_25b5710.x * t2;
+        mpUnitPopNumber->mPos.y = t3 * t2;
+        mpUnitPopNumber->mPos.z = t4 * t2;
+        mpUnitPopNumber->mPos.pad_ = 0.0f;
+    }
 }
 
 s32 uGUIUseItemBase::getFreeSlotNum() {
@@ -171,7 +276,6 @@ s32 uGUIUseItemBase::getFreeSlotNum() {
 }
 
 u32 uGUIUseItemBase::callbackUseItem(MtObject* pCaller, MtObject* pData) {
-    // Approximate from the ELF
     if (pData != nullptr) {
         if (!pData->isKindOf(nGUIItem::cItem::DTI)) {
             return 1;
@@ -189,13 +293,21 @@ u32 uGUIUseItemBase::callbackUseItem(MtObject* pCaller, MtObject* pData) {
     }
 }
 
-__attribute__((weak)) u32 uGUIUseItemBase::callbackThrowItem(MtObject* pCaller, MtObject* pData) {
-    DDON_STUB("uGUIUseItemBase::callbackThrowItem")
-    return {};
+u32 uGUIUseItemBase::callbackThrowItem(MtObject* pCaller, MtObject* pData) {
+    nGUIItem::cItem* p;
+    kindCast(p, pData);
+    if (p == nullptr) {
+        return 1;
+    }
+    uPlayer* pPl = sPlayerManager::getInstance()->getMyPlayer();
+    if (pPl != nullptr) {
+        pPl->requestThrowItem(p->getItemParam() != nullptr ? p->getItemParam()->getItemNo() : p->getItemNo(), p->getUID());
+    }
+    setFlowId(10);
+    return 0;
 }
 
 u32 uGUIUseItemBase::callbackPopDiscardItemNum(MtObject* pCaller, MtObject* pData) {
-    // Approximate from the ELF
     u32 b2_8;
     if (pData == nullptr) {
         b2_8 = 1;
@@ -250,7 +362,6 @@ __attribute__((weak)) u32 uGUIUseItemBase::callbackGetItem(MtObject* pCaller, Mt
 }
 
 u32 uGUIUseItemBase::callbackGetItems(MtObject* pCaller, MtObject* pData) {
-    // Approximate from the ELF
     u32 b2_7;
     if (pData == nullptr) {
         b2_7 = 1;
@@ -284,13 +395,36 @@ u32 uGUIUseItemBase::callbackGetItems(MtObject* pCaller, MtObject* pData) {
     return b2_7;
 }
 
-__attribute__((weak)) u32 uGUIUseItemBase::callbackExchangeItem(MtObject* pCaller, MtObject* pData) {
-    DDON_STUB("uGUIUseItemBase::callbackExchangeItem")
-    return {};
+u32 uGUIUseItemBase::callbackExchangeItem(MtObject* pCaller, MtObject* pData) {
+    nGUIItem::cItemList* p;
+    uGUIBase::kindCast(p, pData);
+    if (p == nullptr) {
+        return nGUIItem::RET_TYPE_ERROR;
+    }
+    nItem::E_STORAGE_TYPE eStorage = nItem::STORAGE_TYPE_INVALID;
+    switch (p->getBagType()) {
+    case nItem::STORAGE_TYPE_GROUP_STORAGE:
+        eStorage = nItem::STORAGE_TYPE_STORAGE_ALL;
+        break;
+    case nItem::STORAGE_TYPE_STORAGE_EX1_ALL:
+        eStorage = nItem::STORAGE_TYPE_STORAGE_EX1_ALL;
+        break;
+    case nItem::STORAGE_TYPE_TEMPORARY_USE_BAG:
+        eStorage = nItem::STORAGE_TYPE_TEMPORARY_USE_BAG;
+        break;
+    default:
+        break;
+    }
+    nGUIItem::RET_TYPE type = p->exchange(eStorage, p->getItemList());
+    if (type == nGUIItem::RET_TYPE_ERROR) {
+        return nGUIItem::RET_TYPE_ERROR;
+    }
+    mItemList.setWaitFlag(2048);
+    setFlowId(8);
+    return type;
 }
 
 u32 uGUIUseItemBase::callbackMoveItem(MtObject* pCaller, MtObject* pData) {
-    // Approximate from the ELF
     u32 b2_3;
     if (pData == nullptr) {
         b2_3 = 1;
@@ -315,7 +449,6 @@ u32 uGUIUseItemBase::callbackMoveItem(MtObject* pCaller, MtObject* pData) {
 }
 
 u32 uGUIUseItemBase::callbackEquipItem(MtObject* pCaller, MtObject* pData) {
-    // Approximate from the ELF
     u32 b2_7;
     if (pData == nullptr) {
         b2_7 = 1;
@@ -347,7 +480,6 @@ u32 uGUIUseItemBase::callbackEquipItem(MtObject* pCaller, MtObject* pData) {
 }
 
 u32 uGUIUseItemBase::callbackSellItem(MtObject* pCaller, MtObject* pData) {
-    // Approximate from the ELF
     u32 b2_7;
     if (pData == nullptr) {
         b2_7 = 1;
@@ -390,7 +522,6 @@ __attribute__((weak)) u32 uGUIUseItemBase::callbackGetItemFromOm(MtObject* pCall
 }
 
 u32 uGUIUseItemBase::callbackSortMenu(MtObject* pCaller, MtObject* pData) {
-    // Approximate from the ELF
     if (mpUnitPopCmd2 != nullptr) {
         mpUnitPopCmd2->kill();
         mpUnitPopCmd2 = nullptr;
@@ -417,7 +548,7 @@ __attribute__((weak)) u32 uGUIUseItemBase::callbackPopItemList(MtObject* pCaller
     return {};
 }
 
-__attribute__((weak)) u32 uGUIUseItemBase::callbackOnlineShopDialog(MtObject* pCaller, MtObject* pData) {
+u32 uGUIUseItemBase::callbackOnlineShopDialog(MtObject* pCaller, MtObject* pData) {
     if (mpUnitSystemMsg != nullptr) {
         mpUnitSystemMsg->kill();
         mpUnitSystemMsg = nullptr;
@@ -440,7 +571,6 @@ void uGUIUseItemBase::updateExit() {
 }
 
 void uGUIUseItemBase::updateWaitPopup() {
-    // Approximate from the ELF
     if (mpUnitPopBuy != nullptr) {
         if (mIsShopExecute) {
             if (!mpUnitPopBuy->isActive()) {
@@ -506,7 +636,7 @@ void uGUIUseItemBase::execOneFrameWait() {
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIUseItemBase::updateOneFrameWait);
 }
 
-__attribute__((weak)) u32 uGUIUseItemBase::evCtrlChangeBoxCore(cControl::Message* msg, nGUIExt::MSG_REASON reason) {
+u32 uGUIUseItemBase::evCtrlChangeBoxCore(cControl::Message* msg, nGUIExt::MSG_REASON reason) {
     if (mpShareUnit != nullptr) {
         if (msg != nullptr) {
             if (msg->reason == reason) {
@@ -613,9 +743,9 @@ __attribute__((weak)) void uGUIUseItemBase::endShareUnit() {
     mIsEndShareUnitUse = false;
 }
 
-__attribute__((weak)) void uGUIUseItemBase::setPopupPos(uGUIUseItemBase::POPUP idx, const MtVector3& pos) {
-    DDON_STUB("uGUIUseItemBase::setPopupPos")
-    /* stub */
+void uGUIUseItemBase::setPopupPos(uGUIUseItemBase::POPUP idx, const MtVector3& pos) {
+    this->mPopupInfos[idx].mPosEnable = true;
+    this->mPopupInfos[idx].mPos = pos;
 }
 
 void uGUIUseItemBase::setFocus(bool b) {
@@ -671,7 +801,7 @@ void uGUIUseItemBase::releaseGlobalItem(bool isItemInit) {
     static_cast<sGUIExt*>(sGUI::getInstance())->resetSendItemParameter(isItemInit);
 }
 
-__attribute__((weak)) bool uGUIUseItemBase::isCatchMode() {
+bool uGUIUseItemBase::isCatchMode() {
     constexpr u32 t1 = 0x368;
     
     // workaround
@@ -685,36 +815,25 @@ __attribute__((weak)) u32 uGUIUseItemBase::_callbackGetItem(MtObject* pCaller, M
 }
 
 u32 uGUIUseItemBase::_callbackDiscardItem(MtObject* pCaller, MtObject* pData) {
-    // Approximate from the ELF
     if (pData != nullptr) {
-        if (!pData->isKindOf(uGUIUseItemBase::cGetItemInfo::DTI)) {
-            return 1;
-        } else {
+        if (pData->isKindOf(uGUIUseItemBase::cGetItemInfo::DTI)) {
             cGetItemInfo* pInfo = static_cast<cGetItemInfo*>(pData);
             nGUIItem::cItem* pItem = static_cast<nGUIItem::cItem*>(pInfo->mpParam);
             if (pItem != nullptr) {
-                if (!pItem->isKindOf(nGUIItem::cItem::DTI)) {
-                    return 1;
-                } else {
+                if (pItem->isKindOf(nGUIItem::cItem::DTI)) {
                     nGUIItem::RET_TYPE type = pItem->discard(pInfo->mNum);
                     if (type != nGUIItem::RET_TYPE_ERROR) {
                         setFlowId(8u);
                         return static_cast<u32>(type);
-                    } else {
-                        return 1;
                     }
                 }
-            } else {
-                return 1;
             }
         }
-    } else {
-        return 1;
     }
+    return 1;
 }
 
 u32 uGUIUseItemBase::_callbackDiscardItems(MtObject* pCaller, MtObject* pData) {
-    // Approximate from the ELF
     u32 b2_7;
     if (pData == nullptr) {
         b2_7 = 1;
@@ -749,7 +868,6 @@ u32 uGUIUseItemBase::_callbackDiscardItems(MtObject* pCaller, MtObject* pData) {
 }
 
 u32 uGUIUseItemBase::_callbackSellItems(MtObject* pCaller, MtObject* pData) {
-    // Approximate from the ELF
     u32 b2_7;
     if (pData == nullptr) {
         b2_7 = 1;
@@ -783,10 +901,6 @@ u32 uGUIUseItemBase::_callbackSellItems(MtObject* pCaller, MtObject* pData) {
     return b2_7;
 }
 
-inline uGUIUseItemBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIUseItemBase::MyDTI uGUIUseItemBase::DTI("uGUIUseItemBase", &::uGUIsMenuBase::DTI, 3136ul, 0u, 1u);
-
 MtObject* uGUIUseItemBase::MyDTI::newInstance() const {
     return nullptr;
 }
@@ -794,10 +908,6 @@ MtObject* uGUIUseItemBase::MyDTI::newInstance() const {
 const MtDTI& uGUIUseItemBase::cEquipInfo::getDTI() const {
     return uGUIUseItemBase::cEquipInfo::DTI;
 }
-
-inline uGUIUseItemBase::cEquipInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIUseItemBase::cEquipInfo::MyDTI uGUIUseItemBase::cEquipInfo::DTI("uGUIUseItemBase::cEquipInfo", &::MtObject::DTI, 24ul, 0u, 0u);
 
 MtObject* uGUIUseItemBase::cEquipInfo::MyDTI::newInstance() const {
     return new (16u) uGUIUseItemBase::cEquipInfo;
@@ -807,15 +917,27 @@ const MtDTI& uGUIUseItemBase::cGetItemInfo::getDTI() const {
     return uGUIUseItemBase::cGetItemInfo::DTI;
 }
 
-__attribute__((weak)) void uGUIUseItemBase::cGetItemInfo::operator delete(void* p_addr) {
+void uGUIUseItemBase::cGetItemInfo::operator delete(void* p_addr) {
     uGUIUseItemBase::cGetItemInfo::getAllocator()->memFree(p_addr);
 }
+
+MtObject* uGUIUseItemBase::cGetItemInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIUseItemBase::cGetItemInfo;
+}
+
+inline uGUIUseItemBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIUseItemBase::MyDTI uGUIUseItemBase::DTI("uGUIUseItemBase", &::uGUIsMenuBase::DTI, 3136ul, 0u, 1u);
 
 inline uGUIUseItemBase::cGetItemInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uGUIUseItemBase::cGetItemInfo::MyDTI uGUIUseItemBase::cGetItemInfo::DTI("uGUIUseItemBase::cGetItemInfo", &::MtObject::DTI, 24ul, 0u, 0u);
 
-MtObject* uGUIUseItemBase::cGetItemInfo::MyDTI::newInstance() const {
-    return new (16u) uGUIUseItemBase::cGetItemInfo;
-}
+inline uGUIUseItemBase::cEquipInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIUseItemBase::cEquipInfo::MyDTI uGUIUseItemBase::cEquipInfo::DTI("uGUIUseItemBase::cEquipInfo", &::MtObject::DTI, 24ul, 0u, 0u);
+
+inline uGUIItemIcon::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIItemIcon::MyDTI uGUIItemIcon::DTI("uGUIItemIcon", &::uGUIsMenuBase::DTI, 2880ul, 0u, 0u);
 

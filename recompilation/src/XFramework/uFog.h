@@ -5,6 +5,7 @@
 
 // Dependencies
 #include "../MT/MtDTI.h"
+#include "../MT/MtEaseCurve.h"
 #include "../MT/MtMath.h"
 #include "cUnit.h"
 
@@ -13,6 +14,8 @@ class MtAllocator;
 class MtDTI;
 struct MtFloat2;
 struct MtFloat3;
+struct MtFloat4;
+class MtHermiteCurve;
 class MtMatrix;
 class MtObject;
 class MtProperty;
@@ -29,7 +32,9 @@ class rModel;
 class rTexture;
 
 // Declarations
+class uColorFog;
 class uFog;
+class uLightScatteringFog;
 
 // Type aliases from DWARF
 using MT_CHAR = char;
@@ -185,7 +190,213 @@ public:
     static MyDTI DTI;
 };
 
+class uLightScatteringFog : public uFog
+{
+public:
+    class MyDTI;
+    struct LS_PARAM;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    struct alignas(16) LS_PARAM
+    {
+    public:
+        MtFloat4 LSFactor0;  // offset: 0x0
+        MtFloat4 LSFactor1;  // offset: 0x10
+        MtFloat4 LSFactor2;  // offset: 0x20
+        MtFloat4 LSSunColor;  // offset: 0x30
+        MtFloat3 LSSunDir;  // offset: 0x40
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    uLightScatteringFog();
+    virtual ~uLightScatteringFog();
+    virtual void moveAfter();  // vtable slot 10
+    virtual void draw(cDraw* pdraw);  // vtable slot 12
+    virtual MtUI* createUI(MtProperty& prop);  // vtable slot 2
+    virtual void createProperty(MtPropertyList& s);  // vtable slot 4
+    virtual void setState(cDraw* pdraw);  // vtable slot 24
+    virtual bool isValidDrawBySystem() const;  // vtable slot 25
+    MtVector3 getMeiScattering() const;
+    MtVector3 getRaylieghScattering() const;
+    MtVector3 getSunColor() const;
+    MtVector3 getSunDirection() const;
+    f32 getMeiDirective() const;
+    f32 getDensity() const;
+    void setMeiScattering(const MtVector3&);
+    void setRaylieghScattering(const MtVector3&);
+    void setSunColor(const MtVector3&);
+    void setSunDirection(const MtVector3&);
+    void setMeiDirective(f32);
+    void setDensity(f32);
+protected:
+    MtVector3 mMeiScattering;  // offset: 0x1c0
+    MtVector3 mRaylieghScattering;  // offset: 0x1d0
+    MtVector3 mSunColor;  // offset: 0x1e0
+    MtVector3 mSunDir;  // offset: 0x1f0
+    f32 mMeiDirective;  // offset: 0x200
+    f32 mDensity;  // offset: 0x204
+    LS_PARAM mLSParam;  // offset: 0x210
+public:
+    static MyDTI DTI;
+};
+
+class uColorFog : public uFog
+{
+public:
+    enum DISTANCE_TYPE
+    {
+        DISTANCE_NONE = 0,
+        DISTANCE_LINEAR = 1,
+        DISTANCE_EXP = 2,
+        DISTANCE_EXP2 = 3,
+        DISTANCE_TABLE = 4,
+        DISTANCE_REVEXP = 5,
+        DISTANCE_REVEXP2 = 6,
+        __DISTANCE_TYPE_DWORD__ = 2147483647,
+    };
+    enum COLOR_TYPE
+    {
+        COLOR_CONSTANT = 0,
+        COLOR_TABLE = 1,
+        __COLOR_TYPE_DWORD__ = 2147483647,
+    };
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    uColorFog();
+    virtual ~uColorFog();
+    virtual void createProperty(MtPropertyList& s);  // vtable slot 4
+    virtual void draw(cDraw* pdraw);  // vtable slot 12
+    virtual void moveAfter();  // vtable slot 10
+    virtual MtUI* createUI(MtProperty& prop);  // vtable slot 2
+    virtual void setState(cDraw* pdraw);  // vtable slot 24
+    virtual bool isValidDrawBySystem() const;  // vtable slot 25
+    void setDistanceType(DISTANCE_TYPE);
+    DISTANCE_TYPE getDistanceType() const;
+    void setColorType(COLOR_TYPE);
+    COLOR_TYPE getColorType();
+    void setColor(const MtVector3& c);
+    const MtVector3 getColor() const;
+    void setStart(f32 v);
+    f32 getStart() const;
+    void setEnd(f32 v);
+    f32 getEnd() const;
+    void setDensity(f32 v);
+    f32 getDensity() const;
+    void setExponentDensity(f32 v);
+    f32 getExponentDensity() const;
+    void setRangeBase(bool);
+    bool isRangeBase() const;
+    const nDraw::Texture* getFogTable() const;
+    void setDensityCurve(const MtHermiteCurve&);
+    const MtHermiteCurve& getDensityCurve() const;
+    void setRCurve(const MtHermiteCurve&);
+    const MtHermiteCurve& getRCurve() const;
+    void setGCurve(const MtHermiteCurve&);
+    const MtHermiteCurve& getGCurve() const;
+    void setBCurve(const MtHermiteCurve&);
+    const MtHermiteCurve& getBCurve() const;
+protected:
+    bool hideColorTable();
+    bool hideDensityCurve();
+    bool readonlyStartEnd();
+    bool readonlyExpDensity();
+protected:
+    DISTANCE_TYPE mDistanceType;  // offset: 0x1bc
+    COLOR_TYPE mFogColorType;  // offset: 0x1c0
+    f32 mStart;  // offset: 0x1c4
+    f32 mEnd;  // offset: 0x1c8
+    f32 mExponentDensity;  // offset: 0x1cc
+    f32 mDensity;  // offset: 0x1d0
+    MtVector3 mColor;  // offset: 0x1e0
+    bool mRangeBase;  // offset: 0x1f0
+    bool mDiffuseBlend;  // offset: 0x1f1
+    f32 mDiffuseBlendFactor;  // offset: 0x1f4
+    nDraw::Texture* mpFogTable;  // offset: 0x1f8
+    SO_HANDLE mDistanceFunction;  // offset: 0x200
+    MtHermiteCurve mCurve;  // offset: 0x204
+    MtHermiteCurve mRCurve;  // offset: 0x244
+    MtHermiteCurve mGCurve;  // offset: 0x284
+    MtHermiteCurve mBCurve;  // offset: 0x2c4
+public:
+    static MyDTI DTI;
+};
+
+inline void* uColorFog::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline void uColorFog::setStart(f32 v) {
+    this->mStart = v;
+}
+
+inline void uColorFog::setEnd(f32 v) {
+    this->mEnd = v;
+}
+
+inline void uColorFog::setDensity(f32 v) {
+    this->mDensity = v;
+}
+
+inline void uColorFog::setExponentDensity(f32 v) {
+    this->mExponentDensity = v;
+}
+
 inline void* uFog::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline void uFog::setHeightStart(f32 v) {
+    this->mHeightStart = v;
+}
+
+inline void uFog::setHeightEnd(f32 v) {
+    this->mHeightEnd = v;
+}
+
+inline void uFog::setHeightDensity(f32 v) {
+    this->mHeightDensity = v;
+}
+
+inline void* uLightScatteringFog::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
@@ -193,6 +404,22 @@ inline void* uFog::operator new(size_t sz, void* p_addr) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline void* uColorFog::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uColorFog::DTI)->memAlloc(sz, align, ::uColorFog::DTI.::MtDTI::mID);
+}
+
+inline void uColorFog::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uColorFog::DTI)->memFree(p_addr);
+}
+
 inline void uFog::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uFog::DTI)->memFree(p_addr);
+}
+
+inline void* uLightScatteringFog::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uLightScatteringFog::DTI)->memAlloc(sz, align, ::uLightScatteringFog::DTI.::MtDTI::mID);
+}
+
+inline void uLightScatteringFog::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uLightScatteringFog::DTI)->memFree(p_addr);
 }

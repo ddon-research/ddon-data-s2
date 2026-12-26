@@ -38,9 +38,14 @@ class MtString;
 class MtTriangle;
 class MtVector3;
 class rGeometry2;
+class sCollision;
+class uChain;
+class uCnsChain;
+class uCnsTinyChain;
 class uGeometry2;
 class uGeometry3;
 class uModel;
+class uScrollCollisionGeometry;
 
 // Declarations
 namespace nCollision { class cCollisionNode; }
@@ -194,6 +199,8 @@ namespace nCollision {
 namespace nCollision {
     class cObjectBase : public ::MtObject
     {
+        friend class nCollision::cGeometry;
+        friend class nCollision::cGeometryExpansion;
     public:
         class MyDTI;
     public:
@@ -255,8 +262,10 @@ namespace nCollision {
     {
         friend class nCollision::cCollisionNodeGroup;
         friend class ::rGeometry2;
+        friend class ::sCollision;
         friend class ::uGeometry2;
         friend class ::uGeometry3;
+        friend class ::uScrollCollisionGeometry;
     public:
         class MyDTI;
     public:
@@ -356,6 +365,9 @@ namespace nCollision {
 namespace nCollision {
     class cCollisionNodeObject : public nCollision::cCollisionNode
     {
+        friend class ::uChain;
+        friend class ::uCnsChain;
+        friend class ::uCnsTinyChain;
     public:
         class MyDTI;
         struct HitCheckResult;
@@ -477,6 +489,8 @@ namespace nCollision {
 namespace nCollision {
     class cGeometry : public nCollision::cObjectBase
     {
+        friend class nCollision::cCollisionNode;
+        friend class nCollision::cGeometryJoint;
     public:
         class MyDTI;
     public:
@@ -593,6 +607,7 @@ namespace nCollision {
 namespace nCollision {
     class cGeometryExpansion : public nCollision::cGeometry
     {
+        friend class nCollision::cCollisionNodeObject;
     public:
         class MyDTI;
     public:
@@ -658,6 +673,7 @@ namespace nCollision {
 namespace nCollision {
     class cGeometryJoint : public nCollision::cGeometry
     {
+        friend class nCollision::cGeometryJointGroup;
     public:
         enum ATTACH_TYPE
         {
@@ -950,6 +966,33 @@ inline nCollision::cObjectBase::cObjectBase() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+#include "uModel.h"
+
+inline u32 nCollision::cCollisionNode::getGeometryNum() const {
+    return mGeometryArray.size();
+}
+
+inline void nCollision::cCollisionNodeObject::setAttribute(u32 attribute) {
+    // unproven
+    mAttribute = attribute;
+}
+
+inline void nCollision::cCollisionNodeObject::setGroup(u32 group) {
+    // unproven
+    mGroup = group;
+}
+
+inline MtMatrix nCollision::cGeometryJoint::getAttachMatrixByAttachJointNo(s32 TargetIndex) const {
+    return getAttachMatrix(mJointNo[TargetIndex]);
+}
+
+inline void nCollision::cGeometryJoint::setAttachModel(uModel* pModel) {
+    mpAttachModel = pModel;
+}
+
+inline bool nCollision::cGeometryJointGroup::isEnableMotionSequenceSync() const {
+    return mpMotionSequenceSupport != nullptr;
+}
 
 inline void nCollision::cCollisionNode::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCollision::cCollisionNode::DTI)->memFree(p_addr);
@@ -967,6 +1010,10 @@ inline void nCollision::cCollisionNodeObject::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCollision::cCollisionNodeObject::DTI)->memFree(p_addr);
 }
 
+inline void* nCollision::cGeometry::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nCollision::cGeometry::DTI)->memAlloc(sz, align, ::nCollision::cGeometry::DTI.::MtDTI::mID);
+}
+
 inline void nCollision::cGeometry::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCollision::cGeometry::DTI)->memFree(p_addr);
 }
@@ -977,6 +1024,10 @@ inline void nCollision::cGeometryExpansion::operator delete(void* p_addr) {
 
 inline void nCollision::cGeometryJoint::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCollision::cGeometryJoint::DTI)->memFree(p_addr);
+}
+
+inline void* nCollision::cGeometryJointGroup::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nCollision::cGeometryJointGroup::DTI)->memAlloc(sz, align, ::nCollision::cGeometryJointGroup::DTI.::MtDTI::mID);
 }
 
 inline void nCollision::cGeometryJointGroup::operator delete(void* p_addr) {

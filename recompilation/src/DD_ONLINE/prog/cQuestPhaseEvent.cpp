@@ -37,7 +37,6 @@ void cQuestPhaseEvent::callPhaseEventCancel(cQuestPhaseState* pState, cQuestPhas
 }
 
 bool cQuestPhaseEvent::phaseEventDicideDividePlayer(cQuestPhaseState* pState, const cQuestPhaseEvent::ParamArray& paramList) {
-    // Approximate from the ELF
     u32 v0_0 = paramList.mLength;
     if (v0_0 != 0) {
         MtObject* * v0_1 = paramList.mpArray;
@@ -68,7 +67,6 @@ bool cQuestPhaseEvent::phaseEventDicideDividePlayer(cQuestPhaseState* pState, co
 }
 
 bool cQuestPhaseEvent::phaseEventDicideDividePlayerEx(cQuestPhaseState* pState, const cQuestPhaseEvent::ParamArray& paramList) {
-    // Approximate from the ELF
     u32 v0_0 = paramList.mLength;
     u32 v5_3;
     u32 v5_5;
@@ -132,9 +130,11 @@ const cQuestPhaseEvent::ParamArray& cQuestPhaseEvent::getParamList() const {
     return mParamList;
 }
 
-__attribute__((weak)) void cQuestPhaseEvent::addParam(u32 type, u32 idx, u32 value) {
-    DDON_STUB("cQuestPhaseEvent::addParam")
-    /* stub */
+void cQuestPhaseEvent::addParam(u32 type, u32 idx, u32 value) {
+    cParam* pParam = new (16u) cParam(type, idx, value);
+    if (pParam != nullptr) {
+        mParamList.add(pParam);
+    }
 }
 
 cQuestPhaseEvent::cQuestPhaseEvent(u32 eventId) {
@@ -142,7 +142,6 @@ cQuestPhaseEvent::cQuestPhaseEvent(u32 eventId) {
 }
 
 cQuestPhaseEvent::~cQuestPhaseEvent() {
-    // Approximate from the ELF
     if (mParamList.mLength != 0) {
         u32 v0_0 = mParamList.mLength;
         unsigned int i0_3 = 0;
@@ -170,7 +169,7 @@ cQuestPhaseEvent::~cQuestPhaseEvent() {
     mParamList.mLength = 0;
 }
 
-__attribute__((weak)) void cQuestPhaseEvent::createProperty(MtPropertyList& s) {
+void cQuestPhaseEvent::createProperty(MtPropertyList& s) {
 }
 
 inline cQuestPhaseEvent::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -188,7 +187,7 @@ const MtDTI& cQuestPhaseEvent::cParam::getDTI() const {
 cQuestPhaseEvent::cParam::~cParam() {
 }
 
-__attribute__((weak)) void cQuestPhaseEvent::cParam::createProperty(MtPropertyList& s) {
+void cQuestPhaseEvent::cParam::createProperty(MtPropertyList& s) {
 }
 
 inline cQuestPhaseEvent::cParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

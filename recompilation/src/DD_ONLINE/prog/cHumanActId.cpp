@@ -22,8 +22,18 @@ __attribute__((weak)) nHuman::CUSTOM_SKILL_ENUM cHumanActId::getCustomSkillId(u3
     return {};
 }
 
-__attribute__((weak)) nHuman::GROW_NORMAL_SKILL_ENUM cHumanActId::getNormalSkillId(u32 actNo, nHuman::JOB_ENUM job) {
-    DDON_STUB("cHumanActId::getNormalSkillId")
-    return {};
+nHuman::GROW_NORMAL_SKILL_ENUM cHumanActId::getNormalSkillId(u32 actNo, nHuman::JOB_ENUM job) {
+    if (job >= nHuman::JOB_ID_END || actNo == 0xffffffff) {
+        return nHuman::GROW_NORMAL_SKILL_ID_NONE;
+    }
+    const ACT_ID_TBL* tbl = getNormalActIdJobTbl(job);
+    if (tbl != nullptr) {
+        for (int id = nHuman::GROW_NORMAL_SKILL_ID_TOP; id <= nHuman::GROW_NORMAL_SKILL_ID_NUM; id++) {
+            if (tbl[nHuman::getNormalSkillIdArrayIndex(static_cast<nHuman::GROW_NORMAL_SKILL_ENUM>(id))].mActNo == actNo) {
+                return static_cast<nHuman::GROW_NORMAL_SKILL_ENUM>(id);
+            }
+        }
+    }
+    return nHuman::GROW_NORMAL_SKILL_ID_NONE;
 }
 

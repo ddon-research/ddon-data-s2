@@ -15,7 +15,7 @@ const MtDTI& rOcdPriorityParam::getDTI() const {
     return rOcdPriorityParam::DTI;
 }
 
-__attribute__((weak)) bool rOcdPriorityParam::loadData(MtDataReader& in, cOcdPriorityParam* pData) {
+bool rOcdPriorityParam::loadData(MtDataReader& in, cOcdPriorityParam* pData) {
     nDDOIO::readData(in, pData->mOcdUID);
     nDDOIO::readData(in, pData->mIsMultiApply);
     nDDOIO::readData(in, pData->mIsMultiNumLimit);
@@ -60,13 +60,11 @@ template cOcdPriorityParam* rTbl2<cOcdPriorityParam>::getData(unsigned int);
 
 template bool rTbl2<cOcdPriorityParam>::load(MtStream&);
 
-// Approximate from the ELF
 template bool rTbl2<cOcdPriorityParam>::loadCore(MtDataReader&);
 
 template const cOcdPriorityParam* rTbl2<cOcdPriorityParam>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cOcdPriorityParam>::getDataNum() const;
 
-// Approximate from the ELF
 template rTbl2<cOcdPriorityParam>::~rTbl2();
 

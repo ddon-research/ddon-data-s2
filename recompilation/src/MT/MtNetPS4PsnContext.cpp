@@ -19,16 +19,38 @@
 #include "MtSynchronize.h"
 #include "MtTime.h"
 #include "../generated/shared/_rtc.h"
+#include "../generated/shared/error_dialog.h"
+#include "../generated/shared/message_dialog.h"
 #include "../generated/shared/np_auth.h"
 #include "../generated/shared/np_common.h"
 #include "../generated/shared/np_npid.h"
+#include "../generated/shared/np_webapi.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
 
+using __int32_t = int;
+using int32_t = __int32_t;
+extern "C" int32_t sceNpWebApiDeleteContext(int32_t);
+using __int32_t = int;
+using int32_t = __int32_t;
+extern "C" int32_t sceNpWebApiDeleteHandle(int32_t, int32_t);
+using __int32_t = int;
+using int32_t = __int32_t;
+extern "C" int32_t sceNpWebApiDeletePushEventFilter(int32_t, int32_t);
+using __int32_t = int;
+using int32_t = __int32_t;
+extern "C" int32_t sceNpWebApiDeleteServicePushEventFilter(int32_t, int32_t);
+using __int32_t = int;
+using int32_t = __int32_t;
+extern "C" int32_t sceNpWebApiUnregisterPushEventCallback(int32_t, int32_t);
+using __int32_t = int;
+using int32_t = __int32_t;
+extern "C" int32_t sceNpWebApiUnregisterServicePushEventCallback(int32_t, int32_t);
+extern "C" int sceRtcGetCurrentNetworkTick(SceRtcTick*);
+
 MtNet::PS4Psn::Context::~Context() {
-    DDON_STUB("MtNet::PS4Psn::Context::~Context")
-    /* stub */
+    beginDestruct();
 }
 
 void MtNet::PS4Psn::Context::createProperty(MtPropertyList& s) {
@@ -37,13 +59,70 @@ void MtNet::PS4Psn::Context::createProperty(MtPropertyList& s) {
     s << ::MtProperty(static_cast<MtObject*>(this), "mCountry", &mCountry, 0u, 0u);
 }
 
-__attribute__((weak)) void MtNet::PS4Psn::Context::move() {
-    DDON_STUB("MtNet::PS4Psn::Context::move")
-    /* stub */
+void MtNet::PS4Psn::Context::move() {
+    beginMove();
+    if (!isFatal() && MtNetMediator::getInstance()->isSceUserId(mXfUserNo)) {
+        s32 old_level = mSignInLevel;
+        s32 new_level = getSignInLevel();
+        if (old_level != new_level) {
+            MtNetError sign_in_err;
+            sign_in_err.mNative = 0;
+            sign_in_err.mNo = 0;
+            sign_in_err.mCause = 0;
+            if (old_level > new_level) {
+                sign_in_err.mNo = 0x80000051;
+                sign_in_err.mCause = 0;
+                sign_in_err.mNative = 0x80000000;
+            }
+            mSignInLevel = new_level;
+            cbNtcSignInChange(new_level, &sign_in_err);
+        }
+        MtNetSessionInfo session_info;
+        MtNetMediator* t0 = MtNetMediator::getInstance();
+        if (t0->isInviteAccept(t0->getSceUserId(mXfUserNo), session_info)) {
+            cbNtcInviteAccept();
+            cbNtcInviteAcceptSucceed(&session_info);
+        }
+    }
+    if (!isFatal() && mIsStartSucceed) {
+        MtNetError err;
+        s32 t1 = MtNetMediator::getInstance()->getSceUserId(mXfUserNo);
+        bool t2 = true;
+        if (t1 != mStartSceUserId) {
+            err.mNo = 0x8000008a;
+            err.mCause = 0;
+            err.mNative = 0x80000000;
+        } else {
+            SceNpState np_state = MtNetMediator::getInstance()->getPsnUsrNpState(t1);
+            if (np_state != 2) {
+                err.mNo = 0x80000083;
+                err.mCause = 0;
+                err.mNative = 0x80000000;
+            } else {
+                t2 = false;
+                if (!MtNetMediator::getInstance()->mInitParam.mIsPsnMatchingDisuse) {
+                    s32 ctx_err = MtNetMediator::getInstance()->getNpMatchContextError(mStartSceUserId);
+                    if (ctx_err != 0) {
+                        t2 = true;
+                        err.mNo = 0x80000051;
+                        err.mCause = 0;
+                        err.mNative = ctx_err;
+                    }
+                }
+            }
+        }
+        if (t2) {
+            setFatal(&err);
+            MtNetServiceError::mpInstance->add(3, &err, this);
+            return;
+        }
+        updateFriendList();
+        updateBlockList();
+    }
+    endMove();
 }
 
 void MtNet::PS4Psn::Context::getUniqueId(MtNetUniqueId* uniq_id) {
-    // Approximate from the ELF
     if (uniq_id == nullptr) {
         return;
     }
@@ -82,21 +161,25 @@ s32 MtNet::PS4Psn::Context::getIpAddressSelfNum() const {
     return 1;
 }
 
-__attribute__((weak)) void MtNet::PS4Psn::Context::getIpAddressSelf(s32 index, MtNetIpAddress* address) const {
-    DDON_STUB("MtNet::PS4Psn::Context::getIpAddressSelf")
-    /* stub */
+void MtNet::PS4Psn::Context::getIpAddressSelf(s32 index, MtNetIpAddress* address) const {
+    if (address == nullptr) {
+        return;
+    }
+    *address = (::MtNetCore::mpInstance)->mIpAddress;
 }
 
 s32 MtNet::PS4Psn::Context::getPhysicalAddressSelfNum() const {
     return 1;
 }
 
-__attribute__((weak)) void MtNet::PS4Psn::Context::getPhysicalAddressSelf(s32 index, MtNetPhysicalAddress* address) const {
-    DDON_STUB("MtNet::PS4Psn::Context::getPhysicalAddressSelf")
-    /* stub */
+void MtNet::PS4Psn::Context::getPhysicalAddressSelf(s32 index, MtNetPhysicalAddress* address) const {
+    if (address == nullptr) {
+        return;
+    }
+    *address = (::MtNetCore::mpInstance)->mPhysicalAddress;
 }
 
-__attribute__((weak)) void MtNet::PS4Psn::Context::setAddressIndex(s32 index) {
+void MtNet::PS4Psn::Context::setAddressIndex(s32 index) {
 }
 
 s32 MtNet::PS4Psn::Context::getAddressIndex() const {
@@ -111,9 +194,49 @@ MtNetFriendList* MtNet::PS4Psn::Context::getFriendList() {
     return &mFriendList;
 }
 
-__attribute__((weak)) bool MtNet::PS4Psn::Context::getTime(MtTime* ntime) {
-    DDON_STUB("MtNet::PS4Psn::Context::getTime")
-    return {};
+bool MtNet::PS4Psn::Context::getTime(MtTime* ntime) {
+    if (ntime != nullptr) {
+        SceRtcTick tick;
+        if (::sceRtcGetCurrentNetworkTick(&tick) != 0) {
+            MtTime frame48(::MtTime::getCurrent());
+            ntime->mTime = frame48.mTime;
+            return false;
+        } else {
+            ntime->mTime = static_cast<t64>((tick.tick - 0xDCBFFEFF2BC000ul) / 0xF4240ul);
+            return true;
+        }
+    } else {
+        return false;
+    }
+}
+
+MtNet::PS4Psn::Context::Context(s32 user_index) : MtNetContext(user_index) {
+    mXfUserNo = user_index;
+    mStartSceUserId = -1;
+    mIsStartSucceed = false;
+    mCountry = 0;
+    mFriendList.clear();
+    mSignInLevel = 0;
+    mNpAsyncRequestId = 0;
+    memset(&mNpSelfId, 0, sizeof(mNpSelfId));
+    mNpParentalControlAge = 0;
+    memset(&mNpParentalControlInfo, 0, sizeof(mNpParentalControlInfo));
+    mUniqueId.clear();
+    mStartTimer = 0;
+    mStartProgress = 0;
+    mStartProgressShow = 0;
+    mWebApiReqCtxPtr = nullptr;
+    mWebApiServicePushHandleId = -1;
+    mWebApiNormalPushCallbackId = -1;
+    mWebApiServicePushCallbackId = -1;
+    mFriendUpdateFlag = false;
+    mFriendUpdatePhase = 0;
+    mFriendUpdateTemp.clear();
+    mFriendReqCtxPtr = nullptr;
+    mBlockUpdateFlag = false;
+    mBlockUpdatePhase = 0;
+    mBlockUpdateTemp.clear();
+    mBlockReqCtxPtr = nullptr;
 }
 
 __attribute__((weak)) s32 MtNet::PS4Psn::Context::moveStart(MtNetRequest* req) {
@@ -148,19 +271,130 @@ s32 MtNet::PS4Psn::Context::moveFinalize(MtNetRequest* req) {
     }
 }
 
-__attribute__((weak)) void MtNet::PS4Psn::Context::updateFriendList() {
-    DDON_STUB("MtNet::PS4Psn::Context::updateFriendList")
-    /* stub */
+void MtNet::PS4Psn::Context::updateFriendList() {
+    if (mFriendUpdateFlag && mFriendUpdatePhase == 0) {
+        mFriendUpdateFlag = false;
+        mFriendUpdatePhase = 1;
+        mFriendUpdateTemp.clear();
+    }
+    switch (mFriendUpdatePhase) {
+    case 1:
+        mFriendReqCtxPtr = MtNet::Utility::PS4::WebApi::instancePtr()->reqGetFriendList(this, MtNetMediator::getInstance()->getWebApiUsrContextId(mStartSceUserId), &mNpSelfId.handle, 0);
+        mFriendUpdatePhase = 2;
+        break;
+    case 2: {
+        s32 ret;
+        MtNet::Utility::PS4::Json::FriendList list;
+        if (MtNet::Utility::PS4::WebApi::instancePtr()->pollGetFriendList(mFriendReqCtxPtr, ret, list)) {
+            mFriendReqCtxPtr = nullptr;
+            if (ret != 0) {
+                mFriendUpdatePhase = 0;
+                return;
+            }
+            for (s32 i = 0; i < list.num && i < 500; i++) {
+                MtNetUniqueId uniq_id;
+                uniq_id.importFrom(MtNetUniqueId::TARGET_PS4_PSN, &list.npIdTbl[i], sizeof(list.npIdTbl[i]));
+                mFriendUpdateTemp.add(&uniq_id);
+            }
+            if (list.total > list.offset + list.rsize) {
+                mFriendReqCtxPtr = MtNet::Utility::PS4::WebApi::instancePtr()->reqGetFriendList(this, MtNetMediator::getInstance()->getWebApiUsrContextId(mStartSceUserId), &mNpSelfId.handle, list.offset + list.rsize);
+                mFriendUpdatePhase = 2;
+            } else {
+                mFriendUpdatePhase = 0;
+                mFriendList = mFriendUpdateTemp;
+                cbNtcFriendListChange(&mFriendList);
+            }
+        }
+        break;
+    }
+    }
 }
 
-__attribute__((weak)) void MtNet::PS4Psn::Context::updateBlockList() {
-    DDON_STUB("MtNet::PS4Psn::Context::updateBlockList")
-    /* stub */
+void MtNet::PS4Psn::Context::updateBlockList() {
+    if (mBlockUpdateFlag && mBlockUpdatePhase == 0) {
+        mBlockUpdateFlag = false;
+        mBlockUpdatePhase = 1;
+        mBlockUpdateTemp.clear();
+    }
+    switch (mBlockUpdatePhase) {
+    case 1:
+        mBlockReqCtxPtr = MtNet::Utility::PS4::WebApi::instancePtr()->reqGetBlockList(this, MtNetMediator::getInstance()->getWebApiUsrContextId(mStartSceUserId), &mNpSelfId.handle, 0);
+        mBlockUpdatePhase = 2;
+        break;
+    case 2: {
+        s32 ret;
+        MtNet::Utility::PS4::Json::BlockList list;
+        if (MtNet::Utility::PS4::WebApi::instancePtr()->pollGetBlockList(mBlockReqCtxPtr, ret, list)) {
+            mBlockReqCtxPtr = nullptr;
+            if (ret != 0) {
+                mBlockUpdatePhase = 0;
+                return;
+            }
+            for (s32 i = 0; i < list.num && i < 500; i++) {
+                mBlockUpdateTemp.add(list.npIdTbl[i]);
+            }
+            if (list.total > list.offset + list.rsize) {
+                mBlockReqCtxPtr = MtNet::Utility::PS4::WebApi::instancePtr()->reqGetBlockList(this, MtNetMediator::getInstance()->getWebApiUsrContextId(mStartSceUserId), &mNpSelfId.handle, list.offset + list.rsize);
+                mBlockUpdatePhase = 2;
+            } else {
+                mBlockUpdatePhase = 0;
+                MtNetMediator::getInstance()->setBlockList(mStartSceUserId, mBlockUpdateTemp);
+            }
+        }
+        break;
+    }
+    }
 }
 
-__attribute__((weak)) void MtNet::PS4Psn::Context::releaseNp() {
-    DDON_STUB("MtNet::PS4Psn::Context::releaseNp")
-    /* stub */
+void MtNet::PS4Psn::Context::releaseNp() {
+    mIsStartSucceed = false;
+    if (!(::MtNetMediator::mpInstance)->mInitParam.mIsPsnUserStorageDisuse) {
+        (::MtNetMediator::mpInstance)->::MtNetMediator::deleteNpTusContextId(mStartSceUserId);
+    }
+    MtNetMediator* v0_4 = ::MtNetMediator::mpInstance;
+    MtNetMediator* v1_4;
+    if (v0_4->mInitParam.mIsPsnTitleStorageDisuse) {
+        v1_4 = v0_4;
+    } else {
+        v0_4->deleteNpTssContextId(mStartSceUserId);
+        v1_4 = ::MtNetMediator::mpInstance;
+    }
+    MtNetMediator* v2_4;
+    if (v1_4->mInitParam.mIsPsnRankingDisuse) {
+        v2_4 = v1_4;
+    } else {
+        v1_4->deleteNpScoreContextId(mStartSceUserId);
+        v2_4 = ::MtNetMediator::mpInstance;
+    }
+    int32_t usr_ctx_id = v2_4->getWebApiUsrContextId(mStartSceUserId);
+    if (mWebApiServicePushCallbackId > -1) {
+        ::sceNpWebApiUnregisterServicePushEventCallback(usr_ctx_id, mWebApiServicePushCallbackId);
+        mWebApiServicePushCallbackId = -1;
+    }
+    if (mWebApiNormalPushCallbackId > -1) {
+        ::sceNpWebApiUnregisterPushEventCallback(usr_ctx_id, mWebApiNormalPushCallbackId);
+        mWebApiNormalPushCallbackId = -1;
+    }
+    if (usr_ctx_id > -1) {
+        ::sceNpWebApiDeleteContext(usr_ctx_id);
+        (::MtNetMediator::mpInstance)->::MtNetMediator::setWebApiUsrContextId(mStartSceUserId, -1);
+    }
+    int32_t lib_ctx_id = (::MtNetMediator::mpInstance)->::MtNetMediator::getWebApiLibContextId();
+    int32_t normal_filter_id = (::MtNetMediator::mpInstance)->::MtNetMediator::getWebApiNormalPushFilterId(mStartSceUserId);
+    int32_t t0 = (::MtNetMediator::mpInstance)->::MtNetMediator::getWebApiServicePushFilterId(mStartSceUserId);
+    if (t0 > -1) {
+        ::sceNpWebApiDeleteServicePushEventFilter(lib_ctx_id, t0);
+        (::MtNetMediator::mpInstance)->::MtNetMediator::setWebApiServicePushFilterId(mStartSceUserId, -1);
+    }
+    if (mWebApiServicePushHandleId > -1) {
+        ::sceNpWebApiDeleteHandle(lib_ctx_id, mWebApiServicePushHandleId);
+        mWebApiServicePushHandleId = -1;
+    }
+    if (normal_filter_id > -1) {
+        ::sceNpWebApiDeletePushEventFilter(lib_ctx_id, normal_filter_id);
+        (::MtNetMediator::mpInstance)->::MtNetMediator::setWebApiNormalPushFilterId(mStartSceUserId, -1);
+        return;
+    }
 }
 
 __attribute__((weak)) s32 MtNet::PS4Psn::Context::npCountryCode2MtNetCountry(const SceNpCountryCode& cc) {
@@ -168,7 +402,7 @@ __attribute__((weak)) s32 MtNet::PS4Psn::Context::npCountryCode2MtNetCountry(con
     return {};
 }
 
-__attribute__((weak)) void MtNet::PS4Psn::Context::webApiNormalPushCallback(int32_t user_ctx_id, int32_t callback_id, const SceNpPeerAddress* to_ptr, const SceNpPeerAddress* from_ptr, const SceNpWebApiPushEventDataType* normal_push_type_ptr, const char* data_ptr, size_t data_size, void* arg_ptr) {
+void MtNet::PS4Psn::Context::webApiNormalPushCallback(int32_t user_ctx_id, int32_t callback_id, const SceNpPeerAddress* to_ptr, const SceNpPeerAddress* from_ptr, const SceNpWebApiPushEventDataType* normal_push_type_ptr, const char* data_ptr, size_t data_size, void* arg_ptr) {
     // workaround
     if (::strcmp("np:service:friendlist:friend", reinterpret_cast<const char*>(normal_push_type_ptr)) == 0) {
         MtNet::PS4Psn::Context* context_ptr = static_cast<MtNet::PS4Psn::Context*>(arg_ptr);
@@ -179,6 +413,6 @@ __attribute__((weak)) void MtNet::PS4Psn::Context::webApiNormalPushCallback(int3
     }
 }
 
-__attribute__((weak)) void MtNet::PS4Psn::Context::webApiServicePushCallback(int32_t user_ctx_id, int32_t callback_id, const char* np_service_name_ptr, SceNpServiceLabel np_service_label, const SceNpPeerAddress* to_ptr, const SceNpPeerAddress* from_ptr, const SceNpWebApiPushEventDataType* service_push_type_ptr, const char* data_ptr, size_t data_size, void* arg_ptr) {
+void MtNet::PS4Psn::Context::webApiServicePushCallback(int32_t user_ctx_id, int32_t callback_id, const char* np_service_name_ptr, SceNpServiceLabel np_service_label, const SceNpPeerAddress* to_ptr, const SceNpPeerAddress* from_ptr, const SceNpWebApiPushEventDataType* service_push_type_ptr, const char* data_ptr, size_t data_size, void* arg_ptr) {
 }
 

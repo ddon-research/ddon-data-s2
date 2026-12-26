@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cSetInfoEnemy.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtDataReader.h"
@@ -11,6 +12,9 @@
 #include "cSetInfo.h"
 #include "cSetInfoCharacter.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "sWorldOffset.h"
 #include "uCharacter.h"
 #include "uControl.h"
@@ -50,7 +54,6 @@ void cSetInfoEnemy::createProperty(MtPropertyList& s) {
 }
 
 bool cSetInfoEnemy::load(MtDataReader& r) {
-    // Approximate from the ELF
     s32 t0 = r.readS32();
     mGroup = t0;
     s32 t2 = r.readS32();
@@ -83,7 +86,6 @@ bool cSetInfoEnemy::load(MtDataReader& r) {
 }
 
 bool cSetInfoEnemy::save(MtDataWriter& w) {
-    // Approximate from the ELF
     w.writeS32(mGroup);
     w.writeS32(mPresetKind);
     w.writeU32(mEmReactNo);
@@ -97,13 +99,35 @@ bool cSetInfoEnemy::save(MtDataWriter& w) {
     return this->cSetInfoCharacter::save(w);
 }
 
-__attribute__((weak)) bool cSetInfoEnemy::applyInfo(cUnit* pu) const {
-    DDON_STUB("cSetInfoEnemy::applyInfo")
-    return {};
+bool cSetInfoEnemy::applyInfo(cUnit* pu) const {
+    bool isValidUnitToApplyInfo = cSetInfoCharacter::applyInfo(pu);
+    if (isValidUnitToApplyInfo) {
+        if (pu->isKindOf(uControlEnemy::DTI)) {
+            uControlEnemy* pCtrl = static_cast<uControlEnemy*>(pu);
+            if (pCtrl != nullptr) {
+                pCtrl->setLifeAreaGroup(mGroup);
+                pCtrl->setEmReactNo(mEmReactNo);
+                MtVector3 pos = sWorldOffset::getInstance()->getOffsetPos(MtVector3(mPosition));
+                pCtrl->setSetPos(pos);
+                pCtrl->setSetDir(mAngle.y);
+                pCtrl->setReturnPoint2nd(mReturnPoint2nd);
+                return true;
+            }
+            return false;
+        } else if (pu->isKindOf(uEnemy::DTI)) {
+            uEnemy* pEnemy = static_cast<uEnemy*>(pu);
+            if (pEnemy != nullptr) {
+                pEnemy->setFinalAngleY(mAngle.y, -1.0f);
+                pEnemy->setLifeAreaGroup(mGroup);
+                pEnemy->setEmReactNo(mEmReactNo);
+            }
+            return true;
+        }
+    }
+    return false;
 }
 
 void cSetInfoEnemy::copy(cSetInfo* p) {
-    // Approximate from the ELF
     this->cSetInfoCharacter::copy(p);
     const MtDTI& t0 = p->getDTI();
     MT_CTSTR v0_1 = cSetInfoEnemy::DTI.mName;
@@ -111,9 +135,9 @@ void cSetInfoEnemy::copy(cSetInfo* p) {
         if (v0_1 == v0_0->mName) {
             cSetInfoEnemy* pSie = static_cast<cSetInfoEnemy*>(p);
             mPresetKind = pSie->mPresetKind;
-            mGroup = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(p) + 72);
-            mEmReactNo = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(p) + 76);
-            mSubGroupNo = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(p) + 80);
+            mGroup = pSie->mGroup;
+            mEmReactNo = pSie->mEmReactNo;
+            mSubGroupNo = pSie->mSubGroupNo;
             mReturnPoint2nd = pSie->mReturnPoint2nd;
             return;
         } else {

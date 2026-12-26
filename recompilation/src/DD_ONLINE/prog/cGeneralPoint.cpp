@@ -13,6 +13,9 @@
 #define DDON_STUB(name)
 #endif
 
+using u32 = unsigned int;
+u32 convTargetCategory(u32 myCategory);
+
 static s32 mUniqueIDCounter;
 
 const MtDTI& cGeneralPoint::getDTI() const {
@@ -35,7 +38,6 @@ cGeneralPoint::cGeneralPoint() {
 }
 
 uBaseModel* cGeneralPoint::getBaseModelOwner() {
-    // Approximate from the ELF
     MtObject* p_owner = mpOwner;
     MtObject* v2_0;
     if (p_owner == nullptr) {
@@ -63,7 +65,6 @@ uBaseModel* cGeneralPoint::getBaseModelOwner() {
 }
 
 uDDOModel* cGeneralPoint::getDDOModelOwner() {
-    // Approximate from the ELF
     MtObject* p_owner = mpOwner;
     MtObject* v2_0;
     if (p_owner == nullptr) {
@@ -91,7 +92,6 @@ uDDOModel* cGeneralPoint::getDDOModelOwner() {
 }
 
 const uDDOModel* cGeneralPoint::getDDOModelOwner() const {
-    // Approximate from the ELF
     MtObject* v0_2 = mpOwner;
     const MtDTI& t0 = v0_2->getDTI();
     MT_CTSTR v0_1 = uDDOModel::DTI.mName;
@@ -125,8 +125,24 @@ inline cGeneralPoint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 
 cGeneralPoint::MyDTI cGeneralPoint::DTI("cGeneralPoint", &::MtObject::DTI, 96ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cGeneralPoint::MyDTI::newInstance() const {
-    DDON_STUB("cGeneralPoint::MyDTI::newInstance")
+MtObject* cGeneralPoint::MyDTI::newInstance() const {
+    return new (16u) cGeneralPoint;
+}
+
+const MtDTI& cGeneralPointLifeArea::getDTI() const {
+    return cGeneralPointLifeArea::DTI;
+}
+
+inline cGeneralPointLifeArea::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cGeneralPointLifeArea::MyDTI cGeneralPointLifeArea::DTI("cGeneralPointLifeArea", &::cGeneralPoint::DTI, 96ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* cGeneralPointLifeArea::MyDTI::newInstance() const {
+    DDON_STUB("cGeneralPointLifeArea::MyDTI::newInstance")
     return nullptr;
+}
+
+u32 convTargetCategory(u32 myCategory) {
+    return static_cast<u32>((myCategory == 2) ? 1 : 2);
 }
 

@@ -83,6 +83,19 @@ inline void* cWorldSettingQuestManager::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void cWorldSettingQuestManager::registTask(const WorldManageQuestListVec& list) {
+    const u32 num = list.length();
+    for (u32 i = 0; i < num; i++) {
+        const CDataWorldManageQuestList* pItem = list[i];
+        cQuestTask* pTask = nullptr;
+        cQuestManagerBase::registTask(pItem->m_Param, pItem->m_Param.m_QuestProcessStateList, &pTask);
+        if (pTask != nullptr) {
+            pTask->orderQuest();
+            pTask->setTutorialGuide(pItem->m_ucIsTutorialGuide != 0);
+        }
+    }
+}
+
 inline MtAllocator* cWorldSettingQuestManager::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cWorldSettingQuestManager::DTI);
 }

@@ -303,6 +303,10 @@ inline uGUIPopItemSelect::cListInfo::cListInfo() : uGUIBase::cScrollListInfoBase
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline uGUIPopItemSelect::cListInfo* uGUIPopItemSelect::getListInfo(u32 index) {
+    return static_cast<cListInfo*>(mList.mListCtrl.getInfo(index));
+}
+
 inline MtAllocator* uGUIPopItemSelect::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIPopItemSelect::DTI);
 }

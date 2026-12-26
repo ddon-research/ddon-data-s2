@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIGaugeArtsV01_03.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -16,6 +17,9 @@
 #include "cpJob09.h"
 #include "cpMotionSe.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -42,13 +46,50 @@ void* uGUIGaugeArtsV01_03::operator new(size_t sz, u32 align) {
     return uGUIGaugeArtsV01_03::getAllocator()->memAlloc(sz, align, uGUIGaugeArtsV01_03::DTI.getID());
 }
 
-__attribute__((weak)) const MtVector2 uGUIGaugeArtsV01_03::getGaugeMouseChantInfo() {
-    DDON_STUB("uGUIGaugeArtsV01_03::getGaugeMouseChantInfo")
-    __builtin_unreachable();
+const MtVector2 uGUIGaugeArtsV01_03::getGaugeMouseChantInfo() {
+    if (getGaugeMouseInputMode()) {
+        MtVector2 vec = sInputManager::getInstance()->getMouseMove();
+        addGaugeCursorOffset(vec);
+        MtVector2 offset = getGaugeCursorOffset();
+        if (mGaugeLimitLength != 0.0f) {
+            f32 mvX = offset.x / mGaugeLimitLength;
+            f32 mvY = -offset.y / mGaugeLimitLength;
+            const MtVector2 v(mvX, mvY);
+            if (v.length() > 0.4f) {
+                return v;
+            }
+        }
+    }
+    return MtVector2::Zero;
+}
+
+uGUIGaugeArtsV01_03::uGUIGaugeArtsV01_03() : uGUIBase(0u, false) {
+    mpGUIRes = nullptr;
+    mpINST_Null = nullptr;
+    mpINST_Null_all = nullptr;
+    mpINST_msg_fix_medal = nullptr;
+    mpINST_Null_guide = nullptr;
+    mpINST_msg_guide = nullptr;
+    mMedalMode = MEDAL_MODE_HIDE;
+    stMedalInfo medalinfo = {};
+    mMedalInfos.fill(medalinfo);
+    mpINST_fix_element = nullptr;
+    mpOBJ_fix_element_stick = nullptr;
+    mpOBJ_fix_element_m_btn = nullptr;
+    memset(&mpOBJ_fix_element_elms, 0, sizeof(mpOBJ_fix_element_elms));
+    uGUIBase::cReferenceUIBtnGuide::stGuideBtnData guide_button_data;
+    mButtonGuideDatas.fill(guide_button_data);
+    mGaugeMouseInputMode = false;
+    mGaugeCursorOffset = MtVector2::Zero;
+    mGaugeLimitLength = 0.0f;
+    mLastSw = SW_MEDAL;
+    orBaseF(BASEF_HUD);
+    setEndType(ENDTYPE_EXIT);
+    setArcTag(rArchiveListArray::convTagId("uGUIGaugeArtsV01_03"), 0u, false);
+    mLastMedalEquipType = 0xFFFFFFFFu;
 }
 
 uGUIGaugeArtsV01_03::~uGUIGaugeArtsV01_03() {
-    // Approximate from the ELF
     if (mpGUIRes == nullptr) {
         return;
     }
@@ -98,8 +139,7 @@ inline uGUIGaugeArtsV01_03::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 
 uGUIGaugeArtsV01_03::MyDTI uGUIGaugeArtsV01_03::DTI("uGUIGaugeArtsV01_03", &::uGUIBase::DTI, 2784ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIGaugeArtsV01_03::MyDTI::newInstance() const {
-    DDON_STUB("uGUIGaugeArtsV01_03::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIGaugeArtsV01_03::MyDTI::newInstance() const {
+    return new (16u) uGUIGaugeArtsV01_03;
 }
 

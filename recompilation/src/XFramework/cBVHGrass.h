@@ -201,13 +201,13 @@ inline cTree<_NODE_>::cNode::~cNode() {
         delete this->mpParam;
         this->mpParam = nullptr;
     }
-    if (this->mpRight != nullptr) {
-        delete this->mpRight;
-        this->mpRight = nullptr;
-    }
     if (this->mpLeft != nullptr) {
         delete this->mpLeft;
         this->mpLeft = nullptr;
+    }
+    if (this->mpRight != nullptr) {
+        delete this->mpRight;
+        this->mpRight = nullptr;
     }
 }
 

@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cpErosionEnemySmall.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -14,7 +15,9 @@
 #include "cpShakeCtrl.h"
 #include "../../generated/shared/nErosionEnemyBase.h"
 #include "../../generated/shared/nErosionEnemySmall.h"
-#include "rAttackParam.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rCollNode.h"
 #include "rErosionRegion.h"
 #include "sEnemyManager.h"
@@ -138,26 +141,45 @@ void cpErosionEnemySmall::updateEfcHandle() {
     this->cpErosionEnemyBase::updateEfcHandle();
 }
 
-__attribute__((weak)) void cpErosionEnemySmall::setupBeforeContext(bool initSet) {
-    DDON_STUB("cpErosionEnemySmall::setupBeforeContext")
-    /* stub */
+void cpErosionEnemySmall::setupBeforeContext(bool initSet) {
+    cpErosionEnemyBase::setupBeforeContext(initSet);
+    u32 initErosionLevel = 0;
+    if (mpEnemy->getCtrl() != nullptr && mpEnemy->getCtrl()->mCtrlType == 32) {
+        uControlEnemy* pEmCtrl = static_cast<uControlEnemy*>(mpEnemy->getCtrl());
+        initErosionLevel = pEmCtrl->getErosionMode();
+        if (initErosionLevel > 1) {
+            initErosionLevel = 1;
+        }
+    }
+    setErosionSmallMode(static_cast<nErosionEnemySmall::EROSION_SMALL_MODE>(initErosionLevel));
+    if (mpErosionSmallInfoRes != nullptr && mpErosionSmallInfoRes->getDataNum() != 0) {
+        const cErosionSmallInfoRes* pData = mpErosionSmallInfoRes->getData(0);
+        if (pData != nullptr) {
+            if (mErosionSmallMode == nErosionEnemySmall::EROSION_SMALL_MODE_SOURCE) {
+                mErosionScaleRate = pData->getScaleActiveRate();
+            } else {
+                cEmRandomCtrl randomCtrl;
+                mErosionScaleRate = randomCtrl.makeRandomErosionScale(pData->getScaleInActiveMax(), pData->getScaleInActiveMin(), mpEnemy);
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void cpErosionEnemySmall::setupContextErosion(bool recvFlag, bool initSet) {
-        if (recvFlag) {
-            return;
-        }
-        switch (getErosionSmallMode()) {
-        case nErosionEnemySmall::EROSION_SMALL_MODE_SOURCE:
-            reqChangeErosionCurrentLevel(nErosionEnemyBase::EROSION_LEVEL_1, nErosionEnemyBase::EROSION_LEVEL_NONE, true, false);
-            break;
-        case nErosionEnemySmall::EROSION_SMALL_MODE_NORMAL:
-            reqChangeErosionCurrentLevel(nErosionEnemyBase::EROSION_LEVEL_NONE, nErosionEnemyBase::EROSION_LEVEL_NONE, true, false);
-            break;
-        default:
-            return;
-        }
-        mpErosionCheckedNode = mpEnemy->getObjCollisionPtr()->createNodeFromIndex(nErosionEnemyBase::getErosionColBank(mpEnemy), 2, false, cHitNode::INVALID_OWNER_ID);
+void cpErosionEnemySmall::setupContextErosion(bool recvFlag, bool initSet) {
+    if (recvFlag) {
+        return;
+    }
+    switch (getErosionSmallMode()) {
+    case nErosionEnemySmall::EROSION_SMALL_MODE_SOURCE:
+        reqChangeErosionCurrentLevel(nErosionEnemyBase::EROSION_LEVEL_1, nErosionEnemyBase::EROSION_LEVEL_NONE, true, false);
+        break;
+    case nErosionEnemySmall::EROSION_SMALL_MODE_NORMAL:
+        reqChangeErosionCurrentLevel(nErosionEnemyBase::EROSION_LEVEL_NONE, nErosionEnemyBase::EROSION_LEVEL_NONE, true, false);
+        break;
+    default:
+        return;
+    }
+    mpErosionCheckedNode = mpEnemy->getObjCollisionPtr()->createNodeFromIndex(nErosionEnemyBase::getErosionColBank(mpEnemy), 2, false, cHitNode::INVALID_OWNER_ID);
 }
 
 bool cpErosionEnemySmall::isErosionRegionActiveAll() const {
@@ -165,7 +187,6 @@ bool cpErosionEnemySmall::isErosionRegionActiveAll() const {
 }
 
 void cpErosionEnemySmall::callbackChecked(cHitInfo* pHitInfo) {
-    // Approximate from the ELF
     if (!mpEnemy->isMaster()) {
         return;
     }
@@ -253,7 +274,6 @@ bool cpErosionEnemySmall::callbackErosionCancel(cHitInfoAfter* pHitInfo) {
 }
 
 void cpErosionEnemySmall::setErosionSmallInfoRes(rErosionSmallInfoRes* pRes) {
-    // Approximate from the ELF
     if (pRes == nullptr) {
         return;
     }
@@ -291,8 +311,7 @@ bool cpErosionEnemySmall::isErosionCancelStatus(bool isCheckOcdCnacel) const {
     }
 }
 
-__attribute__((weak)) void cpErosionEnemySmall::checkReciveMsg() {
-    // Approximate from the ELF
+void cpErosionEnemySmall::checkReciveMsg() {
     if (mpEnemy->isMaster()) {
         return;
     }
@@ -309,8 +328,7 @@ __attribute__((weak)) void cpErosionEnemySmall::checkReciveMsg() {
     }
 }
 
-__attribute__((weak)) void cpErosionEnemySmall::activeteErosion() {
-    // Approximate from the ELF
+void cpErosionEnemySmall::activeteErosion() {
     nErosionEnemySmall::EROSION_SMALL_MODE t0 = mErosionSmallMode;
     nErosionEnemyBase::EROSION_LEVEL t1 = getErosionCurrentLevel();
     if (t0 != nErosionEnemySmall::EROSION_SMALL_MODE_NORMAL) {
@@ -342,7 +360,7 @@ __attribute__((weak)) void cpErosionEnemySmall::activeteErosion() {
     }
 }
 
-__attribute__((weak)) void cpErosionEnemySmall::updateErosionMode() {
+void cpErosionEnemySmall::updateErosionMode() {
     if (getErosionSmallMode() == nErosionEnemySmall::EROSION_SMALL_MODE_SOURCE) {
         if (getErosionCurrentLevel() == nErosionEnemyBase::EROSION_LEVEL_NONE) {
             if (mpEnemy->isMaster()) {
@@ -380,9 +398,25 @@ void cpErosionEnemySmall::callbackChangeErosionRealLevel(nErosionEnemyBase::EROS
     mpEnemy->callbackChangeErosionRealLevel(level, oldLevel);
 }
 
-__attribute__((weak)) void cpErosionEnemySmall::changeErosionLevelCollision(nErosionEnemyBase::EROSION_LEVEL level, nErosionEnemyBase::EROSION_LEVEL oldLevel, bool initSet) {
-    DDON_STUB("cpErosionEnemySmall::changeErosionLevelCollision")
-    /* stub */
+void cpErosionEnemySmall::changeErosionLevelCollision(nErosionEnemyBase::EROSION_LEVEL level, nErosionEnemyBase::EROSION_LEVEL oldLevel, bool initSet) {
+    killErosionLinpunNode();
+    if (mpErosionCheckNode != nullptr) {
+        mpEnemy->getObjCollisionPtr()->killNode(mpErosionCheckNode);
+    }
+    mpErosionCheckNode = nullptr;
+    if (level == nErosionEnemyBase::EROSION_LEVEL_1) {
+        cpObjCollisionBase* t0 = mpEnemy->getObjCollisionPtr();
+        mpErosionLinpunNode = t0->createNodeFromIndex(nErosionEnemyBase::getErosionColBank(static_cast<uDDOModel*>(mpEnemy)), 1, false, 0xFFFFFFFFu);
+        cpObjCollisionBase* t1 = mpEnemy->getObjCollisionPtr();
+        mpErosionCheckNode = t1->createNodeFromIndex(nErosionEnemyBase::getErosionColBank(static_cast<uDDOModel*>(mpEnemy)), 3, false, 0xFFFFFFFFu);
+        if (!mpEnemy->uDDOModel::mIsHumanEnemy) {
+            mpEnemy->getObjCollisionPtr()->setAttackParam(mpErosionAttackParamRes[level], 1u);
+        }
+    } else {
+        if (!mpEnemy->uDDOModel::mIsHumanEnemy) {
+            mpEnemy->getObjCollisionPtr()->setAttackParam(mpErosionAttackParamRes[level], 1u);
+        }
+    }
 }
 
 void cpErosionEnemySmall::changeErosionLevelSound(nErosionEnemyBase::EROSION_LEVEL level, nErosionEnemyBase::EROSION_LEVEL oldLevel, bool initSet) {

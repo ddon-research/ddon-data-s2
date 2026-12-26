@@ -90,10 +90,6 @@ inline sce::Gnm::TileMode sce::Gnm::Texture::getTileMode() const {
     return static_cast<sce::Gnm::TileMode>((this->m_regs[3] >> 20) & 0x1fu);
 }
 
-inline void sce::Gnm::Texture::setBaseAddress256ByteBlocks(uint32_t baseAddr256) {
-    this->m_regs[0] = baseAddr256;
-}
-
 inline void sce::Gnm::Texture::setBaseAddress(void* baseAddr) {
     this->setBaseAddress256ByteBlocks(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(baseAddr) >> 8));
 }
@@ -110,7 +106,7 @@ inline sce::Gnm::SizeAlign sce::Gnm::Texture::initAs2d(uint32_t width, uint32_t 
     for (int i = 0; i < 8; ++i) this->m_regs[i] = 0;
     uint32_t pitch = (tileModeHint == sce::Gnm::kTileModeDisplay_LinearAligned) ? ((width + 63u) & ~63u) : width;
     if (pitch == 0) pitch = 1u;
-    this->m_regs[1] = format.m_asInt;
+    this->m_regs[1] = ((format.m_bits.m_surfaceFormat & 0x3fu) << 20) | ((format.m_bits.m_channelType & 0xfu) << 26);
     this->m_regs[2] = ((width - 1u) & 0x3fffu) | (((height - 1u) & 0x3fffu) << 14);
     this->m_regs[3] = (static_cast<uint32_t>(sce::Gnm::kTextureType2d) << 28) | ((static_cast<uint32_t>(tileModeHint) & 0x1fu) << 20);
     this->m_regs[4] = ((pitch - 1u) & 0x3fffu) << 13;
@@ -163,4 +159,21 @@ inline sce::Gnm::SizeAlign sce::Gnm::Texture::initAs3d(uint32_t width, uint32_t 
     this->m_regs[3] = (this->m_regs[3] & ~(0xfu << 28)) | (static_cast<uint32_t>(sce::Gnm::kTextureType3d) << 28);
     if (depth > 1u) sa.m_size *= depth;
     return sa;
+}
+
+inline void sce::Gnm::Texture::setBaseAddress256ByteBlocks(uint32_t baseAddr256) {
+    m_regs[0] = baseAddr256;
+    m_regs[1] &= ~0xffu;
+}
+
+inline void sce::Gnm::Texture::setHeightMinus1(uint32_t heightMinus1) {
+    m_regs[2] = (m_regs[2] & ~(0x3fffu << 14)) | ((heightMinus1 << 14) & (0x3fffu << 14));
+}
+
+inline void sce::Gnm::Texture::setPitchMinus1(uint32_t pitchMinus1) {
+    m_regs[4] = (m_regs[4] & ~(0x3fffu << 13)) | ((pitchMinus1 << 13) & (0x3fffu << 13));
+}
+
+inline void sce::Gnm::Texture::setWidthMinus1(uint32_t widthMinus1) {
+    m_regs[2] = (m_regs[2] & ~0x3fffu) | (widthMinus1 & 0x3fffu);
 }

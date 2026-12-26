@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <system_error>
 #include "uStageParts.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -27,6 +28,9 @@
 #include "../../XFramework/cUnit.h"
 #include "cZoneIndoorHandle.h"
 #include "../../XFramework/cZoneLayout.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../generated/shared/nZoneUnitCtrl.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rCollision.h"
@@ -61,6 +65,8 @@
 #include "sZoneStatus.h"
 #include "sZoneUnitCtrl.h"
 #include "../../XFramework/uCoord.h"
+#include "../../XFramework/uGrass.h"
+#include "../../XFramework/uGrassReceiver.h"
 #include "uLightExt.h"
 #include "uPlayer.h"
 #include "../../XFramework/uScheduler.h"
@@ -82,13 +88,31 @@ void* uStagePartsCtrl::operator new(size_t sz, u32 align) {
     return uStagePartsCtrl::getAllocator()->memAlloc(sz, align, uStagePartsCtrl::DTI.getID());
 }
 
-__attribute__((noinline)) uStagePartsCtrl::~uStagePartsCtrl() {
-    DDON_STUB("uStagePartsCtrl::~uStagePartsCtrl")
-    /* stub */
+uStagePartsCtrl::uStagePartsCtrl() : mNowX(-1), mNowZ(-1), mCurrentPartZStart(0), mCurrentPartZEnd(0), mOldX(-1), mOldZ(-1), mStartX(-1), mStartZ(-1), mOffsetY(0.0f), mOffset(MtVector3::Zero), mIsSetup(false), mIsReqJump(false) {
+    mpFltrSchdl = nullptr;
+    mpFltrRsrc = nullptr;
+    mSplitLotAry.clear(true);
+    mSplitLotAry.setAutoDelete(true);
+    mSplitArcAry.clear(true);
+    mSplitArcAry.setAutoDelete(true);
+    mIsLightFogZone = false;
+    mpColorFog = nullptr;
+    mpHemiSphereLight = nullptr;
+    mpInfinityLight = nullptr;
+    mpOccluder = nullptr;
+    mpStageResource = nullptr;
+}
+
+uStagePartsCtrl::~uStagePartsCtrl() {
+    mPartsGroupSm.deleteAll(true);
+    mPartsGroupOm.deleteAll(true);
+    if (mpOccluder != nullptr) {
+        mpOccluder->release();
+        mpOccluder = nullptr;
+    }
 }
 
 void uStagePartsCtrl::setup() {
-    // Approximate from the ELF
     this->cUnit::setup();
     unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
     *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFF7FFu;
@@ -118,69 +142,96 @@ void uStagePartsCtrl::move() {
     mIsSetup = true;
 }
 
-__attribute__((weak)) void uStagePartsCtrl::draw(cDraw* pDraw) {
+void uStagePartsCtrl::draw(cDraw* pDraw) {
 }
 
-__attribute__((weak)) void uStagePartsCtrl::kill() {
-    DDON_STUB("uStagePartsCtrl::kill")
-    /* stub */
+void uStagePartsCtrl::kill() {
+    cUnit::kill();
+    u32 idx = 0;
+    while (idx < mPartsDataAry.length()) {
+        uStagePartsMdl* pMdl = mPartsDataAry[idx];
+        if (pMdl != nullptr) {
+            pMdl->kill();
+            mPartsDataAry.erase(idx);
+        } else {
+            idx++;
+        }
+    }
+    mPartsDataAry.deleteAll(true);
+    if (mpFltrRsrc != nullptr) {
+        mpFltrRsrc->release();
+        mpFltrRsrc = nullptr;
+    }
+    if (mpFltrSchdl != nullptr) {
+        mpFltrSchdl->kill();
+        mpFltrSchdl = nullptr;
+    }
+    idx = 0;
+    while (idx < mSplitLotAry.length()) {
+        cSplitLot* pSplitLot = mSplitLotAry[idx];
+        if (pSplitLot != nullptr) {
+            mCS.lock();
+            mSplitLotAry.erase(idx);
+            mCS.unlock();
+        } else {
+            idx++;
+        }
+    }
+    idx = 0;
+    while (idx < mSplitArcAry.length()) {
+        cSplitArc* pSplitMdl = mSplitArcAry[idx];
+        if (pSplitMdl != nullptr) {
+            mSplitArcAry.erase(idx);
+        } else {
+            idx++;
+        }
+    }
+    if (mpStageResource != nullptr) {
+        mpStageResource->release();
+        mpStageResource = nullptr;
+    }
+    uStageCustomCtrlKill();
 }
 
 void uStagePartsCtrl::updatePtr() {
-    // Approximate from the ELF
-    if (mpFltrSchdl != nullptr) {
-        if (!mpFltrSchdl->isEnable()) {
-            mpFltrSchdl = nullptr;
+    nDDOUtility::updateUnitPtr(&mpFltrSchdl);
+    for (u32 i = 0; i < mPartsDataAry.length(); i++) {
+        if (mPartsDataAry[i] != nullptr) {
+            nDDOUtility::updateUnitPtr(&mPartsDataAry[i]);
         }
     }
-    u32 v0_0 = mPartsDataAry.mLength;
-    if (v0_0 != 0) {
-        for (unsigned int i0_1 = 0;;) {
-            if (mPartsDataAry.getBuffer()[static_cast<int>(i0_1)] != nullptr) {
-                if (!static_cast<cUnit*>(mPartsDataAry.getBuffer()[static_cast<int>(i0_1)])->isEnable()) {
-                    mPartsDataAry.getBuffer()[static_cast<int>(i0_1)] = nullptr;
-                }
-            }
-            if ((i0_1 + 1u) < v0_0) {
-                i0_1 += 1u;
-            } else {
-                break;
-            }
+    u32 idx = 0;
+    while (idx < mSplitLotAry.length()) {
+        cSplitLot* pSplitLot = mSplitLotAry[idx];
+        if (pSplitLot != nullptr) {
+            pSplitLot->updatePtr();
         }
-    }
-    if (mSplitLotAry.mLength != 0) {
-        u32 v3_0 = mSplitLotAry.mLength;
-        unsigned int i3_3 = 0;
-        u32 v4_0;
-        for (;;) {
-            if (mSplitLotAry.getBuffer()[static_cast<int>(i3_3)] == nullptr) {
-                v4_0 = v3_0;
-            } else {
-                static_cast<cSplitLot*>(mSplitLotAry.getBuffer()[static_cast<int>(i3_3)])->updatePtr();
-                v4_0 = mSplitLotAry.mLength;
-            }
-            if ((i3_3 + 1u) < v4_0) {
-                v3_0 = v4_0;
-                i3_3 += 1u;
-            } else {
-                break;
-            }
-        }
+        idx++;
     }
 }
 
-__attribute__((weak)) void uStagePartsCtrl::setResource(s32 stageNo) {
-    DDON_STUB("uStagePartsCtrl::setResource")
-    /* stub */
+void uStagePartsCtrl::setResource(s32 stageNo) {
+    if (mpStageResource != nullptr) {
+        mpStageResource->release();
+        mpStageResource = nullptr;
+    }
+    MT_CHAR path[1024];
+    snprintf(path, 1024ul, "scr\\st%04d\\etc\\st%04d", stageNo, stageNo);
+    mpStageResource = static_cast<rStageCustom*>(sArchiveManager::getInstance()->createRes(rStageCustom::DTI, path, 1u, false));
 }
 
 void uStagePartsCtrl::setBlockArcLoad(s32 stageNo, const MtVector3& plPos) {
     uStageCustomCtrlSetBlockArcLoad(stageNo, plPos);
 }
 
-__attribute__((weak)) bool uStagePartsCtrl::isBlockArcLoadOk() {
-    DDON_STUB("uStagePartsCtrl::isBlockArcLoadOk")
-    return {};
+bool uStagePartsCtrl::isBlockArcLoadOk() {
+    for (u32 i = 0; i < mSplitArcAry.length(); i++) {
+        cSplitArc* pSplitArc = mSplitArcAry[i];
+        if (pSplitArc != nullptr && pSplitArc->mArcTicket != sArchiveManager::INVALID_TICKET && !sArchiveManager::getInstance()->isTicketLoadFinish(pSplitArc->mArcTicket)) {
+            return false;
+        }
+    }
+    return true;
 }
 
 __attribute__((weak)) void uStagePartsCtrl::addAndLoadSplitArc(const s32 stageNo, const s32 splitX, const s32 splitZ) {
@@ -189,7 +240,6 @@ __attribute__((weak)) void uStagePartsCtrl::addAndLoadSplitArc(const s32 stageNo
 }
 
 bool uStagePartsCtrl::isSetup() {
-    // Approximate from the ELF
     if (!mIsSetup) {
         return false;
     }
@@ -218,7 +268,6 @@ s32 uStagePartsCtrl::getAreaNo(u32 idx) const {
 }
 
 bool uStagePartsCtrl::isSbc(const s32 x, const s32 z) const {
-    // Approximate from the ELF
     if (z > -1) {
         if (mpStageResource != nullptr) {
             if (static_cast<unsigned int>(z) < mpStageResource->getAreaNum()) {
@@ -227,9 +276,10 @@ bool uStagePartsCtrl::isSbc(const s32 x, const s32 z) const {
                     if (v0_1 != 0) {
                         MtObject* * v0_2 = mPartsDataAry.mpArray;
                         for (u32 i = 0;;) {
-                            if (v0_2[i] != nullptr) {
-                                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_2[i]) + 512)) == static_cast<unsigned int>(z)) {
-                                    if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(v0_2[i]) + 529)) != 0) {
+                            uStagePartsMdl* pMdl = static_cast<uStagePartsMdl*>(v0_2[i]);
+                            if (pMdl != nullptr) {
+                                if (pMdl->mAreaIdx == z) {
+                                    if (pMdl->mIsSetResource) {
                                         return true;
                                     }
                                 }
@@ -266,14 +316,45 @@ __attribute__((weak)) bool uStagePartsCtrl::calcPartsArea(const MtVector3& pos, 
     return {};
 }
 
-__attribute__((weak)) bool uStagePartsCtrl::getPartsEdgePos(u32 partsIdx, MtVector3& start_pos, MtVector3& end_pos) const {
-    DDON_STUB("uStagePartsCtrl::getPartsEdgePos")
-    return {};
+bool uStagePartsCtrl::getPartsEdgePos(u32 partsIdx, MtVector3& start_pos, MtVector3& end_pos) const {
+    if (mpStageResource == nullptr || mpStageResource->getParts() == nullptr) {
+        return false;
+    }
+    rStageCustomParts* pParts = mpStageResource->getParts();
+    if (mpStageResource->getAreaNum() <= partsIdx) {
+        return false;
+    }
+    u32 depth = 0;
+    for (u32 i = 0; i < partsIdx; i++) {
+        rStageCustom::Area* area = mpStageResource->getArea(i);
+        if (area != nullptr) {
+            rStageCustomParts::Info* info = getInfo(area->mAreaNo);
+            if (info != nullptr) {
+                depth += info->mSize;
+            }
+        }
+    }
+    start_pos.x = 0.0f;
+    start_pos.y = partsIdx * pParts->mParam.mOffsetY;
+    start_pos.z = depth * pParts->mParam.mDelta;
+    end_pos = start_pos;
+    end_pos.y += pParts->mParam.mOffsetY;
+    rStageCustom::Area* now = mpStageResource->getArea(partsIdx);
+    if (now != nullptr) {
+        rStageCustomParts::Info* info = getInfo(now->mAreaNo);
+        if (info != nullptr) {
+            end_pos.z += info->mSize * pParts->mParam.mDelta;
+        }
+    }
+    return true;
 }
 
-__attribute__((weak)) s32 uStagePartsCtrl::getPartsIndexNo(const MtVector3& pos) const {
-    DDON_STUB("uStagePartsCtrl::getPartsIndexNo")
-    return {};
+s32 uStagePartsCtrl::getPartsIndexNo(const MtVector3& pos) const {
+    s32 x = 0, z = 0;
+    if (calcPartsArea(pos, x, z)) {
+        return z;
+    }
+    return -1;
 }
 
 s32 uStagePartsCtrl::getPartsGroupNo(const MtVector3& pos) const {
@@ -291,9 +372,27 @@ s32 uStagePartsCtrl::getPartsGroupNo(const MtVector3& pos) const {
     }
 }
 
-__attribute__((weak)) MtVector3 uStagePartsCtrl::getStartPos(u32 areaIdx) const {
-    DDON_STUB("uStagePartsCtrl::getStartPos")
-    __builtin_unreachable();
+MtVector3 uStagePartsCtrl::getStartPos(u32 areaIdx) const {
+    MtVector3 pos(MtVector3::Zero);
+    if (mpStageResource != nullptr && mpStageResource->getParts() != nullptr) {
+        rStageCustomParts* pParts = mpStageResource->getParts();
+        if (mpStageResource->getAreaNum() <= areaIdx) {
+            return MtVector3::Zero;
+        }
+        u32 depth = 0;
+        for (u32 i = 0; i < areaIdx; i++) {
+            rStageCustom::Area* area = mpStageResource->getArea(i);
+            if (area != nullptr) {
+                rStageCustomParts::Info* info = getInfo(area->mAreaNo);
+                if (info != nullptr) {
+                    depth += info->mSize;
+                }
+            }
+        }
+        pos.y += areaIdx * pParts->mParam.mOffsetY;
+        pos.z = depth * pParts->mParam.mDelta;
+    }
+    return pos;
 }
 
 u32 uStagePartsCtrl::getPartsNum() const {
@@ -348,10 +447,11 @@ uSoundOcclusion* uStagePartsCtrl::getSoundOcclusion() const {
     }
     u32 j = 0;
     do {
-        if (mPartsDataAry.mpArray[j] != nullptr) {
-            if (static_cast<cUnit*>(mPartsDataAry.mpArray[j])->isEnable()) {
-                if (static_cast<uStagePartsMdl*>(mPartsDataAry.mpArray[j])->getAreaIdx() == mNowZ) {
-                    return static_cast<uStagePartsMdl*>(mPartsDataAry.mpArray[j])->getSoundOcclusion();
+        uStagePartsMdl* pMdl = static_cast<uStagePartsMdl*>(mPartsDataAry.mpArray[j]);
+        if (pMdl != nullptr) {
+            if (pMdl->isEnable()) {
+                if (pMdl->getAreaIdx() == mNowZ) {
+                    return pMdl->getSoundOcclusion();
                 }
             }
         }
@@ -361,7 +461,6 @@ uSoundOcclusion* uStagePartsCtrl::getSoundOcclusion() const {
 }
 
 s32 uStagePartsCtrl::getPartsIndexNo(cAISvNavPathFinding* pNavPath) {
-    // Approximate from the ELF
     s32 num = mPartsDataAry.mLength;
     s32 i = 0;
     if (num > 0) {
@@ -369,13 +468,14 @@ s32 uStagePartsCtrl::getPartsIndexNo(cAISvNavPathFinding* pNavPath) {
             MtObject* * t0 = mPartsDataAry.getBuffer();
             MtObject* t1 = t0[i];
             if (t1 != nullptr) {
-                rNavigationMesh* t2 = static_cast<uStagePartsMdl*>(t1)->mpNaviMesh;
+                uStagePartsMdl* p_mdl = static_cast<uStagePartsMdl*>(t1);
+                rNavigationMesh* t2 = p_mdl->mpNaviMesh;
                 if (t2 != nullptr) {
                     sAI* t3 = sAI::getInstance();
-                    s32 t4 = static_cast<uStagePartsMdl*>(t1)->getNaviMeshHandle();
+                    s32 t4 = p_mdl->getNaviMeshHandle();
                     cAISvNavPathFinding* p_mdl_nav_path = static_cast<sAIExt*>(t3)->getNavigationMeshService(static_cast<void*>(t1), t4);
                     if (pNavPath == p_mdl_nav_path) {
-                        return static_cast<uStagePartsMdl*>(t1)->mAreaIdx;
+                        return p_mdl->mAreaIdx;
                     }
                 }
             }
@@ -386,68 +486,27 @@ s32 uStagePartsCtrl::getPartsIndexNo(cAISvNavPathFinding* pNavPath) {
 }
 
 void uStagePartsCtrl::stopMoveUnitLight(bool sleep) {
-    // Approximate from the ELF
-    if (mPartsDataAry.mLength != 0) {
-        u32 v0_0 = mPartsDataAry.mLength;
-        unsigned int i0_9 = 0;
-        unsigned int i1_3;
-        unsigned int i4_3;
-        u32 v7_0;
-        for (;;) {
-            if (mPartsDataAry.getBuffer()[static_cast<int>(i0_9)] == nullptr) {
-                v7_0 = v0_0;
-            } else {
-                uScheduler* v1_10 = static_cast<uStagePartsMdl*>(mPartsDataAry.getBuffer()[static_cast<int>(i0_9)])->getLightSdl();
-                if (v1_10 == nullptr) {
-                    v7_0 = v0_0;
-                } else {
-                    if (v1_10->getUnitNum() != 0) {
-                        if (!sleep) {
-                            i4_3 = 0;
-                            for (;;) {
-                                cUnit* t1 = v1_10->getUnit(i4_3);
-                                if (t1 != nullptr) {
-                                    if ((t1->mBeFlag - 1u) <= 1u) {
-                                        sUnit::getInstance()->removeUnitGroup(t1, 55u);
-                                    }
-                                }
-                                if ((i4_3 + 1u) < v1_10->getUnitNum()) {
-                                    i4_3 += 1u;
-                                } else {
-                                    break;
-                                }
-                            }
+    for (u32 i = 0; i < mPartsDataAry.mLength; i++) {
+        uStagePartsMdl* pMdl = static_cast<uStagePartsMdl*>(mPartsDataAry.getBuffer()[static_cast<int>(i)]);
+        if (pMdl != nullptr) {
+            uScheduler* pSchdl = pMdl->getLightSdl();
+            if (pSchdl != nullptr) {
+                for (u32 i = 0; i < pSchdl->getUnitNum(); i++) {
+                    cUnit* pUnit = pSchdl->getUnit(i);
+                    if (pUnit != nullptr && pUnit->isEnable()) {
+                        if (sleep) {
+                            sUnit::getInstance()->setUnitGroup(pUnit, 55u);
                         } else {
-                            i1_3 = 0;
-                            for (;;) {
-                                cUnit* t0 = v1_10->getUnit(i1_3);
-                                if (t0 != nullptr) {
-                                    if ((t0->mBeFlag - 1u) <= 1u) {
-                                        sUnit::getInstance()->setUnitGroup(t0, 55u);
-                                    }
-                                }
-                                if ((i1_3 + 1u) < v1_10->getUnitNum()) {
-                                    i1_3 += 1u;
-                                } else {
-                                    break;
-                                }
-                            }
+                            sUnit::getInstance()->removeUnitGroup(pUnit, 55u);
                         }
                     }
-                    v7_0 = mPartsDataAry.mLength;
                 }
-            }
-            if ((i0_9 + 1u) < v7_0) {
-                v0_0 = v7_0;
-                i0_9 += 1u;
-            } else {
-                break;
             }
         }
     }
 }
 
-__attribute__((weak)) void uStagePartsCtrl::updateXZ() {
+void uStagePartsCtrl::updateXZ() {
     s32& t1 = mNowX;
     mOldX = t1;
     s32& t2 = mNowZ;
@@ -472,9 +531,20 @@ __attribute__((weak)) void uStagePartsCtrl::uStageCustomCtrlSetup() {
     /* stub */
 }
 
-__attribute__((weak)) void uStagePartsCtrl::uStageCustomCtrlSetBlockArcLoad(s32 stageNo, const MtVector3& plPos) {
-    DDON_STUB("uStagePartsCtrl::uStageCustomCtrlSetBlockArcLoad")
-    /* stub */
+void uStagePartsCtrl::uStageCustomCtrlSetBlockArcLoad(s32 stageNo, const MtVector3& plPos) {
+    s32 nowX = 0;
+    s32 nowZ = 0;
+    calcPartsArea(plPos, nowX, nowZ);
+    s32 areaList[32];
+    memset(areaList, 0xff, sizeof(areaList));
+    u32 areaNum = uStageCustomCtrlGetCustomAreaList(nowZ, areaList, sizeof(areaList));
+    for (u32 i = 0; i < areaNum; i++) {
+        const s32 x = 0;
+        const s32 z = areaList[i];
+        if (z >= 0) {
+            addAndLoadSplitArc(stageNo, x, z);
+        }
+    }
 }
 
 __attribute__((weak)) void uStagePartsCtrl::uStageCustomCtrlUpdateStageMdl(bool isBlocking, bool update) {
@@ -482,9 +552,49 @@ __attribute__((weak)) void uStagePartsCtrl::uStageCustomCtrlUpdateStageMdl(bool 
     /* stub */
 }
 
-__attribute__((weak)) void uStagePartsCtrl::uStageCustomCtrlUpdateArc(bool isBlocking, bool update) {
-    DDON_STUB("uStagePartsCtrl::uStageCustomCtrlUpdateArc")
-    /* stub */
+void uStagePartsCtrl::uStageCustomCtrlUpdateArc(bool isBlocking, bool update) {
+    if (!update) {
+        return;
+    }
+    s32 areaList[8];
+    memset(areaList, 0xff, sizeof(areaList));
+    u32 areaNum = uStageCustomCtrlGetCustomAreaList(mNowZ, areaList, sizeof(areaList));
+    u32 splitArcIdx = 0;
+    while (splitArcIdx < mSplitArcAry.length()) {
+        const cSplitArc* pLoadedArc = mSplitArcAry[splitArcIdx];
+        if (pLoadedArc != nullptr) {
+            bool isArchiveForLoadedArea = false;
+            for (u32 i = 0; i < areaNum; i++) {
+                if (areaList[i] == pLoadedArc->getZ()) {
+                    isArchiveForLoadedArea = true;
+                    break;
+                }
+            }
+            if (!isArchiveForLoadedArea) {
+                mSplitArcAry.erase(splitArcIdx);
+                continue;
+            }
+        }
+        splitArcIdx++;
+    }
+    const s32 splitX = 0;
+    for (u32 i = 0; i < areaNum; i++) {
+        const s32 splitZ = areaList[i];
+        if (splitZ < 0) {
+            continue;
+        }
+        bool isAlreadyLoadedArchive = false;
+        for (u32 i = 0; i < mSplitArcAry.length(); i++) {
+            const cSplitArc* pAlreadyLoadedArc = mSplitArcAry[i];
+            if (pAlreadyLoadedArc != nullptr && pAlreadyLoadedArc->hasSameXZ(splitX, splitZ)) {
+                isAlreadyLoadedArchive = true;
+                break;
+            }
+        }
+        if (!isAlreadyLoadedArchive) {
+            addAndLoadSplitArc(sGame::getInstance()->getStageNo(), splitX, splitZ);
+        }
+    }
 }
 
 __attribute__((weak)) bool uStagePartsCtrl::uStageCustomCtrlUpdateLot(bool isBlocking, bool update) {
@@ -501,10 +611,6 @@ __attribute__((weak)) void uStagePartsCtrl::uStageCustomCtrlUpdateOccluder(bool 
     DDON_STUB("uStagePartsCtrl::uStageCustomCtrlUpdateOccluder")
     /* stub */
 }
-
-inline uStagePartsCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uStagePartsCtrl::MyDTI uStagePartsCtrl::DTI("uStagePartsCtrl", &::cUnit::DTI, 368ul, 0u, 0u);
 
 MtObject* uStagePartsCtrl::MyDTI::newInstance() const {
     return new (16u) uStagePartsCtrl;
@@ -525,7 +631,6 @@ __attribute__((weak)) void uStagePartsMdl::move() {
 }
 
 void uStagePartsMdl::kill() {
-    // Approximate from the ELF
     if ((((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16)) >> 8) & 32u) == 0) {
         if ((mBeFlag - 1u) <= 1u) {
             *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16)) & 0xFFFFFFF8u) | 3u;
@@ -697,14 +802,17 @@ void uStagePartsMdl::setCollisionType() {
     mIsSetResource = true;
 }
 
+MtObject* uStagePartsMdl::MyDTI::newInstance() const {
+    return new (16u) uStagePartsMdl(nullptr, 0, 0, true);
+}
+
 inline uStagePartsMdl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uStagePartsMdl::MyDTI uStagePartsMdl::DTI("uStagePartsMdl", &::uCoord::DTI, 688ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uStagePartsMdl::MyDTI::newInstance() const {
-    DDON_STUB("uStagePartsMdl::MyDTI::newInstance")
-    return nullptr;
-}
+inline uStagePartsCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uStagePartsCtrl::MyDTI uStagePartsCtrl::DTI("uStagePartsCtrl", &::cUnit::DTI, 368ul, 0u, 0u);
 
 template MtTypedArray<cPartsGroupList>::~MtTypedArray();
 

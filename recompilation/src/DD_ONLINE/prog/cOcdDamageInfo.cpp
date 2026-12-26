@@ -2,6 +2,7 @@
 #include <new>
 #include <stdio.h>
 #include <string.h>
+#include <system_error>
 #include "cOcdDamageInfo.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -9,7 +10,10 @@
 #include "../../MT/MtObject.h"
 #include "cHitInfoAfter.h"
 #include "../../generated/shared/nDDOGame.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nObjCollision.h"
+#include "../../generated/shared/nSound.constants.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
@@ -19,8 +23,7 @@ const MtDTI& cOcdDamageInfo::getDTI() const {
 }
 
 cOcdDamageInfo::cOcdDamageInfo() {
-    DDON_STUB("cOcdDamageInfo::cOcdDamageInfo")
-    /* stub */
+    clear();
 }
 
 __attribute__((weak)) cOcdDamageInfo::stDamageData* cOcdDamageInfo::getOcdDataFromUID(u32 OcdUID) {
@@ -33,7 +36,6 @@ cOcdDamageInfo::stDamageData* cOcdDamageInfo::getOcdDataFromIndex(u32 index) {
 }
 
 cOcdDamageInfo::stDamageData* cOcdDamageInfo::getOcdDataEnchantTarget(nDDOGame::ELEMENT_TYPE type) {
-    // Approximate from the ELF
     switch (static_cast<unsigned int>(type - 2)) {
         case 0:
         {
@@ -62,15 +64,14 @@ cOcdDamageInfo::stDamageData* cOcdDamageInfo::getOcdDataEnchantTarget(nDDOGame::
     }
 }
 
-__attribute__((weak)) void cOcdDamageInfo::getInfoFromCM(const cHitInfoAfterCommon& info) {
+void cOcdDamageInfo::getInfoFromCM(const cHitInfoAfterCommon& info) {
 }
 
 inline cOcdDamageInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cOcdDamageInfo::MyDTI cOcdDamageInfo::DTI("cOcdDamageInfo", &::MtObject::DTI, 1648ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cOcdDamageInfo::MyDTI::newInstance() const {
-    DDON_STUB("cOcdDamageInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* cOcdDamageInfo::MyDTI::newInstance() const {
+    return new (16u) cOcdDamageInfo;
 }
 

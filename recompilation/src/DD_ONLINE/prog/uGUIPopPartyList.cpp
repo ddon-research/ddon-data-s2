@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIPopPartyList.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -19,6 +20,9 @@
 #include "cNetGameServer.h"
 #include "../../XFramework/cResource.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -40,6 +44,22 @@ const MtDTI& uGUIPopPartyList::getDTI() const {
 
 void* uGUIPopPartyList::operator new(size_t sz, u32 align) {
     return uGUIPopPartyList::getAllocator()->memAlloc(sz, align, uGUIPopPartyList::DTI.getID());
+}
+
+uGUIPopPartyList::uGUIPopPartyList(uGUIPopPartyList::PR proc) : uGUIBase(1u, false) {
+    mpButtonCtrl = nullptr;
+    mpGUIRes = nullptr;
+    mProc = (static_cast<u32>(proc) < PR_NUM) ? proc : PR_PLAYER_SEARCH;
+    memset(&mData, 0, sizeof(mData));
+    mJobArray.setAutoDelete(true);
+    mSettingDummy.setDefaultData();
+    for (u32 i = 0; i < PPL_BIT_MAX; i++) {
+        memset(&mTblGuide[i], 0, sizeof(mTblGuide[i]));
+    }
+    orBaseF(BASEF_AAM | BASEF_WINDOW | BASEF_USE_MENU_CMN);
+    setEndType(ENDTYPE_KILL);
+    setBasePointerPriority(8u, 1u);
+    setArcTag(rArchiveListArray::convTagId("uGUIPopPartyList"), 0u, false);
 }
 
 __attribute__((noinline)) uGUIPopPartyList::~uGUIPopPartyList() {
@@ -77,7 +97,6 @@ s32 uGUIPopPartyList::getSMenuCursorX() {
 }
 
 s32 uGUIPopPartyList::getSMenuCursorY() {
-    // Approximate from the ELF
     const s32 pos_v = mControlMgr.getCurrentPos(0u);
     const s32 pos_button = mControlMgr.getCurrentPos(2u);
     if (static_cast<unsigned int>(mProc - 1) <= 2) {
@@ -155,9 +174,81 @@ __attribute__((weak)) void uGUIPopPartyList::updateWait() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIPopPartyList::executeFocus() {
-    DDON_STUB("uGUIPopPartyList::executeFocus")
-    /* stub */
+void uGUIPopPartyList::executeFocus() {
+    for (u32 i = 0; i < mRefrenceUIArray.mLength; i++) {
+        mRefrenceUIArray[i]->setFocus(false);
+    }
+    
+    u32 dispBit = 0;
+    switch (mProc) {
+    case PR_PLAYER_SEARCH: {
+        const s32 pos_v = mControlMgr.getCurrentPos(0);
+        switch (pos_v) {
+        case 0:
+            mPulldowns[0].mPulldown.setFocus(true);
+            break;
+        case 1:
+            mPulldowns[1].mPulldown.setFocus(true);
+            break;
+        case 2:
+            mRefCheckBoxs[1].setFocus(true);
+            break;
+        case 3: {
+            const s32 pos_job = mControlMgr.getCurrentPos(1);
+            mJobArray[pos_job]->mRefIconJob.setFocus(true);
+            break;
+        }
+        case 4:
+            mRefNumBoxs[0].setFocus(true);
+            dispBit = PPL_INP_NUM;
+            break;
+        case 5:
+            mRefNumBoxs[1].setFocus(true);
+            dispBit = PPL_INP_NUM;
+            break;
+        case 6: {
+            const s32 pos_button = mControlMgr.getCurrentPos(2);
+            mRefButtons[pos_button].setFocus(true);
+            break;
+        }
+        default:
+            break;
+        }
+        break;
+    }
+    case PR_QUICK_CANCEL: {
+        const s32 pos_button = mControlMgr.getCurrentPos(2);
+        mRefButtons[pos_button].setFocus(true);
+        break;
+    }
+    case PR_QUICK_PARTY_AREA:
+    case PR_QUICK_PARTY_MAIN:
+    case PR_QUICK_PARTY_NEWS: {
+        const s32 pos_v = mControlMgr.getCurrentPos(0);
+        switch (pos_v) {
+        case 0:
+            mRefCheckBoxs[0].setFocus(true);
+            break;
+        case 1:
+            mRefCheckBoxs[1].setFocus(true);
+            break;
+        case 2:
+            mRefCheckBoxs[2].setFocus(true);
+            break;
+        case 3: {
+            const s32 pos_button = mControlMgr.getCurrentPos(2);
+            mRefButtons[pos_button].setFocus(true);
+            break;
+        }
+        default:
+            break;
+        }
+        break;
+    }
+    default:
+        break;
+    }
+    mGuide.setDispBit(dispBit);
 }
 
 __attribute__((weak)) void uGUIPopPartyList::setupControls() {
@@ -166,7 +257,6 @@ __attribute__((weak)) void uGUIPopPartyList::setupControls() {
 }
 
 void uGUIPopPartyList::moveInput() {
-    // Approximate from the ELF
     if (!isWindowActive()) {
         return;
     }
@@ -216,9 +306,13 @@ u32 uGUIPopPartyList::evCtrlMove(cControl::Message* msg) {
     return 0;
 }
 
-__attribute__((weak)) u32 uGUIPopPartyList::evCtrlMoveNumBoxL(cControl::Message* msg) {
-    DDON_STUB("uGUIPopPartyList::evCtrlMoveNumBoxL")
-    return {};
+u32 uGUIPopPartyList::evCtrlMoveNumBoxL(cControl::Message* msg) {
+    if (msg != nullptr) {
+        if ((msg->current & -2) == 4) {
+            setInputEvent(67u);
+        }
+    }
+    return 0;
 }
 
 __attribute__((weak)) void uGUIPopPartyList::evMoveNumBoxL() {
@@ -226,9 +320,13 @@ __attribute__((weak)) void uGUIPopPartyList::evMoveNumBoxL() {
     /* stub */
 }
 
-__attribute__((weak)) u32 uGUIPopPartyList::evCtrlMoveNumBoxR(cControl::Message* msg) {
-    DDON_STUB("uGUIPopPartyList::evCtrlMoveNumBoxR")
-    return {};
+u32 uGUIPopPartyList::evCtrlMoveNumBoxR(cControl::Message* msg) {
+    if (msg != nullptr) {
+        if ((msg->current & -2) == 4) {
+            setInputEvent(68u);
+        }
+    }
+    return 0;
 }
 
 __attribute__((weak)) void uGUIPopPartyList::evMoveNumBoxR() {
@@ -248,9 +346,60 @@ u32 uGUIPopPartyList::evCtrlDecideStart(cControl::Message* msg) {
     return 0;
 }
 
-__attribute__((weak)) u32 uGUIPopPartyList::evCtrlDecide(cControl::Message* msg) {
-    DDON_STUB("uGUIPopPartyList::evCtrlDecide")
-    return {};
+u32 uGUIPopPartyList::evCtrlDecide(cControl::Message* msg) {
+    if (msg != nullptr && msg->reason == nGUIExt::MOUSE_LCLICK) {
+        const s32 click_vol = msg->click_vol;
+        if (mProc == PR_PLAYER_SEARCH && msg->pSender == mControlMgr.getControl(0)) {
+            const s32 pos_v = mControlMgr.getCurrentPos(0);
+            if (pos_v == 4 || pos_v == 5) {
+                switch (click_vol) {
+                case 0:
+                    msg->changeSE = 0;
+                    setInputEvent(INPUTEVENT_MOVE_NUMBOX_L);
+                    return 0;
+                case 1:
+                    msg->changeSE = 0;
+                    setInputEvent(INPUTEVENT_MOVE_NUMBOX_R);
+                    return 0;
+                case 2:
+                    setInputEvent(INPUTEVENT_DECIDE);
+                    return 0;
+                default:
+                    break;
+                }
+            }
+        } else if (click_vol >= 0) {
+            mControlMgr.setCurrentPos(0, click_vol);
+        }
+    }
+    const s32 pos_v = mControlMgr.getCurrentPos(0);
+    switch (mProc) {
+    case PR_PLAYER_SEARCH:
+        switch (pos_v) {
+        case 4:
+        case 5:
+            break;
+        default:
+            setInputEvent(uGUIBase::INPUTEVENT_SMENU_DECIDE);
+            break;
+        case 0:
+        case 1:
+        case 2:
+        case 3:
+            setInputEvent(INPUTEVENT_DECIDE);
+            break;
+        }
+        break;
+    case PR_QUICK_PARTY_AREA:
+    case PR_QUICK_PARTY_MAIN:
+    case PR_QUICK_PARTY_NEWS:
+        setInputEvent(uGUIBase::INPUTEVENT_SMENU_DECIDE);
+        break;
+    default:
+        setInputEvent(uGUIBase::INPUTEVENT_SMENU_DECIDE);
+        break;
+    }
+    return 0;
 }
 
 __attribute__((weak)) void uGUIPopPartyList::evDecide() {
@@ -259,7 +408,6 @@ __attribute__((weak)) void uGUIPopPartyList::evDecide() {
 }
 
 u32 uGUIPopPartyList::evCtrlCancel(cControl::Message* msg) {
-    // Approximate from the ELF
     for (unsigned int i0_1 = 0; i0_1 <= 1u; i0_1 += 1u) {
         if (mPulldowns.elems[i0_1].mPulldown.mState != uGUIBase::cReferenceUIPullDown::STATE_NONE) {
             return 0;
@@ -285,9 +433,8 @@ inline uGUIPopPartyList::cJob::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size
 
 uGUIPopPartyList::cJob::MyDTI uGUIPopPartyList::cJob::DTI("uGUIPopPartyList::cJob", &::MtObject::DTI, 192ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIPopPartyList::cJob::MyDTI::newInstance() const {
-    DDON_STUB("uGUIPopPartyList::cJob::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIPopPartyList::cJob::MyDTI::newInstance() const {
+    return new (16u) uGUIPopPartyList::cJob;
 }
 
 const MtDTI& uGUIQuickPartyCancel::getDTI() const {
@@ -329,9 +476,8 @@ inline uGUIQuickPartyCancel::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t
 
 uGUIQuickPartyCancel::MyDTI uGUIQuickPartyCancel::DTI("uGUIQuickPartyCancel", &::uGUIPopPartyList::DTI, 8880ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIQuickPartyCancel::MyDTI::newInstance() const {
-    DDON_STUB("uGUIQuickPartyCancel::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIQuickPartyCancel::MyDTI::newInstance() const {
+    return new (16u) uGUIQuickPartyCancel;
 }
 
 template MtTypedArray<uGUIPopPartyList::cJob>::~MtTypedArray();

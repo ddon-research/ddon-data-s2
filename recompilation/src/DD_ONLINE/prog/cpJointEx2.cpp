@@ -45,7 +45,7 @@ void cpJointEx2::setOwner(MtObject* pOwner) {
     mpModel = static_cast<uModel*>(pOwner);
 }
 
-__attribute__((weak)) void cpJointEx2::setupComponentPtr() {
+void cpJointEx2::setupComponentPtr() {
 }
 
 __attribute__((weak)) void cpJointEx2::update() {

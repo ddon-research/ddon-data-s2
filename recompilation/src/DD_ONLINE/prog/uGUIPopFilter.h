@@ -422,6 +422,70 @@ inline void* uGUIPopFilter::cListItem::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cGUIUtility.h"
+
+inline bool uGUIPopFilter::allJobCheck(u32 job) {
+    for (u32 i = 0; i < 10; i++) {
+        if ((job & (1 << cGUIUtility::GetValidJobId(i))) == 0) {
+            return false;
+        }
+    }
+    return true;
+}
+
+inline u32 uGUIPopFilter::evCtrlAdjustCursor(cControl::Message* msg) {
+    setInputEvent(INPUTEVENT_ADJUST);
+    return 1;
+}
+
+inline s32 uGUIPopFilter::getCtrlPos(cControl* pCtrl) {
+    return pCtrl != nullptr ? pCtrl->getCurrentPos() : 0;
+}
+
+inline uGUIPopFilter::REF_TYPE uGUIPopFilter::getRefType(s32 idx) {
+    u32 pos;
+    if (idx < 0) {
+        pos = getCtrlPos(mList.mListCtrl.getCtrl());
+    } else {
+        pos = idx;
+    }
+    if (mData.length() > pos) {
+        return mData[pos]->mType;
+    }
+    return REF_NONE;
+}
+
+inline bool uGUIPopFilter::isCheckNum() {
+    if (mCheckNum < 0) {
+        return true;
+    }
+    s32 num = 0;
+    for (u32 i = 0; i < mCheckBox.length(); ++i) {
+        if (mCheckBox[i]->isCheck()) {
+            ++num;
+        }
+    }
+    return num < mCheckNum;
+}
+
+inline bool uGUIPopFilter::isDecide() {
+    return mDecide;
+}
+
+inline uGUIPopFilter::cData::cData() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f), mType(REF_MAX), mAttr(ATTR_NONE), mTitle(TITLE_U), mRefIndex(0), mExtindex(0), mDefault(0), mMin(0), mMax(0), mSetup(false), mEnable(false), mVisible(false), mGrayOut(false), mTitleName(""), mRefName(""), mOfs(0.0f), mRefId(-1), mTitleId(-1), mTitleVal(-1), mJob(0), mPullDownNum(0), mPullDownSize(-1) {
+    for (u32 i = 0; i < listnum; ++i) {
+        mPullDownlist[i] = "";
+        mPullDownlistId[i] = -1;
+    }
+}
+
+inline MtAllocator* uGUIPopFilter::cData::getAllocator() {
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
+inline void* uGUIPopFilter::cData::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, DTI.getID());
+}
 
 inline MtAllocator* uGUIPopFilter::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIPopFilter::DTI);

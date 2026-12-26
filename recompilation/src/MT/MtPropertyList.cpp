@@ -41,7 +41,6 @@ MtPropertyList::~MtPropertyList() {
 }
 
 MtProperty* MtPropertyList::find(MtProperty::TYPE type, MT_CTSTR name) const {
-    // Approximate from the ELF
     MtProperty* v3_8;
     if (mpElement == nullptr) {
         v3_8 = nullptr;
@@ -65,7 +64,6 @@ MtProperty* MtPropertyList::find(MtProperty::TYPE type, MT_CTSTR name) const {
 }
 
 MtProperty* MtPropertyList::find(MT_CTSTR name) const {
-    // Approximate from the ELF
     MtProperty* v2_8;
     if (mpElement == nullptr) {
         v2_8 = nullptr;
@@ -87,26 +85,26 @@ MtProperty* MtPropertyList::find(MT_CTSTR name) const {
     return v2_8;
 }
 
-__attribute__((weak)) MtProperty* MtPropertyList::operator[](int index) {
-        MtProperty* it = mpElement;
-        for (;;) {
-            if (it == nullptr) {
-                return nullptr;
-            }
-            if (it->mpPrev == nullptr) {
-                break;
-            }
-            it = it->mpPrev;
+MtProperty* MtPropertyList::operator[](int index) {
+    MtProperty* it = mpElement;
+    for (;;) {
+        if (it == nullptr) {
+            return nullptr;
         }
-        for (int i = 0; it != nullptr; it = it->mpNext, i++) {
-            if (i == index) {
-                return it;
-            }
+        if (it->mpPrev == nullptr) {
+            break;
         }
-        return nullptr;
+        it = it->mpPrev;
+    }
+    for (int i = 0; it != nullptr; it = it->mpNext, i++) {
+        if (i == index) {
+            return it;
+        }
+    }
+    return nullptr;
 }
 
-__attribute__((weak)) void MtPropertyList::clear() {
+void MtPropertyList::clear() {
     mCS.lock();
     MtProperty* pe = mpElement;
     while (pe != nullptr) {
@@ -127,7 +125,6 @@ __attribute__((weak)) void MtPropertyList::clear() {
 }
 
 u32 MtPropertyList::length() {
-    // Approximate from the ELF
     unsigned int i0_0 = 0;
     for (MtProperty* pe = mpElement;;) {
         if (pe == nullptr) {
@@ -141,7 +138,6 @@ u32 MtPropertyList::length() {
 }
 
 MtProperty* MtPropertyList::begin() const {
-    // Approximate from the ELF
     MtProperty* v0_2 = mpElement;
     MtProperty* v1_0;
     for (;;) {
@@ -160,22 +156,46 @@ MtProperty* MtPropertyList::begin() const {
     return v1_0;
 }
 
-__attribute__((weak)) MtProperty* MtPropertyList::insert(const MtProperty& prop, MtProperty* ptarget) {
-    DDON_STUB("MtPropertyList::insert")
-    return nullptr;
+MtProperty* MtPropertyList::insert(const MtProperty& prop, MtProperty* ptarget) {
+    MtProperty* pp = newElement();
+    *pp = prop;
+    if (ptarget == nullptr) {
+        MtProperty* pe = begin();
+        pp->mpNext = pe;
+        pp->mpPrev = nullptr;
+        if (pe != nullptr) {
+            pe->mpPrev = pp;
+        }
+    } else {
+        if (ptarget->mpNext != nullptr) {
+            ptarget->mpNext->mpPrev = pp;
+        }
+        pp->mpNext = ptarget->mpNext;
+        ptarget->mpNext = pp;
+        pp->mpPrev = ptarget;
+    }
+    return pp;
 }
 
-__attribute__((weak)) MtProperty* MtPropertyList::insert(MtPropertyList& ss, MtProperty* ptarget) {
-    DDON_STUB("MtPropertyList::insert")
-    return nullptr;
+MtProperty* MtPropertyList::insert(MtPropertyList& ss, MtProperty* ptarget) {
+    for (Iterator it(ss.begin()); it; it++) {
+        ptarget = insert(*it, ptarget);
+    }
+    return ptarget;
 }
 
-__attribute__((weak)) void MtPropertyList::releaseElementPool() {
-    DDON_STUB("MtPropertyList::releaseElementPool")
-    /* stub */
+void MtPropertyList::releaseElementPool() {
+    mCS.lock();
+    poolChain* p = mpPool;
+    while (p != nullptr && p != &mBaseChain) {
+        poolChain* pn = p->pNext;
+        getAllocator()->memFree(p);
+        p = pn;
+    }
+    mCS.unlock();
 }
 
-__attribute__((weak)) MtProperty* MtPropertyList::newElement() {
+MtProperty* MtPropertyList::newElement() {
     MtProperty* pne = nullptr;
     mCS.lock();
     if (mpEmpty != nullptr) {
@@ -209,19 +229,14 @@ __attribute__((weak)) MtProperty* MtPropertyList::newElement() {
 }
 
 inline MtPropertyList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
 MtPropertyList::MyDTI MtPropertyList::DTI("MtPropertyList", &::MtObject::DTI, 16ul, 0u, 0u);
 
 MtProperty* MtPropertyList::mpEmpty;
 
 MtPropertyList::poolChain* MtPropertyList::mpPool;
 
-MtProperty MtPropertyList::mBasePool[2048];
-
-MtPropertyList::poolChain MtPropertyList::mBaseChain;
-
 u32 MtPropertyList::mMaxUsed;
-
-MtCriticalSection MtPropertyList::mCS;
 
 MtObject* MtPropertyList::MyDTI::newInstance() const {
     return new (16u) MtPropertyList;

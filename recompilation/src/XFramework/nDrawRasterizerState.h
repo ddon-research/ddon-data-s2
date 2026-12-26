@@ -107,6 +107,14 @@ inline void* nDraw::RasterizerState::operator new(size_t sz, void* p_addr) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline const nDraw::RASTERIZER_DESC* nDraw::RasterizerState::getDesc() const {
+    return &mDesc;
+}
+
+inline const nDraw::RasterizerState::RASTERIZER_STATES* nDraw::RasterizerState::getHandle(bool clockwise) const {
+    return &mRasterizerStates[clockwise];
+}
+
 inline void nDraw::RasterizerState::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nDraw::RasterizerState::DTI)->memFree(p_addr);
 }

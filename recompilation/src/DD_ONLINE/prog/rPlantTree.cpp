@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "rPlantTree.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -13,6 +14,9 @@
 #include "../../MT/MtStream.h"
 #include "../../XFramework/cResource.h"
 #include "../../generated/shared/nDDOIO.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
@@ -34,10 +38,10 @@ rPlantTree::~rPlantTree() {
     mArrayNum = 0;
 }
 
-__attribute__((weak)) void rPlantTree::clear() {
+void rPlantTree::clear() {
 }
 
-__attribute__((weak)) bool rPlantTree::load(MtStream& in) {
+bool rPlantTree::load(MtStream& in) {
     MtDataReader r(in, 4096);
     if (r.readU32() != 0x746c70) {
         return false;
@@ -72,7 +76,7 @@ __attribute__((weak)) bool rPlantTree::load(MtStream& in) {
     return true;
 }
 
-__attribute__((weak)) bool rPlantTree::save(MtStream& out) {
+bool rPlantTree::save(MtStream& out) {
     MtDataWriter w(out, 4096, 4096);
     w.writeU32(0x746c70);
     w.writeU32(DATA_VERSION);
@@ -113,10 +117,6 @@ rPlantTree::Tree* rPlantTree::getTree(u32 idx) {
     return &mpArray[idx];
 }
 
-inline rPlantTree::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rPlantTree::MyDTI rPlantTree::DTI("rPlantTree", &::cResource::DTI, 128ul, 0u, 0u);
-
 MtObject* rPlantTree::MyDTI::newInstance() const {
     return new (16u) rPlantTree;
 }
@@ -141,10 +141,6 @@ u32 rPlantTree::Tree::getPointListNum() {
     return mPointListNum;
 }
 
-inline rPlantTree::Tree::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rPlantTree::Tree::MyDTI rPlantTree::Tree::DTI("rPlantTree::Tree", &::MtObject::DTI, 32ul, 0u, 0u);
-
 MtObject* rPlantTree::Tree::MyDTI::newInstance() const {
     return new (16u) rPlantTree::Tree;
 }
@@ -159,12 +155,19 @@ void rPlantTree::Tree::Point::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mScale", &mScale, 0u, 0u);
 }
 
+MtObject* rPlantTree::Tree::Point::MyDTI::newInstance() const {
+    return new (16u) rPlantTree::Tree::Point;
+}
+
 inline rPlantTree::Tree::Point::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 rPlantTree::Tree::Point::MyDTI rPlantTree::Tree::Point::DTI("rPlantTree::Tree::Point", &::MtObject::DTI, 64ul, 0u, 0u);
 
-MtObject* rPlantTree::Tree::Point::MyDTI::newInstance() const {
-    // Approximate from the ELF
-    return new (16u) rPlantTree::Tree::Point;
-}
+inline rPlantTree::Tree::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rPlantTree::Tree::MyDTI rPlantTree::Tree::DTI("rPlantTree::Tree", &::MtObject::DTI, 32ul, 0u, 0u);
+
+inline rPlantTree::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rPlantTree::MyDTI rPlantTree::DTI("rPlantTree", &::cResource::DTI, 128ul, 0u, 0u);
 

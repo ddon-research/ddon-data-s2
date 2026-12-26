@@ -187,6 +187,9 @@ inline cShlParamAlchemyObj::cShlParamAlchemyObj() {
     this->mLimitHeightSpeed = 50.0f;
 }
 
+inline cShlParamAlchemyObj::~cShlParamAlchemyObj() {
+}
+
 inline void* uShlAlchemyObj::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -194,6 +197,29 @@ inline void* uShlAlchemyObj::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "rObjCollision.h"
+
+inline void* uShlAlchemyObj::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uShlAlchemyObj::DTI)->memAlloc(sz, align, ::uShlAlchemyObj::DTI.getID());
+}
+
+inline void uShlAlchemyObj::setAddCollision(s32 index) {
+    if (index < 0) {
+        return;
+    }
+    if (mpOwner == nullptr) {
+        return;
+    }
+    rObjCollision* t1 = getObjCollisionPtr()->getResource(0);
+    if (t1 == nullptr) {
+        return;
+    }
+    if (!t1->isUsage()) {
+        return;
+    }
+    getObjCollisionPtr()->createNodeFromIndex(0, index, false, 0xFFFFFFFFu);
+    getObjCollisionPtr()->setPushGroup(getShlParam()->mPushGroup);
+}
 
 inline void* cShlParamAlchemyObj::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cShlParamAlchemyObj::DTI)->memAlloc(sz, align, ::cShlParamAlchemyObj::DTI.::MtDTI::getID());

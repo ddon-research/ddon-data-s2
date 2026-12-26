@@ -18,7 +18,7 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) void nDraw::MaterialSSS::usage() {
+void nDraw::MaterialSSS::usage() {
 }
 
 const MtDTI& nDraw::MaterialSSS::getDTI() const {
@@ -36,7 +36,7 @@ MtUI* nDraw::MaterialSSS::createUI(MtProperty& prop) {
     return this->::nDraw::Material::createUI(prop);
 }
 
-__attribute__((weak)) void nDraw::MaterialSSS::update(f32 dt) {
+void nDraw::MaterialSSS::update(f32 dt) {
     Material::update(dt);
     nDraw::ConstantTable* pct = getConstantBuffer(0x97d31288u);
     if (pct != nullptr) {
@@ -60,32 +60,190 @@ __attribute__((weak)) u32 nDraw::MaterialSSS::setDrawState(cDraw* pdraw, nDraw::
     return {};
 }
 
-__attribute__((weak)) bool nDraw::MaterialSSS::beginDraw(cDraw* pdraw, u32 pass) {
-    DDON_STUB("nDraw::MaterialSSS::beginDraw")
-    return {};
+bool nDraw::MaterialSSS::beginDraw(cDraw* pdraw, u32 pass) {
+    if ((pdraw->getDrawMode() & 1) != 0) {
+        if (pass == 0) {
+            pdraw->setDrawPass(nDraw::PASS_SUBSCENE, false);
+            pdraw->setDrawPriority(0);
+            pdraw->beginBranch(nDraw::MODE_DEFAULT, "SSSLightMaskClear");
+            pdraw->setDrawPass(nDraw::PASS_BEGIN, false);
+            pdraw->setRenderTarget(mpLightMaskTexture->getRenderTargetView(0), nullptr, 0, 0);
+            pdraw->setViewport(MtRect(0, 0, mpLightMaskTexture->getWidth(), mpLightMaskTexture->getHeight()));
+            pdraw->clear(0xf, MtColorF(0.0f, 0.0f, 0.0f, 0.0f), 1.0f, 0);
+            pdraw->endBranch();
+            pdraw->setDrawPass(nDraw::PASS_SUBSCENE, false);
+            pdraw->setDrawPriority(30);
+            pdraw->beginBranch(nDraw::MODE_DEFAULT, "SSSDist");
+            pdraw->setDrawPass(nDraw::PASS_BEGIN, false);
+            setTechniqueState(pdraw, 2);
+            pdraw->setFunction(0x404, 0xa0370405);
+            nDraw::Texture* ptex = mpDistortionTexture;
+            pdraw->setRenderTarget(ptex->getRenderTargetView(0), nullptr, 0, 0);
+            pdraw->setViewport(MtRect(0, 0, ptex->getWidth(), ptex->getHeight()));
+            pdraw->setDepthStencilState(0x1b8, 0);
+            pdraw->setRasterizerState(0x1c1);
+            pdraw->setBlendState(0x4d2c8185, MtColor::White);
+            pdraw->clear(0xf, MtColorF(0.0f, 0.0f, 0.0f, 0.0f), 1.0f, 0);
+        } else if (pass == 1) {
+            pdraw->setDrawPass(nDraw::PASS_SUBSCENE, false);
+            pdraw->setDrawPriority(40);
+            pdraw->beginBranch(nDraw::MODE_DEFAULT, "SSSIrradiance");
+            pdraw->setDrawPass(nDraw::PASS_BEGIN, false);
+            if (pdraw->getTexture(0xc496e377) != nullptr) {
+                pdraw->setTexture(0xc496e377, mpLightMaskTexture);
+            }
+            setTechniqueState(pdraw, 1);
+            pdraw->setFunction(0x404, 0xa0370405);
+            nDraw::Texture* ptex = mpDiffuseTexture[0];
+            pdraw->setRenderTarget(ptex->getRenderTargetView(0), nullptr, 0, 0);
+            pdraw->setViewport(MtRect(0, 0, ptex->getWidth(), ptex->getHeight()));
+            pdraw->setDepthStencilState(0x1b8, 0);
+            pdraw->setRasterizerState(0x1c1);
+            pdraw->setBlendState(0x4d2c8185, MtColor::White);
+            pdraw->clear(0xf, MtColorF(0.0f, 0.0f, 0.0f, 1.0f), 1.0f, 0);
+        }
+    } else {
+        nDraw::Texture* ptex = mpLightMaskTexture;
+        nDraw::DRAW_MODE draw_mode = static_cast<nDraw::DRAW_MODE>(pdraw->getDrawMode() & 0xffff);
+        pdraw->setDrawPass(nDraw::PASS_SUBSCENE, false);
+        pdraw->setDrawPriority(20);
+        pdraw->beginBranch(draw_mode, "SSSLightMask");
+        pdraw->setDrawPass(nDraw::PASS_SOLID, false);
+        pdraw->setFunction(0x404, 0xa0370405);
+        pdraw->setRenderTarget(ptex->getRenderTargetView(0), nullptr, 0, 0);
+        pdraw->setViewport(MtRect(0, 0, ptex->getWidth(), ptex->getHeight()));
+        pdraw->setDepthStencilState(0x1b8, 0);
+        pdraw->setRasterizerState(0x1c1);
+    }
+    return true;
 }
 
-__attribute__((weak)) void nDraw::MaterialSSS::endDraw(cDraw* pdraw, u32 pass) {
-    DDON_STUB("nDraw::MaterialSSS::endDraw")
-    /* stub */
+void nDraw::MaterialSSS::endDraw(cDraw* pdraw, u32 pass) {
+    if ((pdraw->mContext.drawmode & 1u) != 0) {
+        switch (pass) {
+        case 0:
+            pdraw->setDrawPass(nDraw::PASS_FILTER, false);
+            break;
+        case 1:
+            pdraw->setDrawPass(nDraw::PASS_FILTER, false);
+            fillMargin(pdraw, mpDiffuseTexture[0]);
+            for (u32 i = 1; i < mLayerNum; i++) {
+                blurDiffuse(pdraw, mpDiffuseTexture[i], mpDiffuseTexture[i - 1]);
+            }
+            break;
+        default:
+            return;
+        }
+    } else {
+        pdraw->setDrawPass(nDraw::PASS_END, false);
+    }
+    pdraw->endBranch();
 }
 
 nDraw::MaterialSSS::~MaterialSSS() {
     releaseTexture();
 }
 
-__attribute__((weak)) void nDraw::MaterialSSS::fillMargin(cDraw* pdraw, nDraw::Texture* ptex) {
-    DDON_STUB("nDraw::MaterialSSS::fillMargin")
-    /* stub */
+void nDraw::MaterialSSS::fillMargin(cDraw* pdraw, nDraw::Texture* ptex) {
+    pdraw->setupScene(MtMatrix::Identity, MtMatrix::Identity, MtRect(0, 0, ptex->getWidth(), ptex->getHeight()), 100.0f);
+    pdraw->setBlendState(0x4d2c8185u, MtColor::White);
+    pdraw->setRasterizerState(0x1c1u);
+    pdraw->setDepthStencilState(0x1b8u, 0);
+    f32 pixelofsx = 0.0f;
+    f32 pixelofsy = 0.0f;
+    struct VERTEX {
+        MtFloat2 pos;
+        MtFloat2 uv0;
+    };
+    pdraw->setInputLayout(0xabee5001u, 0);
+    pdraw->setPrimitiveTopology(nDraw::PT_TRIANGLESTRIP);
+    pdraw->setTechnique(0xa583bb13u, 0, 0);
+    VERTEX* vertices;
+    pdraw->setRenderTarget(mpTempTexture->mpRTView[0], nullptr, 0, 0);
+    pdraw->setSamplerState(0x40eu, 0xfcf33744u);
+    pdraw->setTexture(0x0af34338u, ptex);
+    pdraw->beginDraw();
+    vertices = static_cast<VERTEX*>(pdraw->drawUP(4, sizeof(VERTEX)));
+    if (vertices != nullptr) {
+        vertices[0].pos = MtFloat2(-1.0f + pixelofsx, 1.0f + pixelofsy);
+        vertices[0].uv0 = MtFloat2(0.0f, 0.0f);
+        vertices[1].pos = MtFloat2(-1.0f + pixelofsx, -1.0f + pixelofsy);
+        vertices[1].uv0 = MtFloat2(0.0f, 1.0f);
+        vertices[2].pos = MtFloat2(1.0f + pixelofsx, 1.0f + pixelofsy);
+        vertices[2].uv0 = MtFloat2(1.0f, 0.0f);
+        vertices[3].pos = MtFloat2(1.0f + pixelofsx, -1.0f + pixelofsy);
+        vertices[3].uv0 = MtFloat2(1.0f, 1.0f);
+    }
+    pdraw->endDraw();
+    pdraw->setRenderTarget(ptex->mpRTView[0], nullptr, 0, 0);
+    pdraw->setSamplerState(0x40eu, 0x0f250745u);
+    pdraw->setTexture(0x0af34338u, mpTempTexture);
+    pdraw->beginDraw();
+    vertices = static_cast<VERTEX*>(pdraw->drawUP(4, sizeof(VERTEX)));
+    if (vertices != nullptr) {
+        vertices[0].pos = MtFloat2(-1.0f + pixelofsx, 1.0f + pixelofsy);
+        vertices[0].uv0 = MtFloat2(0.0f, 0.0f);
+        vertices[1].pos = MtFloat2(-1.0f + pixelofsx, -1.0f + pixelofsy);
+        vertices[1].uv0 = MtFloat2(0.0f, 1.0f);
+        vertices[2].pos = MtFloat2(1.0f + pixelofsx, 1.0f + pixelofsy);
+        vertices[2].uv0 = MtFloat2(1.0f, 0.0f);
+        vertices[3].pos = MtFloat2(1.0f + pixelofsx, -1.0f + pixelofsy);
+        vertices[3].uv0 = MtFloat2(1.0f, 1.0f);
+    }
+    pdraw->endDraw();
 }
 
-__attribute__((weak)) void nDraw::MaterialSSS::blurDiffuse(cDraw* pdraw, nDraw::Texture* pdst, nDraw::Texture* psrc) {
-    DDON_STUB("nDraw::MaterialSSS::blurDiffuse")
-    /* stub */
+void nDraw::MaterialSSS::blurDiffuse(cDraw* pdraw, nDraw::Texture* pdst, nDraw::Texture* psrc) {
+    pdraw->setupScene(MtMatrix::Identity, MtMatrix::Identity, MtRect(0, 0, pdst->getWidth(), pdst->getHeight()), 100.0f);
+    pdraw->setBlendState(0x4d2c8185u, MtColor::White);
+    pdraw->setRasterizerState(0x1c1u);
+    pdraw->setDepthStencilState(0x1b8u, 0);
+    pdraw->setTexture(0x931b734du, mpDistortionTexture);
+    f32 pixelofsx = 0.0f;
+    f32 pixelofsy = 0.0f;
+    struct VERTEX {
+        MtFloat2 pos;
+        MtFloat2 uv0;
+    };
+    pdraw->setInputLayout(0xabee5001u, 0);
+    pdraw->setPrimitiveTopology(nDraw::PT_TRIANGLESTRIP);
+    pdraw->setTechnique(0xa583bb13u, 0, 0);
+    VERTEX* vertices;
+    pdraw->setRenderTarget(mpTempTexture->mpRTView[0], nullptr, 0, 0);
+    pdraw->setSamplerState(0x40eu, 0xf7868746u);
+    pdraw->setTexture(0x0af34338u, psrc);
+    pdraw->beginDraw();
+    vertices = static_cast<VERTEX*>(pdraw->drawUP(4, sizeof(VERTEX)));
+    if (vertices != nullptr) {
+        vertices[0].pos = MtFloat2(-1.0f + pixelofsx, 1.0f + pixelofsy);
+        vertices[0].uv0 = MtFloat2(0.0f, 0.0f);
+        vertices[1].pos = MtFloat2(-1.0f + pixelofsx, -1.0f + pixelofsy);
+        vertices[1].uv0 = MtFloat2(0.0f, 1.0f);
+        vertices[2].pos = MtFloat2(1.0f + pixelofsx, 1.0f + pixelofsy);
+        vertices[2].uv0 = MtFloat2(1.0f, 0.0f);
+        vertices[3].pos = MtFloat2(1.0f + pixelofsx, -1.0f + pixelofsy);
+        vertices[3].uv0 = MtFloat2(1.0f, 1.0f);
+    }
+    pdraw->endDraw();
+    pdraw->setRenderTarget(pdst->mpRTView[0], nullptr, 0, 0);
+    pdraw->setSamplerState(0x40eu, 0x0450b747u);
+    pdraw->setTexture(0x0af34338u, mpTempTexture);
+    pdraw->beginDraw();
+    vertices = static_cast<VERTEX*>(pdraw->drawUP(4, sizeof(VERTEX)));
+    if (vertices != nullptr) {
+        vertices[0].pos = MtFloat2(-1.0f + pixelofsx, 1.0f + pixelofsy);
+        vertices[0].uv0 = MtFloat2(0.0f, 0.0f);
+        vertices[1].pos = MtFloat2(-1.0f + pixelofsx, -1.0f + pixelofsy);
+        vertices[1].uv0 = MtFloat2(0.0f, 1.0f);
+        vertices[2].pos = MtFloat2(1.0f + pixelofsx, 1.0f + pixelofsy);
+        vertices[2].uv0 = MtFloat2(1.0f, 0.0f);
+        vertices[3].pos = MtFloat2(1.0f + pixelofsx, -1.0f + pixelofsy);
+        vertices[3].uv0 = MtFloat2(1.0f, 1.0f);
+    }
+    pdraw->endDraw();
 }
 
-__attribute__((weak)) void nDraw::MaterialSSS::releaseTexture() {
-    // Approximate from the ELF
+void nDraw::MaterialSSS::releaseTexture() {
     if (mpLightMaskTexture != nullptr) {
         mpLightMaskTexture->release();
         mpLightMaskTexture = nullptr;
@@ -124,9 +282,13 @@ __attribute__((weak)) void nDraw::MaterialSSS::releaseTexture() {
     }
 }
 
-__attribute__((weak)) void nDraw::MaterialSSS::createTexture() {
-    DDON_STUB("nDraw::MaterialSSS::createTexture")
-    /* stub */
+void nDraw::MaterialSSS::createTexture() {
+    mpLightMaskTexture = new (16u) Texture(mMapSize, mMapSize, 1u, 1u, FORMAT_B8G8R8A8_UNORM, USAGE_RENDERTARGET, 0u, nullptr, 0u, nullptr, TEXMEMORY_VRAM);
+    mpDistortionTexture = new (16u) Texture(getDTI().getName(), "Distortion texture", mMapSize, mMapSize, 1u, 1u, FORMAT_B8G8R8A8_UNORM, USAGE_RENDERTARGET, 0u, TEXMEMORY_VRAM);
+    mpTempTexture = new (16u) Texture(getDTI().getName(), "Temp texture", mMapSize, mMapSize, 1u, 1u, FORMAT_B8G8R8A8_UNORM, USAGE_RENDERTARGET, 0x408000u, TEXMEMORY_VRAM);
+    for (u32 i = 0; i < mLayerNum; i++) {
+        mpDiffuseTexture[i] = new (16u) Texture(mMapSize, mMapSize, 1u, 1u, FORMAT_B8G8R8A8_UNORM, USAGE_RENDERTARGET, 0x408000u, nullptr, 0u, nullptr, TEXMEMORY_VRAM);
+    }
 }
 
 inline nDraw::MaterialSSS::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -134,7 +296,6 @@ inline nDraw::MaterialSSS::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 nDraw::MaterialSSS::MyDTI nDraw::MaterialSSS::DTI("nDraw::MaterialSSS", &::nDraw::Material::DTI, 384ul, 0u, 0u);
 
 MtObject* nDraw::MaterialSSS::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nDraw::MaterialSSS;
 }
 

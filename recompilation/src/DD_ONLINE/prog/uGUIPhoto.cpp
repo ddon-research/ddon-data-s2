@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uGUIPhoto.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -17,6 +18,9 @@
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -54,7 +58,6 @@ __attribute__((weak)) bool uGUIPhoto::isNoStartPhoto() {
 }
 
 uGUIPhoto::uGUIPhoto() : uGUIBase(1u, false), mpFrameGMDRes(static_cast<rGUIMessage*>(nullptr)), mpGMDRes(static_cast<rGUIMessage*>(nullptr)), mpGUIRes(static_cast<rGUI*>(nullptr)), mMode(0u), mOldFrame(0u), mFrameNum(0u) {
-    // Approximate from the ELF
     mIsStopCameraOperation = false;
     mSelectFrame = 9999;
     mViewFrame = 9999;
@@ -68,7 +71,7 @@ uGUIPhoto::uGUIPhoto() : uGUIBase(1u, false), mpFrameGMDRes(static_cast<rGUIMess
     mOpenSeNo = 37;
 }
 
-__attribute__((noinline)) uGUIPhoto::~uGUIPhoto() {
+uGUIPhoto::~uGUIPhoto() {
     auto* t1 = static_cast<sGUIExt*>(sGUI::getInstance());
     t1->mIsPhotoMode = false;
     t1->mNDispGUIFromBaseF &= ~static_cast<u32>(BASEF_HUD);
@@ -106,7 +109,7 @@ bool uGUIPhoto::loadResource() {
     return true;
 }
 
-__attribute__((weak)) void uGUIPhoto::updatePtr() {
+void uGUIPhoto::updatePtr() {
 }
 
 void uGUIPhoto::setup() {
@@ -126,14 +129,35 @@ void uGUIPhoto::setup() {
     sRender::getInstance()->setRenderDetailControl(false);
 }
 
-__attribute__((weak)) void uGUIPhoto::kill() {
-    DDON_STUB("uGUIPhoto::kill")
-    /* stub */
+void uGUIPhoto::kill() {
+    uGUIBase::kill();
+    static_cast<sCameraExt*>(sCamera::getInstance())->gcfOff(sCameraExt::GCF_NO_CTRL_UI);
+    static_cast<sCameraExt*>(sCamera::getInstance())->resetPhotoMode();
+    sGame::getInstance()->offDisableActionPlayer();
+    if (mpGUIRes != nullptr) {
+        mpGUIRes->release();
+        mpGUIRes = nullptr;
+    }
+    if (mpGMDRes != nullptr) {
+        mpGMDRes->release();
+        mpGMDRes = nullptr;
+    }
+    if (mpFrameGMDRes != nullptr) {
+        mpFrameGMDRes->release();
+        mpFrameGMDRes = nullptr;
+    }
+    if (sScreenShot::getInstance() != nullptr) {
+        sScreenShot::getInstance()->requestKill();
+    }
+    static_cast<sGUIExt*>(sGUI::getInstance())->setChatForbid(false);
+    sRender::getInstance()->setRenderDetailControl(mIsRenderDetailControl);
 }
 
-__attribute__((weak)) void uGUIPhoto::moveInput() {
-    DDON_STUB("uGUIPhoto::moveInput")
-    /* stub */
+void uGUIPhoto::moveInput() {
+    if (static_cast<sGUIExt*>(sGUI::getInstance())->mSCM.mRno0 != 2) {
+        mClose.execute();
+        mControls.moveInput();
+    }
 }
 
 __attribute__((weak)) void uGUIPhoto::moveEvent() {
@@ -141,9 +165,20 @@ __attribute__((weak)) void uGUIPhoto::moveEvent() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIPhoto::updateWait() {
-    DDON_STUB("uGUIPhoto::updateWait")
-    /* stub */
+void uGUIPhoto::updateWait() {
+    mClose.update();
+    mCursor.update();
+    mPhotoFrame.update(getDeltaTime());
+    moveCamera();
+    if (static_cast<sCameraExt*>(sCamera::getInstance())->isCtrlCameraPhotoMode()) {
+        mCounter = 0.0f;
+    }
+    if (mMode == MODE_PHOTO) {
+        mCounter += getDeltaTime();
+        if (mpFinder != nullptr) {
+            mpFinder->setVisible(mCounter < sMain::getInstance()->getFps() * 3.0f);
+        }
+    }
 }
 
 __attribute__((weak)) void uGUIPhoto::updateShot() {
@@ -197,19 +232,8 @@ u32 uGUIPhoto::evCtrlMouseDecideFrame(cControl::Message* pMsg) {
 }
 
 u32 uGUIPhoto::evCtrlMouseSelectFrame(cControl::Message* pMsg) {
-    // Approximate from the ELF
-    if (mControls.mControl[1].mpScrollList != nullptr) {
-        if (mControls.mControl[1].mpScrollList->getCtrl() != nullptr) {
-            if (mControls.mControl[1].mpScrollList->getCtrl()->getCurrentPos() != mControls.mControl[1].mpScrollList->getCtrl()->mOldPos) {
-                setInputEvent(71u);
-            }
-        }
-    } else {
-        if (mControls.mControl[1].mpCtrl != nullptr) {
-            if (mControls.mControl[1].mpCtrl->getCurrentPos() != mControls.mControl[1].mpCtrl->mOldPos) {
-                setInputEvent(71u);
-            }
-        }
+    if (mControls.getControl(1) != nullptr && mControls.getControl(1)->getCurrentPos() != mControls.getControl(1)->getOldPos()) {
+        setInputEvent(71);
     }
     return 1;
 }
@@ -219,7 +243,7 @@ __attribute__((weak)) void uGUIPhoto::initCommon() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIPhoto::initPhoto() {
+void uGUIPhoto::initPhoto() {
     mMode = 0;
     setPlayingFlow(getFlow(7u), true);
     play(0.0f);
@@ -254,7 +278,6 @@ void uGUIPhoto::initFrame() {
 }
 
 void uGUIPhoto::initList(u32 Index, cGUIInstAnimation* pInst) {
-    // Approximate from the ELF
     if (pInst == nullptr) {
         return;
     }
@@ -286,13 +309,438 @@ __attribute__((weak)) bool uGUIPhoto::isExitMyPhoto() {
     return {};
 }
 
-__attribute__((weak)) void uGUIPhoto::adjustScale() {
-    DDON_STUB("uGUIPhoto::adjustScale")
-    /* stub */
+void uGUIPhoto::adjustScale() {
+    if (mpFinder == nullptr) {
+        return;
+    }
+    if (mpFlash == nullptr) {
+        return;
+    }
+    if (mpInstNullRightBottom == nullptr) {
+        return;
+    }
+    if (mpInstNullLeftTop == nullptr) {
+        return;
+    }
+    if (mpInstNullOverWrite == nullptr) {
+        return;
+    }
+    if (mpInstNullCopyRight == nullptr) {
+        return;
+    }
+    f32 fScaleRate = getScaleForDefaultResolution(1.0f);
+    cGUIInstAnimation* t0 = mpFinder;
+    if (t0 == nullptr) {
+        cGUIInstAnimation* t1 = mpFlash;
+        if (t1 == nullptr) {
+            cGUIInstNull* t2 = mpInstNullRightBottom;
+            if (t2 == nullptr) {
+                cGUIInstNull* t3 = mpInstNullLeftTop;
+                if (t3 == nullptr) {
+                    cGUIInstNull* t4 = mpInstNullOverWrite;
+                    if (t4 == nullptr) {
+                        cGUIInstNull* t5 = mpInstNullCopyRight;
+                        if (t5 != nullptr) {
+                            t5->setScaleX(fScaleRate);
+                            t5->setScaleY(fScaleRate);
+                            t5->setScaleZ(fScaleRate);
+                        }
+                    } else {
+                        t4->setScaleX(fScaleRate);
+                        t4->setScaleY(fScaleRate);
+                        t4->setScaleZ(fScaleRate);
+                        cGUIInstNull* t5 = mpInstNullCopyRight;
+                        if (t5 != nullptr) {
+                            t5->setScaleX(fScaleRate);
+                            t5->setScaleY(fScaleRate);
+                            t5->setScaleZ(fScaleRate);
+                        }
+                    }
+                } else {
+                    t3->setScaleX(fScaleRate);
+                    t3->setScaleY(fScaleRate);
+                    t3->setScaleZ(fScaleRate);
+                    cGUIInstNull* t4 = mpInstNullOverWrite;
+                    if (t4 == nullptr) {
+                        cGUIInstNull* t5 = mpInstNullCopyRight;
+                        if (t5 != nullptr) {
+                            t5->setScaleX(fScaleRate);
+                            t5->setScaleY(fScaleRate);
+                            t5->setScaleZ(fScaleRate);
+                        }
+                    } else {
+                        t4->setScaleX(fScaleRate);
+                        t4->setScaleY(fScaleRate);
+                        t4->setScaleZ(fScaleRate);
+                        cGUIInstNull* t5 = mpInstNullCopyRight;
+                        if (t5 != nullptr) {
+                            t5->setScaleX(fScaleRate);
+                            t5->setScaleY(fScaleRate);
+                            t5->setScaleZ(fScaleRate);
+                        }
+                    }
+                }
+            } else {
+                t2->setScaleX(fScaleRate);
+                t2->setScaleY(fScaleRate);
+                t2->setScaleZ(fScaleRate);
+                cGUIInstNull* t3 = mpInstNullLeftTop;
+                if (t3 == nullptr) {
+                    cGUIInstNull* t4 = mpInstNullOverWrite;
+                    if (t4 == nullptr) {
+                        cGUIInstNull* t5 = mpInstNullCopyRight;
+                        if (t5 != nullptr) {
+                            t5->setScaleX(fScaleRate);
+                            t5->setScaleY(fScaleRate);
+                            t5->setScaleZ(fScaleRate);
+                        }
+                    } else {
+                        t4->setScaleX(fScaleRate);
+                        t4->setScaleY(fScaleRate);
+                        t4->setScaleZ(fScaleRate);
+                        cGUIInstNull* t5 = mpInstNullCopyRight;
+                        if (t5 != nullptr) {
+                            t5->setScaleX(fScaleRate);
+                            t5->setScaleY(fScaleRate);
+                            t5->setScaleZ(fScaleRate);
+                        }
+                    }
+                } else {
+                    t3->setScaleX(fScaleRate);
+                    t3->setScaleY(fScaleRate);
+                    t3->setScaleZ(fScaleRate);
+                    cGUIInstNull* t4 = mpInstNullOverWrite;
+                    if (t4 == nullptr) {
+                        cGUIInstNull* t5 = mpInstNullCopyRight;
+                        if (t5 != nullptr) {
+                            t5->setScaleX(fScaleRate);
+                            t5->setScaleY(fScaleRate);
+                            t5->setScaleZ(fScaleRate);
+                        }
+                    } else {
+                        t4->setScaleX(fScaleRate);
+                        t4->setScaleY(fScaleRate);
+                        t4->setScaleZ(fScaleRate);
+                        cGUIInstNull* t5 = mpInstNullCopyRight;
+                        if (t5 != nullptr) {
+                            t5->setScaleX(fScaleRate);
+                            t5->setScaleY(fScaleRate);
+                            t5->setScaleZ(fScaleRate);
+                        }
+                    }
+                }
+            }
+        } else {
+            t1->setScaleX(fScaleRate);
+            t1->setScaleY(fScaleRate);
+            t1->setScaleZ(fScaleRate);
+            cGUIInstNull* t2 = mpInstNullRightBottom;
+            if (t2 == nullptr) {
+                cGUIInstNull* t3 = mpInstNullLeftTop;
+                if (t3 == nullptr) {
+                    cGUIInstNull* t4 = mpInstNullOverWrite;
+                    if (t4 == nullptr) {
+                        cGUIInstNull* t5 = mpInstNullCopyRight;
+                        if (t5 != nullptr) {
+                            t5->setScaleX(fScaleRate);
+                            t5->setScaleY(fScaleRate);
+                            t5->setScaleZ(fScaleRate);
+                        }
+                    } else {
+                        t4->setScaleX(fScaleRate);
+                        t4->setScaleY(fScaleRate);
+                        t4->setScaleZ(fScaleRate);
+                        cGUIInstNull* t5 = mpInstNullCopyRight;
+                        if (t5 != nullptr) {
+                            t5->setScaleX(fScaleRate);
+                            t5->setScaleY(fScaleRate);
+                            t5->setScaleZ(fScaleRate);
+                        }
+                    }
+                } else {
+                    t3->setScaleX(fScaleRate);
+                    t3->setScaleY(fScaleRate);
+                    t3->setScaleZ(fScaleRate);
+                    cGUIInstNull* t4 = mpInstNullOverWrite;
+                    if (t4 == nullptr) {
+                        cGUIInstNull* t5 = mpInstNullCopyRight;
+                        if (t5 != nullptr) {
+                            t5->setScaleX(fScaleRate);
+                            t5->setScaleY(fScaleRate);
+                            t5->setScaleZ(fScaleRate);
+                        }
+                    } else {
+                        t4->setScaleX(fScaleRate);
+                        t4->setScaleY(fScaleRate);
+                        t4->setScaleZ(fScaleRate);
+                        cGUIInstNull* t5 = mpInstNullCopyRight;
+                        if (t5 != nullptr) {
+                            t5->setScaleX(fScaleRate);
+                            t5->setScaleY(fScaleRate);
+                            t5->setScaleZ(fScaleRate);
+                        }
+                    }
+                }
+            } else {
+                t2->setScaleX(fScaleRate);
+                t2->setScaleY(fScaleRate);
+                t2->setScaleZ(fScaleRate);
+                cGUIInstNull* t3 = mpInstNullLeftTop;
+                if (t3 == nullptr) {
+                    cGUIInstNull* t4 = mpInstNullOverWrite;
+                    if (t4 == nullptr) {
+                        cGUIInstNull* t5 = mpInstNullCopyRight;
+                        if (t5 != nullptr) {
+                            t5->setScaleX(fScaleRate);
+                            t5->setScaleY(fScaleRate);
+                            t5->setScaleZ(fScaleRate);
+                        }
+                    } else {
+                        t4->setScaleX(fScaleRate);
+                        t4->setScaleY(fScaleRate);
+                        t4->setScaleZ(fScaleRate);
+                        cGUIInstNull* t5 = mpInstNullCopyRight;
+                        if (t5 != nullptr) {
+                            t5->setScaleX(fScaleRate);
+                            t5->setScaleY(fScaleRate);
+                            t5->setScaleZ(fScaleRate);
+                        }
+                    }
+                } else {
+                    t3->setScaleX(fScaleRate);
+                    t3->setScaleY(fScaleRate);
+                    t3->setScaleZ(fScaleRate);
+                    cGUIInstNull* t4 = mpInstNullOverWrite;
+                    if (t4 == nullptr) {
+                        cGUIInstNull* t5 = mpInstNullCopyRight;
+                        if (t5 != nullptr) {
+                            t5->setScaleX(fScaleRate);
+                            t5->setScaleY(fScaleRate);
+                            t5->setScaleZ(fScaleRate);
+                        }
+                    } else {
+                        t4->setScaleX(fScaleRate);
+                        t4->setScaleY(fScaleRate);
+                        t4->setScaleZ(fScaleRate);
+                        cGUIInstNull* t5 = mpInstNullCopyRight;
+                        if (t5 != nullptr) {
+                            t5->setScaleX(fScaleRate);
+                            t5->setScaleY(fScaleRate);
+                            t5->setScaleZ(fScaleRate);
+                        }
+                    }
+                }
+            }
+        }
+    } else {
+        t0->setScaleX(fScaleRate);
+        t0->setScaleY(fScaleRate);
+        t0->setScaleZ(fScaleRate);
+        cGUIInstAnimation* t1 = mpFlash;
+        if (t1 == nullptr) {
+            cGUIInstNull* t2 = mpInstNullRightBottom;
+            if (t2 == nullptr) {
+                cGUIInstNull* t3 = mpInstNullLeftTop;
+                if (t3 == nullptr) {
+                    cGUIInstNull* t4 = mpInstNullOverWrite;
+                    if (t4 == nullptr) {
+                        cGUIInstNull* t5 = mpInstNullCopyRight;
+                        if (t5 != nullptr) {
+                            t5->setScaleX(fScaleRate);
+                            t5->setScaleY(fScaleRate);
+                            t5->setScaleZ(fScaleRate);
+                        }
+                    } else {
+                        t4->setScaleX(fScaleRate);
+                        t4->setScaleY(fScaleRate);
+                        t4->setScaleZ(fScaleRate);
+                        cGUIInstNull* t5 = mpInstNullCopyRight;
+                        if (t5 != nullptr) {
+                            t5->setScaleX(fScaleRate);
+                            t5->setScaleY(fScaleRate);
+                            t5->setScaleZ(fScaleRate);
+                        }
+                    }
+                } else {
+                    t3->setScaleX(fScaleRate);
+                    t3->setScaleY(fScaleRate);
+                    t3->setScaleZ(fScaleRate);
+                    cGUIInstNull* t4 = mpInstNullOverWrite;
+                    if (t4 == nullptr) {
+                        cGUIInstNull* t5 = mpInstNullCopyRight;
+                        if (t5 != nullptr) {
+                            t5->setScaleX(fScaleRate);
+                            t5->setScaleY(fScaleRate);
+                            t5->setScaleZ(fScaleRate);
+                        }
+                    } else {
+                        t4->setScaleX(fScaleRate);
+                        t4->setScaleY(fScaleRate);
+                        t4->setScaleZ(fScaleRate);
+                        cGUIInstNull* t5 = mpInstNullCopyRight;
+                        if (t5 != nullptr) {
+                            t5->setScaleX(fScaleRate);
+                            t5->setScaleY(fScaleRate);
+                            t5->setScaleZ(fScaleRate);
+                        }
+                    }
+                }
+            } else {
+                t2->setScaleX(fScaleRate);
+                t2->setScaleY(fScaleRate);
+                t2->setScaleZ(fScaleRate);
+                cGUIInstNull* t3 = mpInstNullLeftTop;
+                if (t3 == nullptr) {
+                    cGUIInstNull* t4 = mpInstNullOverWrite;
+                    if (t4 == nullptr) {
+                        cGUIInstNull* t5 = mpInstNullCopyRight;
+                        if (t5 != nullptr) {
+                            t5->setScaleX(fScaleRate);
+                            t5->setScaleY(fScaleRate);
+                            t5->setScaleZ(fScaleRate);
+                        }
+                    } else {
+                        t4->setScaleX(fScaleRate);
+                        t4->setScaleY(fScaleRate);
+                        t4->setScaleZ(fScaleRate);
+                        cGUIInstNull* t5 = mpInstNullCopyRight;
+                        if (t5 != nullptr) {
+                            t5->setScaleX(fScaleRate);
+                            t5->setScaleY(fScaleRate);
+                            t5->setScaleZ(fScaleRate);
+                        }
+                    }
+                } else {
+                    t3->setScaleX(fScaleRate);
+                    t3->setScaleY(fScaleRate);
+                    t3->setScaleZ(fScaleRate);
+                    cGUIInstNull* t4 = mpInstNullOverWrite;
+                    if (t4 == nullptr) {
+                        cGUIInstNull* t5 = mpInstNullCopyRight;
+                        if (t5 != nullptr) {
+                            t5->setScaleX(fScaleRate);
+                            t5->setScaleY(fScaleRate);
+                            t5->setScaleZ(fScaleRate);
+                        }
+                    } else {
+                        t4->setScaleX(fScaleRate);
+                        t4->setScaleY(fScaleRate);
+                        t4->setScaleZ(fScaleRate);
+                        cGUIInstNull* t5 = mpInstNullCopyRight;
+                        if (t5 != nullptr) {
+                            t5->setScaleX(fScaleRate);
+                            t5->setScaleY(fScaleRate);
+                            t5->setScaleZ(fScaleRate);
+                        }
+                    }
+                }
+            }
+        } else {
+            t1->setScaleX(fScaleRate);
+            t1->setScaleY(fScaleRate);
+            t1->setScaleZ(fScaleRate);
+            cGUIInstNull* t2 = mpInstNullRightBottom;
+            if (t2 == nullptr) {
+                cGUIInstNull* t3 = mpInstNullLeftTop;
+                if (t3 == nullptr) {
+                    cGUIInstNull* t4 = mpInstNullOverWrite;
+                    if (t4 == nullptr) {
+                        cGUIInstNull* t5 = mpInstNullCopyRight;
+                        if (t5 != nullptr) {
+                            t5->setScaleX(fScaleRate);
+                            t5->setScaleY(fScaleRate);
+                            t5->setScaleZ(fScaleRate);
+                        }
+                    } else {
+                        t4->setScaleX(fScaleRate);
+                        t4->setScaleY(fScaleRate);
+                        t4->setScaleZ(fScaleRate);
+                        cGUIInstNull* t5 = mpInstNullCopyRight;
+                        if (t5 != nullptr) {
+                            t5->setScaleX(fScaleRate);
+                            t5->setScaleY(fScaleRate);
+                            t5->setScaleZ(fScaleRate);
+                        }
+                    }
+                } else {
+                    t3->setScaleX(fScaleRate);
+                    t3->setScaleY(fScaleRate);
+                    t3->setScaleZ(fScaleRate);
+                    cGUIInstNull* t4 = mpInstNullOverWrite;
+                    if (t4 == nullptr) {
+                        cGUIInstNull* t5 = mpInstNullCopyRight;
+                        if (t5 != nullptr) {
+                            t5->setScaleX(fScaleRate);
+                            t5->setScaleY(fScaleRate);
+                            t5->setScaleZ(fScaleRate);
+                        }
+                    } else {
+                        t4->setScaleX(fScaleRate);
+                        t4->setScaleY(fScaleRate);
+                        t4->setScaleZ(fScaleRate);
+                        cGUIInstNull* t5 = mpInstNullCopyRight;
+                        if (t5 != nullptr) {
+                            t5->setScaleX(fScaleRate);
+                            t5->setScaleY(fScaleRate);
+                            t5->setScaleZ(fScaleRate);
+                        }
+                    }
+                }
+            } else {
+                t2->setScaleX(fScaleRate);
+                t2->setScaleY(fScaleRate);
+                t2->setScaleZ(fScaleRate);
+                cGUIInstNull* t3 = mpInstNullLeftTop;
+                if (t3 == nullptr) {
+                    cGUIInstNull* t4 = mpInstNullOverWrite;
+                    if (t4 == nullptr) {
+                        cGUIInstNull* t5 = mpInstNullCopyRight;
+                        if (t5 != nullptr) {
+                            t5->setScaleX(fScaleRate);
+                            t5->setScaleY(fScaleRate);
+                            t5->setScaleZ(fScaleRate);
+                        }
+                    } else {
+                        t4->setScaleX(fScaleRate);
+                        t4->setScaleY(fScaleRate);
+                        t4->setScaleZ(fScaleRate);
+                        cGUIInstNull* t5 = mpInstNullCopyRight;
+                        if (t5 != nullptr) {
+                            t5->setScaleX(fScaleRate);
+                            t5->setScaleY(fScaleRate);
+                            t5->setScaleZ(fScaleRate);
+                        }
+                    }
+                } else {
+                    t3->setScaleX(fScaleRate);
+                    t3->setScaleY(fScaleRate);
+                    t3->setScaleZ(fScaleRate);
+                    cGUIInstNull* t4 = mpInstNullOverWrite;
+                    if (t4 == nullptr) {
+                        cGUIInstNull* t5 = mpInstNullCopyRight;
+                        if (t5 != nullptr) {
+                            t5->setScaleX(fScaleRate);
+                            t5->setScaleY(fScaleRate);
+                            t5->setScaleZ(fScaleRate);
+                        }
+                    } else {
+                        t4->setScaleX(fScaleRate);
+                        t4->setScaleY(fScaleRate);
+                        t4->setScaleZ(fScaleRate);
+                        cGUIInstNull* t5 = mpInstNullCopyRight;
+                        if (t5 != nullptr) {
+                            t5->setScaleX(fScaleRate);
+                            t5->setScaleY(fScaleRate);
+                            t5->setScaleZ(fScaleRate);
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
 bool uGUIPhoto::isForceSamplerLinear(cGUIObject* pObj) const {
-    // Approximate from the ELF
     if (!this->uGUIBase::isForceSamplerLinear(pObj)) {
         if (mpFinder != nullptr) {
             if (mpFinder->mScale.x > 1.0f) {
@@ -305,8 +753,11 @@ bool uGUIPhoto::isForceSamplerLinear(cGUIObject* pObj) const {
     }
 }
 
+inline uGUIPhoto::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIPhoto::MyDTI uGUIPhoto::DTI("uGUIPhoto", &::uGUIBase::DTI, 4432ul, 0u, 0u);
+
 __attribute__((flatten)) MtObject* uGUIPhoto::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) uGUIPhoto;
 }
 

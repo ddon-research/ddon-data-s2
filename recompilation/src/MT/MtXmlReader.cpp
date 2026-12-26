@@ -34,45 +34,37 @@ MtXmlReader::Handler::Handler() {
 MtXmlReader::Handler::~Handler() {
 }
 
-__attribute__((weak)) void MtXmlReader::Handler::endDocument() {
+void MtXmlReader::Handler::endDocument() {
 }
 
-__attribute__((weak)) void MtXmlReader::Handler::endElement(MT_CTSTR localname) {
+void MtXmlReader::Handler::endElement(MT_CTSTR localname) {
 }
 
-__attribute__((weak)) void MtXmlReader::Handler::characters(MT_CTSTR chars, const u32) {
+void MtXmlReader::Handler::characters(MT_CTSTR chars, const u32) {
 }
 
-__attribute__((weak)) void MtXmlReader::Handler::ignorableWhitespace(MT_CTSTR, u32) {
+void MtXmlReader::Handler::ignorableWhitespace(MT_CTSTR, u32) {
 }
 
-__attribute__((weak)) void MtXmlReader::Handler::processingInstruction(MT_CTSTR target, MT_CTSTR data) {
+void MtXmlReader::Handler::processingInstruction(MT_CTSTR target, MT_CTSTR data) {
 }
 
-__attribute__((weak)) void MtXmlReader::Handler::startDocument() {
+void MtXmlReader::Handler::startDocument() {
 }
 
-__attribute__((weak)) void MtXmlReader::Handler::startElement(MT_CTSTR localname, MtXmlReader::ATTRIBUTE* attr, u32 attr_num) {
+void MtXmlReader::Handler::startElement(MT_CTSTR localname, MtXmlReader::ATTRIBUTE* attr, u32 attr_num) {
 }
 
 MT_CTSTR MtXmlReader::Handler::getAttrValue(MT_CTSTR attrName, MtXmlReader::ATTRIBUTE* attr, u32 attr_num) {
-    // Approximate from the ELF
-    u32 i = 0;
-    ATTRIBUTE* p8 = attr;
-    if (attr_num != 0) {
-        do {
-            if (strcmp(p8->name, attrName) == 0) {
-                return attr[i].value;
-            }
-            i += 1u;
-            p8 += static_cast<int>(1);
-        } while (i < attr_num);
+    for (u32 i = 0; i < attr_num; i++) {
+        if (strcmp(attr[i].name, attrName) == 0) {
+            return attr[i].value;
+        }
     }
     return "";
 }
 
 bool MtXmlReader::Handler::hasAttribute(MT_CTSTR attrName, MtXmlReader::ATTRIBUTE* attr, u32 attr_num) {
-    // Approximate from the ELF
     u32 i = 0;
     ATTRIBUTE* p8 = attr;
     if (attr_num != 0) {

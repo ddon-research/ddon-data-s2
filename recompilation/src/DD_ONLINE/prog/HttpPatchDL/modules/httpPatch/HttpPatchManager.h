@@ -7,6 +7,7 @@
 #include "../../../../../MT/MtNetObject.h"
 #include "../../../../../MT/MtString.h"
 #include "../../../../../MT/MtSynchronize.h"
+#include "../../../../../MT/MtThread.h"
 #include "httpPatch.h"
 #include "httpPatchClient.h"
 #include "httpPatchTypes.h"
@@ -30,6 +31,7 @@ namespace via { namespace module { namespace http_patch { class VersionResult; }
 
 // Declarations
 namespace via { namespace module { namespace http_patch { class HttpPatchManager; } } }
+namespace via { namespace module { namespace http_patch { class MtThread_HttpPatchManager_calcNormalVersionProc; } } }
 
 // Type aliases from DWARF
 using MT_CHAR = char;
@@ -51,6 +53,7 @@ namespace via {
         namespace http_patch {
             class HttpPatchManager : public ::MtNetObject
             {
+                friend class via::module::http_patch::MtThread_HttpPatchManager_calcNormalVersionProc;
             public:
                 enum DownloadFolderType
                 {
@@ -188,10 +191,36 @@ namespace via {
     }  // namespace module
 }  // namespace via
 
+namespace via {
+    namespace module {
+        namespace http_patch {
+            class MtThread_HttpPatchManager_calcNormalVersionProc : public ::MtThread
+            {
+            public:
+                MtThread_HttpPatchManager_calcNormalVersionProc(u32 stack_size, void* context, MT_CTSTR name);
+                virtual ~MtThread_HttpPatchManager_calcNormalVersionProc() {}
+                virtual void execute(void* pcontext);  // vtable slot 6
+            };
+        }  // namespace http_patch
+    }  // namespace module
+}  // namespace via
+
 inline via::module::http_patch::HttpPatchManager* via::module::http_patch::HttpPatchManager::instance() {
     return ::via::module::http_patch::HttpPatchManager::mpInstance;
 }
 
 inline bool via::module::http_patch::HttpPatchManager::isAbortFlag() const {
     return this->mAbortFlag;
+}
+
+template <typename T>
+void via::module::http_patch::HttpPatchManager::deleteResult(T* ptr) {
+    if (ptr != nullptr) {
+        delete ptr;
+    }
+}
+
+inline void via::module::http_patch::HttpPatchManager::resetAppVersion() {
+    this->mAppVersion.info.normal_version = 65536;
+    this->mAppVersion.type = static_cast<via::module::http_patch::RequestType>(0);
 }

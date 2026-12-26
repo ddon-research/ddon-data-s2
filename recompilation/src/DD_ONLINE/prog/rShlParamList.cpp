@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "rShlParamList.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -11,6 +12,9 @@
 #include "../../MT/MtSerializer.h"
 #include "../../MT/MtString.h"
 #include "../../XFramework/cResource.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "uShlBase.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
@@ -20,7 +24,7 @@ const MtDTI& cShlGroupParam::getDTI() const {
     return cShlGroupParam::DTI;
 }
 
-__attribute__((noinline)) cShlGroupParam::~cShlGroupParam() {
+cShlGroupParam::~cShlGroupParam() {
     mShlList.deleteAll(true);
 }
 
@@ -51,7 +55,6 @@ inline cShlGroupParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 cShlGroupParam::MyDTI cShlGroupParam::DTI("cShlGroupParam", &::MtObject::DTI, 104ul, 0u, 0u);
 
 MtObject* cShlGroupParam::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cShlGroupParam;
 }
 
@@ -59,7 +62,7 @@ const MtDTI& rShlParamList::getDTI() const {
     return rShlParamList::DTI;
 }
 
-__attribute__((noinline)) rShlParamList::~rShlParamList() {
+rShlParamList::~rShlParamList() {
     mParamList.deleteAll(true);
 }
 
@@ -70,7 +73,7 @@ void rShlParamList::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mCmnSePath", &mCmnSePath, 0u, 0u);
 }
 
-__attribute__((weak)) void rShlParamList::clear() {
+void rShlParamList::clear() {
 }
 
 bool rShlParamList::load(MtStream& in) {
@@ -126,8 +129,13 @@ MT_CTSTR rShlParamList::getExt() const {
     return "shl";
 }
 
-__attribute__((weak)) const cShlParamBase* rShlParamList::getParam(u32 group, u32 index) const {
-    DDON_STUB("rShlParamList::getParam")
+const cShlParamBase* rShlParamList::getParam(u32 group, u32 index) const {
+    if (group < mParamList.length()) {
+        const cShlGroupParam* t0 = static_cast<const cShlGroupParam*>(mParamList[group]);
+        if (index < t0->mShlList.length()) {
+            return static_cast<const cShlParamBase*>(t0->mShlList[index]);
+        }
+    }
     return nullptr;
 }
 
@@ -136,7 +144,6 @@ inline rShlParamList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 rShlParamList::MyDTI rShlParamList::DTI("rShlParamList", &::cResource::DTI, 160ul, 0u, 0u);
 
 MtObject* rShlParamList::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) rShlParamList;
 }
 

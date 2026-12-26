@@ -153,9 +153,25 @@ inline cAISvUserProcess::UserObjectInfo::UserObjectInfo() : mpObjectInstance(sta
     this->mpPrev = nullptr;
 }
 
+inline cAISvUserProcess::UserObjectInfo::~UserObjectInfo() {
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+#include "sAI.h"
+
+inline cAISvUserProcess* cAISvUserProcess::getInstance(MT_CTSTR n) {
+    return static_cast<cAISvUserProcess*>(sAI::getInstance()->getService(cAISvUserProcess::DTI, n));
+}
+
+inline MtPropertyList& cAISvUserProcess::UserObjectInfo::getObjectProperty() {
+    return mObjectProperty;
+}
+
+inline bool cAISvUserProcess::UserObjectInfo::isSingleton() {
+    return mpObjectInstance != nullptr;
+}
 
 inline void* cAISvUserProcess::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cAISvUserProcess::DTI)->memAlloc(sz, align, ::cAISvUserProcess::DTI.::MtDTI::mID);

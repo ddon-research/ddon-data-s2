@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "cpEnemyEffect.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -9,6 +10,9 @@
 #include "cpComponent.h"
 #include "cpEffectProvider.h"
 #include "cpEffectStatusManager.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rEffectProvider.h"
 #include "rEmEffectTable.h"
 #include "rTable.h"
@@ -60,14 +64,14 @@ void cpEnemyEffect::setResource(rEmEffectTable* pRes) {
 }
 
 void cpEnemyEffect::playEffectResTableIdx(u32 idx) {
-    // Approximate from the ELF
     if (mpEmEffectTableRes != nullptr) {
         if (mpEmEffectTableRes->getDataNum() != 0) {
             for (unsigned int i0_3 = 0;;) {
                 MtObject* t0 = mpEmEffectTableRes->getDataBase(i0_3);
                 if (t0 != nullptr) {
-                    if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 8)) == idx) {
-                        playEffect(static_cast<const cEmEffectTable*>(t0));
+                    cEmEffectTable* pResData = static_cast<cEmEffectTable*>(t0);
+                    if (pResData->mIdx == idx) {
+                        playEffect(pResData);
                     }
                 }
                 if ((i0_3 + 1u) < mpEmEffectTableRes->getDataNum()) {
@@ -80,9 +84,40 @@ void cpEnemyEffect::playEffectResTableIdx(u32 idx) {
     }
 }
 
-__attribute__((weak)) bool cpEnemyEffect::playEffect(const cEmEffectTable* pEmEffectTable) {
-    DDON_STUB("cpEnemyEffect::playEffect")
-    return {};
+bool cpEnemyEffect::playEffect(const cEmEffectTable* pEmEffectTable) {
+    if (pEmEffectTable == nullptr) {
+        return false;
+    }
+    uDDOModel* p_owner = static_cast<uDDOModel*>(getOwner());
+    if (p_owner == nullptr) {
+        return false;
+    }
+    if (p_owner->mpEffectStatusManager != nullptr && p_owner->mpEffectProvider != nullptr) {
+        rEffectProvider* pEpv = p_owner->mpEffectProvider->getResource(static_cast<cpEffectProvider::EPV_TYPE>(pEmEffectTable->mEffectResNo));
+        if (pEpv == nullptr) {
+            return false;
+        }
+        if (pEmEffectTable->mDieNoCall && p_owner->isDead()) {
+            return false;
+        }
+    
+        sEffectExt::EfcParam param;
+        param.setParent(p_owner, pEmEffectTable->mBoneNo != 255u ? static_cast<s32>(pEmEffectTable->mBoneNo) : -1);
+        param.setPos(pEmEffectTable->mOffsetPos);
+        if (pEmEffectTable->mEffectSyncBitNo - 1u < 63u) {
+            s64 bit = 1 << pEmEffectTable->mEffectSyncBitNo;
+            if ((p_owner->mpEffectStatusManager->mSyncFlagOld & bit) == 0) {
+                p_owner->mpEffectStatusManager->setSynchronizeEffect(
+                    bit, static_cast<sEffectExt::EFC_END_TYPE>(pEmEffectTable->mEffectEndType), pEpv,
+                    pEmEffectTable->mEffectIndexNo, pEmEffectTable->mEffectElementNo, param, p_owner);
+            }
+            p_owner->mpEffectStatusManager->mSyncFlag |= bit;
+        } else {
+            static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(
+                pEpv, pEmEffectTable->mEffectIndexNo, pEmEffectTable->mEffectElementNo, param, p_owner);
+        }
+    }
+    return true;
 }
 
 inline cpEnemyEffect::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

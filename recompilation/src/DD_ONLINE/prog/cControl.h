@@ -18,16 +18,23 @@ class MtString;
 class cGUIControlMgr;
 class cGUIInstance;
 class cGUIObject;
+class cGUIPageList;
+class cMenuPawnReqMenu;
+class cTalkStateClanBaseManage;
+class cTalkStatePartyMake;
 namespace nInputTextKeyboardHook { struct Keycode; }
 class uGUIAreaMaster;
 class uGUIArisenCardPop;
 class uGUIArisenCardPopPawn;
 class uGUIBase;
+class uGUIBazaarHistory;
 class uGUIBazaarItemSearch;
 class uGUIBazaarPopBuy;
 class uGUIBazaarPopItemList;
 class uGUIBazaarPopPriceSetting;
 class uGUIBoxGachaInfo;
+class uGUIBrowserBG;
+class uGUICapLogo;
 class uGUICaplinkChat;
 class uGUICaplinkFilter;
 class uGUICaplinkFriendList;
@@ -36,50 +43,79 @@ class uGUICaplinkMailNotice;
 class uGUICaplinkMessage;
 class uGUICaplinkProfile;
 class uGUICaplinkProfileEdit;
+class uGUICaplinkTag;
 class uGUICaplinkTalk;
 class uGUICaplinkTopMenu;
 class uGUICaplinkTrophyList;
+class uGUICaplinkTrophyReceive;
 class uGUICaplinkTrophyTop;
 class uGUICharaEditPartsWrap;
+class uGUICharacter;
 class uGUICharacterEdit;
 class uGUICharacterEditPopCard;
+class uGUICharacterSelect;
 class uGUIChat;
-class uGUIClanSearch;
 class uGUIContentsBoard;
 class uGUICraft;
 class uGUIDialogTextBox;
 class uGUIDogmaOrb;
+class uGUIEmblemEdit;
 class uGUIEntryBoard;
 class uGUIEntryBoardInfo;
+class uGUIEntryBoardPopRecruit;
 class uGUIEntryBoardRecruit;
+class uGUIFreeGroupChat;
 class uGUIGPConfirm;
+class uGUIGPShopDialog;
 class uGUIGameMenu;
 class uGUIGiveAndTake;
+class uGUIInfo;
+class uGUIItemAppraise;
+class uGUIItemBaggageEx;
+class uGUIItemKeyItem01;
+class uGUIJobExam;
 class uGUIJobMaster;
+class uGUIJobOrbTree;
 class uGUIJobSelect;
+class uGUIJobSelectCommon;
+class uGUIKeyConfig;
 class uGUILoginBonus;
+class uGUIMail;
+class uGUIMailCreate;
 class uGUIMailDetail;
 class uGUIMap;
+class uGUIMenuComm;
 class uGUIMissionInfo;
+class uGUIMissionResult;
 class uGUINewspaper;
 class uGUIOption;
+class uGUIPPShop;
+class uGUIPPShopBuy;
 class uGUIPSStore;
+class uGUIPawnExpeditionResult;
 class uGUIPhoto;
 class uGUIPhotoAlbum;
+class uGUIPhotoUpload;
 class uGUIPopCmd01;
 class uGUIPopFilter;
 class uGUIPopItemSelect;
+class uGUIPopListDialog;
 class uGUIPopPawnPoint;
 class uGUIPresetEquip;
 class uGUIQuestBoard;
+class uGUIQuestDelivery;
+class uGUIQuestHistory;
 class uGUIQuestInfo;
 class uGUIQuestList;
+class uGUIQuestReward;
 class uGUIRetrySelect;
 class uGUIRimStone;
 class uGUIRimWarp;
 class uGUIServerSelectBase;
 class uGUIShopBuy;
+class uGUIShopItem;
 class uGUISkill;
+class uGUIStorage;
 
 // Declarations
 class cControl;
@@ -97,15 +133,22 @@ using u8 = unsigned char;
 class cControl : public MtObject
 {
     friend class cGUIControlMgr;
+    friend class cGUIPageList;
+    friend class cMenuPawnReqMenu;
+    friend class cTalkStateClanBaseManage;
+    friend class cTalkStatePartyMake;
     friend class uGUIAreaMaster;
     friend class uGUIArisenCardPop;
     friend class uGUIArisenCardPopPawn;
     friend class uGUIBase;
+    friend class uGUIBazaarHistory;
     friend class uGUIBazaarItemSearch;
     friend class uGUIBazaarPopBuy;
     friend class uGUIBazaarPopItemList;
     friend class uGUIBazaarPopPriceSetting;
     friend class uGUIBoxGachaInfo;
+    friend class uGUIBrowserBG;
+    friend class uGUICapLogo;
     friend class uGUICaplinkChat;
     friend class uGUICaplinkFilter;
     friend class uGUICaplinkFriendList;
@@ -114,50 +157,79 @@ class cControl : public MtObject
     friend class uGUICaplinkMessage;
     friend class uGUICaplinkProfile;
     friend class uGUICaplinkProfileEdit;
+    friend class uGUICaplinkTag;
     friend class uGUICaplinkTalk;
     friend class uGUICaplinkTopMenu;
     friend class uGUICaplinkTrophyList;
+    friend class uGUICaplinkTrophyReceive;
     friend class uGUICaplinkTrophyTop;
     friend class uGUICharaEditPartsWrap;
+    friend class uGUICharacter;
     friend class uGUICharacterEdit;
     friend class uGUICharacterEditPopCard;
+    friend class uGUICharacterSelect;
     friend class uGUIChat;
-    friend class uGUIClanSearch;
     friend class uGUIContentsBoard;
     friend class uGUICraft;
     friend class uGUIDialogTextBox;
     friend class uGUIDogmaOrb;
+    friend class uGUIEmblemEdit;
     friend class uGUIEntryBoard;
     friend class uGUIEntryBoardInfo;
+    friend class uGUIEntryBoardPopRecruit;
     friend class uGUIEntryBoardRecruit;
+    friend class uGUIFreeGroupChat;
     friend class uGUIGPConfirm;
+    friend class uGUIGPShopDialog;
     friend class uGUIGameMenu;
     friend class uGUIGiveAndTake;
+    friend class uGUIInfo;
+    friend class uGUIItemAppraise;
+    friend class uGUIItemBaggageEx;
+    friend class uGUIItemKeyItem01;
+    friend class uGUIJobExam;
     friend class uGUIJobMaster;
+    friend class uGUIJobOrbTree;
     friend class uGUIJobSelect;
+    friend class uGUIJobSelectCommon;
+    friend class uGUIKeyConfig;
     friend class uGUILoginBonus;
+    friend class uGUIMail;
+    friend class uGUIMailCreate;
     friend class uGUIMailDetail;
     friend class uGUIMap;
+    friend class uGUIMenuComm;
     friend class uGUIMissionInfo;
+    friend class uGUIMissionResult;
     friend class uGUINewspaper;
     friend class uGUIOption;
+    friend class uGUIPPShop;
+    friend class uGUIPPShopBuy;
     friend class uGUIPSStore;
+    friend class uGUIPawnExpeditionResult;
     friend class uGUIPhoto;
     friend class uGUIPhotoAlbum;
+    friend class uGUIPhotoUpload;
     friend class uGUIPopCmd01;
     friend class uGUIPopFilter;
     friend class uGUIPopItemSelect;
+    friend class uGUIPopListDialog;
     friend class uGUIPopPawnPoint;
     friend class uGUIPresetEquip;
     friend class uGUIQuestBoard;
+    friend class uGUIQuestDelivery;
+    friend class uGUIQuestHistory;
     friend class uGUIQuestInfo;
     friend class uGUIQuestList;
+    friend class uGUIQuestReward;
     friend class uGUIRetrySelect;
     friend class uGUIRimStone;
     friend class uGUIRimWarp;
     friend class uGUIServerSelectBase;
     friend class uGUIShopBuy;
+    friend class uGUIShopItem;
     friend class uGUISkill;
+    friend class uGUIStorage;
 public:
     enum
     {
@@ -571,10 +643,6 @@ inline bool cControl::isTopLimit() {
     return this->mCurrentPos != 0;
 }
 
-inline u32 cControl::getCurrentTag() const {
-    return this->mCurrentPos;
-}
-
 inline s32 cControl::getOldPos() const {
     return this->mOldPos;
 }
@@ -615,12 +683,125 @@ inline cControl::cMouseExecution::cMouseTouchInfo::cMouseTouchInfo() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+template <typename T>
+void cControl::setMessageEvent(u32(T::*ptr)(cControl::Message*), nGUIExt::MSG_REASON mr, void* pData) {
+    messageEvent[mr] = static_cast<u32(MtObject::*)(Message*)>(ptr);
+    mpMessageEventData[mr] = pData;
+    mAutoDispatch = true;
+}
+
+inline void cControl::clrCtrlF(u32 uFlag) {
+    mCtrlF &= ~uFlag;
+}
+
+inline void cControl::clrMouseTouchListFlg(u32 uIdx, u32 uFlag) {
+    mMouseExec.mMTI[uIdx]->mFlg &= ~uFlag;
+}
+
+inline u32 cControl::getCurrentTag() const {
+    return mTags != nullptr ? mTags[mCurrentPos] : mCurrentPos;
+}
+
+inline bool cControl::isBottomLimit() {
+    return mCurrentPos == mItemNum - 1;
+}
+
+inline bool cControl::isCtrlF(u32 uFlag) {
+    // unproven
+    return (mCtrlF & uFlag) != 0;
+}
+
+inline bool cControl::isDiifPos() {
+    return mOldPos != mCurrentPos;
+}
+
+inline bool cControl::isSetKeyInfo() {
+    return mReserveAddKey != 0;
+}
+
+inline void cControl::orCtrlF(u32 uFlag) {
+    mCtrlF |= uFlag;
+}
+
+inline void cControl::orMouseTouchListFlg(u32 uIdx, u32 uFlag) {
+    mMouseExec.mMTI[uIdx]->mFlg |= uFlag;
+}
+
+inline void cControl::sendMessage(nGUIExt::MSG_REASON reason, u32 flags, s32 current, s32 old, s32 mouse_hit_id, s32 click_vol) {
+    const s32 index = mQueueWriteIndex;
+    mQueueWriteIndex = index + 1;
+    mQueueWriteIndex &= 7;
+    mMessageQueue[index].reason = reason;
+    mMessageQueue[index].flags = flags;
+    mMessageQueue[index].current = current;
+    mMessageQueue[index].old = old;
+    mMessageQueue[index].mouse_hit_id = mouse_hit_id;
+    mMessageQueue[index].pSender = this;
+    mMessageQueue[index].changeSE = -1;
+    mMessageQueue[index].click_vol = click_vol;
+}
+
+inline void cControl::setCtrlF(u32 uFlag) {
+    mCtrlF = uFlag;
+}
+
+inline void cControl::setParent(uGUIBase* parent) {
+    mpParentGUI = parent;
+}
+
+inline bool cControl::setkeyinfo(nGUIExt::MSG_REASON Reason, u32 Keyon) {
+    bool issendmsg = true;
+    s32 addpos = 0;
+    if ((Keyon & KONF_MOVEKEY) && mMovePosAuto) {
+        if (Keyon & KONF_TRG) {
+            mSpdUpChkCnt = 0;
+            mSpdUpAdd = 0;
+        }
+        updateButton(Reason, BUTTON_INFO(Keyon, addpos, issendmsg));
+        if (issendmsg && mSpdUpAddAdd > 0 && mSpdUpAddMax > 0) {
+            if (++mSpdUpChkCnt >= mSpdUpChk) {
+                mSpdUpChkCnt = 0;
+                mSpdUpAdd += mSpdUpAddAdd;
+                if (mSpdUpAdd > mSpdUpAddMax) {
+                    mSpdUpAdd = mSpdUpAddMax;
+                }
+            }
+        }
+    }
+    mReserveAddPos += addpos;
+    mReserveAddKey |= 1 << Reason;
+    return issendmsg;
+}
+
+inline cControl::BUTTON_INFO::BUTTON_INFO(u32& _uKeyOnF, s32& _sAddPos, bool& _bSendMsg) : uKeyOnF(_uKeyOnF), sAddPos(_sAddPos), bSendMsg(_bSendMsg) {
+}
+
+inline cControl::cMouseExecution::cMouseExecution() {
+    mpParentCtrl = nullptr;
+    mMTI.setAutoDelete(true);
+    mMouseOverIndex = 0;
+    mIsMouseOver = false;
+    mIsOOMT = false;
+}
+
+inline void cControl::cMouseExecution::setParentCtrl(cControl* pParentCtrl) {
+    mpParentCtrl = pParentCtrl;
+}
+
 inline MtAllocator* cControl::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cControl::DTI);
 }
 
+inline void cControl::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cControl::DTI)->memFree(p_addr);
+}
+
 inline void cControl::cMouseExecution::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cControl::cMouseExecution::DTI)->memFree(p_addr);
+}
+
+inline void* cControl::cMouseExecution::cMouseTouchInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cControl::cMouseExecution::cMouseTouchInfo::DTI)->memAlloc(sz, align, ::cControl::cMouseExecution::cMouseTouchInfo::DTI.::MtDTI::getID());
 }
 
 inline void cControl::cMouseExecution::cMouseTouchInfo::operator delete(void* p_addr) {

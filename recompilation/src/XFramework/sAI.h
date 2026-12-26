@@ -18,12 +18,16 @@ class MtString;
 class MtUI;
 class MtVector3;
 class cAIFSM;
+class cAINavMultiPathTrace;
 class cAIPathTrace;
 class cAIService;
 class cAITask;
+class cAIWayGraphTrace;
 namespace nAI { struct TASK_PERFORMANCE_INFO; }
 namespace nAI { class TaskPerformanceInfo; }
 class rAI;
+class uStageJointCtrl;
+class uStagePartsCtrl;
 class uStagePartsMdl;
 
 // Declarations
@@ -42,8 +46,12 @@ using u64 = __uint64_t;
 class sAI : public cSystem
 {
     friend class cAIFSM;
+    friend class cAINavMultiPathTrace;
     friend class cAIPathTrace;
     friend class cAIService;
+    friend class cAIWayGraphTrace;
+    friend class uStageJointCtrl;
+    friend class uStagePartsCtrl;
     friend class uStagePartsMdl;
 public:
     class MyDTI;
@@ -147,6 +155,11 @@ inline sAI* sAI::getInstance() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline u64 sAI::getPerformanceFrequency() {
+    // unproven
+    return mPerformanceFrequency;
+}
 
 inline void* sAI::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::sAI::DTI)->memAlloc(sz, align, ::sAI::DTI.::MtDTI::mID);

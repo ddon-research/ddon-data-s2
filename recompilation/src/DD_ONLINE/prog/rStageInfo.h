@@ -380,6 +380,30 @@ inline s32 rStageInfo::getSkyInfiniteLightGroupType() const {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline rEffectProvider* rStageInfo::getEpv() {
+    return mprEpv.mpPtr;
+}
+
+inline MtVector3 rStageInfo::getPos() const {
+    return mPos;
+}
+
+inline u32 rStageInfo::getSceLoadFlag() const {
+    return mSceLoadFlag;
+}
+
+inline bool rStageInfo::isCustom() const {
+    return (mFlag & 8) != 0;
+}
+
+inline bool rStageInfo::isDark() const {
+    return (mFlag & 0x800) != 0;
+}
+
+inline bool rStageInfo::isRand() const {
+    return (mFlag & 4) != 0;
+}
+
 inline void rStageInfo::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::rStageInfo::DTI)->memFree(p_addr);
 }

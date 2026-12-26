@@ -15,10 +15,7 @@
 #include "../MT/MtPropertyList.h"
 #include "../MT/MtSynchronize.h"
 #include "cDraw.h"
-#include "cGUIFontFilter.h"
-#include "cGUIInstance.h"
 #include "cGUIMessageAnalyzer.h"
-#include "cGUIObject.h"
 #include "cResource.h"
 #include "cSystem.h"
 #include "nDrawIndexBuffer.h"
@@ -26,7 +23,6 @@
 #include "nDrawTexture.h"
 #include "nDrawVertexBuffer.h"
 #include "nGUI.h"
-#include "nGUIDraw.h"
 #include "rGUI.h"
 #include "rGUIFont.h"
 #include "rGUIIconInfo.h"
@@ -40,28 +36,90 @@ const MtDTI& sGUI::getDTI() const {
     return sGUI::DTI;
 }
 
-sGUI::sGUI(u32 tempMTagCount, u32 polygonCount, u32 indexBuffer) {
-    DDON_STUB("sGUI::sGUI")
-    /* stub */
-}
-
 __attribute__((noinline)) sGUI::~sGUI() {
     DDON_STUB("sGUI::~sGUI")
     /* stub */
 }
 
-__attribute__((weak)) void sGUI::reset() {
+void sGUI::reset() {
 }
 
-__attribute__((weak)) void sGUI::setup() {
+void sGUI::setup() {
 }
 
-__attribute__((weak)) void sGUI::begin() {
-    DDON_STUB("sGUI::begin")
-    /* stub */
+void sGUI::begin() {
+    // Approximate from the ELF
+    u32 t0 = mBufferIndex;
+    mBufferIndex = (t0 + (((t0 + 1u) / 3u) * 0xFFFFFFFDu)) + 1u;
+    mBufferIndexBit = static_cast<unsigned int>(1ul << static_cast<unsigned long>(static_cast<unsigned char>((t0 + (((t0 + 1u) / 3u) * 253u)) + 1u) & 31));
+    mpVertexBufferTop = mpVertexBuffer[(t0 + (((t0 + 1u) / 3u) * 0xFFFFFFFDu)) + 1u]->nDraw::VertexBuffer::map(nDraw::MAP_WRITE);
+    mpIndexBufferTop = mpIndexBuffer[mBufferIndex]->nDraw::IndexBuffer::map(nDraw::MAP_WRITE);
+    if ((sRender::mpInstance)->mIsDeviceReset != 0) {
+        for (nGUI::BufferObject* v0_0 = &mVertexBufferObject;;) {
+            v0_0->update = mBufferBit;
+            if (v0_0->pNext != nullptr) {
+                v0_0 = v0_0->pNext;
+            } else {
+                break;
+            }
+        }
+        mpVertexBuffer[mBufferIndex]->::nDraw::Buffer::mDirty = false;
+        for (nGUI::BufferObject* v2_0 = &mIndexBufferObject;;) {
+            v2_0->update = mBufferBit;
+            if (v2_0->pNext != nullptr) {
+                v2_0 = v2_0->pNext;
+            } else {
+                break;
+            }
+        }
+        mpIndexBuffer[mBufferIndex]->::nDraw::Buffer::mDirty = false;
+    }
+    if ((mAttr & 4u) != 0) {
+        if (mVertexBufferObject.pNext != nullptr) {
+            nGUI::BufferObject* v5_1 = &mVertexBufferObject;
+            for (nGUI::BufferObject* v5_3 = mVertexBufferObject.pNext;;) {
+                if (static_cast<int>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v5_1) + 4)) <= -1) {
+                    if ((v5_3->commandCache & 1u) == 0) {
+                        v5_1->blank = 0;
+                        unsigned int t1 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v5_3) + 4);
+                        v5_3->blank = 1;
+                        v5_3->pos = v5_1->pos + v5_1->size;
+                        v5_3->update = mBufferBit & 7u;
+                    }
+                }
+                if (v5_3->pNext != nullptr) {
+                    v5_1 = v5_3;
+                    v5_3 = v5_3->pNext;
+                } else {
+                    break;
+                }
+            }
+        }
+        if (mIndexBufferObject.pNext != nullptr) {
+            nGUI::BufferObject* v8_1 = &mIndexBufferObject;
+            for (nGUI::BufferObject* v8_3 = mIndexBufferObject.pNext;;) {
+                if (static_cast<int>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v8_1) + 4)) <= -1) {
+                    if ((v8_3->commandCache & 1u) == 0) {
+                        v8_1->blank = 0;
+                        unsigned int t2 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v8_3) + 4);
+                        v8_3->blank = 1;
+                        v8_3->pos = v8_1->pos + v8_1->size;
+                        v8_3->update = mBufferBit & 7u;
+                    }
+                }
+                if (v8_3->pNext != nullptr) {
+                    v8_1 = v8_3;
+                    v8_3 = v8_3->pNext;
+                } else {
+                    break;
+                }
+            }
+        }
+        mAttr = mAttr & 0xFFFFFFFBu;
+    }
 }
 
-__attribute__((weak)) void sGUI::move() {
+void sGUI::move() {
 }
 
 void sGUI::end() {
@@ -97,17 +155,17 @@ void sGUI::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "IBBlankSize", &mIndexBufferBlankSize, 3u, 0u);
 }
 
-__attribute__((weak)) void sGUI::createMenu(MtPropertyList& s) {
+void sGUI::createMenu(MtPropertyList& s) {
 }
 
-__attribute__((weak)) void sGUI::draw(cDraw* pDraw) {
+void sGUI::draw(cDraw* pDraw) {
 }
 
 u32 sGUI::getPlatform() const {
     return 6;
 }
 
-__attribute__((weak)) void sGUI::getPlatformFilePath(MT_STR outPath, MT_CTSTR inPath) {
+void sGUI::getPlatformFilePath(MT_STR outPath, MT_CTSTR inPath) {
     static MT_CTSTR platformName[7] = { "", "win", "ps3", "360", "wii", "one", "ps4" };
     MT_CHAR cmd[1024];
     strcpy(cmd, inPath);
@@ -133,17 +191,17 @@ __attribute__((weak)) void sGUI::getPlatformFilePath(MT_STR outPath, MT_CTSTR in
     }
 }
 
-__attribute__((weak)) const nGUI::PROP_SETTER* sGUI::getPropSetter(const nGUI::CLASS_INFO* pInfo, MT_CTSTR name) const {
-        const nGUI::PROP_SETTER* pSetter = pInfo->pPropSetter;
-        for (u32 i = 0; i < pInfo->setterNum; i++, pSetter++) {
-            if (strcmp(pSetter->name, name) == 0) {
-                return pSetter;
-            }
+const nGUI::PROP_SETTER* sGUI::getPropSetter(const nGUI::CLASS_INFO* pInfo, MT_CTSTR name) const {
+    const nGUI::PROP_SETTER* pSetter = pInfo->pPropSetter;
+    for (u32 i = 0; i < pInfo->setterNum; i++, pSetter++) {
+        if (strcmp(pSetter->name, name) == 0) {
+            return pSetter;
         }
-        return nullptr;
+    }
+    return nullptr;
 }
 
-__attribute__((weak)) void sGUI::setUseSystemFont(bool v) {
+void sGUI::setUseSystemFont(bool v) {
     if (((mAttr & ATTR_USE_SYSTEMFONT) != 0) != v) {
         if (v) {
             mAttr |= ATTR_USE_SYSTEMFONT;
@@ -154,12 +212,10 @@ __attribute__((weak)) void sGUI::setUseSystemFont(bool v) {
 }
 
 bool sGUI::isUseSystemFont() const {
-    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 32)) & 2) >> 1);
 }
 
 void sGUI::createAlphaMap() {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -184,7 +240,6 @@ void sGUI::createAlphaMap() {
 }
 
 void sGUI::releaseAlphaMap() {
-    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -210,7 +265,7 @@ void sGUI::releaseAlphaMap() {
     }
 }
 
-__attribute__((weak)) void sGUI::setLanguageSettingNum(u32 v) {
+void sGUI::setLanguageSettingNum(u32 v) {
 }
 
 static auto ddon_emit_0x01b9fc60 __attribute__((used)) = &sGUI::getLanguageSettingNum;
@@ -219,7 +274,7 @@ static auto ddon_emit_0x01b9fc40 __attribute__((used)) = &sGUI::getLanguageId;
 
 static auto ddon_emit_0x01b9fc50 __attribute__((used)) = &sGUI::setLanguageIdForProperty;
 
-__attribute__((weak)) void sGUI::getLanguageFilePath(MT_STR outPath, MT_CTSTR inPath, nGUI::LANGUAGE_SETTING setting) {
+void sGUI::getLanguageFilePath(MT_STR outPath, MT_CTSTR inPath, nGUI::LANGUAGE_SETTING setting) {
     MT_CHAR cmd[1024];
     strcpy(cmd, inPath);
     if (outPath != inPath) {
@@ -246,7 +301,7 @@ __attribute__((weak)) void sGUI::getLanguageFilePath(MT_STR outPath, MT_CTSTR in
     }
 }
 
-__attribute__((weak)) void sGUI::setFontCount(s32 slot) {
+void sGUI::setFontCount(s32 slot) {
 }
 
 static auto ddon_emit_0x01b9fc80 __attribute__((used)) = &sGUI::getFontCount;
@@ -314,18 +369,46 @@ cGUIFontFilter* sGUI::getFontFilter(u32 id) {
     }
 }
 
-__attribute__((weak)) nGUI::MTAG* sGUI::allocTempMTag(u32 type) {
-    DDON_STUB("sGUI::allocTempMTag")
-    return nullptr;
+nGUI::MTAG* sGUI::allocTempMTag(u32 type) {
+    nGUI::MTAG* pMTag = nullptr;
+    lock();
+    if (mTempMTagOffset > 0) {
+        pMTag = mpEmptyTempMTagBuffer[--mTempMTagOffset];
+    }
+    unlock();
+    if (pMTag != nullptr) {
+        memset(pMTag, 0, sizeof(nGUI::MTAG));
+        pMTag->type = type;
+    } else {
+        callbackAllocMTagError();
+    }
+    return pMTag;
 }
 
-__attribute__((weak)) nGUI::MTAG* sGUI::allocTempMTagArray(u32 count) {
-    DDON_STUB("sGUI::allocTempMTagArray")
-    return nullptr;
+nGUI::MTAG* sGUI::allocTempMTagArray(u32 count) {
+    lock();
+    if (mTempMTagOffset < count) {
+        unlock();
+        callbackAllocMTagError();
+        return nullptr;
+    }
+    nGUI::MTAG* pMTag = nullptr;
+    nGUI::MTAG* pMTagTemp = nullptr;
+    for (u32 i = 0; i < count; i++) {
+        if (i == 0) {
+            pMTagTemp = mpEmptyTempMTagBuffer[--mTempMTagOffset];
+            pMTag = pMTagTemp;
+        } else {
+            pMTagTemp->pNext = mpEmptyTempMTagBuffer[--mTempMTagOffset];
+            pMTagTemp = pMTagTemp->pNext;
+        }
+        memset(pMTagTemp, 0, sizeof(nGUI::MTAG));
+    }
+    unlock();
+    return pMTag;
 }
 
-__attribute__((weak)) void sGUI::freeTempMTag(nGUI::MTAG* pMTag) {
-    // Approximate from the ELF
+void sGUI::freeTempMTag(nGUI::MTAG* pMTag) {
     if (pMTag == nullptr) {
         return;
     }
@@ -362,7 +445,6 @@ void sGUI::freeMTagExtendData(void* pt) {
 }
 
 void sGUI::freeMTAGList(nGUI::MTAG* & pMTag) {
-    // Approximate from the ELF
     if ((pMTag) != nullptr) {
         for (nGUI::MTAG* v0_4 = pMTag;;) {
             nGUI::MTAG* t0 = v0_4->pNext;
@@ -378,17 +460,17 @@ void sGUI::freeMTAGList(nGUI::MTAG* & pMTag) {
     pMTag = nullptr;
 }
 
-__attribute__((weak)) void sGUI::setTempMTagOffset(u32 v) {
+void sGUI::setTempMTagOffset(u32 v) {
 }
 
 static auto ddon_emit_0x01b9fd40 __attribute__((used)) = &sGUI::getTempMTagOffset;
 
-__attribute__((weak)) void sGUI::setTempMTagBufferCount(u32 count) {
+void sGUI::setTempMTagBufferCount(u32 count) {
 }
 
 static auto ddon_emit_0x01b9fd60 __attribute__((used)) = &sGUI::getTempMTagBufferCount;
 
-__attribute__((weak)) void sGUI::setUseTempMTagCount(u32 count) {
+void sGUI::setUseTempMTagCount(u32 count) {
 }
 
 u32 sGUI::getUseTempMTagCount() {
@@ -399,7 +481,7 @@ bool sGUI::callbackInvalidCharacter(cGUIMessageAnalyzer* pAnalyzer, rGUIFont* pF
     return false;
 }
 
-__attribute__((weak)) void sGUI::analyzeTagExtend(cGUIMessageAnalyzer* pAnalyzer, u32 tag, MT_CTSTR pParam, bool end, uGUI* pUnit) {
+void sGUI::analyzeTagExtend(cGUIMessageAnalyzer* pAnalyzer, u32 tag, MT_CTSTR pParam, bool end, uGUI* pUnit) {
 }
 
 u32 sGUI::analyzeTagIcon(MT_CTSTR pParam, nGUI::ICON_INFO* pIconInfo) {
@@ -430,7 +512,6 @@ u32 sGUI::analyzeTagIcon(MT_CTSTR pParam, nGUI::ICON_INFO* pIconInfo) {
 static auto ddon_emit_0x01b9fd20 __attribute__((used)) = &sGUI::setUseIconFontFilter;
 
 bool sGUI::isUseIconFontFilter() const {
-    // Approximate from the ELF
     return static_cast<bool>(mAttr & 1u);
 }
 
@@ -471,7 +552,6 @@ __attribute__((weak)) bool sGUI::allocVertexBuffer(nGUI::BufferObject& bufferObj
 }
 
 void sGUI::freeVertexBuffer(nGUI::BufferObject& bufferObject) {
-    // Approximate from the ELF
     if ((bufferObject.valid & 1u) == 0) {
         return;
     }
@@ -495,13 +575,84 @@ void sGUI::freeVertexBuffer(nGUI::BufferObject& bufferObject) {
     }
 }
 
-__attribute__((weak)) bool sGUI::allocIndexBuffer(nGUI::BufferObject& bufferObject, u32 size) {
-    DDON_STUB("sGUI::allocIndexBuffer")
-    return {};
+bool sGUI::allocIndexBuffer(nGUI::BufferObject& bufferObject, u32 size) {
+    lock();
+    if (bufferObject.valid) {
+        if (bufferObject.size == size) {
+            bufferObject.update = mBufferBit;
+            unlock();
+            return true;
+        }
+        freeIndexBuffer(bufferObject);
+    }
+    if (size == 0) {
+        unlock();
+        return false;
+    }
+    if (size >= 0xffffff) {
+        unlock();
+        return false;
+    }
+    if (mIndexBufferBlankSize < size) {
+        bufferObject.valid = 0;
+        unlock();
+        return false;
+    }
+    {
+        nGUI::BufferObject* pObject = &mIndexBufferObject;
+        nGUI::BufferObject* pPrev;
+        nGUI::BufferObject* pNext;
+        u32 pos = 0;
+        bool find = false;
+        do {
+            pPrev = pObject;
+            pNext = pObject->pNext;
+            if (pObject->blank) {
+                pos = pObject->pos + pObject->size;
+                if (pNext != nullptr) {
+                    if (pNext->pos - pos >= size) {
+                        find = true;
+                        break;
+                    }
+                } else {
+                    if (mIndexBufferSize - pos >= size) {
+                        find = true;
+                        break;
+                    }
+                }
+            }
+            pObject = pNext;
+        } while (pObject != nullptr);
+        if (!find) {
+            bufferObject.valid = 0;
+            unlock();
+            return false;
+        }
+        bufferObject.pos = pos;
+        bufferObject.size = size;
+        bufferObject.update = mBufferBit;
+        bufferObject.commandCache = 0;
+        bufferObject.valid = 1;
+        pos += size;
+        if (pNext != nullptr ? pNext->pos == pos : mIndexBufferSize == pos) {
+            bufferObject.blank = 0;
+        } else {
+            bufferObject.blank = 1;
+        }
+        pPrev->blank = 0;
+        bufferObject.pBack = pPrev;
+        bufferObject.pNext = pPrev->pNext;
+        pPrev->pNext = &bufferObject;
+        if (bufferObject.pNext != nullptr) {
+            bufferObject.pNext->pBack = &bufferObject;
+        }
+        mIndexBufferBlankSize -= size;
+        unlock();
+        return true;
+    }
 }
 
 void sGUI::freeIndexBuffer(nGUI::BufferObject& bufferObject) {
-    // Approximate from the ELF
     if ((bufferObject.valid & 1u) == 0) {
         return;
     }
@@ -534,7 +685,6 @@ void sGUI::memFree(void* p_addr) {
 }
 
 void sGUI::buildClassInfo(const MtDTI* pDti, nGUI::CLASS_INFO* pInfo, u32& index) {
-    // Approximate from the ELF
     for (MtDTI* v0_3 = pDti->mpChild;;) {
         if (v0_3 == nullptr) {
             break;
@@ -550,90 +700,93 @@ void sGUI::buildClassInfo(const MtDTI* pDti, nGUI::CLASS_INFO* pInfo, u32& index
     }
 }
 
-__attribute__((weak)) u32 sGUI::getClassNum(const MtDTI* pDti) {
-        u32 num = 0;
-        for (const MtDTI* pChild = pDti->mpChild; pChild != nullptr; pChild = pChild->mpNext) {
-            if ((pChild->mAttr & MtDTI::ATTR_ABSTRACT) == 0) {
-                num++;
-            }
-            num += getClassNum(pChild);
+u32 sGUI::getClassNum(const MtDTI* pDti) {
+    u32 num = 0;
+    for (const MtDTI* pChild = pDti->mpChild; pChild != nullptr; pChild = pChild->mpNext) {
+        if ((pChild->mAttr & MtDTI::ATTR_ABSTRACT) == 0) {
+            num++;
         }
-        return num;
+        num += getClassNum(pChild);
+    }
+    return num;
 }
 
-__attribute__((weak)) void sGUI::createClassInfo(const MtDTI* pDti, nGUI::CLASS_INFO& info) {
-        info.dtiId = pDti->getID();
-        info.setterNum = 0;
-        info.pPropSetter = nullptr;
-        MtObject* pObject = pDti->newInstance();
-        if (pObject == nullptr) {
-            return;
+void sGUI::createClassInfo(const MtDTI* pDti, nGUI::CLASS_INFO& info) {
+    info.dtiId = pDti->getID();
+    info.setterNum = 0;
+    info.pPropSetter = nullptr;
+    MtObject* pObject = pDti->newInstance();
+    if (pObject == nullptr) {
+        return;
+    }
+    MtPropertyList s;
+    pObject->createProperty(s);
+    MtProperty* pTop = s[0];
+    for (MtProperty* pProperty = pTop; pProperty != nullptr; pProperty = pProperty->mpNext) {
+        switch (pProperty->getType()) {
+        case MtProperty::TYPE_GROUP:
+        case MtProperty::TYPE_PAGE_BEGIN:
+        case MtProperty::TYPE_PAGE_END:
+        case MtProperty::TYPE_GROUP_END:
+            continue;
+        default:
+            break;
         }
-        MtPropertyList s;
-        pObject->createProperty(s);
-        MtProperty* pTop = s[0];
-        for (MtProperty* pProperty = pTop; pProperty != nullptr; pProperty = pProperty->mpNext) {
-            switch (pProperty->getType()) {
-            case MtProperty::TYPE_GROUP:
-            case MtProperty::TYPE_PAGE_BEGIN:
-            case MtProperty::TYPE_PAGE_END:
-            case MtProperty::TYPE_GROUP_END:
-                continue;
-            default:
-                break;
-            }
-            if ((pProperty->getAttr() & (MtProperty::ATTR_READONLY | MtProperty::ATTR_DEVELOP)) != 0) {
-                continue;
-            }
-            info.setterNum++;
+        if ((pProperty->getAttr() & (MtProperty::ATTR_READONLY | MtProperty::ATTR_DEVELOP)) != 0) {
+            continue;
         }
-        if (info.setterNum != 0) {
-            nGUI::PROP_SETTER* pSetter = static_cast<nGUI::PROP_SETTER*>(memAlloc(sizeof(nGUI::PROP_SETTER) * info.setterNum));
-            info.pPropSetter = pSetter;
-            if (pSetter == nullptr) {
-                info.setterNum = 0;
-            } else {
-                for (MtProperty* pProperty = pTop; pProperty != nullptr; pProperty = pProperty->mpNext) {
-                    switch (pProperty->getType()) {
-                    case MtProperty::TYPE_GROUP:
-                    case MtProperty::TYPE_PAGE_BEGIN:
-                    case MtProperty::TYPE_PAGE_END:
-                    case MtProperty::TYPE_GROUP_END:
-                        continue;
-                    default:
-                        break;
-                    }
-                    if ((pProperty->getAttr() & (MtProperty::ATTR_READONLY | MtProperty::ATTR_DEVELOP)) != 0) {
-                        continue;
-                    }
-                    pSetter->type = pProperty->getType();
-                    pSetter->name = pProperty->mName;
-                    pSetter->func = nullptr;
-                    if (pProperty->getType() == MtProperty::TYPE_EVENT || pProperty->getType() == MtProperty::TYPE_EVENT32) {
-                        pSetter->func = pProperty->mpGetter;
-                        pSetter->callNo = pProperty->getCount();
-                    } else {
-                        pSetter->func = pProperty->mpSetter;
-                    }
-                    ++pSetter;
+        info.setterNum++;
+    }
+    if (info.setterNum != 0) {
+        nGUI::PROP_SETTER* pSetter = static_cast<nGUI::PROP_SETTER*>(memAlloc(sizeof(nGUI::PROP_SETTER) * info.setterNum));
+        info.pPropSetter = pSetter;
+        if (pSetter == nullptr) {
+            info.setterNum = 0;
+        } else {
+            for (MtProperty* pProperty = pTop; pProperty != nullptr; pProperty = pProperty->mpNext) {
+                switch (pProperty->getType()) {
+                case MtProperty::TYPE_GROUP:
+                case MtProperty::TYPE_PAGE_BEGIN:
+                case MtProperty::TYPE_PAGE_END:
+                case MtProperty::TYPE_GROUP_END:
+                    continue;
+                default:
+                    break;
                 }
+                if ((pProperty->getAttr() & (MtProperty::ATTR_READONLY | MtProperty::ATTR_DEVELOP)) != 0) {
+                    continue;
+                }
+                pSetter->type = pProperty->getType();
+                pSetter->name = pProperty->mName;
+                pSetter->func = nullptr;
+                if (pProperty->getType() == MtProperty::TYPE_EVENT || pProperty->getType() == MtProperty::TYPE_EVENT32) {
+                    pSetter->func = pProperty->mpGetter;
+                    pSetter->callNo = pProperty->getCount();
+                } else {
+                    pSetter->func = pProperty->mpSetter;
+                }
+                ++pSetter;
             }
         }
-        delete pObject;
+    }
+    delete pObject;
 }
 
-__attribute__((weak)) const nGUI::CLASS_INFO* sGUI::getClassInfo(const nGUI::CLASS_INFO* pInfo, const u32 dtiId) const {
-        while (pInfo->dtiId != 0) {
-            if (pInfo->dtiId == dtiId) {
-                return pInfo;
-            }
-            pInfo++;
+const nGUI::CLASS_INFO* sGUI::getClassInfo(const nGUI::CLASS_INFO* pInfo, const u32 dtiId) const {
+    while (pInfo->dtiId != 0) {
+        if (pInfo->dtiId == dtiId) {
+            return pInfo;
         }
-        return nullptr;
+        pInfo++;
+    }
+    return nullptr;
 }
 
-__attribute__((weak)) nGUI::WrapPoint* sGUI::getWrapPointByUnicode(u32 unicode) const {
-    DDON_STUB("sGUI::getWrapPointByUnicode")
+nGUI::WrapPoint* sGUI::getWrapPointByUnicode(u32 unicode) const {
+    s32 index = getWrapPointIndexByUnicode(unicode);
+    if (0 <= index && index < mWrapPointList.length()) {
+        return static_cast<nGUI::WrapPoint*>(mWrapPointList[index]);
+    }
     return nullptr;
 }
 
@@ -643,8 +796,16 @@ sGUI::MyDTI sGUI::DTI("sGUI", &::cSystem::DTI, 400ul, 0u, 0u);
 
 sGUI* sGUI::mpInstance;
 
-__attribute__((weak)) MtObject* sGUI::MyDTI::newInstance() const {
-    DDON_STUB("sGUI::MyDTI::newInstance")
-    return nullptr;
+MtObject* sGUI::MyDTI::newInstance() const {
+    return new (16u) sGUI(4096u, 1024u, 16384u);
+}
+
+inline s32 sGUI::getWrapPointIndexByUnicode(u32 unicode) const {
+    for (u32 i = 0; i < mWrapPointList.length(); i++) {
+        if (static_cast<nGUI::WrapPoint*>(mWrapPointList[i])->mUnicode == unicode) {
+            return i;
+        }
+    }
+    return -1;
 }
 

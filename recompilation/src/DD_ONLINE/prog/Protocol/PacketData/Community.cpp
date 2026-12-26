@@ -19,16 +19,11 @@ void* CDataCharacterListElement::operator new(size_t sz, u32 align) {
     return CDataCharacterListElement::getAllocator()->memAlloc(sz, align, CDataCharacterListElement::DTI.getID());
 }
 
-__attribute__((weak)) void CDataCharacterListElement::operator delete(void* p_addr) {
+void CDataCharacterListElement::operator delete(void* p_addr) {
     CDataCharacterListElement::getAllocator()->memFree(p_addr);
 }
 
-inline CDataCharacterListElement::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataCharacterListElement::MyDTI CDataCharacterListElement::DTI("CDataCharacterListElement", &::CPacketDataBase::DTI, 104ul, 0u, 0u);
-
 MtObject* CDataCharacterListElement::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) CDataCharacterListElement;
 }
 
@@ -36,18 +31,12 @@ const MtDTI& CDataCharacterName::getDTI() const {
     return CDataCharacterName::DTI;
 }
 
-__attribute__((weak)) void CDataCharacterName::operator delete(void* p_addr) {
+void CDataCharacterName::operator delete(void* p_addr) {
     CDataCharacterName::getAllocator()->memFree(p_addr);
 }
 
-CDataCharacterName::CDataCharacterName(const char* in_strFirstName, const char* in_strLastName) {
-    DDON_STUB("CDataCharacterName::CDataCharacterName")
-    /* stub */
+CDataCharacterName::CDataCharacterName(const char* in_strFirstName, const char* in_strLastName) : m_wstrFirstName(in_strFirstName), m_wstrLastName(in_strLastName) {
 }
-
-inline CDataCharacterName::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataCharacterName::MyDTI CDataCharacterName::DTI("CDataCharacterName", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
 
 MtObject* CDataCharacterName::MyDTI::newInstance() const {
     return new (16u) CDataCharacterName;
@@ -61,13 +50,9 @@ void* CDataCommunityCharacterBaseInfo::operator new(size_t sz, u32 align) {
     return CDataCommunityCharacterBaseInfo::getAllocator()->memAlloc(sz, align, CDataCommunityCharacterBaseInfo::DTI.getID());
 }
 
-__attribute__((weak)) void CDataCommunityCharacterBaseInfo::operator delete(void* p_addr) {
+void CDataCommunityCharacterBaseInfo::operator delete(void* p_addr) {
     CDataCommunityCharacterBaseInfo::getAllocator()->memFree(p_addr);
 }
-
-inline CDataCommunityCharacterBaseInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataCommunityCharacterBaseInfo::MyDTI CDataCommunityCharacterBaseInfo::DTI("CDataCommunityCharacterBaseInfo", &::CPacketDataBase::DTI, 48ul, 0u, 0u);
 
 MtObject* CDataCommunityCharacterBaseInfo::MyDTI::newInstance() const {
     return new (16u) CDataCommunityCharacterBaseInfo;
@@ -81,16 +66,11 @@ void* CDataFriendInfo::operator new(size_t sz, u32 align) {
     return CDataFriendInfo::getAllocator()->memAlloc(sz, align, CDataFriendInfo::DTI.getID());
 }
 
-__attribute__((weak)) void CDataFriendInfo::operator delete(void* p_addr) {
+void CDataFriendInfo::operator delete(void* p_addr) {
     CDataFriendInfo::getAllocator()->memFree(p_addr);
 }
 
-inline CDataFriendInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataFriendInfo::MyDTI CDataFriendInfo::DTI("CDataFriendInfo", &::CPacketDataBase::DTI, 128ul, 0u, 0u);
-
 MtObject* CDataFriendInfo::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) CDataFriendInfo;
 }
 
@@ -102,16 +82,20 @@ void* CDataJobBaseInfo::operator new(size_t sz, u32 align) {
     return CDataJobBaseInfo::getAllocator()->memAlloc(sz, align, CDataJobBaseInfo::DTI.getID());
 }
 
-__attribute__((weak)) void CDataJobBaseInfo::operator delete(void* p_addr) {
+void CDataJobBaseInfo::operator delete(void* p_addr) {
     CDataJobBaseInfo::getAllocator()->memFree(p_addr);
 }
 
-inline CDataJobBaseInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataJobBaseInfo::MyDTI CDataJobBaseInfo::DTI("CDataJobBaseInfo", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
-
 MtObject* CDataJobBaseInfo::MyDTI::newInstance() const {
     return new (16u) CDataJobBaseInfo;
+}
+
+const MtDTI& CDataPendingCharacterInfo::getDTI() const {
+    return CDataPendingCharacterInfo::DTI;
+}
+
+MtObject* CDataPendingCharacterInfo::MyDTI::newInstance() const {
+    return new (16u) CDataPendingCharacterInfo;
 }
 
 const MtDTI& CDataUpdateMatchingProfileInfo::getDTI() const {
@@ -122,15 +106,39 @@ void* CDataUpdateMatchingProfileInfo::operator new(size_t sz, u32 align) {
     return CDataUpdateMatchingProfileInfo::getAllocator()->memAlloc(sz, align, CDataUpdateMatchingProfileInfo::DTI.getID());
 }
 
-__attribute__((weak)) void CDataUpdateMatchingProfileInfo::operator delete(void* p_addr) {
+void CDataUpdateMatchingProfileInfo::operator delete(void* p_addr) {
     CDataUpdateMatchingProfileInfo::getAllocator()->memFree(p_addr);
 }
+
+MtObject* CDataUpdateMatchingProfileInfo::MyDTI::newInstance() const {
+    return new (16u) CDataUpdateMatchingProfileInfo;
+}
+
+inline CDataCharacterName::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataCharacterName::MyDTI CDataCharacterName::DTI("CDataCharacterName", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
+
+inline CDataCommunityCharacterBaseInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataCommunityCharacterBaseInfo::MyDTI CDataCommunityCharacterBaseInfo::DTI("CDataCommunityCharacterBaseInfo", &::CPacketDataBase::DTI, 48ul, 0u, 0u);
+
+inline CDataJobBaseInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataJobBaseInfo::MyDTI CDataJobBaseInfo::DTI("CDataJobBaseInfo", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
+
+inline CDataCharacterListElement::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataCharacterListElement::MyDTI CDataCharacterListElement::DTI("CDataCharacterListElement", &::CPacketDataBase::DTI, 104ul, 0u, 0u);
 
 inline CDataUpdateMatchingProfileInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 CDataUpdateMatchingProfileInfo::MyDTI CDataUpdateMatchingProfileInfo::DTI("CDataUpdateMatchingProfileInfo", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
 
-MtObject* CDataUpdateMatchingProfileInfo::MyDTI::newInstance() const {
-    return new (16u) CDataUpdateMatchingProfileInfo;
-}
+inline CDataPendingCharacterInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataPendingCharacterInfo::MyDTI CDataPendingCharacterInfo::DTI("CDataPendingCharacterInfo", &::CPacketDataBase::DTI, 40ul, 0u, 0u);
+
+inline CDataFriendInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataFriendInfo::MyDTI CDataFriendInfo::DTI("CDataFriendInfo", &::CPacketDataBase::DTI, 128ul, 0u, 0u);
 

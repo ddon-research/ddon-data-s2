@@ -35,13 +35,24 @@ MtUI* AHShapeBox::createUI(MtProperty& prop) {
     return this->AreaHitShape::createUI(prop);
 }
 
-__attribute__((weak)) AreaHitShape& AHShapeBox::operator=(const AreaHitShape& shape) {
-    DDON_STUB("AHShapeBox::operator=")
-    __builtin_unreachable();
+AreaHitShape& AHShapeBox::operator=(const AreaHitShape& shape) {
+    if (shape.getShapeType() == AREAHIT_SHAPE_TYPE_BOX) {
+        const AHShapeBox& box = static_cast<const AHShapeBox&>(shape);
+        mAngleFlag = box.mAngleFlag;
+        mCheckAngle = box.mCheckAngle;
+        mCheckRange = box.mCheckRange;
+        mHeight = box.mHeight;
+        mName = box.mName;
+        mPos[0] = box.mPos[0];
+        mPos[1] = box.mPos[1];
+        mPos[2] = box.mPos[2];
+        mPos[3] = box.mPos[3];
+        mPosY = box.mPosY;
+    }
+    return *this;
 }
 
 bool AHShapeBox::hitCheck(const MtVector3& pos) const {
-    // Approximate from the ELF
     if (((((pos.x - mCircleCenter.x) * (pos.x - mCircleCenter.x)) + ((pos.y - mCircleCenter.y) * (pos.y - mCircleCenter.y))) + ((pos.z - mCircleCenter.z) * (pos.z - mCircleCenter.z))) > mCircleRadSq) {
         return false;
     } else {
@@ -73,7 +84,7 @@ bool AHShapeBox::hitCheck(const MtVector3& pos) const {
     }
 }
 
-__attribute__((weak)) bool AHShapeBox::calcIntersectionLine(cAreaHit* pArea, const MtVector3& pos0, const MtVector3& pos1, MtVector3& pos_out) const {
+bool AHShapeBox::calcIntersectionLine(cAreaHit* pArea, const MtVector3& pos0, const MtVector3& pos1, MtVector3& pos_out) const {
     MtVector3 pos[4];
     for (s32 i = 0; i < 4; ++i) {
         pos[i] = mPos[i];
@@ -93,14 +104,148 @@ __attribute__((weak)) bool AHShapeBox::calcIntersectionLine(cAreaHit* pArea, con
     return false;
 }
 
-__attribute__((weak)) void AHShapeBox::makeCircle() {
-    DDON_STUB("AHShapeBox::makeCircle")
-    /* stub */
+void AHShapeBox::makeCircle() {
+    MtVector3 frame56(getCenter());
+    f32 t0 = frame56.x;
+    mCircleCenter.x = t0;
+    f32 t1 = frame56.y;
+    f32 t2 = frame56.z;
+    mCircleCenter.z = t2;
+    mCircleCenter.pad_ = 0.0f;
+    f32 t3 = mHeight;
+    float t4 = 0.5f;
+    mCircleCenter.y = t1 + (t3 * t4);
+    mCircleRadSq = 0.0f;
+    f32 t5 = mPos[0].x;
+    f32 t6 = mPos[0].y;
+    f32 t7 = mPos[0].z;
+    if (((((t5 - t0) * (t5 - t0)) + ((t6 - (t1 + (t3 * t4))) * (t6 - (t1 + (t3 * t4))))) + ((t7 - t2) * (t7 - t2))) > 0.0f) {
+        mCircleRadSq = (((t5 - t0) * (t5 - t0)) + ((t6 - (t1 + (t3 * t4))) * (t6 - (t1 + (t3 * t4))))) + ((t7 - t2) * (t7 - t2));
+        f32 t8 = mPos[1].x;
+        f32 t9 = mPos[1].y;
+        f32 t10 = mPos[1].z;
+        if (((((t8 - t0) * (t8 - t0)) + ((t9 - (t1 + (t3 * t4))) * (t9 - (t1 + (t3 * t4))))) + ((t10 - t2) * (t10 - t2))) > mCircleRadSq) {
+            mCircleRadSq = (((t8 - t0) * (t8 - t0)) + ((t9 - (t1 + (t3 * t4))) * (t9 - (t1 + (t3 * t4))))) + ((t10 - t2) * (t10 - t2));
+            f32 t11 = mPos[2].x;
+            f32 t12 = mPos[2].y;
+            f32 t13 = mPos[2].z;
+            if (((((t11 - t0) * (t11 - t0)) + ((t12 - (t1 + (t3 * t4))) * (t12 - (t1 + (t3 * t4))))) + ((t13 - t2) * (t13 - t2))) > mCircleRadSq) {
+                mCircleRadSq = (((t11 - t0) * (t11 - t0)) + ((t12 - (t1 + (t3 * t4))) * (t12 - (t1 + (t3 * t4))))) + ((t13 - t2) * (t13 - t2));
+                f32 t14 = mPos[3].x;
+                f32 t15 = mPos[3].y;
+                f32 t16 = mPos[3].z;
+                if (((((t14 - t0) * (t14 - t0)) + ((t15 - (t1 + (t3 * t4))) * (t15 - (t1 + (t3 * t4))))) + ((t16 - t2) * (t16 - t2))) > mCircleRadSq) {
+                    mCircleRadSq = (((t14 - t0) * (t14 - t0)) + ((t15 - (t1 + (t3 * t4))) * (t15 - (t1 + (t3 * t4))))) + ((t16 - t2) * (t16 - t2));
+                }
+            } else {
+                f32 t14 = mPos[3].x;
+                f32 t15 = mPos[3].y;
+                f32 t16 = mPos[3].z;
+                if (((((t14 - t0) * (t14 - t0)) + ((t15 - (t1 + (t3 * t4))) * (t15 - (t1 + (t3 * t4))))) + ((t16 - t2) * (t16 - t2))) > mCircleRadSq) {
+                    mCircleRadSq = (((t14 - t0) * (t14 - t0)) + ((t15 - (t1 + (t3 * t4))) * (t15 - (t1 + (t3 * t4))))) + ((t16 - t2) * (t16 - t2));
+                }
+            }
+        } else {
+            f32 t11 = mPos[2].x;
+            f32 t12 = mPos[2].y;
+            f32 t13 = mPos[2].z;
+            if (((((t11 - t0) * (t11 - t0)) + ((t12 - (t1 + (t3 * t4))) * (t12 - (t1 + (t3 * t4))))) + ((t13 - t2) * (t13 - t2))) > mCircleRadSq) {
+                mCircleRadSq = (((t11 - t0) * (t11 - t0)) + ((t12 - (t1 + (t3 * t4))) * (t12 - (t1 + (t3 * t4))))) + ((t13 - t2) * (t13 - t2));
+                f32 t14 = mPos[3].x;
+                f32 t15 = mPos[3].y;
+                f32 t16 = mPos[3].z;
+                if (((((t14 - t0) * (t14 - t0)) + ((t15 - (t1 + (t3 * t4))) * (t15 - (t1 + (t3 * t4))))) + ((t16 - t2) * (t16 - t2))) > mCircleRadSq) {
+                    mCircleRadSq = (((t14 - t0) * (t14 - t0)) + ((t15 - (t1 + (t3 * t4))) * (t15 - (t1 + (t3 * t4))))) + ((t16 - t2) * (t16 - t2));
+                }
+            } else {
+                f32 t14 = mPos[3].x;
+                f32 t15 = mPos[3].y;
+                f32 t16 = mPos[3].z;
+                if (((((t14 - t0) * (t14 - t0)) + ((t15 - (t1 + (t3 * t4))) * (t15 - (t1 + (t3 * t4))))) + ((t16 - t2) * (t16 - t2))) > mCircleRadSq) {
+                    mCircleRadSq = (((t14 - t0) * (t14 - t0)) + ((t15 - (t1 + (t3 * t4))) * (t15 - (t1 + (t3 * t4))))) + ((t16 - t2) * (t16 - t2));
+                }
+            }
+        }
+    } else {
+        f32 t8 = mPos[1].x;
+        f32 t9 = mPos[1].y;
+        f32 t10 = mPos[1].z;
+        if (((((t8 - t0) * (t8 - t0)) + ((t9 - (t1 + (t3 * t4))) * (t9 - (t1 + (t3 * t4))))) + ((t10 - t2) * (t10 - t2))) > 0.0f) {
+            mCircleRadSq = (((t8 - t0) * (t8 - t0)) + ((t9 - (t1 + (t3 * t4))) * (t9 - (t1 + (t3 * t4))))) + ((t10 - t2) * (t10 - t2));
+            f32 t11 = mPos[2].x;
+            f32 t12 = mPos[2].y;
+            f32 t13 = mPos[2].z;
+            if (((((t11 - t0) * (t11 - t0)) + ((t12 - (t1 + (t3 * t4))) * (t12 - (t1 + (t3 * t4))))) + ((t13 - t2) * (t13 - t2))) > mCircleRadSq) {
+                mCircleRadSq = (((t11 - t0) * (t11 - t0)) + ((t12 - (t1 + (t3 * t4))) * (t12 - (t1 + (t3 * t4))))) + ((t13 - t2) * (t13 - t2));
+                f32 t14 = mPos[3].x;
+                f32 t15 = mPos[3].y;
+                f32 t16 = mPos[3].z;
+                if (((((t14 - t0) * (t14 - t0)) + ((t15 - (t1 + (t3 * t4))) * (t15 - (t1 + (t3 * t4))))) + ((t16 - t2) * (t16 - t2))) > mCircleRadSq) {
+                    mCircleRadSq = (((t14 - t0) * (t14 - t0)) + ((t15 - (t1 + (t3 * t4))) * (t15 - (t1 + (t3 * t4))))) + ((t16 - t2) * (t16 - t2));
+                }
+            } else {
+                f32 t14 = mPos[3].x;
+                f32 t15 = mPos[3].y;
+                f32 t16 = mPos[3].z;
+                if (((((t14 - t0) * (t14 - t0)) + ((t15 - (t1 + (t3 * t4))) * (t15 - (t1 + (t3 * t4))))) + ((t16 - t2) * (t16 - t2))) > mCircleRadSq) {
+                    mCircleRadSq = (((t14 - t0) * (t14 - t0)) + ((t15 - (t1 + (t3 * t4))) * (t15 - (t1 + (t3 * t4))))) + ((t16 - t2) * (t16 - t2));
+                }
+            }
+        } else {
+            f32 t11 = mPos[2].x;
+            f32 t12 = mPos[2].y;
+            f32 t13 = mPos[2].z;
+            if (((((t11 - t0) * (t11 - t0)) + ((t12 - (t1 + (t3 * t4))) * (t12 - (t1 + (t3 * t4))))) + ((t13 - t2) * (t13 - t2))) > 0.0f) {
+                mCircleRadSq = (((t11 - t0) * (t11 - t0)) + ((t12 - (t1 + (t3 * t4))) * (t12 - (t1 + (t3 * t4))))) + ((t13 - t2) * (t13 - t2));
+                f32 t14 = mPos[3].x;
+                f32 t15 = mPos[3].y;
+                f32 t16 = mPos[3].z;
+                if (((((t14 - t0) * (t14 - t0)) + ((t15 - (t1 + (t3 * t4))) * (t15 - (t1 + (t3 * t4))))) + ((t16 - t2) * (t16 - t2))) > mCircleRadSq) {
+                    mCircleRadSq = (((t14 - t0) * (t14 - t0)) + ((t15 - (t1 + (t3 * t4))) * (t15 - (t1 + (t3 * t4))))) + ((t16 - t2) * (t16 - t2));
+                }
+            } else {
+                f32 t14 = mPos[3].x;
+                f32 t15 = mPos[3].y;
+                f32 t16 = mPos[3].z;
+                if (((((t14 - t0) * (t14 - t0)) + ((t15 - (t1 + (t3 * t4))) * (t15 - (t1 + (t3 * t4))))) + ((t16 - t2) * (t16 - t2))) > 0.0f) {
+                    mCircleRadSq = (((t14 - t0) * (t14 - t0)) + ((t15 - (t1 + (t3 * t4))) * (t15 - (t1 + (t3 * t4))))) + ((t16 - t2) * (t16 - t2));
+                }
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void AHShapeBox::setCenter(const MtVector3& pos) {
-    DDON_STUB("AHShapeBox::setCenter")
-    /* stub */
+void AHShapeBox::setCenter(const MtVector3& pos) {
+    MtVector3 frame56(getCenter());
+    f32 t0 = frame56.x;
+    f32 t1 = frame56.y;
+    f32 t2 = frame56.z;
+    const f32 t3 = pos.x;
+    const f32 t4 = pos.y;
+    const f32 t5 = pos.z;
+    f32 t6 = mPos[0].x;
+    mPos[0].x = t6 - (t0 - t3);
+    f32 t7 = mPos[0].z;
+    mPos[0].z = t7 - (t2 - t5);
+    f32 t8 = mPos[1].x;
+    mPos[1].x = t8 - (t0 - t3);
+    f32 t9 = mPos[1].z;
+    mPos[1].z = t9 - (t2 - t5);
+    f32 t10 = mPos[2].x;
+    mPos[2].x = t10 - (t0 - t3);
+    f32 t11 = mPos[2].z;
+    mPos[2].z = t11 - (t2 - t5);
+    f32 t12 = mPos[3].x;
+    mPos[3].x = t12 - (t0 - t3);
+    f32 t13 = mPos[3].z;
+    mPos[3].z = t13 - (t2 - t5);
+    f32 t14 = mPosY;
+    mPosY = t14 - (t1 - t4);
+    mPos[0].y = mPosY;
+    mPos[1].y = mPos[0].y;
+    mPos[2].y = mPos[1].y;
+    mPos[3].y = mPos[2].y;
+    makeCircle();
 }
 
 MtVector3 AHShapeBox::getCenter() const {
@@ -126,13 +271,8 @@ AREAHIT_SHAPE_TYPE_ENUM AHShapeBox::getShapeType() const {
     return AREAHIT_SHAPE_TYPE_BOX;
 }
 
-inline AHShapeBox::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-AHShapeBox::MyDTI AHShapeBox::DTI("AHShapeBox", &::AreaHitShape::DTI, 192ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* AHShapeBox::MyDTI::newInstance() const {
-    DDON_STUB("AHShapeBox::MyDTI::newInstance")
-    return nullptr;
+MtObject* AHShapeBox::MyDTI::newInstance() const {
+    return new (16u) AHShapeBox;
 }
 
 const MtDTI& AHShapeBoxRotate::getDTI() const {
@@ -159,9 +299,115 @@ __attribute__((weak)) AreaHitShape& AHShapeBoxRotate::operator=(const AreaHitSha
     __builtin_unreachable();
 }
 
-__attribute__((weak)) void AHShapeBoxRotate::makeCircle() {
-    DDON_STUB("AHShapeBoxRotate::makeCircle")
-    /* stub */
+void AHShapeBoxRotate::makeCircle() {
+    MtVector3 frame56(getCenter());
+    f32 t0 = frame56.x;
+    mCircleCenter.x = t0;
+    f32 t1 = frame56.y;
+    f32 t2 = frame56.z;
+    mCircleCenter.z = t2;
+    mCircleCenter.pad_ = 0.0f;
+    f32 t3 = mHeight;
+    float t4 = 0.5f;
+    mCircleCenter.y = t1 + (t3 * t4);
+    mCircleRadSq = 0.0f;
+    f32 t5 = mPos[0].x;
+    f32 t6 = mPos[0].y;
+    f32 t7 = mPos[0].z;
+    if (((((t5 - t0) * (t5 - t0)) + ((t6 - (t1 + (t3 * t4))) * (t6 - (t1 + (t3 * t4))))) + ((t7 - t2) * (t7 - t2))) > 0.0f) {
+        mCircleRadSq = (((t5 - t0) * (t5 - t0)) + ((t6 - (t1 + (t3 * t4))) * (t6 - (t1 + (t3 * t4))))) + ((t7 - t2) * (t7 - t2));
+        f32 t8 = mPos[1].x;
+        f32 t9 = mPos[1].y;
+        f32 t10 = mPos[1].z;
+        if (((((t8 - t0) * (t8 - t0)) + ((t9 - (t1 + (t3 * t4))) * (t9 - (t1 + (t3 * t4))))) + ((t10 - t2) * (t10 - t2))) > mCircleRadSq) {
+            mCircleRadSq = (((t8 - t0) * (t8 - t0)) + ((t9 - (t1 + (t3 * t4))) * (t9 - (t1 + (t3 * t4))))) + ((t10 - t2) * (t10 - t2));
+            f32 t11 = mPos[2].x;
+            f32 t12 = mPos[2].y;
+            f32 t13 = mPos[2].z;
+            if (((((t11 - t0) * (t11 - t0)) + ((t12 - (t1 + (t3 * t4))) * (t12 - (t1 + (t3 * t4))))) + ((t13 - t2) * (t13 - t2))) > mCircleRadSq) {
+                mCircleRadSq = (((t11 - t0) * (t11 - t0)) + ((t12 - (t1 + (t3 * t4))) * (t12 - (t1 + (t3 * t4))))) + ((t13 - t2) * (t13 - t2));
+                f32 t14 = mPos[3].x;
+                f32 t15 = mPos[3].y;
+                f32 t16 = mPos[3].z;
+                if (((((t14 - t0) * (t14 - t0)) + ((t15 - (t1 + (t3 * t4))) * (t15 - (t1 + (t3 * t4))))) + ((t16 - t2) * (t16 - t2))) > mCircleRadSq) {
+                    mCircleRadSq = (((t14 - t0) * (t14 - t0)) + ((t15 - (t1 + (t3 * t4))) * (t15 - (t1 + (t3 * t4))))) + ((t16 - t2) * (t16 - t2));
+                }
+            } else {
+                f32 t14 = mPos[3].x;
+                f32 t15 = mPos[3].y;
+                f32 t16 = mPos[3].z;
+                if (((((t14 - t0) * (t14 - t0)) + ((t15 - (t1 + (t3 * t4))) * (t15 - (t1 + (t3 * t4))))) + ((t16 - t2) * (t16 - t2))) > mCircleRadSq) {
+                    mCircleRadSq = (((t14 - t0) * (t14 - t0)) + ((t15 - (t1 + (t3 * t4))) * (t15 - (t1 + (t3 * t4))))) + ((t16 - t2) * (t16 - t2));
+                }
+            }
+        } else {
+            f32 t11 = mPos[2].x;
+            f32 t12 = mPos[2].y;
+            f32 t13 = mPos[2].z;
+            if (((((t11 - t0) * (t11 - t0)) + ((t12 - (t1 + (t3 * t4))) * (t12 - (t1 + (t3 * t4))))) + ((t13 - t2) * (t13 - t2))) > mCircleRadSq) {
+                mCircleRadSq = (((t11 - t0) * (t11 - t0)) + ((t12 - (t1 + (t3 * t4))) * (t12 - (t1 + (t3 * t4))))) + ((t13 - t2) * (t13 - t2));
+                f32 t14 = mPos[3].x;
+                f32 t15 = mPos[3].y;
+                f32 t16 = mPos[3].z;
+                if (((((t14 - t0) * (t14 - t0)) + ((t15 - (t1 + (t3 * t4))) * (t15 - (t1 + (t3 * t4))))) + ((t16 - t2) * (t16 - t2))) > mCircleRadSq) {
+                    mCircleRadSq = (((t14 - t0) * (t14 - t0)) + ((t15 - (t1 + (t3 * t4))) * (t15 - (t1 + (t3 * t4))))) + ((t16 - t2) * (t16 - t2));
+                }
+            } else {
+                f32 t14 = mPos[3].x;
+                f32 t15 = mPos[3].y;
+                f32 t16 = mPos[3].z;
+                if (((((t14 - t0) * (t14 - t0)) + ((t15 - (t1 + (t3 * t4))) * (t15 - (t1 + (t3 * t4))))) + ((t16 - t2) * (t16 - t2))) > mCircleRadSq) {
+                    mCircleRadSq = (((t14 - t0) * (t14 - t0)) + ((t15 - (t1 + (t3 * t4))) * (t15 - (t1 + (t3 * t4))))) + ((t16 - t2) * (t16 - t2));
+                }
+            }
+        }
+    } else {
+        f32 t8 = mPos[1].x;
+        f32 t9 = mPos[1].y;
+        f32 t10 = mPos[1].z;
+        if (((((t8 - t0) * (t8 - t0)) + ((t9 - (t1 + (t3 * t4))) * (t9 - (t1 + (t3 * t4))))) + ((t10 - t2) * (t10 - t2))) > 0.0f) {
+            mCircleRadSq = (((t8 - t0) * (t8 - t0)) + ((t9 - (t1 + (t3 * t4))) * (t9 - (t1 + (t3 * t4))))) + ((t10 - t2) * (t10 - t2));
+            f32 t11 = mPos[2].x;
+            f32 t12 = mPos[2].y;
+            f32 t13 = mPos[2].z;
+            if (((((t11 - t0) * (t11 - t0)) + ((t12 - (t1 + (t3 * t4))) * (t12 - (t1 + (t3 * t4))))) + ((t13 - t2) * (t13 - t2))) > mCircleRadSq) {
+                mCircleRadSq = (((t11 - t0) * (t11 - t0)) + ((t12 - (t1 + (t3 * t4))) * (t12 - (t1 + (t3 * t4))))) + ((t13 - t2) * (t13 - t2));
+                f32 t14 = mPos[3].x;
+                f32 t15 = mPos[3].y;
+                f32 t16 = mPos[3].z;
+                if (((((t14 - t0) * (t14 - t0)) + ((t15 - (t1 + (t3 * t4))) * (t15 - (t1 + (t3 * t4))))) + ((t16 - t2) * (t16 - t2))) > mCircleRadSq) {
+                    mCircleRadSq = (((t14 - t0) * (t14 - t0)) + ((t15 - (t1 + (t3 * t4))) * (t15 - (t1 + (t3 * t4))))) + ((t16 - t2) * (t16 - t2));
+                }
+            } else {
+                f32 t14 = mPos[3].x;
+                f32 t15 = mPos[3].y;
+                f32 t16 = mPos[3].z;
+                if (((((t14 - t0) * (t14 - t0)) + ((t15 - (t1 + (t3 * t4))) * (t15 - (t1 + (t3 * t4))))) + ((t16 - t2) * (t16 - t2))) > mCircleRadSq) {
+                    mCircleRadSq = (((t14 - t0) * (t14 - t0)) + ((t15 - (t1 + (t3 * t4))) * (t15 - (t1 + (t3 * t4))))) + ((t16 - t2) * (t16 - t2));
+                }
+            }
+        } else {
+            f32 t11 = mPos[2].x;
+            f32 t12 = mPos[2].y;
+            f32 t13 = mPos[2].z;
+            if (((((t11 - t0) * (t11 - t0)) + ((t12 - (t1 + (t3 * t4))) * (t12 - (t1 + (t3 * t4))))) + ((t13 - t2) * (t13 - t2))) > 0.0f) {
+                mCircleRadSq = (((t11 - t0) * (t11 - t0)) + ((t12 - (t1 + (t3 * t4))) * (t12 - (t1 + (t3 * t4))))) + ((t13 - t2) * (t13 - t2));
+                f32 t14 = mPos[3].x;
+                f32 t15 = mPos[3].y;
+                f32 t16 = mPos[3].z;
+                if (((((t14 - t0) * (t14 - t0)) + ((t15 - (t1 + (t3 * t4))) * (t15 - (t1 + (t3 * t4))))) + ((t16 - t2) * (t16 - t2))) > mCircleRadSq) {
+                    mCircleRadSq = (((t14 - t0) * (t14 - t0)) + ((t15 - (t1 + (t3 * t4))) * (t15 - (t1 + (t3 * t4))))) + ((t16 - t2) * (t16 - t2));
+                }
+            } else {
+                f32 t14 = mPos[3].x;
+                f32 t15 = mPos[3].y;
+                f32 t16 = mPos[3].z;
+                if (((((t14 - t0) * (t14 - t0)) + ((t15 - (t1 + (t3 * t4))) * (t15 - (t1 + (t3 * t4))))) + ((t16 - t2) * (t16 - t2))) > 0.0f) {
+                    mCircleRadSq = (((t14 - t0) * (t14 - t0)) + ((t15 - (t1 + (t3 * t4))) * (t15 - (t1 + (t3 * t4))))) + ((t16 - t2) * (t16 - t2));
+                }
+            }
+        }
+    }
 }
 
 MtVector3 AHShapeBoxRotate::getCenter() const {
@@ -181,27 +427,75 @@ AREAHIT_SHAPE_TYPE_ENUM AHShapeBoxRotate::getShapeType() const {
     return AREAHIT_SHAPE_TYPE_DUMMY_05;
 }
 
-__attribute__((weak)) bool AHShapeBoxRotate::hitCheck(const MtVector3& _pos) const {
-    DDON_STUB("AHShapeBoxRotate::hitCheck")
-    return {};
+bool AHShapeBoxRotate::hitCheck(const MtVector3& _pos) const {
+    MtVector3 tpos;
+    tpos = _pos - mCircleCenter;
+    if (tpos.lengthSq() > mCircleRadSq) {
+        return false;
+    }
+    MtVector3 pos = _pos;
+    MtMatrix rot;
+    rot.setRotateZXY(mAngle);
+    rot = rot.inverse();
+    pos -= mCtr;
+    pos = pos.transformCoord(rot);
+    if (pos.y < 0.0f) {
+        return false;
+    }
+    if (pos.y > mHeight) {
+        return false;
+    }
+    f32 a, b, c, d, e, f, x, y;
+    e = mPos[0].x;
+    f = mPos[0].z;
+    x = pos.x - e;
+    y = pos.z - f;
+    a = mPos[1].x - e;
+    b = mPos[1].z - f;
+    c = mPos[3].x - e;
+    d = mPos[3].z - f;
+    if (y * a > x * b || y * c < x * d) {
+        return false;
+    }
+    e = mPos[2].x - e;
+    x -= e;
+    f = mPos[2].z - f;
+    y -= f;
+    a -= e;
+    b -= f;
+    c -= e;
+    d -= f;
+    if (y * a < x * b || y * c > x * d) {
+        return false;
+    }
+    return true;
 }
 
 MtVector3 AHShapeBoxRotate::getAngle() const {
     return mAngle;
 }
 
-__attribute__((weak)) void AHShapeBoxRotate::setAngle(const MtVector3& ang) {
-    DDON_STUB("AHShapeBoxRotate::setAngle")
-    /* stub */
+void AHShapeBoxRotate::setAngle(const MtVector3& ang) {
+    MtVector3 angle = ang;
+    for (u32 i = 0; i < 3; i++) {
+        while ((&angle.x)[i] > 3.14159274f) {
+            if ((&angle.x)[i] == (&angle.x)[i] - 6.28318548f) {
+                break;
+            }
+            (&angle.x)[i] -= 6.28318548f;
+        }
+        while ((&angle.x)[i] < -3.14159274f) {
+            if ((&angle.x)[i] == (&angle.x)[i] + 6.28318548f) {
+                break;
+            }
+            (&angle.x)[i] += 6.28318548f;
+        }
+    }
+    mAngle = angle;
 }
 
-inline AHShapeBoxRotate::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-AHShapeBoxRotate::MyDTI AHShapeBoxRotate::DTI("AHShapeBoxRotate", &::AreaHitShape::DTI, 224ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* AHShapeBoxRotate::MyDTI::newInstance() const {
-    DDON_STUB("AHShapeBoxRotate::MyDTI::newInstance")
-    return nullptr;
+MtObject* AHShapeBoxRotate::MyDTI::newInstance() const {
+    return new (16u) AHShapeBoxRotate;
 }
 
 const MtDTI& AHShapeCone::getDTI() const {
@@ -220,14 +514,42 @@ MtUI* AHShapeCone::createUI(MtProperty& prop) {
     return this->AreaHitShape::createUI(prop);
 }
 
-__attribute__((weak)) AreaHitShape& AHShapeCone::operator=(const AreaHitShape& shape) {
-    DDON_STUB("AHShapeCone::operator=")
-    __builtin_unreachable();
+AreaHitShape& AHShapeCone::operator=(const AreaHitShape& shape) {
+    if (shape.getShapeType() == AREAHIT_SHAPE_TYPE_CONE) {
+        const AHShapeCone& cone = static_cast<const AHShapeCone&>(shape);
+        mAngleFlag = cone.mAngleFlag;
+        mCheckAngle = cone.mCheckAngle;
+        mCheckRange = cone.mCheckRange;
+        mCenterPos = cone.mCenterPos;
+        mHeight = cone.mHeight;
+        mName = cone.mName;
+        mTopRadius = cone.mTopRadius;
+        mBottomRadius = cone.mBottomRadius;
+    }
+    return *this;
 }
 
-__attribute__((weak)) bool AHShapeCone::hitCheck(const MtVector3& pos) const {
-    DDON_STUB("AHShapeCone::hitCheck")
-    return {};
+bool AHShapeCone::hitCheck(const MtVector3& pos) const {
+    if (mCenterPos.y > pos.y) {
+        return false;
+    } else {
+        if (pos.y > (mCenterPos.y + mHeight)) {
+            return false;
+        } else {
+            if (((0.0f + ((pos.x - mCenterPos.x) * (pos.x - mCenterPos.x))) + ((pos.z - mCenterPos.z) * (pos.z - mCenterPos.z))) > ((!(mTopRadius > mBottomRadius) ? mBottomRadius : mTopRadius) * (!(mTopRadius > mBottomRadius) ? mBottomRadius : mTopRadius))) {
+                return false;
+            } else {
+                if (mTopRadius != mBottomRadius) {
+                    if (mHeight != 0.0f) {
+                        if (((0.0f + ((pos.x - mCenterPos.x) * (pos.x - mCenterPos.x))) + ((pos.z - mCenterPos.z) * (pos.z - mCenterPos.z))) > (((mTopRadius * ((pos.y - mCenterPos.y) / mHeight)) + (mBottomRadius * (1.0f - ((pos.y - mCenterPos.y) / mHeight)))) * ((mTopRadius * ((pos.y - mCenterPos.y) / mHeight)) + (mBottomRadius * (1.0f - ((pos.y - mCenterPos.y) / mHeight)))))) {
+                            return false;
+                        }
+                    }
+                }
+                return true;
+            }
+        }
+    }
 }
 
 void AHShapeCone::setCenter(const MtVector3& pos) {
@@ -246,12 +568,7 @@ AREAHIT_SHAPE_TYPE_ENUM AHShapeCone::getShapeType() const {
     return AREAHIT_SHAPE_TYPE_CONE;
 }
 
-inline AHShapeCone::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-AHShapeCone::MyDTI AHShapeCone::DTI("AHShapeCone", &::AreaHitShape::DTI, 112ul, 0u, 0u);
-
 MtObject* AHShapeCone::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) AHShapeCone;
 }
 
@@ -270,14 +587,30 @@ MtUI* AHShapeCylinder::createUI(MtProperty& prop) {
     return this->AreaHitShape::createUI(prop);
 }
 
-__attribute__((weak)) AreaHitShape& AHShapeCylinder::operator=(const AreaHitShape& shape) {
-    DDON_STUB("AHShapeCylinder::operator=")
-    __builtin_unreachable();
+AreaHitShape& AHShapeCylinder::operator=(const AreaHitShape& shape) {
+    if (shape.getShapeType() == AREAHIT_SHAPE_TYPE_CYLINDER) {
+        const AHShapeCylinder& cyl = static_cast<const AHShapeCylinder&>(shape);
+        mAngleFlag = cyl.mAngleFlag;
+        mCheckAngle = cyl.mCheckAngle;
+        mCheckRange = cyl.mCheckRange;
+        mCenterPos = cyl.mCenterPos;
+        mHeight = cyl.mHeight;
+        mName = cyl.mName;
+        mRadius = cyl.mRadius;
+    }
+    return *this;
 }
 
-__attribute__((weak)) bool AHShapeCylinder::hitCheck(const MtVector3& pos) const {
-    DDON_STUB("AHShapeCylinder::hitCheck")
-    return {};
+bool AHShapeCylinder::hitCheck(const MtVector3& pos) const {
+    if (mCenterPos.y > pos.y) {
+        return false;
+    } else {
+        if (pos.y > (mCenterPos.y + mHeight)) {
+            return false;
+        } else {
+            return !(((0.0f + ((pos.x - mCenterPos.x) * (pos.x - mCenterPos.x))) + ((pos.z - mCenterPos.z) * (pos.z - mCenterPos.z))) > (mRadius * mRadius));
+        }
+    }
 }
 
 MtVector3 AHShapeCylinder::getCenter() const {
@@ -296,12 +629,7 @@ AREAHIT_SHAPE_TYPE_ENUM AHShapeCylinder::getShapeType() const {
     return AREAHIT_SHAPE_TYPE_CYLINDER;
 }
 
-inline AHShapeCylinder::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-AHShapeCylinder::MyDTI AHShapeCylinder::DTI("AHShapeCylinder", &::AreaHitShape::DTI, 112ul, 0u, 0u);
-
 MtObject* AHShapeCylinder::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) AHShapeCylinder;
 }
 
@@ -309,8 +637,31 @@ const MtDTI& AHShapePolygon::getDTI() const {
     return AHShapePolygon::DTI;
 }
 
-__attribute__((noinline)) AHShapePolygon::~AHShapePolygon() {
-    // Approximate from the ELF
+AHShapePolygon::AHShapePolygon() {
+    mbCreate = false;
+    mbDelete = false;
+    mDelIndex = -1;
+    mHeight = 99.0f;
+    mPosY = 0.0f;
+    mCircleCenter = MtVector3::Zero;
+    mCircleRadSq = 0.0f;
+    mPosList.setAutoDelete(true);
+    mShapeList.setAutoDelete(true);
+    PosUnit* pu0 = new (16u) PosUnit(MtVector3(0.0f, mPosY, 0.0f), 0, 0);
+    PosUnit* pu1 = new (16u) PosUnit(MtVector3(0.0f, mPosY, 111.0f), 0, 0);
+    PosUnit* pu2 = new (16u) PosUnit(MtVector3(111.0f, mPosY, 0.0f), 0, 1);
+    mPosList.add(pu0);
+    mPosList.add(pu1);
+    mPosList.add(pu2);
+    AHShapeTriangle* pTri = new (16u) AHShapeTriangle;
+    pTri->setCorePos(pu2->getPosPtr(), 2);
+    pTri->setSubPos(0, pu0->getPosPtr());
+    pTri->setSubPos(1, pu1->getPosPtr());
+    pTri->setHeight(mHeight);
+    mShapeList.add(pTri);
+}
+
+AHShapePolygon::~AHShapePolygon() {
     if (mPosList.mLength != 0) {
         u32 v0_0 = mPosList.mLength;
         unsigned int i0_3 = 0;
@@ -379,9 +730,24 @@ __attribute__((weak)) AreaHitShape& AHShapePolygon::operator=(const AreaHitShape
     __builtin_unreachable();
 }
 
-__attribute__((weak)) bool AHShapePolygon::hitCheck(const MtVector3& tarPos) const {
-    DDON_STUB("AHShapePolygon::hitCheck")
-    return {};
+bool AHShapePolygon::hitCheck(const MtVector3& tarPos) const {
+    MtVector3 tpos = tarPos - mCircleCenter;
+    if (tpos.lengthSq() > mCircleRadSq) {
+        return false;
+    }
+    if (mPosY > tarPos.y) {
+        return false;
+    }
+    if (tarPos.y > mPosY + mHeight) {
+        return false;
+    }
+    for (u32 i = 0; i < mShapeList.length(); i++) {
+        AHShapeTriangle* pTri = static_cast<AHShapeTriangle*>(mShapeList[i]);
+        if (pTri != nullptr && pTri->hitCheck(tarPos)) {
+            return true;
+        }
+    }
+    return false;
 }
 
 __attribute__((weak)) void AHShapePolygon::makeCircle() {
@@ -403,10 +769,6 @@ AREAHIT_SHAPE_TYPE_ENUM AHShapePolygon::getShapeType() const {
     return AREAHIT_SHAPE_TYPE_DUMMY_04;
 }
 
-inline AHShapePolygon::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-AHShapePolygon::MyDTI AHShapePolygon::DTI("AHShapePolygon", &::AreaHitShape::DTI, 192ul, 0u, 0u);
-
 MtObject* AHShapePolygon::MyDTI::newInstance() const {
     return new (16u) AHShapePolygon;
 }
@@ -415,7 +777,7 @@ const MtDTI& AHShapePolygon::PosUnit::getDTI() const {
     return AHShapePolygon::PosUnit::DTI;
 }
 
-__attribute__((weak)) void AHShapePolygon::PosUnit::createProperty(MtPropertyList& s) {
+void AHShapePolygon::PosUnit::createProperty(MtPropertyList& s) {
 }
 
 MtUI* AHShapePolygon::PosUnit::createUI(MtProperty& prop) {
@@ -429,11 +791,7 @@ AHShapePolygon::PosUnit& AHShapePolygon::PosUnit::operator=(const AHShapePolygon
     return *this;
 }
 
-inline AHShapePolygon::PosUnit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-AHShapePolygon::PosUnit::MyDTI AHShapePolygon::PosUnit::DTI("AHShapePolygon::PosUnit", &::MtObject::DTI, 48ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* AHShapePolygon::PosUnit::MyDTI::newInstance() const {
+MtObject* AHShapePolygon::PosUnit::MyDTI::newInstance() const {
     void* t1 = MtMemoryAllocator::getAllocator(AHShapePolygon::PosUnit::DTI)->memAlloc(sizeof(AHShapePolygon::PosUnit), 16u, AHShapePolygon::PosUnit::DTI.getID());
     // workaround
     AHShapePolygon::PosUnit* t2 = new (t1) AHShapePolygon::PosUnit(*static_cast<AHShapePolygon::PosUnit*>(t1));
@@ -458,9 +816,17 @@ MtUI* AHShapeSphere::createUI(MtProperty& prop) {
     return this->AreaHitShape::createUI(prop);
 }
 
-__attribute__((weak)) AreaHitShape& AHShapeSphere::operator=(const AreaHitShape& shape) {
-    DDON_STUB("AHShapeSphere::operator=")
-    __builtin_unreachable();
+AreaHitShape& AHShapeSphere::operator=(const AreaHitShape& shape) {
+    if (shape.getShapeType() == AREAHIT_SHAPE_TYPE_SPHERE) {
+        const AHShapeSphere& sph = static_cast<const AHShapeSphere&>(shape);
+        mAngleFlag = sph.mAngleFlag;
+        mCheckAngle = sph.mCheckAngle;
+        mCheckRange = sph.mCheckRange;
+        mName = sph.mName;
+        mCenterPos = sph.mCenterPos;
+        mRadius = sph.mRadius;
+    }
+    return *this;
 }
 
 bool AHShapeSphere::hitCheck(const MtVector3& pos) const {
@@ -471,21 +837,17 @@ MtVector3 AHShapeSphere::getCenter() const {
     return mCenterPos;
 }
 
-__attribute__((weak)) void AHShapeSphere::setCenter(const MtVector3& pos) {
-    DDON_STUB("AHShapeSphere::setCenter")
-    /* stub */
+void AHShapeSphere::setCenter(const MtVector3& pos) {
+    MtVector3 buf = getCenter();
+    buf -= pos;
+    this->mCenterPos -= buf;
 }
 
 AREAHIT_SHAPE_TYPE_ENUM AHShapeSphere::getShapeType() const {
     return AREAHIT_SHAPE_TYPE_SPHERE;
 }
 
-inline AHShapeSphere::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-AHShapeSphere::MyDTI AHShapeSphere::DTI("AHShapeSphere", &::AreaHitShape::DTI, 112ul, 0u, 0u);
-
 MtObject* AHShapeSphere::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) AHShapeSphere;
 }
 
@@ -505,9 +867,19 @@ MtUI* AHShapeTriangle::createUI(MtProperty& prop) {
     return this->AreaHitShape::createUI(prop);
 }
 
-__attribute__((weak)) AreaHitShape& AHShapeTriangle::operator=(const AreaHitShape& shape) {
-    DDON_STUB("AHShapeTriangle::operator=")
-    __builtin_unreachable();
+AreaHitShape& AHShapeTriangle::operator=(const AreaHitShape& shape) {
+    if (shape.getShapeType() == AREAHIT_SHAPE_TYPE_DUMMY_07) {
+        const AHShapeTriangle& tri = static_cast<const AHShapeTriangle&>(shape);
+        mAngleFlag = tri.mAngleFlag;
+        mCheckAngle = tri.mCheckAngle;
+        mCheckRange = tri.mCheckRange;
+        mName = tri.mName;
+        mCorePos = tri.mCorePos;
+        mSubPos[0] = tri.mSubPos[0];
+        mSubPos[1] = tri.mSubPos[1];
+        mHeight = tri.mHeight;
+    }
+    return *this;
 }
 
 bool AHShapeTriangle::hitCheck(const MtVector3& pos) const {
@@ -534,11 +906,39 @@ bool AHShapeTriangle::hitCheck(const MtVector3& pos) const {
     }
 }
 
-inline AHShapeTriangle::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-AHShapeTriangle::MyDTI AHShapeTriangle::DTI("AHShapeTriangle", &::AreaHitShape::DTI, 112ul, 0u, 0u);
-
 MtObject* AHShapeTriangle::MyDTI::newInstance() const {
     return new (16u) AHShapeTriangle;
 }
+
+inline AHShapeBox::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+AHShapeBox::MyDTI AHShapeBox::DTI("AHShapeBox", &::AreaHitShape::DTI, 192ul, 0u, 0u);
+
+inline AHShapeBoxRotate::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+AHShapeBoxRotate::MyDTI AHShapeBoxRotate::DTI("AHShapeBoxRotate", &::AreaHitShape::DTI, 224ul, 0u, 0u);
+
+inline AHShapeCylinder::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+AHShapeCylinder::MyDTI AHShapeCylinder::DTI("AHShapeCylinder", &::AreaHitShape::DTI, 112ul, 0u, 0u);
+
+inline AHShapeSphere::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+AHShapeSphere::MyDTI AHShapeSphere::DTI("AHShapeSphere", &::AreaHitShape::DTI, 112ul, 0u, 0u);
+
+inline AHShapeCone::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+AHShapeCone::MyDTI AHShapeCone::DTI("AHShapeCone", &::AreaHitShape::DTI, 112ul, 0u, 0u);
+
+inline AHShapePolygon::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+AHShapePolygon::MyDTI AHShapePolygon::DTI("AHShapePolygon", &::AreaHitShape::DTI, 192ul, 0u, 0u);
+
+inline AHShapePolygon::PosUnit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+AHShapePolygon::PosUnit::MyDTI AHShapePolygon::PosUnit::DTI("AHShapePolygon::PosUnit", &::MtObject::DTI, 48ul, 0u, 0u);
+
+inline AHShapeTriangle::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+AHShapeTriangle::MyDTI AHShapeTriangle::DTI("AHShapeTriangle", &::AreaHitShape::DTI, 112ul, 0u, 0u);
 

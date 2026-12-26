@@ -17,6 +17,7 @@ class MtObject;
 class MtString;
 
 // Declarations
+class CDataLobbyDataMsg;
 class CDataLobbyInfo;
 class CDataLobbyMemberInfo;
 
@@ -28,6 +29,37 @@ using _Sizet = long unsigned int;
 using size_t = _Sizet;
 using u32 = unsigned int;
 using u8 = unsigned char;
+
+class CDataLobbyDataMsg : public CPacketDataBase
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    explicit CDataLobbyDataMsg();
+public:
+    u8 m_ucData[512];  // offset: 0x8
+    static MyDTI DTI;
+};
 
 class CDataLobbyInfo : public CPacketDataBase
 {
@@ -101,6 +133,10 @@ public:
     static MyDTI DTI;
 };
 
+inline void* CDataLobbyDataMsg::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
 inline void* CDataLobbyInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -126,6 +162,14 @@ inline CDataLobbyMemberInfo::CDataLobbyMemberInfo() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../../../MT/MtAllocator.h"
 #include "../../../../MT/MtMemoryAllocator.h"
+
+inline void* CDataLobbyDataMsg::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataLobbyDataMsg::DTI)->memAlloc(sz, align, ::CDataLobbyDataMsg::DTI.::MtDTI::getID());
+}
+
+inline void CDataLobbyDataMsg::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::CDataLobbyDataMsg::DTI)->memFree(p_addr);
+}
 
 inline MtAllocator* CDataLobbyInfo::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataLobbyInfo::DTI);

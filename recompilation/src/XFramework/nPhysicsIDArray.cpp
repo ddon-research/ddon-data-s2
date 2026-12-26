@@ -20,13 +20,22 @@ nPhysics::ID_ARRAY::ID_ARRAY() {
 nPhysics::ID_ARRAY::~ID_ARRAY() {
 }
 
-__attribute__((weak)) void nPhysics::ID_ARRAY::initialize(const u32 num, void* buffer, const u32 buffer_size) {
-    DDON_STUB("nPhysics::ID_ARRAY::initialize")
-    /* stub */
+void nPhysics::ID_ARRAY::initialize(const u32 num, void* buffer, const u32 buffer_size) {
+    mMaxID = num;
+    mValidID = static_cast<u32*>(buffer);
+    memset(buffer, 0, GetNecessaryMemorySize(num));
+    mValidIDIndex = &mValidID[mMaxID];
+    mInvalidID = &mValidIDIndex[mMaxID];
+    mNumValidID = 0;
+    mNumMigratedID = 0;
+    mCreatePosition = 0;
+    mRemovePosition = 0;
+    for (u32 t0 = 0; t0 < mMaxID; t0++) {
+        mInvalidID[t0] = t0;
+    }
 }
 
 u32 nPhysics::ID_ARRAY::create() {
-    // Approximate from the ELF
     if (mCreatePosition == mRemovePosition) {
         if (mNumValidID == 0) {
             u32 t0 = mInvalidID[mCreatePosition];
@@ -57,7 +66,6 @@ u32 nPhysics::ID_ARRAY::create() {
 }
 
 void nPhysics::ID_ARRAY::remove(const u32 id) {
-    // Approximate from the ELF
     u32 j0;
     u32 j1;
     u32 j2;
@@ -91,32 +99,20 @@ void nPhysics::ID_ARRAY::remove(const u32 id) {
 }
 
 void nPhysics::ID_ARRAY::migrate(const u32 id) {
-    // Approximate from the ELF
-    u32* j0;
-    u32* j1;
-    u32 t0 = mNumValidID;
-    mNumValidID = t0 - 1u;
+    mNumValidID--;
     if (mNumValidID != 0) {
-        u32 t1 = mValidID[t0 - 1u];
-        u32 t2 = mValidIDIndex[id];
-        mValidID[t2] = t1;
-        mValidIDIndex[t1] = t2;
-        j0 = mValidID;
-        j1 = mValidIDIndex;
-    } else {
-        u32* t3 = mValidIDIndex;
-        j0 = mValidID;
-        j1 = t3;
+        u32 valid_id = mValidID[mNumValidID];
+        u32 invalid_index = mValidIDIndex[id];
+        mValidID[invalid_index] = valid_id;
+        mValidIDIndex[valid_id] = invalid_index;
     }
-    u32 t4 = mMaxID;
-    u32 t5 = mNumMigratedID;
-    j0[(t4 - t5) - 1u] = id;
-    j1[id] = (t4 - t5) - 1u;
-    mNumMigratedID = mNumMigratedID + 1u;
+    u32 migrated_index = mMaxID - 1 - mNumMigratedID;
+    mValidID[migrated_index] = id;
+    mValidIDIndex[id] = migrated_index;
+    mNumMigratedID++;
 }
 
 void nPhysics::ID_ARRAY::restore(const u32 id) {
-    // Approximate from the ELF
     if (mNumMigratedID > 1u) {
         u32 t0 = mValidIDIndex[id];
         u32 t1 = mValidID[mMaxID - mNumMigratedID];
@@ -136,7 +132,6 @@ void nPhysics::ID_ARRAY::restore(const u32 id) {
 }
 
 void nPhysics::ID_ARRAY::clear() {
-    // Approximate from the ELF
     mNumValidID = 0;
     mNumMigratedID = 0;
     mCreatePosition = 0;

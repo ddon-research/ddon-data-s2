@@ -206,27 +206,43 @@ class cMenuUpdateCommunityList;
 class cNetGameServer;
 class cPcTouchAction;
 class cPlDeadFlow;
+class cTalkStateAreaMaster;
+class cTalkStateBazaar;
+class cTalkStateBoxGacha;
+class cTalkStateGacha;
+class cTalkStatePartnerPawn;
+class cTalkStatePartyMake;
+class cTalkStatePawnRevive;
+class cTalkStateTraningRoom;
 class cpOmKeep;
 class cpOmRim;
 namespace nMenu { struct MENU_PARTS; }
+namespace nSessionManager { class cNetSessionManager; }
 class sInputManager;
 class uGUIAreaMaster;
 class uGUIArisenCard;
 class uGUICharacter;
 class uGUICharacterEditPopCard;
+class uGUIClanEditCommon;
 class uGUIClanEditInputName;
 class uGUIClanEditInputNickname;
+class uGUIClanList;
+class uGUIClanMemberSelect;
 class uGUIClanScout;
 class uGUIClanScoutEntry;
 class uGUIClanSearch;
+class uGUIClanSearchFilter;
 class uGUIClanStatus;
 class uGUICommunityList;
+class uGUIEmblemEdit;
 class uGUIEntryBoard;
 class uGUIEntryBoardInfo;
 class uGUIEntryBoardRecruit;
+class uGUIEntryBoardSearch;
 class uGUIFreeGroupChat;
 class uGUIGameMenu;
 class uGUIMail;
+class uGUIMailCreate;
 class uGUIMailDetail;
 class uGUIMissionInfo;
 class uGUINewspaper;
@@ -235,9 +251,13 @@ class uGUIPartyList;
 class uGUIPawnReview;
 class uGUIPopPartyList;
 class uGUIPopPawnList;
+class uGUIPopPlayerSearch;
 class uGUIPopProfile;
+class uGUIPopRimStone;
 class uGUIPopTopSel;
+class uGUIQuestBoard;
 class uGUIQuickPartyCancel;
+class uGUIRankingBoard;
 class uGUIRetry;
 class uGUIRimStone;
 class uGUIServerSelectBase;
@@ -255,35 +275,67 @@ using u32 = unsigned int;
 
 class sMenu : public cSystem
 {
+    friend class cMenuApplyClan;
+    friend class cMenuBlackList;
+    friend class cMenuClanApplyList;
+    friend class cMenuClanDirectInvitedList;
     friend class cMenuClanInfoDisp;
+    friend class cMenuClanInviteList;
+    friend class cMenuClanInvitedList;
+    friend class cMenuClanJoinReqList;
+    friend class cMenuClanMemberList;
+    friend class cMenuClanScoutEntryList;
+    friend class cMenuCreateClan;
+    friend class cMenuEntryBoardItem;
+    friend class cMenuEntryBoardMember;
+    friend class cMenuGetCharacterName;
     friend class cMenuKeyConfig;
+    friend class cMenuLostPawnList;
     friend class cMenuMyPawnList;
+    friend class cMenuPawnReqList;
+    friend class cMenuPawnReqMenu;
     friend class cMenuPawnSearch;
     friend class cMenuReadyCheck;
     friend class cMenuRentalPawnList;
     friend class cNetGameServer;
     friend class cPcTouchAction;
     friend class cPlDeadFlow;
+    friend class cTalkStateAreaMaster;
+    friend class cTalkStateBazaar;
+    friend class cTalkStateBoxGacha;
+    friend class cTalkStateGacha;
+    friend class cTalkStatePartnerPawn;
+    friend class cTalkStatePartyMake;
+    friend class cTalkStatePawnRevive;
+    friend class cTalkStateTraningRoom;
     friend class cpOmKeep;
     friend class cpOmRim;
+    friend class nSessionManager::cNetSessionManager;
     friend class sInputManager;
     friend class uGUIAreaMaster;
     friend class uGUIArisenCard;
     friend class uGUICharacter;
     friend class uGUICharacterEditPopCard;
+    friend class uGUIClanEditCommon;
     friend class uGUIClanEditInputName;
     friend class uGUIClanEditInputNickname;
+    friend class uGUIClanList;
+    friend class uGUIClanMemberSelect;
     friend class uGUIClanScout;
     friend class uGUIClanScoutEntry;
     friend class uGUIClanSearch;
+    friend class uGUIClanSearchFilter;
     friend class uGUIClanStatus;
     friend class uGUICommunityList;
+    friend class uGUIEmblemEdit;
     friend class uGUIEntryBoard;
     friend class uGUIEntryBoardInfo;
     friend class uGUIEntryBoardRecruit;
+    friend class uGUIEntryBoardSearch;
     friend class uGUIFreeGroupChat;
     friend class uGUIGameMenu;
     friend class uGUIMail;
+    friend class uGUIMailCreate;
     friend class uGUIMailDetail;
     friend class uGUIMissionInfo;
     friend class uGUINewspaper;
@@ -292,9 +344,13 @@ class sMenu : public cSystem
     friend class uGUIPawnReview;
     friend class uGUIPopPartyList;
     friend class uGUIPopPawnList;
+    friend class uGUIPopPlayerSearch;
     friend class uGUIPopProfile;
+    friend class uGUIPopRimStone;
     friend class uGUIPopTopSel;
+    friend class uGUIQuestBoard;
     friend class uGUIQuickPartyCancel;
+    friend class uGUIRankingBoard;
     friend class uGUIRetry;
     friend class uGUIRimStone;
     friend class uGUIServerSelectBase;
@@ -1072,6 +1128,56 @@ inline cMenuKeyConfigCopyCategory* sMenu::getMenuKeyConfigCopyCategory() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline cMenuClanMemberList* sMenu::getMenuClanMemberList() {
+    return &mMenuClanMemberList;
+}
+
+inline cMenuDispStatus* sMenu::getMenuDispStatus() {
+    return &mMenuDispStatus;
+}
+
+inline cMenuEntryBoardItem* sMenu::getMenuEntryBoardItem() {
+    // unproven
+    return &mMenuEntryBoardItem;
+}
+
+inline cMenuMyPawnList* sMenu::getMenuMyPawnList() {
+    return &mMyPawnList;
+}
+
+inline cMenuOnlineShop* sMenu::getMenuOnlineShop() {
+    return &mMenuOnlineShop;
+}
+
+inline cMenuPartyManager* sMenu::getMenuPartyManager() {
+    // unproven
+    return &mPartyManager;
+}
+
+inline cMenuPawnManager* sMenu::getMenuPawnManager() {
+    return &mPawnManager;
+}
+
+inline cMenuQuickMatch* sMenu::getMenuQuickMatch() {
+    return &mQuickMatch;
+}
+
+inline cMenuRentalPawnList* sMenu::getMenuRentalPawnList() {
+    return &this->mRentalPawnList;
+}
+
+inline cMenuSearchFilter* sMenu::getMenuSearchFilter() {
+    return &mSearchFilter;
+}
+
+inline cMenuSubMenu* sMenu::getMenuSubMenu() {
+    return &mMenuSubMenu;
+}
+
+inline cMenuTreasuresLot* sMenu::getMenuTreasuresLot() {
+    return &mMenuTreasuresLot;
+}
 
 inline MtAllocator* sMenu::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::sMenu::DTI);

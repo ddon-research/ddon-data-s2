@@ -130,6 +130,22 @@ inline uAimCheck::AIM_TYPE uAimCheck::getAimType() const {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cpWorkRate.h"
+
+inline MtAllocator* uAimCheck::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uAimCheck::DTI);
+}
+
+inline void* uAimCheck::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uAimCheck::DTI.getID());
+}
+
+inline uAimCheck::uAimCheck() : mAimType(AIM_NONE), mIsActive(false), mpOwner(nullptr), mpTarget(nullptr), mAimFlag(0), mAimFlagOld(0), mAimPos(0.0f), mAimOfs0(0.0f), mAimOfs1(0.0f), mAimRad(0.0f), mJoint(-1), mAimVec(0.0f), mHitCnt(0u), mFilter(0u), mPrioDot(0.0f), mRadiusRate(0.0f), mAimLength(3.40282347e+38f), mpNode(nullptr) {
+    mIsAimCheck = true;
+    if (cpWorkRate* pWorkRate = getWorkRatePtr()) {
+        pWorkRate->setTypeBit(39u);
+    }
+}
 
 inline void uAimCheck::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uAimCheck::DTI)->memFree(p_addr);

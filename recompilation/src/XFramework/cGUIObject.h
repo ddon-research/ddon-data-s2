@@ -33,6 +33,7 @@ class MtVector3;
 class MtVector4;
 class cGUIFontFilter;
 class cGUIInstAnimation;
+class cGUIUtility;
 namespace nDraw { class VertexBuffer; }
 namespace nGUI { struct ANIMATION; }
 namespace nGUI { struct BufferObject; }
@@ -53,16 +54,27 @@ class uGUI;
 class uGUIAnnounce;
 class uGUIBase;
 class uGUIBrowserBG;
+class uGUICharacterEdit;
+class uGUIChat;
 class uGUIClanEditBase;
+class uGUIClanStatus;
 class uGUIClanStatusBase;
 class uGUIExHint;
+class uGUIGameMenu;
+class uGUIGauge;
+class uGUIGaugeArts;
 class uGUIGaugeNpc;
 class uGUIInputText;
+class uGUIItem01;
 class uGUIKeyConfig;
+class uGUIMap;
 class uGUIMyRoomPopup;
 class uGUIQuestActive;
 class uGUIQuestList;
+class uGUIQueueAnnouncePawn;
+class uGUIQueueAnnounceQuestAllClear;
 class uGUISkill;
+class uGUITitle;
 
 // Declarations
 class cGUIObj2D;
@@ -94,9 +106,13 @@ class cGUIObject : public MtObject
     friend class cGUIObjChildAnimationRoot;
     friend class cGUIObjMessage;
     friend class cGUIObjRoot;
+    friend class cGUIObjScissorMask;
+    friend class cGUIObjText;
     friend class cGUIObjTexture;
+    friend class cGUIUtility;
     friend class uGUIBase;
     friend class uGUIBrowserBG;
+    friend class uGUIGauge;
 public:
     class MyDTI;
 public:
@@ -248,6 +264,8 @@ private:
 class cGUIObj2D : public cGUIObject
 {
     friend class uGUIBase;
+    friend class uGUIBrowserBG;
+    friend class uGUIGaugeArts;
 public:
     class MyDTI;
 public:
@@ -337,6 +355,7 @@ class cGUIObjColorAdjust : public cGUIObject
 {
     friend class uGUIAnnounce;
     friend class uGUIGaugeNpc;
+    friend class uGUIQueueAnnounceQuestAllClear;
 public:
     class MyDTI;
 public:
@@ -388,15 +407,20 @@ public:
 class cGUIObjMessage : public cGUIObj2D
 {
     friend class uGUIBase;
+    friend class uGUICharacterEdit;
+    friend class uGUIChat;
     friend class uGUIClanEditBase;
+    friend class uGUIClanStatus;
     friend class uGUIClanStatusBase;
     friend class uGUIExHint;
+    friend class uGUIGameMenu;
     friend class uGUIInputText;
     friend class uGUIKeyConfig;
     friend class uGUIMyRoomPopup;
     friend class uGUIQuestActive;
     friend class uGUIQuestList;
     friend class uGUISkill;
+    friend class uGUITitle;
 public:
     class MyDTI;
 public:
@@ -552,6 +576,7 @@ private:
     u32 mIconColorType : 2;  // offset: 0x130
     u32 mAutoWrap : 2;  // offset: 0x130
     u32 mResolutionAdjust : 4;  // offset: 0x130
+    u32 : 8;
     s32 mLineSpace : 16;  // offset: 0x134
     s32 mLetterSpace : 16;  // offset: 0x134
     u32 mMessageId;  // offset: 0x138
@@ -621,6 +646,8 @@ class cGUIObjPolygon : public cGUIObj2D
 {
     friend class uGUIBase;
     friend class uGUIInputText;
+    friend class uGUIItem01;
+    friend class uGUIMap;
 public:
     enum VERTEX
     {
@@ -721,6 +748,7 @@ class cGUIObjRoot : public cGUIObject
 {
     friend class cGUIInstAnimation;
     friend class cGUIObjChildAnimationRoot;
+    friend class cGUIObjMessage;
 public:
     class MyDTI;
 public:
@@ -845,6 +873,7 @@ private:
     u32 mEnableScissor : 1;  // offset: 0xc4
     u32 mUpdateSize : 1;  // offset: 0xc4
     u32 mEnabledScissor : 1;  // offset: 0xc4
+    u32 : 29;
     MtSize mSize;  // offset: 0xc8
     MtRect mScissorRect;  // offset: 0xd0
     MtRect mParentScissorRect;  // offset: 0xe0
@@ -1066,6 +1095,9 @@ public:
 
 class cGUIObjChildAnimationRoot : public cGUIObjNull
 {
+    friend class cGUIObjRoot;
+    friend class uGUIGauge;
+    friend class uGUIQueueAnnouncePawn;
 public:
     class MyDTI;
 public:
@@ -1134,6 +1166,9 @@ public:
 
 inline void* cGUIObj2D::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline cGUIObj2D::~cGUIObj2D() {
 }
 
 inline f32 cGUIObj2D::getPositionX() const {
@@ -1254,12 +1289,20 @@ inline u32 cGUIObjMessage::getLetterVAlign() const {
     return this->mLetterVAlign;
 }
 
+inline s32 cGUIObjMessage::getLineSpace() const {
+    return this->mLineSpace;
+}
+
 inline u32 cGUIObjMessage::getMessageId() const {
     return this->mMessageId;
 }
 
 inline MT_CTSTR cGUIObjMessage::getMessageIndexName() const {
     return this->mpMessageIndexName;
+}
+
+inline MtSize cGUIObjMessage::getFontSize() const {
+    return this->mFontSize;
 }
 
 inline const MtFloat2 cGUIObjMessage::getSize() const {
@@ -1280,6 +1323,9 @@ inline f32 cGUIObjMessage::getMessageWidth() const {
 
 inline f32 cGUIObjMessage::getMessageHeight() const {
     return this->mMsgHeight;
+}
+
+inline cGUIObjNull::~cGUIObjNull() {
 }
 
 inline f32 cGUIObjNull::getScaleX() const {
@@ -1311,6 +1357,13 @@ inline u32 cGUIObjPolygon::getBlendState() const {
 }
 
 inline const MtFloat2 cGUIObjPolygon::getSize() const {
+    return this->mSize;
+}
+
+inline cGUIObjScissorMask::~cGUIObjScissorMask() {
+}
+
+inline MtSize cGUIObjScissorMask::getSize() const {
     return this->mSize;
 }
 
@@ -1346,6 +1399,10 @@ inline u32 cGUIObject::getPriority() const {
     return this->mPriority;
 }
 
+inline rGUI* cGUIObject::getResource() const {
+    return this->mpResource;
+}
+
 inline void cGUIObject::setLoop(bool v) {
     this->mAttr = !v ? (this->mAttr & 0xFFFFFFFBu) : (this->mAttr | 4u);
 }
@@ -1362,6 +1419,10 @@ inline u32 cGUIObject::getLoopStartFrame() const {
     return this->mLoopStartFrame;
 }
 
+inline f32 cGUIObject::getCurrentFrame() const {
+    return this->mCurrentFrame;
+}
+
 inline cGUIObject* cGUIObject::getNext() const {
     return this->mpNext;
 }
@@ -1369,6 +1430,205 @@ inline cGUIObject* cGUIObject::getNext() const {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+#include "nGUIDraw.h"
+
+#include <string.h>
+inline const MtVector4& cGUIObj2D::getPosition() const {
+    // unproven
+    return mPosition;
+}
+
+inline cGUIObject* cGUIObjChildAnimationRoot::getChildAnimationObjectFromId(u32 id) const {
+    return mpChildRoot != nullptr ? mpChildRoot->getObjectFromId(id) : nullptr;
+}
+
+inline bool cGUIObjChildAnimationRoot::isDeleteObjectBuffer() const {
+    return mDelete_pObjectBuffer;
+}
+
+inline void cGUIObjChildAnimationRoot::setDeleteObjectBuffer(bool IsDelete) {
+    mDelete_pObjectBuffer = IsDelete;
+}
+
+inline void cGUIObjChildAnimationRoot::setInstanceId(u32 id) {
+    if (mpChildRoot != nullptr) {
+        mpChildRoot->setInstanceId(id);
+    }
+}
+
+__attribute__((used)) inline void cGUIObjColorAdjust::setAmbientColor(const MtColor& color) {
+    mAmbientColor.rgba = color.rgba;
+}
+
+__attribute__((used)) inline MtColor cGUIObjMessage::getColor() const {
+    // unproven
+    return mColor;
+}
+
+__attribute__((used)) inline s32 cGUIObjMessage::getLetterSpace() const {
+    // unproven
+    return mLetterSpace;
+}
+
+__attribute__((used)) inline bool cGUIObjMessage::isAutoScale() const {
+    // unproven
+    return (mMsgAttr & ATTR_AUTO_SCALE_W) != 0;
+}
+
+inline void cGUIObjMessage::setAnalyzeTag(bool e) {
+    if (e) {
+        mMsgAttr |= ATTR_ANALYZE_TAG;
+    } else {
+        mMsgAttr &= ~ATTR_ANALYZE_TAG;
+    }
+}
+
+inline void cGUIObjMessage::setMessage(MT_CTSTR msg) {
+    if (msg == nullptr) {
+        clearMessage();
+    } else {
+        setMessage(msg, strlen(msg));
+    }
+}
+
+inline void cGUIObjPolygon::applyMask(nGUI::Draw& drawObj) {
+    drawObj.applyMask(mMaskType);
+}
+
+inline bool cGUIObjRoot::isRequestCreateDrawList() const {
+    return (mRootAttr & ATTR_CREATE_DRAW_LIST) != 0;
+}
+
+inline bool cGUIObjRoot::isUpdateRootMatrix() const {
+    return (mRootAttr & ATTR_UPDATE_ROOT_MATRIX) != 0;
+}
+
+inline void cGUIObjRoot::requestCreateDrawList() {
+    mRootAttr |= ATTR_CREATE_DRAW_LIST;
+}
+
+inline void cGUIObjRoot::setRequestCreateDrawList(bool v) {
+    if (v) {
+        mRootAttr |= ATTR_CREATE_DRAW_LIST;
+    } else {
+        mRootAttr &= ~ATTR_CREATE_DRAW_LIST;
+    }
+}
+
+inline void cGUIObjRoot::setUpdateRootMatrix(bool v) {
+    if (v) {
+        mRootAttr |= ATTR_UPDATE_ROOT_MATRIX;
+    } else {
+        mRootAttr &= ~ATTR_UPDATE_ROOT_MATRIX;
+    }
+}
+
+inline bool cGUIObjScissorMask::isUpdateSize() const {
+    return mUpdateSize;
+}
+
+inline void cGUIObjScissorMask::setUpdateSize(bool v) {
+    mUpdateSize = v;
+}
+
+inline bool cGUIObjText::isTypingCodeEvent() const {
+    return (mTextAttr & ATTR_TYPING_CODE_EVENT) != 0;
+}
+
+inline void cGUIObjText::resetRequest() {
+    mTextAttr &= ~ATTR_REQUEST_MASK;
+}
+
+inline MtAllocator* cGUIObjTextureSet::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::cGUIObjTextureSet::DTI);
+}
+
+inline u32 cGUIObject::getParentResolutionAdjust() const {
+    return mParentResolutionAdjust;
+}
+
+inline uGUI* cGUIObject::getUnit() {
+    return mpUnit;
+}
+
+inline bool cGUIObject::is3D() const {
+    // unproven
+    return (mAttr & ATTR_3D) != 0;
+}
+
+inline bool cGUIObject::isDeleteChild() const {
+    return mDeleteChild;
+}
+
+inline bool cGUIObject::isDrawable() const {
+    return (mAttr & ATTR_DRAWABLE) != 0;
+}
+
+inline bool cGUIObject::isExecuteMsg() const {
+    return (mAttr & ATTR_EXECUTE_MSG) != 0;
+}
+
+inline bool cGUIObject::isUpdateMatrix() const {
+    return (mAttr & ATTR_UPDATE_MATRIX) != 0;
+}
+
+inline bool cGUIObject::isUpdateParentMatrix() const {
+    return (mAttr & ATTR_UPDATE_PARENT_MATRIX) != 0;
+}
+
+__attribute__((used)) inline bool cGUIObject::isVisible() const {
+    return (mAttr & 1u) != 0;
+}
+
+inline void cGUIObject::setAutoClear(bool e) {
+    if (e) {
+        mAttr |= 32u;
+    } else {
+        mAttr &= ~32u;
+    }
+}
+
+inline void cGUIObject::setExecuteMsg(bool v) {
+    if (v) {
+        mAttr |= ATTR_EXECUTE_MSG;
+    } else {
+        mAttr &= ~ATTR_EXECUTE_MSG;
+    }
+}
+
+inline void cGUIObject::setPlayable(bool v) {
+    // unproven
+    if (v) {
+        mAttr |= ATTR_PLAYABLE;
+    } else {
+        mAttr &= ~ATTR_PLAYABLE;
+    }
+}
+
+inline void cGUIObject::setUpdateMatrix(bool v) {
+    if (v) {
+        mAttr |= ATTR_UPDATE_MATRIX;
+    } else {
+        mAttr &= ~ATTR_UPDATE_MATRIX;
+    }
+}
+
+inline void cGUIObject::setUpdateMatrixOld(bool v) {
+    if (v) {
+        mAttr |= ATTR_UPDATE_MATRIX_OLD;
+    } else {
+        mAttr &= ~ATTR_UPDATE_MATRIX_OLD;
+    }
+}
+
+inline void cGUIObject::setUpdateParentMatrix(bool v) {
+    if (v) {
+        mAttr |= ATTR_UPDATE_PARENT_MATRIX;
+    } else {
+        mAttr &= ~ATTR_UPDATE_PARENT_MATRIX;
+    }
+}
 
 inline void cGUIObj2D::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cGUIObj2D::DTI)->memFree(p_addr);
@@ -1376,6 +1636,10 @@ inline void cGUIObj2D::operator delete(void* p_addr) {
 
 inline void* cGUIObjChildAnimationRoot::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cGUIObjChildAnimationRoot::DTI)->memAlloc(sz, align, ::cGUIObjChildAnimationRoot::DTI.::MtDTI::mID);
+}
+
+inline void cGUIObjChildAnimationRoot::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cGUIObjChildAnimationRoot::DTI)->memFree(p_addr);
 }
 
 inline void cGUIObjColorAdjust::operator delete(void* p_addr) {
@@ -1394,6 +1658,14 @@ inline void* cGUIObjPolygon::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cGUIObjPolygon::DTI)->memAlloc(sz, align, ::cGUIObjPolygon::DTI.::MtDTI::mID);
 }
 
+inline void cGUIObjPolygon::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cGUIObjPolygon::DTI)->memFree(p_addr);
+}
+
+inline void cGUIObjRoot::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cGUIObjRoot::DTI)->memFree(p_addr);
+}
+
 inline void* cGUIObjScissorMask::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cGUIObjScissorMask::DTI)->memAlloc(sz, align, ::cGUIObjScissorMask::DTI.::MtDTI::mID);
 }
@@ -1404,6 +1676,10 @@ inline void cGUIObjScissorMask::operator delete(void* p_addr) {
 
 inline void cGUIObjText::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cGUIObjText::DTI)->memFree(p_addr);
+}
+
+inline void cGUIObjTexture::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cGUIObjTexture::DTI)->memFree(p_addr);
 }
 
 inline MtAllocator* cGUIObject::getAllocator() {

@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUIPopItemSelect.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -17,6 +18,9 @@
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
 #include "nCharacterData.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -40,7 +44,6 @@ void* uGUIPopItemSelect::operator new(size_t sz, u32 align) {
 }
 
 uGUIPopItemSelect::~uGUIPopItemSelect() {
-    // Approximate from the ELF
     if (mpGMDRes != nullptr) {
         mpGMDRes->release();
         mpGMDRes = nullptr;
@@ -90,24 +93,41 @@ void uGUIPopItemSelect::setData(u32 bag_type, u32 job_id, u32 lv, u32 sex_type, 
     mIsMirage = is_mirage;
 }
 
-__attribute__((weak)) cItemParam* uGUIPopItemSelect::getSelectedItem() {
-    DDON_STUB("uGUIPopItemSelect::getSelectedItem")
-    return nullptr;
+cItemParam* uGUIPopItemSelect::getSelectedItem() {
+    if (mList.mListCtrl.mListPos < mList.mListCtrl.mInfoArray.mLength) {
+        cListInfo* pInfo = static_cast<cListInfo*>(mList.mListCtrl.mInfoArray.getBuffer()[static_cast<int>(mList.mListCtrl.mListPos)]);
+        if (pInfo != nullptr) {
+            return pInfo->mpParam;
+        } else {
+            return nullptr;
+        }
+    } else {
+        return nullptr;
+    }
 }
 
-__attribute__((weak)) cItemParam* uGUIPopItemSelect::getMouseOverItem() {
-    DDON_STUB("uGUIPopItemSelect::getMouseOverItem")
+cItemParam* uGUIPopItemSelect::getMouseOverItem() {
+    cControl* pCtrl = mList.mListCtrl.getCtrl();
+    if (pCtrl != nullptr && pCtrl->isMouseOver()) {
+        cListInfo* pInfo = getListInfo(pCtrl->getMouseOverPos());
+        if (pInfo != nullptr) {
+            return pInfo->mpParam;
+        }
+    }
     return nullptr;
 }
 
 nCharacterData::ITEM_BAG_TYPE uGUIPopItemSelect::getBagType() {
-    // Approximate from the ELF
     if (mList.mListCtrl.mListPos < mList.mListCtrl.mInfoArray.mLength) {
-        if (mList.mListCtrl.mInfoArray.mpArray[static_cast<int>(mList.mListCtrl.mListPos)] != nullptr) {
-            return static_cast<nCharacterData::ITEM_BAG_TYPE>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mList.mListCtrl.mInfoArray.mpArray[static_cast<int>(mList.mListCtrl.mListPos)]) + 48));
+        cListInfo* pInfo = static_cast<cListInfo*>(mList.mListCtrl.mInfoArray.getBuffer()[static_cast<int>(mList.mListCtrl.mListPos)]);
+        if (pInfo != nullptr) {
+            return pInfo->mBagType;
+        } else {
+            return nCharacterData::ITEM_BAG_TYPE_PL;
         }
+    } else {
+        return nCharacterData::ITEM_BAG_TYPE_PL;
     }
-    return nCharacterData::ITEM_BAG_TYPE_PL;
 }
 
 nCharacterData::ITEM_BAG_TYPE uGUIPopItemSelect::getSelectBagType() {
@@ -119,7 +139,6 @@ void uGUIPopItemSelect::setGuideItemDetail(bool isDisp) {
 }
 
 void uGUIPopItemSelect::begin() {
-    // Approximate from the ELF
     u16 t0 = mpEquipData->getEquip(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 2280), static_cast<u8>(mIsMirage), false);
     mIsEnableOff = false;
     if (t0 != 0) {
@@ -150,7 +169,7 @@ void uGUIPopItemSelect::begin() {
     mList.mListCtrl.clearInfo();
 }
 
-__attribute__((weak)) void uGUIPopItemSelect::setFlowId(u32 flow_id) {
+void uGUIPopItemSelect::setFlowId(u32 flow_id) {
     mFlowId = flow_id;
     if (mpDecideCtrl != nullptr) {
         mpDecideCtrl->mCtrlF = mpDecideCtrl->mCtrlF | 8u;
@@ -238,9 +257,17 @@ void uGUIPopItemSelect::moveEvent() {
     }
 }
 
-__attribute__((weak)) void uGUIPopItemSelect::updateMove() {
-    DDON_STUB("uGUIPopItemSelect::updateMove")
-    /* stub */
+void uGUIPopItemSelect::updateMove() {
+    if (mFlowId != 1) {
+        return;
+    }
+    mMain.mClose.update();
+    mMain.mToggle.update();
+    mMain.mGuide.update();
+    for (u32 i = 0; i < 30; i++) {
+        mList.mList[i].mIcon.update();
+    }
+    mList.mListCtrl.update(getDeltaTime());
 }
 
 void uGUIPopItemSelect::updateExit() {
@@ -262,9 +289,28 @@ __attribute__((weak)) void uGUIPopItemSelect::addInfo(cItemParam* pParam, nChara
     /* stub */
 }
 
-__attribute__((weak)) void uGUIPopItemSelect::addInfo(uGUIPopItemSelect::cListInfo* pInfo) {
-    DDON_STUB("uGUIPopItemSelect::addInfo")
-    /* stub */
+void uGUIPopItemSelect::addInfo(uGUIPopItemSelect::cListInfo* pInfo) {
+    if (pInfo == nullptr) {
+        return;
+    }
+    u32 t0 = mList.mListCtrl.mInfoArray.mLength;
+    pInfo->mTopPos = static_cast<float>(mList.mOffset * (t0 / 5u));
+    pInfo->mBottomPos = static_cast<float>(mList.mOffset) + static_cast<float>(mList.mOffset * (t0 / 5u));
+    u32 t1 = mList.mListCtrl.mInfoArray.mBufsiz;
+    if (t0 < t1) {
+        mList.mListCtrl.mInfoArray.mLength = t0 + 1u;
+        mList.mListCtrl.mInfoArray.mpArray[t0] = static_cast<MtObject*>(pInfo);
+    } else {
+        void* t2 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(t1 + 32u) * 8, 16u);
+        memset(t2, 0, static_cast<size_t>(t1 + 32u) * 8);
+        memcpy(t2, static_cast<const void*>(mList.mListCtrl.mInfoArray.mpArray), static_cast<size_t>(mList.mListCtrl.mInfoArray.mLength) * 8);
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mList.mListCtrl.mInfoArray.mpArray));
+        mList.mListCtrl.mInfoArray.mpArray = static_cast<MtObject* *>(t2);
+        mList.mListCtrl.mInfoArray.mBufsiz = t1 + 32u;
+        u32 t3 = mList.mListCtrl.mInfoArray.mLength;
+        mList.mListCtrl.mInfoArray.mLength = t3 + 1u;
+        mList.mListCtrl.mInfoArray.mpArray[t3] = static_cast<MtObject*>(pInfo);
+    }
 }
 
 __attribute__((weak)) void uGUIPopItemSelect::setupListItem(uGUIBase::cScrollListItemBase* pItemBase, uGUIBase::cScrollListInfoBase* pInfoBase, u32 index) {
@@ -290,7 +336,6 @@ __attribute__((weak)) bool uGUIPopItemSelect::isStoragePossible(cItemParam* pPar
 }
 
 u32 uGUIPopItemSelect::getStorageEmptyNum() {
-    // Approximate from the ELF
     if (mMain.mToggle.mValue != 0) {
         sItemManager::cItemBag* pBox = sItemManager::getInstance()->setLinkItem(nCharacterData::ITEM_BAG_TYPE_STORAGE);
         if (pBox != nullptr) {
@@ -563,7 +608,6 @@ u32 uGUIPopItemSelect::evCtrlToggle(cControl::Message* msg) {
 }
 
 u32 uGUIPopItemSelect::evCtrlMouseClick(cControl::Message* msg) {
-    // Approximate from the ELF
     if (msg != nullptr) {
         msg->changeSE = 0;
         u32 t0 = mFlowId;
@@ -675,7 +719,7 @@ const MtDTI& uGUIPopItemSelect::cListInfo::getDTI() const {
     return uGUIPopItemSelect::cListInfo::DTI;
 }
 
-__attribute__((weak)) void uGUIPopItemSelect::cListInfo::addMouseTouchList(cControl* pCtrl, s32 pos) {
+void uGUIPopItemSelect::cListInfo::addMouseTouchList(cControl* pCtrl, s32 pos) {
     if (mpItem != nullptr) {
         static_cast<cListItem*>(mpItem)->mIcon.addMouseTouchList(pCtrl, pos, -1);
     }

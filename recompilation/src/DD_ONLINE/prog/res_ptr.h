@@ -5,9 +5,6 @@
 
 // Forward declarations
 class cResource;
-class cWSCEpv;
-class cWSCSound;
-class cWSCSoundRnd;
 
 // Declarations
 class cResPtrBase;
@@ -19,9 +16,6 @@ using MT_CTSTR = const MT_CHAR*;
 
 class cResPtrBase
 {
-    friend class cWSCEpv;
-    friend class cWSCSound;
-    friend class cWSCSoundRnd;
 public:
     cResPtrBase();
     ~cResPtrBase();
@@ -59,6 +53,25 @@ inline cResPtrBase::cResPtrBase() {
 }
 
 template <typename T>
+inline T* res_ptr<T>::getResPtr() {
+    return mpPtr;
+}
+
+template <typename T>
+inline bool res_ptr<T>::isNull() const {
+    return mpPtr == nullptr;
+}
+
+template <typename T>
+inline bool res_ptr<T>::isResUsage() const {
+    const T* p_res = mpPtr;
+    if (p_res != nullptr) {
+        return p_res->isUsage();
+    }
+    return false;
+}
+
+template <typename T>
 inline res_ptr<T>::res_ptr() {
     mpPtr = nullptr;
 }
@@ -72,6 +85,12 @@ template <typename T>
 inline res_ptr<T>::res_ptr(T* src) {
     mpPtr = nullptr;
     setPtr(src);
+}
+
+template <typename T>
+inline res_ptr<T>& res_ptr<T>::operator=(T* pRes) {
+    setPtr(pRes);
+    return *this;
 }
 
 template <typename T>

@@ -76,3 +76,7 @@ private:
     f32 mCurrentEnvTime;  // offset: 0x28
     UpdateFunc mpUpdateFunc;  // offset: 0x30
 };
+
+inline MtOscillator::~MtOscillator() {
+    // unproven
+}

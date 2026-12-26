@@ -31,6 +31,7 @@ class uDDOModel;
 
 // Declarations
 class cHitNode;
+class cHitNodeIterator;
 
 // Type aliases from DWARF
 using MT_CHAR = char;
@@ -121,6 +122,45 @@ public:
     static const u32 INVALID_OWNER_ID = 4294967295;
 };
 
+class cHitNodeIterator : public MtObject
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    cHitNodeIterator();
+    void begin(cpObjCollisionBase* pObjCollision);
+    void next();
+    bool isEnd();
+    const cHitNode* getNode();
+private:
+    const cHitNode* mpNode;  // offset: 0x8
+    const cpObjCollisionBase* mpObjCollision;  // offset: 0x10
+    u32 mNodeIndex;  // offset: 0x18
+    bool mIsEnd;  // offset: 0x1c
+public:
+    static MyDTI DTI;
+};
+
 inline void* cHitNode::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -145,9 +185,28 @@ inline u32 cHitNode::getUID() const {
     return this->mUID;
 }
 
+inline void* cHitNodeIterator::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline cHitNodeIterator::cHitNodeIterator() {
+    this->mIsEnd = false;
+    this->mNodeIndex = 0;
+    this->mpObjCollision = nullptr;
+    this->mpNode = nullptr;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline cpObjCollisionBase* cHitNode::getObjCollision() const {
+    return mpObjCollision;
+}
+
+inline void cHitNode::kill() {
+    mKillReq = true;
+}
 
 inline MtAllocator* cHitNode::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cHitNode::DTI);
@@ -155,4 +214,12 @@ inline MtAllocator* cHitNode::getAllocator() {
 
 inline void cHitNode::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cHitNode::DTI)->memFree(p_addr);
+}
+
+inline void* cHitNodeIterator::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cHitNodeIterator::DTI)->memAlloc(sz, align, ::cHitNodeIterator::DTI.::MtDTI::getID());
+}
+
+inline void cHitNodeIterator::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cHitNodeIterator::DTI)->memFree(p_addr);
 }

@@ -267,6 +267,7 @@ public:
 public:
     class Context
     {
+        friend class cShadowPriorityState;
     public:
         ~Context();
         void updateView(u32 viewNum);
@@ -299,6 +300,7 @@ public:
 public:
     class Parameter
     {
+        friend class sShadow;
     public:
         Parameter();
         ~Parameter();
@@ -697,6 +699,86 @@ inline sShadow::Node::Node() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+#include "nDrawTexture.h"
+
+inline MtAllocator* sShadow::getAllocator() {
+    return MtMemoryAllocator::getAllocator(sShadow::DTI);
+}
+
+inline f32 sShadow::getAttenuationDelta() const {
+    return mAttenuationDelta;
+}
+
+inline sShadow* sShadow::getInstance() {
+    // unproven
+    return mpInstance;
+}
+
+inline u32 sShadow::getQueryFrameLatencyTolerance() const {
+    // unproven
+    return mQueryFrameLatencyTolerance;
+}
+
+inline bool sShadow::isQueryEnable() const {
+    // unproven
+    return mQueryEnable;
+}
+
+inline sShadow::Node* sShadow::Bundle::getNode() const {
+    return mpNode;
+}
+
+inline u32 sShadow::Bundle::getResourceIndex() const {
+    return mResourceIndex;
+}
+
+inline uShadow* sShadow::Bundle::getShadowUnit() const {
+    return mpNode != nullptr ? mpNode->getShadowUnit() : nullptr;
+}
+
+inline uShadow* sShadow::Node::getShadowUnit() const {
+    // unproven
+    return mpShadow;
+}
+
+inline sShadow::Parameter::Parameter() : mViewNum(0), mpNode(nullptr), mpResource(nullptr) {
+    // unproven
+}
+
+inline sShadow::Parameter::~Parameter() {
+    // unproven
+}
+
+inline void sShadow::Resource::release() {
+    if (mDepthMap != nullptr) {
+        mDepthMap->release();
+        mDepthMap = nullptr;
+    }
+    if (mTempMap != nullptr) {
+        mTempMap->release();
+        mTempMap = nullptr;
+    }
+    if (mDepthStencilMap != nullptr) {
+        mDepthStencilMap->release();
+        mDepthStencilMap = nullptr;
+    }
+}
+
+inline u32 sShadow::ViewConsistentResource::getResourceType() const {
+    // unproven
+    return mResourceType;
+}
+
+inline void sShadow::ViewConsistentResource::release() {
+    if (mDepthMapCache != nullptr) {
+        mDepthMapCache->release();
+        mDepthMapCache = nullptr;
+    }
+    if (mDepthStencilMapCache != nullptr) {
+        mDepthStencilMapCache->release();
+        mDepthStencilMapCache = nullptr;
+    }
+}
 
 inline void cShadowPriorityState::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cShadowPriorityState::DTI)->memFree(p_addr);

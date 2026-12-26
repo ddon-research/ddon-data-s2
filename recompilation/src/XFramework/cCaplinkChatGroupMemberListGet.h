@@ -161,6 +161,32 @@ inline nCaplink::ChatGroupMemberListGetReqCtx::ChatGroupMemberListGetReqCtx() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+#include "cCaplinkDataDef.h"
+
+inline nCaplink::cUserBaseInfo* nCaplink::ChatGroupMemberListGetAns::getUserInfo(s32 index) const {
+    return static_cast<nCaplink::cUserBaseInfo*>(mUserInfoTbl.at(index));
+}
+
+inline u32 nCaplink::ChatGroupMemberListGetAns::getUserInfoCount() const {
+    // unproven
+    return mUserInfoTbl.length();
+}
+
+inline void nCaplink::ChatGroupMemberListGetReqCtx::setGroupName(MT_CTSTR group_name) {
+    mGroupName = group_name;
+}
+
+inline void nCaplink::ChatGroupMemberListGetReqCtx::setOwnerIcon(MT_CTSTR owner_icon) {
+    mOwnerIcon = owner_icon;
+}
+
+inline void nCaplink::ChatGroupMemberListGetReqCtx::setOwnerNickname(MT_CTSTR owner_nickname) {
+    mOwnerNickname = owner_nickname;
+}
+
+inline void nCaplink::ChatGroupMemberListGetReqCtx::setOwnerUniqueId(MT_CTSTR owner_unique_id) {
+    mOwnerUniqueId = owner_unique_id;
+}
 
 inline void nCaplink::ChatGroupMemberListGetReqCtx::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCaplink::ChatGroupMemberListGetReqCtx::DTI)->memFree(p_addr);

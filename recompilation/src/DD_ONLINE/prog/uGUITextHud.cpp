@@ -1,11 +1,11 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "uGUITextHud.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtString.h"
 #include "../../XFramework/cGUIInstance.h"
@@ -13,7 +13,10 @@
 #include "cGUIUtility.h"
 #include "../../XFramework/cResource.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "../../generated/shared/nKeyCustom.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -30,6 +33,15 @@ const MtDTI& uGUITextHud::getDTI() const {
 
 void* uGUITextHud::operator new(size_t sz, u32 align) {
     return uGUITextHud::getAllocator()->memAlloc(sz, align, uGUITextHud::DTI.getID());
+}
+
+uGUITextHud::uGUITextHud() : uGUIBase(0u, false), mpGUIRes(nullptr), mBaseObjs(), mpINST_msg_text(nullptr), mpOBJ_msg_text_m_text(nullptr), mHudMsgId(0xffffffffu), mOptionHudMsgId(0xffffffffu), mOptionKeyCustom(nKeyCustom::KEY_CUSTOM_NOTHING), mOptionIsIgnoreModifier(false), mRequestHudMsgId(0xffffffffu), mRequestOptionHudMsgId(0xffffffffu), mRequestOptionKeyCustom(nKeyCustom::KEY_CUSTOM_NOTHING), mRequestOptionIsIgnoreModifier(false) {
+    for (u32 i = 0; i < BASE_OBJ_ROW_NUM; i++) {
+        mBaseObjs[i].fill(nullptr);
+    }
+    orBaseF(BASEF_HUD);
+    setEndType(ENDTYPE_KILL);
+    setArcTag(rArchiveListArray::convTagId("uGUITextHud"), 0u, false);
 }
 
 uGUITextHud::~uGUITextHud() {
@@ -106,7 +118,6 @@ void uGUITextHud::erase() {
 }
 
 void uGUITextHud::updateMain() {
-    // Approximate from the ELF
     bool t0 = updateMessage();
     if (mpINST_msg_text != nullptr) {
         mpINST_msg_text->setVisible(t0);
@@ -148,8 +159,7 @@ inline uGUITextHud::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u3
 
 uGUITextHud::MyDTI uGUITextHud::DTI("uGUITextHud", &::uGUIBase::DTI, 2384ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUITextHud::MyDTI::newInstance() const {
-    DDON_STUB("uGUITextHud::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUITextHud::MyDTI::newInstance() const {
+    return new (16u) uGUITextHud;
 }
 

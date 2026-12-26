@@ -131,6 +131,9 @@ inline void* rJointEx2::operator new(size_t sz, void* p_addr) {
 inline rJointEx2::rJointEx2() {
 }
 
+inline rJointEx2::~rJointEx2() {
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"

@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uCustomSimSoftBody.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -7,6 +8,10 @@
 #include "../../MT/MtObject.h"
 #include "../../MT/MtPrimitive3D.h"
 #include "cBakeModel.h"
+#include "cpBakeJoint.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/rModel.h"
 #include "sBakingJointOrder.h"
 #include "../../XFramework/uModel.h"
@@ -115,14 +120,32 @@ void uCustomSimSoftBody::getTargetBoundingAABB(MtAABB& aabb) const {
     aabb.maxpos.pad_ = 0.0f;
 }
 
-__attribute__((weak)) void uCustomSimSoftBody::getTargetTightBoundingAABB(MtAABB& aabb) const {
-    DDON_STUB("uCustomSimSoftBody::getTargetTightBoundingAABB")
-    /* stub */
+void uCustomSimSoftBody::getTargetTightBoundingAABB(MtAABB& aabb) const {
+    MtVector3 temppos[8];
+    mpBakeModel->getBoundingBox().getVertex(temppos);
+    aabb = MtAABB(temppos, 8);
 }
 
-__attribute__((weak)) void uCustomSimSoftBody::createSkinningMatrix(MtVector4* pdst, u32 jnt_num) {
-    DDON_STUB("uCustomSimSoftBody::createSkinningMatrix")
-    /* stub */
+void uCustomSimSoftBody::createSkinningMatrix(MtVector4* pdst, u32 jnt_num) {
+    const MtMatrix* pimat = mpBakeModel->mpCallBack->mImat;
+    if (jnt_num != 0) {
+        for (u32 i = 0; i < jnt_num; i++) {
+            MtMatrix tmat;
+            u32 index = mpBakeModel->mpCallBack->mSkinToOrg[i];
+            uModel::Joint* pjnt = mpBakeModel->mpCallerUnit->getJointFromIndex(index);
+            tmat.setMulTransposeMatrix(pimat[index], pjnt->mWmat);
+            pdst[0] = tmat.m[0];
+            pdst[1] = tmat.m[1];
+            pdst[2] = tmat.m[2];
+            pdst += 3;
+        }
+    } else {
+        MtMatrix tmat = getTargetJointMatrix(-1);
+        tmat = tmat.transpose();
+        pdst[0] = tmat.m[0];
+        pdst[1] = tmat.m[1];
+        pdst[2] = tmat.m[2];
+    }
 }
 
 bool uCustomSimSoftBody::isDivideDelete() const {

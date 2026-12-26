@@ -19,7 +19,7 @@ void* CDataLoadingInfoSchedule::operator new(size_t sz, u32 align) {
     return CDataLoadingInfoSchedule::getAllocator()->memAlloc(sz, align, CDataLoadingInfoSchedule::DTI.getID());
 }
 
-__attribute__((weak)) void CDataLoadingInfoSchedule::operator delete(void* p_addr) {
+void CDataLoadingInfoSchedule::operator delete(void* p_addr) {
     CDataLoadingInfoSchedule::getAllocator()->memFree(p_addr);
 }
 
@@ -28,7 +28,6 @@ inline CDataLoadingInfoSchedule::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, si
 CDataLoadingInfoSchedule::MyDTI CDataLoadingInfoSchedule::DTI("CDataLoadingInfoSchedule", &::CPacketDataBase::DTI, 40ul, 0u, 0u);
 
 MtObject* CDataLoadingInfoSchedule::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) CDataLoadingInfoSchedule;
 }
 
@@ -36,7 +35,7 @@ const MtDTI& CDataLoadingInfoSchedules::getDTI() const {
     return CDataLoadingInfoSchedules::DTI;
 }
 
-__attribute__((weak)) void CDataLoadingInfoSchedules::operator delete(void* p_addr) {
+void CDataLoadingInfoSchedules::operator delete(void* p_addr) {
     CDataLoadingInfoSchedules::getAllocator()->memFree(p_addr);
 }
 

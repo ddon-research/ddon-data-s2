@@ -287,3 +287,48 @@ public:
 
 inline HttpClient::Listener::Listener() {
 }
+
+inline bool HttpClient::setupThread(MT_CTSTR thread_name, void* argument_ptr) {
+    if (mThread == nullptr) {
+        mThread = new (16u) MtThread_HttpReqTaskProcessThread(this, 0x80000, argument_ptr, thread_name);
+        mThread->resume();
+    }
+    mResume = true;
+    return true;
+}
+
+inline HttpClient::MtThread_HttpReqTaskProcessThread::MtThread_HttpReqTaskProcessThread(HttpClient* ptr, u32 stack_size, void* context, MT_CTSTR name) : MtThread(stack_size, context, name) {
+    mpHttpClient = ptr;
+}
+
+inline MtNetSubObject::MtNetSubObject() {
+    mIsThreadSafe = true;
+    mLockCount = 0;
+    MtMemory::clear(&mFatal, sizeof(mFatal));
+}
+
+inline void MtNetSubObject::lock() {
+    if (mIsThreadSafe) {
+        mCS.lock();
+        mLockCount++;
+    }
+}
+
+inline void MtNetSubObject::unlock() {
+    if (mIsThreadSafe) {
+        mLockCount--;
+        mCS.unlock();
+    }
+}
+
+inline MtNetSubObject::~MtNetSubObject() {
+    // unproven
+}
+
+inline MtNetSubObject::ScopedLock::ScopedLock(MtNetSubObject* objPtr) : mObjPtr(objPtr) {
+    mObjPtr->mCS.lock();
+}
+
+inline MtNetSubObject::ScopedLock::~ScopedLock() {
+    mObjPtr->mCS.unlock();
+}

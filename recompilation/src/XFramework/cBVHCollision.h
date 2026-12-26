@@ -407,6 +407,18 @@ public:
     void* memAlloc(u32 size);
     void memFree(void* p_addr);
 protected:
+    template <typename FUNC_TYPE> u32 traverseQuad(const MtGeometry& TraverseConvex, MtObject* pOwner, FUNC_TYPE pCallback, uintptr CallbackParam, const u32 ThreadIndex);
+    template <typename FUNC_TYPE> u32 traverseBinaryOptimize(const MtGeometry& TraverseConvex, MtObject* pOwner, FUNC_TYPE pCallback, uintptr CallbackParam, const u32 ThreadIndex);
+    template <typename FUNC_TYPE> u32 traverseBinary(const MtGeometry& TraverseConvex, MtObject* pOwner, FUNC_TYPE pCallback, uintptr CallbackParam, const u32 ThreadIndex);
+public:
+    template <typename FUNC_TYPE> u32 traverse(const MtGeometry& TraverseConvex, MtObject* pOwner, FUNC_TYPE pCallback, uintptr CallbackParam, u32 ThreadIndex);
+protected:
+    template <typename FUNC_TYPE> u32 traverseBinaryOptimizeOnce(const MtGeometry& TraverseConvex, MtObject* pOwner, FUNC_TYPE pCallback, uintptr CallbackParam, const u32 ThreadIndex);
+    template <typename FUNC_TYPE> u32 traverseBinaryOnce(const MtGeometry& TraverseConvex, MtObject* pOwner, FUNC_TYPE pCallback, uintptr CallbackParam, const u32 ThreadIndex);
+public:
+    template <typename FUNC_TYPE> u32 traverseOnce(const MtGeometry& TraverseConvex, MtObject* pOwner, FUNC_TYPE pCallback, uintptr CallbackParam, u32 ThreadIndex);
+protected:
+    template <typename FUNC_TYPE> u32 traverseQuadOnce(const MtGeometry& TraverseConvex, MtObject* pOwner, FUNC_TYPE pCallback, uintptr CallbackParam, const u32 ThreadIndex);
     template <unsigned int GEOM_TYPE, bool FLG_HITEND> u32 traverseBinaryOptimizeCore(const MtGeometry& TraverseConvex, MtObject* pOwner, nCollision::TRAVERSE_CALLBACK pCallback, uintptr CallbackParam, const u32 ThreadIndex);
     template <unsigned int GEOM_TYPE, bool FLG_HITEND> u32 traverseQuadCore(const MtGeometry& TraverseConvex, MtObject* pOwner, nCollision::TRAVERSE_CALLBACK pCallback, uintptr CallbackParam, const u32 ThreadIndex);
     template <unsigned int GEOM_TYPE, bool FLG_HITEND> u32 traverseQuadCore_Recurcive(NodeQuad* pNowNode, const MtGeometry& TraverseConvex, MtObject* pOwner, nCollision::TRAVERSE_CALLBACK pCallback, uintptr CallbackParam);
@@ -432,9 +444,6 @@ protected:
     static u32 mTraverseStackNest[19];
 };
 
-inline cBVHCollision::NodeBinaryCommon::NodeBinaryCommon() {
-}
-
 inline void* cBVHCollision::cWorkBuildOnlineFast::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -451,10 +460,47 @@ inline void cBVHCollision::NodeBinaryBasic::operator delete[](void* padr) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline void cBVHCollision::memFree(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cBVHCollision::DTI)->memFree(p_addr);
+}
+
+inline cBVHCollision::NodeBinaryBasic::NodeBinaryBasic() {
+    ThisAABB = MtAABB::Empty;
+    aFlgDelete[0] = false;
+    aFlgDelete[1] = false;
+    pChild[0] = nullptr;
+    pChild[1] = nullptr;
+}
+
+inline void* cBVHCollision::NodeBinaryBasic::operator new[](size_t sz) {
+    // unproven
+    return MtMemory::getAllocator(12)->memAlloc(sz, 16);
+}
+
+inline cBVHCollision::NodeBinaryCommon::NodeBinaryCommon() {
+    // unproven
+    ChildIndex[0] = 0;
+    ChildIndex[1] = 0;
+    Status = 0;
+}
+
+inline u8 cBVHCollision::NodeQuadBase::isRegistAny(u32 cid) const {
+    return Status & (0x11 << cid);
+}
+
+inline void* cBVHCollision::TraverseStack::operator new[](size_t sz) {
+    // unproven
+    return MtMemory::getAllocator(13)->memAlloc(sz, 16);
+}
+
 inline void cBVHCollision::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cBVHCollision::DTI)->memFree(p_addr);
 }
 
 inline void* cBVHCollision::cWorkBuildOnlineFast::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cBVHCollision::cWorkBuildOnlineFast::DTI)->memAlloc(sz, align, ::cBVHCollision::cWorkBuildOnlineFast::DTI.::MtDTI::mID);
+}
+
+inline void cBVHCollision::cWorkBuildOnlineFast::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cBVHCollision::cWorkBuildOnlineFast::DTI)->memFree(p_addr);
 }

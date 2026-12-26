@@ -13,7 +13,9 @@ class MtAllocator;
 class MtDTI;
 class MtObject;
 class MtVector3;
+class cEmActFsmWait;
 class cFSMUnit;
+class cHumanActSetMotion;
 class uCnsJointOffset;
 class uEnemy;
 class uModel;
@@ -31,6 +33,9 @@ using u32 = unsigned int;
 
 class cpFsmCtrl : public cpComponent
 {
+    friend class cEmActFsmWait;
+    friend class cFSMUnit;
+    friend class cHumanActSetMotion;
 public:
     class MyDTI;
     struct _stCnsEyeBall;
@@ -134,6 +139,22 @@ inline void* cpFsmCtrl::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline bool cpFsmCtrl::isUseFingerMotion() {
+    return this->mIsFingerMotion;
+}
+
+inline u32 cpFsmCtrl::getFingerMotionNo() {
+    return this->mFingerMotNo;
+}
+
+inline f32 cpFsmCtrl::getFingerHokan() {
+    return this->mFingerHokan;
+}
+
+inline f32 cpFsmCtrl::getFingerSpeed() {
+    return this->mFingerSpeed;
+}
+
 inline void cpFsmCtrl::notifySetEyeBall() {
     this->mIsEndEyeBallMove = false;
 }
@@ -142,12 +163,32 @@ inline void cpFsmCtrl::notifyEndSetEyeBall() {
     this->mIsEndEyeBallMove = true;
 }
 
-inline cpFsmCtrl::_stCnsEyeBall::_stCnsEyeBall() {
-}
-
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../XFramework/uCnsJointOffset.h"
+
+inline bool cpFsmCtrl::isEndSetMotion() const {
+    return this->mIsEndSetMotion;
+}
+
+inline void cpFsmCtrl::setEnableNoFall(bool isEnable) {
+    mEnableNoFall = isEnable;
+}
+
+inline cpFsmCtrl::_stCnsEyeBall::_stCnsEyeBall() {
+    mL = nullptr;
+    mR = nullptr;
+}
+
+inline void cpFsmCtrl::_stCnsEyeBall::setRot(const MtVector3& rot) {
+    if (mL != nullptr) {
+        mL->mRot = rot;
+    }
+    if (mR != nullptr) {
+        mR->mRot = rot;
+    }
+}
 
 inline MtAllocator* cpFsmCtrl::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpFsmCtrl::DTI);

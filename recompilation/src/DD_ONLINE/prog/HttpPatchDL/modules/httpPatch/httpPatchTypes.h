@@ -255,7 +255,33 @@ inline void* via::module::http_patch::ParallelsFileData::operator new(size_t sz,
 }
 
 // Included after the classes: the generic bodies below need these complete.
+#include "../../../../../MT/MtAllocator.h"
 #include "../../../../../MT/MtMemoryAllocator.h"
+
+#include <string.h>
+inline via::module::http_patch::CnvEnumToStr::~CnvEnumToStr() {
+    // unproven
+}
+
+inline via::module::http_patch::ParallelsFileData::ParallelsFileData() : no(0xFFFFFFFFu), file_version(0), hash(0xFFFFFFFFFFFFFFFFul), file_size(0), attribute(0), name(), path(), split_file(), redownload(false), boot(false) {
+    if (reinterpret_cast<char*>(&name) + 0x4 != "") {
+        *reinterpret_cast<u32*>(&name) = 0;
+        *(reinterpret_cast<char*>(&name) + 0x4 + 0) = 0;
+    }
+    if (reinterpret_cast<char*>(&path) + 0x4 != "") {
+        *reinterpret_cast<u32*>(&path) = 0;
+        *(reinterpret_cast<char*>(&path) + 0x4 + 0) = 0;
+    }
+    if (reinterpret_cast<char*>(&split_file) + 0x4 != "") {
+        *reinterpret_cast<u32*>(&split_file) = 0;
+        *(reinterpret_cast<char*>(&split_file) + 0x4 + 0) = 0;
+    }
+    memset(binary_hash, 0, sizeof(binary_hash));
+}
+
+inline void* via::module::http_patch::ParallelsFileData::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, DTI.getID());
+}
 
 inline MtAllocator* via::module::http_patch::ParallelsFileData::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::via::module::http_patch::ParallelsFileData::DTI);

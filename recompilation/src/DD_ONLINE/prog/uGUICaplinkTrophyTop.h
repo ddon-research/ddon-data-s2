@@ -243,6 +243,9 @@ inline void* uGUICaplinkTrophyTop::cListItem::operator new(size_t sz, void* p_ad
 inline uGUICaplinkTrophyTop::cListItem::cListItem() : mpObjMsgNum(static_cast<cGUIObjMessage*>(nullptr)), mpObjMsgComment(static_cast<cGUIObjMessage*>(nullptr)), mpObjMsgTitle(static_cast<cGUIObjMessage*>(nullptr)), mpInstAnimLoading(static_cast<cGUIInstAnimation*>(nullptr)), mpInstAnimStamp(static_cast<cGUIInstAnimation*>(nullptr)) {
 }
 
+inline uGUICaplinkTrophyTop::cListItem::~cListItem() {
+}
+
 inline void* uGUICaplinkTrophyTop::cListInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -250,6 +253,27 @@ inline void* uGUICaplinkTrophyTop::cListInfo::operator new(size_t sz, void* p_ad
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "sCaplinkManager.h"
+
+inline void uGUICaplinkTrophyTop::setupGetAchieveList() {
+    sCaplinkManager::getInstance()->contentAchievementListGet(sCaplinkManager::getInstance()->getContentId(), 0, 1, 0, mRequestOffset, mRequestCount);
+}
+
+inline void uGUICaplinkTrophyTop::setupGetAchieveRelation() {
+    sCaplinkManager::getInstance()->contentAchievementRelationGet("", 0, 1, 0, mRequestOffset, mRequestCount);
+}
+
+inline uGUICaplinkTrophyTop::cListInfo::cListInfo() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
+    // unproven
+}
+
+inline MtAllocator* uGUICaplinkTrophyTop::cListInfo::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUICaplinkTrophyTop::cListInfo::DTI);
+}
+
+inline void* uGUICaplinkTrophyTop::cListInfo::operator new(size_t sz, u32 align) {
+    return ::uGUICaplinkTrophyTop::cListInfo::getAllocator()->memAlloc(sz, align, ::uGUICaplinkTrophyTop::cListInfo::DTI.getID());
+}
 
 inline MtAllocator* uGUICaplinkTrophyTop::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUICaplinkTrophyTop::DTI);

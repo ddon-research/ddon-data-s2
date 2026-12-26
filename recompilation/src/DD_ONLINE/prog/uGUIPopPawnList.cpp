@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uGUIPopPawnList.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -16,7 +17,10 @@
 #include "../../XFramework/cResource.h"
 #include "nCharacterData.h"
 #include "nDDOUtility.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
 #include "nJobParam.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -43,9 +47,11 @@ const MtDTI& uGUIPopPawnList::getDTI() const {
     return uGUIPopPawnList::DTI;
 }
 
-__attribute__((noinline)) uGUIPopPawnList::~uGUIPopPawnList() {
-    DDON_STUB("uGUIPopPawnList::~uGUIPopPawnList")
-    /* stub */
+uGUIPopPawnList::~uGUIPopPawnList() {
+    if (mpGUIRes != nullptr) {
+        mpGUIRes->release();
+        mpGUIRes = nullptr;
+    }
 }
 
 bool uGUIPopPawnList::loadResource() {
@@ -137,7 +143,6 @@ void uGUIPopPawnList::moveInput() {
 }
 
 void uGUIPopPawnList::moveEvent() {
-    // Approximate from the ELF
     mPulldowns.elems[0].mPulldown.moveEvent();
     mPulldowns.elems[1].mPulldown.moveEvent();
     mPulldowns.elems[2].mPulldown.moveEvent();
@@ -165,9 +170,34 @@ void uGUIPopPawnList::moveEvent() {
     }
 }
 
-__attribute__((weak)) void uGUIPopPawnList::setupControls() {
-    DDON_STUB("uGUIPopPawnList::setupControls")
-    /* stub */
+void uGUIPopPawnList::setupControls() {
+    mControlMgr.setup(this);
+    mControlMgr.offChildPosTransfar();
+    mControlMgr.addControl(cGUIControlMgr::KIND_VLIST, CONTROL_V, CONTROL_CATEGORY_DEFAULT, POS_V_NUM, POS_V_PULLDOWN_START);
+    mControlMgr.setEvent(CONTROL_V, &uGUIPopPawnList::evCtrlDecide, nGUIExt::TRG_DECIDE, 4);
+    mControlMgr.setEvent(CONTROL_V, &uGUIPopPawnList::evCtrlCancel, nGUIExt::TRG_CANCEL, 5);
+    mControlMgr.setEvent(CONTROL_V, &uGUIPopPawnList::evCtrlMoveFocus, nGUIExt::TRG_UP, nullptr);
+    mControlMgr.setEvent(CONTROL_V, &uGUIPopPawnList::evCtrlMoveFocus, nGUIExt::TRG_DOWN, nullptr);
+    mControlMgr.setEvent(CONTROL_V, &uGUIPopPawnList::evCtrlDecide, nGUIExt::MOUSE_LCLICK, 2);
+    cControl* const control_v = mControlMgr.getControl(CONTROL_V);
+    if (control_v != nullptr) {
+        for (u32 i = 0; i < PULLDOWN_NUM; i++) {
+            uGUIBase::cReferenceUIPullDown& pulldown = mPulldowns[i].mPulldown;
+            pulldown.addMouseTouchList(control_v, POS_V_PULLDOWN_START + i, -1, false);
+        }
+    }
+    mControlMgr.addChildControl(CONTROL_V, POS_V_BUTTON, 0, cGUIControlMgr::KIND_HLIST, CONTROL_BUTTON, BUTTON_NUM, BUTTON_ID_DECIDE);
+    mControlMgr.setEvent(CONTROL_BUTTON, &uGUIPopPawnList::evCtrlMoveFocus, nGUIExt::TRG_LEFT, nullptr);
+    mControlMgr.setEvent(CONTROL_BUTTON, &uGUIPopPawnList::evCtrlMoveFocus, nGUIExt::TRG_RIGHT, nullptr);
+    mControlMgr.setEvent(CONTROL_BUTTON, &uGUIPopPawnList::evCtrlDecide, nGUIExt::MOUSE_LCLICK, 4);
+    cControl* const control_button = mControlMgr.getControl(CONTROL_BUTTON);
+    if (control_button != nullptr) {
+        for (u32 i = 0; i < BUTTON_NUM; i++) {
+            uGUIBase::cReferenceUIButton& button = mButtons[i];
+            button.addMouseTouchList(control_button, i, POS_V_BUTTON, false);
+        }
+    }
+    mControlMgr.setCategoryFocus(CONTROL_CATEGORY_DEFAULT, true);
 }
 
 u32 uGUIPopPawnList::evCtrlMoveFocus(cControl::Message* msg) {
@@ -219,7 +249,7 @@ inline uGUIPopPawnList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 
 uGUIPopPawnList::MyDTI uGUIPopPawnList::DTI("uGUIPopPawnList", &::uGUIBase::DTI, 23376ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIPopPawnList::MyDTI::newInstance() const {
+MtObject* uGUIPopPawnList::MyDTI::newInstance() const {
     return new (16u) uGUIPopPawnList;
 }
 

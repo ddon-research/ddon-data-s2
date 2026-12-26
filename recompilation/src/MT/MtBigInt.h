@@ -82,3 +82,44 @@ public:
 
 inline MtBigInt::~MtBigInt() {
 }
+
+inline bool MtBigInt::isMinus() const {
+    return static_cast<s64>(mNumArray[BI_ARRAY_MAX - 1]) < 0;
+}
+
+inline bool MtBigInt::operator<(const MtBigInt& num) const {
+    // unproven
+    if (isMinus() && !num.isMinus()) {
+        return true;
+    }
+    if (!isMinus() && num.isMinus()) {
+        return false;
+    }
+    for (u32 i = BI_ARRAY_MAX; i > 0; i--) {
+        if (mNumArray[i - 1] < num.mNumArray[i - 1]) {
+            return true;
+        }
+        if (mNumArray[i - 1] > num.mNumArray[i - 1]) {
+            return false;
+        }
+    }
+    return false;
+}
+
+inline bool MtBigInt::operator<=(const MtBigInt& num) const {
+    // unproven
+    return *this == num || *this < num;
+}
+
+inline bool MtBigInt::operator==(const MtBigInt& num) const {
+    // unproven
+    if (isZero() && num.isZero()) {
+        return true;
+    }
+    for (u32 i = 0; i < BI_ARRAY_MAX; i++) {
+        if (mNumArray[i] != num.mNumArray[i]) {
+            return false;
+        }
+    }
+    return true;
+}

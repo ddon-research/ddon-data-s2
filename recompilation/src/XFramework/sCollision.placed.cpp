@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "sCollision.h"
 #include "../MT/MtCollection.h"
 #include "../MT/MtCollision.h"
@@ -13,10 +14,14 @@
 #include "../MT/MtGeomOBB.h"
 #include "../MT/MtGeomSphere.h"
 #include "../MT/MtGeomTriangle.h"
+#include "../MT/MtGeometry3D.h"
 #include "../MT/MtMath.h"
+#include "../MT/MtMemory.h"
+#include "../MT/MtMemoryAllocator.h"
 #include "../MT/MtObject.h"
 #include "../MT/MtPrimitive3D.h"
 #include "../MT/MtSynchronize.h"
+#include "cBVHCollision.h"
 #include "cDynamicBVHCollision.h"
 #include "cSystem.h"
 #include "nCollision.h"
@@ -26,18 +31,8 @@
 #define DDON_STUB(name)
 #endif
 
-sCollision::cSbcArrayBP::cSbcArrayBP() {
-    DDON_STUB("sCollision::cSbcArrayBP::cSbcArrayBP")
-    /* stub */
-}
-
-sCollision::SbcObject::SbcObject() {
-    DDON_STUB("sCollision::SbcObject::SbcObject")
-    /* stub */
-}
-
-sCollision::cSbcSkinMesh::cSbcSkinMesh() {
-    DDON_STUB("sCollision::cSbcSkinMesh::cSbcSkinMesh")
+sCollision::sCollision(bool FlgSetDefaultMaterialEnum, sCollision::cSystemInitializeParam* pInitializeParam) {
+    DDON_STUB("sCollision::sCollision")
     /* stub */
 }
 

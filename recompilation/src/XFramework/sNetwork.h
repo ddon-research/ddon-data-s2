@@ -27,15 +27,50 @@ class MtProperty;
 class MtPropertyList;
 class MtString;
 class MtUI;
+class aTitle;
+class cActiveQuestManager;
+class cContextInterface;
+class cMainQuestManager;
 class cMenuApproveInvitedClan;
+class cMenuBlackList;
+class cMenuClanApplyList;
+class cMenuClanInviteList;
+class cMenuClanInvitedList;
+class cMenuClanJoinReqList;
+class cMenuClanScoutEntryList;
+class cMenuEntryBoardItemList;
 class cMenuInviteEntryBoardItem;
+class cMenuLostPawnList;
+class cMenuLostPawnRevive;
+class cMenuMail;
 class cMenuMyPawnList;
+class cMenuPawnReqList;
+class cMenuPawnSearch;
 class cMenuReadyCheck;
+class cMenuSearchFilter;
+class cMenuServerList;
 class cNetGameServer;
 class cPRTManager;
+class cQuestSvRequest;
 class cQuestTask;
 class cSeedGameSvConnection;
+class cTalkStateBeautyParlor;
+class cTalkStateClanBaseRelease;
+class cTalkStateEndQuest;
+class cTalkStateGrandMission;
+class cTalkStateInn;
+class cTalkStateJobMaster;
+class cTalkStateOrbPlPowerUp;
+class cTalkStateOrbPlPowerUp2;
+class cTalkStatePartnerPawn;
+class cTalkStatePawnExpeditionReward;
+class cTalkStatePawnExpeditionSally;
+class cTalkStateRecoverWeak;
+class cTalkStateRevivalRecover;
+class cTalkStateStampBonus;
+class cpOmText;
 namespace nNetwork { class BlockPool; }
+namespace nNetwork { class Connect; }
 namespace nNetwork { class Context; }
 namespace nNetwork { class Session; }
 namespace nNetwork { class SessionDatabase; }
@@ -46,14 +81,36 @@ namespace nNetwork { class VoiceChat; }
 namespace nNetwork { namespace nAchievement { class Object; } }
 namespace nNetwork { namespace nRanking { class Object; } }
 namespace nNetwork { namespace nSharedMemory2 { class Object; } }
+namespace nSessionManager { class MyListener; }
 namespace nSessionManager { class cNetSessionManager; }
+class sAreaExt;
 class sBazaarManager;
+class sClanKyoten;
+class sCraftManager;
 class sGame;
+class sItemManager;
 class sNetworkExt;
+class sNpcManager;
 class sQuestManagerExt;
 class sReward;
+class sSetManager;
+class uGUIAnnounce;
+class uGUIAreaMaster;
+class uGUIArisenCard;
+class uGUIArisenCardPop;
+class uGUIBoxGachaInfo;
+class uGUIClanList;
+class uGUIClanShop;
 class uGUIClanStatus;
+class uGUICraft;
 class uGUIGPShop;
+class uGUIItemAppraise;
+class uGUINewspaper;
+class uGUIPopBuffBonus;
+class uGUIRankingBoard;
+class uGUIRimWarp;
+class uGUIShop;
+class uGUIWarehouseSelect;
 
 // Declarations
 class sNetwork;
@@ -70,27 +127,84 @@ using u64 = __uint64_t;
 
 class sNetwork : public cSystem
 {
+    friend class aTitle;
+    friend class cActiveQuestManager;
+    friend class cContextInterface;
+    friend class cMainQuestManager;
     friend class cMenuApproveInvitedClan;
+    friend class cMenuBlackList;
+    friend class cMenuClanApplyList;
+    friend class cMenuClanInviteList;
+    friend class cMenuClanInvitedList;
+    friend class cMenuClanJoinReqList;
+    friend class cMenuClanScoutEntryList;
+    friend class cMenuEntryBoardItemList;
     friend class cMenuInviteEntryBoardItem;
+    friend class cMenuLostPawnList;
+    friend class cMenuLostPawnRevive;
+    friend class cMenuMail;
     friend class cMenuMyPawnList;
+    friend class cMenuPawnReqList;
+    friend class cMenuPawnSearch;
     friend class cMenuReadyCheck;
+    friend class cMenuSearchFilter;
+    friend class cMenuServerList;
     friend class cNetGameServer;
     friend class cPRTManager;
+    friend class cQuestSvRequest;
     friend class cQuestTask;
     friend class cSeedGameSvConnection;
+    friend class cTalkStateBeautyParlor;
+    friend class cTalkStateClanBaseRelease;
+    friend class cTalkStateEndQuest;
+    friend class cTalkStateGrandMission;
+    friend class cTalkStateInn;
+    friend class cTalkStateJobMaster;
+    friend class cTalkStateOrbPlPowerUp;
+    friend class cTalkStateOrbPlPowerUp2;
+    friend class cTalkStatePartnerPawn;
+    friend class cTalkStatePawnExpeditionReward;
+    friend class cTalkStatePawnExpeditionSally;
+    friend class cTalkStateRecoverWeak;
+    friend class cTalkStateRevivalRecover;
+    friend class cTalkStateStampBonus;
+    friend class cpOmText;
+    friend class nNetwork::Connect;
     friend class nNetwork::Context;
     friend class nNetwork::Session;
     friend class nNetwork::SessionDriver;
     friend class nNetwork::VoiceChat;
     friend class nNetwork::nRanking::Object;
+    friend class nSessionManager::MyListener;
     friend class nSessionManager::cNetSessionManager;
+    friend class sAreaExt;
     friend class sBazaarManager;
+    friend class sClanKyoten;
+    friend class sCraftManager;
     friend class sGame;
+    friend class sItemManager;
     friend class sNetworkExt;
+    friend class sNpcManager;
     friend class sQuestManagerExt;
     friend class sReward;
+    friend class sSetManager;
+    friend class uGUIAnnounce;
+    friend class uGUIAreaMaster;
+    friend class uGUIArisenCard;
+    friend class uGUIArisenCardPop;
+    friend class uGUIBoxGachaInfo;
+    friend class uGUIClanList;
+    friend class uGUIClanShop;
     friend class uGUIClanStatus;
+    friend class uGUICraft;
     friend class uGUIGPShop;
+    friend class uGUIItemAppraise;
+    friend class uGUINewspaper;
+    friend class uGUIPopBuffBonus;
+    friend class uGUIRankingBoard;
+    friend class uGUIRimWarp;
+    friend class uGUIShop;
+    friend class uGUIWarehouseSelect;
 public:
     enum
     {
@@ -321,6 +435,19 @@ inline nNetwork::Session* sNetwork::getSession() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline nNetwork::Session* sNetwork::getSession(u32 session_index) {
+    // unproven
+    return mpSession[session_index];
+}
+
+inline bool sNetwork::isFatal() const {
+    return mpCore == nullptr || mpCore->isFatal();
+}
+
+inline void* sNetwork::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::sNetwork::DTI)->memAlloc(sz, align, ::sNetwork::DTI.::MtDTI::mID);
+}
 
 inline void sNetwork::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sNetwork::DTI)->memFree(p_addr);

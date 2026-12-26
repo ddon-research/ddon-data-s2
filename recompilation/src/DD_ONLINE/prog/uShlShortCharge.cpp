@@ -1,11 +1,14 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "uShlShortCharge.h"
 #include "../../MT/MtDTI.h"
-#include "../../MT/MtMath.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "uShlBase.h"
 #include "uShlFollowMove.h"
 #ifndef DDON_STUB
@@ -30,21 +33,22 @@ void cShlParamShortCharge::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "PysChargeRate", &PysChargeRate, 0u, 0u);
 }
 
-cShlParamShortCharge::~cShlParamShortCharge() {
-    // Approximate from the ELF
+void cShlParamShortCharge::copy(const cShlParamBase* pParamBase) {
+    this->cShlParamBase::copy(pParamBase);
+    const cShlParamShortCharge* pParam = static_cast<const cShlParamShortCharge*>(pParamBase);
+    jointNo = pParam->jointNo;
+    offset.x = pParam->offset.x;
+    offset.y = pParam->offset.y;
+    offset.z = pParam->offset.z;
+    offset.pad_ = 0.0f;
+    isNoConstOwner = pParam->isNoConstOwner;
+    followLimitId = pParam->followLimitId;
+    mConstOwnerType = pParam->mConstOwnerType;
+    MgcChargeRate = pParam->MgcChargeRate;
+    PysChargeRate = pParam->PysChargeRate;
 }
-
-__attribute__((weak)) void cShlParamShortCharge::copy(const cShlParamBase* pParamBase) {
-    DDON_STUB("cShlParamShortCharge::copy")
-    /* stub */
-}
-
-inline cShlParamShortCharge::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cShlParamShortCharge::MyDTI cShlParamShortCharge::DTI("cShlParamShortCharge", &::cShlParamFollowMove::DTI, 416ul, 0u, 0u);
 
 MtObject* cShlParamShortCharge::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cShlParamShortCharge;
 }
 
@@ -55,11 +59,15 @@ const MtDTI& uShlShortCharge::getDTI() const {
 uShlShortCharge::~uShlShortCharge() {
 }
 
+MtObject* uShlShortCharge::MyDTI::newInstance() const {
+    return new (16u) uShlShortCharge;
+}
+
 inline uShlShortCharge::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uShlShortCharge::MyDTI uShlShortCharge::DTI("uShlShortCharge", &::uShlFollowMove::DTI, 10944ul, 0u, 0u);
 
-MtObject* uShlShortCharge::MyDTI::newInstance() const {
-    return new (16u) uShlShortCharge;
-}
+inline cShlParamShortCharge::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cShlParamShortCharge::MyDTI cShlParamShortCharge::DTI("cShlParamShortCharge", &::cShlParamFollowMove::DTI, 416ul, 0u, 0u);
 

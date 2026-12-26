@@ -15,17 +15,27 @@ class MtObject;
 class MtProperty;
 class MtPropertyList;
 class MtUI;
+class cStateActDead;
+class cStateEnemyActDead;
+class cpStateManager;
 class uDDOModel;
 
 // Declarations
 class cState;
+class cStateActCatch;
+class cStateActCaught;
+class cStateActClutch;
+class cStateActClutched;
 class cStateAction;
+class cStateCondition;
+class cStateDamage;
 class cStateInfo;
 class cStateLive;
 class cStateLiveAlive;
 class cStateLiveInjured;
 class cStateLiveLost;
 class cStateLiveLostEnd;
+class cStateLiveRespawn;
 class cStateLiveReturnTerritory;
 
 // Type aliases from DWARF
@@ -40,6 +50,9 @@ using u32 = unsigned int;
 
 class cState : public MtObject
 {
+    friend class cStateActClutched;
+    friend class cStateActDead;
+    friend class cStateEnemyActDead;
 public:
     enum STATE_LIVE
     {
@@ -261,8 +274,71 @@ public:
     static MyDTI DTI;
 };
 
+class cStateCondition : public cState
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    cStateCondition();
+    virtual ~cStateCondition() {}
+public:
+    static MyDTI DTI;
+};
+
+class cStateDamage : public cState
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    cStateDamage();
+    virtual ~cStateDamage() {}
+public:
+    static MyDTI DTI;
+};
+
 class cStateInfo : public MtObject
 {
+    friend class cpStateManager;
 public:
     class MyDTI;
 public:
@@ -484,6 +560,40 @@ public:
     static MyDTI DTI;
 };
 
+class cStateLiveRespawn : public cStateLive
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    cStateLiveRespawn();
+    virtual ~cStateLiveRespawn() {}
+    virtual void init();  // vtable slot 6
+    virtual void move();  // vtable slot 7
+    virtual void final();  // vtable slot 8
+public:
+    static MyDTI DTI;
+};
+
 class cStateLiveReturnTerritory : public cStateLive
 {
 public:
@@ -521,6 +631,148 @@ public:
     static MyDTI DTI;
 };
 
+class cStateActCatch : public cStateAction
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    cStateActCatch();
+    virtual ~cStateActCatch() {}
+    virtual void init();  // vtable slot 6
+    virtual void move();  // vtable slot 7
+    virtual void final();  // vtable slot 8
+private:
+    u32 mCaughtUid;  // offset: 0x2c
+public:
+    static MyDTI DTI;
+};
+
+class cStateActCaught : public cStateAction
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    cStateActCaught();
+    virtual ~cStateActCaught() {}
+    virtual void init();  // vtable slot 6
+    virtual void move();  // vtable slot 7
+    virtual void final();  // vtable slot 8
+    void setConstrain();
+    void releaseConstrain();
+private:
+    u32 mCaughtUid;  // offset: 0x2c
+public:
+    static MyDTI DTI;
+};
+
+class cStateActClutch : public cStateAction
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    cStateActClutch();
+    virtual ~cStateActClutch() {}
+    virtual void init();  // vtable slot 6
+    virtual void move();  // vtable slot 7
+    virtual void final();  // vtable slot 8
+public:
+    static MyDTI DTI;
+};
+
+class cStateActClutched : public cStateAction
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    cStateActClutched();
+    virtual ~cStateActClutched() {}
+    virtual void init();  // vtable slot 6
+    virtual void move();  // vtable slot 7
+    virtual void final();  // vtable slot 8
+public:
+    static MyDTI DTI;
+};
+
 inline void* cState::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -529,8 +781,56 @@ inline s32 cState::getStateNo() {
     return this->mStateNo;
 }
 
+inline s32 cState::getNextState() {
+    return this->mNextState;
+}
+
+inline void* cStateActCatch::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline cStateActCatch::cStateActCatch() {
+    this->mCaughtUid = 0;
+}
+
+inline void* cStateActCaught::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline cStateActCaught::cStateActCaught() {
+    this->mCaughtUid = 0;
+}
+
+inline void* cStateActClutch::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline cStateActClutch::cStateActClutch() {
+}
+
+inline void* cStateActClutched::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline cStateActClutched::cStateActClutched() {
+}
+
 inline void* cStateAction::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline void* cStateCondition::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline cStateCondition::cStateCondition() {
+}
+
+inline void* cStateDamage::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline cStateDamage::cStateDamage() {
 }
 
 inline void* cStateInfo::operator new(size_t sz, void* p_addr) {
@@ -563,6 +863,14 @@ inline void* cStateLiveInjured::operator new(size_t sz, void* p_addr) {
 inline cStateLiveInjured::cStateLiveInjured() {
 }
 
+inline f32 cStateLiveInjured::getNowResPawnTime() {
+    return this->mNeedRespawnTimer;
+}
+
+inline f32 cStateLiveInjured::getMaxResPawnTime() {
+    return this->mMaxRespawnTimer;
+}
+
 inline void* cStateLiveLost::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -577,6 +885,13 @@ inline void* cStateLiveLostEnd::operator new(size_t sz, void* p_addr) {
 inline cStateLiveLostEnd::cStateLiveLostEnd() {
 }
 
+inline void* cStateLiveRespawn::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline cStateLiveRespawn::cStateLiveRespawn() {
+}
+
 inline void* cStateLiveReturnTerritory::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -589,8 +904,57 @@ inline cStateLiveReturnTerritory::cStateLiveReturnTerritory() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void cState::setNextState(s32 state) {
+    mNextState = state;
+}
+
+inline void cState::setStateNo(s32 state) {
+    mStateNo = state;
+}
+
+inline cStateInfo::cStateInfo(s32 state, const MtDTI* pDti) {
+    State = state;
+    pDTI = pDti;
+}
+
+inline const MtDTI* cStateInfo::getDTI() {
+    return pDTI;
+}
+
 inline void cState::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cState::DTI)->memFree(p_addr);
+}
+
+inline void* cStateActCatch::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cStateActCatch::DTI)->memAlloc(sz, align, ::cStateActCatch::DTI.::MtDTI::getID());
+}
+
+inline void cStateActCatch::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cStateActCatch::DTI)->memFree(p_addr);
+}
+
+inline void* cStateActCaught::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cStateActCaught::DTI)->memAlloc(sz, align, ::cStateActCaught::DTI.::MtDTI::getID());
+}
+
+inline void cStateActCaught::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cStateActCaught::DTI)->memFree(p_addr);
+}
+
+inline void* cStateActClutch::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cStateActClutch::DTI)->memAlloc(sz, align, ::cStateActClutch::DTI.::MtDTI::getID());
+}
+
+inline void cStateActClutch::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cStateActClutch::DTI)->memFree(p_addr);
+}
+
+inline void* cStateActClutched::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cStateActClutched::DTI)->memAlloc(sz, align, ::cStateActClutched::DTI.::MtDTI::getID());
+}
+
+inline void cStateActClutched::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cStateActClutched::DTI)->memFree(p_addr);
 }
 
 inline void* cStateAction::operator new(size_t sz, u32 align) {
@@ -599,6 +963,22 @@ inline void* cStateAction::operator new(size_t sz, u32 align) {
 
 inline void cStateAction::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cStateAction::DTI)->memFree(p_addr);
+}
+
+inline void* cStateCondition::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cStateCondition::DTI)->memAlloc(sz, align, ::cStateCondition::DTI.::MtDTI::getID());
+}
+
+inline void cStateCondition::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cStateCondition::DTI)->memFree(p_addr);
+}
+
+inline void* cStateDamage::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cStateDamage::DTI)->memAlloc(sz, align, ::cStateDamage::DTI.::MtDTI::getID());
+}
+
+inline void cStateDamage::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cStateDamage::DTI)->memFree(p_addr);
 }
 
 inline MtAllocator* cStateInfo::getAllocator() {
@@ -639,6 +1019,14 @@ inline void* cStateLiveLostEnd::operator new(size_t sz, u32 align) {
 
 inline void cStateLiveLostEnd::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cStateLiveLostEnd::DTI)->memFree(p_addr);
+}
+
+inline void* cStateLiveRespawn::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cStateLiveRespawn::DTI)->memAlloc(sz, align, ::cStateLiveRespawn::DTI.::MtDTI::getID());
+}
+
+inline void cStateLiveRespawn::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cStateLiveRespawn::DTI)->memFree(p_addr);
 }
 
 inline void* cStateLiveReturnTerritory::operator new(size_t sz, u32 align) {

@@ -43,7 +43,7 @@ rGUIIconInfo::~rGUIIconInfo() {
     }
 }
 
-__attribute__((weak)) bool rGUIIconInfo::load(MtStream& in) {
+bool rGUIIconInfo::load(MtStream& in) {
     clear();
     MtDataReader r(in, MtDataReader::DEFAULT_BUFFERSIZE);
     if (r.readU32() != 0x494947u) {
@@ -111,7 +111,7 @@ __attribute__((weak)) bool rGUIIconInfo::load(MtStream& in) {
     return true;
 }
 
-__attribute__((weak)) bool rGUIIconInfo::save(MtStream& out) {
+bool rGUIIconInfo::save(MtStream& out) {
     MtDataWriter w(out, MtDataWriter::DEFAULT_BUFFERSIZE, MtDataWriter::DEFAULT_LABELSIZE);
     w.writeU32(0x494947u);
     w.writeU32(mVersion);
@@ -137,7 +137,6 @@ __attribute__((weak)) bool rGUIIconInfo::save(MtStream& out) {
 }
 
 void rGUIIconInfo::clear() {
-    // Approximate from the ELF
     MT_CHAR* t0 = mpNameBuffer;
     if (t0 != nullptr) {
         MtMemoryAllocator::getAllocator(rGUIIconInfo::DTI)->memFree(static_cast<void*>(t0));
@@ -156,9 +155,52 @@ void rGUIIconInfo::clear() {
     }
 }
 
-__attribute__((weak)) bool rGUIIconInfo::createIconInfo(nGUI::ICON_INFO* * ppIconInfo, MT_CHAR* * ppNameBuffer, MtAllocator* pAllocator) {
-    DDON_STUB("rGUIIconInfo::createIconInfo")
-    return {};
+bool rGUIIconInfo::createIconInfo(nGUI::ICON_INFO* * ppIconInfo, MT_CHAR* * ppNameBuffer, MtAllocator* pAllocator) {
+    if (ppIconInfo == nullptr || ppNameBuffer == nullptr || pAllocator == nullptr) {
+        return false;
+    }
+    if (mpIconInfo == nullptr || mpIconInfo[0].iconName == nullptr) {
+        *ppIconInfo = static_cast<nGUI::ICON_INFO*>(pAllocator->memAlloc(sizeof(nGUI::ICON_INFO), 16u));
+        (*ppIconInfo)[0].iconName = nullptr;
+        (*ppIconInfo)[0].code = 0;
+        *ppNameBuffer = nullptr;
+        return true;
+    }
+    nGUI::ICON_INFO* pInfo = mpIconInfo;
+    u32 infoNum = 0;
+    u32 nameBufSize = 0;
+    while (pInfo->iconName != nullptr) {
+        infoNum++;
+        nameBufSize += static_cast<u32>(strlen(pInfo->iconName)) + 1;
+        pInfo++;
+    }
+    u32 infoSize = (infoNum + 1) * sizeof(nGUI::ICON_INFO);
+    *ppIconInfo = static_cast<nGUI::ICON_INFO*>(pAllocator->memAlloc(infoSize, 16u));
+    *ppNameBuffer = static_cast<MT_CHAR*>(pAllocator->memAlloc(nameBufSize, 16u));
+    if (*ppIconInfo == nullptr || *ppNameBuffer == nullptr) {
+        if (*ppIconInfo != nullptr) {
+            pAllocator->memFree(*ppIconInfo);
+            *ppIconInfo = nullptr;
+        }
+        if (*ppNameBuffer != nullptr) {
+            pAllocator->memFree(*ppNameBuffer);
+            *ppNameBuffer = nullptr;
+        }
+        return false;
+    }
+    nGUI::ICON_INFO* pNewInfo;
+    MT_CHAR* pStr = *ppNameBuffer;
+    for (u32 i = 0; i < infoNum; i++) {
+        pInfo = &mpIconInfo[i];
+        pNewInfo = &(*ppIconInfo)[i];
+        pNewInfo->code = pInfo->code;
+        pNewInfo->iconName = pStr;
+        strcpy(pStr, pInfo->iconName);
+        pStr += static_cast<u32>(strlen(pInfo->iconName)) + 1;
+    }
+    (*ppIconInfo)[infoNum].iconName = nullptr;
+    (*ppIconInfo)[infoNum].code = 0;
+    return true;
 }
 
 inline rGUIIconInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

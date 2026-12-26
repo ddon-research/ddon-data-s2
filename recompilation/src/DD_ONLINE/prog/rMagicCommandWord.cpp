@@ -58,7 +58,6 @@ inline cMagicCommandWord::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 cMagicCommandWord::MyDTI cMagicCommandWord::DTI("cMagicCommandWord", &::MtObject::DTI, 136ul, 0u, 0u);
 
 MtObject* cMagicCommandWord::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cMagicCommandWord;
 }
 
@@ -66,11 +65,11 @@ const MtDTI& rMagicCommandWord::getDTI() const {
     return rMagicCommandWord::DTI;
 }
 
-__attribute__((weak)) bool rMagicCommandWord::loadData(MtDataReader& in, cMagicCommandWord* pData) {
-        for (s16 i = 0; i < 32; ++i) {
-            nDDOIO::readData(in, pData->mWord.elems[i]);
-        }
-        return true;
+bool rMagicCommandWord::loadData(MtDataReader& in, cMagicCommandWord* pData) {
+    for (s16 i = 0; i < 32; ++i) {
+        nDDOIO::readData(in, pData->mWord.elems[i]);
+    }
+    return true;
 }
 
 MT_CTSTR rMagicCommandWord::getExt() const {
@@ -97,13 +96,11 @@ template cMagicCommandWord* rTbl2<cMagicCommandWord>::getData(unsigned int);
 
 template bool rTbl2<cMagicCommandWord>::load(MtStream&);
 
-// Approximate from the ELF
 template bool rTbl2<cMagicCommandWord>::loadCore(MtDataReader&);
 
 template const cMagicCommandWord* rTbl2<cMagicCommandWord>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cMagicCommandWord>::getDataNum() const;
 
-// Approximate from the ELF
 template rTbl2<cMagicCommandWord>::~rTbl2();
 

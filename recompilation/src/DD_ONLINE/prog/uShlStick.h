@@ -194,6 +194,9 @@ inline cShlParamStick::cShlParamStick() {
     this->stickOption = 1;
 }
 
+inline cShlParamStick::~cShlParamStick() {
+}
+
 inline void* cShlParamStickCtrl::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -206,11 +209,18 @@ inline cShlParamStickCtrl::cShlParamStickCtrl() {
     this->isCallNotHitEndShl = false;
 }
 
+inline cShlParamStickCtrl::~cShlParamStickCtrl() {
+}
+
 inline void* uShlStick::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
 inline uShlStick::uShlStick() {
+}
+
+inline uShlStick::~uShlStick() {
+    return;
 }
 
 inline void* uShlStickCtrl::operator new(size_t sz, void* p_addr) {
@@ -220,6 +230,10 @@ inline void* uShlStickCtrl::operator new(size_t sz, void* p_addr) {
 inline uShlStickCtrl::uShlStickCtrl() {
     this->mIsOnce = false;
     this->mIsAlreadyKill = false;
+}
+
+inline uShlStickCtrl::~uShlStickCtrl() {
+    return;
 }
 
 // Included after the classes: the generic bodies below need these complete.

@@ -17,7 +17,7 @@ void* CDataSwitchStorage::operator new(size_t sz, u32 align) {
     return CDataSwitchStorage::getAllocator()->memAlloc(sz, align, CDataSwitchStorage::DTI.getID());
 }
 
-__attribute__((weak)) void CDataSwitchStorage::operator delete(void* p_addr) {
+void CDataSwitchStorage::operator delete(void* p_addr) {
     CDataSwitchStorage::getAllocator()->memFree(p_addr);
 }
 

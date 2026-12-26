@@ -141,8 +141,16 @@ inline void* sInputText::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline sInputText* sInputText::GetInstance() {
+    return ::sInputText::mpInstance;
+}
+
 inline bool sInputText::isImeOn() const {
     return this->mContextBackup.mIsImeOn;
+}
+
+inline void sInputText::resetCaret() {
+    this->mCaretReset = true;
 }
 
 // Included after the classes: the generic bodies below need these complete.

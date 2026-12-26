@@ -16,6 +16,7 @@ class MtObject;
 class cEfcHandle;
 class cHitInfo;
 class cHitInfoAfter;
+class cPlActWpnMagicBow;
 class rSoundRequest;
 
 // Declarations
@@ -32,6 +33,7 @@ using u8 = unsigned char;
 
 class cpJob08 : public cpJobBase
 {
+    friend class cPlActWpnMagicBow;
 public:
     class MyDTI;
 public:

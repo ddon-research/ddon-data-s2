@@ -165,6 +165,26 @@ inline uGUIPopRmcQuestInfo::stVar::stVar() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline MT_CTSTR uGUIPopRmcQuestInfo::getMsg(u32 index) {
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, index);
+}
+
+inline uGUIPopRmcQuestInfo::stBonusItem::stBonusItem() : mpInstNull(nullptr), mpInstAnim(nullptr), mpObjMsgBonus(nullptr), mpObjMsgExp(nullptr), mpObjPolyLine(nullptr) {
+}
+
+inline uGUIPopRmcQuestInfo::stMain::stMain() {
+    mIsChangePage = false;
+    mTimer = 0.0f;
+    mLineBasePos = 0.0f;
+    mHeight = 0;
+    mHeightMax = 0;
+    mCurrent = 0;
+    mTotalNum = 0;
+    for (u32 i = 0; i < 8; ++i) {
+        mType[i] = 0;
+    }
+}
+
 inline MtAllocator* uGUIPopRmcQuestInfo::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIPopRmcQuestInfo::DTI);
 }

@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "cSetInfoNpc.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -18,6 +19,9 @@
 #include "cSetInfoCharacter.h"
 #include "../../XFramework/cUnit.h"
 #include "../../generated/shared/nDDOIO.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "sNpcManager.h"
 #include "sWorldOffset.h"
 #include "uControl.h"
@@ -36,7 +40,7 @@ void* cSetInfoNpc::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-__attribute__((noinline)) cSetInfoNpc::cSetInfoNpc() {
+cSetInfoNpc::cSetInfoNpc() {
     mNpcId = -1;
     mFilePath = "";
     mIsCommunicate = false;
@@ -76,7 +80,7 @@ void cSetInfoNpc::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mDispElseQuestTalk", &mDispElseQuestTalk, 0u, 0u);
 }
 
-__attribute__((weak)) bool cSetInfoNpc::load(MtDataReader& r) {
+bool cSetInfoNpc::load(MtDataReader& r) {
     mNpcId = r.readS32();
     char t0[256];
     r.readString(t0, 256u);
@@ -185,7 +189,7 @@ __attribute__((weak)) bool cSetInfoNpc::load(MtDataReader& r) {
     return this->cSetInfoCharacter::load(r);
 }
 
-__attribute__((weak)) bool cSetInfoNpc::save(MtDataWriter& w) {
+bool cSetInfoNpc::save(MtDataWriter& w) {
     nDDOIO::writeData(w, mNpcId);
     nDDOIO::writeData(w, mFsmResource.getName());
     nDDOIO::writeData(w, mIsCommunicate);
@@ -209,16 +213,31 @@ __attribute__((weak)) bool cSetInfoNpc::applyInfo(cUnit* pu) const {
     return {};
 }
 
-__attribute__((weak)) void cSetInfoNpc::copy(cSetInfo* p) {
-    DDON_STUB("cSetInfoNpc::copy")
-    /* stub */
+void cSetInfoNpc::copy(cSetInfo* p) {
+    cSetInfoCharacter::copy(p);
+    cSetInfoNpc* pSin = static_cast<cSetInfoNpc*>(p);
+    mNpcId = pSin->mNpcId;
+    mFsmResource = pSin->mFsmResource;
+    mIsCommunicate = pSin->mIsCommunicate;
+    mClothType = pSin->mClothType;
+    mDefNPCMotCategory = pSin->mDefNPCMotCategory;
+    mDefNPCMotNo = pSin->mDefNPCMotNo;
+    mThinkIndex = pSin->mThinkIndex;
+    mDisableScrAdj = pSin->mDisableScrAdj;
+    mJobLv = pSin->mJobLv;
+    mLantern = pSin->mLantern;
+    mDisableLedgerFinger = pSin->mDisableLedgerFinger;
+    mIsForceListTalk = pSin->mIsForceListTalk;
+    mIsAttand = pSin->mIsAttand;
+    mDisableTouchAction = pSin->mDisableTouchAction;
+    mDispElseQuestTalk = pSin->mDispElseQuestTalk;
 }
 
 inline cSetInfoNpc::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cSetInfoNpc::MyDTI cSetInfoNpc::DTI("cSetInfoNpc", &::cSetInfoCharacter::DTI, 120ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cSetInfoNpc::MyDTI::newInstance() const {
+MtObject* cSetInfoNpc::MyDTI::newInstance() const {
     return new (16u) cSetInfoNpc;
 }
 

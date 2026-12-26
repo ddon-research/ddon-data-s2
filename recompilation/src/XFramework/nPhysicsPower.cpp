@@ -7,23 +7,59 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) void nPhysics::POWER::add_force(const nPhysics::Math::Vector4& force) {
-    DDON_STUB("nPhysics::POWER::add_force")
-    /* stub */
+void nPhysics::POWER::add_force(const nPhysics::Math::Vector4& force) {
+    for (u32 i = 0; i < MAX_STACK_OF_FORCE; i++) {
+        if (Force[i].getW() == 0.0f) {
+            Force[i].load(force);
+            break;
+        }
+    }
 }
 
-__attribute__((weak)) void nPhysics::POWER::add_torque(const nPhysics::Math::Vector4& torque) {
-    DDON_STUB("nPhysics::POWER::add_torque")
-    /* stub */
+void nPhysics::POWER::add_torque(const nPhysics::Math::Vector4& torque) {
+    for (u32 i = 0; i < MAX_STACK_OF_TORQUE; i++) {
+        if (Torque[i].getW() == 0.0f) {
+            Torque[i].load(torque);
+            break;
+        }
+    }
 }
 
-__attribute__((weak)) nPhysics::Math::Vector3 nPhysics::POWER::get_force() {
-    DDON_STUB("nPhysics::POWER::get_force")
-    __builtin_unreachable();
+nPhysics::Math::Vector3 nPhysics::POWER::get_force() {
+    nPhysics::Math::Vector3 result;
+    result.clear();
+    for (u32 i = 0; i < MAX_STACK_OF_FORCE; i++) {
+        if (Force[i].getW() > 1.0f) {
+            result += nPhysics::Math::Vector3(Force[i].getX(), Force[i].getY(), Force[i].getZ());
+            Force[i].setW(Force[i].getW() - 1.0f);
+        } else {
+            if (Force[i].getW() > 0.0f) {
+                result += nPhysics::Math::Vector3(Force[i].getX(), Force[i].getY(), Force[i].getZ()) * Force[i].getW();
+            } else {
+                result += nPhysics::Math::Vector3(Force[i].getX(), Force[i].getY(), Force[i].getZ());
+            }
+            Force[i].clear();
+        }
+    }
+    return result;
 }
 
-__attribute__((weak)) nPhysics::Math::Vector3 nPhysics::POWER::get_torque() {
-    DDON_STUB("nPhysics::POWER::get_torque")
-    __builtin_unreachable();
+nPhysics::Math::Vector3 nPhysics::POWER::get_torque() {
+    nPhysics::Math::Vector3 result;
+    result.clear();
+    for (u32 i = 0; i < MAX_STACK_OF_TORQUE; i++) {
+        if (Torque[i].getW() > 1.0f) {
+            result += nPhysics::Math::Vector3(Torque[i].getX(), Torque[i].getY(), Torque[i].getZ());
+            Torque[i].setW(Torque[i].getW() - 1.0f);
+        } else {
+            if (Torque[i].getW() > 0.0f) {
+                result += nPhysics::Math::Vector3(Torque[i].getX(), Torque[i].getY(), Torque[i].getZ()) * Torque[i].getW();
+            } else {
+                result += nPhysics::Math::Vector3(Torque[i].getX(), Torque[i].getY(), Torque[i].getZ());
+            }
+            Torque[i].clear();
+        }
+    }
+    return result;
 }
 

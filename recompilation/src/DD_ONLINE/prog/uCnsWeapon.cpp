@@ -30,7 +30,7 @@ uCnsWeapon::uCnsWeapon() {
 uCnsWeapon::~uCnsWeapon() {
 }
 
-__attribute__((weak)) void uCnsWeapon::setResource(cResource* pRes) {
+void uCnsWeapon::setResource(cResource* pRes) {
 }
 
 cResource* uCnsWeapon::getResource() {
@@ -69,7 +69,7 @@ MtUI* uCnsWeapon::createUI(MtProperty& prop) {
     return this->uConstraint::createUI(prop);
 }
 
-__attribute__((weak)) void uCnsWeapon::draw(cDraw* pDraw) {
+void uCnsWeapon::draw(cDraw* pDraw) {
 }
 
 void uCnsWeapon::set(uModel* pModel, u32 JntNo, u32 Pri) {

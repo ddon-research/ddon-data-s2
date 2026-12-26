@@ -16,6 +16,7 @@
 #include "../../MT/MtSynchronize.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rSoundSimpleCurve.h"
 #include "rSoundSubMixer.h"
 #include "../../XFramework/sMain.h"
@@ -34,8 +35,51 @@ void* uSoundSubMixer::operator new(size_t sz, u32 align) {
 }
 
 uSoundSubMixer::uSoundSubMixer() {
-    DDON_STUB("uSoundSubMixer::uSoundSubMixer")
-    /* stub */
+    mpInitSubMixerResource = nullptr;
+    mCurveStyle = 1;
+    mCalcFaderNum = 0;
+    mCurrentSubMixerNum = 0;
+    mCalcFaderSubMixerNum = 0;
+    mFaderNum = 0;
+    mUseFreeAreaNo = -1;
+    mIsInitialize = false;
+    viewptr_submixer7_faders = nullptr;
+    viewptr_submixer6_faders = nullptr;
+    viewptr_submixer5_faders = nullptr;
+    viewptr_submixer4_faders = nullptr;
+    viewptr_submixer3_faders = nullptr;
+    viewptr_submixer2_faders = nullptr;
+    viewptr_submixer1_faders = nullptr;
+    viewptr_submixer0_faders = nullptr;
+    mpSimpleCurveResource[3] = nullptr;
+    mpSimpleCurveResource[2] = nullptr;
+    mpSimpleCurveResource[1] = nullptr;
+    mpSimpleCurveResource[0] = nullptr;
+    mpSubMixerResource[7] = nullptr;
+    mpSubMixerResource[6] = nullptr;
+    mpSubMixerResource[5] = nullptr;
+    mpSubMixerResource[4] = nullptr;
+    mpSubMixerResource[3] = nullptr;
+    mpSubMixerResource[2] = nullptr;
+    mpSubMixerResource[1] = nullptr;
+    mpSubMixerResource[0] = nullptr;
+    mReverbPreset[3] = -1;
+    mReverbPreset[1] = -1;
+    mReverbPreset[2] = -1;
+    mEQPreset[8] = -1;
+    mReverbPreset[0] = -1;
+    mEQPreset[6] = -1;
+    mEQPreset[7] = -1;
+    mEQPreset[4] = -1;
+    mEQPreset[5] = -1;
+    mEQPreset[2] = -1;
+    mEQPreset[3] = -1;
+    mEQPreset[0] = -1;
+    mEQPreset[1] = -1;
+    mCurrentSubMixers.mAutoDelete = true;
+    mCalcFaderSubMixers.mAutoDelete = true;
+    mFaderParam.mAutoDelete = true;
+    sSound::getInstance()->registerExtractPlayCallback(&::uSoundSubMixer::applyExtractCallback, static_cast<void*>(this), reinterpret_cast<uintptr>(this));
 }
 
 __attribute__((noinline)) uSoundSubMixer::~uSoundSubMixer() {
@@ -47,13 +91,16 @@ MtUI* uSoundSubMixer::createUI(MtProperty& prop) {
     return this->cUnit::createUI(prop);
 }
 
-__attribute__((weak)) void uSoundSubMixer::createProperty(MtPropertyList& s) {
-    DDON_STUB("uSoundSubMixer::createProperty")
-    /* stub */
+void uSoundSubMixer::createProperty(MtPropertyList& s) {
+    cUnit::createProperty(s);
+    createPropertyGroupSystemMasterVolume(s);
+    createPropertyGroupSubMixerEQ(s);
+    createPropertyGroupSubMixerEffect(s);
+    createPropertyGroupSubMixerCurveResource(s);
+    createPropertyGroupSubMixer(s);
 }
 
 void uSoundSubMixer::clear() {
-    // Approximate from the ELF
     if (mFaderParam.mLength != 0) {
         u32 v0_0 = mFaderParam.mLength;
         unsigned int i0_3 = 0;
@@ -265,79 +312,92 @@ b8 uSoundSubMixer::getIsActiveSubMixer0() {
     }
 }
 
-__attribute__((weak)) b8 uSoundSubMixer::getIsActiveSubMixer1() {
-    DDON_STUB("uSoundSubMixer::getIsActiveSubMixer1")
-    return {};
+b8 uSoundSubMixer::getIsActiveSubMixer1() {
+    if (mCurrentSubMixerNum > 1) {
+        return static_cast<rSoundSubMixer*>(mCurrentSubMixers.getBuffer()[1])->getActive();
+    } else {
+        return false;
+    }
 }
 
-__attribute__((weak)) b8 uSoundSubMixer::getIsActiveSubMixer2() {
-    DDON_STUB("uSoundSubMixer::getIsActiveSubMixer2")
-    return {};
+b8 uSoundSubMixer::getIsActiveSubMixer2() {
+    if (mCurrentSubMixerNum > 2) {
+        return static_cast<rSoundSubMixer*>(mCurrentSubMixers.getBuffer()[2])->getActive();
+    } else {
+        return false;
+    }
 }
 
-__attribute__((weak)) b8 uSoundSubMixer::getIsActiveSubMixer3() {
-    DDON_STUB("uSoundSubMixer::getIsActiveSubMixer3")
-    return {};
+b8 uSoundSubMixer::getIsActiveSubMixer3() {
+    if (mCurrentSubMixerNum > 3) {
+        return static_cast<rSoundSubMixer*>(mCurrentSubMixers.getBuffer()[3])->getActive();
+    } else {
+        return false;
+    }
 }
 
-__attribute__((weak)) b8 uSoundSubMixer::getIsActiveSubMixer4() {
-    DDON_STUB("uSoundSubMixer::getIsActiveSubMixer4")
-    return {};
+b8 uSoundSubMixer::getIsActiveSubMixer4() {
+    if (mCurrentSubMixerNum > 4) {
+        return static_cast<rSoundSubMixer*>(mCurrentSubMixers.getBuffer()[4])->getActive();
+    } else {
+        return false;
+    }
 }
 
-__attribute__((weak)) b8 uSoundSubMixer::getIsActiveSubMixer5() {
-    DDON_STUB("uSoundSubMixer::getIsActiveSubMixer5")
-    return {};
+b8 uSoundSubMixer::getIsActiveSubMixer5() {
+    if (mCurrentSubMixerNum > 5) {
+        return static_cast<rSoundSubMixer*>(mCurrentSubMixers.getBuffer()[5])->getActive();
+    } else {
+        return false;
+    }
 }
 
-__attribute__((weak)) b8 uSoundSubMixer::getIsActiveSubMixer6() {
-    DDON_STUB("uSoundSubMixer::getIsActiveSubMixer6")
-    return {};
+b8 uSoundSubMixer::getIsActiveSubMixer6() {
+    if (mCurrentSubMixerNum > 6) {
+        return static_cast<rSoundSubMixer*>(mCurrentSubMixers.getBuffer()[6])->getActive();
+    } else {
+        return false;
+    }
 }
 
-__attribute__((weak)) b8 uSoundSubMixer::getIsActiveSubMixer7() {
-    DDON_STUB("uSoundSubMixer::getIsActiveSubMixer7")
-    return {};
+b8 uSoundSubMixer::getIsActiveSubMixer7() {
+    if (mCurrentSubMixerNum > 7) {
+        return static_cast<rSoundSubMixer*>(mCurrentSubMixers.getBuffer()[7])->getActive();
+    } else {
+        return false;
+    }
 }
 
-__attribute__((weak)) void uSoundSubMixer::setIsActiveSubMixer0(b8 isActiveSubMixer) {
-    DDON_STUB("uSoundSubMixer::setIsActiveSubMixer0")
-    /* stub */
+void uSoundSubMixer::setIsActiveSubMixer0(b8 isActiveSubMixer) {
+    this->setSubMixerActivate(0, isActiveSubMixer);
 }
 
-__attribute__((weak)) void uSoundSubMixer::setIsActiveSubMixer1(b8 isActiveSubMixer) {
-    DDON_STUB("uSoundSubMixer::setIsActiveSubMixer1")
-    /* stub */
+void uSoundSubMixer::setIsActiveSubMixer1(b8 isActiveSubMixer) {
+    this->setSubMixerActivate(1, isActiveSubMixer);
 }
 
-__attribute__((weak)) void uSoundSubMixer::setIsActiveSubMixer2(b8 isActiveSubMixer) {
-    DDON_STUB("uSoundSubMixer::setIsActiveSubMixer2")
-    /* stub */
+void uSoundSubMixer::setIsActiveSubMixer2(b8 isActiveSubMixer) {
+    this->setSubMixerActivate(2, isActiveSubMixer);
 }
 
-__attribute__((weak)) void uSoundSubMixer::setIsActiveSubMixer3(b8 isActiveSubMixer) {
-    DDON_STUB("uSoundSubMixer::setIsActiveSubMixer3")
-    /* stub */
+void uSoundSubMixer::setIsActiveSubMixer3(b8 isActiveSubMixer) {
+    this->setSubMixerActivate(3, isActiveSubMixer);
 }
 
-__attribute__((weak)) void uSoundSubMixer::setIsActiveSubMixer4(b8 isActiveSubMixer) {
-    DDON_STUB("uSoundSubMixer::setIsActiveSubMixer4")
-    /* stub */
+void uSoundSubMixer::setIsActiveSubMixer4(b8 isActiveSubMixer) {
+    this->setSubMixerActivate(4, isActiveSubMixer);
 }
 
-__attribute__((weak)) void uSoundSubMixer::setIsActiveSubMixer5(b8 isActiveSubMixer) {
-    DDON_STUB("uSoundSubMixer::setIsActiveSubMixer5")
-    /* stub */
+void uSoundSubMixer::setIsActiveSubMixer5(b8 isActiveSubMixer) {
+    this->setSubMixerActivate(5, isActiveSubMixer);
 }
 
-__attribute__((weak)) void uSoundSubMixer::setIsActiveSubMixer6(b8 isActiveSubMixer) {
-    DDON_STUB("uSoundSubMixer::setIsActiveSubMixer6")
-    /* stub */
+void uSoundSubMixer::setIsActiveSubMixer6(b8 isActiveSubMixer) {
+    this->setSubMixerActivate(6, isActiveSubMixer);
 }
 
-__attribute__((weak)) void uSoundSubMixer::setIsActiveSubMixer7(b8 isActiveSubMixer) {
-    DDON_STUB("uSoundSubMixer::setIsActiveSubMixer7")
-    /* stub */
+void uSoundSubMixer::setIsActiveSubMixer7(b8 isActiveSubMixer) {
+    this->setSubMixerActivate(7, isActiveSubMixer);
 }
 
 rSoundSubMixer* uSoundSubMixer::getResourceSubMixer0() {
@@ -404,8 +464,7 @@ rSoundSubMixer* uSoundSubMixer::getResourceSubMixer7() {
     }
 }
 
-__attribute__((weak)) void uSoundSubMixer::setResourceSubMixer(u8 index, rSoundSubMixer* res) {
-    // Approximate from the ELF
+void uSoundSubMixer::setResourceSubMixer(u8 index, rSoundSubMixer* res) {
     if (scePthreadMutexLock(&mSoundSubMixerSection.mCSection) != 0) {
         abort();
     }
@@ -512,7 +571,6 @@ void uSoundSubMixer::mergeSubMixerAll() {
 }
 
 void uSoundSubMixer::setResourceSimpleCurve0(rSoundSimpleCurve* res) {
-    // Approximate from the ELF
     if (scePthreadMutexLock(&mSoundSimpleCurveSection.mCSection) != 0) {
         abort();
     }
@@ -530,7 +588,6 @@ void uSoundSubMixer::setResourceSimpleCurve0(rSoundSimpleCurve* res) {
 }
 
 void uSoundSubMixer::setResourceSimpleCurve1(rSoundSimpleCurve* res) {
-    // Approximate from the ELF
     if (scePthreadMutexLock(&mSoundSimpleCurveSection.mCSection) != 0) {
         abort();
     }
@@ -548,7 +605,6 @@ void uSoundSubMixer::setResourceSimpleCurve1(rSoundSimpleCurve* res) {
 }
 
 void uSoundSubMixer::setResourceSimpleCurve2(rSoundSimpleCurve* res) {
-    // Approximate from the ELF
     if (scePthreadMutexLock(&mSoundSimpleCurveSection.mCSection) != 0) {
         abort();
     }
@@ -566,7 +622,6 @@ void uSoundSubMixer::setResourceSimpleCurve2(rSoundSimpleCurve* res) {
 }
 
 void uSoundSubMixer::setResourceSimpleCurve3(rSoundSimpleCurve* res) {
-    // Approximate from the ELF
     if (scePthreadMutexLock(&mSoundSimpleCurveSection.mCSection) != 0) {
         abort();
     }
@@ -600,7 +655,6 @@ rSoundSimpleCurve* uSoundSubMixer::getResourceSimpleCurve3() {
 }
 
 void uSoundSubMixer::mergeSimpleCurve0() {
-    // Approximate from the ELF
     rSoundSimpleCurve* v0_10 = mpSimpleCurveResource[0];
     if (scePthreadMutexLock(&mSoundSimpleCurveSection.mCSection) == 0) {
         if (mCalcFaderSubMixerNum != 0) {
@@ -621,7 +675,6 @@ void uSoundSubMixer::mergeSimpleCurve0() {
 }
 
 void uSoundSubMixer::mergeSimpleCurve1() {
-    // Approximate from the ELF
     rSoundSimpleCurve* v0_10 = mpSimpleCurveResource[1];
     if (scePthreadMutexLock(&mSoundSimpleCurveSection.mCSection) == 0) {
         if (mCalcFaderSubMixerNum != 0) {
@@ -642,7 +695,6 @@ void uSoundSubMixer::mergeSimpleCurve1() {
 }
 
 void uSoundSubMixer::mergeSimpleCurve2() {
-    // Approximate from the ELF
     rSoundSimpleCurve* v0_10 = mpSimpleCurveResource[2];
     if (scePthreadMutexLock(&mSoundSimpleCurveSection.mCSection) == 0) {
         if (mCalcFaderSubMixerNum != 0) {
@@ -663,7 +715,6 @@ void uSoundSubMixer::mergeSimpleCurve2() {
 }
 
 void uSoundSubMixer::mergeSimpleCurve3() {
-    // Approximate from the ELF
     rSoundSimpleCurve* v0_10 = mpSimpleCurveResource[3];
     if (scePthreadMutexLock(&mSoundSimpleCurveSection.mCSection) == 0) {
         if (mCalcFaderSubMixerNum != 0) {
@@ -689,7 +740,6 @@ __attribute__((weak)) void uSoundSubMixer::executeMergeSubMixer(u8 subMixerIndex
 }
 
 void uSoundSubMixer::setPreset() {
-    // Approximate from the ELF
     if (mEQPreset[0] > -1) {
         sSound::getInstance()->setEQId(static_cast<u32>(mEQPreset[0]), 0u);
     }
@@ -768,7 +818,6 @@ __attribute__((weak)) void uSoundSubMixer::createPropertyGroupSubMixer(MtPropert
 }
 
 s32 uSoundSubMixer::getFaderID(sSound::VoiceAccessor& va) {
-    // Approximate from the ELF
     if (mUseFreeAreaNo > -1) {
         u32 val = va.getWorkArea(1u);
         s32 faderId = va.getFreeArea(mUseFreeAreaNo);
@@ -795,20 +844,15 @@ void uSoundSubMixer::applyEfcSend(sSound::VoiceAccessor& va, f32 efcSend) {
     va.setExternalEffectVolume(efcSend, 1u);
 }
 
-inline uSoundSubMixer::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uSoundSubMixer::MyDTI uSoundSubMixer::DTI("uSoundSubMixer", &::cUnit::DTI, 904ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uSoundSubMixer::MyDTI::newInstance() const {
-    DDON_STUB("uSoundSubMixer::MyDTI::newInstance")
-    return nullptr;
+MtObject* uSoundSubMixer::MyDTI::newInstance() const {
+    return new (16u) uSoundSubMixer;
 }
 
 const MtDTI& uSoundSubMixer::CurrentSubMixer::getDTI() const {
     return uSoundSubMixer::CurrentSubMixer::DTI;
 }
 
-__attribute__((weak)) void uSoundSubMixer::CurrentSubMixer::add(rSoundSubMixer::Fader* pFader) {
+void uSoundSubMixer::CurrentSubMixer::add(rSoundSubMixer::Fader* pFader) {
     if (mFaders.size() >= 256) {
         return;
     }
@@ -816,10 +860,6 @@ __attribute__((weak)) void uSoundSubMixer::CurrentSubMixer::add(rSoundSubMixer::
     t1->copyFader(pFader);
     mFaders.add(t1);
 }
-
-inline uSoundSubMixer::CurrentSubMixer::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uSoundSubMixer::CurrentSubMixer::MyDTI uSoundSubMixer::CurrentSubMixer::DTI("uSoundSubMixer::CurrentSubMixer", &::rSoundSubMixer::DTI, 488ul, 0u, 0u);
 
 MtObject* uSoundSubMixer::CurrentSubMixer::MyDTI::newInstance() const {
     return new (16u) uSoundSubMixer::CurrentSubMixer;
@@ -848,7 +888,6 @@ MtUI* uSoundSubMixer::CurrentSubMixer::CurrentFader::createUI(MtProperty& prop) 
 }
 
 f32 uSoundSubMixer::CurrentSubMixer::CurrentFader::getVol() {
-    // Approximate from the ELF
     if (mpSoundSubMixer != nullptr) {
         if (mSubMixerIndex < mpSoundSubMixer->mCurrentSubMixerNum) {
             if (static_cast<unsigned int>(mFaderIndex) < static_cast<unsigned int>(mpSoundSubMixer->mFaderNum)) {
@@ -860,24 +899,12 @@ f32 uSoundSubMixer::CurrentSubMixer::CurrentFader::getVol() {
 }
 
 void uSoundSubMixer::CurrentSubMixer::CurrentFader::setVol(f32 vol) {
-    // Approximate from the ELF
-    if (mpSoundSubMixer == nullptr) {
-        return;
-    }
-    u8 t0 = mSubMixerIndex;
-    if (t0 < mpSoundSubMixer->mCurrentSubMixerNum) {
-        u8 t1 = mFaderIndex;
-        if (static_cast<unsigned int>(t1) < static_cast<unsigned int>(mpSoundSubMixer->mFaderNum)) {
-            *static_cast<rSoundSubMixer*>(mpSoundSubMixer->mCalcFaderSubMixers.getBuffer()[static_cast<unsigned long>(t1) >> 5])->mpaVol[static_cast<unsigned char>(t0 + (t1 * 8))] = vol;
-            static_cast<rSoundSubMixer*>(mpSoundSubMixer->mCalcFaderSubMixers.getBuffer()[static_cast<unsigned long>(t1) >> 5])->mpaVol[static_cast<unsigned char>(t1 * 8)][t0] = vol;
-            static_cast<rSoundSubMixer*>(mpSoundSubMixer->mCalcFaderSubMixers.getBuffer()[static_cast<unsigned long>(t1) >> 5])->mpCalc[static_cast<unsigned char>(t1 * 8)] = true;
-            mpSoundSubMixer->mCalcSendSubMixer.mActive = true;
-        }
+    if (mpSoundSubMixer != nullptr) {
+        mpSoundSubMixer->setCalcFaderVol(mSubMixerIndex, mFaderIndex, vol);
     }
 }
 
 bool uSoundSubMixer::CurrentSubMixer::CurrentFader::getAbs() {
-    // Approximate from the ELF
     if (mpSoundSubMixer != nullptr) {
         if (mSubMixerIndex < mpSoundSubMixer->mCurrentSubMixerNum) {
             if (static_cast<unsigned int>(mFaderIndex) < static_cast<unsigned int>(mpSoundSubMixer->mFaderNum)) {
@@ -889,24 +916,12 @@ bool uSoundSubMixer::CurrentSubMixer::CurrentFader::getAbs() {
 }
 
 void uSoundSubMixer::CurrentSubMixer::CurrentFader::setAbs(bool abs) {
-    // Approximate from the ELF
-    if (mpSoundSubMixer == nullptr) {
-        return;
-    }
-    u8 t0 = mSubMixerIndex;
-    if (t0 < mpSoundSubMixer->mCurrentSubMixerNum) {
-        u8 t1 = mFaderIndex;
-        if (static_cast<unsigned int>(t1) < static_cast<unsigned int>(mpSoundSubMixer->mFaderNum)) {
-            *static_cast<rSoundSubMixer*>(mpSoundSubMixer->mCalcFaderSubMixers.getBuffer()[static_cast<unsigned long>(t1) >> 5])->mpaAbs[static_cast<unsigned char>(t0 + (t1 * 8))] = abs;
-            static_cast<rSoundSubMixer*>(mpSoundSubMixer->mCalcFaderSubMixers.getBuffer()[static_cast<unsigned long>(t1) >> 5])->mpaAbs[static_cast<unsigned char>(t1 * 8)][t0] = abs;
-            static_cast<rSoundSubMixer*>(mpSoundSubMixer->mCalcFaderSubMixers.getBuffer()[static_cast<unsigned long>(t1) >> 5])->mpCalc[static_cast<unsigned char>(t1 * 8)] = true;
-            mpSoundSubMixer->mCalcSendSubMixer.mActive = true;
-        }
+    if (mpSoundSubMixer != nullptr) {
+        mpSoundSubMixer->setCalcFaderAbs(mSubMixerIndex, mFaderIndex, abs);
     }
 }
 
 s16 uSoundSubMixer::CurrentSubMixer::CurrentFader::getCurve() {
-    // Approximate from the ELF
     if (mpSoundSubMixer != nullptr) {
         if (mSubMixerIndex < mpSoundSubMixer->mCurrentSubMixerNum) {
             if (static_cast<unsigned int>(mFaderIndex) < static_cast<unsigned int>(mpSoundSubMixer->mFaderNum)) {
@@ -917,11 +932,10 @@ s16 uSoundSubMixer::CurrentSubMixer::CurrentFader::getCurve() {
     return -1;
 }
 
-__attribute__((weak)) void uSoundSubMixer::CurrentSubMixer::CurrentFader::setCurve(s16 curve) {
+void uSoundSubMixer::CurrentSubMixer::CurrentFader::setCurve(s16 curve) {
 }
 
 u16 uSoundSubMixer::CurrentSubMixer::CurrentFader::getTransitionTime() {
-    // Approximate from the ELF
     if (mpSoundSubMixer != nullptr) {
         if (mSubMixerIndex < mpSoundSubMixer->mCurrentSubMixerNum) {
             if (static_cast<unsigned int>(mFaderIndex) < static_cast<unsigned int>(mpSoundSubMixer->mFaderNum)) {
@@ -932,11 +946,10 @@ u16 uSoundSubMixer::CurrentSubMixer::CurrentFader::getTransitionTime() {
     return 0;
 }
 
-__attribute__((weak)) void uSoundSubMixer::CurrentSubMixer::CurrentFader::setTransitionTime(u16 transitionTime) {
+void uSoundSubMixer::CurrentSubMixer::CurrentFader::setTransitionTime(u16 transitionTime) {
 }
 
 u16 uSoundSubMixer::CurrentSubMixer::CurrentFader::getSustainTime() {
-    // Approximate from the ELF
     if (mpSoundSubMixer != nullptr) {
         if (mSubMixerIndex < mpSoundSubMixer->mCurrentSubMixerNum) {
             if (static_cast<unsigned int>(mFaderIndex) < static_cast<unsigned int>(mpSoundSubMixer->mFaderNum)) {
@@ -947,11 +960,10 @@ u16 uSoundSubMixer::CurrentSubMixer::CurrentFader::getSustainTime() {
     return 0;
 }
 
-__attribute__((weak)) void uSoundSubMixer::CurrentSubMixer::CurrentFader::setSustainTime(u16 sustainTime) {
+void uSoundSubMixer::CurrentSubMixer::CurrentFader::setSustainTime(u16 sustainTime) {
 }
 
 u16 uSoundSubMixer::CurrentSubMixer::CurrentFader::getReleaseTime() {
-    // Approximate from the ELF
     if (mpSoundSubMixer != nullptr) {
         if (mSubMixerIndex < mpSoundSubMixer->mCurrentSubMixerNum) {
             if (static_cast<unsigned int>(mFaderIndex) < static_cast<unsigned int>(mpSoundSubMixer->mFaderNum)) {
@@ -962,11 +974,10 @@ u16 uSoundSubMixer::CurrentSubMixer::CurrentFader::getReleaseTime() {
     return 0;
 }
 
-__attribute__((weak)) void uSoundSubMixer::CurrentSubMixer::CurrentFader::setReleaseTime(u16 releaseTime) {
+void uSoundSubMixer::CurrentSubMixer::CurrentFader::setReleaseTime(u16 releaseTime) {
 }
 
 s8 uSoundSubMixer::CurrentSubMixer::CurrentFader::getEqNo() {
-    // Approximate from the ELF
     if (mpSoundSubMixer != nullptr) {
         if (mSubMixerIndex < mpSoundSubMixer->mCurrentSubMixerNum) {
             if (static_cast<unsigned int>(mFaderIndex) < static_cast<unsigned int>(mpSoundSubMixer->mFaderNum)) {
@@ -978,26 +989,12 @@ s8 uSoundSubMixer::CurrentSubMixer::CurrentFader::getEqNo() {
 }
 
 void uSoundSubMixer::CurrentSubMixer::CurrentFader::setEqNo(s8 eqNo) {
-    // Approximate from the ELF
-    uSoundSubMixer* t0 = mpSoundSubMixer;
-    if (t0 == nullptr) {
-        return;
-    }
-    u8 t1 = mSubMixerIndex;
-    if (t1 < t0->mCurrentSubMixerNum) {
-        u8 t2 = mFaderIndex;
-        if (static_cast<unsigned int>(t2) < static_cast<unsigned int>(t0->mFaderNum)) {
-            MtObject* t3 = t0->mCalcFaderSubMixers.getBuffer()[static_cast<unsigned long>(t2) >> 5];
-            *static_cast<rSoundSubMixer*>(t3)->mpaEqNo[static_cast<unsigned char>(t1 + (t2 * 8))] = eqNo;
-            static_cast<rSoundSubMixer*>(t3)->mpaEqNo[static_cast<unsigned char>(t2 * 8)][t1] = eqNo;
-            static_cast<rSoundSubMixer*>(t3)->mpCalc[static_cast<unsigned char>(t2 * 8)] = true;
-            t0->mCalcSendSubMixer.mActive = true;
-        }
+    if (mpSoundSubMixer != nullptr) {
+        mpSoundSubMixer->setCalcFaderEqNo(mSubMixerIndex, mFaderIndex, eqNo);
     }
 }
 
 s8 uSoundSubMixer::CurrentSubMixer::CurrentFader::getEffectNo() {
-    // Approximate from the ELF
     if (mpSoundSubMixer != nullptr) {
         if (mSubMixerIndex < mpSoundSubMixer->mCurrentSubMixerNum) {
             if (static_cast<unsigned int>(mFaderIndex) < static_cast<unsigned int>(mpSoundSubMixer->mFaderNum)) {
@@ -1009,27 +1006,10 @@ s8 uSoundSubMixer::CurrentSubMixer::CurrentFader::getEffectNo() {
 }
 
 void uSoundSubMixer::CurrentSubMixer::CurrentFader::setEffectNo(s8 effectNo) {
-    // Approximate from the ELF
-    uSoundSubMixer* t0 = mpSoundSubMixer;
-    if (t0 == nullptr) {
-        return;
-    }
-    u8 t1 = mSubMixerIndex;
-    if (t1 < t0->mCurrentSubMixerNum) {
-        u8 t2 = mFaderIndex;
-        if (static_cast<unsigned int>(t2) < static_cast<unsigned int>(t0->mFaderNum)) {
-            MtObject* t3 = t0->mCalcFaderSubMixers.getBuffer()[static_cast<unsigned long>(t2) >> 5];
-            *static_cast<rSoundSubMixer*>(t3)->mpaEffectNo[static_cast<unsigned char>(t1 + (t2 * 8))] = effectNo;
-            static_cast<rSoundSubMixer*>(t3)->mpaEffectNo[static_cast<unsigned char>(t2 * 8)][t1] = effectNo;
-            static_cast<rSoundSubMixer*>(t3)->mpCalc[static_cast<unsigned char>(t2 * 8)] = true;
-            t0->mCalcSendSubMixer.mActive = true;
-        }
+    if (mpSoundSubMixer != nullptr) {
+        mpSoundSubMixer->setCalcFaderEffectNo(mSubMixerIndex, mFaderIndex, effectNo);
     }
 }
-
-inline uSoundSubMixer::CurrentSubMixer::CurrentFader::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uSoundSubMixer::CurrentSubMixer::CurrentFader::MyDTI uSoundSubMixer::CurrentSubMixer::CurrentFader::DTI("uSoundSubMixer::CurrentSubMixer::CurrentFader", &::rSoundSubMixer::Fader::DTI, 48ul, 0u, 0u);
 
 MtObject* uSoundSubMixer::CurrentSubMixer::CurrentFader::MyDTI::newInstance() const {
     return new (16u) uSoundSubMixer::CurrentSubMixer::CurrentFader;
@@ -1052,13 +1032,25 @@ MtUI* uSoundSubMixer::FaderParam::createUI(MtProperty& prop) {
     return this->rSoundSubMixer::Fader::createUI(prop);
 }
 
+MtObject* uSoundSubMixer::FaderParam::MyDTI::newInstance() const {
+    return new (16u) uSoundSubMixer::FaderParam;
+}
+
+inline uSoundSubMixer::CurrentSubMixer::CurrentFader::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uSoundSubMixer::CurrentSubMixer::CurrentFader::MyDTI uSoundSubMixer::CurrentSubMixer::CurrentFader::DTI("uSoundSubMixer::CurrentSubMixer::CurrentFader", &::rSoundSubMixer::Fader::DTI, 48ul, 0u, 0u);
+
+inline uSoundSubMixer::CurrentSubMixer::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uSoundSubMixer::CurrentSubMixer::MyDTI uSoundSubMixer::CurrentSubMixer::DTI("uSoundSubMixer::CurrentSubMixer", &::rSoundSubMixer::DTI, 488ul, 0u, 0u);
+
 inline uSoundSubMixer::FaderParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uSoundSubMixer::FaderParam::MyDTI uSoundSubMixer::FaderParam::DTI("uSoundSubMixer::FaderParam", &::rSoundSubMixer::Fader::DTI, 40ul, 0u, 0u);
 
-MtObject* uSoundSubMixer::FaderParam::MyDTI::newInstance() const {
-    return new (16u) uSoundSubMixer::FaderParam;
-}
+inline uSoundSubMixer::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uSoundSubMixer::MyDTI uSoundSubMixer::DTI("uSoundSubMixer", &::cUnit::DTI, 904ul, 0u, 0u);
 
 template MtTypedArray<rSoundSubMixer>::~MtTypedArray();
 

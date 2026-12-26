@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_error>
 #include "sMyRoom.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -13,6 +14,9 @@
 #include "cPlayerLoadManager.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cSystem.h"
+#include "../../generated/shared/nGUIExt.constants.h"
+#include "../../generated/shared/nGUIItem.constants.h"
+#include "../../generated/shared/nSound.constants.h"
 #include "rRoomWearParam.h"
 #include "sArchiveManager.h"
 #include "../../XFramework/sArea.h"
@@ -68,7 +72,7 @@ void sMyRoom::init() {
     mReqPlayerRoomWear = -1;
 }
 
-__attribute__((weak)) void sMyRoom::move() {
+void sMyRoom::move() {
 }
 
 bool sMyRoom::isReqPlayerChangeWear(const cContextInstance* pContext) {
@@ -81,7 +85,6 @@ bool sMyRoom::isReqPlayerChangeWear(const cContextInstance* pContext) {
 }
 
 bool sMyRoom::isChangePlayerWear(u32 category, const cContextInstance* pContext) {
-    // Approximate from the ELF
     if (sArea::getInstance()->mpArea[2] != nullptr) {
         if (static_cast<aStage*>(sArea::getInstance()->mpArea[2])->isMyRoomStage()) {
             if (pContext == sContextManager::getInstance()->getContextMyPlayer()) {
@@ -132,8 +135,7 @@ u16 sMyRoom::getItemIdPlayerWearNow(u32 category, const cContextInstance* pConte
     return getItemIdPlayerWearSub(category, pContext, true);
 }
 
-__attribute__((weak)) u16 sMyRoom::getItemIdPlayerWearSub(u32 category, const cContextInstance* pContext, bool isNow) {
-    // Approximate from the ELF
+u16 sMyRoom::getItemIdPlayerWearSub(u32 category, const cContextInstance* pContext, bool isNow) {
     if (sArea::getInstance()->mpArea[2] != nullptr) {
         if (static_cast<aStage*>(sArea::getInstance()->mpArea[2])->isMyRoomStage()) {
             if ((category - 3u) <= 6u) {
@@ -229,7 +231,7 @@ void sMyRoom::releaseRoomWearResource() {
     mprRoomWear = nullptr;
 }
 
-__attribute__((weak)) u16 sMyRoom::getResRoomWear(u32 index, u32 category, u32 sex) {
+u16 sMyRoom::getResRoomWear(u32 index, u32 category, u32 sex) {
     if (mprRoomWear != nullptr) {
         if (index < mprRoomWear->getDataNum()) {
             switch (category - 3u) {
@@ -275,7 +277,6 @@ __attribute__((weak)) u16 sMyRoom::getResRoomWear(u32 index, u32 category, u32 s
 }
 
 void sMyRoom::checkRoomWear(u32 itemId) {
-    // Approximate from the ELF
     if (mprRoomWear != nullptr) {
         u32 num = mprRoomWear->getDataNum();
         if (num != 0) {
@@ -359,7 +360,6 @@ s32 sMyRoom::getPawnWear() {
 }
 
 bool sMyRoom::isPawnChanging() {
-    // Approximate from the ELF
     if (!sNpcManager::getInstance()->isReqChangeEquipMyRoom()) {
         uNpc* pNpc = sNpcManager::getInstance()->getNpcUnit(7100u);
         if (pNpc != nullptr) {
@@ -382,7 +382,7 @@ sMyRoom::MyDTI sMyRoom::DTI("sMyRoom", &::cSystem::DTI, 64ul, 0u, 0u);
 
 sMyRoom* sMyRoom::mpInstance;
 
-__attribute__((weak)) MtObject* sMyRoom::MyDTI::newInstance() const {
+MtObject* sMyRoom::MyDTI::newInstance() const {
     return new(16) sMyRoom();
 }
 

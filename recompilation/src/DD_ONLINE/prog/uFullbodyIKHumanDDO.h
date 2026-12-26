@@ -508,6 +508,58 @@ inline u32 uFullbodyIKHumanDDO::uCnsFBIKMatrix::getJoint() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline uFullbodyIKHumanDDO::FBIK_JOINT_IDX uFullbodyIKHumanDDO::getFBIKJointIndexFromNo(uFullbodyIKHumanDDO::FBIK_JOINT FBIKJntNo) {
+    FBIK_JOINT_IDX JntIdx;
+    switch (FBIKJntNo) {
+        case JT_HEAD: JntIdx = IDX_HEAD; break;
+        case JT_CENTER: JntIdx = IDX_CENTER; break;
+        case JT_RIGHT_SHOULDER: JntIdx = IDX_RIGHT_SHOULDER; break;
+        case JT_RIGHT_ELBOW: JntIdx = IDX_RIGHT_ELBOW; break;
+        case JT_RIGHT_HAND: JntIdx = IDX_RIGHT_HAND; break;
+        case JT_LEFT_SHOULDER: JntIdx = IDX_LEFT_SHOULDER; break;
+        case JT_LEFT_ELBOW: JntIdx = IDX_LEFT_ELBOW; break;
+        case JT_LEFT_HAND: JntIdx = IDX_LEFT_HAND; break;
+        case JT_RIGHT_THIGH: JntIdx = IDX_RIGHT_THIGH; break;
+        case JT_RIGHT_KNEE: JntIdx = IDX_RIGHT_KNEE; break;
+        case JT_RIGHT_FOOT: JntIdx = IDX_RIGHT_FOOT; break;
+        case JT_LEFT_THIGH: JntIdx = IDX_LEFT_THIGH; break;
+        case JT_LEFT_KNEE: JntIdx = IDX_LEFT_KNEE; break;
+        case JT_LEFT_FOOT: JntIdx = IDX_LEFT_FOOT; break;
+        case JT_NECK: JntIdx = IDX_NECK; break;
+        case JT_RIGHT_COLLAR: JntIdx = IDX_RIGHT_COLLAR; break;
+        case JT_LEFT_COLLAR: JntIdx = IDX_LEFT_COLLAR; break;
+        case JT_SPINE0: JntIdx = IDX_SPINE0; break;
+        case JT_SPINE1: JntIdx = IDX_SPINE1; break;
+        case JT_SPINE2: JntIdx = IDX_SPINE2; break;
+        case JT_SPINE3: JntIdx = IDX_SPINE3; break;
+        case JT_SPINE4: JntIdx = IDX_SPINE4; break;
+        case JT_UPPER_BODY: JntIdx = IDX_UPPER_BODY; break;
+        case JT_LOWER_BODY: JntIdx = IDX_LOWER_BODY; break;
+        case JT_CHEST: JntIdx = IDX_CHEST; break;
+        case JT_LOOK_AT: JntIdx = IDX_LOOK_AT; break;
+        case JT_NULL: JntIdx = IDX_NULL; break;
+        default: JntIdx = IDX_NULL; break;
+    }
+    return JntIdx;
+}
+
+inline void uFullbodyIKHumanDDO::uCnsFBIKMatrix::set(uModel* pModel, u32 DstJntNo, uModel* pFBIKModel, u32 SrcJntNo, u32 Pri) {
+    setModel(pModel);
+    mpFBIKModel = pFBIKModel;
+    mFBIKJntNo = SrcJntNo;
+    setPri(Pri);
+    setJoint(DstJntNo);
+}
+
+inline bool uFullbodyIKHumanDDO::uCnsFBIKMatrix::setJoint(u32 JntNo) {
+    mJoint = JntNo;
+    if (getModel() != nullptr) {
+        setConstraint(getModel(), mJoint);
+        return true;
+    }
+    return false;
+}
+
 inline MtAllocator* uFullbodyIKHumanDDO::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uFullbodyIKHumanDDO::DTI);
 }

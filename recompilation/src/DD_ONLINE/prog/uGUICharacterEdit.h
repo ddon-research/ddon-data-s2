@@ -897,8 +897,22 @@ inline void* uGUICharacterEdit::cGUIUnderHelpMsg::operator new(size_t sz, void* 
     return p_addr;
 }
 
+inline uGUICharacterEdit::cGUIUnderHelpMsg::cGUIUnderHelpMsg() {
+    this->mType = static_cast<uGUICharacterEdit::HELPER_UI_TYPE>(0);
+    this->mpMsg = nullptr;
+    this->mpMsgKey = nullptr;
+}
+
 inline void* uGUICharacterEdit::cList::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline uGUICharacterEdit::cList::cList() {
+    this->mpObjMouseOver01 = nullptr;
+    this->mpObjMouseOver = nullptr;
+    this->mpObjCategoryPolygon = nullptr;
+    this->mpUpdate = nullptr;
+    this->mpInstFixMsgCategory = nullptr;
 }
 
 inline void* uGUICharacterEdit::cVerticalListEx::operator new(size_t sz, void* p_addr) {
@@ -908,6 +922,192 @@ inline void* uGUICharacterEdit::cVerticalListEx::operator new(size_t sz, void* p
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cEditParam.h"
+#include "uCharacterEdit.h"
+
+template <typename T>
+T* uGUICharacterEdit::createParts(uGUICharaEditPartsWrap::cPartsBase* pParentParts, s32 editType, T* & p) {
+    if (mBuildMode == BUILD_MODE_REGIST) {
+        return nullptr;
+    }
+    p = new (16u) T();
+    if (p == nullptr) {
+        return nullptr;
+    }
+    cGUIInstNull* pOrgInst = getOrgInstance(p);
+    if (pParentParts != nullptr) {
+        pParentParts->addParts(p);
+    }
+    p->setEditType(0, editType);
+    if (pParentParts != nullptr && pParentParts->getParentInstance() != nullptr) {
+        p->mInst.setup(this, pOrgInst, ManageDuplicate(pOrgInst, pParentParts->getParentInstance()));
+    } else {
+        p->mInst.setup(this, pOrgInst, ManageDuplicateAuto(pOrgInst));
+    }
+    p->mInst.setVisible(true);
+    p->setParentUnit(this);
+    p->setOwner(this, mpCharacterEdit);
+    return p;
+}
+
+template <typename T>
+void uGUICharacterEdit::_deleteDuplicateInstance(T* pMtArray) {
+    for (u32 i = 0; i < pMtArray->length(); i++) {
+        (*pMtArray)[i]->deleteInstance();
+    }
+}
+
+inline uGUICharacterEdit::EDIT_UPDATE_TYPE uGUICharacterEdit::checkUpdateCategory(nCharacterEdit::CATE category) const {
+    if (mpCharacterEdit == nullptr) {
+        return EDIT_UPDATE_NONE;
+    }
+    u32 flag = 0;
+    cEditParamListArray& array = mpCharacterEdit->getCategporyParamListArray(category);
+    for (s32 i = 0; i < static_cast<s32>(array.size()); i++) {
+        cEditParamList* pList = array[i];
+        if (pList != nullptr) {
+            u32 flagTemp = mpCharacterEdit->getChageNeed(static_cast<nCharacterEdit::EDIT_TYPE>(pList->mEditType));
+            if ((flagTemp & nCharacterEdit::EDIT_UPDATE_FLAG_PAY) != 0) {
+                if (pList->mIsChange) {
+                    flag |= flagTemp;
+                }
+            } else {
+                flag |= flagTemp;
+            }
+        }
+    }
+    return decideUpdateType(flag);
+}
+
+inline uGUICharacterEdit::EDIT_UPDATE_TYPE uGUICharacterEdit::decideUpdateType(u32 flag) const {
+    if ((flag & nCharacterEdit::EDIT_UPDATE_FLAG_PAY) != 0) {
+        return EDIT_UPDATE_CHARGE;
+    }
+    if ((flag & nCharacterEdit::EDIT_UPDATE_FLAG_FREE) != 0) {
+        return EDIT_UPDATE_FREE;
+    }
+    return EDIT_UPDATE_NONE;
+}
+
+inline MT_CTSTR uGUICharacterEdit::getFirstName() {
+    return mFirstName;
+}
+
+inline MT_CTSTR uGUICharacterEdit::getLastName() {
+    return mLastName;
+}
+
+inline cGUIInstNull* uGUICharacterEdit::getOrgInstance(uGUICharaEditPartsWrap::cPartsBase* pBase) {
+    for (u32 i = 0; i < mPartsOrgArray.length(); i++) {
+        if (mPartsOrgArray[i]->getDTI().getID() == pBase->getDTI().getID()) {
+            return mPartsOrgArray[i]->getOrgInst();
+        }
+    }
+    return nullptr;
+}
+
+inline uGUIBase::cVerticalList* uGUICharacterEdit::getVControl(s32 idx) const {
+    return mVCtrlPtrArray[getVIdx(idx)];
+}
+
+inline s32 uGUICharacterEdit::getVIdx(s32 idx) const {
+    return idx == PR_MAX ? static_cast<s32>(mProc) : idx;
+}
+
+inline void uGUICharacterEdit::getVisiblePartsNum(uGUICharaEditPartsWrap::cPartsBase* pBase, s32& num) {
+    if (pBase != nullptr) {
+        for (s32 i = 0; i < static_cast<s32>(pBase->mChildArray.length()); i++) {
+            uGUICharaEditPartsWrap::cPartsBase* pChild = pBase->mChildArray[i];
+            if (pChild != nullptr) {
+                num += pChild->isCanFocus();
+            }
+        }
+    }
+}
+
+inline bool uGUICharacterEdit::manageEnv() {
+    if (mProc == PR_SELECT_SAVE_LOAD || mProc == PR_GP_SHOP) {
+        return false;
+    }
+    if ((mAttr & ATTR_WAIT) != 0) {
+        return false;
+    }
+    if (mSetFlow != 1) {
+        if (getPlayingFlow() == nullptr || getPlayingFlow()->id != mSetFlow || !isInitFlow()) {
+            return false;
+        }
+    }
+    return true;
+}
+
+inline void uGUICharacterEdit::moveInputParts() {
+    if (mpPartsArray == nullptr) {
+        return;
+    }
+    u32 PartsNum = mpPartsArray->mChildArray.size();
+    cVerticalListEx* pCtrlV = mVCtrlPtrArray[PR_SUB];
+    if (pCtrlV != nullptr) {
+        u32 vPos = pCtrlV->getCurrentPos();
+        if (vPos < PartsNum) {
+            uGUICharaEditPartsWrap::cPartsBase* pChild = mpPartsArray->getChildParts(vPos);
+            if (pChild != nullptr) {
+                pChild->moveInputParts();
+            }
+        }
+    }
+    for (u32 i = 0; i < PartsNum; i++) {
+        uGUICharaEditPartsWrap::cPartsBase* pChild = mpPartsArray->getChildParts(i);
+        if (pChild != nullptr) {
+            pChild->moveInputPartsAlways();
+        }
+    }
+}
+
+inline void uGUICharacterEdit::setVPos(s32 vPos, uGUICharacterEdit::PR idx) {
+    uGUIBase::cVerticalList* pCtrlV = getVControl(idx);
+    if (pCtrlV != nullptr && vPos < pCtrlV->cControl::getItemNum()) {
+        pCtrlV->setCurrentPos(vPos, false);
+    }
+}
+
+inline uGUICharacterEdit::cListEquip::cListEquip() {
+    mpInstAnim = nullptr;
+    mpObjNullCursor = nullptr;
+    mpObjMouseOverL = nullptr;
+    mpObjMouseOverR = nullptr;
+    mpObjMouseOverC = nullptr;
+    mIsLeft = false;
+    mIsNonLeft = false;
+    mIsOriginal = false;
+    mPresetTagID = 0;
+    mIconID = 0;
+}
+
+inline void* uGUICharacterEdit::cListEquip::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUICharacterEdit::cListEquip::DTI)->memAlloc(sz, align, ::uGUICharacterEdit::cListEquip::DTI.::MtDTI::getID());
+}
+
+inline uGUICharacterEdit::cListStage::cListStage() {
+    mpInstAnim = nullptr;
+    mpObjNullCursor = nullptr;
+    mpObjMouseOverL = nullptr;
+    mpObjMouseOverR = nullptr;
+    mpObjMouseOverC = nullptr;
+    mIsLeft = true;
+    mIsNonRight = false;
+    mpObjMouseOverL = nullptr;
+}
+
+inline void* uGUICharacterEdit::cListStage::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUICharacterEdit::cListStage::DTI)->memAlloc(sz, align, ::uGUICharacterEdit::cListStage::DTI.::MtDTI::getID());
+}
+
+inline uGUICharacterEdit::cVerticalListEx::cVerticalListEx(s32 item_num, const u32* tags, s32 visible_size) : uGUIBase::cVerticalList(item_num, tags, visible_size), mpUnit(nullptr) {
+}
+
+inline void* uGUICharacterEdit::cVerticalListEx::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(DTI)->memAlloc(sz, align, DTI.getID());
+}
 
 inline MtAllocator* uGUICharacterEdit::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUICharacterEdit::DTI);
@@ -929,8 +1129,20 @@ inline void uGUICharacterEdit::cIndex::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUICharacterEdit::cIndex::DTI)->memFree(p_addr);
 }
 
+inline void* uGUICharacterEdit::cGUIUnderHelpMsg::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUICharacterEdit::cGUIUnderHelpMsg::DTI)->memAlloc(sz, align, ::uGUICharacterEdit::cGUIUnderHelpMsg::DTI.::MtDTI::getID());
+}
+
 inline void uGUICharacterEdit::cGUIUnderHelpMsg::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUICharacterEdit::cGUIUnderHelpMsg::DTI)->memFree(p_addr);
+}
+
+inline void* uGUICharacterEdit::cList::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUICharacterEdit::cList::DTI)->memAlloc(sz, align, ::uGUICharacterEdit::cList::DTI.::MtDTI::getID());
+}
+
+inline void uGUICharacterEdit::cList::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uGUICharacterEdit::cList::DTI)->memFree(p_addr);
 }
 
 inline void uGUICharacterEdit::cVerticalListEx::operator delete(void* p_addr) {

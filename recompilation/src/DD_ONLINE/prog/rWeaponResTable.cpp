@@ -1,17 +1,18 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <system_error>
 #include "rWeaponResTable.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtDataReader.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
 #include "../../MT/MtString.h"
 #include "cResPath.h"
 #include "../../generated/shared/nDDOIO.h"
+#include "../../generated/shared/nGUIExt.constants.h"
 #include "rDDOModelMontage.h"
 #include "../../XFramework/rDeformWeightMap.h"
 #include "rEffectProvider.h"
@@ -56,7 +57,7 @@ inline cWeaponResTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 
 cWeaponResTable::MyDTI cWeaponResTable::DTI("cWeaponResTable", &::MtObject::DTI, 96ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cWeaponResTable::MyDTI::newInstance() const {
+MtObject* cWeaponResTable::MyDTI::newInstance() const {
     return new (16u) cWeaponResTable;
 }
 
@@ -64,7 +65,7 @@ const MtDTI& rWeaponResTable::getDTI() const {
     return rWeaponResTable::DTI;
 }
 
-__attribute__((weak)) bool rWeaponResTable::loadData(MtDataReader& in, cWeaponResTable* pData) {
+bool rWeaponResTable::loadData(MtDataReader& in, cWeaponResTable* pData) {
     ::nDDOIO::readData(in, pData->mMTag);
     ::nDDOIO::readData(in, pData->mArcTag);
     ::nDDOIO::readData(in, pData->mSex);
@@ -98,7 +99,6 @@ template cWeaponResTable* rTbl2<cWeaponResTable>::getData(unsigned int);
 
 template bool rTbl2<cWeaponResTable>::load(MtStream&);
 
-// Approximate from the ELF
 template bool rTbl2<cWeaponResTable>::loadCore(MtDataReader&);
 
 template const cWeaponResTable* rTbl2<cWeaponResTable>::getData(unsigned int) const;
@@ -106,4 +106,6 @@ template const cWeaponResTable* rTbl2<cWeaponResTable>::getData(unsigned int) co
 template unsigned int rTbl2<cWeaponResTable>::getDataNum() const;
 
 template rTbl2<cWeaponResTable>::~rTbl2();
+
+template void rTbl2<cWeaponResTable>::deleteData();
 

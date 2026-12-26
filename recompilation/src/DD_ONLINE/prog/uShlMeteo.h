@@ -241,6 +241,9 @@ inline cShlParamMeteo::cShlParamMeteo() {
     this->distance = 0.0f;
 }
 
+inline cShlParamMeteo::~cShlParamMeteo() {
+}
+
 inline void* cShlParamMeteoCtrl::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }

@@ -27,7 +27,6 @@ inline cCharacterEditMuscle::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t
 cCharacterEditMuscle::MyDTI cCharacterEditMuscle::DTI("cCharacterEditMuscle", &::MtObject::DTI, 64ul, 0u, 0u);
 
 MtObject* cCharacterEditMuscle::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cCharacterEditMuscle;
 }
 
@@ -62,13 +61,11 @@ template cCharacterEditMuscle* rTbl2<cCharacterEditMuscle>::getData(unsigned int
 
 template bool rTbl2<cCharacterEditMuscle>::load(MtStream&);
 
-// Approximate from the ELF
 template bool rTbl2<cCharacterEditMuscle>::loadCore(MtDataReader&);
 
 template const cCharacterEditMuscle* rTbl2<cCharacterEditMuscle>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cCharacterEditMuscle>::getDataNum() const;
 
-// Approximate from the ELF
 template rTbl2<cCharacterEditMuscle>::~rTbl2();
 

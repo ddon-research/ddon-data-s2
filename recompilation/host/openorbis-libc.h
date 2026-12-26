@@ -13,6 +13,7 @@
 // are spelled differently: musl and libc++ keep their own types, and the
 // global names are left to the reconstruction. Later includes of these
 // headers are no-ops (their include guards), and no source file is edited.
+// The rest is what every host needs: the SDK's includes and its containers.
 #pragma once
 
 #define pthread_t ddon_host_pthread_t
@@ -25,3 +26,6 @@
 #undef pthread_t
 #undef pthread_mutex_t
 #undef pthread_attr_t
+
+#include "sdk-includes.h"
+#include "host-containers.h"

@@ -10,9 +10,11 @@
 #include "cHumanAction.h"
 #include "cJumpParamCtrl.h"
 #include "cpInput.h"
+#include "cpLockOn.h"
 #include "cpShlShotCtrl.h"
 #include "nDDOUtility.h"
 #include "../../generated/shared/nHuman.h"
+#include "nHumanBow.h"
 #include "../../XFramework/uModel.h"
 
 // Forward declarations
@@ -37,6 +39,7 @@ class uShlBase;
 // Declarations
 class cPlActWpnBow;
 class cPlActWpnBowBase;
+class cPlActWpnMagicBow;
 
 // Type aliases from DWARF
 using MT_CHAR = char;
@@ -108,6 +111,7 @@ protected:
 
 class cPlActWpnBow : public cPlActWpnBowBase
 {
+    friend class cPlActWpnMagicBow;
 public:
     enum SKILL_TYPE
     {
@@ -541,8 +545,80 @@ private:
     static const f32 NET_PERIOD_INTERVAL;
 };
 
+class cPlActWpnMagicBow : public cPlActWpnBow
+{
+public:
+    enum
+    {
+        CRI_RANGE_NEAR = 0,
+        CRI_RANGE_JUST = 1,
+        CRI_RANGE_FAR = 2,
+    };
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    cPlActWpnMagicBow();
+    virtual ~cPlActWpnMagicBow() {}
+    virtual void init();  // vtable slot 7
+    virtual void move();  // vtable slot 8
+    virtual void final();  // vtable slot 9
+    virtual void updatePtr();  // vtable slot 11
+protected:
+    virtual bool canSetShl();  // vtable slot 19
+    virtual void setShlSub(uShlBase* pShl, const MtVector3& shootVec, cpShlShotCtrl::cShlShotReqInfo& shotInfo);  // vtable slot 20
+    virtual void setShlSubAfter(uShlBase* pShl);  // vtable slot 21
+    virtual f32 getAccurateAdd();  // vtable slot 24
+    virtual f32 getChargeFrame() const;  // vtable slot 23
+    virtual u32 getShlElement();  // vtable slot 25
+    void updateLockOn();
+    virtual void initUp_ShotSub();  // vtable slot 18
+    virtual void checkCriticalRange();  // vtable slot 26
+private:
+    virtual void evEnd();  // vtable slot 27
+    virtual void evSkillChanged();  // vtable slot 28
+    virtual void evShlSetEnd();  // vtable slot 29
+    virtual void moveUpSub();  // vtable slot 30
+private:
+    bool mIsMagicInit;  // offset: 0x2c8
+    bool mIsUpdateEfc;  // offset: 0x2c9
+    const cpLockOn::cLockOnTarget* mpLockOnTarget;  // offset: 0x2d0
+    f32 mLockOnWaitFrame;  // offset: 0x2d8
+    u32 mLockOnStep;  // offset: 0x2dc
+    f32 mLockOnTimer[2];  // offset: 0x2e0
+    f32 mLockOnTime[2];  // offset: 0x2e8
+    f32 mMaxChargeTimer;  // offset: 0x2f0
+    f32 mGoodRangeTime;  // offset: 0x2f4
+    nHumanBow::MGC_BOW_CHARGE_LV mMgcBowChargeLv;  // offset: 0x2f8
+    u32 mCriRangeType;  // offset: 0x2fc
+public:
+    static MyDTI DTI;
+};
+
 inline void* cPlActWpnBow::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline cPlActWpnBow::cPlActWpnBow() {
 }
 
 inline void cPlActWpnBow::setLowActEnd() {
@@ -568,17 +644,176 @@ inline void* cPlActWpnBowBase::operator new(size_t sz, void* p_addr) {
 inline cPlActWpnBowBase::cPlActWpnBowBase() {
 }
 
+inline void* cPlActWpnMagicBow::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline cPlActWpnMagicBow::cPlActWpnMagicBow() {
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
+#include "cpChargeCtrl.h"
+#include "sEffectExt.h"
 #include "../../XFramework/sSound.h"
 #include "sSoundExt.h"
 #include "../../XFramework/uCoord.h"
 #include "uHuman.h"
 
+inline bool cPlActWpnBow::canMove() {
+    if (mUpActNo == UP_ACT_SHOT) {
+        if (getActParam()->isMovingShot) {
+            return true;
+        }
+        if (isOnMotSeq(MOT_BLEND1, 0)) {
+            return true;
+        }
+    } else {
+        if (getActParam()->isRun || getActParam()->isWalk) {
+            return true;
+        }
+    }
+    return false;
+}
+
+inline void cPlActWpnBow::clearReserve() {
+    mRsvSkillType = SKILL_TYPE_NONE;
+    mIsShotRsv = false;
+    mIsReloadRsv = false;
+}
+
+inline void cPlActWpnBow::endCharge() {
+    mIsChargeComp = false;
+    mChargeLv = 0;
+    if (mpHuman->getChargeCtrlPtr() != nullptr) {
+        mpHuman->getChargeCtrlPtr()->endCharge();
+    }
+    if (mpEfcHandleCharge != nullptr) {
+        static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mpEfcHandleCharge, 2);
+        mpEfcHandleCharge = nullptr;
+    }
+    if (mpEfcHandleChargeSkill != nullptr) {
+        static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mpEfcHandleChargeSkill, 2);
+        mpEfcHandleChargeSkill = nullptr;
+    }
+}
+
+inline nHuman::CUSTOM_SKILL_ENUM cPlActWpnBow::getCustomSkillId(cPlActWpnBow::SKILL_TYPE skillType) {
+    nHuman::CUSTOM_SKILL_ENUM csId = nHuman::CUSTOM_SKILL_ID_NONE;
+    switch (skillType) {
+        case SKILL_TYPE_0:
+        case SKILL_TYPE_1:
+            csId = mpHuman->getCustomSkillPalletR(static_cast<nHuman::CUSTOM_SKILL_PALLET>(skillType), nHuman::CSUTOM_SKILL_GROUP_CURRENT);
+            break;
+        case SKILL_TYPE_2:
+        case SKILL_TYPE_3:
+            csId = mpHuman->getCustomSkillPalletL(static_cast<nHuman::CUSTOM_SKILL_PALLET>(skillType - 2), nHuman::CSUTOM_SKILL_GROUP_CURRENT);
+            break;
+        default:
+            break;
+    }
+    return csId;
+}
+
+inline u32 cPlActWpnBow::getElementMaterialFlag() {
+    if (getActParam()->castType == nDDOGame::ELEMENT_TYPE_NONE) {
+        return static_cast<sEffectExt*>(sEffect::getInstance())->getEnchantAttributeBit(mpHuman);
+    }
+    switch (getActParam()->castType) {
+    case nDDOGame::ELEMENT_TYPE_FIRE:
+        return 0x200000;
+    case nDDOGame::ELEMENT_TYPE_ICE:
+        return 0x400000;
+    case nDDOGame::ELEMENT_TYPE_THUNDER:
+        return 0x800000;
+    case nDDOGame::ELEMENT_TYPE_HOLY:
+        return 0x1000000;
+    case nDDOGame::ELEMENT_TYPE_DARK:
+        return 0x2000000;
+    default:
+        return 0x100000;
+    }
+}
+
+inline bool cPlActWpnBow::isLowActEnd() const {
+    return mIsLowActEnd;
+}
+
+inline bool cPlActWpnBow::isOnMotSeq(MOT_TYPE type, u32 seq) {
+    return (mpHuman->getSequence(1, type) & (1u << seq)) != 0;
+}
+
+inline void cPlActWpnBow::requestCmnSE(s32 no, const MtVector3& pos) {
+    if (no >= 0) {
+        rSoundRequest* pRes = mpHuman->getCommonShlSe();
+        static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(pRes, no, mpHuman, pos);
+    }
+}
+
+inline void cPlActWpnBow::requestCmnSE(s32 no, uCoord* pCoord, s32 joint) {
+    if (no >= 0) {
+        rSoundRequest* pRes = mpHuman->getCommonShlSe();
+        static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(pRes, no, mpHuman, mpHuman, joint);
+    }
+}
+
+inline void cPlActWpnBow::requestSkillSE(s32 no, const MtVector3& pos) {
+    if (no >= 0) {
+        rSoundRequest* pRes = mpHuman->getCstmShlSe(static_cast<nHuman::CUSTOM_SKILL_ENUM>(mpActParam->customId));
+        static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(pRes, no, mpHuman, pos);
+    }
+}
+
+inline void cPlActWpnBow::requestSkillSE(s32 no, uCoord* pCoord, s32 joint) {
+    if (no >= 0) {
+        rSoundRequest* pRes = mpHuman->getCstmShlSe(static_cast<nHuman::CUSTOM_SKILL_ENUM>(mpActParam->customId));
+        static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(pRes, no, mpHuman, mpHuman, joint);
+    }
+}
+
+inline void cPlActWpnBow::shlSetEnd() {
+    mSlaveShotJust = false;
+    mShlSetRoutine = SHL_SET_END;
+    evShlSetEnd();
+}
+
+inline f32 cPlActWpnBowBase::getMotionFrame(s32 type, s32 nextMotNo) {
+    f32 nowMax, nextMax;
+    f32 rate, frm;
+    nMotion::MOTION_INFO* pMi = mpHuman->getMotionInfo(nextMotNo | 1024);
+    if (pMi == nullptr) {
+        return 0.0f;
+    }
+    nextMax = static_cast<f32>(pMi->frame_num - 1);
+    nowMax = mpHuman->mMotion[type].getFrameMax();
+    if (nowMax <= FLT_EPSILON) {
+        return 0.0f;
+    }
+    rate = nextMax / nowMax;
+    frm = rate * mpHuman->mMotion[type].mFrame;
+    frm = static_cast<f32>(static_cast<s32>(frm));
+    if (frm >= nextMax) {
+        frm = 0.0f;
+    }
+    return frm;
+}
+
+inline void cPlActWpnBowBase::setMotion(u32 type, u32 motNo, bool forcible, u32 attr, f32 hokan, f32 frame, f32 speed) {
+    mpHuman->setDDOMotion(static_cast<MOT_TYPE>(type), motNo | 1024, forcible, attr, hokan, frame, speed);
+}
+
+inline void* cPlActWpnBow::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cPlActWpnBow::DTI)->memAlloc(sz, align, ::cPlActWpnBow::DTI.::MtDTI::getID());
+}
+
 inline void cPlActWpnBow::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cPlActWpnBow::DTI)->memFree(p_addr);
+}
+
+inline bool cPlActWpnBow::canShot() const {
+    return this->mpActParam->isShotRetNml;
 }
 
 inline void cPlActWpnBow::stopMgcBowKamaeSe() {
@@ -591,4 +826,12 @@ inline void* cPlActWpnBowBase::operator new(size_t sz, u32 align) {
 
 inline void cPlActWpnBowBase::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cPlActWpnBowBase::DTI)->memFree(p_addr);
+}
+
+inline void* cPlActWpnMagicBow::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cPlActWpnMagicBow::DTI)->memAlloc(sz, align, ::cPlActWpnMagicBow::DTI.::MtDTI::getID());
+}
+
+inline void cPlActWpnMagicBow::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cPlActWpnMagicBow::DTI)->memFree(p_addr);
 }

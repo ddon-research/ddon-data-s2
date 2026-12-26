@@ -13,6 +13,7 @@ namespace nPhysics { class CONTACT_PAIR; }
 namespace nPhysics { struct RIGID_BODY_DATA; }
 namespace nPhysics { class RigidBody; }
 namespace nPhysics { class SORTED_PAIR; }
+namespace nPhysics { class System; }
 
 // Declarations
 namespace nPhysics { namespace Listener { class Collision; } }
@@ -32,6 +33,7 @@ namespace nPhysics {
         public:
             class COLLIDE_EVENT
             {
+                friend class nPhysics::System;
             protected:
                 ~COLLIDE_EVENT();
             public:
@@ -66,6 +68,7 @@ namespace nPhysics {
         public:
             class CONTACT_EVENT : public nPhysics::Listener::Collision::COLLIDE_EVENT
             {
+                friend class nPhysics::System;
             private:
                 ~CONTACT_EVENT();
                 CONTACT_EVENT(const nPhysics::RIGID_BODY_DATA& data1, const nPhysics::RIGID_BODY_DATA& data2);
@@ -73,6 +76,7 @@ namespace nPhysics {
         public:
             class SEPARATE_EVENT
             {
+                friend class nPhysics::System;
             public:
                 SEPARATE_EVENT();
                 ~SEPARATE_EVENT();
@@ -93,4 +97,16 @@ namespace nPhysics {
 }  // namespace nPhysics
 
 inline nPhysics::Listener::Collision::SEPARATE_EVENT::SEPARATE_EVENT() {
+}
+
+inline nPhysics::Listener::Collision::COLLIDE_EVENT::~COLLIDE_EVENT() {
+    // unproven
+}
+
+inline nPhysics::Listener::Collision::CONTACT_EVENT::~CONTACT_EVENT() {
+    // unproven
+}
+
+inline nPhysics::Listener::Collision::SEPARATE_EVENT::~SEPARATE_EVENT() {
+    // unproven
 }

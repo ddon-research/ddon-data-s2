@@ -18,6 +18,7 @@ namespace nDraw { struct SHADER; }
 namespace nDraw { struct SHADER_CODE; }
 namespace nDraw { struct SHADER_INPUT; }
 namespace nDraw { struct SHADER_PARAM; }
+class sShader2;
 
 // Declarations
 class rShaderPackage;
@@ -38,6 +39,7 @@ using uintptr = __uintptr_t;
 
 class rShaderPackage : public cResource
 {
+    friend class sShader2;
 public:
     class MyDTI;
     struct HEADER;

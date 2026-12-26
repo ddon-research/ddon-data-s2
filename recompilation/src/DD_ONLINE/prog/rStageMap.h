@@ -173,6 +173,10 @@ inline void* rStageMap::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline cStageMap::cParam* cStageMap::getParam(u32 index) const {
+    return static_cast<cStageMap::cParam*>(mParamList[index]->cast(cStageMap::cParam::DTI));
+}
+
 inline void cStageMap::operator delete[](void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cStageMap::DTI)->memFree(p_addr);
 }
@@ -196,6 +200,19 @@ inline void cStageMap::addParam(cStageMap::cParam* p) {
 
 inline void cStageMap::cParam::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cStageMap::cParam::DTI)->memFree(p_addr);
+}
+
+inline cStageMap* rStageMap::searchStageMap(u32 stageNo) {
+    u32 num = getDataNum();
+    for (u32 i = 0; i < num; ++i) {
+        cStageMap* data = getData(i);
+        if (data != nullptr) {
+            if (data->mStageNo == stageNo) {
+                return data;
+            }
+        }
+    }
+    return nullptr;
 }
 
 inline void cStageMap::operator delete(void* p_addr) {

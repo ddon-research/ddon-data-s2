@@ -4,7 +4,6 @@
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
@@ -25,15 +24,17 @@ void* uCnsLegCtrl::operator new(size_t sz, u32 align) {
     return uCnsLegCtrl::getAllocator()->memAlloc(sz, align, uCnsLegCtrl::DTI.getID());
 }
 
-uCnsLegCtrl::uCnsLegCtrl() {
-    DDON_STUB("uCnsLegCtrl::uCnsLegCtrl")
-    /* stub */
+uCnsLegCtrl::uCnsLegCtrl() : mpLegCtrl(nullptr), mJoint(0) {
+    mOffset = MtVector3::Zero;
+    mOrgMat = MtMatrix::Identity;
+    mRotMat = MtMatrix::Identity;
+    mEnableCenterRot = false;
 }
 
 uCnsLegCtrl::~uCnsLegCtrl() {
 }
 
-__attribute__((weak)) void uCnsLegCtrl::setResource(cResource* pRes) {
+void uCnsLegCtrl::setResource(cResource* pRes) {
 }
 
 cResource* uCnsLegCtrl::getResource() {
@@ -75,7 +76,7 @@ MtUI* uCnsLegCtrl::createUI(MtProperty& prop) {
     return this->uConstraint::createUI(prop);
 }
 
-__attribute__((weak)) void uCnsLegCtrl::draw(cDraw* pDraw) {
+void uCnsLegCtrl::draw(cDraw* pDraw) {
 }
 
 void uCnsLegCtrl::set(uModel* pModel, u32 JntNo, u32 Pri) {
@@ -92,8 +93,7 @@ inline uCnsLegCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u3
 
 uCnsLegCtrl::MyDTI uCnsLegCtrl::DTI("uCnsLegCtrl", &::uConstraint::DTI, 320ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uCnsLegCtrl::MyDTI::newInstance() const {
-    DDON_STUB("uCnsLegCtrl::MyDTI::newInstance")
-    return nullptr;
+MtObject* uCnsLegCtrl::MyDTI::newInstance() const {
+    return new (16u) uCnsLegCtrl;
 }
 

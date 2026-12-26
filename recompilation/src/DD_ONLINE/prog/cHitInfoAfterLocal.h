@@ -90,9 +90,17 @@ inline void* cHitInfoAfterLocal::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline bool cHitInfoAfterLocal::isForceHitStop() const {
+    return this->mIsForceHitStop;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline const MtVector3& cHitInfoAfterLocal::getHitPos() const {
+    return mHitPos;
+}
 
 inline MtAllocator* cHitInfoAfterLocal::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cHitInfoAfterLocal::DTI);

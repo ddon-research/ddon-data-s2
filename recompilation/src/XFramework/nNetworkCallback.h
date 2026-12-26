@@ -277,6 +277,21 @@ inline nNetwork::Callback::Queue::Queue() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+template <typename T>
+void nNetwork::Receiver<T>::receive(s32 src_index, const void* data_ptr, u32 data_size) {
+    T* object = static_cast<T*>(mpObject);
+    (object->*mpCallback)(src_index, data_ptr, data_size);
+}
+
+inline nNetwork::ReceiverBase::ReceiverBase() {
+    mpObject = nullptr;
+    mRefCount = 0;
+}
+
+inline s32 nNetwork::ReceiverBase::getRefCount() const {
+    return mRefCount;
+}
+
 inline void* nNetwork::Callback::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nNetwork::Callback::DTI)->memAlloc(sz, align, ::nNetwork::Callback::DTI.::MtDTI::mID);
 }

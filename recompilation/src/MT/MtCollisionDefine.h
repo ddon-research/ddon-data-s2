@@ -116,8 +116,6 @@ namespace MtCollisionUtil { class MtListElement; }
 namespace MtCollisionUtil { class MtList; }
 namespace MtCollisionUtil { class MtTreeDTI; }
 namespace MtCollisionUtil { struct EpaFace; }
-namespace MtCollisionUtil { struct EpaExpandEdge; }
-namespace MtCollisionUtil { struct MtDataPtr32; }
 namespace MtCollisionUtil { struct MtU32_U16Two; }
 
 // Type aliases from DWARF
@@ -185,8 +183,6 @@ namespace MtCollisionUtil {
     class MtList;
     class MtTreeDTI;
     struct EpaFace;
-    struct EpaExpandEdge;
-    struct MtDataPtr32;
     struct MtU32_U16Two;
 
     class MtArrayElement : public ::MtObject
@@ -661,20 +657,6 @@ namespace MtCollisionUtil {
         u16 mUseFaceIndex;  // offset: 0x4a
     };
 
-    struct EpaExpandEdge
-    {
-    public:
-        MtCollisionUtil::EpaFace* mpFace;  // offset: 0x0
-        u8 mFaceEdgeIndex;  // offset: 0x8
-    };
-
-    struct MtDataPtr32
-    {
-    public:
-        void* ptr;  // offset: 0x0
-        u32 param;  // offset: 0x8
-    };
-
     struct MtU32_U16Two
     {
     public:
@@ -830,7 +812,52 @@ inline MtCollisionUtil::MtTreeDTI::MtTreeDTI() {
 
 // Included after the classes: the generic bodies below need these complete.
 #include "MtAllocator.h"
+#include "MtCollisionMath.h"
 #include "MtMemoryAllocator.h"
+
+#include <algorithm>
+#include <smmintrin.h>
+inline f32 MtCollisionUtil::calcF32Reciprocal(f32 v) {
+    return 1.0f / v;
+}
+
+inline MtVector3 MtCollisionUtil::calcVec3MtxTransformPos(const MtVector3& v, const MtMatrix& m) {
+    // unproven
+    return MtVector3(m[0] * v.x + m[4] * v.y + m[8] * v.z + m[12],
+                     m[1] * v.x + m[5] * v.y + m[9] * v.z + m[13],
+                     m[2] * v.x + m[6] * v.y + m[10] * v.z + m[14]);
+}
+
+inline f32 MtCollisionUtil::getMatrixScaleMaxScalar(const MtMatrix& mat) {
+    // unproven
+    const f32 scaleSq0 = mat.m[0].lengthSq();
+    const f32 scaleSq1 = mat.m[1].lengthSq();
+    const f32 scaleSq2 = mat.m[2].lengthSq();
+    const f32& max012 = scaleSq0 > scaleSq1 ? std::max(scaleSq0, scaleSq2) : std::max(scaleSq1, scaleSq2);
+    return sqrtf(max012);
+}
+
+inline u32 MtCollisionUtil::getVec3MaxElementID(const MtVector3& vec) {
+    if (vec.x > vec.y) {
+        return vec.x > vec.z ? 0 : 2;
+    }
+    return vec.y > vec.z ? 1 : 2;
+}
+
+inline MtVector3 MtCollisionUtil::getVec3Select(const MtVector3& v0, const MtVector3& v1, const MtCollisionUtil::MtVectorU4& pattern) {
+    return MtVector3(pattern.u4[0] ? v1.x : v0.x, pattern.u4[1] ? v1.y : v0.y, pattern.u4[2] ? v1.z : v0.z);
+}
+
+inline bool MtCollisionUtil::isMatrixNearEQ(const MtMatrix& m0, const MtMatrix& m1, f32 epsilon) {
+    const __m128 sign = _mm_castsi128_ps(_mm_set1_epi32(0x7fffffff));
+    const __m128 epsilon4 = _mm_set1_ps(epsilon);
+    const __m128 cmp0 = _mm_cmple_ps(_mm_and_ps(_mm_sub_ps(_mm_loadu_ps(&m0.m[0].x), _mm_loadu_ps(&m1.m[0].x)), sign), epsilon4);
+    const __m128 cmp1 = _mm_cmple_ps(_mm_and_ps(_mm_sub_ps(_mm_loadu_ps(&m0.m[1].x), _mm_loadu_ps(&m1.m[1].x)), sign), epsilon4);
+    const __m128 cmp2 = _mm_cmple_ps(_mm_and_ps(_mm_sub_ps(_mm_loadu_ps(&m0.m[2].x), _mm_loadu_ps(&m1.m[2].x)), sign), epsilon4);
+    const __m128 cmp3 = _mm_cmple_ps(_mm_and_ps(_mm_sub_ps(_mm_loadu_ps(&m0.m[3].x), _mm_loadu_ps(&m1.m[3].x)), sign), epsilon4);
+    const __m128i result = _mm_and_si128(_mm_castps_si128(_mm_and_ps(_mm_and_ps(cmp3, cmp2), _mm_and_ps(cmp1, cmp0))), _mm_set1_epi32(1));
+    return _mm_extract_epi32(result, 0) && _mm_extract_epi32(result, 1) && _mm_extract_epi32(result, 2) && _mm_extract_epi32(result, 3);
+}
 
 inline void* MtCollisionUtil::MtDataBuffer::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::MtCollisionUtil::MtDataBuffer::DTI)->memAlloc(sz, align, ::MtCollisionUtil::MtDataBuffer::DTI.::MtDTI::mID);
@@ -838,6 +865,10 @@ inline void* MtCollisionUtil::MtDataBuffer::operator new(size_t sz, u32 align) {
 
 inline void MtCollisionUtil::MtDataBuffer::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::MtCollisionUtil::MtDataBuffer::DTI)->memFree(p_addr);
+}
+
+inline void MtCollisionUtil::MtFunc32X2::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::MtCollisionUtil::MtFunc32X2::DTI)->memFree(p_addr);
 }
 
 inline void* MtCollisionUtil::MtListElement::operator new(size_t sz, u32 align) {

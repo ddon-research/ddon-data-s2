@@ -15,12 +15,18 @@
 #include "sUnit.h"
 #include "uBaseEffect.h"
 #include "uCamera.h"
+#include "uCoord.h"
 #include "uEffect.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) void uEffectEmitter::usage() {
+using u32 = unsigned int;
+void setMatFromAngle(MtMatrix* pMat, const MtVector3& Angle, u32 Order);
+using u32 = unsigned int;
+MtVector3 getAngleFromQuat(const MtQuaternion& Quat, u32 Order);
+
+void uEffectEmitter::usage() {
 }
 
 const MtDTI& uEffectEmitter::getDTI() const {
@@ -41,19 +47,9 @@ uEffectEmitter::~uEffectEmitter() {
     mpEffectList = nullptr;
 }
 
-void uEffectEmitter::setup() {
-    // Approximate from the ELF
-    this->cUnit::setup();
-    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
-    if (mMoveLine < mEffectMoveLine) {
-        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 84) = (mEffectMoveLine * 0x10000u) | mKillNo;
-    } else {
-        if (mMoveLine == (sUnit::mpInstance)->getLastMoveLineId()) {
-            mEffectMoveLine = (sUnit::mpInstance)->getLastMoveLineId();
-        } else {
-            mEffectMoveLine = (sUnit::mpInstance)->getNextMoveLineId(mMoveLine);
-        }
-    }
+__attribute__((weak)) void uEffectEmitter::setup() {
+    DDON_STUB("uEffectEmitter::setup")
+    /* stub */
 }
 
 __attribute__((weak)) void uEffectEmitter::move() {
@@ -117,7 +113,6 @@ void uEffectEmitter::applyWorldOffset(const MtVector3& offset, const MtVector3& 
 }
 
 void uEffectEmitter::kill() {
-    // Approximate from the ELF
     if ((((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16)) >> 8) & 32u) == 0) {
         if ((mBeFlag - 1u) <= 1u) {
             *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16)) & 0xFFFFFFF8u) | 3u;
@@ -140,18 +135,9 @@ u32 uEffectEmitter::getEffectMoveLine() const {
     return mEffectMoveLine;
 }
 
-void uEffectEmitter::setEffectMoveLine(u32 EffectMoveLine) {
-    // Approximate from the ELF
-    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
-    if (mMoveLine < EffectMoveLine) {
-        mEffectMoveLine = EffectMoveLine;
-    } else {
-        if (mMoveLine == (sUnit::mpInstance)->getLastMoveLineId()) {
-            mEffectMoveLine = (sUnit::mpInstance)->getLastMoveLineId();
-        } else {
-            mEffectMoveLine = (sUnit::mpInstance)->getNextMoveLineId(mMoveLine);
-        }
-    }
+__attribute__((weak)) void uEffectEmitter::setEffectMoveLine(u32 EffectMoveLine) {
+    DDON_STUB("uEffectEmitter::setEffectMoveLine")
+    /* stub */
 }
 
 u32 uEffectEmitter::getKillNo() const {
@@ -166,9 +152,18 @@ rEffectList* uEffectEmitter::getEffectList() {
     return mpEffectList;
 }
 
-__attribute__((weak)) void uEffectEmitter::setEffectList(rEffectList* pEffectList) {
-    DDON_STUB("uEffectEmitter::setEffectList")
-    /* stub */
+void uEffectEmitter::setEffectList(rEffectList* pEffectList) {
+    if (mpEffectList != pEffectList) {
+        finish();
+    }
+    if (mpEffectList != nullptr) {
+        mpEffectList->release();
+        mpEffectList = nullptr;
+    }
+    mpEffectList = pEffectList;
+    if (mpEffectList != nullptr) {
+        mpEffectList->addRef();
+    }
 }
 
 u32 uEffectEmitter::getFlagBitNum() const {
@@ -176,7 +171,6 @@ u32 uEffectEmitter::getFlagBitNum() const {
 }
 
 bool uEffectEmitter::getGroupFlagBit(u32 No) const {
-    // Approximate from the ELF
     return ((static_cast<unsigned long>(mGroupFlag) >> static_cast<unsigned long>(No & 31u)) & 1ul) != 0;
 }
 
@@ -189,7 +183,6 @@ void uEffectEmitter::setGroupFlagBit(bool Flag, u32 No) {
 }
 
 bool uEffectEmitter::getMaterialFlagBit(u32 No) const {
-    // Approximate from the ELF
     return ((static_cast<unsigned long>(mMaterialFlag) >> static_cast<unsigned long>(No & 31u)) & 1ul) != 0;
 }
 
@@ -305,35 +298,134 @@ void uEffectEmitter::setChildWaitFrame(u32 ChildWaitFrame) {
     mChildWaitFrame = ChildWaitFrame;
 }
 
-__attribute__((weak)) MtVector3 uEffectEmitter::getAngle() const {
-    DDON_STUB("uEffectEmitter::getAngle")
-    __builtin_unreachable();
+MtVector3 uEffectEmitter::getAngle() const {
+    return ::getAngleFromQuat(mQuat, mOrder);
 }
 
-__attribute__((weak)) void uEffectEmitter::setAngle(const MtVector3& Angle) {
-    DDON_STUB("uEffectEmitter::setAngle")
-    /* stub */
+void uEffectEmitter::setAngle(const MtVector3& Angle) {
+    MtMatrix mat;
+    ::setMatFromAngle(&mat, Angle, mOrder);
+    mQuat.setRotationMatrix(mat);
+    if (mQuat.w < 0.0f) {
+        mQuat = -mQuat;
+    }
 }
 
-__attribute__((weak)) void uEffectEmitter::setDummyU32(u32) {
+void uEffectEmitter::setDummyU32(u32) {
 }
 
-__attribute__((weak)) MtMatrix uEffectEmitter::calcParentMatrix(s32 ParentNo) {
-    DDON_STUB("uEffectEmitter::calcParentMatrix")
-    __builtin_unreachable();
+MtMatrix uEffectEmitter::calcParentMatrix(s32 ParentNo) {
+    MtMatrix wmat;
+    MtMatrix lmat;
+    lmat.setRotateQuaternion(mQuat);
+    lmat.m[3] = MtVector4(mOfs, 1.0f);
+    if (ParentNo < 0) {
+        wmat = lmat * mpParent->mWmat;
+    } else {
+        wmat = lmat * mpParent->getWorldMatrix(ParentNo);
+    }
+    return wmat;
 }
 
-__attribute__((weak)) MtMatrix uEffectEmitter::calcCameraMatrix() {
-    DDON_STUB("uEffectEmitter::calcCameraMatrix")
-    __builtin_unreachable();
+MtMatrix uEffectEmitter::calcCameraMatrix() {
+    MtMatrix wmat;
+    MtMatrix lmat;
+    MtMatrix cmat;
+    lmat.setRotateQuaternion(mQuat);
+    lmat.m[3] = MtVector4(mOfs, 1.0f);
+    uCamera* pCamera = mpCamera;
+    if (pCamera == nullptr) {
+        pCamera = sCamera::getInstance()->getCamera(static_cast<sCamera::VIEWPORT_NO>(0));
+    }
+    if (pCamera != nullptr) {
+        MtVector3 pos = pCamera->mWorldCameraPos;
+        MtVector3 vec = pCamera->getWorldTargetPos() - pos;
+        if (mCameraConstType == 1) {
+            vec.y = 0.0f;
+        }
+        vec = vec.normalize();
+        MtQuaternion quat;
+        quat.setRotationArc(MtVector3::AxisZ, vec);
+        cmat.setRotateQuaternion(quat);
+        cmat.m[3] = MtVector4(pos, 1.0f);
+    } else {
+        cmat = MtMatrix::Identity;
+    }
+    wmat = lmat * cmat;
+    return wmat;
 }
 
 inline uEffectEmitter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uEffectEmitter::MyDTI uEffectEmitter::DTI("uEffectEmitter", &::cUnit::DTI, 272ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uEffectEmitter::MyDTI::newInstance() const {
-    DDON_STUB("uEffectEmitter::MyDTI::newInstance")
-    return nullptr;
+MtObject* uEffectEmitter::MyDTI::newInstance() const {
+    return new (16u) uEffectEmitter;
+}
+
+inline void uEffectEmitter::finish() {
+    if (mpEffect != nullptr) {
+        if (mpEffect->isEnable()) {
+            switch (mEndType) {
+            case 0:
+                mpEffect->doFinish();
+                break;
+            case 1:
+                mpEffect->kill();
+                break;
+            case 2:
+                mpEffect->doKeepHoldOff();
+                break;
+            }
+        }
+        mpEffect = nullptr;
+    }
+}
+
+inline void* uEffectEmitter::operator new(size_t sz, u32 align) {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uEffectEmitter::DTI)->memAlloc(sz, align, ::uEffectEmitter::DTI.getID());
+}
+
+inline uEffectEmitter::uEffectEmitter() {
+    mEmitFlag = false;
+    mEventMode = true;
+    mSyncUpdateMode = false;
+    mTimerControlMode = false;
+    mUGInvalidMode = false;
+    mEffectTrans = true;
+    mChainResetFlag = false;
+    mShowMatrix = false;
+    mControlFlag = 0;
+    mKillNo = 0;
+    mEffectMoveLine = sEffect::getInstance()->getEffectMoveLine();
+    mpEffectList = nullptr;
+    mGroupFlag = 0xffffffffu;
+    mMaterialFlag = 0xffffffffu;
+    mpParent = nullptr;
+    mpCamera = nullptr;
+    mParentConstType = PARENT_CONST_TYPE_RELATE;
+    mCameraConstType = CAMERA_CONST_TYPE_NONE;
+    mEffectDrawMode = 1;
+    mpEffect = nullptr;
+    mShowSize = 20.0f;
+    mParentNo = -1;
+    mOrder = 4;
+    mAxisType = 6;
+    mRelationType = 0;
+    mEndType = 0;
+    mLoopFrame = 1;
+    mLifeFrame = 0;
+    mWaitFrame = 0;
+    mChildLoopFrame = 1;
+    mChildLifeFrame = 0;
+    mChildWaitFrame = 0;
+    mPlaySpeed = 1.0f;
+    mTimer = 0;
+    mParticleScale = 1.0f;
+    mParticle3DScale = mGeneratorScale = MtVector3::One;
+    mPos = mOfs = MtVector3::Zero;
+    mQuat = MtQuaternion::Identity;
+    mDir = MtVector3::AxisZ;
 }
 
